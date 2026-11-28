@@ -1,64 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795905653;
-	b=AyhRSikjA0vaha1Axl3xjQvQXaUtVortmTfkppKEi5GtjcHD9eFq6IjOMe0HyZjQFW03
-	 P3+rDloUH6PxWFQW9XkL1bGlB1TDg6OtNwARBlw7a4gWlY0P5t1IV99XNERjH7NZq4z3g
-	 +YPPr2crwZaqTf1dO2fyrqrLVEnpYtOGhG48IsMlfiizsRXXLZHqltRyxIJPo3Rk4XRTI
-	 g03NW+5YH7JxJ0OlYvLar3+sEYCyyExlw8HiL0eIOPeUU1RJEoWdrEk8uwyKpgVNroQbt
-	 Xy0PidADMtxfy3qHnbiCuirA0H9HH4x9O7xDc5pOpIYvQvcs+L0KDKbZlVQYWDdutpA==
+	t=1795906921;
+	b=TSjA71FZ9ZDAis8I6Rk6oHu7Znrk7Ta/wyUPg5Ke7m6DxSAvMwPOneq67HFA8yzw3D6c
+	 1goWs8W7JK9bFfdAKibN3GJgbquYrJS1f26gY2lCpK1kf4RAHPn6qSku/DYIr6GLwQ4xl
+	 ovl0eZm5xmFD8+qvyUXw2xjqwC7y0E3NLf0yu1bcgQxY+O59mMdbBpjqw7gTWvIW2eRuP
+	 kGmbJXEijehRiJZ6mGNUl6fyjxEtvCW0sulHsqnEjIrOoXjB3KFN6YrAIkY+XYvw1xmj+
+	 F9dsEYe1lxFYP40WlP5gpjDpkMmVex6ITYb2IUz2wFlN5OERI7tkJjUY96rmwfpuZyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795905653;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=t9xP0Mi9XvTSIs1ss562fs7B3bBkh4ZrZKjl/c5hhz0=;
-	b=Rxs+SKEmw1QH9nrGCREQ4zINFcvqzO/YkIWIaru2nnEuomizRanZ7BU9MGn265FESgHP
-	 Knitsgm+A+arlDuCal2TUQMftxOA5hycU1EFdc4hDglbTBE5IZhj1okYPXhH5E2TSq8Kt
-	 2dRGDiCTGSrDFejMosHOXv6q8mlWDB61TFr4zLZqUhfotbmNOgVcpbQUPwL6Ay8iv2mUn
-	 4y7G1gyVHNe8ufICllkjq0mJhnPznf2cqyl2t+0uILZe8bgmpKYwJOxYYY4VBZZfV8fFS
-	 PXQXkBhqKO20KbRECu8it2/6spnbnvCwJAPa+v/ofqDC+LXEeXRuuWv+BdCiwjYyNYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795906921;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=QmvkBrtrH2O+jjCSf/h2HIykHfHHHBru7ffhr1zPAkI=;
+	b=AT6Ego34y77MuGet6R9GSng/p9FpTM8vYBJ8kMWg9C7hboTUPSFMIZ4rtZMTzQjpFe4v
+	 yNJRIJO2z3tGiE6eo7cavU/6gKdpzf+zlccrG8DlZUxJX9q2TLuyQgDNX8hVplNuhAG94
+	 gtwmUfDpIW7okISp0ySmaEf6jve5bZlpRYF08GO+qyfTkqGB46hW/VGJb64UPKYNSXsEo
+	 LKzeQjVodBh0JyUm7H7eZ9s8ps1Ywj0qDGVd4AdeXEh/t1STu1+02tCVfTPC/+NB8f6Tf
+	 sqIcK3NagZn1K90aI0i/ad6ncwwDzWiA4mBri8S3rSGxP6ovWTu26lQNYMORqr/JKYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZfbzwTx/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ektxQW6w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 706A8606A31C;
-	Sat, 28 Nov 2026 22:40:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E44ED606A31C;
+	Sat, 28 Nov 2026 23:02:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfbzwTx/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EC8B1F000C1;
-	Sat, 28 Nov 2026 22:40:52 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ektxQW6w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A7F61F000C1;
+	Sat, 28 Nov 2026 23:02:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795905653;
-	bh=t9xP0Mi9XvTSIs1ss562fs7B3bBkh4ZrZKjl/c5hhz0=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=ZfbzwTx/klLQRdqZk/fWUbzXwlokhiT/ChaZQygaoUY1abZ5BYVXZajoVM4dck64x
-	 5OQjVw/rOd0xHxW7NiDFgsBUEjtu4sre6GwczyDviVUbCy0jXibaBkH2iGNtppqgMO
-	 y4H2fdGnpBbTAf0EsEi3Vh0l5T6pVwBbCGLDZLjEOkYBgN+lfpdSa9IAaJV99jXIcj
-	 6R63OLKgnlR9FO8WbqN6/x2BQ5u66FJJejlRh3SJDUaBBpvQu46f/EVD1YagPnMenD
-	 Sd/1jKiaA/sYCaCdJc4K/RByJctVtsDihiYaHAi734vjFCvj5kssVBLjDSRJ+6N+B1
-	 69OHbOYKlaUDw==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, peterz@infradead.org,
- linux-kernel@vger.kernel.org, mingo@redhat.com, juri.lelli@redhat.com,
- vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
- bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com, paulmck@kernel.org, boqun@kernel.org,
- shuah@kernel.org, kees@kernel.org, viro@zeniv.linux.org.uk,
- brauner@kernel.org, jack@suse.cz, oleg@redhat.com, bestswngs@gmail.com,
- xmei5@asu.edu, xujiakai24@mails.ucas.ac.cn, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, Dominik
- Maier <dmnk@google.com>
-Subject: Re: [PATCH 00/17] sched/mmcid: fixes for execve, mode switches and
- affinity
-In-Reply-To: <20261128192202.93895-1-kmehltretter@gmail.com>
-References: <cover.1794932121.git.mathieu.desnoyers@efficios.com>
- <87bj79s11m.ffs@fw13> <20261128192202.93895-1-kmehltretter@gmail.com>
-Date: Sat, 28 Nov 2026 23:40:49 +0100
-Message-ID: <875wxgshou.ffs@fw13>
+	s=k20260515; t=1795906920;
+	bh=QmvkBrtrH2O+jjCSf/h2HIykHfHHHBru7ffhr1zPAkI=;
+	h=From:To:Cc:Subject:Date;
+	b=ektxQW6wqh1kMw1f2pfhTwXFz29lixwLnCsw1YBY6dDAl9yyYIHHaNnCIZAoeZE+Q
+	 r+F1qQ9vR6IpO7T0AMmGDRyqE8/w0D3YZ8X+3FjEEo8QBTu8SrK1W/5NMDtpDsLmLU
+	 QiqaZDKU7/GqWgsr+y34cTsywJpPkeCaSVsFidyCto3Tn7gZOA0Eti6Qtye+4A+tbX
+	 TdoHJ8Gd4KfZcs8mPn/bdZhvT4XK6ByjTLopY4e+4TCIp0YWqg5BTZ7A6JnYtCN9+Z
+	 ZH4lfzY0zxnQL4GtKjWbFKTA+QUCL4znBuJOjGpgXpsl65YUqQNYCUhObp4GlMuhEl
+	 WqThUxk75iTmw==
+From: SJ Park <sj@kernel.org>
+To: 
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Brendan Higgins <brendan.higgins@linux.dev>,
+	David Gow <davidgow@davidgow.net>,
+	damon@lists.linux.dev,
+	kunit-dev@googlegroups.com,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: [RFC PATCH 0/2] mm/damon/Kconfig: update documentation for features and kunit scopes
+Date: Sat, 28 Nov 2026 15:01:50 -0800
+Message-ID: <20261128230153.590355-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -68,41 +62,24 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-On Sat, Nov 28 2026 at 20:22, Karl Mehltretter wrote:
-> On Sat, 28 Nov 2026 11:28:05 +0100, Thomas Gleixner wrote:
->> +	/*
->> +	 * Reactivating MM CID is only required for the success case. The
->> +	 * exec()'ing task deactivates MM CID after bprm->point_of_no_return has
->> +	 * been set true, so any failure after that point will prevent the task
->> +	 * from going back to user space.
->> +	 */
->>  	sched_mm_cid_after_execve(current);
->
-> That doesn't hold under ptrace.
->
-> bprm_execve() uses force_fatal_sig(SIGSEGV), so a tracer can suppress the
-> SIGSEGV with PTRACE_CONT(pid, 0) and let the task return to user space with
-> mm_cid.active == 0 and mm_cid == MM_CID_UNSET.
->
-> I reproduced this on tip/sched/core (arm64 KVM, RT and !RT). A traced
-> child unregisters its rseq area and calls execve() on a static ELF with
-> an invalid e_entry, which fails in load_elf_binary() after
-> begin_new_exec() has already run. 
->
-> The tracer catches SIGSEGV, sets PC to the mapped _start, and continues with
-> signal 0. The child then registers a new rseq area and reads mm_cid:
+At the beginning, DAMON was doing only data access monitoring.  DAMON
+evolved a lot to do many more works in addition to the access
+monitoring.  Kconfig documentation is not updated for the fact.  It also
+does not clearly explain the kunit test scopes.
 
-TBH, I hate ptrace and the completely made up use cases which come with it.
+Update the documentation for all features via patch 1.  Clarify the
+kunit test scope via patch 2.
 
-I'll think about that tomorrow with brain awake, but I really want to
-avoid all these corner case conditionals and the re-initialization. This
-code has already grown too many warts again...
+SJ Park (2):
+  mm/damon/Kconfig: update for features other than access monitoring
+  mm/damon/Kconfig: clarify kunit scope of kunit configs
 
-Thanks,
-
-        tglx
+ mm/damon/Kconfig | 33 ++++++++++++++++-----------------
+ 1 file changed, 16 insertions(+), 17 deletions(-)
 
 
-
+base-commit: 23cd682622886800b912219e307cf46a99f69c10
+-- 
+2.47.3
