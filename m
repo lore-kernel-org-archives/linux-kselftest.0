@@ -1,96 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903302;
-	b=mDp6RnQpnEa9dY0s6Eiw9VhjWBSvBp4AvL76rNCKK86DdisV30mAPmzr3wucCT6k6C8E
-	 lyEwwale5sujgoJCVqbzk3KM7krWShVJAZfmTyevqaXmICQ7vjw8dpZPfmYJuA8KpOf0i
-	 yUtSpSPrjD1m7EX5kqN3Z+4tsnyI6ERLe8pqNtwLVuETT1/FI6HkN0pzQ31CXGVUtr9tt
-	 EXZttJRbqmtK+0H5+j8QYqKT//PdnLwakEcW8b01Z0OqPU2amHp6exQBw0nffUvzxLQt+
-	 ywUdu1AhezxAfPywmhaoKdyuLfz+G00pD2S16jbvfXmC7MkyCJ4p+OlygVq7K4bZTpQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903302;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QXREmxgDC0Vns+sVsQWabCvCAMBuTBsUNXF77uvCW9Q=;
-	b=GphjquqcNPVzz2u+UovGfj+52fpVeKfoqm9gO5gisGhQSANb2vUYoTzDmFG7b4u1RlfJ
-	 0TYruX6GLuGkZwehh9o7FX5ahjuX2AcfX8nE5NIch/iwFXQdPwPwCnLF8L5MTqAnVwCBe
-	 h7uzjyCx2bG/wKLmgQZEojlXR6KSiOtlDUHxm+NUtNLpdhWCQC/Sy2/F3dNAgkT9GklG2
-	 5lwhYtQs+Hplh9vr/tFGafrT9ZMYpD1CaP0UJMe113v59xrrN7jBBekLh+Jb9jF36Bb6d
-	 fK853xZNzRJi9NMVM1wpRosrIYo0wCiPDnxQofFJdqodn33JLk0dE1zKBDPqRjA+tOg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=POk+XjZa;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795903591;
+	b=rCayiGN9hfm6CB0C+UbSaY0OnzZLVjTFM3Da+DhoJ+KIBJjF3NBcOy0AiUxYG8dLd5F7
+	 fHzEOwFSQkZnL7gSQc5dG+FGQetmVBhVqdWjBW179QDpzlzT2nf6zvOicvcT8iQtSCN7W
+	 p/TogBCjZ8+T32Oc0ebAOk+ZmiUTYp9rmeDLPQNvLYiTfxpynFMFXL40cDGh8oEUz7gJF
+	 O8Jhmcfvfa7+w4gswVQq1hC/aNIaDBYxJkzP5BlBjMgZGSAWD1ZEAcbqtdWn3ZFi9xims
+	 H7mbrbFREgXGyfcy6YdjLJuj8ahksw6JNgWIwxKkKBI6mXfRN17lYuLhkI6efdoO5Ow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903591;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=coYhsN6J/gnW3GvQxnUSbqoIxw7QkBKzeVeQVXIvXMg=;
+	b=GeDS1HDhA4kHpoAydAO69t4tlv4TG+IgMkFJtGTmWfm30ouAoungHt2Z2LOw1EG6ZxOH
+	 ukbsZFtKAcunCAyGXLOVjaW+J6HA+L4fVgTfUeslz6/s3aPTAryDw+jxIwXVGPiwdMNsx
+	 Dh9M+/b88S7uI1aDPJUp2w7eWKW9Kg7sPNG1AQkyJwcS8nUzAesjGNCHr70qJHXwnApP1
+	 Qk0UV/PQtPjUlhZQkTxPEIIKS8CGG/OGehwELaCze+QWw8BKkqTFPtyDiMNEzdN3GEyD3
+	 30Gzt02s8VFmnjTMUIN2EayG/RSaUSDNdoQTOITB+mKNdBC27zWo7QsGyA9PxQjPRSQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omtRaZRs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F6E606A321;
+	Sat, 28 Nov 2026 22:06:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omtRaZRs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795903591;
+	b=m/37DlAtGVVRTg4UBnvfQ+7vEXKDNqLBIcvS0RJ030kSFX9H0dtjYJUgT1lhkvUKTQyJ
+	 puLsDR4xV+/+YFuzowqKUkI7wrJ2nWSIvBQz+nilPz+fCF8qUu8ZGtmHzr5BZeKOJUfrD
+	 j1HEUsxwe3rwOUd1bdMKAh9dSrxn+ZHINAueLOT8WD582CY0FB/QecuGU75KFjmgcCvek
+	 2AUf2px7e9N9J+UxYu8dmjldqMh8XlROEsP/ZCadSit5wHj3nHtR+HED1JCSAQJMQUkxI
+	 BAOtoSjIiQWfDLkO5ZkpyJaesI6aXmjOLLbcKNEeZDNbcx4MNCTB+wyj9rPY5RSkleA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795903591;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=coYhsN6J/gnW3GvQxnUSbqoIxw7QkBKzeVeQVXIvXMg=;
+	b=B0Mt+f68zNjuaQBDD95ZBQcw/HhUuzAaYU0AhOMcR51EjilhgrilzCruDFXlVDtOhOQa
+	 Gp/8KHzq435HOd5X2qrYZaje23bZN3k3gzVPvRYOmTOVLa4GlEjR0nzgyiGnoGyVm+Smq
+	 tXy+h3SHx2YfAjD4bHpLixtwBiDrVukWINijjkwmwC7img9TTYn8O9HV3b2IFxl4w+wZe
+	 1k/1zMbDUDs1EzWWnFgL9gmbekT9fAd40mOVYTUfT6iiTs12pOFwm1WHIB9I8O2okcFOK
+	 ZfJrpGgSo50aNMglX0TMFzNZrmfKghPzPanmMMqMC8DS93zBjCviQVtpjcTQ0FP+ZoA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CEB606A31C
-	for <linux-kselftest@vger.kernel.org>; Sat, 28 Nov 2026 22:01:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10CEB606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=POk+XjZa
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4ac95761c85so71590025e9.2
-        for <linux-kselftest@vger.kernel.org>; Sat, 28 Nov 2026 14:01:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795903300; x=1796508100; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QXREmxgDC0Vns+sVsQWabCvCAMBuTBsUNXF77uvCW9Q=;
-        b=POk+XjZaKbxsyXUGV2RUFVfW6v38kUNQdxAPzCLw2m4d5pI1xhj4SFJoTIQju7pe9s
-         5dLEVyHkvF3CMR8yr2cJDbSx/Ns745J00XrFFxE0FcX306V3siv7N9D1kkw69Zv19wHB
-         8Khx92zUkhSZwTLXDeqyQ/jsJkxcjxjFeQVA/Zu3R+KbQsy9Wca2MDWbklBccEWXwv8s
-         L/BQm4kel+7W0ZsSAz6Sh3R6Mo+aRZHxRz5qofLnxu9HV5D9+J6HKVCR5DfX1zi+4U+o
-         sqEFp+WyKvzfL5nthiya3GZRX2lYaNB5FN5NZoEoMU9g/ajGdVFscHi/W6BAGitvaM/l
-         QJ7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795903300; x=1796508100;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QXREmxgDC0Vns+sVsQWabCvCAMBuTBsUNXF77uvCW9Q=;
-        b=IisjBvRCUzgIVL0RjCYPz2twIrZ+JmhoWmdjaJY0YsK8FQ+0gG1ksszRghHjOrUyW2
-         3bQIHYUlfxYPDLhymnRTqtWkqz3WbKgUrRyS/nigeKp8HvyYeaeE6lXAsDdrlZfSF00M
-         aGTXS7eU3EyLYxpYgN+RH5L9kODiBm2kiZ41J2WHGRybqk1Liw7wIQ6EA3hvznk74tcL
-         SyC+g+DRCig25dBmO+0J8+k+zP749e+Frf/JJUxBjaT5F3+OK8uXKmJjFn9WAgogPwgz
-         DzVhO72kbBqf4eGh+59WLodzfafuCOgr2E8g8XvnLOcYN6JNeKLTAepgpVNzXrTNCtSS
-         KZTg==
-X-Forwarded-Encrypted: i=1; AL+hErFDWbUMc75kyV19a+SLPhMMGCAUXheB1HQ2+nKHRsISDohPh4WFEDmnppsjnTsP8vOznkIbq4DnRBYf3TWydhE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8BbiQwgL8EMfHIc3KyXdeE1jJBF20fS5f1uYN5JpquAmsAwI/a
-	QyRSb720NJFnnCIjzfQrAoGXLxj5tX536htj62whoejl5golAlOUhGFN
-X-Gm-Gg: AZFdTZdCx0GCIzEfN8Xq71GDmRH1KpGgrbdi3b3eFibAEy0Aq7wJJETkZkHZYCqoo1z
-	/1Sq08UMh0/gimYPj7VIQuo88cKEKrJNYTBOsggjXVzgUCGbvC1qkGgD2MEHfTLnDTkv+PSb2nI
-	IbRyNzoh4c2jNIpL8Zh3thEGpVlXK+BsCmLJkQ+caaJmQmDSFWhhYDkKsepEMv/pDb873huax7Y
-	gQfzPOS+nsj7c2Sy+UiXDCclsrYN1+ytmSYAm5xjpOs5az4y8J7w2Akel9U5+W8HRopgO7iFV5i
-	OAkX9LgwUy4i+MrvN6usc9NqTv4bfgV+Cn+tXP+F93yqdteTuq6+J6LKRNMbDqaUSMlGBDcXHdS
-	enGFEpHODY3xBe811cm08g+pGm2v/swNUZ4ik19kLHUnloKNfj13jBDHU3umc9MjiFmi+U6PFTu
-	NBx3BCUe7j6GsZnWLe7HX2p2oqsdlUnq0jEIYNhac9LTnpRFnW/PhdheJ7SOXFwVzYMVDm0lUzh
-	CBDDmE62EDAQ573mvsaYWeC6IjekbI0tJjvdNtFlRzhSuuFRODuwHZ1WVuLKnfnwPmOr8hfC+zz
-	CgYAvW4M2rNdB5oNprBE4sq5g90cBhiKfJVlixrEtb1UQlVTlS+v6gSrNWIi1D2zUPzCXuu+R85
-	51oW+duXE2NihkU1Y7rLDF9W+CpLo7g==
-X-Received: by 2002:a05:600c:4e0b:b0:4bb:6f45:2a79 with SMTP id 5b1f17b1804b1-4bb88817920mr618432325e9.22.1795903300132;
-        Sat, 28 Nov 2026 14:01:40 -0800 (PST)
-Received: from kutay-VMware-Virtual-Platform ([95.70.192.194])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc184d8dcsm1197545e9.1.2026.11.28.14.01.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 14:01:39 -0800 (PST)
-From: =?UTF-8?q?Nevzat=20Kutay=20Aydo=C4=9Fdu?= <kutaynevzat2006@gmail.com>
-To: pasha.tatashin@soleen.com,
-	rppt@kernel.org,
-	pratyush@kernel.org
-Cc: shuah@kernel.org,
-	kexec@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	=?UTF-8?q?Nevzat=20Kutay=20Aydo=C4=9Fdu?= <kutaynevzat2006@gmail.com>
-Subject: [PATCH] selftests/liveupdate: return KSFT_SKIP when all VM tests are skipped
-Date: Sun, 29 Nov 2026 01:01:30 +0300
-Message-ID: <20261128220130.14164-1-kutaynevzat2006@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id A29241F00893;
+	Sat, 28 Nov 2026 22:06:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795903591;
+	bh=coYhsN6J/gnW3GvQxnUSbqoIxw7QkBKzeVeQVXIvXMg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=omtRaZRsndSNfeycPFJFbm+BevEOG25tRa1mSGlh8b0JtE4CV1APVqOmhJc5KAAZT
+	 uFqxH58xrNONINTUI19jqt0aWs0kOz8LCQQn85qaO0Kwp9s/3XzkMUGXJ5ZVn1P68i
+	 KUOxAJvBkKcr8pCDFuIL4YnZA7ISkEYZhumOeU4uDz/KhXf1PQp94phabzkyq/l5jc
+	 gkLUifsM91cvfGdjWNo08z+7wYruq9UD10M+9ut6inveS8eK/7rA5hDFWKO+nPKTWY
+	 WbISOtAvQ8/iDqkowTSfcGbOPklU3IcjGA8xQBxXWNC4z5Fvjx1nPqFtJlbUcEIBC8
+	 zE8ZTfKvQ3mbQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 35DF74E27D;
+	Sat, 28 Nov 2026 22:06:30 +0000 (UTC)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -100,43 +79,281 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261128-ktls-peek-v2c-v2-1-93d0d386a693@certik.com>
+X-B4-Tracking: v=1; b=H4sIAOVOC2sC/yWMQQrCMBBFr1Jm7YANGoJXEReTdGrHlqRkYhFK7
+ 26iy/f4/+2gnIUVbt0OmTdRSbGCOXUQJopPRhkqgzkb2/fG4VwWxZV5xs0EvJJ3dnT2Qo6gftb
+ Mo3x+vTtELvD4S337F4fSSm3mSRl9phimppTjUFJasHk4ji/5aae6lgAAAA==
+X-Change-ID: 20261128-ktls-peek-v2c-5ab86f864a8a
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sat, 28 Nov 2026 19:31:20 +0000
+Subject: [PATCH net v2] tls: charge decrypted records held on rx_list to
+ the socket
+To: netdev@vger.kernel.org
+Cc: John Fastabend <john.fastabend@gmail.com>, 
+ Jakub Kicinski <kuba@kernel.org>, Sabrina Dubroca <sd@queasysnail.net>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
+ Kuniyuki Iwashima <kuniyu@google.com>, Vakul Garg <vakul.garg@nxp.com>, 
+ Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
+ security@kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795903205; l=9033;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=e9ZIdWSQI4Dxg4tnfCKo5Y1TiiKeGJ0UJCmuMzvAeWw=;
+ b=TVNUNzkwcc64uPzPlid83d80ZsrRlUiL5zwwuCy7Qh/GLKCuXjydJ5Dq19rQ27nAefBSX+/XJ
+ 35fJHDM2qPFAlPlo9RLrQyQ28X7D91F4HP+CP/vX2jwdKYw64Tn6Knc
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
 
-When all Live Update VM tests are skipped, run-vmtests.sh reports zero
-passes and zero failures but exits with status 0. Callers that rely on
-the exit status can mistake a skipped run for a successful one.
+From: Dickson Wu <dickson.wu@certik.com>
 
-Return KSFT_SKIP (4) when all tests are skipped. Keep returning 1 if
-any test fails and 0 if at least one test passes and none fail.
+MSG_PEEK can leave decrypted records on rx_list after TLS has consumed
+their encrypted TCP skbs. The cleartext skbs have no socket owner, so
+the memory they hold is not charged to the socket, the TCP memory
+counters or the reader's memcg. A single peek with a large length keeps
+decrypting and pinning records while TCP reopens the window for more,
+which can drive a global OOM that kills processes in other cgroups.
 
-Fixes: 89dd1421c554 ("selftests/liveupdate: add end to end test infrastructure and scripts")
+Charge a newly decrypted skb to the socket when it is retained on
+rx_list. If the normal receive reservation fails, force the reservation
+for that record and stop decrypting more records in this call, so the
+reader gets what was already decrypted rather than an error.
+Synchronous readers that consume full records do not retain the
+cleartext skb. With async crypto, a record can be queued and charged
+briefly before the same call drains it.
 
-Signed-off-by: Nevzat Kutay Aydoğdu <kutaynevzat2006@gmail.com>
+tls_sw_splice_read() and tls_sw_read_sock() can also put a newly
+decrypted record back at the head of rx_list after a partial read, so
+charge those insertions too. An skb that was charged when it was first
+retained keeps that charge when it is dequeued and requeued, and is not
+charged again.
+
+Export sk_forced_mem_schedule() so TLS built as a module can use it,
+and add a splice selftest that checks a retained record is charged
+once and released once it is read.
+
+Fixes: 692d7b5d1f91 ("tls: Fix recvmsg() to be able to peek across multiple records")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
- tools/testing/selftests/liveupdate/run-vmtests.sh | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Changes in v2:
+- Also charge the records that tls_sw_splice_read() and
+  tls_sw_read_sock() put back at the head of rx_list. v1 charged only
+  the recvmsg insertions.
+- Don't charge an skb again when it is requeued with its charge.
+- Add a splice_requeue_rmem test to tools/testing/selftests/net/tls.c.
+- v1: https://lore.kernel.org/r/20261127-ktls-peek-v1-1-244836f9f89e@certik.com
 
-diff --git a/tools/testing/selftests/liveupdate/run-vmtests.sh b/tools/testing/selftests/liveupdate/run-vmtests.sh
-index d656ce58c5a7..574dee7b08ce 100755
---- a/tools/testing/selftests/liveupdate/run-vmtests.sh
-+++ b/tools/testing/selftests/liveupdate/run-vmtests.sh
-@@ -91,7 +91,14 @@ function main() {
- 		echo "Logs: $output_dir"
- 	fi
+v2 was tested under x86_64 UML with KASAN on net/main 28a371228d4e:
+- The new splice_requeue_rmem test reads 1 byte of a record through a
+  pipe, twice. Receive memory reads 0, 0, 0 on v1 (the requeued record
+  is never charged) and 0, 21440, 21440 on v2 (charged once, not again
+  on the second requeue), and drops back to 0 once the record is read.
+  It fails on v1 (TLS 1.2 AES-GCM) and passes on v2 for the AES-GCM,
+  ChaCha20-Poly1305, ARIA-GCM and SM4-CCM variants.
+- The full tls selftest suite passes 978/978 on v2, with no KASAN, BUG
+  or WARNING.
+- W=1 build of net/tls/ and net/ipv4/tcp.o is clean.
+
+The recvmsg path is unchanged from v1, so the v1 runs still apply:
+under UML with KASAN and cgroup v2 memcg, TLS 1.2 AES-GCM-128 over
+loopback, an unprivileged reader (uid 1000) in a cgroup with
+memory.max=16M and memory.swap.max=0:
+- One 192 MiB MSG_PEEK read pinned about 257 MiB on stock and 2684 KiB
+  with the patch.
+- A 400 MiB peek on stock, with a 300 MiB process in the root cgroup,
+  hit a global OOM (CONSTRAINT_NONE) that killed that unrelated
+  process. With the patch the peek returned early and nothing was
+  killed.
+- A TLS 1.3 normal reader in a tight memcg completed a 16 MiB transfer
+  with and without the patch, and a 64 MiB peek-then-read transfer
+  compared every byte.
+
+Not covered: tls_sw_read_sock() is only reached by in-kernel readers
+(nvme-tcp over TLS, for example), so its two requeue sites were checked
+by reading the code, not at runtime. The new selftest covers only the
+splice requeue. The MSG_PEEK and forced reservation paths are covered by
+the memcg runs above, not by a selftest.
+Async crypto and device offload were not exercised. The TLS ULP has to
+be built in or already loaded, since an unprivileged TCP_ULP
+setsockopt won't autoload it.
+
+This was found and the fix prepared with AI coding tools (OpenAI Codex
+agents, with review by Claude). I went over the analysis, the review
+and the patch before signing off.
+
+ net/ipv4/tcp.c                    |  1 +
+ net/tls/tls_sw.c                  | 30 ++++++++++++++++----
+ tools/testing/selftests/net/tls.c | 47 +++++++++++++++++++++++++++++++
+ 3 files changed, 73 insertions(+), 5 deletions(-)
+
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 80de376a9..3c8293ade 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -925,6 +925,7 @@ void sk_forced_mem_schedule(struct sock *sk, int size)
  
--	exit $((failed != 0))
-+	if (( failed > 0 )); then
-+		exit 1
-+	fi
-+
-+	if (( passed == 0 && skipped > 0 )); then
-+		exit 4
-+	fi
-+
+ 	sk_memory_allocated_add(sk, amt);
+ }
++EXPORT_SYMBOL_GPL(sk_forced_mem_schedule);
+ 
+ struct sk_buff *tcp_stream_alloc_skb(struct sock *sk, gfp_t gfp,
+ 				     bool force_schedule)
+diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+index 226e0f176..3b8ab2106 100644
+--- a/net/tls/tls_sw.c
++++ b/net/tls/tls_sw.c
+@@ -1826,6 +1826,25 @@ static void tls_rx_reader_unlock(struct sock *sk, struct tls_sw_context_rx *ctx)
+ 	release_sock(sk);
  }
  
- main "$@"
++static bool tls_rx_list_add(struct sock *sk, struct sk_buff_head *list,
++			    struct sk_buff *skb, bool head)
++{
++	bool forced = false;
++
++	if (!skb->sk) {
++		forced = !sk_rmem_schedule(sk, skb, skb->truesize);
++		if (forced)
++			sk_forced_mem_schedule(sk, skb->truesize);
++		skb_set_owner_r(skb, sk);
++	}
++	if (head)
++		__skb_queue_head(list, skb);
++	else
++		__skb_queue_tail(list, skb);
++
++	return forced;
++}
++
+ int tls_sw_recvmsg(struct sock *sk,
+ 		   struct msghdr *msg,
+ 		   size_t len,
+@@ -1923,7 +1942,7 @@ int tls_sw_recvmsg(struct sock *sk,
+ 			DEBUG_NET_WARN_ON_ONCE(darg.zc);
+ 			tls_rx_rec_done(ctx);
+ put_on_rx_list_err:
+-			__skb_queue_tail(&ctx->rx_list, darg.skb);
++			tls_rx_list_add(sk, &ctx->rx_list, darg.skb, false);
+ 			goto recv_end;
+ 		}
+ 
+@@ -1953,7 +1972,8 @@ int tls_sw_recvmsg(struct sock *sk,
+ put_on_rx_list:
+ 				decrypted += chunk;
+ 				len -= chunk;
+-				__skb_queue_tail(&ctx->rx_list, skb);
++				if (tls_rx_list_add(sk, &ctx->rx_list, skb, false))
++					goto recv_end;
+ 				if (unlikely(control != TLS_RECORD_TYPE_DATA))
+ 					break;
+ 				continue;
+@@ -2105,7 +2125,7 @@ ssize_t tls_sw_splice_read(struct socket *sock,  loff_t *ppos,
+ 	return copied ? : err;
+ 
+ splice_requeue:
+-	__skb_queue_head(&ctx->rx_list, skb);
++	tls_rx_list_add(sk, &ctx->rx_list, skb, true);
+ 	goto splice_read_end;
+ }
+ 
+@@ -2196,7 +2216,7 @@ int tls_sw_read_sock(struct sock *sk, read_descriptor_t *desc,
+ 		if (used < rxm->full_len) {
+ 			rxm->offset += used;
+ 			rxm->full_len -= used;
+-			__skb_queue_head(&ctx->rx_list, skb);
++			tls_rx_list_add(sk, &ctx->rx_list, skb, true);
+ 		} else {
+ 			consume_skb(skb);
+ 		}
+@@ -2207,7 +2227,7 @@ int tls_sw_read_sock(struct sock *sk, read_descriptor_t *desc,
+ 	return copied ? : err;
+ 
+ read_sock_requeue:
+-	__skb_queue_head(&ctx->rx_list, skb);
++	tls_rx_list_add(sk, &ctx->rx_list, skb, true);
+ 	goto read_sock_end;
+ }
+ 
+diff --git a/tools/testing/selftests/net/tls.c b/tools/testing/selftests/net/tls.c
+index 59e403b5f..fc5e3325a 100644
+--- a/tools/testing/selftests/net/tls.c
++++ b/tools/testing/selftests/net/tls.c
+@@ -14,6 +14,7 @@
+ #include <linux/tls.h>
+ #include <linux/tcp.h>
+ #include <linux/socket.h>
++#include <linux/sock_diag.h>
+ 
+ #include <sys/epoll.h>
+ #include <sys/types.h>
+@@ -109,6 +110,15 @@ static void memrnd(void *s, size_t n)
+ 		*byte++ = rand();
+ }
+ 
++static __u32 get_rmem(struct __test_metadata *_metadata, int fd)
++{
++	__u32 meminfo[SK_MEMINFO_VARS] = {};
++	socklen_t len = sizeof(meminfo);
++
++	EXPECT_EQ(getsockopt(fd, SOL_SOCKET, SO_MEMINFO, meminfo, &len), 0);
++	return meminfo[SK_MEMINFO_RMEM_ALLOC];
++}
++
+ static void ulp_sock_pair(struct __test_metadata *_metadata,
+ 			  int *fd, int *cfd, bool *notls)
+ {
+@@ -889,6 +899,43 @@ TEST_F(tls, splice_to_pipe)
+ 	EXPECT_EQ(memcmp(mem_send, mem_recv, send_len), 0);
+ }
+ 
++TEST_F(tls, splice_requeue_rmem)
++{
++	__u32 rmem_before, rmem_first, rmem_second;
++	int send_len = TLS_PAYLOAD_MAX_LEN;
++	char mem_send[TLS_PAYLOAD_MAX_LEN];
++	char mem_recv[TLS_PAYLOAD_MAX_LEN];
++	int p[2];
++
++	if (self->notls)
++		SKIP(return, "no TLS support");
++
++	memrnd(mem_send, sizeof(mem_send));
++	ASSERT_GE(pipe(p), 0);
++	rmem_before = get_rmem(_metadata, self->cfd);
++
++	ASSERT_EQ(send(self->fd, mem_send, send_len, 0), send_len);
++	ASSERT_EQ(splice(self->cfd, NULL, p[1], NULL, 1, 0), 1);
++	ASSERT_EQ(read(p[0], mem_recv, 1), 1);
++	rmem_first = get_rmem(_metadata, self->cfd);
++	EXPECT_GE(rmem_first, rmem_before + send_len);
++
++	ASSERT_EQ(splice(self->cfd, NULL, p[1], NULL, 1, 0), 1);
++	ASSERT_EQ(read(p[0], mem_recv + 1, 1), 1);
++	rmem_second = get_rmem(_metadata, self->cfd);
++	TH_LOG("rmem before=%u first=%u second=%u",
++	       rmem_before, rmem_first, rmem_second);
++	EXPECT_EQ(rmem_second, rmem_first);
++
++	ASSERT_EQ(recv(self->cfd, mem_recv + 2, send_len - 2, MSG_WAITALL),
++		  send_len - 2);
++	EXPECT_EQ(memcmp(mem_send, mem_recv, send_len), 0);
++	EXPECT_EQ(get_rmem(_metadata, self->cfd), rmem_before);
++
++	close(p[0]);
++	close(p[1]);
++}
++
+ /* The socket's O_NONBLOCK governs the record wait, as on a plain TCP
+  * socket, even without SPLICE_F_NONBLOCK.
+  */
 -- 
-2.53.0
+2.43.0
+
 
