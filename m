@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795948734;
-	b=UvPlNTlX/B/s7O0PvlMyfWAYcKnDKXku7PY8dBUT/GegZmTKjQTyg9xJyPqUx+cWAWCS
-	 0iof4x9B9y5HRggd9xkNd0pdqNn9A17MwYikG+45b+W2dNLiY+X20aOyWUnxPo6AXrUuD
-	 f12/jKZ257t25+s87Fb16R6BGhSuslrW8FGFBfNGQi0hdbQIOmActIgKmT3aL6uakTH/Q
-	 E8z1+oLCw5e1cMoKpdt3ZdTOgUxLgoLtEBM0LQUf/npxLaWIRaqp7tIZi+3Ek1AHLQ3BM
-	 yr2myWb/luffulSAqiqT5DuACQC3VcoWsEr6Cr8ZM2NDEDTGzTnkgL9BqkngpTqf7+w==
+	t=1795948736;
+	b=jheuAYAYY7EDd8k+QKsK7lz6ab5aRhaIygqf4HL8TSz08H/fF2v/69h0RwhGcQtPtxOP
+	 5s8NXQffJbETgvi01/j7tkKk4h6xaoKG/Ps9l2aAZEj3dkWcOcgbQ6rv0MuROTBaCLDVU
+	 9evfGl4db/x6qi8dxbARcjGEor0Ktjd73W3Kgpv2esieIIiysn2DhTOhPnQwNPk4iaGRd
+	 d9YJs4xdjMlL2p7WsOwviDWLWalUBkANmrRnYLuUHm1828o6/l/h/RHLglJGZxBR9OeRb
+	 Wx9Bpn3BRAe8o/3EQVd75+3G987iWqnrht4QRBA/LCK21lkfmoS8fNtM798RMlB8QtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795948734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795948736;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=7HH+jItqerRRZcIn//qfIfKRE7n1zZInSJFY3yZMylY=;
-	b=q2/5xsxDqLwY0FsNIDvdmJ+RiucAzIW3xxNPFICwUpwRYimBQrtVji0LPtSPmKb0k2mi
-	 9RCnWXHZlTcjCo62K6CZ0IeDvWWqKAQ/1rKCrr/a2721Guft4Yz/UG+U6es4/6CWJ4E/T
-	 s31dK+ToHbEMlLmgv8OyRsbnlF/KH3jPLWy8uxX2yX6jPerwcqemchDst8T5D+C+ZqeVZ
-	 QCF7k31C31288YY6GjFhJDD60ClG4jVGnWbOh+svOaWrYAcF0TwZ8yEFPG0O122VRN6+Q
-	 Xh3QMu/obX1UWjJ8SvHhSYa9O1BBNDq30HBVKJ4ze+JSHyDfzodnNO1H4WNzHi0y9hg==
+	bh=gFOHqxjOh4tG1NuzaPblFJg2GJ5SRlEqVcwq801UcXg=;
+	b=nV1DhlEGkWladxJISknwZKVWEGgDa7ZtN0XgORl+lOmqSSYtdiBrmehNwkXa2nAEFouj
+	 VigOTbpSj46vDmT14O06MN7V85NG4XaXzNDMItADsD8idxmbTlrcvSVfgtbaQBg6IUUJy
+	 rF4CuCs/VAjEuiQr03gUnReu63B4RjFFfLQybfVWy6/DPTgMiGJLIPBJTlEydRLqe7Pvy
+	 ztWFdUsxr6A1aNsSAmL+5Ilf94wc2HPiwci5VXJ6Imt09fUqQFpXYGxS94wcyzdkMura2
+	 GAXWaDvdEYUgO3o5csJp1w30GKyAiruEd3XR2MKYsmIyzaji4fmMRzN1xuKHGyRFAoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSKCq9nY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhC3X4gX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45652606A323;
-	Sun, 29 Nov 2026 10:38:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B95C606A323;
+	Sun, 29 Nov 2026 10:38:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSKCq9nY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC6DC1F0089C;
-	Sun, 29 Nov 2026 10:38:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhC3X4gX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08C5B1F008A0;
+	Sun, 29 Nov 2026 10:38:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795948733;
-	bh=7HH+jItqerRRZcIn//qfIfKRE7n1zZInSJFY3yZMylY=;
+	s=k20260515; t=1795948736;
+	bh=gFOHqxjOh4tG1NuzaPblFJg2GJ5SRlEqVcwq801UcXg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kSKCq9nYviJAgtG5Kopqa9VLpH/CjCIouARWN0OwLC1fMW2lQ5Aj9pMTTKPS43HkH
-	 S24XLgIbyyQv018q9dYBwivUx71O3nIKSrsaWzFAltcjBEsPy/mFilNGTCTJqrd5aM
-	 y8gFCCw5ULX6Bpv3LNr3uQFrOfGqiIHRwSxAzr+aYl7uX6MDUf8lMlVti9XB0VtR+m
-	 tpnEIoGaaula7KPWk2JxbyHo6zf3jkfzXQYaWnN2HY9uzoizFU0el3SeMv3vrbZz1W
-	 UmqW34FFgNBdFF0YLOOQzlV2Nz5XJMTYuOI59kKSmq+74DnOfa+/vl96ZkaJNeYFlt
-	 uvgh9xpmubVxg==
-Subject: Re: [PATCH net-next v5 08/14] selftests: dpll: add pin priority test
+	b=NhC3X4gXo8XaTTsabBurj97irE3TJ3BUrbbVE7Bmf9Ull+vGyYjnwq0QORr2Aeoa+
+	 yVa1DXnGopLT9lAm11oBz4GdlE75fV2l6Z/PrWsZbVGWFbJzDdpIPeb63ys4ZpfwVd
+	 403rnmNrwrIgnTh3P32oB8Y50aOkUO2s+74tQZMHPn12mWKlYJ5JmYUBOCBcZG6I8i
+	 bQF+pZQXi5CEPnjs4ccWR3aeM4V0qLRB56DPBQsVdApS15v89IU6bcHi64103UaCNG
+	 gLzBiehGziU7XnUTELAcZU5tOBa5KRVZkQcZaEQjtZM0x9/TMvzO+v5q2dS9Wj6zuR
+	 Jn2+Dn91xL5iw==
+Subject: Re: [PATCH net-next v5 10/14] selftests: dpll: add pin frequency test
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, ivecera@redhat.com, jiri@nvidia.com,
@@ -49,11 +49,11 @@ Cc: netdev@vger.kernel.org, ivecera@redhat.com, jiri@nvidia.com,
  arkadiusz.kubalewski@intel.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Sun, 29 Nov 2026 10:38:52 +0000
-Message-ID: <179594873230.3146.1439194847668718778@kernel.org>
-In-Reply-To: <20261125090522.3777494-9-poros@redhat.com>
-References: <20261125090522.3777494-9-poros@redhat.com>
-X-sashiko-severity: Low
+Date: Sun, 29 Nov 2026 10:38:54 +0000
+Message-ID: <179594873454.3146.12287405671462016881@kernel.org>
+In-Reply-To: <20261125090522.3777494-11-poros@redhat.com>
+References: <20261125090522.3777494-11-poros@redhat.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -66,140 +66,175 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-- [Low] In `tools/testing/selftests/drivers/dpll/dpll_features.sh`,
-  `test_pin_priority_get_set()` never checks that the starting priority…
-- [Low] `test_pin_priority_get_set()` in
-  `tools/testing/selftests/drivers/dpll/dpll_features.sh` reads the pin…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] On a zl3073x input reference whose frequency comes from a
+  non-1/1 FEC ratio, test_pin_frequency_set_get() in…
+- [Medium] test_pin_frequency_set_get() in
+  tools/testing/selftests/drivers/dpll/dpll_features.sh changes the…
 
 --
 
-selftests: dpll: add pin priority test
+selftests: dpll: add pin frequency test
 
-This adds a test to dpll_features.sh that sets a new priority on a spare
-input pin, reads it back and restores the original value. The
-dpllsim_add_pin() helper gains an optional priority argument. The
-standard and stress devices now configure priorities for their input
-pins.
+This commit adds test_pin_frequency_set_get() to dpll_features.sh. The
+test picks a supported frequency other than the current one for a spare
+input pin, sets it, reads it back and restores the original value. On a
+device the user provides, it takes the candidate closest to the current
+frequency, and it defers the restore once writing back the current value
+succeeds.
 
 > diff --git a/tools/testing/selftests/drivers/dpll/dpll_features.sh b/tools/testing/selftests/drivers/dpll/dpll_features.sh
-> index 61ebfd9e71892..34e6b28ee224c 100755
+> index 34e6b28ee224c..acaf61b36624c 100755
 > --- a/tools/testing/selftests/drivers/dpll/dpll_features.sh
 > +++ b/tools/testing/selftests/drivers/dpll/dpll_features.sh
 
 [ ... ]
 
-> @@ -130,6 +131,138 @@ pin_tune_spare()
->  	return 1
+> @@ -455,6 +456,132 @@ test_pin_state_transitions()
+>  	log_test "DPLL pin state transitions"
 >  }
 >  
-> +test_pin_priority_get_set()
+> +test_pin_frequency_set_get()
 > +{
-
-[ ... ]
-
-> +	pin_tune_spare "DPLL pin priority set/get" || return
+> +	local before target after reason json near=true
 > +
-> +	# A query that failed is not a pin without a priority.
-> +	if ! before=$(dpll_pin_get_prio "$DPLL_DEV_ID" "$PIN_TUNE_ID"); then
-> +		check_err 1 "pin $PIN_TUNE_ID query failed"
-> +		log_test "DPLL pin priority set/get"
-> +		return
-> +	fi
-> +	if [ -z "$before" ]; then
-> +		dpll_log_test_skip_or_fail "DPLL pin priority set/get" \
-> +		    "prio not reported"
-> +		return
-> +	fi
-
-[Severity: Low]
-On the device the script creates, should before also be compared with
-the priority this patch configures?
-
-This patch makes dpllsim_add_standard_pins() write prio 0 to gnss0 and
-prio 1 to ext0. The dpllsim_setup_standard_device() comment documents
-that layout, and Documentation/driver-api/dpllsim.rst says "Every live
-transition starts from the configured values".
-
-Here, though, the only check on before is that it is not empty. The
-readback of target and the restore check that follow are both relative
-to before.
-
-Suppose dpllsim_pin_prio_store() stopped storing cfg_prio, or
-dpllsim_pin_reset() in drivers/dpll/dpllsim/dpll.c stopped doing this:
-
-	pin->prio = pin->cfg_prio;
-
-ext0 would then report the simulator default (DPLLSIM_DEFAULT_PIN_PRIO,
-128) instead of 1, and this test would still pass.
-
-No other selftest under tools/testing/selftests/drivers/dpll/ compares
-the reported prio with the layout either. As a result, nothing tests the
-initial priority on its way from configfs to netlink.
+> +	RET=0
+> +
 
 [ ... ]
 
-> +	# The selection may have taken the pin since pin_tune_spare
-> +	# looked, as in the state test, and a priority that ranks lower
-> +	# could make the device leave it for another input.
-> +	case "$state" in
-> +	disconnected|selectable)
-> +		;;
-> +	*)
-> +		dpll_log_test_skip_or_fail "DPLL pin priority set/get" \
-> +		    "the input pin is not spare any more"
+> +	pin_tune_spare "DPLL pin frequency set/get" || return
+
+[Severity: Medium]
+Is pin_tune_spare() enough of a check before this test changes the
+frequency?
+
+pin_is_spare() checks the state, the operstate, whether the pin is shown
+as a reference, the pin type and reference-sync pairs. It does not check
+priority.
+
+In automatic mode, a selectable pin that outranks the reference but is not
+selected has a signal that does not qualify. The comment in the priority
+test says such a pin "takes over from it once its signal qualifies". One
+way the signal can fail to qualify is a configured nominal frequency that
+does not match it.
+
+On a device the user provides, near=true picks the supported frequency
+closest to the configured one. Depending on the hardware, if that value
+matches the real signal, could the device switch its reference to
+PIN_TUNE_ID here:
+
+	if ! dpll_pin_set_frequency "$PIN_TUNE_ID" "$target"; then
+
+and then switch back once the restore disqualifies the pin again?
+
+test_pin_state_transitions() calls pin_ranks_below_refs() before it
+offers a pin. test_pin_priority_get_set() also limits the priorities it
+tries. The script header says "the tests leave alone what could change
+the input a device uses".
+
+Should this test call pin_ranks_below_refs() as well? The test is
+unchanged at the end of the series.
+
+[ ... ]
+
+> +	if ! jq -e --argjson cur "$before" \
+> +		'any(.["frequency-supported"][]?;
+> +		     .["frequency-min"] <= $cur and
+> +		     .["frequency-max"] >= $cur)' <<< "$json" &> /dev/null; then
+> +		dpll_log_test_skip_or_fail "DPLL pin frequency set/get" \
+> +		    "current frequency is not a supported one"
 > +		return
-> +		;;
-> +	esac
+> +	fi
+> +	# A driver without a frequency setter refuses the current value as
+> +	# well, writing it changes nothing otherwise. The restore is
+> +	# deferred once that went through.
+> +	if ! dpll_pin_set_frequency "$PIN_TUNE_ID" "$before"; then
+> +		reason=${DPLL_LAST_ERR%%$'\n'*}
+> +		dpll_log_test_skip_or_fail "DPLL pin frequency set/get" \
+> +		    "cannot write the frequency back${reason:+, $reason}"
+> +		return
+> +	fi
+> +	TUNE_CHANGED=0
+> +	defer tune_restore dpll_pin_set_frequency "$PIN_TUNE_ID" "$before"
 
-[Severity: Low]
-Can this re-check see the case it describes on zl3073x in automatic
-mode?
+[Severity: Medium]
+Can these two checks still let the test change a zl3073x input that it
+cannot restore? This would be an input whose frequency comes from an FEC
+ratio other than 1/1.
 
-In AUTO mode, zl3073x reports SELECTABLE for every input whose priority
-is not NONE, including the reference the channel is locked to. It never
-reports CONNECTED in that mode:
+The jq guard only checks that the current frequency is listed.
+zl3073x_pin_props_get() always lists curr_freq first. It skips the
+zl3073x_pin_check_freq() filter that the firmware node entries go
+through:
 
-drivers/dpll/zl3073x/dpll.c:zl3073x_dpll_input_pin_state_on_dpll_get() {
+drivers/dpll/zl3073x/prop.c:zl3073x_pin_props_get() {
     ...
-	case ZL_DPLL_MODE_REFSEL_MODE_AUTO:
-		if (zl3073x_chan_ref_is_selectable(chan, ref))
-			*state = DPLL_PIN_STATE_SELECTABLE;
-		else
-			*state = DPLL_PIN_STATE_DISCONNECTED;
-		break;
+	if (curr_freq) {
+		struct dpll_pin_frequency freq = DPLL_PIN_FREQUENCY(curr_freq);
+
+		ranges[j++] = freq;
+	}
     ...
 }
 
-The only place the live reference shows up is operstate. That is set to
-DPLL_PIN_OPERSTATE_ACTIVE in zl3073x_dpll_ref_operstate_get().
-pin_is_spare() checks operstate, but this re-check reads .state only.
+curr_freq comes from zl3073x_ref_freq_get(), which applies the M/N ratio
+and truncates:
 
-Several netlink calls run between pin_tune_spare() and this point: the
-prio query, the write-back of before, and the mode and state queries.
-Suppose the channel switches to PIN_TUNE_ID in that window. The check
-still passes, and the loop writes before + 1 or before + 2 to the live
-reference.
+	return mul_u64_u32_div(ref->freq_base * ref->freq_mult,
+			       ref->freq_ratio_m, ref->freq_ratio_n);
 
-Could that make the device switch to another qualified input until the
-restore runs?
+For example, 156.25 MHz * 66/64 is reported as 161132812.
+zl3073x_ref_freq_factorize() cannot express that value with any base and a
+u16 multiplier.
 
-The state test's copy of this check limits it to ice in its comment
-("ice reports it connected then"). This comment reads as if it applied
-to any driver.
+The write back of $before does not reach the driver either, because
+dpll_pin_freq_set() returns early:
 
-Would calling pin_tune_spare() again here, or also reading operstate,
-close the gap on zl3073x?
+	if (freq == old_freq)
+		return 0;
 
-> +	candidates=("$((before + 1))" "$((before + 2))")
-> +	if [ "$mode" != automatic ] || [ "$state" = disconnected ]; then
-> +		candidates+=("$((before - 1))" 1 7)
-> +	fi
+The test then sets the nearest firmware node frequency. That value
+factorizes, so zl3073x_ref_freq_set() programs it and forces M/N to 1/1.
+
+The restore of $before does reach the driver, and there
+zl3073x_ref_freq_set() returns -EINVAL. However,
+zl3073x_dpll_input_pin_frequency_set() ignores that error:
+
+	zl3073x_ref_freq_set(&ref, frequency);
+
+	/* Commit reference state */
+	return zl3073x_ref_state_set(zldev, ref_id, &ref);
+
+zl3073x_ref_state_set() sees that nothing changed and returns 0. The
+restore looks like it succeeded, so this branch sets TUNE_CHANGED back to
+0:
+
+	else
+		TUNE_CHANGED=0
+	fi
+
+The deferred tune_restore then does nothing. It would also be a no-op if
+it did run.
+
+The test does report "frequency not restored". Would the user's reference
+still be left at a different nominal frequency, with its ratio
+programming lost?
+
+The zl3073x behaviour predates this series and the series does not
+change it. This test is the first code that relies on a listed frequency
+being one that can be programmed back. The test is unchanged at the end
+of the series.
 
 [ ... ]
 
