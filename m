@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795963167;
-	b=oq7NMEbj/smcBr2Pho/+G87gt66gdrh+94xEo/s2n5XmKPUviT8pNcguLc5ELfqG/vf5
-	 U1PfMveysZhPsrJ+sf2CpUDaDE19ylp0TamrzStGHQ6tmoFKv+jqVDY8WgfNJElzlVCZ2
-	 yTNsYNBmHbVCUQLm9tJpUaFgdfljpZ5eF9qVgjFYS7au1/DJvb2eu4aOGtAX0VRaQyv/1
-	 KOax/PvDoJFd/F4VbivF5Wp/y4bDsXEXgbbh+b7y9CutI6gE2oZKqUotOETSW2A7UWGJA
-	 mZt3Dy80Ai69IWMBaCom+6v16Aff5rnSazQgm1b6b/JkxjHJW/HuWlQ8CQuu35IwQmw==
+	t=1795963378;
+	b=beITFw89JFLot3WdnqXniFy9Rd3Sz22c/b401EwGm32X5gpcx5u0/G8aArJeRiQLxnW2
+	 3Ja+rzQD5MWpSP7CZ2F2fqQDPJcA6/n313d62wO9wGe8n85lvD6Ph9JstUUMxxzFtEm+E
+	 HYWOituFoMQ/xFtPARr4XyV/AM3LGJaxrhmpEfQ+sxj3ObdPjrG0ounDhTY7jjdTHgTxx
+	 ucW26ivwwTOLj4rsNG5G0o93M4eBgitUH4pcVNZmz0N8yO1BNtvy6W3Wx4ipEkoXVOdBh
+	 R79l0UdKLfZ4eNGOv+rmEJqmMAQqm3Xo2olN7SMkg59jhFdQ3q70cmhu+Zyjf/NhR6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795963378;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=uAHokaPBJpNz8vQGumlObz1OsgSGR94s1DoHIXOiE8o=;
-	b=XBa0Z8/qmbePCzcUt5uOx9ETw9zALEBFfnkQBBfAojVC0a03fDFKND7c9dk4sEo10ZC+
-	 vQzv76ZHlyxgxb+Yy/iu7g7Dlj1I5RekjoTXWq7ejjCIObhsChp+exMoxoIwlRwYwI+oe
-	 dTdi9u7VCVsYyRS+xZ0Lrsu3kQ8JwPmhdYpgzal8F5weYDVqEA/HdqxXSPuthQcv3PxhS
-	 ixx1PSd9gHE/R72lCf+4Ln8aev6S2PH8h9E8WLVM+EiZHhq/DfIopk8ja9LYpvNQXwvT+
-	 ZRTwSlf4u8PbEBm1BIwCJggjGrqWFJC8fMrFnY5Wze6+BorxRT5muUGmK/UDg0g1i4A==
+	bh=n9cznenDBjNMmqLcPw2270BvimHH6kMy/QStNpz2m28=;
+	b=14tGaY83CrAqr+rUbmv+4JKYEY/yJZqzyVEz4dmD4Qrv7WRZS55ZtGEOFoFGmyzQUxih
+	 zJ4iy8Gomy1oVcaqKmMbZKUKBzI0NtRvIpar5PQpNwS4UdG1cKjDhDEwmHH0aEzD+MHaF
+	 VOKcyQYcuGmbz37oPgRdgcH1HcbBaZWs4S0LEVivA1TyWnjyCFz1jSAzZcWfiQPxujg76
+	 yf+pUZ//IeRpsv9JhQ0vj0LhwqyLssL6kwyEBZJ2JRdHM6YaLNmUHhqP/xQlGs0/RAEiH
+	 aXFtB21ddwJZDwFS3ZxUWrao80nshbKziApSLuLCMPA4R/FJ5bMh4QaYURvx0mRw7XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KD7YRsWU;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KJDr8wLe;
 	arc=none smtp.remote-ip=209.85.219.71
 Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B31606A31C
-	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 14:39:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1B31606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47150606A323
+	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 14:42:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47150606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KD7YRsWU
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-92126ecb4b8so154454126d6.3
-        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 06:39:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KJDr8wLe
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-92125ff2d08so102119446d6.2
+        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 06:42:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795963165; x=1796567965; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1795963377; x=1796568177; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uAHokaPBJpNz8vQGumlObz1OsgSGR94s1DoHIXOiE8o=;
-        b=KD7YRsWUd3GEwEJuAUrNz7xVnJjhwwvfDIEAOmNPl0xqlsOQ4QC3t+PBEji0NzxdNl
-         IMEB5B2tKZoR0HEKBV872BwjbatWzJgs+SId2foOE3YTSYeejBzcSRU1fMPzuRataVU+
-         iO6fritTUCvkTB9VwHJizIoBo7RRcVeATSKADKvnwMkjehchgibSd6BQgCMvCklQet6V
-         yuiLVQw0NKe4LqWi3ouEJYa3cV800cf4HrEINNvF4yHjl0OQ79xHG+YmKGYxipJVrQLv
-         96CiX+EVimNun/4/rfoYC7a0vk6Noba+CwWgNJhTq1UlsR0atPr98zYARU0wSc+NdPXU
-         T5Dw==
+        bh=n9cznenDBjNMmqLcPw2270BvimHH6kMy/QStNpz2m28=;
+        b=KJDr8wLeJET6V/oMw9GoSzVeQHKW8RR1WNFPU6568DMViG7yBpWtx8H1whaTHHqTN/
+         gugvy17NwovrDLrCZvxXfjNbD7DeSED/MkDPBlCd8lnZZWFqG31HIQsbgbcq1OuB3I67
+         2moaj/tNS/lJPPK71rSj8+RLVB2ZYnkqb1ATMsPtFb/sNfFm8OTPwSWQAdK7/leuy8xb
+         o69U4HUYJ68qjzUanL9g3kyi6cVM96gMKeSTcUYzl+FHvwmCj7T/qUffa6x/LNLcEzlD
+         ErBsq3FhA64+ybuHcCy77Jz3V5u8d6gVq4/4Mbn1Vi8baytVbGu/kY1vYylJZS7q/ryM
+         XUVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795963165; x=1796567965;
+        d=1e100.net; s=20260707; t=1795963377; x=1796568177;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uAHokaPBJpNz8vQGumlObz1OsgSGR94s1DoHIXOiE8o=;
-        b=t6XhRUoR0ug3paXbkX4AxlJOzDV3VTjdCm2IIpZRUomsGZVmgIfjVEmE3DXVyhPFtE
-         HKfk360zwjI7LWlknQcUAdVaVj1Q8HaYZF0yZVyV9rbrc0TkB+47tY/O2dZkQHP46r2R
-         MEkqr4iYM8KzkfiG6LRPw0dPip+WZ7NdhPojcit+5xD756Lb7VdUV5R9MXvqBKKhW5Z0
-         uNyjY6U659GM6fKJveq/KvYxfEV3DfKwPVu7FG62ztdl+yrGwvaRtI8Gk/n9IFb9X0+I
-         i1Tc1TpDiMnwt10jVe3end5BnYxwzwH8mcmXXFPdPoYSwNswhdBOSagKuKimzQW/NIK9
-         /2Cw==
-X-Forwarded-Encrypted: i=1; AL+hErEVTAJJBOysYOZYh9Alr22i1pqt7Oazfn8zcvusUVeIQJ23sMQ5KSBf86kI3qr4Jaryhma0Fvh3IaOAZ9M1vkE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9hE3UArdPqvyvp2aIe2I3SrVDyOJjc58eleUDu8RqpaTTw7Kv+
-	6wh+8OqTcFng5ea/AxoJZZMJ0ZK3pzUS5AjGmWHo3+g8+8V2CV6s4qlaAM0xTD8Xq/0yhpZ6oM+
-	ofFLXwN1H2A==
-X-Received: from qvbcp20.prod.google.com ([2002:ad4:4af4:0:b0:91e:fe23:63bf])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:c42:b0:91e:f3ad:b744
- with SMTP id 6a1803df08f44-92134b2e713mr618124456d6.32.1795963165241; Sun, 29
- Nov 2026 06:39:25 -0800 (PST)
-Date: Sun, 29 Nov 2026 09:39:24 -0500
-In-Reply-To: <20261120174341.35873-1-juanagusnicco@gmail.com>
+        bh=n9cznenDBjNMmqLcPw2270BvimHH6kMy/QStNpz2m28=;
+        b=mf6nXye6Z8DumbRZUP7kvBvtZSnQeWhCbLwk760I4GZn4eCiMVpdypcFGC1VAy6HWB
+         gIZfXeRmSxvhvEpHx3jMF3LWtE1QROc7zCdZglWmmKIMFSMnsucfL6dwUDYxyOFVNxe+
+         SXIBZzlPbjZ/4FaZ/DjxbjTbxRF36oOGi3MiMifPC8Ec8LXhr2D+yUtbXCdGx1I6yl3y
+         cBRcvx39YQW2YKdM0MY1hSkI+WJSzwanBMrHr+G8jgUHhPHO/mVCTLy3LClViqphKP2d
+         G1vNoMIGltMv1ip86oSQpy3GHEDufDWujwvjykRCdtCjYgaZNlyGs12p1vfzIUh/4kt5
+         KXbA==
+X-Forwarded-Encrypted: i=1; AL+hErH3PkF1mI/7UBp7yTGcJDhdsE2xkToDfmh7eGWBsHu9sqFNjimDe9xkCibUI6XKtqo5PA0zx97DHI8OUyLcFsQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+yyo+wdSPVg1iV2aK49N+QLlbJKRGqSoYQG2qRaag+otRnO+AU
+	7YEbmsoZ0oFNrjtdeYeC6qVDI3Tg8DKKf9e5Le4SWaFPYnc68mUbjZO94h6/zZlR9inKSgcbGgi
+	XKs8xvIvyUA==
+X-Received: from qvax19.prod.google.com ([2002:a05:6214:4153:b0:921:1c72:827b])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:4601:b0:921:5577:a429
+ with SMTP id 6a1803df08f44-9215577a4d9mr422780006d6.6.1795963377035; Sun, 29
+ Nov 2026 06:42:57 -0800 (PST)
+Date: Sun, 29 Nov 2026 09:42:56 -0500
+In-Reply-To: <20261124214025.11603-1-emmaonana18@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,64 +78,75 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261120174341.35873-1-juanagusnicco@gmail.com>
-Message-ID: <willemb.2286e1bb9b8c2@google.com>
-Subject: Re: [PATCH net 0/4] udp: Fix bind conflict check bypasses
+References: <20261124214025.11603-1-emmaonana18@gmail.com>
+Message-ID: <willemb.18c9c8b6e72e4@google.com>
+Subject: Re: [PATCH net-next v7 0/2] selftests: net: veth: propagate check
+ failures to exit status
 From: willemb@google.com
-To: Juan Agustin Niccolini <juanagusnicco@gmail.com>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Willem de Bruijn <willemb@google.com>, 
-	Eric Garver <e@erig.me>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+To: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>, tianyi@cloudflare.com, hangbin.liu@linux.dev
+Cc: kuba@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, bpf@vger.kernel.org, davem@davemloft.net, 
+	edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, shuah@kernel.org, 
+	ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org, 
+	john.fastabend@gmail.com, sdf@fomichev.me, skhan@linuxfoundation.org, 
+	kernel-team@cloudflare.com, tianyi.gao@linux.dev, 
+	Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
 Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-Juan Agustin Niccolini wrote:
-> An unprivileged user can get a UDP socket bound to an address and port
-> that another user's socket holds, in a state bind() would have refused,
-> and receive that socket's datagrams. This series fixes three bugs that
-> allow that and adds a selftest.
+Omokefe Emmanuel Onanaroghene wrote:
+> Four checks in tools/testing/selftests/net/veth.sh report failures
+> without setting ret, allowing the script to exit 0 even when a check
+> fails. Set ret=1 in chk_channels() and the three "bad setting"
+> negative tests identified by Tianyi during review of v2.
 
-> These are sibling vulnerabilities of the TCP one fixed by my
-> commit f675070191f2 ("tcp: Fix the SO_REUSEPORT bind cache admitting a
-> conflicting socket"). The one in patch 1 has the same kind of cause: a
-> SO_REUSEPORT shortcut that lets one matching socket stand for every
-> socket on the port. The other two predate git. All were discovered
-> during an LLM-based audit.
+> Patch 1 fixes the invalid TX channel test, which used nproc + 1
+> to determine an out-of-range value. However, nproc can be lower
+> than num_possible_cpus() when CPU affinity or cpusets restrict
+> a process, meaning the kernel may accept the requested queue count.
+> This could cause false failures on a correctly functioning
+> kernel once the propagation patch makes failures honest.
 
-> Juan Agustin Niccolini (4):
->    udp: Fix bind conflict check stopping at the first reuseport socket
->    udp: Keep the bound device on disconnect unless connect() set it
->    udp: Ignore a connect()-set device in the bind conflict check
->    selftests: net: Add UDP bind conflict tests
+> Use the kernel-reported max_tx + 1 instead, ensuring the
+> attempted value always exceeds the device's supported maximum.
+> Spotted by Sashiko AI review of v2.
 
+> ---
+> v7:
+>    - Fix [1/2] subject numbering, lost in v6's send
+> v6:  
+> https://lore.kernel.org/all/20261124211645.5751-1-emmaonana18@gmail.com/
+>    - Squash the two propagation patches into one  and add
+>      Tianyi's tags.
+> v5:  
+> https://lore.kernel.org/all/20261121182217.4609-1-emmaonana18@gmail.com/
+>    - Retarget to net-next and drop the Fixes tags
+>    - Move the invalid-tx fix first, so no commit in the series can
+>      report a false failure on a correct kernel.
+>    - Fix the subject prefix on the invalid-tx patch, lost in v4's
+>      send.
+> v4:  
+> https://lore.kernel.org/all/20261119003003.40482-1-emmaonana18@gmail.com/
+>    - Patch 2: use if/else instead of "&& { ...; } ||" chains, keep
+>      lines within 80 columns (thanks Tianyi for the review).
+>    - Add patch 3 deriving the invalid tx value from the kernel maximum.
+> v3:  
+> https://lore.kernel.org/all/20261116084107.6675-1-emmaonana18@gmail.com/
+>    - Add Tianyi Gao's Tested-by to patch 1 (thanks!).
+>    - Add patch 2 fixing the remaining three checks.
+> v2:  
+> https://lore.kernel.org/all/20261115214702.50817-1-emmaonana18@gmail.com/
+>    - Correct Fixes tag to 1ec2230fc721.
+> v1:  
+> https://lore.kernel.org/all/20261115212117.48496-1-emmaonana18@gmail.com/
+>    - Initial posting.
 
-No need to fix the pre-existing issues (connect() address narrowing,
-L2TP/IPv6, VRF conflict checks, or the residual ABA window), indeed.
+> Omokefe Emmanuel Onanaroghene (2):
+>    selftests: net: veth: derive invalid-tx test value from kernel max
+>    selftests: net: veth: propagate check failures to exit status
 
-But please respin v2 onto net for the following:
-
-1. Drop Patch 1 and rebase Patches 2-4 onto net: commit d77700039d09
-    ("udp: only quit inuse scan early on identical SO_REUSEPORT
-    sockets") already landed in net with the same fix. Please keep the
-    reuseport_* selftests in Patch 4 (with an updated commit message).
-2. Patch 2: fix the new unlocked sk->sk_userlocks RMW race in
-    __udp_disconnect() for ping/raw/L2TP that Sashiko flagged (which
-    is a regression since __udp_disconnect() previously never wrote
-    sk_userlocks).
-3. Patch 2: address Sashiko's note on the VRF disconnect behavior
-    change (at minimum move it from the "---" notes into the commit
-    message, or preserve/restore the pre-connect ifindex).
-4. Patch 3 (while rebasing): drop the redundant udp_bound_dev_if()
-    calls.
-
--- details
-
-- For (3), see also the parallel patch saving the pre-connect ifindex:
-   https://lore.kernel.org/r/20261124180603.72523-1-dmnk@google.com
-- For (4), sk is being bound under lock_sock(sk), so read
-   sk->sk_bound_dev_if directly, and load udp_bound_dev_if(sk2) once
-   per candidate and pass it to udp_sk_reuseport_match().
+This no longer applies cleanly to current net-next due to recent changes in  
+tools/testing/selftests/net/veth.sh; please rebase and resend while  
+retaining the existing Reviewed-by and Tested-by tags.
 
 --
 
