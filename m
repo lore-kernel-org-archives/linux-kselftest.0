@@ -1,87 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795919970;
-	b=37twMj0B2zN3vgZj/6HFtPS0yRUwOii921Dzzfa+SALBuCGwK6i0UCHNjYKrUXhCoJWv
-	 NZM3LrtpYWY23OD28Shdja5DBBXKspee769SXgMfeC70gKIhdnioVb6eAUl+AHzyXf6/D
-	 CcgWu9Uv6PSboJKPGrniweyjUqOAnvgk0ueva3FoshHiyw0PGnDU1/NMk1nzqx7sAMmir
-	 1h3dppj8VHvomkx3mxbP9IbEJveEs2ZDRpCCVymRrpAk16HGee/+u3FYP9wyb6oOYyxq3
-	 K1Hc3irRtE6ti22Ypn1vhHpIYGOmzh4gVC32idMFw6LfeWXxefol3xUiuQN2MsTas7Q==
+	t=1795923508;
+	b=YB6IyjsaSPHZWYzR4jjEzRZci/EztcdIJnrTYfBqvTnnG+ypx92azlUgr9yUBQKaaW8I
+	 B356mv6G/hWm6JCl9U0PUo6GXg67Dz3k+GnK/xguB0qjkfvn5ziQmdqr4GlhUMeulpz+v
+	 JRV4OzNr1cMSSp/iobpADVCUUcP4/h3vI7lueY9A6dpdhHEZSGUH/yhEXsM4KmFi906Lk
+	 ZADnZbGN+AFS0H2zuhpzwyAupLc/2X0L2KAVm4S1GA7Z8h7sOEBl+G42ojhqbGq+2N9EC
+	 vi/etHiFKhr4ar0exDPBcR7wucFIW3tl2TZ4FAl1BamIkPWNHP4uI0w3jWMAaUTzHcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795919970;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
-	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
-	 X-Virus-Status;
-	bh=f0ef1+cqNWec1X+h1MrMRJK91yBfRKw+I8gcpqcORqY=;
-	b=UP56xp49nx1FGJuL50S92fOwh1ErDtFp2ZncMot91XcXM7bs5A4EamjM8+FFYo7OOITj
-	 +Zj//+84tVBRj/BWJ9EnpTTLyakiXmV7noJDwvn6/9R+nqkB8sDoT/rBz8yFCohCpGKGa
-	 CVCu+hnZc/SdVkAyBZPKYWrSmMosZM6EyNwjgbMX3fkuES3tr4yAw/cY+8tJJsAVZXMgc
-	 dc8vAZKVU5ODRIJpJYk0C4P8HzRM4a2A4VdsBVfcjH6rJmPxFz6PLTOChkAwh90WAmpt+
-	 wGcGpwa640t8R6rpVGVGXBxwodmz3+rNRuISntvC3uFA9CkCvtCR2jDzPwt5Zq9zV7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795923508;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zsNGD1+N8rKRMiXjPHpc5OAXKVMzhLv7AHYUWBEXymc=;
+	b=UD2+G9axNR2gRRDlVrFjbbW0bRYM36pcktOH0A0nfZ4wUwsUFYzVQAYOX11deWCS/Cfm
+	 o4BFe7bCOSf2lzJvsdubNRLBrBqyUzx8Mt584RbJETVTJEbikkIUmqwue8elxxxY4C6ka
+	 ogZsoNcmdMflV/XtmFfoyOOgi6agI61n+hTZPgWwV0q90xO1zc3JEb0MaVALuWriNHzU0
+	 Rp1ge8STO66jLb5Jx6lN9SE/SpLIg268RXhv/g2mF4RQE94r31sRjNChbd4Fj3VNd17CR
+	 1ZF3S68cUiEmjliqKMiJjyC6LcVTNK4ORH2hWTYDrQ/9Q3nuoeFM0HCZRDN1AiosKQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniroma2.it;
-	spf=pass smtp.mailfrom=uniroma2.it;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=bWyPdH2s;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=jRCWl4XY;
-	arc=none smtp.remote-ip=160.80.4.32
-Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E83A0606A323;
-	Sun, 29 Nov 2026 02:39:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E83A0606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZeDNjA40;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 24AB2606A31C;
+	Sun, 29 Nov 2026 03:38:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=bWyPdH2s;
-	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=jRCWl4XY
-Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
-	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6AT2cjhX003114;
-	Sun, 29 Nov 2026 03:38:51 +0100
-Received: from lubuntu-18.04 (unknown [160.80.103.126])
-	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id AC6C61203EC;
-	Sun, 29 Nov 2026 03:38:40 +0100 (CET)
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
-	s=ed201904; t=1795919921; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=f0ef1+cqNWec1X+h1MrMRJK91yBfRKw+I8gcpqcORqY=;
-	b=bWyPdH2sbKSqGDapcnGm5Xvc63jsC8xASTmlTp+S0XZdNAuXL3nRp6zuoj2HbH6zaLo56q
-	C9Ejh+Tc82Yry3Aw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
-	t=1795919921; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=f0ef1+cqNWec1X+h1MrMRJK91yBfRKw+I8gcpqcORqY=;
-	b=jRCWl4XY6HIbLqbRvfPx398l1LJg0UmTeYRQQ0setPdBbH7UsSJ+c8f7I/rSaLI7YS/N9k
-	s/XESdwJYlhY2k/T9C4M9wppWcY4ZYkF2tM5J8dVVj9Jr3F1nbCVnBAN2X1d4qU3ZLuQyl
-	FEa/3ZdyUUxXN42VD2JImIdE0wy32V2bmaxchFMu+rmp0zO6EFAARzF1z1Oi6GdV6A8/hO
-	qR3Dk4AK3OUvK1eW7aN2meduHHPoVqnkZaIr0Bj4IuK9AiFrclUfnDgWvdCMh7Xs8zlstA
-	HDECyrJ5Wbos2U/uAH7dWH+IZ0pLfoG7XLl+FcF5Jblt/xPUg//DTAy7mZsWvQ==
-Date: Sun, 29 Nov 2026 03:38:40 +0100
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
-To: Hangbin Liu <hangbin.liu@linux.dev>
-Cc: "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni
- <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        Shuah Khan
- <shuah@kernel.org>, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-        Hangbin Liu <liuhangbin@kylinos.cn>,
-        Stefano Salsano <stefano.salsano@uniroma2.it>,
-        Andrea Mayer
- <andrea@common-net.org>,
-        Andrea Mayer <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net-next v5 0/5] seg6: add End.X PSP flavor support and
- selftests
-Message-Id: <20261129033840.46dc8c08c460a5d9914ee56f@uniroma2.it>
-In-Reply-To: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
-References: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZeDNjA40
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0AFBB1F00897;
+	Sun, 29 Nov 2026 03:38:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795923507;
+	bh=zsNGD1+N8rKRMiXjPHpc5OAXKVMzhLv7AHYUWBEXymc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZeDNjA40/XSmfaRQ1pD5adwgES5Qd5kp3TE8i9exVFueuzL24sSapJiRU6I4YMhWZ
+	 XQBmpNJTucvRboka+1nnzNLHCkfa5gZuCr0hPFoUk1FzAj8qn6o+B05tfvUCWOJXXa
+	 KKvnuT9fPu1m9u1vyx1fN7Wvq/ysBiQA0MzE5ioXqWN6GBM5DzS3L2YXLFIg0RhJpL
+	 r9WC1OL9dbfEzcugYJoJXCJYSJ/oXuMDMc8EwCt4mfGVS2l7/f+nAWwb01p4C1JvC7
+	 cEyp2KCLv06S8/1WH9a5/aFJqxwaRHISmVYlTvZZKc5jqkf8Nq8ouyWRxLbpEzLGcX
+	 n9xNq6r1+1NCw==
+Date: Sun, 29 Nov 2026 05:38:23 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 00/29] userland: Userland containers
+Message-ID: <awueLxbxjAW3Trqn@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
+ <awuPU1-MMtyDROlE@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -90,41 +85,49 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
-X-Virus-Status: Clean
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awuPU1-MMtyDROlE@kernel.org>
 
-On Thu, 26 Nov 2026 14:27:22 +0800
-Hangbin Liu <hangbin.liu@linux.dev> wrote:
+On Sun, Nov 29, 2026 at 04:35:03AM +0200, Jarkko Sakkinen wrote:
+> On Sun, Nov 29, 2026 at 01:57:39AM +0200, Jarkko Sakkinen wrote:
+> > WIRING
+> > ======
+> > 
+> > Experimental userspace integrations probe userns_set_idmap() and
+> > userland_open() at runtime and fall back to
+> > /proc/<pid>/{setgroups,uid_map,gid_map} and classic namespace cloning on
+> > older kernels:
+> > 
+> > 1. SystemD: atomic ID mapping via userns_set_idmap(), systemd-nspawn
+> >    bootstrap via userland_open(), USERLAND_SHARE_NSFD,
+> >    MOVE_MOUNT_T_MNTNS, and clone3(CLONE_INTO_USERLAND), plus live
+> >    systemd-machined bind mounts and udev device hotplug.
+> >    https://github.com/jarkkojs/systemd/commits/userland
+> > 2. Bubblewrap: opportunistic userns_set_idmap() and direct sandbox mount
+> >    population via userland_open(), FSCONFIG_SET_USERLAND,
+> >    MOVE_MOUNT_T_MNTNS, and clone3(CLONE_INTO_USERLAND) without
+> >    pivot_root().
+> >    https://github.com/jarkkojs/bubblewrap/commits/userland
+> > 3. Podman: opportunistic userns_set_idmap() and a built-in "userland"
+> >    runtime (--runtime=userland, also used opportunistically for default
+> >    pod infra containers) backed by userland_open(), MOVE_MOUNT_T_MNTNS,
+> >    CLONE_INTO_USERLAND, waitid(P_USERLAND), and pidfd_send_signal().
+> >    https://github.com/jarkkojs/podman/commits/userland
+> 
+> Two important pratical consequences:
+> 
+> 1. Userland features can be upgraded gradually across OS stack.
+> 2. Given the self-contained nature of the syscalls, they are relatively
+>    easy to backport e.g., for enterprise kernels.
 
-> This series adds End.X PSP flavor handling in seg6local and extends the
-> SRv6 selftests to cover it.
->
-> Patch 1 splits the final forwarding step out of end_flv8986_core() so
-> RFC8986 flavor logic can be reused outside the End path.
->
-> Patch 2 uses that to add End.X PSP support through the same
-> end_flv8986_core() path.
->
-> Patches 3-4 refactor the PSP selftest setup/cleanup so flavor tests can
-> be added more cleanly.
->
-> Patch 5 adds End.X PSP connectivity coverage and updates the selftest
-> policy parser to accept an explicit action field.
->
-> The goal is to make End.X PSP behavior consistent with End PSP, while
-> keeping the selftest structure easier to extend for later flavors.
->
-> Run all srv6 selftests on debug kernel. All passed without error.
->
-> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-> [snip]
+Also, container upgrades work naturally with this scheme as old and
+new versions can hang to their own userland fd's, and there's proper
+staging before the live state.
 
-Hi Hangbin,
+This type of extreme fluidity made me like David's approach and makes
+me like this even more given vast improvement over that already great
+groundwork.
 
-thanks for the v5. I'm looking at the whole series and I will follow up.
-
-Ciao,
-Andrea
+Br, Jarkko
