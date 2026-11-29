@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795948725;
-	b=sSc4BIBIeRj9iJ+iNNRnhB1gvBRmvCjXTjyaFyV6LB33JbCrO2RTuorIvNwikT0d/TS8
-	 gu6h1/g7P+/uwkASX2DNjfJYAXCgpWV2Okxw4txZHxYbCFgTwJbv0pGgIgsaCSr4/gKyf
-	 K6RiD6Zl/jDoRYwRa4WlPvTJzj1Pt2VwgGIFgHRud+6kPdLKfGDv/t/m+zsaS6cQN0UBq
-	 iDNU0diw9S7SijZqKNpX4poPXxHlG+kV6K7Gez14eRh2XyAck2NHXl7A+7iG4YtDaNk/n
-	 R+bnrsZctvySZI7p/hprTjfjwUMcse1l062U/Mrvcx19i4CaZPX+lZqajYydhDK9W9w==
+	t=1795948727;
+	b=cYeqnbBGnLlcEtiMVwHM8FT97ODijQ5fM43jJsHo4n/xlvE+oYyn4QdBE8R/YzLQRqSv
+	 +PlTAMQSu5YIgGSZDJlS07lU/vpkCgT+UsmVTrU5C7azI1ybuGq/Z8GkaJ0yoHxj3dg4M
+	 9NEttxJ1Tu0eDV15dh3LfvvP69QBmGU3UavtoTycdg44SoLJGjI3HaH6PDp9/xu/aYLN0
+	 p8bESyH12eltDQItHZYZlWFFHnBmtC39x4vX5aQogGdty1FUZrlkb1/gNmzviETy5pBb2
+	 GkGaawiI6jsoqsZEiwZkYJxfPMDMlGF1hS5CblT4SY+vceZ/t2DztyPJ1HiwRXoPG7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795948725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795948727;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=bfGX8KjlUCAbjl9E5dszZ2dOTKXE8RWl3yEfjDXMGD8=;
-	b=Zsln06GE56dPu+DjvmSoe8aGdnHgdgZhrv6vAe8VtT/g6paMwUh7lyfVQznaPdTnpN7B
-	 EB1Au1gEjAho3zEMaMj2OjMJ+PoAdGK6g8F9wuli5JIRjidgJ12wqoUXz4/ogF6ogOgb6
-	 XmmSDH3H728aPBKqbdFRBgNUS95lOVxx+W5aOr4LBS0l/SxeXYZ0veffpYYbtLGh4HKJh
-	 jyz8kwSAmXSH78KqYSl5fj3S/cEUmZwoihl6BHG3iOz3iFci4n1AM6kE8cDN+udShMP3A
-	 y2WiuPjVTMJqYOTBFeQ3EVeHVkcG6WkBwtfPow6ru6tZIYCId6SoxOlgjNvNLro8tFg==
+	bh=ggNJ98+QvgmcQtOlgCbmsQI79LuxBSqpefyFI6Z9/7M=;
+	b=GhFphtyUFrKCtG2pgmmyb/8WEtAKxo4OPF/Dy/0CUESDxzVF5OkFJvNsRYja9O3Gq86j
+	 seuUJbpuNOg+aKdBzJ3+LKK4tC4u69dSblVu6LnwWCyzmRsNvpl73Jv/st+qzWtKTawKR
+	 9VgQd+TVOqAWZCaq5nJrRCTIEpWPesPs+P+TZt8SE9iHrLa4Fpx3k5VeKLvG9aeelL3QT
+	 SUKkoiCBnik2KbpclGijtY9q+nwb1ZuuiwuQW2cmYcj0L3j31Ecj4qU4tRWIf65SetFx3
+	 4h7kLZsTOH4YFW4pTCd0UiWhtevdRMSobMh56b/HOZqzj3rCHzB1D+WxeFkxcJ2A/fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8Gy4TJQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Vppdo/Zu";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD33606A323;
-	Sun, 29 Nov 2026 10:38:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 782CE606A323;
+	Sun, 29 Nov 2026 10:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8Gy4TJQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 097C31F00897;
-	Sun, 29 Nov 2026 10:38:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vppdo/Zu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCE101F00897;
+	Sun, 29 Nov 2026 10:38:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795948725;
-	bh=bfGX8KjlUCAbjl9E5dszZ2dOTKXE8RWl3yEfjDXMGD8=;
+	s=k20260515; t=1795948726;
+	bh=ggNJ98+QvgmcQtOlgCbmsQI79LuxBSqpefyFI6Z9/7M=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=G8Gy4TJQBy7LDKoI88lj4u+tmpKazKtJLtElWvdbQT2qVzGXkgGas1wuXI5yYrNOC
-	 BxrVLd64EgQzaQiUpLC4fI2zRTBRqm1kCOKJhRQlAEsaFvvNwDK2P5TLJxkgDtTqxd
-	 j2tk/Mc90xtm2zeoterAbZZLRkhoS8TLxVI8kX7+E/lsFQzKvfuhR2sYPCqNkdrqBA
-	 3hh+fAWPjAh86nYHtN4QrPZaFOC4BY+z3deMHCza207TmP45gPWtfaE6dQD1sUzNpZ
-	 MuLK+I9bC34sVGiM7OtJXG6Oy5npA4GgDlngS5yfS4uVjYilpYHyL4i4NleCA8YH9Y
-	 L5MoQIDTUpLkA==
-Subject:
- Re: [PATCH net-next v5 01/14] dpll: dpllsim: Add simulated DPLL device driver
+	b=Vppdo/ZuEfV7bUQ6sG/3D3DwPqpVnZSjPiMeWI6J0hiJSIXdtO28cx6ykAaZEQLam
+	 /+4A45pPZWmw2g2Bj9WBvawG1OwUZ2hXA2QLD5YemanOQYcNCmooh2yjKTmy4vwcD5
+	 BMsZ27syS2H11PTvURskPYe66G0tKudKh5IEo4pfIXiPR13rlzIBPMs6PTO17l91BF
+	 t6tB/AxlXWsObhQl7E+nh9LH2tDqFaVMxAuthjR1FXQLtWtw/HwTz91a/UKazZ6bju
+	 /SJOn/KspIz0Hb54EZH1rR8Eur3nH7zfsb4kcET++jlUToeZnS7THYhhTuqkSKpvNs
+	 T8kwLT3UalXVQ==
+Subject: Re: [PATCH net-next v5 02/14] selftests: dpll: add test library and
+ device lifecycle tests
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, ivecera@redhat.com, jiri@nvidia.com,
@@ -50,10 +50,10 @@ Cc: netdev@vger.kernel.org, ivecera@redhat.com, jiri@nvidia.com,
  arkadiusz.kubalewski@intel.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Sun, 29 Nov 2026 10:38:43 +0000
-Message-ID: <179594872350.3146.6237936682428760336@kernel.org>
-In-Reply-To: <20261125090522.3777494-2-poros@redhat.com>
-References: <20261125090522.3777494-2-poros@redhat.com>
+Date: Sun, 29 Nov 2026 10:38:45 +0000
+Message-ID: <179594872531.3146.15166593667750636013@kernel.org>
+In-Reply-To: <20261125090522.3777494-3-poros@redhat.com>
+References: <20261125090522.3777494-3-poros@redhat.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -73,96 +73,113 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The comment on the `registered` field in struct dpllsim_dev
-  (drivers/dpll/dpllsim/dpllsim.h) says the flag is "True while the…
+- [Low] Signal race in dpllsim_create_device()
+  (tools/testing/selftests/drivers/dpll/dpll_lib.sh) that can make a run…
 
 --
 
-dpll: dpllsim: Add simulated DPLL device driver
+selftests: dpll: add test library and device lifecycle tests
 
-This commit adds dpllsim, a driver that provides simulated DPLL devices
-for testing the DPLL subsystem without real hardware. Instances are
-created through configfs, and writing to a live attribute registers or
-unregisters the device with the DPLL core. The device registers as a PPS
-type DPLL with only the mode_get and lock_status_get callbacks.
+This adds a shell library for the DPLL selftests. It wraps the iproute2
+dpll tool and the dpllsim configfs interface. It also adds two scripts:
+dpll_basic.sh checks the mandatory device attributes over netlink, and
+dpll_stress.sh repeatedly creates, deploys and deletes dpllsim devices.
 
-> diff --git a/drivers/dpll/dpllsim/dpllsim.h b/drivers/dpll/dpllsim/dpllsim.h
+> diff --git a/tools/testing/selftests/drivers/dpll/dpll_lib.sh b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
 > new file mode 100644
-> index 0000000000000..0b81bb2f769be
+> index 0000000000000..467527a4343af
 > --- /dev/null
-> +++ b/drivers/dpll/dpllsim/dpllsim.h
+> +++ b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
+> @@ -0,0 +1,446 @@
 
 [ ... ]
 
-> +struct dpllsim_dev {
-> +	struct config_group group;
+> +dpllsim_create_device()
+> +{
+> +	local name=$1
+> +	local clock_id=$2
+> +	local dev_path="$DPLLSIM_CFG/$name"
 > +
-> +	/*
-> +	 * Set from the start of a live transition until the device is
-> +	 * undeployed, written under both the subsystem mutex and @lock.
-> +	 * Freezes the configuration, see dpllsim_dev_frozen().
-> +	 */
-> +	struct dpll_device *dpll;
-> +	dpll_tracker tracker;
-> +	/*
-> +	 * True while the device is registered with the DPLL subsystem,
-> +	 * written under both the subsystem mutex and @lock. This is what
-> +	 * the live attribute reports, see dpllsim_dev_live().
-> +	 */
-> +	bool registered;
+> +	# A directory of that name was left behind by something else and
+> +	# must never be recorded as a device of this run.
+> +	[ -e "$dev_path" ] && return 1
+> +
+> +	# Record the name before the directory exists, so that a cleanup
+> +	# run by a signal between the two still finds it.
+> +	DPLLSIM_CREATED_NAME=$name
+> +	if ! mkdir "$dev_path" 2>/dev/null; then
+> +		DPLLSIM_CREATED_NAME=""
+> +		return 1
+> +	fi
 
 [Severity: Low]
-Is this comment accurate? The flag does not seem to match the DPLL core's
-registered state exactly.
+Can the cleanup handler end up deleting a dpllsim device that this run
+did not create?
 
-In dpllsim_dev_deploy(), dpll_device_register() sets the DPLL_REGISTERED
-mark and sends the create notification. The flag is set only after that:
+The flock in dpll_lib_lock() only serializes the scripts in this
+directory. Other users of the shared dpllsim configfs directory are not
+serialized by it. Examples are a root user working by hand, or a run in
+a container that has its own /run but shares the global configfs.
 
-	err = dpll_device_register(sim->dpll, DPLL_TYPE_PPS,
-				   &dpllsim_dpll_ops, sim);
-	if (err)
-		goto err_put_dpll;
+Suppose such a user creates a directory with the same name between the
+[ -e "$dev_path" ] check and the mkdir. The mkdir then fails with EEXIST.
+DPLLSIM_CREATED_NAME still holds the name in two windows:
 
-	mutex_lock(&sim->lock);
-	sim->registered = true;
-	mutex_unlock(&sim->lock);
+  - between the assignment and the mkdir
+  - after the failed mkdir returns, before DPLLSIM_CREATED_NAME=""
 
-In dpllsim_dev_undeploy(), the flag is cleared first. Only then does
-dpll_device_unregister() send the delete notification and clear
-DPLL_REGISTERED:
+bash runs a pending INT or TERM trap as soon as the foreground command
+finishes. A harness timeout or Ctrl-C in either window runs the trap
+below, and the trap exits before the reset happens:
 
-	scoped_guard(mutex, &sim->lock)
-		sim->registered = false;
-
-	dpll_device_unregister(sim->dpll, &dpllsim_dpll_ops, sim);
-
-dpllsim_dev_live_show() only takes sim->lock. In either window, a reader
-can see live as 0 while a netlink device get still lists the device.
-Later in the series the flag is also set after the pins are registered,
-so the deploy window gets longer.
-
-The changelog says this ordering is intended:
-
-  "it turns 1 only once the whole live transition succeeded and 0 again
-  as the first step of the teardown"
-
-So the code looks fine. Could this comment, and the "Live means
-registered with the DPLL subsystem" comment on dpllsim_dev_live(), say
-instead that the flag means the live transition has completed? That
-covers only part of the time the core has the device registered. The
-later patches in the series leave both comments unchanged.
-
-> +
-> +	/* Guarded by the subsystem mutex */
-> +	u64 clock_id;
+  trap 'trap "" INT TERM; trap - EXIT; cleanup; exit 1' INT TERM
 
 [ ... ]
 
-> +/* Live means registered with the DPLL subsystem */
-> +static inline bool dpllsim_dev_live(const struct dpllsim_dev *sim)
+> diff --git a/tools/testing/selftests/drivers/dpll/dpll_stress.sh b/tools/testing/selftests/drivers/dpll/dpll_stress.sh
+> new file mode 100755
+> index 0000000000000..2c60ac9faefda
+> --- /dev/null
+> +++ b/tools/testing/selftests/drivers/dpll/dpll_stress.sh
+> @@ -0,0 +1,201 @@
+
+[ ... ]
+
+> +cleanup()
 > +{
-> +	return sim->registered;
+> +	# A second signal must not abort the teardown half way.
+> +	trap '' INT TERM
+> +
+> +	local dev
+> +
+> +	for dev in "${CREATED_DEVICES[@]}"; do
+> +		dpllsim_delete_device "$dev" ||
+> +			log_info "cannot delete device $dev"
+> +	done
+> +	# The device whose creation a signal interrupted is recorded by the
+> +	# library alone, a double delete of a tracked one is harmless.
+> +	if [ -n "$DPLLSIM_CREATED_NAME" ]; then
+> +		dpllsim_delete_device "$DPLLSIM_CREATED_NAME" ||
+> +			log_info "cannot delete device $DPLLSIM_CREATED_NAME"
+> +	fi
+> +	dpll_lib_cleanup
 > +}
+
+[Severity: Low]
+In that case, dpllsim_delete_device() here finds the other user's
+directory and writes 0 to its live attribute. That unregisters the device
+from the DPLL core, and the directory is then removed with rmdir.
+
+cleanup() in dpll_basic.sh does the same, reached through
+dpllsim_setup_standard_device()->dpllsim_create_device().
+
+The v4 changelog says a directory that existed before must never be
+recorded as a device of the run. Doesn't recording the name before an
+mkdir that can fail leave a window where the record points at a directory
+this run did not create?
+
+The window is narrow. It needs another root user to create the exact
+std/st/cycle name that was just picked, and a signal at the same moment.
 
 [ ... ]
 
