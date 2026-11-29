@@ -1,101 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795930087;
-	b=w8NEHJVC0nN8bTGkNqF6520kD+bQu2Ws3MAjFITcO9MEp0nu3nsUp7Ts4RR5X3YtrNcv
-	 VuyuYbZPf3JMFnL6Ivq+F2VVKzT4cHSBWe922f7uJO+KO/7fLdUma6QxCWTT23mOmEJba
-	 DfzapN31nExQnZiqdaSlIXkbmtQbf2YSWFxw3uWqd4cmdv/SaxADFYZRstyMJef0+hxS0
-	 mIouanRMVUmT9jqAraLgryCMWLAby4HJMblTwj2GCB4kG4P8CMDqb45VGW7u57iK0/8Cr
-	 W53MSyHwstFTZRx91tZDMQEtWFvndTGZv7+CSxksM9+PQ7gXt9J25xayJfhbbU/D4eA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795930087;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795943688;
+	b=x10qsDlu5Ec+Mhwk83W+VzGYYMapUwW9djV3pm12cnmAj7I0lFLmKladgVuauDDDSxeK
+	 AKX3AGXmu8sLzHmne9loecGnAlpCKIKEpQsK77FLsZyOdiKDRks1CeuM6Mr12uez5F6e7
+	 XfZqbCNVIbyCJPVfn3vQ8pC4E7d3xugf8saA1CvssKlnGTbdcCGbSjaZ0H6XByXJe9RWx
+	 bqHoe7h4oVMKOby9/9kKpGJN/Nw8iVRNCuSsb5n6/vZa8BljMLR5T0KuyXVKzbHTm8JGI
+	 ytOK2dmeYnt5GEIRKSvi22HVYn8aM1M0ODCYzjiumTov6SosQUHoUeZBsL0aCo5l+4w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795943688;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=x2CE+Szs28RApEkk9/gwwaft2pFwROYv6bYW6bx/52A=;
-	b=pXAUSDv8es/FqfDjpg2Q0xeVEf14vTGnQnu4lRQxY1ZBg88o4yoLbIzIoZU949HVMNxL
-	 285Ju/j1m072vVDG75ImGZ7wlelHHM5EQNwPuZfmWAXZHA1D/aG+MlnszfiMROggxWdOm
-	 RaZiR05n070f+g+Bnc4sAgs2E0rX854L3Q00u1RFOzkgHswUxRvYAVkFIKKObfMEYn1kI
-	 wvr+iZUwxOig6H5maQUkTKHtkg3diPFU3eWNzH9aj+K8XqRXzDmrjcU29rqBiFy/rBk5b
-	 +NVn3Ib+JRiYV+Gk1JM9nEgtXs8vKjEEtp3LMfYuAXSwA7vh1ys0G8/v1W4i8QE8AgA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=brainfault.org;
-	spf=none smtp.mailfrom=brainfault.org;
-	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=tPlTZuKU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:X-Clacks-Overhead:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=It8B+x80W/Q4h45QFehD6P0NALbSAyr5/GjV43PIxGs=;
+	b=ksVNNUdMg58TRpEJFSNV67u+Pl+2JmSuI8zkn9VJyK4H1smeB5Ks786p/lwmkWIVbN0a
+	 jRWO5v34O6STDnIJaGp/xdhF8LsE1U2ntyF2A3p+Ib2gTWpsY6gHFJhOrsSlnOOQeWYbj
+	 ghkXmkuSHoLAaLEZJ0qsBDaTA61QK7+nrGlQALPbJt2B+IYfwqIwufteu4tBt5RkAOY8t
+	 sj7AH/PDpbLjpRgRac6Qd8egV9qzepyDSpJCaITUTtnvgDTIH2Z5ZVt51u+L86W4euaU4
+	 hxhtmEyhzEBdzrBwLU2+MpuqA9ASe8Tsj828FxKL6KRwT4eqX7AdaIC6DaKsDQ/waaw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ingeniumdigital.com;
+	spf=pass smtp.mailfrom=ingeniumdigital.com;
+	dkim=pass header.d=ingeniumdigital.com header.i=@ingeniumdigital.com header.a=rsa-sha256 header.s=google header.b=Dd+QylJy;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 154A9606A323
-	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 05:28:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 154A9606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A178D606A338
+	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 09:14:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A178D606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ingeniumdigital.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ingeniumdigital.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=tPlTZuKU
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso4263581f8f.1
-        for <linux-kselftest@vger.kernel.org>; Sat, 28 Nov 2026 21:28:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795930085; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BRWhXnJaF8K5qAr+E892GVWC2HZ/6BuX7JYIy4K14el6T5iOFeY52l84BuZZqXkOdc
-         /EWJPIBSC2wPHQPWX3ZfLcA91DB/TIcCbJM9dmx/j1TP1uSn/Y5tXxP00YRufbVFv35Y
-         X186sUWtFPVDK7YQ6WBM+rHMPZObVWkWUzK9QrNeVVftxye9KFYzRNw7q1UsSRJdd+De
-         6eNoPYpIyTuh/ZyKJsrukKkXllxufY7lkusTSvHIuiyvmiDCoc8MIEs+k1xQU9Xni20P
-         8EjJMhRzHm27q2pYe3eDpxPNxTEoJG0WklBiqHMghf7fcPRfkmWpSoCbpTVzZWb15cHw
-         JRkQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=x2CE+Szs28RApEkk9/gwwaft2pFwROYv6bYW6bx/52A=;
-        fh=pgS4F0sYdLWNJpucv+ZlBk9eZofY96l6uzBGO3Wij7g=;
-        b=rIrDpZcaDm72YYzeQcgN2sjl8s7cGu7dar6TmpYucmEBhFjvn+/9iVnOnjJf4a9URO
-         Vpjzx5LDfqtOEMEqETZf7BysnteRJoV83j6k+5CmTOcmZwcnM+3hXxrz7VMTegoKwDES
-         m746zH0gpoKBremDm93kuxJgf+oqiit/8Wi91iEKdPXjFxOKtHcEtHg7pL+1vSliOH7y
-         M1ma8SmM/kHlGuuhu/fYJFVccz+xAURYCy1DGL0lvxgm6fQGmGAxgJg6eh3bI2QBo8qA
-         Ah5jlm7zVBCI2rBDhi6ip+ZF7+dSu/kbP1VY9/XU9R1aluL/JqXbue59mzX0Q4QCp5Cn
-         aX2w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=ingeniumdigital.com header.i=@ingeniumdigital.com header.a=rsa-sha256 header.s=google header.b=Dd+QylJy
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so6051030b3a.3
+        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 01:14:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1795930085; x=1796534885; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=x2CE+Szs28RApEkk9/gwwaft2pFwROYv6bYW6bx/52A=;
-        b=tPlTZuKUS29QaobwKT16PP5N+ilI8gRS6fMNqGkdQgKcg8omCiWm30ZtT2W0z+bIDD
-         /Z8FLES9ETJqiqHNrbB1cvUPgu6vpaz5svYFI5wXDnSG0pPpHzCkdiOoLhonsc1Fg0rj
-         eZEPwWtLCWhUglpHALH8ApFYYcZMrcAtZXH66REz2CWvx5+eC9Y8NnV5z/1eVLjnQJgS
-         iI3rxkAQ35WQcB19jYC65c7H3JxibL/HB8ExHN+i+d+05HcN2TV3tXlXWFn3YT0mWbIu
-         lefOj3t6ZfEU0l4acVT1lFWcrZJ0OWsNJEl6T2hY7nWlE5rPjZ5fioJ5zx5awwk2t5AJ
-         tFYg==
+        d=ingeniumdigital.com; s=google; t=1795943687; x=1796548487; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=It8B+x80W/Q4h45QFehD6P0NALbSAyr5/GjV43PIxGs=;
+        b=Dd+QylJy5AXByxJKdAubJ2Fvc0Co0LJVr59WJ4+dOQH/KEodEN3Vubi+TJhgNnoUs0
+         3FPz5mf0JctcnnMRdFsrTzQTurNjVFy5/hg4DTbYOg3VfeQthMFUOghaZUU0W9Lv6YtA
+         Qj5umlCIelp0PPg9KuxgALp+aK7fYg+FFAFSSq0vdaFFhzZsPbq5DBru+RSvJPoZObR7
+         uTH13LqZ211t6e+BvRurssGRFsuNp5ap6E6O9l7D9SvnM/2rD6zVnfKiLHcvY0Ch4Xpm
+         5/YYWvIfglgi4H/962tXln9+T4N/vdIXBajbZoJrlNQYrGqJMFzwlYGIGv05WqziIdAv
+         6z3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795930085; x=1796534885;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x2CE+Szs28RApEkk9/gwwaft2pFwROYv6bYW6bx/52A=;
-        b=fBiwiwYoG2Ke2mMX07SqLmVYd/B7Hx0ktHoCzjHDr54RZIKkPmRLDX4eugkv0TqYFu
-         xN17dQ+Ag8T5Wdhp+K5iUyaIQ08BhMBb423IL9U+V7F0mRLZ/Tjnk+jrD6Sbsi/zVZQ6
-         A+ioLg+MDdSO3f4ipIHeJByhckOFBVLWhbQTQPD4CFr9h50VIkYUGyhOM5nRhfDXgsGP
-         5K2yeS8SxpSZRwD5IqIv4pzymmd31jU3+/SiXt1/sXfQT9OhWNE8vNFX9Ho/k+mYkpm0
-         HFVWWQlrKov0dA5RQFpnXS7FeMwFwrjfffihupXkzNg6rCHtyAFw9ZywaQfFZubDCvMr
-         hYiw==
-X-Forwarded-Encrypted: i=1; AL+hErGmv+iIOTMAkVKsltNENchUCuKn48KqNntl280NgbyHAt8J9ejnpbsMKuLL5Q4pKt4FJy/l8Jjt7Gr9XEbogVo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8W89mpwRTGtiwfdwaukhN3/XEMl0AsiGCPSGQlEmqZncAZMWQ3
-	/AEMxiQek17xRRdukUyEIbT/biomVSjc1UipK043VQhNdbBgZr4rv2/yq9nvqzez6fOBIFY2P/O
-	I0YgzH4PU+I/6p8DUl8b3+wWmFZ8RUDfpIK2fs9hlPg==
-X-Gm-Gg: AZFdTZf0EhZYcq6rJqihclUQRbaI8FnkbWbFYB6dhqB4KsER9WFRwZqddnEEcvP5VtW
-	UiyBDbxi+slwhKjIiN2Xk6S031lTYHWVn6JQeCfL9MsCDGBT6F/9pNMXF5tKCbqNGvWMK/mYrPy
-	4KAZSs7t7fCw9eHAIv3ummI5QLlsafY4KxLepleZsGl+cqzuH7MiF564EZ0sqSVQg/fddIqJkCi
-	yLBb7lbOkRPqiyHhzzOhBzIygEWz1CxFVosm6+P6CZXX95ZNnwem4KsEvTCpe8Up1FTerr/MsEB
-	DRwrAC9sr6DtMqHqt9rU564k8UB0qoRVkVeyEELVH5tcbx/yT/CQEUjWgP6eLL+zXvUpkav9kQj
-	MTUs/Fgroe7dmsZ4I3YPU705Al28xKOFwCWg1FVWZYK+UYXXjmBa0CYDluI8mYAmBaXbebOzS2J
-	EhZEWHFRI8WWXnu/IANII/X8807J5DwXkJrvI3su+Ld3XM/2qlP4sPDlJZ
-X-Received: by 2002:a05:6000:2906:b0:4a3:777a:a964 with SMTP id
- ffacd0b85a97d-4aba58de987mr58927214f8f.0.1795930085440; Sat, 28 Nov 2026
- 21:28:05 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795943687; x=1796548487;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=It8B+x80W/Q4h45QFehD6P0NALbSAyr5/GjV43PIxGs=;
+        b=hdwe1u0E2V1zP/1hOqA16XYhQyqAs1PuMs1Vi7qJ2qRletODWYPQher7hLI/eccWNp
+         0G8iGIEfp95opF+Jk68TIzwyr+ZC8267jd6Zc+0RmTE/ILVMWi/nnwt0CBCv6+Pd9a6A
+         nf5n3Sy7Mp8tz1YvGSheyFc0/4MoU+34M5glN/k2elSnfPEU0oHuKJK3AVu3+vRk8LMK
+         2FY5J5hXiEPq39wrG/eKPkrGyqcUKJojIMvIjQ2oIEdxNJUQ7KQqnRQGZSJfic1Z3mGF
+         FDm8W1NNf+AqS9Iuht3/uMwDWgTI7vVwUE610MhKf2sx6B9yJfuLI462tdZcUPZeSup2
+         rrIw==
+X-Forwarded-Encrypted: i=1; AL+hErGVV+/FydWcL5ARFbVoEMI9ygs/KO+eaEW7Glrh6VzXxkI9KomCoD4gY1pAQc++a05eS3ZbHEexgsJ3rbxvhg8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+b81XuxzI1A88aCJwcFO3P0nTIlYoas4efUS2PIjxomhuPYg9e
+	Z3JSH0Nb2P5INBPW5s8vI0F7TxBmw22eDsA+aa//yBKFmq26s/nACpMqxTeNXUdrIQ==
+X-Gm-Gg: AZFdTZdQirKh9DLn2GP6asgHzTwWRpX3whUQ04S91pUrPh5QWk5cGVVxWIdDkO1AvL/
+	5pT5L7XGMBbJLiBJdugmYe6TCJoPlB+a08SL+ucp/ux8kocr7DQ68Kl4ewcIxZhw2YH7mhW4tAf
+	kmzqzO+JiHeruA2ycF3xtKyeTSxhZHuQ2pxDIrRcVRMk+OaF9inpxVtEvz3jTtn/HaRN2/qK2Jy
+	meGvGluBxhAtsRaJ7F+QML7rHTvg2cdLz7hZgy6LHZ4MbwR/F/ts66dApyyjDgpmM5TgDzLi4lR
+	NcmzhVxXYj2hpsG90c/dwKRmQXGgOUtnRmhUGYmnfrHkneRTZfaJyP5Y3lifDYtHUWkScmKyYCh
+	nysfWpWFPOFNyedAWd3BXyicGjzraXYfzK9FCbs5ysec3f/dHEvD+AdKoYmXMqKEZuqH+tG3tFb
+	azwNYOot5G5vx/+4aSv9/FEefGgqz2gFlUGlnRQDqQwIsSvAsqksZ4ukpPRLvodBuwLhPCy847s
+	hbgrG00ixdDGdoZnMv8g2CkHeULkd6I3+i0tVQAx93V3gUCx741iYCWB+lpZm+s1QVpzHQVt0HP
+	tNw2IcMrcQrf9iHNGTRO7uEOVG5iyzWVoEcTdAMePC0NnE/2
+X-Received: by 2002:a05:6a00:2e11:b0:892:e080:4edb with SMTP id d2e1a72fcca58-8c87d51d38amr30257363b3a.60.1795943686573;
+        Sun, 29 Nov 2026 01:14:46 -0800 (PST)
+Received: from ?IPV6:2001:8003:8802:7000::9c4? ([2001:8003:8802:7000::9c4])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873f11da2sm15054348b3a.55.2026.11.29.01.14.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 01:14:46 -0800 (PST)
+Message-ID: <ea921655-5095-4be3-a734-5e18fb085466@ingeniumdigital.com>
+Date: Sun, 29 Nov 2026 17:14:40 +0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,156 +91,83 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <OSQPR01MB63265385597FE472C4209353C2602@OSQPR01MB6326.apcprd01.prod.exchangelabs.com>
-In-Reply-To: <OSQPR01MB63265385597FE472C4209353C2602@OSQPR01MB6326.apcprd01.prod.exchangelabs.com>
-From: Anup Patel <anup@brainfault.org>
-Date: Sun, 29 Nov 2026 10:57:53 +0530
-X-Gm-Features: Aa3M54rW7Q9V6BD_mvxCU9PzCBB7X6o8Y197f4Rn4h1YUuvvQsbebK3q5w-UfD4
-Message-ID: <CAAhSdy1XFMQDja52KKYA9VOfQ313PdMSYFBPaxjXwL_rXBT-fA@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/3] RISC-V: KVM: Preserve resident guest Vector state
-To: Andy Chiu <tchiu@tenstorrent.com>
-Cc: Atish Patra <atish.patra@linux.dev>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	Paul Walmsley <pjw@kernel.org>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
-	kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, Xiaochun Yu <yxcnew@outlook.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 2/2] mm/damon/Kconfig: clarify kunit scope of kunit
+ configs
+To: SJ Park <sj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Brendan Higgins <brendan.higgins@linux.dev>,
+ David Gow <davidgow@davidgow.net>, damon@lists.linux.dev,
+ kunit-dev@googlegroups.com, linux-kselftest@vger.kernel.org,
+ linux-mm@kvack.org
+References: <20261128230153.590355-1-sj@kernel.org>
+ <20261128230153.590355-3-sj@kernel.org>
+From: David Gow <david@ingeniumdigital.com>
+Content-Language: fr
+X-Clacks-Overhead: GNU Terry Pratchett
+In-Reply-To: <20261128230153.590355-3-sj@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Andy,
+Le 29/11/2026 à 7:01 AM, 'SJ Park' via KUnit Development a écrit :
+> The prompts for DAMON kunit configs are not clearly saying it is for
+> kunit tests.  DAMON_KUNIT_TEST is only for the core layer, but the help
+> message is not clarifying that.  Clarify those.
+> 
+> Signed-off-by: SJ Park <sj@kernel.org>
+> ---
 
-On Tue, Oct 27, 2026 at 6:52=E2=80=AFPM slack up <yxcnew@outlook.com> wrote=
-:
->
-> From: Xiaochun Yu <yxcnew@outlook.com>
->
-> kvm_arch_vcpu_put() saves the guest Vector state and restores the host
-> register file. A later vCPU load on the same hart saves the host again an=
-d
-> requests a full guest restore, even when no host user touched the Vector
-> data registers in between.
->
-> This RFC keeps the guest Vector register file resident across a vCPU
-> put/load pair when it is safe to do so. A matching load restores only the
-> control CSRs; all uncertain cases retain the existing full-restore path.
->
-> The series is intentionally conservative:
->
-> - every dirty vCPU put still saves the guest state, so guest memory remai=
-ns
->   authoritative for migration and userspace access;
-> - a per-hart owner records an opaque vCPU identity, an allocation cookie =
-and a
->   state generation, without retaining a dereferenceable vCPU pointer;
-> - task Vector save/restore/discard, kernel-mode Vector use, preemptible k=
-ernel
->   Vector task resume and CPU state changes invalidate a resident guest be=
-fore
->   the registers can be reused;
-> - reset, dirty saves and KVM_SET_ONE_REG advance the generation;
-> - KVM_SET_ONE_REG advances the generation before copy_from_user(), becaus=
-e a
->   partial copy can modify the destination and still return EFAULT;
-> - the optimization is guarded by a read-only module parameter and default=
-s to
->   disabled. The generic invalidation sites are guarded by a static key.
->
-> Patch 1 establishes the generic invalidation boundary without changing KV=
-M
-> behavior. Patch 2 adds the owner tracking, CSR-only restore and tracepoin=
-ts.
-> Patch 3 adds focused lifetime, ONE_REG and partial-fault regression tests=
-.
->
-> This series currently depends on the separately posted build fix:
->
->   Message-ID: <OSQPR01MB6326DDE9C2F390EA3F0F444EC2662@OSQPR01MB6326.apcpr=
-d01.prod.exchangelabs.com>
->   Link: https://lore.kernel.org/all/OSQPR01MB6326DDE9C2F390EA3F0F444EC266=
-2@OSQPR01MB6326.apcprd01.prod.exchangelabs.com/
->
-> Ze Huang <ze.huang@oss.qualcomm.com> independently tested that prerequisi=
-te
-> with GCC 16.2.1 and Clang 23.1.3 and supplied a Tested-by tag in this rep=
-ly:
->
->   Link: https://lore.kernel.org/all/DMCBQSJ0B22A.2TDXAXPJNPZL2@oss.qualco=
-mm.com/
->
-> Validation on Torvalds master 21a7f44fd076:
->
-> - CONFIG_RISCV_ISA_V=3Dy, CONFIG_KVM=3Dm: full Image + modules build;
-> - CONFIG_RISCV_ISA_V=3Dn, CONFIG_KVM=3Dm: full Image + modules build;
-> - lifetime, ONE_REG and partial-fault tests pass with the fast path disab=
-led
->   and enabled;
-> - nested KVM/RVV smoke passes 3/3 with the fast path enabled;
-> - the smoke trace recorded 785 owner hits, 784 CSR-only restores and eigh=
-t
->   conservative full fallbacks, with no trace-buffer overwrite;
-> - no emergency, alert, critical or error messages were present in dmesg.
->
-> Development note: OpenAI Codex was used in an extended interactive sessio=
-n to
-> assist with source analysis, implementation and selftest drafting, experi=
-ment
-> orchestration, patch review and changelog preparation. The prompts focuse=
-d on
-> modeling per-hart ownership as a cache-validity problem, enumerating Vect=
-or
-> register invalidation boundaries, reproducing partial KVM_SET_ONE_REG wri=
-tes
-> and reviewing the resulting patches. The build and runtime results above =
-were
-> collected from the stated test environment rather than inferred by the mo=
-del.
->
-> The nested QEMU result demonstrates functional behavior and event counts =
-only;
-> it is not presented as a performance result. Hardware performance measure=
-ment
-> remains future work.
->
-> Feedback is especially welcome on whether the generic invalidation callba=
-ck is
-> an acceptable RISC-V Vector/KVM boundary, whether the default-off module
-> parameter is useful for the first version, and whether the behavior patch
-> should be split further after the interface direction is agreed.
->
-> Xiaochun Yu (3):
->   riscv: vector: Add a guest owner invalidation hook
->   RISC-V: KVM: Preserve guest Vector state across vCPU put/load
->   KVM: riscv: selftests: Add Vector owner regression tests
->
->  arch/riscv/include/asm/kvm_host.h             |   4 +
->  arch/riscv/include/asm/kvm_vcpu_vector.h      |  54 +++-
->  arch/riscv/include/asm/processor.h            |   1 +
->  arch/riscv/include/asm/vector.h               |  31 +++
->  arch/riscv/kernel/kernel_mode_vector.c        |  38 +++
->  arch/riscv/kvm/trace.h                        |  98 +++++++
->  arch/riscv/kvm/vcpu.c                         |  54 +++-
->  arch/riscv/kvm/vcpu_vector.c                  | 252 +++++++++++++++++-
->  tools/testing/selftests/kvm/Makefile.kvm      |   3 +
->  .../kvm/riscv/vector_owner_fault_test.c       | 147 ++++++++++
->  .../kvm/riscv/vector_owner_lifetime_test.c    | 127 +++++++++
->  .../kvm/riscv/vector_owner_onereg_test.c      | 191 +++++++++++++
->  12 files changed, 976 insertions(+), 24 deletions(-)
->  create mode 100644 tools/testing/selftests/kvm/riscv/vector_owner_fault_=
-test.c
->  create mode 100644 tools/testing/selftests/kvm/riscv/vector_owner_lifeti=
-me_test.c
->  create mode 100644 tools/testing/selftests/kvm/riscv/vector_owner_onereg=
-_test.c
->
->
-> base-commit: 21a7f44fd0765fcc5194130b28767786eba1d1e7
-> prerequisite-patch-id: 370f0468ecd4354950ab075162058e4b7c31768b
-> --
-> 2.43.0
+Acked-by: David Gow <david@davidgow.net>
 
-We need more reviews on this one. Can you please have a look at this series=
- ?
+Cheers,
+-- David
 
-Regards,
-Anup
+>  mm/damon/Kconfig | 10 +++++-----
+>  1 file changed, 5 insertions(+), 5 deletions(-)
+> 
+> diff --git a/mm/damon/Kconfig b/mm/damon/Kconfig
+> index 651b4fd1a844..7054fc8f3196 100644
+> --- a/mm/damon/Kconfig
+> +++ b/mm/damon/Kconfig
+> @@ -23,11 +23,11 @@ config DAMON_DEBUG_SANITY
+>  	  If unsure, say N.
+>  
+>  config DAMON_KUNIT_TEST
+> -	bool "Test for damon" if !KUNIT_ALL_TESTS
+> +	bool "Kunit tests for DAMON core" if !KUNIT_ALL_TESTS
+>  	depends on DAMON && KUNIT=y
+>  	default KUNIT_ALL_TESTS
+>  	help
+> -	  This builds the DAMON Kunit test suite.
+> +	  This builds the DAMON Kunit test suite for DAMON core.
+>  
+>  	  For more information on KUnit and unit tests in general, please refer
+>  	  to the KUnit documentation.
+> @@ -53,7 +53,7 @@ config DAMON_PADDR
+>  	  physical address space.
+>  
+>  config DAMON_VADDR_KUNIT_TEST
+> -	bool "Test for DAMON operations" if !KUNIT_ALL_TESTS
+> +	bool "KUnit tests for DAMON virtual address operations" if !KUNIT_ALL_TESTS
+>  	depends on DAMON_VADDR && KUNIT=y
+>  	default KUNIT_ALL_TESTS
+>  	help
+> @@ -65,7 +65,7 @@ config DAMON_VADDR_KUNIT_TEST
+>  	  If unsure, say N.
+>  
+>  config DAMON_PADDR_KUNIT_TEST
+> -	bool "Tets for DAMON physical address operations" if !KUNIT_ALL_TESTS
+> +	bool "KUnit tests for DAMON physical address operations" if !KUNIT_ALL_TESTS
+>  	depends on DAMON_PADDR && KUNIT=y
+>  	default KUNIT_ALL_TESTS
+>  	help
+> @@ -85,7 +85,7 @@ config DAMON_SYSFS
+>  	  the interface for data access/attribute monitoring and operations.
+>  
+>  config DAMON_SYSFS_KUNIT_TEST
+> -	bool "Test for damon sysfs interface" if !KUNIT_ALL_TESTS
+> +	bool "KUnit tests for DAMON sysfs interface" if !KUNIT_ALL_TESTS
+>  	depends on DAMON_SYSFS && KUNIT=y
+>  	default KUNIT_ALL_TESTS
+>  	help
+
