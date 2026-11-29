@@ -1,58 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795955220;
-	b=RZgZ6vvAws5oYgr9+4bW9hCSLIX/ki3YOuERlSRctrEaUj+7vu/Os4TuO3xOKNbexBUt
-	 O5IS+FZ5W/BGjYvZLqGmOfar2oyOnz+PSJcYcTtPnsy6o1e8mlvulgcQbfli4omghjFV4
-	 dSMUw6xlgdi59DbcVkmBBfjbP0NwpMd6gu6KQTaLhBoF3YuHWIivnzzHchfDkT593jjAS
-	 IqWw42wv7lvUnpc9FFlnoElBNES9CL+WRToCs0xwhJruXw0Io4TLZ51Xrrw941Q/sk/bT
-	 zdNgX7JMjLrhN2nS1itMxZ3s+0rXMBQzoXes3BBuv7LqaEbvW1PExEyAKp01eYx+0sg==
+	t=1795956770;
+	b=ZJw1yC2T15kKz5Q03XbvRv2Cn8djjOBOfX3cNhEC4TnaePJWoI0QGRjlrbeQXohgDpG4
+	 aCpb1Rp0SMKL+T4oUpC1RGjdnNYd5O1wz8NxkgwLwEIABaCjmC3CMkha8HpThexwOTlls
+	 KIIWfWWxADQkKPd/xHhr1JWE1rL0D/rQ0aET4KZMtg/1qZTFqo01LjFZzrnnCyRP3fOK0
+	 8TEL5n5gSh4EIWvwvNzfUNkaW0Ewe7/ayHibEo+LUx9YKgsvh9l21T9mN2AftJ/qcO6jh
+	 tbOhMzr/YpeT7ruaphKdGrjPnSO0IZU04lon8SVWbQtEvYG9qvwmFoxVWee2QYJVPrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795955220;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=0e5pVdaxjEHhkBKJrdqkyF+H4NJQZyZk8mivrI9/4Zc=;
-	b=jkOPctGd2C+8aWgkngrGJh5qfqNtxf2VOBRZrOJGH2rJVNVd8oKjjr2p/B/rEBuNSkbq
-	 l61I6h4rEQWGusLJ0QkPjB7hJLbgDqhq7FShOtxGjGwlkHWXQuU/3k5p0KdrPoFxS7lB3
-	 MoI6F3KIWIhi6GxL0XhFJv8It/wibTfDSylSss+XTwzNS39qQ9frIFoDfdlY3A5P6TAYY
-	 kzfFaBI7aYuw8YksoQV6W4zPDSAtePXDl7jf/ZTkQHgK96ibJm4fIeAX1zviMikZfVgSJ
-	 4kcAa58wnH1zjvBU+na7ao3Jg6o4qyq6GsHLs9ojOidjtom85JmasmQ3wQ5qn381PuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795956770;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=Ox4aQ7Btap42TAuuLAk53ChRnniVZuF+I/2NXX6vmdk=;
+	b=ip2axgwk9jNx8VSnIldh+8Cogb8JHrfo5o4kgX5b7MS+/RwasRoLuABj+ofP/8ejHnBt
+	 EslnHXI0Op/afcB5PkSc3AGf/UZQrrun2fZX4SfezEH1fLOLQ47r7IQnVNdQNk/1Xm27z
+	 iKRcFu6GBX6emk3aXDhixqbBSQUadTNidlR98HuHZbVcJteD9O3cefuFM0RN2gwiIgvqS
+	 HUeRnRAlz3+3877uPEIe2rvuFqT4KASfylBgyOTCz+uuemo2XvSA1dLvgJ0C9LVCIJdKX
+	 CzLBXeBpcg/NS7ZaU4EJKj/n9MVLjTq9n6vaObGD0aCIeYm5a6WMdoMU5z8dP29sUjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lkBxGVFW;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGwDfSOf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1CB606A332
-	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 12:26:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E1CB606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9694F606A31C;
+	Sun, 29 Nov 2026 12:52:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lkBxGVFW
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id BE9704E417F4;
-	Sun, 29 Nov 2026 12:26:50 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 750326075F;
-	Sun, 29 Nov 2026 12:26:50 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8556311EA0453;
-	Sun, 29 Nov 2026 13:26:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1795955209; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=0e5pVdaxjEHhkBKJrdqkyF+H4NJQZyZk8mivrI9/4Zc=;
-	b=lkBxGVFWmWi2bZ/NCK57/dvHZXpWwNh2Atdy0+hAOysksVxqpxVcXJ7fVxinJlwKkOVt+M
-	X4C+1gEES3g4+edpdIOKt21A3ATWntEF+oZwEt+hfd0ZJUC8N+oqoq1LYs/UXXV8WXaYkc
-	dI7ZWvq5z4sq3ObzxibbO0gSV+WbXxGbPGBL9PtTIBUxnP77JxOKnfFaahMKrNtCbYGd+x
-	n2xsn+sOWfrRV+1T06zu6b/8jn0bipdOdlIgyUARnxFizJiyzheEEYL4uJHpEEsX5jBreD
-	iflrxONmqrDqcdWA7BTFI/xq1r9Ma490CNWp1FPNuMva8O5JchEXymcfkGnLqw==
-Message-ID: <10030baf-4e67-43df-b7bf-f3471c5c96a8@bootlin.com>
-Date: Sun, 29 Nov 2026 13:26:34 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGwDfSOf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 462241F000C1;
+	Sun, 29 Nov 2026 12:52:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795956770;
+	bh=Ox4aQ7Btap42TAuuLAk53ChRnniVZuF+I/2NXX6vmdk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AGwDfSOfkbsfPUgkYC4XimpOuEOv36Fi8Q41g6AtUuUF6IGfsXSVnpU4/GR5tac2P
+	 nhEWv7w79UY0ylF8GikaJWxsde7VRW2uAlEMsqyLld/zrNPjClJRYlJbpDPqrOHMKD
+	 LnsG8r0V8LrwostOjn0CHArDsq/+pI5IkcdEpCUtJ86jXGJLiYnNbJx9UJxLJuKD0M
+	 2JA4QOTH8HobC5zHvjGiOiU/QVEkashyTKIuXr1V1DoWE/HIiLX4QJbVrZx+8nl95G
+	 +Y4r5Un7lZ9IEUeBzIx27RDYFyhLq91AIOfFZ25JcC8j6ai8Nw1V566Z8YA/J1oP2x
+	 TOLOvD7vxCyEQ==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id AAEE23499AB9; Sun, 29 Nov 2026 12:52:46 +0000 (GMT)
+Date: Sun, 29 Nov 2026 12:52:46 +0000
+From: Mark Brown <broonie@kernel.org>
+To: David Gow <david@davidgow.net>
+Cc: Simon Trimmer <simont@opensource.cirrus.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Richard Fitzgerald <rf@opensource.cirrus.com>,
+	Brendan Higgins <brendan.higgins@linux.dev>,
+	Rae Moar <raemoar63@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	David Rhodes <david.rhodes@cirrus.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	patches@opensource.cirrus.com, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com,
+	linux-doc@vger.kernel.org, linux-ext4@vger.kernel.org,
+	linux-sound@vger.kernel.org
+Subject: Re: [PATCH v2 3/9] ext4: Give the extents KUnit cases distinct names
+Message-ID: <ce6d2ef2-ee82-4807-85d0-ab1938a41f1a@sirena.org.uk>
+References: <20261105-kunit-param-names-v2-0-765b3d5275d2@kernel.org>
+ <20261105-kunit-param-names-v2-3-765b3d5275d2@kernel.org>
+ <179577021428.2515039.4493251096187566741.b4-review@b4>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -62,60 +78,50 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] selftests: drv-net: pause: ensure the link partner
- sees the link when probed
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
- Eric Dumazet <edumazet@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Russell King <linux@armlinux.org.uk>, Shuah Khan
- <skhan@linuxfoundation.org>, Bobby Eshleman <bobbyeshleman@meta.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Breno Leitao <leitao@debian.org>,
- matttbe@kernel.org, thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
- <8c278a5e-588f-4b8e-a89b-2dfcafef2e64@lunn.ch>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <8c278a5e-588f-4b8e-a89b-2dfcafef2e64@lunn.ch>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="i7ml92cV2VEh003t"
+Content-Disposition: inline
+In-Reply-To: <179577021428.2515039.4493251096187566741.b4-review@b4>
+X-Cookie: A watched clock never boils.
 
-Hi Andrew,
 
-On 11/28/26 18:07, Andrew Lunn wrote:
->> This has been found while running the stmmac kernel selftest suite
->> between an imx8mp + ksz9131 PHY and a Intel i350-T4 card, the
->> renegotiation happened too fast to reliably see it on the intel card
->> side.
-> 
-> The logic of the patch makes sense. So i've no problems with the patch
-> itself.
-> 
-> I'm just curious about not being able to see it. Autoneg, at 1G, take
-> a little over 1 second. So if you can poll at 0.5s intervals, you
-> should see it. Is ssh to this machine really slow? Or is the Intel
-> i350-T4 driver doing something odd? Slow at reporting the down? Fast a
-> reporting the up?
+--i7ml92cV2VEh003t
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-The main issue is that we just didn't poll at all, so we sometimes read
-the carrier change counter in the Intel card before the link had come back
-up, and sometimes after.
+On Fri, Nov 27, 2026 at 05:03:34PM +0800, David Gow wrote:
 
-Looking at the timings on both ends of the link I don't see any real
-oddity, it takes around a second or two to renegotiate the link.
+> > The ext4_extents_test suite runs test_split_convert() against three
+> > different parameter arrays by listing it three times with
+> > KUNIT_CASE_PARAM_WITH_INIT(), which names each case after the function.
+> > All three cases are therefore called test_split_convert, so they cannot
+> > be told apart in the results.
 
-The main reason I missed this before is that most of these tests were
-skipping on the stmmac CI farm due to me using cheap USB to Ethernet
-adapters that didn't support Pause. Only one or two boards did the full
-Pause test.
+> > Use KUNIT_CASE_PARAM_WITH_INIT_UNIQUE() for these entries so that each
+> > case is also named for the param_init() function which registers its
+> > parameter array, for example
+> > test_split_convert-test_convert_initialized_param_init.
+> >=20
 
-Now all 12 boards (well, 11 right now as the Motorcomm PCIe card is
-apparently fried) are connected to these IGB peers that exercise the full
-Pause tests. Maybe IGB gives the results a couple of hundreds of milliseconds
-later than the previous peer I used for these tests, and that's enough
-to put the test right in that racy window :(
+> Note: This is probably going to have a conflict with all of the changes to
+> the ext4 tests which have just landed. It still applies cleanly to the
+> kselftest/kunit brach for the moment, though.
 
-Maxime
+I suspect that the best way forward is just to drop this patch from the
+series, then redo it on top of the ext4 changes after the merge window
+(assuming the rest goes in, hopefully it will).  Nothing else here
+directly depends on this.
+
+--i7ml92cV2VEh003t
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCawwgGgAKCRAv73Ows9A4
+iaR2AQDi0pcLfsEY7ilO99wUEiPB4u2dfmBnZT4d8N2exdgb4QD/a0CdbcA64ae0
+c4ZK2c0vUWq72dPztbK2JT+2/mNUPQY=
+=RGyL
+-----END PGP SIGNATURE-----
+
+--i7ml92cV2VEh003t--
