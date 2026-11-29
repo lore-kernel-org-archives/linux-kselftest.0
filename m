@@ -1,49 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795974015;
-	b=W9VDB5Iw2TyKtMo7rpH6mZYsKkVV2Tpwkqsbprv8SLMIHspX3wCbVKZo465luALYDuKP
-	 JqhMGhmEMqknDqkwDppGV9ofOjecpsxtwWKwad4lcXDVPPlqrN5Llos6DtwrW9JW3MrdC
-	 ymJHslaipu5DL4A6NQcnmJBk7JwIY7UL5K/v2ggCBlvCt0rcJvORKoiZpLde9yqToQgNz
-	 SJ6AHrYIhcZJrzvS9xMER14jGv/rqmqQq4Cqc0D/lgAUOwISa1C4O/uDuo+JF9BYovvV3
-	 +Wal7o2gfEiClbKsS8C2qbD0PTTNBJAn32Ls8a9ZqZbyRSKtEfBoZTTpD861n8kWHYA==
+	t=1795977533;
+	b=Quj/3PXbTJU7mp/Yg7l58u7eXm53zFfxqsH+8gmdz42MCAtYw67a2SR8MpqRgoI+BNtP
+	 W7mOedBE97IdHcyz+ndoyhhorc3ymES186qAzX39V5Q8Mvsr9/3dX9fEOiygivVdWhsSR
+	 S2mw45+MJCq5ek1AkJwldvcyxhD0gDkDwSa7ZR7tbvfmZwCGJwlwvDXDtU4OW76pMdFAs
+	 XeB2t0I+VwxYyOWs8EpVQu8RVmsJik/MHdtxV0X8+UiLYAHxewIc4YQe85IdaBZxk4hny
+	 8ul+Z+nNXU+ogPswjn1PdcZIO56fEr41i6Q3F5FxUl8ceQddiC5knkKUwfBqS7+CpeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795974015;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=mAii+6nfQ+SGLgAR7UPWZTWITB4tlxzHqr0mvPecvYQ=;
-	b=jyjm6SP7aukR3UsfSSV1vl4Q2yzZ0kIQiRPNfvG1V3cZMmjmYiUdnyb9kXjk5JglDsmF
-	 n9KH0xnLikjfarOlI2+JY6mkw7g1VNA1+qZ5y2L7ar/DflJ660tD7s3ujo7QmHz5g0tDP
-	 kHNbTw6CohFXxxaAHZYdt8/aH+Mu56fXusrukJWrdhca2kth7leA+4yqY4gBFGhWubifs
-	 WOUou0q4JsjD3V6bsOxun/2G8XMlfb7kUoKA/pk/diy6+nnlY562avPYaQ+WchfFK0sa/
-	 qtU6b61yDPbAuMl78dSqnvpEZEs+vmfyK5TxU1z4uQlbHXNocAC6xF5GCgTPbHFUIMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795977533;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=xYRaMa5CkSCQbvS0aV+xMJEshpqBRj3k/21jnfKYXm4=;
+	b=yzvLOuyIMEc1yKTxXI/Fp3G+K7FnSiJtZKwRYIsQpUgl5V8+5gIM81OH3v+W9h0gIwAX
+	 BwMHST9iYg24aG+4wVCs2xrgz7oA7d+4LxRjRfyjoT+SgQyio/hvQkPS2kjneb6z927cJ
+	 Y5AdbMh6ENNa5TEQjMCc7VJ/nCR822Z1dSNNuos3ZxtOnsu6odtJrpVQ/5yW4+5w7vdU3
+	 8LdK0PXnWc/9cXQaUtO2ctJqpJ+1LRUEKi4iJLojfR2msym35ZimwV7i7NOHPKU8lkn6U
+	 BYozwGqucOgQeOXok+tASRi9LWPqfgBxVvuTHUdMQrXUxziLGB4SksLsC7xPVaZavbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqTe9RXL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8017606A697;
-	Sun, 29 Nov 2026 17:40:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqTe9RXL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7941D1F00930;
-	Sun, 29 Nov 2026 17:40:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795974015;
-	bh=mAii+6nfQ+SGLgAR7UPWZTWITB4tlxzHqr0mvPecvYQ=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=AqTe9RXLMg/FdArxjIXRm0Ssb64s0uHiECl00fXzMFd8/TWTSqpYbkMzlLrh7HANG
-	 //3JYPXyqMAfdNIgERwUEtzJ8/sxhkuflkJ7xKg1ZeRd6Dpfg3nLzhkGG1NyP+cbWs
-	 MVLdMnNjhJ/0h1GCRJ4/VPaB8ZNwShSHSosFqWRkyd4h5PZocAFlzYv/WwHCHPdGK2
-	 sT8GEmVbg0spK0BsdTFBYlUom4UN+mVyJGsKM4qTVQRKwj8hAWwz2ZgyryVqXtrjtR
-	 9miWiJqtOedfGTqKcqZPb8qHIgvJHg6KEi4SEV2a7BJ5/5xaYw7the+zgWJqgwm/xW
-	 9G2+172i9396Q==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 71833392B1FE;
-	Sun, 29 Nov 2026 17:40:15 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC69D606A323;
+	Sun, 29 Nov 2026 18:38:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC69D606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 16560C2AC5C;
+	Sun, 29 Nov 2026 18:38:49 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 219316075F;
+	Sun, 29 Nov 2026 18:38:39 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 300DE11EA000F;
+	Sun, 29 Nov 2026 19:38:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1795977517; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=xYRaMa5CkSCQbvS0aV+xMJEshpqBRj3k/21jnfKYXm4=;
+	b=VhWfeQB6HlKYYgtWip0mRTXnzIZBW2ZCCBnrDZ0EQXZkwGyG5nfJ9XPLAODebL1PEFHPOb
+	fIg+JDPLmdeNP5lSXinO1xGqsE5O62MRYXon7YcXM+7qpkZLgFN+f/OkcY7HTf/vEFf3QZ
+	M7upfyUlvxqsIJZobqMx1XL7mjLdHSYO6d+edgOSwZejjAscRGDU4+3HBMCq3oA+vFhblh
+	9w6yaJujS9+oHEN07PIpMdutg5mGsq4szpNb9rtnXvm4qLeetZYubV/RBhNF6lvD3TF5/U
+	CAjeZzXygfnmmpsjyYDSc+Fb2N5b/CSn51+c3yXEqJDekWryHDABvkoZ6Yq97w==
+Message-ID: <c0004932-913b-4f6a-8de2-17661ca03f3e@bootlin.com>
+Date: Sun, 29 Nov 2026 19:38:27 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -53,48 +59,72 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3 0/2] tcp: document and test MTU probing black
- hole fallback
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179597401393.2373400.13434915711260044374.git-patchwork-notify@kernel.org>
-Date: Sun, 29 Nov 2026 17:40:13 +0000
-References: <20261123-tcp-mtu-probing-doc-v1-v3-0-c288c2df9666@gmail.com>
-In-Reply-To: <20261123-tcp-mtu-probing-doc-v1-v3-0-c288c2df9666@gmail.com>
-To: Yongjian Wang <echoowall@gmail.com>
-Cc: corbet@lwn.net, kuba@kernel.org, edumazet@kernel.org, pabeni@redhat.com,
- davem@davemloft.net, shuah@kernel.org, ncardwell@google.com,
- kuniyu@google.com, rdunlap@infradead.org, linux-kselftest@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, skhan@linuxfoundation.org, horms@kernel.org
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] selftests: drv-net: pause: ensure the link partner
+ sees the link when probed
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
+ Eric Dumazet <edumazet@kernel.org>, Willem de Bruijn <willemb@google.com>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Russell King <linux@armlinux.org.uk>, Shuah Khan
+ <skhan@linuxfoundation.org>, Bobby Eshleman <bobbyeshleman@meta.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Breno Leitao <leitao@debian.org>,
+ matttbe@kernel.org, thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
+ <8c278a5e-588f-4b8e-a89b-2dfcafef2e64@lunn.ch>
+ <10030baf-4e67-43df-b7bf-f3471c5c96a8@bootlin.com>
+ <de504369-b7b4-4713-b553-7d4c5eec0809@lunn.ch>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <de504369-b7b4-4713-b553-7d4c5eec0809@lunn.ch>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hello:
 
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 23 Nov 2026 19:04:08 +0800 you wrote:
-> ip-sysctl.rst does not say when TCP detects a black hole with
-> tcp_mtu_probing=1 or how the MSS drops afterwards. Patch 1 documents
-> both. Patch 2 adds a packetdrill test for the part that had no
-> coverage: each further retransmission timeout halves the MSS, down to
-> tcp_mtu_probe_floor.
+On 11/29/26 15:55, Andrew Lunn wrote:
+> On Sun, Nov 29, 2026 at 01:26:34PM +0100, Maxime Chevallier wrote:
+>> Hi Andrew,
+>>
+>> On 11/28/26 18:07, Andrew Lunn wrote:
+>>>> This has been found while running the stmmac kernel selftest suite
+>>>> between an imx8mp + ksz9131 PHY and a Intel i350-T4 card, the
+>>>> renegotiation happened too fast to reliably see it on the intel card
+>>>> side.
+>>>
+>>> The logic of the patch makes sense. So i've no problems with the patch
+>>> itself.
+>>>
+>>> I'm just curious about not being able to see it. Autoneg, at 1G, take
+>>> a little over 1 second. So if you can poll at 0.5s intervals, you
+>>> should see it. Is ssh to this machine really slow? Or is the Intel
+>>> i350-T4 driver doing something odd? Slow at reporting the down? Fast a
+>>> reporting the up?
+>>
+>> The main issue is that we just didn't poll at all, so we sometimes read
+>> the carrier change counter in the Intel card before the link had come back
+>> up, and sometimes after.
 > 
-> On x86_64 KVM, the new test passed in IPv4, IPv6 and IPv4-mapped IPv6.
-> Variants expecting no floor or no halving failed in all three modes.
+> Ah, O.K.
 > 
-> [...]
+> Counting the events is definitely better.
+> 
+> Also, with a fibre SFP, there is end to end pause negotiation, but
+> often no speed negotiation. It is not using pulses as copper does. So
+> i expect it is a lot faster. I'm not sure if anybody has actually
+> tested this manually, if phylink reports it correctly, it will be
+> interesting to see if anybody reports pass/fail on there hardware with
+> these tests.
 
-Here is the summary with links:
-  - [net-next,v3,1/2] tcp: document black hole detection for tcp_mtu_probing
-    https://git.kernel.org/netdev/net-next/c/5b3285a6df3d
-  - [net-next,v3,2/2] selftests/net: packetdrill: test tcp_mtu_probe_floor
-    https://git.kernel.org/netdev/net-next/c/6abfb1071714
+True that's a good idea, I could actually wire that up for the CI,
+I have one such setup I can use with dwmac-socfpga + PCS lynx,
+and I have some PCIe SFP cards that should support 1000BaseX, I'd
+say this is a valuable test case to add.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+I'll set it up, let it dry-run for a few CI cycles and see if it's
+reliable enough to put as a runner.
 
+Maxime 
 
