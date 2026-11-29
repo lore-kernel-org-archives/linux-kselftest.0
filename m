@@ -1,54 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795946975;
-	b=iK0Q+QxtlJIcq6nf0RaJdk3PjO+FkrgZkFcN7dxEzZUJuFAx1Xqu+kYgWQ0KkAxaPfZT
-	 QQiD0nXDyVTSxEUlCddrM4FVPReB7s6RENgJFcRyyPt9D7yGDfjYuXManRGQwMEiVU9T5
-	 lS+ZQscX0rnyF/Z0bu+ooOFTWdPUPBbutyDtGTxF1LwcjvlkflEwhn+c0cGwbWM2chdru
-	 WtR8OQh9LwTlpYPBTyxAR3YcxsgER7WIF+9l0DK6kY+CQj6uyaGbPAMpJAHFLw4AMEAPk
-	 ijx3lBDryKTiyA4TZOCBNWu2UAZDgVIxSPaCmzzVvGiOWx/4Rdx3MSSH9Qzxs8lclSA==
+	t=1795948725;
+	b=sSc4BIBIeRj9iJ+iNNRnhB1gvBRmvCjXTjyaFyV6LB33JbCrO2RTuorIvNwikT0d/TS8
+	 gu6h1/g7P+/uwkASX2DNjfJYAXCgpWV2Okxw4txZHxYbCFgTwJbv0pGgIgsaCSr4/gKyf
+	 K6RiD6Zl/jDoRYwRa4WlPvTJzj1Pt2VwgGIFgHRud+6kPdLKfGDv/t/m+zsaS6cQN0UBq
+	 iDNU0diw9S7SijZqKNpX4poPXxHlG+kV6K7Gez14eRh2XyAck2NHXl7A+7iG4YtDaNk/n
+	 R+bnrsZctvySZI7p/hprTjfjwUMcse1l062U/Mrvcx19i4CaZPX+lZqajYydhDK9W9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795946975;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Bh3RZXcb3uYbEKnqZcXYEq+hkSmhNaRpNyZW4NzrGuc=;
-	b=Epjo42g7w6PdBLewyhFPrclsm0wRom4qm3qFXRQY9X9FsRmI5S6IQxkkLCS/m83SLGS4
-	 vA8FV9vfMaMrKsRQgF5nyHqu9eE0Gj7H5Kj+ltEqFrGKbxfv52lARqDfnfToBFz4O6TEc
-	 laL5Qgc/swdbjIQtWhl6r523hOF5jAJScF6KiN3LDa5I7L8wLAJt+B1REwosRdjMqh+3A
-	 685qj7kfIfGAQ68SE73ASkZkHUku5ZmPPG7Xzxmb0azvdSSzPMNCVwyqAC0dwskDTvubR
-	 rvFHco7fgOmjaY9kK25sLUS4a5PXxcEtegtBqWeyFMVRoLoywn3YpS7jcxWwCA8OlhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795948725;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=bfGX8KjlUCAbjl9E5dszZ2dOTKXE8RWl3yEfjDXMGD8=;
+	b=Zsln06GE56dPu+DjvmSoe8aGdnHgdgZhrv6vAe8VtT/g6paMwUh7lyfVQznaPdTnpN7B
+	 EB1Au1gEjAho3zEMaMj2OjMJ+PoAdGK6g8F9wuli5JIRjidgJ12wqoUXz4/ogF6ogOgb6
+	 XmmSDH3H728aPBKqbdFRBgNUS95lOVxx+W5aOr4LBS0l/SxeXYZ0veffpYYbtLGh4HKJh
+	 jyz8kwSAmXSH78KqYSl5fj3S/cEUmZwoihl6BHG3iOz3iFci4n1AM6kE8cDN+udShMP3A
+	 y2WiuPjVTMJqYOTBFeQ3EVeHVkcG6WkBwtfPow6ru6tZIYCId6SoxOlgjNvNLro8tFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1KaPxAt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8Gy4TJQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA90606A32A;
-	Sun, 29 Nov 2026 10:09:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD33606A323;
+	Sun, 29 Nov 2026 10:38:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1KaPxAt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BA6C1F0089A;
-	Sun, 29 Nov 2026 10:09:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8Gy4TJQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 097C31F00897;
+	Sun, 29 Nov 2026 10:38:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795946974;
-	bh=Bh3RZXcb3uYbEKnqZcXYEq+hkSmhNaRpNyZW4NzrGuc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E1KaPxAtSMIcPZT9biRDTxnFHY6kHxbmtbqkW7Qnp7ePOawK8DRzcNV+xzlLE5er2
-	 F4ljNGZ3aO5DNjoviylc7QRZhhQuPSSAuKo/ILDlQwxM4mdgWnE6DoA57HlJGNScx1
-	 BPiyDu9W+9d0MJ70QQCSbo+CIy/Ja1DcMrQyjib9O45jzYOsUaGRyQ8bDBxOwZPSdD
-	 BzcHQlIrDL++s+QWQdvcKqvrhcaIH/MjJi8nE9NcSpGHk7J4P8g5MbDvshThTWaivz
-	 0RexDd1shKD++ESrJILyfuXgjY5oFzBWiHtERHNq0QWsvEkCCKo/jrEN3qyfMFO4DJ
-	 voHwUZA4BMZNw==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: snambakam@microsoft.com, Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Andrew Morton <akpm@linux-foundation.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH v2 5/5] Documentation: bootconfig: Document multiple bootconfigs and selection
-Date: Sat, 28 Nov 2026 01:16:25 +0000
-Message-ID: <20261128011620.54399-6-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261128011620.54399-1-mhiramat@kernel.org>
-References: <20261128011620.54399-1-mhiramat@kernel.org>
+	s=k20260515; t=1795948725;
+	bh=bfGX8KjlUCAbjl9E5dszZ2dOTKXE8RWl3yEfjDXMGD8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=G8Gy4TJQBy7LDKoI88lj4u+tmpKazKtJLtElWvdbQT2qVzGXkgGas1wuXI5yYrNOC
+	 BxrVLd64EgQzaQiUpLC4fI2zRTBRqm1kCOKJhRQlAEsaFvvNwDK2P5TLJxkgDtTqxd
+	 j2tk/Mc90xtm2zeoterAbZZLRkhoS8TLxVI8kX7+E/lsFQzKvfuhR2sYPCqNkdrqBA
+	 3hh+fAWPjAh86nYHtN4QrPZaFOC4BY+z3deMHCza207TmP45gPWtfaE6dQD1sUzNpZ
+	 MuLK+I9bC34sVGiM7OtJXG6Oy5npA4GgDlngS5yfS4uVjYilpYHyL4i4NleCA8YH9Y
+	 L5MoQIDTUpLkA==
+Subject:
+ Re: [PATCH net-next v5 01/14] dpll: dpllsim: Add simulated DPLL device driver
+From: netdev-bot+sashiko@kernel.org
+To: poros@redhat.com
+Cc: netdev@vger.kernel.org, ivecera@redhat.com, jiri@nvidia.com,
+ corbet@lwn.net, skhan@linuxfoundation.org, shuah@kernel.org,
+ rdunlap@infradead.org, jani.nikula@intel.com, vadim.fedorenko@linux.dev,
+ arkadiusz.kubalewski@intel.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+Date: Sun, 29 Nov 2026 10:38:43 +0000
+Message-ID: <179594872350.3146.6237936682428760336@kernel.org>
+In-Reply-To: <20261125090522.3777494-2-poros@redhat.com>
+References: <20261125090522.3777494-2-poros@redhat.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -58,138 +66,105 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
 
-Document stacked initrd bootconfigs, #BOOTCONFIG-ID naming rules,
-index 0 default semantics, XBC_CONFIG_MAX (32) limits, backward
-compatibility and single-image requirements, bootconfig= command-line
-selection syntax, updated CONFIG_CMDLINE_FROM_BOOTCONFIG selection
-rules, and tools/bootconfig -i usage in
-Documentation/admin-guide/bootconfig.rst.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
- Documentation/admin-guide/bootconfig.rst | 82 ++++++++++++++++++++++--
- 1 file changed, 76 insertions(+), 6 deletions(-)
+Low priority / nit picks for your consideration:
 
-diff --git a/Documentation/admin-guide/bootconfig.rst b/Documentation/admin-guide/bootconfig.rst
-index 3d6412458c8b..72be0df4cb3d 100644
---- a/Documentation/admin-guide/bootconfig.rst
-+++ b/Documentation/admin-guide/bootconfig.rst
-@@ -199,11 +199,11 @@ to/from initrd image. You can build it by the following command::
-  # make -C tools/bootconfig
- 
- To add your boot config file to initrd image, run bootconfig as below
--(Old data is removed automatically if exists)::
-+(Old default data is replaced if it exists)::
- 
-  # tools/bootconfig/bootconfig -a your-config /boot/initrd.img-X.Y.Z
- 
--To remove the config from the image, you can use -d option as below::
-+To remove all boot config files from the image, use the -d option as below::
- 
-  # tools/bootconfig/bootconfig -d /boot/initrd.img-X.Y.Z
- 
-@@ -212,6 +212,69 @@ kernel to look for the bootconfig at the end of the initrd file.
- Alternatively, build your kernel with the ``CONFIG_BOOT_CONFIG_FORCE``
- Kconfig option selected.
- 
-+Attaching Multiple Boot Configs to Initrd
-+-----------------------------------------
-+
-+Multiple bootconfig files (up to 32) can be stacked at the end of an initrd
-+image, which is useful for Unified Kernel Images (UKIs) that bundle a base
-+configuration alongside scenario-specific or debug overlays::
-+
-+ [initrd][block 0 (default)][block 1 (id1)][block 2 (id2)]...
-+
-+Each block has its own ``#BOOTCONFIG\n`` footer. Named blocks carry an
-+in-band comment header on their first line (``#BOOTCONFIG-ID: <id>\n``).
-+Identifiers must be 1 to 31 characters long, start with an ASCII letter or
-+underscore (``[A-Za-z_]`` -- leading digits are reserved for 0-based indices),
-+and contain only ASCII letters, digits, ``_``, ``-``, or ``.``.
-+
-+To attach or replace a named bootconfig, pass ``-i <id>`` to ``bootconfig``::
-+
-+ # tools/bootconfig/bootconfig -a base.bconf /boot/initrd.img-X.Y.Z
-+ # tools/bootconfig/bootconfig -i debug -a debug.bconf /boot/initrd.img-X.Y.Z
-+ # tools/bootconfig/bootconfig -i trace -a trace.bconf /boot/initrd.img-X.Y.Z
-+
-+To inspect or preview the merged result on the host, or selectively delete
-+configs::
-+
-+ # tools/bootconfig/bootconfig /boot/initrd.img-X.Y.Z
-+ # tools/bootconfig/bootconfig -l -i ,debug /boot/initrd.img-X.Y.Z
-+ # tools/bootconfig/bootconfig -d -i debug /boot/initrd.img-X.Y.Z
-+
-+The block at index ``0`` is the default bootconfig. ``bootconfig -a`` without
-+``-i`` always places the unnamed block at index ``0``; deleting index ``0``
-+(``bootconfig -d -i 0``) promotes the next block to index ``0`` (making it the
-+new default). At boot time, ``bootconfig`` parameters before ``--`` are
-+evaluated left-to-right:
-+
-+- ``bootconfig`` (bare): selects only the default config (index ``0``).
-+- ``bootconfig=id1,id2`` (or ``bootconfig=0,2``): selects and merges the
-+  listed IDs or 0-based indices in initrd stack order. An empty entry such as
-+  ``bootconfig=,debug`` is shorthand for ``0,debug``.
-+- ``bootconfig=+debug``: appends ``debug`` onto an earlier ``bootconfig=...``
-+  selection on the command line (or onto index ``0`` if no prior
-+  ``bootconfig`` parameter appeared).
-+- ``bootconfig=`` (empty value): clears earlier selections and loads no
-+  bootconfig (unless ``CONFIG_BOOT_CONFIG_FORCE=y`` is set, which forces
-+  index ``0`` when no config is selected).
-+
-+Selected configs are merged in stack order (index ``0`` first, later overlays
-+after), so overlays can use ``:=`` and ``+=`` to override or extend base keys.
-+
-+.. warning::
-+
-+   - **Older kernels**: A kernel without multi-bootconfig support strips and
-+     loads only the outermost trailer (the last overlay) as the sole
-+     bootconfig, leaving earlier trailers inside the initrd where
-+     ``unpack_to_rootfs()`` will fail with ``Initramfs unpacking failed`` (or
-+     fall back to ``CONFIG_BLK_DEV_RAM``).
-+   - **Older tools**: An older ``tools/bootconfig -a/-d`` operates only on the
-+     outermost trailer and leaves earlier stacked blocks behind.
-+   - **Single contiguous trailer stack**: Inner trailers must end at the exact
-+     start of the next trailer with no inter-image padding. All stacked
-+     bootconfig blocks must therefore be attached at the tail of a single
-+     initrd image via ``tools/bootconfig -i`` rather than split across
-+     separately padded initrd images or UKI initrd addons.
-+
- Embedding a Boot Config into Kernel
- -----------------------------------
- 
-@@ -254,10 +317,12 @@ an architecture that selects ``CONFIG_ARCH_SUPPORTS_CMDLINE_FROM_BOOTCONFIG``.
- Currently only x86 selects it; on other architectures the embedded
- bootconfig still works, but only through the late runtime parser.
- 
--The same ``bootconfig`` opt-in applies as elsewhere: the rendered keys
--are prepended only when ``bootconfig`` (in any form) appears on the
--kernel command line, or when ``CONFIG_BOOT_CONFIG_FORCE`` is set, which
--defaults to ``y`` when ``CONFIG_BOOT_CONFIG_EMBED`` is set.
-+The same ``bootconfig`` selection rules apply as elsewhere: the rendered
-+keys are prepended only when index 0 (or the embedded bootconfig's ID) is
-+selected via ``bootconfig`` on the kernel command line, or when
-+``CONFIG_BOOT_CONFIG_FORCE`` is set (which defaults to ``y`` when
-+``CONFIG_BOOT_CONFIG_EMBED`` is set) and no active ``bootconfig=...``
-+selection overrides it.
- 
- For example, given::
- 
-@@ -367,6 +432,11 @@ the padding null characters.)
- Anyway, since bootconfig command verifies it when appending a boot config
- to initrd image, user can notice it before boot.
- 
-+When stacking multiple bootconfig files in an initrd, up to 32 files can be
-+attached. Each individual file must fit within 32KB, while the combined size
-+of all stacked files in the initrd may exceed 32KB as long as the subset
-+selected at boot fits within 32KB and the node limit.
-+
- 
- Bootconfig APIs
- ===============
+- [Low] The comment on the `registered` field in struct dpllsim_dev
+  (drivers/dpll/dpllsim/dpllsim.h) says the flag is "True while the…
+
+--
+
+dpll: dpllsim: Add simulated DPLL device driver
+
+This commit adds dpllsim, a driver that provides simulated DPLL devices
+for testing the DPLL subsystem without real hardware. Instances are
+created through configfs, and writing to a live attribute registers or
+unregisters the device with the DPLL core. The device registers as a PPS
+type DPLL with only the mode_get and lock_status_get callbacks.
+
+> diff --git a/drivers/dpll/dpllsim/dpllsim.h b/drivers/dpll/dpllsim/dpllsim.h
+> new file mode 100644
+> index 0000000000000..0b81bb2f769be
+> --- /dev/null
+> +++ b/drivers/dpll/dpllsim/dpllsim.h
+
+[ ... ]
+
+> +struct dpllsim_dev {
+> +	struct config_group group;
+> +
+> +	/*
+> +	 * Set from the start of a live transition until the device is
+> +	 * undeployed, written under both the subsystem mutex and @lock.
+> +	 * Freezes the configuration, see dpllsim_dev_frozen().
+> +	 */
+> +	struct dpll_device *dpll;
+> +	dpll_tracker tracker;
+> +	/*
+> +	 * True while the device is registered with the DPLL subsystem,
+> +	 * written under both the subsystem mutex and @lock. This is what
+> +	 * the live attribute reports, see dpllsim_dev_live().
+> +	 */
+> +	bool registered;
+
+[Severity: Low]
+Is this comment accurate? The flag does not seem to match the DPLL core's
+registered state exactly.
+
+In dpllsim_dev_deploy(), dpll_device_register() sets the DPLL_REGISTERED
+mark and sends the create notification. The flag is set only after that:
+
+	err = dpll_device_register(sim->dpll, DPLL_TYPE_PPS,
+				   &dpllsim_dpll_ops, sim);
+	if (err)
+		goto err_put_dpll;
+
+	mutex_lock(&sim->lock);
+	sim->registered = true;
+	mutex_unlock(&sim->lock);
+
+In dpllsim_dev_undeploy(), the flag is cleared first. Only then does
+dpll_device_unregister() send the delete notification and clear
+DPLL_REGISTERED:
+
+	scoped_guard(mutex, &sim->lock)
+		sim->registered = false;
+
+	dpll_device_unregister(sim->dpll, &dpllsim_dpll_ops, sim);
+
+dpllsim_dev_live_show() only takes sim->lock. In either window, a reader
+can see live as 0 while a netlink device get still lists the device.
+Later in the series the flag is also set after the pins are registered,
+so the deploy window gets longer.
+
+The changelog says this ordering is intended:
+
+  "it turns 1 only once the whole live transition succeeded and 0 again
+  as the first step of the teardown"
+
+So the code looks fine. Could this comment, and the "Live means
+registered with the DPLL subsystem" comment on dpllsim_dev_live(), say
+instead that the flag means the live transition has completed? That
+covers only part of the time the core has the device registered. The
+later patches in the series leave both comments unchanged.
+
+> +
+> +	/* Guarded by the subsystem mutex */
+> +	u64 clock_id;
+
+[ ... ]
+
+> +/* Live means registered with the DPLL subsystem */
+> +static inline bool dpllsim_dev_live(const struct dpllsim_dev *sim)
+> +{
+> +	return sim->registered;
+> +}
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125090522.3777494-1-poros%40redhat.com
