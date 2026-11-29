@@ -1,65 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795991057;
-	b=u8azKmfWcQq2LxAWHCw3Q9xOmsDZAxYs7uOjasrGQOE9/6VgErZ3fDspgpC/rNyJG9/N
-	 OHAC8kH8oBeXnZk51HQCGMD8J7jqquyMI1Jx0CJPKJeRr4WII7uZdJ9DoXQN615xX1ShQ
-	 EJiAly56Fqz8DVig6NvBUao+OYPVBE7rtZL4zoWK9hebTTthc9DRdyPvrQnJfYdp0Vobf
-	 vRIqlnI0ETZ0hv8+nbRl4lcKB+V/eoXPs3p+dM2npy57yjgwnbzfgvb+wInZXPpUXMX9P
-	 r7bFrqoHHUMfSJOWzrbb/v4umIlPAMOsIQSWBfgmhuD5PWgBZrz9aQ7f/moG1BABzDQ==
+	t=1795991802;
+	b=GnRQP2OxOFWgdtj2cAkcXuz+ZoyAxsPtZpQajqfY0YZ+2QgtG9K+Amha12LMUg7rD/nz
+	 nIcLGldYJPCjPnPniaHnLcMQKRWKO8kOsRjN/D3cm7nVjLsuyS0gmO7PfDDzq54UETu5t
+	 IvZD2y5dx1JdXRTxFC+eBQdLNEA21P2GIIvKHnoIKmnSdXW9MdDdCJj1bVSP9zZe30NvR
+	 OYr69Bseii9C6Mrpdwx588teT7qh34sBAL1TOBQYbq4CbbKbsOpNueec+g79vDLDhP/Wa
+	 9gTca4Q2SPEh2d8ryuPlrTFZbdFvC2uogjePVvR+BnksyWScwjC9rmCIW+2baUgCsAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991057;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=zQdC6fNAgnGDP9lWllaX6bjBr2l+P035fETr38rlm/0=;
-	b=QzuOKPxPfnc+QsuZQHlKbJbAA89WkElUgJcQnCeqQtRxuoxclR87rxm8l1aJxtPwQyac
-	 GU8+UUC/rxm9FTbBeNDKTRn0ENkuTEyWTbeX2iyVESCDM0pNrJlXMZOrqy/luZS6nHgae
-	 KPP+8xPk1jCPyFniLQ7Rl5BqLLA9163WLA3vuCW0n9zjTdEkDfYioRe2yQ1zCHTHI5Pru
-	 q8CsfpvSO52U8PXsCpbHc/2E8oA4qCXRY2Oc9jgfo55IpZ+ZsRAUde0bUBgyom9gYr/vC
-	 jD3svj1xQrTa4zQpTi1sjJCOhI0l3aflptSwb6/XEZX21hYtYkOl7MQsXjOaBkHjAoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795991802;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qj8dhSF9Qd/QoV2avVmtqyt0sk2gleWc6V91YNfSdtc=;
+	b=ehKZJau22CWQHoMZ4doex91cVVqfqBA/n+l7Q6nkvzSvZd5wjJFL868nCM18C6rYv6En
+	 BYS/FMevzO1ng1fV0YZzs7/XiMmaAFH8xQs/T+uhqFeXeU5rv1uk1g6w7yuSrMwx9k4IK
+	 f54gh1hbdtar1s5HWqQUdIqp/ErisSATe7pbVAE6olmvSkSyTPJS9KlANsa+40QMp9d1N
+	 GaZKqob/zydTOK3eLEa2i2DCi4S53W8fwpyJuXRuIE5TBYC+6BUwHxMbA+XikuhFun5QK
+	 86Gp5jRvOTlOUZFVpe7rpLyb2TiTYXINN6DBhEWmB9bVHsm25TfDzh30dbWUxbfPwVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+JJOFa2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cbannister.uk;
+	spf=pass smtp.mailfrom=cbannister.uk;
+	dkim=pass header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=GClABYiz;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=eu1MQ8pl;
+	arc=none smtp.remote-ip=103.168.172.144
+Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F02A606A31C;
-	Sun, 29 Nov 2026 22:24:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8339C606A329
+	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 22:36:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8339C606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cbannister.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cbannister.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+JJOFa2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 349B41F00897;
-	Sun, 29 Nov 2026 22:24:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795991057;
-	bh=zQdC6fNAgnGDP9lWllaX6bjBr2l+P035fETr38rlm/0=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=L+JJOFa2qg1KxgqbLCuCO4Y1vuyfaozzbkTroWDjwqsBzno5Eu03l+HXGVIiX+8wN
-	 UTY/kZn69ngs1WEFc1QcrwJYfx41GYuqiGaeVw0F/U57MH4wqmDu230zLSHlB85kU0
-	 FbvQWXlJ3XrAzyrmuBAiPN7dF2VMLtG1+eBffh9fOwAlkNGl7qCoRoYV2A3FlsU5BP
-	 KtRJzb1bneqzNFrDnhplvUY1eaaywyyc3+sZPiyLHOB0AZGt2skKDEXaKZWCb/kYnl
-	 KCqqe9AHnSH82Qo42JPMvE7rAsScelKS7G1HNxSqwwMAHOchP10gZwALy9LGf3qyt3
-	 0X0GCVZSHR/Zg==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, peterz@infradead.org,
- linux-kernel@vger.kernel.org, mingo@redhat.com, juri.lelli@redhat.com,
- vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
- bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com, paulmck@kernel.org, boqun@kernel.org,
- shuah@kernel.org, kees@kernel.org, viro@zeniv.linux.org.uk,
- brauner@kernel.org, jack@suse.cz, oleg@redhat.com, bestswngs@gmail.com,
- xmei5@asu.edu, xujiakai24@mails.ucas.ac.cn, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, Dominik
- Maier <dmnk@google.com>
-Subject: Re: [PATCH 00/17] sched/mmcid: fixes for execve, mode switches and
- affinity
-In-Reply-To: <8733sjs408.ffs@fw13>
-References: <cover.1794932121.git.mathieu.desnoyers@efficios.com>
- <87bj79s11m.ffs@fw13> <20261128192202.93895-1-kmehltretter@gmail.com>
- <875wxgshou.ffs@fw13> <8733sjs408.ffs@fw13>
-Date: Sun, 29 Nov 2026 23:24:13 +0100
-Message-ID: <87v75fqnsi.ffs@fw13>
+	dkim=pass (2048-bit key, unprotected) header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=GClABYiz;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=eu1MQ8pl
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id A5F8DEC0AB8
+	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 17:36:40 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Sun, 29 Nov 2026 17:36:40 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cbannister.uk;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm3; t=1795991800; x=1796078200; bh=qj8dhSF9Qd
+	/QoV2avVmtqyt0sk2gleWc6V91YNfSdtc=; b=GClABYizgSwl4kvUbPIXcLHiHs
+	VgSzhz+SKls5UTtX5cT5oKyQc3G/T3dmJx9HLPFjm2L+XBop+4lUB2xc57syTcPp
+	6tFLn9Ts+Wx0irxiF+Y/0Yo9LaMI13rvlDvQo3ZM71bx81AT5qE0dZ6iuSmznnd+
+	WWkHMZ+X/p8nwemKJksTAbBGThwyoyyDtH6OgJW2BVg5vMCAExh+VKLTB24Sh2PN
+	AmI2yuVxrf1O14MhaNldU2zEY65iO/f6QF3y0QMQtn6Zr6SLec+GsjwY8ul30tAR
+	CbBa8xu5hP+smFd1jWZ+SSC7WsLHzfGkGBEvyYuD3tg+krOjCKBQ3qFyNIhQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1795991800; x=1796078200; bh=qj8dhSF9Qd/QoV2avVmtqyt0sk2gleWc6V9
+	1YNfSdtc=; b=eu1MQ8plE1K901rNPsFJKrmPjpykppsniOCdKMrpT44rUBTsd8y
+	mQDiad+9e9eRR3pECKSff35bnHtRiwimZaEJkRXxFFfT4tS1uoqHxtSyZAZC9k+8
+	bjGXr5+sXooY/u22T1HrHlcAQsIz+ukuBEMuHJVYnXApGLl6Vh6ypMs55XzslyQP
+	Jm4qxSCNB1IOjN6DnaB3TR6b9r9JlA9veVkqBVzxM98yfW5vVNJlM4tbKSKpI24K
+	AwFflvCVK6OAgWqzGhqxCWiVJq7ciZsU53TVoi/vzaFWTn0naxPwu+PJW24aK3GC
+	KB8rV96NtNR2WGHOATT0rCxsq/9216xFEQg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=cbannister.uk a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795991800; d=cbannister.uk;
+	mf=PGtlcm5lbEBjYmFubmlzdGVyLnVrPg==;
+	rt=PGxpbnV4LWtzZWxmdGVzdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:WF71uBA7EO0P9HB62vIhelNGEsdLZvqj49mT1/gKd8vclQT
+	WF2RHRGxffXPSSvWLHfsXbywtxSt1VAN1FX7aNBJh+yUhN6Hm4jM0EB5LkAaoBWJ
+	2NQBkgSft93eqs7fycSwpj0QnPi4eMRmeJDJf04CGTWGNC2jMKOvp/Mr7Q/hB25T
+	07x/e1nGjRTL6wl6jBcrQcb7M8yR69vtqu0YgnLwwg7v/9kAYAsGfOTkwjGuDBFr
+	e6HgAH8OmTU4dwtDYGhN1qABlEk1FosfhanXg/58v4Go5l5PPhe5FG9WzWJ46DcT
+	awlt5GDFcjpQoR9G+5239coOfd1aPAm7jCzKDsA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:E5yoAsI8Cwd6mr7xLPh2/ozp7ibn5I9vGzs9mIJp11A=:tuXPFvgmoPMhB6Mg/1kRd9SnL8rVC1pA6RO9i8RRynI=;
+X-ME-Sender: <xms:-KgMazQySAMaGGkRQq1DnvSBN32OM64zkHyvMFpgeKCNwBzxN2vjgw>
+    <xme:-KgMa7KWMvVo_A_CVln4WixCitB2Z0xJZeDKy4A3W2eUDjtlXlm8R0n62SHV_YBkR
+    W4L6TuN_1gWVmayg6lsF2C5F4RfWhBfiyAo5YYJAH82yOc1Yfy1Uxx6>
+X-ME-Received: <xmr:-KgMa1E39p7Fv6eg4F4HYHTStykDAxgf-elTyoj-amy-8rYVYJ7cmqpIIvAtQ8l4WRT61UFliD7-0ezzf5E9Hr7QpJJ39o7WiRtC>
+X-ME-Proxy-Cause: dmFkZTFp8+U4ZPNXtVo4/XFRY73kihlQyRSGo6RHccqTXw3cW8Coe2i2vOsgn4nQtZT47R
+    y/RKSx2OsoPcuqTEWuyT1c0/8qv5IRz3mHMDXzPftHxE6BosenyFYF/SS/B8lmZSmVapNd
+    bm7PrSk8z/oxZDqkse9iJTV9nVDQGjgcEGVTp87JsQMGtIfbl8gaYuVVAUEgFzW1dIih8d
+    3f5j+KNvhV8SLDBT+O8lbCACk5pUnZLd9toXqq6t1bbzwajs9A3ikLJWmrRob897Qh/2Aj
+    UNRlGtsI3/Ot0aaqYsFNXZXJz2M8h8qpBwENau/VbCyOT8NDdUIHVh7dUzeQhVItKgI1BE
+    I0t5Tik7Vm5gqJOXy6yjhUhYW2r6NiRgdq8+WDkGW8k2rLNHUDb3za2FQxTWGIgS2+urWH
+    07bUXfw4Edt5CNJyZQJ8vAREslmWvh8pd6fyP0ACXAd32CoIg2KN9dcYQMQeeSQ2bCOv0P
+    iVbt5D9x6xVCFvaWRXL73S8wBGOo0ZbLmf2ZYPq2cF0cXoJdKLLYDPiDAEtnqgzHe3TPxz
+    D5UMUEWQj0kheRPDu8K6yxMvjIrCuU5ub/vF2KaMljA8fBAy4usSXkdDpZBMkwaSDJ9dkk
+    BxB9ymDUiUuvq2sPS0vhOEZZWjgwxzkwhD3yNm9nwMDHAmGMd5rQ+y82sY2A
+X-ME-Proxy: <xmx:-KgMaw3zoYbnos5ViVYIURApnN3RqsXbU_EaTqzo7dSlOtGx1jhdQQ>
+    <xmx:-KgMa1I1OMJDBvtgKDAs8yXK8U5l4kxsFqXPexkLcwNN8U-c0uG4EQ>
+    <xmx:-KgMa92rGIMMHUVMGtP8SnBs_EVQhaTpuBsR_76PYTFiev1YAY1dSQ>
+    <xmx:-KgMaxmek4vxhgganSv_lBhZf7Qlhyj2nf5n0fXAPUrzc7kd5Hvstw>
+    <xmx:-KgMa7PQH1T3VdK176tkJBvGJdw7xvgsyXkXDsjW-M-hoMj92pIrNEfJ>
+Feedback-ID: ic4a04a9c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 29 Nov 2026 17:36:39 -0500 (EST)
+From: Chris Bannister <kernel@cbannister.uk>
+To: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	netdev@vger.kernel.org
+Cc: Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net 0/3] rtnetlink: build full rtnl_getlink() replies in one RTNL section again
+Date: Sun, 29 Nov 2026 22:36:25 +0000
+Message-ID: <20261129223628.2167924-1-kernel@cbannister.uk>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -69,268 +130,79 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29 2026 at 22:48, Thomas Gleixner wrote:
-> On Sat, Nov 28 2026 at 20:22, Karl Mehltretter wrote:
->> - execve_test case 3 (17/17): fails on !RT baseline, skips on all four
->>   configs with your patch.
->> - exec_affinity_test case 2 (12/17): still fails on 4 vCPUs.
->
-> This does not address the affinity related issues as I clearly said in
-> the previous mail, but I have a different solution for that too which
-> I'll send out in reply to this mail.
+Since commit e896e5c0734b ("rtnetlink: do not acquire RTNL in
+rtnl_getlink() with RTEXT_FILTER_NAME_ONLY"), an RTM_GETLINK request
+that still needs RTNL looks the device up before taking RTNL and sends
+the reply after releasing it. Both gaps are reproduced on unmodified
+kernels:
 
-The patch below addresses the affinity and associated lifetime problem
-in a different and IMO more comprehensible way and thereby avoids
-sprinkling ill defined "barriers" all over the place.
+- A reply can be queued after a link notification built from newer
+  state on the same socket. systemd-networkd applies such a reply as
+  the current state, which is consistent with the VM boots where this
+  was found: they lost carrier just after gaining it and got no DHCP
+  lease. Reported in
+  https://lore.kernel.org/all/20261129214529.4059732-1-kernel@cbannister.uk/.
 
-The point is that the affinity setting path has the lcoking pattern:
+- A request by ifindex that races a move of the device to another
+  netns can be answered with the device's data from its new netns.
+  Reported in https://lore.kernel.org/all/20261129215752.251291-1-kernel@cbannister.uk/.
 
-    lock(&task->pi_lock);
-    lock(&task->mm->mm_cid.lock);
+1/3 looks the device up under RTNL again for requests that need RTNL.
+2/3 sends the reply before releasing RTNL. 3/3 adds a deterministic
+selftest for the netns case, which fails on that commit and on
+v7.4-rc4 and passes with 1/3 and 2/3.
+There is no deterministic selftest for the ordering. A single-patch
+version of 1/3 and 2/3 is available if preferred.
 
-where there is no guarantee that task::pi_lock prevents the task:mm
-changing.
+One point on 3/3 needs a maintainer's judgement. The test holds RTNL
+by making the copy_to_user() in SIOCGIFCONF fault on a userfaultfd
+page, so it rests on dev_ifconf() copying out under RTNL. I cannot
+judge whether a test that depends on that detail is acceptable; if it
+is not, 1/3 and 2/3 stand without it.
 
-So instead of playing silly games with those mm_cid_barriers the obvious
-solution is to protect the changes sched_mm_cid_add/remove_user() with
-the same locking pattern.
+Each patch states how its bug was found and how the fix was tested.
+In short, on v7.4-rc4 against v7.4-rc4 with this series, with the
+same config, host and binaries: the ordering reproducer nlrace.c [1]
+saw 8 to 20 inversions in each of five 60-second runs, against none;
+the netns reproducer counted 47 foreign replies in 20,000 iterations,
+against none; and a lockdep, PROVE_RCU and KASAN build of the series
+ran the reproducers with no report. The only modified kernels cited
+here were diagnostic v7.3.6 builds with an inserted delay, used to
+confirm the effect on systemd-networkd boots.
 
-That allows to check whether a affinity change for a task is relevant to
-evaluating task::mm_cid::active.
+AI assistance: the investigation, the reproducers, the fix, the
+selftest, the commit messages and this cover letter were produced by
+AI tools directed by me: Claude Opus 5.5, Claude Fable 5.2 and Claude
+Sonnet 5.5 (Anthropic), and OpenAI gpt-6.2-sol and gpt-6.2-astra via
+Codex. Claude Fable 5.2 designed the fix and the selftest, and
+gpt-6.2-astra reviewed the fix.
 
-As a consequence this allows to tackle a the issues in the current code
-which are related to intermediate affinity changes by:
+I personally reproduced both regressions on a bare-metal machine,
+reviewed nlrace.c and the fix patches, read the selftest without
+running it, and read rtnl_getlink() and __dev_change_net_namespace().
 
-      1) Initializing the MMCID state to zero
+[1] https://github.com/zariel/linux-rtnetlink-getlink-regressions/blob/main/nlrace/c/nlrace.c
 
-      2) Taking the affinity of new or re-joining tasks into account
+Chris Bannister
 
-so that any intermediate state is covered.
+Chris Bannister (3):
+  rtnetlink: look the device up under RTNL in full rtnl_getlink()
+    requests
+  rtnetlink: queue the rtnl_getlink() reply before releasing RTNL
+  selftests: net: test that RTM_GETLINK answers from the target netns
 
-Taking task::pi_lock is not expensive in the common case,
-i.e. fork()/exit(), because any contention is purely academic.
+ net/core/rtnetlink.c                       |  73 +++--
+ tools/testing/selftests/net/.gitignore     |   1 +
+ tools/testing/selftests/net/Makefile       |   2 +
+ tools/testing/selftests/net/config         |   1 +
+ tools/testing/selftests/net/rtnl_getlink.c | 356 +++++++++++++++++++++
+ 5 files changed, 405 insertions(+), 28 deletions(-)
+ create mode 100644 tools/testing/selftests/net/rtnl_getlink.c
 
-That patch is obviously a combo of a preparatory one which changes how
-mm_init_cid() works and the actual serialization change and wants to be
-split accordingly.
 
-Thanks,
+base-commit: fad0d57b12f6979bc0127f0a4f704c6d7177ca78
+-- 
+2.56.0
 
-        tglx
----
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -883,7 +883,6 @@ static int exec_mmap(struct linux_binprm
- 	tsk->active_mm = mm;
- 	tsk->mm = mm;
- 	sched_cache_exec_mmap(tsk, mm);
--	mm_init_cid(mm, tsk);
- 	exec_state = task_exec_state_replace(tsk, exec_state);
- 	/*
- 	 * This prevents preemption while active_mm is being loaded and
---- a/include/linux/mm_types.h
-+++ b/include/linux/mm_types.h
-@@ -1624,14 +1624,14 @@ static inline unsigned long *mm_cidmask(
- 	return (unsigned long *)cid_bitmap;
- }
- 
--void mm_init_cid(struct mm_struct *mm, struct task_struct *p);
-+void mm_init_cid(struct mm_struct *mm);
- 
- static inline int mm_alloc_cid_noprof(struct mm_struct *mm, struct task_struct *p)
- {
- 	mm->mm_cid.pcpu = alloc_percpu_noprof(struct mm_cid_pcpu);
- 	if (!mm->mm_cid.pcpu)
- 		return -ENOMEM;
--	mm_init_cid(mm, p);
-+	mm_init_cid(mm);
- 	return 0;
- }
- # define mm_alloc_cid(...)	alloc_hooks(mm_alloc_cid_noprof(__VA_ARGS__))
-@@ -1651,7 +1651,6 @@ static inline unsigned int mm_cid_size(v
- /* Use 2 * NR_CPUS as worse case for static allocation. */
- # define MM_CID_STATIC_SIZE	(2 * sizeof(cpumask_t))
- #else /* CONFIG_SCHED_MM_CID */
--static inline void mm_init_cid(struct mm_struct *mm, struct task_struct *p) { }
- static inline int mm_alloc_cid(struct mm_struct *mm, struct task_struct *p) { return 0; }
- static inline void mm_destroy_cid(struct mm_struct *mm) { }
- static inline unsigned int mm_cid_size(void)
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -2830,7 +2830,7 @@ int push_cpu_stop(void *arg)
- 	return 0;
- }
- 
--static inline void mm_update_cpus_allowed(struct mm_struct *mm, const cpumask_t *affmask);
-+static inline void mm_update_cpus_allowed(struct task_struct *p, const struct cpumask *affmsk);
- 
- /*
-  * sched_class::set_cpus_allowed must do the below, but is not required to
-@@ -2845,7 +2845,7 @@ void set_cpus_allowed_common(struct task
- 
- 	cpumask_copy(&p->cpus_mask, ctx->new_mask);
- 	p->nr_cpus_allowed = cpumask_weight(ctx->new_mask);
--	mm_update_cpus_allowed(p->mm, ctx->new_mask);
-+	mm_update_cpus_allowed(p, ctx->new_mask);
- 
- 	/*
- 	 * Swap in a new user_cpus_ptr if SCA_USER flag set
-@@ -10877,26 +10877,51 @@ static bool mm_update_max_cids(struct mm
- 	return true;
- }
- 
--static inline void mm_update_cpus_allowed(struct mm_struct *mm, const struct cpumask *affmsk)
-+/*
-+ * Invoked from mm_update_cpus_allowed() on affinity changes if the task has
-+ * p->mm_cid.active set and from sched_mm_cid_fork() for each task which joins
-+ * the MM CID management on a MM.
-+ */
-+static inline bool __mm_update_cpus_allowed(struct mm_struct *mm, const struct cpumask *affmsk)
- {
--	struct cpumask *mm_allowed;
--	struct mm_mm_cid *mc;
-+	struct cpumask *mm_allowed = mm_cpus_allowed(mm);
-+	struct mm_mm_cid *mc = &mm->mm_cid;
- 	unsigned int weight;
- 
--	if (!mm || !READ_ONCE(mm->mm_cid.users))
--		return;
-+	lockdep_assert_held(&mc->lock);
-+
- 	/*
- 	 * mm::mm_cid::mm_cpus_allowed is the superset of each threads
- 	 * allowed CPUs mask which means it can only grow.
- 	 */
--	mc = &mm->mm_cid;
--	guard(raw_spinlock)(&mc->lock);
--	mm_allowed = mm_cpus_allowed(mm);
- 	weight = cpumask_weighted_or(mm_allowed, mm_allowed, affmsk);
- 	if (weight == mc->nr_cpus_allowed)
--		return;
-+		return false;
- 
- 	WRITE_ONCE(mc->nr_cpus_allowed, weight);
-+	return true;
-+}
-+
-+static inline void mm_update_cpus_allowed(struct task_struct *p, const struct cpumask *affmsk)
-+{
-+	lockdep_assert_held(&p->pi_lock);
-+
-+	/*
-+	 * p::mm_cid::active is updated with pi_lock and mm_cid::lock held. So
-+	 * pi_lock is sufficient to check the active bit. If the active bit is
-+	 * not set then the task is either not involved or exiting.
-+	 */
-+	if (!p->mm_cid.active)
-+		return;
-+
-+	struct mm_mm_cid *mc = &p->mm->mm_cid;
-+
-+	guard(raw_spinlock)(&mc->lock);
-+
-+	/* Apply the update and check whether deferred work if required */
-+	if (!__mm_update_cpus_allowed(p->mm, affmsk))
-+		return;
-+
- 	__mm_update_max_cids(mc);
- 	if (!cid_on_cpu(mc->mode))
- 		return;
-@@ -11023,6 +11048,11 @@ static void mm_cid_fixup_tasks_to_cpus(v
- static bool sched_mm_cid_add_user(struct task_struct *t, struct mm_struct *mm)
- {
- 	lockdep_assert_held(&mm->mm_cid.lock);
-+	/*
-+	 * Update allowed CPUs to take any affinity change, which happened
-+	 * before sched_mm_cid_fork() acquired the locks, into account.
-+	 */
-+	__mm_update_cpus_allowed(mm, &t->cpus_mask);
- 
- 	t->mm_cid.active = 1;
- 	hlist_add_head(&t->mm_cid.node, &mm->mm_cid.user_list);
-@@ -11041,9 +11071,12 @@ static void sched_mm_cid_fork(struct tas
- 	WARN_ON_ONCE(t->mm_cid.cid != MM_CID_UNSET);
- 
- 	guard(mutex)(&mm->mm_cid.mutex);
--	scoped_guard(raw_spinlock_irq, &mm->mm_cid.lock) {
-+	/* Protect against concurrent affinity changes */
-+	scoped_guard(raw_spinlock_irq, &t->pi_lock) {
- 		struct mm_cid_pcpu *pcp = this_cpu_ptr(mm->mm_cid.pcpu);
- 
-+		guard(raw_spinlock)(&mm->mm_cid.lock);
-+
- 		/* First user ? */
- 		if (!mm->mm_cid.users) {
- 			sched_mm_cid_add_user(t, mm);
-@@ -11077,6 +11110,7 @@ static void sched_mm_cid_fork(struct tas
- 
- static bool sched_mm_cid_remove_user(struct task_struct *t)
- {
-+	lockdep_assert_held(&t->pi_lock);
- 	lockdep_assert_held(&t->mm->mm_cid.lock);
- 
- 	t->mm_cid.active = 0;
-@@ -11130,7 +11164,9 @@ void sched_mm_cid_exit(struct task_struc
- 	scoped_guard(mutex, &mm->mm_cid.mutex) {
- 		/* mm_cid::mutex is sufficient to protect mm_cid::users */
- 		if (likely(mm->mm_cid.users > 1)) {
--			scoped_guard(raw_spinlock_irq, &mm->mm_cid.lock) {
-+			/* Protect against concurrent affinity changes */
-+			scoped_guard(raw_spinlock_irq, &t->pi_lock) {
-+				guard(raw_spinlock)(&mm->mm_cid.lock);
- 				if (!__sched_mm_cid_exit(t))
- 					return;
- 				/*
-@@ -11144,8 +11180,10 @@ void sched_mm_cid_exit(struct task_struc
- 			mm_cid_fixup_cpus_to_tasks(mm);
- 			return;
- 		}
-+
- 		/* Last user */
--		scoped_guard(raw_spinlock_irq, &mm->mm_cid.lock) {
-+		scoped_guard(raw_spinlock_irq, &t->pi_lock) {
-+			guard(raw_spinlock)(&mm->mm_cid.lock);
- 			/*
- 			 * Ignore mode change. There is nothing to do as the MM
- 			 * is going away in the common case. A potential execve()
-@@ -11185,8 +11223,8 @@ static void sched_mm_cid_cleanup_execve(
- 		per_cpu(mm->mm_cid.pcpu->cid, cpu) = 0;
- 
- 	bitmap_zero(mm_cidmask(mm), num_possible_cpus());
--	mm->mm_cid.nr_cpus_allowed = t->nr_cpus_allowed;
--	cpumask_copy(mm_cpus_allowed(mm), &t->cpus_mask);
-+	mm->mm_cid.nr_cpus_allowed = 1;
-+	cpumask_clear(mm_cpus_allowed(mm));
- }
- 
- /* Reactivate MM CID after execve() */
-@@ -11259,11 +11297,11 @@ static void mm_cid_irq_work(struct irq_w
- 	schedule_work(&mm->mm_cid.work);
- }
- 
--void mm_init_cid(struct mm_struct *mm, struct task_struct *p)
-+void mm_init_cid(struct mm_struct *mm)
- {
- 	mm->mm_cid.max_cids = 0;
- 	mm->mm_cid.mode = 0;
--	mm->mm_cid.nr_cpus_allowed = p->nr_cpus_allowed;
-+	mm->mm_cid.nr_cpus_allowed = 0;
- 	mm->mm_cid.users = 0;
- 	mm->mm_cid.pcpu_thrs = 0;
- 	mm->mm_cid.update_deferred = 0;
-@@ -11272,11 +11310,11 @@ void mm_init_cid(struct mm_struct *mm, s
- 	mm->mm_cid.irq_work = IRQ_WORK_INIT_HARD(mm_cid_irq_work);
- 	INIT_WORK(&mm->mm_cid.work, mm_cid_work_fn);
- 	INIT_HLIST_HEAD(&mm->mm_cid.user_list);
--	cpumask_copy(mm_cpus_allowed(mm), &p->cpus_mask);
-+	cpumask_clear(mm_cpus_allowed(mm));
- 	bitmap_zero(mm_cidmask(mm), num_possible_cpus());
- }
- #else /* CONFIG_SCHED_MM_CID */
--static inline void mm_update_cpus_allowed(struct mm_struct *mm, const struct cpumask *affmsk) { }
-+static inline void mm_update_cpus_allowed(struct task_struct *p, const struct cpumask *affmsk)
- static inline void sched_mm_cid_fork(struct task_struct *t) { }
- #endif /* !CONFIG_SCHED_MM_CID */
- 
