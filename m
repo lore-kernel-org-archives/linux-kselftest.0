@@ -1,71 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795986997;
-	b=y67zErnA3JUzUx9Lq8leBuYhCKTZFOB/hvdiEia542G/tvNoUkiSCoh1ttzs+GZWw8Pz
-	 Gr1g/p0NCIHjgSjqrsME5oeYwkpjL3DLZKPe0HoK8O8mOmy0BhYyu7pvSRp8waq9ZmiFs
-	 Pe5WyTbXwzhnFTRKr69rPwSk7McBhT836AownvyZSEqHFuF0F6uubM4wWCN5Gy4Miu5iS
-	 mjqYXhP6UgZexCRLdlv49N9x0/B0gnkSPvMxovLXuw1w0sNSRrN6Jg1ca5s3owHdPCD6Z
-	 PeSm1x80V32wjJ/QNT+SpXbAtZkv+39mTcvUSxvzMig/xZIRQgeBrLx0igMDduoIRjA==
+	t=1795987660;
+	b=4PcKdcNMnge0NroM1u6W5nVM+HdG9jz2bFM032/CUit5D6Wmhg/BObrtb8DeazElSVYB
+	 ykn54QJ9dMXvRs+40N3oNHb0cKO9bRhmTccN4PkCDz8BO1cs23/6db5MnfzWi5gpT1SUv
+	 mr8IXlMQMFnX58rS2Yq/1XmSx73dwdYMJX5wR0jIhTWywNfqMgj7POrryJiVyvQN1xU4p
+	 nOXaP4vX0ggNN/wzI1LLTQcFHpONWVYaI3DqBsrsTa/QecCjWt69uj+LxhR1TD+PoVT6q
+	 0M39agOOSlsYVMoEJ0wubfTJO+u/gU7MNQrXYBS91ii4k8Z2K3gFfb2kNXfOBebXfXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795986997;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=oP9Amy7jIwZBGWTCFgBgNjz2oxR54VoBvtMQkGuJGcw=;
-	b=qYmL/mb7FYfDQUbEFdANVpAKnfOUCCONin9U8raWmqcUaJ91C2wi79AXXWgTHj1kMHer
-	 KdpfXQ9PRWZfj2dpO8nnl7Gsau9+TXzcHvlrCUNMQZbKL7l/QMkfx/kTYRN7fw77vvPZE
-	 ywrsu64JfK7QQjlXhzGYPdPhKl2BuLCW/VxJxd1355YBqiziIfLSn1gW33C44GM79j8tl
-	 sxBLp49DC56LMxLVC9BhCQvedlIu/MhfFTH/fiHHxXZ6GxOWv3cUUzcPKd43bOIyixNsv
-	 gLlLUiS3UNfUcblZCW9DM6REbI5GPQLSHKymnWZHKYZeX7W835lD1wgDJ141X6g77Rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795987660;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nthtQj3o/Qs07frerH95DKkqj82xjpLwKNu8DoPW3ZM=;
+	b=ygW+AZb1bQTPxM8ulLqaVPQAMxAEB10XL9XU2UjD4es/zTjeXj3nEOwd2ZT+MAuYFl0O
+	 VjrCIoWc2JI9rg0SLSJEHxMq4XrNREMtcnGyNuViY3YCSEiks2sro+xrHr+UIJnJcYih3
+	 Wq268P7fLsJV+gVFFQm2316zNDgnGTgeCzl9FYmWrlfPF6QqeU8rN8AluTTAUUk09an6u
+	 M47tLzsG51LLpQUvfAJXf5FnSA9gFKsQ79MVdjVEjJ/ZIDDSB+KzfRCIS+2RdZu1FcAoZ
+	 /d8/7+p3aOQhSwJShecdRIJ6D1bnYxADG9Fbrj4OAYZbs2h1V3ZSh8lFRMiq4L15NmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=PkwDDuyE;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M9tthYEZ;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14388606A31C;
-	Sun, 29 Nov 2026 21:16:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14388606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52720606A325
+	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 21:27:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52720606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=PkwDDuyE
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=oP9Amy7jIwZBGWTCFgBgNjz2oxR54VoBvtMQkGuJGcw=; b=PkwDDuyEsdkDUibr5Fepy5ZwLw
-	zjoc98yRkhRauvNkOpX7b+c7jz39xO6htql8za/f5LW9EFFrgWg0Y+RltnDnk8y3ovapnCZ8e8ZuZ
-	UlzdqrDzelUUaaQDvU+0jb262ESXiWHsLGV4gL76r/T9FtcyolHl1Yp7XzXC17G2Nl1U=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xXmFv-002Coc-8D; Sun, 29 Nov 2026 22:16:19 +0100
-Date: Sun, 29 Nov 2026 22:16:19 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Bobby Eshleman <bobbyeshleman@meta.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Breno Leitao <leitao@debian.org>, matttbe@kernel.org,
-	thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net v2] selftests: drv-net: pause: ensure the link
- partner sees the link when probed
-Message-ID: <c432fb2c-e551-4a31-bd73-ae59410d9ed8@lunn.ch>
-References: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
- <8c278a5e-588f-4b8e-a89b-2dfcafef2e64@lunn.ch>
- <10030baf-4e67-43df-b7bf-f3471c5c96a8@bootlin.com>
- <de504369-b7b4-4713-b553-7d4c5eec0809@lunn.ch>
- <c0004932-913b-4f6a-8de2-17661ca03f3e@bootlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M9tthYEZ
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so8434334f8f.1
+        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 13:27:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795987659; x=1796592459; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nthtQj3o/Qs07frerH95DKkqj82xjpLwKNu8DoPW3ZM=;
+        b=M9tthYEZOMKpX15KadTAvIKD7mjn2vBUcNlgYbC3jaL6z8U8n8Boh+iP6O3vpCot2l
+         TUAku5e9iSaYCkVS95uhSTf28/dn2FsYrodj+ih9lzAtStEFwrdmEIF13oXpfA8u43wJ
+         K2BewyME6HvcP1BOzJwfUUwiuB74xoh/rgHqmKnwdgDbZwjQQppGmHjzxUzfxlwzX97W
+         5qAG8qvlk/OQ3w4RVp6QlIVgcOM1Ky65bw22pozw4Ye92HIhS8z6jrkmhJh3Zi7N86Hy
+         K3y2k2GynjJVQYY89Y/N7vtw1boqDkMeBSi32EMX+PDIYHbhAD5rb5hJE9pHy2YoPcPy
+         FdBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795987659; x=1796592459;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nthtQj3o/Qs07frerH95DKkqj82xjpLwKNu8DoPW3ZM=;
+        b=zru80WTatMEx9Gwu8mMxaO/tRYIVzqxZyn1X6P1z2z0PEZ57jt1Xp9P2NAEBYptchd
+         OheVxNhmbO4swFKDKMtPRfQ44k3g02+N3Gkw99eJq0u8lcIt+eRWrNH9xd1LsMyNpqDv
+         SbTaFV0Z4ZDj8NJoLhWyIycrcyPFy9xipCRR9x5VMrBC3srEt83dl9UFfqiN3VImuNuS
+         A15S6kGs0OPI/VJybOhXVqBJpZCf0+m4zJ1puwSeDg6L5adyMkR6zNtOmyb15hAGZF6t
+         5kUw+drzhIlUidE51V8stcowmyygkWkNnDwDcuZJQTAvAeU2l+oDSKDwT99jlL2YTkns
+         hEEw==
+X-Forwarded-Encrypted: i=1; AL+hErEegHexZDuSx1nRPayl9jU5Ny1d96qIrwirj1q+YkD2chcuiMkY7PAM4IhmTKnWs/hqbDzsGLrF23vjGMPrfb4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+G5SUy/PCZ/rYe/AWfbV3QvC+1sZUR4DbWcKgpRjYEsNWqwbkT
+	dahugPn/YJNnpcgQrWYfLiFV43YuSB4N9ECrErmZPJzi+4lAndwnVLqF
+X-Gm-Gg: AZFdTZd0wq9gGhTu5ZYnWRZL66IjYm2Iozh+dMvzg6LygFH+HVZxlFfwtDXL1C5FkQp
+	EtufP8hZKYopQAe/ZUlWlvf/9P0j4X+/ODU1rJ3x9a7ZhgUlw0NZh2oXllTk9TquqabqUpfNEfb
+	6f+3J96nxytnRB1LD3/y2vsO0EHjcHzGRps+pp0vxLO3hRvtoC+hymeau9xIvYmieZbIjy18qYm
+	TkQ5lsOTrukvIUGAbXsNsZS6KWeEsZCLRIwibPOC+oFqUm0i/wgRFJzmv8VM/nkNKC6I8+q/aOV
+	Qf4ZH+29x7/tsLF3us33fVF1kmP+bpdvWnMF0dPNPRVcOK+HxPuv6L97NzQTDnZxwqLPvzBfgSF
+	8hcq7ZLszYQerhspzkmnZtyxmXh3UpLp4nN2zm/1S8b1DvBslXSuw/N+zdkmiMa5oXurEt9SEie
+	LhmqbG6gZT4czfXirvEuBN9v8EEV5mHbmXSPdlIk9TL2Lx7+SOvmBX88dqiLEEzV8jVdzpSbSFC
+	rY1gMTubQNBXnkjxkmxH1OuykAIoWJ19YnirX6VdwH61uoO5dIo1jx5FnasFdwuNt5uEqB20LTb
+	XV8/uHkFWgmvRNXaJ8bXWISYUX5cl3GxnG4aiGFkL7QcyQCrOsmQHwaOxxdabnGB1y1QAabJjpi
+	2WPuvq3HeerBnKwGgrHCSSaKheKYCTF8jmH4=
+X-Received: by 2002:a05:6000:4027:b0:4be:385b:afde with SMTP id ffacd0b85a97d-4be385bb1c7mr20265886f8f.46.1795987658164;
+        Sun, 29 Nov 2026 13:27:38 -0800 (PST)
+Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm61090172f8f.48.2026.11.29.13.27.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 13:27:36 -0800 (PST)
+From: David Carlier <devnexen@gmail.com>
+To: Christian Brauner <brauner@kernel.org>,
+	Shuah Khan <shuah@kernel.org>
+Cc: Oleg Nesterov <oleg@redhat.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	David Carlier <devnexen@gmail.com>
+Subject: [RFC PATCH 0/2] pidfd: add PIDFD_GETFD_NO_SELF
+Date: Sun, 29 Nov 2026 21:27:30 +0000
+Message-ID: <20261129212732.805592-1-devnexen@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -75,20 +100,39 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <c0004932-913b-4f6a-8de2-17661ca03f3e@bootlin.com>
+Content-Transfer-Encoding: 8bit
 
-> True that's a good idea, I could actually wire that up for the CI,
-> I have one such setup I can use with dwmac-socfpga + PCS lynx,
-> and I have some PCIe SFP cards that should support 1000BaseX, I'd
-> say this is a valuable test case to add.
+pidfd_getfd() on a task that shares the caller's fd table duplicates one
+of the caller's own descriptors. This is the only case that forces a
+pidfd_getfd() wrapper in the Rust standard library to be unsafe [1].
 
-Cool. That would be great.
+Add PIDFD_GETFD_NO_SELF, which makes pidfd_getfd() fail with ELOOP when
+the target shares the caller's fd table: the caller, its threads, or a
+CLONE_FILES task that has not unshared. The check is on the fd table
+rather than the thread group. A tgid comparison in userspace misses
+CLONE_FILES, and kcmp(KCMP_FILES) depends on CONFIG_KCMP.
 
-There are also some PCS refactoring patches flying around it would be
-good to have some basic regression testing on. As Russell always
-complained, stmmac has an odd integration of PCS, so if anything is
-going to break it is likely to be stmmac.
+ELOOP is open to change. It only has to differ from EINVAL so that
+userspace can tell an old kernel from a refused target.
 
-     Andrew
+Suggested by Josh Triplett. Tested on vfs.all (7.4-rc4) in a VM with
+the added selftests. An LLM helped with the analysis and generated the
+selftests.
+
+[1] https://github.com/rust-lang/libs-team/issues/939
+
+David Carlier (2):
+  pidfd: add PIDFD_GETFD_NO_SELF to pidfd_getfd()
+  selftests/pidfd: test PIDFD_GETFD_NO_SELF
+
+ include/uapi/linux/pidfd.h                    |   3 +
+ kernel/pid.c                                  |  29 ++-
+ tools/testing/selftests/pidfd/pidfd.h         |   4 +
+ .../selftests/pidfd/pidfd_getfd_test.c        | 177 +++++++++++++++++-
+ 4 files changed, 205 insertions(+), 8 deletions(-)
+
+
+base-commit: 84fb6f8a1ba91eee3ffe6aa519686fce851a0e42
+-- 
+2.55.0
+
