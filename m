@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795924018;
-	b=iBk6FSw1l4682jZHo9UbWyhuYISg7cIbE1zqYNgEOthYNFiRkXIvHi9hLxEg9HMVZR89
-	 2pQlYv0VTP1+QM9sYbRf5KrbDGpRquE6/6BtD0epjIb5lT7MCPVl1kkkANI/MAvxSxRyQ
-	 YlCDyt9q58msPVteejHPo6Q3LhZYuaGTEMCQcaDbKtWsAxZm5ejDQsI9La7Qt3Oh8aWCo
-	 G4fAhqxg36AaiFd7IJH1ctj5STTkBZwNCX3nc2SC4gFkQTSNv07BozG1Q9XlpTq8Af04E
-	 lMQPWDTifRI16U9cg7RGHzXu5LJUP9UaENLoUSZSk1V+SPu+qvw9U/aYJnbheuLRC/g==
+	t=1795924020;
+	b=AocP4y82AIG/1Ee7x3IMIa5LPGfOYSe9rQq9hkTcNiwSaHkwTe11VdsKxC6S3QGrA/5+
+	 elK4x+VYMmkTM7WaVwpvRTj6rkdWSNglVQQFI590o+ZNB5XJZYPlPMyN4Qmt1gpisjNIv
+	 oxF+3LeKGhkUxVMC4OTz1gDpwmRWTLaqpE7yHddGbLXeI8cQVdXejtt1ZBT1lrsPzc6Db
+	 7wC82NISXZ356FSaWPYIc5V/Yfr20AUxgZ0WpU0+1aA1d9vURmnFvrxPq4w2IdQhyKot3
+	 +OwX7Ytv1bUt0eC4yWqeOCFuxNnHfhgugASNwKjc1J6Zs0zxPaPiUrLq2wpP4Rsso2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795924018;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795924020;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DChxuWi1QfV4n8QP1UzjQQITjBXMyISv+4oZQzrmx/Y=;
-	b=ry4/W47mLWsB+y5G5T866ssCCnZoe11svlgjTexL1o5kiesKW4H6NHk/3d2BxxRI4zaH
-	 1haBkFDm/ny0SNW1FJblwV1ba5eSNBM/DtBqiZY8wYM0JgCW2vy8FLb/38jCTNF74Smw0
-	 v4U9/ycWhIG66sgEdYYtXSvf9lnFp/BE9utNOrectKBwDg/uTJwGBFuGNTuGYKuLlo34X
-	 XGxXFE+IZxAhl6g3lWs7Dd5AVNrvnmlxNur5dMGAK2iR9O23MW+2DeAY+HKi6ULSZx7OO
-	 1m9/Fg+ITsxB34uNmvTgY6t62UnoDqsie8wds1SRyLf52ttR/7vEqx3KuNWHFXG3KaA==
+	bh=rLsQ/GlDzGOb8CaVAi+lRi51pZAWGSStX7fuTRtzazk=;
+	b=tzAGjeIJ/axcKn6dzk/lB0pfMwWjWwROnXkWp1o8o8BmsR1syh62XaEEpaVZDrmmmCf3
+	 3nfViSx8+kNNtT6iM+9He9wJ6cXbJeRU08fvjbrVk3b0R3mWJG2qBZotLg55DdUn5xdR+
+	 M+5zn02f+wmLOoAhInjx7eez9zE79U2Nny4z/ow9DI9dywK7k67J4MUBSCdVjk10S7Pkn
+	 mcE6w5/7yAckQzUOlHigTCNBSjKTZlRUUmnG+4FHAwWsa6dQK/l/X678J0PJTq+6G+NR7
+	 g0IlS4uo7P3EcqIDWnyKpLPkLiKDzOOzGhUmuDz9FgeDyX65fh0Ovs5XqOKQeGm2xew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=blockcast.net;
 	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=lnEMYB79;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=CDvipskd;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B27E7606A333
-	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 03:46:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B27E7606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CDDF606A696
+	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 03:46:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CDDF606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=lnEMYB79
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5adf7eacdso48966c88.1
-        for <linux-kselftest@vger.kernel.org>; Sat, 28 Nov 2026 19:46:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=CDvipskd
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so105429c88.1
+        for <linux-kselftest@vger.kernel.org>; Sat, 28 Nov 2026 19:46:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1795924017; x=1796528817; darn=vger.kernel.org;
+        d=blockcast.net; s=google; t=1795924018; x=1796528818; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DChxuWi1QfV4n8QP1UzjQQITjBXMyISv+4oZQzrmx/Y=;
-        b=lnEMYB79u1Qc/dGP1+WL8KhzZajlm1CSrv/yBlJyijK+QQY1itqZejqao5NTcVoEwC
-         brhrv2+b/s4UoyWwyXUkgK9vuJlN2H38z99Up5L7IksHmi9Z9iQdJBMMQZLAETqJTn7E
-         7ZnL/VspuK0WdSowyxYx0Ia6SlpCHUuMpsyr99+Mra1tKUZMVqaef3j456woMt3u9GbB
-         Z6j3k5ks8EQ0v3a5EAJG4ykpxS9QIOsGaacNV9cj8QlMTSbRQHRdkRZg4zh9NWo3uQvF
-         m8YL1/ronotmZL5cBZwyMwRfDdcz+EuoU8mK7soCOwo4x4zeYQA2uY2iGN1z/ZtmURZB
-         h4TA==
+        bh=rLsQ/GlDzGOb8CaVAi+lRi51pZAWGSStX7fuTRtzazk=;
+        b=CDvipskdLBGIs8xGZU6dPUWLpjfcY+x47HCYHMnjlf/qmCA0FO00tquNOZ5tbGQcQN
+         tbW+kdk/XI3JXPrfFNzzHdBPSLHyi78tLCiKDWdc4qfC3EVDPDpBwsMWHJO81O0UtohJ
+         SKWWr2jM/9cRoa2xtC/r/7GKMxamDGyozPhuKhZYO8bMza0vwGWLn23cItPwi6xcSWCj
+         akqhVWpLTE/c4EZm0wbmOOP3jBCM0khYC78vBtuGUdMe10JDuxY2RJflf67P1ENws5dC
+         JTjivtxVSjw1tSEE6nJqFw+NZkuFhCkJu9GdEApSyN9A7wLcA5DvmbhWrKgbdT9fLjyq
+         4A0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795924017; x=1796528817;
+        d=1e100.net; s=20260707; t=1795924018; x=1796528818;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DChxuWi1QfV4n8QP1UzjQQITjBXMyISv+4oZQzrmx/Y=;
-        b=BkT4vEz51urVYusDPd3VRY38bCJ2uT1etbtt94hA0h3PYt0TKPmYLVVsrIAbAnjPrw
-         qUSskfBpKv9SDQBIY85HiRcWr6njgATcOYsl/VjY9ZD4exmo88CfO0E6GXnIx3MAbULA
-         xjdNOGj6QW9FBRd0EVqcuoDYqq7LLkYuhw4ARYujjzZ6U9NlGvySVC3jtFjoQIEHEDRR
-         Ru49AZe/yBQxQUHFVRqHVy65dToszArqnNpv9NjMqW+wPDnpUSeoExSK2gdqT8dUDx8B
-         4vvG7PSbEMhXuqlZPyVOMHujSaY3q++SkkBHs4tamtKwxoM92B9scG2s0segfMPBVq/9
-         XcCQ==
-X-Forwarded-Encrypted: i=1; AL+hErEw9SRb3VmmJ2dbqw/M1YyQHbEwEqt9feuXnC58L1fY/fNJ9ZWtZBPnIE62j9HF97aM5/QoQ2r+A9j2TJpvkT0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8jHYqUT5U4iIU2jWw3EXbEuhVFLT6aWzbkwGIwSg/c2knfxPTh
-	r49Q6K6jwszr5TeSmBocc2Llohbcck+JhTtxCPm8M7lHNXbyXGooVgsRUtN+mpQQx1w=
-X-Gm-Gg: AZFdTZd26bt6hd0N0tPSai+wNoQ0oO9gYGek0UqoDHwqn0iiA1EMBAHQSRM/Cu9girC
-	8tPcshPuD3RQCo+exRU7W3YCn203jSM4L4mR90+Ss3gsCJ1GmZidtnPg0t2+eb7bzk4c25rbCca
-	SHEVNdhVi11OIdBGCiHDJDLrTUe7kXGFndxmIohs2YTjTZ73ReKf6q927qFwCtDEbfI8ltMt7Zu
-	rEEA31K/woP80BF66GhDAHEDNqg/LO8vHW6N2dGUbIygkjChRGFLrV7Lu76cwY1S/059kDOQ+Uq
-	BChrXcXGSYpuva8GhrLj1E+kM5H1kcb3Eb8sul8OdHWLI6kJmTIwO+wiIRY/XF2uFvamVtszIjB
-	KrO8sOBBwnApopInLmfGNyVPqLB72BqZPrkP+/PpCPF4+brcwh4CEzUx/uQnfwWrZeFdq52DXMk
-	w0tDaqBw3/1cAwek6gpa7mgMofAXHHHAXtTOaOGhmo1gYrQGM+2pRPrcHakoImSgLRBJCmWUKb7
-	x3tWdB8Uot4mJBoymuHB/5gxW4nW3cfaKrQ++ihVZ1CBwCEFqAP/uq2z2g3bJQLKSpPaQtWeDrC
-	cIzeTJECi+evGoeeyA3vQPg7OGi7/zDOW3mVKIN7LLHJCHrRfk7XEiJn3ax4ENOB6DzZ7k+0Hpl
-	PKV2F5x9jZQecoeNEr1WB18/qj5s=
-X-Received: by 2002:a05:701b:260e:b0:1a9:c52f:655c with SMTP id a92af1059eb24-1b556900476mr32492820c88.36.1795924016803;
-        Sat, 28 Nov 2026 19:46:56 -0800 (PST)
+        bh=rLsQ/GlDzGOb8CaVAi+lRi51pZAWGSStX7fuTRtzazk=;
+        b=QXQh2PWcEJUADtInJ5Go+CMSGjCpr2rpk+nqlQMxeLO7mu7+2binimoS94kkFpBE6+
+         kUwib/8TRUpu0wnLegdodXCmx5Uxmzxhgk94c2cOuJRFRjM68PgFQBWbnTFG6Y5Q6Ewf
+         FhksWdj3upa+3DnLEWYptNYEuMCM3ib/47aRaWnaMXuLTDIgP/Voeee/Btc0NFtAa3V2
+         sc/OnuoaAvKWuENtdjND6Jp1wyZQ31DEBYD8Z5s8VvRU3T7eyiVe5Y7c7BDToENLPdCK
+         aJprKsMaCj9UjiT2PV/qbb6Mz/HeDtzGmh/k9ea/yUKsorVbZZCfUPear9Tdu0BIY9sO
+         gk5Q==
+X-Forwarded-Encrypted: i=1; AL+hErE4Hmy5G99pvwzA5aef5SNFLc1qtMpbk1/qNWH5ToHL7eBj6bhWu2+xdy1n9t4UwmzKsZeMpFdhfSOjFIUxzAE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+udrwHF10xvef9ZP7qhfNJHu40EVjJmvl4OYhuL8jB/LcnrilI
+	XCjPXnib4P5xTihNj8BebmauppjJmvZBQhPoADNd9PPouOdKcz7deQUqd/YQWya2Ows=
+X-Gm-Gg: AZFdTZdk6o3Zdw/yXH9KR9MCdBDNMns1JS5Fot9gGZBH9M06Ud840t72FbVe3N964Nx
+	iK9hNwFuww36wj0vuNmekdh6J6AE2hvFrRLQL2iwfMHzO5tGaH9mCiM8RWGkoN/k8tSvj8T9JYr
+	C4ohortuIUgpx5Ih/Oit8540JBqCX0z4ytOmnc+GBvIZ1qQvEB4bE5f90G3fEYhQ43zQQyTQdDS
+	yIqA6Tiq71sMyblRomFfc8Gd6CSk+bZbAQFlMwzZ6Lbve0/UvehaeUHU8PqZv/ppfRnj5an3dLd
+	A8WlNDGGO/i73/79Mk9KihJKDBfG+jEaEbBeNO1LK7RBhkbAzogwo+tM+oMgBxUC/I0wnQngX8x
+	AEdOs0zBRZ0mCmJwmhtXjUNYaDR9bM+c0VBkt8aH7JULJvY4VR2fvrQWaHiFHINsqu/1b1RhzJk
+	JL834SoWCggoS6QQRaqhHowe04QwyeHc/zl0q8Jcw5AklR36jSe5Xe6ENXI/HaxodZ3y+SqgRHM
+	HQrtOIYi06MvBifcyI/8qVFrD2qIYTeOTb4LV0V5LljfLBi2oTWaCzBTqKCc61ZtoBOT/9UshG0
+	Opk0o8NFXK6C1B/7USEAuxQlmJ3+O6PnklMewbm4I4oOOoZ46lIR4DqOngKdFwzQOITig9Q4EIN
+	Om4tn1+tmWGp1TYUwJNJIBhOXsZ0u
+X-Received: by 2002:a05:7022:2641:b0:1b5:1ee6:b6a1 with SMTP id a92af1059eb24-1b5568fe47fmr27436497c88.38.1795924018401;
+        Sat, 28 Nov 2026 19:46:58 -0800 (PST)
 Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b56ef9fd16sm61119077c88.4.2026.11.28.19.46.55
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b56ef9fd16sm61119077c88.4.2026.11.28.19.46.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 19:46:55 -0800 (PST)
+        Sat, 28 Nov 2026 19:46:57 -0800 (PST)
 From: Omar Ramadan <omar@blockcast.net>
 To: Taehee Yoo <ap420073@gmail.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -92,9 +92,9 @@ Cc: Simon Horman <horms@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH net-next v4 01/12] amt: create an AF_INET6 encapsulation socket for an IPv6 outer address
-Date: Sun, 29 Nov 2026 03:46:41 +0000
-Message-ID: <20261129034652.1853485-2-omar@blockcast.net>
+Subject: [PATCH net-next v4 02/12] amt: send the Relay Advertisement over IPv6
+Date: Sun, 29 Nov 2026 03:46:42 +0000
+Message-ID: <20261129034652.1853485-3-omar@blockcast.net>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261129034652.1853485-1-omar@blockcast.net>
 References: <20261129034652.1853485-1-omar@blockcast.net>
@@ -109,129 +109,231 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The amt device binds one AF_INET UDP socket on the relay port, so a
-relay and its gateways can only talk AMT over IPv4. RFC 7450 defines
-the protocol over either IP version: the Relay Advertisement carries
-an IPv4 or an IPv6 relay address, and s5.2 selects the form from the
-IP version of the outer header, so an IPv6-only access network needs
-an IPv6 outer transport to reach the relay at all.
+A gateway finds its relay with a Relay Discovery, and the relay answers
+with a Relay Advertisement carrying the address the gateway should use
+from then on. RFC 7450 s5.1.2 defines two forms of the Advertisement:
+the same fixed header and nonce followed by either a 4-byte IPv4 or a
+16-byte IPv6 relay address, and s5.2 selects the form from the IP
+version of the outer header rather than from a field in the message.
+An amt relay on an IPv6 outer transport therefore has to answer with
+the 24-byte IPv6 form.
 
-Add the outer IPv6 local address to struct amt_dev, and amt_v6(),
-which reports the device's outer family from it. amt_create_sock()
-binds an AF_INET6 socket for an IPv6 device. The socket sends and
-verifies the UDP checksum, which RFC 8200 s8.1 makes mandatory over
-IPv6, and it is V6ONLY, so that it does not also claim the IPv4
-wildcard port, which an IPv4 amt device in the same netns may hold.
+Add struct amt_header_advertisement_v6 for that form and
+amt_send_advertisement_v6(), which fills it on the stack and sends it
+with a new amt_send_ctrl_v6() helper. The helper routes with
+ip6_dst_lookup_flow() through amt_route6(), which the later IPv6 senders
+share, and sends with udp_tunnel6_xmit_skb(), which builds the UDP and
+IPv6 headers and fills in the UDP checksum that RFC 8200 s8.1 makes
+mandatory over IPv6. Like the IPv4 control messages, it marks the skb
+TC_PRIO_CONTROL, uses AMT_TOS as the traffic class and passes no netdev,
+so control traffic stays out of the amt device's tunnel stats. Passing
+no netdev also means that a drop after the hand-off to IPv6 output, in
+netfilter, in neighbour resolution or by the qdisc, is not counted in
+tx_errors, whereas the IPv4 senders count an ip_local_out() error; only
+a failed route lookup or allocation is counted.
 
-The socket is also bound to the underlying link, IFLA_AMT_LINK. The
-IPv4 paths pass that link as the output interface, and an IPv4 route
-lookup then only uses routes through it. An IPv6 lookup that has a
-source address, as every AMT send does, treats the output interface as
-a preference unless the socket is bound to a device, so without the
-binding the outer IPv6 traffic could leave through another link while
-the device's MTU and headroom are derived from this one. The binding
-also keeps packets that arrive on other links away from the socket. A
-link-local address is unique only on its link, and relay tunnels are
-keyed on the gateway's address, so two gateways on different links
-with the same link-local address would otherwise share a tunnel, and
-the replies would go out the wrong link.
+amt_discovery_handler() answers an IPv6 device's Discovery with the
+IPv6 form, sent back to the outer source of the Discovery. RFC 7450
+s5.1.2 makes the source of the Advertisement the destination of the
+Discovery, the Relay Discovery Address, so amt_send_ctrl_v6() and
+amt_route6() take the source address from their caller. The socket is
+bound to ::, so a Discovery sent to an anycast or secondary address
+reaches the relay, and a gateway accepts only an Advertisement whose
+source is the address it sent the Discovery to; answering from
+local_ipv6 would leave such a gateway stuck in discovery. The relay
+address carried in the message stays local_ipv6. The same socket also
+receives a Discovery sent to a multicast group the host has joined,
+such as ff02::1, and a multicast address may not be a source (RFC 4291
+s2.7), so a Discovery with a multicast destination is dropped rather
+than answered by every relay on the link with an invalid packet. The
+handler copies both outer addresses by value after its last
+pskb_may_pull(), and sending does not pull the received skb.
 
-The new socket also hands ICMPv6 errors to amt_err_lookup(). This relies
-on amt_parse_type() pulling the AMT header behind the transport header,
-as "amt: pull the AMT header behind the transport header in
-amt_parse_type()" in net makes it do, since on the error path skb->data
-points at the quoted IPv6 header.
+The IPv4 Advertisement has always been sent from local_ip, so an IPv4
+gateway that discovers the relay through another of its addresses drops
+the reply. That is left as it is: changing the source of an existing
+IPv4 relay's replies is a fix of its own for net, and nothing in this
+series depends on it.
 
-Nothing sets local_ipv6 yet. The netlink attribute that does is added
-at the end of this series, once every path can use it, so there is no
-functional change here.
+amt_v6() is still false for every device, so there is no functional
+change yet.
 
 Assisted-by: LLM
 Signed-off-by: Omar Ramadan <omar@blockcast.net>
 ---
- drivers/net/amt.c | 36 ++++++++++++++++++++++++++++++------
- include/net/amt.h |  2 ++
- 2 files changed, 32 insertions(+), 6 deletions(-)
+ drivers/net/amt.c | 115 ++++++++++++++++++++++++++++++++++++++++++++++
+ include/net/amt.h |  21 +++++++++
+ 2 files changed, 136 insertions(+)
 
 diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-index b145ed3ca..3f3205d2d 100644
+index 3f3205d2d..52ccaca08 100644
 --- a/drivers/net/amt.c
 +++ b/drivers/net/amt.c
-@@ -90,6 +90,14 @@ static struct in6_addr mld2_all_node = MLD2_ALL_NODE_INIT;
- static struct mld2_grec mldv2_zero_grec;
- #endif
- 
-+/* The outer transport family is fixed when the link is created: an IPv6
-+ * local address selects IPv6, otherwise the device runs over IPv4.
-+ */
-+static bool amt_v6(const struct amt_dev *amt)
-+{
-+	return IS_ENABLED(CONFIG_IPV6) && !ipv6_addr_any(&amt->local_ipv6);
-+}
-+
- static void __amt_source_gc_work(void)
- {
- 	struct amt_source_node *snode;
-@@ -3310,19 +3318,35 @@ drop:
- 	return 0;
+@@ -708,6 +708,80 @@ static void __amt_update_relay_status(struct amt_tunnel_list *tunnel,
+ 	tunnel->status = status;
  }
  
--static struct sock *amt_create_sock(struct net *net, __be16 port)
-+static struct sock *amt_create_sock(const struct amt_dev *amt)
- {
- 	struct udp_port_cfg udp_conf;
- 	struct socket *sock;
- 	int err;
- 
- 	memset(&udp_conf, 0, sizeof(udp_conf));
--	udp_conf.family = AF_INET;
--	udp_conf.local_ip.s_addr = htonl(INADDR_ANY);
-+	if (amt_v6(amt)) {
-+		/* Bound to :: by the memset, and to the underlying link: a
-+		 * bound socket makes every IPv6 route lookup strict about
-+		 * the output interface, as the IPv4 lookup is, and receives
-+		 * from that link only, where a link-local peer is unique.
-+		 * V6ONLY keeps the socket off the IPv4 wildcard, so an IPv4
-+		 * amt device can use the same port in the netns. The UDP
-+		 * checksum is mandatory over IPv6.
-+		 */
-+		udp_conf.family = AF_INET6;
-+		udp_conf.bind_ifindex = amt->stream_dev->ifindex;
-+		udp_conf.use_udp6_tx_checksums = true;
-+		udp_conf.use_udp6_rx_checksums = true;
-+		udp_conf.ipv6_v6only = true;
-+	} else {
-+		udp_conf.family = AF_INET;
-+		udp_conf.local_ip.s_addr = htonl(INADDR_ANY);
++static struct dst_entry *amt_route6(struct amt_dev *amt, struct sock *sk,
++				    const struct in6_addr *saddr,
++				    const struct in6_addr *daddr,
++				    __be16 sport, __be16 dport)
++{
++	struct flowi6 fl6;
++
++	memset(&fl6, 0, sizeof(fl6));
++	fl6.flowi6_oif		= amt->stream_dev->ifindex;
++	fl6.flowi6_proto	= IPPROTO_UDP;
++	fl6.daddr		= *daddr;
++	fl6.saddr		= *saddr;
++	fl6.fl6_dport		= dport;
++	fl6.fl6_sport		= sport;
++	/* The packet carries AMT_TOS, so route on it too: a policy rule
++	 * that matches the DSCP must see the same value.
++	 */
++	fl6.flowlabel		= ip6_make_flowinfo(AMT_TOS, 0);
++
++	return ip6_dst_lookup_flow(amt->net, sk, &fl6, NULL);
++}
++
++/* Send an AMT control message over the IPv6 outer transport from @saddr.
++ * udp_tunnel6_xmit_skb() adds the UDP and IPv6 headers, including the UDP
++ * checksum that IPv6 requires. Returns 0 once the message is handed to the
++ * IPv6 stack.
++ */
++static int amt_send_ctrl_v6(struct amt_dev *amt, const struct in6_addr *saddr,
++			    const struct in6_addr *daddr,
++			    __be16 sport, __be16 dport,
++			    const void *msg, unsigned int len)
++{
++	struct dst_entry *dst;
++	struct sk_buff *skb;
++	struct sock *sk;
++	int hlen, err;
++
++	rcu_read_lock();
++	sk = rcu_dereference(amt->sk);
++	if (!sk || !netif_running(amt->stream_dev) ||
++	    !netif_running(amt->dev)) {
++		err = -ENETDOWN;
++		goto out;
 +	}
++
++	dst = amt_route6(amt, sk, saddr, daddr, sport, dport);
++	if (IS_ERR(dst)) {
++		DEV_STATS_INC(amt->dev, tx_errors);
++		err = PTR_ERR(dst);
++		goto out;
++	}
++
++	hlen = LL_RESERVED_SPACE(amt->dev) + sizeof(struct ipv6hdr) +
++	       sizeof(struct udphdr);
++	skb = netdev_alloc_skb_ip_align(amt->dev, hlen + len +
++					amt->dev->needed_tailroom);
++	if (!skb) {
++		dst_release(dst);
++		DEV_STATS_INC(amt->dev, tx_errors);
++		err = -ENOMEM;
++		goto out;
++	}
++
++	skb_reserve(skb, hlen);
++	skb_put_data(skb, msg, len);
++	skb->priority = TC_PRIO_CONTROL;
++	udp_tunnel6_xmit_skb(dst, sk, skb, NULL, saddr, daddr, AMT_TOS,
++			     ip6_dst_hoplimit(dst), 0, sport, dport, false, 0);
++	err = 0;
++out:
++	rcu_read_unlock();
++	return err;
++}
++
+ static void amt_send_discovery(struct amt_dev *amt)
+ {
+ 	struct amt_header_discovery *amtd;
+@@ -3010,6 +3084,24 @@ out:
+ 	rcu_read_unlock();
+ }
  
--	udp_conf.local_udp_port = port;
-+	udp_conf.local_udp_port = amt->relay_port;
++/* The IPv6 form of amt_send_advertisement(), carrying the relay's IPv6
++ * address. It is sent from @saddr, the address the Discovery was sent to.
++ */
++static void amt_send_advertisement_v6(struct amt_dev *amt, __be32 nonce,
++				      const struct in6_addr *saddr,
++				      const struct in6_addr *daddr,
++				      __be16 dport)
++{
++	struct amt_header_advertisement_v6 amta = {
++		.type	= AMT_MSG_ADVERTISEMENT,
++		.nonce	= nonce,
++		.ip6	= amt->local_ipv6,
++	};
++
++	amt_send_ctrl_v6(amt, saddr, daddr, amt->relay_port, dport,
++			 &amta, sizeof(amta));
++}
++
+ static bool amt_discovery_handler(struct amt_dev *amt, struct sk_buff *skb)
+ {
+ 	struct amt_header_discovery *amtd;
+@@ -3026,6 +3118,29 @@ static bool amt_discovery_handler(struct amt_dev *amt, struct sk_buff *skb)
+ 	if (amtd->reserved || amtd->version)
+ 		return true;
  
--	err = udp_sock_create(net, &udp_conf, &sock);
-+	err = udp_sock_create(amt->net, &udp_conf, &sock);
- 	if (err < 0)
- 		return ERR_PTR(err);
++	/* The Advertisement takes the form of the outer IP version, and
++	 * RFC 7450 s5.1.2 sources it from the address the Discovery was
++	 * sent to, which may be an anycast Relay Discovery Address rather
++	 * than local_ipv6.
++	 */
++	if (amt_v6(amt)) {
++		struct in6_addr saddr = ipv6_hdr(skb)->saddr;
++		struct in6_addr daddr = ipv6_hdr(skb)->daddr;
++
++		/* The socket bound to :: also receives a Discovery sent to
++		 * a group, and a multicast address can never be a source
++		 * (RFC 4291 s2.7), so such a Discovery is not answered. Nor
++		 * is one from ::, which has nowhere to be sent.
++		 */
++		if (ipv6_addr_is_multicast(&daddr) ||
++		    ipv6_addr_any(&saddr))
++			return true;
++
++		amt_send_advertisement_v6(amt, amtd->nonce, &daddr, &saddr,
++					  udph->source);
++		return false;
++	}
++
+ 	amt_send_advertisement(amt, amtd->nonce, iph->saddr, udph->source);
  
-@@ -3334,7 +3358,7 @@ static int amt_socket_create(struct amt_dev *amt)
- 	struct udp_tunnel_sock_cfg tunnel_cfg;
- 	struct sock *sk;
- 
--	sk = amt_create_sock(amt->net, amt->relay_port);
-+	sk = amt_create_sock(amt);
- 	if (IS_ERR(sk))
- 		return PTR_ERR(sk);
- 
+ 	return false;
 diff --git a/include/net/amt.h b/include/net/amt.h
-index 9ba097127..ca35782f8 100644
+index ca35782f8..52d77bc6b 100644
 --- a/include/net/amt.h
 +++ b/include/net/amt.h
-@@ -361,6 +361,8 @@ struct amt_dev {
- 	__be16			gw_port;
- 	/* Outer local ip */
- 	__be32			local_ip;
-+	/* Outer local IPv6 address, :: unless the outer transport is IPv6 */
-+	struct in6_addr		local_ipv6;
- 	/* Outer remote ip */
- 	__be32			remote_ip;
- 	/* Outer discovery ip */
+@@ -133,6 +133,27 @@ struct amt_header_advertisement {
+ 	__be32	ip4;
+ } __packed;
+ 
++/* The IPv6 form of the Relay Advertisement (RFC 7450 s5.1.2): the same
++ * header and nonce, followed by a 16-byte relay address. s5.2 selects the
++ * form from the IP version of the outer header, not from a field in the
++ * message, so it is a type of its own.
++ */
++struct amt_header_advertisement_v6 {
++#if defined(__LITTLE_ENDIAN_BITFIELD)
++	u32	type:4,
++		version:4,
++		reserved:24;
++#elif defined(__BIG_ENDIAN_BITFIELD)
++	u32	version:4,
++		type:4,
++		reserved:24;
++#else
++#error  "Please fix <asm/byteorder.h>"
++#endif
++	__be32		nonce;
++	struct in6_addr	ip6;
++} __packed;
++
+ struct amt_header_request {
+ #if defined(__LITTLE_ENDIAN_BITFIELD)
+ 	u32	type:4,
