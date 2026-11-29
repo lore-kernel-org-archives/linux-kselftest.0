@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795924035;
-	b=n8tAI20l7KqDUcrjJezSCO5xxzlFgF8WkYq4aAkj5xZhN3oqPGUzTzw7pD44nfx2+GTX
-	 PM6/EpIk5jbZG9Wn/UIMLmsCFBqfI/TvgbWxZKIZxwXa5j5kOfSqHCdXo2N8mRVmPw4bM
-	 HGhr9amQLOzaBQCgIM2OTDaGFmWNBl/RpUo10dVApjz6FCXn6FHNiXbWKfmWwrx25v0ez
-	 D6Pmx9ZZfp9n+9h8CizOrqww5uk3b01JYrLm3+HoUi3IgS00H/kRvXrXlVKiHOSW0yMHl
-	 ULfXLr9zmkcZ1g403Hv+cqu9w3xtdUVxfAPqPNqQ7ushvfw8+QiVCCYHGlGdTJUw7AA==
+	t=1795924036;
+	b=z1r3NbQVE527wCAiW7rpk8Id0TkxsiKZavYAfanzQBeaar60ziKJxVqb4ads/61cdofM
+	 vhdhqIpLEmoCkWCKBsZU6zd+ws6sgBYTBTUWGDvoZbeMimMtwE15vYiWtTL4Crv15Jn2P
+	 fPoL2V+zB7d9v/YPD5ROWLKJJUWG8Tiz8Ww2oCq9tgbqaF4EuVFgNOtYO75rFs12AIIyY
+	 1Dw7yydJsJZsomCTKBbUA7wDRZWGsbENLNND9l/WyNV3PPWQcl0f3gY9Vx3xvoCvk4M2P
+	 sxXbV8GUfUq55VZqus6T0jOeJj4TvwNohDiKdUW9NMXAsdE59XgNCcCtkahShugvMfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795924035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795924036;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EENqknj4d43XR9uq3fwufRlCZEiIWyhnfLEI4vLCivU=;
-	b=XxWBb+7sN7NW7sjL5vqviM4N6TWWfC202K5aQt81lg020fb+qj+pHjThXQYjFV+aGOkb
-	 3jRdM4zP22uGd90RaLz6fWXg/aUpn5uzteWrzcM/XUrjLHqmbpmkqp5klYw+KOQ/yWkM/
-	 6hRD8GM5RL2R3/9Plu9/cb0WIhWdo01TOA8U9pFldYtlsO1BhbGlHw9ftYGIHRE8Rf8xJ
-	 ZcK/38K4ZZ/QJwAJP/QHycEgLlgIrkaUz9fKrMPtWQBvNwZGE7CorNGNmYj5M3svqSaV0
-	 sW1BpwYyAmKBAcJAH1EkJTqt9q9FsxM9HylDtbeIdnY5yIObI/uJPO7n9s3dEyAl0ew==
+	bh=AL5iy/8EM54XVSwSc7Ncix332S3f4xqTr7Tgjye5jJ8=;
+	b=PHThNFxIeG1vaEIo86T2R2VzFwzrsusdrDEwUpkxIShe+F3eO8EkGM3IcmJ7FYmMgeFm
+	 xx9BqkhJTTgjG3cKSEomeJfvJGzQAyK1+pl0+MF0VN5qffi8Eo98gvvGDjJoZ0xFnriwx
+	 7dR74QpO819uX1k6FKKlkndIaElE0dBGVtgTPlyoB+4EhzRG7NrSbtzZU0GiRW7HMNzC2
+	 q82MoTUn4t+5mUv9BePj/fhZr6gE54rnBdkkThL7HhCRK0Pz4P5k256Tq4Gyr9vatmc+2
+	 nNIKar57gK4qBUe3cOo/PcR2u1B9x4OkxuM9Hx0MeJ2rHyTiee/DAbGcwYv+GxOx4qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=blockcast.net;
 	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=av2LIW5S;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=WorVWWsc;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B616360A380D
-	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 03:47:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B616360A380D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE8C606A334
+	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 03:47:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DE8C606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=av2LIW5S
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1a2af4c8d00so11572689c88.0
-        for <linux-kselftest@vger.kernel.org>; Sat, 28 Nov 2026 19:47:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=WorVWWsc
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-385d8a00598so15419759eec.1
+        for <linux-kselftest@vger.kernel.org>; Sat, 28 Nov 2026 19:47:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1795924034; x=1796528834; darn=vger.kernel.org;
+        d=blockcast.net; s=google; t=1795924035; x=1796528835; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EENqknj4d43XR9uq3fwufRlCZEiIWyhnfLEI4vLCivU=;
-        b=av2LIW5SFL7uDTkFsub3vc6u3ACcCmRbLdnGIK31kO5vJ2gi8FskCPQHkRVOyzS8Vz
-         vov5KRNqWZGk8y1QxVlATggNrWGxdQXagmma7QoGN9LcrmP4m8WOYAu1US8PjdWFSvQM
-         EGJ3brKLWiz+Z9VfT6xgbd3hy1NfqzgrlrlpfRlx51dz8jIgva/W+s6VpFbygH16JXiB
-         RLu7lt8r7K16bI/xmyLjNqVpn+wAkJbKsgyfTVMho6KjtT+3YRUdZPrNJB9kzzqY0AuE
-         5Ucsuu3lDwQzaEND26mQZ7oijmBRrLSLIJdwELx2/wK31uJykbIIy5BuyFpDCuUcSAnz
-         DOTA==
+        bh=AL5iy/8EM54XVSwSc7Ncix332S3f4xqTr7Tgjye5jJ8=;
+        b=WorVWWscJjjW/Cpqj3HaJssaQWp7V9u7xiF90Y6Lrl2Z13QZqXAavMOH9j4F5YhYCa
+         Y0psqYJInZfwQkI4hW6PN8yH4OI69HYlJY4wamvXMOrPKHr168vUv+/msTM++43ff2py
+         DQDLsC82w+5FXaeu0T4HUmtuxC317Pouy/EtYBNJZz02soGeY00AWNTsq/yZiEaGvwUQ
+         0qrPuKBFaGib2ebZayM+it3MgXqm9F2PrlyFssT2VP29TVeqmHZWRUybvQS4TsHOaaH2
+         wvkfAlIlWTDAAh9t9AV6OwX5zEUwDuoUbv8x8JVH4FEUXIgEvE3++IvQoNBHoxVmfH2W
+         4mBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795924034; x=1796528834;
+        d=1e100.net; s=20260707; t=1795924035; x=1796528835;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EENqknj4d43XR9uq3fwufRlCZEiIWyhnfLEI4vLCivU=;
-        b=wDccYARKbXT2jdysmuP2snT9EEM6mv1sOuWHsTvNh9SUPDr3a6G+u4P1gfnOz+sTNh
-         dj2P1sk7EwKH6T0uEXcX1ED+UwPPPUitiTwh4tOTOtTQTnlwiOrYiTT8jCcFz+DB4HM+
-         Uy2UM4EP8HqynbgNp4lRzIEa8hnUfAWjFhkubmqoHfEdcv95JSDUyx1M2W0ZSyEclVCs
-         Y9PxjNoMc99GvFNkt4M1seV4FEpgtIna1dYALBhVqhCsI8rwX2H4ylMsAmfCS2t7hfni
-         lrHrkgpBs/eU7AxMVMBL7TVsAQPT523Cn7qiQr4iKMwm3dqT3HHz+IAsGwv1Ru4xM2NA
-         vrxw==
-X-Forwarded-Encrypted: i=1; AL+hErHD8l50YrJm59GC5XP5luSe0DlW6UWDEo3otuD/bziszQfYfjLywzigM0phl39crmrQTpI+MzRZ0f2J4HhLaAk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+mxs5hCPYul0FiYzPwup/OuG4O9PIiMnicHM8gZOeB5WOjBaPa
-	77iJIZXQmFJfodITYHV6Oe1G9lv6EWYUkubut8heFy5CLMFnG0KXCtPyoisws7yi0Ec=
-X-Gm-Gg: AZFdTZfZRIPdGrMYsaFWVgmepZhoRkRYHLm6qY3NtUQ+Z9aqbuVxUjabygoBBu67rAX
-	IkxVfz6P78LUgRLaMn7brajY6Ato2pjZF8N+gPtHrXrhQ7AqQ7QTt0p2Tj5T3KxvIBlMIbyb2S7
-	JtYbvVtapS+zMDTI5/OyY8JVSbQ4wkl655c0dpzsPdD20Nk/1mLaOmLYpfrFMlYJH1E/TL7/CSu
-	p2VMTCunKiYW1xaJzjQ0jwtzK7k8hezHqRY0DqZ2vjeUymL70UmMGpZ7cQo0ywehwGRpBa5Xh8G
-	wqzaUP6iwKlzg9Qb7Gt1rpNBDOZWvy32kgYsPVTa9Rwl5yPinwzUsmsEz/syvoqVeVQCkP1hebY
-	gHauopavNnk7/rRWhe8jSnfRMyfz2hOxISF+obzU1baWZj0XQPXcA2H3sjttUGhxnViXE9v92C6
-	QcJOAIByGuUmXqh7D5SY/jqv9Izy0GSEZo6EXeM1Hy2UH1LvXsMvKvvHZy218UdpQhh7+DmXX/A
-	vjohuOrC0je+fAI+dbbLr2RhvYhOLVA3BT1gesoSHiHdWKDzKjwkMu2cmlSJJFEBFHmg6XGGUHP
-	urpmPkmTjna5Q2ZMh+SPoCv1z6+nzuYR8AuQsV68SkrfKkOZppieP3NuYWcaRbmkXg8A4tiFjh6
-	OxAg1RUAMOdcG5J5uP+TW0BtOa4A=
-X-Received: by 2002:a05:701a:844e:20b0:1b5:6c13:c76c with SMTP id a92af1059eb24-1b56c13c7a8mr24095746c88.15.1795924033668;
-        Sat, 28 Nov 2026 19:47:13 -0800 (PST)
+        bh=AL5iy/8EM54XVSwSc7Ncix332S3f4xqTr7Tgjye5jJ8=;
+        b=iVi8KzZ8Lr4pIn9UCkvjaX0XqiWjR3vcbkOgaz5xsINVMTlzbUc7q65rQKUtp/D1/J
+         im6qkRDAw94TJOIEQFhB1R049oqQkEVvesTH1FdwNZZFvkagZxDnxbQTLb+lpjxMprCY
+         I4hO7SpM3ivwmGpkdfFCQQV/s3YiFmEix3tsZ2rFUKY1TRILMDqVqB3GbWrjLCxXAbYa
+         +1QFjiFFSKG1fzeOlX9XLiP9Hht2jf/Nmk6HeP6djx/Y3yEqVjRCrC+xhEvEi6SyqXr/
+         8YjdftzKqByiPmANYMbgr6M5Avgzg7HeeiKgC+M2VIFBZ2v7kWjwinGuOnh92ZI+InH3
+         9vBQ==
+X-Forwarded-Encrypted: i=1; AL+hErE+4X7emiS1KsHa+AiVOd/LeLY5fjda2Vz9BAn375MJqWnDLy0GsWMUm5/SxnTA34ye/VIzEg4StNdZXVzJsD0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+cW2brAQxMNDZhDTQSutyw8tgTUhe5hhGPioZWwLZfOjPWmwj6
+	TrvTE1NiHII/DgKGY7V8vQNpgtUMAiM1ZehMpeYcqg/e9nqg/uo6r2gXbUxSEUajetQ=
+X-Gm-Gg: AZFdTZeNT6ezaLbTrm9tg1i0xj3BnQ680PK/lAheEYsiCz0c1wfYf3Y7xXlucZCsv0u
+	WhiJqQ4YHFL4fJCbqK7CpgDn7xo+OLDVPg2BUUFviIqUe+DqlRnDlZSGUt82ytTlKxyrGNf6bPD
+	HK6QTk+ejkUj4EA9MDSXfB+Qx9CoHpStmky4+R8iiRq2BFyqOd9MJpB4sSroVSmG1aKCnp8zowK
+	G5gbe1HtZUr0zv5pKlWqRQHBeM2vsPKGy1gT5FhUdNCtr3ek1szqo2hIc0+8+hJIlEvwjY4Fllt
+	xo4JBenLxn6Q/QSNjFS4ErNe+0si1Dycwvr67VpBBLUcrmUnw2A++FJkatbPD0MSdbMpM/Kq21O
+	FKw7inforTyzYPN+YVFl7a2JIUPydo0eKPQLYXDIS6OE2rcNkUeaaCxmauwW++2pMuKiMzErgX2
+	IutUy3unMlMnj95VYesZ8E5ICAd+Dibq1/aEoUOi+IyB0VlfoUYnTRTsFuFieq4YS7HpRyENk7Y
+	WKE/5xTY+QOMflnU2MTmM40FtigMJ8IqmBkO38/xdg13BXTfeZn2Hc9QgtyOfLtCM6CpI3E2oEZ
+	kRqc6fGN4uWevcHFUpgcsWKHBfnoM5OVgNWWP/gI7fTqvsTUl4QeJJIx9U7rXnQpq1lmf+RTLzN
+	b4JU/0iehWN0IH/w7Rcc302pgstM=
+X-Received: by 2002:a05:7022:170c:b0:1ae:59d6:91cd with SMTP id a92af1059eb24-1b5568f522fmr24402218c88.38.1795924035019;
+        Sat, 28 Nov 2026 19:47:15 -0800 (PST)
 Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b56ef9fd16sm61119077c88.4.2026.11.28.19.47.12
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b56ef9fd16sm61119077c88.4.2026.11.28.19.47.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 19:47:13 -0800 (PST)
+        Sat, 28 Nov 2026 19:47:14 -0800 (PST)
 From: Omar Ramadan <omar@blockcast.net>
 To: Taehee Yoo <ap420073@gmail.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -92,9 +92,9 @@ Cc: Simon Horman <horms@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH net-next v4 11/12] selftests: net: add amt_v6.sh for an IPv6 outer transport
-Date: Sun, 29 Nov 2026 03:46:51 +0000
-Message-ID: <20261129034652.1853485-12-omar@blockcast.net>
+Subject: [PATCH net-next v4 12/12] selftests: net: add amt_gw_v6.sh for the IPv6 netlink attributes
+Date: Sun, 29 Nov 2026 03:46:52 +0000
+Message-ID: <20261129034652.1853485-13-omar@blockcast.net>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261129034652.1853485-1-omar@blockcast.net>
 References: <20261129034652.1853485-1-omar@blockcast.net>
@@ -109,565 +109,295 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-amt.sh runs the gateway and the relay over IPv4; its 2001:db8:: addresses
-are inner MLD carried in that IPv4 tunnel. Nothing covers the IPv6 outer
-transport this series adds.
+amt_v6.sh builds a gateway and a relay over an IPv6 outer transport and
+checks the data plane, but only with valid attributes. The link-creation
+rules this series adds for IFLA_AMT_LOCAL_IP6 and IFLA_AMT_DISCOVERY_IP6
+are not exercised.
 
-amt_v6.sh is amt.sh with the gateway<->relay link moved to IPv6, and a
-second gateway on that link:
+This adds a small companion without a data plane: one netns and one
+dummy device, no relay, socat or smcroute. It checks that the IPv6
+local and discovery addresses of a gateway, and the local address of a
+relay, read back through amt_fill_info(), that a relay reports no
+discovery address, that an IPv4 gateway still creates and reports its
+IPv4 discovery address, and that an IPv4 relay still accepts the IPv4
+discovery address it has always ignored. It then checks each rejection:
+a gateway without a discovery address, a gateway whose local and
+discovery addresses differ in family (both ways), an IPv6 relay given a
+discovery address of either family, an IPv4 relay given an IPv6 one,
+and an unspecified, loopback, multicast or IPv4-mapped IPv6 local or
+discovery address. Each rejection is matched on its extack message as
+well as on the failure, so a rule that fails for the wrong reason is not
+a pass.
 
-  amtg:  mode gateway local 2001:db8:a::1 discovery 2001:db8:a::3
-  amtg2: mode gateway local 2001:db8:a::4 discovery 2001:db8:a::3
-  amtr:  mode relay   local 2001:db8:a::2
+Three cases are left out because iproute2 cannot express them: both
+`discovery <v4>` and `discovery <v6>`, or both `local <v4>` and
+`local <v6>`, in one command, and a 16-byte IFLA_AMT_LOCAL_IP or
+IFLA_AMT_DISCOVERY_IP. iproute2 rejects the repeated argument before it
+builds a message, and with IPv6 support it never sends 16 bytes in an
+IPv4 attribute, so those checks are reachable only from a raw netlink
+client or an older iproute2.
 
-The namespaces, inner addresses and smcroute (S,G) routes are those of
-amt.sh, and the script needs the same tools. It does not repeat the
-send_mcast_torture4 and send_mcast_torture6 runs of amt.sh. The relay
-forwards to a tunnel only after the gateway's Membership Update, and the
-gateway sends that only after the relay's Membership Query, so the
-forwarding checks cover the whole handshake. The test checks that:
+The probe checks the readback as well as the result. An iproute2 without
+the IPv6 attributes may pack the 16-byte IPv6 literal into the IPv4
+attribute. This kernel refuses that with the exact length of the
+attribute ("binary attribute size out of range"), which is logged as a
+passing test before the probe skips, since it is the rule an older
+iproute2 exercises. A kernel without that rule builds an IPv4 gateway
+from the first four bytes instead, so `discovery 2001:db8:a::2` becomes
+32.1.13.184; the probe skips on that readback only, as four truncated
+bytes cannot be told from an IPv4 address. Any other readback without a
+colon is amt_fill_info() failing, and a FAIL. The probe
+also skips on an iproute2 that rejects the literal or does not know amt,
+on a kernel that ignores the attributes ("Local attribute is required"),
+on one without amt ("Unknown device type") and on one without IPv6
+("IPv6 support is disabled", or no /proc/net/if_inet6). Any other
+failure to create the probe link is a FAIL.
 
- - the gateway learns 2001:db8:a::2 from an Advertisement it requested
-   through the relay's second address, 2001:db8:a::3, so the
-   Advertisement has to come from the address the Discovery was sent to;
- - IPv4 and IPv6 multicast both reach the listener through the tunnel;
- - IPv4 multicast also reaches a listener on the second gateway, which
-   shares the first one's /64 and gateway port, so the relay has to
-   deliver each gateway's Membership Query to that gateway and not to
-   one whose address merely begins the same way;
- - the relay counts the tunnels of one source per /64. Created with
-   max_tunnels 16 it allows two per source, which the first two
-   gateways use up, so a third gateway in their /64, with an address
-   of its own, gets no tunnel and no multicast, while a gateway in
-   another /64 gets both;
- - the relay's General Queries leave through the stream device and
-   never through amtr: its egress counters see no IGMP packet and no
-   MLD query;
- - with the relay's route MTU to the gateway lowered, an IPv6 payload
-   above the tunnel MTU earns its source a Packet Too Big, and neither
-   is the AMT datagram fragmented nor does it reach IPv6 output, where
-   it would be refused and counted in Ip6FragFails;
- - a Relay Discovery sent to ff02::1 draws no reply at all, while the
-   same Discovery sent to the discovery address, the positive control
-   with the same capture filter, draws an Advertisement. This check
-   needs tcpdump and is skipped without it;
- - taking amtg down clears the learned relay address, and bringing it
-   up discovers the relay again.
-
-A probe creates a throwaway IPv6 relay first. It skips when the kernel
-ignores IFLA_AMT_LOCAL_IP6 ("Local attribute is required") or has no amt
-link type ("Unknown device type"), or when iproute2 cannot pass the
-address, as amt.sh checks that iproute2 knows amt at all. That includes
-an iproute2 that packs the IPv6 literal into the 4-byte
-IFLA_AMT_LOCAL_IP: this kernel refuses it with "binary attribute size
-out of range", and an older one creates an IPv4 relay, which the probe
-reads back. Any other failure after the probe, including in setup, is a
-FAIL.
-
-A listener that must get nothing has to be alive at the end, which
-the status of its timeout shows, so one that never started cannot pass
-that check.
-
-The script skips when /proc/net/if_inet6 is missing, that is without
-CONFIG_IPV6, before it creates any link. disc_answer() waits until
-tcpdump reports that it is listening, and returns a distinct status when
-it fails to start or a send fails. The ff02::1 check accepts only "no
-reply", so a broken capture cannot pass it.
-
-The iproute2 side is posted to iproute2-next separately.
+The script uses lib.sh: setup_ns for the namespace, check_err and
+log_test for reporting, and $ksft_skip when a prerequisite is missing.
 
 Assisted-by: LLM
 Signed-off-by: Omar Ramadan <omar@blockcast.net>
 ---
- tools/testing/selftests/net/Makefile  |   1 +
- tools/testing/selftests/net/amt_v6.sh | 469 ++++++++++++++++++++++++++
- 2 files changed, 470 insertions(+)
- create mode 100755 tools/testing/selftests/net/amt_v6.sh
+ tools/testing/selftests/net/Makefile     |   1 +
+ tools/testing/selftests/net/amt_gw_v6.sh | 219 +++++++++++++++++++++++
+ 2 files changed, 220 insertions(+)
+ create mode 100755 tools/testing/selftests/net/amt_gw_v6.sh
 
 diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index fb0a64662..a31f19e9f 100644
+index a31f19e9f..bd6c08d11 100644
 --- a/tools/testing/selftests/net/Makefile
 +++ b/tools/testing/selftests/net/Makefile
 @@ -9,6 +9,7 @@ CFLAGS += -I../
  TEST_PROGS := \
  	altnames.sh \
  	amt.sh \
-+	amt_v6.sh \
++	amt_gw_v6.sh \
+ 	amt_v6.sh \
  	arp_ndisc_evict_nocarrier.sh \
  	arp_ndisc_untracked_subnets.sh \
- 	bareudp.sh \
-diff --git a/tools/testing/selftests/net/amt_v6.sh b/tools/testing/selftests/net/amt_v6.sh
+diff --git a/tools/testing/selftests/net/amt_gw_v6.sh b/tools/testing/selftests/net/amt_gw_v6.sh
 new file mode 100755
-index 000000000..923c2b374
+index 000000000..b1467f312
 --- /dev/null
-+++ b/tools/testing/selftests/net/amt_v6.sh
-@@ -0,0 +1,469 @@
++++ b/tools/testing/selftests/net/amt_gw_v6.sh
+@@ -0,0 +1,219 @@
 +#!/bin/bash
 +# SPDX-License-Identifier: GPL-2.0
 +#
-+# amt.sh with an IPv6 outer transport. The gateways and the relay speak AMT
-+# over IPv6, and IPv4 and IPv6 multicast are carried inside. The namespaces,
-+# roles and inner addresses are those of amt.sh; the gateway<->relay link
-+# differs, and a second gateway shares it:
++# Netlink coverage for the AMT IPv6 attributes, IFLA_AMT_LOCAL_IP6 and
++# IFLA_AMT_DISCOVERY_IP6, and the rules that validate them. amt_v6.sh covers
++# the data plane; this needs only one netns and one dummy device.
 +#
-+#   LISTENER l_gw -- gw_l [br0: gw_l, amtg] GATEWAY gw_relay 2001:db8:a::1
-+#                                                        | IPv6 outer
-+#                                  [amtg2] GATEWAY2 gw2_relay 2001:db8:a::4
-+#                                                        |
-+#   SOURCE src_relay -- relay_src [amtr] RELAY br_gw 2001:db8:a::2
-+#                                  [br_gw: relay_gw, relay_gw2] 2001:db8:a::3
-+#
-+# The relay's local address is 2001:db8:a::2. The gateways discover it
-+# through 2001:db8:a::3, so the Relay Advertisement has to come from the
-+# address the Discovery was sent to (RFC 7450 s5.1.2) and carry ::2.
++# Not covered: `discovery <v4>` together with `discovery <v6>`, or `local <v4>`
++# together with `local <v6>`, in one command. iproute2 rejects the duplicate
++# argument itself, so those checks are reachable only from a raw netlink
++# client, as is a 16-byte IFLA_AMT_LOCAL_IP or IFLA_AMT_DISCOVERY_IP, which
++# the exact-length policy refuses before any rule here runs.
 +
 +source lib.sh
 +
-+readonly GW6="2001:db8:a::1"
-+readonly GW2_6="2001:db8:a::4"
-+readonly RELAY6="2001:db8:a::2"
-+readonly DISC6="2001:db8:a::3"
-+# A third gateway in the first /64, and one in a /64 of its own.
-+readonly GW4_6="2001:db8:a::5"
-+readonly GW3_6="2001:db8:b::5"
-+readonly DISC6B="2001:db8:b::3"
-+SMCDIR=
++readonly V6_LOCAL="2001:db8:a::1"
++readonly V6_DISC="2001:db8:a::2"
++# What an iproute2 that packs the literal into a 4-byte attribute reads back.
++readonly TRUNC_DISC="32.1.13.184"
++readonly V4_LOCAL="192.168.0.1"
++readonly V4_DISC="192.168.0.2"
 +
-+cleanup()
++# add_amt <name> <args...>: create an amt link on gw_dev, stderr in $ADD_ERR.
++add_amt()
 +{
-+	cleanup_all_ns
-+	[ -n "$SMCDIR" ] && rm -rf "$SMCDIR"
++	local name=$1; shift
++
++	ADD_ERR=$(ip -n "$GW" link add "$name" type amt dev gw_dev "$@" 2>&1)
 +}
 +
-+setup_fail()
-+{
-+	echo "FAIL: setup failed at line $1" >&2
-+	exit "$ksft_fail"
-+}
-+
++# amt_field <name> <key>: one attribute as amt_fill_info reports it.
 +amt_field()
 +{
-+	ip -n "$1" -d -j link show "$2" |
-+		jq -r ".[0].linkinfo.info_data.$3 // empty"
++	ip -n "$GW" -d -j link show "$1" 2>/dev/null |
++		jq -r ".[0].linkinfo.info_data.$2 // empty"
 +}
 +
-+# remote_is <addr> [<ns> <dev>]: the relay address a gateway learned.
-+remote_is()
++# An iproute2 without IFLA_AMT_DISCOVERY_IP6 may not reject `discovery
++# <v6>`: it can pack the literal into IFLA_AMT_DISCOVERY_IP, which this
++# kernel refuses ("binary attribute size out of range", from the exact
++# length of the attribute) and an older one turns into a v4 gateway from the
++# first four bytes. So probe on the readback, not only on the exit code. A
++# kernel without the IPv6 attributes ignores them and asks for a local
++# address, and one without amt does not know the link type. Skip in those
++# cases only; any other failure is a failure of the code under test.
++probe_v6_gateway()
 +{
-+	[ "$(amt_field "${2:-$GATEWAY}" "${3:-amtg}" remote)" = "$1" ]
-+}
-+
-+snmp6()
-+{
-+	ip netns exec "$1" awk -v k="$2" '$1 == k { print $2 }' /proc/net/snmp6
-+}
-+
-+setup_links()
-+{
-+	local ns
-+
-+	# No DAD: the global addresses of the gateway and relay links must
-+	# not be tentative, or the gateways could neither bind to them nor
-+	# send from them. (amtr is NOARP and skips DAD on its own.)
-+	for ns in "$LISTENER" "$GATEWAY" "$GATEWAY2" "$RELAY" "$SOURCE"; do
-+		ip netns exec "$ns" sysctl -wq \
-+			net.ipv6.conf.all.accept_dad=0 \
-+			net.ipv6.conf.default.accept_dad=0
-+	done
-+
-+	ip -n "$LISTENER" link add l_gw type veth peer name gw_l \
-+		netns "$GATEWAY"
-+	ip -n "$GATEWAY" link add gw_relay type veth peer name relay_gw \
-+		netns "$RELAY"
-+	ip -n "$GATEWAY2" link add gw2_relay type veth peer name relay_gw2 \
-+		netns "$RELAY"
-+	ip -n "$RELAY" link add relay_src type veth peer name src_relay \
-+		netns "$SOURCE"
-+
-+	ip -n "$GATEWAY" addr add "$GW6/64" dev gw_relay
-+	ip -n "$GATEWAY" link set gw_relay up
-+	ip -n "$GATEWAY2" addr add "$GW2_6/64" dev gw2_relay
-+	ip -n "$GATEWAY2" link set gw2_relay up
-+	ip -n "$RELAY" link add br_gw type bridge
-+	ip -n "$RELAY" link set relay_gw master br_gw up
-+	ip -n "$RELAY" link set relay_gw2 master br_gw up
-+	ip -n "$RELAY" addr add "$RELAY6/64" dev br_gw
-+	ip -n "$RELAY" addr add "$DISC6/64" dev br_gw
-+	ip -n "$RELAY" link set br_gw up
-+}
-+
-+# An iproute2 without IPv6 AMT support either rejects the address or packs
-+# it into the 4-byte IFLA_AMT_LOCAL_IP, which this kernel refuses ("binary
-+# attribute size out of range") and an older one takes as an IPv4 address.
-+# A kernel without IPv6 AMT support ignores IFLA_AMT_LOCAL_IP6 and asks for
-+# a local address, and one without amt does not know the link type. Skip in
-+# those cases only.
-+probe_v6_relay()
-+{
-+	local err got
++	local got
 +
 +	if ! ip link help 2>&1 | grep -q amt; then
 +		echo "SKIP: missing amt support in iproute2"
 +		exit "$ksft_skip"
 +	fi
 +
-+	if ! err=$(ip -n "$RELAY" link add amtprobe type amt mode relay \
-+		   local "$RELAY6" dev br_gw 2>&1); then
-+		case "$err" in
++	if ! add_amt amtprobe mode gateway local "$V6_LOCAL" \
++	     discovery "$V6_DISC"; then
++		case "$ADD_ERR" in
++		*"binary attribute size out of range"*)
++			# An older iproute2 on this kernel: the exact length of
++			# the IPv4 attribute is what refused the 16 bytes.
++			RET=0
++			log_test "16-byte IPv4 address attribute is refused"
++			echo "SKIP: iproute2 lacks IPv6 AMT support"
++			exit "$ksft_skip"
++			;;
 +		*"Local attribute is required"*|*"expected rather than"*|\
-+		*"binary attribute size out of range"*|*"Unknown device type"*|\
++		*"IPv6 support is disabled"*|*"Unknown device type"*|\
 +		*"Operation not supported"*)
-+			echo "SKIP: no IPv6 AMT support: $err"
++			echo "SKIP: no IPv6 AMT support: $ADD_ERR"
 +			exit "$ksft_skip"
 +			;;
 +		esac
-+		echo "FAIL: cannot create an IPv6 relay: $err"
++		echo "FAIL: cannot create an IPv6 gateway: $ADD_ERR"
 +		exit "$ksft_fail"
 +	fi
-+	got=$(amt_field "$RELAY" amtprobe local)
-+	ip -n "$RELAY" link del amtprobe
++	got=$(amt_field amtprobe discovery)
++	ip -n "$GW" link del amtprobe
 +	if [[ "$got" != *:* ]]; then
++		# Only an iproute2 that truncated the literal is a skip; any
++		# other readback is amt_fill_info() failing.
++		if [ "$got" != "$TRUNC_DISC" ]; then
++			echo "FAIL: discovery read back as '$got'"
++			exit "$ksft_fail"
++		fi
++		# The attributes are exactly four bytes, so this is an iproute2
++		# that truncated the literal to an IPv4 address. Four truncated
++		# bytes cannot be told from a real IPv4 address, and the kernel
++		# did what it should.
 +		echo "SKIP: iproute2 lacks IPv6 AMT support (read back '$got')"
 +		exit "$ksft_skip"
 +	fi
 +}
 +
-+setup_topology()
-+{
-+	ip -n "$LISTENER" addr add 192.168.0.2/24 dev l_gw
-+	ip -n "$LISTENER" addr add 2001:db8::2/64 dev l_gw
-+	ip -n "$LISTENER" link set l_gw up
-+	ip -n "$LISTENER" route add default via 192.168.0.1 dev l_gw
-+	ip -n "$LISTENER" route add default via 2001:db8::1 dev l_gw
-+	ip -n "$LISTENER" addr add 239.0.0.1/32 dev l_gw autojoin
-+	ip -n "$LISTENER" addr add ff0e::5:6/128 dev l_gw autojoin
-+
-+	ip -n "$GATEWAY" addr add 192.168.0.1/24 dev gw_l
-+	ip -n "$GATEWAY" addr add 2001:db8::1/64 dev gw_l
-+	ip -n "$GATEWAY" link add br0 type bridge
-+	ip -n "$GATEWAY" link set br0 up
-+	ip -n "$GATEWAY" link set gw_l master br0 up
-+	ip -n "$GATEWAY" link add amtg master br0 type amt mode gateway \
-+		local "$GW6" discovery "$DISC6" dev gw_relay \
-+		gateway_port 2268 relay_port 2268
-+
-+	# rp_filter off: amtg2's listener gets data from a source it has no
-+	# route to.
-+	ip netns exec "$GATEWAY2" sysctl -wq net.ipv4.conf.all.rp_filter=0 \
-+		net.ipv4.conf.default.rp_filter=0
-+	ip -n "$GATEWAY2" link add amtg2 type amt mode gateway \
-+		local "$GW2_6" discovery "$DISC6" dev gw2_relay \
-+		gateway_port 2268 relay_port 2268
-+
-+	ip -n "$RELAY" link add amtr type amt mode relay local "$RELAY6" \
-+		dev br_gw relay_port 2268 max_tunnels 16
-+	# max_tunnels 16 allows two tunnels per source (max_tunnels / 8), and a
-+	# source is a /64: test_source_cap relies on it.
-+	# Count the IGMP packets and the MLD queries that leave the relay
-+	# through its own amt device; test_query_egress expects none.
-+	ip netns exec "$RELAY" tc qdisc add dev amtr clsact
-+	ip netns exec "$RELAY" tc filter add dev amtr egress pref 1 \
-+		protocol ip flower ip_proto 0x2 action pass
-+	ip netns exec "$RELAY" tc filter add dev amtr egress pref 2 \
-+		protocol ipv6 flower ip_proto icmpv6 type 130 action pass
-+	ip -n "$RELAY" addr add 172.17.0.1/24 dev relay_src
-+	ip -n "$RELAY" addr add 2001:db8:3::1/64 dev relay_src
-+	ip -n "$RELAY" link set relay_src up
-+	ip netns exec "$RELAY" sysctl -wq net.ipv4.ip_forward=1
-+	ip netns exec "$RELAY" iptables -t mangle -I PREROUTING \
-+		-d 239.0.0.1 -j TTL --ttl-set 2
-+	# Only the group: rewriting the hop limit of Neighbour Discovery on
-+	# the IPv6 outer link would break it.
-+	ip netns exec "$RELAY" ip6tables -t mangle -I PREROUTING \
-+		-d ff0e::5:6 -j HL --hl-set 2
-+
-+	ip -n "$SOURCE" addr add 172.17.0.2/24 dev src_relay
-+	ip -n "$SOURCE" addr add 2001:db8:3::2/64 dev src_relay
-+	ip -n "$SOURCE" link set src_relay up
-+	ip -n "$SOURCE" route add default via 172.17.0.1 dev src_relay
-+	ip -n "$SOURCE" route add default via 2001:db8:3::1 dev src_relay
-+
-+	ip -n "$RELAY" link set amtr up
-+	ip -n "$GATEWAY" link set amtg up
-+	ip -n "$GATEWAY2" link set amtg2 up
-+
-+	SMCDIR=$(mktemp -d)
-+	ip netns exec "$RELAY" smcrouted -P "$SMCDIR/pid" -u "$SMCDIR/sock"
-+	slowwait 5 test -S "$SMCDIR/sock"
-+	ip netns exec "$RELAY" smcroutectl -u "$SMCDIR/sock" \
-+		a relay_src 172.17.0.2 239.0.0.1 amtr
-+	ip netns exec "$RELAY" smcroutectl -u "$SMCDIR/sock" \
-+		a relay_src 2001:db8:3::2 ff0e::5:6 amtr
-+}
-+
-+test_discovery()
++test_v6_gateway_roundtrip()
 +{
 +	RET=0
-+	slowwait 10 remote_is "$RELAY6"
-+	check_err $? "remote is '$(amt_field "$GATEWAY" amtg remote)'"
-+	log_test "IPv6 discovery through a secondary relay address"
++	add_amt amtg6 mode gateway local "$V6_LOCAL" discovery "$V6_DISC"
++	check_err $? "create failed: $ADD_ERR"
++	[ "$(amt_field amtg6 discovery)" = "$V6_DISC" ]
++	check_err $? "discovery did not read back as $V6_DISC"
++	[ "$(amt_field amtg6 local)" = "$V6_LOCAL" ]
++	check_err $? "local did not read back as $V6_LOCAL"
++	ip -n "$GW" link del amtg6 2>/dev/null
++	log_test "v6 gateway: discovery round-trips through fill_info"
 +}
 +
-+# test_forward <ns> <socat address> <port> <group> <source> <description>
-+#		[none]
-+# Send to the group and expect the listener to get it, or, with "none", to
-+# get nothing.
-+test_forward()
++test_v6_relay_roundtrip()
 +{
-+	local ns=$1 addr=$2 port=$3 grp=$4 src=$5 desc=$6 want=${7:-data}
-+	local out pid i rc
++	RET=0
++	add_amt amtr6 mode relay local "$V6_LOCAL"
++	check_err $? "create failed: $ADD_ERR"
++	[ "$(amt_field amtr6 local)" = "$V6_LOCAL" ]
++	check_err $? "local did not read back as $V6_LOCAL"
++	[ -z "$(amt_field amtr6 discovery)" ]
++	check_err $? "a relay reported a discovery address"
++	ip -n "$GW" link del amtr6 2>/dev/null
++	log_test "v6 relay: local round-trips, no discovery reported"
++}
++
++test_v4_gateway_unchanged()
++{
++	RET=0
++	add_amt amtg4 mode gateway local "$V4_LOCAL" discovery "$V4_DISC"
++	check_err $? "create failed: $ADD_ERR"
++	[ "$(amt_field amtg4 discovery)" = "$V4_DISC" ]
++	check_err $? "discovery did not read back as $V4_DISC"
++	ip -n "$GW" link del amtg4 2>/dev/null
++	log_test "v4 gateway still creates (no ABI change)"
++}
++
++# An IPv4 relay has always ignored IFLA_AMT_DISCOVERY_IP, and still must.
++test_v4_relay_unchanged()
++{
++	RET=0
++	add_amt amtr4 mode relay local "$V4_LOCAL" discovery "$V4_DISC"
++	check_err $? "create failed: $ADD_ERR"
++	ip -n "$GW" link del amtr4 2>/dev/null
++	log_test "v4 relay still accepts a v4 discovery (no ABI change)"
++}
++
++# expect_reject <description> <extack substring> <args...>: the create must
++# fail, and for the stated reason.
++expect_reject()
++{
++	local desc=$1 want=$2; shift 2
 +
 +	RET=0
-+	out=$(mktemp)
-+	ip netns exec "$ns" timeout 20 \
-+		socat -u "$addr,readbytes=128" - > "$out" &
-+	pid=$!
-+	wait_local_port_listen "$ns" "$port" udp
-+	for i in $(seq 15); do
-+		ip netns exec "$SOURCE" bash -c \
-+			"printf '%s %128s' $src | nc -w 1 -u $grp $port"
-+		[ "$want" = data ] && grep -q "$src" "$out" && break
-+	done
-+	wait "$pid"
-+	rc=$?
-+	if [ "$want" = data ]; then
-+		grep -q "$src" "$out"
-+		check_err $? "nothing from $src reached the listener"
-+	else
-+		! grep -q "$src" "$out"
-+		check_err $? "$src reached a listener that should get no tunnel"
-+		# A live listener ends only when timeout stops it; any other
-+		# status means it never ran.
-+		[ "$rc" -eq 124 ]
-+		check_err $? "listener ended early, status $rc"
-+	fi
-+	rm -f "$out"
++	add_amt amtbad "$@"
++	check_fail $? "link was created but should have been rejected"
++	ip -n "$GW" link del amtbad 2>/dev/null
++	grep -qi -- "$want" <<< "$ADD_ERR"
++	check_err $? "rejected for the wrong reason: $ADD_ERR"
 +	log_test "$desc"
 +}
 +
-+# The tunnel MTU is the path MTU to the gateway less the outer headers.
-+# Lower the relay's route MTU to the gateway below the payload: the relay
-+# must not fragment the AMT datagram, and it must send the payload's
-+# source a Packet Too Big (RFC 7450 s5.3.3.6).
-+test_tmtu()
-+{
-+	local ptb frag fragfail i
-+
-+	RET=0
-+	ip -n "$RELAY" -6 route add "$GW6/128" dev br_gw mtu 1400
-+	ptb=$(snmp6 "$SOURCE" Icmp6InPktTooBigs)
-+	frag=$(snmp6 "$RELAY" Ip6FragCreates)
-+	fragfail=$(snmp6 "$RELAY" Ip6FragFails)
-+	for i in 1 2 3; do
-+		ip netns exec "$SOURCE" bash -c \
-+			"printf '%1352s' x | nc -w 1 -u ff0e::5:6 6000"
-+	done
-+	[ "$(snmp6 "$SOURCE" Icmp6InPktTooBigs)" -gt "$ptb" ]
-+	check_err $? "the source got no Packet Too Big"
-+	[ "$(snmp6 "$RELAY" Ip6FragCreates)" -eq "$frag" ]
-+	check_err $? "the relay fragmented an AMT datagram"
-+	# amt_udp_xmit() clears ignore_df, so an oversized datagram that got
-+	# past the tunnel MTU check would be refused by IPv6 output and
-+	# counted as a FragFail rather than a FragCreate.
-+	[ "$(snmp6 "$RELAY" Ip6FragFails)" -eq "$fragfail" ]
-+	check_err $? "an oversized AMT datagram reached IPv6 output"
-+	ip -n "$RELAY" -6 route del "$GW6/128" dev br_gw mtu 1400
-+	log_test "IPv6 payload above the tunnel MTU"
-+}
-+
-+# A second gateway in the same /64, with the same gateway port as the first.
-+# The relay has to send each gateway its own Membership Query: a query sent
-+# to the wrong one fails its nonce check, and the intended gateway never
-+# reports, so the relay never forwards to it.
-+test_second_gateway()
-+{
-+	RET=0
-+	slowwait 10 remote_is "$RELAY6" "$GATEWAY2" amtg2
-+	check_err $? "amtg2 remote is '$(amt_field "$GATEWAY2" amtg2 remote)'"
-+	log_test "second IPv6 gateway on the link discovers the relay"
-+
-+	test_forward "$GATEWAY2" \
-+		UDP4-RECV:4000,ip-add-membership=239.0.0.1:amtg2 \
-+		4000 239.0.0.1 172.17.0.2 \
-+		"IPv4 multicast to a second gateway in the same /64"
-+}
-+
-+# The relay allows two tunnels per source, and amtg and amtg2 hold both for
-+# 2001:db8:a::/64: the relay counts the tunnels of one source per /64, not
-+# per address. A third gateway in that /64, with an address of its own,
-+# must get no Membership Query, so no tunnel and no multicast, while a
-+# gateway in another /64 gets all three. Counting per address would let
-+# the third one in, and let one host fill the table from its /64.
-+test_source_cap()
-+{
-+	RET=0
-+	# A gateway binds its socket to its link, so each extra gateway gets
-+	# a link of its own, on the relay's bridge.
-+	ip -n "$RELAY" addr add "$DISC6B/64" dev br_gw
-+	ip -n "$GATEWAY2" link add gw3_relay type veth peer name relay_gw3 \
-+		netns "$RELAY"
-+	ip -n "$GATEWAY2" link add gw4_relay type veth peer name relay_gw4 \
-+		netns "$RELAY"
-+	ip -n "$RELAY" link set relay_gw3 master br_gw up
-+	ip -n "$RELAY" link set relay_gw4 master br_gw up
-+	ip -n "$GATEWAY2" addr add "$GW3_6/64" dev gw3_relay
-+	ip -n "$GATEWAY2" addr add "$GW4_6/64" dev gw4_relay
-+	ip -n "$GATEWAY2" link set gw3_relay up
-+	# The relay answers with its own address, in the first /64: reach it on
-+	# this link as well.
-+	ip -n "$GATEWAY2" route add 2001:db8:a::/64 dev gw3_relay metric 2048
-+	ip -n "$GATEWAY2" link set gw4_relay up
-+	ip -n "$GATEWAY2" link add amtg3 type amt mode gateway \
-+		local "$GW3_6" discovery "$DISC6B" dev gw3_relay \
-+		gateway_port 2268 relay_port 2268
-+	ip -n "$GATEWAY2" link add amtg4 type amt mode gateway \
-+		local "$GW4_6" discovery "$DISC6" dev gw4_relay \
-+		gateway_port 2268 relay_port 2268
-+	ip -n "$GATEWAY2" link set amtg3 up
-+	ip -n "$GATEWAY2" link set amtg4 up
-+	slowwait 10 remote_is "$RELAY6" "$GATEWAY2" amtg3
-+	check_err $? "amtg3 remote is '$(amt_field "$GATEWAY2" amtg3 remote)'"
-+	slowwait 10 remote_is "$RELAY6" "$GATEWAY2" amtg4
-+	check_err $? "amtg4 remote is '$(amt_field "$GATEWAY2" amtg4 remote)'"
-+	log_test "gateways in the same /64 and in another discover the relay"
-+
-+	test_forward "$GATEWAY2" \
-+		UDP4-RECV:4000,ip-add-membership=239.0.0.1:amtg3 \
-+		4000 239.0.0.1 172.17.0.2 \
-+		"IPv4 multicast to a gateway in another /64"
-+	test_forward "$GATEWAY2" \
-+		UDP4-RECV:4000,ip-add-membership=239.0.0.1:amtg4 \
-+		4000 239.0.0.1 172.17.0.2 \
-+		"a third gateway in a /64 at its cap gets no tunnel" none
-+}
-+
-+# The relay sends its General Queries through the stream device, so none
-+# leaves through amtr; the forwarding tests above show that the gateways
-+# got theirs.
-+test_query_egress()
-+{
-+	local jqf='[.[].options.actions[0].stats.packets // empty] | add // 0'
-+	local n4 n6
-+
-+	RET=0
-+	n4=$(ip netns exec "$RELAY" tc -s -j filter show dev amtr egress \
-+		pref 1 | jq "$jqf")
-+	n6=$(ip netns exec "$RELAY" tc -s -j filter show dev amtr egress \
-+		pref 2 | jq "$jqf")
-+	[ "$n4" -eq 0 ]
-+	check_err $? "$n4 IGMP packets left through amtr"
-+	[ "$n6" -eq 0 ]
-+	check_err $? "$n6 MLD queries left through amtr"
-+	log_test "relay queries bypass the amt device"
-+}
-+
-+# disc_answer <dst> <filter>: send a Relay Discovery from the gateway's
-+# namespace to [<dst>]:2268 and wait for gw_relay to see a packet matching
-+# the tcpdump <filter>. Returns 0 if it did, 1 if none came within a few
-+# seconds, and 2 if the harness failed: tcpdump did not start or stopped
-+# with an error, or a send failed. Callers must not read 2 as "no reply".
-+disc_answer()
-+{
-+	local dst=$1 filter=$2 pid i rc cap
-+	local to="UDP6-SENDTO:[$dst]:2268,sourceport=40000"
-+
-+	cap=$(mktemp)
-+	ip netns exec "$GATEWAY" timeout 6 \
-+		tcpdump -nni gw_relay -c 1 "$filter" > /dev/null 2> "$cap" &
-+	pid=$!
-+	# The capture is ready once tcpdump says it is listening; it is gone
-+	# before that only if it failed to start.
-+	for i in $(seq 50); do
-+		grep -q "listening on" "$cap" && break
-+		if ! kill -0 "$pid" 2> /dev/null; then
-+			wait "$pid"
-+			rm -f "$cap"
-+			return 2
-+		fi
-+		sleep 0.1
-+	done
-+	rm -f "$cap"
-+	# Type 1 (Relay Discovery), version 0, then a nonce.
-+	for i in 1 2 3; do
-+		printf '\x01\x00\x00\x00\x12\x34\x56\x78' |
-+			ip netns exec "$GATEWAY" socat -u - \
-+			"$to,so-bindtodevice=gw_relay" || rc=2
-+		sleep 0.5
-+	done
-+	wait "$pid"
-+	case $? in
-+	0) return "${rc:-0}" ;;
-+	124) return "${rc:-1}" ;;
-+	*) return 2 ;;
-+	esac
-+}
-+
-+# The relay's socket is bound to ::, so it also receives a Discovery sent
-+# to ff02::1. Answering it from that destination would put a multicast
-+# source address on the wire (RFC 4291 s2.7), so the relay must not answer
-+# it at all. The unicast Discovery is the positive control: it shows that
-+# the probe and the capture work, and it uses the same capture filter.
-+test_mcast_discovery()
-+{
-+	RET=0
-+	if ! command -v tcpdump > /dev/null; then
-+		log_test_skip "Discovery to ff02::1 is not answered" \
-+			"tcpdump not installed"
-+		return
-+	fi
-+	disc_answer "$DISC6" "udp and src port 2268 and dst port 40000"
-+	check_err $? "no Advertisement for a unicast Discovery"
-+	disc_answer ff02::1 "udp and src port 2268 and dst port 40000"
-+	[ $? -eq 1 ]
-+	check_err $? "the relay answered ff02::1, or the capture failed"
-+	log_test "Discovery to ff02::1 is not answered"
-+}
-+
-+test_down_up()
-+{
-+	RET=0
-+	ip -n "$GATEWAY" link set amtg down
-+	remote_is ""
-+	check_err $? "relay still reported while down"
-+	ip -n "$GATEWAY" link set amtg up
-+	slowwait 10 remote_is "$RELAY6"
-+	check_err $? "relay not rediscovered after up"
-+	log_test "gateway forgets its IPv6 relay on link down"
-+}
-+
-+for cmd in jq socat nc tc smcrouted smcroutectl iptables ip6tables; do
-+	require_command "$cmd"
-+done
-+
-+# Without CONFIG_IPV6 setup_links() would fail first and report FAIL.
++require_command jq
 +if [ ! -e /proc/net/if_inet6 ]; then
-+	echo "SKIP: IPv6 support is disabled"
++	echo "SKIP: the kernel has no IPv6"
 +	exit "$ksft_skip"
 +fi
++trap cleanup_all_ns EXIT
++setup_ns GW || exit "$ksft_skip"
++ip -n "$GW" link add gw_dev type dummy
++ip -n "$GW" link set gw_dev up
++ip -n "$GW" addr add "$V4_LOCAL/24" dev gw_dev
++# nodad: the address is only read back and never used to send, so DAD has
++# nothing to wait for.
++ip -n "$GW" addr add "$V6_LOCAL/64" dev gw_dev nodad
 +
-+trap cleanup EXIT
-+setup_ns LISTENER GATEWAY GATEWAY2 RELAY SOURCE || exit "$ksft_skip"
++probe_v6_gateway
 +
-+set -E
-+trap 'setup_fail $LINENO' ERR
-+setup_links
-+trap - ERR
-+probe_v6_relay
-+trap 'setup_fail $LINENO' ERR
-+setup_topology
-+trap - ERR
-+set +E
-+
-+test_discovery
-+test_forward "$LISTENER" UDP4-LISTEN:4000 4000 239.0.0.1 172.17.0.2 \
-+	"IPv4 multicast over an IPv6 tunnel"
-+test_forward "$LISTENER" UDP6-LISTEN:6000 6000 ff0e::5:6 2001:db8:3::2 \
-+	"IPv6 multicast over an IPv6 tunnel"
-+test_second_gateway
-+test_source_cap
-+test_tmtu
-+test_mcast_discovery
-+test_down_up
-+test_query_egress
++test_v6_gateway_roundtrip
++test_v6_relay_roundtrip
++test_v4_gateway_unchanged
++test_v4_relay_unchanged
++expect_reject "gateway without discovery is rejected" \
++	"Discovery attribute" \
++	mode gateway local "$V6_LOCAL"
++expect_reject "gateway v6 local + v4 discovery is rejected" \
++	"of the local family is required" \
++	mode gateway local "$V6_LOCAL" discovery "$V4_DISC"
++expect_reject "gateway v4 local + v6 discovery is rejected" \
++	"of the local family is required" \
++	mode gateway local "$V4_LOCAL" discovery "$V6_DISC"
++expect_reject "v6 discovery in relay mode is rejected" \
++	"only valid in gateway mode" \
++	mode relay local "$V6_LOCAL" discovery "$V6_DISC"
++expect_reject "v4 discovery on a v6 relay is rejected" \
++	"only valid in gateway mode" \
++	mode relay local "$V6_LOCAL" discovery "$V4_DISC"
++expect_reject "v6 discovery on a v4 relay is rejected" \
++	"only valid in gateway mode" \
++	mode relay local "$V4_LOCAL" discovery "$V6_DISC"
++expect_reject "unspecified v6 local is rejected" \
++	"Invalid Local IPv6" \
++	mode relay local ::
++expect_reject "v4-mapped v6 local is rejected" \
++	"Invalid Local IPv6" \
++	mode relay local ::ffff:192.168.0.1
++expect_reject "loopback v6 local is rejected" \
++	"Invalid Local IPv6" \
++	mode relay local ::1
++expect_reject "multicast v6 local is rejected" \
++	"Invalid Local IPv6" \
++	mode relay local ff02::1
++expect_reject "multicast v6 discovery is rejected" \
++	"must be unicast" \
++	mode gateway local "$V6_LOCAL" discovery ff02::1
++expect_reject "loopback v6 discovery is rejected" \
++	"must be unicast" \
++	mode gateway local "$V6_LOCAL" discovery ::1
++expect_reject "unspecified v6 discovery is rejected" \
++	"must be unicast" \
++	mode gateway local "$V6_LOCAL" discovery ::
++expect_reject "v4-mapped v6 discovery is rejected" \
++	"must be unicast" \
++	mode gateway local "$V6_LOCAL" discovery ::ffff:192.168.0.2
 +
 +exit "$EXIT_STATUS"
