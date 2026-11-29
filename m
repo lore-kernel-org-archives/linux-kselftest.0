@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795948738;
-	b=HADaKFJems4rv9Z5QfMh1c/Ec3YZPwKp8M7DOtt6wiz+PMvLPidjRUEU6V7Q2CwQe7dS
-	 zMjkadyD8wB9t//pwz5vfQYqNrEi5FLkhOQikrlEljB6DRO6tH0r1t892y4sWhzy9RLJM
-	 QbQViNURnjwgKLqKAO8FQ8xcAJaHoWfQ9lWXpwZVlwhiZgKNK4fYCDUIF9npsKVTPMT0L
-	 4sZDPEjpOvM9J2cAxIDgTxxA56pqMi+1SREnapaPw111lxvkwuvy6HrxSNzA0D5c3hs0G
-	 hdTg1K4n+sgrDeew2UQEy07qveMBJCbXRxnWArXWuenPa4FAcbHXidyMWmGW/KQA7XQ==
+	t=1795948740;
+	b=JFP1GkGzATKR4caoyrwk347bWH0+qEvAzVvRmoiD+OTsmZs+Q0DBiV7jcO2nY+/2ClVQ
+	 +4+ElWCn6jb2MSLawkv/qzeNGAEtmGAGf1yE/w2O7+inVlwS4s91danJCc3ve3GtbZHb6
+	 MRKqBh4e7ccttf4cBcwdj7FlhTZyuZQPIGAUXbr4ULsEnw3TVNbZmR2zyo+GKkV8W0Cov
+	 I+3l8LHv8z3VdL+QvMxVe+BKBzCN3jJkX3q8DrnhmWzZpPssT2kKqK0hJOfTZ3yklorI2
+	 krtC/zxZzb1RjpDwus9CZLcTn0WEQyzdfV3ndjImF5cQxs2G6rm8u1s9JIPr2DA7ERg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795948738;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795948740;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=lcP03ov499QQmKXHvJXUyjVwp7YEkTe82RthMKzJJPQ=;
-	b=EsvHDTbXGC4z7aMNZbbQMSyXNfTq6hKKVuUiCR7qjIyaln+cNhpSpA3xgSVzK5vvHdao
-	 h6AvxIHvAyv22Tt4XOXUPzkQRzJHm5q95NvqKDqUsBFOAxrQfMqCjLctwOclde760Tyzr
-	 zzMQ2+LSEP1B4+Gd01lheUoHyyVe+YXWvOxj5jSYUgFk5wtTqOaylv6nKq9m095Nf3WVN
-	 +SsxJSsG6NEvss+aOm6PojlUsH01T0/iHlM/ptmX5hyqppLl3o8LboGRu55Qsoi2c0xZ7
-	 r2x0agWPtj39jo0lNePUnNci35Siw0iXPxnqcomkUXWEyz6Ufufq79G4m4zZ/MBLM3w==
+	bh=SAS12LGQjsnk/7Fokq3AdwoymaxfAFuZHA3ZFVi9AR0=;
+	b=q/xmGKcx9d6iOrSRFUer9+Gx/uiwd3JRypR5UeUZgY9fasTAhMOFhQbqpaZjsyte+zZZ
+	 nPfO+zMUBZMM9TehprV1vPBZHHxqG7uSKroDIEpJ6V401uWglBcpvE4M5dCdGi2V26oFV
+	 eTaIXVN9aiKBEhlwEGHqLU//tya9wYX5sGR0Ur6l1YyffTGahRzlufCOAmSAmIvzgB9Xy
+	 fJicttPgJK/TYyQ0i0uBIw/NyVkxj4tsrOKb4JCl+WICUi0A9AJah293Q2Ah4g/FNFRYX
+	 ZJHq38cOOxHiM+LBCwlNykREutRdl9B3bW9oT+vQVKKT6gmEDLEu98WF7SZ3mfDxUug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDDh6o8g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hb5OPJcE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D70606A327;
-	Sun, 29 Nov 2026 10:38:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A19D606A327;
+	Sun, 29 Nov 2026 10:39:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDDh6o8g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0EBB1F000C1;
-	Sun, 29 Nov 2026 10:38:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hb5OPJcE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 095871F00925;
+	Sun, 29 Nov 2026 10:38:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795948737;
-	bh=lcP03ov499QQmKXHvJXUyjVwp7YEkTe82RthMKzJJPQ=;
+	s=k20260515; t=1795948740;
+	bh=SAS12LGQjsnk/7Fokq3AdwoymaxfAFuZHA3ZFVi9AR0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IDDh6o8g/KlmlzP46ZDVnkhUMjUj3HVV7qVXmpLUWzcgqCh8zIopJYmyCTrJ6XkAc
-	 Hd/gMgtLtsCJcVvQfHrRA3iwHhGT8duumTLC9qaNflD7UclpgD20UbiMdlLgzSfD0F
-	 uKoOQ7p3jbgUnj/bMYkn9dv1TniLeN75WVEd6tPjdIhP802D6pvrc8ZawC0dlXEeaA
-	 bmJWoP7o/lxBbbRLc5P6Vard08u5wmIEu3FJu5+3W1FdEmGOuyfqPGIO04VCQB0Ybk
-	 NN5W+ul8l6DOOne9+Utw/pcATaq8KQds8CVNhvoDV0kfNnEIHQpJY3XIb9pwoGWjvL
-	 8y/heGHan/yAQ==
+	b=Hb5OPJcEqjerrDlPofFBmyJNcagR64SmVZNVSYBI87lctlz9/VGRsGZrZe4vE1Hk/
+	 kcJlKVN3pqImm6kbIKX28nU2pcXbjKihZ9WSdLTGnfUubcGHa5ysc20vgsH7n8zf5s
+	 4SKAim35dPn8BZ4nkzz1LmADgCPfk0P8qZ9YW2DnsDqO+iIUuK+ZVjNShyVfkP3E2G
+	 AVZ9IJzMWg7Rz66q+mWV2JsOQic5JrMGMUZKgpocpfq6b8X8jyi5+wh4NIseOclrMC
+	 +IH0dKQMsbntpTgYLGuaTlYYqrRW+8dX/LVahCx4BzC62AYfWNitQ3lE2E2K/X1H1J
+	 Wb1GtQiYzcjzw==
 Subject:
- Re: [PATCH net-next v5 12/14] selftests: dpll: add pin phase adjust test
+ Re: [PATCH net-next v5 13/14] selftests: dpll: add concurrency stress tests
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, ivecera@redhat.com, jiri@nvidia.com,
@@ -50,10 +50,10 @@ Cc: netdev@vger.kernel.org, ivecera@redhat.com, jiri@nvidia.com,
  arkadiusz.kubalewski@intel.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Sun, 29 Nov 2026 10:38:56 +0000
-Message-ID: <179594873656.3146.399595190325088649@kernel.org>
-In-Reply-To: <20261125090522.3777494-13-poros@redhat.com>
-References: <20261125090522.3777494-13-poros@redhat.com>
+Date: Sun, 29 Nov 2026 10:38:58 +0000
+Message-ID: <179594873859.3146.5615694504477947742@kernel.org>
+In-Reply-To: <20261125090522.3777494-14-poros@redhat.com>
+References: <20261125090522.3777494-14-poros@redhat.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -73,130 +73,105 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] In test_pin_phase_adjust_set_get()
-  (tools/testing/selftests/drivers/dpll/dpll_features.sh), the branch…
-- [Low] In test_pin_phase_adjust_set_get()
-  (tools/testing/selftests/drivers/dpll/dpll_features.sh), the comment…
+- [Low] In tools/testing/selftests/drivers/dpll/dpll_stress.sh, cleanup()
+  checks a pid and signals it in two separate steps: `pid_running "$pid"…
 
 --
 
-selftests: dpll: add pin phase adjust test
+selftests: dpll: add concurrency stress tests
 
-This adds test_pin_phase_adjust_set_get() to dpll_features.sh. The test
-reads the phase adjust range and granularity a pin advertises, picks a
-different value, sets it, reads it back and restores the original value.
-It also adds dpll_pin_get_phase_adjust() and dpll_pin_set_phase_adjust()
-helpers to dpll_lib.sh.
+This adds test_concurrent_workers and test_many_devices to the dpll stress
+selftest. The workers run in subshells and remove their in-flight device
+from their own exit traps. The cleanup handler signals the recorded
+workers, then removes whatever they left behind, using clock-id ranges
+reserved per worker. dpllsim_delete_device() now also treats a part of a
+device that disappears concurrently as removed.
 
-> diff --git a/tools/testing/selftests/drivers/dpll/dpll_features.sh b/tools/testing/selftests/drivers/dpll/dpll_features.sh
-> index acaf61b36624c..ebcd0d09293b7 100755
-> --- a/tools/testing/selftests/drivers/dpll/dpll_features.sh
-> +++ b/tools/testing/selftests/drivers/dpll/dpll_features.sh
+> diff --git a/tools/testing/selftests/drivers/dpll/dpll_stress.sh b/tools/testing/selftests/drivers/dpll/dpll_stress.sh
+> index 1596c3f1e70b5..20b3132e8a3db 100755
+> --- a/tools/testing/selftests/drivers/dpll/dpll_stress.sh
+> +++ b/tools/testing/selftests/drivers/dpll/dpll_stress.sh
 
 [ ... ]
 
-> @@ -456,6 +457,149 @@ test_pin_state_transitions()
->  	log_test "DPLL pin state transitions"
->  }
->  
-> +test_pin_phase_adjust_set_get()
+> +# Return 0 while the process is a running child of this shell. bash
+> +# reaps a background child as soon as it exits and only keeps its status
+> +# for a later wait, so the pid of a worker that is gone can be handed
+> +# out again. A process that reused it has another parent, which is how
+> +# it is told apart, and it must never be signalled. A child that has
+> +# exited but was not reaped yet is a zombie, state Z in
+> +# /proc/<pid>/stat, and counts as gone, or a wait on it would spin until
+> +# the forced kill.
+> +pid_running()
 > +{
+> +	local stat state ppid
+> +
+> +	# The state and the parent pid follow the parenthesized command
+> +	# name, which may contain spaces and parentheses. The ".*" is
+> +	# greedy, so the expression strips everything up to the last ") "
+> +	# of the line, and a ")" inside the name is harmless.
+> +	stat=$(sed 's/^.*) //' "/proc/$1/stat" 2>/dev/null) || return 1
+> +	read -r state ppid _ <<< "$stat"
+> +	[ "$ppid" = "$$" ] && [ "$state" != "Z" ]
+> +}
 
 [ ... ]
 
-> +	# Pick a target inside the advertised range different from the
-> +	# current value and a multiple of the granularity.
-> +	min=$(jq -r '.["phase-adjust-min"] // empty' <<< "$json")
-> +	max=$(jq -r '.["phase-adjust-max"] // empty' <<< "$json")
-> +	gran=$(jq -r '.["phase-adjust-gran"] // empty' <<< "$json")
-> +	if [ -z "$min" ] || [ -z "$max" ]; then
-> +		dpll_log_test_skip_or_fail "DPLL pin phase-adjust set/get" \
-> +		    "no adjust range"
-> +		return
-> +	fi
-
-[ ... ]
-
-> +	if [ -n "$DPLL_CREATED_DEVICE" ]; then
-> +		# The simulator is checked at the ends of its range. Shell
-> +		# division truncates towards zero, so round the bounds towards
-> +		# the inside of the range explicitly, which matters for
-> +		# negative ones.
-> +		[ -n "$gran" ] || gran=1
-
-[Severity: Low]
-On the created device, should a missing phase-adjust-gran go through
-dpll_log_test_skip_or_fail(), as a missing phase-adjust, phase-adjust-min
-or phase-adjust-max already does, instead of being replaced with 1?
-
-dpllsim always advertises a granularity:
-
-drivers/dpll/dpllsim/dpll.c:dpllsim_pin_props() {
-    ...
-	prop->phase_gran = DPLLSIM_PHASE_ADJUST_GRAN;
-    ...
-}
-
-The core emits DPLL_A_PIN_PHASE_ADJUST_GRAN whenever phase_gran is
-non-zero. On the created device, a missing value can therefore only come
-from a regression in dpllsim, in the core or in the dpll tool's JSON
-output. The comment above dpll_log_test_skip_or_fail() in dpll_lib.sh says
-such a condition is a failure there:
-
-# known, so a missing pin, attribute or capability on it can only mean a
-# failed query or broken tooling. Report such a condition as a failure
-# on the created device and as a skip on a device the user provided,
-
-The commit message describes the fallback as intended ("Without it the
-target on the created device is computed with a granularity of 1"). That
-does not match the rule above.
-
-DPLLSIM_PHASE_ADJUST_MAX is S32_MAX - S32_MAX % 100 = 2147483600, which is
-already a multiple of 100. With gran=1 the target is the same value and
-the core accepts it, so the test passes even when granularity reporting
-is broken.
-
-The test also never submits a value that is off the granularity, so the
-core's granularity check is not exercised here.
-
-> +		target=$((max / gran * gran))
-> +		[ "$target" -gt "$max" ] && target=$((target - gran))
-> +		if [ "$target" = "$before" ]; then
-> +			target=$((min / gran * gran))
-> +			[ "$target" -lt "$min" ] && target=$((target + gran))
-> +		fi
+>  cleanup()
+>  {
+>  	# A second signal must not abort the teardown half way.
+>  	trap '' INT TERM
+>
+> -	local dev
+> +	local pid dev base
+> +	local pids=() shell_jobs=()
+> +
+> +	# A worker forked right before the signal arrived may not be
+> +	# recorded yet, so the jobs of the shell are taken as well.
+> +	mapfile -t shell_jobs < <(jobs -p)
+> +	mapfile -t pids < <(printf '%s\n' "${BACKGROUND_PIDS[@]}" \
+> +				   "${shell_jobs[@]}" | grep . | sort -u)
+> +	# Only a process that is still a running child of this shell is
+> +	# signalled, see pid_running, a recorded pid may have been reused
+> +	# since its worker finished.
+> +	for pid in "${pids[@]}"; do
+> +		pid_running "$pid" && kill "$pid" 2>/dev/null
+> +	done
 
 [Severity: Low]
-Can this min-end branch be reached on the created device? The comment
-above says "The simulator is checked at the ends of its range" and that
-the rounding "matters for negative ones". However, dpllsim_pin_reset()
-zeroes the phase adjust when the device goes live:
+Is the check in pid_running() enough to keep a reused pid from being
+signalled here?
 
-drivers/dpll/dpllsim/dpll.c:dpllsim_pin_reset() {
-    ...
-	pin->phase_adjust = 0;
-}
+The check and the kill are two separate steps. pid_running() reads
+/proc/<pid>/stat through a forked sed. After it returns, the worker can
+still exit, and bash's SIGCHLD handler can reap it before the kill builtin
+runs. With a numeric argument, kill calls kill(2) directly and does not
+consult the job table. So if the kernel hands the pid to another process
+in that gap, the TERM goes to that process.
 
-No earlier test in ALL_TESTS changes the phase adjust, so before is
-always 0 on the freshly created device. The first target is
-max / gran * gran = 2147483600. That never equals before, so the switch
-to min never happens.
+The same window exists for the forced kill further down:
 
-As a result, the min-end computation and its rounding for negative bounds
-are dead code here. A negative phase adjust is never set or read back.
+> +	pids_gone "${pids[@]}"
+> +	for pid in "${pids[@]}"; do
+> +		pid_running "$pid" && kill -KILL "$pid" 2>/dev/null
+> +	done
 
-Would it make sense to exercise both ends, or to change the comment so it
-matches what is actually tested?
+In practice the pid allocator would have to wrap through all of pid_max
+inside that short window, so this is very unlikely to happen. The check
+does close the main case, a pid that was recycled long after its worker
+finished.
 
-> +	else
-> +		# On hardware the end of the range can be a large phase step,
-> +		# 2.1 ms on zl3073x, which the outputs see once the pin becomes
-> +		# the reference. Step by the granularity, or by 1 ns when the
-> +		# driver reports none, towards the inside of the range.
-> +		step=${gran:-1000}
-> +		target=$((before + step))
-> +		[ "$target" -gt "$max" ] && target=$((before - step))
-> +	fi
+However, the commit message says the handler "signals a pid only while
+that is still a child of the script". The pid_running() comment also says
+a process that reused the pid "must never be signalled". Both describe a
+stronger guarantee than the code gives.
+
+Would it make sense to signal by jobspec instead? bash checks liveness
+there with SIGCHLD blocked. Otherwise, the comment and the commit message
+could say that the check narrows the window rather than closing it.
+
+> +	# Give the workers a few seconds to run their exit traps, then
+> +	# force the survivors and give those a few seconds to die. A
 
 [ ... ]
 
