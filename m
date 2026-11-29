@@ -1,61 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795986816;
-	b=xIObkAlk2IxYg07iEsa5NoMaELQbfI0HL2bl9tO7FvHeLoCGuko9D+DXeoDreWP3yofB
-	 w0nX+4+cPpkPvRansVtREh2e2NO9rhVorrXvPBL7cn9aUq9h2IorG9NVfK0KVV5O3ScKS
-	 Cxfk65YX4sVHDyyXyFntbz+qSkFJGMSCUEvxum7WD6vZuGd0xGGUqebrCHb26ccS311Wv
-	 R4ucgP671vAzsJbKFp81xohhKVQSVmi0N8VRXKDH9BGXQXtf6zjLUi9EdNF0BsAYWWaia
-	 ngOceUib1jGokZXtQl8GBm8K0py2/rfoIBoTLJeeqeyBay44yfOVIrmQMNXPRP6UfdQ==
+	t=1795986997;
+	b=y67zErnA3JUzUx9Lq8leBuYhCKTZFOB/hvdiEia542G/tvNoUkiSCoh1ttzs+GZWw8Pz
+	 Gr1g/p0NCIHjgSjqrsME5oeYwkpjL3DLZKPe0HoK8O8mOmy0BhYyu7pvSRp8waq9ZmiFs
+	 Pe5WyTbXwzhnFTRKr69rPwSk7McBhT836AownvyZSEqHFuF0F6uubM4wWCN5Gy4Miu5iS
+	 mjqYXhP6UgZexCRLdlv49N9x0/B0gnkSPvMxovLXuw1w0sNSRrN6Jg1ca5s3owHdPCD6Z
+	 PeSm1x80V32wjJ/QNT+SpXbAtZkv+39mTcvUSxvzMig/xZIRQgeBrLx0igMDduoIRjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795986816;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8u2MX8zMiRrvaGCi9t6plJTs+JJ36w5YqQq+DPSXk2k=;
-	b=ad3nq3L/tQpO+d5uXhf2E/V2HDfRQ1LHxV/4i4VFnGT2VucQBxfEX7ggxbOjMxHeCbWJ
-	 qzK1CHy3Tm9jFF2WMF8C7vpJ7S0Sk3r/cotsWS16OJJvLlJLiQskHwIpjIZ50/y2r/r1G
-	 L9H4RlywYeiLca9XNfbr84IZCm8W6SUGdXHtpzHs8mZTLQg5PBVReqs4jUig3d8WCNmPv
-	 lMp5riw3TL8LH2K6MaC95my5lmJgISuFfo1xk7WNJPVc/cQpkwZNy/kSsxw3eVh27Y9Iy
-	 SLribHKP+CBhbkVSM0/FNUz7LTDC2jE+nl0Dubozb2DHYCaNFqagAfB8Eb8kUDuxVJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986997;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=oP9Amy7jIwZBGWTCFgBgNjz2oxR54VoBvtMQkGuJGcw=;
+	b=qYmL/mb7FYfDQUbEFdANVpAKnfOUCCONin9U8raWmqcUaJ91C2wi79AXXWgTHj1kMHer
+	 KdpfXQ9PRWZfj2dpO8nnl7Gsau9+TXzcHvlrCUNMQZbKL7l/QMkfx/kTYRN7fw77vvPZE
+	 ywrsu64JfK7QQjlXhzGYPdPhKl2BuLCW/VxJxd1355YBqiziIfLSn1gW33C44GM79j8tl
+	 sxBLp49DC56LMxLVC9BhCQvedlIu/MhfFTH/fiHHxXZ6GxOWv3cUUzcPKd43bOIyixNsv
+	 gLlLUiS3UNfUcblZCW9DM6REbI5GPQLSHKymnWZHKYZeX7W835lD1wgDJ141X6g77Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVG4Xz9d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=PkwDDuyE;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B4CC606A31C;
-	Sun, 29 Nov 2026 21:13:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14388606A31C;
+	Sun, 29 Nov 2026 21:16:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14388606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVG4Xz9d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 631C61F00896;
-	Sun, 29 Nov 2026 21:13:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795986816;
-	bh=8u2MX8zMiRrvaGCi9t6plJTs+JJ36w5YqQq+DPSXk2k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kVG4Xz9dbCoe9HGkI91yaELgKGWQgZKCuU5ufrkMnOU7Zw2JI5w+0KK9rJlYS1mTk
-	 IjRkU3RuARN1BgC1+IlJVaJZGiMchaQmc5YSxjDHeRnFs+24oi+5NUAvixS3Yw+fHD
-	 ts+DqQvHunzcDxuUGv/8Tb1V6JTkA0UYsPMgsfLgfX4P+0qK//nPD2KkkTBwXqVfvd
-	 Udk+87TsUOi9vT+2sG5cSgWzXatD3kbxW6Ywoyjz2gBoo40dZThfWdYdvQVqAyxGnT
-	 T/u20Z4Drs9rB1p6YJ9WG4t8pC+uJo4V1l39+Ol6KzM7v7MFUvT+Uk3BKoHOh5ZVzy
-	 uMuTRbSibPtuw==
-Date: Sun, 29 Nov 2026 23:13:28 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, kexec@lists.infradead.org,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/7] kho: Report how much handover memory is preserved
- and restored
-Message-ID: <awyVeNqmeRoxnnb8@kernel.org>
-References: <cover.1795857773.git.chris@chrisdown.name>
- <1b0354d4bd39765d151632c0d7ab38bbae96dffa.1795857773.git.chris@chrisdown.name>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=PkwDDuyE
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=oP9Amy7jIwZBGWTCFgBgNjz2oxR54VoBvtMQkGuJGcw=; b=PkwDDuyEsdkDUibr5Fepy5ZwLw
+	zjoc98yRkhRauvNkOpX7b+c7jz39xO6htql8za/f5LW9EFFrgWg0Y+RltnDnk8y3ovapnCZ8e8ZuZ
+	UlzdqrDzelUUaaQDvU+0jb262ESXiWHsLGV4gL76r/T9FtcyolHl1Yp7XzXC17G2Nl1U=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xXmFv-002Coc-8D; Sun, 29 Nov 2026 22:16:19 +0100
+Date: Sun, 29 Nov 2026 22:16:19 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Breno Leitao <leitao@debian.org>, matttbe@kernel.org,
+	thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net v2] selftests: drv-net: pause: ensure the link
+ partner sees the link when probed
+Message-ID: <c432fb2c-e551-4a31-bd73-ae59410d9ed8@lunn.ch>
+References: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
+ <8c278a5e-588f-4b8e-a89b-2dfcafef2e64@lunn.ch>
+ <10030baf-4e67-43df-b7bf-f3471c5c96a8@bootlin.com>
+ <de504369-b7b4-4713-b553-7d4c5eec0809@lunn.ch>
+ <c0004932-913b-4f6a-8de2-17661ca03f3e@bootlin.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -67,139 +77,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1b0354d4bd39765d151632c0d7ab38bbae96dffa.1795857773.git.chris@chrisdown.name>
+In-Reply-To: <c0004932-913b-4f6a-8de2-17661ca03f3e@bootlin.com>
 
-On Sat, Nov 28, 2026 at 10:27:40AM -0800, Chris Down wrote:
-> Most memory the previous kernel preserved stays reserved until its user
-> restores it through KHO, either to use it again or to free it. If
-> nothing does, it stays reserved for as long as the kernel runs. On a
-> hypervisor host that can be gigabytes, but amusingly nothing really
-> shows it reliably. The host simply has less memory than it should, which
-> is not exactly obvious.
-> 
-> All preserved memory is reserved in kho_preserved_memory_reserve(), and
-> everything restored through KHO goes through kho_restore_page(), so KHO
-> can count both easily. Let's add preserved_size and restored_size, in
-> bytes, to /sys/kernel/kho/incoming/.
-> 
-> For example, after a live update preserving a 64 MiB memfd:
-> 
->                      preserved_size  restored_size
->     before retrieval       67403776           8192
->     after finish           67403776       67395584
-> 
-> The 8 KiB left are the incoming KHO FDT and LUO's FLB header.
-> 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  Documentation/ABI/testing/sysfs-kernel-kho  | 10 ++++++++++
->  Documentation/admin-guide/mm/kho.rst        |  3 +++
->  kernel/liveupdate/kexec_handover.c          | 15 +++++++++++++++
->  kernel/liveupdate/kexec_handover_internal.h |  2 ++
->  kernel/liveupdate/kho_sysfs.c               | 16 ++++++++++++++++
->  5 files changed, 46 insertions(+)
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-kernel-kho b/Documentation/ABI/testing/sysfs-kernel-kho
-> index 21488e35d1f3..a8251d663ce6 100644
-> --- a/Documentation/ABI/testing/sysfs-kernel-kho
-> +++ b/Documentation/ABI/testing/sysfs-kernel-kho
-> @@ -9,3 +9,13 @@ Description:	read only
->  		           the walk of its preserved memory map.
->  		"failed"   The kernel rejected the handover.
->  Users:		system monitoring
-> +
-> +What:		/sys/kernel/kho/incoming/preserved_size
-> +What:		/sys/kernel/kho/incoming/restored_size
-> +Date:		Nov 2026
-> +Contact:	kexec@lists.infradead.org
-> +Description:	read only
-> +		Bytes preserved by the previous kernel and bytes restored
-> +		through KHO, respectively. Both are 0 unless the incoming
-> +		state is "revived".
-> +Users:		system monitoring
-> diff --git a/Documentation/admin-guide/mm/kho.rst b/Documentation/admin-guide/mm/kho.rst
-> index 8810813a5d0a..a12c1398eff2 100644
-> --- a/Documentation/admin-guide/mm/kho.rst
-> +++ b/Documentation/admin-guide/mm/kho.rst
-> @@ -87,6 +87,9 @@ sysfs Interfaces
->  ``/sys/kernel/kho/incoming/state``
->      Status of the incoming KHO handover.
->  
-> +``/sys/kernel/kho/incoming/preserved_size`` and ``restored_size``
-> +    Bytes preserved by the previous kernel and bytes restored through KHO.
-> +
->  See Documentation/ABI/testing/sysfs-kernel-kho for the sysfs ABI.
->  
->  debugfs Interfaces
-> diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
-> index aff96aa401f8..5d9b724ab754 100644
-> --- a/kernel/liveupdate/kexec_handover.c
-> +++ b/kernel/liveupdate/kexec_handover.c
-> @@ -103,6 +103,8 @@ struct kho_in {
->  	char previous_release[__NEW_UTS_LEN + 1];
->  	u32 kexec_count;
->  	enum kho_incoming_state state;
-> +	unsigned long preserved_pages;
-> +	atomic_long_t restored_pages;
->  	struct kho_debugfs dbg;
->  	struct kho_radix_tree radix_tree;
->  };
-> @@ -545,6 +547,7 @@ static struct page *kho_restore_page(phys_addr_t phys, bool is_folio,
->  		kho_init_pages(page, nr_pages);
->  
->  	adjust_managed_page_count(page, nr_pages);
-> +	atomic_long_add(nr_pages, &kho_in.restored_pages);
->  	return page;
->  }
->  
-> @@ -636,6 +639,7 @@ static int __init kho_preserved_memory_reserve(unsigned long key, void *data)
->  	info.magic = KHO_PAGE_MAGIC;
->  	info.order = order;
->  	page->private = info.page_private;
-> +	kho_in.preserved_pages += 1UL << order;
->  
->  	return 0;
->  }
-> @@ -1746,6 +1750,7 @@ err:
->  	kho_in.fdt_phys = 0;
->  	kho_in.radix_tree.root = NULL;
->  	kho_in.state = KHO_INCOMING_FAILED;
-> +	kho_in.preserved_pages = 0;
+> True that's a good idea, I could actually wire that up for the CI,
+> I have one such setup I can use with dwmac-socfpga + PCS lynx,
+> and I have some PCIe SFP cards that should support 1000BaseX, I'd
+> say this is a valuable test case to add.
 
-I'm not sure we need to reset that if kho_mem_retrieve() fails. The memory
-is still preserved by the previous kernel.
+Cool. That would be great.
 
->  }
->  
->  static __init int kho_out_fdt_setup(void)
-> @@ -1777,6 +1782,16 @@ enum kho_incoming_state kho_in_state(void)
->  	return kho_in.state;
->  }
->  
-> +u64 kho_in_preserved_size(void)
-> +{
-> +	return (u64)kho_in.preserved_pages << PAGE_SHIFT;
+There are also some PCS refactoring patches flying around it would be
+good to have some basic regression testing on. As Russell always
+complained, stmmac has an odd integration of PCS, so if anything is
+going to break it is likely to be stmmac.
 
-Any reason to declare .reserved_pages as unsigned long and cast here?
-And since KHO depends on CONFIG_64BIT, why do we need to return u64
-here?
-
-I don't mind either, but let's remove the casting :)
-
-> +}
-> +
-> +u64 kho_in_restored_size(void)
-> +{
-> +	return (u64)atomic_long_read(&kho_in.restored_pages) << PAGE_SHIFT;
-
-I'd add a local variable to make this clearer.
-
-> +}
-> +
->  static void __init kho_in_kexec_metadata(void)
->  {
->  	struct kho_kexec_metadata *metadata;
-
--- 
-Sincerely yours,
-Mike.
+     Andrew
