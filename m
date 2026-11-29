@@ -1,82 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795962787;
-	b=wI7qBZfl0tzISyKdBeNV2qYxqsTbGIPSh1cufjCwln6/oogZbvfUJje8eK4Rs5IDHKLp
-	 n6rnqTXm2FXdSyfLFZAYwcmpTLn1fQJT8BhA7jb72rDuqKS6xEhjLgFcw/3S+/B2+vj19
-	 wi4vvzEuzwx59pGxIb0lmIAqr5WOYCJVXrKsc7AR46y1qkHp0cIMAwewJb/3CztPvg3bv
-	 y0kpSf5/0oAtHitpK+J1ZwEFg6ZzvlmqMlAzKphh/RX4cmIMwaohPWWExfHAWaJYTYLDM
-	 VLJGY2ZS2+h2hO4sC/dXyJVn34oLldSkk940a6CSPL03wTKykxLtq0WXhez0hZY66MQ==
+	t=1795963167;
+	b=oq7NMEbj/smcBr2Pho/+G87gt66gdrh+94xEo/s2n5XmKPUviT8pNcguLc5ELfqG/vf5
+	 U1PfMveysZhPsrJ+sf2CpUDaDE19ylp0TamrzStGHQ6tmoFKv+jqVDY8WgfNJElzlVCZ2
+	 yTNsYNBmHbVCUQLm9tJpUaFgdfljpZ5eF9qVgjFYS7au1/DJvb2eu4aOGtAX0VRaQyv/1
+	 KOax/PvDoJFd/F4VbivF5Wp/y4bDsXEXgbbh+b7y9CutI6gE2oZKqUotOETSW2A7UWGJA
+	 mZt3Dy80Ai69IWMBaCom+6v16Aff5rnSazQgm1b6b/JkxjHJW/HuWlQ8CQuu35IwQmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795962787;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rqu1yjVo+RKyJRr6Th0O/pO/uooxGGL1KiNraXIJT+8=;
-	b=I7buc7DgzNomSs8Yl2oEtApC4k1lTZlxdBBMkDAo4fQbJ50QNhSct7c3zt6hcVFvNMfx
-	 1KKLmVU2PPE/HUskwIXxZyBtCYMkqQxUb3nOrVn6aLNL21Ynd6ZKPn3Tu2QHMbsBTOHk1
-	 YmJ6Rkra9Y+UBbdniqzWe5U6XZpCmp8qYIpE7VWNedmAH6u0mUHKgG5/pk4KW6omkr/WK
-	 9hVCplzbZdHmR1okiIn+is1moBUwrwmU1WA/uBI8J9IvUVCIhcBEbh1EIqBljv77KEHyK
-	 E2xAEQE+kdOxhJaSh9ndrjJ9KmnVfVbmFMvN0bb07aUs2BqoXVmreYfqllzAkNiL3zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795963167;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=uAHokaPBJpNz8vQGumlObz1OsgSGR94s1DoHIXOiE8o=;
+	b=XBa0Z8/qmbePCzcUt5uOx9ETw9zALEBFfnkQBBfAojVC0a03fDFKND7c9dk4sEo10ZC+
+	 vQzv76ZHlyxgxb+Yy/iu7g7Dlj1I5RekjoTXWq7ejjCIObhsChp+exMoxoIwlRwYwI+oe
+	 dTdi9u7VCVsYyRS+xZ0Lrsu3kQ8JwPmhdYpgzal8F5weYDVqEA/HdqxXSPuthQcv3PxhS
+	 ixx1PSd9gHE/R72lCf+4Ln8aev6S2PH8h9E8WLVM+EiZHhq/DfIopk8ja9LYpvNQXwvT+
+	 ZRTwSlf4u8PbEBm1BIwCJggjGrqWFJC8fMrFnY5Wze6+BorxRT5muUGmK/UDg0g1i4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K03XQGMq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KD7YRsWU;
+	arc=none smtp.remote-ip=209.85.219.71
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A0BB2606A31C;
-	Sun, 29 Nov 2026 14:33:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B31606A31C
+	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 14:39:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1B31606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K03XQGMq
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7F4C81F000C1;
-	Sun, 29 Nov 2026 14:33:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795962787;
-	bh=rqu1yjVo+RKyJRr6Th0O/pO/uooxGGL1KiNraXIJT+8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=K03XQGMqmDOFPzQoVgQ9dNesy1HJYyDdsakUf2dfpmBmHcVmFB8YiuFNQFtN6N+Rm
-	 +CquhOI+TwccSoKS+3Xa2ME51P9HQxpfdpAvvs0WGmaY2TuRBU12lYGn9vJz/qAUe+
-	 z2mW6EZV7xF+WYM6aiKuO2zQg5nMYlLYqi1YLM+MCsAmJgD3cG35th+z9OzCXULURH
-	 VaukK95Uj9IiB+ay06FDmfMRc+w6Un23HiSn3RxH3PrGbbPp5N0DAWNrlwTe8qlOVM
-	 3l8ySLOPIIdnMJ3L6ZH9OtPLXJL6r6XBJbCLHrogvNtksvz+VExulMHpqSj3qwhxRV
-	 VvvTFCH6VBqLQ==
-Date: Sun, 29 Nov 2026 16:33:03 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 12/29] userland: Add core infrastructure
-Message-ID: <aww3nz0ZRlcO-YvY@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-13-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KD7YRsWU
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-92126ecb4b8so154454126d6.3
+        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 06:39:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795963165; x=1796567965; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uAHokaPBJpNz8vQGumlObz1OsgSGR94s1DoHIXOiE8o=;
+        b=KD7YRsWUd3GEwEJuAUrNz7xVnJjhwwvfDIEAOmNPl0xqlsOQ4QC3t+PBEji0NzxdNl
+         IMEB5B2tKZoR0HEKBV872BwjbatWzJgs+SId2foOE3YTSYeejBzcSRU1fMPzuRataVU+
+         iO6fritTUCvkTB9VwHJizIoBo7RRcVeATSKADKvnwMkjehchgibSd6BQgCMvCklQet6V
+         yuiLVQw0NKe4LqWi3ouEJYa3cV800cf4HrEINNvF4yHjl0OQ79xHG+YmKGYxipJVrQLv
+         96CiX+EVimNun/4/rfoYC7a0vk6Noba+CwWgNJhTq1UlsR0atPr98zYARU0wSc+NdPXU
+         T5Dw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795963165; x=1796567965;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uAHokaPBJpNz8vQGumlObz1OsgSGR94s1DoHIXOiE8o=;
+        b=t6XhRUoR0ug3paXbkX4AxlJOzDV3VTjdCm2IIpZRUomsGZVmgIfjVEmE3DXVyhPFtE
+         HKfk360zwjI7LWlknQcUAdVaVj1Q8HaYZF0yZVyV9rbrc0TkB+47tY/O2dZkQHP46r2R
+         MEkqr4iYM8KzkfiG6LRPw0dPip+WZ7NdhPojcit+5xD756Lb7VdUV5R9MXvqBKKhW5Z0
+         uNyjY6U659GM6fKJveq/KvYxfEV3DfKwPVu7FG62ztdl+yrGwvaRtI8Gk/n9IFb9X0+I
+         i1Tc1TpDiMnwt10jVe3end5BnYxwzwH8mcmXXFPdPoYSwNswhdBOSagKuKimzQW/NIK9
+         /2Cw==
+X-Forwarded-Encrypted: i=1; AL+hErEVTAJJBOysYOZYh9Alr22i1pqt7Oazfn8zcvusUVeIQJ23sMQ5KSBf86kI3qr4Jaryhma0Fvh3IaOAZ9M1vkE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9hE3UArdPqvyvp2aIe2I3SrVDyOJjc58eleUDu8RqpaTTw7Kv+
+	6wh+8OqTcFng5ea/AxoJZZMJ0ZK3pzUS5AjGmWHo3+g8+8V2CV6s4qlaAM0xTD8Xq/0yhpZ6oM+
+	ofFLXwN1H2A==
+X-Received: from qvbcp20.prod.google.com ([2002:ad4:4af4:0:b0:91e:fe23:63bf])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:c42:b0:91e:f3ad:b744
+ with SMTP id 6a1803df08f44-92134b2e713mr618124456d6.32.1795963165241; Sun, 29
+ Nov 2026 06:39:25 -0800 (PST)
+Date: Sun, 29 Nov 2026 09:39:24 -0500
+In-Reply-To: <20261120174341.35873-1-juanagusnicco@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -85,315 +77,66 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128235808.2369970-13-jarkko@kernel.org>
+Mime-Version: 1.0
+References: <20261120174341.35873-1-juanagusnicco@gmail.com>
+Message-ID: <willemb.2286e1bb9b8c2@google.com>
+Subject: Re: [PATCH net 0/4] udp: Fix bind conflict check bypasses
+From: willemb@google.com
+To: Juan Agustin Niccolini <juanagusnicco@gmail.com>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Willem de Bruijn <willemb@google.com>, 
+	Eric Garver <e@erig.me>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-On Sun, Nov 29, 2026 at 01:57:51AM +0200, Jarkko Sakkinen wrote:
-> Linux namespaces can be created and entered individually, but userspace
-> orchestrators lack a single control object that binds a full detached
-> namespace set and an init process lifecycle behind a pollable file
-> descriptor. Because this object manages process lifecycle, wait and
-> signal delivery, VFS mount delegation, and LSM state rather than
-> representing an nsfs namespace entity, model it as a distinct userland
-> abstraction.
-> 
-> Add struct userland, its lifecycle states, reference counting, uAPI
-> flags, and anonymous inode file operations under CONFIG_USERLAND. Drop
-> active and passive namespace references on final release, send SIGKILL
-> to the userland init thread group on close when USERLAND_KILL_ON_CLOSE
-> is set, and report EPOLLHUP from poll() once the userland reaches
-> USERLAND_DEAD.
-> 
-> Co-developed-by: David Howells <dhowells@redhat.com>
-> Signed-off-by: David Howells <dhowells@redhat.com>
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Juan Agustin Niccolini wrote:
+> An unprivileged user can get a UDP socket bound to an address and port
+> that another user's socket holds, in a state bind() would have refused,
+> and receive that socket's datagrams. This series fixes three bugs that
+> allow that and adds a selftest.
 
-This follows the Golden Standard of kernel development i.e.,
+> These are sibling vulnerabilities of the TCP one fixed by my
+> commit f675070191f2 ("tcp: Fix the SO_REUSEPORT bind cache admitting a
+> conflicting socket"). The one in patch 1 has the same kind of cause: a
+> SO_REUSEPORT shortcut that lets one matching socket stand for every
+> socket on the port. The other two predate git. All were discovered
+> during an LLM-based audit.
 
-1. Do as little as possible at ring-0.
-2. Offload as much as possible to ring-3.
+> Juan Agustin Niccolini (4):
+>    udp: Fix bind conflict check stopping at the first reuseport socket
+>    udp: Keep the bound device on disconnect unless connect() set it
+>    udp: Ignore a connect()-set device in the bind conflict check
+>    selftests: net: Add UDP bind conflict tests
 
-This patch and the patch that follows are the most complex part of the
-patch set. The majority of the patch set  is merely consequential wiring
-for the most part.
 
-The overall patch set complexity is 2K insertions of which this few
-hundred lines is essential review material to grasp the gist (and
-USERLAND_SHARE_NSFD perhaps).
+No need to fix the pre-existing issues (connect() address narrowing,
+L2TP/IPv6, VRF conflict checks, or the residual ABA window), indeed.
 
-> ---
->  include/linux/userland.h      | 83 +++++++++++++++++++++++++++++++
->  include/uapi/linux/userland.h | 24 +++++++++
->  init/Kconfig                  | 10 ++++
->  kernel/Makefile               |  2 +
->  kernel/userland.c             | 94 +++++++++++++++++++++++++++++++++++
->  5 files changed, 213 insertions(+)
->  create mode 100644 include/linux/userland.h
->  create mode 100644 include/uapi/linux/userland.h
->  create mode 100644 kernel/userland.c
-> 
-> diff --git a/include/linux/userland.h b/include/linux/userland.h
-> new file mode 100644
-> index 000000000000..364dd27f0eb0
-> --- /dev/null
-> +++ b/include/linux/userland.h
-> @@ -0,0 +1,83 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/*
-> + * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
-> + * Copyright (C) 2026 Opinsys Oy
-> + */
-> +
-> +#ifndef _LINUX_USERLAND_H
-> +#define _LINUX_USERLAND_H
-> +
-> +#include <linux/refcount.h>
-> +#include <linux/spinlock.h>
-> +#include <linux/wait.h>
-> +#include <uapi/linux/userland.h>
-> +
-> +#define USERLAND_ALL_FLAGS	(USERLAND_KILL_ON_CLOSE | USERLAND_CLOEXEC)
-> +
-> +struct file;
-> +struct nsproxy;
-> +struct pid;
-> +struct user_namespace;
-> +
-> +/**
-> + * enum userland_state - Userland lifecycle states
-> + * @USERLAND_INIT:	Build phase after ``userland_open()`` before any
-> + *			process has entered. ``USERLAND_SHARE_NSFD`` is
-> + *			permitted, ID mappings may be configured on the owning
-> + *			user namespace, and ``"/"`` must be mounted in the
-> + *			mount namespace before entry.
-> + * @USERLAND_FORKING:	Bootstrap phase while the first
-> + *			``clone3(CLONE_INTO_USERLAND)`` call creates PID 1.
-> + *			Concurrent callers wait killably; reverts to
-> + *			%USERLAND_INIT if ``copy_process()`` fails, or advances
-> + *			to %USERLAND_RUNNING once PID 1 is attached.
+But please respin v2 onto net for the following:
 
-This could be "STAGING" instead. It's just a name that I used a year
-ago, and has not been updated since.
+1. Drop Patch 1 and rebase Patches 2-4 onto net: commit d77700039d09
+    ("udp: only quit inuse scan early on identical SO_REUSEPORT
+    sockets") already landed in net with the same fix. Please keep the
+    reuseport_* selftests in Patch 4 (with an updated commit message).
+2. Patch 2: fix the new unlocked sk->sk_userlocks RMW race in
+    __udp_disconnect() for ping/raw/L2TP that Sashiko flagged (which
+    is a regression since __udp_disconnect() previously never wrote
+    sk_userlocks).
+3. Patch 2: address Sashiko's note on the VRF disconnect behavior
+    change (at minimum move it from the "---" notes into the commit
+    message, or preserve/restore the pre-connect ifindex).
+4. Patch 3 (while rebasing): drop the redundant udp_bound_dev_if()
+    calls.
 
-> + * @USERLAND_RUNNING:	Live phase while PID 1 is attached. Subsequent
-> + *			``clone3(CLONE_INTO_USERLAND)`` calls join the PID
-> + *			namespace until teardown begins,
-> + *			``USERLAND_GET_NSFD(CLONE_NEWPID)`` and
-> + *			``pidfd_send_signal()`` are enabled, and
-> + *			``USERLAND_SHARE_NSFD`` returns ``-EBUSY``.
-> + * @USERLAND_DEAD:	Terminal phase entered after PID 1 exits and the PID
-> + *			namespace has killed and reaped all member processes.
-> + *			``poll()`` reports ``EPOLLHUP`` and
-> + *			``waitid(P_USERLAND, ...)`` reports PID 1's exit status
-> + *			without consuming it.
-> + *
-> + * State transitions advance from %USERLAND_INIT through %USERLAND_FORKING and
-> + * %USERLAND_RUNNING to %USERLAND_DEAD, reverting from %USERLAND_FORKING to
-> + * %USERLAND_INIT only if the initial bootstrap fork fails.
-> + */
-> +enum userland_state {
-> +	USERLAND_INIT		= 0,
-> +	USERLAND_FORKING	= 1,
-> +	USERLAND_RUNNING	= 2,
-> +	USERLAND_DEAD		= 3,
-> +};
-> +
-> +struct userland {
-> +	refcount_t		usage;
-> +	int			exit_code;
-> +	struct user_namespace	*user_ns;
-> +	struct nsproxy		*ns;
-> +	struct pid		*init_pid;
-> +	spinlock_t		lock;		/* Guards userland lifecycle state */
-> +	wait_queue_head_t	waitq;
-> +	unsigned int		flags;
-> +	enum userland_state	state;
-> +};
-> +
-> +#ifdef CONFIG_USERLAND
-> +void userland_put(struct userland *c);
-> +bool userland_is_file(struct file *file);
-> +#else
-> +static inline void userland_put(struct userland *c)
-> +{
-> +}
-> +
-> +static inline bool userland_is_file(struct file *file)
-> +{
-> +	return false;
-> +}
-> +#endif /* CONFIG_USERLAND */
-> +
-> +#endif /* _LINUX_USERLAND_H */
-> diff --git a/include/uapi/linux/userland.h b/include/uapi/linux/userland.h
-> new file mode 100644
-> index 000000000000..ecc9cc3fb539
-> --- /dev/null
-> +++ b/include/uapi/linux/userland.h
-> @@ -0,0 +1,24 @@
-> +/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
-> +/*
-> + * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
-> + * Copyright (C) 2026 Opinsys Oy
-> + */
-> +
-> +#ifndef _UAPI_LINUX_USERLAND_H
-> +#define _UAPI_LINUX_USERLAND_H
-> +
-> +/**
-> + * enum userland_flags - Flags for userland_open()
-> + * @USERLAND_KILL_ON_CLOSE:	Send %SIGKILL to userland init on final fd
-> + *				release.
-> + * @USERLAND_CLOEXEC:		Set %O_CLOEXEC on the returned control fd.
-> + *
-> + * Every userland created by userland_open() allocates a full set of
-> + * detached namespaces owned by a fresh user namespace.
-> + */
-> +enum userland_flags {
-> +	USERLAND_KILL_ON_CLOSE	= 0x00000001,
-> +	USERLAND_CLOEXEC	= 0x00000002,
-> +};
-> +
-> +#endif /* _UAPI_LINUX_USERLAND_H */
-> diff --git a/init/Kconfig b/init/Kconfig
-> index c8a7cfa60a6e..0c5fada1ba88 100644
-> --- a/init/Kconfig
-> +++ b/init/Kconfig
-> @@ -1283,6 +1283,16 @@ config NET_NS
->  
->  endif # NAMESPACES
->  
-> +config USERLAND
-> +	bool "Userland support"
-> +	depends on NAMESPACES && USER_NS && PID_NS && UTS_NS && IPC_NS && NET_NS && CGROUPS
-> +	help
-> +	  Allow user space to open and manage isolated userlands and their init
-> +	  process lifecycle through an anonymous-inode control file descriptor
-> +	  via userland_open(), waitid(P_USERLAND), pidfd_send_signal(),
-> +	  USERLAND_GET_NSFD, USERLAND_SHARE_NSFD, FSCONFIG_SET_USERLAND, and
-> +	  clone3() with CLONE_INTO_USERLAND.
-> +
->  config CHECKPOINT_RESTORE
->  	bool "Checkpoint/restore support"
->  	depends on PROC_FS
-> diff --git a/kernel/Makefile b/kernel/Makefile
-> index 4ff92e24680c..80eb26639776 100644
-> --- a/kernel/Makefile
-> +++ b/kernel/Makefile
-> @@ -152,6 +152,8 @@ KCOV_INSTRUMENT_kstack_erase.o := n
->  
->  obj-$(CONFIG_SCF_TORTURE_TEST) += scftorture.o
->  
-> +obj-$(CONFIG_USERLAND) += userland.o
-> +
->  $(obj)/configs.o: $(obj)/config_data.gz
->  
->  # .config is small, so it is compressed with gzip rather than the image compressor.
-> diff --git a/kernel/userland.c b/kernel/userland.c
-> new file mode 100644
-> index 000000000000..7be0c4b5385b
-> --- /dev/null
-> +++ b/kernel/userland.c
-> @@ -0,0 +1,94 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
-> + * Copyright (C) 2026 Opinsys Oy
-> + */
-> +
-> +/**
-> + * DOC: Overview
-> + *
-> + * A userland is an anonymous-inode control object opened by ``userland_open()``
-> + * that binds a detached namespace set, an initially empty mount namespace, an
-> + * owning user namespace, and an init process lifecycle.
-> + */
-> +#include <linux/poll.h>
-> +#include <linux/wait.h>
-> +#include <uapi/linux/wait.h>
-> +#include <linux/file.h>
-> +#include <linux/fs.h>
-> +#include <linux/anon_inodes.h>
-> +#include <linux/userland.h>
-> +#include <linux/sched/signal.h>
-> +#include <linux/sched/task.h>
-> +#include <linux/slab.h>
-> +#include <linux/syscalls.h>
-> +#include <linux/uaccess.h>
-> +#include <linux/mnt_namespace.h>
-> +#include <linux/nsproxy.h>
-> +#include <linux/ns_common.h>
-> +#include <linux/nsfs.h>
-> +#include <linux/pid.h>
-> +#include <linux/pid_namespace.h>
-> +#include <linux/time_namespace.h>
-> +#include <linux/user_namespace.h>
-> +#include <linux/idr.h>
-> +#include <uapi/linux/userland.h>
-> +
-> +void userland_put(struct userland *c)
-> +{
-> +	if (!c || !refcount_dec_and_test(&c->usage))
-> +		return;
-> +
-> +	if (c->ns)
-> +		put_nsproxy(c->ns);
-> +	if (c->init_pid)
-> +		put_pid(c->init_pid);
-> +	if (c->user_ns) {
-> +		ns_ref_active_put(c->user_ns);
-> +		put_user_ns(c->user_ns);
-> +	}
-> +	kfree(c);
-> +}
-> +
-> +static __poll_t userland_poll(struct file *file, poll_table *wait)
-> +{
-> +	struct userland *userland = file->private_data;
-> +	__poll_t mask = 0;
-> +
-> +	poll_wait(file, &userland->waitq, wait);
-> +
-> +	if (READ_ONCE(userland->state) == USERLAND_DEAD)
-> +		mask |= EPOLLHUP;
-> +
-> +	return mask;
-> +}
-> +
-> +static int userland_release(struct inode *inode, struct file *file)
-> +{
-> +	struct userland *userland = file->private_data;
-> +
-> +	if (userland->flags & USERLAND_KILL_ON_CLOSE) {
-> +		struct pid *pid = NULL;
-> +
-> +		scoped_guard(spinlock, &userland->lock) {
-> +			if (userland->state == USERLAND_RUNNING)
-> +				pid = get_pid(userland->init_pid);
-> +		}
-> +		if (pid) {
-> +			kill_pid(pid, SIGKILL, true);
-> +			put_pid(pid);
-> +		}
-> +	}
-> +	userland_put(userland);
-> +	return 0;
-> +}
-> +
-> +static const struct file_operations userland_fops = {
-> +	.poll		= userland_poll,
-> +	.release	= userland_release,
-> +};
-> +
-> +bool userland_is_file(struct file *file)
-> +{
-> +	return file->f_op == &userland_fops;
-> +}
-> -- 
-> 2.47.3
-> 
-> 
+-- details
 
-Br, Jarkko
+- For (3), see also the parallel patch saving the pre-connect ifindex:
+   https://lore.kernel.org/r/20261124180603.72523-1-dmnk@google.com
+- For (4), sk is being bound under lock_sock(sk), so read
+   sk->sk_bound_dev_if directly, and load udp_bound_dev_if(sk2) once
+   per candidate and pass it to udp_sk_reuseport_match().
+
+--
+
+pw-bot: cr
