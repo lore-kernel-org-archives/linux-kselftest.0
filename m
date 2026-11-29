@@ -1,109 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795991802;
-	b=GnRQP2OxOFWgdtj2cAkcXuz+ZoyAxsPtZpQajqfY0YZ+2QgtG9K+Amha12LMUg7rD/nz
-	 nIcLGldYJPCjPnPniaHnLcMQKRWKO8kOsRjN/D3cm7nVjLsuyS0gmO7PfDDzq54UETu5t
-	 IvZD2y5dx1JdXRTxFC+eBQdLNEA21P2GIIvKHnoIKmnSdXW9MdDdCJj1bVSP9zZe30NvR
-	 OYr69Bseii9C6Mrpdwx588teT7qh34sBAL1TOBQYbq4CbbKbsOpNueec+g79vDLDhP/Wa
-	 9gTca4Q2SPEh2d8ryuPlrTFZbdFvC2uogjePVvR+BnksyWScwjC9rmCIW+2baUgCsAg==
+	t=1795991891;
+	b=txELzk8gYjXoW2f0rL6IdCyPi0DfYjSo9DAR+L37UutWcrSCgpRfsfk8WvlmO7WyPItN
+	 CeTqJCEfDdeZJE7DKxkYq7++KiB4p94BhY4rH/ABVpeyrqB25VY8up2Y/JEuQL/4Ql4ur
+	 u3yMQz5IyJ69jrpHn0OCIvhgAIHrOqgZFzOdem6y6ri5g/ZTAFzpR9hgZUhqUfomtPEQY
+	 jKf1OspqMW/RgVH/UOqEsu9DSQy75RB6qqJJiXm3JojU/bS87aNUphugnptZf8fvEnksg
+	 /RjB47OgBeO3ydP/4XTZQ0Ka30E2BVZowak+vJ+IO5iEHsyO33Sedum1bRSgypSZ9IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795991891;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qj8dhSF9Qd/QoV2avVmtqyt0sk2gleWc6V91YNfSdtc=;
-	b=ehKZJau22CWQHoMZ4doex91cVVqfqBA/n+l7Q6nkvzSvZd5wjJFL868nCM18C6rYv6En
-	 BYS/FMevzO1ng1fV0YZzs7/XiMmaAFH8xQs/T+uhqFeXeU5rv1uk1g6w7yuSrMwx9k4IK
-	 f54gh1hbdtar1s5HWqQUdIqp/ErisSATe7pbVAE6olmvSkSyTPJS9KlANsa+40QMp9d1N
-	 GaZKqob/zydTOK3eLEa2i2DCi4S53W8fwpyJuXRuIE5TBYC+6BUwHxMbA+XikuhFun5QK
-	 86Gp5jRvOTlOUZFVpe7rpLyb2TiTYXINN6DBhEWmB9bVHsm25TfDzh30dbWUxbfPwVQ==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=O6ekAe5pzzoov/qHJirA5eBLJQErZMFkhUPu/4TT9Vs=;
+	b=e3+JqMxlahThhrGQEHtlhe6XnYgn9Vdym68ZOz4YO+DVSvgzZj8hflP85KdEmM6tTwsR
+	 wyt1eyUo3lBSBcf7O9XgjsetamhNsg/GKqSRLN0cS6Zpqta4I6HsoMJCiDj+y6VTPFWiP
+	 3E6oJXsihm6Bn0eNl8nAevFLWvYmanQZm7oPf8WXMM3TZZTtOi+CoNpHHm/rfQg53lQ6p
+	 pMQR63dLzd1BEWunDER3kEpiJPmi4CTpKITqTdp75UiHtXel5ESnTjRWRgwwGOj3nJxhn
+	 OTO6wUYZIgf3BHDzdfADmgocO9A2eqJ531E7n6EL8bQq0UYhznVZnpF1lMnwnG83AfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cbannister.uk;
 	spf=pass smtp.mailfrom=cbannister.uk;
-	dkim=pass header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=GClABYiz;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=eu1MQ8pl;
-	arc=none smtp.remote-ip=103.168.172.144
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+	dkim=pass header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=g7qqCxo7;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=rGYCZ+NL;
+	arc=none smtp.remote-ip=103.168.172.153
+Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8339C606A329
-	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 22:36:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8339C606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6792606A327
+	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 22:38:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6792606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cbannister.uk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cbannister.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=GClABYiz;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=eu1MQ8pl
+	dkim=pass (2048-bit key, unprotected) header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=g7qqCxo7;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=rGYCZ+NL
 Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.phl.internal (Postfix) with ESMTP id A5F8DEC0AB8
-	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 17:36:40 -0500 (EST)
+	by mailfhigh.phl.internal (Postfix) with ESMTP id E515F1400225
+	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 17:38:09 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Sun, 29 Nov 2026 17:36:40 -0500
+  by phl-compute-05.internal (MEProxy); Sun, 29 Nov 2026 17:38:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cbannister.uk;
 	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to; s=fm3; t=1795991800; x=1796078200; bh=qj8dhSF9Qd
-	/QoV2avVmtqyt0sk2gleWc6V91YNfSdtc=; b=GClABYizgSwl4kvUbPIXcLHiHs
-	VgSzhz+SKls5UTtX5cT5oKyQc3G/T3dmJx9HLPFjm2L+XBop+4lUB2xc57syTcPp
-	6tFLn9Ts+Wx0irxiF+Y/0Yo9LaMI13rvlDvQo3ZM71bx81AT5qE0dZ6iuSmznnd+
-	WWkHMZ+X/p8nwemKJksTAbBGThwyoyyDtH6OgJW2BVg5vMCAExh+VKLTB24Sh2PN
-	AmI2yuVxrf1O14MhaNldU2zEY65iO/f6QF3y0QMQtn6Zr6SLec+GsjwY8ul30tAR
-	CbBa8xu5hP+smFd1jWZ+SSC7WsLHzfGkGBEvyYuD3tg+krOjCKBQ3qFyNIhQ==
+	:from:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm3; t=1795991889; x=
+	1796078289; bh=O6ekAe5pzzoov/qHJirA5eBLJQErZMFkhUPu/4TT9Vs=; b=g
+	7qqCxo78s6F6HHco7fSgp1w+aa6AUJAXKVQLlsLsw9HhupUYwq7Wze2wP8FtX3ZZ
+	CP0VQ9POh0A6Puu/UPnt/o0m3BST3VCb5J1LZN7jg5Lf3d69rRGIVCQUy7+9/1Gd
+	XpZFrgnD3qm53yzI4Suseaim+KV4vTT4Qs7iT6skLm8+jUUFoinaP+72CefUS1Qa
+	ashvV44/SjPCZTEPv0yqWJv8e/DFVX8mRXmxgFYstkDsFhLDPLOMDjb1UwEVnwie
+	HRURvENO8kywaBqAtQ2gmt7EMEYlzilSd3ehkE3prsYD2rnj/d40hbgwHqn4c56K
+	YdtQVHSSHzIxGuBCn6dDA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1795991800; x=1796078200; bh=qj8dhSF9Qd/QoV2avVmtqyt0sk2gleWc6V9
-	1YNfSdtc=; b=eu1MQ8plE1K901rNPsFJKrmPjpykppsniOCdKMrpT44rUBTsd8y
-	mQDiad+9e9eRR3pECKSff35bnHtRiwimZaEJkRXxFFfT4tS1uoqHxtSyZAZC9k+8
-	bjGXr5+sXooY/u22T1HrHlcAQsIz+ukuBEMuHJVYnXApGLl6Vh6ypMs55XzslyQP
-	Jm4qxSCNB1IOjN6DnaB3TR6b9r9JlA9veVkqBVzxM98yfW5vVNJlM4tbKSKpI24K
-	AwFflvCVK6OAgWqzGhqxCWiVJq7ciZsU53TVoi/vzaFWTn0naxPwu+PJW24aK3GC
-	KB8rV96NtNR2WGHOATT0rCxsq/9216xFEQg==
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm3; t=1795991889; x=1796078289; bh=O
+	6ekAe5pzzoov/qHJirA5eBLJQErZMFkhUPu/4TT9Vs=; b=rGYCZ+NL1K1ejPm/H
+	UWuKZ7AclU84sOn4AptdAOcQ/Ka7hjywfJktA4YVdqSxdwCF99GQa4HYCklzhhRN
+	KKZVyR/lAwvLKkwANlLmB2yNgQLEa4IZJphoLRhy/RpFboYxrTh4VsBYPhYF19rl
+	nwqS/21P8k7GWZdhoRjaEvhePaXzVVzDGX3yTQDiF8MtY/ZNpwjhZ55Xw0mma4JJ
+	oKJVgyKcKijd1Koup6eTSixmvxTSD0t081KHo0DjUTVzHXS9Ric/7kWtGs+b99lo
+	6gEicyKxUnQjykZnfpr2Q8bHERa5UbH0m5ULqB0BY2atfAvlCWnf0MAY2PQDJr+O
+	SsP5Q==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=cbannister.uk a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795991800; d=cbannister.uk;
+DKIM2-Signature: i=1; m=1; t=1795991889; d=cbannister.uk;
 	mf=PGtlcm5lbEBjYmFubmlzdGVyLnVrPg==;
 	rt=PGxpbnV4LWtzZWxmdGVzdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:WF71uBA7EO0P9HB62vIhelNGEsdLZvqj49mT1/gKd8vclQT
-	WF2RHRGxffXPSSvWLHfsXbywtxSt1VAN1FX7aNBJh+yUhN6Hm4jM0EB5LkAaoBWJ
-	2NQBkgSft93eqs7fycSwpj0QnPi4eMRmeJDJf04CGTWGNC2jMKOvp/Mr7Q/hB25T
-	07x/e1nGjRTL6wl6jBcrQcb7M8yR69vtqu0YgnLwwg7v/9kAYAsGfOTkwjGuDBFr
-	e6HgAH8OmTU4dwtDYGhN1qABlEk1FosfhanXg/58v4Go5l5PPhe5FG9WzWJ46DcT
-	awlt5GDFcjpQoR9G+5239coOfd1aPAm7jCzKDsA==;
+	s=fm3:rsa-sha256:ny3xySG90vRFqZQwrS41f4Js3co9seF+/OVv2+3PTtuhEo/
+	essgX6h2z6c1vHFiBxtJ7YS4N8faVWLseOCnWl7lD0X+rqrfOWvug5nPBll5NRY/
+	hi7sEdpO2fR/TvzEhqmdGvjL6YkdADOrTTjNptTd85d/rUXWN+HDhckNArdVUQHT
+	2CXmYBVHgaOXHt3tOSavG5LNVpzSEqO+marTT31LWg5ZC3fpDTncvUixKkGoWbZw
+	URq7vYhHjBG2vvpUBI6j+IP3BMorFeGgDKX+dhYRcdA5Tq/9PRB+Lv9wagbYnq0i
+	8e3Vd6voQ5fI9EJkoQCEGKCyDAcTbPxPVKk+WsA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
+	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:E5yoAsI8Cwd6mr7xLPh2/ozp7ibn5I9vGzs9mIJp11A=:tuXPFvgmoPMhB6Mg/1kRd9SnL8rVC1pA6RO9i8RRynI=;
-X-ME-Sender: <xms:-KgMazQySAMaGGkRQq1DnvSBN32OM64zkHyvMFpgeKCNwBzxN2vjgw>
-    <xme:-KgMa7KWMvVo_A_CVln4WixCitB2Z0xJZeDKy4A3W2eUDjtlXlm8R0n62SHV_YBkR
-    W4L6TuN_1gWVmayg6lsF2C5F4RfWhBfiyAo5YYJAH82yOc1Yfy1Uxx6>
-X-ME-Received: <xmr:-KgMa1E39p7Fv6eg4F4HYHTStykDAxgf-elTyoj-amy-8rYVYJ7cmqpIIvAtQ8l4WRT61UFliD7-0ezzf5E9Hr7QpJJ39o7WiRtC>
-X-ME-Proxy-Cause: dmFkZTFp8+U4ZPNXtVo4/XFRY73kihlQyRSGo6RHccqTXw3cW8Coe2i2vOsgn4nQtZT47R
-    y/RKSx2OsoPcuqTEWuyT1c0/8qv5IRz3mHMDXzPftHxE6BosenyFYF/SS/B8lmZSmVapNd
-    bm7PrSk8z/oxZDqkse9iJTV9nVDQGjgcEGVTp87JsQMGtIfbl8gaYuVVAUEgFzW1dIih8d
-    3f5j+KNvhV8SLDBT+O8lbCACk5pUnZLd9toXqq6t1bbzwajs9A3ikLJWmrRob897Qh/2Aj
-    UNRlGtsI3/Ot0aaqYsFNXZXJz2M8h8qpBwENau/VbCyOT8NDdUIHVh7dUzeQhVItKgI1BE
-    I0t5Tik7Vm5gqJOXy6yjhUhYW2r6NiRgdq8+WDkGW8k2rLNHUDb3za2FQxTWGIgS2+urWH
-    07bUXfw4Edt5CNJyZQJ8vAREslmWvh8pd6fyP0ACXAd32CoIg2KN9dcYQMQeeSQ2bCOv0P
-    iVbt5D9x6xVCFvaWRXL73S8wBGOo0ZbLmf2ZYPq2cF0cXoJdKLLYDPiDAEtnqgzHe3TPxz
-    D5UMUEWQj0kheRPDu8K6yxMvjIrCuU5ub/vF2KaMljA8fBAy4usSXkdDpZBMkwaSDJ9dkk
-    BxB9ymDUiUuvq2sPS0vhOEZZWjgwxzkwhD3yNm9nwMDHAmGMd5rQ+y82sY2A
-X-ME-Proxy: <xmx:-KgMaw3zoYbnos5ViVYIURApnN3RqsXbU_EaTqzo7dSlOtGx1jhdQQ>
-    <xmx:-KgMa1I1OMJDBvtgKDAs8yXK8U5l4kxsFqXPexkLcwNN8U-c0uG4EQ>
-    <xmx:-KgMa92rGIMMHUVMGtP8SnBs_EVQhaTpuBsR_76PYTFiev1YAY1dSQ>
-    <xmx:-KgMaxmek4vxhgganSv_lBhZf7Qlhyj2nf5n0fXAPUrzc7kd5Hvstw>
-    <xmx:-KgMa7PQH1T3VdK176tkJBvGJdw7xvgsyXkXDsjW-M-hoMj92pIrNEfJ>
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:yXVe1iLEusI0DyjDafzA4poMrRDX0SdsjTgC8sa+A7o=:7UMLbNVnv+S2rTTBZ3zhk7l+svldjq+o8oiaunxCz64=;
+X-ME-Sender: <xms:UakMa35H0HjoTdp3ed4p_6-ixRqKvzIN1pTuiN2nLEi--AaHt3fUsg>
+    <xme:UakMayHske0MGQ-4F0Cgxq0l0do6fL_wFLQlns1DSounStU9k9qkCZssqD80QxtxK
+    YdECcUtyZfYWZLs3IA-qa40sqpAfZB1kqK8b771abgvqsdxG_LSVab4>
+X-ME-Received: <xmr:UakMax24Ha117DLUvFTs932suRwMgcdcC8uaJkFhh-pbqsuo8rWVaqWR2auRvSAoxY2n0glEK3LHkkIDAVNbapFsYfIPbPr1MkkB>
+X-ME-Proxy-Cause: dmFkZTFc4EMyWfAlrD+s3EV+mvuaybg3Y0iyb1OnICOnw2+b9wIyus9HWunjUZy3zoshnv
+    geUJCwEof5ag+81hS05rHMQW9AfktvIhdAm2FIlJA7X6FjexBiSichK8oZnSpaGNOhVq6e
+    +vNCJhwlaTyr/uCj4jMGZfJFThbu54QRK5kkWmXhaS+PD2TlT55y9fsyPPlEE+Ck7+hnmu
+    w7fgu6Sd5kfvpi0ZXGm53234OQCPxVmW0GFu1qHz+Zjj5nzXpTwj/nEdXJIFhaKHkvlzaq
+    abedVVHQxN9u/QQxIlPeA/Q0YK4Vd/Aq26cVZtIYmrcaKFQxu0SOn/Si1hL4qIXSQqKdDd
+    T8ocOVCSf44BIrfsTONbLl5tUm85Kw861CbhaGYkMnp2c77sZY8ikFdbgeIOxjAbCvNYfT
+    vTPuy4vGrRCVurGI3tl+WW6b0NmONFY7Kkn2xuSguDuCcKyiVpLfbqc3x+f8m8AdMc1FeG
+    iC4KkEtehksfI3woJCaS8FYkFKkwn793jyvE7lKHobajJ9DzOLyVDou2aG2u16I3JADyWI
+    QRdnq2R8VEKPOm7nrix+mQzbT9fx0ISKMGXfkDCj4m44mXQ4J0frNxMF+DuYJet870f64X
+    bF9CTYoUe/3Ayz3WEvtGldScOwXwmaFNzh0S6zEMRxs2sRjCfDmCRAAabWHw
+X-ME-Proxy: <xmx:UakMa3qx6-fl9NTwmyVrfSCBZbrHcmkA_5lk0Wnqe-V13aVwX_OAaw>
+    <xmx:UakMa2PAwcuuz3ED3L3uDUcNpC_2tBZ-IPqiKio3OKaMisYLsHpArQ>
+    <xmx:UakMaxVcfErwRn4Rjxk6tF3jplUDIe_zt0RiqwQAE_tUi_NT6omucg>
+    <xmx:UakMaxukxc1WUIQCrqHzuswMvHz9gMtdr9KAme1ZetP8lxIPZF10BQ>
+    <xmx:UakMazhzw9dTEzOSlNgj00p8NVI1VPbb0UHWrWyY-jeSIrBleLeL_Py->
 Feedback-ID: ic4a04a9c:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 17:36:39 -0500 (EST)
+ 29 Nov 2026 17:38:07 -0500 (EST)
 From: Chris Bannister <kernel@cbannister.uk>
 To: Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -116,11 +118,14 @@ Cc: Willem de Bruijn <willemb@google.com>,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net 0/3] rtnetlink: build full rtnl_getlink() replies in one RTNL section again
-Date: Sun, 29 Nov 2026 22:36:25 +0000
-Message-ID: <20261129223628.2167924-1-kernel@cbannister.uk>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net 1/3] rtnetlink: look the device up under RTNL in full rtnl_getlink() requests
+Date: Sun, 29 Nov 2026 22:36:26 +0000
+Message-ID: <20261129223628.2167924-2-kernel@cbannister.uk>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261129223628.2167924-1-kernel@cbannister.uk>
+References: <20261129223628.2167924-1-kernel@cbannister.uk>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -132,77 +137,181 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit e896e5c0734b ("rtnetlink: do not acquire RTNL in
-rtnl_getlink() with RTEXT_FILTER_NAME_ONLY"), an RTM_GETLINK request
-that still needs RTNL looks the device up before taking RTNL and sends
-the reply after releasing it. Both gaps are reproduced on unmodified
-kernels:
+Until commit e896e5c0734b ("rtnetlink: do not acquire RTNL in
+rtnl_getlink() with RTEXT_FILTER_NAME_ONLY"), rtnetlink_rcv_msg()
+held RTNL around the whole of rtnl_getlink(), so the device lookup
+in the target netns and rtnl_fill_ifinfo() shared one RTNL critical
+section. Unregistering a device, renaming it and moving it to another
+netns all require RTNL, so a successful reply always described the
+device that the requested ifindex or name resolved to in the target
+netns at the time the reply was built.
 
-- A reply can be queued after a link notification built from newer
-  state on the same socket. systemd-networkd applies such a reply as
-  the current state, which is consistent with the VM boots where this
-  was found: they lost carrier just after gaining it and got no DHCP
-  lease. Reported in
-  https://lore.kernel.org/all/20261129214529.4059732-1-kernel@cbannister.uk/.
+That commit made the handler run without RTNL and moved the
+lookup, for every request, into an RCU section that ends before
+rtnl_lock(). A request without RTEXT_FILTER_NAME_ONLY now sleeps on
+RTNL holding only a reference to the device. That commit checked
+nothing once it owned the lock. Commit f3c496105472 ("rtnetlink:
+use dev_isalive() in rtnl_getlink()") then added dev_isalive()
+there, since renamed netif_is_alive(), which tests reg_state alone.
+__dev_change_net_namespace() leaves reg_state at NETREG_REGISTERED,
+so when the device was moved to another netns in the meantime, the
+reply is built for a device that is no longer in the target netns. It
+carries the ifindex and name the device has in its new netns, along
+with its addresses, statistics and remaining attributes, and the link
+netnsids are computed against the requester's netns. In the same way,
+a request by name can be answered with a device that was renamed while
+the request waited and no longer has that name. The rename case was
+found by reading the code and has not been reproduced.
 
-- A request by ifindex that races a move of the device to another
-  netns can be answered with the device's data from its new netns.
-  Reported in https://lore.kernel.org/all/20261129215752.251291-1-kernel@cbannister.uk/.
+Do the lookup under RTNL again whenever the reply is built under RTNL,
+which restores the previous guarantee for every reply built under RTNL
+without enumerating what may have changed across the lock. The RCU
+lookup and the device reference remain for RTEXT_FILTER_NAME_ONLY
+requests, which are the ones that avoid RTNL, and the reference is
+dropped as soon as the reply is filled.
 
-1/3 looks the device up under RTNL again for requests that need RTNL.
-2/3 sends the reply before releasing RTNL. 3/3 adds a deterministic
-selftest for the netns case, which fails on that commit and on
-v7.4-rc4 and passes with 1/3 and 2/3.
-There is no deterministic selftest for the ordering. A single-patch
-version of 1/3 and 2/3 is available if preferred.
+This makes the netif_is_alive() check unnecessary: a device found in
+the netns tables under RTNL is registered, since
+unregister_netdevice_many_notify() unlists a device before it marks
+it NETREG_UNREGISTERING, without releasing RTNL in between.
 
-One point on 3/3 needs a maintainer's judgement. The test holds RTNL
-by making the copy_to_user() in SIOCGIFCONF fault on a userfaultfd
-page, so it rests on dev_ifconf() copying out under RTNL. I cannot
-judge whether a test that depends on that detail is acceptable; if it
-is not, 1/3 and 2/3 stand without it.
+A RTEXT_FILTER_NAME_ONLY reply that is built without RTNL still comes
+from a device that can be moved or renamed after the lookup, and this
+patch does not change that. It does change a name-only request that
+falls back to RTNL after -EMSGSIZE: the retry looks the device up again
+like any other locked request, so it describes the device that the
+ifindex or name resolves to at that point, or returns -ENODEV.
 
-Each patch states how its bug was found and how the fix was tested.
-In short, on v7.4-rc4 against v7.4-rc4 with this series, with the
-same config, host and binaries: the ordering reproducer nlrace.c [1]
-saw 8 to 20 inversions in each of five 60-second runs, against none;
-the netns reproducer counted 47 foreign replies in 20,000 iterations,
-against none; and a lockdep, PROVE_RCU and KASAN build of the series
-ran the reproducers with no report. The only modified kernels cited
-here were diagnostic v7.3.6 builds with an inserted delay, used to
-confirm the effect on systemd-networkd boots.
+The netns case was discovered by an AI code review agent reading the
+series that contains e896e5c0734b, and was then reproduced on
+unmodified kernel.org builds in a VM, with no kernel change and no
+error injection. The reproducer sends RTM_GETLINK by name in one
+netns while a dummy device moves between that netns and another, and
+counts successful replies that carry the ifindex the device has in the
+other netns. It counted 6 such replies in 5,000 iterations on
+the regressing commit and none in 5,000 on its parent. The
+reproducer is at [1].
+
+Testing: on v7.4-rc4 the reproducer counted 47 such replies in 20,000
+iterations, and none in 20,000 with this series applied, with the same
+config, host and binary. A build of the series with lockdep,
+PROVE_RCU, KASAN and DEBUG_ATOMIC_SLEEP ran the same reproducers with
+no lockdep, KASAN, RCU or might-sleep report and stayed untainted. The
+selftest added in 3/3 failed in each of 20 runs on the regressing
+commit and on v7.4-rc4, and passed in each of 20 runs with this series
+applied. No other kernel selftests were run.
 
 AI assistance: the investigation, the reproducers, the fix, the
-selftest, the commit messages and this cover letter were produced by
-AI tools directed by me: Claude Opus 5.5, Claude Fable 5.2 and Claude
-Sonnet 5.5 (Anthropic), and OpenAI gpt-6.2-sol and gpt-6.2-astra via
-Codex. Claude Fable 5.2 designed the fix and the selftest, and
-gpt-6.2-astra reviewed the fix.
+selftest and these commit messages were produced by AI tools directed
+by the submitter: Claude Opus 5.5, Claude Fable 5.2 and Claude Sonnet
+5.5 (Anthropic), and OpenAI gpt-6.2-sol and gpt-6.2-astra via Codex.
+Claude Fable 5.2 found this bug in its review of the series and
+designed the fix, and gpt-6.2-astra reviewed it.
 
-I personally reproduced both regressions on a bare-metal machine,
-reviewed nlrace.c and the fix patches, read the selftest without
-running it, and read rtnl_getlink() and __dev_change_net_namespace().
+I read rtnl_getlink() and __dev_change_net_namespace(), reproduced the
+regression on a bare-metal machine with a separate C reproducer, and
+reviewed this patch.
 
-[1] https://github.com/zariel/linux-rtnetlink-getlink-regressions/blob/main/nlrace/c/nlrace.c
+Link: https://github.com/zariel/linux-rtnetlink-getlink-regressions/tree/main/nlrace/go-netns [1]
+Fixes: e896e5c0734b ("rtnetlink: do not acquire RTNL in rtnl_getlink() with RTEXT_FILTER_NAME_ONLY")
+Cc: stable@vger.kernel.org
+Closes: https://lore.kernel.org/all/20261129215752.251291-1-kernel@cbannister.uk/
+Signed-off-by: Chris Bannister <kernel@cbannister.uk>
+---
+ net/core/rtnetlink.c | 41 +++++++++++++++++++++++++----------------
+ 1 file changed, 25 insertions(+), 16 deletions(-)
 
-Chris Bannister
-
-Chris Bannister (3):
-  rtnetlink: look the device up under RTNL in full rtnl_getlink()
-    requests
-  rtnetlink: queue the rtnl_getlink() reply before releasing RTNL
-  selftests: net: test that RTM_GETLINK answers from the target netns
-
- net/core/rtnetlink.c                       |  73 +++--
- tools/testing/selftests/net/.gitignore     |   1 +
- tools/testing/selftests/net/Makefile       |   2 +
- tools/testing/selftests/net/config         |   1 +
- tools/testing/selftests/net/rtnl_getlink.c | 356 +++++++++++++++++++++
- 5 files changed, 405 insertions(+), 28 deletions(-)
- create mode 100644 tools/testing/selftests/net/rtnl_getlink.c
-
-
-base-commit: fad0d57b12f6979bc0127f0a4f704c6d7177ca78
+diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
+index e141340172ce..985cb3b51bc5 100644
+--- a/net/core/rtnetlink.c
++++ b/net/core/rtnetlink.c
+@@ -4316,9 +4316,9 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 	struct net *net = sock_net(skb->sk);
+ 	struct nlattr *tb[IFLA_MAX + 1];
+ 	netdevice_tracker dev_tracker;
+-	struct net_device *dev = NULL;
+ 	struct net *tgt_net = net;
+ 	u32 ext_filter_mask = 0;
++	struct net_device *dev;
+ 	struct ifinfomsg *ifm;
+ 	struct sk_buff *nskb;
+ 	int netnsid = -1;
+@@ -4344,29 +4344,25 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		ext_filter_mask = nla_get_u32(tb[IFLA_EXT_MASK]);
+ 
+ 	ifm = nlmsg_data(nlh);
+-	rcu_read_lock();
+-	if (ifm->ifi_index > 0) {
+-		dev = dev_get_by_index_rcu(tgt_net, ifm->ifi_index);
+-	} else if (tb[IFLA_IFNAME] || tb[IFLA_ALT_IFNAME]) {
+-		dev = rtnl_dev_get_rcu(tgt_net, tb);
+-	} else {
+-		rcu_read_unlock();
++	if (ifm->ifi_index <= 0 && !tb[IFLA_IFNAME] && !tb[IFLA_ALT_IFNAME]) {
+ 		err = -EINVAL;
+ 		goto out;
+ 	}
+-	netdev_hold(dev, &dev_tracker, GFP_ATOMIC);
+-	rcu_read_unlock();
+-
+-	err = -ENODEV;
+-	if (dev == NULL)
+-		goto out;
+ 
+ 	need_rtnl = !(ext_filter_mask & RTEXT_FILTER_NAME_ONLY);
+ 
+ retry:
+ 	if (need_rtnl) {
++		/* Look the device up under the lock the reply is built under:
++		 * RTNL keeps it registered in tgt_net, with the requested
++		 * ifindex or name, until the reply is complete.
++		 */
+ 		rtnl_lock();
+-		if (!netif_is_alive(dev)) {
++		if (ifm->ifi_index > 0)
++			dev = __dev_get_by_index(tgt_net, ifm->ifi_index);
++		else
++			dev = rtnl_dev_get(tgt_net, tb);
++		if (!dev) {
+ 			err = -ENODEV;
+ 			nskb = NULL;
+ 			goto unlock;
+@@ -4378,6 +4374,18 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		 * already report carrier on, even if it doesn't work yet.
+ 		 */
+ 		linkwatch_sync_dev(dev);
++	} else {
++		rcu_read_lock();
++		if (ifm->ifi_index > 0)
++			dev = dev_get_by_index_rcu(tgt_net, ifm->ifi_index);
++		else
++			dev = rtnl_dev_get_rcu(tgt_net, tb);
++		netdev_hold(dev, &dev_tracker, GFP_ATOMIC);
++		rcu_read_unlock();
++		if (!dev) {
++			err = -ENODEV;
++			goto out;
++		}
+ 	}
+ 
+ 	err = -ENOBUFS;
+@@ -4387,6 +4395,8 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 				       RTM_NEWLINK, NETLINK_CB(skb).portid,
+ 				       nlh->nlmsg_seq, 0, 0, ext_filter_mask,
+ 				       0, NULL, 0, netnsid, GFP_KERNEL);
++	if (!need_rtnl)
++		netdev_put(dev, &dev_tracker);
+ 
+ unlock:
+ 	if (need_rtnl)
+@@ -4407,7 +4417,6 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		err = rtnl_unicast(nskb, net, NETLINK_CB(skb).portid);
+ 	}
+ out:
+-	netdev_put(dev, &dev_tracker);
+ 	if (netnsid >= 0)
+ 		put_net(tgt_net);
+ 
 -- 
 2.56.0
 
