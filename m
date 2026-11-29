@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795963402;
-	b=TxV8Obu0HpWAkM6R3C4BCbWLZC5OGz1d9zh6NwjG3GK1uPwVLUitVOo0yqhdaCNi8PeA
-	 zaSMMVMOJTSfrDTCEAkTkpJpmqX9XffFK5RKCm6hUQ2v3/OzfefqFSLfs0ibwKaUSx/Qp
-	 9Z1Tjv2TcX8vxw4XpayG2xznsyi7NV5eqhq/7wdfPJoK/9vvhK4v7pT6uxUJY/drojjsN
-	 moDSsZw2QbR4SGhtfhxDSPMjli3Ntj2Hm+5XNeMkTvz308RjBj8ZRWGpxPktPKzItjpND
-	 0rJ3Mqml382zW5KV26gcwOXUpsfRo+x3b3LQgeMNpVjBL6/ipM8yQvlG/8oxMatIhlw==
+	t=1795963403;
+	b=OzYEX1ooygzm55BGVoSuXzZjR+BsWPDQQZcFZJtB/EJamUBLn7aXeU2etPd846SXUHzg
+	 nzS3lL4aGyHk+yDix4+pAs/Wvr3Fd2wisDnMS663WEOvJYy66ucEOa0ThjAOBbovIA5uv
+	 e1vty5Xr6nwQKH8VF35yJS97lY9dLGT0EPhFDk0dzcN4oGT2ApDopX6LKVxIaArDrokDn
+	 /l7GJmuXDdMvnI94EmkF+GhoV2l/E0H2ASyAh3INN37oClCbvxY7eIFydK4i94NJcjJy2
+	 km/l+mzCMyBILuHalS1dz8Xc1XQgTfq8mDj12sjIDCuJfr1ZJldRxHG9M/YOcQUWtUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795963403;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PCs1nEWfvKWbL6FxjWGTLOUDoACFVo9HH7kzk6QNnU8=;
-	b=HkreJYEXenqIr4K+GuI5m2R6bHbNR+17wmkRkhMVzUW+nM4BIkEcO1UKL0olT+sMSY+b
-	 F4PKTw6jnEHvPAy73GpAfTX6GaCDiiCd6FhKiILL1yoCHpR3ZNxYkIxK73s+sptSKNLfW
-	 lxkbn4GpQ2MeMYrplkcPtEH/wB+7liDzv7eEgEexCtj7fKb4ja3K7EkHVxmftfG+3bV+l
-	 r0akluyYCXd4E/sVQNc6gLd2xU3aqO8+ghdIra3ydve9kz22jky/VLy2qkehJbQ/+6bZ5
-	 mvWCp07efIdQazXwUu3UVImGFF3iuahASXOjjVew72ZJ95UWTCmlEn0p5tpUXcfURJQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hsAis5JhA/M07rzbmmlLycPRSpi99nLCcydGTKvZm3M=;
+	b=a1i6+ScKKCBVvmCGO6vinOC/YYgjdJ0T+2scgR7w2wXf0zrxdPEevyIW5hmpfgq74Cn4
+	 i+iLo8WUgpBXkRr2cctVRkhKjXUIzsk0Js14LPTXNmC4aHqoj7IfZeQhuIVA/TXL+M6QV
+	 ec2hLAkBon3G5eeHHTk9RLNgjgEGau++2q5u2ux4qD/+F5dJG31O5+kh1agXATUlnI41q
+	 sNC446D+4iwJdIi755la4jMSTkKP/xj/9wLNcWW1jRAqcPV7AoBaiP34vLYuv0PYE6/NR
+	 flwI+yRFrj3ZuTVsaJKKKqe/XNurzAK55aXxwA3LK6V40TXZ3P+2RWlgPjE3woSDHPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=AOnkGgA3;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=duQCDDK5;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 847B8606A327
-	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 14:43:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 847B8606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53EFA606A330
+	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 14:43:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53EFA606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=AOnkGgA3
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c4395d31228so1640872066b.1
-        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 06:43:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=duQCDDK5
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c4d21051042so594784766b.0
+        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 06:43:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795963401; x=1796568201; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PCs1nEWfvKWbL6FxjWGTLOUDoACFVo9HH7kzk6QNnU8=;
-        b=AOnkGgA3E81JwC0p8G2YosScCnekoGMF/ikgNlX0Yf35wmu+4mCFp5YDR+Kv+hypWL
-         jRT8kR/wzl17g+qG+5DSznEbU0kBI0Ef5bJ3JQDmvOckZSZRPB5NLtisnlWXov5JUw7l
-         Ccxnp/ytCF9O7dvRElu6S1A9RKrJfisjQbVQBTz5hE5sK1tkf131T4zyOvbX2x/t+FW6
-         b79kRHxRitEBO+0b5MltZBOg5CMv3N3Yupj5o3L0I8PFlzrzTVa4poi2JEmIWMt/maXf
-         oZqzqMUQFnKFkXG7vfNvwLWrAZZPHK2ulsizvvr2nJrB+q+Im9Tzhxc/H5iYBn3ja1Jd
-         5FyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795963401; x=1796568201;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1795963402; x=1796568202; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PCs1nEWfvKWbL6FxjWGTLOUDoACFVo9HH7kzk6QNnU8=;
-        b=U10eeJAupOPNaIzsRVcTKwA9pPwX/kOGqSVlUI7tNAVPHY0A4xzvLnFPvFI1Wbr59h
-         xj+N0aioQM1w7BBtcWglyL2L4G0kZKzFeZSJ+rslioakYvJs43dYVGPq75X/eGFinysO
-         lmCNUtV/Y4lkgG2xST27qdtXrwethhMMNawnOxmJfJkLKy5DWPm7sCNcs/9jk0wrUp65
-         evuIBSiqt2NKvDkweJ4VIqBVrCmrNbgH/IPaN+U68qCZhRx7fqteDgTX8AfJKp/JSlbd
-         3T1sT6hO04viPShob/kG7UG/9G7X8R6TAk2agqmgtPUe3nDaS9noDMSh2H7hzKdb2fhv
-         YA+Q==
-X-Forwarded-Encrypted: i=1; AL+hErH0EmOrHwLH7wZArDepZinhEdDmRyOnSOeh8/LngYqXdA1/RpxZahwxi7C3flyuSgSt+JC2CMFVHMBCKRJXXFk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8tEwCAZGXW/eyb0jIPSaS2SbFr1DgVzTZ/CPbEPBvi8aOpGsWg
-	EaYF/nsxdtMhyAlMIzRCaUADcmGAmjO2qNwdvIXEO45jDoeTP7SzzB+Z+dzDLOd+Jw==
-X-Gm-Gg: AZFdTZeX9kSdlkP0Ik5D9dus7vKAhBUNTlazhETjbkDUy1a3lHhRS8qxbz16gDn5wWe
-	yFxdWslixOsQFfAjJsydWZlc31J/f14lvYZsI52cvHwxqdBFNdyqwXESNrhj/J4YoSw5k41wJOj
-	UbDSY0KOoMyLKZW3U+NPzMxXqXqcJYjSSpyLoF1d1GZDG6f/pHwJkApKdOzhFXrNNsILhen+Cge
-	83KierO0rNpPy6QDJVNZak8Q4jMevHuc3A9urAHVYB8C3ZSp8j5IP5WzETEuWqXcYYOU+O4ojF9
-	UKqa1vOKhqyG3p6GK+/28RgKWbVsXTY+uQfhjMB8S0FOuJvjYGQHngK+gyWWsoIt5SxneGZjGN3
-	mJSu61uMrp71/8LsQzLRYSFT/C10/+606ocKYRnrbcAQC4Nm49DuGrZYE4iIZvt7u8cnW+3Htgk
-	2XL3lakhjXpdHlm94SZu6cy3SUmpU6t/v0FfXh5FPTyVPmeO9SqLhvpZBuZddy/7POJqysNeLgu
-	+SY33XinhkbwqOR7KpnJ8vxf0PwZbvDra/qUnbBK3uK2pgJnyYSpgkUL/cWyFoCYOucy++7pJo5
-	FU150SeFdbRQ60cypQepY8L8k7B2y1KpDw6ayOjWVOMG10tb4wff/Zp4VMWLH31ubwFjGS1GnDs
-	PqR/GsZpSUYZNlDay+pjIEj5u0JaH+8+QmPnJS2KKx4kxJ7Syw8cS8d8f91QPlEw2rDASHV8boj
-	PWvxLWN5o1OOukK1RDYz9aNolMhGcrrxuJHuZ/uEJERtw+LmY72lhvvY6y2xb+Nz+FyK3L+RUbN
-	khMDNHNjIRQ3QZ8WpVnJvGWqrtbEVW41jyVlWtTMhwhZw6M4rcOq1vvYQZz+i3s3FYzFhn9z7vf
-	EByu7ZV6L80y
-X-Received: by 2002:a17:907:d02:b0:c51:558c:7654 with SMTP id a640c23a62f3a-c51558cefc9mr2417738766b.7.1795963400857;
-        Sun, 29 Nov 2026 06:43:20 -0800 (PST)
+        bh=hsAis5JhA/M07rzbmmlLycPRSpi99nLCcydGTKvZm3M=;
+        b=duQCDDK5mCGiQ10NdU+JNQLv4VYd2MhXQOppNkqLG5FRv44m47Ljf8IQ1UzZYLHg27
+         HuoL/LMNsWByY70tPeUQtlp89N0DIg9JSRPz0IcQv6tTBj5Gs7BhToveUzVq5nBsMLo3
+         gP4TOUN//6T06K4a8RaAqghEccEGNRMcd30A5V8DCUYGtlvcoxtkkAO9UUBOiAaerEgn
+         08RrHGvrjPqRHuVL8ndxlbCKu+HGiekDmm5rK+G/tuF5bCR4XLqzebiK8y4N1oRztsJS
+         6Vbexn/lySnGBBRIaXbHe8F2gwpVAybA2iIuQOp2GFBDc3SB9EkmYuOVoFT9xVIlLHAB
+         11mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795963402; x=1796568202;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hsAis5JhA/M07rzbmmlLycPRSpi99nLCcydGTKvZm3M=;
+        b=b3FzK11dPjL6J90PKFK0wvWCwkWATq4zqw/t4G5Min+CzcG/DR+zLsnI2CQIDRU8H/
+         F6kJCv+3iTgshf9ooSpDIw6Z2uv6w1fKsqZv3GzZCZCtpYHPGAyn0XQ0pFzau49Poszg
+         0LJKprKiT8MCs/PS0eBzUZYVzoADWN6yDzUhailyiuIPq+KXp8xGcwZT8NeWxEwDldlI
+         24WNg/02bN1yDI6G1wbffS/36/TMWKiDZF4K1UukWfoRVGY6O1vUlnGq1xRyuHpxwuSs
+         PWC+XGOZzcF7GcEWh09KSwogCHFuMXOh1+S/COkn83rPondMPOs+IBKtrd0mLXceY+vp
+         fhTQ==
+X-Forwarded-Encrypted: i=1; AL+hErFOlj4UEShAEcncf7N1K2djloC1IbVl4msc/PNPzf41g4DKk/XQuDkdUnGfBba8zJga9qhJqag3fk3TqOvtKLg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/zn89tzVcrDEpJxEqg0riXvufRanAfYuz/Hv4GmzEKCaPHxbV9
+	N6qSFmR7Pra9mHo/Lvh4oMJuQIVBFFY6IH1b8RwmlOMbVZBbNbLKSyBp1THfVEOGeg==
+X-Gm-Gg: AZFdTZewylWoxn1g5boqpfdPkiw8IS6QiwqAI++oxp3CVmP+BgER3q+t6kvHyLmCPkO
+	8dbhgiuzPmGCZ2wsk8G75mmrE0pitHBxvDT+t5tQWT8zq3Xo8Kjmay2q6CWnBV9u+EAXZihYiDd
+	XcpbgTadNLWmEkxkNIGKr0jKmXuLRoOlHWPWe4iVog2ZwiT8Ey6FBcPYCdBl05pves2B2SAVXu6
+	9Wt3wmnxqaq95V1jcfAcmE8jE+sXLL6K5cWkG+Lq2USrcegjrcLh/P7+HOp4zRIma9DdpTQCiVY
+	tp/jj3vArULwHooowoEfieUEgXhqDddw3kxOlRLYtUKpUUqk8u+uEKW1N58UjHcmtGGlaE8q7Qv
+	W8mnW6XlMKNSatAnzu6tlhbzEooSUvKK1A0HqVQ0cGh5qzleGgptL5MY1fHkdvMfDv17LWrYSEY
+	WIqQDu/QmiVHu5vu5jiwUSDGoD8+8lwOYctQvipi7VNZcn/dktf2pLkArCQ4B/OY3kP0LXNw/OD
+	UrNlV1HClGInsE2d7v8ZGapy0807JhkN7Dy35KLFbXKSmEPL4lXw6hbW3ah0Curv34bV10WJHoW
+	KMMzjyYf7P6DdAF1iCGTw8L9n7+eGZ7NbUDqJfv1aHdtzGXriuEQ2kHEJtKAI5j9uOpZC9cPbaJ
+	Zsz3ZzW0Ov6yHNkowqRB7qOGYAXNxvPGzrZdnPPVw7kZ8W3gGZfl6UVQaePNK4P/IhZHvWNAJBB
+	s/q6kO38U/FeZWOC3kniNmcUusowt6eXoITJpb0h1ydtGJi2dClyXiYbxMI9W/x7oO9R1h86KoN
+	o60yTAHnz7pdHYkFj4TM80YGMrgjZIz43xmCbyd1uXKhSRYc8poznuOgIMuISeAc+KVmn3d/QzV
+	VUTz8F99dOq4
+X-Received: by 2002:a17:907:2da6:b0:c51:3c8f:55e8 with SMTP id a640c23a62f3a-c5188abe2d8mr1663413066b.46.1795963401661;
+        Sun, 29 Nov 2026 06:43:21 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8db37sm1057883266b.35.2026.11.29.06.43.19
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8db37sm1057883266b.35.2026.11.29.06.43.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 06:43:20 -0800 (PST)
+        Sun, 29 Nov 2026 06:43:21 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S . Miller" <davem@davemloft.net>,
@@ -98,10 +99,12 @@ Cc: Willem de Bruijn <willemb@google.com>,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next 0/3] ppp: transmit data frames without the unit and channel locks
-Date: Sun, 29 Nov 2026 15:43:16 +0100
-Message-ID: <20261129144319.1489366-1-julius@bairaktaris.de>
+Subject: [PATCH net-next 1/3] ppp: transmit data frames without the unit and channel locks
+Date: Sun, 29 Nov 2026 15:43:17 +0100
+Message-ID: <20261129144319.1489366-2-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261129144319.1489366-1-julius@bairaktaris.de>
+References: <20261129144319.1489366-1-julius@bairaktaris.de>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -113,54 +116,191 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Every data frame sent on a PPP unit takes ppp->wlock in
-ppp_xmit_process() and the channel's downl in ppp_push(), so CPUs that
-send on one unit at the same time go through the channel and the lower
-device one frame at a time. On a router that shapes its upload with
-cake_mq on an ifb in front of a PPPoE device, the CAKE instance of each
-CPU dequeues into that one ppp device.
+ppp_xmit_process() takes ppp->wlock and ppp_push() takes the channel's
+downl for every frame, so CPUs that transmit on one PPP unit at the same
+time run the channel's xmit and the lower device's transmit path one
+frame at a time. The device is already LLTX and, on a direct_xmit
+channel, IFF_NO_QUEUE, so these two locks are the only serialisation
+left.
 
-Patch 1 sends a data frame straight to the channel when none of the work
-done under those locks applies, for a channel that opts in with a new
-lockless_xmit flag. Patch 2 sets the flag for PPPoE. Patch 3 adds a
-selftest that sends from every CPU at once and compares the PPP and
-Ethernet counters.
+Send a data frame straight to the channel when none of the work done
+under those locks applies: no multilink, no transmit compressor, no VJ
+compression of the frame, no demand loopback, no filter and no backlog
+on ppp->file.xq. A channel opts in with the new lockless_xmit flag,
+which promises that its start_xmit can run concurrently and accepts
+every frame. The channel is looked up under RCU, and
+ppp_disconnect_channel() already waits for a grace period after it
+removes the channel from ppp->channels. ppp_set_compress() now also
+waits for one after it installs the first transmit compressor, so no
+frame bypasses compression once CCP has started it. Control protocol
+frames (protocol 0x8000 and above) keep the locked path, and last_xmit
+is only written when jiffies has changed.
 
-Measured on the bench: on a Xiaomi AX3600 (IPQ8074, four Cortex-A53)
-uploading over PPPoE with 8 TCP streams, shaped to 160 Mbit/s by cake_mq
-on ifb4pppoe-wan, the router's CPU time fell from 24.2 % to 21.0 % of
-400 % with patches 1 and 2 on its 6.18 kernel (three interleaved pairs
-of 60 s runs, 23.8-24.8 % against 18.9-22.6 %), at the same goodput of
-149.6 to 150.0 Mbit/s and the same latency under load.
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+ drivers/net/ppp/ppp_generic.c | 85 ++++++++++++++++++++++++++++++++---
+ include/linux/ppp_channel.h   |  1 +
+ 2 files changed, 79 insertions(+), 7 deletions(-)
 
-Patch 1 relies on ppp_unregister_channel() clearing pch->chan only after
-ppp_disconnect_channel() has removed the channel from ppp->channels and
-waited for a grace period. A PPPIOCDISCONN running at the same time lets
-the unregister skip that wait today; "ppp: serialize channel operations
-with unregister" closes that window:
-https://lore.kernel.org/netdev/20261119084333.371234-1-26031212468@stu.xidian.edu.cn/
-
-In a 4-CPU KVM guest, pppoe.sh and ppp_async.sh pass in five runs on a
-KASAN and lockdep kernel with the series, and two rounds of stopping the
-client pppd while one TCP and one UDP sender per CPU transmit, then
-reconnecting, end without a report.
-
-I used Claude (Anthropic) to help write these patches.
-
-Julius Bairaktaris (3):
-  ppp: transmit data frames without the unit and channel locks
-  pppoe: transmit without the PPP channel lock
-  selftests: net: ppp: send on PPPoE from every CPU at once
-
- drivers/net/ppp/ppp_generic.c            | 85 ++++++++++++++++++++++--
- drivers/net/ppp/pppoe.c                  |  7 +-
- include/linux/ppp_channel.h              |  1 +
- tools/testing/selftests/net/ppp/config   |  4 ++
- tools/testing/selftests/net/ppp/pppoe.sh | 83 +++++++++++++++++++++++
- 5 files changed, 170 insertions(+), 10 deletions(-)
-
-
-base-commit: f89726ffabef1b08c52e6163b7ab94b0d5f15503
+diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
+index bd5a7630f297..89a756ae3f4a 100644
+--- a/drivers/net/ppp/ppp_generic.c
++++ b/drivers/net/ppp/ppp_generic.c
+@@ -823,7 +823,7 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 		if (!(ppp->flags & SC_MULTILINK) && (val & SC_MULTILINK))
+ 			ppp->nextseq = 0;
+ #endif
+-		ppp->flags = val & SC_FLAG_BITS;
++		WRITE_ONCE(ppp->flags, val & SC_FLAG_BITS);
+ 		ppp_unlock(ppp);
+ 		if (cflags & SC_CCP_OPEN)
+ 			ppp_ccp_closed(ppp);
+@@ -943,7 +943,7 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 		ppp_lock(ppp);
+ 		if (*which)
+ 			bpf_prog_destroy(*which);
+-		*which = filter;
++		WRITE_ONCE(*which, filter);
+ 		ppp_unlock(ppp);
+ 		err = 0;
+ 		break;
+@@ -1009,7 +1009,7 @@ static long ppp_compat_ioctl(struct file *file, unsigned int cmd, unsigned long
+ 			ppp_lock(ppp);
+ 			if (*which)
+ 				bpf_prog_destroy(*which);
+-			*which = filter;
++			WRITE_ONCE(*which, filter);
+ 			ppp_unlock(ppp);
+ 			err = 0;
+ 			break;
+@@ -1564,7 +1564,7 @@ static void ppp_dev_uninit(struct net_device *dev)
+ 	struct ppp_net *pn = ppp_pernet(ppp->ppp_net);
+ 
+ 	ppp_lock(ppp);
+-	ppp->closing = 1;
++	WRITE_ONCE(ppp->closing, 1);
+ 	ppp_unlock(ppp);
+ 
+ 	mutex_lock(&pn->all_ppp_mutex);
+@@ -1660,8 +1660,73 @@ static void ppp_xmit_flush(struct ppp *ppp)
+ 	netif_wake_queue(netdev_from_priv(ppp));
+ }
+ 
++/*
++ * Send a data frame straight to the channel, without ppp->wlock and
++ * pch->downl, when none of the work done under those locks applies:
++ * no multilink, transmit compressor, VJ compression of this frame,
++ * demand loopback, filters or transmit backlog, and a channel whose
++ * start_xmit may run concurrently.
++ *
++ * A frame that saw the old flags of a concurrent PPPIOCSFLAGS is sent
++ * as if it had been sent just before the update; none of these frames
++ * touches VJ or multilink state.  Compression cannot start before
++ * ppp_set_compress() has installed a compressor and waited for a grace
++ * period, so no frame bypasses a running compressor.  The
++ * channel stays registered until ppp_disconnect_channel() has removed
++ * it from ppp->channels and waited for a grace period.
++ *
++ * Returns true if the frame was consumed.
++ */
++static bool ppp_xmit_lockless(struct ppp *ppp, struct sk_buff *skb)
++{
++	struct net_device *dev = netdev_from_priv(ppp);
++	unsigned int flags = READ_ONCE(ppp->flags);
++	unsigned long now = jiffies;
++	int proto = PPP_PROTO(skb);
++	struct ppp_channel *chan;
++	struct channel *pch;
++	bool ret = false;
++
++	if (proto >= 0x8000 ||
++	    (flags & (SC_MULTILINK | SC_LOOP_TRAFFIC)) ||
++	    (proto == PPP_IP && (flags & SC_COMP_TCP)) ||
++	    READ_ONCE(ppp->xc_state) || READ_ONCE(ppp->closing) ||
++	    !skb_queue_empty_lockless(&ppp->file.xq))
++		return false;
++#ifdef CONFIG_PPP_FILTER
++	if (READ_ONCE(ppp->pass_filter) || READ_ONCE(ppp->active_filter))
++		return false;
++#endif /* CONFIG_PPP_FILTER */
++
++	rcu_read_lock();
++	pch = list_first_or_null_rcu(&ppp->channels, struct channel, clist);
++	if (!pch)
++		goto out;
++	chan = pch->chan;
++	if (!chan->lockless_xmit)
++		goto out;
++
++	skb->dev = dev;
++	/* Do not dirty a cache line shared by all CPUs for every frame. */
++	if (READ_ONCE(ppp->last_xmit) != now)
++		WRITE_ONCE(ppp->last_xmit, now);
++	dev_sw_netstats_tx_add(dev, 1, skb->len - PPP_PROTO_LEN);
++
++	if (unlikely(!chan->direct_xmit && skb_linearize(skb)))
++		kfree_skb(skb);
++	else if (WARN_ON_ONCE(!chan->ops->start_xmit(chan, skb)))
++		kfree_skb(skb);
++	ret = true;
++out:
++	rcu_read_unlock();
++	return ret;
++}
++
+ static void __ppp_xmit_process(struct ppp *ppp, struct sk_buff *skb)
+ {
++	if (ppp_xmit_lockless(ppp, skb))
++		return;
++
+ 	ppp_xmit_lock(ppp);
+ 	if (unlikely(ppp->closing)) {
+ 		kfree_skb(skb);
+@@ -3153,11 +3218,17 @@ ppp_set_compress(struct ppp *ppp, struct ppp_option_data *data)
+ 			ocomp = ppp->xcomp;
+ 			ostate = ppp->xc_state;
+ 			ppp->xcomp = cp;
+-			ppp->xc_state = state;
++			WRITE_ONCE(ppp->xc_state, state);
+ 			ppp_xmit_unlock(ppp);
+ 			if (ostate) {
+ 				ocomp->comp_free(ostate);
+ 				module_put(ocomp->owner);
++			} else {
++				/* Compression can start with the next CCP
++				 * frame from pppd; let lockless senders that
++				 * saw no compressor finish first.
++				 */
++				synchronize_net();
+ 			}
+ 			err = 0;
+ 		} else
+@@ -3285,11 +3356,11 @@ ppp_ccp_closed(struct ppp *ppp)
+ 	struct compressor *xcomp, *rcomp;
+ 
+ 	ppp_lock(ppp);
+-	ppp->flags &= ~(SC_CCP_OPEN | SC_CCP_UP);
++	WRITE_ONCE(ppp->flags, ppp->flags & ~(SC_CCP_OPEN | SC_CCP_UP));
+ 	ppp->xstate = 0;
+ 	xcomp = ppp->xcomp;
+ 	xstate = ppp->xc_state;
+-	ppp->xc_state = NULL;
++	WRITE_ONCE(ppp->xc_state, NULL);
+ 	ppp->rstate = 0;
+ 	rcomp = ppp->rcomp;
+ 	rstate = ppp->rc_state;
+diff --git a/include/linux/ppp_channel.h b/include/linux/ppp_channel.h
+index 15bc3aa4f171..a0de060623a1 100644
+--- a/include/linux/ppp_channel.h
++++ b/include/linux/ppp_channel.h
+@@ -44,6 +44,7 @@ struct ppp_channel {
+ 	int		speed;		/* transfer rate (bytes/second) */
+ 	bool		direct_xmit;	/* no qdisc, xmit directly */
+ 	bool		xmit_offload;	/* accepts GSO and CHECKSUM_PARTIAL skbs */
++	bool		lockless_xmit;	/* concurrent start_xmit, never 0 */
+ };
+ 
+ #ifdef __KERNEL__
 -- 
 2.53.0
 
