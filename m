@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795979667;
-	b=GZotC3IjyHmitQy1RJnJmQyTkINEOSQLlPpgw9OS/3Dg5M0LgbounO6Rf9hPSvXFD9Q+
-	 XLiHbT4hmCoYTQgK9ETz6UulssxynDrFPmrTji6+CJ9yV4Z3Kv2eho1a+IbCq7dJjxsNw
-	 gXY7UBxmrUT7duC7cU6wWolizvwRk5Z8ZcgWJgmnDOKukr8S9nhe961PJlhnUWRFLAj7Y
-	 SGoTgxcj/GcdrLP9T5wJldatIxXxsvkBggIN0Dv02CbWtMh4LTRrWuV/d+b23SSkR71Jl
-	 aI6Twg/cKqmNU9NK1aeA9TkYQiJCv1c4RqPT+u7oEiTD5bjRtKkLE+rH7ZMIc/LnXNQ==
+	t=1795983224;
+	b=32vNnj2cl8T1746BUNCF4pEhwOrWa4MxR6tI+sfRaNszX2pejmAVeePdi8spC/Rl43LU
+	 dfWbNSuNkxPldMf0ic5HWmpCPS2/oWsHWdLITdZVrDealK621rZBUoZwKMqXrCapjcqOv
+	 ZQEKXMMJM+X+RnmR0mi8LKBTUQrV1W2hUe8cnh+JBvz6BwUgIUNduuiXB7V7iFSnkL5Gk
+	 vOdB2Bd0a9n3kaLxGdUho9udWG62YCmuRRw1adE9G1FghIuu9y1znN44a7IcdKx/0B5JW
+	 5fTV8UntEbuRpBMssE2FF3MVBGk1SE6LHKZw+FnYRYAhbs+9iq+0r3zuO85rLseED4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795979667;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=o7wpSeL6G0QpGcEme2lV9PTUvLXdPq2HjfhafRLkksA=;
-	b=0g0VWNTLDeK/H9kO7ikjq9zEiAioSxncaza/zES2KxjQIxIOfn4m11FSCwKwcTGZtt9W
-	 JHIkO1YWLaYqRf/zlNDNSOffiPiR6BnBBC9QvtFHG3M0j0MbqBkUr5XWnFea8fBnmZR8E
-	 rz+EDO4dKhOpDKRnLXlbcDieoTDsI5zalxGsKE17eDH+psALFo23DZVoCn3b0SWj8qEf2
-	 OUTEXOsPGLtkMVm0Q81ZQCh0/We42kQBwuToKWwT81K2Qfg2Rk/9XN7F9dZ4qL5FVuEk+
-	 3BSPvM4gizxk7kyHmI+aJk7Wew5kCI7M0s4w+I/czMVI5Tsgg0eZ3FYmDFXh5+VAtbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795983224;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=IqZipUyOqAxmX1kkUO3kYS5em3ruxl0VhpgQQBp7VuE=;
+	b=DmpaJiTflgtxFjQ3X2MWWUsD8iA9I5atTGjHkYtqH9ZlgYxInn0LvjfieM/U5yNqBzAt
+	 /LrMijy4YQbims/v6MA3z1FOwXx8CzJbrbTHf2BSoEOrECduQOk2eYfSP6CgqB57aaohf
+	 f5HgGsVB0nfDDnowXVWdbkwFYcMG2M5s+uHpYQmj5zzCCh7c5rTFCjydNCGaMyYn9t7xc
+	 8UHgTgvnKk0XxckTjDKWTZqTNPV2dGJDwl2lpRbfU5jdFdApC2ceubc5WTA016kTjf+pK
+	 YZnEiBx7cLAixzVFvJh5nUcrYCbNon32gw+ryuTZDfpHibxkhrRvO8IqhVEhCB6Sasw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zg1cdSPu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awElyuql;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A34DE606A31C;
-	Sun, 29 Nov 2026 19:14:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7595C606A31C;
+	Sun, 29 Nov 2026 20:13:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zg1cdSPu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB48D1F00897;
-	Sun, 29 Nov 2026 19:14:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awElyuql
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C52531F000C1;
+	Sun, 29 Nov 2026 20:13:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795979667;
-	bh=o7wpSeL6G0QpGcEme2lV9PTUvLXdPq2HjfhafRLkksA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Zg1cdSPuUyyofw8ldla8JFMbgIcNT+j345cXpSvB8plCk8uA911euwiEMaAI7hDmM
-	 5mRby81wVkyuAm+t6RbQDNAJrz3OQsc33+GZPVKBCyqBSM4OfQ0i3ajLhYy0wz8rO/
-	 xYW1oopjk/jsu9i56xG6DBnl57REb9wmMcTwHYT3pxdx95++Gy6VWIIxffQEBxTUfQ
-	 46qPtuAG6voeSkpsN0IvY+12OA1q7CpkEpeJCGx8OCvS1pP4QMz8t7L2x/OkqwPbvz
-	 TQT1RmedPQ0Bv2TwRJWPGsJ/a0cBF0hdCUYCSSdM0WsHXKYTqh9SrpJe9K/hRLLXwY
-	 E2dhZM8B33pcw==
-From: SJ Park <sj@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: SJ Park <sj@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	damon@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [PATCH 6/7] selftests/damon: remove unused imports of sys and time modules
-Date: Sun, 29 Nov 2026 11:14:14 -0800
-Message-ID: <20261129191416.92575-7-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261129191416.92575-1-sj@kernel.org>
-References: <20261129191416.92575-1-sj@kernel.org>
+	s=k20260515; t=1795983224;
+	bh=IqZipUyOqAxmX1kkUO3kYS5em3ruxl0VhpgQQBp7VuE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=awElyuqlSKilI9kUmpY00LHjZlcv9MA/9da+9AvCnXWONus6aOInXhikrYZYn0Ih4
+	 pbn1BlJmBTA5Jm/hh4cYm3uKMGywkySzaedrad8ENN9+B3yifseGIUnnKZzsTSTJyw
+	 1C9PjfutFg1s8Z/mEPVqKIFTbJBMethFVdGyg3CGnIxMrzQ5QOBOIvvgBbccaPv84o
+	 EDg9pLo5B2voJYGIBNDf58kKlUM0eY+aZUsJfrG13cHArSWlfQkhEkmktlUk94++om
+	 yvqVLw0w7PfSFPzBeY1VMUtfVnFRNIydtk54q6jzeZAnMRQ3Ma6ZeFQuruOAhssJGv
+	 MJDmRmG/7TVGA==
+Date: Sun, 29 Nov 2026 22:13:36 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, kexec@lists.infradead.org,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/7] liveupdate: Make failed retrieves distinguishable
+ from dropped files
+Message-ID: <awyHcLHeKAYz-8-0@kernel.org>
+References: <cover.1795857773.git.chris@chrisdown.name>
+ <796edd4ceaa5cf5a28403dab816c04c47754c4df.1795857773.git.chris@chrisdown.name>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -61,43 +65,161 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <796edd4ceaa5cf5a28403dab816c04c47754c4df.1795857773.git.chris@chrisdown.name>
 
-sysfs_no_op_commit_break.py imports 'sys' module but never uses it.
-sysfs_update_schemes_tried_regions_hang imports 'time' module but never
-uses it.  Remove the unnecessary imports.
+Hi Chris,
 
-The issue is found using flake8.
+On Sat, Nov 28, 2026 at 10:27:33AM -0800, Chris Down wrote:
+>
+> Subject: [PATCH v2 2/7] liveupdate: Make failed retrieves distinguishable from dropped files
 
-Signed-off-by: SJ Park <sj@kernel.org>
----
- tools/testing/selftests/damon/sysfs_no_op_commit_break.py        | 1 -
- .../selftests/damon/sysfs_update_schemes_tried_regions_hang.py   | 1 -
- 2 files changed, 2 deletions(-)
+IMHO the subject should mention sysfs as it's the major user visible change
+here. Another comment about it below.
 
-diff --git a/tools/testing/selftests/damon/sysfs_no_op_commit_break.py b/tools/testing/selftests/damon/sysfs_no_op_commit_break.py
-index 81774ddc55ac..5664f75186ba 100755
---- a/tools/testing/selftests/damon/sysfs_no_op_commit_break.py
-+++ b/tools/testing/selftests/damon/sysfs_no_op_commit_break.py
-@@ -4,7 +4,6 @@
- import json
- import os
- import subprocess
--import sys
+> At Meta, we want to use live update to upgrade hypervisors in place and
+> preserve service fd stores across systemctl kexec. Our kernel rollout
+> stops automatically when host health checks fail.
+> 
+> We need it to stop if the new kernel can't give back state that a VMM or
+> service handed over. We also want to track files that userspace never
+> asks for.
+
+We are not as strict as x86 about the imperative mood, but still it's
+preferable :)
  
- import _damon_sysfs
- 
-diff --git a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_hang.py b/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_hang.py
-index 625761c243b5..326a14f04053 100755
---- a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_hang.py
-+++ b/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_hang.py
-@@ -4,7 +4,6 @@
- import os
- import subprocess
- import sys
--import time
- 
- sys.path.append(os.path.dirname(os.path.abspath(__file__)))
- import _damon_sysfs
+> Today the process that tries a retrieve sees its error, but a fleet
+> collector can't see that error or tell whether a session went unclaimed.
+> Opening /dev/liveupdate to check would itself trigger deserialisation on
+> the first open and can get in the way of the real restorer because the
+> device is exclusive-open. The collector polls procfs and sysfs, so it
+> needs a result it can read after the event.
+> 
+> Let's expose the incoming deserialisation state and aggregate session
+> and file counts under /sys/class/misc/liveupdate/incoming/. A collector
+> can stop the rollout on state=failed or files_failed > 0, and track
+> files that were dropped or are still held. The session owner already
+> knows which VM or service it belongs to, so there is no need to expose
+> session names.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  .../ABI/testing/sysfs-class-misc-liveupdate   | 44 ++++++++++++++++
+>  Documentation/userspace-api/liveupdate.rst    |  7 +++
+>  MAINTAINERS                                   |  1 +
+>  kernel/liveupdate/luo_core.c                  | 50 +++++++++++++++++++
+>  kernel/liveupdate/luo_file.c                  | 16 +++++-
+>  kernel/liveupdate/luo_internal.h              | 34 +++++++++++++
+>  kernel/liveupdate/luo_session.c               |  6 +++
+>  7 files changed, 156 insertions(+), 2 deletions(-)
+>  create mode 100644 Documentation/ABI/testing/sysfs-class-misc-liveupdate
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-class-misc-liveupdate b/Documentation/ABI/testing/sysfs-class-misc-liveupdate
+> new file mode 100644
+> index 000000000000..25e3b49d7aeb
+> --- /dev/null
+> +++ b/Documentation/ABI/testing/sysfs-class-misc-liveupdate
+> @@ -0,0 +1,44 @@
+> +What:		/sys/class/misc/liveupdate/incoming/
+
+I wonder if we want to link this from /sys/kernel/liveupdate or that would
+be too much?
+
+> +Date:		Nov 2026
+> +Contact:	kexec@lists.infradead.org
+> +Description:
+> +		Incoming Live Update Orchestrator (LUO) state and counters.
+> +		Present when live update is enabled. Each attribute is read
+> +		independently.
+> +Users:		system monitoring
+> +
+> +What:		/sys/class/misc/liveupdate/incoming/state
+> +Date:		Nov 2026
+> +Contact:	kexec@lists.infradead.org
+> +Description:	read only
+> +		Status of incoming LUO sessions:
+> +
+> +		"none"          No sessions were handed over.
+> +		"pending"       Deserialization has not finished. It
+> +		                starts on the first open of /dev/liveupdate.
+> +		"deserialized"  The sessions can be retrieved.
+> +		"failed"        Deserialization failed. Opening
+> +		                /dev/liveupdate returns -EIO.
+> +Users:		system monitoring
+
+I'd suggest splitting this into two patches: the first would add sysfs
+plumbing and /state and the second would add the counters.
+
+Than it will be easier to bikeshed about sysfs layout, attribute names :)
+
+> +
+> +What:		/sys/class/misc/liveupdate/incoming/sessions
+> +What:		/sys/class/misc/liveupdate/incoming/files
+
+For instance, I suspect that 'sessions' and 'files' would grow new attrs,
+so maybe it's worth giving each a directory?
+
+Even though is more of boilerplate for a little value today, we'd avoid
+multiple file_<attr> and session_<attr> later.
+
+> +Date:		Nov 2026
+> +Contact:	kexec@lists.infradead.org
+> +Description:	read only
+> +		Number of sessions deserialized and number of files in
+> +		those sessions, respectively. Counts can be partial while
+> +		state is "pending" or after it changes to "failed".
+> +Users:		system monitoring
+> +
+> +What:		/sys/class/misc/liveupdate/incoming/files_retrieved
+> +What:		/sys/class/misc/liveupdate/incoming/files_failed
+> +What:		/sys/class/misc/liveupdate/incoming/files_dropped
+
+And these would be 
+
+	/sys/class/misc/liveupdate/incoming/files/count
+	/sys/class/misc/liveupdate/incoming/files/retrieved
+	/sys/class/misc/liveupdate/incoming/files/failed
+	/sys/class/misc/liveupdate/incoming/files/dropped
+
+and we also could easily add 
+
+	/sys/class/misc/liveupdate/incoming/sessions/files_count
+
+sometime later.
+
+> +Date:		Nov 2026
+> +Contact:	kexec@lists.infradead.org
+> +Description:	read only
+> +		Number of successful retrieves, permanent retrieve failures,
+> +		and files discarded at session finish without a recorded
+> +		retrieve outcome, respectively. Retrieves and failures are
+> +		counted when they occur.
+> +Users:		system monitoring
+> diff --git a/Documentation/userspace-api/liveupdate.rst b/Documentation/userspace-api/liveupdate.rst
+> index cdd74627ab75..39bbb91d0dd4 100644
+> --- a/Documentation/userspace-api/liveupdate.rst
+> +++ b/Documentation/userspace-api/liveupdate.rst
+> @@ -45,6 +45,13 @@ For details, see:
+>  - `sd_pid_notify_with_fds(3)
+>    <https://www.freedesktop.org/software/systemd/man/latest/sd_pid_notify_with_fds.html>`_
+>  
+> +Monitoring
+> +==========
+> +
+> +Read ``/sys/class/misc/liveupdate/incoming/`` to monitor incoming
+> +sessions and file retrievals without opening ``/dev/liveupdate``.
+
+Maybe
+
+``/sys/class/misc/liveupdate/incoming`` allows monitoring of incoming
+session and file retrievals without opening ``/dev/liveupdate``.
+
+> +See Documentation/ABI/testing/sysfs-class-misc-liveupdate for the sysfs ABI.
+> +
+>  See Also
+>  ========
+
 -- 
-2.47.3
+Sincerely yours,
+Mike.
