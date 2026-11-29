@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795963405;
-	b=sCUIp/rbxZlSPPENUdheKaZGhH939Caui75I6JdX3rcGC1NKstHrPxzFDcj0ctXVLhA6
-	 bl1DAXPzAqhMApHrjh8IFM1v2r+RMImmHZdkhgp89aMXPLGcj84ueSsmezXAXpD0xSF6e
-	 FvJ5dW9B/RK06GysOJisuw6oGyF4DKq2QtJCw7osNJ6FJqoi8bYp0oi5SbOb44OFfn6D1
-	 J4n89sVhGcoySh5qloxEIwA3CT6JxDcRqAd5u+557jwAUQln7lTHPm9YHwZXtK76FMWEw
-	 WJl4KkairvXZUByIUs+CHsaqhkCGlnknTDJ/YP51hUDZhCwEpXGmMQlPnNgsVnxZA2Q==
+	t=1795963407;
+	b=HRwXI8h9v/xtffumIVXUKedvfpAGx5bJfxUZGM+YPQcuKqjRPUpvm/AdXOdPfaiFh8ge
+	 ik7UcayzoX3M4MUyhIiEgfxWcvfjw8z7gpE2F4HrlmKDaxpF3vvptbVBhr2cxXrtQQiBI
+	 YyaAjCGdue09OLTpEMdQ/femL4l1EdNEMR/ONRtr5EE/xHayEJQrXMVZMJcue4PHj5HC9
+	 XI9buDmyop89RNDXtYhJsHqoSKFgWYD9zKv/NWFdl4/lGDwEqJ4rvja1YjgnRYE6HcSYc
+	 8XAdHN0tq7wfUGSEac6hihFpp9Ngb3Y44ivnexqyBMVpnCtX3juMzM2+vvR2bJuWGMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795963407;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=F/lXETsMHWwhL/Se3RBj7YCJPhpcu1kDGvtDS5Jmq2Y=;
-	b=CjfzL6AaHWNR2UqNZ0nC2mdpyfV6gF5qGCPcqkV3g4Rn5bAf6J/NKi5lkwdqVECnfpL7
-	 dmkRkTBcg+emI9hjiDrgCF9B1itW3frc4AuSu3M0pLjf0NBMLCXLxF9EFBVV8JDrSNvwo
-	 omcB8o0scukwBvDiye2NqiXY0NZkM1Um11feVYog5Xte2r1b0wlcCO1dBkvc+bXPAvPYc
-	 wEoGaSNj+8lMQ97EkSY/P45bSI4oYQzyZ32stSxFOOt+wuO03TsP4WwGnGe4c12gzkXkz
-	 PuLkbHH2qE5qmDoHyyjepwfMZ6kBfskKQUU+To3FFLxkN07iJiSX2cpy7anqv3Xnu8g==
+	bh=ZLONH2ggxPn2ZJxzkeaSCdKhhH5vq3uyZ0Ku25c4v8k=;
+	b=SgZx1FYLvJbCgAfkKQNoRy3SQOZ/qWcptM0Ou2zjRT8JwKENuStPtXF7x11IXLGGLiWP
+	 FZnvhYgkXLQ891F8zAxhEizBRPoFcYfx1T+EPIbqOJcilsYbAUCFK8bD6gUUMBEH8kfz4
+	 Q9I/QhxzGr8vaoTXXc9hLa5YyJPH1dPmJRTuMfLwg4Pe2wYNEwTl0+v/L78LuuDKyrYvy
+	 2dj9HjMf+sVE8p3mXwKnx84ikvUmo4kwXLNK0gcME3DCS2pCPyjg9T+RulgJtW/iidCBi
+	 2NRW/pa57JO//DRorijT7ew0wkDb7wEkg+KrjVIc6/sDwyYFUBBamKch/Uk7wsAyXtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=fFL8ZtKm;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=qTlSsH9y;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC696606A68B
-	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 14:43:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC696606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8753F606A6A3
+	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 14:43:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8753F606A6A3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=fFL8ZtKm
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c51bf011392so491940166b.3
-        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 06:43:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=qTlSsH9y
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5188e4980fso674407866b.2
+        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 06:43:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795963403; x=1796568203; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1795963405; x=1796568205; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=F/lXETsMHWwhL/Se3RBj7YCJPhpcu1kDGvtDS5Jmq2Y=;
-        b=fFL8ZtKm5i6f4AZ+/dh/ncbF7LIK/MDx9kNsK1W0xbKr/jvctpq/jT8fbek3bzg492
-         NRndwsOqLoNr7P/WV2klQMXjMVVP5YPf3p8c7xWdV/aISWDphbfzeCTOR6CUIkPys+Hy
-         6Irr1UmBHtmDNoq1HMwWJU9bFJ9VqKjuMAxSDG1t0iqKAdw0wtZl+z/zE1Z9/xCMTimp
-         4tV5K8JrrIL6iygO8DWB/lMlCKMZZadeq76qGokqoLbyss+z6bN1oSFCs46KzzpWum2J
-         cNiaMddRAwvzXbCshBM+kXop1GeU3zw4pFNzsPF5dLB8Ht96SLWRw3Q8iP1vC4+SglBs
-         YnSw==
+        bh=ZLONH2ggxPn2ZJxzkeaSCdKhhH5vq3uyZ0Ku25c4v8k=;
+        b=qTlSsH9yu7D8X9hwZe/g7c0qCbmZqYFWuYMJ01ilZVaurpl5bU5WRHBvGm3K2Di0Nf
+         oEeqrDsWcRKmEX22LBxab3AI0F+dcHK9V5zZ3VGi3ZD/bcpc0DrJxEOdOMSRuwAInESm
+         U98hAkv96B7E4e48D03kjXBmyWcCIhv5Cb2+mWza+HyHf3AMnn0hvUZSdBVnmDBC2CK6
+         aS9W4/gbndxcNmgQ6KkQXGeaw9shbrpeLG1m4o1uC+P/fU/0EORJnUDHYnQ/RQoXclSh
+         raEZxatLzWKJ59hajtf+7mawpg2/Mz42a2Nu0/5kbNylM/1QNIvKqpII2MEXrNc25Jm1
+         bP9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795963403; x=1796568203;
+        d=1e100.net; s=20260707; t=1795963405; x=1796568205;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=F/lXETsMHWwhL/Se3RBj7YCJPhpcu1kDGvtDS5Jmq2Y=;
-        b=iCneTy1dsncIc7xwzLImVEYTsy8N+plM3dajB5RhaNIACKgpSYEdx1+XFbn9Dhz51C
-         pt7G5T0yFv7v+33hQ7UsfheuRkIRgRS9fL+/j9giZ07gtleGLSDOIDLXxvPJxfVGZTQJ
-         qCnfo2CQGrVyNlnGafY/GP0Td1mpBrq57+VelkgkgPTdQO7XHixeMnpA52PCmP90MS0p
-         8YKPy9mf5lRerDx6XUTC+Bcgk2AiIkTwaTYK/y6I7gg6LyPOW8s4YQQy3xl4cE/5bBVi
-         kjt1KFzo/uC+WCPhHD8u7Qyu/FJ2+tr6dKmGi0zqgkyncovSsJ4TEn0cZH3NJHeV2gNk
-         oGuw==
-X-Forwarded-Encrypted: i=1; AL+hErGHGb7X/FVFzHftRPm9YO8w96m4J/2VWMzzkNQmcWOkKPoAeJi2u+RSLxbbRHBYryE8OsaQ8Ky4Sc1hAskTBZ0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/xemMuRF4d01JvgwUi6yWNXPlxZSeF7bQi9SR9gEdnVej/c6mR
-	COVHXKZwW0CU5tCIk7XFsW07oE8/ihie7V6ZfFPsuNkqAlnIMmUHy6F1tkwnhaSA4A==
-X-Gm-Gg: AZFdTZeCBCns4Fam87EO2w90Jn9TVyO/jrCsO52ShQlbSBxjydeCGgo9jRuCABplZ4r
-	zg/doB1NE6aX1IIBtEiBYp/kGfZsk+9PcHNxiqbEBPuighiiD1Cuv4VdXQ9T9Duu6Y7+ZteX6WF
-	+LeraCiIKCoJgGIlwsdF2M9qWABpPI566+AbV4bUHu3xDgBd73T5zaJZN7qcJDpOijIFPJ3M3xQ
-	FcTcSHtQyCV0V2G/lsPvnMgu9Jv+u/tyLmp8lvuqT6iAfH8aAejsJddOErc0C7iKZQeergVp5mi
-	Qfg0JLJvDr4w5cCnMmR0VsD2O0ZCzqVNqN6VjTLFOJ8GKLUzL36rUhUlIYGj1VzZVAtOrdednz2
-	E0oTPNm/p+O25+kcJYoq9sTNWsWlJELruzmpFI7LQj+tpPlyuedBmLrGGk+8x5uCKNj7ArqGgGe
-	hPNZxj8qKN2TH/noF5Yq7Tt020XId233Wkag/GmEiWZ0OUmB0+c7AW3EL0TOfV/a9EgL9g73jFW
-	Or7r5hjZGqGOr3i/20V96a+PDZzih1c0bm1faD76tvOILrdimxeDY8VBN0cdz9NlLShzMwREOu2
-	zIdHHWgdJhWY8qauy3XQhXvzJKgy3HUlRseoyHceMl4OzTdT4cVJxlnv4B0fpokzvMlwsqUA1ay
-	9wpKSPX7DlMs6YjUetU2/XmCUoAX3/gAx9x0UI1Kywq9v3jNfUf7ETa7hZQ43HD3jcmKcbBQ6Y+
-	eJ/Im8YEXTMaIQya+Ng04Z2n4woanMyxRZJAfchDqHVUm+zgf987nUQ5DNGiyhn5ZkhiHmN7ZMn
-	JRb2aZvDVDr+V2wO81eJulG/cLZnTtTbdRLJSVHHBJhNPBKCNqcLbaWF6mSVE7bHE3fRvsZd3wK
-	sB8gqBrVTs1Q
-X-Received: by 2002:a17:907:b053:20b0:c46:7645:86c with SMTP id a640c23a62f3a-c513acaf9dbmr1773838866b.47.1795963403232;
-        Sun, 29 Nov 2026 06:43:23 -0800 (PST)
+        bh=ZLONH2ggxPn2ZJxzkeaSCdKhhH5vq3uyZ0Ku25c4v8k=;
+        b=MnioLoskrnKb4jCARnmVWbUEpyR3HcUzpQbla1AGhn+EUQxtw4krY514G8HpcuOkyh
+         4eRnk9Ja6kAYk7wVlW8YrGDeFK4yX4WmGwWnCYM39V9UkMNupqGigW1ABRperDnU8elO
+         x1gcJI3JGSNJeRK2sVgCLCDrcvXRMTiOeLfk6uhCGVj05VHBUIOKY7lcPM9b1wtFZotf
+         sbeL8m4TcagOegqAfKISskKW/KIK5SKpnD8NpWgJRVQWJtqH1sq0rxLDs7o/rhcLr7Vy
+         gxVQnupWM9PK1OD30Ux7RULKebdjacZ1EfEMbzBjkaWzUEqI4Raxd3KWZsgGi4Q+22bd
+         lRyA==
+X-Forwarded-Encrypted: i=1; AL+hErEjH/nxLlTqKc+6+CEQBP3mGTlISKKjYorIoEJmEYbljMeV+joiVoV51FVejPfmTlQ9zkkGjjBUiSWqg/5F6Vg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XmehUAtevPzKxhblCbfxuiL5SsITBR/bdt7d8utjgW4xgW9mJ
+	gqzYnK1oJ3KxgcxkZFkcwtGVJ/DyWzNgttfqyFSevev+UFdLHTgsc0w+EKkyPSae8g==
+X-Gm-Gg: AZFdTZcFTA9OWFdjKFqhQ9s9CfVG5tOslcgWtKHKgpUvmZ/fAxfghPjvzS0Mcf5TjFB
+	5sG+916kiGA3jPlOiyCgzGE+fp2F5QMEiQnqt0crus8OCjGQBDNUopbuUfyctst0Pa3IfIlzcaj
+	6L/EoPqMCQo941MWvG9XOB6MOZzjDyJZYd3qEmW4WVVWhukG8sygkMaZl+w7KMqpO3Nxb8i9OyC
+	TTXgo0y6bEfD1cnCmD3OqLk+B9T0+PXgNUYsYwhRbRiZr+nRRwRHxYoOhMDoZhCnK2fZ0x7IKK/
+	18unZKfLbNnS/jQD0xPPENiz2tHTfGCkitpsDEkKSZ1K5PAOUc0E6rk3MPm2iFbdr4bYi7ey1dN
+	hkCkirQcvUiOkM7d72Mpm0M1kOCs8QI5enB1cmwJ90O6bJC2ITkMl9pexLHgnrOGj1DLy65m1Au
+	ZTjpN4zcJYFu8AtiWZI6BQtRRn0RRyu/JxC/Qm8LPMjqtgnI5qUvgui1UPw9Pw71jEQ/zLvNs0x
+	Vy7UepfEcPQ7v6wEiT9RMFy47X3HmBEtfPiuOMhZkghAb1eX7FyiGq2vjD0oz2LoLRzdBbR2UVq
+	JXiCv7lX4jV98IN4bkFxl2G+RailR/ZbicuQ/G6FZqKB4+7y7yv/uNN5YaRm8FfazQiFJYU+Ebg
+	p/HJ7otS00U5yFBcuVA13JuyrOoxYp55C3UpsQfXW+/WmlKIP5NOD79d+GHKiUk3N+/pGckCnl9
+	ut+rVWLXmCMg/vbpSl0pj1kJEoXHkQmvTlWu33JaJXN+acqA49wcMh5zvop3OvYIK+g9O42uPJJ
+	N/jGz6IWZ+XAYPYc0UCVU8GXb4EUsqdgTMwdsZFj7fiySQJj7KDIKLYMiVhvVEg2FXTdk7Aa08I
+	tkV3j5/7KDyh
+X-Received: by 2002:a17:906:4750:b0:c3f:dce3:20d5 with SMTP id a640c23a62f3a-c513a88a462mr1944433466b.22.1795963404770;
+        Sun, 29 Nov 2026 06:43:24 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8db37sm1057883266b.35.2026.11.29.06.43.21
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8db37sm1057883266b.35.2026.11.29.06.43.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 06:43:22 -0800 (PST)
+        Sun, 29 Nov 2026 06:43:24 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S . Miller" <davem@davemloft.net>,
@@ -99,9 +99,9 @@ Cc: Willem de Bruijn <willemb@google.com>,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next 2/3] pppoe: transmit without the PPP channel lock
-Date: Sun, 29 Nov 2026 15:43:18 +0100
-Message-ID: <20261129144319.1489366-3-julius@bairaktaris.de>
+Subject: [PATCH net-next 3/3] selftests: net: ppp: send on PPPoE from every CPU at once
+Date: Sun, 29 Nov 2026 15:43:19 +0100
+Message-ID: <20261129144319.1489366-4-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261129144319.1489366-1-julius@bairaktaris.de>
 References: <20261129144319.1489366-1-julius@bairaktaris.de>
@@ -116,67 +116,142 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pppoe_xmit() reads the session's device, session ID and peer address,
-which are set before the channel is registered and stay valid until
-pppox_unbind_sock() has unregistered it, and hands the frame to
-dev_queue_xmit(). It never refuses a frame. Set lockless_xmit, so that
-ppp_generic calls it from several CPUs at once without the channel lock.
-
-pppoe_release() and pppoe_unbind_sock_work() clear pppoe_dev before
-they unbind the socket, while frames may still be sent, so annotate
-those stores and load the pointer once with READ_ONCE().
-
-With one iperf3 TCP stream per CPU over PPPoE on a veth in a 4-CPU KVM
-guest with lock_stat, ppp->wlock was contended in 805475 of 3245131 and
-in 530957 of 2517080 acquisitions before this series (two boots, three
-10 s runs each). With it, a kprobe on ppp_push() counted no call while
-pppoe_xmit() sent 2684816 and 2316508 frames, and lock_stat lists no
-acquisition of ppp->wlock or of the channel's downl.
+Run one iperf3 stream per CPU, each pinned with taskset, over the PPPoE
+session. Count the IPv4 and IPv6 session frames leaving the client's
+veth with flower filters and check that they match the frames and bytes
+ppp0 counted. A frame sent while the counters are read can be counted by
+only one of them, so they are read until two reads 100 ms apart agree.
+This covers concurrent use of the PPP transmit path and its per-CPU
+statistics.
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/ppp/pppoe.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ tools/testing/selftests/net/ppp/config   |  4 ++
+ tools/testing/selftests/net/ppp/pppoe.sh | 83 ++++++++++++++++++++++++
+ 2 files changed, 87 insertions(+)
 
-diff --git a/drivers/net/ppp/pppoe.c b/drivers/net/ppp/pppoe.c
-index de6edc31790f..f14ed72eb9d5 100644
---- a/drivers/net/ppp/pppoe.c
-+++ b/drivers/net/ppp/pppoe.c
-@@ -400,7 +400,7 @@ static void pppoe_unbind_sock_work(struct work_struct *work)
- 	lock_sock(sk);
- 	if (po->pppoe_dev) {
- 		dev_put(po->pppoe_dev);
--		po->pppoe_dev = NULL;
-+		WRITE_ONCE(po->pppoe_dev, NULL);
- 	}
- 	pppox_unbind_sock(sk);
- 	release_sock(sk);
-@@ -523,7 +523,7 @@ static int pppoe_release(struct socket *sock)
+diff --git a/tools/testing/selftests/net/ppp/config b/tools/testing/selftests/net/ppp/config
+index 843545df8f03..e7ba52a36026 100644
+--- a/tools/testing/selftests/net/ppp/config
++++ b/tools/testing/selftests/net/ppp/config
+@@ -1,5 +1,9 @@
+ CONFIG_IPV6=y
+ CONFIG_L2TP=m
++CONFIG_NET_ACT_GACT=m
++CONFIG_NET_CLS_ACT=y
++CONFIG_NET_CLS_FLOWER=m
++CONFIG_NET_SCH_INGRESS=m
+ CONFIG_PACKET=y
+ CONFIG_PPP=m
+ CONFIG_PPP_ASYNC=m
+diff --git a/tools/testing/selftests/net/ppp/pppoe.sh b/tools/testing/selftests/net/ppp/pppoe.sh
+index f67b51df7490..93c8dbb58818 100755
+--- a/tools/testing/selftests/net/ppp/pppoe.sh
++++ b/tools/testing/selftests/net/ppp/pppoe.sh
+@@ -17,6 +17,8 @@ cleanup() {
+ trap cleanup EXIT
  
- 	if (po->pppoe_dev) {
- 		dev_put(po->pppoe_dev);
--		po->pppoe_dev = NULL;
-+		WRITE_ONCE(po->pppoe_dev, NULL);
- 	}
+ require_command pppoe-server
++require_command taskset
++require_command jq
+ ppp_common_init
+ modprobe -q pppoe
  
- 	pppox_unbind_sock(sk);
-@@ -639,6 +639,7 @@ static int pppoe_connect(struct socket *sock, struct sockaddr_unsized *uservaddr
- 		po->chan.ops = &pppoe_chan_ops;
- 		po->chan.direct_xmit = true;
- 		po->chan.xmit_offload = true;
-+		po->chan.lockless_xmit = true;
+@@ -34,6 +36,82 @@ ip link set "$VETH_CLIENT" netns "$NS_CLIENT"
+ ip -netns "$NS_SERVER" link set "$VETH_SERVER" up
+ ip -netns "$NS_CLIENT" link set "$VETH_CLIENT" up
  
- 		error = ppp_register_net_channel(dev_net(dev), &po->chan);
- 		if (error) {
-@@ -814,7 +815,7 @@ static int pppoe_xmit(struct ppp_channel *chan, struct sk_buff *skb)
- {
- 	struct sock *sk = chan->private;
- 	struct pppox_sock *po = pppox_sk(sk);
--	struct net_device *dev = po->pppoe_dev;
-+	struct net_device *dev = READ_ONCE(po->pppoe_dev);
- 	struct pppoe_hdr *ph;
- 	int data_len = skb->len;
++# Print the client's ppp0 transmit counters, then those of the IPv4 and
++# IPv6 PPPoE session frames leaving its veth. PPP control frames go to
++# the channel directly and are counted by neither.
++client_tx_stats() {
++	local stat
++
++	for stat in tx_packets tx_bytes; do
++		ip netns exec "$NS_CLIENT" \
++			cat "/sys/class/net/ppp0/statistics/$stat"
++	done
++	tc -n "$NS_CLIENT" -s -j filter show dev "$VETH_CLIENT" egress |
++		jq '[.[].options.actions[0].stats // empty] |
++		    (map(.packets) | add), (map(.bytes) | add)'
++}
++
++# A frame sent while the counters are read can be counted by only one of
++# them. Read them until two reads 100 ms apart agree.
++client_tx_stats_settled() {
++	local prev cur i
++
++	prev=$(client_tx_stats)
++	for ((i = 0; i < 50; i++)); do
++		sleep 0.1
++		cur=$(client_tx_stats)
++		[ "$cur" = "$prev" ] && break
++		prev=$cur
++	done
++	echo "$cur"
++}
++
++# Send TCP streams from every CPU at once, then check that each frame
++# counted by the PPP device left the Ethernet device exactly once.
++ppp_test_parallel() {
++	local ncpus cpu i pids=() before after d=() proto
++
++	# PPP protocol numbers of IPv4 and IPv6
++	tc -n "$NS_CLIENT" qdisc add dev "$VETH_CLIENT" clsact
++	for proto in 0x0021 0x0057; do
++		tc -n "$NS_CLIENT" filter add dev "$VETH_CLIENT" egress \
++			protocol ppp_ses flower ppp_proto "$proto" action pass
++	done
++
++	ncpus=$(nproc)
++	[ "$ncpus" -gt 8 ] && ncpus=8
++	for ((cpu = 0; cpu < ncpus; cpu++)); do
++		ip netns exec "$NS_SERVER" iperf3 -s -1 -D -p $((5301 + cpu))
++		wait_local_port_listen "$NS_SERVER" $((5301 + cpu)) tcp
++	done
++
++	mapfile -t before < <(client_tx_stats_settled)
++	for ((cpu = 0; cpu < ncpus; cpu++)); do
++		ip netns exec "$NS_CLIENT" taskset -c "$cpu" \
++			iperf3 -c "$IP_SERVER" -p $((5301 + cpu)) -Z -t 3 \
++			> /dev/null &
++		pids+=($!)
++	done
++	for i in "${pids[@]}"; do
++		wait "$i"
++		check_err $? "iperf3 client failed"
++	done
++	mapfile -t after < <(client_tx_stats_settled)
++
++	# 0-1: ppp0 packets and bytes; 2-3: the same on the veth
++	for i in 0 1 2 3; do
++		d[i]=$((after[i] - before[i]))
++	done
++	echo "ppp0: ${d[0]} packets, ${d[1]} bytes; veth: ${d[2]}, ${d[3]}"
++
++	[ "${d[0]}" -gt 0 ] && [ "${d[0]}" -eq "${d[2]}" ]
++	check_err $? "PPP and Ethernet packet counts differ"
++
++	# Ethernet (14), PPPoE (6) and PPP protocol (2) header per frame
++	[ "${d[3]}" -eq $((d[1] + 22 * d[0])) ]
++	check_err $? "PPP and Ethernet byte counts differ"
++}
++
+ # Start socat as syslog listener
+ socat -v -u UNIX-RECV:/dev/log OPEN:/dev/null > "$PPPOE_LOG" 2>&1 &
+ SOCAT_PID=$!
+@@ -53,6 +131,11 @@ ppp_test_connectivity
  
+ log_test "PPPoE"
+ 
++RET=0
++ppp_test_parallel
++
++log_test "PPPoE parallel transmit"
++
+ # Dump syslog messages if the test failed
+ if [ "$RET" -ne 0 ]; then
+ 	while read -r _sign _date _time len _from _to
 -- 
 2.53.0
 
