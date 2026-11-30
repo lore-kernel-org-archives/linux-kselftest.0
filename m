@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796037408;
-	b=1w3IbDbcJn9fUr+/b3jQO0HxsRXfIt0vcZayq4sIwZOB8OJT6p0BEC0pSvqqLTiib9F+
-	 GLlzimCx3i3rdqoM5PrGlBVAAr1JOiBsEdblkfSqZxNTR+Y6d0cSA47dp4FQ5JAwezyfi
-	 kyH0JAQd8QaMbyB0eIH1k3JzWoOQXA3rkUXbgecH5m/O9wxeYBtycxG3aDkLq5WdaNEdt
-	 F0dWiw5m1SBe4KIpALv1R+NSf6j4TJ7bwMv+yBLyo/qlxHWBl1UGAP4bylBr2Ke9nT9ts
-	 QDmyNu97PxP8edO0zNFP47RCyHehQXKJJzgr6P3Qbk2v/B3XQVaBgDX9gZZmgW1Q+xg==
+	t=1796037458;
+	b=QqZtegvxvxZd+2SU1uEazWdhYea6mCrb/37PhqmU6FXa8VoXtZmJfLwHE2lC8+CGMNn7
+	 vCEDX3qYa2xoaIPIhiw4PLByAPRzmtMI3PjE7yRIzl6Yn8GM8iUZtDqQAK4fgPfuebczq
+	 D5TCKbeNWrnODJO3CdzbJE55yebaStVGYcanDixAVbkiDu9+RKgAo/LboWm3+oBxY307s
+	 LAoeCdRgvcCLrX48rcF1ddwQ1bpiB5CfgXmzID7aGrQrJeud8oqY/3KyFQhb6yR910qJj
+	 yfELi1cI7odWmFJu/0govy+cXkWbsy1OTG7q0JDnfV1E0fsnX0kQN0W/nocg1lkvdVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037458;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=2HH0YjloFpL7KtWHPa7vFsZWuUSeFCQ395TeUxVaQjE=;
-	b=yTXO9NKsyAQAYOJFxE2t3P3k6K19qj73UzNrxQ/N/3PqOjAI1cqqQdMpctu5TKGLLWzu
-	 AtLzbj8AagWlO+CDqzd78s6ifJMXcrDLW1Ek0Faz3pqt2iek1HzWektWJJ/cZgiANfnjv
-	 hpfpOXTBzaqfW6eVFadTM4jb7gqQUMav1oTjgWrsMcsTMlXfWKxxz/rMkhstuE6DkVDi9
-	 95lnXiDLmpUQyADPgBdTPKBauRS9/0rfy0RUDTKt0K+TQc17rbP1LQSRUCvt+ytT8a1ei
-	 4levwxyRckibi5WzXrbc4BSnkZ1hlSBwDX8ol4nlP36LwmR5ykU+p+zkHkxM4Rzo98w==
+	bh=tMyzLMxoMNQeZOPPQM24X35Fl9qBwPzMI255vrjMdsg=;
+	b=Gt3gojKbRXedEKo9s+Vno8uQpAYPdAR7z1KfZV9RngrkAZPRMrJ+8dLLM7txCgxaGQ2P
+	 sxMLg8+eE4dC+Uo+7qrIAYLMLV6qoPKbKvcN+hpDEAOGPMfaijorRmgnmo/kwlMA7i3mr
+	 FHagzLblizEtcV13YvhS+pr0K9Im+pAKvMYzrStIfMIBynqhH7TfAxGLGSnWkGHMOVY6e
+	 sQ/CQ6TYCwduIAoQ0/ZjCEwmlY8ZGtHj/FfVFL5PeSk+7Y1bZxIj3IzixGYrP2Tt9Rexo
+	 jlBFayecSWEBapb+HKfkYm2K/arR6r9drSG1bHE5VYnRMUyBataWXO/wVAqIJaS8o9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okDMJJSr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AC/DVxDm";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D14606A327;
-	Mon, 30 Nov 2026 11:16:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD0F2606A31C;
+	Mon, 30 Nov 2026 11:17:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okDMJJSr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 645271F000C1;
-	Mon, 30 Nov 2026 11:16:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AC/DVxDm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4750D1F00896;
+	Mon, 30 Nov 2026 11:17:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796037407;
-	bh=2HH0YjloFpL7KtWHPa7vFsZWuUSeFCQ395TeUxVaQjE=;
+	s=k20260515; t=1796037458;
+	bh=tMyzLMxoMNQeZOPPQM24X35Fl9qBwPzMI255vrjMdsg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=okDMJJSrraLiTn8fSTPzY9grze4gwYVEid7mQ5rCSBygQdhc6htqh1LdZdJwjeqng
-	 pYA97UacW6J1LupSIoR7W9zqrRzlKfuvpGl2DgEDG3R41DU7rS/MSrOVI4dNj19sW/
-	 5A3B7bSF2vv+PP6gKWoV3DkSpZgixvtNRixaCVr1fXPg/oqxd4L8f8V4DVkLYniBw/
-	 VlU+jtpVehwQcixDLT4xD2Ond2qMsasNFKfMUnh+i3DyqE4cmVoAN1XQa4SaWdEUY6
-	 YQR/wV/G4JhGipJyfd2LShPW1Q5v3xjyYOTv7IiyRNWWdozreN2psG2yJqQsAr3f2p
-	 vIXEqSaseX/9A==
-Message-ID: <5dc75efc-7141-4e6d-afd4-00699a62dc07@kernel.org>
-Date: Mon, 30 Nov 2026 12:16:40 +0100
+	b=AC/DVxDmCFw8Abqu5MYoDu+oaJeip+J+N4m+KZ6IS7uG126oT5PMCuzn2opA8HBiW
+	 9fWZ+3Q50zwFMxy7peghvWkRkuQAu6TEjhsLoLHkrtXf5iBJHRBtf+bTeKhizboRL7
+	 Xz1Vx8U2UVjDf8bPUCy9BficDoYLuhXw9+JzkawPri20rY20PK7E44mBqarQr4U/RH
+	 /6VIO+9I5A4r7dcllCZKx3V8LNNuMxx6DLyKMXerOjoGxIUo7pXrFqbLFiBQU/6e/g
+	 +qXzyvZRoqynfn9XOq+HZdBCA5LPunEMEnQNx2iWFLfPDs3FflfqvtLSUwQ4q+suLO
+	 R4ASUVlD9vDlA==
+Message-ID: <dcde5fc1-05df-43e5-af15-82cb20c923ba@kernel.org>
+Date: Mon, 30 Nov 2026 12:17:32 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -191,36 +191,9 @@ On 11/29/26 05:00, Nikolai Dokutovich wrote:
 > +	if (ret == -EIO)
 > +		return PROC_MEM_FORCE_WRITE_DENIED;
 > +	return PROC_MEM_FORCE_WRITE_UNKNOWN;
-> +}
-> diff --git a/tools/testing/selftests/mm/vm_util.h b/tools/testing/selftests/mm/vm_util.h
-> index b5d59729d432..5b05763945da 100644
-> --- a/tools/testing/selftests/mm/vm_util.h
-> +++ b/tools/testing/selftests/mm/vm_util.h
-> @@ -68,6 +68,22 @@ static inline void force_read_pages(char *addr, unsigned int nr_pages,
->  
->  bool detect_huge_zeropage(void);
->  
-> +/*
-> + * Result of probing a write through /proc/self/mem into a mapping that is
-> + * not writable, which the kernel performs as a forced (FOLL_FORCE) write.
-> + *
-> + * proc_mem_force_write_probe() takes the protection of the mapping to try;
-> + * it must not include PROT_WRITE, or the write succeeds without going
-> + * through the forced path.
-> + */
-> +enum proc_mem_force_write {
-> +	PROC_MEM_FORCE_WRITE_ALLOWED,
-> +	PROC_MEM_FORCE_WRITE_DENIED,
-> +	PROC_MEM_FORCE_WRITE_UNKNOWN,
-> +};
-> +
-> +enum proc_mem_force_write proc_mem_force_write_probe(int prot);
 
-Why not KIS and do
-
-bool proc_mem_force_write_allowed()
-
-?
+Also, just cache the result internally in some static variable, so we don't
+cache it in the callers.
 
 -- 
 Cheers,
