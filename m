@@ -1,73 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075145;
-	b=4h1cZIjpsrJH1WMF+XIqtRm7iGd3bWvk4g9MP+pvnS/jK+ggrP5QB6roTq3MFK6gBHuh
-	 JuydZ/Oc9LVYt7stkhBStT4fOSCUI+p+oNpErV1mAuConKOKO3e2fApnKXc6LDJyWX2TR
-	 ObD3LHCaN+LYVZbe/2shphoQXha2wHEtGVRxrYzN0GayHk3LUSIHC4lFNonWzHo6Tq5Ai
-	 FgzLdD1raHI/t65DzsvwrmCyf6hn4ZgcRV1aUOicxsYvJ7E/CMjlZQEmr+MNiH+AaX/00
-	 EP0VIfUL8eADwPEkTPpd1CJFurmDRKp81cqoIvH5j6HQPBqVpz4UEqVXJpiEByXB6cw==
+	t=1796075146;
+	b=hczIE36mL2hlE7S09MEsZ+6TvWzgXqiZcGDsw4ktORVcGKBU4DmIbjELP464CGF6IMdP
+	 Ibe3rd6mLZ0gP506boSy6ybk4MR0LGUhPMBO/QFscJJFJ39XCDLOTKJNhea/LkBMioq0n
+	 2cM78NzoriDA32olSNakbhE+RjfiDBaH5WzK6mDRvvSxtXUaSD2pTOvKhq3YJCjfW6yst
+	 RKSuSmBR2Z8i2g8H/mY/K7afEzoeJu8HXayhUrc6L+Eskb5Pck1udZe9c+1bsleyPrM+G
+	 P74vYZeiPhgqC+U5IjxDBurFJYo+LDP0oL9ybLzpJKWGcj/5Ik9AI8KFAwKhH0f0bhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075146;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-B4-Tracking:X-Change-Id:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=o5Ckmh6l6VmGsjbNdINxLqWmayyKrzIiIxB8oqF1y7o=;
-	b=r+B7RPp0OS2B+JecoBB8vNrwg0jk7Acn9B4sspKLsMb1RA7uZn2WIWPki1aJQguyeiuQ
-	 b4xipDzKuPHi90tTdAHL9wnd7DOFoxwUhG1dn6h0f4xdM2f10CZPdMtyrIhvPFh/UauD0
-	 fNy5gYnXECdZffZn0hFDM3rhHdGirEHuxRLP+RDBCPRuSYrlVdcAxQiZLGmKXgAJWc0LH
-	 p9O/tYDhzQqaA/Bu6yX/kqk4VMBpUP4Wy8R8aiRGZpZOdFih3xC90q5xS2lo7X6BSvx+i
-	 UcX8FgKhIeDYzv/O69tdDbY+crg+qfyBgI3siA1RYS9Wtm4QWbgNHs7dw80Oooli4ng==
+	bh=BxKAABnHVucjsLecMr0NdXCOScA44TgwDi2+Gxo0mEg=;
+	b=zw65kzi27/H4DpacAPe37PvYneE6c3Rb9KssDvJ15zZ9CP4N0JaRoqbMIuggFeAdtTQi
+	 ZhPIuFuEWtFgFdiN/bZmI45Kj2+xLk9fMdF6KmKRQjTXMwOX0mcGjMTA8geJ/LUiytpEk
+	 thBKi1XtiVYME8SwSATfYdBSjb8d54I0WMU07LjvyI3aiTnm/3bBVHRjr1yB1IQzODb4g
+	 lznJxkgULnrREl98fkHSVtjaHKS0vnfnRVt7jogv5kL05gbk03Dm6SWSg6Y1FncEbfzhf
+	 V49EcaP4xTCW7kYCDS6OwBWnZD6G6ceQGbv8SDhzG3Sx9cpgocjzRt4q/YhsdIAXehg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--sidnayyar.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=POR4UFrY;
-	arc=none smtp.remote-ip=209.85.222.199
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ECHZztqn;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 102F2606A320
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 21:45:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 102F2606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 302D1606A334
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 21:45:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 302D1606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--sidnayyar.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=POR4UFrY
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f26dd2165so2636946485a.3
-        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 13:45:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ECHZztqn
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-946038e22f5so1068794685a.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 13:45:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796075143; x=1796679943; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o5Ckmh6l6VmGsjbNdINxLqWmayyKrzIiIxB8oqF1y7o=;
-        b=POR4UFrYjc12uSHiXHxWQvniXKp1KQDbsZMEPeFngvioOUjDmR/fjrYmW2EZ+Tto0t
-         fUgBJ1NSq+CDiD3cA2dRPamx84GS5TSxfs2IAITNmRgu5NENee7KorGWl/OtMDorPXkE
-         dF48qUNAFTt9MaM+HNbhNqmqVK/A5v1USyoBZiLadZ+W7nEewvDVPHZxGf+tOHKrPqM6
-         LAb9KePl644COjJh0Te2heYrAIpvcPFlgd1gkyimO4nrNyCNuoFGy+1f66BNX4D3PiB3
-         h5fZ5H4EbcFfZ2T8iklQLPsFiefL7Wak8hHuFNz6TsLvI8aHxsuWG1EEjKJFprNlUIXx
-         K7mw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796075143; x=1796679943;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796075144; x=1796679944; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=o5Ckmh6l6VmGsjbNdINxLqWmayyKrzIiIxB8oqF1y7o=;
-        b=B1CdUIZr6Mmdmn2WtbQFjgtWuJHFR25/NqGqXV4lyfqOxoutxYA1aP7vCVZTuzpb1S
-         QhnD/JM2SOYkP+0CsmThN7M83rDDzpNXadziKf2l/8v71I86wHLElbU+5Qmj2g1iQsA9
-         F3jOuFozlNh2ys2D8ylThPtbxJPCLqGT7JW86tiNBo8HSRiOMUJd/ipVuxOmOO6vzUGg
-         ZbgGVMPE9ij8AE3LQ58L17Ar6Gytp2beWZt3blNAAfDHxGNQPnv214QxWjGbOShvjha6
-         wMIYjPjl2Mjd5eQ56FkpeKs2orcrgsMwxPm/6dOTqq9XAEGuoSWvIAQokFmFUmKDXdpi
-         aw1g==
-X-Forwarded-Encrypted: i=1; AL+hErEvuxkD2YGvgX0czXxJlZ6JkO2WL8rT4ib4ptb/TA8ceSerYJ7GfRvjEKNMT/2ichDMT+LQwwfu2NCLidV4APY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/2np/MC2rB/xKsV0/J6hQ1igGGdgBbAgdSSc6BJOiJ6ZSxalWA
-	xXlmlNmxaVPylDlFwvOwofr5qn7bAchXjRp4kRY41I/vGk/1YeaCzsNLyMMqB1P4k1vUFHmj1Do
-	up+k4T71EfIXfUDDm8A==
+        bh=BxKAABnHVucjsLecMr0NdXCOScA44TgwDi2+Gxo0mEg=;
+        b=ECHZztqnJXa0LgBSLaXKSooBbMhhdtxeWe25XZHT2Q90BWcLdWeArLhCAonl5SrsWm
+         B1uljPCvTLc9CTEBgf5IWsIxT8j2cXgpyldFW6riHNphaqdyhIMJy9873DatFPcvsi7v
+         J1wrCySvxKIwYbUz9CksCNYeYck7O3CCjyGZCdhr3BkaLbdxhoG+A9yDs0t4PqNTsSH+
+         /8wXk70PfKxAXcgXEFGcgsjaGEy2Jg9KXTq4+E7isAlp/hICxnmlidkXwmDaMVyyqkDg
+         5LBZEW8q+EjvHCmzoDUxz1CHCrLM6xdQzKxZxmAVczLlrQ1blQvMR1WFONN4J3Sw4vbF
+         zWdg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796075144; x=1796679944;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BxKAABnHVucjsLecMr0NdXCOScA44TgwDi2+Gxo0mEg=;
+        b=Q/fZNYhN6B7jZcS72pZNRvA9/Mv+WrD5IAXMxJ0o+0dvy0TdZC00EL+AeipSYIHjrp
+         7UILTjmOGFWziVtNfTA60rMyx1YBFVT9BrEvhw3jqH8uxEwthFYsxbyBrYUSozUQjfAb
+         FCLiiSNzi9a1NQ7PUVDu/xq0BKMhZNLf7XFhiqvvaEyLwuOWjeLxtBqFiCYsnr6JAxLn
+         ED1Di20R8smcxpqFiNKXwhMOEwAriPNVh+AxhDpkV+GN+djzo6kH/oQb7KGtPPPF1gfk
+         hw+i+CheP2V81uJSW4R9h0EeKCShGUU+BM+CTXg/b0VExTI2GjHqyze32+SCE3rfAl4V
+         In9A==
+X-Forwarded-Encrypted: i=1; AL+hErHhYmiEz+CZ0d2FNQ2hzPA4FyFnAiTiRpT17TwsaY/UqfmPM4CYbb7JwpTn1yX+TUVth+Hx2OPcHgdSlRcWXCc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8bDuPx0HxZX/In3BvPUohexluc1lw71dOS+kw2vw7lyDbNFHkI
+	LeEu2yfTBi7QMSIHBUH9Vciv4Osd3PWM9pM6zi7pgJq8gkyw+feS8xh5pYh5dPSW3lGcdfXj/28
+	w7ttjkoF6QCL0Qpxz0w==
 X-Received: from qkax2-n2.prod.google.com ([2002:a05:620a:2242:20b0:93f:31eb:2292])
  (user=sidnayyar job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:a710:b0:94a:3880:e654 with SMTP id af79cd13be357-94a3880e676mr1144709685a.80.1796075142627;
- Mon, 30 Nov 2026 13:45:42 -0800 (PST)
-Date: Mon, 30 Nov 2026 21:44:45 +0000
+ 2002:a05:620a:2a0a:b0:93f:43a4:a47e with SMTP id af79cd13be357-949bab1dadamr6768390185a.43.1796075143624;
+ Mon, 30 Nov 2026 13:45:43 -0800 (PST)
+Date: Mon, 30 Nov 2026 21:44:46 +0000
+In-Reply-To: <20261130-lskel-struct-ops-v2-0-8b76e65073ab@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -77,13 +79,10 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAE7uDWsC/2WNQQ6CMBBFr0Jm7Zi2NlVceQ/DAuoUGpGSTiUY0
- rvbEHcuX17++xswRU8M12qDSItnH6YC6lCBHdqpJ/SPwqCEMlIKhSM/aURO8W0ThplRnEQttNL
- WtQrKbI7k/Lon79DNDidaEzTFDJ5TiJ/9a5G7/2XNf3aRKLDV+mKcs+fadrc+hH6kow0vaHLOX 9gfRoy7AAAA
-X-Change-Id: 20261102-lskel-struct-ops-03090424cfa2
+References: <20261130-lskel-struct-ops-v2-0-8b76e65073ab@google.com>
 X-Mailer: b4 0.14.3
-Message-ID: <20261130-lskel-struct-ops-v2-0-8b76e65073ab@google.com>
-Subject: [PATCH bpf-next v2 0/4] bpf: Support struct_ops in light skeletons
+Message-ID: <20261130-lskel-struct-ops-v2-1-8b76e65073ab@google.com>
+Subject: [PATCH bpf-next v2 1/4] bpf: Support struct_ops with object BTF
 From: Siddharth Nayyar <sidnayyar@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
@@ -99,115 +98,500 @@ Cc: bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Siddharth Nayyar <sidnayyar@google.com>, Alexei Starovoitov <ast@kernel.org>
 Content-Type: text/plain; charset="utf-8"
 
-BPF light skeletons (bpftool gen skeleton -L) compile BPF object loading
-into a self-contained BPF_PROG_TYPE_SYSCALL loader program (gen_loader)
-embedded in a C header, removing any runtime dependency on libbpf or
-userspace BTF parsing. Currently, light skeletons do not support
-BPF_MAP_TYPE_STRUCT_OPS maps or BPF_PROG_TYPE_STRUCT_OPS programs
-because preparing a struct_ops map normally relies on libbpf parsing the
-target vmlinux or kernel module BTF in userspace to resolve type IDs,
-struct sizes, member byte offsets, and member indices.
+Currently, creating and populating a BPF_MAP_TYPE_STRUCT_OPS map and
+loading its BPF_PROG_TYPE_STRUCT_OPS programs require userspace to parse
+vmlinux or module BTF to resolve kernel type IDs, wrapper struct sizes,
+member indices, and member byte offsets. Light skeleton loaders ship a
+pre-generated BPF object BTF and loader program without userspace BTF
+parsing, while the kernel already has access to both the BPF object's
+BTF (via btf_fd) and vmlinux/module BTFs.
 
-Since the kernel already has access to both the BPF object's BTF (loaded
-by the light skeleton via btf_fd) and vmlinux/module BTFs, the loader
-can pass static object-BTF metadata known at skeleton generation time
-and let the kernel match the target struct_ops type and members by name.
-This avoids adding a new BPF helper or kfunc, eliminates runtime BTF
-queries and module BTF FD management from the loader program, and avoids
-pre-allocating a fixed-size kernel value buffer in the loader blob.
+Allow BPF_MAP_TYPE_STRUCT_OPS and BPF_PROG_TYPE_STRUCT_OPS to specify
+their target struct and members using the BPF object's own BTF, with the
+kernel resolving the corresponding kernel struct_ops type and members by
+name (stripping any CO-RE ___flavor suffix):
 
-This series adds BPF_MAP_TYPE_STRUCT_OPS support for link-based
-(SEC(".struct_ops.link")) maps in light skeletons across both vmlinux
-and kernel module BTF targets:
+- BPF_MAP_CREATE: Accept btf_value_type_id and value_size describing the
+  local struct in btf_fd when btf_vmlinux_value_type_id is 0. Resolve
+  bpf_struct_ops_<name> in vmlinux or module BTF, pin any owning module,
+  and record local_btf and local_type on the map so other map operations
+  (such as BPF_MAP_LOOKUP_ELEM) continue to see a standard struct_ops
+  map.
+- BPF_PROG_LOAD: When attach_btf_obj_fd refers to the BPF object's BTF
+  for a BPF_PROG_TYPE_STRUCT_OPS program, resolve attach_btf_id and the
+  local member index in expected_attach_type to the matching kernel BTF,
+  type ID, and member index.
+- BPF_MAP_UPDATE_ELEM: When local_type is set on the map, accept a value
+  with the local struct's size and layout, validate member types, sizes,
+  and zeroed padding holes, skip zeroed members absent from the running
+  kernel, and copy each member into the kernel struct_ops value buffer.
 
-- Patch 1 teaches the kernel to resolve BPF_MAP_TYPE_STRUCT_OPS maps and
-  BPF_PROG_TYPE_STRUCT_OPS attach targets from the BPF object's BTF by
-  name (stripping any CO-RE ___flavor suffix). BPF_MAP_CREATE accepts a
-  local struct btf_value_type_id and value_size, BPF_PROG_LOAD accepts
-  the object BTF FD in attach_btf_obj_fd with the local struct ID and
-  member index, and BPF_MAP_UPDATE_ELEM validates and copies the local
-  struct layout into the kernel struct_ops value buffer.
-- Patch 2 updates libbpf's gen_loader to record local struct_ops type
-  IDs and member indices, retain btf_value_type_id on BPF_MAP_CREATE,
-  pass the object btf_fd in attach_btf_obj_fd on BPF_PROG_LOAD, and emit
-  bpf_gen__struct_ops_update_elem() to populate callback FDs and issue
-  BPF_MAP_UPDATE_ELEM.
-- Patch 3 teaches bpftool to generate per-map skel_link_create() attach
-  functions and skel__attach() / skel__detach() plumbing for BPF_F_LINK
-  struct_ops maps in light skeletons, skips gen_st_ops_shadow() so the
-  light skeleton ctx layout is preserved, and rejects non-link
-  struct_ops maps.
-- Patch 4 adds light skeleton struct_ops selftests covering both vmlinux
-  (tcp_congestion_ops) and bpf_testmod (bpf_testmod_ops, including a
-  reordered subset struct bpf_testmod_ops___v2 with a zeroed member
-  absent from the kernel, shared callbacks, scalar fields, detach, and
-  per-map re-attachment).
+Existing users passing kernel BTF IDs are unaffected.
 
-Non-link struct_ops support
-===========================
-Non-link struct_ops maps (SEC(".struct_ops") without BPF_F_LINK) remain
-rejected in light skeletons for now. Because BPF_MAP_UPDATE_ELEM runs
-inside the loader program during skel__load(), a non-link struct_ops map
-would register and activate callbacks before skel__attach() is called,
-prevent re-attaching after detach, and leak an active registration if a
-later loader step fails. Supporting non-link struct_ops can be added as
-follow-up work by deferring BPF_MAP_UPDATE_ELEM to userspace
-skel__attach().
-
-AI assistance and testing
-=========================
-This series (code, selftests, commit messages, and cover letter) was
-developed interactively with an AI coding assistant (Google Gemini),
-with me guiding the design step by step across each patch and reviewing
-all changes.
-
-The series was built with clang/LLVM and tested in a QEMU x86_64 VM
-using test_progs (covering the new struct_ops_lskel selftests for both
-vmlinux tcp_congestion_ops and bpf_testmod_ops, as well as existing
-struct_ops and light skeleton tests).
-
+Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 Signed-off-by: Siddharth Nayyar <sidnayyar@google.com>
 ---
-Changes in v2:
-- Replaced the BPF helper approach from v1 with kernel-side object-BTF
-  name matching as suggested by Alexei Starovoitov, replacing patches
-  1-5 with two patches (kernel and libbpf).
-- Added kernel validation for local member BTF kind/func-ptr matching,
-  non-zero padding holes, and non-kernel btf_fd, and synced
-  st_ops->progs from st_ops->data in libbpf.
-- Updated bpftool light skeleton skel__detach() to zero detached
-  struct_ops link FDs.
-- Updated struct_ops_lskel selftests to assert detached link FDs are
-  zeroed and to test skipping a zeroed field absent from the kernel.
-- Dropped the RFC prefix.
-- Link to v1: https://lore.kernel.org/r/20261106-lskel-struct-ops-v1-0-a4486ffc79cb@google.com
+ include/linux/bpf.h            |  14 +++
+ include/uapi/linux/bpf.h       |  17 ++-
+ kernel/bpf/bpf_struct_ops.c    | 236 +++++++++++++++++++++++++++++++++++++++--
+ kernel/bpf/syscall.c           |  14 ++-
+ tools/include/uapi/linux/bpf.h |  17 ++-
+ 5 files changed, 284 insertions(+), 14 deletions(-)
 
----
-Siddharth Nayyar (4):
-      bpf: Support struct_ops with object BTF
-      libbpf: Support struct_ops in light skeleton loader
-      bpftool: Generate attach and detach for struct_ops in light skeletons
-      selftests/bpf: Add light skeleton struct_ops tests
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 4f9c2bf64643..74cf542464fb 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -2444,6 +2444,8 @@ void bpf_struct_ops_put(const void *kdata);
+ int bpf_struct_ops_supported(const struct bpf_struct_ops *st_ops, u32 moff);
+ int bpf_struct_ops_map_sys_lookup_elem(struct bpf_map *map, void *key,
+ 				       void *value);
++u32 bpf_struct_ops_map_update_size(const struct bpf_map *map);
++int bpf_struct_ops_resolve_attach(struct btf **btf, union bpf_attr *attr);
+ int bpf_struct_ops_prepare_trampoline(struct bpf_tramp_nodes *tnodes,
+ 				      struct bpf_tramp_node *node,
+ 				      const struct btf_func_model *model,
+@@ -2522,6 +2524,18 @@ static inline int bpf_struct_ops_map_sys_lookup_elem(struct bpf_map *map,
+ {
+ 	return -EINVAL;
+ }
++
++static inline u32 bpf_struct_ops_map_update_size(const struct bpf_map *map)
++{
++	return map->value_size;
++}
++
++static inline int bpf_struct_ops_resolve_attach(struct btf **btf,
++						union bpf_attr *attr)
++{
++	return -EOPNOTSUPP;
++}
++
+ static inline int bpf_struct_ops_link_create(union bpf_attr *attr)
+ {
+ 	return -EOPNOTSUPP;
+diff --git a/include/uapi/linux/bpf.h b/include/uapi/linux/bpf.h
+index 28904c6f0787..5d44bce55d5e 100644
+--- a/include/uapi/linux/bpf.h
++++ b/include/uapi/linux/bpf.h
+@@ -1599,6 +1599,14 @@ union bpf_attr {
+ 						   * struct stored as the
+ 						   * map value
+ 						   */
++		/*
++		 * BPF_MAP_TYPE_STRUCT_OPS takes one of the two ids.
++		 * btf_value_type_id is a struct in btf_fd, e.g.
++		 * tcp_congestion_ops, and value_size is its size. The kernel
++		 * finds its struct_ops and the members by name.
++		 * BPF_MAP_UPDATE_ELEM takes the struct of btf_fd.
++		 * BPF_MAP_LOOKUP_ELEM returns the struct of the kernel.
++		 */
+ 		/* Any per-map-type extra fields
+ 		 *
+ 		 * BPF_MAP_TYPE_BLOOM_FILTER - the lowest 4 bits indicate the
+@@ -1686,7 +1694,14 @@ union bpf_attr {
+ 		union {
+ 			/* valid prog_fd to attach to bpf prog */
+ 			__u32		attach_prog_fd;
+-			/* or valid module BTF object fd or 0 to attach to vmlinux */
++			/*
++			 * or valid module BTF object fd or 0 to attach to
++			 * vmlinux. BPF_PROG_TYPE_STRUCT_OPS takes the BTF of
++			 * the bpf object too. Then attach_btf_id is a struct
++			 * in that BTF and expected_attach_type is the index
++			 * of its member. The kernel finds its struct_ops and
++			 * the member by name.
++			 */
+ 			__u32		attach_btf_obj_fd;
+ 		};
+ 		__u32		core_relo_cnt;	/* number of bpf_core_relo */
+diff --git a/kernel/bpf/bpf_struct_ops.c b/kernel/bpf/bpf_struct_ops.c
+index 3d334cd526c0..96eca8493892 100644
+--- a/kernel/bpf/bpf_struct_ops.c
++++ b/kernel/bpf/bpf_struct_ops.c
+@@ -14,6 +14,7 @@
+ #include <linux/rcupdate_wait.h>
+ #include <linux/poll.h>
+ #include <linux/bpf-cgroup.h>
++#include "../tools/lib/bpf/relo_core.h"
+ 
+ struct bpf_struct_ops_value {
+ 	struct bpf_struct_ops_common_value common;
+@@ -42,6 +43,12 @@ struct bpf_struct_ops_map {
+ 	void *image_pages[MAX_TRAMP_IMAGE_PAGES];
+ 	/* The owner moduler's btf. */
+ 	struct btf *btf;
++	/*
++	 * Like in CO-RE "local" is what the BTF of the bpf object has.
++	 * When local_type is set map_update_elem() takes this struct.
++	 */
++	struct btf *local_btf;
++	const struct btf_type *local_type;
+ 	/* uvalue->data stores the kernel struct
+ 	 * (e.g. tcp_congestion_ops) that is more useful
+ 	 * to userspace than the kvalue.  For example,
+@@ -593,7 +600,7 @@ static void bpf_struct_ops_map_free_image(struct bpf_struct_ops_map *st_map)
+ 	st_map->image_pages_cnt = 0;
+ }
+ 
+-static int check_zero_holes(const struct btf *btf, const struct btf_type *t, void *data)
++static int check_zero_holes(const struct btf *btf, const struct btf_type *t, const void *data)
+ {
+ 	const struct btf_member *member;
+ 	u32 i, moff, msize, prev_mend = 0;
+@@ -729,8 +736,152 @@ static void bpf_struct_ops_map_free_ksyms(struct bpf_struct_ops_map *st_map)
+ 	}
+ }
+ 
+-static long bpf_struct_ops_map_update_elem(struct bpf_map *map, void *key,
+-					   void *value, u64 flags)
++static const struct btf_member *find_member(const struct btf *btf,
++					    const struct btf_type *t,
++					    const char *name)
++{
++	const struct btf_member *member;
++	u32 i;
++
++	if (!*name)
++		return NULL;
++	for_each_member(i, t, member)
++		if (!strcmp(btf_name_by_offset(btf, member->name_off), name))
++			return member;
++	return NULL;
++}
++
++/*
++ * 'id' is a local struct, e.g. tcp_congestion_ops or tcp_congestion_ops___v2.
++ * Find bpf_struct_ops_tcp_congestion_ops in the BTF of vmlinux or of a module.
++ * A module can have it for a struct of vmlinux. The caller does btf_put(*kern_btf).
++ */
++static const struct bpf_struct_ops_desc *
++find_desc_by_local_type(const struct btf *btf, u32 id, struct btf **kern_btf)
++{
++	const struct btf_type *t = btf_type_by_id(btf, id);
++	const struct bpf_struct_ops_desc *st_ops_desc;
++	char name[KSYM_NAME_LEN];
++	const char *tname;
++	s32 value_id;
++
++	if (!t || !__btf_type_is_struct(t))
++		return ERR_PTR(-EINVAL);
++	tname = btf_name_by_offset(btf, t->name_off);
++	if (snprintf(name, sizeof(name), VALUE_PREFIX "%.*s",
++		     (int)bpf_core_essential_name_len(tname), tname) >= sizeof(name))
++		return ERR_PTR(-EINVAL);
++	value_id = bpf_find_btf_id(name, BTF_KIND_STRUCT, kern_btf);
++	if (value_id < 0)
++		return ERR_PTR(value_id);
++	st_ops_desc = bpf_struct_ops_find_value(*kern_btf, value_id);
++	if (!st_ops_desc) {
++		btf_put(*kern_btf);
++		return ERR_PTR(-EOPNOTSUPP);
++	}
++	return st_ops_desc;
++}
++
++/*
++ * attach_btf_id is a local struct and expected_attach_type is the index of its
++ * member. Replace them, and the BTF, with what the kernel has under the same names.
++ */
++int bpf_struct_ops_resolve_attach(struct btf **btf, union bpf_attr *attr)
++{
++	const struct bpf_struct_ops_desc *st_ops_desc;
++	const struct btf_member *member;
++	const struct btf_type *t;
++	struct btf *kern_btf;
++
++	st_ops_desc = find_desc_by_local_type(*btf, attr->attach_btf_id, &kern_btf);
++	if (IS_ERR(st_ops_desc))
++		return PTR_ERR(st_ops_desc);
++	t = btf_type_by_id(*btf, attr->attach_btf_id);
++	if (attr->expected_attach_type >= btf_type_vlen(t)) {
++		btf_put(kern_btf);
++		return -EINVAL;
++	}
++	member = btf_type_member(t) + attr->expected_attach_type;
++	member = find_member(kern_btf, st_ops_desc->type,
++			     btf_name_by_offset(*btf, member->name_off));
++	if (!member) {
++		btf_put(kern_btf);
++		return -ENOENT;
++	}
++	attr->attach_btf_id = st_ops_desc->type_id;
++	attr->expected_attach_type = member - btf_type_member(st_ops_desc->type);
++	btf_put(*btf);
++	*btf = kern_btf;
++	return 0;
++}
++
++u32 bpf_struct_ops_map_update_size(const struct bpf_map *map)
++{
++	const struct bpf_struct_ops_map *st_map = (const struct bpf_struct_ops_map *)map;
++
++	return st_map->local_type ? st_map->local_type->size : map->value_size;
++}
++
++/*
++ * 'data' has the layout of the local struct. Copy every member to the place
++ * of the member with the same name in the struct of the kernel.
++ */
++static void *local_to_kern_value(const struct bpf_struct_ops_map *st_map, const void *data)
++{
++	const struct btf_type *t = st_map->local_type, *kern_t = st_map->st_ops_desc->type;
++	const struct btf *btf = st_map->local_btf, *kern_btf = st_map->btf;
++	const struct btf_member *member, *kern_member;
++	const struct btf_type *mtype, *kern_mtype;
++	struct bpf_struct_ops_value *value;
++	u32 i, size, kern_size;
++	int err = -EINVAL;
++
++	value = kvzalloc(st_map->map.value_size, GFP_USER);
++	if (!value)
++		return ERR_PTR(-ENOMEM);
++
++	for_each_member(i, t, member) {
++		const void *src = data + __btf_member_bit_offset(t, member) / 8;
++
++		if (__btf_member_bitfield_size(t, member) ||
++		    IS_ERR(btf_resolve_size(btf, btf_type_by_id(btf, member->type), &size)))
++			goto err;
++		kern_member = find_member(kern_btf, kern_t,
++					  btf_name_by_offset(btf, member->name_off));
++		if (!kern_member) {
++			/* This kernel doesn't have the member. That's fine when it's not in use. */
++			if (!memchr_inv(src, 0, size))
++				continue;
++			err = -ENOENT;
++			goto err;
++		}
++		if (__btf_member_bitfield_size(kern_t, kern_member) ||
++		    IS_ERR(btf_resolve_size(kern_btf,
++					    btf_type_by_id(kern_btf, kern_member->type),
++					    &kern_size)) ||
++		    size != kern_size)
++			goto err;
++		mtype = btf_type_skip_modifiers(btf, member->type, NULL);
++		kern_mtype = btf_type_skip_modifiers(kern_btf, kern_member->type, NULL);
++		if (BTF_INFO_KIND(mtype->info) != BTF_INFO_KIND(kern_mtype->info))
++			goto err;
++		if (btf_type_is_ptr(mtype) &&
++		    !!btf_type_resolve_func_ptr(btf, member->type, NULL) !=
++		    !!btf_type_resolve_func_ptr(kern_btf, kern_member->type, NULL))
++			goto err;
++		memcpy(value->data + __btf_member_bit_offset(kern_t, kern_member) / 8, src, size);
++	}
++	err = check_zero_holes(btf, t, data);
++	if (err)
++		goto err;
++	return value;
++err:
++	kvfree(value);
++	return ERR_PTR(err);
++}
++
++static long __bpf_struct_ops_map_update_elem(struct bpf_map *map, void *key,
++					     void *value, u64 flags)
+ {
+ 	struct bpf_struct_ops_map *st_map = (struct bpf_struct_ops_map *)map;
+ 	const struct bpf_struct_ops_desc *st_ops_desc = st_map->st_ops_desc;
+@@ -967,6 +1118,23 @@ static long bpf_struct_ops_map_update_elem(struct bpf_map *map, void *key,
+ 	return err;
+ }
+ 
++static long bpf_struct_ops_map_update_elem(struct bpf_map *map, void *key,
++					   void *value, u64 flags)
++{
++	struct bpf_struct_ops_map *st_map = (struct bpf_struct_ops_map *)map;
++	long err;
++
++	if (!st_map->local_type)
++		return __bpf_struct_ops_map_update_elem(map, key, value, flags);
++
++	value = local_to_kern_value(st_map, value);
++	if (IS_ERR(value))
++		return PTR_ERR(value);
++	err = __bpf_struct_ops_map_update_elem(map, key, value, flags);
++	kvfree(value);
++	return err;
++}
++
+ static long bpf_struct_ops_map_delete_elem(struct bpf_map *map, void *key)
+ {
+ 	enum bpf_struct_ops_state prev_state;
+@@ -1029,6 +1197,7 @@ static void __bpf_struct_ops_map_free(struct bpf_map *map)
+ 	bpf_map_area_free(st_map->ksyms);
+ 	bpf_struct_ops_map_free_image(st_map);
+ 	bpf_map_area_free(st_map->uvalue);
++	btf_put(st_map->local_btf);
+ 	bpf_map_area_free(st_map);
+ }
+ 
+@@ -1063,11 +1232,57 @@ static int bpf_struct_ops_map_alloc_check(union bpf_attr *attr)
+ {
+ 	if (attr->key_size != sizeof(unsigned int) || attr->max_entries != 1 ||
+ 	    (attr->map_flags & ~(BPF_F_LINK | BPF_F_VTYPE_BTF_OBJ_FD)) ||
+-	    !attr->btf_vmlinux_value_type_id)
++	    (!attr->btf_vmlinux_value_type_id && !attr->btf_value_type_id))
+ 		return -EINVAL;
+ 	return 0;
+ }
+ 
++/*
++ * btf_value_type_id and value_size are of a local struct. Replace them with
++ * btf_vmlinux_value_type_id and value_size of the struct_ops with the same name,
++ * so that everything but map_update_elem() sees a regular struct_ops map.
++ * Return the local BTF. A module that has the struct_ops is pinned.
++ */
++static struct btf *local_to_kern_attr(union bpf_attr *attr, const struct btf_type **local_type,
++				      struct btf **kern_btf, struct module **mod)
++{
++	const struct bpf_struct_ops_desc *st_ops_desc;
++	struct btf *btf;
++
++	if (attr->btf_key_type_id || (attr->map_flags & BPF_F_VTYPE_BTF_OBJ_FD))
++		return ERR_PTR(-EINVAL);
++	btf = btf_get_by_fd(attr->btf_fd);
++	if (IS_ERR(btf))
++		return btf;
++	if (btf_is_kernel(btf)) {
++		btf_put(btf);
++		return ERR_PTR(-EACCES);
++	}
++	st_ops_desc = find_desc_by_local_type(btf, attr->btf_value_type_id, kern_btf);
++	if (IS_ERR(st_ops_desc)) {
++		btf_put(btf);
++		return ERR_CAST(st_ops_desc);
++	}
++	*local_type = btf_type_by_id(btf, attr->btf_value_type_id);
++	if (attr->value_size != (*local_type)->size)
++		goto err;
++	if (btf_is_module(*kern_btf)) {
++		*mod = btf_try_get_module(*kern_btf);
++		if (!*mod)
++			goto err;
++	}
++	attr->btf_value_type_id = 0;
++	attr->btf_vmlinux_value_type_id = st_ops_desc->value_id;
++	attr->value_size = st_ops_desc->value_type->size;
++	/* The module holds its BTF. The BTF of vmlinux doesn't go away. */
++	btf_put(*kern_btf);
++	return btf;
++err:
++	btf_put(*kern_btf);
++	btf_put(btf);
++	return ERR_PTR(-EINVAL);
++}
++
+ static u32 count_func_ptrs(const struct btf *btf, const struct btf_type *t)
+ {
+ 	int i;
+@@ -1086,13 +1301,17 @@ static struct bpf_map *bpf_struct_ops_map_alloc(union bpf_attr *attr)
+ 	const struct bpf_struct_ops_desc *st_ops_desc;
+ 	size_t st_map_size;
+ 	struct bpf_struct_ops_map *st_map;
+-	const struct btf_type *t, *vt;
++	const struct btf_type *t, *vt, *local_type = NULL;
++	struct btf *btf, *local_btf = NULL;
+ 	struct module *mod = NULL;
+ 	struct bpf_map *map;
+-	struct btf *btf;
+ 	int ret;
+ 
+-	if (attr->map_flags & BPF_F_VTYPE_BTF_OBJ_FD) {
++	if (attr->btf_value_type_id) {
++		local_btf = local_to_kern_attr(attr, &local_type, &btf, &mod);
++		if (IS_ERR(local_btf))
++			return ERR_CAST(local_btf);
++	} else if (attr->map_flags & BPF_F_VTYPE_BTF_OBJ_FD) {
+ 		/* The map holds btf for its whole life time. */
+ 		btf = btf_get_by_fd(attr->value_type_btf_obj_fd);
+ 		if (IS_ERR(btf))
+@@ -1165,6 +1384,8 @@ static struct bpf_map *bpf_struct_ops_map_alloc(union bpf_attr *attr)
+ 		goto errout_free;
+ 	}
+ 	st_map->btf = btf;
++	st_map->local_btf = local_btf;
++	st_map->local_type = local_type;
+ 
+ 	mutex_init(&st_map->lock);
+ 	bpf_map_init_from_attr(map, attr);
+@@ -1180,6 +1401,7 @@ static struct bpf_map *bpf_struct_ops_map_alloc(union bpf_attr *attr)
+ 	__bpf_struct_ops_map_free(map);
+ errout:
+ 	module_put(mod);
++	btf_put(local_btf);
+ 
+ 	return ERR_PTR(ret);
+ }
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 198438b95849..3a8c25285236 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -1899,6 +1899,8 @@ static int map_update_elem(union bpf_attr *attr, bpfptr_t uattr)
+ 	}
+ 
+ 	value_size = bpf_map_value_size(map, attr->flags);
++	if (map->map_type == BPF_MAP_TYPE_STRUCT_OPS)
++		value_size = bpf_struct_ops_map_update_size(map);
+ 	value = kvmemdup_bpfptr(uvalue, value_size);
+ 	if (IS_ERR(value)) {
+ 		err = PTR_ERR(value);
+@@ -3044,12 +3046,14 @@ static int bpf_prog_load(union bpf_attr *attr, bpfptr_t uattr, struct bpf_log_at
+ 				goto put_token;
+ 			}
+ 			if (!btf_is_kernel(attach_btf)) {
+-				/* attaching through specifying bpf_prog's BTF
+-				 * objects directly might be supported eventually
+-				 */
+-				btf_put(attach_btf);
++				/* only struct_ops can name its target in the BTF of the object */
+ 				err = -ENOTSUPP;
+-				goto put_token;
++				if (type == BPF_PROG_TYPE_STRUCT_OPS)
++					err = bpf_struct_ops_resolve_attach(&attach_btf, attr);
++				if (err) {
++					btf_put(attach_btf);
++					goto put_token;
++				}
+ 			}
+ 		}
+ 	} else if (attr->attach_btf_id || multi_func) {
+diff --git a/tools/include/uapi/linux/bpf.h b/tools/include/uapi/linux/bpf.h
+index 28904c6f0787..5d44bce55d5e 100644
+--- a/tools/include/uapi/linux/bpf.h
++++ b/tools/include/uapi/linux/bpf.h
+@@ -1599,6 +1599,14 @@ union bpf_attr {
+ 						   * struct stored as the
+ 						   * map value
+ 						   */
++		/*
++		 * BPF_MAP_TYPE_STRUCT_OPS takes one of the two ids.
++		 * btf_value_type_id is a struct in btf_fd, e.g.
++		 * tcp_congestion_ops, and value_size is its size. The kernel
++		 * finds its struct_ops and the members by name.
++		 * BPF_MAP_UPDATE_ELEM takes the struct of btf_fd.
++		 * BPF_MAP_LOOKUP_ELEM returns the struct of the kernel.
++		 */
+ 		/* Any per-map-type extra fields
+ 		 *
+ 		 * BPF_MAP_TYPE_BLOOM_FILTER - the lowest 4 bits indicate the
+@@ -1686,7 +1694,14 @@ union bpf_attr {
+ 		union {
+ 			/* valid prog_fd to attach to bpf prog */
+ 			__u32		attach_prog_fd;
+-			/* or valid module BTF object fd or 0 to attach to vmlinux */
++			/*
++			 * or valid module BTF object fd or 0 to attach to
++			 * vmlinux. BPF_PROG_TYPE_STRUCT_OPS takes the BTF of
++			 * the bpf object too. Then attach_btf_id is a struct
++			 * in that BTF and expected_attach_type is the index
++			 * of its member. The kernel finds its struct_ops and
++			 * the member by name.
++			 */
+ 			__u32		attach_btf_obj_fd;
+ 		};
+ 		__u32		core_relo_cnt;	/* number of bpf_core_relo */
 
- include/linux/bpf.h                                |  14 ++
- include/uapi/linux/bpf.h                           |  17 +-
- kernel/bpf/bpf_struct_ops.c                        | 236 ++++++++++++++++++++-
- kernel/bpf/syscall.c                               |  14 +-
- tools/bpf/bpftool/gen.c                            |  72 ++++++-
- tools/include/uapi/linux/bpf.h                     |  17 +-
- tools/lib/bpf/bpf_gen_internal.h                   |   3 +
- tools/lib/bpf/gen_loader.c                         |  35 +++
- tools/lib/bpf/libbpf.c                             | 110 +++++++++-
- tools/testing/selftests/bpf/Makefile.skel          |   3 +-
- .../selftests/bpf/prog_tests/struct_ops_lskel.c    | 122 +++++++++++
- tools/testing/selftests/bpf/progs/struct_ops_mod.c |  52 +++++
- .../selftests/bpf/progs/struct_ops_vmlinux.c       |  42 ++++
- 13 files changed, 715 insertions(+), 22 deletions(-)
----
-base-commit: b7a509bd447085118d03dd962d2cca308e283b57
-change-id: 20261102-lskel-struct-ops-03090424cfa2
-
-Best regards,
 -- 
-Siddharth Nayyar <sidnayyar@google.com>
+2.56.1.839.g22a8290db9-goog
 
