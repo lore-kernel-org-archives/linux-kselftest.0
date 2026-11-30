@@ -1,115 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796005921;
-	b=uGswC4IZ+ub0M11UUHImYWWMGjhBriHg1yCqOyZ6STmtfYSSsstel9isT/Zdazq4CH4y
-	 TaddLJweTtbA8mKLo7/9e/2cH1fnMaOYDWjop0cCCY336OyhtBnivfOg1l6B5+WqJYsQ1
-	 b7fwFoSrTGUUTkI082+clBxzuNQLFxyBSYpeBgKAkRK14x7auTNvnIi9M2rFlvu9kyYVW
-	 64HV5qqSO1M+PkRV/X1ie81ot3dJeD7QnUwr4JYR+5LK7lLADmodZQjKJKtI/QKTpkglk
-	 1W+rZzgk6gf4keGugoGF/jKMDKyghYcgEzifbceLPw7FOFudDv8MNI3tEYqqprbOnXw==
+	t=1796006134;
+	b=QDLYgdFZUzWo3h33mGzOHF/W5xdgVh7WpBdNJhrKEtRyWz6rXQCnz88I1HCA8m4WBrC5
+	 DyStsNSZPWReVhxIndM/+U/Y1/IMP13ZgKVA8soKLGvDRYNi6epMCb9asaY0NVxehQpFd
+	 E17t6rAMkSX1qf6Ei6MsAF2aEJG9AQXRPvRf42REUl8ZBXB1ABhNHkqPjIyuRHhn5Co/h
+	 oZvI9Ede7c3h9LIGrGx6s90EeC5E61kvmdOBKSAfw4mH0ezUEkZ+FM8uQVIXcge7H6W1w
+	 zgXoocbO8aJEsW7srytK4Ug9Apm3in5uFzd0Us7TyBc8I/1dykO9wq6R9s2aYL1cvpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796005921;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dQAlFM3lxUIhGhp2fWYLmP7HN7Xc2F3DC33/eAcdLnE=;
-	b=aXVql7EM7gz9e1yS/ek2v4SI1OgV7iS6YsCU5V0QRa1ZGU6ae/FnbBR3V25NDKk9fzKX
-	 VNTrqLBD5PvP2lJoffJcP5FySaDSeh5Sw1GjjjJwOfkdoHOKq1rrRvyYQG4PFZvncr3ER
-	 bLRdJoQdFhPN+EXL42Kg8lqDA7FIh0730kQys6gm1SpoqNwVDOeBqZWocLBuj9tXE3Wls
-	 +GnIcq7PKAoHK8HGJG+zD8tpHF4CGqeOU4ZqamBrzjNE/4DGqeJMTyYKA6TKv8p6OxCnV
-	 lltMrdhpqRBztgfdIqZV3Sg1DY6dNFhlw/a3QhyxVKX/sG91EsZ43VV1aUIlUshXfcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006134;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=S2+GAWJu093KmsSX+p7Xa5DYqGY04zbqmyhRiBRhNQA=;
+	b=lqsNo5LnlxE4EDkh9HKH5ZbVZJ9u4Ih5ZDNguQlv+Isu1Z9FdLGgiLhNxYwz1N5Vgc3/
+	 npcNSyjmFd57FG2dPDD2FqKv8FlMW/2dnFi6TZdCvVKYkLh0uFxeQ2lktbdqITxElkrgn
+	 e+Y+RZ4OKg8AZr79IqC95VnK4Gb9S+Hd/IJ6G9WMYMAM58/Xe23oJ69MssQ+/zBP9YIyU
+	 BnXa15GtSBuaAtO0zr9FH3rJ9014DeQjNjE0DVJRLjUJh1Xd7RR9tuzu+NKDoQbwDtQ5y
+	 5gwOdmHj0vSbhJmK/AarhAE/1+sAdXucC6libZppU3U8Me5B5sivTC3E1cWaEiOk7ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KIeWvy7q;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="FoP+S/Zu";
+	arc=none smtp.remote-ip=113.46.200.227
+Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D02606A325
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 02:32:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19D02606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2148A606A31C;
+	Mon, 30 Nov 2026 02:35:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2148A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KIeWvy7q
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3ac78f4c10bso4353635a91.1
-        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 18:32:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796005920; x=1796610720; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dQAlFM3lxUIhGhp2fWYLmP7HN7Xc2F3DC33/eAcdLnE=;
-        b=KIeWvy7qQ3hORSTt+6GFEq45zTcRO6nWJVj04i+rWw3Uv1OjEWaL+wvmbuhhae9/af
-         cb0ADzouWREfpfDVBe9rLUXZ91Ja+NFs3i8Hsiokb5l/s9Pacv7vxN47tj+69sDHVwZE
-         KXhl6PsedRZoGnnyb4Ls7of2gYnouT3NLwP5GmMpTFO0F3F5HsoayUxhxLM29bWzGD5J
-         7hsIozjjpVToTqPAn24Bt6v1A0S7MV/IKG1NIZ7cdhY5gLXRLBsHQ0tmF8ijM5le29yu
-         33jqSICq0mGg9ILeBaTIQGLEWSrcWNb0QucZZKql1eM9yP+KSEHuwPIHK85urOtCvDah
-         hIIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796005920; x=1796610720;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dQAlFM3lxUIhGhp2fWYLmP7HN7Xc2F3DC33/eAcdLnE=;
-        b=LKfeql+nETYZbGNodEEq1e46g7fbXt5XMjLgJ8ur/hFn12t/uSFwdhRbbItV0ZvDKq
-         Qy1yenuodEG4TcpsNbO9K8cCvb97Vcx+00FrAFAAyG39i4XQlSqPCtUf/6/mmFk/1olC
-         OP72hesE5tvUJvftZxnwqJxNoIwCbl+a6i1DOFd/OsvPWpV9GN7Ai7yC0hqcwcHB55y5
-         bEm97fj5WMl9COsL9urlpVEu0in1jd8nkUTe5Nc7DjMGzgxrdl8SToZY3G8Z74yLSAZL
-         Owv8chSmC8n7t+OWKSnA3rAnAS+Zhh8TnK18/qjyzFsBhGwei70r1l6t2xmE96v3sXEY
-         +34A==
-X-Forwarded-Encrypted: i=1; AL+hErGc/vNY5coaEUGC2uf2+7273ln5/0fMtoKeSuNVBdXBelwIwGEIsT7i6VU2PrL+Sg9Lr8YOnW6zH+WAwY8TNG8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z90TFmcg2oAB4TMxJ2DkMSDMwMDxc6wMcNEY6U8nSt04UcxjiZk
-	/T28xZ1/LBVliQH4SNWUlRKe/HolSSI6bRJoh0O8Hh3LfjKjcPZLJ2gi8fQYz7EDySU=
-X-Gm-Gg: AZFdTZfvtJbMrjhQBrmVAd9i5ASSHCSskLaLX2nNKiOZjHcRA2JZXaFDzBtfhrRYjOG
-	bcKjHaLbRv3Q3kWcVdp26ZOzoUwGvxeD4LFxzEcEmeyTb3ZjzCIGydyNKEs1aUfup+oknGU4Jbz
-	atXU+EjFMy1psLoHulI64sL5RE6ac/g8abN6VUTRTBLkB69gy+vVWfQoimOXeN5nTCroIm50iEf
-	yLpHGGs0mPCyOXV9KE5Y/mBISbc4Oqv+hsOdhsRNs2bWx3u1+e3ZmBeBMx9kvRa0yo4YNMouEL4
-	OnvItiCV+3VAEJ2H7B4TpeI9yv7DFB4lUDqcKk10KZDqQk2OZqLnAXnh6ODOGTQ1G92zfqK2kmV
-	FFyDaS20COpVMhMHD1hPy/DDuQCyOY3yWlWaDnrJEiTtL2z6zOlnI3pFDph18cYIeaBswOi6v8G
-	HIzQ9bbmtCfuJSWEDYoXVN7aHjDilVk9qtgaSLI1yK5rSY8wAWpJHna1bHmprcjkX7vPN+/rjqo
-	ewTiyn3AHjftDJPUx6QKX98I1mk6AgOvYS5+YsDhvqy5afszSOee4kvRDesh/DRy6aM27Tfa65O
-	ll04ykeaCNncdVrmsnSqQIpFsDOJ8mHTMxlELyIHbO340PnFU2O4iN/lTrwBIQ7kv++DDg==
-X-Received: by 2002:a17:90b:5289:b0:3b3:8094:321d with SMTP id 98e67ed59e1d1-3b41c9080bamr31687756a91.32.1796005920236;
-        Sun, 29 Nov 2026 18:32:00 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.31.52
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 18:31:59 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: tony.luck@intel.com,
-	reinette.chatre@intel.com,
-	ben.horgan@arm.com,
-	Dave.Martin@arm.com,
-	james.morse@arm.com,
-	babu.moger@amd.com,
-	fustini@kernel.org,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	fenghuay@nvidia.com,
-	shuah@kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	kunit-dev@googlegroups.com,
-	linux-doc@vger.kernel.org
-Cc: Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [RFC PATCH 13/13] docs/resctrl: Document logical control IDs and hardware entries
-Date: Mon, 30 Nov 2026 10:29:29 +0800
-Message-Id: <20261130022929.71748-14-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=FoP+S/Zu
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=S2+GAWJu093KmsSX+p7Xa5DYqGY04zbqmyhRiBRhNQA=;
+	b=FoP+S/ZuUgZhkugJDKfGpPKJdLiOb7/sLhugz8VzW0r5yZvf1zD2eUrmRcL1Ggxbu1nf5oSNo
+	oN+tNaSB5x1PKoeODmysqEG3iDjqciVhzCGBPrGyusX/zt47k4k4N53kn/6G6ymsH00DcYKpOxs
+	EIUqKWzwMUGNTecHH4ZlqLc=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jd7QV6DRrznTZn;
+	Mon, 30 Nov 2026 10:34:42 +0800 (CST)
+Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
+	by mail.maildlp.com (Postfix) with ESMTPS id 2ADFD40586;
+	Mon, 30 Nov 2026 10:35:29 +0800 (CST)
+Received: from localhost.localdomain (10.50.159.234) by
+ kwepemo200009.china.huawei.com (7.202.195.26) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.45; Mon, 30 Nov 2026 10:35:28 +0800
+From: Long Wei <longwei27@huawei.com>
+To: <rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>
+CC: <shuah@kernel.org>, <akpm@linux-foundation.org>, <linux-mm@kvack.org>,
+	<kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <hewenliang4@huawei.com>, Long Wei
+	<longwei27@huawei.com>
+Subject: [PATCH v2 1/2] mm: memfd_luo: pick up seals added after preserve at freeze
+Date: Mon, 30 Nov 2026 10:32:46 +0800
+Message-ID: <20261130023247.2728481-2-longwei27@huawei.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130023247.2728481-1-longwei27@huawei.com>
+References: <20261130023247.2728481-1-longwei27@huawei.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -120,113 +73,94 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ kwepemo200009.china.huawei.com (7.202.195.26)
 
-Document how logical control IDs map to controller-local hardware entries.
+A seal added to a memfd after the memfd was preserved with a
+liveupdate session is accepted without any error, but once the kexec
+handover is over the retrieved memfd no longer has it: the change
+silently disappears instead of being rejected.
 
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+memfd_luo_preserve() snapshots the file seals into the serialized
+state, but userspace may keep operating on the memfd until the
+handover, by design, so the preserve-time snapshot is naturally
+incomplete: a seal can be added at any point in the window between
+preserve() and kexec.  memfd_luo_freeze() only re-read the file
+position and retrieve() replays the frozen snapshot, so those window
+changes were never picked up.  Freeze is the last point before kexec
+where they can still be sampled; there is no second chance after it.
+
+Re-read the seals at freeze time, mirroring the file position
+handling: freeze is the final snapshot point and changes made after
+it are not preserved.  The new seal set is only revalidated when it
+actually diverged from the preserve-time snapshot, and the validation
+must fail here rather than at retrieve(): while the old kernel is
+still in control the live update can still be aborted, but after the
+handover a seal that memfd_luo_retrieve() cannot replay would already
+be past the point of no return.
+
+Fixes: 8a552d68a86e ("mm: memfd_luo: preserve file seals")
+Signed-off-by: Long Wei <longwei27@huawei.com>
 ---
- Documentation/filesystems/resctrl.rst | 88 +++++++++++++++++++++++++++
- 1 file changed, 88 insertions(+)
+ mm/memfd_luo.c | 27 +++++++++++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
-index 2750f2eabf70e..64c207d17e214 100644
---- a/Documentation/filesystems/resctrl.rst
-+++ b/Documentation/filesystems/resctrl.rst
-@@ -541,6 +541,94 @@ conveyed in the error returns from file operations. E.g.
- 	# cat info/last_cmd_status
- 	mask f7 has non-consecutive 1-bits
+diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
+index 6b68220275eb..08524125475e 100644
+--- a/mm/memfd_luo.c
++++ b/mm/memfd_luo.c
+@@ -54,6 +54,9 @@
+  *   File seals set on the memfd are preserved and re-applied on restore.
+  *   Only seals known to this LUO version (see ``MEMFD_LUO_ALL_SEALS``) may
+  *   be present; preservation fails with ``-EOPNOTSUPP`` otherwise.
++ *   Seals added after preserve are picked up when the file is frozen for
++ *   kexec. Freeze is the final snapshot point: like the file position,
++ *   changes made after it are not preserved.
+  *
+  * Restrictions
+  * ============
+@@ -322,7 +325,9 @@ static int memfd_luo_preserve(struct liveupdate_file_op_args *args)
  
-+Logical control IDs and hardware entries
-+========================================
-+
-+With direct indexing, a control group's CLOSID also selects its hardware
-+allocation entry. The smallest controller table therefore limits the number
-+of groups, even when most groups only need a private policy on another
-+resource.
-+
-+Controllers with request-ID mapping can accept more identifiers than they
-+have hardware entries. Separating the logical control ID from these entries
-+allows one group to have a private policy in one mapping table while sharing
-+the root policy in another. Each independent mapping table allocates its
-+entries separately::
-+
-+                         generic resctrl
-+                        logical control ID
-+                                |
-+             +------------------+------------------+
-+             |                  |                  |
-+            x86             arm64 MPAM       RISC-V CBQRI
-+        direct index        MSC mapping     mapping (proposed)
-+             |                  |                  |
-+       hardware entry     internal PARTID    controller entry
-+
-+Direct-index controllers retain their existing behavior. For MPAM, all RIS
-+in an MSC share one PARTID mapping table. A component uses narrowing only if
-+every MSC serving it supports PARTID narrowing. Components that
-+share an MSC cannot mix narrowing and direct indexing; if one requires direct
-+indexing, all components connected to that MSC retain direct indexing and its
-+safe limits. The proposed CBQRI mapping extension can use the same model, but
-+its RISC-V backend is outside this patchset.
-+
-+The logical ID range remains bounded by the identifiers that all requesters
-+and controllers can accept. ``num_closids`` does not guarantee enough
-+hardware entries for every group to have a private policy in every mapping
-+table.
-+
-+Group policy lifetime
-+---------------------
-+
-+Creating a group assigns a logical control ID but does not allocate private
-+entries in mapped controllers. Until a policy using a mapping table is
-+written, the group's requests use that table's root entry and follow the root
-+policy.
-+
-+The first policy written for a mapped controller allocates a private entry in
-+its mapping table, even if the policy equals the root policy. resctrl
-+initializes the entry for every controller sharing that table, then maps the
-+logical control ID to it. The configured controller receives the group's
-+policy; the others are initialized from their corresponding root policies.
-+Controllers backed by other mapping tables continue using their root entries.
-+
-+For example, if controllers A and B use independent mapping tables, ``g1`` may
-+configure only A while ``g2`` configures only B. A maps ``g1`` to a private
-+entry and ``g2`` to its root entry; B maps ``g2`` to a private entry and
-+``g1`` to its root entry. A therefore needs entries only for the root group
-+and ``g1``, while B needs entries only for the root group and ``g2``.
-+
-+This arrangement requires hardware support for controller-local request-ID
-+mapping. Without it, a request ID directly selects the same-numbered entry in
-+A and B, so ``g1`` cannot select its private entry in A and B's root entry,
-+nor can ``g2`` make the opposite selection. Both groups then require private
-+entries in both controllers.
-+
-+Direct-index controllers retain their existing group initialization; later
-+root updates do not change those groups' policies. A mapped controller that
-+shares a newly allocated entry with a configured controller also stops
-+following later root updates because both use the same mapping table.
-+
-+If an entry is unavailable, the write returns ``ENOSPC``. The group keeps its
-+logical ID, and the write can be retried after another group releases an
-+entry. Exhausting logical IDs instead causes group creation to fail.
-+
-+Mappings are published only after their entries have been configured. Tasks
-+and CPUs return to the default group before entries are retired and logical
-+IDs become reusable. A failed removal retains the group and ID for retry;
-+entries whose state cannot be recovered must remain unavailable.
-+
-+CDP uses separate request PARTIDs and default entries for data and code. An
-+explicitly configured data or code policy consumes its own entry on a mapped
-+controller. Monitoring ID limits are unchanged; RMID exhaustion can also
-+prevent group creation.
-+
-+Updates across controllers are not globally atomic. In-place updates to
-+existing entries do not guarantee rollback of all controls on a hardware
-+failure.
-+
-+
- Resource alloc and monitor groups
- =================================
+ static int memfd_luo_freeze(struct liveupdate_file_op_args *args)
+ {
++	struct inode *inode = file_inode(args->file);
+ 	struct memfd_luo_ser *ser;
++	int seals;
  
+ 	if (WARN_ON_ONCE(!args->serialized_data))
+ 		return -EINVAL;
+@@ -330,10 +335,28 @@ static int memfd_luo_freeze(struct liveupdate_file_op_args *args)
+ 	ser = phys_to_virt(args->serialized_data);
+ 
+ 	/*
+-	 * The pos might have changed since prepare. Everything else stays the
+-	 * same.
++	 * F_ADD_SEALS takes inode_lock, so sample the seals under the same
++	 * lock to get a consistent final value.  f_pos is sampled here under
++	 * the same inode_lock as preserve did; freeze is the last snapshot
++	 * point for both.
+ 	 */
++	inode_lock(inode);
++	seals = memfd_get_seals(args->file);
++	if (seals < 0) {
++		inode_unlock(inode);
++		return seals;
++	}
++
++	if (seals != ser->seals) {
++		if (seals & ~MEMFD_LUO_ALL_SEALS) {
++			inode_unlock(inode);
++			return -EOPNOTSUPP;
++		}
++		ser->seals = seals;
++	}
++
+ 	ser->pos = args->file->f_pos;
++	inode_unlock(inode);
+ 
+ 	return 0;
+ }
 -- 
-2.39.2 (Apple Git-143)
+2.43.0
 
