@@ -1,72 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057378;
-	b=f4rXZOPpdp7Xrf34cULExOJQ7D89vyzJDd5JabjXwnfLTdyLy47NZHhy7VlcD7fbkH9H
-	 1EU78mJJ2DW/5upCHPxo8y9EcpzlG+8h8QnAUvLVSMfdJk1FHTwzHXRxG1Wx68nFaalFX
-	 nLWy+LKS4IcGCMgFE2xWjolF0ZrRYdEoozA+bgdSGfwKquZSNaxOpWXSCcqZngHH5/lbx
-	 N6dNoWtlo9qFqGMvi6JA/95EjVqXEtYtKYKOy6X//1tVLhpkhug5ah5Q+otF+eXMimib8
-	 kfzKWouMi6G6ZL91Qzw8e2xwYf45ec5JerjARvd5LoOKIEzncXX6K0Adu1DcA/8iDGg==
+	t=1796057482;
+	b=dGMTz2TQAWsnzBYr0eV4X8rcWtZHa7VkpxoKbKfRdukAQzyBkZtn76aLN74yOJtG2OFN
+	 RuyybUkqHRhwuKRfbACqt0l6JPGsoReXoZ+qh5kHnnfNBnJsZSNfxOpmvnZcwYKmxYpqD
+	 VAmNF5h/OPhcZxylDWJUS7xhHBsgfchXk6ekEmEIDHneDJRYTyYUag3LjiTjcuuNSEOHs
+	 hWtOcBnydPDhrooe6v0BmvL+zFKVwLJl5MKhMsToRRhmyZJ6bj8IyHWecFqgo9q6gGDs2
+	 F+MAt/aMM2xFeXGtt8A98oZ8HT/AjyEHdG9vR1EzBvG0t7TTMGv3JbS/Vj9RqG7tcnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057378;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=5uHPzLUg/fPvxtGICtW4IDm/eeFz0McI4aMZ/pdyjOw=;
-	b=M/bSd7owUpzfcjmynasvj3DKeAKSnsHjczTOWLZy5xAfLyjiMjsTf2Xm6shgg4Rvo2zh
-	 uXtLoR/JfoPU/N1qdmZnHPBM37J/liI33PwqHDeCIpHNgo1qEm21NvDNwZzXCQFdZUWKJ
-	 iTzB8AYeIo8KSCVpcSXOyR0mgaonUQgjRRBRp/yFGRYt4orBCX5kHYjfiRgz7RIt4QVsP
-	 hz9JpUvuq0YXqxq/bw8ust/ughMxdSY04KNbfEKWpvn8Z4sphYkIgY4A5GcV/iYW/Yr9N
-	 nKdqPlRFIbgb3EdT9uj3wj89ijt4KQ1W+T6gf5S8M50pITJEYOc3iXPf/2C/gsajR8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057482;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=6QFs1pkmzlO4En1S/WCsEIRhxCbPkWIUfNikZc16lXE=;
+	b=jcEfbxg/zUp9LZONpg07ZhIlznTVqDups072aPK/abOvyBMAv8+7qL94bZn8xluKfhI0
+	 ydCnYqr02VCYytL/mhYyDjbjkNgutgYLfVUXZ282tAN1v25lBmXAJwRjHy3XxazsUpB96
+	 +1lYPqKOuNSwjuESvqAWafj3EHQmZ4BpaUzxGvZBHoF4ab6oJQIqYnspOLe2/NXcEBiSs
+	 2YG3jmjyivvI6iJ/2MMnTdxtd1pEdh1IpkzNG0OCUSNzQ8Lzb0n4GAXa9yr6SCZyc0Kpt
+	 q8Z/5qyuoBTQdmfZllX7TplBXEEYwt5VMfRkLXrenJqqotRQ+SHkDGexXYarzxPxHYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="AHLiT9b/";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13B6A606A320;
-	Mon, 30 Nov 2026 16:49:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13B6A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=a7dAKuj8;
+	arc=none smtp.remote-ip=195.10.208.47
+Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE36606A320;
+	Mon, 30 Nov 2026 16:51:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BE36606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AHLiT9b/
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 82F1D1575;
-	Mon, 30 Nov 2026 08:49:34 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D0CF73F632;
-	Mon, 30 Nov 2026 08:49:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796057377; bh=0dvtg0IWRe5DzM53vZlBCRgx2JXs8KIggXkla52Pdhk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=AHLiT9b/PMzSSzzXqgJkKu1TKcDmNiDACdFUyes+hlL1DQ26H92j2t83cTFugUZ5R
-	 r5ik294tcnJ54buErKItOiQPvBb5835bBDtY0sazKQC6txBG5u/14TvpUEAbMgzjky
-	 ZjBHuHUVBEjaQZc/9FzkhUM/aUo9gqm4ayyS+Vmw=
-From: Leonardo Bras <leo.bras@arm.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Leonardo Bras <leo.bras@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=a7dAKuj8
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jdVQk3sdtz3wYl;
+	Mon, 30 Nov 2026 17:51:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796057470;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6QFs1pkmzlO4En1S/WCsEIRhxCbPkWIUfNikZc16lXE=;
+	b=a7dAKuj8fgZJY7xgPx1y4vDpZV41XiVEKwOVEZ9vaUC1ivonq73zcgH5rMLPxq7F+EjCq6
+	CHIJ0bhsUXqe2xyqutheqOnIvZ1mR6Y7yoC3rBHaICohPMlyqx3TbaAIZZovq58+TfUt3P
+	HPq+Ul+gBi+Ph7esjGS/JTIxKcygmL07LZ+53Wu5UuaXQhoPUhA7fyIMHbOKyyWh3laJ86
+	r/4C3+JVcXusQyEHxsKT8fDdYhB+4LF3TGJB5tycFIDMuKG5jhihW0Rbd+la5stnGq2mmK
+	9IO5XX6QJCA6VAH+nN/zpmebqwowYgDQozmS1k2MenGokamcjLoJF73s3y7oUQ==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: nicolas.dichtel@6wind.com
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
 	Shuah Khan <shuah@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Peter Maydell <peter.maydell@linaro.org>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	Yao Yuan <yaoyuan@linux.alibaba.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	kvmarm@lists.linux.dev,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v22 03/16] KVM: arm64: Manage GCS access and registers for guests
-Date: Mon, 30 Nov 2026 16:49:24 +0000
-Message-ID: <aw2pE1a1aIPOD4RY@LeoBrasDK>
+Subject: Re: [PATCH ipsec v2 1/2] xfrm: advance the route generation when policies are removed
+Date: Mon, 30 Nov 2026 17:51:02 +0100
+Message-ID: <20261130165103.526794-1-ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130-arm64-gcs-v22-3-80454edf47ea@kernel.org>
-References: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org> <20261130-arm64-gcs-v22-3-80454edf47ea@kernel.org>
+In-Reply-To: <2027ff78-c342-4ab2-a289-c343f0c4a457@6wind.com>
+References: <cover.1795797791.git.ralf@mandelbit.com> <3c91d1fc49e074fea1e87a7fdb8d4157fc42b342.1795797791.git.ralf@mandelbit.com> <2027ff78-c342-4ab2-a289-c343f0c4a457@6wind.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -76,30 +84,68 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jdVQk3sdtz3wYl
 
-On Mon, Nov 30, 2026 at 04:35:44PM +0000, Mark Brown wrote:
-> GCS introduces a number of system registers, on systems with GCS we need
-> to context switch them and expose them to VMMs to allow guests to use
-> GCS, including forwarding of traps for the EL2 registers with nested
-> guests.
-> 
-> Since the effects of GCSCR_ELx.EXLOCKEN are not controlled by
-> HCRX_EL2.GCSEn we always load GCSCR_EL1 for guests, even if they are not
-> using GCS.
-> 
-> In order to allow guests to use GCS we also need to configure
-> HCRX_EL2.GCSEn, if this is not set GCS instructions will be noops and
-> CHKFEAT will report GCS as disabled.
-> 
-> Signed-off-by: Mark Brown <broonie@kernel.org>
+On Mon, 30 Nov 2026 11:08:21 +0100, Nicolas Dichtel <nicolas.dichtel@6wind.com> wrote:
+> Le 27/11/2026 à 17:48, Ralf Lici a écrit :> Only xfrm_policy_insert and
+> xfrm_set_default advance the IPv4 and IPv6
+> > route generations. Deleting, flushing or expiring a policy does not, so
+> > a route that a socket cached while an allow policy without templates
+> > matched its flow keeps validating after that policy is removed, and the
+> > socket keeps sending in plaintext although a policy requiring IPsec now
+> > matches. xfrm_policy_insert also advances the generation before
+> > unlinking the policy that the new one replaces, which can still be
+> > matched until then, since the new policy can be linked behind it.
+> > 
+> > Advance the generation once a policy is unlinked by a delete or by its
+> > expiry, once after all policies are unlinked by a flush, and after the
+> > replaced policy is unlinked by an insert. Socket policies only apply to
+> > their own socket and are left out.
+> > 
+> > Fixes: ee8372dd1989 ("xfrm: invalidate dst on policy insertion/deletion")
+> > Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+>
+> Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+>
 
+Thanks Nicolas.
 
-As per [1], feel free to add my R-b.
+Sashiko raised three points on this patch [1]:
 
-Thx,
-Leo
+- The IPv6 cookie is still read after the policy lookup, so a lookup
+  that matched the allow policy before the unlink can store the new
+  serial. That is the late cookie sampling race in general, which the
+  writer side cannot close. "ipv6: validate cached dsts against the
+  netns route generation" [2] closes it by sampling the generation
+  before the lookup.
 
-[1]https://lore.kernel.org/all/aphSYqKrgUq5Qycu@LeoBrasDK/
+- rt_genid_bump_ipv4 is a plain atomic_inc, so the unlink is not
+  ordered before it on weakly ordered architectures. I'll add
+  smp_mb__before_atomic in v3.
+
+- xfrm_policy_delete also runs from the policy timer, in softirq
+  context, and for IPv6 the bump is fib6_flush_trees, a walk of every
+  route. Policies that expire together would walk the FIB once each in a
+  single softirq, and both policies and routes only need CAP_NET_ADMIN
+  in the netns. [2] turns the IPv6 bump into a counter increment, but
+  that is net-next.
+
+For the last one I see three options for net:
+
+a) defer the bump in xfrm_policy_delete to a per-netns work item, like
+   policy_hash_work, so that expiries coalesce into one walk in process
+   context;
+b) keep the bump synchronous, as in this version; or
+c) leave expiry out of this fix.
+
+The first option seems the right fix to me but let me know if you prefer
+a more "minimalistic" approach for a bugfix commit.
+
+[1] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1795797791.git.ralf%40mandelbit.com
+[2] https://lore.kernel.org/netdev/cover.1795642432.git.dahern@nvidia.com/
+
+-- 
+Ralf Lici
+Mandelbit Srl
