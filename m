@@ -1,85 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022094;
-	b=k3ZHVSPuUKlzM6ED1OWF6+gS/aNrhYGhxwlOLCPxJN8MQxa5XK7rpdWvUinCEo9C5WVF
-	 Ry0jiGBEnkbcFJSBiuECYn/NYRt5weNw2YcTKWQ3YuT2p1BTrcVlgTC1wYqTzTTbBfUI3
-	 TMK2vtlxftfPCXrLsgtHVnYm0HpdxFtx3goLuCGpuXzXqPZ8/6O81bpNUfnA24wT4XMHF
-	 zhz15OtufZTDLlGhJbSHwVndP6RPS/BGnuvPJC8dCnHSmoYY0s2Gl0dEC6whdJqFDEikw
-	 u7LZiM6w2vzLkgLv+4EuJ8qXS7jFcL2FrXiOhUvjKD2sqTOewCl8yQLt2pb4BO2axOA==
+	t=1796022223;
+	b=yu7E0OpS0WQ058do0BqWayhyHoo46kA8sd1ph7H96urKby4cLZ/tS7QqcXy8hX8juTrR
+	 5m2uPIA1Fi0Ut7Y/AINM4nKsHFJbNyqV/tcyhx5amumKCVZ6koNoLS1BbS+hDrwAfxAgD
+	 rwynn3hy+jAzkNoTiAYOVgQiVhOCzU6Er0kRJX+CDifaqrlDRxIAz1MRtqcY2eFG37Eq2
+	 sDLN1xoxUkwBCBFS+q/r5kRiYFKrAcM6UcpgnMAqFoa0/vrvprw+ypVfLqINcH1I0/tH7
+	 6Qrz17dW/3i9HouUfdqEOr/wJ7dopmK87C79/yTkN6zaHbDKSU+UrKbWCTc5z81T8Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022094;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ARUbyOW6oDdqHU2Am5c0RFGp7MqPYOgntEFcH1qv1Yw=;
-	b=E0chqKawBftDWdY5VboJNu15wuVlef0bcvcqfrxmcvKMeTP2lJxYSTv5I5JriNvPbS+H
-	 d3IRSMHRzzjW6BOrlfe8I3iRYwqVXoO0z928G6zvYWO/g9tzqbbEr0ehHXZ6HAuyv/wTg
-	 BU3W1BIxEhyQ62Jc5FGpT/nV2n6PpvZk/F4P/7euIsZg3qeVq5+mHdHVKRf4dDymMo6O7
-	 pRzJtrqsOb5Po0wTIZLmju0rvehQVPpFwcrVWFdZCy+WW7l5KpjaLzR2p816nVjOxnpf8
-	 9vrGNg46HmVuf+25PzsUtW5uDvrFhNL+z2Uw/TFiKDZqalxiJhWwOd9/E5IepFBTGgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796022223;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=wEr6R+duqW9IevVEavNBDwUVJHDiozi3GJcAdNMNOSU=;
+	b=haE3tcSz0f3QKE+snh1qH/OntD1GKI3HJ8tdG4HfOdaehT0KsvRLShXhVNd3nyZPXUTi
+	 lUyggDPkfoOBzzXhsWVgKoGfwYmmpbsEEb2bBTHoOsX1VbcYvSnNLXaH1mojuVZcM1Pc+
+	 Wf8v3hhSGAj9KsKbCNidnacTyI/2LCKtvO7F1gfiiabNP6kM69kKx54quOO8CHvE6YrDK
+	 +Inj+crHFQcD7nJOSKJl3hCF76Ywn0qC1iYAnqQcH7kq3/ctGJmUcz4CnezlYTca1QzE6
+	 ElCt4ogRUSUhDp+Z7WwqYm/h32f/sEp4qLRiYX6sjtqXu9y45SsLG7D2ATBex+t+zdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNhK8fkn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="LCP8/Zx2";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4CC49606A31C;
-	Mon, 30 Nov 2026 07:01:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6E5E606A320;
+	Mon, 30 Nov 2026 07:03:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6E5E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNhK8fkn
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 04F4D1F00897;
-	Mon, 30 Nov 2026 07:01:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796022093;
-	bh=ARUbyOW6oDdqHU2Am5c0RFGp7MqPYOgntEFcH1qv1Yw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XNhK8fknodkDoaWHtAWMGTItoqk+iQFMoqsmWDgo+W3ZvtiZRlxJOS7aSY/7qdynm
-	 RsEkDvyrPkkni4CK0wNz6Auat3YDshdAMx3R43cJXuB/St02BDpqnqy9QQhoWpr0l4
-	 XaLUwL5hhrJ6QaWObuQWTkbOHI9khxsqI/Q38nG67Atrfjbq63jENyaWWR0iv6D0X3
-	 iAD9DYlFnmg4rWhKg0BKNYvJYJQ4cuWbzwt50oAYw2Vntka/bfwQWaZ1mFB2vdPy+F
-	 qoslJXYaKj/1z7TGD0X8h3Y6iZAPmu8SXl7+1tpqpjEY5P3oEXmk9ATxJPDE24aEy4
-	 dDuUckzaaZWHg==
-Date: Mon, 30 Nov 2026 09:01:29 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
-Message-ID: <aw0fSTHHo9vMYyEH@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-29-jarkko@kernel.org>
- <awzSm7-0rV-fR9bx@kernel.org>
- <awzh6QL5y30wmTHr@kernel.org>
- <aw0cgk4LT71qxZj1@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LCP8/Zx2
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5YZGe690743;
+	Mon, 30 Nov 2026 07:03:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=wEr6R+duqW9IevVEavNBDwUVJHDiozi3GJcAdNMNO
+	SU=; b=LCP8/Zx2CCjDMzz5PTIAY1RjRCQ5OajFRfXBuHj09Ye01d02YHbLYoTor
+	YmocEhnBRTIP9oozssQgI72Nn8Z+VSirUJhDxNd+vWF9c7xOBjh2ElNqCzXPuf6O
+	lkxyVMnRMBrj90rvEUfgEVlmOsjORPI820lCSwid5lMcGeL00gyUMMuxTOKPJgFK
+	rSsnWJ+4Az6mDBZmFnwA2h3T4oCqYrPWjgnomk5ld1JMolmwvGUQ0rDzFjapvIJ2
+	AyBdkweV2qf5fJl0bA9IBI2V52fceBrnIFB0vbV0c/jX5bZOAldTwgOqSpuL91Ak
+	24sIF5jEFo68X5AN81MUtE2owkC3A==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmsxka2-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 07:03:16 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5JO8w634116;
+	Mon, 30 Nov 2026 07:03:15 GMT
+Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j8asgktx8-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 07:03:15 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (smtpav07.fra02v.mail.ibm.com [10.20.54.106])
+	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AU73BFJ49283360
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 07:03:11 GMT
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 952112004B;
+	Mon, 30 Nov 2026 07:03:11 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2355820040;
+	Mon, 30 Nov 2026 07:03:09 +0000 (GMT)
+Received: from li-1f41034c-3387-11b2-a85c-e9b9dc24f310.bl1-in.ibm.com (unknown [9.123.2.4])
+	by smtpav07.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 30 Nov 2026 07:03:08 +0000 (GMT)
+From: Shivani Nittor <shivani@linux.ibm.com>
+To: linuxppc-dev@lists.ozlabs.org
+Cc: maddy@linux.ibm.com, hbathini@linux.ibm.com, chleroy@kernel.org,
+        ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+        eddyz87@gmail.com, shuah@kernel.org, bpf@vger.kernel.org,
+        linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] powerpc/bpf: Support indirect calls to BPF subprograms
+Date: Mon, 30 Nov 2026 12:33:06 +0530
+Message-ID: <20261130070307.126765-1-shivani@linux.ibm.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -89,124 +92,107 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw0cgk4LT71qxZj1@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: JOLp6SV0e8IOevKO83I18CVDpPZOtI-S
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyNiBTYWx0ZWRfX+9m5XMlhWZ9j
+ /ZFruhcDoQsI7Mj6iy3wNERplCIgk+cPVgMd7Xtl+k23JXp0qInHddO4dIAywuwpFVPrfJK6p1m
+ u5Bijr7cV3XoZyPijA1aO/R8FeIOQW2cnc+cdeHevbOWFOT0ZFZ5lVV2c2y59ERtJq3IHdLlYzK
+ oJcEWVfStMJtRANt63KVUQ32vepz8xHUDD9TZIJLRYaWqEStOpcCIrATg0UwbBIcd2ghugzSuDj
+ 8Nj26pv97uFwrLTTu4qkrh9FoVH807OmMngAvpniJ4PxrhO/BuoglFVhBVWbF7sI418DYCmF/Hy
+ UDPdJw7iVyGAuOyyZePAX20k/ce/91yXJlNdKFYSCDpXFBu8ClqyFmbxtGoOoAiGGSMjHj/bO5g
+ EYMCRJcfb068F9FVC894OgSR6uY7n0rePm2yoVa7lfSe5gmtjkYG4E9Vy7G5VJghgkDEB8uEJCV
+ 0nJPK+ccxfgUYqJ+Brg==
+X-Proofpoint-GUID: 7QwcXJNEinppqWXi20Eszoro9gYGhJ9g
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyNiBTYWx0ZWRfXx9D2MovQidpJ
+ BkZSLYn6Lfkn0Mj3NIMAEW00SpS0obcm2LXHmTwUBVS66qDSnihatWSHSSZm0vFrRXzwaAr2MzQ
+ mxq5z+ONmho03D/48yzMIJaPMaDfCAU=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0d1fb5 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=TVIZ5HJPoGsvUMDor7cA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1011 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300026
 
-On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
-> > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
-> > > > Verify the userland_open() control object, namespace sharing,
-> > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
-> > > > and userns_set_idmap() uAPI and security invariants across privileged,
-> > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
-> > > > 
-> > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > > 
-> > > 
-> > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
-> > > 
-> > > 	$ make
-> > > 	  make help                 Show this help
-> > > 	  make list                 List available defconfigs
-> > > 	  make download             Prime the download cache
-> > > 	  make sdk                  Build and cache SDK toolchains
-> > > 	  make configure            Force <BOARD> configuration
-> > > 	  make savedefconfig        Save minimal <BOARD> defconfig
-> > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
-> > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
-> > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
-> > > 	  make ssh                  Open an SSH session to <BOARD>
-> > > 	  make burn                 Write existing image to DEVICE (does not build)
-> > > 	  make clean                Remove build artifacts
-> > > 	  make clean-sdk            Remove cached SDK toolchains
-> > > 	  make lint                 Run linters
-> > > 
-> > > "userland" target builds a a hybrid ISO containing a bootc/composefs
-> > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
-> > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
-> > > environment because I needed something like that for testing lockdown
-> > > hibernate patches.
-> > > 
-> > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
-> > > BOARD=tpmdd_amd64" running the kselftest:
-> > > 
-> > > 	TAP version 13
-> > > 	1..1
-> > > 	kselftest: Running tests in userland
-> > > 	# timeout set to 45
-> > > 	# selftests: userland: test_smoke.sh
-> > > 	# TAP version 13
-> > > 	# 1..17
-> > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
-> > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
-> > > 	# ok 5 UserlandUapiTest.test_create_flags
-> > > 	# ok 6 UserlandUapiTest.test_get_nsfd
-> > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
-> > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
-> > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
-> > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
-> > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
-> > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
-> > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
-> > > 	# ok 13 UserlandUapiTest.test_share_nsfd
-> > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
-> > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
-> > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
-> > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
-> > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
-> > > 	ok 1 selftests: userland: test_smoke.sh
-> > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> > > 
-> > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
-> > > 
-> > > Generally I plan to make it model based stochastic test with seed
-> > > printed at start so that failures can be replayed.
-> > > 
-> > > I've used model based testing lately very successfully in my Landstrip
-> > > stateless parametric agent sandbox (compatible with Anthtropic's policy
-> > > format): https://github.com/landstrip/landstrip
-> > > 
-> > > It feels like right way to go so that the syscall interface can be
-> > > actually stressed.
-> > 
-> > It's also "crypto-ready" architecture. I.e. given that entities are
-> > inspired by confidential computing workloads, there's a clean staging
-> > phase, and that provides integration points for having cryptograhic
-> > measurement, if that is ever wanted. Obviously, that would be still
-> > non-trivial problem but architecture is doing best effort on helping
-> > to resolve it.
-> 
-> This could be useful actually in lockdown-hibernate. It could have
-> more zeroing host OS state mode as long as boostrap can decrypt
-> the container after powering up back from S4.
-> 
-> Unconsidered idea, and partly off-topic but had to write this down
-> as lockdown-hibernate is active review process.
-> 
-> I.e., possibly in addition to PCR 5 trampoline, it should have
-> "container mode".
+The BPF callx instruction allows indirect calls to BPF subprograms
+through function pointers. Unlike direct calls, where the target
+subprogram is known at JIT compilation time, callx requires the
+target address to be obtained at runtime.
 
-In container-S4-wakeup the same trampoline would be used but I'm
-thinking could you only sign a critical portion of the RAM and
-forget rest and wake up rest of the state from a container.
+Add callx instruction support to the PowerPC BPF JIT for PPC64
+ELF ABI v2.
 
-Might be a bad idea but highlights how important it would be for a
-container abstraction to be relatively opaque object so that other
-things like authentication and power management have also room for
-consideration.
+Implement handling of BPF_CALL | BPF_X instructions by loading
+the target register into the count register (CTR) using mtctr
+and invoking the target subprogram using bctrl. Move the return
+value from r3 into BPF_REG_0 after the call. Setting SEEN_FUNC
+ensures the Link Register (LR) is preserved by the prologue and
+epilogue.
 
-I think where the design is going wrong all the time is to consider this
-as Linux namespaces feature while container is actually more like "soft
-arch" and the feature that I've been doing can be imagined as "soft
-kexec".
+Add bpf_jit_supports_callx() in bpf_jit_comp.c to indicate that
+CALLX is supported when CONFIG_PPC64_ELF_ABI_V2 is enabled.
 
-Br, Jarkko
+Signed-off-by: Shivani Nittor <shivani@linux.ibm.com>
+---
+ arch/powerpc/net/bpf_jit_comp.c   |  5 +++++
+ arch/powerpc/net/bpf_jit_comp64.c | 21 +++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+
+diff --git a/arch/powerpc/net/bpf_jit_comp.c b/arch/powerpc/net/bpf_jit_comp.c
+index ce2966c52ac5..42762dc24198 100644
+--- a/arch/powerpc/net/bpf_jit_comp.c
++++ b/arch/powerpc/net/bpf_jit_comp.c
+@@ -564,6 +564,11 @@ bool bpf_jit_supports_subprog_tailcalls(void)
+ 	return IS_ENABLED(CONFIG_PPC64);
+ }
+ 
++bool bpf_jit_supports_callx(void)
++{
++	return IS_ENABLED(CONFIG_PPC64_ELF_ABI_V2);
++}
++
+ bool bpf_jit_supports_timed_may_goto(void)
+ {
+ 	return IS_ENABLED(CONFIG_PPC64);
+diff --git a/arch/powerpc/net/bpf_jit_comp64.c b/arch/powerpc/net/bpf_jit_comp64.c
+index c1e86fe0bd79..e5fda9cbb44b 100644
+--- a/arch/powerpc/net/bpf_jit_comp64.c
++++ b/arch/powerpc/net/bpf_jit_comp64.c
+@@ -1745,6 +1745,27 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
+ 			/* else fall through to the epilogue */
+ 			break;
+ 
++		/*
++		 * Indirect call to a BPF subprogram
++		 * Supported only on PPC64 ELF ABI v2 (gated via
++		 * bpf_jit_supports_callx()).
++		 *
++		 * Note: The verifier guarantees that the target is a JITed BPF
++		 * subprog, whose prologue does not depend on r12 (the ELFv2
++		 * global entry point convention): r2 is reloaded from
++		 * paca->kernel_toc, or isn't used with PCREL. So the target
++		 * only needs to be in CTR, and r12 need not be set up.
++		 */
++		case BPF_JMP | BPF_CALL | BPF_X:
++			ctx->seen |= SEEN_FUNC;
++
++			EMIT(PPC_RAW_MTCTR(dst_reg));
++			EMIT(PPC_RAW_BCTRL());
++
++			/* Move return value from r3 to BPF_REG_0 */
++			EMIT(PPC_RAW_MR(bpf_to_ppc(BPF_REG_0), _R3));
++			break;
++
+ 		/*
+ 		 * Call kernel helper or bpf function
+ 		 */
+-- 
+2.52.0
+
