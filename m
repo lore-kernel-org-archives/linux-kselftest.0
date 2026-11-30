@@ -1,69 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796025490;
-	b=OnmEGqjtGg+fXAa5JM+9KOJxJ90R91GWY0Yno6mZFFL88dV9ObiLMRLCS6U9z0WGv7wp
-	 0gl4gTrXq7kOQD0VsKAZvQOat8oYt4b6KW+GoA8LHJzIsLDGkHI1aQvx8jmRCO9gNamIq
-	 r13Q232SIA3mETYBst53mClsa4bPu9X5Cw2l4+pSWKnk+k0iJZ+X6z6jNsVWy2+cnuZzc
-	 olty9fV4g2zxOnZwHZgmppJZ3/QS466rZRwJf8q4IJsdYY36jtx7TXGYBp9xC/LucYfv8
-	 Op/hioSQGUPrXf4ag1H8MKXSmaYcRJ5AGGKVzinA7eFmXV1VO1Ke8IqrpYpENHX2mlw==
+	t=1796028509;
+	b=XF/Bfc4HGvzhtX6OO7N0kZVSoIDcvqPhp+nQ9hOZf0IzijdAzQxRhohD4lsQUuZdqe+I
+	 yAWaHXay5+UkO5Rqq1hjPYmpOS6Hi/my2q6hWzliZTyWsII/GHiWW2g/t3aLHoIi02SUG
+	 VcC/z1hkjjWSd/kXXHkF5UCuG71RYMe6aKv3xbr1kDDaeFytYN4lSUuUBlGvJTSQs+N/c
+	 7TWwbjiaB+RvO/KvKrRcphPwyjT6R1goxSCjaybYlXZr9gRjjs5BysQ/yVfnmgn0sdcjy
+	 adZT/BBEXfYOQDtSwlrwBznzZ/uUqg4j36F9eqGGMwFLXXv9kTmmRpiTtyMgIArMmlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025490;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
-	bh=LV1Nrm3Ts8U7Nycv0KZIyCtCxiNbW5b1edONDTKe7Cc=;
-	b=0gAZoZJv1nrpyizF3vOdQqqMcPo5QSiiVS/nGfBYvi4hIsgaBT4Hnx8V6GtM3pkCIvIG
-	 BfZtAgqY1nkGWWEzCSctACOpCkYTvHeA1KSFyvFaapO5kIFjjmZcRILlyNNbIgHo4Dijw
-	 1iEiF6DuJmiVPh8wrD+g8GPcKfRfUmZqAGnVO/4RPf/RhCDGi06dGGSz7nt97dSXu7nR3
-	 x6A0SPRyleoUPgbrY66VzP36SCbuTC2DIdkJ/ZNCa8j5MHix85eP2+13pMzByhirrXRzp
-	 lso0wlMmHWhpX145y5CxxcQoUl6qOE7EeRPj8RLuofbZjrtUVa2aHM/SBWyg16vS8Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796028509;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=1AboCuHyT/HNKRfIVcOuMV94guqhCFUPYw5L0V9TKaE=;
+	b=fN9UJrjEFrtCyHwH2yAozCtp366StyVmHW80iPMj5jBJWe4/pOgwSypkPv4DghE6Jr7M
+	 1vks5WRoUNOegbIGqUmCDJ9inGqYSyTF4JMEwFQYpSXNd+DyTAxSj5QrzATXGNN3r/sfB
+	 R6C3BLJTqZjd7ZVOPCP1EYGyodXWtPysjMnBVZL/6jaG8RtuicE5aSUqt3BuvFfSs0f/U
+	 mrRZcbVmhdIE1ppRJdRoEY/HfUAsR4/iwnmMK8aqRH2GvIaiBLvJX22CdnsxBjhoXFov2
+	 /dWpokd4ecLQoiG8m8yhfPm9L5iTMRZ8lhHNBv7N3WbPcmk5DOewoK/XzMGhPgGVw/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=OOh0sld6;
-	arc=none smtp.remote-ip=113.46.200.222
-Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=pereq.eu;
+	spf=pass smtp.mailfrom=cryspen.com;
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=EjtrPYwz;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0DCE606A334;
-	Mon, 30 Nov 2026 07:58:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0DCE606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E8C606A685
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 08:48:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E8C606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=OOh0sld6
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=LV1Nrm3Ts8U7Nycv0KZIyCtCxiNbW5b1edONDTKe7Cc=;
-	b=OOh0sld6+7aFyDMHuv3UDybGn7MwrK655eJEe+wP1mOhoYZwhHqL+LCW3eU0C8PARtl0ae+bo
-	2lAvXPEAcsWY3sWmyV7BG9iLXZ/9os5Bpvvew3/UaUfMZ5hmb+6IK00Jtu1neZuJgtbmCs43M2L
-	ti8tUiG0HX8Gy/i6H2BrSzw=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
-	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jdGb50ScNzLlTS;
-	Mon, 30 Nov 2026 15:57:37 +0800 (CST)
-Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
-	by mail.maildlp.com (Postfix) with ESMTPS id 048F340565;
-	Mon, 30 Nov 2026 15:58:04 +0800 (CST)
-Received: from octopus.huawei.com (10.67.174.191) by
- whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 30 Nov 2026 15:58:02 +0800
-From: Cai Xinchen <caixinchen1@huawei.com>
-To: <nicolas.bouchinet@oss.cyber.gouv.fr>, <xiujianfeng@huawei.com>,
-	<paul@paul-moore.com>, <jmorris@namei.org>, <serge@hallyn.com>,
-	<shuah@kernel.org>, <kalevi@kolttonen.fi>, <caixinchen1@huawei.com>,
-	<maguicai@kylinos.cn>
-CC: <linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <bpf@vger.kernel.org>,
-	<lujialin4@huawei.com>
-Subject: [PATCH v4 5/8] lockdown: drop an unused include and move lockdown_reasons
-Date: Mon, 30 Nov 2026 16:29:11 +0800
-Message-ID: <20261130082914.129495-6-caixinchen1@huawei.com>
-X-Mailer: git-send-email 2.18.0.huawei.25
-In-Reply-To: <20261130082914.129495-1-caixinchen1@huawei.com>
-References: <20261130082914.129495-1-caixinchen1@huawei.com>
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=EjtrPYwz
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso96321135e9.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 00:48:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=pereq.eu; s=google; t=1796028507; x=1796633307; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1AboCuHyT/HNKRfIVcOuMV94guqhCFUPYw5L0V9TKaE=;
+        b=EjtrPYwzbSzYIQg778cZghGELzp/i98TmAM/HTceoUrnyg1LmDqom3GG4yr1/C3ucA
+         HYKZJUTxWwZmO3ExBSIvY1zBjApDhY2Ul8++/vdPjSv3Jk8fKHoNqjNr1DFFcVMdapjw
+         40lsyi9OGn4uJlHergQowhiMeoIgWLbKCCcsOxVnETIrr602s8siNI/+Rl2yI3yt+bUZ
+         dzbfdBlCgpnLeyvtb6/XcQpx+TTzIfGao7Mt69HMZQE4utEnpUnqmhK8ZEyk3Sx5QkMD
+         /axBcSpiXWzwddCBmjapkUnpwVLBJBUhmgaxQxDEBNV3hD/vW3h4CJZufAt44I3PLyHv
+         R+zg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796028507; x=1796633307;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1AboCuHyT/HNKRfIVcOuMV94guqhCFUPYw5L0V9TKaE=;
+        b=Qhruo6OwkKYB8GR6mxzrTSBnutLxHRSSEKaCKBoamhdqF8neohof/qo+mkWd5uZ9qr
+         j6SF5bujpG8fqK7G+3qU/Yk8yHp7zT0F2kBRJlR31RghxC9zQ9R4UA30l7GqJW1x6Eny
+         AU/T8HCoxPV5iCP0q8qxYi+aRX4Y7EEh+2QSTv+P399InesLhzlkyp2CYvzxdhzModn4
+         PpppxjHEs25nqG8yPt/rHJovSZ7TKKZFVNuG3nE02o7qyfoGdSdlx0Ks41Zy4r56tcjk
+         WpP3F1uPJtPO78K7Cc3y4GaydY+7BF/4NPE6U6Y4DOeDL3DR74D4lM9dOccAeG+ynCM4
+         6wyQ==
+X-Forwarded-Encrypted: i=1; AL+hErFzH0ZsTDx75PqigkCkuIgs9BRq09zA/xG3v6Udht4j28ebXTFhrwLkzOmnHuBzArwPQvNnj5ekSuAy+lAsLo4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ZvlbpO0xUT9QiN2QNlJh8aRujF7RFh1ZqaJ1aymjr7or8ibqY
+	M8RILy1A75ldk4lobc8xfdTXco2ZbIJ6EV5PaS5Q7EMcR+7/9V2A4BRb27RVPgHvqD4=
+X-Gm-Gg: AZFdTZegYtFzqaJcLI74xMwzUUMgDYSgFB++2+IzSSzhqG022YdHqnibeUDtNOPS7Ch
+	D0aywuyhjqLs2tI1th+vAPtYcpvqNjL0a7QQ1QtGuPQOrMISndqpfoVZ/9oEjTg7zmEyhj/stA+
+	Btpcg9VuJZ2M7Q10KiZCoDBEOgAvZ9xIlAnQWHWH70JycQWfOZ7M+6Oz5ZSaQkLTov8y3Z4abET
+	O1i3cajMv1/OqCk7eIezWGuFM/dSNuH6JmYQyORcprKUDWfcQC8bR/6vk9pobgcp1ddoy2B3j8S
+	66k28sqNBlXo1WJq5LPt0NPPImOJqY5zMovZ9neqX3D7gL8SQs8JvgCyyk6zuOh0Kpkki9lDA9Q
+	q06qTv8fIEpA0OlC4jsmrue7znbNdFjpU1D8DVpQwR6Ss54hw6isF/76Tmxzxljvf7IxK+q2OzD
+	V/1dfL4gv73Uo9CLJZzCf4F0J8dd3oVLRHy6bSNbssix1b2VmmK+bSug+xiku+vQCErzG8vQPck
+	jpFeoYZNyN7xjSpXOtuH6kKF3re9lBtYU/FArllVeIEj+bBTZ2Z20vgesl7y2Zu/1iqW6AMleED
+	h743xzsniwEUmleAuvY=
+X-Received: by 2002:a05:600c:b8a:b0:4a0:20b4:ba93 with SMTP id 5b1f17b1804b1-4bb88818156mr653208665e9.16.1796028506625;
+        Mon, 30 Nov 2026 00:48:26 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b09bsm1660666875e9.4.2026.11.30.00.48.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 00:48:26 -0800 (PST)
+From: Dan Carpenter <dan@pereq.eu>
+Date: Mon, 30 Nov 2026 11:48:13 +0300
+Subject: [PATCH v3 1/9] KVM: arm64: nv: Use a vcpu request to reprogram the
+ PMU
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -73,148 +92,113 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- whupemk100010.china.huawei.com (7.152.184.41)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-double_exception_v3-v3-1-864856664b26@pereq.eu>
+References: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
+In-Reply-To: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, Rusty Russell <rusty@rustcorp.com.au>, 
+ Marcelo Tosatti <mtosatti@redhat.com>, James Morse <james.morse@arm.com>, 
+ Sebastian Ott <sebott@redhat.com>, Eric Auger <eric.auger@redhat.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>
+Cc: Dan Carpenter <dan@pereq.eu>, Karthik Bhargavan <karthik@pereq.eu>, 
+ =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
+ linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-linux/export.h is not needed since the file has no EXPORT_SYMBOL() usage.
+Sashiko pointed out a sleeping in atomic bug in
+kvm_pmu_nested_transition().
 
-lockdown_reasons[] is only used by the lockdown LSM after the audit data
-was removed from lsm_audit.  Move it into security/lockdown/lockdown.c,
-make it static, and drop the now stale extern declaration.  The existing
-enum comment in include/linux/security.h already pointed at
-security/lockdown/lockdown.c and becomes accurate now that the array has
-moved there.
+BUG: sleeping function called from invalid context at ./include/linux/sched/mm.h:322
+ kmem_cache_alloc_node_noprof (mm/slub.c:4679)
+ perf_event_alloc (kernel/events/core.c:13522)
+ perf_event_create_kernel_counter (kernel/events/core.c:14500 kernel/events/core.c:14477)
+ kvm_pmu_create_perf_event (arch/arm64/kvm/pmu-emul.c:743 (discriminator 1))
+ kvm_pmu_nested_transition (arch/arm64/kvm/pmu-emul.c:1360)
+ kvm_inject_nested (arch/arm64/kvm/emulate-nested.c:2932)
+ kvm_inject_nested_serror (arch/arm64/kvm/emulate-nested.c:2984)
+ kvm_inject_serror_esr (arch/arm64/kvm/inject_fault.c:365)
+ kvm_nested_sync_hwstate (arch/arm64/kvm/nested.c:2245 (discriminator 1))
+ kvm_arch_vcpu_ioctl_run (arch/arm64/kvm/arm.c:1560)
 
-No functional change.
+The problem is that kvm_arch_vcpu_ioctl_run() calls preempt_disable()
+and perf_event_alloc() does a sleeping allocation.  Fix this by moving
+the transition into a vCPU request.  It is safe to delay the transition
+because the request is still handled before the vcpu runs again.
 
-Tested-by: Guicai Ma <maguicai@kylinos.cn>
-Reviewed-by: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
-Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-232776@kernel.org/
+Suggested-by: Oliver Upton <oupton@kernel.org>
+Fixes: ae323e035801 ("KVM: arm64: nv: Reprogram PMU events affected by nested transition")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
- include/linux/security.h     |  2 --
- security/lockdown/lockdown.c | 40 +++++++++++++++++++++++++++++++++++-
- security/security.c          | 40 ------------------------------------
- 3 files changed, 39 insertions(+), 43 deletions(-)
+v3: New patch
+---
+ arch/arm64/include/asm/kvm_host.h | 1 +
+ arch/arm64/kvm/arm.c              | 3 +++
+ arch/arm64/kvm/emulate-nested.c   | 4 ++--
+ 3 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/security.h b/include/linux/security.h
-index 40831fab5470..9d3a1eaa90ff 100644
---- a/include/linux/security.h
-+++ b/include/linux/security.h
-@@ -170,8 +170,6 @@ struct lsm_prop {
- 	struct lsm_prop_bpf bpf;
- };
+diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+index 0614c3b3a40d..6a22156c9107 100644
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -62,6 +62,7 @@
+ #define KVM_REQ_MAP_L1_VNCR_EL2		KVM_ARCH_REQ(10)
+ #define KVM_REQ_VGIC_PROCESS_UPDATE	KVM_ARCH_REQ(11)
+ #define KVM_REQ_RELOAD_GICv5		KVM_ARCH_REQ(12)
++#define KVM_REQ_NESTED_PMU_TRANSITION	KVM_ARCH_REQ(13)
  
--extern const char *const lockdown_reasons[LOCKDOWN_CONFIDENTIALITY_MAX+1];
--
- /* These functions are in security/commoncap.c */
- extern int cap_capable(const struct cred *cred, struct user_namespace *ns,
- 		       int cap, unsigned int opts);
-diff --git a/security/lockdown/lockdown.c b/security/lockdown/lockdown.c
-index 8648508d49b2..84efd533fe5a 100644
---- a/security/lockdown/lockdown.c
-+++ b/security/lockdown/lockdown.c
-@@ -11,10 +11,48 @@
-  */
+ /* Bit indices for kvm_arch::flags */
+ enum {
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index a148e80d0aef..fe5e4e47b935 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -1310,6 +1310,9 @@ static int check_vcpu_requests(struct kvm_vcpu *vcpu)
+ 			return 0;
  
- #include <linux/security.h>
--#include <linux/export.h>
- #include <linux/lsm_hooks.h>
- #include <uapi/linux/lsm.h>
- 
-+/*
-+ * These are descriptions of the reasons that can be passed to the
-+ * security_locked_down() LSM hook, used for the denial message and the
-+ * securityfs status file.
-+ */
-+static const char *const lockdown_reasons[LOCKDOWN_CONFIDENTIALITY_MAX + 1] = {
-+	[LOCKDOWN_NONE] = "none",
-+	[LOCKDOWN_MODULE_SIGNATURE] = "unsigned module loading",
-+	[LOCKDOWN_DEV_MEM] = "/dev/mem,kmem,port",
-+	[LOCKDOWN_EFI_TEST] = "/dev/efi_test access",
-+	[LOCKDOWN_KEXEC] = "kexec of unsigned images",
-+	[LOCKDOWN_HIBERNATION] = "hibernation",
-+	[LOCKDOWN_PCI_ACCESS] = "direct PCI access",
-+	[LOCKDOWN_IOPORT] = "raw io port access",
-+	[LOCKDOWN_MSR] = "raw MSR access",
-+	[LOCKDOWN_ACPI_TABLES] = "modifying ACPI tables",
-+	[LOCKDOWN_DEVICE_TREE] = "modifying device tree contents",
-+	[LOCKDOWN_PCMCIA_CIS] = "direct PCMCIA CIS storage",
-+	[LOCKDOWN_TIOCSSERIAL] = "reconfiguration of serial port IO",
-+	[LOCKDOWN_MODULE_PARAMETERS] = "unsafe module parameters",
-+	[LOCKDOWN_MMIOTRACE] = "unsafe mmio",
-+	[LOCKDOWN_DEBUGFS] = "debugfs access",
-+	[LOCKDOWN_XMON_WR] = "xmon write access",
-+	[LOCKDOWN_BPF_WRITE_USER] = "use of bpf to write user RAM",
-+	[LOCKDOWN_DBG_WRITE_KERNEL] = "use of kgdb/kdb to write kernel RAM",
-+	[LOCKDOWN_RTAS_ERROR_INJECTION] = "RTAS error injection",
-+	[LOCKDOWN_XEN_USER_ACTIONS] = "Xen guest user action",
-+	[LOCKDOWN_INTEGRITY_MAX] = "integrity",
-+	[LOCKDOWN_KCORE] = "/proc/kcore access",
-+	[LOCKDOWN_KPROBES] = "use of kprobes",
-+	[LOCKDOWN_BPF_READ_KERNEL] = "use of bpf to read kernel RAM",
-+	[LOCKDOWN_DBG_READ_KERNEL] = "use of kgdb/kdb to read kernel RAM",
-+	[LOCKDOWN_PERF] = "unsafe use of perf",
-+	[LOCKDOWN_TRACEFS] = "use of tracefs",
-+	[LOCKDOWN_XMON_RW] = "xmon read and write access",
-+	[LOCKDOWN_XFRM_SECRET] = "xfrm SA secret",
-+	[LOCKDOWN_CONFIDENTIALITY_MAX] = "confidentiality",
-+};
+ 		check_nested_vcpu_requests(vcpu);
 +
- static enum lockdown_reason kernel_locked_down;
++		if (kvm_check_request(KVM_REQ_NESTED_PMU_TRANSITION, vcpu))
++			kvm_pmu_nested_transition(vcpu);
+ 	}
  
- static const enum lockdown_reason lockdown_levels[] = {LOCKDOWN_NONE,
-diff --git a/security/security.c b/security/security.c
-index e8b0c4691659..0241f1357c6a 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -35,46 +35,6 @@
+ 	return 1;
+diff --git a/arch/arm64/kvm/emulate-nested.c b/arch/arm64/kvm/emulate-nested.c
+index 39136a89d74b..ee71dfc4b861 100644
+--- a/arch/arm64/kvm/emulate-nested.c
++++ b/arch/arm64/kvm/emulate-nested.c
+@@ -2837,7 +2837,7 @@ void kvm_emulate_nested_eret(struct kvm_vcpu *vcpu)
+ 	preempt_enable();
  
- #include "lsm.h"
+ 	if (kvm_vcpu_has_pmu(vcpu))
+-		kvm_pmu_nested_transition(vcpu);
++		kvm_make_request(KVM_REQ_NESTED_PMU_TRANSITION, vcpu);
+ }
  
--/*
-- * These are descriptions of the reasons that can be passed to the
-- * security_locked_down() LSM hook. Placing this array here allows
-- * all security modules to use the same descriptions for auditing
-- * purposes.
-- */
--const char *const lockdown_reasons[LOCKDOWN_CONFIDENTIALITY_MAX + 1] = {
--	[LOCKDOWN_NONE] = "none",
--	[LOCKDOWN_MODULE_SIGNATURE] = "unsigned module loading",
--	[LOCKDOWN_DEV_MEM] = "/dev/mem,kmem,port",
--	[LOCKDOWN_EFI_TEST] = "/dev/efi_test access",
--	[LOCKDOWN_KEXEC] = "kexec of unsigned images",
--	[LOCKDOWN_HIBERNATION] = "hibernation",
--	[LOCKDOWN_PCI_ACCESS] = "direct PCI access",
--	[LOCKDOWN_IOPORT] = "raw io port access",
--	[LOCKDOWN_MSR] = "raw MSR access",
--	[LOCKDOWN_ACPI_TABLES] = "modifying ACPI tables",
--	[LOCKDOWN_DEVICE_TREE] = "modifying device tree contents",
--	[LOCKDOWN_PCMCIA_CIS] = "direct PCMCIA CIS storage",
--	[LOCKDOWN_TIOCSSERIAL] = "reconfiguration of serial port IO",
--	[LOCKDOWN_MODULE_PARAMETERS] = "unsafe module parameters",
--	[LOCKDOWN_MMIOTRACE] = "unsafe mmio",
--	[LOCKDOWN_DEBUGFS] = "debugfs access",
--	[LOCKDOWN_XMON_WR] = "xmon write access",
--	[LOCKDOWN_BPF_WRITE_USER] = "use of bpf to write user RAM",
--	[LOCKDOWN_DBG_WRITE_KERNEL] = "use of kgdb/kdb to write kernel RAM",
--	[LOCKDOWN_RTAS_ERROR_INJECTION] = "RTAS error injection",
--	[LOCKDOWN_XEN_USER_ACTIONS] = "Xen guest user action",
--	[LOCKDOWN_INTEGRITY_MAX] = "integrity",
--	[LOCKDOWN_KCORE] = "/proc/kcore access",
--	[LOCKDOWN_KPROBES] = "use of kprobes",
--	[LOCKDOWN_BPF_READ_KERNEL] = "use of bpf to read kernel RAM",
--	[LOCKDOWN_DBG_READ_KERNEL] = "use of kgdb/kdb to read kernel RAM",
--	[LOCKDOWN_PERF] = "unsafe use of perf",
--	[LOCKDOWN_TRACEFS] = "use of tracefs",
--	[LOCKDOWN_XMON_RW] = "xmon read and write access",
--	[LOCKDOWN_XFRM_SECRET] = "xfrm SA secret",
--	[LOCKDOWN_CONFIDENTIALITY_MAX] = "confidentiality",
--};
--
- bool lsm_debug __ro_after_init;
+ static void kvm_inject_el2_exception(struct kvm_vcpu *vcpu, u64 esr_el2,
+@@ -2929,7 +2929,7 @@ static int kvm_inject_nested(struct kvm_vcpu *vcpu, u64 esr_el2,
+ 	preempt_enable();
  
- unsigned int lsm_active_cnt __ro_after_init;
+ 	if (kvm_vcpu_has_pmu(vcpu))
+-		kvm_pmu_nested_transition(vcpu);
++		kvm_make_request(KVM_REQ_NESTED_PMU_TRANSITION, vcpu);
+ 
+ 	return 1;
+ }
+
 -- 
-2.18.0.huawei.25
+2.53.0
 
