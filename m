@@ -1,87 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074659;
-	b=wkRkuVk2P8N8ojPKP0T9XWs+Ip8zWO5RWhLnqSoppW6MuKQlhW62FtJ2XZRMwp6AODt5
-	 RXfgsBF08FW/wV2wqW5JZ/PCWYAukARURmRG/RZyDDxniTtOe2OG+u6exh9Soe/oRW4os
-	 Twp9eY+re+vaOxhatF8zKFD1fCm+pOnEf9IO9jO9N0kHxFY7AWYE/aOEebhgPjSsTCut9
-	 65AT7Rjh1jaH+mt0IAuaEf6ObFL3kXptkhQdJWS8riHJJkJg//rE0D+7902ExJC147ptS
-	 0+H7CUQgX66l7VAG6Am1FQcz8bAtT1Ayr4w+h9BcXkZ6bJJvUoI5fLhYGNGV0AzjmuA==
+	t=1796075145;
+	b=4h1cZIjpsrJH1WMF+XIqtRm7iGd3bWvk4g9MP+pvnS/jK+ggrP5QB6roTq3MFK6gBHuh
+	 JuydZ/Oc9LVYt7stkhBStT4fOSCUI+p+oNpErV1mAuConKOKO3e2fApnKXc6LDJyWX2TR
+	 ObD3LHCaN+LYVZbe/2shphoQXha2wHEtGVRxrYzN0GayHk3LUSIHC4lFNonWzHo6Tq5Ai
+	 FgzLdD1raHI/t65DzsvwrmCyf6hn4ZgcRV1aUOicxsYvJ7E/CMjlZQEmr+MNiH+AaX/00
+	 EP0VIfUL8eADwPEkTPpd1CJFurmDRKp81cqoIvH5j6HQPBqVpz4UEqVXJpiEByXB6cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074659;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
-	 X-SRS-Rewrite;
-	bh=R/+/T2P/k/TYFYIdC6Lq1lSLrIX4VD598LFtUrp+xig=;
-	b=DNJRVUreVMFYtQ4MaPs4IM2bO3VFehNe5ywy63T9iVDR3Q5oWTxrJnDSak8kmTe0ruWl
-	 QWr9oSc5t4bqvS+B+Vw4TPmaeguPeMmVSagQA3u6sOHfVC1udJlUFfAvQMuxioCi9H6RR
-	 ysTP0iW5tlxf8UQJhzytHQvuTq9tAvW4XSN1S1Xt+WLE3Ik8f3wSz2y3z+YjJZKuzYSwe
-	 P9BbRiyTiinpDHFH9eTTQ54bHQezT6K4nqoQSf/XIo+j1abSsO22hAQalEY3uJrBMCih3
-	 SU6PcTAYpoWwyFcDPdZ3idL19TyCw1PVX7deBcBo1p35cpbnoauXts79jlvcRwbT6LQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075145;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=o5Ckmh6l6VmGsjbNdINxLqWmayyKrzIiIxB8oqF1y7o=;
+	b=r+B7RPp0OS2B+JecoBB8vNrwg0jk7Acn9B4sspKLsMb1RA7uZn2WIWPki1aJQguyeiuQ
+	 b4xipDzKuPHi90tTdAHL9wnd7DOFoxwUhG1dn6h0f4xdM2f10CZPdMtyrIhvPFh/UauD0
+	 fNy5gYnXECdZffZn0hFDM3rhHdGirEHuxRLP+RDBCPRuSYrlVdcAxQiZLGmKXgAJWc0LH
+	 p9O/tYDhzQqaA/Bu6yX/kqk4VMBpUP4Wy8R8aiRGZpZOdFih3xC90q5xS2lo7X6BSvx+i
+	 UcX8FgKhIeDYzv/O69tdDbY+crg+qfyBgI3siA1RYS9Wtm4QWbgNHs7dw80Oooli4ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=none smtp.mailfrom=casper.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=f7ciQNC4;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--sidnayyar.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=POR4UFrY;
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049B0606A31A;
-	Mon, 30 Nov 2026 21:37:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 049B0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=casper.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 102F2606A320
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 21:45:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 102F2606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--sidnayyar.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=f7ciQNC4
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=R/+/T2P/k/TYFYIdC6Lq1lSLrIX4VD598LFtUrp+xig=; b=f7ciQNC4lTn6OFrhOTRs+YGqTb
-	c2f51P5VqQX8f9kLO1U8AJEUIT6J821Oc7GxjQXtr/uws5G2anL6nFunL/pYPnFl6eXObYUmMHhBW
-	YAUz6HEcyvc5TvQqs0nC+sv/w5jhOYlEM0o4E1AeLE037L1Sy/5ZNZTwb6hVyXyPrncY8AZJBF+zc
-	XqXXcSARchFy/zLlTshqRiXJoiv7EHTh3ITdkkkALdWK5drwS9DzaVwxfHiCI7QScEKsswPXmTPUM
-	hIKJjnExdFgMoMYOWj2NS9Rui/aQ/NwD8k9ZYVrecIUans3vnK6m5hNlooUTy4h3xzoeOa9Cp4NKS
-	jRjQsB4w==;
-Received: from 54-240-197-227.amazon.com ([54.240.197.227] helo=freeip.amazon.com)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY940-000000013ng-1xHC;
-	Mon, 30 Nov 2026 21:37:32 +0000
-Message-ID: <04aaf8451450b366e794ee1a5b0aae623987f708.camel@infradead.org>
-Subject: Re: [PATCH v3 02/15] KVM: Define what completing an exit does with
- its instruction
-From: David Woodhouse <dwmw2@infradead.org>
-To: Zack Rusin <zack.rusin@broadcom.com>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-hyperv@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-doc@vger.kernel.org, Paolo Bonzini <pbonzini@redhat.com>, Sean
- Christopherson <seanjc@google.com>, Vitaly Kuznetsov <vkuznets@redhat.com>,
- Marcelo Tosatti <mtosatti@redhat.com>,  Joerg Roedel <joro@8bytes.org>, Tom
- Lendacky <thomas.lendacky@amd.com>, James Bottomley	
- <James.Bottomley@hansenpartnership.com>, Thara Gopinath	
- <tgopinath@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, Michael
- Kelley	 <mhklinux@outlook.com>, Nicolas Saenz Julienne <nsaenz@amazon.com>,
- Nikolas Wipper <nik.wipper@gmx.de>, Mushahid Hussain <hmushi@amazon.co.uk>,
- Sriram Nambakam	 <snambakam@linux.microsoft.com>, Doug Covelli
- <doug.covelli@broadcom.com>,  Jim Mattson <jmattson@google.com>, Thomas
- Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,  Borislav
- Petkov	 <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H . Peter Anvin"	 <hpa@zytor.com>, Jonathan Corbet
- <corbet@lwn.net>, Randy Dunlap	 <rdunlap@infradead.org>, Shuah Khan
- <skhan@linuxfoundation.org>, Paul Durrant	 <paul@xen.org>, Xin Li
- <xin@zytor.com>, Francesco Lavra <flavra@baylibre.com>,  Radim
- =?UTF-8?Q?Kr=C4=8Dm=C3=A1=C5=99?=	 <rkrcmar@ventanamicro.com>, Liran Alon
- <liran.alon@oracle.com>, Arbel Moshe	 <arbel.moshe@oracle.com>
-Date: Mon, 30 Nov 2026 21:37:30 +0000
-In-Reply-To: <CABQX2QPxMBJ6jT6t+sWOZCyia-fNaBf2YnEubr_=x97QCo6ngQ@mail.gmail.com>
-References: <20261127152730.99319-1-dwmw2@infradead.org>
-	 <20261127152730.99319-3-dwmw2@infradead.org>
-	 <CABQX2QOCgjK6iBWhetqYELxecJVERUp9=2k3aCeXeH4e+2QcCA@mail.gmail.com>
-	 <f8048aeb500567332c8b434bc695996eca764dc9.camel@infradead.org>
-	 <CABQX2QPxMBJ6jT6t+sWOZCyia-fNaBf2YnEubr_=x97QCo6ngQ@mail.gmail.com>
-Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
-	boundary="=-QOq/GbLlcSs/MTAMYp7R"
-User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=POR4UFrY
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f26dd2165so2636946485a.3
+        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 13:45:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796075143; x=1796679943; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o5Ckmh6l6VmGsjbNdINxLqWmayyKrzIiIxB8oqF1y7o=;
+        b=POR4UFrYjc12uSHiXHxWQvniXKp1KQDbsZMEPeFngvioOUjDmR/fjrYmW2EZ+Tto0t
+         fUgBJ1NSq+CDiD3cA2dRPamx84GS5TSxfs2IAITNmRgu5NENee7KorGWl/OtMDorPXkE
+         dF48qUNAFTt9MaM+HNbhNqmqVK/A5v1USyoBZiLadZ+W7nEewvDVPHZxGf+tOHKrPqM6
+         LAb9KePl644COjJh0Te2heYrAIpvcPFlgd1gkyimO4nrNyCNuoFGy+1f66BNX4D3PiB3
+         h5fZ5H4EbcFfZ2T8iklQLPsFiefL7Wak8hHuFNz6TsLvI8aHxsuWG1EEjKJFprNlUIXx
+         K7mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796075143; x=1796679943;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=o5Ckmh6l6VmGsjbNdINxLqWmayyKrzIiIxB8oqF1y7o=;
+        b=B1CdUIZr6Mmdmn2WtbQFjgtWuJHFR25/NqGqXV4lyfqOxoutxYA1aP7vCVZTuzpb1S
+         QhnD/JM2SOYkP+0CsmThN7M83rDDzpNXadziKf2l/8v71I86wHLElbU+5Qmj2g1iQsA9
+         F3jOuFozlNh2ys2D8ylThPtbxJPCLqGT7JW86tiNBo8HSRiOMUJd/ipVuxOmOO6vzUGg
+         ZbgGVMPE9ij8AE3LQ58L17Ar6Gytp2beWZt3blNAAfDHxGNQPnv214QxWjGbOShvjha6
+         wMIYjPjl2Mjd5eQ56FkpeKs2orcrgsMwxPm/6dOTqq9XAEGuoSWvIAQokFmFUmKDXdpi
+         aw1g==
+X-Forwarded-Encrypted: i=1; AL+hErEvuxkD2YGvgX0czXxJlZ6JkO2WL8rT4ib4ptb/TA8ceSerYJ7GfRvjEKNMT/2ichDMT+LQwwfu2NCLidV4APY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2np/MC2rB/xKsV0/J6hQ1igGGdgBbAgdSSc6BJOiJ6ZSxalWA
+	xXlmlNmxaVPylDlFwvOwofr5qn7bAchXjRp4kRY41I/vGk/1YeaCzsNLyMMqB1P4k1vUFHmj1Do
+	up+k4T71EfIXfUDDm8A==
+X-Received: from qkax2-n2.prod.google.com ([2002:a05:620a:2242:20b0:93f:31eb:2292])
+ (user=sidnayyar job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:620a:a710:b0:94a:3880:e654 with SMTP id af79cd13be357-94a3880e676mr1144709685a.80.1796075142627;
+ Mon, 30 Nov 2026 13:45:42 -0800 (PST)
+Date: Mon, 30 Nov 2026 21:44:45 +0000
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -90,136 +76,138 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAE7uDWsC/2WNQQ6CMBBFr0Jm7Zi2NlVceQ/DAuoUGpGSTiUY0
+ rvbEHcuX17++xswRU8M12qDSItnH6YC6lCBHdqpJ/SPwqCEMlIKhSM/aURO8W0ThplRnEQttNL
+ WtQrKbI7k/Lon79DNDidaEzTFDJ5TiJ/9a5G7/2XNf3aRKLDV+mKcs+fadrc+hH6kow0vaHLOX 9gfRoy7AAAA
+X-Change-Id: 20261102-lskel-struct-ops-03090424cfa2
+X-Mailer: b4 0.14.3
+Message-ID: <20261130-lskel-struct-ops-v2-0-8b76e65073ab@google.com>
+Subject: [PATCH bpf-next v2 0/4] bpf: Support struct_ops in light skeletons
+From: Siddharth Nayyar <sidnayyar@google.com>
+To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Quentin Monnet <qmo@kernel.org>, Shuah Khan <shuah@kernel.org>
+Cc: bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, Anton Protopopov <a.s.protopopov@gmail.com>, 
+	Giuliano Procida <gprocida@google.com>, Neill Kapron <nkapron@google.com>, 
+	"=?utf-8?q?Thi=C3=A9baud_Weksteen?=" <tweek@google.com>, Maxime Ripard <mripard@kernel.org>, 
+	Siddharth Nayyar <sidnayyar@google.com>, Alexei Starovoitov <ast@kernel.org>
+Content-Type: text/plain; charset="utf-8"
 
+BPF light skeletons (bpftool gen skeleton -L) compile BPF object loading
+into a self-contained BPF_PROG_TYPE_SYSCALL loader program (gen_loader)
+embedded in a C header, removing any runtime dependency on libbpf or
+userspace BTF parsing. Currently, light skeletons do not support
+BPF_MAP_TYPE_STRUCT_OPS maps or BPF_PROG_TYPE_STRUCT_OPS programs
+because preparing a struct_ops map normally relies on libbpf parsing the
+target vmlinux or kernel module BTF in userspace to resolve type IDs,
+struct sizes, member byte offsets, and member indices.
 
---=-QOq/GbLlcSs/MTAMYp7R
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Since the kernel already has access to both the BPF object's BTF (loaded
+by the light skeleton via btf_fd) and vmlinux/module BTFs, the loader
+can pass static object-BTF metadata known at skeleton generation time
+and let the kernel match the target struct_ops type and members by name.
+This avoids adding a new BPF helper or kfunc, eliminates runtime BTF
+queries and module BTF FD management from the loader program, and avoids
+pre-allocating a fixed-size kernel value buffer in the loader blob.
 
-On Mon, 2026-11-30 at 14:51 -0500, Zack Rusin wrote:
->=20
-> Looks great, thanks. Just wondering now, should we also mention that
-> exception.pending requires enabling KVM_CAP_EXCEPTION_PAYLOAD and
-> setting KVM_VCPUEVENT_VALID_PAYLOAD or is that obvious?
+This series adds BPF_MAP_TYPE_STRUCT_OPS support for link-based
+(SEC(".struct_ops.link")) maps in light skeletons across both vmlinux
+and kernel module BTF targets:
 
-As I tell my children: Never use words where silence will suffice.
+- Patch 1 teaches the kernel to resolve BPF_MAP_TYPE_STRUCT_OPS maps and
+  BPF_PROG_TYPE_STRUCT_OPS attach targets from the BPF object's BTF by
+  name (stripping any CO-RE ___flavor suffix). BPF_MAP_CREATE accepts a
+  local struct btf_value_type_id and value_size, BPF_PROG_LOAD accepts
+  the object BTF FD in attach_btf_obj_fd with the local struct ID and
+  member index, and BPF_MAP_UPDATE_ELEM validates and copies the local
+  struct layout into the kernel struct_ops value buffer.
+- Patch 2 updates libbpf's gen_loader to record local struct_ops type
+  IDs and member indices, retain btf_value_type_id on BPF_MAP_CREATE,
+  pass the object btf_fd in attach_btf_obj_fd on BPF_PROG_LOAD, and emit
+  bpf_gen__struct_ops_update_elem() to populate callback FDs and issue
+  BPF_MAP_UPDATE_ELEM.
+- Patch 3 teaches bpftool to generate per-map skel_link_create() attach
+  functions and skel__attach() / skel__detach() plumbing for BPF_F_LINK
+  struct_ops maps in light skeletons, skips gen_st_ops_shadow() so the
+  light skeleton ctx layout is preserved, and rejects non-link
+  struct_ops maps.
+- Patch 4 adds light skeleton struct_ops selftests covering both vmlinux
+  (tcp_congestion_ops) and bpf_testmod (bpf_testmod_ops, including a
+  reordered subset struct bpf_testmod_ops___v2 with a zeroed member
+  absent from the kernel, shared callbacks, scalar fields, detach, and
+  per-map re-attachment).
 
---=-QOq/GbLlcSs/MTAMYp7R
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Transfer-Encoding: base64
+Non-link struct_ops support
+===========================
+Non-link struct_ops maps (SEC(".struct_ops") without BPF_F_LINK) remain
+rejected in light skeletons for now. Because BPF_MAP_UPDATE_ELEM runs
+inside the loader program during skel__load(), a non-link struct_ops map
+would register and activate callbacks before skel__attach() is called,
+prevent re-attaching after detach, and leak an active registration if a
+later loader step fails. Supporting non-link struct_ops can be added as
+follow-up work by deferring BPF_MAP_UPDATE_ELEM to userspace
+skel__attach().
 
-MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
-ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
-AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
-BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
-MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
-AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
-DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
-q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
-S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
-Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
-72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
-CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
-mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
-h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
-CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
-GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
-AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
-v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
-MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
-CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
-b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
-Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
-A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
-vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
-0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
-jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
-FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
-HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
-IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
-MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
-MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
-sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
-tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
-EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
-6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
-ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
-bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
-Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
-02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
-sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
-ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
-JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
-LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
-BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
-LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
-hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
-SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
-c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
-RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
-AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
-EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
-ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
-+3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
-+icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
-McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
-LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
-nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
-gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
-Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
-CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
-QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
-Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
-SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
-YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
-kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
-pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
-v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
-vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
-PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
-REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
-lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
-aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
-D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
-bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
-MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
-oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
-TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
-bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
-BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
-MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
-NDA5NlNIQTM4NDIwMjRDQTEuY3J0MA0GCSqGSIb3DQEBCwUAA4ICAQChxpuuHVw93mze9jmueUFV
-BJNzvOzZlazrt0AiW1H7TlYQutgKVXPNSEyz8s4k+WsRSjjlQMOiZerfwPEV6lo9336I0uNd+ffc
-Rf8gbjiPTiVT+gX9GD1V5AguRgtsJn/H3A6M0dlzhI3J1jsOG9/+xPloHPzy7sPn5rNkntB/VTnv
-Bix4IfUy3ScOu2vnLX0gnwP3EknfdEUvq9+kdkEEBDz7dGqQo3EuhXZoW9CHF2GM0sOpO/cuNQh2
-JzA+to3smTES7sJXYuRrt5GomCRYvtIrRiYGMalFp+z6Jw/843lEIIpNNvpWVfx5Mbawkl+wWG8k
-0IK3rF7FtbNa0it8/s288G/AEHvfsDIQYFmRLlo2LNMxxREkZO/1Qq8GHUsX/602Fi0u88I3uh5w
-bOEIeG32NzBKTKBOjdjpiUrdCA676dyaIFt967CUtnUvFti8bqGA2pe/u7pjIANthqMBAlcnY5B6
-ff2mbdD8BBLItgb4HyUOCVawzy1hc+UR2tglySwYroWeohfoG6afjesGigsl2JmnhaZ9Z0vanF74
-vFEOOmuaq7VamuLEPFQtJM4olmipOW6CzrLcFz6J/6yAecEG3P1ZDoy08eSHvM40MAUgpwGa/w6o
-9ALHQXda/c4TJvAylfHQ6wqArzAuV1pfWldwy7IOBMtKqzQBXQ4dSDGCBCAwggQcAgEBMHYwYjEL
-MAkGA1UEBhMCVVMxFzAVBgNVBAoTDkRpZ2lDZXJ0LCBJbmMuMTowOAYDVQQDEzFEaWdpQ2VydCBB
-c3N1cmVkIEcyIFNNSU1FIFJTQTQwOTYgU0hBMzg0IDIwMjQgQ0ExAhADNSi2uzJskfEdOMo4hV0g
-MA0GCWCGSAFlAwQCAQUAoIIBezAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJ
-BTEPFw0yNjExMzAyMTM3MzBaMC8GCSqGSIb3DQEJBDEiBCDXJSc5CuFomPwHuYJsPNKJDljrKRo5
-1zH1C0zEgmckRDCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGln
-aUNlcnQsIEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBT
-SEEzODQgMjAyNCBDQTECEAM1KLa7MmyR8R04yjiFXSAwgYcGCyqGSIb3DQEJEAILMXigdjBiMQsw
-CQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQsIEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFz
-c3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQgMjAyNCBDQTECEAM1KLa7MmyR8R04yjiFXSAw
-DQYJKoZIhvcNAQEBBQAEggIAZcGxIN6B4eCvVBiaCjhdVIiXA0DsCaffOB6R3nA/b8Wm/wcw9gp4
-5qlWGPT9Ms5jKvh9xA3LkS/AwzxJ5X2kR+NGdnk95f53v4optl9paUORSdSrYerjRDL1/XFJVQ1l
-rnmsXc+ePdaV0B/ijnxZ75XtosOr09cn4dag4oW3o4XlctHnb+FSuF/x3IZZ4+oQT9Vba3bsuE0X
-1nM92IJON+PF5/qblvkapxdbpM8DMGfUjsmKBQdPT4nTK0xKicTPnYWhUbcbyKgMnoZjuQwTxy31
-8g1vTHepMMEObFKVugpYuTIlMfEDjYB5f4J7bsW00jgb34dVFRmq7o+qnaesvzMLKw9QdK2XKFXu
-5mhZl0qzLeiT/qGjvkxQB5cyj9QuOY39c6TOncZEJ/N/LleDPg7NUog6PUt8SKf2hYf6HakIEqSE
-VivzrF2D8UjcsRdyTY5oJ7buEvN555uN2nBfHKJJ1x43R3GNVGSqG3nh57CUEI7haNT5z5IaQh/P
-PUz1T4/3TZZkhxZie2JkRe3JWWllFGLnCeW74h/kBbvwf4B9nsdKl+pnvbJVu2VUPGmZHHQZM/0o
-7L4UkmirPJBPuyWaWwXY5mmj5A5evbJubtcXCCnZW5ZaREeDfKJUXrYPRAn7S95U5ZfjLtP7jTzc
-N58xLaJMWGxljcIpqr9EQ14AAAAAAAA=
+AI assistance and testing
+=========================
+This series (code, selftests, commit messages, and cover letter) was
+developed interactively with an AI coding assistant (Google Gemini),
+with me guiding the design step by step across each patch and reviewing
+all changes.
 
+The series was built with clang/LLVM and tested in a QEMU x86_64 VM
+using test_progs (covering the new struct_ops_lskel selftests for both
+vmlinux tcp_congestion_ops and bpf_testmod_ops, as well as existing
+struct_ops and light skeleton tests).
 
---=-QOq/GbLlcSs/MTAMYp7R--
+Signed-off-by: Siddharth Nayyar <sidnayyar@google.com>
+---
+Changes in v2:
+- Replaced the BPF helper approach from v1 with kernel-side object-BTF
+  name matching as suggested by Alexei Starovoitov, replacing patches
+  1-5 with two patches (kernel and libbpf).
+- Added kernel validation for local member BTF kind/func-ptr matching,
+  non-zero padding holes, and non-kernel btf_fd, and synced
+  st_ops->progs from st_ops->data in libbpf.
+- Updated bpftool light skeleton skel__detach() to zero detached
+  struct_ops link FDs.
+- Updated struct_ops_lskel selftests to assert detached link FDs are
+  zeroed and to test skipping a zeroed field absent from the kernel.
+- Dropped the RFC prefix.
+- Link to v1: https://lore.kernel.org/r/20261106-lskel-struct-ops-v1-0-a4486ffc79cb@google.com
+
+---
+Siddharth Nayyar (4):
+      bpf: Support struct_ops with object BTF
+      libbpf: Support struct_ops in light skeleton loader
+      bpftool: Generate attach and detach for struct_ops in light skeletons
+      selftests/bpf: Add light skeleton struct_ops tests
+
+ include/linux/bpf.h                                |  14 ++
+ include/uapi/linux/bpf.h                           |  17 +-
+ kernel/bpf/bpf_struct_ops.c                        | 236 ++++++++++++++++++++-
+ kernel/bpf/syscall.c                               |  14 +-
+ tools/bpf/bpftool/gen.c                            |  72 ++++++-
+ tools/include/uapi/linux/bpf.h                     |  17 +-
+ tools/lib/bpf/bpf_gen_internal.h                   |   3 +
+ tools/lib/bpf/gen_loader.c                         |  35 +++
+ tools/lib/bpf/libbpf.c                             | 110 +++++++++-
+ tools/testing/selftests/bpf/Makefile.skel          |   3 +-
+ .../selftests/bpf/prog_tests/struct_ops_lskel.c    | 122 +++++++++++
+ tools/testing/selftests/bpf/progs/struct_ops_mod.c |  52 +++++
+ .../selftests/bpf/progs/struct_ops_vmlinux.c       |  42 ++++
+ 13 files changed, 715 insertions(+), 22 deletions(-)
+---
+base-commit: b7a509bd447085118d03dd962d2cca308e283b57
+change-id: 20261102-lskel-struct-ops-03090424cfa2
+
+Best regards,
+-- 
+Siddharth Nayyar <sidnayyar@google.com>
+
