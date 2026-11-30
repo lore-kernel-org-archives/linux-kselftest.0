@@ -1,73 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039637;
-	b=BWdBM2CbFYSeNWUgb+b0gRflcawow6iapr7B2tP6ye6qs8rTCBVpBnrOb+zOaF2w6bdv
-	 vILyGlJwu2Wpr2KWj68gm5j7FKPy4qQKYH5zuc/lmQrkfJ38Ru2SLgwLpUmEK0cHXQNMJ
-	 or/z0Sv/QINRqOEJQG6uWd5+ogA53g8laVJB6T0uzHLZDJUfxttMDhtAbr22LE3mZsAVB
-	 YIfPLeC7ee4pJbtW1fTnveuj8VGQ3AaY/lUnYTQ13FyNvFFFlNo+vr+lPDgHTDmZ/VYEy
-	 C65bCYDkr0NQEI4OaJK4Gaag7+NyQhEmBx/wU0x0l1k1SyHp8Ugmfr3ZvcAzUx4O54Q==
+	t=1796039728;
+	b=mQLVn5oCGeizPk+JPufMH/VdslV4AKRhh5Uz1JG2iv191si68SWeZWIxpoGU+73Fw/K6
+	 HbGpB4p9qQofHORNPanisGd5YkOn/pOdlCVyXWo+KufxaxgQiyHG4zta+4I6jpp5iu54n
+	 eUKf0+ui5Ru3GWnBA1j94sRAeuZynpGglHsAozNpSalpM0CI63O1TVQtH91cvFG17j1Lc
+	 7KbMpCJSRFLj/mhFuWCKhkRPRYrCzSQ0+ZInrWzvgAmdf5JdyH2dBLY4OgVAPPrY3Is8h
+	 eyIfnFW5FqmeV/Eo9QnLmGOBu5o+xvp2amxdRu6qUZTZgYdxXF3470n9TLCiIvvZWCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039637;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ukTFnsPuZPYCE3kP850wvpFrODli1sJeZh7bRjU6bWg=;
-	b=Jv6uMqqE7nAajAFQnD/NbRie99U4xtQvpz4vxyAlWRWRwdYvFeob2eOuvvaC+NSCwYfy
-	 6FwxMpRe9V4dPjVQMT7mvu3Vf1i03p/b/6A2hhMytRTh3tMYpj087Mau1lya0BrmBLAjA
-	 iLpOftIn9A6gJzzdarn3K+LZA9HDIBbuJrtYIElZAjpJ+1nP3EvBhzDZZnNCDw7uL8oFu
-	 5X1y3gP0va6DDOpdYB3rVXm3Aq9DtPuFCcHO/QRQXDvQSZE19SafKHEnPtmiQkCTsOS+w
-	 +WjZw4pkpnLTiLU8QYL8OGFeMy6e6qJ/UVQKtgM9pRTk7fc8HGV92IlKEwwoomIn1lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039728;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=egkyK84Sulk5E389QCRuMauAAGwHSkEoQBQ8jypqkyo=;
+	b=AemUbLWLtRkNPpRQodplFTruC0NTknIsyOGoY+U+qareBrK+OCJn0t4rFT37L9fwj+in
+	 xbd75xGoP4tdnIlVYGwT9Gv6zUsrHrLSRiY2qVmzvIMmTqKFFQpsTBV7dxFr4sbx0fhuK
+	 aZvjadi0dazkJq1EmmO/liYFGBybwGXfEESTVoha/cIWCUT4XErbTvhlko6U+o1ZG8KdH
+	 jVRrZ4SrQP7RUZa2l24zwvyJpTS87iBCcDupVnTU+gEBD3/uRpjhnVKK3zxEfPdeFdCvF
+	 JlDZdW32yaiI7qMcIX55QJ7opBJR2N/8Bz7Wio6JYR+qc6cWKDfLz0FS4z944VoBrvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxU8Vnwo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F0F606A332;
-	Mon, 30 Nov 2026 11:53:57 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxU8Vnwo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B08B1F00925;
-	Mon, 30 Nov 2026 11:53:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796039637;
-	bh=ukTFnsPuZPYCE3kP850wvpFrODli1sJeZh7bRjU6bWg=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=bxU8VnwoVUgBVZ9nFNPxhR3UsKso6pk4WycGOBViJtVLFOdf/KeiortoPorcm7Y7V
-	 KhY9Uhw2xbKGPMIRIb5FvGHdaG7w2CMKMxyuiLKxirSEC3dZ02/omUuW0xkpgxlhX6
-	 +VLM3BDWudm2CPGa8awAwXIizVGACqu8t6vDNSs06YNVLOftkk0GIF5wShW51trbAm
-	 bLbBRiMU+OVIbGw/KNg5eD1Zq/P9bw+cWk1H92sB0C5vBnoZhguNYjysBxB1BUzocO
-	 cTmJ3FhYLalVeksuCefI/nRK+O4rxrAeGOG/7DOkhBlmSitAHAFI2SVN/mTcicI2XT
-	 ydq9jEdnu/dPA==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: netdev-bot+sinfo@kernel.org
-Cc: Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
- <maciej.fijalkowski@intel.com>, Alexander Lobakin
- <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer
- <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de
- Bruijn <willemb@google.com>, Andrii Nakryiko <andrii@kernel.org>, Eduard
- Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
- bpf@vger.kernel.org, Simon Horman <horms@kernel.org>, Stanislav Fomichev
- <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu
- <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa
- <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai
- <ihor.solodrai@linux.dev>, Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>, Larysa Zaremba
- <larysa.zaremba@intel.com>, Tushar Vyavahare <tushar.vyavahare@intel.com>,
- Jason Xing <kerneljasonxing@gmail.com>, Bastien Curutchet
- <bastien.curutchet@bootlin.com>, Colin Ian King <colin.i.king@gmail.com>,
- intel-wired-lan@lists.osuosl.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net 0/3] xsk: Keep the shared info of zero-copy buffers
- in kernel memory
-In-Reply-To: <179578945993.3294.13218544631013207467@kernel.org>
-References: <20261127142131.3527737-1-bjorn@kernel.org>
- <179578945993.3294.13218544631013207467@kernel.org>
-Date: Mon, 30 Nov 2026 12:53:53 +0100
-Message-ID: <87mrqq1qni.fsf@all.your.base.are.belong.to.us>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD31606A32C;
+	Mon, 30 Nov 2026 11:55:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FD31606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: eafb0156ecb411f19a56ed5b684f684d-20261130
+X-CTIC-Tags:
+	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NO_NAME, HR_CTE_8B, HR_CTT_MISS
+	HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_DIGIT_LEN, HR_FROM_NAME
+	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
+	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NO_NAME
+	IP_UNTRUSTED, SRC_UNTRUSTED, IP_UNFAMILIAR, SRC_UNFAMILIAR, SA_UNTRUSTED
+	SA_UNFAMILIAR, SN_UNTRUSTED, SN_UNFAMILIAR, SPF_NOPASS, DKIM_NOPASS
+	DMARC_NOPASS, CIE_BAD, CIE_GOOD, CIE_GOOD_SPF, GTI_FG_BS
+	GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:cc12f4fe-98d6-46cd-a3bb-c80d0137e0cf,IP:10,
+	URL:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
+	ION:release,TS:10
+X-CID-INFO: VERSION:1.3.19,REQID:cc12f4fe-98d6-46cd-a3bb-c80d0137e0cf,IP:10,UR
+	L:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:10
+X-CID-META: VersionHash:7db8b62,CLOUDID:1bb5fabc9321bded7d207cb2676030a0,BulkI
+	D:261130195523Y6GIIMPK,BulkQuantity:0,SF:19|38|66|72|78|102|127|153|865|89
+	8,TC:nil,Content:0|15|50|99,EDM:5,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil,QS:
+	nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,AR
+	C:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FSD
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: eafb0156ecb411f19a56ed5b684f684d-20261130
+X-User: zhangminghui01@kylinos.cn
+Received: from zmh-y9000p [(123.118.210.172)] by mailgw.kylinos.cn
+	(envelope-from <zhangminghui01@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 694949559; Mon, 30 Nov 2026 19:55:20 +0800
+From: Minghui Zhang <zhangminghui01@kylinos.cn>
+To: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	shuah@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Cc: horms@kernel.org,
+	dsahern@kernel.org,
+	zhangminghui01@kylinos.cn
+Subject: [PATCH net] selftests: nettest: reject out-of-range integer values
+Date: Mon, 30 Nov 2026 19:55:12 +0800
+Message-ID: <20261130115512.57185-1-zhangminghui01@kylinos.cn>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -77,24 +87,80 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-netdev-bot+sinfo@kernel.org writes:
+str_to_uint() narrows the unsigned long returned by strtoul() to int
+before checking the requested range. That conversion is
+implementation-defined for out-of-range values; on 64-bit systems, for
+example, 4294967296 wraps to 0. A malformed or incorrectly generated
+numeric argument can therefore make nettest run with a different DSCP
+field, protocol, port, or timeout instead of failing, potentially
+invalidating a test while it appears successful.
 
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
+Keep the conversion result in unsigned long and perform error and range
+checks before narrowing to unsigned int. Also require a trailing newline,
+if present, to be the final character so the entire argument is consumed
+as intended.
 
-It was not triggered. Sashiko found it in its review of another series
-of mine. None of my hosts receives multi-buffer packets in zero copy,
-which is what i40e, ice and idpf do, so I have no reproducer. v2 says
-this in each commit message.
+Found while building and auditing the network selftests. Without the fix,
+./nettest -Q 4294967296 proceeds to the missing remote address check.
+With the fix it reports "Invalid DS Field". Valid values such as 0, 255,
+0xff, and a newline-terminated value still proceed to the following
+validation.
 
+Testing:
+- Built nettest with USERCFLAGS="-Wextra -Werror".
+- Checked valid and invalid decimal, hexadecimal, overflow, negative,
+  empty, and trailing-data inputs for -Q.
+- A loopback server/client transfer completed successfully.
 
-Bj=C3=B6rn
+Fixes: acda655fefae ("selftests: Add nettest")
+Signed-off-by: Minghui Zhang <zhangminghui01@kylinos.cn>
+---
+ tools/testing/selftests/net/nettest.c | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/tools/testing/selftests/net/nettest.c b/tools/testing/selftests/net/nettest.c
+index 1f5227f3d64d..4421beb76a13 100644
+--- a/tools/testing/selftests/net/nettest.c
++++ b/tools/testing/selftests/net/nettest.c
+@@ -625,24 +625,27 @@ static int set_dontroute(int sd)
+ 	return 0;
+ }
+ 
+-static int str_to_uint(const char *str, int min, int max, unsigned int *value)
++static int str_to_uint(const char *str, unsigned int min, unsigned int max,
++		       unsigned int *value)
+ {
+-	int number;
++	unsigned long number;
+ 	char *end;
+ 
+ 	errno = 0;
+-	number = (unsigned int) strtoul(str, &end, 0);
++	number = strtoul(str, &end, 0);
+ 
+ 	/* entire string should be consumed by conversion
+ 	 * and value should be between min and max
+ 	 */
+-	if (((*end == '\0') || (*end == '\n')) && (end != str) &&
+-	    (errno != ERANGE) && (min <= number) && (number <= max)) {
+-		*value = number;
+-		return 0;
+-	}
++	if (end == str || errno)
++		return -1;
++	if (*end != '\0' && (*end != '\n' || end[1]))
++		return -1;
++	if (number < min || number > max)
++		return -1;
+ 
+-	return -1;
++	*value = (unsigned int)number;
++	return 0;
+ }
+ 
+ static int resolve_devices(struct sock_args *args)
+-- 
+2.53.0
+
