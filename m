@@ -1,102 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060776;
-	b=3nhE2r6NYax1domgRXCZvN5JfCxPfMXlph19CzdBUw/R428QD1EDwh/3+rQZ/UAMOOJ5
-	 Rnd4mpCtvmYw91dR/9sLZVefK1/lvAEI05Q6ZPjVrRbGJG0eOpZ7+eHouMGhm7TE920fV
-	 7J2ul0VsGno0pL0L+IkDiqUDbV2pwBUzj2KZa515om795UIZUuTuEb1nfdYJtlRz+AYLA
-	 H58wSOzGLPT4GpMktIRR4gSomqKfzQzOAYxUNM6NKwmDf2I6DJSQU8NI2zI6l9txwN8o1
-	 cbysjyF4BUqEGb+aRqbOVVOYwNdPxvHMEsd350Ai/Exc8j0VI9bRWTLGzwEz+bkAoeQ==
+	t=1796060955;
+	b=QtlToKsMN3I6bk3Im/hs47te7POWUMWA4LseBCYgTacC0x0zMBEx0/9XQfj0uT/CbF3l
+	 Eyb1/zIq3ABBlvO6hHm8E/jf6FaAevLKPQqnGzpZm9BnneyxmkXZVvTMvRR0ouLIVdSQU
+	 ymK6zJ0/FVy9v+6v259nVCpYB39VTJQLy8yycv1ofmH0K/sOpKKvVyALP1+wQR6uI1+ds
+	 rMHCAi3KIqrlpTMKySrGeYiC+GOdZqyZEjj0PkQmGmY1vOczBUKC6iVdEbz/kKosWflth
+	 oW2tt7QiB8i62jAEJ5+LGPV6QwFmRfepUW3DGBI5f72jgK5S9NS5W2Gdj2tjTCHFUwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060776;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=mvjPxK47ACSyaSIj90kzV0SlXH+s30oqUbW753dPpA0=;
-	b=P46GdWULLm9f8ZtsvLnUW+d2+/nPRtEfNhkJ1cAnozl1vNIyo8kGPZPJQk7tye+8DbvE
-	 SwE0tPD9nwJjfHbXD9V5vIP6TQH0p0LyGO8P7I0MkgfrGd3+FyJIfmcnpL/P9DyXoz94D
-	 EaSIKNUnUXq5IeOIHLyPyJTzk+swflp68DP9TXqS2uP5KwUSWLwUfEYEiu2/JutZ4UNAo
-	 jJRg2nM5kQNdwh/+etoHWud6rmQOml4jePnncBAihGGAwEBhUVS9L4ryTj8IEqUBgkmLm
-	 YFa450gX0gfYdzhuMdZA6YY9wEQm57O4g+LqmIXQJOlm7zYwOnrTRfPORmeFbKriOLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060955;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BEoR/6Y6OeFkXN5ZTVIhs2KF72da5fI0qduF8eZU5eM=;
+	b=dQL6pnyyY2iEzvYn8TGc20WjYZLK2s40JiJgU/2yypY1UVUcSo26NvhxSGKKlrCo5Mu4
+	 VWuTHEFgf+k0vnIgpDNuhhRmgEDZCRRociAUXzobOY2Z1VWwiaPWREsiDWfoLmNiaHUEJ
+	 zyigNkA+apIlta91hQzBRDQHFqU+n89JCo+cXcnnBQnAtDJALtkbE87DfRSMa0NgY/2GG
+	 k9+/dXNIAn9c2XmsVWaBF6dqEiYLsA2fx7Dmwr478C7l9ofUO4MNjHrxIsKFhBnNIGWs6
+	 FKrNqYv2FGB7xnp4yuSKG7IfIg0pau7CmoUSViBJEOUwY0Xzr/8kAOMfopXAJS4YHlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hPiDVBA4;
-	arc=none smtp.remote-ip=74.125.229.5
-Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Qja2eJx/";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SD1atOW3;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED46E606A6A0
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 17:46:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED46E606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20DEB606A32E
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 17:49:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20DEB606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hPiDVBA4
-Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-36f936424f2so2032471eec.1
-        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 09:46:15 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Qja2eJx/;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SD1atOW3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796060954;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BEoR/6Y6OeFkXN5ZTVIhs2KF72da5fI0qduF8eZU5eM=;
+	b=Qja2eJx/mSO3XN/G0+F/Cije31O3ZyqvY7FomCkiTB59yCKMgdpOE8QeIRqYLrxoK+/h2W
+	R1MOfl/BqWw2qOoafLbjovsPTTkHFsqxGDDMWB0byOtLwwS9CwKDF1zmyZ9a/Gr9Wy/+IG
+	hFyCwgeyQOTPxQkCYI6jJMoC7KAzF5g=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-456-FhMrx8wFN0y3lGELwyl5QA-1; Mon, 30 Nov 2026 17:49:10 +0000
+X-MC-Unique: FhMrx8wFN0y3lGELwyl5QA-1
+X-Mimecast-MFC-AGG-ID: FhMrx8wFN0y3lGELwyl5QA_1796060949
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4bbc86e1eb0so4293669f8f.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 09:49:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796060775; x=1796665575; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mvjPxK47ACSyaSIj90kzV0SlXH+s30oqUbW753dPpA0=;
-        b=hPiDVBA4r+2JGtXRcAA10dYsUH5ok1/lBTVTXYPPrsoIei2QTXSTm4hLxVsYy7kdZm
-         D9MiLV7YctGqaLdCb0Csxs8K2LOj7KhLV81XgAmj5Q6+r7NHWNBXz1gR0G6R3QSbUIfm
-         gaNVF3FgoXW5vEfcAyGNqxK63CSwcza8EzdHzKICiHFSzUdBEE24cx5EFWFC77eHOy1N
-         1wRr8RBRFHYk4rsl1XGbB5wZjHvRwqgmtMSAKfu7RRZHx+HWONoJe5xmUwJofQN0FF5j
-         omnvjao5xmU/a1yJAywDS4kw6BGSQI1utIUuoSj5omK5VPbITuLlDhBFy2nalAPm/nOf
-         RqLA==
+        d=redhat.com; s=google; t=1796060949; x=1796665749; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BEoR/6Y6OeFkXN5ZTVIhs2KF72da5fI0qduF8eZU5eM=;
+        b=SD1atOW3o0lA4npLOxwjmSbwnPiugf4awOhtIIF/al0vFWMeVmFH+yCAfSg/DGMwQW
+         L7k18FsIKvZx+P6pND86jr8C6CGAT6BkMSrMp+85UJan98cZg9mXaq9GafkNGtZjbOhE
+         HwE2NsmX4MzgjfRmadG/+QVB44rqZPEUuhsh0v9fdAW3s45ECV7dsCaptElqqCDzlcvT
+         +e+0jyRpIVqPR3rlmOZ4guyUriBETBw7zNzRy01G9e3DoLvf9svpPNyb+GMvsIRQEqjv
+         jJ6QBwC0RgxNtFIVoBX1huYZxPRJisSLlgAs2xmNcRej6F8GHr56LslXKcyEQpU1itHn
+         WOCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796060775; x=1796665575;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mvjPxK47ACSyaSIj90kzV0SlXH+s30oqUbW753dPpA0=;
-        b=RooOEPPZoCaKhmZAdeh6RseHO0BTDFYELeFO3IxjbulrUDa0+r9DwHkNQeSVyBwHeJ
-         DAThJQsi5r+6osgj7+8EoAcge+Up565vX1nKR6oCVAWcDbyRxw0Nfk0/iiJ/l1hE6O2i
-         B2K70MvOlaojybZOa14B03ot6hTuxYB+tsydiswhzK1TvxKXBc5Qc+rVZgzFWpXvSSZi
-         W6AfC4zTUIZ7PfXXN3zERaEUFPaf9ppJTxrKaTONX9cZUSYCrVUO7LycPOCRMF/x+Oyl
-         6vr7fu2gsqXvjJtjkxsB4YYacVvkFfLaR7jSCnvQGAkGCaq+yQLdRM59iWWVEp1P10yk
-         IFRg==
-X-Forwarded-Encrypted: i=1; AL+hErHt4CoVCMT337neHQ+ByeAb4mGa9GhNmBIIE1j9pqWnALHOlfKlHM6+fYkcAlCMCb+o+hoKo30cYK7Lyrg8oZ4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9v7+O+oO3OCSCNw3i5LEqlpvXuTGVrthnMwh5xDyeUeI1X+d92
-	w5D2NQtmdSg/JufQnAp8NVrsLLf9j7jWkpVJ1kRDmMUfcmU34/n3BDuC
-X-Gm-Gg: AZFdTZdgFz4XecfZ7zrgqugWXh4ri5mLCGg4tV8aaCFtc0M9vyASdi/UrQsjjNZJoR5
-	RtRpMTDifAdGLaH93q+AcpkIW3aLlaC/Ajm/TXv5V0o6kyS7bxOY6qWHiG5fTn00uiL41/I1QgR
-	rjulrAsy9pmE1RU8v4umweyvTu5A1tpXpyw6LKMDYJ4o6UNnUbLi3sDGjzTzqkLNpshGRLJwdM0
-	DuKOT1raby7Bs/QGtNiFFtQMyoVQLnr9qCiOnCqH+8h36cHKVJ0U+QDlagXKIfEE3aj+SqfkEqR
-	TP9w67h2GpLpcBtK9BLHwtssODl9wnCfsNRsHdKK+MRpbtv/kfDDqGG35cZvWNLXfi7B0YqDqud
-	gnFz4EtXjJpz1HNOBq77nxOAWIHYDfKEfOpqG6WroknC7+r0jQEvBALWia+H2Tgf8y5YOIrHkBM
-	5jIUgSdaToJKm6r1kq+LXX94OXTqrwIfhHuvCAI1hdklrLCXi+0ukeDdN02XWnLeJqfnH/XnQY0
-	sUMi/fe9olasEk0EJ+tdd/xy0lyl0nNwLuuYj10SGyFFyzexOhRN8tZm4vrIPmiEag/1qjpXAY5
-	XC4Q/Gs3WrFAAV2f
-X-Received: by 2002:a05:7022:f516:b0:143:26cf:8615 with SMTP id a92af1059eb24-1b5568ded03mr29008089c88.25.1796060774770;
-        Mon, 30 Nov 2026 09:46:14 -0800 (PST)
-Received: from localhost ([2a03:2880:9ff:72::])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm79631620c88.8.2026.11.30.09.46.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:46:14 -0800 (PST)
-From: Stanislav Fomichev <sdf.kernel@gmail.com>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	andrew+netdev@lunn.ch,
-	edumazet@kernel.org,
-	shuah@kernel.org,
-	sdf@fomichev.me,
-	bjorn@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v2 4/4] selftests: drv-net: remove the iperf performance test
-Date: Mon, 30 Nov 2026 09:46:09 -0800
-Message-ID: <20261130174609.314114-5-sdf.kernel@gmail.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261130174609.314114-1-sdf.kernel@gmail.com>
-References: <20261130174609.314114-1-sdf.kernel@gmail.com>
+        d=1e100.net; s=20260707; t=1796060949; x=1796665749;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BEoR/6Y6OeFkXN5ZTVIhs2KF72da5fI0qduF8eZU5eM=;
+        b=rNhuxsdZ1i05LNZAAtnygB5/o82fgHMVnmx8X7ZWvDpYOvCOYo6Zzam8Tk4qlEnY8u
+         OjE/UffwNP1B9bwonns7v/w/MiaJ8fXUvgboyYyMSZIl9SZzgfc5jV7vGiVZa512MmPy
+         DsuKBLNDu++UQmCWFBHhJC0rTEo19/erJCTepivTMRwXYNx9ZxxuBb5yj74QcgJoPmYB
+         OgtHqfHoKfk2OWRhSqFidnkcr+PP66ANIH9wa/QIEXPsxKNzkXVKu+YMRD+8lO8uh83L
+         O7tQhG3eyaMn/MtCAxxzxPY4M5pOCB6aoT8qloZ7TK3oYgnQkPnPZioGyjHueUUO7i1x
+         pqXg==
+X-Gm-Message-State: APuU4Z9vUhx+1A6XTVO1l87WEPBFqArHC9TdTZdCuX5ANWa0uN3zZgWI
+	zimDaGRoJJN6j+2/94LEomgpx9Ktmu63cYjoMKOfEGr/rOPyLd8q6DHcXmAg++VPRmRzlKvEV6Q
+	s/tORhwbOMtcszUMZuqB3EC2UWCxH4APhN+NMMC2qiamRKiFi4yKYRLrjW/JoAo1sWg7MLA==
+X-Gm-Gg: AZFdTZeIMKaEc/EDMBz6Mvli81slbbkdT0r8kXTO7yjEqehIUR1YVAAYi95VYzoB259
+	L7a01/KLTNmyiwGkMQijyAQRcQ78Z3M9CS0aX4TFNL3SrJamiewoAwYa+E4hBtBg2QUwt/a8vWX
+	ZFhWZJMK0FY1E1fNfNAhD9rOGDw3fQu9gfUxOAKEW7UyD+zpVOybTZRt4i54BT7RpJc+AgD/C5C
+	A+s8xrUhSxoTkus/UgcMLn8wNTQHwgWeKWEAthFfM1/OtQ7ZDG2bA1fBk9pol6W+Bgt9VDRHOXq
+	rROgNGFXhwMuAMfiBDZF4cNr0gKusv/cmixXtd6dSxLh+tUeT3QFhVMa9nFCnrbLomfriePuOa5
+	V0X03pCR/JkZ2vHFlZfMuo8GeUlwJC1Pdbq1T1PVj7tsSOgrDxSBHHSRLeR0cwG7a/CyGOpLYJ/
+	xe7/PA+6gY/thF34Bp21nNyXZ/jmAug514O7NxkTeD1C7Z
+X-Received: by 2002:a5d:5846:0:b0:4b5:fdc3:33ca with SMTP id ffacd0b85a97d-4b5fdc33455mr46386388f8f.32.1796060948895;
+        Mon, 30 Nov 2026 09:49:08 -0800 (PST)
+X-Received: by 2002:a5d:5846:0:b0:4b5:fdc3:33ca with SMTP id ffacd0b85a97d-4b5fdc33455mr46386342f8f.32.1796060948290;
+        Mon, 30 Nov 2026 09:49:08 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm75679732f8f.24.2026.11.30.09.49.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 09:49:07 -0800 (PST)
+Message-ID: <2fed80ad-9a3c-412f-ac4d-45ec8892133e@redhat.com>
+Date: Mon, 30 Nov 2026 18:49:06 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -106,63 +111,50 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] selftests: net: match the local port in
+ wait_port_listen
+To: Jingjing Xu <xujingjing@cmss.chinamobile.com>, netdev@vger.kernel.org
+Cc: linux-kselftest@vger.kernel.org, kuba@kernel.org, edumazet@kernel.org,
+ horms@kernel.org, shuah@kernel.org, willemb@google.com
+References: <20261122154923.1272551-1-xujingjing@cmss.chinamobile.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261122154923.1272551-1-xujingjing@cmss.chinamobile.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Stanislav Fomichev <sdf@fomichev.me>
+On 11/22/26 16:49, Jingjing Xu wrote:
+> wait_port_listen() searches anywhere in each /proc/net/{tcp,udp}* row.
+> For UDP, a connected client whose remote port matches the requested port
+> therefore makes the helper return even if no local receiver is bound.
+> Callers waiting for a UDP server can consequently continue too early.
+> 
+> Anchor the pattern to the start of the row and consume the slot and local
+> address before matching the port. Consume the remote address before the
+> TCP state, and terminate the LISTEN state match at a word boundary.
+> Keep accepting locally bound connected UDP sockets.
+> 
+> For example, in an isolated network namespace with loopback up, run this
+> from tools/testing/selftests/net, with port 12345 unused locally:
+> 
+>    import socket
+>    from lib.py import wait_port_listen
+>    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+>    s.connect(("127.0.0.1", 12345))
+>    wait_port_listen(12345, proto="udp", deadline=0.1)
+> 
+> The original helper returns; the fixed helper times out as expected.
+> AI-assisted review found this issue. Real IPv4/IPv6 socket tests covered
+> absent, remote-only, bound and connected UDP ports, and absent, bound,
+> established and listening TCP sockets: the original failed two of 16
+> cases, and the fixed helper passed all 16. No hardware tests were run.
+> 
+> No kernel instrumentation or fault injection was used.
+> 
+> Fixes: 31611cea8f0f ("selftests: drv-net: add a TCP ping test case (and useful helpers)")
+> Signed-off-by: Jingjing Xu <xujingjing@cmss.chinamobile.com>
+Can the unmodified self-tests really hit this condition? If so, repost
+updating the changelog accordingly. Otherwise do not resubmit.
 
-The throughput of one iperf3 stream changes by about 10% between
-back-to-back runs on the same hosts, e.g. from 90.7 to 99.6 Gbps over
-four runs, as much as a regression would. stream.py measures one TCP
-connection with kperf instead, remove iperf.py.
-
-Signed-off-by: Stanislav Fomichev <sdf@fomichev.me>
----
- .../selftests/drivers/net/perf/Makefile       |  1 -
- .../selftests/drivers/net/perf/iperf.py       | 23 -------------------
- 2 files changed, 24 deletions(-)
- delete mode 100755 tools/testing/selftests/drivers/net/perf/iperf.py
-
-diff --git a/tools/testing/selftests/drivers/net/perf/Makefile b/tools/testing/selftests/drivers/net/perf/Makefile
-index b3f9dcac700b..898236833c42 100644
---- a/tools/testing/selftests/drivers/net/perf/Makefile
-+++ b/tools/testing/selftests/drivers/net/perf/Makefile
-@@ -2,7 +2,6 @@
- 
- TEST_PROGS := \
- 	devmem.py \
--	iperf.py \
- 	rr.py \
- 	stream.py \
- # end of TEST_PROGS
-diff --git a/tools/testing/selftests/drivers/net/perf/iperf.py b/tools/testing/selftests/drivers/net/perf/iperf.py
-deleted file mode 100755
-index 5b6f0bce2a03..000000000000
---- a/tools/testing/selftests/drivers/net/perf/iperf.py
-+++ /dev/null
-@@ -1,23 +0,0 @@
--#!/usr/bin/env python3
--# SPDX-License-Identifier: GPL-2.0
--
--"""Measure TCP throughput with iperf3."""
--
--from lib.py import Iperf3Runner, NetDrvEpEnv, ksft_exit, ksft_metric, ksft_run
--
--
--def tcp(cfg):
--    """Measure TCP throughput."""
--    result = Iperf3Runner(cfg).measure()
--    ksft_metric("throughput", result.throughput, goal="higher")
--
--
--def main():
--    """Run the iperf performance test."""
--    with NetDrvEpEnv(__file__, nsim_test=False) as cfg:
--        ksft_run([tcp], args=(cfg,))
--    ksft_exit()
--
--
--if __name__ == "__main__":
--    main()
--- 
-2.53.1-Meta
-
+/P
