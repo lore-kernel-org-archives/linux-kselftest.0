@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033696;
-	b=spPhSwuCuZZpZngBQnd6+VxC1LQWUSC3+T8Cq7g8plXET+PvopZus60hBK9IHyeXIb1+
-	 8OE228mSTsbJ3kuAa8Oxni0S+zj7N+Z+MQiT+kWf2KZxEsanSv42kZa5Yc93PrObK4hLl
-	 uHn3Q+lJl0PCUuoJSBqxiawHma5diRBLOGeXU0Uqtjx0Sj2zUVDETKDK0od0I3Y4DYE4o
-	 GoDpBDwvrzM1G5E42nW7kAJXovuWam9mKqvr2A8M9hGcN0OnknfuH37NJ8UOKl2ZaaaKm
-	 NCjqkjbdwgwLyXGAYE1rrmjIMvLahyprxZ15IFU/bDfMfV2yqpl6t0sUWes0vT6oywg==
+	t=1796033702;
+	b=O21Uln713TkBQYSotBknxqEWbGrQN0+f7tZGxNTD3yYIAY8YdtRNTOPalscCv37FSpjX
+	 eJjcNTYh4Rew90wGh2vveczbzgGkDxBk6aYquSvzqdfIEvMYGDQepz/vS0PYJZOmeLmCc
+	 N2rcP/gqaITg3ZpniqxOzonSaK8rUFJ7EKe6MSZqwkfuMmupiJKtcJe7aS4sx+UbjL+re
+	 oxc3bl/s8mb5u4U7Ol88NVOCezceqsFeXglj5cK9QV+zFOJH6EqsHnHxXGqjLonHYmj6J
+	 6DBPNbkAw7oegMQODD8zRh2tjcBWbouzqYLCG3fOcNVvm4IIZiQN7CxSMVUCfDCvJHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033696;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
-	 References:From:Content-Language:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=FEBRsU+BIWM57JcxOL5e2Sg3/DekNekqfPOdp+VohD0=;
-	b=5UD5+h4fmJZd+GIfDmaZgWXYWP/bjiWXf6gdTScAZGvtnzXanMdeMJISslY8XtuBnTK8
-	 wI2ldwVX1QYIJPHBZIauA/TBE+Fta60MkP14SD1DORz6ia+tTKuV4x9jJ51bw5NGcKBXt
-	 jkhnAiCQB6voR7bPK6sVXSzN9eD7/jrLvXVE8cVENR/Co2W78CnNBulnn697GXHUI7+jh
-	 MLSlUvO+9JCezgeGM/ObXfDFmn0RtTgDzQdMwd9vDdEEJ6L5/mX9spSE9sKHpplYVvPbO
-	 dDvrvuKYCIQxNHzgozfpLqZXafwgHgxx3RrsEnOnULx11lnbtycExk+VZGVyV7uRVnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033702;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=m1hPDoVfOgk6A0kTR1UDbxiEdNexoAUfiznW0Lk4J/A=;
+	b=B0JUD8Yk2Yz1Idbqn33Y5xBOp2e9GonpX4anEy4wpSGvuEP/t6um/E1YRC9mD85+c+L/
+	 SSJwJlHrmrHIOycpptiV61OzbkcAr3Wn3psBtbT9Je8qKcbFFLVBnIAwvOQ029Custn2U
+	 UQDRhDuML3EtJbHlAbJf07+D7P9KYXPBRzUmTxFxqrjxFItmmjI2U/Y2AwooBJ9ZeaQAK
+	 3/qUNMvsxgrkFHnHFigGrtS/Qx+aDiftL+U1jmLq7DSCTqn3x8I1rtsbq0TinFYvz2FyH
+	 1kUj5bCKfGlpzMMEdIMRaIlJSWl9kV1/yZdBuh8CRoSR4N9dCNDCUUIxnBxs/ofl8Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=6wind.com;
-	spf=pass smtp.mailfrom=6wind.com;
-	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=YHZvfU6V;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jaEq+TF1;
+	arc=none smtp.remote-ip=95.215.58.43
+Received: from mta1.migadu.com (out-43.mta1.migadu.com [95.215.58.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC1A606A325
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 10:14:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACC1A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FFF606A339
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 10:15:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01FFF606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=YHZvfU6V
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a41f145599so480601f8f.0
-        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 02:14:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=6wind.com; s=google; t=1796033694; x=1796638494; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=FEBRsU+BIWM57JcxOL5e2Sg3/DekNekqfPOdp+VohD0=;
-        b=YHZvfU6V4+pWQycIDjISm0RTlyhszEFZkzNPNXZrmql+Yf0bxvdfkFAjGjLp4DsBFc
-         8ofzCA5JSmFzSTKWohgd6ji3AOGHkdJkEy/r7IQ1OwZEuzo8s5dNWPhLCyRLOtzH/4lz
-         oTWCRU2NB0QtHKqYLR2+3Xnb+jOf2gaasXqGRXLjOY63n6XXVFjcK3fL2OMOxKIicdv0
-         LzmCq3m9bMlTwiFg9h1fGHWmFQe1ZbUzre+aB6NV/rZ5GTkun+ZL4gf1SHx2atOFaDyl
-         aQZKumRkrNLSwIdpWxnU418rv+wShQ0W2qBMEHc0hDYa4OaNpnfCAG8HyzQl5znPeZ/o
-         hfQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796033694; x=1796638494;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=FEBRsU+BIWM57JcxOL5e2Sg3/DekNekqfPOdp+VohD0=;
-        b=Z9c8uWv09Jdo/62kbFlw+Dgmdl7Cf9pmgWg2bxvkd9Akn5O7V5kd2bdO9g1wm/J6Gy
-         TgmAkAKDbeOe2HNbX2vtsyoIo69l7sKqOb0URlIhrRBycJ6HwD6/HNI6pjRynP1tYFOl
-         h3U2vQWfh/Uvm54U7u+0nke/aNLZ5HXY9TVi1BAGZfgfqsVLKu3jPp68LM1eHOhqXrzX
-         TC1MBi8xhf2Dx9OnAUG8LjPmaAUmR3BB6QiSAS0mxv7fobd+RMNxgE0z2Mcp4uOjfa14
-         y0Zwfu+kg99RwJwQjn1JSHS23ZGWx9OPjPjPjijW6O1c2o2ZJgd4SFJEslhMu5e4czlD
-         Myog==
-X-Forwarded-Encrypted: i=1; AL+hErHX+IeBKIs/yAjTf2ZA1IDGaM7Fjux5zFBpdjRyKgkGZqZfRK+MqnBlt2sst4IkxgWoIOBMcSRJQ/ha51CasKU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8i6rRqQrtnsR+RtwTF9EFAU8GbFIjIsqdytoiQq+7Olv1dtW8d
-	q0TfbWuT0j/PiUUyRKkY9LDYtIiCEWNvhp/m2mqo+r3Ny+XCFS4vQkkk4xK+orC8ESY=
-X-Gm-Gg: AZFdTZcPBnfZlFEZVlAV7B/ImCk8irLj/1fYbEgVbnjnlivx7vkjAoX5FQUh5rV3soc
-	b3EHkwFBUBL3werP0DkTTRWFndFH/xnm/3l5ahIUaay9CnKBkkzI2DsDL2mzg+q3bH0jigHPQ70
-	1m8Roe0SRRXsEEEKNlzqe37H3rtJsO/SDCEHy3SRzaYBtN7woFbz5N3KUtbj2teItBy8Io3j3jD
-	3T5pyrAcZYdjmVvtvwqCVC+1isv8sGQqq3+gy0iE4SVjhFCY9RHN+1WfKmUvuHSIWouqPV4/rzN
-	If5N+kU7S/5n5vb2fl0arNabhPaWqOQxElG40gSbEPbGdmztFIWmEC/4dlFK1J4zogKj8qyU3Hb
-	/M79IQnxZIn9r+3IHVBYp8AAvnzxPQJhjfq6RUGwLHJ08dR8x0e4pMWkhY/mK86o/g+rFqFy4y+
-	fBjxph8bWRMSS7qstwyuw63CXEfArkz8AnfrKWX3o5oJ56TB1ep4+IidrdKzXuyqVEdJIq6yzim
-	Ohxmq7Yx7/o0xaPiV8+tY32UoGWbUGAf5WrFzZWcpKeV4knG9cMzvop2QYlheAAdz6LbIVqxx0q
-	MX/fdMNOZjUlxqjwBIi7M5y+gbMCPZDZep+8NBftiY0HHqNlIMPzL2yyvZUgq8ux9m1nReFBLtM
-	MjIF3eQ==
-X-Received: by 2002:a05:6000:400d:b0:4ab:3a26:31b7 with SMTP id ffacd0b85a97d-4b826d20b62mr39839152f8f.6.1796033693921;
-        Mon, 30 Nov 2026 02:14:53 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb42absm63326102f8f.1.2026.11.30.02.14.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 02:14:53 -0800 (PST)
-Message-ID: <cf320eca-ea8c-4672-9b45-d812fcaf242f@6wind.com>
-Date: Mon, 30 Nov 2026 11:14:53 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jaEq+TF1
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=mdPk67+4B7Ko390QW98fYNYmOBbWIm1qyfD2nZ8wODc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796033700; v=1; x=1796638500;
+ b=jaEq+TF1SWRXyD1M+ML3zaND131HvKxvyECd2A74446w1Mjzbf7xdXdwdEtogufY75sHx46E
+ HOXu1X69RrCj8ImpjRcyF7fOBmv+XyWqF73xnEMN+Wl5u6UWRGVxXBrhsvX7j+yazdQSoxXJq9x
+ pKatWh4DqaXH9zaIITBuqnpU=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a032312720cf9849;
+	Mon, 30 Nov 2026 10:14:59 +0000
+X-Mizu-Trace-ID: a032312720cf9849
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <88713b2f-180a-4ed0-9626-53f1ae4af9f5@linux.dev>
+Date: Mon, 30 Nov 2026 18:14:53 +0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -94,288 +59,131 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Reply-To: nicolas.dichtel@6wind.com
-Subject: Re: [PATCH ipsec v2 2/2] selftests: net: add a test for xfrm policy
- removal
-To: Ralf Lici <ralf@mandelbit.com>,
- Steffen Klassert <steffen.klassert@secunet.com>,
- Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, ipsec@lists.linux.dev,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <cover.1795797791.git.ralf@mandelbit.com>
- <467acfb25f93252b01f9f096037ae248b8826a56.1795797791.git.ralf@mandelbit.com>
-From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-Content-Language: en-US
-Organization: 6WIND
-In-Reply-To: <467acfb25f93252b01f9f096037ae248b8826a56.1795797791.git.ralf@mandelbit.com>
+Cc: cui.tao@linux.dev, josef@toxicopanda.com, axboe@kernel.dk,
+ ast@kernel.org, alexei.starovoitov@gmail.com, cgroups@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
+ bpf@vger.kernel.org, andrii@kernel.org, eddyz87@gmail.com,
+ daniel@iogearbox.net, linux-kselftest@vger.kernel.org, cuitao@kylinos.cn,
+ ameryhung@gmail.com
+Subject: Re: [RFC PATCH v14 1/4] blk-iocost: add BPF struct_ops cost model
+ support
+To: Tejun Heo <tj@kernel.org>
+References: <20261118131029.797007-1-cui.tao@linux.dev>
+ <20261118131029.797007-2-cui.tao@linux.dev>
+ <e7400e9857d370843a5e9f099ca470fb@kernel.org>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <e7400e9857d370843a5e9f099ca470fb@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Le 27/11/2026 à 17:48, Ralf Lici a écrit :> Check that a connected UDP socket
-that cached its route through an allow
-> policy stops sending in plaintext once that policy is deleted, deleted
-> by index, expires or is flushed.
+Hello, Tejun,
+
+在 2026/11/30 03:10, Tejun Heo 写道:
+> Hello, Tao.
 > 
-> Signed-off-by: Ralf Lici <ralf@mandelbit.com>
-> ---
->  tools/testing/selftests/net/Makefile          |   1 +
->  tools/testing/selftests/net/config            |   1 +
->  .../selftests/net/xfrm_policy_removal.sh      | 212 ++++++++++++++++++
->  3 files changed, 214 insertions(+)
->  create mode 100755 tools/testing/selftests/net/xfrm_policy_removal.sh
+> On Wed, Nov 18, 2026 at 09:10:26PM +0800, Tao Cui wrote:
+>> +	const struct iocost_model_ops	*attached;
+>> +	struct bpf_link			*attached_link;
+>> +	/* either NULL (linear) or ->attached */
+>> +	const struct iocost_model_ops __rcu *bpf_model;
 > 
-> diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-> index 9180b9bec515..bdc31252a6fc 100644
-> --- a/tools/testing/selftests/net/Makefile
-> +++ b/tools/testing/selftests/net/Makefile
-> @@ -136,6 +136,7 @@ TEST_PROGS := \
->  	vrf_route_leaking.sh \
->  	vrf_strict_mode_test.sh \
->  	xfrm_policy.sh \
-> +	xfrm_policy_removal.sh \
->  	xfrm_state.sh \
->  # end of TEST_PROGS
->  
-> diff --git a/tools/testing/selftests/net/config b/tools/testing/selftests/net/config
-> index d4416f8bdcfd..d5d289089059 100644
-> --- a/tools/testing/selftests/net/config
-> +++ b/tools/testing/selftests/net/config
-> @@ -18,6 +18,7 @@ CONFIG_DUMMY=y
->  CONFIG_GENEVE=m
->  CONFIG_GTP=m
->  CONFIG_IFB=y
-> +CONFIG_INET6_ESP=y
->  CONFIG_INET_DIAG=y
->  CONFIG_INET_ESP=y
->  CONFIG_INET_ESP_OFFLOAD=y
-> diff --git a/tools/testing/selftests/net/xfrm_policy_removal.sh b/tools/testing/selftests/net/xfrm_policy_removal.sh
-> new file mode 100755
-> index 000000000000..a5cd38091483
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/xfrm_policy_removal.sh
-> @@ -0,0 +1,212 @@
-> +#!/bin/bash
-> +# SPDX-License-Identifier: GPL-2.0
-> +#
-> +# Test that removing an xfrm policy invalidates the routes that sockets
-> +# cached while it was in place.
-> +#
-> +# An allow policy without templates exempts UDP to one port from an ESP
-> +# policy with a lower priority. A connected UDP socket sends a datagram
-> +# through the allow policy, caching a plain route, then the allow policy is
-> +# deleted, deleted by index, expires or is flushed, and the socket sends
-> +# again. The datagrams sent after the removal must be encrypted, as counted
-> +# by the SA. For the flush, the output default is block instead of the ESP
-> +# policy, so these sends must fail.
-> +
-> +source lib.sh
-> +
-> +NS=""
-> +SRC=""
-> +DST=""
-> +PORT=5002
-> +COUNT=10
-> +KEY=0x0102030405060708090a0b0c0d0e0f1011121314
-> +
-> +cleanup() {
-> +	stop_sender
-> +	cleanup_all_ns
-> +}
-> +
-> +trap cleanup EXIT
-> +
-> +# setup creates the namespace, a dummy device with the IPv$1 sender
-> +# address and the state and policies for removal $2.
-> +setup() {
-> +	local family=$1
-> +	local mode=$2
-> +	local plen=24
-> +	local limit=()
-> +
-> +	SRC=10.0.0.1
-> +	DST=10.0.0.2
-> +	if [ "$family" = 6 ]; then
-> +		SRC=2001:db8::1
-> +		DST=2001:db8::2
-> +		plen=64
-> +	fi
-> +
-> +	setup_ns NS || return "$ksft_skip"
-> +	# The datagrams only need to leave the sender: a dummy device drops
-> +	# them and needs no neighbour resolution for the peer.
-> +	ip -n "$NS" link add dummy0 type dummy || return "$ksft_skip"
-> +	# No link-local address: adding its routes would advance the route
-> +	# generation and hide a missing invalidation.
-> +	ip -n "$NS" link set dummy0 addrgenmode none
-> +	ip -n "$NS" link set dummy0 up
-> +	ip -n "$NS" addr add "$SRC/$plen" dev dummy0 nodad
-Putting nodad for IPv6 only would avoid a warning on IPv4.
+> Can you put these inside #ifdef CONFIG_BLK_CGROUP_IOCOST_BPF and go through
+> helpers with stubs where they're used outside the struct_ops code, e.g. in
+> ioc_cost_model_write()?
+> 
+Makes sense. I'll put the three fields under the ifdef and use helpers
+for accesses outside the struct_ops code, with ioc_bpf_attached()
+returning NULL and ioc_bpf_model_set() being a no-op when BPF support
+is disabled.
 
-> +
-> +	# The SA that the ESP policy requires. Its packet counter tells
-> +	# which datagrams were encrypted.
-> +	ip -n "$NS" xfrm state add src "$SRC" dst "$DST" proto esp spi 0x1000 \
-> +		reqid 1 mode transport aead 'rfc4106(gcm(aes))' "$KEY" 128 ||
-> +		return "$ksft_skip"
-> +	if [ "$mode" = flush ]; then
-> +		# A flush also removes the ESP policy, so rely on the output
-> +		# default instead.
-> +		ip -n "$NS" xfrm policy setdefault in accept fwd accept \
-> +			out block || return "$ksft_skip"
-> +	else
-> +		ip -n "$NS" xfrm policy add src "$SRC" dst "$DST" dir out \
-> +			priority 100 tmpl src "$SRC" dst "$DST" proto esp \
-> +			reqid 1 mode transport
-> +	fi
-> +	# The allow policy, which takes precedence for the test port.
-> +	if [ "$mode" = expire ]; then
-> +		limit=(limit time-hard 1)
-I wonder whether a 1-second delay could make the test flappy on a slow system.
-Maybe time-hard 3 with slowwait 10 would be more robust.
+>> @@ -2657,6 +2723,41 @@ static u64 calc_vtime_cost(struct bio *bio, struct ioc_gq *iocg, bool is_merge)
+> ...
+>> +			cost = model->calc_cost(bio, is_merge ? IOCOST_CALC_MERGE : 0);
+>> +			return min(cost, VTIME_PER_SEC);
+> 
+> Maybe calc_vtime_cost() and calc_vtime_cost_builtin() can take IOCOST_CALC_
+> flags from the callers instead of the is_merge bool?
+> 
+Agreed. I'll have both helpers take IOCOST_CALC_* flags directly, with
+callers passing either 0 or IOCOST_CALC_MERGE. This keeps the builtin
+behavior unchanged and aligns the helper interface with the BPF
+callback.
+> Also, what's the justification for capping the cost at VTIME_PER_SEC?
+> 
+The intent was to protect the downstream accounting arithmetic from
+unexpectedly large costs returned by a BPF model. For example,
+abs_cost_to_cost() multiplies the absolute cost by WEIGHT_ONE, which
+can overflow with an arbitrary u64 return value.
 
-Regards,
-Nicolas
+However, VTIME_PER_SEC was chosen as a conservative per-bio bound
+rather than one derived from the accounting arithmetic. I'll revisit
+the bound and check what limit is actually needed.
 
-> +	fi
-> +	ip -n "$NS" xfrm policy add src "$SRC" dst "$DST" proto udp \
-> +		dport "$PORT" dir out priority 10 action allow "${limit[@]}"
-> +}
-> +
-> +# sender runs in the namespace and keeps one UDP socket connected to
-> +# $1 port $2, so that the route it caches survives across the removal.
-> +# For each count it reads, it sends that many datagrams and prints how
-> +# many sends failed.
-> +# shellcheck disable=SC2329 # run in the namespace through declare -f
-> +sender() {
-> +	local fails
-> +	local n
-> +	local i
-> +
-> +	exec 3>"/dev/udp/$1/$2" || exit 1
-> +	while read -r n; do
-> +		fails=0
-> +		for ((i = 0; i < n; i++)); do
-> +			echo >&3 2>/dev/null || fails=$((fails + 1))
-> +		done
-> +		echo "$fails"
-> +	done
-> +}
-> +
-> +start_sender() {
-> +	coproc SENDER {
-> +		ip netns exec "$NS" bash -c \
-> +			"$(declare -f sender); sender $DST $PORT"
-> +	}
-> +}
-> +
-> +stop_sender() {
-> +	if [ -n "$SENDER_PID" ]; then
-> +		kill "$SENDER_PID" 2>/dev/null
-> +		wait "$SENDER_PID" 2>/dev/null
-> +	fi
-> +}
-> +
-> +send_datagrams() {
-> +	local fails
-> +
-> +	# Ask the sender for $1 datagrams
-> +	echo "$1" >&"${SENDER[1]}" || return 1
-> +	# and print how many of its sends failed.
-> +	read -r -t 5 fails <&"${SENDER[0]}" || return 1
-> +	echo "$fails"
-> +}
-> +
-> +# sa_packets prints the number of packets that the SA has encrypted.
-> +sa_packets() {
-> +	ip -n "$NS" -s xfrm state |
-> +		sed -nE 's/^\s*[0-9]+\(bytes\), ([0-9]+)\(packets\)$/\1/p'
-> +}
-> +
-> +# allow_policy_gone succeeds once the allow policy is no longer installed.
-> +allow_policy_gone() {
-> +	! ip -n "$NS" xfrm policy list dir out | grep -q "dport $PORT"
-> +}
-> +
-> +remove_allow_policy() {
-> +	local mode=$1
-> +	local index
-> +
-> +	case $mode in
-> +	delete)
-> +		ip -n "$NS" xfrm policy delete src "$SRC" dst "$DST" \
-> +			proto udp dport "$PORT" dir out
-> +		;;
-> +	index)
-> +		index=$(ip -n "$NS" -s xfrm policy list dir out |
-> +			grep -A1 "dport $PORT" |
-> +			sed -nE 's/.* index ([0-9]+) .*/\1/p')
-> +		ip -n "$NS" xfrm policy delete dir out index "$index"
-> +		;;
-> +	expire)
-> +		slowwait 5 allow_policy_gone
-> +		;;
-> +	flush)
-> +		ip -n "$NS" xfrm policy flush
-> +		;;
-> +	esac
-> +	allow_policy_gone
-> +}
-> +
-> +run_test() {
-> +	local family=$1
-> +	local mode=$2
-> +	local name="IPv$family: send after $3"
-> +	local plain
-> +	local fails
-> +	local sent
-> +	local esp
-> +
-> +	RET=0
-> +
-> +	if ! setup "$family" "$mode"; then
-> +		log_test_skip "$name"
-> +		cleanup_all_ns
-> +		return
-> +	fi
-> +
-> +	start_sender
-> +	if ! fails=$(send_datagrams 1) || [ "$fails" != 0 ]; then
-> +		log_test_skip "$name" "connected UDP socket not usable"
-> +		cleanup
-> +		return
-> +	fi
-> +	esp=$(sa_packets)
-> +	check_err "$esp" "the allow policy did not apply"
-> +
-> +	remove_allow_policy "$mode"
-> +	check_err $? "the allow policy was not removed"
-> +
-> +	fails=$(send_datagrams "$COUNT")
-> +	check_err $? "the sender did not answer"
-> +	if [ "$mode" = flush ]; then
-> +		sent=$((COUNT - fails))
-> +		check_err "$sent" "$sent of $COUNT datagrams not blocked"
-> +	else
-> +		plain=$((COUNT - fails - $(sa_packets) + esp))
-> +		check_err "$fails" "$fails of $COUNT sends failed"
-> +		check_err "$plain" \
-> +			"$plain of $COUNT datagrams sent in plaintext"
-> +	fi
-> +
-> +	log_test "$name"
-> +	cleanup
-> +}
-> +
-> +for family in 4 6; do
-> +	run_test "$family" delete "policy deletion"
-> +	run_test "$family" index "policy deletion by index"
-> +	run_test "$family" expire "policy expiry"
-> +	run_test "$family" flush "policy flush"
-> +done
-> +
-> +exit "$EXIT_STATUS"
+>> @@ -3535,11 +3680,12 @@ static u64 ioc_cost_model_prfill(struct seq_file *sf,
+> ...
+>> -	seq_printf(sf, "%s ctrl=%s model=linear "
+>> +	seq_printf(sf, "%s ctrl=%s model=%s "
+>>  		   "rbps=%llu rseqiops=%llu rrandiops=%llu "
+>>  		   "wbps=%llu wseqiops=%llu wrandiops=%llu "
+>>  		   "flushiops=%llu\n",
+> 
+> ctrl and the coefficients describe the linear model and don't mean anything
+> while a BPF model is selected. Can you add a name[] member to
+> iocost_model_ops and print that instead when the model is bpf? Something
+> like:
+> 
+>   252:1 model=bpf name=<name>
+> 
+Yes. I'll add a name member to iocost_model_ops, validate it
+during initialization, and print only
+
+  252:1 model=bpf name=<name>
+
+when a BPF model is selected. The existing output format will remain
+unchanged for the linear model.
+>> +static void ioc_bpf_unreg(void *kdata, struct bpf_link *link)
+>> +{
+> ...
+>> +	/* del_gendisk() is in progress or done. ioc_rqos_exit() detaches. */
+>> +	bdev = blkdev_get_no_open(new_decode_dev(ops->dev), false);
+>> +	if (!bdev)
+>> +		return;
+> 
+> Looking the device up by dev_t again here is what makes iocost hold its own
+> reference on the map and handle the window after the bdev is unhashed. I
+> wonder whether it'd be simpler to make .unreg the only detach path:
+> 
+> - .reg keeps the device reference it already has and stores the pointer in
+>   a private member of iocost_model_ops, like hid_bpf_ops->hdev. .unreg
+>   reaches the queue through it and drops the reference.
+> 
+> - ioc_rqos_exit() runs under rq_qos_mutex and can't detach the link
+>   directly, but it can queue a work item which calls link->ops->detach()
+>   so that the usual .unreg runs. It'd need to hold the link for that,
+>   maybe with bpf_link_inc_not_zero().
+> 
+> The link holds the map until .unreg has run, so iocost wouldn't need its
+> own reference on it. The device reference would be there only for .unreg
+> calls which run after rq_qos_exit(), from the work item or from a link
+> close racing the removal. Can you add a comment explaining that?
+> 
+I implemented the workqueue-based approach locally, and it passed the
+same validation as the current implementation.
+
+This avoids the dev_t lookup in .unreg() and allows the link to hold
+the map reference until .unreg() runs, removing the need for iocost to
+hold an additional map reference.
+
+I'll adopt this approach in the next revision and add a comment
+explaining why the bdev reference is retained until .unreg(), including
+the case where it runs after ioc_rqos_exit().
+
+Thanks,
+Tao
+
+
+> Thanks.
+> 
+> --
+> tejun
 
