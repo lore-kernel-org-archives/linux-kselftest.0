@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039888;
-	b=CEqH3qyhGKy55p4EALHIS3i0raQQnmWLDfgbpBCul86ElUZwouC9ZWFMu5dXNfROwJ/6
-	 3A3aicape5gvpovFbcrhhuZqHC89KMtd2PhpUJUI6YZtoYJh6DvFGTeNoS+fcxUh3jXgf
-	 tvpUWwpkjZVR1Qidsmx3cGX1fPGNCgXYX3sv9AkRAun0rndJJeBcSzbExJLFCDaLhXRTl
-	 SsjBq+Jx2DppF0VYRFBZMMtOaVh7O15komKKkgZ6VFfWRIsnC8NuuYwiXB87Hvm0zlAzc
-	 +1A2f5NEXgSkJfGEIa86M7hlZHO+dmcexYuyCnA0jJ0ymoKuJPnCs8861/zW1q5T6Cg==
+	t=1796040274;
+	b=skaqLZbs1tfpPt+amBFk86YuMw0Z6UMgLgAR2ZD0Xfly8Z2TDep4raGXcO1H4s4mmhCS
+	 aXkjS8q/sQ8JLcQWhuspfaIWQlpM5anlFNpYfA6SSerzDXEhCbdPZfVTF1/8nfxevLv9h
+	 c56DEWC7Cup7EttaolgHkMYYn26xJxFEIUmfS+EFwnGAMtxEkBt4nh7d0rmUacHAbmolZ
+	 h/+RIpnJqzUHo2GcFS5uhtbAo2b+0Tjr0hg2DMZ3zG5LgxuqHIfq+2Pdxy4S4MqJxPfJ+
+	 9gybd/ix5WdpRSYCiL4yRXDCgb8g2UgrIPlLn+2YYOQMqbEe7mEQZasfIJlCOaYLbPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040274;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
 	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YOTBarLJXs6OqJiPEFGsJVGvFiGvOf115rh0mcUxoJk=;
-	b=W3a4L2TBcyXMoblW9HPlKagNDonFAeMCt4mp5zDP7xBjq4V7dQ58KNWGe8yzTFPZFwKA
-	 pScgTVnnEcne3mIFRrmPPTLnKYHQLgGa8HbbjLZJqkvqrnM5dZH3dwPOTKqvSPm9jDf29
-	 Su4Y2YzTEgIcDz8qdorm5YhgCRsH/fUBhv4phr08q5tetODGyMW3zFezTSjyDRrQcVilw
-	 cVq4H4iVhoKdzIS78S9C59pQgtcjsqJSY0IK2Y7OFCXGWqbBgPixBVj1wA1W+siLk0LFz
-	 j+2olIDYE9lJ37E2NbuNQ9Q+1URWqK5kLrcaUFkQ18n2c7yqC64EPFGHsQw8sOnjNag==
+	bh=DzbqwW4JXJW3AAdWGxmBbmR4xHld/NFae+5WqSDMoF4=;
+	b=iIWUcw22W6eWmSLnlGEOBZvzLxWDAEC9biCp+pOsJcCfENv1JRyJXbZ8qRG0HOPnNvnv
+	 fcyMiI/+jkzMkkjnctQN0iY9lVOs4/+FQkK/4iMzzZd2tBX2B+BL4RzlVFVj2NjJ4eaSu
+	 oKZq+APg7pETFrJvf1axh4WHSta4RcBUECrpQL3tDvvSpV3kCc5bhd5AmBn8ZDCmhOA9j
+	 sppNnEsgxAeSZQX7oJ0cA/meHybTYKzcRDFsAm4jG3z8DMG8wr1drezLAYZJoSotVx2MJ
+	 3/BXDeG6XSJlQCfxWMU/iByUUoGNQwkYTlwUk/kHReOWMhhkgHMOpmkjSra0dY3k6oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEePQfYQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R91Gtvyp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AE2C606A31C;
-	Mon, 30 Nov 2026 11:58:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA7E606A31C;
+	Mon, 30 Nov 2026 12:04:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEePQfYQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B361F00898;
-	Mon, 30 Nov 2026 11:58:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R91Gtvyp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2913D1F0089C;
+	Mon, 30 Nov 2026 12:04:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796039888;
-	bh=YOTBarLJXs6OqJiPEFGsJVGvFiGvOf115rh0mcUxoJk=;
+	s=k20260515; t=1796040273;
+	bh=DzbqwW4JXJW3AAdWGxmBbmR4xHld/NFae+5WqSDMoF4=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=gEePQfYQKVM9h0jkgj7FK7RL2gRQdp51V9h6HRAV6Atmy3Gw6E7DHSz0rRxvqifR7
-	 ynWBV8HhrpNCzLPKQN1O8x7v8WDK5BHweQ1P6W/cE4P5SJ1F0LaIETIrONIDoPFuZe
-	 HZLhRT0aoUXvwu4v60XSLKa1x4YEL8hd2R4x4GyhEaxDTYnfmHEWiZialg3US66ZtU
-	 gIzCRpl1GIhc+QT8Or8ud1GtUh/QJlsZIvR0/MaBwKrbYqts1EREq1JCHDrVcQsEM1
-	 ykPXXgu/DtWw9qRYKdK4uzHEkP5E24+B92MUhaSvbyCFBmtnAr+ZAL4GmO6enYr4NB
-	 y7GKJ5Km6OpqQ==
+	b=R91Gtvypq+UpGo+AzsFgfRQSfMmfPpmHh+jCEuRkjdXN93YoBRYQKjHkpmvf2PBzL
+	 Ww+LJ1+BVn6nY1mlCunYFV0eps1KdFGGBIX9DhUIIAnQyZWNe+jw4aUeDehLcOQPQO
+	 OTtBV2HHecA+zPS391RpazlJg4rnx/m3WiKdf2Ut5zw30eIEdKiVXAE2Ne4OUaweUM
+	 GALUuRBjpdaDvspahz0U9eAnEb212U77sIoj413EDpNa39SlNLIJSaLD6PyQmZ68DA
+	 PrTq+wV5xpvjsH/yp2OLHiY+FxAJ7tVusa3MutcFMud7FC1T8eNwmOkusYEoUhWHLS
+	 Z+oRvIvk2aKuQ==
 From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
 To: netdev-bot+sashiko@kernel.org
 Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
@@ -55,12 +55,13 @@ Cc: magnus.karlsson@intel.com, maciej.fijalkowski@intel.com,
  kerneljasonxing@gmail.com, bastien.curutchet@bootlin.com,
  colin.i.king@gmail.com, intel-wired-lan@lists.osuosl.org,
  linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net 1/3] libeth: xsk: Count each XDP_TX buffer on its own
-In-Reply-To: <179587888871.3135.18266598324203799547@kernel.org>
-References: <20261127142131.3527737-2-bjorn@kernel.org>
- <179587888871.3135.18266598324203799547@kernel.org>
-Date: Mon, 30 Nov 2026 12:58:05 +0100
-Message-ID: <87cxrm1qgi.fsf@all.your.base.are.belong.to.us>
+Subject: Re: [PATCH net 2/3] xsk: Keep the shared info of zero-copy buffers
+ in kernel memory
+In-Reply-To: <179587889144.3135.7516970201926139253@kernel.org>
+References: <20261127142131.3527737-3-bjorn@kernel.org>
+ <179587889144.3135.7516970201926139253@kernel.org>
+Date: Mon, 30 Nov 2026 13:04:30 +0100
+Message-ID: <874icy1q5t.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -76,55 +77,82 @@ Content-Transfer-Encoding: quoted-printable
 netdev-bot+sashiko@kernel.org writes:
 
 > [Severity: Low]
-> The enum doc is updated here. Should the struct libeth_sqe kernel-doc in
-> the same file be updated as well? It still describes per-frame values:
-
-Will fix.
-
-> [Severity: High]
-> Does this decrement move the in-flight count the right way once idpf
-> applies it?
+> This isn't a bug, but bpf_xdp_adjust_tail() in net/core/filter.c still has
+> this comment above its linear grow check:
 
 [...]
 
-> Should libeth accumulate a positive count here (cp->xdp_tx++, and
-> cp->xdp_tx +=3D sqe->nr_frags above)? Or should idpf add cp.xdp_tx
-> instead of subtracting it?
+> Should that comment be updated as well?
 
-Correct, but it is older than this patch. Since 26ce8eb0bb7d ("libeth:
-xdp: add XDPSQE completion helpers") libeth counts completed buffers
-down from zero and idpf subtracts the result, so xdp_tx only grows. This
-patch keeps that convention. It is not related to the shared info, so
-that's a separate series.
+Yes, will fix.
+
+> [Severity: Critical]
+> Can this overflow the skb_shared_info of the skb built by
+> xdp_build_skb_from_zc() in net/core/xdp.c?
+
+[...]
+
+> Should truesize be sized from (data_end - data_hard_start) +
+> SKB_DATA_ALIGN(sizeof(struct skb_shared_info)), or should the copy be
+> bounded some other way?
+
+You're right. It already happens for single-buffer pools, which give the
+device the whole chunk (Cl=C3=A9ment reported that case earlier [1]), and
+this patch extends it to multi-buffer pools and to tail growth. I'll add
+the apatch in front that sizes the skb head from the data, as you
+suggest, and gives a head that does not fit a page its own allocation.
+
+[1] https://lore.kernel.org/bpf/20260629072300.1664622-1-clecigne@google.co=
+m/
+
+> [Severity: High]
+> A related question: can the LARGEST_ALIGN(len) copy in
+> xdp_build_skb_from_zc() now read past the end of the UMEM chunk?
+
+Ya. The same new patch copies the exact length, for the head and the
+fragments. The new patch fixes those.
 
 > [Severity: Low]
-> This isn't a bug introduced by this patch, but the kernel-doc for
-> struct libeth_cq_pp in include/net/libeth/tx.h says:
->
->  * @xdp_tx: number of XDP-not-XSk frames processed
->
-> __libeth_xdp_complete_tx() actually counts buffers, and that includes
-> XSk XDP_TX buffers. The old code already counted LIBETH_SQE_XSK_TX
-> here. Could the wording be fixed while this code is being changed?
-
-Ya, but with the separate fix above.
-
-> [Severity: High]
-> This is a pre-existing issue and was not introduced by this patch. It
-> is in the same XSk XDP_TX path: does libeth_xsk_tx_queue_bulk() in this
-> file handle a flush failure in the middle of a frame correctly?
+> This isn't a bug, but struct xsk_buff_pool documents this section as
+> "Members only used in the control path first.". The data path members
+> start at the cacheline aligned fq.
 
 [...]
 
-> This goes back to b3ad8450b4dc, and 90e5d84086d9 only covered the
-> success exit. Would it help to free the popped frag (or put it back) on
-> this error path, and handle the head's frags flag consistently?
+> Would it fit better with the data path members?
 
-This one is real too. It only happens when the XDP queue has no free
-descriptor at all, and then the popped frag leaks, the frags after it
-stay on the pool's list, and the head keeps its frags flag. It is not
-related to the shared info, so separate fix on its own instead of
-growing this series.
+I'd keep it next to xskb_list, which tracks the same packet and is also
+used on the data path.
+
+> [Severity: Medium]
+> Does the shared info flag really stay for virtio_net in zero-copy
+> mode?
+
+[...]
+
+> Should xp_alloc() and xsk_buff_set_size() set XDP_FLAGS_SINFO_EXT
+> instead of only keeping it? xp_alloc_batch() would need the same
+> treatment, since virtio_net allocates through it. Alternatively,
+> should buf_to_xdp() clear only XDP_FLAGS_HAS_FRAGS?
+
+Good point. In the next version every buffer gets the flag when the pool
+is created, and set again.
+
+> [Severity: Medium]
+> Is there a window here where a head already has XDP_FLAGS_SINFO_EXT and
+> the new rxq, but rxq->ext_sinfo is still NULL?
+
+[...]
+
+> Would storing rxq->ext_sinfo before publishing rxq on the heads, with
+> release/acquire or WRITE_ONCE() ordering, close this window? Requiring a
+> quiesced datapath here would also work.
+
+Yup. As the flag is set at creation, xp_set_rxq_info() no longer touches
+the flags. I'll fence the stores rxq->ext_sinfo in the next version.
+Switching the queue under a running NAPI is older than this series.
+
+pw-bot: cr
 
 
 Bj=C3=B6rn
