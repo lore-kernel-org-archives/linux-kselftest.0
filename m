@@ -1,127 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796008958;
-	b=dcwcyUDCBgtKWA8bpO6WoUig9knbwH10awIl04ycT7hu6bbMP+719sraaeaCxZlmxLGy
-	 xyZrmDeqhdXvhHzYCftsRlekaFNS5zqk+l3eFChR/AFkdsL3Us+4Dlfmu/5vOr5HJfTXL
-	 73FtJ67kRaS7AIWyUYLJRan5SKDBLZr/pjpcFYoCzOIOC48Oc85f/AX66C0CHYGcFj6F1
-	 85yjvTkCdhA5nwDMM76iKKUMITQZ7VA6yuDys7JT11Mq7J870NnBIN/9CO3aP6cj88n6N
-	 qh8gaPJqHzd2bEBWq11ZO3dCZta78VcUEIs/pKOdTdsSjVJUoQj87YNs71Yqd3xuW5w==
+	t=1796010490;
+	b=xAP57o6UOTNGVlGqO+4Qx/7lD/nR4Mp8WQwMZpn4XOr5IYLaHLunDjaak02XUPrLfRHh
+	 u3sV5+jNk4KOwHk7Y8hJ1SUR7KVj2rZuALzFWo6Q/bamFSY3tjeh5ndLmm1d8ZqkwhgK2
+	 OD4K4WLYb7z+NMD/guwnRDTlJsfqVaTKYzDv89FYP7kXFZ87PvYh48LjrjBBCTZf4xJC5
+	 jYz10lw+RR3L7TBYIGAZGRUWW2Ol5kecslzyU8VOIONwcpxlxR4Woa/yc4qAm5grohlfv
+	 Sk+cooUifWhoO+ZkkP7GwM/Ea+AYA86/ngdHj2BYds+zAaJZ7+8yGCF7Z14gIV53+/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008958;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
-	b=sV2qxsCfd9maGQ2p2qg521IQETNSB9c6nIsJ1kECtEKMqOvuEsQ1Z03BusZzy2IICPxP
-	 m+MR0ARohwNra/Zqv3klGBd4Y3d/44bUzvN+EtofTyyfTPm+sblg/QOds+YFJuGS2f9Cy
-	 HbvoNNLiyWMDjK+xDcsxn6zDnRRWAyz8mDH5phb1BKYbQAHvqVjvWbvrLXijr5LkkKrfJ
-	 kubC4v3xuFI/EfyUKJm/LyY45GU2TIlZ3ngoVSsIdE6a6BHYlZHerMCpAbMrMfBT9UY/6
-	 RtyznEArJY8D/ddewBBXndKXdppaf0SVxODvcPMZT1b4RPADzDRy/UgUuUpy2+WeKSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010490;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
+	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=OCzZlFumJzIIhZkmHiSyuWEg42H69InsqQNQdYBxePo=;
+	b=LctzjWZRQuwB7XVOI23TdVysPS2/FKUG0O8PlN3iEMyLyZJ2hHEzFFIWK5L7t7MEOywa
+	 zGEg63OBfptyRdyULQZHw11CGrCqrmCKZ6MrGCeTt1bteAFgnbelFBNHnLetHqwECSmMq
+	 jon+5xnJWiwQslf1iNMhyUMLaTncdp3CHbQrY4AnY5TNVMrdBDQdyrnEO3OzT+QO6mokG
+	 FZBDlArNkrjc3eoJHKfpZ993cdPE+U3O0k/NTYZrWmeoGV0BM7/2jQbOPdW1a0us/hxpL
+	 AQUw7Ji+HMSiX9KsOQBTmnSQUKXjO4I4PMlIepMggQngiuuxjYNV8VameQxh6y/oiVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrKttf7x;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9113A606A32F
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 03:22:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9113A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=uniroma2.it;
+	spf=pass smtp.mailfrom=uniroma2.it;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=BcM1dmlo;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b="M/s+xLpL";
+	arc=none smtp.remote-ip=160.80.4.32
+Received: from smtp.uniroma2.it (smtp-2015.uniroma2.it [160.80.4.32])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ADED0606A338;
+	Mon, 30 Nov 2026 03:48:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADED0606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrKttf7x
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so5882154f8f.3
-        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 19:22:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796008957; x=1796613757; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
-        b=jrKttf7x7cV9JNzjDfywxC/Rxt+m+NNhjdiX212Q/Col9lgWHqnjZftI/BG45OeT42
-         5gZpip5kpTiDaxFwLSo4spHDdCIKd6vFqHjTw4Ggg10+3GQGfJkPk63zBjgfjMvTZoA5
-         tsYGoldVCvE1PrWCX5vzDHVorvXPJc/7C7L994PExWlG/5CuLyshfG4CPnXa0YaD3PN2
-         UhaJFfZ81dfe1PRmd4SsWRomrbnX68ucaZsdFRFmaSqZ2Q3p+cj//6ZSUoxlbZm5rDKv
-         r1qQnRzBcFEhI2YdoO6sOqHJ2CxwKu5sRlBqfvLtVX5YEwUaDxQ8xMjogFJNYUMVoips
-         YpuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796008957; x=1796613757;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
-        b=lF5WSQgrk8OlZiVkaeFtLZQ1bS8bV6eqo0MRbkqn62sOyvHVu54ntqGW2JzG7OS+1c
-         ifxIScM1CoQOZIDN6v6lRTOvohxPlUbh8ZXqUGX029lc6sHKg8Z35QZdXJqE2AwO9ZxB
-         7tu1+woRxe3jfeRMETCPst6Y5cHfo0wMYc7kd/dfoVnlFU25MqXEeZBRDgCDR1RurgsG
-         8NG2oK49i1ETmRht3e+mXkgJ74Vf42LCGihQVKi7QdQr8fKtG93o1rbIXGBJxRtE/akC
-         JeO+L17yBfjvaY16NnsN49bpa8VyVFo8PJxSzu2hW5ol+a7M0ztg6Ynxf4hkLzPi9utp
-         GLpg==
-X-Forwarded-Encrypted: i=1; AL+hErFrD/2APUZRRZAZV6bat4poJ0Vm5JXbC9kthAYWB0dea8M3DgAD0s8DqgGvhJ24RbOf5slYa9L5X53p/2JFHzE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ZDambctQGUR3Mrx1N+0XyU6zNUMRtHWaYo9lV0776v8fUCC/k
-	rA0o1MJqcysruACGb7G8451KkFFKNV+FP4VMsAcDAQ6bFvSib1OhmqKk
-X-Gm-Gg: AZFdTZcPod7lgqVFr9vVW2eyvYjB8JDJ1z4KG/CgGXoMzwYSw8gQQjOtHQwfHQIKGmn
-	pDG0bir7FuqpFnHpNYLpCsDzGM5gqdAvofL+79X34Ylu94ePNsX7nL+tA0plt5qALbxCZcJf11I
-	jYFWg7o5MGhRO4PbSRxHoTWHICzgGSrPDHBfQG9JiFQ0IHKfEajybU52MtZ+OAcf9bx9K+gfncQ
-	YqFS6tihQD0H59bIBi/Q29ftdDMs/DU1H+oJUxdoUsbEl56apfTA1C6Q1hqM1JRIvdbpQgmUlYb
-	fbxAFTyQzQPlAMk3qtKE8o/JOUMq5SX39Px5cT0uIRqauA3qrMfyOOfrrw67YOK1zwkBdbh0qI4
-	XGEfdShSo9K4gxeGkCc6pwp4vFalQkjYOY6jWhasnvlqp6uEptV59u826Bpf4Br87JLBcdBwc0i
-	kgdTGIyEAJnCG76yCp2wuPVRM2JBsDMPl0438CGjaMjB2OEVqtISkkxwvu7xGTeiT/yUYKsQQTs
-	GpmiMxbYn19Lli211pEMGJYEnwTnEkMT9sop2wPzh8Ehpifv1hBWYK6NIzcDc4L1H0YJfWAaaMc
-	/rlJPiInnQFcY5c5Glwg8+f9fw==
-X-Received: by 2002:a05:600c:4f10:b0:4a1:88de:9e8b with SMTP id 5b1f17b1804b1-4bb88807909mr712482085e9.5.1796008956584;
-        Sun, 29 Nov 2026 19:22:36 -0800 (PST)
-Received: from localhost ([212.73.77.104])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb884911e3sm1102537545e9.6.2026.11.29.19.22.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 19:22:36 -0800 (PST)
-From: Askar Safin <safinaskar@gmail.com>
-To: jarkko@kernel.org
-Cc: aleksa@amutable.com,
-	alex@amutable.com,
-	alexei.starovoitov@gmail.com,
-	arnd@arndb.de,
-	bpf@vger.kernel.org,
-	brauner@kernel.org,
-	containers@lists.linux.dev,
-	corbet@lwn.net,
-	dhowells@redhat.com,
-	ebiggers@kernel.org,
-	giuseppe@scrivano.org,
-	hughd@google.com,
-	jack@suse.cz,
-	jlayton@kernel.org,
-	josef@toxicpanda.com,
-	kees@kernel.org,
-	kpsingh@kernel.org,
-	lennart@poettering.net,
-	linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	luto@amacapital.net,
-	neal@gompa.dev,
-	oleg@redhat.com,
-	paul@paul-moore.com,
-	ptikhomirov@virtuozzo.com,
-	safinaskar@gmail.com,
-	sergeh@kernel.org,
-	skhan@linuxfoundation.org,
-	viro@zeniv.linux.org.uk,
-	zygmunt.krynicki@canonical.com
-Subject: Re: [RFC PATCH v7 00/26] userland: Userland containers
-Date: Mon, 30 Nov 2026 06:22:22 +0300
-Message-ID: <20261130032222.3688140-1-safinaskar@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <awqkft-e6Tbj7dbJ@kernel.org>
-References: <awqkft-e6Tbj7dbJ@kernel.org>
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=BcM1dmlo;
+	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=M/s+xLpL
+Received: from smtpauth-2019-1.uniroma2.it (smtpauth.uniroma2.it [160.80.5.46])
+	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6AU3lJsY003400;
+	Mon, 30 Nov 2026 04:47:24 +0100
+Received: from lubuntu-18.04 (unknown [160.80.103.126])
+	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id B23811206DD;
+	Mon, 30 Nov 2026 04:47:14 +0100 (CET)
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
+	s=ed201904; t=1796010435; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OCzZlFumJzIIhZkmHiSyuWEg42H69InsqQNQdYBxePo=;
+	b=BcM1dmloLhRlpNosWaR39bW0BqiJCEayAJxS2rnLQ2YjY2LIw2SS3miXphSJlwcL7sWV1N
+	Wk2H1//PWt7bgfAg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
+	t=1796010435; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OCzZlFumJzIIhZkmHiSyuWEg42H69InsqQNQdYBxePo=;
+	b=M/s+xLpLu6RTs5KfqMR9UcsMGpMbrNc2VOy8iRyeG5scpDhxjc453mcnFQvI6xm59GXoQ3
+	e2Hg3xbwGV0qq1iZ4PuP8yzBqcRhYI78TxcBroHCauvV7GnuHSoes1C182rccsMQBJeokO
+	8wXszRv1qATtCKr9HZwHw4eZml3DFmLf/EhVwf48dt94qazpo0ONxjZkksaVBpQeaLa3Ai
+	RXpl7Pvw07Ma3mfhLntfMG4LXFNSFRLmLpcNVnXgJY8P5B3pxTfH+Zgkd7djnqdRNIROo9
+	lEDZT4P56SibEHnIMiP7FecdKz49R8hga7o13q/p93Hu86d4WVEYoMjdGPYEzg==
+Date: Mon, 30 Nov 2026 04:47:14 +0100
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        Shuah Khan
+ <shuah@kernel.org>, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        Hangbin Liu <liuhangbin@kylinos.cn>,
+        Stefano Salsano <stefano.salsano@uniroma2.it>,
+        Andrea Mayer
+ <andrea@common-net.org>,
+        Andrea Mayer <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH net-next v5 3/5] selftests: seg6: move SRv6 End PSP
+ setup into its own helper
+Message-Id: <20261130044714.e6c92e9a6b9999a18475c161@uniroma2.it>
+In-Reply-To: <20261126-srv6_flavors_endx-v5-3-4d8232eec404@kylinos.cn>
+References: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
+ <20261126-srv6_flavors_endx-v5-3-4d8232eec404@kylinos.cn>
+X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -130,151 +91,56 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
+X-Virus-Status: Clean
 
-Jarkko Sakkinen <jarkko@kernel.org>:
-> We all have things that I like but let's talk about facts instead.
+On Thu, 26 Nov 2026 14:27:25 +0800
+Hangbin Liu <hangbin.liu@linux.dev> wrote:
 
-Let me clarify: I don't mean that we necessary need to have
-embyotic state. I meant that we should not have time window, when
-we execute code of container manager and in the same time we are
-already inside container. This can be achieved by different ways, such
-as embryotic state or (somehow) by atomic fork+exec.
+Hi Hangbin,
 
-Every time I say I like embryotic state I really mean that I want
-any kind of mechanism, which prevents that window.
-
-When I first learned about fork+exec in UNIX, I thought that this is
-very ugly design. Later I learned that this is needed to adjust
-state before exec, for example, opening and closing descriptors, etc.
-
-So I started to believe that fork+exec is clever design.
-
-But then I have read "A fork() in the road"
-( https://www.microsoft.com/en-us/research/wp-content/uploads/2019/04/fork-hotos19.pdf )
-(disclaimer: this article comes from Microsoft)
-and I changed my opinion.
-
-Now I again believe that fork+exec is bad design. This is UNIX legacy.
-
-Proper design should be what authors of this article proposing. Here is
-text from that article:
-
-> While a spawnlike API is preferred for most instances of starting a new
-> program, for full generality it requires a flag, parameter, or
-> helper function controlling every possible aspect of process
-> state. It is infeasible for a single OS API to give complete
-> control over the initial state of a new process. In Unix today,
-> the only fallback for advanced use-cases remains code executed after fork, but clean-slate designs [e.g., 40, 43] have
-> demonstrated an alternative model where system calls that
-> modify per-process state are not constrained to merely the
-> current process, but rather can manipulate any process to
-> which the caller has access. This yields the flexibility and
-> orthogonality of the fork/exec model, without most of its
-> drawbacks: a new process starts as an empty address space,
-> and an advanced user may manipulate it in a piecemeal fashion, populating its address-space and kernel context prior to
-> execution, without needing to clone the parent nor run code
-> in the context of the child. ExOS [43] implemented fork in
-> user-mode atop such a primitive. Retrofitting cross-process
-> APIs into Unix seems at first glance challenging, but may
-> also be productive for future research.
-
-I totally agree with this. And this is exactly what Bacik proposes.
-
-Note: I don't mean that I agree with Bacik's design fully.
-I just want to point out that I agree with his embryo design.
-I also have a lot of objections to his patchset, you can see my answers to
-his patchset.
-
-Bacik wrote in cover letter (about existing containers):
-> and a task can be half way between two sets of
-> namespaces at any given moment, which is where a depressing number of
-> our bugs come from.
-
-He meant here set of namespaces of container manager and set of namespaces
-of container itself.
-
-And I agree. We should not have that half-state. And this is why
-we should have embryotic state.
-
-There already were a lot of attempts to finally fix fork+exec. Namely:
-- https://lwn.net/Articles/908268/ (Introducing io_uring_spawn)
-- https://lore.kernel.org/all/20241209234316.4132786-1-krisman@suse.de/
-- https://lore.kernel.org/all/20260528095235.2491226-1-me@linux.beauty/
-- https://lore.kernel.org/all/cover.1784204592.git.me@linux.beauty/
-
-> CVE-2019-5736 was also not a sibling process racing the pre-execve
-> window: it happened inside execve() itself via binfmt_script resolving
-> container-controlled #!/proc/self/exe.
-
-Okay, my mistake here.
-
-> CLONE_INTO_USERLAND rejects CLONE_VM, CLONE_FILES, CLONE_FS, and
-> CLONE_SIGHAND, keeps exec_state->user_ns in the caller's outer user
-> namespace, and resets exec_state->dumpable to suid_dumpable (0) when
-> installing userland->user_ns. Until execve(), ptrace_may_access() checks
-> CAP_SYS_PTRACE against the outer user_ns, so processes inside the
-> userland cannot ptrace the child or access /proc/<pid>/{exe,mem,fd}.
-
-All this sounds like kludges, instead of proper design, i. e. embryos.
-
-> I mean just saying but wwanting an embryonic task state in Linux is
-> backwards architecturally for any possible topic.
-
-We should break free from UNIX legacy.
-
-Please, read this: https://prog21.dadgum.com/74.html .
-Especially this part:
-
-> Enough time has passed since the silly days of crazed Linux advocacy
-> that I'm comfortable pointing out the three reasons Unix makes sense:
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
 >
-> 1. It works.
-> 2. It's reliable.
-> 3. It stays constant.
+> setup() installs both the base topology and the End PSP policies. That
+> couples general test setup with one specific flavor scenario and makes
+> it hard to add further flavor cases cleanly.
 >
-> But don't--do not--ever, make the mistake of those benefits being a reason
-> to use Unix as a basis for your technical or design aesthetic. <...>
-> Use Unix-like systems because of the three benefits above, and
-> simultaneously realize that it's a crusty old system from a bygone era.
-> If you put it up on a pedestal as a thing of beauty, you lose all hope
-> of breaking away from a sadly outdated programmer aesthetic.
-
-Next.
-
-> The build phase on struct userland (USERLAND_INIT, before any task
-> exists) lets clone3(CLONE_INTO_USERLAND) stay an atomic copy_process()
-> step and execve() stay as it is.
+> Extract the End PSP policy setup into setup_end_flv_psp() so flavor
+> tests can set up and later tear down independently (the matching
+> cleanup arrives in a following patch).
 >
-> It fully lives in the *pre-existing syscall paths*".
+> Run the block under set -e so a setup failure is treated as an error
+> instead of falling through into the connectivity checks. When deciding
+> to report the run as skipped, keep any failure already recorded by a
+> test, so a real failure is not converted into a skip.
+>
+> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> [snip]
+> @@ -488,10 +488,15 @@ cleanup()
+>  
+>  	# check whether the setup phase was completed successfully or not. In
+>  	# case of an error during the setup phase of the testing environment,
+> -	# the selftest is considered as "skipped".
+> +	# the selftest is considered as "skipped", unless a test has already
+> +	# recorded a failure.
+>  	if [ "${SETUP_ERR}" -ne 0 ]; then
+> -		echo "SKIP: Setting up the testing environment failed"
+> -		exit "${ksft_skip}"
+> +		if [ "$ret" -ne "$ksft_fail" ]; then
+> +			echo "SKIP: Setting up the testing environment failed"
+> +			exit "${ksft_skip}"
+> +		fi
+> +
+> +		echo "FAIL: Setting up the testing environment failed"
+>  	fi
+>  
+>  	exit "${ret}"
 
-Did you actually read Bacik's patchset? Know your enemy! :)
+Nit, a style preference: "${ret}" and "${ksft_fail}", as for the
+other variables here.
 
-His changes to clone and exec codepaths are susprisiongly small, too.
-"copy_process" stays. Changes to "copy_process" are minimal.
-
-In his patchset we first do full-blown kernel_clone. The most
-significant change is that new process has no (userspace) MM.
-But it has kernel stack and can execute kernel code.
-New task immediately starts executing kernel code (just as kernel
-threads usually do). Then it calls kernel_execve and executes userspace
-binary. Everything is very similar to user-mode-helpers.
-
-So effectively (in Bacik's patchset) we keep usual fork and exec code paths. We just do not
-execute parent userspace code between fork and exec.
-
-Also, "It fully lives in the *pre-existing syscall paths*" is not
-necessary something good. We should not be afraid of making big changes.
-
-Also, I just asked Claude about your fork and exec implementation,
-and it found a bug in your exec design:
-
-> One exception: if the process has no read permission on the binary,
-> would_dump() [during execve] moves bprm->user_ns up through parent namespaces
-> until it reaches one that is privileged over the file.
-> In that case exec_state->user_ns after exec can still be an outer namespace,
-> and dumpable stays at suid_dumpable.
-
--- 
-Askar Safin
+Thanks,
+Andrea
