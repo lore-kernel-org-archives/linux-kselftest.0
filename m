@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060771;
-	b=yqFbajRb9zwKqwJAff2sT74dMDNjzdRAKAHnu4BfOpwB1CmCEH6yB9dam29R0JZ/vqcb
-	 Z0rl/CSvDx90b2hUnZMdrfsKhGqtnhWoWhN7v7rueg88TZDHntKF2LNA7FtqoEAkvKgsN
-	 hHg6dXrSEXn3lOWO58pvTFbl9jM041Nfz6xvRPyvIcWwgB+5io1z4Bld0fZTK4WyXzgrs
-	 n3fHwacWxfRMnbChK2bjRO03uqkwv8nWXnytkVs2C+o/DUcCFYptk4tOhgKsHqyaSHHsW
-	 VXcwNFTIQ6oFqC5msuRpXTj4TsC/kyDfesV66gvSjmJgUuK+0YdzxOl3nl4Zl1QxNUA==
+	t=1796060773;
+	b=yw2LCIqIocwPCOooumwFu1BmEc3a3sH2SdrH2msDd+Ow03+B6nYtgzruBiV1KawfYuFq
+	 UCEuxmm/33OKVwBBE6aHgWl3P8NleJp7QTIGD8r4hoU3tzA5Pyb/P9WI74g0+Fl5znR6+
+	 HYgtDMH0hAfpecb6Mwq+xO8zqqwb/BUZKxn2bhN7nU7f8NobjZIi4uWVCyK2sO/FKQiF+
+	 QYyoyyWz6WSUoRRtL8HM4RTv56GLK+4EGRB0wV8nWJ45IMY4m8vKhhpzoUqZHbo+hnETl
+	 LdaSGKx/wSosB+Vwuf4eKYKurtgI6seVuydHIUXmxbFtFr5QzIbkkuG0fApkGlbinEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060773;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2insCDfeOqEO9Bp1f3Tp6ntUMD1QDCPKoWnOPAgUNCQ=;
-	b=aRDCxCUooWxmQGR2SYNnrMa4CTAMxtNp6BOUVvXBnctvxJvxRqW7OGbwSDuZCuWmjkUO
-	 Cu6PplEg403UYiXc6WbA2fL6PHumYNKRmyao68Zot87/Z16vRVEmCXtVrHf2/FLX3U6Jo
-	 cvPo3mEZAnWSRBM8QUvMvnMHQARweJHHjkbsL3OCKOezpxWuvF0/yEZ1QNGpK9o1Aonaq
-	 +9IPLzQDIZl73Nyf4SYkP1cZ/pqmpI4LKaZcZEJJPC0ODHScXgAeMRomAJ8wAhUSnliSH
-	 QyluV689YmNNGlqG8JjWpJ9sOafBVNe2hzJ6tAm8Gc3kZrFYTsfAAgbDHM3zqNtoFbw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=r/2G8Wj8EFaZXrGuG4n9TNRT3MnecL71wtZn4II9PnA=;
+	b=AYQziuZfQkmE1KKoFx5yy0I/oS3ptd8kFfsG5Rz2UlZ+MH8sCt38RoU008vTRRsAQ2zL
+	 1QxSBnP/c95ZMEsXD+bU/3hsHp8FoRBCINQ9eD7OCa3EKFl5bnqD/pwZJbwk4QTE1rDvk
+	 HUr8Jhly0tSt9B+9uXGqniqxbaOiFADihfi3xnW+t3jFPNEi0psHZdbdJrPpqcVS1BmpG
+	 /SrXxha8d6dgtwHVcSnjoWxNn4YOM1wruxnYX0E4DUaxR0P7z3KsakB4CGxfR9bB7L+Ie
+	 XgZjy1hp7jIoiyYYbgFlu7SgjQ7jHd3RhmKjk7Y6PIm4H3oIYM9E+g2KnUq5m2utHNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LuHaeCxB;
-	arc=none smtp.remote-ip=74.125.229.7
-Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PSN3GhrZ;
+	arc=none smtp.remote-ip=74.125.229.135
+Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A9B2606A32E
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 17:46:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A9B2606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2027606A33C
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 17:46:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2027606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LuHaeCxB
-Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-3869c1f4d19so2817634eec.0
-        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 09:46:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PSN3GhrZ
+Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-139b659a45eso1189104c88.1
+        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 09:46:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796060770; x=1796665570; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2insCDfeOqEO9Bp1f3Tp6ntUMD1QDCPKoWnOPAgUNCQ=;
-        b=LuHaeCxBDYcFGMulBwVK/szswYjEto/F0et9gjswj4yool9oYUDFcIV2kmZSJVZinM
-         mqngbf9UxnxGvX39R1fTvmflem9DG86oTIgFNbaf6+7sTstWLVL3DNWyPbOFyun6i6eG
-         Ig05SyfrYHI9WohS6F9CDGAEC4tOG9z0kNNg8gnRbf84YoBoBb1nc51VaPHyCvu0mkLi
-         9c1iXhY8nnHTBp8X0OQ+Fz9HYvELtD1VxF8NTIRCVAb69WN1ENt5oQySmVLNEAgEq74C
-         SB0uSsPvzwbrE/5DN7D97V3JZjhVqv7BfSABVgQV8BBCZd6cm6cb/CqUiW6XpQs80xIx
-         dg/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796060770; x=1796665570;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796060772; x=1796665572; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2insCDfeOqEO9Bp1f3Tp6ntUMD1QDCPKoWnOPAgUNCQ=;
-        b=BahuVRRmqmolsrbT7WzLByLuzXe8aVsFqPejaynbgeOMMlKuRqpmF9wXCUb/qGAMP6
-         UHHFeujdQ7BId3mnzqJlbGKCy+syg8ru3REnVuFdfKsNj0roj4GJS6EhXAZVFQ/Wmi04
-         uUvVIfNrGaZOYjfwgHDL1RipKoF+hi6MJx5kvredsZnhDpGajacEbEDrGvIGSt3EKqvD
-         l/v0z+2pcaGFLllN9882tJ9ufVQzExYDNcU1njowvck72NlDK3zQ/ceGH+fAr/p8oNsw
-         kJL71cJg2LZrx6KccuOmI4zd3j4cCfl8/VzhbYrMwvYElthhEPHq58sRcuZ9bpKymc38
-         p1sw==
-X-Forwarded-Encrypted: i=1; AL+hErFr5GvKU6jT2RotNMI9SDRhYni3WD9f1YCHuvFILoc6LJJql7G9j9vUbXc8XjoMQzQoOnHnQV5At3Po6Ak8bqY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9zOIiMryD4ElBzOQ+OgRahxaoHmxbcCkAYa9AUuAF0iZaXJURf
-	X3/qYTldFd4JVfEjQ96ZJd4hUgQrJ1p+INPmHV0DN83kkmJB5oIcL25V
-X-Gm-Gg: AZFdTZcQd18NDkgvkZYpEpzjK02ePz6P4vnf3PJRNZkTg1A/gazQZCzS/4FLsPJAUa+
-	PFTWO48mr/nYc86jKzHlNExzWeFZpGFsiCl8LL2BSjqKCFz2g5XEXzIWNIJZdj2VH9UBISmGmMv
-	3V3Pt0SRJVjQWmZO2DRGII7ErLN+gFvsfM1I6bsKnCS1zKy6VkAJpocPSxM6mhsjs1k2wZjtKkZ
-	pAIXcbxEpTrJ0/1Rw3lrf2APT/iIofZjhgQkZkm+yiirFabAxt83DwhN4oNk6FAHK0N6lG/SGjl
-	0HInpIMZbnvtMPvyP9gwpdpuZbYS0FtMI8Y40zkO0wsTcdYz8u0iRSVkmla/M37+B989kJ5HUN7
-	A6jXxL+T8/x+Dc1QRFaXYkcBmNKDEWg7y8XVoALpLfJLqn0KMSb0f0c/jFb0wnanMrFvhwG25b3
-	nEimfbRzZO7mZN1DH/oB1NCodcdSzEL7XxTo2k2WGEjxlmzfIdvXR0ja0m7eg62vjvwAYEtNE42
-	lrKbcWItSnz9Qlvtpu37621MIv9LCBgOmIoyB2G9l+aC1Wc5D5m6ygXOm7A91l+3INNYri464lB
-	h2TZLvaUUWFiUvM4
-X-Received: by 2002:a05:7301:6083:b0:386:a01f:a36b with SMTP id 5a478bee46e88-386a01fa8d8mr42471322eec.35.1796060770428;
-        Mon, 30 Nov 2026 09:46:10 -0800 (PST)
-Received: from localhost ([2a03:2880:9ff:41::])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567daaf70sm101986580eec.28.2026.11.30.09.46.09
+        bh=r/2G8Wj8EFaZXrGuG4n9TNRT3MnecL71wtZn4II9PnA=;
+        b=PSN3GhrZyWW5llTEKvO/2qBTaJLWsqFFGGtMwcY731s8Z+8HlGKNNFQjH5De3Dccyz
+         Jb9FJIwWDW4gdZKCcrZTYIi7N//CcBC+lqqG57CbwNAUZA8cy7pKLoBS2i2B7AAYwJxW
+         6pGsIRENVyFtTqHz03NkV0p1cw2TUCbKAP/Uyxg5n+DwRQnpzgdwiGFih7wtADYOskph
+         5uhR9viUrNpaA0FlD1E4ehmCc388J06b8byHWj1ut3VfY/vANM5Mk2kbnfPxbY4AcWlI
+         h5lr/gNvbfoEyTHld06/2B05TlgoBSsT7lHVNCLgasYv+JR5d6nTkmruaWAtc/t6lzSt
+         Vvsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796060772; x=1796665572;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=r/2G8Wj8EFaZXrGuG4n9TNRT3MnecL71wtZn4II9PnA=;
+        b=dK6DLCq7xOLTkzjet2nkS7dIg0cgzSGwbNxegQzUY6oa2g9WC8/0woAP1gVpzlaP17
+         +JDPxM9ffvJSTIoNkBe4X2ZM7Ufb5lxyb6Vm9RhAQ9gYC7secybvPu+BGRwKEfkmDu4V
+         C59BvlDUpgpBfaIolRI4St5tREo414qWFGPu4jGnekrhzOLh41jq89Oe7S1WLsuMXeao
+         Q+SbcsC7GZaNQP8VvYTfakevZf0wrxvc7G8MGZJUO2w6ovXVsqdOB6rJM0v3ne9v6oTq
+         923PuhASO7p3kKqXaa1JrzGBoJWpSaMs3WZEFgerqu7Bl/C1QIhN0Esj1eOPG6XvFKUy
+         rV6A==
+X-Forwarded-Encrypted: i=1; AL+hErEFBBTCGfwOvEy5CJpRoP6LQYho6DEnkgX3A/79QS+W3dSA2E43GNBy7MrYiI1VoU+lWVWW6i7ouf/OntZ1bMU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9/mr6jDeHhn1/OU9HZCF6Hh00nU86tf0YzQDL3cf6qUoYg170e
+	qMvIJ6SOdI+TPkpvr785kEfq0Uh3SD8mFI1NKDQgNqSexkikcMYl1ZJt
+X-Gm-Gg: AZFdTZcrKJKVwwuZmWt7bwEnldBUzYUbf35h2lx0GpqQOvslt+PI/vZ6djmv4bMZhDo
+	lARWg1DKeSqHKf2WphwlRXyX52BYIQ7rBTwwy49o7NZyvD9CF6OSTlZV8VLrjwmVx/iPrhUIrEi
+	dLtwFPVtH2o6y8XRYBtEr7BRG6K0TiT5TG3NVRI6Cl41jrCAsJ2YQlo4JdkESBdw7xGPl0WejBq
+	2iXdcSjj7+vmzoSIjQsC0hDaSBKFExItxFoEmOXksOW6D0Tr5xDyNkbjhi0v/Z7J+Z/3qFsfXbf
+	JUtd0OFLmSDk252uRZydOGffaRoKfvyy7ztN8WzYcGeAys5+L6Fo+oN3DeW6HTEvn9toh5eI2SJ
+	f7z9cp2+TS6L6zD61d1LjJYvrySNekmabvv3PfH8FM6vof8Ew6UbjxUnSd+cxVJOE4EUknP8Uey
+	6aupQkgCFRysyBMJYHHbsj5a2f5Xa181HstN6bF3ogj2dyUKGzboi/mAZpZ8Ijr1WUclf6mx67o
+	M6OOMKu1nJimDW+yOWSaYgSXJkzFtQQx4LLjNJqUu3LRd4gWO+9wTVKpb2dvT0c2IwUnHUv2WLC
+	SGYkw5Uk3qsJDYonqHn8bc8x7HXGI5NXTIX0Cg==
+X-Received: by 2002:a05:7022:b0c8:b0:185:8c9f:de82 with SMTP id a92af1059eb24-1b5568fa1b1mr29999405c88.33.1796060771488;
+        Mon, 30 Nov 2026 09:46:11 -0800 (PST)
+Received: from localhost ([2a03:2880:9ff:71::])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5568592adsm76900505c88.15.2026.11.30.09.46.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:46:09 -0800 (PST)
+        Mon, 30 Nov 2026 09:46:11 -0800 (PST)
 From: Stanislav Fomichev <sdf.kernel@gmail.com>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -90,10 +91,12 @@ Cc: davem@davemloft.net,
 	bjorn@kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v2 0/4] selftests: replace iperf with kperf and add RR
-Date: Mon, 30 Nov 2026 09:46:05 -0800
-Message-ID: <20261130174609.314114-1-sdf.kernel@gmail.com>
+Subject: [PATCH net-next v2 1/4] selftests: drv-net: kperf: support request-response tests
+Date: Mon, 30 Nov 2026 09:46:06 -0800
+Message-ID: <20261130174609.314114-2-sdf.kernel@gmail.com>
 X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261130174609.314114-1-sdf.kernel@gmail.com>
+References: <20261130174609.314114-1-sdf.kernel@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -107,65 +110,93 @@ Content-Transfer-Encoding: 8bit
 
 From: Stanislav Fomichev <sdf@fomichev.me>
 
-Recently added iperf throughput runs (918696-924166) have not been stable:
+Let KperfResult tell the rate of the transactions of request-response
+tests and, when the client is asked for them with --time-stats 2, their
+latency percentiles and maximum, as seen by the source, which sends the
+requests. Request-response tests should run one connection; of more,
+the first value kperf reports for each metric is kept.
 
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":99.60508305201279}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":90.65816851430006}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":92.02795621872379}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":98.78863365714747}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":103.38157195808748}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":93.64137239021106}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":101.73578035463773}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":78.15304223077422}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":103.79536587818043}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":91.48843017237692}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":75.27885187718259}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":103.5323033205535}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":92.04284599832805}
+Signed-off-by: Stanislav Fomichev <sdf@fomichev.me>
+---
+v1: https://lore.kernel.org/netdev/20261123174120.505808-1-sdf@fomichev.me/
+---
+ .../selftests/drivers/net/lib/py/kperf.py     | 33 +++++++++++++++++--
+ 1 file changed, 31 insertions(+), 2 deletions(-)
 
-Compared to kperf devmem:
-
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.588}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.606}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.54}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.552}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.561}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.616}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.532}
-  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.62}
-
-This is most likely due to --pin-off we are doing with kperf. So replace
-iperf with kperf (add regular and zerocopy variants).
-
-At the same time, add closed loop RR stats to estimate the amount PPS
-we can take (so I can follow up with open loop RR).
-
-v2:
-- fix the ruff UP045 warnings (Willem)
-- (trying to) send with matching From and Signed-off-by addresses (Willem)
-- say that the first value kperf reports for each metric is kept, rather
-  than the values of the first flow (Sashiko)
-
-Stanislav Fomichev (4):
-  selftests: drv-net: kperf: support request-response tests
-  selftests: drv-net: add a closed-loop request-response test
-  selftests: drv-net: add a kperf stream test
-  selftests: drv-net: remove the iperf performance test
-
- .../selftests/drivers/net/lib/py/kperf.py     | 33 ++++++++++++-
- .../selftests/drivers/net/perf/Makefile       |  3 +-
- .../selftests/drivers/net/perf/iperf.py       | 23 ---------
- .../testing/selftests/drivers/net/perf/rr.py  | 47 +++++++++++++++++++
- .../selftests/drivers/net/perf/stream.py      | 40 ++++++++++++++++
- 5 files changed, 120 insertions(+), 26 deletions(-)
- delete mode 100755 tools/testing/selftests/drivers/net/perf/iperf.py
- create mode 100755 tools/testing/selftests/drivers/net/perf/rr.py
- create mode 100755 tools/testing/selftests/drivers/net/perf/stream.py
-
+diff --git a/tools/testing/selftests/drivers/net/lib/py/kperf.py b/tools/testing/selftests/drivers/net/lib/py/kperf.py
+index 8ee8c5ba2ff7..3092d3c56b7f 100644
+--- a/tools/testing/selftests/drivers/net/lib/py/kperf.py
++++ b/tools/testing/selftests/drivers/net/lib/py/kperf.py
+@@ -2,6 +2,8 @@
+ 
+ """Run and parse kperf network performance measurements."""
+ 
++from __future__ import annotations
++
+ import re
+ import shlex
+ import subprocess
+@@ -13,14 +15,29 @@ from lib.py import cmd, ksft_pr, rand_port, wait_port_listen
+ 
+ _SECTION_RE = re.compile(r"==\s+(Source|Target)\b")
+ _RATE_RE = re.compile(r"\b(Tx|Rx)\s*([0-9]+(?:\.[0-9]+)?)\s+Gbps\b")
++_RPS_RE = re.compile(r"\b([0-9]+(?:\.[0-9]+)?) RPS\b")
++_LAT_RE = re.compile(
++    r"\b(p25|p50|p90|p99|p999|p9999|max):([0-9]+(?:\.[0-9]+)?)us\b")
+ 
+ 
+ @dataclass
+ class KperfResult:
+-    """Aggregate throughput (Gbps) of both endpoints."""
++    """Aggregate throughput (Gbps) of both endpoints. Request-response tests
++    also tell the rate (per second) of the source, which sends the requests,
++    and with --time-stats 2 its latencies (usec). They should run one
++    connection: of more, the first value kperf reports for each is kept.
++    """
+ 
+     source_throughput: float
+     target_throughput: float
++    rate: float | None = None
++    p25: float | None = None
++    p50: float | None = None
++    p90: float | None = None
++    p99: float | None = None
++    p999: float | None = None
++    p9999: float | None = None
++    lat_max: float | None = None
+ 
+ 
+ class KperfRunner:
+@@ -133,6 +150,7 @@ _RATE_RE = re.compile(r"\b(Tx|Rx)\s*([0-9]+(?:\.[0-9]+)?)\s+Gbps\b")
+     def parse(output):
+         """Parse human-readable kperf client output."""
+         throughput = {"Source": [], "Target": []}
++        rr = {}
+         section = None
+ 
+         for line in output.splitlines():
+@@ -149,9 +167,20 @@ _RATE_RE = re.compile(r"\b(Tx|Rx)\s*([0-9]+(?:\.[0-9]+)?)\s+Gbps\b")
+                 if (section, direction) in (("Source", "Tx"),
+                                              ("Target", "Rx")):
+                     throughput[section].append(float(value))
++            if section != "Source":
++                continue
++
++            # Request-response tests run one connection, keep the first
++            # value kperf reports for each metric
++            match = _RPS_RE.search(line)
++            if match:
++                rr.setdefault("rate", float(match.group(1)))
++            for name, value in _LAT_RE.findall(line):
++                key = "lat_max" if name == "max" else name
++                rr.setdefault(key, float(value))
+ 
+         if not all(throughput.values()):
+             raise ValueError("incomplete kperf result")
+ 
+         return KperfResult(sum(throughput["Source"]),
+-                           sum(throughput["Target"]))
++                           sum(throughput["Target"]), **rr)
 -- 
 2.53.1-Meta
 
