@@ -1,82 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796002463;
-	b=vvlzGFDa0DBrgulDQpvBiRPq9cNut2Nr3pGzfShjMJbIFA98jKDMcY1xSXABFYvQ/W29
-	 262OOUTkbOBxf+3BWPfYQ+/7uY36xM5BbZ3/J66tiWKaRzRrVQ7QhlE0fj08SH228yhZc
-	 gGRXirebr6HKkeVw2dztFB7dH8PzGStqPjsxImueGRE1AXtNdubRnPRAhMLzuY8OrftsS
-	 KiXCLvQ9ONHm7EH4y88mRVDt/gjl4pEQ8Uj9PF9p3zP/BmoHs0XshRtN+Tv9LpZZUSPTe
-	 3iGLg5KP+bvCxRdH9u4Cp5am4niYUjITZU9PSjKjnRzpYglfVtnWyI6kQwEL7eVVZTQ==
+	t=1796005805;
+	b=hcbxYEjoMPCMTJ8WfPwEP6aM8HMagLFdubEdtDcFba8zkCQtgcGEMPehrFO1FANDYmfr
+	 FpolRh8rtNcK0qdt9x9azsbJsD3MTGiMLSpCLSfc07kZeEypiwRtcQnb403xjs5ZS1gXC
+	 kWF/34lt0LHgkjLw+TjSxoHlsg/EId2DDlPfgvbCwheCAWW3i2+wk9sKfhyQNlq8yl56M
+	 zXDl1lJujkxdx5Lyb7/wsmj+gdYJchSCZIMzk7NlklTjtRaY6ApH+KhUiYHdBIY3U1+mf
+	 G7umNFxCCQvYgL8fz4nV7IPxBcIGBi6j3cOuaKWz6e9VPCwv5y83R8ikNAggmTs1itw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796002463;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8XDQRKofvYnIuzDE9r6+QPnl1uR379mj6LaRdV3Et1s=;
-	b=EXfctJ1BynPqm2GRAe35XJjOVXpZ8jDsaGnk+kOfH+t3vpwJsFFCw5t5JozcOPxpklAM
-	 VhUJCkmtdiqZUieWTuK2gYFkAMNphFTLP1Pu8OWGnpGaFhHExpRqYJtFcMrWsQtVReey5
-	 a2ce6RrjmcrDpQor+ZHBZH+Oe9WYZym1TGP0Jzz4l7Z38SnO5W+ELmS6/edBgBtkrQNia
-	 KsQvY/oLjTvLyheVLcLuOUqWl7E9cgrUGsx4TOMMjiCeQ9nNSIn4SVrgzaX0l0NVg7aO0
-	 40l8hJbE/dLWQQqK+K3CgMhvukK60FP2SXf0QfLaL0eMgSKURwffIcC6g2ISP4+JflQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796005805;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=V9GrOW7kJV+OAg0VTh2DpPLTpIxB8hzSYc+j+7iTvNM=;
+	b=zl+bTYNm5UNV+GXpfdD0vr29c5gfLzYToQ8221viLY0isYjLQgt1bCK6Gj3A+E6wG+Bx
+	 3ONUmDae2Nro4M1BTHgmOVoNGxlWjlxF1MJtrIC8E1jKzW1UITpysFl6LAbm+N/MMRjqc
+	 R7gRa3Nn6lObe0PMDpS+8fyhEMSUHrhR2tLobuDlwgYCD2VonvzxsP7ciLK45ULOOKdb9
+	 tUfc7NdYs66x9KZW9i4JR0RjOvZiTnHlkitIowEjRNHgZF3lwLPXTzpojOZs1//l4aQJp
+	 sEPiM+mIHNsLDzaWLiRxzHrclq8SSLZxx7sIcddWegC2z61KX6DKrAafb0Bnl3JjOrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW90xlaV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=LEKdZdA+;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8DDEE606A31C;
-	Mon, 30 Nov 2026 01:34:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23E93606A325
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 02:30:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23E93606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW90xlaV
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6A6641F000C1;
-	Mon, 30 Nov 2026 01:34:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796002463;
-	bh=8XDQRKofvYnIuzDE9r6+QPnl1uR379mj6LaRdV3Et1s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fW90xlaVyN+rXlamS4dWQmJb3odi0cL+rHTqlnEuVGfm8T5OSH31bbfAgRhU3Cf+t
-	 MQQT0RV5Rk2DogNVLEnRcvLXU16s1JKVLC+DF1L1twvNhjnyYzzZDo1qcTxV4ROC/3
-	 3VSuvDWo7FKWilqS00Ys2oE1i+gFpH3nk4c+oQ2qkWrph8S9LvZl8kDNLJXTAjjS/d
-	 8XkB3kJOtHyhtvEep5t8rY55QcW1NEG7mOV4VTnIWik0v19XHvT7H6yDEXTpWwFjHI
-	 lrtHFPCJH7Slz4bJML0uRMWUbTtlQbfw0niVWs1gNCk0pupZI0FnrM0/w6p+67ILbW
-	 3wJlQQaw1etzA==
-Date: Mon, 30 Nov 2026 03:34:19 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
-Message-ID: <awzSm7-0rV-fR9bx@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-29-jarkko@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=LEKdZdA+
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cde5a7d7849so4249203a12.0
+        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 18:30:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796005804; x=1796610604; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=V9GrOW7kJV+OAg0VTh2DpPLTpIxB8hzSYc+j+7iTvNM=;
+        b=LEKdZdA+mpzmUofXuJiufl4EjrYHqJhVpXI5CE6pgwwPyTnbK0fwCZVmpUddLK0c0P
+         +E3l/GOGIBQVijCS2rF61gewmSmIVuotTnVIhFt5g4118N8KVdONd9IA57CRENuPDNoG
+         LHglE+fBpYk71LtpXaNApRgNo8nFVFeJgBefcAMUKihCoy7eblg0qe1oCqsQgV6Nd+k+
+         J8vLFjvKEEn6/SfJE4sddZ0gugvvHnYeV0v/nR5TRXt4CtorssqnuE8CnC+snmICZtJY
+         OF1EC7lEEJNsoAuLL1spQ/EdWZO03ZCVU86JSIjRdeHjPdqEVYeGdXHtc70pKM46bVMe
+         7BWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796005804; x=1796610604;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V9GrOW7kJV+OAg0VTh2DpPLTpIxB8hzSYc+j+7iTvNM=;
+        b=nwdeZlOPmsLNDLOxg701/lbKA5NNR65OuyTmNPP6N+OoF9vm21DOdg5IOQRT0WWOO2
+         ysBwjkWrAPtnqi9VYCmSSauVQTX2bZa+ZRXmgJAZKM8gSSR3Ct9aeuBYjRT1lTKGskqG
+         VEsMLNd6sK9bFP2narKvpauuFA1M0VlqQR+i+u83STfU37n4oHvk6GKm8cdLn8arl+pd
+         s6c25xwdCQKxumq6yv13kLTu9dxekbeAh2LaJL9RoxKPOMaSSo/eA8Cgj22Mo/1C718j
+         wrtm95VM/PwOM5Kmq7aJcNuLklsxHq9MzpG5Oz7dP3ZYmWwPHmTpLnVYAVF0PGTTqbUi
+         B7PA==
+X-Forwarded-Encrypted: i=1; AL+hErFGmKa3nmPcz3TKPBSUC4Bq6vXDndL+KU/GrmFFQkqgeHg4o0iyIRUrDNLtahrMRjxHPmlSr049rWR1ZivkdDs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/EnBOBgEUB4ba26ZpK70U/K1HzXytX2FrqXRRf/QZIWKgPwfYG
+	6P5Fy8tC+Xvt1L8bpl/J9EhsmZh9j79FOSr61dbYm98RdvOExm3ArDUAs64Baorc1W4=
+X-Gm-Gg: AZFdTZckmLz1GgsgMpafC+i4QMFhHUDjNN9T0mra4xtqh9zBGvD6lfBbgLXSrUzEYEH
+	NIGAEnMQ8dlt4AcK3KufnAzdiYMxC0Doea39aqC02+TFfBw5WaZDkZ44rb8DFo/qrfSCs/VhZUK
+	JsM6VACu0CIUgFpGBCu5sRa7PLXY4v2ysBCzybWhjr1a7PODidine58Mh41cS5Lqi2tp8jdtcfL
+	E8sc1dBuOACmRYHaizgrXUws4u3EBDsdu8yHtirru7Fm7Xkqu69JH5K1RWGoqY+UoeP/MA9ukyW
+	X+pbEPtU1R8R64o7Dc6CtrS5xMVTDISNPfOLA7U/zcGTaFTYeB1QegZYfYsgeZrbg8df9dawYsS
+	+nIqZpqeJudwWPPHjmbK6qXLH8ZP60dn9W2EeVtmq5t323ZqJuWWScjWtwSsWfDSQ7NGapOwzyR
+	07LsJZwNBkmZhRRtLwh/zx2G3bi8hmwMOFAZaw3WDMPoi8epWg2csowXlfhln945rRRf6p0ch+z
+	ONTqF9gkEKwWrSjizE7A+g68sI0sf/NsbGTrFE7FrHt6KHnLWghZDGSeyNgYHz/ifRkO13BhJYt
+	Ymc7Hb15Tu55jfyPTuEjths1TbBcz/3FIAsc2zYKV+eDqdsemPKPxP0r5uMaRNtvBpP1
+X-Received: by 2002:a17:90b:5289:b0:3b3:8094:321d with SMTP id 98e67ed59e1d1-3b41c9080bamr31681804a91.32.1796005804265;
+        Sun, 29 Nov 2026 18:30:04 -0800 (PST)
+Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.29.55
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 18:30:03 -0800 (PST)
+From: Yunhui Cui <cuiyunhui@bytedance.com>
+To: tony.luck@intel.com,
+	reinette.chatre@intel.com,
+	ben.horgan@arm.com,
+	Dave.Martin@arm.com,
+	james.morse@arm.com,
+	babu.moger@amd.com,
+	fustini@kernel.org,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	fenghuay@nvidia.com,
+	shuah@kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	x86@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	kunit-dev@googlegroups.com,
+	linux-doc@vger.kernel.org
+Cc: Yunhui Cui <cuiyunhui@bytedance.com>
+Subject: [RFC PATCH 00/13] resctrl: Introduce a framework for logical control IDs
+Date: Mon, 30 Nov 2026 10:29:16 +0800
+Message-Id: <20261130022929.71748-1-cuiyunhui@bytedance.com>
+X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -86,90 +116,90 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128235808.2369970-29-jarkko@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
-> Verify the userland_open() control object, namespace sharing,
-> mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
-> and userns_set_idmap() uAPI and security invariants across privileged,
-> unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
-> 
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Some resource controllers can accept a wider request-ID namespace than
+the number of configuration entries they provide. Arm MPAM PARTID
+narrowing is one example: requests carry a PARTID, while an MSC maps it
+to a smaller internal PARTID table. A future RISC-V CBQRI backend is
+expected to need a similar mapping from request RCIDs to controller-local
+entries. Resctrl currently uses one ID both to identify a control group
+and to select its hardware entry, so the smallest table limits the number
+of groups exposed to user space.
 
+The framework uses a logical control ID in generic resctrl while each
+architecture selects a hardware entry according to its own model:
 
-At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
+                         generic resctrl
+                        logical control ID
+                                |
+             +------------------+------------------+
+             |                  |                  |
+            x86             arm64 MPAM       RISC-V CBQRI
+        direct index        MSC mapping     mapping (proposed)
+             |                  |                  |
+       hardware entry     internal PARTID    controller entry
 
-	$ make
-	  make help                 Show this help
-	  make list                 List available defconfigs
-	  make download             Prime the download cache
-	  make sdk                  Build and cache SDK toolchains
-	  make configure            Force <BOARD> configuration
-	  make savedefconfig        Save minimal <BOARD> defconfig
-	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
-	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
-	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
-	  make ssh                  Open an SSH session to <BOARD>
-	  make burn                 Write existing image to DEVICE (does not build)
-	  make clean                Remove build artifacts
-	  make clean-sdk            Remove cached SDK toolchains
-	  make lint                 Run linters
+Without controller-local request-ID mapping, the same request ID directly
+indexes every controller. If g1 configures only A and g2 only B, g1
+cannot select its private entry in A and B's root entry while g2 makes
+the opposite selection. Each group therefore consumes an entry in both
+controllers. Controller-local mapping makes these selections independent,
+so A needs entries only for the root group and g1 while B needs only the
+root group and g2.
 
-"userland" target builds a a hybrid ISO containing a bootc/composefs
-based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
-and Podman. My kernel testing suite has developed into  a Silverblue'ish
-environment because I needed something like that for testing lockdown
-hibernate patches.
+This series gives control groups logical IDs. A new group initially
+selects the root policy and consumes no private entry on a narrowing
+controller. Its first explicit policy write allocates and programs an
+entry only on the affected controllers, then publishes the
+request-to-internal ID mapping. Controllers that have not been configured
+continue to follow the root policy. A same-value write still creates a
+private policy, so a later root update does not change it.
 
-Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
-BOARD=tpmdd_amd64" running the kselftest:
+Entry reservation is completed before a multi-controller policy update
+and mapping changes are published only after the entries are programmed.
+Group removal maps requests back to the root entry before an internal
+entry or logical ID can be reused. CDP keeps separate data and code root
+entries so the default policies remain distinct.
 
-	TAP version 13
-	1..1
-	kselftest: Running tests in userland
-	# timeout set to 45
-	# selftests: userland: test_smoke.sh
-	# TAP version 13
-	# 1..17
-	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
-	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
-	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
-	# ok 5 UserlandUapiTest.test_create_flags
-	# ok 6 UserlandUapiTest.test_get_nsfd
-	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
-	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
-	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
-	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
-	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
-	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
-	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
-	# ok 13 UserlandUapiTest.test_share_nsfd
-	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
-	# ok 15 UserlandUapiTest.test_userns_set_idmap
-	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
-	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
-	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
-	ok 1 selftests: userland: test_smoke.sh
-	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+Identity-mapped architectures retain their current behavior, and I/O
+allocation continues to address a hardware entry directly. The generic
+framework supports both direct-index and mapped controllers. The RISC-V
+backend itself is outside this series.
 
-Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
+Base: next-20261127
 
-Generally I plan to make it model based stochastic test with seed
-printed at start so that failures can be replayed.
+Yunhui Cui (13):
+  resctrl: Introduce interfaces for logical control IDs
+  resctrl: Add prepare, commit and abort hooks for control updates
+  resctrl: Add a release hook before logical control ID reuse
+  arm_mpam: Record PARTID narrowing capacity per MSC
+  arm_mpam: Select PARTID narrowing per component
+  arm_mpam: Add an internal PARTID allocator
+  arm_mpam: Add request-to-internal PARTID mapping
+  arm_mpam: Apply PARTID narrowing to resctrl control groups
+  arm_mpam: Separate request and internal PARTID limits
+  arm_mpam: Map CDP data and code defaults separately
+  arm_mpam: Add kunit tests for PARTID narrowing
+  selftests/resctrl: Add a test for control ID allocation and reuse
+  docs/resctrl: Document logical control IDs and hardware entries
 
-I've used model based testing lately very successfully in my Landstrip
-stateless parametric agent sandbox (compatible with Anthtropic's policy
-format): https://github.com/landstrip/landstrip
+ Documentation/filesystems/resctrl.rst         |  88 ++
+ arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +-
+ drivers/resctrl/mpam_devices.c                | 857 +++++++++++++++++-
+ drivers/resctrl/mpam_internal.h               |  25 +-
+ drivers/resctrl/mpam_resctrl.c                | 288 +++++-
+ drivers/resctrl/test_mpam_devices.c           | 619 ++++++++++++-
+ drivers/resctrl/test_mpam_resctrl.c           | 172 ++++
+ fs/resctrl/ctrlmondata.c                      |  28 +-
+ fs/resctrl/rdtgroup.c                         |  18 +-
+ include/linux/resctrl.h                       |  17 +-
+ .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++
+ tools/testing/selftests/resctrl/resctrl.h     |   1 +
+ .../testing/selftests/resctrl/resctrl_tests.c |   1 +
+ 13 files changed, 2470 insertions(+), 62 deletions(-)
+ create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
 
-It feels like right way to go so that the syscall interface can be
-actually stressed.
+-- 
+2.39.2 (Apple Git-143)
 
-Br, Jarkko
