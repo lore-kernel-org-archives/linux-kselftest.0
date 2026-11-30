@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010518;
-	b=mgRSoK/VKKgY5CvOW4sHp1XCFzdgYt6TZriQSteY1e9doQNGuqR50eH19ADDgiF+Nul5
-	 +CxLfT1sBd6DyXgL/REp6E0mPIImU739E4I+giNP2QindMyd+k95VNFRS0zg+CgnA2jj4
-	 z3cvMiTvjDOaE+epBaKa8nXkWDVjSZwMkG9mTxj6SD84EINm8EmU3sYW7Qp8Nn7jjWos5
-	 I9r4LWizNZ0qUV+UrSCNBIq37ahgl5Q9UjuwbFVAPn/cpK2ccXUHel9/edgoC3QU7F4Kf
-	 2A6lVvPB3xodmhB/ERMmGfmO0S2ME+wyH6QPr6AxUb0ccXNOroqoO//JDUIcUfl1ErA==
+	t=1796010514;
+	b=1ks4sfwN+qhfqJttO2x2SzstuZPUBnTtNZuWWGAOYn4HkZmLKSACo+UPdE+M4OyWxT7S
+	 fi2rG3lUYe60aoTZqLzHy1lVfDO4HPm5lmOOW0KHOgb22DCZYEYGf//eO84BFRoMu/qVY
+	 0MeEjU9v6T1FgT3dAEOtX8yT3l+A0kgd8Ev9Ryimj/Di7fuNuldB/s9/WbA0Tz5/xjfLh
+	 J/wZXeh04qUg8U/ApzHCBJlG7MlN78V+oZt+I3pQX9Oqxr+AT4lzLKXv16HkIqZbNspPi
+	 jWfKpy+PIpAcXypyH/2IgJT0WGTYVE4pfaXwoD1/lblc1Uc6T7j2JLENF9kOBw2X1Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010514;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=efKkDOAzeDEANwFAQBAYxIMpwL24hkq2bsM9DTfhGSw=;
-	b=gf6fJEbN56nJdWNBFba5T/dkyWl/EWyOGpW0oZV/e9NjGE76FrsT7Vib329xHjdVIhc7
-	 JwSNh73SXm6KaYeDFtIXhLxQdEkygu0f6ZfFlF+T6d4jdBUatjx101sc7nXnfl1jI227t
-	 buvzojToSWuQ+hi5y2akL0KPpgR/mA/aZSyT5i4yzedkeppm8DnSSrVzbpIQUc3XyWQlC
-	 W5U/X91kz0r26+toIJTDTJ6vIH5s4CqXde66HGMgKbwYohd5e5kDhIb7QM2/KCDgmjwPy
-	 y/qjSyNcKOl3vd76gjDngfvHTW+u9+wxc2dOrNDB+erpalQKlyNuYY0ff5ZRRYT60ug==
+	bh=Fj6naVsnWNmPxzjyM1AevjW7k5buVhoSyMyMIxKYoss=;
+	b=JzgHt6KlLPsIeqznLSJOmmWjVP8rVgQsxn/n6p7ihdHbpH0dFyRy23kqJrGvoo0Pbisg
+	 BItW4XEvhWYSDbW9VqaML5A3kitOzs1S8uw2fCB31dVBZuoKwG+zPa8SPTWw/KwkvdRh7
+	 qgoE9iSLqwQSe+uJk1swKgIxHW9L6ZZ0EfW8kH1YQGe27LAqyHkDkyDqY+UI8eiTLH8s7
+	 k9U/Oktkp6rR38ff2bt8I1csSPCdcFiPYwWmDmgjaqLBsZx++RVpoWo39FoI+86ZDWJVN
+	 Cu6HTUYLfClr7IDCcHFdloAZZZUE/c+mu/POwt9jVdl9YGUP6cZa32vHwF2NCijaDQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RNOCUrS4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDm57zYi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD25606A6AD;
-	Mon, 30 Nov 2026 03:48:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D9EE606A33B;
+	Mon, 30 Nov 2026 03:48:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RNOCUrS4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07B3E1F00936;
-	Mon, 30 Nov 2026 03:48:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDm57zYi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDAE11F00896;
+	Mon, 30 Nov 2026 03:48:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796010517;
-	bh=efKkDOAzeDEANwFAQBAYxIMpwL24hkq2bsM9DTfhGSw=;
+	s=k20260515; t=1796010513;
+	bh=Fj6naVsnWNmPxzjyM1AevjW7k5buVhoSyMyMIxKYoss=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RNOCUrS4dqXMi9Bfcr9kd8aHqA5tCErtGxBqGs6hVD3C4wRSgQ2TWhGQe9dX/e1mp
-	 0JG7SB43YXBr0/N/dHrcQuR7PPrJYFMopoJCppHXZIP2H6RJ6QFdhp1BFs34K4S5A8
-	 fiwCVmxG+ZXbsm6cvyh2OfKXD6RmYBgyTX+TnqtaUh3srlelXp+AFIlH/fg6P9iLsz
-	 Lsk7M7HlL1/wYLmb2dhfxym5UgTWG+rpQIXXzes95piTAMd7MUwwNwSaUG5uoPHrXr
-	 2VCq/RjrP4Bm4aF4tl5ujapZdyKHUOpVbydGZCO5IVWMF+ytG/ehxOLlMCvs+1kMQu
-	 q2h+xZbZXyiBA==
-Subject: Re: [PATCH net-next v4 12/12] selftests: net: add amt_gw_v6.sh for
- the IPv6 netlink attributes
+	b=TDm57zYiJCojjRNqq5+ndyaF9tj4VKYEBNyulykdv1eZE+jh3yKcHZfdgf0Ww5q/D
+	 3XfX51IV2hmNUU2b0DT5NN/V7QzkPMGp2qJcpsDaBKDkXFpBWtg+vMBjkMwRAXvO61
+	 qt81frZyiS52WtJI9WXe4M9BZGVUvfiCE5G/HfKGb/Lx2/uf6oN9Ydaae4i5/JpI+x
+	 2G05SY3oi332mkqKPeQ/qELN72Yg7+I8CM1rY9ctRcVgyfc7qxm4jH8KavsL1AcngJ
+	 0t8XsekFbnr92mzrgJHZ/C+bAymb7QuYOeqFoRLefyekEGiUs2OiPMn1rQIUPADWDk
+	 cAZAMm9DJbEbQ==
+Subject: Re: [PATCH net-next v4 05/12] amt: forward multicast data over IPv6
 From: netdev-bot+sashiko@kernel.org
 To: omar@blockcast.net
 Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
  horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org, willemb@google.com
-Date: Mon, 30 Nov 2026 03:48:36 +0000
-Message-ID: <179601051658.3146.1044784961486897007@kernel.org>
-In-Reply-To: <20261129034652.1853485-13-omar@blockcast.net>
-References: <20261129034652.1853485-13-omar@blockcast.net>
-X-sashiko-severity: Low
+Date: Mon, 30 Nov 2026 03:48:32 +0000
+Message-ID: <179601051244.3146.8134195674516208005@kernel.org>
+In-Reply-To: <20261129034652.1853485-6-omar@blockcast.net>
+References: <20261129034652.1853485-6-omar@blockcast.net>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -65,68 +64,113 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The file header of tools/testing/selftests/net/amt_gw_v6.sh
-  (lines 8-12) contradicts probe_v6_gateway() in the same file.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In amt_dev_xmit() (drivers/net/amt.c), the patch saves the
+  transport header before calling ipv6_mc_check_mld() and restores it…
 
 --
 
-selftests: net: add amt_gw_v6.sh for the IPv6 netlink attributes
+amt: forward multicast data over IPv6
 
-This adds a netlink-only selftest for the AMT IPv6 attributes,
-IFLA_AMT_LOCAL_IP6 and IFLA_AMT_DISCOVERY_IP6. It checks that IPv6 and
-IPv4 local and discovery addresses read back through amt_fill_info(), and
-that each invalid combination is rejected with the expected extack
-message. A probe skips the test when iproute2 or the kernel lacks IPv6 AMT
-support.
+This commit makes the AMT relay send Multicast Data through
+amt_udp_xmit(), so the data path works over IPv6 as well as IPv4. Over
+IPv6 it routes first, drops payloads that do not fit the route MTU minus
+the outer and AMT headers, and sends a single Packet Too Big to an IPv6
+source. It also puts back the transport header that ipv6_mc_check_mld()
+moved, so the per-segment GSO length check counts extension headers.
 
-> diff --git a/tools/testing/selftests/net/amt_gw_v6.sh b/tools/testing/selftests/net/amt_gw_v6.sh
-> new file mode 100755
-> index 0000000000000..b1467f3121bd8
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/amt_gw_v6.sh
-> @@ -0,0 +1,219 @@
-> +#!/bin/bash
-> +# SPDX-License-Identifier: GPL-2.0
-> +#
-> +# Netlink coverage for the AMT IPv6 attributes, IFLA_AMT_LOCAL_IP6 and
-> +# IFLA_AMT_DISCOVERY_IP6, and the rules that validate them. amt_v6.sh covers
-> +# the data plane; this needs only one netns and one dummy device.
-> +#
-> +# Not covered: `discovery <v4>` together with `discovery <v6>`, or `local <v4>`
-> +# together with `local <v6>`, in one command. iproute2 rejects the duplicate
-> +# argument itself, so those checks are reachable only from a raw netlink
-> +# client, as is a 16-byte IFLA_AMT_LOCAL_IP or IFLA_AMT_DISCOVERY_IP, which
-> +# the exact-length policy refuses before any rule here runs.
+> diff --git a/drivers/net/amt.c b/drivers/net/amt.c
+> index 8da1e73b1655e..bcd88203eeab9 100644
+> --- a/drivers/net/amt.c
+> +++ b/drivers/net/amt.c
 
-[Severity: Low]
-This isn't a bug, but does this header comment match what
-probe_v6_gateway() does later in the same file?
+[ ... ]
 
-The header lists a 16-byte IFLA_AMT_LOCAL_IP or IFLA_AMT_DISCOVERY_IP
-under "Not covered" and says only a raw netlink client can send one.
+> @@ -1524,6 +1573,9 @@ static netdev_tx_t amt_dev_xmit(struct sk_buff *skb, struct net_device *dev)
+>  		group.ip4 = ip_hdr(skb)->daddr;
+>  #if IS_ENABLED(CONFIG_IPV6)
+>  	} else if (iph->version == 6) {
+> +		bool th_set = skb_transport_header_was_set(skb);
+> +		int th_off = th_set ? skb_transport_offset(skb) : 0;
+> +
+>  		ip6h = ipv6_hdr(skb);
+>  		if (!ipv6_addr_is_multicast(&ip6h->daddr))
+>  			goto free;
+> @@ -1540,6 +1592,14 @@ static netdev_tx_t amt_dev_xmit(struct sk_buff *skb, struct net_device *dev)
+>  			}
+>  		} else {
+>  			data = true;
+> +			/* ipv6_mc_check_mld() set the transport header
+> +			 * just past the fixed IPv6 header, even when
+> +			 * extension headers follow, which would make the
+> +			 * segments of a GSO skb look shorter than they
+> +			 * are. Put it back.
+> +			 */
+> +			if (th_set)
+> +				skb_set_transport_header(skb, th_off);
 
-probe_v6_gateway() expects that same refusal from an older iproute2 that
-packs the IPv6 literal into the 4-byte IPv4 attribute. It also logs the
-refusal as a passing test before it skips:
+[Severity: Medium]
+Does the saved th_off actually account for extension headers on the
+relay's usual input path, IPv6 multicast forwarded by ip6mr?
 
-	*"binary attribute size out of range"*)
-		# An older iproute2 on this kernel: the exact length of
-		# the IPv4 attribute is what refused the 16 bytes.
-		RET=0
-		log_test "16-byte IPv4 address attribute is refused"
+For received packets, ip6_rcv_core() in net/ipv6/ip6_input.c sets:
 
-The commit message says the case is "reachable only from a raw netlink
-client or an older iproute2", which agrees with the probe.
+    skb->transport_header = skb->network_header + sizeof(*hdr);
 
-Could the header drop the 16-byte clause from the "Not covered" list and
-mention the older iproute2 path? The other option is for the probe to stop
-calling log_test for this case.
+Only ipv6_parse_hopopts() moves it after that, and only past a
+Hop-by-Hop header. Nothing on the ip6mr forwarding path moves it past a
+Destination Options or Routing header.
+
+ipv6_mc_check_exthdrs() also returns -ENOMSG right away when nexthdr is
+not HOPOPTS. So for a forwarded packet with a Destination Options header,
+th_off is still network + 40. Restoring it leaves the transport header at
+the start of the extension header, which is the offset the comment says
+it is undoing.
+
+The skb then reaches amt_tmtu_exceeded():
+
+amt_dev_xmit()
+  amt_send_multicast_data()
+    amt_tmtu_exceeded()
+      skb_gso_validate_network_len(oskb, tmtu)
+
+For a UDP_L4 GSO skb, the segment length is computed as
+(transport - network) + sizeof(struct udphdr) + gso_size. Can this
+under-count each segment by the length of the extension headers, so that
+segments up to that many bytes over the tunnel MTU pass the RFC 7450
+s5.3.3.6.2.2 drop check, and the source never gets a Packet Too Big?
+
+One way to hit this is an ingress device with rx-udp-gro-forwarding
+enabled. ipv6_gro_receive() pulls the Destination Options header through
+ipv6_gro_pull_exthdrs() and builds a UDP_L4 GSO skb, which ip6mr then
+forwards to the amt device.
+
+The same offset is then copied into inner_transport_header by
+skb_reset_inner_headers() in amt_send_multicast_data():
+
+> skb_reset_mac_header(skb);
+> skb_reset_inner_headers(skb);
+
+Would the outer skb_gso_validate_network_len() in ip6_finish_output_gso()
+under-count the same way, letting outer segments larger than dst_mtu()
+leave the relay unfragmented, only to be dropped by the link or a hop
+further on?
+
+This code is unchanged at the end of the series.
+
+>  		}
+>  		v6 = true;
+>  		group.ip6 = ipv6_hdr(skb)->daddr;
 
 [ ... ]
 
