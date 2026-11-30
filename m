@@ -1,119 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795996202;
-	b=gjvtoZz4UCov9VJeh2leYOazAKcoiPGMOK9DPeGO5innbuqJobBcrTFIE6aG35VDN6fD
-	 aHnUYpeKSSjmrbbRWuY06NHh9/qDasQ07vqbf8YRg1vblAwcNz3fUvJGCX2MNKCbauch9
-	 u8m4kWzWmUetwG+iuiOHFl1dnFwh+9B+RNjYn9Jg5/LOx32tBC6y2Ic2jJe1w+zRx8enJ
-	 lJy5mU11Qic8s4k3RrL6V2KeEkX6eAvN444K24s+KyqHsTDHWVLkBCUpWSLRv3rnaGHaG
-	 nVqfP64LhGr6pKYK/vfB3u+ssvm2pBL4WClpRHrPks415qcw6VezjagtSSVMFmz93/A==
+	t=1795999365;
+	b=maAgyxbE20/Pni/S7UuUao7THLIMqbi8pHZVYkOhDM9Y41j0fvLiKPoGx5Jfr6IgS576
+	 ne/kUlbC2XUXJumNGnkjyyn/8skqFsS7Fe418gx33mYvtEYxu0ugSU4rw+OgAJZKImNEG
+	 scLT6A+3yllvvPwgozc2buQODoQm90KAJo7enOF/Kg/lR+vX1M+SnmQA3s+y6r2BFXKKT
+	 JPHrXQoB0HbOSbO46CSZ+NMEuLZDtNlChfAMpcvKNrYGv9Gv8YJId/TtJrk9cedoMB3PE
+	 0O82viVWJtc8yXJycfD25HhbKlSPgjknhaCHNejmAsc/7LBrZ8q6CO/0r6rxB7EeLoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795996202;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=dIpL4r1UBYpBMjjyYcTcAM+3ffAk7M5AShaRWOIzg4M=;
-	b=MOtUmTQrL8R0pLm7QalSKpy47mC1DM7StgCia08ps9gkM/TavSSpQZ4iQLdIvMdqi928
-	 M8bBVbLKbdyQxB/BK6dZRPwOyOREzOP5FxCzrb/PoNwVxnVZxutgoq/xPxABKsCS0klxC
-	 yBu7XVPwwqGa2g0y1ohyXfJji8wc1mY4qP2lumhZRyxK5NrrXkSBXlY2LVOC/mARNez9o
-	 tAWgtlogBN2Cdiwud6vVQ8t+l0szYF39hOSL4u3WE3rCIG289oQon3auUrwchRdFgODJ2
-	 L8CXIT636SDeKvQppKmb6m8WW3Voo3/8V2BAk23YB+jUy6CytTnmqlD1BjlaZfIzXaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795999365;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oeO8nlF+ygFPNX1j9E+jzXiiHgOEmWkOE+lARil+vJI=;
+	b=YK+cQXwFG5vPdhQrO19pAvqD+owYooWwP4TTuS46bJmUeuUsle3uDKvjQ/BqJ3r5lyVE
+	 fYG/G7ZDMScW8bNd+w4zMOS6ycIfJRRGo+ciHIJ/V1eKoPmsKyfUxO8cJ7ROFVeHz2oKm
+	 uKD0qEowTDYOfSnIp1nRLe5Ihfen3Vpwa19MXM+Qd47w3w00xZkEBV4/fs7v2MNGqU/au
+	 mlvbIOkNbcOK5dxpJ0mD/DaD/LaOZ6l1hp1vwCKt1JholbktKW4DAFDcBlcFrjmbicJNa
+	 DN6SQfC8WgMpAStkGt3fv4WKYdmQtThBaosW4tnZ5lTm5K79Zv8qqFr/ndAPPjULAfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=joshtriplett.org;
-	spf=pass smtp.mailfrom=joshtriplett.org;
-	dkim=pass header.d=joshtriplett.org header.i=@joshtriplett.org header.a=rsa-sha256 header.s=fm3 header.b=MkWxEooU;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=e3DS4urt;
-	arc=none smtp.remote-ip=202.12.124.156
-Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=00RHXZfu;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F2D606A31C
-	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 23:50:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77F2D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joshtriplett.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=joshtriplett.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB5A606A31C
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 00:42:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FB5A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=joshtriplett.org header.i=@joshtriplett.org header.a=rsa-sha256 header.s=fm3 header.b=MkWxEooU;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=e3DS4urt
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 06E207A0330
-	for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 18:50:01 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Sun, 29 Nov 2026 18:50:01 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	joshtriplett.org; h=cc:cc:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1795996199;
-	 x=1796082599; bh=dIpL4r1UBYpBMjjyYcTcAM+3ffAk7M5AShaRWOIzg4M=; b=
-	MkWxEooUJkx07WLjOogern74hcyYIexFBXWP/eEcInTQYxz78WMHhb3KqzKGVvxz
-	8RkVKL2lXejt7V0F9FZk2zCxC9gGgTqc6ukJHdoYs1WdwGG99O4sYcdSi3On5M1W
-	C42A4+B4ulmhFhTZLSPZNZ/Q4Ab9lS5coI/8kioqP2+Dc9J5lX5ZurnjLvx05QnQ
-	MuAnjAgGViHKqjRqt8w0O8++jzA2fWEhI2i3B/y2vLl0n3egj4881GM8w+6jr11x
-	wEc0DIdHc1ZJxT/qU5gRbiRXblqsKv/WJn9LHIcNglt6lfPn5lJ2yVRBl4L8GJpm
-	w34VvwVX9DToCkSPU6rFuA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1795996199; x=1796082599; bh=dIpL4r1UBYpBMjjyYcTcAM+3ffAk7M5ASha
-	RWOIzg4M=; b=e3DS4urtmIdLdyFd3s2C57al67zccOluqcz1sP1esz2b6ZsVb4B
-	BkHyFDvwBfgvFJ8EgLg3JGzj5hrtQzUDLMlAjAJ7WidJcpbmNM7FO2gq55lD89gf
-	Ze9JNuLit/NbA5dPxQuGRusbk/PJyHt/BCJ6BFhBV7o0nJ8ZZLcTPaZSMq1Uwx6G
-	vs78i2P95zEU5b7csDzmFzpCZcglKumf0ERp42sQvVmiitsqYTZlaVzwsWZPAkFs
-	mBQXKJrr6Zul9s2eIg6ZEGVJPp2hqW0WIAEw3zWBo5VCGB3eol2iurkcgTzNLpHT
-	xCKlzRf1bfKHxR5QwPVFWKsCdyeBPdRO/Qw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=joshtriplett.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795996199; d=joshtriplett.org;
-	mf=PGpvc2hAam9zaHRyaXBsZXR0Lm9yZz4=;
-	rt=PGxpbnV4LWtzZWxmdGVzdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:ks2IkUBO1TSe3mtmHfUROr23lDVrOf2Q8AIuzf4zqnzAS6N
-	ebNQGnVw+uKbAomLWPyer+Kr4Df9apV5wJc/AHHJvHRPyXaP2HIjyZWlistRkXCC
-	zrVk0SoBiFj7BVKlcCenbHyurdmWEjnE28LEvOxDknt+6Ao6Fke/S4KKIZ88cqa5
-	7hRj878yOWh84VBaiLVSolO4QyYYMvPiyftdDEO14WMKAhB7bD2MiMsfvONcdsID
-	jvsykrq51Ng9OFc2L6qnh0xdAN/Ax6NoHExXBHj6ejmKj8ICWg6zxZJ0wsZhumW9
-	T5W9evr6Ejwv5v1CKR30K0YcaAXfheJLViawpaA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:jhQ1GDIn6cb6ai1yVG+UFSj1pCtog1Zu9YhNrGwyeCU=:gw0YkQgLIIRRknGKtYKk7oTlw2U2PQoKY4nMrWsjJb8=;
-X-ME-Sender: <xms:J7oMa117O-YRWviWBpyLssAxHMT2iACEGTZsgCDF0vCSwOHWrl5mKQ>
-    <xme:J7oMa2J0MirxgbrXnHTvEKUEz7mCNRnuERDLnFjvij35xY2mv93ivSBFAZy0jXCNM
-    rd9_5x_m7Hp4Ewo4ZOtZhXLC0SvpsQlqriPbUiohlheO4OebgEsF_aI>
-X-ME-Received: <xmr:J7oMa1z1PQbKErXoP9F82PUCAqrsJfUGsLDzXUHm5xHmsciIP0DmFVKOfQ>
-X-ME-Proxy-Cause: dmFkZTEc9e55/8yAdcBjoA4Amau8vfvOrYqfoAwShvA9SWwp2lqfNbvio0uc2XWTs5XTU5
-    mqVlBiSTGpQol1ZIuwCnIB0vAG/ysaWVhRO4QUofCxEM6rKf6JTxdxdbdTF4akryTFdO3R
-    0H4mCZ2om9Ikz20DTZz2QgGDLkQFR6+lgqWS9BI0SEUTYkARzFEjWKiMCgHfsCXbY0S4NA
-    7QRc/5pXBl3PeP1Djz00AIRr4hcfQIQ/kp1FBucK2jYyaTLBc+j9q+P5InHOpb6/w3IePk
-    cKIV0piRPvt9/xv93N0Yok55nJFLbV/PVgho0S044dEYY7m3W4n+WvAxpupZZoMgTo6cOD
-    G9Xxsir+g0dFBgJ+cOZ8zmvLcwFWW1kWueSorUiDYmet5Psgfrzk5K+lXRryFxKZoY88QY
-    ycNvzWZswNpFNFYl6X/DPAq7MVO0f57h42TBial/ow8gmqaF2Yyw8aWolMxERc2SpU5xSR
-    RMHLth/jo7ITppQQkXHt+m5a7KmO3PnezdHHXUAfmlzWuPDTCwQmVG84xr6kMQU6dy6nlA
-    dsJZdY2eetI5vyGEt2UBfwthY3JkSBV3okqhq4Wf0gHuTKXYvEBAO1glosvHVvU7tHOumY
-    buFO+fdX2FfNlqoWQSmB8bpyZpGIoP8LfTVlPxBvvj295J97aDqYyfJTRoTA
-X-ME-Proxy: <xmx:J7oMa0UbC9rZM8aY-hU9ZEE0akuti1Vg8InrLoWfDPCupxxrl7kXFw>
-    <xmx:J7oMa1hYY15BDiwEqrdFLQh9GUDKDo92-kJj_9CXZI2r6KNNEu0VSQ>
-    <xmx:J7oMa0DLtKdDE_b2PLTk98poO6PqR-ZM17G6Iyfr0VuH1tJRa2csoA>
-    <xmx:J7oMa7uY1N0yF-LrrLj0Fa65rkclO0Qrvv2Z3ZfzzFcIujIH77BizQ>
-    <xmx:J7oMa3xFtEWWktw0MJIFnXtYuyIVStBwpHLieZODo1EUXntmnTbbFOAx>
-Feedback-ID: i83e94755:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 18:49:58 -0500 (EST)
-Date: Sun, 29 Nov 2026 15:49:58 -0800
-From: Josh Triplett <josh@joshtriplett.org>
-To: David Carlier <devnexen@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [RFC PATCH 0/2] pidfd: add PIDFD_GETFD_NO_SELF
-Message-ID: <awy6Jmb_focbBy8n@localhost>
-References: <20261129212732.805592-1-devnexen@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=00RHXZfu
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38699cf08dfso13285974eec.1
+        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 16:42:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795999364; x=1796604164; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oeO8nlF+ygFPNX1j9E+jzXiiHgOEmWkOE+lARil+vJI=;
+        b=00RHXZfui2ANPvudbD+hOE+ZO8ykUALtWKHTQ9rwRDfmqO1gu3HLH6mkNLIO3ccY+4
+         LtEKNC53mo1QWOUOTsG6VtP46lz69ngEWuAvP9TJRZHaUwCclcZSoYszJb5BFUp9hljs
+         zYABUnH3ZKYyGuti0dh9k6PrTGtSzuHfQjNsKLFYimulKA2jM9JMK7jSS2zKdBvsN6DU
+         A6dgDD4KUZf/paMRs4NKoDeatRYB1XsxPX/oJL7avtuyvk4mRjcajMdCCCCKjre33M8U
+         ldFWqlOR01QvzFv7P1ala3TSHehSyVPvXDGkOpVLTAg0pwZo/1Chiy0tsuhXWonuLn7s
+         H7ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795999364; x=1796604164;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oeO8nlF+ygFPNX1j9E+jzXiiHgOEmWkOE+lARil+vJI=;
+        b=XBhi1gQooqYOnTNIZMRCzpptAtrSlMRuAQDrY6IaYUs4bV0mskQSRNGOD9X9+Wj6y4
+         W+LvDoQZbqpPBIt/7Ykovj8RGK4RQEhLFJEhO/0IT53wVtVBjpWwJuuiZZjNRabBLu97
+         MZ3tn3ultXGo7WIhCgif1LOt5cQmza5EHxm3LdIARV5bqN6PLYhFeYZzycslp8sQn6dl
+         cT36lrPSs82cAegOcgI6pfTe146lJtx1aEtuIZwcX/onINT7to2BJU+TBfz1JTgvMauz
+         TQHGfTgRXGZUtxTU2nteJ++UQNI6qET5lFWaEkIJmQyQOw0JVhMDTECPT6DReLV6mo3X
+         W60A==
+X-Forwarded-Encrypted: i=1; AL+hErFP4fcoZLFBnBFqGMGaPk6RTAIjYh0p1s0xIag0g5FKLzSgsPDYYzBuZ5cvyoBhEXP+mwc58Orodx5E2kHj6dc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8msOX7PY6+cLXozFOXq/eOlRnXPdX7l4V0gsA837vmXVpi9Pyp
+	PKUQKT0jg48ekV+uNcEt1B5datKl/QDKb4aQLOtRTj3Qu6wjLyEEGuMoez//L+do
+X-Gm-Gg: AZFdTZds68UUzb4sZeLcRNf+Hpi6TBPF19GVFETCASFm+TixeZqomwpv4Ew6HiqaWQ1
+	uJ73z2mC71Jom/aE5iwE5zgY4ekqRcwn/F3ylB3HtADO3qab/ZEUZm54DS920qHbR+ihjfsQX23
+	kW5gkWEwEYfH98o3nCBUCMMCd8xKVke48qxUpevMMWJ56eXPglaedLDP3GWSvAdDl578sMlnTyc
+	Z4NfJLeQ40l1PKzCnQNEr/3V/ARF7LLKL6gVL/0YFCAEhMeJwgO6kVlDDOcDIMQ+todbdw0jL2s
+	J5iidWBHjBjpaw33Jys9VNzKuncstUggdywWMKJ35zsXBANbhrwHq8jMJRtn66velXEeDPS/RFd
+	Uk1l2WmigS7uldVoPqa7lCxpN/3i3UainVc3oSmTe84kagOb8myN53rt8ewlRcKidqAt0bWEfA+
+	5S278LsG5w5yD15hlxSB7RuP0KbUE9jKP22lEbSJhE6cay+h/LEXNLunhurFsJuH81/DJLHabEX
+	xz8r2rcr8DEgJLkLUslBhdKsEGA6mRYmN2dge9rbbpuzP1mhNDIqyO50+OC8rlbV0Q40++hY59o
+	PEIooECJLtpknqpszJakH9QYHrCyoEELTGa2bx9kEplpX8hP7HvZ7HadQgVgmAIdwFB5yiod11Q
+	OwMkB5FSP7zclDFKWaVNzHff3LPZz/uU3wMQN1YnTnEmllg==
+X-Received: by 2002:a05:7301:fc04:b0:386:ea31:7123 with SMTP id 5a478bee46e88-386ea318008mr10681685eec.25.1795999363474;
+        Sun, 29 Nov 2026 16:42:43 -0800 (PST)
+Received: from l ([2603:8002:ea00:6800:acfc:b097:c948:cd8c])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e96bdsm88014290eec.7.2026.11.29.16.42.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 16:42:43 -0800 (PST)
+From: Dave Seddon <dave.seddon.ca@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Dave Seddon <dave.seddon.ca@gmail.com>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Yotam Gigi <yotamg@mellanox.com>,
+	Thomas Graf <tgraf@suug.ch>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH net 0/3] net/sched: fix the add notification of matchall and cgroup
+Date: Sun, 29 Nov 2026 16:42:38 -0800
+Message-ID: <20261130004241.4025907-1-dave.seddon.ca@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -123,34 +106,28 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129212732.805592-1-devnexen@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 09:27:30PM +0000, David Carlier wrote:
-> pidfd_getfd() on a task that shares the caller's fd table duplicates one
-> of the caller's own descriptors. This is the only case that forces a
-> pidfd_getfd() wrapper in the Rust standard library to be unsafe [1].
-> 
-> Add PIDFD_GETFD_NO_SELF, which makes pidfd_getfd() fail with ELOOP when
-> the target shares the caller's fd table: the caller, its threads, or a
-> CLONE_FILES task that has not unshared. The check is on the fd table
-> rather than the thread group. A tgid comparison in userspace misses
-> CLONE_FILES, and kcmp(KCMP_FILES) depends on CONFIG_KCMP.
-> 
-> ELOOP is open to change. It only has to differ from EINVAL so that
-> userspace can tell an old kernel from a refused target.
-> 
-> Suggested by Josh Triplett.
+mall_change() and cls_cgroup_change() do not return the new filter to
+their caller, so the notification for a matchall or cgroup add has no
+handle and no options. Patches 1 and 2 are the one-line fixes; patch 3
+adds two tdc tests that fail without them.
 
-Thank you. This looks reasonable to me, and I don't think it's otherwise
-possible race-free in userspace without kcmp.
+The other classifiers already return the new filter.
 
-The other option would be to *only* reject a pidfd that refers to the
-current process, and allow one referring to another process that happens
-to share the fd table. However, I think the behavior in this patch
-series is more useful.
+Dave Seddon (3):
+  net/sched: cls_matchall: return the new filter from mall_change()
+  net/sched: cls_cgroup: return the new filter from cls_cgroup_change()
+  selftests: tc-testing: check the echoed matchall and cgroup add
 
-Reviewed-by: Josh Triplett <josh@joshtriplett.org>
+ net/sched/cls_cgroup.c                        |  1 +
+ net/sched/cls_matchall.c                      |  2 +-
+ .../tc-testing/tc-tests/filters/cgroup.json   | 22 +++++++++++++++++++
+ .../tc-testing/tc-tests/filters/matchall.json | 22 +++++++++++++++++++
+ 4 files changed, 46 insertions(+), 1 deletion(-)
 
-> [1] https://github.com/rust-lang/libs-team/issues/939
+
+base-commit: 28a371228d4eb4857cc31eeb1a0d7d01e9c3ea2f
+-- 
+2.56.0
+
