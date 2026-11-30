@@ -1,124 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048742;
-	b=iJR+rm0NK6srFPX9RbbR0fGgTt/5iuY0HTg3kb9VaV88bGRFqG4mUV66TrW+9OPrVJhc
-	 ANzi9K5ycNyGIE4L5V28/tUtRJb3irL3+p147EHz+ZF2Xb4Hk2eH/R4HoXiIKCylMSh0S
-	 znRL9/lqPKk9cG7AxmM5g5+NKdJL9K5D7cB+/xDjJiXgL0puUvmMMAxyvmkRVmSchQ7Ip
-	 1EUoaRg9DE/B1MVKb13k6xTHQPLKRIynYYZsne6/mFgHGcf2qT4rSP9TZ0Q155vSOQnRP
-	 C5oGNqRcRX95lDgeIEBV0DvIsCtT7ju6DKvUTas4glWNv0rD8K2+zOuHL/kiQkr8ncg==
+	t=1796049020;
+	b=BTQzpjKFdEPr1a6s6y4p61OFgtBND5J36UILPc60am1E0BndqkpSz9hWpD2ewY2RtaTe
+	 gJxUg1Cno5rRdDbp6Ppewfz0t4cnLa4lke1599KdtgcNoWrQjdFzvenXlltMHngFrGVQu
+	 OneK204ttgwb8UDr8fHZzT/PQ65MMndjYwytM5lAxSLrOQG2WhGEobhLliY2ZVIyW1OQj
+	 hm5a5vnj81TBrrBODI5O9Mqoj1QgNvhTWaPxNmTd/jEXk4kDUp4l05ue/F5PlEYK9A/Ta
+	 dhkLlYVHM9jUVzgJFiHSoRUZLseK3HTeyzHBe4Suk9zwXGtShrynlUqVCgb4prcg63Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048742;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KrZf9GRZmwp570DiRDKnN4DzQosDGKLC6zkZw7L+484=;
-	b=y0b8gzOH51EqFBUAs6lE8Tvzhc5lcDZABEre9+LSM8ahipsXqkjTGDG5ZeQhdemdj8aw
-	 JtvwDpEID/6l/teGgRJzSKcWz58Z4Qd9J3oI6ZbpPLHrzXModrXNYCt544khpKadEyVOF
-	 jalDoRS+yQnKYnwIx5P56Hby/fsIZITGTwYxLsPB9feDxl/epwPLZJwoaGN4snr7nIdko
-	 aCqfOZvAae5r9czmWqlW/Nm1wWR8oc64Fxns9QwjqDJ3a3HIJDQoZUYvRrvqGkR04Ks6n
-	 kVwfu2FQXUd/pNIxRwGODvhCGfGsjjIuERB/LYn/QRIs6ON/rK2DvQgbreVdUxxk1mQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049020;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
+	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=AjGhjr88kxZNxWDsMwS2HSjaT/mvZQO4L2pjpEnMEiU=;
+	b=ksAt0urmxktapnA/PCr9LjREJx/y8BpIebxtaqfRx+B+PNt/PmfnSvz0On6rpa10eHb6
+	 O0sHRuv+qd4JvD7PX9d9vNB0y6LacuQxuycNWXpi9kFKXQzlhmE/qemhvbdnvY/gj1Cn0
+	 UMHpyFbdDBdKNIW0p6vyi6HpcfHxj2Gt/Z6l4AGjqKGdKA7fHYSPu8PSGUkEY3ozS9BqN
+	 SVj/yZvagfiaqLfi4TYYJZAxeLYxo+GN/X4f2A83At9F64XU7pzfb5ewnMJV8IyUGPLUB
+	 W/N0iIDpBj1OibEpFFkwsjC0XVIEUa1yFFAbdD0/MWzUdTIjWLdOskoF3Z12Ygodt/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=e3P2DTaH;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=S7KHEBEB;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C2A4606A320
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 14:25:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C2A4606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=e3P2DTaH;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=S7KHEBEB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796048741;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KrZf9GRZmwp570DiRDKnN4DzQosDGKLC6zkZw7L+484=;
-	b=e3P2DTaHu5z93RwJasOJhHj5REgtqHrmCeSpogWFu7fAY6XoUtqeARG2kS0QnfO8Bnn06H
-	qD7xEIY+lr+5vI/wonR7RiNop9ccDN4DVQ3lvrghDDx8pQbkktCyQ6O05tQDqlDdHeYWpT
-	ss3SsyZHu7s/feGE1hcVium1aFkpd/k=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-38-7HxWvBaJOhydh93AyahiWA-1; Mon, 30 Nov 2026 14:25:39 +0000
-X-MC-Unique: 7HxWvBaJOhydh93AyahiWA-1
-X-Mimecast-MFC-AGG-ID: 7HxWvBaJOhydh93AyahiWA_1796048738
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a0284121c6so31073375e9.3
-        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 06:25:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796048738; x=1796653538; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KrZf9GRZmwp570DiRDKnN4DzQosDGKLC6zkZw7L+484=;
-        b=S7KHEBEB+BHb4Xo2ru49QO79JFGocgQCNiw3qVg1zRLXEBQyUNlmEAiPrn1Aq88w41
-         JcFpbP5Rs3mI/fjj0mCt/Eg13AzCmmgD67EGnFlWO+ZgdswPh/Y6Dab1u0zWd+gFizmk
-         N02ljdEBcuUkHH3NlwOCvCGanZAKkoNbwb3PMYQ1cK80W4dre+F+j3TNRqbebcp2Xq3l
-         UB5uJ/Bm0zhd60Yxaf5rNWcZE1Gzii3kn+EYAzPJdZu8NE+V/NWLcHv9dcZFpNXOucPE
-         TcnKlJsHzTunIg/ER6o+FvloaqMVNhaJw/xwPdxt0VChYzTaenbaju7SycN/2U+4LCTL
-         uNPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796048738; x=1796653538;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KrZf9GRZmwp570DiRDKnN4DzQosDGKLC6zkZw7L+484=;
-        b=YJekT/av6f8VmP0AVGkmwxyZUjh5HLkUKkrjn8uGn3XYfjTem0TymJISHbWW3IvTev
-         O0pGoPieMa3QqUZMuOsiNSNvHjzBzSsOTvOWtmaTSCi12GZgylul9lmGelIgHty/5Ef7
-         JFdoFn0+uzkWRziOIFvddE8C2mGd7oMhWUVv0XTl8hNYwSdRxXAJ4rCwkLEgkCpXpxnQ
-         cb+LPX78FJH3jncTrbeAqPrbwMeMrwmTC3zRXtL89K07I1kbMybQYlV/Ojk/BpAwT3gD
-         MHQtHZSVZbpUlxQT+BLcG+GtEqk1Vo52zyiad4H8f39O6nvjMhNjdd8NP9hLNGHs1DuQ
-         Q2Og==
-X-Forwarded-Encrypted: i=1; AL+hErHVKiCpcVj80CTQ++6DXZvrWLfO7lbODKUe0YDLVs/j9pQgzjl3L7KNt/TRAzTNeprmBLT725bCkb6XdjRk/ic=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+wm9du9i1xdiyvz7rQB7Cx7KR26400SKNXU2PvloRY1ijU9Sm+
-	B+3HoJ0mTFFtFOXSbzGyhONQsJTv+QbHOh3tt0o7gELIsE5KRLoqu3XGxEh19Ay2+NqxfLW7cED
-	oun/iDDuf2BWUMVNSEqyL0DjIrY29KnQT5WVKrsorzPTLDAEVjvmlBN1CeX2pMP7iwA1WJw==
-X-Gm-Gg: AZFdTZeeo4v4v+Q5TQRDT9kgZYtUhuz/9Zyj+gjGcQK21mJUnqGLNb4dw1PFmQAP1BH
-	7Ralj/oNFGYiIn74RL4JNYQzfe4f1/5Gm4Mlh26wf7lV2016LD2F9Ai3dx6M34XHs5oCJLkIn2P
-	v8SgEs/0G2PwzeiNWWBUOBWLIrFMfWAza56T+v2uV4RqheXJAu7Y3EaVqDsG941lNrh/4p3aM2x
-	rvxEyyULpqg249nsRu6NKnZJs8bsCPIMUYmmI4UZwbY5mzVajl00UknffvaOdvzFCFpbsgYwvZJ
-	lMgrnOTuDlxKHGLzOt8q1GX1HxC+WysqdMV0xnohfdy7Q+k/h9b95JezlksBX+FW2pyTrER1+Bl
-	Us9o03+IvUtD6X1Pd6uD7WwrGcbuYgWTbwYOE2WsjUg9G3IFDxZxgO2x2Me7+XmvvpIZJDtUJ+y
-	iS1jcD
-X-Received: by 2002:a05:600c:3547:b0:4a2:a6e:80f5 with SMTP id 5b1f17b1804b1-4bb888098bfmr685936675e9.11.1796048738070;
-        Mon, 30 Nov 2026 06:25:38 -0800 (PST)
-X-Received: by 2002:a05:600c:3547:b0:4a2:a6e:80f5 with SMTP id 5b1f17b1804b1-4bb888098bfmr685935685e9.11.1796048737478;
-        Mon, 30 Nov 2026 06:25:37 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.146.153])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b39b6sm867667115e9.12.2026.11.30.06.25.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 06:25:36 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:25:34 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, will@kernel.org, boqun@kernel.org,
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH v12 23/43] sched/deadline: Hold a reference on the
- deadline donor of a boosted task
-Message-ID: <aw2HXlwi46s8dGIZ@jlelli-thinkpadt14gen4.remote.csb>
-References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
- <fc9257df5e5f4a17ad017384f78ae7965f72baed.1795771148.git.mathieu.desnoyers@efficios.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CBA4606A327
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 14:30:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CBA4606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 8a7d4ddcecca11f19a56ed5b684f684d-20261130
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:bedbb694-38cc-4ca5-991c-ca2c07ec251e,IP:10,
+	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:10
+X-CID-INFO: VERSION:1.3.19,REQID:bedbb694-38cc-4ca5-991c-ca2c07ec251e,IP:10,UR
+	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
+	elease,TS:10
+X-CID-META: VersionHash:7db8b62,CLOUDID:6aa1df78b5b07139e077b8a04c65f432,BulkI
+	D:261130223011N9TEAN4N,BulkQuantity:0,SF:17|19|38|64|66|78|80|81|82|83|102
+	|127|153|841|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil
+	,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,
+	DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 8a7d4ddcecca11f19a56ed5b684f684d-20261130
+X-User: lienze@kylinos.cn
+Received: from [192.168.3.106] [(111.193.136.161)] by mailgw.kylinos.cn
+	(envelope-from <lienze@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
+	with ESMTP id 933363749; Mon, 30 Nov 2026 22:30:07 +0800
+Message-ID: <05605ddc-1740-48af-b1df-6adf3a6d0b4f@kylinos.cn>
+Date: Mon, 30 Nov 2026 22:30:04 +0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -128,79 +66,33 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <fc9257df5e5f4a17ad017384f78ae7965f72baed.1795771148.git.mathieu.desnoyers@efficios.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6/7] selftests/damon: remove unused imports of sys and
+ time modules
+To: SJ Park <sj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Shuah Khan <shuah@kernel.org>, damon@lists.linux.dev,
+ linux-kselftest@vger.kernel.org, linux-mm@kvack.org
+References: <20261129191416.92575-1-sj@kernel.org>
+ <20261129191416.92575-7-sj@kernel.org>
+Content-Language: en-US
+From: Enze Li <lienze@kylinos.cn>
+In-Reply-To: <20261129191416.92575-7-sj@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hello,
+On 2026/11/30 03:14, SJ Park wrote:
+> sysfs_no_op_commit_break.py imports 'sys' module but never uses it.
+> sysfs_update_schemes_tried_regions_hang imports 'time' module but never
+> uses it.  Remove the unnecessary imports.
+> 
+> The issue is found using flake8.
+> 
+> Signed-off-by: SJ Park <sj@kernel.org>
 
-On 27/11/26 09:35, Mathieu Desnoyers wrote:
+Tested on an x86_64 VM, no regression found.
 
-...
-
-> Fix this by holding a reference on the donor's task, for each task whose
-> donor is another task. dl_set_donor() gives a task the donor of its top
-> waiter. dl_clear_donor() ends the boost. Both move the reference. A
-> late walk can still leave P on the parameters of an exited donor for a
-> while. P now reads them from valid memory.
-
-Thanks for implementing this. As far as I can see it covers all the
-writers of pi_se, and it closes the use after free without needing the
-two rtmutex patches before it.
-
-...
-
-> Cc: stable@vger.kernel.org # 6.16.x and older: 8671bad873eb: sched: Do not call __put_task_struct() on rt if pi_blocked_on is set
-> Cc: stable@vger.kernel.org
-
-Nit: the second line looks redundant. Also, tryget_task_struct() is only
-there since v6.12, so older trees need something else on top of
-8671bad873eb.
-
-...
-
-> +static inline void dl_set_donor(struct sched_dl_entity *dl_se,
-> +				struct task_struct *pi_task)
-> +{
-> +	struct sched_dl_entity *pi_se;
-> +
-> +	for (;;) {
-> +		pi_se = READ_ONCE(pi_task->dl.pi_se);
-> +		if (pi_se == dl_se->pi_se)
-> +			return;
-> +		if (pi_se == dl_se ||
-> +		    tryget_task_struct(container_of(pi_se, struct task_struct, dl)))
-> +			break;
-> +		/* Pairs with the ordering of refcount_dec_and_test(). */
-> +		smp_rmb();
-> +	}
-> +	dl_replace_donor(dl_se, pi_se);
-> +}
-
-I convinced myself that this terminates: tryget can only fail once the
-last reference on the donor is gone, which means the waiter dropped its
-own. The waiter does that only in dl_replace_donor(), after storing the
-new donor in its pi_se, so the re-read after the smp_rmb() finds a
-newer pointer. And the rq lock keeps the old task_struct from being
-freed meanwhile.
-
-Still, this is an open-ended loop with the rq lock and the pi_lock held
-and interrupts disabled, and it ends only as long as every writer of
-pi_se that points it at another task holds a reference on that task. We
-have a few of them already and later patches rework this code. If one of
-them ever gets it wrong we spin here forever, with nothing telling us
-why.
-
-Would it make sense to give up after a few tries, warn, and fall back to
-the top waiter itself? It is blocked, so it cannot go away, and a waiter
-with no parameters of its own is what "sched/deadline: Do not replenish
-a boost from cleared parameters" already handles. The boost is then less
-accurate in a case that should never happen, which looks better to me
-than a silent lockup. Giving up also puts a hard limit on the time spent
-here with interrupts off.
-
-One more thing. Since this fixes a use after free and seems to stand on
-its own, can we move it ahead of the rest of the series?
+Tested-by: Enze Li <lienze@kylinos.cn>
+Reviewed-by: Enze Li <lienze@kylinos.cn>
 
 Thanks,
-Juri
+Enze
