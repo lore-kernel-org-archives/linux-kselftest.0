@@ -1,52 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063005;
-	b=ft4K5p64zt1gsr/n2rFhmaIZs/+Nh3MN87y5xy3yLrlJQiAntvdH7mxSJoLcRBP8MmjU
-	 vxO9AeTovo6YCckIKKITZtsWdyN/zpq5n/A9CP5fIB+MRED4wknkwkvh2loi5hM2qu9c1
-	 Ju1S0oEuzHEFPQPfSNP/z2V4J9qKydjVyZBK6s0AiCmCVjl5Q/xu6JEgmbmiV+cU0g0LW
-	 z7nho08HlgiCiK/+cgyagt6wnyF2ayqYDY0kElnAPIPNUHl6I7YCBQ9mnofJUgM8S9H/h
-	 FDNY3Shyq4cJ2Fyky7HTuFBOfdhJXhnouCwHQMPaMfpLEoTpAOSXOn4MarO98YPQZnQ==
+	t=1796064095;
+	b=WK2JsML1brXicMbcrLb1dlUEwuu6iBKCDOA2QAPmc3Rk8hSgvWYek9n4EeshDHtd1iu6
+	 3RSDc+NArM5aTrQy7jtB3JAyLx67YENI23hrctjf3uoSvBZ96AI96P4z05IrcBD6CKj6c
+	 Lxuc9UqHF/BMAImXtOZaqnjBxcoJ1XX4W45i+qW0OMKs2Cee54AbxAVF2uc3NBd7Np289
+	 n4H3yuBgMLBmdLQgiJuP0/oD102UQCQXKjPMAIS6PzAvwS20lu/QvvS74EPUi5LErUsJD
+	 OlzIi1obc0uDQuzKbNfH6P5zC5xjNZ/kbCQAwfRrjhRIH5HV+RdUZZiHD/pBaFDBtnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063005;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Q/ONyWo/lsU5MGCcI2NnD06kbC20uhr+eArsZLZZ3hQ=;
-	b=bJcHp969jB/J09MCr26o1g46ZAB0J0vP2uRyZNDA4BMuLJ+Dr9QAFiXQ0+zQKXHmVX1X
-	 nAbkhh8IJqaV8jyiZ+CcJy118Vt+EQ19oORT1JK38MBQVEP5C8NIZAjhtwNDU0VgmE/JH
-	 jB44AQxqfns91ldzt0pLV5RT14vkAQxevB7PQFb4CEhr3AQ+Lr2JqKSVJEscuGB84n/rB
-	 l/gqzDazo4s5tpTeqQ2VcoxJzExcweS7+XSIVxDDGkpj5iP0vsjk202lWG6owD6kBWX7J
-	 cgiL8VPVgnISzRWXWT9YMdc5v2vmODs0lKZJcX6NBwsZf0Ab6TsetVI7mEsYMKFzdUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064095;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
+	b=GiWuLQ1xPiLnWVkgIa1dLpAC+jlZ/Jqbe31Iix7AsJN5UJZrn5Ap2sJtBqHo89i0YsX6
+	 3v6EVYzEAtIZ/KgPtLCPh6b8xB7A0DE110pwNe8D3UILkJp6Y6DrfpOj+lMhUf75/hEJ+
+	 ageuj1z+gMVQ1euK4btGshM5blFkPAn1P+8KFhzdtpYuyOPMzw0/sYcdHD11GjBIohyVY
+	 RK+hlw/KnrIZrWndNnPDEuxDAJEcMKjswEkwQEV8oYoBMxqKt2n6Qaq5ADUFC/xt7z7vv
+	 jBb0ueJYvkhQyT7fNF/kNcaCdmZSNAASnKWUwAsFXpWTlmJlU97y4Cy6pyhO5iTwq8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=se1OvjOG;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=RlLD5X8l;
+	arc=none smtp.remote-ip=209.85.217.51
+Received: from mail-vs1-f51.google.com (mail-vs1-f51.google.com [209.85.217.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B63606A31C;
-	Mon, 30 Nov 2026 18:23:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83B63606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1C3C606A32F
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 18:41:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1C3C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=se1OvjOG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796062995; bh=HWYAlwEEkzDi4cKDQ0xAoVGG0rVMieJzUOjr5BzUmic=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=se1OvjOGjN3ImTJffp2NhlyvZBs7JkLxEoPUS419MKhS2MAhVFTHx5z6S9Oz5C0WK
-	 8q5xZQHDOzOOqz4t7PLLGMAU7VBGf5dvAAJ59yI5dyK+BT2SKat7rIu5nMGS6Ddk25
-	 aLNSGABnQNqk5DZo1yNcGS7Ll30HW4mTSkoUrFSdfLl1Norvf+Mu2d/HeCtM+ja+lm
-	 Pb0YEkK5nLcv6N66WAoNK05UVN4CMWR6sNdUha+J1HNy/qT73w/avdhU09zOvRUmS1
-	 UURnlmZTWoeOnNm8guVNcCdwzr4VeOJCLpH6FInIpC1qAsVIOK9nu4TNedAWYmw+sM
-	 2NDccRTzQljKA==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 0CD4244C4670;
-	Mon, 30 Nov 2026 19:23:13 +0100 (CET)
-Message-ID: <d366ab0c-ca43-4a53-9cb4-fed69cb1fb13@corp.free.fr>
-Date: Mon, 30 Nov 2026 19:23:13 +0100
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=RlLD5X8l
+Received: by mail-vs1-f51.google.com with SMTP id ada2fe7eead31-7d2d1b4a83aso3536670137.3
+        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 10:41:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1796064094; x=1796668894; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
+        b=RlLD5X8l3kK1wkANFKoQ6rj/cL2lxnKh6kzshDCIiVIxJhIr+aj3IJRHeYT0VgXB1t
+         a8xIBjjmIesWLh8BrcpocY/hEZxgciVp/T6rfQ5ttK6tQqsijYfI7l4EAxkwaRTSQ6Zi
+         mFr0mJ/4lI6EC2YDyIKN1J2subUyaYoVVKam+aWh2q/BT01M+cj3kRKiRZxGY0f1RRbj
+         MdoKvX2yLOmYWvdTFKhbreXwRflB3NMa0fdx7O2UcEmk7SFmz/mEq+GcoNjODhE/N2mo
+         xZshHinjoLZZw/wcojndkgzFWa2OOGohiAAOxIBtnZjQay7/lHpdGJs3T/+c69NaZ4zQ
+         tNZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796064094; x=1796668894;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
+        b=H0HSjMHymOcwPq+4PSXeHSIi7MqLoT6oDfuDxiLtp7Z3dACOD3RlbQJI6j09wXvWgM
+         vSaj4HYL4yohvx+qWPBCd58K3is3hbQjtWHMBoGV8AnI6fETG6L/Kco+9n1T7i9Rr/oY
+         A2IM4W5IWJAKLaeacqYzYTzmT7zNfPw4wnmIEKQ7E69SbUZMb3t5l+4mxQViB2GR4dom
+         3W7vZgoUPCnt+NUUSon4OoNQxS6jxPEEcAvxuPPkKNaJ+O7PuDL/fvuuwYa8y36E5Nd8
+         KyPWUNCFOeo3F6zOgmBb+hx/WTmJQD42ZWoOUdRvwmFWvC8jw8bbb5qUV9uVJF94Rwnf
+         BWug==
+X-Forwarded-Encrypted: i=1; AL+hErGtwO/iugzhg4h34XkpUIUIRMATh6Dr32guk0DdMaVBZPh9S2t4P7HS/YXnwCxVaqP1O5VtZrkCN2K+O9fSNm0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/r71Q4Tz1cJfeWOq+Axz3QqdGTjysXiPzmn8W3A3exZO/Sr6Ww
+	L6GTAvX0Jlc0woah+4n60CJAfyC1ykRr5aZLUxMS0pKcZa2PnfZZb00N3072UqaQMeA=
+X-Gm-Gg: AZFdTZeul3flxtJscI1mqzbz8sA4s2ehotnXpM6HreE8pmao7ujrwg+jZWa/TmxFy62
+	fLby/tKItMvdeXfZrKktVTA9iBiE0n5f13tXZvoeTMu5GTYA+RphFXMwza1aZeEYh8Y4iTDnxUu
+	aQKWu5T9bO2UhDL280b8aba9FOYnjs7/bBG2Lk39gGFNNk68xXH5wmKMLojdjfqV0F2QVqiGINd
+	jHHZEFGWqfNpZx2KMIQJCT5whpLyri8HzcpO6h/YGb6qRO40rD1pkx0JDp7RKh9XAD6jNIL2vA/
+	0c35iQRzd6EY6qqZBfX41XwscCkjcbrOlnL8RSoxcB1kMaNOR1v77BFkp5jlBTiLlYYtf1hOWGF
+	shKHZA66AfpWLzzhXjNf8/YJJFPws7auTk7mDnWS+Gy5vdVqtNaOdfH/AxKkmvywL2FRSpY8TOr
+	B9kZU3B2X6EthWCGrXtHCKFbfGthOBysGzkQGXRWhjSce6qUjUSKb3r8Nupr8ok2Jz192lJzcqb
+	NjEtalFyFHJ5Rt523eaw9rKYb3tvqvmhukOj8PXaQzpAmSEfHhLiaJgS43UtlK+tWEbyKIXtzue
+	h9vOZy/x6yqYaAryQ+SRZ4v4HinEvOoefH4CL43u0362oUT5cza/ccFSZIiTcZe2j+ezRk0+RRx
+	l5oFVRxE=
+X-Received: by 2002:a05:6102:2ad4:b0:7a7:196a:84ea with SMTP id ada2fe7eead31-7d744311a7fmr20975026137.34.1796064093365;
+        Mon, 30 Nov 2026 10:41:33 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b081csm299192426d6.7.2026.11.30.10.41.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:41:32 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -56,97 +89,183 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 10/11] net/mlx5e: TC, match the tunnel key
- without a tunnel device
-To: Jianbo Liu <jianbol@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Michael Chan <michael.chan@broadcom.com>,
- Pavan Chebbi <pavan.chebbi@broadcom.com>,
- Potnuri Bharat Teja <bharat@chelsio.com>,
- Donald Hunter <donald.hunter@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- oss-drivers@corigine.com
-References: <20261122213200.3207385-1-acassen@corp.free.fr>
- <20261122213200.3207385-11-acassen@corp.free.fr>
- <e70f147f-d9b0-46b2-8104-2c1f7ceb782d@nvidia.com>
-Content-Language: en-US
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <e70f147f-d9b0-46b2-8104-2c1f7ceb782d@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 00/60] Private NUMA nodes
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
+ Yury Norov <yury.norov@gmail.com>, 
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>, 
+ Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Chris Li <chrisl@kernel.org>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
+ Youngjun Park <youngjun.park@lge.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
+ Tejun Heo <tj@kernel.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
+ Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org, 
+ linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
+ driver-core@lists.linux.dev, damon@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
+ linux-kselftest@vger.kernel.org
+In-Reply-To: <awcbCkFUNfBp3ANM@yury>
+References: <20261120-private_nodes_v6-v1-0-74f5f9a115c2@gourry.net>
+ <awMdeK8O-5mffg2m@yury>
+ <179537469194.412063.13456998694958645706.b4-reply@b4>
+ <awNavE8dAGr-amfQ@yury>
+ <179542121527.412063.3452837736734095837.b4-reply@b4>
+ <awcbCkFUNfBp3ANM@yury>
+Date: Mon, 30 Nov 2026 13:41:30 -0500
+Message-Id: <179606409008.412063.14078709203102662193.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-
-
-On 11/30/26 14:55, Jianbo Liu wrote:
-> enc_key_id is the key of a decapsulated tunnel, and patch 9 enforces
-> that in mlx5. Here it becomes a field on the wire that software can't
-> match. I'd like to see the dedicated key you offered in the cover
-> letter, but could you please get suggestions from the TC maintainers?
-
-Thanks for your review. ok for the dedicated key.
-
-
-Jamal, Jiri: which way sounds best to you ?
-
-(1) keep enc_key_id: withtout a tnl device it names the key on the wire 
-like cxgb4 and hns3 are doing today. skip_sw needed since only the HW 
-can match it.
-
-(2) Dedicated flower key for the tunnel key on the wire: as already 
-available for L2TPv3 session_id and IPsec SPI. sw would match it too. 
-flow dissector already read GRE key. for GTP-U, VXLAN and GENEVE it 
-would have to read the UDP payload on their related port.
-
-
-will respin then.
-
->> This covers NIC and eswitch flows. The other tunnel keys stay refused
->> without a tunnel device. On a VF representor the eswitch only reads the
->> headers the VF inlines, which can stop before the tunnel header. Refuse
->> the rule there unless the min inline mode is none.
+On 2026-11-25 12:29 -0500, Yury Norov wrote:
+> > 
+> > Patch count is not what we want to be optimizing for here.
+> > 
+> > Your branch carries the same code (+3 lines net actually).
 > 
-> What is the use case for the eswitch flows? The series is about RX
-> queue steering, and skbedit queue_mapping is only offloaded in NIC
-> flows. In switchdev mode the rule from the cover letter is refused on
-> the uplink too. The min inline check is build tested only. I would keep
-> this patch to NIC flows and add the eswitch part later, with a user and
-> a test on a device that needs inlining.
+> Line count is neither the metrics.
+> 
 
-Agreed. next version will keep it to NIC flows (and drop the min inline chk)
+Right, i'm pointing out it doesn't appreciably reduce complexity.
+
+It's the same code just shuffled around.
+
+> > It also broke get_mempolicy(MPOL_F_MEMS_ALLOWED) - it now returns
+> > memoryless nodes even if the system doesn't have a private node.
+> >
+> > > The more important thing is that N_MEMORY and the proposed N_MEMORY_NOALLOC
+> > > is a disjoint, contrary to N_MEMORY and N_MEMORY_COMMON.
+> > 
+> > The proposal here is not novel - version 5 was also disjoint:
+> > https://lore.kernel.org/linux-mm/20260720193431.3841992-5-gourry@gourry.net/
+> 
+> Alright, this is the important piece of information, and it's not
+> highlighted in the cover letter at all.
+> 
+> For the next iteration, please use the [PATCH v7] tag to highlight that
+> there's some history and background for the current design.
+>
+
+I recently shifted my workflow to use b4 prep branches and didn't
+realize it didn't pick up the versioning, this will get fixed.
+
+> >    N_MEMORY and N_MEMORY_PRIVATE are mutually exclusive states.
+> > 
+> > I moved away from that because it changes the definition of N_MEMORY.
+> > 
+> > The subset model is easy to understand
+> > 
+> > N_MEMORY               - a node has memory
+> >  -> N_HIGH_MEMORY      - subset of N_MEMORY
+> >  -> N_NORMAL_MEMORY    - subset of N_MEMORY
+> >  -> N_MEMORY_COMMON    - subset of N_MEMORY
+> >  -> N_MEMORY_PRIVATE   - subset of N_MEMORY
+> >                          (COMMON and PRIVATE partition N_MEMORY)
+> >  -> N_MEMORY_<FEATURE> - subset of N_MEMORY
+> >                          all N_MEMORY_COMMON
+> > 			 some N_MEMORY_PRIVATE
+> > 
+> > It's additive. Users pick the set of nodes they want for their purpose
+> > and don't have to cobble sets together or remember special helpers.
+> > Users don't even need to know about private nodes most of the time
+> > (mempolicy being the one major exception here).
+> 
+> Do you support private nodes for HIGH_MEMORY? 
+>
+
+no in-tree architecture supports NUMA=Y and HIGHMEM=y
+
+> 
+> Does it mean that COMMON and PRIVATE is disjoint in this model(s)?
+
+Yes
+
+> If so, the COMMON is excessive.
+
+No.  COMMON is the set of nodes that don't include private.
+
+i.e. the set of nodes services / walkers / etc should use by default
+unless that service explicitely has been made to support private memory.
+
+Without common, anywhere you touch N_MEMORY needs to explicitly exclude
+N_MEMORY_PRIVATE.  Rather than make everyone know that, you have them
+walk N_MEMORY_COMMON instead.
+
+> 
+> I didn't understand the N_MEMORY_<FEATURE> passage. Can you please
+> elaborate on the 'all this, some that' part?
+> 
+
+consider COMPACTION
+
+compaction.c walks N_MEMORY_COMMON by default after the first set of
+conversions.  This means private memory is never touched by compaction.
+
+Later we introduce N_MEMORY_COMPACTION and compaction.c walks
+N_MEMORY_COMPACTION.
+
+A private-memory node-owner then registers the node with compaction
+support and compaction.c is allowed to walk / touch that node's memory
+because the feature gets turned on.
+
+COMMON nodes are automatically opted into every feature (because they're
+common memory - the kernel manages the memory by default).
 
 
+> If common and private is a disjoint, you need a single flag to cover
+> both states. Or I miss something on it?
+> 
+> Also, it looks like the 'COMMON' memory is one that available to MM
+> allocator and other API. Maybe N_MEMORY_MM then, if you still need the
+> name?
 
-> One more question. Why not let the sender choose the UDP source port 
-> from a hash of the TEID? Then RSS can spread the tunnels without the 
-> changes in this series.
-the goal is to select deterministically the rx_queue on which GTP-U 
-traffic for a specific TEID will land. I will try not to abuse mobile 
-network 3 letters buzzwords here, but mainly the sender is a gNB or 
-another UPF and you cant control the src_port they will use. It varies 
-from one vendor to another (sometime fixes but most of the time not).
+N_MEMORY_(MEMORY_MANAGEMENT) lol
 
-RSS only spreads by hash and you cant control it. This series lets a UPF 
-palce a session on the rx_queue it choose by allocating the TEID in a 
-specific range (one different range per rx_queue). You can then turn 
-this allocation mechanism into a real scheduling algo by reserving a set 
-of rx_queue (CPU) for specific traffic pattern or use-cases (premium or 
-whatever). That way your UPF can have fine control its resources by 
-placing session based on a set of metrics (CPU load, nb of session per 
-rx_queue, latency, current trend by CPU, ...)
+N_MEMORY_MANAGED but that's equally confusing. this can be adjusted
+whenever in the series, since it's a big find/replace.  I'm not attached
+to any specific name.
 
-=> additionally when the UPF allocate a TEID to a session for its 
-uplink, it can pick the same CPU to match the L3 of the same session for 
-the downlink... that way both direction of your session will stick to 
-the same CPU/rx_queue.
-
+-- 
+~Gregory
 
