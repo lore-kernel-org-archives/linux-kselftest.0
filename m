@@ -1,85 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062899;
-	b=JTGRhj5f+5G05b7djS04GuKcMx7LsFmNrvz2bVz72CSmCULhfL0/yPsRj4rHgLbcrGAh
-	 QKRhGu4LT/eioYN7Ze3ubi6KxVddfBQdywGAZeatRqZxOIfYjPK4qaWBg07OLBzpleA1o
-	 0L0k+ts4xZ+QVfrUOWvXMERaTbCh5AMUMopaY5ub/7j9F1KJzBdYudFfl++3inC1+xzwr
-	 VeSRASc0/tgpXFY6+L4igsKiSxvr0aZRBuaduhyq3KMLzv1ofjbKWCeM84lAFASAPxnL/
-	 WaUwm5eQpPVK8QFqugCuCIz9DRWawuU9YrG42uComC1B108TUtTXxmbR3Kp1Q9CmF4Q==
+	t=1796063005;
+	b=ft4K5p64zt1gsr/n2rFhmaIZs/+Nh3MN87y5xy3yLrlJQiAntvdH7mxSJoLcRBP8MmjU
+	 vxO9AeTovo6YCckIKKITZtsWdyN/zpq5n/A9CP5fIB+MRED4wknkwkvh2loi5hM2qu9c1
+	 Ju1S0oEuzHEFPQPfSNP/z2V4J9qKydjVyZBK6s0AiCmCVjl5Q/xu6JEgmbmiV+cU0g0LW
+	 z7nho08HlgiCiK/+cgyagt6wnyF2ayqYDY0kElnAPIPNUHl6I7YCBQ9mnofJUgM8S9H/h
+	 FDNY3Shyq4cJ2Fyky7HTuFBOfdhJXhnouCwHQMPaMfpLEoTpAOSXOn4MarO98YPQZnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062899;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 To:Cc:Subject:From:X-Mailer:References:In-Reply-To;
-	bh=jHY5wr6pIiV3j20NbvIltheOsNYNbyOtrfkvgajPjwY=;
-	b=xBFDlFXhJeNxoi9ooVP78HFo//TX7HKNqz7ZMDOkE4C7lNAAfqNA43TT866+R8ooilWw
-	 bcjgTzcO5MYcLpjZsxyoTX8bpkQrZfnvTnEaaOu4T1bzBNheO1VfKK8q+aAoA4bmdlBA5
-	 fmUCaBCUbHMGa5YAjYomP9PsOTxlwN5qQfd9LC9SnL+3hwPwX2SmLVTKCYiB27J3EqRYC
-	 ZTSI2AwNROqU/kYsxSNMf4Kb8PuiW4CF54IQ1lREQlt1Zu8NJRcVFiY8WveqhvjimkKia
-	 eRLrFVVQ/mugGXPU7ULyjM1cDC695IgSxKWl+Ztk5ZZ40A/ItT7SPhJ4VQ276EVshFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063005;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Q/ONyWo/lsU5MGCcI2NnD06kbC20uhr+eArsZLZZ3hQ=;
+	b=bJcHp969jB/J09MCr26o1g46ZAB0J0vP2uRyZNDA4BMuLJ+Dr9QAFiXQ0+zQKXHmVX1X
+	 nAbkhh8IJqaV8jyiZ+CcJy118Vt+EQ19oORT1JK38MBQVEP5C8NIZAjhtwNDU0VgmE/JH
+	 jB44AQxqfns91ldzt0pLV5RT14vkAQxevB7PQFb4CEhr3AQ+Lr2JqKSVJEscuGB84n/rB
+	 l/gqzDazo4s5tpTeqQ2VcoxJzExcweS7+XSIVxDDGkpj5iP0vsjk202lWG6owD6kBWX7J
+	 cgiL8VPVgnISzRWXWT9YMdc5v2vmODs0lKZJcX6NBwsZf0Ab6TsetVI7mEsYMKFzdUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LKMz5G2M;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=corp.free.fr;
+	spf=pass smtp.mailfrom=corp.free.fr;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=se1OvjOG;
+	arc=none smtp.remote-ip=212.27.60.169
+Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA0BF606A320
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 18:21:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA0BF606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B63606A31C;
+	Mon, 30 Nov 2026 18:23:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83B63606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LKMz5G2M
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cded3aee68bso1607695a12.0
-        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 10:21:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796062898; x=1796667698; darn=vger.kernel.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=jHY5wr6pIiV3j20NbvIltheOsNYNbyOtrfkvgajPjwY=;
-        b=LKMz5G2MY257C65PKGohktQrO2fLRef6XYF3ijk8LDkvq0L8w15jL5XK2+F7B5NfH2
-         lvWYcp8d2IITHRt06fyxb30eji0rO1jiplxccYHUTxBVOV/tevS8DM6W/vT2QpIogQuh
-         fO/4wPoJG1nkK2/08pU91euY9sEDfijly+VLfBfO3RFsl/tHN5xkuCpFKVViOM3/10Ki
-         asuTWnbZmf5pmolyTR6deE8a3pQSpEpjqAwilD/XD+VxUViMkHKbJEUs1iUkoJl6/x60
-         uln7xCPKOjvenVmo5uPhC3eT0yZpC/TheVq9OAwVVHd9KXceEXkyeYRhRfmVqi7QuY5v
-         RGxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796062898; x=1796667698;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jHY5wr6pIiV3j20NbvIltheOsNYNbyOtrfkvgajPjwY=;
-        b=fnbpfpNdIHpGxrjNpShmKoffHWjnsN5eLkRbIbjXITDQ/CbQvjbT76YLUZARemzrUo
-         jPZPHWUK85eoqr2/AOwy3AweP+cdIRyB9v8dOa1h38C7z05sqfL8y0AzPmwKQNIp4iwC
-         Bxli2JCkSQDtYaCtoAq8STxuQHyt8KtoSZQtNNw8FWGOOU8cLHaopzzdHOjfZF1D/xAP
-         X63Xqd1jeYK/T0RJ6H/VPvy6EjhblV8Gnj4eqzikdLyt0NOqfdjGUooYgqbXWPWEQQfI
-         mAz8oyelTAhkQda+lMMq8gCQi87YwH4KnHQ0C6kJ/MmX/5PqkNvadMb0x/j+MkRmBfrD
-         Euvg==
-X-Forwarded-Encrypted: i=1; AL+hErGliVDuOliL/ZTDLq3UeNeZA57Mgu+UB7+oPkTaGlkZdwKMW1fhkpyPXVkTUAbsUId9nHUUYUu08Sx1WNIdiDM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8QZd2UamPOj+vc8y9bi3OvUty0RWnjykkHoVS5gZMORmARNKgh
-	fG259aor4XjQv1Anqw60WkzXKxfnwe1obDtynOORfbCtYPs+qr/UUc8q
-X-Gm-Gg: AZFdTZfnyTfbB8FOyyEWCJ0IDgpRDFTyGAoHbT/YtdVJGrR+Il2aUrnOtvJ3I07U/J9
-	RL6YdeLvkcGXkDoDZjkdKGIAdYhlohRA7viRu1woGc+R9SriEaRuF153Educ4JIYyKbz5QDCrJI
-	FyNtBxk+q9Zk7ZcsuPMFt8uMNJXRITwjgBeKWKxnPISzntFl4wTecg2n/VkhNjdi60HexMy3Kq0
-	aqrI1+Yqzq+lJ8sGRBC3x8En0FeY7olfdQ6vvefwyrjK3krQ2pGLxx8dFGjeTDabJTVI4SY32v5
-	yW8CdJr/lLRaT7ZfD3L1mHbnnkTRjI9L+WwCQd/RHeGSdaTTtKrOwRtg5lMDwmGFI/ryMXVGuU3
-	Dcobly5MnVK16sEi2GiSuYUCsWRw6kCBzmaW71DphGtRqNGWuYM37MTztLAd2AtrmHT0YaWb+Rj
-	+jjTdjdqdU1+NZcN+UxGvuRlUx7o/4nlX4KAfHntPegvzIRMtUUQRQIr7RGq3vwwigbJIXCif+N
-	ExtJ+gtm993XgTRkRBligC42/iO+GhP9V7A0moFPGx7JULfmQC7W+vt7KloHw279HgBv0dwxfSw
-	F39dGW0MpN2KSrXRCy5UikghskzF++VS/ibVtDe1rRHBSDZ3vjmipqjM2YQr2nUDQ/JPn0z1eSy
-	cRl2Ztoyi2IX8fZT4dcjTNo0+02/W/ihslQ==
-X-Received: by 2002:a17:90b:3cc7:b0:3b3:c6b1:2277 with SMTP id 98e67ed59e1d1-3b41c93cdc8mr24055429a91.32.1796062897780;
-        Mon, 30 Nov 2026 10:21:37 -0800 (PST)
-Received: from localhost ([153.61.198.243])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41abb2076sm54405238a91.2.2026.11.30.10.21.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 10:21:37 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=se1OvjOG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
+	t=1796062995; bh=HWYAlwEEkzDi4cKDQ0xAoVGG0rVMieJzUOjr5BzUmic=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=se1OvjOGjN3ImTJffp2NhlyvZBs7JkLxEoPUS419MKhS2MAhVFTHx5z6S9Oz5C0WK
+	 8q5xZQHDOzOOqz4t7PLLGMAU7VBGf5dvAAJ59yI5dyK+BT2SKat7rIu5nMGS6Ddk25
+	 aLNSGABnQNqk5DZo1yNcGS7Ll30HW4mTSkoUrFSdfLl1Norvf+Mu2d/HeCtM+ja+lm
+	 Pb0YEkK5nLcv6N66WAoNK05UVN4CMWR6sNdUha+J1HNy/qT73w/avdhU09zOvRUmS1
+	 UURnlmZTWoeOnNm8guVNcCdwzr4VeOJCLpH6FInIpC1qAsVIOK9nu4TNedAWYmw+sM
+	 2NDccRTzQljKA==
+Received: from [0.0.0.0] (unknown [213.228.1.188])
+	by rcs.proxad.net (Postfix) with ESMTPSA id 0CD4244C4670;
+	Mon, 30 Nov 2026 19:23:13 +0100 (CET)
+Message-ID: <d366ab0c-ca43-4a53-9cb4-fed69cb1fb13@corp.free.fr>
+Date: Mon, 30 Nov 2026 19:23:13 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -88,43 +55,98 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 18:21:36 +0000
-Message-Id: <DN8R5S3LNSEC.3PYC9L01LXHW9@gmail.com>
-To: "Mahe Tardy" <mahe.tardy@gmail.com>, "Sid Nayyar" <sidnayyar@google.com>
-Cc: "Anton Protopopov" <aspsk2@gmail.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "Daniel Borkmann" <daniel@iogearbox.net>, "John
- Fastabend" <john.fastabend@gmail.com>, "Andrii Nakryiko"
- <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau"
- <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Quentin Monnet" <qmo@kernel.org>,
- "Shuah Khan" <shuah@kernel.org>, <bpf@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
- "Giuliano Procida" <gprocida@google.com>, "Neill Kapron"
- <nkapron@google.com>, =?utf-8?q?Thi=C3=A9baud_Weksteen?=
- <tweek@google.com>, "Maxime Ripard" <mripard@kernel.org>
-Subject: Re: [PATCH RFC bpf-next 0/7] bpf: Support struct_ops in light
- skeletons
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-X-Mailer: aerc 0.20.1-355-gf870624f6c37
-References: <20261106-lskel-struct-ops-v1-0-a4486ffc79cb@google.com>
- <f5a22a46-0fd8-4739-bf11-a20e0b3a443b@linux.dev>
- <DMR088J2OR6L.9TOD4IDBHTZ8@gmail.com>
- <CAGn_ityW5Z+JEcTL9wKnQOgLXhjXxC357Q=h95AgR9xP+pcmjA@mail.gmail.com>
- <CA+OvW8ZADPDZJYURT+a2kwvWcsgdJvzP5Q9sJuvXnnL2kgZ2dQ@mail.gmail.com>
- <aw29CkSnTXrly6az@gmail.com>
-In-Reply-To: <aw29CkSnTXrly6az@gmail.com>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v3 10/11] net/mlx5e: TC, match the tunnel key
+ without a tunnel device
+To: Jianbo Liu <jianbol@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
+ Mark Bloch <mbloch@nvidia.com>, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Michael Chan <michael.chan@broadcom.com>,
+ Pavan Chebbi <pavan.chebbi@broadcom.com>,
+ Potnuri Bharat Teja <bharat@chelsio.com>,
+ Donald Hunter <donald.hunter@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ oss-drivers@corigine.com
+References: <20261122213200.3207385-1-acassen@corp.free.fr>
+ <20261122213200.3207385-11-acassen@corp.free.fr>
+ <e70f147f-d9b0-46b2-8104-2c1f7ceb782d@nvidia.com>
+Content-Language: en-US
+From: Alexandre Cassen <acassen@corp.free.fr>
+In-Reply-To: <e70f147f-d9b0-46b2-8104-2c1f7ceb782d@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon Nov 30, 2026 at 6:14 PM UTC, Mahe Tardy wrote:
->
-> Hey Sid, I'm working with Anton and we are interested into merging this
-> to have this for 7.5 eventually. We've been following this and since
-> it's been something like 20 days, would that help if we re-send this
-> patch set with Alexei's proposal. Thanks!
 
-Pls send it asap, since I was about to do it myself as well.
+
+On 11/30/26 14:55, Jianbo Liu wrote:
+> enc_key_id is the key of a decapsulated tunnel, and patch 9 enforces
+> that in mlx5. Here it becomes a field on the wire that software can't
+> match. I'd like to see the dedicated key you offered in the cover
+> letter, but could you please get suggestions from the TC maintainers?
+
+Thanks for your review. ok for the dedicated key.
+
+
+Jamal, Jiri: which way sounds best to you ?
+
+(1) keep enc_key_id: withtout a tnl device it names the key on the wire 
+like cxgb4 and hns3 are doing today. skip_sw needed since only the HW 
+can match it.
+
+(2) Dedicated flower key for the tunnel key on the wire: as already 
+available for L2TPv3 session_id and IPsec SPI. sw would match it too. 
+flow dissector already read GRE key. for GTP-U, VXLAN and GENEVE it 
+would have to read the UDP payload on their related port.
+
+
+will respin then.
+
+>> This covers NIC and eswitch flows. The other tunnel keys stay refused
+>> without a tunnel device. On a VF representor the eswitch only reads the
+>> headers the VF inlines, which can stop before the tunnel header. Refuse
+>> the rule there unless the min inline mode is none.
+> 
+> What is the use case for the eswitch flows? The series is about RX
+> queue steering, and skbedit queue_mapping is only offloaded in NIC
+> flows. In switchdev mode the rule from the cover letter is refused on
+> the uplink too. The min inline check is build tested only. I would keep
+> this patch to NIC flows and add the eswitch part later, with a user and
+> a test on a device that needs inlining.
+
+Agreed. next version will keep it to NIC flows (and drop the min inline chk)
+
+
+
+> One more question. Why not let the sender choose the UDP source port 
+> from a hash of the TEID? Then RSS can spread the tunnels without the 
+> changes in this series.
+the goal is to select deterministically the rx_queue on which GTP-U 
+traffic for a specific TEID will land. I will try not to abuse mobile 
+network 3 letters buzzwords here, but mainly the sender is a gNB or 
+another UPF and you cant control the src_port they will use. It varies 
+from one vendor to another (sometime fixes but most of the time not).
+
+RSS only spreads by hash and you cant control it. This series lets a UPF 
+palce a session on the rx_queue it choose by allocating the TEID in a 
+specific range (one different range per rx_queue). You can then turn 
+this allocation mechanism into a real scheduling algo by reserving a set 
+of rx_queue (CPU) for specific traffic pattern or use-cases (premium or 
+whatever). That way your UPF can have fine control its resources by 
+placing session based on a set of metrics (CPU load, nb of session per 
+rx_queue, latency, current trend by CPU, ...)
+
+=> additionally when the UPF allocate a TEID to a session for its 
+uplink, it can pick the same CPU to match the L3 of the same session for 
+the downlink... that way both direction of your session will stick to 
+the same CPU/rx_queue.
+
 
