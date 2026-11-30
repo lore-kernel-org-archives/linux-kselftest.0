@@ -1,88 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075528;
-	b=bVY4i9j63KOmaVL182FaSwlE2Cepqdj+3re4PiSui4Mk00J36cbLxjeJtI1fwcoTR+KK
-	 bOdD1bPbZVMBjkE9vu5BFsbvYeHpZ4RkLO7i5weAD8snUqRy9iqTe79aGRdQlC9vWjJVa
-	 i+0SGBH/d8uT8lq3yJUEGdbiU5m1LzmPA+uWkJt1umGuSWjhavUOo+wXaMw3DdVZYz603
-	 HxvmR66gaacq72RE3HP2PxZkW3dKG1Zh8XaOnIURJlhaYw9gFQGnFykoXmrhc8hCgQzx0
-	 vpbPJGESB6DPi0WwrNqB4QnfDfw7KV2TboOm//LqcAgzASRJVORJ3TKW5dROf/JvxIg==
+	t=1796077651;
+	b=Als8LvzrroXq7ViDzME/gd8Oukr9tngFszstN4wvXJV6xfVqYlYGmH4Ol4NkEVTklMPV
+	 Fei59vsbJozYClPiC+Ruik2EB5MHaPimWBrvUxjLZuS9ndQBjqRrcoM9EXT9S/NmSxE29
+	 +6X20U63cCkwzBcN7mSUKZfl7Ow+siRbgTPUAzzFradMvXfqxDv/MgNIveOZbJKyyPUc3
+	 1/6hETL8ZqaJd1n1/WD6/w7xuGq82pJMxu6iecn5ls7JfcBPGX8EEeBk9z9l6wl205Fd6
+	 mQ2B075K8tJizKWNkCJOUONOUnCAg229g5Ahyu5q5DJkcoiWVJLzo8BqBoo7kYoQsRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075528;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=vQNHv6JRYGDJ/4HJbrsni3ZDeVp8DY9FsaDpFRga8zg=;
-	b=ThENHJCKlSQx1kPLvL0ZwfLynh7gUb9c2iZZupdtw6PCzMmKtXZEuD13G/NnonUsAZ1R
-	 bFchRMTIu0IYUslv+RC1+LLwRefeBKigD2Bca9KlWeyrXh9zPsnWgXp/kO2JsohraPRTS
-	 yLoA4UbPSBMwnpZut+odAMr/Qz7EFvNu3PzatOqcCZXqnnI1f200UOAEE66kCy1fvdJF8
-	 7AnzB9JRlvkwp3iugQDNAGGBCmIApr/7OFFy9az5BAJcqz50btQ6VpwlmyxDIj7exXmxs
-	 sYASIz9Vo8sxI58kfKg96UpN8M8HZ/uJBnQJC6Wat7nyE2BBnnV2MwgkgO4qp7hTNdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796077651;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=uf3U+fKjbVbQwP4SHG4cQYMWHu1hqct47ouC1875pXM=;
+	b=aBiF/oH3dgm12dEfxYpAHbeHwMMu6mK9F4puWaw7EWMK6MJQkWR8Q9XI69QvgmXgfBFc
+	 TbedaJGW16JHY4pNy7SvIK+rCidyI3WbWn1ez1L5002wEN2XsV0zWtcpxosinAg+n5azA
+	 uH7NB/NdccmrkkQhFni0F/yfzv3avFIusbGFh9ox4LOLYdd693pAb5aObR82UGXl+1t+f
+	 BLrO1MiFwxtxL6e7yW7DYU0Lq8apQNdad72DhxmfayC8BEx3RhADJvBV1a790DmjWpgXk
+	 RACUSjzbv2jSdJ+y5NYgGt3QkkO8RclPo7LzTgctg/Ino5HChcf0jLfqKw1BcBUHl5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qo5ggshH;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=EcUZzxjQ;
+	arc=none smtp.remote-ip=209.85.215.225
+Received: from mail-pg1-f225.google.com (mail-pg1-f225.google.com [209.85.215.225])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9936B606A325
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 21:52:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9936B606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A51F606A325
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 22:27:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A51F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qo5ggshH
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38644aedba1so18585811eec.0
-        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 13:52:07 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=EcUZzxjQ
+Received: by mail-pg1-f225.google.com with SMTP id 41be03b00d2f7-cde1479f76fso5828639a12.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 14:27:30 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796077650; x=1796682450;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=uf3U+fKjbVbQwP4SHG4cQYMWHu1hqct47ouC1875pXM=;
+        b=Hy0HVz3UsYYMrrSMOBklnuVvQ3d95GYDs38hIXIgxXKy4Ym+jsr8uj2nk0Jf1o0SZ5
+         S5996KsRpep37S+T1JOZe6PYql+6ei5izsF7j67HL/c7EvmJW6Mw/qGVvO7sNhB4SEba
+         sEQxOEKPdtEgcG/gq6UlzKGtjVXMfZLUGmEhmfYPZ/jUqh8WYSxQ7NThCv43bxZHRq9c
+         XiPtmYfFXnSnzupblYE79toEwQzZ9iOLb5PYaY4tpqEZ6GJkEEY0Akesk6sQphAiEtHB
+         fOwTCGzucFDFIxlky1NoBKvPGTz3irK9zz+Iw1kaOOYH1sdMnoiqBIj/NWa16JjI/P+T
+         jUhw==
+X-Forwarded-Encrypted: i=1; AL+hErEej/bOuyIC0fet+dyviA+Nof6mBgG1Ihk3U6Q4APOtlpuKu+uTxWtib8d5kPiK7ypy/KDJiehcj/Sb+O/O/8Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Lli2IhTcf7rTRwcc+RPG6aZpO19mZUAcktYM3ud0tfVJYbguH
+	TIdecPxZIAU/if9NqKI29bdbxpmaGEASb4XlDjIYm90j/kbXwEdNpOai5PquyKoOVvyF4x4z2Fr
+	EuWhKV0jp39RymuaAWZ9UhBKbNSYa3jv0fI8WQnS1Go1ZtVjNoCxuUkzB8LUEwIDAMfg94WIoYM
+	xl8lmhhUahZI02dhDU/0RrY6tInY62xe8cneRJwljnGzkWD1HTd/pXlCjXE4z7Tdlya8o7PaMCb
+	iMC67SxMRIsvYA7HD2u4sky5Ijk
+X-Gm-Gg: AZFdTZeQ/WJLHUxF8UCgt9uV5sipejJ7WkSU+E2H8PhhpJ7u3Y+4Rpq6bcN7vaTQpDA
+	SjHbk8KkmteolhOa0yUqA+zgtjsYVeQYvhCl78Fyo6ipj6YlO86OUYwS9uuRCz/thTpj1Qcmx8Y
+	Nq/YGK0EtTObY7byPXANX2TCf/CRuLgNb+30ioGsVnHLHZGJBt9brPNEJMBEcQGRIwnX/Vtgu4A
+	rPCxK8EKN0AYpZ0vi3yhlsopieHq5lZ+t4QaXajOuz/HreANggFXFzTPhMkwX/VY9ztGn9XNBpk
+	mhe/OuuHUNjbyYTnOhZDlS/g2QSlhNm0AJHHRg333plUzLlyHyPZmRxr/alJ6I34nrFk8tURoUG
+	PMiM/ZOtZ1ofKqu7fw6JZZg2KMMvk9VcOUdf0R3bu9k6ySAEUp3enP9evLM5z/Y2ClnjrUlfa9O
+	EH4nOaBTQX+4yMW4BvpK4mEHsJyBEwOZHe8hwXen6UpYo=
+X-Received: by 2002:a17:90b:524c:b0:3b4:fd89:5f54 with SMTP id 98e67ed59e1d1-3b4fd896c87mr19046268a91.44.1796077649554;
+        Mon, 30 Nov 2026 14:27:29 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b41ffc5026sm8084449a91.3.2026.11.30.14.27.29
+        for <linux-kselftest@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 30 Nov 2026 14:27:29 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-92109408212so20935486d6.1
+        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 14:27:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796075527; x=1796680327; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1796077648; x=1796682448; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vQNHv6JRYGDJ/4HJbrsni3ZDeVp8DY9FsaDpFRga8zg=;
-        b=qo5ggshHnWFVrMeLEGGhAR3ypn53iGtOWDzsHbhgCDmZMNP/wUxbwMC1iuE+00Y4K6
-         tRtFsVGbism50JPmVmvkOljsliS3Y6XKrAcMI6yyQz4lb5p5owM3eDxPVckWnCp0MI99
-         qI7ttsPvKyMYLtd1FlZYWojtg+sEH6sJa1qYFoHvm3JQuJJuq7iinP9Xv1PipZdjcPng
-         Y+cI3j4129mLPym0NVOhFcG8PuLiowZylOTFKtBN/DurzN7BN/zV4u/wV7zEObgr8wlv
-         TOjhEP3XSLuy/vT7qvDYYcFDlk+Y1zdEaHHxMy26mNXs1E2S/X6LCxNvoXfuYn5LOw5g
-         UEJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796075527; x=1796680327;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vQNHv6JRYGDJ/4HJbrsni3ZDeVp8DY9FsaDpFRga8zg=;
-        b=TvgqlMxOQfg092wuaXGRYVz6ZosciDqi53JCIiHkFdx9mCyswj/iY7V/BK0hMiVeIX
-         domtdEcoE+KH0PdU9ngq7kPwPs1uoAxa1tW/flDXM8OkKny87u3bGWb30eCnc4gJI2+7
-         FxOKDqBWkFdqe/LJnrSilryeFyybECgOfeEh5xzXGeXhkgc3ucJhGXrnQMbGiHnt6Ngl
-         8RUZIDOBtx3UyQCc8HRaHwbCJbXDfYMJbyqzK5yaBFnuizvKyfF5z95CdfnT2tuQr4n+
-         dFPIrIg7J+wih1BxaICEKxm02ejWuJWugjhoe5zB5qmeXapBpWTJBqxjl9VhuQnmalvO
-         ux3w==
-X-Gm-Message-State: APuU4Z8BUTlhYIH7il2YGf3xvyvJE634QOJnXSYSvJnd8b92h1M0ovT4
-	SwxBnvP//9Nf67uguwiAItI0bVb3h2jC3DZXnz46IS5THyc2RR9IifdI46lCI0AB
-X-Gm-Gg: AZFdTZcq2gmK1Lf/lEWdB+uCwXYwBQSml34fkSxfHeoXfZ2/JyKGJpKgcf/TUHH6gkV
-	rdt7NZE43eUca54cIw8pFZ5hm/wZnFxrKjrgqLm36xVlcGuPE7Ksqdl78wFOhO2x2ygID2SKcND
-	Ya5JYOGv4gX+dmnvupMcN0s1TAmdJvzb+UT/dQZ71XOPwbTxiKtDZj4sPw7lTyjEfhH3yrV3IGj
-	Re2oclU+G/LtusV0nw2rUy8alTbcSGmmENaHu9/tuvV/iWaT7IN0hvB1Nu1fr0B9EikyswvrjFU
-	EyPtml/pd5PhhgzOT61b7Hv5RcazezgxBu442GS8uQVRQovu/Ws+WUlcAkCPAV4B3VMMDjFBBbb
-	ge/VawKvQnQl6OX9hoxDEQJ6S99On4nZ0l7UHLLsimS/Mp9MUYm7Umy9jwsc/kXylVrswwSWnFJ
-	6bk2dBfoKw7DvdMqJs92N+l8ZC0HjKCIBtrz2JKf/6of0GhkCmxYvclomgwSvjGWSQW9s3cPZWd
-	+vyWZTmxjaJVWRMCIhNDbaejPYmP43NLkSWXFZknm/griixCplQtb6p1KKh80XC8XtuybO1kHmh
-	131fzR7WJZJghrss/lAlPs6KxgUwtO8o5Z3ZibNBbpBmRpvbX1x+mMKUNq7oVDCSsjVjhAnJ
-X-Received: by 2002:a05:693c:414d:20b0:386:9f89:aa80 with SMTP id 5a478bee46e88-3869f89aee3mr29595858eec.0.1796075525531;
-        Mon, 30 Nov 2026 13:52:05 -0800 (PST)
-Received: from jets-psd-laptop ([2401:4900:ab9b:35a5:3f81:ab09:ef59:5e01])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7fc3sm91024808eec.8.2026.11.30.13.52.02
+        bh=uf3U+fKjbVbQwP4SHG4cQYMWHu1hqct47ouC1875pXM=;
+        b=EcUZzxjQXFuGTSSUqZZN67HKvRC8M2DvazH4wVoqmbYgjqLGEMd/c3E2PzBtorGQzx
+         Iue3cRhTqV8WGX3upR6cClwceQfoXB1Y903uiIvSiQDYOTLQKD2iY827sL1p38IGKDR8
+         +iDAcMVVmaGYOl2UQcixh03jLxITMS5Cptr8w=
+X-Forwarded-Encrypted: i=1; AL+hErHtIEWmh27l9zE1Ytt7ZFHa9bh3Ba3DoMfReqU9djflg22637QoMDo6Y4u/wBUwI+tPOCErNHod/7eWSOiv5dM=@vger.kernel.org
+X-Received: by 2002:a05:620a:701c:b0:949:a254:706a with SMTP id af79cd13be357-949ba96eae0mr6099515785a.14.1796077648142;
+        Mon, 30 Nov 2026 14:27:28 -0800 (PST)
+X-Received: by 2002:a05:620a:701c:b0:949:a254:706a with SMTP id af79cd13be357-949ba96eae0mr6099510985a.14.1796077647633;
+        Mon, 30 Nov 2026 14:27:27 -0800 (PST)
+Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9213514d20esm308051906d6.23.2026.11.30.14.27.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 13:52:05 -0800 (PST)
-From: Preetam Sundar Das <daspreetam4@gmail.com>
-To: shuah@kernel.org
-Cc: linux-kselftest@vger.kernel.org,
-	Preetam Sundar Das <daspreetam4@gmail.com>
-Subject: [PATCH] kselftest/devices/probe: Stop sysfs traversal at root
-Date: Tue,  1 Dec 2026 03:21:53 +0530
-Message-ID: <20261130215153.35072-1-daspreetam4@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Mon, 30 Nov 2026 14:27:27 -0800 (PST)
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+To: netdev@vger.kernel.org
+Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Hideaki YOSHIFUJI <yoshfuji@linux-ipv6.org>,
+	David Ahern <dsahern@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Angus Peng <angus.peng@broadcom.com>,
+	Maoyi Xie <maoyi.xie@ntu.edu.sg>,
+	linux-kernel@vger.kernel.org (open list),
+	linux-kselftest@vger.kernel.org (open list:KERNEL SELFTEST FRAMEWORK),
+	bcm-kernel-feedback-list@broadcom.com
+Subject: [PATCH net-next 0/2] net: ipv6: add strict RFC 4861 6.3.6 default router selection
+Date: Mon, 30 Nov 2026 14:26:29 -0800
+Message-Id: <20261130222631.1786545-1-florian.fainelli@broadcom.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -93,95 +122,26 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Terminate sysfs traversal when the root directory is reached
-without finding the required Open Firmware metadata.
+This patch series adds support for strict RFC 4861 section 6.3.6 default
+router selection along with a self test to exercise the newly added
+sysctl knob.
 
-Handle unmatched regex results without dereferencing them.
-Skip controllers lacking the metadata required for matching,
-allowing discovery to continue with subsequent controllers.
+Angus Peng (1):
+  net: ipv6: add strict RFC 4861 6.3.6 default router selection
 
-Signed-off-by: Preetam Sundar Das <daspreetam4@gmail.com>
----
- .../probe/test_discoverable_devices.py        | 37 +++++++++++++------
- 1 file changed, 25 insertions(+), 12 deletions(-)
+Florian Fainelli (1):
+  selftests: net: add test for ipv6 strict_router_selection
 
-diff --git a/tools/testing/selftests/devices/probe/test_discoverable_devices.py b/tools/testing/selftests/devices/probe/test_discoverable_devices.py
-index d7a2bb91c807..d794f942fa23 100755
---- a/tools/testing/selftests/devices/probe/test_discoverable_devices.py
-+++ b/tools/testing/selftests/devices/probe/test_discoverable_devices.py
-@@ -55,33 +55,41 @@ def find_usb_controller_dirs():
- 
- def get_dt_mmio(sysfs_dev_dir):
-     re_dt_mmio = re.compile("OF_FULLNAME=.*@([0-9a-f]+)")
--    dt_mmio = None
- 
-     # PCI controllers' sysfs don't have an of_node, so have to read it from the
-     # parent
--    while not dt_mmio:
-+    while True:
-         try:
-             with open(os.path.join(sysfs_dev_dir, "uevent")) as f:
--                dt_mmio = re_dt_mmio.search(f.read()).group(1)
--                return dt_mmio
--        except:
-+                match = re_dt_mmio.search(f.read())
-+                if match:
-+                    return match.group(1)
-+        except OSError:
-             pass
-+
-+        if sysfs_dev_dir == os.path.dirname(sysfs_dev_dir):
-+            return None
-+
-         sysfs_dev_dir = os.path.dirname(sysfs_dev_dir)
- 
- 
- def get_of_fullname(sysfs_dev_dir):
-     re_of_fullname = re.compile("OF_FULLNAME=(.*)")
--    of_full_name = None
- 
-     # PCI controllers' sysfs don't have an of_node, so have to read it from the
-     # parent
--    while not of_full_name:
-+    while True:
-         try:
-             with open(os.path.join(sysfs_dev_dir, "uevent")) as f:
--                of_fullname = re_of_fullname.search(f.read()).group(1)
--                return of_fullname
--        except:
-+                match = re_of_fullname.search(f.read())
-+                if match:
-+                    return match.group(1)
-+        except OSError:
-             pass
-+
-+        if sysfs_dev_dir == os.path.dirname(sysfs_dev_dir):
-+            return None
-+
-         sysfs_dev_dir = os.path.dirname(sysfs_dev_dir)
- 
- 
-@@ -115,12 +123,17 @@ def find_controller_in_sysfs(controller, parent_sysfs=None):
-             continue
- 
-         if controller.get("dt-mmio"):
--            if str(controller["dt-mmio"]) != get_dt_mmio(c):
-+            dt_mmio = get_dt_mmio(c)
-+            if dt_mmio is None or str(controller["dt-mmio"]) != dt_mmio:
-                 continue
- 
-         if controller.get("of-fullname-regex"):
-+            of_fullname = get_of_fullname(c)
-+            if of_fullname is None:
-+                continue
-+
-             re_of_fullname = re.compile(str(controller["of-fullname-regex"]))
--            if not re_of_fullname.match(get_of_fullname(c)):
-+            if not re_of_fullname.match(of_fullname):
-                 continue
- 
-         if controller.get("usb-version"):
+ Documentation/networking/ip-sysctl.rst        |  29 +
+ include/net/netns/ipv6.h                      |   1 +
+ net/ipv6/route.c                              | 101 +++-
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../net/ipv6_strict_router_select.sh          | 507 ++++++++++++++++++
+ 5 files changed, 637 insertions(+), 2 deletions(-)
+ create mode 100755 tools/testing/selftests/net/ipv6_strict_router_select.sh
+
 -- 
-2.53.0
+2.34.1
 
