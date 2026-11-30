@@ -1,100 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796078402;
-	b=1J3+NHCHgBPyy6jsExTB5+G14Lp+KqBBLz+B9438rwQ+XC6MWLU/BjnXnFVkxtHK42Zq
-	 KFTroUMKsLgcc4bf5uT87jeQoqnnQj6RbZSfazyUIAWymE+64C2HRz6gMSFD+eJ0w3wt6
-	 TWHZyqTIt4U4YyU0hlW9W2nUw9rilJXfgvdcxIBtOzkYk1QS3McMBT02u+5EOhvrB2txD
-	 6RJTBp5oUOBymCKq/hZTbnMlhfD+r3seZVDFxZZzctLCGBs4nhzdxPErFxwV8+JWpEPZr
-	 FJQfc+v+4joY+Yk/IEOh1ydzAc5KaBGYVcZZ8++dfCrignM6YvA5iZ9DCmt3yYDgScA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078402;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796079714;
+	b=jrFp5dBMxgEu+rjVVvxOQiBxphYeyrU6kbvkIiY4uTN7JqtfYcVBhcDeTw25nQkFPe7j
+	 n6qiv+CcgCR+QFOew9aUhk/BVDfrr+ngyC8BGx0qcN7EzE5iiAgW7/nQNikXz5iiPMBZG
+	 avCBh/umMm6HgeN2PsoXsWp5UFFR5J3iXptpPOhXRM0Abx9fAHJYV+jq+XUuHJBpxZnpH
+	 4egHJLo6Tn1IrF/6OdOFHAn5PQZR1HMlyCvapVU8pig7RbMJOWyy0SkBk8opuKE0pkOCl
+	 hIV/gggoE188L2yyuZXcqNjSk5CwYytegEjzVk2obTujNsZ4eB7NLBK83ilp2k11kgw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079714;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=k8DzWqYg7JDOBh3wV5mtE7tOZSPd1KGNJHJpgjyHjb4=;
-	b=P+nFFVyZIyIpMWawLAEINLAu7xrt4oHdR4SSb4EoxO3Ocbyye/jzR5IcppIrJ7WR39Ck
-	 lQdUY0f8Qg70ylRLxL28El15QYdRIpOK/m6UoeHzqFqTg43HjasqWw33Mh2rrVh/2Rqdg
-	 /VaNSUdSKCta+5ynCJIKuYQICNfrmSkfVf2TSDlTmfG5HTZtao/g5HwzX9MtWjPKrEXso
-	 L5QXoxEJZchBd0Y2zNKorYRvdsHcLGOEsg9Fz1ZPUOJtBiFZmAmJP1XhOpbnzGd1exn1F
-	 MJ2wx0wuqnEIZGn+qg9uK3MVU6gv/fpwtaYqDCU2BnD3Md2MCeHhn1XV7Is1o7QYhEw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=CJXMC3Sk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=H2aEnuEVvtpYQArUuId3hNaRGEskvA2kBnO3f6lMJLw=;
+	b=PEGI6UPqbGiHGVuJqttJZ0Teo9vxyQgY5UfA/U8dOg/vYWL7eGR/SDnNtxPmGZwo+DX8
+	 h7iTOFnZhJWwG7OXvik/DS6zo4Ts0lS1gB5av7hv9EIUulXaUwor0IkeJ0oAXEYXAOZpe
+	 FgKI43UwCYO7vRV4fOEt2RTtDGEyLGgJ+d68E8bEsVIiuVFOtPrzf8ic5Cld1+qKEwAYc
+	 kqYTNGWZhve9C71kdWMaTZAZniEHxe7FTHD2uhz8e3aumK28eYxHOZpBjXhoXbz7Z3zZS
+	 dHjCQ2LjjfO1rmm9TleXVV0no1F7JYaXew7wGxu6hMjtQKWYaifUE9hdqRilmeTkhAw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vV26kaOU;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21056606A32C
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 22:40:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21056606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD7B606A31A
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 23:01:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BD7B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=CJXMC3Sk
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cde5a7d7849so4770693a12.0
-        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 14:40:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796078400; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iDwp6DKTNMYWpcn1zwEi0m/UadL2PiqJCSU0HUnjrNi3S9Jvc0vyGIUE7Z0HK/tYBa
-         MyusUk4s2Fnzx80MBeT30i1Km6ZsaMamvY7p+jjHeJHyzzokOPqJuCvgdQHt5FC5BNI8
-         5PR8nLJ57lDwvLN64PfGHA9N8SEWseUaHAQCR+yNNuWXa2NyBqnUQCCAJ4Nx9iISUb5S
-         E2pVoUyZygdwL8vKwjrQQ1J5jP/lUlteNqAYBPXB0vHnraZaluPkVV2NPfHyid1fEpFi
-         cjP55VuYhgQEsgplDn/q2yqA1rpoWI/qbrqCe7cZhF8twPaGZN2kivHkcpMGlH4weFrQ
-         74Uw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=k8DzWqYg7JDOBh3wV5mtE7tOZSPd1KGNJHJpgjyHjb4=;
-        fh=d9gj1KsFKsLwjmp4DqjNY+3vKHM/lon3sWloUUPJAUI=;
-        b=liSqZXeu9hl8dQjfj+WmrGQUbioyeqlRDkwmw/p3sGaIV5TObPHB+UtTJLsMyUlm89
-         iBaICj89ebpfbtHcZ8OeEO2RDmBSp7o4JdRic3EU8PBvClLjy+vtgCZ/fxdWP3HtEutm
-         tZXM2d+vc3JDDk+WMUB+e5yBgrQu4/efp0bkSetpVDMPTyGs4FskTNQi0SCPBZHxPbqz
-         NDIrCpZzgSAt+E08Dy/KGSBoNuvotrH+Sdxyh/0p1s+WM8X5B2K0LVI/OEnxNU+o8Zuw
-         SMf6M/IacmNV2GAa0WP9zghRaThunWUVLFwAjsgNR058Wn/MHCOcJHm8ALFnDzwzggTv
-         H8jg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vV26kaOU
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so94453445e9.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 15:01:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796078400; x=1796683200; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=k8DzWqYg7JDOBh3wV5mtE7tOZSPd1KGNJHJpgjyHjb4=;
-        b=CJXMC3Sk4UgUg36YrwXFhDH0ys4MlqRz0omYWAiyYEwS3iITzSdX4ZsMOzSwlw2uej
-         UIIVeOnSFmAsXQBAOhTxpWPl6S0Ta+7GZezp0lHBhYdJzenplPA61KWinI59hVcK6Udc
-         UsqQ4m+5K+5JiMHE7ZxKYWJOVkI/hwThxNiIpSqmKh+sH8wUB+rWwAqP2bZOeU3DAnaX
-         wgQAVQlYvpuDBL5BxcJ/31ZihuFocJrK5WvDRKGlIH1xUbtjsCa5H9dFDodR1N8kbC0c
-         Blpbk7BlLPw2jT80XDcOhfvJzKiIdewHHlaKESRPRMC0eUmdmF1uDFdIWRF9j8eyfc8h
-         FlrQ==
+        d=gmail.com; s=20260707; t=1796079713; x=1796684513; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H2aEnuEVvtpYQArUuId3hNaRGEskvA2kBnO3f6lMJLw=;
+        b=vV26kaOURhCn67TE1aHbxOyfjSYoyn1jpDwPEwRDL8c12oE4BTJBA8BEDcCIYbsqQl
+         nDjqwQLNgyeAtCU9hSYQfhCnjmae3qGzstSnnuwaSuWHmlu8rCD5h/L6mcTKVKEEiGyA
+         O9vvJKo8ZjeubBAblazXPI1xByONcRM1Ksr89zgGpmnexToTl6zshOom+3f75N0nOoKL
+         304PyFYQFRCxFGVKep+v2I3CxQrjNIHv8lYQdr7x/+XSbaAOfH8LVgzJuM1ZirEJ2pwD
+         suBoRapIPypzSlS8JRahCKcYLuyOBUizZwS0K2FzlaUCogkIlRYWMmPM/q4IPZosIU6b
+         Qcug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796078400; x=1796683200;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k8DzWqYg7JDOBh3wV5mtE7tOZSPd1KGNJHJpgjyHjb4=;
-        b=2miWNy3ICTQ28Zq3pbjy/uBFiTrn+2Oo8YoRFTomkxEqmuYgvcvby6fUY9q59UHbsC
-         FswrOIav9o/D6gPIzM7FzMPswThcLRFZU2390V52cwGfnDWEiTWYgmERKHATpn5xe2oH
-         3KB1yALSK/fXrtsTdjVMG6uzBKofvjC6OF2yn5I1IwcAlnQ37zExbNglK8v67SMmF/ff
-         oKkSQQIDYYSqJimlf1LXvyJ0BcKZnkMX3qc79Oobt4Fz9cos44tnXEE24/ZlCkHV9hPX
-         shZXpI1ygW+8mw6lNRa6RUxL/+dXwhNZi72tP8ypIbsNHz5p8OwygqDJuVdO8oZjESxy
-         Zx2Q==
-X-Forwarded-Encrypted: i=1; AL+hErEVfABY93PY7teUVOvcB36CReaFYvkBJ2YYsq2KQ91lVx0aEbErLnByUV/rnArURnKnCYW/17teQVtiX1UmcUM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8yHwSrD3tJ/YnqE8mIH57Ye5QS8MSVgdgxiqmzF3gyEz/JdoIT
-	wEP9CUSRVwROdpQFLhvH36qfLK+RV7+5yoy9HxPAbg3eitNre2wbmUEQ9UW3Z736ve0snDEBYcP
-	veXgWq7JWS8IUtc8BX8MFIba9GeFB5456Fh1T+hhX
-X-Gm-Gg: AZFdTZfyLHo7uUGHfqwyavrdnl5i1gjNui6yH3o3F1hVPGc9vQft28iyOyyzYW0R+bR
-	kVhVCR4BPxCny+Zh1cO6Z8/OJvqkWU6ctHebPeCWBWceW3CpfSfGgzVxTJDbl/yHczTzjTLAO71
-	0vre/bmy9rePsTL4Gv4p6p2VWvoJaq7/OjM7opvjCB9HEV8Eoc8J2M1JNfYsKiVpgUI9gAURJGO
-	QvN7ttgrIWDZjieUKry+Qq6QIuNrb4kHub1UI+fUQ4qNtWJVr8tQUrB4RxDabiu7L9OQnUnRjvz
-	fKX904sm0zwXkfvDV6O7mTVXANCP4vJGNSqkTHuAp+vFyGwW8PqQatsOp0TV4XsZQf3zgoxQxDA
-	Y03XaYvCBHVdJZy3O3QuPE1TO5A8UVhb4Vr7biqzgJTChGOuy1bPKJBiR2F+3HmyTHnYZ
-X-Received: by 2002:a17:90b:3d92:b0:3b0:91ce:672e with SMTP id
- 98e67ed59e1d1-3b41c8dc8a3mr31744288a91.17.1796078400438; Mon, 30 Nov 2026
- 14:40:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796079713; x=1796684513;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=H2aEnuEVvtpYQArUuId3hNaRGEskvA2kBnO3f6lMJLw=;
+        b=S/QpZeGvWIekqeJbDm+9RJdY+y4O7uqMENTfnfaJ/BD8gb4/dEox7SbtwswEHkDS2W
+         Y2t/FO1Kk5188SSxevrI2TW9EQi9wHjI7A6x43GoSg2b7Jcs7ViIHMo7WWjQnkxPzPbW
+         P+b2b4yBFvKjlldqGM1/lSxyxCqMCopu68nEdoPYQfNEjlkH04SWb5P612M4EOfTq+Rl
+         o4LLFslu4k62qGEBdl3DoOoNzp5hsDxewH2ZDxHeTprxmjGGFQxjEESO55J6w1paX64S
+         WFevhXVm01oxuSDUMGK3P0/5/t1XqM5L1s/6DqRRWWVwzayO6lsBqHqIa9JxQo3WKEOI
+         vkVA==
+X-Forwarded-Encrypted: i=1; AL+hErHBhTZHiIYXOsfyl/AWcyZqUx960c/yCjMikW0l9+Yc7Wyy8T6xSRgMqWj8Ltw8xv6znDlPlkxHQSfoBeibAzg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z89nK5FL8W5ElnoQKLyjUM3yIUgiwLWTecr8HXnush3LVusllNb
+	qFcWuEH2kKYFON4CNamn8XskSFipnWEHZZDQUSUwRRH8/d55COhBAx4E6sZgP8winMA=
+X-Gm-Gg: AZFdTZfxi5oY/0GiojHxLEgkm1Bumecpt78a9TePRcmE0R7To2VpeanSEd4F6J1Syjr
+	2cpIKOcxXTuD7o6dV8w85o1n23cUFEeKywdBGWJPuDLzxJfpiJqM2ZOvnWtN1xaFI10/hBe+lQD
+	xX0+ukQzfLmzBimRm1vQ4IwBabQ9OC8vw4xsMwE8JKNFa+Y88nuKbB/6kdYqeyzH03Zo7dtLgl7
+	WEhie3hgQvmrH3VI74jexQULEZqM6oa4k5679HeIVyJKY4zgy28yhqyV9vJSxDKKbthdjHC5G6C
+	+hmH50X8dFrfmRTtUudkZF8Z+CEA1rh6+doFD5Q3fCRPOzg36ebmatLl0BxbUHzE8XGRm8x3AUw
+	IzeuECJ1tfO/D+BqqInkRIgb2V9+MfBfZ/OuXPXxWT0fe8e3Vkp2x1W2+8Ah8hb/HqDuhXEq4XJ
+	ZxuOYQQsrLiju7VQh5ev5YqIhfDDZaYSGbaRtsYYOvaIjETc+xT0tY+ejKE91MCBsbM6bJQVHWb
+	MhaBTLGWs5cMlaxS0dAHA/Cv+5dNcvtK/S1ByVdGHhy1zIGmW6tkzgeNOQBnFAt6VKrdztKSIDX
+	3W7f5r2Sh+1EKAYDw3BgioI1JuwVeezFtXpPHdD3wQqZGHS5cLs6peoYMIIV0e3HB4wR4fg=
+X-Received: by 2002:a05:600c:4ecd:b0:4a3:12fb:1ef1 with SMTP id 5b1f17b1804b1-4bb8881e81cmr720620985e9.29.1796079712563;
+        Mon, 30 Nov 2026 15:01:52 -0800 (PST)
+Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba3d3679bsm222654615e9.2.2026.11.30.15.01.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 15:01:51 -0800 (PST)
+From: Christian Sagstetter <christian.sagstetter@gmail.com>
+To: Shuah Khan <shuah@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>
+Cc: Paul Walmsley <pjw@kernel.org>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-kselftest@vger.kernel.org,
+	linux-riscv@lists.infradead.org
+Subject: [PATCH] selftests: riscv: Check that hwprobe clears the value of unknown keys
+Date: Mon, 30 Nov 2026 22:51:51 +0000
+Message-ID: <20261130225324.1375872-1-christian.sagstetter@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,48 +98,62 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1791023194.git.tjdqudcks0424@naver.com> <d7e10b50556ab3b79c7132018249f6f7c608411b.1791023194.git.tjdqudcks0424@naver.com>
- <asLNxHYQ/xQ6KaWy@hallyn.com> <CAHC9VhRMCfahvx89HjSoHfyKR27swLdt2HZuM1enmoi_gxRyRg@mail.gmail.com>
- <CAJ-EccMjtVkvM5bZzUKDAPcOAKZbd1Lc59oNrW0U8m=s+4R9eg@mail.gmail.com>
- <CAHC9VhSZVo-TMR7Z9xM=ECVB5xFZhdnHK-OHpE_i=1g4dhTfNw@mail.gmail.com> <CAJ-EccMqBPQatR1m_cKikB1K-b+XTLb75zGANFk6z+rzbp3Spw@mail.gmail.com>
-In-Reply-To: <CAJ-EccMqBPQatR1m_cKikB1K-b+XTLb75zGANFk6z+rzbp3Spw@mail.gmail.com>
-From: Paul Moore <paul@paul-moore.com>
-Date: Mon, 30 Nov 2026 17:39:49 -0500
-X-Gm-Features: Aa3M54qtfjKnCTUeMRCWDw1_BvJoH7S9UuWxAlJ14an4zksQC_1w4n0F7YmRENY
-Message-ID: <CAHC9VhScpZ-Jg=ifwJmy3rz_Q+_3fQa2+K63ZkzxxyBrcRCm3Q@mail.gmail.com>
-Subject: Re: [PATCH 1/2] security: safesetid: use real GID for GID policy lookup
-To: Micah Morton <mortonm@chromium.org>
-Cc: "Serge E. Hallyn" <serge@hallyn.com>, tjdqudcks0424@naver.com, 
-	linux-security-module@vger.kernel.org, James Morris <jmorris@namei.org>, 
-	Thomas Cedeno <thomascedeno@google.com>, Shuah Khan <shuah@kernel.org>, 
-	Christian Brauner <brauner@kernel.org>, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, security@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 12:40=E2=80=AFPM Micah Morton <mortonm@chromium.org=
-> wrote:
-> > I guess it's up to you Micah.  If you want an excuse to get current on
-> > merging patches and sending pull requests to Linus this would be a
-> > good one.  However, I also understand that it can be a non-trivial
-> > amount of work for one patch (which is why I made the offer).
-> >
-> > Let me know what you would like to do; both options are fine with me.
-> > If you need some help on the administrative side, e.g. sending stuff
-> > to Linus, let me know and I'll do my best to help you out.  If you
-> > would prefer me to include this in the LSM tree, please reply with an
-> > ACK tag so I can include that in the merge.
->
-> Thank you! Yes, let's include it through the LSM tree this time and if pe=
-ople
-> continue to poke around the SafeSetID code base and send patches I'll
-> resurrect my GitHub SafeSetID repo and start handling the pull requests m=
-yself.
->
-> Acked-by: Micah Morton <mortonm@chromium.org>
+The hwprobe ABI specifies that an unknown key returns a key of -1 and a
+value of 0. The existing selftest checks the returned key and whether a
+subsequent known key is processed. It would also pass if the kernel left
+a nonzero value in the unknown entry.
 
-Sounds good.  Are you also okay with the selftest (patch 2/2)?  If so,
-can I also add your ACK to that patch?
+Set the unknown entry's value to 1 before calling hwprobe and check that
+the kernel returns (-1, 0). Report the result for the following key
+separately so a failure identifies which behavior changed.
 
---=20
-paul-moore.com
+All seven checks passed on a riscv64 QEMU guest running Debian Linux
+6.12.117. With a userspace wrapper that sets the returned value to 1,
+the original test passed and the new assertion failed.
+
+Codex identified the coverage gap, drafted the test and commit message,
+and ran the QEMU checks.
+
+Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
+---
+ tools/testing/selftests/riscv/hwprobe/hwprobe.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/tools/testing/selftests/riscv/hwprobe/hwprobe.c b/tools/testing/selftests/riscv/hwprobe/hwprobe.c
+index eca4441ee..fc5a3fe0b 100644
+--- a/tools/testing/selftests/riscv/hwprobe/hwprobe.c
++++ b/tools/testing/selftests/riscv/hwprobe/hwprobe.c
+@@ -9,7 +9,7 @@ int main(int argc, char **argv)
+ 	long out;
+ 
+ 	ksft_print_header();
+-	ksft_set_plan(6);
++	ksft_set_plan(7);
+ 
+ 	/* Fake the CPU_SET ops. */
+ 	cpus = -1;
+@@ -55,12 +55,14 @@ int main(int argc, char **argv)
+ 			 "Existing key is maintained\n");
+ 
+ 	pairs[0].key = 0x5555;
++	pairs[0].value = 1;
+ 	pairs[1].key = 1;
+ 	pairs[1].value = 0xAAAA;
+ 	out = riscv_hwprobe(pairs, 2, 0, 0, 0);
+-	ksft_test_result(out == 0 && pairs[0].key == -1 &&
+-			 pairs[1].key == 1 && pairs[1].value != 0xAAAA,
+-			 "Unknown key overwritten with -1 and doesn't block other elements\n");
++	ksft_test_result(out == 0 && pairs[0].key == -1 && pairs[0].value == 0,
++			 "Unknown key returns (-1, 0)\n");
++	ksft_test_result(out == 0 && pairs[1].key == 1 && pairs[1].value != 0xAAAA,
++			 "Unknown key does not block the next key\n");
+ 
+ 	pairs[0].key = RISCV_HWPROBE_KEY_IMA_EXT_0;
+ 	out = riscv_hwprobe(pairs, 1, 0, 0, 0);
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.53.0
+
