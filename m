@@ -1,97 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051895;
-	b=SNworjcfxi9QV2OpENEYQsFS1pck0DmOQq850r78D73O+F73i/hKjzDmcNTYIja92UV5
-	 X/r6KB2GIQi39XWEq7boleUQJS7Cax9IBTIkF8gZMGSqHUe8u5AvZNbuxPnXlLYuCTIP3
-	 xu1s661qmeAY9Qs+ijSBvvTwP/qTEsJ0vVg1l/LEMzI6ReM8s3pnExdIbTtYA7Rq7XJvR
-	 xKoIIxgvzyddg5sFZPN/UPKn9Ou1sfL4+6+/ihMWxk9K7cdZ5OK912ios7GSHqZ5rbgbx
-	 DyrRsO9VTnqvAlSEZt5HztqbaRqpVqERbOSg0lsIAG6Z+oKRgnIvNdPiFI/2pbdauxw==
+	t=1796052170;
+	b=xJjNbS5FpIefoXJXwRcCCHYRyShMMLjzxPuLimFPmdBYhyplBksoCJwaHpGBnvoDbW9G
+	 fXXjCwsdgP+C3zOhgTFz0eeR3QMK5yEyupGDmXoVeIoQmMSIjhB5RTJyP4gXzKCE+pKw9
+	 KWUXORGQJZeUFDEb4fhe2hD8mZ5Y0ujCWew2AQcMtXCjnDWLmX9rOUQHjZxZ6joSxnc/G
+	 3zvOhrzv4qbjmdC6cOVhB/BIatwKTx0I5rxWK/V5aHfPy3PY0tzbGu7L4q6rdpJpPM3qI
+	 7D9HL+niQvYTqEHmTXHcoLL8Hs9zCDBst2/y6VmV9QRN8yZgdLs2dpC1U+dkvQ2vmSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051895;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052170;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9ZMs8a/pSVQi181ivpGLwT3mNEpTEvN6AFcMte2y2wE=;
-	b=Me4JMnZuAXd2rMOKaMq/l2KgG1XD1ABc0ejk3Y2a2rAqj2qLDkKB/b0djnJ2zuQE2Um9
-	 dzqT4av+PnvRoMLdnB8mtGbwYErFJpm6yBIb8YHWdK6BCVloL2DspDXgDoWNzen2Wl0fc
-	 4I+8iIX1LKEyD6Kx8tcgzHARpYjAdMEdH9dLjGU3LSy60pSngQzHqTm1w+PJEb2spS7FX
-	 1r6rD1WxmxIm/bfeJAwbaT33tghqv2Vucm6W0Ssoh4rh0GhY9kfPa3OIJXbJsgvY5lQp3
-	 QNfpgJ4hPvI8S0S5ORdpgX/eb4VYnHsmUJDwaPB8xvhdmeBDjKu9NpYw53JFhXq4yAg==
+	bh=kdGB5rzNKvmWEe4PTuytwclBYlf2FYs/mdD7i6faPVA=;
+	b=zdKy5zBndqy4GVfcQ2vu81Dilz+wbieNmn2OI1UCQydJGANww9ZT18CUY5bbihqVr4Dj
+	 gpWjDM6X2KeRkgY7CE3uSWjmL6DbmIQFp9XUeaHJMTC25PYdZi8zp6XFiR//PINF+kCLJ
+	 TDBfRTkKC33ct2uviKoNqyNeAkBnwdjyoLA7mCvgvQZYOjgWRrLvmYipV59MtBxBqK1x6
+	 bOSDT1USsHDd8H2Q9WdzLNzqzY812fX9WM17rp8slGptF0oju8j2qWcaVewYMFq+5pDAF
+	 OEXXPkghs3TZlUcL5EwGJ5bD2+O9WaKX33fCQR8p3dWL0HbgoZcslkN9829Qxg1M4QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="JCfu/QvK";
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MoItVSve;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF5A6606A329
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 15:18:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF5A6606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 235D4606A31C;
+	Mon, 30 Nov 2026 15:22:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JCfu/QvK
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso4309145a91.0
-        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 07:18:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796051894; x=1796656694; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9ZMs8a/pSVQi181ivpGLwT3mNEpTEvN6AFcMte2y2wE=;
-        b=JCfu/QvKTEMkapZxyH1mUzjznzs2ooJpTJUG1ICOO66DzN7wkpbhL36dOkUJj2R15b
-         iRn+2FtNoxmo1G4qCSvLqy19gW4IYxj11ANSHJ/6xtk1aUN7EIP2h4ZLRh1WbNdATUJc
-         Zw3HgdWYnGdL7CBmb/zwSu/OZv9qtCoWmmZr9gQcy9ONi/XdC93x2vvTa+bk2bh7Fyof
-         GYe5J/N5mV+ZWJ33bqJgtl6tk938eXBZmGTxHS6BQk/pYcRGBf8G4xGDNsONz39qMvxh
-         aBY1wMxyJ+f4/LtW7wzHBOophI0bBzjLpC4aTzQGIzLPdQvZDS8GIbOrSONsLMRs7e4C
-         zhQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796051894; x=1796656694;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9ZMs8a/pSVQi181ivpGLwT3mNEpTEvN6AFcMte2y2wE=;
-        b=t+AcVn2f8k11GJJzSbuc+dS5grq+TABOY3GGWSP7PwYocuckQJ20S9sH4RA4bT/wJQ
-         06HXptc0luTWsbSiC0sAYDJdyy3P3Ir9cETzKXULe5ARb0phsnbtb69jN1q1dTYAj/d3
-         PXcY56dPEw9NOjZOKlmWe8ORsu1MfvckvW5swcw6bdM2I++OncEQWFdQMMHoK18MbbP2
-         L2HRC7B2Q0pGecim7S7fTiqUzNYLBiUXWfYm0IARdpKYdaQdAA1vuCf544WIg2Kq8wgv
-         lfpKBSDoRQkiAHne4PI12s6DPT2bEyMeyIxUIGbrvJVtq3gU0k5jfnIeO7MB9ourlKhM
-         GOIQ==
-X-Forwarded-Encrypted: i=1; AL+hErH1cj9mtJlQsOFXwZNGcr0We/qvyAEKX6Ss/9vPTxt1L+v15IGEE+1zcsmXxZzPMqXfo9tQf3A7Gfi0IQoqEQs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z94EVw1L0TbsGjuAzAz/liNcpHFD+M71dE+PQiHD721HGuKA0NN
-	+10a3R7sRajiG+2rzxvdpl3WUirNm1DUCi8GXEPYs9JSjcinwBIpRXBk
-X-Gm-Gg: AZFdTZdYXi4cwvRtG1upvhBrQaekhs7oIn4dhJUteUwkyW86Ki95LmVXl3PN0mnLFb7
-	eClBP6CWtojDIc3aBxZPIRLGeQwEI5NAjhPCnPBk1J+/zn50jcbU3ZYrFZ0V1sb6sU4nX/FKJnD
-	EgFLMSnnlJ0zyj9kzZzllyHPazhGlNLJAtxtnsbzNsLDSBJ6CYjLiE8vdAdvYC/X3YOqFJLKMEf
-	9F6J8k7Dat+TAYfx7MU19gFhBRgFyravqws7bLBNp6C6I96+R4pqOwYxyghnrdbEGlk42QdtZ3I
-	azzahvytedSLkE6XdMqE6CmcZK2RODX5mKIB2VvzvOh6YhVs4GZsw3JW+phTen06YEXDkDTZJYY
-	9qEzk7t9FxtYjAgXnHqjfH7gcJbyPaN3dQ+XmGU+SXLQutEG0nUX3igSnXDEIiRiWtwFhSu2hkp
-	jch2X6APArQXoUHsSXtHRfCZBPstuwarzJFtyC4McCcI/4qxp2Ra7LQ9kBpYECtmobYaNReJf3y
-	eFk+nAlBE0w2OWMzmQyJH8dNIUSzteFYLEnclu89DX7LaEyjlVqBN8UKPKIBeXJeJS/1CjK2/lL
-	P6h7LkzQqIiIRidQt+yIJFq2sdpZ9AqO8RaBYHImRW9JA4rvbHh9LJv61llmChDl4vIC4r8=
-X-Received: by 2002:a17:90b:2701:b0:3b4:184c:c20e with SMTP id 98e67ed59e1d1-3b41c7b6809mr30372029a91.4.1796051894211;
-        Mon, 30 Nov 2026 07:18:14 -0800 (PST)
-Received: from localhost (218-35-178-218.cm.dynamic.apol.com.tw. [218.35.178.218])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d97356sm54833941a91.13.2026.11.30.07.18.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:18:13 -0800 (PST)
-From: Kurt Lin <lylin1023@gmail.com>
-To: Shuah Khan <shuah@kernel.org>
-Cc: Serge Hallyn <serge@hallyn.com>,
-	"Eric W. Biederman" <ebiederm@xmission.com>,
-	Jann Horn <jannh@google.com>,
-	linux-security-module@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MoItVSve
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9351D1F00897;
+	Mon, 30 Nov 2026 15:22:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796052170;
+	bh=kdGB5rzNKvmWEe4PTuytwclBYlf2FYs/mdD7i6faPVA=;
+	h=From:To:Cc:Subject:Date;
+	b=MoItVSveJkpurVjMfy4H7Z+8ptVvM4eRVbTcfy9bkwh6Im+aL0Pkgrmr/23XLB2Fz
+	 uXEK6pQXXC7ME01bR8OrtS1QohLRKvoWnx+pSpvuU7zshxx2aMEqblV0heBXwBYQ/v
+	 4l9h0qBFHi1xOzTSZLMxNFmbcoNF1/UXLX/KFOAzyMPe7a/tQO9Gfp9a8d2S3jnSjg
+	 FfE+kv+yZkK4s0qWYkWW5ypmTydegBhG9jLWD+chENmiKSOQOjoD+w3r6LW5efSF97
+	 ZjDLD6rBay5gB35hOQMD7miuUlsmG1JW5TcRESqLVK4Nw7E6P3WeCMNx/9jgTxA5SI
+	 myAGdwqBMfx1A==
+From: SJ Park <sj@kernel.org>
+To: 
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Brendan Higgins <brendan.higgins@linux.dev>,
+	David Gow <davidgow@davidgow.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	damon@lists.linux.dev,
+	kunit-dev@googlegroups.com,
+	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] selftests/capabilities: test_execve: drop supplementary groups
-Date: Mon, 30 Nov 2026 23:18:05 +0800
-Message-ID: <20261130151806.4145762-1-lylin1023@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261111164645.260593-1-lylin1023@gmail.com>
-References: <20261111164645.260593-1-lylin1023@gmail.com>
+	linux-mm@kvack.org
+Subject: [RFC PATCH 0/3] mm/damon: treat DAMOS core filters as a primary target selection method
+Date: Mon, 30 Nov 2026 07:22:38 -0800
+Message-ID: <20261130152242.90137-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -103,9 +68,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Shuah,
+DAMOS access pattern and core filters are treated as a primary and a
+secondary target selection method, respectively.  DAMOS target regions
+are initially selected with the access pattern, and later evaluated for
+the core filters only when needed, in the middle of lower level
+operations.  DAMOS quota goal type eligible_mem_bp is ignoring the core
+filters.
 
-Gentle ping on this one. It still applies cleanly to current mainline.
+There is no real reason to treat DAMOS core filters as a secondary
+method, though.  DAMOS stats treat core filter rejections the same to
+access pattern-based rejections.  The core filters are effectively
+applied for every operation.  The duplicated handling of the filters in
+each operation only makes it easy to mistake.
 
-Thanks,
-Kurt
+Promote DAMOS core filters to a primary target selection method.  Use it
+in the central high level place that DAMOS access pattern is handled.
+One consequence of this change is the behavioral change of
+eligible_mem_bp DAMOS quota goal type.  It was ignoring core filters.
+This change makes it aware of core filters.  It is difficult to imagine
+real users that depend on the old behavior.  And the new behavior is
+more intuitive in my opinion.
+
+Remove unit tests that were too duplicated and will fail after the
+change, via patch 1.  Make the promotion via patch 2.  Clarify the
+changed eligible_mem_bp behavior on the design document, via patch 3.
+
+SJ Park (3):
+  Revert "mm/damon/tests/core-kunit: test the size charged for a
+    filter-trimmed region"
+  mm/damon/core: apply damos core filter in __damos_valid_target()
+  Docs/mm/damon/design: update node_eligible_mem_bp for changed behavior
+
+ Documentation/mm/damon/design.rst |   4 +-
+ mm/damon/core.c                   |  26 +--
+ mm/damon/tests/core-kunit.h       | 316 ------------------------------
+ 3 files changed, 17 insertions(+), 329 deletions(-)
+
+
+base-commit: 0bbbdf85abf48b019cb8dd7a6e87f0a8995fdcd2
+-- 
+2.47.3
