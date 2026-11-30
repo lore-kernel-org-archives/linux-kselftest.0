@@ -1,113 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796043972;
-	b=RbGGCXSsiLPeW75dmNVzDRMny7Q9ySL4C3LcRcP+um6SX8A/M7IlmLWCnk+0bG2T7Jak
-	 VAB3MwMxpmPS+sCrFsnc6o4zGpfTONZtS1f9FOM8vP9rE+8W44sKulS/xv9gUQaNBaAQj
-	 UpYRsjvoc9qc7E5SJ6tZ0c2quf8p/uHFr1l+1+Epi4zD6xFKgiiPV7dINshyU53qULFex
-	 0qT/p0RaSV+PIK9Jy5IV3gXHvwdQ2Xr3xwf/Vou4rPLY0/2BQ/8a7zEQStn9RmOFQfJQR
-	 mNyK/ynmEkZLEvQLWV82vzMjsvpjy5QtUo2EWmWGLM5Ue+d++q6GZfgFzf6Tvex79SA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043972;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=huhFdSXQBWuZP01UCCNWsCb5Khx4Qd9b2OsCxIGqKd4=;
-	b=WBefP/k49H/vd+OLyC80pg+jS8owjmOcXdebtGQImumJVPuVkFaUwfLsVcF0XD9x8Wv5
-	 iic8ornQ4xePLtG9qGJBQLC5cOmOETAJrL6A+sSZcmb2R1JKc2a+CmDkLGdpAa8l0DTfK
-	 VK5EvGqutGz349jPJlBfEeBdPdDGU3deiDwSM3O08ka68KJhCsz/227oZGyUowjSYRP8W
-	 PlDk4297R3e5Q75O1YhVcCvc+DPGMkddsttlt710P0/leuyh4QH3us0Iko2eWN+IZcmDK
-	 zLTxYHiWhmwj7ICKKduO3fpYXvMlggMbzGHVQy7qmaYCTmuUWDrrGOiB7GjvHaTPWtQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Weh6gSCH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.47
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010047.outbound.protection.outlook.com [52.101.201.47])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796045865;
+	b=ugrC9xzMRTZZUkLOO7c+MJNS9eVRstX9Ipq/HTBdZQSJYQOqpzpr4XUZiNjzhgA8fgOF
+	 CObyG01NsHB4Y6vH1h9B/l1dXfkqMAO/sIXmaFxSjgqMyIKQIk0FyYJlvzbubaicIq/CF
+	 Fzvlub7SLuxFjetG7gOQDYHpkEBNQwb2EJ0CBAU/OQutZE2Hk6GJneWAUEDulwJ+qklfj
+	 ppvayKl27jpu0/wsiccPigPnGEQK7hgF0qMmtZbdSHbhBezqxVp04ZbBaQVTbBdDZpdml
+	 FFLedhp+GmJ6h3wx3ERpGJDUdOyfTfFpXEpO7iqrEvCahBngjI9xBvC/EHvXFCPXI8g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045865;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=xMSgv20iyGsPNWGnSYabuIyEUyZC0zLyTPulrDEPK5I=;
+	b=jany8hVHVCeiutMendjj5Ak3JNkPjLmbzX3K2uEdtuuKq8Nf04EZlwCzKEhErmIsyFSG
+	 Lg2xG1UuctxkMCKta65J13CVm+fiXNvSnWx+BumpZpsmG1rdbwnbG0WkK1Njq7cv40KzW
+	 RMrPRmRC93Y+EWUwngUjStAnjIrGUsw9YGkqAXoLlqdtUKw93CEysaFW/cLVwvff8+t6d
+	 nL4MactNCzC3prnKSoybeBfNokpVQqBDjv2vmMeg5B1SSDuwboOApIOPGQRjAwsGi+XP6
+	 HpstGOGBTyzX3PD1/OKVi0tQm3yaFWhL0eEIV+ObxwfGp+JtsCCwqiSHcvUgCs5AeCQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HvVVr9d+;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A32606A6BA;
-	Mon, 30 Nov 2026 13:06:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9A32606A6BA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF77606A31C;
+	Mon, 30 Nov 2026 13:37:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEF77606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Weh6gSCH
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ONoiSC0cA+SSFrYx/SJ7c6hypZmXXpribui7IyPzIkXVlFXI3SX0SKy1ZvCLWHSQVArxLUdF4b25mwP5qR+j0ufQuXo/IY6FMFLIlIOkUBrbxvAIArczM76qOiJkTjwFMm9U4otLno3977aB/VIQCQRRv/6rnT80liZiAiu9ncPkUoYxTtipIyp2H4UsKkXAmOYAmOWXEroDpq++VD6xIM9X8GG6yoqoPfXS7nV/e99egF2VzCTqfpcrKnHBdJxOEbcMg7z2tHvA5Ex7VrL+P/K9cujJ560kySD3to1Fpb+rDpz2sY7tbPt5/QVJBPXEcHTKEg7NGnhdGUyih24UYQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=huhFdSXQBWuZP01UCCNWsCb5Khx4Qd9b2OsCxIGqKd4=;
- b=UsQ8Fw0rX3ByE1nvv1BTS5jFBvKeEt2f2UZopiPSGVE0wv/xRnF9bnRYfNKU9UZw1JbXJnO2IKD65z+oDGEdl85qGwwh9TopqBikXy1QBTEvPJqeJjGEQPfH23fGZcGaG6YWKDGbAJhuqhrCCsZWGWxOQkfoVfrFk0oiA0USVk2g1NV+HuCHnM95O1JrYKc/Pq6Xvv3XE+iuphSI3KjNwaY4wWn574p8hs4Wt5NjPvQGCIFnfAKWb8ajF7tXJBr8iWho7kSjs/iqhVokMWHE2I30W3XXvY5Pjqi9w1Q3hQSjETnRofxz/cRvGlfx5MClBX3G2m/EbSgMe97w35XUZw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=davemloft.net smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=huhFdSXQBWuZP01UCCNWsCb5Khx4Qd9b2OsCxIGqKd4=;
- b=Weh6gSCHe4GbaL/lQZwhZxjORJwYYfaESLh/ZUYIYTl33nBRYJHw22Y4zCNM2Bhu3CTKq0ge/hY/gmKISSy0Zz0hN4pGgRE0wYQkKFLwg5J+ri3VuB+7qzTGAfUwg3hcGw6JvYdh0SbAST+0uvR0Cl/GVcqAu0pWZYJHhKI7RvvCd0ePy5+txn/mWxDXhM/WqaHAtvX84uzvFTVQwI5T3fTrTNd+s6PuJhjEZrZGs+PVozA7mhS3dBiSRhJUqxpOrRaR4oiheCm/p3q0z+awtfKRzjknXK3w3iZzz4uE1J/HdlVHXif75GET4lIXEPsBXiWULprwGLT2C7CBC06uNg==
-Received: from MW4PR03CA0241.namprd03.prod.outlook.com (2603:10b6:303:b4::6)
- by LV8PR12MB9644.namprd12.prod.outlook.com (2603:10b6:408:296::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 13:05:58 +0000
-Received: from CO1PEPF00018869.namprd03.prod.outlook.com
- (2603:10b6:303:b4:cafe::69) by MW4PR03CA0241.outlook.office365.com
- (2603:10b6:303:b4::6) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 13:05:57 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- CO1PEPF00018869.mail.protection.outlook.com (10.167.249.154) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 13:05:57 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 05:05:35 -0800
-Received: from tuxedo.docsis.vodafone.cz (10.126.230.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 05:05:27 -0800
-From: Petr Machata <petrm@nvidia.com>
-To: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
-	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-	<netdev@vger.kernel.org>
-CC: Andrew Lunn <andrew+netdev@lunn.ch>, Nikolay Aleksandrov
-	<razor@blackwall.org>, <bridge@lists.linux.dev>, Ido Schimmel
-	<idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>, Andy Roulin
-	<aroulin@nvidia.com>, <mlxsw@nvidia.com>, Shuah Khan <shuah@kernel.org>,
-	<linux-kselftest@vger.kernel.org>
-Subject: [PATCH net-next v2 13/13] selftests: net: Add a test for port ID in FDB notifications
-Date: Mon, 30 Nov 2026 14:03:29 +0100
-Message-ID: <d31f15a3f8e54b84954afad7d57178086d1c9a49.1796041491.git.petrm@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796041491.git.petrm@nvidia.com>
-References: <cover.1796041491.git.petrm@nvidia.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HvVVr9d+
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDYmKS2018973;
+	Mon, 30 Nov 2026 13:36:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=xMSgv20iyGsPNWGnSYabuIyEUyZC0z
+	LyTPulrDEPK5I=; b=HvVVr9d+zZEpWmpN+ua/Mb0wxZZ7oMa/zn2YWRaerp1wVm
+	eZqUPp8+FsnW6gdlpQulqGNxvzMEms7iQGFcOLoKc85KlLaAT+o3oSZ8+9Z8uz6c
+	CanMosJkZ5ymweSQMTukppyyw0UU5G2kOhsldKA4PZeKNNv2KfYfPidnbhw2uuow
+	6t0BmzaoaI9Zi3N+WujsWJ3iYdrAF7W3Rp61Hpi4vuu17ydkShBLRn3HfNgslapU
+	mY60LJOXXsyj6qBdVHwGu7kEm01hCrfHr71V0zLrOe0Aj6GW+fOcrLvf/prtmi1u
+	bjwfesFXrblVeppAjIqqaS8lJq7auJzZf9RP/uxQ==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchfq5d-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 13:36:56 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDJXUh3530555;
+	Mon, 30 Nov 2026 13:36:55 GMT
+Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvd5ac-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 13:36:55 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUDareC45154596
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 13:36:53 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 489BF2004B;
+	Mon, 30 Nov 2026 13:36:53 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8683A20040;
+	Mon, 30 Nov 2026 13:36:52 +0000 (GMT)
+Received: from osiris (unknown [9.111.45.38])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon, 30 Nov 2026 13:36:52 +0000 (GMT)
+Date: Mon, 30 Nov 2026 14:36:51 +0100
+From: Steffen Eiden <seiden@linux.ibm.com>
+To: Dan Carpenter <dan@pereq.eu>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Rusty Russell <rusty@rustcorp.com.au>,
+        Marcelo Tosatti <mtosatti@redhat.com>,
+        James Morse <james.morse@arm.com>, Sebastian Ott <sebott@redhat.com>,
+        Eric Auger <eric.auger@redhat.com>,
+        Paolo Bonzini <pbonzini@redhat.com>,
+        Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
+        Karthik Bhargavan <karthik@pereq.eu>,
+        =?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
+        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-kselftest@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 3/9] KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1
+ when resetting a vcpu
+Message-ID: <20261130133651.20600-A-seiden@linux.ibm.com>
+References: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
+ <20261130-double_exception_v3-v3-3-864856664b26@pereq.eu>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -117,411 +107,102 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail201.nvidia.com (10.129.68.8) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PEPF00018869:EE_|LV8PR12MB9644:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2880333e-137c-4d02-4dfd-08df4ee2ac97
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003|261009223027099003|22082099003|18002099003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	wAeaKX66BppREw/kD1zt0tXnR8moh/H63XqTgAueVH3CQB1oCT3wude6nR7afVHk9nWrLXfod3BA9f+aMRt3FLP4sQep/0tQF8sw8y28gV0lrs7qb1R9sNUcxOMYGm0ZaJV0MGI0mLC+uPw7igbWUB/XVmNn0+v7Tl58W99wNxro4y5E5XpEm17E/shs5QJEyGA64o0s88YkVQESyGU2rbl/LhEpwEUHBb6YBq9Rs8FSZyR+qekLUcHL0GOcE3zKXVmwkBkB18L6bTpNco4bNDf/a7/bhhFALAJNNx3jTWg9qqDjzT2ZWnxcX/LQ2QtJC5bfDQkHA71P9XDCy8L5LC+a2IvqIu5E/3ctHOrrMMCtGKfBV2HbOf9WOra6NqrqPNPnfXNsc4XkH74pvh5A+zWowFD5avEVA3xU4q1++3JcaFfiPOw0W4wZfB4dVzow5tnoMrbjX9NGJs06C6YR/lwBYqu6bEK8IuuMgxPry5WXeaXLmE09tAwDTXwkpqXMhxbgwiptUxR8t+/GW/ZaVzkJyGy4+0IZfG5aEQravfTDOSGFS7bvIZXVZGTKIsvZ7DlOCtHnFMid6sG4MMghuagZc+iDCS1zn0r/JOalluKJZZDGB3QysFty9ZtT1plM8IhJrJwGd6LTKyHGFaeUloQ4b3Saq6PDfIkd6wNuBQ9OavaA4W/mEjKjeT5wNnf5B/nbS7y+HNAmTc4zfhlhJw==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	EEm6B04XPmvT1V5Gq7k1L7IutyEbzN4zQHdE1v1SfUGRZCVtLTO6dcAOJ/Hk48ZbB+jjPaE5MU2PD+CRfznF+IMvaO0Q9TkN3ZCERLjg8kMh6Gf3eRSFs0QryBLHcwUs1MQ5E2vCOF/KmTA7XY4Qtu72ZhIax4ftzL0VvMnCWpuwck+qee5wWDxvQCVrSitObIUnMA603m4O2jiOTB5ylUBrxfcd81ewXiun1ToHa9cFXCBhUC0DO4cTHpoYXdZxdp6i7dgJfIFwM/4y5MI/8+vlMwvlL2w3iMO1oIb9WLgZsEBZWhTb6rwtJ0jjb4721Cva+oht/ucER+P2Flh3cTdROvaPcuHw0elpLxVMEwxNJEC9rMsiUkzWf+wSvy6fi9wSNHXgKMnGDlLar47zR5jS6fgpW2cXLog40x8oTro1YXq4BvIZ3dE3iv7ajcpW
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:05:57.4057
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2880333e-137c-4d02-4dfd-08df4ee2ac97
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CO1PEPF00018869.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9644
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-double_exception_v3-v3-3-864856664b26@pereq.eu>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1NCBTYWx0ZWRfX80MUzUowDjHe
+ LZ71+CEEcemlR9I3y/VjqHQpAIM1YGAdZncDArmQPWya2qpaXbTFaWJtcug05mAcYQCDv4QIYxh
+ 3BiFS9nz5/U31h0KnkAlRQMpkdtXPzXnO4Xk+RUHMg9mqEnbETww5x0lBMuS6Qp7Wpfv0Lvqs+b
+ V1S606Gkjg+AMw0PrWY8QoPZZ5J0krYvujoNBJd98F4l6aSf6t7+rKar+s9Gz+zbolP1bNXq4XA
+ rwKa0xIrDY2F+budK5yJARcWZk08+rW7m77S8wCndxzhCGlGNiqVw5HYnoeu0ZoxElqb48yZHjQ
+ ZKDeaTZVJoJUZ4WI+stNwEAkxjYaYOCBWlFPNmqkWcTb20cKtmI7ic5n3BlfwJs96YWIMOo2CTs
+ T50kfXmofWyJsWumhhCtCje3O7Wvn6p2M3y0tUbp7g+KF72h4v69S7D0AsKnLHA8f+PzdBCIBmz
+ rVy3sqLDg+ECtetbbbg==
+X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b0d7bf8 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
+ a=9T-HPDOZAAAA:8 a=VnNF1IyMAAAA:8 a=Y_BKMlB-fZUQ_cezbhMA:9 a=CjuIK1q_8ugA:10
+ a=PONNgiUjRR_v8ZwuZ4b9:22
+X-Proofpoint-ORIG-GUID: zFp-XZuYBSfCNuuNdSlYbtMfeLuGdjZD
+X-Proofpoint-GUID: Z3zduYZApmYDD_96lR0stCW29YHQgZaz
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1NCBTYWx0ZWRfX7oOkvGhNl6NW
+ +kyqX5nJGgpJzBP7yGOXJT0xZGPJ3GaU0ioJfG4dYZtcZQ1npvzcvum6olLuPlA54RBOX1fjpvU
+ zL45cTF8GhFAYGE9AcSYL07HLdE74ns=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1011
+ adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300054
 
-Add a test that checks that RTM_NEWNEIGH and RTM_DELNEIGH notifications
-for FDB entries carry the netlink port ID of the requester in nlmsg_pid.
+On Mon, Nov 30, 2026 at 11:48:15AM +0300, Dan Carpenter wrote:
+> Resetting a vcpu keeps the old values of SP_EL1, ELR_EL1 and SPSR_EL1.
+> Commit e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
+> changed the reset to only clear the general purpose registers, SP, PC
+> and PSTATE, and later commits moved these three registers to the system
+> register array without a reset value.  Commit 85d703746154 ("KVM: arm64:
+> Fully zero the vcpu state on reset") fixed the FP registers and the
+> 32-bit SPSRs the same commit missed, but not these three.
+> 
+> The impact is that the guest that boots next can read the previous
+> kernel's stack pointer and exception return address.  KVM_GET_ONE_REG
+> also returns the old values to userspace, and a rebooted VM doesn't
+> start in the same state as a new one.
+> 
+> Zero them in kvm_reset_vcpu_core(), which pkvm_reset_vcpu() also uses
+> when a protected vcpu is turned on with PSCI CPU_ON.
+> 
+> Fixes: e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
+> Fixes: 9d4ec80be2eb ("KVM: arm64: Handle PSCI calls for protected VMs at EL2")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Dan Carpenter <dan@pereq.eu>
 
-A listener socket subscribed to the neighbour group receives the
-notifications, while two separate requester sockets, A and B, make the
-changes. Entries are added through A, replaced through B and deleted
-through A, and the port ID seen by the listener is compared to that of the
-socket that made the particular change. The following cases are covered:
+Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
+> ---
+> v3: Suzuki K Poulose pointed out this should be done in
+>     kvm_reset_vcpu_core() instead of kvm_reset_vcpu().
+> v2: new patch
+> ---
+>  arch/arm64/include/asm/kvm_emulate.h | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
+> index 2d7c82cfb8a4..a40f434b64f0 100644
+> --- a/arch/arm64/include/asm/kvm_emulate.h
+> +++ b/arch/arm64/include/asm/kvm_emulate.h
+> @@ -777,6 +777,9 @@ static inline void kvm_reset_fpsimd(struct kvm_vcpu *vcpu)
+>  /* Reset a vcpu's core registers. */
+>  static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
+>  {
+> +	/* NULL on s390 */
 
-- bridge: a bridge port (NTF_MASTER) and the bridge device itself
-  (NTF_SELF), including a bridge with VLAN filtering, where one request
-  results in several notifications
-- VXLAN, including replacing the remote
-- macvlan, which does not send notifications by itself and thus exercises
-  the generic fallback in rtnetlink
-- bulk delete (flush) of bridge and VXLAN entries
-- bridge entries learned from traffic, which are not a result of a request
-  and should carry a port ID of zero
+You can drop this comment. This will be wrong in the near future.
 
-The test needs CONFIG_PACKET to send the frame that is learned.
-
-fdb_notify.sh already covers some of the same device setups (bridge, VXLAN,
-macvlan), but it checks for duplicate notifications and cannot check the
-port ID, as the broadly available tools do not show nlmsg_pid. One option
-would be to capture bridge monitor run with strace and parse out key tells.
-But that felt like too much of an ugly hack. Another option considered was
-netlink capture (nlmon plus tshark), which would add further tool
-dependencies, and then, a capture does not say which socket a message was
-sent through, which is needed to tell the requester's port ID from someone
-else's.
-
-Python with YNL, which the selftests already have, can read nlmsg_pid and
-compare it to the requester's socket directly. So instead of extending /
-consolidating with fdb_notify.sh, a new test was written.
-
-Signed-off-by: Petr Machata <petrm@nvidia.com>
-Reviewed-by: Nikolay Aleksandrov <razor@blackwall.org>
----
-CC: Shuah Khan <shuah@kernel.org>
-CC: linux-kselftest@vger.kernel.org
-
- tools/testing/selftests/net/Makefile          |   1 +
- tools/testing/selftests/net/config            |   1 +
- .../selftests/net/fdb_notify_portid.py        | 297 ++++++++++++++++++
- 3 files changed, 299 insertions(+)
- create mode 100755 tools/testing/selftests/net/fdb_notify_portid.py
-
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index fb0a64662053..fafe30367243 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -35,6 +35,7 @@ TEST_PROGS := \
- 	fcnal-other.sh \
- 	fdb_flush.sh \
- 	fdb_notify.sh \
-+	fdb_notify_portid.py \
- 	fib-onlink-tests.sh \
- 	fib_nexthop_multiprefix.sh \
- 	fib_nexthop_nongw.sh \
-diff --git a/tools/testing/selftests/net/config b/tools/testing/selftests/net/config
-index dab62cdfa27b..18dfb45fb914 100644
---- a/tools/testing/selftests/net/config
-+++ b/tools/testing/selftests/net/config
-@@ -126,6 +126,7 @@ CONFIG_NFT_COMPAT=m
- CONFIG_NFT_NAT=m
- CONFIG_NUMA=y
- CONFIG_OPENVSWITCH=m
-+CONFIG_PACKET=y
- CONFIG_PAGE_POOL_STATS=y
- CONFIG_PSAMPLE=m
- CONFIG_RPS=y
-diff --git a/tools/testing/selftests/net/fdb_notify_portid.py b/tools/testing/selftests/net/fdb_notify_portid.py
-new file mode 100755
-index 000000000000..b7b398aa8040
---- /dev/null
-+++ b/tools/testing/selftests/net/fdb_notify_portid.py
-@@ -0,0 +1,297 @@
-+#!/usr/bin/env python3
-+# SPDX-License-Identifier: GPL-2.0
-+
-+"""
-+Check that FDB notifications carry the netlink port ID of the requester in
-+nlmsg_pid. A listener socket subscribed to the neighbour group receives the
-+notifications, while separate requester sockets make the changes. The port ID
-+the listener sees is expected to match that of the requester socket.
-+"""
-+
-+import socket
-+import struct
-+from collections import namedtuple
-+
-+from lib.py import ksft_run, ksft_exit, ksft_eq, ksft_ne, ksft_true
-+from lib.py import ksft_busy_wait
-+from lib.py import ip, tool
-+from lib.py import NetNS, NetNSEnter
-+from lib.py import Netlink, RtnlNeighFamily
-+
-+RTM_NEWNEIGH = 28
-+RTM_DELNEIGH = 29
-+
-+NTF_SELF = 0x02
-+NTF_MASTER = 0x04
-+
-+NUD_NOARP = 0x40
-+NUD_PERMANENT = 0x80
-+
-+ETH_P_EXP1 = 0x88b5  # Local Experimental EtherType 1
-+
-+Ntf = namedtuple("Ntf", "type portid addr")
-+
-+
-+class Env:
-+    """The listener socket, the two requester sockets A and B, and the
-+    netlink port IDs of the latter. All sockets live in the given netns."""
-+
-+    @staticmethod
-+    def _socket(ns):
-+        with NetNSEnter(ns):
-+            rtnl = RtnlNeighFamily()
-+        return rtnl
-+
-+    def __init__(self, ns):
-+        self.ns = str(ns)
-+
-+        self.listener = self._socket(ns)
-+        self.listener.include_raw = True
-+        self.listener.ntf_subscribe("rtnlgrp-neigh")
-+
-+        self.a = self._socket(ns)
-+        self.a.sock.bind((0, 0))
-+
-+        self.b = self._socket(ns)
-+        self.b.sock.bind((0, 0))
-+
-+        self.portids = {self.a: self.a.sock.getsockname()[0],
-+                        self.b: self.b.sock.getsockname()[0]}
-+
-+        ksft_ne(self.portids[self.a], self.portids[self.b])
-+        ksft_ne(self.portids[self.a], 0)
-+
-+    def ifindex(self, name):
-+        """Look up the ifindex of a device in the test netns."""
-+        with NetNSEnter(self.ns):
-+            return socket.if_nametoindex(name)
-+
-+    def ntfs(self):
-+        """Return the bridge-family notifications received by the listener."""
-+        self.listener.check_ntf()
-+        ntfs = []
-+        while self.listener.async_msg_queue.qsize() > 0:
-+            msg = self.listener.async_msg_queue.get()
-+            if msg['msg']['ndm-family'] == socket.AF_BRIDGE:
-+                ntfs.append(Ntf(msg['raw'].nl_type, msg['raw'].nl_portid,
-+                                msg['msg']['lladdr']))
-+        return ntfs
-+
-+    def check_ntfs(self, nl_type, addr, requester, count=1):
-+        """Expect count notifications for addr, all from the requester."""
-+        portids = [n.portid for n in self.ntfs()
-+                   if n.type == nl_type and n.addr == addr]
-+        ksft_eq(portids, [self.portids[requester]] * count,
-+                f"nlmsg_pid of {addr} notifications")
-+
-+
-+def fdb_req(ifindex, ndm_flags, attrs):
-+    """Build an AF_BRIDGE neighbour request with the given attributes."""
-+    return {'ndm-family': socket.AF_BRIDGE, 'ndm-ifindex': ifindex,
-+            'ndm-flags': ndm_flags, **attrs}
-+
-+
-+def test_msg(env, sock, message, message_type,
-+             ifindex, addr, ndm_flags, flags, count, attrs):
-+    """Send one request through SOCK, and expect COUNT notifications of
-+    MESSAGE_TYPE about ADDR carrying the port ID of SOCK."""
-+    # pylint: disable=too-many-arguments,too-many-positional-arguments
-+    req = fdb_req(ifindex, ndm_flags, attrs | {"lladdr": addr})
-+    sock.do(message, req, flags)
-+    env.check_ntfs(message_type, addr, sock, count)
-+
-+
-+def add_replace_del(env, ifname, addr, ndm_flags, *, add, rep, dlt, count=1):
-+    """Add an entry through socket A, replace it through B, delete through A.
-+    ADD, REP and DLT are the attributes of the respective requests. If REP is
-+    None, the replace step is skipped."""
-+    # pylint: disable=too-many-arguments
-+    ifindex = env.ifindex(ifname)
-+
-+    test_msg(env, env.a, 'newneigh', RTM_NEWNEIGH, ifindex, addr, ndm_flags,
-+             flags=[Netlink.NLM_F_CREATE | Netlink.NLM_F_EXCL],
-+             count=count, attrs=add)
-+
-+    if rep is not None:
-+        test_msg(env, env.b, 'newneigh', RTM_NEWNEIGH, ifindex, addr, ndm_flags,
-+                 flags=[Netlink.NLM_F_CREATE | Netlink.NLM_F_REPLACE],
-+                 count=count, attrs=rep)
-+
-+    test_msg(env, env.a, 'delneigh', RTM_DELNEIGH, ifindex, addr, ndm_flags,
-+             flags=[],
-+             count=count, attrs=dlt)
-+
-+
-+def flush(env, ifname, addrs, add, dlt):
-+    """Flush all permanent entries through socket A, and check that all the
-+    notifications carry the port ID."""
-+
-+    ifindex = env.ifindex(ifname)
-+
-+    for addr in addrs:
-+        attrs = add | {"ndm-state": NUD_PERMANENT,
-+                       "lladdr": addr}
-+        env.a.do('newneigh', fdb_req(ifindex, NTF_SELF, attrs),
-+                 flags=[Netlink.NLM_F_CREATE | Netlink.NLM_F_EXCL])
-+
-+    env.ntfs()
-+
-+    attrs = dlt | {'ndm-state': NUD_PERMANENT,
-+                   'ndm-state-mask': NUD_PERMANENT}
-+    env.a.do('delneigh', fdb_req(ifindex, NTF_SELF, attrs),
-+             flags=[Netlink.NLM_F_BULK])
-+
-+    ntfs = [n for n in env.ntfs() if n.type == RTM_DELNEIGH]
-+
-+    ksft_true({n.addr for n in ntfs} >= set(addrs),
-+              "Flush did not notify about all the entries")
-+    ksft_eq({n.portid for n in ntfs}, {env.portids[env.a]},
-+            "nlmsg_pid of flush notifications")
-+
-+
-+def test_bridge() -> None:
-+    """Bridge port and bridge device entries: add, replace, delete."""
-+    with NetNS() as ns:
-+        env = Env(ns)
-+
-+        ip("link add br0 up type bridge vlan_default_pvid 0", ns=ns)
-+        ip("link add d0 up type dummy", ns=ns)
-+        ip("link set dev d0 master br0", ns=ns)
-+
-+        add_replace_del(env, "d0", "00:11:22:33:44:01", NTF_MASTER,
-+                        add={"ndm-state": NUD_PERMANENT},
-+                        rep={"ndm-state": NUD_NOARP},
-+                        dlt={})
-+
-+        add_replace_del(env, "br0", "00:11:22:33:44:02", NTF_SELF,
-+                        add={"ndm-state": NUD_PERMANENT},
-+                        rep=None,
-+                        dlt={})
-+
-+
-+def test_bridge_vlan() -> None:
-+    """Without a VID given, an entry is added and deleted in every VLAN."""
-+    with NetNS() as ns:
-+        env = Env(ns)
-+
-+        ip("link add br0 up type bridge vlan_filtering 1 vlan_default_pvid 0",
-+           ns=ns)
-+        ip("link add d0 up type dummy", ns=ns)
-+        ip("link set dev d0 master br0", ns=ns)
-+
-+        tool("bridge", "vlan add dev d0 vid 10", ns=ns)
-+        tool("bridge", "vlan add dev d0 vid 20", ns=ns)
-+
-+        # Three notifications: for VID 10 and 20, and for the entry
-+        # without VLAN.
-+        add_replace_del(env, "d0", "00:11:22:33:44:03", NTF_MASTER, count=3,
-+                        add={"ndm-state": NUD_PERMANENT},
-+                        rep=None,
-+                        dlt={})
-+
-+
-+def test_bridge_flush() -> None:
-+    """Bulk delete of bridge entries."""
-+    with NetNS() as ns:
-+        env = Env(ns)
-+        ip("link add br0 up type bridge vlan_default_pvid 0", ns=ns)
-+        ip("link add d0 up type dummy", ns=ns)
-+        ip("link set dev d0 master br0", ns=ns)
-+
-+        flush(env, "br0", ["00:11:22:33:44:10",
-+                           "00:11:22:33:44:11",
-+                           "00:11:22:33:44:12"],
-+              add={},
-+              dlt={})
-+
-+
-+def test_bridge_learned() -> None:
-+    """Entries that are not a result of a request carry port ID of zero."""
-+    with NetNS() as ns:
-+        env = Env(ns)
-+        ip("link add br0 up type bridge", ns=ns)
-+        ip("link add v0 up type veth peer name v1", ns=ns)
-+        ip("link set dev v0 master br0", ns=ns)
-+        ip("link set dev v1 up", ns=ns)
-+
-+        addr = "00:11:22:33:44:31"
-+        frame = (b"\xff" * 6 + bytes.fromhex(addr.replace(":", "")) +
-+                 struct.pack("!H", ETH_P_EXP1) + b"\0" * 46)
-+        with NetNSEnter(env.ns):
-+            tx = socket.socket(socket.AF_PACKET, socket.SOCK_RAW)
-+            tx.bind(("v1", 0))
-+
-+        portids = []
-+
-+        def learned():
-+            nonlocal portids
-+            tx.send(frame)
-+            portids = [n.portid for n in env.ntfs()
-+                       if n.type == RTM_NEWNEIGH and n.addr == addr]
-+            return portids != []
-+
-+        # Keep sending until the entry is learned: a frame that
-+        # arrives while the bridge port is not yet up is dropped
-+        # without triggering learning. Once the entry exists, repeated
-+        # frames only refresh it and do not generate notifications.
-+        ksft_busy_wait(learned, deadline=2)
-+
-+        ksft_eq(portids, [0], "nlmsg_pid of learned entry")
-+
-+
-+def test_vxlan() -> None:
-+    """VXLAN entries: add, replace the remote, delete."""
-+    with NetNS() as ns:
-+        env = Env(ns)
-+        ip("link add vx0 up type vxlan id 2000 dstport 4789", ns=ns)
-+
-+        add_replace_del(env, "vx0", "00:11:22:33:44:41", NTF_SELF,
-+                        add={"dst": "192.0.2.1", "ndm-state": NUD_PERMANENT},
-+                        rep={"dst": "192.0.2.2", "ndm-state": NUD_PERMANENT},
-+                        dlt={"dst": "192.0.2.2"})
-+
-+
-+def test_vxlan_flush() -> None:
-+    """Bulk delete of VXLAN entries."""
-+    with NetNS() as ns:
-+        env = Env(ns)
-+        ip("link add vx0 up type vxlan id 2000 dstport 4789", ns=ns)
-+
-+        flush(env, "vx0", ["00:11:22:33:44:50",
-+                           "00:11:22:33:44:51",
-+                           "00:11:22:33:44:52"],
-+              add={"dst": "192.0.2.1"},
-+              dlt={"dst": "192.0.2.1"})
-+
-+
-+def test_macvlan() -> None:
-+    """The notifications for macvlan, which does not notify by itself, are
-+    sent by the generic code in rtnetlink."""
-+    with NetNS() as ns:
-+        env = Env(ns)
-+        ip("link add dd up type dummy", ns=ns)
-+        ip("link add mv0 up link dd type macvlan mode passthru", ns=ns)
-+
-+        # macvlan does not support replace.
-+        add_replace_del(env, "mv0", "00:11:22:33:44:61", NTF_SELF,
-+                        add={"ndm-state": NUD_PERMANENT},
-+                        rep=None,
-+                        dlt={})
-+
-+
-+def main() -> None:
-+    """Run all the tests."""
-+    ksft_run([
-+        test_bridge,
-+        test_bridge_vlan,
-+        test_bridge_flush,
-+        test_bridge_learned,
-+        test_vxlan,
-+        test_vxlan_flush,
-+        test_macvlan,
-+    ])
-+    ksft_exit()
-+
-+
-+if __name__ == "__main__":
-+    main()
--- 
-2.56.1
+> +	u64 *elr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, ELR_EL1);
+> +	u64 *spsr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, SPSR_EL1);
+>  	u32 pstate;
+>  
+>  	if (vcpu_el1_is_32bit(vcpu))
+> @@ -790,6 +793,11 @@ static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
+>  	memset(vcpu_gp_regs(vcpu), 0, sizeof(vcpu_gp_regs(vcpu)));
+>  	*vcpu_pc(vcpu) = 0;
+>  	*vcpu_sp_el0(vcpu) = 0;
+> +	*vcpu_sp_el1(vcpu) = 0;
+> +	if (elr_el1)
+> +		*elr_el1 = 0;
+> +	if (spsr_el1)
+> +		*spsr_el1 = 0;
+>  	kvm_reset_fpsimd(vcpu);
+>  	vcpu->arch.ctxt.spsr_abt = 0;
+>  	vcpu->arch.ctxt.spsr_und = 0;
+> 
+> -- 
+> 2.53.0
+>
+	Steffen
 
