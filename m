@@ -1,97 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006405;
-	b=E4v//AKMsHTZeg4HXMyd4TRfAgSzSa35Ls9EloezM5ewnKq/kxNUAy2U9rw6dM0v9kOH
-	 Kb8jFMKUjI5/8Y6MmxbFx+f8AKhjl9qeRcdTbuHTb6x9FVwQyv6UnZLwByMNsJe4BMIMO
-	 3mZvFPwBM3FoS21g1vOaFBLJ+TdcERFXXhzHTmJfwRQAW+WLxM5MrKZlOjl8wNXH4f3DC
-	 5KFTG+iDMSshTnw7/JMa29IP8TjpFxN7dT/zxF/F+ONBt6DKLWibnv90ABbPfH5C3gcWy
-	 7nFg+7Zw5SFKyxSo2BTIA4wbqWY9zuPWUx5oiL6NLxWAcoAnUCu0hjvtNQzEZLpDaGg==
+	t=1796008958;
+	b=dcwcyUDCBgtKWA8bpO6WoUig9knbwH10awIl04ycT7hu6bbMP+719sraaeaCxZlmxLGy
+	 xyZrmDeqhdXvhHzYCftsRlekaFNS5zqk+l3eFChR/AFkdsL3Us+4Dlfmu/5vOr5HJfTXL
+	 73FtJ67kRaS7AIWyUYLJRan5SKDBLZr/pjpcFYoCzOIOC48Oc85f/AX66C0CHYGcFj6F1
+	 85yjvTkCdhA5nwDMM76iKKUMITQZ7VA6yuDys7JT11Mq7J870NnBIN/9CO3aP6cj88n6N
+	 qh8gaPJqHzd2bEBWq11ZO3dCZta78VcUEIs/pKOdTdsSjVJUoQj87YNs71Yqd3xuW5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796008958;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YnqLPBYSHIdmSaI2go5jI/B3ejQ4sLkwp9ne5lKcVVg=;
-	b=hxlDV2dZ723KlOg0ggpwo7HA0ykoRQ0vHq5o1+lUq8SoHIVVZc8DZ5k/jmjJdv+8PPAP
-	 amT+Xka+K3et5Ze7l6yl9IwD7CyQgMP+6rrD/V0g19tdpZ7x9izp3Ok7BVYhL+f78Z98L
-	 fknoCiLppELSXQpuQWIerDoBKwVAjsYOShPU5azVjCJbZ4pGq1v6eL0QNaxkPYh1KJ8KW
-	 JEMGSmmXYGTpKL1R8aMK3KgjInFGOEtDaGHNlDeCwBIyyNrfhxo+kp2NyOWNkXaQMW4TV
-	 4VDblxGBA10Y7xg1eQXHCJICko4uvuKCVYaX1Z2SSQurh5c7UW7mvV7nk14fATR8wBQ==
+	bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
+	b=sV2qxsCfd9maGQ2p2qg521IQETNSB9c6nIsJ1kECtEKMqOvuEsQ1Z03BusZzy2IICPxP
+	 m+MR0ARohwNra/Zqv3klGBd4Y3d/44bUzvN+EtofTyyfTPm+sblg/QOds+YFJuGS2f9Cy
+	 HbvoNNLiyWMDjK+xDcsxn6zDnRRWAyz8mDH5phb1BKYbQAHvqVjvWbvrLXijr5LkkKrfJ
+	 kubC4v3xuFI/EfyUKJm/LyY45GU2TIlZ3ngoVSsIdE6a6BHYlZHerMCpAbMrMfBT9UY/6
+	 RtyznEArJY8D/ddewBBXndKXdppaf0SVxODvcPMZT1b4RPADzDRy/UgUuUpy2+WeKSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mGdy8Nqx;
-	arc=none smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrKttf7x;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED5B606A329
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 02:40:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ED5B606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9113A606A32F
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 03:22:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9113A606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mGdy8Nqx
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-862a5b64755so5555536a34.2
-        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 18:40:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrKttf7x
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so5882154f8f.3
+        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 19:22:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796006404; x=1796611204; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796008957; x=1796613757; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YnqLPBYSHIdmSaI2go5jI/B3ejQ4sLkwp9ne5lKcVVg=;
-        b=mGdy8Nqxqeq2zwb5X919NLbe885Mo+r8mWSjwOt0nRHVHmCRKo8CfLBe9ACqaPbwQw
-         MQSGFzyggE75wMzO9PK0IV6i5b0pZco6yrCrWuk9c7hM/YuotlQZruJ4+uGCXrTYB84S
-         jAR3ZdqRnL9c+mPKqMNUWR+p0x9oQwuHcX3uA14ZzqoOTiCZsc8cNluGVo7Z3/bsPJYS
-         TO4BYbpQk3zk/Kh0s68N1kvIOHZcJUXMwWQNYULD/Q68gLL4kUEpI+CamvyhjpBWGPOO
-         vYRo9gxzE1Fq7Ak07KPRYbsAD48v/jBpc+YagCR/nWwTNE1UZnqimPpJV0TcXAAN8QLy
-         jo1A==
+        bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
+        b=jrKttf7x7cV9JNzjDfywxC/Rxt+m+NNhjdiX212Q/Col9lgWHqnjZftI/BG45OeT42
+         5gZpip5kpTiDaxFwLSo4spHDdCIKd6vFqHjTw4Ggg10+3GQGfJkPk63zBjgfjMvTZoA5
+         tsYGoldVCvE1PrWCX5vzDHVorvXPJc/7C7L994PExWlG/5CuLyshfG4CPnXa0YaD3PN2
+         UhaJFfZ81dfe1PRmd4SsWRomrbnX68ucaZsdFRFmaSqZ2Q3p+cj//6ZSUoxlbZm5rDKv
+         r1qQnRzBcFEhI2YdoO6sOqHJ2CxwKu5sRlBqfvLtVX5YEwUaDxQ8xMjogFJNYUMVoips
+         YpuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796006404; x=1796611204;
+        d=1e100.net; s=20260707; t=1796008957; x=1796613757;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YnqLPBYSHIdmSaI2go5jI/B3ejQ4sLkwp9ne5lKcVVg=;
-        b=FeLWdZlit12tNQRXj5jNXLSOiFj1C9Fh2VopmGCetH3ZsJPxx43KeUY8t4qMpU0ETT
-         3RSl+GhKkyD8Vu60kq5BzzK32Yals8nM1fiGWtn7YVsBxE6Ekg8jG8KFYAEJbP6V70YU
-         hcJKRgha9mHFY2yyeapyOubS8G2u4OhE8vndOVn6SXbRv0Czu9eQgntKM6xG3rt7j9f6
-         lcQnvNekukfuaFEYRlH6DG9Xbb9dYk5OwANMP9Ekr1Xw8CVlTeGzNjgxKU2ZL4ZLjNYt
-         aThVNUCTo4WwAyh4IOhkJCqbZALJNQgnhZ1/Z5ZLlyQ7x3S5Jsdtcq/ngPtT2f6ypX0d
-         IV8w==
-X-Forwarded-Encrypted: i=1; AL+hErEMAf01krQvQe6WPf6gFnGo5bQIBp9eSQfQefye2AyiwzLAnznHJodGPWsnOMl2kKPCBzInsnSH3jRv+Cm8XSk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8DR3JaxgkEmU45UHqRrbLRPeazEX5lFRqayMLAgZsPR4F+TLsk
-	tLG6xqwUOEvhSskhnYWwktkCj0b/gbBL5HR8/BqYv/W4nPqS+tG8Bn5r
-X-Gm-Gg: AZFdTZdL+elAWLK+18+mslEYzSV41DkRdv+tgOg8VAGWzwGgKwPr+NtKKavtYN5uIER
-	wpqe646w3QFrzzMk0/oW8l6hIQGoXkm0hLib90ayKrjrnoa1fpoDLkn2wtBHRK+pY4RwtF9XAlH
-	Z6j+JAeHWPw1aauxfk8OInIEQuto7ltNYdZl/ko0f5h5+bzgxZaYZrKJa2SJ8YsNU4MUv/LgydS
-	sdvTQdMCZHO3s0I+gYAUxpP+EsJAPrHYm56XPAI2M4mVA+0PWoL4xKU0SRZTGxuJ68TJ+P4Wm9B
-	NS2eM7tWqZZICeKtiLZdIlxQ4ff3aSMNQvs6mggy7mBQdfYqOn4wrjWusxjyGLfyHjc41puCzC0
-	Wms3t14PrDh1CnXRcTckzt4Yzau5XXFNvAg1tzrs9mdU9TJBiabbu7jzjIzgcizlOOFSsWpKG2w
-	b9ZtauUhVihtpw7B6GL0dENpimv7xcTqPNEpSZrE531rW7ZFzbGxjkSqz1tRr28/oTCS+kEX5/C
-	UgHciM7Ot+j/ZoAqAobXd7Si/bmcOL+QNV3Qo4ih0waoq6JX+4evetk1EkA6bfZHko2vWHqGCwl
-	Vz7LY/fTs6HSpHdc2Lhy4drcWuiNzncWCWzgHTu9uaNR6n5/6Crvw2bvahp7UgBtG7Yt25FyQDQ
-	ciOTP5udXcEF9vFtagDpfnh1fGuts4omhHL3wSggNr5Da7Yc9WZgdw4P3dQ==
-X-Received: by 2002:a05:6830:b13:b0:862:b3fd:3288 with SMTP id 46e09a7af769-863154ae7ffmr32415808a34.5.1796006404356;
-        Sun, 29 Nov 2026 18:40:04 -0800 (PST)
-Received: from fedora-laptop.tail348456.ts.net ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86322db2d1asm21254554a34.4.2026.11.29.18.40.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 18:40:04 -0800 (PST)
-From: Ming Lei <tom.leiming@gmail.com>
-To: Jens Axboe <axboe@kernel.dk>,
-	linux-block@vger.kernel.org
-Cc: Ming Lei <tom.leiming@gmail.com>,
-	Caleb Sander Mateos <csander@purestorage.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH 5/5] selftests: ublk: test that a short request isn't completed in full
-Date: Sun, 29 Nov 2026 20:39:30 -0600
-Message-ID: <20261130023937.606428-6-tom.leiming@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130023937.606428-1-tom.leiming@gmail.com>
-References: <20261130023937.606428-1-tom.leiming@gmail.com>
+        bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
+        b=lF5WSQgrk8OlZiVkaeFtLZQ1bS8bV6eqo0MRbkqn62sOyvHVu54ntqGW2JzG7OS+1c
+         ifxIScM1CoQOZIDN6v6lRTOvohxPlUbh8ZXqUGX029lc6sHKg8Z35QZdXJqE2AwO9ZxB
+         7tu1+woRxe3jfeRMETCPst6Y5cHfo0wMYc7kd/dfoVnlFU25MqXEeZBRDgCDR1RurgsG
+         8NG2oK49i1ETmRht3e+mXkgJ74Vf42LCGihQVKi7QdQr8fKtG93o1rbIXGBJxRtE/akC
+         JeO+L17yBfjvaY16NnsN49bpa8VyVFo8PJxSzu2hW5ol+a7M0ztg6Ynxf4hkLzPi9utp
+         GLpg==
+X-Forwarded-Encrypted: i=1; AL+hErFrD/2APUZRRZAZV6bat4poJ0Vm5JXbC9kthAYWB0dea8M3DgAD0s8DqgGvhJ24RbOf5slYa9L5X53p/2JFHzE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZDambctQGUR3Mrx1N+0XyU6zNUMRtHWaYo9lV0776v8fUCC/k
+	rA0o1MJqcysruACGb7G8451KkFFKNV+FP4VMsAcDAQ6bFvSib1OhmqKk
+X-Gm-Gg: AZFdTZcPod7lgqVFr9vVW2eyvYjB8JDJ1z4KG/CgGXoMzwYSw8gQQjOtHQwfHQIKGmn
+	pDG0bir7FuqpFnHpNYLpCsDzGM5gqdAvofL+79X34Ylu94ePNsX7nL+tA0plt5qALbxCZcJf11I
+	jYFWg7o5MGhRO4PbSRxHoTWHICzgGSrPDHBfQG9JiFQ0IHKfEajybU52MtZ+OAcf9bx9K+gfncQ
+	YqFS6tihQD0H59bIBi/Q29ftdDMs/DU1H+oJUxdoUsbEl56apfTA1C6Q1hqM1JRIvdbpQgmUlYb
+	fbxAFTyQzQPlAMk3qtKE8o/JOUMq5SX39Px5cT0uIRqauA3qrMfyOOfrrw67YOK1zwkBdbh0qI4
+	XGEfdShSo9K4gxeGkCc6pwp4vFalQkjYOY6jWhasnvlqp6uEptV59u826Bpf4Br87JLBcdBwc0i
+	kgdTGIyEAJnCG76yCp2wuPVRM2JBsDMPl0438CGjaMjB2OEVqtISkkxwvu7xGTeiT/yUYKsQQTs
+	GpmiMxbYn19Lli211pEMGJYEnwTnEkMT9sop2wPzh8Ehpifv1hBWYK6NIzcDc4L1H0YJfWAaaMc
+	/rlJPiInnQFcY5c5Glwg8+f9fw==
+X-Received: by 2002:a05:600c:4f10:b0:4a1:88de:9e8b with SMTP id 5b1f17b1804b1-4bb88807909mr712482085e9.5.1796008956584;
+        Sun, 29 Nov 2026 19:22:36 -0800 (PST)
+Received: from localhost ([212.73.77.104])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb884911e3sm1102537545e9.6.2026.11.29.19.22.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 19:22:36 -0800 (PST)
+From: Askar Safin <safinaskar@gmail.com>
+To: jarkko@kernel.org
+Cc: aleksa@amutable.com,
+	alex@amutable.com,
+	alexei.starovoitov@gmail.com,
+	arnd@arndb.de,
+	bpf@vger.kernel.org,
+	brauner@kernel.org,
+	containers@lists.linux.dev,
+	corbet@lwn.net,
+	dhowells@redhat.com,
+	ebiggers@kernel.org,
+	giuseppe@scrivano.org,
+	hughd@google.com,
+	jack@suse.cz,
+	jlayton@kernel.org,
+	josef@toxicpanda.com,
+	kees@kernel.org,
+	kpsingh@kernel.org,
+	lennart@poettering.net,
+	linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	luto@amacapital.net,
+	neal@gompa.dev,
+	oleg@redhat.com,
+	paul@paul-moore.com,
+	ptikhomirov@virtuozzo.com,
+	safinaskar@gmail.com,
+	sergeh@kernel.org,
+	skhan@linuxfoundation.org,
+	viro@zeniv.linux.org.uk,
+	zygmunt.krynicki@canonical.com
+Subject: Re: [RFC PATCH v7 00/26] userland: Userland containers
+Date: Mon, 30 Nov 2026 06:22:22 +0300
+Message-ID: <20261130032222.3688140-1-safinaskar@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <awqkft-e6Tbj7dbJ@kernel.org>
+References: <awqkft-e6Tbj7dbJ@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -103,339 +133,148 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Put the loop target's backing file on a tmpfs with room for 16 blocks
-and one page, and write 17 blocks with O_DIRECT. The server completes
-the last write short, with one page. Check that the write stops with
-ENOSPC at block 16, which means the kernel requeued the rest and the
-server failed it, and that every block reported as written reads back.
+Jarkko Sakkinen <jarkko@kernel.org>:
+> We all have things that I like but let's talk about facts instead.
 
-Then cut the backing file to one page and read the first block. The
-server completes that read short and the rest reads nothing, so the
-read must fail.
+Let me clarify: I don't mean that we necessary need to have
+embyotic state. I meant that we should not have time window, when
+we execute code of container manager and in the same time we are
+already inside container. This can be achieved by different ways, such
+as embryotic state or (somehow) by atomic fork+exec.
 
-Run it with dd in the copy, user copy, zero copy, auto buffer
-registration and batch modes, and with fio in shmem zero copy mode,
-using a hugetlbfs buffer that kublk has registered.
+Every time I say I like embryotic state I really mean that I want
+any kind of mechanism, which prevents that window.
 
-Signed-off-by: Ming Lei <tom.leiming@gmail.com>
----
- tools/testing/selftests/ublk/Makefile        |   1 +
- tools/testing/selftests/ublk/test_loop_09.sh | 294 +++++++++++++++++++
- 2 files changed, 295 insertions(+)
- create mode 100755 tools/testing/selftests/ublk/test_loop_09.sh
+When I first learned about fork+exec in UNIX, I thought that this is
+very ugly design. Later I learned that this is needed to adjust
+state before exec, for example, opening and closing descriptors, etc.
 
-diff --git a/tools/testing/selftests/ublk/Makefile b/tools/testing/selftests/ublk/Makefile
-index 1a50d4695c9f..e3a7712b4d83 100644
---- a/tools/testing/selftests/ublk/Makefile
-+++ b/tools/testing/selftests/ublk/Makefile
-@@ -38,6 +38,7 @@ TEST_PROGS += test_loop_05.sh
- TEST_PROGS += test_loop_06.sh
- TEST_PROGS += test_loop_07.sh
- TEST_PROGS += test_loop_08.sh
-+TEST_PROGS += test_loop_09.sh
- 
- TEST_PROGS += test_integrity_01.sh
- TEST_PROGS += test_integrity_02.sh
-diff --git a/tools/testing/selftests/ublk/test_loop_09.sh b/tools/testing/selftests/ublk/test_loop_09.sh
-new file mode 100755
-index 000000000000..e74181959f43
---- /dev/null
-+++ b/tools/testing/selftests/ublk/test_loop_09.sh
-@@ -0,0 +1,294 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Short write and read: the server completes a request with fewer bytes
-+# than asked.
-+#
-+# The loop target's backing file lives on a tmpfs with room for 16 blocks
-+# and one page. 17 blocks are written with O_DIRECT: the first 16 fit,
-+# and the server can store only one page of the last one, so it completes
-+# that request short. The kernel must complete only that page and requeue
-+# the rest, which then fails with ENOSPC. So the write must stop with
-+# ENOSPC at block 16, and every block reported as written must read back.
-+#
-+# Then the backing file is cut to one page and the first block is read:
-+# the server completes that read short, the rest reads nothing, so the
-+# read must fail, while a read of the first page alone must work.
-+
-+. "$(cd "$(dirname "$0")" && pwd)"/test_common.sh
-+
-+if ! _have_program cmp; then
-+	exit "$UBLK_SKIP_CODE"
-+fi
-+
-+ERR_CODE=0
-+NR_RUN=0
-+STOP=0
-+HTLB_MNT=
-+OLD_NR_HP=
-+
-+PS=$(getconf PAGESIZE)
-+BS=$((16 * PS))
-+NR_FIT=16
-+NR_BLKS=$((NR_FIT + 1))
-+
-+_prep_test "loop" "short write and read must not be reported as complete"
-+
-+MNT=$(_create_tmp_dir)
-+BACKFILE="${MNT}/backfile"
-+PATTERN="${UBLK_TEST_DIR}/pattern"
-+READBACK="${UBLK_TEST_DIR}/readback"
-+LOG="${UBLK_TEST_DIR}/io.log"
-+
-+_mount_tmpfs() {
-+	if ! mount -t tmpfs -o size=$((NR_FIT * BS + PS)) tmpfs "$MNT"; then
-+		echo "can't mount tmpfs on $MNT"
-+		return 1
-+	fi
-+	truncate -s $((2 * NR_BLKS * BS)) "$BACKFILE"
-+}
-+
-+_umount_tmpfs() {
-+	mountpoint -q "$MNT" || return 0
-+	rm -f "$BACKFILE"
-+	if ! umount "$MNT"; then
-+		echo "can't umount $MNT, stop here"
-+		STOP=1
-+		return 1
-+	fi
-+}
-+
-+# Add the device on a fresh tmpfs, set DEV_ID. Returns the add result.
-+_setup_dev() {
-+	local ret
-+
-+	_mount_tmpfs || return "$UBLK_SKIP_CODE"
-+	DEV_ID=$(_add_ublk_dev -t loop "$@" "$BACKFILE")
-+	ret=$?
-+	if [ "$ret" -ne 0 ]; then
-+		[ "$ret" -ne "$UBLK_SKIP_CODE" ] && echo "can't add ublk device: $*"
-+		_umount_tmpfs
-+		return "$ret"
-+	fi
-+}
-+
-+_cleanup_htlb() {
-+	if [ -n "$HTLB_MNT" ]; then
-+		rm -f "$HTLB_MNT"/buf
-+		umount "$HTLB_MNT"
-+		_remove_tmp_dir "$HTLB_MNT"
-+		HTLB_MNT=
-+	fi
-+	if [ -n "$OLD_NR_HP" ]; then
-+		echo "$OLD_NR_HP" > /proc/sys/vm/nr_hugepages
-+		OLD_NR_HP=
-+	fi
-+}
-+
-+# Don't leave the device, the mounts or the huge pages behind if interrupted.
-+# The signal trap runs only after the current command, so a device that is
-+# being added is in .ublk_devs by then.
-+_exit_cleanup() {
-+	local devs=()
-+	local dev_id
-+
-+	[ -f "${UBLK_TEST_DIR}/.ublk_devs" ] &&
-+		mapfile -t devs < "${UBLK_TEST_DIR}/.ublk_devs"
-+	for dev_id in "${devs[@]}"; do
-+		_ublk_del_dev "$dev_id"
-+	done
-+	_umount_tmpfs
-+	_cleanup_htlb
-+}
-+trap _exit_cleanup EXIT
-+trap 'exit 1' INT TERM
-+
-+# Cut the backing file to one page: a read of the first block is completed
-+# short and its rest reads nothing, so it must fail with EIO. The read
-+# command follows the device id.
-+_check_short_read() {
-+	local dev_id=$1
-+	shift
-+
-+	truncate -s "$PS" "$BACKFILE"
-+	if "$@" > "$LOG" 2>&1; then
-+		echo "read past the end of the backing file didn't fail"
-+		return 1
-+	fi
-+	if ! grep -q "Input/output error" "$LOG"; then
-+		echo "read past the end of the backing file didn't fail with EIO"
-+		return 1
-+	fi
-+	dd if=/dev/ublkb"${dev_id}" of="$READBACK" bs="$PS" count=1 \
-+		iflag=direct status=none || return 1
-+}
-+
-+_dd_read_blk() {
-+	LC_ALL=C dd if=/dev/ublkb"$1" of=/dev/null bs="$BS" count=1 iflag=direct
-+}
-+
-+# Check that the first $2 blocks of /dev/ublkb$1 read back as $3
-+_check_readback() {
-+	local dev_id=$1
-+	local nr=$2
-+	local expect=$3
-+
-+	dd if=/dev/ublkb"${dev_id}" of="$READBACK" bs="$BS" count="$nr" \
-+		iflag=direct status=none
-+	cmp "$READBACK" <(head -c $((nr * BS)) "$expect")
-+}
-+
-+# Returns 0 on pass, UBLK_SKIP_CODE if the mode isn't supported, 255 on fail
-+_short_write_test() {
-+	local mode="${*:-copy}"
-+	local dev_id
-+	local nr_out
-+	local ret=0
-+
-+	_setup_dev "$@" || return $?
-+	dev_id=$DEV_ID
-+
-+	LC_ALL=C dd if="$PATTERN" of=/dev/ublkb"${dev_id}" bs="$BS" \
-+		count="$NR_BLKS" oflag=direct 2> "$LOG"
-+	nr_out=$(sed -n 's/^\([0-9]*\)+[0-9]* records out$/\1/p' "$LOG")
-+	nr_out=${nr_out:-0}
-+
-+	if [ "$nr_out" -ne "$NR_FIT" ]; then
-+		echo "$mode: $nr_out blocks reported written, expected $NR_FIT"
-+		ret=255
-+	elif ! grep -q "No space left on device" "$LOG"; then
-+		echo "$mode: write didn't fail with ENOSPC"
-+		ret=255
-+	fi
-+	if ! _check_readback "$dev_id" "$nr_out" "$PATTERN"; then
-+		echo "$mode: data reported as written doesn't read back"
-+		ret=255
-+	fi
-+	[ "$ret" -ne 0 ] && cat "$LOG"
-+
-+	if ! _check_short_read "$dev_id" _dd_read_blk "$dev_id" ||
-+	   ! cmp -n "$PS" "$READBACK" "$PATTERN"; then
-+		echo "$mode: short read isn't handled"
-+		cat "$LOG"
-+		ret=255
-+	fi
-+
-+	_ublk_del_dev "${dev_id}"
-+	_umount_tmpfs || ret=255
-+	return $ret
-+}
-+
-+_fio_read_blk() {
-+	LC_ALL=C fio --name=short_read --filename=/dev/ublkb"$1" --rw=read --bs="$BS" \
-+		--size="$BS" --direct=1 --ioengine=psync --mem=mmaphuge:"$2" \
-+		--hugepage-size="$3"
-+}
-+
-+# Same with shmem zero copy: fio writes from a hugetlbfs buffer that kublk
-+# has registered, so the request pages are the server's buffer.
-+_short_write_shmem_zc_test() {
-+	local mode="--shmem_zc"
-+	local hp_size
-+	local htlb_file
-+	local dev_id
-+	local nr_ok=$NR_FIT
-+	local ret=0
-+
-+	if ! _have_program fio || ! grep -q hugetlbfs /proc/filesystems; then
-+		return "$UBLK_SKIP_CODE"
-+	fi
-+	hp_size=$(awk '/^Hugepagesize:/ { print $2 * 1024 }' /proc/meminfo)
-+	# skip huge pages that are too small, or too big to spare a few
-+	if [ -z "$hp_size" ] || [ "$hp_size" -lt "$BS" ] ||
-+	   [ "$hp_size" -gt $((64 << 20)) ]; then
-+		return "$UBLK_SKIP_CODE"
-+	fi
-+
-+	OLD_NR_HP=$(cat /proc/sys/vm/nr_hugepages)
-+	echo $((OLD_NR_HP + 4)) > /proc/sys/vm/nr_hugepages
-+	HTLB_MNT=$(_create_tmp_dir)
-+	htlb_file="${HTLB_MNT}/buf"
-+	if ! mount -t hugetlbfs none "$HTLB_MNT"; then
-+		_remove_tmp_dir "$HTLB_MNT"
-+		HTLB_MNT=
-+		_cleanup_htlb
-+		return "$UBLK_SKIP_CODE"
-+	fi
-+	# fails if the huge pages can't be had, or another test took them
-+	if ! fallocate -l "$hp_size" "$htlb_file"; then
-+		_cleanup_htlb
-+		return "$UBLK_SKIP_CODE"
-+	fi
-+
-+	if _setup_dev --shmem_zc --htlb "$htlb_file"; then
-+		dev_id=$DEV_ID
-+		# fio fills each write buffer with 0x5a, which is 'Z'
-+		LC_ALL=C fio --name=short_write --filename=/dev/ublkb"${dev_id}" \
-+			--rw=write --bs="$BS" --size=$((NR_BLKS * BS)) \
-+			--direct=1 --ioengine=psync --mem=mmaphuge:"$htlb_file" \
-+			--hugepage-size="$hp_size" \
-+			--verify=pattern --verify_pattern=0x5a --do_verify=0 \
-+			> "$LOG" 2>&1
-+		if ! grep -q "No space left on device" "$LOG"; then
-+			echo "$mode: write didn't fail with ENOSPC"
-+			nr_ok=$NR_BLKS
-+			ret=255
-+		elif ! grep -q "write offset=$((NR_FIT * BS))," "$LOG"; then
-+			echo "$mode: write failed at the wrong offset"
-+			ret=255
-+		fi
-+		head -c $((NR_BLKS * BS)) /dev/zero | tr '\0' 'Z' > "$PATTERN.Z"
-+		if ! _check_readback "$dev_id" "$nr_ok" "$PATTERN.Z"; then
-+			echo "$mode: data reported as written doesn't read back"
-+			ret=255
-+		fi
-+		[ "$ret" -ne 0 ] && cat "$LOG"
-+
-+		if ! _check_short_read "$dev_id" _fio_read_blk "$dev_id" \
-+				"$htlb_file" "$hp_size" ||
-+		   ! cmp -n "$PS" "$READBACK" "$PATTERN.Z"; then
-+			echo "$mode: short read isn't handled"
-+			cat "$LOG"
-+			ret=255
-+		fi
-+		rm -f "$PATTERN.Z"
-+
-+		# Delete the device first so kublk releases the buffer
-+		_ublk_del_dev "${dev_id}"
-+		_umount_tmpfs || ret=255
-+	else
-+		ret=$?
-+	fi
-+
-+	_cleanup_htlb
-+	return $ret
-+}
-+
-+_run() {
-+	local ret
-+
-+	[ "$STOP" -ne 0 ] && return
-+	"$@"
-+	ret=$?
-+	if [ "$ret" -eq 0 ]; then
-+		NR_RUN=$((NR_RUN + 1))
-+	elif [ "$ret" -ne "$UBLK_SKIP_CODE" ]; then
-+		NR_RUN=$((NR_RUN + 1))
-+		ERR_CODE=255
-+	fi
-+}
-+
-+dd if=/dev/urandom of="$PATTERN" bs="$BS" count="$NR_BLKS" status=none
-+
-+_run _short_write_test
-+_have_feature "USER_COPY" && _run _short_write_test -u
-+_have_feature "ZERO_COPY" && _run _short_write_test -z
-+_have_feature "AUTO_BUF_REG" && _run _short_write_test --auto_zc
-+_have_feature "BATCH_IO" && _run _short_write_test -b
-+_have_feature "SHMEM_ZC" && _run _short_write_shmem_zc_test
-+
-+rm -f "$PATTERN" "$READBACK" "$LOG"
-+[ "$STOP" -eq 0 ] && _remove_tmp_dir "$MNT"
-+[ "$NR_RUN" -eq 0 ] && [ "$ERR_CODE" -eq 0 ] && ERR_CODE=$UBLK_SKIP_CODE
-+_cleanup_test
-+_show_result "$TID" "$ERR_CODE"
+So I started to believe that fork+exec is clever design.
+
+But then I have read "A fork() in the road"
+( https://www.microsoft.com/en-us/research/wp-content/uploads/2019/04/fork-hotos19.pdf )
+(disclaimer: this article comes from Microsoft)
+and I changed my opinion.
+
+Now I again believe that fork+exec is bad design. This is UNIX legacy.
+
+Proper design should be what authors of this article proposing. Here is
+text from that article:
+
+> While a spawnlike API is preferred for most instances of starting a new
+> program, for full generality it requires a flag, parameter, or
+> helper function controlling every possible aspect of process
+> state. It is infeasible for a single OS API to give complete
+> control over the initial state of a new process. In Unix today,
+> the only fallback for advanced use-cases remains code executed after fork, but clean-slate designs [e.g., 40, 43] have
+> demonstrated an alternative model where system calls that
+> modify per-process state are not constrained to merely the
+> current process, but rather can manipulate any process to
+> which the caller has access. This yields the flexibility and
+> orthogonality of the fork/exec model, without most of its
+> drawbacks: a new process starts as an empty address space,
+> and an advanced user may manipulate it in a piecemeal fashion, populating its address-space and kernel context prior to
+> execution, without needing to clone the parent nor run code
+> in the context of the child. ExOS [43] implemented fork in
+> user-mode atop such a primitive. Retrofitting cross-process
+> APIs into Unix seems at first glance challenging, but may
+> also be productive for future research.
+
+I totally agree with this. And this is exactly what Bacik proposes.
+
+Note: I don't mean that I agree with Bacik's design fully.
+I just want to point out that I agree with his embryo design.
+I also have a lot of objections to his patchset, you can see my answers to
+his patchset.
+
+Bacik wrote in cover letter (about existing containers):
+> and a task can be half way between two sets of
+> namespaces at any given moment, which is where a depressing number of
+> our bugs come from.
+
+He meant here set of namespaces of container manager and set of namespaces
+of container itself.
+
+And I agree. We should not have that half-state. And this is why
+we should have embryotic state.
+
+There already were a lot of attempts to finally fix fork+exec. Namely:
+- https://lwn.net/Articles/908268/ (Introducing io_uring_spawn)
+- https://lore.kernel.org/all/20241209234316.4132786-1-krisman@suse.de/
+- https://lore.kernel.org/all/20260528095235.2491226-1-me@linux.beauty/
+- https://lore.kernel.org/all/cover.1784204592.git.me@linux.beauty/
+
+> CVE-2019-5736 was also not a sibling process racing the pre-execve
+> window: it happened inside execve() itself via binfmt_script resolving
+> container-controlled #!/proc/self/exe.
+
+Okay, my mistake here.
+
+> CLONE_INTO_USERLAND rejects CLONE_VM, CLONE_FILES, CLONE_FS, and
+> CLONE_SIGHAND, keeps exec_state->user_ns in the caller's outer user
+> namespace, and resets exec_state->dumpable to suid_dumpable (0) when
+> installing userland->user_ns. Until execve(), ptrace_may_access() checks
+> CAP_SYS_PTRACE against the outer user_ns, so processes inside the
+> userland cannot ptrace the child or access /proc/<pid>/{exe,mem,fd}.
+
+All this sounds like kludges, instead of proper design, i. e. embryos.
+
+> I mean just saying but wwanting an embryonic task state in Linux is
+> backwards architecturally for any possible topic.
+
+We should break free from UNIX legacy.
+
+Please, read this: https://prog21.dadgum.com/74.html .
+Especially this part:
+
+> Enough time has passed since the silly days of crazed Linux advocacy
+> that I'm comfortable pointing out the three reasons Unix makes sense:
+>
+> 1. It works.
+> 2. It's reliable.
+> 3. It stays constant.
+>
+> But don't--do not--ever, make the mistake of those benefits being a reason
+> to use Unix as a basis for your technical or design aesthetic. <...>
+> Use Unix-like systems because of the three benefits above, and
+> simultaneously realize that it's a crusty old system from a bygone era.
+> If you put it up on a pedestal as a thing of beauty, you lose all hope
+> of breaking away from a sadly outdated programmer aesthetic.
+
+Next.
+
+> The build phase on struct userland (USERLAND_INIT, before any task
+> exists) lets clone3(CLONE_INTO_USERLAND) stay an atomic copy_process()
+> step and execve() stay as it is.
+>
+> It fully lives in the *pre-existing syscall paths*".
+
+Did you actually read Bacik's patchset? Know your enemy! :)
+
+His changes to clone and exec codepaths are susprisiongly small, too.
+"copy_process" stays. Changes to "copy_process" are minimal.
+
+In his patchset we first do full-blown kernel_clone. The most
+significant change is that new process has no (userspace) MM.
+But it has kernel stack and can execute kernel code.
+New task immediately starts executing kernel code (just as kernel
+threads usually do). Then it calls kernel_execve and executes userspace
+binary. Everything is very similar to user-mode-helpers.
+
+So effectively (in Bacik's patchset) we keep usual fork and exec code paths. We just do not
+execute parent userspace code between fork and exec.
+
+Also, "It fully lives in the *pre-existing syscall paths*" is not
+necessary something good. We should not be afraid of making big changes.
+
+Also, I just asked Claude about your fork and exec implementation,
+and it found a bug in your exec design:
+
+> One exception: if the process has no read permission on the binary,
+> would_dump() [during execve] moves bprm->user_ns up through parent namespaces
+> until it reaches one that is privileged over the file.
+> In that case exec_state->user_ns after exec can still be an outer namespace,
+> and dumpable stays at suid_dumpable.
+
 -- 
-2.56.1
-
+Askar Safin
