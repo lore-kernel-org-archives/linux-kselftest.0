@@ -1,83 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050556;
-	b=ddriANFxf7CqfzmyKZEJe8iRX1Mg7f3F5ei0qCFNsMMurqPTiSbJEIS8VOOCwkKxB+Ed
-	 Y/QtCk1BO6x94yXV7zQimEQ0Y6jUjytBjP+qvRamLlzFRlRylfq72aqfR5aLdSzk/HbKg
-	 lJFYUhM1VCX//CM7yzJlIspz3rwOlmJ9Vcczmh5ZABzVBGlirqyWdAG+LKyHcgSWRG08A
-	 hYXObIE2ahuJVQCVoZ1NjzffUjMjOGYU5iMjgvtlJKaqLs9jX/lD9BZ4EzFQcO7r2Ho/3
-	 GLghh/vB5YeI738LO4ryJf9umiMshS9pImWFIukiCWDJ9inXbWcLMnVof5qKIhHQB5w==
+	t=1796050757;
+	b=MLnZBAyN2N41YgorOe5TFJxAYESSwYdaTGZcjjZ1b+cAPVo5diRGdZI+ttk1MXfagxmU
+	 W0hW8OYpNrnE2+xSxVWBae95pPlIGWyI1HFgdXIfffRtXlTNtBKaZJaI3kgIj52ZBBzG1
+	 fhFe3Zb/7cBgzGw7SrQG6UVva7Hx+rV39dPyWMR3i2296jnax3lxkoKlQxvmO4LjwTRj5
+	 WUJbIoEAfRlGBTsS6QkYj3OqeUHZiMmKmj1ap5wVg2aH0lUhcne2J7qbqOV8dbAbSUiLh
+	 07e3j59yC0p7q/UuYFquMGySYBswwNl9S9Lr1K9ZtELW0mJ/R0TeDszRPsZ7FQOxLKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050556;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
-	 X-SRS-Rewrite;
-	bh=9nP9Fn9s9vvphT0WP1qAFY5sGguYkGrSPxeR6JdctlY=;
-	b=As3iqCfMRZNTwwWYzm9ji97KCJZYOFgzx7phRHhA+1Fa81oNdsrtJwkbxOiuGKvQN+ys
-	 EdOJGronlVkwiqV1QILnjps2nwHPL9wy1cva3XDqqDOBWkLjAQr9YIU6zTltf/L1KzSoV
-	 dKd8nAvzIT+Ycfb85jemXy+C0jW0Xv9zdqfdX8XyHMagMgGZl3RQfzwJySgsakPC6vZ7n
-	 /kOaPcDWc8A8Djwir3/vycDm8/aej+ZoOqo2HWsISvPQI5jICmTeFiKZ8lf4nkY1phjV6
-	 lVg9wfiCkuCMn1FM+kgF9dOqTzk1vuG7KF70DkSk74ZVOU0GSCVWmbZrngN2oJ0+poA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050757;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=OM7n37QaLEMMXqk0FmnIiXvJ5iDT8/jvqXeb7lsqPc0=;
+	b=xVdcurasY6kNoagwuLSk6Hz8kuFyHVudwWx1xU9GfRXM4UkLGGDjBKZe7qn4FtbZJQbf
+	 +xVgnaj1q0ph4F16Tlk5xDc1+HYGukOatC8X18hFwLUbWzQ0cnZyug6AzdrSVmppCxMvN
+	 yZn3u64bFbsV34tfdwbGgdGqR5KCuRVW2ooHIOd/Ry5dqnmqxzahvJOyUUmYWB0fbU7vr
+	 FLxsrQxRw7832GdZ6fR9cs8RwXjvvrrrj2jp7c5S2gnO5HH8EgBDnDFUSbUucOtEVXo9z
+	 lkeidrQ8lzCTBpBsXuHzV5t6QrxFlwo3lOZm0Wn9ahD/Kzqs5wA1pRCHF3h1w7sf+9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=none smtp.mailfrom=casper.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=SXpgwHXe;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e92wBPJE;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA10606A325;
-	Mon, 30 Nov 2026 14:55:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DA10606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=casper.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9606B606A320
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 14:59:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9606B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=SXpgwHXe
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=9nP9Fn9s9vvphT0WP1qAFY5sGguYkGrSPxeR6JdctlY=; b=SXpgwHXeyuDQmk4JJsvG6QpTEC
-	O+7S7KE+htILIcqHwLjGAsfuiv/KsnG3LWiXLIkjKMrbzm5UPc/jE/2FvV0ySs+DzqLBKjsxuoiyc
-	br5KKEAYPWHGZd5wcEGytLW5yTZ40vViSav+sh3KxFOQmflXpW54BGEA9oEYdUscmBQrQyFuzEsIT
-	KZ0JSSsOWDhXmta9L5QjyUoWrGZZSfKN9fXGJu1PBIhBDVzAo6OTL1x9G7O+8bxfi+f0R5z71MGxJ
-	JsHXDlsvXPrPmo/rn9KIAzGTrtv0vTxY1sLLjp5+E2EBkUnnIoQEAkol0SGq5VEjfpgd759TbVy/F
-	sH9icuXQ==;
-Received: from 54-240-197-227.amazon.com ([54.240.197.227] helo=freeip.amazon.com)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2n6-0000000Evr0-2YRy;
-	Mon, 30 Nov 2026 14:55:40 +0000
-Message-ID: <ef6664e1a253c40cecda0f14320fc811840da2fc.camel@infradead.org>
-Subject: Re: [PATCH v3 00/15] KVM: x86: Exit handling for Hyper-V hcalls,
- register intercept
-From: David Woodhouse <dwmw2@infradead.org>
-To: kvm@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-hyperv@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, Paolo Bonzini	
- <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, Vitaly
- Kuznetsov <vkuznets@redhat.com>, Marcelo Tosatti <mtosatti@redhat.com>,
- Joerg Roedel <joro@8bytes.org>,  Tom Lendacky <thomas.lendacky@amd.com>,
- James Bottomley <James.Bottomley@HansenPartnership.com>, Thara Gopinath
- <tgopinath@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, Michael
- Kelley	 <mhklinux@outlook.com>, Nicolas Saenz Julienne <nsaenz@amazon.com>,
- Nikolas Wipper <nik.wipper@gmx.de>, Mushahid Hussain <hmushi@amazon.co.uk>,
- Sriram Nambakam	 <snambakam@linux.microsoft.com>, Zack Rusin
- <zack.rusin@broadcom.com>, Doug Covelli <doug.covelli@broadcom.com>, Jim
- Mattson <jmattson@google.com>, Thomas Gleixner	 <tglx@kernel.org>, Ingo
- Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,  Dave Hansen
- <dave.hansen@linux.intel.com>, x86@kernel.org, "H . Peter Anvin"
- <hpa@zytor.com>, Jonathan Corbet <corbet@lwn.net>, Randy Dunlap
- <rdunlap@infradead.org>, Shuah Khan	 <skhan@linuxfoundation.org>, Paul
- Durrant <paul@xen.org>, Xin Li <xin@zytor.com>,  Francesco Lavra
- <flavra@baylibre.com>, Radim =?UTF-8?Q?Kr=C4=8Dm=C3=A1=C5=99?=
- <rkrcmar@ventanamicro.com>,  Liran Alon <liran.alon@oracle.com>, Arbel
- Moshe <arbel.moshe@oracle.com>
-Date: Mon, 30 Nov 2026 14:55:38 +0000
-In-Reply-To: <20261127152730.99319-1-dwmw2@infradead.org>
-References: <20261127152730.99319-1-dwmw2@infradead.org>
-Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
-	boundary="=-eItipsYqu+QFjJYNUhXV"
-User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e92wBPJE
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6860f867so489415e9.1
+        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 06:59:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796050755; x=1796655555; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OM7n37QaLEMMXqk0FmnIiXvJ5iDT8/jvqXeb7lsqPc0=;
+        b=e92wBPJEiszXyLT2/zqkvdJRKWt0iQsTTuB7Ovzzv+4iAl+pb6icA/qZslF6aFQKSY
+         p9SQeaT/yOTXZz/UGKACO4Bv4hO/R1N47nnQ1KmJMnXzAzYTJecDX3OlFyox3kG8IHV9
+         /yQUCAcUMnsNwr5BED/RRdrI7sGc7ww+hTv8UxUEF5hjeO5dIteqfcp5Ukx23Eo6BcdK
+         dJdIY9KZWeT4Nv91wnyFIgAf/zoyRIMc53LUxLjq2QRUk1lS0yltw6SQqMYYpVD9FS+i
+         qcwLwIDQcGAFcZU5F75cnE6L5amA+59nKFxxQYb19AvCrxyHcP3l+nL8DQmTL5h7CNlr
+         l6pg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796050755; x=1796655555;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OM7n37QaLEMMXqk0FmnIiXvJ5iDT8/jvqXeb7lsqPc0=;
+        b=gz16zureu5gnH+awEHhEW8TI4IVLwK7AkVsKyu+vMjMkFzgqT7ftxqXb4i2Wwpsq/I
+         WxUdpV728dl2+coDit12uM0gHb63AcCQl4j3bHx0wBS+buCAlo2qCbAlIicOdl81D1bT
+         z+bgKhP5ajZBn32L2GEQDIycOPALspyPFdWBkBT0YEzi3sDrCvv98gpxM5XOSTeoVAR2
+         a8iiFvBoYU9mncFfMHuK5DHJOFKxV4sK6+lj0huMQci4MabeJXksWGWOj/TH12fO4ifA
+         v1JYtMR2emGmoa6gUDzdx3HInWHuPqxyhWAKWaMhQSQrpXvDfQ+mhsfnoQkme7PzNkp9
+         9gqA==
+X-Forwarded-Encrypted: i=1; AL+hErGRdZGN6JnS0Kbxd+GEXhfXJq+Jd/HTbOqlumIphAR8ix56u1xIyy2EzBJU+DabpQYuq8IoU+FOpGxQIPtcbdk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ACaaoLp6i6LOoz0i/Wfe9jz13XnEqqI0RXC3L6FlX6QGCqyHQ
+	1SfIdqFYFiMTGqgAisOaMasXQ+3FsqtnIy3rLgvczlMKujwW6WwIsICBSMG4hgnn4A==
+X-Gm-Gg: AZFdTZfOEnk2LhnD+CjAFscpW5m8lsB7dlBAbHllZhxQ+15ttMP2zGKzQma723qBroW
+	O8mwtjKHdHa8HbC2mjqzqCGOu0XRjmJ5d84emCNfBy9oV9gVO7CdQHBpWSS2YYIvxIT7F7MpN/9
+	FqCBWm5wXZdQSOzAjajHjvqm/b6g7Uf6LTift6xioYTp7pA9mvfi9AF1egDQ8YW9Ltog/hIVvht
+	cVnJxOywvMYtjfSjfbPGfa9qJk6/vcyzwrIbZ3WYbysgpiewx/ULOYe5lCbgSYtFVO6wWO3EOvi
+	K2sJvP5mGfQfJl0yh6Fu1gt7IONnRWPQUciy7jbOV4zhPPKO1TkDX2gic8HtwgCuoMjLir59BAI
+	miz3NDsnrjDQokHpd9Mi4+FXw1tGQJXbKv0kBzVPbn5P7xAUhGk/+00orKnbdyVhOhfdNxYboqR
+	jQcG0TEHOuQG+DhX4KZKdUIS3CxwllW0g5eXGy65+iZR+5StDhJ6d2HdNjJJyuImE4zcgfWq1Pa
+	1iYg2o8Vl5DpmyDR6ps1LVZatZ7lJN3NDWjQI/3ZDKVuU9f3Q014LrKivojM8zh09GI2yXc2V8o
+	BObRemqmh2JSvKKVXUJxUi4HsYZmgJo3YswE97Nwq+yCwFPX7vb/iqmsutZwNHQH7TZNBRk=
+X-Received: by 2002:a05:600c:e549:10b0:4bb:7ad8:9a81 with SMTP id 5b1f17b1804b1-4bb91622a3emr3807475e9.7.1796050754535;
+        Mon, 30 Nov 2026 06:59:14 -0800 (PST)
+Received: from google.com (250.192.189.35.bc.googleusercontent.com. [35.189.192.250])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm71426597f8f.59.2026.11.30.06.59.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 06:59:13 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:59:10 +0000
+From: Mostafa Saleh <smostafa@google.com>
+To: Fred Griffoul <griffoul@gmail.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Kevin Tian <kevin.tian@intel.com>,
+	Robin Murphy <robin.murphy@arm.com>, Shuah Khan <shuah@kernel.org>,
+	Guanghui Feng <guanghuifeng@linux.alibaba.com>,
+	iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, nh-open-source@amazon.com
+Subject: Re: [PATCH 0/3] iommupt: Unmap and return the PFNs in one walk
+Message-ID: <aw2PPoSJI-mRVAI7@google.com>
+References: <20261111185931.94882-1-griffoul@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -87,229 +100,93 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261111185931.94882-1-griffoul@gmail.com>
 
+On Wed, Nov 11, 2026 at 06:59:28PM +0000, Fred Griffoul wrote:
+> From: Fred Griffoul <fgriffo@amazon.co.uk>
+> 
+> When iommufd unmaps an area, it must unpin the user pages, but it keeps
+> no list of their PFNs. It reads each one back from the IOMMU domain
+> with iommu_iova_to_phys(), one CPU page at a time, then walks the page
+> table again in iommu_unmap(). With 4 KiB pages, a 1 GiB IOPTE costs
+> 262144 lookups before the unmap starts.
+> 
+> This series lets the iommupt unmap walk report the physical range of
+> each IOPTE as it removes it, so iommufd unmaps and collects the PFNs
+> in one walk. The walk also steps over holes, where iommu_unmap() stops
+> at the first one.
 
---=-eItipsYqu+QFjJYNUhXV
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+I looked into this a long time ago, in a different context for pKVM,
+where we need to recover the physical addresses for unmapped pages for
+the sake of tracking also.
 
-On Fri, 2026-11-27 at 15:27 +0000, David Woodhouse wrote:
-> From: David Woodhouse <dwmw@amazon.co.uk>
->=20
-> Add KVM_CAP_HYPERV_FORWARD_HCALL. As with KVM_CAP_XEN_HVM and
-> KVM_CAP_EXIT_HYPERCALL, KVM_CHECK_EXTENSION returns a bitmask of
-> features and KVM_ENABLE_CAP takes the subset to enable. The first
-> feature, KVM_HYPERV_HCALL_FORWARD_UNKNOWN, surfaces unknown hypercalls
-> to userspace through the existing KVM_EXIT_HYPERV_HCALL exit.
->=20
-> A second feature, KVM_HYPERV_HCALL_RET, allows userspace to choose
-> whether/how the kernel should complete the hypercall, populating a
-> 'ret' field with one of:
->=20
-> =C2=A0 KVM_INSN_COMPLETE=C2=A0=C2=A0 finish the instruction, as now
-> =C2=A0 KVM_INSN_GP=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 inject=
- #GP(0) at it
-> =C2=A0 KVM_INSN_UD=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 inject=
- #UD at it
-> =C2=A0 KVM_INSN_RESUME=C2=A0=C2=A0=C2=A0=C2=A0 do nothing; resume the gue=
-st as userspace left it
->=20
-> Hyper-V needs to do this in some cases, for example HvCallVtlCall and
-> HvCallVtlReturn are supposed to raise #UD when they are refused.
->=20
-> Further features will follow for HvCallVtlCall and HvCallVtlReturn on
-> VMs with planes, so that KVM can handle VTL transitions in the kernel.
->=20
-> Also add KVM_CAP_X86_REG_WRITE_FILTER for trapping control register
-> writes (CR0, CR4, XCR0, IDTR, LDTR, etc.).
->=20
-> Add KVM_CAP_X86_MSR_EXIT_INSN to allow MSR exits to gain the same
-> ability to COMPLETE/GP/UD/RESUME so that they can be handled by
-> another plane too. The existing 'error' field was already a u8 there,
-> so userspace can just opt in to using the new KVM_INSN_xxx values in
-> place of the existing 'non-zero means #GP' behaviour.
->=20
-> The VMware hypercall series=C2=B9 needs to fault its instruction too, and
-> with more than #GP. As posted, it has its exit carry a vector, an
-> error code and a fault address for KVM to inject. It can use the same
-> model, and the complex faults can be injected with KVM_SET_VCPU_EVENTS
-> followed by a ret of KVM_INSN_RESUME.
->=20
-> The completion result code deliberately does not cover:
->=20
-> =C2=A0- PIO and MMIO. Those completions carry state which can't just be
-> =C2=A0=C2=A0 dropped, and VSM has no use for it: what a higher VTL interc=
-epts
-> =C2=A0=C2=A0 there is the memory access, which faults before the instruct=
-ion has
-> =C2=A0=C2=A0 done anything.
->=20
-> =C2=A0- Guests with protected state. There is no instruction for KVM to
-> =C2=A0=C2=A0 leave alone, so MSR exits keep today's meaning (any non-zero=
- value
-> =C2=A0=C2=A0 fails the access), a Hyper-V hypercall always completes, and=
- a
-> =C2=A0=C2=A0 register write filter cannot be armed. Nor can one be armed =
-for a
-> =C2=A0=C2=A0 plain SEV guest, whose instructions KVM cannot decode.
->=20
-> =C2=A0- KVM_EXIT_HYPERCALL, KVM_EXIT_XEN and KVM_EXIT_TDX, which are
-> =C2=A0=C2=A0 untouched.
->=20
-> On an Intel Xeon 6 (itself a KVM guest, so VMX there is nested), on the
-> series as posted, the three new tests and hyperv_forward_hcall pass, as
-> do userspace_msr_exit_test, msrs_test, hyperv_features,
-> hyperv_extended_hypercalls, set_sregs_test, cr4_cpuid_sync_test,
-> xcr0_cpuid_test, smm_test and state_test: 13 of 13. The three with
-> emulator legs (msr_exit_insn_test, userspace_msr_exit_test and
-> reg_write_filter_test) pass again with kvm.force_emulation_prefix=3D1, as
-> do hyperv_forward_hcall and nested_reg_write_filter_test.
->=20
-> On a bare-metal AMD EPYC 9R14 (Zen 4), also on the series as posted,
-> the same 13 pass, and the same five again with
-> kvm.force_emulation_prefix=3D1. The three new tests also pass with
-> kvm_amd nrips=3D0, with and without forced emulation; there the
-> instruction lengths come from the emulator.
->=20
-> An earlier revision of these patches is at the base of the full VSM
-> tree=C2=B2, on which Windows Server 2025 boots with VBS and Credential
-> Guard, through the hypercall and register write exits.
->=20
-> One open question, on patch 7. It reports
-> HV_X64_HYPERCALL_XMM_OUTPUT_AVAILABLE unconditionally, as it did in
-> v2, although only a VMM which handles forwarded hypercalls can honour
-> it.=C2=A0 I wonder if it should only be reported once the VMM has opted i=
-n,
-> perhaps just tied to KVM_HYPERV_HCALL_FORWARD_UNKNOWN. I've left it as
-> it is for now.
->=20
-> Based on v7.4-rc2. Also at:
->=20
-> =C2=A0 https://git.infradead.org/users/dwmw2/linux.git/shortlog/refs/head=
-s/exit-insn
+There are similar attempts, with callback backs (at io-pgtable level)
+- https://lore.kernel.org/kvmarm/20241212180423.1578358-41-smostafa@google.com/
+- https://android.googlesource.com/kernel/common/+/4d1f47f8079859aa5859c6505cb09739154e0287%5E%21/
 
-I've dealt with the Sashiko feedback (which as ever, was different to
-what I'd already dealt with in local runs), and pushed it out to an
-exit-insn-v4 branch along with the complete retested vsm+planes stack.
+I wanted to post that for VFIO also, but I was not sure of the value,
+so it would be interesting if you have run any benchmarks?
 
-I'll wait for a human opinion on the approach before reposting it
-though, for now.
+The main challenges I faced with this approach:
+- io-pgtable-arm clears table entries without descending, if covered
+  by the unmap range which requires extra walks, I see that iommupt
+  already walks the whole range anyway which doesn't require extra
+  changes.
+- Ordering with TLB invalidation, with pKVM, the page tracking has to
+  be strictly done after the PTE was cleared and TLBIs are issued,
+  it would clear the PTE first and then record and batch physical
+  addresses in the callback. This series will keep the PTE live but
+  similarly uses batching in the callback, which should be ok.
 
---=-eItipsYqu+QFjJYNUhXV
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Transfer-Encoding: base64
+There are a few Sashiko comments in:
+https://sashiko.dev/#/patchset/20261111185931.94882-1-griffoul%40gmail.com
+I believe they are true and need to be fixed, one of those is already
+existing in the tree in iommu-debug-pagealloc, I will send a patch for
+that.
 
-MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
-ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
-AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
-BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
-MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
-AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
-DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
-q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
-S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
-Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
-72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
-CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
-mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
-h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
-CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
-GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
-AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
-v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
-MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
-CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
-b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
-Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
-A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
-vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
-0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
-jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
-FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
-HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
-IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
-MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
-MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
-sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
-tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
-EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
-6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
-ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
-bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
-Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
-02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
-sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
-ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
-JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
-LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
-BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
-LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
-hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
-SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
-c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
-RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
-AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
-EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
-ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
-+3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
-+icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
-McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
-LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
-nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
-gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
-Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
-CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
-QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
-Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
-SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
-YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
-kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
-pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
-v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
-vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
-PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
-REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
-lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
-aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
-D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
-bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
-MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
-oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
-TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
-bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
-BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
-MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
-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
-j9CGH5NhYcXkRocqsNotCDMAAAAAAAA=
+One more thing, is stepping over holes, does IOMMUFD exercise that?
 
+Thanks,
+Mostafa
 
---=-eItipsYqu+QFjJYNUhXV--
+> 
+> Patch 1 adds iommu_unmap_sparse(), patch 2 uses it in
+> iopt_area_unpin_domain(), and patch 3 adds a selftest for the areas
+> that keep the per-page read-back.
+> 
+> An earlier series [1] proposed iova_to_phys_length() so that iommufd
+> can read the PFNs back one IOPTE at a time instead of one page at a
+> time. The unmap is still a second walk there. This series collects
+> the PFNs in the unmap walk itself.
+> 
+> The series applies to iommu/next. I wrote parts of the code and the
+> changelogs with Kiro, an AI coding assistant using Claude models, and
+> used it to run the tests. I reviewed and tested all of it.
+> 
+> [1] https://lore.kernel.org/linux-iommu/20260603151804.1963871-1-guanghuifeng@linux.alibaba.com/
+> 
+> Suggested-by: Jason Gunthorpe <jgg@ziepe.ca>
+> 
+> Fred Griffoul (3):
+>   iommupt: Add iommu_unmap_sparse()
+>   iommufd: Use iommu_unmap_sparse() to unpin domain pages
+>   iommufd/selftest: Unmap areas that start inside a CPU page
+> 
+>  drivers/iommu/generic_pt/iommu_pt.h       |  61 ++++++++-
+>  drivers/iommu/generic_pt/kunit_iommu_pt.h | 144 ++++++++++++++++++++++
+>  drivers/iommu/iommu-debug-pagealloc.c     |  13 ++
+>  drivers/iommu/iommu-priv.h                |  24 ++++
+>  drivers/iommu/iommu.c                     |  76 ++++++++++++
+>  drivers/iommu/iommufd/pages.c             |  98 ++++++++++++++-
+>  include/linux/generic_pt/iommu.h          |  24 ++++
+>  include/linux/iommu.h                     |  22 ++++
+>  tools/testing/selftests/iommu/iommufd.c   |  30 +++++
+>  9 files changed, 486 insertions(+), 6 deletions(-)
+> 
+> 
+> base-commit: 2cf4be57b301ed2d7af82e70cff5dfd96894d8de
+> -- 
+> 2.47.3
+> 
