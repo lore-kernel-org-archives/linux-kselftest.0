@@ -1,124 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043416;
-	b=EynqaPKZ5VahzAY8Ok99D5aLgKeTXMnLQ8a1Hcis515JzdIeMe2V/DpG6dRUfJrvOBtG
-	 EBBSO4dtAAcdNB8Sl4JvTngg30QC3AjG9lvr0tnSD0LLlXzxWzVQFmZEKsoIXEOqJRVHx
-	 AQrQxSVD7V+YrGIcU8MdygLMK3qiTEue0cd7eqWmbyNTZVN11peCI5q9VKZcSb2uilOdQ
-	 dk+NcYA9X95ra2yJiWH0+jiL4E+xNC354XWceTSMeULuAMFAHxDcBk6bG/KywMGAqQ22h
-	 4muanMEaJn130iba0NfyMJO2CBwEZ+wZxultm6MQrsn8K4h/cs0qeMVGmtzXWG/3Ufw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043416;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=P3syI39eRSDc9Phd8X9UkUq6xsabyrWAg1aO7wN6oP4=;
-	b=QPtzqGXYRVvsA3d2qAmGJnOUp09ieuWkHXm5bXKvY8pcX1Od2l0/GH1wNWYIjXagGJeq
-	 76Wnd7Tvbey0WGiIanydoM9D/SrRmM+Oyz4W2o9NKD/EbllbkApsjzN+fXpWJvLIO5Kru
-	 cj+lxeSANQVf5M/jCbdr8VT77Rw4Fn4gmg8Bo+cF54PcyU0B4DqpBR8fG/1emln613SGW
-	 AJiVwtfGLFQGchVIuQx/yrl2cu9UC7uoUHYx8DKNlvcz1BT+WevdXAtRRabInriDxRFSY
-	 JFB7zgLMerxywUo13Q8mbXTTyfp6AOfMMGp0K/XGjkSQ0KaTGYNQrk5FiNzuy1NRAlg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WNq6liB0;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="cnrRS/SN";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.24
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796043961;
+	b=aK1miGDVwSDG1YKdpxR/F2QdKyH8i/akLijcRHVK8L68pWJAMRG408MTg6mIuk5198DY
+	 vxYPvzGnmVmZaWtPcW1IvkPYlJtTBpEmzmwqAx+ac1bGNWHHUEJ9aW79mNIvPpdfLjIUD
+	 ajWn+jGs9lyuvv//r/tmwK8kOz2stRQzQ+6CUyXHh3bN4oSBroK/s4yw8vse3OXLgNdvP
+	 jRcLjaCUEe7tVXnVj0KTdOUwSP8kxn3dufGe1tSYl1qWzuogG0S6GfbPr6Y4ylxLXlh+z
+	 9GzDq3Uwrld87XJd+xZJb6gvxDArFRreN+Dx+PirvG12F0DF3GnLDOMumoDVCh3OhdA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043961;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=XFjWj7BNA6gaC70gp367FmMWHJOhG08ZC/kNQppsXRY=;
+	b=RKoflj4/Ey2Q7hc+r/oxPSkVMu0gCb0npiGCeHn/THElbAvJxtYZrUsN8D4Z7YsGc6/v
+	 m4YlaVZHvKBJ07e4aLLWOPxQfhhoB6b08L+tQVGkbpF8Ge1q63LMJYo+JkGnA49xfJ9+b
+	 fyl+lPr5xCW/Usfrl70w6xF7Ey0te3z/q0DLRdigPs42jzBWeNEXexOPNjRNIVqIrQ8nj
+	 JOv7MW3+rdndB0I2x5rfR0S5Mvq0KYuERoacnBi1zDJ3TGq08plErN5h4WPWbGoud2Wbx
+	 xsEvxB5HNV7/52Cgd4D3iDX1ozWbxeZUJo88qaZpwhgyAbGN3ycM0sgRaDrFMPzGbHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JQrlLYiu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.24
+Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011024.outbound.protection.outlook.com [52.101.62.24])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4152606A329
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 12:56:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4152606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69700606A320;
+	Mon, 30 Nov 2026 13:06:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69700606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WNq6liB0;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cnrRS/SN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796043414;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=P3syI39eRSDc9Phd8X9UkUq6xsabyrWAg1aO7wN6oP4=;
-	b=WNq6liB06A24Z8vlYrKBXqx9dBclAjJ8q+g8vQ9YE1EH4eI6HeGowOqcXSjJmvgewou632
-	L+w7jG/027vYi00wY3e2aLIytO6KyugQySIZABGin8kfA223GB83vXDr54+SCnDNE9pbMF
-	8i/2SiHeawTfz6u1liwaeoVZocJ8cuk=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-473-l58N3HrkOrSoXM_emSq83g-1; Mon, 30 Nov 2026 12:56:53 +0000
-X-MC-Unique: l58N3HrkOrSoXM_emSq83g-1
-X-Mimecast-MFC-AGG-ID: l58N3HrkOrSoXM_emSq83g_1796043412
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-49febef74e3so75187815e9.0
-        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 04:56:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796043412; x=1796648212; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=P3syI39eRSDc9Phd8X9UkUq6xsabyrWAg1aO7wN6oP4=;
-        b=cnrRS/SNuIbh7y+dBB96T+tPu9nOb5YUkc++JHbSMcj96XTxX9CgFsGZZLluNLzM2B
-         6cCeltqVPyKMCuPfMQh1MAHNHvRkPa6RBxhgOfQhcBPo6pouM0TezSDgqNAgAj66qAUP
-         bTyXvzkesPyPeGNe0pqrwYL7jd0RNjZkIkH+RH9L/sgfLvQGbcCFcmSYygw9admaTB3K
-         P3Ssymvvn+W6siRQsRntxp21bZ/mv5H0wfAWPd+f8IHegiQt6TvISYZkBtKatrONvw6X
-         axSSVyQoJVvxXabbRqwt4VYCeBnCv1+i3JpXQGFiuyeJG3ck+Pb7F/stp2V865BgWsgJ
-         XZWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043412; x=1796648212;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=P3syI39eRSDc9Phd8X9UkUq6xsabyrWAg1aO7wN6oP4=;
-        b=dpTds4wPVLXISJOKsPFnMdTHWRuBB2NjcEGIqbAQ6MTaKcelfOV+Y1r6yS3q6BB2RB
-         0o/ynaAxrEHLtEyVLpx9rkFo9tdjiTq7uBGUydYx66x798H72d8t/NhMEhGxKLeNwoVK
-         VgSFoy32YTFqHAnUbCc/vRgqLwQW6L/0GwuT/+bOFnWOgxBOv4TuJ61FPsZOE3eg+703
-         l8mq07yWGpRVhucdcatd4O/821JyHvc4HHgRx1DXSCU9qvX4zlnbHdjhYuhq8+y73j0F
-         vZubKrBoPN4JSxNMGtgahgyufrAFMELwc0J2pc4hnLgj3EMJCD03XJjJa+EK2govyZD0
-         mKKw==
-X-Forwarded-Encrypted: i=1; AL+hErFv+uF3r+P5RU5cG0pbwP2FVQSB6ATBcuu8Bwa5AqSxqumD+Disdvilo46eulTeZ9KMdeW+ZaD/b4jkZxF4ngI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9wK+5Tb0y4dkeO9Lhq6xRk3eX0ndNOooNs5zHZAy+ohGzkodky
-	JPozSP73ZU/WmUmsNlPKOKl4UAipcVp6t7t75AsqT89EiM9DsScua+yi2U1obAyfwaMfvPu1hQJ
-	YcWhPvg37dvFYgTRX/IpqWyHwD1AYIwecpBEHv6ZcJq8PO1yousufWdJXKVyhkWSDp+IJBg==
-X-Gm-Gg: AZFdTZfiC6kQ3qqF3YpjCTSnI/ziQw9PZ6l84mRYjez4ShTzgmokeunhgtjJUWUKjF3
-	TfM/RXUGzQRy+PkcxwJu+F4+Vh42LhbH2We5C7+jbSDLqgfMfiF0Rk5NaNLKbNROellaxdOfhaF
-	40MiJNw9oLdHRNkLUyUsA4MJt9hGLqe8Rvgqojcz5Z/506IoNalHR3U+kBCTlnYVuWm86B7gWvN
-	8prU/sb/pwnZ1XN1L2pF8TeRmHdniQ16MTqPSP3spwva5FIf77K8A7dVqy8BpQu6409AIZ6i+RH
-	C7dLRd9kjxZRA9/XNfzRhcLeVkBUiugo7NBRXJwFoBdqElc+0jtBh/RED6/2o6Vglt1gA9WvgFj
-	9gRHfh1T9OKhLrKiUBaW9kg7IfEEtA+xAstFIq7hThMrV4t/GSnAzxnNumOymKLa17Zr1R28L5E
-	hLYGnv
-X-Received: by 2002:a05:600c:a085:b0:4bb:85d9:156e with SMTP id 5b1f17b1804b1-4bb8880fe46mr670972725e9.11.1796043411856;
-        Mon, 30 Nov 2026 04:56:51 -0800 (PST)
-X-Received: by 2002:a05:600c:a085:b0:4bb:85d9:156e with SMTP id 5b1f17b1804b1-4bb8880fe46mr670972425e9.11.1796043411522;
-        Mon, 30 Nov 2026 04:56:51 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.146.153])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1144497855e9.6.2026.11.30.04.56.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:56:50 -0800 (PST)
-Date: Mon, 30 Nov 2026 13:56:48 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, will@kernel.org, boqun@kernel.org,
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH v12 20/43] sched/deadline: Do not truncate a bandwidth to
- 32 bits in __dl_add/sub()
-Message-ID: <aw1ykItMlv6n3cmV@jlelli-thinkpadt14gen4.remote.csb>
-References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
- <3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JQrlLYiu
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OaXPD6Eo7Zvtx63H11FQT7jEf4k5KGgx+7Fat/O4Al8NkrQtzBjbkJyA2WKwGgnSHYMArXekO2Q3RfIGrLuD1FPWCTqhRqezB0k5+DoJcnqZa/1gdf1zeoOn41VMB8qIad2tq7mwUB7W77XdIOFbs1KCap2C9eOU5qPJ16cV4xIYIvalfny/O2WmH22EJpb2PFV4/w3hHgPMIrcub+gNOjGxmMlem0Y2YH6/Dj17jAes8wVJUscyw/XGlGJqBS/5w7FzLskZew/YbxOcTqP62iqLmB1SYLf96L6Z70n4Er5Z9PZQcmIMoeSbG3jkTAkhHF0btpyxsHLcJXrrqHiZgw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=XFjWj7BNA6gaC70gp367FmMWHJOhG08ZC/kNQppsXRY=;
+ b=ZpbOFv5TrD1DlQlq2f7mqs1UEN8o2z2RJVYX7pi0R6zP7fgTmAJ7x4nDRTtxz4sEHDShRGWTrfZFf/6Z4d4GV5Q1KFvTVjRAE+Gf/w8NV9KQxgI8BwW464zP/G6KZQjkNuqMKu8yMPD8PtLmzXUGIMeT80HguV4xQ1XwtAcr8q5jInmCETCWsLgmWgprmEBb576xXC/almLrTwHHICk869DthSokpXJcE/7XKqPTGCWhum3GnUZvwoDPzpBBfUKf6MqF83roe2APNMNJGnxc4299mh6KuQqtfZS0Jh8BHZ/c/gwqX7r9Ww3Si0ogbn/EjmQw0NKboGTCMrskiUKSVQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=davemloft.net smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=XFjWj7BNA6gaC70gp367FmMWHJOhG08ZC/kNQppsXRY=;
+ b=JQrlLYiuSguMH7v9PkDSH+ZbrboD971/ZJftNzYFCWeYDmgiF0vc3x6GlmGYeQIR+5+4IJ/r8DxGAmH/0BPoY5Wz8/fulY1SMyx6LJUibTE72g3BzpLuqhWejfv8tCOfaxISU0got0Uxk2baClTZGeld34XQ53mqqrcny0p1yAf+eCqiFh33bxvqAK2NdxIs1Fl0x465jwV6JIJsV7w+w/+SzpnkIBwMCMz4tmNMz0Wp7MS5tvoEGNrzY9SH0s9luL5/xuGAY6HxHFBwcWKGLPMIXwB6Ow/AuBPMJRXCmxRMEFiZ54kty2AF/UZnOqLEj3asFaYn+7TFPYG9zq+tmw==
+Received: from MW4PR04CA0367.namprd04.prod.outlook.com (2603:10b6:303:81::12)
+ by SAVPR12MB999143.namprd12.prod.outlook.com (2603:10b6:806:4e5::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
+ 2026 13:05:51 +0000
+Received: from CO1PEPF00018865.namprd03.prod.outlook.com
+ (2603:10b6:303:81:cafe::2f) by MW4PR04CA0367.outlook.office365.com
+ (2603:10b6:303:81::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 13:05:51 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ CO1PEPF00018865.mail.protection.outlook.com (10.167.249.149) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 13:05:50 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 05:05:27 -0800
+Received: from tuxedo.docsis.vodafone.cz (10.126.230.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 30 Nov 2026 05:05:21 -0800
+From: Petr Machata <petrm@nvidia.com>
+To: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+	<netdev@vger.kernel.org>
+CC: Andrew Lunn <andrew+netdev@lunn.ch>, Nikolay Aleksandrov
+	<razor@blackwall.org>, <bridge@lists.linux.dev>, Ido Schimmel
+	<idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>, Andy Roulin
+	<aroulin@nvidia.com>, <mlxsw@nvidia.com>, Shuah Khan <shuah@kernel.org>,
+	<linux-kselftest@vger.kernel.org>
+Subject: [PATCH net-next v2 12/13] selftests: net: lib: py: Add RtnlNeighFamily
+Date: Mon, 30 Nov 2026 14:03:28 +0100
+Message-ID: <12fdb6e4dec83a0fe82218a37979892cda5788b1.1796041491.git.petrm@nvidia.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796041491.git.petrm@nvidia.com>
+References: <cover.1796041491.git.petrm@nvidia.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -128,37 +117,99 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail201.nvidia.com (10.129.68.8) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PEPF00018865:EE_|SAVPR12MB999143:EE_
+X-MS-Office365-Filtering-Correlation-Id: e015e54d-ef73-49c2-9307-08df4ee2a87f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|82310400026|7416014|376014|36860700016|6133799003|18002099003|22082099003|3023799007|11063799006|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261102130727099003|261009223027099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	GBUvoGOn2QnyORdK+55z4HJB2rHfyzmJiLqu1LojOow6OaplwW4emjpZRPwELp+GHmlOp4l54uZQe5PQIsRj7m4+mzo0a5CKYccuqEHy2yg0NT5V13KYsVEr/LvSu7kJJSelzqJNtSmiRcT6KVKkOnyftgWvMr0C80gKBU0V0YOVsxeuxW7LN7x6hDH4K2L9IVi2ilbIQv0GthxOC69K5oldSpI6iF735jwRfmyyIIkn6XEHACalTax6BqUoBfM6jp27ssw8wUYfMIce63CztYk5UV1Q6/Ga8EJb+ckFvkYp7MVzmxscwSRo+CXSZuYMrrX1m73JNuQQyNecvqZDEjrb10uoXz6SsNtCJF/DgPt3s/CX2sfabeQmnyB3esWHfB7Szrhs2e8PJD6BRWoY8//Uel5zhlZwR6DE+rakrP5qa/BhJwePgZDyudmJlA7r1Ob8t1CESaOMeVR60HTB0mkD9R7HJKyzOs+zWzCRnxdCx+BOEWgIghwD9cMvridEFxnkX48vEgx+BTZ1EbMG53XPwdVwmFfxRulC+24AucMjQM92Myc6gQyJPb+yJzjkh01RTME/ddvGccjRpe9WpatGy8/YahJgtHFgIUcmedrTQdipEZU8qEW9XFNONoHfRwmz9JZS+LGiyG/zOlUrVtRbFZXtGA/7zmI/S2tC2UBefA6eMgMP3dA5pELyl92FwbVeOQKJOFRBroxDVEvWcA==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(82310400026)(7416014)(376014)(36860700016)(6133799003)(18002099003)(22082099003)(3023799007)(11063799006)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102130727099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	8zoI+0r88oPg02lbIrTel6m9yBpFEUjBoU+FLpof4NXt01pn4C/FdZqrq7q4y5cdjcWi1h3CVL9zd41iUVZqipFKmT2ACMLYSSpIDBa1AL3CGyjewU+zOQgEbEIsNcvMZCrOK1IEWDiOtxTBtyG4gkGTiS+lWvTJjHSzoPtavGoJV3F0H0+M2UmcalFtb/U34Yk4PFF4+kqNrb9g0+nfT5ATCumFgFSgp7ic2SAcY/DcpqmgaxnaeIrNxULMhwgZcqC/TqiUQ2vc8lGTMifTloyjuvigVZ/UoQrmqGYrSxdBeGpJxh41TNoN8M2+vo1D4xL4IcL9cFOMRg/RhfLA2X7konvQX0bMpegAze4oKDM+ao9khUGjsUqlHw1q8HhG8k2BrKbj/zVsuCJkXHyu0qdzd1wdvVxwTDMnJLpcEupXBFfGU/XkLD1ZOBIBjzjy
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:05:50.5390
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: e015e54d-ef73-49c2-9307-08df4ee2a87f
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CO1PEPF00018865.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAVPR12MB999143
 
-Hello,
+Add a YnlFamily wrapper for the rt-neigh spec, next to the ones for
+rt-link, rt-addr and rt-route, and export it from lib.py.
 
-On 27/11/26 09:35, Mathieu Desnoyers wrote:
-> __dl_add() and __dl_sub() spread a change of total_bw over the extra_bw
-> of the active CPUs of the root domain. Commit daec57983670
-> ("sched/deadline: Reclaim bandwidth not used by dl tasks") added this,
-> for the bandwidth of one task. That is at most 1 << 20, the bandwidth
-> of one CPU.
-> 
-> But cpuset_can_attach() reserves the sum of the bandwidths of all the
-> deadline tasks it moves, with dl_bw_alloc(). __dl_add() and __dl_sub()
-> cast the bandwidth to s32 before the division. Past S32_MAX, more than
-> 2048 CPUs of deadline bandwidth, the cast flips its sign. The extra_bw
-> of each CPU then moves the wrong way. GRUB lets reclaiming tasks run
-> more than the free bandwidth, or less. This was found by reading. It
-> needs a machine with more than 2048 CPUs, so no case tests it.
-> 
-> Fix this by dividing on 64 bits, with div_u64().
-> 
-> The Sashiko AI review of the first series found this.
-> 
-> Fixes: daec57983670 ("sched/deadline: Reclaim bandwidth not used by dl tasks")
-> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-> Cc: stable@vger.kernel.org
-> ---
+Signed-off-by: Petr Machata <petrm@nvidia.com>
+Reviewed-by: Nikolay Aleksandrov <razor@blackwall.org>
+---
+CC: Shuah Khan <shuah@kernel.org>
+CC: linux-kselftest@vger.kernel.org
 
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+ tools/testing/selftests/net/lib/py/__init__.py |  6 ++++--
+ tools/testing/selftests/net/lib/py/ynl.py      | 10 +++++++++-
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
-Thanks,
-Juri
+diff --git a/tools/testing/selftests/net/lib/py/__init__.py b/tools/testing/selftests/net/lib/py/__init__.py
+index b1696f432c7c..3f7696d06e6f 100644
+--- a/tools/testing/selftests/net/lib/py/__init__.py
++++ b/tools/testing/selftests/net/lib/py/__init__.py
+@@ -17,7 +17,8 @@ from .utils import CmdExitFailure, fd_read_timeout, cmd, bkg, defer, \
+     ctl_file_write, wait_file, tool, tc
+ from .bpf import bpf_map_set, bpf_map_dump, bpf_prog_map_ids
+ from .ynl import NlError, NlctrlFamily, YnlFamily, \
+-    EthtoolFamily, NetdevFamily, RtnlFamily, RtnlAddrFamily, RtnlRouteFamily
++    EthtoolFamily, NetdevFamily, RtnlFamily, RtnlNeighFamily, \
++    RtnlAddrFamily, RtnlRouteFamily
+ from .ynl import NetshaperFamily, DevlinkFamily, GtpFamily, PSPFamily, Netlink
+ 
+ __all__ = ["KSRC",
+@@ -36,4 +37,5 @@ __all__ = ["KSRC",
+            "NetshaperFamily", "DevlinkFamily", "GtpFamily", "PSPFamily",
+            "NlError",
+            "YnlFamily", "EthtoolFamily", "NetdevFamily", "RtnlFamily",
+-           "NlctrlFamily", "RtnlAddrFamily", "RtnlRouteFamily", "Netlink"]
++           "RtnlNeighFamily", "NlctrlFamily", "RtnlAddrFamily",
++           "RtnlRouteFamily", "Netlink"]
+diff --git a/tools/testing/selftests/net/lib/py/ynl.py b/tools/testing/selftests/net/lib/py/ynl.py
+index 69a6e9d9b390..ac13bf1ff23d 100644
+--- a/tools/testing/selftests/net/lib/py/ynl.py
++++ b/tools/testing/selftests/net/lib/py/ynl.py
+@@ -29,7 +29,8 @@ except ModuleNotFoundError as e:
+ 
+ __all__ = [
+     "NlError", "NlPolicy", "Netlink", "YnlFamily", "SPEC_PATH",
+-    "EthtoolFamily", "RtnlFamily", "RtnlAddrFamily", "RtnlRouteFamily",
++    "EthtoolFamily", "RtnlFamily", "RtnlNeighFamily", "RtnlAddrFamily",
++    "RtnlRouteFamily",
+     "NetdevFamily", "NetshaperFamily", "NlctrlFamily", "DevlinkFamily",
+     "GtpFamily", "PSPFamily",
+ ]
+@@ -49,6 +50,13 @@ class RtnlFamily(YnlFamily):
+         super().__init__((SPEC_PATH / Path('rt-link.yaml')).as_posix(),
+                          schema='', recv_size=recv_size)
+ 
++class RtnlNeighFamily(YnlFamily):
++    """Netlink interface for neighbour messages."""
++    # pylint: disable=too-few-public-methods
++    def __init__(self, recv_size=0):
++        super().__init__((SPEC_PATH / Path('rt-neigh.yaml')).as_posix(),
++                         schema='', recv_size=recv_size)
++
+ class RtnlAddrFamily(YnlFamily):
+     def __init__(self, recv_size=0):
+         super().__init__((SPEC_PATH / Path('rt-addr.yaml')).as_posix(),
+-- 
+2.56.1
+
