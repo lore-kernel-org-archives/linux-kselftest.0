@@ -1,66 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796070997;
-	b=RnXfM8kjT0xad0Zm36pwvDo60GeLC9Sh2nkULovWIDP89nUvFYRStgBNIBli4pLwLvJN
-	 OBV4+JU6fetpp3N6/RN7ui/F/GePtRd4WImSIFlEuAtDifpwF+wiSwmL9txIPwSqnpa3L
-	 WEX0Y0toZWQLjwXxr0zO/VB5S/Tzn7SOtKTM61LvkdSxWg46xeKtnfqmh8rpwj/B2BL/8
-	 0YEO+spQG0KfEuloEUhL/KjkDQxZBwquBkI8Gdk6e82/HThIHgMtRHagkBaaB6uob4jS7
-	 5vj4oJ5+R3y7aRpQj/FLttlTD5lBskpHTydfChbwO/CbanMQydCYKoWwY7R0eCChOmQ==
+	t=1796072082;
+	b=mQcIEX0J+ZAzNR8FUZDCtHkOQ93aoJKpAPkImidtf0KzMx6d2OGmxV0YLOWnW3FO0kbM
+	 ggWZduMk59hJKwA1V0dCNC+cQlDLfMrduIn0pugkW+p1FR+q+619u3FVMxduoMWYgtnUU
+	 etBf6fTS9YxIRu7L0u1208i64GSXEYt/aC1Jf/Cjbn2uQ6uG0L9SCsZqyrpD4MR673KmG
+	 ehgiXP9CIPvwIZ9bDhMMY+SCZeJJ0Wn8tKmQZ2hSZNlkh7hBRxTVeK7oPKBN45tVXcPxt
+	 pBLzsQVcMJe69KQatrREonbAJ4rJf11kXmWPLvmLtD3kXNFmb9OlZ+UY2G++Owj0m7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796072082;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
 	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=jUFDczjhIG78DJqAFUdUgdLkDZnLFycIVi7lHVnvr9M=;
-	b=13StjfE23TtDleejJ9oR0SH9oqG+ATEi6xslnVhI5zVpWp7+EQ+VapajNCRnlYyeeLQy
-	 FZV3tLro4OHRb1/7vwHxHJOvT/n33tNXRqyHTLmb/pw2Rva3XhmDntFMMpD7Q4r0m5Jcr
-	 lsJvKcMpVCR1EZB0YaY+w2V5HbK7klEbrcY3WWZMuqSgJrwanEJ+rjPrfoUGguSIccezX
-	 LegcIl1HGy7HKkyW3iHbpLoiPeGIgiaUQ1itSTAiIv/u/iRMmG/q+4dR7CfZmPEbXh0FG
-	 9bxQ6GpeSeD/qwPOv5lUHjrS8dTRmsD/E5lJT42bEjho7KK+b3RuaOlwTSNeWJylu/g==
+	bh=YG2WR0JaenJjit0F218E+WLAiB8s7pCWrOo8dQcgFJk=;
+	b=vutmUaQyGfRnvCyM9D+UDEcHMQTToio200NnBUHIIB8T/iDJQILArMsRJHUvKbY5/ymH
+	 U4KxOEWDcg+imjhyOBoNqup7vsaTCmTwHk9lGP2IGaHtd6dAb+EjcK3rDIjq39PbTHBE9
+	 b+zoBYWhWwS9SefDcifwHp3XkjIWjOQWqUVjfrrWVMmd6dM+Os1awgqtiQ6eCl5KACztr
+	 XrOp0dXgwcADzeOTkmJq7feEy6JWyGsQlIbin0cjoq5dtbmsFaKKFQVoItbkcdi2RPESG
+	 6v6AkSPshuBcFGxh5EtZuC/40ZK3WEIL9i6npnK69SXULa5gyHCxbEAi9AXWYp8MVdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mt8n8RA8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyRryuk+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DEA8606A325;
-	Mon, 30 Nov 2026 20:36:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C659C606A31A;
+	Mon, 30 Nov 2026 20:54:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mt8n8RA8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 968111F000C1;
-	Mon, 30 Nov 2026 20:36:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyRryuk+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DC321F000C1;
+	Mon, 30 Nov 2026 20:54:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796070997;
-	bh=jUFDczjhIG78DJqAFUdUgdLkDZnLFycIVi7lHVnvr9M=;
+	s=k20260515; t=1796072082;
+	bh=YG2WR0JaenJjit0F218E+WLAiB8s7pCWrOo8dQcgFJk=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Mt8n8RA8ih9PkFiJASq6adaGp1uaKCuPJoisRv+JU1Wy0M2FMM72V53GSV7MoteUg
-	 lz/Ucaskp0obaEeKjiIRwgLM+q1K/7P/mkhFo/GumeSkzIZb/cHjKIaHERRXqIICa7
-	 UaX3aRCCivj5oxoP0afFk1feJzPM7TV6hDuRqu+r3cqAsiVZlg59i4VnSmTZXSXh6g
-	 bYpzF39cdtSaEdoFv6nY0o0v/GPc6n6KNy96gReJxTfXhZltZ1L8Asxx72NStBSMQ8
-	 yL8dpvwkBTtIc2WSQ8vVSHy0lMPM3FcInu2bNz+F4bYJ4Rffv38DQaSWyE/2Q28Atn
-	 Z9I8IdslHXaHA==
+	b=IyRryuk+uOXvDQoL9UcR6iYSZU+h8U6yuW3hR5dPG0xaCAtG7Z912e9njfjalLb0s
+	 D79UjluEZhtgAOt3nmvJEt44ihvXzpB9Ma4j670HN15UlSEbGCgNWCZYG0amgM2tky
+	 tlZwroyPeh+2IGTNTlzZNQ5uhZVEo22GUSlYIYP2FNWLzBVd3RDUb+NZQ58NKXuwdk
+	 azEiM4ctM/+Lk0ie95Mf+lOA5nloJLqJrqtaLmyZ3WthATPwE+C7mzO/PYaHW1VRsm
+	 5WdAR4xz+Kr6ngnD9TCUumqWiBb+5SqfZWhPmYZeQXA42lpieY4oxjkf3LqNAAYby8
+	 REM2/emLnNK2Q==
 From: Thomas Gleixner <tglx@kernel.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Karl Mehltretter
- <kmehltretter@gmail.com>
-Cc: peterz@infradead.org, linux-kernel@vger.kernel.org, mingo@redhat.com,
- juri.lelli@redhat.com, vincent.guittot@linaro.org,
- dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
- mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
- paulmck@kernel.org, boqun@kernel.org, shuah@kernel.org, kees@kernel.org,
- viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
- oleg@redhat.com, bestswngs@gmail.com, xmei5@asu.edu,
- xujiakai24@mails.ucas.ac.cn, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, Dominik
- Maier <dmnk@google.com>
-Subject: Re: [PATCH 00/17] sched/mmcid: fixes for execve, mode switches and
- affinity
-In-Reply-To: <bd662cfb-4594-4868-9a7e-0393259b98e0@efficios.com>
-References: <cover.1794932121.git.mathieu.desnoyers@efficios.com>
- <87bj79s11m.ffs@fw13> <20261128192202.93895-1-kmehltretter@gmail.com>
- <875wxgshou.ffs@fw13> <8733sjs408.ffs@fw13> <awyrCYBrJS-CuBE8@gmail.com>
- <87ecc2qs9i.ffs@fw13> <bd662cfb-4594-4868-9a7e-0393259b98e0@efficios.com>
-Date: Mon, 30 Nov 2026 21:36:33 +0100
-Message-ID: <87bj76qcoe.ffs@fw13>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, mingo@redhat.com,
+ peterz@infradead.org
+Cc: linux-kernel@vger.kernel.org, dvhart@infradead.org, dave@stgolabs.net,
+ andrealmeid@igalia.com, shuah@kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH] selftests/futex: Retry the wake in futex_wait instead
+ of sleeping
+In-Reply-To: <7636700d-1aed-4e6f-adc6-720b1aa98501@efficios.com>
+References: <20261108142309.1527337-1-mathieu.desnoyers@efficios.com>
+ <7636700d-1aed-4e6f-adc6-720b1aa98501@efficios.com>
+Date: Mon, 30 Nov 2026 21:54:38 +0100
+Message-ID: <878q2aqbu9.ffs@fw13>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -72,83 +62,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-On Mon, Nov 30 2026 at 13:59, Mathieu Desnoyers wrote:
-> Two small things:
->
->   - In the affinity patch, the !CONFIG_SCHED_MM_CID stub of
->     mm_update_cpus_allowed() has no body: "{ }" is missing. I added it
->     in my split.
->
->   - In this patch, the new comment in the last user branch of
->     sched_mm_cid_exit() says that sched_mm_cid_after_execve() handles
->     a stale transit. That function has no such code in this version.
->     It does not need it: with the hooks in exec_mmap(), a task never
->     rejoins the old mm. So the last sentence of the comment can go.
+On Sun, Nov 08 2026 at 09:34, Mathieu Desnoyers wrote:
+> On 2026-11-08 09:23, Mathieu Desnoyers wrote:
+>> Each futex_wait test starts a waiter thread, which calls futex_wait()
+>> with a 30ms timeout. The main thread sleeps 10ms, then expects
+>> futex_wake() to wake one waiter. So the test assumes that the waiter
+>> reaches futex_wait() within 10ms, and that the main thread runs again
+>> within 30ms.
+>> 
+>> A busy machine breaks both. The built-in locktorture at times holds a
+>> spinlock for 100ms with preemption off. With it, private_futex failed in
+>> about 0.5% of the runs in 8-CPU VMs, on v7.4-rc1.
+>> Timestamps showed two cases. The waiter started up to 75ms late, after
+>> the wake. Or the main thread woke up to 105ms late, after the waiter
+>> had timed out.
+>> 
+>> Fix this by retrying futex_wake() every millisecond until it wakes the
+>> waiter, for up to 5s. Give the waiter a timeout of 10s, so that it
+>> outlasts the retries. The tests then wait for the waiter, instead of
+>> assuming when it runs.
+>> 
+>> With this patch, private_futex passed 6000 runs of 6000 in the same VMs,
+>> and the three tests 2000 runs of 2000.
+> Self-nack. That's flaky as well. A bounded retry can still fail. This
+> needs a proper synchronization flag. Will respin a v2.
 
-Correct. I missed that one.
+See:
 
-> I also checked your two patches with the Spin model I mentioned in the
-> cover letter. It runs up to 3 tasks on 2 or 3 CPUs, with up to 6
-> possible CPUs. No run found a violation of these:
->
->   - The CIDs stay unique and below the number of possible CPUs.
->   - mm_get_cid() never waits.
->   - No affinity change is lost.
->   - The affinity update never reads a freed mm.
->
-> Without your patches, the model finds the known bugs, the 0x80000000
-> CID among them.
->
-> The model found one new case with your affinity patch. It needs 4
-> possible CPUs or more. The mm starts in per CPU mode, and pcpu_thrs
-> was computed for the allowed CPUs of its threads. Then:
->
->   - A new child gets more allowed CPUs before sched_post_fork().
->     Another task can do this with sched_setaffinity() on the new pid.
->     With CLONE_INTO_CGROUP, cpuset_fork() does it with the CPUs of the
->     target cpuset.
->   - mm_update_cpus_allowed() skips the child, which is not active yet.
->   - sched_mm_cid_add_user() adds the child's CPUs to the mm. It drops
->     the return value of __mm_update_cpus_allowed(), so pcpu_thrs is not
->     recomputed.
-
-> pcpu_thrs keeps the value of the smaller mask. So the mm stays in per
-> CPU mode when its user count drops below the threshold of the new
-> mask. Only an affinity change which adds a CPU to the mm recomputes
-> pcpu_thrs later. For example, a process left with 2 threads allowed on
-> 6 CPUs would use CIDs up to 5 instead of 0 and 1. The CIDs stay unique
-> and in bounds.
-
-Indeed.
-
-> This change on top of your affinity patch passes in the model. The
-> selftests give the same results with it:
->
-> --- a/kernel/sched/core.c
-> +++ b/kernel/sched/core.c
-> @@ -11007,8 +11007,12 @@ static bool sched_mm_cid_add_user(struct task_struct *t, struct mm_struct *mm)
->  	/*
->  	 * Update allowed CPUs to take any affinity change, which happened
->  	 * before sched_mm_cid_fork() acquired the locks, into account.
-> +	 * Adjust the threshold to a wider set, as mm_update_cpus_allowed()
-> +	 * does.
->  	 */
-> -	__mm_update_cpus_allowed(mm, &t->cpus_mask);
-> +	if (__mm_update_cpus_allowed(mm, &t->cpus_mask) &&
-> +	    cid_on_cpu(mm->mm_cid.mode))
-> +		mm->mm_cid.pcpu_thrs = mm_cid_calc_pcpu_thrs(&mm->mm_cid);
->  
->  	t->mm_cid.active = 1;
->  	hlist_add_head(&t->mm_cid.node, &mm->mm_cid.user_list);
->
-> How do you want to route your patches? You can take them yourself.
-> Or I can carry them in the next version of this series, if you give me
-> your Signed-off-by for them. The selftests would come on top.
-
-Sure, pick them up and fold the fixes in. Just add a Suggested-by: tglx
-tag. That's good enough.
-
-Thanks,
-
-        tglx
-
+6c4a1b972643 ("selftests/futex: Provide thread creation and synchronization helpers")
+23dd3f884926 ("selftests/futex: Use thread synchronization helpers instead of usleep()")
