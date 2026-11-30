@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053598;
-	b=v7axMdrc/ip8vwT84uItQFAK7XDHfw6hNcqAKvRz6XpHY0hRbUwebi7+QsMsitNfYUvC
-	 X9H5pIKv7+be3TVepFk0ESYbZZ//ynjUmws1lR6+08eRsvH/tqOIHwYjubLz8WfygHNji
-	 1UAk8Z+XhWXs/8MyMhK9TuJ/Dyi5M4p02wgMakK4/h2t7fJNDeBrZklDEsQVvqA6dQQFx
-	 bba/iMucThyMQZGpwyPk2cv5mAPJSnayjuwgZ24Xu0gik3qf0eKdI/4VUtPsf1kYdOhOp
-	 AQjOnxGHkoDQi82Mtih7VyYllK3fmzAjsPhoT+0kwSb2l9DXxbJP4ZgMUV75/XFdoNA==
+	t=1796053600;
+	b=QN8rfNRjcn0Yw+otIx6du7vw7fvAYm0bK7elQWQbIanszsW+4uhsXlTw02pFyXqi1yuK
+	 w0JiraEkBExzo40Qoc6MrJ5jcEw+RJOGbhpsnCXxWRiHeEZN13se/OAxTYk6TQHvcqeqH
+	 bcauPLmGQDFpg/lMjZjFID0ZBwjgQN3n0GB+oDoTOtjq1raNHYC7iCvIUvRCAxZqoZTyJ
+	 wsKi/afioDct4zWLdatwZUBb+RVvQN+fclyHIouC2YGFyfkJCaZob74c0Q19FU1sUWMfo
+	 +8qvQ/WkZSRlTvaGPNN7tQ+6nmB2Ev8lrQOCNurlwH0FpT0g3U/Q6Xr9HzdrgrcqQdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053600;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=gDdKiggkySBAFnnsDf69yNOmQ+ztJYO0Va1e67d+OvQ=;
-	b=OLGzhK5TFU/1ea86qqTWvdiztZaw5vOSq6JQJQzwCX0F7pBQDa8BpSdYFae5of1QeiUF
-	 Fwq3NUyMpKCXrpvHMS8DipM5RJv2GdVPDcJ/zjjpqAuOtT+00nd6t5/ZqVnIIR2ERS+Da
-	 +3Sw13nNqazKXbHrbxbVlr7tpTIipDKuyK0NUnWZ8Pew2E7j/LwtT7R6I4CYb8JwUlyg8
-	 eJGlm8Hsmjq4w59036rRsErrvzPiyhHQGDjo2xv6CZpgCYESSQkpu4MgnVpsMjhhiX+hl
-	 4Wt7JjB+Ko4vmZixrUGt3verrXBIXAAsYZs+PtWjIt83C54nsf45MNCHbkDCwRynRBQ==
+	bh=e6D1QR3Ai1k830hR2HflRPJ0omuAvHpmCeZw0hmRac0=;
+	b=G1EaY80Hx/8zVauWf6fAcZQpWNWd9SyLSyvOWH5v6Qw6D5U84Qk//MkjeZ4yy4agl4Q6
+	 xCYn3sqio92cj5liIBa/na0d9jOLL0bIorJ6x3u6byHh/qYGMdopVB8/SjdIFj8t/dYQq
+	 FsivYXwhrYjaKQtneU+QtbmpoBZJhOwqTldzUMLkNVciBtM8v3znMhZCedDyRC9utWvhk
+	 018MFmHjPl3VHVaoa/ResNK92zLDzBTzkRy0Vio7akeQ9VX4sK1EdNjART5CPjVXz6Qjd
+	 FK49XQTNb6rvgMFr2rG9ZLTS/5FOQreReqwRKPWG0YicSr5aqjNuRaA6+nTweV2hF1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NhVs/bFi";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEtCc9dL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECDAD606A31C;
-	Mon, 30 Nov 2026 15:46:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A40606A32D;
+	Mon, 30 Nov 2026 15:46:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhVs/bFi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D63AB1F000C1;
-	Mon, 30 Nov 2026 15:46:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEtCc9dL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04FCC1F0089F;
+	Mon, 30 Nov 2026 15:46:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796053597;
-	bh=gDdKiggkySBAFnnsDf69yNOmQ+ztJYO0Va1e67d+OvQ=;
+	s=k20260515; t=1796053599;
+	bh=e6D1QR3Ai1k830hR2HflRPJ0omuAvHpmCeZw0hmRac0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NhVs/bFilKwxUP9eimAmQ4uIJV9M6CjQnvO/ekuxA2jQ3lzIPR5NdUWJBgd1UBLTW
-	 Lsm0Ri7mvru2Cbfi1Smqose4H4vIQqFsCchT9KW2oRSBrd0MPpW7HCWfZK1AHEPfwn
-	 pl2++44Xcd2CDGBsVsbub2BMVnU1vfQq7bqKuozXWEgk8LPxzuBeHrYdBRF7odgZDZ
-	 a/b88BmEfqhlM4OrVZNg6mMMq50wjgMrB7U01RkuMigJITotFAxMJ9bvxzf7jyEPhx
-	 6q5VOlLPVvYRxga0dCM3hfjD58SAOVuNHhSj4SFNnq5c69dfw7PRaQk6uq6qT/ITJ3
-	 hWn2mt9QkHoAA==
-Subject: Re: [PATCH net-next 1/3] ppp: transmit data frames without the unit
- and channel locks
+	b=aEtCc9dLQdYJ1yEkzD2HcTMVpA3+pN7CHQjsikJHrPBV9fO9EeGUM70QYJNWnBoaX
+	 oKrE6gqtpzdrHPznm4nfB15QfGkt6QcWhiXCDs6kNtfo8x+1Q5CIgLrzOqE8AXP2jF
+	 7ioHI6ccl6ou+ZnfGdCbTgWaqW9BpCRsR0eQb1zuxZvsK/I2gpVZrt0FmMl9NG8aU0
+	 9ZC9h9PWhLNS++qOkfcuju48VsmssNRIClSYB58rb4+WFLf4Z9kM0kI96EKwWNU5Jn
+	 uAHNCP//rxbP5xgIuNTkt3A64EjKN6GFKdIK3abBpS9FKWEYsa7BjySFcRr8/FTMdC
+	 4THplRjLOFU2Q==
+Subject: Re: [PATCH net-next 2/3] pppoe: transmit without the PPP channel lock
 From: netdev-bot+sashiko@kernel.org
 To: julius@bairaktaris.de
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -50,10 +49,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  bigeasy@linutronix.de, 26031212468@stu.xidian.edu.cn,
  linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Mon, 30 Nov 2026 15:46:36 +0000
-Message-ID: <179605359638.3146.9210576638379871377@kernel.org>
-In-Reply-To: <20261129144319.1489366-2-julius@bairaktaris.de>
-References: <20261129144319.1489366-2-julius@bairaktaris.de>
+Date: Mon, 30 Nov 2026 15:46:38 +0000
+Message-ID: <179605359860.3146.12572744025587000630@kernel.org>
+In-Reply-To: <20261129144319.1489366-3-julius@bairaktaris.de>
+References: <20261129144319.1489366-3-julius@bairaktaris.de>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -78,228 +77,198 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] ppp: race with ppp_unregister_channel() causes NULL deref and
-  UAF in ppp_xmit_lockless()
-- [Low] Baseline decision: false positive, resolved later in the series.
-- [Low] When `ppp_set_compress()` (drivers/net/ppp/ppp_generic.c)
-  installs a transmit compressor while `ostate` is NULL, it now always…
-- [Low] The channel API documentation was not updated for the new
-  `lockless_xmit` contract, and this is still true at the end of the…
+- [High] pppoe: premature unbind in ppp_unregister_channel() with
+  lockless_xmit
+- [Low] The commit message says pppoe_xmit() only reads fields that 'are
+  set before the channel is registered and stay valid until…
+- [Low] Documentation/networking/ppp_generic.rst still promises every
+  channel (lines 236-238): 'The generic layer will not call the…
+- [Low] The patch marks the stores that clear po->pppoe_dev with
+  WRITE_ONCE(), in pppoe_release() (pppoe.c:526) and…
 
 --
 
-ppp: transmit data frames without the unit and channel locks
+pppoe: transmit without the PPP channel lock
 
-This adds ppp_xmit_lockless(). It sends data frames straight to the first
-channel under RCU, without ppp->wlock and pch->downl, as long as no
-multilink, compression, VJ, loopback, filter or backlog work applies.
-Channels opt in with a new lockless_xmit flag, and ppp_set_compress() now
-waits for a grace period after it installs the first transmit compressor.
+This patch sets lockless_xmit on PPPoE channels. With it, ppp_generic
+calls pppoe_xmit() from several CPUs at once without the channel lock. It
+also uses WRITE_ONCE() for the stores that clear po->pppoe_dev in
+pppoe_release() and pppoe_unbind_sock_work(), and READ_ONCE() for the
+load in pppoe_xmit().
 
-> diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
-> index bd5a7630f297d..89a756ae3f4a2 100644
-> --- a/drivers/net/ppp/ppp_generic.c
-> +++ b/drivers/net/ppp/ppp_generic.c
+> pppoe_xmit() reads the session's device, session ID and peer address,
+> which are set before the channel is registered and stay valid until
+> pppox_unbind_sock() has unregistered it, and hands the frame to
+> dev_queue_xmit().
+
+[Severity: Low]
+Is this accurate for the session ID? In pppoe_connect(), po->num is
+written only after the channel is registered and after PPPOX_CONNECTED
+is set:
+
+drivers/net/ppp/pppoe.c:pppoe_connect() {
+    ...
+		error = ppp_register_net_channel(dev_net(dev), &po->chan);
+		if (error) {
+			delete_item(pn, po);
+			goto err_put;
+		}
+
+		sk->sk_state = PPPOX_CONNECTED;
+	}
+
+	po->num = sp->sa_addr.pppoe.sid;
+    ...
+}
+
+pppoe_xmit() checks PPPOX_CONNECTED and then copies po->num into ph->sid
+without taking any lock.
+
+pppoe_xmit() also reads sk->sk_state without a lock. That field is still
+written while the channel is registered: pppox_ioctl() handles
+PPPIOCGCHAN with sk->sk_state |= PPPOX_BOUND under lock_sock().
+
+What seems to protect these fields is that pppd gets the channel index
+through PPPIOCGCHAN. That ioctl takes lock_sock(), so it runs after
+pppoe_connect() has called release_sock().
+
+Only a CAP_NET_ADMIN process that guesses the channel index and attaches
+it during connect could see po->num == 0. The old downl lock never
+ordered against pppoe_connect() either, so this patch adds no new race.
+
+Could the commit message state that invariant instead? Alternatively,
+pppoe_connect() could assign po->num before ppp_register_net_channel()
+so that the stated ordering holds.
+
+> diff --git a/drivers/net/ppp/pppoe.c b/drivers/net/ppp/pppoe.c
+> index de6edc31790fb..f14ed72eb9d56 100644
+> --- a/drivers/net/ppp/pppoe.c
+> +++ b/drivers/net/ppp/pppoe.c
 
 [ ... ]
 
-> @@ -1660,8 +1660,73 @@ static void ppp_xmit_flush(struct ppp *ppp)
-
-[ ... ]
-
-> +static bool ppp_xmit_lockless(struct ppp *ppp, struct sk_buff *skb)
-> +{
-
-[ ... ]
-
-> +	rcu_read_lock();
-> +	pch = list_first_or_null_rcu(&ppp->channels, struct channel, clist);
-> +	if (!pch)
-> +		goto out;
-> +	chan = pch->chan;
-> +	if (!chan->lockless_xmit)
-> +		goto out;
-> +
-> +	skb->dev = dev;
-> +	/* Do not dirty a cache line shared by all CPUs for every frame. */
-> +	if (READ_ONCE(ppp->last_xmit) != now)
-> +		WRITE_ONCE(ppp->last_xmit, now);
-> +	dev_sw_netstats_tx_add(dev, 1, skb->len - PPP_PROTO_LEN);
-> +
-> +	if (unlikely(!chan->direct_xmit && skb_linearize(skb)))
-> +		kfree_skb(skb);
-> +	else if (WARN_ON_ONCE(!chan->ops->start_xmit(chan, skb)))
-> +		kfree_skb(skb);
+> @@ -639,6 +639,7 @@ static int pppoe_connect(struct socket *sock, struct sockaddr_unsized *uservaddr
+>  		po->chan.ops = &pppoe_chan_ops;
+>  		po->chan.direct_xmit = true;
+>  		po->chan.xmit_offload = true;
+> +		po->chan.lockless_xmit = true;
 
 [Severity: High]
-Can ppp_xmit_lockless() see a channel that ppp_unregister_channel()
-has already torn down?
+Does ppp_unregister_channel() still wait for lockless senders in every
+case once this is set?
 
-The lockless path reads pch->chan without downl and without a NULL
-check. It then dereferences chan->lockless_xmit and calls
-chan->ops->start_xmit(). The comment above the function says this is
-safe because the channel stays registered until
-ppp_disconnect_channel() has unlinked pch->clist and waited for a
-grace period. That only holds when the ppp_disconnect_channel() call
-made by ppp_unregister_channel() is the one that does the unlinking.
+ppp_xmit_lockless() finds pch on ppp->channels under rcu_read_lock()
+only. It then loads pch->chan and calls chan->ops->start_xmit() without
+ppp->wlock or pch->downl. That is only safe if ppp_disconnect_channel()
+has done list_del_rcu(&pch->clist) and synchronize_net() before
+ppp_unregister_channel() sets pch->chan to NULL.
 
-PPPIOCDISCONN calls ppp_disconnect_channel() with ppp_mutex held, but
-ppp_unregister_channel() calls it without ppp_mutex, so the two can
-run at the same time:
+ppp_disconnect_channel() can be entered twice for the same channel,
+though:
 
-CPU0 (PPPIOCDISCONN)            CPU1 (channel teardown)
-ppp_disconnect_channel()
-  pch->ppp = NULL under upl
-                                ppp_unregister_channel()
-                                  ppp_disconnect_channel()
-                                    sees pch->ppp == NULL, returns
-                                  pch->chan = NULL under downl
-                                  returns, driver frees chan
-  ppp_lock(ppp)
-  list_del_rcu(&pch->clist)
-  synchronize_net()
+- ppp_ioctl() handles PPPIOCDISCONN under ppp_mutex, without
+  lock_sock().
+- pppox_unbind_sock() calls ppp_unregister_channel() under lock_sock(),
+  without ppp_mutex.
 
-Until CPU0 reaches list_del_rcu(), pch is still the first entry on
-ppp->channels. A sender on another CPU can then load pch->chan as
-NULL and oops on chan->lockless_xmit. A sender that loaded chan just
-before CPU1 cleared it can still be inside chan->ops->start_xmit()
-after the driver has freed the channel. Nothing waits for a grace
-period between pch->chan = NULL and the driver freeing chan.
+The first caller clears pch->ppp under pch->upl and drops upl. Only
+then does it take ppp_lock() for list_del_rcu() and sleep in
+synchronize_net(). A second caller that arrives in that window sees
+pch->ppp == NULL and returns -EINVAL at once.
 
-PPPIOCCONNECT has a similar window. If ppp_connect_channel() takes
-downl after ppp_unregister_channel() has returned from
-ppp_disconnect_channel() but before it clears pch->chan, it sees a
-non-NULL chan and links pch onto ppp->channels. pch->chan then goes
-to NULL while pch stays on the list.
+Consider pppd issuing PPPIOCDISCONN while a PADT runs
+pppoe_unbind_sock_work(), or while pppoe_release() or pppoe_flush_dev()
+unbinds the socket. ppp_unregister_channel() can then set pch->chan to
+NULL under downl and return in two states: with pch still on
+ppp->channels, or with the grace period still pending.
 
-The locked path survives both, because ppp_push() checks pch->chan for
-NULL under downl and drops the frame. The new path doesn't take downl,
-so the same races now end in a NULL deref or a use-after-free. They
-are reachable from ordinary teardown, for example a PPPoE PADT or a
-socket close racing with pppd's PPPIOCDISCONN. A process with
-CAP_NET_ADMIN in a user namespace can also trigger them on purpose.
+A sender that already found pch then dereferences a NULL chan at the
+chan->lockless_xmit check in ppp_xmit_lockless(). A sender that is
+already inside pppoe_xmit() keeps using po->num, po->pppoe_pa.remote and
+the socket itself. It does so after pppox_unbind_sock() has returned,
+and possibly after pppoe_release() has dropped its reference with
+sock_put().
 
-Would it be enough to read pch->chan with READ_ONCE() and bail out on
-NULL here? ppp_unregister_channel() would then clear it with
-WRITE_ONCE() and wait for a grace period before it returns to the
-driver. Or would you rather serialise the two ppp_disconnect_channel()
-callers so that the existing synchronize_net() always runs before
-pch->chan is cleared? The second option would not cover the
-PPPIOCCONNECT case on its own.
+In the ppp_push() path, pch->downl covers this. ppp_push() holds downl
+across start_xmit(), and ppp_unregister_channel() takes downl before it
+clears pch->chan. The lockless path has nothing equivalent, and this
+patch is what routes PPPoE frames through it.
+
+How would you like to close this? An unconditional synchronize_net() in
+ppp_unregister_channel() alone does not look sufficient. The other
+caller may not have run list_del_rcu() yet when that grace period
+starts.
+
+Should the second ppp_disconnect_channel() caller wait for the first one
+to finish the list removal and the grace period? Or should the channel
+be unlinked from ppp->channels before pch->ppp is cleared, so that
+seeing NULL there implies it is already off the list?
 
 [Severity: Low]
-Should Documentation/networking/ppp_generic.rst and the start_xmit comment
-in include/linux/ppp_channel.h be updated for the new lockless_xmit
-contract?
+Should Documentation/networking/ppp_generic.rst be updated as well?
+pppoe is the first in-tree channel to set lockless_xmit, but the
+document still promises every channel:
 
-ppp_generic.rst still lists this as a guarantee of the generic layer:
+  The generic layer will not call the start_xmit() function for a
+  channel while any thread is already executing in that function for
+  that channel.
 
-  * The generic layer will not call the start_xmit() function for a
-    channel while any thread is already executing in that function for
-    that channel.
+The document also says start_xmit() can return 0 for flow control, with
+the channel calling ppp_output_wakeup() later.
 
-It also says start_xmit() may return 0 for flow control, and that the
-generic layer will retry the frame after ppp_output_wakeup(). The
-struct ppp_channel_ops comment for start_xmit still says "Returns 1 if it
-was accepted, 0 if not".
+For a lockless_xmit channel, ppp_xmit_lockless() calls
+chan->ops->start_xmit() under rcu_read_lock() only, from several CPUs at
+once. It also treats a 0 return as a bug, with WARN_ON_ONCE() and
+kfree_skb().
 
-For channels that set lockless_xmit, ppp_xmit_lockless() calls start_xmit()
-from several CPUs at once without pch->downl. It can also run at the same
-time as ppp_push() and __ppp_channel_push(), which do hold downl. A 0
-return here gives a WARN and drops the skb instead of queuing it.
+The only description of the new contract is the comment on
+struct ppp_channel::lockless_xmit in include/linux/ppp_channel.h
+("concurrent start_xmit, never 0"). No patch in the series touches
+Documentation/.
 
-The downl comment in struct channel says it protects chan and the
-file.xq dequeue. That is now incomplete, because pch->chan is read here
-under RCU only.
-
-The only place the new rules are written down is the field comment
-"concurrent start_xmit, never 0". As far as I can tell, no Documentation/
-files change anywhere in the series.
-
-> +	ret = true;
-> +out:
-> +	rcu_read_unlock();
-> +	return ret;
-> +}
-
-[ ... ]
-
-> @@ -3153,11 +3218,17 @@ ppp_set_compress(struct ppp *ppp, struct ppp_option_data *data)
->  			ocomp = ppp->xcomp;
->  			ostate = ppp->xc_state;
->  			ppp->xcomp = cp;
-> -			ppp->xc_state = state;
-> +			WRITE_ONCE(ppp->xc_state, state);
->  			ppp_xmit_unlock(ppp);
->  			if (ostate) {
->  				ocomp->comp_free(ostate);
->  				module_put(ocomp->owner);
-> +			} else {
-> +				/* Compression can start with the next CCP
-> +				 * frame from pppd; let lockless senders that
-> +				 * saw no compressor finish first.
-> +				 */
-> +				synchronize_net();
->  			}
-
-[Severity: Low]
-Does this need to hold up every PPP ioctl on the system for a full grace
-period?
-
-ppp_ioctl() and ppp_compat_ioctl() call ppp_set_compress() with the global
-ppp_mutex held:
-
-ppp_ioctl()
-    mutex_lock(&ppp_mutex);
-    ...
-    ppp_set_compress()
-        synchronize_net();
-
-This happens on the first transmit PPPIOCSCOMPRESS of a session and again
-after every ppp_ccp_closed(). While it runs, all other PPP ioctls on every
-unit in every namespace wait behind it.
-
-The wait only matters for units whose first channel sets lockless_xmit.
-pptp, l2tp, async and sync units pay for it too, even though they can never
-take the lockless path. Could the wait be skipped for those units?
-
-PPPIOCDISCONN already calls synchronize_net() under ppp_mutex through
-ppp_disconnect_channel(), and this one runs once per CCP negotiation, so
-the cost is modest. The commit message mentions the wait. It doesn't say
-that the wait runs under the global mutex or that every unit pays for it.
-
-[ ... ]
-
-> diff --git a/include/linux/ppp_channel.h b/include/linux/ppp_channel.h
-> index 15bc3aa4f1715..a0de060623a11 100644
-> --- a/include/linux/ppp_channel.h
-> +++ b/include/linux/ppp_channel.h
-> @@ -44,6 +44,7 @@ struct ppp_channel {
->  	int		speed;		/* transfer rate (bytes/second) */
->  	bool		direct_xmit;	/* no qdisc, xmit directly */
->  	bool		xmit_offload;	/* accepts GSO and CHECKSUM_PARTIAL skbs */
-> +	bool		lockless_xmit;	/* concurrent start_xmit, never 0 */
-
-[Severity: Low]
-Nothing in this patch sets lockless_xmit. With this patch applied on its
-own, ppp_xmit_lockless() always takes the goto out after this check:
-
-	if (!chan->lockless_xmit)
-		goto out;
-
-So the new path is never used.
-
-The next patch in the series, "pppoe: transmit without the PPP channel
-lock", adds po->chan.lockless_xmit = true in pppoe_connect(), so this is
-resolved by the end of the series. pptp and l2tp intentionally don't opt
-in.
-
-Would it help to say in the commit message that the first user comes in
-the next patch?
-
->  };
 >  
->  #ifdef __KERNEL__
+>  		error = ppp_register_net_channel(dev_net(dev), &po->chan);
+>  		if (error) {
+
+[ ... ]
+
+> @@ -814,7 +815,7 @@ static int pppoe_xmit(struct ppp_channel *chan, struct sk_buff *skb)
+>  {
+>  	struct sock *sk = chan->private;
+>  	struct pppox_sock *po = pppox_sk(sk);
+> -	struct net_device *dev = po->pppoe_dev;
+> +	struct net_device *dev = READ_ONCE(po->pppoe_dev);
+
+[Severity: Low]
+Should pppoe_fill_forward_path() use READ_ONCE() too? It still loads
+po->pppoe_dev without annotation. pppoe_release() and
+pppoe_unbind_sock_work() now clear that field with WRITE_ONCE():
+
+drivers/net/ppp/pppoe.c:pppoe_fill_forward_path() {
+	struct sock *sk = chan->private;
+	struct pppox_sock *po = pppox_sk(sk);
+	struct net_device *dev = po->pppoe_dev;
+
+	if (sock_flag(sk, SOCK_DEAD) ||
+	    !(sk->sk_state & PPPOX_CONNECTED) || !dev)
+		return -1;
+    ...
+	ctx->dev = dev;
+    ...
+}
+
+pppoe_fill_forward_path() is called from ppp_fill_forward_path(). That
+function finds the channel with list_first_or_null_rcu() on
+ppp->channels and takes neither downl nor lock_sock().
+
+This means it can run in pppoe_release() after
+WRITE_ONCE(po->pppoe_dev, NULL) and before pppox_unbind_sock(). KCSAN
+would still report that pair. In theory, the compiler could also reload
+the field between the NULL check and the use.
+
+>  	struct pppoe_hdr *ph;
+>  	int data_len = skb->len;
+>
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129144319.1489366-1-julius%40bairaktaris.de
