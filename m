@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796037360;
-	b=LP35bHxr/wvzAiX06yp1XEbx4rVwhR877wG1Y6rjdm/gsubVGzw6tivd45TXTRkb/yK0
-	 krKhHNa6k8wQPnaiP0WNRJNeZbuQHxQv7H39kiatFGqAt19bpcqp6qFwOl3qNTTNMxghh
-	 Ov/FHTGBuacysS7lvfcvOJbz2yl0evMPIhu2gL6ndm2WeQESlieITDDPZNnyGPQ1NWunE
-	 3oGhBnJy3EkHLkClJp6qyW9PYwMvlRmWtE1A3ecD2qBBmOMDmjPUBh0ZSpzJq+oBCyZ0d
-	 0ieRvxxjutYqXfmJ1P1EtFp25ZkNn0gguvdVLCgkDSZLOq8+7lM3kZQGbtTE2LurC1Q==
+	t=1796037408;
+	b=1w3IbDbcJn9fUr+/b3jQO0HxsRXfIt0vcZayq4sIwZOB8OJT6p0BEC0pSvqqLTiib9F+
+	 GLlzimCx3i3rdqoM5PrGlBVAAr1JOiBsEdblkfSqZxNTR+Y6d0cSA47dp4FQ5JAwezyfi
+	 kyH0JAQd8QaMbyB0eIH1k3JzWoOQXA3rkUXbgecH5m/O9wxeYBtycxG3aDkLq5WdaNEdt
+	 F0dWiw5m1SBe4KIpALv1R+NSf6j4TJ7bwMv+yBLyo/qlxHWBl1UGAP4bylBr2Ke9nT9ts
+	 QDmyNu97PxP8edO0zNFP47RCyHehQXKJJzgr6P3Qbk2v/B3XQVaBgDX9gZZmgW1Q+xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037360;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037408;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=gZkzSKO1lXmCLX/IzX51WQTDGkwBs/CaRJn/wB8AID8=;
-	b=rPUusXh46mNQ1vi3uaV4nUDdcWAhQfyhAb/+DxOUCwYiH3tZCVgskPwQqk+xoO1pd6e+
-	 rN9ezliTlmDQYniQWrN2yoym3sFX2dBHIpvzNywpX5BV9bli2C0OblQDJDBdXSqmKlOL5
-	 fd9TBLyA2Lf0kcKAwjoMLkWkzNa4l4vZVu7Akv7ZPL92DqnY5rgSleL0i3kQhzIEt1AQq
-	 MASYC8EiiKKKwWnkfLm1f/K7L1ulgRG3GIe30k8hDJVSluhundLokKFRRRg0UtbkDkllB
-	 9qonIDRIO8CIr8+mktf5ZnpwVPca6LOhnDB7NtHW2bWxtllHSsrL+Qvv54WWYCd3cRQ==
+	bh=2HH0YjloFpL7KtWHPa7vFsZWuUSeFCQ395TeUxVaQjE=;
+	b=yTXO9NKsyAQAYOJFxE2t3P3k6K19qj73UzNrxQ/N/3PqOjAI1cqqQdMpctu5TKGLLWzu
+	 AtLzbj8AagWlO+CDqzd78s6ifJMXcrDLW1Ek0Faz3pqt2iek1HzWektWJJ/cZgiANfnjv
+	 hpfpOXTBzaqfW6eVFadTM4jb7gqQUMav1oTjgWrsMcsTMlXfWKxxz/rMkhstuE6DkVDi9
+	 95lnXiDLmpUQyADPgBdTPKBauRS9/0rfy0RUDTKt0K+TQc17rbP1LQSRUCvt+ytT8a1ei
+	 4levwxyRckibi5WzXrbc4BSnkZ1hlSBwDX8ol4nlP36LwmR5ykU+p+zkHkxM4Rzo98w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2JSrJ+A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okDMJJSr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14AAC606A31C;
-	Mon, 30 Nov 2026 11:16:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D14606A327;
+	Mon, 30 Nov 2026 11:16:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2JSrJ+A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D7E71F0089A;
-	Mon, 30 Nov 2026 11:15:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okDMJJSr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 645271F000C1;
+	Mon, 30 Nov 2026 11:16:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796037359;
-	bh=gZkzSKO1lXmCLX/IzX51WQTDGkwBs/CaRJn/wB8AID8=;
+	s=k20260515; t=1796037407;
+	bh=2HH0YjloFpL7KtWHPa7vFsZWuUSeFCQ395TeUxVaQjE=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=a2JSrJ+AQXTEDB8rhWyQDTm7PBeSm28X4kM+UxQRJCmWVYB180K0wFkE2hdhL85V4
-	 /VqaFKxDUpLSvhrkfFwXQVioso5VFkwa4ljQ+eZ5bW8Ouxqn3bjFcHp+CSVDIG8WjB
-	 dJdcxz5BYQWdR2Dj1cC8jxsVU+Mosf/Xlux8IUzxNRTJmytcsoqOqJon3S/5E8wdk1
-	 sA+/xOwqJu5tzLWSzSWXg44nVJODcw4/Ms9ACQFuX0HItHqx2y8beGagoW73oywAU7
-	 3JZlgCUd3qoC7bjrfCOHqPX3swXaJYlIc29CDGQEB4xdvoBFZRLMSJ9fhy856K7Hgn
-	 k55Y3JbrHcKZA==
-Message-ID: <d525bd1b-8fe3-4ae1-a878-070a51c7df55@kernel.org>
-Date: Mon, 30 Nov 2026 12:15:53 +0100
+	b=okDMJJSrraLiTn8fSTPzY9grze4gwYVEid7mQ5rCSBygQdhc6htqh1LdZdJwjeqng
+	 pYA97UacW6J1LupSIoR7W9zqrRzlKfuvpGl2DgEDG3R41DU7rS/MSrOVI4dNj19sW/
+	 5A3B7bSF2vv+PP6gKWoV3DkSpZgixvtNRixaCVr1fXPg/oqxd4L8f8V4DVkLYniBw/
+	 VlU+jtpVehwQcixDLT4xD2Ond2qMsasNFKfMUnh+i3DyqE4cmVoAN1XQa4SaWdEUY6
+	 YQR/wV/G4JhGipJyfd2LShPW1Q5v3xjyYOTv7IiyRNWWdozreN2psG2yJqQsAr3f2p
+	 vIXEqSaseX/9A==
+Message-ID: <5dc75efc-7141-4e6d-afd4-00699a62dc07@kernel.org>
+Date: Mon, 30 Nov 2026 12:16:40 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] selftests/mm: skip tests when FOLL_FORCE writes are
- denied
+Subject: Re: [PATCH 1/3] selftests/mm: add a probe for FOLL_FORCE writes
+ through /proc/self/mem
 To: Nikolai Dokutovich <ndokutovich@gmail.com>,
  Andrew Morton <akpm@linux-foundation.org>
 Cc: Shuah Khan <shuah@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
@@ -61,6 +61,7 @@ Cc: Shuah Khan <shuah@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
  Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
 References: <20261129040025.37113-1-ndokutovich@gmail.com>
+ <20261129040025.37113-2-ndokutovich@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -107,7 +108,7 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261129040025.37113-1-ndokutovich@gmail.com>
+In-Reply-To: <20261129040025.37113-2-ndokutovich@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
@@ -115,23 +116,111 @@ On 11/29/26 05:00, Nikolai Dokutovich wrote:
 > A write through /proc/self/mem into a mapping that is not writable is
 > performed by the kernel as a forced write.  Since commit
 > 41e8149c8892 ("proc: add config & param to block forcing mem writes")
-> such a write is refused unless the writing task is tracing the target
-> task, the kernel was built with CONFIG_PROC_MEM_ALWAYS_FORCE, or it was
-> booted with proc_mem.force_override=always.  Commit
-> 599bbba5a36f ("proc: make PROC_MEM_FORCE_PTRACE the Kconfig default") made
-> the refusal the default.
+> such a write is refused with -EIO unless the writing task is tracing the
+> target task, the kernel was built with
+> CONFIG_PROC_MEM_ALWAYS_FORCE, or it was booted with
+> proc_mem.force_override=always.  Commit 599bbba5a36f ("proc: make
+> PROC_MEM_FORCE_PTRACE the Kconfig default") made the refusal the default,
+> so it is the common case on distribution kernels.
 > 
 > Commit a3907a3169d0 ("selftests/mm: specify requirement for
-> PROC_MEM_ALWAYS_FORCE=y") set CONFIG_PROC_MEM_ALWAYS_FORCE=y in mm/config.
-> That fragment is merged into the kernel configuration only when it is
-> requested, so a test binary run against a distribution kernel is not
-> covered, and mkdirty and the ksm PROT_NONE test then report failures
-> instead of skipping:
+> PROC_MEM_ALWAYS_FORCE=y") set CONFIG_PROC_MEM_ALWAYS_FORCE=y in mm/config
+> for dedicated selftest builds.  That fragment is merged into the kernel
+> configuration only when it is requested, so it does not cover a test
+> binary run against a distribution kernel.
 > 
->     not ok 1 write() failed
->     not ok 5 ptrace write failed
+> Add a helper that reports whether such a write is permitted.  A refused
+> forced write transfers zero bytes and mem_rw() reports it as -EIO; any
+> other zero-byte remote access reports the same.  The helper therefore
+> treats -EIO as a refusal, but keeps every other outcome separate, so a
+> caller skips only on that error and a real fault in the test below still
+> fails.
+> 
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+> ---
+>  tools/testing/selftests/mm/vm_util.c | 42 ++++++++++++++++++++++++++++
+>  tools/testing/selftests/mm/vm_util.h | 16 +++++++++++
+>  2 files changed, 58 insertions(+)
+> 
+> diff --git a/tools/testing/selftests/mm/vm_util.c b/tools/testing/selftests/mm/vm_util.c
+> index 515031b8283d..f80188f500a2 100644
+> --- a/tools/testing/selftests/mm/vm_util.c
+> +++ b/tools/testing/selftests/mm/vm_util.c
+> @@ -1119,3 +1119,45 @@ void shm_limits_prepare(unsigned long length)
+>  		shmall = val;
+>  	}
+>  }
+> +
+> +enum proc_mem_force_write proc_mem_force_write_probe(int prot)
+> +{
+> +	const size_t pagesize = getpagesize();
+> +	ssize_t ret;
+> +	char data = 1;
+> +	char *mem;
+> +	int fd;
+> +
+> +	mem = mmap(NULL, pagesize, prot, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+> +	if (mem == MAP_FAILED)
+> +		return PROC_MEM_FORCE_WRITE_UNKNOWN;
+> +
+> +	fd = open("/proc/self/mem", O_RDWR);
+> +	if (fd < 0) {
+> +		munmap(mem, pagesize);
+> +		return PROC_MEM_FORCE_WRITE_UNKNOWN;
+> +	}
+> +
+> +	if (lseek(fd, (off_t)(uintptr_t)mem, SEEK_SET) == (off_t)-1) {
+> +		close(fd);
+> +		munmap(mem, pagesize);
+> +		return PROC_MEM_FORCE_WRITE_UNKNOWN;
+> +	}
+> +
+> +	ret = write(fd, &data, 1);
+> +	if (ret < 0)
+> +		ret = -errno;
+> +	close(fd);
+> +	munmap(mem, pagesize);
+> +
+> +	if (ret == 1)
+> +		return PROC_MEM_FORCE_WRITE_ALLOWED;
+> +	/*
+> +	 * A denied forced write transfers zero bytes and mem_rw() reports
+> +	 * that as -EIO.  So does any other zero-byte remote access, hence
+> +	 * the refusal is only recognized, not proven.
+> +	 */
+> +	if (ret == -EIO)
+> +		return PROC_MEM_FORCE_WRITE_DENIED;
+> +	return PROC_MEM_FORCE_WRITE_UNKNOWN;
+> +}
+> diff --git a/tools/testing/selftests/mm/vm_util.h b/tools/testing/selftests/mm/vm_util.h
+> index b5d59729d432..5b05763945da 100644
+> --- a/tools/testing/selftests/mm/vm_util.h
+> +++ b/tools/testing/selftests/mm/vm_util.h
+> @@ -68,6 +68,22 @@ static inline void force_read_pages(char *addr, unsigned int nr_pages,
+>  
+>  bool detect_huge_zeropage(void);
+>  
+> +/*
+> + * Result of probing a write through /proc/self/mem into a mapping that is
+> + * not writable, which the kernel performs as a forced (FOLL_FORCE) write.
+> + *
+> + * proc_mem_force_write_probe() takes the protection of the mapping to try;
+> + * it must not include PROT_WRITE, or the write succeeds without going
+> + * through the forced path.
+> + */
+> +enum proc_mem_force_write {
+> +	PROC_MEM_FORCE_WRITE_ALLOWED,
+> +	PROC_MEM_FORCE_WRITE_DENIED,
+> +	PROC_MEM_FORCE_WRITE_UNKNOWN,
+> +};
+> +
+> +enum proc_mem_force_write proc_mem_force_write_probe(int prot);
 
-Ran into this myself when testing stuff over the weekend.
+Why not KIS and do
+
+bool proc_mem_force_write_allowed()
+
+?
 
 -- 
 Cheers,
