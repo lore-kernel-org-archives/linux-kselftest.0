@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059640;
-	b=cWEyvhuDuT+aUoYEMxuDvEvBbH7L59fiFhrj3ll+T7LH2WGW6dYqBbWbjY4kd3cPrT+L
-	 YOxXZqyd7oGjLyl8Fj6KIt9b/j/v0GibqbdGFrJnIaJwIbAgqOq6fBheQe8i8zAR78edx
-	 yatytI55aMTmORHhsbnD45rp4FGbsaOk98h509k3w/qPLES+1426Ykg3eMishs/wyg6Bu
-	 yg9Rv8qFbCH58S7hunpkMNe44VWzEmwjnhborkOaFiwn4VHwCU4B86W0aPc1xuYlpoOoY
-	 xmqlnRsVUBCcYFzkbp1Wc0YYpMGSmXqLhXYMavkzvFostSvZ9J8G/bqPB3nK52MWvAg==
+	t=1796059932;
+	b=qNBrAke05USLDOhPkVk9EcRkiCesWWs4WQpO/e+bY3arc+ZK0cERFHXoqrKu5T+GgLst
+	 tIPU0SwKlNKhDrv62in3Ndi5W0HRVPMbQmMs5MHCUTQqJkDBoQbsHLQz1qDvNehdgrQ10
+	 jzhsjlTm69iwHTKFr3gIy/2sgub2+CvTYsDnVe6IngQJamm1zekW/lonjZraEiWPcVcOd
+	 dDrXVssKksPk756QWr3EqbvvFjOrS2RgFKy+tr9P4kqTN/G2hsIg7ko+6mPmebo4RxOMU
+	 qetIbr20iLbQzT6WTrx8zp//reZeC/LpZlr90ZsoKWMOyFmeznaeSVX2prk5JtEpaaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059932;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=IRNDIl54QMEmjKFaC2gP79kS57pDea291HSaa3XMNDU=;
-	b=NGvm642tohZCvZs+r+dWrtLatPtdM9Jjz3c7QI6K3F6e9O+Hjz9llM94ZQlt6qzRxD0v
-	 DZf1+HQ4zs6VxPlc/Gi036Lz/n3nDFHXv/K7+z6697Qq/04O4XWHa1QRPTU7lyDKPUaKR
-	 1zIBn6+biLDj5Ij5hBi7cHW5VzoKDTznGXJjtqOuIX2yNACq87Pe7LYBjh44fxtemjMna
-	 asQb/ES+b+vvayOxWE5rHSUF4H9TMDu/yjf+JccAmKZ+stdBqNR8trZnnF6wqobc6YwTV
-	 SNZUUTetZLamzUeqI5xejbEyd1Guz4U6mEen7Bf07/Br2tbHpsIfM1nXD4204geTvyw==
+	bh=dOWKaXBJE3s1blbKZimchR55/bOLrusmNJVyv+8ihRY=;
+	b=uj6F2SQYJtnCWLUlHJq1plxXlI19ZOTTYTbdDVnQWzviRs7VjwzzkvRmaRInTnIsupqh
+	 9xhtirC/myMXLrXXpl2aDeoOFKUKLnvCTqas7wK10kq3ZMhVO65IWh8gDwJTYBhyClys0
+	 Luo+r2S8U2T0gVSOrNBZ53bSoFC2GTwO1iL6hRdBvlt0Bz0S9PPWZHSkjWugFZvXOU9K3
+	 M/tck1CGxw2qIj9wFSDsj+VQvFkxm3m+RfvD7jUF2A2i3kMZQRXLmuAEgH6DB/Zt1UORd
+	 NnRj/p3xuhZrCRgatbMn0YmYvx70RQ7+FaoHaUD6yyxaErZALXWsvLYy6UYqYc65Y2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a4/IzhcE";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/+2BONK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD73606A691;
-	Mon, 30 Nov 2026 17:27:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86192606A338;
+	Mon, 30 Nov 2026 17:32:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4/IzhcE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037461F00898;
-	Mon, 30 Nov 2026 17:27:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/+2BONK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66BD01F00896;
+	Mon, 30 Nov 2026 17:32:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796059639;
-	bh=IRNDIl54QMEmjKFaC2gP79kS57pDea291HSaa3XMNDU=;
+	s=k20260515; t=1796059932;
+	bh=dOWKaXBJE3s1blbKZimchR55/bOLrusmNJVyv+8ihRY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=a4/IzhcEGseqQeDT2fqvQ7ZjxBB9RFsxBB24QHV0r3bNjqrEaqEl60NWrxG5pjCPT
-	 mRQlCgRWvnymgoq1U9ilXq2k67Dhvl3PFEEdKYddbQecBOXaz3kk2Zf6GsxSlyLMsY
-	 dU9qws4zApJs8bikohSFjejnxQR1aELJVIIA/ShWdWn8dCdeV0UyBeNUPiosPaLYLR
-	 5e6azgxJOb5ZElkvCENX9ZooJKsPwlIAByvQRtH6z0vR2gITJuYAyWESbafSyR235Q
-	 QM/6nbZBqs6/8T+9tlb9CuIgZS5uqN+LPEo9I7zrbH0qpuPfJBy5abnw96MrrgXb9R
-	 Wyb4N3SxQjtXA==
-Message-ID: <9454d280-d0b0-4474-897a-4625c6312dee@kernel.org>
-Date: Mon, 30 Nov 2026 18:27:13 +0100
+	b=a/+2BONKO9UXBT+YhitkttRpa+QIz5IOChK1WJwP3tIzOyCgRdr8tmLsS2KFTPi4/
+	 Tc3t3tAMkdzo0CuNGIAtGAZ4Sn2A9NO1MquwmOpgAUicGWKIttjf/ZNCGONVBHvkiC
+	 kPFT/TLHi6PSfoAaO57V0UXm0aakH5T31sFRNXage+0/Gaekk1+sazNYngg/u72yJY
+	 b9pWscAjTo9Kp9SrEmreW7g7hWN2wM34TIXmfh8Ac+thr1xibHXAYfdJwHyQXdFxL4
+	 F14PaeSWpstaVTHts1dcmWklTOTI1E2o6ZtxhL3Ju4Xalq9PxaTQAWs5+CSGX4vTFb
+	 /UchYzT/KQZSw==
+Message-ID: <11b0d767-d787-4fb3-b770-833a999da198@kernel.org>
+Date: Mon, 30 Nov 2026 18:32:05 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -52,16 +52,22 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v5 00/12] amt: add an IPv6 outer transport
+Subject: Re: [PATCH net-next 0/5] lisp: add a LISP (RFC 9300) tunnel device
 Content-Language: fr
-To: Omar Ramadan <omar@blockcast.net>
-Cc: Taehee Yoo <ap420073@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+To: Vincent Jardin <vjardin@free.fr>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Shuah Khan <shuah@kernel.org>, Simon Horman <horms@kernel.org>,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, Willem de Bruijn <willemb@google.com>
-References: <20261130064249.1874523-1-omar@blockcast.net>
+ Donald Hunter <donald.hunter@gmail.com>,
+ Nicolas Dichtel <nicolas.dichtel@6wind.com>, Simon Horman
+ <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261126-for-upstream-lisp-v1-v1-0-7382a4bcfd9b@free.fr>
+ <8707e3b0-c948-44ea-8afc-d33387925173@kernel.org>
+ <awoIbalLDr9gwEE5@L30177.local>
 From: Matthieu Baerts <matttbe@kernel.org>
 Autocrypt: addr=matttbe@kernel.org; keydata=
  xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
@@ -107,25 +113,29 @@ Autocrypt: addr=matttbe@kernel.org; keydata=
  JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
  lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
 Organization: NGI0 Core
-In-Reply-To: <20261130064249.1874523-1-omar@blockcast.net>
+In-Reply-To: <awoIbalLDr9gwEE5@L30177.local>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Omar,
+Hi Vincent,
 
-On 30/11/2026 07:42, Omar Ramadan wrote:
+On 27/11/2026 23:47, Vincent Jardin wrote:
+> Hi Matt,
+> 
+> On Fri, Nov 27, 2026 at 11:24:55AM +0100, Matthieu Baerts wrote:
+>> Do you mind sharing a branch on top of iproute2-next with these patches,
+>> please? (or the patches)
+> 
+> Please see the patch series:
+>   https://lore.kernel.org/all/20261127-iproute2-lisp-v1-0-df8ea175bc06@free.fr/
 
-(...)
+Thank you!
 
-> The iproute2 support is a separate iproute2-next patch, now at v2:
-> https://lore.kernel.org/netdev/20261126004258.2133805-iproute2-omar@blockcast.net/
-> The selftests skip when iproute2 or the kernel lacks the attributes.
-Thank you for that. Please next time also include a patch in this series
-with the update of the UAPI headers: this patch can be removed after the
-sync, but at least it is easier to test your modifications while the
-kernel modifications are still WIP.
+The CI should have it now.
 
-@net maintainers: the CI should now stop skipping the new tests.
+(Next time in such situation where IPRoute2 needs to be patched, please
+leave some time for someone to update the CI before sending a new
+version ;) -> I don't know if I can reset the status of the v2 to "active".)
 
 Cheers,
 Matt
