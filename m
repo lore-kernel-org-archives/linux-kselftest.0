@@ -1,63 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795999740;
-	b=BTlE22jsYq/geSJtUz6mjmznb6CLvbeIOKvh60MKnuSaHA6wJNC1YXQa+HNZ+tmETc8V
-	 s8LXWSbkNthXXKVn2Csp1DHNiRUIW2NTeKquJ1HEheMMh5Kcqawjl9pqOAgD5AIGJNAQF
-	 LHDl3QpPHS2WBV0AZSgiDw1zfCT1A0O85YE9w6Cv+zdyUF/LeMku1JmY/8WcarH4IruCv
-	 ja6wO7+CMlZeHYHewE0Bldz0EHqkaDkIDTEXue8OoT9PyuY/AjselS87VDFrD11oZaDUe
-	 wqedGm5DAtuhxoCqLhjperv/0R8J87U7vEHkJbdZgQbQDK1SjVib05Eoi02zYmaVudA==
+	t=1796000376;
+	b=unRnr3s2Mf1Worew2gDeGDuhsYgTzj4fc1gxT/k6UsN8Z07LQ5tzuhVCP1cPDWav48WM
+	 tk+bC0vFOyoDtpRc1KpXYzOmuTmTVCAFpfWrYzTFEixMAXLVYVjDNrwBG/giDkm51MYpe
+	 /AW7dOcSmufLi7ZiN8PCIs1yEiDpAu7aMkW1lFv8BYjBqhJi/EXc+YsQt6hlGIDqgHtEh
+	 87GjPGhI9O2qb7YVltUZJcoxXWKWfLhhd10NVP3rHCnep4B+uNWclcDaqZnhyBAHd8O/P
+	 Gs5lLBPEl6U85c17OuEppqz11eYAfqgKd46EcCZXE9LGtHXeZ23mpEX04pqatZ1nBeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795999740;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=kCq+Bpf+gn4rfOPc1eI1+0hSr1PXbL9eerQ2TgILOr3etz7M6WuTllkDtJIFcu574OrE
-	 RVwxUA1CpDJftSuyEcAj1tJl3CMMP1TWynlSqd9/rYjZfh1HdFQRBE8FQ05K5qDZbLJzY
-	 rfcuWVJJ3hdfuOPs9accdl4zXdhC1VcMP9bLugDZhRYrXCOSjUqg/gwN4MmFChgkNTzou
-	 2IKayuItEwAhAfFSNB2CtPYUJ8lQYhr7fNtBPF++C06jHDOfQkUWV7qMXb17XjsP+gFPl
-	 ECXWSLGRS4X/hPMbuSWgU1XsIGOhl7DFTN5CEpIQ/K9mKckPORLXiDn4Kku/JrgJbpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796000376;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=904W/bK+NLL+eyms3WN8p7DejYlySvrjCNuIeR/pxws=;
+	b=BYnTRROJffQwFGN1laU4BhEZ4Y7boWznyi3hpuvzAmRiv9l+nIMOOXR4HyMZR0/xdzKi
+	 S7BIdXrLAmN358nbAWp0eHdOCjtGn3MueP72z/VzRRmIV1TB8aoeOChgw6TcVT54MbraG
+	 VmdNlgTLGZF2+Fs3+eNO+0HYUWqsozuF4vT88iD2d2kgWAab4brvGR8g0A/p1x03B7BD7
+	 PApu4eJSMJ6UFP2Mr+K+ku8sctPvjMQZpUpMSf6r6pFqPkappCjDm8lI4p/033Wi7zWrh
+	 uyxTtzDsLKxD6hhdzyKBirA+UFvXZ8k8FtGqr2o+AS+HPzO5rNjWgSL2uTe1jtHGUtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="foUKb/ez";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD879606A31C;
-	Mon, 30 Nov 2026 00:49:00 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=HUeHvZIw;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D91E606A31C;
+	Mon, 30 Nov 2026 00:59:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D91E606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foUKb/ez
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3DE81F00896;
-	Mon, 30 Nov 2026 00:48:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795999740;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=foUKb/ezlxK3IVyAQygCa2TmERWklduwqCQ1gZ5ELmyOsd4+Eg0lmwVkKZwAD8Xc4
-	 19qvgjSKZpK0bFf6O0naD//0y03Vwznc9LMWS7N5csx1wtmLfY2R4JNyZkDqJhHpMF
-	 1Erc55p59N8Jrvezvwa1EngsRwBdxWUBpAzHFMNZdoCR2ltxwLSKArbS6yRrf9urDO
-	 kDgZeIGrSkMQ+u0kZXGsz1rfoPTzwsynJdnFeoQR+8aEuBc96JryAnMhg/IBFSvpMQ
-	 jD6JgzXeXlcdxHucGG3OJi4dTgM/a/uKLBxIWb7TDA3K0ZQYq5HT53svF4rCy8dare
-	 tK9aLLsyAmj/A==
-From: netdev-bot+sinfo@kernel.org
-To: Dave Seddon <dave.seddon.ca@gmail.com>
-Cc: netdev@vger.kernel.org, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Yotam Gigi <yotamg@mellanox.com>,
- Thomas Graf <tgraf@suug.ch>, Shuah Khan <shuah@kernel.org>,
- linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net 0/3] net/sched: fix the add notification of matchall
- and cgroup
-Date: Mon, 30 Nov 2026 00:48:59 +0000
-Message-ID: <179599973917.3305.4944259343041683692@kernel.org>
-In-Reply-To: <20261130004241.4025907-1-dave.seddon.ca@gmail.com>
-References: <20261130004241.4025907-1-dave.seddon.ca@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=HUeHvZIw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=HUeHvZIwzJGqxOl2sZqgQ/HYcKZ/daLQreCvAua1J+0Vxg2HHdZl9xdf3nD0LYQvp6k0bsgE0V1VM
+	 2v4WhLJPN0mungZnIvhKRUmx3xTcm2O8Rl4X1EMLMbykbjwTrWm3ZTcHl6ORkcT1USCDKt2H8F6wRs
+	 TGCtldCX+IqcdPxM=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b0cca6aadb-b063c;
+	Mon, 30 Nov 2026 08:59:22 +0800 (CST)
+X-RM-TRANSID:2ee26b0cca6aadb-b063c
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from home-ubuntu-251 (unknown[180.109.58.251])
+	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b0cca68f9e-df305;
+	Mon, 30 Nov 2026 08:59:22 +0800 (CST)
+X-RM-TRANSID:2ee16b0cca68f9e-df305
+From: Jingjing Xu <xujingjing@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: kuba@kernel.org,
+	hangbin.liu@linux.dev,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v2 0/3] selftests: net: fix receive metadata and failure reporting
+Date: Mon, 30 Nov 2026 00:59:21 +0000
+Message-ID: <179600032301.12.9494959881809314117.receive-selftests-queue@cmss.chinamobile.com>
+In-Reply-To: <20261125064110.1396439-1-xujingjing@cmss.chinamobile.com>
+References: <20261125064110.1396439-1-xujingjing@cmss.chinamobile.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -67,22 +69,26 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi!
+Hi,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+The contest check reports that this series conflicts with pending/net
+patches in net-next-2026-11-25--09-00 at test_so_rcv.sh:66.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+I checked that all three v2 patches apply in order to the net-next main
+at 5eb53a1fbf80 (checked on 2026-11-30). Applying v1 first and then v2 reproduces
+the same exit-constant hunk failure locally. Could v1 still be present
+in the pending queue? I have not inspected the actual CI queue, so this
+is only a possible explanation.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+V2 replaces the original two-patch series:
+https://lore.kernel.org/netdev/20261122154912.1272447-1-xujingjing@cmss.chinamobile.com/
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Please use the three-patch v2 for the receive selftest fixes and coverage.
+
+Thanks,
+Jingjing
+
+
