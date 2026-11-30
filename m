@@ -1,65 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050797;
-	b=Tjrmm5cBdABRjHpMMWuiyF9aVyBZA8Nny4Zy7NjhLqm25q67rOBMja06oG4fubkqXlKS
-	 MJ2iRYtYyz9rCX8JR1MT6OC9IThw4WdbB5yZszna0nK6m4XzILO7PoncgzJrzzbCtV7Ss
-	 s6t7iyolr7whIT0uh3TeDyJJ1scSVmz/Zb4ts0pnyodRTv0WRfHjfIf6U7Y3o91G4Icur
-	 fqvRNbAeX3GXxjL5qLxhJDxXv6dfTH5tfAuhhqQ5eui2dMX7i9FWxJsdGc8iVsCZ25eLw
-	 /ahMoxXmULk5QwbqRRU8+Eve6Jm8Wb/v3Mn0fsek1pYOWPDuPO948/Lsf6SEeiHOBhQ==
+	t=1796051895;
+	b=SNworjcfxi9QV2OpENEYQsFS1pck0DmOQq850r78D73O+F73i/hKjzDmcNTYIja92UV5
+	 X/r6KB2GIQi39XWEq7boleUQJS7Cax9IBTIkF8gZMGSqHUe8u5AvZNbuxPnXlLYuCTIP3
+	 xu1s661qmeAY9Qs+ijSBvvTwP/qTEsJ0vVg1l/LEMzI6ReM8s3pnExdIbTtYA7Rq7XJvR
+	 xKoIIxgvzyddg5sFZPN/UPKn9Ou1sfL4+6+/ihMWxk9K7cdZ5OK912ios7GSHqZ5rbgbx
+	 DyrRsO9VTnqvAlSEZt5HztqbaRqpVqERbOSg0lsIAG6Z+oKRgnIvNdPiFI/2pbdauxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050797;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=P3Bg3J8nM18q7dLL0JZaEPtkMyIzpekqxYnfeU+jJXM=;
-	b=113llEv9AbIxOtz8qfAV/oBRZM/h5sP2ypD0Haq1zA6XuCAGE1oRhLkYks8tfLbPzhSI
-	 iPXFnDrKwRg0OhuFDcupIjj2gLsrqXjy5kQBQ3CM4ENusN1nPkjVvhw/WCKLnFVQYeKJ8
-	 YMG9WDdbwk7F5lXCikkId6O6RP2bUCXOR58WhbtbCU3QRTOKCIaL28OQ+0K0re1s+Jz4D
-	 S4FgKCaxIYuF/+NIximJmSShOy+qNmdY8+R0d0B0pBGdYmKi4J1dZ7rnScFEDTd5lXKCO
-	 rcjdu27Qog/wyGF6dfJ0Qeu4ptdv5/F9kWXvQ+h2+9M7bOBjv8J+/3ECLBJN0SoU0rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051895;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9ZMs8a/pSVQi181ivpGLwT3mNEpTEvN6AFcMte2y2wE=;
+	b=Me4JMnZuAXd2rMOKaMq/l2KgG1XD1ABc0ejk3Y2a2rAqj2qLDkKB/b0djnJ2zuQE2Um9
+	 dzqT4av+PnvRoMLdnB8mtGbwYErFJpm6yBIb8YHWdK6BCVloL2DspDXgDoWNzen2Wl0fc
+	 4I+8iIX1LKEyD6Kx8tcgzHARpYjAdMEdH9dLjGU3LSy60pSngQzHqTm1w+PJEb2spS7FX
+	 1r6rD1WxmxIm/bfeJAwbaT33tghqv2Vucm6W0Ssoh4rh0GhY9kfPa3OIJXbJsgvY5lQp3
+	 QNfpgJ4hPvI8S0S5ORdpgX/eb4VYnHsmUJDwaPB8xvhdmeBDjKu9NpYw53JFhXq4yAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByjcyjUE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="JCfu/QvK";
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F1BA606A31C;
-	Mon, 30 Nov 2026 14:59:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF5A6606A329
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 15:18:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF5A6606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByjcyjUE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 402031F00897;
-	Mon, 30 Nov 2026 14:59:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796050797;
-	bh=P3Bg3J8nM18q7dLL0JZaEPtkMyIzpekqxYnfeU+jJXM=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=ByjcyjUEG7YQUs4kXEuxMuUtwxFwn4IZa9cmtjQsle2+ECOpkKpAR22B7FX7/9vZa
-	 0z7SNqGkaFwN8VjMMdTZqUwcfcTYE7WzWUwOY+5tNk87A2+9m+Zj75CXlgEt3Pzmc1
-	 UXvIygJfca2uFZVEMu4wcprijXU6US+3dHwlSxf7cqdYeBM4CeAeGw90AJldQoTW5H
-	 e3YvByra4zOhUDpK850HofjmGaKEgw9DZE42q8GSEg8bnixAFAknezoxUNApnBJMMq
-	 03+jMzWzQMMt6lpRVPiF/eQLljjwbHUEfIMaZYxCUQabLbvXZQcaJ7bnOuKTRbzFRc
-	 dg//zTH3QMpaQ==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- peterz@infradead.org, linux-kernel@vger.kernel.org, mingo@redhat.com,
- juri.lelli@redhat.com, vincent.guittot@linaro.org,
- dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
- mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
- paulmck@kernel.org, boqun@kernel.org, shuah@kernel.org, kees@kernel.org,
- viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
- oleg@redhat.com, bestswngs@gmail.com, xmei5@asu.edu,
- xujiakai24@mails.ucas.ac.cn, linux-mm@kvack.org,
- linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, Dominik
- Maier <dmnk@google.com>
-Subject: Re: [PATCH 00/17] sched/mmcid: fixes for execve, mode switches and
- affinity
-In-Reply-To: <awyrCYBrJS-CuBE8@gmail.com>
-References: <cover.1794932121.git.mathieu.desnoyers@efficios.com>
- <87bj79s11m.ffs@fw13> <20261128192202.93895-1-kmehltretter@gmail.com>
- <875wxgshou.ffs@fw13> <8733sjs408.ffs@fw13> <awyrCYBrJS-CuBE8@gmail.com>
-Date: Mon, 30 Nov 2026 15:59:53 +0100
-Message-ID: <87ecc2qs9i.ffs@fw13>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JCfu/QvK
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso4309145a91.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 07:18:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796051894; x=1796656694; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9ZMs8a/pSVQi181ivpGLwT3mNEpTEvN6AFcMte2y2wE=;
+        b=JCfu/QvKTEMkapZxyH1mUzjznzs2ooJpTJUG1ICOO66DzN7wkpbhL36dOkUJj2R15b
+         iRn+2FtNoxmo1G4qCSvLqy19gW4IYxj11ANSHJ/6xtk1aUN7EIP2h4ZLRh1WbNdATUJc
+         Zw3HgdWYnGdL7CBmb/zwSu/OZv9qtCoWmmZr9gQcy9ONi/XdC93x2vvTa+bk2bh7Fyof
+         GYe5J/N5mV+ZWJ33bqJgtl6tk938eXBZmGTxHS6BQk/pYcRGBf8G4xGDNsONz39qMvxh
+         aBY1wMxyJ+f4/LtW7wzHBOophI0bBzjLpC4aTzQGIzLPdQvZDS8GIbOrSONsLMRs7e4C
+         zhQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796051894; x=1796656694;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9ZMs8a/pSVQi181ivpGLwT3mNEpTEvN6AFcMte2y2wE=;
+        b=t+AcVn2f8k11GJJzSbuc+dS5grq+TABOY3GGWSP7PwYocuckQJ20S9sH4RA4bT/wJQ
+         06HXptc0luTWsbSiC0sAYDJdyy3P3Ir9cETzKXULe5ARb0phsnbtb69jN1q1dTYAj/d3
+         PXcY56dPEw9NOjZOKlmWe8ORsu1MfvckvW5swcw6bdM2I++OncEQWFdQMMHoK18MbbP2
+         L2HRC7B2Q0pGecim7S7fTiqUzNYLBiUXWfYm0IARdpKYdaQdAA1vuCf544WIg2Kq8wgv
+         lfpKBSDoRQkiAHne4PI12s6DPT2bEyMeyIxUIGbrvJVtq3gU0k5jfnIeO7MB9ourlKhM
+         GOIQ==
+X-Forwarded-Encrypted: i=1; AL+hErH1cj9mtJlQsOFXwZNGcr0We/qvyAEKX6Ss/9vPTxt1L+v15IGEE+1zcsmXxZzPMqXfo9tQf3A7Gfi0IQoqEQs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z94EVw1L0TbsGjuAzAz/liNcpHFD+M71dE+PQiHD721HGuKA0NN
+	+10a3R7sRajiG+2rzxvdpl3WUirNm1DUCi8GXEPYs9JSjcinwBIpRXBk
+X-Gm-Gg: AZFdTZdYXi4cwvRtG1upvhBrQaekhs7oIn4dhJUteUwkyW86Ki95LmVXl3PN0mnLFb7
+	eClBP6CWtojDIc3aBxZPIRLGeQwEI5NAjhPCnPBk1J+/zn50jcbU3ZYrFZ0V1sb6sU4nX/FKJnD
+	EgFLMSnnlJ0zyj9kzZzllyHPazhGlNLJAtxtnsbzNsLDSBJ6CYjLiE8vdAdvYC/X3YOqFJLKMEf
+	9F6J8k7Dat+TAYfx7MU19gFhBRgFyravqws7bLBNp6C6I96+R4pqOwYxyghnrdbEGlk42QdtZ3I
+	azzahvytedSLkE6XdMqE6CmcZK2RODX5mKIB2VvzvOh6YhVs4GZsw3JW+phTen06YEXDkDTZJYY
+	9qEzk7t9FxtYjAgXnHqjfH7gcJbyPaN3dQ+XmGU+SXLQutEG0nUX3igSnXDEIiRiWtwFhSu2hkp
+	jch2X6APArQXoUHsSXtHRfCZBPstuwarzJFtyC4McCcI/4qxp2Ra7LQ9kBpYECtmobYaNReJf3y
+	eFk+nAlBE0w2OWMzmQyJH8dNIUSzteFYLEnclu89DX7LaEyjlVqBN8UKPKIBeXJeJS/1CjK2/lL
+	P6h7LkzQqIiIRidQt+yIJFq2sdpZ9AqO8RaBYHImRW9JA4rvbHh9LJv61llmChDl4vIC4r8=
+X-Received: by 2002:a17:90b:2701:b0:3b4:184c:c20e with SMTP id 98e67ed59e1d1-3b41c7b6809mr30372029a91.4.1796051894211;
+        Mon, 30 Nov 2026 07:18:14 -0800 (PST)
+Received: from localhost (218-35-178-218.cm.dynamic.apol.com.tw. [218.35.178.218])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d97356sm54833941a91.13.2026.11.30.07.18.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 07:18:13 -0800 (PST)
+From: Kurt Lin <lylin1023@gmail.com>
+To: Shuah Khan <shuah@kernel.org>
+Cc: Serge Hallyn <serge@hallyn.com>,
+	"Eric W. Biederman" <ebiederm@xmission.com>,
+	Jann Horn <jannh@google.com>,
+	linux-security-module@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] selftests/capabilities: test_execve: drop supplementary groups
+Date: Mon, 30 Nov 2026 23:18:05 +0800
+Message-ID: <20261130151806.4145762-1-lylin1023@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261111164645.260593-1-lylin1023@gmail.com>
+References: <20261111164645.260593-1-lylin1023@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -69,129 +101,11 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29 2026 at 23:54, Karl Mehltretter wrote:
-> On Sun, Nov 29, 2026 at 10:48:39PM +0100, Thomas Gleixner wrote:
-> vfork() and CLONE_VM without CLONE_THREAD breaks that assumption:
-> de_thread() only terminates threads in the same thread group, not other
-> tasks sharing the MM.
->
-> When execve() fails in a CLONE_VM child before the MM switch,
-> sched_mm_cid_cleanup_execve() modifies the shared MM locklessly while
-> the parent's threads are still active. Allocation-failure injection on
-> x86 KVM hits:
->
->   WARNING: kernel/sched/core.c:11198 at sched_mm_cid_after_execve+0x309/0x3a0
+Hi Shuah,
 
-Groan. This MM sharing is a real pain...
-
-> Could both hooks move into exec_mmap() instead?
->
-> Leave the old MM after mm_exit_exec_release() and join the new one after
-> mmap_read_unlock(). The only failures in between are killable lock
-> waits, which require a pending SIGKILL, so the old MM never needs to be
-> rejoined. This removes new_mm and sched_mm_cid_cleanup_execve(), and
-> avoids holding the locks across irq_work_sync() and cancel_work_sync().
-
-I thought about that and then discarded the idea because of your ptrace
-overriding signal thing. My tired brain obviously did not see the
-connection to SIGKILL. Thanks for pointing it out!
-
-That makes the whole thing even simpler. Updated patch below.
+Gentle ping on this one. It still applies cleanly to current mainline.
 
 Thanks,
-
-        tglx
----
- fs/exec.c           |   13 ++++++++++---
- kernel/sched/core.c |   14 ++++++++------
- 2 files changed, 18 insertions(+), 9 deletions(-)
-
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -858,6 +858,15 @@ static int exec_mmap(struct linux_binprm
- 	/* Clean up futexes and release the mm */
- 	mm_exit_exec_release(tsk, old_mm);
- 
-+	/*
-+	 * The below lock acquisitions can only fail due to a SIGKILL. In
-+	 * that case the task will die and even PTRACE won't be able to
-+	 * resurrect it. So this is the safest place to leave MM CID
-+	 * management as there is no way that this will go back to user
-+	 * space.
-+	 */
-+	sched_mm_cid_before_execve(current);
-+
- 	ret = down_write_killable(&tsk->signal->exec_update_lock);
- 	if (ret)
- 		return ret;
-@@ -908,6 +917,7 @@ static int exec_mmap(struct linux_binprm
- 	} else {
- 		mmdrop_lazy_tlb(active_mm);
- 	}
-+	sched_mm_cid_after_execve(current);
- 	futex_exec_done(tsk);
- 	return 0;
- }
-@@ -1853,7 +1863,6 @@ static int bprm_execve(struct linux_binp
- 	 */
- 	check_unsafe_exec(bprm);
- 	current->in_execve = 1;
--	sched_mm_cid_before_execve(current);
- 
- 	sched_exec();
- 
-@@ -1866,7 +1875,6 @@ static int bprm_execve(struct linux_binp
- 	if (retval < 0)
- 		goto out;
- 
--	sched_mm_cid_after_execve(current);
- 	rseq_execve(current);
- 	/* execve succeeded */
- 	current->in_execve = 0;
-@@ -1885,7 +1893,6 @@ static int bprm_execve(struct linux_binp
- 	if (bprm->point_of_no_return && !fatal_signal_pending(current))
- 		force_fatal_sig(SIGSEGV);
- 
--	sched_mm_cid_after_execve(current);
- 	rseq_force_update();
- 	current->in_execve = 0;
- 
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -11063,7 +11063,7 @@ static void sched_mm_cid_fork(struct tas
- 		if (!mm->mm_cid.users) {
- 			sched_mm_cid_add_user(t, mm);
- 			t->mm_cid.cid = mm_get_cid(mm);
--			/* Required for execve() */
-+			/* Required for execve() as the task is running */
- 			pcp->cid = t->mm_cid.cid;
- 			return;
- 		}
-@@ -11161,10 +11161,12 @@ void sched_mm_cid_exit(struct task_struc
- 		}
- 		/* Last user */
- 		scoped_guard(raw_spinlock_irq, &mm->mm_cid.lock) {
--			/* Required across execve() */
--			if (t == current)
--				mm_cid_transit_to_task(t, this_cpu_ptr(mm->mm_cid.pcpu));
--			/* Ignore mode change. There is nothing to do. */
-+			/*
-+			 * Ignore mode change. There is nothing to do as the MM
-+			 * is going away in the common case. A potential execve()
-+			 * failure which requires to re-join the MM's MM CID
-+			 * handles a stale transit in sched_mm_cid_after_execve().
-+			 */
- 			sched_mm_cid_remove_user(t);
- 		}
- 	}
-@@ -11181,7 +11183,7 @@ void sched_mm_cid_exit(struct task_struc
- 	cancel_work_sync(&mm->mm_cid.work);
- }
- 
--/* Deactivate MM CID allocation across execve() */
-+/* Deactivate MM CID allocation across execve() switching the MM */
- void sched_mm_cid_before_execve(struct task_struct *t)
- {
- 	sched_mm_cid_exit(t);
+Kurt
