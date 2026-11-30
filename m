@@ -1,107 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047950;
-	b=L/rBMzqwwBYbamXxQEkJN/T8EMYvNC1mxDGGdXWZsLoDD25Z57wdlk1FB+haHJHP0hGn
-	 SzmGraXXMc1gXW2kn98tm9UoBKghcC1HOop+s7hefcYeOTH/IG5FgStDMgn9dZ+zc7BLO
-	 WQQwR0AM2R8K3opgkzCXflmp63dOJd8akZFa0/GVrqLm/28THgzIOdbNFWdwo+gFcjuQm
-	 dySSy7roAnUJ312bOTnzHh5MNEdeMssMk3TU7umssrswqYSohFXx7k4F1OdxtwrplVnpz
-	 Csyv6m6LBmTFna7FzAP7845e2JjmwGQwUHHp9R7+pqlq7JTjqbJ0xjyfkDeHAuwRsUw==
+	t=1796048094;
+	b=fc9Fg3S2JnhO4UcEZFWsulKbnET+fRVODn2hGTZM9vN2+X//AA3SnO1ZoBCayiKkTfBR
+	 L1ZW4fo1sZ2G3VzkSfzcVuTIUm5PqZaVE56fNCl4UGYuDuAQNHdHOzZ+S2oC+r0E7P9CN
+	 76ZcxGrzNV5nXjYEqJKjEi2TPkA14BK+BWxD6aXuUteO06781LgqsPvWb6BnXjsX1mXpN
+	 5YDAL1cO9o66utK23wnjO997rq6zU70nZu0smRSt1StbzQSDo48iRDTGD9c39fTxKLsCr
+	 kMRcmZpxA3uEhH3GkgAUmCFGYryA8z0XmOJ65+NMoYbCoT2VZN4wqHFLl2qWoBVY21w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047950;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=A8kaaLF3LbRoc4EYNSmMHmu1512JRet03500xbuEAl4=;
-	b=BmgVQrxojXb5YCNe8UwozJLASjtgpGrMp9yRnj4ouh9EmHBC7W85MEO0eB/MQ2agm66j
-	 +1cPDZxvcDjoLdmXI/6YBqE34/ezeo0Onph2E9ezsTF3sT1dChoxKT8GMXb2LgZIC12+W
-	 mfnOa3fn1FNTwHnQoMv0Se7mZpzEUY0j/u62zCwaqDMgnpx8BdE0g5JgJ5hqj1ujNrtkS
-	 hBIoqKkC4/PZm3OhDdZqUr/Ey0Tl4AmS4IXQkkSisnkZ1EAmppQzfi+qd/mOTYdtE74hi
-	 sfzYwK06JxA3t05FrghxrYQV2tyzfVWhVCKkk5MxMS0jphvvj0hOHfQeeUhmvhXFgLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048094;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GQvpuy03j8Klknwts1zFN1vkCAF8SThjoMZP/l2YqGM=;
+	b=ok1iz18Zku56u0nTIUVOIKmcOIFDIKiSHX6DSPJGWGmqIeaMy/06FIqyuOyRTev1zgsV
+	 Q8Miwh5jgq6a3Ag2Pr0AQZZrU9LJ8WF2Y71uvt8+VSt7/nuEZtgfWaW/4sEVLjsQQ+d67
+	 KzBoIKN3r+eK9A9QrxmzR0ptlGilJ1X+qDW/fSudDcO8JYpNeuuIYP+m9NLCEGIjm/qXU
+	 YaPt0drcKdcjyngQcgPB8WIW3Illwc2y3CKcPM4/ur7m0fmmasD8PIa1o4Ir74tjAwvu7
+	 6KTK6uiUruTmYvJeuIGR1JXI1qBn8GMv6b4fKUCz1EFLZIlHHrBZQcJhcz/ru+55t+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ree2+JV7;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+0WLN+k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B920606A32F
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 14:12:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B920606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 02A4B606A327;
+	Mon, 30 Nov 2026 14:14:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ree2+JV7
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-492690dd5daso8191249f8f.1
-        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 06:12:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796047948; x=1796652748; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=A8kaaLF3LbRoc4EYNSmMHmu1512JRet03500xbuEAl4=;
-        b=ree2+JV7B9dL0hA0/YjwsMQkJjXTTIbwRfD65rEkLDZjqgr6fUv02BVmc3zWsrNlt+
-         iTzz5AbhRSJVC73+Ix4fIwB7iaNT2baJNMlE+d/XlmoA8288kt7PSAeKEzFnUvYSIirv
-         5psP6mCQxaepHkH/9K0jpsqx0S9hKwKnEBEUbhQZHu55damfXV64YrvxwfzVHSW5Lqve
-         abD2PZ67meqYOWUAp0d8FZwwHY3j6SoDbECcZgR2dCaSlOaFI9+OiH80ARjyCu/FEXm6
-         tyT6GkYLgKffJa6inRfc7NZYAyvz0G63lgi7cUpBQyPtvlZqgejXJXVTNZnQ0sWaVfrO
-         NruA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796047948; x=1796652748;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A8kaaLF3LbRoc4EYNSmMHmu1512JRet03500xbuEAl4=;
-        b=K+4aWWVf1qH1sR06xvKWyqyjFVNHziOECr57cseveKG5M5/HT0wmQjN/eyfXwtgt1y
-         1wRkwBds7cjISWkO2O1A4K8Z/SSZ6ug3cal6DtFA/HctXCb0PdOCO7Oht0SEvHWUQZQo
-         wc/9I8HbSint+HIBB6SHVNWZfLYdPIk4xB9mJV272mOG66xPRO1z+FyxWLm46iDP79lk
-         QvWHG2sLpu4at9o9lDLCOX4+pLXQzPxE45m3W5shJGiwSjUZQGcICQNVlstglfGbpk70
-         qh6+Jy2mPl0cAt5PsqGbARm1aIZggGqCEZBxzs2I6GpCkIL5qMhp5rc6GBL2yukVC/zS
-         P/mg==
-X-Forwarded-Encrypted: i=1; AL+hErHwu6B4HYRk9k2CXuYyYsAe/6HN6tQnPIbyr8VnFdD5tO58vudR0VVB1lB+tCXkjR550tJUn/bBISeL/6zid5I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/x8uAXqHGLp++gL93g/NZgH7Qk+WFJEftNU8mVgDdEFYqJO4Jl
-	fzzXqZeVqvBaHiKFnofADCe2kud1K79MGllG++8NZ5fq7DthMBp/Kii0
-X-Gm-Gg: AZFdTZfUoL315CiGzdBEFTMb5PWgwoSzeBDqeKpJ2DAtMdPaQZeejtsvaBMUU7YW1o2
-	aLRdUc5WRnL1u6wzpnHMFPeGwrYhQbcqzuhe4xqedhnd5bvEIif8cvd4MM0wmW2cVq35KiuX+L+
-	pOxh/KkPh19kW1QxVwSmHTcBYZIm2PV5UW6DEFwoJp6Ij7xeIe1bdtsGQIHml1FFDdZw5ZP9wTL
-	SERbAeEM3TFhATFVHDEooQ+7sWSFgZ9P7u+BBvodXgvO8MoMwdi26cKJygPo1jdNkwkyIywjt8/
-	+aIKlvvSlCHgC8iSRXkbQpI9+yR+0w7MGALNrKUrcdMpBnNE1nBTqaJY/okGJgWrxFMwAVha3CT
-	nv822CO/szxYPKxWnXVQDcAtNb/usDJDQPUvSL8O3Qdza76JpbVJ7smlErSKDrCnr3tPUKYsIrs
-	TlIv80Yx+yHWznu5vVyBg+bd+Cptje4bOmpjf3sxixMtGbzCZyDVpNcl+yx1Fz7h58KWfr1oF+P
-	BIwJJWxb2T3ejyDtkkrWbCByOV0/rMD4MHvYLQV7admf+S5IYc5HTvsJ4QMo6Q9iQ7yhRXTHdy2
-	aleEDg1OvNqNlHy//QcKHElttnSAPrqmqzhSeksAIlfkocp1CXITxe1s3ULD1amSCg==
-X-Received: by 2002:a05:600c:34c9:b0:4a3:5d64:df91 with SMTP id 5b1f17b1804b1-4bb88810d28mr743644175e9.18.1796047947488;
-        Mon, 30 Nov 2026 06:12:27 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb39dd4e7sm259499355e9.0.2026.11.30.06.12.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 06:12:27 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:12:25 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: juri.lelli@redhat.com, peterz@infradead.org, mingo@redhat.com,
- vincent.guittot@linaro.org, tglx@kernel.org, will@kernel.org,
- boqun@kernel.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
- bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
- tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org,
- longman@redhat.com, ridong.chen@linux.dev, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
- bigeasy@linutronix.de, clrkwllms@kernel.org, parri.andrea@gmail.com,
- m.szyprowski@samsung.com, kayracizmeci@gmail.com, weihengqiuu@gmail.com,
- linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- stable@vger.kernel.org
-Subject: Re: [PATCH v12 20/43] sched/deadline: Do not truncate a bandwidth
- to 32 bits in __dl_add/sub()
-Message-ID: <20261130141225.1e78e5f2@pumpkin>
-In-Reply-To: <3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
-References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
-	<3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+0WLN+k
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0A23F1F00896;
+	Mon, 30 Nov 2026 14:14:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796048093;
+	bh=GQvpuy03j8Klknwts1zFN1vkCAF8SThjoMZP/l2YqGM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=P+0WLN+khcdhML4mqtydlL10YsHJbsl+c6sX+cFBuwQPypyEzzl/q63WRTYeIDCzf
+	 YYyYyS9WAb3ne+mgGtNpsIIJz2/91/2ix9sPBoNYtVkFZRR2S9kci3KdBJRHYKDI76
+	 knj1GWyr2Lt2yNX0KMFW/6ySWccfv980lX94BgpXnBicxTV0wZFePkF0JMqIGLNo+9
+	 KJsmDi7qFitTeu7Dx6a2731JPCGr4hNhbxJNLe1ExcAj6wGD0uJaeyclqhlqZSa1Rv
+	 iMpMohl94SlnapqlTMfUz944dlts6pU5PU/g4XTYrZpXHrVihkAGbY8uCaxBsy3LGC
+	 M7EdhnGBha1vw==
+Date: Mon, 30 Nov 2026 16:14:49 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
+Message-ID: <aw2E2au2CkEBb3HY@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
+ <20261128235808.2369970-29-jarkko@kernel.org>
+ <awzSm7-0rV-fR9bx@kernel.org>
+ <awzh6QL5y30wmTHr@kernel.org>
+ <aw0cgk4LT71qxZj1@kernel.org>
+ <aw0fSTHHo9vMYyEH@kernel.org>
+ <aw1Ltw6fvcuDX2sq@kernel.org>
+ <aw1omhddq3c-_gtM@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -111,74 +92,415 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw1omhddq3c-_gtM@kernel.org>
 
-On Fri, 27 Nov 2026 09:35:47 -0500
-Mathieu Desnoyers <mathieu.desnoyers@efficios.com> wrote:
-
-> __dl_add() and __dl_sub() spread a change of total_bw over the extra_bw
-> of the active CPUs of the root domain. Commit daec57983670
-> ("sched/deadline: Reclaim bandwidth not used by dl tasks") added this,
-> for the bandwidth of one task. That is at most 1 << 20, the bandwidth
-> of one CPU.
+On Mon, Nov 30, 2026 at 02:14:23PM +0200, Jarkko Sakkinen wrote:
+> On Mon, Nov 30, 2026 at 12:11:08PM +0200, Jarkko Sakkinen wrote:
+> > On Mon, Nov 30, 2026 at 09:01:34AM +0200, Jarkko Sakkinen wrote:
+> > > On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
+> > > > On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
+> > > > > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
+> > > > > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
+> > > > > > > Verify the userland_open() control object, namespace sharing,
+> > > > > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
+> > > > > > > and userns_set_idmap() uAPI and security invariants across privileged,
+> > > > > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
+> > > > > > > 
+> > > > > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> > > > > > 
+> > > > > > 
+> > > > > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
+> > > > > > 
+> > > > > > 	$ make
+> > > > > > 	  make help                 Show this help
+> > > > > > 	  make list                 List available defconfigs
+> > > > > > 	  make download             Prime the download cache
+> > > > > > 	  make sdk                  Build and cache SDK toolchains
+> > > > > > 	  make configure            Force <BOARD> configuration
+> > > > > > 	  make savedefconfig        Save minimal <BOARD> defconfig
+> > > > > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
+> > > > > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
+> > > > > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
+> > > > > > 	  make ssh                  Open an SSH session to <BOARD>
+> > > > > > 	  make burn                 Write existing image to DEVICE (does not build)
+> > > > > > 	  make clean                Remove build artifacts
+> > > > > > 	  make clean-sdk            Remove cached SDK toolchains
+> > > > > > 	  make lint                 Run linters
+> > > > > > 
+> > > > > > "userland" target builds a a hybrid ISO containing a bootc/composefs
+> > > > > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
+> > > > > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
+> > > > > > environment because I needed something like that for testing lockdown
+> > > > > > hibernate patches.
+> > > > > > 
+> > > > > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
+> > > > > > BOARD=tpmdd_amd64" running the kselftest:
+> > > > > > 
+> > > > > > 	TAP version 13
+> > > > > > 	1..1
+> > > > > > 	kselftest: Running tests in userland
+> > > > > > 	# timeout set to 45
+> > > > > > 	# selftests: userland: test_smoke.sh
+> > > > > > 	# TAP version 13
+> > > > > > 	# 1..17
+> > > > > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
+> > > > > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
+> > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
+> > > > > > 	# ok 5 UserlandUapiTest.test_create_flags
+> > > > > > 	# ok 6 UserlandUapiTest.test_get_nsfd
+> > > > > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
+> > > > > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
+> > > > > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
+> > > > > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
+> > > > > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
+> > > > > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
+> > > > > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
+> > > > > > 	# ok 13 UserlandUapiTest.test_share_nsfd
+> > > > > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
+> > > > > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
+> > > > > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
+> > > > > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
+> > > > > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+> > > > > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
+> > > > > > 	ok 1 selftests: userland: test_smoke.sh
+> > > > > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+> > > > > > 
+> > > > > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
+> > > > > > 
+> > > > > > Generally I plan to make it model based stochastic test with seed
+> > > > > > printed at start so that failures can be replayed.
+> > > > > > 
+> > > > > > I've used model based testing lately very successfully in my Landstrip
+> > > > > > stateless parametric agent sandbox (compatible with Anthtropic's policy
+> > > > > > format): https://github.com/landstrip/landstrip
+> > > > > > 
+> > > > > > It feels like right way to go so that the syscall interface can be
+> > > > > > actually stressed.
+> > > > > 
+> > > > > It's also "crypto-ready" architecture. I.e. given that entities are
+> > > > > inspired by confidential computing workloads, there's a clean staging
+> > > > > phase, and that provides integration points for having cryptograhic
+> > > > > measurement, if that is ever wanted. Obviously, that would be still
+> > > > > non-trivial problem but architecture is doing best effort on helping
+> > > > > to resolve it.
+> > > > 
+> > > > This could be useful actually in lockdown-hibernate. It could have
+> > > > more zeroing host OS state mode as long as boostrap can decrypt
+> > > > the container after powering up back from S4.
+> > > > 
+> > > > Unconsidered idea, and partly off-topic but had to write this down
+> > > > as lockdown-hibernate is active review process.
+> > > > 
+> > > > I.e., possibly in addition to PCR 5 trampoline, it should have
+> > > > "container mode".
+> > > 
+> > > In container-S4-wakeup the same trampoline would be used but I'm
+> > > thinking could you only sign a critical portion of the RAM and
+> > > forget rest and wake up rest of the state from a container.
+> > > 
+> > > Might be a bad idea but highlights how important it would be for a
+> > > container abstraction to be relatively opaque object so that other
+> > > things like authentication and power management have also room for
+> > > consideration.
+> > > 
+> > > I think where the design is going wrong all the time is to consider this
+> > > as Linux namespaces feature while container is actually more like "soft
+> > > arch" and the feature that I've been doing can be imagined as "soft
+> > > kexec".
+> > 
+> > I have now rudimentary model-based test. Initially it just generates a
+> > test case per category but before I push this I'll make it generate a
+> > bunch of test cases per category; each randomized per run.
+> > 
+> > I also pixel-perfected Cells-emulator quite a lot and it is much more
+> > comparable than the one in this patch set. These obviously exercise
+> > also kselftest/cells/userland stack. The test is now in fact in good
+> > shape enough that it would be easy to to make it even cross patch
+> > set compatible.
+> > 
+> > Example output:
+> > 
+> > 	TAP version 13
+> > 	1..1
+> > 	# timeout set to 120
+> > 	# selftests: userland: test_smoke.sh
+> > 	# TAP version 13
+> > 	# 1..6
+> > 	# # seed 0xdeac25bb4153280d (replay: USERLAND_SEED=0xdeac25bb4153280d)
+> > 	# ok 1 reproduce 
+> > 	# ok 2 lifecycle 
+> > 	# ok 3 idmap 
+> > 	# ok 4 mounts 
+> > 	# ok 5 cells 
+> > 	# # landlock: Landlock not enabled
+> > 	# ok 6 landlock # SKIP
+> > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+> > 	# # Totals: pass:5 fail:0 xfail:0 xpass:0 skip:1 error:0
+> > 	ok 1 selftests: userland: test_smoke.sh
+> > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
 > 
-> But cpuset_can_attach() reserves the sum of the bandwidths of all the
-> deadline tasks it moves, with dl_bw_alloc(). __dl_add() and __dl_sub()
-> cast the bandwidth to s32 before the division. Past S32_MAX, more than
-> 2048 CPUs of deadline bandwidth, the cast flips its sign. The extra_bw
-> of each CPU then moves the wrong way. GRUB lets reclaiming tasks run
-> more than the free bandwidth, or less. This was found by reading. It
-> needs a machine with more than 2048 CPUs, so no case tests it.
+> Perhaps this should be named as userns_* something i.e. from
+> userland_open to userns_something() (userns_container()?). It's userns
+> subsystem "enough" feature so that I don't think it really even needs a
+> subsystem. Subsystem partitioning has not been considered much yet.
 > 
-> Fix this by dividing on 64 bits, with div_u64().
+> I just had a well-though solution for the long-running problem,
+> and wanted to address that. MAINTAINERS exists in the patch set
+> only because the current partitioning enforces to do so.
 > 
-> The Sashiko AI review of the first series found this.
+> I wanted to address that because I'm not seeking for "influential power"
+> willingly or eagerly.
 > 
-> Fixes: daec57983670 ("sched/deadline: Reclaim bandwidth not used by dl tasks")
-> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-> Cc: stable@vger.kernel.org
-> ---
->  kernel/sched/deadline.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+> I look at different things in Linux, and namespaces is more alien world
+> to me. Sometimes it helps to look at alien topics because it enforced me
+> to play flipper with the sequencing to see what happens, what works and
+> what does not.
 > 
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index 3f02d150e15d..7a6057326611 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
-> @@ -205,7 +205,7 @@ void __dl_sub(struct dl_bw *dl_b, u64 tsk_bw, int cpus)
->  {
->  	dl_b->total_bw -= tsk_bw;
->  	if (cpus)
-> -		__dl_update(dl_b, (s32)tsk_bw / cpus);
-> +		__dl_update(dl_b, div_u64(tsk_bw, cpus));
+> Informal reasoning is a great thing, isn't it? :-)
+> 
+> And I absolutely had to do all the wiring and Python-Cells because it
+> would be ultimately stupid (or trolling) to put out something like this
+> if you are not bullet proof on what you're saying about your work. Or
+> alternatively, be wrong but from honest grounds.
+> 
+> I extended tests to 16 per category (and will enable landlock):
+> 
+> 	TAP version 13
+> 	1..1
+> 	# timeout set to 120
+> 	# selftests: userland: test_smoke.sh
+> 	# TAP version 13
+> 	# 1..192
+> 	# # seed 0x7c037cb17bfb774a (replay: USERLAND_SEED=0x7c037cb17bfb774a)
+> 	# ok 1 reproduce.00 
+> 	# ok 2 reproduce.01 
+> 	# ok 3 reproduce.02 
+> 	# ok 4 reproduce.03 
+> 	# ok 5 reproduce.04 
+> 	# ok 6 reproduce.05 
+> 	# ok 7 reproduce.06 
+> 	# ok 8 reproduce.07 
+> 	# ok 9 reproduce.08 
+> 	# ok 10 reproduce.09 
+> 	# ok 11 reproduce.10 
+> 	# ok 12 reproduce.11 
+> 	# ok 13 reproduce.12 
+> 	# ok 14 reproduce.13 
+> 	# ok 15 reproduce.14 
+> 	# ok 16 reproduce.15 
+> 	# ok 17 reproduce.16 
+> 	# ok 18 reproduce.17 
+> 	# ok 19 reproduce.18 
+> 	# ok 20 reproduce.19 
+> 	# ok 21 reproduce.20 
+> 	# ok 22 reproduce.21 
+> 	# ok 23 reproduce.22 
+> 	# ok 24 reproduce.23 
+> 	# ok 25 reproduce.24 
+> 	# ok 26 reproduce.25 
+> 	# ok 27 reproduce.26 
+> 	# ok 28 reproduce.27 
+> 	# ok 29 reproduce.28 
+> 	# ok 30 reproduce.29 
+> 	# ok 31 reproduce.30 
+> 	# ok 32 reproduce.31 
+> 	# ok 33 lifecycle.00 
+> 	# ok 34 lifecycle.01 
+> 	# ok 35 lifecycle.02 
+> 	# ok 36 lifecycle.03 
+> 	# ok 37 lifecycle.04 
+> 	# ok 38 lifecycle.05 
+> 	# ok 39 lifecycle.06 
+> 	# ok 40 lifecycle.07 
+> 	# ok 41 lifecycle.08 
+> 	# ok 42 lifecycle.09 
+> 	# ok 43 lifecycle.10 
+> 	# ok 44 lifecycle.11 
+> 	# ok 45 lifecycle.12 
+> 	# ok 46 lifecycle.13 
+> 	# ok 47 lifecycle.14 
+> 	# ok 48 lifecycle.15 
+> 	# ok 49 lifecycle.16 
+> 	# ok 50 lifecycle.17 
+> 	# ok 51 lifecycle.18 
+> 	# ok 52 lifecycle.19 
+> 	# ok 53 lifecycle.20 
+> 	# ok 54 lifecycle.21 
+> 	# ok 55 lifecycle.22 
+> 	# ok 56 lifecycle.23 
+> 	# ok 57 lifecycle.24 
+> 	# ok 58 lifecycle.25 
+> 	# ok 59 lifecycle.26 
+> 	# ok 60 lifecycle.27 
+> 	# ok 61 lifecycle.28 
+> 	# ok 62 lifecycle.29 
+> 	# ok 63 lifecycle.30 
+> 	# ok 64 lifecycle.31 
+> 	# ok 65 idmap.00 
+> 	# ok 66 idmap.01 
+> 	# ok 67 idmap.02 
+> 	# ok 68 idmap.03 
+> 	# ok 69 idmap.04 
+> 	# ok 70 idmap.05 
+> 	# ok 71 idmap.06 
+> 	# ok 72 idmap.07 
+> 	# ok 73 idmap.08 
+> 	# ok 74 idmap.09 
+> 	# ok 75 idmap.10 
+> 	# ok 76 idmap.11 
+> 	# ok 77 idmap.12 
+> 	# ok 78 idmap.13 
+> 	# ok 79 idmap.14 
+> 	# ok 80 idmap.15 
+> 	# ok 81 idmap.16 
+> 	# ok 82 idmap.17 
+> 	# ok 83 idmap.18 
+> 	# ok 84 idmap.19 
+> 	# ok 85 idmap.20 
+> 	# ok 86 idmap.21 
+> 	# ok 87 idmap.22 
+> 	# ok 88 idmap.23 
+> 	# ok 89 idmap.24 
+> 	# ok 90 idmap.25 
+> 	# ok 91 idmap.26 
+> 	# ok 92 idmap.27 
+> 	# ok 93 idmap.28 
+> 	# ok 94 idmap.29 
+> 	# ok 95 idmap.30 
+> 	# ok 96 idmap.31 
+> 	# ok 97 mounts.00 
+> 	# ok 98 mounts.01 
+> 	# ok 99 mounts.02 
+> 	# ok 100 mounts.03 
+> 	# ok 101 mounts.04 
+> 	# ok 102 mounts.05 
+> 	# ok 103 mounts.06 
+> 	# ok 104 mounts.07 
+> 	# ok 105 mounts.08 
+> 	# ok 106 mounts.09 
+> 	# ok 107 mounts.10 
+> 	# ok 108 mounts.11 
+> 	# ok 109 mounts.12 
+> 	# ok 110 mounts.13 
+> 	# ok 111 mounts.14 
+> 	# ok 112 mounts.15 
+> 	# ok 113 mounts.16 
+> 	# ok 114 mounts.17 
+> 	# ok 115 mounts.18 
+> 	# ok 116 mounts.19 
+> 	# ok 117 mounts.20 
+> 	# ok 118 mounts.21 
+> 	# ok 119 mounts.22 
+> 	# ok 120 mounts.23 
+> 	# ok 121 mounts.24 
+> 	# ok 122 mounts.25 
+> 	# ok 123 mounts.26 
+> 	# ok 124 mounts.27 
+> 	# ok 125 mounts.28 
+> 	# ok 126 mounts.29 
+> 	# ok 127 mounts.30 
+> 	# ok 128 mounts.31 
+> 	# ok 129 cells.00 
+> 	# ok 130 cells.01 
+> 	# ok 131 cells.02 
+> 	# ok 132 cells.03 
+> 	# ok 133 cells.04 
+> 	# ok 134 cells.05 
+> 	# ok 135 cells.06 
+> 	# ok 136 cells.07 
+> 	# ok 137 cells.08 
+> 	# ok 138 cells.09 
+> 	# ok 139 cells.10 
+> 	# ok 140 cells.11 
+> 	# ok 141 cells.12 
+> 	# ok 142 cells.13 
+> 	# ok 143 cells.14 
+> 	# ok 144 cells.15 
+> 	# ok 145 cells.16 
+> 	# ok 146 cells.17 
+> 	# ok 147 cells.18 
+> 	# ok 148 cells.19 
+> 	# ok 149 cells.20 
+> 	# ok 150 cells.21 
+> 	# ok 151 cells.22 
+> 	# ok 152 cells.23 
+> 	# ok 153 cells.24 
+> 	# ok 154 cells.25 
+> 	# ok 155 cells.26 
+> 	# ok 156 cells.27 
+> 	# ok 157 cells.28 
+> 	# ok 158 cells.29 
+> 	# ok 159 cells.30 
+> 	# ok 160 cells.31 
+> 	# # landlock: Landlock not enabled
+> 	# ok 161 landlock.00 # SKIP
+> 	# ok 162 landlock.01 # SKIP
+> 	# ok 163 landlock.02 # SKIP
+> 	# ok 164 landlock.03 # SKIP
+> 	# ok 165 landlock.04 # SKIP
+> 	# ok 166 landlock.05 # SKIP
+> 	# ok 167 landlock.06 # SKIP
+> 	# ok 168 landlock.07 # SKIP
+> 	# ok 169 landlock.08 # SKIP
+> 	# ok 170 landlock.09 # SKIP
+> 	# ok 171 landlock.10 # SKIP
+> 	# ok 172 landlock.11 # SKIP
+> 	# ok 173 landlock.12 # SKIP
+> 	# ok 174 landlock.13 # SKIP
+> 	# ok 175 landlock.14 # SKIP
+> 	# ok 176 landlock.15 # SKIP
+> 	# ok 177 landlock.16 # SKIP
+> 	# ok 178 landlock.17 # SKIP
+> 	# ok 179 landlock.18 # SKIP
+> 	# ok 180 landlock.19 # SKIP
+> 	# ok 181 landlock.20 # SKIP
+> 	# ok 182 landlock.21 # SKIP
+> 	# ok 183 landlock.22 # SKIP
+> 	# ok 184 landlock.23 # SKIP
+> 	# ok 185 landlock.24 # SKIP
+> 	# ok 186 landlock.25 # SKIP
+> 	# ok 187 landlock.26 # SKIP
+> 	# ok 188 landlock.27 # SKIP
+> 	# ok 189 landlock.28 # SKIP
+> 	# ok 190 landlock.29 # SKIP
+> 	# ok 191 landlock.30 # SKIP
+> 	# ok 192 landlock.31 # SKIP
+> 	# # 32 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+> 	# # Totals: pass:160 fail:0 xfail:0 xpass:0 skip:32 error:0
+> 	ok 1 selftests: userland: test_smoke.sh
+> 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+> 
+> Not yet pushed. I think it could generate a test name just for the
+> output based on the sequence.
+> 
+> Just wanted to address maintainer part. Nope. Not that interested.
 
-It looks like the casts were added to avoid an expensive 64bit divide.
-So I'm not at all sure it is sensible to remove them.
-Changing to (u32) is enough to stop the sign being flipped and requires
-4096 CPU before there is any overflow.
+Now kselftest run also generates also names of the tests on fly and
+output is more useful.
 
-The code seems to have loops across all the cpu - so I'm not sure how
-well it actually scales for large systems.
+This also led into finding a whole shebang of bugs that I'm fixing ATM.
+MDT fuzzing seems to be a winner for this type of feature. And since the
+runs are shuffled, they can from time to time squeeze out a bug or two.
 
-I'm also not sure of the locking for the 'rq->dl_extra_bw += bw' in
-__dl_update().
+There's USERLAND_SEED for replay.
 
-If this code runs every time a deadline process suspends it could
-get very expensive even without the divide.
+This is still local (I'll address the bugs before pushing).
 
-David 
+For what it is worth, I would think that userns is the most logical
+location for this, as it is the frame structure.
 
->  }
->  
->  static inline
-> @@ -213,7 +213,7 @@ void __dl_add(struct dl_bw *dl_b, u64 tsk_bw, int cpus)
->  {
->  	dl_b->total_bw += tsk_bw;
->  	if (cpus)
-> -		__dl_update(dl_b, -((s32)tsk_bw / cpus));
-> +		__dl_update(dl_b, -(s64)div_u64(tsk_bw, cpus));
->  }
->  
->  static inline bool
+For example, userns_set_idmap() and userns_container() would sound like
+common sense names, and does not prevent naming the constants with just
+"CONTAINER"-prefix. I.e., then "CLONE_INTO_USERLAND" would be
+substituted with "CLONE_INTO_CONTAINER".
 
+Not clever but naming gets the message delivered (what it is).
+
+Br, Jarkko
