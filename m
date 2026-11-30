@@ -1,88 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010490;
-	b=xAP57o6UOTNGVlGqO+4Qx/7lD/nR4Mp8WQwMZpn4XOr5IYLaHLunDjaak02XUPrLfRHh
-	 u3sV5+jNk4KOwHk7Y8hJ1SUR7KVj2rZuALzFWo6Q/bamFSY3tjeh5ndLmm1d8ZqkwhgK2
-	 OD4K4WLYb7z+NMD/guwnRDTlJsfqVaTKYzDv89FYP7kXFZ87PvYh48LjrjBBCTZf4xJC5
-	 jYz10lw+RR3L7TBYIGAZGRUWW2Ol5kecslzyU8VOIONwcpxlxR4Woa/yc4qAm5grohlfv
-	 Sk+cooUifWhoO+ZkkP7GwM/Ea+AYA86/ngdHj2BYds+zAaJZ7+8yGCF7Z14gIV53+/w==
+	t=1796010512;
+	b=p9BaoOuBPXznKAjIsijuFobj6gnDqBLCcz0AkW8MlKRO0YSsG5MMiZImNJcCHL48FIkc
+	 MwY0YBU3et2vLdadDAprJUyZepzXDQBxJfR4RVey6V/US7/5+NgqoJRays9VMwk9+TFor
+	 t9g6qf2C0ZNRDXdJAke0D0nquRocROcS1g3sap1X8EDvTgH1B6q03l4Ag18zI3r5j8xo9
+	 sflG/PxDpuIxZzC8LWKIYo/SY9nrIo25AxYNwlCGHroNQiMiOaQw1CRH+ZbgNOCAiiY0O
+	 GtkEyCHPeiQUAHeCFWaczyd1ezHnndSIvZpT8GsWqdZbXnQPLcLAKMwVyS3Cdbqgw1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010490;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
-	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
-	 X-Virus-Status;
-	bh=OCzZlFumJzIIhZkmHiSyuWEg42H69InsqQNQdYBxePo=;
-	b=LctzjWZRQuwB7XVOI23TdVysPS2/FKUG0O8PlN3iEMyLyZJ2hHEzFFIWK5L7t7MEOywa
-	 zGEg63OBfptyRdyULQZHw11CGrCqrmCKZ6MrGCeTt1bteAFgnbelFBNHnLetHqwECSmMq
-	 jon+5xnJWiwQslf1iNMhyUMLaTncdp3CHbQrY4AnY5TNVMrdBDQdyrnEO3OzT+QO6mokG
-	 FZBDlArNkrjc3eoJHKfpZ993cdPE+U3O0k/NTYZrWmeoGV0BM7/2jQbOPdW1a0us/hxpL
-	 AQUw7Ji+HMSiX9KsOQBTmnSQUKXjO4I4PMlIepMggQngiuuxjYNV8VameQxh6y/oiVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010512;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=34Fp4qx4ji5y+XfrHFyf+oWgy8IowAkeTf1HOP+pFmU=;
+	b=FoeeubrhPNT9ITbEEK1qoCWHyd1+/T0sEU5NacL2Q4rBY9quuQcoyOBj3AbtzeYgDQ4k
+	 ZsOLRfPN0d2nbO92eA1greLcOM86ZT+9+jYcVmfQDQATFf6FMJJ2EN2eb2LiBzMt10imG
+	 p1jv5T7jt8oa0eXvkt3cE7LSEUCCDeq0bJlkxYfaR/dbErwBmOVejUxyB3n3+J8XO7zPz
+	 hQAA4UcZRGT6F0R4NhMucnbGhsajciPawpR/sXRMuLjEKsRrC+xjyZoiAcL46dpW/BF0n
+	 pPiqzH3DaJtVLSHll6095wiUDRLKRrh/DRBgnTf4hR5pMMaD0PpEI0U3Pw6ME/bpLGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniroma2.it;
-	spf=pass smtp.mailfrom=uniroma2.it;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=BcM1dmlo;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b="M/s+xLpL";
-	arc=none smtp.remote-ip=160.80.4.32
-Received: from smtp.uniroma2.it (smtp-2015.uniroma2.it [160.80.4.32])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ADED0606A338;
-	Mon, 30 Nov 2026 03:48:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADED0606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHMlEzac;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30574606A325;
+	Mon, 30 Nov 2026 03:48:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=BcM1dmlo;
-	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=M/s+xLpL
-Received: from smtpauth-2019-1.uniroma2.it (smtpauth.uniroma2.it [160.80.5.46])
-	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6AU3lJsY003400;
-	Mon, 30 Nov 2026 04:47:24 +0100
-Received: from lubuntu-18.04 (unknown [160.80.103.126])
-	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id B23811206DD;
-	Mon, 30 Nov 2026 04:47:14 +0100 (CET)
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
-	s=ed201904; t=1796010435; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OCzZlFumJzIIhZkmHiSyuWEg42H69InsqQNQdYBxePo=;
-	b=BcM1dmloLhRlpNosWaR39bW0BqiJCEayAJxS2rnLQ2YjY2LIw2SS3miXphSJlwcL7sWV1N
-	Wk2H1//PWt7bgfAg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
-	t=1796010435; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OCzZlFumJzIIhZkmHiSyuWEg42H69InsqQNQdYBxePo=;
-	b=M/s+xLpLu6RTs5KfqMR9UcsMGpMbrNc2VOy8iRyeG5scpDhxjc453mcnFQvI6xm59GXoQ3
-	e2Hg3xbwGV0qq1iZ4PuP8yzBqcRhYI78TxcBroHCauvV7GnuHSoes1C182rccsMQBJeokO
-	8wXszRv1qATtCKr9HZwHw4eZml3DFmLf/EhVwf48dt94qazpo0ONxjZkksaVBpQeaLa3Ai
-	RXpl7Pvw07Ma3mfhLntfMG4LXFNSFRLmLpcNVnXgJY8P5B3pxTfH+Zgkd7djnqdRNIROo9
-	lEDZT4P56SibEHnIMiP7FecdKz49R8hga7o13q/p93Hu86d4WVEYoMjdGPYEzg==
-Date: Mon, 30 Nov 2026 04:47:14 +0100
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
-To: Hangbin Liu <hangbin.liu@linux.dev>
-Cc: "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni
- <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        Shuah Khan
- <shuah@kernel.org>, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-        Hangbin Liu <liuhangbin@kylinos.cn>,
-        Stefano Salsano <stefano.salsano@uniroma2.it>,
-        Andrea Mayer
- <andrea@common-net.org>,
-        Andrea Mayer <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net-next v5 3/5] selftests: seg6: move SRv6 End PSP
- setup into its own helper
-Message-Id: <20261130044714.e6c92e9a6b9999a18475c161@uniroma2.it>
-In-Reply-To: <20261126-srv6_flavors_endx-v5-3-4d8232eec404@kylinos.cn>
-References: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
- <20261126-srv6_flavors_endx-v5-3-4d8232eec404@kylinos.cn>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHMlEzac
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3A9A1F00924;
+	Mon, 30 Nov 2026 03:48:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796010511;
+	bh=34Fp4qx4ji5y+XfrHFyf+oWgy8IowAkeTf1HOP+pFmU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YHMlEzac2yNiw/aqyJNv6oFoHx631CD6COXujzkSMuNqQPpat+sUR0SmuFjFg5pWg
+	 YlmFgJ6+f81wl0pDE+MDxAVBUGhg/Bh+X4kJ2+20FRl+0LNMYvOknuGY1+G4M3Jh8p
+	 io5asFa4LZquvcSoRXFSlXKid3jY7qGAIPcI0uq7XQYaP8r4nTZwUAR7ImJwoa3n3I
+	 o5FbP9D8ew6rGSxvW1pUh0GvJsmN0lLd9LLnpwbrMCQR9EZgafltRTtfg/LxmJnk90
+	 JK1nE6eyXRTMeZjIC0GAe8XX92TMXw6vSewH+a3wwjW6peB7lDzHahX3NDEfwYu5Kt
+	 dIk34zt2PwrMQ==
+Subject:
+ Re: [PATCH net-next v4 02/12] amt: send the Relay Advertisement over IPv6
+From: netdev-bot+sashiko@kernel.org
+To: omar@blockcast.net
+Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, willemb@google.com
+Date: Mon, 30 Nov 2026 03:48:30 +0000
+Message-ID: <179601051051.3146.13369414407667117379@kernel.org>
+In-Reply-To: <20261129034652.1853485-3-omar@blockcast.net>
+References: <20261129034652.1853485-3-omar@blockcast.net>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -91,56 +63,127 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
-X-Virus-Status: Clean
+MIME-Version: 1.0
 
-On Thu, 26 Nov 2026 14:27:25 +0800
-Hangbin Liu <hangbin.liu@linux.dev> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Hi Hangbin,
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-> From: Hangbin Liu <liuhangbin@kylinos.cn>
->
-> setup() installs both the base topology and the End PSP policies. That
-> couples general test setup with one specific flavor scenario and makes
-> it hard to add further flavor cases cleanly.
->
-> Extract the End PSP policy setup into setup_end_flv_psp() so flavor
-> tests can set up and later tear down independently (the matching
-> cleanup arrives in a following patch).
->
-> Run the block under set -e so a setup failure is treated as an error
-> instead of falling through into the connectivity checks. When deciding
-> to report the run as skipped, keep any failure already recorded by a
-> test, so a real failure is not converted into a skip.
->
-> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-> [snip]
-> @@ -488,10 +488,15 @@ cleanup()
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In the new IPv6 Discovery path of amt_discovery_handler()
+  (drivers/net/amt.c), the only filters are a multicast outer…
+
+--
+
+amt: send the Relay Advertisement over IPv6
+
+This patch adds the 24-byte IPv6 form of the Relay Advertisement and a
+new amt_send_ctrl_v6() helper, which routes through amt_route6() and
+sends with udp_tunnel6_xmit_skb(). On an IPv6 device,
+amt_discovery_handler() now answers a Discovery with this form. The
+reply is sourced from the Discovery's outer destination and sent back
+to its outer source and UDP source port.
+
+> diff --git a/drivers/net/amt.c b/drivers/net/amt.c
+> index 3f3205d2df3e8..52ccaca08b5ec 100644
+> --- a/drivers/net/amt.c
+> +++ b/drivers/net/amt.c
+
+[ ... ]
+
+> @@ -3026,6 +3118,29 @@ static bool amt_discovery_handler(struct amt_dev *amt, struct sk_buff *skb)
+>  	if (amtd->reserved || amtd->version)
+>  		return true;
 >  
->  	# check whether the setup phase was completed successfully or not. In
->  	# case of an error during the setup phase of the testing environment,
-> -	# the selftest is considered as "skipped".
-> +	# the selftest is considered as "skipped", unless a test has already
-> +	# recorded a failure.
->  	if [ "${SETUP_ERR}" -ne 0 ]; then
-> -		echo "SKIP: Setting up the testing environment failed"
-> -		exit "${ksft_skip}"
-> +		if [ "$ret" -ne "$ksft_fail" ]; then
-> +			echo "SKIP: Setting up the testing environment failed"
-> +			exit "${ksft_skip}"
-> +		fi
+> +	/* The Advertisement takes the form of the outer IP version, and
+> +	 * RFC 7450 s5.1.2 sources it from the address the Discovery was
+> +	 * sent to, which may be an anycast Relay Discovery Address rather
+> +	 * than local_ipv6.
+> +	 */
+> +	if (amt_v6(amt)) {
+> +		struct in6_addr saddr = ipv6_hdr(skb)->saddr;
+> +		struct in6_addr daddr = ipv6_hdr(skb)->daddr;
 > +
-> +		echo "FAIL: Setting up the testing environment failed"
->  	fi
+> +		/* The socket bound to :: also receives a Discovery sent to
+> +		 * a group, and a multicast address can never be a source
+> +		 * (RFC 4291 s2.7), so such a Discovery is not answered. Nor
+> +		 * is one from ::, which has nowhere to be sent.
+> +		 */
+> +		if (ipv6_addr_is_multicast(&daddr) ||
+> +		    ipv6_addr_any(&saddr))
+> +			return true;
+> +
+> +		amt_send_advertisement_v6(amt, amtd->nonce, &daddr, &saddr,
+> +					  udph->source);
+
+[Severity: Medium]
+Will a Discovery whose outer IPv6 source is one of the relay's own
+addresses still be answered here? The only filters are a multicast
+destination and a :: source. The outer saddr and udph->source then
+become the destination address and port of the reply.
+
+A remote sender that can forge the source address (on the same link, or
+on a path without BCP38) could send a Discovery to relay_port. It would
+set the source to local_ipv6 or the link-local address of stream_dev
+(for example with saddr == daddr), pick a UDP source port P, and choose
+the nonce. The reply would then take this path:
+
+amt_discovery_handler()
+  amt_send_advertisement_v6(amt, nonce, &daddr, &saddr, udph->source)
+    amt_send_ctrl_v6()
+      amt_route6()
+        ip6_dst_lookup_flow()    <- local route for a stream_dev address
+      udp_tunnel6_xmit_skb()     <- delivered back to the host over lo
+
+The host would send itself a 24-byte datagram from
+<local addr>:relay_port to <local addr>:P. The 4-byte nonce in it is
+chosen by the sender. The datagram arrives with iif=lo, so common rules
+such as "-i lo -j ACCEPT" (ufw and firewalld defaults) would let it
+through. It could then reach local UDP services bound to :: or to that
+address, which the sender cannot reach directly.
+
+The IPv6 input path doesn't seem to stop this. It only rejects loopback
+and multicast sources:
+
+net/ipv6/ip6_input.c:ip6_rcv_core() {
+    ...
+	if ((ipv6_addr_loopback(&hdr->saddr) ||
+	     ipv6_addr_loopback(&hdr->daddr)) &&
+	    !(dev->flags & IFF_LOOPBACK) &&
+	    !netif_is_l3_master(dev))
+		goto err;
+    ...
+	if (ipv6_addr_is_multicast(&hdr->saddr))
+		goto err;
+    ...
+}
+
+On IPv4, fib_validate_source() treats a local source as martian by
+default (accept_local=0). That is why the existing
+amt_send_advertisement() path is not exposed in the same way.
+
+amt_discovery_handler() and amt_rcv() still have only these checks at
+the end of the series. The path becomes reachable once "amt: add
+netlink attributes for an IPv6 outer transport" allows an IPv6 outer
+address to be configured.
+
+Would it make sense to drop a Discovery whose outer source is a local
+address, for example with ipv6_chk_addr(amt->net, &saddr, NULL, 0) or a
+check on the route type? At minimum, could a Discovery with saddr equal
+to daddr be dropped?
+
+> +		return false;
+> +	}
+> +
+>  	amt_send_advertisement(amt, amtd->nonce, iph->saddr, udph->source);
 >  
->  	exit "${ret}"
+>  	return false;
 
-Nit, a style preference: "${ret}" and "${ksft_fail}", as for the
-other variables here.
-
-Thanks,
-Andrea
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129034652.1853485-1-omar%40blockcast.net
