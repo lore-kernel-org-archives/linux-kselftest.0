@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796015260;
-	b=zIhe6HoY4tt2YuStRTgNCIAPCYnZcqhDbSh94M7IGw4Mah38u1PJYvaqXbKqJGxfeZ0C
-	 yg72Ky95mPDeBjtbImNNGq33nsYC8AZGlHYTMabtx0UXRfC0KiSEouuI9YIdB0yn34NLM
-	 PQCMMYPcSSr8mCqJUl3gVuqYk0oRzhKyTY1gokV1WJ3IE1ul6vT+3OJCCzikwz2SY69ez
-	 hBFwG7x7incXgVrfcaat9+kwvse/rFlkIP47x7sUHnMc/8EUMfSX+1TfKkdQfYsmsm4Fm
-	 Fq5eyjuuAQWSaaLiigIPdXuL2mPFTFPPxU5maBvOXZXgDIqC3A0yiakqjtk1tXA1CIg==
+	t=1796015264;
+	b=D1d+5/TtLLBxb4s0YDNvNvCLFqd9+JYw5nQuZZpk8L4Y3dsnsU6YYoqw72KenlWPvJVC
+	 IjpP169MiWnVecvH0I2e0hjC5OHa1NB2raO+T5eUY7wH79RPSNqcCCXGDpfQqkWKzj3i5
+	 x0EG/ad016lseKJpNTXcBybh6FA2UnrLTaXiJxGgrMrjGBtxJAyRW6Qbx4Yxoaqf2GTSr
+	 H6A2BxlyHxCMXE5G8SW/8pLGZ7Rw8arObTbH5VlXI4ezq8eKX+YHXPWBcoygcZgAjXvQq
+	 3ThIaYV4UWJxGwH7kS6WlR+fA57JrroXKwmhYv5p/PSMnvcscYjHFeg/eIgz7b3T0wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796015260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796015264;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yh2K8T4V9/2jTseaZxbmuY7dh1JsqlfI63/jJJH4evs=;
-	b=nZOCkXAQswWqwqkhF3SbfdzemosKHaFirJ3E79Tm75Kqde99mVl9mAsrTp/IB7s9eDB0
-	 0/PjudZtYWq16ICVoERT0bdAn35bailEcrFsZm96QyCU//+XZeaJJ/+HBBk5e8wjDR2U+
-	 lUyH8K6JBtfJY054YlOC9f7LlqKFD9qSScHsDYouBsMTH6Cd2qvV4DKCI667L5auiBbEh
-	 Pu3+bCA023ZYtX17RuypFQt6Z8jyudgbkLaqC1hbCspj4piD+tIdUHa8taXW+xJxRUYuy
-	 iEvqZn9XDrHLZ91QiCrKvGeUp4kyQFSFufVNiGS6k3b94Qm9dB9jiM+PzNVQxp7LQMg==
+	bh=zcbTTu75l5osXmPvjr4EZdQWusZL/7KPbijrDdhP9kY=;
+	b=hfrBbr53e8Yl7KqZOEQfBxknWwRcY7LmI+fMvtYEkLjIkBeur+xaNYje4iMUMzacJ/Ut
+	 iQa3oZfKiSZfUjTXlaaIWySVLsCtx/beYSwzdQnUqiECe3ypO4OCE2i6LT5WVm9UFMz/7
+	 XJDjEBP4tg1McGf1jjS4MXci9F98TLvNk2hM1lC1vCb6qvl+okyoEZ1F/Ks+SUqGnOsU5
+	 jECah+EG3LRmfD396DR9PM7K93zydbMf2Iww+iqOJvb1wMHOtlsHT1X8uZ8ZVD+6xc5PW
+	 BtwQbVcG4rWbI5e70js1bHVq7MgT9zwhqcsR9YBrUmC9BZgAAAnEKHy5UxSyRbIscrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dhs65qEi;
-	arc=none smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B3Or0Fu3;
+	arc=none smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14FA1606A32E
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 05:07:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14FA1606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B65606A327
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 05:07:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1B65606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dhs65qEi
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b4cc793704so79778587b3.2
-        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 21:07:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B3Or0Fu3
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b595601695so21745127b3.3
+        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 21:07:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796015259; x=1796620059; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796015262; x=1796620062; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yh2K8T4V9/2jTseaZxbmuY7dh1JsqlfI63/jJJH4evs=;
-        b=dhs65qEiubJfETTxOtwnFz4bPo+TNNhwevp7/DHgpNDDyzJlG0BV7F9hJByfSTPVzC
-         +tfuwtyY3+LD+7HYpcCOU6Eh5BxQItMc885nkBc5z7dTzNDD2dXNgQI6dJn3EtpNid86
-         nLAkXIixlVWDtUPY/odT/NaYSU+acPtMz0I3nMvIE4IyZAwgV9ilSRvkdyHiRO9e0QQP
-         a6rpL53kkg+iz8daQKc2Qe+V5F1D6S3OeWqw3rDMvl76PBRBgqM8Qk4r1Z6Cb3KlDvEk
-         1UjUv+jFeyAjVKvLXL8WaM20BggDMeqgsjwHuyVE+LMVKMrWs/LvPS5eh/x6Y7rWHlLv
-         AAbw==
+        bh=zcbTTu75l5osXmPvjr4EZdQWusZL/7KPbijrDdhP9kY=;
+        b=B3Or0Fu3btEyKxW8MX699s8U4F6O7NfbN0CTUx5TmiDwhlp9ekxCAshS4hkZqNDUfG
+         XerOru3HLzCdBaqMr+ii+iblg/XWCoeVTxCCDAFzCeLQu9R1XtRNWbIfPyYJ0iSND2xW
+         XkU0bEH4QjmGpWwPd4DJ6+6YOL8fVPxLMmhRGQMceIm6Ndp6qTCy+dAPCF5GgX/f16uZ
+         2kwWalbw3Ss3JMhFskeSwTrG5jyu9PDra/2oXnb8HPUu7SysMQNRyAv16LE/6pPWgshv
+         aQjva3BlhQvVP5qu24yuxkvPiqWh38IAyXeC8nnUzFJ1O5pFWFH1u5L6yQ6VAeNfjyLS
+         PGbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796015259; x=1796620059;
+        d=1e100.net; s=20260707; t=1796015262; x=1796620062;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yh2K8T4V9/2jTseaZxbmuY7dh1JsqlfI63/jJJH4evs=;
-        b=w2Gxm5m9gIn/PsR3K7l0njVVBQ+jy69bV9P07MSuHjTdnWFNMvtvdcnAIR8L0jJB/A
-         Gg7hgymF9TCzNO2v7MtrxSNYihp4jpb7Z3v9SfhezCDUCGaqev+iaqCedA+WJfuoOgj8
-         S2OOAGwsd3kefbWYhXjk3od/4UeqU2YIN6ddemxqpYfmqix8cF96uJUXdGQHqpeCCLZh
-         u8qNjouDJ25zmPxx94LAdx/TWL17C0b9QgcGIi+58ias/f+e1u2klks8l6G9efCIiv6K
-         FgvgV3qCU75QfA6Nmu5xcj+Z8dJ9H6cXqUefcnznKxTis5Tk/++df1JFwSrLVzaMJAWJ
-         OVJg==
-X-Forwarded-Encrypted: i=1; AL+hErFSE+UZfLU+ByJLrfn9YxidSGVrgsjWqlsvKpUxrM6QxSKWj0IGWG+2oSTRWOAEVWhmfZhJL4uEglmxnStppu8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+849P1c2kTHfv4vz3sj4QcOXOxVaCYMwjGDnh5yCaTPmmcyp6N
-	dQahOx1z4Xtymh5ntC23NNbw+R8N3JUp9kukzQU9eK7LcWeJy3+0prgt
-X-Gm-Gg: AZFdTZfwvhAOQPeagxknIhgBqyxiYf+QugnYvlAUkbBtQvgYq2bATT01L5ho0rz/4dF
-	Pcc1GiZ91hdsiNnHHW4EEkhroQLDCvoAWOTYPbV1swhjS+7whnwm9nOOCnD83S5ntKm9CCLCC03
-	miZrR0tjhbAGpSTT1dX1dRTSIpHsPKZyq3Rbyoop3q6e9RhtfVARc4sOrEbdiDz2cux19HvcHM8
-	0QOCemdV9u682yjaTM2qSd9e3tbWZhs1Xu+ZUZyn0WXVrbQD5B9WVCqbWQEe3laRe8iZTW46v06
-	UqYjcZmunU4BgxTaPCHBX16ZAJ32C7biGK/Z8W+OlBpn87xJByTDkCdTxPVTApQ3gPCMK2fXkIL
-	6BSTSHA+K1Se3cE0W7NUnsPBZl0c5ZWKnPjbUYSKDVBjllY+yDVtnQAsGJgI8YlZovdqkM4GrtW
-	CQclZwZQdO37T8yAGEgx0sPdaTVEpjVbXqCHZPZAJLJiwYKR8jCfdc+ZB4EW6PLUQ0FGXqUhxHm
-	3bv4Yx2uCuoCMBoHGUe0C6BaW6cUidMMSnJwnOezFO/WFqA8MzHhZ1jaG90A3vZ8Oltnij0bMoJ
-	XeEQi6SBUZUsGhWTIcTX5qXpsVL5TC1v4Y++pxtipxNLrooF3eIbEO8rB5CQxnW1QF8fUprk0Q=
-	=
-X-Received: by 2002:a05:690c:9c0b:b0:8b5:9aba:d381 with SMTP id 00721157ae682-8b59abad466mr29174367b3.2.1796015259007;
-        Sun, 29 Nov 2026 21:07:39 -0800 (PST)
+        bh=zcbTTu75l5osXmPvjr4EZdQWusZL/7KPbijrDdhP9kY=;
+        b=y6KO2vriPB+EKc1Tt5ViWUkzj1rgnfT5LdrCpz64VunCQ/bbm4Fs3hL0QIdPP2CTZP
+         LrC5DJ2e5nvb2XsI8jR8ETzsU0Zi23K8Pi6gcZr+grq1FkraMdOeM413/8kVZi91ZaM0
+         Y+uVpl4tY+NY0DwdjTE107RWmI83k/VQnPyCrkQv4kQnOowo3X18b+dSTHTbSdBUTNE0
+         Sx8LYQALWoyfwEJJJIAqXgdKZWkWnHVmJh/gDezOri1DGcX7/yIULB8REx5VXTYpCbdR
+         P1XVWjP377pQLIdYLInGrr9Kvglcw/o6BqD8nZfSeXtq6BrPj1xj0Mfu6kru2NwMCFib
+         LtdA==
+X-Forwarded-Encrypted: i=1; AL+hErGong7j4ZxltfQ0MTxdDG5QUk2jq6/x/PqcYkMDWm2P3jUp036yLSkuSfu5cD7CdhS3qyQ+WKjX7C8IyBUHtt4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Upj8HD+aEX+fDfsUHVAFJhk1EeDc0QuY0i/NlBP80XurFbHe9
+	DVb3YF2k+URLLje1FBxhZxZimOyhmYwfx8dv0Ggqv+bBMc2HKz/3xbHQ
+X-Gm-Gg: AZFdTZczkzmb7/j87FMYOZNH2JgUq8dHt0KEHOoF8/c/IZKo+San0mOq6G+hWrQxs8Q
+	8qPbocYuiy0WWjWrgKrTVn+cZlO5AmEL9YOeDFtAlAIl+yMT+vrEfj1ZocPeCUTTFpVwRJtgj0S
+	B3BXMp9egc9Tc4ymox4r/NF4BRGKkGWbf49ynIwcDtkUs59AlR2cXtqPXKmjRPKX410Sv9T19sP
+	rZTrq8NOIf7ooLMtMXPZxGm0gcxOs2LtvRLDgJgymj0pM92mHUQM8E/t0C8ULFhV7S7zKTY85A6
+	lm2jwxe2U4nbAPQPUA43ACtrFe9M+CpkID+Ih2iHfSRej3/DthJ6wMm5b892EC+H0lOV8O9NTEX
+	mz1HQ8bESbg81223iYUhiPSyucIDTBhKS9bFwBQr55WkPywlo26hmv0xF1T9yIytQ9Zjjhv1CkR
+	JSrp/qmve5cjEBvTE0nkWiq8NKuUPcItGK1MC86A5lI39WFUrLtOZLI5Dt8RY/9GIy/Zc6tiW/I
+	jMnwLsqg08kti4MEBGNiLP7cEDpWhTwfn3kgVyFQYY9lUf6n+XbJqMiLcmfv5qMsJvI4Qa4/ykv
+	JXK4n05qvEHSoNBCr0ZAiESFStVkW3EdiVyF/ns4ylP4jGl6oeBd
+X-Received: by 2002:a05:690c:68b:b0:8b5:9561:a327 with SMTP id 00721157ae682-8b59561a45fmr31130497b3.2.1796015262530;
+        Sun, 29 Nov 2026 21:07:42 -0800 (PST)
 Received: from VPN-156-19.vpn.usf.edu ([2607:fe50:0:f802::4046])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52028c7f5sm126540357b3.12.2026.11.29.21.07.35
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52028c7f5sm126540357b3.12.2026.11.29.21.07.39
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 21:07:38 -0800 (PST)
+        Sun, 29 Nov 2026 21:07:41 -0800 (PST)
 From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 To: davem@davemloft.net,
 	edumazet@kernel.org,
@@ -101,9 +100,9 @@ Cc: horms@kernel.org,
 	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 1/3] udp: Keep the bound device on disconnect unless connect() set it
-Date: Mon, 30 Nov 2026 00:07:27 -0500
-Message-ID: <20261130050729.893-2-juanagusnicco@gmail.com>
+Subject: [PATCH net v2 2/3] udp: Ignore a connect()-set device in the bind conflict check
+Date: Mon, 30 Nov 2026 00:07:28 -0500
+Message-ID: <20261130050729.893-3-juanagusnicco@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130050729.893-1-juanagusnicco@gmail.com>
 References: <20261130050729.893-1-juanagusnicco@gmail.com>
@@ -118,246 +117,193 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__udp_disconnect() clears sk_bound_dev_if unconditionally, without a
-bind conflict check.
+The bind conflict checks compare sk_bound_dev_if, which connect() also
+writes, for a link-local or multicast IPv6 peer.
 
-This is only safe for a device that connect() set, which
-__ip6_datagram_connect() does for a link-local or multicast peer. The
-device can also come from:
+This is only safe if the device is the one that bind() reserved. A
+socket bound with no device holds its port on every device, but while
+it is connected to such a peer it looks bound to one device, so a bind
+of the same port on another device is admitted.
 
-- The user, with SO_BINDTODEVICE, SO_BINDTOIFINDEX or a bind() to a
-  scoped IPv6 address.
-- A cgroup program, as with ip vrf exec.
+As a result, an unprivileged user can bind a port that another user's
+socket holds, and receive the datagrams that arrive on its device once
+that socket disconnects:
 
-The bind conflict checks treat sockets bound to different devices as
-not overlapping. As a result, an unprivileged user can bind an address
-and port that another user's socket holds on another device, clear its
-own device, and receive the other socket's datagrams:
+  victim:   bind([::]:P), connect(fe80::1%eth0)
+  attacker: SO_BINDTODEVICE(eth1), bind([::]:P)   /* should fail */
+  victim:   connect(AF_UNSPEC)
 
-  victim:   SO_BINDTODEVICE(lo), bind(0.0.0.0:P)
-  attacker: SO_BINDTODEVICE(eth0), bind(127.0.0.1:P)
-  attacker: connect(AF_UNSPEC)            /* clears the device */
+Compare the device that bind() reserved instead: none for a socket
+whose device connect() set, which SOCK_CONNECT_DEV records. A VRF
+master that connect() narrowed to one of its interfaces does not get
+the flag and is compared as before.
 
-Record in sk_userlocks that connect() set the device of a socket that
-had none, and only clear the device on disconnect in that case.
-SO_BINDTODEVICE and SO_BINDTOIFINDEX drop the record.
-
-Disconnect now writes sk_userlocks, which ping, raw and L2TP sockets
-reach without the socket lock. Take it in their IPv6 disconnect
-callbacks, as udp_disconnect() does. IPv4 sockets never get the record.
-
-Note that this changes what disconnect does in two cases, for UDP, ping,
-raw and L2TP sockets, which all use __udp_disconnect(). A program that
-relied on disconnect to clear a device it set itself now finds the
-device still there, and needs CAP_NET_RAW to change it, as on a socket
-that never connected. And a VRF socket that connect() moved from the
-master to one of its interfaces now keeps the interface after
-disconnect, where it used to leave the VRF. Putting the master back is
-not safe, because another socket may have bound the same port on the
-master in the meantime.
+Note that the checks read the flag without the other socket's lock, so
+it is ordered against the device with barriers: seeing the device
+before the flag would trust a connect()-set device again.
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 ---
 v2:
-- Take the socket lock on IPv6 ping, raw and L2TP disconnect (Willem).
-- Move the VRF note into the commit message (Willem).
-- v1: https://lore.kernel.org/netdev/20261120174341.35873-3-juanagusnicco@gmail.com/
+- Read the device of the socket being bound directly, and load the
+  other socket's device once and pass it to udp_sk_reuseport_match()
+  (Willem).
+- v1: https://lore.kernel.org/netdev/20261120174341.35873-4-juanagusnicco@gmail.com/
 
- include/net/ipv6.h  |  1 +
- include/net/sock.h  |  4 ++++
- net/core/sock.c     |  1 +
- net/ipv4/udp.c      | 13 +++++++++----
- net/ipv6/datagram.c | 27 +++++++++++++++++++++++++--
- net/ipv6/ping.c     |  2 +-
- net/ipv6/raw.c      |  2 +-
- net/l2tp/l2tp_ip6.c |  2 +-
- 8 files changed, 43 insertions(+), 9 deletions(-)
+Notes:
+- A connect() that sets the device and is undone again, both between
+  the two reads of the flag, can still be seen as a bound device, so a
+  conflicting bind can be admitted. Not fixed here because closing it
+  needs a sequence count in struct sock, a larger change for a window
+  that the other socket's owner has to open within two loads.
+- connect() also narrows the local address of a wildcard-bound
+  socket, which opens the same window through the address. It is not
+  fixed here: connect() moves the socket to the secondary hash slot of
+  the narrowed address, so a specific-address bind on a busy port never
+  scans it. Closing that needs either a full scan on every bind or no
+  rehash on connect, which slows down binds or lookups on busy ports,
+  so I leave it for a separate patch.
 
-diff --git a/include/net/ipv6.h b/include/net/ipv6.h
-index 3de07e738538..b55b4dd73593 100644
---- a/include/net/ipv6.h
-+++ b/include/net/ipv6.h
-@@ -1149,6 +1149,7 @@ int ipv6_getsockopt(struct sock *sk, int level, int optname,
- int __ip6_datagram_connect(struct sock *sk, struct sockaddr_unsized *addr,
- 			   int addr_len);
- int ip6_datagram_connect(struct sock *sk, struct sockaddr_unsized *addr, int addr_len);
-+int ip6_datagram_disconnect(struct sock *sk, int flags);
- int ip6_datagram_connect_v6_only(struct sock *sk, struct sockaddr_unsized *addr,
- 				 int addr_len);
- int ip6_datagram_dst_update(struct sock *sk, bool fix_sk_saddr);
-diff --git a/include/net/sock.h b/include/net/sock.h
-index 3144efad8c36..478c6366d054 100644
---- a/include/net/sock.h
-+++ b/include/net/sock.h
-@@ -1534,6 +1534,10 @@ static inline int __sk_prot_rehash(struct sock *sk)
-  * define SOCK_CONNECT_BIND - &sock->sk_userlocks flag for auto-bind at connect() time
-  */
- #define SOCK_CONNECT_BIND	16
-+/**
-+ * define SOCK_CONNECT_DEV - &sock->sk_userlocks flag for a connect()-set device
-+ */
-+#define SOCK_CONNECT_DEV	32
- 
- struct socket_alloc {
- 	struct socket socket;
+ net/core/sock.c     |  2 ++
+ net/ipv4/udp.c      | 42 ++++++++++++++++++++++++++++++++++--------
+ net/ipv6/datagram.c | 12 ++++++++++--
+ 3 files changed, 46 insertions(+), 10 deletions(-)
+
 diff --git a/net/core/sock.c b/net/core/sock.c
-index 5675053625e6..8d5ed878fab7 100644
+index 8d5ed878fab7..f55249f11da1 100644
 --- a/net/core/sock.c
 +++ b/net/core/sock.c
-@@ -650,6 +650,7 @@ static int sock_bindtoindex_locked(struct sock *sk, int ifindex)
+@@ -650,6 +650,8 @@ static int sock_bindtoindex_locked(struct sock *sk, int ifindex)
  
  	/* Paired with all READ_ONCE() done locklessly. */
  	WRITE_ONCE(sk->sk_bound_dev_if, ifindex);
-+	WRITE_ONCE(sk->sk_userlocks, sk->sk_userlocks & ~SOCK_CONNECT_DEV);
++	/* Pairs with the first smp_rmb() in udp_bound_dev_if(). */
++	smp_wmb();
+ 	WRITE_ONCE(sk->sk_userlocks, sk->sk_userlocks & ~SOCK_CONNECT_DEV);
  
  	if (sk->sk_prot->rehash)
- 		sk->sk_prot->rehash(sk);
 diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
-index d784faf939c3..ff4f4845f2d0 100644
+index ff4f4845f2d0..6807ce5f3e2e 100644
 --- a/net/ipv4/udp.c
 +++ b/net/ipv4/udp.c
-@@ -2196,6 +2196,7 @@ static int udp_connect(struct sock *sk, struct sockaddr_unsized *uaddr,
+@@ -131,11 +131,28 @@ EXPORT_PER_CPU_SYMBOL_GPL(udp_memory_per_cpu_fw_alloc);
+ #define MAX_UDP_PORTS 65536
+ #define PORTS_PER_CHAIN (MAX_UDP_PORTS / UDP_HTABLE_SIZE_MIN_PERNET)
  
- int __udp_disconnect(struct sock *sk, int flags)
- {
-+	u8 userlocks = READ_ONCE(sk->sk_userlocks);
- 	struct inet_sock *inet = inet_sk(sk);
- 	/*
- 	 *	1003.1g - break association.
-@@ -2205,15 +2206,19 @@ int __udp_disconnect(struct sock *sk, int flags)
- 	WRITE_ONCE(inet->inet_daddr, 0);
- 	inet->inet_dport = 0;
- 	sock_rps_reset_rxhash(sk);
--	WRITE_ONCE(sk->sk_bound_dev_if, 0);
--	if (!(sk->sk_userlocks & SOCK_BINDADDR_LOCK)) {
-+	if (userlocks & SOCK_CONNECT_DEV) {
-+		WRITE_ONCE(sk->sk_bound_dev_if, 0);
-+		WRITE_ONCE(sk->sk_userlocks,
-+			   sk->sk_userlocks & ~SOCK_CONNECT_DEV);
-+	}
-+	if (!(userlocks & SOCK_BINDADDR_LOCK)) {
- 		inet_reset_saddr(sk);
- 		if (sk->sk_prot->rehash &&
--		    (sk->sk_userlocks & SOCK_BINDPORT_LOCK))
-+		    (userlocks & SOCK_BINDPORT_LOCK))
- 			sk->sk_prot->rehash(sk);
- 	}
- 
--	if (!(sk->sk_userlocks & SOCK_BINDPORT_LOCK)) {
-+	if (!(userlocks & SOCK_BINDPORT_LOCK)) {
- 		sk->sk_prot->unhash(sk);
- 		inet->inet_sport = 0;
- 	}
-diff --git a/net/ipv6/datagram.c b/net/ipv6/datagram.c
-index ff7a7ffbf983..9fbb78aa9d68 100644
---- a/net/ipv6/datagram.c
-+++ b/net/ipv6/datagram.c
-@@ -29,6 +29,7 @@
- #include <net/tcp_states.h>
- #include <net/dsfield.h>
- #include <net/sock_reuseport.h>
-+#include <net/udp.h>
- 
- #include <linux/errqueue.h>
- #include <linux/uaccess.h>
-@@ -139,6 +140,14 @@ void ip6_datagram_release_cb(struct sock *sk)
- }
- EXPORT_SYMBOL_GPL(ip6_datagram_release_cb);
- 
-+static void ip6_datagram_connect_dev(struct sock *sk, int old_dif, int dif)
+-static bool udp_sk_reuseport_match(struct sock *sk, struct sock *sk2)
++static int udp_bound_dev_if(const struct sock *sk)
 +{
-+	if (!old_dif && dif)
-+		WRITE_ONCE(sk->sk_userlocks,
-+			   sk->sk_userlocks | SOCK_CONNECT_DEV);
-+	WRITE_ONCE(sk->sk_bound_dev_if, dif);
++	int dif;
++
++	if (READ_ONCE(sk->sk_userlocks) & SOCK_CONNECT_DEV)
++		return 0;
++	/* Pairs with the smp_wmb() before SOCK_CONNECT_DEV is cleared. */
++	smp_rmb();
++	dif = READ_ONCE(sk->sk_bound_dev_if);
++	/* Pairs with the smp_wmb() after SOCK_CONNECT_DEV is set. */
++	smp_rmb();
++	if (READ_ONCE(sk->sk_userlocks) & SOCK_CONNECT_DEV)
++		return 0;
++	return dif;
 +}
 +
- int __ip6_datagram_connect(struct sock *sk, struct sockaddr_unsized *uaddr,
- 			   int addr_len)
++static bool udp_sk_reuseport_match(struct sock *sk, struct sock *sk2,
++				   int dif2)
  {
-@@ -229,11 +238,13 @@ int __ip6_datagram_connect(struct sock *sk, struct sockaddr_unsized *uaddr,
- 				err = -EINVAL;
- 				goto out;
- 			}
--			WRITE_ONCE(sk->sk_bound_dev_if, usin->sin6_scope_id);
-+			ip6_datagram_connect_dev(sk, old_bound_dev_if,
-+						 usin->sin6_scope_id);
- 		}
+ 	return sk2->sk_family == sk->sk_family &&
+ 	       ipv6_only_sock(sk2) == ipv6_only_sock(sk) &&
+-	       sk2->sk_bound_dev_if == sk->sk_bound_dev_if &&
++	       dif2 == sk->sk_bound_dev_if &&
+ 	       sk2->sk_reuse == sk->sk_reuse &&
+ 	       inet_rcv_saddr_equal(sk, sk2, false);
+ }
+@@ -157,14 +174,18 @@ static int udp_lib_lport_inuse(struct net *net, __u16 num,
+ 		    sk2 != sk &&
+ 		    (bitmap || udp_sk(sk2)->udp_port_hash == num) &&
+ 		    (bitmap || !sk2->sk_reuse || !sk->sk_reuse) &&
+-		    (!sk2->sk_bound_dev_if || !sk->sk_bound_dev_if ||
+-		     sk2->sk_bound_dev_if == sk->sk_bound_dev_if) &&
+ 		    inet_rcv_saddr_equal(sk, sk2, true)) {
++			int dif2 = udp_bound_dev_if(sk2);
++
++			if (dif2 && sk->sk_bound_dev_if &&
++			    dif2 != sk->sk_bound_dev_if)
++				continue;
+ 			if (!bitmap) {
+ 				if (sk2->sk_reuseport && sk->sk_reuseport &&
+ 				    !rcu_access_pointer(sk->sk_reuseport_cb) &&
+ 				    uid_eq(uid, sk_uid(sk2))) {
+-					if (udp_sk_reuseport_match(sk, sk2))
++					if (udp_sk_reuseport_match(sk, sk2,
++								   dif2))
+ 						return 0;
+ 					continue;
+ 				}
+@@ -194,13 +215,16 @@ static int udp_lib_lport_inuse2(struct net *net, __u16 num,
+ 		    sk2 != sk &&
+ 		    (udp_sk(sk2)->udp_port_hash == num) &&
+ 		    (!sk2->sk_reuse || !sk->sk_reuse) &&
+-		    (!sk2->sk_bound_dev_if || !sk->sk_bound_dev_if ||
+-		     sk2->sk_bound_dev_if == sk->sk_bound_dev_if) &&
+ 		    inet_rcv_saddr_equal(sk, sk2, true)) {
++			int dif2 = udp_bound_dev_if(sk2);
++
++			if (dif2 && sk->sk_bound_dev_if &&
++			    dif2 != sk->sk_bound_dev_if)
++				continue;
+ 			if (sk2->sk_reuseport && sk->sk_reuseport &&
+ 			    !rcu_access_pointer(sk->sk_reuseport_cb) &&
+ 			    uid_eq(uid, sk_uid(sk2))) {
+-				if (udp_sk_reuseport_match(sk, sk2)) {
++				if (udp_sk_reuseport_match(sk, sk2, dif2)) {
+ 					res = 0;
+ 					break;
+ 				}
+@@ -2208,6 +2232,8 @@ int __udp_disconnect(struct sock *sk, int flags)
+ 	sock_rps_reset_rxhash(sk);
+ 	if (userlocks & SOCK_CONNECT_DEV) {
+ 		WRITE_ONCE(sk->sk_bound_dev_if, 0);
++		/* Pairs with the first smp_rmb() in udp_bound_dev_if(). */
++		smp_wmb();
+ 		WRITE_ONCE(sk->sk_userlocks,
+ 			   sk->sk_userlocks & ~SOCK_CONNECT_DEV);
+ 	}
+diff --git a/net/ipv6/datagram.c b/net/ipv6/datagram.c
+index 9fbb78aa9d68..89870e142835 100644
+--- a/net/ipv6/datagram.c
++++ b/net/ipv6/datagram.c
+@@ -142,9 +142,12 @@ EXPORT_SYMBOL_GPL(ip6_datagram_release_cb);
  
- 		if (!sk->sk_bound_dev_if && (addr_type & IPV6_ADDR_MULTICAST))
--			WRITE_ONCE(sk->sk_bound_dev_if, READ_ONCE(np->mcast_oif));
-+			ip6_datagram_connect_dev(sk, old_bound_dev_if,
-+						 READ_ONCE(np->mcast_oif));
+ static void ip6_datagram_connect_dev(struct sock *sk, int old_dif, int dif)
+ {
+-	if (!old_dif && dif)
++	if (!old_dif && dif) {
+ 		WRITE_ONCE(sk->sk_userlocks,
+ 			   sk->sk_userlocks | SOCK_CONNECT_DEV);
++		/* Pairs with the second smp_rmb() in udp_bound_dev_if(). */
++		smp_wmb();
++	}
+ 	WRITE_ONCE(sk->sk_bound_dev_if, dif);
+ }
  
- 		/* Connect to link-local address requires an interface */
- 		if (!sk->sk_bound_dev_if) {
-@@ -265,6 +276,9 @@ int __ip6_datagram_connect(struct sock *sk, struct sockaddr_unsized *uaddr,
+@@ -276,9 +279,14 @@ int __ip6_datagram_connect(struct sock *sk, struct sockaddr_unsized *uaddr,
  		np->flow_label = old_fl6_flowlabel;
  		inet->inet_dport = old_dport;
  		WRITE_ONCE(sk->sk_bound_dev_if, old_bound_dev_if);
-+		if (!old_bound_dev_if)
-+			WRITE_ONCE(sk->sk_userlocks,
-+				   sk->sk_userlocks & ~SOCK_CONNECT_DEV);
+-		if (!old_bound_dev_if)
++		if (!old_bound_dev_if) {
++			/* Pairs with the first smp_rmb() in
++			 * udp_bound_dev_if().
++			 */
++			smp_wmb();
+ 			WRITE_ONCE(sk->sk_userlocks,
+ 				   sk->sk_userlocks & ~SOCK_CONNECT_DEV);
++		}
  		goto out;
  	}
  
-@@ -287,6 +301,15 @@ int ip6_datagram_connect(struct sock *sk, struct sockaddr_unsized *uaddr, int ad
- }
- EXPORT_SYMBOL_GPL(ip6_datagram_connect);
- 
-+int ip6_datagram_disconnect(struct sock *sk, int flags)
-+{
-+	lock_sock(sk);
-+	__udp_disconnect(sk, flags);
-+	release_sock(sk);
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(ip6_datagram_disconnect);
-+
- int ip6_datagram_connect_v6_only(struct sock *sk, struct sockaddr_unsized *uaddr,
- 				 int addr_len)
- {
-diff --git a/net/ipv6/ping.c b/net/ipv6/ping.c
-index 6e90d0bf9f3d..ac61d809de61 100644
---- a/net/ipv6/ping.c
-+++ b/net/ipv6/ping.c
-@@ -200,7 +200,7 @@ struct proto pingv6_prot = {
- 	.close =	ping_close,
- 	.pre_connect =	ping_v6_pre_connect,
- 	.connect =	ip6_datagram_connect_v6_only,
--	.disconnect =	__udp_disconnect,
-+	.disconnect =	ip6_datagram_disconnect,
- 	.setsockopt =	ipv6_setsockopt,
- 	.getsockopt =	ipv6_getsockopt,
- 	.sendmsg =	ping_v6_sendmsg,
-diff --git a/net/ipv6/raw.c b/net/ipv6/raw.c
-index 00d832c7cdae..10cb28d864d5 100644
---- a/net/ipv6/raw.c
-+++ b/net/ipv6/raw.c
-@@ -1214,7 +1214,7 @@ struct proto rawv6_prot = {
- 	.close		   = rawv6_close,
- 	.destroy	   = raw6_destroy,
- 	.connect	   = ip6_datagram_connect_v6_only,
--	.disconnect	   = __udp_disconnect,
-+	.disconnect	   = ip6_datagram_disconnect,
- 	.ioctl		   = rawv6_ioctl,
- 	.init		   = rawv6_init_sk,
- 	.setsockopt	   = rawv6_setsockopt,
-diff --git a/net/l2tp/l2tp_ip6.c b/net/l2tp/l2tp_ip6.c
-index bdaae1b64d25..36f79b098113 100644
---- a/net/l2tp/l2tp_ip6.c
-+++ b/net/l2tp/l2tp_ip6.c
-@@ -441,7 +441,7 @@ static int l2tp_ip6_disconnect(struct sock *sk, int flags)
- 	if (sock_flag(sk, SOCK_ZAPPED))
- 		return 0;
- 
--	return __udp_disconnect(sk, flags);
-+	return ip6_datagram_disconnect(sk, flags);
- }
- 
- static int l2tp_ip6_getname(struct socket *sock, struct sockaddr *uaddr,
 -- 
 2.43.0
 
