@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796025490;
-	b=06o61mlHR4M1ymYhJbtLKBsCtXQFSx1H6uxIyex6/Q5TkhQyBqNnkE11jRskCyUFLGTI
-	 /TeZHGCR0XjwJJZXz/BlcPY7SPaRB/ekkMe4agSbtB3Zj+qQjN7KOltECICXeDDyMdQ71
-	 TUzSGWMt+OKdEp18MCOIwGSrmnqm5eXv2ad2cuf5MkDhhQ9toUF6vgwKxy5m1Pw8tHaT8
-	 8QZ611eX9bUbAWjjHGeZO1F/t+gIRoK76e565yWNZURxxMr5scIFWITR5arF6kg3VsDrd
-	 q7zIhX8atn1ZhlUpx9AgpV8txL1xB0n5KL7lZI0ZM3MI8HlK4G4RawkEd0qPVO/XHKA==
+	b=O9NBNBXnr73dRIxT9L8YPPPPPQzKWjqPbpNeqZF1fxFmt/QtutZTSJ1iQ6J2mQqEIqq1
+	 KmsVICwvQjZ4kGyEok9ZQMihwsWV99Xp7PA1t1xqVuB5xrcQsVvOrdbU07Uc4iZzH6Mck
+	 snLZlkv+ZMQtKpg2gbS9uSx2GrldNG2b/dr8OVde68/AVi3Aymi/4szYtip+fLINjD65B
+	 p82/fezDKbwTI5/FpHKFHzhzapIVHc8rSmov1WFrAaqSgHlG9C7jgxfo5R45ComDaWN2r
+	 HU6iJBuOgwz1uQ7u4VKgfvFkR3YZeFynvlRQOLTRemHsnYJeDxQxRornppkTxMt6c0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796025490;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
-	bh=9oNiPK6tt0erxwY38J7TRoGXBriBvXkw4OWaz/VDidw=;
-	b=2h61jjSQcAQmeEk+XGZxGpe2MoCmq4ybFeWKytT0FhfM4qXroO8EZk7IGa4GO9araiuL
-	 aHa7jPgDSB+IsgIWls7aOaejGnSuGToRSiyuUbzPa50aEaFPIY7kZVlfHLXKXDMx0XdYA
-	 SvtQk/Fovl/9REs2kUGiVc/+B0cGpKaN+ZbxkJollyd8UMzJUZt3ZvFqTJINmiPRcUZPJ
-	 wBVFTShPa+t+aos9Zhkmifyf9lo3iXGibn/5HJxp3jT598Do0K1quECnMOPSJjOMcWFPc
-	 0nsxpPuVqwwMC1EV5ozvcIDlHBrExnv1ZKtt6ewa8wvDrIrDQc4szGutwR/66alhlOA==
+	bh=nSnxn//P7nkzD5YHGOka5Iko+cc4LxZ1KvLMxd0c8ag=;
+	b=pZlikaZz7mEZT0P4pPEBcLffs/J/PFCptjVSmA/8Aow0BPfNx/BPSBQxN6+yP7lagevv
+	 m8yDs8HuPrEeVP4jM4qxPlfFhXdqMye2+OOFRC9M0wjoJZEcFN42GT81597+KC+Eoi2pP
+	 Zb75C8AVI/GfmsjnbE2G1B9F6PrkDlyT/lxaONa78hfvqnues/AXb50VBs63FZWtK4Hh2
+	 dD9VzDxcRkmzu0atf+RpOJwZtA+x95cl/OqH0rjHB3j5voF5wv6OJ04yI9ZXAtZvsW/0q
+	 nebGTu343nkU23OFJaRyjr2G8jrLFw+AAgUVFE98rH/vdr4A2U4vklisWiI1R1WzOqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SM152W3o;
-	arc=none smtp.remote-ip=113.46.200.222
-Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=W72csL68;
+	arc=none smtp.remote-ip=113.46.200.218
+Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8FF0606A31C;
-	Mon, 30 Nov 2026 07:58:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8FF0606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03C0F606A336;
+	Mon, 30 Nov 2026 07:58:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03C0F606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SM152W3o
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=W72csL68
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=9oNiPK6tt0erxwY38J7TRoGXBriBvXkw4OWaz/VDidw=;
-	b=SM152W3o4rpm1oK3E3dUUnHuTjBak8uwhk3LVlPhv890eEMDx+1IAPUKTfeiLYNgFadbBvLJP
-	Z/Sc3V5OcczaQAM6cPWTeIWUNyaTMsCM/aHtGKlyEfe+O4xJRcWH5Rg0RbH9b/ivXi+Mh74PXDL
-	PIGymSKBGCpNFZskLxlIHCw=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jdGb02ScDzLlSd;
-	Mon, 30 Nov 2026 15:57:32 +0800 (CST)
+	bh=nSnxn//P7nkzD5YHGOka5Iko+cc4LxZ1KvLMxd0c8ag=;
+	b=W72csL68OI+kGzYaC0jDk9FpdKy29GDOqhsYhngTP+gkQgCEKjC2u++AcDAmTqC4826p2FoR7
+	yEajjbwCg0MVgU/1htmNg/OVaXbRthRYunuSNkxqV/bH+zBuXooZYKj0+gxgcjkWc8GF62bNDBl
+	39G3JQ3GwSFk9CQPs1HuAmk=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jdGZC55ffzpTKW;
+	Mon, 30 Nov 2026 15:56:51 +0800 (CST)
 Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
-	by mail.maildlp.com (Postfix) with ESMTPS id 4941140563;
-	Mon, 30 Nov 2026 15:57:59 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id CE662203AB;
+	Mon, 30 Nov 2026 15:58:02 +0800 (CST)
 Received: from octopus.huawei.com (10.67.174.191) by
  whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 30 Nov 2026 15:57:57 +0800
+ 15.2.2562.56; Mon, 30 Nov 2026 15:58:01 +0800
 From: Cai Xinchen <caixinchen1@huawei.com>
 To: <nicolas.bouchinet@oss.cyber.gouv.fr>, <xiujianfeng@huawei.com>,
 	<paul@paul-moore.com>, <jmorris@namei.org>, <serge@hallyn.com>,
@@ -58,9 +58,9 @@ To: <nicolas.bouchinet@oss.cyber.gouv.fr>, <xiujianfeng@huawei.com>,
 CC: <linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
 	<linux-kselftest@vger.kernel.org>, <bpf@vger.kernel.org>,
 	<lujialin4@huawei.com>
-Subject: [PATCH v4 1/8] lockdown: Add break in lockdown_write
-Date: Mon, 30 Nov 2026 16:29:07 +0800
-Message-ID: <20261130082914.129495-2-caixinchen1@huawei.com>
+Subject: [PATCH v4 4/8] lsm: remove unused lockdown audit data
+Date: Mon, 30 Nov 2026 16:29:10 +0800
+Message-ID: <20261130082914.129495-5-caixinchen1@huawei.com>
 X-Mailer: git-send-email 2.18.0.huawei.25
 In-Reply-To: <20261130082914.129495-1-caixinchen1@huawei.com>
 References: <20261130082914.129495-1-caixinchen1@huawei.com>
@@ -77,36 +77,54 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
  whupemk100010.china.huawei.com (7.152.184.41)
 
-After the label is matched successfully, no other iteration can match,
-so comparing the state against the remaining levels is meaningless.
-Leave the loop as soon as the level is matched.
-
-The level labels are distinct, so at most one iteration can match and
-the behaviour is unchanged.
+Commit f5d0e5e9d72d ("selinux: remove the SELinux lockdown
+implementation") removed the only producer of LSM_AUDIT_DATA_LOCKDOWN.
+The type, the u.reason union member and the audit formatting case are now
+dead, so drop them.
 
 Tested-by: Guicai Ma <maguicai@kylinos.cn>
 Reviewed-by: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
 Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
 ---
- security/lockdown/lockdown.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ include/linux/lsm_audit.h | 2 --
+ security/lsm_audit.c      | 4 ----
+ 2 files changed, 6 deletions(-)
 
-diff --git a/security/lockdown/lockdown.c b/security/lockdown/lockdown.c
-index 8d46886d2cca..263dcc80d839 100644
---- a/security/lockdown/lockdown.c
-+++ b/security/lockdown/lockdown.c
-@@ -139,8 +139,10 @@ static ssize_t lockdown_write(struct file *file, const char __user *buf,
- 		enum lockdown_reason level = lockdown_levels[i];
- 		const char *label = lockdown_reasons[level];
- 
--		if (label && !strcmp(state, label))
-+		if (label && !strcmp(state, label)) {
- 			err = lock_kernel_down("securityfs", level);
-+			break;
-+		}
- 	}
- 
- 	kfree(state);
+diff --git a/include/linux/lsm_audit.h b/include/linux/lsm_audit.h
+index 5cf0b4795065..51b498c0ec74 100644
+--- a/include/linux/lsm_audit.h
++++ b/include/linux/lsm_audit.h
+@@ -74,7 +74,6 @@ struct common_audit_data {
+ #define LSM_AUDIT_DATA_FILE	12
+ #define LSM_AUDIT_DATA_IBPKEY	13
+ #define LSM_AUDIT_DATA_IBENDPORT 14
+-#define LSM_AUDIT_DATA_LOCKDOWN 15
+ #define LSM_AUDIT_DATA_NOTIFICATION 16
+ #define LSM_AUDIT_DATA_ANONINODE	17
+ #define LSM_AUDIT_DATA_NLMSGTYPE	18
+@@ -98,7 +97,6 @@ struct common_audit_data {
+ 		const struct file *file;
+ 		struct lsm_ibpkey_audit *ibpkey;
+ 		struct lsm_ibendport_audit *ibendport;
+-		int reason;
+ 		const char *anonclass;
+ 		u16 nlmsg_type;
+ 		struct {
+diff --git a/security/lsm_audit.c b/security/lsm_audit.c
+index 955b2e7b2c8e..4b653edcb77e 100644
+--- a/security/lsm_audit.c
++++ b/security/lsm_audit.c
+@@ -393,10 +393,6 @@ void audit_log_lsm_data(struct audit_buffer *ab,
+ 				 a->u.ibendport->dev_name,
+ 				 a->u.ibendport->port);
+ 		break;
+-	case LSM_AUDIT_DATA_LOCKDOWN:
+-		audit_log_format(ab, " lockdown_reason=\"%s\"",
+-				 lockdown_reasons[a->u.reason]);
+-		break;
+ 	case LSM_AUDIT_DATA_ANONINODE:
+ 		audit_log_format(ab, " anonclass=%s", a->u.anonclass);
+ 		break;
 -- 
 2.18.0.huawei.25
 
