@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796005814;
-	b=lKJRgUpZF2giS1XMTD69TwGd6EWiZpP+Ea2XuN1YAqJYYLvGT0NDqZidZL0jMnzglc5P
-	 LVjTdl2sNv4Fwl6lAxDuw+whdEsDJn40J9mjWRtwTrYAT04samuk7waXFvr0JcQkahs4w
-	 ZHL/M4kMGRaOXJ1j5N0bbnlzQD2oWFPdIQkoQS/V2WVScJBDyprIu/WnWHvThqgloNpoP
-	 rroqaj86IkqsPGDCFhDrbx45amU0t/bKkgfNK9CLzWb558pFWEiluvbajyGEj+LpT8Otz
-	 mmS1aLvJlmYOLtUmQFarM9dvkMt6RrvEOH+og58Hhx2v9Rw4WFcvQ3+EhXBCGXmc+1Q==
+	t=1796005824;
+	b=ndtZ7ypwkoBDv4N0IVBQhjUHDb64LFwg/4oCRMAoVu/vqhNfTCPJyNHa0AZrz5J2DJiq
+	 XdyRly99Yjye5lgqS3SZHFbIMYCw0oe+TgEDe1DtMyNDe3uAgr5JEQgOvxihkwBxwnj/S
+	 bym2RRMP80tzI6wm1RH3MejvQXvx+Ag+Ug+ODKRNtp/HXuQcNMdPakHFQceBvHQBdEJuz
+	 jJ2YCYL2aQV5+KBstYDSLnpWWNGHUI+gSvuF1xWFYKQ/FmZfIidONE/Z4x5aL+3GYerSt
+	 WcqLgz8La2DC/sP4ySbj/sPJ3HGwCBDuirRuG3TIB/we54l+ZchV2sVhPrSofcXdpYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796005814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796005824;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=n0vTAbY13GNfvemC9nzQn109YllQkT7d3RuV7g6374U=;
-	b=gDpGYAEJ3kHIetRjEknBnFQntNTLvS1CIVRsDi7wlWW+mCjofiemYDwpBDqUO73NntD3
-	 VIXfM6S9KEB9+EWyhIaJiYoGrRJsPabw2R97TaFi1+vzBC8hAEIdrshf6WO+NcrXN3pu+
-	 OC4lZl2iMq+zjNGUgsqOmU2CejrO0yJIbIZVxR4MihXHMIr2tAPG/94pBro3kyMzBrJud
-	 4aCIOZcE2GwpV0rCdO6cG75DeSlUQahX9as8ZvFYaqqnfqMdRgk2HpFN4eSplfFpeeMc3
-	 6K9yf/omJ95TSzL9KN/3lRMLijk3dHEcoS/9oS58thYjjcY0q0TQbPqRJfAqeJCPPGQ==
+	bh=1yM3ISVL9GDMgvESF1qUH71o7KabbkmOfn3qrqKYrQk=;
+	b=oYSpUFPAcieN/388B66n4M5A/25oMd5XH7SR0kqUVi0wcM5FrpBNVpbbIgmJZiUjDINa
+	 EFleN7msHwA3jeoz+gVhiIJdI8LZ6xlIQKd6nj8r/n4Q9Z2tU9W+tW4QI18Vy7FvwIW4u
+	 y70s6+Ss7AMoRxhMiFoHsYQLo96oFYhDU7fvu1aMmhd/e02zRrnGnjgyf26s60ShGKpNh
+	 8UYTrwR9KONwHfYUEtqePngZcdBGED+S1c7YiVjcxA6x0oyYuUaEOtNt5MXK5LDiywkVd
+	 Ru4cJxzfBalcvYkm7JygwCcXL65QNG9XtFPBOCyvxQEhvRYvMiCWBv/hiCQQy5Gvn5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=DoTWekKB;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Ma9VNyyT;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77111606A31D
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 02:30:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77111606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 572DD606A31C
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 02:30:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 572DD606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=DoTWekKB
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b487f44ee0so4371882a91.0
-        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 18:30:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Ma9VNyyT
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso1084400a91.1
+        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 18:30:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796005814; x=1796610614; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1796005823; x=1796610623; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=n0vTAbY13GNfvemC9nzQn109YllQkT7d3RuV7g6374U=;
-        b=DoTWekKB36/DtEiRcMZdVRBfWUGfbH4GbDj97R+EcWTJc8/tYMbdUcw3b/4D2IXFmg
-         0Is/bb0jfEBnsSMJ7CCGX1n452BMm213jDt1axNkduErPzv6g6BnkHTbBmuNjBPRgBq7
-         8Cf+/krKVQPuBfdYqL+g2bg/haC8b3mlsDAvCo4F+VKxr5sQCoN9CakbARQ5dsH+W1nA
-         CAYChXN89aZPYKwbFEQDodbjmI1lrNomCMPkGqQYld5J4GbCDb0w9tfbuf39bOIK3bal
-         k6TEf9AuJVkVeOmPJcHMzyMfKh8d7asrDsU6tKQe+hTKnPZXM/T5Dao9b+CY4U69R1yq
-         +Ebw==
+        bh=1yM3ISVL9GDMgvESF1qUH71o7KabbkmOfn3qrqKYrQk=;
+        b=Ma9VNyyTPDYmNKwWjOV79b20TKdX2FlvVcwUSx6gWZC2SP/sXCl/3icHEuZLAZ642N
+         +pVbVit7APda77TyPoRx8AtzawEOM2/fpA4NuQmZwHUJPIM1K0Kwbx1D39+H14lsYqpx
+         TkZvBKJCQCNVqHpKShtQKaO82ikAFuoECyZGsodhfFD9BrKmGFNaClNCXAVSPdkjzVSj
+         V5cD95kI/mM1gsbzTLNsMRgQ2GtFsC5S1SkFBGaM8ooRLO0AS9A6OpI2aI6ApbX1xOQb
+         dT5SmbGZYxHlOYb4IH6jebKX4uOQOUU75zRBTXw8upIEt6lAhRNAPGnxD9WcX35xJ1Fy
+         wFjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796005814; x=1796610614;
+        d=1e100.net; s=20260707; t=1796005823; x=1796610623;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n0vTAbY13GNfvemC9nzQn109YllQkT7d3RuV7g6374U=;
-        b=nMaZhE4FKPu1HNAwBBSRGr/KIHVUPHKxTs1Xe8qDFNwN+5tLfqI8Tb05t/7a7qM6Q3
-         nV+Zi3MovPpogI3sZuTRsxzx9NyW/MLEVJUw8qJTrvgoVaqAoO1aWti5PWsojVhNj4ZA
-         JAdIcaMtobMRswxAuug3zhE7EKZKXkUO1jVxm8/y+ganKdGkepYnmPfOm4s0OG2q2e0u
-         myCTOTEK2wQpGuWBBrroUcTUrcxW6b7CJecQMgtOEshoza5sTFETz/baSQDP+a2LhHyn
-         9Fzv+bVxbS/ZsqzSB5F84OtI2+C7qXv+jqd8DjRUXTGOQeeO/8J/kJMH5WzXmUmTUE4M
-         U8IA==
-X-Forwarded-Encrypted: i=1; AL+hErEJLxWsszbFm/Ezbw+miGhPJBOV3X8+OkMccsBPbOvAXgJD9czDujx/MV59EQbuzzOkszCJMvLsinPvQLR7ztc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+JFIzFeavlY3GYvx4tbBTmVly1Y7wBz1icldtB7E+OXjGGxJMn
-	oZiBJzbvmIyNPfUefvTcsiT5chYOa0L8y8BYv531B0leFQmGLessjJ4cez6jbHe+uTk=
-X-Gm-Gg: AZFdTZfmNRobGg8qwKd9hqQY0bo8Do4U1Xz8THpVam6+NXPGEge0QzmABetryJcusD7
-	Vf2of10xZue1IpQgFy/YieH0fgpOrrnjHgIRw5GnGXQxlI2j8p+PUX6UVFEd4DzejYjtDpeUQgx
-	KaHIsfRrym9v4vt81qZ01sVXqxW59kb1kpLOabtwTNWDA7eLt6Imi1sG1d5n6+3bQK7LnMCS/eP
-	zwsJNfUXOOXQUI2VYcTPPMALFYVEOa674FATEfdOQ/DMyxzRZxlTK5j0ewYcAQkZxsjAnfettph
-	NRiHsBfvaFiJRlSb2FdWBhGE+QfL/J8+ZVt9OSDbPMXVr2dYJvK/mz7P403oTOSSlcEZ4g5QBlD
-	yYzeaVpQKtclDpwQpUComNArmZgRQYaqHxNHGCPuMjx2/2lzCcnuRwEQRkY9pzJ72YENIuq3+hU
-	GPE9cMItm0leJMbtTOnnRzEdUVFR7BKvELNSXylJRIxrQlFOHYfAKgPXXZK0j77S/svMM1Qwe3J
-	55Iz+Nuqya5WTCRtqqcSQlv7MqsBPncthQdrfZFHru9U+fwFUALs+1Y4yBNADUb/Gx4itcylXSH
-	SLrfXKkudlMaNMxrTEwGDKUK46j20QNxXvaV18GUc6xu0sCZhRzHD1rLOhbRuhcSqub+u1o4aI1
-	cGj6nv/hEMI6bcQ==
-X-Received: by 2002:a17:90b:5109:b0:3b1:82fb:7e03 with SMTP id 98e67ed59e1d1-3b41c9b25a2mr34024427a91.11.1796005813683;
-        Sun, 29 Nov 2026 18:30:13 -0800 (PST)
+        bh=1yM3ISVL9GDMgvESF1qUH71o7KabbkmOfn3qrqKYrQk=;
+        b=Ii+8yDzJc+6mCCMXZOLJmSUw1e8yk2IHly3Pja0Rv7vKFO4iX0zk6g/+noCnNW8L/Q
+         OEAx48zE/W4E7Cw3Ejn6hr7usKvOE/GFDJ1NYJlTqfOV1VB78yTIqYa1BWesFt+55wFG
+         RTPE6lcDa0f2A7um6pu+00o6kvhcD32O9XGegNIlAo3sBxmfHRF6IcaAQFo4YyjPEnst
+         cFrhg0z/5AXGm/hsyPTftBOHQTB5cL0nmAZu8YDWnyVTEc3VKXQYo6AQGeRO/szwdy2u
+         S8MjwQxF9YM7xR3Da9RhwBR1dDK3Ce4BQ3t9JoJPVAY4H5lry4s5crCBnCMHMyjqIIn7
+         aHuQ==
+X-Forwarded-Encrypted: i=1; AL+hErH654qsJZMT6NNskS3Ya/JaR5pANj/gRkn5mF0oZkWYy6nGz7X/MWQHBKhvreXkK3mWjuTG5x22hgCUqjN5eBY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9owN6xlo/1nz2++huvD1gzuiINsJPMQXUehSoMenNSo+sfCa8P
+	IoJVsm2z5tCJinot+qun15IdspJNsv4kCkpS+t2clOQkqpDj78HSEF5wN1SNc9X/Tt3A7JWuIIH
+	yWcVWDLY=
+X-Gm-Gg: AZFdTZfw6vmc5oQdSCNXbnkbiXNIEr18iZFuBhT2SsW06V/TKwJQGBQuBbWZw5rbGGI
+	Zxh8kzwhQgip4L+7BcXhIBJJNFZsAK+4hMvhlQtp8IePbtySCia2FGKJpJPbgz/UnqQbZXnricU
+	FUSwnZ9/lcqqQRCxJNp/k6h9is4h5jF8SBf+nuyvzra5oySf+dlfnxR/LtzmuCvMD+ITrNyKL76
+	iL3BR/G9o6iNlUYBv4/ANEjPndqHaVz8JaNsQs8cBQ50T1P7c/enTDLC4xIxfx03xn9uxqlg3Tm
+	9x+nN1wMzIVKf7QxouMCe8ay8cQb6N6LbWyF5vka1Hc0O2FqtnaCEq5K08/c5W1JjV1wrn2ljiB
+	nJfa7KjipPw0NnBSdfw04vMOknHyEOvJ9Oh4n38JYyxMz1kdU8QFSFj/K89HFbDU1u3lF8VYR01
+	UXS6F+2UVU9o6E0tmhryLTiKOjdWzoIB7WCoO5P4iSk2A9eJoLG7QdzbI8xKwRM3yo2tOdeN35m
+	WiYdSbGuSW46v/aQQPDkos/MzhEpM8xwlUOUUzcIJUPeTStaQw/nnq9QF7i1QHJik1wfk9vfIos
+	nELTymEZyH37SksukeXGmDGDBf2CWbJ/gA5DbbsBSo0SFbKjs5q1nS9U9sggKhqPKrxm
+X-Received: by 2002:a17:90b:4ad0:b0:3b3:cae0:2b68 with SMTP id 98e67ed59e1d1-3b41c95e7cbmr33004433a91.48.1796005822396;
+        Sun, 29 Nov 2026 18:30:22 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.30.04
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.30.14
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 18:30:13 -0800 (PST)
+        Sun, 29 Nov 2026 18:30:22 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com,
@@ -105,9 +105,9 @@ To: tony.luck@intel.com,
 	kunit-dev@googlegroups.com,
 	linux-doc@vger.kernel.org
 Cc: Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [RFC PATCH 01/13] resctrl: Introduce interfaces for logical control IDs
-Date: Mon, 30 Nov 2026 10:29:17 +0800
-Message-Id: <20261130022929.71748-2-cuiyunhui@bytedance.com>
+Subject: [RFC PATCH 02/13] resctrl: Add prepare, commit and abort hooks for control updates
+Date: Mon, 30 Nov 2026 10:29:18 +0800
+Message-Id: <20261130022929.71748-3-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
 References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
@@ -122,163 +122,138 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-resctrl currently uses a control group ID both to identify the group and
-to select a hardware entry. Request-ID mapping allows these IDs to
-differ, while I/O allocation continues to identify a physical entry.
-Introduce separate architecture interfaces for control-group
-initialization, policy updates and I/O allocation. The x86 and MPAM
-backends retain their existing identity behavior.
+A schemata write may update several controllers, and allocating entries
+while each controller is programmed can leave a partial update if a
+later allocation fails. Add prepare, commit and abort hooks so mapping
+backends can reserve all required entries before programming policies,
+publish mappings after the updates succeed, and discard reservations on
+failure. Identity backends use no-op hooks.
 
 Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- arch/x86/kernel/cpu/resctrl/ctrlmondata.c | 19 +++++++++++++++++--
- drivers/resctrl/mpam_resctrl.c            | 19 +++++++++++++++++--
- fs/resctrl/ctrlmondata.c                  |  4 ++--
- fs/resctrl/rdtgroup.c                     |  2 +-
- include/linux/resctrl.h                   |  7 ++++++-
- 5 files changed, 43 insertions(+), 8 deletions(-)
+ arch/x86/kernel/cpu/resctrl/ctrlmondata.c | 14 +++++++++++++
+ drivers/resctrl/mpam_resctrl.c            | 14 +++++++++++++
+ fs/resctrl/ctrlmondata.c                  | 24 +++++++++++++++++++++--
+ include/linux/resctrl.h                   |  7 +++++++
+ 4 files changed, 57 insertions(+), 2 deletions(-)
 
 diff --git a/arch/x86/kernel/cpu/resctrl/ctrlmondata.c b/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
-index 46ec3fa368ebf..1c2b20f623a37 100644
+index 1c2b20f623a37..f6ecbf10ca700 100644
 --- a/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
 +++ b/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
-@@ -47,7 +47,7 @@ int resctrl_arch_update_one(struct rdt_resource *r, struct rdt_ctrl_domain *d,
- 	return 0;
+@@ -104,6 +104,20 @@ int resctrl_arch_update_io_alloc(struct rdt_resource *r, u32 physical_ctrl_id)
+ 	return resctrl_arch_update_domains_id(r, physical_ctrl_id);
  }
  
--int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
-+static int resctrl_arch_update_domains_id(struct rdt_resource *r, u32 id)
- {
- 	struct resctrl_staged_config *cfg;
- 	struct rdt_hw_ctrl_domain *hw_dom;
-@@ -67,7 +67,7 @@ int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
- 			if (!cfg->have_new_ctrl)
- 				continue;
- 
--			idx = resctrl_get_config_index(closid, t);
-+			idx = resctrl_get_config_index(id, t);
- 			if (cfg->new_ctrl == hw_dom->ctrl_val[idx])
- 				continue;
- 			hw_dom->ctrl_val[idx] = cfg->new_ctrl;
-@@ -89,6 +89,21 @@ int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
- 	return 0;
- }
- 
-+int resctrl_arch_init_ctrl_domains(struct rdt_resource *r, u32 logical_ctrl_id)
++int resctrl_arch_prepare_ctrl_update(u32 logical_ctrl_id)
 +{
-+	return resctrl_arch_update_domains_id(r, logical_ctrl_id);
++	return 0;
 +}
 +
-+int resctrl_arch_update_domains(struct rdt_resource *r, u32 logical_ctrl_id)
++int resctrl_arch_commit_ctrl_update(u32 logical_ctrl_id)
 +{
-+	return resctrl_arch_update_domains_id(r, logical_ctrl_id);
++	return 0;
 +}
 +
-+int resctrl_arch_update_io_alloc(struct rdt_resource *r, u32 physical_ctrl_id)
++void resctrl_arch_abort_ctrl_update(u32 logical_ctrl_id)
 +{
-+	return resctrl_arch_update_domains_id(r, physical_ctrl_id);
 +}
 +
  u32 resctrl_arch_get_config(struct rdt_resource *r, struct rdt_ctrl_domain *d,
  			    u32 closid, enum resctrl_conf_type type)
  {
 diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index 5468367776e26..2cb098eaf22a1 100644
+index 2cb098eaf22a1..9d34b1c214d32 100644
 --- a/drivers/resctrl/mpam_resctrl.c
 +++ b/drivers/resctrl/mpam_resctrl.c
-@@ -1505,7 +1505,7 @@ int resctrl_arch_update_one(struct rdt_resource *r, struct rdt_ctrl_domain *d,
- 	return mpam_apply_config(dom->ctrl_comp, partid, &cfg);
+@@ -1548,6 +1548,20 @@ int resctrl_arch_update_io_alloc(struct rdt_resource *r, u32 physical_ctrl_id)
+ 	return resctrl_arch_update_domains_id(r, physical_ctrl_id);
  }
  
--int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
-+static int resctrl_arch_update_domains_id(struct rdt_resource *r, u32 id)
- {
- 	int err;
- 	struct rdt_ctrl_domain *d;
-@@ -1523,7 +1523,7 @@ int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
- 			if (!cfg->have_new_ctrl)
- 				continue;
- 
--			err = resctrl_arch_update_one(r, d, closid, t,
-+			err = resctrl_arch_update_one(r, d, id, t,
- 						      cfg->new_ctrl);
- 			if (err)
- 				return err;
-@@ -1533,6 +1533,21 @@ int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
- 	return 0;
- }
- 
-+int resctrl_arch_init_ctrl_domains(struct rdt_resource *r, u32 logical_ctrl_id)
++int resctrl_arch_prepare_ctrl_update(u32 logical_ctrl_id)
 +{
-+	return resctrl_arch_update_domains_id(r, logical_ctrl_id);
++	return 0;
 +}
 +
-+int resctrl_arch_update_domains(struct rdt_resource *r, u32 logical_ctrl_id)
++int resctrl_arch_commit_ctrl_update(u32 logical_ctrl_id)
 +{
-+	return resctrl_arch_update_domains_id(r, logical_ctrl_id);
++	return 0;
 +}
 +
-+int resctrl_arch_update_io_alloc(struct rdt_resource *r, u32 physical_ctrl_id)
++void resctrl_arch_abort_ctrl_update(u32 logical_ctrl_id)
 +{
-+	return resctrl_arch_update_domains_id(r, physical_ctrl_id);
 +}
 +
  void resctrl_arch_reset_all_ctrls(struct rdt_resource *r)
  {
  	struct mpam_resctrl_res *res;
 diff --git a/fs/resctrl/ctrlmondata.c b/fs/resctrl/ctrlmondata.c
-index a37b245fd02a0..eb3248350254b 100644
+index eb3248350254b..4e95f5ded87cb 100644
 --- a/fs/resctrl/ctrlmondata.c
 +++ b/fs/resctrl/ctrlmondata.c
-@@ -827,7 +827,7 @@ static int resctrl_io_alloc_init_cbm(struct resctrl_schema *s, u32 closid)
- 			       sizeof(d->staged_config[0]));
+@@ -349,6 +349,12 @@ ssize_t rdtgroup_schemata_write(struct kernfs_open_file *of,
+ 			goto out_clear_staged;
  	}
  
--	ret = resctrl_arch_update_domains(r, closid);
-+	ret = resctrl_arch_update_io_alloc(r, closid);
- out:
++	ret = resctrl_arch_prepare_ctrl_update(rdtgrp->closid);
++	if (ret) {
++		rdt_last_cmd_printf("Failed to prepare control update: %d\n", ret);
++		goto out_clear_staged;
++	}
++
+ 	list_for_each_entry(s, &resctrl_schema_all, list) {
+ 		r = s->res;
+ 
+@@ -360,8 +366,17 @@ ssize_t rdtgroup_schemata_write(struct kernfs_open_file *of,
+ 			continue;
+ 
+ 		ret = resctrl_arch_update_domains(r, rdtgrp->closid);
+-		if (ret)
+-			goto out_clear_staged;
++		if (ret) {
++			rdt_last_cmd_printf("Failed to update resource %s: %d\n",
++					    r->name, ret);
++			goto out_abort_update;
++		}
++	}
++
++	ret = resctrl_arch_commit_ctrl_update(rdtgrp->closid);
++	if (ret) {
++		rdt_last_cmd_printf("Failed to commit control update: %d\n", ret);
++		goto out_abort_update;
+ 	}
+ 
+ 	if (rdtgrp->mode == RDT_MODE_PSEUDO_LOCKSETUP) {
+@@ -374,6 +389,11 @@ ssize_t rdtgroup_schemata_write(struct kernfs_open_file *of,
+ 		ret = rdtgroup_pseudo_lock_create(rdtgrp);
+ 	}
+ 
++	goto out_clear_staged;
++
++out_abort_update:
++	resctrl_arch_abort_ctrl_update(rdtgrp->closid);
++
+ out_clear_staged:
  	rdt_staged_configs_clear();
- 	return ret;
-@@ -1058,7 +1058,7 @@ ssize_t resctrl_io_alloc_cbm_write(struct kernfs_open_file *of, char *buf,
- 	if (ret)
- 		goto out_clear_configs;
- 
--	ret = resctrl_arch_update_domains(r, io_alloc_closid);
-+	ret = resctrl_arch_update_io_alloc(r, io_alloc_closid);
- 
- out_clear_configs:
- 	rdt_staged_configs_clear();
-diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index c56cc1507c917..caa9fe68308e5 100644
---- a/fs/resctrl/rdtgroup.c
-+++ b/fs/resctrl/rdtgroup.c
-@@ -3861,7 +3861,7 @@ static int rdtgroup_init_alloc(struct rdtgroup *rdtgrp)
- 				goto out;
- 		}
- 
--		ret = resctrl_arch_update_domains(r, rdtgrp->closid);
-+		ret = resctrl_arch_init_ctrl_domains(r, rdtgrp->closid);
- 		if (ret < 0) {
- 			rdt_last_cmd_puts("Failed to initialize allocations\n");
- 			goto out;
+ out_unlock:
 diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
-index b6b4519a51908..a5e3e4b3fd836 100644
+index a5e3e4b3fd836..db6558a8f47eb 100644
 --- a/include/linux/resctrl.h
 +++ b/include/linux/resctrl.h
-@@ -410,7 +410,12 @@ static inline u32 resctrl_get_default_ctrl(struct rdt_resource *r)
- /* The number of closid supported by this resource regardless of CDP */
- u32 resctrl_arch_get_num_closid(struct rdt_resource *r);
- u32 resctrl_arch_system_num_rmid_idx(void);
--int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid);
-+
-+int resctrl_arch_init_ctrl_domains(struct rdt_resource *r, u32 logical_ctrl_id);
-+
-+int resctrl_arch_update_domains(struct rdt_resource *r, u32 logical_ctrl_id);
-+
-+int resctrl_arch_update_io_alloc(struct rdt_resource *r, u32 physical_ctrl_id);
+@@ -417,6 +417,13 @@ int resctrl_arch_update_domains(struct rdt_resource *r, u32 logical_ctrl_id);
  
+ int resctrl_arch_update_io_alloc(struct rdt_resource *r, u32 physical_ctrl_id);
+ 
++/* Failed prepare unwinds its reservations; later failures call abort. */
++int resctrl_arch_prepare_ctrl_update(u32 logical_ctrl_id);
++
++int resctrl_arch_commit_ctrl_update(u32 logical_ctrl_id);
++
++void resctrl_arch_abort_ctrl_update(u32 logical_ctrl_id);
++
  bool resctrl_enable_mon_event(enum resctrl_event_id eventid, bool any_cpu,
  			      unsigned int binary_bits, void *arch_priv);
+ 
 -- 
 2.39.2 (Apple Git-143)
 
