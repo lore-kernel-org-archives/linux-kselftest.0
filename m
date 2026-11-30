@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796064095;
-	b=WK2JsML1brXicMbcrLb1dlUEwuu6iBKCDOA2QAPmc3Rk8hSgvWYek9n4EeshDHtd1iu6
-	 3RSDc+NArM5aTrQy7jtB3JAyLx67YENI23hrctjf3uoSvBZ96AI96P4z05IrcBD6CKj6c
-	 Lxuc9UqHF/BMAImXtOZaqnjBxcoJ1XX4W45i+qW0OMKs2Cee54AbxAVF2uc3NBd7Np289
-	 n4H3yuBgMLBmdLQgiJuP0/oD102UQCQXKjPMAIS6PzAvwS20lu/QvvS74EPUi5LErUsJD
-	 OlzIi1obc0uDQuzKbNfH6P5zC5xjNZ/kbCQAwfRrjhRIH5HV+RdUZZiHD/pBaFDBtnQ==
+	t=1796064145;
+	b=lNMPinBw1KK02/cw67HEsccFwpyKt3YSufAUtzO2OWqjDB7R76L+niQBsXNdMqBv7hyG
+	 x6vF6MzK+QqydMX13ClMB2PB+F2cF9/Z0zo4OcoiRBWtuVVqa7qKsFQlw5Vt1hwx0ByHa
+	 FQfmULU1hw86ERCl5BK01H6+Gv6BNNxtXlUV/1jaY2L+zCSVFbPl7EZlW3Pa7vltdkN5/
+	 syIJvD25pANCk7DLTIO1Mz/BVG1k8CianB6rm2VFB0mNtOgAJzoSoPIpPQlf0ICENVm1/
+	 iPE/SYBznlUBWGNlCqCjA3zVGG4pjXHUs8Qo43g2U3soFPK8ZRex9/IhTb4asvIc45Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796064095;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
-	b=GiWuLQ1xPiLnWVkgIa1dLpAC+jlZ/Jqbe31Iix7AsJN5UJZrn5Ap2sJtBqHo89i0YsX6
-	 3v6EVYzEAtIZ/KgPtLCPh6b8xB7A0DE110pwNe8D3UILkJp6Y6DrfpOj+lMhUf75/hEJ+
-	 ageuj1z+gMVQ1euK4btGshM5blFkPAn1P+8KFhzdtpYuyOPMzw0/sYcdHD11GjBIohyVY
-	 RK+hlw/KnrIZrWndNnPDEuxDAJEcMKjswEkwQEV8oYoBMxqKt2n6Qaq5ADUFC/xt7z7vv
-	 jBb0ueJYvkhQyT7fNF/kNcaCdmZSNAASnKWUwAsFXpWTlmJlU97y4Cy6pyhO5iTwq8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064145;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
+	 X-SRS-Rewrite;
+	bh=0XcznW72dWOmjo7BogqvWVvXaNWH1FVrgRrwRYEt4Xo=;
+	b=axcydQoPq6jKRAj0Aq0riR4he9qXyrKjZaQ0L1phN58qN6kXQ/X7CaBgjFgOlGAA73V9
+	 dSkyyuqqyUFrLd6f+khj+wuzpT2nLqIaj6cXtQZQhwj0f50Ih3wzoVX1pHlDfI8wWun1I
+	 MTSK+oO0zooS32sdIf0j1jGQF29aF1tU+p5Y5I07liABudRRtSgRGkExlKAHMGn0YDXNN
+	 i02esSF0nrGwodKWLi9eHiFhS8sePJx5oSY+P/NAl16ljsuqEOuGivmXeAyOUVwabl2a0
+	 DIOispxazQTU2Qw3OhwwmujzR6ab1XtQoriQX0N7b8Y2F4zb4ysR53IbA7F7poud+QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=RlLD5X8l;
-	arc=none smtp.remote-ip=209.85.217.51
-Received: from mail-vs1-f51.google.com (mail-vs1-f51.google.com [209.85.217.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=none smtp.mailfrom=casper.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=IdRNK5AV;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1C3C606A32F
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 18:41:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1C3C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51365606A31C;
+	Mon, 30 Nov 2026 18:42:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51365606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=casper.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=RlLD5X8l
-Received: by mail-vs1-f51.google.com with SMTP id ada2fe7eead31-7d2d1b4a83aso3536670137.3
-        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 10:41:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796064094; x=1796668894; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
-        b=RlLD5X8l3kK1wkANFKoQ6rj/cL2lxnKh6kzshDCIiVIxJhIr+aj3IJRHeYT0VgXB1t
-         a8xIBjjmIesWLh8BrcpocY/hEZxgciVp/T6rfQ5ttK6tQqsijYfI7l4EAxkwaRTSQ6Zi
-         mFr0mJ/4lI6EC2YDyIKN1J2subUyaYoVVKam+aWh2q/BT01M+cj3kRKiRZxGY0f1RRbj
-         MdoKvX2yLOmYWvdTFKhbreXwRflB3NMa0fdx7O2UcEmk7SFmz/mEq+GcoNjODhE/N2mo
-         xZshHinjoLZZw/wcojndkgzFWa2OOGohiAAOxIBtnZjQay7/lHpdGJs3T/+c69NaZ4zQ
-         tNZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796064094; x=1796668894;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
-        b=H0HSjMHymOcwPq+4PSXeHSIi7MqLoT6oDfuDxiLtp7Z3dACOD3RlbQJI6j09wXvWgM
-         vSaj4HYL4yohvx+qWPBCd58K3is3hbQjtWHMBoGV8AnI6fETG6L/Kco+9n1T7i9Rr/oY
-         A2IM4W5IWJAKLaeacqYzYTzmT7zNfPw4wnmIEKQ7E69SbUZMb3t5l+4mxQViB2GR4dom
-         3W7vZgoUPCnt+NUUSon4OoNQxS6jxPEEcAvxuPPkKNaJ+O7PuDL/fvuuwYa8y36E5Nd8
-         KyPWUNCFOeo3F6zOgmBb+hx/WTmJQD42ZWoOUdRvwmFWvC8jw8bbb5qUV9uVJF94Rwnf
-         BWug==
-X-Forwarded-Encrypted: i=1; AL+hErGtwO/iugzhg4h34XkpUIUIRMATh6Dr32guk0DdMaVBZPh9S2t4P7HS/YXnwCxVaqP1O5VtZrkCN2K+O9fSNm0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/r71Q4Tz1cJfeWOq+Axz3QqdGTjysXiPzmn8W3A3exZO/Sr6Ww
-	L6GTAvX0Jlc0woah+4n60CJAfyC1ykRr5aZLUxMS0pKcZa2PnfZZb00N3072UqaQMeA=
-X-Gm-Gg: AZFdTZeul3flxtJscI1mqzbz8sA4s2ehotnXpM6HreE8pmao7ujrwg+jZWa/TmxFy62
-	fLby/tKItMvdeXfZrKktVTA9iBiE0n5f13tXZvoeTMu5GTYA+RphFXMwza1aZeEYh8Y4iTDnxUu
-	aQKWu5T9bO2UhDL280b8aba9FOYnjs7/bBG2Lk39gGFNNk68xXH5wmKMLojdjfqV0F2QVqiGINd
-	jHHZEFGWqfNpZx2KMIQJCT5whpLyri8HzcpO6h/YGb6qRO40rD1pkx0JDp7RKh9XAD6jNIL2vA/
-	0c35iQRzd6EY6qqZBfX41XwscCkjcbrOlnL8RSoxcB1kMaNOR1v77BFkp5jlBTiLlYYtf1hOWGF
-	shKHZA66AfpWLzzhXjNf8/YJJFPws7auTk7mDnWS+Gy5vdVqtNaOdfH/AxKkmvywL2FRSpY8TOr
-	B9kZU3B2X6EthWCGrXtHCKFbfGthOBysGzkQGXRWhjSce6qUjUSKb3r8Nupr8ok2Jz192lJzcqb
-	NjEtalFyFHJ5Rt523eaw9rKYb3tvqvmhukOj8PXaQzpAmSEfHhLiaJgS43UtlK+tWEbyKIXtzue
-	h9vOZy/x6yqYaAryQ+SRZ4v4HinEvOoefH4CL43u0362oUT5cza/ccFSZIiTcZe2j+ezRk0+RRx
-	l5oFVRxE=
-X-Received: by 2002:a05:6102:2ad4:b0:7a7:196a:84ea with SMTP id ada2fe7eead31-7d744311a7fmr20975026137.34.1796064093365;
-        Mon, 30 Nov 2026 10:41:33 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b081csm299192426d6.7.2026.11.30.10.41.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:41:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=IdRNK5AV
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=0XcznW72dWOmjo7BogqvWVvXaNWH1FVrgRrwRYEt4Xo=; b=IdRNK5AVP5+1lVvkm/kUTk9wZI
+	hFew7R7TR7GKHvQITSr71I9omwLPNPgdDivv0m0AwSW+CEu6h1uo09nVrK5kpQGUB/tXWPh0PSNhL
+	XDPjEiBE/2+bLp1MqX0XVp0nT93ewybRdYNpde6uydM7e8tYy05AXTnZZdf56fBpoY5mJ1WqhA1UU
+	i2sXs/C0VqZIqcgtcxDuTY/nS5iqy70csYy/f1gqBCEmwHWYFMtA2nnsZXW7ZAoG973REDtI9fYRK
+	c+in92BpAuivjRklFtm7LYkM33NXi3xHIUjajXB58Icjca54wBNb/i9PfYwObPeRviK8RUR8mTPbc
+	tnxde8/g==;
+Received: from 54-240-197-227.amazon.com ([54.240.197.227] helo=freeip.amazon.com)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xY6KR-0000000Gfyr-0X40;
+	Mon, 30 Nov 2026 18:42:19 +0000
+Message-ID: <f8048aeb500567332c8b434bc695996eca764dc9.camel@infradead.org>
+Subject: Re: [PATCH v3 02/15] KVM: Define what completing an exit does with
+ its instruction
+From: David Woodhouse <dwmw2@infradead.org>
+To: Zack Rusin <zack.rusin@broadcom.com>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-hyperv@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, Paolo Bonzini <pbonzini@redhat.com>, Sean
+ Christopherson <seanjc@google.com>, Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Marcelo Tosatti <mtosatti@redhat.com>,  Joerg Roedel <joro@8bytes.org>, Tom
+ Lendacky <thomas.lendacky@amd.com>, James Bottomley	
+ <James.Bottomley@hansenpartnership.com>, Thara Gopinath	
+ <tgopinath@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, Michael
+ Kelley	 <mhklinux@outlook.com>, Nicolas Saenz Julienne <nsaenz@amazon.com>,
+ Nikolas Wipper <nik.wipper@gmx.de>, Mushahid Hussain <hmushi@amazon.co.uk>,
+ Sriram Nambakam	 <snambakam@linux.microsoft.com>, Doug Covelli
+ <doug.covelli@broadcom.com>,  Jim Mattson <jmattson@google.com>, Thomas
+ Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,  Borislav
+ Petkov	 <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H . Peter Anvin"	 <hpa@zytor.com>, Jonathan Corbet
+ <corbet@lwn.net>, Randy Dunlap	 <rdunlap@infradead.org>, Shuah Khan
+ <skhan@linuxfoundation.org>, Paul Durrant	 <paul@xen.org>, Xin Li
+ <xin@zytor.com>, Francesco Lavra <flavra@baylibre.com>,  Radim
+ =?UTF-8?Q?Kr=C4=8Dm=C3=A1=C5=99?=	 <rkrcmar@ventanamicro.com>, Liran Alon
+ <liran.alon@oracle.com>, Arbel Moshe	 <arbel.moshe@oracle.com>
+Date: Mon, 30 Nov 2026 18:42:17 +0000
+In-Reply-To: <CABQX2QOCgjK6iBWhetqYELxecJVERUp9=2k3aCeXeH4e+2QcCA@mail.gmail.com>
+References: <20261127152730.99319-1-dwmw2@infradead.org>
+	 <20261127152730.99319-3-dwmw2@infradead.org>
+	 <CABQX2QOCgjK6iBWhetqYELxecJVERUp9=2k3aCeXeH4e+2QcCA@mail.gmail.com>
+Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
+	boundary="=-plTDkP9AmBnGddsDLe9C"
+User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -89,183 +89,245 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 00/60] Private NUMA nodes
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
- Yury Norov <yury.norov@gmail.com>, 
- Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
- Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Dietmar Eggemann <dietmar.eggemann@arm.com>, 
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
- K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
- Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>, 
- Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Chris Li <chrisl@kernel.org>, 
- Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
- Youngjun Park <youngjun.park@lge.com>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
- Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
- Tejun Heo <tj@kernel.org>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
- Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
- Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, 
- Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org, 
- linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
- driver-core@lists.linux.dev, damon@lists.linux.dev, 
- linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
- linux-kselftest@vger.kernel.org
-In-Reply-To: <awcbCkFUNfBp3ANM@yury>
-References: <20261120-private_nodes_v6-v1-0-74f5f9a115c2@gourry.net>
- <awMdeK8O-5mffg2m@yury>
- <179537469194.412063.13456998694958645706.b4-reply@b4>
- <awNavE8dAGr-amfQ@yury>
- <179542121527.412063.3452837736734095837.b4-reply@b4>
- <awcbCkFUNfBp3ANM@yury>
-Date: Mon, 30 Nov 2026 13:41:30 -0500
-Message-Id: <179606409008.412063.14078709203102662193.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-
-On 2026-11-25 12:29 -0500, Yury Norov wrote:
-> > 
-> > Patch count is not what we want to be optimizing for here.
-> > 
-> > Your branch carries the same code (+3 lines net actually).
-> 
-> Line count is neither the metrics.
-> 
-
-Right, i'm pointing out it doesn't appreciably reduce complexity.
-
-It's the same code just shuffled around.
-
-> > It also broke get_mempolicy(MPOL_F_MEMS_ALLOWED) - it now returns
-> > memoryless nodes even if the system doesn't have a private node.
-> >
-> > > The more important thing is that N_MEMORY and the proposed N_MEMORY_NOALLOC
-> > > is a disjoint, contrary to N_MEMORY and N_MEMORY_COMMON.
-> > 
-> > The proposal here is not novel - version 5 was also disjoint:
-> > https://lore.kernel.org/linux-mm/20260720193431.3841992-5-gourry@gourry.net/
-> 
-> Alright, this is the important piece of information, and it's not
-> highlighted in the cover letter at all.
-> 
-> For the next iteration, please use the [PATCH v7] tag to highlight that
-> there's some history and background for the current design.
->
-
-I recently shifted my workflow to use b4 prep branches and didn't
-realize it didn't pick up the versioning, this will get fixed.
-
-> >    N_MEMORY and N_MEMORY_PRIVATE are mutually exclusive states.
-> > 
-> > I moved away from that because it changes the definition of N_MEMORY.
-> > 
-> > The subset model is easy to understand
-> > 
-> > N_MEMORY               - a node has memory
-> >  -> N_HIGH_MEMORY      - subset of N_MEMORY
-> >  -> N_NORMAL_MEMORY    - subset of N_MEMORY
-> >  -> N_MEMORY_COMMON    - subset of N_MEMORY
-> >  -> N_MEMORY_PRIVATE   - subset of N_MEMORY
-> >                          (COMMON and PRIVATE partition N_MEMORY)
-> >  -> N_MEMORY_<FEATURE> - subset of N_MEMORY
-> >                          all N_MEMORY_COMMON
-> > 			 some N_MEMORY_PRIVATE
-> > 
-> > It's additive. Users pick the set of nodes they want for their purpose
-> > and don't have to cobble sets together or remember special helpers.
-> > Users don't even need to know about private nodes most of the time
-> > (mempolicy being the one major exception here).
-> 
-> Do you support private nodes for HIGH_MEMORY? 
->
-
-no in-tree architecture supports NUMA=Y and HIGHMEM=y
-
-> 
-> Does it mean that COMMON and PRIVATE is disjoint in this model(s)?
-
-Yes
-
-> If so, the COMMON is excessive.
-
-No.  COMMON is the set of nodes that don't include private.
-
-i.e. the set of nodes services / walkers / etc should use by default
-unless that service explicitely has been made to support private memory.
-
-Without common, anywhere you touch N_MEMORY needs to explicitly exclude
-N_MEMORY_PRIVATE.  Rather than make everyone know that, you have them
-walk N_MEMORY_COMMON instead.
-
-> 
-> I didn't understand the N_MEMORY_<FEATURE> passage. Can you please
-> elaborate on the 'all this, some that' part?
-> 
-
-consider COMPACTION
-
-compaction.c walks N_MEMORY_COMMON by default after the first set of
-conversions.  This means private memory is never touched by compaction.
-
-Later we introduce N_MEMORY_COMPACTION and compaction.c walks
-N_MEMORY_COMPACTION.
-
-A private-memory node-owner then registers the node with compaction
-support and compaction.c is allowed to walk / touch that node's memory
-because the feature gets turned on.
-
-COMMON nodes are automatically opted into every feature (because they're
-common memory - the kernel manages the memory by default).
+X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
 
 
-> If common and private is a disjoint, you need a single flag to cover
-> both states. Or I miss something on it?
-> 
-> Also, it looks like the 'COMMON' memory is one that available to MM
-> allocator and other API. Maybe N_MEMORY_MM then, if you still need the
-> name?
+--=-plTDkP9AmBnGddsDLe9C
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-N_MEMORY_(MEMORY_MANAGEMENT) lol
+On Mon, 2026-11-30 at 12:23 -0500, Zack Rusin wrote:
+> On Fri, Nov 27, 2026 at 10:27=E2=80=AFAM David Woodhouse <dwmw2@infradead=
+.org> wrote:
+> >=20
+> > From: David Woodhouse <dwmw@amazon.co.uk>
+> >=20
+> > The KVM_RUN after an exit which left an instruction to complete retires
+> > that instruction.=C2=A0 Only MSR exits offer anything else: their 'erro=
+r'
+> > byte asks for #GP instead.
+> >=20
+> > Define one set of values for such exits: complete the instruction,
+> > inject #GP or #UD at it, or do nothing and resume the guest as
+> > userspace left it.=C2=A0 Add the x86 helper which acts on them; a guest=
+ with
+> > protected state can only have the instruction completed.=C2=A0 No exit =
+takes
+> > them yet.
+> >=20
+> > Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+> > ---
+> > =C2=A0Documentation/virt/kvm/api.rst | 50 +++++++++++++++++++++++++++++=
++++++
+> > =C2=A0arch/x86/kvm/x86.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 32 ++++++++++++++++++++++
+> > =C2=A0include/uapi/linux/kvm.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=
+=A0 9 ++++++
+> > =C2=A03 files changed, 91 insertions(+)
+> >=20
+> > diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/ap=
+i.rst
+> > index e95c9cda085d..d15dddd79e5b 100644
+> > --- a/Documentation/virt/kvm/api.rst
+> > +++ b/Documentation/virt/kvm/api.rst
+> > @@ -6976,6 +6976,56 @@ to the byte array.
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 to complete pending operations wit=
+hout allowing any further instructions
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 to be executed.
+> >=20
+> > +.. _kvm_insn_action:
+> > +
+> > +Some exits which need completion let userspace choose what the
+> > +completion does with the guest instruction that caused the exit.=C2=A0=
+ Their
+> > +descriptions say which field takes the choice, and when.=C2=A0 The val=
+ues are
+> > +the same for all of them::
+> > +
+> > +=C2=A0 #define KVM_INSN_COMPLETE=C2=A0=C2=A0=C2=A0 0
+> > +=C2=A0 #define KVM_INSN_GP=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 1
+> > +=C2=A0 #define KVM_INSN_UD=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 2
+> > +=C2=A0 #define KVM_INSN_RESUME=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 3
+> > +
+> > +KVM_INSN_COMPLETE
+> > +=C2=A0 The instruction completes: KVM writes its result, if it has one=
+, and
+> > +=C2=A0 retires it, i.e. moves RIP past it, clears RFLAGS.RF and the in=
+terrupt
+> > +=C2=A0 shadow, and honours single-stepping.=C2=A0 KVM sets the field t=
+o this.=C2=A0 RIP
+> > +=C2=A0 must still point at the instruction, and RFLAGS be as the exit =
+left
+> > +=C2=A0 it: userspace which changes either retires the instruction itse=
+lf,
+> > +=C2=A0 with KVM_INSN_RESUME.
+>=20
+> Our userspace returns arithmetic flags as part of the hypercall
+> result: a successful VMware hypercall through VMCALL returns with them
+> cleared.=C2=A0 Could KVM_INSN_COMPLETE allow userspace to update the
+> arithmetic flags that an exit defines as outputs?
 
-N_MEMORY_MANAGED but that's equally confusing. this can be adjusted
-whenever in the series, since it's a big find/replace.  I'm not attached
-to any specific name.
+Yes, I suppose so. Although I think we're inconsistent about that,
+aren't we? For most exits kvm_skip_emulated_instruction() will consume
+what userspace sets, but if the exit is raised from the *emulator* it
+doesn't. Should we fix the latter? Or just keep quiet about it and let
+it continue to be inconsistent?
 
--- 
-~Gregory
+I think I can fix the Hyper-V exit to check the RIP, perhaps only under
+the new CAP as it's strictly an API change?
 
+> > +
+> > +KVM_INSN_GP, KVM_INSN_UD
+> > +=C2=A0 The instruction faults: KVM injects #GP with a zero error code,=
+ or
+> > +=C2=A0 #UD, and RIP stays at the instruction.=C2=A0 Every exit which t=
+akes these
+> > +=C2=A0 values takes both; userspace chooses the one which the CPU woul=
+d raise
+> > +=C2=A0 for the instruction.
+> > +
+> > +KVM_INSN_RESUME
+> > +=C2=A0 KVM does nothing for the instruction.=C2=A0 It writes no result=
+ and injects
+> > +=C2=A0 nothing, and the guest resumes from its state as userspace left=
+ it.
+> > +=C2=A0 The instruction has not retired, so the interrupt shadow and RF=
+LAGS.RF
+> > +=C2=A0 stay as they are and no single-step trap is raised, neither a #=
+DB for
+> > +=C2=A0 the guest nor KVM_EXIT_DEBUG.=C2=A0 What the guest sees is up t=
+o userspace:
+> > +
+> > +=C2=A0 - with an exception queued by KVM_SET_VCPU_EVENTS, the guest ta=
+kes the
+> > +=C2=A0=C2=A0=C2=A0 exception at the instruction;
+>=20
+> One thing I'd mention is that queuing a pending exception requires
+> enabling KVM_CAP_EXCEPTION_PAYLOAD and setting
+> KVM_VCPUEVENT_VALID_PAYLOAD.=C2=A0 afaict later KVM_SET_REGS clears the
+> pending exception, so userspace has to write the registers first, or
+> mark REGS and EVENTS dirty on the same KVM_RUN.
+
+Makes sense. How about this:
+https://git.infradead.org/users/dwmw2/linux.git/blob/exit-insn-v4:/Document=
+ation/virt/kvm/api.rst#l7075
+
+--=-plTDkP9AmBnGddsDLe9C
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Transfer-Encoding: base64
+
+MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
+ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
+AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
+BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
+MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
+AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
+DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
+q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
+S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
+Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
+72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
+CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
+mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
+h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
+CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
+GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
+AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
+v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
+MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
+CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
+b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
+Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
+A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
+vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
+0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
+jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
+FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
+HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
+IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
+MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
+MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
+sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
+tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
+EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
+6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
+ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
+bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
+Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
+02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
+sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
+ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
+JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
+LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
+BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
+LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
+hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
+SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
+c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
+RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
+AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
+EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
+ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
++3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
++icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
+McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
+LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
+nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
+gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
+Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
+CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
+QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
+Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
+SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
+YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
+kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
+pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
+v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
+vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
+PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
+REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
+lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
+aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
+D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
+bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
+MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
+oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
+TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
+bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
+BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
+MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
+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
+MPILe6+KD0pzhUiOb1Dy0YsAAAAAAAA=
+
+
+--=-plTDkP9AmBnGddsDLe9C--
