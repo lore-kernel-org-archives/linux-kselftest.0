@@ -1,58 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040607;
-	b=t7spafNiBl8rh2FU/6CwQbQrGOiTbGJFTHjAV3UI1/PN73HChSW+t8HYaaIcBuy3aibL
-	 OqtGSLsWbuHYNcx29DtNUQw/o6DjbN7RWxvN//oaOaM73Z9DRAWeHZ6vRR1kel6S8YJPo
-	 sudRmylznIMoYW8yLTWS7upyQMrX2EfUUp9WSbs6H1SjTncyETrkx6vxeDcjaLFSELe49
-	 mVaN2xgwgG4TN5oauAeo+GfZSfdb/brsG03Bx+t+0XdDMH0+PJa1SJNa5R/f3KX0Dmpf8
-	 ZWQO31VkmygbOpRTPvRo2mRGqeL/OHZlLwhLXixSE9AbsK5oKhMr7Ieo69BZOsEPssw==
+	t=1796040863;
+	b=TO+dx/yeaYp1SRKx/71xwyfYr9OIQ1rvoFGam54oV0UhXKCvZgs/txC+3laEjVgefvcJ
+	 kXE9v73NZPMarCN0vlPElq/q+O09+m9HlQ4T48mFWAfrjZnufIPvtbtMTTlEF+xVIbsBk
+	 E5WK5tr1/KE2nojJS0XpX50htFW76RJx1U0LszKd2yLeZ9l89H/rP+spOx1p/4EKYxqvg
+	 UUovqUFRtUW5kEW0GxZssoApqTaPSXJ0uwYoo9MslAT0tMaE4tvMClTBBXNyrXKJGV5Hw
+	 H+lHG1uy+O2p9Ra4WMlDmnd2WfOGudh2e2X1tkj/ExbqUTMEJEmkRonlI4J+WvNsrPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040607;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=PJPcvyG+opNEwxLmzP11dx9Bb0tcHo43mGChffTV4d4=;
-	b=W0Aoos3dOqbBmjfkxn2wuWY4Jfib4Ql15IWuvEIoGGl+AuJn0FZAOj76nMIipf9QJImi
-	 aKohWRGyfAvr2XYDImaX83baL6Y5WX915d6F884MShkCtPV+K2bqPqQiCCQyB2cncH0t2
-	 My8PK71eDIg7GB72h/nw7Tgs9RV0cJBCRVr+K55VPyDglrWrsrV5ojRyd1PYpfIvNdoeR
-	 Sn2rd7FM+6A+WFL7v5pGJQA7RTONoqRw5LWFNNKpr359/GpGj0tkxKwR9R1DDQJVV6wEc
-	 0+ldcq7XXCC0FoXQlXw7y8e40Sd60ilURLkG/SY7lxM54AlqXaY7OlAgs7FzxsgC5hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040863;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=emIpb712CX4AH+szvCOuwgms8R5xjDtOHTFrCx2OIBM=;
+	b=t8bAmr0PgA5IcOx+I+IWsiNuFULahuImbfktpC+CXzDNTHF3EUF7qAU0fEzia5HX4HR4
+	 wuPhdJT2F6UA5kI7lIE2fDcICVWPMILY6sc1ri8qgd2iQJGjUCZNO0Reaw5Z+kH4UeHMy
+	 rxQ/aRNNNwQTUCSpPHkUGWHd5y3j+08R6aDvTSIW/RizQHB2fmcunNS+XlVFV/Jrm956R
+	 3h4bzv8GKkK7SuLpG1FVPBl55GgXAV7gZEthyFRvE0U9zR4ngka3o7LBmEdhxFGsty6gs
+	 MesADXNV9sjh558jGnT8YGl7/S72dTxKUFuauYx7VdZDvIR/WXRuX1kQ/XU/AcZotGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Kj7sbogi;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RF7GNolb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C394606A32C;
-	Mon, 30 Nov 2026 12:10:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C394606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 55F10606A332;
+	Mon, 30 Nov 2026 12:14:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Kj7sbogi
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=PJPcvyG+opNEwxLmzP11dx9Bb0tcHo43mGChffTV4d4=;
-	b=Kj7sbogikaLk8ZFXPPF2ISt0DsByk9Rv7S5L3tHEwhkaBihq+p1ezsLsaFm1M43U29MSfhhiP
-	wEhCguqtCwqMGOGtwZ/2K1vX91/h3Mz1q7uCzayNZ+2JFGgksffh1mmCbhEEjdZgMDt0lf/cFzH
-	bsbHPqtFo/KhO1fidDIJmsA=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jdN8s4k5RzpSyf;
-	Mon, 30 Nov 2026 20:08:45 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 200F14056E;
-	Mon, 30 Nov 2026 20:09:57 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
- 2026 20:09:56 +0800
-Message-ID: <34c87ce1-e1ae-45d4-bc79-a7a1a0e553a3@huawei.com>
-Date: Mon, 30 Nov 2026 20:09:55 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RF7GNolb
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1F5011F00897;
+	Mon, 30 Nov 2026 12:14:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796040862;
+	bh=emIpb712CX4AH+szvCOuwgms8R5xjDtOHTFrCx2OIBM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RF7GNolbAI4/pp9wlXROoUhPzxCXnmdZG9y68k1n86gH/ViRaqQfHrFTi6eMqUXmC
+	 xaIEybA9CPdMj4zN5zsOljjJ9I648OEcif8fXC0yyLv1Mbm0L87N2TQ//sSqB5u1Vw
+	 wW0NSrowRLgIoTBU9wt6nwD0XErajyefLeCS3A3dQMgZ+4NfJv0dNr/G/8ji3Yw2wo
+	 5s6KFkRXCHxyx+vAnWG6KlKEfh4aowVtdGioGuTiSmq8S9w0ITpABwTj/vtC+jtoJA
+	 mL5RrOnifldSDlkVFsKowuHPUcwD58dpiA4KtkZc3etzGWvp3cauMD4eYyUsc8ohOF
+	 xZLzDEfnsTxgg==
+Date: Mon, 30 Nov 2026 14:14:18 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
+Message-ID: <aw1omhddq3c-_gtM@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
+ <20261128235808.2369970-29-jarkko@kernel.org>
+ <awzSm7-0rV-fR9bx@kernel.org>
+ <awzh6QL5y30wmTHr@kernel.org>
+ <aw0cgk4LT71qxZj1@kernel.org>
+ <aw0fSTHHo9vMYyEH@kernel.org>
+ <aw1Ltw6fvcuDX2sq@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -62,220 +91,393 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 00/13] resctrl: Introduce a framework for logical
- control IDs
-To: Ben Horgan <ben.horgan@arm.com>, Yunhui Cui <cuiyunhui@bytedance.com>,
-	<tony.luck@intel.com>, <reinette.chatre@intel.com>, <Dave.Martin@arm.com>,
-	<james.morse@arm.com>, <babu.moger@amd.com>, <fustini@kernel.org>,
-	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <fenghuay@nvidia.com>,
-	<shuah@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
-	<rdunlap@infradead.org>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-riscv@lists.infradead.org>,
-	<linux-kselftest@vger.kernel.org>, <kunit-dev@googlegroups.com>,
-	<linux-doc@vger.kernel.org>
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
- <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com>
- <668e9486-6671-42c9-a2f4-ff1149e40b4e@arm.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <668e9486-6671-42c9-a2f4-ff1149e40b4e@arm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw1Ltw6fvcuDX2sq@kernel.org>
 
+On Mon, Nov 30, 2026 at 12:11:08PM +0200, Jarkko Sakkinen wrote:
+> On Mon, Nov 30, 2026 at 09:01:34AM +0200, Jarkko Sakkinen wrote:
+> > On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
+> > > On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
+> > > > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
+> > > > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
+> > > > > > Verify the userland_open() control object, namespace sharing,
+> > > > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
+> > > > > > and userns_set_idmap() uAPI and security invariants across privileged,
+> > > > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
+> > > > > > 
+> > > > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> > > > > 
+> > > > > 
+> > > > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
+> > > > > 
+> > > > > 	$ make
+> > > > > 	  make help                 Show this help
+> > > > > 	  make list                 List available defconfigs
+> > > > > 	  make download             Prime the download cache
+> > > > > 	  make sdk                  Build and cache SDK toolchains
+> > > > > 	  make configure            Force <BOARD> configuration
+> > > > > 	  make savedefconfig        Save minimal <BOARD> defconfig
+> > > > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
+> > > > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
+> > > > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
+> > > > > 	  make ssh                  Open an SSH session to <BOARD>
+> > > > > 	  make burn                 Write existing image to DEVICE (does not build)
+> > > > > 	  make clean                Remove build artifacts
+> > > > > 	  make clean-sdk            Remove cached SDK toolchains
+> > > > > 	  make lint                 Run linters
+> > > > > 
+> > > > > "userland" target builds a a hybrid ISO containing a bootc/composefs
+> > > > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
+> > > > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
+> > > > > environment because I needed something like that for testing lockdown
+> > > > > hibernate patches.
+> > > > > 
+> > > > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
+> > > > > BOARD=tpmdd_amd64" running the kselftest:
+> > > > > 
+> > > > > 	TAP version 13
+> > > > > 	1..1
+> > > > > 	kselftest: Running tests in userland
+> > > > > 	# timeout set to 45
+> > > > > 	# selftests: userland: test_smoke.sh
+> > > > > 	# TAP version 13
+> > > > > 	# 1..17
+> > > > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
+> > > > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
+> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
+> > > > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
+> > > > > 	# ok 5 UserlandUapiTest.test_create_flags
+> > > > > 	# ok 6 UserlandUapiTest.test_get_nsfd
+> > > > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
+> > > > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
+> > > > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
+> > > > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
+> > > > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
+> > > > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
+> > > > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
+> > > > > 	# ok 13 UserlandUapiTest.test_share_nsfd
+> > > > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
+> > > > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
+> > > > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
+> > > > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
+> > > > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+> > > > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
+> > > > > 	ok 1 selftests: userland: test_smoke.sh
+> > > > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+> > > > > 
+> > > > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
+> > > > > 
+> > > > > Generally I plan to make it model based stochastic test with seed
+> > > > > printed at start so that failures can be replayed.
+> > > > > 
+> > > > > I've used model based testing lately very successfully in my Landstrip
+> > > > > stateless parametric agent sandbox (compatible with Anthtropic's policy
+> > > > > format): https://github.com/landstrip/landstrip
+> > > > > 
+> > > > > It feels like right way to go so that the syscall interface can be
+> > > > > actually stressed.
+> > > > 
+> > > > It's also "crypto-ready" architecture. I.e. given that entities are
+> > > > inspired by confidential computing workloads, there's a clean staging
+> > > > phase, and that provides integration points for having cryptograhic
+> > > > measurement, if that is ever wanted. Obviously, that would be still
+> > > > non-trivial problem but architecture is doing best effort on helping
+> > > > to resolve it.
+> > > 
+> > > This could be useful actually in lockdown-hibernate. It could have
+> > > more zeroing host OS state mode as long as boostrap can decrypt
+> > > the container after powering up back from S4.
+> > > 
+> > > Unconsidered idea, and partly off-topic but had to write this down
+> > > as lockdown-hibernate is active review process.
+> > > 
+> > > I.e., possibly in addition to PCR 5 trampoline, it should have
+> > > "container mode".
+> > 
+> > In container-S4-wakeup the same trampoline would be used but I'm
+> > thinking could you only sign a critical portion of the RAM and
+> > forget rest and wake up rest of the state from a container.
+> > 
+> > Might be a bad idea but highlights how important it would be for a
+> > container abstraction to be relatively opaque object so that other
+> > things like authentication and power management have also room for
+> > consideration.
+> > 
+> > I think where the design is going wrong all the time is to consider this
+> > as Linux namespaces feature while container is actually more like "soft
+> > arch" and the feature that I've been doing can be imagined as "soft
+> > kexec".
+> 
+> I have now rudimentary model-based test. Initially it just generates a
+> test case per category but before I push this I'll make it generate a
+> bunch of test cases per category; each randomized per run.
+> 
+> I also pixel-perfected Cells-emulator quite a lot and it is much more
+> comparable than the one in this patch set. These obviously exercise
+> also kselftest/cells/userland stack. The test is now in fact in good
+> shape enough that it would be easy to to make it even cross patch
+> set compatible.
+> 
+> Example output:
+> 
+> 	TAP version 13
+> 	1..1
+> 	# timeout set to 120
+> 	# selftests: userland: test_smoke.sh
+> 	# TAP version 13
+> 	# 1..6
+> 	# # seed 0xdeac25bb4153280d (replay: USERLAND_SEED=0xdeac25bb4153280d)
+> 	# ok 1 reproduce 
+> 	# ok 2 lifecycle 
+> 	# ok 3 idmap 
+> 	# ok 4 mounts 
+> 	# ok 5 cells 
+> 	# # landlock: Landlock not enabled
+> 	# ok 6 landlock # SKIP
+> 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+> 	# # Totals: pass:5 fail:0 xfail:0 xpass:0 skip:1 error:0
+> 	ok 1 selftests: userland: test_smoke.sh
+> 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
 
+Perhaps this should be named as userns_* something i.e. from
+userland_open to userns_something() (userns_container()?). It's userns
+subsystem "enough" feature so that I don't think it really even needs a
+subsystem. Subsystem partitioning has not been considered much yet.
 
-在 2026/11/30 19:22, Ben Horgan 写道:
-> Hi Jinjie, Yunhui,
+I just had a well-though solution for the long-running problem,
+and wanted to address that. MAINTAINERS exists in the patch set
+only because the current partitioning enforces to do so.
 
-Hi Ben,
+I wanted to address that because I'm not seeking for "influential power"
+willingly or eagerly.
 
-> 
-> On 30/11/2026 06:15, Jinjie Ruan wrote:
->>
->>
->> 在 2026/11/30 10:29, Yunhui Cui 写道:
->>> Some resource controllers can accept a wider request-ID namespace than
->>> the number of configuration entries they provide. Arm MPAM PARTID
->>> narrowing is one example: requests carry a PARTID, while an MSC maps it
->>> to a smaller internal PARTID table. A future RISC-V CBQRI backend is
->>
->> We have been working on narrow partid  for a long time. Could you please
->> drop the patches related to MPAM narrow partid?
->>> Link:
->> https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
-> 
-> As I see it, there are 3 different options for the use of PARTID narrowing:
-> 
-> Static mapping.
-> 
-> A static MPAM PARTID narrowing mapping. Jinjie's existing PARTID narrowing series [1], is the latest
-> posting on this. This is an internal mechanism to the MPAM driver to provide more RMIDs to resctrl.
-> The MPAM driver uses (reqPARTID, PMG) for RMID and intPARTID for CLOSID. This works, without
-> altering the user interface, resctrl itself or the interface between resctrl and the MPAM driver.
+I look at different things in Linux, and namespaces is more alien world
+to me. Sometimes it helps to look at alien topics because it enforced me
+to play flipper with the sequencing to see what happens, what works and
+what does not.
 
-Yes, the current static solution is like this, basically there is no
-need to change resctrl, or the interfaces between resctrl and mpam.
+Informal reasoning is a great thing, isn't it? :-)
 
-> James also has a prototype branch [2] which has some known problems but demonstrates that only the
-> MPAM driver needs to change.
-> 
-> At components without PARTID narrowing non-aliasing controls have to be hidden, e.g. any MIN or MAX
+And I absolutely had to do all the wiring and Python-Cells because it
+would be ultimately stupid (or trolling) to put out something like this
+if you are not bullet proof on what you're saying about your work. Or
+alternatively, be wrong but from honest grounds.
 
-Yes. In the v8 discussion, if both narrow partid and alias control are
-not supported for a class, the narrow partid feature will not be enabled.
+I extended tests to 16 per category (and will enable landlock):
 
-> controls. The number of controls needs to be sanitized to the smallest number of intPARTID in any MSC.
+	TAP version 13
+	1..1
+	# timeout set to 120
+	# selftests: userland: test_smoke.sh
+	# TAP version 13
+	# 1..192
+	# # seed 0x7c037cb17bfb774a (replay: USERLAND_SEED=0x7c037cb17bfb774a)
+	# ok 1 reproduce.00 
+	# ok 2 reproduce.01 
+	# ok 3 reproduce.02 
+	# ok 4 reproduce.03 
+	# ok 5 reproduce.04 
+	# ok 6 reproduce.05 
+	# ok 7 reproduce.06 
+	# ok 8 reproduce.07 
+	# ok 9 reproduce.08 
+	# ok 10 reproduce.09 
+	# ok 11 reproduce.10 
+	# ok 12 reproduce.11 
+	# ok 13 reproduce.12 
+	# ok 14 reproduce.13 
+	# ok 15 reproduce.14 
+	# ok 16 reproduce.15 
+	# ok 17 reproduce.16 
+	# ok 18 reproduce.17 
+	# ok 19 reproduce.18 
+	# ok 20 reproduce.19 
+	# ok 21 reproduce.20 
+	# ok 22 reproduce.21 
+	# ok 23 reproduce.22 
+	# ok 24 reproduce.23 
+	# ok 25 reproduce.24 
+	# ok 26 reproduce.25 
+	# ok 27 reproduce.26 
+	# ok 28 reproduce.27 
+	# ok 29 reproduce.28 
+	# ok 30 reproduce.29 
+	# ok 31 reproduce.30 
+	# ok 32 reproduce.31 
+	# ok 33 lifecycle.00 
+	# ok 34 lifecycle.01 
+	# ok 35 lifecycle.02 
+	# ok 36 lifecycle.03 
+	# ok 37 lifecycle.04 
+	# ok 38 lifecycle.05 
+	# ok 39 lifecycle.06 
+	# ok 40 lifecycle.07 
+	# ok 41 lifecycle.08 
+	# ok 42 lifecycle.09 
+	# ok 43 lifecycle.10 
+	# ok 44 lifecycle.11 
+	# ok 45 lifecycle.12 
+	# ok 46 lifecycle.13 
+	# ok 47 lifecycle.14 
+	# ok 48 lifecycle.15 
+	# ok 49 lifecycle.16 
+	# ok 50 lifecycle.17 
+	# ok 51 lifecycle.18 
+	# ok 52 lifecycle.19 
+	# ok 53 lifecycle.20 
+	# ok 54 lifecycle.21 
+	# ok 55 lifecycle.22 
+	# ok 56 lifecycle.23 
+	# ok 57 lifecycle.24 
+	# ok 58 lifecycle.25 
+	# ok 59 lifecycle.26 
+	# ok 60 lifecycle.27 
+	# ok 61 lifecycle.28 
+	# ok 62 lifecycle.29 
+	# ok 63 lifecycle.30 
+	# ok 64 lifecycle.31 
+	# ok 65 idmap.00 
+	# ok 66 idmap.01 
+	# ok 67 idmap.02 
+	# ok 68 idmap.03 
+	# ok 69 idmap.04 
+	# ok 70 idmap.05 
+	# ok 71 idmap.06 
+	# ok 72 idmap.07 
+	# ok 73 idmap.08 
+	# ok 74 idmap.09 
+	# ok 75 idmap.10 
+	# ok 76 idmap.11 
+	# ok 77 idmap.12 
+	# ok 78 idmap.13 
+	# ok 79 idmap.14 
+	# ok 80 idmap.15 
+	# ok 81 idmap.16 
+	# ok 82 idmap.17 
+	# ok 83 idmap.18 
+	# ok 84 idmap.19 
+	# ok 85 idmap.20 
+	# ok 86 idmap.21 
+	# ok 87 idmap.22 
+	# ok 88 idmap.23 
+	# ok 89 idmap.24 
+	# ok 90 idmap.25 
+	# ok 91 idmap.26 
+	# ok 92 idmap.27 
+	# ok 93 idmap.28 
+	# ok 94 idmap.29 
+	# ok 95 idmap.30 
+	# ok 96 idmap.31 
+	# ok 97 mounts.00 
+	# ok 98 mounts.01 
+	# ok 99 mounts.02 
+	# ok 100 mounts.03 
+	# ok 101 mounts.04 
+	# ok 102 mounts.05 
+	# ok 103 mounts.06 
+	# ok 104 mounts.07 
+	# ok 105 mounts.08 
+	# ok 106 mounts.09 
+	# ok 107 mounts.10 
+	# ok 108 mounts.11 
+	# ok 109 mounts.12 
+	# ok 110 mounts.13 
+	# ok 111 mounts.14 
+	# ok 112 mounts.15 
+	# ok 113 mounts.16 
+	# ok 114 mounts.17 
+	# ok 115 mounts.18 
+	# ok 116 mounts.19 
+	# ok 117 mounts.20 
+	# ok 118 mounts.21 
+	# ok 119 mounts.22 
+	# ok 120 mounts.23 
+	# ok 121 mounts.24 
+	# ok 122 mounts.25 
+	# ok 123 mounts.26 
+	# ok 124 mounts.27 
+	# ok 125 mounts.28 
+	# ok 126 mounts.29 
+	# ok 127 mounts.30 
+	# ok 128 mounts.31 
+	# ok 129 cells.00 
+	# ok 130 cells.01 
+	# ok 131 cells.02 
+	# ok 132 cells.03 
+	# ok 133 cells.04 
+	# ok 134 cells.05 
+	# ok 135 cells.06 
+	# ok 136 cells.07 
+	# ok 137 cells.08 
+	# ok 138 cells.09 
+	# ok 139 cells.10 
+	# ok 140 cells.11 
+	# ok 141 cells.12 
+	# ok 142 cells.13 
+	# ok 143 cells.14 
+	# ok 144 cells.15 
+	# ok 145 cells.16 
+	# ok 146 cells.17 
+	# ok 147 cells.18 
+	# ok 148 cells.19 
+	# ok 149 cells.20 
+	# ok 150 cells.21 
+	# ok 151 cells.22 
+	# ok 152 cells.23 
+	# ok 153 cells.24 
+	# ok 154 cells.25 
+	# ok 155 cells.26 
+	# ok 156 cells.27 
+	# ok 157 cells.28 
+	# ok 158 cells.29 
+	# ok 159 cells.30 
+	# ok 160 cells.31 
+	# # landlock: Landlock not enabled
+	# ok 161 landlock.00 # SKIP
+	# ok 162 landlock.01 # SKIP
+	# ok 163 landlock.02 # SKIP
+	# ok 164 landlock.03 # SKIP
+	# ok 165 landlock.04 # SKIP
+	# ok 166 landlock.05 # SKIP
+	# ok 167 landlock.06 # SKIP
+	# ok 168 landlock.07 # SKIP
+	# ok 169 landlock.08 # SKIP
+	# ok 170 landlock.09 # SKIP
+	# ok 171 landlock.10 # SKIP
+	# ok 172 landlock.11 # SKIP
+	# ok 173 landlock.12 # SKIP
+	# ok 174 landlock.13 # SKIP
+	# ok 175 landlock.14 # SKIP
+	# ok 176 landlock.15 # SKIP
+	# ok 177 landlock.16 # SKIP
+	# ok 178 landlock.17 # SKIP
+	# ok 179 landlock.18 # SKIP
+	# ok 180 landlock.19 # SKIP
+	# ok 181 landlock.20 # SKIP
+	# ok 182 landlock.21 # SKIP
+	# ok 183 landlock.22 # SKIP
+	# ok 184 landlock.23 # SKIP
+	# ok 185 landlock.24 # SKIP
+	# ok 186 landlock.25 # SKIP
+	# ok 187 landlock.26 # SKIP
+	# ok 188 landlock.27 # SKIP
+	# ok 189 landlock.28 # SKIP
+	# ok 190 landlock.29 # SKIP
+	# ok 191 landlock.30 # SKIP
+	# ok 192 landlock.31 # SKIP
+	# # 32 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+	# # Totals: pass:160 fail:0 xfail:0 xpass:0 skip:32 error:0
+	ok 1 selftests: userland: test_smoke.sh
+	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
 
-> 
-> The static mapping is useful for existing systems without many PMG in hardware and that don't have
-> important non-aliasing controls on the MSC without PARTID narrowing. If monitors just match on PMG
+Not yet pushed. I think it could generate a test name just for the
+output based on the sequence.
 
-Yes, if there are few PMGs, then there are few monitoring groups
-available for each control group. In this case, more monitoring groups
-can be supported through narrow partid for mpamv1.
+Just wanted to address maintainer part. Nope. Not that interested.
 
-> rather than (PARTID, PMG) as will mostly be the case in MPAMv2 then the static mapping doesn't give
-> us anything over the default MPAM driver policy of a 1-1 static mapping.
-> 
-> Dynamic mapping.
-> 
-> A dynamic MPAM PARTID narrowing mapping. Again the MPAM driver uses (reqPARTID, PMG) for RMID and
-> intPARTID for CLOSID but it changes the mapping at monitor group creation to allow more flexible
-> placement of monitor groups.
-> 
-> This was prototyped here [3]. Similar to the static mapping in that it provides PMG constrained
-> MPAMv1 systems a way of having more monitor groups. resctrl would need to have an arch hook to call
-> into the architecture on monitor group creating so that the MPAM driver can create the mapping.
-> Similar to the static mapping, the non-aliasing controls at MSC without narrowing must be hidden,
-> the same intPARTID sanitization is needed and is only relevant for MPAMv1.
-> 
-> User-controlled mapping.
-> 
-> The MPAM driver uses reqPARTID for CLOSID and lets resctrl control the mapping.
-> 
-> To make full use of MPAM PARTID narrowing the mapping of the request control ID (reqPARTID) to the
-> internal control configuration (intPARTID) would need to be made visible to the user. For each
-> resctrl resource (L2, L3, MB, MB_NODE)* there could be a set of internal configuration, e.g. for L2:
-> red, green, yellow and for L3: owl, robin, nightingale and for MB_NODE: wolf, dog, fox... The
-> internal configuration would determine the actual hardware values, e.g. red could be the cache
-> bitmap L2=0xff00. And in the schemata file you would specify the internal configurations, e.g.
-> L2:0=red;1=blue
-> L3:0=owl;1=nightingale
-> MB_NODE:32=wolf;64=fox
-> 
-> *L3 and MB will need the same mapping if they are backed by the same MPAM class.
-> 
-> With a user-controlled mapping there is no need to sanitize to the smallest number of intPARTID as
-> each resource/mpam component can have a separate mapping. This allows having a heteregeneous number
-> of controls at different points int the system. Non-aliasing controls, on MSC without PARTID
-> narrowing, don't need to be hidden.
-> 
-> The user-controlled mapping still makes sense when RMID is not scoped to CLOSID and so the only one
-> of these proposals than is potentially useful across architectures. It is however a big change to
-> the resctrl interface and would need some good justification.
-> 
-> From an MPAM driver point of view the static mapping makes sense to concentrate on first. Any
-> changes here can be fully within the MPAM driver. After this we can consider whether a dynamic
-> mapping would be useful or if a user-controlled option supersedes this. The MPAM policy for when we
-> make use of the static mapping and if we need any flags will need to be carefully considered so that
-> we don't make future options harder.
-> 
-> Yunhui, does your series fall into one of these categories? I haven't looked in any detail but it
-> looks to me to be a constrained version of the user controlled mapping. What's are the motivating
-> usecases for this series?
-> 
-> [1] https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
-> (Same link as in Jinjie's message)
-> [2] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/log/?h=mpam/narrowing/v0
-> [3] https://lore.kernel.org/all/20260413085405.1166412-1-zengheng4@huawei.com/
-> 
-> Thanks,
-> 
-> Ben
-> 
->>
->>
->>> expected to need a similar mapping from request RCIDs to controller-local
->>> entries. Resctrl currently uses one ID both to identify a control group
->>> and to select its hardware entry, so the smallest table limits the number
->>> of groups exposed to user space.
->>>
->>> The framework uses a logical control ID in generic resctrl while each
->>> architecture selects a hardware entry according to its own model:
->>>
->>>                          generic resctrl
->>>                         logical control ID
->>>                                 |
->>>              +------------------+------------------+
->>>              |                  |                  |
->>>             x86             arm64 MPAM       RISC-V CBQRI
->>>         direct index        MSC mapping     mapping (proposed)
->>>              |                  |                  |
->>>        hardware entry     internal PARTID    controller entry
->>>
->>> Without controller-local request-ID mapping, the same request ID directly
->>> indexes every controller. If g1 configures only A and g2 only B, g1
->>> cannot select its private entry in A and B's root entry while g2 makes
->>> the opposite selection. Each group therefore consumes an entry in both
->>> controllers. Controller-local mapping makes these selections independent,
->>> so A needs entries only for the root group and g1 while B needs only the
->>> root group and g2.
->>>
->>> This series gives control groups logical IDs. A new group initially
->>> selects the root policy and consumes no private entry on a narrowing
->>> controller. Its first explicit policy write allocates and programs an
->>> entry only on the affected controllers, then publishes the
->>> request-to-internal ID mapping. Controllers that have not been configured
->>> continue to follow the root policy. A same-value write still creates a
->>> private policy, so a later root update does not change it.
->>>
->>> Entry reservation is completed before a multi-controller policy update
->>> and mapping changes are published only after the entries are programmed.
->>> Group removal maps requests back to the root entry before an internal
->>> entry or logical ID can be reused. CDP keeps separate data and code root
->>> entries so the default policies remain distinct.
->>>
->>> Identity-mapped architectures retain their current behavior, and I/O
->>> allocation continues to address a hardware entry directly. The generic
->>> framework supports both direct-index and mapped controllers. The RISC-V
->>> backend itself is outside this series.
->>>
->>> Base: next-20261127
->>>
->>> Yunhui Cui (13):
->>>   resctrl: Introduce interfaces for logical control IDs
->>>   resctrl: Add prepare, commit and abort hooks for control updates
->>>   resctrl: Add a release hook before logical control ID reuse
->>>   arm_mpam: Record PARTID narrowing capacity per MSC
->>>   arm_mpam: Select PARTID narrowing per component
->>>   arm_mpam: Add an internal PARTID allocator
->>>   arm_mpam: Add request-to-internal PARTID mapping
->>>   arm_mpam: Apply PARTID narrowing to resctrl control groups
->>>   arm_mpam: Separate request and internal PARTID limits
->>>   arm_mpam: Map CDP data and code defaults separately
->>>   arm_mpam: Add kunit tests for PARTID narrowing
->>>   selftests/resctrl: Add a test for control ID allocation and reuse
->>>   docs/resctrl: Document logical control IDs and hardware entries
->>>
->>>  Documentation/filesystems/resctrl.rst         |  88 ++
->>>  arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +-
->>>  drivers/resctrl/mpam_devices.c                | 857 +++++++++++++++++-
->>>  drivers/resctrl/mpam_internal.h               |  25 +-
->>>  drivers/resctrl/mpam_resctrl.c                | 288 +++++-
->>>  drivers/resctrl/test_mpam_devices.c           | 619 ++++++++++++-
->>>  drivers/resctrl/test_mpam_resctrl.c           | 172 ++++
->>>  fs/resctrl/ctrlmondata.c                      |  28 +-
->>>  fs/resctrl/rdtgroup.c                         |  18 +-
->>>  include/linux/resctrl.h                       |  17 +-
->>>  .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++
->>>  tools/testing/selftests/resctrl/resctrl.h     |   1 +
->>>  .../testing/selftests/resctrl/resctrl_tests.c |   1 +
->>>  13 files changed, 2470 insertions(+), 62 deletions(-)
->>>  create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
->>>
->>
-> 
-
+Br, Jarkko
