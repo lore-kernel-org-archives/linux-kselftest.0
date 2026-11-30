@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796005860;
-	b=yBSMfSBQrkM18LgRWQwAh+CTZ+27ym7Rv9PcdodFnrF7mc9CTPv3zjjs9wMyfuPT5xZ7
-	 rwPSVjX68wJEzDUaSOXtM28h7nUNYglhqN5y4oIGyo+slCjKrQbX6yfdlj8wYBIa+ILC9
-	 +fOcuwVV9kcbSiZr0DuF3ci0P17lZKlhWmVvCFtAWukwBPMQkWmas+m4PD8nYF1hZrvwe
-	 R3t34RKTaGVTpwJru/JtrXy7P+2aQ3v/0vaAcizVlL1yuzJVWc+T4dOKqEtp7Jo8CHkTp
-	 wOxg1fcLp/ojzgPJBUhNCvcGPpbj1J+Hpcpjt+ZTmlYDbzOT9Xe8ycguYoz9txE7Vxw==
+	t=1796005868;
+	b=CCWey5wHm6U/EySUGDQKUNC1i2ZGnj7qfrADlHkK7NAX1N4CI36q2hR1yQaXifYZw0Vf
+	 wfDEySWG0fVUcXnZaI8czCJc8HxkdGzgzwUpZ9zWuReyK8HZqNRtdrFlKE2ka6WDmEMZj
+	 I748nxRO+ynDOLAQPfENyrZF7x6IwW9KB2uv2Ru3FERp2rTUbw4eRvtBb2tKwlcLaAdwF
+	 sordoKM9XOfNzafAM9hPwUKhjo8ltjHKyJTktRyH2k0EsQf+OCmbaLdmY1S/51XxBAC8N
+	 BbJ7JMNUYH2EbPnuoKrF8uQt2DogZI8eG9m2G+Khjgm9TZMoRrKh5O3HAJ1ltLEbtbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796005860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796005868;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=K2vHH6pk1MrdUYtD9uKjmuGgnh8jrkYNNzVABva4kiw=;
-	b=uAceZvtqHOp4s5dr54sunSjwjx+C0ok0o4vTMYuhtWzNHVImfRU4QFItYCmTOzspKdEb
-	 fLrfCRuN58encLNj2pQiWP9eJ/UkfvhdVQ/giE8m7eUxo4Mi+18+bpo0EYLqlOjk/NtgO
-	 5idFto2Oa/EAc1b5FTH8PDnkMPAySx7BuXWXzRKJKQYnJoguMPz3m9hBOX5iEcZ/uzR1C
-	 f9eh+BwdlGFHVAMSpsxYPCxwU6ilb582kspzlr5U3YoqVFK1/fCokV2zGdsC9fosEFbVB
-	 kzPTBo29HT58f7oHvET0z2SGCmKErfcTyejggqoru0JGJTtld1uA4WZ+33tN2iFac8A==
+	bh=GoLB7WP/auK31D9VTaCT+Yqz5geery33b95BEsW/NTI=;
+	b=kjw9nolzWrxHQpy65B+Vwl170PCgLGvpmw0yW3OYA+FS3t/hGdDfwOPITqNHwv2+5/aA
+	 91GwnBL/bmNIqh+6mf4dw/J7+Cb+4KQiM0TvrLnffOIEivGeyMT4V8MzKv/7MwVqAeFaW
+	 Il7ac4xboTpjNrllCWpq63N5zB4+D2bT2XCjhQ2uhekD1wmOLUHeSw4ToBfHGX9pmGPjQ
+	 owFVUWX24eAVKGbfD0OZxURBnVAvolVRR2ocGpRq3uOG8YdpJg8tbfno2PAAxTbOQhlG5
+	 uhh/lfLPiaVLBJLpm45a8ds5ucdTuVtyeyhRRE7mFvTxWnH/WLe5R6et0g9jcnQ3SjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=MgmHF+i6;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=kvQVinxA;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28D3D606A31D
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 02:30:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28D3D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A309606A31C
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 02:31:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A309606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=MgmHF+i6
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cdebab6fdb3so1802871a12.2
-        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 18:30:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=kvQVinxA
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso6074751a91.2
+        for <linux-kselftest@vger.kernel.org>; Sun, 29 Nov 2026 18:31:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796005858; x=1796610658; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1796005868; x=1796610668; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=K2vHH6pk1MrdUYtD9uKjmuGgnh8jrkYNNzVABva4kiw=;
-        b=MgmHF+i6C6aStswpUfnGLotGEBAx5ImMKOfi0XUruz2mLHtdNjQZldoyX7r1n/+GpK
-         8zmtRX1CYd/fRc15pPHL30IIIXegVXkgoI3Q+HveStKYaZEn4A8az8Sy/w38HlyQlc0V
-         4IznyMHUL62Ne/8sxFasF6ZJqsZfcgFCjPIvdfvffJgf6Ahd4Sv7Lyy6b9h9oj0Dv9Yk
-         nfU53vpEKHIuqK/IxOQqDUcPxZXxitWfTKy4Lm0O3S72c4TyukYzvDCspixBRjcdptYH
-         6eXfItEFH682JotGUeE6oyI8+fN5NTcS7Mh27vrA6aQLWPxdy+3C78tLw3cNdosBJWtR
-         auLg==
+        bh=GoLB7WP/auK31D9VTaCT+Yqz5geery33b95BEsW/NTI=;
+        b=kvQVinxAae3mR7MM2Jciwotnn9Md2oaWhp0kpu4fKq5vbhoei6m7pmD9vXwQZFSxEz
+         K8J9Iv59bVNOyG1MDx7eNQCcDOB1kgRMce6ReYKPmHa5V1m9Mr5lZO9PmkX6ESKkRXya
+         9Cliu0TPvcd49PKqfopxV7r63LDhxqPaY5v32+LEn/aJ1eAFas7BZL+BQp97g1Yl+0JZ
+         qvIQWkUhzG5kDBCvpTNZJltUuq2YWFwKQs3bJ9MWUuEbkfa+sI7EoS6E4P3SkaqwkWdd
+         cH3QFVLPU16r+MrEpS4va2htM+ugwlbB6a39GH4hSYDJWw1JLdrE5uIMbjLpMUR0Cb+m
+         XDkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796005858; x=1796610658;
+        d=1e100.net; s=20260707; t=1796005868; x=1796610668;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=K2vHH6pk1MrdUYtD9uKjmuGgnh8jrkYNNzVABva4kiw=;
-        b=oKKL/5bIvtr8goJ3g3GYmHSQhEzNIAHpA8BBQ3N/ZMgVCDFapEWNvns7cf6mC/vTmz
-         mZ2IF/aGurbyic1HgAXeYubp8dCtpWjwlRosCE4G11ijLM0kFI8W9a48oCop4q9JzTAC
-         ezcWOSzNcD0wU27GApSWZkaVCXbygTCyHu3oSt6jUWtyH5anhI4vo1uVwW1tcUmym/3q
-         Rc7ZNf1uUwwyjZR23BSXSLun11lwFfccSo7HwYmnFkeZQ1TNsfHOJgehW19vZpSHnsha
-         jqUfRB2diN4z1QrYFJ/kDm0Id4yRgE4nOncGzwlGiCz4yplRGfIadlEBQIPQvStThB0M
-         Xw8w==
-X-Forwarded-Encrypted: i=1; AL+hErHUJ95sxyVSgR+KzxuPGBb9w1j6XGlGoTHmWObvNIOdDYs7cInzF4zhbixsLq8rQuWFydQEyQLPlsZCtsAKQ5g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8M4aBxuK4xYJygZLvkPoKpbzh+SclV5d7YW8HnK9gkcJ1+5Vr1
-	cbatcXBF94qcIPucH9NMx80HhdloW+xhPyeL0OAqNWo3AFsJMBMMQ8dFceystJ6Spzg=
-X-Gm-Gg: AZFdTZdxcYPkSlFBFwf/hpGHNmiZmXvYelMrfoaPTiyllT/vNzQrew7Apy/pIzLkL4U
-	4pcyGvIBrkY7/jJkuzAJHmEVnNgbUbnuYqUyVJDMgnpmIIOTvyFwV+8d6NJXWAShwuJWx4xdL5w
-	bhcRyIqTurjz2IY+Wk8P0WP/MYZEk6n5nHSffHIfFu/A2sLoZBU9MvA75Vdsx70clZSOb0r4EGO
-	YgSPirrtPC5yfdKPKPsIhna1E0/in3/ZRBo6hA2Vg9qVFsuYzHjZDhw3Xu9ZoOZowwCOLq5YMwd
-	VeB6ye3J38bjJCxMjrlYnk0s/h+K72SizASApRkCIOe31S2WveNua5vqsprtI7aefq0nnL3rPNf
-	VWZasd7ySqInHh8tTMDFcJ11SWGRdK2WCeJcLymbwp3N0Nlr3LkkifYaN1aIwmlHjtpyv8JkEwB
-	X8uPbmg2UhRDLR6CFEDT+ZaLEulG/Kdj+6OKuOVRdtcJytBNRb38k9iLQ1FpccRqn0ap1Qgih6y
-	CMfzETuUWmeCOjTV+686+wNCh4jwuQIdY2YAKEKZquae2pzt88UWxHBtyT+zBCfZf3OxF8CUAjc
-	+IQ3O368Wq363okyLOWw60XZPAC2JRJb/r1zgQ+WlD0gYU+8Vi+k8cMtvD49/eR9QTie
-X-Received: by 2002:a17:90b:1dcd:b0:3b0:bd53:8e5d with SMTP id 98e67ed59e1d1-3b41cb3e4b9mr25456739a91.58.1796005858157;
-        Sun, 29 Nov 2026 18:30:58 -0800 (PST)
+        bh=GoLB7WP/auK31D9VTaCT+Yqz5geery33b95BEsW/NTI=;
+        b=J8JvXoXoI6FH2YjEIsFDjY7pml1a2Zr1Ei05SzrcUm2YPzm58QDvi1H2yAP3tBxnj0
+         gsPe/YW+LXGFqwXAydO0zlQCsfjGFEgrR3HJsomjO7/sjizYGYXdRf6jNv33UWmJbIel
+         BhwgDm2f5aYlKORhlqY33BRHsyyVpvGTrAiLOLF0P5G5e0bJsW87txsFo4SMGeBh1NJQ
+         sJi2gl61OcBj7WKKdvPnYOFMkoX3OdDzwrAlftY81nPLbkBiXKCEdmFkinflB0phYleA
+         mudGXeFPRUa5xZ3fM8I2r93ZKeTIp0dRJi5WssglH9UHVj17aqjDwbS8JfOiTYNWR1nX
+         oxxQ==
+X-Forwarded-Encrypted: i=1; AL+hErF+vSbI/fSqFMSJkpXHdNHAVswKbNaA79ID0n+6VVfTAmxCIRYMkpOqyxxCH2PqrqJ7UZpD1jsengiKodWy4NA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+OB8kqOauYS//CEoASuPSMAYoHD05tSndpKXjHiJC3ll8+IjS0
+	5HMe9Gd5uLwPt4Hub8GwzgvSj79l/8wE5HErz6eg/BSPBKVLrNQ3u1C+rhmOJyu9kkA=
+X-Gm-Gg: AZFdTZfZqz02yASBLwMvzQWEIoWvdQypAokmJCPpGofkmDzOFzDtZK0vFly0JVkn5JZ
+	0P81gAe6qQNgAtnk4F3j6IhUKa1N3BKqf04ifDnjlIyqfh+Z1Q5160RokUwcRkvLc1r8XqOD7Ej
+	mbcOKWLvCZt0zLfAw7YWOo25nOo4on/wmDSyaiZnQmVUfOPOCXbkU7txpfeBD3MHgW4xQ8kBKQq
+	6J6NMwISQb0K4pNx8dYkaZ+WR5bdvqep/QxeYbF4hD3G4nWTaz1GBxg5j6JVGV+s3j/uJDEjenJ
+	wOng4X9YXXGMeF9LF/BY7wJcbokGa+fcw98w1BNnS4zthbpjwTFQw6nsoDxv0KlDdRe0Zxieue6
+	nuxoqZPo950k27AZ2+HD3Z6xN1jmOlkD/wvJrOKBRQQYC9AsQhrEKKrJD6lI0ejH8PxuqnJBnFf
+	zxOW7HYybL0fGcUB9gz58IUuxmd1KhGgst4SJLdNfkHkbjr0Myau/ihO4Y08wHJatsgA6Sv8SLQ
+	SkEoQ0VnpHqNM1WnFsv2v+JyqrNxqevUaQHt+H58Hg/AByoPwtc9CGlLwOqQ4Qd2YNPJx/rttJN
+	nLD7bxO/2hXwcxF0d2qyQgfJjkeHtB/ThVyQSzzPNe8X3CaZ1Vh97KHLVGwBwpL4Nwvu
+X-Received: by 2002:a17:90a:d2cf:b0:3b3:ffb2:6ae3 with SMTP id 98e67ed59e1d1-3b41c902f49mr32975288a91.32.1796005867656;
+        Sun, 29 Nov 2026 18:31:07 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.30.49
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.30.58
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 18:30:57 -0800 (PST)
+        Sun, 29 Nov 2026 18:31:06 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com,
@@ -104,9 +104,9 @@ To: tony.luck@intel.com,
 	kunit-dev@googlegroups.com,
 	linux-doc@vger.kernel.org
 Cc: Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [RFC PATCH 06/13] arm_mpam: Add an internal PARTID allocator
-Date: Mon, 30 Nov 2026 10:29:22 +0800
-Message-Id: <20261130022929.71748-7-cuiyunhui@bytedance.com>
+Subject: [RFC PATCH 07/13] arm_mpam: Add request-to-internal PARTID mapping
+Date: Mon, 30 Nov 2026 10:29:23 +0800
+Message-Id: <20261130022929.71748-8-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
 References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
@@ -121,257 +121,392 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-PARTID narrowing allows an MSC to accept more request PARTIDs than it
-has internal configuration entries. A logical PARTID only needs its own
-internal PARTID when it requires a private policy, and different MSCs
-may choose different internal PARTIDs for the same logical PARTID.
+PARTID narrowing separates the request PARTID carried by a request from
+the internal PARTID containing its policy. A newly allocated internal
+entry must be configured on every RIS in the MSC before requests are
+mapped to it, otherwise requests may observe an uninitialized or partial
+policy.
 
-Allocate internal PARTIDs at MSC scope because all RIS in an MSC share
-one mapping table. Reserve internal PARTID 0 for the root policy and
-check every MSC serving a component before making any reservation, so
-running out of entries cannot leave a partial allocation.
+Add the mapping lifecycle for allocated internal PARTIDs. Publish the
+request-to-internal mapping only after configuration succeeds, map the
+request PARTID back to the root entry before releasing an entry, and
+keep new allocations pending until all MSC updates complete so a failure
+can undo mappings that were already published.
 
 Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- drivers/resctrl/mpam_devices.c  | 176 +++++++++++++++++++++++++++++++-
- drivers/resctrl/mpam_internal.h |   9 +-
- 2 files changed, 181 insertions(+), 4 deletions(-)
+ drivers/resctrl/mpam_devices.c  | 262 ++++++++++++++++++++++++++++++--
+ drivers/resctrl/mpam_internal.h |  10 ++
+ 2 files changed, 261 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
-index 7cf4f4eece192..b4ee5a0354bfa 100644
+index b4ee5a0354bfa..f2abb69914959 100644
 --- a/drivers/resctrl/mpam_devices.c
 +++ b/drivers/resctrl/mpam_devices.c
-@@ -153,6 +153,7 @@ u16 mpam_partid_max;
- u8 mpam_pmg_max;
- static bool partid_max_init, partid_max_published;
- static DEFINE_SPINLOCK(partid_max_lock);
-+static DEFINE_MUTEX(partid_map_lock);
- 
- /*
-  * mpam is enabled once all devices have been probed from CPU online callbacks,
-@@ -2853,6 +2854,132 @@ bool mpam_component_uses_partid_narrowing(struct mpam_component *comp)
- 	return comp->uses_partid_narrowing;
+@@ -1838,31 +1838,43 @@ static u16 mpam_wa_t241_calc_min_from_max(struct mpam_props *props,
  }
  
-+static bool __mpam_component_has_partid_entries(struct mpam_component *comp,
-+						u16 logical_partid)
-+{
-+	struct mpam_vmsc *vmsc;
-+
-+	if (!comp->uses_partid_narrowing || logical_partid == 0)
-+		return true;
-+
-+	list_for_each_entry(vmsc, &comp->vmsc, comp_list)
-+		if (!test_bit(logical_partid, vmsc->msc->partid_has_entry))
-+			return false;
-+
-+	return true;
-+}
-+
-+bool mpam_component_has_partid_entries(struct mpam_component *comp,
-+				       u16 logical_partid)
-+{
-+	guard(mutex)(&partid_map_lock);
-+
-+	return __mpam_component_has_partid_entries(comp, logical_partid);
-+}
-+
-+static bool mpam_partid_seen(const u16 *logical_partids, size_t nr_partids,
-+			     u16 logical_partid)
-+{
-+	size_t i;
-+
-+	for (i = 0; i < nr_partids; i++) {
-+		if (logical_partids[i] == logical_partid)
-+			return true;
+ /* Called via IPI. Call while holding an SRCU reference */
+-static int mpam_reprogram_ris_partid(struct mpam_msc_ris *ris, u16 partid,
+-				     struct mpam_config *cfg)
++static int __mpam_reprogram_ris_partid(struct mpam_msc_ris *ris,
++				       u16 logical_partid,
++				       struct mpam_config *cfg,
++				       bool use_internal)
+ {
+ 	u16 cmax = MPAMCFG_CMAX_CMAX;
+ 	struct mpam_msc *msc = ris->vmsc->msc;
+ 	struct mpam_props *rprops = &ris->props;
++	u16 intpartid = logical_partid;
+ 	int ret;
+ 
+ 	guard(mutex)(&msc->part_sel_lock);
+-	ret = __mpam_part_sel(ris->ris_idx, partid, msc);
+-	if (ret)
+-		return ret;
++	if (use_internal) {
++		if (!test_bit(logical_partid, msc->partid_has_entry))
++			return -EINVAL;
++		intpartid = msc->partid_to_intpartid[logical_partid];
++		ret = __mpam_intpart_sel(ris->ris_idx, intpartid, msc);
++		if (ret)
++			return ret;
++	} else {
++		ret = __mpam_part_sel(ris->ris_idx, logical_partid, msc);
++		if (ret)
++			return ret;
 +	}
-+
-+	return false;
+ 
+-	if (mpam_has_feature(mpam_feat_partid_nrw, rprops)) {
++	if (!use_internal && mpam_has_feature(mpam_feat_partid_nrw, rprops)) {
+ 		/* Update the intpartid mapping */
+ 		ret = mpam_write_partsel_reg(msc, INTPARTID,
+-					     MPAMCFG_INTPARTID_INTERNAL | partid);
++					     MPAMCFG_INTPARTID_INTERNAL | logical_partid);
+ 		if (ret)
+ 			return ret;
+ 
+ 		/*
+-		 * Then switch to the 'internal' partid to update the
++		 * Then switch to the 'internal' logical_partid to update the
+ 		 * configuration.
+ 		 */
+-		ret = __mpam_intpart_sel(ris->ris_idx, partid, msc);
++		ret = __mpam_intpart_sel(ris->ris_idx, logical_partid, msc);
+ 		if (ret)
+ 			return ret;
+ 	}
+@@ -1972,11 +1984,24 @@ static int mpam_reprogram_ris_partid(struct mpam_msc_ris *ris, u16 partid,
+ 			return ret;
+ 	}
+ 
+-	mpam_quirk_post_config_change(ris, partid, cfg);
++	mpam_quirk_post_config_change(ris, intpartid, cfg);
+ 
+ 	return 0;
+ }
+ 
++static int mpam_reprogram_ris_partid(struct mpam_msc_ris *ris, u16 partid,
++				     struct mpam_config *cfg)
++{
++	return __mpam_reprogram_ris_partid(ris, partid, cfg, false);
 +}
 +
-+static unsigned int mpam_count_new_partid_entries(struct mpam_msc *msc,
-+						  const u16 *logical_partids,
-+						  size_t nr_partids)
++static int mpam_reprogram_ris_mapped_partid(struct mpam_msc_ris *ris,
++					    u16 logical_partid,
++					    struct mpam_config *cfg)
 +{
-+	unsigned int needed = 0;
-+	size_t i;
-+
-+	for (i = 0; i < nr_partids; i++) {
-+		u16 logical_partid = logical_partids[i];
-+
-+		if (!logical_partid ||
-+		    test_bit(logical_partid, msc->partid_has_entry) ||
-+		    mpam_partid_seen(logical_partids, i, logical_partid))
-+			continue;
-+		needed++;
-+	}
-+
-+	return needed;
++	return __mpam_reprogram_ris_partid(ris, logical_partid, cfg, true);
 +}
 +
-+static int mpam_preflight_partid_entries(struct mpam_component *comp,
-+					 const u16 *logical_partids,
-+					 size_t nr_partids)
+ /* Call with msc cfg_lock held */
+ static int mpam_restore_mbwu_state(void *_ris)
+ {
+@@ -2158,6 +2183,14 @@ static int __write_config(void *arg)
+ 					 &c->comp->cfg[c->partid]);
+ }
+ 
++static int __write_internal_config(void *arg)
 +{
-+	struct mpam_vmsc *vmsc;
++	struct mpam_write_config_arg *c = arg;
 +
-+	lockdep_assert_held(&partid_map_lock);
++	return mpam_reprogram_ris_mapped_partid(c->ris, c->partid,
++					    &c->comp->cfg[c->partid]);
++}
 +
-+	list_for_each_entry(vmsc, &comp->vmsc, comp_list) {
-+		struct mpam_msc *msc = vmsc->msc;
-+		unsigned int free, needed;
+ static void mpam_reprogram_msc(struct mpam_msc *msc)
+ {
+ 	bool reset;
+@@ -2958,6 +2991,7 @@ static void mpam_allocate_partid_entries(struct mpam_component *comp,
+ 			__set_bit(intpartid, msc->intpartid_allocated);
+ 			msc->partid_to_intpartid[logical_partid] = intpartid;
+ 			__set_bit(logical_partid, msc->partid_has_entry);
++			__set_bit(logical_partid, msc->partid_pending);
+ 		}
+ 	}
+ }
+@@ -2980,6 +3014,205 @@ int mpam_prepare_partid_entries(struct mpam_component *comp,
+ 	return 0;
+ }
+ 
++struct mpam_partid_map_arg {
++	struct mpam_msc		*msc;
++	u16			partid;
++	u16			intpartid;
++};
 +
-+		needed = mpam_count_new_partid_entries(msc, logical_partids,
-+						       nr_partids);
-+		free = msc->nr_intpartids -
-+			bitmap_weight(msc->intpartid_allocated,
-+				      msc->nr_intpartids);
-+		if (free < needed)
-+			return -ENOSPC;
++static int __mpam_set_partid_map(void *_arg)
++{
++	struct mpam_partid_map_arg *arg = _arg;
++	struct mpam_msc *msc = arg->msc;
++	u32 partsel;
++	int ret;
++
++	guard(mutex)(&msc->part_sel_lock);
++
++	/* MPAMCFG_INTPARTID is selected by PARTID, but not by RIS. */
++	partsel = FIELD_PREP(MPAMCFG_PART_SEL_PARTID_SEL, arg->partid);
++	ret = __mpam_part_sel_raw(partsel, msc);
++	if (ret)
++		return ret;
++
++	return mpam_write_partsel_reg(msc, INTPARTID,
++				MPAMCFG_INTPARTID_INTERNAL | arg->intpartid);
++}
++
++static int mpam_set_msc_partid_map(struct mpam_msc *msc, u16 logical_partid,
++				   u16 intpartid)
++{
++	struct mpam_partid_map_arg arg = {
++		.msc = msc,
++		.partid = logical_partid,
++		.intpartid = intpartid,
++	};
++
++	guard(mutex)(&msc->cfg_lock);
++
++	return mpam_touch_msc(msc, __mpam_set_partid_map, &arg);
++}
++
++static void mpam_copy_partid_config(struct mpam_config *dst,
++				    const struct mpam_config *src)
++{
++	bitmap_copy(dst->features, src->features, MPAM_FEATURE_LAST);
++	dst->cpbm = src->cpbm;
++	dst->mbw_pbm = src->mbw_pbm;
++	dst->mbw_max = src->mbw_max;
++}
++
++static int mpam_configure_msc_partid(struct mpam_msc *msc, u16 logical_partid,
++				     u16 root_partid)
++{
++	struct mpam_msc_ris *ris;
++	int ret;
++
++	guard(mutex)(&msc->cfg_lock);
++	list_for_each_entry_srcu(ris, &msc->ris, msc_list,
++				 srcu_read_lock_held(&mpam_srcu)) {
++		struct mpam_component *comp = ris->vmsc->comp;
++		struct mpam_write_config_arg arg = {
++			.ris = ris,
++			.comp = comp,
++			.partid = logical_partid,
++		};
++
++		mpam_copy_partid_config(&comp->cfg[logical_partid], &comp->cfg[root_partid]);
++
++		ret = mpam_touch_msc(msc, __write_internal_config, &arg);
++		if (ret)
++			return ret;
++		ris->in_reset_state = false;
 +	}
 +
 +	return 0;
 +}
 +
-+static void mpam_allocate_partid_entries(struct mpam_component *comp,
-+					 const u16 *logical_partids,
-+					 size_t nr_partids)
++int mpam_configure_pending_partid(struct mpam_component *comp,
++				  u16 logical_partid, u16 root_partid)
 +{
 +	struct mpam_vmsc *vmsc;
-+	size_t i;
-+
-+	lockdep_assert_held(&partid_map_lock);
-+
-+	list_for_each_entry(vmsc, &comp->vmsc, comp_list) {
-+		struct mpam_msc *msc = vmsc->msc;
-+
-+		for (i = 0; i < nr_partids; i++) {
-+			u16 logical_partid = logical_partids[i];
-+			u16 intpartid;
-+
-+			if (!logical_partid ||
-+			    test_bit(logical_partid, msc->partid_has_entry))
-+				continue;
-+			intpartid = find_next_zero_bit(msc->intpartid_allocated,
-+						       msc->nr_intpartids, 1);
-+			__set_bit(intpartid, msc->intpartid_allocated);
-+			msc->partid_to_intpartid[logical_partid] = intpartid;
-+			__set_bit(logical_partid, msc->partid_has_entry);
-+		}
-+	}
-+}
-+
-+int mpam_prepare_partid_entries(struct mpam_component *comp,
-+				const u16 *logical_partids, size_t nr_partids)
-+{
 +	int ret;
 +
 +	guard(mutex)(&partid_map_lock);
++	guard(srcu)(&mpam_srcu);
 +
-+	if (!comp->uses_partid_narrowing)
++	if (!comp->uses_partid_narrowing || !logical_partid)
 +		return 0;
++	if (!__mpam_component_has_partid_entries(comp, logical_partid))
++		return -EINVAL;
 +
-+	ret = mpam_preflight_partid_entries(comp, logical_partids, nr_partids);
-+	if (ret)
-+		return ret;
-+	mpam_allocate_partid_entries(comp, logical_partids, nr_partids);
++	list_for_each_entry_srcu(vmsc, &comp->vmsc, comp_list,
++				 srcu_read_lock_held(&mpam_srcu)) {
++		struct mpam_msc *msc = vmsc->msc;
++
++		if (!test_bit(logical_partid, msc->partid_pending))
++			continue;
++		ret = mpam_configure_msc_partid(msc, logical_partid, root_partid);
++		if (ret)
++			return ret;
++	}
 +
 +	return 0;
++}
++
++int mpam_commit_partid(struct mpam_component *comp, u16 logical_partid)
++{
++	struct mpam_vmsc *vmsc;
++	int ret;
++
++	guard(mutex)(&partid_map_lock);
++	guard(srcu)(&mpam_srcu);
++
++	if (!comp->uses_partid_narrowing || !logical_partid)
++		return 0;
++
++	list_for_each_entry_srcu(vmsc, &comp->vmsc, comp_list,
++				 srcu_read_lock_held(&mpam_srcu)) {
++		struct mpam_msc *msc = vmsc->msc;
++		u16 intpartid;
++
++		if (!test_bit(logical_partid, msc->partid_pending))
++			continue;
++		intpartid = msc->partid_to_intpartid[logical_partid];
++		ret = mpam_set_msc_partid_map(msc, logical_partid, intpartid);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
++
++void mpam_finish_partid(struct mpam_component *comp, u16 logical_partid)
++{
++	struct mpam_vmsc *vmsc;
++
++	guard(mutex)(&partid_map_lock);
++
++	if (!comp->uses_partid_narrowing || !logical_partid)
++		return;
++
++	list_for_each_entry(vmsc, &comp->vmsc, comp_list)
++		__clear_bit(logical_partid, vmsc->msc->partid_pending);
++}
++
++static int __mpam_unmap_partid(struct mpam_component *comp, u16 logical_partid,
++			       u16 root_partid, bool pending_only)
++{
++	struct mpam_vmsc *vmsc;
++	int ret;
++
++	if (!comp->uses_partid_narrowing || !logical_partid)
++		return 0;
++
++	guard(mutex)(&partid_map_lock);
++	guard(srcu)(&mpam_srcu);
++
++	list_for_each_entry_srcu(vmsc, &comp->vmsc, comp_list,
++				 srcu_read_lock_held(&mpam_srcu)) {
++		struct mpam_msc *msc = vmsc->msc;
++		u16 intpartid;
++
++		if (!test_bit(logical_partid, msc->partid_has_entry) ||
++		    (pending_only && !test_bit(logical_partid, msc->partid_pending)))
++			continue;
++		intpartid = msc->partid_to_intpartid[root_partid];
++		ret = mpam_set_msc_partid_map(msc, logical_partid, intpartid);
++		if (ret)
++			return ret;
++	}
++
++	list_for_each_entry(vmsc, &comp->vmsc, comp_list) {
++		struct mpam_msc *msc = vmsc->msc;
++		u16 intpartid;
++
++		if (!test_bit(logical_partid, msc->partid_has_entry) ||
++		    (pending_only && !test_bit(logical_partid, msc->partid_pending)))
++			continue;
++		intpartid = msc->partid_to_intpartid[logical_partid];
++		msc->partid_to_intpartid[logical_partid] =
++			msc->partid_to_intpartid[root_partid];
++		__clear_bit(logical_partid, msc->partid_pending);
++		__clear_bit(logical_partid, msc->partid_has_entry);
++		__clear_bit(intpartid, msc->intpartid_allocated);
++	}
++
++	return 0;
++}
++
++int mpam_abort_partid(struct mpam_component *comp, u16 logical_partid,
++		      u16 root_partid)
++{
++	return __mpam_unmap_partid(comp, logical_partid, root_partid, true);
++}
++
++int mpam_release_partid(struct mpam_component *comp, u16 logical_partid,
++			u16 root_partid)
++{
++	return __mpam_unmap_partid(comp, logical_partid, root_partid, false);
 +}
 +
  static bool mpam_component_shares_direct_msc(struct mpam_component *comp)
  {
  	struct mpam_vmsc *vmsc;
-@@ -3186,6 +3313,42 @@ static void mpam_reset_component_cfg(struct mpam_component *comp)
- 	}
- }
- 
-+static int mpam_alloc_msc_partid_state(struct mpam_msc *msc)
-+{
-+	struct device *dev = &msc->pdev->dev;
-+	size_t nr_partids = mpam_partid_max + 1;
-+	unsigned long *intpartids, *entries;
-+
-+	u16 *map;
-+
-+	if (msc->partid_to_intpartid)
-+		return 0;
-+
-+	map = devm_kcalloc(dev, nr_partids, sizeof(*map), GFP_KERNEL);
-+	if (!map)
-+		return -ENOMEM;
-+	intpartids = devm_bitmap_zalloc(dev, msc->nr_intpartids, GFP_KERNEL);
-+	if (!intpartids)
-+		goto out_free_map;
-+	entries = devm_bitmap_zalloc(dev, nr_partids, GFP_KERNEL);
-+	if (!entries)
-+		goto out_free_intpartids;
-+
-+	__set_bit(0, intpartids);
-+	__set_bit(0, entries);
-+	msc->partid_to_intpartid = map;
-+	msc->intpartid_allocated = intpartids;
-+	msc->partid_has_entry = entries;
-+
-+	return 0;
-+
-+out_free_intpartids:
-+	devm_kfree(dev, intpartids);
-+out_free_map:
-+	devm_kfree(dev, map);
-+	return -ENOMEM;
-+}
-+
- static int __allocate_component_cfg(struct mpam_component *comp)
- {
- 	struct mpam_vmsc *vmsc;
-@@ -3212,10 +3375,17 @@ static int __allocate_component_cfg(struct mpam_component *comp)
- 		struct mpam_msc_ris *ris;
- 		struct msmon_mbwu_state *mbwu_state;
- 
--		if (!vmsc->props.num_mbwu_mon)
--			continue;
+@@ -3318,7 +3551,7 @@ static int mpam_alloc_msc_partid_state(struct mpam_msc *msc)
+ 	struct device *dev = &msc->pdev->dev;
+ 	size_t nr_partids = mpam_partid_max + 1;
+ 	unsigned long *intpartids, *entries;
 -
- 		msc = vmsc->msc;
++	unsigned long *pending;
+ 	u16 *map;
+ 
+ 	if (msc->partid_to_intpartid)
+@@ -3334,14 +3567,21 @@ static int mpam_alloc_msc_partid_state(struct mpam_msc *msc)
+ 	if (!entries)
+ 		goto out_free_intpartids;
+ 
++	pending = devm_bitmap_zalloc(dev, nr_partids, GFP_KERNEL);
++	if (!pending)
++		goto out_free_entries;
 +
-+		if (comp->uses_partid_narrowing) {
-+			int ret = mpam_alloc_msc_partid_state(msc);
-+
-+			if (ret) {
-+				__destroy_component_cfg(comp);
-+				return ret;
-+			}
-+		}
-+
- 		list_for_each_entry(ris, &vmsc->ris, vmsc_list) {
- 			if (!ris->props.num_mbwu_mon)
- 				continue;
+ 	__set_bit(0, intpartids);
+ 	__set_bit(0, entries);
+ 	msc->partid_to_intpartid = map;
+ 	msc->intpartid_allocated = intpartids;
+ 	msc->partid_has_entry = entries;
++	msc->partid_pending = pending;
+ 
+ 	return 0;
+ 
++out_free_entries:
++	devm_kfree(dev, entries);
+ out_free_intpartids:
+ 	devm_kfree(dev, intpartids);
+ out_free_map:
 diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
-index 25744cefe43f3..f45a129689301 100644
+index f45a129689301..6055cf52972a5 100644
 --- a/drivers/resctrl/mpam_internal.h
 +++ b/drivers/resctrl/mpam_internal.h
-@@ -95,6 +95,9 @@ struct mpam_msc {
- 	bool			probed;
- 	u16			partid_max;
- 	u32			nr_intpartids;
-+	u16			*partid_to_intpartid;
-+	unsigned long		*intpartid_allocated;
-+	unsigned long		*partid_has_entry;
+@@ -98,6 +98,8 @@ struct mpam_msc {
+ 	u16			*partid_to_intpartid;
+ 	unsigned long		*intpartid_allocated;
+ 	unsigned long		*partid_has_entry;
++	/* New reservations stay pending until the entire update finishes. */
++	unsigned long		*partid_pending;
  	u8			pmg_max;
  	unsigned long		ris_idxs;
  	u32			ris_max;
-@@ -514,9 +517,13 @@ void mpam_fb_disable_mpam(int err, int mpam_fb_err);
- /* Reset all the RIS in a class under cpus_read_lock() */
- int mpam_reset_class_locked(struct mpam_class *class);
- 
--int mpam_apply_config(struct mpam_component *comp, u16 partid,
-+int mpam_apply_config(struct mpam_component *comp, u16 logical_partid,
- 		      struct mpam_config *cfg);
- bool mpam_component_uses_partid_narrowing(struct mpam_component *comp);
-+bool mpam_component_has_partid_entries(struct mpam_component *comp,
-+				       u16 logical_partid);
-+int mpam_prepare_partid_entries(struct mpam_component *comp,
-+				const u16 *logical_partids, size_t nr_partids);
+@@ -524,6 +526,14 @@ bool mpam_component_has_partid_entries(struct mpam_component *comp,
+ 				       u16 logical_partid);
+ int mpam_prepare_partid_entries(struct mpam_component *comp,
+ 				const u16 *logical_partids, size_t nr_partids);
++int mpam_configure_pending_partid(struct mpam_component *comp,
++				  u16 logical_partid, u16 root_partid);
++int mpam_commit_partid(struct mpam_component *comp, u16 logical_partid);
++void mpam_finish_partid(struct mpam_component *comp, u16 logical_partid);
++int mpam_abort_partid(struct mpam_component *comp, u16 logical_partid,
++		      u16 root_partid);
++int mpam_release_partid(struct mpam_component *comp, u16 logical_partid,
++			u16 root_partid);
  
  int mpam_msmon_read(struct mpam_component *comp, struct mon_cfg *ctx,
  		    enum mpam_device_features, u64 *val);
