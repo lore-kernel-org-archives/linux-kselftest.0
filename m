@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.199.235.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148631;
-	b=vQa3dsp4+8z1VkIInKFQKchu/bzY+v7jRryaoD9wEcpPt3r9Jn7ry6wx1DryxE4i6K3y
-	 1c/7ifVYKkckjus4uIAw45bGCi/O1fzrqc4tTghQw8UzCPbKH+mI/ZbFIkndU7cxxcVWV
-	 k8V8OSjmYqoiln14jGqztHh7S/maSG2CHZeDve1pL0zxiGvpUQaXWZtOkqM3JaJuwoUAk
-	 p/bHuiOgfb/86VZCvXVk5vO4cRkhDqaD3ola9sUULGKSwo0GJu0EZxuXCe+JLiN9bYzfC
-	 SiCGItVZATmw53tcays0Il84+MOgoEgVgmcPgOoYbcp3nl8iqvDmym3RXMvvbfea6aw==
+	t=1796148684;
+	b=dIG7TKFalV4mMhxYTlA7cJGUblrsVK056WdyAvR7m+FGt5i6Jp+vJtUV/ms53rEZTwqe
+	 T+D4nlXS/RvTh+cNSfBDYk8Z/UNBZMbQ3o3sSSGnJGa5Rtau9x7e6Ya7Ylry+jsfOX9d0
+	 5oMoOBnP774HcKGsvM5j27GEwE0V3Rm0jxoXsDY+LF9PcIldELCsN0NpeQgYppfuBfr/c
+	 i6FvBRwtxQfO4SugP1W7Wszjlmv50IC+FEaRCax0SwnKlCl6sfuwXzV2FF5gdqBHsLB7S
+	 ZuczvXJ5roQaNOySPYFcqunBqwDDaBiOV7UR08OBArwhlb9/NBkAfbopoaFcXWZfs7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148631;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=0MNyNtPaSVRMfD6bkPhOM2FuPmY8j2w/+NNWG7s99vo=;
-	b=xfcWMV9J5S3UgESlfFQwRdbj7tUyaWULAXic/1/+gKadxuFojDkD40OwVxZNmLITjGyg
-	 ilsXRVjw33pdZfs6D3Ix6AIV0Lb/fDw19L27q+ijEfOlKQOK0NF4NoXSByD5lg00//U3c
-	 /RmkRfFCYXAV4H4nAIO/8LIt7I9MUfmuDWyeYodr+G8a9DH7Y1aG0/gFBFtStqcjh6SNa
-	 Vze/HeUozBfvQlvp8dY/ZblCwKCJY9uiMr69VI2drg5Rf2yaZOD3Gl9Z0AG4Iz8dv9c0y
-	 f7CU9ZqC9xyxd7ZgHrvAb4wi+GjJ0uQ7JQ9Cwd3vKM/4ayC0+p8rW6JgA/bopEZa+tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148684;
+	h=DMARC-Filter:Received:Received:DKIM-Filter:DKIM-Signature:
+	 X-Virus-Scanned:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=temTQ4AtEgdHrzxWoKWX/z3YnTKySKi8uudCBKZ7nQs=;
+	b=AMwpAfQasd0z01sKDpiHvp0EQCtBezBkldsRgjVVDJ2YRGjjwit9nlc3X54CWCJe7rJZ
+	 vy9iUrvkaV3/bGdZyLv5DEWaqvep+tHBsxI1tDFJSR3H30RfA7xmfascb0PqdYWxx5UsG
+	 QWpr2Gyr9aaZFePzc3SYtewIS8xZJJhgj2pOAe6OquRUCA4/u2UcKkn/H6uRTFGo3yVzo
+	 5N5FZUrXTkhF/N5ssWnw8jEZrQidaiacWXazJM8qZXBQS4qvUFJDkQo+RhjOc3MyxvaP6
+	 JafDHc5/rE7hAs/qNdqRREkiSRjKqwliHk4giDrZmISQdfWh3GqQlQhuJSDZOKTWh+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8ubjlaF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cirad.fr;
+	spf=pass smtp.mailfrom=cirad.fr;
+	dkim=pass header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=lmKM449z;
+	arc=none smtp.remote-ip=194.199.235.221
+Received: from retz.cirad.fr (retz.cirad.fr [194.199.235.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A575606A335;
-	Tue,  1 Dec 2026 18:10:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A98B7606A31A
+	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 18:11:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A98B7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cirad.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cirad.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8ubjlaF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF3E11F00926;
-	Tue,  1 Dec 2026 18:10:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796148631;
-	bh=0MNyNtPaSVRMfD6bkPhOM2FuPmY8j2w/+NNWG7s99vo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=L8ubjlaFg9e1T3Zh/XFLzNwCicVri8zutBsL5vXWPTQBZJOe8rVQi7mBeIdzD11sZ
-	 b8UaqqjKvY/VyYr4XtB4Axu7CnAMKX8sDKsNzhZWPj1kkLqn8b+5vzoTTo+a7stHqF
-	 EggFtHQWroua9afNnFO3XS95v4hI/J80QEkX+G5Jm3xDOdBwEopuuqtdK7esu9iaaw
-	 UNoFK7IhfiLA3Xp9eV/kkTa2hG+1Pb2dVWIFwMSm78KqGhd9JUGvNq9ika6UHZb/wk
-	 iRScAe/2zAsx2T7VZinm6MgIcss1kSkztlLMUIl/qZVwMi8s+cnjYUlzDJ8kcFoBZw
-	 RC8YHl3D7wxvQ==
-Subject:
- Re: [PATCH net-next v2 3/4] selftests: drv-net: add a kperf stream test
-From: netdev-bot+sashiko@kernel.org
-To: sdf.kernel@gmail.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
- edumazet@kernel.org, shuah@kernel.org, sdf@fomichev.me, bjorn@kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Tue, 01 Dec 2026 18:10:30 +0000
-Message-ID: <179614863027.3146.1700516544609872670@kernel.org>
-In-Reply-To: <20261130174609.314114-4-sdf.kernel@gmail.com>
-References: <20261130174609.314114-4-sdf.kernel@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=lmKM449z
+Received: from retz.cirad.fr (localhost [127.0.0.1])
+	by retz.cirad.fr (Postfix) with ESMTPS id 5A2CB20D4CBC;
+	Tue,  1 Dec 2026 19:11:22 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+	by retz.cirad.fr (Postfix) with ESMTP id 37E2820D4CB6;
+	Tue,  1 Dec 2026 19:11:22 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr 37E2820D4CB6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
+	s=573E3878-7916-11F1-BF4B-F68474317960; t=1796148682;
+	bh=temTQ4AtEgdHrzxWoKWX/z3YnTKySKi8uudCBKZ7nQs=;
+	h=From:To:Date:Message-ID:MIME-Version;
+	b=lmKM449zuRAYsK2+CLmUtaX1t7FVz1tC/+7XO/pAg4SEM4eaXG0l/OtUj3v0HjirQ
+	 3o+vXyPHQ0PBcv4Cm+jugFdvRPab33QT3/PYq04uZYvznifWcYO5KNKG17ZLP1476h
+	 zKLF0SE7GGwxVx7462Zs14zntQvXDMvn+eOSPOCoUH05EWHL4HDpa3nNnhXuYgzrm+
+	 OB/UfIaFTPYJkg4QzPmHkcmZRvmr3hqVfwbm0q0XTXx0HjBK+xo/AeLIUcO3Bj8XiT
+	 yYDCS9EdmzuDHfgyXud7Fb6YuILt4PugZz3LdSRH4Ql8De+tFW9yP7SM+e5M97Phj+
+	 Aj7Sn/zgvDPnw==
+X-Virus-Scanned: amavis at retz.cirad.fr
+Received: from retz.cirad.fr ([127.0.0.1])
+ by localhost (retz.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
+ id Ho70RKmtko0S; Tue,  1 Dec 2026 19:11:22 +0100 (CET)
+Received: from localhost.localdomain (78-196-243-100.subs.proxad.net [78.196.243.100])
+	by retz.cirad.fr (Postfix) with ESMTPSA id 9E83020D4CBC;
+	Tue,  1 Dec 2026 19:11:21 +0100 (CET)
+From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>
+To: Christian Sagstetter <christian.sagstetter@gmail.com>
+Cc: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
+	Shuah Khan <shuah@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-kselftest@vger.kernel.org,
+	linux-riscv@lists.infradead.org
+Subject: Re: [PATCH] selftests: riscv: Check that hwprobe clears the value of unknown keys
+Date: Tue,  1 Dec 2026 19:10:45 +0100
+Message-ID: <20261201181104.1436476-3-frederic.mahe@cirad.fr>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261130225324.1375872-1-christian.sagstetter@gmail.com>
+References: <20261130225324.1375872-1-christian.sagstetter@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -64,132 +83,14 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hi Christian,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Tested on a Banana Pi BPI-F3 (SpacemiT K1), v7.4-rc5: the test passes.
+Testing done with the help of Claude (AI assistant).
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI-F3
 
-- [Medium] The "zerocopy" variant of tcp() in stream.py adds "--msg-
-  zerocopy" and "--zerocopy-rx".
-- [Low] The commit message for stream.py says it measures one TCP
-  connection "with the same settings as devmem.py otherwise".
-
---
-
-selftests: drv-net: add a kperf stream test
-
-This adds stream.py, a drv-net perf selftest that uses kperf to measure
-the throughput of a single TCP connection. It has two variants: plain
-copy, and MSG_ZEROCOPY on the sender with TCP_ZEROCOPY_RECEIVE on the
-receiver.
-
-> Add stream.py, which measures the throughput of one TCP connection with
-> kperf, with the same settings as devmem.py otherwise: once over copying
-> sockets, and once with MSG_ZEROCOPY on the sender and
-> TCP_ZEROCOPY_RECEIVE on the receiver.
-
-[Severity: Low]
-Is "with the same settings as devmem.py otherwise" accurate?
-
-The two tests share the kperf client options: --time 15, the 64 MiB read
-and write sizes, --pin-off 4 and --validate no.
-
-devmem.py's kperf() also sets up the device before it measures:
-
-tools/testing/selftests/drivers/net/perf/devmem.py:kperf() {
-    ...
-    _enable_hw_gro(cfg)
-    ...
-        "tcp-data-split": "enabled",
-    ...
-        config["hds-thresh"] = 0
-    defer(ethnl.rings_set, restore)
-    ethnl.rings_set(config)
-    ...
-        "--num-rx-queues", "4",
-    ...
-}
-
-stream.py's tcp() does none of this, so it runs with the driver's
-default GRO, HDS and RSS settings. The message only mentions the change
-from 4 connections to 1.
-
-Could the message say that the device-level setup also differs? Then the
-stream.py and devmem.py numbers wouldn't be read as directly comparable.
-
-> diff --git a/tools/testing/selftests/drivers/net/perf/stream.py b/tools/testing/selftests/drivers/net/perf/stream.py
-> new file mode 100755
-> index 0000000000000..4ed9d64dfa320
-> --- /dev/null
-> +++ b/tools/testing/selftests/drivers/net/perf/stream.py
-> @@ -0,0 +1,40 @@
-
-[ ... ]
-
-> +@ksft_variants([
-> +    KsftNamedVariant("copy", []),
-> +    KsftNamedVariant("zerocopy", ["--msg-zerocopy", "--zerocopy-rx"]),
-> +])
-> +def tcp(cfg, mode_args) -> None:
-> +    """Measure the throughput of one TCP connection."""
-> +    stream_args = [
-
-[ ... ]
-
-> +    with KperfRunner(cfg) as runner:
-> +        result = runner.run(stream_args)
-> +
-> +    ksft_metric("throughput", result.target_throughput, goal="higher")
-
-[Severity: Medium]
-Does the zerocopy variant actually exercise TCP_ZEROCOPY_RECEIVE on a
-device with default settings?
-
-The variant only adds kperf flags. On the kernel side, can_map_frag()
-only maps full-page frags at offset 0:
-
-net/ipv4/tcp.c:can_map_frag() {
-    ...
-	if (skb_frag_size(frag) != PAGE_SIZE || skb_frag_off(frag))
-		return false;
-    ...
-}
-
-NICs normally produce frags like that only with header-data split and an
-MTU large enough for page-sized payloads. stream.py sets neither.
-devmem.py at least enables tcp-data-split.
-
-With no HDS and a 1500 MTU, every payload frag fails can_map_frag().
-tcp_zerocopy_receive() then maps nothing, and the receiver copies the
-data instead.
-
-Nothing here checks whether zerocopy happened. KperfRunner.parse() in
-drivers/net/lib/py/kperf.py only extracts throughput, rate and latency:
-
-        return KperfResult(sum(throughput["Source"]),
-                           sum(throughput["Target"]), **rr)
-
-tcp() then reports only the throughput metric.
-
-Can the "zerocopy" result come from the copy receive path and still be
-labelled zerocopy? If so, a loss of TCP_ZEROCOPY_RECEIVE, or a
-regression in it, would not show up in this sub-case.
-
-If kperf fails instead of falling back when nothing can be mapped,
-wouldn't this variant fail on most default setups?
-
-Would it make sense to enable HDS (and possibly raise the MTU) for this
-variant? Another option is to check that pages were actually mapped, or
-that SO_EE_CODE_ZEROCOPY_COPIED was not reported.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130174609.314114-1-sdf.kernel%40gmail.com
+Fr=C3=A9d=C3=A9ric
