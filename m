@@ -1,64 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.230
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796106884;
-	b=oNBZwJ8LHi2MUFVJQwYTqcSx+zDkWQiC++6Y1aHN8LcHvGTISHhP60Y1hEIsWAeAsMXG
-	 YIFqPylGM7MzhTaAANgO+ceM8aPjITqaIsunAObheeFcc2fIEh5g8Lbi8qtSx1GMqkURp
-	 vERArwhFQSmpCps3zGcrq/WplxS3ygUJBCYIa1l5/rATckgzrB/NRce1ilD7A1Yv1+7zi
-	 6MDN/h6jhzoZgqvP9cYHP0gv6MRIjXEPVCRn3V4Tyfcik04QskC6rN/zZ0vvmxo5m5scf
-	 lk9jNAbNlzLeMbZ58ukcqr9fh7J1lyXZ+ggMJkRQ3iOXkkEUe5bIFnQPCgfSSUNYZfw==
+	t=1796106922;
+	b=Lk8R66IposopCMB0hSioUGPdPmo1Nn1K9Svu5aFqwXh14hQMd3GPyCC0XcIEZAQ57RcJ
+	 g/rTbtGJxiofGRVXTuiACL+nL0W8GfzD4W5mC5rD0+Df4Mt2z8ubD4QSE7TBmHKSarJco
+	 oTtULRI3loFUuoDq3wKrYFBfPJdxOckPL566xO+ZgFOz2JmZ4dbdP9H1voL/uh+hvdiTK
+	 VvW+gStdcFmHtwOVQggeOvOzYTk7uTS0uAlRwTE6887VhUQtLaZrZqwsKRX8wI04jNi7E
+	 Hmt6y0pjkXkNKoSoYebevLPPmfsMv/Bb6sqCD/+MnDBsIKDvXpwUSGmpAcHnBNMThVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796106884;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=bWphHXIVbn51puYHOfwn3HzCGF+U1toAk1mA8tJpIuqOGqLrdLmwveEc9GnaxyYQdBnm
-	 IeZWxFwndbg7QFA6Jyc3VNd3rDvCcrkUhlCmoQlGVB+nmAM1yiP7g0ezAhykEJS6MIXbC
-	 Tv4py3i0AdaiYG0vyH5shh0YrqICY85QIkrj33MK0PUfRbK8LKIbcBWnD1Bg+gT1T5ei8
-	 fmO+QJW/pFpg2K1HtCBDqJCyrNfWflQmhP324UVWM5eIMuXylSIPp9utx2KU7Op41E9A8
-	 KG0ofkJ4xD8SO6XOr082ImJoa6fvH67LQ1d+9UZAEhHK9DvJzmEZ5yjDPufJCUZNf7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106922;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8OTAkDTAikCHDe0yD/WkbUHWrDsVm0ZAYeilK9NsgsQ=;
+	b=1Zx1kC+RKZIWkp3ob99nKHlfO+XKoPHXi2/jKDJ1O7nmEJcGIdJ71Q6lU6ZjbnJBXLzP
+	 goRAJXzSY1do/aGF9c3qzfSbgVZSaw6fngZExHxi6sPOFSUlXxuEH3yRHUGNy7qvV50PD
+	 xJUdL7tc4qSxAFlgcBJkl3o3+6f9voMJSQd7XTyMM3BD9X7ZHq3gbRtlMXoL46/WoyzYz
+	 kyytHa+S9PjTEqGV9LelPiyt9e8vNWj+HSKvLC/TL0NQG65gBTq9nQdmbfxlWgfMVHD9M
+	 3K5czKSBmmzqYaEDBA37M8ZZ/Sp+Mcegf3y7BCpKs7ZUDMxc9ZhgJgGZeH3fFna3iqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ5rFcRt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XzzJrBzQ;
+	arc=none smtp.remote-ip=95.215.58.230
+Received: from mta1.migadu.com (out-230.mta1.migadu.com [95.215.58.230])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE938606A31A;
-	Tue,  1 Dec 2026 06:34:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE659606A339
+	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 06:35:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE659606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ5rFcRt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91D141F000C1;
-	Tue,  1 Dec 2026 06:34:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796106884;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gQ5rFcRtHe3VBGTiPRpXmEzts7SgwJAhBmBPTb/meNw/NxQPAeqBHUw/oMWgpTUN5
-	 we4RdOM4QL19NP3W2ZMWrhyvgbJLG4lzVpMLZeptMl7BmN8iKFee3jn9c82ECdi5wg
-	 kvgZz2QMM7IjWhtsvrH44YD8wkgKwCnj/bZl2RtureuEJxgS1fEsxkBM3aa07wtd8u
-	 UTZZ05vMyGxYeqysRVe/2QZHOBg/v4PbxuoU1amWw7zZJc+1gCPNE8WOzr+lf3SqHZ
-	 nyfJsy5z4QAWuQ5HXB1rCvGdyBUaKgvWv8nYXU8TbdfY9KXxVXtVHuAsumSGYbO24N
-	 LYfNYf/grDZMg==
-From: netdev-bot+sinfo@kernel.org
-To: Hangbin Liu <hangbin.liu@linux.dev>
-Cc: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Tonghao Zhang <tonghao@bamaicloud.com>,
- Nikolay Aleksandrov <razor@blackwall.org>, Shuah Khan <shuah@kernel.org>,
- "jiangjiehua (A)" <jiangjiehua1@huawei.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH net v2 0/3] bonding: ignore updelay when no active links
- for broadcast mode
-Date: Tue, 01 Dec 2026 06:34:43 +0000
-Message-ID: <179610688311.3305.7238715495391461982@kernel.org>
-In-Reply-To: <20261201-bond_broadcast_updelay-v2-0-969e1844f2c4@kylinos.cn>
-References: <20261201-bond_broadcast_updelay-v2-0-969e1844f2c4@kylinos.cn>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XzzJrBzQ
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=8OTAkDTAikCHDe0yD/WkbUHWrDsVm0ZAYeilK9NsgsQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796106919; v=1; x=1796711719;
+ b=XzzJrBzQcO2tPgd4JdQ5THKZdvG79MyLZT8+xKgTc7Mk25+BGSUynalT8Q6IP205wzPtH2Rv
+ Z9JxQDleHeoEQjAF8GOyoGv+u85SKfw98GXWt/IZpOVwFfvH+7S33130akABh12IivNmzWm77aQ
+ inTmKwy+/jM9cXM+ujMMcJU0=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ee6bc510102f8f40;
+	Tue, 01 Dec 2026 06:35:17 +0000
+X-Mizu-Trace-ID: ee6bc510102f8f40
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: alexei.starovoitov@gmail.com
+Cc: daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	emil@etsalapatis.com,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH bpf-next v2] selftests/bpf: Use unsigned loop counter in test_buddy_alloc_free
+Date: Mon, 30 Nov 2026 22:35:08 -0800
+Message-ID: <20261201063508.51277-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <DN93LPR1X2QA.39YLUWPCTW4F1@gmail.com>
+References: <DN93LPR1X2QA.39YLUWPCTW4F1@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -68,22 +72,15 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+Hi Alexei,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+On Tue, Dec 01, 2026 at 04:06 AM Alexei Starovoitov wrote:
+> The answer is the same as in June. Pls upgrade clang.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+I have upgraded to clang 22, and the build is fine without this patch.
+Please drop it.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Thanks,
+George
