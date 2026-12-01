@@ -1,47 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114941;
-	b=kxdQb3bX1OzwS/f5Q/y5OPdBxPNED+qqg0BquxMn8zd4euArCEVuOFdCl4QWuhMXrFHM
-	 vFHvtLMIrffGdzcozl06cwD4By0BLNWY30Yo7HzlnMW/ZtXxsuFornGb6cfIXOwHC9JzG
-	 o5iFxmXLBt7FR77Xm9gOj6y/abBWOGcePFjVkGbCmhjnTEKOkLNCUx9sinAmrU/flX/mP
-	 qnSzVvq5KO1+otAyv9wujygXP5QhjFS2C4+Jb8rHjucCLjTWxOeQHZ6+/irhwZ+KbfGhQ
-	 8MSkvuxLWYAq3qSyIqcbdZxq1D1gmeLLbWKwKtTrXTdCJMze70nYLmyvKxGUvqGmLng==
+	t=1796116003;
+	b=Mnsf54yFmnvNxHAO7tTv9Z8Az3bNX47vg41QgIN+Emunyg1y73KjfmMac5M2jWXkDtMj
+	 26wAsirsEphISwyasdBl0ZP2XJZMN2SbO+2riA4qBTc5yEcm8DrUmZ8JUDjN8eiqD2Ifu
+	 M7UNPn4bqLCaKYNSWBA+b5hd/J5a6gn9DS0srVteANNpFAkvO1+VG7fKn4kW+5qcSPEEE
+	 jyInimgUHJEVtHKvnG2/uPCoUiZsfp7WV8mdCRlw7g3KH5p4sl3y9M31WRC3Nuj9VOOOu
+	 V1Q+6Q9fzrfvOvljZwGuqsUQLnrvPVf+aQWQSYf5R/sWjkXPO+pDF8RwipDoam//NAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114941;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:From:To:Cc:References:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=aS7TeQM97Lpg1uL4wkBEii51wEmXh7Lt9qf+IKhcVUk=;
-	b=ICeqMvU7ZwMV6oHGglNFUV8iRcyrtRZeHN7eMgYQz0sk3FqypWlJ3RxosfOrqsApxaAN
-	 RhKDHTRFqDkQKMAtxpDc3NIofxpre3S6sfUr+5XoJQWQyBDs7IksyvggZgrihAeA6QvZ7
-	 VVM1u/2cTA7MfZp0fhqrsEMHBLAt7HWZZYatKEKPecsPl8JaoVR2kyyVTkSAsj2k8kMwS
-	 /VYi5wfWjCnomvOThvnFpDLHFlWVXnKS8+zleaa4+LUiHu3eIjk3h1HCqEclMsKxlX0zw
-	 1rLmGWlfJrk4XM/7MylSMetG2i5SNc0PqcVTfJUpIJkh+kdkHLcvq4W1QLs20gBuvWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116003;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Gd474KIc5BbpgIP1z2jc2Z9+wmYBfJXVqRIvlnqo7tM=;
+	b=oaB8EpVeP7c1ST9gpOBvk6OFumOnY5GBQtl6vgTzbyhyJvZScX4B9VHPe7Y2VgiJr7TX
+	 0AZj07uMAw3tbpmA1NM+qzuRLIawJCo+pt1MkiFW1LaNwwzwU/Sev4oZpWpcbfEQeRMlh
+	 kRnGJrrpjKoZU2OE9w0Weuh6zdBdBYJ8FnvcSj9OmbRZGffYQb5nsiH7rcZGXD31685sy
+	 tVgh+67l9HkJqawbx0cQsAQgORPEtVrJ/BQsP+O6NSXKG3LZNbxY/Iq3Eak+mtabuTEim
+	 Mo/tL86LwtKyRKTOPwqTyndY/WHuFGb7yEFV2a2n/UVkGxjtMeHZmr8eaHt4cr5KpFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I04H2FOi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMHzxgDr;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE12606A32E;
-	Tue,  1 Dec 2026 08:49:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F12606A31A
+	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 09:06:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3F12606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I04H2FOi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9D541F000C1;
-	Tue,  1 Dec 2026 08:48:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796114940;
-	bh=aS7TeQM97Lpg1uL4wkBEii51wEmXh7Lt9qf+IKhcVUk=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=I04H2FOik76Mhb79KfZ4CUdS0tXSABna2MhqsW7cKWPSDxYxL7gNlCzxJW5l9lbtG
-	 eZf1WYKAYfLru/dwT+4g9zsOtQqmjr+lsxzTVH7rtpX+LFReZsJb+rOzxaXgsV1pvt
-	 U62iRXStw3hkoQXbS5VRkv80LP3fFjptrW3LkgJTvCriPJvE9I67uRLkePh+xZb0xO
-	 9Q6VyoX6Cf3rlnH7nTWM8IpLdlaMocrd1nM5KoJJ+AinNBQrzupc+bkQUZQZeS9JLk
-	 yFFTjtnTGMT9GxxcrqUAYDL+pYECwZcodoKL5ihLCXHKLLguu+seQi+pLvK6pvUfMi
-	 nVpsrPbgPVhGg==
-Message-ID: <34c66d15-bb8b-4f64-88ce-16a09a35b4e1@kernel.org>
-Date: Tue, 1 Dec 2026 09:48:54 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMHzxgDr
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386c336eab8so8876134eec.0
+        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 01:06:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796116002; x=1796720802; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Gd474KIc5BbpgIP1z2jc2Z9+wmYBfJXVqRIvlnqo7tM=;
+        b=iMHzxgDrUkz2Cho3NaJojpf4pv+sF0TBiIWXIWgCOAF2qdtSevXG+vuNVs5xYU3y+q
+         EN0jgkN3HGKyi82fNMS6LfSAfqTontloctmhG29vYAr8Vnga0Yx6XyeBHrX1W80HXa4P
+         j96zUPku9UTv2gu96TFXZ60HDJfTP6Ua3q4rv5EOSeqGz1PuoMmFy28Phfr865p5THjO
+         A4736anAKezPELP/ygzVIYXOpHUXh5aiD7SXilCLUdQwsy+e7hpXleqQTV8MmXsEX125
+         N0Ex+z9jgNYM9kUPm4UqJaamTWGLeYYZnyYtijW2tSpNIh206eGIdABJ2oTm2EdAR09D
+         98CQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796116002; x=1796720802;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Gd474KIc5BbpgIP1z2jc2Z9+wmYBfJXVqRIvlnqo7tM=;
+        b=XheKNuwJIZoNjLBNDw+dQOCSqoEAQbUjqBga4suO9FEHDAtC+kqHDnY1+hRv3KqOjN
+         yzgmCxQexcDp2gKCQNFZJ5kxaytv/DfaURNNyJTCW1UHrhlj1bmPn1j2nlXV5FQ+KA2e
+         up7vU4FZwkdlCW4wEfDEgNVdKYL1wew3IiRH3QmzY5iVB9DtdcWvOBeYKWMShhh7nOaF
+         KVLurM2AUSd8J4KuZ/PAPQ1VHEYwXyc56qUrg4zVY9iu/MZ0cTanoJI6PrGyFCOKQzn5
+         6kmvXq6NLBSGfCmQj2k1JFD7331j+oShf1je8SLe+sd34VV7dTCsLA3qnIjrLaYovP3z
+         pVXw==
+X-Forwarded-Encrypted: i=1; AL+hErGCtvUqRvecvsV+cMDCPpKysE8cUfs3hfE6ZEs7CiUeXGi9cI+hdOYuzqm/wNSv0p6iQgpyUUp4OF9mk3aBOJg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+7b0JIDyLSU9/WIZevLUOGtrtSiV60r8IP/XmXxgzjY6+F1YU8
+	N/nndEHWVDhyiluQvYRGHYPVMEGhKX+IMAovePdaZt4M0+NS6RbEyZ8k
+X-Gm-Gg: AZFdTZcPjN1P8hU8xpqjAu3U8Ffyrp51Pk16OPZ6tU/S6A+Q+NjrolTsqCBLudpKMWS
+	47L/BaY5U0Qz8jQvPnqI5wHjhoEvHluxoV3X2y0LyYblj4qnbBDEZzN+B/++uke4N35tdNC1Byg
+	0kN1aTXKGESbzDzIVP18n2+y4zrR20yLHB2ozin/uUxKWHRmkJPwn+LedB9zG6Mhx6/HqdCC4oh
+	6v+9ramnf8eQJ3jvl1mwX7phoDwPJ2C4dYffLTtTyEWxwCOTn3jQvJEsGdG+2ysjq5XQKHVZK2M
+	NoDSi4cpRkXRD0FlN2/B69nO8+BEoxvH851SmmqXDhzfGc+6jka578Ab4bRN5uTA6gVzsiucT4I
+	gNEL5x3ofUZ6cc9fEFGFLcA272wp9WNtGU80zTO2AKX2Gwy7u2hjE2MIsP+UJZM6EUw/SSqI6OM
+	IqUtj0DadP40ruvNXhdwXbCQ6yWMz657QfCxxA6vdDyeVaq6d3K5BpHy6XhmSACRNgt4e+sSZUc
+	qijyWy62yb5O0HOvQ9Dhqdg5TV8xeg+WyQHWl9nTt20IymxxHyeNUTBGLMzYA4MP8BNlXLGnp11
+	a0vAxp5dA1e6yjgYkavYcVNo/Ah+gL+fNZ29W2NKRGU=
+X-Received: by 2002:a05:701b:4213:10b0:185:6c8c:d860 with SMTP id a92af1059eb24-1b5568aac8emr34877200c88.5.1796116001570;
+        Tue, 01 Dec 2026 01:06:41 -0800 (PST)
+Received: from 10-86-27-207.ban-spse ([165.204.217.251])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5568592adsm81253704c88.15.2026.12.01.01.06.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 01:06:41 -0800 (PST)
+From: Gokul K <gokul02k@gmail.com>
+To: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	kvm@vger.kernel.org
+Cc: Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	Peter Gonda <pgonda@google.com>,
+	Jing Zhang <jingzhangos@google.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] KVM: selftests: Fix three leaked resources
+Date: Tue,  1 Dec 2026 14:36:29 +0530
+Message-ID: <20261201090632.2482795-1-gokul02k@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,98 +99,39 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v5 00/12] amt: add an IPv6 outer transport
-Content-Language: fr
-From: Matthieu Baerts <matttbe@kernel.org>
-To: Omar Ramadan <omar@blockcast.net>
-Cc: Taehee Yoo <ap420073@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Shuah Khan <shuah@kernel.org>, Simon Horman <horms@kernel.org>,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, Willem de Bruijn <willemb@google.com>
-References: <20261130064249.1874523-1-omar@blockcast.net>
- <9454d280-d0b0-4474-897a-4625c6312dee@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <9454d280-d0b0-4474-897a-4625c6312dee@kernel.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Omar,
+Three resource leaks found while auditing the selftests, all on paths
+that run normally rather than on error paths.
 
-On 30/11/2026 18:27, Matthieu Baerts wrote:
-> Hi Omar,
-> 
-> On 30/11/2026 07:42, Omar Ramadan wrote:
-> 
-> (...)
-> 
->> The iproute2 support is a separate iproute2-next patch, now at v2:
->> https://lore.kernel.org/netdev/20261126004258.2133805-iproute2-omar@blockcast.net/
->> The selftests skip when iproute2 or the kernel lacks the attributes.
-> Thank you for that. Please next time also include a patch in this series
-> with the update of the UAPI headers: this patch can be removed after the
-> sync, but at least it is easier to test your modifications while the
-> kernel modifications are still WIP.
-> 
-> @net maintainers: the CI should now stop skipping the new tests.
+Patches 1 and 2 are both /dev/sev descriptors. The first is the one that
+matters: every SEV VM opens /dev/sev into vm->arch.sev_fd and nothing
+ever closes it, because x86 never provided a kvm_arch_vm_release(). arm64 is the only architecture
+that overrides that hook today. The second is sev_init2_tests.c opening
+the device once per KVM_SEV_INIT2 ioctl and keeping none of them.
 
-It looks like the new tests are very unstable on the CI side:
+Patch 3 is unrelated to SEV: kvm_binary_stats_test.c loses the id string
+when the kernel reports no stats descriptors.
 
-https://netdev.bots.linux.dev/contest.html?remote=virt-net&executor=vmksft-net&test=amt-v6-sh
-https://netdev.bots.linux.dev/contest.html?remote=virt-net-dbg&executor=vmksft-net-dbg&test=amt-v6-sh
+Compile-tested and run on an AMD host without SEV, so patches 1 and 2
+are compile-tested only - the paths they touch need an SEV-capable
+machine. kvm_binary_stats_test passes 4/4 before and after patch 3. Nine
+x86 selftests were run with and without patch 1, which touches the
+library every x86 test links, and gave identical results:
+set_memory_region_test and x86/state_test fail both ways, as this host's
+kernel is older than the tree, and x86/kvm_clock_test skips.
 
-Please have a look and fix this.
+Gokul K (3):
+  KVM: selftests: Close /dev/sev when an SEV VM is released
+  KVM: selftests: Close the SEV fd opened for each KVM_SEV_INIT2 ioctl
+  KVM: selftests: Free the stats id string when no stats are defined
 
-pw-bot: cr
+ tools/testing/selftests/kvm/kvm_binary_stats_test.c | 1 +
+ tools/testing/selftests/kvm/lib/x86/processor.c     | 6 ++++++
+ tools/testing/selftests/kvm/x86/sev_init2_tests.c   | 5 ++++-
+ 3 files changed, 11 insertions(+), 1 deletion(-)
 
-(side note: you might need to tell your LLM to avoid long/useless
-comments, and very long descriptions in the changelog, commit message,
-cover letter, etc. → straight to the point, and comments only when needed)
+-- 
+2.51.0
 
-Cheers,
-Matt
+
