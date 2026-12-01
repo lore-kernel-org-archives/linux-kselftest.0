@@ -1,60 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.208
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107587;
-	b=lkx/Mcc7EzYtXKLRCcNRlcE8T3lS4R2E6Nux+VPulxRoVouZAfAyT4KnJqaixjLr7Sl+
-	 tpAXPtdF2LY2YNU6U0rGfYeRjtqqL5Km927N1Wpjse19hdYm+Y0+NjrfTdZNeZ6eutL2l
-	 X8coBLHnJh8Z5LqyfQbJ3bz40cJwulHHR12VivNjRbDbRlqyp9R2otAmO/aFOofkY+u4a
-	 60wB3dBZkRCKooZfq9o4qXyLXiNh92JNZuaMcQ8Jq/Bw2i8sxRfoem8YPfHRXJgABvDf3
-	 LDp/crOmUvDobvFI1GAY3oKs4rl2aDxY7W6HT+6Z4R/wE7YdkkFuWZeqvw10gh/wRcw==
+	t=1796108669;
+	b=xqIqLYHGKWMuIX1rn2eKhrAROJYN23ji9xb2CQ207AQK5IenO0A7At1dxzRzqGXXPRqI
+	 vN48ECpQZvmL3Ff+Hsvcwlbh1u0p256zzYwRj7JFmzpIQrwaOBafC5tgTx/zG3ieP1Q9z
+	 DWSlAMf0/mfXPzbsJiH9fXKpP0qQZvsLGA78R70NYlntNIgqfAz4XgmoAwbf78Lh1e0i5
+	 pbefW2n2NB5IpIsufyDr4xdccD1oUVzUe28KnIRJvHnxM3VoPqkNlRuQFYVqd002gvvhG
+	 Eop5pBjakW6aGA8rnpbHcAmDxEMW0TSGyaAnRvHYRAHiBbQ3m4khNx79d7jfa/OqVUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107587;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=JRW/hi6pFxgu4cGwEU4hlIi2CVmr9JlGubzQMoZ1WcI=;
-	b=pBagmhR51VCG74pMgCm2TV+iqJ72EiPrVjIYo/Xaf0qUcDF4PUzymvaYPC5rewwl3/jP
-	 QAibfy21MNQLVNKUuPEAVf8E6gNrNQEIEk7Co6H/rjA5ObIRHBpkfGMb/6pPe173TAWfB
-	 giUhPckWXc/WLfWbMJ548Sbz9roEQ0x3jLqY4DKDzf1zSE4iR+4V3XlRvDOcInEpcPQeP
-	 +CJyJGNnsc1NS1wgITHpe91MpTXu9L+uqBTadb27DVeaowsZfr66vBTnXksAjGEYRUK71
-	 1mpzK94RE87WjuT3ByYzvJqXPm6vShmEaQ34RWR0JRva+MpoOVcm9/UW3Tb86DGrjPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796108669;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8CwY2DpXKzAPFUkFoCyLlEVi7w2pVmbGuVPBvk6BLng=;
+	b=MX1t5mXRdVh8YgPuPKI/b/Pxqz444zks/danQGdfyi6r4M1CXr5RERCUkoq561BBuQWm
+	 tHMNBiTJ+mPlFqzQucjmbI4FaWfembaqtO1uWuFtJVSwEv7OtOvycfFDFX/p2avbPsq09
+	 Akl+PNIb72jmHmwSZn74XI7Cu5c3t8RshERuVAdaWYUqNNWbwLjmRtGP6ynqyxvRj0GUB
+	 h6I/uLmGw33f0RYIAZGnuNzS2lldFPfvakLRFM/p2c9QdReKB5eUTDTwUCDKvBV0kTer3
+	 EyrUWqQ63l/HIsqQTZACdCTOjn4oQZUWoyvBsFL40eqsiWTUnacjiZa5I05oCf5swMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFt21PIp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Zhd+weiF;
+	arc=none smtp.remote-ip=91.218.175.208
+Received: from mta0.migadu.com (out-208.mta0.migadu.com [91.218.175.208])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8BA606A69D;
-	Tue,  1 Dec 2026 06:46:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3874A606A320
+	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 07:04:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3874A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFt21PIp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E3241F00A21;
-	Tue,  1 Dec 2026 06:46:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796107587;
-	bh=JRW/hi6pFxgu4cGwEU4hlIi2CVmr9JlGubzQMoZ1WcI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GFt21PIpUsSr39AB0LS67f3ztGvdb9tRex5b2fv6ZlK/aWhdER3wNm+9DxnpCO0/P
-	 SmXdCDXkEwBxL1gq8sahMiSGYAcVFFpUtSjFCaVkfmpX7XY3Gid93BLtz8xB+sbARn
-	 30wVmHNqLc3bTyrgZHZxrNt54FkL8ygmfIwu5T39QbARFVFPGPRKf5J7KU/kkwmhCP
-	 4H3HGN6oGAp5vQTwftPdITPo0pvbZmevh4Sf1CzwHbxYoBYaqCTx5Qs0X4qyXCo9Vo
-	 i+jZVqqU99cym5YpmA0XyKxpxIF0S3SAKw8qT7+YLo87Ba7jGSRWR2ofl0o/nM8oWY
-	 nCK2avsnh5m5g==
-Subject: Re: [PATCH net-next v5 12/12] selftests: net: add amt_gw_v6.sh for
- the IPv6 netlink attributes
-From: netdev-bot+sashiko@kernel.org
-To: omar@blockcast.net
-Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, willemb@google.com
-Date: Tue, 01 Dec 2026 06:46:25 +0000
-Message-ID: <179610758587.3146.15824857978778400410@kernel.org>
-In-Reply-To: <20261130064249.1874523-13-omar@blockcast.net>
-References: <20261130064249.1874523-13-omar@blockcast.net>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Zhd+weiF
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=kj5Bo+uAZvFJZgLAtTuwHsT5pieEf5u27mu9hS4uBXY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796108665; v=1; x=1796713465;
+ b=Zhd+weiFijyoGuFjskMQ3qwyggU2bLTcL733WprMhNLfdmEwtlkPF1M861hs805f77n8xEUc
+ 5YZJghP3rK9QbxjPqv9hIuUiHPBc4LipCjgI2TgJJlUjpsikn6bHgVwjQMnXuNk2YkhIWq4p64X
+ mMbwH6NOyf69g2K3aa4gYcmo=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id e537ee8a2394bf38;
+	Tue, 01 Dec 2026 07:04:25 +0000
+X-Mizu-Trace-ID: e537ee8a2394bf38
+X-Migadu-Flow: FLOW_OUT
+From: xu.xin@linux.dev
+To: ndokutovich@gmail.com
+Cc: akpm@linux-foundation.org,
+	david@kernel.org,
+	liam@infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org,
+	mhocko@suse.com,
+	rppt@kernel.org,
+	shuah@kernel.org,
+	vbabka@kernel.org,
+	Xu Xin <xu.xin@linux.dev>
+Subject: Re: [PATCH v3 1/3] selftests/mm: add a probe for FOLL_FORCE writes through /proc/self/mem
+Date: Tue,  1 Dec 2026 15:04:05 +0800
+Message-Id: <20261201070405.516855-1-xu.xin@linux.dev>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261130173950.41003-2-ndokutovich@gmail.com>
+References: <20261130173950.41003-2-ndokutovich@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -64,180 +75,127 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+> A write through /proc/self/mem into a mapping that is not writable is
+> performed by the kernel as a forced write.  Since commit
+> 41e8149c8892 ("proc: add config & param to block forcing mem writes")
+> such a write is refused with -EIO unless the writing task is tracing the
+> target task, the kernel was built with
+> CONFIG_PROC_MEM_ALWAYS_FORCE, or it was booted with
+> proc_mem.force_override=always.  Commit 599bbba5a36f ("proc: make
+> PROC_MEM_FORCE_PTRACE the Kconfig default") made the refusal the default,
+> so it is the common case on distribution kernels.
+> 
+> Commit a3907a3169d0 ("selftests/mm: specify requirement for
+> PROC_MEM_ALWAYS_FORCE=y") set CONFIG_PROC_MEM_ALWAYS_FORCE=y in mm/config
+> for dedicated selftest builds.  That fragment is merged into the kernel
+> configuration only when it is requested, so it does not cover a test
+> binary run against a distribution kernel.
+> 
+> Add a helper that reports whether such a write is permitted.  The
+> permission is a property of the kernel and the calling task, not of the
+> mapping, so the helper probes a read-only mapping, caches a decisive
+> answer and takes no protection argument.  A refused forced write
+> transfers zero bytes and mem_rw() reports it as -EIO; any other
+> zero-byte remote access reports the same, so -EIO can indicate a refusal
+> but does not prove one.  Only the two decisive results are cached; an
+> inconclusive probe returns true and is not cached, leaving a real fault
+> to fail the test.
+> 
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+> ---
+>  tools/testing/selftests/mm/vm_util.c | 47 ++++++++++++++++++++++++++++
+>  tools/testing/selftests/mm/vm_util.h | 17 ++++++++++
+>  2 files changed, 64 insertions(+)
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+LGTM.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Reviewed-by: Xu Xin (vivo) <xu.xin@linux.dev>
 
-- [Medium] Four rejection cases in amt_gw_v6.sh only test the kernel rule
-  they are named after if iproute2 sends an unspecified or multicast…
-- [Low] probe_v6_gateway() in amt_gw_v6.sh also skips on any probe-
-  creation error containing "Operation not supported" (line 70).
-
---
-
-selftests: net: add amt_gw_v6.sh for the IPv6 netlink attributes
-
-This adds a netlink-only selftest for the AMT IPv6 attributes
-IFLA_AMT_LOCAL_IP6 and IFLA_AMT_DISCOVERY_IP6. It checks that IPv6 and
-IPv4 gateways and relays read back correctly through amt_fill_info(). It
-also checks that each new link-creation rule rejects bad input with the
-expected extack message, and a probe skips the test when iproute2 or the
-kernel lacks IPv6 AMT support.
-
-> diff --git a/tools/testing/selftests/net/amt_gw_v6.sh b/tools/testing/selftests/net/amt_gw_v6.sh
-> new file mode 100755
-> index 0000000000000..f44e95051b74f
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/amt_gw_v6.sh
-> @@ -0,0 +1,221 @@
-
-[ ... ]
-
-> +	if ! add_amt amtprobe mode gateway local "$V6_LOCAL" \
-> +	     discovery "$V6_DISC"; then
-> +		case "$ADD_ERR" in
-
-[ ... ]
-
-> +		*"Local attribute is required"*|*"expected rather than"*|\
-> +		*"IPv6 support is disabled"*|*"Unknown device type"*|\
-> +		*"Operation not supported"*)
-> +			echo "SKIP: no IPv6 AMT support: $ADD_ERR"
-> +			exit "$ksft_skip"
-> +			;;
-> +		esac
-> +		echo "FAIL: cannot create an IPv6 gateway: $ADD_ERR"
-> +		exit "$ksft_fail"
-
-[Severity: Low]
-
-Is the "Operation not supported" pattern in probe_v6_gateway() intended?
-The commit message lists the probe's skip conditions one by one and then
-says:
-
-  "Any other failure to create the probe link is a FAIL."
-
-"Operation not supported" is not in that list.
-
-When amt is missing, __rtnl_newlink() already sets an extack, and the
-script matches that message separately:
-
-net/core/rtnetlink.c:__rtnl_newlink() {
-    ...
-	if (!ops) {
-		NL_SET_ERR_MSG(extack, "Unknown device type");
-		return -EOPNOTSUPP;
-	}
-    ...
-}
-
-With an iproute2 that supports extended ACK, the strerror match mostly
-catches an EOPNOTSUPP that has no extack message. One example is a netdev
-notifier failing during register_netdevice() or netdev_upper_dev_link()
-in amt_newlink().
-
-This is unlikely on a dummy device in a fresh netns. Still, wouldn't such
-a create failure become a SKIP instead of a FAIL? You could either drop
-the pattern or list it in the commit message.
-
-[ ... ]
-
-> +expect_reject()
-> +{
-> +	local desc=$1 want=$2; shift 2
+> 
+> diff --git a/tools/testing/selftests/mm/vm_util.c b/tools/testing/selftests/mm/vm_util.c
+> index 515031b8283d..5ccf1e2e7ec9 100644
+> --- a/tools/testing/selftests/mm/vm_util.c
+> +++ b/tools/testing/selftests/mm/vm_util.c
+> @@ -1119,3 +1119,50 @@ void shm_limits_prepare(unsigned long length)
+>  		shmall = val;
+>  	}
+>  }
 > +
-> +	RET=0
-> +	add_amt amtbad "$@"
-> +	check_fail $? "link was created but should have been rejected"
-> +	ip -n "$GW" link del amtbad 2>/dev/null
-> +	grep -qi -- "$want" <<< "$ADD_ERR"
-> +	check_err $? "rejected for the wrong reason: $ADD_ERR"
-> +	log_test "$desc"
+> +bool proc_mem_force_write_allowed(void)
+> +{
+> +	static int allowed = -1;
+> +	const size_t pagesize = getpagesize();
+> +	ssize_t ret;
+> +	char data = 1;
+> +	char *mem;
+> +	int fd;
+> +
+> +	if (allowed >= 0)
+> +		return allowed;
+> +
+> +	mem = mmap(NULL, pagesize, PROT_READ, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+> +	if (mem == MAP_FAILED)
+> +		return true;
+> +
+> +	fd = open("/proc/self/mem", O_RDWR);
+> +	if (fd < 0) {
+> +		munmap(mem, pagesize);
+> +		return true;
+> +	}
+> +
+> +	if (lseek(fd, (off_t)(uintptr_t)mem, SEEK_SET) == (off_t)-1) {
+> +		close(fd);
+> +		munmap(mem, pagesize);
+> +		return true;
+> +	}
+> +
+> +	ret = write(fd, &data, 1);
+> +	if (ret < 0)
+> +		ret = -errno;
+> +	close(fd);
+> +	munmap(mem, pagesize);
+> +
+> +	/*
+> +	 * A refused forced write transfers zero bytes and mem_rw() reports
+> +	 * that as -EIO, but any other zero-byte remote access reports the
+> +	 * same.  Cache only the two decisive results and leave anything else
+> +	 * to the test.
+> +	 */
+> +	if (ret != 1 && ret != -EIO)
+> +		return true;
+> +
+> +	allowed = (ret == 1);
+> +	return allowed;
 > +}
-
-[ ... ]
-
-> +expect_reject "unspecified v6 local is rejected" \
-> +	"Invalid Local IPv6" \
-> +	mode relay local ::
-
-[ ... ]
-
-> +expect_reject "multicast v6 local is rejected" \
-> +	"Invalid Local IPv6" \
-> +	mode relay local ff02::1
-> +expect_reject "multicast v6 discovery is rejected" \
-> +	"must be unicast" \
-> +	mode gateway local "$V6_LOCAL" discovery ff02::1
-
-[ ... ]
-
-> +expect_reject "unspecified v6 discovery is rejected" \
-> +	"must be unicast" \
-> +	mode gateway local "$V6_LOCAL" discovery ::
-
-[Severity: Medium]
-
-Do these four cases only work if iproute2 passes :: or a multicast
-address to the kernel unchanged?
-
-expect_reject() passes only if ADD_ERR contains the kernel's extack text.
-amt_newlink() is the only source of "Invalid Local IPv6 address" and
-"discovery must be unicast". It emits them only when IFLA_AMT_LOCAL_IP6
-or IFLA_AMT_DISCOVERY_IP6 actually reaches the kernel.
-
-The existing iproute2 amt parser follows the vxlan pattern and filters
-these addresses itself:
-
-  - It rejects multicast addresses through is_addrtype_inet_not_multi(),
-    with invarg("invalid local address") or
-    invarg("invalid discovery address").
-  - It adds the attribute only when is_addrtype_inet_not_unspec() holds,
-    so :: is quietly left out.
-
-Suppose the IPv6-capable iproute2 keeps that filtering. Then:
-
-  local ff02::1, discovery ff02::1
-    fail with iproute2's own message
-
-  local ::
-    the attribute is left out and amt_validate() reports:
-
-drivers/net/amt.c:amt_validate() {
-    ...
-	if (!data[IFLA_AMT_LOCAL_IP] && !data[IFLA_AMT_LOCAL_IP6]) {
-		NL_SET_ERR_MSG_MOD(extack, "Local attribute is required");
-    ...
-}
-
-  discovery ::
-    amt_validate() reports "Discovery attribute of the local family is
-    required"
-
-None of these messages match the grep in expect_reject(). Each case
-would report "rejected for the wrong reason" and fail on a correct
-kernel. The kernel's unspecified and multicast checks would never run.
-
-The IPv6 iproute2 changes are not in this tree, so I could not confirm
-whether they keep the filtering.
-
-The commit message says the test checks:
-
-  "an unspecified, loopback, multicast or IPv4-mapped IPv6 local or
-  discovery address."
-
-It names only three cases that iproute2 "cannot express". Could the
-commit message or the script say which iproute2 behaviour these cases
-need? Another option is to skip them when the error comes from iproute2
-or from the missing-attribute path.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130064249.1874523-1-omar%40blockcast.net
+> diff --git a/tools/testing/selftests/mm/vm_util.h b/tools/testing/selftests/mm/vm_util.h
+> index b5d59729d432..0a1af711e0f3 100644
+> --- a/tools/testing/selftests/mm/vm_util.h
+> +++ b/tools/testing/selftests/mm/vm_util.h
+> @@ -68,6 +68,23 @@ static inline void force_read_pages(char *addr, unsigned int nr_pages,
+>  
+>  bool detect_huge_zeropage(void);
+>  
+> +/*
+> + * Whether a write through /proc/self/mem into a mapping that is not
+> + * writable is permitted.  The kernel performs such a write as a forced
+> + * (FOLL_FORCE) write.  The answer depends on the kernel configuration,
+> + * the boot parameters and whether the writing task traces the target,
+> + * not on the mapping, so a decisive result is cached after one probe.
+> + * This holds for the self probe only: another target or a policy that
+> + * could change during the run would not be safe to cache.
+> + *
+> + * A successful write returns true; -EIO returns false, although -EIO can
+> + * also mean another zero-byte remote access and so indicates a refusal
+> + * without proving one.  Any other result is inconclusive: the probe
+> + * returns true and caches nothing, so the test runs and reports its own
+> + * failure instead of skipping.
+> + */
+> +bool proc_mem_force_write_allowed(void);
+> +
+>  /*
+>   * Plan 9 FS has bugs (at least on QEMU) where certain operations fail with
+>   * ENOENT on unlinked files. See
+> -- 
+> 2.43.0
