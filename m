@@ -1,75 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796084214;
-	b=JsTNS7JVCzEahUlgtRkUI6dxyoox39bQX9DbINDD/zk+aAxPX2sqmmLtu64qxgcWw5B+
-	 OelOZDKMLf2lMKqafhAXZeA0cziNmIjUDQYuRP11/DgRzWqg6w3+KEN1KsK1lAPtJF+ks
-	 qJxms+sbbYCJkzTDvkWyg0uL4R+DipksvQhEcNIlxSCN27I7bHsosdCTYwZAduBxGBn3M
-	 Soltcs0F5ja54v0VNVDAU4DLXku4FOKvfvaAtg7K3WT3OvzBSoLXWCYwY6fNR14uHzbpI
-	 uXwPnBTd6HfTtoFw+IPjApZjieKYCh6d4BPtPwrzLlyMJxh3FJO6enc/bMei1VnOULQ==
+	t=1796085311;
+	b=pQZQstnRavJVhRhTEIKd75+Em59gvvCr5IPIEc8w89+pvsyX1XPHhgKZDt8JaLjrMvWZ
+	 MtVvmM/SQVgWXOJ5oMYphJhXcmAMmBCMDtR+tMqjiitcxWvCaQHIpNU9K8diOws48PXhz
+	 N11Ay3TgLNlamhs/OHaZHYyV/6TPGeA9AnZYjA1sKjKSx8qoPLvPIfiiSrx+Gbo+jMwJa
+	 JRmzNTC2R7tcDz7LrcUvAouUglUtX+fXXHLoDgOnW+1MYvEStOTzuJ9dWKffECTrdEAP+
+	 CsMU0Y/TTbrr2pfl2LHKlQP3Itpb4MISX4lW0FWi70odQ38zQnw0uHmcLi9q4nOX1oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796084214;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=y1l+NmmhA95HJM7wTiyC4E1skCgkqpTRzPQduzA0goc=;
-	b=he8DjnxtRZvDBmSilu3EIxcRgT6vAZyJ6rnGwht13u0YeeEddni/19LWveJ+AIfjq4+T
-	 trwdcFDenvcF2aZKQnbqCG0wgj7TvtI5bnu42ButsXAH79axd4onh5m2LAuK4b0vMGuve
-	 ovazW+5mdBs+8gbv9rNIwBVipLBJzubZgEnS6/Cka7E8euHQAOQ3SlwDvfByRPtjFb9Wh
-	 CT9GdC2Ei60l4GybLoRsa8JHDsAk6pzRiyw3ed2LBi/RO4I7tm/KW9NiQMGWfuK9GhbGh
-	 wXpYU9evluQ7IgNff8rxu/WoPTOfg3DqbwM/30G0MxEFpRnbWP2UKP78i0V3h2ClK+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085311;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=bxMItI+pnc+Qx9pUzWVIooOD4FdCdL85Yydk279dOqc=;
+	b=cpknX2OXka0LbML3UAcU6QRFSgAve2hqLyZidJywD0H/uL0WVXf5p4J2m9HWMPaftEyx
+	 sv7a6X7FWAuN2tLzYtE2bbDOONJkL4DerSeCiC9lQUUR5Yv+dzGZX8n9OH0oifOq12yD4
+	 zRcBtUcgk9hZ7QH4tk+WNaAcsLOa641GBwXdBxMlvUm/AcAajPlJdPFd0tnaREYhvztvH
+	 kIY8zJ2YRoTJooudKVOeB5ip2sILkMj17s8n8s/9dyFt3oy9Ytna2TaZPEaIoBIv4MiQU
+	 rJzxuUBnOUSI5vwMPR1vx1PB9bGBz217VcVUyiegWdphW1zCLQbms8JPR9q9zEDG6kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kwl26BjU;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="RvebpbA/";
+	arc=none smtp.remote-ip=195.10.208.40
+Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39943606A329
-	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 00:16:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39943606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB33606A325;
+	Tue,  1 Dec 2026 00:35:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB33606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kwl26BjU
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-57ce46ad0c1so11419241b6e.2
-        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 16:16:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796084213; x=1796689013; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y1l+NmmhA95HJM7wTiyC4E1skCgkqpTRzPQduzA0goc=;
-        b=kwl26BjUqzm2qEZWToCplWQqsvhIz3XPXatofzxkS3+LvMw8r4w7LEhSGx77QmpZBb
-         sSqLBXeHJqEFVIvhy0kyMM9z/3u5OhSViimPcobtBItzwdlW4aC2who1pAlpZF/Wqt9V
-         LjUrJiu/ZMmoScASUg5f9v31UIU2xypsiYWwfBAQuen9A8wRFTKpV67cpYmcow0izulA
-         vzp07Ht6furJBrwumGLdA/uTYfcqOkv0eCvG8VNCCAVSFDMEC7SxKpgvuMj32+N9t0LD
-         ABL8plcrLi6/15EjgLSXdBa13zseTWQXDKI4whM7hAep3q4HiQ7tC19ona0A6/wH5Fqw
-         4tlw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796084213; x=1796689013;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=y1l+NmmhA95HJM7wTiyC4E1skCgkqpTRzPQduzA0goc=;
-        b=1vXsy0RrKAOtvZO0H2zIFAi2p8fexmzIkTNCTAPUO9XcFHEq/K9KgXGc9q/ogD5XAb
-         FdUZG+IgM5EnMe2nXQeQ364MHHnRU8IqOLSYVUziqGksVMpZiYeDveSrr3/E7rSW7qG8
-         4P6BxpfK0pSphcXUDe7pXb7Q08eN4+A3hvqwToWrCzaJTozQYULSg8/TlpU8+2eX/Uek
-         wxK2cCS+GsKqqvdnQ3y91AvhA842luccIoQAwqirqxgmxIhGsyUrP8sUFAOe84XtKxGX
-         IN3pD4zHpcuSOU2Lh1sd2d1ro8rBUuz9wG0mZzDuY1MKW7p8LIK9JuPk23ud0Mi4NOUf
-         4TdA==
-X-Forwarded-Encrypted: i=1; AL+hErEFIuiINNNRDyTEPmHwcnCNvQDkmYZRhQ8vCGkOhVRdCYhF1/gAMlTEwlLGulbUC7BhDT+WfSMvrn7BZzrygRc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9aWn2kbe57rIx3EtA6D5VTw32P5Nph3xACl5m03fT0hpfHSqPu
-	WnhtcD2Oj/C8XjrVe4VNt8nte7Kb9UwNZdwYqYRP96ewqkEn6Neh7jHvKdAKDCF7p55rAkObyGg
-	g6EijrvnzSiTSqPK4bpE6AzZauQ==
-X-Received: from iocow4-n2.prod.google.com ([2002:a05:6602:c5c4:20b0:9c4:bd6e:a838])
- (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:151f:b0:576:b73b:f273 with SMTP id 5614622812f47-57a0a404fcfmr36448512b6e.21.1796084212742;
- Mon, 30 Nov 2026 16:16:52 -0800 (PST)
-Date: Tue,  1 Dec 2026 00:16:01 +0000
-In-Reply-To: <6a874faa-04d0-4c8f-aa23-2a80fa1fa379@linaro.org>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=RvebpbA/
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jdhk12jMDzFqXl;
+	Tue, 01 Dec 2026 01:35:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796085305;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bxMItI+pnc+Qx9pUzWVIooOD4FdCdL85Yydk279dOqc=;
+	b=RvebpbA/Vs1AewWdK0NYTCqSr+219PqgEeciHaujqxShXeGsi5MS27DWUDUx97z0TAb3gY
+	4GV3Yo8M2my2fIj/seLWDTzhzEzxIBKk96hdCRFXIMk/ufraE+qPSI3gxndOvoWBVuPGOB
+	QIDZMPWDDLcB6IIyW3v2LCWFN7YZ6Z+BVgRvoY1FQNVqOzdosPPvXOowGZfbkq2eLXU6R4
+	XKD/4zhUegHuG+jXNmvNYPXid0omWT+1pT0/nq1yhOHKS1/j4bBxSfsp2+JlM/phiXQx1d
+	iz5/gigS+F9eWpD9fseWgj7pFlQ+xcnWLSttppIVwtNBl3M3qJrvYntinQaQgQ==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: Omar Ramadan <omar@blockcast.net>
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	Taehee Yoo <ap420073@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	michael.chan@broadcom.com,
+	pavan.chebbi@broadcom.com,
+	saeedm@nvidia.com,
+	leon@kernel.org,
+	tariqt@nvidia.com,
+	mbloch@nvidia.com,
+	brett.creeley@amd.com,
+	sgoutham@marvell.com,
+	anthony.l.nguyen@intel.com,
+	przemyslaw.kitszel@intel.com,
+	intel-wired-lan@lists.osuosl.org,
+	Ido Schimmel <idosch@nvidia.com>,
+	Satish Kharat <satishkh@cisco.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Subject: Re: [RFC PATCH net-next 0/9] amt: relay replication offload provider contract (RFC, not for merge, seeking a provider)
+Date: Tue,  1 Dec 2026 01:34:47 +0100
+Message-ID: <20261201003458.3731956-1-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261107184437.2783174-1-omar@blockcast.net>
+References: <20261107184437.2783174-1-omar@blockcast.net>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,37 +98,105 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261119185215.632334-1-coltonlewis@google.com> <6a874faa-04d0-4c8f-aa23-2a80fa1fa379@linaro.org>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201001651.930488-1-coltonlewis@google.com>
-Subject: Re: [PATCH v10 00/33] ARM64 PMU Partitioning
-From: Colton Lewis <coltonlewis@google.com>
-To: James Clark <james.clark@linaro.org>
-Cc: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
-	Oliver Upton <oupton@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, Russell King <linux@armlinux.org.uk>, 
-	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Alexandru Elisei <alexandru.elisei@arm.com>, 
-	Mingwei Zhang <mizhang@google.com>, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: 4jdhk12jMDzFqXl
 
-James Clark <james.clark@linaro.org> writes:
-
-> Tested-by: James Clark <james.clark@linaro.org>
->
-> Re-tested some of the old bugs and ran the Perf tests on a partitioned
-> guest on Orion O6 and N1SDP boards. Also tested some basic Perf commands
-> in a nested guest using your QEMU patches on the FVP.
->
-> Had a quick scan through the patches and LGTM. I'm impressed you managed
-> to get the sashiko comments down to just one for such a big patchset.
-
-Thanks for the testing and the compliment James!
+Hi Omar,=0D
+=0D
+On Sat, Nov 07, 2026 at 06:44:28PM +0000, Omar Ramadan wrote:=0D
+> This is an RFC and is NOT for merge. We are posting it to find a=0D
+> provider: a Linux-attached device (DPU, SmartNIC, switch ASIC or P4=0D
+> target) whose driver would implement the contract below. We will not=0D
+> post a for-merge version until one in-tree driver with a named=0D
+> maintainer implements it, [...]=0D
+=0D
+Per-patch comments are in the replies to each patch. Summary here.=0D
+=0D
+I built your amt-offload-rfc-v1 branch: W=3D1 is clean, and the amt KUnit=0D
+suite passes 29/29 under KASAN and lockdep, with IPV6=3Dy and =3Dn.=0D
+amt_offload.sh was not run, because it needs your unreleased iproute2 (?)=0D
+patch.=0D
+=0D
+Series-level points:=0D
+=0D
+- The series does not apply to net-next, so it got no automated review:=0D
+  Sashiko skipped it [1], and NIPA can't build or test it. Reviewers=0D
+  have to rebuild your base by hand. Could you please post the prerequisite=
+s=0D
+  first, or rebase onto net-next?=0D
+=0D
+- The contract fixes a lot of policy in the core for an interface with=0D
+  no users: per-packet generations, epochs, an op budget, ENOSPC=0D
+  hysteresis, timeout/flush/replay, and an unimplemented ingress path.=0D
+  Most of the bugs below live in that policy. I'd shrink it to=0D
+  "member added/removed" notifications plus an offloaded state, and=0D
+  leave retry and capacity decisions to the driver...if that makes=0D
+  sense.=0D
+=0D
+- The performance section measures an unposted change on a 6.18=0D
+  out-of-tree driver...Technically it tells us nothing about this series,=0D
+  so it can probably go.=0D
+=0D
+> 1. This RFC registers providers in a registry keyed by the lower=0D
+>    netdev and adds nothing to struct net_device or net_device_ops.=0D
+>    Once a real driver exists, would you rather see a struct net_device=0D
+>    field or an ndo instead?=0D
+=0D
+I think an ops pointer in struct net_device under IS_ENABLED(CONFIG_AMT),=0D
+like macsec_ops, xfrmdev_ops and tlsdev_ops, would do.=0D
+That removes the registry, the -EEXIST case, the registration lost on a=0D
+netns move (see 1/9 and 2/9), and the provider's link dependency on amt.ko.=
+=0D
+=0D
+> 2. Is netdevsim the right home for the reference provider, given it=0D
+>    has no ingress classifier to simulate and so can only exercise the=0D
+>    TX path?=0D
+=0D
+As a test vehicle next to a real driver, yes - it makes ense, and opt-in=0D
+per device (see 7/9). On its own it only validates a contract shaped around=
+ it.=0D
+=0D
+> 3. Is an in-kernel provider contract for a single tunnel driver=0D
+>    acceptable at all, or would you want it expressed through an=0D
+>    existing offload framework? We did not find one that models=0D
+>    one-to-N unicast replication with per-destination encapsulation.=0D
+=0D
+TC flower with N tunnel_key + mirred actions is one-to-N replication=0D
+with per-destination encap, and it is offloaded through flow_offload=0D
+today.=0D
+VXLAN head-end replication with MDB offload via switchdev is=0D
+another "close" model.=0D
+=0D
+Please explain in the cover letter why neither fits.=0D
+=0D
+The possible gap I see is that AMT tunnels aren't netdevs and AMT isn't=0D
+a known encap type, but that should be argued, not assumed?=0D
+=0D
+> 4. The per-relay offload state and counters are exposed in a sysfs=0D
+>    offload/ group on the amt device for this RFC. We expect to move=0D
+>    them to netlink (link xstats) for a for-merge version, and would=0D
+>    like guidance on that.=0D
+=0D
+As per your statement, I agree you should go netlink only:=0D
+- the mode as an attribute with a policy range;=0D
+- bound state and path as read-only attributes in fill_info;=0D
+- counters through IFLA_STATS_LINK_XSTATS;=0D
+- hardware counters through IFLA_STATS_LINK_OFFLOAD_XSTATS;=0D
+- provider health and capacity through the driver's own devlink.=0D
+=0D
+No sysfs group and no module parameters should be required at that=0D
+point.=0D
+=0D
+Please also describe the attributes in=0D
+Documentation/netlink/specs/rt-link.yaml: a linkinfo-amt-attrs set and=0D
+an "amt" entry in linkinfo-data-msg, as ovpn and the other link kinds=0D
+have. amt has no entry there today, while with one, YNL can create and=0D
+inspect relays, and the selftest doesn't have to wait for iproute2=0D
+(see 5/9 and 8/9).=0D
+=0D
+[1] https://sashiko.dev/#/patchset/20261107184437.2783174-1-omar%40blockcas=
+t.net=0D
+=0D
+Best Regards,=0D
+Antonio=0D
