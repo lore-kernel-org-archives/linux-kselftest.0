@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107583;
-	b=iL39l4GeFH1yt6U+FpulBuQ1TInHJ5Cw6iQanMWdtGRh/tlJk5pMpAjEpomH7lsZOWOk
-	 KUiDxsx87zKyxdyP8o6jrJ+9fYfIA6U3Sf/PFK0MRXNXgiTXUGTllrDEOjyawXZ8hK746
-	 BOZdql879Se/mOLjbU7lFXK3Rb1Gm7djXTODEGXtwO7OQ7cXXb1+9bC7zMYKJJBmb2QWj
-	 w6mLegHKV2SJTL4XqS2nci4kkNFXrsDqk7L82QfKUc4GvrMKfLK/5tXxde81nShwDMuNr
-	 ihCzITmbVfrR2k46ysIurJ5F/wyCB/4Q4L8xDehhzVX6YtcP52vId5eEE/+Cb0c1nTA==
+	t=1796107585;
+	b=zWvId8v2ikB8XCrMXYnY2skDwaVERemsU602v9NaF0gG/c1fZoAQOAqCftK/jEMuUjTK
+	 WiQfag+yRYA5GO2HMfRM+8reTYRBN0A4TxZb7h+UzslZqO/RHyiyR24El4bObSbFlEZ7a
+	 tTL2/cTLuCUt5MGAnqj81o8D5RqwV3VZaQOb4XlCCK2ZxtC0KrcMGgmEomugw/8qWKSPs
+	 f4vf0A2a1dhk2LAM0w9n2WBFPySROXBzTkFkm02pp53MksEzqyV5TiYLduGTMzYN68YDd
+	 W1uYKd3mHXfPO4U3GzDakSApNurJ7k6cwepjrUnsjksekkvSvMxiJdEHUcImzKXgQpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107585;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=PsfLW2R8BwUpbmb+5MUJ2f9ipVeqQhashcO3GZbuFGc=;
-	b=FBwh4BPpjcaoCCiRvEBlYnrl8x/n70tWDTMwqfSnYCe0dd7k1raLpg9l7SPOTn5Dzsv6
-	 jgGJmM89WN7Ey6nI+27DiNB9EnGeleEKV8tnZsnuZBgrs0zgGek+xQfMJ+e1ADkFB5KxW
-	 OjWlipfqfHZshIpQvMzJJbvfE6R0J8S/ihf70xhyMfMi+DM+R3O62oCPjtHHPEW8Wj4J8
-	 a5h7KP6RLs2NBSb87ptg85d7A4gHBu452/b3FBpK1LE1ZfYBc5CnTxKCB24nfPicSrdhJ
-	 Ia5sn7IzUAM8uELKn2lIwNFQZXDC//EVeGkxIjbb1RCYCi8D3a/bJ9Gldq5vX3wG7xw==
+	bh=CODcADl0U6Av0ZfaLM+Jw0yTB2O7KgfzizrbSd9zM5U=;
+	b=s/BHQMBbgyqxaSNtKVO0NGy9T41M/eSpBXHQ3s1Yz/UuUaBEUKS8ggnDVyRTKyc83TP1
+	 ac13g51seO42uO7E25jMwoHNTMXpHh6AjKgwNmnRRB5Arm2Kj6FjMAlk8bKWojJ53FjfV
+	 g77Jl5+eXmkjJ5eGjaHBasf+wtEtUsgRbqsJjYRQpggcHphntD7Kgxw5+Ry+h7WqXHHg2
+	 wAXj73Q6Df9TsvCSM2PCHBZ8Xkn1KMaxmA3NJjY7HbnTj98YeYQGtfMJzZHx6vBLCTd3X
+	 sPs7/NHzDiT7cGqCCtohh9NOJYeocBz6BtX/ePdOK6+DU/gWeDj1Mj8D7BMWYtLDAQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=THcNzifv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MUFQZPQI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD43F606A6A1;
-	Tue,  1 Dec 2026 06:46:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57CA2606A688;
+	Tue,  1 Dec 2026 06:46:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=THcNzifv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 730DB1F00919;
-	Tue,  1 Dec 2026 06:46:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MUFQZPQI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66C441F00930;
+	Tue,  1 Dec 2026 06:46:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796107583;
-	bh=PsfLW2R8BwUpbmb+5MUJ2f9ipVeqQhashcO3GZbuFGc=;
+	s=k20260515; t=1796107585;
+	bh=CODcADl0U6Av0ZfaLM+Jw0yTB2O7KgfzizrbSd9zM5U=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=THcNzifvys3f40FeBcHv9xnFXY1TZVG+7ni6tb6Ng16GagTQmclyxXSZay3NQFw72
-	 Dvb2nWd0GmZf2t6uD/YS8yVsKQgc7bl2TwyONtMyukDSRvshKA96xCKqnTaux705lF
-	 hjqO3VLkY5BMkvBZoy68pE+NvEqorjCiSUJmZ5W9IuprmBGUYZneGVEi3tHKejeD3i
-	 AK6vncPmt/7lbuhnF/13v9MIGvksmg8OWthIleDXuwUlR5lK5atSSLZp75+e1EeR15
-	 SUZIRAY1q/bhy4yRUD4QorKyLTcBjpnVcKpB6QWYkf0uwx11oYgWvYzPVJVInvxE0H
-	 scmLarpgvK6Cg==
-Subject: Re: [PATCH net-next v5 08/12] amt: receive the AMT gateway control
- plane over IPv6
+	b=MUFQZPQII8VMywhVF+Tqw76EgQz1ez9OWJ1qEu0gR0TcK+n/Ju++RK2p1kAhmaZfc
+	 a+kW7vaG9Vr1AEsW+Mn78f6cs14En/NaITqD+PWR8nGSda9QytSBkxKuicC73gNFPk
+	 osyHdKRy/L8wai4XOC+uJOXE+8ZWEZyvVB3uhq5dCN0ug21zVa8/QiRvaT9XDf31mg
+	 TjdeDFthYe7vUvA4b+v509uKitruw9qcAcZYm9/ksRtWvFJP82aJoMBWVakTpR/o1A
+	 bPctY/LfyIcWMlMNRNFux/zQNJ0xAKC+/s5GxPZdu5x7OW1io/mZ16R7jFpXKZiGKN
+	 lNPWhvXeKZxAQ==
+Subject: Re: [PATCH net-next v5 11/12] selftests: net: add amt_v6.sh for an
+ IPv6 outer transport
 From: netdev-bot+sashiko@kernel.org
 To: omar@blockcast.net
 Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
  horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org, willemb@google.com
-Date: Tue, 01 Dec 2026 06:46:21 +0000
-Message-ID: <179610758198.3146.6656245343534391357@kernel.org>
-In-Reply-To: <20261130064249.1874523-9-omar@blockcast.net>
-References: <20261130064249.1874523-9-omar@blockcast.net>
-X-sashiko-severity: High
+Date: Tue, 01 Dec 2026 06:46:23 +0000
+Message-ID: <179610758393.3146.1477119977377490689@kernel.org>
+In-Reply-To: <20261130064249.1874523-12-omar@blockcast.net>
+References: <20261130064249.1874523-12-omar@blockcast.net>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -65,10 +65,10 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 3
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,271 +76,187 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The relay's own-source filter in amt_rcv() only walks the
-  unicast list.
-- [Medium] The relay's new own-source drop in amt_rcv() calls
-  ipv6_chk_addr(amt->net, &saddr.ip6, NULL, 0).
-- [Medium] The relay's own-source check in amt_rcv() calls
-  ipv6_chk_addr(amt->net, &saddr.ip6, NULL, 0).
-- [Low] The commit message says this patch makes the IPv6 gateway control
-  plane work ("An IPv6 gateway now sends its Discovery, Request and…
-- [Low] Part of the commit message's case for the seqlock is that
-  remote_ipv6 "is read ... from amt_fill_info(), which no longer relies…
-- [Low] The block comment above amt_set_remote_ipv6()
-  (drivers/net/amt.c:857-861) says the learned relay address "is written…
+- [Medium] In tools/testing/selftests/net/amt_v6.sh, test_local_source()
+  takes `[ $((d1 - d0)) -ge 3 ]` (line 504) on amtr's rx_dropped as…
+- [Medium] In disc_answer() (line 371) and local_src_answers() (line
+  443), the tcpdump capture runs under `timeout 6`, which starts…
+- [Low] In amt_v6.sh, the main body runs `set -E` and `trap 'setup_fail
+  $LINENO' ERR` (lines 541-542, 546) around setup_topology().
 
 --
 
-amt: receive the AMT gateway control plane over IPv6
+selftests: net: add amt_v6.sh for an IPv6 outer transport
 
-This patch makes amt_rcv() and amt_advertisement_handler() handle an IPv6
-outer header. It publishes the learned IPv6 relay address under a new
-seqlock, and adds a relay-side drop for packets whose IPv6 source is one of
-the host's own addresses. It also lets an IPv6 gateway socket accept a zero
-UDP checksum, and only for Multicast Data.
+This adds amt_v6.sh, a variant of amt.sh that moves the AMT gateway<->relay
+link to IPv6 and adds more gateways on that link to exercise the per-/64
+tunnel cap. It also checks Packet Too Big handling, that Discoveries sent to
+ff02::1 or from the relay's own address get no answer, and that the gateway
+rediscovers the relay after down/up.
 
-> An IPv6 gateway now sends its Discovery, Request and Updates over IPv6,
-> but it cannot take the replies.
+> diff --git a/tools/testing/selftests/net/amt_v6.sh b/tools/testing/selftests/net/amt_v6.sh
+> new file mode 100755
+> index 0000000000000..8e080d60d5a46
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/amt_v6.sh
+> @@ -0,0 +1,564 @@
 
 [ ... ]
 
-> need no change. With this an IPv6 gateway discovers an IPv6 relay,
-> completes the Request, Query and Update exchange and receives multicast,
-> as an IPv4 gateway does.
+> +	SMCDIR=$(mktemp -d)
+> +	ip netns exec "$RELAY" smcrouted -P "$SMCDIR/pid" -u "$SMCDIR/sock"
+> +	slowwait 5 test -S "$SMCDIR/sock"
 
 [Severity: Low]
-Is this accurate at this point in the series? At this commit nothing
-assigns amt->local_ipv6, and amt_validate() still requires the IPv4 local
-attribute:
+Can this print false setup failures on a run that passes?
 
-drivers/net/amt.c:amt_validate() {
-    ...
-	if (!data[IFLA_AMT_LOCAL_IP]) {
-		NL_SET_ERR_MSG_ATTR(extack, data[IFLA_AMT_DISCOVERY_IP],
-				    "Local attribute is required");
-    ...
-}
+The main body runs setup_topology() with errtrace on and the ERR trap set:
 
-IFLA_AMT_LOCAL_IP6 and IFLA_AMT_DISCOVERY_IP6 don't exist yet, so amt_v6()
-is false for every device. None of the new IPv6 branches can run until the
-later "amt: add netlink attributes for an IPv6 outer transport" commit:
+    set -E
+    trap 'setup_fail $LINENO' ERR
 
-- the 24-byte Advertisement parse
-- the :: source drop
-- the relay's own-source drop
-- the zero-checksum handling in amt_rcv()
-- the use_udp6_rx_checksums change
+With set -E, command substitutions inherit the ERR trap. slowwait goes
+through loopy_wait() in lib.sh, which runs the probe like this:
 
-Earlier patches in the series say that amt_v6() is still false and nothing
-changes functionally. The next patch says no such device can be created
-until it lands. Could this message say the same, rather than describing
-the behaviour as already active?
+    if out=$("$@"); then
 
-> The IPv6 relay address needs more care than the IPv4 one. The
-> Advertisement handler, its only writer, runs from the event workqueue,
-> while it is read in softirq, on receive and on transmit, and from
-> amt_fill_info(), which no longer relies on RTNL.
+The if only suppresses the trap for the assignment in the parent shell.
+Inside the $(...) subshell, a failing test -S is an ordinary command, so the
+inherited trap fires. setup_fail then prints "FAIL: setup failed at line N"
+to stderr and exits only that subshell.
+
+smcrouted creates its socket after it daemonizes, so the first polls usually
+fail. Each failed poll prints a false FAIL line, even though setup succeeds
+and the exit status does not change.
+
+Could this wait run outside the ERR trap, or without set -E?
+
+> +	ip netns exec "$RELAY" smcroutectl -u "$SMCDIR/sock" \
+> +		a relay_src 172.17.0.2 239.0.0.1 amtr
 
 [ ... ]
 
-> and amt_dev_stop(), so a gateway that is taken down and up again neither
-> accepts traffic from its previous relay's IPv6 address nor keeps
-> reporting it.
-
-[Severity: Low]
-Does amt_fill_info() read remote_ipv6 at this commit? It seems to report
-only the IPv4 address:
-
-drivers/net/amt.c:amt_fill_info() {
-    ...
-	remote_ip = READ_ONCE(amt->remote_ip);
-	if (remote_ip)
-		if (nla_put_in_addr(skb, IFLA_AMT_REMOTE_IP, remote_ip))
-			goto nla_put_failure;
-    ...
-}
-
-IFLA_AMT_REMOTE_IP6 doesn't exist yet. The amt_fill_info() reader, and the
-"reporting" mentioned later, only arrive with the later netlink attributes
-commit. That commit does read the field through amt_get_remote_ipv6(), so
-the code ends up correct. The only problem is that this commit's message
-describes a reader that isn't there yet.
-
-> diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-> index 13cf36332b05f..eabb3c4074915 100644
-> --- a/drivers/net/amt.c
-> +++ b/drivers/net/amt.c
-
-[ ... ]
-
-> @@ -848,6 +854,61 @@ static int amt_send_ctrl_v6(struct amt_dev *amt, const struct in6_addr *saddr,
->  	return err;
->  }
->  
-> +/* The learned relay address is written by the event worker and read by the
-> + * softirq RX and TX paths. A struct in6_addr cannot be stored or loaded in
-> + * one access, so it is published under a seqlock, and every consumer takes
-> + * one snapshot per packet.
-> + */
-> +static void amt_set_remote_ipv6(struct amt_dev *amt,
-> +				const struct in6_addr *addr)
+> +disc_answer()
 > +{
-> +	write_seqlock_bh(&amt->remote_ipv6_lock);
-> +	amt->remote_ipv6 = *addr;
-> +	write_sequnlock_bh(&amt->remote_ipv6_lock);
+> +	local dst=$1 filter=$2 pid i rc cap
+> +	local to="UDP6-SENDTO:[$dst]:2268,sourceport=40000"
+> +
+> +	cap=$(mktemp)
+> +	ip netns exec "$GATEWAY" timeout 6 \
+> +		tcpdump -nni gw_relay -c 1 "$filter" > /dev/null 2> "$cap" &
+> +	pid=$!
+> +	# The capture is ready once tcpdump says it is listening. If it does
+> +	# not, whether it is gone or still starting, nothing it reports means
+> +	# anything.
+> +	for i in $(seq 50); do
+> +		grep -q "listening on" "$cap" && break
+> +		kill -0 "$pid" 2> /dev/null || break
+> +		sleep 0.1
+> +	done
+> +	if ! grep -q "listening on" "$cap"; then
+
+[ ... ]
+
+> +	wait "$pid"
+> +	case $? in
+> +	0) return "${rc:-0}" ;;
+> +	124) return "${rc:-1}" ;;
+> +	*) return 2 ;;
+> +	esac
 > +}
 
+[Severity: Medium]
+Does the capture always last long enough to cover the sends?
+
+The timeout 6 clock starts when tcpdump is launched. The readiness loop can
+take 5 s or more of wall time by itself: 50 iterations, each forking grep
+and sleep 0.1. The three sends with 0.5 s sleeps come after that.
+
+The readiness check only greps a file. It still passes if timeout has
+already killed tcpdump. In that case the Discoveries go out after the
+capture has ended, wait returns 124, and disc_answer() returns 1.
+
+test_mcast_discovery() then treats that as the expected result for ff02::1:
+
+    disc_answer ff02::1 "udp and src port 2268 and dst port 40000"
+    [ $? -eq 1 ]
+
+The commit message says:
+
+    The ff02::1 check accepts only "no reply", so a broken capture
+    cannot pass it.
+
+Is that still true when tcpdump reports listening late? The unicast positive
+control runs in a separate, earlier tcpdump instance, so it says nothing
+about this capture's window.
+
+local_src_answers() has the same overlap with its own timeout 6. If tcpdump
+is gone before the sends, this gives 0 with status 0:
+
+    ANSWERS=$(grep -c "UDP" "$cap")
+
+The "not answered" check in test_local_source() then passes without having
+observed anything. The same timing would also make the positive checks fail
+spuriously.
+
+Could the deadline start once tcpdump reports listening, or could the
+capture be stopped explicitly after the sends?
+
 [ ... ]
 
-> +/* Forget the relay a gateway learned, in both outer families. */
-> +static void amt_clear_remote(struct amt_dev *amt)
+> +# A Discovery that comes in from the wire with one of the relay's own
+> +# addresses as its source is not answered: the Advertisement would go to this
+> +# host over lo, where a rule such as "-i lo -j ACCEPT" lets it in. IPv4 input
+> +# refuses such a source as a martian; IPv6 input does not. SPOOF holds the
+> +# address on its lo only, so nothing on the link announces it, and sends from
+> +# it out of its own veth. The relay counts each drop in rx_dropped, which shows
+> +# that the Discovery got there. The same address over lo is a gateway on the
+> +# relay's own host, which IPv4 accepts too, and is answered.
+> +test_local_source()
 > +{
-> +	WRITE_ONCE(amt->remote_ip, 0);
-> +	amt_set_remote_ipv6(amt, &in6addr_any);
-> +}
-
-[Severity: Low]
-Is the single-writer description in the comment above amt_set_remote_ipv6()
-accurate? The commit message also calls the Advertisement handler "its only
-writer".
-
-amt_clear_remote() also writes remote_ipv6 through amt_set_remote_ipv6().
-It is called from amt_event_send_request() in the event worker, and also
-from amt_dev_open() and amt_dev_stop() in process context. In
-amt_dev_open() the call comes after amt_socket_create() has enabled
-receive, so it can run at the same time as the event worker.
-
-write_seqlock_bh() serialises all of these writers, so nothing is corrupted
-today. Could the comment and the commit message mention the open and stop
-writers too? Otherwise a later change might rely on the single-writer
-description and replace the seqlock with a bare seqcount_t.
 
 [ ... ]
 
-> @@ -3461,10 +3547,31 @@ static int amt_rcv(struct sock *sk, struct sk_buff *skb)
-
-[ ... ]
-
-> +	/* IPv4 input refuses a source that is one of this host's own
-> +	 * addresses as a martian (accept_local is 0) when it arrives from
-> +	 * the wire, but IPv6 input delivers it. A relay answers a Discovery
-> +	 * and a Request to their source, so a forged one would make it send
-> +	 * to itself over lo, where a rule such as "-i lo -j ACCEPT" lets it
-> +	 * in. A packet that arrives over lo comes from this host, as for
-> +	 * IPv4, so a gateway on the relay's host still reaches it.
-> +	 */
-> +	if (amt_v6(amt) && amt->mode == AMT_MODE_RELAY &&
-> +	    skb->skb_iif != amt->net->loopback_dev->ifindex &&
-> +	    ipv6_chk_addr(amt->net, &saddr.ip6, NULL, 0)) {
-> +		err = true;
-> +		goto drop;
-> +	}
-
-[Severity: High]
-Does this check cover anycast addresses that the relay delivers locally?
-ipv6_chk_addr() only walks the unicast list, net->ipv6.inet6_addr_lst.
-
-With forwarding enabled on stream_dev, addrconf_join_anycast() joins the
-Subnet-Router anycast (prefix::) of each prefix. An admin may also add an
-anycast Relay Discovery Address, which RFC 7450 anticipates. These get an
-RTF_ANYCAST route, and ip6_rt_get_dev_rcu() sends traffic for them through
-loopback:
-
-net/ipv6/route.c:ip6_rt_get_dev_rcu() {
-    ...
-	if (res->fib6_flags & (RTF_LOCAL | RTF_ANYCAST)) {
-    ...
-		else if (!netif_is_l3_master(dev))
-			dev = dev_net(dev)->loopback_dev;
-    ...
-}
-
-ip6_rcv_core() doesn't refuse an anycast source. A forged Discovery or
-Request from the wire with source prefix:: would pass this check:
-
-amt_rcv()
-  ipv6_chk_addr()       /* returns 0 for the anycast address */
-  amt_discovery_handler() / amt_request_handler()
-    amt_route6()        /* oif = stream_dev, matches the RTF_ANYCAST route */
-    reply delivered over lo to local UDP listeners on ::
-
-Isn't that the same self-reflection past "-i lo -j ACCEPT" that the commit
-message says this check prevents? IPv4 refuses both local and broadcast
-sources as martians.
-
-Would adding an anycast lookup close it? For example, ipv6_chk_acast_addr()
-on &saddr.ip6, with NULL or amt->stream_dev as the device.
+> +	d0=$(rx_dropped)
+> +	local_src_answers "$SPOOF" ",so-bindtodevice=spoof_relay"
+> +	check_err $? "the capture on lo did not start, or a send failed"
+> +	d1=$(rx_dropped)
+> +	[ "$ANSWERS" -eq 0 ]
+> +	check_err $? "the relay answered its own address, $ANSWERS times"
+> +	[ $((d1 - d0)) -ge 3 ]
+> +	check_err $? "the relay dropped $((d1 - d0)) of the 3 Discoveries"
 
 [Severity: Medium]
-Can this drop a legitimate gateway that uses a link-local source?
-ipv6_chk_addr() passes skip_dev_check = !dev. With a NULL device, the match
-in __ipv6_chk_addr_and_flags() accepts an equal address of any scope on any
-device in the namespace:
+Does the rx_dropped delta really show that the spoofed Discoveries reached
+the relay?
 
-net/ipv6/addrconf.c:__ipv6_chk_addr_and_flags() {
-    ...
-		if (ipv6_addr_equal(&ifp->addr, addr) &&
-		    !(ifp_flags&banned_flags) &&
-		    (!dev || ndev == dev ||
-		     !(ifp->scope&(IFA_LINK|IFA_HOST) || strict))) {
-    ...
-}
+amtr's rx_dropped also counts other drops, and test_source_cap() leaves one
+of them running. It creates amtg4 when 2001:db8:a::/64 is already at its
+per-source cap, and nothing deletes it:
 
-Link-local addresses are only unique per link, and a static fe80::1 on
-several interfaces is common on routers. Suppose a gateway on the stream_dev
-link sources from fe80::X, and the relay has fe80::X on another interface.
-Then every Discovery, Request and Membership Update from that gateway is
-dropped here and counted in rx_dropped.
+    ip -n "$GATEWAY2" link add amtg4 type amt mode gateway \
+        local "$GW4_6" discovery "$DISC6" dev gw4_relay \
+        gateway_port 2268 relay_port 2268
 
-In that case the drop doesn't prevent any reflection. amt_route6() routes
-the reply with oif = stream_dev on a device-bound socket, so the reply goes
-out the stream_dev link. The comment in amt_create_sock() also explicitly
-supports link-local peers on stream_dev.
+amtg4 keeps running amt_event_send_request(). Each cycle sends an IGMP
+Request and an MLD Request, with a 2/4/8/16 s backoff. It then rediscovers
+the relay and starts over.
 
-Would passing amt->stream_dev as the device, without skip_dev_check, fix
-this? It would still match global-scope addresses, but would only match
-stream_dev's own link-local addresses.
+On the relay, amt_request_handler() rejects each of these Requests:
 
-[Severity: Medium]
-What happens here when stream_dev is enslaved to a VRF? In
-__ipv6_chk_addr_and_flags(), l3mdev is taken from the dev argument before
-skip_dev_check clears it:
+    if (!have && (full || per_src >= amt_max_tunnels_per_src(amt)))
+        return true;
 
-net/ipv6/addrconf.c:__ipv6_chk_addr_and_flags() {
-    ...
-	l3mdev = l3mdev_master_dev_rcu(dev);
-	if (skip_dev_check)
-		dev = NULL;
+amt_rcv() then increments amt->dev->stats.rx_dropped, the same counter that
+rx_dropped() reads.
 
-	hlist_for_each_entry_rcu(ifp, &net->ipv6.inet6_addr_lst[hash], addr_lst) {
-		ndev = ifp->idev->dev;
+The d0/d1 window here lasts a few seconds, so one or two amtg4 cycles can
+add 2 or 4 drops. Suppose the SPOOF Discoveries never reach the relay, for
+example because the SPOOF veth or bridge setup is broken. Couldn't the delta
+still reach 3? ANSWERS would stay 0, and the check would pass without
+testing anything.
 
-		if (l3mdev_master_dev_rcu(ndev) != l3mdev)
-			continue;
-    ...
-}
-
-With a NULL dev, l3mdev is NULL, so every address on a VRF slave is skipped.
-That includes the relay's own addresses on stream_dev. A forged Discovery or
-Request from the wire with one of those as its source would pass this
-check, and the reply would follow this path:
-
-amt_discovery_handler() / amt_request_handler()
-  amt_route6()          /* oif = stream_dev, finds the RTF_LOCAL route */
-  ip6_rt_get_dev_rcu()  /* dst dev becomes the VRF master */
-  reply delivered locally to UDP listeners in that VRF
-
-The commit message notes "An address on a VRF slave or a tentative one is
-not found". Isn't this still the self-reflection the check is meant to
-close? IPv4's fib_validate_source() looks the source up in the l3mdev
-table.
-
-Would something like this keep the L3 domain and cover this case?
-
-	ipv6_chk_addr_and_flags(amt->net, &saddr.ip6, amt->stream_dev,
-				false, 0, IFA_F_TENTATIVE)
-
-The findings above were generated by an automated review.
+Would it help to delete amtg4 at the end of test_source_cap(), or to check
+something specific to this drop?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130064249.1874523-1-omar%40blockcast.net
