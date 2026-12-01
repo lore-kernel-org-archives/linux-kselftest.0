@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796147086;
-	b=zH9LMDRaCpa8vuJlQFNBhR1m7x/UOCUz6OV7Zy4x///ukXvY7pCGScIo/7Tfcl4vHDxa
-	 b57UG1MuDwJSOVtXwDzRrG0F9aLSE8+B9r8B7zFPvwIZSioGGRtXO8L0ryuku4ECFMhze
-	 u47fiWHYx3udtCFZKMEvfjvPMkFx7AsbydCiUV5SKrWdTPn0+1u1Hi2F5mepkofdM+yvA
-	 YcuI6C4duTYmWi/OyhLfMfshwuAaaGupXjTCweWmF6pvT/JfLTrqXQGmMkhAVr0+oZHei
-	 FyGZ72gqnZgvXGho0FH4NtSyqmG7aT5t1Vfcvae6UDIFdCYmq4bTI2u0UPr7Euyb3QA==
+	b=pyCnvWAzrlD+K9034qIgsWygj2Nbs6Xg2z/VZranUW6h+ub5XvvP+NrC+sOJ2OC0voNa
+	 QS9Fumyf3oy/RCZfW5RVGIaImq8+M6+OZrufBpY8H0i8QNTU7fruTtHyqGHtXZ7za8L84
+	 rBvwNtTw1WRllWUZzpHCzOVvF4bBEQzi0Pw4QYYMxd+fSO6DcVJXgnhcWJRu5tkkRXIzL
+	 WelCu4jGpiwNokFwDYB99jAd2mH+BtAEDRvK/wP5Fv1itgFR4g1CJVEaCMOqZzWti1TPn
+	 Ilk4orhG6sodYcMLCgfC4ibWRiF1eZ+jJR3uhWe87Ngzx9jCaVTVUrkDZPvQ6qYfwSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796147086;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=QfF7L2yUnlHgFi4DU7BXiUN4mEKoUb928kRlIMaSWPE=;
-	b=OYh1BnU8YQEwn9KcR0LRqkUxNZ7FPnCRfEv+QRalmmvgaiRgf3X7BiGKCa4VZiYFskSE
-	 rv2Epq2z1a0ZYG9X6UVbne3Y7d/r9olhehs9ERbSiA0PnvTCdt8CEiZTtqSg8jzrjNGSV
-	 GNmgB4GbHCH9iyIcTz5xaoW1JVOX9rEwrayDAWuueTIPdxMwHQuWSEI7potdpihhl84I/
-	 yUqLVNhI3DE8SCxMakWmuo7bpUakFk+XEaottb5WQdjVHJgzj5mF66YLnYuRdOHGK5X3J
-	 cKQB0INN8SJSxAg51bLELX5fqY9yAGKe0otTuNq8J5m9TBhi0MakYlkTdxRrIAo634A==
+	bh=o0wvv3aLj19K53UvRK/7nu4MzEXwS7PWethjeuHd+bI=;
+	b=gSUm5Xk9p+A8YZe3xNgj/BkOcJ3504rgFvm8Jjsp/Ho5ORmMm0QDNJD1bD/nFmELphTd
+	 eIm1pfy9Lw/gOPXs+FAXVtFR1S3fXv3ZrsSeLyC/K1k49qQJTszyQ2kV8avXNb178aRnd
+	 E+tC4DYx53un8X+h/fRfcrxe1QfqGvuPvKbyfdutRYxGQQYNBKeVCzD1+Cn9Seo72y6tm
+	 MNYQtxT0dGoJwINDHSH3/Unm7xC8w1kzCmPT6cxBepYDjCAbgbVN3An1R2+hieqC5LGGJ
+	 9A/Krl4kxuhC+kF11D4QEekIECQIXyvm2dAI/5Qp55BbyCl0J75e7cE0Q8jIhkWFgLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Gv7CUcOU;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=uwV06Rbg;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E0D606B651;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFD4F606B666;
 	Tue,  1 Dec 2026 17:44:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69E0D606B651
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFD4F606B666
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Gv7CUcOU
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=uwV06Rbg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1796147079;
-	bh=QfF7L2yUnlHgFi4DU7BXiUN4mEKoUb928kRlIMaSWPE=;
+	bh=o0wvv3aLj19K53UvRK/7nu4MzEXwS7PWethjeuHd+bI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Gv7CUcOUqO2ODsadB27o9ZaT/WDt5hyLKq+3EWjQZ/DdwR+QektG6czutaOIYeAsO
-	 q0jzVuw1BbeuddP/AoauRtzDs37JzUG65sXMtf3x9uOKkcptbRp4SrEIE0NfihDfBh
-	 xnL4UX5pwPmRaXEjU8fTjHr7tSyaVMdvGqH0GwmOVXQA+FrpFdgLmSRs6A0wtnHOx2
-	 EHVIbvA3bUEeO4ved60Pq/rmrvQ0rmG6IFQuXsjmmEjShEvn7jUKojU1XuliFTRpap
-	 fIydSDRPTgBpy356JswHt9loYlogRrBLiu6EPpYfP1HR7vwt4OSEdFjJJx0QWq73C6
-	 QDcz3I0xJi7QQ==
+	b=uwV06RbgYiMLQj0CYC6MEOin+g/tTG4NQu/dcxGnxhP4osBisD1WA/2Yen8bBmSst
+	 5qCR84c7pjMnQb0Lj3UrAAbBKSdyA2PGF1rXhT3hYa7kvK1MFDiGx0oRNNR6WB/6w9
+	 Aebn6pcHK1pGZrACW1ApG2h//NGQnuz7xu3ykxlkcGai0qbUTMxnexlChSLOxAMisi
+	 q+sq+V59bY00j71XrGpfCgZsjVxyJdz2w9ovnZonaFNWIoWsyX6Lk0ZJbjkEegF3ro
+	 0s8fLDbJSnQTwAeXp2nCle6g7d+yTC0fld1YRwPQBUKhco/5DbHjeko8QrLZzwJnqM
+	 QyWr3UcNuhDmg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yz40BszYQh;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yz57kzzYQj;
 	Tue, 01 Dec 2026 12:44:39 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
@@ -82,9 +82,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v13 35/36] selftests/sched: Test PI against hotplug and rebuilds in deadline_bw_test
-Date: Tue,  1 Dec 2026 12:44:29 -0500
-Message-ID: <e61bc31fa01c8c19e29db0067c9d4a9882fdbd54.1796146461.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v13 36/36] selftests/sched: Share the helpers of the deadline tests
+Date: Tue,  1 Dec 2026 12:44:30 -0500
+Message-ID: <1fe7abde672253e04078b4e3134ea7e902d0392a.1796146461.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
@@ -99,577 +99,478 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add two cases to deadline_bw_test. The comment above each case gives
-its scenario. Each case fails without one fix of this series:
-- pi_departed_offline_boost. A task leaves SCHED_DEADLINE while its
-  root domain still counts its bandwidth. Then the CPU recorded with
-  that bandwidth goes offline. The rebuild of the accounting that
-  follows drops the bandwidth. A deadline waiter then boosts the task
-  back into the class. The case checks that total_bw counts the task
-  again. The fix is "sched/deadline: Count again a departed task that
-  a boost brings back". Without it, the case failed in every run.
-- pi_deboost_during_rebuild. The timeout of a deadline waiter deboosts
-  a task while a rebuild of the accounting walks the task list. The
-  case checks that total_bw still counts the task right after the
-  rebuild. The fix is "sched/deadline: Count a task that departs while
-  a rebuild walks the tasks".
+deadline_bw_test, deadline_rebuild_test and deadline_switch_test each
+have a copy of the same helpers. Move these to deadline_util.h:
+- now_ns(), thread_time_ns() and sleep_ns();
+- report();
+- read_file(), write_file() and enter().
 
-pi_deboost_during_rebuild tests a race. It runs rounds for 25s, and
-fails at the first round where total_bw misses the task. A filler
-process of 1000 threads is forked before the task. The walk meets
-these threads first, so the race window is wider. Without the fix, 35
-of 43 runs failed.
+deadline_rebuild_test uses thread_time_ns() in place of its own
+cpu_time_ns(). The helpers that differ from one test to the other stay
+in each test. The Makefile adds the header to LOCAL_HDRS, so that
+lib.mk rebuilds the tests when the header changes.
 
-pi_departed_offline_boost needs 4 housekeeping CPUs, two of them
-hotpluggable. pi_deboost_during_rebuild needs 5. Each case skips
-without them.
-
-With the whole series, both cases pass in every run. No kernel warning
-is logged.
+The Sashiko AI review of this series asked for this. No case changes.
 
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 ---
- .../sched/deadline/deadline_bw_test.c         | 487 +++++++++++++++++-
- 1 file changed, 481 insertions(+), 6 deletions(-)
+ .../testing/selftests/sched/deadline/Makefile |   2 +
+ .../sched/deadline/deadline_bw_test.c         |  86 +-------------
+ .../sched/deadline/deadline_rebuild_test.c    |  94 +---------------
+ .../sched/deadline/deadline_switch_test.c     |  36 +-----
+ .../selftests/sched/deadline/deadline_util.h  | 106 ++++++++++++++++++
+ 5 files changed, 116 insertions(+), 208 deletions(-)
+ create mode 100644 tools/testing/selftests/sched/deadline/deadline_util.h
 
+diff --git a/tools/testing/selftests/sched/deadline/Makefile b/tools/testing/selftests/sched/deadline/Makefile
+index 15f1e96a21e6..a81aa97c6cc6 100644
+--- a/tools/testing/selftests/sched/deadline/Makefile
++++ b/tools/testing/selftests/sched/deadline/Makefile
+@@ -5,4 +5,6 @@ LDLIBS += -lpthread
+ 
+ TEST_GEN_PROGS := deadline_switch_test deadline_rebuild_test deadline_bw_test
+ 
++LOCAL_HDRS += deadline_util.h
++
+ include ../../lib.mk
 diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-index bca333d5498c..e68d9437580f 100644
+index e68d9437580f..e9bdecc69575 100644
 --- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
 +++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-@@ -40,15 +40,16 @@
-  * hotplug cases, and the cases with no_hp set, which take no CPU
-  * offline. The test skips the hotplug cases if no CPU can go offline. It
-  * still runs the no_hp ones.
-- * death_zombie_hotplug takes CPUs offline too, but it is in p_cases[]: it
-- * needs the cpuset setup of those cases.
-+ * death_zombie_hotplug and pi_departed_offline_boost take CPUs offline
-+ * too, but they are in p_cases[]: they need the cpuset setup of those
-+ * cases.
-  *
-  * The server cases change the fair server of a CPU through debugfs, and
-  * the test then puts it back.
-  *
-  * The test needs root, deadline admission control and 3 housekeeping
-- * CPUs. Some cases need 4. Most also need the cgroup v2 cpuset
-- * controller. Some need debugfs or CPU hotplug. Twenty-nine need
-+ * CPUs. Some cases need 4, one needs 5. Most also need the cgroup v2
-+ * cpuset controller. Some need debugfs or CPU hotplug. Twenty-nine need
-  * isolcpus="domain" at boot.
-  */
- #define _GNU_SOURCE
-@@ -8338,8 +8339,9 @@ static int random_mix(void)
+@@ -94,6 +94,8 @@
+ #define NSEC_PER_MSEC	1000000ULL
+ #define NSEC_PER_SEC	1000000000ULL
+ 
++#include "deadline_util.h"
++
+ /* The threads of probe() and hold() do nothing: a small stack will do. */
+ #define THREAD_STACK	(64 * 1024 > PTHREAD_STACK_MIN ? 64 * 1024 : PTHREAD_STACK_MIN)
+ 
+@@ -124,34 +126,6 @@ static int top_cpu(int n)
+ 	return online[ncpus - n];
  }
  
- /*
-- * CPU hotplug, from the main process, with no P. Two cases below run with
-- * P instead: death_zombie_hotplug and pi_departed_moved.
-+ * CPU hotplug, from the main process, with no P. Three cases below run
-+ * with P instead: death_zombie_hotplug, pi_departed_moved and
-+ * pi_departed_offline_boost.
-  */
+-/*
+- * clock_gettime() cannot fail in now_ns() and thread_time_ns(). Both
+- * clocks are always supported, and the pointer is valid.
+- */
+-static uint64_t now_ns(void)
+-{
+-	struct timespec ts;
+-
+-	clock_gettime(CLOCK_MONOTONIC, &ts);
+-	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
+-}
+-
+-static uint64_t thread_time_ns(void)
+-{
+-	struct timespec ts;
+-
+-	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
+-	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
+-}
+-
+-static void sleep_ns(uint64_t ns)
+-{
+-	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
+-
+-	while (nanosleep(&ts, &ts) && errno == EINTR)
+-		;
+-}
+-
+ static void spin_ns(uint64_t ns)
+ {
+ 	uint64_t end = thread_time_ns() + ns;
+@@ -305,52 +279,6 @@ static int set_other(pid_t tid)
+ 	return syscall(SYS_sched_setattr, tid, &attr, 0) ? -errno : 0;
+ }
  
- static int hp_cpu = -1;
-@@ -8928,6 +8930,163 @@ static int pi_departed_moved(void)
+-static int write_file(const char *dir, const char *name, const char *val)
+-{
+-	char path[PATH_MAX];
+-	int fd, err = 0;
+-	ssize_t n;
+-
+-	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
+-		return -ENAMETOOLONG;
+-	fd = open(path, O_WRONLY);
+-	if (fd < 0)
+-		return -errno;
+-	n = write(fd, val, strlen(val));
+-	if (n < 0)
+-		err = -errno;
+-	else if (n != (ssize_t)strlen(val))
+-		err = -EIO;
+-	if (close(fd) && !err)
+-		err = -errno;
+-	return err;
+-}
+-
+-static int read_file(const char *path, char *buf, size_t len)
+-{
+-	int fd = open(path, O_RDONLY);
+-	ssize_t n;
+-
+-	if (fd < 0)
+-		return -1;
+-	do {
+-		n = read(fd, buf, len - 1);
+-	} while (n < 0 && errno == EINTR);
+-	close(fd);
+-	if (n < 0)
+-		return -1;
+-	buf[n] = 0;
+-	return 0;
+-}
+-
+-static int enter(const char *cg, pid_t pid)
+-{
+-	char buf[16];
+-
+-	snprintf(buf, sizeof(buf), "%d", pid);
+-	return write_file(cg, "cgroup.procs", buf);
+-}
+-
+ /* Return whether @list, words separated by blanks, holds the word @w. */
+ static int has_word(const char *list, const char *w)
+ {
+@@ -12617,16 +12545,6 @@ static int find_cgroup2(void)
+ 	return found ? 0 : -1;
+ }
+ 
+-static void report(const char *name, int ret)
+-{
+-	if (ret == KSFT_PASS)
+-		ksft_test_result_pass("%s\n", name);
+-	else if (ret == KSFT_SKIP)
+-		ksft_test_result_skip("%s\n", name);
+-	else
+-		ksft_test_result_fail("%s\n", name);
+-}
+-
+ /* sched_setaffinity() against sched_setattr(), with no P */
+ 
+ /*
+diff --git a/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
+index 735c3c65e156..e0ec2a559632 100644
+--- a/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
++++ b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
+@@ -52,6 +52,8 @@
+ #define NSEC_PER_MSEC	1000000ULL
+ #define NSEC_PER_SEC	1000000000ULL
+ 
++#include "deadline_util.h"
++
+ struct dl_attr {
+ 	uint32_t size;
+ 	uint32_t sched_policy;
+@@ -87,26 +89,6 @@ static int set_other(pid_t pid)
+ 	return sched_setscheduler(pid, SCHED_OTHER, &sp) ? -errno : 0;
+ }
+ 
+-/*
+- * Return the CLOCK_MONOTONIC time in ns. clock_gettime() cannot fail: the
+- * clock is always supported, and the pointer is valid.
+- */
+-static uint64_t now_ns(void)
+-{
+-	struct timespec ts;
+-
+-	clock_gettime(CLOCK_MONOTONIC, &ts);
+-	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
+-}
+-
+-static void sleep_ns(uint64_t ns)
+-{
+-	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
+-
+-	while (nanosleep(&ts, &ts) && errno == EINTR)
+-		;
+-}
+-
+ static void reap(pid_t pid)
+ {
+ 	int status;
+@@ -125,52 +107,6 @@ static void reap(pid_t pid)
+ 	}
+ }
+ 
+-static int write_file(const char *dir, const char *name, const char *val)
+-{
+-	char path[PATH_MAX];
+-	int fd, err = 0;
+-	ssize_t n;
+-
+-	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
+-		return -ENAMETOOLONG;
+-	fd = open(path, O_WRONLY);
+-	if (fd < 0)
+-		return -errno;
+-	n = write(fd, val, strlen(val));
+-	if (n < 0)
+-		err = -errno;
+-	else if (n != (ssize_t)strlen(val))
+-		err = -EIO;
+-	if (close(fd) && !err)
+-		err = -errno;
+-	return err;
+-}
+-
+-static int read_file(const char *path, char *buf, size_t len)
+-{
+-	int fd = open(path, O_RDONLY);
+-	ssize_t n;
+-
+-	if (fd < 0)
+-		return -1;
+-	do {
+-		n = read(fd, buf, len - 1);
+-	} while (n < 0 && errno == EINTR);
+-	close(fd);
+-	if (n < 0)
+-		return -1;
+-	buf[n] = 0;
+-	return 0;
+-}
+-
+-static int enter(const char *cg, pid_t pid)
+-{
+-	char buf[16];
+-
+-	snprintf(buf, sizeof(buf), "%d", pid);
+-	return write_file(cg, "cgroup.procs", buf);
+-}
+-
+ /* Make @cg a partition root of CPU @cpu alone. Return 0, or -1 on error. */
+ static int make_partition(const char *cg, int cpu)
+ {
+@@ -207,18 +143,6 @@ static void remove_partition(const char *cg)
+ 	}
+ }
+ 
+-/*
+- * Return the CPU time of the calling thread in ns. clock_gettime() cannot
+- * fail: the clock is always supported, and the pointer is valid.
+- */
+-static uint64_t cpu_time_ns(void)
+-{
+-	struct timespec ts;
+-
+-	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
+-	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
+-}
+-
+ enum depart { DIES, SWITCHED_OUT };
+ 
+ /* Kill the calling child if the test exits, so that no deadline task stays. */
+@@ -250,8 +174,8 @@ static pid_t departing(const char *cg, enum depart how, int fd[2])
+ 			_exit(2);
+ 		if (set_deadline(0, 400 * NSEC_PER_MSEC))
+ 			_exit(3);
+-		t0 = cpu_time_ns();
+-		while (cpu_time_ns() - t0 < 380 * NSEC_PER_MSEC)
++		t0 = thread_time_ns();
++		while (thread_time_ns() - t0 < 380 * NSEC_PER_MSEC)
+ 			;
+ 		if (how == DIES)
+ 			_exit(0);
+@@ -531,16 +455,6 @@ static int find_cgroup2(void)
+ 	return found ? 0 : -1;
+ }
+ 
+-static void report(const char *name, int ret)
+-{
+-	if (ret == KSFT_PASS)
+-		ksft_test_result_pass("%s\n", name);
+-	else if (ret == KSFT_SKIP)
+-		ksft_test_result_skip("%s\n", name);
+-	else
+-		ksft_test_result_fail("%s\n", name);
+-}
+-
+ int main(void)
+ {
+ 	char buf[256], path[PATH_MAX + 32];
+diff --git a/tools/testing/selftests/sched/deadline/deadline_switch_test.c b/tools/testing/selftests/sched/deadline/deadline_switch_test.c
+index 40c7c6bafc2b..a544bee5af5a 100644
+--- a/tools/testing/selftests/sched/deadline/deadline_switch_test.c
++++ b/tools/testing/selftests/sched/deadline/deadline_switch_test.c
+@@ -51,6 +51,8 @@
+ #define NSEC_PER_MSEC	1000000ULL
+ #define NSEC_PER_SEC	1000000000ULL
+ 
++#include "deadline_util.h"
++
+ struct dl_attr {
+ 	uint32_t size;
+ 	uint32_t sched_policy;
+@@ -70,22 +72,6 @@ struct shared {
+ 	uint64_t sleeps;	/* sleeps begun */
+ };
+ 
+-static uint64_t now_ns(void)
+-{
+-	struct timespec ts;
+-
+-	clock_gettime(CLOCK_MONOTONIC, &ts);
+-	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
+-}
+-
+-static void sleep_ns(uint64_t ns)
+-{
+-	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
+-
+-	while (nanosleep(&ts, &ts) && errno == EINTR)
+-		;
+-}
+-
+ static void sleep_until(uint64_t t)
+ {
+ 	struct timespec ts = { .tv_sec = t / NSEC_PER_SEC, .tv_nsec = t % NSEC_PER_SEC };
+@@ -518,14 +504,6 @@ static sem_t owner_locked, owner_go;
+ static pid_t owner_tid;
+ static int owner_ms;		/* the owner's CPU time in its first period */
+ 
+-static uint64_t thread_time_ns(void)
+-{
+-	struct timespec ts;
+-
+-	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
+-	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
+-}
+-
+ /*
+  * Wait on @s for at most @ms, retrying on signals. Return 0, or -1 on a
+  * timeout or an error.
+@@ -1081,16 +1059,6 @@ static int test_sysrq_running_owner(int normalized)
  	return ret;
  }
  
-+/*
-+ * Q is a partition root of CPUs X and Y. The owner is a deadline task of
-+ * 200ms every 2s in Q. The steps:
-+ * 1. The owner takes shm_lock, runs 180ms and sleeps on X. Its 0-lag
-+ *    time is about 1.6s ahead.
-+ * 2. The case switches the owner to SCHED_OTHER. The root domain of Q
-+ *    keeps its bandwidth until the 0-lag time. The kernel records X with
-+ *    that bandwidth.
-+ * 3. The case pins the owner to Y and wakes it up. It runs on Y, then
-+ *    sleeps there. The record stays X.
-+ * 4. The case takes X offline, which rebuilds the accounting. The
-+ *    recorded CPU is no longer active, so the rebuild drops the
-+ *    bandwidth of the owner.
-+ * 5. A deadline waiter of 5ms every 50ms, outside Q, blocks on shm_lock.
-+ *    It boosts the owner back into the class.
-+ *
-+ * The boost must add the bandwidth of the owner to this_bw of Y, and to
-+ * total_bw of Q. Once the owner and the waiter are gone, past the 0-lag
-+ * time, total_bw of Q must be what it was at the start.
-+ */
-+static int pi_departed_offline_boost(void)
-+{
-+	int cpu[2] = { top_cpu(3), top_cpu(2) }, x, y, ret = KSFT_FAIL;
-+	long long base, bw, off, boosted;
-+	long this0, this1, running;
-+	pid_t owner = -1, waiter = -1;
-+	char cpus[32];
-+	cpu_set_t set;
-+	uint64_t t;
+-static void report(const char *name, int ret)
+-{
+-	if (ret == KSFT_PASS)
+-		ksft_test_result_pass("%s\n", name);
+-	else if (ret == KSFT_SKIP)
+-		ksft_test_result_skip("%s\n", name);
+-	else
+-		ksft_test_result_fail("%s\n", name);
+-}
+-
+ int main(void)
+ {
+ 	int ret;
+diff --git a/tools/testing/selftests/sched/deadline/deadline_util.h b/tools/testing/selftests/sched/deadline/deadline_util.h
+new file mode 100644
+index 000000000000..489233a32cbd
+--- /dev/null
++++ b/tools/testing/selftests/sched/deadline/deadline_util.h
+@@ -0,0 +1,106 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/* Helpers that the deadline selftests share. */
++#ifndef DEADLINE_UTIL_H
++#define DEADLINE_UTIL_H
 +
-+	if (ncpus < 4 || !cpu_hotpluggable(cpu[0]) || !cpu_hotpluggable(cpu[1])) {
-+		ksft_print_msg("needs 4 non-isolated CPUs, 2 hotpluggable beside P\n");
-+		return KSFT_SKIP;
-+	}
-+	snprintf(cpus, sizeof(cpus), "%d,%d", cpu[0], cpu[1]);
-+	if (make_partition_cpus(cg_q, cpus)) {
-+		ksft_print_msg("no partition root Q of CPUs %s\n", cpus);
-+		remove_partition(cg_q);
-+		return KSFT_SKIP;
-+	}
-+	base = total_bw_of(cpu[0]);
-+	if (base < 0 || rq_bw_of(cpu[0], &this0, &running)) {
-+		ksft_print_msg("no total_bw or this_bw in /sys/kernel/debug/sched/debug\n");
-+		remove_partition(cg_q);
-+		return KSFT_SKIP;
-+	}
-+	if (shm_lock_init()) {
-+		remove_partition(cg_q);
-+		return KSFT_SKIP;
-+	}
-+	bw = (ZOMBIE_RUNTIME << 20) / ZOMBIE_PERIOD;	/* as to_ratio() */
-+	mv_state[1] = 0;
-+	mv_state[3] = 0;
-+	owner = fork_child("the owner of the lock");
-+	if (!owner) {
-+		signal(SIGUSR1, no_op);
-+		if (enter(cg_q, getpid()) || pthread_mutex_lock(shm_lock) ||
-+		    set_deadline(0, ZOMBIE_RUNTIME, ZOMBIE_PERIOD)) {
-+			mv_state[0] = -1;
-+			_exit(1);
-+		}
-+		/* 20ms left: the 0-lag time is 200ms before the deadline. */
-+		spin_ns(ZOMBIE_RUNTIME - 20 * NSEC_PER_MSEC);
-+		mv_state[0] = 1;
-+		while (!mv_state[3])
-+			pause();
-+		mv_state[1] = 1;
-+		for (;;)
-+			pause();
-+	}
-+	if (owner < 0 || child_up("the owner of the lock", 0))
-+		goto out;
-+	t = now_ns();
-+	if (wait_for(100, proc_state_of(owner) == 'S')) {
-+		ksft_print_msg("the owner is not asleep\n");
-+		goto out;
-+	}
-+	/* Step 2. Asleep, the owner departs from the CPU it sleeps on. */
-+	if (set_other(owner)) {
-+		ksft_print_msg("the owner cannot leave SCHED_DEADLINE\n");
-+		goto out;
-+	}
-+	x = task_cpu_of(owner);
-+	if (x != cpu[0] && x != cpu[1]) {
-+		ksft_print_msg("the owner sleeps on CPU %d, not in Q\n", x);
-+		goto out;
-+	}
-+	y = x == cpu[0] ? cpu[1] : cpu[0];
-+	/* Step 3 */
-+	CPU_ZERO(&set);
-+	CPU_SET(y, &set);
-+	if (sched_setaffinity(owner, sizeof(set), &set)) {
-+		ksft_print_msg("the owner cannot be pinned to CPU %d: %s\n", y, strerror(errno));
-+		goto out;
-+	}
-+	mv_state[3] = 1;
-+	kill(owner, SIGUSR1);
-+	if (wait_state(&mv_state[1], 1) || wait_for(500, proc_state_of(owner) == 'S') ||
-+	    task_cpu_of(owner) != y) {
-+		ksft_print_msg("the owner did not move to CPU %d\n", y);
-+		goto out;
-+	}
-+	/* Step 4 */
-+	if (cpu_online(x, 0)) {
-+		ksft_print_msg("CPU %d cannot go offline\n", x);
-+		goto out;
-+	}
-+	off = total_bw_of(y);
-+	if (rq_bw_of(y, &this0, &running)) {
-+		ksft_print_msg("no this_bw of CPU %d\n", y);
-+		goto online;
-+	}
-+	/* Step 5 */
-+	waiter = lock_waiter();
-+	if (waiter < 0 || wait_state(&mv_state[2], 1)) {
-+		ksft_print_msg("no waiter\n");
-+		goto online;
-+	}
-+	sleep_ns(50 * NSEC_PER_MSEC);	/* blocked, boosting the owner */
-+	if (prio_of(owner) != DL_TASK_PRIO) {
-+		ksft_print_msg("the owner is not boosted: prio %d\n", prio_of(owner));
-+		goto online;
-+	}
-+	boosted = total_bw_of(y);
-+	if (rq_bw_of(y, &this1, &running)) {
-+		ksft_print_msg("no this_bw of CPU %d\n", y);
-+	} else if (now_ns() - t > NSEC_PER_SEC) {
-+		ksft_print_msg("the steps took over 1s: the 0-lag time may be past\n");
-+		ret = KSFT_SKIP;
-+	} else if (this1 - this0 != bw) {
-+		ksft_print_msg("the boost adds %ld to this_bw of CPU %d, %lld expected\n",
-+			       this1 - this0, y, bw);
-+	} else if (boosted != off + bw) {
-+		ksft_print_msg("total_bw of Q: %lld boosted, %lld expected%s\n",
-+			       boosted, off + bw,
-+			       boosted == off ? ": the owner is not counted" : "");
-+	} else {
-+		ret = KSFT_PASS;
-+	}
-+online:
-+	reap(waiter);
-+	cpu_up(x);
-+out:
-+	reap(owner);
-+	if (ret == KSFT_PASS) {
-+		sleep_ns(ZOMBIE_PERIOD);	/* past the 0-lag time of the owner */
-+		off = total_bw_of(cpu[0]);
-+		if (off != base) {
-+			ksft_print_msg("total_bw of Q past the 0-lag time: %lld, %lld expected\n",
-+				       off, base);
-+			ret = KSFT_FAIL;
-+		}
-+	}
-+	remove_partition(cg_q);
-+	return ret;
-+}
++#include <errno.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <string.h>
++#include <sys/types.h>
++#include <time.h>
++#include <unistd.h>
 +
- /*
-  * The bandwidth of a fair server must leave the root domain with its CPU
-  * and come back with it, whatever its size. Probe the housekeeping root
-@@ -12596,6 +12755,320 @@ static int affinity_vs_setattr(void)
- 	return ret;
- }
- 
-+/* A deboost against a rebuild of the accounting */
++#include "../../kselftest.h"
 +
-+#define RACE_T_RUNTIME	(20 * NSEC_PER_MSEC)
-+#define RACE_T_PERIOD	(200 * NSEC_PER_MSEC)
-+#define RACE_W_RUNTIME	(5 * NSEC_PER_MSEC)
-+#define RACE_W_PERIOD	(50 * NSEC_PER_MSEC)
-+#define RACE_FILLERS	1000
-+#define RACE_SECS	25
++#ifndef NSEC_PER_SEC
++#define NSEC_PER_SEC	1000000000ULL
++#endif
 +
 +/*
-+ * The state that pi_deboost_during_rebuild() shares with its processes,
-+ * in shared memory. T and W are the threads that its comment describes.
-+ * go and w_go count the rounds of T and W. t_ready and w_done tell the
-+ * case that a round of T or of W is done.
++ * clock_gettime() cannot fail in now_ns() and thread_time_ns(). Both
++ * clocks are always supported, and the pointer is valid.
 + */
-+static struct race_shm {
-+	atomic_int go, t_ready, w_go, w_blocked, w_done, w_err, fill;
-+	_Atomic pid_t t_tid, w_tid;
-+	_Atomic int64_t w_abs, w_ret;
-+} *rs;
-+
-+/* The priority inheritance mutex of T and W, threads of one process */
-+static pthread_mutex_t race_m;
-+
-+static int64_t realtime_ns(void)
++static inline uint64_t now_ns(void)
 +{
 +	struct timespec ts;
 +
-+	clock_gettime(CLOCK_REALTIME, &ts);
-+	return (int64_t)ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
 +}
 +
-+/* Wait for the futex @f, in shared memory, to change from @val. */
-+static void wait_change(atomic_int *f, int val)
++static inline uint64_t thread_time_ns(void)
 +{
-+	while (*f == val)
-+		syscall(SYS_futex, f, FUTEX_WAIT, val, NULL, NULL, 0);
++	struct timespec ts;
++
++	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
++	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
 +}
 +
-+static void *race_filler(void *arg)
++static inline void sleep_ns(uint64_t ns)
 +{
-+	for (;;)
-+		pause();
-+	return arg;
++	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
++
++	while (nanosleep(&ts, &ts) && errno == EINTR)
++		;
 +}
 +
-+/*
-+ * W: become a deadline task. In each round, block on race_m until the
-+ * time rs->w_abs, CLOCK_REALTIME. The wait must time out: T holds
-+ * race_m.
-+ */
-+static void *race_w(void *arg)
++static inline void report(const char *name, int ret)
 +{
-+	int i = 0;
-+
-+	rs->w_tid = gettid_();
-+	if (set_deadline(0, RACE_W_RUNTIME, RACE_W_PERIOD)) {
-+		set_flag(&rs->w_err, -1);
-+		return arg;
-+	}
-+	for (;;) {
-+		struct timespec ts;
-+		int err;
-+
-+		wait_change(&rs->w_go, i);
-+		i = rs->w_go;
-+		if (i < 0)
-+			return arg;
-+		ts.tv_sec = rs->w_abs / NSEC_PER_SEC;
-+		ts.tv_nsec = rs->w_abs % NSEC_PER_SEC;
-+		rs->w_blocked = i;
-+		err = pthread_mutex_timedlock(&race_m, &ts);
-+		rs->w_ret = realtime_ns();
-+		if (!err) {
-+			pthread_mutex_unlock(&race_m);
-+			rs->w_err = 1;
-+		} else if (err != ETIMEDOUT) {
-+			rs->w_err = 2;
-+		}
-+		set_flag(&rs->w_done, i);
-+	}
++	if (ret == KSFT_PASS)
++		ksft_test_result_pass("%s\n", name);
++	else if (ret == KSFT_SKIP)
++		ksft_test_result_skip("%s\n", name);
++	else
++		ksft_test_result_fail("%s\n", name);
 +}
 +
-+/*
-+ * Fork the process of T and W, in the cgroup @cg. T, its main thread,
-+ * takes race_m and starts W. In each round, T makes itself a deadline
-+ * task, runs most of its runtime and sleeps. Return the pid, or -1.
-+ */
-+static pid_t race_t(const char *cg)
++static inline int read_file(const char *path, char *buf, size_t len)
 +{
-+	pid_t pid = fork_child("T and W");
++	int fd = open(path, O_RDONLY);
++	ssize_t n;
 +
-+	if (!pid) {
-+		pthread_mutexattr_t a;
-+		pthread_t w;
-+		int i = 0;
-+
-+		if (enter(cg, getpid()) || pthread_mutexattr_init(&a) ||
-+		    pthread_mutexattr_setprotocol(&a, PTHREAD_PRIO_INHERIT) ||
-+		    pthread_mutex_init(&race_m, &a) || pthread_mutex_lock(&race_m) ||
-+		    pthread_create(&w, NULL, race_w, NULL)) {
-+			set_flag(&rs->w_err, -1);
-+			_exit(1);
-+		}
-+		rs->t_tid = gettid_();
-+		for (;;) {
-+			wait_change(&rs->go, i);
-+			i = rs->go;
-+			if (i < 0)
-+				_exit(0);
-+			if (set_deadline(0, RACE_T_RUNTIME, RACE_T_PERIOD)) {
-+				set_flag(&rs->t_ready, -i);
-+				continue;
-+			}
-+			/* 2ms left: the 0-lag time is 20ms before the deadline. */
-+			spin_ns(RACE_T_RUNTIME - 2 * NSEC_PER_MSEC);
-+			set_flag(&rs->t_ready, i);
-+		}
-+	}
-+	return pid;
++	if (fd < 0)
++		return -1;
++	do {
++		n = read(fd, buf, len - 1);
++	} while (n < 0 && errno == EINTR);
++	close(fd);
++	if (n < 0)
++		return -1;
++	buf[n] = 0;
++	return 0;
 +}
 +
-+/*
-+ * Fork a process of RACE_FILLERS threads that sleep. Return its pid, or
-+ * -1. It sets rs->fill to the count of threads it made, or to -1.
-+ */
-+static pid_t race_fill(void)
++static inline int write_file(const char *dir, const char *name, const char *val)
 +{
-+	pid_t pid = fork_child("the filler");
++	char path[PATH_MAX];
++	int fd, err = 0;
++	ssize_t n;
 +
-+	if (!pid) {
-+		pthread_attr_t at;
-+		pthread_t t;
-+		int n;
-+
-+		pthread_attr_init(&at);
-+		pthread_attr_setstacksize(&at, THREAD_STACK);
-+		for (n = 0; n < RACE_FILLERS; n++) {
-+			if (pthread_create(&t, &at, race_filler, NULL))
-+				break;
-+		}
-+		set_flag(&rs->fill, n ? n : -1);
-+		for (;;)
-+			pause();
-+	}
-+	return pid;
++	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
++		return -ENAMETOOLONG;
++	fd = open(path, O_WRONLY);
++	if (fd < 0)
++		return -errno;
++	n = write(fd, val, strlen(val));
++	if (n < 0)
++		err = -errno;
++	else if (n != (ssize_t)strlen(val))
++		err = -EIO;
++	if (close(fd) && !err)
++		err = -errno;
++	return err;
 +}
 +
-+/* Toggle Q between a partition root and a member. Return 0, or -errno. */
-+static int toggle_q(int *q_root)
++static inline int enter(const char *cg, pid_t pid)
 +{
-+	*q_root = !*q_root;
-+	return write_file(cg_q, "cpuset.cpus.partition", *q_root ? "root" : "member");
++	char buf[16];
++
++	snprintf(buf, sizeof(buf), "%d", pid);
++	return write_file(cg, "cgroup.procs", buf);
 +}
 +
-+/*
-+ * A rebuild of the accounting clears the bandwidth of the root domains,
-+ * then walks the task list and adds back each deadline task. A task can
-+ * leave the class in the window between the clear and the walk reaching
-+ * it. It must still be counted until its 0-lag time.
-+ *
-+ * R is a partition root of two CPUs. Q is a partition root of one CPU. T
-+ * and W are threads of one process in R. T holds race_m, a priority
-+ * inheritance mutex. Before T and W, the case forks a filler process of
-+ * RACE_FILLERS threads that sleep. The walk meets them before T, which
-+ * makes the window wider. In each round:
-+ * 1. T makes itself a deadline task of 20ms every 200ms. It runs 18ms
-+ *    and sleeps. Its 0-lag time is about 160ms ahead.
-+ * 2. W, a deadline task of 5ms every 50ms, blocks on race_m with a
-+ *    timeout. It boosts T.
-+ * 3. The case switches T to SCHED_OTHER. The boost keeps T in the class.
-+ * 4. The case switches Q between member and partition root. This
-+ *    rebuilds the accounting. The case times the write so that the
-+ *    timeout of W falls in it, at a random point. The timeout ends the
-+ *    boost: T leaves the class before its 0-lag time.
-+ * 5. Right after, total_bw of R must count W and T.
-+ * 6. Past the 0-lag time of T, total_bw of R must count W only.
-+ *
-+ * The rounds run for RACE_SECS seconds. The case fails at the first
-+ * round where total_bw of R misses T.
-+ */
-+static int pi_deboost_during_rebuild(void)
-+{
-+	int cpu[2] = { top_cpu(4), top_cpu(3) }, q_root = 1, ret = KSFT_FAIL, i;
-+	long long base, bw_t, bw_w, tb;
-+	char cg_r[PATH_MAX + 32], cpus[32];
-+	pid_t filler = -1, proc = -1;
-+	uint64_t end, d, dmax = 0;
-+
-+	if (ncpus < 5) {
-+		ksft_print_msg("needs 5 non-isolated CPUs\n");
-+		return KSFT_SKIP;
-+	}
-+	snprintf(cg_r, sizeof(cg_r), "%s/deadline_bw_r", root);
-+	snprintf(cpus, sizeof(cpus), "%d,%d", cpu[0], cpu[1]);
-+	if (make_partition_cpus(cg_r, cpus) || make_partition(cg_q, top_cpu(2))) {
-+		ksft_print_msg("no partition roots R of CPUs %s and Q of CPU %d\n",
-+			       cpus, top_cpu(2));
-+		ret = KSFT_SKIP;
-+		goto out_cg;
-+	}
-+	rs = mmap(NULL, sizeof(*rs), PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-+	if (rs == MAP_FAILED) {
-+		ksft_print_msg("mmap: %s\n", strerror(errno));
-+		goto out_cg;
-+	}
-+	memset(rs, 0, sizeof(*rs));
-+	bw_t = bw_of(RACE_T_RUNTIME, RACE_T_PERIOD);
-+	bw_w = bw_of(RACE_W_RUNTIME, RACE_W_PERIOD);
-+
-+	filler = race_fill();
-+	if (filler < 0 || wait_for(10000, rs->fill) || rs->fill < 0) {
-+		ksft_print_msg("no filler threads\n");
-+		goto out;
-+	}
-+	/* The longest of 8 writes to Q sets the range of the timeouts. */
-+	for (i = 0; i < 8; i++) {
-+		uint64_t t = now_ns();
-+
-+		if (toggle_q(&q_root)) {
-+			ksft_print_msg("Q cannot change between root and member\n");
-+			ret = KSFT_SKIP;
-+			goto out;
-+		}
-+		d = now_ns() - t;
-+		if (d > dmax)
-+			dmax = d;
-+	}
-+	if (total_bw_of(cpu[0]) < 0) {
-+		ksft_print_msg("no total_bw in /sys/kernel/debug/sched/debug\n");
-+		ret = KSFT_SKIP;
-+		goto out;
-+	}
-+	proc = race_t(cg_r);
-+	if (proc < 0 || wait_for(2000, (rs->w_tid && rs->t_tid) || rs->w_err) || rs->w_err) {
-+		ksft_print_msg("no T and W\n");
-+		goto out;
-+	}
-+	sleep_ns(100 * NSEC_PER_MSEC);
-+	base = total_bw_of(cpu[0]) - bw_w;
-+
-+	srand(getpid() ^ now_ns());
-+	end = now_ns() + RACE_SECS * NSEC_PER_SEC;
-+	for (i = 1; now_ns() < end; i++) {
-+		int64_t abs, lead, w0;
-+		struct timespec ts;
-+
-+		set_flag(&rs->go, i);
-+		if (wait_for_step(1000, 100 * NSEC_PER_USEC,
-+				  rs->t_ready == i || rs->t_ready == -i) ||
-+		    rs->t_ready != i) {
-+			ksft_print_msg("round %d: T cannot become a deadline task\n", i);
-+			goto out;
-+		}
-+		if (wait_for_step(100, 100 * NSEC_PER_USEC, proc_state_of(rs->t_tid) == 'S'))
-+			continue;
-+		/* Leave W 20ms to block, then time out within the write. */
-+		lead = (int64_t)((double)rand() / RAND_MAX * 1.2 * dmax);
-+		abs = realtime_ns() + 20 * NSEC_PER_MSEC + dmax;
-+		rs->w_abs = abs;
-+		set_flag(&rs->w_go, i);
-+		if (wait_for_step(100, 100 * NSEC_PER_USEC, rs->w_blocked == i) ||
-+		    wait_for_step(100, 100 * NSEC_PER_USEC, proc_state_of(rs->w_tid) == 'S')) {
-+			ksft_print_msg("round %d: W did not block\n", i);
-+			goto out;
-+		}
-+		if (set_other(rs->t_tid)) {
-+			ksft_print_msg("round %d: T cannot leave SCHED_DEADLINE\n", i);
-+			goto out;
-+		}
-+		if (prio_of(rs->t_tid) != DL_TASK_PRIO) {
-+			ksft_print_msg("round %d: W does not boost T\n", i);
-+			goto out;
-+		}
-+		ts.tv_sec = (abs - lead) / NSEC_PER_SEC;
-+		ts.tv_nsec = (abs - lead) % NSEC_PER_SEC;
-+		while (clock_nanosleep(CLOCK_REALTIME, TIMER_ABSTIME, &ts, NULL) == EINTR)
-+			;
-+		w0 = realtime_ns();
-+		toggle_q(&q_root);
-+		d = realtime_ns() - w0;
-+		if (wait_for_step(1000, 100 * NSEC_PER_USEC, rs->w_done == i) || rs->w_err) {
-+			ksft_print_msg("round %d: the wait of W did not time out\n", i);
-+			goto out;
-+		}
-+		tb = total_bw_of(cpu[0]);
-+		if (tb != base + bw_w + bw_t) {
-+			ksft_print_msg("round %d: total_bw of R %lld, %lld expected%s\n",
-+				       i, tb, base + bw_w + bw_t,
-+				       tb == base + bw_w ? ": T is missing" : "");
-+			ksft_print_msg("round %d: timeout %lldus into a write of %lldus\n",
-+				       i, (long long)(rs->w_ret - w0) / 1000, (long long)d / 1000);
-+			goto out;
-+		}
-+		/* Past the 0-lag time of T: R counts W only. */
-+		if (wait_for_step(1000, 5 * NSEC_PER_MSEC, total_bw_of(cpu[0]) == base + bw_w)) {
-+			ksft_print_msg("round %d: past the 0-lag time of T, total_bw of R %lld, %lld expected\n",
-+				       i, total_bw_of(cpu[0]), base + bw_w);
-+			goto out;
-+		}
-+	}
-+	ret = KSFT_PASS;
-+out:
-+	set_flag(&rs->go, -1);
-+	set_flag(&rs->w_go, -1);
-+	reap(proc);
-+	reap(filler);
-+	munmap(rs, sizeof(*rs));
-+out_cg:
-+	remove_partition(cg_q);
-+	remove_partition(cg_r);
-+	return ret;
-+}
-+
- /* The tables of the cases, and main() */
- 
- enum where {
-@@ -12614,6 +13087,7 @@ static const struct p_case {
- 	{ "pi_unlock_running", pi_unlock_running, MEASURED_IN_P },
- 	{ "pi_chain_two_owners", pi_chain_two_owners, MEASURED_IN_P },
- 	{ "pi_departed_moved", pi_departed_moved, FROM_OUTSIDE },
-+	{ "pi_departed_offline_boost", pi_departed_offline_boost, FROM_OUTSIDE },
- 	{ "params_asleep", params_asleep, IN_P },
- 	{ "params_non_contending", params_non_contending, MEASURED_IN_P },
- 	{ "params_switched_asleep", params_switched_asleep, MEASURED_IN_P },
-@@ -12703,6 +13177,7 @@ static const struct p_case {
- 	{ "params_swap_overload", params_swap_overload, FROM_OUTSIDE },
- 	{ "random_mix", random_mix, FROM_OUTSIDE },
- 	{ "move_normalized", move_normalized, FROM_OUTSIDE },
-+	{ "pi_deboost_during_rebuild", pi_deboost_during_rebuild, FROM_OUTSIDE },
- };
- 
- #define N_P_CASES	((int)ARRAY_SIZE(p_cases))
++#endif /* DEADLINE_UTIL_H */
 -- 
 2.47.3
 
