@@ -1,56 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145417;
-	b=V3lVTK1dLvMwVhKpPmdKmF+cxxevIxBLpj1HXOcU6hh0Arg0INKe85/Bt7ypFbuotuR8
-	 CE/orB17qqgVfIhc1Cd4aazNDQKOEz30Lc1wkSjQo3zCTLA4JKERXMtmaQZ4poPA7WTzg
-	 68Ribhk2rOMEJlp49hgAtym0DPphloAd3NdpLCPCQxSQqm5SWUfQrPETuLs6cFo5A7+cA
-	 +RFLr2CspTE/+EuHpccU5Nv39DvcHtPJaJ9SHBDlhpNHBSfhYpt4NwgIsk54HfRuE3p01
-	 tO9djmAGPqMMwf0YSlyEqU3Hm/CAhbAMtFNln5AMSgr1kMUgJn0P5tNWJKQS8RSFxoQ==
+	t=1796145626;
+	b=sRt3qytAYcPJZcHK2qS4BuFMPQBf7hUHQfphltTO/aKhsstkQ/JsMyqnWOVj2m4ZMay6
+	 NttEGOiFUz/Rqzcz5IAzW2iXzfWpV0jAu12/QsWGYRTgzdrDwfCAMGpnDpyyyjTucvuOE
+	 x98FFz/S6enEFDQYyGzKA1xF9MSrrloJtONDJTJnxXmgG1n2RWZf0MpJzxM/MBhlRgFyf
+	 1zkbiV5D2YussupJXrspVcR3HCCWzbi+DdxT+MUhvMe12cqJwzmXKHDWyq1wefw8+fGA2
+	 j4pgAEbED9fSi+1cLS9zP39sPwCPpo1zBF/Sw2XNPa1vSQ1y/qcu14W3Es9EhFxq0OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145417;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=+sW2ZCBSvRXOMdv8qsDHz2Z1MJ2srGgGWpAFhv64BNE=;
-	b=0Z2DRCKoX2Iv55zDcEOrvx0lvpIIx+FO/+SIqhidzqf0LpRGBTi0BTTD1okps6DsKwi3
-	 X4rEDMrY8yJ5r/PyQ7uy1p1qEVL6sTurpRLCQSK+erClF+kw3hYGvILq2WZVUV/lCye8L
-	 Q01TJfAl3VstBlerG7QoMzZ/TsQENAo3lrzT1+fcogPLFvpOBDON03F+D2SYJfNgFX97i
-	 oVqETyEYNOQhp2CupHDgt/ibdgYNZ6FaqkJPYUofXf4Upt+np0hYriPFMSH4diJ5BBqDH
-	 gmF0QHp+UsLSXNbfndjezmB2EG7KA3CvRNyrbCORY5wkXttBwXTcCMD9E7HCHjMDHWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145626;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=5ztmzmNWSCTK98dcm1KTJ1ymZPtG40h+U8rv+VbsbiQ=;
+	b=JsKQ+eQaxAOFPH0O5Uxq9Fb/CX6JDG/mS4SB4IxoyrWzBdJnHQSU7MuLxiVnWJp14GMN
+	 Ntw5CMopRjkF2jCFVqO1wkH235Yqd+biWkH+jfqIJsAJH+j4CFqDVk7jBN4lxywBIFxHo
+	 q79j4RklGkQQZAxkwRod4wU6kLP0eN99d9OIg8bJjDuiMkojjRtDWvNxHcSx+9Zq1hbF/
+	 Ea4XoHWAJ3ixsiQMmxPG4dmfmSXIuP799jJLd09JaQ+IqlZiXx1Jx9Gc3QAWOjoyk6ppJ
+	 99p1Hk/iKYN9XgusuTF++NUqsUNh2kMsHacgCS069UUNJxqL7tDUSn92OcZLWf+6P4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=whY6lM4R;
-	arc=none smtp.remote-ip=91.218.175.242
-Received: from mta0.migadu.com (out-242.mta0.migadu.com [91.218.175.242])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="sOp/4dmq";
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78ED6606A335
-	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 17:16:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78ED6606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9194606A330
+	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 17:20:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9194606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=whY6lM4R
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=+f+DoJn6y00ysqme6kbTJd/iN3adeHKlKbd32o1RiVc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796145414; v=1; x=1796750214;
- b=whY6lM4R4yxOOBqownbqB1ca/EnBfJHm47p99pOAFjLT99sFbJe6olKvGQN0pM3V7ByS1vda
- gApxUyA2dGuam+gHiHlYB4ElOaIxWC2XQEhsMZiT8kYCCQvPgy4U3KjpOB3T5dK+HywHsnGeV7H
- v2K9npYVceLARphkYBCcrN8g=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2080cb8047d77252;
-	Tue, 01 Dec 2026 17:16:54 +0000
-X-Mizu-Trace-ID: 2080cb8047d77252
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Tue, 01 Dec 2026 12:16:22 -0500
-Subject: [PATCH v3 3/3] selftests/udmabuf: test mapping a huge page backed
- udmabuf
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sOp/4dmq
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492690dd5daso9352847f8f.1
+        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 09:20:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796145624; x=1796750424; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5ztmzmNWSCTK98dcm1KTJ1ymZPtG40h+U8rv+VbsbiQ=;
+        b=sOp/4dmq1H4YndczQI0VU4c+vB5Enq2t/BSfxbLHTWpGjCePquF5cUNiGOQxbJikIT
+         xyX7HmhFimys6pLkM4BA+ezTmBeiIhzO/7REBPOdu/XIE7ugURVvcp1A1nSpyhQDHYcU
+         PMsFf564nFpMUNkr+Sra6roxrkfF48ypDFvbLVuCFACEkjl8UsjsEq2E9Vk9awtKBsHs
+         i2bXlUC3MTbBpPC8xmlzhnPabs8ALWz6xRt6wo1CHEK2eUGov/BXpPUsTzoUvsYtfOdq
+         zxwHVrZS3Y76GRtRazW9Qeb1ALw8nF2A3upBEThZpPB0dEtryOvXkQABHcoxqrV8Alqp
+         O4sg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796145624; x=1796750424;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5ztmzmNWSCTK98dcm1KTJ1ymZPtG40h+U8rv+VbsbiQ=;
+        b=Sf/99xqWog1K3dJ2X+xWtrJ4f8nsPW1s81PiXmWdD7zMBpI0Ef+BiqrhOt6xp0KO+m
+         1Sxc0YYqTEy0EyhbGKJ0M8H3Xcu3fU82ddhri6/2k0CbMXMuzGnGZjXq5xyE0avlHGyD
+         D3hRDbW5g3em+HaOH7gBqWgAL7wQdU3bpTjJFmydEMN8rsxz6tpE3oQq17e2PDsfzuRE
+         QMUWfn4nBKbzTqhOUmBcGeJOouWIBzxr/XnZJW3JoUkeMRaRn4BYiDFkAZAvSeXmlSbc
+         rKwzsw3kIxRxQ7NaHbgSWxuqSILe5o//nPoUervYsnaAEEi6Ljkr7+f6kO0RhqbnhtzI
+         r/rg==
+X-Forwarded-Encrypted: i=1; AL+hErHbOZzhqxdeDnZsme4Vzimoz5IT0qqB8zrV7t5QD9bwFeTv90SrxIxs7QLKTLxBIqgiL/S4MGmzlVPJqkMFD8w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+CcYOr/WhB7uH9BI04RCDoBvexgbkLy5D0CPMmOQz4b+6EsunX
+	easnTAsptIlQWwwZ3xiy1lMF3RL9SJ8HgtpU7svQJhpPcjfCyiaKFw52
+X-Gm-Gg: AZFdTZeS9c7KWdg9WZrXXS6iREN0gala8b991bIwCIESXQbm4Y5jUuZqSlOsQZ8VQvt
+	u1rWajrzsqybysdN8wTiZhlf3nEMKiwkfbwDr+FcEzy/u9fW8piNwis+BDYytYWj0d8F5kp/EeW
+	pgwai+/QlFZhxaghTfRl3QfAhzIGIRPxbjdN1Gj16qozvQPnzExRjxV7IO1ceFRbbPwRZxltS7u
+	B34MsJnA2muqJSF7LRxEuPdVkL3Aus/DfY1yqi+gdrP6zbqc+7N3sp/euqO4alJgsiJYFGe61Qn
+	XPcw+SJILvtaJGGPhDUank3ixlf4eYubD6BaYlN8uNgbMoOviB9cLDtZ8hIc+t788ppJq3Aqzk8
+	nPN2myDANp0G69HmmDYs3TQTH6iOcQjQkkxRWI043IhsVbM5WYT349j/IOgdzf7931LLxRmnhnE
+	Xrq1a61f2wIk5114WvAnpoGCC1mnTrC79xO3qeL8Jyz0cI8iTXc2/lq0nwH2oNyVXRxhirAmEIP
+	CbvUkAxMgL0zVq2w3jBheHSknjFHW84u01fDjbqzyFia90z64HKIJm4lyk0DPkt63sxthT9II60
+	VgB7eaBLxz1/UkViVDa/nOE7cUzfuCpmww8SW9FCRZSkxWPj2OXAdTCI27xN0r//
+X-Received: by 2002:a05:600c:3103:b0:4bb:69d8:3e92 with SMTP id 5b1f17b1804b1-4bb8881f095mr784553825e9.29.1796145624154;
+        Tue, 01 Dec 2026 09:20:24 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b10b2c9sm74503265f8f.31.2026.12.01.09.20.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 09:20:22 -0800 (PST)
+Date: Tue, 1 Dec 2026 17:20:20 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: juri.lelli@redhat.com, peterz@infradead.org, mingo@redhat.com,
+ vincent.guittot@linaro.org, tglx@kernel.org, will@kernel.org,
+ boqun@kernel.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
+ tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org,
+ longman@redhat.com, ridong.chen@linux.dev, tj@kernel.org,
+ hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, parri.andrea@gmail.com,
+ m.szyprowski@samsung.com, kayracizmeci@gmail.com, weihengqiuu@gmail.com,
+ linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v12 20/43] sched/deadline: Do not truncate a bandwidth
+ to 32 bits in __dl_add/sub()
+Message-ID: <20261201172020.6e28cf8c@pumpkin>
+In-Reply-To: <3afce978-6ba3-4583-8a6c-181c0a8edf70@efficios.com>
+References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
+	<3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
+	<20261130141225.1e78e5f2@pumpkin>
+	<777f6ac1-d7e2-43cf-b9c0-19cd5bebf8a6@efficios.com>
+	<20261130181642.23d46e0a@pumpkin>
+	<f05cca75-04e1-4b54-973d-fa4eb5e9dbaa@efficios.com>
+	<20261201161454.61083505@pumpkin>
+	<3afce978-6ba3-4583-8a6c-181c0a8edf70@efficios.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -60,248 +117,60 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-feat-udmabuf-huge-pfnmap-v3-3-144cc7a48f09@linux.dev>
-References: <20261201-feat-udmabuf-huge-pfnmap-v3-0-144cc7a48f09@linux.dev>
-In-Reply-To: <20261201-feat-udmabuf-huge-pfnmap-v3-0-144cc7a48f09@linux.dev>
-To: Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Shuah Khan <shuah@kernel.org>
-Cc: =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- "T.J. Mercier" <tjmercier@google.com>, Philip Yang <Philip.Yang@amd.com>, 
- linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>, 
- Natalie Vock <nat@pixelcluster.dev>
-X-Mailer: b4 0.13.0
 
-udmabuf maps the ranges of a buffer that are backed by huge pages with
-PMDs, provided the mapping covers whole PMDs at an aligned address.
+On Tue, 1 Dec 2026 11:27:55 -0500
+Mathieu Desnoyers <mathieu.desnoyers@efficios.com> wrote:
 
-The existing tests of huge page backed buffers only map a few pages, so
-they never get a PMD mapping or check what is read through one.
+> On 2026-12-01 11:14, David Laight wrote:
+> > You need to get the casts in the right order.
+> > The quotient needs zero extending to 64bits before being negated.
+> > eg -(s64)((u32)task_by / cpus)
+> > or 0LL - (u32)task_bw / cpus.
+> >
+> > Although that is still only right for 4096 cpu.  
+> 
+> Right, with that order the negation is correct. The patch already
+> negates in that order, after a 64-bit divide:
+> 
+>         -(s64)div_u64(tsk_bw, cpus)
+> 
+> It divides on 64 bits because of the limit of 4096 CPUs. A cpuset
+> attach reserves the sum of the bandwidths of the tasks it moves. That
+> sum can pass U32_MAX on a machine with more than 4096 CPUs. v13 will
+> keep this code as it is.
 
-Map a udmabuf of 8 huge pages, sized from hpage_pmd_size and the hugetlb
-page size so that it also fits 16 KiB and 64 KiB base pages, and read
-back what was written to the memfd, with a different pattern in each
-huge page: through a mapping of the whole buffer, which must be PMD
-aligned for a 64-bit task when THP support is built in, through a
-mapping at an unaligned offset, from a forked child that inherits the
-mapping of the whole buffer, through a buffer that starts one page into
-the memfd so that only PTEs can map it, and next to a mapped PMD after
-THP was disabled for the mapping with MADV_NOHUGEPAGE.
+I should stop arguing :-)
+That is only a 64 by 32 divide.
+My brain flags up people adding 64 by 64 divides because one of the
+build bots doesn't like a type and they haven't even considered the
+domain of the value.
 
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
- tools/testing/selftests/drivers/dma-buf/udmabuf.c | 171 +++++++++++++++++++++-
- 1 file changed, 170 insertions(+), 1 deletion(-)
+David
 
-diff --git a/tools/testing/selftests/drivers/dma-buf/udmabuf.c b/tools/testing/selftests/drivers/dma-buf/udmabuf.c
-index d78aec662586b..1f4b7dd1f610e 100644
---- a/tools/testing/selftests/drivers/dma-buf/udmabuf.c
-+++ b/tools/testing/selftests/drivers/dma-buf/udmabuf.c
-@@ -14,6 +14,7 @@
- #include <sys/ioctl.h>
- #include <sys/syscall.h>
- #include <sys/mman.h>
-+#include <sys/wait.h>
- #include <linux/memfd.h>
- #include <linux/udmabuf.h>
- #include "kselftest.h"
-@@ -130,6 +131,172 @@ static int compare_chunks(void *addr1, void *addr2, off64_t memfd_size)
- 	return ret;
- }
- 
-+/* Read a size in bytes from @path, or from the "@key: <n> kB" line of @path */
-+static size_t read_size(const char *path, const char *key)
-+{
-+	unsigned long val = 0;
-+	size_t len = key ? strlen(key) : 0;
-+	char line[128];
-+	FILE *f;
-+
-+	f = fopen(path, "r");
-+	if (!f)
-+		return 0;
-+	while (fgets(line, sizeof(line), f)) {
-+		if (!key) {
-+			val = strtoul(line, NULL, 10);
-+			break;
-+		}
-+		if (!strncmp(line, key, len) && line[len] == ':') {
-+			val = strtoul(line + len + 1, NULL, 10) << 10;
-+			break;
-+		}
-+	}
-+	fclose(f);
-+	return val;
-+}
-+
-+/* Fill each page of @mem with a byte that differs between huge pages */
-+static void fill_huge(char *mem, size_t len, size_t hpage)
-+{
-+	size_t i;
-+
-+	for (i = 0; i < len; i += getpagesize())
-+		mem[i] = (char)(i / getpagesize() + i / hpage);
-+}
-+
-+/* Check that @len bytes mapped at @addr match @mem at @off */
-+static bool check_huge_mapping(char *addr, char *mem, off_t off, size_t len)
-+{
-+	size_t i;
-+
-+	for (i = 0; i < len; i += getpagesize()) {
-+		if (addr[i] != mem[off + i])
-+			return false;
-+	}
-+	return true;
-+}
-+
-+/* Check that @len bytes of @buf at @off read back what was written to @mem */
-+static bool check_huge_range(int buf, char *mem, off_t off, size_t len)
-+{
-+	char *addr;
-+	bool ok;
-+
-+	addr = mmap(NULL, len, PROT_READ, MAP_SHARED, buf, off);
-+	if (addr == MAP_FAILED)
-+		return false;
-+
-+	ok = check_huge_mapping(addr, mem, off, len);
-+	munmap(addr, len);
-+	return ok;
-+}
-+
-+static void report(bool ok, int test)
-+{
-+	if (ok)
-+		ksft_test_result_pass("%s: [PASS,test-%d]\n", TEST_PREFIX, test);
-+	else
-+		ksft_test_result_fail("%s: [FAIL,test-%d]\n", TEST_PREFIX, test);
-+}
-+
-+/*
-+ * Map a udmabuf backed by huge pages, which can be mapped with PMDs, and read
-+ * it back: from a PMD-aligned address, a sub-range at an unaligned offset, a
-+ * forked child that inherits the mapping, a buffer that starts one page into
-+ * the memfd so that no PMD can map it, and a mapping that has THP disabled
-+ * after a PMD was mapped.
-+ */
-+static void test_huge_mapping(int devfd)
-+{
-+	size_t pmd = read_size("/sys/kernel/mm/transparent_hugepage/hpage_pmd_size",
-+			       NULL);
-+	size_t hpage = read_size("/proc/meminfo", "Hugepagesize");
-+	struct udmabuf_create create = {};
-+	int memfd, buf, sub, status, test;
-+	size_t unit, size;
-+	char *mem, *addr;
-+	pid_t pid;
-+	bool ok;
-+
-+	if (!hpage) {
-+		for (test = 8; test <= 11; test++)
-+			ksft_test_result_skip("%s: [SKIP,test-%d]\n",
-+					      TEST_PREFIX, test);
-+		return;
-+	}
-+	unit = hpage > pmd ? hpage : pmd;
-+	size = 8 * unit;
-+
-+	memfd = create_memfd_with_seals(size, true);
-+	mem = mmap_fd(memfd, size);
-+	fill_huge(mem, size, hpage);
-+
-+	create.memfd = memfd;
-+	create.size = size;
-+	buf = ioctl(devfd, UDMABUF_CREATE, &create);
-+	if (buf < 0) {
-+		for (test = 8; test <= 11; test++)
-+			ksft_test_result_fail("%s: [FAIL,test-%d]\n",
-+					      TEST_PREFIX, test);
-+		goto out;
-+	}
-+
-+	/* The address is only aligned for 64-bit tasks with THP support */
-+	addr = mmap(NULL, size, PROT_READ, MAP_SHARED, buf, 0);
-+	ok = addr != MAP_FAILED &&
-+	     (sizeof(long) != 8 || !pmd || !((unsigned long)addr % pmd)) &&
-+	     check_huge_mapping(addr, mem, 0, size);
-+	report(ok, 8);
-+
-+	ok = check_huge_range(buf, mem, unit + getpagesize(),
-+			      5 * unit + 3 * getpagesize());
-+	pid = addr == MAP_FAILED ? -1 : fork();
-+	if (!pid)
-+		_exit(check_huge_mapping(addr, mem, 0, size) ? 0 : 1);
-+	if (pid < 0 || waitpid(pid, &status, 0) != pid ||
-+	    !WIFEXITED(status) || WEXITSTATUS(status))
-+		ok = false;
-+	if (addr != MAP_FAILED)
-+		munmap(addr, size);
-+	report(ok, 9);
-+
-+	/* Only PTEs can map a buffer that starts one page into a huge page */
-+	create.offset = getpagesize();
-+	create.size = 4 * unit;
-+	sub = ioctl(devfd, UDMABUF_CREATE, &create);
-+	ok = sub >= 0;
-+	if (ok) {
-+		addr = mmap(NULL, create.size, PROT_READ, MAP_SHARED, sub, 0);
-+		ok = addr != MAP_FAILED &&
-+		     check_huge_mapping(addr, mem, create.offset, create.size);
-+		if (addr != MAP_FAILED)
-+			munmap(addr, create.size);
-+		close(sub);
-+	}
-+	report(ok, 10);
-+
-+	/* Map a PMD, disable THP for the mapping, then fault next to the PMD */
-+	addr = mmap(NULL, size, PROT_READ, MAP_SHARED, buf, 0);
-+	ok = addr != MAP_FAILED && addr[0] == mem[0];
-+	if (ok && madvise(addr, size, MADV_NOHUGEPAGE)) {
-+		munmap(addr, size);
-+		ksft_test_result_skip("%s: [SKIP,test-11]\n", TEST_PREFIX);
-+	} else {
-+		ok = ok && check_huge_mapping(addr + 3 * unit, mem, 3 * unit,
-+					      unit) &&
-+		     check_huge_mapping(addr, mem, 0, size);
-+		if (addr != MAP_FAILED)
-+			munmap(addr, size);
-+		report(ok, 11);
-+	}
-+
-+	close(buf);
-+out:
-+	munmap(mem, size);
-+	close(memfd);
-+}
-+
- int main(int argc, char *argv[])
- {
- 	struct udmabuf_create create;
-@@ -138,7 +305,7 @@ int main(int argc, char *argv[])
- 	void *addr1, *addr2;
- 
- 	ksft_print_header();
--	ksft_set_plan(7);
-+	ksft_set_plan(11);
- 
- 	devfd = open("/dev/udmabuf", O_RDWR);
- 	if (devfd < 0) {
-@@ -268,6 +435,8 @@ int main(int argc, char *argv[])
- 
- 	close(buf);
- 	close(memfd);
-+
-+	test_huge_mapping(devfd);
- 	close(devfd);
- 
- 	ksft_print_msg("%s: ok\n", TEST_PREFIX);
-
--- 
-2.43.0
+> 
+> > There is also the RCU_LOCKDEP check.
+> > rcu is usually used lists (or similar) that are followed often but
+> > relatively rarely modified.
+> > I've not even tried to see what that is about.  
+> 
+> The check asserts that the caller is in an RCU-sched read section. That
+> keeps the root domain alive while __dl_update() walks its span. It does
+> not stop two CPUs from writing the same extra_bw at once.
+> 
+> > If this code is only executed when cpu 'move' then I'd have thought
+> > there would be minimal contention from a single global lock.
+> > This code would then hold the lock.  
+> 
+> __dl_update() runs at each change of total_bw, not only at a CPU move.
+> It runs from __dl_add() and __dl_sub(), on the paths listed in my
+> first reply. Two calls of __dl_update() can only meet on a CPU that
+> moves to another root domain. v13 will not fix this race.
+> 
+> Thanks,
+> 
+> Mathieu
+> 
+> 
 
