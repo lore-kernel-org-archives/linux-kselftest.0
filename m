@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147083;
-	b=0v6MS/VxvnKCi0QsVoKc6jCAjdIe6Ix9synHVBKaBF+ApFax17MBfXlGtLvMhkTqmvRm
-	 r99t7zVBhDPy4ZDMn4GgCVtwsWzqBqxrLXptiyc1+PFyZjHqaRgQLCzuQo7QcM5UB9noG
-	 p/r19BB3NVmWIVz+LYTW/z/WiId4XX0RBdRDENMU2spIIkZmVzTbgWaobpyeHS1N3JEv8
-	 vEHkV41GGr9iFi6PHW6rmym65rmGiaJcPE62tnrfDoIeC8hfCoNh2mxpAPDg8axH4kZGq
-	 82IlkSSqjzYmGkRe8SgaeNnnf+Y6a4Do9PHEVucAxktq0lcv4+/Lvgq2uSsZy7p5rGA==
+	t=1796147084;
+	b=R8PUQD5erlcKe4+dK3gTow/FUh4/nkVaPhlbCqKpwpd8b+sqLnVXvrTA0N9r+IY7auR2
+	 c651E33ZDjmwTgDCJi+pnjIFs+OdWXIGhoPCpTgYXv+pN7lYHQ1AsrQuxXmWpMLRx129U
+	 qMb5tg0jd2O/F1XqExT1giJm/SnrGu2Yj8RGxAi5GNrfCmIIzLcKe3vbzhnp0IshSaUm+
+	 GD1++gluPNiomhPJN6aQaOYOEWu8GqfdOmLkEtRYcsVbY5D+KhfomUHBmf+PQYMwBeSUr
+	 sqZM3atYHQ32DlIj1dZRiF2FiFxxychAJXnNjKx/blc95/eRdiJIhaf8Nz+cj87bvgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147084;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=P4o+AiVj5tYbyk+Mh0S/lUt6CLpWfBLkM5m7ILysVig=;
-	b=BU52y0fPUxU0wbi2GqnbtUwCHx9xr1wCW5cw3ePyIi1ZgJGeIBdT3yek7yVEvDx1UTbr
-	 HNRf8XUnNYKUURRNVzu+9Fxt2a9I6Bw7AKY44lBZGkvnR5S4W+ukSY1NfycayihjzEDh1
-	 BuOTZJafsPzY6gZSBPkR+h+jhHB6Ju49xeiQzzSicqApWVQn8AfLVJE8qkzyRUpwcUh5y
-	 apYp3Ewhq6AnC8usi+uD9k/IA2ZzgKZ8b6zjI+0CO5iH0hw5LzrYwIVF+62AFp7R8n7VN
-	 8Pxa41w9SMvFSV9T3q9kOqROM1x88EwtT3NIY4tCI6jnXzjvm3E110z1sT+BbOYmoRg==
+	bh=jGaxkwuH+37oEweWdoxkOQKsg92YVP7m20Pb479H2jc=;
+	b=n3oyqXV6AywdzObYquvRCXN72soOjYmfVirYNQlM7GKGj4Gsr0ywyhUQi7SG5wPeIwhM
+	 WVVQN9c9ylmhUyh6Z0RFIksL2znvnPn+g2qmOpbrmjtVzjlquKJQBY/HD9yi9V6pt2Kxg
+	 PhCL+/Mz/AqoeDBTkOiWyBqfTRVBHuuLkJvpmZdNN7CHiVe67zLxnN1cFuPSL9NygUV7m
+	 yRmbr9bum3Ht7i8/nbm9nm8E2ppqSiLGtthwsiFugTvBuTUnQIQVWJ4sxxEFPRH5tPLMu
+	 uP9pm2Z3tfX1WBgpTapveQtPGQdFd6Sz2sd/Bg5XWdZ4mGVgzx+hnA3Huvb9aT5pcQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=oFqHxpKJ;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Ssog4b0r;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9682360A6F48;
-	Tue,  1 Dec 2026 17:44:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9682360A6F48
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE8460A6F6C;
+	Tue,  1 Dec 2026 17:44:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CE8460A6F6C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=oFqHxpKJ
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Ssog4b0r
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1796147078;
-	bh=P4o+AiVj5tYbyk+Mh0S/lUt6CLpWfBLkM5m7ILysVig=;
+	bh=jGaxkwuH+37oEweWdoxkOQKsg92YVP7m20Pb479H2jc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=oFqHxpKJe0doZfqS+RC+NHAOAWVvHHNPk2Yht60KZRlry4fdTu2MlJYNaFrPWtlgs
-	 oNBBmRh/PoEfBoXo3j/Nn+nxIgqbsUd1BdtFbI8CTZXlhCaT2nM3+chGCpPylLMwHt
-	 akhsL8JQ/b62eW9vKVigis2VCprVGV5b00N1FLfWhh7z6QrWox7oBY+PNISHO2QMmq
-	 7OTPT0l+ZP741DHQqfK3Eld1sYd1q+zjIBfD9/RHm4zKC5rC/QDVFckktJPC+ZTRkF
-	 R/a8hS4Z7IC+DYgEyPlmvgNoEFyGY6+G8Jx+BB9WgYK3u85R0Ge5UPTEWgt8+ytmza
-	 51n0rMZfej0dQ==
+	b=Ssog4b0r44CK7LZOPFuH3H4SQcj4MuT4HhDuyynFx/JDJSUhBKHrw7X/tsCnhTzZH
+	 Ii1UK6ResCxWZ3L2DF4jaSyq8Oqo1n9kpU3N/Oomj32kAn2mw7hRJixK6BtZS6DTaT
+	 QfzlbBW0XyCf73uhaCz6PEnprPLkz8LxOpxT++czWM+ECe5GCPUHKlU5+DdsC+77k5
+	 fqIJIOjF5fpVlndoBeQQxkPcG2Um1r8gqcB3VT21hYkSLcnotRrEBkqbazdfQfOC5w
+	 x1rzE9dyrZActvch4hdjumx2NU+xhCosCcjBUhOMnrUE7M3J6DoGHdbOyoYfBCPBIt
+	 ysDXwU4TLPYXw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yy13dzzZ4N;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yy65zLzYk4;
 	Tue, 01 Dec 2026 12:44:38 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
@@ -83,9 +83,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	oleg@redhat.com,
 	brauner@kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v13 27/36] sched/deadline: Check the runtime of a task that comes back runnable
-Date: Tue,  1 Dec 2026 12:44:21 -0500
-Message-ID: <d468f98038964c1ab40882b3e25b3bb1051c7089.1796146461.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v13 31/36] sched/deadline: Count a task that departs while a rebuild walks the tasks
+Date: Tue,  1 Dec 2026 12:44:25 -0500
+Message-ID: <d08ae422166abcc534d0d4d081e19f4e899996f3.1796146461.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
@@ -100,59 +100,150 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit a649f237db18 ("sched,dl: Fix sched class hopping CBS hole")
-keeps the runtime and the deadline of a task that leaves
-SCHED_DEADLINE. A task that comes back before its deadline goes on with
-them. So leaving the class and coming back gives no new runtime.
+dl_rebuild_rd_accounting() rebuilds the root domains' accounting in
+two steps. First, dl_clear_root_domains() clears the root domains.
+Then it puts back the bandwidth of the departed tasks, which left
+SCHED_DEADLINE or died before their 0-lag time. Second, the walk of the
+task list counts each deadline task.
 
-But the task can come back with new parameters. If it is asleep, its
-wakeup checks the runtime left against them, with dl_entity_overflow().
-If it is runnable, enqueue_dl_entity() starts a new period only if the
-deadline has passed. The runtime left is not checked.
+A task can leave the class after the clear, before the walk reaches
+it: priority inheritance can deboost it. The walk then finds a task
+out of the class, and skips it. Neither step counts its bandwidth. The
+comment above dl_departed_list lists this as a known gap.
 
-So a task can come back with a smaller runtime, and still run on the
-old one. Admission control counts only the new one. Juri Lelli found
-this case. On v7.4-rc2, a task of 50ms every 100ms came back through
-SCHED_OTHER with 10ms every 100ms. It ran 39ms of the next 100ms.
+In this example, the deadline task W waits with a timeout on an
+rt_mutex that T holds. T was a deadline task too. While W boosted it,
+sched_setattr() switched T to SCHED_OTHER. The boost keeps T in the
+class, with its bandwidth. W runs on CPU 1. CPU 0 rebuilds the
+accounting, for example after a write to cpuset.cpus.partition.
 
-Fix this by applying the wakeup rule to a task that enters the class
-runnable, with update_dl_entity(). It starts a new period, or reduces
-the runtime of a constrained task, if the runtime left does not fit the
-new parameters. The task gets no more than a wakeup would give it.
+  CPU 0                                  CPU 1
+  -----                                  -----
+  dl_rebuild_rd_accounting()
+    dl_clear_root_domains()
+      clear total_bw
+      put back the departed tasks
+                                         W times out: remove_waiter()
+                                           rt_mutex_setprio(T)
+                                             switched_from_dl(T)
+                                               dl_task_depart(T)
+                                                 T joins the departed list
+    walk of the task list reaches T
+      T is out of the class: skip it
 
-The return_running_new_params case, added to deadline_bw_test later in
-this series, tests this. It fails on v7.4-rc2 and passes with this
-patch. The return_asleep_new_params case tests the wakeup, and passes on
-both.
+total_bw then misses the bandwidth of T until its 0-lag time. Meanwhile,
+sched_setattr() can admit tasks beyond the capacity of the root domain.
 
-Fixes: a649f237db18 ("sched,dl: Fix sched class hopping CBS hole")
-Reported-by: Juri Lelli <juri.lelli@redhat.com>
-Closes: https://lore.kernel.org/all/avHvPjz4dL0zNyGb@jlelli-thinkpadt14gen4.remote.csb/
+Fix this by counting such a task in dl_task_depart(), as the walk
+would have. dl_bw_move_blocked() already tells whether the walk has yet
+to reach the task. Count the task on the CPU it departs from, or else
+on the CPU recorded with it, or else on an active CPU of its mask. If
+none is active, leave it out, as the walk does.
+
+A task that dies in the same window departs too. The walk counted it
+from the departed list, unless release_task() had taken it off the
+task list. dl_task_depart() now counts it in both cases.
+
+This was found by reading the code, and by a Spin model of the
+accounting. The pi_deboost_during_rebuild case of deadline_bw_test
+races the timeout with the rebuild. It failed in 35 of 43 runs without
+this fix, and passed in 35 of 35 with it. "selftests/sched: Test PI
+against hotplug and rebuilds in deadline_bw_test", later in this
+series, adds the case.
+
+Fixes: f9a25f776d78 ("cpusets: Rebuild root domain deadline accounting information")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ kernel/sched/deadline.c | 54 ++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 45 insertions(+), 9 deletions(-)
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index b65e5bfec2f4..9754b72af895 100644
+index 7aa6c3f7e99d..ef97b07c0aa2 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -2969,6 +2969,14 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 		update_dl_entity(dl_se);
- 	} else if (flags & ENQUEUE_REPLENISH) {
- 		replenish_dl_entity(dl_se);
-+	} else if ((flags & ENQUEUE_CLASS) && !is_dl_boosted(dl_se)) {
-+		/*
-+		 * The task enters the class runnable. It may come back before
-+		 * its deadline, with the runtime left from older parameters.
-+		 * Check that runtime against the new parameters, as a wakeup
-+		 * does.
-+		 */
-+		update_dl_entity(dl_se);
- 	} else if ((flags & ENQUEUE_MOVE) &&
- 		   !is_dl_boosted(dl_se) &&
- 		   dl_time_before(dl_se->deadline, rq_clock(rq_of_dl_se(dl_se)))) {
+@@ -253,12 +253,14 @@ __dl_overflow(struct dl_bw *dl_b, unsigned long cap, u64 old_bw, u64 new_bw)
+  * harmless.
+  *
+  * A rebuild drops the bandwidth when the CPU recorded is no longer
+- * active. It also drops the bandwidth of a task that dies while the
+- * rebuild runs. The walk of the task list does not find that task, and
+- * it was not dead yet when the list was put back. The same happens to a
+- * task that priority inheritance deboosts while the rebuild runs. It was
+- * in the class when the list was put back, and out of it when the walk
+- * reaches it.
++ * active. It also drops the bandwidth of a task that release_task()
++ * took off the task list, if its last schedule comes after the walk.
++ * The walk does not find that task, and it was not on the departed
++ * list when the list was put back.
++ *
++ * A task can also depart after the list was put back, and before the
++ * walk reaches it. Priority inheritance can deboost it, or it can die.
++ * dl_task_depart() then counts it, as the walk would have.
+  *
+  * dl_departed_lock protects the list and both counts. Take it with
+  * interrupts disabled, under the task's rq lock or pi_lock or in the
+@@ -376,6 +378,23 @@ bool dl_task_holds_bw(struct task_struct *p)
+ 	return dl_se_holds_bw(&p->dl);
+ }
+ 
++/*
++ * Add the bandwidth of @p to the root domain of @cpu, for a task that no
++ * root domain counts now. Record @cpu, and date the record with the
++ * current dl_bw_gen. The caller holds dl_departed_lock.
++ */
++static void dl_task_count_bw(struct task_struct *p, int cpu)
++{
++	struct dl_bw *dl_b = dl_bw_of(cpu);
++
++	lockdep_assert_held(&dl_departed_lock);
++	raw_spin_lock(&dl_b->lock);
++	__dl_add(dl_b, p->dl.dl_bw, dl_bw_cpus(cpu));
++	raw_spin_unlock(&dl_b->lock);
++	dl_record_bw_cpu(&p->dl, cpu);
++	p->dl.dl_bw_gen = dl_bw_gen;
++}
++
+ /*
+  * Put @p on dl_departed_list. The root domain of the CPU recorded with it
+  * keeps its bandwidth. @p leaves SCHED_DEADLINE, or dies, before its
+@@ -400,6 +419,24 @@ static void dl_task_depart(struct task_struct *p)
+ 	if (dl_se->dl_bw_gen == dl_bw_gen && !dl_bw_rebuilding() && cpu_active(cpu) &&
+ 	    cpu_rq(cpu)->rd == cpu_rq(dl_se->dl_bw_cpu)->rd)
+ 		dl_record_bw_cpu(dl_se, cpu);
++	/*
++	 * dl_clear_root_domains() counted the departed tasks, and the walk
++	 * of the task list counts the deadline tasks. A task that departs
++	 * after the clear, before the walk reaches it, would be counted by
++	 * neither. Count it here, as the walk would have. Use the CPU it
++	 * departs from, or else the CPU recorded, or else an active CPU of
++	 * its mask. If none is active, leave it out. While the sched domains
++	 * are rebuilt, the clear is still ahead, and finds the task on the
++	 * list.
++	 */
++	if (dl_bw_move_blocked(p) && !dl_bw_rebuilding()) {
++		if (!cpu_active(cpu))
++			cpu = dl_se->dl_bw_cpu;
++		if (!cpu_active(cpu))
++			cpu = cpumask_first_and(cpu_active_mask, &p->cpus_mask);
++		if (cpu < nr_cpu_ids)
++			dl_task_count_bw(p, cpu);
++	}
+ 	list_add(&dl_se->dl_departed_node, &dl_departed_list);
+ }
+ 
+@@ -4539,9 +4576,8 @@ void dl_add_task_root_domain(struct task_struct *p)
+ 	 * dl_clear_root_domains() put it back as a departed task, and
+ 	 * priority inheritance boosted it into the class since. Or it died
+ 	 * since the rebuild started, and dl_task_release_bw() released its
+-	 * bandwidth. A task that died since with its 0-lag time ahead is on
+-	 * the departed list. Count it in the root domain of the CPU
+-	 * recorded, if that CPU is active.
++	 * bandwidth. Or it departed before the walk reached it, and
++	 * dl_task_depart() counted it.
+ 	 */
+ 	if (p->dl.dl_bw_gen == dl_bw_gen)
+ 		goto unlock;
 -- 
 2.47.3
 
