@@ -1,98 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116022;
-	b=TJW0FpZNRaJopyXD7XF/XxJ/A0KBhmeDotxqDiMvU08aiukKjAB4qtiUD3TeQMlem6nJ
-	 2eSi/Gs916v6xlxNolGjssiTChIgq75IW9vNiCnZxtBAaM+gOW/tnvMuxazwA1GliEV0w
-	 VsxGTtZnUUkOrb3S0tTOE4aZXjigekWP6Kab1ruluRyH5xfkSypZIzgrhQTU8A2sB6A0N
-	 2hQ5gsRCeAjOIhpVt6W+U4H8Q0i/5RTI47iWBU1yNNwQp21v3x/BOa3ugjl2WseqgDpMU
-	 jYjXc1sYFoMmEWaSfj2YWb+1YYnEBTHot9nsrx2UVq9TY/luMU5dYdMqYgmTFNq7Izw==
+	t=1796116157;
+	b=LRLYJRTEYeW/e0a9ek/TEU/3XVFCzncKWv646tYqxSYb3cSYLy7G7P8oL0UvJzSkiBt4
+	 Ws5Yje+iSGsbiJI6zz2L8718OjVlJFPRYx2zCyOOatQ8vFb1mz5v99x8LGycoj1NDH7/m
+	 fJe35Lys9l5qGJo6RVURkRbmJaNzJ0hmKmRH56J5X4ZKVA7DEkCfATIAQkoNyYbCpmcJi
+	 VtlaOst1ylPUyOIY5da80Knv/5SsXKtgsF0H0JGJ0NIqdEPhwEntieEzS0TTkuI/+g1O3
+	 7JT5q6+CCzRIkv+L8t9E9aiAAkdOF+oa71IiX0XTRo3a4KdE/R3Z19Kaqac7h6mYh2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116022;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=cUqAgbtUK4hAuMc2t2hK1F38PRBuILhgXfGs91LTZn0=;
-	b=CCuZd4eOnmS3csuD6ZXWgeFTN4tQ+bV7BFfmwYc4w3BzHqsDCL0u5J0JKV9rbq43s9el
-	 fi4esFsQ+wp5kFxeVfZlxt6kIHpMFspArga5DUVy4IxTy/mk02rezxOgffZf5VRhT/tdX
-	 kwA9uZbH8FWZtzuN6Yw0uSgmj9QbTf3kRZQfH7jasqsh8y+rL9RXPpd+7zJl9LKe49jpo
-	 lFeL23fYHZh+LKb329XsOZK3oAWxrwIl/9Fz4AHjVpeKmGd09t667u0UqQr/aHpwSmAzM
-	 bWlrfdNcs10SN16na0cdJSUahasUW3+v9A26fsnv+8JoUi40ibg2MWIo0nJ8EwQK8xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116157;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=fitoFKtcKOHFd4+ISQk35YyZpEp430ytCE+/Cena90w=;
+	b=GrJ3c6WzrPsJHl+KFMDnt4jp9zSLClkqUCghHg2UDXGixbqonMk/82gc0OK+ANFNULe1
+	 mNQGGOO1uHkUhaUEkBanuAEndMxzhp4kj2VZfkIHTdxhOs2n9bma+NwEn+QzKAgqgikYz
+	 WYeaZ7eVAHG1PO23upAyegxGgC71UYo4pBmgk+w3FVGgn3JDnOb2fmEWkrgL3ZX8cjHLh
+	 aXHaHO166iFKvUjk9x8aWUPHRltRWdP9ApbnQCC9JOyFKKbu9nJ60pshB74k3RydY41pz
+	 kFwXaxpOsR0D5dcZOT+pGwbsuEafCRr5AEJ0JgWfi+rTEfWBdhavjORxVPMB6sPCvWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kekl3hkh;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8RLUlSX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D8C7606A327
-	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 09:07:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D8C7606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C325606A31A;
+	Tue,  1 Dec 2026 09:09:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kekl3hkh
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386c4d2e2ccso11293518eec.0
-        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 01:07:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796116021; x=1796720821; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cUqAgbtUK4hAuMc2t2hK1F38PRBuILhgXfGs91LTZn0=;
-        b=kekl3hkhkrc1kIu22aYLYOejWw6iBC2urQR/Q6mXbJ+TBzcXA4zIVqi9JgEiQxCq5Q
-         OCvYlmlxwtDFFeCQGv7spn0oeoyx0rmsQlb50Npp95vGTbsRukK3bB6dbH+ld7Baffkl
-         UFVfRf9y3Xr8XWoNFkTA19Le0jLMd/e2pFRtnoPnQm4vQaJdr1kdyCZ5Au8zaz6jQ2v1
-         93v73Z8BSRaBsI/tw9DaPTTTF5hNEPy7vXOYATAYlFSa3pa827OiDw3VUC6KPCoV2geJ
-         3TIGOVErP6MdKHTa3qF22SxPW5PoG6stwDgjUD4BgiA6GXDrjvN21k+Obo+z/bHeyMfk
-         D++g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796116021; x=1796720821;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cUqAgbtUK4hAuMc2t2hK1F38PRBuILhgXfGs91LTZn0=;
-        b=fs+qTyvQICBz7idxiUZXZTquqf5NmEyX3LAMxegh0R9+Wz5AUgCSHpohji0ABEv12N
-         syWLAAEOz8dhWohsbBoO7pviqBsQFa991H09/NjwL83Dh4oFTvQbPeVLGI52EJTRWj67
-         ogCMk0GbZvZDe1iiDmgVRytb0ef1q6Uw2ShowG7reEUfn1JFY2rJJtoFZpeLaDStriWz
-         186FjcELQ+dgYLpj2fX+HdWvLn9xA4WqfYL+S5EXYACuu8pvYUIVIXnX0Bh2olhMpdXT
-         pCGjBq+qPZS67cpkFynmsnDkYQQpF3/lmpgRw7XnjHcTv4IY3me10IopW9VidMl1dAWZ
-         pYEQ==
-X-Forwarded-Encrypted: i=1; AL+hErFMlOpLtY/2HfKzR+oVKWV4OQ73ZavLNHkxpm/sahw3MUnqufXJwxoO8hSlvAn9AqGYPyNT3Qoh0IMJVQ6hgcs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8VQr3i+lKSDD/x56nOiMNa5kTP48gnzW6hJ3wpepMf5Zt3ZXye
-	RTfSB+ZddtMBDzAzrYQgsV+nkpwsMTGCWK/bSZary4KEh8I92AdbJumd
-X-Gm-Gg: AZFdTZdmV2FG6b5PftwcJyi2vKCN1t9SUIClJG4KAjS/pK1CgxuECf+gLRTSUFlZ6Hf
-	Pq49qUmWEHMJWOYwzU+8yzrmIHKJ4RiFjFp6F+k/3mobXf/BbUbtFzFWXc8Uxv5H556b5nIZLQM
-	BkPxt43+me2IWx/aVBWm6W2CPbTE7WGzcs8l5HKUmFFgYw5gLRpUIYgk0jcP2WLFSRnKTujLacs
-	Hee8RIdA9yszwvgik4CkA9M9KrFrzCN6+kLiAqB3sqYLZCzN6aeBeMykI0O7RcKvDft8SVTSbix
-	qCiffkeh1ssq3b+Oc7Cj494zIXaAMKRDWGTy/HDhEA8ZwMn+S2QwmLBBfG1d0rsVuV21R0aoYkY
-	/nBrvvA3iIHDIBAlF1aZbNJtU+yhr0HkWT/c1kbFoRPkIYHoGB53iILrjGCvMCBJmehg7bAcV4C
-	OB+YbJgYup57Ui+XiDUq1AFurU4Xssob0f3W59EI8oRhTLb0kDBwCsnMBycY2m1apc/7gNvlILs
-	8Ko4R9RFwRJ5r+29QXrUrjfICuEuq8gpa+IOgXq/rXl0RvRRMMXLPqScqoALjOFMRmM2JgDrLaE
-	i7jIQr/dbCKT9CLSq6XJ3wTiAbTWX9kVPfM+FSBSBA==
-X-Received: by 2002:a05:693c:88cd:20b0:386:a16d:1bce with SMTP id 5a478bee46e88-386a16d1cb0mr28450947eec.36.1796116021304;
-        Tue, 01 Dec 2026 01:07:01 -0800 (PST)
-Received: from 10-86-27-207.ban-spse ([165.204.217.251])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm68131562eec.17.2026.12.01.01.06.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:07:00 -0800 (PST)
-From: Gokul K <gokul02k@gmail.com>
-To: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	kvm@vger.kernel.org
-Cc: Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	Peter Gonda <pgonda@google.com>,
-	Jing Zhang <jingzhangos@google.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] KVM: selftests: Free the stats id string when no stats are defined
-Date: Tue,  1 Dec 2026 14:36:32 +0530
-Message-ID: <20261201090632.2482795-4-gokul02k@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261201090632.2482795-1-gokul02k@gmail.com>
-References: <20261201090632.2482795-1-gokul02k@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8RLUlSX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB4ED1F0089B;
+	Tue,  1 Dec 2026 09:09:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796116157;
+	bh=fitoFKtcKOHFd4+ISQk35YyZpEp430ytCE+/Cena90w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=O8RLUlSXH+f3UZXbFrxNLwGoELDkQJJZqCtzEIwDIOwG386h6Fk1Vxeje7CkpTRU7
+	 Wq/pix7ngppNcOgsVzWWQ7ydAdmPnOGNe83m+p15CrsMnSsnZ0Azzow4OA16MCnaNN
+	 zH4pHzW12GqvVH57gjkUkVGDb5bCzebiEV8scrQsmvQZrRx84+/05TE532w2NLBP/p
+	 z4ibp1ueo4UzJ16YHVRqVNQWa+eZHuvlfygC9tikZHB6d3XNP5rE4qA+R1NrlLRCxv
+	 J3dog99D+F+0AN/ZByncTbEVcibGbPzscu55sntA73hfLtK6t6zoqzlSttfFhWn2ox
+	 +DvsXK+tM+Eog==
+Message-ID: <b3e67ffc-5610-4598-9291-ee0264983a4a@kernel.org>
+Date: Tue, 1 Dec 2026 10:09:04 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -102,36 +51,142 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 00/15] xdp: add SKB core extensions to keep RX
+ metadata until skb creation
+To: Tianyi Gao <tianyi@cloudflare.com>,
+ Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: bpf@vger.kernel.org, netdev@vger.kernel.org,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Jakub Kicinski <kuba@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Vladimir Vdovin <deliran@verdict.gg>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Donald Hunter
+ <donald.hunter@gmail.com>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Magnus Karlsson <magnus.karlsson@intel.com>,
+ Tushar Vyavahare <tushar.vyavahare@intel.com>,
+ Jason Xing <kerneljasonxing@gmail.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Madalin Bucur <madalin.bucur@nxp.com>, Ioana Ciornei
+ <ioana.ciornei@nxp.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Chris J Arges <carges@cloudflare.com>, Jakub Sitnicki
+ <jakub@cloudflare.com>, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ llvm@lists.linux.dev, kernel-team@cloudflare.com
+References: <cover.1794281983.git.tianyi@cloudflare.com>
+ <DMST78XBB2RK.2BKP3O07GEWZQ@gmail.com>
+ <CAG4wq-cXJtTzG2GO9KTL04b=prS+X67fRBJ=nriOO0G-24Rjzw@mail.gmail.com>
+Content-Language: en-US
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+In-Reply-To: <CAG4wq-cXJtTzG2GO9KTL04b=prS+X67fRBJ=nriOO0G-24Rjzw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-stats_test() allocates the id string before it sanity checks the header,
-then returns early if the kernel reports no stats descriptors. The normal
-path frees id along with stats_desc and stats_data, but this return does
-not, so the allocation is lost.
-
-A goto would be wrong here: stats_desc and stats_data are still
-uninitialised at this point, and the common exit path frees both. Free the
-one live allocation instead.
-
-Fixes: 0b45d58738cd ("KVM: selftests: Add selftest for KVM statistics data binary interface")
-Signed-off-by: Gokul K <gokul02k@gmail.com>
----
- tools/testing/selftests/kvm/kvm_binary_stats_test.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/tools/testing/selftests/kvm/kvm_binary_stats_test.c b/tools/testing/selftests/kvm/kvm_binary_stats_test.c
-index b7dbde9c0843..89ae011ffae9 100644
---- a/tools/testing/selftests/kvm/kvm_binary_stats_test.c
-+++ b/tools/testing/selftests/kvm/kvm_binary_stats_test.c
-@@ -53,6 +53,7 @@ static void stats_test(int stats_fd)
- 	/* Sanity check for other fields in header */
- 	if (header.num_desc == 0) {
- 		ksft_print_msg("No KVM stats defined!\n");
-+		free(id);
- 		return;
- 	}
- 	/*
--- 
-2.54.0
 
 
+On 11/12/26 15:55, Tianyi Gao wrote:
+> Hi Alexei,
+> 
+> On Thu, 12 Nov 2026 00:34:54 +0000, Alexei Starovoitov wrote:
+>> I'm with Stan on this. It looks heavy.
+>>
+>> How about the following idea:
+> 
+> Thank you very much for the patch and the idea. I really appreciate it!
+> 
+> v1 uses the skb_ext-like layout mainly because of the earlier pushback
+> on a fixed struct [1][2]. This series adds only the three most commonly
+> needed types of RX metadata. A 12-byte fixed struct that takes headroom
+> only when any RX metadata is stored can be a reasonable middle ground.
+> 
+> I would like to hear from Jesper and Jakub before I move to v2.
+> 
+
+Short version: the RX metadata must travel with the xdp_frame, in a
+format the kernel knows. Fixed struct or skb_ext-like is secondary.
+Jakub, this builds on your "driver always populates" idea [1].
+
+I like Alexei's fixed struct, and I have changed my mind. In July I
+proposed the skb_ext-like layout [2]. A fixed struct is simpler and
+good enough. The fields are HW offloads that map to fixed skb members
+(hash, VLAN, csum). The list is short and stable: 12 bytes today, and
+below 24 bytes even with RX timestamp and RX queue index. It stays
+inside the cache line of the xdp_frame.
+
+Our main use case is XDP_REDIRECT into cpumap and veth. There, core
+code builds the skb from the xdp_frame on another CPU: the cpumap
+kthread, or veth in threaded NAPI mode, which we run in production.
+Today the RX hash and the csum status are lost on the way. GRO on the
+remote CPU then puts all flows in one bucket, and veth verifies every
+checksum in software.
+
+The values could travel in data_meta, with a second XDP prog at the
+target that calls a setter. We do not want that. data_meta is a
+contract between BPF progs, in a format the kernel does not know. And
+it needs a BPF prog at every place an skb is built, also on veths
+where a service owns the XDP prog.
+
+Jakub, I know your objection is the model, not only the layout [3].
+How I see it: the RX descriptor is a HW ABI. The NIC defines and
+writes it, the kernel only reads it. The xmo callbacks (xmo_rx_hash,
+xmo_rx_vlan_tag, ...) read the descriptor and decode it into one
+common format, which maps to the skb.
+
+A per-driver setter must store the value in one of two places:
+  - Back in the descriptor, in HW format. That is device-owned memory,
+    and some values have no field there (e.g. csum_level).
+  - In driver memory, in the decoded format. Then every driver keeps
+    its own copy of the same struct, with the same setter.
+A kernel-known area after the xdp_frame is that copy, done once.
+
+The bigger reason is the direction. When the kernel knows the format
+(fixed struct or skb_ext-like), the xdp_frame becomes a mini-SKB: it
+carries what the skb needs, so core code can build the skb. The end
+goal is that NIC drivers stop allocating skbs, and send the xdp_frame
+into the netstack instead. ice is already close: it builds the skb
+with the generic xdp_build_skb_from_buff(), and then fills the fields
+from its descriptor. Later, GRO can check an xdp_frame against the
+current GRO packet, and skip the skb for every packet it merges. A
+per-driver setter cannot get there. Driver-local state is gone when
+the frame leaves the driver, and core code cannot read it.
+
+Jakub, I agree with you that the driver should always populate the
+area [1]. The difference is when: after the XDP prog has run.
+  1. The prog runs first. Nothing is populated, so XDP_DROP stays as
+     fast as today.
+  2. The prog stores the values it changed, for example the csum status
+     after a decap [4], or a new or cleared VLAN tag.
+  3. On XDP_PASS and XDP_REDIRECT, the driver fills the other fields
+     from its descriptor.
+
+This also fixes XDP_PASS. Today the kernel does not know what XDP
+changed, so the driver applies HW info that may no longer match the
+packet, and XDP cannot change a stripped VLAN tag at all. We run with
+VLAN offload disabled for this reason. A return code like
+XDP_PASS_MODIFIED would only say "something changed". With a store,
+the BPF-prog corrects exactly the fields it changed. This is the
+explicit update/invalidate plan Jakub asked for [5].
+
+--Jesper
+
+[1] https://lore.kernel.org/all/20250805172831.213ddd8d@kernel.org/
+[2] 
+https://lore.kernel.org/all/1d5521eb-84fc-4417-a3f5-6366694d160a@kernel.org/
+[3] https://lore.kernel.org/all/20261117161856.6f6c2ce9@kernel.org/
+[4] https://lore.kernel.org/all/20260227153231.78d16b69@kernel.org/
+[5] https://lore.kernel.org/all/20260722113525.34092660@kernel.org/
