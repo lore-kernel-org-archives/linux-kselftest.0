@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107585;
-	b=zWvId8v2ikB8XCrMXYnY2skDwaVERemsU602v9NaF0gG/c1fZoAQOAqCftK/jEMuUjTK
-	 WiQfag+yRYA5GO2HMfRM+8reTYRBN0A4TxZb7h+UzslZqO/RHyiyR24El4bObSbFlEZ7a
-	 tTL2/cTLuCUt5MGAnqj81o8D5RqwV3VZaQOb4XlCCK2ZxtC0KrcMGgmEomugw/8qWKSPs
-	 f4vf0A2a1dhk2LAM0w9n2WBFPySROXBzTkFkm02pp53MksEzqyV5TiYLduGTMzYN68YDd
-	 W1uYKd3mHXfPO4U3GzDakSApNurJ7k6cwepjrUnsjksekkvSvMxiJdEHUcImzKXgQpA==
+	t=1796107587;
+	b=lkx/Mcc7EzYtXKLRCcNRlcE8T3lS4R2E6Nux+VPulxRoVouZAfAyT4KnJqaixjLr7Sl+
+	 tpAXPtdF2LY2YNU6U0rGfYeRjtqqL5Km927N1Wpjse19hdYm+Y0+NjrfTdZNeZ6eutL2l
+	 X8coBLHnJh8Z5LqyfQbJ3bz40cJwulHHR12VivNjRbDbRlqyp9R2otAmO/aFOofkY+u4a
+	 60wB3dBZkRCKooZfq9o4qXyLXiNh92JNZuaMcQ8Jq/Bw2i8sxRfoem8YPfHRXJgABvDf3
+	 LDp/crOmUvDobvFI1GAY3oKs4rl2aDxY7W6HT+6Z4R/wE7YdkkFuWZeqvw10gh/wRcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107587;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=CODcADl0U6Av0ZfaLM+Jw0yTB2O7KgfzizrbSd9zM5U=;
-	b=s/BHQMBbgyqxaSNtKVO0NGy9T41M/eSpBXHQ3s1Yz/UuUaBEUKS8ggnDVyRTKyc83TP1
-	 ac13g51seO42uO7E25jMwoHNTMXpHh6AjKgwNmnRRB5Arm2Kj6FjMAlk8bKWojJ53FjfV
-	 g77Jl5+eXmkjJ5eGjaHBasf+wtEtUsgRbqsJjYRQpggcHphntD7Kgxw5+Ry+h7WqXHHg2
-	 wAXj73Q6Df9TsvCSM2PCHBZ8Xkn1KMaxmA3NJjY7HbnTj98YeYQGtfMJzZHx6vBLCTd3X
-	 sPs7/NHzDiT7cGqCCtohh9NOJYeocBz6BtX/ePdOK6+DU/gWeDj1Mj8D7BMWYtLDAQw==
+	bh=JRW/hi6pFxgu4cGwEU4hlIi2CVmr9JlGubzQMoZ1WcI=;
+	b=pBagmhR51VCG74pMgCm2TV+iqJ72EiPrVjIYo/Xaf0qUcDF4PUzymvaYPC5rewwl3/jP
+	 QAibfy21MNQLVNKUuPEAVf8E6gNrNQEIEk7Co6H/rjA5ObIRHBpkfGMb/6pPe173TAWfB
+	 giUhPckWXc/WLfWbMJ548Sbz9roEQ0x3jLqY4DKDzf1zSE4iR+4V3XlRvDOcInEpcPQeP
+	 +CJyJGNnsc1NS1wgITHpe91MpTXu9L+uqBTadb27DVeaowsZfr66vBTnXksAjGEYRUK71
+	 1mpzK94RE87WjuT3ByYzvJqXPm6vShmEaQ34RWR0JRva+MpoOVcm9/UW3Tb86DGrjPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MUFQZPQI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFt21PIp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57CA2606A688;
-	Tue,  1 Dec 2026 06:46:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8BA606A69D;
+	Tue,  1 Dec 2026 06:46:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MUFQZPQI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66C441F00930;
-	Tue,  1 Dec 2026 06:46:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFt21PIp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E3241F00A21;
+	Tue,  1 Dec 2026 06:46:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796107585;
-	bh=CODcADl0U6Av0ZfaLM+Jw0yTB2O7KgfzizrbSd9zM5U=;
+	s=k20260515; t=1796107587;
+	bh=JRW/hi6pFxgu4cGwEU4hlIi2CVmr9JlGubzQMoZ1WcI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MUFQZPQII8VMywhVF+Tqw76EgQz1ez9OWJ1qEu0gR0TcK+n/Ju++RK2p1kAhmaZfc
-	 a+kW7vaG9Vr1AEsW+Mn78f6cs14En/NaITqD+PWR8nGSda9QytSBkxKuicC73gNFPk
-	 osyHdKRy/L8wai4XOC+uJOXE+8ZWEZyvVB3uhq5dCN0ug21zVa8/QiRvaT9XDf31mg
-	 TjdeDFthYe7vUvA4b+v509uKitruw9qcAcZYm9/ksRtWvFJP82aJoMBWVakTpR/o1A
-	 bPctY/LfyIcWMlMNRNFux/zQNJ0xAKC+/s5GxPZdu5x7OW1io/mZ16R7jFpXKZiGKN
-	 lNPWhvXeKZxAQ==
-Subject: Re: [PATCH net-next v5 11/12] selftests: net: add amt_v6.sh for an
- IPv6 outer transport
+	b=GFt21PIpUsSr39AB0LS67f3ztGvdb9tRex5b2fv6ZlK/aWhdER3wNm+9DxnpCO0/P
+	 SmXdCDXkEwBxL1gq8sahMiSGYAcVFFpUtSjFCaVkfmpX7XY3Gid93BLtz8xB+sbARn
+	 30wVmHNqLc3bTyrgZHZxrNt54FkL8ygmfIwu5T39QbARFVFPGPRKf5J7KU/kkwmhCP
+	 4H3HGN6oGAp5vQTwftPdITPo0pvbZmevh4Sf1CzwHbxYoBYaqCTx5Qs0X4qyXCo9Vo
+	 i+jZVqqU99cym5YpmA0XyKxpxIF0S3SAKw8qT7+YLo87Ba7jGSRWR2ofl0o/nM8oWY
+	 nCK2avsnh5m5g==
+Subject: Re: [PATCH net-next v5 12/12] selftests: net: add amt_gw_v6.sh for
+ the IPv6 netlink attributes
 From: netdev-bot+sashiko@kernel.org
 To: omar@blockcast.net
 Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
  horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org, willemb@google.com
-Date: Tue, 01 Dec 2026 06:46:23 +0000
-Message-ID: <179610758393.3146.1477119977377490689@kernel.org>
-In-Reply-To: <20261130064249.1874523-12-omar@blockcast.net>
-References: <20261130064249.1874523-12-omar@blockcast.net>
+Date: Tue, 01 Dec 2026 06:46:25 +0000
+Message-ID: <179610758587.3146.15824857978778400410@kernel.org>
+In-Reply-To: <20261130064249.1874523-13-omar@blockcast.net>
+References: <20261130064249.1874523-13-omar@blockcast.net>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +65,10 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,187 +76,168 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] In tools/testing/selftests/net/amt_v6.sh, test_local_source()
-  takes `[ $((d1 - d0)) -ge 3 ]` (line 504) on amtr's rx_dropped as…
-- [Medium] In disc_answer() (line 371) and local_src_answers() (line
-  443), the tcpdump capture runs under `timeout 6`, which starts…
-- [Low] In amt_v6.sh, the main body runs `set -E` and `trap 'setup_fail
-  $LINENO' ERR` (lines 541-542, 546) around setup_topology().
+- [Medium] Four rejection cases in amt_gw_v6.sh only test the kernel rule
+  they are named after if iproute2 sends an unspecified or multicast…
+- [Low] probe_v6_gateway() in amt_gw_v6.sh also skips on any probe-
+  creation error containing "Operation not supported" (line 70).
 
 --
 
-selftests: net: add amt_v6.sh for an IPv6 outer transport
+selftests: net: add amt_gw_v6.sh for the IPv6 netlink attributes
 
-This adds amt_v6.sh, a variant of amt.sh that moves the AMT gateway<->relay
-link to IPv6 and adds more gateways on that link to exercise the per-/64
-tunnel cap. It also checks Packet Too Big handling, that Discoveries sent to
-ff02::1 or from the relay's own address get no answer, and that the gateway
-rediscovers the relay after down/up.
+This adds a netlink-only selftest for the AMT IPv6 attributes
+IFLA_AMT_LOCAL_IP6 and IFLA_AMT_DISCOVERY_IP6. It checks that IPv6 and
+IPv4 gateways and relays read back correctly through amt_fill_info(). It
+also checks that each new link-creation rule rejects bad input with the
+expected extack message, and a probe skips the test when iproute2 or the
+kernel lacks IPv6 AMT support.
 
-> diff --git a/tools/testing/selftests/net/amt_v6.sh b/tools/testing/selftests/net/amt_v6.sh
+> diff --git a/tools/testing/selftests/net/amt_gw_v6.sh b/tools/testing/selftests/net/amt_gw_v6.sh
 > new file mode 100755
-> index 0000000000000..8e080d60d5a46
+> index 0000000000000..f44e95051b74f
 > --- /dev/null
-> +++ b/tools/testing/selftests/net/amt_v6.sh
-> @@ -0,0 +1,564 @@
+> +++ b/tools/testing/selftests/net/amt_gw_v6.sh
+> @@ -0,0 +1,221 @@
 
 [ ... ]
 
-> +	SMCDIR=$(mktemp -d)
-> +	ip netns exec "$RELAY" smcrouted -P "$SMCDIR/pid" -u "$SMCDIR/sock"
-> +	slowwait 5 test -S "$SMCDIR/sock"
+> +	if ! add_amt amtprobe mode gateway local "$V6_LOCAL" \
+> +	     discovery "$V6_DISC"; then
+> +		case "$ADD_ERR" in
+
+[ ... ]
+
+> +		*"Local attribute is required"*|*"expected rather than"*|\
+> +		*"IPv6 support is disabled"*|*"Unknown device type"*|\
+> +		*"Operation not supported"*)
+> +			echo "SKIP: no IPv6 AMT support: $ADD_ERR"
+> +			exit "$ksft_skip"
+> +			;;
+> +		esac
+> +		echo "FAIL: cannot create an IPv6 gateway: $ADD_ERR"
+> +		exit "$ksft_fail"
 
 [Severity: Low]
-Can this print false setup failures on a run that passes?
 
-The main body runs setup_topology() with errtrace on and the ERR trap set:
+Is the "Operation not supported" pattern in probe_v6_gateway() intended?
+The commit message lists the probe's skip conditions one by one and then
+says:
 
-    set -E
-    trap 'setup_fail $LINENO' ERR
+  "Any other failure to create the probe link is a FAIL."
 
-With set -E, command substitutions inherit the ERR trap. slowwait goes
-through loopy_wait() in lib.sh, which runs the probe like this:
+"Operation not supported" is not in that list.
 
-    if out=$("$@"); then
+When amt is missing, __rtnl_newlink() already sets an extack, and the
+script matches that message separately:
 
-The if only suppresses the trap for the assignment in the parent shell.
-Inside the $(...) subshell, a failing test -S is an ordinary command, so the
-inherited trap fires. setup_fail then prints "FAIL: setup failed at line N"
-to stderr and exits only that subshell.
+net/core/rtnetlink.c:__rtnl_newlink() {
+    ...
+	if (!ops) {
+		NL_SET_ERR_MSG(extack, "Unknown device type");
+		return -EOPNOTSUPP;
+	}
+    ...
+}
 
-smcrouted creates its socket after it daemonizes, so the first polls usually
-fail. Each failed poll prints a false FAIL line, even though setup succeeds
-and the exit status does not change.
+With an iproute2 that supports extended ACK, the strerror match mostly
+catches an EOPNOTSUPP that has no extack message. One example is a netdev
+notifier failing during register_netdevice() or netdev_upper_dev_link()
+in amt_newlink().
 
-Could this wait run outside the ERR trap, or without set -E?
-
-> +	ip netns exec "$RELAY" smcroutectl -u "$SMCDIR/sock" \
-> +		a relay_src 172.17.0.2 239.0.0.1 amtr
+This is unlikely on a dummy device in a fresh netns. Still, wouldn't such
+a create failure become a SKIP instead of a FAIL? You could either drop
+the pattern or list it in the commit message.
 
 [ ... ]
 
-> +disc_answer()
+> +expect_reject()
 > +{
-> +	local dst=$1 filter=$2 pid i rc cap
-> +	local to="UDP6-SENDTO:[$dst]:2268,sourceport=40000"
+> +	local desc=$1 want=$2; shift 2
 > +
-> +	cap=$(mktemp)
-> +	ip netns exec "$GATEWAY" timeout 6 \
-> +		tcpdump -nni gw_relay -c 1 "$filter" > /dev/null 2> "$cap" &
-> +	pid=$!
-> +	# The capture is ready once tcpdump says it is listening. If it does
-> +	# not, whether it is gone or still starting, nothing it reports means
-> +	# anything.
-> +	for i in $(seq 50); do
-> +		grep -q "listening on" "$cap" && break
-> +		kill -0 "$pid" 2> /dev/null || break
-> +		sleep 0.1
-> +	done
-> +	if ! grep -q "listening on" "$cap"; then
-
-[ ... ]
-
-> +	wait "$pid"
-> +	case $? in
-> +	0) return "${rc:-0}" ;;
-> +	124) return "${rc:-1}" ;;
-> +	*) return 2 ;;
-> +	esac
+> +	RET=0
+> +	add_amt amtbad "$@"
+> +	check_fail $? "link was created but should have been rejected"
+> +	ip -n "$GW" link del amtbad 2>/dev/null
+> +	grep -qi -- "$want" <<< "$ADD_ERR"
+> +	check_err $? "rejected for the wrong reason: $ADD_ERR"
+> +	log_test "$desc"
 > +}
 
-[Severity: Medium]
-Does the capture always last long enough to cover the sends?
+[ ... ]
 
-The timeout 6 clock starts when tcpdump is launched. The readiness loop can
-take 5 s or more of wall time by itself: 50 iterations, each forking grep
-and sleep 0.1. The three sends with 0.5 s sleeps come after that.
-
-The readiness check only greps a file. It still passes if timeout has
-already killed tcpdump. In that case the Discoveries go out after the
-capture has ended, wait returns 124, and disc_answer() returns 1.
-
-test_mcast_discovery() then treats that as the expected result for ff02::1:
-
-    disc_answer ff02::1 "udp and src port 2268 and dst port 40000"
-    [ $? -eq 1 ]
-
-The commit message says:
-
-    The ff02::1 check accepts only "no reply", so a broken capture
-    cannot pass it.
-
-Is that still true when tcpdump reports listening late? The unicast positive
-control runs in a separate, earlier tcpdump instance, so it says nothing
-about this capture's window.
-
-local_src_answers() has the same overlap with its own timeout 6. If tcpdump
-is gone before the sends, this gives 0 with status 0:
-
-    ANSWERS=$(grep -c "UDP" "$cap")
-
-The "not answered" check in test_local_source() then passes without having
-observed anything. The same timing would also make the positive checks fail
-spuriously.
-
-Could the deadline start once tcpdump reports listening, or could the
-capture be stopped explicitly after the sends?
+> +expect_reject "unspecified v6 local is rejected" \
+> +	"Invalid Local IPv6" \
+> +	mode relay local ::
 
 [ ... ]
 
-> +# A Discovery that comes in from the wire with one of the relay's own
-> +# addresses as its source is not answered: the Advertisement would go to this
-> +# host over lo, where a rule such as "-i lo -j ACCEPT" lets it in. IPv4 input
-> +# refuses such a source as a martian; IPv6 input does not. SPOOF holds the
-> +# address on its lo only, so nothing on the link announces it, and sends from
-> +# it out of its own veth. The relay counts each drop in rx_dropped, which shows
-> +# that the Discovery got there. The same address over lo is a gateway on the
-> +# relay's own host, which IPv4 accepts too, and is answered.
-> +test_local_source()
-> +{
+> +expect_reject "multicast v6 local is rejected" \
+> +	"Invalid Local IPv6" \
+> +	mode relay local ff02::1
+> +expect_reject "multicast v6 discovery is rejected" \
+> +	"must be unicast" \
+> +	mode gateway local "$V6_LOCAL" discovery ff02::1
 
 [ ... ]
 
-> +	d0=$(rx_dropped)
-> +	local_src_answers "$SPOOF" ",so-bindtodevice=spoof_relay"
-> +	check_err $? "the capture on lo did not start, or a send failed"
-> +	d1=$(rx_dropped)
-> +	[ "$ANSWERS" -eq 0 ]
-> +	check_err $? "the relay answered its own address, $ANSWERS times"
-> +	[ $((d1 - d0)) -ge 3 ]
-> +	check_err $? "the relay dropped $((d1 - d0)) of the 3 Discoveries"
+> +expect_reject "unspecified v6 discovery is rejected" \
+> +	"must be unicast" \
+> +	mode gateway local "$V6_LOCAL" discovery ::
 
 [Severity: Medium]
-Does the rx_dropped delta really show that the spoofed Discoveries reached
-the relay?
 
-amtr's rx_dropped also counts other drops, and test_source_cap() leaves one
-of them running. It creates amtg4 when 2001:db8:a::/64 is already at its
-per-source cap, and nothing deletes it:
+Do these four cases only work if iproute2 passes :: or a multicast
+address to the kernel unchanged?
 
-    ip -n "$GATEWAY2" link add amtg4 type amt mode gateway \
-        local "$GW4_6" discovery "$DISC6" dev gw4_relay \
-        gateway_port 2268 relay_port 2268
+expect_reject() passes only if ADD_ERR contains the kernel's extack text.
+amt_newlink() is the only source of "Invalid Local IPv6 address" and
+"discovery must be unicast". It emits them only when IFLA_AMT_LOCAL_IP6
+or IFLA_AMT_DISCOVERY_IP6 actually reaches the kernel.
 
-amtg4 keeps running amt_event_send_request(). Each cycle sends an IGMP
-Request and an MLD Request, with a 2/4/8/16 s backoff. It then rediscovers
-the relay and starts over.
+The existing iproute2 amt parser follows the vxlan pattern and filters
+these addresses itself:
 
-On the relay, amt_request_handler() rejects each of these Requests:
+  - It rejects multicast addresses through is_addrtype_inet_not_multi(),
+    with invarg("invalid local address") or
+    invarg("invalid discovery address").
+  - It adds the attribute only when is_addrtype_inet_not_unspec() holds,
+    so :: is quietly left out.
 
-    if (!have && (full || per_src >= amt_max_tunnels_per_src(amt)))
-        return true;
+Suppose the IPv6-capable iproute2 keeps that filtering. Then:
 
-amt_rcv() then increments amt->dev->stats.rx_dropped, the same counter that
-rx_dropped() reads.
+  local ff02::1, discovery ff02::1
+    fail with iproute2's own message
 
-The d0/d1 window here lasts a few seconds, so one or two amtg4 cycles can
-add 2 or 4 drops. Suppose the SPOOF Discoveries never reach the relay, for
-example because the SPOOF veth or bridge setup is broken. Couldn't the delta
-still reach 3? ANSWERS would stay 0, and the check would pass without
-testing anything.
+  local ::
+    the attribute is left out and amt_validate() reports:
 
-Would it help to delete amtg4 at the end of test_source_cap(), or to check
-something specific to this drop?
+drivers/net/amt.c:amt_validate() {
+    ...
+	if (!data[IFLA_AMT_LOCAL_IP] && !data[IFLA_AMT_LOCAL_IP6]) {
+		NL_SET_ERR_MSG_MOD(extack, "Local attribute is required");
+    ...
+}
+
+  discovery ::
+    amt_validate() reports "Discovery attribute of the local family is
+    required"
+
+None of these messages match the grep in expect_reject(). Each case
+would report "rejected for the wrong reason" and fail on a correct
+kernel. The kernel's unspecified and multicast checks would never run.
+
+The IPv6 iproute2 changes are not in this tree, so I could not confirm
+whether they keep the filtering.
+
+The commit message says the test checks:
+
+  "an unspecified, loopback, multicast or IPv4-mapped IPv6 local or
+  discovery address."
+
+It names only three cases that iproute2 "cannot express". Could the
+commit message or the script say which iproute2 behaviour these cases
+need? Another option is to skip them when the error comes from iproute2
+or from the missing-attribute path.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130064249.1874523-1-omar%40blockcast.net
