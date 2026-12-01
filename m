@@ -1,200 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796147102;
-	b=EHrZwhmr7UnPk/c1RSkGV17mKftIJ/6wigH9hoCbPcDJ2K7gX9ZgT8xAPgD6pGnWrpo4
-	 fZGdabLcGq/06b2hry+Nkpmoyk4sT9qmrUlIzvnYW+YYimce+M7Lt1kSPWAtteSKQq3av
-	 hNN2lat1540Gt2503pURwL5vwGOtulRVuqEapV242988FXwfDUAci1bSfW+L+BMOBcjOm
-	 s2Gvs6Jx6iic8uSxaw0ZnciK6TBsAz9Qzw9RSeXoOevau+YLcQH5QCEehqUmlnTEFYJtu
-	 6Wv0vfaASH48i3uG2HGbbNpnAtCfta+0pHA7wCjUfBxjPNi6OxwBQVlBJGbD58HNCQQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147102;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:user-agent:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=TqAyIqxQ+J9nu73MeA81VJeVVgekKs0+8ciRFzQB9TA=;
-	b=dsQNmTjDt4gzZmcWxBIPpyLITX44MG/RQtgH7dWUPoHXwnND/KojikTQ3uv4C2Iqkryo
-	 At3yMysOWwImaQ1XFesY5kjfYQI6x6HMD2XR5hTprbcApTN4lPVAu+Qfd6nwhyjh+q45w
-	 C5GchVjs98gbcRMOPA1Oj61rP+m1gsDaLFqdVr27I4gyhqITWuuKlWE8U8Gp4ItIvnOp1
-	 mvGCqDT74MPvjyJeUY33xnugjAvHQrojNu4XU/BtTTtit1PkHWwp71YAkAHkDKpxrnbfB
-	 r+o/Zy+mpOP30X69wcpWzrQCHUs9VZ06u1dT/I85t8pluZxJYNJEkipG6UR5bxpxiDg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NMoWOTry;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796147456;
+	b=Cyoq8e9ximKnoPU0dt2g8RRocM3IrpbEit/4moxqTWsqHmNEjaNhnOPz4B6ttNV9TLbY
+	 3zhZQ04q4Vtr8Bzsr4lLHQ0unO8+x9ROq4SA/RXEDbNjFLLEX8YPFTAcKkz+OJhphlyp9
+	 UblCPyb14hxwexip+QlPrY6SbJk7NP+5of/WtMdeRFQXn8A/YTcGmHiIJ2GVLSLE9NcxN
+	 1EtS7Dwqj7fIC1jIeO+ZxOAX1c7GFE+dOohdx+MtyLQGQgLjLD58TskYsAatErpZ55VkB
+	 hG5KoSgWfMLtuM+9ztRF4qaOlaIcxoI7EsK2OyCNFvB9BWdFP3mvJkxVmLMNY63bNmg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147456;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=8B+fJUzyb7Vo4KiKi68FBCHNJyc68EmslRgVZicdW9o=;
+	b=DuaK1rsbCqe2fk1hebJiyv2XnlbJAYQ6qqG0qFrGM/47Nnr36aORYfDdKGmnOefLlP66
+	 9ATnnkK8CWaQcZTMmCxsgZzOH87y2NyAx/Z9MA9FlY1h1hTd2q8Om77rSjM6kdRh9pkkc
+	 A90kmFdOGq0A/etSTQB2O3zpUB+uR/bJTHHRH7YgYD1cjCmIQBb5qWK6LYlHZi7iL/6SV
+	 bEHLdijxgtHyPV2echQweDKd/KN1LrfRm8EKGgCBsC37iCIz2lYRs5Apn2g+3vh4LXWU5
+	 3aWC5UoOhRLlmB8z/JSwFw/lUHCoF5qML4ozEwQ1YfnaTW2ePJNm1ZT+VhKcllY3G3g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jd5UVYYC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B28A60A5BCA;
-	Tue,  1 Dec 2026 17:45:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B28A60A5BCA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 708FF606A31A;
+	Tue,  1 Dec 2026 17:50:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NMoWOTry
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796147102; x=1827683102;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-id:content-transfer-encoding:
-   mime-version;
-  bh=TqAyIqxQ+J9nu73MeA81VJeVVgekKs0+8ciRFzQB9TA=;
-  b=NMoWOTryVRlSvUX2Na6o8lSXaNnqvFcyay0MV++bH+nw9xqm8MT/tOp3
-   HStzGVzFkPyDhu+h8kbMR/Uu4ZpKAB2fwklG7eD127ueXc/B8g2/Zbw9N
-   XfD5J6JkIt96Vusu8CysmlJ4DURivyywyQzjmEzoTK98DpdYFFy+Z3RH3
-   4oBh7XXQLIp5JsVfoEqTTZVLkpqd0af9ar3ZGRQVLAOdbDDYWuHBsvxjP
-   GB9JwF1UfIvKb3Bkz4TVXd8hvThxXtQBnVtISKQfDnlbHQVS+6jdz7KiX
-   vtV4Edk0b9u7lpi5jDFRC9c2o9nZmisPY3UB87Q/otZRI1j/t9TJ5/mQW
-   A==;
-X-CSE-ConnectionGUID: PLR18ByjTVW/Efuth7jd3w==
-X-CSE-MsgGUID: W8peDA1jR0awt0dnq2yUlg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4945854"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4945854"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 09:45:01 -0800
-X-CSE-ConnectionGUID: DdLAFKZnTZyxKCF5N+zEDw==
-X-CSE-MsgGUID: dR4g/dReTzi83IAZUdsgLg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13543190"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by fmviesa002.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 09:45:01 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 09:44:59 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 09:44:59 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.36)
- by edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 09:44:59 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xD6qoYKiDLrkC/8sHl2DrBiCF3JYtYelSXAj9ZHWSarHhM6m5a6WfsN+nr4mHsOiBqeUJB46PBEFmePP8OOhyQvjQ0CvcVHEr20tiEurfF72+TamU+22wtCujk/AyF2Ig5Gl9MruA9NyKzTMdPOuKRk/RipEDV8cu5Gxy/LnMTvTe4AcR5F0Ne7Z0OJQRuDs0LvaM9XTWbSXzetkob+6Ygd3yVj5GF1E1+tpkX5ttbMHuIoUv7oagTKrfOvc+ebgDGNyVYJrPThsBcx44hERRp3vc1IMo295vlIDyh6kd7o4G13jB8Qbll8ZA0GdglSua2uN7a88EoTzyYQjSaB6ZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TqAyIqxQ+J9nu73MeA81VJeVVgekKs0+8ciRFzQB9TA=;
- b=HnCqLsCgn4V11zGXMj+jxyhfHWOJ136SHVOcJqXPm0aory6cG97wveDTeBvDtn/IBFtllHhCE0bpTDhuLPmtKsYPCEH/M7Olhbx+QKduC7GPcCGhOcAXiOTQouLdzaSAxH1dt2+0DzqYiIK7VSVP+55mBb/G7DvWMKj8y8ttLrieTaI2Xh2L8qXx5/ktEjP6JjeCURm7gBGqSNJZB4Fs6pRxUAwapaIRJ+Y4iGgmYcRhdI8OwPsZFix63Iv6QgRpKS97ZE8LhFVMEtR7W5XfZ0m/bm1Lwn+3Rel8gVXBKvVuZ14/PhFiIp6tWjugSypOmM1w9DaTY4XtCnTHpgulWQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from IA3PR11MB634048.namprd11.prod.outlook.com
- (2603:10b6:208:549::23) by SA0PR11MB4750.namprd11.prod.outlook.com
- (2603:10b6:806:9d::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 17:44:57 +0000
-Received: from IA3PR11MB634048.namprd11.prod.outlook.com
- ([fe80::760f:f0a4:7417:6e57]) by IA3PR11MB634048.namprd11.prod.outlook.com
- ([fe80::760f:f0a4:7417:6e57%5]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 17:44:57 +0000
-From: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
-To: "corbet@lwn.net" <corbet@lwn.net>, "linux-coco@lists.linux.dev"
-	<linux-coco@lists.linux.dev>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"shuah@kernel.org" <shuah@kernel.org>, "dave.hansen@linux.intel.com"
-	<dave.hansen@linux.intel.com>, "kas@kernel.org" <kas@kernel.org>,
-	"mingo@redhat.com" <mingo@redhat.com>, "rdunlap@infradead.org"
-	<rdunlap@infradead.org>, "Jiang, Dave" <dave.jiang@intel.com>,
-	"jgg@nvidia.com" <jgg@nvidia.com>, "aneesh.kumar@kernel.org"
-	<aneesh.kumar@kernel.org>, "linux-doc@vger.kernel.org"
-	<linux-doc@vger.kernel.org>, "hpa@zytor.com" <hpa@zytor.com>,
-	"lukas@wunner.de" <lukas@wunner.de>, "tglx@kernel.org" <tglx@kernel.org>,
-	"bp@alien8.de" <bp@alien8.de>, "skhan@linuxfoundation.org"
-	<skhan@linuxfoundation.org>, "aik@amd.com" <aik@amd.com>,
-	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>,
-	"x86@kernel.org" <x86@kernel.org>
-CC: "patches@lists.linux.dev" <patches@lists.linux.dev>, "jiri@resnulli.us"
-	<jiri@resnulli.us>, "yeoreum.yun@arm.com" <yeoreum.yun@arm.com>
-Subject: Re: [PATCH tsm 3/4] attestation: Move Intel TDX Guest tsm_report and
- mr driver
-Thread-Topic: [PATCH tsm 3/4] attestation: Move Intel TDX Guest tsm_report and
- mr driver
-Thread-Index: AQHdgS5KVebH2PvXykCC9TE3NbGR4bdIXTOAgAAXywA=
-Date: Tue, 1 Dec 2026 17:44:57 +0000
-Message-ID: <3d72a83e7b53ede757c5ac38a6c0a1316f734b51.camel@intel.com>
-References: <3-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
-	 <7187409e-becb-4a94-a669-29c39ecd7343@intel.com>
-In-Reply-To: <7187409e-becb-4a94-a669-29c39ecd7343@intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-user-agent: Evolution 3.44.4-0ubuntu2.1 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: IA3PR11MB634048:EE_|SA0PR11MB4750:EE_
-x-ms-office365-filtering-correlation-id: d508ba37-0e59-4b0f-3099-08df4fd2d0cc
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|23010399003|376014|7416014|366016|921020|38070700021|10067099003|11063799006|56012099006|261021121427099003|261009223027099003|261102123227099003|261022075727099003|261026121527099003|4143699003|22082099003|18002099003|6133799003;
-x-microsoft-antispam-message-info: vjhGCRFZ9BSvVnclqP2u47wV2UhEX3APIOzfN7fvq7IwFMRCpG6xyC0w8OAd1b1Sr4uzlfFnFsZnWkKrblcTOcaJSxuy8AYR1q2Be948JFpysMLhO6dHkFVbUkbuDe3gNTTW01w661whQZxeyfz+J51Dn1czVGvF88GdbTY4VcJ7UOMmNb3+47GyOzznHaE6YshNKeTRwFMP9vpRq26C4Cz160aTU8sBzk0wlOR8DFJNl22MQGC6zI1hc4KlXhQzRr2VTtykC1CI2TU1VPc/sC0HXDqyR/4n6x7x9ELCL8cnv2iT/EqkeDUrUVRbHOPP1SyY5fQpPBGUaX4E/u2BTa6DwwMR4CtUFd7lP4173odAqWEaK0FHyanu65Po2uwB2UCpMKAH1D06H9skgB4SuNySV0dB7zc9yAKYhzK1qRd4zO14aj507vqF7nYy/Gs7Yspy8NJZXOKz9dTyYxy7gY/aKE0jTRwXE2RtSLRRt0MwgLlazCpgS+pzTAy66+iYG7pixUpoWnQb9vMb9EUTA5e+Bgu80vlF7sOqy6IbdrjDFU/6GqCa4GPbMg5MEvOZjVddE76hpEhNgrKF9uYkAyNYShZZ2iLLxVpTkq0jSAoDXaeeSktlRq3mGe4rAK4RCNZ1EE0bBfsd3e77MrZuoAN/GprfobTvPkhgwdHOjkHky9eB1bUlT02gsHBbeVY5dDduVx+U5zj1s73pGrtA4/VOjbMdhHD9UBc0h9tk3IWvg5V+a+YLuExJ4R117cIJ
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA3PR11MB634048.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(7416014)(366016)(921020)(38070700021)(10067099003)(11063799006)(56012099006)(261021121427099003)(261009223027099003)(261102123227099003)(261022075727099003)(261026121527099003)(4143699003)(22082099003)(18002099003)(6133799003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?dTlQMCtkenhac0NQVDRJbDV3OXFTZ1JtTGQ1L3R0eWJMSFhwTlZNcWowL2Yv?=
- =?utf-8?B?NjFBeitocnViaUVwU1lPa2pPeUxUYU5uMzVJS04zZ001ZVlpZWRGUUZwbk9o?=
- =?utf-8?B?enlFN1JxemlhcWx6dnRrL3d1N0NoV0M0Y0JtSDMwSEg2eC9NQ2lkbklQZGFx?=
- =?utf-8?B?K0FtZXR4TGIvQTgzVzhRRFl5VWNuVGR6bi9Nb2sxcTFiY1VwTmJuUFVvSHh3?=
- =?utf-8?B?Q3Y0TGpCYndHK25EbnJ4K0w0cWIweitTTnF2dlZXWE4xUGJLL3NmMy81bEhh?=
- =?utf-8?B?b09VSE91bzl0MWRWY0R1YzdHaFpzUzRUV0JiMlZMamZUcUM1WHAzSFJJbW1W?=
- =?utf-8?B?bWRHZk44QXNuRWdRUVIxTXREaktiR3Z5SDZOUGlOTEU3djlsejVqWVRuYWx1?=
- =?utf-8?B?eDFBUWRWUk01bjRXWm8rc1BNVUlUL3FBYVBOcjJ4S1BVcGwzdktlQ0dVUGJG?=
- =?utf-8?B?Zm93T01OcHY2Mndza3NSbHkxVkhkcDJpNkRKak9vdytSZGV0Q1J0U0x3RmNa?=
- =?utf-8?B?TzRtMElPcm4vcExWZjZISkk0WmJFVWJiem1RMnUwZUtYb0kxYXlFSG1pNnFZ?=
- =?utf-8?B?Nm9va1l6WVJGdmxFdHJBeU1HdjNNVnJiRlZlWXBQbFBlaG90VVNtbm43OGdB?=
- =?utf-8?B?UnllUkltYThWa1pIUnhiMXd5aTRHcFV0WVpNeWxTak1XcDFvZXdBZ0FzNnV4?=
- =?utf-8?B?Q0lwSU5GcmQwSFpkYXQwVTRBcUtvMEZTNkhWR1R5MVNmdjBLbkM2RGdjWVNz?=
- =?utf-8?B?am9JM2NzOUFKdXVGUkN5cHNwc0s3VHRERWhibGVLWWI5dC9pTk9wQ2tWSFhx?=
- =?utf-8?B?ZEM5a3h3bDMxaHh1UE9CRi8zZ3F4c3BZVGpxdUVZc1JuY2JUOS9ocXM5R0E4?=
- =?utf-8?B?a3M0aCtFdmdvL3pSeUlFNVRyMlNIeUZvODcyYlFlNWRnaWJqWnVYelViaVly?=
- =?utf-8?B?Wkc4VFlpdkpsVDJqYTNHZzgzYjNZQmt6alpmYjZmcE1uZjNFbHBPZXZRVm9n?=
- =?utf-8?B?bXRyVFBmUURKV2RNbmJ0M2orOFAvQUV5ZVNOMzBqdGNpeXFjTGE1cWdkcU1U?=
- =?utf-8?B?TFAxdGdNcG9ZaXIzQTZEZGpwVm1icEpoUVozN0FCSUxhcnJnNGdlbnJFQTFo?=
- =?utf-8?B?djQvQWtwNG5TNnJuNHBTUGRYeWc3TGcwRlFlS0xSRktoLzZPYWcxZ0tKSk9U?=
- =?utf-8?B?eit0Z0xhbjZtU0t4eGVyVloxWklGUFFQcVZ3MWNJdTFHUm1nanorS1hnUDQ2?=
- =?utf-8?B?MzRkOXpBdFJaRjRtQXZ6bzBPNFdrVGl5Snk0RFQzWnFQOHNiN0tpS3A5ZHRS?=
- =?utf-8?B?K0RkRVpybjZnb0xCVWZlOXVBYXdxTWlENWh4N1Z4dm1nYnVOZzJNWHZIMWZh?=
- =?utf-8?B?ZXh0MVpKSmNKc0k2OVlabHlvUG5SMXZTMnJMWG9xTzZYWDNJQ1lIejN3WGRC?=
- =?utf-8?B?enQyRWdJNkpFSVBYWG1yeGt1NndNUnhoNEV3elhVVmNRYWJjYS9xd0Yrcmwv?=
- =?utf-8?B?VVgxNUVENE9XNHp1NjNlUG1zMnlkOE44UDJrZXp3N0Q1K0tCZ3FSU1VYU1kx?=
- =?utf-8?B?VUJicDRMM3hOZGNINjd6Qk9iREJkRUtUZHdjQ2NVU1FmZXE2NHBGVklHNGRD?=
- =?utf-8?B?K1dqemp4YmNGQ21WNTBLWUxoVHFtdXppWHVPZk8rRytDYzFnTk1DZ3E4V2Zj?=
- =?utf-8?B?U3h1a2poQmxBODd6V3FxTzVTYktxT05MYm9iOFFqMjdZa2sveS9FNjNxa1U5?=
- =?utf-8?B?SDJ0NnY5ZnlrcUZMMG5jNzlkamVBRmpQU0pGdFEvdjYyK25zTGpDVXBMdkJr?=
- =?utf-8?B?K080RVYyT2ZLNklUV2gxRG5GOVNQa05tSDRoWXM5YnZUL0MrbTJQeVZVZWdK?=
- =?utf-8?B?U2paVXNsT0o3dGxmdE0xd25FRGN6MVRndzV5S3VEVW5tU1BGaWVRbDk0VHo2?=
- =?utf-8?B?WEpoMU4xTXdNOU52Tzh6WGNOT1ZhRTZMbndEUk1SWHlPam5oNEw3WGtYL0U3?=
- =?utf-8?B?RVhzamNrblNwN1k3VFNUVHNFcUZETzNUYjlMVkNYeUN2dTBUSWlwaGdaNWcw?=
- =?utf-8?B?Mm92TVI2KzRRTEJacDhmYyt5K013NVZ2SVNka3U5cHd1eW9ySld0QkhOeEZm?=
- =?utf-8?B?c1hNaVkrTzZCM2V1Zm9qRllPTnNNSmw1b3VCdDVwNmpRbDF5QW1taVkxSWdX?=
- =?utf-8?B?OGl3V2ozYlI3c2pOWGZ1REVXcnJtYW1ZSHUrOUNOelhsOHFNaS9zdmN4eE9x?=
- =?utf-8?B?c3pwdmQybW5TUzUvSUM5Sk9nYlM4bnpzK21OYm5zVVpRZFRNNlBUN25hWjdP?=
- =?utf-8?B?dDAwWVA5bTdkaHlzQWlabDNmZldCNGFzSUdOUzcrYWxOK0lodUFzM2ZDVHBW?=
- =?utf-8?Q?od7VIR6ArR50DzFY=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <A77C8406CD27EB41BC860FBC4195DB73@namprd11.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jd5UVYYC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D9DF1F00897;
+	Tue,  1 Dec 2026 17:50:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796147456;
+	bh=8B+fJUzyb7Vo4KiKi68FBCHNJyc68EmslRgVZicdW9o=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jd5UVYYCFpQNgjQFlzS5qHulyOohEQFMB0CjUgmKbWSIqrmJwf+RREYp8cj1lUbFD
+	 tbaddcbJURQP7l88nF8OU3tEgt6Lyj3ATmUjryq01fLxSWpUmiRobuje/5idM0TPIV
+	 hD0eSO8fRuZEznwjx+jqAxO3IYqON9hCjCuGUauK82AAWt8iRSF6iIfnvZsrvQv5Eb
+	 rd2LPUDwHgahdSNenr4qv7OFLf1wgAwqx8thHMwgeoOdVl1Pb2ia4vU9f3tsznXG4z
+	 N+cqmkf/rBMvqMe/sSGrPm2jWKWgK7vVddJwQakSvYWnUUNL8XOs5udUCpu1qSF7kM
+	 LeN+AwnqLt+Jw==
+From: Sasha Levin <sashal@kernel.org>
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	linux-kbuild@vger.kernel.org,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 0/7] kbuild: build the userspace tools in tools/ with the kernel
+Date: Tue,  1 Dec 2026 12:50:52 -0500
+Message-ID: <20261201175052.733351-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201023512.GA2264386@ax162>
+References: <20261112195427.3411746-1-sashal@kernel.org> <20261116182426.3440056-1-sashal@kernel.org> <20261116193513.GA1037705@ax162> <20261201023512.GA2264386@ax162>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -204,44 +76,173 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: fM8ZQexuZYTdgqgXotGLXcXi0vB1Vlam6KSMSg/urtuzOG2vwZ/qj9RyoreKfKpzIqjGsUfcW65MzFLR1NsJdWZKXlpbhnRKTSeyPoLJr/sJaoLQu6YHxuyN3ph6hitxjfz2vd+1bf3m/eKA4zCTJ/789VHG+IGTI1zxADoUn30jMR3/pw7uJ01f1ueH0DXqOrtyCslXqYOFpZPqamx3NPND2EnNLCF0xlFZXPUWzfcBM98yiHktf0C2qvsMf5TnoBws+OlkRxrPmChgwFHghJddN69/9QcPnDXvvzb+/8cIXW5yIT+XaJS75NnPxwEDDXxyi7UJEQycY+4qopM8RQ==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: IA3PR11MB634048.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d508ba37-0e59-4b0f-3099-08df4fd2d0cc
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 17:44:57.3843
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: nOSkcHCGcJhLpC74VLQAtNVvP4YpVo1s4M+uJoPOjwz81TKfPeooK1Ggh72KmI3IPFpussuFTpKluJSEOgPXm4fh1P+hxXxXxCaW8tWWxH0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR11MB4750
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
-T24gVHVlLCAyMDI2LTEyLTAxIGF0IDA5OjE5IC0wNzAwLCBEYXZlIEppYW5nIHdyb3RlOg0KPiA+
-ICtjb25maWcgQVRURVNUQVRJT05fSU5URUxfVERYX0dVRVNUDQo+ID4gKwl0cmlzdGF0ZSAiSW50
-ZWwgVERYIEd1ZXN0IEF0dGVzdGF0aW9uIERyaXZlciINCj4gPiArCWRlcGVuZHMgb24gSU5URUxf
-VERYX0dVRVNUDQo+ID4gKwloZWxwDQo+ID4gKwnCoCBEcml2ZXIgZm9yIHRoZSBURFggZ3Vlc3Qg
-c2lnbmVkIHF1b3RlIGZyb20gdGhlIFJvb3Qgb2YgVHJ1c3QNCj4gPiBpbnNpZGUNCj4gPiArCcKg
-IHRoZSBURFggbW9kdWxlIGZvciBjb25maWRlbnRpYWwgVk1zLiBUaGUgcXVvdGUgaW5jbHVkZXMg
-NA0KPiA+IG1lYXN1cmVtZW50DQo+ID4gKwnCoCByZWdpc3RlcnMuDQo+IA0KPiBVbmxpa2UgdGhl
-IFJNTSBhbmQgdGhlIFBTUCwgdGhlIFREWCBtb2R1bGUgZG9lc24ndCBzaWduIGFueXRoaW5nLiBJ
-dCBwcm9kdWNlcw0KPiB0aGUgVEQgcmVwb3J0LCBhbmQgdGhlIFREIFF1b3RpbmcgRW5jbGF2ZSAo
-UUUpIG9uIHRoZSBob3N0IHNpZ25zIGl0IGludG8gYQ0KPiBxdW90ZSwgd2hpY2ggdGhlIGd1ZXN0
-IGdldHMgdGhyb3VnaCB0aGUgR2V0UXVvdGUgaHlwZXJjYWxsLiBTZWUgdGhlDQo+IEF0dGVzdGF0
-aW9uIHNlY3Rpb24gb2YgRG9jdW1lbnRhdGlvbi9hcmNoL3g4Ni90ZHgucnN0Lg0KDQpUaGlzIGlz
-IGNoYW5naW5nIHdpdGggRElDRSBiYXNlZCBhdHRlc3RhdGlvbiB0aG91Z2guIFRoZSBURFggbW9k
-dWxlIHdpbGwgZG8gdGhlDQpzaWduaW5nLg0KDQo+IA0KPiBBbHNvIGxvb2tpbmcgYXQgdHNtX21y
-c1tdLCBpdCBsb29rcyB0byBleHBvc2UgOCBtZWFzdXJlbWVudCByZWdpc3RlcnMuDQo+IA0KPiBI
-b3cgYWJvdXQgc29tZXRoaW5nIGxpa2UgdGhpcz8NCj4gDQo+IAnCoCBEcml2ZXIgZm9yIFREWCBn
-dWVzdCBhdHRlc3RhdGlvbi4gVGhlIFREWCBtb2R1bGUgcHJvZHVjZXMgYSBURA0KPiAJwqAgcmVw
-b3J0LCBhbmQgdGhlIGhvc3QncyBURCBRdW90aW5nIEVuY2xhdmUgc2lnbnMgaXQgaW50byBhIHF1
-b3RlDQo+IAnCoCB0aHJvdWdoIHRoZSBHZXRRdW90ZSBoeXBlcmNhbGwuIFRoZSByZXBvcnQgY2Fy
-cmllcyBNUlRELA0KPiAJwqAgUlRNUjAtUlRNUjMsIE1SQ09ORklHSUQsIE1ST1dORVIgYW5kIE1S
-T1dORVJDT05GSUcuDQoNCkxldCdzIG1ha2UgaXQgbW9yZSBnZW5lcmljLiBFc3BlY2lhbGx5IHNp
-bmNlIGZyb20gdGhlIGd1ZXN0IHBlcnNwZWN0aXZlLCBpdA0KZG9lc24ndCBrbm93IHdoYXQgaXMg
-ZG9pbmcgdGhlIHNpZ25pbmcuIEl0IGlzIGp1c3QgbWFrZXMgYSBoeXBlcmNhbGwgdG8gdGhlIGhv
-c3QNCndoaWNoIGNhbiBkaXJlY3QgdGhlIHNpZ25pbmcgdG8gdGhlIGxvY2F0aW9uIG9mIGl0J3Mg
-Y2hvb3NpbmcuIEhvdyBhYm91dA0KDQoJICBEcml2ZXIgZm9yIHRoZSBURFggZ3Vlc3Qgc2lnbmVk
-IHF1b3RlIGZyb20gdGhlIFJvb3Qgb2YgVHJ1c3Qgb2YgdGhlDQoJICBURFggcGxhdGZvcm0gZm9y
-IGNvbmZpZGVudGlhbCBWTXMuIFRoZSBxdW90ZSBpbmNsdWRlcyA0IG1lYXN1cmVtZW50DQoJICBy
-ZWdpc3RlcnMuDQo=
+On Mon, Nov 30, 2026 at 07:35:12PM -0700, Nathan Chancellor wrote:
+>I took this for a spin on next-20261130 on an arm64 test box. Everything
+>built successfully, although I did have some warnings with clang-23 (I
+>think you have sent patches for some of them but I didn't check too
+>closely).
+
+Thanks for trying it out!
+
+The rseq fixes I sent earlier are in -next already. The warnings you got
+are new: clang 23's -Wunused-but-set-global in spidev_fdx.c,
+taskstats_fill_stats_tgid.c and param_test.c, and a function pointer
+comparison in a proc selftest that went in after rc1. I have fixes for
+those and will send them to their maintainers.
+
+One question while you're here: param_test.c marks loop_cnt_1..6 as
+"used" and only reads them from inline asm on x86, and clang 23 still
+says "set but not used". Is that intended? "used" does silence
+-Wunused-variable.
+
+>1. Some of the tests do not respect '-s', resulting in a decent amount
+>   of additional output for allmodconfig (see recording below).
+
+That's the selftests' lib.mk, it prints its "CC" lines no matter what.
+I have a patch for it, and one for the version perf prints on stderr.
+
+>2. I see some issues with warnings being garbled, maybe from too much
+>   parallel building?
+
+Yes. rseq builds param_test.c six times at once and each clang writes
+its warnings straight to the terminal. A plain "make -j -C
+tools/testing/selftests/rseq" does the same.
+
+>3. I worry about warnings coming from the tools build not being as easy
+>   to investigate because the warning does not always have the absolute
+>   or srctree relative file name, requiring an additional command to
+>   search the tree for the file in tools before being able to fix it. It
+>   is just unfortunate ergonomics.
+
+Agreed. With the change below, each tool's make runs with -Otarget and
+its stderr goes to a file. Once the tools are built, the files are shown
+one after the other, each under a line that names the tool's directory:
+
+  tools_build: tools/spi:
+  spidev_fdx.c:16:12: warning: variable 'verbose' set but not used [-Wunused-but-set-global]
+     16 | static int verbose;
+        |            ^
+  1 warning generated.
+
+-Otarget is only passed with GNU make 4.4 and later. Older versions lock
+stdout for it and can hang when that's /dev/null.
+
+With that and the patches above, your build (arm64, clang 23.1.6,
+next-20261130, cross-compiled here) prints nothing with -s.
+
+This is what I have on top of v4:
+
+diff --git a/Makefile b/Makefile
+index 2a69f4c73a641..abd8ddb2ded50 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1648,7 +1648,8 @@ tools/%: FORCE
+ # The userspace programs selected in tools/Kconfig, built for the target
+ PHONY += tools_build
+ tools_build: headers
+-	$(Q)$(MAKE) -f $(srctree)/tools/Makefile.kbuild
++	$(Q)$(MAKE) -f $(srctree)/tools/Makefile.kbuild; ret=$$?; \
++	$(MAKE) -f $(srctree)/tools/Makefile.kbuild __tools_report && exit $$ret
+ 
+ ifdef CONFIG_TOOLS_BUILD
+ all: tools_build
+diff --git a/tools/Makefile.kbuild b/tools/Makefile.kbuild
+index 8fcaef8c147fc..a4988bec2e738 100644
+--- a/tools/Makefile.kbuild
++++ b/tools/Makefile.kbuild
+@@ -44,28 +44,54 @@ endif
+ squote := '
+ escsq = $(subst $(squote),'\$(squote)',$1)
+ 
+-# $(call build,<output directory>,<make arguments>,<files to check>,<CONFIG_ symbol>[,<on failure>])
++# $(call build,<directory in tools/>,<output directory>,<make arguments>,<files to check>,<CONFIG_ symbol>[,<on failure>])
+ # Builds in an empty directory when the make arguments, LDFLAGS or the
+ # compiler changed, or when one of the files, or a file in one of the
+ # directories, is newer than the last build. A failure fails the build,
+ # unless commands to run instead are given. "make -n" only shows the build.
+-build-key = $(call escsq,$(2) LDFLAGS=$(USERLDFLAGS) $(CONFIG_CC_VERSION_TEXT))
++#
++# The tools name files relative to their own directory, and compilers that
++# run in parallel write into each other's messages. What a tool prints on
++# stderr goes to a file next to its output directory, below the name of the
++# tool's directory, and __tools_report shows these files one after the
++# other when the tools are built. A file is kept and added to until it was
++# shown, so that an interrupted build does not lose what it holds.
++build-key = $(call escsq,-C $(toolsdir)/$(1) $(3) LDFLAGS=$(USERLDFLAGS) $(CONFIG_CC_VERSION_TEXT))
+ dry-run := $(findstring n,$(firstword -$(MAKEFLAGS)))
++# GNU make before 4.4 locks stdout to synchronize its output, and can hang
++# when that is /dev/null.
++output-sync := $(if $(filter notintermediate,$(.FEATURES)),-Otarget)
+ # Headers the kernel build generates. When the kernel is built in the source
+ # tree, they are written after the tools were built.
+ generated-headers := -path '$(abs_srctree)/include/generated' -o -path '$(abs_srctree)/include/config' \
+ 	-o -path '$(abs_srctree)/arch/*/include/generated'
+ 
+ define build
+-	+$(Q)$(if $(dry-run),,if [ "$$(cat $(1)/.tools_build 2>/dev/null)" != '$(build-key)' ] $(if $(3),|| \
+-	   [ -n "$$(find $(3) \( $(generated-headers) \) -prune -o -newer $(1)/.tools_build -type f -print -quit 2>/dev/null)" ]); then \
+-		rm -rf $(1); \
++	+$(Q)$(if $(dry-run),,if [ "$$(cat $(2)/.tools_build 2>/dev/null)" != '$(build-key)' ] $(if $(4),|| \
++	   [ -n "$$(find $(4) \( $(generated-headers) \) -prune -o -newer $(2)/.tools_build -type f -print -quit 2>/dev/null)" ]); then \
++		rm -rf $(2); \
+ 	fi;) \
+-	mkdir -p $(1) && $(MAKE) $(2) && \
+-	$(if $(dry-run),:,printf '%s' '$(build-key)' > $(1)/.tools_build) || \
+-	{ echo >&2 "tools_build: $(patsubst $(outdir)/%,%,$(1)) failed to build; set CONFIG_$(4)=n to skip it"; $(or $(5),false); }
++	mkdir -p $(2) && \
++	$(if $(dry-run),,{ [ -s $(2).tools_build.log ] || echo 'tools_build: tools/$(1):' > $(2).tools_build.log; } && \
++	exec 2>> $(2).tools_build.log &&) \
++	$(MAKE) $(output-sync) -C $(toolsdir)/$(1) $(3) && \
++	$(if $(dry-run),:,printf '%s' '$(build-key)' > $(2)/.tools_build) || \
++	{ echo >&2 "tools_build: tools/$(1) failed to build; set CONFIG_$(5)=n to skip it"; $(or $(6),false); }
+ endef
+ 
++# A file with nothing after its first line has nothing to show. A file is
++# removed once it was read and shown; failing to do that fails the build.
++PHONY += __tools_report
++__tools_report:
++	$(Q)[ -d $(outdir) ] || exit 0; set -f; \
++	logs=$$(find $(outdir) -name '*.tools_build.log') && \
++	logs=$$(printf '%s\n' $$logs | sort) || exit 1; ret=0; \
++	for log in $$logs; do \
++		size=$$(wc -c < "$$log") && header=$$(head -n 1 "$$log") || { ret=1; continue; }; \
++		[ $$((size)) -le $$(($${#header} + 1)) ] || cat "$$log" >&2 || { ret=1; continue; }; \
++		rm -f "$$log" || ret=1; \
++	done; exit $$ret
++
+ # Programs in tools/<name>, which track their own header dependencies
+ tools-$(CONFIG_TOOLS_BUILD_BOOTCONFIG)	+= bootconfig
+ tools-$(CONFIG_TOOLS_BUILD_COUNTER)	+= counter
+@@ -82,7 +108,7 @@ __tools_build: $(tool-targets)
+ 
+ PHONY += $(tool-targets)
+ $(tool-targets): tool-%: FORCE
+-	$(call build,$(outdir)/$*,-C $(toolsdir)/$* O=$(outdir)/$* CC='$(call escsq,$(tools-cc))',,TOOLS_BUILD_$(shell echo $* | tr a-z A-Z))
++	$(call build,$*,$(outdir)/$*,O=$(outdir)/$* CC='$(call escsq,$(tools-cc))',,TOOLS_BUILD_$(shell echo $* | tr a-z A-Z))
+ 
+ # perf, without the feature table in the kernel build log
+ perf-flags := CC='$(call escsq,$(tools-cc))' FEATURE_DISPLAY= WERROR=$(if $(CONFIG_WERROR),1,0)
+@@ -92,7 +118,7 @@ __tools_build: $(if $(CONFIG_TOOLS_BUILD_PERF),perf)
+ 
+ PHONY += perf
+ perf: FORCE
+-	$(call build,$(outdir)/perf,-C $(toolsdir)/perf -f Makefile.perf O=$(outdir)/perf $(perf-flags) $(perf-flags-y),,TOOLS_BUILD_PERF)
++	$(call build,perf,$(outdir)/perf,-f Makefile.perf O=$(outdir)/perf $(perf-flags) $(perf-flags-y),,TOOLS_BUILD_PERF)
+ 
+ # Selftests in tools/testing/selftests/<name>
+ selftests-$(CONFIG_TOOLS_BUILD_SELFTESTS_ACCT)	+= acct
+@@ -211,7 +237,7 @@ __tools_build: $(selftest-targets)
+ 
+ PHONY += $(selftest-targets)
+ $(selftest-targets): selftest-%: $(selftest-shared) FORCE
+-	$(call build,$(outdir)/selftests/$*,-C $(toolsdir)/testing/selftests/$* OUTPUT=$(outdir)/selftests/$* $(selftest-flags),$(selftest-shared) $(toolsdir)/testing/selftests/$* $(selftest-extra-$*),TOOLS_BUILD_SELFTESTS_$(shell echo $* | tr a-z/- A-Z__),$(call selftest-failed,$*))
++	$(call build,testing/selftests/$*,$(outdir)/selftests/$*,OUTPUT=$(outdir)/selftests/$* $(selftest-flags),$(selftest-shared) $(toolsdir)/testing/selftests/$* $(selftest-extra-$*),TOOLS_BUILD_SELFTESTS_$(shell echo $* | tr a-z/- A-Z__),$(call selftest-failed,$*))
+ 
+ PHONY += FORCE
+ FORCE:
+
+-- 
+Thanks,
+Sasha
