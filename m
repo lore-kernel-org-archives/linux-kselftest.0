@@ -1,49 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796158808;
-	b=cTy+WRtyQ0xceVLPzZPvKz9pZWAC6pDqMIUkB2BW1723ldXqzLHMVewMNHxannh+5+gt
-	 1SJKnOuK3o6/2YbuRD1mE8STFufRiPHfrOWoT8WFAxJ41h8PsdsfA3KoT2u1jBC9A7PxQ
-	 K4C2JbFbNncBlXy8uYxZnOcVP2dSruPs87frZ50/xuq8VwLqtB3ZdU5Z0wAX2NvU/fUOY
-	 5wKBrujR2IjG913qZmk0ZzB2+Wqr5IWzxCDRMtxClKJ+MR7OfwQ2YkvNxYCDta/C81ouC
-	 79+10TEZ37J7hKoN5IcI20wpyhfg+1U09m2VZQn5gFNLSmUkIeyUNac0LVXH3MMp2Fw==
+	t=1796159195;
+	b=RmsTHJkn9OoaXhDOhfB+dGEQ2jhAP9xrqGLlZD3c8oPYLK00vJqF0ea7DYms8oVZUGNb
+	 pWdQAZAbnpuMWV23DkMumJNItYZIDr9c5/ycw6bRp6+ZigQt8Dj5Eiz6C+bmtJKHu2Vra
+	 +1sgTIfS/cHf2TvCXnSuCMRoKBcjp9U8oP7DtHKczhO9AIFOk63oMu5oX7QGOoWgN/2aN
+	 XwP2mW8jVofjV8mgxODumo2xBBB369zfzH076infHcBcAsW3dQ5v4Q9IAdoADC0OS9Lbr
+	 DqRM7+Dd8n1SiOaM3PYUJAsqWa3JkP5v6Y4SuoA9m6nB+I5IQerAaecfDFiRx9xMZXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796158808;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=7gHbYKxTUErQVUMSEuCBhx1ffQHUWoMLd6JbEwdDaUk=;
-	b=BiYdFq2pkhM4Lx4/ZPiG23vfaV61LFXaUrfJmLT69yQtugchuC/509ChcxUWdhDn1e+X
-	 YTZwFfRDKa1eNDJvlGtHmBiEPKexHj83hQabdAE6FhLxVwP0eoDQOqYwbw9mnjTsu7J+L
-	 a0OlMYS1JoMqdbMk2Fzuk5GHUsuKFaVUIp7rOxMBtzTgMNbAhpAc8W9eWvukiTplBKDWO
-	 OhdF2E5CNZalNNr80EYE0IExODDsoANibFyFdIzIKIBqPQsJFr7MiRqbak1WJX2PpLmlx
-	 7cOk8Uf3Wo75aS42K0782NGnTCB1iR4TZzgfmvPi8hdyo7JOgBR8s++suSbjnOf63Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796159195;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=XWt7YIV33luiUMx25XePIlFpu7NbQ4SVr22t2kzX8rQ=;
+	b=x2y/+lCWUadQ1j7KN7pPrxSIg7WQCqVjXlxWyzyrzpE5kb4XyKuB3zlVxCCSsM6oNdTc
+	 Y0IMEaHiRWxKR7zlkXgi0rIpYbvrhb7Cm2EV4PId4Tdiw+axp96dti/6Qglceu9wWpOqP
+	 PU+69wDyNHmHLaCxBeZKxy+PqsDDvYpm92yM5ZktKpm+NzZ8SbD9AsBwFXUARofNgWWvr
+	 BhzLN4Vf1YabMk+GrOKShsFHeD5U7HLj5OGvA1JyQKXtZOJvdLkcXUbf7Lh55nZOnTum0
+	 YnfdPNzc1ElpGG/SEAoLtOHnheEIjiZqALPA/0l4bWJHSeSCHUrttn3iOCZbaRaC+Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SA0OuI+h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FiYXbY6L;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C400606A31A;
-	Tue,  1 Dec 2026 21:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79BA0606A320;
+	Tue,  1 Dec 2026 21:06:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79BA0606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SA0OuI+h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4E0C1F000C1;
-	Tue,  1 Dec 2026 21:00:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796158807;
-	bh=7gHbYKxTUErQVUMSEuCBhx1ffQHUWoMLd6JbEwdDaUk=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=SA0OuI+h5ZZlj7cmW5qxUBIzX8JV6afzZ/5P9OtZg4eAdfLAnwL1/Gi/LeNFnRjxw
-	 jc/Bdlj4CLI+TA9/dTvHtBFqcPog77GWz4gEDYRFWyeU4NSxQjuGTnm5rt5FP1VfVS
-	 jJsl3/iOzuhzOsP7V0HFMSK5EUoked/P+V3Y7AflNFnEh/eQVhDkGXMzbqd+zQFqK2
-	 tke0Zjma45pozqFrhQsGtprgn5aVnLdtbaSaDXMGjGJAqYY2h7pBpHmh11eaVC9NTI
-	 AsWEEXt7tDfz1crsKWzZmNY40b163LoxSo3dmSIBkZZCPBjse0igzSIdhpRqyPPHWv
-	 lLNqWB2spZXEg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE8ED380821E;
-	Tue,  1 Dec 2026 21:00:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FiYXbY6L
+Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
+	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B1J0VnF1580431;
+	Tue, 1 Dec 2026 13:05:57 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=XWt7YIV33lu
+	iUMx25XePIlFpu7NbQ4SVr22t2kzX8rQ=; b=FiYXbY6LU8uJG2KMTlePOsslw8Q
+	pwFwBACVWR1xoHsZJgdmiF8TFxvsgVYT5nouP8D1VX78r64uRpzqtkFw2XanmcH7
+	H7GIHQbT3Qx3Lzt+QBjE0LL9DIFF9HBjNcaaCcQrlfKST7Hotq9bUlVqrnN3fqsH
+	oo4Vy+KytB3AeD2omK3pcULo0t0HMuMoO2p1VYfxPWVQ7ZAEqHIomNrsjKIAjVAn
+	AH+8Yn7SlaM1baVHtmKUGXXtVtE3WiBLJ5yXW4bFNzJLUxP405qIMUq4bXdxPri0
+	oEqyP6ywInQOgr+4jZQ5UMwuEvESRQCcYjkoY44CR0vYFunGm4fT3sFy3/Q==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by m0001303.ppops.net (PPS) with ESMTPS id 4j9s4uwp1m-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Tue, 01 Dec 2026 13:05:57 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::30) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Tue, 1 Dec
+ 2026 21:05:56 +0000
+Date: Tue, 1 Dec 2026 13:05:55 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Michal Luczaj <mhal@rbox.co>
+CC: Stefano Garzarella <sgarzare@redhat.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>, Jonathan Corbet
+	<corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Stefan Hajnoczi
+	<stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        Eugenio
+ =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        George Zhang
+	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+        Dmitry Torokhov
+	<dtor@vmware.com>,
+        Willem de Bruijn <willemb@google.com>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <sargun@sargun.me>, <jlinbox@meta.com>
+Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+Message-ID: <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
+ <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -53,54 +104,129 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf-next v3 0/4] bpf: Support struct_ops in light
- skeletons
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179615880624.1005000.10226707826500192905.git-patchwork-notify@kernel.org>
-Date: Tue, 01 Dec 2026 21:00:06 +0000
-References: <20261201-lskel-struct-ops-v3-0-057f3d23ac0c@google.com>
-In-Reply-To: <20261201-lskel-struct-ops-v3-0-057f3d23ac0c@google.com>
-To: Siddharth Nayyar <sidnayyar@google.com>
-Cc: ast@kernel.org, daniel@iogearbox.net, john.fastabend@gmail.com,
- andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev,
- song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev, qmo@kernel.org,
- shuah@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, a.s.protopopov@gmail.com,
- gprocida@google.com, nkapron@google.com, tweek@google.com, mripard@kernel.org
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
+X-Proofpoint-ORIG-GUID: 9hx1omB7yETg2D6eHBwC9bzymyjCudxC
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA4NCBTYWx0ZWRfX7yN86C1K3jtI
+ lk7hWPJoPvfoTTvld6u7dspsPK2RJ2unOsA62KYrQ6nMeOrrpnpHSpOnvQ5jk0SLgD/U6+LP+1R
+ 4vlwN2pizrN5X2ss6X9yUW4wsVRO5pKATRRRDLZwtUjhJi8i7E497/d3SlnuukkgoGAsVEb4Cem
+ GFfANzbKiDsracPNGLwJ41+KJjPnzc9HU9TEpZjjBzIelmZpLPE2Phl5Dr2F7PoPzbQXB2NW1Ap
+ QrfvaHwhgbsbT4/QCwZ9BJVA/XRAkzB5R1cPG83H+JaZ/7GoA+IxIpQnZomuV3EaGWy7Pyp5aY/
+ LDnrSz2vBPGftDWZImXI8uEvttPYUeqvRRSv8I9IF0V+ED/YlMy8LfJqELQZJ1uq9Qgh86LaDPH
+ oCEEvN3IoPppilVtU8UEYul4mUcScBHqdTdOqilKp275wJTCtR4p9sYuCYF6oNF1hlLVKeiZBxl
+ lq6r0eXGZxS2kOERAjA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA4NCBTYWx0ZWRfXyhcZw4AjvPhP
+ IluvJ1bP1WdFB9ANvRBZJ9CjGVdvNO5te5KN8GLCKlZSvLpmp+UnKx4W7c+d8KWTLwxqDlZRHzw
+ iJCSpj9Xhso+29YBqWsCJ0Jb5lk06zw=
+X-Authority-Analysis: v=2.4 cv=c+w+0h9l c=1 sm=1 tr=0 ts=6b0f36b5 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=_78whYxrdx1mplLwxq1U:22 a=xJ5ZKgryoKWtXFi_b2kA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-GUID: 9hx1omB7yETg2D6eHBwC9bzymyjCudxC
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_04,2026-12-01_01,2025-10-01_01
 
-Hello:
-
-This series was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
-
-On Tue, 01 Dec 2026 17:33:36 +0000 you wrote:
-> BPF light skeletons (bpftool gen skeleton -L) compile BPF object loading
-> into a self-contained BPF_PROG_TYPE_SYSCALL loader program (gen_loader)
-> embedded in a C header, removing any runtime dependency on libbpf or
-> userspace BTF parsing. Currently, light skeletons do not support
-> BPF_MAP_TYPE_STRUCT_OPS maps or BPF_PROG_TYPE_STRUCT_OPS programs
-> because preparing a struct_ops map normally relies on libbpf parsing the
-> target vmlinux or kernel module BTF in userspace to resolve type IDs,
-> struct sizes, member byte offsets, and member indices.
+On Tue, Dec 01, 2026 at 05:19:31PM +0100, Michal Luczaj wrote:
+> On 12/1/26 02:06, Bobby Eshleman wrote:
+> > +/* Reset @sk if it can no longer reach the g2h device, as an unplug of the
+> > + * device does (see virtio_vsock_reset_sock()).
+> > + */
+> > +static void vsock_g2h_reset_unreachable_sk(struct sock *sk)
+> > +{
+> > +	if (sk->sk_state == TCP_CLOSE || vsock_g2h_reachable_sk(vsock_sk(sk)))
+> > +		return;
+> > +
+> > +	sk->sk_state = TCP_CLOSE;
+> > +	sk->sk_err = ECONNRESET;
+> > +	sk_error_report(sk);
+> > +}
 > 
-> [...]
+> ...
+> 
+> > +/* Move the g2h device to @net, which keeps @net alive until the device leaves
+> > + * again. Returns -ENODEV if no g2h transport is loaded, -EOPNOTSUPP if the
+> > + * loaded one cannot be moved, and -EADDRINUSE if a guest in @net already uses
+> > + * the device's CID.
+> > + */
+> > +static int vsock_g2h_net_assign(struct net *net, struct sk_buff *msg,
+> > +				struct genl_info *info)
+> > +{
+> > +	struct netlink_ext_ack *extack = info->extack;
+> > +	netns_tracker old_tracker;
+> > +	struct net *old;
+> > +	int ret;
+> > +
+> > +	mutex_lock(&vsock_register_mutex);
+> > +
+> > +	ret = -ENODEV;
+> > +	if (!transport_g2h) {
+> > +		NL_SET_ERR_MSG(extack, "no guest-to-host transport is loaded");
+> > +		goto unlock;
+> > +	}
+> > +
+> > +	ret = -EOPNOTSUPP;
+> > +	if (!vsock_net_assignable(transport_g2h)) {
+> > +		NL_SET_ERR_MSG(extack,
+> > +			       "the loaded guest-to-host transport does not support namespace assignment");
+> > +		goto unlock;
+> > +	}
+> > +
+> > +	if (transport_h2g && !transport_h2g->has_remote_cid) {
+> > +		NL_SET_ERR_MSG(extack,
+> > +			       "the loaded host-to-guest transport cannot check the device's CID");
+> > +		goto unlock;
+> > +	}
+> > +
+> > +	ret = -EADDRINUSE;
+> > +	if (transport_h2g &&
+> > +	    transport_h2g->has_remote_cid(net,
+> > +					  transport_g2h->get_local_cid())) {
+> > +		NL_SET_ERR_MSG(extack,
+> > +			       "a guest in the target namespace already uses the device's CID");
+> > +		goto unlock;
+> > +	}
+> > +
+> > +	ret = vsock_nl_dev_netns_fill(msg, info, net);
+> > +	if (ret)
+> > +		goto unlock;
+> > +
+> > +	ret = genlmsg_reply(msg, info);
+> > +	msg = NULL;
+> > +	if (ret)
+> > +		goto unlock;
+> > +
+> > +	old = vsock_g2h_net_swap(net, &old_tracker);
+> > +
+> > +	/* See vsock_maybe_set_connected() comment about synchronizing with
+> > +	 * connecting sockets.
+> > +	 */
+> > +	vsock_for_each_connected_socket(transport_g2h,
+> > +					vsock_g2h_reset_unreachable_sk);
+> > +
+> 
+> Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
+> hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
+> fix all those lockless transport resets. With this version, instead, we're
+> introducing more lockless socket state writes.
+> 
+> thanks,
+> Michal
 
-Here is the summary with links:
-  - [bpf-next,v3,1/4] bpf: Support struct_ops with object BTF
-    https://git.kernel.org/bpf/bpf-next/c/466ae6570ce8
-  - [bpf-next,v3,2/4] libbpf: Support struct_ops in light skeleton loader
-    https://git.kernel.org/bpf/bpf-next/c/9fb39c4ba9cc
-  - [bpf-next,v3,3/4] bpftool: Generate attach and detach for struct_ops in light skeletons
-    https://git.kernel.org/bpf/bpf-next/c/788d674512f4
-  - [bpf-next,v3,4/4] selftests/bpf: Add light skeleton struct_ops tests
-    https://git.kernel.org/bpf/bpf-next/c/beefc3ad9093
+I definitely agree with that goal. But since the lockless resets are a
+broader vsock issue (virtio_vsock_reset_sock(),
+vhost_vsock_reset_orphans(), vmci_transport_handle_detach()), I'd like
+to treat them as pre-existing for this series and fix socket state
+handling across vsock in follow-up patches.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Long term I agree with using lock_sock(), but in this series AFAICT it
+mostly just prevents an inconsistent state that doesn't affect the user
+much (mid-sweep RX RST resulting in TCP_CLOSING instead of TCP_CLOSE, w/
+ECONNRESET). I'm just not sure I see a big enough win to justify the
+extra complexity of iterator functions, the extra mutex, etc...
+(additional ~75 lines of code) for this series in particular.
 
-
+Best,
+Bobby
