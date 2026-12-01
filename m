@@ -1,68 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.230
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796106922;
-	b=Lk8R66IposopCMB0hSioUGPdPmo1Nn1K9Svu5aFqwXh14hQMd3GPyCC0XcIEZAQ57RcJ
-	 g/rTbtGJxiofGRVXTuiACL+nL0W8GfzD4W5mC5rD0+Df4Mt2z8ubD4QSE7TBmHKSarJco
-	 oTtULRI3loFUuoDq3wKrYFBfPJdxOckPL566xO+ZgFOz2JmZ4dbdP9H1voL/uh+hvdiTK
-	 VvW+gStdcFmHtwOVQggeOvOzYTk7uTS0uAlRwTE6887VhUQtLaZrZqwsKRX8wI04jNi7E
-	 Hmt6y0pjkXkNKoSoYebevLPPmfsMv/Bb6sqCD/+MnDBsIKDvXpwUSGmpAcHnBNMThVg==
+	t=1796107578;
+	b=vHY2Vx9nHfIn6hoG0ESQSmXacXnqUB3+dVnOgTOBLqhSqOWp2W2Ncf1i8HblUtnSeK3g
+	 zo4SAi3op+6Uz9ZSWWwuG8qj8mmZNJ4DJzzUN+mdTA/b34/Ftz8i9ZuiKmfO99sjEVLV2
+	 WsJphzl5aT/Fwr8y3LVjAozPVpWiGcQ7oBzgSxlvFXtfvKTyu+Bcalk4YXtKORpMURFgu
+	 407b71vrFZS/9GskmhaJmdvZjgtGOvCAqSx4QnMvLrrrer3ti17lb4QJ9Tzi2zMFL7WcR
+	 ReRan6MxKLsS6G0Eei3o0FB/2M1xSYwA+1Q/Zn4nZDy+WdrPgUwZ9B2+qM8VuVa48aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796106922;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8OTAkDTAikCHDe0yD/WkbUHWrDsVm0ZAYeilK9NsgsQ=;
-	b=1Zx1kC+RKZIWkp3ob99nKHlfO+XKoPHXi2/jKDJ1O7nmEJcGIdJ71Q6lU6ZjbnJBXLzP
-	 goRAJXzSY1do/aGF9c3qzfSbgVZSaw6fngZExHxi6sPOFSUlXxuEH3yRHUGNy7qvV50PD
-	 xJUdL7tc4qSxAFlgcBJkl3o3+6f9voMJSQd7XTyMM3BD9X7ZHq3gbRtlMXoL46/WoyzYz
-	 kyytHa+S9PjTEqGV9LelPiyt9e8vNWj+HSKvLC/TL0NQG65gBTq9nQdmbfxlWgfMVHD9M
-	 3K5czKSBmmzqYaEDBA37M8ZZ/Sp+Mcegf3y7BCpKs7ZUDMxc9ZhgJgGZeH3fFna3iqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107578;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=eM8a2EoLPJaUP6pWhsbfxKY7SuPgnmQ7KslHf85iHA8=;
+	b=ja9GqxT3FknxQD1Coum84KenbExWUsR6Eh1mIT/ttCnzeNHLC3ds7+ZDklzc1pJKyVxN
+	 u2dtpnn+B0eCiV1GSNbjcFZDSCRX0CIJv6L/ZeHuN7d89YAQpdjodSnlTGoKoi1U7pmGu
+	 +ebeIEXbQ96g3zmMWOtrbjzD/tnrHdyoQl7pojnZMJ8dZB+vUsElqRRcsgvQOPiBiwkqh
+	 v9KyQIykkL617fCK6KTavi6FNuylZZgXF3L8Z24GRARCXT1e0HowYP95QD0jSI3zEIE7G
+	 cPWf1D2j1+tBauZn1w8jFiCGH2HiK4N2R0SaIMQZbDGazGXCSOvQiUtRoh6eoOG+1SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XzzJrBzQ;
-	arc=none smtp.remote-ip=95.215.58.230
-Received: from mta1.migadu.com (out-230.mta1.migadu.com [95.215.58.230])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AaE110/5";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE659606A339
-	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 06:35:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE659606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43240606A339;
+	Tue,  1 Dec 2026 06:46:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XzzJrBzQ
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=8OTAkDTAikCHDe0yD/WkbUHWrDsVm0ZAYeilK9NsgsQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796106919; v=1; x=1796711719;
- b=XzzJrBzQcO2tPgd4JdQ5THKZdvG79MyLZT8+xKgTc7Mk25+BGSUynalT8Q6IP205wzPtH2Rv
- Z9JxQDleHeoEQjAF8GOyoGv+u85SKfw98GXWt/IZpOVwFfvH+7S33130akABh12IivNmzWm77aQ
- inTmKwy+/jM9cXM+ujMMcJU0=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ee6bc510102f8f40;
-	Tue, 01 Dec 2026 06:35:17 +0000
-X-Mizu-Trace-ID: ee6bc510102f8f40
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: alexei.starovoitov@gmail.com
-Cc: daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	emil@etsalapatis.com,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH bpf-next v2] selftests/bpf: Use unsigned loop counter in test_buddy_alloc_free
-Date: Mon, 30 Nov 2026 22:35:08 -0800
-Message-ID: <20261201063508.51277-1-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <DN93LPR1X2QA.39YLUWPCTW4F1@gmail.com>
-References: <DN93LPR1X2QA.39YLUWPCTW4F1@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaE110/5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21D2F1F0089F;
+	Tue,  1 Dec 2026 06:46:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796107577;
+	bh=eM8a2EoLPJaUP6pWhsbfxKY7SuPgnmQ7KslHf85iHA8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=AaE110/5S8Jt5j6lOsZmQwy+V4ktYfiw4h8zAcEpQQmeCz5cyNJWIEPuW92BWfWiq
+	 ZFYvCb70cH62VrVrpe6nfNaP1EMxCCTl+wOq6OEAawP+iLVQ1IswEbIM6TWoj+uBc7
+	 Ttq4L3H8xxAuGq8w8bfmTYDBq2ipBoIPsC/eov+N6Twdrg34iLx1H3Ch67ESoDEGqw
+	 PApU9wx7ymuJGzA2kDKv1qaSa3d9XMNtqJ5WSUKnpF7hQ+uGWIeADfkCg84wKSTzJq
+	 0nESEzO82DahyfsO9cLomIOufsDWvB21olmfCzPaHAEXJQpHRELKqCezdYguj2uZZB
+	 8O5YpJjWMQVrQ==
+Subject:
+ Re: [PATCH net-next v5 02/12] amt: send the Relay Advertisement over IPv6
+From: netdev-bot+sashiko@kernel.org
+To: omar@blockcast.net
+Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, willemb@google.com
+Date: Tue, 01 Dec 2026 06:46:16 +0000
+Message-ID: <179610757665.3146.10077245653924427699@kernel.org>
+In-Reply-To: <20261130064249.1874523-3-omar@blockcast.net>
+References: <20261130064249.1874523-3-omar@blockcast.net>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -72,15 +64,82 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi Alexei,
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-On Tue, Dec 01, 2026 at 04:06 AM Alexei Starovoitov wrote:
-> The answer is the same as in June. Pls upgrade clang.
+Low priority / nit picks for your consideration:
 
-I have upgraded to clang 22, and the build is fine without this patch.
-Please drop it.
+- [Low] Both the commit message and the new comment above struct
+  amt_header_advertisement_v6 in include/net/amt.h ("s5.2 selects the…
 
-Thanks,
-George
+--
+
+amt: send the Relay Advertisement over IPv6
+
+This adds struct amt_header_advertisement_v6 and
+amt_send_advertisement_v6(), which send the 24-byte IPv6 form of the
+Relay Advertisement. They use a new amt_send_ctrl_v6()/amt_route6() pair
+built on udp_tunnel6_xmit_skb(). On an IPv6 device, amt_discovery_handler()
+answers a Discovery with this form, sent from the address the Discovery
+was sent to; amt_v6() is still false for every device, so there is no
+functional change yet.
+
+> diff --git a/include/net/amt.h b/include/net/amt.h
+> index ca35782f8d3a2..52d77bc6b4193 100644
+> --- a/include/net/amt.h
+> +++ b/include/net/amt.h
+> @@ -133,6 +133,27 @@ struct amt_header_advertisement {
+>  	__be32	ip4;
+>  } __packed;
+>  
+> +/* The IPv6 form of the Relay Advertisement (RFC 7450 s5.1.2): the same
+> + * header and nonce, followed by a 16-byte relay address. s5.2 selects the
+> + * form from the IP version of the outer header, not from a field in the
+> + * message, so it is a type of its own.
+> + */
+
+[Severity: Low]
+Is this an accurate reading of RFC 7450?
+
+As far as I can tell, section 5.1.2.1 says the Relay Address field holds
+either an IPv4 or an IPv6 address, and the length of the Advertisement
+tells you which. Section 5.2 is about gateway operation. It doesn't seem
+to tie the Advertisement family to the outer header version.
+
+The commit message makes the same claim:
+
+    ... and s5.2 selects the form from the IP
+    version of the outer header rather than from a field in the message.
+    An amt relay on an IPv6 outer transport therefore has to answer with
+    the 24-byte IPv6 form.
+
+So does the new comment in amt_discovery_handler():
+
+    /* The Advertisement takes the form of the outer IP version, and
+     * RFC 7450 s5.1.2 sources it from the address the Discovery was
+     ...
+
+A later patch in this series, "amt: receive the AMT gateway control plane
+over IPv6", describes it differently in amt_advertisement_handler():
+
+    /* The two forms differ only in their length. An IPv6 device's family
+     * picks one, so a message of the other form is not accepted; an IPv4
+     * device keeps the minimum-length check it always had.
+     */
+
+That comment reads as though length is what tells the two forms apart,
+and matching the Advertisement family to the device's outer family is a
+choice this driver makes.
+
+The code looks fine. Could this header comment, the comment in
+amt_discovery_handler() and the commit message describe this as driver
+policy rather than something RFC 7450 s5.2 requires?
+
+> +struct amt_header_advertisement_v6 {
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130064249.1874523-1-omar%40blockcast.net
