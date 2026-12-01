@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796085323;
-	b=rvdIidKzLK97J6y+o1c3Fd7X+iRekMJyIO1GABMDTBjmagOFkFipP+g002YrsuJNuLr7
-	 1hzD3SceK86yD5Oq7ejtuB98fsTwUFR7n0Y3O6W74bwXaya/flkAUSacn2L5PHiAXgHIe
-	 rS46MmNhmiY6hZorp/94sdpWBeZL9jUqyMZbWB9mHDGrh0IO0oddmevzck+/vmCfLyr6Q
-	 aYpQ1/6ImEJ0Dcxg8Ci2lTDFgN3O9BNqE4SjVX7ZqIU78ehKo3QeGAzQD1QIIMhnePMcR
-	 AnBAOOBoKaTf2lohWaO+MXufprwsNEZGH1o/ndAQocyu6ziPVjgW2G469/zIfSXsGyA==
+	t=1796085315;
+	b=An9JXSx1C+Vs6aen230yjpdb+sGeZalK9pLCXK8NHN1sLWLT7bEApx3ToDG5Nrtkft0H
+	 9HUakl+eIIgJdTXLMioAllRWr98M/NibxcfG3jvuwdUX0rVK/8TdvSNXWP36pJcIw+ZMZ
+	 CA1FD3pnfQ0oRM++VNGfkeDsoOj5/Z7gNw45mAnYQKMqgE4pGiVndAzKdCn79felFQxEz
+	 HGKypBIQTpo6SBYj8UbcGu9t+L58l6PboXEiymC1ObnDSvFyFe/j4FyMQi07IxWEJNdr0
+	 e1ImM1tP7C/Qa7wn5gA+TXgzyB98AwQZD3wI0Bvt1ilneNKTyoZfbSj7S22c5/KiSMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796085323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085315;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=zFb46/6SNsEhk1LXRs73fCfpZzD/3yTI6XaWMWIIpX0=;
-	b=azTYFWfFF5kpJ1RrL+Udv0SqJQ0d4zlSnpfeFpYGMtad0sCuPM4lY0GbejyJRiytbdUZ
-	 41T4m8RDHP9/6hZWKqlvRoMI1ESGoCMm7BXal9+HJ6iDaUCtxQGJ/6/5Fy/rzkBIooAl3
-	 2vt1sstpshOxZBsK2f1TljGWoIvn1AGIS9Av3hSSXIDsmL6RIhqujki9JwXyqMF9Qaeim
-	 SKdHK44sXAGrqwAjHYPyGXEo2vVm0vcIzony/EA1x11a5AYQgyh1wsXd2pY3Q8SBf3o/7
-	 KctXibxGHh6SXMlpw71TY74aB3d4O5Ata4k5cU+okLd3Kr60GZhrRIl8tQLgKT2WmdA==
+	bh=pe3bK2POPmaAntDlcklDyapugT4/ZMq4N97C37Ve+sY=;
+	b=jPw55uFHJRiWNr+xhtXqeTwYsfNkWad6eWg45jEfSAcVN6GpvDMhTg097fP/wanLYXJM
+	 /ePami3Dx/ukbzRaSa8TsNWdhdc6aPBUcREIZwyXcrbGWb5jD2kXh4jFu7Wly0q8pVGAw
+	 wNaYkhCy0l5A2crQXP3z1Bn8htZ1FAU4NkQNxAHteTBI2UpgPESwBayLrZDR+vN6aHNuU
+	 oHPUlm8eHsudXgTq+aPlQYlzC4QnON0ziguQJJ2tKZhzLU4UX5H0nM6Wz8Oo7NVeO/cN2
+	 ifVeyiPP3P/kYTHvrFrRcaoPQcdqW2NBUnrcrSujsu1U08VYdZJSiNJWVApjtlZjYaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=V68iE7tH;
-	arc=none smtp.remote-ip=195.10.208.50
-Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=qqpfaPmW;
+	arc=none smtp.remote-ip=195.10.208.55
+Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52905606A684;
-	Tue,  1 Dec 2026 00:35:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52905606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F3E606A337;
+	Tue,  1 Dec 2026 00:35:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12F3E606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=V68iE7tH
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=qqpfaPmW
 Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jdhkH6Txtz9tN6;
-	Tue, 01 Dec 2026 01:35:19 +0100 (CET)
+	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jdhk63YP2zNl43;
+	Tue, 01 Dec 2026 01:35:10 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796085319;
+	s=MBO0001; t=1796085310;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=zFb46/6SNsEhk1LXRs73fCfpZzD/3yTI6XaWMWIIpX0=;
-	b=V68iE7tHxyDSRyI+iuudawnNCHs3Dkow/0cY3WLVa+fWohRjYgchkIkVb5xm/lWVmFo0i9
-	g68App3nHkb626W3tMxY9Oj0IxmAnjBN2EMFlbGZ3YGcVQYuslsJdVZRc0sz+8THjF7AKc
-	ahCdUmmod8JJonTFyLVwamwAGtJ7mkNPdjxFpfq29KtaXQMehVwJDMt98aUr97ms7dWUaD
-	4+Y5E8+IwVNL0sqsCJQ1Gj8XwTBVs4jeZD0VKUaT5C5JTv9wajRq0uYUibjyRLPYEpp2ac
-	9SZZZ6xvEB6T079fLfIsjNKtp/j0/2SxdYZWN+sArgHVPCQemxUng8yYi2Ofhw==
+	bh=pe3bK2POPmaAntDlcklDyapugT4/ZMq4N97C37Ve+sY=;
+	b=qqpfaPmWJBoQVYL69P7utBfFzVBvtTwADxJ9MIywRK4v9Ei4tj9B6bnoum+NhdahRgIrft
+	ddKd4HHLn1LT089QSMTRuvP5LoY0ZaW+4XKL2dMvh9R5Plu9zXuYM9B5BSxy6fvdWTcRD9
+	enyv6U7CbBfFKOXuf/e+tSITgRzk4WQD2S2hWyL4jd1HaS6cuuoqARivoXW1akPNbh7VJk
+	fPrv1o/y6lXl++l+r0sKEXhqyihBqn7dgg4rEZN0mHDSVagpfLQh3T4RYbhVsIM8RSN52m
+	OoGGlBDNNlxm13j+u0jj4qBqxSM2ehc5ecxm5wTjyRk1N8lv2KuXojQDbfIZOg==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -84,12 +84,12 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-hardening@vger.kernel.org
-Subject: Re: [RFC PATCH net-next 6/9] amt: KUnit cases for the offload contract
-Date: Tue,  1 Dec 2026 01:34:53 +0100
-Message-ID: <20261201003458.3731956-7-antonio@mandelbit.com>
+Subject: Re: [RFC PATCH net-next 2/9] amt: offload provider registry and lower-device lifecycle
+Date: Tue,  1 Dec 2026 01:34:49 +0100
+Message-ID: <20261201003458.3731956-3-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261107184437.2783174-7-omar@blockcast.net>
-References: <20261107184437.2783174-1-omar@blockcast.net> <20261107184437.2783174-7-omar@blockcast.net>
+In-Reply-To: <20261107184437.2783174-3-omar@blockcast.net>
+References: <20261107184437.2783174-1-omar@blockcast.net> <20261107184437.2783174-3-omar@blockcast.net>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -100,37 +100,80 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Queue-Id: 4jdhkH6Txtz9tN6
+X-Rspamd-Queue-Id: 4jdhk63YP2zNl43
 
 On Sat, Nov 07, 2026 at 06:44:28PM +0000, Omar Ramadan wrote:=0D
->  drivers/net/amt.c | 2062 +++++++++++++++++++++++++++++++++++++++++++++=0D
+> +static int amt_offload_required_refused_set(const char *val,=0D
+> +					    const struct kernel_param *kp)=0D
+> +{=0D
+> +	pr_warn("offload_required_refused is read-only; ignoring \"%s\"\n",=0D
+> +		val ? val : "");=0D
+> +	return 0;=0D
+> +}=0D
 =0D
-This puts 2062 lines of tests into amt.c, which grows to about 8.6k=0D
-lines, roughly a quarter of them test code.=0D
-Please move the suite to its own file and use=0D
-VISIBLE_IF_KUNIT / EXPORT_SYMBOL_IF_KUNIT for the internals it needs,=0D
-if cannot be avoided.=0D
+netdev doesn't take new module parameters :)=0D
+And this one is a counter that is global across network namespaces.=0D
+Please drop it; if the counter is needed, report it through netlink (as=0D
+discussed in the cover letter).=0D
 =0D
-As built today it also breaks the link. With AMT=3Dy and KUNIT=3Dm,=0D
-AMT_KUNIT_TEST is m, and the built-in amt.o references symbols that=0D
-exist only in kunit.ko:=0D
+> +static LIST_HEAD(amt_offload_providers);=0D
 =0D
-  ld: amt.c: undefined reference to `kunit_binary_assert_format'=0D
-  ld: amt.c: undefined reference to `__kunit_activate_static_stub'=0D
-  ld: amt.c: undefined reference to `kunit_kmalloc_array'=0D
+The comment above calls this an RCU list for readers outside RTNL, but=0D
+there are no such readers: the only lookup asserts RTNL. A plain list=0D
+is enough, no?=0D
 =0D
-The Kconfig entry comes from one of your dependency series, but this=0D
-patch adds most of the code that trips it. Make the option bool, or=0D
-for example make it depend on KUNIT=3Dy || AMT=3Dm.=0D
+> +	p->lower =3D lower;=0D
+> +	p->ops =3D ops;=0D
+> +	list_add_rcu(&p->node, &amt_offload_providers);=0D
 =0D
-With KUNIT_ALL_TESTS=3Dm, as some distributions build, the fake provider=0D
-and the suite ship inside the production amt.ko and run at modprobe.=0D
-They change module-global state there: the provider list and the=0D
-refused counter.=0D
+There is no reference on @lower and no reg_state check. A provider that=0D
+registers too early or too late leaves an entry that can later match a=0D
+reused pointer. The lookup also matches the relay's stream_dev exactly,=0D
+so a relay on a VLAN or bond over the capable port can never offload.=0D
 =0D
-Patch 3 also puts KUNIT_STATIC_STUB_REDIRECT into four production=0D
-helpers. Since amt_ofl_op_overran() is one of them, I think the=0D
-timing logic it implements is never exercised by these tests.=0D
+> +	/* 1. Stop admission and wait for every ops->xmit already admitted. */=
+=0D
+> +	WRITE_ONCE(b->admitting, false);=0D
+> +	synchronize_net();=0D
+[...]=0D
+> +	RCU_INIT_POINTER(amt->offload, NULL);=0D
+> +	synchronize_rcu();=0D
+> +	kfree(b);=0D
+=0D
+This costs two grace periods per relay under RTNL, the second one a=0D
+plain synchronize_rcu(). Unregistering a provider or a lower that=0D
+carries N relays therefore costs 2N grace periods under RTNL. After the=0D
+first grace period no reader is inside xmit; later readers only need b=0D
+to stay allocated, so kfree_rcu() can replace the second one. Clearing=0D
+admitting on all relays first and waiting once would remove the=0D
+remaining N-1.=0D
+=0D
+> +	err =3D amt_offload_attach(amt, extack);=0D
+> +	if (err) {=0D
+> +		netdev_upper_dev_unlink(amt->stream_dev, dev);=0D
+> +		unregister_netdevice(dev);=0D
+> +		goto err;=0D
+> +	}=0D
+=0D
+A refused required-mode relay is registered and then unregistered, so=0D
+userspace sees RTM_NEWLINK and RTM_DELLINK for a link whose creation=0D
+failed. The provider lookup needs only stream_dev; please do it before=0D
+register_netdevice().=0D
+=0D
+> +static const struct attribute_group amt_offload_group =3D {=0D
+> +	.name =3D "offload",=0D
+> +	.attrs =3D amt_offload_attrs,=0D
+> +};=0D
+=0D
+New per-netdev sysfs won't be accepted (as per the cover letter comment).=0D
+Also, this group is in amt_groups, so it shows up on gateway-mode devices=0D
+too.=0D
+=0D
+> +static int __maybe_unused amt_offload_track(struct list_head *list,=0D
+> +					    void *handle)=0D
+=0D
+Patch 3 deletes this helper, struct amt_offload_ref and the two lists.=0D
+Please don't add code that the next patch removes :)=0D
 =0D
 Regards,=0D
 Antonio=0D
