@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142030;
-	b=PWdFaYhROujTx6fnLk38Zc+Dmv/jVembGSQbfrDZ6q7PqRaGYGIo36BSD5a8dPewvQXT
-	 y8lEXwNVib6sYBb7J7VeQKbuo89C8pEBPIgKwuBBluX87cNvH6aaO/iQr4RcYAZ7HLO/I
-	 snT7FsZNW+slsNkeJbafffkXFnM6jQXY8CQMBLoOlt09dgLUA6kZw1nopKbNMvyqpgcTf
-	 /w/b0N6vRJutNdh5vm7w77QblL8bQSASgexTibgq2GYGmNAgwDA0HP9yidNsG6t4QLB9Y
-	 mhAkcLiKnPyuuTFeicsimBpP2CCZSfZl23EzUDiOmjV0OlsGS1hFE8pbG0AvuzLIvcg==
+	t=1796142036;
+	b=CkGQjcUiAvZWdcccCZsiNMMFqKTq2R8/iPPRM21LGPQ+plmG3vD6P5gCUV59CxtSRyce
+	 OD+ML/LhoQSg/mwykUvHVCYtb6QPMwULDht5oMnqDhsFi/QYVY9oWskPQEbQc2tedBE0B
+	 gSXa7FZOnOu1Y1qY+9qWJhX+u/FZgzFI308L+bGNCVaR1gxg3p8E4QzBxAs6BI0b/DKTV
+	 TyhAChnt4laLh2eyQfaOA18FMt0+M7E2iots+WC7gt1XVuQ5/YoSpPDBjs4tWjaAS3bLj
+	 a+CvV/ezKEw3TFWmV6l7grRqK8kQ00NcuXs9eh92tOaHsihvI/kF5DgL2nEDI7zDGAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142036;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=E72R/mGYyNPoiXI/rFiS86WJ82aw17T/9cG18AM2PNM=;
-	b=0YOqZzvE67lTiywnSCayMdlTAHJ4Cj8oJiuGkuJ7WQfT94xI/vmz7vu/v1z8sqlTFrJV
-	 X0QVl3QyFweBV/z4vqAJlK21ng5IbNpPDJep0TDknkoamd+dzuJ+tyUmsjF/XQEvGp5of
-	 B2q/yKCX/td8J4DlhLWbN/HdalwARObv7mEIEE+R0EhjaEgUKB1/Y23VYDT/UG6TVUGk4
-	 7I2g4E3B2vU6uLi8h1BTRuuu7KyTMy4sWRaYag7J5vHW+Dgh6pm8LBARJmou9k8hJfcVW
-	 qCfa4pAiLMCKvjAVyW0RWUrBZs+9tspUVB6F1eNPp94htSBw43pWoNAkfQuCQJwSafw==
+	bh=v/2FXzQans2aBmyp+WY1CGmqNHUS26rhZmTJHWLfIhE=;
+	b=n4er0p1BF2hZIJWTvyn5d4+6cCxlFRLGyjrE+leY9XkVfTbfod9AH2jSceJwjpWchg03
+	 oyjRX7m3Pfkg9ZwC0Rt95SV8UvnKMfhPuFa1NG1XnSRxWoKxQVimiYgFsBKpNMyRUQSyl
+	 8/lKNDMmEXILag3X+mWJGhrAV6YRHOGOxc08LUh79FlfMxeMRj01cF6yMhGdchVazZzUu
+	 1iuQvdHf89cO6GqiyHapc/UjD98Qw+EF3ReilRQmcN2L6qNs1tS5dfO3R1qrv5GqLXQAy
+	 STRCtgGgbccdWDlT3EcXG5t3cu1t5WtvaIHlvWZC8NH6TA5dT7sZpxonTDVKuFQdCYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mwFbZcqU;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VdWe79bc;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 036C9606ABDB
-	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 16:20:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 036C9606ABDB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 861E6606A6B1
+	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 16:20:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 861E6606A6B1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mwFbZcqU
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so5893828c88.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 08:20:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VdWe79bc
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38190551625so22418362eec.1
+        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 08:20:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796142029; x=1796746829; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796142036; x=1796746836; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=E72R/mGYyNPoiXI/rFiS86WJ82aw17T/9cG18AM2PNM=;
-        b=mwFbZcqUs+1XqFYvmiQH/DMNi0jnm7u+pdpFKflMrFDM0xqujXIz18wQ3WEESwp8Rk
-         /i2+BjICxE4rziH1CrjESPt5GGg8+QhWTWrKpKoBH7CIJ29nwkmtosYWy+iuNsNk+EiD
-         sH00inCu2Peluh3de1Vd/gpvFa0BeQXt7IXWWBAjcgSbdbT8cK+UjcOKjL0HoiZeak1j
-         2tMfTmsgld9+8sda4zz9/TMxV5OyD2x/gUwewqr64xz9Gnrm0eJyoLtce2SHBUIwMbme
-         uB++cLq8lrMWN5PhxMrxYfJCyyneD62JdC+d1ORX5RbutH3I2Ak2ChDzpy6vAOh2+rUV
-         +qog==
+        bh=v/2FXzQans2aBmyp+WY1CGmqNHUS26rhZmTJHWLfIhE=;
+        b=VdWe79bcyqaQRdSjmEy07mj0jNGPV1vNwE1qfT43nSdj9bFZzLHkF/Cef5c8VLx5CD
+         O121rmKff9J5m7dT92yDosKpzjkCW1+0Mfv9CT9UggHAfeLP6JnFuBTcDwSCQCXFnlCu
+         plJ0WL9Dij8MaTms7iA21dKTKyKt4cuV8CiP2kLH+OkLS0ZgYEaxWk6EaxUeqwc3MlwI
+         7tDSTeZyMxspdfAeymJ0tWoJ8w9iJNj/pEjwXWu9s21BqNLGvZjpjJe9ausAWxaHCuRA
+         8BYbJV79d91SGAHSSd5ppekl6Gk+I7kTGhBVFZvXVFTQ9eCGP4AF9TA87CJwW5bcBPXM
+         v0Yw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796142029; x=1796746829;
+        d=1e100.net; s=20260707; t=1796142036; x=1796746836;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E72R/mGYyNPoiXI/rFiS86WJ82aw17T/9cG18AM2PNM=;
-        b=vsvsKc1Nxj/UxjhXe/82PFwSpDGiflM0kFg+SRpYy7iIirdYW3CgWyT8tRUWbvRjuj
-         VmnXY8lVM7/3rHZj9laMiee78ISw0Dhdkw83UpfYRIZOUMIQl0Xae4iUrHtepI57Jwc8
-         aVwEEFimjFxdeR8v7cd+ZaNrJwKaXBOr3DmRf4VcwnnUmjF9/0Ct/vv2I3JonHCH/B0m
-         MFLqfwYJ9G+dFpZrwhDmnnvDTpq74vyv5sYvvIWH+oaxAXoxhRBitwRgudXMAv5CH6ju
-         Iosp1EgaoHPMtLFtxBo4Z8gDM1PKLCnZS3quxR3X4eCFdXySCSPk4JYb2zWd9fZa8vdj
-         aOmA==
-X-Forwarded-Encrypted: i=1; AL+hErHtnITLavQf16x+e4XeHZo+ladZqdtAIBYvcMw6XcD3EVVwbAIoI94P5CIa0exLUzjeKwzz1L+66NcMkIEVAEE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+aX5ajR4FxpLSM36/58Yplquhg3BOM8WTg7RQTPd8Sg0DLmcLx
-	648VgJX38yZ6fnWsoBys5PvtFMqLfasqnZe+KHpNrfkpOdJ4fneXR7xG
-X-Gm-Gg: AZFdTZfNVKWrwvozw1H5W5J3LXCXLXr5QjGEWG29EIaV+1PJ9tnqybZzspSR6EYNmiL
-	bLYNhE8X97iK0PkW71xgEX0iN2TRPzHAt/qNscK2yOPxhGFS7k6dLiLrY2ouzVR5fYATCqxGopK
-	teOC7bKvjDyhmAWtKt4KoxXR4fIlqllcXYztuo6CvlSQFQlFHwHzcr3cnpspjsC+0jJgGBVho3t
-	UWX93dQVfitb6225vAamHIFjfk42hDbr3ui3GZySjzINY+ZtaEFFskikRpIRq9V3EKx07YkXlNi
-	L0St+XkRyRfARRpTC0NMTaK+nnjtI56cq5y6B1b+0YWY6JvZ0BNo1hRnoAQzEBxpz2CANhFGkOX
-	P1jjIqUqPPkhCDsJWkIid+o//rzfG2J267LOZC3Sr60UsPXo3aJuFnFSBQgXQdZWt42T7haHwLv
-	KQmbYOC33NOJ153i85WY7uLdxpChRY0rFCzAiFNsXzXAJ4PuJWsHHW0jLpPzD3m97o7mi7mmy3Q
-	YAbMu4ShvYcfEOS/2Z4QKbc/3//Lm+OKZXLIqSg8CK2aSygDmWhTWZ508431CKNUHsddFaRGSL9
-	dRMYo5hje4vUA9ayVyaRd+S34Mrqe3jVfM8+1mzR0yjqH0oH1eIobk8tyxJwBvhtJOuqP4BP4aL
-	489dgV1gsaql2EkH3Kyy614/J5neP
-X-Received: by 2002:a05:7300:6da7:b0:36c:3b8a:8090 with SMTP id 5a478bee46e88-3856c9a302amr25953770eec.2.1796142028422;
-        Tue, 01 Dec 2026 08:20:28 -0800 (PST)
+        bh=v/2FXzQans2aBmyp+WY1CGmqNHUS26rhZmTJHWLfIhE=;
+        b=1D7MlGY/Ph8OlF6LYvmOdvOJCp6nkI8GdtaRg70oM7xuqGYAqSCf/THFBNh3dnXgYS
+         SeVCR/LSW4QPf/jH1MlGNNf66g8N2PnQTqPHKJ3bpA+Bo0fIOL7PZoqBk6Usg2Kfpl3h
+         mw70RtpvXV13v5Q2IA+KNJ5apE0Rv4gmiKGF4Rcodrz5fY+8Uq1dz4/eva5faU9zt1TQ
+         X1aPAlladFkIo1NU9U/WhpPUJ7EZPH9v/aF3qknbjuYty+JwLF0dbcBH3uB2VSujFuCS
+         LwTE0j9dhcYyFhStHXamsF1/IUo238qxIvkVr63RxdJ2G/g5EU54ISuFSUEUPdc6Cd6u
+         7g7A==
+X-Forwarded-Encrypted: i=1; AL+hErGWwn0Ek1BFN+utqQWIoCdIji2Vh/Ev6ORntxj/3qbDVypJcK96C5m2sBnvguHqHgpULhzNy0bZyw7IxpWuseE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8HT6TWYSp3gS7WXjkSrGPPDpzRBPGjwrhfhPqKn4SXiumtTSSz
+	H9ZJRAYjxlG7nAP4T/0qKB4a6NYfnA1AMdF0TPZbNoZNe9KxIDdB7bi1
+X-Gm-Gg: AZFdTZfn5QyOpt/Ri433dwIE3iFwrNDFUjBuvB8JPMrH0fst9To9GgS9oGAcvbkF5YB
+	euXdEj3yEpdAjZyKeFKzW5oKglxk9RaPY79YC9RToJVLCoFXTd95/nUhx68Y4wPR6nauTx1sj/b
+	8HtSq+Y/pPJiF6aLiL6grIZkXmEI0S5ggu2p7TQiQlBx4NBVZeaypmRR0K8/rD9OQnHAUlVuEl1
+	MOXDj93HyktJGslAH7Rq6/bQ9SmJ6HPv/f1o5xPksR0E3maD9dSwcsU8Glj3TLuFWbla8+rNe04
+	CppL6XbhdKtLUop4LrAISqsdeDmJWwtuiKrmKHJ1umf2mc6ujv2QmYBQdQly4i/vhFslpxn/8nP
+	V5RODxI2zJ/LYkzr0yCe7wUL9FThOJbx62IxNHtYKd3q+UoTvMVe7IvutoNR6GmnWLOY+h2NnHj
+	yCKMYE4UZMIe/OTd14co6ltptD4fQl7vXqkmtBx44wP+4KHPdMUiqgjOzES7lY/TaQ5n3oOoTXO
+	ejfkGGARr0dRMC+MUJo07dsQRFtX3tpEheLl/uKo+vxuohG0FMkf+fCIlyEdxB/s+t70CH9B54f
+	CgYw5tdURTSLmAMc9W7UydIfWUUoHxQj0bKKsacJ006CWe4gddVVuMf4/ojjyIBPHDyiSz7/pkk
+	oGhUeacQLxDHUHS3YpFUSaXi2m+m6
+X-Received: by 2002:a05:693c:69dc:b0:386:aff0:6109 with SMTP id 5a478bee46e88-386aff061f8mr28209086eec.2.1796142035146;
+        Tue, 01 Dec 2026 08:20:35 -0800 (PST)
 Received: from kernel.. ([212.87.193.62])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm71632752eec.17.2026.12.01.08.20.21
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm71632752eec.17.2026.12.01.08.20.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:20:27 -0800 (PST)
+        Tue, 01 Dec 2026 08:20:34 -0800 (PST)
 From: Kunwu Chan <kunwu.chan@gmail.com>
 To: paulmck@kernel.org,
 	rcu@vger.kernel.org
@@ -100,9 +100,9 @@ Cc: dwmw2@infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Kunwu Chan <kunwu.chan@gmail.com>
-Subject: [PATCH 16/17] rcutorture: Document how to check SRCU NMI coverage
-Date: Wed,  2 Dec 2026 00:18:14 +0800
-Message-ID: <20261201161815.1637481-17-kunwu.chan@gmail.com>
+Subject: [PATCH 17/17] rcutorture: Document directed SRCU NMI tests
+Date: Wed,  2 Dec 2026 00:18:15 +0800
+Message-ID: <20261201161815.1637481-18-kunwu.chan@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201161815.1637481-1-kunwu.chan@gmail.com>
 References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
@@ -117,79 +117,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Describe how to enable the guest PMU, run the coverage checker and
-confirm that a PMU-off run reports SKIP. The x86 KVM example uses
-the separate QEMU CPU-selection fix. The same methodology applies
-on arm64 KVM; adjust the QEMU CPU option accordingly.
+Describe the idle and loaded workloads and reader-flavor matrix.
+Explain how to read ver and wgps in a burst. Note that irqsave
+readers require task context and are not exercised from NMI.
 
 Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
 ---
- Documentation/RCU/torture.rst | 52 +++++++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
+ Documentation/RCU/torture.rst | 49 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
 
 diff --git a/Documentation/RCU/torture.rst b/Documentation/RCU/torture.rst
-index 1ad5cc793811..d6fcc900ccab 100644
+index d6fcc900ccab..791774698440 100644
 --- a/Documentation/RCU/torture.rst
 +++ b/Documentation/RCU/torture.rst
-@@ -304,6 +304,58 @@ the following summary at the end of the run on a 12-CPU system::
-     TREE09 ------- 752238 GPs (139.303/s) [rcu: g13075057 f0x0 ] n_max_cbs: 99011
+@@ -349,6 +349,55 @@ console log for close-call analysis.
+ Observe fastpath hits separately.  To check autonomous callback
+ progress, observe completion before the cleanup barrier.
  
- 
-+Checking NMI coverage
-+=====================
++For a synchronous expedited update, ``rcutorture.gp_exp_burst=N`` is
++the per-iteration limit of waits when the writer selects the
++synchronous expedited operation.  ``ver`` counts completed update
++iterations and ``wgps`` counts completed synchronous waits.  Choose a
++statistics interval that accommodates stutter and slow readers.
 +
-+NMI-safe SRCU readers can run from the per-CPU perf-counter NMI.  This
-+needs a guest PMU because the test uses perf counters to generate NMIs.  The x86 KVM example below requires the
-+separate rcutorture fix that honors an explicit QEMU CPU selection.
-+Check the saved ``qemu-cmd`` to verify the effective CPU option.
-+For example, an ordinary expedited SRCU run can use::
++An idle-biased NMI reader run can add the following boot arguments to the
++ordinary expedited example::
 +
-+    kvm.sh --configs SRCU-P --cpus 4 --duration 5m \
-+        --kconfig 'CONFIG_FORCE_NEED_SRCU_NMI_SAFE=y' \
-+        --qemu-args '-cpu host,pmu=on' \
-+        --bootargs "rcutorture.reader_flavor=0x2 rcutorture.gp_exp=1 \
-+                    rcutorture.nmi_readers=1 rcutorture.nmi_calls=1 \
-+                    rcupdate.rcu_normal=0 rcupdate.rcu_normal_after_boot=0 \
-+                    srcutree.convert_to_big=0" \
-+        --datestamp srcu-exp-nmi-small
++    rcutorture.gp_exp_burst=64 rcutorture.nreaders=0
++    rcutorture.nfakewriters=0 rcutorture.n_up_down=0
++    rcutorture.read_exit_burst=0 rcutorture.fwd_progress=0
++    rcutorture.irqreader=0 rcutorture.stutter=0 rcutorture.n_barrier_cbs=0
 +
-+Use ``srcutree.convert_to_big=1`` and a fresh ``--datestamp`` for BIG.  ``reader_flavor=0x2`` selects
-+full-barrier NMI-safe readers in place of SRCU-P's default FAST_UPDOWN.
-+The expedited updater runs in task context.
++Keep a loaded run with task readers and callbacks enabled.  Test reader
++flavors separately.  The atomic cases exercise a separate updater.
 +
-+In addition to the normal result checks, require actual NMI coverage::
++.. list-table:: Directed SRCU NMI coverage
++   :header-rows: 1
 +
-+    kvm-recheck-nmi.sh \
-+        tools/testing/selftests/rcutorture/res/srcu-exp-nmi-small/SRCU-P both
++   * - Case
++     - Configuration and workload
++     - NMI checker mode
++   * - Ordinary expedited
++     - Flavor 0x2; SMALL and BIG; NEED_SRCU_NMI_SAFE disabled and enabled
++     - both
++   * - FAST fallback
++     - Flavor 0x4; PROVE_RCU disabled; synchronous expedited updates
++     - both
++   * - FAST_UPDOWN fallback
++     - Flavor 0x8; PROVE_RCU disabled; NMI readers unsupported
++     - calls
++   * - Atomic regression
++     - Flavor 0x10; atomic_irqsave=0 and 1; both counter implementations
++     - readers
++   * - Tiny atomic regression
++     - SRCU-T; flavor 0x10; atomic_irqsave=1; PREEMPTION enabled
++     - readers
 +
-+After stopping the NMI producers and the statistics thread and draining
-+callbacks, the kernel prints a final ``NMI coverage:`` record.  The checker
-+requires exactly one complete record before the same flavor reports
-+``End of test: SUCCESS``.  It returns 1 for failure or a missing, invalid
-+or duplicate record, including when the kernel predates this record.
++Keep task readers enabled to exercise the irqsave variant.  NMI
++readers always use the plain atomic API.  A ``readers`` PASS with
++no task readers validates only the NMI atomic reader, not the
++irqsave variant.
 +
-+``readers`` requires samples of protected objects, ``calls`` requires
-+nonzero callback submissions and the same number of completions, and
-+``both`` requires both.  All modes reject samples of objects that have
-+passed through two or more grace periods.  The checker returns 0 when the
-+requested coverage was observed, or 4 when the run succeeded with valid
-+statistics but the requested activity was absent.  Use the normal console
-+checks for general kernel diagnostics.  See NMI Reader Batch in the
-+console log for close-call analysis.
++On x86, toggle ``CONFIG_FORCE_NEED_SRCU_NMI_SAFE`` to exercise
++``this_cpu_inc()`` and atomic increments.  Verify ``CONFIG_NEED_SRCU_NMI_SAFE``
++in the built configuration.  FAST readers have a different ordering
++contract and fall back to the worker.
 +
-+Observe fastpath hits separately.  To check autonomous callback
-+progress, observe completion before the cleanup barrier.
-+
-+For the PMU-off control, rerun kvm.sh with ``-cpu host,pmu=off`` and a
-+fresh ``--datestamp``.  If torture reports SUCCESS, expect a zero-count
-+summary and SKIP from the coverage checker.
-+Check a fresh run's QEMU arguments because
-+``kvm-again.sh`` reuses the saved ``qemu-cmd``.
-+
-+
- Repeated Runs
- =============
- 
+ For the PMU-off control, rerun kvm.sh with ``-cpu host,pmu=off`` and a
+ fresh ``--datestamp``.  If torture reports SUCCESS, expect a zero-count
+ summary and SKIP from the coverage checker.
 -- 
 2.43.0
 
