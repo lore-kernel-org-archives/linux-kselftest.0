@@ -1,77 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796152244;
-	b=1s34HxQRNguQwzecvxvLr5dfpTWDuh0vlBjJE84/PakQb3sJSo6T7c5HuzwpIodeJ8eI
-	 0Oc+PRF/BY8FslNxTUd49X2dU1OpNlZvNM4bY15hFbrqFJhFtdzscgUTj9AQkb8Oe2/ed
-	 gQs8uFWdQIv31B21R1rtayaycb+toaZ3CUY+JlagNyRgWpA+wafheMoDyuh+AgmjfULal
-	 7WaZz/amd2SwWJybCXvGLtx9JyjzHEtkZAxytFJcJ8BDGKnJB7hsrORQ6MYZnFdH6v/52
-	 gO7/uQUxDJWoclmQvqvrJ8g7JmqBb8HjSGowaFsupCG5HEPTBN2v2v56AJpO47me7iA==
+	t=1796152608;
+	b=c7WTAMfhIUAjF/DVIkGYHIZKvlB9UCZdW6mZwUWe3ec7mkeQb0IGNzZkuXKNNMLNGGdu
+	 Kzwe1qOfJ0sfD7KaxIxpdhIE8GUVaK2ERWjYBaULGkUNktsi9AQIAC7pbFRHVQ0foMpVK
+	 I+AKeVjcR9z9D5ZuesMjmzI4Qmb0MiJhoCUMMrDPE3y24cSwVFdfmUuZIc+iUzE1Maji/
+	 YMw4NyeOwjKwj0c9NJIElXYKinHu6ditJLEotpmPhzbkPkumuF4OadNf62BhzoVT3dhTq
+	 hsOiZXJKYb6w+nlIfrrOmPzIBPXz1jM9nZiE+7Cm2ppV1q3K1bUGDcmPjV/X+tn+iTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152244;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=C/i7i68MMCsNYsUfifHBGYOHF8vNdiMvjY2DXbIITfI=;
-	b=owZ9g527561tl5adc7u0z2A5Kr6+DJJz4a8K+NopItO7zDF2fbMXS0yRrDbVSr+lUOPH
-	 HYvDSVOwjembz4vBDXhOi1dbeuy/puaP+PVBYMBknPoaDyZZP9X8s4ipy2ln2Icn6e39F
-	 iVs3gCM46W6fLCKdxOVJgqg2qTzgxasJ+cq3YJGde6swho1JIRrbqQJTuS97VA0vk0N5n
-	 CCUv40t796nsbRV/dEYpltMSWv3PL8hHoM7pbjVHf251V6is6qU53oOF710MDLMnFGdKb
-	 GzZLcuFJkduRguSWaZr/y/XV3TEyCxnmyq9g+9x0vsIW9umDb0iWsRqd54acJ0oxHRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796152608;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6p82Eq45aBAraJ/oVOisM5DFNHCqZ7wab63z7lnKH8Y=;
+	b=tLH10ju5qB0sdcErQ0HOhN84GDrR9oeprQCEEHTJlswW/BoOXqxeKscrbSpMKKj7VvOg
+	 5g3jkMoQHRPsGmu88tIZaqF6rkDghqiNe6QBwDikXy6Vf49+Te4A/9+7Rldm7wbgv/f7n
+	 ztx4ywP0U9zhgpkQpSYr+3cylspuiWWsUfoeQwfJxWOgHJYfaNpY7IwhsFBVUwZ50569d
+	 SO42DkXvFevkWJMDhOXJrZQI5CRo19oNfWSsOy6JjsVT660EtL15kD6e1ZCM3iSE3pbPU
+	 GOViRybeR8orw22R2TJtlQTxgPGl4YA4bCeGI1kFx9okdQKDimeKzAOzPG50kOorYeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzC+J75E;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rKI9FWi2;
+	arc=none smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E25606A31A;
-	Tue,  1 Dec 2026 19:10:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18D2C606A31A
+	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 19:16:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18D2C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzC+J75E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B121F000C1;
-	Tue,  1 Dec 2026 19:10:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152244;
-	bh=C/i7i68MMCsNYsUfifHBGYOHF8vNdiMvjY2DXbIITfI=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=MzC+J75EtTQWvx+3CGBoQf56MAJ+sGbKmI5mZm3dDco0eFbaaGBT9z2c1HQOSEznG
-	 OoyEMF5q7RTIxe/XMqn1n/bRG0DeH6uxjlaAgJQcYr2V4oE8ogA36Nasj3vyK9HEpE
-	 zfbiLyg7yB6IoGiQCRR4Gc3/EKn8Lssr4jXadLfUdv6SIKwquhNk9IBSXL96LDOE2b
-	 J8ft403PLMNKsAn8iHEB+BYnCWcaF+bTcANm3B3ntFwFkgOwMMFC5/r3P/fG+Gkjfm
-	 51heuH2XoGU2pBR5hdgnj22cNqGe/ONlcaBthwnrIbsVBobhC2fRlBsfvEr44n572O
-	 ufiBTMoMlcVeg==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Todd Bert Freed <toddfreed@meta.com>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, Andrew
- Lunn <andrew+netdev@lunn.ch>, Boris Pismenny <borisp@nvidia.com>, Cosmin
- Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>, Donald
- Hunter <donald.hunter@gmail.com>, Dragos Tatulea <dtatulea@nvidia.com>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, Leon
- Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>, Paolo Abeni
- <pabeni@redhat.com>, Pedro Tammela <pctammela@mojatatu.com>, Saeed
- Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>, Tariq
- Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>, Willem de Bruijn
- <willemdebruijn.kernel@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>,
- bpf@vger.kernel.org, =?utf-8?Q?Asbj=C3=B8rn?= Sloth =?utf-8?Q?T=C3=B8nnes?=
- =?utf-8?Q?en?= <ast@fiberby.net>, Qingfang
- Deng <qingfang.deng@linux.dev>, Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgense?=
- =?utf-8?Q?n?= <toke@redhat.com>,
- Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah
- Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>,
- Jonas =?utf-8?Q?K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>, Hangbin Liu
- <hangbin.liu@linux.dev>
-Subject: Re: [PATCH net-next v3 04/12] psp: add support for socket-less psp
- associations
-In-Reply-To: <CADh2yMw_kqHtu_WFWFjT8LZr8_cNa2vC_qHGtbNMyYQfnAfS9A@mail.gmail.com>
-References: <20261124221758.3230929-1-toddfreed@meta.com>
- <20261124221758.3230929-5-toddfreed@meta.com>
- <87cxrriqcl.fsf@all.your.base.are.belong.to.us>
- <CADh2yMw_kqHtu_WFWFjT8LZr8_cNa2vC_qHGtbNMyYQfnAfS9A@mail.gmail.com>
-Date: Tue, 01 Dec 2026 20:10:40 +0100
-Message-ID: <87qzg0olzj.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rKI9FWi2
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67daffde88dso7349641d50.2
+        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 11:16:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796152607; x=1796757407; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6p82Eq45aBAraJ/oVOisM5DFNHCqZ7wab63z7lnKH8Y=;
+        b=rKI9FWi2kbL0Jlf/GExpvgT5zaKf0A0z0+SCAgGhNccu9ZBBb7CbHwloCxEYoZcrWU
+         jH5v8iWAWTIGz9safRi6fXBp24hZkfhsfj6viFV2Xpm1bUcF2Nm/Gpotois4pIIdIjVl
+         kqvBlBVS37cRVjulaP+klsjCzUIjRe/pttXOBs2rQdE39BBhMJJIhXKkkCYCFYASl8vG
+         h9rhwFi4s80t3EVCtYgIhKwXoYkYfAaNqUAAGUCYVef9qjy9nKoXh+ncGY+ajxwsyYZk
+         MoaK7ifslOjkZ95ijsyk78OJ97M+7P3KiFGyav/ddSCbK1aRNAALyJH0KJ3Qk5dOuuxb
+         RTeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796152607; x=1796757407;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6p82Eq45aBAraJ/oVOisM5DFNHCqZ7wab63z7lnKH8Y=;
+        b=1QNZ8a1H27vd1kfdbQNBVINROHFMPLVubncXVxHsWb8mMJbWrTDcudoyeqs+0WyHdg
+         1ARVO9NqAXScBvGt7qZTlEX/uPBW6GwAajq9nZJLUvBOIdy1qv5QTtO0NaunVCx5gEoc
+         aXDSlnrsd8i5Kt9teFZNGcyixvWjT6CUM0ix0XgOIE27ktRQh64BssLDmz651lUPfulg
+         RVqBcOLS3wD7BwPHAeiEa4JlSabGqkRHpBnqcsnPwrYq/OOKema+C+1mtQyM0bqJWp6n
+         3ZdcYB2ZO1Nu1z2wjkHlC9VjT994sa0257qBwvsB+pTQjw6y/fOca1sCES7iqEEUPXS2
+         ++6Q==
+X-Forwarded-Encrypted: i=1; AL+hErHedkjFUVkr0KXI/OULoFoQNEZradoENOda+qxtgyWZbe6oGEa8YXxAryV475E7fZXxRdENPn5MXOYEd9Y3Zls=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+z6eVeUix0EiVvOEqZBZ9NjQ2dSbpi8QJKFkMAgmDwXR0Qwvue
+	z5z6MC/Nw30wrXLBMSY1YmpdperfC5sFzcflJclv7QDcRQtwnkgoI2WO
+X-Gm-Gg: AZFdTZcz9rsQ8a1gkqxppB3hy0yo4rhui8rlJYyv9UBsEV+oGD4UNPjJl0uF4Xkw5OP
+	w1Z2PhAGnKftLBYgLO+2yrrBtfqK5C/oZJjjif4HymmgkkbStoixCqCpqBn4Q0a6WaAoGVOFHAK
+	nvuTL9FHsCncGug8jgayM/IMApp0fvYzmKZgZ4Ra+5st4mie0sQ3RRoVdTe+uMcbfDj0rjSyzYy
+	lKgO+mvdqiXisyroQXMQOOON++REbkFgjNWtIK1wvMIC2dkTNbh97pleQzetoIhpphUI7ZrQw28
+	sCtioVrnrbfqBEJRpI/6NXm6gGsAxv80B+A0AQdOPdWNrgsN7pQ7nqZzr1VmyODKCbqvQLiqMyh
+	mxrM0TCBMghMC3i+vpswubCDbPObqm1sGfuS5bBAl0VdvyTQJAhK6TrTKqOiqIEG3NQoXBiTvDJ
+	dzI92ZVbdkUSLhO4UGh7HDYU+PIFQ3Ns6KNg4erhiyLx+v9tBG+qcC4AuGYqnCCXWifaa2vUnva
+	tWf1hVF2L1DnwU4AmBPR9mNODdL+2gWPh5p61k76hP+PdHgN00fJFYIxwYvGLPCJVxfrQysle8u
+	uSTUTd19crNd5egeSfWwnm4iw4jwB3tsufXlmu015g47mTYxpbdMuvL2qrgLBSVkMcQYnjIwaXj
+	7kJ8fb3WPYm1LAmt1B0ECFJMsAQ==
+X-Received: by 2002:a05:690e:4501:20b0:67d:a224:6beb with SMTP id 956f58d0204a3-67df4454dbbmr9381804d50.61.1796152606915;
+        Tue, 01 Dec 2026 11:16:46 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a5a201ec4sm185919185a.26.2026.12.01.11.16.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 11:16:46 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Shuah Khan <shuah@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Xu Xin <xu.xin@linux.dev>,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Nikolai Dokutovich <ndokutovich@gmail.com>
+Subject: [PATCH v5 0/3] selftests/mm: skip tests when FOLL_FORCE writes are not available
+Date: Tue,  1 Dec 2026 22:16:40 +0300
+Message-ID: <20261201191644.44219-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -81,41 +104,47 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Todd Bert Freed <toddfreed@meta.com> writes:
+A write through /proc/self/mem into a mapping that is not writable needs
+FOLL_FORCE, which CONFIG_PROC_MEM_FORCE_PTRACE only grants to a caller that
+traces the target.  mkdirty and the ksm PROT_NONE test then fail instead of
+skipping on a distribution kernel:
 
->> > The kernel doesn't enforce key rotation for socket-less Rx the way it
->> > does for socket associations. A tc filter which matches a SPI of one
->> > generation will also match that SPI if subsequently re-used in another
->> > generation. It is up to userspace to deal with this eventuality by
->> > removing such rules in time. Userspace may subscribe to rotation
->> > notifications for this purpose.
->>
->> Could you talk about the rationale here? rx-spi-alloc returns the key
->> rotations, why not make the generation part of the flower match?
->
-> Thanks for taking a look. The reason for doing it this way, is to enable
-> hardware offload. The device can check the psp spi, psp version
-> (packet fields), and psp device (it won't be seeing the packet otherwise).
->
-> The rotations counter is stored on the psp device object (psd->stats).
-> The device would not be able to perform a check against that.
+    not ok 1 write() failed
+    not ok 5 ptrace write failed
 
-Thanks, that makes sense...
+Add a probe that performs the same write on a scratch mapping, and skip the
+affected tests when it does not succeed.  mm/config already asks for
+CONFIG_PROC_MEM_ALWAYS_FORCE=y for harness runs; this covers binaries run
+on kernels built without it.
 
-I was thinking of the generation as part of the rule's lifetime. Could
-flower remember the generation returned by rx-spi-alloc and still
-program just the SPI match on the PSP device?
+Tested on x86_64 with a kernel whose .config has
+CONFIG_PROC_MEM_FORCE_PTRACE=y, CONFIG_CHECKPOINT_RESTORE=n,
+CONFIG_USERFAULTFD=n, CONFIG_KSM=y:
 
-The rule would stay valid through the first rotation. On the second
-rotation, could the PSP core and the driver make sure the old rule is
-inactive in hardware before the device can hand out that SPI again? That
-would keep the generation check out of the packet path and avoid the
-window where userspace is reacting to a rotation but the stale rule can
-already match a new owner's packets.
+  default boot                        mkdirty pass:3 skip:3
+                                      ksm     pass:8 skip:2
+  proc_mem.force_override=always      mkdirty pass:5 skip:1
+                                      ksm     pass:9 skip:1
 
-Is there a hardware or ordering constraint that makes that difficult?
+Changes in v5 (relative to v3; v4 was retracted):
+ - Drop the inconclusive branch; the probe returns a plain bool.
+ - Shorten the comment and the commit messages.
+ - Skip with "FOLL_FORCE write not available".
 
-Bj=C3=B6rn
+
+Nikolai Dokutovich (3):
+  selftests/mm: add a probe for FOLL_FORCE writes through /proc/self/mem
+  selftests/mm: skip the mkdirty ptrace write tests without FOLL_FORCE
+  selftests/mm: skip the ksm PROT_NONE test without FOLL_FORCE
+
+ .../selftests/mm/ksm_functional_tests.c       |  5 ++++
+ tools/testing/selftests/mm/mkdirty.c          | 10 +++++++
+ tools/testing/selftests/mm/vm_util.c          | 29 +++++++++++++++++++
+ tools/testing/selftests/mm/vm_util.h          |  8 +++++
+ 4 files changed, 52 insertions(+)
+
+-- 
+2.43.0
+
