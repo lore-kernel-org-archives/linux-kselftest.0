@@ -1,47 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133483;
-	b=1nRE4buYbJPClurmDk96k1UiYhVtyYWyjokECzXAwvGh/VMM9RA//1ByUiy8TlEo2TMu
-	 KDsx2w8qndpGx/0YjvCfMb31tu897LSv3svG8FlUwM+tPkwXV9+hsR0adNC7lyqtyYBrg
-	 I5Qtr1PMMNWWLvFTyauDa3+o619NN2t2LaIsL1b6pI2pQ6ClO7re93er2QYkKREXnAZML
-	 vC5AX5MfKooo53VxLCs5rVn7JC7NWX3LHn24KtTmnPkkD0ustW9jWdymVL8L8JFV8OlrU
-	 cSt3E7Oksjwz3/6oJ4+o0jWtYAl/bh9QEyQMm0SQQ6sESXrv9WK9hyupNw9/yalc5PQ==
+	t=1796135228;
+	b=3biFiAo2sEODSwrtHTBqW9Movl2DjqSBtsQHBr7afmZeIOvW9tcC/sHPmKiqIX7vt6P/
+	 RI4wmU5pOqUdBHp2mAVpKSwCG6KkZqwpEM6t/KNoiPksERMv2RzudYWAK/GKMg+PFEcAl
+	 NuBn1U0cE6K+Enr8jzYLHTdemuhyrizB4XUmLtqC2YPtShXhaQtjqRpHEgaVDzaV6Ztbk
+	 S/faBCafkcDiV2JpZ6K/lbfJG6MbqaDL/vguSh01Wn4cg/En0YgHNOP3Awvp3xhkFHcpU
+	 1F7Dx2QKpzZpfuJAyuMs/XRErDTHAgUnINvarc4WssYW31pnAQhvX9pP/CGZN8tJkSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133483;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=b6BcLorqh6FnBWb/McwVoCB6fyYHx4Px5fdpq17GoKw=;
-	b=lvy8JBbHpb944Koq/rHnl6YgIMFVz3FNXZmQEkcdXojVW/JdLFif94xDYRq/r6mbEERe
-	 TlkP4UpH3+skI0Zk+l+9H/23P8PxT/eNwuTJZZ64Xtw699diUuUDs8ZGOIv9HC/ZmXwEk
-	 jZuNfnb6/GB5zL8khOuAP8ont0hVTf7CDDoNpGHoEuu3mmaAPy6cqND4Rvnnpipkxzo7X
-	 jyP4T7GWqb6joGqNXRAFPCJHkS1Yn+5/APe3bvggDuOG5q+WxHeJ2EPRAKEbyC8IEzFXr
-	 Ou9fl+PAdw+uiTyMizFG6ZpuSlNMehsWICHBxlLr8R9iItDLoAKBz8fiP5arwI9cw/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135228;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Y0S6D18gk+Wy3aEj7lwuE5btLqzpidwdlVGEEgqHohU=;
+	b=ENXW2urTvOhx6nOYvuw3KfsPCaDRuUl5LWFo8S+eGxQBl5vge7q+ayReOZSfHiT/9Tfl
+	 ZHGvhfiPmYFsZ99LABgNX0c7nHScJhDWe/1N+mxkOtAKNEFUvilwwZ/DdQ3jy3v9lZccl
+	 3pEREn5waLEzXZz8GY/5zY5gtwB/SnYBDHtP31WzV3L5xCmbgYkz11XQE8WKBWea8KQ99
+	 jwgWaTtzrwmYHlUrpIVHXC7MP3hvpLFrclnf8A/TnNohoF5uzYyLsMIJMuUSjrOj4snvo
+	 D4EgQNaxu3vvwObXh+UTvLEViF/OLPVG2HZYm2sx9fc4//SmpXn38G+XtyxUCsTdI+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpsucTkt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="uEseRk/c";
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4351606A31A;
-	Tue,  1 Dec 2026 13:58:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A02606A31A
+	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 14:27:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88A02606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpsucTkt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CCD31F008A0;
-	Tue,  1 Dec 2026 13:57:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796133482;
-	bh=b6BcLorqh6FnBWb/McwVoCB6fyYHx4Px5fdpq17GoKw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mpsucTktj6mO8MvWP6aSCL9FAuQu1cZnYAIIGlHR5BYv/+xtP9Y6SEBbCkyGpoIlr
-	 WGEFjaMu9WJT7F8VhdchPxb8PrbBCYEcXQ0kxpfFqMwpv1t2DnvWGaaeAotzCFT+0c
-	 +JTBvfD7Cx5AKTlaN2o6kQRRWjiXMPhANc9BlQpnjkRATPUHBvHUIqkQULhSUbjwMO
-	 CBYPGZqH3tfjGrTLfiMi9wkfXKvn2VQNza6Yc0Ri5frS0SQNqHLih2RlTzqQ5IPhfX
-	 OLx3iHQzwo/CeSD2b5IbjzmwlPpkR3yjPazJWEpH1Lwnl3KDmXOuZkRIQi9ZVzHrz8
-	 EFxamiOnrZ58g==
-Message-ID: <d58cc9d7-e07f-4fef-aaa4-4faa9f5f6531@kernel.org>
-Date: Tue, 1 Dec 2026 14:57:51 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uEseRk/c
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8a070755c8cso5641011b3a.0
+        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 06:27:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796135228; x=1796740028; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Y0S6D18gk+Wy3aEj7lwuE5btLqzpidwdlVGEEgqHohU=;
+        b=uEseRk/cQ4AqNrBOyRTobwvVOkByxsjM4PoVhRTmgPNsEWn9yROASw+BxEBno3ukCy
+         5h3D1j5dm4bo//aDjxQci1mw1E3aII+uX/txSEF/zXfbrcYMxL+UYbF+rUESyou63zB7
+         KYWPxLtCUpHG3Tk8p8vdyEBCQ7qOq7lonL4t/FD7R8bP8vDYBK5lmUhM0ZY2WlIwZNXe
+         wQ7lq4tNtL0SpD2O0XHJQVMWr9Jit0SZBv+NeWUMM9P5coToQBBUyAGxMoU+aM59+65X
+         USkmxxtqpaNYLS2BXc6LThG1V3lFFz6LgOpU4DwQNjMf5bEn63STFLxONVSmLW4N6Xl/
+         Bciw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796135228; x=1796740028;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y0S6D18gk+Wy3aEj7lwuE5btLqzpidwdlVGEEgqHohU=;
+        b=2PJNkVXJ0ROCWf8ZG+1mpmZnGbbY5DPsI0u5XQF8Fv2sSzdpVDGUTkwLHxGmOEX4i0
+         KgW522X3F99TZGkWZO0q4N7Qhvj+hZFxemwPm0mLx73HnVKxhOoWXhfmcPiqNKfrpmrx
+         LNa5arwTTMc2bkczW1vQskVetAH9teWlpA6cNlhd9TF/2mDQpYzVrIf91hiMQ0jvHIs3
+         aroihfpGIoRhirtRyBRT7HSORdaik0qXenoPjV+VjwilimEZCdWT4Uvu3eh8aLEYA5SU
+         2oWwa99i6+skWkLScysnUZQ5rt2GhECVlmq9kWf4V6409qBFE4gka9z/UV3yZb4BVb8J
+         UnPA==
+X-Forwarded-Encrypted: i=1; AL+hErHDXjehrT+MeicO7AgYHUe3NlsDDNRdo8+echPIla00eoVARSLfYIXcuakOQU+i9viWZw0jQyyPHEX8nyhmsOc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+sfSl7yr47BRfIP0kBx6ZwbXp0tGnObF20twDoQp7P2DBl1IHn
+	/2NyJVStxgVDqHRzGky/7IP9WVD77O1FltNkCkoZYsRUS24Al6a5MUsL
+X-Gm-Gg: AZFdTZfTULbb1DFQWWCoSkRrwGEbMVFJEBLa98BRo0FCKvUR9xJwQqX0wgltDs75zmR
+	LM08q1qZFpIBANWThTjs7jQ2Q322EKEIQs0lJS1db3DBU29OMrLpjeIoN+3IGlduahJnj7iOzCD
+	0iBnT0EdreGHbmQjd4X7ipsDhVtSHHsev5LtB7oEc+EvM9wneNMMvKzjXSsvghl228RhdSwb+PN
+	V/Cd7eVZvnZGsVVYiM38OW6VBSyHOCB8UmFegBBjv78Nkb9Yuvoc4ZyusEJsuIpCwvgJAYde3Rd
+	gasHRbJQMhlUIzKpia/+WSzM5KMTTph5ZHFP8spkgWgZVwyjU+Y+kf5tFF5fypOZQEutNd+oYJQ
+	juDm3ZeNOCiX5XO5iZF9zq+MWuKq1EN2v5jjU5mZ6NzEKomeh0CxPcXyHGZ0ECEJ0u5sG+u4nGt
+	Sa8KW329V6bWAv7E+kIPc3lOiGCahipHD/TEmOnUVjAG+5wOCxFn9nFgkhlQcvr4YpJZxPTlp1g
+	KaTrbuMUndZ7bSgqG5QVkr4iq5u7nl1sAtw6Dse4Bq02GU707G/7iHClgfBjoyJHxUppIe858gl
+	sTk3XH0sW2l/z7pBsBGUxPuaOfhakKnrDuUWVmLFl9Tt3lkMGCBYzkJo5KB9pVdNCjDwBOu3v3o
+	HviJVL8bvZ4TmfKdMA2IcMQ6Z+j7h
+X-Received: by 2002:a05:6a21:a97:b0:3f8:87a0:9267 with SMTP id adf61e73a8af0-4014cf529f1mr40274087637.62.1796135227384;
+        Tue, 01 Dec 2026 06:27:07 -0800 (PST)
+Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077944bsm20280798b3a.2.2026.12.01.06.27.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 06:27:06 -0800 (PST)
+From: Lin Tzu Yang <rongh7426@gmail.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Shuah Khan <shuah@kernel.org>
+Cc: Bamvor Jian Zhang <bamv2005@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	linux-gpio@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] gpio: virtuser: add a selftest
+Date: Tue,  1 Dec 2026 22:27:01 +0800
+Message-ID: <20261201142703.900902-1-rongh7426@gmail.com>
+X-Mailer: git-send-email 2.51.1.windows.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,108 +101,43 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 00/15] xdp: add SKB core extensions to keep RX
- metadata until skb creation
-To: Tianyi Gao <tianyi@cloudflare.com>,
- Stanislav Fomichev <sdf.kernel@gmail.com>, Jakub Kicinski <kuba@kernel.org>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau
- <martin.lau@linux.dev>, John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Vladimir Vdovin <deliran@verdict.gg>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Donald Hunter
- <donald.hunter@gmail.com>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Magnus Karlsson <magnus.karlsson@intel.com>,
- Tushar Vyavahare <tushar.vyavahare@intel.com>,
- Jason Xing <kerneljasonxing@gmail.com>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Madalin Bucur <madalin.bucur@nxp.com>, Ioana Ciornei
- <ioana.ciornei@nxp.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
- <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Chris J Arges <carges@cloudflare.com>, Jakub Sitnicki
- <jakub@cloudflare.com>, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
- llvm@lists.linux.dev, kernel-team@cloudflare.com
-References: <cover.1794281983.git.tianyi@cloudflare.com>
- <avOvI8xrHI0dwyHj@devvm16445.scu0.facebook.com>
- <CAG4wq-egD55NZDw+OKVKTKN2tQJ9oKEC504wFv=xoMXyJ-0z4g@mail.gmail.com>
- <avTqb--WfUNBcEyN@devvm16445.scu0.facebook.com>
- <CAG4wq-dw8VqiVTbi-fSJTnwj+amkfE_56ndKCYk4v31z2ppcTA@mail.gmail.com>
-Content-Language: en-US
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-In-Reply-To: <CAG4wq-dw8VqiVTbi-fSJTnwj+amkfE_56ndKCYk4v31z2ppcTA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+gpio-virtuser has no selftest yet, while gpio-sim and gpio-aggregator
+do. Patch 2 adds one, driving the consumer against a gpio-sim chip.
+Writing it turned up a documentation mismatch, fixed in patch 1, and
+two driver bugs, fixed separately against gpio/for-current:
 
-On 11/12/26 00:46, Tianyi Gao wrote:
-> 
-> On 11/11, Stanislav Fomichev wrote:
-[...]
-> 
->> and slowly creeping more features into xdp making it
->> more and more like skb.
-> 
-> I will leave this to Jesper.
-> 
-Stanislav, you made the key point yourself: an XDP prog that changes
-the packet needs a way to correct the HW offload info [3]. After a
-decap, the outer csum status no longer holds, and today BPF cannot
-flip it to NONE. The prog also cannot change a stripped VLAN tag.
+- "gpio: virtuser: fix one-byte overflow in lookup entry key show"
+  (20261201024151.872725-1-rongh7426@gmail.com, sent earlier today):
+  test 2.3 reads back a 4095-byte key. Without that fix the read
+  still returns the right bytes, but KASAN reports the overflow.
+- "gpio: virtuser: report the right dev_name before the device is
+  live" (sent just before this series): without it, test 1.1 fails
+  with "dev_name changed when the consumer was enabled".
 
-So this is not a new feature. It fixes what Jakub called "a known bug"
-[6]: after XDP changes the packet, the HW offload info is stale, and
-XDP has no way to tell the kernel which part it changed.
+Testing, in a QEMU/KVM arm64 guest (KASAN, configfs-next 2e0fad9d2eae,
+gpio-sim and gpio-virtuser built in, busybox userspace):
+- with both fixes: PASS in five runs, no kernel warnings
+- without the dev_name fix: FAIL at 1.1, as expected
+- with only the dev_name fix: PASS, plus two KASAN reports from 2.3
 
-And it is not another metadata area. It is part of the xdp_frame. In
-Alexei's sketch, struct xdp_rx_meta sits right after struct xdp_frame,
-in the same cache line, and flag bits in xdp->flags say which fields
-are valid. It also has the same life as the xdp_frame. The prog writes
-only the values it changed. In my proposal [7], the driver fills the
-rest after the prog has run, and only for a frame that survives XDP.
-So XDP_DROP does not touch it, and XDP_DROP performance stays the same.
+The series is against gpio/for-next.
 
-data_meta and this area have different owners and different readers:
-  - data_meta belongs to the BPF progs. They define the format, and
-    BPF progs (XDP, TC) or AF_XDP read it.
-  - This area belongs to the kernel. The kernel defines the format, and
-    the kernel reads it when it builds the skb.
-So they do not overlap. The kernel cannot use data_meta, because it
-does not know the format.
+This series was written with the help of an AI coding assistant
+(Claude). I ran the tests above and reviewed the changes.
 
-A driver-local setter would also work, but only while the driver
-builds the skb itself, on XDP_PASS. It does not work after
-XDP_REDIRECT: the descriptor is recycled, and cpumap or veth builds
-the skb on another CPU. And it cannot support the mini-SKB direction
-[7], where the driver hands the xdp_frame to core code, and core code
-builds the skb. Core code cannot read driver-local state. A
-kernel-known area works in all three cases.
+Lin Tzu Yang (2):
+  Documentation: gpio: virtuser: list the accepted direction values
+  selftests: gpio: add a test for gpio-virtuser
 
-On feature creep: yes, the xdp_frame grows towards a mini-SKB. But it
-only gets the fields that the skb needs from the HW offloads: hash,
-VLAN and csum, and later maybe RX timestamp and RX queue index. These
-are core skb fields, and they rarely change. So the list is short, and
-it stays short.
+ .../admin-guide/gpio/gpio-virtuser.rst        |   5 +-
+ tools/testing/selftests/gpio/Makefile         |   3 +-
+ tools/testing/selftests/gpio/config           |   2 +
+ tools/testing/selftests/gpio/gpio-virtuser.sh | 420 ++++++++++++++++++
+ 4 files changed, 427 insertions(+), 3 deletions(-)
+ create mode 100755 tools/testing/selftests/gpio/gpio-virtuser.sh
 
---Jesper
+-- 
+2.47.3
 
-[3] 
-https://lore.kernel.org/all/amEojEGsIGkUjIWn@devvm7509.cco0.facebook.com/
-[6] https://lore.kernel.org/all/20260722113525.34092660@kernel.org/
-[7] 
-https://lore.kernel.org/all/b3e67ffc-5610-4598-9291-ee0264983a4a@kernel.org/
