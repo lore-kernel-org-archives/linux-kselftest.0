@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148543;
-	b=VWTTmsRiaSiCGnxy9hfjU4ppdvPk+m02oRpVL68L7VvLHDdytA8uBLTEQgEBnKm3isJ2
-	 RPOi1F1JKHs5BjcOkGrxD2uid+JZuuGgCHwRxWeYBJDj2YSuERX9uzPPU0e0FtlbdQ7o0
-	 I/shceybh9VhoRFRUBTEl3qr+FXX1SaVgC7q3vazY24gjE8Nm8eAqeOc44OkeUw5eBHIF
-	 /JLlbJwnIBkzyjjpx3BSa8exDj4wMn1noCBPgrjfMnoOtStyMT9k0UItQMfyet5cXoKY+
-	 oUkgOg5gaz3QVAbEfxoZaiBCaN3lRIOJWO093wcsej/nHdbQcS0GLOSs1i4HdVV523Q==
+	t=1796148628;
+	b=ck6oQN6v4egcGNCpECwlovoSS09j7JZLW4QC5SeU9B3op7rgMBmkX/atNSECzaK06MeP
+	 HFuf07gkM1MCVui+0bef9flijTpzAv9OY5HuzEck/zRTvUV7vuyudQftIjkPT6x2f8AnH
+	 ap7Ljd8j+dJpYjhy7Ql9s2M4dNyKJEUC5Pnbh2IBXV2BG2zGLJQkfQ44Y7bscb17HXjxT
+	 U+q/ayeIF7QjxGObKNXYXxV2yL855Hee5/AXjDg50owFl5VAiL5jqAAPRatSLxcNwXdSd
+	 2f7jV5twFI2SLGt/X7Yq0cMUgWS8Y4x08W7jAu4IqYc8L7XbeBmDe+xuxci6K/wQk7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148543;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=PtY89v1qnhu8EXEYpBfIe7O7IaLC9ArF0Kl7SE7WDes=;
-	b=QPx0PYwcMiWV/2EqLulOxjiv41wnrlWjjhJDCzN0oHq7751dEJz9xwGNhgVYrzYXJz27
-	 sw7IbqMVXrqx3oLfr4Mf67uLrlBC39VP4120PnEMbk2/jAFS2zvvWCSEZ1mjf6wq4K5gZ
-	 juvBC8PHr1xdB2DhfE7TJyWjFLU7vxoTlWES5A+fdBrCIHPWJwW1Nra5sgox/l2JPMne0
-	 aKw+My0N/WbHg4KUKrqeYqjndzWw8wimMJ2iCxjJQcMOkWwD9DksShs/qguw3Abo+BekZ
-	 QOCCyawBoCxdpYiDVPuyYpQQrr5sNDB90QvWDUd0QdNw8KDrxRybSG06B+O74h1qIDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148628;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=hhqn8vcyoEBC+B44PLo+TEsxi377uKm0Ga3wzOExzZQ=;
+	b=KUO3WsY3XVulJHw8UggR3HcZ//P8/jd6TuiPToEtQzrU5pf0KxuW1HJgoLzIXH7xhogL
+	 l6VkYy+19txXs2xtD23f6xV/zb/tuuRjcF2RJzRa60n3fvm5RZM76ibfLASp+Tz7TWkUE
+	 POa6aoYqqNGAPhVkIT5+F8Td4hlaTRZ1wrybhbSorIQe9TITjLEXHbqFm1+sJg1aYbUEe
+	 cA2Z4GXs3N53i4zRFwNIKHsQlOTLGmxVzaTwjkBgQRMlV6FkBLUx776pYfYppxk4Ay3aK
+	 gGLK7Ll9RvvUBXd1yCb6faU+r8zAgbTFC1V9HF8ll12gxEP/vEZyn3boKkZyEJYvfHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBbJ199S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5h3vdZd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B890F606A686;
-	Tue,  1 Dec 2026 18:09:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2B34606A31A;
+	Tue,  1 Dec 2026 18:10:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBbJ199S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3CC1F00929;
-	Tue,  1 Dec 2026 18:09:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5h3vdZd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D0E31F00897;
+	Tue,  1 Dec 2026 18:10:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796148543;
-	bh=PtY89v1qnhu8EXEYpBfIe7O7IaLC9ArF0Kl7SE7WDes=;
-	h=From:To:Cc:Subject:Date;
-	b=cBbJ199SLWwZynI5M2xXoJBTLAAhYzDGwQK/zWr88/T3ZE8F05cO0vfv6HlfkKtIF
-	 Y/2alnaEOoH24AblUcUQcp1paQTmreYjnTj6snKxKtxFkmjl6o1zUiwVWFwcq1duq7
-	 omjjW0YUIvrqIVtSMi/kEQ049AoZvFxPZtv0t4szzGSbmzFFVLnz/Ek9L+5oglLxir
-	 ArN2YiLRDax/1ZKWty7CEXxWUAjQM7qAFETJOZMyXDdbjRECIBfaDXlh+1dRrEbA6y
-	 cR4mtF9lJRLyKKnSoxr8oalSW1TnGs5UR/sc3tfvO/yQfXrOqNNRr8DThFsB/KN9H+
-	 GN8pj43GKuqKQ==
-From: Sasha Levin <sashal@kernel.org>
-To: Christian Brauner <brauner@kernel.org>,
-	Shuah Khan <shuah@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Nathan Chancellor <nathan@kernel.org>,
-	llvm@lists.linux.dev
-Subject: [PATCH] selftests/proc: avoid an ordered comparison of function pointers
-Date: Tue,  1 Dec 2026 13:08:52 -0500
-Message-ID: <20261201180855.740952-4-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1796148627;
+	bh=hhqn8vcyoEBC+B44PLo+TEsxi377uKm0Ga3wzOExzZQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=m5h3vdZdIO/eMXgN5cBTWpSIdwCZuuqy+2CKR+6qv/QWHSe0czsiP/Ml2vMWwqVHR
+	 Yu+JMatHa3n1nqEFEuqpFFMOid5dMpxdMccJwZoB2mj7+915LedhN9+r3RpnSdUZOu
+	 z+uhYTFyDu6bWDFuf8QTrN2zmm7H0l5m8XgggSPmVgr96UZGKXOFZbhX1G0mPYI0wt
+	 nqgdnd2ZDL6DXUeWT2VfJ6uSUABwa3Gs2RD7nm1rxOly7A6Fpt4EJTQ+pfRmEySPYT
+	 hLPs67nyTzbplfPWEjTH2ErLYjWQZkcXeO4o8qm6itp2UorM421LEqGrBhEWHwBK1k
+	 F1W5DsdWK30nw==
+Subject: Re: [PATCH net-next v2 1/4] selftests: drv-net: kperf: support
+ request-response tests
+From: netdev-bot+sashiko@kernel.org
+To: sdf.kernel@gmail.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch,
+ edumazet@kernel.org, shuah@kernel.org, sdf@fomichev.me, bjorn@kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Date: Tue, 01 Dec 2026 18:10:26 +0000
+Message-ID: <179614862670.3146.3546075545079468776@kernel.org>
+In-Reply-To: <20261130174609.314114-2-sdf.kernel@gmail.com>
+References: <20261130174609.314114-2-sdf.kernel@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -61,34 +64,74 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-ASSERT_NE() finds out whether its arguments are signed with a relational
-comparison on their type, which clang flags for function pointers:
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-  proc-remove-mapped.c:132:2: warning: ordered comparison of function pointers [-Wordered-compare-function-pointers]
+Low priority / nit picks for your consideration:
 
-Check the result of signal() with ASSERT_TRUE() instead.
+- [Low] The docstring of KperfResult in
+  tools/testing/selftests/drivers/net/lib/py/kperf.py reads "They should…
 
-Fixes: a50a01d799cd ("selftests/proc: check that a mapped entry can be removed")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- tools/testing/selftests/proc/proc-remove-mapped.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+--
 
-diff --git a/tools/testing/selftests/proc/proc-remove-mapped.c b/tools/testing/selftests/proc/proc-remove-mapped.c
-index ea36fad6087c4..5fecf43ab0288 100644
---- a/tools/testing/selftests/proc/proc-remove-mapped.c
-+++ b/tools/testing/selftests/proc/proc-remove-mapped.c
-@@ -129,7 +129,7 @@ TEST_F(pci, remove_while_mapped)
- 		SKIP(return, "mmap: %s", strerror(errno));
- 
- 	/* The BAR can be read while the device is there. */
--	ASSERT_NE(signal(SIGBUS, on_sigbus), SIG_ERR);
-+	ASSERT_TRUE(signal(SIGBUS, on_sigbus) != SIG_ERR);
- 	if (sigsetjmp(fault, 1) == 0) {
- 		v = *p;
- 	} else {
+selftests: drv-net: kperf: support request-response tests
+
+This commit extends KperfResult with the transaction rate of
+request-response tests. With --time-stats 2 it also records the latency
+percentiles and maximum, as seen by the source. parse() keeps the first
+value kperf reports for each of these metrics.
+
+> Request-response tests should run one connection; of more,
+> the first value kperf reports for each metric is kept.
+
+This isn't a bug, but "of more" in the commit message doesn't read
+correctly. Was "if more are run" intended?
+
+> diff --git a/tools/testing/selftests/drivers/net/lib/py/kperf.py b/tools/testing/selftests/drivers/net/lib/py/kperf.py
+> index 8ee8c5ba2ff7b..3092d3c56b7f7 100644
+> --- a/tools/testing/selftests/drivers/net/lib/py/kperf.py
+> +++ b/tools/testing/selftests/drivers/net/lib/py/kperf.py
+
+[ ... ]
+
+> @@ -13,14 +15,29 @@ from lib.py import cmd, ksft_pr, rand_port, wait_port_listen
+>  
+>  _SECTION_RE = re.compile(r"==\s+(Source|Target)\b")
+>  _RATE_RE = re.compile(r"\b(Tx|Rx)\s*([0-9]+(?:\.[0-9]+)?)\s+Gbps\b")
+> +_RPS_RE = re.compile(r"\b([0-9]+(?:\.[0-9]+)?) RPS\b")
+> +_LAT_RE = re.compile(
+> +    r"\b(p25|p50|p90|p99|p999|p9999|max):([0-9]+(?:\.[0-9]+)?)us\b")
+>  
+>  
+>  @dataclass
+>  class KperfResult:
+> -    """Aggregate throughput (Gbps) of both endpoints."""
+> +    """Aggregate throughput (Gbps) of both endpoints. Request-response tests
+> +    also tell the rate (per second) of the source, which sends the requests,
+> +    and with --time-stats 2 its latencies (usec). They should run one
+> +    connection: of more, the first value kperf reports for each is kept.
+
+[Severity: Low]
+This isn't a bug, but the docstring has the same "of more" wording. This
+sentence is the only place in the code that documents the multi-connection
+behavior.
+
+In parse(), rr.setdefault() keeps only the first connection's rate and
+latency values, while throughput is summed across all connections.
+
+Would something like this be clearer?
+
+    If more connections are run, only the first value kperf reports for
+    each metric is kept.
+
+> +    """
+>  
+>      source_throughput: float
+>      target_throughput: float
+
+[ ... ]
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130174609.314114-1-sdf.kernel%40gmail.com
