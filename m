@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148548;
-	b=4rgP0SuD9UrnfJ5aJXdEhbwZVSt418vKRY3biRqcOlQHXq8gKuH9NIvwrg9LKRUFutUu
-	 ZzL/WEc0Z4LginSEkNSSqqOaquUz1g+lLgQWdYzLiJxw+lMo0v4MFlqDOdG3a82rw+4l5
-	 I5rJi5Hwri4jWVsTGypC+g35PZuDhNKkJENXNpaKZ1JmWNqCDocqFDnlNdDRtJ1nGSFT/
-	 SxCOYuPTkJDF5dE0WrjbGFvbnW31GkK9mXcCe7nMJnUpdNh1ka/9OK5xWZmpRb78bXD93
-	 hdIgWqbXbOFAIIF9nqPFouJOKgHbQLUo2d7EQ5tPbZtl1qFVn1voC/WE3EzyRsjW4JA==
+	t=1796148543;
+	b=VWTTmsRiaSiCGnxy9hfjU4ppdvPk+m02oRpVL68L7VvLHDdytA8uBLTEQgEBnKm3isJ2
+	 RPOi1F1JKHs5BjcOkGrxD2uid+JZuuGgCHwRxWeYBJDj2YSuERX9uzPPU0e0FtlbdQ7o0
+	 I/shceybh9VhoRFRUBTEl3qr+FXX1SaVgC7q3vazY24gjE8Nm8eAqeOc44OkeUw5eBHIF
+	 /JLlbJwnIBkzyjjpx3BSa8exDj4wMn1noCBPgrjfMnoOtStyMT9k0UItQMfyet5cXoKY+
+	 oUkgOg5gaz3QVAbEfxoZaiBCaN3lRIOJWO093wcsej/nHdbQcS0GLOSs1i4HdVV523Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148543;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=r8HHbA3/2yzYO7xtp+EoNnBRbN94Oak37W3Z8+V9m9o=;
-	b=iSewe3z/sQtBrEe9HAVJs9yaE0ou2EEec43DsV1p9hVKDBpNsfLrwLzMnVFdbP6Mj9KV
-	 Qr2O//B5OtpUJlB/tkg0QApo2Y3rgOqnD16Kheo8JHIPL3S8ax1XuOdht1OgaGqToapv7
-	 OdwY5hSf1lSTV2wV06SmPtVVJ8fgIaXh0GAn72H1bYYfcAOCNVbjjQE8ZSX6ChmcaYuIr
-	 jjbHDWRbrZxNlX/MzMLQyrH12Tf8austm0uCGQvP6dTL9B0NclaTqgw/wSTyn20ad1kQL
-	 qpUwcKFaB6wNjQbWQRnBG50UtO3DWXr3LsVLbqFzGFQLCpdI3b5weuJJMiXJaQ7ei3Q==
+	bh=PtY89v1qnhu8EXEYpBfIe7O7IaLC9ArF0Kl7SE7WDes=;
+	b=QPx0PYwcMiWV/2EqLulOxjiv41wnrlWjjhJDCzN0oHq7751dEJz9xwGNhgVYrzYXJz27
+	 sw7IbqMVXrqx3oLfr4Mf67uLrlBC39VP4120PnEMbk2/jAFS2zvvWCSEZ1mjf6wq4K5gZ
+	 juvBC8PHr1xdB2DhfE7TJyWjFLU7vxoTlWES5A+fdBrCIHPWJwW1Nra5sgox/l2JPMne0
+	 aKw+My0N/WbHg4KUKrqeYqjndzWw8wimMJ2iCxjJQcMOkWwD9DksShs/qguw3Abo+BekZ
+	 QOCCyawBoCxdpYiDVPuyYpQQrr5sNDB90QvWDUd0QdNw8KDrxRybSG06B+O74h1qIDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHSnsyLa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBbJ199S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49928606A335;
-	Tue,  1 Dec 2026 18:09:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B890F606A686;
+	Tue,  1 Dec 2026 18:09:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHSnsyLa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F62E1F00A1F;
-	Tue,  1 Dec 2026 18:09:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBbJ199S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3CC1F00929;
+	Tue,  1 Dec 2026 18:09:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796148547;
-	bh=r8HHbA3/2yzYO7xtp+EoNnBRbN94Oak37W3Z8+V9m9o=;
+	s=k20260515; t=1796148543;
+	bh=PtY89v1qnhu8EXEYpBfIe7O7IaLC9ArF0Kl7SE7WDes=;
 	h=From:To:Cc:Subject:Date;
-	b=gHSnsyLaytMVMbhCRHhOPTGxTMAad2fhHJzncF5bmxMn430ON1rBfEBCAvO4Bsa1F
-	 UonZv/t5at5rsRZqvPoPqyC9kiqTlEb/VWMyUQJLzde+jvEteHZZ8O3UTo2HRdqC2G
-	 03f4caLv+enDk7Qo6W/dfLVN73Q8jztHozMeQ5ex5T7pDmmbrKEshCfd1KzPFeGsvR
-	 gn+Msk1OhK3bs8NUs5bhmF/3hmNXHwBZ1XtTh7sR0OZ78YcplHr6F/Q/A+y53gxByu
-	 B0G3E/y4Zfn4ApG7bgjhUVFeuRHiyUfZeUGvMy7oYciTZRX6bC3Xuu/aahs2TH3d2h
-	 fwhAQ8QDPZhzA==
+	b=cBbJ199SLWwZynI5M2xXoJBTLAAhYzDGwQK/zWr88/T3ZE8F05cO0vfv6HlfkKtIF
+	 Y/2alnaEOoH24AblUcUQcp1paQTmreYjnTj6snKxKtxFkmjl6o1zUiwVWFwcq1duq7
+	 omjjW0YUIvrqIVtSMi/kEQ049AoZvFxPZtv0t4szzGSbmzFFVLnz/Ek9L+5oglLxir
+	 ArN2YiLRDax/1ZKWty7CEXxWUAjQM7qAFETJOZMyXDdbjRECIBfaDXlh+1dRrEbA6y
+	 cR4mtF9lJRLyKKnSoxr8oalSW1TnGs5UR/sc3tfvO/yQfXrOqNNRr8DThFsB/KN9H+
+	 GN8pj43GKuqKQ==
 From: Sasha Levin <sashal@kernel.org>
-To: Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org
+To: Christian Brauner <brauner@kernel.org>,
+	Shuah Khan <shuah@kernel.org>
 Cc: Sasha Levin <sashal@kernel.org>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
+	linux-fsdevel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Nathan Chancellor <nathan@kernel.org>,
 	llvm@lists.linux.dev
-Subject: [PATCH] selftests/x86/ioperm: Fail the test when the child fails
-Date: Tue,  1 Dec 2026 13:08:54 -0500
-Message-ID: <20261201180855.740952-6-sashal@kernel.org>
+Subject: [PATCH] selftests/proc: avoid an ordered comparison of function pointers
+Date: Tue,  1 Dec 2026 13:08:52 -0500
+Message-ID: <20261201180855.740952-4-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -68,40 +63,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-main() counts a child that died or exited with an error in nerrs, but
-nothing reads nerrs, so a failed child does not fail the test. clang 23
-points that out:
+ASSERT_NE() finds out whether its arguments are signed with a relational
+comparison on their type, which clang flags for function pointers:
 
-  ioperm.c:25:12: warning: variable 'nerrs' set but not used [-Wunused-but-set-global]
+  proc-remove-mapped.c:132:2: warning: ordered comparison of function pointers [-Wordered-compare-function-pointers]
 
-Return 1 when nerrs is set, like the other x86 selftests do.
+Check the result of signal() with ASSERT_TRUE() instead.
 
-Fixes: 0eb1d0fa6a68 ("selftests/x86: Add a basic selftest for ioperm")
+Fixes: a50a01d799cd ("selftests/proc: check that a mapped entry can be removed")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/testing/selftests/x86/ioperm.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/testing/selftests/proc/proc-remove-mapped.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/x86/ioperm.c b/tools/testing/selftests/x86/ioperm.c
-index 69d5fb7050c25..6c36e316de956 100644
---- a/tools/testing/selftests/x86/ioperm.c
-+++ b/tools/testing/selftests/x86/ioperm.c
-@@ -144,7 +144,7 @@ int main(void)
- 	printf("\tDrop privileges\n");
- 	if (setresuid(1, 1, 1) != 0) {
- 		printf("[WARN]\tDropping privileges failed\n");
--		return 0;
-+		return nerrs ? 1 : 0;
- 	}
+diff --git a/tools/testing/selftests/proc/proc-remove-mapped.c b/tools/testing/selftests/proc/proc-remove-mapped.c
+index ea36fad6087c4..5fecf43ab0288 100644
+--- a/tools/testing/selftests/proc/proc-remove-mapped.c
++++ b/tools/testing/selftests/proc/proc-remove-mapped.c
+@@ -129,7 +129,7 @@ TEST_F(pci, remove_while_mapped)
+ 		SKIP(return, "mmap: %s", strerror(errno));
  
- 	printf("[RUN]\tdisable 0x80\n");
-@@ -160,5 +160,5 @@ int main(void)
- 		return 1;
- 	}
- 	printf("[OK]\tit failed\n");
--	return 0;
-+	return nerrs ? 1 : 0;
- }
+ 	/* The BAR can be read while the device is there. */
+-	ASSERT_NE(signal(SIGBUS, on_sigbus), SIG_ERR);
++	ASSERT_TRUE(signal(SIGBUS, on_sigbus) != SIG_ERR);
+ 	if (sigsetjmp(fault, 1) == 0) {
+ 		v = *p;
+ 	} else {
 -- 
 2.53.0
 
