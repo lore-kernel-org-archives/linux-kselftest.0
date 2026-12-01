@@ -1,84 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796164318;
-	b=JXi4dGjbfmyfDdIf7cyC3MMaRj713BUj8fzKjUEwsE9e0jwh0K2m3D8QEdXK8YDJk/uL
-	 AKTOW77MpwuprJPy0riiWPO/6oRQx3v+DCWbObZdngDnqBBSflD2oZt43omOydBR5fjqA
-	 x3BChS3aD8K3luGi5x+5atlyK53EydO9tYnSqqV2GasCJFy55z8IS1W5IiLDJYkj6tEfB
-	 EKQkaBeTG8KBrV7OkbW8GyWukTGvr2k/mJULUmqUJTEAvZpr4Rz23qeNcM/icfS+OnRsG
-	 ZLlCQ6Xi11BxW9dHit4ihkgVYxcVPVKoHQN06apk9PEqYLUe3l0XyT8t2u2e8RLB9hg==
+	t=1796164727;
+	b=0Xlw11AhQGzkSFqwm4NgIYX56KFoDfHTNHnsVWqvv555xSnPRnHarxBtxRsG/s6z+Q+A
+	 kYJwyod6oL1Y240MSFDCygyDp/FsXpZJo6Anc8yXS7AeriBq1KwdRZKtpha5kYTWMNaMY
+	 QaTl/0GW0L3Hom+F0g8fPqQFhBEbDt0hZK89q1dcuYOj35dPO+NCmV5Th7ftY1rT5BB7u
+	 90JPR+7c/5WjddlTsv3+2YpXocTgrI5e8/YD9P3+awuVCK56SjXeo68S+5mpLFq10OmSZ
+	 /rupBlPUQiCtAm/u2RQL9nbp5eiZp/PZB5gGp40UdcRw+dhTj/7+KsGfT1FG7GQRWew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164318;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
-	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=hsiGTiSAb9VyXoB0dASQQ/IENqoXKARMvvNNP9HJsLk=;
-	b=Oke9FU6ToQMXAxKmkW/VV0yceLjs744GQvQqxEc/TTowhjTSrGRlJIc/8vHNXdDnrJcY
-	 E97tQUHlx70GKYWb4mNAKXZKPfCRMcMLa1FWh2n0wPatPWOtxJ53vXsLmGVGZxfmPeFCQ
-	 cs0D5MZ2CF/+84KNRZ0+KM1WhR5GwAEQSow/fG63w1mfous8ujRn61UDU7/43Xd/Kr75/
-	 HZ/40eubXR0b/ksoeBkNwp/BqSlx2mptiVelsQltUBEIcoLlhVoMage4BVCcONt4WhdwF
-	 Y3cn1sO6EYy96+8tTQKh2GxLtuTWY2+aDToasFVcIKDxG8Vtrk7vcy1cdoHckJz1EQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796164727;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=XmvmCn29jZ6ZlufnTzFCjEK0kWph4oINBxdLdl0eijs=;
+	b=RMc6swmA080KakNIVyWe8cYDiAMx/I381aqw7fmyyreABfPLZAmFIeju6alKIqK7+Avc
+	 X32tNK/EcaxF5GB90/eK76hWkvl1KOpgyqmf//Zjn0MNhZ1DVL9RZKdxbTi8kDSt1PtdH
+	 T4iW5Wj4Y0Rwte8CjdapLViqEypX/5FJq29l7sX5oRGWeLcLXdw//ALUjVZTJ40hp6hpQ
+	 DsdXW6RJTFc7OxhQX6+AUptFEAQh2kFUehKTDIiTWVqg04ckMdXvU1Pzd1INCLh6QQ35K
+	 MrstuW8SYZkiWid/7Il/t2YDBftA7nzls8moDmhYcVGMrclBgWG1uQJVELM0/OQcd5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=marliere.net;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=h897gsP6;
-	arc=none smtp.remote-ip=209.85.160.46
-Received: from mail-oa1-f46.google.com (mail-oa1-f46.google.com [209.85.160.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYgv6crv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E128606A320
-	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 22:31:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E128606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=marliere.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8351F606A32D
+	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 22:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=h897gsP6
-Received: by mail-oa1-f46.google.com with SMTP id 586e51a60fabf-4adae3eb4d3so4797581fac.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 14:31:58 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796164317; x=1796769117;
-        h=in-reply-to:references:subject:from:to:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:dkim-signature
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=hsiGTiSAb9VyXoB0dASQQ/IENqoXKARMvvNNP9HJsLk=;
-        b=2TXaVMPYXd2i37Izxf52M6SP2rIb8aiyqYzyR4s+Us6G/yWCdNO5XL1llB9m+3pXJR
-         ePuFfgArlxD1BoMbs91biC6Je5mbDowgDNZLOwBxGZWZUtyZQDn+XwAJlU4JSaWiNj7t
-         z5+lf/vUJ4oqGkgYSq6uVVKfrJiJaF3SLhRzar3h4baBdZbbFIRQ1UqEALYZU+NC9q8s
-         e9E/B/Gr2KSuhp6JiZmscMy7oymW604TNKKFSXeI1FU7UkV3rwAEAU8QkvFsWJhlZbTM
-         JyFzN6Bkqs7Z2OQ92eTMYhJQjQVPED7JIk8ycrTCyBO8zkt12db5ZlY8Q2dsLmni/JLy
-         yIjw==
-X-Gm-Message-State: APuU4Z/dTfjPHPl8yaIravL4zJJDWCU8e0nBCzo7LqKkv91U06I7gvdv
-	3HAa+xugd4s0GAbVRvwhY1vFswDAfLI9yHuXEfwTthpCsr3wiKwQ28fI
-X-Gm-Gg: AZFdTZftZby5WJvg23fKxfCVCpFXnoxdu7O69hmotK1reaPWkPEgaEo99EVi/9ocSQr
-	7w9xYCgLu63GCXtee3dqBgfZquGhQsuYeE2YHE2x/XPCeHsONdLeqVk4+Vi6na8QSr1o9IH8BnN
-	4uAz/PlILVAk0RMNbyLhsVh5/pAQGjHyBATlKuhrdpy4PxcDDk5NkPpXX2KjTfihpZWUqymlyOQ
-	r08pGOgEEA/Tsr/j6Z8dVEkRK5NH9uT4g0a04Rb6EpALkQjjzKQoSxljo/O7LFeNVR5/DcSFR7q
-	67tlYIWtVJ5bMAv8PBkwETRxIRFz61TxJP2Hdyo28dh46cP2e/w9ygnaZDwoWQogjhZXXeMgJ5z
-	VwcTpzfekLDkhHq3saDuTl0Ue+chLcK9vYPtTdhHolF/7ECt0tVzGJtQTeyHmmKMaLeoNtxTz7y
-	sPINUAsCarUIrqg0Jt0TvBFfGwvjEbRzOlaO0TdGyK4vAUgMkDMcX+FbhYig1HIVRyeZB/mjBSB
-	L8eA14zIb9J8NzLmk87yxsWBbx75UpLWRamRMpSCW98IPMiIbZaDJy6VSqurhPtxPiXYe661/NV
-	Go/Bt2WSwiA847nW5hY1U843RpWvm2p7uC3uXxHftVpGS7uKULAZemryF/Ij6lEQ1Eon9vKnIsA
-	ICjrtP/+sVrL8AyGHq8hiZhuxRtLXpfu14F9XgMs6k95wJd8kD7ay
-X-Received: by 2002:a05:6808:50a6:b0:4b9:e65b:8c2c with SMTP id 5614622812f47-57a09006951mr46430857b6e.26.1796164317204;
-        Tue, 01 Dec 2026 14:31:57 -0800 (PST)
-Received: from mail.marliere.net (137.65.66.34.bc.googleusercontent.com. [34.66.65.137])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc61659cb8sm35208331fac.17.2026.12.01.14.31.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 14:31:56 -0800 (PST)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0657A60C95;
-	Tue, 01 Dec 2026 22:31:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marliere.net;
-	s=dkim; t=1796164314;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=hsiGTiSAb9VyXoB0dASQQ/IENqoXKARMvvNNP9HJsLk=;
-	b=h897gsP6UkhFj1xJCn0qpsGZgorH3L2eNo4F7hye8iuXfApkx8zY5SinTf/XIbF2Ztp4LP
-	rfUIr0fNHKh+4BOuElXsYeW0NPifK9XjcuEYzyWM1G+R9Bjz59iTV9f6wLVHXwWCmCcYko
-	2WdAlUqavLPtH7WMEUY9GOTX/zZOD84pvZ4KLBijCXmfsGWoR23JXeuXlmqk/0MxPkSQPK
-	tguN8QfQ94CTJJVvpzTxiEVRmvvpkOLE3RtFqchc+nlfJl9U6rIAocXPN0UnsbCq7pWIzn
-	w+8VryhhCsjFQLcrk9D0ZJu5ekNJQnwBc/d1xU6fGmsrrtqVgMqdybnNTOz2vw==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYgv6crv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E4291F00897
+	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 22:38:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796164727;
+	bh=XmvmCn29jZ6ZlufnTzFCjEK0kWph4oINBxdLdl0eijs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=gYgv6crvY8K2zNzbnRk6e9g11Bk45vdRG0Q5UtvVfe9XO8PCpIAR+GdGytRwc/k7a
+	 BpeFnZYa7Cn1MZVuQ5UO9T93nW7EcOPiDG7k9FQnwCN1KD+tmZb/Uz/ljwFmcHluq5
+	 SFDAL6ABR7Q91MuLbm/gyodWfKRJj6px4dMPSdyrJpRC7MkfW3snY/yOomW1m+85Sl
+	 XGPSjeJ8B7ULatltypff9ky3zUDgb8bOs4rdKBNCUNlO81X7zik7FrtSwcxIKAh1cI
+	 2e095vbUFKBvQJbnV0p99RS0O0qhpaQF3E+Y/G5c8zVbm3IlcgjB0qgITqz6Rj4xZb
+	 5P+a6K3UxFNHA==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c1a947b4adso10686211e87.2
+        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 14:38:47 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErExKsWvO8boBnVFfpUg+1SjaCZW5CE+GLgnnbBjo+wSL3NNUDp9+qesZ6M2KbnBvDNibK0o9lY2mx/6Ef2HIM0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ckpujhrwAMSRdrius5werWVojlYzQVvmJnNt73G/pG+oPyVbJ
+	BZy14T+LEvkRpLIPfOuLhNGGtZoSEJsl7O2EmZiCDLhcozDKvOYhplyKyfN6qQsoemo3BM8sVct
+	a5VH1dt2xQWPo4WpFjoHPuhUzzZmaULHt90CNjSCz
+X-Received: by 2002:a05:6512:1382:b0:5c3:2517:e864 with SMTP id
+ 2adb3069b0e04-5c32517e8acmr6861984e87.53.1796164725412; Tue, 01 Dec 2026
+ 14:38:45 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -87,68 +58,104 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+References: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
+ <20261201-raufen-belieben-seegurke-8f2da01d79b0@brauner> <CALCETrUM=gdZBmVkx0T0Vf+hLmqkgPDbUTnLW17dEaiK5DhMdA@mail.gmail.com>
+In-Reply-To: <CALCETrUM=gdZBmVkx0T0Vf+hLmqkgPDbUTnLW17dEaiK5DhMdA@mail.gmail.com>
+From: Andy Lutomirski <luto@kernel.org>
+Date: Tue, 1 Dec 2026 14:38:33 -0800
+X-Gmail-Original-Message-ID: <CALCETrWV++G_o_NaThrMM7e4AQ4cduBC3bRuiCHpm3MgReW1Wg@mail.gmail.com>
+X-Gm-Features: Aa3M54rh0EyDI5rRcLo3Do1DkoveEXMNPnvQK9Tvg03bT0M2-IkVqmUpjvfHD9w
+Message-ID: <CALCETrWV++G_o_NaThrMM7e4AQ4cduBC3bRuiCHpm3MgReW1Wg@mail.gmail.com>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+To: Christian Brauner <brauner@kernel.org>
+Cc: selinux@vger.kernel.org, apparmor@lists.ubuntu.com, 
+	Andy Lutomirski <luto@kernel.org>, "Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
+	LSM List <linux-security-module@vger.kernel.org>, 
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
+	keyrings@vger.kernel.org, 
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, 
+	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 19:31:49 -0300
-Message-Id: <DN9R3WLBPNIM.3L8LP9B4LJD4R@marliere.net>
-Cc: <linux-kselftest@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-To: "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>, "Shuah Khan"
- <shuah@kernel.org>, "David Ahern" <dsahern@kernel.org>, "David S. Miller"
- <davem@davemloft.net>, "Hangbin Liu" <hangbin.liu@linux.dev>,
- =?utf-8?b?UmljYXJkbyBCLiBNYXJsacOocmU=?= <ricardo@marliere.net>
-From: =?utf-8?b?UmljYXJkbyBCLiBNYXJsacOocmU=?= <ricardo@marliere.net>
-Subject: Re: [PATCH v2 0/2] selftests: add option to print the time spent
- per test
-X-Mailer: aerc 0.22.0-54-g53c95c98ab7f
-References: <20261120-kselftest-run-timer-v2-0-9802690a370b@xs4all.nl>
-In-Reply-To: <20261120-kselftest-run-timer-v2-0-9802690a370b@xs4all.nl>
-X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri Nov 20, 2026 at 8:25 AM -03, Jori Koolstra (CIQ) wrote:
-> For CI/CD purposes it is useful to know how much time each selftest
-> took to complete, for instance, to know which suites to run for a
-> quick-fail diagnostic, or what percentage of tests you can expect to
-> complete on a paricular --override-timeout value.
+On Tue, Dec 1, 2026 at 2:17=E2=80=AFPM Andy Lutomirski <luto@amacapital.net=
+> wrote:
 >
-> Add a -T/--timed option to run_kselftest.sh. When it is set, run_one()
-> prints a KTAP diagnostic line with the elapsed wall-clock time just
-> before the result line of each test that is actually run, e.g.:
+> On Tue, Dec 1, 2026 at 3:52=E2=80=AFAM Christian Brauner <brauner@kernel.=
+org> wrote:
+> >
+> > On Mon, Nov 30, 2026 at 11:31:23AM -0800, Andy Lutomirski wrote:
+> > > We add a new LSM hook clear_nnp.  The logic that one may only use it
+> > > when unsharing userns goes outside LSM (because there is nothing in
+> > > the hook that indicates that userns is being unshared, so it can't go
+> > > in commoncap).  Apparmor implements it by only allowing unconfined
+> > > tasks to do it (and apparmor devs are welcome to change this policy i=
+f
+> > > it becomes useful).  selinux adds an actual new policy
+> > > PROCESS2__CLEAR_NNP.
+> >
+> > Sounds decent. It's fine to add the hooks later.
+> > Send that soon if you can. That doesn't need to hold up the other stuff=
+.
 >
->       # selftests: timers: nanosleep
->       # time: 12.34s
->       ok 3 selftests: timers: nanosleep
+> It's sitting here, with apparmor and selinux hooks and a test case
+> (AI-written) that passes:
 >
-> The other patch of runner.sh fixes a bug when using --netns in
-> run_kselftest.sh.
+> https://github.com/amluto/linux/tree/clone_nnp
 >
-> Signed-off-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
-> ---
-> Changes in v2:
-> - Dropped convention change from the series (as Shuah requested)
-> - Link to v1: https://lore.kernel.org/r/20261118-kselftest-run-timer-v1-0=
--53a838b2d62b@xs4all.nl
+> (The code is drafted partially by AI and substantially cleaned up by me.)
 >
-> ---
-> Jori Koolstra (CIQ) (2):
->       selftests: pass the timeout override to tests run in a netns
->       selftests: add option to print the time spent per test
->
->  tools/testing/selftests/kselftest/runner.sh | 21 +++++++++++++++++++++
->  tools/testing/selftests/run_kselftest.sh    |  8 ++++++++
->  2 files changed, 29 insertions(+)
+> I'll send it out later today or tomorrow, but you're welcome to
+> comment even before I manage to send it.
 
-For the series,
+Reviewing my own code, there's an interesting interaction with
+autokill and pidns killing.
 
-Reviewed-by: Ricardo B. Marli=C3=A8re (SUSE) <ricardo@marliere.net>
+Today, a non-nnp task can create a userns and pidns, then execute a
+setuid program inside them (as pid !=3D 1), then kill pid1, thus
+SIGKILLing the setuid problem.
 
-Thanks!
+And we have this:
 
+        if (clone_flags & CLONE_PIDFD_AUTOKILL) {
+                if (!(clone_flags & CLONE_PIDFD))
+                        return ERR_PTR(-EINVAL);
+                if (!(clone_flags & CLONE_AUTOREAP))
+                        return ERR_PTR(-EINVAL);
+                if (clone_flags & CLONE_THREAD)
+                        return ERR_PTR(-EINVAL);
+                /*
+                 * Without CLONE_NNP the child could escalate privileges
+                 * after being spawned, so require CAP_SYS_ADMIN.
+                 * With CLONE_NNP the child can't gain new privileges,
+                 * so allow unprivileged usage.
+                 */
+                if (!(clone_flags & CLONE_NNP) &&
+                    !ns_capable(current_user_ns(), CAP_SYS_ADMIN))
+                        return ERR_PTR(-EPERM);
+        }
 
-> ---
-> base-commit: 65e4fd942f72a9dba0e4e257290c4fa1aa756854
-> change-id: 20261117-kselftest-run-timer-df3ac531652e
->
-> Best regards,
+My patch allows CLONE_CLEAR_NNP in both clone3 and unshare, which
+means it allows the check at the end to be bypassed: one can
+clone3(..., CLONE_NNP | CLONE_PIDFD_AUTOKILL) and then
+unshare(CLONE_NEWUSER | CLONE_CLEAR_NNP).  And then one can (in the
+new namespace) elevate privileges and send SIGKILL the elevated task.
 
+I'm thinking that this isn't a problem (except with LSMs, and I have
+that covered).  So I actually suggest relaxing the rule so that
+CLONE_PIDFD_AUTOKILL | CLONE_NEWUSER | CLONE_CLEAR_NNP is also
+allowed, mostly for consistency.  (I'm less comfortable with it
+without the CLONE_CLEAR_NNP part because that would bypass LSMs, at
+least the way I've structured it.)
 
+What do you think?
