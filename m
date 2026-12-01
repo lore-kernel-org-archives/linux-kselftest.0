@@ -1,56 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131135;
-	b=aRcJAqR9l3SymnwcHOkuLLuw4/u9XGa7MqnC5vJPLmQ6zQSO96phqsJoAg6IcUdvCE69
-	 sqKezQL/Xxh1E9d7IUoK22/seL3emnrznIknC9YDjpck1pmOSgHyX4fU0OwvIi+9Xyc/a
-	 k2otuIv/9pvwBz6IdRjLrqJObhP5XozuvCdZS1s5wYtDw0DLYlHOPwUOIA0KM+BHPcrlI
-	 NK5H9xn9LRCJyQuB1XOJBNoBZ5x+AmDLhlGKenj+wf+QmnYMrI2lzSX0Iia0FvsdHct0x
-	 ylQyVNm4E6T+Z3DPAEg6Wkt3Tzd/bWb1ha3QWRt6pBVt4J5fqMWR3Zu1pWtd/dysamQ==
+	t=1796131473;
+	b=BNwvoufDQMRzH6NYknEIgo/t+G3DVuxxKBJ41AqA356hrGEKImrNDb3MrWWd6TSGj7JE
+	 /YAkViQg3qLx3SmrwqIvZVFPbCAcSarTUyk9GAO9vtq+dRRd+7fVVSDis0auw3XazCJPh
+	 DqY75U2D6Yp6T1mYeZ6kp17PFfh6xl7U/ACxP0FunZHjL8rOEco69M2GeKDeIIon4SOmM
+	 zEZ9kRadRa6u4sUOMAFYzoJC9JW6wgqiBJC0kSUyeIQH1YJrji3OlR6XQhfHh+O0yhVVt
+	 HtsuLUg5OSq/nQp1RoRquHsumWdYazPCX6+SsDZkE+LGoSyEQp3fh9ZynVGBEQuMpVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131135;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=QIbGJTzTdymjrO/iF58ouy7ZNJwJRIKkaAM9NjmbM0c=;
-	b=Vkl7A7oYVjDgCkgjJs1Kgh8c+PGO5BnkOebGjyaWJhZK1pfdWyEyNDBOgVg4qd1CTGh0
-	 SrBIGH8stSEeLCey6MCdt5sY374CEeuM7TGJVcSOQvXojlZJX+/rOCw82XfWXVoq5FTPL
-	 UOBbxz3FbKDpZZydCQOYppdBBbYZJksgjOFdW/mulScAzFQoHSpVSo1u722W/d3YjU1kK
-	 XFcI6Gzm99eTDzZsjTyFA+9PiqSeHMuF9vfLA+9hbEzxHYfUGQyS/vX088fNcwu2PcquG
-	 encfgBT0PSri8RDIMZrV7KkK4LzP3oQcbd2z65UrcuSU6I8udykaR1kKpWX+zAQPrIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131473;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=+0AN+k3KFG5+TuYxgcISwe5nlP2KfXWea/xa7z27Syc=;
+	b=s9n5QXsoamiZgxsC6XwBp9GWaVvp9hljGlFBfRSJMQcrblMy6jee8hJtzRLHTZiy7ShJ
+	 AIbuR0+96Z+viAAz7oalE8q2B8R1OPbcjlpQdH1qShRzwOlDKOiuEFmAcVGvfJ2PfnOlQ
+	 UDVDjcMzhAEYSkTfZuSDySNLEXplqYciAqla5IcoFwxDi2HB1kwhKAQJ+NN/D930YCSnE
+	 5ou0zRdpCyupWqoWiy+740vqt8auztASmFejGupp9nkS52yeDv7clx1lP7xmQZ+8gDraw
+	 i7zYTDUNOT1xXG4cfjCaZ392fpEfYN0JAfWrQmXIUAw48pEQQMlFFqGV1tKOkBShLaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c/vHUHSU";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=GR4U+Bae;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0AB5606A31A;
-	Tue,  1 Dec 2026 13:18:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EC3E606A32A
+	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 13:24:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EC3E606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/vHUHSU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39E801F00893;
-	Tue,  1 Dec 2026 13:18:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796131134;
-	bh=QIbGJTzTdymjrO/iF58ouy7ZNJwJRIKkaAM9NjmbM0c=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=c/vHUHSUEsLTLNVFoyXmuxpobkNNiV5Xy/8pIEFtPLC6EpKZb14pSMykA9RpSIQcR
-	 IEsb5CiEQk6YLUgxHAd8wIsEb2pGzourGdqLWd3jqaMhKbGLiAZyZ+/co0O2G4ijtY
-	 qdPpHOgbrNr/BIgqXhAGOfOTl1zkY5V+EzraXXvFSztlnrtJ+0tSjM8KJiBoIwCChM
-	 xk4DkFTnkyzisiJWWPpdJiUfaOHmMWgT8tOqoIEJWcpawfDeGphxi9QLrOKY3jzY85
-	 I8d/Y32JVSA+llPbA7K9icPR9G+1g7/c5BTDFSQlEoYhgm6cZhrMALNZqw9/MHM20Z
-	 SqxoiKDbsh7NA==
-From: Christian Brauner <brauner@kernel.org>
-To: Al Viro <viro@zeniv.linux.org.uk>, linux-fsdevel@vger.kernel.org, 
- Mehtab Zafar <hello@mzfr.me>
-Cc: Jan Kara <jack@suse.cz>, Shuah Khan <shuah@kernel.org>, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261128134221.64884-1-hello@mzfr.me>
-References: <20261128134221.64884-1-hello@mzfr.me>
-Subject: Re: (subset) [PATCH 0/2] splice: handle zero-count sendfile to
- full pipes
-Message-Id: <20261201-realisieren-entziehen-mithelfen-1b6956f1b36c@brauner>
-Date: Tue, 01 Dec 2026 14:18:51 +0100
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=GR4U+Bae
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94961bfe1a0so740576385a.3
+        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 05:24:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796131472; x=1796736272; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+0AN+k3KFG5+TuYxgcISwe5nlP2KfXWea/xa7z27Syc=;
+        b=GR4U+BaePDaabNS4hO99tAfufjfEadpfJcMHQUWq/oqoT+uH2te/qXddRUBTTwyIOh
+         TuvNEs9KodpgdLq43rTirVRtokePju7mv4qeCbm199Bg+wotESEJgc/YEl5IRuGCX9WX
+         42nNC1VQqpvOK5BQOMk9l/+RfP2m0JPQpb3ttnOLxy5+qSYvOnp8JIjzgt14CurETnP2
+         WZ9FlhLKeq9hFdgV0+Cx1oIC8TEk5dAZvmd6XW1YNAIDyFaDIl8qjdDZztLhs5FmH9Sf
+         xgXrqBtLMRbNz9FBxb4qog9jakDmuYW1QsKGWs6Dt1hx8d1wAIqaoat9Y6caH5I2/eQv
+         3FjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796131472; x=1796736272;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+0AN+k3KFG5+TuYxgcISwe5nlP2KfXWea/xa7z27Syc=;
+        b=MWvyozQu1DIUZ5OJ5C1tTYehV9i8cwOMhuk/beiFW00KdN4PmuFfK89BK3eXKo2krT
+         DSb59shJEB4MF0Tgj5UzUIcf3H7LkKsnyT54bdOchwAxz0npPQumZwZmxDihoYGesi3R
+         D8DnlUSkuJ/ca/yb+fPQFj6KpxfbVxV8F5i0M/lwAo3bk2UAR4uf+pMtBOTFFX0TTO4S
+         oVb02XOjEEy/OBezFVOaw9HeXETGxfg2P6hzpieBEmjYWsPbJtK7go1XfpVkFc46atFo
+         gMZZ+zBA1wGn6W4TzIFjVMJUM/T7bBgAIDQxDP0vlaz01hOJjqgf4E+dVZCbq+/8a1vE
+         31gw==
+X-Forwarded-Encrypted: i=1; AL+hErFWEIGrfaTITlT9L44MI4viGHKcXlDrT0vS6unGpmIGAf78l/49VnqCwWoR1VH/W0QK32/XIod8S3wHiHALphw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/oyVfHjQzkK2B0zroxfOxBsDX6N5KvYabsS4jvIGuXMLwKXc6J
+	NcfiMTqASnJguam0bM/Amc+7LlHziXN5W/ErXbQ2H12tEFNqSHxIv+VSbSCv4lwlseM=
+X-Gm-Gg: AZFdTZcarlf0whouiLyx1qUoYOvZLzZS9iOPUvvrervqa1dhRl9AN4OSbLwmwVcYet7
+	jljmiIjwNFB6e3iNGiAesB7nIaf3ci8gfezdPHazcQFUlYBpCiKb+7gKwejvMrHM5gzkmrORrvP
+	OpD3CiiN7VgWi/fwZe/e6CyqELTMXWEO0ZGEpOwMhgIxTJZ3jBJkOIQD8dgSs0bTC3FZ6WPybva
+	tmTzoCUZGaMJAJUOOMZ/AnADxtoT8aq159MQGZawtOKPNRqCWOUsee71R5vY6ILKEwVh0lIoAeX
+	cYHGiqgEAaq4/nRrLeZAPcgIER7rn7HEPJ+oaQaQKRIb50LRgFFZPmynnAaGWJ+/0dlvBSe74xy
+	O+ggIU5sq/kNw8VXevomEtDzHhR7eeTlLRT/dp5BUxjQGMErGyfZszL1EnBC15CVEEC6xotHy7n
+	j0No5dlcQFSKpCNnUQmEGuin7SALmnO5MyhI4iT8AC9V7gEmsQ0Hen26TYyYdYn1dPTZw9trGmm
+	n6/k3lSuK9FvDJvxWj/lsWxNEM9LluuvVZr6kT3HasfU5Vt1hCDdXJ50eoU2oRFiVxO3tiyWLEd
+	+RjI4w==
+X-Received: by 2002:a05:620a:29c5:b0:93f:2f37:2e5f with SMTP id af79cd13be357-949ba9e35b0mr6696002185a.30.1796131471871;
+        Tue, 01 Dec 2026 05:24:31 -0800 (PST)
+Received: from ziepe.ca ([142.177.118.84])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a09477acfsm1592752885a.32.2026.12.01.05.24.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 05:24:31 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xYNqQ-00000000nGO-2rq5;
+	Tue, 01 Dec 2026 09:24:30 -0400
+Date: Tue, 1 Dec 2026 09:24:30 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-acpi@vger.kernel.org,
+	acpica-devel@lists.linux.dev,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Suzuki Poulose <suzuki.poulose@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sami Mujawar <sami.mujawar@arm.com>, thuth@redhat.com,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Pawel Chmielewski <pawel.chmielewski@intel.com>,
+	Jiri Pirko <jiri@resnulli.us>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <shuah@kernel.org>, Len Brown <lenb@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Mark Brown <broonie@kernel.org>
+Subject: Re: [PATCH RFC v3 7/8] attestation: providers: introduce CCA Guest
+ attestation provider
+Message-ID: <20261201132430.GD1856591@ziepe.ca>
+References: <20261127-arm_cca_mr-v3-0-df3230afce8f@arm.com>
+ <20261127-arm_cca_mr-v3-7-df3230afce8f@arm.com>
+ <yq5abj755g1o.fsf@kernel.org>
+ <aw7HFiB-fgaf69_R@e129823.arm.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -60,37 +120,23 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-04696
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw7HFiB-fgaf69_R@e129823.arm.com>
 
-On Sat, 28 Nov 2026 13:42:32 +0000, Mehtab Zafar wrote:
-> sendfile() sends to a pipe through splice_file_to_pipe() directly. For a
-> zero-count operation, that helper currently waits for pipe space before the
-> lower-level read sees the zero length. On a full pipe this makes blocking
-> sendfile() wait and nonblocking sendfile() return -EAGAIN, while splice()
-> returns zero immediately.
+On Tue, Dec 01, 2026 at 01:09:42PM +0000, Yeoreum Yun wrote:
+> > Could you make the above a helper that can be called from
+> > arm-cca-guest.ko instead of making it an SMCCC driver?
 > 
-> Patch 1 returns before waiting when the helper receives a zero length.
-> Patch 2 adds kselftest coverage for full blocking and nonblocking pipes.
-> 
-> [...]
+> So IIUC, Do you want to move the abovce not under driver/attestation
+> but under driver/virt/coco/arm-cca-guest while keep one smccc device?
 
-Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.misc branch should appear in linux-next soon.
+He is suggesting to just use function calls instead of creating more
+struct devices, but I rather like your solution and think it works
+better overall..
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+But you don't need to do this once my other series lands since you
+will just extend the existing arm guest attestation driver for MR. It
+isn't a new driver.
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.misc
-
-[1/2] splice: return immediately for zero-length file-to-pipe splices
-      https://git.kernel.org/vfs/vfs/c/63c480154381
-
+Jason
