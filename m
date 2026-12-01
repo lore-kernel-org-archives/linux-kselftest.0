@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.4
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.32
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796114174;
-	b=u0kqNqFDa/z2W5/vsO7xJ4lyORSCUv1HrUbeaBPGHSO8bB4usXZZEf4UIB6V/OuNmF6x
-	 7E1HNpAPMHnLmjHPl/4MDz4eYp8xnB5WaK3GQfpkDC50FlTeGKzW5i2f+pKg8CxFhDXUU
-	 QnXXrDIRpJAn2MTbQjegOIXudiDcgKV9pNnmmWU2UWVrgcRzR3+V13NTE6dH0QoweJrXD
-	 Se25vn47mJsdLKHDayUfnP3lKoTx22H8FV4pYYLYAnWnhagOLw+jFdxNVNSUtXUXhrDP2
-	 rWGkvCKq6C06yYXqjcpMX8q7TFTaF+N7mc4MtzR61HhFV34kOZBCamq6Z5cgQrjoD0A==
+	t=1796114189;
+	b=tGhPuG+8dOAygvTZx2fAHla/R75KkEMfcjAvbCu7v9YU6EiU2unfXuiNu8POFnFjuGiD
+	 lSwXmbKmrLxWyge6kBBY0ZcYKd5IUzKFIcqoHiwmiCYVb1ONAAYpK1Mv42zQY0UpwKrXJ
+	 BXeBIIjw9jmfac34u6ia00+VLoc0rt7Bg6GE0vqCtHKvTSfjDdTy7iBPrWyG5HzD5JecL
+	 uwal6CwqtnsT14g34RUNHG3TeysUBIUUTmKQK2s55fgOGXrmnCMY6XG2VrY2ahbp9G2v+
+	 GLmBkCbID45NlzYGr7wncGX1Q/Ra2/spnaNRqFJ944KumZN2OsJE8uYbL8lEbQVl6iw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114189;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=nV+GKxMi6wEV81cI15ts2pcWt1ZsXMZS6AYMFoPnP5U=;
-	b=b+oH0DLCJcLX9a0LI1W9GqUHbASl20BwrqEjGc/kLXuYjep0g6OMzgLncbuDrsUrRTcD
-	 Lma2w2I/GJlrynbz+ZHJ8SMywDgbAk5NvUGDDk/TvaOInvyl8qHlAvL34OaW4MtS2EGCD
-	 ABlP/x6FWyoZZiOU8g5MUGEamJi623Vgo4YWnDighP2ndH8m9L2KcK2lW5jb4WdoXvd8Q
-	 Wdb0sotLnHEdgE0o1kPpJyH8LuciNCT95MIoLU2d/wYOkxSmn4Pxegds4ndRTpdTHDuX5
-	 JCmYMewcGMBrHomvVHJiJN0U+SjbL6A3Hj4ybUQMoBFLf7ssk9ABRg/Pb4oYSNGgxqw==
+	bh=wn9BCnMygCnwbS75N1nXTrl0CFBYOKkpjWtdHxpGp0w=;
+	b=OqLoBkVOIwWC0R5DMBc/e7IjzGz5phu4QU+bBFh+u84YHsUz43hAVONTd+EVMKqrM1d6
+	 xDE4ThX1azWaIeFNWMUpXbrnyPbV9w0gYkK1eW4lxSACMKiiHMtIrtBPAvqbHDYntp+kW
+	 QMROa6J4NVzrseyL2DrGde0SBnCDOGR+mDn/yeXhiGU9fEFUP6JNSeELVZhpDuuxua2Ep
+	 cU6tpOfK0z/oNA03BX5k8H32wlnY0hlglM5vSROiexSbIx5mGpoqx7t87Cmh+AgMYDO+W
+	 RQW7lJhE1laE7QTUFcsH52cx3d2rBJb46LmuQYuxaKmK8VN2Q/4seA4ylh+Y33psEDg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=1mxPSUN7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.4
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012004.outbound.protection.outlook.com [52.101.43.4])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=KAdkb+4R;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.32
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011032.outbound.protection.outlook.com [52.101.57.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A756F606A327;
-	Tue,  1 Dec 2026 08:36:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A756F606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 983CF606A330;
+	Tue,  1 Dec 2026 08:36:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 983CF606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=1mxPSUN7
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=KAdkb+4R
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HBKwWUGpoVjEBXyd8y+uPSvqcUH4oRY/3IjyEoH4IvYpz9CKu613FRwYpd6EjWGl0vgmXFNWSs4Om96NRYplGbSzEj0FFROOx2EeBNrNSE6tJ8w9xcFvFuwOGRKFs9U5Q1oil6bQdu9pGN4da2fgxViwvFG2V1/3wuWYUq4K0f0IWLMZXBuVNKvM/oBKtzV/F26Ck9J+ITtQ4sHVLzPOpMeLdy1fKElRYQzgmP8CTP1zs/XcCBMRVDPHE60Xm/xJFpxDYi/sEKfS8VWhjl7rc2LcNkmyrd8+BtMGWSXTH6F/aHsOTCdaJyXVtzBhse3IrdBVeyGmzks1XuXw88oyVA==
+ b=y4cRPfhL0uDgje3Uuirkh9W3azyz8PLYokkRq9VW+vatViX6Gdxw+psUy/JwMuaeE2ONR2NqLSVw35XXOTTB/AerZTNqamB2CVxVhxzWv0oCDWgPfg6EzL9Z4ysiPgqqOyTF5V6X8zPx0vkLmDSZH2rZXsYNzuGYPkBp6i1DaEJ07DeYF9XFbkMF8Rw+iIT1GTGfuuZmZq+8QKi6I1Gy1wF204Na7ng8//Zu5kHS7Mof5E/LKZx5lK704MT89rcB2bzSJVGvbRcul2x8IJf4w6NmIX8yzQkRAxJq5m8jtiMBCCVmzDwgVhGuiYrU2Rq+zQ5eNOGR1pdK3UQlTS07Hw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nV+GKxMi6wEV81cI15ts2pcWt1ZsXMZS6AYMFoPnP5U=;
- b=dIgMtV/235SwDO4JkO8fuePdWRUus+Rjm6XS8EUetT2s6kR25KC64mG3u7c7dvMp4swdb5qukYy2IOwiVxkHm2xk7fd+06vDDCcWbfJfzljatILW60QeV58ZMhXmbvhciAxVsn68ADIaVcAromSm7gXBE4ds4xbd7ew3Dwb446AmGUjllcQXgqyCoT5P2XpWA/SqxZADALlpw51dmNEyzjDvgnQ+wYYoqc/3MMAYsDNqGpzSDxUfTbfXHSv40ZlbcrrTX1yX3rrWSmpnnlJCQyvwY+dbp+Y6VyTcCWPwdJxpU+GmcQ1FnElKYHMWr/SMCn1zX60JY5w3ltB0ikTSUQ==
+ bh=wn9BCnMygCnwbS75N1nXTrl0CFBYOKkpjWtdHxpGp0w=;
+ b=JSunEGxWvYgD06ghEdXc28Clf56M3cCXONZI/6uHxW+HucVfdGbLqyFDNDROEc3WpgbkRWKIboGAnoRLvSBeTqkoYv3P4aDJz/cSyFaYMjEBBB9LUc8YUuf7UYFktSptZUdrCjb7gZTH5787OWnGXCq3hSEe88j3kaB2gsWuq8j1CxZf8wEjcVPVgBXyxYj5KzkS86qDf0VXombfNX0KWwLtxI3YlPnU1FszVAFuGSSm69gV9cviwnJbsPYaAqjh+vPZyPU9Y7GkO5yr089VtrAkUmiMfByC9yJ/28FOCDbxITcffj/5pEqEsuALKTI7vkxZq+iZnXX2A6CxNUBZag==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=intel.com smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nV+GKxMi6wEV81cI15ts2pcWt1ZsXMZS6AYMFoPnP5U=;
- b=1mxPSUN7hXPhNWoaw/l5PLHwal2+B8nhqkjVJEaJoCN5eb0W9CE2WM8l6uTvPF2ji9EqYwwNiHZh8owB1lLJOiQOHcDPKt+PHri/gBCHMpqOeQNzI0KxDdeiDCrvrNlyDVbinPgFe6PybiERzxG00mcblJt+dwxqfHht9LYUSQg=
-Received: from BY5PR03CA0003.namprd03.prod.outlook.com (2603:10b6:a03:1e0::13)
- by CY5PR12MB6623.namprd12.prod.outlook.com (2603:10b6:930:41::20) with
+ bh=wn9BCnMygCnwbS75N1nXTrl0CFBYOKkpjWtdHxpGp0w=;
+ b=KAdkb+4RYkd918HfadjY79wJw/DO/tvmjssEyXfOj9h8N9LEzlO+C1mO7vBvt7Lca2HTcXAytbC91xa6zb3RSVHjFSDcNOFB5WPistTt2wQCmDOg2JP4+ZaWK5h0hSfcDKPG749QneMPw7piwVRmFevvU5jLlWCELOHgIztYi0k=
+Received: from SJ2PR07CA0001.namprd07.prod.outlook.com (2603:10b6:a03:505::11)
+ by BY5PR12MB4113.namprd12.prod.outlook.com (2603:10b6:a03:207::15) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 08:36:07 +0000
-Received: from SJ1PEPF000037A6.namprd04.prod.outlook.com
- (2603:10b6:a03:1e0:cafe::8f) by BY5PR03CA0003.outlook.office365.com
- (2603:10b6:a03:1e0::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Tue, 1
- Dec 2026 08:36:06 +0000
+ 2026 08:36:23 +0000
+Received: from SJ1PEPF000037A3.namprd04.prod.outlook.com
+ (2603:10b6:a03:505:cafe::7a) by SJ2PR07CA0001.outlook.office365.com
+ (2603:10b6:a03:505::11) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
+ Dec 2026 08:36:23 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,13 +80,13 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ1PEPF000037A6.mail.protection.outlook.com (10.167.244.138) with Microsoft
+ SJ1PEPF000037A3.mail.protection.outlook.com (10.167.244.135) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 08:36:06 +0000
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 08:36:23 +0000
 Received: from tapi.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 02:36:02 -0600
+ 2026 02:36:19 -0600
 From: Swapnil Sapkal <swapnil.sapkal@amd.com>
 To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <babu.moger@amd.com>,
 	<fenghua.yu@intel.com>, <shuah@kernel.org>
@@ -94,9 +94,9 @@ CC: <Dave.Martin@arm.com>, <james.morse@arm.com>, <peternewman@google.com>,
 	<eranian@google.com>, <tan.shaopeng@fujitsu.com>,
 	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
 	<x86@kernel.org>, <swapnil.sapkal@amd.com>
-Subject: [PATCH v6 3/5] selftests/resctrl: Add support for MBM and MBA tests on AMD
-Date: Tue, 1 Dec 2026 08:34:24 +0000
-Message-ID: <20261201083426.26730-4-swapnil.sapkal@amd.com>
+Subject: [PATCH v6 4/5] selftests/resctrl: Use bandwidth values for AMD MBA schemata
+Date: Tue, 1 Dec 2026 08:34:25 +0000
+Message-ID: <20261201083426.26730-5-swapnil.sapkal@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201083426.26730-1-swapnil.sapkal@amd.com>
 References: <20261201083426.26730-1-swapnil.sapkal@amd.com>
@@ -115,298 +115,223 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037A6:EE_|CY5PR12MB6623:EE_
-X-MS-Office365-Filtering-Correlation-Id: ceba9f8a-5591-454c-5ed7-08df4f8624a3
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037A3:EE_|BY5PR12MB4113:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1e2be6dd-0ee6-474d-f815-08df4f862e7d
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|376014|7416014|36860700016|1800799024|23010399003|11063799006|6133799003|261009223027099003|22082099003|18002099003|3023799007|56012099006|261026121527099003|261021123027099003|10067099003|261028144727099003|261021121427099003|261022075727099003|261102123227099003|261026140227099003|261022105027099003;
+	BCL:0;ARA:13230040|82310400026|23010399003|1800799024|7416014|376014|36860700016|6133799003|18002099003|22082099003|3023799007|10067099003|11063799006|56012099006|261102123227099003|261028144727099003|261021123027099003|261026121527099003|261022105027099003|261021121427099003|261022113327099003|261026140227099003|261022075727099003|261009223027099003;
 X-Microsoft-Antispam-Message-Info:
-	ibpqxSOzIxTX3pPhrBKMdSdI/0JCop1HM2yxK2Aw3ZW2XjSzZOS6MFg6KD8aITKQOP/cLFv6jZVPOORVMA2rAEx1a45hcdy7x3pSO7ZI5CLQif/w3lm7toTo6Rn1zbfOvxmBjZZ9DeNszD03glLCbScEvZRefzRWEem9Fsm/tzHow7CP2VDJbCvQI2GxZdtkHj4YuzYRmMgBrPqO2TU7AicW36SFsxnNs7E1aFwujYClzjaC+xqS0DYz0UC5ht5voN3PmhQ89wh8t4SIuiHT2OJ1ZsnYwdKtgL4X4ZlEdEiX0PVxefnQ4iXjZ8+5z3WU6GxE9rePgZsDVkEvhDbGW1JSittNIefdhO+LerL32zzLgLVCRot8uzv2B2Vbhl41R3/QwFxror3MSgGqNBPCgzT7XEQqF3LD2IWOFKXBxJ6bvsFBCMFxVVlCvJjUk4lsPMw/lSSuW1rb9ZWaiVSDG5Vahc2lO9afU4U+8mcw2l2R/vxfdljRCHgHy3sEaR9nCd9xrYcA9xRvO1TRgaO6A45Uhh4IHg7Yjz6jOF26M3s9S1a1WOKigReQmPdbzhRPP7CeBBg70jAGBxlB/FWAnjlRJE20/nK8s+HrSlfNPd4Si0cE+Lv82WEo7Tg2F/nAzPRv0PqPVgg+yvdcO1j4GRuSXwqbQH96bp0yQnuJ5Y1hMwvJ1NlkWs0+wNVrnMxQwWr6GkFFii0NO0kQCiP1Bg==
+	8jegTOtF31fVsTu+EhS2vYjSr7vBR11h2akX7FPiHeVBS56zpzhcr2pmBjZ8LHWvMQlLPO6PleCjhRHpInYt7JUrK645kmOlSb4xIPYX0pjZZ5/qGMoPKiL2IkCUYqlaJ27oywslUXPwfiQ3BeW6W/ZI2AquJ8JFoZcsTBwVkmBrFtzSEKQzloVFpA6ubRDFr9aw94pnMm3mCGCfI903fjr/A1lauxGn7eWPjrh16Uv8SvLB2z4pzLydVKoInqHkx2n6Gg9xeYDlUn7xftg9v6569tRSX7h2+XAKWaFAxp4QwTPrsOJEGup+wczPbpMeVaduU1RUD3QUB/kCLD/FBV+lgmF4qsHIFP/3CXTL9b7nlUtNpuhlZaFiicajCIAh0o0Lae7fOjw3R/kztn5kHrTX1acL88jGWizey5LlSIS3j3zF/fwgwF2smwHP0sS72ShIZF2NHIru1608J1b88rsGSJTY8xYWcDmRCzatIPHw1vNbzBJrXDYoSCpIzlUee17RcE3NTGGiD+5LLZJPzzWtoJE1Vx9RYI/4m63RFyScKiHDnedCQO2rQKeM3IutoEOF3s9XeAdWhtKPH/+7jvoXcpQLy1CoUO+lVvFZwq7tPybiQZjBcwRWr0KqpIBWma65EgNMwH/ubCl6ckdhR9xkiblVpBtLHj7vJGmEimlLwVo0xkizjYDwnKMPQg16zgnAYiLb9g3eAvxdZDlbRw==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(7416014)(36860700016)(1800799024)(23010399003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(3023799007)(56012099006)(261026121527099003)(261021123027099003)(10067099003)(261028144727099003)(261021121427099003)(261022075727099003)(261102123227099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(7416014)(376014)(36860700016)(6133799003)(18002099003)(22082099003)(3023799007)(10067099003)(11063799006)(56012099006)(261102123227099003)(261028144727099003)(261021123027099003)(261026121527099003)(261022105027099003)(261021121427099003)(261022113327099003)(261026140227099003)(261022075727099003)(261009223027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	sIv5XpKKGnokhIjplaa8RpuV27NangAuIQiZKKf/RxgS1+sBXxT/92kk3bDd/RchOXHM7Dm0VvzQom1an5HbB3QXbOfvHQ47oZVNfnuYTo/pGf86vrrQeJ7KphI5jZ26MJCQwJaR1t8j7keHZC1PYrngtkNc3qca51GIyXDwjBgfei++GgPRmAvF6hrQJg8wswaMC6SNF1471H2LU+WncgEo5Hmw46m5aG3sgXndXpDzcneHY31qhVhvLyWeFGvLzOOzSdND/HW87UUQRjeRgA5Y0E/qvRlb//UlUYh4cEwgPR2c7UvjqoA8HU0lw7OggkNGoP0nYnZLEbZwFo+ikq0C5qJEUHJxKvVHApSz7wnyxmYLTscYvSavXd+mHT2r5uJNBJE4R6R4W9N2qZrZ4ByfbcwTreKUljCyoR0OUIyJbhQVQ+F38kNmzGBapOns
+	oh0j1DE/CGPsOc4FQDpU+S1WW4A2q7KqLHd17/NhTyplGzm30LvmulgrDTfZDAEDhIhmOapfhiSbUy/VbdsiIQLrC41H7K94BQXmjGyAhYG1ndpEKLFuaSwlozk8wA0kH8KVciuRwm94Ha/X4gDdHaRjH9qqmQ4dY7NgBemvxY4JbZImzhUeHawJlYXzybbcHtNHekHHvhAQ8xfwAjRF5ndrQsl/Zz9kzvU96dnyECDisVfarVFbzLtGrw0r37Lxd8nPaxW8vLN+cUwaSaSHn+PPST3L477GzzkiTW1e4p47bX98BkzhHY3ztJtKzBLARsjZ+tmuZ4p8uyGLZaB2AcyOfe3nQg1EtMolWDl+3MZ5PrQ4w1t5/KmfZn9gNtTfiHpaZ92YINMSXidGLsR64xkmuVf9VvE5qblyo5NgCLGEaeyW+lNhdATMCE4mBHd3
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:36:06.7505
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:36:23.2854
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ceba9f8a-5591-454c-5ed7-08df4f8624a3
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1e2be6dd-0ee6-474d-f815-08df4f862e7d
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF000037A6.namprd04.prod.outlook.com
+	SJ1PEPF000037A3.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6623
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4113
 
-From: Babu Moger <babu.moger@amd.com>
+MBA (Memory Bandwidth Allocation) throttles memory bandwidth using a
+percentage, so the MBA test sweeps the schemata from 10% to 100% in
+steps of 10%. AMD MBA instead uses an absolute memory bandwidth value.
 
-The MBM and MBA tests validate the resctrl memory bandwidth numbers
-against the memory controller performance counters. On Intel these are
-the iMC (Integrated Memory Controller) counters and the read event and
-umask are discovered from the PMU's sysfs event files.
+Sweep the AMD MBA schemata from 4 GB/s to 40 GB/s in steps of 4 GB/s.
+The hardware represents these in units of 1/8 GB/s, so the test writes
+32, 64, ... up to 320. The number of allocations swept (10), and hence
+the number of measurements, stays the same for both.
 
-Commit 25e56847821f ("perf/x86/amd/uncore: Add memory controller
-support") added support for the UMC (Unified Memory Controller) perf
-events on AMD. Unlike Intel, the UMC PMU does not expose the CAS command
-events via sysfs, so program the read event directly:
-Number of CAS commands sent for reads: EventCode = 0x0a, umask = 0x1.
+Select the minimum and step of the sweep based on the vendor and walk
+the sweep by index so that both mba_setup() and show_mba_info() are
+bounded by NUM_OF_ALLOCS.
 
-Keep all the vendor detection contained in enumerate_mcs() and dispatch
-to a vendor specific routine to initialize the counter configuration.
-Only reading the counter's perf "type" is common to both vendors, so
-factor that out into a shared helper.
-
-On AMD each memory controller (UMC) is exposed as its own PMU
-(amd_umc_<n>) that is tied to a specific NUMA node, whereas on Intel
-opening an iMC event on the benchmark CPU always resolves to the local
-memory controllers. A UMC PMU can only be opened from a CPU that belongs
-to the same node and returns -ENODEV otherwise. The benchmark is bound
-to a single CPU for the duration of the test, so a UMC that cannot be
-opened will never become usable. Drop such memory controllers from
-mc_counters_list so that later runs do not retry them and the remaining
-users of the list can rely on every entry being valid. This both avoids
-the perf_event_open() failure and matches the local traffic accounted by
-mbm_local_bytes.
-
-Signed-off-by: Babu Moger <babu.moger@amd.com>
-Co-developed-by: Swapnil Sapkal <swapnil.sapkal@amd.com>
 Signed-off-by: Swapnil Sapkal <swapnil.sapkal@amd.com>
 ---
 
 v5->v6:
-    - Named the function pointer read_from_mc_dir to avoid the unnecessary
-      churn at the call site. (Reinette)
-    - Drop memory controllers that fail perf_event_open() with -ENODEV from
-      mc_counters_list instead of leaving them with fd == -1. The benchmark
-      is bound to a single CPU, so such a counter can never become usable.
-      This avoids retrying them on every measurement and lets the remaining
-      list walkers rely on every entry being valid, removing the fd checks
-      in do_mc_read_mem_bw_test() and get_read_mem_bw_mc() and the 'opened'
-      tracking (now list_empty()). (Reinette)
+    - Dropped "Intel" from the description of the percentage based
+      interface, which is the generic interface. (Reinette)
+    - Walk the sweep by index: mba_setup() now computes
+      mba_alloc_min() + mba_alloc_step() * alloc_idx and is bounded by
+      NUM_OF_ALLOCS, matching show_mba_info(). This drops the static
+      accumulator and its 'allocation == 0' sentinel (0 is a valid minimum)
+      and makes mba_alloc_max() unnecessary. (Reinette)
+    - Defined NUM_OF_ALLOCS as a plain 10 rather than deriving an
+      architecture neutral count from the percentage constants. (Reinette)
+    - Dropped ALLOCATION_MAX, AMD_ALLOCATION_MAX and the build time checks
+      on them. Now that the sweep is bounded by NUM_OF_ALLOCS it always
+      produces exactly NUM_OF_ALLOCS allocations whatever the per vendor
+      constants are, so the checks could no longer catch anything and the
+      two maximums had no remaining user: a sweep is fully described by its
+      minimum, its step and NUM_OF_ALLOCS.
+    - Renamed the show_mba_info() loop variable to alloc_idx and compute the
+      allocation once; fixed reverse fir order there and in
+      check_results(). (Reinette)
+    - Dropped the "Got more results than expected" bounds check: it was
+      unrelated to AMD enablement and its message implied a failure while
+      the test continued. (Reinette)
 
 v4->v5:
-    - Reworked for the linked-list counter management and the AMD per-node
-      UMC PMU topology.
+    - New patch.
 
- tools/testing/selftests/resctrl/resctrl_val.c | 123 ++++++++++++++----
- 1 file changed, 101 insertions(+), 22 deletions(-)
+ tools/testing/selftests/resctrl/mba_test.c | 66 +++++++++++++++-------
+ 1 file changed, 46 insertions(+), 20 deletions(-)
 
-diff --git a/tools/testing/selftests/resctrl/resctrl_val.c b/tools/testing/selftests/resctrl/resctrl_val.c
-index a97604e33609..8e96a67b63ab 100644
---- a/tools/testing/selftests/resctrl/resctrl_val.c
-+++ b/tools/testing/selftests/resctrl/resctrl_val.c
-@@ -11,6 +11,7 @@
- #include "resctrl.h"
- 
- #define INTEL_IMC		"uncore_imc_"
-+#define AMD_UMC			"amd_umc_"
- #define READ_FILE_NAME		"cas_count_read"
- #define DYN_PMU_PATH		"/sys/bus/event_source/devices"
- #define SCALE			0.00006103515625
-@@ -94,12 +95,8 @@ static int open_perf_read_event(int cpu_no, struct mc_counter_config *mc_counter
- 	mc_counter->fd = perf_event_open(&mc_counter->pe, -1, cpu_no, -1,
- 					 PERF_FLAG_FD_CLOEXEC);
- 
--	if (mc_counter->fd == -1) {
--		fprintf(stderr, "Error opening leader %llx\n",
--			mc_counter->pe.config);
--
--		return -1;
--	}
-+	if (mc_counter->fd == -1)
-+		return -errno;
- 
- 	return 0;
- }
-@@ -183,16 +180,14 @@ static int parse_mc_read_bw_events(char *mc_dir, unsigned int type)
- 	return ret;
- }
- 
--/* Get type and config of an MC counter's read event. */
--static int read_from_mc_dir(char *mc_dir)
-+/* Get the perf "type" of a memory controller counter. Shared by all vendors. */
-+static int get_mc_counter_type(const char *mc_dir, unsigned int *type)
- {
- 	char mc_counter_type[PATH_MAX];
--	unsigned int type;
- 	int path_len;
- 	FILE *fp;
- 	int ret;
- 
--	/* Get type of MC counter */
- 	path_len = snprintf(mc_counter_type, sizeof(mc_counter_type),
- 			    "%s%s", mc_dir, "type");
- 	if (path_len >= sizeof(mc_counter_type)) {
-@@ -206,12 +201,29 @@ static int read_from_mc_dir(char *mc_dir)
- 
- 		return -1;
- 	}
--	ret = fscanf(fp, "%u", &type);
-+	ret = fscanf(fp, "%u", type);
- 	fclose(fp);
- 	if (ret <= 0) {
- 		ksft_perror("Could not get MC type");
- 		return -1;
- 	}
+diff --git a/tools/testing/selftests/resctrl/mba_test.c b/tools/testing/selftests/resctrl/mba_test.c
+index 17ae73d3476c..ca87396671f0 100644
+--- a/tools/testing/selftests/resctrl/mba_test.c
++++ b/tools/testing/selftests/resctrl/mba_test.c
+@@ -13,10 +13,32 @@
+ #define RESULT_FILE_NAME	"result_mba"
+ #define NUM_OF_RUNS		5
+ #define MAX_DIFF_PERCENT	15
+-#define ALLOCATION_MAX		100
 +
-+	return 0;
++/* MBA is specified as a percentage: 10%, 20% ... 100%. */
+ #define ALLOCATION_MIN		10
+ #define ALLOCATION_STEP		10
+ 
++/*
++ * AMD MBA is not a percentage but an absolute memory bandwidth value, which
++ * the hardware represents in units of 1/8 GB/s. Sweep the bandwidth from
++ * 4 GB/s in steps of 4 GB/s, i.e. 32, 64 ... up to 320 (40 GB/s).
++ */
++#define AMD_ALLOCATION_MIN	32
++#define AMD_ALLOCATION_STEP	32
++
++/* Number of MBA schemata allocations to sweep (same for both vendors). */
++#define NUM_OF_ALLOCS		10
++
++static unsigned int mba_alloc_min(void)
++{
++	return get_vendor() == ARCH_AMD ? AMD_ALLOCATION_MIN : ALLOCATION_MIN;
 +}
 +
-+/*
-+ * Intel: get type and config of an iMC counter's read event. The read event
-+ * and umask are discovered from the PMU's sysfs event files.
-+ */
-+static int read_from_intel_mc_dir(char *mc_dir)
++static unsigned int mba_alloc_step(void)
 +{
-+	unsigned int type;
-+	int ret;
++	return get_vendor() == ARCH_AMD ? AMD_ALLOCATION_STEP : ALLOCATION_STEP;
++}
 +
-+	ret = get_mc_counter_type(mc_dir, &type);
-+	if (ret)
-+		return ret;
-+
- 	ret = parse_mc_read_bw_events(mc_dir, type);
- 	if (ret) {
- 		ksft_print_msg("Unable to parse bandwidth event and umask\n");
-@@ -222,10 +234,42 @@ static int read_from_mc_dir(char *mc_dir)
+ static int mba_init(const struct resctrl_test *test,
+ 		    const struct user_params *uparams,
+ 		    const struct resctrl_val_param *param, int domain_id)
+@@ -33,17 +55,20 @@ static int mba_init(const struct resctrl_test *test,
  }
  
  /*
-- * Discover the properties of the available MC (Memory Controller)
-- * counters in support of needed performance measurement via perf. For each MC
-- * counter get it's type and config. Also obtain each counter's event and umask
-- * for the memory read events that will be measured.
-+ * AMD: get type and config of a UMC counter's read event. The UMC PMU does
-+ * not expose the CAS command events via sysfs, so program them directly:
-+ * Number of CAS commands sent for reads: EventCode = 0x0a, umask = 0x1
-+ */
-+static int read_from_amd_mc_dir(char *mc_dir)
-+{
-+	struct mc_counter_config *mc_counter;
-+	unsigned int type;
-+	int ret;
-+
-+	ret = get_mc_counter_type(mc_dir, &type);
-+	if (ret)
-+		return ret;
-+
-+	mc_counter = calloc(1, sizeof(*mc_counter));
-+	if (!mc_counter) {
-+		ksft_perror("Unable to allocate memory for MC counters");
-+		return -1;
-+	}
-+
-+	mc_counter->type = type;
-+	mc_counter->event = 0xa;
-+	mc_counter->umask = 0x1;
-+	list_add(&mc_counter->entry, &mc_counters_list);
-+
-+	return 0;
-+}
-+
-+/*
-+ * Discover the properties of the available MC (Memory Controller) counters.
-+ * On Intel the memory controller is called Integrated Memory Controller (iMC)
-+ * and on AMD it is called Unified Memory Controller (UMC). Discover the
-+ * properties of the available counters in support of needed performance
-+ * measurement via perf. For each MC counter get it's type and config. Also
-+ * obtain each counter's event and umask for the memory read events that will
-+ * be measured.
-  *
-  * Enumerate all these details into a linked list of structures.
-  *
-@@ -233,6 +277,7 @@ static int read_from_mc_dir(char *mc_dir)
+- * Change schemata percentage from 100 to 10%. Write schemata to specified
+- * con_mon grp, mon_grp in resctrl FS.
++ * Sweep the MBA schemata over NUM_OF_ALLOCS allocations, from the minimum
++ * allocation upwards in steps. The allocation is a percentage (10% .. 100%)
++ * or, on AMD, an absolute memory bandwidth value (4 GB/s .. 40 GB/s). Write
++ * schemata to the specified con_mon grp, mon_grp in resctrl FS.
+  * For each allocation, run 5 times in order to get average values.
   */
- static int enumerate_mcs(void)
+ static int mba_setup(const struct resctrl_test *test,
+ 		     const struct user_params *uparams,
+ 		     struct resctrl_val_param *p)
  {
-+	int (*read_from_mc_dir)(char *mc_dir);
- 	char mc_dir[512], *temp;
- 	struct dirent *ep;
- 	char *sysfs_name;
-@@ -241,6 +286,10 @@ static int enumerate_mcs(void)
- 
- 	if (get_vendor() == ARCH_INTEL) {
- 		sysfs_name = INTEL_IMC;
-+		read_from_mc_dir = read_from_intel_mc_dir;
-+	} else if (get_vendor() == ARCH_AMD) {
-+		sysfs_name = AMD_UMC;
-+		read_from_mc_dir = read_from_amd_mc_dir;
- 	} else {
- 		ksft_print_msg("Unsupported vendor\n");
- 		return -1;
-@@ -254,8 +303,9 @@ static int enumerate_mcs(void)
- 				continue;
- 
- 			/*
--			 * mc counters are named as "uncore_imc_<n>", hence
--			 * increment the pointer to point to <n>.
-+			 * MC counters are named as "uncore_imc_<n>" on Intel
-+			 * and "amd_umc_<n>" on AMD, hence increment the pointer
-+			 * to point to <n>.
- 			 */
- 			temp = temp + strlen(sysfs_name);
- 
-@@ -277,7 +327,9 @@ static int enumerate_mcs(void)
- 		}
- 		closedir(dp);
- 		if (list_empty(&mc_counters_list)) {
--			ksft_print_msg("Unable to find MC counters\n");
-+			ksft_print_msg("Unable to find memory controller counters\n");
-+			if (get_vendor() == ARCH_AMD)
-+				ksft_print_msg("Try loading amd_uncore module\n");
- 
- 			return -1;
- 		}
-@@ -334,16 +386,43 @@ static void perf_close_mc_read_mem_bw(void)
-  */
- static int perf_open_mc_read_mem_bw(int cpu_no)
- {
--	struct mc_counter_config *mc_counter;
-+	struct mc_counter_config *mc_counter, *tmp;
+-	static unsigned int allocation = ALLOCATION_MIN;
+ 	static int runs_per_allocation;
++	static unsigned int alloc_idx;
+ 	char allocation_str[64];
++	unsigned int allocation;
  	int ret;
  
- 	list_for_each_entry(mc_counter, &mc_counters_list, entry)
- 		mc_counter->fd = -1;
+ 	if (runs_per_allocation >= NUM_OF_RUNS)
+@@ -53,17 +78,18 @@ static int mba_setup(const struct resctrl_test *test,
+ 	if (runs_per_allocation++ != 0)
+ 		return 0;
  
--	list_for_each_entry(mc_counter, &mc_counters_list, entry) {
-+	list_for_each_entry_safe(mc_counter, tmp, &mc_counters_list, entry) {
- 		ret = open_perf_read_event(cpu_no, mc_counter);
--		if (ret)
--			goto close_fds;
-+		if (!ret)
-+			continue;
-+
-+		/*
-+		 * On AMD each memory controller (UMC) has its own PMU that is
-+		 * tied to a specific NUMA node, unlike Intel where opening an
-+		 * iMC event on the benchmark CPU always resolves to the local
-+		 * memory controllers. A UMC PMU can only be opened from a CPU
-+		 * that belongs to the same node and returns -ENODEV otherwise.
-+		 * The benchmark is bound to a single CPU for the duration of
-+		 * the test, so a UMC that cannot be opened now will never be
-+		 * usable. Drop it to measure only the memory controllers local
-+		 * to the benchmark. This matches what mbm_local_bytes accounts
-+		 * for on the resctrl side.
-+		 */
-+		if (ret == -ENODEV && get_vendor() == ARCH_AMD) {
-+			list_del(&mc_counter->entry);
-+			free(mc_counter);
-+			continue;
-+		}
-+
-+		ksft_print_msg("Error opening memory bandwidth performance counter: %s\n",
-+			       strerror(-ret));
-+		goto close_fds;
-+	}
-+
-+	if (list_empty(&mc_counters_list)) {
-+		ksft_print_msg("Could not open any memory controller counters\n");
-+		goto close_fds;
- 	}
+-	if (allocation > ALLOCATION_MAX)
++	if (alloc_idx >= NUM_OF_ALLOCS)
+ 		return END_OF_TESTS;
  
+-	sprintf(allocation_str, "%d", allocation);
++	allocation = mba_alloc_min() + mba_alloc_step() * alloc_idx;
++	alloc_idx++;
++
++	sprintf(allocation_str, "%u", allocation);
+ 
+ 	ret = write_schemata(p->ctrlgrp, allocation_str, uparams->cpu, test->resource);
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	allocation += ALLOCATION_STEP;
+-
  	return 0;
+ }
+ 
+@@ -75,21 +101,23 @@ static int mba_measure(const struct user_params *uparams,
+ 
+ static bool show_mba_info(unsigned long *bw_mc, unsigned long *bw_resc)
+ {
+-	unsigned int allocation;
++	unsigned int alloc_step = mba_alloc_step();
++	unsigned int alloc_min = mba_alloc_min();
++	unsigned int alloc_idx;
+ 	bool ret = false;
+ 	int runs;
+ 
+ 	ksft_print_msg("Results are displayed in (MB)\n");
+-	/* Memory bandwidth from 100% down to 10% */
+-	for (allocation = 0; allocation < ALLOCATION_MAX / ALLOCATION_STEP;
+-	     allocation++) {
++	/* Memory bandwidth for each of the swept MBA allocations */
++	for (alloc_idx = 0; alloc_idx < NUM_OF_ALLOCS; alloc_idx++) {
++		unsigned int allocation = alloc_min + alloc_step * alloc_idx;
+ 		unsigned long sum_bw_mc = 0, sum_bw_resc = 0;
+ 		long avg_bw_mc, avg_bw_resc;
+ 		int avg_diff_per;
+ 		float avg_diff;
+ 
+-		for (runs = NUM_OF_RUNS * allocation;
+-		     runs < NUM_OF_RUNS * allocation + NUM_OF_RUNS ; runs++) {
++		for (runs = NUM_OF_RUNS * alloc_idx;
++		     runs < NUM_OF_RUNS * alloc_idx + NUM_OF_RUNS ; runs++) {
+ 			sum_bw_mc += bw_mc[runs];
+ 			sum_bw_resc += bw_resc[runs];
+ 		}
+@@ -98,8 +126,7 @@ static bool show_mba_info(unsigned long *bw_mc, unsigned long *bw_resc)
+ 		avg_bw_resc = sum_bw_resc / NUM_OF_RUNS;
+ 		if (avg_bw_mc < THROTTLE_THRESHOLD || avg_bw_resc < THROTTLE_THRESHOLD) {
+ 			ksft_print_msg("Bandwidth below threshold (%d MiB). Dropping results from MBA schemata %u.\n",
+-				       THROTTLE_THRESHOLD,
+-				       ALLOCATION_MIN + ALLOCATION_STEP * allocation);
++				       THROTTLE_THRESHOLD, allocation);
+ 			continue;
+ 		}
+ 
+@@ -109,8 +136,7 @@ static bool show_mba_info(unsigned long *bw_mc, unsigned long *bw_resc)
+ 		ksft_print_msg("%s Check MBA diff within %d%% for schemata %u\n",
+ 			       avg_diff_per > MAX_DIFF_PERCENT ?
+ 			       "Fail:" : "Pass:",
+-			       MAX_DIFF_PERCENT,
+-			       ALLOCATION_MIN + ALLOCATION_STEP * allocation);
++			       MAX_DIFF_PERCENT, allocation);
+ 
+ 		ksft_print_msg("avg_diff_per: %d%%\n", avg_diff_per);
+ 		ksft_print_msg("avg_bw_mc: %lu\n", avg_bw_mc);
+@@ -129,9 +155,9 @@ static bool show_mba_info(unsigned long *bw_mc, unsigned long *bw_resc)
+ 
+ static int check_results(void)
+ {
+-	unsigned long bw_resc[NUM_OF_RUNS * ALLOCATION_MAX / ALLOCATION_STEP];
+-	unsigned long bw_mc[NUM_OF_RUNS * ALLOCATION_MAX / ALLOCATION_STEP];
+ 	char *token_array[8], output[] = RESULT_FILE_NAME, temp[512];
++	unsigned long bw_resc[NUM_OF_RUNS * NUM_OF_ALLOCS];
++	unsigned long bw_mc[NUM_OF_RUNS * NUM_OF_ALLOCS];
+ 	int runs;
+ 	FILE *fp;
+ 
 -- 
 2.43.0
 
