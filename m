@@ -1,65 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796125939;
-	b=v4fRYtIfLkc77cQFDrRGesLm7EZEVf7F/wmgHwfQi3tDYB2wkwf0EplI/K7CR93IiOwT
-	 2qskY3YpM3sMSsvAEjjKfQaPafgAahc/m/CHuK7DFURnfiRU1X+/nSbrEALw6CyG6ZwIg
-	 l8tjIkp/75o6aB0Dm2Q0lbDZmGAj7Rur44t1Iw0a/26HElyaSAdtd1eurtc7bNH9XcxUk
-	 S3LCJG/2j0e49dGanYTlAOvT4b6mmSMhNeaE3N+lTZkRycxNZyD4VXGZMxLsPiVJD668u
-	 E4vUicgjVQd4KWRWcjoTTZAS1ycMovYxvcqKs4ZZTPlAExY5XLZehwAM9gMZoscXyiw==
+	t=1796127692;
+	b=VYPiPWxGB6mgKkhPlvDCiqm6SMRHMFjieCOqmnxa4puBjLGjPBpcW0PwkLBts9MvuXA3
+	 LWn2nXwHEuSro9EnWvQ84PYfCu70WFkWNxizDli6nPGhqm2b+Mil3dQkUgNJx+NitaNK5
+	 Dpfab6qDYR4kgJBIqENXmxgXOvt1uKlUfnVCtjbJ5Ycftvib+2D3Y5RhuaEU9ILVvOUW3
+	 X21BMUoVmW+YECdsCfOGjOWC8MHV3tcESlVRgGYcZuwJ4SAUNqF0iT9KPV6Ck4Cx9UBS8
+	 0xEF6HT2PZ+SE7GkCt9FMGhg/2HKbp2L9W4G/ES71dZLhxii1YUyLLYks/D9TUNrGuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796125939;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QAs3b5EY/6sYuaIqRuWJ5bfdRxKHZl4xQRjAxjbkJoI=;
-	b=opYyXnfAPZ9u2sSVjHmWTUZ7UDiJM8651DBUaSoru86yM6RlHjLGn0JJGpr3OwdfDEq8
-	 K3qjW4VM3Wd+Hay+cZEVw/fJaA7ie2s0OrlranCUJeVjm5b57+ovrVIeP5lb8gPkxxg0B
-	 ll1Be8PE0Fc0yxZ6w80YnmMC7vuydxihHNVwJhfOajmgoh+eI5OMthikgFktAYqDtKuEu
-	 eI77qx9wE2Kxy58RZ6zLIrK56URXZfRz6W9xwnh8tDuxNpbjpIJpWuLS8oTGbYvxbQarU
-	 9ntLn7QJeD1Y0SQDRNdbpx+5q9sNWpJ7QNXYzYwmWzdOShJoD1b5JzRDfC/zzUb/88w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127692;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=UKTgFFbN44XaoA07Si3qJi1RhKieeuk/ExbXepR5sRM=;
+	b=oz5IHxvLnnCq7xa/8cZ8F+6/LrReTs6KCaEX8AvoHSZ5PN4XQddh20guZbwU9aHsP53R
+	 pboM7ygFzwCsIjM9BtouBn7tLlXrhMeo6luHmBmZSZDdxO57m6QRpXr0F80tWwaqP5iSd
+	 Y1hog0DdbwkouPaMR/h4eQWyE5FUCswFeNGbIY3DYO3zOaJff9PsCwW/hePKIa0K2970u
+	 z+3MCKV2A8dgTHhj7emWQ4uuOjabF4MyRbbByvBJwQ/AX/heZUT36GkvxZIVVqO+E0Jzy
+	 uByeM3MBRL/HHu4USsch0Vk7lLSeYnWg0l1EeOOxE2lsACxNbhw9Gd1BTN/995R/noA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcFRa1ag;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=htw3KoZY;
+	arc=none smtp.remote-ip=91.218.175.27
+Received: from mta0.migadu.com (out-27.mta0.migadu.com [91.218.175.27])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 500DF606A31A;
-	Tue,  1 Dec 2026 11:52:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD54C606A327
+	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 12:21:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD54C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcFRa1ag
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1D01F00893;
-	Tue,  1 Dec 2026 11:52:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796125939;
-	bh=QAs3b5EY/6sYuaIqRuWJ5bfdRxKHZl4xQRjAxjbkJoI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KcFRa1agwz1aX3UoLGJdvlEy1tNexav80PiDk/h+EuCPcOgTUbuDqfupQA9DR9Fra
-	 9lHgvOMxyHrzXwl04Izlrq2fg+UfchVerLltZ8o2OJ7UtKodmSsd0KiqKyxwrpj9Al
-	 6ZFPUtyw0UD3ooLdvjLX1pVgcvo/A+TP2wQq9LtXlXxUpInP8H06+Vl+bz48twotHR
-	 78LlqAOdSLRU1VP/dY7dT5huLmMbJ17X9ZNbdwyisumudf232hCrvUse2iONid3lpf
-	 Dc6VR+BQX5QILYGQq8xrN8cYFR6g2NPeHraPJr9Q2TVQSAv/qG6LevUTLDoP3z1bRN
-	 ugL1yeAV8PjrA==
-Date: Tue, 1 Dec 2026 12:52:09 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Andy Lutomirski <luto@amacapital.net>, selinux@vger.kernel.org, 
-	apparmor@lists.ubuntu.com
-Cc: Andy Lutomirski <luto@kernel.org>, 
-	"Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, Singh KP <kpsingh@kernel.org>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, Linux API <linux-api@vger.kernel.org>, 
-	containers@lists.linux.dev, keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, 
-	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-Message-ID: <20261201-raufen-belieben-seegurke-8f2da01d79b0@brauner>
-References: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=htw3KoZY
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Yg6SgYg4hSBtRwt1pFKr3BMQMXEEsT33yyEJnuOG8iw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796127689; v=1; x=1796732489;
+ b=htw3KoZYWHBf0ZOltv3tZ8rd4AmLjQ2jLe/UpwY6ut4DmHcpd0/YtOHDgE1PquEn5bdqVnSw
+ eM9roqHeZcsOCjKimyXm7VDv4rdrqsUGTCDNESBsnmKkhcBq9y03/maNn+E0USBS8b9NEEMrf9R
+ snsp8jtcQpu7MOgO7O6nQuxc=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3227f461207969f5;
+	Tue, 01 Dec 2026 12:21:28 +0000
+X-Mizu-Trace-ID: 3227f461207969f5
+X-Migadu-Flow: FLOW_OUT
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: bpf@vger.kernel.org
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Jakub Sitnicki <jakub@cloudflare.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Neal Cardwell <ncardwell@google.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Shuah Khan <shuah@kernel.org>,
+	Sechang Lim <rhkrqnwk98@gmail.com>,
+	Mattia Meleleo <mattia.meleleo@coralogix.com>,
+	Michal Luczaj <mhal@rbox.co>,
+	Zijian Zhang <zijianzhang@bytedance.com>,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf v2 00/10] fix misc sockmap issues
+Date: Tue,  1 Dec 2026 20:18:48 +0800
+Message-ID: <20261201122055.269577-1-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -69,18 +91,56 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 11:31:23AM -0800, Andy Lutomirski wrote:
-> We add a new LSM hook clear_nnp.  The logic that one may only use it
-> when unsharing userns goes outside LSM (because there is nothing in
-> the hook that indicates that userns is being unshared, so it can't go
-> in commoncap).  Apparmor implements it by only allowing unconfined
-> tasks to do it (and apparmor devs are welcome to change this policy if
-> it becomes useful).  selinux adds an actual new policy
-> PROCESS2__CLEAR_NNP.
+This series fixes misc issues in sockmap. Most of them are old.
 
-Sounds decent. It's fine to add the hooks later.
-Send that soon if you can. That doesn't need to hold up the other stuff.
+Patches 1-2 fix copied_seq when a strparser is attached and SK_PASS data
+is left unread, with a selftest. It was reported by Vega and comes from
+my earlier fix, commit 36b62df5683c ("bpf: Fix wrong copied_seq
+calculation").
+
+Patches 3, 4 and 7 are old issues I ran into while reading the code:
+
+  03  strparser is initialized again while the old one is still alive,
+      after the parser link is removed and added back
+  04  an ingress redirect queues an empty sk_msg
+  07  sk_psock_backlog() takes the refcnt of the wrong psock
+
+The rest (patches 5, 6 and 8-11) are the old issues that came up in the
+review of Alexei's sockmap series [1]. They are not from that series, so
+they were left for a follow-up.
+
+Patch 05 returns -EBUSY to a second concurrent sender, and patch 06
+rejects disconnect with -EOPNOTSUPP like TLS does. Both change what
+user space sees, see the commit messages for why.
+
+[1] https://lore.kernel.org/bpf/20261102072112.4160195-1-alexei.starovoitov@gmail.com/
+
+Jiayuan Chen (10):
+  bpf, sockmap: Fix copied_seq updates with strparser
+  selftests/bpf: Add test for unread SK_PASS data with strparser
+  bpf, sockmap: Fix empty sk_msg queued by ingress redirect
+  bpf, sockmap: Fix concurrent senders on one psock
+  bpf, sockmap: Fix reconnect with a psock by rejecting connect
+  bpf, sockmap: Fix psock refcnt taken in sk_psock_backlog()
+  bpf, sockmap: Fix socket lock taken on a child before accept()
+  bpf, sockmap: Fix apply_bytes when a redirect sends only a part
+  selftests/bpf: Fix errno expected by the wait send mem test of
+    test_sockmap
+  selftests/bpf: Add test for apply_bytes when a redirect sends a part
+
+ include/linux/skmsg.h                         |   1 +
+ net/core/skmsg.c                              |  30 ++++-
+ net/core/sock_map.c                           |  27 +++-
+ net/ipv4/tcp_bpf.c                            |  92 ++++++++++---
+ .../selftests/bpf/prog_tests/sockmap_basic.c  | 126 ++++++++++++++++++
+ .../selftests/bpf/prog_tests/sockmap_strp.c   | 109 +++++++++++++++
+ .../bpf/progs/test_sockmap_msg_apply.c        |  46 +++++++
+ tools/testing/selftests/bpf/test_sockmap.c    |   3 +-
+ 8 files changed, 407 insertions(+), 27 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/progs/test_sockmap_msg_apply.c
+
+-- 
+2.43.0
+
