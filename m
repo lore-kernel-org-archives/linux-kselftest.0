@@ -1,108 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.25
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796086350;
-	b=EAXXKOKzeqiMsMp3lXleYVGw0FQK6IF2jdwIFkKRyXuGBuFz1sDmwk9EOXOoAdY9BUCJ
-	 SN8MJ5CQVA21zxtt3Ofi8XNPS/1a+5CDxq0c8WxIjnTg6grJ+zdb6IXpv2f769uZjh+FP
-	 uUoxbSfgSl/SbjKAqc3RBKk8neuIQiSvJ4uKaxW5LZTQ7Bjba7+i3yoUGIn4Mmw+TRwKs
-	 0HnMGQxVme2i4ynTBxTHxgHXfZ5jSfGh4t8rLuMJm1rfi1nnlqztRp2cU9mMPSaCyQ3S8
-	 JiKjKszo/qiNaTkgmcFBUYpRTmc70uXkHrKpnvFUXbmS4ZzwqP2WLAAvT6psmqpYFig==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796086350;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zq+r7WIcdN5jVOeQ4LcqX3cNCGI9yHGuu/X/yP9NZEE=;
-	b=l2YYbND1vckP1twNHJmuKbReUEbSHmaDpqYSk3qTx4U13r0HaFc/Xlp08OzCjvH5bsik
-	 HKoVVwdYLB47SinVWxq53U0BuXM1GGqZsEX4QfNcwmnPNqlzDbRUo9t8gnWRg86B4pEzC
-	 rhoXcsnapa14EHJc9EUDuUHcGpJfVb0ikAeuj2ftqOUKFjcSP+iU8MhjyEssgMf7sahJd
-	 6LkBAC0r1vzzE113PefbPcIL0hioYjFT4oX7Pa5KRailKeYLD5CoF23gEvtc+6z7GBMkC
-	 EhCzxuta9gKbaPgmv/7X1FZ+u/MF8plo5/dcQcBboXNn+VDvk5qU+K/ouj7/YLEip/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=oANpPGiK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.25
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011025.outbound.protection.outlook.com [52.101.52.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796086787;
+	b=waWJN2OgkzHS1JJQP+EjZrwAvIJuAdFcXV6vaTwxgZZSbMXBdGBCrZ64jRfo87rjoMhB
+	 lsWy70/epkeI12lc/rAOonK0IuPwQATqYVqMTG3axnFWq6IwcUiqW5XGb9OEGX9H4eWSS
+	 Dcxho+/LDHzdpIfA7Nnz3mgGieMMNihuh+MPG+24K55QIdjwxyEiQqbeBx69s293WUzxo
+	 kEm4HCBYQ2sMc5vYHZn3TD9Af/KBG/ixwT+gvm+W3TW1/47qCERPzf3m1fKRwZWFiJi8c
+	 OLtoDCM5V4KlNBS28Yeqb0lr8/KLqsEmKBazv/67fG8OUXYz48GPZLNJUiO7iHELDtQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796086787;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NeEXyGCm+HgbzlK8qAe/UZ+HeBfY7S6hlxWR2jbTR+s=;
+	b=FLt7PR6pyRfWZej3P5oufPLag4mi4ZA6cGJyRnzEgzAfVmRBkysoGF2Tk4B2/5+KquCX
+	 6gFZ41Lb9ks+kLdnLDO8mRyXAO/5ix33LkOHTXvEY+AjHozp3vXfTaFJc9F4oi6pf88vr
+	 gbb90wFX6Zw9+rc2grpAJsjwEOqDfOmJGgAQgNguhBJdlNNSVywJOwacLzjJaZgSB/7Sh
+	 qoEyDfQAT/D9K6eUlfWUZPy/4//x3gd0fYdd4gcRZ0Ajesj81ngE+oiOVplpJoKKWFq41
+	 ecDduLid68CPbj+sUNJscANj2hNu0eeWKNYo9TD+QWB297SMwLNwlnI0GF+uIzZVtDQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Blhye6lQ;
+	arc=none smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55428606A31A;
-	Tue,  1 Dec 2026 00:52:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55428606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B8E606A31A
+	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 00:59:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6B8E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=oANpPGiK
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vbsF3b/D2FU9WT67fMU1/BtPSz3e0CBxrTMOBgeXHAIsTzNevse5bX3U+nw84C9cNUra41Xv9IDR/c4JgYHj8/EaXeuxFz9ShrGFRXr3Q8LEI23ll+ikOY3kRM+eOI3Q3WA5ur/zAuT/jzkd0vmX7sWur2pvdhfETmhemu2lzX1em1YgZKLmUqeTbIIylMV3rQ7WrpD3EjTuJiLM2ONfJ6acsZ2/51Oixg/4FL+PqqVNfQCQwP8dQoNRzeIkblVHNfO954PGGw8TtpNqnJoIJvmKHxSZj3FihMdq9jNN9nW4O5XZ7UkjT8bQi76Yvw6rbj8+xq2a0rKMEDJKCWcvSg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zq+r7WIcdN5jVOeQ4LcqX3cNCGI9yHGuu/X/yP9NZEE=;
- b=vvZM8W86xLMhz1pG4YnVSKotzUvFpy8/XzyIOGrCbn7inP7cj80OaPeEq9i7/KcZaN/YGJ1OdW6dHvLNva/QObbFSgXdgmB3mbJ/ITHx2GTzaR1RCWVw/rnRE+Xca8OcQWr+vV9dwE41AXWBMaVpy+ZmW8IZp+Pql/E7mjZVhmY1DS7e14zB1wRp+nEs2akwvAshGnFlEKmUw700MimUsbfOBuFUWFw6glkzcbXuBUv4FOYQLlfxxu3QBkbAKL1c2PFI+dsZXxsjSENmsPnuDtWEQYq14fgH4x6LOh0adqdFBodgT242Phr7O6bDDUf4jUsd30zdnKgg+bRFLRw7eg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zq+r7WIcdN5jVOeQ4LcqX3cNCGI9yHGuu/X/yP9NZEE=;
- b=oANpPGiKuYVlKK0MR8beuBrgxMal7tXR/uvz+7mQNk3pWTMl6/v1k8Amv1I3YUdhZjXUpcSqNxKj/b57d3GIKxH4U+cvxsbL7fJ10+RRGQslFlsmJjDY18pM09ORfswO9YtngUt7ffdXoQDLV6yksuc5NO9d5N3+irUTfGAvtficFGe3P5cyjloTytkSuEyUq+boi2Ktrk0X7kC6Ycy82p1As2sQWY5C7D6cf2t77hPrgtPRZ6k3wMyAnbW9ixenthgjZYkqQEkUfihMRAJAbyMGN19DPMO8zH4lqcv1znacm6a1FKBeMyqUycL8UPxmj05wh5d9+YJ5jCjqF9ISsQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by IA0PR12MB8648.namprd12.prod.outlook.com
- (2603:10b6:208:486::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Tue, 1 Dec
- 2026 00:52:26 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 00:52:26 +0000
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Alexey Kardashevskiy <aik@amd.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	kvm@vger.kernel.org,
-	linux-coco@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Lukas Wunner <lukas@wunner.de>,
-	Ingo Molnar <mingo@redhat.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Blhye6lQ
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ae2fb3fe2fso104690281fa.2
+        for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 16:59:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796086784; x=1796691584; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NeEXyGCm+HgbzlK8qAe/UZ+HeBfY7S6hlxWR2jbTR+s=;
+        b=Blhye6lQSP7f+EB9l5fjAaVqXVkfp4qA6qCYKvrlqjPonJvwr67F8DZU9V3cKrq2il
+         oRT+zxfu6Ml0NFLTBJBDn5DFerfppJxnUm249YGFsDsVMcG2l0n5zVMuwV5s0hvIAAvo
+         GioUeMmRDv06UB1xa+BLl3kcBgj+TY4XW4miNclxx2BeHTA2rYjum3Q7k5X6859cyNRA
+         FqioJvaNKso12hylf51VNm7JOAUdtkny3IKrdGW8bEWVQ9FVue2XuirxdDNZbimRSLTX
+         +ZUZbpUd05zJAgHnV7pzppx3suMY+cj7pgUGxjbnqiTFT/b/WIe4LttdxiSUfRbTtNeb
+         35dw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796086784; x=1796691584;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NeEXyGCm+HgbzlK8qAe/UZ+HeBfY7S6hlxWR2jbTR+s=;
+        b=IcYr8ml4LXksubhEXg6rfGKMkZhbyjBxfeHdNZ8Nm9zs2uvmcwgPmLC1lbWaxgRacR
+         KKTFZ0jpdQklDiiEnlQoZSDbcki3PjdbVU50IdxK2bRfY0ZFh0qE75Ennp0/EvdiDobe
+         +Rce2L5AbjCZLFj0A2jl9JnUiIa/srzPn1mHqVfpfoo1wQJcFrtNbmSi6G37UoglMhMZ
+         yScj7kBO8//18q+FSIShOSq8AYGOb7GKzWe3d9LgQLMgkaPywG0IC+bevsCU1GnD4cIr
+         SKxOl8OrxEfhps6itHNLJDljE43FwYcBXyAI02CWX2u3yzU3RFyHt//iqd+znbfqDqCd
+         X/Kw==
+X-Forwarded-Encrypted: i=1; AL+hErEygSFsSiCLVN1Wsy+iYbSI17cSPSldhVQ/bTih4jT8pkzO/4CwmxCc87GQRv2G49cHQFDVtlWTbLxSyEEJXqE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z92cI6wVaEJDyAxekotXwvb1X4Z1qHnAIkwNzaumhWGEIihJ/Yr
+	aONyYPmTo5V7VpChxTzdHLE6a0Jk0xY73y4r3lnP80RcqSBr0DL+UfBj
+X-Gm-Gg: AZFdTZdCCK2GUh1IO88XOPBkIyGnSFOEaouPIainPLI4AXpzT6cDfQWHNfVc9z7NCgq
+	POzDIBFv8DFK4ktMRVp1R8YLMFmnfOUldRPQwGiqHw1B16bUgzxsANXcZFl3KqqxXo6g5ifDdJD
+	g3nxH7E0lPBYJICQccsOJ2guosGw9AyGN1wPYWNivMOWeUeVD2TTECsqAahUn5LuJQ7ngeYJH4H
+	9o6T2vFW36C9BW1sTJC8Rtkfthkeu3vUWLkAxEdESKNI5wNiWYXs6usyp2C6xCOjd0yg3a/rSd0
+	+szGuaFinsyen7bxZni4ocR0Ht632KRLYod65s/AGnZhEXq2a4VgW2aHPNV3997Gj/CWUOri2/v
+	+NZygkm8sF6JKifz9rDVnb2rPgH90Xl7YK8PDjCMFpBWL1T/K/zRTTbFQ3UfKhhSm7b8wOVfoPS
+	p03YckgDjWwGo0nTsUPAMqvRkXp3j4RfNHNznrQtXYsPvLwvSKY9YJpEi2qivN7C2TtUoZG8Af4
+	M+GVw61ujA2klOGPsz/NjiyVVwrM8zAmd3XHzgRVubKvDjqSmDhMvhmBcy67xu9+U8V5XuwXTIg
+	kDwz5O2qpPElyHJjyDRu2Qduu2bIRgHxseXkBUk3kIK56+ink3bICYmptez7KCBkAD+FqBIIjBi
+	uFsC64dS6WkkrHKs=
+X-Received: by 2002:a05:6512:1052:b0:5c0:c5e:3d7 with SMTP id 2adb3069b0e04-5c1bc81d5ffmr12766376e87.52.1796086783631;
+        Mon, 30 Nov 2026 16:59:43 -0800 (PST)
+Received: from dau-home-pc.megasoftware.org ([94.28.149.75])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd040a9bsm8895709e87.48.2026.11.30.16.59.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 16:59:42 -0800 (PST)
+From: Anton Danilov <littlesmilingcloud@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Simon Horman <horms@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Florian Westphal <fw@strlen.de>,
+	William Tu <u9012063@gmail.com>,
+	Meenakshi Vohra <mvohra@vmware.com>,
+	Matthias May <matthias.may@westermo.com>,
+	Mazin Al Haddad <mazin@getstate.dev>,
 	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	x86@kernel.org
-Cc: Jiri Pirko <jiri@resnulli.us>,
-	patches@lists.linux.dev,
-	Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: [PATCH tsm 0/4] Start building drivers/attestation
-Date: Mon, 30 Nov 2026 20:52:20 -0400
-Message-ID: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: YT1PR01CA0136.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:2f::15) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v7 0/5] ip6_gre, erspan: fix inner header handling for VLAN-tagged and short frames
+Date: Tue,  1 Dec 2026 03:59:36 +0300
+Message-ID: <20261201005941.1536429-1-littlesmilingcloud@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -112,159 +109,158 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|IA0PR12MB8648:EE_
-X-MS-Office365-Filtering-Correlation-Id: a51f7df8-b58a-40cc-1e85-08df4f455dfe
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|11063799006|6133799003|261009223027099003|18002099003|921020|10067099003|56012099006|261028144727099003|261102123227099003|261022113327099003|261022105027099003|261026140227099003|261022075727099003|261026121527099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	bRX5ku4Auw4Xp6F4JvLa8J8jdoBXNrpU8bws+Cr0NeYxheAZ6+R5ZTMyafIFPGeiV1OgARnQcBx/IbyVOXLGTgCooAkhUs254mIDupUEkYpxR1YfdYwYJyQPU6DbHmKhZUpRZm5SVPManIpCurTUT9uZEgIRO9VFqx3GhI6vLW+9kpcvbpfAzjz9x3JO/iBJLYop3GFpM5hco6O48ReFUCUCVxoot+ZlRt5qMqMKVXiO90vTYH/2391AttwAv3/lHyRGrtZKPQclOCvB0CSOMORG/rL2ETJ0TQvuOPO6RvTOTYqtMZpfzqXraJKrifuoeo6IpzzwDYlOgLgBpeIU3friIeRvGx50Mcqz+It+jgbiFyCSVat074P9h84gYNI0w71eJ/D3FOuqXeBS14nIiZdkgtZM0qTVaypJKsDcepnfO+5dDSxZgTczhknpK089MtoN2Slj3SVD2M+PjfRQ/IbpeFCWbeKL2SSRtMgpWv4YwMZPg+E0oZxI2JcjUi+RG3E8R1hzSHUCEvDVQYunwWexmcn3XyMSe6+7jDJXVbqriPjeI0+LLxYukBnAxDsCUOHnxyi28hQjplMF1snI3g671GvXREdib0HUHOLglMX2oBJogms10CEhuRxKBDCLGiASxpXZYYuiTqoci+z/wEW1BkkvNvlNqof0yxAZLozF3E+sHf3QbhzxJ9KSde4r9VnF18gcUzPJVlkt1N7VZg==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(11063799006)(6133799003)(261009223027099003)(18002099003)(921020)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022113327099003)(261022105027099003)(261026140227099003)(261022075727099003)(261026121527099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?lXrf8QIrvNBwyjbY7EcdfetFxuf/Dwjk2KAiV4N0GwDQ/l3XVV1RYLNcm0Jt?=
- =?us-ascii?Q?8cAIMSwt/GXAl97k7BFEglO7zTdaSWSHRGlAYC66JHXLGWIksqBXzJywgGpa?=
- =?us-ascii?Q?2v3bbIvSeXZc9kXYf5gCVuVe9KIfQyhPfBc6+zAG9rRaVhTdnPYDQcldfbem?=
- =?us-ascii?Q?I19CecDa5qcS3vm4t4NNjoZg3pR1m0sA/2k/BaTMR9C5gD59vrb1iZBB/sef?=
- =?us-ascii?Q?fbUp6V+vhydvhdkD3ueUdpwRK3rS7J3oEPZk69B82Bp05fNbGWeRgGljMQ6+?=
- =?us-ascii?Q?cycFUnruMqJt919c+7UqXfXMCSIL+EEhvtmlL6vMM47A2waKIYg3s/GAo2CR?=
- =?us-ascii?Q?4eWUKAMyMKfDbMZDezEjeZZxtDH5piPNXOgh3M8XdSmUrRCI181+3c+70VaD?=
- =?us-ascii?Q?yKZhkK1WG+b3J4iQnyB9y9/EBmH+c0aFOri5M3IhojcmVKv5rmmCJTlntB5Y?=
- =?us-ascii?Q?hP9WFeOlVDW1mAzTNLKNegi0OgGBiZiZbpNIeULW1kegzu4sWmQB3yLOwKq4?=
- =?us-ascii?Q?3cNTcsPoGhThZv33qD5pXFZcyzv90zoSfNpigd1tcCyS1stcmsYLPI5klfpn?=
- =?us-ascii?Q?hSIaAWNXA8/uwX/KOXwV1/pnkbbJqzwkM7Q1AtcTHZ3bDSUKTUWfZQvzErz5?=
- =?us-ascii?Q?wFC/DsVutXCzyaqos9gyVE0QwHuoR++71Fhd8krUQuAA5rdD2gX9RWSjNRyH?=
- =?us-ascii?Q?BHxY9CDLZ/MVVGXEgwCQQAXj/FWnJ2lCIDzKqIdUouSHOEfz8l9RtE1KZgFH?=
- =?us-ascii?Q?2IQ4KoNCEOs7xt5khCf9ps4o1D3AKfQSm1aderIyWaiyZUeG9hU7EYKeUa7Q?=
- =?us-ascii?Q?ojqnjKB8UZgHn4r6WzvMwO3QQZjN4wM3t3dijC9bR8AhAzm/sGrhGijwBxaL?=
- =?us-ascii?Q?W77oeS8A5tC+GWu7hWeC5kWsN2E5yu+hW3hGwMX/rLWn6afMSZ/OIIycy6E3?=
- =?us-ascii?Q?r5/1J/rBXMyg+7vvjjD9BcDoo1ETxsVhI5Fp/5zlWy9ZIeWRT9Ps6Vc8/SPQ?=
- =?us-ascii?Q?q0IB+pNFBi+xdcfuHIEGrlqlwwQLvKI84Tp72BX2ZMaOEHksqOT4ykUItDMe?=
- =?us-ascii?Q?acdOhin9rv+9XIXrLuLrmSuI5LHchMY7w/c1jQTS46YgJ6MTssWos2yIO+wW?=
- =?us-ascii?Q?bLHEMksK4m9oqn3NBzOK8VTK1HTwmwoMGuAR25hsQAotG0qW9p8hU1mRfvuk?=
- =?us-ascii?Q?Acox+2V1ovuv8PuyFj3EZVtzcIiNRnFjHrDpx6BCV3PBsfLmD6JaYmf86HFu?=
- =?us-ascii?Q?rZC5UdYHX2AVb+0CD6nqMG2VNNxUlK2rZeFH7hPHZ7ylsGJ1ropucDmtPjce?=
- =?us-ascii?Q?Rsu5TH+MjBJoCK3rD9APO3SNAB9IQSR2kBTjbXBLfLQDwlnkFFqn4Yshg5mP?=
- =?us-ascii?Q?sCxLjswwz1wqT+yxjjAWF+wX68qSVM5X4WfWGlMMiyEmOLikXUVGFR6ADeyl?=
- =?us-ascii?Q?3qaYweocOBqJjsa8n78BjwLMKrhL+8sC1phi5RwP0406rAI8aIptH7i88/Qu?=
- =?us-ascii?Q?ehzHNcZoEbCzpLMrUXWC1OJIcosmd/g+La6j4lo9H3CYYzawTpf2m6zK2pex?=
- =?us-ascii?Q?UVawJFhthOXPC7CD9dklZyVQnsUUlCJJtwjXPwni6YGx3PBguEpVOw6Z3gfB?=
- =?us-ascii?Q?1Cr3YF3uqf/J1NxBMW7u1QmxFMFvjNjlgAZgrxtExaXqDPPZvfQiznl6jQvH?=
- =?us-ascii?Q?ndzNWWRR1oqqTw25VD9OV+6SHenofARodjGNjzPlLi+YUq88?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a51f7df8-b58a-40cc-1e85-08df4f455dfe
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 00:52:25.8912
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: tPO6gg2hXKR+fVD/VWa2m+pKuP8WBNlcA3/F0np1ZOhzpImggHjZolxo4/aW2pIl
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8648
+Content-Transfer-Encoding: 8bit
 
-Move tsm_report and tsm_mr, along with all their drivers, into
-drivers/attestation. There are no functional changes, but some modules
-are renamed to consistent attestation_* names.
+This is v7 of "ip6_gre: use skb_vlan_inet_prepare() instead of
+pskb_inet_may_pull()", a single patch for net through v6. It is now a
+series for net-next.
 
-This largely just moves drivers/virt/coco/* stuff to drivers/attestation
-and makes some adjustments to have per-arch subdirectories to hold all the
-stuff. virt/coco was OK when this was only going to be used inside
-confidential VMs, but with the new coming needs for bare metal and host
-support under the same umbrella it isn't a good place to build an entire
-subsystem.
+The reviews of v4 to v6 kept finding the same thing from different
+sides: on transmit ip6_gre works out what the frame carries in three
+places, each by its own rule, and making one of them right moved the
+problem to another. I asked about the scope in the v6 thread [1]. This
+is the wider version: the packet is classified once, on entry to
+ndo_start_xmit, and the result is passed down, to ip6_tnl_xmit() as
+well.
 
-The attestation subsystem is intended to support drivers for all Roots of
-Trust (ROTs), both local to the CPU and on-device ROTs accessed through
-SPDM. A well-known example of a ROT is a Trusted Platform Module, though
-many different specifications for much simpler ROTs now exist.
+The whole series grew out of Eric's original patch (v1 to v3 below).
+Patch 3 still fixes the mismatch that patch fixed, at the same two call
+sites, and carries his Suggested-by; the other patches are what testing
+it turned up along the way.
 
-The existing drivers are all for the ROTs integrated into confidential
-VMs. AMD, Intel and ARM each have an attestation ROT linked to their
-respective implementations.
+The series targets net-next because it reworks the transmit path and
+changes the exported ip6_tnl_xmit() interface to fix these long-standing
+bugs together.
 
-A following set of drivers, like ARM FIRME, will start to bring in non-TPM
-ROTs on bare metal systems. The kernel SPDM implementation will also live
-here and use the upcoming enhanced uAPI.
+Patches 1 and 2 are about erspan_build_header() and
+erspan_build_header_v2(), shared by erspan and ip6erspan:
 
-Eventually we hope to provide a kernel multiplexer so that in-kernel
-users, like IMA, can access any attestation measurement register instead
-of being hardwired to use only the TPM.
+ - patch 1 bounds the VLAN tag read, which does not check that the
+   frame is long enough (syzbot report);
+ - patch 2 takes the TOS for the COS field as IPv4 or IPv6 by the
+   frame's own protocol rather than by the tunnel family, with bounded
+   reads.
 
-Several reorganization and cleanup passes will be needed after this to
-turn it into a well-formed subsystem.
+Patch 3 is the classification in ip6gre_tunnel_xmit() and
+ip6erspan_tunnel_xmit(): one length check and one answer, read from the
+frame itself when skb->protocol is a VLAN type, and no second parse in
+ip6_tnl_xmit() after the GRE header has been pushed. It closes the
+second syzbot report and makes the hop limit of a VLAN-tagged frame
+inherited on all ip6gretap and ip6erspan devices.
 
-Jason Gunthorpe (4):
-  attestation: Start the new subsystem using tsm_report and mr
-  attestation: Move the ARM Realm Token tsm_report driver
-  attestation: Move Intel TDX Guest tsm_report and mr driver
-  attestation: Move AMD SEV Guest tsm_report driver
+Patch 4 makes ip6erspan use that answer where it went by skb->protocol,
+so that a tagged frame gets its traffic class inherited as well.
 
- .../sysfs-devices-virtual-misc-tdx_guest      |  2 +-
- Documentation/driver-api/attestation.rst      | 36 +++++++++++++++++++
- Documentation/driver-api/coco/index.rst       | 10 ------
- .../driver-api/coco/measurement-registers.rst | 12 -------
- Documentation/driver-api/index.rst            |  2 +-
- MAINTAINERS                                   |  5 ++-
- arch/x86/coco/tdx/tdx.c                       |  8 ++---
- drivers/Kconfig                               |  2 ++
- drivers/Makefile                              |  2 ++
- drivers/attestation/Kconfig                   | 23 ++++++++++++
- drivers/attestation/Makefile                  |  9 +++++
- drivers/attestation/amd/Kconfig               | 15 ++++++++
- drivers/attestation/amd/Makefile              |  4 +++
- .../sev-guest => attestation/amd}/sev-guest.c |  2 +-
- drivers/attestation/arm/Kconfig               | 12 +++++++
- drivers/attestation/arm/Makefile              |  4 +++
- .../main.c => attestation/arm/cca-guest.c}    |  2 +-
- drivers/attestation/intel/Kconfig             | 13 +++++++
- drivers/attestation/intel/Makefile            |  4 +++
- .../intel}/tdx-guest.c                        |  4 +--
- .../{virt/coco/guest => attestation}/tsm-mr.c |  0
- .../report.c => attestation/tsm-report.c}     |  0
- drivers/virt/coco/Kconfig                     |  8 -----
- drivers/virt/coco/Makefile                    |  4 ---
- drivers/virt/coco/arm-cca-guest/Kconfig       | 11 ------
- drivers/virt/coco/arm-cca-guest/Makefile      |  4 ---
- drivers/virt/coco/guest/Kconfig               | 16 ---------
- drivers/virt/coco/guest/Makefile              |  4 ---
- drivers/virt/coco/sev-guest/Kconfig           | 13 -------
- drivers/virt/coco/sev-guest/Makefile          |  2 --
- drivers/virt/coco/tdx-guest/Kconfig           | 12 -------
- drivers/virt/coco/tdx-guest/Makefile          |  2 --
- samples/Kconfig                               |  3 +-
- tools/testing/selftests/tdx/config            |  2 +-
- 34 files changed, 138 insertions(+), 114 deletions(-)
- create mode 100644 Documentation/driver-api/attestation.rst
- delete mode 100644 Documentation/driver-api/coco/index.rst
- delete mode 100644 Documentation/driver-api/coco/measurement-registers.rst
- create mode 100644 drivers/attestation/Kconfig
- create mode 100644 drivers/attestation/Makefile
- create mode 100644 drivers/attestation/amd/Kconfig
- create mode 100644 drivers/attestation/amd/Makefile
- rename drivers/{virt/coco/sev-guest => attestation/amd}/sev-guest.c (99%)
- create mode 100644 drivers/attestation/arm/Kconfig
- create mode 100644 drivers/attestation/arm/Makefile
- rename drivers/{virt/coco/arm-cca-guest/main.c => attestation/arm/cca-guest.c} (99%)
- create mode 100644 drivers/attestation/intel/Kconfig
- create mode 100644 drivers/attestation/intel/Makefile
- rename drivers/{virt/coco/tdx-guest => attestation/intel}/tdx-guest.c (99%)
- rename drivers/{virt/coco/guest => attestation}/tsm-mr.c (100%)
- rename drivers/{virt/coco/guest/report.c => attestation/tsm-report.c} (100%)
- delete mode 100644 drivers/virt/coco/arm-cca-guest/Kconfig
- delete mode 100644 drivers/virt/coco/arm-cca-guest/Makefile
- delete mode 100644 drivers/virt/coco/guest/Kconfig
- delete mode 100644 drivers/virt/coco/guest/Makefile
- delete mode 100644 drivers/virt/coco/sev-guest/Kconfig
- delete mode 100644 drivers/virt/coco/sev-guest/Makefile
- delete mode 100644 drivers/virt/coco/tdx-guest/Kconfig
- delete mode 100644 drivers/virt/coco/tdx-guest/Makefile
+Patch 5 adds a selftest for the inherited hop limit and traffic class
+and for the ERSPAN COS, with and without a VLAN tag.
+
+The erspan patches and the ip6_gre ones are in one series because they
+are about the same frames on the same transmit path.
+
+Not in this series, for follow-ups:
+
+ - the IPv4 side: gre_tap_xmit() and erspan_xmit() have the same
+   mismatch between the check and the parsing, and ip_tunnel_xmit() and
+   ip_md_tunnel_xmit() the same parse after the push;
+ - ip_tunnel_rcv(), which sets the network header of a tagged frame on
+   the tag;
+ - an ip6gre device with ip6gre_header_ops takes the outer destination
+   from the packet in __gre6_xmit() without a length check;
+ - vxlan and geneve call skb_vlan_inet_prepare() on transmit for every
+   skb, which sets the network header on the VLAN tag for a frame that
+   comes from a VLAN device with reorder_hdr off.
+
+This series was developed with LLM-based coding assistants (Claude Code
+and Codex). They were used to write and revise the code and the changelogs,
+to build and test the series in virtme-ng, and to review it before posting
+with a local run of the Sashiko review prompts. I have reviewed every
+change and every text and take responsibility for them.
+
+Testing on net-next 5eb53a1fbf80, which includes the tunnel drop-reason
+series, was repeated for both the base and this series in virtme-ng:
+
+ - the new selftest passes all 24 checks with the series; 10 fail on
+   the base;
+ - 16 existing networking selftest scripts pass on both, including
+   all 72 l2_tos_ttl_inherit checks;
+ - 264 functional scenarios per kernel reproduce the earlier results,
+   covering frame layouts, COS, mac_len and reorder_hdr;
+ - KMSAN probes cover 61 scenarios per kernel. With the series, only
+   the known IPv4 gretap short-frame case outside its scope still
+   reports an error. Both KMSAN builds needed the same test-only
+   objtool workaround in mm/Makefile and emitted a return-thunk warning
+   at boot, before the networking tests;
+ - all five intermediate commits build, including W=1 checks of the
+   affected networking objects. With CONFIG_INET=n, cls_flower.o builds
+   at every step and the final kernel builds as well.
+
+The series was then rebased onto net-next 16f67342f619. The normal-kernel
+selftests, the 264-scenario functional matrix, the intermediate builds
+and the CONFIG_INET=n checks were repeated there with the same results.
+The KMSAN results above are from 5eb53a1fbf80; KMSAN was not rerun after
+this rebase.
+
+Patch 2 retains the existing DSCP-to-COS mapping. For a VLAN protocol,
+it uses the version nibble at the network header as a heuristic for IP;
+this can also match a non-IP payload such as an MPLS label. Its COS is
+not guaranteed to be zero or unchanged from the old implementation.
+General non-IP classification and a new COS policy based on VLAN PCP,
+MPLS TC or skb->priority are outside this series.
+
+After changing patch 2 to read named IP header fields, I rebuilt patch 2
+and the full series, including CONFIG_INET=n, and reran the new selftest,
+gre_gso and the 52-case COS matrix. The full regression and KMSAN runs
+described above predate that cleanup.
+
+Changes since v6:
+ - a series for net-next instead of one patch for net;
+ - skb_vlan_inet_prepare() is not used any more. The review of v6
+   pointed out that it also moves a network header that is correct: a
+   VLAN device with reorder_hdr off leaves the tag in the frame and
+   skb->protocol as the inner protocol, and for a frame mirrored from
+   it v6 took the hop limit and the traffic class from the tag. Now the
+   frame is only looked into when skb->protocol is a VLAN type, and the
+   network header is only set when the tags lead to IPv4 or IPv6;
+ - the payload type behind the tags is read from the frame, from the
+   EtherType at offset 12, not from a depth given by skb->mac_len;
+ - ip6_tnl_xmit() gets the payload protocol from its caller instead of
+   parsing the packet after the GRE header has been pushed. This was
+   listed as a follow-up in v6;
+ - the two erspan_build_header() fixes, listed as a follow-up in v6,
+   come first as patches 1 and 2;
+ - new: ip6erspan uses the classified protocol (patch 4) and a selftest
+   (patch 5);
+ - the subject of the main patch says what it does now.
+
+[1] https://lore.kernel.org/netdev/20261014005308.1606362-1-littlesmilingcloud@gmail.com/
+
+v6: https://lore.kernel.org/netdev/20261008012554.202925-1-littlesmilingcloud@gmail.com/
+v5: https://lore.kernel.org/netdev/20261005231414.932997-1-littlesmilingcloud@gmail.com/
+v4: https://lore.kernel.org/netdev/20261004145205.226974-1-littlesmilingcloud@gmail.com/
+v3: https://lore.kernel.org/netdev/20260119112512.28196-1-fw@strlen.de/
+v2: https://lore.kernel.org/netdev/20260106144529.1424886-1-edumazet@google.com/
+v1: https://lore.kernel.org/netdev/20260105100330.2258612-1-edumazet@google.com/
+
+Anton Danilov (5):
+  erspan: bound the VLAN tag read in erspan_build_header{,_v2}()
+  erspan: take the COS from the mirrored frame, not from the tunnel
+    family
+  ip6_gre: classify the inner packet once on transmit
+  ip6_gre: go by the inner protocol behind VLAN tags in ip6erspan
+  selftests: net: add a test for ip6gretap and ip6erspan with VLAN tags
+
+ include/net/erspan.h                          |  68 +++++--
+ include/net/ip6_tunnel.h                      |   3 +-
+ net/ipv4/ip_gre.c                             |  13 +-
+ net/ipv6/ip6_gre.c                            |  95 +++++++---
+ net/ipv6/ip6_tunnel.c                         |  11 +-
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../selftests/net/ip6_gre_vlan_inherit.sh     | 172 ++++++++++++++++++
+ 7 files changed, 308 insertions(+), 55 deletions(-)
+ create mode 100755 tools/testing/selftests/net/ip6_gre_vlan_inherit.sh
 
 
-base-commit: 08b2d931027c237d749c934bcad406a79818123b
+base-commit: 16f67342f6192f04fec94fa0c7a3ba03e7a24578
 -- 
-2.43.0
+2.47.3
 
