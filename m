@@ -1,100 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796159195;
-	b=RmsTHJkn9OoaXhDOhfB+dGEQ2jhAP9xrqGLlZD3c8oPYLK00vJqF0ea7DYms8oVZUGNb
-	 pWdQAZAbnpuMWV23DkMumJNItYZIDr9c5/ycw6bRp6+ZigQt8Dj5Eiz6C+bmtJKHu2Vra
-	 +1sgTIfS/cHf2TvCXnSuCMRoKBcjp9U8oP7DtHKczhO9AIFOk63oMu5oX7QGOoWgN/2aN
-	 XwP2mW8jVofjV8mgxODumo2xBBB369zfzH076infHcBcAsW3dQ5v4Q9IAdoADC0OS9Lbr
-	 DqRM7+Dd8n1SiOaM3PYUJAsqWa3JkP5v6Y4SuoA9m6nB+I5IQerAaecfDFiRx9xMZXA==
+	t=1796160004;
+	b=3ZHw8NTzDtwW9ueoF0ErfoWoMAQsVKeq4Nb2kP+kWJfxxUaqBQQi76LFqPbPbySgfb2O
+	 wKa9/SRtEzp5pjhI49nr05Y4pFtqqQjhBmKE+33VpCd1wd5CLLAynb9sS4oPTu0Pp/i6W
+	 FA7gU6+PfGjoVwSGu1XsAgSzIpMN30zwvf6wNC6o5+q62sjdipG/K6vH9j/6pgYAb1QRd
+	 akPIoBq5toAiVNYDtxeZiA+KtpeWuR24ovAaS5oZ3H/winxMAmUCSAnq1lSOqp2+hx2IH
+	 /S+B3A69v5VrJm1LGAa70ZuWhRnG8UdbEFNDLjDUBskvdXPX+86j/rSg9oKhtXoYNQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796159195;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=XWt7YIV33luiUMx25XePIlFpu7NbQ4SVr22t2kzX8rQ=;
-	b=x2y/+lCWUadQ1j7KN7pPrxSIg7WQCqVjXlxWyzyrzpE5kb4XyKuB3zlVxCCSsM6oNdTc
-	 Y0IMEaHiRWxKR7zlkXgi0rIpYbvrhb7Cm2EV4PId4Tdiw+axp96dti/6Qglceu9wWpOqP
-	 PU+69wDyNHmHLaCxBeZKxy+PqsDDvYpm92yM5ZktKpm+NzZ8SbD9AsBwFXUARofNgWWvr
-	 BhzLN4Vf1YabMk+GrOKShsFHeD5U7HLj5OGvA1JyQKXtZOJvdLkcXUbf7Lh55nZOnTum0
-	 YnfdPNzc1ElpGG/SEAoLtOHnheEIjiZqALPA/0l4bWJHSeSCHUrttn3iOCZbaRaC+Kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796160004;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bvFCxj8hEHBOhzSINksUWrjDXmRKqNn0gcUYV9Mg13Q=;
+	b=NC46MdBtqeWE4hGkT48YfgNBcgsEoldxvp+YeM1djuk0SNucU8ZPWQYuIMcmwZYNc3y0
+	 UUdH7JpC8tSE5/V9DRrG72jBcWCbC3JbpbxkR0/xAEEz0zmwCPYq/2la3/XK9nqi0ZnI9
+	 Ng8VEDSokGlhhS1Bj9XT2iw7QSTmOG5Jqu9jaANU4JnM2SDkIKvekhYLRW01iVq8Int9r
+	 ca6kiUlbXEtkgGKYotOsOSbNB9uJ43uCNpNR3HYRf/fUbcIVqcQobllLcqFqhEMuXjO3z
+	 gy15GbOrJojefS6XCdeE6uQUVAi8UqZWod/d5fpYckSGWl+w2pNQbLupCKPGmdhQW5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FiYXbY6L;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JUiKbjZB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79BA0606A320;
-	Tue,  1 Dec 2026 21:06:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79BA0606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BD01F606A31A;
+	Tue,  1 Dec 2026 21:20:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FiYXbY6L
-Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
-	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B1J0VnF1580431;
-	Tue, 1 Dec 2026 13:05:57 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=XWt7YIV33lu
-	iUMx25XePIlFpu7NbQ4SVr22t2kzX8rQ=; b=FiYXbY6LU8uJG2KMTlePOsslw8Q
-	pwFwBACVWR1xoHsZJgdmiF8TFxvsgVYT5nouP8D1VX78r64uRpzqtkFw2XanmcH7
-	H7GIHQbT3Qx3Lzt+QBjE0LL9DIFF9HBjNcaaCcQrlfKST7Hotq9bUlVqrnN3fqsH
-	oo4Vy+KytB3AeD2omK3pcULo0t0HMuMoO2p1VYfxPWVQ7ZAEqHIomNrsjKIAjVAn
-	AH+8Yn7SlaM1baVHtmKUGXXtVtE3WiBLJ5yXW4bFNzJLUxP405qIMUq4bXdxPri0
-	oEqyP6ywInQOgr+4jZQ5UMwuEvESRQCcYjkoY44CR0vYFunGm4fT3sFy3/Q==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by m0001303.ppops.net (PPS) with ESMTPS id 4j9s4uwp1m-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Tue, 01 Dec 2026 13:05:57 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1b::30) by mail.thefacebook.com
- (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Tue, 1 Dec
- 2026 21:05:56 +0000
-Date: Tue, 1 Dec 2026 13:05:55 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>,
-        Simon Horman <horms@kernel.org>, Jonathan Corbet
-	<corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Stefan Hajnoczi
-	<stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang
-	<jasowangio@gmail.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        Eugenio
- =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>,
-        Willem de Bruijn <willemb@google.com>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
- the g2h device to a netns
-Message-ID: <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
- <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JUiKbjZB
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CF2961F000C1;
+	Tue,  1 Dec 2026 21:20:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796160004;
+	bh=bvFCxj8hEHBOhzSINksUWrjDXmRKqNn0gcUYV9Mg13Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JUiKbjZBBHY0kegg/FnC/TfvpOOcmNCEXeQDKqAZnOlv5xtKLQNdmTiCINB3QixDh
+	 QjEly0Oc3TVKGOD3V7tFWXjKUQw5nW9U5uizbZJQxls7g6FPCXHp5lDhfhGe5VbMVL
+	 e3gRhaWaavywqeqoCpfZhzXcGsOoRnfXsl55G5NqLzk7AZhpgJPFuLZkJgaTaUfZ1l
+	 +jpD6/SgfD1Cb2+smkjNO+/trHK1bsfpXCGn0mtBPvI3X/zzKmT7/Jj0IEm1g6I/uC
+	 nwMi4rY1NkKEa+ok9lK5GyMOSSIgkTeG35ZV9dgr7TwA/jpcv8lRXOsu8bko2cXSSR
+	 roUyTR6bdT4kw==
+Date: Tue, 1 Dec 2026 23:20:00 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
+Message-ID: <aw86AMDZZdPft3m3@kernel.org>
+References: <20261201031002.593830-1-jarkko@kernel.org>
+ <20261201031002.593830-30-jarkko@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,129 +117,51 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
-X-Proofpoint-ORIG-GUID: 9hx1omB7yETg2D6eHBwC9bzymyjCudxC
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA4NCBTYWx0ZWRfX7yN86C1K3jtI
- lk7hWPJoPvfoTTvld6u7dspsPK2RJ2unOsA62KYrQ6nMeOrrpnpHSpOnvQ5jk0SLgD/U6+LP+1R
- 4vlwN2pizrN5X2ss6X9yUW4wsVRO5pKATRRRDLZwtUjhJi8i7E497/d3SlnuukkgoGAsVEb4Cem
- GFfANzbKiDsracPNGLwJ41+KJjPnzc9HU9TEpZjjBzIelmZpLPE2Phl5Dr2F7PoPzbQXB2NW1Ap
- QrfvaHwhgbsbT4/QCwZ9BJVA/XRAkzB5R1cPG83H+JaZ/7GoA+IxIpQnZomuV3EaGWy7Pyp5aY/
- LDnrSz2vBPGftDWZImXI8uEvttPYUeqvRRSv8I9IF0V+ED/YlMy8LfJqELQZJ1uq9Qgh86LaDPH
- oCEEvN3IoPppilVtU8UEYul4mUcScBHqdTdOqilKp275wJTCtR4p9sYuCYF6oNF1hlLVKeiZBxl
- lq6r0eXGZxS2kOERAjA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA4NCBTYWx0ZWRfXyhcZw4AjvPhP
- IluvJ1bP1WdFB9ANvRBZJ9CjGVdvNO5te5KN8GLCKlZSvLpmp+UnKx4W7c+d8KWTLwxqDlZRHzw
- iJCSpj9Xhso+29YBqWsCJ0Jb5lk06zw=
-X-Authority-Analysis: v=2.4 cv=c+w+0h9l c=1 sm=1 tr=0 ts=6b0f36b5 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=_78whYxrdx1mplLwxq1U:22 a=xJ5ZKgryoKWtXFi_b2kA:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-GUID: 9hx1omB7yETg2D6eHBwC9bzymyjCudxC
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_04,2026-12-01_01,2025-10-01_01
+In-Reply-To: <20261201031002.593830-30-jarkko@kernel.org>
 
-On Tue, Dec 01, 2026 at 05:19:31PM +0100, Michal Luczaj wrote:
-> On 12/1/26 02:06, Bobby Eshleman wrote:
-> > +/* Reset @sk if it can no longer reach the g2h device, as an unplug of the
-> > + * device does (see virtio_vsock_reset_sock()).
-> > + */
-> > +static void vsock_g2h_reset_unreachable_sk(struct sock *sk)
-> > +{
-> > +	if (sk->sk_state == TCP_CLOSE || vsock_g2h_reachable_sk(vsock_sk(sk)))
-> > +		return;
-> > +
-> > +	sk->sk_state = TCP_CLOSE;
-> > +	sk->sk_err = ECONNRESET;
-> > +	sk_error_report(sk);
-> > +}
+On Tue, Dec 01, 2026 at 05:10:01AM +0200, Jarkko Sakkinen wrote:
+> Record maintainership and mailing list routing for nsexecs across
+> their uAPI headers, core implementation, documentation, and selftests.
 > 
-> ...
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> ---
+>  MAINTAINERS | 11 +++++++++++
+>  1 file changed, 11 insertions(+)
 > 
-> > +/* Move the g2h device to @net, which keeps @net alive until the device leaves
-> > + * again. Returns -ENODEV if no g2h transport is loaded, -EOPNOTSUPP if the
-> > + * loaded one cannot be moved, and -EADDRINUSE if a guest in @net already uses
-> > + * the device's CID.
-> > + */
-> > +static int vsock_g2h_net_assign(struct net *net, struct sk_buff *msg,
-> > +				struct genl_info *info)
-> > +{
-> > +	struct netlink_ext_ack *extack = info->extack;
-> > +	netns_tracker old_tracker;
-> > +	struct net *old;
-> > +	int ret;
-> > +
-> > +	mutex_lock(&vsock_register_mutex);
-> > +
-> > +	ret = -ENODEV;
-> > +	if (!transport_g2h) {
-> > +		NL_SET_ERR_MSG(extack, "no guest-to-host transport is loaded");
-> > +		goto unlock;
-> > +	}
-> > +
-> > +	ret = -EOPNOTSUPP;
-> > +	if (!vsock_net_assignable(transport_g2h)) {
-> > +		NL_SET_ERR_MSG(extack,
-> > +			       "the loaded guest-to-host transport does not support namespace assignment");
-> > +		goto unlock;
-> > +	}
-> > +
-> > +	if (transport_h2g && !transport_h2g->has_remote_cid) {
-> > +		NL_SET_ERR_MSG(extack,
-> > +			       "the loaded host-to-guest transport cannot check the device's CID");
-> > +		goto unlock;
-> > +	}
-> > +
-> > +	ret = -EADDRINUSE;
-> > +	if (transport_h2g &&
-> > +	    transport_h2g->has_remote_cid(net,
-> > +					  transport_g2h->get_local_cid())) {
-> > +		NL_SET_ERR_MSG(extack,
-> > +			       "a guest in the target namespace already uses the device's CID");
-> > +		goto unlock;
-> > +	}
-> > +
-> > +	ret = vsock_nl_dev_netns_fill(msg, info, net);
-> > +	if (ret)
-> > +		goto unlock;
-> > +
-> > +	ret = genlmsg_reply(msg, info);
-> > +	msg = NULL;
-> > +	if (ret)
-> > +		goto unlock;
-> > +
-> > +	old = vsock_g2h_net_swap(net, &old_tracker);
-> > +
-> > +	/* See vsock_maybe_set_connected() comment about synchronizing with
-> > +	 * connecting sockets.
-> > +	 */
-> > +	vsock_for_each_connected_socket(transport_g2h,
-> > +					vsock_g2h_reset_unreachable_sk);
-> > +
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index c72a281a8167..9a856e611796 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -19976,6 +19976,17 @@ S:	Maintained
+>  F:	Documentation/core-api/symbol-namespaces.rst
+>  F:	scripts/nsdeps
+>  
+> +NSEXEC
+> +M:	David Howells <dhowells@redhat.com>
+> +M:	Jarkko Sakkinen <jarkko@kernel.org>
+> +L:	linux-fsdevel@vger.kernel.org
+> +S:	Maintained
+> +F:	Documentation/userspace-api/nsexec.rst
+> +F:	include/linux/nsexec.h
+> +F:	include/uapi/linux/nsexec.h
+> +F:	kernel/nsexec.c
+> +F:	tools/testing/selftests/nsexec/
+> +
+>  NTB AMD DRIVER
+>  M:	Basavaraj Natikar <Basavaraj.Natikar@amd.com>
+>  M:	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+> -- 
+> 2.47.3
 > 
-> Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
-> hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
-> fix all those lockless transport resets. With this version, instead, we're
-> introducing more lockless socket state writes.
 > 
-> thanks,
-> Michal
 
-I definitely agree with that goal. But since the lockless resets are a
-broader vsock issue (virtio_vsock_reset_sock(),
-vhost_vsock_reset_orphans(), vmci_transport_handle_detach()), I'd like
-to treat them as pre-existing for this series and fix socket state
-handling across vsock in follow-up patches.
+This is a technicality; not a goal - as Claude likes to phrase arguments
+at social media.
 
-Long term I agree with using lock_sock(), but in this series AFAICT it
-mostly just prevents an inconsistent state that doesn't affect the user
-much (mid-sweep RX RST resulting in TCP_CLOSING instead of TCP_CLOSE, w/
-ECONNRESET). I'm just not sure I see a big enough win to justify the
-extra complexity of iterator functions, the extra mutex, etc...
-(additional ~75 lines of code) for this series in particular.
+I.e., I have no opinion on this at all and any possible outcome is an
+acceptable outcome on this patch. I'm ready to help but I'm also ready
+to give space (N/R/M is I guess the tristate here).
 
-Best,
-Bobby
+Br,i Jarkko
