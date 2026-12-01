@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141967;
-	b=bhv/SkJ1vaLpCrjS7a1QJtH+V07ft9Y3ch5PEVvrSzjfnLFlfTC/je3DMnMzv/jUUxpI
-	 vpSI4JFiayC23n86mlvjceqoO2YifgquKAWtMACfInciKf9i79DKWMTH+mbit6S7Rw992
-	 vGl+UceIGF1mOBlNE+3A/JhGOm3nG1pf7TCA8LJ715YoKZg6OuSf0q5uBFg+8Vj0yBJuL
-	 bAG9PrPn1OkepHBSseRd7lbIzOp+D61H/R6oH6LwsqKd7INs02vxLqBlpLe2K2j0ZhrpI
-	 IDAI58ki4pbekw7Xm7sOtuVqTbsTu+nVYvkmF1z5TvRd2XnF11mtXG52dwRba/aBzEA==
+	t=1796141975;
+	b=JZZA4cwpmmx2BkLpMrtY2ZZZf1yThjuwNnQhsBmnsnOasxoG0HcEe8rn4BH9KtUzFZu3
+	 1ARSquITRxBpAusY+2tdXLjjrUUlEpjfiNn5PK7T7/u/Ajx/eouOQIPXsE3ajZ8s620Is
+	 HKz45AfKYSXGv+j8Sr8wV2FMmt4/gangSm3mS7qRYS0ajhiiau5h3xEtrRt60a0eeShtT
+	 myFkIsy13wZ3VsLPmHIsCDlu0yRp5gS805jKA38dEY3OzGEAaTSvCGfiFfzosD+yM7Rh2
+	 L++atr+beHV4fr2vFTYtj/pBLywlGJ09+M2s255f2fmBAtJWnJwBgKSD6wojR52X+EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141975;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OzIpUZn4cyLlFSKnX4ccJHsDerwMA+iGH6e8GIKjVDU=;
-	b=HjlTD+DonNphVgEPjkywnOpPC6JD7UpM0CMwZfEhTu58LLsdz0HnBRkNmo+AXHdbyn2X
-	 rx9fQixv+Bd8vdhFehENeiuw+qr+lTd19O9MeqGrdvEVsjkE2BXtT/ja660vDybFB9SPS
-	 PBCuLMnwGu6Jmk2U5wawZ/clM2MaKkLdrTLN1Ci/AgNUAiO0MF79KwGGFyhbpOgpw+hTR
-	 sKb9YvWvBjBIEslmCTPYrFkUMDpghXro1HTHyXHkZJq9th4aCGvQ/vG7KLWkZ23tBhgUU
-	 UYjopTbWjKulTSdLfGWdpratVwY4BNAcQtfc7uw858I4W98opzASklfdR3j2Qei/Y0g==
+	bh=zfbF8XOHVEEmNbEx+zQxz2+snpXlu+NP67M3R/C4gDU=;
+	b=i/I/AoGVY/89HhB/M+fM3LMUtkfSVokD4j3BET4E3nXPAMgmvC0KAB6dliUTscctWUSl
+	 dXQObGcNi0E1SAowhmhwpVYPQpYwqiXhjqN7s2KW3R48UpxnKA0hS7AhdXCXKAmFVVlSU
+	 GD8Rqzp0TJESkDb/D44r9n4hdb4lbcU3Q9tUcPw6YvL4RMIfGzaoTwDYTFulnw9X7k/ht
+	 HCWiDnBjnxVUBA9JQCtt3p0AQUExjDvNj70TT+R5pIu9wFmq83s3oFuGUODfMXgRxzz/z
+	 TjWDkeacvI9vD90svl8oZwRA0halvzG2k/fzez7Pb1/HWO86NR7ogFW/1q07WrrHyyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FRf0dbrf;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mB3be0lM;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77329606B96E
-	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 16:19:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77329606B96E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B86BF60A381E
+	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 16:19:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B86BF60A381E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FRf0dbrf
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-385c497bf94so1023407eec.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 08:19:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mB3be0lM
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3866a784546so16709936eec.0
+        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 08:19:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796141967; x=1796746767; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796141974; x=1796746774; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OzIpUZn4cyLlFSKnX4ccJHsDerwMA+iGH6e8GIKjVDU=;
-        b=FRf0dbrfFQtN8Ln6m5zrUGQTSv6JwSqXRiQIGXopfFyoybd9/lFKxIVdMbZ5QIyGtn
-         8o4ki1y/FEmghI9U+OhRoiPjGSIb7cDuwOYJeAsy417a+tBfRVNbVqLaLHxXss8ajBpJ
-         f4isHX8iwxwEXFMg0Zsu4f1XPouHkaByx5UxZvYeSt36nXZFnEPpi7TKlneb1OO524Bz
-         2ved1lH0SimE9TRCK7JXoPV4dZ2SiWsUeKGiWj2rqZqHoUtnIQJRjviqfaJD3wGbrx30
-         U7V8eyOCz91WafanGYPvRatLKBLMPLXCMbi6L1DYjIVX1elUYUWzkM2sf8MyHGJTolNl
-         5axg==
+        bh=zfbF8XOHVEEmNbEx+zQxz2+snpXlu+NP67M3R/C4gDU=;
+        b=mB3be0lMU0XMDcHjpLSiwSU82+uqesHfxkwDZfqQ7/vDD4XRwOtqhDYBxdAxnJ1qoN
+         aGxqwG7VYSpPxCndyxVqOjxlqQaC5CckZQ0Ln3pgm6IRjEtpMJXjJ8Pzn4i8ZcXMx+DH
+         HKlp7uPqqDr30TWukh/lm0z4jFb44ejqw5uD8s6QQ/0LAU29CuR+pC6zF2+unZWfdCPh
+         UKVzjjbkoZd+TmZ1zfendvngQYV9bn/vDKxmvmmXYhmJJ6hErQKUsd7ZknDyNMHwDKNN
+         iH1rUQYIJAo9bZ5TWz7hiFyhuakoWrlk8F9F6qEX3zhdx5aIm6tbzGBFYFpBYQtP8ugK
+         UTJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141967; x=1796746767;
+        d=1e100.net; s=20260707; t=1796141974; x=1796746774;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OzIpUZn4cyLlFSKnX4ccJHsDerwMA+iGH6e8GIKjVDU=;
-        b=tOf+eSNuEdpcBr7ycD/7SUdImL2sEQXPrLnxf4zQOQWGNCJL4ZpX8z6vJKUbyIVYux
-         jLvQDfgc9vzYtR155NIOJ5q2N/zblur2wYQP4tCdIGh+0SG5iIP+z5B/t9t/MF8QuSzT
-         +I2VycwUGeyVAsIU3Fj4v9P0y2Pd5G8Hfd/Ba2aBg0jER3dCgQXL7iLZLJjj/drrLglV
-         VKkTZEf1uEc06RSDr2q9Uq8w11Un0tlrrtdB8dyCwpdECay4WmWJFemhFyK0H6QpTYVf
-         ei6nj4zUr1k1Ho3GcCBY7QGODO0Aili0r5Qgv/LrbJrmucXoAoRTaXwyzruXdDqvDDm7
-         4VOA==
-X-Forwarded-Encrypted: i=1; AL+hErG9YdBMsqIldSBU/snDBB5HWTbG7n/UWLsDiEtP+x9OjbP01Qg85x5ugF5JzHjWck1uEAdi+x3ubY5c/DTMr/w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+LzekdS/VXXo2qlEIRQq29314XEPaoZRjps9x1R42uECHYnESI
-	IC6mxhw+18z8nMpTCrMo3rAzQ6DUxCoRwmbCJkSdTBxy2ERL8upU4wPm
-X-Gm-Gg: AZFdTZfpc2fSs67LAdwG+ytiBR8QA6HRMSbyQyr7Q4HoUsvGdjAQ0+otOYkBDXnaGDt
-	pPhTp1/2y09g1Ygxz6zLS9+/wIxh94JuqzdKaGKERGRslf8IJNnT0zzy5uNfrqaIzxep7mR7E+j
-	JZuj6Up5mzWxYBCrjTemZ8CHk8AjTDzRjkhREA7Ghj8aBqMncwIEAzgAAxVw9s30dZSU/X5Oj0I
-	2sBStaSHucXfChGFdjwqX1TU+FIUNqmrP89NfGP6IMpfyADki02uv8iOZqT43sWmZ5T3vMHxXEl
-	DNibJyz8SDugj1ag29XocMKa7eWvg8YkWzMpTGJBgJwP3gPH3qb1R2LpsBKeF9ekHo168p2BlH9
-	nR1mcH/wK1CAttgA+ZWD0h/OTT6J6jGy9iY9ZPbXWGoQ3hTQho++zMQbEcCL6IWKSaktyhwnbIp
-	5VKVWzxELCKPu4RIInqJrbVBsSrOh2Xt6BnPdyQXVzFEgEKDbRynCMaS5NTfc4suW3g2zNGf7KR
-	5/8ClRmiAw2R8t24oal6ZEbmBLFZldrcvhHY0p5QXw+fHPWA+P8ulWatVPpzhpYwRgdkBW6PlCs
-	yiV8bZdcCrZUUEbfZZwSBQUGdQcUBZ1hjX8YYi8T1vcbwbjj36lxSyginLn7EKUdEUy/4F+q/kp
-	3jcaIYzM=
-X-Received: by 2002:a05:7300:d0af:b0:386:a3fe:4503 with SMTP id 5a478bee46e88-386a3fe46b5mr29147200eec.41.1796141965956;
-        Tue, 01 Dec 2026 08:19:25 -0800 (PST)
+        bh=zfbF8XOHVEEmNbEx+zQxz2+snpXlu+NP67M3R/C4gDU=;
+        b=FIeSqAdOT1vrvyZHJ+KnbkuKfEKBOSPS8uMV3kKdcwgF4MWNWagOZyqAMk7CBE7Ho0
+         WxrMOG1jIpQyOHVU6S9VGVl742L7yyqm+CZa+ibKpVpSk2hB4Qs6tKYuzmOOxDFZRobY
+         xT3q7yXaQfbdl1MJvDGqdNAT9gG3JyuIsOlbzX1Ksr+yAcGiY9/Jx3k1lk3ATh+UdOED
+         fYPFsVQDUKdrx8LCpVOI/B/0zNCagbQaXRf/bluhKQX5PABbH+EDtV8EeqX2LPPFUdBz
+         /a6SvOv/YpwTqKl7UlTiSPRYHPizZtuUdCUZC+93rsnPAnQMMQoKBxsJuQnuWTqszJYj
+         Z2XQ==
+X-Forwarded-Encrypted: i=1; AL+hErFPo1m4z29GqVeSQGJcqpUabyK4y/yS5fmjYN/sl8J6M9GXBAb5yHuwKgUHTY7QzGD/T8dLhA3Hpl5F0LJRfA4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3ejKqmQHQUiSosp6D839A1Rkecrpy4jry9RJPari6FLF7ciOR
+	CGAtxeaznlFwMM0i4tNITbV3hoDf00SXYK4YcGlZnMGJd0Y8ysGJ/d7f
+X-Gm-Gg: AZFdTZcJHGb1t/MRgPdmqK/mkO4oDj+3rRuhA8lr2DKQazlSTsNO1BYbn8DWupFgdD+
+	hsigtPvECKU5kakGpvmGOqx6GjXEkGj8ylJ8NUtKxfVUb7cCL7ozYx+HVa4bt4RcMwSFKx8FY86
+	YIhBW6AZzNJtQa+KShBCUu/kWYc4AYqpgq+i7qQTvvsAwVTqjbzG5ceiAFNOG9tksSxtPqbPE4E
+	wlMJ3jqqraNAGMrZSx373SUrzVumpSsgTvBDr8lVDw6Cf3ZBszQwujDRe0DlrkmzwzNZdseTvIH
+	G9rNMg63VMh/tfpLRmOdMkwSyLZvlfFsfrbmz6KdgovM5vgl4rH02BDb6Dr5Tvx93GyOsdE0XNz
+	ZZof7zDV2K5D+T82N2R9y6u9xZ2xAmyTaPYCiLj+kbOQz02Vz+0olN88DKTPLjle3VVBdiedJkw
+	2V7W0WfOYK8mnszrSwaix69kU6I6EDigb5fHC8GCWg64cUTyljLEUXIoYrtbqNNxajSy2y/C3JR
+	uYtQst0oG0r9BwR82R4r8OyagwXCVNx21uu73BhMAK0O9TuUjikDqiHDaMXjYhPrwWw+BE/wGyN
+	BFBE99DbXRhsIUJPAs/WuRZpS2qY8F4N9EykWP3AiGuS+GMGXbICwXHgUDOO1AG8r1Lj9shM2gR
+	2WgpFC4g=
+X-Received: by 2002:a05:7301:700d:b0:383:600a:4577 with SMTP id 5a478bee46e88-385702565damr39622618eec.23.1796141973282;
+        Tue, 01 Dec 2026 08:19:33 -0800 (PST)
 Received: from kernel.. ([212.87.193.62])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm71632752eec.17.2026.12.01.08.19.19
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm71632752eec.17.2026.12.01.08.19.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:19:25 -0800 (PST)
+        Tue, 01 Dec 2026 08:19:32 -0800 (PST)
 From: Kunwu Chan <kunwu.chan@gmail.com>
 To: paulmck@kernel.org,
 	rcu@vger.kernel.org
@@ -100,9 +100,9 @@ Cc: dwmw2@infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Kunwu Chan <kunwu.chan@gmail.com>
-Subject: [PATCH 07/17] rcutorture: Recognize completed writer waits in console logs
-Date: Wed,  2 Dec 2026 00:18:05 +0800
-Message-ID: <20261201161815.1637481-8-kunwu.chan@gmail.com>
+Subject: [PATCH 08/17] rcutorture: Emit the version with the statistics prefix
+Date: Wed,  2 Dec 2026 00:18:06 +0800
+Message-ID: <20261201161815.1637481-9-kunwu.chan@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201161815.1637481-1-kunwu.chan@gmail.com>
 References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
@@ -117,134 +117,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A slow expedited wait can span multiple statistics intervals
-without advancing ver. Treat changes in wgps as writer progress
-when ver stays constant.
-
-Keep support for ver-only logs and test malformed wgps fields and
-counter wrap.
+The console progress parser matches the suite prefix and ver on the
+same line. Emit both with one printk so that a split continuation
+cannot separate them.
 
 Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
 ---
- .../bin/parse-console-progress-test.sh        | 40 +++++++++++++++++++
- .../selftests/rcutorture/bin/parse-console.sh | 29 ++++++++++++--
- 2 files changed, 66 insertions(+), 3 deletions(-)
+ kernel/rcu/rcutorture.c | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh b/tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh
-index b9603ce04fce..a01d9e6ad94b 100755
---- a/tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh
-+++ b/tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh
-@@ -68,6 +68,29 @@ check legacy-regression fail 'BAD SEQ' < <(stats 107 ''; stats 106 '')
- check legacy-nonnumeric fail 'BAD SEQ' < <(stats 106 ''; stats broken '')
- check legacy-initial-zero fail 'BAD SEQ|GP HANG' < <(stats 0 ''; stats 1 '')
+diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+index 67fc770abc10..397220ed7064 100644
+--- a/kernel/rcu/rcutorture.c
++++ b/kernel/rcu/rcutorture.c
+@@ -3342,16 +3342,15 @@ rcu_torture_stats_print(void)
+ 			break;
+ 	} // Same for "j", for the readers in NMI.
  
-+# Constant version with wait progress.
-+check burst-progress pass < <(stats 106 'wgps: 840' 73.381162; stats 106 'wgps: 845' 78.506285)
-+check first-burst-progress pass < <(stats 0 'wgps: 1'; stats 0 'wgps: 2')
-+check serial-crlf pass < <(
-+	stats 106 'wgps: 840' | sed 's/$/\r/'
-+	stats 106 'wgps: 845' | sed 's/$/\r/'
-+)
-+check burst-stall fail 'GP HANG' < <(stats 106 'wgps: 840'; stats 106 'wgps: 840')
-+check burst-stall-then-recovery fail 'BAD SEQ' < <(
-+	stats 106 'wgps: 840'
-+	stats 106 'wgps: 840'
-+	stats 106 'wgps: 845'
-+)
-+check burst-initial-stall fail 'BAD SEQ|GP HANG' < <(stats 0 'wgps: 0'; stats 1 'wgps: 1')
-+check burst-regression fail 'BAD SEQ' < <(stats 107 'wgps: 840'; stats 106 'wgps: 845')
-+check burst-nonnumeric-version fail 'BAD SEQ' < <(stats 106 'wgps: 840'; stats broken 'wgps: 845')
-+check other-flavor-progress pass < <(stats 106 'wgps: 0'; stats 107 'wgps: 0')
-+check unsigned-wrap pass < <(stats 106 'wgps: 18446744073709551615'; stats 106 'wgps: 0')
-+check unsigned-adjacent pass < <(
-+	stats 106 'wgps: 18446744073709551614'
-+	stats 106 'wgps: 18446744073709551615'
-+)
-+check counter-decrease pass < <(stats 106 'wgps: 845'; stats 106 'wgps: 5')
- check double-adjacent-progress pass < <(stats 9007199254740992 ''; stats 9007199254740993 '')
- check double-adjacent-regression fail 'BAD SEQ' < <(
- 	stats 9007199254740993 ''
-@@ -78,6 +101,23 @@ check large-version-regression fail 'BAD SEQ' < <(
- 	stats 18446744073709551615 'wgps: 1'
- 	stats 18446744073709551614 'wgps: 2'
- )
-+check padded-stall fail 'GP HANG' < <(stats 106 'wgps: 007'; stats 106 'wgps: 7')
-+
-+check missing-first-field fail 'BAD WGPS' < <(stats 106 ''; stats 107 'wgps: 845')
-+check missing-later-field fail 'BAD WGPS' < <(stats 106 'wgps: 840'; stats 107 '')
-+check missing-first-value fail 'BAD WGPS' < <(stats 106 'wgps:'; stats 107 'wgps: 845')
-+check missing-later-value fail 'BAD WGPS' < <(stats 106 'wgps: 840'; stats 107 'wgps:')
-+check malformed-first-value fail 'BAD WGPS' < <(stats 106 'wgps: broken'; stats 107 'wgps: 845')
-+check malformed-later-value fail 'BAD WGPS' < <(stats 106 'wgps: 840'; stats 107 'wgps: broken')
-+check negative-value fail 'BAD WGPS' < <(stats 106 'wgps: 840'; stats 107 'wgps: -1')
-+check decimal-value fail 'BAD WGPS' < <(stats 106 'wgps: 840'; stats 107 'wgps: 845.5')
-+check compact-field fail 'BAD WGPS' < <(stats 106 'wgps: 840'; stats 107 'wgps:845')
-+check duplicate-field fail 'BAD WGPS' < <(stats 106 'wgps: 840'; stats 107 'wgps: 845 wgps: 846')
-+check writer-stall-diagnostic fail 'Writer stall state' < <(
-+	stats 106 'wgps: 840'
-+	stats 106 'wgps: 845'
-+	printf '??? Writer stall state RTWS_EXP_SYNC(4)\n'
-+)
- 
- echo "1..$nchecks"
- test "$nfailed" -eq 0
-diff --git a/tools/testing/selftests/rcutorture/bin/parse-console.sh b/tools/testing/selftests/rcutorture/bin/parse-console.sh
-index d63fa43864ad..9b08a56a4977 100755
---- a/tools/testing/selftests/rcutorture/bin/parse-console.sh
-+++ b/tools/testing/selftests/rcutorture/bin/parse-console.sh
-@@ -82,26 +82,49 @@ then
- 
- 	BEGIN	{
- 		ver = 0;
-+		wgps = 0;
- 		badseq = 0;
- 		}
- 
- 		{
- 		sub(/\r$/, "");
-+		nwgps = 0;
-+		wgps_bad = 0;
-+		for (i = 2; i <= NF; i++) {
-+			if ($i ~ /^wgps:/) {
-+				nwgps++;
-+				newwgps = $(i + 1);
-+				if ($i != "wgps:" || newwgps !~ /^[0-9]+$/)
-+					wgps_bad = 1;
-+			}
-+		}
-+		if (NR == 1)
-+			has_wgps = nwgps != 0;
-+		if (!badwgps && (wgps_bad || nwgps > 1 || has_wgps != (nwgps != 0)))
-+			badwgps = NR;
-+		# A change in wgps also counts, even on wrap.
- 		vcmp = countcmp($1, ver);
--		if (!badseq && ($1 !~ /^[0-9]+$/ || vcmp <= 0)) {
-+		if (!badseq && ($1 !~ /^[0-9]+$/ || vcmp < 0 ||
-+		    (vcmp == 0 && (!has_wgps || countcmp(newwgps, wgps) == 0)))) {
- 			badseqno1 = ver;
- 			badseqno2 = $1;
- 			badseqnr = NR;
-+			badseq_wgps = newwgps;
-+			badseq_has_wgps = has_wgps;
- 			badseq_invalid = $1 !~ /^[0-9]+$/;
- 			badseq = 1;
- 		}
- 		ver = $1;
-+		wgps = newwgps;
- 		}
- 
- 	END	{
--		if (badseq) {
-+		if (badwgps) {
-+			print "BAD WGPS torture stat " badwgps;
-+		} else if (badseq) {
- 			if (!badseq_invalid && countcmp(badseqno1, badseqno2) == 0 &&
--			    countcmp(badseqno2, ver) == 0)
-+			    countcmp(badseqno2, ver) == 0 &&
-+			    (!badseq_has_wgps || countcmp(badseq_wgps, wgps) == 0))
- 				print "GP HANG at " ver " torture stat " badseqnr;
- 			else
- 				print "BAD SEQ " badseqno1 ":" badseqno2 " last:" ver " version " badseqnr;
+-	pr_alert("%s%s ", torture_type, TORTURE_FLAG);
+ 	rtcp = rcu_access_pointer(rcu_torture_current);
+-	pr_cont("rtc: %p %s: %lu tfle: %d rta: %d rtaf: %d rtf: %d ",
+-		rtcp,
+-		rtcp && !rcu_stall_is_suppressed_at_boot() ? "ver" : "VER",
+-		rcu_torture_current_version,
+-		list_empty(&rcu_torture_freelist),
+-		atomic_read(&n_rcu_torture_alloc),
+-		atomic_read(&n_rcu_torture_alloc_fail),
+-		atomic_read(&n_rcu_torture_free));
++	pr_alert("%s%s rtc: %p %s: %lu tfle: %d rta: %d rtaf: %d rtf: %d ",
++		 torture_type, TORTURE_FLAG, rtcp,
++		 rtcp && !rcu_stall_is_suppressed_at_boot() ? "ver" : "VER",
++		 rcu_torture_current_version,
++		 list_empty(&rcu_torture_freelist),
++		 atomic_read(&n_rcu_torture_alloc),
++		 atomic_read(&n_rcu_torture_alloc_fail),
++		 atomic_read(&n_rcu_torture_free));
+ 	pr_cont("rtmbe: %d rtmbkf: %d/%d rtbe: %ld rtbke: %ld ",
+ 		atomic_read(&n_rcu_torture_mberror),
+ 		atomic_read(&n_rcu_torture_mbchk_fail), atomic_read(&n_rcu_torture_mbchk_tries),
 -- 
 2.43.0
 
