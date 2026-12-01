@@ -1,68 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147920;
-	b=oY4xXZIZ4t/0aUKy4pcAP77Iv4lwC6JNlg/zV/4VxuakTSOKvjfk1gTqE0WFVeDfO47r
-	 jJWC7ff86peF0EIpWmIbMpygx74TATE2j7ozAoqt0e8GwCbHORysx83ta46xZalL1qsn/
-	 nmytqI67w6IaFNbhOL2RJOHPTwNK2BkzBRlKe7KmgbmAnzkdj83gUdlV1lpJGQ/ap8Ub7
-	 SfJrwJosy/ik+xUp0B9mQVPfy2A3Qe+Y9c/1F9VjSbXajpMcQQ/Q+oK7RTMwSohWUcSQf
-	 Fx12jEGBS1w48GkztaD+2zTne05y8lBT/BY2yYiYdCwxhFBpGhWpl1at8gXpkFR/lIA==
+	t=1796148452;
+	b=pBbTUrrUnwC70EFc3ylcDYfZ/wBa+/kgBBfjzJJR/IADmhaDvTO0MV3P4h90pr/jFh9a
+	 dUNEGwDwxRU4p3/crR/HX16aD9Oda5qFAVFXl0YmJWXjoUp6DyqsofHtfkgr5ztAclO7W
+	 lnMmrWBcGsMf/R7Eu+i2/70ZmYZOuFWe3sd1/ZvQ99EEOdcPowMkAIXYPw55rE4EeBTjq
+	 QM9QfIJyawgnlXSTJVEjPCr5t9YdRILG/y38h5lAiuhk2l/3NRnnYNjJdSPaD1BFQwo1W
+	 CslDwFPCYrdDBwe7D/zx6MNnsPEc0enLgQikl9vszJjOrii7t/cRGZ8uRX1YlwABQdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147920;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=IwR6COfy3Y9ORPKxQmaN4sNn8H3dEBNrlexwL++FvjQ=;
-	b=AmR+cj/nKhjWFpGPXpabppQzIhHa+TyzF99Scegc/97PEaFCX6smL+xcRTvfWUcSXvd0
-	 0SNzt1rEYbzie6MVdCPCk9TfsrR5ieWKjm9lWK+G3SjQFvx9vxWslE7Xo8CEbItMB3ZDa
-	 sJlfz/KgqD2SAOolMq75Iw4Nt1sIc9ivZPLSW4rsGv7e0L6KjhEleD+rsme00N9sPN6/B
-	 WmBpmD6ahUgIQOyBvGz2CBrCyL0wmhtouOEZNB4tjvGRCnRpg4o7JkRNjEeEVJP82JZWZ
-	 +l13UUUI0/kr7c+5dKBqDwCWygNp7dCIy1pWepIbjnQSiMDpPGtpiwkAB8E+5/kytNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148452;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=E8oQSFEu042aIlx/4HGusOtABWcV1eCbQGk5ShzDzgw=;
+	b=SOabg5Std8MLtEndS4AIPp62G3m/OrFFKUcRZ1CUS+bY+dSZ+FHTQA9vnWJDSXhQoKpp
+	 6+wd6BuA4FMgvAtiXF5CkihJZcnEcxKgePaPcGh1jB1Ybc/9idVjKRGXX+alewTfz9BC/
+	 ROY1ofrVhjUumMGeX3LjLHWPZRMHU56zQU9YsYcKiNkGklslnth6XWPIny4q5no+lQ3V8
+	 oEE5AMJ+WVvOh30TesQ3ZjYrga8ePO0nB+Mb58/5yKJS1WcSsP9wi3TU4MEOtTAgJThtn
+	 v9LjUSV/ivZlNYXzlxBxUgtVIP4Of3xpj/rM7/InbO2V8gfuFG55lwb2J2OpnVOG7RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FBaPv6v9;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Lza7LTgQ;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71924606A320;
-	Tue,  1 Dec 2026 17:58:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71924606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB294606A31A;
+	Tue,  1 Dec 2026 18:07:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB294606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FBaPv6v9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796147919; x=1827683919;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=IwR6COfy3Y9ORPKxQmaN4sNn8H3dEBNrlexwL++FvjQ=;
-  b=FBaPv6v9UCW2HJ0ViMYbgQAJR1qy73r28ow/8b4tjCij/ZPnvaVt2sVc
-   DhjT2EjGz9BPZAVTEi07hTcZ349FK/DezWkzaZ2aSxP5Gc8nUNJ+oegaA
-   QOQqyXNw7LpR31rSe01GCqBwRCLFS77G/8bxtVro9gmDXCl3OD8q9+0Lp
-   LLlsVMCjAskc9UIkAMJUIaqeW3azBLygd/lJTK78snFbqhKh7Y2wzZNeK
-   F4SdzeaPDO9+G8M7J7w6ig7fpPpP5gPYSQhlYZbn4jtQ6wAqDrdbYsn2w
-   +Tk6m8Sws7iIHD6DSNOUdXcxZwBKzy59dsfQkS1Ll7nEWein/cKMUxktc
-   w==;
-X-CSE-ConnectionGUID: Ab0DF3G4QZqlecgvbZK5yg==
-X-CSE-MsgGUID: HRKhIr6QTOmFzaEkAO1fZg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5045208"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5045208"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 09:58:38 -0800
-X-CSE-ConnectionGUID: PvE7z8h7QP+u4QHq1PEk8g==
-X-CSE-MsgGUID: dGVV1XpQREmkUXrZLnGksQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13621888"
-Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.111.29]) ([10.125.111.29])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 09:58:37 -0800
-Message-ID: <4b6363b8-43ad-4800-a3e1-8c9c6bd7a56c@intel.com>
-Date: Tue, 1 Dec 2026 10:58:35 -0700
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Lza7LTgQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=E8oQSFEu042aIlx/4HGusOtABWcV1eCbQGk5ShzDzgw=; t=1796148450; x=2111508450; 
+	b=Lza7LTgQ93xhJQ00kH553fPQIPVSiMbNGILQGQdvRXfFZKQx0hwOpSIJMLXsI4FPNfTPqwZ5tps
+	eMw3D4RzHuQ9EP7br4M3ZxImM4yqr7U0b9bl1+8M7EPWyl1Wwv/XGQ1HC9xjUltmUXZFMSPGaJTmA
+	i/T6OduMLgOzMJ8eHPVVwoKY2mN5teRKFkP7fLXMDm12BZoSCQt2w03lSfTy+mK/vWQfMAtyHdpTv
+	9jgM7pYtqrvWBMs24ZRwRzrcSoSJ+3R/PkT1L0ewdWP3wc/55xijBgpKwJUZQk3WCakfbVcS19dEE
+	cGijlQ8w1qnZ8wBwl6cD01DlMiu3XBZ4PyPg==;
+Received: from [177.172.123.95] (helo=[192.168.15.100])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	(envelope-from <andrealmeid@igalia.com>)
+	id 1xYSGE-00000000mcR-2UKC;
+	Tue, 01 Dec 2026 19:07:26 +0100
+Message-ID: <3ab72bfa-0126-49d7-8691-06b5f891bef5@igalia.com>
+Date: Tue, 1 Dec 2026 15:07:33 -0300
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -73,78 +60,256 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH tsm 3/4] attestation: Move Intel TDX Guest tsm_report and
- mr driver
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Alexey Kardashevskiy <aik@amd.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Borislav Petkov
- <bp@alien8.de>, Jonathan Corbet <corbet@lwn.net>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
- Kiryl Shutsemau <kas@kernel.org>, kvm@vger.kernel.org,
- linux-coco@lists.linux.dev, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, Lukas Wunner <lukas@wunner.de>,
- Ingo Molnar <mingo@redhat.com>, Randy Dunlap <rdunlap@infradead.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>, Shuah Khan <shuah@kernel.org>,
- Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>,
- x86@kernel.org, Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
- Yeoreum Yun <yeoreum.yun@arm.com>
-References: <3-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
- <7187409e-becb-4a94-a669-29c39ecd7343@intel.com>
- <20261201163039.GG114472@nvidia.com>
-From: Dave Jiang <dave.jiang@intel.com>
+Subject: Re: [PATCH v8 04/10] futex: Create set_robust_list2() syscall
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, linux-kselftest@vger.kernel.org,
+ Ryan Houdek <Sonicadvance1@gmail.com>, Waiman Long <longman@redhat.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ linux-api@vger.kernel.org, kernel-dev@igalia.com,
+ Davidlohr Bueso <dave@stgolabs.net>, Darren Hart <dvhart@infradead.org>,
+ Arnd Bergmann <arnd@arndb.de>
+References: <20261115-tonyk-robust_futex-v8-0-a4fe47333a28@igalia.com>
+ <20261115-tonyk-robust_futex-v8-4-a4fe47333a28@igalia.com>
+ <8733shrds3.ffs@fw13>
 Content-Language: en-US
-In-Reply-To: <20261201163039.GG114472@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+From: =?UTF-8?Q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+In-Reply-To: <8733shrds3.ffs@fw13>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
+Hi Thomas,
 
+Em 30/11/2026 22:27, Thomas Gleixner escreveu:
+> On Sun, Nov 15 2026 at 14:31, André Almeida wrote:
+> 
+>> +enum robust_list2_cmd {
+>> +	FUTEX_ROBUST_LIST_CMD_CREATE_64,
+>> +	FUTEX_ROBUST_LIST_CMD_CREATE_32,
+> 
+> This is a complete misnomer. It does not create a robust list. It
+> installs a robust list pointer which is handed in from user space.
 
-On 12/1/26 9:30 AM, Jason Gunthorpe wrote:
-> On Tue, Dec 01, 2026 at 09:19:47AM -0700, Dave Jiang wrote:
->>> +# SPDX-License-Identifier: GPL-2.0-only
->>> +config ATTESTATION_INTEL_TDX_GUEST
->>> +	tristate "Intel TDX Guest Attestation Driver"
->>> +	depends on INTEL_TDX_GUEST
->>> +	help
->>> +	  Driver for the TDX guest signed quote from the Root of Trust inside
->>> +	  the TDX module for confidential VMs. The quote includes 4 measurement
->>> +	  registers.
->>
->> Unlike the RMM and the PSP, the TDX module doesn't sign anything. It
->> produces the TD report, and the TD Quoting Enclave (QE) on the host
->> signs it into a quote, which the guest gets through the GetQuote
->> hypercall. See the Attestation section of
->> Documentation/arch/x86/tdx.rst.
-> 
-> Yeah, but from this perspective these complications are all invisible
-> and hidden in the driver. It doesn't matter that there is the
-> complicated dance, at the end of the day TDX module is fully in
-> control of the data that is signed by the platform. That is no
-> different from any other CC VM ROT.
-> 
->> Also looking at tsm_mrs[], it looks to expose 8 measurement registers.
-> 
-> I was only thinking of the mutable ones as measurement registers, but
-> right, the non-mutable ones are there too. ARM also has non-mutable
-> ones.
-> 
->> How about something like this?
->>
->> 	  Driver for TDX guest attestation. The TDX module produces a TD
->> 	  report, and the host's TD Quoting Enclave signs it into a quote
->> 	  through the GetQuote hypercall. The report carries MRTD,
->> 	  RTMR0-RTMR3, MRCONFIGID, MROWNER and MROWNERCONFIG.
-> 
-> Can we simplify the first part: "The TDX module produces evidence
-> signed by the platform" ?
-
-Yup. Also Rick has pointed out that with the new DICE based scheme it should be same as other vendors. So simplified will do.
-
-DJ
+Agreed, to install (or to set) looks like a better name. I've based the 
+naming (and much of the design bellow) on this email from you: 
+https://lore.kernel.org/all/87zfdto0bv.ffs@tglx/
 
 > 
-> To keep the language in line with the proposed uAPI?
+>> +	FUTEX_ROBUST_LIST_CMD_MODIFY_64,
+>> +	FUTEX_ROBUST_LIST_CMD_MODIFY_32,
+>> +	FUTEX_ROBUST_LIST_CMD_LIST_LIMIT,
+>> +	FUTEX_ROBUST_LIST_CMD_USER_MAX,
 > 
+> 
+>> +int futex_robust_list_create(uintptr_t head, enum robust_list2_cmd cmd)
+>> +{
+>> +	uintptr_t *rl = current->futex.robust_lists, entry = FUTEX_ROBUST_LIST_ENTRY_INUSE;
+>> +	unsigned int index;
+>> +
+>> +	if (!rl) {
+>> +		rl = kcalloc(FUTEX_ROBUST_LIST2_MAX_IDX, sizeof(*rl), GFP_KERNEL);
+>> +		if (!rl)
+>> +			return -ENOMEM;
+>> +
+>> +		scoped_guard(mutex, &current->futex.exit_mutex) {
+>> +			/* check if another thread set the list before us */
+> 
+
+[...]
+
+>> +		/*
+>> +		 * If the list type is the same as the kernel bitness, always
+>> +		 * calls exit_robust_list(). exit_robust_list32() is only for
+>> +		 * 32-bit lists in a 64-bit kernel.
+>> +		 */
+> 
+> You really have a tendency to comment the obvious...
+
+Right, I will be briefer in the comments for the v9.
+
+[...]
+
+> 
+>> +		if (futex_in_32bit_syscall())
+>> +			return -EOPNOTSUPP;
+>> +		align = sizeof(u64);
+>> +	}
+>> +
+>> +	switch (cmd) {
+>> +	case FUTEX_ROBUST_LIST_CMD_CREATE_64:
+>> +	case FUTEX_ROBUST_LIST_CMD_CREATE_32:
+>> +		if (index)
+>> +			return -EINVAL;
+> 
+> This check is pretty pointless because 0 is also a valid index, no?
+
+The idea is that, when issuing a create command, userspace can't choose 
+the index. The idea is to refuse any index to avoid confusion.
+
+[...]
+
+> 
+>> +		return futex_robust_list_modify(entry, cmd, index);
+>> +	case FUTEX_ROBUST_LIST_CMD_LIST_LIMIT:
+>> +		return FUTEX_ROBUST_LISTS_PER_USER;
+> 
+> This does not make sense at all because that's a compile time constant
+> so it should be read from a sysctl and not be multiplexed into this
+> syscall just because, no?
+> 
+
+Yes, sounds good to me.
+
+>> +	}
+>> +
+>> +	return -EINVAL;
+>> +}
+> 
+> This whole thing can be simplified so it becomes comprehensible.
+> 
+> SYSCALL_DEFINE4(set_robust_list2, struct robust_list_head * __user, head, unsigned int,
+> 		cmd, unsigned int, index, unsigned int, flags)
+> {
+> 	if (flags || cmd >= FUTEX_ROBUST_LIST_CMD_USER_MAX)
+> 		return -EINVAL;
+> 
+> 	size_t align = sizeof(u32);
+> 
+> 	switch (cmd) {
+>          case FUTEX_ROBUST_LIST_CMD_INSTALL_64:
+>          case FUTEX_ROBUST_LIST_CMD_MODIFY_64:
+> 		if (futex_in_32bit_syscall())
+> 			return -EOPNOTSUPP;
+> 		align = sizeof(u64);
+> 	}
+> 
+>          if (unlikely(!access_ok(uaddr, align)))
+>                  return -EFAULT;
+> 
+> 	uintptr_t entry = (__force uintptr_t)head;
+> 
+> 	if (entry % align)
+> 		return -EINVAL;
+> 
+>   	switch (cmd) {
+> 	case FUTEX_ROBUST_LIST_CMD_INSTALL_32:
+>                	entry |= FUTEX_ROBUST_LIST_ENTRY_32BIT;
+>                  fallthrough;
+> 	case FUTEX_ROBUST_LIST_CMD_INSTALL_64:
+> 		return futex_robust_list_create(entry);
+> 
+> 	case FUTEX_ROBUST_LIST_CMD_MODIFY_32:
+>                	entry |= FUTEX_ROBUST_LIST_ENTRY_32BIT;
+>                  fallthrough;
+> 	case FUTEX_ROBUST_LIST_CMD_MODIFY_64:
+> 		return futex_robust_list_modify(entry, index);
+> 	}
+> 
+> 	return -EINVAL;
+> }
+> 
+> No?
+> 
+> But I really have to ask how the distinction between INSTALL and MODIFY
+> is actually valuable.
+> 
+> This whole thing can be made _ONE_ operation, which removes boatloads of
+> pointless code and solves the install NULL and then modify issue I
+> pointed out above:
+> 
+> static int __robust_list_install(uintptr_t *rl, , unsigned int idx, uintptr_t entry)
+> {
+> 	rl[idx] = entry & FUTEX_ROBUST_LIST_ENTRY_MASK ? : NULL;
+> 	return idx - FUTEX_ROBUST_LIST2_IDX;
+> }
+> 
+> int robust_list_install(uintptr_t entry, unsigned int idx)
+> {
+> 	uintptr_t *rl = robust_get_lists();
+> 
+> 	if (!rl)
+> 		return -ENOMEM;
+> 
+> 	// Update an distinct entry?
+>          if (idx != FUTEX_ROBUST_LIST2_NEW_ENTRY) {
+>          	if (idx >= FUTEX_ROBUST_LIST2_MAX_USER_IDX)
+> 	        	return -EINVAL;
+> 
+>                  return __robust_list_install(rl, idx, entry);
+> 	}
+>          	
+> 	/* Search for an empty slot */
+> 	for (idx = FUTEX_ROBUST_LIST2_IDX; idx < FUTEX_ROBUST_LIST2_MAX_IDX; idx++) {
+>          	if (!rl[idx])
+> 			return __robust_list_install(rl, idx, entry);
+>          }
+>          return -ENOSPC;
+> }
+> 
+> Note that this does not care whether there is a bitness mismatch in case
+> of updating a particular index. Why?
+> 
+>     The kernel is not responsible for user space to get its act together
+>     and there is zero impact for the kernel if user space screws that up.
+> 
+> No?
+
+That sounds good to me too. The main concern here is to be able to both 
+the libc and the application to use the same interface without poking 
+each other. If there's a way to userspace to ask for a brand new entry 
+(like you suggested above with FUTEX_ROBUST_LIST2_NEW_ENTRY) that's 
+great and works for me.
+
+> 
+> That said, the whole ordering approach of this patch set is backwards
+> and unreviewable.
+> 
+> What you want to do is:
+> 
+> 1) Preperatory patches
+> 
+>     Patch 02/03 plus patches which change the exit_robust_list()
+>     signature and add missing sanity checks to the existing syscalls.
+> 
+> 2) Introduce robust_get_lists() which either returns the existing
+>     robust lists pointer or allocates the robust list array
+> 
+>     uintptr_t *robust_get_lists(void)
+>     {
+>     	uintptr_t *rl = current->futex.robust_lists;
+>     
+>     	if (!rl) {
+>     		rl = kcalloc(FUTEX_ROBUST_LIST2_MAX_IDX, sizeof(*rl), GFP_KERNEL);
+> 		current->futex.robust_lists = rl;
+>     	}
+> 	return rl;
+>     }
+> 
+> 3) Provide the exit() walker for this new thing and invoke it which
+>     will be a NOOP because the list is empty.
+> 
+> 4) Use #2/#3 for the existing syscalls and remove the then unused leftovers
+> 
+>    SYSCALL_DEFINE2(set_robust_list, struct robust_list_head __user *, head, size_t, len)
+>    {
+>    	uintptr_t *rl = robust_get_lists();
+> 
+> 	if (!rl)
+>          	return -ENOMEM;
+>          rl[FUTEX_ROBUST_LIST_NATIVE_IDX] = head;
+>          return 0;
+>    }
+>    ...
+> 
+> 5/6) Add the new syscalls
+> 
+> 7/8) Wire up the syscalls
+> 
+
+Thanks again for the valuable feedback and the proposed design, I will 
+work on that for the v9.
+
 > Thanks,
-> Jason
+> 
+>          tglx
 
