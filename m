@@ -1,107 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796146391;
-	b=uOFhpgPZkxaCfU8PwA2RnPZJEyD5uSSEx8zOVPEU9ttDnHClD1sLe3G3AX7WM8FdHQba
-	 s8I2+5pFjDG6D47s5yMKe6jmzNyi5E4ButQuFd3QjIyhbxXlE4c7YkkkQILUk2TU0fPbN
-	 MY3yQxS0nU8IPfCQTACrt5iWDmonUpmTyvU4kXMSRpkQhY1hqHpRFSbpxPzZl2vNnARKK
-	 fR8wayqXM8BvarQcQFRGR04JkaiOWUmO1o+vU+4fKWmySm+V79FEw5dcxEasDqQtd2jSX
-	 nECk6fLa3dUQjrzw4k/JmsO5Wjjvo9x7/SAJ9hJvhlUTol6O0SpK5UiNVBggQ/wzZGA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146391;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=YfDl0USvTEn8qtKtUPJxt6k2S7qK0189k/6iYqGjMro=;
-	b=K8WWg+ZLQokA/9qeRYbRCRZIYSjEC1J9PIkDAtYB0aKYPuC+6EqO+57qsBo4FraSWesn
-	 G8NRG4XHd5KQ+lS/OcAJx6Sc5PzRB4G6lsnFBrqKL71CmejHKLAkQhyCDqmpfL0q4WgJL
-	 kFLYzNO5dPp4mZjjp1wlcCP5raN6FBYEBtcNHBzz3+AJQmaRJaf3nXRWvIrKkyw0VZPPm
-	 +pSw0AOdmBoHRIfqeixUg7oIHHCS4q5FCXgZfxPLmseDMO0JGqX4YiylcKx60TpQUqePk
-	 sncr9vgaQr5Mn7LGvdHXCldC3Pjg1nAXDJT2+YxCr1z9FQjOeAV3ldB4S0G9F29TTjA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Hc5RqoEI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.186
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796146397;
+	b=MNSKvLPJX6RKA+lNez50DlUe+bUnVeb+oZV+Bo0aU517MGcYnjYDEoXH/47yZbso6L0K
+	 GYU+ChNAIvXHz1l1hd976HYA8Mihv0V2xt0ggh0vUXKMNk9nTB/aybizyX+aA8eQ/r+xc
+	 Uw1irUItPQh35yXryRWkqml05EEVLlVaPrcZliu6NY2oMcAYo5F8y5qnJ0N9p9PFqRJDN
+	 1+5ndlS+GMpJ03Z2tq7h2fqmO8wQNGcvzW3/xZT18Z2anZCfgvudZYw0ybWsq37AJZHhh
+	 kdbZZ+mFqqY3arNeC1+AgVHmsPd5DjCCsZhaNJlvB9vxuwEQsvOYKTwxBYimXZMGGoA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146397;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=pAqRzrWUcvmLyIeM/f5+NC2/60LW5DJ9TQLKAz7E49w=;
+	b=WxrJI1McEgeLV70pug55iV3PqhCp7niZMrttC7zHQttj76nOBd+3PCLV+Xyq9TvTDWPJ
+	 s1bnpijACSLaArHBp+0/voxUhWcbrwdBEUqiZF6TAdsIZyNjdKI6y63YtWv/dAiC+bzHY
+	 qPM5FMhPL9PR2ZxIEpfIlz8SC415ZEC7jOlY2e0Xcvf8nBtDEg4RyhdZamQYhs7+G7Qih
+	 asnFpVTcVmCScQH+DknnmBl5NdrSOh5lZ/cWSCaeJqVlbJlVESaH4vi4czFYOKL1CFSLx
+	 hl233I9dx7iqmf6jfGcCNb77E8LglxIwpN7N0WmnwFSlB7Xk0twqt+mqmkz6vmlC+vA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=j3VyRnhn;
+	arc=none smtp.remote-ip=95.215.58.186
+Received: from mta1.migadu.com (out-186.mta1.migadu.com [95.215.58.186])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F79606A327
-	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 17:33:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78F79606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E6E1606A33E
+	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 17:33:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E6E1606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Hc5RqoEI
-Received: from pps.filterd (m0528007.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F7nEK118113
-	for <linux-kselftest@vger.kernel.org>; Tue, 1 Dec 2026 09:33:10 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=YfDl0USvTEn
-	8qtKtUPJxt6k2S7qK0189k/6iYqGjMro=; b=Hc5RqoEIQAwFyIT+eF9/ZpNHKn7
-	ETzYFZA2Rdx5WppG3HZCtj65c2H+k3f27h1HpV6R3jwEfsc2Ucbcyg82Q0gZxzzz
-	k07ald8e20YthuOlSQ/z+UEKn1u5vrFP/QOS3wy6EUIh1gfXGREEVbp4CVy1RDPF
-	YieCTR7DlTvQc4fAp2YZy6Kgg1CYpMSgrmsmfW2XlxAmOs/j0FUZ6hTowYZ/KLQe
-	c/fHDSlV2CJQbEPGNusdmafHVCfi8xQwFsHTsNTtR8M3oyw+ea310oWaFyexk5nX
-	t9CU0wt+jv7T3vEi67zFRPpjZJs+i9yPoz/aTK2aNNvYiFPH1ywNKOEs5Dw==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j8kuxy7qj-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 09:33:09 -0800 (PST)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b69d1f2a18so8388401b3a.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 09:33:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796146389; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LIpBxfGE+J7XyYrnUli9L+YaeqqW41pmsSEot5FOAweq8npEmhQPbPigKQarbHnJXk
-         Xkqp2+jddGoNF6yPdpIBAPXB3ZeIitwr1KodWIfbfv4CkeGVIGuVeeugTbvw3goB+yJi
-         Y7DPVHBF7uU4Xh4xQzHTgi5crfhBXNyYtG0MhFXePGkiL6Mz4srWvSI0maLeg1rGFkNw
-         gE99lSx14GeyjeXRz0tiCm3vSCTQ+S/rTyG/wNHdN7QpQttZ0iHhTmDSC4FKRY1ZLqZE
-         gqWTiOxTmmAYoobZwrQO0qAc5TqDzlckiMxykTGSpBFMhHezI1E6THB+WWXas8j6xogl
-         s9+g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version;
-        bh=YfDl0USvTEn8qtKtUPJxt6k2S7qK0189k/6iYqGjMro=;
-        fh=9NoE0v8SQ+iO4psLOLkX0r+zw8PwKcnv9OEG6nWSyGM=;
-        b=Im0XTbS5nwm4xRMhbcW2Gc/CF8z41SkHl62HGpUciaAlGO32hiAEAGScQAaDzfXfmb
-         ZJHQxF/okze4mGdrWmySBiHlTFY44nVo3bQ/66vEga6EM3iJdkPn/ElLOjWuJMbLVB35
-         p4dIjCIrdst/gj2LNUsm5BMzOaj/c5B9ANmL1bNOxgFL8j+l4weSx0QOPvmjVuQoTSIg
-         qOnJz/UrtqDSovxuenLI4VAAfjzMF3OAHjJYCkCbWcT8rDrAtOKaDV5eXAQifQFQkhW6
-         L/xjqwBijUUFEaxLjKpQiQOoPvKlq7hyvLo65pAaFTGsGQ279JGN1SMsmZgIJHFIHD4Y
-         4xHA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796146389; x=1796751189;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=YfDl0USvTEn8qtKtUPJxt6k2S7qK0189k/6iYqGjMro=;
-        b=Wgs6fVGoD7LTyQnwkRud21ZoQylrLEbGORkzz3a6l1xTW9kc8n34Q0YQ7PYMGmZMyg
-         12I0FH04xZzFyF0C+M8JEHzYL9KTV7Bp1jdadzMI9Wsb0zm1lZv4OqvJdI2/l2y+4G3L
-         WUzhb3VIbMXyLMrqVKclQUjLsFd/ZN9P0MyNFrFEqUokxhGw9f6ZlY5Ch69wF1adYtuB
-         pFPmsT++Us0s7njjohTd/cKxW33KdX545iBC4b74B/Z0RWhYMgCu3OF+7fzTt6fdPXw8
-         +ncfqS6WgqaPC4G2/kx22Oks0V3p/NTFVoIDV8zbSwuKKDowRzndmhOE0bbMZlPCIHjO
-         7w2g==
-X-Forwarded-Encrypted: i=1; AL+hErG6YDIY1HXzY7Ep79PsmBzTxeoOKzJ1Xz/zYyouowqYL0DxQwV3sZ7jXVMznc3HLUtGw2XDQYPXBq793rJ/dRI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z83J9JCwYqU7xotyelznUkt95M4QIb+GYa3ZK95299UD/Djdhj/
-	srQSe1I0eQ+W76rDDuG9UNZREmQLUFWpJqITkc3jJjOu/ErVkTSio2te1cJcg19ROx8cU+OsrbV
-	Pr3avb+kZionXTYB7uT7e8OrDvzUAXGYE9+xE+xWsnG215+w8I4CBn23A6PK5LDzyo0yfXAFzcT
-	2oyuXAub4ilMz9rbaPWOcYPv1OczTiFRxSPgbQ/aRAuRs=
-X-Gm-Gg: AZFdTZeLGdyx4Q/No2/DWt97TJIabuGLIgcxczm2+LveuUKmfBRHW+as1YWooevKbs6
-	u0DdM1TvKmOC7OOlQglOJ/j48vaWr6UcUQzvqffSRZCQQzwbI9rjieTFvTgMNNFXhhq9zqZOrOp
-	P5azMsfgv49xj/dcEA19fwBhzOu6dE/7AoGeXJA4vsWM4vUCd+ZYthwDN1JDMtHTygkTKS2F/A+
-	ca54aNDtgZZW7IGcSgynBzJf9rV0PFr
-X-Received: by 2002:a05:6a00:3c92:b0:8a0:44b3:1063 with SMTP id d2e1a72fcca58-8c87c57b67dmr25887540b3a.12.1796146388982;
-        Tue, 01 Dec 2026 09:33:08 -0800 (PST)
-X-Received: by 2002:a05:6a00:3c92:b0:8a0:44b3:1063 with SMTP id
- d2e1a72fcca58-8c87c57b67dmr25887502b3a.12.1796146388466; Tue, 01 Dec 2026
- 09:33:08 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=j3VyRnhn
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=pAqRzrWUcvmLyIeM/f5+NC2/60LW5DJ9TQLKAz7E49w=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796146395; v=1; x=1796751195;
+ b=j3VyRnhnK38j/EBAsBrsAV1nvNkvl8UwTB5k5z9DlwvgLFZkgZLOFT7Z1vJVJIuMdjQ8Zvob
+ lo6BjBbLwBJD0GARjmBRqrlX/R22kASmadNwxMW50P1IGQ1uw2X1PiJ4IUEH3Uns93im58XD4cq
+ XidWPgEJn4MzOBAuqOzZKPog=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id fce7f1eec6828628;
+	Tue, 01 Dec 2026 17:33:15 +0000
+X-Mizu-Trace-ID: fce7f1eec6828628
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c344fc3e3aso25888e87.0
+        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 09:33:11 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH2dfHP9UgU6tiY8pOFp7froO1EDziPM3x4zmd/MIUkVR1JaHoR5q/kvH70LGCVytbaNbPWP6SKd2Esqc8W5Ik=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Om+ihRqcBW2mCkiOf0AAbbzduyj1DfcGoaJxq0DIuZSojEs8C
+	PtU9OONok86p2OTJD0Q9nUUmy1TIjf7qEbiGbhW4llF9p5Cr5fedqMzWvR1dhZi3B/a3iZgsXGL
+	ecA91QMKlBOvtvJocyA2j7CmlClw8RYph8BKMxejB
+X-Received: by 2002:a05:6512:1325:b0:5c3:48ca:9591 with SMTP id
+ 2adb3069b0e04-5c348ca9617mr449610e87.8.1796146391027; Tue, 01 Dec 2026
+ 09:33:11 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -111,78 +66,48 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124221758.3230929-1-toddfreed@meta.com> <20261124221758.3230929-5-toddfreed@meta.com>
- <87cxrriqcl.fsf@all.your.base.are.belong.to.us>
-In-Reply-To: <87cxrriqcl.fsf@all.your.base.are.belong.to.us>
-From: Todd Bert Freed <toddfreed@meta.com>
-Date: Tue, 1 Dec 2026 09:32:57 -0800
-X-Gm-Features: Aa3M54rBP9hqCqQsHgjWwXkusk_Z7mbHHNEFCyADr_EXF3VOXDGT9U5HDvfiQMg
-Message-ID: <CADh2yMw_kqHtu_WFWFjT8LZr8_cNa2vC_qHGtbNMyYQfnAfS9A@mail.gmail.com>
-Subject: Re: [PATCH net-next v3 04/12] psp: add support for socket-less psp associations
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>,
-        Daniel Zahka <daniel.zahka@gmail.com>,
-        Donald Hunter <donald.hunter@gmail.com>,
-        Dragos Tatulea <dtatulea@nvidia.com>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
-        Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-        linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Pedro Tammela <pctammela@mojatatu.com>,
-        Saeed Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
-        Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
-        Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-        Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
-        =?UTF-8?B?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?= <ast@fiberby.net>,
-        Qingfang Deng <qingfang.deng@linux.dev>,
-        =?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@redhat.com>,
-        Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>,
-        =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
-        Hangbin Liu <hangbin.liu@linux.dev>
+References: <20261201-vgic-rdist-index-v1-0-1a2264239600@gmail.com> <20261201-vgic-rdist-index-v1-2-1a2264239600@gmail.com>
+In-Reply-To: <20261201-vgic-rdist-index-v1-2-1a2264239600@gmail.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Tue, 1 Dec 2026 17:32:34 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTzvc6D43PkCBWAyo-X4W7=-WTK1VFJo9zdFncH7EaOLAA@mail.gmail.com>
+X-Gm-Features: Aa3M54pN__OVCcjACT6HJpjXzOWbsfOaOmRWcsiQ-It60s4nXD_N3SkKwnxhUJI
+Message-ID: <CA+EHjTzvc6D43PkCBWAyo-X4W7=-WTK1VFJo9zdFncH7EaOLAA@mail.gmail.com>
+Subject: Re: [PATCH 2/2] KVM: arm64: selftests: Test redistributor region
+ indices above 255
+To: raffaele.tranfaglia@gmail.com
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Joey Gouly <joey.gouly@arm.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Eric Auger <eric.auger@redhat.com>, Christoffer Dall <christoffer.dall@arm.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA2OSBTYWx0ZWRfX84FCfVeGFlrP
- RZqyhyIm5af1qltgsmtnqsDWzJThhbKbdHxTXnCd5PjqtTMC0JnnQ+U3slhtT9JPHToYVb8TiuJ
- j2VsixHRiW1Lxqyhho9skESL7jRszyk=
-X-Proofpoint-GUID: 70UMKiJqrTVORoQwF0YccJYIJW-M2Fa6
-X-Proofpoint-ORIG-GUID: 70UMKiJqrTVORoQwF0YccJYIJW-M2Fa6
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA2OSBTYWx0ZWRfX55D5nUuhDawH
- FCI65gn8DmJ576sPManhO/U1nOiPV0euSp8Zz7RcnqRguSYZjsNQgfddS3jf/lMZ6RBNqxdtFlZ
- 3u9TV6TZmY4BI2UjuMRvumcQ7ecOwq7aTo3eF/wXtRe2rTzoRrCpcQ49BlZVEb/zxVW8JBlXOfI
- 7HT3KY+VcO+va2Q97KZVZKi9MbyD60zFFzE7t2EEJyq3lpDcRqdcy/vRnfbjJp2a3lb7Yy+pIjO
- K0JxBtvexDZrmA8jwiNvneMLZlmKDnb1P4mx9OYFQMgmIrVjAKJFhP4n9X5j6nPwNZ6TBfdi43w
- p5gIl8aZYJORBWvEjBgkmwnKTtGiJn3wwdvFkykJXq+A6YRMU1WesFiuLau9+t5ZpSxcnhdOZcc
- UopDrvArvf6bEmn/qO7J0sRTOIH+JlPNNx3dyMs2aPEHElhg2WohQnmnlihcqy9bKvFJZ/HJttY
- bjkD58IejIUpTAVQvxg==
-X-Authority-Analysis: v=2.4 cv=OOyyTiaB c=1 sm=1 tr=0 ts=6b0f04d5 cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=4h92JMTCafKA-fb_NiOh:22
- a=vlGnPyIAbr8upAzxxF0A:9 a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
 
-> > The kernel doesn't enforce key rotation for socket-less Rx the way it
-> > does for socket associations. A tc filter which matches a SPI of one
-> > generation will also match that SPI if subsequently re-used in another
-> > generation. It is up to userspace to deal with this eventuality by
-> > removing such rules in time. Userspace may subscribe to rotation
-> > notifications for this purpose.
+Hi Raffaele,
+
+On Tue, 1 Dec 2026 at 08:30, Raffaele Tranfaglia via B4 Relay
+<devnull+raffaele.tranfaglia.gmail.com@kernel.org> wrote:
 >
-> Could you talk about the rationale here? rx-spi-alloc returns the key
-> rotations, why not make the generation part of the flower match?
+> From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+>
+> Check that KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION uses the whole 12-bit
+> index field: registering the first region with index 256 must fail with
+> -EINVAL, and reading the characteristics of the non-existent region 256
+> must fail with -ENOENT. Before the fix, index 256 aliased index 0 in
+> both cases.
+>
+> Signed-off-by: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
 
-Thanks for taking a look. The reason for doing it this way, is to enable
-hardware offload. The device can check the psp spi, psp version
-(packet fields), and psp device (it won't be seeing the packet otherwise).
+nit: you could also test the third case in patch 1's message,
+registering region 256 once regions 0 to 255 exist, which is the one a
+VMM with more than 256 regions hits.
 
-The rotations counter is stored on the psp device object (psd->stats).
-The device would not be able to perform a check against that.
+Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 
--Todd
+Cheers,
+/fuad
