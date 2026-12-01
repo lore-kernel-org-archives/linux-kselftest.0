@@ -1,69 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796080201;
-	b=ZcHsF+cD2MBBoXacGJJBCwR/tKqTJFi0zP51ydywPEmtaq1Zk2TxQkIQW3YdSxduTh6f
-	 3wKjdlrg0+KAeQed7qQNBtLyWruBUoWK+Jt+NLnLAZN9O6b4VzeFILv1IkPAhjZsvjFLa
-	 bTMXEqADFBMcFcl+AaAb7W1WRslIP2qg7GmM7BgxLpV6PEvqRlMk6YlxdqK+3j5Yvh6s9
-	 OpjPTlQ6EWN0HyLHAI38sysIRQMLK22k2nuQrVA1OkbW9ViVgkVQzm6JbkvfggF9z4amU
-	 VeoJ0rzC/5ZUtHHjqWN+jcyb/4SFsvIu+SlwK33w+zDh8ak2RXNmShAzp5EuX4m7QiQ==
+	t=1796083933;
+	b=rhZ9zXBj+t74adf09Dnf3G6Fsj8q+3hAxcB15VhR4Ts7JcSo29GAEdvJX3dpko6OsqC4
+	 VoRNsS8UQUhQuTcZoaHFKJKIOxfT5VtLMU8hAoWlMHpqX0L5+RJYz13FM8RZTuMwK2Ypd
+	 7g9TFYR3foyn44wCFU0OUBG2LrluHv+f1V5F8YYxoJTtcm9IXCgYB0O8M05rVwhleTzaN
+	 NtyPp90UTJEfGaDGw7dKO1Fert5X7gw43XsCtSe3b2h+Exdzuf53Znk84iGf3Z2gR60gq
+	 lzxsy7s2liAJHm8IrLzrOPHNMa8ar3JEjln/+8HaON+aJHUYHf/mZ/+UamvPB3quE3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796080201;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oUN4c2/BYMpOEu9ZS55OMEf3zsv7HaOjoRpBfD4r7ac=;
-	b=goNXYX/F9aOyuxaPQoHBvRnjvHAmiPBZvCBr/it+ch1e1rTyuvO0cwWuQ2GSitc4DX3b
-	 AJUP5MRdgFxyEGufjTCoViUINnxFIzSgrPnVXFau56fnzueHfxq5SgKhpohwCHAkKQn2D
-	 qN5UACeUUJxe4230CsyIisNAhHmN2+0P7UOaK5ozq86ho3uyH3l0d6BZOEGY9/N4pGjYa
-	 6l6gEjWdWwGngFr0zan6oOYGrrezcOcmCw9n2TGBPzO0eTznT2By1VxzOFyJSvYZ9UcRX
-	 17v/Nzv8PWNj/bWjhLUOSyP2fQVH6QW2aRYV4zIFZvOGdNfI3x1AnlGK6Sw2FEglExg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796083933;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=ilwvizxmpgEJuIsme/SP4PiIXX7GeTFEuZMRSxU8ORo=;
+	b=5OeSJpdyluVLEcm9lo3VcB8G+QGcxJWCwW/miMdnVfN1GydhqjlW8D1J6Z9pp+IzgFjI
+	 MFSgCFajW120ladAt/ZeRZ+kKgkcyOPaX312MFPk/9s4ChRMQ4b9KoWKOvz7yKdIwIk/m
+	 vLR9zRH0zEa9ADIyKZtze5qJLahwcLSRfToXy+REuEjpaHBM23CUuBOHGsPYYd/U1fKWm
+	 faIArCKp7RgMLTUYWPHwzzTwYgImeCnaRlkGk1i49GF2RbGXDrlayNwUDXi36AsMOS68n
+	 aPhKPXio3vmj1ghdTYAD87yPQmIR6t72DR5EWBW3DpwAke9Q/ffbhTC1AIpcbKDNYGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VUrRckJN;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=cbannister.uk;
+	spf=pass smtp.mailfrom=cbannister.uk;
+	dkim=pass header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=QRkQ1nnt;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="l0y/L3l5";
+	arc=none smtp.remote-ip=202.12.124.146
+Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F11CE606A32E;
-	Mon, 30 Nov 2026 23:10:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F11CE606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C499606A32C
+	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 00:12:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C499606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cbannister.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cbannister.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VUrRckJN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796080201; x=1827616201;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=oUN4c2/BYMpOEu9ZS55OMEf3zsv7HaOjoRpBfD4r7ac=;
-  b=VUrRckJN1y3MHIlren1QMHMznoq7/p8uvh4QpBfOilp10JbQ0LUSS7lI
-   4KymqsBIKSBkuocVWGDehEER1xuAWdZ2kUCbtIT+mfIgZR6LCflWljDtv
-   VBvUEvpmjnI0oyqYVWB732LdlKFxvFa0fPp21E4pS7Mztleaq+SEVpyD/
-   owJO0MWHgZKqIUplPs+xlEbURE8f1B8t+5/ihDVx7hHymB0QHlWAIoWsH
-   pb/bZnP5Dih/fCziU6WkNBPvQUZEQTLX6+lPdrQh495StFJY2QVdc/Tuc
-   GUEHnx+enSgcnZJzzIytwDu8iVfBCQGMS0JJl5To/IWF86diPkvsmiZOo
-   Q==;
-X-CSE-ConnectionGUID: MS5cAMTiQiK8bpSMeMydxA==
-X-CSE-MsgGUID: 9amYTPJ2QJuJSa1WYjD+Qw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4939200"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4939200"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 15:10:01 -0800
-X-CSE-ConnectionGUID: doZo3kvKSFCiDIvRxssAhg==
-X-CSE-MsgGUID: qJNDCK4ARBeV35XYFfXljQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="14823833"
-Received: from smithj1-mobl2.amr.corp.intel.com (HELO [10.125.110.215]) ([10.125.110.215])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 15:10:00 -0800
-Message-ID: <1c79db97-6951-4ba0-b76b-2d232a735f6c@intel.com>
-Date: Mon, 30 Nov 2026 15:09:57 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=QRkQ1nnt;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=l0y/L3l5
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfout.stl.internal (Postfix) with ESMTP id 720E11D00591
+	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 19:12:12 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-01.internal (MEProxy); Mon, 30 Nov 2026 19:12:12 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cbannister.uk;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
+	 t=1796083925; x=1796170325; bh=ilwvizxmpgEJuIsme/SP4PiIXX7GeTFE
+	uZMRSxU8ORo=; b=QRkQ1nntNO8pi9syozKtnSwR3GHcVrpKTptXo/wcrYeryn45
+	beiBItpJioDLO7RRqGmsXW5H6wDUvOiM54ndFqXD4c2jEq44GUkTkSe/fxyOkdVC
+	Whotiaulcq/9mDX8zQLg6zokbQAEKU5PX74Z8/BFNb6LyrjjNdlY5m8A7osmrIe9
+	yEepzJChFe0nilqpzEiT04OQ7IC+cRPgW8u4vGhalqpXZCQKMOCUiu5msRf3WeYh
+	YvZjKfoPqwUT6N/Qj85Ri/M/tQD9nErD6F3H8AKczeW2tLogc510Cswe8OUqvjz4
+	2qcF6rw6aZntoNIW9bXCAjHiomJ0K/Q8PSs0hg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796083925; x=
+	1796170325; bh=ilwvizxmpgEJuIsme/SP4PiIXX7GeTFEuZMRSxU8ORo=; b=l
+	0y/L3l5bmxSn6B/AB18hOxNsGZKgG+E99B+fdLLhoy20FGnEpriNUKV8eUaftNPv
+	PT4WsxqhHk+s/UmsH8BdTWjPrQ2gSHbrnBGmBEwnux2314ue5/QmS6SH647M4vnL
+	8bG9Mc46Ye+I7KSsdpPUOywhDR0dSP39fIr4GQrtWmUZnFVia4adDeJWNSoV8hmf
+	ZhvIgli6ZhNWbLQbpmdQT37MpfMOvZEFfbdpDSuGKVDROBPnq+dQEKy8NuIZHbtS
+	2Ul4ZR+UQDbOMxuMdrZCn54SQGLw9gbeCn5t74J5Tl/YgFHvCFEl0Qc7zUkq84Ya
+	DUEUGD/pDacvSHwTogC0g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=cbannister.uk a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796083925; d=cbannister.uk;
+	mf=PGtlcm5lbEBjYmFubmlzdGVyLnVrPg==;
+	rt=PGxpbnV4LWtzZWxmdGVzdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:kBixVHGSoisvxejuEw3u6mHj+vv7vfsMS5NfIzG902rHpBJ
+	+oqIZ260dT0RIo3l9/pyBuE+nOMSiNnTVBJUo36BD9rhLupO3yuFkFBAi6Z6rP5e
+	16PSyB/Hsrivwv5Pz4XBXD0xB8vzZS5HP4/dBS/nocbGCjuj/j0zZt+1CVCIASok
+	O5jLmmL6LZoClABuP9ebZL0YPWD4xbG254mH5E3/WoWS/WxFbHOqT2EvM7qH9ZRH
+	M1FJ9NvIxCV57ROOeOSJRG6DrIx+fzoQ7njDPCR0d8xzWK8iOs9t8EvZ+oEaFybt
+	4ABKabEbO+otqC00L+SbkYAAhJ1nWaFvP8bR2JQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:EaIwHpyc4fpPgzzKPbKbieJ+1OXxI6N92sRCy4uPTHQ=:ilwvizxmpgEJuIsme/SP4PiIXX7GeTFEuZMRSxU8ORo=;
+X-ME-Sender: <xms:0RAOa_DzKMdKMecZ1zyndbe8oP0vMlYQn7eMxYuBWLPH2LzmRZ1YDg>
+    <xme:0RAOawVRaHStg34wh4dmDQ6S1k4WgJQkaGO_uMyrPVcitQZsCv0KtJE7U11WRZHCC
+    RnnWn4y_TPOkfROImfGzHWarA6uJNtpK2VYO5SRSZRmlGFZ8jlS5J7t>
+X-ME-Proxy-Cause: dmFkZTEz5ZfJUkpbQ3D8v1D/NbOoVOiGID7xbS5KV4LkSHcB2WHpZopcgCkqN6UGlzbQca
+    uhAzZPyfItuxJ12xlqMYxyv23GKL2Xk9KBhXfPyj6ng59obCfuJuMoSsnUPDwTeAx3Et+o
+    3eA0uXpW77tg6rAX2xcHnLt331FTZtk13JFbRqErCn7wi7pQuO5qkUAv5bqWW9r5HuFsUB
+    fz6NBU/gVb1wOiCWPiLmLD1P/PAfA/GZc1y0SV8vWo6v1BT143OxHw1B1LPRiamkYhfTct
+    xW513oHB7N2w0lTxHsoc4ICrcjs8Cr2jpYqLos4f2aprXs92MmYvLwCax0l7uQmwfihHAF
+    /f8V8E/ih8IzZsuxpczA90N0jzMKX4dbXFCaCA/S1bhl9yPrHMkgR9x0/g1qG2sBgSuWuS
+    JuUv162tE3EqwXee3xQwdI2iQkRSsIfWrBUOZFudeOS6AIBBrohFMA8U++fCIx0Ifl28p8
+    LVK22IkV3uO2KoStWqXKjQ0s38BnzEiqjROG4Iyz1OwUhiGGhkkzC7Fp/8sIoknPeCk0Is
+    Igg1LOz9XqnmXzWqqjQPzGOEV1s9xox+CuKbB9ue36fODyOjmmzLc73iSom0nkhCI1IJVH
+    UY18DHeJCW6aFiNf3UHoEVKNc3evf1NU0lHSEfF18yxv4DgBAPrU3U5U+y7g
+X-ME-Proxy: <xmx:0xAOa192c4hZMA9Ubi4GPa4vxPFeNkC6pd_34JMtI2gNiCJitgCaww>
+    <xmx:0xAOa-4Hl4dFltJe0glMbS0wUUc6fRV_7zb06TONmAZ7lB3FtcD0cA>
+    <xmx:0xAOa2a8QD9nd_v4DEHrOvL5rS59NBco25kGAnxgUcKoPg0mJSxG_w>
+    <xmx:0xAOa48a-tf7McA1ZGMDa_KdVhnwg1VJGxdH8_NLY6AATy79uYnFvg>
+    <xmx:1RAOa5bUwGmbDqeq4lChZXlxOPpmFrGXtRipku63jNeroeBFWXbM9hQ->
+Feedback-ID: ic4a04a9c:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 1759A32A0099; Mon, 30 Nov 2026 19:12:01 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -73,88 +115,78 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v2 1/2] arch/x86: handle ARCH_SHSTK_ENABLE
- explicitly
-To: Bill Roberts <bill.roberts@arm.com>, "H. Peter Anvin" <hpa@zytor.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- Ingo Molnar <mingo@redhat.com>, rick.p.edgecombe@intel.com,
- Shuah Khan <shuah@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
- x86@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261102181708.29178-1-bill.roberts@arm.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261102181708.29178-1-bill.roberts@arm.com>
-Content-Type: text/plain; charset=UTF-8
+X-ThreadId: A_m61xmPlSDw
+Date: Tue, 01 Dec 2026 00:11:40 +0000
+From: "Chris Bannister" <kernel@cbannister.uk>
+To: netdev-bot+sashiko@kernel.org
+Cc: edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ davem@davemloft.net, netdev@vger.kernel.org, willemb@google.com,
+ horms@kernel.org, kuniyu@google.com, shuah@kernel.org,
+ linux-kselftest@vger.kernel.org, regressions@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Message-Id: <efcebbca-a312-4ff3-b99f-0e19d5c60e1f@app.fastmail.com>
+In-Reply-To: <179607837909.3146.12869515913198207631@kernel.org>
+References: <20261129223628.2167924-4-kernel@cbannister.uk>
+ <179607837909.3146.12869515913198207631@kernel.org>
+Subject: Re: [PATCH net 3/3] selftests: net: test that RTM_GETLINK answers from the
+ target netns
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-While I applaud the restraint in just having an LLM write the changelog,
-I had a really hard time reading this. How does this (LLM-assisted)
-version look? It feels more readable to me.
+Thanks for the review. The points about the test are fair, and I will
+send a v2.
 
---
+> Could the fix this test depends on be named by its subject rather than
+> as "1/3 and 2/3"?
 
-x86/shstk: Don't treat ARCH_SHSTK_UNLOCK as ARCH_SHSTK_ENABLE
+Yes. The test needs "rtnetlink: look the device up under RTNL in full
+rtnl_getlink() requests".
 
-On x86, normal arch_prctl() syscalls and ptrace() callers share
-shstk_prctl() to control user shadow stack. It identifies ptrace()
-callers by 'task != current'.
+> Could the message say who produced these results?
 
-ARCH_SHSTK_UNLOCK is only meant for ptrace() callers. Normal syscall
-callers should never use it. If they do, they accidentally get
-ARCH_SHSTK_ENABLE behavior.
+AI tools that I directed did those 80 runs, in VMs on a test machine of
+mine. I had not run the test when I posted it. I have now run it myself
+in VMs: it fails without the fixes and passes with them.
 
-This happens because ARCH_SHSTK_UNLOCK is handled only in the ptrace
-case. In the 'task == current' case, shstk_prctl() handles the other
-options and assumes that any remaining one is ARCH_SHSTK_ENABLE, so
-ARCH_SHSTK_UNLOCK falls through to the enable path.
+> Is a 'D' state enough to show that the sender is on the rtnl_mutex
+> wait list?
 
-This is surprising behavior, but does not give userspace any control
-that it doesn't already have.
+No. With a 50 ms sleep added before the lookup in a kernel without the
+fixes, the test passed all 20 runs when it should have failed.
 
-Check for ARCH_SHSTK_ENABLE explicitly and return -EINVAL for any
-unhandled option.
+Checking wchan instead is not simple, because the function it shows
+differs between kernels. It showed rtnl_setlink and rtnl_getlink,
+rtnetlink_rcv_msg for the request before e896e5c0734b, and
+rt_mutex_schedule with PREEMPT_RT. It never showed rtnl_lock or
+__mutex_lock in the kernels tried.
+
+> Should the test skip rather than fail in that case, so that fixing the
+> RTNL stall doesn't make this selftest fail?
+
+Yes, it should skip. On a kernel changed so that SIOCGIFCONF waits for
+the page before taking RTNL, the test did not fail. It passed all 20
+runs, because it mistook another sleep during the netns move for waiting
+on RTNL.
+
+> Would resolving the fault before the ASSERT fails keep a failing run
+> from stalling RTNL for the whole machine?
+
+Not by much, because a failed ASSERT ends the process, and that releases
+the lock. The stall comes from the waiting before it, so that is what
+needs a limit.
+
+> Should there also be a request by name?
+
+Yes. With only the lookup by name moved back before RTNL, the test still
+passed all 20 runs.
+
+AI tools that I directed also did the runs on changed kernels and with
+PREEMPT_RT.
+
+A question for the maintainers, following the one in the cover letter:
+is this test worth keeping? It relies on SIOCGIFCONF holding RTNL while
+it copies to user space, and checking the wait properly seems to need
+more reliance on kernel internals. I can send a fixed 3/3, or only 1/3
+and 2/3.
+
+pw-bot: cr
