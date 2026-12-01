@@ -1,134 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128279;
-	b=I48eSL6zKWCP6rt7IwwZFnq6VUbgFZrSUKE1eZgXsmRqFLxxEi974LuktOAX6XLBvC/U
-	 tQwfLkwn0IZWTCxvd6zDRabYYmG8K27l/K5yWYBQ8kcRccrHKRcZMRTVZdYpRvg90A7IU
-	 7HZBpj03RV1e0HcRbRvfZXi216a884wjvpAJ13h3KikMsHemnVZNmBcUUp/eEZAhFSgUz
-	 nqDCN+GmyHXw1C7EAmvgFFOLpVumlvx9KWVOWpvZK3qw+HGE/bb30OxvJj756y9pzznak
-	 j7GS6LrOI9pMxYFbS3y9hkcqVsvBopWxYqRE4CtlOUPgENW1nGMc2HFLE5f2X2bOG9g==
+	t=1796128912;
+	b=5lwilW6ZjITpWZLIb6apl0lHwj48besIKHJ5uvShOP+PHpPsKpqSq9839Hm4LHwcFHh6
+	 LOeIcCjNgAIkr+k/xttFumIXCEOxpteG0r37g1gn9QLCMJ0AOVND1z89XHi0QB7i5GJPR
+	 nH5vYo2B/2HChoy+wCG66p5HsaIcgH9cqg2av5/tPqR0GgeuLj679Yba0ZH6jS2LuYx9X
+	 1gdOk8/h5epObpQttuGEx5gttCZgmXi5RWM+9epPhPBG+iDSH5xNI7DOXNx5Iea9O9ePP
+	 d5F84yesXqq6a8zescanVBg4o9qW74/B5hCCDn67bUJK6gru5Yhf+0WtiflIuoljrjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128279;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=mKpjYv855zpTKoJVZKahxP7KoZpRMUYCGuaEYEye0B0=;
-	b=AnVuktWAycza2AYe8qpx4ANYMgQS3NBjOHBHR9PT0yDLZaTF/Y5mNPK/8VhvlzpIlOoc
-	 9bEfeWE7p5Yaj/3mvrmymfF3rU1Fz4r0SiRps81GXHyHg8Nph6A6vo+3SfvQGO5r2ZztD
-	 30cVHrhwzTDkOlSpOm0VoOxQ/u8m2KIDvPLkczeTyvW1/w0d0e4S7I0BxFFEqd3VzVL6f
-	 lCOgIU7eI+AbSK2UIKr2+6nhXSGcbG3ENJrY/6Coek9NZNjpOOju/ytdA1msRhGSPft8M
-	 +nwTN1ekm0KxoD4SDn19Gx2FDPa1SjDUtinoZ6GtdKiSYk/YXy30MEoqcCHxyNHwjJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128912;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=YowJBRoOTbW/QKBVrm2auqOf8DuLdy9a/dMS1tOdQQM=;
+	b=3c973QJxGZUO/CD3F1r7an/aGgBmnpwd9HtZ1MDuhjwYn3DnentcP3o9XJHDjg2ycjxe
+	 1hRDjMnV0HG0EaoWbe9W637XMj/XLd6kmXilU2P+oBcoVxwEEiQKfuWh+eFIBIfTE0qXG
+	 doa599NQmJtyXq0YrHHMRKNZvsqsKmflyQcYZ1Tc9vBd8tSHf1ysjunNG+UDz5/muXTpN
+	 eccMit8MmiXkqe+BXeorD0DhinJEXFedxKdMECSG3lejw4VUkDnEOcUwta0pAv6GQoxCT
+	 xY9xOZUuJQMoHdFxo5L6QE3LqLefFLe/AcxXVJzPnyIdeFc5byDFgv9hAi2uyw6QSoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=queasysnail.net;
-	spf=pass smtp.mailfrom=queasysnail.net;
-	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm1 header.b=VZqTRwg4;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=105lum6Z;
-	arc=none smtp.remote-ip=103.168.172.136
-Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2xCfiJS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0748606A31A
-	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 12:31:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0748606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0574B606A333;
+	Tue,  1 Dec 2026 12:41:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm1 header.b=VZqTRwg4;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=105lum6Z
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailflow.phl.internal (Postfix) with ESMTP id CD0441380E51
-	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 07:31:17 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Tue, 01 Dec 2026 07:31:17 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1796128277; x=
-	1796135477; bh=mKpjYv855zpTKoJVZKahxP7KoZpRMUYCGuaEYEye0B0=; b=V
-	ZqTRwg4dIe98oTZTXROy4yElm/l2RCxTp2HH+FZvzJPv2Yzx6wP2CuCT+XUEEip2
-	QC74mmasfoi0xVe/yTuncZ6J7nr9Y2qFZfjM46EKR094El30AaMdEB2oq+fYFrgE
-	pnthQfbBUrf9T4PXXVbjxiFnGu5ng7GIHNtqiw7EudhNUDyz0d0mv4keSuM/lK00
-	D1JLf5hXll3lOuAOwb63OuqD+nqRmW/hmX+PM6+Up2He02fliFMoo5LOPlsMMVsd
-	ZMaDZSjfAjAuBaj3nZw3WMTG0eVdyNTBBwTvVZ3re3hMebsFcFF7ilWqlxgMfPbE
-	aCblA/K210nfdKBaZzJdQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796128277; x=1796135477; bh=mKpjYv855zpTKoJVZKahxP7KoZpRMUYCGua
-	EYEye0B0=; b=105lum6ZpvfQs/Q+CZapYqGwl0QtmZeGJg/iaQgC7wXdHNN+dAb
-	QLmNwL/GxO4M6yvbBVBwNxbALeWmbJ1qGu+40208+zrQVkgldKc5jVxWpTiAuSSg
-	jEl5CMQLzQy959fSMOkGJvOmsPy7f7ucT+mx2/3c5rnB9cdWTdToz/XkcJdSpnMT
-	2ErwdbrIDwLJvznqZ/u+DMQ2jkK3K5OMekzkGeyjoT1lDyN0+Jye8vNJ8k7Eae7a
-	8JwoVnfrpuuuDiYEEtbvbbtxX8t3JwPV/YXEbjAsg7cnG++xlkwSOx5IDDPAGDws
-	938DHmNolVNMiyzBu0eHD3t5nyHf5qsz4NQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=queasysnail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796128277; d=queasysnail.net;
-	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
-	rt=PGxpbnV4LWtzZWxmdGVzdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Q17uGHo4325SXYgEffhU44oEbikOMbTbJjqWEwD7X31TC57
-	lXfRhLuVqLIdJtN/iI7VAJzPijbLLIYbKS5wKEGxeLdoCTBXaHTpSkjNT2oVzGSo
-	+QKcTTAePZMpvG3AxmVl2dvkvwQomYjwZBMY4pFpjCbGwevq3o/DcNQ5a0lR2VzL
-	osbC3Z5H6G2eQUiqj5eCjdCbJk1OS2sITtGCypXgvhBWnK1DPu5Jv56Xgl6Z8f+j
-	8Gwmbm7S2VLDcbetGp5vS+pKGLBzBlvnux/3yl3SlSAFpFLdkxAL/LtTxqtaggA5
-	vry6t9UaDR4jPCsBQcZraqCTcLEX/3UHeiak/HA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:9KYBCXogruwFMu+WiS6SwN07w3d+sRa3GLR+00WwwYM=:We2jSTTWhsa3UnWy2oyA3Vx2lOoyJeYa0bTssdwnqD8=;
-X-ME-Sender: <xms:Fb4OayPcXe6aTyu6nQt5fcoj0hrGNo4HeU31BCcagKSevlDD2e4Q2A>
-    <xme:Fb4Oayk0yzF6pzQ55BceBvZHcGMOo7BbhESjL15WG9MS7nq02lf0emSKJkCuJzGS3
-    ZxznZfcpua4O6kJ9_a1od7sYjRb94VTvRas7c6R_c1ni4o4hfeJEzts>
-X-ME-Received: <xmr:Fb4Oa9Xw787lYwL563mzQY6gdIfIRwJjRWmrM7ze40_MooWHGDp8b0N-WCE>
-X-ME-Proxy-Cause: dmFkZTFtMMYSM3THGm5plAUDtQJmZKCxc7W8H0ITdaBhowHxYW8eWvF1zIo6sP4nikvFa2
-    3drIbQ5+vvHwjvACEZu4BkR2JnK1PqjDgO7ogMp0C6huXDlxhmZosi5qY9SsvrVUbsMVrv
-    vP1pSV6OLTSV8bfA7+gmPBi40uQdN7JlWflP+OsauBVXYMIG6y0EyfWeXPVMAwrTTFH2AP
-    +3gNpk/pSaxQktVA/pRJnCtU/9dSYcXbpq83aoeles4FWRl/kMQ76AJUR/e3ZXL26gOBb9
-    M3DWz/yFm7qEx/voJvoDpOIBISaYQG1kxm3wyGNmYHHz2iTWC09KeTI8g9xQPIArHAdsdL
-    CQkYpiOZan5LkB6OuWiHadUDquXgUcz8Miq//umd8mnSthLDf1j6Qv7SsEbtalHZdeGyEj
-    kBq8EeCISFNgBngBYrlYFCXFaSghbJcCi8izCVUK0XcpfVz+/Ks2NUSzEBUl4OHzZKxgMY
-    TAq439qceab6rEKkbSg5rz+OfGSF6Ry5QOiY9H+zy2w9Gtdz3rSzCiRoi9SOSSE9WMYGhx
-    0npa9gAHDzu9ghA6oMfqciJH4JoOz5rcJLGCICYbfB0+ZVQe88bHGmghoQGAhiejvFy0mK
-    wVr2DcD8udmcxHCXrJ0hSFeyCVJH7nlOpzjrwgEyGGk4O7u2s7FhKxQeQ/1w
-X-ME-Proxy: <xmx:Fb4Oa5KP9i4LYxj83XtL-7ovfRcTP7UVsn4AAaZOAg_SfmU_x7iq4g>
-    <xmx:Fb4Oa5bpikjWvJPXrxkSk8CepDZU8Q3Qe-CJxbfa02dTMb5IcB_fyQ>
-    <xmx:Fb4Oa1Qsmx1oECCcECbRUXBZgxH3gW_N-nRgkzfj8jkn6IfUN2NEyA>
-    <xmx:Fb4Oa5hogRJ3AIuylUphWvahQswFnYGvRxyrTykYce8zbG-URiUsIg>
-    <xmx:Fb4Oa5VQc8HcOOVNVDa7119sXYs3F4LBaB530UjUJs1PTOOGE1jUw7-J>
-Feedback-ID: i934648bf:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 07:31:16 -0500 (EST)
-Date: Tue, 1 Dec 2026 13:31:14 +0100
-From: Sabrina Dubroca <sd@queasysnail.net>
-To: Martin Belanger <martin.nvme.dev@gmail.com>
-Cc: John Fastabend <john.fastabend@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2xCfiJS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAAB71F000C1;
+	Tue,  1 Dec 2026 12:41:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796128911;
+	bh=YowJBRoOTbW/QKBVrm2auqOf8DuLdy9a/dMS1tOdQQM=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=O2xCfiJSaYePY7RJEcYVKuDjrxA86oOHAiDzAE/Ax7bekU78GRjdQO3Eud/NbedNO
+	 Uq9brAFB3i/M3xii6gQTqeNu//rOyK2k8lCkmEPeyvE7Vd+9qYl3Ltudl3jJB1+ms8
+	 UfT3H3TsgmNrio0oqlTqJfVF7Ds3VfeBugOJPtuNsh0bPZn/noUPs80Xw9VaWXwWPn
+	 FhxYPqcCL/4i8ouRVyvm27VvqCorKyko/gfWbZePOdKdeZOylFgOXLJ7HqBlPmnTar
+	 6aNjBCmzeRYj8cgy/XYjMoqObANr05NeHBXEXSWyNprfFV5x9iawm+HhRhxfCdR7oF
+	 VZNSCy6EEt4Gw==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Yeoreum Yun <yeoreum.yun@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-acpi@vger.kernel.org,
+	acpica-devel@lists.linux.dev
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Suzuki Poulose <suzuki.poulose@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sami Mujawar <sami.mujawar@arm.com>, thuth@redhat.com,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Pawel Chmielewski <pawel.chmielewski@intel.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <shuah@kernel.org>, Len Brown <lenb@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	Hannes Reinecke <hare@kernel.org>, Chuck Lever <cel@kernel.org>,
-	kernel-tls-handshake@lists.linux.dev,
-	linux-nvme@lists.infradead.org,
-	Alistair Francis <alistair.francis@wdc.com>,
-	Martin Belanger <martin.belanger@dell.com>,
-	Daniel Pereira <danielmaraboo@gmail.com>
-Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
- kernel
-Message-ID: <aw6-EhjhIh5TuHIt@krikkit>
-References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
- <au5JP__7P_PzwDUe@krikkit>
- <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
+	Randy Dunlap <rdunlap@infradead.org>,
+	Mark Brown <broonie@kernel.org>,
+	Yeoreum Yun <yeoreum.yun@arm.com>
+Subject: Re: [PATCH RFC v3 7/8] attestation: providers: introduce CCA Guest
+ attestation provider
+In-Reply-To: <20261127-arm_cca_mr-v3-7-df3230afce8f@arm.com>
+References: <20261127-arm_cca_mr-v3-0-df3230afce8f@arm.com>
+ <20261127-arm_cca_mr-v3-7-df3230afce8f@arm.com>
+Date: Tue, 01 Dec 2026 18:11:39 +0530
+Message-ID: <yq5abj755g1o.fsf@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -138,158 +79,110 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
+Content-Type: text/plain
 
-2026-11-09, 07:14:01 -0500, Martin Belanger wrote:
-> Hi Sabrina,
-> 
-> On 11/6/26 16:40, Sabrina Dubroca wrote:
-> > I'm on a medical break so I won't be able to give this a proper review
-> > for another week or two, but since it keeps landing in my inbox, I
-> > want to make a comment.
-> [...]
-> > So this is kind of a "can we slow down until we agree that we
-> > really want that?"
-> 
-> I am sorry to hear that. I hope you feel better soon. There is no
-> hurry. I will not send a new version before we agree on the
-> direction.
+Yeoreum Yun <yeoreum.yun@arm.com> writes:
 
-Thanks. I'm back now, I'm not fully caught up on everything but
-getting there.
+> Introduce CCA Realm Guest attestation provider for retrieving:
+>
+>   - RIM, REM0-REM3 measurement registers.
+>   - CCA attestation token
+>   - CCEL event log
+>
+> used for CCA Realm Guest attestation.
+>
+> Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
+> ---
+>  drivers/attestation/Kconfig               |  10 +
+>  drivers/attestation/Makefile              |   5 +
+>  drivers/attestation/providers/cca_guest.c | 582 ++++++++++++++++++++++++++++++
+>  3 files changed, 597 insertions(+)
+>
 
+ [ ... 507 lines skipped ... ] 
 
-> >> kTLS does not currently handle TLS 1.3 KeyUpdate. It never sends a
-> >> KeyUpdate.
-> >
-> > Because it isn't meant to handle any part of the handshake at all,
-> > just the record layer.
-> [...]
-> > So what you're proposing is a very fundamental change to how kTLS
-> > works, I'm not convinced we want to go this way.
-> 
-> KeyUpdate is a handshake message, but it changes only record layer
-> state: the traffic key and the record sequence number. The new
-> secret is one HKDF-Expand-Label of the current one. Nothing else from
-> the handshake is needed.
-
-"nothing else but change the keys" is already significant IMO, even if
-recomputing them is quite simple.
-
-> > If userspace libraries don't do the right thing, we can fix the
-> > libraries.
-> 
-> I agree. The main users of this series are kernel consumers:
-> NVMe/TCP (host and target) and sunrpc (client and nfsd). They have
-> no user-space process above the socket. tlshd does the handshake,
-> hands the keys to the kernel and exits.
-
-Not a TLS expert (beyond what's in the kernel), but that feels wrong.
-
-> > And that can't be handled with the existing handshake subsystem?
-> 
-> Not without new problems:
-> 
-> - A handshake daemon cannot write the KeyUpdate record to a kernel
->   socket. It has no file descriptor for it.
-
-That sounds like something is missing in net/handshake.
-
-> - NVMe/TCP sets sk_set_memalloc() on its sockets so that it can
->   write out pages under memory pressure. A daemon has no such
->   guarantee. With root or swap on NVMe/TCP, the daemon can wait for
->   a page-in from the queue that waits for the daemon. An upcall or a
->   reconnect every few minutes makes this deadlock possible every few
->   minutes.
-
-Is swap on NVMe/TCP really a thing? This whole paragraph sounds
-bonkers to me.
-
-> - The traffic secrets must reach the kernel in any design. If each
->   consumer does the KeyUpdate itself, NVMe/TCP, nvmet-tcp, sunrpc,
->   nfsd and every future kTLS consumer need the same state machine.
->   In kTLS it is one implementation, which user-space applications
->   can use too.
-
-I think almost all of it could be in net/handshake.
-
-> >> the 2^24 limit can be reached in less than 10 minutes in many cases.
-> >
-> > My math says that's 28k records/second, it's a lot.
-> 
-> Storage traffic is different from HTTPS. The NVMe/TCP host sends one
-> TLS record per command, and a 4 KiB read is a 72-byte record. The
-> record count follows I/O operations, not bytes. 28k operations per
-> second on one queue is normal for NVMe. I measured one queue reaching
-> 2^24 records in about 80 seconds. Connections stay up as long as the
-
-I know rekeys in 1.3 are pretty lightweight, but this feels kind of
-silly.
-
-> host does, so even at 1000 records per second the limit comes after
-> about 4.7 hours.
-> 
-> Without KeyUpdate, the consumer must reconnect at the limit. For
-> NVMe/TCP this tears down all queues of the controller, stops the I/O
-> in flight and repeats every handshake. NVMe/TCP is storage for
-> critical systems: databases for banking and stock trading, AI
-> training data, and systems that hold personal data. These systems
-> cannot reset their storage every few minutes.
-> 
-> > I'm not yet convinced this is a strong enough argument to justify
-> > changing the model under which ktls operates
-> 
-> RFC 9846 4.7.3: after a KeyUpdate with update_requested, the receiver
-> MUST send its own KeyUpdate "prior to sending its next Application
-> Data record". If a sendmsg() or sendfile() is in progress on another
-> thread, nothing above kTLS can stop it before its next record. kTLS
-> checks before each record.
-
-And the next paragraph says "oh well there may be some messages in
-flight", so I don't understand what difference it makes to stop a few
-records earlier.
-"rekey ASAP" sure, anything else makes no sense to me.
+> +static int cca_guest_attest_drv_probe(struct arm_smccc_device *sdev)
+> +{
+> +	int ret, objects_count = 0;
+> +	unsigned long lower, upper, digest_size;
+> +	long max_token_size;
+> +	void *eventlog;
+> +	size_t eventlog_size;
+> +	struct cca_guest_attestation *cca_guest_att;
+> +	int ccel_obj_idx = 0;
+> +
+> +	ret = rsi_request_version(RSI_ABI_VERSION, &lower, &upper);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = cca_guest_hash_init(&digest_size);
+> +	if (ret)
+> +		return ret;
+> +
+> +	max_token_size = cca_guest_get_max_token_size();
+> +	if (max_token_size <= 0)
+> +		return -EINVAL;
+> +
+> +	eventlog = cca_guest_ccel_init(&eventlog_size);
+> +	if (IS_ERR(eventlog))
+> +		return PTR_ERR(eventlog);
+> +
+> +	pr_info("CCA Realm guest RSI version %lu.%lu\n",
+> +		RSI_ABI_VERSION_GET_MAJOR(RSI_ABI_VERSION),
+> +		RSI_ABI_VERSION_GET_MINOR(RSI_ABI_VERSION));
+> +	pr_info("Maximum Attestation token size: 0x%lx\n", max_token_size);
+> +	pr_info("Eventlog Size: 0x%zx\n", eventlog_size);
+> +
+> +	cca_guest_attestation_evidence_objects[objects_count++].max_length = max_token_size;
+> +
+> +	if (eventlog && eventlog_size > 0) {
+> +		ccel_obj_idx = objects_count;
+> +		cca_guest_attestation_evidence_objects[objects_count++].max_length = eventlog_size;
+> +	}
+> +
+> +	if (WARN_ON_ONCE(objects_count > ARRAY_SIZE(cca_guest_attestation_evidence_objects)))
+> +		return -EINVAL;
+> +
+> +	cca_guest_attestation_evidence_caps.objects_count = objects_count;
+> +
+> +	cca_guest_att = attestation_alloc(&sdev->dev,
+> +					  &cca_guest_attestation_provider,
+> +					  &ctlv_attestation_cca_guest_family,
+> +					  struct cca_guest_attestation, att);
+> +	if (IS_ERR(cca_guest_att)) {
+> +		ret = PTR_ERR(cca_guest_att);
+> +		goto free_eventlog;
+> +	}
+> +
+> +	cca_guest_att->version = RSI_ABI_VERSION;
+> +	cca_guest_att->digest_size = digest_size;
+> +	cca_guest_att->max_token_size = max_token_size;
+> +	cca_guest_att->ccel_obj_idx = ccel_obj_idx;
+> +	cca_guest_att->ccel_eventlog = eventlog;
+> +	cca_guest_att->ccel_eventlog_size = eventlog_size;
+> +	INIT_WORK(&cca_guest_att->state_work, cca_guest_state_workfn);
+> +
+> +	ret = attestation_register(&cca_guest_att->att);
+> +	if (ret) {
+> +		attestation_put(&cca_guest_att->att);
+> +		goto free_eventlog;
+> +	}
+> +
+> +	dev_set_drvdata(&sdev->dev, cca_guest_att);
+> +
+> +	pr_info("CCA Realm Guest attestation ctlvdev is registered\n");
+> +
+> +	return 0;
+> +
+> +free_eventlog:
+> +	if (eventlog)
+> +		kvfree(eventlog);
+> +	return ret;
+> +}
+> +
 
 
-[answering your new message here, since it arrived as I was finishing this:]
-> The series is not only for kernel consumers. User-space libraries
-> benefit as well.
+Could you make the above a helper that can be called from
+arm-cca-guest.ko instead of making it an SMCCC driver?
 
-Not much, since they can't rely on the new feature being present. So
-they will still have to implement everything needed to handle rekeys
-in userspace.
-
-> A library above kTLS cannot count records
-> precisely, because the kernel splits and merges the bytes it writes.
-
-Yeah, you're not meant to do that, but you get getsockopt() and get
-the recseq back.
-
-> It also cannot place a KeyUpdate at an exact point in the record
-> stream.
-
-Why not?
-
-> With the series, GnuTLS or OpenSSL can register the traffic
-> secrets when they install the kTLS keys. The kernel then handles
-> KeyUpdate in both directions, also for sendfile() and splice().
-> Without the secrets, nothing changes.
-
-Stealing handshake messages under a full TLS implementation's feet
-doesn't seem right.
-
-> If the direction is acceptable, I would like to post v7 before
-> net-next closes for the 7.5 merge window. v7 drops TLS_TX_KEY_UPDATE
-> and addresses the Sashiko findings on v6. If you still have doubts,
-> I will wait for your review and not post v7.
-
-I'm not convinced right now.
-
-If we end up going further with this approach, please CC some crypto
-folks on at least the first patch, so they can comment on that bit. At
-least the maintainers of lib/crypto, maybe also Herbert Xu (crypto/).
-
--- 
-Sabrina
+-aneesh
