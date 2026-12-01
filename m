@@ -1,111 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796083933;
-	b=rhZ9zXBj+t74adf09Dnf3G6Fsj8q+3hAxcB15VhR4Ts7JcSo29GAEdvJX3dpko6OsqC4
-	 VoRNsS8UQUhQuTcZoaHFKJKIOxfT5VtLMU8hAoWlMHpqX0L5+RJYz13FM8RZTuMwK2Ypd
-	 7g9TFYR3foyn44wCFU0OUBG2LrluHv+f1V5F8YYxoJTtcm9IXCgYB0O8M05rVwhleTzaN
-	 NtyPp90UTJEfGaDGw7dKO1Fert5X7gw43XsCtSe3b2h+Exdzuf53Znk84iGf3Z2gR60gq
-	 lzxsy7s2liAJHm8IrLzrOPHNMa8ar3JEjln/+8HaON+aJHUYHf/mZ/+UamvPB3quE3Q==
+	t=1796084104;
+	b=ashJkyaWe5Jb6QSnsthVFt3bnxhUt+AFLhjknFEHFtltBxg6+GPmfzbAl3Rb3yZ8q5vd
+	 QSVzOpGUdDXKarNSxmFFcObjziL6I5x8WGDCqnAeNN91OcJYcwZ/X6FHH2705aP42ViWz
+	 +qXbOfw/8NL+hOknSa3zRyr0GExGkuAqj/fB4zpXnnguKXaRhDe6e3jySOV1diG6yQdd5
+	 x2R9YMYlNFLS1FPxYMUkkmsC629mvwr0n31t/GWy6tEn61VK7MG7df3qfBww7jY4OZ+IC
+	 rdxatp6TShsIgwMXexleLiXk+W5eTpOxw0nz/egZZDOg5unHtpEXT+yOC4+0HA8Yf4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796083933;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=ilwvizxmpgEJuIsme/SP4PiIXX7GeTFEuZMRSxU8ORo=;
-	b=5OeSJpdyluVLEcm9lo3VcB8G+QGcxJWCwW/miMdnVfN1GydhqjlW8D1J6Z9pp+IzgFjI
-	 MFSgCFajW120ladAt/ZeRZ+kKgkcyOPaX312MFPk/9s4ChRMQ4b9KoWKOvz7yKdIwIk/m
-	 vLR9zRH0zEa9ADIyKZtze5qJLahwcLSRfToXy+REuEjpaHBM23CUuBOHGsPYYd/U1fKWm
-	 faIArCKp7RgMLTUYWPHwzzTwYgImeCnaRlkGk1i49GF2RbGXDrlayNwUDXi36AsMOS68n
-	 aPhKPXio3vmj1ghdTYAD87yPQmIR6t72DR5EWBW3DpwAke9Q/ffbhTC1AIpcbKDNYGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796084104;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
+	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=sI9RofJq10NDhYwg/a0HdQUGKrWQf+bu4k91Pa/0x7M=;
+	b=GDl/7BRcz3F6lD4WXJew69lIrLbYXIeO9TtvJKDuy3edP1SdFqtMVUv3Eg8MPHeQEWUN
+	 5rqn+tmzQs3B+iEOGNAAo6SuPwej3UFRTKwsiiT1xNCHVPSYlUePg6bYuPdzJOYSenDY1
+	 ZSaFtdaogRaNRS1NUa6ailCkfGAzD/xB+8cTAQRv3PW75sOWM6yFo6upemX2RNf2tiwZh
+	 +iez4I5VboC8VBsINJ5ugAmUflNGgchApfEHdKWcTd4uoFkiaUFzAzg1YJCN2xoZE1Mdp
+	 QpZ2tZg+PIcGTsmaA+WIY22fqMTQFKW8b429Wqyu6/0NFnjXF+eKRmzKa7WG7vwhOGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cbannister.uk;
-	spf=pass smtp.mailfrom=cbannister.uk;
-	dkim=pass header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=QRkQ1nnt;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="l0y/L3l5";
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C499606A32C
-	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 00:12:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C499606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cbannister.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cbannister.uk
+	dmarc=pass header.from=uniroma2.it;
+	spf=pass smtp.mailfrom=uniroma2.it;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=GzM5fA26;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=wLSoLwXs;
+	arc=none smtp.remote-ip=160.80.4.32
+Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87D71606A329;
+	Tue,  1 Dec 2026 00:15:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87D71606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=QRkQ1nnt;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=l0y/L3l5
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfout.stl.internal (Postfix) with ESMTP id 720E11D00591
-	for <linux-kselftest@vger.kernel.org>; Mon, 30 Nov 2026 19:12:12 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-01.internal (MEProxy); Mon, 30 Nov 2026 19:12:12 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cbannister.uk;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
-	 t=1796083925; x=1796170325; bh=ilwvizxmpgEJuIsme/SP4PiIXX7GeTFE
-	uZMRSxU8ORo=; b=QRkQ1nntNO8pi9syozKtnSwR3GHcVrpKTptXo/wcrYeryn45
-	beiBItpJioDLO7RRqGmsXW5H6wDUvOiM54ndFqXD4c2jEq44GUkTkSe/fxyOkdVC
-	Whotiaulcq/9mDX8zQLg6zokbQAEKU5PX74Z8/BFNb6LyrjjNdlY5m8A7osmrIe9
-	yEepzJChFe0nilqpzEiT04OQ7IC+cRPgW8u4vGhalqpXZCQKMOCUiu5msRf3WeYh
-	YvZjKfoPqwUT6N/Qj85Ri/M/tQD9nErD6F3H8AKczeW2tLogc510Cswe8OUqvjz4
-	2qcF6rw6aZntoNIW9bXCAjHiomJ0K/Q8PSs0hg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796083925; x=
-	1796170325; bh=ilwvizxmpgEJuIsme/SP4PiIXX7GeTFEuZMRSxU8ORo=; b=l
-	0y/L3l5bmxSn6B/AB18hOxNsGZKgG+E99B+fdLLhoy20FGnEpriNUKV8eUaftNPv
-	PT4WsxqhHk+s/UmsH8BdTWjPrQ2gSHbrnBGmBEwnux2314ue5/QmS6SH647M4vnL
-	8bG9Mc46Ye+I7KSsdpPUOywhDR0dSP39fIr4GQrtWmUZnFVia4adDeJWNSoV8hmf
-	ZhvIgli6ZhNWbLQbpmdQT37MpfMOvZEFfbdpDSuGKVDROBPnq+dQEKy8NuIZHbtS
-	2Ul4ZR+UQDbOMxuMdrZCn54SQGLw9gbeCn5t74J5Tl/YgFHvCFEl0Qc7zUkq84Ya
-	DUEUGD/pDacvSHwTogC0g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=cbannister.uk a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796083925; d=cbannister.uk;
-	mf=PGtlcm5lbEBjYmFubmlzdGVyLnVrPg==;
-	rt=PGxpbnV4LWtzZWxmdGVzdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:kBixVHGSoisvxejuEw3u6mHj+vv7vfsMS5NfIzG902rHpBJ
-	+oqIZ260dT0RIo3l9/pyBuE+nOMSiNnTVBJUo36BD9rhLupO3yuFkFBAi6Z6rP5e
-	16PSyB/Hsrivwv5Pz4XBXD0xB8vzZS5HP4/dBS/nocbGCjuj/j0zZt+1CVCIASok
-	O5jLmmL6LZoClABuP9ebZL0YPWD4xbG254mH5E3/WoWS/WxFbHOqT2EvM7qH9ZRH
-	M1FJ9NvIxCV57ROOeOSJRG6DrIx+fzoQ7njDPCR0d8xzWK8iOs9t8EvZ+oEaFybt
-	4ABKabEbO+otqC00L+SbkYAAhJ1nWaFvP8bR2JQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:EaIwHpyc4fpPgzzKPbKbieJ+1OXxI6N92sRCy4uPTHQ=:ilwvizxmpgEJuIsme/SP4PiIXX7GeTFEuZMRSxU8ORo=;
-X-ME-Sender: <xms:0RAOa_DzKMdKMecZ1zyndbe8oP0vMlYQn7eMxYuBWLPH2LzmRZ1YDg>
-    <xme:0RAOawVRaHStg34wh4dmDQ6S1k4WgJQkaGO_uMyrPVcitQZsCv0KtJE7U11WRZHCC
-    RnnWn4y_TPOkfROImfGzHWarA6uJNtpK2VYO5SRSZRmlGFZ8jlS5J7t>
-X-ME-Proxy-Cause: dmFkZTEz5ZfJUkpbQ3D8v1D/NbOoVOiGID7xbS5KV4LkSHcB2WHpZopcgCkqN6UGlzbQca
-    uhAzZPyfItuxJ12xlqMYxyv23GKL2Xk9KBhXfPyj6ng59obCfuJuMoSsnUPDwTeAx3Et+o
-    3eA0uXpW77tg6rAX2xcHnLt331FTZtk13JFbRqErCn7wi7pQuO5qkUAv5bqWW9r5HuFsUB
-    fz6NBU/gVb1wOiCWPiLmLD1P/PAfA/GZc1y0SV8vWo6v1BT143OxHw1B1LPRiamkYhfTct
-    xW513oHB7N2w0lTxHsoc4ICrcjs8Cr2jpYqLos4f2aprXs92MmYvLwCax0l7uQmwfihHAF
-    /f8V8E/ih8IzZsuxpczA90N0jzMKX4dbXFCaCA/S1bhl9yPrHMkgR9x0/g1qG2sBgSuWuS
-    JuUv162tE3EqwXee3xQwdI2iQkRSsIfWrBUOZFudeOS6AIBBrohFMA8U++fCIx0Ifl28p8
-    LVK22IkV3uO2KoStWqXKjQ0s38BnzEiqjROG4Iyz1OwUhiGGhkkzC7Fp/8sIoknPeCk0Is
-    Igg1LOz9XqnmXzWqqjQPzGOEV1s9xox+CuKbB9ue36fODyOjmmzLc73iSom0nkhCI1IJVH
-    UY18DHeJCW6aFiNf3UHoEVKNc3evf1NU0lHSEfF18yxv4DgBAPrU3U5U+y7g
-X-ME-Proxy: <xmx:0xAOa192c4hZMA9Ubi4GPa4vxPFeNkC6pd_34JMtI2gNiCJitgCaww>
-    <xmx:0xAOa-4Hl4dFltJe0glMbS0wUUc6fRV_7zb06TONmAZ7lB3FtcD0cA>
-    <xmx:0xAOa2a8QD9nd_v4DEHrOvL5rS59NBco25kGAnxgUcKoPg0mJSxG_w>
-    <xmx:0xAOa48a-tf7McA1ZGMDa_KdVhnwg1VJGxdH8_NLY6AATy79uYnFvg>
-    <xmx:1RAOa5bUwGmbDqeq4lChZXlxOPpmFrGXtRipku63jNeroeBFWXbM9hQ->
-Feedback-ID: ic4a04a9c:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 1759A32A0099; Mon, 30 Nov 2026 19:12:01 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=GzM5fA26;
+	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=wLSoLwXs
+Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
+	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6B10ERVI012808;
+	Tue, 1 Dec 2026 01:14:32 +0100
+Received: from lubuntu-18.04 (unknown [160.80.103.126])
+	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id AF34F12030F;
+	Tue,  1 Dec 2026 01:14:22 +0100 (CET)
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
+	s=ed201904; t=1796084063; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=sI9RofJq10NDhYwg/a0HdQUGKrWQf+bu4k91Pa/0x7M=;
+	b=GzM5fA269fhhyqLkgNkVRrOZJmho2BmXYmcSlGfMlYDLvqGjVAu5gx79JQssuTl/Ul/n6X
+	RGrGVlmkC3/yf8Dg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
+	t=1796084063; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=sI9RofJq10NDhYwg/a0HdQUGKrWQf+bu4k91Pa/0x7M=;
+	b=wLSoLwXsplADi8u2yxdLM1bf1pGse1sREom4CqlxhSMoI9rcC3raU8GhoOd8+wlsqL9af4
+	8g56NZl87PrgYksMhexrnXEW7R6GKA31uxCb8rvQw7ALIakdpbmZQFevXlNK1Ai8PkE1F+
+	xGouPGQEYkO9Ku2nYnEHF+UPbf5nX0ISpPl14zAUduyLf1M57yigUUk9cW4q9rqkqk9+MD
+	f65FCzmRjUJ7m96SFtCM3LQsEuStdXHYDUobR6bmclSbd41bba+/LFVlrIentzk7Lre1pg
+	jIz8wGj2VaHaZszj/h/GMiagyTC4LdyRl7ZT4R2Ad3R4N6DDJnGOG4xpQelfiQ==
+Date: Tue, 1 Dec 2026 01:14:21 +0100
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        Shuah Khan
+ <shuah@kernel.org>, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        Hangbin Liu <liuhangbin@kylinos.cn>,
+        Justin Iurman <justin.iurman@gmail.com>,
+        Stefano Salsano
+ <stefano.salsano@uniroma2.it>,
+        Andrea Mayer <andrea@common-net.org>,
+        Andrea
+ Mayer <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH net-next v5 5/5] selftests: seg6: add PSP flavor testing
+ for SRv6 End.X
+Message-Id: <20261201011421.0f393abeefcb9c4f3c5f0ee4@uniroma2.it>
+In-Reply-To: <20261126-srv6_flavors_endx-v5-5-4d8232eec404@kylinos.cn>
+References: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
+ <20261126-srv6_flavors_endx-v5-5-4d8232eec404@kylinos.cn>
+X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -114,79 +93,356 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: A_m61xmPlSDw
-Date: Tue, 01 Dec 2026 00:11:40 +0000
-From: "Chris Bannister" <kernel@cbannister.uk>
-To: netdev-bot+sashiko@kernel.org
-Cc: edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- davem@davemloft.net, netdev@vger.kernel.org, willemb@google.com,
- horms@kernel.org, kuniyu@google.com, shuah@kernel.org,
- linux-kselftest@vger.kernel.org, regressions@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Message-Id: <efcebbca-a312-4ff3-b99f-0e19d5c60e1f@app.fastmail.com>
-In-Reply-To: <179607837909.3146.12869515913198207631@kernel.org>
-References: <20261129223628.2167924-4-kernel@cbannister.uk>
- <179607837909.3146.12869515913198207631@kernel.org>
-Subject: Re: [PATCH net 3/3] selftests: net: test that RTM_GETLINK answers from the
- target netns
-Content-Type: text/plain
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
+X-Virus-Status: Clean
 
-Thanks for the review. The points about the test are fair, and I will
-send a v2.
+On Thu, 26 Nov 2026 14:27:27 +0800
+Hangbin Liu <hangbin.liu@linux.dev> wrote:
 
-> Could the fix this test depends on be named by its subject rather than
-> as "1/3 and 2/3"?
+Hi Hangbin,
+thanks for the v5, and for all the work across the versions.
 
-Yes. The test needs "rtnetlink: look the device up under RTNL in full
-rtnl_getlink() requests".
+The main points are on the commit message, setup_rt_unreachable() and
+the probe helper. The rest are smaller points.
 
-> Could the message say who produced these results?
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
+>
+> Add an End.X flavor scenario to srv6_end_flavors_test.sh that applies
+> the same PSP policies as the End scenario, alone and combined with
+> NEXT-C-SID, with every node bound through its adjacency (e.g. 4>2 for
+> rt-4 towards rt-2, 2>h towards the host).
+>
+> Teach the policy helpers about <nodeid:op:act> elements:
+>   - __get_srv6_node_id() and __get_srv6_adjacent_id() return the node
+>     and adjacent id
+>   - __get_srv6_rtcfg_act() extracts the action
+>   - __get_srv6_act_cfg() derives the End.X next hop (nh6)
+>   - __get_srv6_param() takes the behavior parameter (adjacency for
+>     End.X, 0 for End)
+>   - __get_srv6_func() picks the Function for an <act> <op> pair
+>   - build_csid()/get_rt_sid() encode the parameter and adjacency into
+>     the SIDs (e.g. fcbb:0:34a9:: is End.X on rt-3 towards rt-4)
+>   - __check_srv6_rtcfg() validates each element node against the
+>     behavior with a per-act regular expression
+>
+> Reuse the existing psp and next-csid,psp helpers for End.X, and add a
+> consumed-SRH test that inserts the extra SRH on the ingress router,
+> since the End.X policy forces the next hop.
+>
+> Install unreachable routes in table 90 for the next SID of each End.X
+> hop under test, so that a broken End.X that falls back to End fails the
+> lookup while a working End.X still forwards via nh6.
 
-AI tools that I directed did those 80 runs, in VMs on a test machine of
-mine. I had not run the test when I posted it. I have now run it myself
-in VMs: it fails without the fixes and passes with them.
+If I read the setup right, the routes are not for each End.X hop,
+only for the ones on rt-3 and rt-4 from hs-1 to hs-2. These seem to
+be enough, as on these hops the packets take the paths of
+input_action_end_x() without flavors, with the RFC 8986 flavors and
+with the NEXT-C-SID shift. Thanks also for the route on rt-4 for
+(i.c), which is the one for the shift.
 
-> Is a 'D' state enough to show that the sender is on the rtnl_mutex
-> wait list?
+>
+> Extend test_kernel_supp_or_ksft_skip() to probe End.X psp as well as
+> End psp. Failures after a successful probe no longer abort the run, and
+> when End.X psp is missing the scenario is skipped through
+> log_test_skipped() so it still appears in the summary. iproute2 already
+> supports the PSP flavor with End.X.
+>
+> Add the packet path to each test section so the route taken by the
+> traffic is clear.
+>
+> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> ---
+>
+> Hi Andrea, The changelog line is getting extremely long. Please let me
+> know if you'd like me to split this into smaller pieces. Thanks a lot
+> for your kind review.
 
-No. With a 50 ms sleep added before the lookup in a kernel without the
-fixes, the test passed all 20 runs when it should have failed.
+To me most of the changes look tied together. The new helpers are
+added for the End.X elements, and without the End.X scenario their
+End.X parts would have no user.
 
-Checking wchan instead is not simple, because the function it shows
-differs between kernels. It showed rtnl_setlink and rtnl_getlink,
-rtnetlink_rcv_msg for the request before e896e5c0734b, and
-rt_mutex_schedule with PREEMPT_RT. It never showed rtnl_lock or
-__mutex_lock in the kernels tried.
+One part that could be split out is the read back of the route in
+the probe. It also applies to the End probe, which is already in the
+tree, so it could be its own patch, before this one.
 
-> Should the test skip rather than fail in that case, so that fixing the
-> RTNL stall doesn't make this selftest fail?
+Just an idea on the length of the message. The other paragraphs
+already say what the tests cover, how they catch an End.X that falls
+back to End, and when they are skipped. IMHO the list of the helpers
+is the part that could be shorter, for example a few lines on what
+changes in the elements and in the SIDs, such as the adjacency in
+the End.X SIDs (e.g. fcff:3::400a, fcbb:0:34a9::).
 
-Yes, it should skip. On a kernel changed so that SIOCGIFCONF waits for
-the page before taking RTNL, the test did not fail. It passed all 20
-runs, because it mistook another sleep during the netns move for waiting
-on RTNL.
+> [snip]
+> +# Given the encapsulation action, current router and next hop as input, the
+> +# function will return the action-specific configuration.
+> +# i.e. input: "End.X 2 0", output: "End.X nh6 cafe::2"
+> +#      input: "End.X 4 2", output: "End.X nh6 fcf0:0:2:4::2"
+> +__get_srv6_act_cfg()
+> +{
+> +	local act="$1"
+> +	local rt="$2"
+> +	local neigh="$3"
 
-> Would resolving the fault before the ASSERT fails keep a failing run
-> from stalling RTNL for the whole machine?
+Nit: as in the examples of the other helpers, the three arguments
+could be quoted one by one, "End.X" "2" "0".
 
-Not by much, because a failed ASSERT ends the process, and that releases
-the lock. The stall comes from the waiting before it, so that is what
-needs a limit.
+> [snip]
+>  get_rt_sid()
+>  {
+> -	local rt="$1"
+> +	local node="$1"
+>  	local op_type="$2"
+> -	local func="$3"
+> +	local act="$3"
+> +	local func="$4"
+> +	local param
+>  	local csid
+>  
+>  	if op_has_next_csid "${op_type}"; then
+> -		csid="$(build_csid "${rt}" "${func}")"
+> +		rt="$(__get_srv6_node_id "${node}")"
+> +		param="$(__get_srv6_param "${act}" "${node}")"
+> +		csid="$(build_csid "${rt}" "${param}" "${func}")"
+>  		echo "${LCBLOCK_ADDR}:${csid}::/${LCBLOCK_NODEFUNC_BLEN}"
+>  		return
+>  	fi
+>  
+> -	echo "${LOCATOR_SERVICE}:${rt}::${func}"
+> +	case "${act}" in
+> +	"End.X")
+> +		rt="$(__get_srv6_node_id "${node}")"
+> +		param="$(__get_srv6_param "${act}" "${node}")"
+> +		echo "${LOCATOR_SERVICE}:${rt}::${param}${func}"
+> +		;;
+> +	*)
+> +		echo "${LOCATOR_SERVICE}:${node}::${func}"
+> +		;;
+> +	esac
+>  }
 
-> Should there also be a request by name?
+rt is not local anymore.
 
-Yes. With only the lookup by name moved back before RTNL, the test still
-passed all 20 runs.
+> [snip]
+>  #       cafe::x:yy on the loopback of the host (e.g. 2:e9)
+>  #  $2 - SRv6 router configured for enforcing the SRv6 Policy
+>  #  $3 - compact way to represent a list of SRv6 routers with their operations
+> -#       (i.e. behaviors) that each of them needs to perform. Every <nodeid:op>
+> +#       (i.e. behaviors) that each of them needs to perform. Every
+> +#       <nodeid:op:act>
 
-AI tools that I directed also did the runs on changed kernels and with
-PREEMPT_RT.
+Nit: "<nodeid:op:act>" is alone on its line. The lines of this
+paragraph could be rewrapped.
 
-A question for the maintainers, following the one in the cover letter:
-is this test worth keeping? It relies on SIOCGIFCONF holding RTNL while
-it copies to user space, and checking the wait properly seems to need
-more reliance on kernel internals. I can send a fixed 3/3, or only 1/3
-and 2/3.
+>  #       element constructs a SID that is associated with the behavior <op> on
+>  #       the <nodeid> node. The list of such elements forms an SRv6 Policy.
 
-pw-bot: cr
+Nit: with <act>, the behavior no longer comes from <op>, which now
+gives only its flavors. "(i.e. behaviors)" and "associated with the
+behavior <op>" need an update, and so does the comment of
+__get_srv6_rtcfg_op().
+
+>  #       For "next-csid,psp", <nodeid> is a comma-separated list of node IDs.
+>  #       The element constructs a C-SID container with the C-SIDs of these
+>  #       nodes, e.g. "4,2:next-csid,psp" gives fcbb:0:40e9:20e9::.
+> +#       For End.X, the <nodeid> includes ">" and the adjacency ("h" for the
+> +#       host), and <act> is "End.X".
+>  __setup_rt_policy()
+
+> [snip]
+> +# Set up an unreachable route on a router so that a lookup of the next SID
+> +# fails under End, while End.X still forwards via its adjacency (nh6).
+> +# args:
+> +#  $1 - router to configure
+> +#  $2 - adjacent router, or a NEXT-C-SID node list (e.g. "4" or "4>2,2>h")
+> +#  $3 - operation <op> of the element (e.g. "psp" or "next-csid,psp")
+> +setup_rt_unreachable()
+> +{
+> +	local rt="$1"
+> +	local adj="$2"
+> +	local op_type="$3"
+> +	local net_prefix
+> +	local devname
+> +	local nsname
+> +	local sid
+> +
+> +	nsname="$(get_rtname "${rt}")"
+> +
+> +	case "${op_type}" in
+> +	"psp")
+> +		sid="${LOCATOR_SERVICE}:${adj}::/32"
+> +		devname="veth-rt-${rt}-${adj}"
+> +		net_prefix="$(get_network_prefix "${rt}" "${adj}")"
+> +		ip -netns "${nsname}" -6 route \
+> +			change unreachable "${sid}" \
+> +			table "${LOCALSID_TABLE_ID}"
+> +		defer ip -netns "${nsname}" -6 route \
+> +			change "${sid}" \
+> +			table "${LOCALSID_TABLE_ID}" \
+> +			via "${net_prefix}::${adj}" dev "${devname}"
+> +		;;
+
+This case changes the underlay /32 into an unreachable route and
+restores it in the defer. As in the next-csid,psp case below, an
+unreachable route for the exact address, e.g. fcff:4::2af1, would
+leave the underlay /32 as it is. Or am I missing something?
+
+> +	"next-csid,psp")
+> +		sid="$(build_csid_container "${adj}" "End.X" \
+> +			"${ENDX_CSID_PSP_FUNC}")"
+> +		ip -netns "${nsname}" -6 route \
+> +			add unreachable "${sid}" \
+> +			table "${LOCALSID_TABLE_ID}"
+> +		defer ip -netns "${nsname}" -6 route \
+> +			delete "${sid}" \
+> +			table "${LOCALSID_TABLE_ID}"
+> +		;;
+> +	esac
+> +}
+
+If the /32 is not needed, why not make the function take two
+arguments, the router and the element of the next SID, as in the
+Policies? For example:
+
+	setup_rt_unreachable 3 "4>2:psp:End.X"
+	setup_rt_unreachable 3 "4>2,2>h:next-csid,psp:End.X"
+
+The SID could then come from get_rt_sid() or build_csid_container(),
+as in __setup_rt_policy().
+
+> [snip]
+> +setup_endx_flv_psp()
+> +{
+> +	SETUP_ERR=1
+> +
+> +	setup_hs_lo_addr 1 1 "${ENDX_CSID_PSP_FUNC}"
+> +	setup_hs_lo_addr 2 2 "${ENDX_CSID_PSP_FUNC}"
+> +
+> +	# The same SRv6 policies as in setup_end_flv_psp, except using End.X
+> +	setup_rt_policy_ipv6 2 1 "3>4:noflv:End.X 4>2:psp:End.X 2>h:psp:End.X"
+> +	setup_rt_policy_ipv6 1 2 "1>h:psp:End.X"
+> +
+> +	setup_rt_policy_ipv6 "2:${ENDX_CSID_PSP_FUNC}" 1 \
+> +		"3>4:next-csid,psp:End.X 4>2,2>h:next-csid,psp:End.X"
+> +	setup_rt_policy_ipv6 "1:${ENDX_CSID_PSP_FUNC}" 2 \
+> +		"4>3,3>1,1>h:next-csid,psp:End.X"
+> +
+> +	# (i.a) add fcff:4::/32 unreachable on rt-3 and fcff:2::/32 on rt-4
+> +	# (i.c) add fcbb:0:42a9:20a9:: unreachable on rt-3 and fcbb:0:20a9::
+> +	# 	on rt-4
+
+Nit: "on rt-4" could be aligned under "add" with spaces after the "#",
+rather than a space and a tab, as in the rest of the file.
+
+> +	setup_rt_unreachable 3 4 "psp"
+> +	setup_rt_unreachable 4 2 "psp"
+> +	setup_rt_unreachable 3 "4>2,2>h" "next-csid,psp"
+> +	setup_rt_unreachable 4 "2>h" "next-csid,psp"
+
+If the function keeps its three arguments, the exact address could come
+from "4>2" in $2, and "2>h" would keep the two calls in the same form:
+
+	setup_rt_unreachable 3 "4>2" "psp"
+	setup_rt_unreachable 4 "2>h" "psp"
+
+"psp" can stay, as it is already the <op> of the element of the next
+SID, 4>2:psp:End.X.
+
+> [snip]
+> +__check_srv6_rtcfg()
+> +{
+> +	local element="$1"
+> +	local op_type
+> +	local node_re
+> +	local nodes
+> +	local act
+> +
+> [snip]
+> +	for node in $(echo "${nodes}" | sed 's/,/ /g'); do
+> +		if [[ ! "${node}" =~ ${node_re} ]]; then
+
+node is not local, so the loop writes the node of its caller,
+__setup_rt_policy().
+
+> [snip]
+> -test_kernel_supp_or_ksft_skip()
+> +__test_kernel_supp_or_ksft_skip()
+>  {
+> -	local flavor="$1"
+> +	local action="$1"
+> +	local flavor="$2"
+>  	local test_netns
+> +	local policy=()
+>  
+>  	test_netns="kflv-$(mktemp -u XXXXXXXX)"
+> +	policy=(action "${action}" flavors "${flavor}")
+> +	if [ "$action" == "End.X" ]; then
+
+Nit, a style preference: "${action}" here, as on the line above.
+
+> [snip]
+> +# Exit directly if the End action is not supported; return 1 for other
+> +# actions when they are not supported.
+> +test_kernel_supp_or_ksft_skip()
+> +{
+> +	local ret
+> +
+> +	__test_kernel_supp_or_ksft_skip "$1" "$2"
+> +	ret="$?"
+> +
+> +	if [ "$ret" -ne 0 ] && [ "$1" == "End" ]; then
+>  		exit "${ksft_skip}"
+>  	fi
+>  
+> -	ip netns del "${test_netns}"
+> +	return $ret
+>  }
+> [snip]
+> +test_endx_flv()
+> +{
+> +	if ! ${HAS_ENDX_PSP}; then
+> +		log_section "SRv6 connectivity test hosts (h1 <-> h2, End.X)"
+> +		log_test_skipped "SRv6 End.X tests, no End.X PSP in the kernel"
+
+Nit: in v4 the probe exited when it could not set up its netns or its
+dummy device. In v5 it returns, so this message is also printed in
+these cases, and the kernel is not checked. A message like "End.X PSP
+probe failed" would be accurate in every case, as the probe already
+prints the reason.
+
+> [snip]
+> +test_kernel_supp_or_ksft_skip End psp
+> +test_kernel_supp_or_ksft_skip End.X psp && HAS_ENDX_PSP=true
+
+Here the helper exits for End and returns for End.X when the action
+is not supported, but its name says that it skips. In v4 the probe
+was inside this helper, while in v5 it is on its own, in
+__test_kernel_supp_or_ksft_skip(), and returns on every path. Could
+the probe be renamed, for example to check_kernel_support(), and called
+directly by the End.X line, as check_srh_match_support() is? Then the
+helper could always exit when the probe fails, and the test results
+stay the same:
+
+	# Exit with ksft_skip when check_kernel_support() fails, e.g. when
+	# the action with the flavor is not supported.
+	test_kernel_supp_or_ksft_skip()
+	{
+		local action="$1"
+		local flavor="$2"
+
+		if ! check_kernel_support "${action}" "${flavor}"; then
+			exit "${ksft_skip}"
+		fi
+	}
+	...
+	test_kernel_supp_or_ksft_skip End psp
+	if check_kernel_support End.X psp; then
+		HAS_ENDX_PSP=true
+	fi
+
+Thanks again,
+
+Ciao,
+Andrea
