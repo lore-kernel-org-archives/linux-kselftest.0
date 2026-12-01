@@ -1,96 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118732;
-	b=RMls13EgrxF2xeUgnKUUXggLmUYN+S4I05+9lp4GhmgY53K/umz0Ov1d8X5zE5+ApfFZ
-	 kLrJccxMGQu/dZJsv4J1LNZzOBAHFcUktMz1t1ofQ6wWv2vMMlpqp5t9D5DOLUVHa/LtY
-	 wbz+X5F8Hlj5UltHJiiM2WxT3zL4A7hQ5lCioU1OQpsSuBLUhjVJk79NbWhRUPd/btW2A
-	 IubKcP+QvdG5aEULxmwBPxueOB8nRJJAj3wPSbY4DH/4n9m36/xPv92iG16IqE5RSh9Aw
-	 h0PmiB5AsOgm+WHMiT51v1VWJoFRV26RWi4rn8UKV9xnEbQhuKadTvr/WbKmwyK45WA==
+	t=1796118735;
+	b=IWzDkICJ2xelTaSZS1RY93w1TOCSsNRi3wEj4OtAgKWCQiAhmOoEm1x6ciqxPL/KSd4h
+	 Cuf0dOEBb9XPCVoJMM5Bip/UElRekK9b2ftTlegpNLMohjdY6yuItQJUFu+CpiiZTsXfs
+	 XCebHXApjx3m3NY+f8y66qmqzng/rMIi0lUVnvuJQhpGH2igpdWTEljSijLoLNzdpPnBY
+	 H1Q0zG3HGh0Vah3e5tPz0LNGN3zX40W3v9TbMCeocL8m/HWZDrv78PW88vOGOFMXLX3Uq
+	 Ei+LkH2wfGmr/3D+yI5lvm0la+saKHg27hb0UoJh6sd94V26I5chPNsLls1JQ/rQy0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118735;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=x9bOGAN9hb0ZlKeB5wxL2+u8dP7XbW3Jwu8BcVySc4E=;
-	b=sgVlD7mwxqLB9uwIGCUrTSVxla72bYgtE8eOISmkrtaL3LTNmUYv9Xvt1wP+ZzBrwMAT
-	 WlhGaOWjSfgckzimfa183Zix5NBpaUGL0SiH/wCXElJXTBKWzTK/I8CbmJG5sx64mCEWe
-	 SapjYFki3dPtDm0ppaf64AtCDhV8bHhW6noWGk/Xl7ETZ18CS90UL/XAEOdlSHfZYG4Bc
-	 yQM8M2PuJr60uadvbkjBx0dUB0Yo3fDcu/XrUFn96txBa0/aTxDpmw5J+BDQa4myavJx0
-	 xUHwTqseFoxEH3GSwcM+EZqHPfzTu1RBdYYb1vdaapOAd+rAqwp6D3s32Mm/lA7nCwQ==
+	bh=ydT5FvOLmvdg47vGMxTkwkcjU9HcQpcLrUeMKefFDA8=;
+	b=5LPPHAXKFbUBUQyGnVSBiqizvT/92kQzbcTJZPp9dRFIhEZM6qdqGs63ZHHmHvT9aiLR
+	 WILgTvfLJc0HmXL1rD3OGDiPByL/NAszs6pkmtYk1S2IX5T/AGG16Bu+rh4IlXbdt4qYv
+	 gOxBcayPP/IF3xn+j6pmddFcJwSGSFWSCsB3HEGhqA3BRUWHmdvasnw8gb29zPtCQ39s/
+	 qsG42wvvd6zgJz+2wHguexA8m7UxK0wQWZzMYeNZ3qFrvDmblXHSkxrft7mTkjL2MLjj7
+	 kwAOc8NPNpRKT2eVdRDRf9RV9ODa8ooWSfVwQlWlzSY2hq9z9p2maR/q0VWdIUZekOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JIz8OFHF;
-	arc=none smtp.remote-ip=209.85.161.45
-Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Iiqpi5Jt;
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF02606A680
-	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 09:52:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEF02606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B41CC606A333
+	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 09:52:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B41CC606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JIz8OFHF
-Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-703be215729so5082138eaf.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 01:52:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Iiqpi5Jt
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-702dedeb70dso6675636eaf.1
+        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 01:52:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796118731; x=1796723531; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796118734; x=1796723534; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=x9bOGAN9hb0ZlKeB5wxL2+u8dP7XbW3Jwu8BcVySc4E=;
-        b=JIz8OFHFj7EJ0DZt3EbHwVPioGZ6yjf1up19zyHJ/s8/hr9kNEggYG86OWuAzprrcq
-         upxH5zIGnIjpbjirBr0jOqEEiweMJ22bHrx/X+nUoKJXLZ4pYcPc/53Az6Xeu+mZes+T
-         phfRy0ikK/xWPRivRZP6DCtElLFy6YCx9lW8rm/y4hGXPIuXZlTBeFkzevdcoOoSmvwq
-         5NSBwx214BH5AhoDc77qg0JSg4MhJ/vLRFtv3aiPPY1DAxwbntJk42XqGxi967uAtcvD
-         xIt1Hra810V2/yZea3t10zih8X6XdFhODZrsVH6EPChcQv31IkpIQvA0O5pUMNPHSPYP
-         a6qw==
+        bh=ydT5FvOLmvdg47vGMxTkwkcjU9HcQpcLrUeMKefFDA8=;
+        b=Iiqpi5JtXjTvvl2W9kAzTRt1K6sIdyut4qtRViaOiegWqQgNjItWsomyTpKLVOR1F6
+         hQgzAMQXU/0vkbEWJ1R9AcGFrzl3dss1h4Q7g5YonwZ6rF1NS44hWNAyx4TgrkmcA49q
+         eSu/rSyQMcP5lpfKTe1o8EKkMVFF3EDqy6+pB8ux1tinwxrecuwDE9/i8gR3G2JwdcRI
+         QCdQRJtCowxctNmxJ39H4UU8qr5sY5jWT1Xrp2M8zopOKWCFB/80r7pmSbeEiNafFyTF
+         mQ2j/ZldADTCUkYQqQCMdUdHOnjDAHO4iR3RQy3icWkVGBmnQWx/Ldryd8Pm5AjtSMpw
+         qxLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796118731; x=1796723531;
+        d=1e100.net; s=20260707; t=1796118734; x=1796723534;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=x9bOGAN9hb0ZlKeB5wxL2+u8dP7XbW3Jwu8BcVySc4E=;
-        b=A/hayNJ/OiJNAdBukm6UiJ7NZigoLlDh5NrNOxpITdUiudC7KfRMC/b383b8e7ephZ
-         7ezFOMcxzhx90Oga+tfNK8s2WhP5m0LOk8VP0XzS7pPtD9gKIW277yISPBkKE3RC+ehK
-         g4kthcA9OpWnI4POgqSaJDIYqImD4TCGhWjUjlDEXMZJrmZtNU3tjRQxSxzqxNg0w+CR
-         dQ/qFKdxLQFzQ6TOG8i7CCRXW+bcWZfObczqZHs/R4Bjir5umPIxTZnsKQYKg5RcN8wU
-         IBlzIqxhiyhkT3AV5+ib7ILTou0YQqIA/dfMwvz9TPSHLBeiLXcdfnNp4NTsz7vAd18t
-         1kcQ==
-X-Forwarded-Encrypted: i=1; AL+hErH+Wq/rdhlqNBehTU2NCB16NO9rprogQNc5Qa18dd4lOQeo/g4lM/ERVFbWcAWAMgm3raXyktb5nbeKeRXb3hk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+p5zG66nmbKCIsOrSzFmVZUVyeNBJvnc5Ly/CbMcEjxDC2HiM0
-	GNivwQABp9yN20S6Jyt+XLXkUhGeImwdQeJlWa62/+HgAohFr0dOevdM
-X-Gm-Gg: AZFdTZdMNI5jybiRVfKQUET1mi9fv4/e/n31eUfnVsDsKPoHTKMW4TN7VHc4531M/wg
-	rF3ROF4vXhUSu5XP6AlpmDtcXbGOrykIQhCIoEguiRCphl21mgzUOtba2h9ukJMNS1tyt3bpV5R
-	nz9meO7q8SG0yW0s5DjDtMcnH/8/63xNtZ2Ioy1V0jAGNU2sQGYbl9pYYuHTk7sDEVShu59K1jY
-	bH8jsdcM76qgRvA7UF+oxRYbjcSFndgasttI7T4VkgFfGSjBFQQQmVuxesY9Mmi6nL7EpYfSh7e
-	jsO3YxVCHEnwpgYdFJMxA5GYjLAQI8vkPveVSfsCA0Pe4o6keNGylpvZ2qCtcZTUeC07MLa1nE5
-	ATcQQ2hLtd+qAOxpuaadivzP8jk2dsKaPYqn87w1X5bZ2j5ZiF73QonuPDCIQvL5U9ohtPAbKzP
-	aSu+RTRNejTemgkfaMv+arzNyiIa3F1QeLuhIgP+Uvt7b8JJ0UFahLcda7OrPjGNWki9YRTN9zz
-	pW0CfBVNNEMezzUwAvs+1KzOHgBaLKBGeyKxOZQztFf+SxDrSjeLV90pK5hGlE71gHgoWhLWUQB
-	7tNT2GHX39i2iYsJHceBs84wg+gOYyqkaWH3PYYopxS3Xr5qjHHkhG4vIiNDgPQCrb3bLjXM/Yb
-	O8WVgQBBkOzmYp0OMMi72Q2LjxAV520htfZWbQfulifJBaIx8WMpjWNnE5pCLhLjmOL59Hnajgz
-	W2Aww=
-X-Received: by 2002:a05:6820:1501:b0:71a:e4a8:bed0 with SMTP id 006d021491bc7-71b395c0ce0mr28696331eaf.90.1796118730767;
-        Tue, 01 Dec 2026 01:52:10 -0800 (PST)
+        bh=ydT5FvOLmvdg47vGMxTkwkcjU9HcQpcLrUeMKefFDA8=;
+        b=C/c6s/srE4HOXy/NvR5VNzcJ/olu6VY0kynJOpUM7yFdXl57Rn7t/XR4ZzQhBXxo0T
+         XVf7Fb1dsLWhWqHpB4Q3HqKBQQQcNrKI7CmEbFNeCJU8UwagJNOa9hOGlLKzATKOCTz1
+         grAKQvt22sylAHnw+t8Y6zHVjEafxmNYTTOaqxcnTh7TIcZNQF6ZXwBt0DZCfSN7QMrw
+         f7QxtObreOB/M/2fQd6/u9TddDwSoItvutc7YqRKvIIGt6dmV47b0RBa3YV5lmGmPE1n
+         brx40hmDDaUuN/Z9NSzeNuJuBHP3mDmhi/e6uMVNe+2uKEAI//YwEi8CTjetZPL9v5pD
+         Fuig==
+X-Forwarded-Encrypted: i=1; AL+hErHdawBzbYNnSQy39UI0ba8pfiZVoEp8Gy+n5spgIcHN8Gj3UT0IzfJjnpM4VwxiawzNYycpckXAirZaYSZofyM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+pnQOwTRTWNX7lHZhYRxTat431BfjobjakSMu2fuS/EZjQQEGT
+	u+0QWRX3WPeBNpADzJCQKUg0OlQsudRn0lTL/82KgOjJ6En7e7SBw6K+
+X-Gm-Gg: AZFdTZd8LhF4Zc26U4OFh0blhikL/pQ0JZUc2Qheb0GMJDkvRfyML8nEq0i+5B3aGjZ
+	5uOrO7oedgh2E6Pv5OVjgu7TpCYljVLIzb+5y78VUDnpX3Z/GQ9E5JAZpiP4h1sbwEHQ8X7Fw5q
+	4wTfK3OyHm9rlMP54JarwcLTcoPDBofWYWHqAhIV30p99CyAdmBaBhOSVgMk40jRvkdt/2Z3rTj
+	o0VtaIxyU/BbCri3VRlWsd4c/BNV2MT81gtAA34bwoC/XTmDr0tAYwUYT46154/TyMk9CQPNH4Z
+	dyFqCYCzZU4JjFhRA1neUCHAdI0cj9yC23wPgdYJkL4brNzjKgJil3dUeU3Z0fgHxEkLGNFS8y1
+	FuwCUEfX42nqoxQlqH87QyQyoxZHNQXZZLEpvg2v8n+5jsE60/Y3g4wHPSAmGZojKtKTbTeWWN6
+	3nrkWMIhYYuFjvd6DO2GzZ5U/B2mnWqajLZZ1euOzTQoSkLSIQTFjYuh8asR7ycXow44tVt7od3
+	9fdLwxJicEeeiV9tID3HH78VE8xobUVHze54rNQ86ZA56VjT+6vt+1hEmE1bn3R5R2oMTS8l0Em
+	6yf8yT0ssbXY+KbA94XwGgNYcf5nsKECbuho1AfQXjczKEXkOVaIYs1BBx7jajqqYgxkZQP0+7C
+	oF9xHkdVgPC28MR1fa+2nbfn9aFP0TdM70nIFBNxNPWt7CY+tzksIhjUU8A==
+X-Received: by 2002:a05:6820:a28d:10b0:71b:911c:9d6c with SMTP id 006d021491bc7-71b911cb06bmr9698530eaf.26.1796118733747;
+        Tue, 01 Dec 2026 01:52:13 -0800 (PST)
 Received: from fedora-laptop.tail348456.ts.net ([172.245.82.59])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b380b6f82sm22698287eaf.10.2026.12.01.01.52.08
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b380b6f82sm22698287eaf.10.2026.12.01.01.52.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:52:10 -0800 (PST)
+        Tue, 01 Dec 2026 01:52:13 -0800 (PST)
 From: Ming Lei <tom.leiming@gmail.com>
 To: Jens Axboe <axboe@kernel.dk>,
 	linux-block@vger.kernel.org
 Cc: Ming Lei <tom.leiming@gmail.com>,
 	Caleb Sander Mateos <csander@purestorage.com>,
 	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 3/5] ublk: don't complete a short request in full
-Date: Tue,  1 Dec 2026 03:51:49 -0600
-Message-ID: <20261201095153.1012606-4-tom.leiming@gmail.com>
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v2 4/5] ublk: fail a short zone append
+Date: Tue,  1 Dec 2026 03:51:50 -0600
+Message-ID: <20261201095153.1012606-5-tom.leiming@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201095153.1012606-1-tom.leiming@gmail.com>
 References: <20261201095153.1012606-1-tom.leiming@gmail.com>
@@ -105,73 +103,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit a8a79eba22dc ("ublk: lift checks out of
-ublk_{,un}map_io()"), __ublk_complete_rq() ends the request in full and
-ignores io->res when there is nothing to copy back: every WRITE, and
-every request on a user copy, zero copy or auto buffer registration
-device. A short write or read from the server is reported as complete.
-Shmem zero copy requests have had the same problem since commit
-4d4a512a1f87 ("ublk: add PFN-based buffer matching in I/O path").
+A zone append that the server completes short is ended in full, so the
+caller is told that the whole bio was written while its tail never was.
+Requeueing the rest, as is done for a short write, doesn't work either:
+the rest is sent as a new zone append and written again at the moved
+write pointer, and blk_update_request() then fails the bio anyway.
 
-Skip only the copy step, and complete READ and WRITE by io->res through
-blk_update_request() again, requeueing the rest. Other requests are
-still ended directly, including report zones, whose reply can be short.
+Fail a short zone append with BLK_STS_IOERR.
 
-Fixes: a8a79eba22dc ("ublk: lift checks out of ublk_{,un}map_io()")
-Fixes: 4d4a512a1f87 ("ublk: add PFN-based buffer matching in I/O path")
-Cc: stable@vger.kernel.org
+Fixes: 29802d7ca33b ("ublk: enable zoned storage support")
 Signed-off-by: Ming Lei <tom.leiming@gmail.com>
 ---
- drivers/block/ublk_drv.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ drivers/block/ublk_drv.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-index 1a0cbaf5690a..5cffd8c4e0a3 100644
+index 5cffd8c4e0a3..3afca4f1114f 100644
 --- a/drivers/block/ublk_drv.c
 +++ b/drivers/block/ublk_drv.c
-@@ -1569,7 +1569,6 @@ static void ublk_end_request(struct request *req, blk_status_t error)
- 	local_bh_enable();
- }
- 
--/* todo: handle partial completion */
- static inline void __ublk_complete_rq(struct request *req, struct ublk_io *io,
- 				      bool need_map, struct io_comp_batch *iob)
- {
-@@ -1594,10 +1593,24 @@ static inline void __ublk_complete_rq(struct request *req, struct ublk_io *io,
+@@ -1597,11 +1597,18 @@ static inline void __ublk_complete_rq(struct request *req, struct ublk_io *io,
+ 	 * FLUSH, DISCARD, WRITE_ZEROES and zone management requests usually
+ 	 * don't return a byte count, so end them directly. So is report zones
+ 	 * (DRV_IN): its reply can be shorter than the buffer, and a requeued
+-	 * rest would rerun the report. So is zone append: a requeued rest would
+-	 * be appended again at a moved write pointer.
++	 * rest would rerun the report.
++	 *
++	 * A zone append can't be completed in part: a requeued rest would be
++	 * appended again at a moved write pointer. Fail a short one, as
++	 * blk_update_request() does for a partial zone append.
+ 	 */
+-	if (req_op(req) != REQ_OP_READ && req_op(req) != REQ_OP_WRITE)
++	if (req_op(req) != REQ_OP_READ && req_op(req) != REQ_OP_WRITE) {
++		if (req_op(req) == REQ_OP_ZONE_APPEND &&
++		    (unsigned int)io->res < blk_rq_bytes(req))
++			res = BLK_STS_IOERR;
  		goto exit;
- 	}
++	}
  
--	/* shmem zero copy: no data to unmap, pages already shared */
-+	/*
-+	 * FLUSH, DISCARD, WRITE_ZEROES and zone management requests usually
-+	 * don't return a byte count, so end them directly. So is report zones
-+	 * (DRV_IN): its reply can be shorter than the buffer, and a requeued
-+	 * rest would rerun the report. So is zone append: a requeued rest would
-+	 * be appended again at a moved write pointer.
-+	 */
-+	if (req_op(req) != REQ_OP_READ && req_op(req) != REQ_OP_WRITE)
-+		goto exit;
-+
-+	/*
-+	 * Nothing to copy for WRITE, user copy, zero copy, auto buffer
-+	 * registration or shmem zero copy, but io->res still tells how many
-+	 * bytes are done.
-+	 */
- 	if (!need_map || !ublk_need_unmap_req(req) ||
- 	    ublk_iod_is_shmem_zc(req->mq_hctx->driver_data, req->tag))
--		goto exit;
-+		goto update;
- 
- 	/* for READ request, writing data in iod->addr to rq buffers */
- 	unmapped_bytes = ublk_unmap_io(req, io);
-@@ -1618,6 +1631,7 @@ static inline void __ublk_complete_rq(struct request *req, struct ublk_io *io,
- 		io->res = unmapped_bytes;
- 	}
- 
-+update:
  	/*
- 	 * Run bio->bi_end_io() with softirqs disabled. If the final fput
- 	 * happens off this path, then that will prevent ublk's blkdev_release()
+ 	 * Nothing to copy for WRITE, user copy, zero copy, auto buffer
 -- 
 2.56.1
 
