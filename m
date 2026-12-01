@@ -1,94 +1,200 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147084;
-	b=R8PUQD5erlcKe4+dK3gTow/FUh4/nkVaPhlbCqKpwpd8b+sqLnVXvrTA0N9r+IY7auR2
-	 c651E33ZDjmwTgDCJi+pnjIFs+OdWXIGhoPCpTgYXv+pN7lYHQ1AsrQuxXmWpMLRx129U
-	 qMb5tg0jd2O/F1XqExT1giJm/SnrGu2Yj8RGxAi5GNrfCmIIzLcKe3vbzhnp0IshSaUm+
-	 GD1++gluPNiomhPJN6aQaOYOEWu8GqfdOmLkEtRYcsVbY5D+KhfomUHBmf+PQYMwBeSUr
-	 sqZM3atYHQ32DlIj1dZRiF2FiFxxychAJXnNjKx/blc95/eRdiJIhaf8Nz+cj87bvgQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147084;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=jGaxkwuH+37oEweWdoxkOQKsg92YVP7m20Pb479H2jc=;
-	b=n3oyqXV6AywdzObYquvRCXN72soOjYmfVirYNQlM7GKGj4Gsr0ywyhUQi7SG5wPeIwhM
-	 WVVQN9c9ylmhUyh6Z0RFIksL2znvnPn+g2qmOpbrmjtVzjlquKJQBY/HD9yi9V6pt2Kxg
-	 PhCL+/Mz/AqoeDBTkOiWyBqfTRVBHuuLkJvpmZdNN7CHiVe67zLxnN1cFuPSL9NygUV7m
-	 yRmbr9bum3Ht7i8/nbm9nm8E2ppqSiLGtthwsiFugTvBuTUnQIQVWJ4sxxEFPRH5tPLMu
-	 uP9pm2Z3tfX1WBgpTapveQtPGQdFd6Sz2sd/Bg5XWdZ4mGVgzx+hnA3Huvb9aT5pcQA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Ssog4b0r;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796147102;
+	b=EHrZwhmr7UnPk/c1RSkGV17mKftIJ/6wigH9hoCbPcDJ2K7gX9ZgT8xAPgD6pGnWrpo4
+	 fZGdabLcGq/06b2hry+Nkpmoyk4sT9qmrUlIzvnYW+YYimce+M7Lt1kSPWAtteSKQq3av
+	 hNN2lat1540Gt2503pURwL5vwGOtulRVuqEapV242988FXwfDUAci1bSfW+L+BMOBcjOm
+	 s2Gvs6Jx6iic8uSxaw0ZnciK6TBsAz9Qzw9RSeXoOevau+YLcQH5QCEehqUmlnTEFYJtu
+	 6Wv0vfaASH48i3uG2HGbbNpnAtCfta+0pHA7wCjUfBxjPNi6OxwBQVlBJGbD58HNCQQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147102;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:user-agent:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=TqAyIqxQ+J9nu73MeA81VJeVVgekKs0+8ciRFzQB9TA=;
+	b=dsQNmTjDt4gzZmcWxBIPpyLITX44MG/RQtgH7dWUPoHXwnND/KojikTQ3uv4C2Iqkryo
+	 At3yMysOWwImaQ1XFesY5kjfYQI6x6HMD2XR5hTprbcApTN4lPVAu+Qfd6nwhyjh+q45w
+	 C5GchVjs98gbcRMOPA1Oj61rP+m1gsDaLFqdVr27I4gyhqITWuuKlWE8U8Gp4ItIvnOp1
+	 mvGCqDT74MPvjyJeUY33xnugjAvHQrojNu4XU/BtTTtit1PkHWwp71YAkAHkDKpxrnbfB
+	 r+o/Zy+mpOP30X69wcpWzrQCHUs9VZ06u1dT/I85t8pluZxJYNJEkipG6UR5bxpxiDg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NMoWOTry;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE8460A6F6C;
-	Tue,  1 Dec 2026 17:44:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CE8460A6F6C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B28A60A5BCA;
+	Tue,  1 Dec 2026 17:45:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B28A60A5BCA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Ssog4b0r
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796147078;
-	bh=jGaxkwuH+37oEweWdoxkOQKsg92YVP7m20Pb479H2jc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Ssog4b0r44CK7LZOPFuH3H4SQcj4MuT4HhDuyynFx/JDJSUhBKHrw7X/tsCnhTzZH
-	 Ii1UK6ResCxWZ3L2DF4jaSyq8Oqo1n9kpU3N/Oomj32kAn2mw7hRJixK6BtZS6DTaT
-	 QfzlbBW0XyCf73uhaCz6PEnprPLkz8LxOpxT++czWM+ECe5GCPUHKlU5+DdsC+77k5
-	 fqIJIOjF5fpVlndoBeQQxkPcG2Um1r8gqcB3VT21hYkSLcnotRrEBkqbazdfQfOC5w
-	 x1rzE9dyrZActvch4hdjumx2NU+xhCosCcjBUhOMnrUE7M3J6DoGHdbOyoYfBCPBIt
-	 ysDXwU4TLPYXw==
-Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yy65zLzYk4;
-	Tue, 01 Dec 2026 12:44:38 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: juri.lelli@redhat.com,
-	peterz@infradead.org,
-	mingo@redhat.com,
-	vincent.guittot@linaro.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	tglx@kernel.org,
-	will@kernel.org,
-	boqun@kernel.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it,
-	tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org,
-	longman@redhat.com,
-	ridong.chen@linux.dev,
-	tj@kernel.org,
-	hannes@cmpxchg.org,
-	mkoutny@suse.com,
-	shuah@kernel.org,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	parri.andrea@gmail.com,
-	m.szyprowski@samsung.com,
-	kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com,
-	linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	oleg@redhat.com,
-	brauner@kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v13 31/36] sched/deadline: Count a task that departs while a rebuild walks the tasks
-Date: Tue,  1 Dec 2026 12:44:25 -0500
-Message-ID: <d08ae422166abcc534d0d4d081e19f4e899996f3.1796146461.git.mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
-References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NMoWOTry
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796147102; x=1827683102;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-id:content-transfer-encoding:
+   mime-version;
+  bh=TqAyIqxQ+J9nu73MeA81VJeVVgekKs0+8ciRFzQB9TA=;
+  b=NMoWOTryVRlSvUX2Na6o8lSXaNnqvFcyay0MV++bH+nw9xqm8MT/tOp3
+   HStzGVzFkPyDhu+h8kbMR/Uu4ZpKAB2fwklG7eD127ueXc/B8g2/Zbw9N
+   XfD5J6JkIt96Vusu8CysmlJ4DURivyywyQzjmEzoTK98DpdYFFy+Z3RH3
+   4oBh7XXQLIp5JsVfoEqTTZVLkpqd0af9ar3ZGRQVLAOdbDDYWuHBsvxjP
+   GB9JwF1UfIvKb3Bkz4TVXd8hvThxXtQBnVtISKQfDnlbHQVS+6jdz7KiX
+   vtV4Edk0b9u7lpi5jDFRC9c2o9nZmisPY3UB87Q/otZRI1j/t9TJ5/mQW
+   A==;
+X-CSE-ConnectionGUID: PLR18ByjTVW/Efuth7jd3w==
+X-CSE-MsgGUID: W8peDA1jR0awt0dnq2yUlg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4945854"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="4945854"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 09:45:01 -0800
+X-CSE-ConnectionGUID: DdLAFKZnTZyxKCF5N+zEDw==
+X-CSE-MsgGUID: dR4g/dReTzi83IAZUdsgLg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="13543190"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by fmviesa002.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 09:45:01 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 09:44:59 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 09:44:59 -0800
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.36)
+ by edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 09:44:59 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xD6qoYKiDLrkC/8sHl2DrBiCF3JYtYelSXAj9ZHWSarHhM6m5a6WfsN+nr4mHsOiBqeUJB46PBEFmePP8OOhyQvjQ0CvcVHEr20tiEurfF72+TamU+22wtCujk/AyF2Ig5Gl9MruA9NyKzTMdPOuKRk/RipEDV8cu5Gxy/LnMTvTe4AcR5F0Ne7Z0OJQRuDs0LvaM9XTWbSXzetkob+6Ygd3yVj5GF1E1+tpkX5ttbMHuIoUv7oagTKrfOvc+ebgDGNyVYJrPThsBcx44hERRp3vc1IMo295vlIDyh6kd7o4G13jB8Qbll8ZA0GdglSua2uN7a88EoTzyYQjSaB6ZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=TqAyIqxQ+J9nu73MeA81VJeVVgekKs0+8ciRFzQB9TA=;
+ b=HnCqLsCgn4V11zGXMj+jxyhfHWOJ136SHVOcJqXPm0aory6cG97wveDTeBvDtn/IBFtllHhCE0bpTDhuLPmtKsYPCEH/M7Olhbx+QKduC7GPcCGhOcAXiOTQouLdzaSAxH1dt2+0DzqYiIK7VSVP+55mBb/G7DvWMKj8y8ttLrieTaI2Xh2L8qXx5/ktEjP6JjeCURm7gBGqSNJZB4Fs6pRxUAwapaIRJ+Y4iGgmYcRhdI8OwPsZFix63Iv6QgRpKS97ZE8LhFVMEtR7W5XfZ0m/bm1Lwn+3Rel8gVXBKvVuZ14/PhFiIp6tWjugSypOmM1w9DaTY4XtCnTHpgulWQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from IA3PR11MB634048.namprd11.prod.outlook.com
+ (2603:10b6:208:549::23) by SA0PR11MB4750.namprd11.prod.outlook.com
+ (2603:10b6:806:9d::11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 17:44:57 +0000
+Received: from IA3PR11MB634048.namprd11.prod.outlook.com
+ ([fe80::760f:f0a4:7417:6e57]) by IA3PR11MB634048.namprd11.prod.outlook.com
+ ([fe80::760f:f0a4:7417:6e57%5]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 17:44:57 +0000
+From: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
+To: "corbet@lwn.net" <corbet@lwn.net>, "linux-coco@lists.linux.dev"
+	<linux-coco@lists.linux.dev>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"shuah@kernel.org" <shuah@kernel.org>, "dave.hansen@linux.intel.com"
+	<dave.hansen@linux.intel.com>, "kas@kernel.org" <kas@kernel.org>,
+	"mingo@redhat.com" <mingo@redhat.com>, "rdunlap@infradead.org"
+	<rdunlap@infradead.org>, "Jiang, Dave" <dave.jiang@intel.com>,
+	"jgg@nvidia.com" <jgg@nvidia.com>, "aneesh.kumar@kernel.org"
+	<aneesh.kumar@kernel.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>, "hpa@zytor.com" <hpa@zytor.com>,
+	"lukas@wunner.de" <lukas@wunner.de>, "tglx@kernel.org" <tglx@kernel.org>,
+	"bp@alien8.de" <bp@alien8.de>, "skhan@linuxfoundation.org"
+	<skhan@linuxfoundation.org>, "aik@amd.com" <aik@amd.com>,
+	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>,
+	"x86@kernel.org" <x86@kernel.org>
+CC: "patches@lists.linux.dev" <patches@lists.linux.dev>, "jiri@resnulli.us"
+	<jiri@resnulli.us>, "yeoreum.yun@arm.com" <yeoreum.yun@arm.com>
+Subject: Re: [PATCH tsm 3/4] attestation: Move Intel TDX Guest tsm_report and
+ mr driver
+Thread-Topic: [PATCH tsm 3/4] attestation: Move Intel TDX Guest tsm_report and
+ mr driver
+Thread-Index: AQHdgS5KVebH2PvXykCC9TE3NbGR4bdIXTOAgAAXywA=
+Date: Tue, 1 Dec 2026 17:44:57 +0000
+Message-ID: <3d72a83e7b53ede757c5ac38a6c0a1316f734b51.camel@intel.com>
+References: <3-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+	 <7187409e-becb-4a94-a669-29c39ecd7343@intel.com>
+In-Reply-To: <7187409e-becb-4a94-a669-29c39ecd7343@intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+user-agent: Evolution 3.44.4-0ubuntu2.1 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: IA3PR11MB634048:EE_|SA0PR11MB4750:EE_
+x-ms-office365-filtering-correlation-id: d508ba37-0e59-4b0f-3099-08df4fd2d0cc
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|23010399003|376014|7416014|366016|921020|38070700021|10067099003|11063799006|56012099006|261021121427099003|261009223027099003|261102123227099003|261022075727099003|261026121527099003|4143699003|22082099003|18002099003|6133799003;
+x-microsoft-antispam-message-info: vjhGCRFZ9BSvVnclqP2u47wV2UhEX3APIOzfN7fvq7IwFMRCpG6xyC0w8OAd1b1Sr4uzlfFnFsZnWkKrblcTOcaJSxuy8AYR1q2Be948JFpysMLhO6dHkFVbUkbuDe3gNTTW01w661whQZxeyfz+J51Dn1czVGvF88GdbTY4VcJ7UOMmNb3+47GyOzznHaE6YshNKeTRwFMP9vpRq26C4Cz160aTU8sBzk0wlOR8DFJNl22MQGC6zI1hc4KlXhQzRr2VTtykC1CI2TU1VPc/sC0HXDqyR/4n6x7x9ELCL8cnv2iT/EqkeDUrUVRbHOPP1SyY5fQpPBGUaX4E/u2BTa6DwwMR4CtUFd7lP4173odAqWEaK0FHyanu65Po2uwB2UCpMKAH1D06H9skgB4SuNySV0dB7zc9yAKYhzK1qRd4zO14aj507vqF7nYy/Gs7Yspy8NJZXOKz9dTyYxy7gY/aKE0jTRwXE2RtSLRRt0MwgLlazCpgS+pzTAy66+iYG7pixUpoWnQb9vMb9EUTA5e+Bgu80vlF7sOqy6IbdrjDFU/6GqCa4GPbMg5MEvOZjVddE76hpEhNgrKF9uYkAyNYShZZ2iLLxVpTkq0jSAoDXaeeSktlRq3mGe4rAK4RCNZ1EE0bBfsd3e77MrZuoAN/GprfobTvPkhgwdHOjkHky9eB1bUlT02gsHBbeVY5dDduVx+U5zj1s73pGrtA4/VOjbMdhHD9UBc0h9tk3IWvg5V+a+YLuExJ4R117cIJ
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA3PR11MB634048.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(7416014)(366016)(921020)(38070700021)(10067099003)(11063799006)(56012099006)(261021121427099003)(261009223027099003)(261102123227099003)(261022075727099003)(261026121527099003)(4143699003)(22082099003)(18002099003)(6133799003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?dTlQMCtkenhac0NQVDRJbDV3OXFTZ1JtTGQ1L3R0eWJMSFhwTlZNcWowL2Yv?=
+ =?utf-8?B?NjFBeitocnViaUVwU1lPa2pPeUxUYU5uMzVJS04zZ001ZVlpZWRGUUZwbk9o?=
+ =?utf-8?B?enlFN1JxemlhcWx6dnRrL3d1N0NoV0M0Y0JtSDMwSEg2eC9NQ2lkbklQZGFx?=
+ =?utf-8?B?K0FtZXR4TGIvQTgzVzhRRFl5VWNuVGR6bi9Nb2sxcTFiY1VwTmJuUFVvSHh3?=
+ =?utf-8?B?Q3Y0TGpCYndHK25EbnJ4K0w0cWIweitTTnF2dlZXWE4xUGJLL3NmMy81bEhh?=
+ =?utf-8?B?b09VSE91bzl0MWRWY0R1YzdHaFpzUzRUV0JiMlZMamZUcUM1WHAzSFJJbW1W?=
+ =?utf-8?B?bWRHZk44QXNuRWdRUVIxTXREaktiR3Z5SDZOUGlOTEU3djlsejVqWVRuYWx1?=
+ =?utf-8?B?eDFBUWRWUk01bjRXWm8rc1BNVUlUL3FBYVBOcjJ4S1BVcGwzdktlQ0dVUGJG?=
+ =?utf-8?B?Zm93T01OcHY2Mndza3NSbHkxVkhkcDJpNkRKak9vdytSZGV0Q1J0U0x3RmNa?=
+ =?utf-8?B?TzRtMElPcm4vcExWZjZISkk0WmJFVWJiem1RMnUwZUtYb0kxYXlFSG1pNnFZ?=
+ =?utf-8?B?Nm9va1l6WVJGdmxFdHJBeU1HdjNNVnJiRlZlWXBQbFBlaG90VVNtbm43OGdB?=
+ =?utf-8?B?UnllUkltYThWa1pIUnhiMXd5aTRHcFV0WVpNeWxTak1XcDFvZXdBZ0FzNnV4?=
+ =?utf-8?B?Q0lwSU5GcmQwSFpkYXQwVTRBcUtvMEZTNkhWR1R5MVNmdjBLbkM2RGdjWVNz?=
+ =?utf-8?B?am9JM2NzOUFKdXVGUkN5cHNwc0s3VHRERWhibGVLWWI5dC9pTk9wQ2tWSFhx?=
+ =?utf-8?B?ZEM5a3h3bDMxaHh1UE9CRi8zZ3F4c3BZVGpxdUVZc1JuY2JUOS9ocXM5R0E4?=
+ =?utf-8?B?a3M0aCtFdmdvL3pSeUlFNVRyMlNIeUZvODcyYlFlNWRnaWJqWnVYelViaVly?=
+ =?utf-8?B?Wkc4VFlpdkpsVDJqYTNHZzgzYjNZQmt6alpmYjZmcE1uZjNFbHBPZXZRVm9n?=
+ =?utf-8?B?bXRyVFBmUURKV2RNbmJ0M2orOFAvQUV5ZVNOMzBqdGNpeXFjTGE1cWdkcU1U?=
+ =?utf-8?B?TFAxdGdNcG9ZaXIzQTZEZGpwVm1icEpoUVozN0FCSUxhcnJnNGdlbnJFQTFo?=
+ =?utf-8?B?djQvQWtwNG5TNnJuNHBTUGRYeWc3TGcwRlFlS0xSRktoLzZPYWcxZ0tKSk9U?=
+ =?utf-8?B?eit0Z0xhbjZtU0t4eGVyVloxWklGUFFQcVZ3MWNJdTFHUm1nanorS1hnUDQ2?=
+ =?utf-8?B?MzRkOXpBdFJaRjRtQXZ6bzBPNFdrVGl5Snk0RFQzWnFQOHNiN0tpS3A5ZHRS?=
+ =?utf-8?B?K0RkRVpybjZnb0xCVWZlOXVBYXdxTWlENWh4N1Z4dm1nYnVOZzJNWHZIMWZh?=
+ =?utf-8?B?ZXh0MVpKSmNKc0k2OVlabHlvUG5SMXZTMnJMWG9xTzZYWDNJQ1lIejN3WGRC?=
+ =?utf-8?B?enQyRWdJNkpFSVBYWG1yeGt1NndNUnhoNEV3elhVVmNRYWJjYS9xd0Yrcmwv?=
+ =?utf-8?B?VVgxNUVENE9XNHp1NjNlUG1zMnlkOE44UDJrZXp3N0Q1K0tCZ3FSU1VYU1kx?=
+ =?utf-8?B?VUJicDRMM3hOZGNINjd6Qk9iREJkRUtUZHdjQ2NVU1FmZXE2NHBGVklHNGRD?=
+ =?utf-8?B?K1dqemp4YmNGQ21WNTBLWUxoVHFtdXppWHVPZk8rRytDYzFnTk1DZ3E4V2Zj?=
+ =?utf-8?B?U3h1a2poQmxBODd6V3FxTzVTYktxT05MYm9iOFFqMjdZa2sveS9FNjNxa1U5?=
+ =?utf-8?B?SDJ0NnY5ZnlrcUZMMG5jNzlkamVBRmpQU0pGdFEvdjYyK25zTGpDVXBMdkJr?=
+ =?utf-8?B?K080RVYyT2ZLNklUV2gxRG5GOVNQa05tSDRoWXM5YnZUL0MrbTJQeVZVZWdK?=
+ =?utf-8?B?U2paVXNsT0o3dGxmdE0xd25FRGN6MVRndzV5S3VEVW5tU1BGaWVRbDk0VHo2?=
+ =?utf-8?B?WEpoMU4xTXdNOU52Tzh6WGNOT1ZhRTZMbndEUk1SWHlPam5oNEw3WGtYL0U3?=
+ =?utf-8?B?RVhzamNrblNwN1k3VFNUVHNFcUZETzNUYjlMVkNYeUN2dTBUSWlwaGdaNWcw?=
+ =?utf-8?B?Mm92TVI2KzRRTEJacDhmYyt5K013NVZ2SVNka3U5cHd1eW9ySld0QkhOeEZm?=
+ =?utf-8?B?c1hNaVkrTzZCM2V1Zm9qRllPTnNNSmw1b3VCdDVwNmpRbDF5QW1taVkxSWdX?=
+ =?utf-8?B?OGl3V2ozYlI3c2pOWGZ1REVXcnJtYW1ZSHUrOUNOelhsOHFNaS9zdmN4eE9x?=
+ =?utf-8?B?c3pwdmQybW5TUzUvSUM5Sk9nYlM4bnpzK21OYm5zVVpRZFRNNlBUN25hWjdP?=
+ =?utf-8?B?dDAwWVA5bTdkaHlzQWlabDNmZldCNGFzSUdOUzcrYWxOK0lodUFzM2ZDVHBW?=
+ =?utf-8?Q?od7VIR6ArR50DzFY=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <A77C8406CD27EB41BC860FBC4195DB73@namprd11.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -98,152 +204,44 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked: fM8ZQexuZYTdgqgXotGLXcXi0vB1Vlam6KSMSg/urtuzOG2vwZ/qj9RyoreKfKpzIqjGsUfcW65MzFLR1NsJdWZKXlpbhnRKTSeyPoLJr/sJaoLQu6YHxuyN3ph6hitxjfz2vd+1bf3m/eKA4zCTJ/789VHG+IGTI1zxADoUn30jMR3/pw7uJ01f1ueH0DXqOrtyCslXqYOFpZPqamx3NPND2EnNLCF0xlFZXPUWzfcBM98yiHktf0C2qvsMf5TnoBws+OlkRxrPmChgwFHghJddN69/9QcPnDXvvzb+/8cIXW5yIT+XaJS75NnPxwEDDXxyi7UJEQycY+4qopM8RQ==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: IA3PR11MB634048.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d508ba37-0e59-4b0f-3099-08df4fd2d0cc
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 17:44:57.3843
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: nOSkcHCGcJhLpC74VLQAtNVvP4YpVo1s4M+uJoPOjwz81TKfPeooK1Ggh72KmI3IPFpussuFTpKluJSEOgPXm4fh1P+hxXxXxCaW8tWWxH0=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR11MB4750
+X-OriginatorOrg: intel.com
 
-dl_rebuild_rd_accounting() rebuilds the root domains' accounting in
-two steps. First, dl_clear_root_domains() clears the root domains.
-Then it puts back the bandwidth of the departed tasks, which left
-SCHED_DEADLINE or died before their 0-lag time. Second, the walk of the
-task list counts each deadline task.
-
-A task can leave the class after the clear, before the walk reaches
-it: priority inheritance can deboost it. The walk then finds a task
-out of the class, and skips it. Neither step counts its bandwidth. The
-comment above dl_departed_list lists this as a known gap.
-
-In this example, the deadline task W waits with a timeout on an
-rt_mutex that T holds. T was a deadline task too. While W boosted it,
-sched_setattr() switched T to SCHED_OTHER. The boost keeps T in the
-class, with its bandwidth. W runs on CPU 1. CPU 0 rebuilds the
-accounting, for example after a write to cpuset.cpus.partition.
-
-  CPU 0                                  CPU 1
-  -----                                  -----
-  dl_rebuild_rd_accounting()
-    dl_clear_root_domains()
-      clear total_bw
-      put back the departed tasks
-                                         W times out: remove_waiter()
-                                           rt_mutex_setprio(T)
-                                             switched_from_dl(T)
-                                               dl_task_depart(T)
-                                                 T joins the departed list
-    walk of the task list reaches T
-      T is out of the class: skip it
-
-total_bw then misses the bandwidth of T until its 0-lag time. Meanwhile,
-sched_setattr() can admit tasks beyond the capacity of the root domain.
-
-Fix this by counting such a task in dl_task_depart(), as the walk
-would have. dl_bw_move_blocked() already tells whether the walk has yet
-to reach the task. Count the task on the CPU it departs from, or else
-on the CPU recorded with it, or else on an active CPU of its mask. If
-none is active, leave it out, as the walk does.
-
-A task that dies in the same window departs too. The walk counted it
-from the departed list, unless release_task() had taken it off the
-task list. dl_task_depart() now counts it in both cases.
-
-This was found by reading the code, and by a Spin model of the
-accounting. The pi_deboost_during_rebuild case of deadline_bw_test
-races the timeout with the rebuild. It failed in 35 of 43 runs without
-this fix, and passed in 35 of 35 with it. "selftests/sched: Test PI
-against hotplug and rebuilds in deadline_bw_test", later in this
-series, adds the case.
-
-Fixes: f9a25f776d78 ("cpusets: Rebuild root domain deadline accounting information")
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
----
- kernel/sched/deadline.c | 54 ++++++++++++++++++++++++++++++++++-------
- 1 file changed, 45 insertions(+), 9 deletions(-)
-
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 7aa6c3f7e99d..ef97b07c0aa2 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -253,12 +253,14 @@ __dl_overflow(struct dl_bw *dl_b, unsigned long cap, u64 old_bw, u64 new_bw)
-  * harmless.
-  *
-  * A rebuild drops the bandwidth when the CPU recorded is no longer
-- * active. It also drops the bandwidth of a task that dies while the
-- * rebuild runs. The walk of the task list does not find that task, and
-- * it was not dead yet when the list was put back. The same happens to a
-- * task that priority inheritance deboosts while the rebuild runs. It was
-- * in the class when the list was put back, and out of it when the walk
-- * reaches it.
-+ * active. It also drops the bandwidth of a task that release_task()
-+ * took off the task list, if its last schedule comes after the walk.
-+ * The walk does not find that task, and it was not on the departed
-+ * list when the list was put back.
-+ *
-+ * A task can also depart after the list was put back, and before the
-+ * walk reaches it. Priority inheritance can deboost it, or it can die.
-+ * dl_task_depart() then counts it, as the walk would have.
-  *
-  * dl_departed_lock protects the list and both counts. Take it with
-  * interrupts disabled, under the task's rq lock or pi_lock or in the
-@@ -376,6 +378,23 @@ bool dl_task_holds_bw(struct task_struct *p)
- 	return dl_se_holds_bw(&p->dl);
- }
- 
-+/*
-+ * Add the bandwidth of @p to the root domain of @cpu, for a task that no
-+ * root domain counts now. Record @cpu, and date the record with the
-+ * current dl_bw_gen. The caller holds dl_departed_lock.
-+ */
-+static void dl_task_count_bw(struct task_struct *p, int cpu)
-+{
-+	struct dl_bw *dl_b = dl_bw_of(cpu);
-+
-+	lockdep_assert_held(&dl_departed_lock);
-+	raw_spin_lock(&dl_b->lock);
-+	__dl_add(dl_b, p->dl.dl_bw, dl_bw_cpus(cpu));
-+	raw_spin_unlock(&dl_b->lock);
-+	dl_record_bw_cpu(&p->dl, cpu);
-+	p->dl.dl_bw_gen = dl_bw_gen;
-+}
-+
- /*
-  * Put @p on dl_departed_list. The root domain of the CPU recorded with it
-  * keeps its bandwidth. @p leaves SCHED_DEADLINE, or dies, before its
-@@ -400,6 +419,24 @@ static void dl_task_depart(struct task_struct *p)
- 	if (dl_se->dl_bw_gen == dl_bw_gen && !dl_bw_rebuilding() && cpu_active(cpu) &&
- 	    cpu_rq(cpu)->rd == cpu_rq(dl_se->dl_bw_cpu)->rd)
- 		dl_record_bw_cpu(dl_se, cpu);
-+	/*
-+	 * dl_clear_root_domains() counted the departed tasks, and the walk
-+	 * of the task list counts the deadline tasks. A task that departs
-+	 * after the clear, before the walk reaches it, would be counted by
-+	 * neither. Count it here, as the walk would have. Use the CPU it
-+	 * departs from, or else the CPU recorded, or else an active CPU of
-+	 * its mask. If none is active, leave it out. While the sched domains
-+	 * are rebuilt, the clear is still ahead, and finds the task on the
-+	 * list.
-+	 */
-+	if (dl_bw_move_blocked(p) && !dl_bw_rebuilding()) {
-+		if (!cpu_active(cpu))
-+			cpu = dl_se->dl_bw_cpu;
-+		if (!cpu_active(cpu))
-+			cpu = cpumask_first_and(cpu_active_mask, &p->cpus_mask);
-+		if (cpu < nr_cpu_ids)
-+			dl_task_count_bw(p, cpu);
-+	}
- 	list_add(&dl_se->dl_departed_node, &dl_departed_list);
- }
- 
-@@ -4539,9 +4576,8 @@ void dl_add_task_root_domain(struct task_struct *p)
- 	 * dl_clear_root_domains() put it back as a departed task, and
- 	 * priority inheritance boosted it into the class since. Or it died
- 	 * since the rebuild started, and dl_task_release_bw() released its
--	 * bandwidth. A task that died since with its 0-lag time ahead is on
--	 * the departed list. Count it in the root domain of the CPU
--	 * recorded, if that CPU is active.
-+	 * bandwidth. Or it departed before the walk reached it, and
-+	 * dl_task_depart() counted it.
- 	 */
- 	if (p->dl.dl_bw_gen == dl_bw_gen)
- 		goto unlock;
--- 
-2.47.3
-
+T24gVHVlLCAyMDI2LTEyLTAxIGF0IDA5OjE5IC0wNzAwLCBEYXZlIEppYW5nIHdyb3RlOg0KPiA+
+ICtjb25maWcgQVRURVNUQVRJT05fSU5URUxfVERYX0dVRVNUDQo+ID4gKwl0cmlzdGF0ZSAiSW50
+ZWwgVERYIEd1ZXN0IEF0dGVzdGF0aW9uIERyaXZlciINCj4gPiArCWRlcGVuZHMgb24gSU5URUxf
+VERYX0dVRVNUDQo+ID4gKwloZWxwDQo+ID4gKwnCoCBEcml2ZXIgZm9yIHRoZSBURFggZ3Vlc3Qg
+c2lnbmVkIHF1b3RlIGZyb20gdGhlIFJvb3Qgb2YgVHJ1c3QNCj4gPiBpbnNpZGUNCj4gPiArCcKg
+IHRoZSBURFggbW9kdWxlIGZvciBjb25maWRlbnRpYWwgVk1zLiBUaGUgcXVvdGUgaW5jbHVkZXMg
+NA0KPiA+IG1lYXN1cmVtZW50DQo+ID4gKwnCoCByZWdpc3RlcnMuDQo+IA0KPiBVbmxpa2UgdGhl
+IFJNTSBhbmQgdGhlIFBTUCwgdGhlIFREWCBtb2R1bGUgZG9lc24ndCBzaWduIGFueXRoaW5nLiBJ
+dCBwcm9kdWNlcw0KPiB0aGUgVEQgcmVwb3J0LCBhbmQgdGhlIFREIFF1b3RpbmcgRW5jbGF2ZSAo
+UUUpIG9uIHRoZSBob3N0IHNpZ25zIGl0IGludG8gYQ0KPiBxdW90ZSwgd2hpY2ggdGhlIGd1ZXN0
+IGdldHMgdGhyb3VnaCB0aGUgR2V0UXVvdGUgaHlwZXJjYWxsLiBTZWUgdGhlDQo+IEF0dGVzdGF0
+aW9uIHNlY3Rpb24gb2YgRG9jdW1lbnRhdGlvbi9hcmNoL3g4Ni90ZHgucnN0Lg0KDQpUaGlzIGlz
+IGNoYW5naW5nIHdpdGggRElDRSBiYXNlZCBhdHRlc3RhdGlvbiB0aG91Z2guIFRoZSBURFggbW9k
+dWxlIHdpbGwgZG8gdGhlDQpzaWduaW5nLg0KDQo+IA0KPiBBbHNvIGxvb2tpbmcgYXQgdHNtX21y
+c1tdLCBpdCBsb29rcyB0byBleHBvc2UgOCBtZWFzdXJlbWVudCByZWdpc3RlcnMuDQo+IA0KPiBI
+b3cgYWJvdXQgc29tZXRoaW5nIGxpa2UgdGhpcz8NCj4gDQo+IAnCoCBEcml2ZXIgZm9yIFREWCBn
+dWVzdCBhdHRlc3RhdGlvbi4gVGhlIFREWCBtb2R1bGUgcHJvZHVjZXMgYSBURA0KPiAJwqAgcmVw
+b3J0LCBhbmQgdGhlIGhvc3QncyBURCBRdW90aW5nIEVuY2xhdmUgc2lnbnMgaXQgaW50byBhIHF1
+b3RlDQo+IAnCoCB0aHJvdWdoIHRoZSBHZXRRdW90ZSBoeXBlcmNhbGwuIFRoZSByZXBvcnQgY2Fy
+cmllcyBNUlRELA0KPiAJwqAgUlRNUjAtUlRNUjMsIE1SQ09ORklHSUQsIE1ST1dORVIgYW5kIE1S
+T1dORVJDT05GSUcuDQoNCkxldCdzIG1ha2UgaXQgbW9yZSBnZW5lcmljLiBFc3BlY2lhbGx5IHNp
+bmNlIGZyb20gdGhlIGd1ZXN0IHBlcnNwZWN0aXZlLCBpdA0KZG9lc24ndCBrbm93IHdoYXQgaXMg
+ZG9pbmcgdGhlIHNpZ25pbmcuIEl0IGlzIGp1c3QgbWFrZXMgYSBoeXBlcmNhbGwgdG8gdGhlIGhv
+c3QNCndoaWNoIGNhbiBkaXJlY3QgdGhlIHNpZ25pbmcgdG8gdGhlIGxvY2F0aW9uIG9mIGl0J3Mg
+Y2hvb3NpbmcuIEhvdyBhYm91dA0KDQoJICBEcml2ZXIgZm9yIHRoZSBURFggZ3Vlc3Qgc2lnbmVk
+IHF1b3RlIGZyb20gdGhlIFJvb3Qgb2YgVHJ1c3Qgb2YgdGhlDQoJICBURFggcGxhdGZvcm0gZm9y
+IGNvbmZpZGVudGlhbCBWTXMuIFRoZSBxdW90ZSBpbmNsdWRlcyA0IG1lYXN1cmVtZW50DQoJICBy
+ZWdpc3RlcnMuDQo=
