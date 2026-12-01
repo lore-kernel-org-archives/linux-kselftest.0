@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142186;
-	b=LMnDUowuxhoNU7ktgNRBdj+UTZmm8armPhXXwAEzFQxXaXyAUnTJRgapcfvENS0pVHP8
-	 Hqx1V/rbNgqnmL+sKtqSGWXVcG1PKHQ6IgUaGmfSWayVVhOMwWjked92gjIV/Z8Y/nqyi
-	 jyK0WjJyfpiysVUpzaecMBR/TXDv8Jq0H9vI+N/USOhm8fxy7YuXTx61g7K935P9wN0xG
-	 A/Ra/4IkI2/UE2FLMT36fZno+ARjq5AWuowOCZiE1jJtE2/abyWDG/Q7VziFzQSRaUQpT
-	 dqvNHWtg9LOMVdDlRaAtgN0saiwcHa9V+77SjYgR2NrRPPmu0Ch2PBbwfZaAp7TODpg==
+	t=1796142223;
+	b=QXUPne6A9E3JH9dOQkzCt+DjfMj5U3KrXPlNizVFYQw+BYksQK9gBN0iQVA+/3UJAyIW
+	 kM+NsBq4CsWrpbF9YMPCKpw04KyzGu6Qo/9FpwqgUY0a4aPktaR1JYAjKtbhJ7/wkjUbd
+	 VVytgFTUlwqt67xKhQauoDwXp2nQJ3lIeTJ5tROJcHzl4rsD0QIzqHNaU/tYIGzRPpoLO
+	 A5vERA1wdUHdoB6S2ZL0L4IIIs88DDVDNHDneRwTR6Wnd26gLbL3y5qCcNmJGPspXBe4U
+	 PQpTZGNdWu7jbs7n8ygPrsbCsQxAv9rbBsZym3cCo9Ld2TpzAmUIm+SiS5jC6fNfBGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142186;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142223;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=niOb7Gu+ZuG3u19npSovUHw9NtCGxM3bJDA8d9uC4v0=;
-	b=XQz32GH6Dr9oNCxmiaeSO5BzgdVgLSqvZaqlXUbEbZyZDFbpqXbxf5aD2tQVGh4nqtPG
-	 82T7M+sP9rvpmFOWngSeLAPEhgc9EjvtzQGfzx3dKtMOGgjiGdO2/lBZAvPf9rmmF3P96
-	 qBGDfIa9B+ScksncJENuvwR7kt165RYm68PgozH4y3JyniFPx44Qj8XGlO5P4hUIzEdHC
-	 lamUClEt5rMerECrldUJVnWQxlHNs2If9P90cf8nU/j9akB/DR162MxhYjE+STqfo/eKx
-	 mLLJTlc4bX6lFN7sC7EPbZyCPCDtGM7DijSJT7PC2m8lG0IHDHWrBeifwxdjPMVYrFQ==
+	bh=j/AR4H/HkXreVN0CSTe42CFCVBL8hIrUVgF3/4n1kAk=;
+	b=fXXH7208jqkAXUVHkV1VHtBWFhIadjtYq5LBSO+rul4W8bK2wDHljm7Hx6/GB3u99BSR
+	 ya6ilaWeoEhO8IXNViBwg4teL2jWpgqnpUWvaYhTOG2lQZoNEmJidQaezvrNOVE1oN2nf
+	 4VbMXkC8sMEMp/5IF6fihCXmAs0Xyb653wK15GhpakCDmU/dPxdzKxPGWISMu8mNSmGho
+	 Wj9y1bNHm9i9XHl6eUDWrIkAsUBmSQ/irQvuc3LezC4lfSRsQ/JmSjP620QIEA+shZBQV
+	 ku8oumJz79EqPC0XPuC1W69BCIbWu4vPIb9E6/AA931854talhibQe0YopDnMffqqDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9A+c5D6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FqVQTvZ1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C996606A329;
-	Tue,  1 Dec 2026 16:23:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6EFB606A68C;
+	Tue,  1 Dec 2026 16:23:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9A+c5D6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04EF81F000C1;
-	Tue,  1 Dec 2026 16:23:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FqVQTvZ1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE7171F00893;
+	Tue,  1 Dec 2026 16:23:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796142185;
-	bh=niOb7Gu+ZuG3u19npSovUHw9NtCGxM3bJDA8d9uC4v0=;
+	s=k20260515; t=1796142223;
+	bh=j/AR4H/HkXreVN0CSTe42CFCVBL8hIrUVgF3/4n1kAk=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=C9A+c5D6Rt69zxu3S8YMUO9s3Kcq7KC1wIqTkURjnh5Z6aBv8ahhMZMWWg52cm7Q5
-	 dtxQHDeNF6kyd/038PYRKcHthwxDBQgKpTXWjtzm/SF+wdWRvMC/PY2kpToerltuRK
-	 zd35S5Uc/jQJ4C1tpMJQ6rvT9LuB8IPJUv4ARATu8sB2J/v2GvSdnZ+eytHAh3c5nJ
-	 CfueXrN63DRgNr7hX5qL0QaNLNez8zSO4GPSWhL2zshBk/DkqVnULRt157pXSSfngc
-	 ioi95pf8uVJ2czNs6nZjApCe65kfM8Vnfrkb1Cvxd4Zq0Bbx3gTVDHNNOtTALhhqMG
-	 5XsThUGIohwbQ==
-Message-ID: <b8bba70e-f60a-4cba-8fac-61b1e39417ca@kernel.org>
-Date: Tue, 1 Dec 2026 17:23:00 +0100
+	b=FqVQTvZ1STLkaKWO9DUE6E1LR1n6wOsIxEwopxQn8y+JjhENjm0vOLilcv7pJwaLG
+	 KIpNrB719PqJi7weA3a7/sYNVcgm+ICERgGDIIaaBLQhhe930DRKpOnjh8emeXNgRG
+	 Mru5kP59pouHKiIcwSWuOetv7tUZjDBiRMQbDliyAAVcyuqwTbSEeuhZFQo5c2vK4D
+	 6zgYSaDzm/I+qrt16rEP/jtO0gc065uT06Wy4WdB1ewom6LDY3EJQQj51rikerVLb0
+	 lO/WHJoORsi3OehRy3LApy/CCvOtFcQYqmc+dhb1wTtr+apaVKDJd6NN/nCDjckxjH
+	 mH84df6IMP0Qw==
+Message-ID: <900ebf23-8f3f-4ed3-a125-df047010cd31@kernel.org>
+Date: Tue, 1 Dec 2026 17:23:37 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -52,16 +52,15 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/3] selftests/mm: skip the mkdirty ptrace write tests
- without FOLL_FORCE
-To: Nikolai Dokutovich <ndokutovich@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <shuah@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261130173950.41003-1-ndokutovich@gmail.com>
- <20261130173950.41003-3-ndokutovich@gmail.com>
+Subject: Re: [PATCH v3 3/3] selftests/mm: skip the ksm PROT_NONE test without
+ FOLL_FORCE
+To: xu.xin@linux.dev, ndokutovich@gmail.com
+Cc: akpm@linux-foundation.org, liam@infradead.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-mm@kvack.org, mhocko@suse.com, rppt@kernel.org, shuah@kernel.org,
+ vbabka@kernel.org
+References: <20261130173950.41003-4-ndokutovich@gmail.com>
+ <20261201071530.523346-1-xu.xin@linux.dev>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -108,51 +107,48 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261130173950.41003-3-ndokutovich@gmail.com>
+In-Reply-To: <20261201071530.523346-1-xu.xin@linux.dev>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 18:39, Nikolai Dokutovich wrote:
-> mkdirty writes through /proc/self/mem into read-only PTEs and expects the
-> kernel to force the write.  Under the default CONFIG_PROC_MEM_FORCE_PTRACE
-> policy that is only allowed when the writing task is tracing the target
-> task, which is not the case here, so the setup write fails and the test
-> reports a failure instead of skipping:
+On 12/1/26 08:15, xu.xin@linux.dev wrote:
+>> test_prot_none() stores a unique value in every page of a PROT_NONE mapping
+>> through /proc/self/mem, which is a forced write.  With the default
+>> CONFIG_PROC_MEM_FORCE_PTRACE the kernel denies it, so the test reports
+>>
+>>     not ok 5 ptrace write failed
+>>
+>> instead of skipping.  Check the permission at the start of the test and
+>> skip when it is denied.
+>>
+>> Commit a3907a3169d0 ("selftests/mm: specify requirement for
+>> PROC_MEM_ALWAYS_FORCE=y") asks for CONFIG_PROC_MEM_ALWAYS_FORCE=y in
+>> mm/config, which applies once that fragment is merged into the kernel
+>> configuration; this skip additionally keeps an installed binary from
+>> failing on a kernel that was not built that way.
+>>
+>> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+>> ---
+>>  tools/testing/selftests/mm/ksm_functional_tests.c | 5 +++++
+>>  1 file changed, 5 insertions(+)
+>>
+>> diff --git a/tools/testing/selftests/mm/ksm_functional_tests.c b/tools/testing/selftests/mm/ksm_functional_tests.c
+>> index 31c06c72203f..ffb25b250d2f 100644
+>> --- a/tools/testing/selftests/mm/ksm_functional_tests.c
+>> +++ b/tools/testing/selftests/mm/ksm_functional_tests.c
+>> @@ -629,6 +629,11 @@ static void test_prot_none(void)
+>>  
+>>  	ksft_print_msg("[RUN] %s\n", __func__);
+>>  
+>> +	if (!proc_mem_force_write_allowed()) {
+>> +		ksft_test_result_skip("FOLL_FORCE write probe returned EIO\n");
+>> +		return;
+>> +	}
+>> +
 > 
->     not ok 1 write() failed
-> 
-> Check the permission at the entry of the two ptrace write tests and skip
-> them when it is denied.  A kernel built with
-> CONFIG_PROC_MEM_ALWAYS_FORCE or booted with proc_mem.force_override=always
-> still runs them for real, so a genuine failure is still reported.
-> 
-> Commit a3907a3169d0 ("selftests/mm: specify requirement for
-> PROC_MEM_ALWAYS_FORCE=y") asks for CONFIG_PROC_MEM_ALWAYS_FORCE=y in
-> mm/config, which applies once that fragment is merged into the kernel
-> configuration; this skip additionally keeps an installed binary from
-> failing on a kernel that was not built that way.
-> 
-> The remaining subtests do not depend on the forced write and keep running.
-> 
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-> ---
->  tools/testing/selftests/mm/mkdirty.c | 10 ++++++++++
->  1 file changed, 10 insertions(+)
-> 
-> diff --git a/tools/testing/selftests/mm/mkdirty.c b/tools/testing/selftests/mm/mkdirty.c
-> index 68dd447a5454..333d450d4ff3 100644
-> --- a/tools/testing/selftests/mm/mkdirty.c
-> +++ b/tools/testing/selftests/mm/mkdirty.c
-> @@ -91,6 +91,11 @@ static void test_ptrace_write(void)
->  
->  	ksft_print_msg("[INFO] PTRACE write access\n");
->  
-> +	if (!proc_mem_force_write_allowed()) {
-> +		ksft_test_result_skip("FOLL_FORCE write probe returned EIO\n");
+> How about "FOLL_FORCE write denied (check CONFIG_PROC_MEM_ALWAYS_FORCE)" to give a clearer hint?
 
-"FOLL_FORCE write not available\n"
-
-Same below.
+Yes, or something even shorter as I proposed in reply to #2. Thanks.
 
 -- 
 Cheers,
