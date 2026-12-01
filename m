@@ -1,60 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136791;
-	b=3L6BOHksnfoHNkt1ZXHWGZ9Qy4q57P4BIhRMSstWbYdgXkr7hh0htSC2MO7Y1vxg9Iil
-	 K8pWHnEf1h2drYRKaHBe4zo/7++cXeGfQyJq8QuisWiDQ4nLE4AtXZ41Xf+NOXIA5fFNg
-	 47WYv6g/76elWF8XfiVr+onHnAU6nC23jVw3PV40CLGhEq/AgT1SgyxU4mMw9uTNlARVW
-	 YtZjLh/nUnh3GOjJbN+H9TuugAtIPvEa+pah8oEQDFLXoKu0q6OKIw7b9eIepE3HlQTdq
-	 wQw4oyufL8zsXlM8JFvDOYO+zENqi4bdBYTWbpSnNNQJXDiERTD2oCVMgoONbJFrZSw==
+	t=1796137496;
+	b=L4ZGLi2RjE0t4dkm47Lj8bA72eiu7pKGDSh/hhuPGNZtlkY8jyNiGuh7FkJOVE3XtNiY
+	 /1uxLusPazPgTb0wheGufku2szbEPZZWItEi3N3aurDUt26JOs98B4TT3zdlpHhnaSn+D
+	 vDxXsaikpGlA1DATy+aq/c+rNKVKj0YbLtcqFuh0U5kVs5TaEMdVW9e+9LtcmEZeaJF8r
+	 O0CvEUPltBsyuHe6W2no5GUVvaAyIhSQGQGaECPV/oP3AuuTVYmnftoZ+4HI+FSrFUbuF
+	 bucdzReUysXvaK4LV3L9cPGS6Udqax0WgSrGMnt14t9x6iJ2wvM7OuJuSy0f7SnEbsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136791;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=p8mC3iVE0L7Pq6W3wkZBouRz3rzuWHGN3texZdMyHeQ=;
-	b=qagPIGu8TTKeZeaGqWvv+qaJHZd58RJvsaUArlvF5gWaSLJdCq+TOt3k5oH/qais41U3
-	 90V+yzcm6o9IDKFgDjBHzykXEFC7FW1nT1y0p9tpiOohVhcias3UzKvV2LxerQ/KWe4FD
-	 ZFd1j21EAFBJGi+sDa/m++KXyVqr1ljyFw3XpKulDSfHKAFC13NTUAkltUE5j3cSOXZRI
-	 Q7e/Xp7rvSVhmY0JUJ+DD9pjFAU5kBIhLi3SIy78z8i03W9TcQW9ucYphLLoVCrjsvViz
-	 uyNdCmwnXV0xyYNOdKxpv40IQTRzv4dA8d/Ag/jYejQZyt4Mrsv2rFEWR+b+vfWjL9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137496;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zxCqkJRQ+M4FGw9nnP7xHyJzdH7Ef73MZv43wdwleW8=;
+	b=LR8EIc1NI007jLJ2e7HNZW/gOGMG0sb4SU8BABvs86v1jrsPDxLdQ67oHAdfja92dyed
+	 t7W62VGeqRLFvA0QsTgmS7RiJvoBhMB/OlWgDbJ92KsSmuO6V1Y7D1jbWk1eulk4e1xvt
+	 sKHkW5Rv9FOx2L/P5nqzSZWeOroMhEAfihpgzmvDwGlV8Zj7Fm2VUPUwqWgaVkIO9g6Pe
+	 PgJhL2qnOupwYnd9PSF6XMOlk47GidYQduQCc9swXJTU27JXpI5AL9UzfHY3Bo8Oa/KT3
+	 f9Od0wXTsyMcr+hfPr8gQqOHFvBWMKhoGpMZYhzjjSbJZ9SNpnPqmD1xk/hLM2U+gJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YbmJPcBl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLxF7Dv2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93831606A320;
-	Tue,  1 Dec 2026 14:53:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A6D2606A32E;
+	Tue,  1 Dec 2026 15:04:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YbmJPcBl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFD531F00923;
-	Tue,  1 Dec 2026 14:53:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLxF7Dv2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D757D1F000C1;
+	Tue,  1 Dec 2026 15:04:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796136791;
-	bh=p8mC3iVE0L7Pq6W3wkZBouRz3rzuWHGN3texZdMyHeQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YbmJPcBlYpGU09EJwmWnr4NGFihRfPGj0AVw5W56eFGKq9sG0FglUrQfVLGKOrDBA
-	 JO9jgztFew3Bd2G+UtRpUfXHVXxnVvI0t1uHhJIBi9XuC2dMztihZgq0bXQMgb2OB1
-	 eaae+CRQGSQv4NVW+Xecbi6s3NOZ4yeU6BNuxP+LBAMHjgUaSdGskypAR0X4xEUh2T
-	 tmVq/2spKA10LGTx8ifG0e96o7Untype2eAWMimaFUMV5mhMN/3C772aTSkG8Rw8nt
-	 U/SaP86pBJ92OXZ/XDm5MxMRAcMU00GcqvhrVRX/HurKNjkRF32Pam3IW15pKhClK2
-	 CUgbC0k6sBGQg==
-From: SJ Park <sj@kernel.org>
-To: 
-Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Brendan Higgins <brendan.higgins@linux.dev>,
-	David Gow <davidgow@davidgow.net>,
-	damon@lists.linux.dev,
-	kunit-dev@googlegroups.com,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [RFC PATCH v2 1/3] mm/damon/tests/core-kunit: drop apply_scheme()-internal filter tests
-Date: Tue,  1 Dec 2026 06:52:59 -0800
-Message-ID: <20261201145302.91868-2-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201145302.91868-1-sj@kernel.org>
-References: <20261201145302.91868-1-sj@kernel.org>
+	s=k20260515; t=1796137496;
+	bh=zxCqkJRQ+M4FGw9nnP7xHyJzdH7Ef73MZv43wdwleW8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=DLxF7Dv2PduhT5xwJlGE+inPT6KJ0/83U6iff0mZz9djPYlpOkSg0YeWeprIXweCH
+	 SxPy0i9EIIyMJTOZCk9p1RKLnLkMhSydOHkfYh2d3ml/2F6CXZpg05KNkKfN7VFO8w
+	 arP+1YbB9OWbgbuQR5yHIEgDwN/pgNMxsBBQjoGc8FDxvgZLZMY83UK4VkrbpZUfLn
+	 efPR5cvlPV6PYXnB9rXxaUvD/ToYzmI8s+6LQDJGDzNp/iATXDXYDI9l4LRHuIVJJw
+	 Fmk2g1dudBZhvryXiiLwXIttgSlurXUWgOGr+weUimudA1bnWKI2Oe19O4sm1+VvM5
+	 xByEAQvmvvsyA==
+Date: Tue, 01 Dec 2026 05:04:55 -1000
+Message-ID: <b6ddb98c2df4d1987d8c86982950e5df@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Tao Cui <cui.tao@linux.dev>
+Cc: josef@toxicopanda.com, axboe@kernel.dk, ast@kernel.org, alexei.starovoitov@gmail.com, cgroups@vger.kernel.org, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, andrii@kernel.org, eddyz87@gmail.com, daniel@iogearbox.net, linux-kselftest@vger.kernel.org, cuitao@kylinos.cn, ameryhung@gmail.com
+Subject: Re: [RFC PATCH v14 0/4] blk-iocost: BPF struct_ops cost model
+In-Reply-To: <2f386c09-dce8-4d0a-8947-c216738b352c@linux.dev>
+References: <20261118131029.797007-1-cui.tao@linux.dev> <2f386c09-dce8-4d0a-8947-c216738b352c@linux.dev>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -64,248 +57,45 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-Two kunit tests that were introduced by commit 1c3352282063
-("mm/damon/tests/core-kunit: test the size charged for a filter-trimmed
-region"), damos_test_apply_scheme_filter{ed_sz,_sz_unchanged}(), are
-arguably doing duplicated tests.  Those are testing core filter
-functionality in damos_apply_scheme(), only because the filters are
-applied in damos_apply_scheme().  But the core filter functionality is
-already tested by damos_test_filter_out().  Remove the duplicated tests.
+Hello, Tao.
 
-Signed-off-by: SJ Park <sj@kernel.org>
----
- mm/damon/tests/core-kunit.h | 210 ------------------------------------
- 1 file changed, 210 deletions(-)
+On Tue, Dec 01, 2026 at 09:26:21PM +0800, Tao Cui wrote:
+> The question is what happens to the per-iocg vtime state on the
+> switch. The debt and delays built up under the old model were priced
+> with coefficients that don't apply anymore, and paying them back can
+> keep the cgroup stalled for a long time. My current branch treats a
+> model switch as a fresh start: abs_vdebt and delay are cleared and
+> each active iocg's vtime is moved to the activation target budget, the
+> same one iocg_activate() gives a newly activated iocg.
 
-diff --git a/mm/damon/tests/core-kunit.h b/mm/damon/tests/core-kunit.h
-index 73c3bd6a9612..e7cef4792923 100644
---- a/mm/damon/tests/core-kunit.h
-+++ b/mm/damon/tests/core-kunit.h
-@@ -2007,214 +2007,6 @@ static unsigned long damos_test_apply_scheme_stub(struct damon_ctx *c,
- 	return 0;
- }
- 
--static void damos_test_apply_scheme_filtered_sz(struct kunit *test)
--{
--	struct damos_access_pattern pattern = {
--		.min_sz_region = 0,
--		.max_sz_region = ULONG_MAX,
--		.min_nr_accesses = 0,
--		.max_nr_accesses = UINT_MAX,
--		.min_age_region = 0,
--		.max_age_region = UINT_MAX,
--	};
--	unsigned long min_sz = DAMON_MIN_REGION_SZ;
--	struct damos_watermarks wmarks = {};
--	struct damos_quota quota = {};
--	struct damon_ctx *c;
--	struct damon_target *t;
--	struct damon_region *r;
--	struct damos_filter *f;
--	struct damos *s;
--
--	c = damon_new_ctx();
--	if (!c)
--		kunit_skip(test, "ctx alloc fail");
--	c->ops.apply_scheme = damos_test_apply_scheme_stub;
--
--	s = damon_new_scheme(&pattern, DAMOS_STAT, 0, &quota, &wmarks,
--			NUMA_NO_NODE);
--	if (!s) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "scheme alloc fail");
--	}
--	damon_add_scheme(c, s);
--
--	t = damon_new_target();
--	if (!t) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "target alloc fail");
--	}
--	damon_add_target(c, t);
--
--	f = damos_new_filter(DAMOS_FILTER_TYPE_ADDR, true, false);
--	if (!f) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "filter alloc fail");
--	}
--	f->addr_range = (struct damon_addr_range){
--		.start = 2 * min_sz,
--		.end = 8 * min_sz
--	};
--	damos_add_filter(s, f);
--	damos_set_filters_default_reject(s);
--
--	/* reject filter, region starting before the range */
--	r = damon_new_region(0, 4 * min_sz);
--	if (!r) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "region alloc fail");
--	}
--	damon_add_region(r, t);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 2);
--	KUNIT_EXPECT_EQ(test, r->ar.end, 2 * min_sz);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
--
--	if (damon_nr_regions(t) != 2)
--		goto out;
--	damon_destroy_region(damon_next_region(r), t);
--	damon_destroy_region(r, t);
--	s->stat = (struct damos_stat){};
--
--	/* allow filter, region starting inside the range */
--	f->allow = true;
--	damos_set_filters_default_reject(s);
--	r = damon_new_region(2 * min_sz, 10 * min_sz);
--	if (!r) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "region alloc fail");
--	}
--	damon_add_region(r, t);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 2);
--	KUNIT_EXPECT_EQ(test, r->ar.end, 8 * min_sz);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 6 * min_sz);
--
--out:
--	damon_destroy_ctx(c);
--}
--
--static void damos_test_apply_scheme_filter_sz_unchanged(struct kunit *test)
--{
--	struct damos_access_pattern pattern = {
--		.min_sz_region = 0,
--		.max_sz_region = ULONG_MAX,
--		.min_nr_accesses = 0,
--		.max_nr_accesses = UINT_MAX,
--		.min_age_region = 0,
--		.max_age_region = UINT_MAX,
--	};
--	unsigned long min_sz = DAMON_MIN_REGION_SZ;
--	struct damos_watermarks wmarks = {};
--	struct damos_quota quota = {};
--	struct damos_filter *f, *f2;
--	struct damon_ctx *c;
--	struct damon_target *t;
--	struct damon_region *r;
--	struct damos *s;
--
--	c = damon_new_ctx();
--	if (!c)
--		kunit_skip(test, "ctx alloc fail");
--	c->ops.apply_scheme = damos_test_apply_scheme_stub;
--
--	s = damon_new_scheme(&pattern, DAMOS_STAT, 0, &quota, &wmarks,
--			NUMA_NO_NODE);
--	if (!s) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "scheme alloc fail");
--	}
--	damon_add_scheme(c, s);
--
--	t = damon_new_target();
--	if (!t) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "target alloc fail");
--	}
--	damon_add_target(c, t);
--
--	f = damos_new_filter(DAMOS_FILTER_TYPE_ADDR, true, false);
--	if (!f) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "filter alloc fail");
--	}
--	f->addr_range = (struct damon_addr_range){
--		.start = 2 * min_sz, .end = 8 * min_sz};
--	damos_add_filter(s, f);
--	damos_set_filters_default_reject(s);
--
--	/* wholly inside a reject range: not counted at all */
--	r = damon_new_region(4 * min_sz, 6 * min_sz);
--	if (!r) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "region alloc fail");
--	}
--	damon_add_region(r, t);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, s->stat.nr_tried, 0);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 0);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 1);
--
--	/* wholly inside an allow range: counted whole, not split */
--	f->allow = true;
--	damos_set_filters_default_reject(s);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 1);
--
--	/* two filters, each trimming: the size left after both is counted */
--	damon_destroy_region(r, t);
--	s->stat = (struct damos_stat){};
--	f->allow = false;
--	f->addr_range = (struct damon_addr_range){
--		.start = 4 * min_sz, .end = 12 * min_sz};
--	f2 = damos_new_filter(DAMOS_FILTER_TYPE_ADDR, true, false);
--	if (!f2) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "filter alloc fail");
--	}
--	f2->addr_range = (struct damon_addr_range){
--		.start = 2 * min_sz, .end = 3 * min_sz};
--	damos_add_filter(s, f2);
--	damos_set_filters_default_reject(s);
--
--	r = damon_new_region(0, 8 * min_sz);
--	if (!r) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "region alloc fail");
--	}
--	damon_add_region(r, t);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 3);
--	KUNIT_EXPECT_EQ(test, r->ar.end, 2 * min_sz);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
--
--	/* a core filter that never splits: counted whole */
--	damos_destroy_filter(f2);
--	damos_destroy_filter(f);
--	f = damos_new_filter(DAMOS_FILTER_TYPE_TARGET, true, true);
--	if (!f) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "filter alloc fail");
--	}
--	f->target_idx = 0;
--	damos_add_filter(s, f);
--	damos_set_filters_default_reject(s);
--	s->stat = (struct damos_stat){};
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 3);
--	KUNIT_EXPECT_EQ(test, r->ar.end, 2 * min_sz);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
--
--	damon_destroy_ctx(c);
--}
--
- static void damos_test_apply_scheme_quota_sz(struct kunit *test)
- {
- 	struct damos_access_pattern pattern = {
-@@ -2780,8 +2572,6 @@ static struct kunit_case damon_test_cases[] = {
- 	KUNIT_CASE(damos_test_age_ms_filter_is_core),
- 	KUNIT_CASE(damos_test_age_ms_filter_interval_changes),
- 	KUNIT_CASE(damos_test_filter_out),
--	KUNIT_CASE(damos_test_apply_scheme_filtered_sz),
--	KUNIT_CASE(damos_test_apply_scheme_filter_sz_unchanged),
- 	KUNIT_CASE(damos_test_apply_scheme_quota_sz),
- 	KUNIT_CASE(damon_test_feed_loop_next_input),
- 	KUNIT_CASE(damon_test_set_filters_default_reject),
--- 
-2.47.3
+Between two working models, I don't think it matters much as what's
+carried over is transient. However, a misbehaving BPF model can leave
+things in a state which is hard to get out of and switching the model is
+how the admin would recover, so being able to reset when switching away
+from a BPF model makes sense.
+
+I think the waiters need to be covered too. A bio waiting on iocg->waitq
+keeps the cost it was queued with and nothing behind it can go before it
+does. Also, the model write freezes the queue, which waits for the
+waiters, so AFAICS the switch itself can get stuck behind them. Maybe
+something like the following?
+
+1. When switching away from a BPF model, clear ioc->bpf_model and wait
+   for an RCU grace period. If the RCU read section in the throttle and
+   merge paths covers from calc_vtime_cost() to where the bio is
+   committed, charged as debt or put on the waitq, every bio priced by
+   the BPF model is accounted for after the grace period.
+
+2. Reset all active iocgs - clear the debts and delays, release all the
+   waiters and then move vtime to the activation target as you're doing
+   now.
+
+3. Freeze the queue and refresh the params as now.
+
+Thanks.
+
+--
+tejun
