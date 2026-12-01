@@ -1,113 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131990;
-	b=BwjKnb3JSeI9Ku88pGKuIWm7tJNiGKP6Hvjhj4Rc1JfVUk70+smWv7JliiAu8ujKptkF
-	 L+ujLdZ0p8YnUSVM8oMpQ4tw+DK5sOcHB3ylcWGHkUjuh8hFnsFBm3gA+utT58MloAXk2
-	 pSfN/2dU/Zrz7vbisFqViqZ5jMU2oEqKpw990CTN/mXk4/X4X0xGxw3g2amieGIlqr1Ob
-	 OlFTrtVmoV/ZM1JvThyTOkiBc7KNERKv5QO9+JmWoX231EcJPCiALrDXcWqMa+TpeEgQV
-	 erH6JjNp7cEkoBFraD0Q7C8Mji5fNmp8PHGvlhJvvitJbcUb+0MUxgY3CwdkunAWTVA==
+	t=1796132266;
+	b=HgNZdffhJ71GhB5sbabCAUFX1rG2VTBJ92xxplJVBxEXCAQ89OyfZQelKO//vQLO9rNQ
+	 yxnWMQeX/YcUq3jeBQ8yKA7ylbjhaUbIuWl6Q6l5lX8vJuFjA+Hb3NTjChzAt6hzbivGo
+	 0PKg6OIBEzmEpyjYY2swSK+4y7IfhJ02jRyw6JofyVqdpUaL/x9G/Vb1saBOO0JV9AiSn
+	 B77GaVnrWbhNhY10GEOiF9E7F+7jYPLOTlRCwNcHsXgUQbigRMy3rG6fn8KS12FcHVpDs
+	 Epq4to4VrsvWvLvh4yV1gw3mMJGm4pfaYGPhxetRlb14cn9uyHKniUOSxXFc49W/z8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131990;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=JRRgB7zfTIcWX7HCgC422yprlLfplEAeiJhhYKGDyps=;
-	b=GUPo4cZmiKEOAy1n6oSnZykFtK38v0yrAFLjVczG/u49amoAGQ4LnlwbAlTS3PUeO9Xa
-	 feGhOr599OWt3sX5CBmu1AXZvDrPhCQ2osp3QRU/fpfmZ5dVX0VvMr96/SskwtuPzb+be
-	 vER9tsldEVop2PCUkG6bJJBHG52sg+XXH3Nxp2QecZ7ddcExPsxOk2MnT5lGFaWn7It/Y
-	 GF9PXiDtBYvhYJ4TcyQP7TTdB+cqtQWqNY1VdH3yisalvFByWs2wzC+mrQ2tUEdlP0/il
-	 nfUKODyyC4OqWGgvMegEvLK52o+De4SexPyZmC/2PUCm1sy7DN+Se07OMKy0SUG80Qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132266;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
+	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dwRCQRnjelRtS+0oiZ4uzhOPX51OAqhT2W5bE1352RU=;
+	b=Ili3vL+h0JXrT4pTIaekOsHjtCV3G52ihF3CmvXy15phsytW/TQyOns2OwOi/5t0VQjI
+	 mWAKYtRrIm5XlzpINExBBHhQiWGvq1HIo1TwrVtWkA1dg/a8XT5yUkTQdlHNVdv88Fd38
+	 FsDSPjSeJFmlSJs7hXXUua6N4AcH0s6yjJnt0xUNyy78Db1iuXM3m8ivN9EGgNr+p+EPM
+	 FoAYXz+ZVnEFqBIsBzTu73lAtO8mSmUyD1PA8J8NRafR/rYoJX9StLC1k+2jxX5g3bknW
+	 dxHqv5LnQOqAz+SmKC64Zjq3kTHG0hlHir2tm+PGYd6jx+7QErObPLMI7voHquGQlmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=woT7OPEG;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E709B606A329
-	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 13:33:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E709B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=woT7OPEG
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cdb9f760337so6292556a12.0
-        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 05:33:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796131989; x=1796736789; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JRRgB7zfTIcWX7HCgC422yprlLfplEAeiJhhYKGDyps=;
-        b=woT7OPEG6KJAmmwThqOscpWZROHTyFDv5by9l/xi5J+ZjRgz/6eXaa59MQb+45Xx+G
-         n2xYGtriD0iOQ/ZAlhD5dHvHAM02Ca0ppA6uTr+dpD6mJsX/Cr9znePLFwMOQqWQfeeO
-         Q2mf4lFnzQsfu0xPtmaiV/6DIKp8ZapvsIZt1NIDBTocbC3ZBld7gwb62nwSshEoHYps
-         iWvGMvRtE6SKwf7puekYzXvIJOgx1HxrJzwev+I4eQSGpY2Q/m2wYwzaSz6go0x3up9t
-         OUjB2A7Esd0Nyt/SRMYVLuExWwt0bnmyJNSPD2enF8SW0r8O/HNPX6SOKUNBjK5n7u2U
-         hTkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796131989; x=1796736789;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JRRgB7zfTIcWX7HCgC422yprlLfplEAeiJhhYKGDyps=;
-        b=qcE8glpwpLs2YZdUyWNPnpI+aGJThNUZWHD4ghkZeMNgIU3xFn8EhXKuKGblPTGIth
-         f2rvwuoSD8SZ2hdqS3JhGOlFDGNpsYJ6q4wmmG+wo1iO9JMPbo6gC5vEYDxfhffGqXo3
-         a1tx3nsrOil5ZsDtv7v7OP8paiPrRr93dRhLvAoSAzS/zxjFj7zK4odtFNL+ByuIn2Be
-         5cZ/IE+QF8uOVOldNH1DsnT8wJtFt1FOe9fSms02vamUGRLfJ7Ta7NgRUK6Mi9ZMke1P
-         9/e9q68klYdXAcg1+FM1HpM5kFjkkuugaCBD70EH6950hLEEs7IJqNw9fy8H/LTFEkbe
-         DcsA==
-X-Forwarded-Encrypted: i=1; AL+hErEOjBudb1Bq/E0JpdjGPFfnx1+atOzWU8P9FA41OY/KpYzVz/gPi9jj57OBCJIlicEUo6TpZk+A9Dxlqgw0qww=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9EnC0i4XoQ5NtVrtE9IYLhsrBuy9Dllzexo3rePjGsd9oWvbVn
-	6s/rqseS7vsH4VvFKMcEcDod2pKiLaMWWg6Bdb6/bHmBwuW1mO8F/kXZ
-X-Gm-Gg: AZFdTZe5jH2uXVTMjz5W0rkLRp+Lnf5gnmdsaDMeTGXa7WpKaFUTmZY0t4/IfSNDKti
-	Z+0EQCSfK7ns7jiB+C+2AvmOToCjHv7SwiMp7u47Aps4lOa5fag4SvyXnaVeM+8bTQtl/HLOZN+
-	bCEanQYBBknbW3qlUIp4qvuUY2Bl1cxMSkohsResSF7SR07ApEKzM6yTFVPBshcUuB2lTC5v0mU
-	5/6khEXuxymy9o3d73WpPG24D5pN7YMtW7UAhaST7xs3GdTp4DPQ0y717fbMR7hikymivx9jd5I
-	arNKI73EOBURnC4FVtqbMHcOoOYoXAEVP/Ia+CVoGslqiqehmpCHFtEujldJ5yjkj/ZE+cM2Y95
-	ZLyV+TrHVbA62cKcG7ln+QCJvO++twJS/FeEIF3mNJ1WNgFLxHhE0j82/yT9t8jZyFIhTFB3Im9
-	hf/wHLLhu1xcmiXH3Bch1QNAlZ71zx7SsE56Ia+hGbouh3h+7KiT0Zfmb9Hx6xel6q0MwhyOAs+
-	T+iQRgWHatL4M8CGH2e+pJ3WPojZ7uMDV9Zm0pd4cxjAYMrf3un0UiAfgg+Oq/pDQW6H6yU7a2L
-	H9c80PDbunrYCdAWRC8RgW+vIKOPlqV9kQm2cw==
-X-Received: by 2002:a17:90a:d607:b0:3b3:bcc2:6f8a with SMTP id 98e67ed59e1d1-3b41c96129amr22845754a91.35.1796131988969;
-        Tue, 01 Dec 2026 05:33:08 -0800 (PST)
-Received: from localhost.localdomain ([211.76.56.82])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4dfbe54a2sm38952879a91.17.2026.12.01.05.33.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:33:08 -0800 (PST)
-From: Richard Li <r7568436@gmail.com>
-To: devnull+git.younes.io@kernel.org
-Cc: a.hindborg@kernel.org,
-	acourbot@nvidia.com,
-	aliceryhl@google.com,
-	bjorn3_gh@protonmail.com,
-	boqun@kernel.org,
-	brendan.higgins@linux.dev,
-	dakr@kernel.org,
-	daniel.almeida@collabora.com,
-	david@davidgow.net,
-	gary@garyguo.net,
-	git@younes.io,
-	kunit-dev@googlegroups.com,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	lossin@kernel.org,
-	ojeda@kernel.org,
-	raemoar63@gmail.com,
-	rust-for-linux@vger.kernel.org,
-	skhan@linuxfoundation.org,
-	tamird@kernel.org,
-	tmgross@umich.edu,
-	work@onurozkan.dev
-Subject: Re: [PATCH v2] rust: doctest: fix line numbers after crate-level attributes
-Date: Tue,  1 Dec 2026 21:32:51 +0800
-Message-ID: <20261201133251.4088946-1-r7568436@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261107-rust-doctest-line-fix-v2-1-a66528f0a7c3@younes.io>
-References: <20261107-rust-doctest-line-fix-v2-1-a66528f0a7c3@younes.io>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E48B6606A339;
+	Tue,  1 Dec 2026 13:37:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E48B6606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 5d906fe4ed8c11f19a56ed5b684f684d-20261201
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:ecdc531b-7712-40e8-bee1-3b3a0d63dbdc,IP:10,
+	URL:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
+	ION:release,TS:10
+X-CID-INFO: VERSION:1.3.19,REQID:ecdc531b-7712-40e8-bee1-3b3a0d63dbdc,IP:10,UR
+	L:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:10
+X-CID-META: VersionHash:7db8b62,CLOUDID:e2b7241f35969b0137f43eedbde4ada7,BulkI
+	D:2612012137389F37JDZ5,BulkQuantity:0,SF:17|19|38|66|78|102|127|153|865|89
+	8,TC:nil,Content:0|15|50|99,EDM:5,IP:-2,URL:99|1,File:nil,RT:nil,Bulk:nil,
+	QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0
+	,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 5d906fe4ed8c11f19a56ed5b684f684d-20261201
+X-User: zhangminghui01@kylinos.cn
+Received: from zmh-y9000p [(123.118.210.172)] by mailgw.kylinos.cn
+	(envelope-from <zhangminghui01@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1862822701; Tue, 01 Dec 2026 21:37:34 +0800
+From: Minghui Zhang <zhangminghui01@kylinos.cn>
+To: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Cc: Simon Horman <horms@kernel.org>,
+	David Ahern <dsahern@kernel.org>
+Subject: [PATCH net v2] selftests: nettest: reject negative and out-of-range values
+Date: Tue,  1 Dec 2026 21:37:29 +0800
+Message-ID: <20261201133729.21727-1-zhangminghui01@kylinos.cn>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -119,11 +79,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+str_to_uint() narrows the unsigned long returned by strtoul() to int
+before checking the requested range. That conversion is
+implementation-defined for out-of-range values; on 64-bit systems, for
+example, 4294967296 wraps to 0. A malformed or incorrectly generated
+numeric argument can therefore make nettest run with a different DSCP
+field, protocol, port, or timeout instead of failing, potentially
+invalidating a test while it appears successful.
 
-This is my first Tested-by contribution to Rust for Linux. I reproduced the issue and verified the fix on x86_64 using QEMU/KVM. Regression testing also passed with all 363 Rust doctests.
+Keep the conversion result in unsigned long and perform error and range
+checks before narrowing to unsigned int. Reject a leading '-', including
+after leading whitespace, because strtoul() otherwise negates the parsed
+magnitude in unsigned arithmetic. This prevents negative magnitudes from
+wrapping into the accepted range. Also require a trailing newline, if
+present, to be the final character so the entire argument is consumed as
+intended.
 
-Tested-by: Richard Li <r7568436@gmail.com>
+Found while building and auditing the network selftests. On x86_64,
+without the fix, -Q 4294967296 and -Q -18446744073709551361 proceed to
+the missing remote address check. On i386, -Q -4294967295 wraps to 1 and
+does the same. With the fix these inputs report "Invalid DS Field". Valid
+values such as 0, 255, 0xff, and a newline-terminated value still proceed
+to the following validation.
 
-Thanks,
-Richard Li
+Testing:
+- Built nettest with USERCFLAGS="-Wextra -Werror" and with Clang.
+- Checked decimal, hexadecimal, negative, whitespace-prefixed, overflow,
+  empty, trailing-data, and newline-terminated inputs.
+- Exercised the rewritten parser through -Q, -p, -P, -t, and MD5 prefix
+  parsing.
+- Runtime-tested the parser and loopback transfers with both x86_64 and
+  ELF32 i386 userspace binaries.
+- Negative and wrapped inputs also passed under ASan and UBSan on both
+  word sizes.
+
+Reported-by: Sashiko AI review <netdev-bot+sashiko@kernel.org>
+Closes: https://lore.kernel.org/netdev/179612783154.3146.2116613211232217894@kernel.org/
+Fixes: acda655fefae ("selftests: Add nettest")
+Signed-off-by: Minghui Zhang <zhangminghui01@kylinos.cn>
+---
+v1: https://lore.kernel.org/netdev/20261130115512.57185-1-zhangminghui01@kylinos.cn/
+
+Changes in v2:
+- Reject negative inputs after optional leading whitespace before the
+  strtoul() conversion.
+- Test negative values, whitespace-prefixed values, and wrapped
+  magnitudes that could otherwise map into the requested range.
+---
+ tools/testing/selftests/net/nettest.c | 28 ++++++++++++++++++---------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
+
+diff --git a/tools/testing/selftests/net/nettest.c b/tools/testing/selftests/net/nettest.c
+index 1f5227f3d64d..238e52ac32b9 100644
+--- a/tools/testing/selftests/net/nettest.c
++++ b/tools/testing/selftests/net/nettest.c
+@@ -17,6 +17,7 @@
+ #include <netinet/in.h>
+ #include <netinet/ip.h>
+ #include <netdb.h>
++#include <ctype.h>
+ #include <fcntl.h>
+ #include <libgen.h>
+ #include <limits.h>
+@@ -625,24 +626,33 @@ static int set_dontroute(int sd)
+ 	return 0;
+ }
+ 
+-static int str_to_uint(const char *str, int min, int max, unsigned int *value)
++static int str_to_uint(const char *str, unsigned int min, unsigned int max,
++		       unsigned int *value)
+ {
+-	int number;
++	const char *p = str;
++	unsigned long number;
+ 	char *end;
+ 
++	while (isspace((unsigned char)*p))
++		p++;
++	if (*p == '-')
++		return -1;
++
+ 	errno = 0;
+-	number = (unsigned int) strtoul(str, &end, 0);
++	number = strtoul(str, &end, 0);
+ 
+ 	/* entire string should be consumed by conversion
+ 	 * and value should be between min and max
+ 	 */
+-	if (((*end == '\0') || (*end == '\n')) && (end != str) &&
+-	    (errno != ERANGE) && (min <= number) && (number <= max)) {
+-		*value = number;
+-		return 0;
+-	}
++	if (end == str || errno)
++		return -1;
++	if (*end != '\0' && (*end != '\n' || end[1]))
++		return -1;
++	if (number < min || number > max)
++		return -1;
+ 
+-	return -1;
++	*value = (unsigned int)number;
++	return 0;
+ }
+ 
+ static int resolve_devices(struct sock_args *args)
+-- 
+2.53.0
+
