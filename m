@@ -1,49 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094019;
-	b=XFxddE4mLAFmU30NUH51WpMpqk7QUYLXW94Y7Yp+vU18UBXgmAX2tAI6J72X7+7qjpjn
-	 MobitRBWT5NPgSrjtmn/nPDUadjq2yI09RvkmOizJ6NVJFANk8W2ZHW3yTNFEuJMpVSzL
-	 EpLMWlliZGGxj+mmFBjFiVkOnyaI7hQc7pdfOAdkuluUE3+msV6ZpH7ntLM2yJq1Hbfzy
-	 Gh/x+tpDi07shDpBnFO3GmG6152N/wUmzraSZ97BQ03dyrbSAuJWhuSa03olKUJ9MlKsL
-	 /UmBZhglHpOOnv5ei8BlY8TxMHwprfNqamJD75zdYRwx4KnH12nZyvtrJXRuuOLQPvA==
+	t=1796094387;
+	b=juwO/UvxTpWDg6dfaPj5RWwU7Fm4UwmjQwBR/D8hbkKuKTROcyV4h4lJS0+YfDtzuAN0
+	 R5Gl5swsqP52jplAG/pe1AbLadF1tDY6J7JmMU7EgVjpkPbVYf8QZIbh3M3PeeYY7MvWV
+	 JdSxF0N8HeJ+l/B7A+rg7/a368ybTs0G29kxMTLvrdFDNOtzGaSMRn143DAihEIEQDbJm
+	 xYl3OSPSxolUkgEsWkUYYqXLlvvDkvQdH68dcRO7iU3hvPPfRfessVLivegawBmEEmmXP
+	 7L4+bl2XaGVbVDnhkvVBG4Rpm0fFMrdCx4nkd9eSCjBu6ZLARLIeUd4Be3qRZ+o12hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094019;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=HKPhvK/40Ipb4TG9N5RUXD+MrfiWygcfUgvpkRFbDHE=;
-	b=bmBTDrs7ce2tKFRG89HO5k4fPYx17qZAhjy7i8aBNkbLSpCAHrm0fR4114w4CJipMddi
-	 Y6TaYk6XVd/SDsKyeRN2jodQ6EOmYdwrXo+ku+Rl4ZHb/PFye2YLghfCZHqOmr/kZklTu
-	 K8GplKEUREayTNvtGcnsCMa7NvSJtk5n1qvuqmC7AwYWCPQWdsWXjZrppfpe3u+Se8b+E
-	 dryTvNNwruOMWBoZ+9EpTjSIhOpBuOJGR+I1mDtClfUC0z/tjMGsDwz5OXGgaoxVDQJ3A
-	 aw/8M+mVQVd4gwy/r4dzhZ8YZa0e2bRmuWS5j8UVHulu8JRhxw7MR/+947QKYwPYVfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094387;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=zexCX5pmHrXBZEW3psBk53ZFDvvdBsztBbdjvB7xAUY=;
+	b=QMfCelP3PZ9BdQcBy010tN7W9MV4+Ov1B4vaSV7L3ooRBeegj1d88Ngm2dshydk6mlgq
+	 LFQCUTCGakMXBX70OSL26OyM/GyDFR46d4Q2fC8paDYt8mgOe63EXphZXko5zpoS0ztSh
+	 ZZgm0sAqYAFsS9qo484GFfhS78B2DN8F2EJf0CNT3VPTFuxkIKWk6jYY5g5vwOn95YEIo
+	 UcHDudO1rDAqfm8xmHjDS4aL3+snvg8Luvwaj6BfrJyR+RhsvdvAiJJAZ+BeaWuPpDoS1
+	 2VubRO/H+QThgYLhi3pAxiFaO+f5/k1Drx7l1F5jKzIzFBTuYbwMh9qmTJz6tWF19yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SryF0v42;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDA0606A33D;
-	Tue,  1 Dec 2026 03:00:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SryF0v42
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B912A1F00919;
-	Tue,  1 Dec 2026 03:00:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094018;
-	bh=HKPhvK/40Ipb4TG9N5RUXD+MrfiWygcfUgvpkRFbDHE=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=SryF0v42Ef19xlJXHzIhSxfj6rw9FzOzzDAGFE/4mkXm7BlDCfa49gi36khjInLhM
-	 3dhUVHcvzBdbKBgHBkVb3Uis6a+EnivQRjKb/LMloYSVPb0CBYRJiIgmGpZDsYyJFi
-	 AGxsL8mAOhqUu7Z53twOFTSG89wpVB194TSaPvglpn+Bus/oYOxEQsaLxheEJlOj9a
-	 rJbER7AxKuCnGDRUiZsyO5miBfMDyXdfvZ11YS9voLG3fLsdTEhymt+CY3V7DbzzDc
-	 FBQe/iuhNrIqweFJQ3iQ6VJiFutcXBYsa0U78Z1urHYeEtz1UY7z1Nlq5K0WPGv4uP
-	 Ks3KADBOY1r7g==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE6D938068C0;
-	Tue,  1 Dec 2026 03:00:18 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B3A606A31A;
+	Tue,  1 Dec 2026 03:06:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65B3A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 0C99040E0219;
+	Tue,  1 Dec 2026 03:06:25 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id tK8HUET-Xnbe; Tue,  1 Dec 2026 03:06:22 +0000 (UTC)
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 3ADCC40E0140;
+	Tue,  1 Dec 2026 03:05:57 +0000 (UTC)
+Date: Mon, 30 Nov 2026 19:05:53 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Jason Gunthorpe <jgg@nvidia.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Michael Roth <michael.roth@amd.com>
+Cc: Alexey Kardashevskiy <aik@amd.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
+	kvm@vger.kernel.org, linux-coco@lists.linux.dev,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	Lukas Wunner <lukas@wunner.de>, Ingo Molnar <mingo@redhat.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
+	Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
+	Yeoreum Yun <yeoreum.yun@arm.com>
+Subject: Re: [PATCH tsm 4/4] attestation: Move AMD SEV Guest tsm_report driver
+Message-ID: <20261201030553.GIaw45kbbzhKzVJ1gr@fat_crate.local>
+References: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+ <4-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -53,42 +76,26 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] selftests: net: py: report namespace entry and
- restoration failures
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179609401724.4152033.13814805373472230907.git-patchwork-notify@kernel.org>
-Date: Tue, 01 Dec 2026 03:00:17 +0000
-References: <20261122154855.1272304-1-xujingjing@cmss.chinamobile.com>
-In-Reply-To: <20261122154855.1272304-1-xujingjing@cmss.chinamobile.com>
-To: Jingjing Xu <xujingjing@cmss.chinamobile.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, kuba@kernel.org,
- edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, shuah@kernel.org,
- shaw.leon@gmail.com
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <4-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
 
-Hello:
+On Mon, Nov 30, 2026 at 08:52:24PM -0400, Jason Gunthorpe wrote:
+> sev-guest.c is the driver for the Root of Trust inside the PSP accessed
+> by confidential VMs.
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+"The driver provides userspace interface to communicate with the PSP to
+request the attestation report and more."
 
-On Sun, 22 Nov 2026 15:48:55 +0000 you wrote:
-> NetNSEnter ignores setns() failures. A failed entry therefore executes
-> the with block in the original namespace, and a failed restoration is
-> also silent. This violates the context's namespace-switching contract.
-> 
-> Enable ctypes errno preservation and check both switches. Close the
-> saved namespace file after failed entry or a restoration attempt.
-> 
-> [...]
+So "and more" is no more?
 
-Here is the summary with links:
-  - [net-next] selftests: net: py: report namespace entry and restoration failures
-    https://git.kernel.org/netdev/net-next/c/995afb0e5291
+Nothing else is going to need this thing and it will get hijacked into
+attestation/?
 
-You are awesome, thank you!
+I guess that's a question for Tom and Mike...
+
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Regards/Gruss,
+    Boris.
 
-
+https://people.kernel.org/tglx/notes-about-netiquette
