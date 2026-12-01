@@ -1,90 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.191
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127813;
-	b=3IIkRtSwQ5G+C5LJ/u5ZbcSIeTetwOyAhkSOaVa5ZAd5/2wV4ujjqZQ6WULxB2Y+g6IX
-	 U80lMRHbtQIZBU0aQhjeY1VXeCaiono/LVtTHBLdO07F03S5WrNf7kFdc5NYI2StQztcU
-	 ZD8YfIJyhOmD/Gu5XOYHob8iccgmIhQOoS1EyXIS0Le6g3MH9GxoWLzuMNxwmWEntWsVg
-	 9REMJZc8qmRJnvxdcvGLnQ7MyhiMZ6F7oYpelB9uiM5Qw41TRG1zSErWkyotxWzoT2CPF
-	 q92TXglXLXWbhkj/ILRkbBoNJ4xORILq7bhqU39mS0Rn45L6uVvCMqPLWaXzuhd4Cdg==
+	t=1796127833;
+	b=sGc11dwrPuUwBBPcpU4q4O2iTVeGWuKBh18b1+b3TgS37OyGWf7U1KSjcHw2Q1j0KeJF
+	 PlyViSIxDDS3DM5btW3iR1xFF73dsVN2ag2F//2cp4VpQrXPtlwvnOTV80WaKFmgzV5+i
+	 PxJ+oUr1ODJgH0Bo3uM8/DATH4gPF+6YfM8luF4rzAyByaWiI0DzGxjKvZx2dBuQKpORr
+	 suCw7uNJIJGA+d5pjTb2dfMYZJ0hqCflvnqwMd484Bi93JZTCeUTmsMtzDId6hY+Kk4UV
+	 DPXzM+Kl/n3q8ECQgzwa6uDiPwJg9+gjUMdYveAJu5n0XOXXoSsMabBM5XdYQrp6tqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127813;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=FxSOrWKRnSEv1HJINb67Oek4LmeFriLhvnZl0943Edc=;
-	b=3Jad6Et4wqLvu3g7r1JQFn4OUM7H0uGrxdcbAxEKjQCGKbmel+3BZp15EntRFupAaXst
-	 dDeY5act/smYg4Ix6QJr4oa2xOsQjpT6TYEYNIUPEUXJSgVbuZh8lVtdABxO7MD/n7vz/
-	 x024s9iFCAHGVP2Uv2iVVJgPttDvebrbIkTb7BmP9Ju+PY/hG1NmX63SCmiPzfJn1bTGB
-	 5Ziaus4kJ8ElIxzd9uh5lwERJeJ3m2seuDt3Ggu4+HS8+AZrs00KTTcMLwsrcHrZ1fEqG
-	 dfarTEzDGFVgh+xnhYA8dYMOshhNUMT6u6MbLdO1F0axjwGOmkOFzzuUsd0ABzuQ3SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127833;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=C/tW6d+90e+CHFmvfwjUKweRhqN5BOJPZ4yyxbyeO5w=;
+	b=J76xlaIhxKCHLGlwKiPhzVc0XdOQR5MNvaSbuRPIDsI9MqxZzdruusL+BKCKd6TluB4m
+	 c925j7rbWP0uMxlom6EKmB+xE1Vqe6XHZaAnUZIrImt8QYX4LMOeh0I1ncHEipCZ5Tt3D
+	 sVO/YjTKDJ2IEtPcXSHb4sARYRpm59LrV7m4N3Im1IT1OdJLOOrCATYukRv8ehk15QmuP
+	 IaRbq11w6K3V2sZxvAY7E2+lrs+ggYpBoAWmy2F9bqOjmpAjpHgwVWiMRY5OWl+QWlP8H
+	 NtObdVm/i7lqqVHqcBvz9An7EdLCNY4q1wntVqB8nqTY78q/AOyRJB1CpEKuVCfT5NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="B5/XrmFG";
-	arc=none smtp.remote-ip=95.215.58.191
-Received: from mta1.migadu.com (out-191.mta1.migadu.com [95.215.58.191])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NjJI85Er;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 970F4606A32A
-	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 12:23:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 970F4606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D606C606A31A;
+	Tue,  1 Dec 2026 12:23:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=B5/XrmFG
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=QOy+adxB3SW/tdfutYzC2SM+BY62IFFOH9W42lND2U8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796127810; v=1; x=1796732610;
- b=B5/XrmFGS5TF2VZe/KaUJP4aAZ1TEJYZ/Bclc3Slfd0lSUzD3zJ7JQ7txaDnype060nVXpgI
- 23KwygqagEAxqMdqoXt2leBi3n1Ezpbijd3o0Pw4yCYTHvAULgXN04apClxPUFSuf3jwgPYQUnE
- 0Is1OBGAFmMNTIbluh0q1XZo=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2b9dd9ab733baa16;
-	Tue, 01 Dec 2026 12:23:30 +0000
-X-Mizu-Trace-ID: 2b9dd9ab733baa16
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Jakub Sitnicki <jakub@cloudflare.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Neal Cardwell <ncardwell@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Shuah Khan <shuah@kernel.org>,
-	Sechang Lim <rhkrqnwk98@gmail.com>,
-	Michal Luczaj <mhal@rbox.co>,
-	Mattia Meleleo <mattia.meleleo@coralogix.com>,
-	Zijian Zhang <zijianzhang@bytedance.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf v2 05/10] bpf, sockmap: Fix reconnect with a psock by rejecting connect
-Date: Tue,  1 Dec 2026 20:18:53 +0800
-Message-ID: <20261201122055.269577-6-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201122055.269577-1-jiayuan.chen@linux.dev>
-References: <20261201122055.269577-1-jiayuan.chen@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NjJI85Er
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 174981F00893;
+	Tue,  1 Dec 2026 12:23:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796127832;
+	bh=C/tW6d+90e+CHFmvfwjUKweRhqN5BOJPZ4yyxbyeO5w=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NjJI85Er0bAYrAx2F/rAuJRUyj+qWyHcT8OxIzxiM5il+jfQT1Oqdy1nfASSCzP4E
+	 61fy1jTNwASCUWvHNXZZ9QXn2r1LBrMpCF4uf2vcc9KPOvYGVfuR4vf1yOKr/dBY0j
+	 0pfqsk41FYHU+bm3C3UcTbTWlEHfGU05yxWdSY5EVXfnTS9n3jZ+eCznhdJAKlzQQF
+	 UrJz1GlGPa3FFSRH7/hrnuOm53oUPtLYLK2SE5UA48yEwLzu7E5A3+j5EfMm/Aj+VK
+	 O8ADfMCWbbNM4yO/kaGoCRyMKdzbhdZHqSlhrErnpu8m1J0mSLkSAOxz/f4ZzTsQfV
+	 FVctJ19pOUKXw==
+Subject:
+ Re: [PATCH net] selftests: nettest: reject out-of-range integer values
+From: netdev-bot+sashiko@kernel.org
+To: zhangminghui01@kylinos.cn
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, shuah@kernel.org,
+ netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, horms@kernel.org,
+ dsahern@kernel.org
+Date: Tue, 01 Dec 2026 12:23:51 +0000
+Message-ID: <179612783154.3146.2116613211232217894@kernel.org>
+In-Reply-To: <20261130115512.57185-1-zhangminghui01@kylinos.cn>
+References: <20261130115512.57185-1-zhangminghui01@kylinos.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -94,74 +64,129 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Commit 8cc3aef0cb19 ("tcp: Do not allow buggy transitions between ehash
-and lhash2.") rejects connect() -> disconnect -> listen(), but
-connect() -> disconnect -> connect() is still allowed.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-A socket in a sockmap keeps its psock across tcp_disconnect(), and the
-new connection runs into what the old one left there:
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
- - recvmsg() returns the old data still queued on psock->ingress_msg.
- - psock->copied_seq and psock->ingress_bytes still account for it, so
-   copied_seq runs ahead of rcv_nxt for the rest of the connection.
- - sk_psock_backlog() does not take the socket lock for ingress, so it
-   can queue old skbs from psock->ingress_skb after the reconnect.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Cleaning all of this up on disconnect is hard.
+- [High] The rewritten str_to_uint() in
+  tools/testing/selftests/net/nettest.c still accepts some out-of-range…
+- [Low] selftests: nettest: str_to_uint() accepts wrapped negative values
+  via strtoul()
 
-TLS rejects the disconnect instead, see commit 5071a1e606b3 ("net: tls:
-explicitly disallow disconnect"). That does not work here.
-sk_prot->disconnect is not only called for connect(AF_UNSPEC). close()
-with a zero linger time and inet_child_forget() call it too and do not
-look at the return value. tcp_bpf_disconnect() has no good way to tell
-them apart. A bit set on the psock by sock_map_close() is not enough,
-a BPF prog can add the socket back to a map in the middle of close()
-and it gets a new psock. Rejecting the disconnect of close() by mistake
-leaves a socket that is never reset and never freed.
+--
 
-So let the disconnect through and reject the connect() after it. TCP
-does the same for listen() in the commit above, the disconnect succeeds
-and it is the listen() after it that fails. A TCP socket in TCP_CLOSE
-can't be added to a sockmap, and __inet_stream_connect() only calls
-sk_prot->connect in TCP_CLOSE. A socket with a psock gets there only
-after a disconnect, so no other connect() is affected.
+selftests: nettest: reject out-of-range integer values
 
-Fixes: b8b8315e39ff ("bpf, sockmap: Remove unhash handler for BPF sockmap usage")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
----
- net/ipv4/tcp_bpf.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+This patch changes str_to_uint() in nettest.c so the strtoul() result
+stays an unsigned long. The errno, trailing-character and range checks
+now run before the value is narrowed to unsigned int. The goal is to
+reject out-of-range arguments such as 4294967296, which used to wrap to
+an in-range value.
 
-diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index 49b34941bf13c..37d90ed5d8298 100644
---- a/net/ipv4/tcp_bpf.c
-+++ b/net/ipv4/tcp_bpf.c
-@@ -711,12 +711,23 @@ static struct proto *tcpv6_prot_saved __read_mostly;
- static DEFINE_SPINLOCK(tcpv6_prot_lock);
- static struct proto tcp_bpf_prots[TCP_BPF_NUM_PROTS][TCP_BPF_NUM_CFGS];
- 
-+static int tcp_bpf_connect(struct sock *sk, struct sockaddr_unsized *uaddr,
-+			   int addr_len)
-+{
-+	/*
-+	 * Only a socket that was disconnected gets here with a psock. A new
-+	 * connection must not reuse it.
-+	 */
-+	return -EOPNOTSUPP;
-+}
-+
- static void tcp_bpf_rebuild_protos(struct proto prot[TCP_BPF_NUM_CFGS],
- 				   struct proto *base)
- {
- 	prot[TCP_BPF_BASE]			= *base;
- 	prot[TCP_BPF_BASE].destroy		= sock_map_destroy;
- 	prot[TCP_BPF_BASE].close		= sock_map_close;
-+	prot[TCP_BPF_BASE].connect		= tcp_bpf_connect;
- 	prot[TCP_BPF_BASE].recvmsg		= tcp_bpf_recvmsg;
- 	prot[TCP_BPF_BASE].sock_is_readable	= sk_msg_is_readable;
- 	prot[TCP_BPF_BASE].ioctl		= tcp_bpf_ioctl;
+> diff --git a/tools/testing/selftests/net/nettest.c b/tools/testing/selftests/net/nettest.c
+> index 1f5227f3d64d6..4421beb76a130 100644
+> --- a/tools/testing/selftests/net/nettest.c
+> +++ b/tools/testing/selftests/net/nettest.c
+> @@ -625,24 +625,27 @@ static int set_dontroute(int sd)
+
+[ ... ]
+
+>  	errno = 0;
+> -	number = (unsigned int) strtoul(str, &end, 0);
+> +	number = strtoul(str, &end, 0);
+>  
+>  	/* entire string should be consumed by conversion
+>  	 * and value should be between min and max
+>  	 */
+> -	if (((*end == '\0') || (*end == '\n')) && (end != str) &&
+> -	    (errno != ERANGE) && (min <= number) && (number <= max)) {
+> -		*value = number;
+> -		return 0;
+> -	}
+> +	if (end == str || errno)
+> +		return -1;
+> +	if (*end != '\0' && (*end != '\n' || end[1]))
+> +		return -1;
+> +	if (number < min || number > max)
+> +		return -1;
+
+[Severity: Low]
+Does this still let negative arguments wrap into the accepted range?
+
+strtoul() accepts an optional leading '-' and negates the parsed
+magnitude in unsigned long arithmetic. As long as the magnitude itself
+fits in an unsigned long, errno is left at 0 and end advances past
+every digit. None of the new checks catch that case.
+
+On 64-bit, strtoul("-18446744073709551615", &end, 0) returns 1 and
+strtoul("-18446744073709551361", &end, 0) returns 255, both with
+errno == 0 and *end == '\0'. Both values pass the min/max check, so
+nettest -Q -18446744073709551361 runs with a DS field of 255 instead
+of reporting "Invalid DS Field".
+
+On 32-bit, any value in [-4294967295, -2147483649] passed where max is
+INT_MAX wraps into [1, INT_MAX] and is accepted. That covers the -t
+timeout and expected_dev in resolve_devices().
+
+The port, protocol and MD5 prefix length options go through the same
+helper. A small negative such as -1 is rejected only because it wraps
+to a value far above max. That is presumably what the negative -Q case
+in the testing notes exercised.
+
+The commit message says a malformed argument should fail rather than
+make nettest run with a different DSCP field, protocol, port or
+timeout. Should str_to_uint() also reject a leading '-' before calling
+strtoul()? It would need to skip the leading whitespace that strtoul()
+itself accepts. Parsing with strtoll() and rejecting negative results
+would be another option.
+
+[Severity: High]
+Can negative arguments still wrap into range here?
+
+strtoul() accepts a leading minus sign and negates the parsed magnitude in
+unsigned long arithmetic. If the magnitude fits in an unsigned long,
+errno stays 0 and end moves past every digit.
+
+On 64-bit, strtoul("-18446744073709551361", &end, 0) returns 255 with
+errno == 0 and *end == '\0'. That value passes every new check above.
+
+The callers in main() pass optarg straight through:
+
+	case 'Q':
+		if (str_to_uint(optarg, 0, 255, &tmp) != 0) {
+			fprintf(stderr, "Invalid DS Field\n");
+
+So nettest -Q -18446744073709551361 runs with dsfield 255, and
+nettest -p -18446744073709551615 runs with port 1.
+
+The -t and -P options go through the same path. So do the MD5 prefix
+length and expected_dev in resolve_devices(). On 32-bit, -4294967295
+becomes 1.
+
+A small negative such as -1 is rejected only because it wraps to a value
+far above max.
+
+The commit message says a malformed argument should no longer make nettest
+"run with a different DSCP field, protocol, port, or timeout instead of
+failing".
+
+Could str_to_uint() also reject a leading '-' (after any whitespace)
+before it calls strtoul()? Another option is to parse with strtoll() and
+reject negative results.
+
+>  
+> -	return -1;
+> +	*value = (unsigned int)number;
+> +	return 0;
+>  }
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130115512.57185-1-zhangminghui01%40kylinos.cn
