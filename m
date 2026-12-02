@@ -1,75 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245487;
-	b=BGG3pY7pqrWUtCZLaRij64UaHWOptvxMd30hlJctQJ7mOXYTQI/Ck/nBJ+IYGzifSoQu
-	 Gs4dorwQx/T0VVrixZmHj6eDXyQ93rzv7LI6CK71afhKRtKvE51Y5/QTzwp/Uwf1TIas4
-	 w1gA7qgA2L521cE90EJzx+zHLZJKAZ2LYBk8d9fAZdTuLADkG56IyPO0mQ1P0OLajv2DE
-	 DASOA1WbhLaeEIQfAAbqB54AUP0Fzu5LKvB8q1xfS9uDL039DVNkPuwl0109bcPfSvw5s
-	 R+4p6iubEGH49J4eNMh25Ecucmrm3v8buLuz/cNoL+UJd+bCsQU2Tg+N/goivh3OIfA==
+	t=1796245804;
+	b=ael/lAWGBb+oYph0ygMKWw/2lQGjSWCgB3BTTQRpmB1UaXfAGqZnvOnPk3E+F7Bd/6pq
+	 HCgMQnT/JC+cQwddCjk9HJzNwtTZig9XexICsnnMwb6AWbvDp58llu5kg7OY3MOp4a4oP
+	 PrNgNRcNCOqhHBEWNW/shA255uV1zAxn73pPDzJrmKgJi4hA9qZa0xTqP66v2k1DMjpaa
+	 gqfxH63Js32UjGYQj9gCaPUEHZKxS/b0W5/jIReNRQrPz3vgOlqMeQs+mqto3C2vrGeYF
+	 1EUhE20eJiB+6kBk/QusYiE8AqrFAhZ6p9ulFh9/WwELhxOlherROYoLiiENJOywGsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245487;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=WiNavR5XmUTtt5AMOneV7oam97eBiRfEQWh6vcDS5Rk=;
-	b=m0siuBytmjYd2kog7B8SMyr6CzPny5CfLRm35bpflZ5i5xw6950jpUw1n+qfoNwTwHvW
-	 t5SsJ84fu+ywjxuQsf5tkWWgbpnQvce5CVhHXM7z/cHJdqqx/SxBMRzhuHZnS/yxoLXn2
-	 ZviEINQCEX7bmKDLeEoQTVvPNY//RZvPWwORq1VrBYUTaw9lCd2NfAgxPfOJCVCu/iLZf
-	 milYMHfIXp0w/44q4Grbx10u5w47EYYojiMO6WRjYEcLKSvSD+CgalZieWwiYL7oawTt/
-	 T/O4KzYirUbcDbMIxnguDYpBRTwLSrYkXqVrtriWQnUSLKrwnEQvJUsFC6YjJSi9KHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245804;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=90497KvXwCwJm9ylcuRMDBuIuL0xD0yb2GwS3IUiifA=;
+	b=UHiyChsQWw9R+j+O/s75sr0AMc5yZsYhf/DVnnyynNx+iHl8PlW3f+xZRt8P2jce/GZU
+	 J0yRZ4FdYzaFgC9dq/7PeCnn9mAJHZ/QNPJvRr7ZEj7mR9qrGdG83zJhDBmIN4sp0GhNg
+	 9pDlzsL43gjG/aK1nkIvpMb5PuhBUDqX1970ZtpmTVYsiWkavZQm3yeInD7/8fw+BVOoS
+	 0qH/nsxaSQV+1POM81Nkq0joUoNkrMedEdtl/hgmf4Lo4R6lKCkUshMTtrh2JPMACxTax
+	 yHN3wuoDG1RzaKrqyUNkJn8ZpdhyldM9xZ67GP+g9d6XswkazR74DMsrtI900pM8kCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YSa1Vs6A;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gpDEHpAo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1973560A6F60
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 21:04:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1973560A6F60
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 489E7606A322;
+	Wed,  2 Dec 2026 21:10:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YSa1Vs6A
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4f8281066c4so16301169b6e.2
-        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 13:04:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796245486; x=1796850286; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WiNavR5XmUTtt5AMOneV7oam97eBiRfEQWh6vcDS5Rk=;
-        b=YSa1Vs6AICF3UGsGEj4IbGYxPhP5pGBBisA8cBYV+x2s+muRGzznHpAKmLDK5FBdHh
-         BdyO+nC6jazInIfWSdPaGhRS1O5dWb6P5qdiSuTR2HBg08LgYuziKHxI+mzSFptvCb0D
-         7FQlMXXzWOWoCPukX4BgpRjdmaDeMj0g7iypmwBqW3pLNCrlp0ZYnMued0XGvZvsCsi/
-         BAEx+/sjlUtY4CPt5x07Rf03g+ZAISAkUsK9tPrsoukTRZfAlB58IQbMOctZTgpX7PBr
-         KHcSEpWpijkm9CL0zEeGZl7y3uGNQI/SMPXCFwaBnMUdGj5K66z+Rm+1ValEjiIWhG5r
-         3/rQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796245486; x=1796850286;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WiNavR5XmUTtt5AMOneV7oam97eBiRfEQWh6vcDS5Rk=;
-        b=NtyQpW+qczEngekqlnjXT1Ms5UeZhF5Q6CEwenj/8p8u7DnozQONYczDZoSl1KZjQ7
-         MVUjSPPCXjgQnfAJQB4aRZXeDz1qxSJnuYul3wk5XYli+kAGa/VpeKVVDpJf7+Hfrugo
-         M4DAfs/Yn54/sfjOBU32/R2jREH6b5hY5kNDul2fVp+ZWXfyAMOF+mz4IVhicYHejHxS
-         9Zsy+ONA0zmWGmQYBbshkq5irU7io4LD+u7OsRzPDi0QwGWSGTrLFfDN8c2ugerIsVRY
-         RVbNYchyDIUk0OhXj6sN4Y9XxP7o1HjL9lsCbQ6wmMe2NGXJ5DxyHxDMmLr3TD/z8Mq1
-         bktg==
-X-Forwarded-Encrypted: i=1; AL+hErFjM1S9BU4/VFByUsc308MBylaISJIYf2STXxBvITHNJMOEIXaCt9jFEkFsIlwpD/GjOj72Venxe7dwglSoMn0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+jnHDOmGwJ9YgR0azYL+A2IMbFAfblCbOv7A4El6VonSE4YDMh
-	qUe7nnsHE36ixLATqWULgjQL1M/7/hx31fju8WpLoab5qcxAKHYjCVjcTD3Oc242GV9IXiqevaP
-	LQYk3PH4KLA==
-X-Received: from iodw13.prod.google.com ([2002:a5d:816d:0:b0:9c7:5b22:eaaa])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:4fcc:b0:4f7:d324:bc3a
- with SMTP id 5614622812f47-57a0a9343d5mr49433119b6e.18.1796245485845; Wed, 02
- Dec 2026 13:04:45 -0800 (PST)
-Date: Wed,  2 Dec 2026 13:04:06 -0800
-In-Reply-To: <20261202210415.517651-1-bgardon@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gpDEHpAo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8EB1F00893;
+	Wed,  2 Dec 2026 21:10:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796245803;
+	bh=90497KvXwCwJm9ylcuRMDBuIuL0xD0yb2GwS3IUiifA=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=gpDEHpAoMiprCBHz7HJzUV0plVZ8Ux0myDVp465Xa9EkLqJPnQO1D9ifEX1XI193t
+	 ZTVOR/qXQru/dUF13+h6oJV0AemnYojG5mwPFXQYpm3YbtqkDPNeZzMA2Cqw8Kryn+
+	 yjZoJj2aDXngOOp69CWezojTuTInxU1oAH+vSsjPqrRnOFmBFmb3gy+HcbowmpTvc7
+	 vaAsuHsHlI4nRL6kahN4gM19VKV7DYFMLlFLYkOw/a9edkWCY7A4PiDsRxB9fRYHXw
+	 f6nQc4g6BSxuqyaOs1FmY6AYXYcoCQnwdarsG+Qtfz3lwFqLHaPtMJyg0SZTnRG1rm
+	 tqILwOWbW9/Ig==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id A219CCE0FA2; Wed,  2 Dec 2026 13:10:03 -0800 (PST)
+Date: Wed, 2 Dec 2026 13:10:03 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Joel Fernandes <jfern@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Josh Triplett <josh@joshtriplett.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Shuah Khan <shuah@kernel.org>, rcu@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH] rcutorture: Run TREE03 priority-boost and
+ forward-progress tests separately
+Message-ID: <e01f5660-ce6c-4323-bdb9-3b124259dd3b@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261202170448.2675647-1-jfern@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,266 +64,100 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202210415.517651-1-bgardon@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202210415.517651-17-bgardon@google.com>
-Subject: [PATCH bpf-next v4 16/17] selftests/bpf: Add bpf_mem_cgroup_raise_max()
- OOM test
-From: Ben Gardon <bgardon@google.com>
-To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Tejun Heo <tj@kernel.org>
-Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
-	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
-	Yafang Shao <laoar.shao@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, 
-	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ben Gardon <bgardon@google.com>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202170448.2675647-1-jfern@kernel.org>
 
-Add a BPF selftest attaching a BPF OOM handler to a small memory
-cgroup, which calls bpf_mem_cgroup_raise_max() to expand memory.max
-on OOM. This allows a 24 MB allocation to succeed without terminating the
-allocating task.
+On Wed, Dec 02, 2026 at 12:04:45PM -0500, Joel Fernandes wrote:
+> The priority-boost test holds a reader in an RCU read-side critical section for
+> up to test_boost_reader_ms of CPU time, which can hold a grace period open for
+> seconds. This interferes with RCU's forward progress testing causing OOM
+> errors.
+> 
+> This commit therefore runs TREE03 with only priority-boost testing by setting
+> rcutorture.fwd_progress=0, and add TREE11, a copy of TREE03 with only
+> forward-progress testing, by setting rcutorture.test_boost=0.  Add TREE11 to
+> CFLIST so that both are run by default.  This costs one additional scenario
+> however it prevents modifying new and existing tests which lowers risk of test
+> regression.
+> 
+> Signed-off-by: Joel Fernandes <jfern@kernel.org>
 
-Also verify BPF_PROG_TYPE_SYSCALL negative and boundary cases: equal or
-lower limits and root memcg return -EINVAL, while UINT64_MAX clamps
-cleanly to "max".
+Good as a workaround, and has the benefit of being simple enough for
+the upcoming merge window.
 
-Signed-off-by: Ben Gardon <bgardon@google.com>
----
- .../bpf/prog_tests/test_oom_raise_max.c       | 135 ++++++++++++++++++
- .../selftests/bpf/progs/test_oom_raise_max.c  |  55 +++++++
- .../selftests/bpf/progs/test_oom_raise_max.h  |  10 ++
- 3 files changed, 200 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/test_oom_raise_max.c
- create mode 100644 tools/testing/selftests/bpf/progs/test_oom_raise_max.c
- create mode 100644 tools/testing/selftests/bpf/progs/test_oom_raise_max.h
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/test_oom_raise_max.c b/tools/testing/selftests/bpf/prog_tests/test_oom_raise_max.c
-new file mode 100644
-index 000000000000..6b803d4560e9
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/test_oom_raise_max.c
-@@ -0,0 +1,135 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include <errno.h>
-+#include <stdint.h>
-+#include <sys/wait.h>
-+#include <test_progs.h>
-+#include <bpf/bpf.h>
-+
-+#include "cgroup_helpers.h"
-+#include "memory_holder.h"
-+
-+#define MB (1024UL * 1024UL)
-+#include "progs/test_oom_raise_max.h"
-+#include "test_oom_raise_max.skel.h"
-+
-+/*
-+ * Serialized because this test attaches a bpf_oom_ops handler and triggers a
-+ * real memcg OOM, which can collide with other OOM tests under test_progs -j.
-+ */
-+void serial_test_oom_raise_max(void)
-+{
-+	LIBBPF_OPTS(bpf_cgroup_opts, opts);
-+	const char *cg_path = "/oom_raise_test";
-+	struct test_oom_raise_max *skel = NULL;
-+	struct bpf_link *link = NULL;
-+	struct raise_max_args args = {};
-+	struct memory_holder worker;
-+	int cg_fd = -1, prog_fd, status = 0;
-+	unsigned long long cg_id;
-+	char buf[256] = {};
-+	char pbuf[32];
-+	LIBBPF_OPTS(bpf_test_run_opts, topts,
-+		.ctx_in = &args,
-+		.ctx_size_in = sizeof(args),
-+	);
-+
-+	memory_holder_init(&worker);
-+
-+	if (!ASSERT_OK(setup_cgroup_environment(), "setup_cgroup_env"))
-+		return;
-+
-+	cg_fd = create_and_get_cgroup(cg_path);
-+	if (!ASSERT_GE(cg_fd, 0, "create_cgroup"))
-+		goto cleanup;
-+
-+	cg_id = get_cgroup_id(cg_path);
-+	if (!ASSERT_GT(cg_id, 0, "get_cgroup_id"))
-+		goto cleanup;
-+
-+	snprintf(buf, sizeof(buf), "%lu", 16 * MB);
-+	if (!ASSERT_OK(write_cgroup_file(cg_path, "memory.max", buf),
-+		       "set memory.max"))
-+		goto cleanup;
-+	write_cgroup_file(cg_path, "memory.swap.max", "0");
-+
-+	skel = test_oom_raise_max__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		goto cleanup;
-+
-+	skel->bss->new_max_bytes = 64 * MB;
-+
-+	link = bpf_map__attach_cgroup_opts(skel->maps.test_bpf_oom_raise,
-+					   cg_fd, &opts);
-+	if (!ASSERT_OK_PTR(link, "attach_cgroup")) {
-+		link = NULL;
-+		goto cleanup;
-+	}
-+
-+	if (!ASSERT_OK(memory_holder_spawn(&worker, 24 * MB, 0, 0, true),
-+		       "spawn_worker"))
-+		goto cleanup;
-+
-+	snprintf(pbuf, sizeof(pbuf), "%d", worker.pid);
-+	if (!ASSERT_OK(write_cgroup_file(cg_path, "cgroup.procs", pbuf),
-+		       "place_worker") ||
-+	    !ASSERT_OK(memory_holder_start(&worker), "start_worker"))
-+		goto cleanup;
-+
-+	ASSERT_EQ(waitpid(worker.pid, &status, 0), worker.pid, "waitpid");
-+	worker.pid = -1;
-+	ASSERT_TRUE(WIFEXITED(status) && WEXITSTATUS(status) == 0,
-+		    "child_survived");
-+
-+	if (ASSERT_OK(read_cgroup_file(cg_path, "memory.max", buf, sizeof(buf)),
-+		      "read memory.max")) {
-+		char expected[64];
-+
-+		snprintf(expected, sizeof(expected), "%lu", 64 * MB);
-+		ASSERT_OK_PTR(strstr(buf, expected), "memory.max raised");
-+	}
-+
-+	if (ASSERT_OK(read_cgroup_file(cg_path, "memory.events", buf,
-+				       sizeof(buf)), "read memory.events")) {
-+		ASSERT_OK_PTR(strstr(buf, "oom 1"), "oom event recorded");
-+		ASSERT_OK_PTR(strstr(buf, "oom_kill 0"), "no task killed");
-+	}
-+
-+	/* Verify SYSCALL boundary and negative checks */
-+	prog_fd = bpf_program__fd(skel->progs.test_raise_max_syscall);
-+
-+	/* Equal limit must return -EINVAL */
-+	args.cgroup_id = cg_id;
-+	args.max_bytes = 64 * MB;
-+	if (ASSERT_OK(bpf_prog_test_run_opts(prog_fd, &topts), "run_equal"))
-+		ASSERT_EQ((int)topts.retval, -EINVAL, "reject_equal");
-+
-+	/* Lower limit must return -EINVAL */
-+	args.cgroup_id = cg_id;
-+	args.max_bytes = 32 * MB;
-+	if (ASSERT_OK(bpf_prog_test_run_opts(prog_fd, &topts), "run_lower"))
-+		ASSERT_EQ((int)topts.retval, -EINVAL, "reject_lower");
-+
-+	/* Root memcg must return -EINVAL */
-+	args.cgroup_id = 0;
-+	args.max_bytes = UINT64_MAX;
-+	if (ASSERT_OK(bpf_prog_test_run_opts(prog_fd, &topts), "run_root"))
-+		ASSERT_EQ((int)topts.retval, -EINVAL, "reject_root");
-+
-+	/* UINT64_MAX must clamp cleanly to "max" */
-+	args.cgroup_id = cg_id;
-+	args.max_bytes = UINT64_MAX;
-+	if (ASSERT_OK(bpf_prog_test_run_opts(prog_fd, &topts), "run_max"))
-+		ASSERT_OK((int)topts.retval, "raise_to_max");
-+
-+	if (ASSERT_OK(read_cgroup_file(cg_path, "memory.max", buf, sizeof(buf)),
-+		      "read memory.max after UINT64_MAX"))
-+		ASSERT_OK_PTR(strstr(buf, "max"), "memory.max unlimited");
-+
-+cleanup:
-+	memory_holder_cleanup(&worker);
-+	bpf_link__destroy(link);
-+	if (cg_fd >= 0)
-+		close(cg_fd);
-+	test_oom_raise_max__destroy(skel);
-+	cleanup_cgroup_environment();
-+}
-diff --git a/tools/testing/selftests/bpf/progs/test_oom_raise_max.c b/tools/testing/selftests/bpf/progs/test_oom_raise_max.c
-new file mode 100644
-index 000000000000..e58e382791aa
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_oom_raise_max.c
-@@ -0,0 +1,55 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include "vmlinux.h"
-+#include <errno.h>
-+#include <bpf/bpf_helpers.h>
-+#include <bpf/bpf_tracing.h>
-+#include "test_oom_raise_max.h"
-+
-+char _license[] SEC("license") = "GPL";
-+
-+__u64 new_max_bytes;
-+
-+SEC("struct_ops.s/handle_out_of_memory")
-+int BPF_PROG(test_raise_max_oom, struct oom_control *oc, struct cgroup *cgrp)
-+{
-+	struct mem_cgroup *memcg = oc->memcg;
-+
-+	if (!memcg)
-+		return 0;
-+
-+	if (bpf_mem_cgroup_raise_max(memcg, new_max_bytes))
-+		return 0;
-+
-+	return 1;
-+}
-+
-+SEC("syscall")
-+int test_raise_max_syscall(struct raise_max_args *args)
-+{
-+	struct mem_cgroup *memcg;
-+	int ret;
-+
-+	if (args->cgroup_id) {
-+		struct cgroup *cgrp = bpf_cgroup_from_id(args->cgroup_id);
-+
-+		if (!cgrp)
-+			return -ENOENT;
-+		memcg = bpf_get_mem_cgroup(&cgrp->self);
-+		bpf_cgroup_release(cgrp);
-+	} else {
-+		memcg = bpf_get_root_mem_cgroup();
-+	}
-+
-+	if (!memcg)
-+		return -ENODEV;
-+
-+	ret = bpf_mem_cgroup_raise_max(memcg, args->max_bytes);
-+	bpf_put_mem_cgroup(memcg);
-+	return ret;
-+}
-+
-+SEC(".struct_ops.link")
-+struct bpf_oom_ops test_bpf_oom_raise = {
-+	.name = "bpf_oom_raise_max",
-+	.handle_out_of_memory = (void *)test_raise_max_oom,
-+};
-diff --git a/tools/testing/selftests/bpf/progs/test_oom_raise_max.h b/tools/testing/selftests/bpf/progs/test_oom_raise_max.h
-new file mode 100644
-index 000000000000..f25bde9a295a
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_oom_raise_max.h
-@@ -0,0 +1,10 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef __TEST_OOM_RAISE_MAX_H
-+#define __TEST_OOM_RAISE_MAX_H
-+
-+struct raise_max_args {
-+	__u64 cgroup_id;
-+	__u64 max_bytes;
-+};
-+
-+#endif /* __TEST_OOM_RAISE_MAX_H */
--- 
-2.56.1.911.g883d8bcb20-goog
-
+> ---
+>  .../selftests/rcutorture/configs/rcu/CFLIST    |  1 +
+>  .../rcutorture/configs/rcu/TREE03.boot         |  1 +
+>  .../selftests/rcutorture/configs/rcu/TREE11    | 18 ++++++++++++++++++
+>  .../rcutorture/configs/rcu/TREE11.boot         |  9 +++++++++
+>  4 files changed, 29 insertions(+)
+>  create mode 100644 tools/testing/selftests/rcutorture/configs/rcu/TREE11
+>  create mode 100644 tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
+> 
+> diff --git a/tools/testing/selftests/rcutorture/configs/rcu/CFLIST b/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
+> index 98b6175e5aa0..44a3d6e24d8e 100644
+> --- a/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
+> +++ b/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
+> @@ -1,6 +1,7 @@
+>  TREE01
+>  TREE02
+>  TREE03
+> +TREE11
+>  TREE04
+>  TREE05
+>  TREE07
+> diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot b/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
+> index 90318591dae2..0c2c8beba4cd 100644
+> --- a/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
+> +++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
+> @@ -6,3 +6,4 @@ rcutree.kthread_prio=2
+>  threadirqs
+>  rcutree.use_softirq=0
+>  rcutorture.preempt_duration=10
+> +rcutorture.fwd_progress=0
+> diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE11 b/tools/testing/selftests/rcutorture/configs/rcu/TREE11
+> new file mode 100644
+> index 000000000000..2dc31b16e506
+> --- /dev/null
+> +++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE11
+> @@ -0,0 +1,18 @@
+> +CONFIG_SMP=y
+> +CONFIG_NR_CPUS=16
+> +CONFIG_PREEMPT_NONE=n
+> +CONFIG_PREEMPT_VOLUNTARY=n
+> +CONFIG_PREEMPT=y
+> +#CHECK#CONFIG_PREEMPT_RCU=y
+> +CONFIG_HZ_PERIODIC=y
+> +CONFIG_NO_HZ_IDLE=n
+> +CONFIG_NO_HZ_FULL=n
+> +CONFIG_RCU_TRACE=y
+> +CONFIG_HOTPLUG_CPU=y
+> +CONFIG_RCU_FANOUT=2
+> +CONFIG_RCU_FANOUT_LEAF=2
+> +CONFIG_RCU_NOCB_CPU=n
+> +CONFIG_DEBUG_LOCK_ALLOC=n
+> +CONFIG_RCU_BOOST=y
+> +CONFIG_DEBUG_OBJECTS_RCU_HEAD=n
+> +CONFIG_RCU_EXPERT=y
+> diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot b/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
+> new file mode 100644
+> index 000000000000..fcb164650a22
+> --- /dev/null
+> +++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
+> @@ -0,0 +1,9 @@
+> +rcutorture.onoff_interval=200 rcutorture.onoff_holdoff=30
+> +rcutree.gp_preinit_delay=12
+> +rcutree.gp_init_delay=3
+> +rcutree.gp_cleanup_delay=3
+> +rcutree.kthread_prio=2
+> +threadirqs
+> +rcutree.use_softirq=0
+> +rcutorture.preempt_duration=10
+> +rcutorture.test_boost=0
+> -- 
+> 2.54.0
+> 
