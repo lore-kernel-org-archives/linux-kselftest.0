@@ -1,76 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796246525;
-	b=t1wvjjusS3ZTa78zWIjHqzPzDu6X4b8fReCQmUwu7Zm1+MSQxvYy8NUNAItrK/UwKac/
-	 HorNAQiBZQBeCkqCbRQoP1TjYURoOSRFeG1jBEVWEj+dU1O/NkZPiPJqeJuCvancRX31f
-	 GpzpL58xdxVFIZan7KDFENjGxDV3Oa/CuTNsFCieHitpQdPgTVcBneMKHVW9lH0XmJxZG
-	 Kfv7IrE3U/IldiPhMBbRTFxRYq22KBQGjOq1CrvMdJUGKpafXN5R+LxLPfbSDcWRBvZfN
-	 qzngQvJeWvmdmh3S4hQgpgW9nYC3uvnbvjcI4356wcf0lQrT8Qt3vt5pNWtjCCIk/Pw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796246525;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=AKBbLnP9RemUyfmOpLi6XHC6HPnBz0oDUrLAdgV1iXs=;
-	b=jFZ7pGAC9veCcGj3PVm+z1nOjrfZ+vX5Xnq3g6nbEHj0HGOVK5U73i6mm1jFM5pXmdn6
-	 ZypoxX3bYnRjzdNpgZiMjAvLhZfW6bibHJJK539W/m5RQq0D2e70k9kOUcIAoxCBDOmqE
-	 14Uq4VHprvmkBQ8kfA794CV1ygkiZoJD+MsMXVnodzg/GiAjRdTo+CG1fWeX/zAHbtE92
-	 JRwLYw2/zdFhy6QXUyrLY9ESPi9B1o56XXO8gAHAZMGSTG9GY82DI5WfbAwQV78JOB+Bk
-	 ZEVNz+6OVyHCd0pIPCqr2ERzcWh3vCncsaHTnslHE8Yj1dFwydRYyPfU7JB2rydgptw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tweek.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MOLKyDZA;
-	arc=none smtp.remote-ip=209.85.210.198
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796246611;
+	b=MSVFX9qalBu1/blVAmWVnTCoXjItZk3vudnxIdK9d/CLhGAj3o/kChkLW7ZR5lSdBUV/
+	 APVH8NdGPw/3kKkbXQzvTsFXAbsryPxGXGakCqZD3WvZvfS8qdGy5Yc9C2XjVPZcbF4dt
+	 ula2d1KbUNz8FPE2HCb+VDLF/38zCrsqd97O+8vn/xI68yAVfz8+QXhRGXTNRBG8m7+16
+	 ocUWiINzszg72lv8xs0b1yy+dGl9hg2F5VOVX/tSYUgwsVnhDLEGHxCQtHREJk4EfBMLp
+	 uknApJnzGcbes9Aiu62OyQVKLJ8o7LVYv1299bgld0I5BHqWX9qSzY4zMKqxIwju3Yg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796246611;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qATHuB8ZEPGyG9HQOjcXWfhtNTi3Iqx86N3B73WRN/E=;
+	b=RS1Y7O8bosqQzyPaicVeowhZndqih+UAOAqU/YodYH1rDoaxibgvFg27/PtByKm1DKVa
+	 kZxFiZc+9M/Y+OTWesT6o0jcjMRxojT/aIO+haHTVGEufPcC4HZV/zIm4dretwyGeGJtY
+	 LfDGRaY/IAEfgjTJKafX+Q19thTP1DX5eP0RFFz1MW8mbZp48NLzWrgfHRjxIEG4RNDSO
+	 srYIFeedHVwy895my3w/dR2zZXnJLmXKfNXJNdezXhi5BQ8RCB7kk8rNQ/mN+e2m+3xM0
+	 t/gzO5hHgf+tKaJFCvqzmwMm5ZAJE4qVecvvJYrJ6CgWpV2n7JSXsxtXvJTeRwhblZg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pyej51eS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C63606A336;
+	Wed,  2 Dec 2026 21:23:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pyej51eS
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796246611;
+	b=c+rw3WYAbyGkCCF8d0njik7wXriYunfFrQoPZWylAXP95pxxkOqELFUirbenYvX+PYsH
+	 hA4F+MgUnLxrmPHkZGoAMjplLF3WA6N/tGFxx5fp6zPVk9ZoWQNGbilJhvdJD9akh3BUE
+	 pK4hlNapVjFdqdSP53AmKSdG0XX/hH6i32kSauZDPkLctGDmVKa/aDM+knM0cJUcpYSG0
+	 1bLQ+xT8ua20sc6o5Daccewv9WGzkcXvllV1vwiPThruFPPP1aQIc5t3i16y/A/T14Bml
+	 m/c5U2xO2u3uNCMKz+XLf5+BIDqolGlP85o9GgMf9VC5K4ZnCytRIbuf/D3ge0lckTw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796246611;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qATHuB8ZEPGyG9HQOjcXWfhtNTi3Iqx86N3B73WRN/E=;
+	b=1w6w6iPaJdOIxEEEoxaDGvGKPW+vyj/PBL0vHeYlia2LDc7mD58h2dSE5DyE29JrXGRm
+	 WyXAuU6y+d6+MoWUhgmPxx3yxCaYPPv1mckUYmLkI/I+T0u8S0DV8NHvz1FbA/6xYnEdF
+	 uJRIpWo6FpZt1dJypID/nBrJm2srrdb975efx5wV2CPOhJSJlM+ps9l3xgm8yytuuJlVw
+	 b+KsiHHu/wVutQcFawadOQbIkBNgH6Q+ReLrhYyoIeWLP6faVHan+BMjoByLJxaYGuIgM
+	 t3c3M42aeGExytsIItR5BMo4IMAWWmAZfLKCrIFVYFdaRYXduGlFeynTV9WJHx7l11w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F03D5606A32C
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 21:22:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F03D5606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tweek.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MOLKyDZA
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-89fb6a45c48so10667586b3a.1
-        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 13:22:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796246524; x=1796851324; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=AKBbLnP9RemUyfmOpLi6XHC6HPnBz0oDUrLAdgV1iXs=;
-        b=MOLKyDZAgrQo0O9yRgHvvpcBhgSG7lXx4MbNTUOhLCk7fvDWqRwdsXbntiJocrwG1d
-         /gCtTGQm29hahVy+FD7+VuekgzfegQBKPvSi4aRD66rk+J4pz0sHPbqgbHHXJxrH43gP
-         3LKgtt0y7rusLvP5B+J+mZzlHr3ZyEFOpHzYHBCz0TFK+AFzbVMCCPKyypoLfD+7MwSj
-         a7T3VPOYSsnP+N7eNCmOIPcfpK1/+YlE2/erVEVsGtuz2IC2v1Dzmdd1pax8GOjR5jH2
-         LPwUpyv4m863tRDQ7crsXMnbq4t6bFzzyD3gW5idKt5Lhf8jhjTpFlRlbtE6yslMmZUp
-         aLwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796246524; x=1796851324;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AKBbLnP9RemUyfmOpLi6XHC6HPnBz0oDUrLAdgV1iXs=;
-        b=w6aNWExRGK0OfqjAttHT/cKIkawpiVfX+beqOKpJSLJTqpMsre3PL1hrB4kbI+ZQcx
-         XV0GEo4iVD+SvMbjxRxMOqIe5zeFuQhPXL3ojOGSBuxWKaCk5/Sj37zrDFnRIbxJenay
-         DlvuS/z2Ylyiacs2LTctZtuHthUMCkhZOmp0CPgaqlmomZ5EzVstV4XrvK8Wdl68V1JY
-         dE+SlmwyriTce8fgjT5jSuqvUFAt10JUioIpTx5OQN9hMKGKYaTt/97OAciRhCnaa/uR
-         61oiRSXnaSgRc5VbqYKNeJGEBefJA6aEp6IowwInec2jhf5TjiFXimoX1EuWzUww7dGu
-         zp4Q==
-X-Forwarded-Encrypted: i=1; AL+hErE2sFxdkMM1Ib4wHJgZ6jI3NxXMKtqhId07QRo+zA7rqIJocZJsD5GT2OJ/rPuqfA8CDqTsYSEUfwf4yNUSDL0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/nzzgmV70mC36KLRVRHZ7pOCx3tWVLlM9DSG8VbEjI+2Bg2++z
-	5PqhUeSH7+yHKfjsz3DOaMday28fB677Dnpau2K2avWiBEF00M1gEB8IlX4jS6XuzY0OdaxgiAs
-	9Yg==
-X-Received: from pfnr23.prod.google.com ([2002:aa7:8457:0:b0:8c4:f2ec:cf28])
- (user=tweek job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:2996:b0:89a:19ae:10e7
- with SMTP id d2e1a72fcca58-8c87cf29209mr37646002b3a.42.1796246523910; Wed, 02
- Dec 2026 13:22:03 -0800 (PST)
-Date: Thu,  3 Dec 2026 08:21:51 +1100
-In-Reply-To: <20261202212151.1288936-1-tweek@google.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 309B31F008A0;
+	Wed,  2 Dec 2026 21:23:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796246611;
+	bh=qATHuB8ZEPGyG9HQOjcXWfhtNTi3Iqx86N3B73WRN/E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Pyej51eSVhNfFeO2KfUiVGXz+n4+z2iKYKAxH12djn21I8fw/wcYJC34bA6HXUMZB
+	 OdAp2e+w6zMmP/omFKo9GHqSOpED9YNlzMTUb8bcK/m9XKpeH916Voa6RPx4SkJ2yQ
+	 6gkH51NI77Cq9cTe2asF7vAyd6FhVTk7Jhw+r9tEwSmd8O6GitP5i4l3G1yozxJdVj
+	 onhYk3kr8aJ/PBcACBdIgUyK90su3NzoTG3IDcrIw2J3WblpGiW86pqb03dsw6Zx/A
+	 79o32fHYhDZNgV+kDGr9lPtGiL8xiEw4I+jDsUybP1nTfL87rwxiwlhkUP1zn7Hb4v
+	 XsCLdz7Af4PaQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AFB2E4F67D;
+	Wed,  2 Dec 2026 21:23:19 +0000 (UTC)
+From: Yassine Ouamer via B4 Relay <devnull+yassine.ouamer.proton.me@kernel.org>
+Date: Wed, 02 Dec 2026 22:22:29 +0100
+Subject: [PATCH 2/4] selftests/hid: test a device event on a refused report
+ descriptor
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -79,123 +82,199 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202212151.1288936-1-tweek@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261202212151.1288936-3-tweek@google.com>
-Subject: [PATCH bpf-next v2 2/2] selftests/bpf: Test missing strong typeless
- ksym in light skeleton
-From: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>
-To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Shuah Khan <shuah@kernel.org>, 
-	Siddharth Nayyar <sidnayyar@google.com>
-Cc: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-hid-bpf-event-buffer-v1-2-53e3b6ce8336@proton.me>
+References: <20261202-hid-bpf-event-buffer-v1-0-53e3b6ce8336@proton.me>
+In-Reply-To: <20261202-hid-bpf-event-buffer-v1-0-53e3b6ce8336@proton.me>
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-input@vger.kernel.org, bpf@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Yassine Ouamer <yassine.ouamer@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796246553; l=6010;
+ i=yassine.ouamer@proton.me; s=20261202; h=from:subject:message-id;
+ bh=kL0yWKdHtO4yS8L3SigA70wxaRbvDc1YDsw1CgL8yP0=;
+ b=b8DcQvurwdrevLwJJU8unJWQH6lAxXWVbojAw4kHItjDFIa9a4qyzqOwoyWH6Ykx+mbVKSm97
+ 3+ZFIHSo4aoAVwF9Q9KyeXHhnN6Nie5t8dK5zrgUQqNpeyExmWAW4T4
+X-Developer-Key: i=yassine.ouamer@proton.me; a=ed25519;
+ pk=gkJ91ZESe2vybH06g6rhwkRKLj/Uh2p1mvCXczI4azU=
+X-Endpoint-Received: by B4 Relay for yassine.ouamer@proton.me/20261202 with
+ auth_id=1727
+X-Original-From: Yassine Ouamer <yassine.ouamer@proton.me>
+Reply-To: yassine.ouamer@proton.me
+Content-Transfer-Encoding: 7bit
 
-Add a test_ksyms_strong_typeless light skeleton and a
-ksyms_btf/strong_typeless_lskel subtest referencing a nonexistent strong
-typeless ksym. Light skeleton generation succeeds at build time even
-though the symbol does not exist on the build host, and loading the
-generated skeleton fails with -ENOENT on the target kernel.
+From: Yassine Ouamer <yassine.ouamer@proton.me>
 
-Signed-off-by: Thi=C3=A9baud Weksteen <tweek@google.com>
+Create a uhid device whose report descriptor the HID core refuses,
+attach a struct_ops with both a report descriptor fixup that makes it
+valid and a hid_device_event hook, then inject one event: the program
+must see it and be able to change it. Without "HID: bpf: don't
+allocate an empty device event buffer", this oopses in
+dispatch_hid_bpf_device_event().
+
+The device only starts once the fixup is attached, so the uhid events
+are listened to after the programs are loaded.
+
+The bug was found while writing a HID-BPF program for that device; the
+analysis, this change and its commit message were written with an AI
+coding assistant (Claude, by Anthropic).
+
+Signed-off-by: Yassine Ouamer <yassine.ouamer@proton.me>
 ---
- tools/testing/selftests/bpf/Makefile.skel     |  3 ++-
- .../selftests/bpf/prog_tests/ksyms_btf.c      | 19 +++++++++++++++++++
- .../bpf/progs/test_ksyms_strong_typeless.c    | 16 ++++++++++++++++
- 3 files changed, 37 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/bpf/progs/test_ksyms_strong_typ=
-eless.c
+ tools/testing/selftests/hid/hid_bpf.c   | 73 +++++++++++++++++++++++++++++++++
+ tools/testing/selftests/hid/progs/hid.c | 53 ++++++++++++++++++++++++
+ 2 files changed, 126 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/Makefile.skel b/tools/testing/self=
-tests/bpf/Makefile.skel
-index 334342928d01..1c639b089c99 100644
---- a/tools/testing/selftests/bpf/Makefile.skel
-+++ b/tools/testing/selftests/bpf/Makefile.skel
-@@ -35,7 +35,8 @@ LSKELS :=3D fexit_sleep.c trace_printk.c trace_vprintk.c =
-map_ptr_kern.c 	\
- 	core_kern.c core_kern_overflow.c test_ringbuf.c			\
- 	test_ringbuf_n.c test_ringbuf_map_key.c test_ringbuf_write.c    \
- 	test_ringbuf_overwrite.c callx_rodata.c many_progs.c		\
--	struct_ops_vmlinux.c struct_ops_mod.c
-+	struct_ops_vmlinux.c struct_ops_mod.c				\
-+	test_ksyms_strong_typeless.c
-=20
- LSKELS_SIGNED :=3D fentry_test.c fexit_test.c atomics.c
-=20
-diff --git a/tools/testing/selftests/bpf/prog_tests/ksyms_btf.c b/tools/tes=
-ting/selftests/bpf/prog_tests/ksyms_btf.c
-index 1d7a2f1e0731..1bc3089f10fc 100644
---- a/tools/testing/selftests/bpf/prog_tests/ksyms_btf.c
-+++ b/tools/testing/selftests/bpf/prog_tests/ksyms_btf.c
-@@ -9,6 +9,7 @@
- #include "test_ksyms_weak.skel.h"
- #include "test_ksyms_weak.lskel.h"
- #include "test_ksyms_btf_write_check.skel.h"
-+#include "test_ksyms_strong_typeless.lskel.h"
-=20
- static int duration;
-=20
-@@ -138,6 +139,21 @@ static void test_weak_syms_lskel(void)
- 	test_ksyms_weak_lskel__destroy(skel);
+diff --git a/tools/testing/selftests/hid/hid_bpf.c b/tools/testing/selftests/hid/hid_bpf.c
+index 8c41ebfb85e4..568d84e0eeaa 100644
+--- a/tools/testing/selftests/hid/hid_bpf.c
++++ b/tools/testing/selftests/hid/hid_bpf.c
+@@ -1010,6 +1010,79 @@ TEST_F(hid_bpf, test_rdesc_fixup_change_uniq_name_phys)
+ 
  }
-=20
-+static void test_strong_typeless_lskel(void)
+ 
++/*
++ * A report descriptor the kernel refuses: a report size over 256 bits
++ */
++static __u8 refused_rdesc[] = {
++	0x06, 0x00, 0xff,	/* Usage Page (Vendor Defined Page 1) */
++	0x09, 0x01,		/* Usage (Vendor Usage 1) */
++	0xa1, 0x01,		/* COLLECTION (Application) */
++	0x85, 0x01,			/* REPORT_ID (1) */
++	0x09, 0x01,			/* Usage (Vendor Usage 1) */
++	0x15, 0x00,			/* LOGICAL_MINIMUM (0) */
++	0x26, 0xff, 0x00,		/* LOGICAL_MAXIMUM (255) */
++	0x95, 0x01,			/* REPORT_COUNT (1) */
++	0x76, 0x00, 0x04,		/* REPORT_SIZE (1024) */
++	0x81, 0x02,			/* INPUT (Data,Var,Abs) */
++	0xc0,			/* END_COLLECTION */
++};
++
++/*
++ * A device whose own report descriptor the kernel refuses has no reports
++ * until a HID-BPF program fixes it. Attach one that fixes it and also
++ * has a hid_device_event hook, then inject an event: the program must see
++ * it and be able to change it.
++ */
++TEST_F(hid_bpf, test_rdesc_fixup_refused_device_event)
 +{
-+	struct test_ksyms_strong_typeless_lskel *skel;
++	const struct test_program progs[] = {
++		{ .name = "hid_rdesc_fixup_refused" },
++	};
++	__u8 buf[MAX_BUF_SIZE] = {0};
++	void *uhid_err;
 +	int err;
 +
-+	skel =3D test_ksyms_strong_typeless_lskel__open();
-+	if (!ASSERT_OK_PTR(skel, "test_ksyms_strong_typeless_lskel__open"))
-+		return;
++	if (variant->rdesc != rdesc)
++		SKIP(return, "not compatible report descriptor");
 +
-+	err =3D test_ksyms_strong_typeless_lskel__load(skel);
-+	ASSERT_EQ(err, -ENOENT, "strong_missing_ksym_load");
++	/*
++	 * The fixture's device replaced with one the kernel refuses. It starts
++	 * only once the program fixed its descriptor, so the uhid events are
++	 * listened to after that.
++	 */
++	uhid_destroy(_metadata, &self->hid);
++	pthread_join(self->hid.tid, &uhid_err);
++	close(self->hid.uhid_fd);
++	self->hid.pid = 0x0a37;
++	self->hid.uhid_fd = open("/dev/uhid", O_RDWR | O_CLOEXEC);
++	ASSERT_GE(self->hid.uhid_fd, 0) TH_LOG("open uhid-cdev failed");
++	err = uhid_create(_metadata, self->hid.uhid_fd, self->hid.dev_id, self->hid.bus,
++			  self->hid.vid, self->hid.pid, refused_rdesc, sizeof(refused_rdesc));
++	ASSERT_OK(err) TH_LOG("create uhid device failed");
++	self->hid.hid_id = get_hid_id(&self->hid);
++	ASSERT_GT(self->hid.hid_id, 0) TH_LOG("Could not locate uhid device id");
 +
-+	test_ksyms_strong_typeless_lskel__destroy(skel);
++	LOAD_PROGRAMS(progs);
++
++	err = uhid_start_listener(_metadata, &self->hid.tid, self->hid.uhid_fd);
++	ASSERT_OK(err) TH_LOG("could not start udev listener");
++
++	/* inject one event */
++	buf[0] = 1;
++	buf[1] = 42;
++	uhid_send_event(_metadata, &self->hid, buf, 9);
++
++	/* check that hid_refused_event() was executed */
++	ASSERT_EQ(self->skel->data->callback_check, 42) TH_LOG("callback_check1");
++
++	/* read the data from hidraw */
++	memset(buf, 0, sizeof(buf));
++	err = read(self->hidraw_fd, buf, sizeof(buf));
++	ASSERT_EQ(err, 9) TH_LOG("read_hidraw");
++	ASSERT_EQ(buf[0], 1);
++	ASSERT_EQ(buf[2], 47);
 +}
 +
- static void test_write_check(bool test_handler1)
+ static int libbpf_print_fn(enum libbpf_print_level level,
+ 			   const char *format, va_list args)
  {
- 	struct test_ksyms_btf_write_check *skel;
-@@ -183,6 +199,9 @@ void test_ksyms_btf(void)
- 	if (test__start_subtest("weak_ksyms_lskel"))
- 		test_weak_syms_lskel();
-=20
-+	if (test__start_subtest("strong_typeless_lskel"))
-+		test_strong_typeless_lskel();
+diff --git a/tools/testing/selftests/hid/progs/hid.c b/tools/testing/selftests/hid/progs/hid.c
+index 48aa8088cc53..88aa122f4d94 100644
+--- a/tools/testing/selftests/hid/progs/hid.c
++++ b/tools/testing/selftests/hid/progs/hid.c
+@@ -639,3 +639,56 @@ SEC(".struct_ops.link")
+ struct hid_bpf_ops test_infinite_loop_input_report = {
+ 	.hid_device_event = (void *)hid_test_infinite_loop_input_report,
+ };
 +
- 	if (test__start_subtest("write_check1"))
- 		test_write_check(true);
-=20
-diff --git a/tools/testing/selftests/bpf/progs/test_ksyms_strong_typeless.c=
- b/tools/testing/selftests/bpf/progs/test_ksyms_strong_typeless.c
-new file mode 100644
-index 000000000000..e7f20cd34f0d
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_ksyms_strong_typeless.c
-@@ -0,0 +1,16 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Copyright (c) 2026 Google */
++/*
++ * A report descriptor for a device whose own one the kernel refuses: one
++ * input report, ID 1, of 8 bytes
++ */
++static const __u8 fixed_refused_rdesc[] = {
++	0x06, 0x00, 0xff,	/* Usage Page (Vendor Defined Page 1) */
++	0x09, 0x01,		/* Usage (Vendor Usage 1) */
++	0xa1, 0x01,		/* COLLECTION (Application) */
++	0x85, 0x01,			/* REPORT_ID (1) */
++	0x19, 0x01,			/* USAGE_MINIMUM (1) */
++	0x29, 0x08,			/* USAGE_MAXIMUM (8) */
++	0x15, 0x00,			/* LOGICAL_MINIMUM (0) */
++	0x26, 0xff, 0x00,		/* LOGICAL_MAXIMUM (255) */
++	0x95, 0x08,			/* REPORT_COUNT (8) */
++	0x75, 0x08,			/* REPORT_SIZE (8) */
++	0x81, 0x02,			/* INPUT (Data,Var,Abs) */
++	0xc0,			/* END_COLLECTION */
++};
 +
-+#include <linux/bpf.h>
-+#include <bpf/bpf_helpers.h>
-+
-+/* Strong typeless ksym that does not exist in the kernel. */
-+extern const void bpf_nonexistent_strong_ksym __ksym;
-+
-+SEC("raw_tp/sys_enter")
-+int handler(const void *ctx)
++SEC("?struct_ops.s/hid_rdesc_fixup")
++int BPF_PROG(hid_rdesc_fixup_refused, struct hid_bpf_ctx *hid_ctx)
 +{
-+	return (int)(__u64)&bpf_nonexistent_strong_ksym;
++	__u8 *data = hid_bpf_get_data(hid_ctx, 0 /* offset */, 4096 /* size */);
++
++	if (!data)
++		return 0; /* EPERM check */
++
++	__builtin_memcpy(data, fixed_refused_rdesc, sizeof(fixed_refused_rdesc));
++
++	return sizeof(fixed_refused_rdesc);
 +}
 +
-+char _license[] SEC("license") =3D "GPL";
---=20
-2.56.1.987.g2ec0ab4260-goog
++SEC("?struct_ops/hid_device_event")
++int BPF_PROG(hid_refused_event, struct hid_bpf_ctx *hid_ctx, enum hid_report_type type)
++{
++	__u8 *rw_data = hid_bpf_get_data(hid_ctx, 0 /* offset */, 3 /* size */);
++
++	if (!rw_data)
++		return 0; /* EPERM check */
++
++	callback_check = rw_data[1];
++
++	rw_data[2] = rw_data[1] + 5;
++
++	return hid_ctx->size;
++}
++
++SEC(".struct_ops.link")
++struct hid_bpf_ops rdesc_fixup_refused = {
++	.hid_rdesc_fixup = (void *)hid_rdesc_fixup_refused,
++	.hid_device_event = (void *)hid_refused_event,
++};
+
+-- 
+2.53.0
+
 
