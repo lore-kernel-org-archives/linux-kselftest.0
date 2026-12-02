@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796200168;
-	b=gIi2A59lQ12DE6x0+rk71dHHZJNgh+YAMH3sPLlSIGxX0LDxSk+iggM7Nk/7c3Zs5b6E
-	 gUw6X5alX7lBiQPaQTimvBEAP7cJ3gIvACyMtM5vkN2aftutQ7pVR3aJB36VX2Y33U250
-	 /E4rzTPMbjJzkPChyLUYTDqhT/WThERcdwLy05wKM6Yyg+Zcb8fhKTcDQ60voCQ0g4/F/
-	 syE6ZZOKRSGdSqRSRCQyeZyaVO3QDqXjiOxhI6M+TR4jg2xgrUlrekifEY7l+xoUuMMNp
-	 4xyLKzGD1zuEcTAeilE5F/v54TPKrzBprXKCAUNHOivK1y3DXecdXKShRE2ZLJOIYlw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200168;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=pF2lgT11I7r3c5h5lCtrIlPrZ8p75vQ1eux0aBEWRGs=;
-	b=jzRqlCJXwgP78P9c8SNPnU49XBkSznO4+vF0+QlYGTouoPJu11uIhrzRRCxftttlCbEx
-	 /AKaEVT3W/LXFoWd8cMFWUbxZOJy3YbTyF4OHKbi/bHLbeKIZ/WWFTTbRe028Xv42OIt4
-	 NDziieKii6Lk+H5XDOnGdEC6+dimpsUWBHMcVrlwsSp8PzKSRxD390txfx9ys61hS1ivF
-	 /gBpa8lQF27UtGpMSBJNLGHQML2xUsGOntLlckWtZmlUDq8Ol9oASXx+4SXWWBnQLZJOL
-	 2p8zIM/Yt3XkLRTqpPo2IYJk40nyIgcIRxiTILSBsxicbC9XfKuzaL71d316sUt+vLg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ft6TSw7U;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.15
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012015.outbound.protection.outlook.com [52.101.43.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.121
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796201215;
+	b=ZZ+xCBIXG478Iu2N9txCkI7j8FtqqtNdjHfbjDcR7YhmwnThYWvqXeaC9vYj4RT1PSQI
+	 SuFHlXGOGkypv6cYOlsKMTXbSw3MPGbCKiQEQBmlJfNhWWsmAEISJ71z8imrFNj8anToF
+	 Q5A25183X70ox+N/0jkp+kMHM5hEsu1puEat2EETH+gF7BtrIUvELYQPMt8s4GXCsX6Ja
+	 5crx/+Tn8p3YEJhVUWM7AZnVb36AE6EvEdwF7WFT8sIPxxfrgKg/od4Tp3oha5k4UjwAe
+	 aF51LSKSW9Wmott+c7ckD1omGmijFCjMaD7WmiUjkFCuC7Bvn1qjgVvCECMjbjDCWgg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201215;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=9YRla3sELBsStxzPzKY7OvrunMXNJ4ZWRcFRjoSyh4c=;
+	b=XzrH7EE0W4XVHx9rw4fao28QLsfAlUQ85ckcZTv25v32ti0E2gR/mOs8pjwsboO3E/HI
+	 CvzbS2q+pkTUIbueXxX5DjNPht8abNHt6wugmbxmrtVizL7pOuVSeM6B4TZa9gkFxIDDc
+	 s4rNtFfLdeb9hNVvn7reFcToRSPEoLQuLDuG90bBcqF+ja4OlrnVSroz21RSDdpm2slu5
+	 WVke180QIayyhgK+C7XPByu8ne2cLcYzrexTqBI3Oo0s7gCXw96fACmt9g5xSt0Y88sMx
+	 FsmkU7/15w7hz4rREfHuoPiGjMXlIJ8xrLmpfLdwZIe1G4933hWZHjbmpUXlzMYwjXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qH1bkxw6;
+	arc=none smtp.remote-ip=95.215.58.121
+Received: from mta1.migadu.com (out-121.mta1.migadu.com [95.215.58.121])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D157606A31A;
-	Wed,  2 Dec 2026 08:29:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D157606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58AEB606A692
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 08:46:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58AEB606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ft6TSw7U
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sTB4T6NtZ0OS/PzkrNCrP+l86RSp0cAtSpNYkmbRNIfaAQ+ZtZNezqiUsr12iXmv6uRw24WKjOqxegWLPH5gOLhQrw9mJ3ANdA0xCMzj6ikNypzQARRPUDNo8pO3/4T9eM6td7ZuihsAShNXILSx8U1T3fxdauZbfFbye+w84z10DMBoH8mjBsXBQKcCHhQgdRHgInL3XO368ShfR9PQiWaTe/N1jEPTGt2nQkuVn+s9t3D2Nxc9K1LH+/g54zgVUXZY984TB2Bf4WSGqzwykhihmemtngkyih2jJ1JXqzh9oMuI8zqwo23UUYFGrudDZn7CShiZkPTGXZ3gV5t3Pw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pF2lgT11I7r3c5h5lCtrIlPrZ8p75vQ1eux0aBEWRGs=;
- b=ZEcEaFY4XxvkQ7yVRccZU06TOP3bNHpQ0GYm0eJfIrqd3FuAj3sEvtYRhsGX+p0qfDUIZPSZZt302Q7YxC9A3lcXdKb4TckVArnEvzw11msZ9A68gU4m+EJAdxZTo679P8d2yM9iulfooGE1izsWc4+KgUFFc7FdI0I15xTY7vCan9R02HNEOf+k1ajBXLBCbHEO5UTisBhI8vEEvV969anIIXyizbOZBIUqLdYZhcsDfuJ4TopRWmGgZFQivZ3TpUDj/NVGBB2of1KM+kglOTdvp/6Bu7Bp+ct5nMP9YOisWw52YDj01bp/I54DA+zceap6O6GAEyA9EwXV/2NZdg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pF2lgT11I7r3c5h5lCtrIlPrZ8p75vQ1eux0aBEWRGs=;
- b=Ft6TSw7Ugz5DpIfEBalSecO8UD+6w8QeUECPLG1pqBM1Ss6K83jTYIbaXbJwoZBkmkX86MQCqdHiu1JgbC9hTrNzo98EbHuRW0UDZAjUEdI19ie5f29sq9KpkI8wWklcQ5Nsbm8sE3ktt4Xynik5Lz9RyEhJjOXD2beQATXizQIN9sfnQz/31HxRmaR7Z6TE8CqT0Mdstzd33MViC3mqNdqtQDYePR08wlB44YQRVWWaS3UdyeNnHsQqiS3ql8mkqL54CnyOa+qHpceMTMPmx55Mm4hwaLx90LHrjB8YF1sO2nkThYJkQxirvmIge7SBhwZeDv8LC47X3Qwk8BUgVQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by DS0PR12MB6582.namprd12.prod.outlook.com (2603:10b6:8:d2::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec
- 2026 08:29:23 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 08:29:23 +0000
-Date: Wed, 2 Dec 2026 10:29:14 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Hideaki YOSHIFUJI <yoshfuji@linux-ipv6.org>,
-	David Ahern <dsahern@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Angus Peng <angus.peng@broadcom.com>,
-	Maoyi Xie <maoyi.xie@ntu.edu.sg>,
-	open list <linux-kernel@vger.kernel.org>,
-	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>,
-	bcm-kernel-feedback-list@broadcom.com
-Subject: Re: [PATCH net-next 0/2] net: ipv6: add strict RFC 4861 6.3.6
- default router selection
-Message-ID: <20261202082914.GA2477721@shredder>
-References: <20261130222631.1786545-1-florian.fainelli@broadcom.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130222631.1786545-1-florian.fainelli@broadcom.com>
-X-ClientProxiedBy: TL0P290CA0012.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:5::12) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qH1bkxw6
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=nNYSPhGNzHBfwV3SjmQpwuDor94FAgbS1ZdAUgY28lg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796201212; v=1; x=1796806012;
+ b=qH1bkxw6ITPd1vYSYDVkoEyOdX94UuS9WBGDwJUk0wGYLGWTSc7hO5rFI4CsYs6ccvibizDk
+ 7VMs6cCydYaVLNsSKhD48nQv1x3JVwF5Zrou0wsOwCmB4/o/LcN/aVPYUWps9+z/uHo12AAd5vV
+ oqxTSxnqWcQbYoUr1FL1lBcY=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id f0dc63d3b0bec59c;
+	Wed, 02 Dec 2026 08:46:52 +0000
+X-Mizu-Trace-ID: f0dc63d3b0bec59c
+X-Migadu-Flow: FLOW_OUT
+From: Hangbin Liu <hangbin.liu@linux.dev>
+Subject: [PATCH net-next v6 0/6] seg6: add End.X PSP flavor support and
+ selftests
+Date: Wed, 02 Dec 2026 16:46:26 +0800
+Message-Id: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -106,75 +61,113 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|DS0PR12MB6582:EE_
-X-MS-Office365-Filtering-Correlation-Id: d2d9e87b-b2aa-4d5c-f2f7-08df504e5e5e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|56012099006|261028144727099003|261022075727099003|10067099003|261026121527099003|261022105027099003|261026140227099003|261021123027099003|261009223027099003|22082099003|18002099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	IjZS+gEWnrfr1OUzeniqOrrbRNL8+bOyKPzXEjYbvtc6xoqQs9+3OrFoAu/Si2TFMym+nVC1At3zpNrn4kQIqjBM75Rw0F4TeiDdYE+ewkSPhsWZn91Y1MjtPJcNUSwa/JP0BUubfW0+fiDoWqRmuF2+nhICTr46WDtYmA2VduaW/fqvE1yLqFcVL/80PxrxPy7phr3gTMSbdIQorRm+4ScjW/kXH3lN0QvBLJrGDFr93gNl++gBLLZ/5MXdTG5S3sZCaJUFagF3y+e+KRCsY19C2DTJTIudMP782tqLKzMvE53djQKXgxF3nv04RY84fz0XIclAlyf3Q0ufp+dg69zOV/LItwpIlN3JPXyB5O6etGTfLsjnPss7U4ShliWd4vldn3JNoVfYbHrrbO0mn2vDXKtYiCTaVSHYFfPLK/kyNe/WZM56JQTMe6IW5Mymrtm0MqLSvHIJG7bfdhIfLjlAapRZfwrt96FH8KpxKAmhftaMyeoyiSR3SbDtk5nWWo29kccvvNuEwAu7akt93mwpgQQGNLrX/hl79+gg3705A3hunDyKoh4fTd83odpINm3MA0Z/CQgsSvtXCFBcrynw++JuB2CEYQB3pnxVEhgEGc29d4mrRvfBIvhsF9pRvdWnBh+TyNBybKNMq6U1HWv4SbH+Opjz0pmcOKWF6no=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(56012099006)(261028144727099003)(261022075727099003)(10067099003)(261026121527099003)(261022105027099003)(261026140227099003)(261021123027099003)(261009223027099003)(22082099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?pIYipdkmRbakA37mscxbJI4pfqnZedEdD2PdzrBUW6d4rVx+JN2YWOb+Eqlh?=
- =?us-ascii?Q?/qu4rB4ypPcIbroJVylD+qYbc+rfHpdyFgR6R234OVYk9dM6ChhAxJIZZdFD?=
- =?us-ascii?Q?uOKRT557vU69h8WdBR0DS70OSvSwVRpuUKAfvLvXEEFYf407lZNpC7eBLee0?=
- =?us-ascii?Q?rkoSLlwOOHLSEQHccQFqYGS4wk0tH3WJuG7O+HvWZs8c32nBUdV+NI/11+g9?=
- =?us-ascii?Q?NvNwp+vG5/04y5jXBUoqtJFOMbePR79iw7Dk/0oQ0FXzxr4nqOVxd0sdC6HZ?=
- =?us-ascii?Q?q/ZcBS9FUiM0OHbYsD3JzzmBxV+UQXU4IZMuUNKPrpqde+DS7wPS9RRwSOGw?=
- =?us-ascii?Q?j8fZ2MQqnfieW4touMINUrIHyXJeQEAAkbEIc7+hRdN2/2oVNyvZoHYNYUMI?=
- =?us-ascii?Q?0jmAG9DLy0LSS2PJ9iH/fyzZEQ1m6ZBnjlfdoKI0aY6090sZc8Ag+pmoXxdI?=
- =?us-ascii?Q?oVhyn0WsUw5GudKut5tUHrDJ2QQOF8KqaodRq847Kiho6bTG8w7JD/JKN7Ko?=
- =?us-ascii?Q?zNrcndDblK8HVwighbmjEjcq9a+zLnFZboiX0utK5AZRt6Eyno6XxawMMAjw?=
- =?us-ascii?Q?18V6s4lxzDYHOShe5n5zOI94Tqm3SSZoRvOExiQaWb8lzW/2a1t+ETT/T66Z?=
- =?us-ascii?Q?XBkvuvLAWBLpUWJK5jMhzcNQriK2pCBvYHiHWYQCVYtyrEF2VhbLh2+q9oXE?=
- =?us-ascii?Q?sKOp7rcT7gpBfIauZL77IecoQWAFXXl/NAhyBJPqYSZVoAmuL/Ia996yA3Rp?=
- =?us-ascii?Q?RT7Ru7wZOZf6tSCXdFlC+bx0lbQEOgk+tCjbJUepAKkb/s3jJVaBVTGqOVGu?=
- =?us-ascii?Q?1ANlHP1ZDKYmDgVY42RidzVDuv0BqbBlCfRnVsXNkj2RXlVfZFkyjrgs6U9w?=
- =?us-ascii?Q?Jn2HZtZaQ7Qtt7u9fkXyaGaWcMUubxt6DN6x6uxoz2aJSqeNAglmxkUlrrPR?=
- =?us-ascii?Q?yyHws60ILf7gGjulEMR6DJx78gHWJosFKkVZdyg2aw/ZpWW3I8H+xLRL1U4H?=
- =?us-ascii?Q?hLki7FZS7O2nqWHPedntu1jjsFFmz4WNWdGbQipRYbl3iqT3iTQm4X85wlPw?=
- =?us-ascii?Q?oJANgqKvf4bgFwly+mAdKNTfzKmfMf3PcyRBwVu4qTVQcEWd57MV+t1m/8zw?=
- =?us-ascii?Q?m92cQS7GIftpKLaQH7jFh1nw5fyjZasToOdbH1fFxUuqTsRmSOXh5giNzPp0?=
- =?us-ascii?Q?7DwNwUIPukLAyHMtmbxUY7Jr5BPBzU7HOT6XY1GuPZPVVFAp8jXek7Cj8V8/?=
- =?us-ascii?Q?a999x+G5TKWV+c/eXH6OJjjzUQIynjt0PM9S128fmjd0e9vi3lZDe1Esvzwt?=
- =?us-ascii?Q?kRsmecSbox6gg5qV9RRO0UO4NIPaFi2JpEDgE0z42a3ptvjEbCSuUAoAfNZR?=
- =?us-ascii?Q?aJ0NYeUalJFa+lYDtVuS3MeeGXxGK5n7wKyHUb8Cmb2HhJwJ6dgvBhNgwVXv?=
- =?us-ascii?Q?/TYmmOiarLcPbjJ7QbanlVH0m1uD/WODPtjvEAIkx6mcLAV5qUZv+enyH20o?=
- =?us-ascii?Q?s7n58+0hpFWLuNMan6igW5MjcTb2igZViX5DeriJerNdbjVFZCdpQgfEsF54?=
- =?us-ascii?Q?Qmbx+kruSRQzVFwuyvU5MRCzajA6A18Y8zhgs363xMEMeQZ7R4gJ4bbkjd8G?=
- =?us-ascii?Q?00AIneAXsX93Ld0wZeNSzwRnshiqEC/ZGTgWb+vVa9QzYcEde2YVYOkUPj7b?=
- =?us-ascii?Q?9fOpGSY+rsgIyEX8fa8G+7g9mnIm3Cfmocf6CnYib9JnUX5b?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d2d9e87b-b2aa-4d5c-f2f7-08df504e5e5e
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:29:23.2155
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: rnJucv4jcTg+e1Ziu4Hu5yi0SgHHUWBLjYdunwSnUglA5UPH6UuCFJnEi5jdH3HUoHZshNZZr4lHW81HIGGWIw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB6582
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33Q3WrEIBAF4FdZvK5FzfjXq75HKUvUSVe6mKJBs
+ ix594oX7ZaEXh4O880wd1IwRyzk5XQnGWsscU4tqKcT8ZcxfSCNoWUimFDMCkFLruo8Xcc653L
+ GFFZqwVjOVZDMA2lzXxmnuHbzjSRcaMJ1Ie+tucSyzPnWl1Xe+3/cyimjEBj3THrQTr9+3q4xz
+ eXZp85V8UNwxuwRIRoh1ej1ZAYzAd8Rwy/B+eEVQyO85Vo754JVckfAI3F4BTRCGPDBgQFE3BH
+ ygRDqiJD9F0YMAtEDgz/Etm3fpqqdYMkBAAA=
+X-Change-ID: 20260922-srv6_flavors_endx-9489116d50c4
+To: Andrea Mayer <andrea.mayer@uniroma2.it>, 
+ Andrea Mayer <andrea@common-net.org>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>
+Cc: Hangbin Liu <hangbin.liu@linux.dev>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Hangbin Liu <hangbin.liu@linux.dev>
+X-Mailer: b4 0.16.0
 
-On Mon, Nov 30, 2026 at 02:26:29PM -0800, Florian Fainelli wrote:
-> This patch series adds support for strict RFC 4861 section 6.3.6 default
-> router selection along with a self test to exercise the newly added
-> sysctl knob.
+This series adds End.X PSP flavor handling in seg6local and extends the
+SRv6 selftests to cover it.
 
-FYI, I don't see this in the review queue:
+Patch 1 splits the final forwarding step out of end_flv8986_core() so
+RFC8986 flavor logic can be reused outside the End path.
 
-https://netdev.bots.linux.dev/suie.html?delegate=netdev
+Patch 2 uses that to add End.X PSP support through the same
+end_flv8986_core() path.
 
-Most likely because the selftest was skipped:
+Patches 3-5 refactor the PSP selftest setup/cleanup so flavor tests can
+be added more cleanly. Refactor test_kernel_supp_or_ksft_skip with
+checking the route really add the flavor.
 
-https://netdev-ctrl.bots.linux.dev/logs/vmksft/net/results/934728/176-ipv6-strict-router-select-sh/stdout
+Patch 6 adds End.X PSP connectivity coverage and updates the selftest
+policy parser to accept an explicit action field.
 
-Reproduce using:
+The goal is to make End.X PSP behavior consistent with End PSP, while
+keeping the selftest structure easier to extend for later flavors.
 
-https://github.com/linux-netdev/nipa/wiki/How-to-run-netdev-selftests-CI-style
+Run all srv6 selftests on debug kernel. All passed without error.
 
-Please resolve this and wait for the AI review before posting v2.
+Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+---
+Changes in v6:
+- Patch 03: sync the variable format with others (Andrea Mayer)
+- Split the kernel support checking changes to a new patch (Andrea Mayer)
+- For patch 06 (Andrea Mayer)
+  - update commit description and function comments
+  - use exact route for setup_rt_unreachable
+  - use the new check_kernel_support function for End.X PSP testing
+  - some other minor changes
+- Link to v5: https://patch.msgid.link/20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn
+
+Changes in v5:
+- various fixes and updates on patch 5, suggested by Andrea Mayer.
+- Link to v4: https://patch.msgid.link/20261119-srv6_flavors_endx-v4-0-284cdb484eee@kylinos.cn
+
+Changes in v4:
+- Thanks for Andrea' reviewing. All the changes are based on Andrea's suggestion
+- Patch 3:
+  - always report on every setup error
+  - keep adding proxy entry __setup_rt_policy
+- Patch 4:
+  - update commit subject and description
+  - defer proxy route
+  - defer setup_hs_lo_addr
+- Patch 5:
+  - add helper __get_srv6_node_id() and __get_srv6_adjacent_id to get
+    node id and adjacent id. Remove __get_srv6_rtcfg_all_id.
+  - merge three __get_*_func() to one __get_func() helper
+  - update build_csid() to use the 2 new add helper
+  - __setup_rt_policy
+    - add a check to drop incorrect policy
+    - use get_rt_sid() to get the policy
+    - read the element once, and pass only what setup_rt_endpoints() needs
+  - add a check of the kernel support for End.X PSP.
+  - add a own SID for each adjacency
+  - add consumed SRH testing for End.X
+- Link to v3: https://patch.msgid.link/20261112-srv6_flavors_endx-v3-0-c9177bbbd965@kylinos.cn
+
+Changes in v3:
+- Rebase on Andrea's "seg6: fixes for the PSP flavor of SRv6 End"
+- Update selftest to support the new SID format
+- Link to v2: https://lore.kernel.org/r/20261009-srv6_flavors_endx-v2-0-56ac7f838f41@kylinos.cn
+
+Changes in v2:
+- rebase on Andrea's "seg6: ensure packet data is writable before modifying SRH and IPv6 DA"
+- Patch 2: Update end_flv8986_core() comment for End.X
+- Patch 3: Move ret check in this patch
+- Patch 4: Do not remove noflv route
+- Link to v1: https://lore.kernel.org/r/20260922-srv6_flavors_endx-v1-0-4d01c05c47b7@kylinos.cn
+
+---
+Hangbin Liu (6):
+      seg6: split final End process out of flavor processing
+      seg6: add RFC8986 flavor support for End.X
+      selftests: seg6: move SRv6 End PSP setup into its own helper
+      selftests: seg6: explicit cleanup for SRv6 End PSP test
+      selftests: seg6: verify PSP flavor on the installed probe route
+      selftests: seg6: add PSP flavor testing for SRv6 End.X
+
+ net/ipv6/seg6_local.c                              |  31 +-
+ .../testing/selftests/net/srv6_end_flavors_test.sh | 627 +++++++++++++++++----
+ 2 files changed, 545 insertions(+), 113 deletions(-)
+---
+base-commit: 0a837a30e55bbea2afb01cf0b3ec0c1d789a73ad
+change-id: 20260922-srv6_flavors_endx-9489116d50c4
+
+Best regards,
+--  
+Hangbin Liu <liuhangbin@kylinos.cn>
+
