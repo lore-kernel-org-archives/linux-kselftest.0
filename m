@@ -1,65 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.91
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203098;
-	b=aK4x3pJ37JDBTQ5z3/lTUDyQnQi95Mm0fWmEF/y7fWeBXSvBfPAX7ADc/i+A+5wuGzWK
-	 jktYDcDJT56pgOKwgXCZGa7FUoFzdA7Lk583Ua0Ywd7JTZGPJaNBJlYW95g45VdNi5of+
-	 JeucbSFGK47jqd0rvjNDsFukDMG5LLb6r9JrKifgYHpdzzusbcrz37CKgWXsPI++BJ5wJ
-	 iuArSQxc41nzdhiauTCB6C+AtlaahQpJetrDB3XJElrS0etQlt430URhh1+j13zlbsRVZ
-	 o6l3RLZ/X01FAE4LmO1k28iLR/2NA1d06fWrt4bpDYpL6T1tVhwGEs4wW5+SuC7LObw==
+	t=1796204602;
+	b=YsjUp2uSUKCkJljg+VR60thCk6O/aajwHAf4tDzXce+XX1WRt3h55HFxnhNKvVmNjkrA
+	 3AmxXKq0HdWlzGdbn3svSCTp6Ynn0xvSwdfZFYDVkcxjE4ajysklbdGnDyO1uqIaNUP/6
+	 ghfiS2g3WhBNmJCdv/iDyULmklBGvNBnACvnUQlfp5yLFD3PKkdTm0l0PDuYv8/JnHB0Y
+	 16staM3HImjNAg1Z6Kon7GG6JBZirQ9Y8+uJfGan23+8S0aUl0tiHPmjLYCZRQgeiz7X/
+	 vtPpb/NwbWhB5NQHxI7s53Ss7szjevvArTbCiSYK1FYxjE4LJDt2TFfL6VQD9LuYOTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203098;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1dpd+h3v67MuI0pCP5rrVwr/tdG08KcecGCn0XaXchE=;
-	b=xAlbYyMCzv3wFzTamac5nMgiTEO1xjj40SHlmDCQUvLiieW/ap0NTKSOFUMNPdU2Cyto
-	 1rbGfcZ+JI5X7cCYTOVXz6dsSXs+BpZq+ZrtpLqiERgDcPzaIG/miWYYeO8BA+DeNwr4J
-	 I7ySJivQH+MQHvgj5DQc66GiPdQBZ1I0SkX6JMP09XgTCod2a2V56mO/Bxx7chTdWuZ2m
-	 iYRZtzclTmoVtdLtDTkojXdHaGkqMEIp/9fgaYzKMqz/FZmcRjHr5eYo/3HC0N7/9UJqZ
-	 WKn504+EKsu6c/wLz0TflibX6NMr+4NH0xBz167AGRHBkuMLMHuGAcpLATdU3Au7Zkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204602;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qjhYHgA/lMeLUwx/rJ92192NTfZZumdixUpaKAc6Jt8=;
+	b=tCgiYSQWlZ1/Rh0mdY6niBbo1oNs3P7VJo4WZ7fwS0E3g7GqVsqdkEYO2YTWNUJ6qmSS
+	 H/3pX9s1AXllmygSuZfV5GCuMik0rOlaHIYVUgVMVcE+muQLlXg7HNsbDffEiPd5BnUfe
+	 LH9+Y5o1gGl2ENItSckP4zesgkOPBE8NhSnyQ8dKz1vfHjEq4YFwSnHdJ/S7lYxAcniGh
+	 LmpXS5SZabx8UxY8y52yU7XXjpERBoSVzcGDmY0CaO33OvjYlC8RdkDQHpb6kDCckAE2b
+	 YMZk1R9Q4Q+ZS2Pu0BBkH/lsIc00Sy6OfhbIm55wyltQsufpK1x5u7IvemHXF/mp2ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EVYbtPuw;
-	arc=none smtp.remote-ip=95.215.58.91
-Received: from mta1.migadu.com (out-91.mta1.migadu.com [95.215.58.91])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Tteti/yH";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="lc/6MJLb";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15074606A31A
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 09:18:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15074606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2442606A322
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 09:43:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2442606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EVYbtPuw
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=IzSZWm7Wsu8iTNABVGK8ZuhxwFuIAf44eIOdZsGemik=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796203095; v=1; x=1796807895;
- b=EVYbtPuwz/2JwyByqr9hLZa5xb/2jXZ7mbeZ07iaas2vb+R1y29XnM5S91e2ouDTzMuG20r/
- jrDLgNiCm16+sC25GAVL9NTw28UsE2LX89ZFVPGsg/TZgYY+je/OmseXlhmN/aU8fogd+0cnO9h
- vHPQi+Qm3S9eMXQCF99LdoO8=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id c4356e40bd8d6ec5;
-	Wed, 02 Dec 2026 09:18:11 +0000
-X-Mizu-Trace-ID: c4356e40bd8d6ec5
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 2 Dec 2026 17:17:56 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Murali Krishna <muralikrishna2444b@gmail.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v2] selftests: net: add tests for the QRTR
- socket family
-Message-ID: <aw_iRO0E7odGeg2I@fedora>
-References: <20261201104515.45339-1-muralikrishna2444b@gmail.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tteti/yH;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=lc/6MJLb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796204600;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qjhYHgA/lMeLUwx/rJ92192NTfZZumdixUpaKAc6Jt8=;
+	b=Tteti/yHf/HrybssGNRWpty6Nl7cfklrtdM8zDoGh/5dJ2lb4A9Ovv8F7MvCmDYwkY0xoG
+	4IwXTk4y5Cuqqfilum0MPHklr/3ibIUkZ7gFTFwJMsXwqJSzclBf9HwWfgagdaitDeC922
+	HB+RMQuHsz/3idg1fGwse1jzECWiGk4=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-625-c9yJ4VWuNH-x4mwJkKP8vA-1; Wed, 2 Dec 2026 09:43:19 +0000
+X-MC-Unique: c9yJ4VWuNH-x4mwJkKP8vA-1
+X-Mimecast-MFC-AGG-ID: c9yJ4VWuNH-x4mwJkKP8vA_1796204598
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-49febef74e3so89523475e9.0
+        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 01:43:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796204598; x=1796809398; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qjhYHgA/lMeLUwx/rJ92192NTfZZumdixUpaKAc6Jt8=;
+        b=lc/6MJLbQidwETlVAnbFpFkE+OCYd5bw8br5hWU83IjVmis1OagCirHJXFj9PS88Hk
+         XAae+YsD9LDfFq4/+Grd4au8O96YJ/iM0VWz6MqjEJ1BrExgoEVrFWeDt8tPakMWGK6N
+         8VEHdS9LLOWbzzZpT8WD2y0m4mmfnSSPI++wsscu4geGm1tqHdh7T0g2/CnZly+qx10q
+         F3WiR997hIuF0axGAUqhIhuT9y4yrzqp7K7MPCbHLMJerJ/AGf3iHE4G36xaF4qgs2UQ
+         KSbje3LuJWAO7MSmZkhcIr53wjmJPf9CnbSkcgwiyBKA/KK56MLo8eHJw6Kx+sfLDUlG
+         TG/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796204598; x=1796809398;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qjhYHgA/lMeLUwx/rJ92192NTfZZumdixUpaKAc6Jt8=;
+        b=sbSOG+b11razT8M9Vud3NEAigPGH+18dtRcVFmixa7cn6QZBEGAWGUMS+TyaIFd1A0
+         9ik+z+kRaw0mTZu0yS+lu4Sa2WghCYX76CWyPlz0XNEGoySdQCTghsNTS+O+8lx0ucYg
+         xcIuGYNhIaPEoCnVzagGlOnSWCUUlMZ3z1MNdggXfOAbsHAJzIOE/JcUo7pqUwjlcDDT
+         aBGosBlclVVhcdo29qaeHzeoMN9HITDQDTw2Qj+SFPCSIxfEo0DO9GkA+IPQvJ9ovzEi
+         BrvloRASwwtP683e5CHpscb9zZo/Vmi9gmFSoEuW7S5ZLoCK1atRMhLFchjfp4bzroNE
+         UgEQ==
+X-Forwarded-Encrypted: i=1; AL+hErGnQrmiiF69FFwdID19mrMiCmJ9QuQsHFxESkMWDmVuaCHWBflDyAIqnMFmUEaujoO2DdfY9yge0ttikwYv+S8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+xY0s7toDxmFzfS9qHlUXL4ynreXusUPPG4wby4gfdYI4J858T
+	1qrYwU7HVlid5mZOeYjsr4ug5oRwzEKpbwgtRdGzZIVJROfi5TYq4C111kjSIMhTECbi7RfsnM9
+	Wuq+I07tTRED9nP3HL6doJH1YGS3NeOoKQGJrFUzta6YtUeKydS5AdNjy6qR0gKc71LrNTw==
+X-Gm-Gg: AZFdTZfNKAITZi38kOZbf4JWyPaIICvrwJ05wrwbVJFl8appKXLFpu3hwlLIcYBFXdR
+	Jqr60Vj1XaXAXuM/YKvvd3ghz9LGxoM8zdQYalROFGcN8gMNwlUjIOZlps5PsK2yKmE+BNnQD/o
+	ZDzXiPMD2NZ9l3z3jHYhr6b16Ao6/Xf9tJGfPnchrtaxWtZzMUFQx3eArYC5W1wSATZS4L6P9d1
+	DO3iggQJKSxh97gFTqi+1TffoX36CrVkfX0fw1C2d2w5DEnaewTPV3AEPDRI60Ar4IluojJJD1H
+	TKfoUsM3mmLwr0sOE/K3+GfUX6CkCke9ld+ollF/YvsIKP555ADWcXDEYrDduraoPrGuOzgF8YO
+	2ecvrZLA75lPd6R47BFsM92XkdC1i4fPUbMW4XIgv+y7POv9iauXoFN83JGAl1J4aCQnRg8CelR
+	UEYUA=
+X-Received: by 2002:a05:600c:848a:b0:4a2:1960:6fa with SMTP id 5b1f17b1804b1-4bb887fb678mr729847065e9.4.1796204597444;
+        Wed, 02 Dec 2026 01:43:17 -0800 (PST)
+X-Received: by 2002:a05:600c:848a:b0:4a2:1960:6fa with SMTP id 5b1f17b1804b1-4bb887fb678mr729846675e9.4.1796204596629;
+        Wed, 02 Dec 2026 01:43:16 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.146.153])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884ab091sm1467475275e9.11.2026.12.02.01.43.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:43:15 -0800 (PST)
+Date: Wed, 2 Dec 2026 10:43:11 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, will@kernel.org, boqun@kernel.org,
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v13 01/36] sched/deadline: Hold a reference on the
+ deadline donor of a boosted task
+Message-ID: <aw_oL0jVjsZnK7h-@jlelli-thinkpadt14gen4.remote.csb>
+References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
+ <1fe992bb3b14c04df8e9d2e58fd9ad794e6f806f.1796146461.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -71,81 +131,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201104515.45339-1-muralikrishna2444b@gmail.com>
+In-Reply-To: <1fe992bb3b14c04df8e9d2e58fd9ad794e6f806f.1796146461.git.mathieu.desnoyers@efficios.com>
 
-Hi Murali,
-On Tue, Dec 01, 2026 at 04:14:15PM +0530, Murali Krishna wrote:
-> net/qrtr has no test coverage in tools/testing/selftests, although the
-> behaviour it exposes to userspace is well defined and testable without
-> Qualcomm hardware: the local node always exists, and CONFIG_QRTR_TUN
-> lets a test act as a QRTR endpoint.
-> 
-> Add tools/testing/selftests/net/qrtr with two programs.
-> 
-> qrtr_sock covers the AF_QIPCRTR socket contract: the ephemeral port
-> range and the CAP_NET_ADMIN boundary documented above
-> qrtr_port_assign(), the bind() rule that an address must name the
-> socket's own node, rebinding (which moves the port and releases the old
-> one), EADDRINUSE on a taken port, auto-bind on send, and local datagram
-> delivery including the source address reported to the receiver.
-> 
-> qrtr_endpoint covers frame validation in qrtr_endpoint_post() by writing
-> crafted frames to /dev/qrtr-tun: length alignment, unknown protocol
-> versions, headers truncated below the v1 and v2 minimums, a zero or
-> over-long declared payload size, a size that disagrees with the frame
-> length, control types whose payload is too small to hold a struct
-> qrtr_ctrl_pkt, control types addressed to an ordinary port, and the
-> legacy 16-bit control port number. Each rejection test malforms the
-> frame in exactly one way, so a failure names the check that regressed.
-> 
-> A rejection on its own is weak evidence, though, because
-> qrtr_endpoint_post() reports every failed validation check as -EINVAL
-> through a single error path: a frame can be refused for a reason the
-> test did not intend. control_type_to_normal_port therefore binds a
-> socket to the destination port, so that qrtr_port_lookup() cannot be
-> what fails, and data_to_normal_port shows a DATA frame to that same
-> port being accepted.
-> 
-> Header fields are written with htole32()/htole16().
-> qrtr_endpoint_post() takes the protocol version from the first byte of
-> the frame and decodes the remaining fields with le32_to_cpu() and
-> le16_to_cpu(), so frames built in host byte order would be rejected at
-> the version check on a big-endian host.
-> 
-> Both programs skip cleanly when CONFIG_QRTR is not available, and
-> qrtr_endpoint also skips when /dev/qrtr-tun cannot be opened, so the
-> suite is harmless on non-Qualcomm configurations.
-> 
-> The tests were written with the help of an LLM coding assistant, from a
-> prompt asking for selftests covering the AF_QIPCRTR socket contract and
-> qrtr_endpoint_post() frame validation. Both C files and this changelog
-> were drafted that way, then reviewed, corrected and run by hand.
-> Writing them corrected two assumptions about the interface: that bind()
-> treats sq_node == 0 as "any node", and that rebinding an already bound
-> socket fails.
+Hello,
 
-The commit description is too long, maybe shorter it?
-
+On 01/12/26 12:43, Mathieu Desnoyers wrote:
+> A task boosted by a SCHED_DEADLINE waiter runs on the parameters of a
+> donor, dl.pi_se. Since commit 2279f540ea7d ("sched/deadline: Fix
+> priority inheritance with multiple scheduling classes"),
+> rt_mutex_setprio() copies the donor of the top waiter to the owner. So
+> each owner along a chain points at the deadline task at its head.
 > 
-> Signed-off-by: Murali Krishna <muralikrishna2444b@gmail.com>
-> ---
+> rt_mutex_setprio() keeps the top waiter, pi_top_task, as a plain
+> pointer. The top waiter is blocked, so it cannot exit. The donor further
+> up the chain has no such guarantee. When it stops waiting, the owners
+> below it are fixed by chain walks. A walk can be preempted, and it runs
+> in the context of the task that started it, not the donor's. So the
+> donor can exit before the walk reaches the last owner.
+> 
+> M, O and P are SCHED_OTHER tasks. W is a SCHED_DEADLINE task:
+> 
+>   P         O              M                          W
+> 
+>   locks L3  locks L2       locks L1
+>             blocks on L3
+>                            blocks on L2
+>                                                       blocks on L1
+>                                                         M, O, P get W's parameters
+>                            times out on L2
+>                              O deboosted
+>                              walk from O: preempted
+>                                                       times out on L1
+>                                                         M not blocked: no walk
+>                                                       exits
+>   runs out of runtime
+>     refill reads P->dl.pi_se:
+>       W's freed task_struct
+> 
+> P would run on parameters read from freed memory, until M's walk
+> reaches it. Setting up the deadline task needs CAP_SYS_NICE. The
+> timeout of a FUTEX_LOCK_PI needs no privilege. This was found by
+> reading.
+> 
+> Fix this by holding a reference on the donor's task, for each task whose
+> donor is another task. dl_set_donor() gives a task the donor of its top
+> waiter. dl_clear_donor() ends the boost. Both move the reference. A
+> late walk can still leave P on the parameters of an exited donor for a
+> while. P now reads them from valid memory.
 
 ...
 
-> diff --git a/tools/testing/selftests/net/qrtr/config b/tools/testing/selftests/net/qrtr/config
-> new file mode 100644
-> index 000000000..0bdb8a4c5
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/qrtr/config
-> @@ -0,0 +1,2 @@
-> +CONFIG_QRTR=m
-> +CONFIG_QRTR_TUN=m
+> +/* Reads of the donor of a waiter before the lookup falls back. */
+> +#define DL_DONOR_TRIES	8
+> +
+> +/*
+> + * Make the deadline donor of the waiter @pi_task the donor of @dl_se. A
+> + * boosted entity holds a reference on the task of its donor. The donor
+> + * is the deadline task at the head of the chain. It can stop waiting
+> + * and exit before the chain walk reaches @dl_se: that walk can be
+> + * preempted.
+> + *
+> + * The donor of @pi_task is read without the locks of @pi_task. Another
+> + * CPU can change it meanwhile, and put the last reference on the old
+> + * donor. That CPU stores the new donor first: read it again then. The
+> + * old task_struct stays readable while the rq lock is held:
+> + * put_task_struct() frees it through call_rcu(), and the rq lock holds
+> + * off the grace period.
+> + *
+> + * Each failed tryget_task_struct() means that another CPU stored a newer
+> + * donor. This holds as long as every writer of pi_se holds a reference
+> + * on the new donor. A writer that breaks this rule could leave a dead
+> + * donor in pi_se, and every read would fail on it. So stop after
+> + * DL_DONOR_TRIES reads, rather than spin forever with interrupts off.
+> + * Warn, and fall back to @pi_task itself. It waits on a lock, so it
+> + * cannot exit. If it has no parameters of its own,
+> + * replenish_dl_entity() handles it as a donor that left the class.
+> + *
+> + * The caller holds the rq lock and the pi_lock of the task of @dl_se.
+> + */
+> +static inline void dl_set_donor(struct sched_dl_entity *dl_se,
+> +				struct task_struct *pi_task)
+> +{
+> +	struct sched_dl_entity *pi_se;
+> +	int tries;
+> +
+> +	for (tries = 0; tries < DL_DONOR_TRIES; tries++) {
+> +		pi_se = READ_ONCE(pi_task->dl.pi_se);
+> +		if (pi_se == dl_se->pi_se)
+> +			return;
+> +		if (pi_se == dl_se ||
+> +		    tryget_task_struct(container_of(pi_se, struct task_struct, dl)))
+> +			goto set;
+> +		/* Pairs with the ordering of refcount_dec_and_test(). */
+> +		smp_rmb();
+> +	}
+> +	WARN_ON_ONCE(1);
+> +	pi_se = &pi_task->dl;
+> +	if (pi_se == dl_se->pi_se)
+> +		return;
+> +	if (pi_se != dl_se)
+> +		get_task_struct(pi_task);
+> +set:
+> +	dl_replace_donor(dl_se, pi_se);
+> +}
 
-We build qrtr-tun as a module. If the user hasn't loaded it, the test skips with:
+This is what I had in mind, and the patch looks OK to me. Wonder what
+Peter/others think of it, but I can give
 
-	no /dev/qrtr-tun: modprobe qrtr-tun, or CONFIG_QRTR_TUN=n
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 
-Should we try loading it inside the test script?
-
-Thanks
-Hangbin
+Thanks,
+Juri
