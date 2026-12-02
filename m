@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235611;
-	b=XKGixHMtV0bWct4DLdH+1FX+GeuCen8CqQJZyeUYPnhtPtb4dahyB8eZEi0b4rS8RWlt
-	 +X6J7f7sIA+oQqZTA2Z6C4hb+sLPc/1Ftx9Z4LsqbUM5dh2vQGB2+hiMQj93o0JJbbsrr
-	 LwaAtPDOw7OmLaNs7VR18b2b8zy6s6p2wB7CGJTb8qar01l1svokn/bU4PK1gvP7VeyYr
-	 kOjqRgWdPGa16fQZ1kqH5WkWJPbXa+yl4Ha8VVkwuzmBKrMCI57ZfHxz1+jBxQamZvutY
-	 tV73ioYe9a8HXWpPyDaV9jBNGPNIn3RiwfpTC4lnzmJkW1EzNpvUvg6JvIvSziNSfNA==
+	t=1796235616;
+	b=RPevtZpwXxbCxoDYACGiSL6y8Sj7UYZEv9h6K6Ft/RH4YWgCh9V1kC1+qbxNgfxg94jW
+	 Oir0lLyxFrWdyPje+6FkbIrnwl58dxeiiIeKKW/sjPfGrSfvYgeIGzX+mhmufAY15CWru
+	 V2Bp5eo4MTwCiG/PxproktE+A4/vhTKX9lAK4B7WNTiNjx6Vd777x9Ba+AMCA5WBZtFvB
+	 EDD1Q546qhDTc2HTKypwWStL5ZYqhBJ0R1kNPQJ7UFKyLFKQ6J9Cty3EcsBMbSS33UDPE
+	 n597OAXysY2zXeG3f2GwmgefZhPPTWb7uXdk3BKCbjgy5MAVcutfLMxiWzoO1phbtZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235611;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer;
-	bh=tb8GXsC+sC0qS663Iez/23M2ITkpc23USiakA5hGMys=;
-	b=Sky1WgJ70n8PXzsDm3diy6kjPL7B2pOQL1DMJ3oC7msD+BFjgrG0qRcP1DUhEABBNIwO
-	 ADPwd4Rxx+XJLV4Rb07IlM1fHkD4S+dvC0xrElWw3srgItHiNn4P9NDZpZWD7mzMcgR7h
-	 OR8rB/wxsnL+8h8+P6L3e9EIe8f/R+NOyhSrJzP14QQCt+JISyCAvyPmWsQjh108fyRjO
-	 QpCxLymVIN5EdcrQDggjJFlYP3HAFWqOMuLWOxAktq4XWCzdOJrii+R4WcVkybP6/1g7d
-	 5OGXTmLj1zvCaUf5F3S+JKAcIi6bVg5t3O8cE8dpux/nLEZMNHrX/Fwyc3rZW/aNGqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235616;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer;
+	bh=0U+bEB9ttu8W+Uj089BUeFvdS+aNrBOxyx2y/z5M4nU=;
+	b=Rs2mqm+OSDbDwFNcsJNKAWtAcutZMEFYnOHbhLqUCbzDos1Budl5zaAFQVlde1Ngeccd
+	 q/MLtK0GisvOeSVH3SQYDjBkpg+3Mz1QtCoODll1iGjFS+KQVHFLHjpXA7/32xdHy/+Yw
+	 PIcs7fcuEKHe6XDY1gDw9UtCgC0bqtN+T6WFgL9TmzMyuqiabqPP0s4NI6GUCfDdAtSHv
+	 Emz5o2fmFtB+CQ9PW4tPr91SM017RT0i4/JEmoQIGg4hPz/nE3QHxMrwwg3+2XotIXpeS
+	 u3dJOYQrzkXW+VqhUTzjg+FEGuJxp3Q43kR4kCN0YAY5/jyoGrQsaUaw9x2YlgVKHHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKLZdjMk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR+V+fGX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F183606A335;
-	Wed,  2 Dec 2026 18:20:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC00C606A333;
+	Wed,  2 Dec 2026 18:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKLZdjMk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 251221F000C1;
-	Wed,  2 Dec 2026 18:20:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR+V+fGX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 595391F0089F;
+	Wed,  2 Dec 2026 18:20:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796235611;
-	bh=tb8GXsC+sC0qS663Iez/23M2ITkpc23USiakA5hGMys=;
-	h=From:Subject:Date:To:Cc;
-	b=iKLZdjMksZEkmSEZk+pLaSdJSGOYItWK1OT7DLBGIfrBR/dGM2lUkrmLdHlNelrdk
-	 2OsKaW3ObOeH+10hbFTD/r2V9BnthwK2kJ6pCGyMIRcqhf5gYBHEU0N7Dh0Jmph9k/
-	 +HlxEJN8buLP7Apve18IZ33Mv5NK0DLpLpZlu4UDy8jgYdUqqmeGN6UmMGaNwATWtJ
-	 gYjMQLm4Z9mTvK8HseZpkjVRTybySYtf2mnMUs6CYMCAWNdtL7QYEaphAJIoUF9Mao
-	 JtwaNpQe08y7+q/LQd8haQKj/dUOfByphH7fX2+92n4IQj/+982Nek8sp4JdZLMmo9
-	 R1E9vIZAl91+A==
+	s=k20260515; t=1796235616;
+	bh=0U+bEB9ttu8W+Uj089BUeFvdS+aNrBOxyx2y/z5M4nU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=RR+V+fGXzGCiJOSmrb4aKEiaf6r2n71Ok6KPHdeAyzimHwNLjF9swuZzQCP+OG1bV
+	 UzCLYgVZ+4GJbwDbYWHSYkIkF8bmWPO5X9DmH99Q/ngkcwtI7VWPDBIAnqBHlkmtuX
+	 qITS29zYHb+AKRCBn+zqXHgTFcv1/ADBFL/wKyYknz38VD7SDTXpiJ3bjQy1n9Fm1y
+	 lGQUZgoVjvWkpYBGMWJ6IyOT+n6q1A3y3AyWmX0pg2bBWXoAUl/a39bIDLwpdSM2sk
+	 QqaNkemDqKZ3kpPu5j1KkoYEN48u/Wk36W34OuxRGHVhwUjY9lY9tqiMpcXUJzsYkl
+	 pgmBgUlDpXNgA==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Subject: [PATCH 0/4] userfaultfd: fixes for sashiko reports
-Date: Wed, 02 Dec 2026 20:20:05 +0200
-Message-Id: <20261202-fixes-uffd-sashiko-v1-0-a6f5a874334a@kernel.org>
+Date: Wed, 02 Dec 2026 20:20:07 +0200
+Subject: [PATCH 2/4] userfaultfd: mark zero pages moved by UFFDIO_MOVE
+ soft-dirty
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -55,10 +55,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBBEf6Xs2UVTaQv+inhI0k2zionstkUo/
- XcTexl4w5vZQEmYFG7NBkIrK+dUwJwa8NGmiZDHwtBe2t6UwMBfUlxCGFGtRn5lDM4MV2+6biA
- HZfgR+ltld38crIt7kp/rUzWcVUInNvlYqyw8cTq/rc4ksO8/RNcJoJYAAAA=
-X-Change-ID: 20261202-fixes-uffd-sashiko-fb173c1557eb
+Message-Id: <20261202-fixes-uffd-sashiko-v1-2-a6f5a874334a@kernel.org>
+References: <20261202-fixes-uffd-sashiko-v1-0-a6f5a874334a@kernel.org>
+In-Reply-To: <20261202-fixes-uffd-sashiko-v1-0-a6f5a874334a@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>, 
  David Hildenbrand <david@kernel.org>
 Cc: Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
@@ -67,36 +66,38 @@ Cc: Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
  Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.16.1-dev
 
-These are fixes for userfaultfd bugs reported by sashiko, plus a THP
-variant of one of them found while looking at the reports.
+Commit 75cb1cca2c88 ("mm: userfaultfd: correct dirty flags set for both
+present and swap pte") made UFFDIO_MOVE set the soft-dirty bit on moved
+PTEs, like mremap() does, so that soft-dirty trackers such as CRIU notice
+the move.
 
-The first patch closes a race between closing a userfaultfd and uffd
-operations of another userfaultfd of the same mm that can leave a
-writable PTE with the uffd marker bit set.
+It missed move_zeropage_pte(), so a zero page moved by UFFDIO_MOVE is not
+marked soft-dirty.
 
-The next two make UFFDIO_MOVE mark moved zero pages and THPs soft-dirty,
-like it does for other PTEs and for the huge zero page.
+Mark the moved zero page PTE soft-dirty as well.
 
-The last one makes uffd-unit-tests free the test context when its setup
-fails.
-
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/bug/linux-0c1c66e4-231d-4567-a40c-42243a875a5d
+Fixes: eb1521dad8f3 ("userfaultfd: handle zeropage moves by UFFDIO_MOVE")
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
-Mike Rapoport (Microsoft) (4):
-      userfaultfd: write-lock the VMA before clearing its uffd state
-      userfaultfd: mark zero pages moved by UFFDIO_MOVE soft-dirty
-      userfaultfd: mark THPs moved by UFFDIO_MOVE soft-dirty
-      selftests/mm: free the test context when uffd_test_ctx_init() fails
+ mm/userfaultfd.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
- mm/huge_memory.c                         |  1 +
- mm/userfaultfd.c                         |  5 +++++
- tools/testing/selftests/mm/uffd-common.c | 11 ++++++++---
- 3 files changed, 14 insertions(+), 3 deletions(-)
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261202-fixes-uffd-sashiko-fb173c1557eb
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index 772adff8883d3..6c5e5b0c7d784 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -1433,6 +1433,8 @@ static int move_zeropage_pte(struct mm_struct *mm,
+ 
+ 	zero_pte = pte_mkspecial(pfn_pte(zero_pfn(dst_addr),
+ 					 dst_vma->vm_page_prot));
++	if (pgtable_supports_soft_dirty())
++		zero_pte = pte_mksoft_dirty(zero_pte);
+ 
+ 	/* Re-arm RWP on the moved PTE if dst_vma is RWP-registered. */
+ 	if (userfaultfd_rwp(dst_vma)) {
 
---
-Sincerely yours,
-Mike.
+-- 
+2.53.0
 
