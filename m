@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796222037;
-	b=CjMbPAQp7RZZtyb2ov7JvyVtPqBwgwdcvdLVJ4VAaI3iY/9lT28ggAAiCAgd4BDTWE0p
-	 J4oVO4FX8FH55qE/bZkExK4VFUCeDbAGzT9c7h2rgeVF1yQ+bakr6WJy0uvE4h/EF/Fzw
-	 cxObRiEzP8/FNrqS/RTfaVg57MkRNomMCix9qEKJLcoIKgOCB6zWt/Em3URucP2Od2pBt
-	 hnb1nCmEUUB5GkccwBnVSPH4EQzicX92L4r3kKbBLOG/6WDXIlNAMbinxNxnhPeyIwn/E
-	 vwf41IBjZshY4sw8QxfJxGhNYJCveqBTDwOtB/oi51O3FfblSSmAg4RTzzSCndvhP7Q==
+	t=1796222069;
+	b=yldXlxa7pZi5Hk1doomtFzlg+Fle/kT5K1h4kXxkQuJ1noeljqwjf2z6xilK6pERPhl5
+	 YlXy/5GNh6WNiBxeqSnW+kaxElcGKt2WUWibVP266S2lCYhMDqtVWDwM2IAGdr3yPG3uR
+	 d/3odTAeEObXTG2Q3+D1o/H2V2gOm2oHI9XHYHMam1P9iPDmAyOFHXPLoT1P2+ilP6ey/
+	 TawUkPMvImgCKuTyD5AFS1Drb9MKDBKUg+9uOlHoHzyWKX+gSi+wbJc6IowqmSNnMj+Aw
+	 9xbq5vPa6r0NyBFwyJ0Nv8pkLuaE87QjbddSCSQe5/s/5iiAOatxW36092+FNFYGBbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796222037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222069;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=dPrCKeZv+t0Zq8HqS7zUfd5poDAMZW705IssUAe/1Eg=;
-	b=AZ5a7zb6nCXEDz6nTuXBKXmwWwSKNWFWyBJTrlXeWy+SWRUltMFA47KZ6ZVDp8Movfkz
-	 UV/es+o3Lvectz/YcPVx4NAtSYU6UZMUA7mfJPQXkKnEG4gRubNALVnIJh9ZCCZU9DVht
-	 DQZ+K6f2YnECC0myWbLduB8LK9v1700JbsbnKBxPAC7gLTawbLmbNJ2l6ijjQTvhr2tX5
-	 pKbbZX0Ah0HZdH2FKKYMAoigL67KeprgP/4H4vrmt1kf8X2HyTLlysr5rb+jMVFPVPmlk
-	 oOJ0IuxGXa9UOmd/mXanede5d0mPwOSxmMefhenUFNZ2b5lY+H1qoH4uEOFp73kioLg==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=izLcMdCbq0e5ve85xkId5uXLE85cP6fGztsMwC08QkA=;
+	b=K/+3nXdS9IvHQvjeXcQ3B480e3OhpXc7hsx/oCQHdjnblSXCd3QbHDPQicn/Nz8jnSKi
+	 596KYsK4Dyp2zWPugyNdgu8eFUZG/dTllcHrUrjNjw1sshf4E96KpUf55F7baLY61Jj5W
+	 lsLq8uXW2D1nppQoLnUjsYkT/ZGEb0SbmLyJiygfgNwmPjHgQE5vkaMOKrvaOCPhtbAbO
+	 SHEJRdDhP5ZBq9gzjKwne6rANRjAMEB9SdiYld1qwDS1ZWwBN1bAeu9pAeMI7unbc3wh8
+	 YNxcBuL1MAEQSK6LEfj7h5T53GaYbuBrFefzfxTBbZOA4DRYXgz5a7WYeSluIDuD47g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V3MnZp54;
-	arc=none smtp.remote-ip=95.215.58.236
-Received: from mta1.migadu.com (out-236.mta1.migadu.com [95.215.58.236])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="C69+ARS/";
+	arc=none smtp.remote-ip=91.218.175.38
+Received: from mta0.migadu.com (out-38.mta0.migadu.com [91.218.175.38])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B83C0606A32C
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 14:33:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B83C0606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86242606A325
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 14:34:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86242606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V3MnZp54
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C69+ARS/
 X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=76NbjOFMsz8IpOZp+w2sJqovv6HbnfZPnQEkJE1sCiA=;
+DKIM-Signature: a=rsa-sha256; bh=RaaYZDsE3Lvdc+L4N6WmwzWcd1GdT+GklYXM/T5ad5Y=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796222034; v=1; x=1796826834;
- b=V3MnZp54JYPa4zmthrB7H0js72Qm5PhQypyeKOloa5FvLzZ7IYCTGWS7aALdx7Z3G2Ri3qFZ
- uWVzUCqWs1J3lrErGdjH3iivLE+VZiKS/pLf2gUUwOF0qaFvXyEoLieLZ9I1lNJ0KUcxTbekj9L
- SC4UFEuZzYLv8lTvSw/Bw318=
+ t=1796222066; v=1; x=1796826866;
+ b=C69+ARS/J84OsjJI32lsMLz/m1zWqAcQndV94Vro0Wdr7crsUgQNLECds1H4pRDwTtYVnCW0
+ NsPW4dyeAwusd0/zIs351x7Nv9W2OnQFuMVe1oCiql1WV9dOvT0HxBmgNVRKOC6sKDo7L/UgTj7
+ fqyf1P7fCmclMnQ4pcHgtdkM=
 X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a7aad10249d3c19d;
-	Wed, 02 Dec 2026 14:33:54 +0000
-X-Mizu-Trace-ID: a7aad10249d3c19d
+Received: by smtp.migadu.com with ESMTPS id 3524bf191c43311c;
+	Wed, 02 Dec 2026 14:34:26 +0000
+X-Mizu-Trace-ID: 3524bf191c43311c
 X-Migadu-Flow: FLOW_OUT
 From: Jiayuan Chen <jiayuan.chen@linux.dev>
 To: bpf@vger.kernel.org
 Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	stable@vger.kernel.org,
+	Vega <vega@nebusec.ai>,
+	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Zhiling Zou <zhilinz@nebusec.ai>,
 	John Fastabend <john.fastabend@gmail.com>,
 	Jakub Sitnicki <jakub@cloudflare.com>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -72,16 +77,18 @@ Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	Shuah Khan <shuah@kernel.org>,
 	Sechang Lim <rhkrqnwk98@gmail.com>,
-	Mattia Meleleo <mattia.meleleo@coralogix.com>,
 	Michal Luczaj <mhal@rbox.co>,
+	Mattia Meleleo <mattia.meleleo@coralogix.com>,
 	Zijian Zhang <zijianzhang@bytedance.com>,
 	linux-kernel@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf v3 0/9] fix misc sockmap issues
-Date: Wed,  2 Dec 2026 22:30:39 +0800
-Message-ID: <20261202143337.400831-1-jiayuan.chen@linux.dev>
+Subject: [PATCH bpf v3 1/9] bpf, sockmap: Fix copied_seq updates with strparser
+Date: Wed,  2 Dec 2026 22:30:40 +0800
+Message-ID: <20261202143337.400831-2-jiayuan.chen@linux.dev>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202143337.400831-1-jiayuan.chen@linux.dev>
+References: <20261202143337.400831-1-jiayuan.chen@linux.dev>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -93,55 +100,224 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes misc issues in sockmap. Most of them are old.
+With strparser, read_sock advances tp->copied_seq when it pulls skbs
+off sk_receive_queue, and recvmsg() advances it again when the user
+reads from ingress_msg. For a skb that the verdict passes back to the
+same socket, this counted the bytes twice, so commit 36b62df5683c
+("bpf: Fix wrong copied_seq calculation") added psock->ingress_bytes to
+record how many bytes went to self and take them out of the read_sock
+side.
 
-Patches 1-2 fix copied_seq when a strparser is attached and SK_PASS data
-is left unread, with a selftest. It was reported by Vega and comes from
-my earlier fix, commit 36b62df5683c ("bpf: Fix wrong copied_seq
-calculation").
+That works for RPC style traffic, where each reply is read before the
+next one arrives. But psock->copied_seq is advanced on every read_sock
+call while ingress_bytes is reset on every call, so tp->copied_seq
+moves forward whenever a new skb arrives, even if the user never calls
+recvmsg(). Once the parser runs twice before a read, the SK_PASS bytes
+of the first run are no longer subtracted and tp->copied_seq already
+covers them. recvmsg() then adds them again and copied_seq passes
+rcv_nxt. The socket now looks empty to TCP, the parser is not woken for
+new data anymore and recvmsg() keeps returning -EAGAIN while the skbs
+sit on sk_receive_queue.
 
-Patch 3 is an old issue I ran into while reading the code:
+tcp_bpf_recvmsg_parser() has the same problem from the other side. It
+snapshots tp->copied_seq at entry and writes the snapshot plus
+copied_from_self back at exit. In between, tcp_msg_wait_data() releases
+the socket lock and tcp_data_ready() runs the verdict of read_skb under
+it. Both can advance copied_seq after the snapshot. Writing the snapshot
+back rewinds that progress and leaves copied_seq behind the queued data.
 
-  03  an ingress redirect queues an empty sk_msg
+tp->copied_seq should only cover bytes that have left the socket: what
+the verdict redirected or dropped, plus what the user has read. SK_PASS
+bytes still queued in ingress_msg must not count until recvmsg() hands
+them out. So let both sides add only their own delta to the current
+tp->copied_seq instead of recomputing it from a saved value. The
+read_sock side advances by what this call consumed minus what it passed
+to self, taking the delta from psock->copied_seq rather than the return
+value so that the FIN byte is still counted. The recvmsg() side adds
+copied_from_self, and counts the FIN there as well. Either change alone
+moves the mismatch to the other side, so they go together.
 
-The rest (patches 4-9) are the old issues that came up in the
-review of Alexei's sockmap series [1]. They are not from that series, so
-they were left for a follow-up.
+ingress_bytes is also bumped from sk_psock_skb_ingress_enqueue(), which
+the backlog work reaches without the socket lock for skbs redirected
+from other sockets. Those bytes are not part of this socket's stream
+and recvmsg() never adds them back, so subtracting them leaves
+copied_seq behind. Count only in sk_psock_skb_ingress_self(), where
+msg->sk is set, which is what recvmsg() checks.
 
-Patch 04 makes a second concurrent sender wait on a mutex like TLS
-does, and patch 05 rejects connect() after a disconnect with
--EOPNOTSUPP. Both change what user space sees, see the commit messages
-for why.
+A strparser skb has no owner when the verdict runs.
+sk_psock_skb_ingress_self() sets one with skb_set_owner_r(), and when
+the enqueue fails after that, the skb is left to the backlog with
+skb->sk still set. It is not in ingress_bytes, so read_sock has already
+counted it as consumed. But the backlog picks the path by skb->sk:
 
-[1] https://lore.kernel.org/bpf/20261102072112.4160195-1-alexei.starovoitov@gmail.com/
+  sk_psock_backlog
+    sk_psock_handle_skb
+      sk_psock_skb_ingress
+        if (skb->sk == sk)
+          sk_psock_skb_ingress_self   <- sets msg->sk
 
+and recvmsg() counts the bytes again. So once a strparser skb is left
+to the backlog, it must not take the skb->sk == sk path. Drop the owner
+with skb_orphan() when the enqueue fails, in sk_psock_skb_ingress() as
+well, where the backlog sets the owner before the enqueue. This also
+gives the rmem charge back, and the backlog charges the skb again like
+any other strparser skb queued there. Picking the path by skb->sk is
+nasty and will be reworked later.
 
+The drop path clears the strparser bit before tcp_eat_skb(), so
+tcp_eat_skb() no longer skips the skb and adds skb->len to
+tp->copied_seq. The old code overwrote that at the end of read_sock.
+With the delta it would stay, so call tcp_eat_skb() first.
 
-v2 -> v3: rebase bpf tree
+Fixes: 36b62df5683c ("bpf: Fix wrong copied_seq calculation")
+Fixes: e5c6de5fa025 ("bpf, sockmap: Incorrectly handling copied_seq")
+Cc: stable@vger.kernel.org
+Reported-by: Vega <vega@nebusec.ai>
+Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Co-developed-by: Zhiling Zou <zhilinz@nebusec.ai>
+Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+---
+The BUG_ON(offset < 0) in tcp_collapse() when copied_seq trails the head
+of sk_receive_queue is not addressed here.
 
-Jiayuan Chen (9):
-  bpf, sockmap: Fix copied_seq updates with strparser
-  selftests/bpf: Add test for unread SK_PASS data with strparser
-  bpf, sockmap: Fix empty sk_msg queued by ingress redirect
-  bpf, sockmap: Fix concurrent senders on one psock
-  bpf, sockmap: Fix reconnect with a psock by rejecting connect
-  bpf, sockmap: Fix socket lock taken on a child before accept()
-  bpf, sockmap: Fix apply_bytes when a redirect sends only a part
-  selftests/bpf: Fix errno expected by the wait send mem test of
-    test_sockmap
-  selftests/bpf: Add test for apply_bytes when a redirect sends a part
+A message that spans several segments moves copied_seq back when it is
+passed. That is fine, the old code did the same and recvmsg() adds the
+bytes back.
+---
+ net/core/skmsg.c   | 26 ++++++++++++++++++++------
+ net/ipv4/tcp_bpf.c | 12 ++++++------
+ 2 files changed, 26 insertions(+), 12 deletions(-)
 
- include/linux/skmsg.h                         |   1 +
- net/core/skmsg.c                              |  28 +++-
- net/core/sock_map.c                           |  27 +++-
- net/ipv4/tcp_bpf.c                            |  92 ++++++++++---
- .../selftests/bpf/prog_tests/sockmap_basic.c  | 126 ++++++++++++++++++
- .../selftests/bpf/prog_tests/sockmap_strp.c   | 109 +++++++++++++++
- .../bpf/progs/test_sockmap_msg_apply.c        |  46 +++++++
- tools/testing/selftests/bpf/test_sockmap.c    |   3 +-
- 8 files changed, 406 insertions(+), 26 deletions(-)
- create mode 100644 tools/testing/selftests/bpf/progs/test_sockmap_msg_apply.c
-
+diff --git a/net/core/skmsg.c b/net/core/skmsg.c
+index 4089901a9581..5c730eb56bc0 100644
+--- a/net/core/skmsg.c
++++ b/net/core/skmsg.c
+@@ -574,9 +574,6 @@ static int sk_psock_skb_ingress_enqueue(struct sk_buff *skb,
+ 			return num_sge;
+ 	}
+ 
+-#if IS_ENABLED(CONFIG_BPF_STREAM_PARSER)
+-	psock->ingress_bytes += len;
+-#endif
+ 	copied = len;
+ 	msg->sg.start = 0;
+ 	msg->sg.size = copied;
+@@ -616,8 +613,11 @@ static int sk_psock_skb_ingress(struct sk_psock *psock, struct sk_buff *skb,
+ 	 */
+ 	skb_set_owner_r(skb, sk);
+ 	err = sk_psock_skb_ingress_enqueue(skb, off, len, psock, sk, msg, true);
+-	if (err < 0)
++	if (err < 0) {
+ 		kfree(msg);
++		/* Same as in sk_psock_skb_ingress_self() */
++		skb_orphan(skb);
++	}
+ 	return err;
+ }
+ 
+@@ -642,8 +642,21 @@ static int sk_psock_skb_ingress_self(struct sk_psock *psock, struct sk_buff *skb
+ 	 */
+ 	msg->sk = sk;
+ 	err = sk_psock_skb_ingress_enqueue(skb, off, len, psock, sk, msg, take_ref);
+-	if (err < 0)
++	if (err < 0) {
+ 		kfree(msg);
++		/*
++		 * A strparser skb comes in without an owner and read_sock counts
++		 * it as consumed once it is left to the backlog. Drop the owner
++		 * again, or sk_psock_skb_ingress() takes the skb->sk == sk path
++		 * and recvmsg() counts it a second time.
++		 */
++		if (skb_bpf_strparser(skb))
++			skb_orphan(skb);
++	}
++#if IS_ENABLED(CONFIG_BPF_STREAM_PARSER)
++	else
++		psock->ingress_bytes += len;
++#endif
+ 	return err;
+ }
+ 
+@@ -1061,8 +1074,9 @@ static int sk_psock_verdict_apply(struct sk_psock *psock, struct sk_buff *skb,
+ 	case __SK_DROP:
+ 	default:
+ out_free:
+-		skb_bpf_redirect_clear(skb);
++		/* tcp_eat_skb() checks the strparser bit, clear it after */
+ 		tcp_eat_skb(psock->sk, skb);
++		skb_bpf_redirect_clear(skb);
+ 		sock_drop(psock->sk, skb);
+ 	}
+ 
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index 788ce08eef4d..e59103e77aa5 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -249,7 +249,6 @@ static int tcp_bpf_recvmsg_parser(struct sock *sk,
+ 	struct tcp_sock *tcp;
+ 	int copied_from_self = 0;
+ 	int copied = 0;
+-	u32 seq;
+ 
+ 	if (unlikely(flags & MSG_ERRQUEUE))
+ 		return inet_recv_error(sk, msg, len);
+@@ -263,7 +262,6 @@ static int tcp_bpf_recvmsg_parser(struct sock *sk,
+ 
+ 	lock_sock(sk);
+ 	tcp = tcp_sk(sk);
+-	seq = tcp->copied_seq;
+ 	/* We may have received data on the sk_receive_queue pre-accept and
+ 	 * then we can not use read_skb in this context because we haven't
+ 	 * assigned a sk_socket yet so have no link to the ops. The work-around
+@@ -295,11 +293,10 @@ static int tcp_bpf_recvmsg_parser(struct sock *sk,
+ 
+ 		if (is_fin) {
+ 			copied = 0;
+-			seq++;
++			copied_from_self++;
+ 			goto out;
+ 		}
+ 	}
+-	seq += copied_from_self;
+ 	if (!copied) {
+ 		long timeo;
+ 		int data;
+@@ -341,7 +338,7 @@ static int tcp_bpf_recvmsg_parser(struct sock *sk,
+ 	}
+ out:
+ 	if (!peek)
+-		WRITE_ONCE(tcp->copied_seq, seq);
++		WRITE_ONCE(tcp->copied_seq, tcp->copied_seq + copied_from_self);
+ 	tcp_rcv_space_adjust(sk);
+ 	/* Data on the psock outlives the connection that it came in on */
+ 	if (copied > 0 && tcp_can_send_ack(sk))
+@@ -756,6 +753,7 @@ int tcp_bpf_strp_read_sock(struct strparser *strp, read_descriptor_t *desc,
+ 	struct sk_psock *psock;
+ 	struct tcp_sock *tp;
+ 	int copied = 0;
++	u32 seq;
+ 
+ 	tp = tcp_sk(sk);
+ 	rcu_read_lock();
+@@ -765,6 +763,7 @@ int tcp_bpf_strp_read_sock(struct strparser *strp, read_descriptor_t *desc,
+ 		goto out;
+ 	}
+ 
++	seq = psock->copied_seq;
+ 	psock->ingress_bytes = 0;
+ 	copied = tcp_read_sock_noack(sk, desc, recv_actor, true,
+ 				     &psock->copied_seq);
+@@ -775,7 +774,8 @@ int tcp_bpf_strp_read_sock(struct strparser *strp, read_descriptor_t *desc,
+ 	 * For SK_REDIRECT, we need to ack the frame immediately but for
+ 	 * SK_PASS, we want to delay the ack until tcp_bpf_recvmsg_parser().
+ 	 */
+-	tp->copied_seq = psock->copied_seq - psock->ingress_bytes;
++	WRITE_ONCE(tp->copied_seq, tp->copied_seq + psock->copied_seq - seq -
++				   psock->ingress_bytes);
+ 	tcp_rcv_space_adjust(sk);
+ 	__tcp_cleanup_rbuf(sk, copied - psock->ingress_bytes);
+ out:
 -- 
 2.43.0
 
