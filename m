@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230347;
-	b=pUfpg+a3cESoeTGrtujgCwGNVkPU5QuMAPotvZX6oLjq7/z8LBaxS9xH3/TmZPQLQXee
-	 3hSSnL90f+a//DGXSEl50Ozo6xgtfVn9b+pULiFaLZDcPEs/g+GtYYycvrqjZTepPP6hm
-	 yz7Y/zkGNEQP5cxcLOkpQeIh7CbeURL2Q5qx3d6iLV/9nqNjBUBtUJHEGTDhlTrUGuOHP
-	 UzfntdrGp+XJuw6gMdkDe+PK5wlnfzosGtfQHhAdzIDHRYNfEfsvS0pnhK8s1b7Gg1RmD
-	 Z3yR0hPGj1Fye0G47tq6zB8EmfNorRMa7sYlFwvX3GYpvdUzvji5gz9WJxXE89iVnsw==
+	t=1796231105;
+	b=jW3GDpaVfgKb4fRtcijQtR28W419IXZypzN+2DSy/Bpj8mnj8P8K7RSCFp/zFPD8eht9
+	 M4wAoJsALDBT1mFVK6CqVkecEvoBqLJpcaucXSkyRflxpTAXH16HHNgSYLqluc+I4T0Ov
+	 6FIZW4yF8KwrKlk19Yxlwi9zZTXhRvp121ozLKFXcw4S55+twlpxy0PJQ3hD0qIDXySHP
+	 kr6ZaqqsMRZpvRr1vMFlfRLNTH2pWVD1nMj201o8GKis3u3xEGR0k+DNP8wSsrM4YLkuY
+	 m5+yaqWSuBV6AI1t8xMeN/jkFQVVDxgiqiaos1eYS5TXCw+mq1NMgdIdt/l1kG+x4pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230347;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=n4p4c/Nl+SjIsrDbGSl4Ba5ZX2GhM9FnIHmqw+tg3yw=;
-	b=4wQ0aXkiZ0DH65nopHXnVeiA707ND+4hfpaV6+qLroR3c6gkDDIfgGBJlImk3jRZ7H2m
-	 Vi20VSM+ZpFVcO83tETZdBZTNnIKEXOmccn/VbpRR3/+Cc4PxJPtvI1NTZllDSZc/nqEa
-	 HEj01Yg/vmX64TS2qcbpqd/YOjgb3c8DnXYiOz29FSD6Ah66tkSb1X3R97v7CyiyWwBI1
-	 LcnOzJhOFo7AAwx2Qq4WUZQ1KOsbPxd5VOLMYWpaf3S0tUrnzV8VYkgAYlAD+DnJHs0Na
-	 qf2V06io4EEaaGq4Q3DWU4zus/Q+puQKWmW/9R871XG5BMAMRPQ0UuRjAUdT2RyC/Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231105;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=72hck0WU1uTbxXzW64CmsPZ+iXRYRNMhmn0CXmp57YE=;
+	b=bwJNyfyHxgI2YEiGhtSejLPZJiOcI8rxr818sfEZ99mfePKRPIdwzOeQ/2VzOvLiIqo4
+	 ce9ftvqBP9U7wX1fX4bQxWVuv5JnxkZeFTWD9UY/A/trYxbw/vk1SK5i5H6AHKBKqQtsW
+	 8vSbbU6Xc2hXW9Xc/Sr1EqMCyswA19PRzA4/ccsjypDwtIjkvDcwV3O0ncK0t0vbgtxxz
+	 2cBfk2IzZBE8iVUvI49Zwinl97kXuDeE0Nll0WFAd9l0ooHI3g+xxlxPBOWa9cWd3/FtU
+	 OoBu8PDe64yRORbp6y+RbRe7LcNUmNtZGHZ233OVao63UUqKqWhHub8jQAQ9LjnixRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dGyW1WOH;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nh9byu3t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E95A606A323;
-	Wed,  2 Dec 2026 16:52:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E95A606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3E6AC606A31A;
+	Wed,  2 Dec 2026 17:05:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dGyW1WOH
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 865934E41849;
-	Wed,  2 Dec 2026 16:52:24 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 5968F6075F;
-	Wed,  2 Dec 2026 16:52:24 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5150211EA1C8F;
-	Wed, 02 Dec 2026 17:52:12 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796230339; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=n4p4c/Nl+SjIsrDbGSl4Ba5ZX2GhM9FnIHmqw+tg3yw=;
-	b=dGyW1WOHQgbyu/MkxT26aWivz50H7jLgR/XdtoMiGqkSGLe1kzYIQaVV/lB10UbVKLD1cj
-	/8OdmNbrdSQ3smI+cjz3TyUyUf8u4mdwo7PPYSRt/sPY24cpEY1suyXjxSEf/YJw/So5FC
-	yAtHcMxagkRgLbLbUcnGF3+2ADJpdHHAgQzufPTOzyBelTt0k0oJuIdg31V+xJlqtzhkG4
-	nc0uDkVC/ZNKsCvLBsql9tnONdG7TYkPWwyQ1wyFtRnh63xlCxLAfUhthwze9pE05kqQV0
-	QZUCtRwRm/z5QienSYnLyLyLzcUcv+EcUztnvleZt1ztgIpit0zgZrZsJvWrfw==
-Message-ID: <917cbde0-8fa9-41ac-9991-61e3d82eb2da@bootlin.com>
-Date: Wed, 2 Dec 2026 17:52:10 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nh9byu3t
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A9D221F00893;
+	Wed,  2 Dec 2026 17:05:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796231105;
+	bh=72hck0WU1uTbxXzW64CmsPZ+iXRYRNMhmn0CXmp57YE=;
+	h=From:To:Cc:Subject:Date;
+	b=nh9byu3t3kuO6sto8OVu1ZIxksaecZ3T5m1wMGdDiW6xu70vG9CQJuUhg/JZ9QX7x
+	 a4t6nsQh9TAIYbjLQkonvyx8CEP0R3xcTiFi+BvSsx8AO/AQaOGBg6/75ksgI++QiD
+	 E4vJdpsgUrU0pwhlh6LBLiS/4cwhBF6cafLh5Fz9vpcN929Nw/ljqyPO2Rf19VlQ7Z
+	 5TRvBMrFOTL5mzp156mnZu3VNgYStDAQFSRiFdMs1Tq7rWL5GflXTyNxmMDbnHTgHV
+	 kLPbyx5ktxX4UY2Kcy3AGEitkPdQA6y9uthIoCrEofiI0Sifn6/YQpq7AmA/I/fVgy
+	 KOQ3dpQifdbPw==
+From: Joel Fernandes <jfern@kernel.org>
+To: linux-kernel@vger.kernel.org,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Shuah Khan <shuah@kernel.org>
+Cc: Joel Fernandes <jfern@kernel.org>,
+	rcu@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH] rcutorture: Run TREE03 priority-boost and forward-progress tests separately
+Date: Wed,  2 Dec 2026 12:04:45 -0500
+Message-ID: <20261202170448.2675647-1-jfern@kernel.org>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -62,57 +63,90 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] selftests: drv-net: pause: ensure the link partner
- sees the link when probed
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
- Eric Dumazet <edumazet@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Russell King <linux@armlinux.org.uk>, Shuah Khan
- <skhan@linuxfoundation.org>, Bobby Eshleman <bobbyeshleman@meta.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Breno Leitao <leitao@debian.org>,
- matttbe@kernel.org, thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
- <8c278a5e-588f-4b8e-a89b-2dfcafef2e64@lunn.ch>
- <10030baf-4e67-43df-b7bf-f3471c5c96a8@bootlin.com>
- <de504369-b7b4-4713-b553-7d4c5eec0809@lunn.ch>
- <c0004932-913b-4f6a-8de2-17661ca03f3e@bootlin.com>
- <c432fb2c-e551-4a31-bd73-ae59410d9ed8@lunn.ch>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <c432fb2c-e551-4a31-bd73-ae59410d9ed8@lunn.ch>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Hi,
+The priority-boost test holds a reader in an RCU read-side critical section for
+up to test_boost_reader_ms of CPU time, which can hold a grace period open for
+seconds. This interferes with RCU's forward progress testing causing OOM
+errors.
 
-On 11/29/26 22:16, Andrew Lunn wrote:
->> True that's a good idea, I could actually wire that up for the CI,
->> I have one such setup I can use with dwmac-socfpga + PCS lynx,
->> and I have some PCIe SFP cards that should support 1000BaseX, I'd
->> say this is a valuable test case to add.
-> 
-> Cool. That would be great.
-> 
-> There are also some PCS refactoring patches flying around it would be
-> good to have some basic regression testing on. As Russell always
-> complained, stmmac has an odd integration of PCS, so if anything is
-> going to break it is likely to be stmmac.
+This commit therefore runs TREE03 with only priority-boost testing by setting
+rcutorture.fwd_progress=0, and add TREE11, a copy of TREE03 with only
+forward-progress testing, by setting rcutorture.test_boost=0.  Add TREE11 to
+CFLIST so that both are run by default.  This costs one additional scenario
+however it prevents modifying new and existing tests which lowers risk of test
+regression.
 
-It's been running this for a few days, already some interesting findings...
+Signed-off-by: Joel Fernandes <jfern@kernel.org>
+---
+ .../selftests/rcutorture/configs/rcu/CFLIST    |  1 +
+ .../rcutorture/configs/rcu/TREE03.boot         |  1 +
+ .../selftests/rcutorture/configs/rcu/TREE11    | 18 ++++++++++++++++++
+ .../rcutorture/configs/rcu/TREE11.boot         |  9 +++++++++
+ 4 files changed, 29 insertions(+)
+ create mode 100644 tools/testing/selftests/rcutorture/configs/rcu/TREE11
+ create mode 100644 tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
 
-As you guessed, the autoneg is very fast in the fiber case, a few
-milliseconds and it seems the Lynx PCS version we have on Socfpga
-doesn't latch the link-down as it's supposed to, so we miss the
-link flap in the selftest. I need to dig deeper into that.
+diff --git a/tools/testing/selftests/rcutorture/configs/rcu/CFLIST b/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
+index 98b6175e5aa0..44a3d6e24d8e 100644
+--- a/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
++++ b/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
+@@ -1,6 +1,7 @@
+ TREE01
+ TREE02
+ TREE03
++TREE11
+ TREE04
+ TREE05
+ TREE07
+diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot b/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
+index 90318591dae2..0c2c8beba4cd 100644
+--- a/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
++++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
+@@ -6,3 +6,4 @@ rcutree.kthread_prio=2
+ threadirqs
+ rcutree.use_softirq=0
+ rcutorture.preempt_duration=10
++rcutorture.fwd_progress=0
+diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE11 b/tools/testing/selftests/rcutorture/configs/rcu/TREE11
+new file mode 100644
+index 000000000000..2dc31b16e506
+--- /dev/null
++++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE11
+@@ -0,0 +1,18 @@
++CONFIG_SMP=y
++CONFIG_NR_CPUS=16
++CONFIG_PREEMPT_NONE=n
++CONFIG_PREEMPT_VOLUNTARY=n
++CONFIG_PREEMPT=y
++#CHECK#CONFIG_PREEMPT_RCU=y
++CONFIG_HZ_PERIODIC=y
++CONFIG_NO_HZ_IDLE=n
++CONFIG_NO_HZ_FULL=n
++CONFIG_RCU_TRACE=y
++CONFIG_HOTPLUG_CPU=y
++CONFIG_RCU_FANOUT=2
++CONFIG_RCU_FANOUT_LEAF=2
++CONFIG_RCU_NOCB_CPU=n
++CONFIG_DEBUG_LOCK_ALLOC=n
++CONFIG_RCU_BOOST=y
++CONFIG_DEBUG_OBJECTS_RCU_HEAD=n
++CONFIG_RCU_EXPERT=y
+diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot b/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
+new file mode 100644
+index 000000000000..fcb164650a22
+--- /dev/null
++++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
+@@ -0,0 +1,9 @@
++rcutorture.onoff_interval=200 rcutorture.onoff_holdoff=30
++rcutree.gp_preinit_delay=12
++rcutree.gp_init_delay=3
++rcutree.gp_cleanup_delay=3
++rcutree.kthread_prio=2
++threadirqs
++rcutree.use_softirq=0
++rcutorture.preempt_duration=10
++rcutorture.test_boost=0
+-- 
+2.54.0
 
-And also, the peer is an intel card using ixgbe, and the drivers suffers
-from the same flow-control oddities as IGB (bad advertising, support and
-autoneg handling)...
-
-I'll send all these fixes, then let the runner be part of the CI :)
-
-Maxime
