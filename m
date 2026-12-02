@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.64.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.64.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235964;
-	b=OWxsJ5XN354TVaUOwZierIISkZlWt9uPBmQhTi5a667J07KQO2lZ6lYCULdK0n83R/af
-	 Uwrid9as40g9hdiQnV3lQSAQgzVeb2Uj6JpjDbXytTaN9nIf2+ViB8IcvMfM0SS1WZ/Ib
-	 Fe31FlG8+dGmK+bAj35uzGqjQWyUdY2WfU2/rr3pzhWG11l843lJxB0W5YCdjLe3KWF4f
-	 URLswZ/Xim7NVIstzVrKAOTITJpA0t0Y8iMq7z3C0gh9P1ntVZ0pDC8cAQG+a/wZ1ctFn
-	 hHG4m+IHfUWjGQ53btud2nuMOskCB7TfuXSq8/PiqDyRIiUBmeikLULZEkNTG8mV8vg==
+	t=1796235967;
+	b=xypMtuLyBNqMGmEQW3H9k1qRpZL1gf2fVM+5VQ1x5og1OScn9qn5ku4Hz2wVDjLtfteQ
+	 jngNeQrh66k7LC5BzaBpCx8QRJafPYcDG/MdyPepnrCPtonnQwoufgpLJV5+STxiu3cj1
+	 7uOABo63DLhZozq8KpskFetfNf/nWgTxLt8W7ITMRKaR+72LzJimnuExDrtRzwEo9FXR7
+	 pNrwQST4Jv66If7eSXFrYnrNPujBfu4q2ss8fvKQwCpn0p5dEVM6P/rNgA4R2eGwfakGA
+	 RSJ39OSJlqul2+k4tkvTC85u4/bn8L2/ntlWoIAPo03acrE1PIHx/N1pIgrleKXBaGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235964;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235967;
 	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
 	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-JNJ;
-	bh=c2o7qRIp3crLNSH436zVkF0wyJp3sPh3JksaOJOjtxc=;
-	b=fYaxTrLperqu2lJvWvuVxbpu0al4Q0NxTJBdE3FDNYNUs0v0aC/GhxUwTzWGIUasOFEF
-	 eFtpR4bKaiD3S4SCd1wjVFCMenbFcQjVjdvIJtaHqf6IZQRSeUzp7+8NYFowpCmt88q4b
-	 vWcf6IWjKi8yIZ8pZT72+j9JJe7tEMAkEb94KTeQ3qhsCcatJLgQHM+37MHMxi0mxayTX
-	 tTKunwAOoBJwKd7vI8QCS7SQlKnlbXUZ8z8NrMnKgj6v/0gMlpub94Eaq8TzQEXrCHkg+
-	 K5MM0FLV4SWfILUSAWoEdrIHuOH09GIKPMX7jlcC3Ep8Lei7bgEbaFQMVqn7FznOTnA==
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=yrH2a1AC9hy0BgAgfYTvqJ3zER5hdDdhfluxKUO91hc=;
+	b=dIGffnVrqnyNSayo1XE3FcKqYvFPKx7Fh5qIr10+sYfUDsz/gKtHAiQw5pOKYiSQdjYi
+	 O5RhKY95iT5znq7zLXHAsLAuALf0W9ilD52iTzDKOCaOmDPSiUM1qxp3ugR0rdOtexpcZ
+	 xchQ/RTk7hNjs9SQcgL9fYksvFer95Eogq/PCg6181RrDnty/0NHJb30+By11S2tlGe9B
+	 oaDPef/JHIj9p5gD8mOAEnq2jAAdV9WTQ/gPFgeFsDFJqLcLnDDxj0mpq57K5fJw6w1Ln
+	 QOajbNAbZxEcKzS1w9OAgkqzgfI2p1ZbevjfwzeSyM5dzf6yWqY9I2WFDU/fCFR67bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=verdict.gg;
 	spf=pass smtp.mailfrom=verdict.gg;
-	dkim=pass header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=0NPkUGFY;
-	arc=none smtp.remote-ip=57.103.64.99
-Received: from outbound.pv.icloud.com (pv-2001j-snip4-6.eps.apple.com [57.103.64.99])
+	dkim=pass header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=za16fxzH;
+	arc=none smtp.remote-ip=57.103.64.57
+Received: from outbound.pv.icloud.com (pv-2001f-snip4-4.eps.apple.com [57.103.64.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA4B606A332
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 18:26:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECA4B606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E63606A686
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 18:26:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90E63606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verdict.gg
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verdict.gg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=0NPkUGFY
+	dkim=pass (2048-bit key, unprotected) header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=za16fxzH
 Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-6 (Postfix) with ESMTPS id 560E018000FD;
-	Wed, 02 Dec 2026 18:26:00 +0000 (UTC)
-X-ICL-RepId: 01a23801-9fb3-781f-a991-3d19f5681d0d
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verdict.gg; s=sig1; t=1796235963; x=1827771963; bh=c2o7qRIp3crLNSH436zVkF0wyJp3sPh3JksaOJOjtxc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=0NPkUGFYqlctUDkcf+xYLykiJOVKCsG8RdhQdbkDGvA4c2tE/LhW7/t168Yz+ckKJIr58FlLLXUupM0S5nmHyfBkEQDCfi3KhSWiy3CP+SivzSl5bfpjxDH4O7V0NfbaCt7+1LIWTmjAF8hyxfo4gRu8Ksqhbf26VBfLXWQg9AsfEftqa1T0nWblhWcz/LBj/fIFd16woNQj1AjevU8rx8/YbVPrQd7mttezpneDhDoxLvC/yvZ+gaIr0ZfY1Pi6FR27ZQYDBEu5HZCYDJMsSQE6DEkaOJHIalqt1/7woATKRy7ahZ2F8rA9izklL7oJ61sgftoYFBu8n+oyYF7nUA==
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-6 (Postfix) with ESMTPS id 61A9418007A8;
+	Wed, 02 Dec 2026 18:26:03 +0000 (UTC)
+X-ICL-RepId: 01a23801-ab86-7aca-bd3f-bcf0b9f4d61d
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verdict.gg; s=sig1; t=1796235966; x=1827771966; bh=yrH2a1AC9hy0BgAgfYTvqJ3zER5hdDdhfluxKUO91hc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=za16fxzH6ll60ppNaChQoQiQISxoIo7BkHoEJ8mAWT2weoOe3X2TPJ4MdT7uGOuUQsm2QnAvuuupkf3BCpyxiLjxsbFe8Abvwm+b22yiWIK4qUJFG3yqvascPs528sgrEx+B6UuDpqMK4JdorgfeDTUwp83zlxI9ImUfp3iUrSeUv2T+QOlnG4xiNMPzuJ9lPl9+aes8Slm+EBU7c5dAZ506rEseiKI6kMatHBNzgFEAjlSOftQ2+hci+BSG6dE5r27fph/sr8ioj2RXZA3n8wh5fp1pCSGb4Iyc0jm0F/ShVwMoti1FRzv9paQdfQ45u2n8Q5cCjZw7VLCACtWmUA==
 mail-alias-created-date: 1621344842221
 Received: from DelNac.mail.msk (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-6 (Postfix) with ESMTPSA id 3151418000F9;
-	Wed, 02 Dec 2026 18:25:57 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-6 (Postfix) with ESMTPSA id E182418000E5;
+	Wed, 02 Dec 2026 18:25:59 +0000 (UTC)
 From: Vladimir Vdovin <deliran@verdict.gg>
 To: David Ahern <dsahern@kernel.org>,
 	Ido Schimmel <idosch@nvidia.com>,
@@ -58,9 +58,9 @@ To: David Ahern <dsahern@kernel.org>,
 Cc: netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Vladimir Vdovin <deliran@verdict.gg>
-Subject: [PATCH net-next v5 1/2] ipv6: Cache pmtu for all paths of a multipath route
-Date: Wed,  2 Dec 2026 21:25:44 +0300
-Message-ID: <20261202182545.19656-2-deliran@verdict.gg>
+Subject: [PATCH net-next v5 2/2] selftests: net: pmtu: Add IPv6 multipath tests
+Date: Wed,  2 Dec 2026 21:25:45 +0300
+Message-ID: <20261202182545.19656-3-deliran@verdict.gg>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261202182545.19656-1-deliran@verdict.gg>
 References: <20261202182545.19656-1-deliran@verdict.gg>
@@ -74,221 +74,416 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3MyBTYWx0ZWRfXxv85WMbOD73G
- nmi3YhC2efkrTEOq6fRTCg2w1JDB8RVDiTIkb8Q5wFIrNI3l0anY4JcNWvSoEBJh58l738syyvx
- mtLvxSh3z4bZZA0kWDyezzBxDvOmPO8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3MyBTYWx0ZWRfXwxzxBkNbQOBZ
- 4Dd8aot2bLeZrDdMc7IL4PfdAOCmJp0orcMsscBDi/uA4RPZSvG2qSZJvClKQ9Vw54MUZbQ0pQP
- pm4ekDRDPyErW8D2G3kevYKpSqMvM5poCxi4Zk4NNj/QWP5A+SK24VN4zHE+ydmzCtgc8wK2NHO
- yXPIDSBK1sC7xbz8A6uN+F0FfFk8NyphZL4dB8bImPLy24FSdbpoIiL0/6y6i+rqX9+WR/fD07Q
- gBKSB5Mj8Dyy3xelg6tzUWt98T+G11nS6MaRR/g6gAvQEMOduHxNTBqX7UZrOvKr4jEE742+NiH
- bnUhmK6giAAYOLI2OaEPBcRnJCVjzCsDYGD00zEMkUJLr3eEO4QFvIvxUds3mM=
-X-Authority-Info-Out: v=2.4 cv=U5YHnuru c=1 sm=1 tr=0 ts=6b1062b9
+X-Proofpoint-GUID: kYE8wk4aMY5icL_Q7zMoRTKqGG9Xi4gN
+X-Proofpoint-ORIG-GUID: kYE8wk4aMY5icL_Q7zMoRTKqGG9Xi4gN
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3MyBTYWx0ZWRfX8os9DZE2s4Zq
+ ToPJ10D1bY0/oYmsBrr/OMqv886B2KjvC3Ill0uZJWgiOVuDCf5EE8E215jx4XHTkZEZ3MEqx+D
+ xnf+JILT49ZbopAuVuln5yPKSmU4+ok=
+X-Authority-Info-Out: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b1062bd
  cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
  a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=51JdnUhQRHFq8RItG6ly:22 a=fpMW3eChgMEhEGMGJwAh:22 a=VwQbUJbxAAAA:8
- a=XuCESdDg4mD5o7_sOK0A:9
-X-Proofpoint-GUID: iTlJ7eczPS44p7D3SVW7ebea7nV7vpjn
-X-Proofpoint-ORIG-GUID: iTlJ7eczPS44p7D3SVW7ebea7nV7vpjn
-X-JNJ: AAAAAAABhDE0hGN2z7Xl+EjPpVxNF9NSgceC58GRdBxn8J73RgR6T2Ira8gcmFDLjep8Li
- mb2yJv6H+eoVBOh7ndUDfoLLYARgeqnjz/BxBw68bKA0rbviROPVO+gzVuNmKs+stuIoUJ
- 8ZF7fS7C6lO3IN73DsSqOoAAOyFCJH9FALXWrMdWs/GNoBI8dqAulSCVeVeyyqIqD8QYk+
- 8pSG7/IXFJgZk4OZYGKPwszZoVexxeSK0ly3uvXEhNuMaPPN3YF3Vtm9iVJCsErLRpFqDs
- elJNlEOmKvVe3dRVDxFSGnPyD3ow6iA4DGxzntNy9Viac+q8ZkSKWPcIjsGFXJWWk4Sp2h
- nwwt43FkN979SctzaLXBatZZYyYPOrDdtXxuur0IxhhAuldbEc9R/mb6SUU27t0+wO6OGc
- D6UyKGjvxi7378MgzRyXwlEP0CylJU3IxiB+UCGTzfT66HKbB9QVpwXanpIxR4wQM0xcEp
- jWa5YRaPt90nyeE+KS6Y/FbBPT8uv6E4KRqYaMEitlp2+J7U43V/t974Uk3xxJiIv33b17
- wfpRjBaW5PC4WpgxN8W7DSMFaf8zfjnkRqZz+YN5ub/RJsSuUTVoDt0LqWkJjUGxyz7nxS
- KyIAXA1gPKrSFaiS365MOgANGMcOln91JRvcvPKAA7n4RJMu0bVM8H+a32iFXpj79BeFYx
- L6Z9eGHT/yOb3CiOAfpyG0xuE5JGQTDFfbn4L3NOVRG/33TcojusfwDEW2rTXU7D87fqpx
- RLisy1wqBveuv6H+W26i8e5ZdgXaB5Bv1I2N/4OPirk6fLSsYWHMJi1IPreK2ld6Nxof7Z
- e5ZSA9OVxh5nZoFbbKginN8gbi4K++FI6WMF7So=
+ a=FseGFa0Ubrda8wqeEFuV:22 a=LsmjfFaKHZ60jPCTNvPr:22 a=Yl5iA8-PW_Y7gXrYGfMA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3MyBTYWx0ZWRfX9OWwAT+W+qTk
+ IBYPLRDapkVz3PFENkt2vfJDBegyS5rToDyR/WUL31tnYMXUsh94KIDwOZKI4upF91iiRJrCf+6
+ tIefe4Z0rec7PROEE6pdCsaqF/bbFzFWKLGAJX9XZEkWjYEhpttNU+K8PSXB6DkuhgN+2s1+MNE
+ nATVFfFqh5PLgD5U1EIxiZ70zKgbF6WS0LMN7sNM6Su8i32x4aWZSV/BAJTX9fCVVTUS+BTxvqf
+ frCG8RnIksczPcJN8ZwUDc0aiQ4oFElGwMNDhOhP7NDB2o+d6KOhN7YYKWFmU/rwUTYeHqo/fnj
+ Q705x7xOPdK5rckZsWSD+cLeXvn0/o3WUt/muVTZoaER8LnU2LWvuKU37u1vM4=
+X-JNJ: AAAAAAABmhHg7Iswbr2+YgzpTRaXK6mm3EKcNy/M61lM4pALXKSN724gKNXiXk/ab9fD0l
+ QB1ck/D/rpm5Z+SZgseOCpBqFtSIjG7TmYK8DHUUsMZwU4Z1OjiefNLvIuL54bd6SifT6r
+ 1pN68PIK3PnlMbIE/j3JjWKZ7JWiNiS6cuKPLEOwQpT+bfFtG5c46a8DPt7yb+Lj4cIkYQ
+ rMyaqfegkSFr2HTh1i8j8ADq9xrjr4lRiwXWgyXLAebGYRGZXm3IBd5o2R/ihPjpBaF+gY
+ PUVD9dj8tWywac9Oob8uvDXV1MSB4imc0tvcQ6kqlyITIw+OaSeCPI1wWP6kxW7yEAobds
+ HB8h4a/3ILbYtQGADck8uMdIJn0C7IoFNJnMp+oHlToOyTMGa7V8KA0dDzssRni9qbLNUz
+ GyY2FAp1Eu1VSH8SGnyofUZtSFV6Mp7TETP0/cdlzIYLI7RtlUVNlmQekcuxTrn/2UviWE
+ aTFnB23sG3opPIOm1xob2kU3OBFquGbhbGjRKMxwvWtppOGwuXMpqB3EWP9ZJCWFt3VHwA
+ uE1lr5UwURHFcoi9p4W3S5TXkQZQYi/1MAmNXM5vYFXW46lkkDicLoDEZp6sChw0pCyqhk
+ YT8QeJa7D4H1ptPUZOUMC6TdaCc+EqRYuwTZ52ZUT1WwI2YZzeHkq46lzGKY16qGUh5etO
+ TV86HcdHW3yZZlpu/R1TRdQHAgyMgjOW9obnN8VO16LLGQgTdAg8UBO9MxNfg8cWQfePRE
+ wgklH9qyrUUYSJjDRYke0Jwc6uJyjqVh0H0qNuUsPMQxYehdqk8Bk1osb8CJ3hI4Q49Mov
+ U3Ny5lydE/9Xl2SZCEP9WzWfBBwWrNI6n8Fdc3pfkw==
 
-When IPv6 receives a Packet Too Big, the route lookup can select a
-different nexthop from the one the original packet used. The lookup can
-be constrained by the incoming interface. For an unbound socket, the
-lookup can hash the flow without its protocol or ports. If the exception
-lands on the wrong path, the sender keeps using the old PMTU and
-oversized packets continue to be dropped.
+Share the IPv4 multipath PMTU tests with IPv6. With an MTU of 1500
+behind both routers, check that one oversized ping creates a PMTU
+exception of 1500 on both paths.
 
-Update the PMTU on each path of the multipath route, as IPv4 does since
-commit 7d3f3b4367f3 ("net: ipv4: Cache pmtu for all packet paths if
-multipath enabled"). Compare the reported MTU with the MTU in use on
-each path. If it is lower, update the existing exception in place to
-preserve any gateway learned from a redirect, or create an exception if
-none exists. One Packet Too Big can thus create up to one exception per
-path.
+For the asymmetric case, use IPv6 flow labels to send one ping through
+each router. R1 reports an MTU of 1400. Only the path through R1 should
+cache that value because the link from the host to R2 has an MTU of
+1350. R2 then reports an MTU of 1300, which both paths should cache.
 
-For legacy multipath routes, skip siblings that are no longer in the
-FIB. For routes that use nexthop objects, check for a blackhole as each
-nexthop is visited. A concurrent replacement can install a blackhole
-after the route lookup.
+Use ICMP datagram sockets for ping. With a raw socket, rawv6_err() can
+process the same Packet Too Big a second time. Its lookup can select the
+other path and make the test pass without the fix.
 
-Link: https://lore.kernel.org/netdev/ad29493c-9e48-4a94-b327-e47af3a9d137@kernel.org/
+Without the preceding fix, both IPv6 tests fail with legacy nexthops and
+with nexthop objects.
+
 Signed-off-by: Vladimir Vdovin <deliran@verdict.gg>
 ---
- net/ipv6/route.c | 122 +++++++++++++++++++++++++++++++++--------------
- 1 file changed, 87 insertions(+), 35 deletions(-)
+ tools/testing/selftests/net/pmtu.sh | 253 +++++++++++++++++++++-------
+ 1 file changed, 194 insertions(+), 59 deletions(-)
 
-diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index df843178e5ec..cd3672287afe 100644
---- a/net/ipv6/route.c
-+++ b/net/ipv6/route.c
-@@ -2917,12 +2917,63 @@ static bool rt6_cache_allowed_for_pmtu(const struct rt6_info *rt)
- 		(rt->rt6i_flags & RTF_PCPU || rcu_access_pointer(rt->from));
+diff --git a/tools/testing/selftests/net/pmtu.sh b/tools/testing/selftests/net/pmtu.sh
+index a5d602a453c9..9403e87ee608 100755
+--- a/tools/testing/selftests/net/pmtu.sh
++++ b/tools/testing/selftests/net/pmtu.sh
+@@ -204,12 +204,18 @@
+ #	addresses have multipath routes to each other, b_r1 mtu = 1500.
+ #	Check that PMTU exceptions are created for both paths.
+ #
++# - pmtu_ipv6_mp_exceptions
++#	Same as above but with IPv6
++#
+ # - pmtu_ipv4_mp_asym_exceptions
+ #	Same topology as pmtu_ipv4_mp_exceptions, with b_r1 mtu = 1400,
+ #	a_r2 mtu = 1350 and b_r2 mtu = 1300. Pick a flow through each router
+ #	and check that a Fragmentation Needed from R1 creates a PMTU
+ #	exception on the path via R1 only, as the path via R2 can't carry
+ #	1400, then that a flow through R2 lowers the PMTU of both paths
++#
++# - pmtu_ipv6_mp_asym_exceptions
++#	Same as above but with IPv6
+ 
+ source lib.sh
+ 
+@@ -280,7 +286,9 @@ tests="
+ 	pmtu_ipv4_route_change		ipv4: PMTU exception w/route replace	1
+ 	pmtu_ipv6_route_change		ipv6: PMTU exception w/route replace	1
+ 	pmtu_ipv4_mp_exceptions		ipv4: PMTU multipath nh exceptions	1
+-	pmtu_ipv4_mp_asym_exceptions	ipv4: PMTU multipath exceptions, asym MTU	1"
++	pmtu_ipv6_mp_exceptions		ipv6: PMTU multipath nh exceptions	1
++	pmtu_ipv4_mp_asym_exceptions	ipv4: PMTU multipath exceptions, asym MTU	1
++	pmtu_ipv6_mp_asym_exceptions	ipv6: PMTU multipath exceptions, asym MTU	1"
+ 
+ # Addressing and routing for tests with routers: four network segments, with
+ # index SEGMENT between 1 and 4, a common prefix (PREFIX4 or PREFIX6) and an
+@@ -361,6 +369,9 @@ host4_a_addr="192.168.99.99"
+ host4_a_net="192.168.97"
+ host4_b_addr="192.168.88.88"
+ 
++host6_a_addr="fc00:1000::a"
++host6_b_addr="fc00:1001::b"
++
+ dummy6_0_prefix="fc00:1000::"
+ dummy6_1_prefix="fc00:1001::"
+ dummy6_mask="64"
+@@ -1003,49 +1014,119 @@ setup_ovs_bridge() {
  }
  
-+struct rt6_pmtu_arg {
-+	struct fib6_result	res;
-+	const struct in6_addr	*daddr;
-+	const struct in6_addr	*saddr;
-+	u32			mtu;
-+};
-+
-+static int rt6_nh_update_pmtu(struct fib6_nh *nh, void *_arg)
-+{
-+	struct rt6_pmtu_arg *arg = _arg;
-+	struct fib6_result *res = &arg->res;
-+	struct rt6_info *rt;
-+
-+	res->nh = nh;
-+	rt = rt6_find_cached_rt(res, arg->daddr, arg->saddr);
-+	if (rt) {
-+		/* Keep any gateway learned from a redirect. */
-+		if (arg->mtu < dst6_mtu(&rt->dst)) {
-+			rt6_do_update_pmtu(rt, arg->mtu);
-+			fib6_nh_update_exception(nh, res->f6i->fib6_src.plen,
-+						 rt);
-+		}
-+		return 0;
-+	}
-+
-+	if (arg->mtu >= fib6_mtu(res))
-+		return 0;
-+
-+	rt = ip6_rt_cache_alloc(res, arg->daddr, arg->saddr);
-+	if (rt) {
-+		rt6_do_update_pmtu(rt, arg->mtu);
-+		if (rt6_insert_exception(rt, res))
-+			dst_release_immediate(&rt->dst);
-+	}
-+
-+	return 0;
-+}
-+
-+/* A concurrent replace can install a blackhole after the route lookup.
-+ * Check the nh_info supplied by the iterator before caching an exception.
-+ */
-+static int rt6_nexthop_update_pmtu(struct fib6_nh *nh, void *_arg)
-+{
-+	if (container_of(nh, struct nh_info, fib6_nh)->reject_nh)
-+		return 0;
-+
-+	return rt6_nh_update_pmtu(nh, _arg);
-+}
-+
- static void __ip6_rt_update_pmtu(struct dst_entry *dst, const struct sock *sk,
- 				 const struct ipv6hdr *iph, u32 mtu,
- 				 bool confirm_neigh)
- {
--	const struct in6_addr *daddr, *saddr;
-+	struct rt6_pmtu_arg arg = { .mtu = mtu };
- 	struct rt6_info *rt6 = dst_rt6_info(dst);
-+	const struct in6_addr *daddr, *saddr;
-+	struct fib6_info *f6i, *sibling;
+ setup_multipath_new() {
+-	# Set up host A with multipath routes to host B host4_b_addr
+-	run_cmd ${ns_a} ip addr add ${host4_a_addr} dev lo
+-	run_cmd ${ns_a} ip nexthop add id 401 via ${prefix4}.${a_r1}.2 dev veth_A-R1
+-	run_cmd ${ns_a} ip nexthop add id 402 via ${prefix4}.${a_r2}.2 dev veth_A-R2
+-	run_cmd ${ns_a} ip nexthop add id 403 group 401/402
+-	run_cmd ${ns_a} ip route add ${host4_b_addr} src ${host4_a_addr} nhid 403
++	family=${1}
  
- 	/* Note: do *NOT* check dst_metric_locked(dst, RTAX_MTU)
- 	 * IPv6 pmtu discovery isn't optional, so 'mtu lock' cannot disable it.
-@@ -2945,6 +2996,7 @@ static void __ip6_rt_update_pmtu(struct dst_entry *dst, const struct sock *sk,
- 
- 	if (mtu < IPV6_MIN_MTU)
- 		return;
+-	# Set up host B with multipath routes to host A host4_a_addr
+-	run_cmd ${ns_b} ip addr add ${host4_b_addr} dev lo
+-	run_cmd ${ns_b} ip nexthop add id 401 via ${prefix4}.${b_r1}.2 dev veth_B-R1
+-	run_cmd ${ns_b} ip nexthop add id 402 via ${prefix4}.${b_r2}.2 dev veth_B-R2
+-	run_cmd ${ns_b} ip nexthop add id 403 group 401/402
+-	run_cmd ${ns_b} ip route add ${host4_a_addr} src ${host4_b_addr} nhid 403
++	if [ ${family} -eq 4 ]; then
++		host_a_addr=${host4_a_addr}
++		host_b_addr=${host4_b_addr}
++		nodad=""
++		nh_a_r1=${prefix4}.${a_r1}.2
++		nh_a_r2=${prefix4}.${a_r2}.2
++		nh_b_r1=${prefix4}.${b_r1}.2
++		nh_b_r2=${prefix4}.${b_r2}.2
++	else
++		host_a_addr=${host6_a_addr}
++		host_b_addr=${host6_b_addr}
++		nodad="nodad"
++		nh_a_r1=${prefix6}:${a_r1}::2
++		nh_a_r2=${prefix6}:${a_r2}::2
++		nh_b_r1=${prefix6}:${b_r1}::2
++		nh_b_r2=${prefix6}:${b_r2}::2
++	fi
 +
- 	if (mtu >= dst6_mtu(dst))
- 		return;
- 
-@@ -2953,47 +3005,47 @@ static void __ip6_rt_update_pmtu(struct dst_entry *dst, const struct sock *sk,
- 		/* update rt6_ex->stamp for cache */
- 		if (rt6->rt6i_flags & RTF_CACHE)
- 			rt6_update_exception_stamp_rt(rt6);
--	} else if (daddr) {
--		struct fib6_result res = {};
--		struct rt6_info *nrt6;
--
--		rcu_read_lock();
--		res.f6i = rcu_dereference(rt6->from);
--		if (!res.f6i)
--			goto out_unlock;
-+	}
- 
--		res.fib6_flags = res.f6i->fib6_flags;
--		res.fib6_type = res.f6i->fib6_type;
-+	/* The PTB lookup can select a different path from the original flow. */
-+	if (!daddr)
-+		return;
- 
--		if (res.f6i->nh) {
--			struct fib6_nh_match_arg arg = {
--				.dev = dst_dev_rcu(dst),
--				.gw = &rt6->rt6i_gateway,
--			};
-+	rcu_read_lock();
-+	f6i = rcu_dereference(rt6->from);
-+	/* A route on its way out of the tree takes no exceptions */
-+	if (!f6i || !rcu_access_pointer(f6i->fib6_node))
-+		goto out;
- 
--			nexthop_for_each_fib6_nh(res.f6i->nh,
--						 fib6_nh_find_match, &arg);
-+	arg.daddr = daddr;
-+	arg.saddr = saddr;
-+	arg.res.f6i = f6i;
-+	arg.res.fib6_flags = f6i->fib6_flags;
-+	arg.res.fib6_type = f6i->fib6_type;
- 
--			/* fib6_info uses a nexthop that does not have fib6_nh
--			 * using the dst->dev + gw. Should be impossible.
--			 */
--			if (!arg.match)
--				goto out_unlock;
-+	if (f6i->nh) {
-+		nexthop_for_each_fib6_nh(f6i->nh, rt6_nexthop_update_pmtu,
-+					 &arg);
-+		goto out;
-+	}
- 
--			res.nh = arg.match;
--		} else {
--			res.nh = res.f6i->fib6_nh;
--		}
-+	rt6_nh_update_pmtu(f6i->fib6_nh, &arg);
- 
--		nrt6 = ip6_rt_cache_alloc(&res, daddr, saddr);
--		if (nrt6) {
--			rt6_do_update_pmtu(nrt6, mtu);
--			if (rt6_insert_exception(nrt6, &res))
--				dst_release_immediate(&nrt6->dst);
--		}
--out_unlock:
--		rcu_read_unlock();
-+	/* Stop when f6i leaves the sibling list, the walk would never end.
-+	 * Skip a sibling not in the tree, being added or removed.
-+	 */
-+	list_for_each_entry_rcu(sibling, &f6i->fib6_siblings, fib6_siblings) {
-+		if (!READ_ONCE(f6i->fib6_nsiblings))
-+			break;
-+		if (!rcu_access_pointer(sibling->fib6_node))
-+			continue;
-+		arg.res.f6i = sibling;
-+		arg.res.fib6_flags = sibling->fib6_flags;
-+		arg.res.fib6_type = sibling->fib6_type;
-+		rt6_nh_update_pmtu(sibling->fib6_nh, &arg);
- 	}
-+out:
-+	rcu_read_unlock();
++	# Set up host A with multipath routes to host B host_b_addr
++	run_cmd ${ns_a} ip addr add ${host_a_addr} dev lo ${nodad}
++	run_cmd ${ns_a} ip nexthop add id ${family}01 via ${nh_a_r1} dev veth_A-R1
++	run_cmd ${ns_a} ip nexthop add id ${family}02 via ${nh_a_r2} dev veth_A-R2
++	run_cmd ${ns_a} ip nexthop add id ${family}03 group ${family}01/${family}02
++	run_cmd ${ns_a} ip route add ${host_b_addr} src ${host_a_addr} nhid ${family}03
++
++	# Set up host B with multipath routes to host A host_a_addr
++	run_cmd ${ns_b} ip addr add ${host_b_addr} dev lo ${nodad}
++	run_cmd ${ns_b} ip nexthop add id ${family}01 via ${nh_b_r1} dev veth_B-R1
++	run_cmd ${ns_b} ip nexthop add id ${family}02 via ${nh_b_r2} dev veth_B-R2
++	run_cmd ${ns_b} ip nexthop add id ${family}03 group ${family}01/${family}02
++	run_cmd ${ns_b} ip route add ${host_a_addr} src ${host_b_addr} nhid ${family}03
  }
  
- static void ip6_rt_update_pmtu(struct dst_entry *dst, struct sock *sk,
+ setup_multipath_old() {
+-	# Set up host A with multipath routes to host B host4_b_addr
+-	run_cmd ${ns_a} ip addr add ${host4_a_addr} dev lo
+-	run_cmd ${ns_a} ip route add ${host4_b_addr} \
+-			src ${host4_a_addr} \
+-			nexthop via ${prefix4}.${a_r1}.2 weight 1 \
+-			nexthop via ${prefix4}.${a_r2}.2 weight 1
++	family=${1}
++
++	if [ ${family} -eq 4 ]; then
++		host_a_addr=${host4_a_addr}
++		host_b_addr=${host4_b_addr}
++		nodad=""
++		nh_a_r1=${prefix4}.${a_r1}.2
++		nh_a_r2=${prefix4}.${a_r2}.2
++		nh_b_r1=${prefix4}.${b_r1}.2
++		nh_b_r2=${prefix4}.${b_r2}.2
++	else
++		host_a_addr=${host6_a_addr}
++		host_b_addr=${host6_b_addr}
++		nodad="nodad"
++		nh_a_r1=${prefix6}:${a_r1}::2
++		nh_a_r2=${prefix6}:${a_r2}::2
++		nh_b_r1=${prefix6}:${b_r1}::2
++		nh_b_r2=${prefix6}:${b_r2}::2
++	fi
++
++	# Set up host A with multipath routes to host B host_b_addr
++	run_cmd ${ns_a} ip addr add ${host_a_addr} dev lo ${nodad}
++	run_cmd ${ns_a} ip route add ${host_b_addr} \
++			src ${host_a_addr} \
++			nexthop via ${nh_a_r1} weight 1 \
++			nexthop via ${nh_a_r2} weight 1
+ 
+-	# Set up host B with multipath routes to host A host4_a_addr
+-	run_cmd ${ns_b} ip addr add ${host4_b_addr} dev lo
+-	run_cmd ${ns_b} ip route add ${host4_a_addr} \
+-			src ${host4_b_addr} \
+-			nexthop via ${prefix4}.${b_r1}.2 weight 1 \
+-			nexthop via ${prefix4}.${b_r2}.2 weight 1
++	# Set up host B with multipath routes to host A host_a_addr
++	run_cmd ${ns_b} ip addr add ${host_b_addr} dev lo ${nodad}
++	run_cmd ${ns_b} ip route add ${host_a_addr} \
++			src ${host_b_addr} \
++			nexthop via ${nh_b_r1} weight 1 \
++			nexthop via ${nh_b_r2} weight 1
+ }
+ 
++
+ setup_multipath() {
++	family="$1"
++
++	if [ ${family} -eq 4 ]; then
++		host_a_addr=${host4_a_addr}
++		host_b_addr=${host4_b_addr}
++		nh_r1_a=${prefix4}.${a_r1}.1
++		nh_r1_b=${prefix4}.${b_r1}.1
++		nh_r2_a=${prefix4}.${a_r2}.1
++		nh_r2_b=${prefix4}.${b_r2}.1
++	else
++		host_a_addr=${host6_a_addr}
++		host_b_addr=${host6_b_addr}
++		nh_r1_a=${prefix6}:${a_r1}::1
++		nh_r1_b=${prefix6}:${b_r1}::1
++		nh_r2_a=${prefix6}:${a_r2}::1
++		nh_r2_b=${prefix6}:${b_r2}::1
++	fi
++
+ 	if [ "$USE_NH" = "yes" ]; then
+-		setup_multipath_new
++		setup_multipath_new ${family}
+ 	else
+-		setup_multipath_old
++		setup_multipath_old ${family}
+ 	fi
+ 
+ 	# Set up routers with routes to dummies
+-	run_cmd ${ns_r1} ip route add ${host4_a_addr} via ${prefix4}.${a_r1}.1
+-	run_cmd ${ns_r2} ip route add ${host4_a_addr} via ${prefix4}.${a_r2}.1
+-	run_cmd ${ns_r1} ip route add ${host4_b_addr} via ${prefix4}.${b_r1}.1
+-	run_cmd ${ns_r2} ip route add ${host4_b_addr} via ${prefix4}.${b_r2}.1
++	run_cmd ${ns_r1} ip route add ${host_a_addr} via ${nh_r1_a}
++	run_cmd ${ns_r2} ip route add ${host_a_addr} via ${nh_r2_a}
++	run_cmd ${ns_r1} ip route add ${host_b_addr} via ${nh_r1_b}
++	run_cmd ${ns_r2} ip route add ${host_b_addr} via ${nh_r2_b}
++
++	# Let ping use ICMPv6 datagram sockets to avoid handling a PTB twice.
++	${ns_a} sysctl -q -w net.ipv4.ping_group_range="0 2147483647"
++}
++
++setup_multipath4() {
++	setup_multipath 4
++}
++
++setup_multipath6() {
++	setup_multipath 6
+ }
+ 
+ setup() {
+@@ -2386,8 +2467,18 @@ test_pmtu_ipv6_route_change() {
+ 	test_pmtu_ipvX_route_change 6
+ }
+ 
+-test_pmtu_ipv4_mp_exceptions() {
+-	setup namespaces routing multipath || return $ksft_skip
++test_pmtu_ipvX_mp_exceptions() {
++	family=${1}
++
++	if [ ${family} -eq 4 ]; then
++		ping=ping
++		dst="${host4_b_addr}"
++	else
++		ping=${ping6}
++		dst="${host6_b_addr}"
++	fi
++
++	setup namespaces routing multipath${family} || return $ksft_skip
+ 
+ 	trace "${ns_a}"  veth_A-R1    "${ns_r1}" veth_R1-A \
+ 	      "${ns_r1}" veth_R1-B    "${ns_b}"  veth_B-R1 \
+@@ -2406,44 +2497,69 @@ test_pmtu_ipv4_mp_exceptions() {
+ 	mtu "${ns_b}"  veth_B-R2 1500
+ 
+ 	# Ping and expect two nexthop exceptions for two routes
+-	run_cmd ${ns_a} ping -q -M want -i 0.1 -c 1 -s 1800 "${host4_b_addr}"
++	run_cmd ${ns_a} ${ping} -q -M want -i 0.1 -c 1 -s 1800 "${dst}"
+ 
+ 	# Check that exceptions have been created with the correct PMTU
+-	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R1)"
+-	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R2)"
++	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R1)"
++	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R2)"
+ 
+ 	check_pmtu_value "1500" "${pmtu_a_R1}" "exceeding MTU (veth_A-R1)" || return 1
+ 	check_pmtu_value "1500" "${pmtu_a_R2}" "exceeding MTU (veth_A-R2)" || return 1
+ }
+ 
+-# Pick a source address out of ${host4_a_net} for a flow from host A to
+-# ${1} through ${2}: the IPv4 multipath hash covers addresses only by
+-# default
++test_pmtu_ipv4_mp_exceptions() {
++	test_pmtu_ipvX_mp_exceptions 4
++}
++
++# Pick an IPv4 source address or an IPv6 flow label for a flow from host A
++# to ${2} through ${3}. Both ip and ping take the flow label in hex.
+ mp_flow_via() {
+-	dst="${1}"
+-	oif="${2}"
++	family="${1}"
++	dst="${2}"
++	oif="${3}"
+ 
+ 	for i in $(seq 1 32); do
+-		flow="${host4_a_net}.${i}"
+-		${ns_a} ip route get ${dst} from ${flow} |
++		if [ ${family} -eq 4 ]; then
++			flow="${host4_a_net}.${i}"
++			lookup="from ${flow}"
++		else
++			flow="$(printf "0x%x" ${i})"
++			lookup="from ${host6_a_addr} ipproto 58 flowlabel ${flow}"
++		fi
++		${ns_a} ip route get ${dst} ${lookup} |
+ 			grep -q " dev ${oif} " && echo "${flow}" && return
+ 	done
+ 
+ 	return 1
+ }
+ 
+-test_pmtu_ipv4_mp_asym_exceptions() {
+-	setup namespaces routing multipath || return $ksft_skip
++test_pmtu_ipvX_mp_asym_exceptions() {
++	family=${1}
++
++	if [ ${family} -eq 4 ]; then
++		ping=ping
++		dst="${host4_b_addr}"
++	else
++		ping=${ping6}
++		dst="${host6_b_addr}"
++	fi
++
++	setup namespaces routing multipath${family} || return $ksft_skip
+ 
+ 	trace "${ns_a}"  veth_A-R1    "${ns_r1}" veth_R1-A \
+ 	      "${ns_r1}" veth_R1-B    "${ns_b}"  veth_B-R1 \
+ 	      "${ns_a}"  veth_A-R2    "${ns_r2}" veth_R2-A \
+ 	      "${ns_r2}" veth_R2-B    "${ns_b}"  veth_B-R2
+ 
+-	# Source addresses for mp_flow_via(), with routes back to them
+-	run_cmd ${ns_a} ip route add local ${host4_a_net}.0/24 dev lo
+-	run_cmd ${ns_r1} ip route add ${host4_a_net}.0/24 via ${prefix4}.${a_r1}.1
+-	run_cmd ${ns_r2} ip route add ${host4_a_net}.0/24 via ${prefix4}.${a_r2}.1
++	if [ ${family} -eq 4 ]; then
++		# Source addresses for mp_flow_via(), with routes back to them
++		run_cmd ${ns_a} ip route add local ${host4_a_net}.0/24 dev lo
++		run_cmd ${ns_r1} ip route add ${host4_a_net}.0/24 via ${prefix4}.${a_r1}.1
++		run_cmd ${ns_r2} ip route add ${host4_a_net}.0/24 via ${prefix4}.${a_r2}.1
++	else
++		${ns_a} ip route get ${dst} ipproto 58 flowlabel 0x1 >/dev/null 2>&1 || {
++			err "  ip route get flowlabel not supported"; return $ksft_skip; }
++	fi
+ 
+ 	# Set up initial MTU values: 1400 behind R1, 1350 to R2, 1300 behind R2
+ 	mtu "${ns_a}"  veth_A-R1 2000
+@@ -2456,29 +2572,48 @@ test_pmtu_ipv4_mp_asym_exceptions() {
+ 	mtu "${ns_r2}" veth_R2-B 1300
+ 	mtu "${ns_b}"  veth_B-R2 1300
+ 
+-	flow_r1="$(mp_flow_via ${host4_b_addr} veth_A-R1)" || {
++	flow_r1="$(mp_flow_via ${family} ${dst} veth_A-R1)" || {
+ 		err "  no flow through veth_A-R1 found"; return 1; }
+-	flow_r2="$(mp_flow_via ${host4_b_addr} veth_A-R2)" || {
++	flow_r2="$(mp_flow_via ${family} ${dst} veth_A-R2)" || {
+ 		err "  no flow through veth_A-R2 found"; return 1; }
++	if [ ${family} -eq 4 ]; then
++		ping_r1="${ping} -I ${flow_r1}"
++		ping_r2="${ping} -I ${flow_r2}"
++	else
++		ping_r1="${ping} -I ${host6_a_addr} -F ${flow_r1}"
++		ping_r2="${ping} -I ${host6_a_addr} -F ${flow_r2}"
++	fi
+ 
+-	# A Fragmentation Needed from R1 is cached on the path via R1, not on
+-	# the path via R2, whose link can't carry 1400
+-	run_cmd ${ns_a} ping -I ${flow_r1} -q -M want -i 0.1 -c 1 -s 1800 "${host4_b_addr}"
++	# The error from R1 is cached on the path via R1, not on the path via
++	# R2, whose link can't carry 1400
++	run_cmd ${ns_a} ${ping_r1} -q -M want -i 0.1 -c 1 -s 1800 "${dst}"
+ 
+-	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R1)"
+-	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R2)"
++	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R1)"
++	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R2)"
+ 	check_pmtu_value "1400" "${pmtu_a_R1}" "exceeding MTU via R1 (veth_A-R1)" || return 1
+ 	check_pmtu_value "" "${pmtu_a_R2}" "exceeding MTU via R1 (veth_A-R2)" || return 1
+ 
+ 	# The lower MTU behind R2 lowers the PMTU of both paths
+-	run_cmd ${ns_a} ping -I ${flow_r2} -q -M want -i 0.1 -c 1 -s 1280 "${host4_b_addr}"
++	run_cmd ${ns_a} ${ping_r2} -q -M want -i 0.1 -c 1 -s 1280 "${dst}"
+ 
+-	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R1)"
+-	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R2)"
++	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R1)"
++	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R2)"
+ 	check_pmtu_value "1300" "${pmtu_a_R1}" "exceeding MTU via R2 (veth_A-R1)" || return 1
+ 	check_pmtu_value "1300" "${pmtu_a_R2}" "exceeding MTU via R2 (veth_A-R2)" || return 1
+ }
+ 
++test_pmtu_ipv4_mp_asym_exceptions() {
++	test_pmtu_ipvX_mp_asym_exceptions 4
++}
++
++test_pmtu_ipv6_mp_asym_exceptions() {
++	test_pmtu_ipvX_mp_asym_exceptions 6
++}
++
++test_pmtu_ipv6_mp_exceptions() {
++	test_pmtu_ipvX_mp_exceptions 6
++}
++
+ usage() {
+ 	echo
+ 	echo "$0 [OPTIONS] [TEST]..."
 -- 
 2.56.0
 
