@@ -1,49 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226094;
-	b=1EY5NdIF+06FP7n/5fY8xsrQAwX8sA5UmMz6rH1RuhUPywBF9b71oKx0bjjIJ8KhmJkF
-	 n+wKjPydqmqTte8iQMBVBcUGnguTFswZSkM2KQlZAQiy3KE3eWskytnpuhajvtqF7Ev3x
-	 FuleD3XI+DS2ltgYH4fK+aJzVe5wRLLMCLWZP2qXE9Z6LGbHf+CXWVhgTrinj0UEvZkMw
-	 cDbFEtM+xx5tfKT+HyWmpKZB53OnJ+zWU36ec5rg2hhEsOFVy4oSn6q/1OmP0+ZN6FwJl
-	 voP1DlfpPtBOcvwXhLCNxpNdtH6PDO03RwAlRtDSWpoFK1+79wFly4uSDzgT1QKfMEg==
+	t=1796227473;
+	b=ITIkkAVL3wASey8hfWbwjTdp51I8nE7ZQO/AKYNd7hGtTBxKJr4qwcdrLacxGPzFglOf
+	 K2SkRa432TUrFyusfO15Rwddr+WSvnSeHgPAvgkNaEN1d/u6mYBJrQLJrnv26vBkouQl1
+	 XQmUBJ1chg1OZ2Tg9Z4jZ2PXk5dZZcBwu1zVqTTDs5gVC7HLOIAxRGD2bL6eoIEHEw79A
+	 +lS6ZBPSnV+vJWnT/ePIqy0hc3OiLGjrP0AIRrynNRajljW2ikkwMiTnjbgN+C/9q3Z/B
+	 vVoSpZvc9I/Jpw3XL4rK384TtoPyymiqv8+pMBe9GIk4SzxPHURHTuHJRSyNQ9pXtpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226094;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=fjcaAvuCg3oRbuOVKD48XLrDh+hr+eiIZX03SExrvts=;
-	b=NE/i92YjI3siYJXtgHTOf/oyfoP8Vk5FVhtqPbo+pNyou43BEOpCzuQVzxk6hlStNOZd
-	 ekKLwCedbGSHL+W9ju1I/TstXr7qrEnmTmTgB/JiOXE2bmgMYgzN90edSngiSgji7MCD7
-	 1ZujUr10W4K4aT2EjMWd5ZTX9N/gAk+2/9yEbKiDUZnQmYv+/K+Puy5pGGEHiYTpgIzFv
-	 v/FWZQrDWIlZ+7+hT76/BcQ8o1ZK0BvoOt62BV3zF/2v5eOY6gSLDAr6ZlzIuSQ+h2Zhd
-	 3+lFzTePcTt5l0SbsKlkIY0DgUKDHLWCh22zX53UDt7jZ9i56JvV8nLCqmY+ulhrQ1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796227473;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
+	bh=RUPMXWgUNiN3at0pJlLYTQObDvr0bhpEOH4M46yjlXg=;
+	b=K/h9QDRbyZiNKtmuZprLxDbRKzwImmHLSTYEZpUGE5rO+5Lw3ItTUeX1sPhCrsMUrFtR
+	 wEth5SUNn2eiucw3NMdWR8daG6mb2VZs7TxWAPA3G8vG8i9QFnZU/O26F22a1tffVJ/k3
+	 D9DBP7QTh3NWFP5c/oapwLuFbBS7598Uz4D//mJBrucz/LonAbfma1S6YTaApMv1ToEgg
+	 AkL1SOKBAiwc2ujEdGegwDiwxD0Z2uSdo3TZA5uGLy4PuRr5n/hyd88zVvBI27Vwd5hnQ
+	 pdMfh3xaDUbwwJOE8Qia5iGamaRAgAMEcCu2emWr396CrRUlUahKI3JbZVmAMuNz1lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQoqFVrw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=o6aETIGX;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8Sh0D7xl;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=eqfaQkaI;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pR2p0D03;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F641606A33E;
-	Wed,  2 Dec 2026 15:41:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05043606A31A;
+	Wed,  2 Dec 2026 16:04:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05043606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQoqFVrw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C19471F00899;
-	Wed,  2 Dec 2026 15:41:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796226093;
-	bh=fjcaAvuCg3oRbuOVKD48XLrDh+hr+eiIZX03SExrvts=;
-	h=From:Date:Subject:To:Cc;
-	b=eQoqFVrwc4alsUXwOb5EPKtceTv5jL6qHG2OWLwUIyHYK7YqV/GzaFznhu+4pF5TB
-	 bwXNQAryIdfB9ZR8Abg7X8XAYpsgs7imwFzKdc3or2s9QHlYEwp4ISEr+S2TQG30Iz
-	 8LDcTc5/qpDugnuyexrIfJYEv42WT/jYDbWIpldm88rTlTZGcr+mHPRRgbBxYwBpXU
-	 orPyhDMmYRpDxON5iX+1SLYpAixLv2PpahOo9I4ZfOfaRJ3GrjXoiljDCNkVXzuhpH
-	 NuOhSG5uraHpuPL1X86+phNMaEATCqVD0PJGXFOB3a8d5WTvNZuP4hUGs2kiLiIVd7
-	 XT4r52ECcgLyw==
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 02 Dec 2026 16:41:24 +0100
-Subject: [PATCH net] selftests: net: nl_genl_mcast: unload drop_monitor if
- already loaded
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=o6aETIGX;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8Sh0D7xl;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=eqfaQkaI;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pR2p0D03
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id DFF3F202E0;
+	Wed,  2 Dec 2026 16:04:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796227471; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RUPMXWgUNiN3at0pJlLYTQObDvr0bhpEOH4M46yjlXg=;
+	b=o6aETIGXVvo8x31JgN0W2ca0Xtn5JKHkqNZUSqAE2XHAwiLTrppY1CS3vLa+BK+1hzogIO
+	CPBMDqtqS3jNP4xyMYWVJbSlUdDYobMBMroI0fP8UkvzUfOZC98cSEh225bzPlYxo4BsBv
+	TcpAgL2p+D5oXS8A6xEtxiMH8rwL1CU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796227471;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RUPMXWgUNiN3at0pJlLYTQObDvr0bhpEOH4M46yjlXg=;
+	b=8Sh0D7xltIKVoGU2Tx4wL4/VUPbDHWVQI4HzfosGpbV+XB0wcDMSXbMg//460mXVWlbpnQ
+	1Q5XC74z102xN6CQ==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=eqfaQkaI;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=pR2p0D03
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796227469; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RUPMXWgUNiN3at0pJlLYTQObDvr0bhpEOH4M46yjlXg=;
+	b=eqfaQkaIUaeJLj2vMTRIC4u1mcG1L9x0EqADCl03YmKDRynyHkigMmmkl5B9b64DpE+kSS
+	oUycy2NLNPc6ZmUxW/WngQHJeSMKON2bbNHUCF4ZJU7CTEnc5/PuFgoiUknX/s9MTSXznm
+	YKqNNrs+Ia56nxgmz0Szm1kJDhyQz0U=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796227469;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RUPMXWgUNiN3at0pJlLYTQObDvr0bhpEOH4M46yjlXg=;
+	b=pR2p0D03FaSRWyMAzecX2rs8rv3nd0XWDmgnwz/54Z43+RnOjobstbR6cBr+3bkeJVYaq+
+	dBqWmW41OhdLLkCw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 851B61348F;
+	Wed,  2 Dec 2026 16:04:29 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id m3wlF41BEGsKRgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 16:04:29 +0000
+Date: Wed, 02 Dec 2026 17:04:28 +0100
+Message-ID: <87ecbzwtwz.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: HyeongJun An <sammiee5311@gmail.com>
+Cc: broonie@kernel.org,
+	tiwai@suse.com,
+	perex@perex.cz,
+	shuah@kernel.org,
+	linux-sound@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] selftests/alsa: Check that dB scaled controls are named Volume
+In-Reply-To: <20261130085414.1348615-1-sammiee5311@gmail.com>
+References: <20261130085414.1348615-1-sammiee5311@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -52,82 +115,56 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-net-genetlink-sft-skip-v1-1-87cb0f64d522@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQ6CMBBEf4XM2U3aakD9FcNBYIEVU0m3GhPCv
- 7PoZZI3mXkLlJOw4losSPwRlVc08IcC7XiPA5N0xggulN6CImca2PIpcSLtM+kkM4XKd5fmeHK
- lO8POc+Jevj/xDbZG/S/13Ty4zbsS67oBltSW2n8AAAA=
-X-Change-ID: 20261202-net-genetlink-sft-skip-271d9b340608
-To: "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
- Anil Kaushik <anilkaushikwireless@gmail.com>, 
- Nicolas Dichtel <nicolas.dichtel@6wind.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2170; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=yY3vmsBBYtpNyA9SqgycUBx7oPsDjmhve94y5NKsfvk=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIFbLQ7LIpDOf6o71my5W+p9uxnmfk2+91+qnl9WPfOQ
- IuJkUOso5SFQYyLQVZMkUW6LTJ/5vMq3hIvPwuYOaxMIEMYuDgFYCLu/Qz/QxZO3HnUiW/ns4jn
- CapLIhYlhxUdLt+jyfyTzW4L9/cLhxkZznoek+qe8pdH+Lp/m2LUJIcdTCqbH7y+K182Wbr5W8I
- HHgA=
-X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
- fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCPT_COUNT_SEVEN(0.00)[8];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -12.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: DFF3F202E0
 
-The bind_before_family subtest is skipped when the NET_DM family is
-already registered.
+On Mon, 30 Nov 2026 09:54:14 +0100,
+HyeongJun An wrote:
+> 
+> control-names.rst gives Volume as the function of a control that sets
+> a gain, and new drivers keep naming such controls "... Gain" or
+> similar. mixer-test only checks the Switch suffix, so it does not
+> report them.
+> 
+> Fail the name test for a writeable integer control that has a dB scale
+> but does not end in " Volume". Read-only controls such as meters are
+> left alone.
+> 
+> Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
 
-On the netdev CI, this happens each time nl_genl_mcast.py is executed
-from the same VM after drop_monitor_tests.sh, which loads the
-drop_monitor module via dwdump, and does not unload it.
+Applied to for-next branch.  Thanks.
 
-Instead of skipping, try to unload drop_monitor first, and only skip if
-NET_DM is still registered after that, e.g. when it is built-in or in
-use. The subtest already unloads the module at the end.
 
-Fixes: aa98cde56c48 ("selftests: net: test joining genetlink groups no family owns")
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
----
-Note: drop_monitor_tests.sh could also unload the drop_monitor module at
-the end, unless it was loaded before, but that is net-next material.
-Here, only the issue causing troubles on NIPA is fixed.
----
- tools/testing/selftests/net/nl_genl_mcast.py | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/tools/testing/selftests/net/nl_genl_mcast.py b/tools/testing/selftests/net/nl_genl_mcast.py
-index 32b4951f8816..b245a0088cff 100755
---- a/tools/testing/selftests/net/nl_genl_mcast.py
-+++ b/tools/testing/selftests/net/nl_genl_mcast.py
-@@ -102,9 +102,15 @@ def _unload_drop_monitor():
- 
- def bind_before_family(ctrl) -> None:
-     """A free ID joined with bind() stays unjoined when a family takes it."""
--    names = [fam['family-name'] for fam in ctrl.getfamily({}, dump=True)]
--    if 'NET_DM' in names:
--        raise KsftSkipEx("NET_DM is already registered")
-+    def _registered():
-+        return any(fam['family-name'] == 'NET_DM'
-+                   for fam in ctrl.getfamily({}, dump=True))
-+
-+    if _registered():
-+        # Likely loaded by another test, e.g. drop_monitor_tests.sh
-+        _unload_drop_monitor()
-+        if _registered():
-+            raise KsftSkipEx("NET_DM is registered and cannot be unloaded")
- 
-     free = _free_ids(ctrl)
-     with _sock() as sk:
-
----
-base-commit: 7c13d5d5afb4ba2e8634fe5aa0a9f2bca235cb4b
-change-id: 20261202-net-genetlink-sft-skip-271d9b340608
-
-Best regards,
---  
-Matthieu Baerts (NGI0) <matttbe@kernel.org>
-
+Takashi
