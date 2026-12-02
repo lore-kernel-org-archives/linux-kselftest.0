@@ -1,75 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796172020;
-	b=ad+kl0WhDWdPnvatqkTLTVLWyrgCM0g2fNuLOTeFrTcYWMulPGqKeg96zfb4fGl/6Pw9
-	 3HLS9zcltEhvq4WnUK6NhEbIquAOfu0UvxW4lM/G8ry51ozJs9pzBpVwSTyj04Vt22zo8
-	 fTX+0u9duolNOe8GLqSMiEZCaEAkClmir9y1EVOem+it18yKwZTIyM3GSEa0Ds3/RiJRw
-	 up2CFMAsojmLf16hGBBw7Zjo4Gb2g5dpmmdpr+G7Xe7kwzCmNn2J6QCaUYI8V6G9iim7Z
-	 FSI98jsH4JNss3II7MQtWP73M9JdTzYzpiHusPP0fZt9TeSO/bdim5N8v+MkDfAZ2bg==
+	t=1796172611;
+	b=PKWsGJKWA/iH85ANvm+f/m8blr8OeWBKW4LnQCWRfVhsaFq+Thj1p3POXhpVHUKhZbmx
+	 cS1OQAnd+qkUrXyd3IP6iNXcpBMUSWVm5/uUmWZQwHE6DVYARc3mLe2IGcSoQl+bxqx42
+	 6jXev2xPF1GralUkJHelE+0Ote61KXALRBwatTOBSl7R2Wb4ak6DO4Dw5PfQqe8+WsRYn
+	 0rhl+ZgGNLwORrUCtjZtHstv670R8JobCLRNmVpVVEvwgbV+8IZNBoUuVVAUlTA3pTh7p
+	 dTDSVpKzMNUpQ/CrkJIskBO+ZovU1A6eOggD8ySlodXMNezMJLxtu6nYdTKNgJUDh3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796172020;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=6ewUa3jtiGGljmZxCR8w4agPfMhxXUOYidH9JWFsA3U=;
-	b=WtdQCq3Kg9eltqJmLUgpU3mSfblioX84I8szDZGyU0IBKWXXpRrhoPnjgZGOQ/Ng5bdx
-	 c9DIbd06iu8thO5b917RP+1j/nCfck2olMSk/qFM/d1Xe9YbHP4bMr6/rupMtUNJF0+jZ
-	 M+vQBfVh3ZarJL3VvM9m7a5dMuA4r1uoKy7pocrUSLEflbKMnHthj2RTrHojwAgMqb0u6
-	 p2FyU7pIXQ/skLsWD2FuvWxtmzvutbZvcaE31sYFTB4wh3mywyU3iZxZGoPqp+ozd4bCB
-	 Fc3pUsIPNzEVW5wM3Fle2suljEHx5/z5Fph9FivwuR0zhDlULwrf6nj9jyllrsVsj+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796172611;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=J2UxnGzsHon4L9GLboxJ478UlQu1UXmVkp8ai6i6PVM=;
+	b=azuRJ0h0JT7A/ua9D3KVoz421WM4bdn8B0PXBPtzNSCPk+CEfHEwBqsRUf2sp71UAZMg
+	 7Shs+uJBOFFR/+AZ7XJ+hhZVd0HBzMiB2208twMcippdzpaT/Tl/w81xsSUIeriTLHxXc
+	 R/IkujWxrIn/ffLSsbaILghk8AfvRZlkpqaJoCVrmNWx2WK31IxYsvvSs1MWW9UrvxFIh
+	 52FxfFjVVWQ7ew70GNX/d096KhXxGvOSPElXNYIf8LPCnm5tWBRNtqsfbaRH+bsa6BDPC
+	 vCNVEWdNoeftAaBEDL1K2df31FzkkbeB2DoIcSMdUSvlcs+OnREhDY15UOKTsLyRhXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k93pKaci;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYhzrE7a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8173E60A6F7B
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 00:40:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8173E60A6F7B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF991606A31A;
+	Wed,  2 Dec 2026 00:50:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k93pKaci
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4a7de733fa9so12698060b6e.3
-        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 16:40:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796172019; x=1796776819; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6ewUa3jtiGGljmZxCR8w4agPfMhxXUOYidH9JWFsA3U=;
-        b=k93pKacixVCr1qx09o9ZSFpbebERyIaeshdjCfaaxYsHS8lXPPGiAoiqMGBlfrr4ue
-         s5AgPEWYX1I+GqUBNlnfmYoQ6cPUOIstFHHYx5rqHZS+b84KuU6poqYE50yLVcELhtau
-         9VnDEsioUftAajwXM3Z9wc6aVLjFZqDJLUVxvxWQmx1s4wgiJ7LPBkeP8I2+8ExxS/AP
-         Nownzqq2IK6K2y5LsGd0QWD+jeKZNCZevVjNS9lRT2YAJMsOoUIFVNeoYeB8IML81k3n
-         KL9yihVQtFYFfDOCDmbOp4H77vUt++HUhLh+QLy2vsaI+IkWF1M8W53QWdewb++rsOkR
-         heZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796172019; x=1796776819;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6ewUa3jtiGGljmZxCR8w4agPfMhxXUOYidH9JWFsA3U=;
-        b=rYZ+f8L02G0FW9xCHoF/QP3VvXrrffh8hjrQjyjDXeeQLVVKdTR5Wx5IKOevW608M1
-         JWWp2LAEuQ+eTn40khy7jkbOZ0vsWSemHmUptFbPrhY0yrH/ViUgeMMH8cZzTuDP/OSX
-         yUizdoiPQQTfCLW8MWdCa/zhaVPWmFCAXIXSW3rc5N4q68GmgYrAZ8gV7mG+iQfvV1xc
-         VFxnD2H9e5ohZYXByGBAxq3C1UpueYblM2PS0kXTVEaJvHMTgkh079qaYn6tbkDYkCt/
-         q27gWuCMoa5tfKYX/wY4Rkpc9jX1zhQTYTDLMlfjiQuPusoSJJ4671Rn8fK9Mr/S0OnF
-         R4aQ==
-X-Forwarded-Encrypted: i=1; AL+hErHZ00cwKLNobpR/CTlB+KbUVyjZJ9oidNDu73W7hV4aODjvvJUiErZtPir1+ras92oU9a6MNSg7u/0+bJbIgO0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9w68z5tWi7hVpmyaOoOrtCx3Rl3os4jjXeicLakECBr4V6Lzw4
-	2wrRYsb5YrplEfFZXw427eA2ysRbXxAjHIOi0PYpr7Io8tNcY2Oc1M9LuRqidJ235AKUcyfR6hv
-	cAejNEng8Xn1OGA==
-X-Received: from iox15.prod.google.com ([2002:a05:6602:490f:b0:9e0:ddf2:d76c])
- (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:1801:b0:4e8:721f:2824 with SMTP id 5614622812f47-57a0ccdfd83mr37137346b6e.60.1796172019083;
- Tue, 01 Dec 2026 16:40:19 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:39:55 +0000
-In-Reply-To: <20261202003955.3607156-1-dmatlack@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYhzrE7a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1380B1F00893;
+	Wed,  2 Dec 2026 00:50:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796172611;
+	bh=J2UxnGzsHon4L9GLboxJ478UlQu1UXmVkp8ai6i6PVM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UYhzrE7abL0mVLbhVx1lfh8Lk2+UACKJGI6cly9y7bvYcf6R31IW75g14padRrqgs
+	 QFJrss6/3pBTvBXlCE19fgeRmuRvQsXxftzAF/Y8AAOiIygPsguRiw8lDDXtnc6Vor
+	 zBNU1WkpprB8SfxjvSXyUAZQaovj2E+gTu0MdxIdLOrcqmvKYFm0SM0fE0AfAd5ezj
+	 RtX563hd3iFK5J/GDC/JBAtSR2ji1BaU3Syg8Ihalo8D6y67iFYnBPc4DI4+hCxuYM
+	 p/tVFq5lnOhe3uqY6LNSGBuAERDqZNAMf3SQAr6GiApkRmZnAFputXAllJPryQ70K/
+	 izx9aiK5VmhrA==
+Date: Tue, 1 Dec 2026 16:50:09 -0800
+From: Oliver Upton <oupton@kernel.org>
+To: Colton Lewis <coltonlewis@google.com>
+Cc: Marc Zyngier <maz@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	James Clark <james.clark@linaro.org>,
+	Alexandru Elisei <alexandru.elisei@arm.com>,
+	Mingwei Zhang <mizhang@google.com>,
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org, linux-perf-users@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v10 12/33] KVM: arm64: Set up FGT for Partitioned PMU
+Message-ID: <aw9rQfH3OEoPPKMg@kernel.org>
+References: <20261119185215.632334-1-coltonlewis@google.com>
+ <20261119185215.632334-13-coltonlewis@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,87 +73,101 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202003955.3607156-1-dmatlack@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202003955.3607156-19-dmatlack@google.com>
-Subject: [PATCH 18/18] selftests/liveupdate: pci: Test ACS with pci=config_acs
-From: David Matlack <dmatlack@google.com>
-To: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org, 
-	linux-riscv@lists.infradead.org
-Cc: Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	David Matlack <dmatlack@google.com>, Jacob Pan <jacob.pan@linux.microsoft.com>, 
-	Jason Gunthorpe <jgg@nvidia.com>, Josh Hilke <jrhilke@google.com>, Lukas Wunner <lukas@wunner.de>, 
-	Mike Rapoport <rppt@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Parav Pandit <parav@nvidia.com>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Paul Walmsley <pjw@kernel.org>, 
-	Pranjal Shrivastava <praan@google.com>, Pratyush Yadav <pratyush@kernel.org>, 
-	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
-	Vipin Sharma <vipinsh@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261119185215.632334-13-coltonlewis@google.com>
 
-Add a PCI Live Update test that configures different ACS controls in
-each kernel with pci=config_acs=. The next kernel must keep the ACS
-controls of the root port above the preserved endpoint, and apply its
-own to the root port above the control endpoint, which the test checks
-with -x acs.
+On Thu, Nov 19, 2026 at 06:51:54PM +0000, Colton Lewis wrote:
+> +static void __compute_hdfgrtr(struct kvm_vcpu *vcpu)
+> +{
+> +	__compute_fgt(vcpu, HDFGRTR_EL2);
+> +
+> +	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
+> +		u64 set = HDFGRTR_EL2_PMOVS |
+> +			  HDFGRTR_EL2_PMCCFILTR_EL0 |
+> +			  HDFGRTR_EL2_PMEVTYPERn_EL0 |
+> +			  HDFGRTR_EL2_PMCEIDn_EL0 |
+> +			  HDFGRTR_EL2_PMMIR_EL1;
+> +
+> +		if (is_hyp_ctxt(vcpu) &&
+> +		    (__vcpu_sys_reg(vcpu, MDCR_EL2) & MDCR_EL2_TPM))
+> +			set |= HDFGRTR_EL2_PMUSERENR_EL0;
+> +
+> +		*vcpu_fgt(vcpu, HDFGRTR_EL2) |= set & ~hdfgrtr_masks.res0;
 
-Signed-off-by: David Matlack <dmatlack@google.com>
----
- .../testing/selftests/liveupdate/pci/acs.vmtest.sh | 14 ++++++++++++++
- .../selftests/liveupdate/pci/luo_pci_test.c        | 10 ++++++++--
- 2 files changed, 22 insertions(+), 2 deletions(-)
- create mode 100644 tools/testing/selftests/liveupdate/pci/acs.vmtest.sh
+There's no reason to use the RES0 mask. If one of the FGT bits you set
+depends on a feature that's not present in hardware then it's up to
+*hardware* to ignore the value.
 
-diff --git a/tools/testing/selftests/liveupdate/pci/acs.vmtest.sh b/tools/testing/selftests/liveupdate/pci/acs.vmtest.sh
-new file mode 100644
-index 000000000000..6bc7f0980cbd
---- /dev/null
-+++ b/tools/testing/selftests/liveupdate/pci/acs.vmtest.sh
-@@ -0,0 +1,14 @@
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Configure different ACS controls in each kernel. The next kernel must adopt
-+# the ACS controls of bridges above a preserved endpoint, and apply its own to
-+# the root port above the control endpoint.
-+
-+source "$test_dir/pci/pci_vmtest_lib.sh"
-+
-+pci_topology_root_ports
-+
-+# Bits, from most to least significant: DT EC UF CR RR TB SV
-+TEST_ARGS+=(-x acs)
-+TEST_CMDLINE_STAGE1="pci=config_acs=xx11101@pci:0:0"
-+TEST_CMDLINE_STAGE2="pci=config_acs=xx00000@pci:0:0"
-diff --git a/tools/testing/selftests/liveupdate/pci/luo_pci_test.c b/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
-index 4ee6f3a5f307..304f3b3ef1c9 100644
---- a/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
-+++ b/tools/testing/selftests/liveupdate/pci/luo_pci_test.c
-@@ -12,8 +12,8 @@
-  *                    preserve.
-  *   -x <reg>[,...]   Optional. Registers that must change across the Live
-  *                    Update on bridges above the control endpoint (and not
-- *                    above the preserved endpoint): "ari" for ARI Forwarding
-- *                    Enable.
-+ *                    above the preserved endpoint): "acs" for the ACS
-+ *                    controls, "ari" for ARI Forwarding Enable.
-  *   -m <bdf>         Optional device whose config space is written to mark the
-  *                    phases of the test in a QEMU trace of config writes.
-  *
-@@ -546,6 +546,12 @@ static void check_devices(const char *when, const struct pci_snapshot *taken)
- 				check(!(now.command & PCI_COMMAND_MASTER),
- 				      "%s: Bus Master still enabled on control device",
- 				      dev->bdf);
-+			if (dev->bridge && control_changes("acs")) {
-+				check(dev->acs, "%s: No ACS capability", dev->bdf);
-+				check(!dev->acs || now.acs_ctrl != dev->acs_ctrl,
-+				      "%s: ACS controls did not change (0x%04x)",
-+				      dev->bdf, now.acs_ctrl);
-+			}
- 			if (dev->bridge && control_changes("ari")) {
- 				check(dev->pcie, "%s: Not a PCIe device", dev->bdf);
- 				check(!dev->pcie ||
--- 
-2.56.1.911.g883d8bcb20-goog
+Thanks,
+Oliver
 
+> +	}
+> +}
+> +
+>  static void __compute_hdfgwtr(struct kvm_vcpu *vcpu)
+>  {
+>  	__compute_fgt(vcpu, HDFGWTR_EL2);
+>  
+>  	if (is_hyp_ctxt(vcpu))
+>  		*vcpu_fgt(vcpu, HDFGWTR_EL2) |= HDFGWTR_EL2_MDSCR_EL1;
+> +
+> +	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
+> +		u64 set = HDFGWTR_EL2_PMOVS |
+> +			  HDFGWTR_EL2_PMCCFILTR_EL0 |
+> +			  HDFGWTR_EL2_PMEVTYPERn_EL0;
+> +
+> +		if (is_hyp_ctxt(vcpu))
+> +			set |= HDFGWTR_EL2_PMUSERENR_EL0;
+> +
+> +		*vcpu_fgt(vcpu, HDFGWTR_EL2) |= set & ~hdfgwtr_masks.res0;
+> +	}
+> +}
+> +
+> +static void __compute_hdfgrtr2(struct kvm_vcpu *vcpu)
+> +{
+> +	__compute_fgt(vcpu, HDFGRTR2_EL2);
+> +
+> +	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
+> +		*vcpu_fgt(vcpu, HDFGRTR2_EL2) &=
+> +			~(HDFGRTR2_EL2_nPMICFILTR_EL0 |
+> +			  HDFGRTR2_EL2_nPMICNTR_EL0) | hdfgrtr2_masks.res1;
+> +	}
+> +}
+> +
+> +static void __compute_hdfgwtr2(struct kvm_vcpu *vcpu)
+> +{
+> +	__compute_fgt(vcpu, HDFGWTR2_EL2);
+> +
+> +	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
+> +		*vcpu_fgt(vcpu, HDFGWTR2_EL2) &=
+> +			~(HDFGWTR2_EL2_nPMICFILTR_EL0 |
+> +			  HDFGWTR2_EL2_nPMICNTR_EL0) | hdfgwtr2_masks.res1;
+> +	}
+>  }
+>  
+>  static void __compute_ich_hfgrtr(struct kvm_vcpu *vcpu)
+> @@ -1828,7 +1880,7 @@ void kvm_vcpu_load_fgt(struct kvm_vcpu *vcpu)
+>  	__compute_fgt(vcpu, HFGRTR_EL2);
+>  	__compute_hfgwtr(vcpu);
+>  	__compute_fgt(vcpu, HFGITR_EL2);
+> -	__compute_fgt(vcpu, HDFGRTR_EL2);
+> +	__compute_hdfgrtr(vcpu);
+>  	__compute_hdfgwtr(vcpu);
+>  	__compute_fgt(vcpu, HAFGRTR_EL2);
+>  
+> @@ -1836,8 +1888,8 @@ void kvm_vcpu_load_fgt(struct kvm_vcpu *vcpu)
+>  		__compute_fgt(vcpu, HFGRTR2_EL2);
+>  		__compute_fgt(vcpu, HFGWTR2_EL2);
+>  		__compute_fgt(vcpu, HFGITR2_EL2);
+> -		__compute_fgt(vcpu, HDFGRTR2_EL2);
+> -		__compute_fgt(vcpu, HDFGWTR2_EL2);
+> +		__compute_hdfgrtr2(vcpu);
+> +		__compute_hdfgwtr2(vcpu);
+>  	}
+>  
+>  	if (cpus_have_final_cap(ARM64_HAS_GICV5_CPUIF)) {
+> -- 
+> 2.56.1.708.g77570a6a1d-goog
+> 
