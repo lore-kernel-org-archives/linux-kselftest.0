@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221071;
-	b=WaAdyigaTtsWzhGfJCIDIuBytPoBVHsB8d/hldbwfGDNV5YYGpO78DXrZv5h1y5KLSI9
-	 5WtFgfBa4sJtCwl5zMzhRWlqaJTsw3kNRBICOZbK/qElJHjxN+JxlsxiC7uATG17TcULM
-	 FZGifbO6cZH1ZtaZ1P7rQUQsUsYchGL40EqPR5KMeIDNxL8S9eN7mv9MQQCb9v73eXcNe
-	 fRAKuA7465G++IJWw/TcOthbNEBSNjSv34irMp4k9S58rvnzPrIaEFVAiM4Icbt9MhyLo
-	 dOQymaRqj6JEB5RfTgQmt9X1y8DLthuZ10F7CAFZP5r7ZGV+o9oUR76m5zFF8Tk71Iw==
+	t=1796221966;
+	b=oiCgk08bJJU0Br53EBHza3o61qUXTmaPjMD9uc4z2FC0SwTK/adAtL1ZHHY3WYDfwcbm
+	 KQzfNpA1HALB7oTBKJ3HWn4AiEHF/u9o+ZaGJBe/faVdx4tHdPN/kPaY6TlZZhhWq+pYc
+	 Xuse9RGlS9giUqD8OHAMTK6V52+ZdSNAoAwm6lKCPYiCgAgUKVTPjPhMz27iPnO1wMEnS
+	 buY21X9f6vCFa/rmOhdlOo3ASdhBLQg6W3C2mYpiwR54sJKvG1cpm45KxPSTaW2ihVctU
+	 yy559GNd20F8bBN/B4XvJDkGimf1rSYNHcXqLmKwg2DZQ/AI8CLzrZi14eGeP/6QlNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221071;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=RHlkOLunfdambwUgQjBECxIxxgCcomIhPh24LKitDXs=;
-	b=SrrPKGDDbXyCV3pwf334s+N0agQkVZaOR5mF6QbuIUT4iOhuDXZSikNR5HZj89DLjA2F
-	 auitriQMGOpltq0A2Xx2eQZi6pTMzbp1jFrnICgA/2EiqZxxjcbmryOw55ZgAPWL+/mA4
-	 8qshMO8tX1nUxCf4qy1M+4sroEU36ou/aVRU7ImpZDMm6W2N8UlGq2xW6uX9Fpleh2YTl
-	 lLvj/lUdmfU++KC/oJ6MGGNqKxgrwiGNY8JLRGC5aP7FUH/a0H1k0vOiAtU9O7X3LI/8d
-	 wgz3obul0pX1Dj312ldHnqlEd45rlPAbB+Gf1d/+dKpeIKqyaXTKI1Y4OeBlG89tcNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221966;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=jJKVjJdfk0wPhSh6nGxz0njTeNSCMOi87B3Ek7fioQ8=;
+	b=pFVpkBVlYLgT6Z7k4A8/nSwXPuovWPXLAJOfXUnN7S+/0UkUt1mGIvShub25R33O5YX4
+	 JnUSRc8g85Pws8GQIG+FkaOtAaN0L1qSo7kokQjnJNxsbnf4DDXBbctBCCKGq/DqX/0WY
+	 A3bCFlTXCHQGlESNezbYkXnUnY4xJD4qLtFzgIqye4JDCxr0M6hoFEm37RotbuptPZ32o
+	 O3qplyZHdmUQ3/LuNRpJUnYeoVH8xlB+DX9jI7F58qlYz5Vn2v5B2ivixRNdzD2TjzrUC
+	 gGvGqNN8+2B4+GSWoUEqJA75esKuVKkM4AuruVCzQa4DIW1x36MLi0vGaiG4BxPJ48A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="VGk/CCd+";
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KnL7nppT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA0D7606A32C
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 14:17:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA0D7606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADFE9606A31A;
+	Wed,  2 Dec 2026 14:32:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VGk/CCd+
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1a3c08d6928so20195900c88.0
-        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 06:17:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796221070; x=1796825870; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RHlkOLunfdambwUgQjBECxIxxgCcomIhPh24LKitDXs=;
-        b=VGk/CCd+LtKhQVN0/pLwLxurniO5we6IBD3H78oG+Sh66KkJxDOu6HgFzA47g15LpP
-         VpMxV6ayqGlBtLjMAHl7n76BV/0A80ozW3cfL/yd8/zvTeN0NIBIc9xdi683VA3j0INq
-         Ov21dw0XJ3Z+L8bxKeu8zWKihdOtlU52FIwgpE7DgPxJAzKz9wo3JDNhxInDo7/9qwaD
-         nnXGK0GdHCq4YAqyGkqiojxTqb5WUYu20J0lYbn179LcYLZFlSGtCM0kDXYgcM2ZANmc
-         uRl+4Wq8lqXkTd3jtCTAECr5GeqB9wg2JmqpHRHY8TZaDPquJslJQfJt43zRWY4/Vt6d
-         EVWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796221070; x=1796825870;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RHlkOLunfdambwUgQjBECxIxxgCcomIhPh24LKitDXs=;
-        b=nfuFUfeGhoKb1jUKztklvbjqbn25r4CYVVNpTCRkz2FoJgt5nTJtKmvJNZ35DnmkjT
-         PF3upcQC8RcpvtHJoW0k4uHcBQuUB02q3QB30rEv0NLEb8XXzlUR1gWfiC90ggcMN6aS
-         f+ockwLGi4hqDyURyBStnbCDSk+n/McHO560M2DlDKHrZjZikvuD6oe88tgMsQfzHkcw
-         cXQmw26NDJOu5EePhXuCniSHRfZtHIPJoUZnjg3qBAJV96J0sZjTsTX/H3H4Wp5800mD
-         GbroJjJ1KpPYxJipI7bCtEFZFoNTPquiKZyphJFeShUMKvW1GbXNvPN/Olw5ljl184Ao
-         /z8Q==
-X-Gm-Message-State: APuU4Z9k3c1uy7XpupTJ8boIHu7NDellbqwH0dmwq33FuYisr61e4H8Z
-	Zl2geRiMW75fhv41MZBV/vMM08YrX/kRvXHaPyJ9qTGjiFMIQKPSylIK
-X-Gm-Gg: AZFdTZfznEaxCw8oVcC5W9fFMYdY7llsm3ZMwiRImwdI6dtEl3I/Yt0oTfxTqfMSSYW
-	6L5GuYGbBIQG7H6okxd+NdD1W2qLJExuWsbMC/qYsMF1qQvBW82cyPO+xtAmUBYSvirzbG7hqXY
-	gjKwiBRUn21AeRsGxVoxJ3y4ra7riEu+niOgh0I0K9OMrpoKx9fX1HZJmsSuVJf73y8DzSMN2yw
-	Ar9JK1gaR8o6PwReNqk1v62CkkpHBQ1obBpexR8ESx4E5QTLtE4ovSTq0DC6EALN9lr0jY+N1g3
-	iZYDNi2PtI6TyRp7wznUe+dztrB9LKceDmoiT+VEWtQhtiLzIpmjJDSN6Bkl+CNTkP1qVrrq1Gu
-	no74jam/njLy85fpcwW/ZSj1QzYcMt8ImUpvbnAAgXRTlaVloRfvdLJmJmdkjBDJTTnQf9XPute
-	FapZQAv0ygiZM17NmiPfFxx5LDe0yYwgxQD60570woWPsGANa+8vMn1luAp8glSEC2S3YMbXHLo
-	iYwnAv/ewZWFxpkacR6VjVnSVqZDNWnofBUPvgKekloVWLSHTgFxOtDQ0uBx0UQ78WNnw2DbQ/l
-	fUGAFZtFP4NcwgKqlhq7UrDEc6WuyF2d8/g7r1i7etMH1VXjV8GZnQ==
-X-Received: by 2002:a05:7022:7f0c:b0:1b5:c7ab:b57 with SMTP id a92af1059eb24-1b5c7ab0c95mr1635878c88.17.1796221069675;
-        Wed, 02 Dec 2026 06:17:49 -0800 (PST)
-Received: from dreamer-R7000P.localdomain ([240c:c983:1:6e93:5c53:f60e:627c:f2ca])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556829d31sm153286920c88.9.2026.12.02.06.17.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 06:17:49 -0800 (PST)
-From: Haowen Deng <denghaowen59@gmail.com>
-To: bpf@vger.kernel.org
-Cc: linux-kselftest@vger.kernel.org,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Shuah Khan <shuah@kernel.org>,
-	=?UTF-8?q?Daniel=20M=C3=BCller?= <deso@posteo.net>
-Subject: [PATCH bpf] libbpf: Ignore integer type names in CO-RE type matching
-Date: Wed,  2 Dec 2026 22:16:08 +0800
-Message-ID: <20261202141620.366-1-denghaowen59@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KnL7nppT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D4B51F00893;
+	Wed,  2 Dec 2026 14:32:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796221966;
+	bh=jJKVjJdfk0wPhSh6nGxz0njTeNSCMOi87B3Ek7fioQ8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=KnL7nppTWRVmrBMX91le+nNYWqbux/U66ghtTgGERcwULYTZoYSM/OcrZwIraHYqQ
+	 vI04uN4adNpYKo0AOy25JLzpOubJX/5dtUfQ1gC9qrNRbt5i3u8Tvh2szu7ZSPHW2n
+	 AUpV2lOEYu8Hz17Djg214x9UKCNBRbL0Z6x+Vroua5MbU8GdiDebxe2wbQbQ5Bv6Zl
+	 SVsPUhR7AnJuy6Mcocwz9XK12wij1+mcm19wEBna9FosrMaPUL+anUlwwsTx+luGPD
+	 z06Nct5uoi+qsjoi/kOXaubDesGuh4SxI3axk7pBTTTCVmUufLlwgx3TtjdJEYzRwB
+	 dBqwAWQ1SZpQg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xYlNz-000000069WK-4665;
+	Wed, 02 Dec 2026 14:32:44 +0000
+Date: Wed, 02 Dec 2026 14:32:43 +0000
+Message-ID: <86a4mnycqc.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Jia He <justin.he@arm.com>
+Cc: oupton@kernel.org,
+	fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	suzuki.poulose@arm.com,
+	yuzenghui@huawei.com,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	pbonzini@redhat.com,
+	seanjc@google.com,
+	shuah@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 4/4] KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
+In-Reply-To: <20261128011447.3588988-5-justin.he@arm.com>
+References: <20261128011447.3588988-1-justin.he@arm.com>
+	<20261128011447.3588988-5-justin.he@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -103,136 +83,159 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-GCC and Clang can encode the same integer type under different BTF names.
-For example, a function parameter declared as unsigned short can appear
-as "short unsigned int" in GCC BTF and "unsigned short" in Clang BTF.
-The name comparison in __bpf_core_types_match() rejects these parameters
-before reaching the integer comparison.
+On Sat, 28 Nov 2026 01:14:47 +0000,
+Jia He <justin.he@arm.com> wrote:
+> 
+> kvm_translate_vncr() refuses any PFN that isn't memory and injects an
+> SEA into the guest hypervisor. That is stricter than what the stage-2
+> fault path allows (kvm_s2_fault_pin_pfn()): a VM_PFNMAP or VM_MIXEDMAP
+> VMA whose host stage-1 attributes are cacheable is mapped cacheable at
+> stage-2 when FWB and DIC are present, and the guest can use such memory
+> as RAM (e.g. device memory that it onlines as a NUMA node). If the guest
+> then picks a page of that memory as the VNCR page of one of its own
+> guests, it takes an SEA as soon as it enters that guest.
+> 
+> For VM_PFNMAP and VM_MIXEDMAP VMAs, relax the check to match the stage-2
+> fault path, and remove the FIXME added by commit 4bd7dbe0b224 ("KVM:
+> arm64: nv: Inject SEA if guest VNCR isn't normal memory"). Look up the
+> VMA, and allow the PFN if the VMA is a cacheable VM_PFNMAP or
+> VM_MIXEDMAP one and the system supports cacheable PFNMAP at stage-2. No
+> linear mapping is required, because VNCR accesses use the EL2 fixmap and
+> require no cache maintenance.
+> 
+> Get the HVA with gfn_to_hva_memslot_prot(), as kvm_handle_guest_abort()
+> does. gfn_to_hva_memslot() returns KVM_HVA_ERR_RO_BAD for a read-only
+> memslot, and the VMA lookup would then fail. A VNCR page in a read-only
+> memslot is valid and is mapped read-only since commit 2684e02bac41
+> ("KVM: arm64: nv: Respect read-only PFN when mapping L1 VNCR").
+> 
+> mmu_invalidate_seq is sampled before the PFN is faulted in, so a VMA
+> change after the lookup is caught by the mmu_invalidate_retry() check
+> that follows, as for the PFN itself.
+> 
+> Tested on a host with FEAT_FGT, FWB and DIC, with an L1 whose whole RAM
+> is a cacheable PFNMAP (host RAM withheld with mem= and handed to the VMM
+> by a test driver with remap_pfn_range()) starting an L2 guest
+> hypervisor. Without the patch, L2 repeatedly takes an SEA at the same PC
+> and fails to boot. With the patch, L2 boots successfully.
+> 
+> The read-only case was tested on a Neoverse-N2 host. The guest
+> hypervisor's VNCR page is in a cacheable PFNMAP registered as a
+> read-only memslot, and a nested context reads VTTBR_EL2. When the HVA
+> is looked up with gfn_to_hva_memslot(), the guest hypervisor takes an
+> SEA. With this patch, the read returns the contents of the VNCR page.
 
-Skip the integer name comparison and use the existing size and
-signedness checks. Add a BPF selftest that checks differently named
-integer parameters and verifies that a change in size or signedness
-still prevents a match.
+Same as for patch #1: these two paragraphs are better kept either in
+the cover letter. Keep the commit message on point.
 
-The new test failed with the original libbpf and passed with the fix
-when linked to each version in a standalone runner. On an x86-64 QEMU
-guest running the patched bpf tree, test_progs -t
-core_reloc,core_reloc_btfgen reported 3 tests and 159 subtests passed,
-16 skipped, and no failures.
+>
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+>  arch/arm64/include/asm/kvm_mmu.h |  2 ++
+>  arch/arm64/kvm/mmu.c             |  2 +-
+>  arch/arm64/kvm/nested.c          | 38 +++++++++++++++++++++++++++-----
+>  3 files changed, 35 insertions(+), 7 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
+> index 32392abf2e21..e59c6603b137 100644
+> --- a/arch/arm64/include/asm/kvm_mmu.h
+> +++ b/arch/arm64/include/asm/kvm_mmu.h
+> @@ -385,6 +385,8 @@ static inline void kvm_fault_unlock(struct kvm *kvm)
+>  		read_unlock(&kvm->mmu_lock);
+>  }
+>  
+> +bool kvm_vma_is_cacheable(struct vm_area_struct *vma);
+> +
+>  /*
+>   * ARM64 KVM relies on a simple conversion from physaddr to a kernel
+>   * virtual address (KVA) when it does cache maintenance as the CMO
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index 1db10d8d6db7..cbd563ba4dd9 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -1639,7 +1639,7 @@ static bool kvm_vma_mte_allowed(struct vm_area_struct *vma)
+>  	return vma->vm_flags & VM_MTE_ALLOWED;
+>  }
+>  
+> -static bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
+> +bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
+>  {
+>  	switch (FIELD_GET(PTE_ATTRINDX_MASK, pgprot_val(vma->vm_page_prot))) {
+>  	case MT_NORMAL_NC:
+> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+> index 523d71d4df13..d3b77ed53ef6 100644
+> --- a/arch/arm64/kvm/nested.c
+> +++ b/arch/arm64/kvm/nested.c
+> @@ -1553,6 +1553,37 @@ static u64 read_vncr_el2(struct kvm_vcpu *vcpu)
+>  	return (u64)sign_extend64(__vcpu_sys_reg(vcpu, VNCR_EL2), 48);
+>  }
+>  
+> +/*
+> + * Allow a non-memory PFN only if it comes from a cacheable VM_PFNMAP or
+> + * VM_MIXEDMAP VMA and the system supports cacheable PFNMAP at stage-2. The
+> + * VMA is looked up after the PFN has been faulted in: the caller must check
+> + * mmu_invalidate_retry() against a sequence count sampled before the
+> + * fault-in.
+> + */
 
-Codex assisted with investigating the reported mismatch, implementing
-the fix, and writing and running the regression test.
+This applies to normal mapping as well, doesn't it? We already have
+the non-gmem path doing VMA lookups, so this seems rather superfluous.
+Unless this is covering something else?
 
-Fixes: ec6209c8d42f ("bpf, libbpf: Add type match support")
-Closes: https://github.com/libbpf/libbpf/issues/995
-Signed-off-by: Haowen Deng <denghaowen59@gmail.com>
----
- tools/lib/bpf/relo_core.c                     | 14 ++++--
- .../selftests/bpf/prog_tests/core_reloc.c     | 47 +++++++++++++++++++
- 2 files changed, 56 insertions(+), 5 deletions(-)
+> +static bool vncr_pfn_is_cacheable(struct kvm_memory_slot *memslot, gfn_t gfn,
+> +				  kvm_pfn_t pfn)
+> +{
+> +	struct vm_area_struct *vma;
+> +	unsigned long hva;
+> +	bool ret = false;
+> +
+> +	if (pfn_is_map_memory(pfn))
+> +		return true;
+> +
+> +	if (!kvm_supports_cacheable_pfnmap())
+> +		return false;
+> +
+> +	hva = gfn_to_hva_memslot_prot(memslot, gfn, NULL);
+> +
+> +	mmap_read_lock(current->mm);
+> +	vma = vma_lookup(current->mm, hva);
+> +	if (vma && (vma->vm_flags & (VM_PFNMAP | VM_MIXEDMAP)))
+> +		ret = kvm_vma_is_cacheable(vma);
+> +	mmap_read_unlock(current->mm);
+> +
+> +	return ret;
+> +}
+> +
+>  static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
+>  {
+>  	struct kvm_memory_slot *memslot;
+> @@ -1625,12 +1656,7 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
+>  		writable = !(memslot->flags & KVM_MEM_READONLY);
+>  	}
+>  
+> -	/*
+> -	 * FIXME: This check is too restrictive as KVM allows cacheable memory
+> -	 * attributes for PFNMAP VMAs that have cacheable attributes in host
+> -	 * stage-1.
+> -	 */
+> -	if (!pfn_is_map_memory(pfn)) {
+> +	if (!vncr_pfn_is_cacheable(memslot, gfn, pfn)) {
+>  		kvm_release_faultin_page(vcpu->kvm, page, true, false);
+>  		fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
+>  		return -EINVAL;
 
-diff --git a/tools/lib/bpf/relo_core.c b/tools/lib/bpf/relo_core.c
-index 2672623a4..9d81688bb 100644
---- a/tools/lib/bpf/relo_core.c
-+++ b/tools/lib/bpf/relo_core.c
-@@ -1582,16 +1582,20 @@ int __bpf_core_types_match(const struct btf *local_btf, __u32 local_id, const st
- 	if (!local_t || !targ_t)
- 		return -EINVAL;
- 
--	/* While the name check happens after typedefs are skipped, root-level
-+	local_k = btf_kind(local_t);
-+	targ_k = btf_kind(targ_t);
-+
-+	/* Integer type names can differ by compiler. Match them by size and
-+	 * signedness below.
-+	 *
-+	 * While the name check happens after typedefs are skipped, root-level
- 	 * typedefs would still be name-matched as that's the contract with
- 	 * callers.
- 	 */
--	if (!bpf_core_names_match(local_btf, local_t->name_off, targ_btf, targ_t->name_off))
-+	if (local_k != BTF_KIND_INT &&
-+	    !bpf_core_names_match(local_btf, local_t->name_off, targ_btf, targ_t->name_off))
- 		return 0;
- 
--	local_k = btf_kind(local_t);
--	targ_k = btf_kind(targ_t);
--
- 	switch (local_k) {
- 	case BTF_KIND_UNKN:
- 		return local_k == targ_k;
-diff --git a/tools/testing/selftests/bpf/prog_tests/core_reloc.c b/tools/testing/selftests/bpf/prog_tests/core_reloc.c
-index 80432c465..a6690a359 100644
---- a/tools/testing/selftests/bpf/prog_tests/core_reloc.c
-+++ b/tools/testing/selftests/bpf/prog_tests/core_reloc.c
-@@ -7,6 +7,7 @@
- #include <sys/mman.h>
- #include <sys/syscall.h>
- #include <bpf/btf.h>
-+#include "bpf/relo_core.h"
- #include "bpftool_helpers.h"
- 
- static int duration = 0;
-@@ -1147,8 +1148,54 @@ static void run_core_reloc_tests(bool use_btfgen)
- 	}
- }
- 
-+static void test_integer_type_names(void)
-+{
-+	static const struct {
-+		const char *label;
-+		int size;
-+		int encoding;
-+		int expected;
-+	} cases[] = {
-+		{ "same_size_and_signedness", 2, 0, 1 },
-+		{ "different_size", 4, 0, 0 },
-+		{ "different_signedness", 2, BTF_INT_SIGNED, 0 },
-+	};
-+	int i, local_int, local_proto, targ_int, targ_proto;
-+	struct btf *btf;
-+
-+	btf = btf__new_empty();
-+	if (!ASSERT_OK_PTR(btf, "btf_new"))
-+		return;
-+
-+	local_int = btf__add_int(btf, "unsigned short", 2, 0);
-+	if (!ASSERT_GT(local_int, 0, "local_int"))
-+		goto out;
-+	local_proto = btf__add_func_proto(btf, 0);
-+	if (!ASSERT_GT(local_proto, 0, "local_proto") ||
-+	    !ASSERT_OK(btf__add_func_param(btf, "mode", local_int), "local_param"))
-+		goto out;
-+
-+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
-+		targ_int = btf__add_int(btf, "short unsigned int", cases[i].size,
-+					cases[i].encoding);
-+		if (!ASSERT_GT(targ_int, 0, "targ_int"))
-+			goto out;
-+		targ_proto = btf__add_func_proto(btf, 0);
-+		if (!ASSERT_GT(targ_proto, 0, "targ_proto") ||
-+		    !ASSERT_OK(btf__add_func_param(btf, "mode", targ_int), "targ_param"))
-+			goto out;
-+
-+		ASSERT_EQ(bpf_core_types_match(btf, local_proto, btf, targ_proto),
-+			  cases[i].expected, cases[i].label);
-+	}
-+out:
-+	btf__free(btf);
-+}
-+
- void test_core_reloc(void)
- {
-+	if (test__start_subtest("integer_type_names"))
-+		test_integer_type_names();
- 	run_core_reloc_tests(false);
- }
- 
+Otherwise looks OK to me.
 
-base-commit: 12e84ae1e0bd1f221eb804ecfa2a1e2105270015
+Thanks,
+
+	M.
+
 -- 
-2.43.0
-
+Without deviation from the norm, progress is not possible.
