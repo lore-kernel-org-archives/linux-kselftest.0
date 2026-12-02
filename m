@@ -1,100 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796186972;
-	b=IELfoFMd61dydQcx9BzjH5STPhPOhQ5FuesQkOqiwKaEeSAoisrEn2NQQDKj+N0GftxU
-	 GJLC9EXcij1+xXTK7RLBwJP6twwRlni90uJpPmiW0zyLx9JZ5JeiN7KNGHgy6QzByh8xs
-	 oPAtZDFKzwzfG+HmBc5/a2+CIPoaulGN0zzuNDm/4+rvik3iuj82eRXaXK7a5f2ZCVx8F
-	 J3rxiXgTFp+cAQxLI2/woF6E/O+Duv9i0eWy5vINjNcIp9VfYMl5CvIk0sFqVKjJfC4Fs
-	 cCEp4Nqgm168Tc5j843O+zcWQTuk5yccqR6MdhULFOH88vC9xmaChXdvI/UWri5o0Wg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796186972;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796187530;
+	b=kcmaTmMcWKvX85Yef2kLd50cI9Ept5iy+MDqqow2EFOqP/zpf531wBMiLM9oz38RATNl
+	 z044hYuxzYe383Dg/k49admyQawwjV14cASlszzyutl6YgIdqVYV8pB1uYLV2nNL1o1TU
+	 fRCpyMa8Gi10x49ervL/RjvP1sC86dfRu0Dc6XkBZ3ZkPMh/JoNaCG9FCY0qtZuS3t5mX
+	 6tkfecBH3kQZKBMUdbdm82hSFn05okcayezqbpiuSIvPbuJNbx4bzjRXrIHos3K1HV2kM
+	 Ei9k8Dm/p0DQfutNwfUkRO7QPr/3PNnMVa/NkiFqbjWRushxTGVNAyG5Kefhs0yHr6g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796187530;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=VmxBSsS7opJ1ISWatlx58FX4zI0y/CKrOkkat25zTyU=;
-	b=sIfbprnJftjbbLkjEdZkXYr5r+5c0KE7YNtTRLrd1txmhrrf9FvKHO4lueXzJQylCLo1
-	 8Ox2Fr3vUqs2juVDyAxgNl73W9S7lETtKUJZQ40ehLIpjeqdpBse1e35zn1WouOP5XoSc
-	 3QrdCvukytuTPwMJIkyd0rNWXXdwh75cRg4vAq/CIg8d4SOv1bV1/RgjfMNUETSCtWVDS
-	 a/UE7rikvNbx+ZECq1dGDHEYjbkb9X2WRHPonFJlQOm8muPFsuc3ohmtvgP1UW4HXf/Jm
-	 IWJheGNv67fUsjVGhMfcRzXKVnuMvnichww/37NF9PHXFHJ9bIBLuKYYAEN2bQ8RGbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=purestorage.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=VcnOR8oM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.52
-Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=mMI43E7z99DZHCr+xk7qCnvpzc5vJCRvMKocLvKJXtA=;
+	b=uuMn/8enf565hertE8nVLoQrvvFjtWnia1li3sl8rqsAH664l//UV2qYFg20DTGy7s35
+	 Z5U+yTvFZ8D6oTo+W28kmegZa7wkj87fzv/SjrHvVkP6keBaGLIEoeoJGLmcHFVUrZsp1
+	 9AskReTXpbqPv4d8az3IxwXGWI1PBuMW1VNOdS55nrVq3FNxvia3jTh2xqqFTqTkyUtZm
+	 2N6UcPjW3r/zWAes/ijE/1BK6n/kEvHKvbDVwohifZinMfWTTQfVyskNLbR9fk1g0lkwF
+	 hcx2HIgO51uaj8EpRQTIEgdiV8sbWYkrnafRQqY04ziUmLuqRN7+Pw9LfeZupEelIqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tpQOJqW6;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22447606A322
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 04:49:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22447606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90756606A323
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 04:58:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90756606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=VcnOR8oM
-Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-86320a60314so1876661a34.2
-        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 20:49:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796186970; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YJxOnxzwdcpZfeffko5Dm8SF1gp9AeS+uaykXq3B+MuNR8j1SlebBrG4n2CZpZMipl
-         0V+4dyFSACINBHLgRj7IjU2H9rKr4ql7mGpytrUIipQjoC4snZCfiVWSROGBYV3seFkW
-         sRBMqv+bdW6/bNRhFVWiea8AJXYNgd6fQXnnLobTJH+OIjT8cDXTAWAcmfayLaRGZB47
-         BA1i7RKufWv3GN8UQS0Wxf0tPkXMWINd9TRPVi7Xm0lxrvmKJVdMRJXQSu5rhvlClT7Y
-         REjDjgcqqXOE3Bc+C9OYJSxcgOmRadbt+kb6d7DXMcqyng2h0pLm2Nq2KuHTI5UQZgfG
-         I83Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=VmxBSsS7opJ1ISWatlx58FX4zI0y/CKrOkkat25zTyU=;
-        fh=RCVm3vrl9tkraWpqUCF7yBLSnrsW4XMWeEnPNAeLtw0=;
-        b=o9+5YR+lUE2Jsh0p6oXTOVsNmPzveFd6uyWGIW0r6HNQ1ObK27t+YFbsdG+umyNyqk
-         tRvHnRwZtMcMfxJMvmL1E/5pMXdDMGXHsrX+fS74wgbsrF9MhH51h91Lm9EBkBPkRlpC
-         CljUn4Nqs9fR8eBc9V5//t+kGHvigkveKPb7rkOU558E724GH49mZwWmBJEyunnp913O
-         zPkbkQzZx7+Re9NOgf7BKJ9JWCkATg8xDDmv9YSOMiX14ZLNHCg47Nwh4UzOm7Ns3Mr1
-         pOfyoxVkLTqZBQW9iqNPwsMZ4RLRmLe9uskjfRE1FFUqshR2xBVxIFxkiKLY+2gUqMCu
-         x4MA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tpQOJqW6
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce103a1cf0eso586268a12.0
+        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 20:58:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1796186970; x=1796791770; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VmxBSsS7opJ1ISWatlx58FX4zI0y/CKrOkkat25zTyU=;
-        b=VcnOR8oMbXhp+QTNC5LmRRoiU0bQd0BNlL6eN+8+fHWU5REtNVqiVadh0cuw2jKxwL
-         Opqz1673VrcG9Tc7LYPlC66Iqka/cskiBD1KydioyxVT/FuKCYkx8FlM2yLa4FKzJQj9
-         Vq3E5Cbz3Ej5XizwV5a6g9aftzGtpGMnck3UzLuZIGlrjZoNy3TobvfXjJQNn0UvxrxQ
-         AH0LRQ3Wl3A+GBin7HdAGTFgzOX68A1G7KZgHJkvycuBxHZNZcRz3oITaj1qdNKGzfmY
-         NQAvlwwwHeIUjA30c0BheKU119G5wz6fPXRq0b6Coz2ul2RGLySRXJpKOf3dkyiDRThT
-         uP7Q==
+        d=gmail.com; s=20260707; t=1796187529; x=1796792329; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
+         :from:subject:message-id:date:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mMI43E7z99DZHCr+xk7qCnvpzc5vJCRvMKocLvKJXtA=;
+        b=tpQOJqW6xifnAC6Qsa0qoBTZ7BqY9X7ZhYWxWEsImlUPb0yzAicKPYhH4MYwyq4TED
+         S4jrHx4Ml/NEuDZPMe3zwX0y+K//1koYAydUe0X9z8MTPcPw/T9ql2/Wo+JarKz8z5Fm
+         i1+chOzV+KfY50/ZmVFeI2U4fPi0wfpsEmceQ/Bi0mMAHX9QV2EmNwMx2vMaf7oYqRbT
+         4WHMp96JYjNiXQZIqczUEkBC5SGewjBy7jft7Gg4FFcEnLtmmUaWPQrVgS7ezvUnib48
+         ewwNEdy0+Vz0gYo/V4UGHe776XoMxB668f7X7nMJsIs6WKhLHba+Wb2UmYg3Nsf22e67
+         /g9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796186970; x=1796791770;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796187529; x=1796792329;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
+         :from:subject:message-id:date:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VmxBSsS7opJ1ISWatlx58FX4zI0y/CKrOkkat25zTyU=;
-        b=lXlZcX+TY32PcT7eJZ4Ru0dg5F4RzARecOemh3Q3VgZ/xvEQZYdJxfkmaRj0xv037q
-         9LmlmnUv4XbCQs4XjjIpFlVOkTpU6blymDu/uxDi9Y34mwre7m2c/p3sZSOM758beRnU
-         DuLu6L0eQLWNahPfj6Bjz1vobmK202F8dtGltvvgJ8Z757ve87JL9w0UuMeQNq8/DYLj
-         SLq/da68l0oSETfIfRuXfd0YoURyww16ceR5WhJb0bulhNUIBC4ZL6vWubLHoBtOm4lS
-         mdkR2KwoddzgyOIf7m3iBkD23t6pfSP1UcYGI6kcBpgHp229mVFFpCNPhGhB3GOBh7wn
-         6uxw==
-X-Forwarded-Encrypted: i=1; AL+hErHiNq0V5D1tqpfIaoirncIF2Jxkpc1vEi1ZsmBcazWsJutF+SdKCsLkTSQFoxw7yJ7yiwK0d0t66YNHYafE5lQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z82Q98Hcno064IBSa6xJVWmd3WKgBCwDppYs604LJ371XN4trUG
-	Z/yT8RL8tyY2M16fLGkfffcE2dV2T/MBxpxpp46GQX2rL7xoXLKTeruFR5VmD6yE2Bf5/Y8+br9
-	KL5MKwv5jEO4FoDYR/tJP5MbXsGzsYmXAPzJIhayN5w==
-X-Gm-Gg: AZFdTZcnpOGR3IP4PMK1vHAgK2jD2wxXWfSWrHGtH0gDnvvNTkHJb1/efoWcAnfM2Bs
-	tXBfZ+8lCnwsBQyGt1zijokqE6HHOEDaVb0NLHn/yCT+JahiCk0neOM37I/PJQhpzJpBXvdbeqN
-	E+StHbZzhfSJC3UD4Dp/IfA4ww3tgrD1aJOOk2uNpbM9E1sCqX1/wmu37UmQItJ7/Zv1otM6BpM
-	uhMcfymMeF6E0RrjEWH2X238OUIanqRPjVzsdNPin7i7yevqn8rg3Z/Hf3HJ9JZ+bu13PRAH+4Z
-	12pdAU34mhC/hOy88Ah6UKmSaLbIx1uMFM1Tc8mjmEIHiJxeUQIy/V4S+FCG85cTn6mcg/CcaxJ
-	D4COPYoFaaof9aUPU90ukw9fE5ddXuEwQ/P7I
-X-Received: by 2002:a05:6871:ed1b:10b0:4ad:5f41:5257 with SMTP id
- 586e51a60fabf-4bc8219c94amr38900953fac.4.1796186969979; Tue, 01 Dec 2026
- 20:49:29 -0800 (PST)
+        bh=mMI43E7z99DZHCr+xk7qCnvpzc5vJCRvMKocLvKJXtA=;
+        b=ieG68HuxL7QLUYFosaRSHjLB6TxvX6G8YYkZV7jzok1AsoYMMvq1LoCrnevlu3DY5U
+         d0O07lTd3NR3dhmwdwp9tPDU1T3R86KpYDrSWm3EGk3AG7RK6U8+eMxL3rV+qIVV33Jr
+         0HO78wq73GQhI4uyPGnS+W+ob9FMGDGnrjI8AGs1V5yexx7FJ42xcnF7y/MkZu86jHtM
+         FbVbiuA9q+PwFbbmhdHqazx/5X5tWGqw5/e3r4EjnQhlkGBerSiEmbKUeGwbXIdmJysD
+         Szpc/Y3EPVhiSE+Gm9+KhhmWPXYrPy7/716LAMd5PBpuWHLyWdtD1EIK0mzzIVcDIHsC
+         amNg==
+X-Forwarded-Encrypted: i=1; AL+hErEDI4UBCaEVmWDwh0MoAh74J0GyWzB15hPwIrcDVI3/8aAftGVoP4BR+IjxkWvZnBPHUYOtMDc0rZOEimJAwV8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9p6gklBim8dzqQULdH2GXKeiJYV25oxUWFBfOuCGAZAmmLMYED
+	qRPlj4o8LcWJcd8U46kgS0zW4ocfrHUOs5RSdWet2d99mMcGMlhQDdar
+X-Gm-Gg: AZFdTZcveLjedNzPbw51twbDyNmpp0ddJbZ6vO6UvWzm5OCJWPyl7CuOYXpX8k1VYN1
+	9k67qfi6hxYrHNCX4XWLf4ohTjpT6771zCUk0r5mq5RgXyvIig9HXijFN0ronfbgo69jodMv6OD
+	JkI6ejMzRj83huFs/aXNDMWCGurH33RTN5lojwMrBzH4bVC1p6i8AbzeA031zNPLcwOgckzNR5m
+	luXxi1KKw/4c6dIGmn3uU8l9yhqqKiCdrkC+neN7h+uQQl45Fkf418m9NTwrRVIsjwxO63JcJp5
+	YOrDppQpPqwoT3wL4ToTMcBzjHfLkFV2Ua23ct7lVElO4NqRzIxBeX4cTPynHAmpVoYan4EOITp
+	jEDyaCTV5QqVWQs2euOPAHDcgP/ocOw0QE95rNj0hmcKY0VLzz8LWy0JqZSAaDk/A65oVEJMUiz
+	u1k/fbDlhe3imjRrt8h15/6yC4hMVnH8jWBtTsJSGqXQzd3RBz1hRV91D4057UrQvjIPbT8RwIe
+	tnAaaVhEIi0+URhpAqxuwigbg0KYnyyB804YplkQMTRpyqTQ/nW58W92flPDEM5wShvAyMgZB/k
+	MV2KDUKS9D9RjCri27hxbPbBGurqSj/dUlFE0G+l7pQxA68+En7jrSAwqlUYQrevtWKy2QxOajG
+	RbqUWX9q/bhup8B+rb30wEtFAyt8JXQLmWbSd9b8/ROyWq3hHd/ZKdZQ=
+X-Received: by 2002:a17:90b:5888:b0:3b5:a3:442a with SMTP id 98e67ed59e1d1-3b500a34677mr25048906a91.40.1796187528502;
+        Tue, 01 Dec 2026 20:58:48 -0800 (PST)
+Received: from localhost ([153.61.198.241])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5210be133sm29086549a91.11.2026.12.01.20.58.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 20:58:47 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 04:58:47 +0000
+Message-Id: <DN9ZC6OZHHL1.1SQ8MF28DZA6V@gmail.com>
+Subject: Re: [PATCH bpf-next 1/2] libbpf: Skip reading /proc/kallsyms for
+ typeless ksyms in gen_loader
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: =?utf-8?q?Thi=C3=A9baud_Weksteen?= <tweek@google.com>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>, "Shuah Khan" <shuah@kernel.org>, "Siddharth Nayyar"
+ <sidnayyar@google.com>
+Cc: <bpf@vger.kernel.org>, <linux-kselftest@vger.kernel.org>, "Martin KaFai
+ Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>
+In-Reply-To: <20261202003234.2630157-2-tweek@google.com>
+References: <20261202003234.2630157-1-tweek@google.com> <20261202003234.2630157-2-tweek@google.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,103 +108,96 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201095153.1012606-1-tom.leiming@gmail.com>
- <20261201095153.1012606-5-tom.leiming@gmail.com> <CADUfDZowWKF-Gw90UpX-NnE+t-5mzpVjcgdzDoxERAu_u46-4g@mail.gmail.com>
- <CACVXFVP2=wkqtgw7x_LY4Uogwqm2fCVF-R7Q=a8HZBj5eVYy_Q@mail.gmail.com>
-In-Reply-To: <CACVXFVP2=wkqtgw7x_LY4Uogwqm2fCVF-R7Q=a8HZBj5eVYy_Q@mail.gmail.com>
-From: Caleb Sander Mateos <csander@purestorage.com>
-Date: Tue, 1 Dec 2026 20:49:19 -0800
-X-Gm-Features: Aa3M54owNe-KH5SaM-wbCA__bSUjkui2NShFq8BtYAg6gTWEplcUvL4qg-moKhw
-Message-ID: <CADUfDZqnPE1rjC80OA56Z6KEZJXx49tmY+NRejo0EKJZ-hi=tg@mail.gmail.com>
-Subject: Re: [PATCH v2 4/5] ublk: fail a short zone append
-To: Ming Lei <tom.leiming@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org, 
-	Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 7:34=E2=80=AFPM Ming Lei <tom.leiming@gmail.com> wro=
-te:
->
-> On Tue, Dec 1, 2026 at 2:04=E2=80=AFPM Caleb Sander Mateos
-> <csander@purestorage.com> wrote:
-> >
-> > On Tue, Dec 1, 2026 at 1:52=E2=80=AFAM Ming Lei <tom.leiming@gmail.com>=
- wrote:
-> > >
-> > > A zone append that the server completes short is ended in full, so th=
-e
-> > > caller is told that the whole bio was written while its tail never wa=
-s.
-> > > Requeueing the rest, as is done for a short write, doesn't work eithe=
-r:
-> > > the rest is sent as a new zone append and written again at the moved
-> > > write pointer, and blk_update_request() then fails the bio anyway.
-> > >
-> > > Fail a short zone append with BLK_STS_IOERR.
-> > >
-> > > Fixes: 29802d7ca33b ("ublk: enable zoned storage support")
-> > > Signed-off-by: Ming Lei <tom.leiming@gmail.com>
-> > > ---
-> > >  drivers/block/ublk_drv.c | 13 ++++++++++---
-> > >  1 file changed, 10 insertions(+), 3 deletions(-)
-> > >
-> > > diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-> > > index 5cffd8c4e0a3..3afca4f1114f 100644
-> > > --- a/drivers/block/ublk_drv.c
-> > > +++ b/drivers/block/ublk_drv.c
-> > > @@ -1597,11 +1597,18 @@ static inline void __ublk_complete_rq(struct =
-request *req, struct ublk_io *io,
-> > >          * FLUSH, DISCARD, WRITE_ZEROES and zone management requests =
-usually
-> > >          * don't return a byte count, so end them directly. So is rep=
-ort zones
-> > >          * (DRV_IN): its reply can be shorter than the buffer, and a =
-requeued
-> > > -        * rest would rerun the report. So is zone append: a requeued=
- rest would
-> > > -        * be appended again at a moved write pointer.
-> > > +        * rest would rerun the report.
-> > > +        *
-> > > +        * A zone append can't be completed in part: a requeued rest =
-would be
-> > > +        * appended again at a moved write pointer. Fail a short one,=
- as
-> > > +        * blk_update_request() does for a partial zone append.
-> > >          */
-> > > -       if (req_op(req) !=3D REQ_OP_READ && req_op(req) !=3D REQ_OP_W=
-RITE)
-> > > +       if (req_op(req) !=3D REQ_OP_READ && req_op(req) !=3D REQ_OP_W=
-RITE) {
-> > > +               if (req_op(req) =3D=3D REQ_OP_ZONE_APPEND &&
-> > > +                   (unsigned int)io->res < blk_rq_bytes(req))
-> > > +                       res =3D BLK_STS_IOERR;
-> >
-> > I'm not sure this check is necessary, looks like blk_update_request()
-> > already checks this:
-> >
-> > if (bio_bytes =3D=3D bio->bi_iter.bi_size) {
-> >         req->bio =3D bio->bi_next;
-> > } else if (bio_is_zone_append(bio) && error =3D=3D BLK_STS_OK) {
-> >         /*
-> >          * Partial zone append completions cannot be supported
-> >          * as the BIO fragments may end up not being written
-> >          * sequentially.
-> >          */
-> >         bio->bi_status =3D BLK_STS_IOERR;
-> > }
->
-> I recall my last reply, sorry for that.
->
-> That check in blk_update_request() only triggers if it is given the
-> short byte count. Zone append is ended via blk_mq_end_request() here,
-> which passes blk_rq_bytes(rq), so the short result is never seen and the
-> bio is completed as fully written. So the check is needed.
+On Tue, Dec 01, 2026 at 04:32 PM Thiébaud Weksteen <tweek@google.com> wrote:
+> Also fix emit_relo_ksym_typeless() to only ignore -ENOENT from
+> bpf_kallsyms_lookup_name() when relo->is_weak is set. Previously,
+> -ENOENT was ignored unconditionally, which silently resolved missing
+> strong typeless ksyms to 0 on the target kernel (previously masked on
+> single-host builds by the host /proc/kallsyms check). Enforcing -ENOENT
+> for non-weak symbols ensures missing strong typeless ksyms fail at load
+> time on the target kernel now that host /proc/kallsyms is no longer
+> consulted.
 
-Ah right, I forgot the previous patch made all operations besides READ
-and WRITE shortcut to blk_mq_end_request(). I guess you could just add
-ZONE_APPEND to the set of opcodes (currently just READ and WRITE) for
-which io->res is checked and the blk_update_request() path is taken?
-But this approach also seems fine.
+Yep. That's a real issue. Thank you for working on it.
 
-Reviewed-by: Caleb Sander Mateos <csander@purestorage.com>
+> Fixes: c24941cd3766 ("libbpf: Add typeless ksym support to gen_loader")
+
+The tag invites a backport. Pls drop it.
+
+> -static int bpf_object__read_kallsyms_file(struct bpf_object *obj)
+> +static int bpf_object__resolve_ksyms_kallsyms(struct bpf_object *obj)
+>  {
+> -	return libbpf_kallsyms_parse(kallsyms_cb, obj);
+> +	struct extern_desc *ext;
+> +	int i;
+> +
+> +	if (!obj->gen_loader)
+> +		return libbpf_kallsyms_parse(kallsyms_cb, obj);
+> +
+> +	for (i = 0; i < obj->nr_extern; i++) {
+> +		ext = &obj->externs[i];
+> +		if (ext->type != EXT_KSYM || ext->ksym.type_id)
+> +			continue;
+> +
+> +		ext->is_set = true;
+> +		ext->ksym.addr = 0;
+> +	}
+> +	return 0;
+>  }
+
+No need for another loop and the rename.
+bpf_object__resolve_externs() walks all ksyms already.
+bpf_object__collect_externs() zeroes ext, so is_set is enough.
+Set it once for typed and typeless ksyms.
+
+In place of patch 1... pls double check my logic.
+
+diff --git a/tools/lib/bpf/gen_loader.c b/tools/lib/bpf/gen_loader.c
+index 749a86c..3376770 100644
+--- a/tools/lib/bpf/gen_loader.c
++++ b/tools/lib/bpf/gen_loader.c
+@@ -817,8 +817,10 @@ static void emit_relo_ksym_typeless(struct bpf_gen *gen,
+ 	/* skip typeless ksym_desc in fd closing loop in cleanup_relos */
+ 	kdesc->typeless = true;
+ 	emit_bpf_kallsyms_lookup_name(gen, relo);
+-	emit(gen, BPF_JMP_IMM(BPF_JNE, BPF_REG_7, -ENOENT, 1));
+-	emit(gen, BPF_MOV64_IMM(BPF_REG_7, 0));
++	if (relo->is_weak) {
++		emit(gen, BPF_JMP_IMM(BPF_JNE, BPF_REG_7, -ENOENT, 1));
++		emit(gen, BPF_MOV64_IMM(BPF_REG_7, 0));
++	}
+ 	emit_check_err(gen);
+ 	/* store lower half of addr into insn[insn_idx].imm */
+ 	emit(gen, BPF_STX_MEM(BPF_W, BPF_REG_8, BPF_REG_9, offsetof(struct bpf_insn, imm)));
+diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+index e66e848..69f11d7 100644
+--- a/tools/lib/bpf/libbpf.c
++++ b/tools/lib/bpf/libbpf.c
+@@ -9663,12 +9663,6 @@ static int bpf_object__resolve_ksyms_btf_id(struct bpf_object *obj)
+ 		if (ext->type != EXT_KSYM || !ext->ksym.type_id)
+ 			continue;
+ 
+-		if (obj->gen_loader) {
+-			ext->is_set = true;
+-			ext->ksym.kernel_btf_obj_fd = 0;
+-			ext->ksym.kernel_btf_id = 0;
+-			continue;
+-		}
+ 		t = btf__type_by_id(obj->btf, ext->btf_id);
+ 		if (btf_is_var(t))
+ 			err = bpf_object__resolve_ksym_var_btf_id(obj, ext);
+@@ -9699,7 +9693,10 @@ static int bpf_object__resolve_externs(struct bpf_object *obj,
+ 		ext = &obj->externs[i];
+ 
+ 		if (ext->type == EXT_KSYM) {
+-			if (ext->ksym.type_id)
++			if (obj->gen_loader)
++				/* the loader prog resolves it */
++				ext->is_set = true;
++			else if (ext->ksym.type_id)
+ 				need_vmlinux_btf = true;
+ 			else
+ 				need_kallsyms = true;
+
+pw-bot: cr
