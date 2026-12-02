@@ -1,118 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211101;
-	b=Yd2Fa82O+hXGjaeeQdy1YCm4snXwOKbkR6XTXnZln5jsrta8CRoAGm2SOYAtcg5KUV/e
-	 TBzIgR/QXsiKQsam8zyk/NR1VCEnv3UNwHQhb63zD+LwFAKkkQBZCAfuLvzXBIu2BTWzo
-	 d30zkh4y4jbqQPWDEadqXP3H2EAjq7KWpS7yYfoCnH/8oWk15ok3uayXyR/v6DxytC67n
-	 7yQjC7q4JrL7AiGaqrmSe4hPAge87r5wSFhY9NTXzBF1Wbh/bPb1M/PRQST8j6Z6CoqZf
-	 Z8uT+csigGAKxDEbtcwUtt9q7Oe8WxImxKCFJsI0HwTCtA7IX2kEvSUbMagvMseqzJg==
+	t=1796212673;
+	b=xtzNkcHel3FdXF0+UjGSkquI+LK6RW9zL5L4djga45VpqXVy311p6uWONsBS64WzfNhz
+	 2kM27FP9yVrcgCz+JJ6X1i20lR/u9gD92JmFBJ3nu7XOS3OxoT3JGIcr0BrEtSMruCZRL
+	 OK5Eyto0nd6lngac7VbyoWo/RAKD92PD/CRVQRBeQgsphLYN5xJ9Pjs6ErKftMMiAjijH
+	 WGdYTRQJOxRJ0Rsd+lciPQ30compPlTmU6TpGTKaxy+h1yV8IbFt1vDHpJF6j8rmbdicK
+	 RvucRtegwCnDx8W1G9Ik7gpVuzz+TQE1NtMTI1Yb4PvtYEf55Xg+ZKLWu4yipN0ApWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211101;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=p+oB5g9546NBogNNj0oesjx5XKlCNYxh0qgqwzl0a5U=;
-	b=cT4U93JWOvV+/7/iazofCXftEABRNHSUTlvWf/v4eXiNEPc4VkzLf3n0FSNK6smmD4Me
-	 lRShJm1ggqufEa8lf3H1SqU/eUvv7SVZJxUL99bSA92ovbvUokJmfCeQwcNUN1mYoAwrT
-	 1a3flWKLZ0+Pxf6R99QCPV2eB31LhrVevDR79iIjr9THb2qQLbnah3NUZSkqEtxQZqXuW
-	 P3mQwTU00WGc3kQJrS86yPiDRWQjtHzoz2DhkE0Tj6UM12N8LK4OYju3XvT4noQi35xju
-	 egyWpzgDZOeOx++B9orNCw62oHMh99apDJjgKDcsqJ4voLJWkI8u+GetFFZIQttWggQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212673;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/6piv6mywrUQ13x1dEpRZyAs5gQLB1OZ7R/glDh7Zzs=;
+	b=XpJbt5DAQxLZO8hNFm4k0TMNLjuWxw/Yjlo5wQPGURj7EaHBAOf/iGI3ZSdAo8H4en9j
+	 WKDKAl7RU3ZlsiarMCaoTyMymE3klTi3oy2ehtetAuPbMr1zVB7SLP8hxA2FwehI5sr62
+	 szgmfDXq30dYJgCSfjjRsAJAonCQHlLhDIihTY6OC3J/RpMaSCL3gusUQRRj0aYKaje6F
+	 aaAxWsw9Ghy0y4rhHgoLXRzWiJyEi9iqgPe9/rl3jVEB2J2/Qs5V2J+X07N4/2845sR4X
+	 M0YwakIdWqvXyZud0qFwGgJxzWzertXDgga8PjLWCKeqdheH/N9uM9EL35lKL4uX/cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6bCNQ0C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uIcIJwEd;
+	arc=none smtp.remote-ip=74.125.229.4
+Received: from mail-dy2-f4.google.com (mail-dy2-f4.google.com [74.125.229.4])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 44ABE606A325;
-	Wed,  2 Dec 2026 11:31:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2E02606A325
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 11:57:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2E02606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6bCNQ0C
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 50D911F000C1;
-	Wed,  2 Dec 2026 11:31:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211101;
-	bh=p+oB5g9546NBogNNj0oesjx5XKlCNYxh0qgqwzl0a5U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=n6bCNQ0Clkh7M3LLXH6Gm8A2XGXrdYTxya7s+7xXTsO7P//Bt68J0rM08u8ecOVpL
-	 skkXNyXVZmiD5G9/J/O9iPDyaF782DthN9oA1KB15wIzLn3NifgAldyQ7y5VtVvM3z
-	 qbNSdKfMjxk55awz4IV0A+YP4y1gT7tBDaYf0NCGfiJB7WNTL3qNmPOC0NtyELPTdf
-	 qMFJAs82CAY6HY8FE2glK1+bfdXhBUnojEOVt/AGk9QhKQ2DC1IsSY2+grqcMRresd
-	 eRROuQ+0H69CV5KOAs8lwWIAZ957P8jOPLADVVt6KiC0GMalT7gT8wCY/0X/ehRGko
-	 k3bo9gwV4Bsrw==
-Date: Wed, 2 Dec 2026 13:31:36 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
-Message-ID: <axABmMUfM7FNPbUY@kernel.org>
-References: <20261201031002.593830-1-jarkko@kernel.org>
- <20261201031002.593830-30-jarkko@kernel.org>
- <aw86AMDZZdPft3m3@kernel.org>
- <aw89-6Z7cNQXs_zr@kernel.org>
- <aw_uHbrZwtRzu1s5@kernel.org>
- <aw_vr8pSdPtBupK9@kernel.org>
- <aw_1N_zn85YSjjRK@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uIcIJwEd
+Received: by mail-dy2-f4.google.com with SMTP id 5a478bee46e88-387362aa672so97231eec.0
+        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 03:57:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796212672; x=1796817472; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/6piv6mywrUQ13x1dEpRZyAs5gQLB1OZ7R/glDh7Zzs=;
+        b=uIcIJwEdZEFGkLUpTOazpE5yjAXIhX899kmGmo1jYjld+BVA6CxT/1GTKeti2W0o3R
+         h+z1gBBXUlvRqT/H7IcaLLgw56avXGNOLzKhlrKeI+nL+kagD2J5pRbF7Zy8GAb/wpkW
+         hFMnXlccu+aI79nC46TEMSVogpXPFaaNrg7Hq6u3gtw91hsP2bPWHIq/vLciggJvaZWI
+         w92XqDu2XquiCsk47/IlBXfacOL8DvdhUoXZCn6Pj3SLob84bJ36dIGNU8/KSB4SIjTp
+         elrm2xSAdPLHIU/mHBFjN6XqTAk6nIkWBs2Gaw1Z5LTkK88pul8Q2210FiRuk//1DyEg
+         khNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796212672; x=1796817472;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/6piv6mywrUQ13x1dEpRZyAs5gQLB1OZ7R/glDh7Zzs=;
+        b=dM+ZeKHDDAkp5ELvvoKU5kWZpX0NBLr3FtmT26Spj6f7qYFUP0tcV/010MY61VWz6n
+         be0upzCIfpVJ09ZE5nTPnGL2a4OS/vadgSHxZxHCiL3Jg6mJT7j1C4ahMfIhmo+fT6o3
+         6LvdrWqnVF8ztH1PCRUVjnS5dYtxLvP7uDoUFFBHtBOwmmd6AbnhbgFQ5sJgnMjXoUsN
+         W/COi5ieReGqs2Ffj/7qTdZu4mWYgC8EHuFSLoK8e7YBj5vZP49yrJth8S6FoVV1gl7Z
+         QkT6RKCJgJwdvlHpERp7+gV7tEzj/ZwyYy/BmKn5+oqkZgeow8q81TcbIPCd+yUTl9PW
+         zExg==
+X-Forwarded-Encrypted: i=1; AL+hErGFn+FahPqBBpsszvneiMh+Ub4/1wHGBnr1ibxyHfSjLdIR9YVGqZtnzsFkAVj430Hhk/oiJTSfR27t4K/FIxc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8bbJj7WHfZrzia9jfGk+VboxD4Dy9bw9nBhmPS2BpQglBX3YXe
+	V3iD7XPjXcdCGpwF12+J50v4A5KKosDEuojo5f/GPhdnOxyLtURD2PM=
+X-Gm-Gg: AZFdTZecUf8JdaxeRAAA8K6icuGJG7PAfco9YQAezaNOyKaPpcJ3nOMLo/3RwlrZRjS
+	mfvXybLgc6IcfbKuFIEa2L11Fmh39MKoKP9MCOb+CvHbDayf6CISYTMY917fVcuzNxD2/XUSChH
+	KdmRdesSw2gpYCdiX5CMWsmhNQJmYZFUUzd1OxoIHKPQEzY/1LFuDkGarWzeQYzwz9G3IPQFPCI
+	l+dOqguD+Vn33zYDAu6f4ehExxiyxjz/7Tlvc3rnPJyp2usL/NezB23kkphReKB+pVCeShOlUZi
+	BZEsdlRAntQZXLJoJt05TW3MgLdZWerPVwiLqCzsC2pwLye+JvLwUM0d2aVF7DfhqkfDCq8txz/
+	B54RAKOCtxHqOMYiaNfTn5ah5aQ1NDpUe/lShUi2DZtq2lIG1Dl5iEAJtCJUeElEUZ0oF7gwh7M
+	/tf2fBfTYR7Dj1BGAZsr1wG6m6y0EekJDcTYF5dVkcxYs8ymbILW19+QTrRuCYuXuJcRboCwCvf
+	U8h21WWdddsnx3Xt3xm2DHWmoDrgmafo5EM8zWM75BMB/7ZcPJB05LAhM/FXplG9ihLlqo+jODR
+	RQZg3bklL6mgrnDyoTNjjI9gx7A5yvgD881P2FW1X+z7
+X-Received: by 2002:a05:7300:c696:b0:386:c4bd:7ff0 with SMTP id 5a478bee46e88-386c4bd8670mr25375087eec.13.1796212671892;
+        Wed, 02 Dec 2026 03:57:51 -0800 (PST)
+Received: from localhost ([2a09:bac5:3fb2:1a46::29e:b2])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7fc3sm105317822eec.8.2026.12.02.03.57.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 03:57:51 -0800 (PST)
+From: Murali Krishna <muralikrishna2444b@gmail.com>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: Murali Krishna <muralikrishna2444b@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v2] selftests: net: add tests for the QRTR socket family
+Date: Wed,  2 Dec 2026 17:26:28 +0530
+Message-ID: <20261202115642.255726-1-muralikrishna2444b@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <aw_iRO0E7odGeg2I@fedora>
+References: <20261201104515.45339-1-muralikrishna2444b@gmail.com> <aw_iRO0E7odGeg2I@fedora>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -122,77 +107,30 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw_1N_zn85YSjjRK@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 12:38:52PM +0200, Jarkko Sakkinen wrote:
-> On Wed, Dec 02, 2026 at 12:15:16PM +0200, Jarkko Sakkinen wrote:
-> > On Wed, Dec 02, 2026 at 12:08:45PM +0200, Jarkko Sakkinen wrote:
-> > > On Tue, Dec 01, 2026 at 11:37:04PM +0200, Jarkko Sakkinen wrote:
-> > > > And if the patch set won't fly, I'll discard it without second thought.
-> > > > 
-> > > > I can measure this and if the quantitative facts fight against what I've
-> > > > been doing, then I can at least fail with a peaceful mind :-) I also
-> > > > proactively want to prove myself wrong, and there are odds that of that
-> > > > being a legit outcome. That'd be totally fine by me.
-> > > > 
-> > > > The topic is complex enough that I rather trust in measurement than
-> > > > arguments (including my own ones).
-> > > 
-> > > I ended up doing a trivial and non-portable wrapper called nsexec-cells,
-> > > and instead of deleting kselftest, I ported it to use Cells uAPI via
-> > > in-kernel syscalls. The commit was renamed as
-> > > 
-> > > 	"selftests/cells: Add Cells test suite"
-> > > 
-> > > The code for kselftest shrunk to about quarter of its old size.
-> > > 
-> > > I can run it either with Cells-enabled kernel or, with nsexec-enabled
-> > > kernel by issuing:
-> > > 
-> > > 	nsexec-cells tools/testing/selftests/nsexec/test_smoke.sh
-> > > 
-> > > nsexcel-cells traps Cells syscalls and sysfs using SECCOMP, and
-> > > executes syscalls I introduced and pre-existing syscalls, such as BPF
-> > > LSM shenanigans, which is a sweet spot complement to what I've created.
-> > > 
-> > > I've now peaked the source code of Cells a bit but it is not comparable
-> > > to my code.
-> > > 
-> > > My code is not specially awesome kernel code but I mean... Cells is just
-> > > across the board quite bad stuff. There's no other way to put it.
-> > > 
-> > > It's now so that I finished the job; and Mythos finished the slop.
-> > > 
-> > > So we'll wait for it so that we can let it win this artificially mounted
-> > > context :-) Love this reality.
-> >   ~~~~~~~
-> >   contest
-> > 
-> > Freudian slip ;-)
-> 
-> If someone claims that it was done with tears and sweat, it is fine by
-> me, and I believe that.
-> 
-> If someone claims that the quality is actually great and it all makes
-> sense, I'd think again about tokenmaxxing, start going to gym and do
-> something to recover the cognitive abilities on top of that :-)
-> 
-> I'm also poet of Claude alike Haikus, so let's put the previous
-> paragraph into nutshell:
-> 
-> 	AI is like a car; but for brains.
+On Wed, Dec 02, 2026 at 05:17:56PM +0800, Hangbin Liu wrote:
+> The commit description is too long, maybe shorter it?
 
-My hyperfocus disorder, which makes me "overclock" from time to time, is
-something that I retain normally under control but this really just put
-me into alert mode i.e., I felt that I need to fix this situation before
-anything actually bad happens. Mind the spam but I fixed the thing and
-told my non-political engineering opinion about the topic.
+Sure, I have shortened it in v3.
 
-I don't feel anything if my patches radiate because of this; as I still
-executed the job properly. And I stop my gym break exactly now so that I
-can stand better code like this (i.e. taking responsibility of my
-hyperfocus disorder, and addressing the issue).
+> We build qrtr-tun as a module. If the user hasn't loaded it, the test skips with:
+>
+> 	no /dev/qrtr-tun: modprobe qrtr-tun, or CONFIG_QRTR_TUN=n
+>
+> Should we try loading it inside the test script?
 
-Br, Jarkko
+Yes, thanks for catching this. With the module present but not
+loaded, qrtr_endpoint skips all 13 tests and still prints
+"PASSED: 13 / 13", which hides the problem.
+
+v3 adds a qrtr.sh that loads qrtr and qrtr-tun and then runs both
+programs. Run as root on the same machine, everything runs:
+
+  # Totals: pass:12 fail:0 xfail:0 xpass:0 skip:0 error:0
+  # Totals: pass:13 fail:0 xfail:0 xpass:0 skip:0 error:0
+
+I will send v3 shortly.
+
+Thanks,
+Murali
