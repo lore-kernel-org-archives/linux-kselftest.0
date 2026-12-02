@@ -1,74 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796246517;
-	b=pYrF1La6ngGTmru2KqPffY3ewIPFmJVUSfC4ehl5iCWRfEORPghkBNp5COK748/BfrEK
-	 ToHQ/fBlFQittfUY4sLDhzEJ4ylEMBXXbh4WpXtU48g/DBDZ/QSFJ1gOX44sqDJMqGSTJ
-	 aiRqzmEqcA5f++8An2VVFxB7mHXPn4AORjQ8xsfoUrW6Ai97uz43UUKmWWLv+ThWdj0/7
-	 Dciwfsp6cMe3V7NVOgKmF+bHmpSfdPfNdxGkUlCcHNNLGemsd0qTOO1YzhEyfNbHWcW2c
-	 TZaufnt+MH7GDVYguO/wiqZilbzCyVF7sbT7c2H+mB6v2kvU88sZSSzhcLNHhnllrnQ==
+	t=1796246522;
+	b=gZ4M/i6ykZcP5oeu368uMe2JRKEPuGziKX8rx8EOpNOplNFNBq//awPo/yQiFRTK2aAJ
+	 63qvNyGkHiqFj2O6BESlHgdT+X95519KkFyOaZpftBBaXutE5RtRp3OuM7TvmYwiiitFv
+	 8tPmRSAnIXre6DUEJLDbyiad3CX72jtGGuB1iFnKdhMFU37BsCG2bmHGGAtAjrifuwGhQ
+	 4rieb8d9ltYs6chJvmLQ4yZNn3ZrvVEB3PpGgJqGC8Po1+4G8KNJ9Gbbqn0nrJRDi6HP1
+	 F3teMNyGB0zBQij/n9IutRidpZNDXPGQ4fhJJajpgUxyYoe6e7QzwYNidX/DtdwGmAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796246517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796246522;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Uey6Auz53GzAKDxGgMD7SbQX7jH5efUzgHS/FA/PLqw=;
-	b=c4RbvVc+qIquCiYhohZqBL+Eld0bgbz4MLUiNt6xqAmscTamR6LPTIOLjdahwUNGIRMv
-	 3ujyvTbYIn5Kr+v/11VZbcYWvXQKvzAoJjnBrn6KcFeMjzI21PaE7rft/4dXPLCy2ECmb
-	 MkLtopeG2ByB7xK78ZtYAGiKdVejTQw2QqhuNHAcLeHmmdGDnUgPtnrMPwNqPX6UMxTCs
-	 bHxYYpn3OHgezya2ZbxmqmOGgy9UUizkc9ykLAgg69lIlsYcPtWUDuCE3X2NUUfI+fWa0
-	 wxZxFUmmM24Z5TAxurAbGALjEw+/kPfDLwH846W590QM0SEiujqgMGxqrhf6HCgDDXg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ZInC353r6nviPX2KZ4C5g+Lrj9+cUEcpoXnHPr/cmNg=;
+	b=Y6yoZy5CGp88yj4jBFGnVkktx46KWjoFcOZwCql/4yB2jdcSmYxPufdieExDDoQT66tF
+	 lYck5rj1TIFBf84irq5o/ObPHLJzosyTMvr7M1Qfa6MVzjwA13RsJ2d1BbFWB+HDa697R
+	 VRRuzmuq8eGz1duu7dTCKaTEowZ8NrxSHVaEo9xbFEMwQJJkLsaE8mwC1m/ROBzLl87EV
+	 j5AZ0tnTg2LhP7Low4uBGVMCQ/95n3E0zO/c9U6T8L349dGD6xZfEOH4WjC8igC0ZBtwM
+	 6cDrFcAbNYkak/8AEtATGoZqMxFpMSdrFSWDfrAFscPgfMklM7+DFlcsmkg2Phr8aVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--tweek.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fzjHixRZ;
-	arc=none smtp.remote-ip=209.85.210.199
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Blks9zIR;
+	arc=none smtp.remote-ip=209.85.215.197
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84264606A32C
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 21:21:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84264606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ABA6606A322
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 21:22:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ABA6606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tweek.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fzjHixRZ
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8c5408e418bso9875097b3a.0
-        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 13:21:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Blks9zIR
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd0cf3b1c70so8307217a12.3
+        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 13:22:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796246517; x=1796851317; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796246520; x=1796851320; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Uey6Auz53GzAKDxGgMD7SbQX7jH5efUzgHS/FA/PLqw=;
-        b=fzjHixRZTr6cYHoGfHalYQYzS6zcb5ERsT+AL0VXMdQhkYas5Sc+AsRqWo+YiehQT7
-         OVPJUFfzENF4zuAJqCebGs7TCA/JkPC9ZhJgPBy6QhiJ1EPguT8GomS4mWKScz8v08+B
-         bYtbPwycAqaZkEKRBdTRFbTprR1iOFMI7JWZ/kCIp1u2MuYYW1raCZFlepWDGgKA3lkC
-         ucLjBH/Ub3ARoVX57Vg+ftExzj2ZpSiixK6vbyNsYd9voI8PNZMi/zpdop4EDM9tzxuJ
-         X6dNS8O1zY+p5xOacsJJI15NxPMDVgbu5k5opGsPOEvqYuxJoKnRp+J7BaMUIAz0daIK
-         gzUw==
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZInC353r6nviPX2KZ4C5g+Lrj9+cUEcpoXnHPr/cmNg=;
+        b=Blks9zIRQJ3K7AsGMC7yS4FF3y5u8AIX5Kaho0QaWE41MKuPjcd9UWUDJVDWoAyUE8
+         4rN/6TS3m7wEf7Ddbm1RBVoekEXsg0hxz/T3ezNe7kKtw+VwdZIK9JnmvN3ry5L7GKQp
+         uirEyfotdZeIlcJcNfyANEPAKqjjifDch6r+Kqm1P4z3ZPHg2RhTkko+xDc+KkHPPOhW
+         jI68px1vVdQDtwnfC/RypTx4gjcR3WHiGg/sQGxS7lDJLl/CA32KV3YmyQwamZUeOvi6
+         v10+V/43e5jqDVj6urS4er01nOEg+SFLXH3uLydOyfyfxb0zMuwEALnu6xlzMEDo+HvJ
+         fY+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796246517; x=1796851317;
+        d=1e100.net; s=20260707; t=1796246520; x=1796851320;
         h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Uey6Auz53GzAKDxGgMD7SbQX7jH5efUzgHS/FA/PLqw=;
-        b=YfO5D5XKlfYXjvfDqVBZiIW4icFqWecrYFqUE5pKa1btqPj96CjTutXsrg56cMqsqm
-         zQ3fT5ppPN9Bgy9WZTbkaJa5VPcZwGLMJgArTW3EK9UQCssWKpP/RsDvSclP6fTA+Suc
-         EUyZCzYggmIF5C3rktQc6urvsjkRIKMWf85NBCzaDK/cga8KUDLkbMyy37aOtWrd5uxB
-         tzo2O/lrEvRTiNi7U4UUVEeRM2ZskUPVYRd1gnPw/MdJanH2wyxllsTbNHXkhpjKAMza
-         zHURDKQBuWFds90+9tLmGsS2ZWwtYbWJg7uHpf35oMcqMBYmLi74bCdisH2jv4VCRyAj
-         JTmQ==
-X-Forwarded-Encrypted: i=1; AL+hErFfOHVSD/M9ttE6ZXdAeV5p05c/hfVXYpf0G2hOSNCyF+EpHyPgtHKxsCf45ArUrCGAvEXdIFbQ6e5eIXup8fw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+RCFGv756sbHyCENoI182pC/FEc3pCr4NJSzCquFIvqiNNyCJB
-	xh6VsYgp3NcIQCGOQD2wnu30/YZBhdpBJ0vQAo/UCqGjTW430tu2hogDX8YXaAWt2f01Auk2ZLK
-	CXw==
-X-Received: from pfar4.prod.google.com ([2002:a05:6a00:a904:b0:896:c545:14b])
- (user=tweek job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:8c81:b0:87d:e8a0:2389
- with SMTP id d2e1a72fcca58-8cd83960b2amr21450571b3a.21.1796246516377; Wed, 02
- Dec 2026 13:21:56 -0800 (PST)
-Date: Thu,  3 Dec 2026 08:21:49 +1100
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZInC353r6nviPX2KZ4C5g+Lrj9+cUEcpoXnHPr/cmNg=;
+        b=yzNql0ighaAUksb8H0OuJJfPl8GrJuYIrliKK26jFZRZwiAQXVi+jdt8KAPJsbI77V
+         XAYQ808XrDr63CvFquC22bDmi6L/VQ6sfQ3WcGS3mrRdRwcFRJzmYOjn/qC9WDaHtHoK
+         zRO/iGtteESlPJmIZMD+M7BHdQVIfqkNVtoOfPionYp7AXAgFbNNIRXPSIBGFlX7iLGA
+         QbrHjrdX+NPdoqQVFss5++XcdHJGT2G8VJ6wOGEe8r6cqyEO0iCclOnGUvyriBa/ce4H
+         4fwxPl7ptz5Xks6nkmVpPBQX2YeoQX7oE937jRutVk+dUUwuEesevEBlK3RAMxlkdrQe
+         +YKg==
+X-Forwarded-Encrypted: i=1; AL+hErEa8fhAufO54srt2dvOhViCgf2t7kg0Qb3YiSUio8kdzpDFm9aCW/oif1hCibQuk1BOSoz2wL4YAa8pXzkD8PY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9N8Y+gpBtiBV9BHP3jiBLY+HpLLq3ZKGlDTE7Y0901TgqXXKgZ
+	Rs2OaYfazsC7RYHqgZnWI+d7RPk01Z9V7YtsYRNBUD9Q1lV/+EqGOPSOAsFHJywql0aMxsJzJf2
+	fGg==
+X-Received: from pffi3-n1.prod.google.com ([2002:a05:6a00:c283:10b0:891:240a:3bb3])
+ (user=tweek job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:d52f:b0:3fa:84a8:fad2
+ with SMTP id adf61e73a8af0-4014c94c9demr43465033637.71.1796246520386; Wed, 02
+ Dec 2026 13:22:00 -0800 (PST)
+Date: Thu,  3 Dec 2026 08:21:50 +1100
+In-Reply-To: <20261202212151.1288936-1-tweek@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,70 +80,114 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261202212151.1288936-1-tweek@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261202212151.1288936-1-tweek@google.com>
-Subject: [PATCH bpf-next v2 0/2] libbpf: Skip host /proc/kallsyms for typeless
- ksyms in gen_loader
+Message-ID: <20261202212151.1288936-2-tweek@google.com>
+Subject: [PATCH bpf-next v2 1/2] libbpf: Skip reading /proc/kallsyms for
+ typeless ksyms in gen_loader
 From: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
 	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Shuah Khan <shuah@kernel.org>, 
 	Siddharth Nayyar <sidnayyar@google.com>
-Cc: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+Cc: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>, Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
 	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-When generating a light skeleton / loader program via
-bpf_object__gen_loader(), libbpf is supposed to defer kernel symbol
-resolution to the target kernel at load time rather than consulting the
-build host. Typed ksyms and kfuncs already short-circuit on
-obj->gen_loader in bpf_object__resolve_ksyms_btf_id(), but
-bpf_object__resolve_externs() still reads the build host's
-/proc/kallsyms for typeless ksyms.
+When obj->gen_loader is set, gen_loader resolves typeless ksyms on the
+target kernel at load time via bpf_kallsyms_lookup_name() rather than
+using addresses resolved on the build host. Typed ksyms and kfuncs
+already short-circuit on obj->gen_loader in
+bpf_object__resolve_ksyms_btf_id(), avoiding host vmlinux BTF lookups,
+but bpf_object__resolve_externs() still sets need_kallsyms =3D true for
+typeless ksyms and calls bpf_object__read_kallsyms_file().
 
-This breaks offline loader generation in sandboxed environments, rejects
-strong typeless ksyms that exist only on the target kernel, and leaks
-host symbol addresses into the generated loader data blob even though
-emit_relo_ksym_typeless() overwrites them at load time via
-bpf_kallsyms_lookup_name().
+As a result, offline loader generation (e.g. bpftool gen skeleton -L)
+opens the build host's /proc/kallsyms, which:
+ - fails in sandboxed or cross-compilation environments without
+   /proc/kallsyms access,
+ - fails with -ESRCH for strong typeless ksyms that exist on the target
+   kernel but not on the build host, and
+ - leaks the build host's symbol addresses into the initial ld_imm64
+   immediates embedded in the generated loader data blob (breaking build
+   reproducibility), even though emit_relo_ksym_typeless() overwrites
+   them at load time.
 
-Patch 1 short-circuits all EXT_KSYM entries in
-bpf_object__resolve_externs() when obj->gen_loader is set (dropping the
-now redundant obj->gen_loader check in
-bpf_object__resolve_ksyms_btf_id()), and makes emit_relo_ksym_typeless()
-ignore -ENOENT only for weak ksyms so missing strong typeless ksyms
-still fail at load time on the target kernel.
+Short-circuit all EXT_KSYM entries in bpf_object__resolve_externs() when
+obj->gen_loader is set by setting ext->is_set =3D true (ext is already
+zeroed by bpf_object__collect_externs()), and drop the now redundant
+obj->gen_loader check from bpf_object__resolve_ksyms_btf_id(). This
+skips both vmlinux BTF and /proc/kallsyms lookups on the build host.
 
-Patch 2 adds a test_ksyms_strong_typeless light skeleton and
-ksyms_btf/strong_typeless_lskel selftest verifying that light skeleton
-generation succeeds for a missing strong typeless ksym and loading it
-fails with -ENOENT on the target kernel.
+Also fix emit_relo_ksym_typeless() to only ignore -ENOENT from
+bpf_kallsyms_lookup_name() when relo->is_weak is set. Previously,
+-ENOENT was ignored unconditionally, which silently resolved missing
+strong typeless ksyms to 0 on the target kernel (previously masked on
+single-host builds by the host /proc/kallsyms check). Enforcing -ENOENT
+for non-weak symbols ensures missing strong typeless ksyms fail at load
+time on the target kernel now that host /proc/kallsyms is no longer
+consulted.
 
-Changes in v2:
- - Patch 1: Short-circuit all EXT_KSYM entries directly in
-   bpf_object__resolve_externs() (removing the redundant check in
-   bpf_object__resolve_ksyms_btf_id() and avoiding renaming
-   bpf_object__read_kallsyms_file()), per Alexei's suggestion.
- - Patch 1: Drop the Fixes: tag.
+Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Signed-off-by: Thi=C3=A9baud Weksteen <tweek@google.com>
+---
+ tools/lib/bpf/gen_loader.c |  6 ++++--
+ tools/lib/bpf/libbpf.c     | 11 ++++-------
+ 2 files changed, 8 insertions(+), 9 deletions(-)
 
-Thi=C3=A9baud Weksteen (2):
-  libbpf: Skip reading /proc/kallsyms for typeless ksyms in gen_loader
-  selftests/bpf: Test missing strong typeless ksym in light skeleton
-
- tools/lib/bpf/gen_loader.c                    |  6 ++++--
- tools/lib/bpf/libbpf.c                        | 11 ++++-------
- tools/testing/selftests/bpf/Makefile.skel     |  3 ++-
- .../selftests/bpf/prog_tests/ksyms_btf.c      | 19 +++++++++++++++++++
- .../bpf/progs/test_ksyms_strong_typeless.c    | 16 ++++++++++++++++
- 5 files changed, 45 insertions(+), 10 deletions(-)
- create mode 100644 tools/testing/selftests/bpf/progs/test_ksyms_strong_typ=
-eless.c
-
-
-base-commit: ac69c149f965b55e85798e516cb66e2bceb63f00
+diff --git a/tools/lib/bpf/gen_loader.c b/tools/lib/bpf/gen_loader.c
+index 749a86c43e7f..3376770e00f4 100644
+--- a/tools/lib/bpf/gen_loader.c
++++ b/tools/lib/bpf/gen_loader.c
+@@ -817,8 +817,10 @@ static void emit_relo_ksym_typeless(struct bpf_gen *ge=
+n,
+ 	/* skip typeless ksym_desc in fd closing loop in cleanup_relos */
+ 	kdesc->typeless =3D true;
+ 	emit_bpf_kallsyms_lookup_name(gen, relo);
+-	emit(gen, BPF_JMP_IMM(BPF_JNE, BPF_REG_7, -ENOENT, 1));
+-	emit(gen, BPF_MOV64_IMM(BPF_REG_7, 0));
++	if (relo->is_weak) {
++		emit(gen, BPF_JMP_IMM(BPF_JNE, BPF_REG_7, -ENOENT, 1));
++		emit(gen, BPF_MOV64_IMM(BPF_REG_7, 0));
++	}
+ 	emit_check_err(gen);
+ 	/* store lower half of addr into insn[insn_idx].imm */
+ 	emit(gen, BPF_STX_MEM(BPF_W, BPF_REG_8, BPF_REG_9, offsetof(struct bpf_in=
+sn, imm)));
+diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+index e66e848eb463..69f11d7d9a95 100644
+--- a/tools/lib/bpf/libbpf.c
++++ b/tools/lib/bpf/libbpf.c
+@@ -9663,12 +9663,6 @@ static int bpf_object__resolve_ksyms_btf_id(struct b=
+pf_object *obj)
+ 		if (ext->type !=3D EXT_KSYM || !ext->ksym.type_id)
+ 			continue;
+=20
+-		if (obj->gen_loader) {
+-			ext->is_set =3D true;
+-			ext->ksym.kernel_btf_obj_fd =3D 0;
+-			ext->ksym.kernel_btf_id =3D 0;
+-			continue;
+-		}
+ 		t =3D btf__type_by_id(obj->btf, ext->btf_id);
+ 		if (btf_is_var(t))
+ 			err =3D bpf_object__resolve_ksym_var_btf_id(obj, ext);
+@@ -9699,7 +9693,10 @@ static int bpf_object__resolve_externs(struct bpf_ob=
+ject *obj,
+ 		ext =3D &obj->externs[i];
+=20
+ 		if (ext->type =3D=3D EXT_KSYM) {
+-			if (ext->ksym.type_id)
++			if (obj->gen_loader)
++				/* the loader prog resolves it */
++				ext->is_set =3D true;
++			else if (ext->ksym.type_id)
+ 				need_vmlinux_btf =3D true;
+ 			else
+ 				need_kallsyms =3D true;
 --=20
 2.56.1.987.g2ec0ab4260-goog
 
