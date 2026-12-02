@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224527;
-	b=5e/mMNWrjT2Pq8/ERrvlN+TxwDdZLoBZSqA23ZWja86V7TPDAqoB8dREskHVdKIpZS5I
-	 8hqaslnTZ6f+wt+iOlP80ISj6DerTXuRNvnO3wQYzcSoItP1EGgMy9bcKB2Ntar4DaPJE
-	 36CIDNSqE4OcLROyDKr7DgxauaBPKhcYK4phQoLHzcWltudpGzAIIaVUf52kM5PYI6JuZ
-	 yHEWcIer8sJ/ZmDlbniJ99ihnQ1VVix/VdHl7bf4D6QWaQN1WtDGSRma9InqOONzjNfhZ
-	 /obWsgFH/MnKFRkq0dfPmX8jiThVsG0bEEzUSnG7CCVDIK9YcRAsSQAJxLSRfmCruRQ==
+	t=1796224811;
+	b=3flvT83+yoX2yyKA/l0M4s9X0JH47x638GXtism8SLEJ6zS/5j2DItM0a3wT/mX8ru9u
+	 S70liVNM8jY9dVERzFrOze3cnWP0nvp8/ZTBSnmuNANEwPQkWsNIUwqqTc9+k+yWqE9BZ
+	 KuSuMQpHrKchnid2jniqrY3V1YWXWuS9g9P4zjC3wWHZXdbQV3cIWmznCrU02sstnfQSt
+	 pKD+zeOig6XRfr/3iwzXI2vYghse5wisuxVqFhIrNHUQgAl9w2/x0h0e6oBhs5o7FbZm3
+	 R5nlQGjxtR7fMKmnRQLKx+qWA6USUbHASdNVcBuOMuq6GrxbTP9DToFTItAk/KkURTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224811;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=p8mC3iVE0L7Pq6W3wkZBouRz3rzuWHGN3texZdMyHeQ=;
-	b=csTnUz1cxAKsI1Q0pfQ5DZKAqH6IqE8EIduRpjv1HoWS6Z7Y36sCrbbYXTw1L8ZOIb6W
-	 wZu22nJyBIowbPEUTkC/Yo0kR6RI8DHAS1X9PUw4OJqnoYNldBvlTj7/JsXOzlLOHBmjR
-	 XW3er/OFdf5/7mqkwVRPzCcZpzg+t8axLxnS4Tk9uo6WhKbiRvL0bjiZgyJqAOYIHHKoG
-	 VWtnt3DyJKxGJmVeoDXRTSbOQs+pXe8ur8I7Jp+HCLNPuRuDVMbMGbaOWsfYDuwBAltAs
-	 7EXx/X8DcnFANkTFuFzRZW66ZaADh6XJs+NOOqwMnrNyouv7+pDlnPuiCXvm8hN7clw==
+	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=90VK8HpU1+5jwCqscyjMZf42ZUVKmX96sLibHPxX06E=;
+	b=klmEsxTv4+jRVeGzEwATF1jU6qdk9lPI3TdErGPiDiIsyGxTVu29Zr/WQs5Y/nSjTuT8
+	 8DXg5DYXTGF9g5r3Nz3t4ysq2yIKEPkpfXJi2YEfiK5TJ0RFSOF0ebEeNTZH+uqWfqHWn
+	 guwSX/IZbEKSHoraanPPdNyI4AvAOXej0X8elvIgYjavDqc2w/YoSwbNqG69Ycdo9hxT2
+	 0Z7v6wFUreZeDuwCWDN2+9MOMFx4hDOJZpAOw/OtX1L5hsgXqWpGkIPttOpyiWVSrKlu1
+	 pI3b22PBlVmY2PEvLWeVIeImnR3II75Z5y41OILR7vlXWq357tEb+JmPE7gLfhjVY7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjN4R5Qh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dp+MGft6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41C41606A322;
-	Wed,  2 Dec 2026 15:15:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F20A6606A31A;
+	Wed,  2 Dec 2026 15:20:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjN4R5Qh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B2CF1F000C1;
-	Wed,  2 Dec 2026 15:15:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dp+MGft6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA7081F000C1;
+	Wed,  2 Dec 2026 15:20:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796224526;
-	bh=p8mC3iVE0L7Pq6W3wkZBouRz3rzuWHGN3texZdMyHeQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mjN4R5Qh7EM0L4Vzx5xcnxikUtJ8//YhMSsWn+PP68hd8MdDNJivtcrrk9fz7jEzc
-	 9E6awZ8VqwVthcR+GE3rfywFQ34jVyvXuyWX1Fxzrk1Kk69UCyIZ/t4ae4rHrmrAdm
-	 zyeGvUALmx8K8gYbE/lBdGgSvs6yh00sDUUIDqC+pOcUMDMkrgY5yJcPS1Uv1lM1xP
-	 8ao80cmfcYKI0WXlCu7rZba2XvNyqotjsKWk7PtUWxWMSfUmwLqzNPv3yqWe32NDAs
-	 rdtaMqVuc3wE3RuK7d4fRjWqbdg4KaqHDCahYMBIlkeoU0oKFNPjjs2w/dwUp68btR
-	 nfiDLOvZNUeMw==
-From: SJ Park <sj@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: SJ Park <sj@kernel.org>,
-	Brendan Higgins <brendan.higgins@linux.dev>,
-	David Gow <davidgow@davidgow.net>,
-	damon@lists.linux.dev,
-	kunit-dev@googlegroups.com,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [PATCH 1/3] mm/damon/tests/core-kunit: drop apply_scheme()-internal filter tests
-Date: Wed,  2 Dec 2026 07:15:15 -0800
-Message-ID: <20261202151518.618069-2-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261202151518.618069-1-sj@kernel.org>
-References: <20261202151518.618069-1-sj@kernel.org>
+	s=k20260515; t=1796224810;
+	bh=90VK8HpU1+5jwCqscyjMZf42ZUVKmX96sLibHPxX06E=;
+	h=From:To:Cc:Subject:Date;
+	b=dp+MGft6JH+KvpBxMbl+tv2Mnw9Cwex36DQdvPRgtwyuANZWZBiVvasxWyzXvxlcp
+	 FYzalsjCe0kQ6L6lE7QiZnqWlcwuAzx1HW9+mJXNHoMJezJWKZUlRU8wAaHHiS0h34
+	 oLbWEazzHVmhf5Leftv77fvBAuqtBjkOoo5h8fPysBzxcTHYfAO4ZAxMinJOliSnRU
+	 tAAWYdxJ/QzLINQO8v/LLlPSCGGf5tChVt+q6RU2QzdZspQiLVgIcq0DO4PFdX8rVf
+	 uOdCGGj/OX2B9MwXH2oKm6/7T8DhfsCohm2pgtVpWRz7Yl1xc8zlGXbKg+Eb1r9SJk
+	 aS2e/mKjs62WA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Cao Ruichuang <create0818@163.com>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH] selftests/ftrace: Support multiple error positions in ftrace_errlog_check()
+Date: Thu,  3 Dec 2026 00:20:06 +0900
+Message-ID: <179622480672.618733.5201288220652463257.stgit@devnote2>
+X-Mailer: git-send-email 2.43.0
+User-Agent: StGit/0.19
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -63,248 +63,71 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-Two kunit tests that were introduced by commit 1c3352282063
-("mm/damon/tests/core-kunit: test the size charged for a filter-trimmed
-region"), damos_test_apply_scheme_filter{ed_sz,_sz_unchanged}(), are
-arguably doing duplicated tests.  Those are testing core filter
-functionality in damos_apply_scheme(), only because the filters are
-applied in damos_apply_scheme().  But the core filter functionality is
-already tested by damos_test_filter_out().  Remove the duplicated tests.
+From: Masami Hiramatsu <mhiramat@kernel.org>
 
-Signed-off-by: SJ Park <sj@kernel.org>
+Update ftrace_errlog_check() to accept multiple '^' error position
+markers in the command string and succeed if the caret position
+reported in error_log matches any one of them.
+
+This is a remedy for the previously submitted filter error position
+fix patch [1], which corrects the reported caret position in the
+kernel filter parser and updates tracing-error-log.tc accordingly.
+Because newer ftracetest suites are also run against older kernels
+that do not have the parser position fix, allowing a test case to
+specify both the new and old caret positions (with a comment
+explaining why) preserves backwards compatibility without weakening
+other tests.
+
+[1] https://lore.kernel.org/linux-trace-kernel/179323794702.740114.679129900715570251.stgit@devnote2/
+
+Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
- mm/damon/tests/core-kunit.h | 210 ------------------------------------
- 1 file changed, 210 deletions(-)
+ tools/testing/selftests/ftrace/test.d/functions |   22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-diff --git a/mm/damon/tests/core-kunit.h b/mm/damon/tests/core-kunit.h
-index 73c3bd6a9612..e7cef4792923 100644
---- a/mm/damon/tests/core-kunit.h
-+++ b/mm/damon/tests/core-kunit.h
-@@ -2007,214 +2007,6 @@ static unsigned long damos_test_apply_scheme_stub(struct damon_ctx *c,
- 	return 0;
+diff --git a/tools/testing/selftests/ftrace/test.d/functions b/tools/testing/selftests/ftrace/test.d/functions
+index 826141e299e5..80c0cf3d5e2d 100644
+--- a/tools/testing/selftests/ftrace/test.d/functions
++++ b/tools/testing/selftests/ftrace/test.d/functions
+@@ -191,9 +191,11 @@ FUNCTION_FORK=`(if grep '\bkernel_clone\b' /proc/kallsyms > /dev/null; then
+                 echo kernel_clone; else echo '_do_fork'; fi)`
+ 
+ # Since probe event command may include backslash, explicitly use printf "%s"
+-# to NOT interpret it.
++# to NOT interpret it. Multiple '^' markers may be specified when older and
++# newer kernels report different error positions; matching any one succeeds.
+ ftrace_errlog_check() { # err-prefix command-with-error-pos-by-^ command-file
+-    pos=$(printf "%s" "${2%^*}" | wc -c) # error position
++    local command rest head pos N
++
+     command=$(printf "%s" "$2" | tr -d ^)
+     echo "Test command: $command"
+     echo > error_log
+@@ -201,7 +203,21 @@ ftrace_errlog_check() { # err-prefix command-with-error-pos-by-^ command-file
+     grep "$1: error:" -A 3 error_log
+     N=$(tail -n 1 error_log | wc -c)
+     # "  Command: " and "^\n" => 13
+-    test $(expr 13 + $pos) -eq $N
++
++    rest="$2"
++    pos=0
++    while true; do
++        case "$rest" in
++            *^*) ;;
++            *) return 1 ;;
++        esac
++        head=${rest%%^*}
++        rest=${rest#*^}
++        pos=$((pos + ${#head}))
++        if [ $((13 + pos)) -eq "$N" ]; then
++            return 0
++        fi
++    done
  }
  
--static void damos_test_apply_scheme_filtered_sz(struct kunit *test)
--{
--	struct damos_access_pattern pattern = {
--		.min_sz_region = 0,
--		.max_sz_region = ULONG_MAX,
--		.min_nr_accesses = 0,
--		.max_nr_accesses = UINT_MAX,
--		.min_age_region = 0,
--		.max_age_region = UINT_MAX,
--	};
--	unsigned long min_sz = DAMON_MIN_REGION_SZ;
--	struct damos_watermarks wmarks = {};
--	struct damos_quota quota = {};
--	struct damon_ctx *c;
--	struct damon_target *t;
--	struct damon_region *r;
--	struct damos_filter *f;
--	struct damos *s;
--
--	c = damon_new_ctx();
--	if (!c)
--		kunit_skip(test, "ctx alloc fail");
--	c->ops.apply_scheme = damos_test_apply_scheme_stub;
--
--	s = damon_new_scheme(&pattern, DAMOS_STAT, 0, &quota, &wmarks,
--			NUMA_NO_NODE);
--	if (!s) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "scheme alloc fail");
--	}
--	damon_add_scheme(c, s);
--
--	t = damon_new_target();
--	if (!t) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "target alloc fail");
--	}
--	damon_add_target(c, t);
--
--	f = damos_new_filter(DAMOS_FILTER_TYPE_ADDR, true, false);
--	if (!f) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "filter alloc fail");
--	}
--	f->addr_range = (struct damon_addr_range){
--		.start = 2 * min_sz,
--		.end = 8 * min_sz
--	};
--	damos_add_filter(s, f);
--	damos_set_filters_default_reject(s);
--
--	/* reject filter, region starting before the range */
--	r = damon_new_region(0, 4 * min_sz);
--	if (!r) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "region alloc fail");
--	}
--	damon_add_region(r, t);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 2);
--	KUNIT_EXPECT_EQ(test, r->ar.end, 2 * min_sz);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
--
--	if (damon_nr_regions(t) != 2)
--		goto out;
--	damon_destroy_region(damon_next_region(r), t);
--	damon_destroy_region(r, t);
--	s->stat = (struct damos_stat){};
--
--	/* allow filter, region starting inside the range */
--	f->allow = true;
--	damos_set_filters_default_reject(s);
--	r = damon_new_region(2 * min_sz, 10 * min_sz);
--	if (!r) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "region alloc fail");
--	}
--	damon_add_region(r, t);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 2);
--	KUNIT_EXPECT_EQ(test, r->ar.end, 8 * min_sz);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 6 * min_sz);
--
--out:
--	damon_destroy_ctx(c);
--}
--
--static void damos_test_apply_scheme_filter_sz_unchanged(struct kunit *test)
--{
--	struct damos_access_pattern pattern = {
--		.min_sz_region = 0,
--		.max_sz_region = ULONG_MAX,
--		.min_nr_accesses = 0,
--		.max_nr_accesses = UINT_MAX,
--		.min_age_region = 0,
--		.max_age_region = UINT_MAX,
--	};
--	unsigned long min_sz = DAMON_MIN_REGION_SZ;
--	struct damos_watermarks wmarks = {};
--	struct damos_quota quota = {};
--	struct damos_filter *f, *f2;
--	struct damon_ctx *c;
--	struct damon_target *t;
--	struct damon_region *r;
--	struct damos *s;
--
--	c = damon_new_ctx();
--	if (!c)
--		kunit_skip(test, "ctx alloc fail");
--	c->ops.apply_scheme = damos_test_apply_scheme_stub;
--
--	s = damon_new_scheme(&pattern, DAMOS_STAT, 0, &quota, &wmarks,
--			NUMA_NO_NODE);
--	if (!s) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "scheme alloc fail");
--	}
--	damon_add_scheme(c, s);
--
--	t = damon_new_target();
--	if (!t) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "target alloc fail");
--	}
--	damon_add_target(c, t);
--
--	f = damos_new_filter(DAMOS_FILTER_TYPE_ADDR, true, false);
--	if (!f) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "filter alloc fail");
--	}
--	f->addr_range = (struct damon_addr_range){
--		.start = 2 * min_sz, .end = 8 * min_sz};
--	damos_add_filter(s, f);
--	damos_set_filters_default_reject(s);
--
--	/* wholly inside a reject range: not counted at all */
--	r = damon_new_region(4 * min_sz, 6 * min_sz);
--	if (!r) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "region alloc fail");
--	}
--	damon_add_region(r, t);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, s->stat.nr_tried, 0);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 0);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 1);
--
--	/* wholly inside an allow range: counted whole, not split */
--	f->allow = true;
--	damos_set_filters_default_reject(s);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 1);
--
--	/* two filters, each trimming: the size left after both is counted */
--	damon_destroy_region(r, t);
--	s->stat = (struct damos_stat){};
--	f->allow = false;
--	f->addr_range = (struct damon_addr_range){
--		.start = 4 * min_sz, .end = 12 * min_sz};
--	f2 = damos_new_filter(DAMOS_FILTER_TYPE_ADDR, true, false);
--	if (!f2) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "filter alloc fail");
--	}
--	f2->addr_range = (struct damon_addr_range){
--		.start = 2 * min_sz, .end = 3 * min_sz};
--	damos_add_filter(s, f2);
--	damos_set_filters_default_reject(s);
--
--	r = damon_new_region(0, 8 * min_sz);
--	if (!r) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "region alloc fail");
--	}
--	damon_add_region(r, t);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 3);
--	KUNIT_EXPECT_EQ(test, r->ar.end, 2 * min_sz);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
--
--	/* a core filter that never splits: counted whole */
--	damos_destroy_filter(f2);
--	damos_destroy_filter(f);
--	f = damos_new_filter(DAMOS_FILTER_TYPE_TARGET, true, true);
--	if (!f) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "filter alloc fail");
--	}
--	f->target_idx = 0;
--	damos_add_filter(s, f);
--	damos_set_filters_default_reject(s);
--	s->stat = (struct damos_stat){};
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 3);
--	KUNIT_EXPECT_EQ(test, r->ar.end, 2 * min_sz);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
--
--	damon_destroy_ctx(c);
--}
--
- static void damos_test_apply_scheme_quota_sz(struct kunit *test)
- {
- 	struct damos_access_pattern pattern = {
-@@ -2780,8 +2572,6 @@ static struct kunit_case damon_test_cases[] = {
- 	KUNIT_CASE(damos_test_age_ms_filter_is_core),
- 	KUNIT_CASE(damos_test_age_ms_filter_interval_changes),
- 	KUNIT_CASE(damos_test_filter_out),
--	KUNIT_CASE(damos_test_apply_scheme_filtered_sz),
--	KUNIT_CASE(damos_test_apply_scheme_filter_sz_unchanged),
- 	KUNIT_CASE(damos_test_apply_scheme_quota_sz),
- 	KUNIT_CASE(damon_test_feed_loop_next_input),
- 	KUNIT_CASE(damon_test_set_filters_default_reject),
--- 
-2.47.3
+ # Helper to get the tracefs mount point
+
