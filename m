@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796195365;
-	b=cbgkLiP19tU9BpkKIZ8799EfIHprWkLV6Eb+9yN0P1ztV2UYcCGpS0bBbYzSo1X6ctYG
-	 lL4ff0a6px58VUHytMsKbyVOLcXG2nJvWAgT0joN5SJp35nWFIgGnLVuHfB7ubNgZMhtt
-	 IYjKhkfGzOe+GyjIsl6lkX7XMbAZSn+8eKodnwcfRcCmGgXmPozS2PkHO3OcUBt8jSlcQ
-	 HIauzLnm62cNz+uNJze8COfRja1pTXolLHxz/8OCkVg3qwz/lWgb9bFdnuGLGqHXPfts4
-	 La/PRcW1ULY1OG0tanN7Ffkr2NsrNICBiGrWHUJxD50BPrpiktNwWd7qHYLo+3V/DYQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195365;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=PgFrmhpjly00iZNXgUMpUQDQNZjtMC/9+iwXUOWetnk=;
-	b=v/iuPxqbaiQZqDNoy7PlzF1g1lVREIBZyTjvR+RDhnwrzgGEcVxXPiN91kHdB1ZmAYvY
-	 3CdxxuYpP5s/nFDN8Y7xyW4GSwg8N/2wDasHo5yID1Lw72rgcx5bYv6btaW2Le/s7Tzx+
-	 QiJJ/5eNTBPdR0YG1w7CjHsu65D2ohPGbkIXzbZgw5eHJ2HT5hSVOfpF6Ud+Fn2C4peE8
-	 2dD6Y7ZBDl36GWQ5NLMEPKapfJtThxdBlKEO5OGPpDSJH6WTO8rcl9hpM/BZmPjwIABbS
-	 5aw5oLTg1rEXc5hX+WL7uZ6rCZc3hp3N+iJCK0Svlxo4NSJX/KwS5IMUupjZxMR6Bng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ft8rOzc6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D05606A31A;
-	Wed,  2 Dec 2026 07:09:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ft8rOzc6
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796195364;
-	b=mm+qcHqXLixa3Jem/+95f0g1cC6/zqsdCNOvtM5LQG/4bRdmQwkEeqALh5Iu0VG25o+0
-	 nwWvVXbRmnKfUSYEU6x4sleT8E5DKlk/4BBycclb3uc69iAAk5SzwOT3DoIHOS1J3vnDx
-	 QAj2qi7BJqyk+ZbTzYGAz0xvVQ5j7YE7XOnF1M5h4QXozpxYSpIolCuL3/gSJPyvyXDDK
-	 7lnbq8qj4wH794O8VUros3dd4FqEPGjdRNIazJej5+wAQrpQiRXUbDAXoaMhJC/dhZ4H5
-	 qTnhY8qTvgKy+7mrfRRr6UUaIKga2Bamt7eKjoslmiUPwU0kEhC+izZIdmCQM50YLzg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796195364;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=PgFrmhpjly00iZNXgUMpUQDQNZjtMC/9+iwXUOWetnk=;
-	b=JVSN3C2++Cor89AmH6aFY3FhBGousB6rYmOPS42fjptCTNBiAcKLc1ptPtDcnzNzhZyl
-	 +U/nMpQAH508wlCuBltJBhE+oMDjEizjrEJfdpPW5K5vwvwEHJ2ywSWd7TYwHIRYXY7ND
-	 1DbWGZmp5kp3hYJH5PKcTx5k+P5aTXr6z31OyAFLqYIQzjBC9+et3jEANmkKWPJOiYk7o
-	 c3lJxEjkrTyhL6YEGegQTUNSWsqszRzBpY9dVwjzgaWnT1e9tY85AykbtqeuBxUHXPLBv
-	 Yw9jX55UYqT10lqHTF1op9gEQQzU675uQxcnT8wFian0Ky/e7894oOe0oLSqQsvCpwQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796195863;
+	b=IoRjjfj/jHEZO4xBl/mhHSPBSFSt+CoDiLws2eyEm0uJVDRaTx5xQOMbRSXy6t9Dw/K1
+	 u6b16gfgX2qv9lxyK5zglIJBEdzx3XtC/4BN/bnr3uy56hr1Xp/lGm+dMv8OrWUnGi25v
+	 fjyMlyku4LpzQaW3RFC8ywzENKChH6G05IsrN8jF1pwF3a907JeGXUUM7DpYxJrpszqIL
+	 8kWJaEZ+HNFcnvDDwG1lcZu2lNJXHCRHccGSFEd6RQWFQkCYzUz5quoVnHpyyTKbaI9Lz
+	 wMovNyCKtU2XxkJpGJTE1gSr9Mye6enh9fsnBO6Qq5uV53uuDKoVzFYIFz0qgwJhwRw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195863;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=RpfmEsV1nPJ3JoShWyRC/1BCl4e2C7MZPAJx0k7tgrI=;
+	b=19ZSuoqgHShcAebBY6v4Il+SBi82z5RhLNPxn9UsWq55hzNetV0hOmGgiw0EqHJOldV6
+	 ZGEPW+vwsng51DDHhjuXfOtMPUjWDWI8NWXTdyUJtMpXJFnZL0GpOaXknka2Xetehyk7e
+	 3Nuzngl1kI/hDx3cGEWeC6/+JY1R8VsQnkul1N8RUlcdKDUyPhBo/HNv3WbGmRSeBs2MQ
+	 vypK86BoJIF1AGgGpZSOP4dTP4U52uRzlvS+sjBGQ/0IINvdyDaaeD2u4iZE8zQvT93G8
+	 1vT5A6jHTEhxn4tLLzilgI/mzUreOOGm28uoRdOxk2uH3RBuol3eRh4Q1MxPHvjrozw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fiQIFMXA;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1394D1F00893;
-	Wed,  2 Dec 2026 07:09:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796195364;
-	bh=PgFrmhpjly00iZNXgUMpUQDQNZjtMC/9+iwXUOWetnk=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=ft8rOzc6TiPfpIxzxfqHZTxfXBKdSSxokjy0oYrvzi7ghvZUQXpqitGn6BmTFb+tM
-	 pkjkSNSMZMQuaMVOKiXyyAp0D7asmyeRQZiAudu5Rp+y3vCh8lp3vydMzLip5fMpRC
-	 AtbsdOHQylojr/FByDHGvEbtPJhulGdU9l/cckbQXBQ/BFemfzC4amDDOG2DKItrA0
-	 XMk59EewlJOFYLhm9lIhXaS1xEOBi97fABqccj43bGdb1ONLS05ZUF1BlfykERfo+r
-	 YkXxr0XOwgYReYF0gHxSFAkvDUOwSxLo0Q4+zUa4f1QtRs69toNRUePR5Es/3YIxJg
-	 es6MwATyUOhkw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 671D94F2C5;
-	Wed,  2 Dec 2026 07:09:23 +0000 (UTC)
-From: Ishu Brar via B4 Relay <devnull+patches.brar.si@kernel.org>
-Subject: [PATCH RFC net-next 0/2] af_unix: Per-socket datagram queue length
-Date: Wed, 02 Dec 2026 12:39:16 +0530
-Message-Id: <20261202-af-unix-dgram-qlen-v1-0-043723f83d6d@brar.si>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A4F606A338
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 07:17:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5A4F606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fiQIFMXA
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f041f88577so69017465ad.1
+        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 23:17:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796195862; x=1796800662; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RpfmEsV1nPJ3JoShWyRC/1BCl4e2C7MZPAJx0k7tgrI=;
+        b=fiQIFMXAOsLLgrx4bjlonPRQ8QQr3iSn0yDbYAyiLwDqmRjxgr59iPsDsgaDitiPWB
+         6rQhyexdSyrCf2UyUcPfr/Pdj76zv4mFOuqHNhFpHyupXAGeVJYK9BsK82XULqh/l38s
+         NFvQAc2G8wELt20tjb1tSyWzoP1NklKRakBS5zo/80IMQLAkreCGQFD9sBnbSdXu9HnO
+         5vcLBms9XIquXcJgl7p6eeNvzga7mAuA6wG3CHsUROpS4RoWlW5K83dK7fW50NFzcgc7
+         IV7E3yd4VkkD+03KD4ZwXhO83wHiG/GS9i9n8aQndvAnFbm629TippMFdR7YE0LjvWNN
+         vq+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796195862; x=1796800662;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RpfmEsV1nPJ3JoShWyRC/1BCl4e2C7MZPAJx0k7tgrI=;
+        b=Wxatxz8znzauO86yC5a5WHcmQftIJKRxHp3KKtMtp8Lv5eUUKVIPCmQKaI85qWehm/
+         S9OBvbSXUs9tweGAhvP/DigEn2FZ3Muw9BRj6tfNfc3t9qihj3XzjGMa675VxBCUuAkJ
+         BRIXQCtm9oIkcFWxNYeLwlliWeT93nsbyjC/6x6Cm/j/6tF6ZsGdQaoOST1Qi9lT9+2S
+         BoSU0CE39HtNq86yeJMmwGPXG9/tDloMFOAauGYupBgimJMy+tB/EndpRJJtZaLzEtOS
+         9pwS8WiV+c6CW903p8Zn4qM9ibcVDCNIt1S/yMfvSAM0h9XL1UCHOlDJoxzLzQZzzoSb
+         XqRQ==
+X-Forwarded-Encrypted: i=1; AL+hErG+LfpOPnxHxZ1q+OUEAhuDbda2wleBO2jnx/3RJMhmlmPoyWglpX6JliSJHQ6tVhXxK5Z6MdAq+c4CB2Cx2CI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z92C5K0A02+/uBC0VgEeSko5Rx9EYsE/+A0KOF3bWWOu4Zx7Orr
+	aGpAIWkH+8oIDUiCDZ76JA2hKpiXSzxbrZAdS3Or5ja1pOYDmp1wGlB1
+X-Gm-Gg: AZFdTZc9ETs0o/YRttvv8TegMsx0QfX53NRLn1G1tVBy0rgNPYJbp3swGBk75ctSRdG
+	/IxdTEW7xyUBg+dS90PcqDC0lCLTR+Xx9KdfWfqRw2H4YDh8gdhNcsXgWsE0vrmFlLcKPmHdPRW
+	1lTrGhivr4mffZshTzbvR/Jb4EZRYe1pBftCN/SW2IT73YjILXRMXFW4QA9C/HNgtBF6jvAqtTH
+	skqU5HkAFHi6QTnut80fgxW/j+Vp1YXhS58+tSGEOcBTcg3Ya3YR/EdzJN/zUQrtlNr30kDxK2w
+	Sf8NvMNwh9iGj1qZYvPnFpZT+qN2rI7TvHgh4H4V5jtDAzLgooy9pjRpk8dDzBFLcSCRI89ogoz
+	/tIftvttZ1oZJNiO+owgZ73OnieJ2/mPrYo9I7pxr+zomZbq9VuV6dxkoqJTcQDCCodEDe1GbtR
+	BOVgLoU9EqGfVi9WuP9M2q7piKbCmGNbwgN485Xrprf+gUJPgxdTVbrLHmNGloLXXTwZxDb8anP
+	t8InllMo8OHA+ZRtAWuqIebZJ2aDEVBV9hRDT0ah8Qx/SrUtgPCQH+42ZVTP8HsPD3eR3y6C9HE
+	LoD7jFPzS+O/P9IzuFP4f/wt6hvhLWS6AbhCwKk0X21eqPqyq6Zv3S1ZIrdRUmiTiSCp0znMFJ+
+	SfegVUFKZClndw+tiqzX7Ag==
+X-Received: by 2002:a17:903:41cd:b0:2ed:1b26:2bf2 with SMTP id d9443c01a7336-2f03ef5a3ebmr410143645ad.3.1796195861850;
+        Tue, 01 Dec 2026 23:17:41 -0800 (PST)
+Received: from LDYT9Q2G2M.pvgl.sap.corp ([2a09:bac5:cad1:1d37::2e9:103])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f1207f1sm196414695ad.64.2026.12.01.23.17.37
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 23:17:41 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+To: Tejun Heo <tj@kernel.org>
+Cc: Zhiqi Zhang <zhiqizhangg@gmail.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Koutny <mkoutny@suse.com>,
+	Shuah Khan <shuah@kernel.org>,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v4] cgroup: Preserve sign for fractional input
+Date: Wed,  2 Dec 2026 15:17:33 +0800
+Message-ID: <20261202071733.4873-1-zhiqizhangg@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261126065958.89207-1-zhiqizhangg@gmail.com>
+References: <20261126065958.89207-1-zhiqizhangg@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,93 +103,152 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBBEf6Xs2YVuoCJeBT/Aq/QQk027oqtNU
- gmU/rupXgbeMPMWSByFExybBSJ/JMlLK9CuATdaHRjFVwbTmj3VQBtwVinoh2ifOD1YkYiMOxD
- 5zgWox3fkIOUnvcLlfNo65YzKJUP/H6T5dmeXNzWs6xfAXYTrhwAAAA==
-X-Change-ID: 20261202-af-unix-dgram-qlen-1112c811d5cf
-To: Richard Henderson <richard.henderson@linaro.org>, 
- Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- Helge Deller <deller@gmx.de>, "David S. Miller" <davem@davemloft.net>, 
- Andreas Larsson <andreas@gaisler.com>, Arnd Bergmann <arnd@arndb.de>, 
- Kuniyuki Iwashima <kuniyu@google.com>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Shuah Khan <shuah@kernel.org>
-Cc: linux-alpha@vger.kernel.org, linux-mips@vger.kernel.org, 
- linux-parisc@vger.kernel.org, sparclinux@vger.kernel.org, 
- linux-arch@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Christian Brauner <brauner@kernel.org>, Ishu Brar <patches@brar.si>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796195361; l=2316;
- i=patches@brar.si; h=from:subject:message-id;
- bh=T2Shi8WtdEKHnazKETN3xw88HcDUcpx3vXP19Xhbriw=;
- b=S/pmxqj57+NVNC8tbOon4eSTomq3aPmq+YOnDfzNmtcSiZvP2FAJNAFu65u8RrLPFLBIjgNXP
- 6wt8QLH45FpC8K4RjPC6WALj9mz70G6dAPef5iqiUnjGTN8c9hSEbHa
-X-Developer-Key: i=patches@brar.si; a=ed25519;
- pk=Ds+E23E3ntzjPzuBDyVRkOouclcNI5k75R+N42yJtCk=
-X-Endpoint-Received: by B4 Relay for patches@brar.si/default with
- auth_id=1189
-X-Original-From: Ishu Brar <patches@brar.si>
-Reply-To: patches@brar.si
+Content-Transfer-Encoding: 8bit
 
-Datagram queue length of AF_UNIX socket is copied from
-net.unix.max_dgram_qlen at creation, can't be changed later. journald's
-/dev/log is created by PID 1 before sysctl.d runs, and kept across
-journald restarts, so admin's value never reaches it, all syslog(3)
-callers share one queue, systemd works around it with global sysctl bump
-early in boot [1]. Lennart asked for socket option instead [1], it's
-also KF.71 on UAPI group wishlist [2].
+cgroup_parse_float() parses the whole part with sscanf() and accumulates
+and rounds the fractional digits separately. The sign is only carried by
+the whole part, so "-0.5" is composed as 0.5 and "-1.5" as -0.5. If the
+fraction rounds up to a whole unit, "-1.999" at two decimal places is
+composed as zero.
 
-Patch 1 adds SO_MAX_DGRAM_QLEN for SOCK_DGRAM sockets, patch 2 adds
-selftest. Tested in virtme-ng VM (x86_64, clang, PROVE_LOCKING), 6/6
-pass, no lockdep reports, both wakeup cases fail when wake_up call is
-removed.
+Callers such as cpu.uclamp.* and io.cost.qos reject negative parsed
+values. Losing the sign lets negative fractional input bypass those
+checks and be accepted as a nonnegative value.
 
-Questions for this RFC:
+Read the leading sign once, after skipping whitespace, and parse the
+whole part with unsigned sscanf(). Compose the scaled unsigned magnitude
+with overflow checks, reject results above S64_MAX, and then apply the
+sign once at the end. This also rejects a large whole part that used to
+wrap during composition and be accepted as a small positive value.
 
-1. Permission, going above netns sysctl needs CAP_NET_ADMIN in user ns
-   owning netns, since sysctl can be set there after commit cec16052d5a7
-   ("net: Enable max_dgram_qlen unix sysctl to be configurable by
-   non-init user namespaces"). Or init_user_ns, like SO_RCVBUFFORCE?
+Extend the cpu.uclamp.min parsing selftest to cover negative fractions,
+rounding across a whole unit, rounding to zero, long negative fractions,
+whitespace after the sign, and whole-part overflow.
 
-2. Read-back, no getsockopt(), af_unix has no unix_getsockopt() yet, and
-   sock_diag shows sk_max_ack_backlog only for listening sockets. Add
-   one of them?
-
-SO_RCVBUF is no alternative, AF_UNIX datagram sockets don't check
-receiver's sk_rcvbuf.
-
-AI was used to write selftest and edit this message
-
-[1] https://github.com/systemd/systemd/issues/45144
-[2] https://github.com/uapi-group/kernel-features
-
-Signed-off-by: Ishu Brar <patches@brar.si>
+Fixes: a5e112e6424a ("cgroup: add cgroup_parse_float()")
+Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
 ---
-Ishu Brar (2):
-      af_unix: Add SO_MAX_DGRAM_QLEN for per-socket datagram queue length
-      selftests: af_unix: Add test for SO_MAX_DGRAM_QLEN
+Changes since v3:
+- Keep sscanf() for the whole part, using %llu after reading the sign,
+  as requested by Tejun. Whitespace after the minus sign is accepted.
+- Check the composed magnitude against S64_MAX for both signs and remove
+  the S64_MIN special case, as requested by Tejun.
+- Add cpu.uclamp.min cases for whitespace after the minus sign.
 
- arch/alpha/include/uapi/asm/socket.h             |   2 +
- arch/mips/include/uapi/asm/socket.h              |   2 +
- arch/parisc/include/uapi/asm/socket.h            |   2 +
- arch/sparc/include/uapi/asm/socket.h             |   2 +
- include/uapi/asm-generic/socket.h                |   2 +
- net/unix/af_unix.c                               |  27 ++-
- tools/testing/selftests/net/af_unix/Makefile     |   1 +
- tools/testing/selftests/net/af_unix/dgram_qlen.c | 243 +++++++++++++++++++++++
- 8 files changed, 280 insertions(+), 1 deletion(-)
----
-base-commit: 0a837a30e55bbea2afb01cf0b3ec0c1d789a73ad
-change-id: 20261202-af-unix-dgram-qlen-1112c811d5cf
+Changes since v2:
+- Parse the sign separately and apply it after composing an unsigned
+  magnitude, with overflow checks for scaling and addition.
+- Add a cpu.uclamp.min case for the whole-part overflow reported by Tejun.
 
-Best regards,
---  
-Ishu Brar <patches@brar.si>
+Changes since v1:
+- Rebase onto cgroup/for-7.4-fixes at 05afa0c55015, including
+  4ac4766e93f3 ("cgroup: Fix divide error on long fractions in
+  cgroup_parse_float()").
+- Extend the existing cpu.uclamp.min parsing selftest with negative
+  fractions, rounding and long fractional input.
 
+Validation:
+- arm64 defconfig and W=1 kernel/cgroup/cgroup.o with GCC 13.3.0.
+- Built tools/testing/selftests/cgroup/test_cpu.
+- Ran 221,127 userspace cases against extracted kernel parser code,
+  including the kernel sscanf implementation, with ASan and UBSan.
+  All matched an independent integer oracle. Compared with v3, the only
+  differences were accepting whitespace after the minus sign and
+  rejecting magnitudes that would require the S64_MIN special case.
+- scripts/checkpatch.pl --strict: clean.
+
+Runtime validation:
+- Built and booted both the base and patched arm64 kernels under QEMU.
+- Ran the unchanged test_cpucg_uclamp_parse() from this revision. Its 19
+  cases passed on the patched kernel; the base failed on "-0.5".
+- Ran the same 198 additional write/readback checks for cpu.uclamp.min,
+  cpu.uclamp.max and io.cost.qos rpct/wpct/min/max in both guests.
+  The base failed 68 checks; the patched kernel passed all 198, including
+  exact errno and unchanged state after rejected writes.
+
+AI assistance: I used Codex to adapt the fix to Tejun's review, prepare
+regression tests, and draft this revision's description.
+
+ kernel/cgroup/cgroup.c                    | 25 ++++++++++++++++++++---
+ tools/testing/selftests/cgroup/test_cpu.c |  9 ++++++++
+ 2 files changed, 31 insertions(+), 3 deletions(-)
+
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index f6df192417..e9625c92c3 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -36,6 +36,7 @@
+ #include <linux/magic.h>
+ #include <linux/mutex.h>
+ #include <linux/mount.h>
++#include <linux/overflow.h>
+ #include <linux/pagemap.h>
+ #include <linux/proc_fs.h>
+ #include <linux/rcupdate.h>
+@@ -7541,12 +7542,19 @@ static u64 power_of_ten(int power)
+  */
+ int cgroup_parse_float(const char *input, unsigned dec_shift, s64 *v)
+ {
+-	s64 whole, frac = 0;
++	u64 whole, frac = 0, scale, abs_v;
+ 	int wlen = 0;
+ 	unsigned int i;
+ 	const char *p;
++	bool negative = false;
+ 
+-	if (sscanf(input, "%lld%n", &whole, &wlen) != 1)
++	input = skip_spaces(input);
++	if (*input == '-') {
++		negative = true;
++		input++;
++	}
++
++	if (sscanf(input, "%llu%n", &whole, &wlen) != 1)
+ 		return -EINVAL;
+ 
+ 	p = input + wlen;
+@@ -7565,7 +7573,18 @@ int cgroup_parse_float(const char *input, unsigned dec_shift, s64 *v)
+ 			frac++;
+ 	}
+ 
+-	*v = whole * power_of_ten(dec_shift) + frac;
++	scale = power_of_ten(dec_shift);
++	if (check_mul_overflow(whole, scale, &abs_v) ||
++	    check_add_overflow(abs_v, frac, &abs_v))
++		return -ERANGE;
++
++	if (abs_v > S64_MAX)
++		return -ERANGE;
++
++	if (negative)
++		*v = -(s64)abs_v;
++	else
++		*v = abs_v;
+ 	return 0;
+ }
+ 
+diff --git a/tools/testing/selftests/cgroup/test_cpu.c b/tools/testing/selftests/cgroup/test_cpu.c
+index 369d4930c1..b8105bb000 100644
+--- a/tools/testing/selftests/cgroup/test_cpu.c
++++ b/tools/testing/selftests/cgroup/test_cpu.c
+@@ -819,6 +819,15 @@ static int test_cpucg_uclamp_parse(const char *root)
+ 		{ "50", "50.00\n" },
+ 		{ "0.125", "0.13\n" },
+ 		{ "0.999", "1.00\n" },
++		{ "-0.5", NULL },
++		{ "-0.005", NULL },
++		{ "-0.999", NULL },
++		{ "-1.999", NULL },
++		{ "-0.004", "0.00\n" },
++		{ "- 0.5", NULL },
++		{ "- 0.004", "0.00\n" },
++		{ "-0.5000000000000000000000000000000000", NULL },
++		{ "-18446744073709551615", NULL },
+ 		{ "100.01", NULL },
+ 		{ "abc", NULL },
+ 		{ "0.5000000000000", "0.50\n" },
+
+base-commit: 05afa0c55015b3c7f3c2136dde7fbcfe5195b21f
+-- 
+2.54.0 (Apple Git-157)
 
