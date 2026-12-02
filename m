@@ -1,101 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796242122;
-	b=YZDiJIAz40Xsp6lvkg0I3VSJ7A8KykQFcsxzCfJdQGWht9cRHlKYN3fY4Pz69Tablh/D
-	 eYd6WArYPHU3Ybhp31CtAWRxYhlygKsGSwnzJQVw7gauFz5NkB2b36Bo+vjQZ3Ohm65c8
-	 aWXXD5SA8OagWiD9CDGEx+LhE9vuTlXQXqCIgLi6Wycasogdgy6QmRf9SUsFoIilasG+g
-	 Xwxx0JLFhivrkqIRRlMBxHNAWaIdW2WgBJwTjqyxQBPeA5ZT3qwpHPwO3ezvtnAdLrvpY
-	 5Jza6tXwDICrcsYyFyFw+KLQzXYDIozBxoFRKvBma9G2u6IuNxjTzRKorJDZ7s3wm0g==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796242220;
+	b=4e67QyXFAEtqGQBqH5C5WWDhYthSzphVJlwUxNqSAOrw8bme+DXWUL28Dnbx87Sxgj6j
+	 MHqblprF8gaPNni4AdcQ1qdQaoFlT4xTm3tkVBUmvEgi0Qbg8xYzNW+sHYrYt9XgU6JQ0
+	 uystxHx9MKf+UrnEcJKjBBH5BDEv0BoNvb6EhKs33Ny9ZhUsn/vwJHRVVqYf/J6++QOdQ
+	 AMCVwJUgb0wZyjywHK1ppSP1Hm4XdOlaVicO58gwgo+QRO2hyKzh4Q2FoYLkRizFyVmOm
+	 h8GfM6TCDPsnUqdO3dWb436DcMzVBi0YG70Z3ndP7apVLlhGZZCEES1gjqSuykMnoFQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242122;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=BA8XcIV78p+x7ccg8y5V9fM2dg29E03a/D5K5ZOGem4=;
-	b=UQXQPRtPI0TowDIEFHtDcTw6WufuQmoS5n0EtrO2ZLRrp+pdx8Vbuedg2nlLRtZxVtUz
-	 sZkm5rI9J4Zmvpqk12RMInJIioBL7JDFCxgOLKtH15gPFPvP7qvlaCVsOlNOqBL8rFfCq
-	 5440Xl4qvLgg6pK3DvQ+UDXBqcHbo8sUc57rV1ceFrZDeMEblQRzd+0jSjBQkqliJ+ome
-	 GgQ+WzeusTIzmY4VEmgf0Y9wlqaFUbwFe47Oj4npc8epboE9s27rYkl4MA7gx3pPABlN1
-	 2pu0c+Xme7P1nXtMmiGqH5xOGTLpyuilKedmnFwRFAjg4BNcSHfsHaJOHofUFAwJcWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242220;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=yX2m3ArlVSWOkve4zTICmhFe6Q0d+gtMaXqGRrXz5r8=;
+	b=WZ3OB1K7sHld2sDLnJP6u1g2gmJKgB91QDgg7ITQmkIU9EAtDCKVa9o+tjV3sMnAvcPD
+	 OzoGDs906cO5FjiuRC6rHTtjubzB7ssY6yAZb+xWKIPZ/pvvfBzYUWHniCK/FF9IZIHPE
+	 DbqdrlQxZsT32mdS8vXJnXFPb+ry77DoyRpt577cq9u2lS6owit3wKpeqFcum5X3buKKK
+	 kSCHvsibS8VXaPzjjY48RuLHIQSoinu1T9S1J9m/vUqTrqTkHsfYRv2e7LfQT/TNDLJFy
+	 D/dRwtiw5Mlx1jtfZ/pUHpaoVxxCEJSuzVYvlwiTnzu2cOTqe5ZSU601V/6beC9nn4Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P6OM5uPq;
-	arc=fail smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=J6A7+0BY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.51
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010051.outbound.protection.outlook.com [52.101.85.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9529606A32C
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 20:08:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9529606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D8E606A322;
+	Wed,  2 Dec 2026 20:10:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2D8E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P6OM5uPq
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so2532a12.1
-        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 12:08:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796242120; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KQYomMKl7pfWMMCVpm3KER/4qPJxqDaHCHF9zLnz4ENBeao1NqRilNYQwUjvpgPfGv
-         hl9zxSb4RuXYWPgPO6NOOBwewZuYg0lRNoSyEpRP3M2Znu9SU5jJZ4JRz9AuBZwo0fjh
-         X2VLEUpJhJsSwb1yJ+rzj+X+nloGzYU9ZIKwK0eG3ouqJYj9vCgrMtZjCMddtuC3gdBl
-         2Xow+xkPefgNWqiLtXUsGYAnqOkdgmVf1t2Fz9DsHj/+lQ/tTweec2LNfXL7t5vKxHsd
-         GSTc+TD9dvjMAWDLL4jLhUR6DRIeree/9ZEBcM+gDekealy3d3XUpL1dcmMou+BKmygp
-         NjJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=BA8XcIV78p+x7ccg8y5V9fM2dg29E03a/D5K5ZOGem4=;
-        fh=dHqHfb7yKtJAMzI/ahTR4zNYsd8Ku+ApJfi+dmR0W4M=;
-        b=W/ERhkJiciYb/OtdWAXD0dlAF6g6dUl+Nj+OkU5Z49r8glLBW2QnRT4AI6mmXKNwDO
-         ZlQeh/4QGQnFdfJQkf5vCmxiCRAvMY/P9ijyNGak/yd6vCmOnAFwuRl0boLJOkpV//3r
-         aewb5XS2tNZhGpG9/hEzy85IF8FxMmc3R2BPshwcOhT0rmAa8NaYJrtmhj6KpHGjUxEB
-         p9FfFAfOGxPmaEHlmmkMar7i0C/QH1QNd+hpFaKzjkHIS3iRNVnoslAdW3zQzzWLBWT+
-         3aRo0Y/tudlUk8X+jXvpKdPiWGPuKLimkwUAaD74qSICRe5DB+Ehs3eb/Ymo/TowbX1e
-         guEQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796242120; x=1796846920; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BA8XcIV78p+x7ccg8y5V9fM2dg29E03a/D5K5ZOGem4=;
-        b=P6OM5uPqVOouSeJPYa5WlJju4PDuNTlEs9qkAjm0CPOMNFWyIGi8Evs2HT42DXwNDx
-         myPndwI8FZY++0bitlD9+WUpRcSe04Hy0+ooys4GA6J3gXrVy1fslQEHF0+J+xm9L1kf
-         gcRAvTOD4s3dRiRLgk3sqBhzTRZjVPHd+ipyVyMUy5AinFwAbRk112Bn3p5BJH6E2S+W
-         gEqPh/9Y9tdy+CnM6iT8NmKpbvhGZBpcgJktmRRdaK8d81TNwAltTczCViNVCXhDQVws
-         xHsOCgfYS63HN9tXqNcaL1tMvs6eeIdALkKkz52YNVukcETIeAgxFuVvgC1/hwBoFy9C
-         ty8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796242120; x=1796846920;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BA8XcIV78p+x7ccg8y5V9fM2dg29E03a/D5K5ZOGem4=;
-        b=BB5li6+60kstY5hhtvIZby6Wnt/c+5WKIKJCNgeppF4agrDxzc5WXiGqD8g5Rlu8uS
-         HNeiwa/dtqIy+gFFXxLL8UPEGMcI2IC+A0M5WPDP+Zvj8Ild7veTJGh5jN4HVz2VoSar
-         EtBVWfeABtBiTEeMY7YRUFzRGm7BlVjOl8Pd5n+aylHTPJzwJEJqyeFRxiHb/3grzyIU
-         Uon4u+cUW8q3CbNDuHV1qG5kSOaDJibwKEbjc0B4StpdGWA97eVTGDPLvDFNmCJbElEO
-         Dla9r/h+0psGw+MgDwTATHzoJOMaydX4rF9fT2Ze0WwIEM95lcAUNMi3chljf1QO6A2o
-         xVtg==
-X-Forwarded-Encrypted: i=1; AL+hErEyWpE8fv4jahBw9t9xXLZXW5fZjf/wsZ+9WVOThPe2id4M7bJg5IWa7XLuozNhlaQKtiFzNz+RTSa+SiLiebc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Ggk4U7LGRQlcV2XdKzGPiyNKwlEk6wxepB1K/1egeg2eZAvxp
-	O64zOHmj+zi2+V4A6oV+WfU61dieI9GA3OnvUU94IzCZiDkHU2miKYCI3xOqdZabEAf8WxzX6WF
-	0eMN0bl00Pg+0OIxT2DAHojjfQKAiZceMKAsft2iE
-X-Gm-Gg: AZFdTZfRYz9YV5mFH74QSlvVmH3zX6qYdJ+m1rGlwv0QHyLoyZNZIVU8dQP9jFHOHMa
-	tioLOR+LMycPg6evDFzPno9P8UZ7opvQnn3iwIIxtagipw6zCksJgnbKan6X5zRhxGw0t/Bff0u
-	77OcA7Prb9cwtLU6TwA+2N191g2NCBLSzidnzB72RA9+tJ4NRWs17/EIOzrpar4R2nRVt0VU2b5
-	UtvFUFAFc3Nko60YpaSr4bHANajpD4+TfntPRYEzN27F1LTNeirVlDIwXnmI/dc/BbAxmiBeTxw
-	egyS2b2bVt1Txsgq9hxLFp1PKNTQ5GufR1xsqiuOX9bjjsRaG4J7zXqWrC/jjX7nUNP+UzWdZiF
-	Bs59VyX/kR8kfjnWOImaKudesbUymHPZGV2NamBxeCujXREct4b8A77hKMwMjzhRDOUm7JeAYec
-	+H+xuiNzszHaNgT5fMAHU3Gddc6bg=
-X-Received: by 2002:aa7:c4d0:0:b0:6a6:7dff:61ab with SMTP id
- 4fb4d7f45d1cf-6bc919790e3mr14700a12.15.1796242119747; Wed, 02 Dec 2026
- 12:08:39 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=J6A7+0BY
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kf0dIgMg4Ckj+eZO0p6zcczFT/Zie/yN0MsNEBtRXleqDYx+SkSe9VpNwlvO5Uyj2k2AsLk8tiCU5wYpl2sfP2G10BXMVnx8x0fr8ySPRzHkhOr6udRaajgGK6xIxvKM8i0v5Ge3VRv13l3cp/1ekupRQ99p7wZQigkBSZprhzoGXy9JVJgTwT6fLcT/0qObe45kauLaNjemA118TcjTkn+Adz2ENQGGqoy3cr2w2u7qw9eHf5Bfxjep9S/8kwtH1Wzir4A1DeLBdjUrCIoC7ZMvW1l1TsNE2A4M/zV6yn1uDWJN/m2nM0NKb9PT/ClMbyuzrXQ6y4jOFrO6VHgQPA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yX2m3ArlVSWOkve4zTICmhFe6Q0d+gtMaXqGRrXz5r8=;
+ b=rEaDxoBm/CzZUmW6BFsB5P+l87szdFQAxkp6EvVTGjizgBdKfk2GiIcyIo46q0ywnF1J0ZH/Y0kt1tv49D3RDj9++xFOKz9OmfuMAIwH4IPMkgqkBjbyi7tqQVzcMirDXLN7VpGv9cpk6OuiLGPTITARJtpoKUhaNneQQO4UXxNGlnNzCQ8EREeMtkCdCQht+5XU+4dWmzlVq1M6hO1DVFQ/onyfpjX6M6TaK6PkiErZ/wGf41Qbo2A1Fkr81ax1iRy8zb9Mpn1ejwLNddU1C1KzHPVhU620cMbw1NfG6gYl//8VEZ2OjzAkFX0vrCCXXf3U6zyncbmZ/PtCUEX1aA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yX2m3ArlVSWOkve4zTICmhFe6Q0d+gtMaXqGRrXz5r8=;
+ b=J6A7+0BYI4mpL3RKVqHJ4QSHJo34aMSLnKRu2cxoSRUDfs4feUtE1BDWmv0tzR9kRjEdeHS6ZT9UqSLk3z1zvOa8iQy8Pse1LuefqiDhfUPHFhiHQhHGT2JhZRXQAaQ+mh5Qqh+fed/AGKsl7JbB+MOv3iDmTP4zQG5Js/suiL/rkz/MrVFJC1WxFiVqWkXiMNWvQBwOIcO0IViYJW7UBiIZ8U9+TS19PYkzExmSbNc2mUfKFSy+++OgsLfN2AAnvyQtJ0UMpTbUTQSEdem72ol3mbhTyxTkZNAWQ7RgP+yRtoO0bBm4unWb0GOtXvz98UIHaX1yutAthITHe6qnog==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
+ by MW4PR12MB7030.namprd12.prod.outlook.com (2603:10b6:303:20a::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 20:10:11 +0000
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59%6]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
+ 20:10:11 +0000
+Date: Wed, 2 Dec 2026 15:10:09 -0500
+From: Yury Norov <ynorov@nvidia.com>
+To: Masaharu Noguchi <nogunix@gmail.com>
+Cc: Yury Norov <yury.norov@gmail.com>,
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	linux-kernel@vger.kernel.org, kunit-dev@googlegroups.com,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH] lib/tests: extend KUnit test for bitops with hweight APIs
+Message-ID: <axB7IWY2TIKivJOF@yury>
+References: <20261202-bitops-hweight-v1-1-d0232905d1c0@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202-bitops-hweight-v1-1-d0232905d1c0@gmail.com>
+X-ClientProxiedBy: MN2PR05CA0041.namprd05.prod.outlook.com
+ (2603:10b6:208:236::10) To SN6PR12MB2814.namprd12.prod.outlook.com
+ (2603:10b6:805:72::33)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,93 +97,345 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202-fixes-uffd-sashiko-v1-0-a6f5a874334a@kernel.org> <20261202-fixes-uffd-sashiko-v1-1-a6f5a874334a@kernel.org>
-In-Reply-To: <20261202-fixes-uffd-sashiko-v1-1-a6f5a874334a@kernel.org>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Wed, 2 Dec 2026 12:08:24 -0800
-X-Gm-Features: Aa3M54pfFGe0RxYy1lFXPbjSEk3dE7FiCFFjnvW8Kuap0L9__PlBSC4VLqp8tsw
-Message-ID: <CAJuCfpHOSTrFAmmpk=PmbmXMQMBmsu7ufHn5GNyy6CKTYfDL7g@mail.gmail.com>
-Subject: Re: [PATCH 1/4] userfaultfd: write-lock the VMA before clearing its
- uffd state
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Peter Xu <peterx@redhat.com>, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org, 
-	Sashiko <sashiko-bot@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|MW4PR12MB7030:EE_
+X-MS-Office365-Filtering-Correlation-Id: 613b120e-7270-4ee3-cbbc-08df50b044cd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|10070799003|366016|1800799024|23010399003|11063799006|6133799003|261009223027099003|3023799007|22082099003|18002099003|260925022911599003|260925021311599003|260925021911599003|10067099003|56012099006|261026130827099003|261021123027099003|261102123227099003|261022113327099003|261021121427099003|261021135927099003|261026121527099003|261026140227099003|261028144727099003|261021130227099003|261022105027099003|261022115727099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info:
+	UYoIPkxEbcwNPm9mXpXYwszJKCZn3l510MbWQr+Zo2u0sNmWAOOtszcguO9o7vVko1AAKW4b3/rd/MGtQMgh0SvaOkCkC/oHCy6di1sGjIV0c8/pbq0PcCGo6DC8eMt6ZBgdyrrL1MkMxlIpLcBkXm/kZ/d9LsYp3iNtAzJoTVlWzqe6YAKgAQTIraI8u/y4zURFn6BePnGy1/P9X4dwPMe9r0m0Dp6aU5NrJBpLyFOwV2qYu66JZVLs/UGR2OeaDTkQwwIBk+Ls3wZLEYuhg9a2xSg/NV1co08zsKzPskH6QTNRzApC0VJ1jVLCBOdGtZqjjLuUAda3BumVER8TnLe1CFFy0GHn7KBtYPQPCJyNvIu3QN2E1hAnqKIBk7ztue8K9006PTgk/O/hxtFjIrc80ydbJENLbR/gMFJRTSgQ5rRLACo8DwyVSF70OMChngA+exXGTMX+Go9UEFF8GRT13KPvpI8C5hJz+GO1hADaGCqZqCQTtxTZMMymFohROxol3gkgln8QfAOGAFrhoZnYb+6qAQytmRziVbr6tvKNjz6tG52JjAnjfuyIgG92rbakguoij4A4pEQBxZeG2lVJD/n2pPFDLNzbsn08zmTZkB6vvZvFetJaMRgSmxo17GcmBiIlC0JNMgNARmZapxEUTsvMw2+LeQdoUPVEgb8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(10070799003)(366016)(1800799024)(23010399003)(11063799006)(6133799003)(261009223027099003)(3023799007)(22082099003)(18002099003)(260925022911599003)(260925021311599003)(260925021911599003)(10067099003)(56012099006)(261026130827099003)(261021123027099003)(261102123227099003)(261022113327099003)(261021121427099003)(261021135927099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021130227099003)(261022105027099003)(261022115727099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?0PdHN8TBjnxANzcAM6tTShITZ8Sojc8c605/fQX1DBuxeWCaCQ1NsxeaVbtP?=
+ =?us-ascii?Q?SiLx3+ZQm+PHqhWv3bez2bvhpsZ55WONecNJbchphyRUiiNlZrXZG07uHIiB?=
+ =?us-ascii?Q?bi5afxpEMDnbS5BoB0oYz53rersuNT5Dl1KccYlSKLw7wJfoqC14jluYq8ic?=
+ =?us-ascii?Q?7/M8UjHFVtUL8tGoDb33iG1t5AA1NacBXN+UdQbVX1Ec8hc8pi4h/LVGbVEh?=
+ =?us-ascii?Q?+FvxQYpmaSq+RNVZmkdSHfl2nM3xxCAd8HTsDlqPE4g1afySkxveZ4Yfn4mE?=
+ =?us-ascii?Q?VujpXhVLqCBZs0Jn3DodWVW09z7HHTwnWCDIZkugY8dGm1eLCCvyIOBtjXFo?=
+ =?us-ascii?Q?k6uPUvn67u0thY8yu+OfcIJWEqHcgCLLsfrlSq0YAShORpgZK6oZNccH3I5Z?=
+ =?us-ascii?Q?YizUGnpO4MibdHl5ONfMpFCScisZdKZMFyTvfL7u8XENeeFohrh6OjrL6Jbz?=
+ =?us-ascii?Q?hbp/P2kkTJkO7Gyskc9g2ql8OtRYox6pp4RHSRciKKWJudAvLO8Q0+/Eq6K+?=
+ =?us-ascii?Q?IoK4DA+paU4r7Ri5SQSHJx4FF/m+JFLJrqwlOiijHn3qEVhDNNZEFY2UNkl1?=
+ =?us-ascii?Q?EI67WYN9RLKFBB/9kaRdw5dQeNoJXc2qwwc31nJi6qmIx6VXxFUVXcDM++zh?=
+ =?us-ascii?Q?T4y63ltf+OZWvIlkqG3SRGeJIB5mXX/XtaQ571lCMCce30N8c/KLTrauqYGQ?=
+ =?us-ascii?Q?AM9BUqcsh5L9JO6byMhVGeBAMt30KvO2Z4g2KTLtDdZm8rs00Bf/y8dewH6e?=
+ =?us-ascii?Q?RiDAekQV55lkT5l/feMVMf+Dk2LZSwxO8OT4PJVYwdY6ILF7/IwK9E/UHlcU?=
+ =?us-ascii?Q?lSg6ryBlVeiDgBmiZEvTk6fHS64IPpbx3iTCc0NMniGDXRSwJxfo4LuL6UQe?=
+ =?us-ascii?Q?mX1+pxb1LVjTAkVMcIkgGMCL9zLp5w5kGoD280QaWcnPWUObPkn24FOECRAg?=
+ =?us-ascii?Q?wrLAkejnL/MxvrBWdVHT74hWNCEHF83al9uznILXXnQgLXscNLTUU23WO8p2?=
+ =?us-ascii?Q?M6ZNYnfqexNgr3Qx1qY8J2bPPf1IZPlXPbqiKWjEpUEVkt5PgCW8yMeUHIt1?=
+ =?us-ascii?Q?JUVEAO95dJH4CeDEpFZ5/ZZeUxV1F8ud3DOphuOgTKuX2Od9fSJiLQhsw68P?=
+ =?us-ascii?Q?i2iU0kfz0Yacbrh1uBlo73gS99Unz77uUn4+tGFNewE/405TCnIDrvVoVQKc?=
+ =?us-ascii?Q?zbuoCeFW6vNjl4W/tIaYWdFo1eizxWkbOKptJGdomCfF5AbECD3rqDcIBzWx?=
+ =?us-ascii?Q?eJKOzOW7D4MtM4mZDJbDmyXMwKHYLF7FnUJrD+6KD0uhgDeu4gE6eU83VsXI?=
+ =?us-ascii?Q?g0y3GbW+t8nLKND+fsjnzRURV5Fb8kY8Kw6w6emmA5bgllG2jBCThLZBYi9H?=
+ =?us-ascii?Q?XaoNREXVlyI1k3Sn0zojTRyD9og+YMFkCQjBhB+oV/GIK+KvutTQgOTKFrHh?=
+ =?us-ascii?Q?ZXjmmahnnWK+37ZfLfFDG/XLse7H0q2Lw+CObqKdQJCVoPnYNprfB0MXngcb?=
+ =?us-ascii?Q?qdSo+tGfzrPlNMRH1hcWbFiBBBIy8WF9xRdl+oeqrP8fzRzSp1Jrv1EtN7Lf?=
+ =?us-ascii?Q?1OyILFkQ7PF4cfIojIhZsOVZ0hzGi1mqvwSI5wFrIO9kCpqHcCehPnHMStOv?=
+ =?us-ascii?Q?YrbTIpxYJXU3+Wrrd6sKcG0ZGaTrPvVy95NZziYhjEr+iB+9JpZXg6wZFoN7?=
+ =?us-ascii?Q?qTa/nJpF02D30ppWYMxD+N5Yzlbn+9ungatAEH7CCqDieCpBhDTpM51yOjQd?=
+ =?us-ascii?Q?mMqhaMhtGw9Qzizp1t3IelePmEBlid4EWtNFkKHteZcF8CvJpTSw?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 613b120e-7270-4ee3-cbbc-08df50b044cd
+X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:10:11.1063
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3y4QcWym9vJb5o6nTZOC694baR/kGADLIlPDOdiGSkTeHeoyPHAKqV1u920efoYX7rXgNXH/m/mtHDb5ya6nVg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB7030
 
-On Wed, Dec 2, 2026 at 10:20=E2=80=AFAM Mike Rapoport (Microsoft)
-<rppt@kernel.org> wrote:
->
-> UFFDIO_COPY and other uffd operations run under the per-VMA lock. They
-> check that the VMA is registered with a userfaultfd, but not that it is
-> registered with the userfaultfd that issued the operation.
->
-> When a userfaultfd is closed, userfaultfd_release_all() clears the uffd
-> state of its VMAs without write-locking them. Another userfaultfd of the
-> same mm can then install a write-protected PTE in a part of the VMA that
-> userfaultfd_clear_ptes() has already walked. The PTE keeps its uffd bit
-> after the VMA is unregistered, and a later write fault makes it writable
-> with the uffd bit still set.
->
->   close(uffd1)                        UFFDIO_COPY(uffd2, MODE_WP)
->
->   userfaultfd_release_all()
->     mmap_write_lock()
->     userfaultfd_clear_vma()
->       userfaultfd_clear_ptes()
->         change_protection()
->           // walks past addr
->                                       lock_vma_under_rcu()
->                                       validate_dst_vma()
->                                       // installs PTE with the uffd bit
->                                       // at addr
->                                       vma_end_read()
->       userfaultfd_reset_ctx()
->         vma_start_write()
->     mmap_write_unlock()
->
->   write fault at addr
->     do_wp_page()
->       // the PTE becomes writable with the uffd bit set
->
-> UFFDIO_UNREGISTER is not affected since
-> commit 35f7ecd55ce7 ("mm/userfaultfd: write-lock the VMA before waking
-> waiters when unregistering").
->
-> Write-lock the VMA in userfaultfd_clear_ptes() before walking it.
->
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/bug/linux-5cddfd13-146a-47fc-97f8-feca4b2339b=
-4
-> Fixes: c88033efe9a3 ("mm/userfaultfd: reset ptes when close() for wr-prot=
-ected ones")
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+On Wed, Dec 02, 2026 at 07:24:19PM +0900, Masaharu Noguchi wrote:
+> Extend the bitops KUnit test suite to cover the Hamming weight APIs:
+> 
+>  - hweight8() (exhaustive over all 256 u8 values)
+>  - hweight16(), hweight32(), hweight64(), and hweight_long()
+>    (boundary patterns, single-bit and inverted single-bit sweeps)
+>  - compile-time constant evaluation via hweightN() and HWEIGHT*()
+> 
+> Runtime tests use OPTIMIZER_HIDE_VAR() to ensure the runtime
+> architecture/software implementation is exercised rather than folded
+> into the compile-time constant path.
+> 
+> Tested under ARCH=um with:
+>   ./tools/testing/kunit/kunit.py run \
+>     --kconfig_add CONFIG_BITOPS_KUNIT=y 'bitops'
+> 
+> Sample KUnit output:
+> 
+>     [PASSED] test_hweight8
+>     [PASSED] test_hweight16
+>     [PASSED] test_hweight32
+>     [PASSED] test_hweight64
+>     [PASSED] test_hweight_long
+>     [PASSED] test_hweight_const
+>     ===================== [PASSED] bitops ======================
+>     Testing complete. Ran 40 tests: passed: 40
+> 
+> Also verified W=1 compilation of lib/tests/bitops_kunit.o with no
+> warnings.
+> 
+> Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
 
-Reviewed-by: Suren Baghdasaryan <surenb@google.com>
+Added in bitmap-for-next. Thanks!
 
 > ---
->  mm/userfaultfd.c | 3 +++
->  1 file changed, 3 insertions(+)
->
-> diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
-> index 65f7399e79b65..772adff8883d3 100644
-> --- a/mm/userfaultfd.c
-> +++ b/mm/userfaultfd.c
-> @@ -2216,6 +2216,9 @@ static void userfaultfd_clear_ptes(struct vm_area_s=
-truct *vma,
->         if (!userfaultfd_protected(vma))
->                 return;
->
-> +       /* keep uffd operations under the per-VMA lock away from the walk=
- */
-> +       vma_start_write(vma);
+> Note: An LLM (Gemini) was used to help draft the initial test cases and
+> commit message; all changes were reviewed, verified, and signed off by
+> the submitter.
+> ---
+>  lib/tests/bitops_kunit.c | 219 +++++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 219 insertions(+)
+> 
+> diff --git a/lib/tests/bitops_kunit.c b/lib/tests/bitops_kunit.c
+> index 7fd9d697f131..d2d906c4d240 100644
+> --- a/lib/tests/bitops_kunit.c
+> +++ b/lib/tests/bitops_kunit.c
+> @@ -179,6 +179,219 @@ static void test_get_count_order_long(struct kunit *test)
+>  }
+>  #endif
+>  
+> +static unsigned int reference_hweight64(u64 val)
+> +{
+> +	unsigned int count = 0;
 > +
->         if (userfaultfd_wp(vma))
->                 mm_cp_flags |=3D MM_CP_UFFD_WP_RESOLVE;
->         if (userfaultfd_rwp(vma))
->
-> --
-> 2.53.0
->
+> +	while (val) {
+> +		count += val & 1;
+> +		val >>= 1;
+> +	}
+> +
+> +	return count;
+> +}
+> +
+> +static void test_hweight8(struct kunit *test)
+> +{
+> +	unsigned int i;
+> +
+> +	for (i = 0; i <= U8_MAX; i++) {
+> +		u8 val = i;
+> +
+> +		OPTIMIZER_HIDE_VAR(val);
+> +		KUNIT_EXPECT_EQ(test, hweight8(val), reference_hweight64(i));
+> +	}
+> +}
+> +
+> +static void test_hweight16(struct kunit *test)
+> +{
+> +	static const struct {
+> +		u16 val;
+> +		unsigned int expected;
+> +	} cases[] = {
+> +		{ 0x0000, 0 },
+> +		{ 0x0001, 1 },
+> +		{ 0x8000, 1 },
+> +		{ 0x00ff, 8 },
+> +		{ 0xff00, 8 },
+> +		{ 0x5555, 8 },
+> +		{ 0xaaaa, 8 },
+> +		{ 0x0f0f, 8 },
+> +		{ 0x1234, 5 },
+> +		{ U16_MAX, 16 },
+> +	};
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(cases); i++) {
+> +		u16 val = cases[i].val;
+> +
+> +		OPTIMIZER_HIDE_VAR(val);
+> +		KUNIT_EXPECT_EQ(test, hweight16(val), cases[i].expected);
+> +	}
+> +
+> +	for (i = 0; i < 16; i++) {
+> +		u16 single = BIT(i);
+> +		u16 inverted = ~single;
+> +
+> +		OPTIMIZER_HIDE_VAR(single);
+> +		OPTIMIZER_HIDE_VAR(inverted);
+> +		KUNIT_EXPECT_EQ(test, hweight16(single), 1);
+> +		KUNIT_EXPECT_EQ(test, hweight16(inverted), 15);
+> +	}
+> +}
+> +
+> +static void test_hweight32(struct kunit *test)
+> +{
+> +	static const struct {
+> +		u32 val;
+> +		unsigned int expected;
+> +	} cases[] = {
+> +		{ 0x00000000U, 0 },
+> +		{ 0x00000001U, 1 },
+> +		{ 0x80000000U, 1 },
+> +		{ 0x0000ffffU, 16 },
+> +		{ 0xffff0000U, 16 },
+> +		{ 0x55555555U, 16 },
+> +		{ 0xaaaaaaaaU, 16 },
+> +		{ 0x12345678U, 13 },
+> +		{ U32_MAX, 32 },
+> +	};
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(cases); i++) {
+> +		u32 val = cases[i].val;
+> +
+> +		OPTIMIZER_HIDE_VAR(val);
+> +		KUNIT_EXPECT_EQ(test, hweight32(val), cases[i].expected);
+> +	}
+> +
+> +	for (i = 0; i < 32; i++) {
+> +		u32 single = BIT(i);
+> +		u32 inverted = ~single;
+> +
+> +		OPTIMIZER_HIDE_VAR(single);
+> +		OPTIMIZER_HIDE_VAR(inverted);
+> +		KUNIT_EXPECT_EQ(test, hweight32(single), 1);
+> +		KUNIT_EXPECT_EQ(test, hweight32(inverted), 31);
+> +	}
+> +}
+> +
+> +static void test_hweight64(struct kunit *test)
+> +{
+> +	static const struct {
+> +		u64 val;
+> +		unsigned int expected;
+> +	} cases[] = {
+> +		{ 0x0000000000000000ULL, 0 },
+> +		{ 0x0000000000000001ULL, 1 },
+> +		{ 0x0000000080000000ULL, 1 },
+> +		{ 0x0000000100000000ULL, 1 },
+> +		{ 0x8000000000000000ULL, 1 },
+> +		{ 0x00000000ffffffffULL, 32 },
+> +		{ 0xffffffff00000000ULL, 32 },
+> +		{ 0x5555555555555555ULL, 32 },
+> +		{ 0xaaaaaaaaaaaaaaaaULL, 32 },
+> +		{ 0x0123456789abcdefULL, 32 },
+> +		{ U64_MAX, 64 },
+> +	};
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(cases); i++) {
+> +		u64 val = cases[i].val;
+> +
+> +		OPTIMIZER_HIDE_VAR(val);
+> +		KUNIT_EXPECT_EQ(test, hweight64(val), cases[i].expected);
+> +	}
+> +
+> +	for (i = 0; i < 64; i++) {
+> +		u64 single = BIT_ULL(i);
+> +		u64 inverted = ~single;
+> +
+> +		OPTIMIZER_HIDE_VAR(single);
+> +		OPTIMIZER_HIDE_VAR(inverted);
+> +		KUNIT_EXPECT_EQ(test, hweight64(single), 1);
+> +		KUNIT_EXPECT_EQ(test, hweight64(inverted), 63);
+> +	}
+> +}
+> +
+> +static void test_hweight_long(struct kunit *test)
+> +{
+> +	const unsigned long alt_low = ~0UL / 3;		/* 0x5555... */
+> +	const unsigned long alt_high = alt_low << 1;	/* 0xaaaa... */
+> +	const unsigned long half_mask = GENMASK(BITS_PER_LONG / 2 - 1, 0);
+> +	unsigned long val;
+> +	unsigned int i;
+> +
+> +	val = 0UL;
+> +	OPTIMIZER_HIDE_VAR(val);
+> +	KUNIT_EXPECT_EQ(test, hweight_long(val), 0UL);
+> +
+> +	val = ~0UL;
+> +	OPTIMIZER_HIDE_VAR(val);
+> +	KUNIT_EXPECT_EQ(test, hweight_long(val), (unsigned long)BITS_PER_LONG);
+> +
+> +	val = alt_low;
+> +	OPTIMIZER_HIDE_VAR(val);
+> +	KUNIT_EXPECT_EQ(test, hweight_long(val), (unsigned long)(BITS_PER_LONG / 2));
+> +
+> +	val = alt_high;
+> +	OPTIMIZER_HIDE_VAR(val);
+> +	KUNIT_EXPECT_EQ(test, hweight_long(val), (unsigned long)(BITS_PER_LONG / 2));
+> +
+> +	val = half_mask;
+> +	OPTIMIZER_HIDE_VAR(val);
+> +	KUNIT_EXPECT_EQ(test, hweight_long(val), (unsigned long)(BITS_PER_LONG / 2));
+> +
+> +	for (i = 0; i < BITS_PER_LONG; i++) {
+> +		unsigned long single = BIT(i);
+> +		unsigned long inverted = ~single;
+> +
+> +		OPTIMIZER_HIDE_VAR(single);
+> +		OPTIMIZER_HIDE_VAR(inverted);
+> +		KUNIT_EXPECT_EQ(test, hweight_long(single), 1UL);
+> +		KUNIT_EXPECT_EQ(test, hweight_long(inverted),
+> +				(unsigned long)(BITS_PER_LONG - 1));
+> +	}
+> +}
+> +
+> +static void test_hweight_const(struct kunit *test)
+> +{
+> +	static_assert(HWEIGHT8(0x00) == 0);
+> +	static_assert(HWEIGHT8(0xa5) == 4);
+> +	static_assert(HWEIGHT8(0xff) == 8);
+> +	static_assert(HWEIGHT16(0x0000) == 0);
+> +	static_assert(HWEIGHT16(0x5a5a) == 8);
+> +	static_assert(HWEIGHT16(0xffff) == 16);
+> +	static_assert(HWEIGHT32(0x00000000U) == 0);
+> +	static_assert(HWEIGHT32(0x12345678U) == 13);
+> +	static_assert(HWEIGHT32(0xffffffffU) == 32);
+> +	static_assert(HWEIGHT64(0x0000000000000000ULL) == 0);
+> +	static_assert(HWEIGHT64(0x0123456789abcdefULL) == 32);
+> +	static_assert(HWEIGHT64(0xffffffffffffffffULL) == 64);
+> +	static_assert(HWEIGHT(0x0123456789abcdefULL) == 32);
+> +
+> +	KUNIT_EXPECT_EQ(test, hweight8(0x00), 0U);
+> +	KUNIT_EXPECT_EQ(test, hweight8(0xa5), 4U);
+> +	KUNIT_EXPECT_EQ(test, hweight8(0xff), 8U);
+> +	KUNIT_EXPECT_EQ(test, HWEIGHT8(0xa5), 4U);
+> +
+> +	KUNIT_EXPECT_EQ(test, hweight16(0x0000), 0U);
+> +	KUNIT_EXPECT_EQ(test, hweight16(0x5a5a), 8U);
+> +	KUNIT_EXPECT_EQ(test, hweight16(0xffff), 16U);
+> +	KUNIT_EXPECT_EQ(test, HWEIGHT16(0x5a5a), 8U);
+> +
+> +	KUNIT_EXPECT_EQ(test, hweight32(0x00000000U), 0U);
+> +	KUNIT_EXPECT_EQ(test, hweight32(0x12345678U), 13U);
+> +	KUNIT_EXPECT_EQ(test, hweight32(0xffffffffU), 32U);
+> +	KUNIT_EXPECT_EQ(test, HWEIGHT32(0x12345678U), 13U);
+> +
+> +	KUNIT_EXPECT_EQ(test, hweight64(0x0000000000000000ULL), 0UL);
+> +	KUNIT_EXPECT_EQ(test, hweight64(0x0123456789abcdefULL), 32UL);
+> +	KUNIT_EXPECT_EQ(test, hweight64(0xffffffffffffffffULL), 64UL);
+> +	KUNIT_EXPECT_EQ(test, HWEIGHT64(0x0123456789abcdefULL), 32U);
+> +	KUNIT_EXPECT_EQ(test, HWEIGHT(0x0123456789abcdefULL), 32U);
+> +}
+> +
+>  static struct kunit_case bitops_test_cases[] = {
+>  	KUNIT_CASE_PARAM(test_set_bit_clear_bit, bitops_gen_params),
+>  	KUNIT_CASE_PARAM(test_change_bit, bitops_gen_params),
+> @@ -188,6 +401,12 @@ static struct kunit_case bitops_test_cases[] = {
+>  #ifdef CONFIG_64BIT
+>  	KUNIT_CASE_PARAM(test_get_count_order_long, order_long_gen_params),
+>  #endif
+> +	KUNIT_CASE(test_hweight8),
+> +	KUNIT_CASE(test_hweight16),
+> +	KUNIT_CASE(test_hweight32),
+> +	KUNIT_CASE(test_hweight64),
+> +	KUNIT_CASE(test_hweight_long),
+> +	KUNIT_CASE(test_hweight_const),
+>  	{},
+>  };
+>  
+> 
+> ---
+> base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+> change-id: 20261202-bitops-hweight-b04ab21f2122
+> 
+> Best regards,
+> -- 
+> Masaharu Noguchi <nogunix@gmail.com>
