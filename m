@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.253
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201240;
-	b=Ku0UckoLCu7URdvJLds/JwQ10GB/+99uo8/liygYArzDvPkGEfyNfe9kBrmtVwnWFcng
-	 M4uxyuMnRuut39oNO4tbzXtK19O7agVB7oC+uHDWsqNnrrOr9Uo4ZnFvsVon3HafkuyBI
-	 TwWZL02nIx3hU+WZMGFsRaSSehS5eYuXG5gAa4zwkTIteq+TvtOYbdeEBXBpnEaiVZecO
-	 5YpuaUrZ14li6Ce6l0oWwfd8sGlgA8JOTdmNUhNvhtQ7hEgNLQtPFNUvSIZ7cfvwZN0HX
-	 WE/tLjzzOGBZUePtAQh5/h5TkpDYiCQ4h7f6e9sCx9IFa70yGcK/lx3YuiXYw3e3rKQ==
+	t=1796201246;
+	b=axJtZqMEnFIRTHnd7mhLCtX/SGvpz3Ed5dYz9tklnG4WjlQokEcQacn1wwjaKhn9dFYa
+	 9XxI4XfoW+poilcbNRXrLsKhkV6SwntT20/p59t5UR6kopuaBikG+v7qKIXPxilQ1f3X4
+	 OpqaORVjf1iapSk6TUnkdBaXJJyHah0tEBg4XzjNbRh5SAVxB2qbEMFV+/RWkUrLNj56/
+	 T8IV1v/0CXtIHkmWyjzE5Nj4N45CHqMwGYq2HSQ1Uivgaqg1mnIEJiLnO3aCVb2IqUU6I
+	 eUHw1KqO4aZ/4HsXHyAkkbnqWDzb0MEV6SouYVyg0kgpqh6HFxbFcWlc7nEkZPledJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201246;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=rF0yQef9JqPmpmeFrHADsR8iLr1mFXfPfXdgGxD9odI=;
-	b=H8YXC95CYdgWHe6E+vLIjICONvTTrxOnjNy/LCuNxD0Pks3JDOkzKqnNjfXkn4wdGfX0
-	 RB2AuwCd3zKAs5mwks3Nsj/D6YXWZD5QKR0eH5hQ8fxyzXqmIXoUh4pY+9kaqhRATMelb
-	 IGM91vYsPXYa3dXj+1ZY4BdpFk+hXdtks1+f2wHaFwx5dMD3fSR4qT6Q/5uhNXgSAbqwH
-	 XroUsikFcvLn+lZRJMeca1GoDVDSDmGshKJAgAUfDQp6fJ0MznRwkI3TnKqPbZDiHHm03
-	 biD5x8kwtdWigO9Pfw9fo5RHHR5NWZ8OznBtbqxZCSzJghtKQnSJCftPhRPS11/u+3A==
+	bh=CuKQBIhL+wt257BmfnKScCQxdA71zKvhLEcJiUvSXiU=;
+	b=Tgez4XL1sjfGa/bNf3iv1m/AjUOF+brxyK7/VFujquwAsSRPX92Wp7jwOawkpOqUs6TL
+	 +1qw88FsoGK+b81SE9uglp+tlovddh5xabk//4/RmaYIZOkfpvkoKi0Fz0pSvXrLpSE8S
+	 fz9fQZYcFsLFYDDeAYLfUUvpR623yLy8sp4KvzH7EfP5B4rRYL703/64leBXxPWkv4yL6
+	 V4hNyTEVaCivZtJ1pd9KQmsPtJX3BrY/PXsEpKD4NOLgGzno5kcYmhQ2vrcru0Ib2U9MG
+	 WbAGkm+gSId1FQiyBdGTOGGnLK4UPJAFbgTQCnkYEUGTfx62snHC3yuGNUzdxSsOG2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="FOLZlx/q";
-	arc=none smtp.remote-ip=91.218.175.253
-Received: from mta0.migadu.com (out-253.mta0.migadu.com [91.218.175.253])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IuwQFKIm;
+	arc=none smtp.remote-ip=91.218.175.7
+Received: from mta0.migadu.com (out-7.mta0.migadu.com [91.218.175.7])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E383606A6A4
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 08:47:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E383606A6A4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 807F1606A6AD
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 08:47:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 807F1606A6AD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FOLZlx/q
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IuwQFKIm
 X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Z33U9y/uD7xNfaxGizcALUATWUN7nPqsvyvsEuEitJ4=;
+DKIM-Signature: a=rsa-sha256; bh=Ro1/1R4n5c2wrbHWttKeohH3EKYoUCPhFlliYCqERQs=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796201237; v=1; x=1796806037;
- b=FOLZlx/q9Yq66Y85Gbr1sQee+R0xLqPxHP5ktp3r5c60NcpMLvHnkm/PhnTYXNEvKoxqd7ce
- Ch/KpAwArqZO6eB5xu1jS0irgxfhoWOTmVw2AuEzf3yEfMChs/aE9NNUFYGEn0z7ThDwcD14nfr
- wR1JpErphn2MRxY3fIY4JHLg=
+ t=1796201243; v=1; x=1796806043;
+ b=IuwQFKImfp5RMBfWEP3XH/8tuL9UVbTYLjvB9NmphTlNS0f1+P62evApev3DW+lOU1h3/ae+
+ PQa1IIGRgZ7u6lwRJIEkUK3fWs+TeuTn47TOIRyyDzfrUz5qcWcEDzKqm6qwhFnrBUjLK88BzAe
+ E2q7KJUfxLWwZrgCRPA6Laxk=
 X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id e4ee26653e3c5cc3;
-	Wed, 02 Dec 2026 08:47:17 +0000
-X-Mizu-Trace-ID: e4ee26653e3c5cc3
+Received: by mta12.migadu.com with ESMTPS id aae77d6ae507bfee;
+	Wed, 02 Dec 2026 08:47:23 +0000
+X-Mizu-Trace-ID: aae77d6ae507bfee
 X-Migadu-Flow: FLOW_OUT
 From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Wed, 02 Dec 2026 16:46:30 +0800
-Subject: [PATCH net-next v6 4/6] selftests: seg6: explicit cleanup for SRv6
- End PSP test
+Date: Wed, 02 Dec 2026 16:46:31 +0800
+Subject: [PATCH net-next v6 5/6] selftests: seg6: verify PSP flavor on the
+ installed probe route
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-srv6_flavors_endx-v6-4-4e50b828e702@kylinos.cn>
+Message-Id: <20261202-srv6_flavors_endx-v6-5-4e50b828e702@kylinos.cn>
 References: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
 In-Reply-To: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
 To: Andrea Mayer <andrea.mayer@uniroma2.it>, 
@@ -77,101 +77,111 @@ X-Mailer: b4 0.16.0
 
 From: Hangbin Liu <liuhangbin@kylinos.cn>
 
-The End PSP tests install policy and localsid state but rely on the
-global namespace teardown to remove it. That leaves flavor-specific
-state behind once more tests share this script.
+Older kernels (v6.0) can accept an End PSP route while ignoring the
+flavor attribute. A successful route add then lets the selftest proceed,
+and the PSP tests fail instead of being skipped.
 
-Use the defer helper to remove the configurations installed for the
-PSP tests:
+Read back the probe route and check that it reports the requested
+flavor before running the tests.
 
-  * cafe::1, cafe::1:e9, cafe::2, cafe::2:e9 routes and proxy neighs
-    on rt1, rt2, and the cafe::1:e9, cafe::2:e9 addresses on the
-    hosts' loopback
-  * fcbb:0:x0e9::/48 End next-csid,psp policies on rt 1,2,3,4
-  * fcff:x::0ef1 End psp policies on rt 1,2,4
-
-After the change, we can wrap the whole end test with test_end_flv()
-and run it separately.
+Split the probe into check_kernel_support() so the follow-up End.X
+tests can handle probe failure independently. Keep the existing
+kselftest skip behavior for End.
 
 Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
 ---
- .../testing/selftests/net/srv6_end_flavors_test.sh | 29 ++++++++++++++++------
- 1 file changed, 22 insertions(+), 7 deletions(-)
+ .../testing/selftests/net/srv6_end_flavors_test.sh | 42 ++++++++++++++++------
+ 1 file changed, 32 insertions(+), 10 deletions(-)
 
 diff --git a/tools/testing/selftests/net/srv6_end_flavors_test.sh b/tools/testing/selftests/net/srv6_end_flavors_test.sh
-index 35ac88a1e6cb..03c11a825c32 100755
+index 03c11a825c32..c544a5e45816 100755
 --- a/tools/testing/selftests/net/srv6_end_flavors_test.sh
 +++ b/tools/testing/selftests/net/srv6_end_flavors_test.sh
-@@ -763,6 +763,8 @@ setup_rt_endpoint()
- 		add "${sid}" table "${LOCALSID_TABLE_ID}" \
- 		encap seg6local action ${behavior_cfg} \
- 		dev "${DUMMY_DEVNAME}"
-+	defer ip -netns "${nsname}" -6 route \
-+		del "${sid}" table "${LOCALSID_TABLE_ID}"
+@@ -1336,16 +1336,19 @@ test_iproute2_supp_or_ksft_skip()
+ 	fi
  }
  
- # Add an SRv6 Endpoint behavior to each router of a Policy element <nodeid:op>.
-@@ -865,10 +867,15 @@ __setup_rt_policy()
- 		add "${IPv6_HS_NETWORK}::${dst}" \
- 		encap seg6 mode inline segs "${policy}" \
- 		dev "${DUMMY_DEVNAME}"
-+	defer ip -netns "${in_nsname}" -6 route \
-+		del "${IPv6_HS_NETWORK}::${dst}"
+-test_kernel_supp_or_ksft_skip()
++check_kernel_support()
+ {
+-	local flavor="$1"
++	local action="$1"
++	local flavor="$2"
+ 	local test_netns
++	local policy=()
  
- 	ip -netns "${in_nsname}" -6 neigh \
- 		add proxy "${IPv6_HS_NETWORK}::${dst}" \
- 		dev "${RT2HS_DEVNAME}"
-+	defer ip -netns "${in_nsname}" -6 neigh \
-+		del proxy "${IPv6_HS_NETWORK}::${dst}" \
-+		dev "${RT2HS_DEVNAME}"
- }
+ 	test_netns="kflv-$(mktemp -u XXXXXXXX)"
++	policy=(action "${action}" flavors "${flavor}")
  
- # see __setup_rt_policy
-@@ -929,10 +936,12 @@ setup_hs_lo_addr()
- 	addr="${IPv6_HS_NETWORK}::${hs}:${suffix}"
+ 	if ! ip netns add "${test_netns}"; then
+ 		echo "SKIP: Cannot set up netns to test kernel support for flavors"
+-		exit "${ksft_skip}"
++		return 1
+ 	fi
  
- 	ip -netns "${hsname}" addr add "${addr}/128" dev lo nodad
-+	defer ip -netns "${hsname}" addr del "${addr}/128" dev lo nodad
+ 	if ! ip -netns "${test_netns}" link \
+@@ -1353,7 +1356,7 @@ test_kernel_supp_or_ksft_skip()
+ 		echo "SKIP: Cannot set up dummy dev to test kernel support for flavors"
  
- 	ip -netns "${rtname}" -6 route \
- 		add "${addr}" \
- 		via "${IPv6_HS_NETWORK}::${hs}" dev "${RT2HS_DEVNAME}"
-+	defer ip -netns "${rtname}" -6 route del "${addr}"
- }
+ 		ip netns del "${test_netns}"
+-		exit "${ksft_skip}"
++		return 1
+ 	fi
  
- setup()
-@@ -1412,6 +1421,18 @@ test_dummy_dev_or_ksft_skip()
- 	ip netns del "${test_netns}"
- }
+ 	if ! ip -netns "${test_netns}" link \
+@@ -1361,19 +1364,38 @@ test_kernel_supp_or_ksft_skip()
+ 		echo "SKIP: Cannot activate dummy dev to test kernel support for flavors"
  
-+test_end_flv()
-+{
-+	defer_scope_push
-+	set -e
-+	setup_end_flv_psp
-+	set +e
-+	host_srv6_end_flv_psp_tests
-+	host_srv6_end_flv_next_csid_psp_tests
-+	host_srv6_end_flv_consumed_srh_tests
-+	defer_scope_pop
+ 		ip netns del "${test_netns}"
+-		exit "${ksft_skip}"
++		return 1
+ 	fi
+ 
+ 	if ! ip -netns "${test_netns}" -6 route \
+ 		add "${IPv6_TESTS_ADDR}" encap seg6local \
+-		action End flavors "${flavor}" dev "${DUMMY_DEVNAME}"; then
+-		echo "SKIP: ${flavor} flavor not supported in kernel"
++		"${policy[@]}" dev "${DUMMY_DEVNAME}"; then
++		echo "SKIP: ${action} flavor ${flavor} not supported in kernel"
+ 
+ 		ip netns del "${test_netns}"
+-		exit "${ksft_skip}"
++		return 1
+ 	fi
+ 
+-	ip netns del "${test_netns}"
++	if ! ip -netns "${test_netns}" -6 route show | grep -q "${flavor}"; then
++		echo "SKIP: ${action} flavor ${flavor} not supported in kernel"
++
++		ip netns del "${test_netns}"
++		return 1
++	fi
++
++	ip netns del "${test_netns}" || true
 +}
 +
- if [ "$(id -u)" -ne 0 ]; then
- 	echo "SKIP: Need root privileges"
- 	exit "${ksft_skip}"
-@@ -1443,11 +1464,5 @@ set +e
- router_tests
- host2gateway_tests
++# Exit with ksft_skip when check_kernel_support() fails, e.g. when
++# the action with the flavor is not supported.
++test_kernel_supp_or_ksft_skip()
++{
++	local action="$1"
++	local flavor="$2"
++
++	if ! check_kernel_support "${action}" "${flavor}"; then
++		exit "${ksft_skip}"
++	fi
+ }
  
--set -e
--setup_end_flv_psp
--set +e
--host_srv6_end_flv_psp_tests
--host_srv6_end_flv_next_csid_psp_tests
--host_srv6_end_flv_consumed_srh_tests
--
-+test_end_flv
- print_log_test_results
+ # Before enabling the tests with a consumed SRH, make sure that the rules they
+@@ -1452,7 +1474,7 @@ test_dummy_dev_or_ksft_skip
+ # NEXT-C-SID is not checked: every kernel and iproute2 version that
+ # supports PSP also supports NEXT-C-SID.
+ test_iproute2_supp_or_ksft_skip psp
+-test_kernel_supp_or_ksft_skip psp
++test_kernel_supp_or_ksft_skip End psp
+ check_srh_match_support
+ 
+ set -e
 
 -- 
 2.56.0
