@@ -1,61 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245804;
-	b=ael/lAWGBb+oYph0ygMKWw/2lQGjSWCgB3BTTQRpmB1UaXfAGqZnvOnPk3E+F7Bd/6pq
-	 HCgMQnT/JC+cQwddCjk9HJzNwtTZig9XexICsnnMwb6AWbvDp58llu5kg7OY3MOp4a4oP
-	 PrNgNRcNCOqhHBEWNW/shA255uV1zAxn73pPDzJrmKgJi4hA9qZa0xTqP66v2k1DMjpaa
-	 gqfxH63Js32UjGYQj9gCaPUEHZKxS/b0W5/jIReNRQrPz3vgOlqMeQs+mqto3C2vrGeYF
-	 1EUhE20eJiB+6kBk/QusYiE8AqrFAhZ6p9ulFh9/WwELhxOlherROYoLiiENJOywGsQ==
+	t=1796246517;
+	b=pYrF1La6ngGTmru2KqPffY3ewIPFmJVUSfC4ehl5iCWRfEORPghkBNp5COK748/BfrEK
+	 ToHQ/fBlFQittfUY4sLDhzEJ4ylEMBXXbh4WpXtU48g/DBDZ/QSFJ1gOX44sqDJMqGSTJ
+	 aiRqzmEqcA5f++8An2VVFxB7mHXPn4AORjQ8xsfoUrW6Ai97uz43UUKmWWLv+ThWdj0/7
+	 Dciwfsp6cMe3V7NVOgKmF+bHmpSfdPfNdxGkUlCcHNNLGemsd0qTOO1YzhEyfNbHWcW2c
+	 TZaufnt+MH7GDVYguO/wiqZilbzCyVF7sbT7c2H+mB6v2kvU88sZSSzhcLNHhnllrnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245804;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=90497KvXwCwJm9ylcuRMDBuIuL0xD0yb2GwS3IUiifA=;
-	b=UHiyChsQWw9R+j+O/s75sr0AMc5yZsYhf/DVnnyynNx+iHl8PlW3f+xZRt8P2jce/GZU
-	 J0yRZ4FdYzaFgC9dq/7PeCnn9mAJHZ/QNPJvRr7ZEj7mR9qrGdG83zJhDBmIN4sp0GhNg
-	 9pDlzsL43gjG/aK1nkIvpMb5PuhBUDqX1970ZtpmTVYsiWkavZQm3yeInD7/8fw+BVOoS
-	 0qH/nsxaSQV+1POM81Nkq0joUoNkrMedEdtl/hgmf4Lo4R6lKCkUshMTtrh2JPMACxTax
-	 yHN3wuoDG1RzaKrqyUNkJn8ZpdhyldM9xZ67GP+g9d6XswkazR74DMsrtI900pM8kCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796246517;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Uey6Auz53GzAKDxGgMD7SbQX7jH5efUzgHS/FA/PLqw=;
+	b=c4RbvVc+qIquCiYhohZqBL+Eld0bgbz4MLUiNt6xqAmscTamR6LPTIOLjdahwUNGIRMv
+	 3ujyvTbYIn5Kr+v/11VZbcYWvXQKvzAoJjnBrn6KcFeMjzI21PaE7rft/4dXPLCy2ECmb
+	 MkLtopeG2ByB7xK78ZtYAGiKdVejTQw2QqhuNHAcLeHmmdGDnUgPtnrMPwNqPX6UMxTCs
+	 bHxYYpn3OHgezya2ZbxmqmOGgy9UUizkc9ykLAgg69lIlsYcPtWUDuCE3X2NUUfI+fWa0
+	 wxZxFUmmM24Z5TAxurAbGALjEw+/kPfDLwH846W590QM0SEiujqgMGxqrhf6HCgDDXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gpDEHpAo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tweek.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fzjHixRZ;
+	arc=none smtp.remote-ip=209.85.210.199
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 489E7606A322;
-	Wed,  2 Dec 2026 21:10:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84264606A32C
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 21:21:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84264606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tweek.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gpDEHpAo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8EB1F00893;
-	Wed,  2 Dec 2026 21:10:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796245803;
-	bh=90497KvXwCwJm9ylcuRMDBuIuL0xD0yb2GwS3IUiifA=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=gpDEHpAoMiprCBHz7HJzUV0plVZ8Ux0myDVp465Xa9EkLqJPnQO1D9ifEX1XI193t
-	 ZTVOR/qXQru/dUF13+h6oJV0AemnYojG5mwPFXQYpm3YbtqkDPNeZzMA2Cqw8Kryn+
-	 yjZoJj2aDXngOOp69CWezojTuTInxU1oAH+vSsjPqrRnOFmBFmb3gy+HcbowmpTvc7
-	 vaAsuHsHlI4nRL6kahN4gM19VKV7DYFMLlFLYkOw/a9edkWCY7A4PiDsRxB9fRYHXw
-	 f6nQc4g6BSxuqyaOs1FmY6AYXYcoCQnwdarsG+Qtfz3lwFqLHaPtMJyg0SZTnRG1rm
-	 tqILwOWbW9/Ig==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id A219CCE0FA2; Wed,  2 Dec 2026 13:10:03 -0800 (PST)
-Date: Wed, 2 Dec 2026 13:10:03 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Joel Fernandes <jfern@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Josh Triplett <josh@joshtriplett.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Shuah Khan <shuah@kernel.org>, rcu@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH] rcutorture: Run TREE03 priority-boost and
- forward-progress tests separately
-Message-ID: <e01f5660-ce6c-4323-bdb9-3b124259dd3b@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261202170448.2675647-1-jfern@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fzjHixRZ
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8c5408e418bso9875097b3a.0
+        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 13:21:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796246517; x=1796851317; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Uey6Auz53GzAKDxGgMD7SbQX7jH5efUzgHS/FA/PLqw=;
+        b=fzjHixRZTr6cYHoGfHalYQYzS6zcb5ERsT+AL0VXMdQhkYas5Sc+AsRqWo+YiehQT7
+         OVPJUFfzENF4zuAJqCebGs7TCA/JkPC9ZhJgPBy6QhiJ1EPguT8GomS4mWKScz8v08+B
+         bYtbPwycAqaZkEKRBdTRFbTprR1iOFMI7JWZ/kCIp1u2MuYYW1raCZFlepWDGgKA3lkC
+         ucLjBH/Ub3ARoVX57Vg+ftExzj2ZpSiixK6vbyNsYd9voI8PNZMi/zpdop4EDM9tzxuJ
+         X6dNS8O1zY+p5xOacsJJI15NxPMDVgbu5k5opGsPOEvqYuxJoKnRp+J7BaMUIAz0daIK
+         gzUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796246517; x=1796851317;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Uey6Auz53GzAKDxGgMD7SbQX7jH5efUzgHS/FA/PLqw=;
+        b=YfO5D5XKlfYXjvfDqVBZiIW4icFqWecrYFqUE5pKa1btqPj96CjTutXsrg56cMqsqm
+         zQ3fT5ppPN9Bgy9WZTbkaJa5VPcZwGLMJgArTW3EK9UQCssWKpP/RsDvSclP6fTA+Suc
+         EUyZCzYggmIF5C3rktQc6urvsjkRIKMWf85NBCzaDK/cga8KUDLkbMyy37aOtWrd5uxB
+         tzo2O/lrEvRTiNi7U4UUVEeRM2ZskUPVYRd1gnPw/MdJanH2wyxllsTbNHXkhpjKAMza
+         zHURDKQBuWFds90+9tLmGsS2ZWwtYbWJg7uHpf35oMcqMBYmLi74bCdisH2jv4VCRyAj
+         JTmQ==
+X-Forwarded-Encrypted: i=1; AL+hErFfOHVSD/M9ttE6ZXdAeV5p05c/hfVXYpf0G2hOSNCyF+EpHyPgtHKxsCf45ArUrCGAvEXdIFbQ6e5eIXup8fw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+RCFGv756sbHyCENoI182pC/FEc3pCr4NJSzCquFIvqiNNyCJB
+	xh6VsYgp3NcIQCGOQD2wnu30/YZBhdpBJ0vQAo/UCqGjTW430tu2hogDX8YXaAWt2f01Auk2ZLK
+	CXw==
+X-Received: from pfar4.prod.google.com ([2002:a05:6a00:a904:b0:896:c545:14b])
+ (user=tweek job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:8c81:b0:87d:e8a0:2389
+ with SMTP id d2e1a72fcca58-8cd83960b2amr21450571b3a.21.1796246516377; Wed, 02
+ Dec 2026 13:21:56 -0800 (PST)
+Date: Thu,  3 Dec 2026 08:21:49 +1100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -64,100 +77,71 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202170448.2675647-1-jfern@kernel.org>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261202212151.1288936-1-tweek@google.com>
+Subject: [PATCH bpf-next v2 0/2] libbpf: Skip host /proc/kallsyms for typeless
+ ksyms in gen_loader
+From: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>
+To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Shuah Khan <shuah@kernel.org>, 
+	Siddharth Nayyar <sidnayyar@google.com>
+Cc: "=?UTF-8?q?Thi=C3=A9baud=20Weksteen?=" <tweek@google.com>, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 12:04:45PM -0500, Joel Fernandes wrote:
-> The priority-boost test holds a reader in an RCU read-side critical section for
-> up to test_boost_reader_ms of CPU time, which can hold a grace period open for
-> seconds. This interferes with RCU's forward progress testing causing OOM
-> errors.
-> 
-> This commit therefore runs TREE03 with only priority-boost testing by setting
-> rcutorture.fwd_progress=0, and add TREE11, a copy of TREE03 with only
-> forward-progress testing, by setting rcutorture.test_boost=0.  Add TREE11 to
-> CFLIST so that both are run by default.  This costs one additional scenario
-> however it prevents modifying new and existing tests which lowers risk of test
-> regression.
-> 
-> Signed-off-by: Joel Fernandes <jfern@kernel.org>
+When generating a light skeleton / loader program via
+bpf_object__gen_loader(), libbpf is supposed to defer kernel symbol
+resolution to the target kernel at load time rather than consulting the
+build host. Typed ksyms and kfuncs already short-circuit on
+obj->gen_loader in bpf_object__resolve_ksyms_btf_id(), but
+bpf_object__resolve_externs() still reads the build host's
+/proc/kallsyms for typeless ksyms.
 
-Good as a workaround, and has the benefit of being simple enough for
-the upcoming merge window.
+This breaks offline loader generation in sandboxed environments, rejects
+strong typeless ksyms that exist only on the target kernel, and leaks
+host symbol addresses into the generated loader data blob even though
+emit_relo_ksym_typeless() overwrites them at load time via
+bpf_kallsyms_lookup_name().
 
-Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+Patch 1 short-circuits all EXT_KSYM entries in
+bpf_object__resolve_externs() when obj->gen_loader is set (dropping the
+now redundant obj->gen_loader check in
+bpf_object__resolve_ksyms_btf_id()), and makes emit_relo_ksym_typeless()
+ignore -ENOENT only for weak ksyms so missing strong typeless ksyms
+still fail at load time on the target kernel.
 
-> ---
->  .../selftests/rcutorture/configs/rcu/CFLIST    |  1 +
->  .../rcutorture/configs/rcu/TREE03.boot         |  1 +
->  .../selftests/rcutorture/configs/rcu/TREE11    | 18 ++++++++++++++++++
->  .../rcutorture/configs/rcu/TREE11.boot         |  9 +++++++++
->  4 files changed, 29 insertions(+)
->  create mode 100644 tools/testing/selftests/rcutorture/configs/rcu/TREE11
->  create mode 100644 tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
-> 
-> diff --git a/tools/testing/selftests/rcutorture/configs/rcu/CFLIST b/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
-> index 98b6175e5aa0..44a3d6e24d8e 100644
-> --- a/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
-> +++ b/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
-> @@ -1,6 +1,7 @@
->  TREE01
->  TREE02
->  TREE03
-> +TREE11
->  TREE04
->  TREE05
->  TREE07
-> diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot b/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
-> index 90318591dae2..0c2c8beba4cd 100644
-> --- a/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
-> +++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
-> @@ -6,3 +6,4 @@ rcutree.kthread_prio=2
->  threadirqs
->  rcutree.use_softirq=0
->  rcutorture.preempt_duration=10
-> +rcutorture.fwd_progress=0
-> diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE11 b/tools/testing/selftests/rcutorture/configs/rcu/TREE11
-> new file mode 100644
-> index 000000000000..2dc31b16e506
-> --- /dev/null
-> +++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE11
-> @@ -0,0 +1,18 @@
-> +CONFIG_SMP=y
-> +CONFIG_NR_CPUS=16
-> +CONFIG_PREEMPT_NONE=n
-> +CONFIG_PREEMPT_VOLUNTARY=n
-> +CONFIG_PREEMPT=y
-> +#CHECK#CONFIG_PREEMPT_RCU=y
-> +CONFIG_HZ_PERIODIC=y
-> +CONFIG_NO_HZ_IDLE=n
-> +CONFIG_NO_HZ_FULL=n
-> +CONFIG_RCU_TRACE=y
-> +CONFIG_HOTPLUG_CPU=y
-> +CONFIG_RCU_FANOUT=2
-> +CONFIG_RCU_FANOUT_LEAF=2
-> +CONFIG_RCU_NOCB_CPU=n
-> +CONFIG_DEBUG_LOCK_ALLOC=n
-> +CONFIG_RCU_BOOST=y
-> +CONFIG_DEBUG_OBJECTS_RCU_HEAD=n
-> +CONFIG_RCU_EXPERT=y
-> diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot b/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
-> new file mode 100644
-> index 000000000000..fcb164650a22
-> --- /dev/null
-> +++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
-> @@ -0,0 +1,9 @@
-> +rcutorture.onoff_interval=200 rcutorture.onoff_holdoff=30
-> +rcutree.gp_preinit_delay=12
-> +rcutree.gp_init_delay=3
-> +rcutree.gp_cleanup_delay=3
-> +rcutree.kthread_prio=2
-> +threadirqs
-> +rcutree.use_softirq=0
-> +rcutorture.preempt_duration=10
-> +rcutorture.test_boost=0
-> -- 
-> 2.54.0
-> 
+Patch 2 adds a test_ksyms_strong_typeless light skeleton and
+ksyms_btf/strong_typeless_lskel selftest verifying that light skeleton
+generation succeeds for a missing strong typeless ksym and loading it
+fails with -ENOENT on the target kernel.
+
+Changes in v2:
+ - Patch 1: Short-circuit all EXT_KSYM entries directly in
+   bpf_object__resolve_externs() (removing the redundant check in
+   bpf_object__resolve_ksyms_btf_id() and avoiding renaming
+   bpf_object__read_kallsyms_file()), per Alexei's suggestion.
+ - Patch 1: Drop the Fixes: tag.
+
+Thi=C3=A9baud Weksteen (2):
+  libbpf: Skip reading /proc/kallsyms for typeless ksyms in gen_loader
+  selftests/bpf: Test missing strong typeless ksym in light skeleton
+
+ tools/lib/bpf/gen_loader.c                    |  6 ++++--
+ tools/lib/bpf/libbpf.c                        | 11 ++++-------
+ tools/testing/selftests/bpf/Makefile.skel     |  3 ++-
+ .../selftests/bpf/prog_tests/ksyms_btf.c      | 19 +++++++++++++++++++
+ .../bpf/progs/test_ksyms_strong_typeless.c    | 16 ++++++++++++++++
+ 5 files changed, 45 insertions(+), 10 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/progs/test_ksyms_strong_typ=
+eless.c
+
+
+base-commit: ac69c149f965b55e85798e516cb66e2bceb63f00
+--=20
+2.56.1.987.g2ec0ab4260-goog
+
