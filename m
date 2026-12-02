@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796198693;
-	b=eo4wOLht5HZ3OazABcpz+ZMPe0f03X+DpTPF4jaEaUtMSRLtLdiTfAGKsza3k0uWJYF4
-	 B3+gSloyX9hcbY6xetODY0QhlC1jsnNI416sIDOg1xcZorqb9q25DAn6EeB+aVNcP21LC
-	 su4kV8HgARAFO7Lba2GjBO9p1xxVNHp4DPNN84/qFXnVhdMyRQFq6Jlvfmb+lzMPaaLS+
-	 ZbgD3SgEepLlItxeMpL7Xj8vxy/HasaXUgezIwHQSHg77F33Iu/Zz+jgEgLo9V4CQehi2
-	 SJWQ+99vVjB2vKOy9Ix3Lbikh8H+i7loiyvfA8YjzoMHhwrw4B5fmHt30OQVZ6eGvyQ==
+	t=1796199236;
+	b=e0bKRneATsqIv/kLfNdFvyzGaEtviOAraLwOlDo04MUvo9XXrP7ztJRpvho+RmciVyeW
+	 zVX/Az2FVag+tQZc8ohCIU+Q/BLb1MHoltLA8tuzeWvvOL5B3DlltpdEVyWrxiXcABESY
+	 cuSsU0roeq187LUyz5ul8/l2xy1fBGsdTxxmAkdxYMwviAEnWp2d6tWCW3HW+0mJp6NQ5
+	 6sSuyKOzElzmMbaWhWy9q83hTs8/rqFvT8hQ+a1bayb+2lFTkRCz485lxvqMjG77wuMak
+	 AfmycyotHTeWAEh1OOV3jDHwCqKcdhmtyQ7tpir9+QS++IpLTvekpbbksSfPxzhhEBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796198693;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199236;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=GIE3YtOBP29lFyC6Y+5znOL51frLRXt5kSMonXI54Ew=;
-	b=v9et6p8J6tadX+NoqvdVSL7moLXHLa4MofxJPEPGdX4EarfWINPCDvNSRpZT0ajS9c2S
-	 RMn/VBcyXN5YXaHbpKTR7FTcnb+6Swce6crl98fmYN88SO6xm0hxo/64Fx5seYO+HCCY+
-	 7IPQmM/QG36+rYYOCgzvn89r2ksEYfpxQK6PLpS+jvyd4srKJ8jIOXKbAvafAlbyevyMe
-	 nzAeIGji30o5Vh+Ju637EgAP1hmydN0SK/0zDHY/MiZ2w5APOpk8+WSmPCyKd7Dlpswtj
-	 1ftzFhBlizxdbXDmVuhYHuiLGWRR19kdkJ5Kn7eJADBu7iyYZ7bU6YGtSzxUrfrrfzQ==
+	bh=/bUXWF/Eq9CiLDv4ZoWik36VIHsWYJNVsaEA5xG2PmI=;
+	b=L12a5+I8jcNVV6/5AaDlPorZM3Am+ZskvmPA7bpRgGQhHe6PGE9lQSMvtES63ae5Av1o
+	 KLcj3gOocMzc9Iq80P6srwdwb2O8tMgmkdUQLDkKAG+9eHehyd0VHmCXDZNXnJxTthHcR
+	 8YpdSZjtXpsxXftoeL7MKoLgEzC7rLAuWF6AbTZEjAHpoEjnWK5JZ14tdbTrHa6FN6zUH
+	 6VQ1e/nDFAcp/J9rDGhO4RpynKtu8jSnynquJmC5DNIez+UTFfcR7B1eUcH4+YVaR8JWq
+	 xc/GEvZVDKm7vYna+F7v1rrgNjHMVSwN9zhAR5z8m7wudZaDXbqlj/o7pwLJePBXakQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CRoOyljL;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wfj5hH0r;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBE2606A337;
-	Wed,  2 Dec 2026 08:04:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BBE2606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59872606A323
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 08:13:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59872606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CRoOyljL
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wfj5hH0r
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cdadf7e248aso5825586a12.3
+        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 00:13:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796198694; x=1827734694;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=GIE3YtOBP29lFyC6Y+5znOL51frLRXt5kSMonXI54Ew=;
-  b=CRoOyljLipDMyI5GiA3HVrdo4G4VlEBLmOvBeF/cj75r+7+1JZq8ej0T
-   WwI4vsDBjfBxxMI4/1wfPxGs84MavF3oFALG0/RVcdxiB7xAaxjzSQKfQ
-   rwHHFEod2d1NoqEXYsyD/iR/6cSP6/6IMjpoT1L0qIbeVIYTBlqhqSILe
-   js93JJ5HmjmCy5nOf94hTy3qbJx8lJ2y/V+DMIRUjcfRG6mWgq+sHqDLi
-   +KdnbHaWKW+Tq/mHFYCI8z0FBq/+SrYpdDHoy837XX35GYv+B3EYMVqLd
-   cbt6ZmavYpKMNtDY9lyjFP3vrxTzWK9HJpJlzN/i/FaNwTr5z1rY/HaiE
-   g==;
-X-CSE-ConnectionGUID: g/EpU2GIQiGNqsNklyTFgg==
-X-CSE-MsgGUID: ybcMx6F8RwOGMX8T6cR9eQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5211625"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5211625"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:04:43 -0800
-X-CSE-ConnectionGUID: hRHPf98wQh+N/Yas687NQA==
-X-CSE-MsgGUID: iIqfpK8HT8uc+xUO7itslQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="15428629"
-Received: from sohilmeh.sc.intel.com ([172.25.103.65])
-  by fmviesa013.fm.intel.com with ESMTP; 02 Dec 2026 00:04:42 -0800
-From: Sohil Mehta <sohil.mehta@intel.com>
-To: kvm@vger.kernel.org
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Xin Li <xin@zytor.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Andrew Cooper <andrew.cooper3@citrix.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Nikunj A Dadhania <nikunj@amd.com>,
-	Shivansh Dhiman <shivansh.dhiman@amd.com>,
-	Neeraj Upadhyay <Neeraj.Upadhyay@amd.com>,
-	David Woodhouse <dwmw@amazon.co.uk>,
-	Chao Gao <chao.gao@intel.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	"Chang S . Bae" <chang.seok.bae@intel.com>,
-	Sohil Mehta <sohil.mehta@intel.com>,
-	Yosry Ahmed <yosry@kernel.org>,
-	David Matlack <dmatlack@google.com>,
-	x86@kernel.org,
+        d=gmail.com; s=20260707; t=1796199235; x=1796804035; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/bUXWF/Eq9CiLDv4ZoWik36VIHsWYJNVsaEA5xG2PmI=;
+        b=wfj5hH0rICcLV81Pu51at03kzqEzoHPBvWPpH5dJnOgLT2gB4Y91SFpdJLaTEh5L2P
+         zwxW9wLKGb7x443rstIRupJeVlV3aEGztCOc7Y/eSkzgZCL+IAnTeXroeV2rTmcYT9gw
+         3Wie8qTidPnBlAdD7lWgjXYoNjc8+YkG3WW5wGRVL9cPIaR3XXWj/JmoGRPpxdsKyBvT
+         8HBgxjN4k7bCDRtJFNsxURP45whGyeKoCbK6oNbACVgWZ/I9V3DbUkyOO4fGZfgSQoGE
+         qePOEBr10LM+GCAnB8bg/SPwGDRlhe1RWGgaFkYHAWSodZd4VH4s+9l6PHuO3pnSzmhK
+         mKOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796199235; x=1796804035;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/bUXWF/Eq9CiLDv4ZoWik36VIHsWYJNVsaEA5xG2PmI=;
+        b=u1Do6ISz/VOA9pgMNXXTLjt6g9Dni+SugWboHQXlwEsQtpIiviRekz29cTGLiz/cVw
+         gCS9lUbsDui00VnBXhE1usv+6Uzp9NWlzJ6iKNfbWNJImR49/IfP/+Nt98FX2jz6GlF6
+         8CVYzpYFb8oNj38hyxCs/NTpUIQQzlI44MDXjBO/vuj0NEFc+epfcdXH4afSILnOafKg
+         NGcPb+e/ORSVm/e3Ur9Zti7RjFhkN1UnUScVc39h073UlpVPs93OeAPiaBlvrZJF7vpT
+         6H/XMn5LszKEI1q6e0vIMV8TbfO+fadTYECgBOXDZh6vNyHRZOioiFG0ZxjAMlRji2jT
+         zmmg==
+X-Forwarded-Encrypted: i=1; AL+hErF8aeBthUAv00WfpcQo8kS11h3XDUOXeChsDbiXMDEdyxVMW/brCq3e7ro3rsdxjONWtc1Al0/SGBQu1x8WTkg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9iChrqDP26vz7FfEdptwo2KeRfzbTSyIyaHEwgw34529druuuW
+	JQB8W7fb2/Uzr+Kc5fK8H0isleWCbDfxeb/Aee70YZ6gAh3l6E/Z3UJz
+X-Gm-Gg: AZFdTZdW5I9gBzFeVq7HaiEq+cy2bBSetHL3955U5nrtuq58VDBzfIF3qUpxEDEGCXv
+	BF48L8Nf0Z1B9L9HC2iHGlnMcGZoflnsJYIyEK0LD69z0nTcq5SFeT0RwjWuNWFMnBaum8oy5Gk
+	kiWv4dKGCSHUcDT4Vc03Mr6yQM5PJUtiv9MaOwBSuAQExaOz+l0mKRzepRMffgrEzquwXA25WWX
+	28oOF5f/zUCSQlNlilAozcnVE3MPlTjtlJDEuUn5K/SO3l0JfeURMB0DAdKVmmwchXBCmaznsEG
+	nvfOUysd6PvYAj2XiBdX7MoaLzaD8Ech5EywB5CzjHOFacV2C+AzsJnh/6+3TfYhPoTppnTG/ld
+	M7Piwiq+TyCWjK9s8v1ng7NL3N86JoV6hsNx3Tn+imbnCzTT8yHjb4M01GNckUd5tS76Xv/ssne
+	xNUhaDvUH1PDQ+v0owHqV7cnKXkqpueH2GAJIbLLOvsILF8vDPI7TXcfm3sbaB/rkNm2J7x2g6U
+	xI417e2YDZAj5IvmthjLhAPeRST2ZAqVBGDoRTgnm+DzoP1jOKKUxGhyBxFkk518g3UUgCPUsX4
+	8eJcE/ylTvae0RbSsuz6i0jOqhzUEbtd7tz1ON8lxJsCHh2HdnCac/qvKMUlK10hJ66OwMZp4KX
+	EBbdIgv4LO7w/Lhw6O1SIaPQ5im3AIkBTmJoMc/50m5FZCijoxtbZQa58yu+SHxLYuY20yIuEU1
+	qNELIU0aqTnmneCwUx1sbhE2E5vMoHJ4Xz3wc=
+X-Received: by 2002:a17:90b:2416:b0:3b4:c66c:ba01 with SMTP id 98e67ed59e1d1-3b4c66ce8f8mr20376204a91.50.1796199235330;
+        Wed, 02 Dec 2026 00:13:55 -0800 (PST)
+Received: from localhost.localdomain (c-67-170-60-64.hsd1.wa.comcast.net. [67.170.60.64])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5210be133sm29956405a91.11.2026.12.02.00.13.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 00:13:54 -0800 (PST)
+From: Gabriel Changamire <gaberashawn@gmail.com>
+To: Kees Cook <kees@kernel.org>
+Cc: Andy Lutomirski <luto@amacapital.net>,
+	Will Drewry <wad@chromium.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH 3/4] KVM: VMX: Re-inject an ICEBP #DB as a privileged software exception
-Date: Wed,  2 Dec 2026 00:02:23 -0800
-Message-ID: <20261202080224.4165883-4-sohil.mehta@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202080224.4165883-1-sohil.mehta@intel.com>
-References: <20261202080224.4165883-1-sohil.mehta@intel.com>
+	Gabriel Changamire <gaberashawn@gmail.com>
+Subject: [PATCH 0/2] seccomp: document and test Seccomp_filters in /proc/PID/status
+Date: Wed,  2 Dec 2026 08:13:41 +0000
+Message-ID: <20261202081343.9325-1-gaberashawn@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -106,128 +106,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ICEBP (INT1) generates a #DB with the event type of a privileged software
-exception. KVM always intercepts #DB on VMX, and handles the #DB of an
-ICEBP by skipping the instruction and injecting a hardware exception. A
-guest that delivers events through the IDT can't tell the difference.
+Since v5.9, /proc/PID/status has reported the number of seccomp filters
+attached to a task in a Seccomp_filters line. The field is missing from
+Documentation/filesystems/proc.rst, and the seccomp selftests never
+read /proc/PID/status, so neither the mode nor the filter count shown
+there is tested.
 
-However, L1 can. If the delivery of the #DB to L2 causes a VM-exit to
-L1, L1 finds a hardware exception in the IDT-vectoring information,
-without an instruction length, and L2's RIP already past the ICEBP.
-With FRED, which pushes the event type onto the stack, the guest itself
-will see a hardware exception too.
+Patch 1 documents the field. Patch 2 adds selftests covering the filter
+count as filters are attached, its inheritance across fork(), and its
+propagation to sibling threads with SECCOMP_FILTER_FLAG_TSYNC.
 
-Re-inject the #DB as a privileged software exception instead, with the
-instruction length from the VM-exit, and let VM-entry advance RIP past
-the ICEBP. Keep clearing STI and MOV SS blocking, as skipping the
-instruction did.
+Kees, if it is convenient for you to take both through the seccomp
+tree, that keeps them together; otherwise patch 1 can go through the
+documentation tree on its own.
 
-If userspace saves the vCPU before the #DB is delivered, KVM doesn't
-report the #DB, as for INT3 and INTO, and the guest re-executes the
-ICEBP. RIP still points at it.
+Testing: the new tests pass on a 6.12 kernel both from a process with no
+seccomp filter and from inside a container whose runtime already applies
+one, which is why the counts are checked against a baseline. I also
+changed each expected value to a wrong one to confirm that every test
+fails as it should. proc.rst parses with no new docutils warnings.
 
-An ICEBP in enclave mode causes a VM-exit as a hardware exception, so
-it's unaffected. SVM is unchanged, as it can inject a privileged
-software exception only for FRED guests.
+Gabriel Changamire (2):
+  docs: proc: document Seccomp_filters in /proc/PID/status
+  selftests/seccomp: test filter reporting in /proc/PID/status
 
-Suggested-by: Andrew Cooper <andrew.cooper3@citrix.com>
-Reported-by: David Woodhouse <dwmw2@infradead.org>
-Closes: https://lore.kernel.org/all/7f93eb25874ddd13a1ad6e3c75785f11041c8b7f.camel@infradead.org/
-Signed-off-by: Sohil Mehta <sohil.mehta@intel.com>
----
- arch/x86/kvm/vmx/vmx.c | 36 +++++++++++++++++++++---------------
- arch/x86/kvm/x86.c     |  7 +++++++
- arch/x86/kvm/x86.h     |  2 ++
- 3 files changed, 30 insertions(+), 15 deletions(-)
+ Documentation/filesystems/proc.rst            |   2 +
+ tools/testing/selftests/seccomp/seccomp_bpf.c | 178 ++++++++++++++++++
+ 2 files changed, 180 insertions(+)
 
-diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
-index fdc531a61fd3..72d16282b559 100644
---- a/arch/x86/kvm/vmx/vmx.c
-+++ b/arch/x86/kvm/vmx/vmx.c
-@@ -1883,13 +1883,12 @@ void vmx_update_emulated_instruction(struct kvm_vcpu *vcpu)
- 	/*
- 	 * Per the SDM, MTF takes priority over debug-trap exceptions besides
- 	 * TSS T-bit traps and ICEBP (INT1).  KVM doesn't emulate T-bit traps
--	 * or ICEBP (in the emulator proper), and skipping of ICEBP after an
--	 * intercepted #DB deliberately avoids single-step #DB and MTF updates
--	 * as ICEBP is higher priority than both.  As instruction emulation is
--	 * completed at this point (i.e. KVM is at the instruction boundary),
--	 * any #DB exception pending delivery must be a debug-trap of lower
--	 * priority than MTF.  Record the pending MTF state to be delivered in
--	 * vmx_check_nested_events().
-+	 * or ICEBP (in the emulator proper), and doesn't skip an intercepted
-+	 * ICEBP either, so T-bit traps and ICEBP never get here.  As
-+	 * instruction emulation is completed at this point (i.e. KVM is at the
-+	 * instruction boundary), any #DB exception pending delivery must be a
-+	 * debug-trap of lower priority than MTF.  Record the pending MTF state
-+	 * to be delivered in vmx_check_nested_events().
- 	 */
- 	if (nested_cpu_has_mtf(vmcs12) &&
- 	    (!vcpu->arch.exception.pending ||
-@@ -5533,17 +5532,24 @@ static int handle_exception_nmi(struct kvm_vcpu *vcpu)
- 		if (!(vcpu->guest_debug &
- 		      (KVM_GUESTDBG_SINGLESTEP | KVM_GUESTDBG_USE_HW_BP))) {
- 			/*
--			 * If the #DB was due to ICEBP, a.k.a. INT1, skip the
--			 * instruction.  ICEBP generates a trap-like #DB, but
-+			 * ICEBP, a.k.a. INT1, generates a trap-like #DB, but
- 			 * despite its interception control being tied to #DB,
- 			 * is an instruction intercept, i.e. the VM-Exit occurs
--			 * on the ICEBP itself.  Use the inner "skip" helper to
--			 * avoid single-step #DB and MTF updates, as ICEBP is
--			 * higher priority.  Note, skipping ICEBP still clears
--			 * STI and MOVSS blocking.
-+			 * on the ICEBP itself. Re-inject the #DB as what it
-+			 * is, a privileged software exception, so that VM-Entry
-+			 * advances RIP past the ICEBP using its length. Clear
-+			 * STI and MOVSS blocking, as retiring the ICEBP would.
-+			 * Note, an ICEBP in enclave mode exits as a hardware
-+			 * exception, so it never gets here.
- 			 */
--			if (is_icebp(intr_info))
--				WARN_ON_ONCE(!skip_emulated_instruction(vcpu));
-+			if (is_icebp(intr_info)) {
-+				vcpu->arch.event_exit_inst_len =
-+					vmcs_read32(VM_EXIT_INSTRUCTION_LEN);
-+				vmx_set_interrupt_shadow(vcpu, 0);
-+				kvm_queue_exception_p_type(vcpu, DB_VECTOR, dr6,
-+							   EVENT_TYPE_PRIV_SWEXC);
-+				return 1;
-+			}
- 
- 			kvm_queue_exception_p(vcpu, DB_VECTOR, dr6);
- 			return 1;
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index b58518a777de..44d24f1b8109 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -549,6 +549,13 @@ void kvm_queue_exception_p(struct kvm_vcpu *vcpu, unsigned nr,
- }
- EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_queue_exception_p);
- 
-+void kvm_queue_exception_p_type(struct kvm_vcpu *vcpu, unsigned int nr,
-+				unsigned long payload, u8 event_type)
-+{
-+	kvm_multiple_exception(vcpu, nr, false, 0, true, payload, event_type);
-+}
-+EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_queue_exception_p_type);
-+
- static void kvm_queue_exception_e_p(struct kvm_vcpu *vcpu, unsigned nr,
- 				    u32 error_code, unsigned long payload)
- {
-diff --git a/arch/x86/kvm/x86.h b/arch/x86/kvm/x86.h
-index 00218af728d4..91941f12b835 100644
---- a/arch/x86/kvm/x86.h
-+++ b/arch/x86/kvm/x86.h
-@@ -515,6 +515,8 @@ int kvm_complete_insn_gp(struct kvm_vcpu *vcpu, int err);
- void kvm_queue_exception(struct kvm_vcpu *vcpu, unsigned nr);
- void kvm_queue_exception_e(struct kvm_vcpu *vcpu, unsigned nr, u32 error_code);
- void kvm_queue_exception_p(struct kvm_vcpu *vcpu, unsigned nr, unsigned long payload);
-+void kvm_queue_exception_p_type(struct kvm_vcpu *vcpu, unsigned int nr,
-+				unsigned long payload, u8 event_type);
- void kvm_requeue_exception(struct kvm_vcpu *vcpu, unsigned int nr,
- 			   bool has_error_code, u32 error_code, u8 event_type);
- void kvm_inject_page_fault(struct kvm_vcpu *vcpu, struct x86_exception *fault,
 -- 
-2.43.0
+2.47.3
 
