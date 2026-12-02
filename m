@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170572;
-	b=qnBFQWqv5DriWTO202lxnlaGndI0yVKLMf8TMVuJbpCor8210g1Meeik21yQ8lCECBN4
-	 c2C4gHyFy4udDw3g/XYBse+3uRJqiV0GNFmCsusngk4oqF1iIxIG9/fvRmQ39owckk6S/
-	 sjEZXJOml7AyUXPz2gU5AiKSw+p9fNoc25CR5HjOwlNfO8i4EH1GvjeGnQIV+aoLFwW5F
-	 g4t6vqKZhyFaqzZXXsoS7UyfA+v49ZwizXu8mA8E6Vs7JGAZb5hgqgthK7CRunps+kK39
-	 hu3fzxDi6Kg+x/cbaS/+4LRr2V7TGpUvE7Xncwvk/9zR+G/l1tCHJk5yN9SCaByNhWw==
+	t=1796170579;
+	b=l5xSeSwxteOrTfCgouYaEeiE5rwZLj4vaOCK7WD/RkXBDssYx8yA/glWJn5pYZQUh+2p
+	 +S0g1IcmAE0HuD2jHdeIzcCajaPXysN0IC3uNNUCZ7rpVZalwk1xPS7M3ApoG6VXuvXio
+	 bKMe33Z8rxzUo19hyrRw9zRq+g3YW8/gB13YYTQfafkI91Rytvr7j5lkttYxtQdaKGLuy
+	 TYDL2ExD4ff6noSTvL3qbP6ysTbPombVklMPvAhYQX9PNObtQ1eVNgYcYS9RbZYyotfR1
+	 TKhhZbhgymW9+lpwL2cXL5aBGKZ0GiPzdhagyz1RKAJJab3xdVs7UYIVE8ycjljFKMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170579;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=NmI0yDq2HQChOYJS4M1PCf0H/UJoZMJiSHX1OceQvik=;
-	b=Cl+wR/Ele0Y0JjnHXFkmhoqKxXg8/3F7GEPF20zey5MCGGhBPAAwRI/Kmk1pfXj6GNDV
-	 DE3Dtyfd8U9SLbKvxOf6topMO3h9wPHBtngeocYotfAmMScPYhZINYbTdqVkVTQGeRrRt
-	 dmhc4a3IK8G4S2a2mL3W5Dklc7zt7fu2YUD8FoQPnvetwDNOTwK+nMahgHEFifDjubWyy
-	 3E1nh/T3g8X+frulUoKM9PGVzxVscWc1svTCv14A+WbRjooSxetBGILhGnLOVtJfdEJ3i
-	 YizOQtJYYf5KkiDimpiwET6AP7H4otws6xKfUJDQOp5NiPK0XdhSW9gX8/fgqfv/1VA==
+	bh=FfeoRE2WgfMFZianO/2oCrm91wE8bE3mESPBwA19XOk=;
+	b=dUj9yBmyd/jB0ExXan3Jqncrl4kbKsyitfYD5If9+1/HBKnza6kOuoYSs6JQtekbHsvc
+	 nmabZAuAQXJrY2GilFRwaO5b453wtEuvhAPlrig2r5u52KPoTKuKn0MBxkgsWAX/57sdM
+	 F/ALZucHx/HzuB1qV6SpD5qRddMCnHIMhOQ6V/XdZjfD37XiLI87krLHVPer0/IvwDOpx
+	 ObF5QnE87yChct21aKnhmBDGnGe0cpjHY4eUoWZC9WEqpJ71z3ZVwuhSh7dgDb1R2aIPQ
+	 uizmF6Ah58euLgBGeqIdMccIQwzksSH7q7KongHhBlKzuAmwt8LD3CWs5NlEn1YH6Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IyINptzh;
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mcNygOcM;
+	arc=none smtp.remote-ip=209.85.161.72
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE23606A33A
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 00:16:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DE23606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B62D606A32C
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 00:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B62D606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IyINptzh
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-14373747468so11869996c88.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 16:16:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mcNygOcM
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-6dd1142710fso18679534eaf.3
+        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 16:16:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796170571; x=1796775371; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796170578; x=1796775378; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NmI0yDq2HQChOYJS4M1PCf0H/UJoZMJiSHX1OceQvik=;
-        b=IyINptzh3QfLiQZALWPH5r/eexDjjmQrLNn/X7QVLanmIVuJMsUjprx+JvtUahrcWF
-         ykmDfWHz9WAuTE5HMW4pintekV6Q4dKUu7uLRnFeDMHc8VGY9qjZ3GLQ4DX6dNgc7X5i
-         5VAXeme5B1s9YrdV6JWpJwFQ/ilwvrwGKAzCOKct0Jn0BdElJdpAsEcLWF1WwXG72bx4
-         xJryUZ7Xj/RyGqRRsTd+qf0ezblS3imXmlO6XtKCGYQcg5ERmtmYcGB7fZ1R8Hy3U972
-         QbyH1kdvvs97TePjA5etODPs7ZI0+bOsFNwD1nUCgjsam1M64yXbfqrhC8BvydP11OfZ
-         w1Cg==
+        bh=FfeoRE2WgfMFZianO/2oCrm91wE8bE3mESPBwA19XOk=;
+        b=mcNygOcMy38emhcptPeBaOwhNiYP1cqiXeCArazidxl+NZeRQzy5IHRMZ74xf4ccfn
+         RSchR9ZlHUIz3Z04pJQGTMHCjS0k+NUBGunWX7GZSy1+VKUmWGG1OyxzuRbrxIP8Gt07
+         Ge889MG5GQLTUPgHsPdbIxeddTFv87YbEHpzKNFyc18jCngh0GbbTmTpDnuNmg1di15t
+         QuGodYzLp2q1cyL3XbH3qyxAln1mVYojZCzhiFznJ3VCJm08VlsAcZOgDFoPuAhWPsHd
+         o/5OqEufn+A8JrG1kL31JqKHVhIilZ1xjwWW45IlDviO+ECHyO0KUXg2HR9gttjvV3AB
+         mktA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170571; x=1796775371;
+        d=1e100.net; s=20260707; t=1796170578; x=1796775378;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NmI0yDq2HQChOYJS4M1PCf0H/UJoZMJiSHX1OceQvik=;
-        b=quNUd3V6ND3KSpfBYVsjRhsxEnfmpmRRbr2HCmp6PJzDTrkUEiEnnWF/w9bXd2FYRw
-         3UPeC8SJybKytoG5rSbL4m/k3/tJz99QHgXUHgz001qLeTAcH5OorFBKqUudiJBcpnxu
-         x/jy9d7bN1UpUzwO7IjIYNsJB/IMfxBeAY0BRLqTsAVgq6jhO0JJqINxyAHgVMLFiNrF
-         uUtPhDeF+OC1bDJxSO+azF0z0EGN7Hp1MoT2j0knFQNNI+Nnxs+trbaitEB5UyHDoQRD
-         rARiyy+lXa1B70rPLprGO2aU97mMF+tzja110kpS+xA/KTaiAktkefQ3XcxGNTvJhLoE
-         7/Qg==
-X-Forwarded-Encrypted: i=1; AL+hErHxJoeH7Vq44Z7W/UM7Qj7L1zffjfEFdQUEHbidPHA7T8eg7egv8RpRVBRaornOKFyyXU2Q0JDAjzwE9x3g+tE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9z8+V6D+xgJ8D8MmrF2rHS33pp/mDULVk1NbL2jDI26XygVrdW
-	RHdbR2+VSxP2VN5ytO2amWCOiI4r8PGbRiCgo3e12+wnwrPxPQEMqDcpzO62Jd3sfq4DjrrXVhS
-	OKeAG9vW4zXDJPA==
-X-Received: from dlfz24-n1.prod.google.com ([2002:a05:701a:8458:10b0:1b5:b752:2531])
+        bh=FfeoRE2WgfMFZianO/2oCrm91wE8bE3mESPBwA19XOk=;
+        b=w5fZjaDVpqRgqlnrYbAyV01A8u8MbdXJXSArX0tGlLswp3xBpk3Tz7UjEKbYjM9WcS
+         8NxLcPlY0CEdSipcRLMkygw+RZLqw550QIvMnVD67ySCKudBw08P3FvMJvdANCbxZdAZ
+         Jb198c+yI48hiPC3jr/dDjQa78we3RirM2pX+A4drUq9Ig7rmIdNtZCSm3RvzhBv7SOp
+         /g3po3CrsAQeg4ZnoT9+5LTXiRV19w/UniAtUA59eIAmJP1aun16+8F7baGiz2LLPRnV
+         iUHA56eXySYCQzidJTjhdRrI3/sYPNwruegH+sgK0EewHHEJOAJOKhRuBnuhb/58X16g
+         Q0Fw==
+X-Forwarded-Encrypted: i=1; AL+hErFEYyJvBCG4T8QRji/8KtJfQhlbvn5IuAdB2W2M9l1Ux9q29nAz7OTEiGd8t2aEepH84rt5+1DvcNNetV78vWQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9AK3a2CEy11GJSwwitPwN3r9FkXuaugezy3jkOidt0UMYEusH6
+	20TWEkVdZdXzEjux6gYDlH+wQyhmnNCS9tgXOPTCSuqbP7swrB2oSWhBxkHXlio+dMl5TAo4KIi
+	NOlDa7jbo+7jX2A==
+X-Received: from oakt7-n1.prod.google.com ([2002:a05:687c:41c7:10b0:494:50e2:71dd])
  (user=wusamuel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7022:5f18:b0:1a7:7160:ffc8 with SMTP id a92af1059eb24-1b55687ea53mr31493665c88.10.1796170570970;
- Tue, 01 Dec 2026 16:16:10 -0800 (PST)
-Date: Tue,  1 Dec 2026 16:13:50 -0800
+ 2002:a05:6820:c319:b0:71a:fce5:c67b with SMTP id 006d021491bc7-71b394959b1mr25521883eaf.45.1796170578095;
+ Tue, 01 Dec 2026 16:16:18 -0800 (PST)
+Date: Tue,  1 Dec 2026 16:13:51 -0800
 In-Reply-To: <20261202001344.2721429-12-wusamuel@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261202001344.2721429-12-wusamuel@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202001344.2721429-21-wusamuel@google.com>
-Subject: [PATCH bpf-next v4 09/10] libbpf: Resolve typeless ksyms via
- KALLSYMS_QUERY_BY_NAME ioctl
+Message-ID: <20261202001344.2721429-22-wusamuel@google.com>
+Subject: [PATCH bpf-next v4 10/10] selftests/bpf: Test typeless module ksym resolution
 From: Samuel Wu <wusamuel@google.com>
 To: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
 	Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
@@ -105,116 +104,79 @@ Cc: david.laight.linux@gmail.com, akpm@linux-foundation.org, pmladek@suse.com,
 	llvm@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 
-libbpf parses all of /proc/kallsyms to resolve typeless ksyms.
-
-Use KALLSYMS_QUERY_BY_NAME instead: exact names, plus "<name>.llvm."
-prefix matches. Ambiguous matches at different addresses fail the load.
-A missing strong extern still fails and a missing weak extern is 0,
-without a text scan.
-
-On any other error (e.g. -ENOTTY on older kernels, or -EPERM), fall back
-to the text parser.
+The module ksym tests use typed ksyms, which libbpf resolves through
+BTF. Add a weak typeless module ksym to the ksyms test, to cover the
+module path of KALLSYMS_QUERY_BY_NAME.
 
 Signed-off-by: Samuel Wu <wusamuel@google.com>
 ---
- tools/lib/bpf/libbpf.c | 69 ++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 67 insertions(+), 2 deletions(-)
+ tools/testing/selftests/bpf/prog_tests/ksyms.c | 9 +++++++++
+ tools/testing/selftests/bpf/progs/test_ksyms.c | 4 ++++
+ 2 files changed, 13 insertions(+)
 
-diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-index 61a388868373..ea131f47b625 100644
---- a/tools/lib/bpf/libbpf.c
-+++ b/tools/lib/bpf/libbpf.c
-@@ -31,6 +31,7 @@
- #include <linux/bpf.h>
- #include <linux/btf.h>
- #include <linux/filter.h>
-+#include <linux/fs.h>
- #include <linux/limits.h>
- #include <linux/perf_event.h>
- #include <linux/bpf_perf_event.h>
-@@ -9427,8 +9428,72 @@ static int kallsyms_cb(unsigned long long sym_addr, char sym_type,
+diff --git a/tools/testing/selftests/bpf/prog_tests/ksyms.c b/tools/testing/selftests/bpf/prog_tests/ksyms.c
+index dc7aab532fb1..801d38560473 100644
+--- a/tools/testing/selftests/bpf/prog_tests/ksyms.c
++++ b/tools/testing/selftests/bpf/prog_tests/ksyms.c
+@@ -11,6 +11,7 @@ void test_ksyms(void)
+ 	struct test_ksyms *skel;
+ 	struct test_ksyms__data *data;
+ 	__u64 link_fops_addr, per_cpu_start_addr;
++	__u64 testmod_ksym_addr = 0;
+ 	struct stat st;
+ 	__u64 btf_size;
+ 	int err;
+@@ -27,6 +28,12 @@ void test_ksyms(void)
+ 	if (!ASSERT_NEQ(err, -ENOENT, "__per_cpu_start: ksym_find"))
+ 		return;
+ 
++	if (env.has_testmod &&
++	    !ASSERT_OK(kallsyms_find("bpf_testmod_ksym_percpu",
++				     &testmod_ksym_addr),
++		       "bpf_testmod_ksym_percpu: kallsyms_find"))
++		return;
++
+ 	if (!ASSERT_OK(stat(btf_path, &st), "stat_btf"))
+ 		return;
+ 	btf_size = st.st_size;
+@@ -47,6 +54,8 @@ void test_ksyms(void)
+ 	ASSERT_EQ(data->out__bpf_link_fops1, 0, "bpf_link_fops1");
+ 	ASSERT_EQ(data->out__btf_size, btf_size, "btf_size");
+ 	ASSERT_EQ(data->out__per_cpu_start, per_cpu_start_addr, "__per_cpu_start");
++	ASSERT_EQ(data->out__bpf_testmod_ksym_percpu, testmod_ksym_addr,
++		  "bpf_testmod_ksym_percpu");
+ 
+ cleanup:
+ 	test_ksyms__destroy(skel);
+diff --git a/tools/testing/selftests/bpf/progs/test_ksyms.c b/tools/testing/selftests/bpf/progs/test_ksyms.c
+index 6c9cbb5a3bdf..0506bb574c4a 100644
+--- a/tools/testing/selftests/bpf/progs/test_ksyms.c
++++ b/tools/testing/selftests/bpf/progs/test_ksyms.c
+@@ -9,6 +9,7 @@ __u64 out__bpf_link_fops = -1;
+ __u64 out__bpf_link_fops1 = -1;
+ __u64 out__btf_size = -1;
+ __u64 out__per_cpu_start = -1;
++__u64 out__bpf_testmod_ksym_percpu = -1;
+ 
+ extern const void bpf_link_fops __ksym;
+ extern const void __start_BTF __ksym;
+@@ -16,6 +17,8 @@ extern const void __stop_BTF __ksym;
+ extern const void __per_cpu_start __ksym;
+ /* non-existing symbol, weak, default to zero */
+ extern const void bpf_link_fops1 __ksym __weak;
++/* module symbol, weak, zero if bpf_testmod is not loaded */
++extern const void bpf_testmod_ksym_percpu __ksym __weak;
+ 
+ SEC("raw_tp/sys_enter")
+ int handler(const void *ctx)
+@@ -25,6 +28,7 @@ int handler(const void *ctx)
+ 	out__per_cpu_start = (__u64)&__per_cpu_start;
+ 
+ 	out__bpf_link_fops1 = (__u64)&bpf_link_fops1;
++	out__bpf_testmod_ksym_percpu = (__u64)&bpf_testmod_ksym_percpu;
+ 
  	return 0;
  }
- 
--static int bpf_object__read_kallsyms_file(struct bpf_object *obj)
-+static int query_ksym_by_name(int fd, struct extern_desc *ext, bool lto_prefix)
- {
-+	struct kallsyms_query_sym sym = {};
-+	struct kallsyms_query_by_name q = {
-+		.size = sizeof(q),
-+		.query_flags = lto_prefix ? KALLSYMS_QUERY_NAME_PREFIX : 0,
-+		.query_name = ptr_to_u64(ext->name),
-+		.sym = ptr_to_u64(&sym),
-+		.sym_len = sizeof(sym),
-+	};
-+	char prefix_buf[512];
-+	int n;
-+
-+	if (lto_prefix) {
-+		n = snprintf(prefix_buf, sizeof(prefix_buf), "%s.llvm.", ext->name);
-+		if (n < 0 || n >= sizeof(prefix_buf))
-+			return 0;
-+		q.query_name = ptr_to_u64(prefix_buf);
-+	}
-+
-+	while (!ioctl(fd, KALLSYMS_QUERY_BY_NAME, &q)) {
-+		if (!ext->is_set) {
-+			ext->is_set = true;
-+			ext->ksym.addr = sym.sym_addr;
-+			pr_debug("extern (ksym) '%s': set to 0x%llx\n", ext->name, ext->ksym.addr);
-+		} else if (sym.sym_addr != ext->ksym.addr) {
-+			pr_warn("extern (ksym) '%s': resolution is ambiguous: 0x%llx or 0x%llx\n",
-+				ext->name, ext->ksym.addr, (unsigned long long)sym.sym_addr);
-+			return -ENOTUNIQ;
-+		}
-+		q.pos++;
-+	}
-+
-+	return errno == ENOENT ? 0 : -errno;
-+}
-+
-+static int bpf_object__resolve_typeless_ksyms(struct bpf_object *obj)
-+{
-+	struct extern_desc *ext;
-+	int err = 0;
-+	int fd;
-+	int i;
-+
-+	fd = open("/proc/kallsyms", O_RDONLY | O_CLOEXEC);
-+	if (fd < 0) {
-+		err = -errno;
-+		pr_warn("failed to open /proc/kallsyms: %s\n", errstr(err));
-+		return err;
-+	}
-+
-+	for (i = 0; i < obj->nr_extern && !err; i++) {
-+		ext = &obj->externs[i];
-+		if (ext->type != EXT_KSYM || ext->ksym.type_id)
-+			continue;
-+
-+		/* Check exact name and then LTO .llvm.<hash> prefix */
-+		err = query_ksym_by_name(fd, ext, false);
-+		err = err ?: query_ksym_by_name(fd, ext, true /* lto_prefix */);
-+	}
-+	close(fd);
-+	if (!err || err == -ENOTUNIQ)
-+		return err;
-+
-+	/* Other errors (e.g. -ENOTTY, -EPERM): parse the text file */
-+	pr_debug("KALLSYMS_QUERY_BY_NAME failed (%s), falling back to /proc/kallsyms\n",
-+		 errstr(err));
- 	return libbpf_kallsyms_parse(kallsyms_cb, obj);
- }
- 
-@@ -9705,7 +9770,7 @@ static int bpf_object__resolve_externs(struct bpf_object *obj,
- 			return -EINVAL;
- 	}
- 	if (need_kallsyms) {
--		err = bpf_object__read_kallsyms_file(obj);
-+		err = bpf_object__resolve_typeless_ksyms(obj);
- 		if (err)
- 			return -EINVAL;
- 	}
 -- 
 2.56.1.911.g883d8bcb20-goog
 
