@@ -1,65 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796198693;
-	b=NBedIdO9fzGT2jZ2MyUg2bAqiV99h4Z7FZ2uMvkT3yVgU16UmPrQ2iAhLDYvm1thO8V5
-	 q1auB0suiS2I4GKl5NGZHW7fFE7mnU2YJxW7fqrhhAAg/77hzs/w3w8ABr94nbscKh8h/
-	 UFscUHYq6Kz+bacSu1D1rUqQb1nWfzv8G9Bcdfip1j96A+xD7KpZ9qUfIaDsBCzlzGid0
-	 viBCJqACB9wLmrAW97Fq2YKjLWA+X4Fl0FsFchUNJfqvPMqIMzqUoZ79Xmhj/8fw6eqik
-	 Z7eddV9V4g6I49zmVfjfDVaNrIOZCJOV3vZsQ6YsWw6XkL853kNiKhk7clKX/hB3xVw==
+	b=eo4wOLht5HZ3OazABcpz+ZMPe0f03X+DpTPF4jaEaUtMSRLtLdiTfAGKsza3k0uWJYF4
+	 B3+gSloyX9hcbY6xetODY0QhlC1jsnNI416sIDOg1xcZorqb9q25DAn6EeB+aVNcP21LC
+	 su4kV8HgARAFO7Lba2GjBO9p1xxVNHp4DPNN84/qFXnVhdMyRQFq6Jlvfmb+lzMPaaLS+
+	 ZbgD3SgEepLlItxeMpL7Xj8vxy/HasaXUgezIwHQSHg77F33Iu/Zz+jgEgLo9V4CQehi2
+	 SJWQ+99vVjB2vKOy9Ix3Lbikh8H+i7loiyvfA8YjzoMHhwrw4B5fmHt30OQVZ6eGvyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796198693;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=RSB4HGTIkr4vnxeAF3l+PAbFzvT313/rwNxuHoasGXw=;
-	b=XR9C0QeYezi7gsPAJYkUZAxdq5VorkLmCkyyqR8VlLfzEXNYtNqQAU2bfk7l/9LYDXSk
-	 Sncd8Tzed6/7dHs29cIOJV4Ue7Zd2vDmUnNA+L9JU5zxTxaaz0g25GJ2XmkC4/oVo1vjb
-	 x/FJBVfKkhFLf0z6mZT0NmBXWGFTUX8SzSIglDEf2/EHb1GaqUwoPMYc3U6HjHWPRUZfe
-	 1vb+rfoTeuUOsUPsfNF5rls3raJx28TuhcceVR21V4VAnjTGkxksYZmBiG7W1h00SL1+E
-	 qNILUuF2KXuvGcYX3pLgkPTtlm8UY73zzsNk+iZy+XWuhcWZoJO1ZsMdtn/u0qN2ecA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GIE3YtOBP29lFyC6Y+5znOL51frLRXt5kSMonXI54Ew=;
+	b=v9et6p8J6tadX+NoqvdVSL7moLXHLa4MofxJPEPGdX4EarfWINPCDvNSRpZT0ajS9c2S
+	 RMn/VBcyXN5YXaHbpKTR7FTcnb+6Swce6crl98fmYN88SO6xm0hxo/64Fx5seYO+HCCY+
+	 7IPQmM/QG36+rYYOCgzvn89r2ksEYfpxQK6PLpS+jvyd4srKJ8jIOXKbAvafAlbyevyMe
+	 nzAeIGji30o5Vh+Ju637EgAP1hmydN0SK/0zDHY/MiZ2w5APOpk8+WSmPCyKd7Dlpswtj
+	 1ftzFhBlizxdbXDmVuhYHuiLGWRR19kdkJ5Kn7eJADBu7iyYZ7bU6YGtSzxUrfrrfzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Ift05g/P";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CRoOyljL;
 	arc=none smtp.remote-ip=198.175.65.21
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC8F606A327;
-	Wed,  2 Dec 2026 08:04:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DC8F606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBE2606A337;
+	Wed,  2 Dec 2026 08:04:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BBE2606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ift05g/P
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CRoOyljL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796198693; x=1827734693;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=RSB4HGTIkr4vnxeAF3l+PAbFzvT313/rwNxuHoasGXw=;
-  b=Ift05g/PWQYtfrrRShqunvKjX/144Kmd507kObVrVQEfKzLyXS2vZczG
-   CwC2w6BHGZmi3TxQL7wcaylLmqh3jZLuiYRq+F8ziplBjqV40R+NWIkJh
-   Sx+v23nwucCJBSV9778DjjH9HvIMrpuVULQzqPyxlW2C/B8/xF3v87KSR
-   lpNipdfyk81Bu3hUpWFRaecH0vRViipcl9h+AJCfa0u0SpEEe0PWOj6l1
-   dIcQTgzqXROMzqEpahvRmzIpVCBgWfEaXzMaqQSo2ueepPAe7G4nbGREh
-   uA2sS4RLfnl0jStt8Hk3lju3gB7GsjQxInT48wBiLNT2MIE2Clid6Ih9w
-   w==;
-X-CSE-ConnectionGUID: 2Dx+1+6BTZqYy7qOQ0oTxg==
-X-CSE-MsgGUID: aGJDlb6fSUKz5/B7hvQuAg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5211601"
+  t=1796198694; x=1827734694;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=GIE3YtOBP29lFyC6Y+5znOL51frLRXt5kSMonXI54Ew=;
+  b=CRoOyljLipDMyI5GiA3HVrdo4G4VlEBLmOvBeF/cj75r+7+1JZq8ej0T
+   WwI4vsDBjfBxxMI4/1wfPxGs84MavF3oFALG0/RVcdxiB7xAaxjzSQKfQ
+   rwHHFEod2d1NoqEXYsyD/iR/6cSP6/6IMjpoT1L0qIbeVIYTBlqhqSILe
+   js93JJ5HmjmCy5nOf94hTy3qbJx8lJ2y/V+DMIRUjcfRG6mWgq+sHqDLi
+   +KdnbHaWKW+Tq/mHFYCI8z0FBq/+SrYpdDHoy837XX35GYv+B3EYMVqLd
+   cbt6ZmavYpKMNtDY9lyjFP3vrxTzWK9HJpJlzN/i/FaNwTr5z1rY/HaiE
+   g==;
+X-CSE-ConnectionGUID: g/EpU2GIQiGNqsNklyTFgg==
+X-CSE-MsgGUID: ybcMx6F8RwOGMX8T6cR9eQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5211625"
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5211601"
+   d="scan'208";a="5211625"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:04:42 -0800
-X-CSE-ConnectionGUID: X/euPXF/Se6Sox6eSUKinw==
-X-CSE-MsgGUID: yzMXrdYbS0qSbPbe7boPSQ==
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:04:43 -0800
+X-CSE-ConnectionGUID: hRHPf98wQh+N/Yas687NQA==
+X-CSE-MsgGUID: iIqfpK8HT8uc+xUO7itslQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="15428619"
+   d="scan'208";a="15428629"
 Received: from sohilmeh.sc.intel.com ([172.25.103.65])
-  by fmviesa013.fm.intel.com with ESMTP; 02 Dec 2026 00:04:41 -0800
+  by fmviesa013.fm.intel.com with ESMTP; 02 Dec 2026 00:04:42 -0800
 From: Sohil Mehta <sohil.mehta@intel.com>
 To: kvm@vger.kernel.org
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -88,10 +89,12 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	x86@kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH 0/4] KVM: VMX: Handle the #DB of an ICEBP as a privileged software exception
-Date: Wed,  2 Dec 2026 00:02:20 -0800
-Message-ID: <20261202080224.4165883-1-sohil.mehta@intel.com>
+Subject: [PATCH 3/4] KVM: VMX: Re-inject an ICEBP #DB as a privileged software exception
+Date: Wed,  2 Dec 2026 00:02:23 -0800
+Message-ID: <20261202080224.4165883-4-sohil.mehta@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202080224.4165883-1-sohil.mehta@intel.com>
+References: <20261202080224.4165883-1-sohil.mehta@intel.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -103,145 +106,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-TL;DR
------
-This series tracks the event type of a queued exception, and uses it to
-requeue and re-inject a privileged software exception as one. This lays
-groundwork for FRED guest support [1] and fixes nested-VMX edge cases.
-
-Background
-----------
-David's int1_fred_test [2] found the issue by checking the event type in the
-FRED stack frame. The issue isn't specific to FRED but it becomes highly
-visible with FRED virtualization.
-
 ICEBP (INT1) generates a #DB with the event type of a privileged software
-exception. KVM loses that type in two ways. It re-injects the #DB of an
-intercepted ICEBP as a hardware exception. And it drops a privileged software
-exception altogether if a VM-exit interrupts its delivery.
+exception. KVM always intercepts #DB on VMX, and handles the #DB of an
+ICEBP by skipping the instruction and injecting a hardware exception. A
+guest that delivers events through the IDT can't tell the difference.
 
-The existing impact described below is limited, but it's still worth
-addressing. As fixing this seems necessary [3] for the upcoming FRED guest
-support, I am posting it separately for easier review and merge.
+However, L1 can. If the delivery of the #DB to L2 causes a VM-exit to
+L1, L1 finds a hardware exception in the IDT-vectoring information,
+without an instruction length, and L2's RIP already past the ICEBP.
+With FRED, which pushes the event type onto the stack, the guest itself
+will see a hardware exception too.
 
-Impact
-------
-Without FRED, a guest can't see the event type through the IDT, so currently
-only nested guests are affected:
+Re-inject the #DB as a privileged software exception instead, with the
+instruction length from the VM-exit, and let VM-entry advance RIP past
+the ICEBP. Keep clearing STI and MOV SS blocking, as skipping the
+instruction did.
 
- - If the delivery of an ICEBP's #DB to L2 causes a VM-exit to L1, L1
-   finds a hardware exception in the IDT-vectoring information, with no
-   instruction length and L2's RIP already past the ICEBP. An L1 that
-   re-injects that event still delivers the #DB with the right return
-   RIP.
- - An INT1 that L1 injects into L2 is dropped if a VM-exit interrupts
-   its delivery. KVM doesn't re-inject it, and if the VM-exit goes to
-   L1, L1 doesn't find it in the IDT-vectoring information. If L1
-   injected it at an ICEBP, L2 re-executes the ICEBP and takes the #DB
-   late. Otherwise, the #DB is lost.
+If userspace saves the vCPU before the #DB is delivered, KVM doesn't
+report the #DB, as for INT3 and INTO, and the guest re-executes the
+ICEBP. RIP still points at it.
 
-Neither issue breaks a common L1. An L1 normally injects an INT1 only to
-re-inject the #DB of an ICEBP, at the ICEBP, where a dropped INT1 is
-only delayed. So the series has no Fixes tags.
+An ICEBP in enclave mode causes a VM-exit as a hardware exception, so
+it's unaffected. SVM is unchanged, as it can inject a privileged
+software exception only for FRED guests.
 
-However, with upcoming FRED guest support [1], every ICEBP in a FRED guest
-shows event type 3 instead of 5 in the FRED stack frame. Unlike the IDT, FRED
-gives the guest the type of every event. Linux's FRED entry code dispatches on
-the type before the vector, so KVM should deliver the type that bare metal
-would. Currently, Linux sends both types of #DB to the same handler, but other
-guests may not.
+Suggested-by: Andrew Cooper <andrew.cooper3@citrix.com>
+Reported-by: David Woodhouse <dwmw2@infradead.org>
+Closes: https://lore.kernel.org/all/7f93eb25874ddd13a1ad6e3c75785f11041c8b7f.camel@infradead.org/
+Signed-off-by: Sohil Mehta <sohil.mehta@intel.com>
+---
+ arch/x86/kvm/vmx/vmx.c | 36 +++++++++++++++++++++---------------
+ arch/x86/kvm/x86.c     |  7 +++++++
+ arch/x86/kvm/x86.h     |  2 ++
+ 3 files changed, 30 insertions(+), 15 deletions(-)
 
-Patches
--------
-Patch 1 adds the event type to the queued exception, with no functional
-change.
-
-Patch 2 uses the event type to requeue a privileged software exception
-whose delivery is interrupted, rather than drop it, and to inject it
-with its own type and length.
-
-Patch 3 builds on that to fix the other issue. KVM now re-injects
-the #DB of an intercepted ICEBP as a privileged software exception, and
-VM-entry advances RIP past the ICEBP, as Andy Cooper suggested [4].
-
-Patch 4 adds a nested VMX selftest for both fixes. It doesn't need FRED.
-
-AI was used for the initial prototype but the patches were heavily modified
-before submission. The series has no dependencies and is based on kvm-x86-next
-(kvm-x86-next-2026.11.11).
-
-Testing
--------
-Tested the series on a Clearwater Forest system (with ept=1 and ept=0):
-
-New L2 ICEBP selftest:
-   It passes. Without patch 3, L1 sees a hardware exception for the ICEBP's
-   #DB. Without patch 2, L2 loops on the ICEBP and the test hangs.
-Throwaway save/restore selftest:
-   It saves and restores a vCPU while the #DB of an ICEBP is in flight, and
-   checks that the guest takes exactly one #DB. It passes. If KVM reported the
-   queued INT1 in the vCPU events, the guest would take the #DB twice. I can
-   post it if anyone wants it upstream.
-KVM unit tests:
-   The debug, realmode, vmx and i386 taskswitch tests show no regressions.
-   They cover ICEBP with single-step and other paths that the series touches.
-KVM selftests:
-   They show no regressions.
-David's FRED event type test [2]:
-   It passes with the FRED guest support series on top.
-
-Notes/Opens
------------
-Save/restore: The vCPU events uAPI carries neither the event type nor the
-instruction length, so patch 2 leaves a queued INT1 out, like INT3 and INTO,
-and the guest re-executes the ICEBP. In a rare case, an INT1 that L1 injects
-at a RIP without an ICEBP can be lost across save/restore. It's the same as a
-software exception that L1 injects. Adding the type and length to the uAPI
-would fix both, but that doesn't seem worth a uAPI change.
-
-vm86: Without unrestricted guest, KVM runs a real-mode guest in vm86
-mode and forwards the #DB of an ICEBP to it without advancing RIP, so
-the guest executes the ICEBP forever. This predates the series, as
-fd2a445a94d2 ("KVM: VMX: Advance rip to after an ICEBP instruction")
-advanced RIP only outside vm86 mode. The series leaves vm86 mode alone,
-as nothing queues a privileged software exception there today. I can
-post a fix separately if someone says it's worth it.
-
-SVM: SVM can inject a privileged software exception only for FRED guests. So
-for now, SVM keeps injecting a hardware exception for the #DB of an ICEBP. The
-SVM FRED series [5] asked for a generic fix for KVM-injected INT1s. Now, SVM
-FRED can inject type 5 based on the event type that this series adds.
-
-Links
------
-[1]: https://lore.kernel.org/lkml/20260911213659.2025974-1-sohil.mehta@intel.com/
-[2]: https://lore.kernel.org/all/7f93eb25874ddd13a1ad6e3c75785f11041c8b7f.camel@infradead.org/
-[3]: https://lore.kernel.org/lkml/fcfea4a5e25a9f828de317cc2c0b133eabd91745.camel@infradead.org/
-[4]: https://lore.kernel.org/all/f4cb5f8e-caf5-4513-9538-edaaea20de2d@citrix.com/
-[5]: https://lore.kernel.org/all/20260925114017.2208531-1-shivansh.dhiman@amd.com/
-
-
-Sohil Mehta (4):
-  KVM: x86: Track the event type of a queued exception
-  KVM: nVMX: Don't drop an L1-injected INT1 whose delivery is
-    interrupted
-  KVM: VMX: Re-inject an ICEBP #DB as a privileged software exception
-  KVM: selftests: Test how L1 sees the #DB of an ICEBP in L2
-
- arch/x86/include/asm/kvm_host.h               |   2 +
- arch/x86/kvm/svm/svm.c                        |   2 +-
- arch/x86/kvm/vmx/nested.c                     |  13 +-
- arch/x86/kvm/vmx/vmx.c                        |  52 ++++--
- arch/x86/kvm/x86.c                            |  50 +++--
- arch/x86/kvm/x86.h                            |  14 +-
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- tools/testing/selftests/kvm/include/x86/vmx.h |   7 +
- .../selftests/kvm/x86/vmx_icebp_test.c        | 174 ++++++++++++++++++
- 9 files changed, 277 insertions(+), 38 deletions(-)
- create mode 100644 tools/testing/selftests/kvm/x86/vmx_icebp_test.c
-
-
-base-commit: cbe54fc3462b3949ab27b9ae81fb9ddb509040c7
+diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
+index fdc531a61fd3..72d16282b559 100644
+--- a/arch/x86/kvm/vmx/vmx.c
++++ b/arch/x86/kvm/vmx/vmx.c
+@@ -1883,13 +1883,12 @@ void vmx_update_emulated_instruction(struct kvm_vcpu *vcpu)
+ 	/*
+ 	 * Per the SDM, MTF takes priority over debug-trap exceptions besides
+ 	 * TSS T-bit traps and ICEBP (INT1).  KVM doesn't emulate T-bit traps
+-	 * or ICEBP (in the emulator proper), and skipping of ICEBP after an
+-	 * intercepted #DB deliberately avoids single-step #DB and MTF updates
+-	 * as ICEBP is higher priority than both.  As instruction emulation is
+-	 * completed at this point (i.e. KVM is at the instruction boundary),
+-	 * any #DB exception pending delivery must be a debug-trap of lower
+-	 * priority than MTF.  Record the pending MTF state to be delivered in
+-	 * vmx_check_nested_events().
++	 * or ICEBP (in the emulator proper), and doesn't skip an intercepted
++	 * ICEBP either, so T-bit traps and ICEBP never get here.  As
++	 * instruction emulation is completed at this point (i.e. KVM is at the
++	 * instruction boundary), any #DB exception pending delivery must be a
++	 * debug-trap of lower priority than MTF.  Record the pending MTF state
++	 * to be delivered in vmx_check_nested_events().
+ 	 */
+ 	if (nested_cpu_has_mtf(vmcs12) &&
+ 	    (!vcpu->arch.exception.pending ||
+@@ -5533,17 +5532,24 @@ static int handle_exception_nmi(struct kvm_vcpu *vcpu)
+ 		if (!(vcpu->guest_debug &
+ 		      (KVM_GUESTDBG_SINGLESTEP | KVM_GUESTDBG_USE_HW_BP))) {
+ 			/*
+-			 * If the #DB was due to ICEBP, a.k.a. INT1, skip the
+-			 * instruction.  ICEBP generates a trap-like #DB, but
++			 * ICEBP, a.k.a. INT1, generates a trap-like #DB, but
+ 			 * despite its interception control being tied to #DB,
+ 			 * is an instruction intercept, i.e. the VM-Exit occurs
+-			 * on the ICEBP itself.  Use the inner "skip" helper to
+-			 * avoid single-step #DB and MTF updates, as ICEBP is
+-			 * higher priority.  Note, skipping ICEBP still clears
+-			 * STI and MOVSS blocking.
++			 * on the ICEBP itself. Re-inject the #DB as what it
++			 * is, a privileged software exception, so that VM-Entry
++			 * advances RIP past the ICEBP using its length. Clear
++			 * STI and MOVSS blocking, as retiring the ICEBP would.
++			 * Note, an ICEBP in enclave mode exits as a hardware
++			 * exception, so it never gets here.
+ 			 */
+-			if (is_icebp(intr_info))
+-				WARN_ON_ONCE(!skip_emulated_instruction(vcpu));
++			if (is_icebp(intr_info)) {
++				vcpu->arch.event_exit_inst_len =
++					vmcs_read32(VM_EXIT_INSTRUCTION_LEN);
++				vmx_set_interrupt_shadow(vcpu, 0);
++				kvm_queue_exception_p_type(vcpu, DB_VECTOR, dr6,
++							   EVENT_TYPE_PRIV_SWEXC);
++				return 1;
++			}
+ 
+ 			kvm_queue_exception_p(vcpu, DB_VECTOR, dr6);
+ 			return 1;
+diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
+index b58518a777de..44d24f1b8109 100644
+--- a/arch/x86/kvm/x86.c
++++ b/arch/x86/kvm/x86.c
+@@ -549,6 +549,13 @@ void kvm_queue_exception_p(struct kvm_vcpu *vcpu, unsigned nr,
+ }
+ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_queue_exception_p);
+ 
++void kvm_queue_exception_p_type(struct kvm_vcpu *vcpu, unsigned int nr,
++				unsigned long payload, u8 event_type)
++{
++	kvm_multiple_exception(vcpu, nr, false, 0, true, payload, event_type);
++}
++EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_queue_exception_p_type);
++
+ static void kvm_queue_exception_e_p(struct kvm_vcpu *vcpu, unsigned nr,
+ 				    u32 error_code, unsigned long payload)
+ {
+diff --git a/arch/x86/kvm/x86.h b/arch/x86/kvm/x86.h
+index 00218af728d4..91941f12b835 100644
+--- a/arch/x86/kvm/x86.h
++++ b/arch/x86/kvm/x86.h
+@@ -515,6 +515,8 @@ int kvm_complete_insn_gp(struct kvm_vcpu *vcpu, int err);
+ void kvm_queue_exception(struct kvm_vcpu *vcpu, unsigned nr);
+ void kvm_queue_exception_e(struct kvm_vcpu *vcpu, unsigned nr, u32 error_code);
+ void kvm_queue_exception_p(struct kvm_vcpu *vcpu, unsigned nr, unsigned long payload);
++void kvm_queue_exception_p_type(struct kvm_vcpu *vcpu, unsigned int nr,
++				unsigned long payload, u8 event_type);
+ void kvm_requeue_exception(struct kvm_vcpu *vcpu, unsigned int nr,
+ 			   bool has_error_code, u32 error_code, u8 event_type);
+ void kvm_inject_page_fault(struct kvm_vcpu *vcpu, struct x86_exception *fault,
 -- 
 2.43.0
 
