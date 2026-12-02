@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.143.172.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232741;
-	b=3cCM/5Kzpn5Vz0DhGU+2EOhBkighXBlgC9nnjA5QFe4RjyFGVLwJrC4oSKP/fGVQcMGR
-	 g+o12Cn9eblGzTkD4gcHdFqPX8w46O7fFDUfc1g41kHEfJCxflp5FEZbeI1sC30tdOLDl
-	 jfJkedXcdEhjCdu98E276VnXM3X2eiqatroj3cH3zQbSsX9Vzz+aT3pZxjn4Fjurwwsyo
-	 VeGOQqSucL8zAl6LVUqyEr5HPFySfJCC5U5qfkUtstM+KMOgZNpFEq6sVJuBUZoSBjbf4
-	 GGXMaS4fz1d21NSCUcmeQYNqs3MKTS8wu5XIhyXIc22uACHjrzc+YzV4inG9rQf+XWQ==
+	t=1796232743;
+	b=1ckqyKGqyIXwhg2kqabmn/WWmaOjjJJKjMv17qEph29PExFC1NJlCf3oNUxwmHfINYoy
+	 kyESzWtWKh3PeyaCY/UixJp667kudOHsa0DFHOy3cvYrazYbTlMehQvHJKw9MtOb5SJPJ
+	 Bc60cCrHa0IEDjbiQ8fqo8Z5WpyaPbn2ZzHdL/qJ3Cu465P4FObOspUN/LTdpS+freOwW
+	 j+0ViHISd7EbY5imwS2zD/p24JErnbmL0s/v0T0X0VrLPKr3d/RFPO3a3kuhxDeQDMP5F
+	 CWLwj099aaNX8bJ07rm/iDdpb02qN+HT8yk+OxxGPr3U3SFxBTS+hzy2/H7Q6wEAArw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232743;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Bar:X-Rspamd-Report:X-Rspamd-Score:DKIM-Signature;
-	bh=BjKHMlAh4cC6Qefgfp8KlwRnuwWqXpLs8H2sOWfHjW8=;
-	b=LtJAuRYCmR22mRqCGBf4FkF5bj3N2cFdb8y9Vi4+l751Fiw+9bPJvFi+SpJF3JCNfD5a
-	 he2bfg3T3VX7L4arPtjOnkq0dgsBV1InfUv/BKy4JMqLKyXucjwtk11C06lDnYizXAWoP
-	 QVEQt8+x2Jtc6oZ7BppXLTx75+/+IJfVF/CZ7MizNrOTcs/W0JL81ZUh65jlPB4ePdBlA
-	 z1pvNCsFawWt8OitrroqYXf5rGpfnnEOGg9Lv2+BONavhUkPlEReQ/+rafJjjgk3QFy6/
-	 zql00eCCC1/in6p0tLde+24ms50urgXF9fgcby0jusEpdjW3OGi9bE+IiduVk51grRw==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Bar:X-Rspamd-Report:X-Rspamd-Score:
+	 DKIM-Signature;
+	bh=3pSsbmOmhGSESCnJFIhs2hxyh0+BoNw4dlkVqrcDxfg=;
+	b=bz8WLyn1RHPMppDojhveZ3A04fwtGdHh7xVSrYALsirjOpeBA6xGHdeZXvGvj+eOQ31N
+	 20sGDxrePMKLbcDwOc73NLWNv2MtRhSg57xpF3mTQSa4BK1KH5VIU9/aja3TAUblHErUU
+	 NyGk9vuDXHeohJ5xMbWUdhqYy9tcUT+ZovfbGgRMJcon+9es+p93xdmYdCUaHPiyeMV1x
+	 6147x7hIldcD8fZuNyxmdkedMvM/ixcNRe3lYg9uypfBFk3KOObhReSZc6felJEFG70X0
+	 vQQO6mK1/GTdaZM6fc8cK3TGzTNAAmuk178bvHRU3cnSou/KwD0b0SWgMlD4M0mCbGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lausen.nl;
 	spf=pass smtp.mailfrom=lausen.nl;
-	dkim=pass header.d=lausen.nl header.i=@lausen.nl header.a=rsa-sha256 header.s=uberspace header.b=J3x01gCn;
+	dkim=pass header.d=lausen.nl header.i=@lausen.nl header.a=rsa-sha256 header.s=uberspace header.b=EK+9xoaE;
 	arc=none smtp.remote-ip=95.143.172.20
 Received: from mailgate01.uberspace.is (mailgate01.uberspace.is [95.143.172.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20121606A31A
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 17:32:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20121606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42069606A681
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 17:32:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42069606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lausen.nl
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lausen.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=lausen.nl header.i=@lausen.nl header.a=rsa-sha256 header.s=uberspace header.b=J3x01gCn
+	dkim=pass (4096-bit key) header.d=lausen.nl header.i=@lausen.nl header.a=rsa-sha256 header.s=uberspace header.b=EK+9xoaE
 Received: from devico.uberspace.de (devico.uberspace.de [185.26.156.185])
-	by mailgate01.uberspace.is (Postfix) with ESMTPS id 25CB460DFE
-	for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 18:32:12 +0100 (CET)
-Received: (qmail 20600 invoked by uid 990); 2 Dec 2026 17:32:11 -0000
+	by mailgate01.uberspace.is (Postfix) with ESMTPS id 805446103F
+	for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 18:32:13 +0100 (CET)
+Received: (qmail 20663 invoked by uid 990); 2 Dec 2026 17:32:13 -0000
 Authentication-Results: devico.uberspace.de;
 	auth=pass (plain)
 Received: from unknown (HELO unknown) (::1)
-	by devico.uberspace.de (Haraka/3.1.1) with ESMTPSA; Wed, 02 Dec 2026 18:32:11 +0100
+	by devico.uberspace.de (Haraka/3.1.1) with ESMTPSA; Wed, 02 Dec 2026 18:32:13 +0100
 From: Leonard Lausen <leonard@lausen.nl>
 To: netdev@vger.kernel.org
 Cc: leonard@lausen.nl,
@@ -59,10 +60,12 @@ Cc: leonard@lausen.nl,
 	netfilter-devel@vger.kernel.org,
 	coreteam@netfilter.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next 0/2] ipv6: Use the FIB prefix length to suppress cached routes
-Date: Wed,  2 Dec 2026 17:30:20 +0000
-Message-ID: <20261202173023.17220-1-leonard@lausen.nl>
+Subject: [PATCH net-next 1/2] ipv6: Use the FIB prefix length when suppressing cached routes
+Date: Wed,  2 Dec 2026 17:30:21 +0000
+Message-ID: <20261202173023.17220-2-leonard@lausen.nl>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261202173023.17220-1-leonard@lausen.nl>
+References: <20261202173023.17220-1-leonard@lausen.nl>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -73,66 +76,82 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Bar: -
-X-Rspamd-Report: MID_CONTAINS_FROM(1) BAYES_HAM(-2.999983) MIME_GOOD(-0.1) R_MISSING_CHARSET(0.5)
-X-Rspamd-Score: -1.599983
+X-Rspamd-Bar: -----
+X-Rspamd-Report: REPLY(-4) BAYES_HAM(-2.999999) MID_CONTAINS_FROM(1) MIME_GOOD(-0.1) R_MISSING_CHARSET(0.5)
+X-Rspamd-Score: -5.599999
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
 	d=lausen.nl; s=uberspace;
 	h=from:to:cc:subject:date;
-	bh=c349lmcy+5PB+3bR+xNL3HmJ6GctOu0OHz1MC6Cf4yw=;
-	b=J3x01gCn0IlXLfbVWQ9wayzSiz97l2sWDaGXsnuNnoZns7+VLjy3Vh5dy7rbuFhF/EVsL0Ovy5
-	L9lS6jcd6KxM2rFt0GSJJ3twZlXb/CLu9R/C8edQCbg/LIr+8FaI9bmlleiltqAKFcl1vQGCs07B
-	3fS0diJYyYhDz9LHSFSYwpNyJmzek/udhdTkw7OUxuJDp0be0kextkFweuE+oCbZW/aT6bMvP2g2
-	xU2w81wCiEIQsYL9AOLYitmOWkffnkj6bDhxtdCi3/xHuna+uAgt+vpaWQaDbtrxluzu3aqjCG//
-	JZgWVGtkh18qQ/oVZVcAhrSBrwg1sXDGkROlf1V8CfYIPV+fWrGev71q4j4hUxi1fGmNyaa9rUsC
-	8/Uf8hn4tscnCuaQr7zT/+B8b3a2UM0h9lDdJEJDUBpckejUAWlshd/SY1+yEX9JjwT6cvzp4WHP
-	kX0t8/wmrEPgGKJL7cI/0gBaWfSTKpJ05D5zuUMcNTh6x4c/HI6X85ABJiTKXI++hEQWfAEC+Vkr
-	N3usn/cC4/HpICkHDZaREBwLRmOjfZGR0rSFtjTvWVjBE0e23CqksDuvtZpSVOorzYatEJzmf5Vx
-	mInqWRsA67pVCtOXeVjV4GNE66xZAIGbG/wWTKXy+4yMkWmUeRw+o5505JseAHexxBVFY54/HOpI
-	g=
+	bh=zSh5gU55ppFzz4yV8YcC4penT6Hb0zuHmL+DRI/fap8=;
+	b=EK+9xoaEEZKanaNcfyAdEj959nm5CGMIsAxppaQFuM4Yxuftmxf9LGuoGKxKf58bvtznUwIBER
+	vDJo5o7rC2VjvqBieBBYiA90JkEDQ2us7v2j/rWbebfI4dsaU/PkTUcBhDg+ejAhnq3MJJjGLfA9
+	i1PiiGMsF64uN7XRMEKe9bu8oGLYUfO/Hb2Qj6VW9/KgCwtXEjdYcKeb1lFQEXRZDsxtXiCdG5o7
+	/xRK1ywPdRHyPFG/QsT4kPNNW6IGlkjse1kVC0PACMUG46v1LIFPATvplbtUNcyRKxcV/IinpW96
+	dNWfo0LZvsuIMG8S5ub9BUj1+2V7iujSUBps0BWjXp1ZDYGmJXDU6rmEJyio8udo/R9mCNxUWe80
+	yNimGOyXyqckL3hoDOwsXxRdxy1Avw8FlFv4Hi82ci5g2LemlYZyHoZIxG6Kmvfcjvo7UXZiU2xs
+	ChykENAoBkjZCQixke6YcS6Fm5FAuQFSxspWCwslXQkR921CWtlBOh2z4tRl6eZuybnGPJqvn7Ry
+	Kr2lgQY8EhBHHZD8DDKlNP8xYk44esvM+sfZrICn3X5NdBcNHZAnlXrrILFtH4GFzqNtt85Um1Be
+	l/Zu/MtAXItEch6j7gUMk7xo/YNmj5m9ihgGTtKRm93PRyUL+Cgm75dfMTUT3+vYbbKDQje8e5a9
+	8=
 
-This is the cached-exception follow-up requested during review of the
-previous prefix-suppression series. It targets net-next now that
-94df5595e31b ("ipv6: Honor suppress_prefixlength in fib6_lookup()") and
-its selftests are present in that tree.
+fib6_rule_suppress() compares suppress_prefixlen with rt6i_dst.plen.
+PMTU and redirect exception routes have a /128 destination prefix even
+when their parent FIB route is a default route. Consequently, a cached
+exception bypasses suppress_prefixlength 0 and stops the rule lookup
+instead of continuing to a later table.
 
-The dst-based suppression callback still compares the /128 prefix of a
-PMTU or redirect exception with suppress_prefixlength. A cached exception
-can therefore bypass suppression of its parent default route. Patch 1
-uses the parent FIB prefix when available. Patch 2 extends nft_fib.sh's
-existing fixture with one PMTU regression case. Interface-group handling
-and the fib6_lookup() path are unchanged.
+Use the parent FIB entry's destination prefix length when available.
+The rule lookup already holds the RCU read lock needed to read rt->from.
+Retain the existing prefix check if the destination has lost its parent.
+Interface-group checks and destination reference handling are unchanged.
 
-The issue was raised by Ido and in automated review. These changes were
-removed from the earlier net series at review; the implementation is
-unchanged here. Review:
+Identified during maintainer review and reproduced using an ICMPv6
+Packet Too Big in network namespaces, without kernel instrumentation
+or error injection. The reproducer and nft_fib.sh pass on a rebuilt
+net-next-based kernel.
+
+Fixes: 7764a45a8f1f ("fib_rules: add .suppress operation")
+Link: https://lore.kernel.org/netdev/20261117091340.GA581197@shredder/
+Signed-off-by: Leonard Lausen <leonard@lausen.nl>
+---
+Previously included in v3 of the prefix-suppression series, then removed
+at review to be sent separately to net-next after the prerequisite fix.
+The implementation is unchanged; the message records current validation.
+
+Review:
 https://lore.kernel.org/netdev/20261117091340.GA581197@shredder/
 
-The new PMTU case fails on the pre-fix kernel. On the rebuilt net-next
-kernel, all seven checks pass in normal and eight-second-delayed runs.
-An independent ICMPv6 Packet Too Big reproducer confirms that both lookup
-paths select the later table. Terminal-reject controls also pass.
+ net/ipv6/fib6_rules.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-The changed unit compiles with W=1 without warnings. Automated kernel-log
-checks were unavailable in the test namespace; full W=1 allyesconfig and
-allmodconfig builds remain unchecked.
-
-OpenAI Codex assisted with reproduction, implementation, testing and
-wording. Prompts asked it to investigate the routing mismatch, address
-review feedback and prepare this separate net-next follow-up. Ido's
-review identified the cached-exception problem.
-
-Leonard Lausen (2):
-  ipv6: Use the FIB prefix length when suppressing cached routes
-  selftests: netfilter: cover IPv6 prefix suppression with a PMTU
-    exception
-
- net/ipv6/fib6_rules.c                         |  7 ++++++-
- .../selftests/net/netfilter/nft_fib.sh        | 21 ++++++++++++++++++-
- 2 files changed, 26 insertions(+), 2 deletions(-)
-
-
-base-commit: 19c484e12ed269c1ce734f049cc5ccf12cb93a20
+diff --git a/net/ipv6/fib6_rules.c b/net/ipv6/fib6_rules.c
+index 7efb0515b5c8..2f43e4e48e0d 100644
+--- a/net/ipv6/fib6_rules.c
++++ b/net/ipv6/fib6_rules.c
+@@ -285,6 +285,8 @@ INDIRECT_CALLABLE_SCOPE bool fib6_rule_suppress(struct fib_rule *rule,
+ 	struct fib6_result *res = arg->result;
+ 	struct rt6_info *rt = res->rt6;
+ 	struct net_device *dev = NULL;
++	struct fib6_info *from;
++	int plen;
+ 
+ 	if (arg->lookup_ptr == fib6_table_lookup) {
+ 		/* fib6_table_lookup() returns 0 for reject routes. */
+@@ -298,10 +300,13 @@ INDIRECT_CALLABLE_SCOPE bool fib6_rule_suppress(struct fib_rule *rule,
+ 	if (rt->rt6i_idev)
+ 		dev = rt->rt6i_idev->dev;
+ 
++	from = rcu_dereference(rt->from);
++	plen = from ? from->fib6_dst.plen : rt->rt6i_dst.plen;
++
+ 	/* do not accept result if the route does
+ 	 * not meet the required prefix length
+ 	 */
+-	if (rt->rt6i_dst.plen <= rule->suppress_prefixlen)
++	if (plen <= rule->suppress_prefixlen)
+ 		goto suppress_route;
+ 
+ 	/* do not accept result if the route uses a device
 -- 
 2.55.0
 
