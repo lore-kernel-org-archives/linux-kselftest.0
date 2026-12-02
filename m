@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796246613;
-	b=NYkNOcdLZgA6RncAFx0LJrdsaXxtLJOjhRyCTc3ofNkJnmHV6Vpl53EVrhD1Mi1h6WeP
-	 OgQkqwq7UoU28p8KRcriAdutbYApJOTOza+SgLP/MqkETvOU+rjVfkMnk6uDqAhQx7UOz
-	 ggL+PiBBR7rKq2CHMZCDbb7yRSwvfXrbT8rcAOK6YyiVr9gqpKZMsO4cp2xpkPGFMD+xc
-	 VQ7fMxS9mlc6FNEv5aWPKK/UyoKEgf8h/BCgrFLEZSrt++Oz+oIYdC2DQk9Zx51vCR8Xv
-	 LgfJ93MuYXIfke9VhvlUIYni4k9rCmQb8EIOi9QY6tONRbqxVdMECXtDUehs5Va0H8w==
+	t=1796247745;
+	b=2iqkL/pNoEuGwrL3k6ho3rZfZ64km+orILec0/25riZ0mdv/qFUdjbO5afM3AolsJM+B
+	 Mi0cAaKZ23Y1naZYUYqBtAERC699aFbjPBE4Re8Yd7KzWlmWLMfQbKrjiSvhvSpeE9+Kc
+	 JiV7MeqihUO/UBU2cWdDgaubSrvHxNIXgbJdk9vi+pso/2alYVLyCycA6BTnQeVY0maJZ
+	 ko/pK3LZhmuQzpDzAv6WCQUHSZD0/aClPzXRCbtAH5ceRQ+ChnRkIUxW9psgzdezCAQUA
+	 eAc/WmLhxKe5mcmPj3kldBQamuU9+Rve0i/ppl2QXk2V6/RxnXG+CS+LmhU8T6vQfIw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796246613;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y2yMwUyFeoWhJEwaje0ZM/6KVeXO+5wMYybQemWvuHI=;
-	b=OCfTRfWN8VBe+h+IwKmQJRVRrSy5v2/NNr7yOjXNoYFhCqVkw80h/SyyRgWxIIK/VEZ7
-	 JMZp3dMw7/8OOz+SQmr8ckj0cptarc3hbB1pZhxKF1dVGdLcDLSm867S/DNU2zhCnN7i0
-	 mJJjrtmNZxSgX//nSPRPMEuJQsu2Ynb7y02XNC6355fAvnnp3LnxMiILE0NccfXsRBuiM
-	 GyZs1CasO9iR6xbrygC14nqjOwaBKaexRxkewtwot9l1Gnu85rs5VPLYNDhKB/TLdM3/i
-	 6i/1iTDmDaZYU01NV4HHKigOvUdHZgU62PiQ+EIEFQeA/rQii2lnT4CT2sRvfI87Fgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247745;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=eAxhS8w7PkcaE8R7J/JFK85gr47HyV9f6jWTPAQ14Xc=;
+	b=cDo2AD+dquGWqQMcIMJscWrx610y6RpuCRGd4qjgh57fdauRwMZciJ74c53smAvSsVYA
+	 roKxaXefobtEfM9Rdko2ObujxnpKk+jtMXrG8Mgzcjln7FBa7QBQozPJrJFd6NZjWaLZV
+	 HGADAX/eTW6lqRTkNTzHA02dvucdoF9sD+APmEWWIL6aukLE+XUs8b2xnQDnGDn3oC6QB
+	 dStXuspmvkai3sN18ffOsCCV5Byw3s8kA47oQbdsx9We1ANk3/6YMezyh5OX0ia5rMOUM
+	 xi5KV0IFIkkW1gYSCnv7L1UbG13mWLu9RsPRXRxI7qLL9eBIbUxEqkyxkDM+ADVXGqA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n5sE8G31;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE50606A330;
-	Wed,  2 Dec 2026 21:23:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n5sE8G31
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796246612;
-	b=hCv0b6Q4CwdX42aI58/qI/Ky5soev97Zx56E/cmmFTvqtJTK9mK2/lsYVhcIAMMctRlr
-	 kKQSW4DUR4OrPMghrbW1VM8LbsTGj09o7bFSVTJbbzcAXwiNgUeQ6mJB69ebzrzy9tr20
-	 wYZVrMiS0SSnKcAaMa8M71h/VN+VwV4yvJO+IxAef33PFKz/W0Kg3z1YVZhrHJaOv78Bz
-	 4ALj+5r8f0WWLNDPhc6Yz9TcS3njtx//NM1Dg/60M1VKivU1t6SnnWH7ZUMY4tS8O31JP
-	 Vh87UScOdL3i+zYvrR0Ko03LYwzPNehK3zbKacSq72PXzPUoHnxqVQIThO/JeJBkaOA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796246612;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y2yMwUyFeoWhJEwaje0ZM/6KVeXO+5wMYybQemWvuHI=;
-	b=bkmltojQUF91vbB9u4mOziwk4Q7Hbc/tIwnaijBifmXXII1aDM9z3YYZgZyfapAh4lQG
-	 BLLe/MIsMUplk6R6HpiTe0X08qsLAhg+O5NF3WyLMK9yBZ3PtYNtJc1vkSh7oyEE0COj9
-	 PFDcrkSHgi9hTuPCDEWztH3aT6tS5b5RGCw1sUJIcj4wXLzfbWmJN6SNNAl2sik+OgRQq
-	 ZIiuyXfFrrevujoDJqWKq891MP+t+eYBWVou1KKcjhR3U+4+UB+W62oF5sr/p4QMDWUwZ
-	 d0N0ahN+KK9oDJVsY/nGrZ1oRlD2vQi5XPaoh0iU+PqXaTCBFqmvMlTQteUOfMcZRQA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=joelfernandes.org;
+	spf=pass smtp.mailfrom=joelfernandes.org;
+	dkim=pass header.d=joelfernandes.org header.i=@joelfernandes.org header.a=rsa-sha256 header.s=google header.b=Q4XcUwQX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7CA171F00923;
-	Wed,  2 Dec 2026 21:23:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796246612;
-	bh=Y2yMwUyFeoWhJEwaje0ZM/6KVeXO+5wMYybQemWvuHI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=n5sE8G31iaLhjRp7PVROiCxbUaqK3o/EBNd3ggeXl31WngjoQyBIY+mmnkHS6iKlZ
-	 7R9AoJCWZ4JudNMdG34pJRHZKZymSWCBIozbtoZkNHxTwEM0iKyaM4x97oNKVjhRLy
-	 ZypJtDGjz1lB7ofPsjmSmUPJv96p1i25dvD0SETEaMEfwj3+lHJEUCRt7JYPZuf2fv
-	 iJ3cs9lBjv6PSa+3eafjptEkCYSPrVHDRFgS6kujZ77rb2u0jNXE9yEGLFqXa1NZIk
-	 sEbevmh20b+6i/5Md8vIRY6GhfjO//pFs5Qs7itTX0V/EOHbr057tVPFAVh9dvd2Cu
-	 RXdqvXjbkmSNg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 079924F685;
-	Wed,  2 Dec 2026 21:23:20 +0000 (UTC)
-From: Yassine Ouamer via B4 Relay <devnull+yassine.ouamer.proton.me@kernel.org>
-Date: Wed, 02 Dec 2026 22:22:31 +0100
-Subject: [PATCH 4/4] selftests/hid: test a report longer than its
- descriptor declares
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB6B606A32C
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 21:42:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AB6B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joelfernandes.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=joelfernandes.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=joelfernandes.org header.i=@joelfernandes.org header.a=rsa-sha256 header.s=google header.b=Q4XcUwQX
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so113401155e9.0
+        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 13:42:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796247744; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UrGOMOZQ/PZLun9SQ1wKwJQEuex0U+/5g0o3yVEIM0UiXGKbIZBgH53q/1xtgPMYiZ
+         PtgZsBpDhe2/wGvbpcOYZYUOOXqullhCP5T28o1nZiYMmI4yHBeDilT2OPdo09Uy0AtB
+         2/XbXMGZMp7BvaqQLVfO7pCpXi741mc84t59QYWCBgFvshmyARI7BNWE/kzJohKtOaR9
+         K/mh4Ipf5jXNydDJ6xY7+81+b1A0Y28AJcoKtsHP/nt9pryfKkxIC/Fh4vcIRz+D5zPH
+         WlIhwz/KsVzfxxs5OEC3tXI9e8XNa6kSRSyzP3nT9aM1ncK6nYbS3RSJbaY1VAcG9pdu
+         0QCA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=eAxhS8w7PkcaE8R7J/JFK85gr47HyV9f6jWTPAQ14Xc=;
+        fh=nGfzSr+LvG/I3c3E4t2qdXkmlKM/m2zwn0flpuMv+Ek=;
+        b=Kik7oCvqj6NZrIr8OIuQ+S4u5wwD6/Ed5hynGN51v5G1QwKo2lyu2najol3WhwrjRg
+         /G+6hmGA0IV2qMqDD//Cmos7ygzTrrKIu/aI4HMaaeWZI+EbSAp6dZm+fqXBZOo1PgeM
+         N3M+raHdDvFnHfm7rSw84fBCpiXm8IWbtXIZ8EGeP2frHRGp5jke2QC9bOKb5pUkkvZt
+         EzeufFqXwMIFj47p0HqrV5NZX3E0DhYxBCSh3IIOR8SyiC+juN7jnnrLDuOZXPkt30dX
+         XoGXIrXxHFiTR7y2sMYe/Hdcb3uTdI5LAYclL33lskzMhm+yjzl975eg7VDjAdz7eFEz
+         9NOw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=joelfernandes.org; s=google; t=1796247744; x=1796852544; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=eAxhS8w7PkcaE8R7J/JFK85gr47HyV9f6jWTPAQ14Xc=;
+        b=Q4XcUwQXIJc8q+g9v6RiJBS+WaptVIgpaz4pOblxKj0owsCN8EffIxKl/cOgNcbq71
+         KzIDYWCLr3NLyv371nYQhfAvy8GUV7eHcdMof83TzfCv9d++4KQ9stDVpKz3B+XU8J5Y
+         YHArunELwept+a9PIpJJ+k0C/ooIi8ZKsYkMg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796247744; x=1796852544;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eAxhS8w7PkcaE8R7J/JFK85gr47HyV9f6jWTPAQ14Xc=;
+        b=kx/Cjp5flePO3OL65qBd7Cs86ROa3jAPzTiGK4iWOAsPSVy7y9ZVn135e5A0zW+fXK
+         BkEWXwcvN1f5jW/8uwIG9W2kbKj2kGU8rt3YQTnPUbSXwwDtlmUEHd+24Q0imDo9CdTu
+         MFuxKbFTrLyraHqI65i9hdDVfIpoKYpCblwqKCDz51jav/DjRr36NNzJP6+ObzWhGkZD
+         e4+t78p/aCShLZIIecRo5Cu3JT/EIi6yQuUmm4uPRvSuGnS7XU4h01axCNk/UnletH2m
+         ClOgX62Ph0sb/TJUlV6GwgFkzt19N+OcXgw+yLcsZpdkxEHu2bbvnpBMWkWAs5O1N4eF
+         F74g==
+X-Forwarded-Encrypted: i=1; AL+hErG7I4h9MG5DUZxmxdAgDADR63622gO1tss0MTRCtYujf/WqU+5WIjvgDkTSPfQUFaJJdqxd1Pg/txxvPEqV2/o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/h7yUO+mYsDFV1xxX9H++02tEVBZEPbLrRCOZ+apzTtCoPvPK+
+	eVoBWxtVqY7uNtxQuzhYpvrI2uLOTn1ZLNqh8c9rphkX9RKO4sbp9VFUix4oc9SjwSPBFS0bx0m
+	ZM8MC9lyx+p6wiWawXX5hnYuHdVLweMZfutnZ0WMpHA==
+X-Gm-Gg: AZFdTZfnfvrZo7NS1iZkTZX72yAWXpXdPutHR3jZiw/JzXaH4iGruH+r2/EQJwoQ0kT
+	6XRRT+mE7P+oas4QPBSqaMOFZwZtF/HA4V4wvw/CZDFLnEj9QjVdFrR6iONiRndu539/7GylHmY
+	nX8JeFeCg7QLlpdtpsAv6/yCmxG0bHuAHht7wjl+CSVu92bx/Oa4hPWAmNwFfQVnkflEsJyxSTK
+	5fKkFqJLwOsJ+X60/ouRJ2hK2XPfUnDKhXZ3ngkguRiICjcBq7E2nw0WTfC1moRQYz6nRVtGqil
+	09OO0eGd5QP/nYMTZtXLzMTgpEMhaypN5+yJkdFFvETZI8BM3X7a0vlgxSKPbYBku8oSNxEftOe
+	YAkTdpAAE8vOzEmJONN2X0O9JlrfYCH4F2GiFQ7NDRu6lVEJ/O7EOpdOQxRYxDQ==
+X-Received: by 2002:a05:600c:4f0f:b0:4bb:87f4:3674 with SMTP id
+ 5b1f17b1804b1-4bb8880ef40mr1044379185e9.15.1796247743777; Wed, 02 Dec 2026
+ 13:42:23 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,94 +101,51 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-hid-bpf-event-buffer-v1-4-53e3b6ce8336@proton.me>
-References: <20261202-hid-bpf-event-buffer-v1-0-53e3b6ce8336@proton.me>
-In-Reply-To: <20261202-hid-bpf-event-buffer-v1-0-53e3b6ce8336@proton.me>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Shuah Khan <shuah@kernel.org>
-Cc: linux-input@vger.kernel.org, bpf@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Yassine Ouamer <yassine.ouamer@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796246553; l=2319;
- i=yassine.ouamer@proton.me; s=20261202; h=from:subject:message-id;
- bh=tH6UBc5MFicb4lpR6aYK8dzEpASYP5Ue+JhdwUXY4sA=;
- b=CF9RihPJBIaO/IVNYTC3TuVgvj+zrGSDGYpKQh+iBNqDfYqxMXiEX7lp5iS03qXTeOt6St2ZD
- bL6oxlUyVM0BlaC1SEtOrC3hBv5cmBTMAbXXYV+yV0/JL4dxrsg574x
-X-Developer-Key: i=yassine.ouamer@proton.me; a=ed25519;
- pk=gkJ91ZESe2vybH06g6rhwkRKLj/Uh2p1mvCXczI4azU=
-X-Endpoint-Received: by B4 Relay for yassine.ouamer@proton.me/20261202 with
- auth_id=1727
-X-Original-From: Yassine Ouamer <yassine.ouamer@proton.me>
-Reply-To: yassine.ouamer@proton.me
-Content-Transfer-Encoding: 7bit
+References: <20261202170448.2675647-1-jfern@kernel.org> <e01f5660-ce6c-4323-bdb9-3b124259dd3b@paulmck-laptop>
+In-Reply-To: <e01f5660-ce6c-4323-bdb9-3b124259dd3b@paulmck-laptop>
+From: Joel Fernandes <joel@joelfernandes.org>
+Date: Wed, 2 Dec 2026 16:42:12 -0500
+X-Gm-Features: Aa3M54r2RZ-T3p1T2_el74Xg8s97p0-kZikPhPGVvO9d69ZkCZsNQT7DYLZi1uU
+Message-ID: <CAEXW_YT8HcDvxnWDh3z=8bWRPwmJU5NsjgWCkgeaQnXv_KeqaA@mail.gmail.com>
+Subject: Re: [PATCH] rcutorture: Run TREE03 priority-boost and
+ forward-progress tests separately
+To: paulmck@kernel.org
+Cc: Joel Fernandes <jfern@kernel.org>, linux-kernel@vger.kernel.org, 
+	Josh Triplett <josh@joshtriplett.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Lai Jiangshan <jiangshanlai@gmail.com>, 
+	Shuah Khan <shuah@kernel.org>, rcu@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Yassine Ouamer <yassine.ouamer@proton.me>
+On Wed, Dec 2, 2026 at 4:10=E2=80=AFPM Paul E. McKenney <paulmck@kernel.org=
+> wrote:
+>
+> On Wed, Dec 02, 2026 at 12:04:45PM -0500, Joel Fernandes wrote:
+> > The priority-boost test holds a reader in an RCU read-side critical sec=
+tion for
+> > up to test_boost_reader_ms of CPU time, which can hold a grace period o=
+pen for
+> > seconds. This interferes with RCU's forward progress testing causing OO=
+M
+> > errors.
+> >
+> > This commit therefore runs TREE03 with only priority-boost testing by s=
+etting
+> > rcutorture.fwd_progress=3D0, and add TREE11, a copy of TREE03 with only
+> > forward-progress testing, by setting rcutorture.test_boost=3D0.  Add TR=
+EE11 to
+> > CFLIST so that both are run by default.  This costs one additional scen=
+ario
+> > however it prevents modifying new and existing tests which lowers risk =
+of test
+> > regression.
+> >
+> > Signed-off-by: Joel Fernandes <jfern@kernel.org>
+>
+> Good as a workaround, and has the benefit of being simple enough for
+> the upcoming merge window.
+>
+> Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+>
 
-Inject a 128-byte report into a device whose longest declared report
-is far shorter, with a hid_device_event program attached: the program
-must still run, and hidraw must get the report cut to the HID-BPF
-buffer. Without "HID: bpf: don't copy a report longer than the device
-event buffer", KASAN reports a slab-out-of-bounds write in
-dispatch_hid_bpf_device_event() and hidraw gets the whole report.
-
-The bug was found while writing a HID-BPF program for that device; the
-analysis, this change and its commit message were written with an AI
-coding assistant (Claude, by Anthropic).
-
-Signed-off-by: Yassine Ouamer <yassine.ouamer@proton.me>
----
- tools/testing/selftests/hid/hid_bpf.c | 34 ++++++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
-
-diff --git a/tools/testing/selftests/hid/hid_bpf.c b/tools/testing/selftests/hid/hid_bpf.c
-index 568d84e0eeaa..341f74a7d6f2 100644
---- a/tools/testing/selftests/hid/hid_bpf.c
-+++ b/tools/testing/selftests/hid/hid_bpf.c
-@@ -1083,6 +1083,40 @@ TEST_F(hid_bpf, test_rdesc_fixup_refused_device_event)
- 	ASSERT_EQ(buf[2], 47);
- }
- 
-+/*
-+ * A device may send a report longer than its report descriptor declares,
-+ * and so longer than the buffer HID-BPF gives its programs: the programs
-+ * get what fits, and so does hidraw.
-+ */
-+TEST_F(hid_bpf, test_device_event_oversized_report)
-+{
-+	const struct test_program progs[] = {
-+		{ .name = "hid_first_event" },
-+	};
-+	__u8 buf[MAX_BUF_SIZE] = {0};
-+	int err;
-+
-+	LOAD_PROGRAMS(progs);
-+
-+	/* inject one event, longer than any report the descriptor declares */
-+	buf[0] = 1;
-+	buf[1] = 42;
-+	memset(&buf[3], 0xaa, sizeof(buf) - 3);
-+	uhid_send_event(_metadata, &self->hid, buf, sizeof(buf));
-+
-+	/* check that hid_first_event() was executed */
-+	ASSERT_EQ(self->skel->data->callback_check, 42) TH_LOG("callback_check1");
-+
-+	/* read the data from hidraw: cut to the buffer */
-+	memset(buf, 0, sizeof(buf));
-+	err = read(self->hidraw_fd, buf, sizeof(buf));
-+	ASSERT_GT(err, 0) TH_LOG("read_hidraw");
-+	ASSERT_LT(err, sizeof(buf)) TH_LOG("read_hidraw");
-+	ASSERT_EQ(buf[0], 1);
-+	ASSERT_EQ(buf[2], 47);
-+	ASSERT_EQ(buf[err - 1], 0xaa);
-+}
-+
- static int libbpf_print_fn(enum libbpf_print_level level,
- 			   const char *format, va_list args)
- {
-
--- 
-2.53.0
-
-
+Thanks! Will carry for 7.5.
