@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199236;
-	b=e0bKRneATsqIv/kLfNdFvyzGaEtviOAraLwOlDo04MUvo9XXrP7ztJRpvho+RmciVyeW
-	 zVX/Az2FVag+tQZc8ohCIU+Q/BLb1MHoltLA8tuzeWvvOL5B3DlltpdEVyWrxiXcABESY
-	 cuSsU0roeq187LUyz5ul8/l2xy1fBGsdTxxmAkdxYMwviAEnWp2d6tWCW3HW+0mJp6NQ5
-	 6sSuyKOzElzmMbaWhWy9q83hTs8/rqFvT8hQ+a1bayb+2lFTkRCz485lxvqMjG77wuMak
-	 AfmycyotHTeWAEh1OOV3jDHwCqKcdhmtyQ7tpir9+QS++IpLTvekpbbksSfPxzhhEBw==
+	t=1796199252;
+	b=rdOUFQuZh0tN2hzjKF67NM5f0ZPRpfVW2TcdXabsq4n6NR0LzjLBcaqMkp4R732oFgQ6
+	 ZclPwJn3OyV6JJipIXRL74YXfSfEXYSSjXHgniERyvbubDoHB2lGQ/eRwkHtekFx404GY
+	 Mq26DQTaK33XHfZWY/S6DFF79Z1utS+FrihlW3TILW4NZaE4sI6zPVF6iRh1k3UCmYSuE
+	 Jo7d4pe403ZLwyNKLC/99gFxE7wTgSIhd+OqigMKl+kaZfEH0/vMRz1Ys10zDhNkn7/eC
+	 eXaocWKcI5ZJcIz2NMNKkjgGAlbXwOo39OflL2a/9uWU+kD3ncvlwxnlTQy/BGJpmWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199252;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/bUXWF/Eq9CiLDv4ZoWik36VIHsWYJNVsaEA5xG2PmI=;
-	b=L12a5+I8jcNVV6/5AaDlPorZM3Am+ZskvmPA7bpRgGQhHe6PGE9lQSMvtES63ae5Av1o
-	 KLcj3gOocMzc9Iq80P6srwdwb2O8tMgmkdUQLDkKAG+9eHehyd0VHmCXDZNXnJxTthHcR
-	 8YpdSZjtXpsxXftoeL7MKoLgEzC7rLAuWF6AbTZEjAHpoEjnWK5JZ14tdbTrHa6FN6zUH
-	 6VQ1e/nDFAcp/J9rDGhO4RpynKtu8jSnynquJmC5DNIez+UTFfcR7B1eUcH4+YVaR8JWq
-	 xc/GEvZVDKm7vYna+F7v1rrgNjHMVSwN9zhAR5z8m7wudZaDXbqlj/o7pwLJePBXakQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vRV7ZG51lA6iA/YBE5uFRZfuZBFJi0NKD1mjlcQaeF8=;
+	b=y1WHsWOZ1kC+w6mQuA691JumonxC+U/6Xe2t9+VE7RNVsHunwaVTPxe4Qny7awfpVugJ
+	 ee0krhzX7a19C6LECFqpso9DkpMynJ7wXwyqwjRUI3ZCCfX64nA2U6v5ygeV/S1o21nsW
+	 YHb7D27HxBeY/+wBRO1TSnrC58O1ULCnzJUGdgqMCYBlKiZueEZzOXWcCzZGf7/T2KUSq
+	 J4fPakvOsAPfBgjK9cECZvwqC3DRq3lxfBlv/S3k9PA7C8CC34TK3PEkZqnO81y+yEfwz
+	 +0yq4vhXlxkxmSjr2BbuLZQkM0lNIEbezJVY+0Ct9Aw4B5fEnci36/dS5K7GVIZRJfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wfj5hH0r;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ltSmKCgT;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59872606A323
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 08:13:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59872606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5714C606A322
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 08:14:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5714C606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wfj5hH0r
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cdadf7e248aso5825586a12.3
-        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 00:13:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ltSmKCgT
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b564fe29cfso2049817a91.3
+        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 00:14:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796199235; x=1796804035; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/bUXWF/Eq9CiLDv4ZoWik36VIHsWYJNVsaEA5xG2PmI=;
-        b=wfj5hH0rICcLV81Pu51at03kzqEzoHPBvWPpH5dJnOgLT2gB4Y91SFpdJLaTEh5L2P
-         zwxW9wLKGb7x443rstIRupJeVlV3aEGztCOc7Y/eSkzgZCL+IAnTeXroeV2rTmcYT9gw
-         3Wie8qTidPnBlAdD7lWgjXYoNjc8+YkG3WW5wGRVL9cPIaR3XXWj/JmoGRPpxdsKyBvT
-         8HBgxjN4k7bCDRtJFNsxURP45whGyeKoCbK6oNbACVgWZ/I9V3DbUkyOO4fGZfgSQoGE
-         qePOEBr10LM+GCAnB8bg/SPwGDRlhe1RWGgaFkYHAWSodZd4VH4s+9l6PHuO3pnSzmhK
-         mKOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796199235; x=1796804035;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796199251; x=1796804051; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/bUXWF/Eq9CiLDv4ZoWik36VIHsWYJNVsaEA5xG2PmI=;
-        b=u1Do6ISz/VOA9pgMNXXTLjt6g9Dni+SugWboHQXlwEsQtpIiviRekz29cTGLiz/cVw
-         gCS9lUbsDui00VnBXhE1usv+6Uzp9NWlzJ6iKNfbWNJImR49/IfP/+Nt98FX2jz6GlF6
-         8CVYzpYFb8oNj38hyxCs/NTpUIQQzlI44MDXjBO/vuj0NEFc+epfcdXH4afSILnOafKg
-         NGcPb+e/ORSVm/e3Ur9Zti7RjFhkN1UnUScVc39h073UlpVPs93OeAPiaBlvrZJF7vpT
-         6H/XMn5LszKEI1q6e0vIMV8TbfO+fadTYECgBOXDZh6vNyHRZOioiFG0ZxjAMlRji2jT
-         zmmg==
-X-Forwarded-Encrypted: i=1; AL+hErF8aeBthUAv00WfpcQo8kS11h3XDUOXeChsDbiXMDEdyxVMW/brCq3e7ro3rsdxjONWtc1Al0/SGBQu1x8WTkg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9iChrqDP26vz7FfEdptwo2KeRfzbTSyIyaHEwgw34529druuuW
-	JQB8W7fb2/Uzr+Kc5fK8H0isleWCbDfxeb/Aee70YZ6gAh3l6E/Z3UJz
-X-Gm-Gg: AZFdTZdW5I9gBzFeVq7HaiEq+cy2bBSetHL3955U5nrtuq58VDBzfIF3qUpxEDEGCXv
-	BF48L8Nf0Z1B9L9HC2iHGlnMcGZoflnsJYIyEK0LD69z0nTcq5SFeT0RwjWuNWFMnBaum8oy5Gk
-	kiWv4dKGCSHUcDT4Vc03Mr6yQM5PJUtiv9MaOwBSuAQExaOz+l0mKRzepRMffgrEzquwXA25WWX
-	28oOF5f/zUCSQlNlilAozcnVE3MPlTjtlJDEuUn5K/SO3l0JfeURMB0DAdKVmmwchXBCmaznsEG
-	nvfOUysd6PvYAj2XiBdX7MoaLzaD8Ech5EywB5CzjHOFacV2C+AzsJnh/6+3TfYhPoTppnTG/ld
-	M7Piwiq+TyCWjK9s8v1ng7NL3N86JoV6hsNx3Tn+imbnCzTT8yHjb4M01GNckUd5tS76Xv/ssne
-	xNUhaDvUH1PDQ+v0owHqV7cnKXkqpueH2GAJIbLLOvsILF8vDPI7TXcfm3sbaB/rkNm2J7x2g6U
-	xI417e2YDZAj5IvmthjLhAPeRST2ZAqVBGDoRTgnm+DzoP1jOKKUxGhyBxFkk518g3UUgCPUsX4
-	8eJcE/ylTvae0RbSsuz6i0jOqhzUEbtd7tz1ON8lxJsCHh2HdnCac/qvKMUlK10hJ66OwMZp4KX
-	EBbdIgv4LO7w/Lhw6O1SIaPQ5im3AIkBTmJoMc/50m5FZCijoxtbZQa58yu+SHxLYuY20yIuEU1
-	qNELIU0aqTnmneCwUx1sbhE2E5vMoHJ4Xz3wc=
-X-Received: by 2002:a17:90b:2416:b0:3b4:c66c:ba01 with SMTP id 98e67ed59e1d1-3b4c66ce8f8mr20376204a91.50.1796199235330;
-        Wed, 02 Dec 2026 00:13:55 -0800 (PST)
+        bh=vRV7ZG51lA6iA/YBE5uFRZfuZBFJi0NKD1mjlcQaeF8=;
+        b=ltSmKCgTq1ua9NmxqycRE9jD7L6RigQ6ZIZRiiREIHDO9OHTzbnD/tUA5hj/1yaPsy
+         h0+AMQMenddG0jr6XNXHAQq0De/9KvDFypMYYRH93GkxDGzPdKWQ9iohiCN0s1QdVtwA
+         Drn7d3GaGrF3lUJo0szcf8nsHgucK2XrhSvD+NphybOclsC64NNalnm2Taiy5dU62yKU
+         RbtyaAYNF/qa1DxO3uRgQ3DK5uU/l0tNlVJ8/fZbDsHn4z/YNAwFz4LiqJQqnLkVmgMW
+         1+AroPdBVjfdXstqt3fuzfw/YuNtpTqi5mZGLxrRAy3ovjc6W5xkjfVytqD4oRasbXlT
+         /Rrw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796199251; x=1796804051;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vRV7ZG51lA6iA/YBE5uFRZfuZBFJi0NKD1mjlcQaeF8=;
+        b=GKjpwYY417Yn0LcmLFeDq8+RrzDQBS2JCGzp7lhCdYTpIeP5woFswlPCYNZqy4ebcI
+         ZRaApNzBX7cA4f7+oSg/4l60zvC1I7C3pS6UyTUruj/MD3qFUTjcQDFiRFWQtJSPaKao
+         9jXVKsAtLEncyCj0cZlIrACLwCL0NuS3q42HKeVCumbvyglRN5AavoaBgSA/wht0VnEa
+         XjrstSRfPbjtI0faHe1ix5ZmIHsYnaXKT3X6ZviUCQVUxCDYkTrKWRtAErp4KVjzrhEG
+         wKPPoIg8i3I+DQiiJ8l50bzlDaJTDzGJ49+RyvuFV8snlVPqg9rSfvhn7Q0NannXGscD
+         POdA==
+X-Forwarded-Encrypted: i=1; AL+hErFrRmzimkatrwBJhyZuaSGX8Dt6BcAsXs7iZFGcn1MQHvm4L/fkl/jSZO8Xz/FCRVyz0zgPcmdU/BKRroC8Hz4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Hk7sVpias64MX8be//dhmvxf0C2YMOp49+HsTSJrHTjmM/5Al
+	+/VzTfDJUel72FKER5wahv4ZaYXKSsptERBQCJ8IHbyRFkfQXRdx83tP
+X-Gm-Gg: AZFdTZcePPqTw6FTb60fyMKMOGUhK0RrOp2GdRfSc84q+iKCijl2ksxCb82WHjrPIa1
+	erbfpKC3gamgwkGUCtbQkPeNSgq4A7vReYQzpAm8bFor7f4vlCIIEN6aFJ2NQWgcE5KfmEm+8dB
+	eaudCA03r1gVaUhiJaq3ZQp6N5upUGE78xUvZRFK5htQW7qNjJxGiFhkv3Q/yequgMHYaWb+LzP
+	D8E4rQm6JZ2F8AEXTeSQ9/k5qbIvMDiMyI+NHcIIEiuIIRwYEPEjIiCJ2RjKxBKQXsVw8m2A+mL
+	I1l+LVV7VpeOzsOwkohIZTPBRyVBl4ApcrT2Z6Yq6NgWVz2Y8JuK7tZiKZIfxWcymCKTpLlSV+F
+	Bgjh7hktdSx+eo3Hs8kG2IXQK4QKRZwwMwvtoodxTh6pPfFzJJREXAIJ7sAsqDP/c5sre0+OqYo
+	bMqWvAZzodbS0BDjCe+VSsaeOC/wBC3a6tThMy8pgPTemBRwa+4KvqJCRf63kktrZz/7bhj/5iR
+	p6is5QD7JTHGxtxXtWiLUhteykqslOIxMyUZdM3YmYHriaEyK6QAtEZgGlRe0ofNBJ03tN1vox8
+	5mb0KMVYddvW37E71cRyjxPPtVbG6DtgEUrh08PDbgvnHznKNIUDfEMvs2EqyzYqr4MV+JDOB56
+	ceH5gaS7RJbuJL9VCM+yeFAy1O2hmZM9zEClywaDv+RQdEVMoUMm6muUqShbPx2e58Zkqt5sXku
+	KksBrFD/FzZ3nxU97D+82utcgTBQL1Hzn9nbQ=
+X-Received: by 2002:a17:90b:3e81:b0:3b3:b92a:aff9 with SMTP id 98e67ed59e1d1-3b41c977019mr35150257a91.56.1796199251259;
+        Wed, 02 Dec 2026 00:14:11 -0800 (PST)
 Received: from localhost.localdomain (c-67-170-60-64.hsd1.wa.comcast.net. [67.170.60.64])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5210be133sm29956405a91.11.2026.12.02.00.13.54
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5210be133sm29956405a91.11.2026.12.02.00.14.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 00:13:54 -0800 (PST)
+        Wed, 02 Dec 2026 00:14:10 -0800 (PST)
 From: Gabriel Changamire <gaberashawn@gmail.com>
 To: Kees Cook <kees@kernel.org>
 Cc: Andy Lutomirski <luto@amacapital.net>,
@@ -91,10 +92,12 @@ Cc: Andy Lutomirski <luto@amacapital.net>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Gabriel Changamire <gaberashawn@gmail.com>
-Subject: [PATCH 0/2] seccomp: document and test Seccomp_filters in /proc/PID/status
-Date: Wed,  2 Dec 2026 08:13:41 +0000
-Message-ID: <20261202081343.9325-1-gaberashawn@gmail.com>
+Subject: [PATCH 1/2] docs: proc: document Seccomp_filters in /proc/PID/status
+Date: Wed,  2 Dec 2026 08:13:42 +0000
+Message-ID: <20261202081343.9325-2-gaberashawn@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261202081343.9325-1-gaberashawn@gmail.com>
+References: <20261202081343.9325-1-gaberashawn@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -106,34 +109,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since v5.9, /proc/PID/status has reported the number of seccomp filters
-attached to a task in a Seccomp_filters line. The field is missing from
-Documentation/filesystems/proc.rst, and the seccomp selftests never
-read /proc/PID/status, so neither the mode nor the filter count shown
-there is tested.
+Commit c818c03b661c ("seccomp: Report number of loaded filters in
+/proc/$pid/status") added a Seccomp_filters line to /proc/PID/status
+in v5.9, but the field was never added to the documentation.
 
-Patch 1 documents the field. Patch 2 adds selftests covering the filter
-count as filters are attached, its inheritance across fork(), and its
-propagation to sibling threads with SECCOMP_FILTER_FLAG_TSYNC.
+Add it to the example output and to Table 1-2, next to the existing
+Seccomp entry.
 
-Kees, if it is convenient for you to take both through the seccomp
-tree, that keeps them together; otherwise patch 1 can go through the
-documentation tree on its own.
+Signed-off-by: Gabriel Changamire <gaberashawn@gmail.com>
+---
+ Documentation/filesystems/proc.rst | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Testing: the new tests pass on a 6.12 kernel both from a process with no
-seccomp filter and from inside a container whose runtime already applies
-one, which is why the counts are checked against a baseline. I also
-changed each expected value to a wrong one to confirm that every test
-fails as it should. proc.rst parses with no new docutils warnings.
-
-Gabriel Changamire (2):
-  docs: proc: document Seccomp_filters in /proc/PID/status
-  selftests/seccomp: test filter reporting in /proc/PID/status
-
- Documentation/filesystems/proc.rst            |   2 +
- tools/testing/selftests/seccomp/seccomp_bpf.c | 178 ++++++++++++++++++
- 2 files changed, 180 insertions(+)
-
+diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
+index fa7a468e8edf..36a59f38e1c8 100644
+--- a/Documentation/filesystems/proc.rst
++++ b/Documentation/filesystems/proc.rst
+@@ -202,6 +202,7 @@ read the file /proc/PID/status::
+   CapAmb: 0000000000000000
+   NoNewPrivs:     0
+   Seccomp:        0
++  Seccomp_filters:        0
+   Speculation_Store_Bypass:       thread vulnerable
+   SpeculationIndirectBranch:      conditional enabled
+   voluntary_ctxt_switches:        0
+@@ -288,6 +289,7 @@ It's slow but very precise.
+  CapAmb                      bitmap of ambient capabilities
+  NoNewPrivs                  no_new_privs, like prctl(PR_GET_NO_NEW_PRIV, ...)
+  Seccomp                     seccomp mode, like prctl(PR_GET_SECCOMP, ...)
++ Seccomp_filters             number of seccomp filters attached to the task
+  Speculation_Store_Bypass    speculative store bypass mitigation status
+  SpeculationIndirectBranch   indirect branch speculation mode
+  Cpus_allowed                mask of CPUs on which this process may run
 -- 
 2.47.3
 
