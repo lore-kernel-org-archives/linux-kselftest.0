@@ -1,87 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796251482;
-	b=xGGEyDxZfzn2zIX6buNmXtvFHUasKfZv3DF/RWOqRIusrrC9O+vwNx8dm+F3+BhDmx8d
-	 nfsacnT8tpArscOG2TB1X9+bBVSh8DroVp0TJgrd/N/h/WLinsKN8L6P63Q7OqIpMGuJN
-	 bphhkuIhtuCfbB3SW7PF/dpDOs0cnR6/sk248sUOKX7Q+fAEa3JlWVW7Fp+1mwyoltIao
-	 BLYSjS+q0gTmcePifujaIZpC+CUuenGol93TPo2e0hXvd/w78sz0MvPN6gEsj+vPJYN8i
-	 9Sxgt5YZndI5165w7ogdlhCu85btGXEBCZ6txOua7x+/acrlkqNc3AFjNxLgfKyaYBA==
+	t=1796251485;
+	b=vgvqakdvzwH7yS6yVR1HTO3rcEInxSn5AWwrW7HtSSaJsgo5YqObWxk+AggFTpviJhH2
+	 ONwFRJIz+VflzSAb9J2aMClnNnNGhQsrMEwIYEKagoQnadfWDLfVx6kBFiRHp1xVDz38y
+	 IgHXy3Nqz77XrwHDVU8szFA/Laqwt+cx36U4529svr7kQ/6MaMW3nDeTPpAyFJWPUDzMU
+	 0gTeI74X0IUkCU4Ic8cmMdJrS0DIQ4n/RijauxD74UVkdYvmCu21LezIv3trKgZLuo1k7
+	 NxI4roev2PPiZl8psMJgKKD+DpRCAOHsPoYb3T+5pU09Qh4sQZVlJeh3c4UOAljng3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796251485;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=aXUc3QrEgrFbO6wWchbSEqP+lx3zrfrfjwxOG7P5aFQ=;
-	b=0/fGbaAJMA5RYUvL4LszTtAQgcSbMvSJDJaHb2DlZo4Ah5Z5wKet8TptI9uOqHPmtcUr
-	 pV0oLaI/cQglSXMsRiEmpWpDrIiBLoncxrmjSNG2rbR0T4Y/InwBNClHWLZ2yb24vBzcd
-	 MwHtKJZIRhktkDAzJHdyUBjxOPw/8MD0cKPzRF3CpwsRtqvCKQACqzcENZEONazFL2vNA
-	 Rrs/lbS11AkBG4CzdnsOn4w7R+e7mZKEBOcwsXeEEb2JsaoapnSBEjH54p9KOkrJMM1vk
-	 aCSspK5mwZZ/D0r2eE0WfrziMqeyDFgNDgZzK7rPctodgGup9Ir/htS3e2DIHyY4YBw==
+	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=nzG0CPlwBpHedLYUs20v8fXRMUKwvMXzFXLxHjLqKOw=;
+	b=THcAFAhvuQAmKlb830bkdvbfJMMXUK5uI08jEuRvJE3L3Lqm2+7ylhXOlx0/TTzelzYn
+	 VtTUodMI0iqR6rmNs4LN4+PXLN2CasKLn+BKfEusUhUg8vpW3sCkV7nTBDFQdVUD2UKzS
+	 f5H1Dc4krcX61VNL6CLSq0R+cRA+dBtsDsbAOBafqSek2jU6kOkTM3RWDalU7B2G+44Rk
+	 2FztQbFmfjRVVTakSCWr+15J8swTn51Z6HmqFtph3YGwDgacuEfSDkuVuH3znvxE1f5qe
+	 UAYFlVfCGOJH5qcT222MZxk1oTIKGKqc41yTHWmezv+q2qQMd+QaPlNWeetyGWoE78A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=c8hOWJRk;
-	arc=none smtp.remote-ip=74.125.224.139
-Received: from mail-yx2-f11.google.com (mail-yx2-f11.google.com [74.125.224.139])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=V+hbV8Lg;
+	arc=none smtp.remote-ip=74.125.224.43
+Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88087606A32C
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 22:44:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88087606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE34606A333
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 22:44:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFE34606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=c8hOWJRk
-Received: by mail-yx2-f11.google.com with SMTP id 956f58d0204a3-67a3f0c460cso4441003d50.1
-        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 14:44:42 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=V+hbV8Lg
+Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-67990a45e02so14196033d50.3
+        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 14:44:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796251481; x=1796856281; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1796251484; x=1796856284; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=aXUc3QrEgrFbO6wWchbSEqP+lx3zrfrfjwxOG7P5aFQ=;
-        b=c8hOWJRkRIyE/o03aj+QsmmDwFGPbKMcNJpKIVMseE6Z9HJ3icIXYUpigZwlBvxfg1
-         9axXKRSz7WUfBNYZfIJZyzS9JcBkYkwvoaonqGzN070FCe+2rLHurpw9xrwfHAqbQSB5
-         hJGx5qHqk1B/hao1GyOZ0TADNAp2pZZ6IjMFI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796251481; x=1796856281;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=aXUc3QrEgrFbO6wWchbSEqP+lx3zrfrfjwxOG7P5aFQ=;
-        b=ydNqbrXHQYhh2nKIVehJPaEyyujnMg2Jr2+3F40aUt7gD5+2RLM84beF91xcVDmo89
-         QMkLAgNkR2IwkOz4KjxYcSHk5QSqoQbWMxT1f4+sAfFzgGDI+MNpBEFRKzSJ3EZcIPjG
-         DeVgfXl4bDNwi7yRbrfyvi1LFZl1yYZpW7XkiSPr0uSj0rBpR6/9wvvPB6Mw+sKNGGAp
-         lZ7zfbQO4iRKjTpE2gmRSWZBWc7HZV3KjDOESO8eU1jq3n1M/5nQaryi45p2rEqAQYK+
-         hE6JOWuwq52ZRKd6TMCzydITvH+34WOrXdKIHb8Tyrs8CvDkt3w+JesYyUeYXgaA2C/q
-         1u2Q==
-X-Forwarded-Encrypted: i=1; AL+hErEC6KwdpwMtc/mHNFnVK8yulJ9F3vLXlzNV73BG+Xrpp+LQpLG+lMJPUI08GKSLGkIt4eS8egEquK7PcYXjwsc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8PvggTYvIKxpIyS8ZP/X3EEQCHK6uV2yF96NucpBRoy8txbKPb
-	nNEOKJyeIwAuSIVSoPScSBsxQak7nUfwVEkTJZFlFr8gX9iB1rWiagbeYdIcdbVcT4A=
-X-Gm-Gg: AZFdTZdhRc7V1N3afyJMZ/89cBr5U18v7U0GHr9mE0UJOK1o5WyyvX2R/7ASaBJ674H
-	273HmjTB3Md7c2GtODcb2Pml2ePOf5V/R/ntFibrEuuMvHDb6e8fRnTuIIVmxZYt72DyrQVrmBM
-	LZN9KgKfbB423d2hrp5Y9chC9o9t24t5NS95FDiEJDj5tTNUQjJilSmYErdLFWotQLycOubpHrq
-	3o/upd1A0gSaf5R9rtM20V3569FOhIuIGXjjGIXZOmHU2lOCD8+z96aJrvW8xsHqMEvTBeTWRhv
-	WgPLgkAmMMhj2041R4SLn/Xpw9ePvc2I1jYyv0rMvXzaDG9fXH6efhB3+cs00xwi+sKLmp18442
-	ktvZMbT4MsrV9zb1fPmKENJ/G8GeV54+KnHV5ID48k5rx1TDq7Sl3ogp+G466fFjQRdwJBKVGZy
-	eMGXoIKyYx4QK1lHeIKq91jUZnMvQ8gI/Ft4Lt2xIn1/6+LtYJLquo0HAc5eVwGodBtDRkDqEHX
-	GGaj6DEfovlux4TblCNdgi5nTb85tBpD6crFxL1zjXKb+GhE+nGmrezXPULdISDUerPF5/6c65m
-	gGc0kWzycWTJeVIdzeNT11wSdhi/Cl17ZNsvPni2q86KvruWXIKC+3tOM3KcSy+vTHXP8feuQiw
-	etV4gOPt9e7BswsPW+Y2JHWzJUKtq6Augdpd9be3p3vWRWW3q/eBJFDcl6cpYaoIY6sVtNZqNwD
-	kcWfMuyuizT2t+rFvLmUIrnv+klvLYgZoQpg53Jqdg1Mpj55cjEYhegiFe2kTbA5kek5w75yD1e
-	IbpNWLHPCCtAsjLle8S3Ok=
-X-Received: by 2002:a53:ead2:0:b0:67b:fe2a:42e with SMTP id 956f58d0204a3-67df44c6987mr12589551d50.154.1796251481473;
-        Wed, 02 Dec 2026 14:44:41 -0800 (PST)
+        bh=nzG0CPlwBpHedLYUs20v8fXRMUKwvMXzFXLxHjLqKOw=;
+        b=V+hbV8LgF39FA86RkJjdS6SYZe6j4y8lxaeNvcwLFEB1BFZxKQhnMlnC0fSoyyzPhS
+         tmMujhKF7e+M+rulazW/SZ8HC/hHbJR/wnx0HYogQLfDTS1n8bA1oUyC5YPjJ95o5WB5
+         XUVgaC+lbTv0egMYCAtA4Aa129njvYD3I2GQA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796251484; x=1796856284;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nzG0CPlwBpHedLYUs20v8fXRMUKwvMXzFXLxHjLqKOw=;
+        b=by9OOacO59qAX41Z20nN4brOzddwY3gJeLtIr+mL7PKtUwtufUjVjhuNk12HqRGFIv
+         78dh7BCPXupLmxD1xXX7BGNsZVwcSfM811uFSrLEKaEACkySlao6UvJROQaqmb3v/64F
+         xUXQ6yPRZdZe3pFp1uAz3nEN3TaYc3Okis3Rik5Z687q2GVZfTssbwHMIj8mElDEfgT6
+         jE6hIfKR0do+52JZuWeLura9i05kJU2/sy/AkrulxCTwb+Nby2I9LfiN/PHTs4nqgfqU
+         ErauJeDiyaJLI5LzraITL0+H8CaZHgVFgi3iZhVOihBkmHJqPTZVO7K5ym5HPOO9JNWb
+         BfZg==
+X-Forwarded-Encrypted: i=1; AL+hErEovM8OJFljMb/mb+k9+JFf0BtdjilUk5sCcGcIHDyZCkYnI3mhtdyDoBPBYFKy41TWJ8BUrS41pIKNhdpZoWc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+txxTZu0QJHNFqjhPt3rz1FSHmXysWY+PD4kivy2r0XHYWYZRd
+	pIBm1hQBReTGWcDZjEEzmz5fOPnLDYoYLwvtgKMlLKHRtDmFdLyIjQh13MUYIZFdj4E=
+X-Gm-Gg: AZFdTZfE2PDnI3Lk/alYgnwi8kaXfdwHsQPThfHl2pfBSz23qm3wpQyiyRPcCEXdc4i
+	Dl5QtSIg0jJtcKUyK6Sk31HsT0Z8v9aDNPoRlIGKnL+USR0dam2zlS/mqOlPyJtdWYxJ3Sn3i37
+	AMSzdyWT3phpFnKVnLQNi/Rw6h3g948T3nRf2qJNQEzlpEe6oirSaT31+slxMn5fa88/wQnbXhN
+	uKbL5RMXN+pbheVr5yPCT6wLhlETHc6VRTkhda5Jfrlp8c4M0uALyuubYzhE+U0HQv+8KUjp/BE
+	XFUAIDkUkR7J29cGvDRJ6RQFCAI/XwOSzERP5lcS00p1DiY0yaun2DyKnGK+y5KyRrWfemE6FdZ
+	mDWDtukHMo55eSqshUscmn6gZtFvk3+5o5rgDaVUO4B1HsQsMQenAJg2M7dDHn3R6JZnajLHhfW
+	sakXnVVEL/ZbUp8LIQ06uofCTLLVYzOOt+rsj2KUw9O04cciloOgKmQ5JrUAjEXp7GINoEGOV1w
+	elpVIwMJkm93kQWzMjPPZ87Oe0S4GyU8KhFlvQ5ykG1eVN/0XJ5Zo0WWCDB9ohutHvBt8BtuTPr
+	9wjwgFK6yoTUEhhPyAWhN4NvEa7lUMAkdvFTiPKc9WNgMuw/vhTJ3C0n/3F3E0mURty9eepoMm3
+	6m+62JQuHXfnMe22L2YYGjeUbTfuM+2xpeG+BLfRZoeiWqOfwBfkS0haI/6L2t2Pk32XjkdA7u2
+	HEEkQHAgi/PSop2w679xlc3r/TFS633Gwk9bxt7qyRvBGGAIhtGNvMtkxzLLNgrJlIwUwWB1AV6
+	vDNhUGXkDOCZJGmzKdSFXE=
+X-Received: by 2002:a05:690e:bc6:b0:67b:e31d:6eec with SMTP id 956f58d0204a3-67df43f2fe8mr21330084d50.29.1796251483871;
+        Wed, 02 Dec 2026 14:44:43 -0800 (PST)
 Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df337bfd7sm19375258d50.15.2026.12.02.14.44.40
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df3394796sm18831967d50.17.2026.12.02.14.44.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 14:44:40 -0800 (PST)
-Date: Wed, 02 Dec 2026 14:44:38 -0800
-Message-ID: <cover.1796251200.git.chris@chrisdown.name>
+        Wed, 02 Dec 2026 14:44:43 -0800 (PST)
+Date: Wed, 02 Dec 2026 14:44:40 -0800
+Message-ID: <be1e122ea04dc0eef367f448f24995f1710239e3.1796251200.git.chris@chrisdown.name>
+In-Reply-To: <cover.1796251200.git.chris@chrisdown.name>
+References: <cover.1796251200.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v2 0/2] liveupdate: Return -ENOTTY for unknown ioctl numbers
+Subject: [PATCH v2 1/2] liveupdate: Return -ENOTTY for unknown ioctl numbers
 To: Pasha Tatashin <pasha.tatashin@soleen.com>,
     Mike Rapoport <rppt@kernel.org>,
     Pratyush Yadav <pratyush@kernel.org>
@@ -106,34 +109,80 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-luo_ioctl() and luo_session_ioctl() return -EINVAL for a command number
-outside their ops table, but ENOTTY for an in-table number whose full
-command does not match. That contradicts the errno contract in
-include/uapi/linux/liveupdate.h, and it means a program cannot tell an
-ioctl the kernel does not have from a known ioctl with a bad argument.
-It also makes isatty() on a LUO fd fail with EINVAL instead of ENOTTY.
+include/uapi/linux/liveupdate.h documents the errno contract for
+/dev/liveupdate and session fds: ENOTTY means "the IOCTL number itself
+is not supported at all", and EINVAL means "everything about the IOCTL
+was understood, but a field is not correct". luo_ioctl() and
+luo_session_ioctl() only keep that promise when the command number
+lands inside their ops table. If _IOC_NR(cmd) falls outside it, they
+return -EINVAL, but they return -ENOIOCTLCMD (which userspace sees as
+ENOTTY) when the number is in the table and the full command does not
+match.
 
-Patch 1 returns -ENOIOCTLCMD for out-of-range numbers too. Patch 2 adds
-a selftest for it.
+This matters most for feature detection. Say a program built against a
+newer uAPI calls an ioctl the running kernel does not have yet, such as
+LIVEUPDATE_SESSION_GET_NAME on a kernel that predates it. It gets
+EINVAL, which is exactly what a known ioctl with a bad argument
+returns, so it cannot tell "unsupported" from "I passed something
+wrong". A kernel that returns ENOTTY for the same number is
+unambiguous.
 
-v2:
+It also shows up when something probes an fd it did not create, which
+session fds allow since they can be passed around (eg. via a service
+manager's fd store). Current glibc sends TCGETS2 from isatty() and
+tcgetattr(), and its number is outside both tables:
 
-- Name the command numbers the selftest uses, and drop 0x3f on
-  /dev/liveupdate, since it tests the same thing as 0xff there (Pratyush)
+    isatty(luo_fd)                         -> EINVAL
+    isatty(session_fd)                     -> EINVAL
+    ioctl(session_fd, TCGETS, buf)         -> EINVAL
+    ioctl(session_fd, _IO('T', 0x40), buf) -> ENOTTY
 
-v1: https://lore.kernel.org/r/cover.1796194107.git.chris@chrisdown.name
+Documentation/driver-api/ioctl.rst also says an unknown command should
+get -ENOTTY or -ENOIOCTLCMD and that returning -EINVAL there is wrong.
 
-Chris Down (2):
-  liveupdate: Return -ENOTTY for unknown ioctl numbers
-  selftests/liveupdate: Test ENOTTY for unknown ioctl numbers
+Let's return -ENOIOCTLCMD for out-of-range numbers too, as the in-range
+mismatch already does. This does change the errno for a released
+interface, but the selftests only expect EINVAL for known commands with
+bad arguments, and those still get EINVAL, E2BIG and so on from the
+later checks. systemd's fd_get_luo_session_name() already treats ENOTTY
+and EINVAL alike when it falls back for a missing GET_NAME, and its
+other LUO ioctls only issue commands the kernel knows.
 
- kernel/liveupdate/luo_core.c                  |  2 +-
- kernel/liveupdate/luo_session.c               |  2 +-
- .../testing/selftests/liveupdate/liveupdate.c | 39 +++++++++++++++++++
- 3 files changed, 41 insertions(+), 2 deletions(-)
+Fixes: 81cd25d263a1 ("liveupdate: luo_core: add user interface")
+Fixes: 16cec0d26521 ("liveupdate: luo_session: add ioctls for file preservation")
+Reviewed-by: Pratyush Yadav <pratyush@kernel.org>
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+ kernel/liveupdate/luo_core.c    | 2 +-
+ kernel/liveupdate/luo_session.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-
-base-commit: 073b7942a9a5998875c2e65a4c243212206713c2
+diff --git a/kernel/liveupdate/luo_core.c b/kernel/liveupdate/luo_core.c
+index a9215eca9e7e..34422b81beaf 100644
+--- a/kernel/liveupdate/luo_core.c
++++ b/kernel/liveupdate/luo_core.c
+@@ -394,7 +394,7 @@ static long luo_ioctl(struct file *filep, unsigned int cmd, unsigned long arg)
+ 
+ 	nr = _IOC_NR(cmd);
+ 	if (nr - LIVEUPDATE_CMD_BASE >= ARRAY_SIZE(luo_ioctl_ops))
+-		return -EINVAL;
++		return -ENOIOCTLCMD;
+ 
+ 	ucmd.ubuffer = (void __user *)arg;
+ 	err = get_user(ucmd.user_size, (u32 __user *)ucmd.ubuffer);
+diff --git a/kernel/liveupdate/luo_session.c b/kernel/liveupdate/luo_session.c
+index 1ed914db513d..6ea2d3d36f70 100644
+--- a/kernel/liveupdate/luo_session.c
++++ b/kernel/liveupdate/luo_session.c
+@@ -414,7 +414,7 @@ static long luo_session_ioctl(struct file *filep, unsigned int cmd,
+ 
+ 	nr = _IOC_NR(cmd);
+ 	if ((nr - LIVEUPDATE_CMD_SESSION_BASE) >= ARRAY_SIZE(luo_session_ioctl_ops))
+-		return -EINVAL;
++		return -ENOIOCTLCMD;
+ 
+ 	ucmd.ubuffer = (void __user *)arg;
+ 	ret = get_user(ucmd.user_size, (u32 __user *)ucmd.ubuffer);
 -- 
 2.56.1
 
