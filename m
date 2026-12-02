@@ -1,55 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796164727;
-	b=0Xlw11AhQGzkSFqwm4NgIYX56KFoDfHTNHnsVWqvv555xSnPRnHarxBtxRsG/s6z+Q+A
-	 kYJwyod6oL1Y240MSFDCygyDp/FsXpZJo6Anc8yXS7AeriBq1KwdRZKtpha5kYTWMNaMY
-	 QaTl/0GW0L3Hom+F0g8fPqQFhBEbDt0hZK89q1dcuYOj35dPO+NCmV5Th7ftY1rT5BB7u
-	 90JPR+7c/5WjddlTsv3+2YpXocTgrI5e8/YD9P3+awuVCK56SjXeo68S+5mpLFq10OmSZ
-	 /rupBlPUQiCtAm/u2RQL9nbp5eiZp/PZB5gGp40UdcRw+dhTj/7+KsGfT1FG7GQRWew==
+	t=1796170323;
+	b=u0vXKfAvqCayO9KLvA7eWrmwix5/ZpiHivgCGz1rcKpss8Ct9uptxJv3UXfchOKtdel0
+	 g82m4JJr9AwgeidXf6PN2/OEOvnslfsMV+TTvcO+juNgWKBrJtE8VS41ZwFHF/CEUP2wW
+	 /17PvQ6zkCje+iSKvyGqaPyV9doqu+3QAxm/PVYR9lGiosQo/Esy5vgVNtl49BTcVOZtr
+	 HgzkL1JYoRGjmVwYhe1/UDDOmXyrCmkDFVK5FKvevrar+GtPYZvR4gPW6UpImKisGXnE6
+	 oCa6fG5hdQT3QurDj0N3VJe7AcMspYjx4E8LPfn5KO0H0KzvY+fg4e4p6WJrdrYIZMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164727;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XmvmCn29jZ6ZlufnTzFCjEK0kWph4oINBxdLdl0eijs=;
-	b=RMc6swmA080KakNIVyWe8cYDiAMx/I381aqw7fmyyreABfPLZAmFIeju6alKIqK7+Avc
-	 X32tNK/EcaxF5GB90/eK76hWkvl1KOpgyqmf//Zjn0MNhZ1DVL9RZKdxbTi8kDSt1PtdH
-	 T4iW5Wj4Y0Rwte8CjdapLViqEypX/5FJq29l7sX5oRGWeLcLXdw//ALUjVZTJ40hp6hpQ
-	 DsdXW6RJTFc7OxhQX6+AUptFEAQh2kFUehKTDIiTWVqg04ckMdXvU1Pzd1INCLh6QQ35K
-	 MrstuW8SYZkiWid/7Il/t2YDBftA7nzls8moDmhYcVGMrclBgWG1uQJVELM0/OQcd5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170323;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=akLFcGgGWNqTjizj/J1w9UY3KA3+jv7PmERtebTwBoM=;
+	b=5tu/tVA6LVKkkphKAQgu++nsmqsi6qlyYpnrwOVm7P2EyGg5Uarcrq2StmR7+q8R55+0
+	 8Z/v/KieB4u6Tq3ZeLXZS/80i3qLWDK39Z/yjkhhWJ2+L5mo9Q3nmhforMeI2qaFkwcs+
+	 IozBWjxWuAS/VafRquDlB28eznt/3z2fU1jQrRRS01HzYCgqzicxVVLo/MyWQngt9DdSn
+	 k/vjBmmbv9by1xqByVv7WGzqqNK0161DbPCxxa0RXoZrTd857P7M+K+sKo37UgHy8sPt3
+	 kMAxixnbmlJAzpfA0dk/28N2yz10UDmUZBaLJohNsNuDLlXUG0GD6OJrk1P7lxvyGvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYgv6crv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ytmus4DL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8351F606A32D
-	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 22:38:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71931606A31A;
+	Wed,  2 Dec 2026 00:12:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYgv6crv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E4291F00897
-	for <linux-kselftest@vger.kernel.org>; Tue,  1 Dec 2026 22:38:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ytmus4DL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A998A1F00896;
+	Wed,  2 Dec 2026 00:12:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796164727;
-	bh=XmvmCn29jZ6ZlufnTzFCjEK0kWph4oINBxdLdl0eijs=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=gYgv6crvY8K2zNzbnRk6e9g11Bk45vdRG0Q5UtvVfe9XO8PCpIAR+GdGytRwc/k7a
-	 BpeFnZYa7Cn1MZVuQ5UO9T93nW7EcOPiDG7k9FQnwCN1KD+tmZb/Uz/ljwFmcHluq5
-	 SFDAL6ABR7Q91MuLbm/gyodWfKRJj6px4dMPSdyrJpRC7MkfW3snY/yOomW1m+85Sl
-	 XGPSjeJ8B7ULatltypff9ky3zUDgb8bOs4rdKBNCUNlO81X7zik7FrtSwcxIKAh1cI
-	 2e095vbUFKBvQJbnV0p99RS0O0qhpaQF3E+Y/G5c8zVbm3IlcgjB0qgITqz6Rj4xZb
-	 5P+a6K3UxFNHA==
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c1a947b4adso10686211e87.2
-        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 14:38:47 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErExKsWvO8boBnVFfpUg+1SjaCZW5CE+GLgnnbBjo+wSL3NNUDp9+qesZ6M2KbnBvDNibK0o9lY2mx/6Ef2HIM0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ckpujhrwAMSRdrius5werWVojlYzQVvmJnNt73G/pG+oPyVbJ
-	BZy14T+LEvkRpLIPfOuLhNGGtZoSEJsl7O2EmZiCDLhcozDKvOYhplyKyfN6qQsoemo3BM8sVct
-	a5VH1dt2xQWPo4WpFjoHPuhUzzZmaULHt90CNjSCz
-X-Received: by 2002:a05:6512:1382:b0:5c3:2517:e864 with SMTP id
- 2adb3069b0e04-5c32517e8acmr6861984e87.53.1796164725412; Tue, 01 Dec 2026
- 14:38:45 -0800 (PST)
+	s=k20260515; t=1796170323;
+	bh=akLFcGgGWNqTjizj/J1w9UY3KA3+jv7PmERtebTwBoM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ytmus4DL+LvxzpyYXPfPLaU3us6fOLTx6EOjQBzrwIuQzNoitGXAhc34gnwIrvhIV
+	 1q3pyYbQPPiwZt36GXAxzVHWySikLZLBslDqSFdkzv99ro1Yfn/X4B/bFKjZczoLVf
+	 hjbuj52CAacLNERdXRovVvtzFJZQopQKisuyZXaxf4ve1QmZ4D35i9oi17RVSGlimX
+	 Bt8wNU5LkFam0EeUcJ3OXyHCinSUlxI6KUtV53686bvPbexwfqXNNL2y7s52WaO63o
+	 WxNLl5XMj0Jdr+wz0QEuPY7amZFlDVC5jNQJWyBRS8VjrEwhlgQibF1qPMnERPcM0H
+	 HcMZLm/scHGYw==
+Date: Tue, 1 Dec 2026 16:12:01 -0800
+From: Oliver Upton <oupton@kernel.org>
+To: Colton Lewis <coltonlewis@google.com>
+Cc: Marc Zyngier <maz@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	James Clark <james.clark@linaro.org>,
+	Alexandru Elisei <alexandru.elisei@arm.com>,
+	Mingwei Zhang <mizhang@google.com>,
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org, linux-perf-users@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v10 04/33] KVM: arm64: Use nr_pmu_counters in
+ kvm_pmu_implemented_counter_mask()
+Message-ID: <aw9iUehGO1w7zQ1J@kernel.org>
+References: <20261119185215.632334-1-coltonlewis@google.com>
+ <20261119185215.632334-5-coltonlewis@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -59,103 +75,120 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
- <20261201-raufen-belieben-seegurke-8f2da01d79b0@brauner> <CALCETrUM=gdZBmVkx0T0Vf+hLmqkgPDbUTnLW17dEaiK5DhMdA@mail.gmail.com>
-In-Reply-To: <CALCETrUM=gdZBmVkx0T0Vf+hLmqkgPDbUTnLW17dEaiK5DhMdA@mail.gmail.com>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Tue, 1 Dec 2026 14:38:33 -0800
-X-Gmail-Original-Message-ID: <CALCETrWV++G_o_NaThrMM7e4AQ4cduBC3bRuiCHpm3MgReW1Wg@mail.gmail.com>
-X-Gm-Features: Aa3M54rh0EyDI5rRcLo3Do1DkoveEXMNPnvQK9Tvg03bT0M2-IkVqmUpjvfHD9w
-Message-ID: <CALCETrWV++G_o_NaThrMM7e4AQ4cduBC3bRuiCHpm3MgReW1Wg@mail.gmail.com>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-To: Christian Brauner <brauner@kernel.org>
-Cc: selinux@vger.kernel.org, apparmor@lists.ubuntu.com, 
-	Andy Lutomirski <luto@kernel.org>, "Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
-	keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, 
-	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261119185215.632334-5-coltonlewis@google.com>
 
-On Tue, Dec 1, 2026 at 2:17=E2=80=AFPM Andy Lutomirski <luto@amacapital.net=
-> wrote:
->
-> On Tue, Dec 1, 2026 at 3:52=E2=80=AFAM Christian Brauner <brauner@kernel.=
-org> wrote:
-> >
-> > On Mon, Nov 30, 2026 at 11:31:23AM -0800, Andy Lutomirski wrote:
-> > > We add a new LSM hook clear_nnp.  The logic that one may only use it
-> > > when unsharing userns goes outside LSM (because there is nothing in
-> > > the hook that indicates that userns is being unshared, so it can't go
-> > > in commoncap).  Apparmor implements it by only allowing unconfined
-> > > tasks to do it (and apparmor devs are welcome to change this policy i=
-f
-> > > it becomes useful).  selinux adds an actual new policy
-> > > PROCESS2__CLEAR_NNP.
-> >
-> > Sounds decent. It's fine to add the hooks later.
-> > Send that soon if you can. That doesn't need to hold up the other stuff=
-.
->
-> It's sitting here, with apparmor and selinux hooks and a test case
-> (AI-written) that passes:
->
-> https://github.com/amluto/linux/tree/clone_nnp
->
-> (The code is drafted partially by AI and substantially cleaned up by me.)
->
-> I'll send it out later today or tomorrow, but you're welcome to
-> comment even before I manage to send it.
+Hi Colton,
 
-Reviewing my own code, there's an interesting interaction with
-autokill and pidns killing.
+On Thu, Nov 19, 2026 at 06:51:46PM +0000, Colton Lewis wrote:
+> kvm_pmu_implemented_counter_mask() returns the bitmask of all counters
+> implemented by the VM (0..N-1 and PMCCNTR_EL0). Previously it extracted
+> N from kvm_vcpu_read_pmcr(vcpu), which commit 600f6fa5c90c ("KVM: arm64:
+> Let kvm_vcpu_read_pmcr() return an EL-dependent value for PMCR_EL0.N")
+> changed to substitute MDCR_EL2.HPMN for PMCR_EL0.N whenever
+> vcpu_has_nv(vcpu) && !vcpu_is_el2(vcpu).
+> 
+> As a result, when kvm_vcpu_reload_pmu() services KVM_REQ_RELOAD_PMU
+> while the vCPU is at vEL1 or vEL0 (for example, when entering a nested
 
-Today, a non-nnp task can create a userns and pidns, then execute a
-setuid program inside them (as pid !=3D 1), then kill pid1, thus
-SIGKILLing the setuid problem.
+vEL1 and vEL0 aren't real things. The only virtual EL that we have is
+vEL2, i.e. running software at EL1 under the impression that it actually
+EL2.
 
-And we have this:
+The patch otherwise looks fine.
 
-        if (clone_flags & CLONE_PIDFD_AUTOKILL) {
-                if (!(clone_flags & CLONE_PIDFD))
-                        return ERR_PTR(-EINVAL);
-                if (!(clone_flags & CLONE_AUTOREAP))
-                        return ERR_PTR(-EINVAL);
-                if (clone_flags & CLONE_THREAD)
-                        return ERR_PTR(-EINVAL);
-                /*
-                 * Without CLONE_NNP the child could escalate privileges
-                 * after being spawned, so require CAP_SYS_ADMIN.
-                 * With CLONE_NNP the child can't gain new privileges,
-                 * so allow unprivileged usage.
-                 */
-                if (!(clone_flags & CLONE_NNP) &&
-                    !ns_capable(current_user_ns(), CAP_SYS_ADMIN))
-                        return ERR_PTR(-EPERM);
-        }
+Thanks,
+Oliver
 
-My patch allows CLONE_CLEAR_NNP in both clone3 and unshare, which
-means it allows the check at the end to be bypassed: one can
-clone3(..., CLONE_NNP | CLONE_PIDFD_AUTOKILL) and then
-unshare(CLONE_NEWUSER | CLONE_CLEAR_NNP).  And then one can (in the
-new namespace) elevate privileges and send SIGKILL the elevated task.
-
-I'm thinking that this isn't a problem (except with LSMs, and I have
-that covered).  So I actually suggest relaxing the rule so that
-CLONE_PIDFD_AUTOKILL | CLONE_NEWUSER | CLONE_CLEAR_NNP is also
-allowed, mostly for consistency.  (I'm less comfortable with it
-without the CLONE_CLEAR_NNP part because that would bypass LSMs, at
-least the way I've structured it.)
-
-What do you think?
+> guest after an L1 MDCR_EL2 update), kvm_pmu_implemented_counter_mask()
+> omits HPMN..N-1 and kvm_vcpu_reload_pmu() wipes L1's hypervisor counter
+> bits in PMOVSSET_EL0, PMINTENSET_EL1, and PMCNTENSET_EL0.
+> 
+> Fix this in three parts:
+> - Read vcpu->kvm->arch.nr_pmu_counters directly in
+>   kvm_pmu_implemented_counter_mask() so the VM-wide implemented mask is
+>   independent of the vCPU's current exception level.
+> - Use kvm_pmu_accessible_counter_mask(vcpu) & ~BIT(ARMV8_PMU_CYCLE_IDX)
+>   for PMCR_EL0.P event counter resets instead of open-coding the
+>   subtraction of kvm_pmu_hyp_counter_mask(vcpu) below EL2.
+> - Mask trapped reads in access_pmcnten(), access_pminten(), and
+>   access_pmovs() with kvm_pmu_accessible_counter_mask(vcpu) (matching
+>   existing write masking) so retained hypervisor counter bits in
+>   HPMN..N-1 read as zero at EL1 and EL0.
+> 
+> Fixes: 600f6fa5c90c ("KVM: arm64: Let kvm_vcpu_read_pmcr() return an EL-dependent value for PMCR_EL0.N")
+> Fixes: 9a1c58cfefb0 ("KVM: arm64: nv: Adjust range of accessible PMCs according to HPMN")
+> Signed-off-by: Colton Lewis <coltonlewis@google.com>
+> ---
+>  arch/arm64/kvm/pmu-emul.c | 5 +----
+>  arch/arm64/kvm/pmu.c      | 2 +-
+>  arch/arm64/kvm/sys_regs.c | 6 +++---
+>  3 files changed, 5 insertions(+), 8 deletions(-)
+> 
+> diff --git a/arch/arm64/kvm/pmu-emul.c b/arch/arm64/kvm/pmu-emul.c
+> index ea5908df42890..9eff208547746 100644
+> --- a/arch/arm64/kvm/pmu-emul.c
+> +++ b/arch/arm64/kvm/pmu-emul.c
+> @@ -446,12 +446,9 @@ void kvm_pmu_handle_pmcr(struct kvm_vcpu *vcpu, u64 val)
+>  		kvm_pmu_set_counter_value(vcpu, ARMV8_PMU_CYCLE_IDX, 0);
+>  
+>  	if (val & ARMV8_PMU_PMCR_P) {
+> -		unsigned long mask = kvm_pmu_implemented_counter_mask(vcpu) &
+> +		unsigned long mask = kvm_pmu_accessible_counter_mask(vcpu) &
+>  				     ~BIT(ARMV8_PMU_CYCLE_IDX);
+>  
+> -		if (!vcpu_is_el2(vcpu))
+> -			mask &= ~kvm_pmu_hyp_counter_mask(vcpu);
+> -
+>  		for_each_set_bit(i, &mask, 32)
+>  			kvm_pmu_set_pmc_value(kvm_vcpu_idx_to_pmc(vcpu, i), 0, true);
+>  	}
+> diff --git a/arch/arm64/kvm/pmu.c b/arch/arm64/kvm/pmu.c
+> index 567de460205a0..dbbe219ac874f 100644
+> --- a/arch/arm64/kvm/pmu.c
+> +++ b/arch/arm64/kvm/pmu.c
+> @@ -852,7 +852,7 @@ u8 kvm_arm_pmu_get_pmuver_limit(void)
+>  
+>  u64 kvm_pmu_implemented_counter_mask(struct kvm_vcpu *vcpu)
+>  {
+> -	u64 val = FIELD_GET(ARMV8_PMU_PMCR_N, kvm_vcpu_read_pmcr(vcpu));
+> +	u64 val = vcpu->kvm->arch.nr_pmu_counters;
+>  
+>  	if (val == 0)
+>  		return BIT(ARMV8_PMU_CYCLE_IDX);
+> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+> index 04947bfbd0ee5..6e8bc4618870d 100644
+> --- a/arch/arm64/kvm/sys_regs.c
+> +++ b/arch/arm64/kvm/sys_regs.c
+> @@ -1359,7 +1359,7 @@ static bool access_pmcnten(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
+>  
+>  		kvm_pmu_reprogram_counter_mask(vcpu, val);
+>  	} else {
+> -		p->regval = __vcpu_sys_reg(vcpu, PMCNTENSET_EL0);
+> +		p->regval = __vcpu_sys_reg(vcpu, PMCNTENSET_EL0) & mask;
+>  	}
+>  
+>  	return true;
+> @@ -1383,7 +1383,7 @@ static bool access_pminten(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
+>  			/* accessing PMINTENCLR_EL1 */
+>  			__vcpu_rmw_sys_reg(vcpu, PMINTENSET_EL1, &=, ~val);
+>  	} else {
+> -		p->regval = __vcpu_sys_reg(vcpu, PMINTENSET_EL1);
+> +		p->regval = __vcpu_sys_reg(vcpu, PMINTENSET_EL1) & mask;
+>  	}
+>  
+>  	return true;
+> @@ -1463,7 +1463,7 @@ static bool access_pmovs(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
+>  			/* accessing PMOVSCLR_EL0 */
+>  			__vcpu_rmw_sys_reg(vcpu, PMOVSSET_EL0, &=, ~(p->regval & mask));
+>  	} else {
+> -		p->regval = __vcpu_sys_reg(vcpu, PMOVSSET_EL0);
+> +		p->regval = __vcpu_sys_reg(vcpu, PMOVSSET_EL0) & mask;
+>  	}
+>  
+>  	return true;
+> -- 
+> 2.56.1.708.g77570a6a1d-goog
+> 
+> 
