@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796221012;
-	b=vnXFFHY2mOga606aGFTbA5baRoydk+EIQpmtdEc6JjMk57fkr+2yzf5AzbemsQVsD2Y7
-	 JadzXwkBd+299LVH1kixBQq/JWJWCKibJOiu7e1GnzkOaIoLRL3jzw8xdKv8T+jXqFVTf
-	 f9IVhT0MQVZVvj51YzbNWQY+ETlWYGTwGI1O1b9S2R0MH5PUK5lbPVoeYSf5lz55tEVgk
-	 Y7yqQTR1gvWlZx1OiZMvcQ+SDN7NVRwv0XHYIXfOdOwuQCZvgR+dWLcqXmPDghCprp2+h
-	 ORphW8cZmOfupBarEjsi3rOinbrNmQh49wsMucXfJLC7t9UVthsOzNUg73pYFR/MR9Q==
+	t=1796221009;
+	b=g1GiDUW1oy/KwhQw5V3aChzneDBrq8wc/GWSq8ACdGMH6tDHB5bWuhzC3xwsNNJC8adU
+	 zlF1DXG8JNJ3rBwdHztBvXnyogFeJaiaTe5i1ImJ7qXeShiHo9/NmV8cG7CGKjQkcG7oJ
+	 o5bdDSDsWrPPntdi2+vcuM3gVZw+K7Yp8vGiELV+MtulpOnbwSLMTn7nG8t/Z7Oap/EjS
+	 Py0nFPFpV+Ex/OhETX328TJ5xU5lZXcfgfQ8UBqh4CulB/+nmvoYYU1nLrjTAfjIn5SHH
+	 6X/swN807iXNfN+1OKqhFD1RkfR8kBCBnHY35xR6Hg5iiLHdHR5s2nbAgaHodCZV7iA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221012;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vaUMdLGc7pNpFYHYwzvO+T0C6rrBMyPFHfAkIrJIz38=;
-	b=ABJcKZJOf2lemrO4ymWroQ4fEcdnRoxXm0S+odhsjerJ37e+QkOyi6nIb15KfamPCMeW
-	 ILlETqSOTE1KeGQKzB7BF1983KCe8m/SZqmx+PPc4rAKErpbnNerw/8Jkw1pmYeJe+XJv
-	 jTxNJ5rUlSKSjV5RV2dD4z4eK0zkdcm+jA2yIaMnXW1TP37L969wyJ8I1sOCcE5XBLjHv
-	 9gOBFULRtntUSW7h8el9N/Kl8BDGSuj5bgd62nDj7wvVUxpXH4cmwfcov6we8ud4WGDDD
-	 GiD581NMv+87k1tL5Novajd/NhegUlzGIGdbRPhpSsRecKvLEWQXMqUqcC4jsPzUmtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221009;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=wK7oBtRuMdmoI8V/1OioGRTnJrpTZ+BXR8YY75rqcF0=;
+	b=4Jz+mCFHZdMd2EWTAd9aQ1zZSBIio70oa3fnkuW2B8ZYwypqOZyuHPIXRERNpRu1hd0R
+	 GjgBPigkOne0kGvvcGHAHl4B5WZR5sO8D54DcLZorzfLNPLc4scr5WBoPCAP0psN1I3iQ
+	 BGtqXsp25PeDGkMXmPYoOmT99L1yz4v/HL5fIEs/mCfEnnYl/uqsjWooCY5KPRjxmpgiC
+	 INN3K9FS81o2IG96kgunR/1li4el7Fk6/52/tMGWv1MDGePQw/t2iUr9bja58Fn+31h51
+	 9sRbOigiIv9krzARkIZ2iePBI8cErs2Nxu86h/G6tMyrwL/Kvs+oXjC4dK0JiRm4gNQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XfdSuQqh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwOJHCEY;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2792F606A339;
-	Wed,  2 Dec 2026 14:16:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA0E606A330;
+	Wed,  2 Dec 2026 14:16:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XfdSuQqh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwOJHCEY
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796221012;
-	b=U0VX4IibPQN++SWoexI2EH3La3Si2xQTN4gAuEtFOQsMlgqEcxTAdHgxYfB6XD8xWOjC
-	 1VD/cEoMXE3wkiFjpIigGEwohPK8/Bp804cxEQMmXMMJAiRnkRCzUYZ6P/fDZQdzb+OMC
-	 HBDEQCr62w4GSNcIql/8cO/27YOXLwLAHwNuGLilxHFXsIXMCTLqGnMqxIBMoxYHsUqQr
-	 mD4TLHHpJiNTHnlR/bUk6t5YkyYMMZVURpIrweajA2UnmwNBnR1Ej2JKi9sWiNhichV6f
-	 9DKv/TiAmVlcFTvApJpOf9jc9hFJMxhBAaLuEQRxXoiAyfZnu6iHjS7Out46a0sEvSg==
+	t=1796221009;
+	b=quvVS/aKbfh4IeV7+cA4wHWcpHGPNbh02rFS8sMDblMQNBDfwUV7g9ZmRhwN4zX2Qv4L
+	 zXuGO60vUHShfAW85c/RMKCqdlZcO0wn1o+PKeQvA6+VPdZSiPausTt0OjrDGsvOAJ+GF
+	 DE2vfrIFUW/7roCLuiL9gIeQSwMrqtPdyIROoP0FnuCtnzSgQOVc3z6EBFhQj7795Dg47
+	 /sRQOtgmF81jBrEDzBTR3M+/No2glxaSKfaK/Ph3z84d6wv6Csb7S+YVUNpFR23hO1+CY
+	 FnJawDGR1GuqfrkLRw/RqvHuOKKkOobNuaRmWdgNVNY53OJCV9VrsnIFThOio35GNjw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796221012;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	c=relaxed/relaxed; t=1796221009;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vaUMdLGc7pNpFYHYwzvO+T0C6rrBMyPFHfAkIrJIz38=;
-	b=2SQttvaeDzslkyZSJTbsRDqzUrtNGohvbhG7FKx4YV/6FiJAXPEQAeJruZN7UjNRzlN2
-	 7OyZpkm5OmicY5rgFaP0sLdKADAE3FX+XaaGZb2bup6GGqDVxIizg+TNv5ValjG0qJeZK
-	 s5MXDu2OoUu18lHrd6gwwF/bVwaRfSBTfuBcSj2hVHeAIsVSUs2aLLmYCJq8o+YOJSiPi
-	 975uu9EeUOQErM7tSJWBR3t6qXzJM1nEgt/kQZpKNpW8ZfZJQ9SjAhvYAuYpOHo/x7aKJ
-	 JaLGwPMTCPpH+gLNX4kqk5DU3gbqtnnXXJJo9LEI7GRDG7BKMprIQKn76MjHKpsfRkA==
+	 X-Original-From:Reply-To;
+	bh=wK7oBtRuMdmoI8V/1OioGRTnJrpTZ+BXR8YY75rqcF0=;
+	b=vaG7KJEIfLdLo0s/wOtx28s8vBkUnTnQm4KhXhqrIl3zVc2aDlDW41AEgJW2wp74YgdP
+	 UVp4GZtBusL3KRzWAP0BOnBfRn3mQ01/WcamWEQy1okTh/1IRVfAX2gxk50s7jsCuPQCV
+	 I7YizuDY3jhQX0oS0UnGoqOfYTCZcQEIYCaoyeHwDnJwsFnIQ/Dp7jfBHwggMoVu4e/go
+	 P26NcqGYignESk0Tbj6+G9IiNJb3056cYzynZDqv+q1ZaqjeRu1XwBT2xyL4zmjhAhuxD
+	 0QeyqZcF1BjnyjTaJNmS8ZZKELYl9jODFw+AXFLpTMjircfkGbM5NQBuZ89VXsMK8xg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D98801F000C1;
+	by smtp.kernel.org (Postfix) with ESMTPS id 76E831F00896;
 	Wed,  2 Dec 2026 14:16:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221011;
-	bh=vaUMdLGc7pNpFYHYwzvO+T0C6rrBMyPFHfAkIrJIz38=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XfdSuQqhVKKk3bMiG1+xLocBzlKaYt8e3SnFiry3NsGzsOechHt+LYxyWp56pc4qO
-	 lxvwZI1URRRUZv4Wc8KnTNNWQD/7M3KyI8gTUMBpl7KK7OJm6Nr3w4CR3KfpU1MZ3+
-	 V9HwEqANJkrk7l+1WTa1rzMda0EMCw/3daGTuSgmHGKiH47eUJ7sOYAULdQwTGRRw1
-	 gYGbWAqt/zAufRX6xVGwzveR5jJEnefOmPtn+anYeWxrAGmOvPyYgciknSzIUXkJ5D
-	 ulpKr/BIYFI4bDlmR37sCeC/GhgNdHeyF7d0fOn7UgWXnOW/qoD5Z5utJu6MMpNhSL
-	 2GB7g18dbpwig==
+	s=k20260515; t=1796221008;
+	bh=wK7oBtRuMdmoI8V/1OioGRTnJrpTZ+BXR8YY75rqcF0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=dwOJHCEYHdqGSBvYOrRKAp8uj9n44qTLOPyri8jrpStFJ/Cv0gIjRCluyDjiw8SZB
+	 J206awMOi78GPD542DY096dlcpG1d0LDGzRbMnowPcJivgkmBdJyD5+43N3kPlWaiE
+	 vho4gpM9mXbEQWpu8CWqvfQrWx8gLNiG+eHPFze03ulh9WHWNCel7i4QH8UX/M6JRu
+	 dC3iRQV6Ibstrg+IEY8MdaTOAXfVRhnGpt2WcoxtpnXD7LyuXdLWQv/LxpsV4L6elQ
+	 UHhNxgFcEMYBPRAZT6ubNXZ2K4kwQjSSo+izMeUimwxl8DdQreQ9ix/mBkL7z5WUaq
+	 KD+cNA2Rje63Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 634384F467;
-	Wed,  2 Dec 2026 14:16:38 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C6A124F45F;
+	Wed,  2 Dec 2026 14:16:37 +0000 (UTC)
 From: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
-Date: Wed, 02 Dec 2026 15:16:34 +0100
-Subject: [PATCH net-next v3 3/5] docs: net: document the LISP devices
+Subject: [PATCH net-next v3 0/5] lisp: add a LISP (RFC 9300) tunnel device
+Date: Wed, 02 Dec 2026 15:16:31 +0100
+Message-Id: <20261202-for-upstream-lisp-v1-v3-0-5106ead913fd@free.fr>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,9 +84,11 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-for-upstream-lisp-v1-v3-3-5106ead913fd@free.fr>
-References: <20261202-for-upstream-lisp-v1-v3-0-5106ead913fd@free.fr>
-In-Reply-To: <20261202-for-upstream-lisp-v1-v3-0-5106ead913fd@free.fr>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAD8oEGsC/33NwQ7CIAwG4FdZerZmsIUxT76H8bBBcSTKFkAys
+ +zdJVz0okkvf/726waBvKUAp2oDT8kGO7scmkMFahrcjdDqnIHXXDDGBZrZ43MJ0dPwwLsNCya
+ GY9sNSvRS5y3Ip4snY9fCXsBRREdrhGtuJhvi7F/lX2Kl/0/nqbFrJB/aURndj2fjiY7GFy7xb
+ 0L+IHgmhCQp2l41pPmH2Pf9DfJutOMDAQAA
 To: Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -100,261 +103,142 @@ Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  Danielle Ratson <danieller@nvidia.com>, 
  Willem de Bruijn <willemb@google.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796220996; l=10599;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796220996; l=5547;
  i=vjardin@free.fr; s=20260525; h=from:subject:message-id;
- bh=slsO8Qe0AAm+gNggAWhy8z7bNpLeGSwu3RJQozNSXSI=;
- b=BEv1XwYvRii9vfG1BayUBV3sH8RrB+V97jDcDFmNBeGyQhQTyFoAOJ1TLC0xp8hYDZo6P8zo2
- QAevNjoueZaCDWyf5jC/zp3v3y5aMrxQ5RNu5kmJ4I0pbP0Tmc6PxCr
+ bh=jB5sxYkO9zBAtby+y364zAH8EarybuEO4C2xLvf6kLI=;
+ b=OKMDYetaYbdeIuCEEZsokrIQVGNoK4U5GFMjFjSlcGmubr3rxyphHs0ck55IsV88R+0UdigGK
+ A/OjHjP8c6TDZBgC0TJx8ETBGfNGA1XK32fGUbtYWXUy+OOtr6uYI88
 X-Developer-Key: i=vjardin@free.fr; a=ed25519;
  pk=hppgLeFpGpKOi7LNwGEZ4jOYofJCoGd4Jf1ltAabiLw=
 X-Endpoint-Received: by B4 Relay for vjardin@free.fr/20260525 with
  auth_id=871
 X-Original-From: Vincent Jardin <vjardin@free.fr>
 Reply-To: vjardin@free.fr
-Content-Transfer-Encoding: 7bit
 
-From: Vincent Jardin <vjardin@free.fr>
+LISP (Locator/ID Separation Protocol, RFC 9300) carries the packets sent
+to an endpoint identifier (EID) over UDP, to a routing locator (RLOC) of
+the site of that EID. An EID prefix and its RLOCs are a mapping, which
+the LISP control plane (RFC 9301) provides.
 
-Describe the LISP devices, how the routes and the nexthops
-give the RLOCs and what checks the sources of the packets that a
-device decapsulates.
+This series adds the data plane of a LISP router (xTR): a tunnel device,
+link kind "lisp", for IPv4 and IPv6 EIDs over IPv4 and IPv6 RLOCs.
 
-Signed-off-by: Vincent Jardin <vjardin@free.fr>
+A mapping is a route. The device takes the RLOC of a packet from its
+tunnel metadata, which the lwtunnel encapsulation of the route
+or of its nexthop provides. A remote site is a nexthop, shared by its
+EID prefixes:
+
+  ip link add link wan name lisp101 type lisp id 101 local 192.0.2.1
+  ip link set lisp101 master site up
+  ip -6 nexthop add id 1 encap ip dst 198.51.100.1 dev lisp101
+  ip route add 10.2.0.0/24 vrf site nhid 1
+  ip -6 route add 2001:db8:2::/48 vrf site nhid 1
+
+Design:
+
+- The kernel has no map-cache and it does not resolve anything: no
+  upcall, no state that the packets of a host create. Its tables are the
+  routes and the nexthops, which a control plane in user space writes,
+  as it does for any other routing protocol. A packet without RLOC ends
+  up dropped.
+
+- A remote site is a nexthop object, not a device: it has been designed
+  to scale.
+
+- The common UDP tunnel code is used: its sockets, GRO cells, GSO, the
+  dst cache of the encapsulation, and a zero UDP checksum unless the
+  encapsulation asks for one.
+
+Note: a LISP driver was posted to netdev back to 2014 and was not
+merged. It had a device per remote RLOC and IPv4 RLOCs only, and a
+map-cache that traffic fills was not accepted.
+lwtunnels is an alternative.
+
+This design shall allow routing daemons like FRRouting to support LISP.
+
+Patches:
+- patch 1 adds the driver, drivers/net/lisp.c, and its link attributes
+- patch 2 describes them in the rt-link netlink spec
+- patch 3 adds Documentation/networking/lisp.rst
+- patch 4 adds a selftest, lisp.sh
+- patch 5 adds a scale selftest, lisp_scale.sh
+
+The series only adds: no existing code path is changed.
+
+The lisp support of iproute2 is a separate series, for
+iproute2-next. The tests are skipped without it:
+
+  https://lore.kernel.org/all/20261127-iproute2-lisp-v1-0-df8ea175bc06@free.fr/
+
 ---
- Documentation/networking/index.rst |   1 +
- Documentation/networking/lisp.rst  | 182 +++++++++++++++++++++++++++++++++++++
- MAINTAINERS                        |   1 +
- drivers/net/Kconfig                |   3 +-
- 4 files changed, 186 insertions(+), 1 deletion(-)
+Some of the following are based on
+  https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261128-for-upstream-lisp-v1-v2-0-68e8649c3ed2%40free.fr
+reviews.
 
-diff --git a/Documentation/networking/index.rst b/Documentation/networking/index.rst
-index 44a422ad3b05..f2bc062f80d8 100644
---- a/Documentation/networking/index.rst
-+++ b/Documentation/networking/index.rst
-@@ -69,6 +69,7 @@ Contents:
-    kcm
-    l2tp
-    lapb-module
-+   lisp
-    mac80211-injection
-    mctp
-    mpls-sysctl
-diff --git a/Documentation/networking/lisp.rst b/Documentation/networking/lisp.rst
-new file mode 100644
-index 000000000000..f377d40d7432
---- /dev/null
-+++ b/Documentation/networking/lisp.rst
-@@ -0,0 +1,182 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+.. Copyright (c) 2026 Vincent Jardin <vjardin@free.fr>, Free Mobile
-+
-+=============================================
-+Locator/ID Separation Protocol (LISP) devices
-+=============================================
-+
-+LISP separates the addresses of the hosts, the endpoint identifiers (EIDs),
-+from the addresses of the routers that the hosts are reachable through, the
-+routing locators (RLOCs). A LISP router, an xTR, carries the packets that are
-+sent to a remote EID over UDP to an RLOC of the site of that EID (:rfc:`9300`).
-+
-+A LISP device is the data plane of an xTR. It encapsulates IPv4 and IPv6
-+packets in a LISP header, UDP port 4341, and an IPv4 or IPv6 header, and it
-+decapsulates what it receives. The family of the RLOCs is independent from the
-+family of the EIDs.
-+
-+The kernel has no LISP control plane and no map-cache: the association of an
-+EID prefix with its RLOCs, a mapping, is a route. Its nexthop gives the RLOC as
-+a lightweight tunnel encapsulation, ``encap ip`` for an IPv4 RLOC and ``encap
-+ip6`` for an IPv6 one, and has the LISP device as output device. The routes are
-+configured, or installed by a LISP control plane in user space (:rfc:`9301`)
-+as any routing daemon does. A packet whose destination has no route with an
-+RLOC is not resolved by the kernel.
-+
-+Devices
-+=======
-+
-+There are two kinds of LISP devices.
-+
-+A device (1) with an instance ID sends and receives the packets of that instance::
-+
-+  ip link add site type vrf table 10
-+  ip link set site up
-+  ip link add lisp101 type lisp id 101
-+  ip link set lisp101 master site up
-+
-+It is meant to be in the VRF of the EIDs of the instance: what it receives is
-+routed in that VRF, and the routes of that VRF send to it. A site has one
-+device per instance, whatever the number of remote sites.
-+
-+A device (2) that collects metadata receives the packets of all the instance
-+IDs that have no device of their own::
-+
-+  ip link add lisp0 type lisp external
-+  ip link set lisp0 up
-+
-+The instance ID then comes with the RLOC, as the ``id`` of the encapsulation
-+of the nexthop. The packets that the device receives have it in their tunnel
-+metadata, where a routing rule (``ip rule add tun_id``), a traffic control
-+filter or a BPF program finds it.
-+
-+The device sends with the ``id`` of the encapsulation, from 0 to 16777215,
-+even when another device has that instance ID: what comes back is then
-+received by that other device. A packet with a larger ``id`` is dropped and
-+counted as a transmit error.
-+
-+A device with an instance ID takes the packets of its instance only while it
-+is up: while it is down, they go to the device that collects metadata, if
-+there is one.
-+
-+Both kinds take the RLOC from the tunnel metadata of the packet. A packet
-+without metadata, sent by a route that has no encapsulation, is dropped and
-+counted as a transmit error.
-+
-+``id IID``
-+  The instance ID, from 0 to 16777215. The header of the packets of the
-+  instance 0 has no instance ID, and a packet without instance ID is received
-+  by the instance 0.
-+
-+``external``
-+  The device collects metadata.
-+
-+``local ADDR``
-+  The source address of the packets that are sent to an RLOC of the same
-+  family, a local RLOC. It can be given once per family. A source address in
-+  the encapsulation of the nexthop is used instead. Without either, the route
-+  to the RLOC gives the source address.
-+
-+``link DEVICE``
-+  A generic option of ``ip link add``, before ``type lisp``. The packets are
-+  sent to the RLOCs through ``DEVICE``: by the routes of a VRF when it is a
-+  VRF device, by its own routes otherwise. The LISP device receives what
-+  comes from the VRF that ``DEVICE`` is, or is in. Without link, or with a
-+  link that is in no VRF, the RLOCs are in the main table. That VRF is read
-+  when the LISP device is set up: after ``DEVICE`` moves to another VRF, set
-+  the LISP device down and up. The LISP device is removed with ``DEVICE``::
-+
-+    ip link add link wan name lisp101 type lisp id 101 local 192.0.2.1
-+
-+The devices that have the same VRF of RLOCs share their UDP sockets, one per
-+address family. The sockets are in the network namespace of ``DEVICE``: the
-+one that the LISP device is created from, unless ``link-netns`` names another
-+one, which the LISP device is then removed with. Per VRF of RLOCs, one device
-+has a given instance ID and one device collects metadata. The sockets of a VRF
-+and those of the main table cannot coexist: the RLOCs of a network namespace
-+are either in VRFs or in the main table.
-+
-+Mappings
-+========
-+
-+The RLOC of an EID prefix is a nexthop, shared by the prefixes of the same
-+site, or a group of nexthops for the RLOCs that share the traffic::
-+
-+  ip -6 nexthop add id 1 encap ip dst 198.51.100.1 dev lisp101
-+  ip -6 nexthop add id 2 encap ip6 dst 2001:db8::1 dev lisp101
-+  ip nexthop add id 3 group 1,3/2,1
-+
-+  ip route add 10.1.0.0/16 vrf site nhid 1
-+  ip -6 route add 2001:db8:1::/48 vrf site nhid 3
-+
-+An IPv6 nexthop is used by IPv4 and IPv6 routes. With the device that
-+collects metadata, the nexthop gives the instance ID too::
-+
-+  ip -6 nexthop add id 4 encap ip id 102 dst 198.51.100.1 dev lisp0
-+
-+A route can carry the encapsulation itself, without nexthop object. This does
-+not scale with the number of RLOCs: the IPv4 routes that only differ by their
-+encapsulation are compared with each other when one is added.
-+
-+A group counts the packets that it forwards to each of its nexthops
-+(``ip -s nexthop``).
-+
-+A nexthop is removed with its routes when the device goes down.
-+
-+Checking the IP sources
-+=======================
-+
-+The device decapsulates what comes for its instance ID, from any RLOC: it
-+does not check the source of a packet. What the kernel has for any device
-+applies to it.
-+
-+The reverse path filter of IPv4 checks the source EID. With ``rp_filter`` set
-+to 1 for a device with an instance ID, a packet is dropped unless the route to
-+its source sends to that device, that is, unless its source has a mapping in
-+that instance. The packets that it drops are counted as
-+``IPReversePathFilter``::
-+
-+  sysctl -w net.ipv4.conf.lisp101.rp_filter=1
-+
-+The kernel uses the larger of the value of the device and of ``all``. The
-+value 2, the loose check that some distributions set for ``all``, differs only
-+for a device that has an IPv4 address: without one, as in these examples, it
-+is the same check.
-+
-+IPv6 has no ``rp_filter``: the ``rpfilter`` match of ip6tables, or the ``fib``
-+expression of nftables, makes the same check::
-+
-+  ip6tables -t raw -A PREROUTING -i lisp101 -m rpfilter --invert -j DROP
-+
-+These checks do not look at the RLOC that a packet comes from. With mappings
-+that user space installs when packets need them, they drop what a site sends
-+until the mapping of that site is there.
-+
-+They do not look at the instance ID either: their lookup has no tunnel
-+metadata, which a routing rule with ``tun_id`` needs. With a device that
-+collects metadata, the source is checked in the tables that the other rules
-+give, not in the table of the instance of the packet.
-+
-+The packets that a device that collects metadata receives have the RLOC that
-+they come from and their instance ID in their tunnel metadata, which a traffic
-+control filter matches with the source EID. These filters accept an EID
-+prefix from the RLOC of its site and drop what else the device receives,
-+which the last one counts::
-+
-+  tc qdisc add dev lisp0 clsact
-+  tc filter add dev lisp0 ingress protocol ip pref 10 flower \
-+      enc_key_id 102 enc_src_ip 198.51.100.1 src_ip 10.1.0.0/16 action pass
-+  tc filter add dev lisp0 ingress pref 100 matchall action drop
-+
-+A device with an instance ID gives its packets no tunnel metadata: nothing
-+checks the RLOC that they come from.
-+
-+LISP does not authenticate the RLOC that a packet comes from: any host that
-+reaches the UDP port 4341 of the xTR, at any of its addresses in the VRF of
-+the RLOCs, can send to an instance, with a source EID that these checks
-+accept. Where the RLOCs of the sites are known, filter that port to them, with
-+netfilter or in the network of the RLOCs.
-+
-+With the RLOCs in the main table and ``net.ipv4.udp_l3mdev_accept`` set to 1,
-+the sockets also receive what comes to that port in any VRF, the VRFs of the
-+EIDs included: leave it at 0, or filter the port in these VRFs.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 6b62bc1f45ba..addedadf4344 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -15510,6 +15510,7 @@ LISP DATA PLANE DRIVER
- M:	Vincent Jardin <vjardin@free.fr>
- L:	netdev@vger.kernel.org
- S:	Maintained
-+F:	Documentation/networking/lisp.rst
- F:	drivers/net/lisp.c
- 
- LIST KUNIT TEST
-diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
-index aa78fd48e77a..6201f5046422 100644
---- a/drivers/net/Kconfig
-+++ b/drivers/net/Kconfig
-@@ -280,7 +280,8 @@ config LISP
- 	  (LISP, RFC 9300): a tunnel device that carries the IPv4 and IPv6
- 	  packets of an instance ID over UDP, to the routing locator (RLOC)
- 	  that the route or the nexthop of their destination gives as a
--	  lightweight tunnel encapsulation.
-+	  lightweight tunnel encapsulation. See
-+	  Documentation/networking/lisp.rst.
- 
- 	  The mappings of the destinations to the RLOCs come from user space,
- 	  from a LISP control plane or from the configuration.
+Changes in v3:
+- 1/5: a local IPv6 RLOC is refused when IPv6 is not enabled
+- 2/5: checks of id and of local6, either id or collect-metadata
+- 3/5: the VRF of the RLOCs is read when the device is set up
+- 3/5: udp_l3mdev_accept with the RLOCs in the main table
+- 3/5: the remote RLOC of the examples is not the local one, only the
+  IPv4 routes are compared with each other
+- 3/5: rp_filter of a device without IPv4 address: 2 is the same check,
+  "all" is left as it is (Sashiko)
+- 3/5: the checks of the sources do not see the instance ID of a device
+  that collects metadata (Sashiko)
+- 3/5: the device that collects metadata sends with the id of the
+  encapsulation, the RLOC of a packet is not authenticated (Sashiko)
+- 4/5: the change of a local RLOC is refused by the kernel, not by ip
+- 4/5: flush the path MTU of x1 in the VRF of its RLOCs (Sashiko)
+- 5/5: withdraw_test() checks IPv4 and IPv6 apart (Sashiko)
+- Cc Willem de Bruijn
+- Link to v2: https://lore.kernel.org/r/20261128-for-upstream-lisp-v1-v2-0-68e8649c3ed2@free.fr
 
+Changes in v2, based on CI's checks:
+- 1/5: fix to 80 columns
+- 4/5, 5/5: fix shellcheck report
+- 4/5, 5/5: wrap the lines to 80 columns
+- Cc recent contributors of rt-link.yaml
+
+Changes in v2, based on Sashiko's review:
+- 1/5: link an instance device again only after an RCU grace period
+  since it left its chain (lisp_stop(), lisp_open())
+- 1/5: fix build without CONFIG_IPV6
+- 3/5: device with an instance ID that is down leaves its packets to
+  the device that collects metadata
+- 3/5: rp_filter is the larger of the value of "all" and of the device,
+  ip6tables rpfilter or the nftables fib expression for IPv6
+- 4/5: flush the path MTU of the host on each pass of mtu_test()
+- 5/5: churn_test() improvements
+- Link to v1: https://lore.kernel.org/r/20261126-for-upstream-lisp-v1-v1-0-7382a4bcfd9b@free.fr
+
+---
+Vincent Jardin (5):
+      lisp: add LISP (Locator/ID Separation Protocol)
+      netlink: specs: rt-link: add the lisp link type
+      docs: net: document the LISP devices
+      selftests: net: add a test of the LISP devices
+      selftests: net: add a scale test for LISP
+
+ Documentation/netlink/specs/rt-link.yaml  |   41 ++
+ Documentation/networking/index.rst        |    1 +
+ Documentation/networking/lisp.rst         |  182 +++++
+ MAINTAINERS                               |    8 +
+ drivers/net/Kconfig                       |   20 +
+ drivers/net/Makefile                      |    1 +
+ drivers/net/lisp.c                        | 1047 ++++++++++++++++++++++++++
+ include/uapi/linux/if_link.h              |   12 +
+ tools/testing/selftests/net/Makefile      |    2 +
+ tools/testing/selftests/net/config        |    4 +
+ tools/testing/selftests/net/lisp.sh       | 1142 +++++++++++++++++++++++++++++
+ tools/testing/selftests/net/lisp_scale.sh |  550 ++++++++++++++
+ 12 files changed, 3010 insertions(+)
+---
+base-commit: eb6d6c80d35449c27471b1874f13066c09a8964d
+change-id: 20261126-for-upstream-lisp-v1-b47ac698d026
+
+Best regards,
 -- 
-2.43.0
+Vincent Jardin <vjardin@free.fr>
 
 
