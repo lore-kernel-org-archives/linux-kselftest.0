@@ -1,105 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796185945;
-	b=QKvoNo8b7LjGowkstRD21IGbdiSpVADSG4B68XdDXlEA9+J5Fb1u0uxSM+9s8XP/TkQ5
-	 3wvCzR+sE5iHoNrKmTtWV6Xvr0yE+qS4nKuCibnwDjZk9Izy97kptJkMeyJ/sWtpnnWKL
-	 o7R9jRJUCx+Cx3f7vXl1JkUJfhVaHBN+R2blnomc1uycijhj41NJAJ17F9W65poQWJ3Gg
-	 Qxcrc24XIy0t5OmUFY9ixhIesoLA8m5IDBx0cbiH8ZdXt5XVdGP0BNn+xX8uTUpVfLn+7
-	 b3EJLP7J//OuBAOoSnJyiecN84Fzf1Op1G+81MIa1xeM6uIKA5ayggD8HKXasJrPM9w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796185945;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796186972;
+	b=IELfoFMd61dydQcx9BzjH5STPhPOhQ5FuesQkOqiwKaEeSAoisrEn2NQQDKj+N0GftxU
+	 GJLC9EXcij1+xXTK7RLBwJP6twwRlni90uJpPmiW0zyLx9JZ5JeiN7KNGHgy6QzByh8xs
+	 oPAtZDFKzwzfG+HmBc5/a2+CIPoaulGN0zzuNDm/4+rvik3iuj82eRXaXK7a5f2ZCVx8F
+	 J3rxiXgTFp+cAQxLI2/woF6E/O+Duv9i0eWy5vINjNcIp9VfYMl5CvIk0sFqVKjJfC4Fs
+	 cCEp4Nqgm168Tc5j843O+zcWQTuk5yccqR6MdhULFOH88vC9xmaChXdvI/UWri5o0Wg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796186972;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aibGGVkx2Kn/6IvuTL0H0V7rB0q+3sTIB/rdnY+QSy8=;
-	b=U2ZcWNA71E8bf3YJK3xmlzxjiYKG0urG6FzRmQiMaCXAjHGSUiWIXAXkUIeU2i69DACY
-	 9fQ+mbwnNQro2UsviRC7pdDrbyP+axcJZ1pFpU7i8EW5p/UqXp70ho5IaiGI3BkEJyQ+p
-	 3nkE7iVfC0iO073CiphZLnTKDaVwsb4qxCcZi1H/ZfwqGMM+1087H7dZxxX2sojRaRENZ
-	 vtkyGpNRWeuwd3av9x7ZnQE+0p2qL/rPFmV0vL63vheUQjGns0L6S4JYEq/ZnpgHbHaeY
-	 BLp4CHgnt28RoQq63eydV+i3Og6wCaPPyVgwwXhMNXJAqM5XqN1vjbZh1iLWYgepbTw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=blockcast.net;
-	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=P29H3Hvg;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=VmxBSsS7opJ1ISWatlx58FX4zI0y/CKrOkkat25zTyU=;
+	b=sIfbprnJftjbbLkjEdZkXYr5r+5c0KE7YNtTRLrd1txmhrrf9FvKHO4lueXzJQylCLo1
+	 8Ox2Fr3vUqs2juVDyAxgNl73W9S7lETtKUJZQ40ehLIpjeqdpBse1e35zn1WouOP5XoSc
+	 3QrdCvukytuTPwMJIkyd0rNWXXdwh75cRg4vAq/CIg8d4SOv1bV1/RgjfMNUETSCtWVDS
+	 a/UE7rikvNbx+ZECq1dGDHEYjbkb9X2WRHPonFJlQOm8muPFsuc3ohmtvgP1UW4HXf/Jm
+	 IWJheGNv67fUsjVGhMfcRzXKVnuMvnichww/37NF9PHXFHJ9bIBLuKYYAEN2bQ8RGbg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=VcnOR8oM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A145B606A33C
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 04:32:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A145B606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22447606A322
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 04:49:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22447606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=P29H3Hvg
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-385c497bf94so942429eec.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 20:32:24 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=VcnOR8oM
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-86320a60314so1876661a34.2
+        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 20:49:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796186970; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YJxOnxzwdcpZfeffko5Dm8SF1gp9AeS+uaykXq3B+MuNR8j1SlebBrG4n2CZpZMipl
+         0V+4dyFSACINBHLgRj7IjU2H9rKr4ql7mGpytrUIipQjoC4snZCfiVWSROGBYV3seFkW
+         sRBMqv+bdW6/bNRhFVWiea8AJXYNgd6fQXnnLobTJH+OIjT8cDXTAWAcmfayLaRGZB47
+         BA1i7RKufWv3GN8UQS0Wxf0tPkXMWINd9TRPVi7Xm0lxrvmKJVdMRJXQSu5rhvlClT7Y
+         REjDjgcqqXOE3Bc+C9OYJSxcgOmRadbt+kb6d7DXMcqyng2h0pLm2Nq2KuHTI5UQZgfG
+         I83Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=VmxBSsS7opJ1ISWatlx58FX4zI0y/CKrOkkat25zTyU=;
+        fh=RCVm3vrl9tkraWpqUCF7yBLSnrsW4XMWeEnPNAeLtw0=;
+        b=o9+5YR+lUE2Jsh0p6oXTOVsNmPzveFd6uyWGIW0r6HNQ1ObK27t+YFbsdG+umyNyqk
+         tRvHnRwZtMcMfxJMvmL1E/5pMXdDMGXHsrX+fS74wgbsrF9MhH51h91Lm9EBkBPkRlpC
+         CljUn4Nqs9fR8eBc9V5//t+kGHvigkveKPb7rkOU558E724GH49mZwWmBJEyunnp913O
+         zPkbkQzZx7+Re9NOgf7BKJ9JWCkATg8xDDmv9YSOMiX14ZLNHCg47Nwh4UzOm7Ns3Mr1
+         pOfyoxVkLTqZBQW9iqNPwsMZ4RLRmLe9uskjfRE1FFUqshR2xBVxIFxkiKLY+2gUqMCu
+         x4MA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1796185944; x=1796790744; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aibGGVkx2Kn/6IvuTL0H0V7rB0q+3sTIB/rdnY+QSy8=;
-        b=P29H3HvgzMAuARlVvsXqQHXtbrOsnrP3wr2aXGk5zZmWehnNRR3FJlnONgRdCDVrYl
-         dN1aY8eSfvW3pz5JCAyjqApQz1sOYAPHCpxhOsUGo04msUnmm7WY7WGRIth0LLRsma8i
-         L92jKujE5o2c4U4G4T6LMfZw+i4gmDQF1fg/aYHQLLs6YEP1Ij/MfkQeLoQRhrgQfbcp
-         w60neffa3oEo2ainZFKRqlj9Bdlha/GbZv0AgdZ8q24bAFhm2PXCrqkSKnq4TvFJuZH8
-         ko9dTvjIfiloXtv5+aDSTMB3mod9qBP+eiwcgNIxHSUHvniYFsRZTHeSdNoSyShuXtn7
-         ahbw==
+        d=purestorage.com; s=google2022; t=1796186970; x=1796791770; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VmxBSsS7opJ1ISWatlx58FX4zI0y/CKrOkkat25zTyU=;
+        b=VcnOR8oMbXhp+QTNC5LmRRoiU0bQd0BNlL6eN+8+fHWU5REtNVqiVadh0cuw2jKxwL
+         Opqz1673VrcG9Tc7LYPlC66Iqka/cskiBD1KydioyxVT/FuKCYkx8FlM2yLa4FKzJQj9
+         Vq3E5Cbz3Ej5XizwV5a6g9aftzGtpGMnck3UzLuZIGlrjZoNy3TobvfXjJQNn0UvxrxQ
+         AH0LRQ3Wl3A+GBin7HdAGTFgzOX68A1G7KZgHJkvycuBxHZNZcRz3oITaj1qdNKGzfmY
+         NQAvlwwwHeIUjA30c0BheKU119G5wz6fPXRq0b6Coz2ul2RGLySRXJpKOf3dkyiDRThT
+         uP7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796185944; x=1796790744;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aibGGVkx2Kn/6IvuTL0H0V7rB0q+3sTIB/rdnY+QSy8=;
-        b=1tSbNwa+/tdW0JgdQB9Q1POt6CR83B2FVO1qaD28naotnb1+UvpDdkPdfUJEQmq1wv
-         +P+1PBoKkce2uctkbSyXpdIT1w9uDrh87qTTR/jvWVi0CHqWIJaNpeD/oynyJi4+nY3p
-         0VfzGUtZvdzvZqT41lx4R3dLLWNXW8sX6DL1e5ibF45hkcUC8lVfdZ1IPgUX2EA9qySR
-         OdccneLhAEGCjyBJDXlA++mCqVfRuxhWbodDf8izJ/7/Nph7dAft1Go0woCxQhGzafHx
-         MNzs46gt0G7GBjLQO8UwmN0Int5QFtk9TBUB7FOuXCKgK0LDcKeA/KM0N409O5s8EFMU
-         70Lg==
-X-Forwarded-Encrypted: i=1; AL+hErFMoYs9Dh01JkS3y+68UYeV2mj4VpMTeuhp3Vx9Gi0Ju3nVnHRkjMXJTgTIiRQfGDvA/XTUZIeUbu/upB+6tBE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9fGagWuBvztFNhyQEYFsYtxiIcd/lWKpNiE6aSi3FxSnMyYI3M
-	/HDvNUeXH9/e0QfHU0Sn0udPa418fVaEjr6zeypZjMOPlIK2QHHmHuGAOSgYzkpr228=
-X-Gm-Gg: AZFdTZcBoRjaOrXeFscL0FBXVrUhffpHwXi0XgF0KiyoHeTbmSr7R1F0m+DqBCx1zFu
-	FhRTxcYZJPEZVHBq5b994SnDupplhvuFgP2mEbLS5HXncHStE/0H5iQGZqzqqasOODWDeM+jagw
-	OOPt11aBk4bmaHQF4jtNKNBHl9exSrzRJ7XrlrVJdivBkrQuQzBg2d62zfnRpw3Ap4LzmesVWQW
-	PmbJSUVFShLZi+PAmhDlPdhJWRN02GaBDy5agmc/bLz4w5kgpOPIQD63A85whq036ZybbhAreiG
-	MLGezLAmiF+AWqpLyDMWsrzqgdGNxDZ1eY3Fse2aXzHuMH0ngjPb/kvxLQMdXE9HwSOJasA8O89
-	gp/s70oXiotdpt+6fz5EeOvGwhYLMkQyjI/al7UB2SlqRO4eKAlRHL/YjD3MjWX+vK3bYbMzMXw
-	ylwukTa3ISeADL86yhXTq7ph3OIkucHIYlrltvQd7it5eS8G3m6HjoRinxRzzWIBYpxfBiqeP1S
-	sSS8du07QiA3PEO1H4obfswyRZgmIh8RgiFHBAGtcPrmJ9lofL8UWAyOKl6Y2hxXXToazHvmIV8
-	D0+fAcBJ7zDsLzwS+QNc0AnyBVSYAgIRQv++AbCLulwA7lUPCRiZpSFBIWCzc6KYrWvx3ZhJXGg
-	mQZTjpUOzsKEmVqmiw/+wXE49gSA=
-X-Received: by 2002:a05:7300:f0c2:b0:386:688:7f25 with SMTP id 5a478bee46e88-386068880f5mr40952802eec.18.1796185943639;
-        Tue, 01 Dec 2026 20:32:23 -0800 (PST)
-Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm54632028eec.2.2026.12.01.20.32.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 20:32:23 -0800 (PST)
-From: Omar Ramadan <omar@blockcast.net>
-To: Taehee Yoo <ap420073@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Shuah Khan <shuah@kernel.org>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Willem de Bruijn <willemb@google.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>
-Subject: [PATCH net-next v6 12/12] selftests: net: add amt_gw_v6.sh for the IPv6 netlink attributes
-Date: Wed,  2 Dec 2026 04:32:00 +0000
-Message-ID: <20261202043200.286260-13-omar@blockcast.net>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202043200.286260-1-omar@blockcast.net>
-References: <20261202043200.286260-1-omar@blockcast.net>
+        d=1e100.net; s=20260707; t=1796186970; x=1796791770;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VmxBSsS7opJ1ISWatlx58FX4zI0y/CKrOkkat25zTyU=;
+        b=lXlZcX+TY32PcT7eJZ4Ru0dg5F4RzARecOemh3Q3VgZ/xvEQZYdJxfkmaRj0xv037q
+         9LmlmnUv4XbCQs4XjjIpFlVOkTpU6blymDu/uxDi9Y34mwre7m2c/p3sZSOM758beRnU
+         DuLu6L0eQLWNahPfj6Bjz1vobmK202F8dtGltvvgJ8Z757ve87JL9w0UuMeQNq8/DYLj
+         SLq/da68l0oSETfIfRuXfd0YoURyww16ceR5WhJb0bulhNUIBC4ZL6vWubLHoBtOm4lS
+         mdkR2KwoddzgyOIf7m3iBkD23t6pfSP1UcYGI6kcBpgHp229mVFFpCNPhGhB3GOBh7wn
+         6uxw==
+X-Forwarded-Encrypted: i=1; AL+hErHiNq0V5D1tqpfIaoirncIF2Jxkpc1vEi1ZsmBcazWsJutF+SdKCsLkTSQFoxw7yJ7yiwK0d0t66YNHYafE5lQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z82Q98Hcno064IBSa6xJVWmd3WKgBCwDppYs604LJ371XN4trUG
+	Z/yT8RL8tyY2M16fLGkfffcE2dV2T/MBxpxpp46GQX2rL7xoXLKTeruFR5VmD6yE2Bf5/Y8+br9
+	KL5MKwv5jEO4FoDYR/tJP5MbXsGzsYmXAPzJIhayN5w==
+X-Gm-Gg: AZFdTZcnpOGR3IP4PMK1vHAgK2jD2wxXWfSWrHGtH0gDnvvNTkHJb1/efoWcAnfM2Bs
+	tXBfZ+8lCnwsBQyGt1zijokqE6HHOEDaVb0NLHn/yCT+JahiCk0neOM37I/PJQhpzJpBXvdbeqN
+	E+StHbZzhfSJC3UD4Dp/IfA4ww3tgrD1aJOOk2uNpbM9E1sCqX1/wmu37UmQItJ7/Zv1otM6BpM
+	uhMcfymMeF6E0RrjEWH2X238OUIanqRPjVzsdNPin7i7yevqn8rg3Z/Hf3HJ9JZ+bu13PRAH+4Z
+	12pdAU34mhC/hOy88Ah6UKmSaLbIx1uMFM1Tc8mjmEIHiJxeUQIy/V4S+FCG85cTn6mcg/CcaxJ
+	D4COPYoFaaof9aUPU90ukw9fE5ddXuEwQ/P7I
+X-Received: by 2002:a05:6871:ed1b:10b0:4ad:5f41:5257 with SMTP id
+ 586e51a60fabf-4bc8219c94amr38900953fac.4.1796186969979; Tue, 01 Dec 2026
+ 20:49:29 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -109,272 +104,103 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261201095153.1012606-1-tom.leiming@gmail.com>
+ <20261201095153.1012606-5-tom.leiming@gmail.com> <CADUfDZowWKF-Gw90UpX-NnE+t-5mzpVjcgdzDoxERAu_u46-4g@mail.gmail.com>
+ <CACVXFVP2=wkqtgw7x_LY4Uogwqm2fCVF-R7Q=a8HZBj5eVYy_Q@mail.gmail.com>
+In-Reply-To: <CACVXFVP2=wkqtgw7x_LY4Uogwqm2fCVF-R7Q=a8HZBj5eVYy_Q@mail.gmail.com>
+From: Caleb Sander Mateos <csander@purestorage.com>
+Date: Tue, 1 Dec 2026 20:49:19 -0800
+X-Gm-Features: Aa3M54owNe-KH5SaM-wbCA__bSUjkui2NShFq8BtYAg6gTWEplcUvL4qg-moKhw
+Message-ID: <CADUfDZqnPE1rjC80OA56Z6KEZJXx49tmY+NRejo0EKJZ-hi=tg@mail.gmail.com>
+Subject: Re: [PATCH v2 4/5] ublk: fail a short zone append
+To: Ming Lei <tom.leiming@gmail.com>
+Cc: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org, 
+	Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-amt_v6.sh checks the data plane with valid attributes only. The
-link-creation rules for IFLA_AMT_LOCAL_IP6 and IFLA_AMT_DISCOVERY_IP6
-are not exercised.
+On Tue, Dec 1, 2026 at 7:34=E2=80=AFPM Ming Lei <tom.leiming@gmail.com> wro=
+te:
+>
+> On Tue, Dec 1, 2026 at 2:04=E2=80=AFPM Caleb Sander Mateos
+> <csander@purestorage.com> wrote:
+> >
+> > On Tue, Dec 1, 2026 at 1:52=E2=80=AFAM Ming Lei <tom.leiming@gmail.com>=
+ wrote:
+> > >
+> > > A zone append that the server completes short is ended in full, so th=
+e
+> > > caller is told that the whole bio was written while its tail never wa=
+s.
+> > > Requeueing the rest, as is done for a short write, doesn't work eithe=
+r:
+> > > the rest is sent as a new zone append and written again at the moved
+> > > write pointer, and blk_update_request() then fails the bio anyway.
+> > >
+> > > Fail a short zone append with BLK_STS_IOERR.
+> > >
+> > > Fixes: 29802d7ca33b ("ublk: enable zoned storage support")
+> > > Signed-off-by: Ming Lei <tom.leiming@gmail.com>
+> > > ---
+> > >  drivers/block/ublk_drv.c | 13 ++++++++++---
+> > >  1 file changed, 10 insertions(+), 3 deletions(-)
+> > >
+> > > diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+> > > index 5cffd8c4e0a3..3afca4f1114f 100644
+> > > --- a/drivers/block/ublk_drv.c
+> > > +++ b/drivers/block/ublk_drv.c
+> > > @@ -1597,11 +1597,18 @@ static inline void __ublk_complete_rq(struct =
+request *req, struct ublk_io *io,
+> > >          * FLUSH, DISCARD, WRITE_ZEROES and zone management requests =
+usually
+> > >          * don't return a byte count, so end them directly. So is rep=
+ort zones
+> > >          * (DRV_IN): its reply can be shorter than the buffer, and a =
+requeued
+> > > -        * rest would rerun the report. So is zone append: a requeued=
+ rest would
+> > > -        * be appended again at a moved write pointer.
+> > > +        * rest would rerun the report.
+> > > +        *
+> > > +        * A zone append can't be completed in part: a requeued rest =
+would be
+> > > +        * appended again at a moved write pointer. Fail a short one,=
+ as
+> > > +        * blk_update_request() does for a partial zone append.
+> > >          */
+> > > -       if (req_op(req) !=3D REQ_OP_READ && req_op(req) !=3D REQ_OP_W=
+RITE)
+> > > +       if (req_op(req) !=3D REQ_OP_READ && req_op(req) !=3D REQ_OP_W=
+RITE) {
+> > > +               if (req_op(req) =3D=3D REQ_OP_ZONE_APPEND &&
+> > > +                   (unsigned int)io->res < blk_rq_bytes(req))
+> > > +                       res =3D BLK_STS_IOERR;
+> >
+> > I'm not sure this check is necessary, looks like blk_update_request()
+> > already checks this:
+> >
+> > if (bio_bytes =3D=3D bio->bi_iter.bi_size) {
+> >         req->bio =3D bio->bi_next;
+> > } else if (bio_is_zone_append(bio) && error =3D=3D BLK_STS_OK) {
+> >         /*
+> >          * Partial zone append completions cannot be supported
+> >          * as the BIO fragments may end up not being written
+> >          * sequentially.
+> >          */
+> >         bio->bi_status =3D BLK_STS_IOERR;
+> > }
+>
+> I recall my last reply, sorry for that.
+>
+> That check in blk_update_request() only triggers if it is given the
+> short byte count. Zone append is ended via blk_mq_end_request() here,
+> which passes blk_rq_bytes(rq), so the short result is never seen and the
+> bio is completed as fully written. So the check is needed.
 
-This adds a companion without a data plane: one netns and one dummy
-device. It checks that the IPv6 local and discovery addresses of a
-gateway, and the local address of a relay, read back through
-amt_fill_info(), that a relay reports no discovery address, that an IPv4
-gateway still creates and reports its IPv4 discovery address, and that
-an IPv4 relay still accepts the IPv4 discovery address it has always
-ignored. It then checks each rejection: a gateway without a discovery
-address, a gateway whose local and discovery addresses differ in family,
-an IPv6 relay given a discovery address of either family, an IPv4 relay
-given an IPv6 one, and an unspecified, loopback, multicast or
-IPv4-mapped IPv6 local or discovery address. Each is matched on its
-extack message, so a rule that fails for the wrong reason is not a pass.
-The unspecified and multicast cases need iproute2 to pass those
-addresses on as given, which it does: ip/iplink_amt.c tests
-is_addrtype_inet(), true for "::" and multicast, and the IPv6 branch of
-the iproute2 patch adds its attribute without a test.
+Ah right, I forgot the previous patch made all operations besides READ
+and WRITE shortcut to blk_mq_end_request(). I guess you could just add
+ZONE_APPEND to the set of opcodes (currently just READ and WRITE) for
+which io->res is checked and the blk_update_request() path is taken?
+But this approach also seems fine.
 
-Not covered, as iproute2 cannot express them: both `discovery <v4>` and
-`discovery <v6>`, or both `local` forms, in one command, and a 16-byte
-IFLA_AMT_LOCAL_IP or IFLA_AMT_DISCOVERY_IP.
-
-The probe skips on an iproute2 without IPv6 AMT support: one that
-rejects the literal or does not know amt, or that packs the 16-byte
-literal into the IPv4 attribute. This kernel refuses that with "binary
-attribute size out of range", logged as a passing test before the skip;
-a kernel without that rule truncates it to an IPv4 address (`discovery
-2001:db8:a::2` reads back as 32.1.13.184), and the probe skips on that
-readback only. It also skips on a kernel that ignores the attributes
-("Local attribute is required"), has no amt ("Unknown device type") or
-no IPv6. Any other failure to create the probe link, and any other
-readback without a colon, is a FAIL.
-
-Assisted-by: LLM
-Signed-off-by: Omar Ramadan <omar@blockcast.net>
----
- tools/testing/selftests/net/Makefile     |   1 +
- tools/testing/selftests/net/amt_gw_v6.sh | 205 +++++++++++++++++++++++
- 2 files changed, 206 insertions(+)
- create mode 100755 tools/testing/selftests/net/amt_gw_v6.sh
-
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index a31f19e9f..bd6c08d11 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -9,6 +9,7 @@ CFLAGS += -I../
- TEST_PROGS := \
- 	altnames.sh \
- 	amt.sh \
-+	amt_gw_v6.sh \
- 	amt_v6.sh \
- 	arp_ndisc_evict_nocarrier.sh \
- 	arp_ndisc_untracked_subnets.sh \
-diff --git a/tools/testing/selftests/net/amt_gw_v6.sh b/tools/testing/selftests/net/amt_gw_v6.sh
-new file mode 100755
-index 000000000..8f18df024
---- /dev/null
-+++ b/tools/testing/selftests/net/amt_gw_v6.sh
-@@ -0,0 +1,205 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Netlink coverage for IFLA_AMT_LOCAL_IP6 and IFLA_AMT_DISCOVERY_IP6 and the
-+# rules that validate them; amt_v6.sh covers the data plane. Not covered, as
-+# iproute2 cannot express them: `discovery` or `local` in both families in one
-+# command, and a 16-byte IFLA_AMT_LOCAL_IP or IFLA_AMT_DISCOVERY_IP.
-+
-+source lib.sh
-+
-+readonly V6_LOCAL="2001:db8:a::1"
-+readonly V6_DISC="2001:db8:a::2"
-+# What an iproute2 that packs the literal into a 4-byte attribute reads back.
-+readonly TRUNC_DISC="32.1.13.184"
-+readonly V4_LOCAL="192.168.0.1"
-+readonly V4_DISC="192.168.0.2"
-+
-+# add_amt <name> <args...>: create an amt link on gw_dev, stderr in $ADD_ERR.
-+add_amt()
-+{
-+	local name=$1; shift
-+
-+	ADD_ERR=$(ip -n "$GW" link add "$name" type amt dev gw_dev "$@" 2>&1)
-+}
-+
-+# amt_field <name> <key>: one attribute as amt_fill_info reports it.
-+amt_field()
-+{
-+	ip -n "$GW" -d -j link show "$1" 2>/dev/null |
-+		jq -r ".[0].linkinfo.info_data.$2 // empty"
-+}
-+
-+# Probe on the readback, not only the exit code: an iproute2 without the IPv6
-+# attributes may pack the literal into the 4-byte attribute, which this kernel
-+# refuses and an older one truncates. Skip only for missing IPv6 AMT support.
-+probe_v6_gateway()
-+{
-+	local got
-+
-+	if ! ip link help 2>&1 | grep -q amt; then
-+		echo "SKIP: missing amt support in iproute2"
-+		exit "$ksft_skip"
-+	fi
-+
-+	if ! add_amt amtprobe mode gateway local "$V6_LOCAL" \
-+	     discovery "$V6_DISC"; then
-+		case "$ADD_ERR" in
-+		*"binary attribute size out of range"*)
-+			# An older iproute2: the exact attribute length refused
-+			# the 16 bytes.
-+			RET=0
-+			log_test "16-byte IPv4 address attribute is refused"
-+			echo "SKIP: iproute2 lacks IPv6 AMT support"
-+			exit "$ksft_skip"
-+			;;
-+		*"Local attribute is required"*|*"expected rather than"*|\
-+		*"IPv6 support is disabled"*|*"Unknown device type"*)
-+			echo "SKIP: no IPv6 AMT support: $ADD_ERR"
-+			exit "$ksft_skip"
-+			;;
-+		esac
-+		echo "FAIL: cannot create an IPv6 gateway: $ADD_ERR"
-+		exit "$ksft_fail"
-+	fi
-+	got=$(amt_field amtprobe discovery)
-+	ip -n "$GW" link del amtprobe
-+	if [[ "$got" != *:* ]]; then
-+		# Only a truncated literal is a skip; any other readback is a
-+		# FAIL.
-+		if [ "$got" != "$TRUNC_DISC" ]; then
-+			echo "FAIL: discovery read back as '$got'"
-+			exit "$ksft_fail"
-+		fi
-+		echo "SKIP: iproute2 lacks IPv6 AMT support (read back '$got')"
-+		exit "$ksft_skip"
-+	fi
-+}
-+
-+test_v6_gateway_roundtrip()
-+{
-+	RET=0
-+	add_amt amtg6 mode gateway local "$V6_LOCAL" discovery "$V6_DISC"
-+	check_err $? "create failed: $ADD_ERR"
-+	[ "$(amt_field amtg6 discovery)" = "$V6_DISC" ]
-+	check_err $? "discovery did not read back as $V6_DISC"
-+	[ "$(amt_field amtg6 local)" = "$V6_LOCAL" ]
-+	check_err $? "local did not read back as $V6_LOCAL"
-+	ip -n "$GW" link del amtg6 2>/dev/null
-+	log_test "v6 gateway: discovery round-trips through fill_info"
-+}
-+
-+test_v6_relay_roundtrip()
-+{
-+	RET=0
-+	add_amt amtr6 mode relay local "$V6_LOCAL"
-+	check_err $? "create failed: $ADD_ERR"
-+	[ "$(amt_field amtr6 local)" = "$V6_LOCAL" ]
-+	check_err $? "local did not read back as $V6_LOCAL"
-+	[ -z "$(amt_field amtr6 discovery)" ]
-+	check_err $? "a relay reported a discovery address"
-+	ip -n "$GW" link del amtr6 2>/dev/null
-+	log_test "v6 relay: local round-trips, no discovery reported"
-+}
-+
-+test_v4_gateway_unchanged()
-+{
-+	RET=0
-+	add_amt amtg4 mode gateway local "$V4_LOCAL" discovery "$V4_DISC"
-+	check_err $? "create failed: $ADD_ERR"
-+	[ "$(amt_field amtg4 discovery)" = "$V4_DISC" ]
-+	check_err $? "discovery did not read back as $V4_DISC"
-+	ip -n "$GW" link del amtg4 2>/dev/null
-+	log_test "v4 gateway still creates (no ABI change)"
-+}
-+
-+# An IPv4 relay has always ignored IFLA_AMT_DISCOVERY_IP, and still must.
-+test_v4_relay_unchanged()
-+{
-+	RET=0
-+	add_amt amtr4 mode relay local "$V4_LOCAL" discovery "$V4_DISC"
-+	check_err $? "create failed: $ADD_ERR"
-+	ip -n "$GW" link del amtr4 2>/dev/null
-+	log_test "v4 relay still accepts a v4 discovery (no ABI change)"
-+}
-+
-+# expect_reject <description> <extack substring> <args...>: the create must
-+# fail, and for the stated reason.
-+expect_reject()
-+{
-+	local desc=$1 want=$2; shift 2
-+
-+	RET=0
-+	add_amt amtbad "$@"
-+	check_fail $? "link was created but should have been rejected"
-+	ip -n "$GW" link del amtbad 2>/dev/null
-+	grep -qi -- "$want" <<< "$ADD_ERR"
-+	check_err $? "rejected for the wrong reason: $ADD_ERR"
-+	log_test "$desc"
-+}
-+
-+require_command jq
-+if [ ! -e /proc/net/if_inet6 ]; then
-+	echo "SKIP: the kernel has no IPv6"
-+	exit "$ksft_skip"
-+fi
-+trap cleanup_all_ns EXIT
-+setup_ns GW || exit "$ksft_skip"
-+ip -n "$GW" link add gw_dev type dummy
-+ip -n "$GW" link set gw_dev up
-+ip -n "$GW" addr add "$V4_LOCAL/24" dev gw_dev
-+# nodad: only read back, never used to send.
-+ip -n "$GW" addr add "$V6_LOCAL/64" dev gw_dev nodad
-+
-+probe_v6_gateway
-+
-+test_v6_gateway_roundtrip
-+test_v6_relay_roundtrip
-+test_v4_gateway_unchanged
-+test_v4_relay_unchanged
-+expect_reject "gateway without discovery is rejected" \
-+	"Discovery attribute" \
-+	mode gateway local "$V6_LOCAL"
-+expect_reject "gateway v6 local + v4 discovery is rejected" \
-+	"of the local family is required" \
-+	mode gateway local "$V6_LOCAL" discovery "$V4_DISC"
-+expect_reject "gateway v4 local + v6 discovery is rejected" \
-+	"of the local family is required" \
-+	mode gateway local "$V4_LOCAL" discovery "$V6_DISC"
-+expect_reject "v6 discovery in relay mode is rejected" \
-+	"only valid in gateway mode" \
-+	mode relay local "$V6_LOCAL" discovery "$V6_DISC"
-+expect_reject "v4 discovery on a v6 relay is rejected" \
-+	"only valid in gateway mode" \
-+	mode relay local "$V6_LOCAL" discovery "$V4_DISC"
-+expect_reject "v6 discovery on a v4 relay is rejected" \
-+	"only valid in gateway mode" \
-+	mode relay local "$V4_LOCAL" discovery "$V6_DISC"
-+# iproute2 sends :: and multicast as given, so these reach amt_newlink(); the
-+# extack match in expect_reject() is what pins the kernel rule as the cause.
-+expect_reject "unspecified v6 local is rejected" \
-+	"Invalid Local IPv6" \
-+	mode relay local ::
-+expect_reject "v4-mapped v6 local is rejected" \
-+	"Invalid Local IPv6" \
-+	mode relay local ::ffff:192.168.0.1
-+expect_reject "loopback v6 local is rejected" \
-+	"Invalid Local IPv6" \
-+	mode relay local ::1
-+expect_reject "multicast v6 local is rejected" \
-+	"Invalid Local IPv6" \
-+	mode relay local ff02::1
-+expect_reject "multicast v6 discovery is rejected" \
-+	"must be unicast" \
-+	mode gateway local "$V6_LOCAL" discovery ff02::1
-+expect_reject "loopback v6 discovery is rejected" \
-+	"must be unicast" \
-+	mode gateway local "$V6_LOCAL" discovery ::1
-+expect_reject "unspecified v6 discovery is rejected" \
-+	"must be unicast" \
-+	mode gateway local "$V6_LOCAL" discovery ::
-+expect_reject "v4-mapped v6 discovery is rejected" \
-+	"must be unicast" \
-+	mode gateway local "$V6_LOCAL" discovery ::ffff:192.168.0.2
-+
-+exit "$EXIT_STATUS"
+Reviewed-by: Caleb Sander Mateos <csander@purestorage.com>
