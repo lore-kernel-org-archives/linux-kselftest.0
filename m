@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.90
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796222098;
-	b=Jd26tJBkElGWIp0rVsowRLFj33Hk5lfjLyGW0YH1HKMOXF4iqdQfXmeYn2in8mFvjqVL
-	 r29tfPxD61Q9+i7DwVqedkXgDY8c3MHy2dtKQQ2St2PygeddehPP+yww9bwqDw/iP+E0z
-	 LKgrlAKwsUlyq3W1uPKawwvzKwKLv8YgtSbKbSaLz4fzMEOo25NCEThaqGa/hIpM5ZSzL
-	 6TKGkQ1XM3NzOfhaLFyo/j+ARk2uUJ3w3Zgu4rC/n1yXk5tUEjwAzcN7gETgEUqGCuFwQ
-	 IP11iKMkSWWnTI6bACeBOBPrYZXwUFNHLUIhdnOPFKhKVbDGnG7sZAco+MCF6BrU+GQ==
+	t=1796222150;
+	b=tZ4zdtJgTvH0cZQY9BbNrOthbBdNtmLQjkRIEVAg404MjahPIpR2Qrv+7ifkag/yfhbN
+	 3WIq61++FTFYG5giO2GQn497z87D6vVOUtXGqWp1tu6LiYtZzAKJHnKVHuMVcuV5KdfKe
+	 lorN646H9pTiQIeQ5c0U1F2lOEq8ZyJSpr5jxyThNcECc9PY71/6Fq0OfO9msnnkzFNXu
+	 QrGl2S6vXavRoel5Q7AHK+MqD6MGWXJUQDIEPdz1hVcHT7fspKMyLqhWvK/KsT2KAufvl
+	 jO28zMPoCVd4MIwCqvWgfaw8T563lSwxrSxaK6OoAYI+MaNtQnCYoe79KRNvrvsYIIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796222098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222150;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=CCMhWt9wRrWlySlImqwO+wxwB+em1WxC8OTvk7WMY0s=;
-	b=ByWA5iuveV6lnaaXWrIr2AzPezr527x4D0ufTXr+yzwJejbxfK1ycQngb1yyWkPdmu5C
-	 2JHBaeK9SzmRyR7fDVv55kad/zGucd9s3iN+BOyq/3Ri1uIUO52IqUXiDhuJ3ayptLL00
-	 9i3U6zbZfLpQ1XdjIY3WbZfZDx+7x37b4wyhp1mu43cajui4MSEoPbTG5614fX5t83w1H
-	 QbEURjn7nuoIIW5FPQvYIgvCYOTYnGe92barWIJ6Zh4xQLDLPYRwNcz8AP+M7WT/AU1LX
-	 hk/nec1laWCzShMBDa/AwqxXZMLYPA6XLqV+uzDBT0WcHeN1T4cTwE59+E/+BsLbVbw==
+	bh=rv6riqI2QAkYKdfPpPaYBQDQtKSrQqICv+GTHYchjvw=;
+	b=RrEw05pQvvSrJiGqzMtaPEsKvTRaYr57i1UQLqnsyT6f0nxuxeKeQ/cY5ir8I4uvbTnX
+	 wzAsb2BepsEXVFLgpjrXXbm7vjhG3BjYtffaBPlvIuqZ53I0j6EttlQbvMFGw3s7Yk8/f
+	 ZIANIvzfh7uiHfZr40d04Obsw/rrxlMNPVNPXy4b3WR7Pe5c2OKDFmGIg+49JL3SKsbfH
+	 LfsBD40P4oNCVV+Q5T+zxGYHgF6eJ/SXFNnqs+71QGM2fA58/1nvwloEBj3rwijJSvHd8
+	 liCtvKkMogKgApJCpJaB043DwATH2R+3wA4oR8l09cD+OuEMWqu4S6QIpc89Hx1lEeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tjiDPjF8;
-	arc=none smtp.remote-ip=95.215.58.47
-Received: from mta1.migadu.com (out-47.mta1.migadu.com [95.215.58.47])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u4bv3s1A;
+	arc=none smtp.remote-ip=91.218.175.90
+Received: from mta0.migadu.com (out-90.mta0.migadu.com [91.218.175.90])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A4D606A32F
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 14:34:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3A4D606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF3C606A333
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 14:35:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CF3C606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tjiDPjF8
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u4bv3s1A
 X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=hUdAEFb2E485b1x3v2oCVjI9IsDsjbLDydyUiSwsguM=;
+DKIM-Signature: a=rsa-sha256; bh=GMi6MRJ88lQLP5bxD62+eQNCcHcehiIxU+cZd4/Z5rY=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796222095; v=1; x=1796826895;
- b=tjiDPjF8YWNefvue+h7z9NUwmHuit0QxyjJlG+cMgLD9z82OOoTdrqKKprzMJ1I4EfQVzUZl
- c1Bd/4WI8sErMQqsGVafu0ZJiPTLT1DvqEiEWk15//pQSVyf+4uxzETaMq9PryLoJvLvKlftr2X
- kduwp+kuN9+Y8tu6kJgWihig=
+ t=1796222147; v=1; x=1796826947;
+ b=u4bv3s1AVhgzfBbY/Vpb3BXeufmvyXwiylOX1npv0ilQF7GJ/FqMubhBty4t6fEkC5WZWpn3
+ KJ3qSQZ4didtH4xDxcA+4osP02asad/guqykYDJuIrQbh5+q2YDvPqJQ+uH5PhbcEoG+4eWyIq0
+ q7mUHhhaZxdH1Odr4CuF9Qlk=
 X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c152a7b9d0ec0d4d;
-	Wed, 02 Dec 2026 14:34:55 +0000
-X-Mizu-Trace-ID: c152a7b9d0ec0d4d
+Received: by smtp.migadu.com with ESMTPS id bf407c7e1faee7fb;
+	Wed, 02 Dec 2026 14:35:26 +0000
+X-Mizu-Trace-ID: bf407c7e1faee7fb
 X-Migadu-Flow: FLOW_OUT
 From: Jiayuan Chen <jiayuan.chen@linux.dev>
 To: bpf@vger.kernel.org
@@ -60,28 +60,28 @@ Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Simon Horman <horms@kernel.org>,
 	Kuniyuki Iwashima <kuniyu@google.com>,
 	Neal Cardwell <ncardwell@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
 	Andrii Nakryiko <andrii@kernel.org>,
 	Eduard Zingerman <eddyz87@gmail.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
 	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
 	Martin KaFai Lau <martin.lau@linux.dev>,
 	Song Liu <song@kernel.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Jiri Olsa <jolsa@kernel.org>,
 	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	Shuah Khan <shuah@kernel.org>,
 	Sechang Lim <rhkrqnwk98@gmail.com>,
-	Mattia Meleleo <mattia.meleleo@coralogix.com>,
 	Michal Luczaj <mhal@rbox.co>,
+	Mattia Meleleo <mattia.meleleo@coralogix.com>,
 	Zijian Zhang <zijianzhang@bytedance.com>,
 	linux-kernel@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf v3 2/9] selftests/bpf: Add test for unread SK_PASS data with strparser
-Date: Wed,  2 Dec 2026 22:30:41 +0800
-Message-ID: <20261202143337.400831-3-jiayuan.chen@linux.dev>
+Subject: [PATCH bpf v3 3/9] bpf, sockmap: Fix empty sk_msg queued by ingress redirect
+Date: Wed,  2 Dec 2026 22:30:42 +0800
+Message-ID: <20261202143337.400831-4-jiayuan.chen@linux.dev>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202143337.400831-1-jiayuan.chen@linux.dev>
 References: <20261202143337.400831-1-jiayuan.chen@linux.dev>
@@ -96,156 +96,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Send two packets and wait for each to reach ingress_msg before sending
-the next, so that the parser runs once per packet with the first one
-still unread. Read both, then send a third packet and expect it to be
-delivered.
+An SK_MSG program can pop the whole message with bpf_msg_pop_data() and
+then redirect it with BPF_F_INGRESS. tcp_bpf_send_verdict() does not
+check for that and calls bpf_tcp_ingress() with nothing to send. Its
+do-while loop still walks the empty ring, charges zero bytes and queues
+a zero sized sk_msg on the peer's ingress_msg.
 
-Without the fix the third packet is never read: copied_seq has passed
-rcv_nxt after the first recv(), so the parser is not woken anymore.
+__sk_msg_recvmsg() hits the zero length element first, returns -EFAULT
+and never dequeues it, so every later message on that socket sits
+behind it and recvmsg() keeps failing. Only tearing down the psock gets
+rid of it.
 
-Also drop a packet in the verdict test by redirecting to an empty slot,
-and expect the next packet to be delivered.
+Return early from bpf_tcp_ingress() when the message is empty. SK_PASS
+and egress redirect already send nothing in that case.
 
+Fixes: 5d609ba26247 ("bpf, sockmap: Several fixes to bpf_msg_pop_data")
 Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
 ---
- .../selftests/bpf/prog_tests/sockmap_strp.c   | 109 ++++++++++++++++++
- 1 file changed, 109 insertions(+)
+ net/ipv4/tcp_bpf.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_strp.c b/tools/testing/selftests/bpf/prog_tests/sockmap_strp.c
-index 1d7231728eaf..56832db86710 100644
---- a/tools/testing/selftests/bpf/prog_tests/sockmap_strp.c
-+++ b/tools/testing/selftests/bpf/prog_tests/sockmap_strp.c
-@@ -364,6 +364,89 @@ static void test_sockmap_strp_pass(int family, int sotype, bool fionread)
- 	test_sockmap_strp__destroy(strp);
- }
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index e59103e77aa5..7191b95c7b1c 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -39,6 +39,9 @@ static int bpf_tcp_ingress(struct sock *sk, struct sk_psock *psock,
+ 	struct sk_msg *tmp;
+ 	int i, ret = 0;
  
-+static int sockmap_strp_wait_fionread(int fd, int expected)
-+{
-+	int err, avail = 0;
++	if (!msg->sg.size)
++		return 0;
 +
-+	/* No limit on the loop, test_progs has its own watchdog */
-+	while (1) {
-+		err = ioctl(fd, FIONREAD, &avail);
-+		if (!ASSERT_OK(err, "ioctl(FIONREAD) error"))
-+			return -1;
-+		if (avail >= expected)
-+			break;
-+		usleep(10000);
-+	}
-+	return ASSERT_EQ(avail, expected, "ioctl(FIONREAD)") ? 0 : -1;
-+}
-+
-+/*
-+ * Let the parser run twice before the reader reads anything. Each round
-+ * must keep the SK_PASS bytes of the earlier rounds out of copied_seq,
-+ * otherwise copied_seq runs past rcv_nxt and the stream stalls.
-+ */
-+static void test_sockmap_strp_pass_unread(int family, int sotype)
-+{
-+	int zero = 0, one = 1, pkt_size = STRP_PKT_FULL_LEN, sent, recvd;
-+	int err, map, i;
-+	int c = -1, p = -1;
-+	struct test_sockmap_strp *strp = NULL;
-+	char rcv[STRP_PKT_FULL_LEN * 2 + 1] = "0";
-+
-+	strp = sockmap_strp_init(&map, true, true);
-+	if (!ASSERT_TRUE(strp, "sockmap_strp_init"))
-+		return;
-+
-+	err = create_pair(family, sotype, &c, &p);
-+	if (err)
-+		goto out;
-+
-+	err = bpf_map_update_elem(map, &zero, &p, BPF_NOEXIST);
-+	if (!ASSERT_OK(err, "bpf_map_update_elem(p)"))
-+		goto out_close;
-+
-+	err = setsockopt(c, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one));
-+	if (!ASSERT_OK(err, "setsockopt(TCP_NODELAY)"))
-+		goto out_close;
-+
-+	/*
-+	 * wait for each packet to reach ingress_msg before sending the
-+	 * next one, so that the parser runs once per packet
-+	 */
-+	for (i = 1; i <= 2; i++) {
-+		sent = xsend(c, packet, pkt_size, 0);
-+		if (!ASSERT_EQ(sent, pkt_size, "xsend(c)"))
-+			goto out_close;
-+		if (sockmap_strp_wait_fionread(p, pkt_size * i))
-+			goto out_close;
-+	}
-+
-+	recvd = recv_timeout(p, rcv, sizeof(rcv), MSG_DONTWAIT, IO_TIMEOUT_SEC);
-+	if (!ASSERT_EQ(recvd, pkt_size * 2, "recv_timeout(p)") ||
-+	    !ASSERT_OK(memcmp(packet, rcv, pkt_size), "memcmp, data mismatch") ||
-+	    !ASSERT_OK(memcmp(packet, rcv + pkt_size, pkt_size),
-+		       "memcmp, second data mismatch"))
-+		goto out_close;
-+
-+	/* the next packet must still wake the parser */
-+	sent = xsend(c, packet, pkt_size, 0);
-+	if (!ASSERT_EQ(sent, pkt_size, "xsend(c) after read"))
-+		goto out_close;
-+
-+	recvd = recv_timeout(p, rcv, sizeof(rcv), MSG_DONTWAIT, IO_TIMEOUT_SEC);
-+	if (!ASSERT_EQ(recvd, pkt_size, "recv_timeout(p) after read") ||
-+	    !ASSERT_OK(memcmp(packet, rcv, pkt_size),
-+		       "memcmp, data mismatch after read"))
-+		goto out_close;
-+
-+out_close:
-+	close(c);
-+	close(p);
-+
-+out:
-+	test_sockmap_strp__destroy(strp);
-+}
-+
- /* Test strparser with verdict mode */
- static void test_sockmap_strp_verdict(int family, int sotype)
- {
-@@ -422,6 +505,28 @@ static void test_sockmap_strp_verdict(int family, int sotype)
- 			  "partial received data does not match the sent data"))
- 		goto out_close;
- 
-+	/* a redirect to an empty slot is SK_DROP, the next one must pass */
-+	err = bpf_map_delete_elem(map, &one);
-+	if (!ASSERT_OK(err, "bpf_map_delete_elem(p1)"))
-+		goto out_close;
-+
-+	sent = xsend(c0, packet, STRP_PKT_FULL_LEN, 0);
-+	if (!ASSERT_EQ(sent, STRP_PKT_FULL_LEN, "dropped xsend(c0)"))
-+		goto out_close;
-+
-+	err = bpf_map_update_elem(map, &one, &p1, BPF_NOEXIST);
-+	if (!ASSERT_OK(err, "bpf_map_update_elem(p1) again"))
-+		goto out_close;
-+
-+	sent = xsend(c0, packet, STRP_PKT_FULL_LEN, 0);
-+	if (!ASSERT_EQ(sent, STRP_PKT_FULL_LEN, "xsend(c0) after drop"))
-+		goto out_close;
-+
-+	recvd = recv_timeout(c1, rcv, sizeof(rcv), MSG_DONTWAIT,
-+			     IO_TIMEOUT_SEC);
-+	if (!ASSERT_EQ(recvd, STRP_PKT_FULL_LEN, "recv_timeout(c1) after drop"))
-+		goto out_close;
-+
- out_close:
- 	close(c0);
- 	close(c1);
-@@ -470,6 +575,10 @@ void test_sockmap_strp(void)
- 		test_sockmap_strp_pass(AF_INET, SOCK_STREAM, true);
- 	if (test__start_subtest("sockmap strp tcp v6 pass fionread"))
- 		test_sockmap_strp_pass(AF_INET6, SOCK_STREAM, true);
-+	if (test__start_subtest("sockmap strp tcp pass unread"))
-+		test_sockmap_strp_pass_unread(AF_INET, SOCK_STREAM);
-+	if (test__start_subtest("sockmap strp tcp v6 pass unread"))
-+		test_sockmap_strp_pass_unread(AF_INET6, SOCK_STREAM);
- 	if (test__start_subtest("sockmap strp tcp verdict"))
- 		test_sockmap_strp_verdict(AF_INET, SOCK_STREAM);
- 	if (test__start_subtest("sockmap strp tcp v6 verdict"))
+ 	tmp = kzalloc_obj(*tmp, __GFP_NOWARN | GFP_KERNEL);
+ 	if (unlikely(!tmp))
+ 		return -ENOMEM;
 -- 
 2.43.0
 
