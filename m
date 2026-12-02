@@ -1,80 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221966;
-	b=oiCgk08bJJU0Br53EBHza3o61qUXTmaPjMD9uc4z2FC0SwTK/adAtL1ZHHY3WYDfwcbm
-	 KQzfNpA1HALB7oTBKJ3HWn4AiEHF/u9o+ZaGJBe/faVdx4tHdPN/kPaY6TlZZhhWq+pYc
-	 Xuse9RGlS9giUqD8OHAMTK6V52+ZdSNAoAwm6lKCPYiCgAgUKVTPjPhMz27iPnO1wMEnS
-	 buY21X9f6vCFa/rmOhdlOo3ASdhBLQg6W3C2mYpiwR54sJKvG1cpm45KxPSTaW2ihVctU
-	 yy559GNd20F8bBN/B4XvJDkGimf1rSYNHcXqLmKwg2DZQ/AI8CLzrZi14eGeP/6QlNw==
+	t=1796222037;
+	b=CjMbPAQp7RZZtyb2ov7JvyVtPqBwgwdcvdLVJ4VAaI3iY/9lT28ggAAiCAgd4BDTWE0p
+	 J4oVO4FX8FH55qE/bZkExK4VFUCeDbAGzT9c7h2rgeVF1yQ+bakr6WJy0uvE4h/EF/Fzw
+	 cxObRiEzP8/FNrqS/RTfaVg57MkRNomMCix9qEKJLcoIKgOCB6zWt/Em3URucP2Od2pBt
+	 hnb1nCmEUUB5GkccwBnVSPH4EQzicX92L4r3kKbBLOG/6WDXIlNAMbinxNxnhPeyIwn/E
+	 vwf41IBjZshY4sw8QxfJxGhNYJCveqBTDwOtB/oi51O3FfblSSmAg4RTzzSCndvhP7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221966;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=jJKVjJdfk0wPhSh6nGxz0njTeNSCMOi87B3Ek7fioQ8=;
-	b=pFVpkBVlYLgT6Z7k4A8/nSwXPuovWPXLAJOfXUnN7S+/0UkUt1mGIvShub25R33O5YX4
-	 JnUSRc8g85Pws8GQIG+FkaOtAaN0L1qSo7kokQjnJNxsbnf4DDXBbctBCCKGq/DqX/0WY
-	 A3bCFlTXCHQGlESNezbYkXnUnY4xJD4qLtFzgIqye4JDCxr0M6hoFEm37RotbuptPZ32o
-	 O3qplyZHdmUQ3/LuNRpJUnYeoVH8xlB+DX9jI7F58qlYz5Vn2v5B2ivixRNdzD2TjzrUC
-	 gGvGqNN8+2B4+GSWoUEqJA75esKuVKkM4AuruVCzQa4DIW1x36MLi0vGaiG4BxPJ48A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222037;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=dPrCKeZv+t0Zq8HqS7zUfd5poDAMZW705IssUAe/1Eg=;
+	b=AZ5a7zb6nCXEDz6nTuXBKXmwWwSKNWFWyBJTrlXeWy+SWRUltMFA47KZ6ZVDp8Movfkz
+	 UV/es+o3Lvectz/YcPVx4NAtSYU6UZMUA7mfJPQXkKnEG4gRubNALVnIJh9ZCCZU9DVht
+	 DQZ+K6f2YnECC0myWbLduB8LK9v1700JbsbnKBxPAC7gLTawbLmbNJ2l6ijjQTvhr2tX5
+	 pKbbZX0Ah0HZdH2FKKYMAoigL67KeprgP/4H4vrmt1kf8X2HyTLlysr5rb+jMVFPVPmlk
+	 oOJ0IuxGXa9UOmd/mXanede5d0mPwOSxmMefhenUFNZ2b5lY+H1qoH4uEOFp73kioLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KnL7nppT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V3MnZp54;
+	arc=none smtp.remote-ip=95.215.58.236
+Received: from mta1.migadu.com (out-236.mta1.migadu.com [95.215.58.236])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADFE9606A31A;
-	Wed,  2 Dec 2026 14:32:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B83C0606A32C
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 14:33:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B83C0606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KnL7nppT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D4B51F00893;
-	Wed,  2 Dec 2026 14:32:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221966;
-	bh=jJKVjJdfk0wPhSh6nGxz0njTeNSCMOi87B3Ek7fioQ8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KnL7nppTWRVmrBMX91le+nNYWqbux/U66ghtTgGERcwULYTZoYSM/OcrZwIraHYqQ
-	 vI04uN4adNpYKo0AOy25JLzpOubJX/5dtUfQ1gC9qrNRbt5i3u8Tvh2szu7ZSPHW2n
-	 AUpV2lOEYu8Hz17Djg214x9UKCNBRbL0Z6x+Vroua5MbU8GdiDebxe2wbQbQ5Bv6Zl
-	 SVsPUhR7AnJuy6Mcocwz9XK12wij1+mcm19wEBna9FosrMaPUL+anUlwwsTx+luGPD
-	 z06Nct5uoi+qsjoi/kOXaubDesGuh4SxI3axk7pBTTTCVmUufLlwgx3TtjdJEYzRwB
-	 dBqwAWQ1SZpQg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xYlNz-000000069WK-4665;
-	Wed, 02 Dec 2026 14:32:44 +0000
-Date: Wed, 02 Dec 2026 14:32:43 +0000
-Message-ID: <86a4mnycqc.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: oupton@kernel.org,
-	fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	yuzenghui@huawei.com,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	pbonzini@redhat.com,
-	seanjc@google.com,
-	shuah@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 4/4] KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
-In-Reply-To: <20261128011447.3588988-5-justin.he@arm.com>
-References: <20261128011447.3588988-1-justin.he@arm.com>
-	<20261128011447.3588988-5-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V3MnZp54
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=76NbjOFMsz8IpOZp+w2sJqovv6HbnfZPnQEkJE1sCiA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796222034; v=1; x=1796826834;
+ b=V3MnZp54JYPa4zmthrB7H0js72Qm5PhQypyeKOloa5FvLzZ7IYCTGWS7aALdx7Z3G2Ri3qFZ
+ uWVzUCqWs1J3lrErGdjH3iivLE+VZiKS/pLf2gUUwOF0qaFvXyEoLieLZ9I1lNJ0KUcxTbekj9L
+ SC4UFEuZzYLv8lTvSw/Bw318=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a7aad10249d3c19d;
+	Wed, 02 Dec 2026 14:33:54 +0000
+X-Mizu-Trace-ID: a7aad10249d3c19d
+X-Migadu-Flow: FLOW_OUT
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: bpf@vger.kernel.org
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Jakub Sitnicki <jakub@cloudflare.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Neal Cardwell <ncardwell@google.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Shuah Khan <shuah@kernel.org>,
+	Sechang Lim <rhkrqnwk98@gmail.com>,
+	Mattia Meleleo <mattia.meleleo@coralogix.com>,
+	Michal Luczaj <mhal@rbox.co>,
+	Zijian Zhang <zijianzhang@bytedance.com>,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf v3 0/9] fix misc sockmap issues
+Date: Wed,  2 Dec 2026 22:30:39 +0800
+Message-ID: <20261202143337.400831-1-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,159 +90,58 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sat, 28 Nov 2026 01:14:47 +0000,
-Jia He <justin.he@arm.com> wrote:
-> 
-> kvm_translate_vncr() refuses any PFN that isn't memory and injects an
-> SEA into the guest hypervisor. That is stricter than what the stage-2
-> fault path allows (kvm_s2_fault_pin_pfn()): a VM_PFNMAP or VM_MIXEDMAP
-> VMA whose host stage-1 attributes are cacheable is mapped cacheable at
-> stage-2 when FWB and DIC are present, and the guest can use such memory
-> as RAM (e.g. device memory that it onlines as a NUMA node). If the guest
-> then picks a page of that memory as the VNCR page of one of its own
-> guests, it takes an SEA as soon as it enters that guest.
-> 
-> For VM_PFNMAP and VM_MIXEDMAP VMAs, relax the check to match the stage-2
-> fault path, and remove the FIXME added by commit 4bd7dbe0b224 ("KVM:
-> arm64: nv: Inject SEA if guest VNCR isn't normal memory"). Look up the
-> VMA, and allow the PFN if the VMA is a cacheable VM_PFNMAP or
-> VM_MIXEDMAP one and the system supports cacheable PFNMAP at stage-2. No
-> linear mapping is required, because VNCR accesses use the EL2 fixmap and
-> require no cache maintenance.
-> 
-> Get the HVA with gfn_to_hva_memslot_prot(), as kvm_handle_guest_abort()
-> does. gfn_to_hva_memslot() returns KVM_HVA_ERR_RO_BAD for a read-only
-> memslot, and the VMA lookup would then fail. A VNCR page in a read-only
-> memslot is valid and is mapped read-only since commit 2684e02bac41
-> ("KVM: arm64: nv: Respect read-only PFN when mapping L1 VNCR").
-> 
-> mmu_invalidate_seq is sampled before the PFN is faulted in, so a VMA
-> change after the lookup is caught by the mmu_invalidate_retry() check
-> that follows, as for the PFN itself.
-> 
-> Tested on a host with FEAT_FGT, FWB and DIC, with an L1 whose whole RAM
-> is a cacheable PFNMAP (host RAM withheld with mem= and handed to the VMM
-> by a test driver with remap_pfn_range()) starting an L2 guest
-> hypervisor. Without the patch, L2 repeatedly takes an SEA at the same PC
-> and fails to boot. With the patch, L2 boots successfully.
-> 
-> The read-only case was tested on a Neoverse-N2 host. The guest
-> hypervisor's VNCR page is in a cacheable PFNMAP registered as a
-> read-only memslot, and a nested context reads VTTBR_EL2. When the HVA
-> is looked up with gfn_to_hva_memslot(), the guest hypervisor takes an
-> SEA. With this patch, the read returns the contents of the VNCR page.
+This series fixes misc issues in sockmap. Most of them are old.
 
-Same as for patch #1: these two paragraphs are better kept either in
-the cover letter. Keep the commit message on point.
+Patches 1-2 fix copied_seq when a strparser is attached and SK_PASS data
+is left unread, with a selftest. It was reported by Vega and comes from
+my earlier fix, commit 36b62df5683c ("bpf: Fix wrong copied_seq
+calculation").
 
->
-> Signed-off-by: Jia He <justin.he@arm.com>
-> ---
->  arch/arm64/include/asm/kvm_mmu.h |  2 ++
->  arch/arm64/kvm/mmu.c             |  2 +-
->  arch/arm64/kvm/nested.c          | 38 +++++++++++++++++++++++++++-----
->  3 files changed, 35 insertions(+), 7 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-> index 32392abf2e21..e59c6603b137 100644
-> --- a/arch/arm64/include/asm/kvm_mmu.h
-> +++ b/arch/arm64/include/asm/kvm_mmu.h
-> @@ -385,6 +385,8 @@ static inline void kvm_fault_unlock(struct kvm *kvm)
->  		read_unlock(&kvm->mmu_lock);
->  }
->  
-> +bool kvm_vma_is_cacheable(struct vm_area_struct *vma);
-> +
->  /*
->   * ARM64 KVM relies on a simple conversion from physaddr to a kernel
->   * virtual address (KVA) when it does cache maintenance as the CMO
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 1db10d8d6db7..cbd563ba4dd9 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -1639,7 +1639,7 @@ static bool kvm_vma_mte_allowed(struct vm_area_struct *vma)
->  	return vma->vm_flags & VM_MTE_ALLOWED;
->  }
->  
-> -static bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
-> +bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
->  {
->  	switch (FIELD_GET(PTE_ATTRINDX_MASK, pgprot_val(vma->vm_page_prot))) {
->  	case MT_NORMAL_NC:
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 523d71d4df13..d3b77ed53ef6 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -1553,6 +1553,37 @@ static u64 read_vncr_el2(struct kvm_vcpu *vcpu)
->  	return (u64)sign_extend64(__vcpu_sys_reg(vcpu, VNCR_EL2), 48);
->  }
->  
-> +/*
-> + * Allow a non-memory PFN only if it comes from a cacheable VM_PFNMAP or
-> + * VM_MIXEDMAP VMA and the system supports cacheable PFNMAP at stage-2. The
-> + * VMA is looked up after the PFN has been faulted in: the caller must check
-> + * mmu_invalidate_retry() against a sequence count sampled before the
-> + * fault-in.
-> + */
+Patch 3 is an old issue I ran into while reading the code:
 
-This applies to normal mapping as well, doesn't it? We already have
-the non-gmem path doing VMA lookups, so this seems rather superfluous.
-Unless this is covering something else?
+  03  an ingress redirect queues an empty sk_msg
 
-> +static bool vncr_pfn_is_cacheable(struct kvm_memory_slot *memslot, gfn_t gfn,
-> +				  kvm_pfn_t pfn)
-> +{
-> +	struct vm_area_struct *vma;
-> +	unsigned long hva;
-> +	bool ret = false;
-> +
-> +	if (pfn_is_map_memory(pfn))
-> +		return true;
-> +
-> +	if (!kvm_supports_cacheable_pfnmap())
-> +		return false;
-> +
-> +	hva = gfn_to_hva_memslot_prot(memslot, gfn, NULL);
-> +
-> +	mmap_read_lock(current->mm);
-> +	vma = vma_lookup(current->mm, hva);
-> +	if (vma && (vma->vm_flags & (VM_PFNMAP | VM_MIXEDMAP)))
-> +		ret = kvm_vma_is_cacheable(vma);
-> +	mmap_read_unlock(current->mm);
-> +
-> +	return ret;
-> +}
-> +
->  static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
->  {
->  	struct kvm_memory_slot *memslot;
-> @@ -1625,12 +1656,7 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
->  		writable = !(memslot->flags & KVM_MEM_READONLY);
->  	}
->  
-> -	/*
-> -	 * FIXME: This check is too restrictive as KVM allows cacheable memory
-> -	 * attributes for PFNMAP VMAs that have cacheable attributes in host
-> -	 * stage-1.
-> -	 */
-> -	if (!pfn_is_map_memory(pfn)) {
-> +	if (!vncr_pfn_is_cacheable(memslot, gfn, pfn)) {
->  		kvm_release_faultin_page(vcpu->kvm, page, true, false);
->  		fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
->  		return -EINVAL;
+The rest (patches 4-9) are the old issues that came up in the
+review of Alexei's sockmap series [1]. They are not from that series, so
+they were left for a follow-up.
 
-Otherwise looks OK to me.
+Patch 04 makes a second concurrent sender wait on a mutex like TLS
+does, and patch 05 rejects connect() after a disconnect with
+-EOPNOTSUPP. Both change what user space sees, see the commit messages
+for why.
 
-Thanks,
+[1] https://lore.kernel.org/bpf/20261102072112.4160195-1-alexei.starovoitov@gmail.com/
 
-	M.
+
+
+v2 -> v3: rebase bpf tree
+
+Jiayuan Chen (9):
+  bpf, sockmap: Fix copied_seq updates with strparser
+  selftests/bpf: Add test for unread SK_PASS data with strparser
+  bpf, sockmap: Fix empty sk_msg queued by ingress redirect
+  bpf, sockmap: Fix concurrent senders on one psock
+  bpf, sockmap: Fix reconnect with a psock by rejecting connect
+  bpf, sockmap: Fix socket lock taken on a child before accept()
+  bpf, sockmap: Fix apply_bytes when a redirect sends only a part
+  selftests/bpf: Fix errno expected by the wait send mem test of
+    test_sockmap
+  selftests/bpf: Add test for apply_bytes when a redirect sends a part
+
+ include/linux/skmsg.h                         |   1 +
+ net/core/skmsg.c                              |  28 +++-
+ net/core/sock_map.c                           |  27 +++-
+ net/ipv4/tcp_bpf.c                            |  92 ++++++++++---
+ .../selftests/bpf/prog_tests/sockmap_basic.c  | 126 ++++++++++++++++++
+ .../selftests/bpf/prog_tests/sockmap_strp.c   | 109 +++++++++++++++
+ .../bpf/progs/test_sockmap_msg_apply.c        |  46 +++++++
+ tools/testing/selftests/bpf/test_sockmap.c    |   3 +-
+ 8 files changed, 406 insertions(+), 26 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/progs/test_sockmap_msg_apply.c
 
 -- 
-Without deviation from the norm, progress is not possible.
+2.43.0
+
