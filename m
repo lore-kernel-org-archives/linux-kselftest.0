@@ -1,71 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.143.172.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232743;
-	b=IioRbUdjriQqoqTUMop9SrL31fXRb/Be6nYNHgizQXOmej1Ag69aaRcwqka6YcpLnUyB
-	 BeAajXGRlYK4DRVOMaj+gebc3Gr8cZmcWgELF99pN42OJrmdL+kDThun5QwVZIAkgHtYK
-	 s2X+cObmiLcEudaBbu1FE1Uys8lYljjQYTLL8LtLSwN9obt8Lb82UKaWKOftDyEFAsgc8
-	 hwcx/GoQ1Hxn9w74GCHi5r2ziuUqyjzFGQec9xz0gn+uLEf+t230VkHvWB3vOjcqOvP7G
-	 kGcUbNB46Nc6CKtzVB9mOfmTKjqFuZoFpNHgRbf1w/y07lhRide365r9Iqp9si37xgA==
+	t=1796233072;
+	b=QLF/oZtTM0Jg8qhnLLWmlQjq3UGwZVzdwxrP3tarX1DcbAPjk9rIS8YtbHdT5fGmp0SG
+	 g/4a5XwGjOlEJ89lGUPga2SWo3vzSnOQiCm8vhuRqTEX6Cl7cC/9EJ2pJHVC4llBMRMxY
+	 V1l7oKlGai82DaIT4HrwN6BO7INUj6ajpEvos2PG+OncNOJLN1xvHOoszX4XaWp13cjti
+	 KI+xok9YISHcyhXBsT8iLOeAKP2XItHhWMKZ3Ihz6fk41QBPxJ+vkNKd1e547aRdQTtqc
+	 MpttBDaTTP9vRhWryTS55eTvcJAe8nF6yqMeYWM8oa2nRBGEVYQdY4A8ZEf7LhCP+bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232743;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Bar:X-Rspamd-Report:X-Rspamd-Score:
-	 DKIM-Signature;
-	bh=DmerrrLC0N2PG6/O+dZcITqqYmuMw0y+I03Ph3SvPw4=;
-	b=dKSNlH979EtS6Mk+/GN+AvPXAP6wBPCqdKuiDoiSatBnqerSsBfOR27TSQJJybBPSbgi
-	 BngLbldVtpi0bUtuT+6nIkIS1UZuHv1eXHmUO97LAbKevjeB0QYz2ODC+JLtrTbRQO1vK
-	 uqNPmwwSGvz2rd93zPJ0PZ9PtkG5duBrU7T/Fd0pddXTLHRhyavYPT9dADMh+X3C8LVfo
-	 sfTVKgQFRZ4XCk8I92cYQ4SA52mVek/di5mdsaM7c+HzVVOoBHlgHefTtGbwk0PhPh2o6
-	 hQRDCJKma/7GK4B8flFS4NykupUm4AAvCR3WNAXw1QhZHyci1etlt8bmYMCpxERlF6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233072;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fFL1O6KUVbehrm1jQC7N/adLY83cbOPMdoxSDqhlq1Y=;
+	b=KiloOd8sghR+qVm/IxodEPcVegX8X/wh8uOmCGC5qCCzih/TJKWVdrbMC0mJd3BGmwdl
+	 FDLdvHsB5oE+gLb9ruuyB7KSL0nEnaK1nckR6j97lowdnOG/hU5xIgLh7WwqiotImFKY2
+	 c/bhc1xeZckTnxKTHrkEERfiYaEz43NbTn3VAcjYmxovOm2+QDddcyY6clTpz1RBtda3k
+	 dJhSYwepiq3ded7CoDB+jykimFkwIRLaiT2SPh3u5Zx2sDr0lTy6pIOdVhpvxC3AW8gpe
+	 HnPf7skGnCI7vSEgR1uj35WfAMChAq2l6/A4yApbj+wwnP0424YR8iNiGsT24RfM9kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lausen.nl;
-	spf=pass smtp.mailfrom=lausen.nl;
-	dkim=pass header.d=lausen.nl header.i=@lausen.nl header.a=rsa-sha256 header.s=uberspace header.b=j6e+PM6h;
-	arc=none smtp.remote-ip=95.143.172.20
-Received: from mailgate01.uberspace.is (mailgate01.uberspace.is [95.143.172.20])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=VwxSFcXR;
+	arc=none smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42007606A32C
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 17:32:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42007606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lausen.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lausen.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A517F606A322
+	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 17:37:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A517F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=lausen.nl header.i=@lausen.nl header.a=rsa-sha256 header.s=uberspace header.b=j6e+PM6h
-Received: from devico.uberspace.de (devico.uberspace.de [185.26.156.185])
-	by mailgate01.uberspace.is (Postfix) with ESMTPS id A13E2610BB
-	for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 18:32:14 +0100 (CET)
-Received: (qmail 20704 invoked by uid 990); 2 Dec 2026 17:32:14 -0000
-Authentication-Results: devico.uberspace.de;
-	auth=pass (plain)
-Received: from unknown (HELO unknown) (::1)
-	by devico.uberspace.de (Haraka/3.1.1) with ESMTPSA; Wed, 02 Dec 2026 18:32:14 +0100
-From: Leonard Lausen <leonard@lausen.nl>
-To: netdev@vger.kernel.org
-Cc: leonard@lausen.nl,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	Shuah Khan <shuah@kernel.org>,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next 2/2] selftests: netfilter: cover IPv6 prefix suppression with a PMTU exception
-Date: Wed,  2 Dec 2026 17:30:22 +0000
-Message-ID: <20261202173023.17220-3-leonard@lausen.nl>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261202173023.17220-1-leonard@lausen.nl>
-References: <20261202173023.17220-1-leonard@lausen.nl>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=VwxSFcXR
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-847ac7ccd85so7442065a34.3
+        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 09:37:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1796233069; x=1796837869; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fFL1O6KUVbehrm1jQC7N/adLY83cbOPMdoxSDqhlq1Y=;
+        b=VwxSFcXRc7QiivAHeYTmkESO8e98AWG35c6iBUgwKCkxmbSFIrEnWacZOu1Y4B36hW
+         eSv3om0RgVjzSP7mgIz6vTQB5QXy4qVOKhSROrGUYKTs9v5vrd8ogu2DB+Dwy9wMwWat
+         Brj6+pTyqQjp6eBr5JNdeznSmSKZ3n7zdYD5M=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796233069; x=1796837869;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fFL1O6KUVbehrm1jQC7N/adLY83cbOPMdoxSDqhlq1Y=;
+        b=NssA9xNQrI1o0r4gxYAhcWkTkr1c5SWW9iZ4dGmne+mm7OSni/W3Qd0kJr2OdECV5r
+         cFRGBwkTq4pfGG0fsda2h6SG/PDCfVfbdVpjMRteQ970sPzb43XJ4zwDgQAbQoYgf2Eg
+         a4lDlXghZfa/zJx7u8LUrrnVo3/6RSjdIG4OVXOsTq5/5UYj9uFQXUjYEmjsQ5LnE2bq
+         BTHGHF6ZimUdYft+oFr3c9J5G40HN19Su0KNKKXRHFKc1GtGozVVNFFvy+thKuPgsasV
+         bt4cYQJPNQ/8zjQgcWsqvscvAZz7l713pQ+bjeXHCIseMP+3W/GKXnSRCb9B7vCyfkCH
+         d3Ug==
+X-Forwarded-Encrypted: i=1; AL+hErFxvaRX9WC5iFK3+t0NtM+kiAuvbzWvIkVJi5MslgOBxzccdbI028nH9BcnkgE4JP2oddHlgOBWrC9E6L+dNn8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8p/dPfjvA8rbYPrjU1YnUkNuuM6xA09uldD/jI2u30Y35iPzII
+	+ByKKaaaDD/yHy/Az87D3ytqiCAMhc+LlGhIVXFg16+Ma8nQ5BBHfNKStWuvxf6ZEw4=
+X-Gm-Gg: AZFdTZeSI25f42UcG8j8J3Z3dLC+gxatkHJojbcxV9PMwNnYsjVV3JM8DdGkEia2TuZ
+	+cmDE9XEf6m5wzRRpKGnskMXfLg25RsMj/j5zv5fiuXC95YY+up8uWBq4FAd9vgcSGoyEeKYHWm
+	6A27LAN3oLMOc+4MwdqJEbfQxtEPg0oBPoSrrHD49mkl83tr5QPEk9Wkdv9Ghv0p3yrastPmDNH
+	cfN7T3yAZmBU8sUik9DKq/PEgXnL/tJHIT67i8bPd3UpRLk5Vmdpn0thji9JrscpmTDArrcE9ON
+	km7ktfbhOI6Z+5kAe+uGUorXexH9MLN5QuI9n13Ps+QGP7cuA1rjaauFlWXUCbXCpIXKbBKfd/w
+	i13nDnaa3ELEKP439joN78SOK7WUCr+TLeekKfKzAs8IbxpU8nF/nlzAiLeCJQKC2/6+uXkEzhd
+	Jo5KrRWvttI8fQMO2tnqb+0dYaV7EBxvmyTeXqDMW7ggURqP6C2Fz+qJXVypMqY3AM4XrgN18AD
+	+rWoefnzdeeDbG2AY18H3C7/H73M7XZ/9wDQwxYc6OTudvqQRgEpGFq/2/JeZmoamAFO83Zv5Ph
+	AhqKiJM419L8wrZg3SDJHoxOyCQPUp2tbFoaClw=
+X-Received: by 2002:a05:6830:2309:b0:7f6:ec23:7956 with SMTP id 46e09a7af769-863152f7039mr44215653a34.2.1796233069627;
+        Wed, 02 Dec 2026 09:37:49 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86316910337sm28533173a34.23.2026.12.02.09.37.44
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 09:37:49 -0800 (PST)
+Message-ID: <7f316b69-1910-4ec6-87df-0be4db05e362@linuxfoundation.org>
+Date: Wed, 2 Dec 2026 10:37:33 -0700
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -75,82 +89,44 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Bar: -----
-X-Rspamd-Report: REPLY(-4) BAYES_HAM(-2.999999) MID_CONTAINS_FROM(1) MIME_GOOD(-0.1) R_MISSING_CHARSET(0.5)
-X-Rspamd-Score: -5.599999
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=lausen.nl; s=uberspace;
-	h=from:to:cc:subject:date;
-	bh=x8bm/fPaBX3yCPqU8Bj16u8dF3tAscTDs+7C6bRDjVQ=;
-	b=j6e+PM6huq24471XkgSjsL/WGHNarZvZ0rZCb/nSUqihLwtneTVhAdFn36+B4nzKVgj7v3AV0E
-	wESjQvVRQRvhllB2GU8cViz9gvT1db6aD04ZpoUSNNM/3UF+Atyt2Ywusx7UCqAuHK/C7LUhzsgW
-	nZSaWXbecTG96DE9B6KFJdhiC7iVZTdDIs4FDLe/IICp7VBCNqp25t7DWXjNeGf+70nmSJjGfc2y
-	1gIZm2my+0cMf5Yz4ALJ4Knfw6JfuQDsFLf3UP4oBvpnrn9olSs8/E2wRZgmh95njx4a7Ykhx0VT
-	MDzIk2VpzLozJz8+fVx7krZIO1f/1RYxdnKXipsiMdgTKplkwt8mPhHuqplBCCDe057YdtFsqfFF
-	CWVO6PyWXU0oszqtcR2d9YBWBI0EGkb4bQ/hX2Wo32l81k9PY3tz4/5Opug7K5nCqlmLTE14/1Zk
-	CRLIyrcs+F0ZZeLJK7IStyaxLAFPp18QSTSHUK4YHJDe+PJn2/Cw7GnFK4JQSwAfssrfapnjoicW
-	SvjOFAwVgu+W0WEoC4rLfszXxyMJRvIh1Lw24a/f8k2ZTDl1QAZF0ZRGK9nBwiYVaX959hOj8UO6
-	TxcjQGtSFsEBY6nj0if+UGsTS5obrWPi6vERxL5QIrABqv3XU/WpqfvMzaXfisXHAv75YMlo2EC/
-	A=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] selftests/ftrace: Remove non-existent CONFIG_RESERVE_MEM
+ from config
+To: Steven Rostedt <rostedt@goodmis.org>,
+ "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Shuah Khan <shuah@kernel.org>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>
+References: <179547315291.329986.16935545207857031949.stgit@devnote2>
+ <20261124091833.3c3d705d@gandalf.local.home>
+Content-Language: en-US
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <20261124091833.3c3d705d@gandalf.local.home>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Create a PMTU exception for the first table's default route using the
-existing peer namespace and an MTU-1280 route. Temporarily bypass
-suppression while sending an oversized echo request, and require an
-ordinary route lookup to show the resulting MTU before removing the
-bypass rule.
+On 11/24/26 07:18, Steven Rostedt wrote:
+> On Tue, 24 Nov 2026 07:32:32 +0900
+> "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+> 
+>> From: Masami Hiramatsu <mhiramat@kernel.org>
+>>
+>> CONFIG_RESERVE_MEM does NEVER exist in Kconfig. The reserve_mem= boot
+>> parameter and reserve_mem_find_by_name() are built unconditionally in
+>> mm/memblock.c, and persistent ring buffer instances via trace_instance=
+>> do not require a separate Kconfig option either.
+>>
+>> Remove the non-existent CONFIG_RESERVE_MEM=y entry from the ftrace
+>> selftest config fragment and the boottime test README.
+>>
+>> Fixes: e666e6528359 ("selftests/ftrace: Add generic boot tracing test framework")
+>> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> 
+> Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
+> 
+Masami, are you taking this through your tree or do you want me to
+pick this up?
 
-Reuse test_fib_suppress() to check that both nftables and an ordinary
-route lookup then select the later table. On the pre-fix kernel, this
-new case fails while the other six suppression checks pass.
-
-Signed-off-by: Leonard Lausen <leonard@lausen.nl>
----
-This adds the PMTU case deferred from the earlier series, using the
-suppression helper and six checks already merged in a0bf14e17fb2.
-
- .../selftests/net/netfilter/nft_fib.sh        | 21 ++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
-
-diff --git a/tools/testing/selftests/net/netfilter/nft_fib.sh b/tools/testing/selftests/net/netfilter/nft_fib.sh
-index 25e13197f057..175bdfa825c9 100755
---- a/tools/testing/selftests/net/netfilter/nft_fib.sh
-+++ b/tools/testing/selftests/net/netfilter/nft_fib.sh
-@@ -893,7 +893,8 @@ ip netns exec "$nsrouter" nft delete table ip6 filter
- # The router's logging RPF rules have already been removed here.
- if ip -net "$nsrouter" -6 rule add pref 100 to dead:1::99 table 128 \
- 	suppress_prefixlength 0; then
--	ip -net "$nsrouter" -6 route add table 128 default dev veth1 || exit 1
-+	ip -net "$nsrouter" -6 route add table 128 default \
-+		via dead:2::99 dev veth1 || exit 1
- 	ip -net "$nsrouter" -6 route add table 129 dead:1::/64 \
- 		dev veth0 || exit 1
- 	ip -net "$nsrouter" -6 rule add pref 101 to dead:1::99 \
-@@ -907,6 +908,24 @@ if ip -net "$nsrouter" -6 rule add pref 100 to dead:1::99 table 128 \
- 	ip -net "$nsrouter" -6 route del table 128 dead:1::/64 \
- 		dev veth1 || exit 1
- 
-+	# Seed a PMTU exception while bypassing suppression of its parent route.
-+	ip -net "$ns2" -6 route add dead:1::99/128 via dead:2::1 \
-+		dev eth0 mtu 1280 || exit 1
-+	ip netns exec "$ns2" sysctl -qw net.ipv6.conf.all.forwarding=1
-+	ip -net "$nsrouter" -6 rule add pref 99 to dead:1::99 \
-+		table 128 || exit 1
-+	ip netns exec "$nsrouter" ping -6 -I dead:2::1 -M do -s 1400 -c 1 -W 1 \
-+		dead:1::99 > /dev/null 2>&1
-+	if ! ip -net "$nsrouter" -6 route get dead:1::99 from dead:1::1 |
-+		grep -q 'mtu 1280'; then
-+		echo "FAIL: could not create PMTU exception"
-+		exit 1
-+	fi
-+	ip -net "$nsrouter" -6 rule del pref 99
-+	test_fib_suppress "suppress cached default route" veth0 || ret=1
-+	ip -net "$ns2" -6 route del dead:1::99/128
-+	ip netns exec "$ns2" sysctl -qw net.ipv6.conf.all.forwarding=0
-+
- 	for type in blackhole unreachable prohibit; do
- 		ip -net "$nsrouter" -6 route replace "$type" default \
- 			table 128 || exit 1
--- 
-2.55.0
-
+thanks,
+-- Shuah
