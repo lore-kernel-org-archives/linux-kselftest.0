@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796197188;
-	b=c6Xzbq2NDHpNew81R/ovVGQqcE1Q6TzBuHct64RkZ27lOC4V5XjLVvawixd29VtsBZhy
-	 eUhIX5GtnEzliIRWT0+LTnawhBFu4neTEPnxercyGyJmaJYmSy6mbORKELkE5brD5o4Cp
-	 t1ZiJL+6Yd8605ljXzFZxvTXumo7xN1qz1bpARJ7APdhVgjBnbcyL4mXMY07Ysgr4UmH7
-	 Wxzohi8BeBopSq7EM5gMelhVLC6D5WXQ0rUzv5xVK+IzXJueVb+J5jj84FDvgloFjOokp
-	 NCZsqKtt+QFYoMtJtdw4SnJYmwQsDFVOg+ppnyVUwpS2Ag/+o/1p9EejBS/oh7Hl/Pg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796197188;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=YaP6G1+l3Wyzejwfo+Dx2u11Bj0+14gJr3xLW90st9o=;
-	b=qt52Q4Nd/j0jwKZgfvVMgBjl1gJKRH8FdjF0F+CbXM3qYhUrBeKPzFiQGC1+NSzdlQ7n
-	 kNLeCcObDH6TEozvhv2Y9RmTjktj6O+XW5QJQOBueyfWS6K1l+wJy4YmuyftuhG44kWnJ
-	 FWqJy9dbKgnBFelc0JIaOxU+Scg7XZLz+II/BpEwQhz0/uJVi5qVcxo5Crr+5RKyZYeAF
-	 rFWaXkHI1hEx2Fk+JbpQbeKBIQ95pV+fMoPMxFGUJgw23nuwBonZEehMX+sx82hzCnhg7
-	 sxL9Jlm3o4nB2pGi+DlShlL8pX73+s4dZEnKaEsPPziiNG8zaZg+8cMcLgI1OSl8e1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=purestorage.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=QJ66gBiE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796198692;
+	b=YugVBaALpNe6BwiIhAmq7PtSRrsrMC2/+4aVuVQUnHCQPuWE+d39uD4MCV76RvaE/9XO
+	 rNTalT1lIqI+r1tgD1YPEcQT3AFQ8C+1NeitdvPFzfNzHDXENe8SZIoMA8JB100Dl1o1P
+	 YVgsw0UIQ//DV72WLscI1F4FpgpC4iQdYJOxN0swCbePRX2+A0JrNatNlpay/UhKl0TmY
+	 czSH8fvSBH7eGuvKmHDfyonOmAxmjn+nqFb6cmi1QIAGtkkPLUe1+hSuqHVi4bUnGkzJ8
+	 hKdUfGw4kzGHo+WdZmGe4KYsY8RAO9SEnFmtjrQBXc13vLaIDuU7WH+wD0R7pleEYHQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198692;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ea2LoXeSXdmN2RyDSyiFmQkCPec/utamPR3/dtP3xCM=;
+	b=YLubzS/Tx9K1/y8pvPWDVvxlb9V2gGgic8+6KHdYPUFBDNQzM94ZVkvMCifqlpH2Mzcj
+	 FVRQMCwq1+tQn9tnqrN1wbNuiIsNyX1k6KKsV6mmx5iwShytBhz9ZDWQSXBiAIKwUQq5P
+	 FVrb+8jp1xx6yZe2lRcTXB4CcmX6vvi6R7e/TulEcHl5APq+cKUkfQODB3+ylbxIn/wlu
+	 3WNYc5ViEpQ3nUuB/1/w85yg9OkkjDDTyHZgJwr7H9sv0q5FN33u+vgirh2WOiux7WcMb
+	 ons+o6keg9QhEz7kxzqaVv9S8GDewLN1R6hHDDjg3a4n39SZOspi8ysqYOFOTYB/PJg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="T9Qj/hpR";
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25AE606A32D
-	for <linux-kselftest@vger.kernel.org>; Wed,  2 Dec 2026 07:39:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C25AE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8EA9606A31A;
+	Wed,  2 Dec 2026 08:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8EA9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=QJ66gBiE
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-8628519366eso1217473a34.3
-        for <linux-kselftest@vger.kernel.org>; Tue, 01 Dec 2026 23:39:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796197186; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TF/EuNwmFVLNC9tWDReBtGy6gNCRsJuU/iF+TXu5O2gbkSWVYaTp+WNM/r8JQbyxbn
-         NBO1L3ss9HVJ6BhyBPIEL2KIOGeH1dS8y9bPoV10p5Y3M+/vGQxlFiAYEcyJsJaIXlAa
-         A+ocyp0QMIJZSiHx6Ttp+zogXGaQJ5+D2OO1PBrHvDSrONw8Sb1qIOlrMynr21RDbd1x
-         paQgZNY//SIiwoGUXpziEMg/ROIVi9vTvC6JSYOAA4rJarnfy/kuR1/q4XZNfwRQxw4X
-         NkhIn3/LY7BT6fXAhM1Kt+KSzutyYYSbRYaJIJr2ajyOYp4XedkaMNu/p/BJ4Be9jh32
-         uZRQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=YaP6G1+l3Wyzejwfo+Dx2u11Bj0+14gJr3xLW90st9o=;
-        fh=XeAWTnJvfUZ9vO6ZPqvikuAHfXAOuBVz6kL6qaRHsr0=;
-        b=JkVKd2f4LYHbSOXsLqkD7dic63ZMuEEGasCtnJsONx1PZcD0wT+Mmiw91RTb15vdeM
-         HHUhpGuUD7e6fmmT3jkgHgTHNw1c5hhNuwVjSdnJMcCyaxqbolOCrfZkZsnOwYMZIBQv
-         euaVT2OqLwGPyoXx6ZHI8dCnWCXPAz4AR8OXQCsUM/lr6vf0aYBaERSQ0fle+tqCnC4n
-         dlSCqBysa3RqjWWgazPXw3DLZI6Ao7HLVpXee1FSTai3EUVLKwbaFpZfJr1FbdYuBT+E
-         LfTWf7GmKAqZEcX/EubJEGofUtxkRhZmw+4V5itKjhjYteetYhkUWDaTKi3QxoH9OoWY
-         cTOQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T9Qj/hpR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1796197186; x=1796801986; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YaP6G1+l3Wyzejwfo+Dx2u11Bj0+14gJr3xLW90st9o=;
-        b=QJ66gBiErqbg2pCBfxSvkQ1RTwhs1w/AGJT7zwuglIr+/9laWONiXCMw5FuhmJRwJ5
-         qZ4Ib4QkObzOdmLyjNdzz4/ikuHhRqXPNOxMatXy14h4+3CUb0rp6Wf1qU1FT91rAEL9
-         OnjTrduuIR8xSf/FM7xvdBC6OIxY/RxCM/uLqzUTJo5oJuwANmTEaNe+C538G0b5f2Ev
-         tPDur3o3FJwUqigRAXxLRrY6IALwZIjmjjvq620fFVBnl2NwHfa01mk+buePfbR0SDnd
-         9OI1qKdfQeU5ida2Kzv+lprDPC9+w61jf4DGRf52H3X/Etnzbj+9DVRs2tm8eIQ8gI2W
-         Xm5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796197186; x=1796801986;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YaP6G1+l3Wyzejwfo+Dx2u11Bj0+14gJr3xLW90st9o=;
-        b=R5euuLU2csw2k1HPvluz4+KL6VIoZcjd0yJWoDel/8149uOYpkczd1zlE8F/NCbiLR
-         r5Q+YsxM82aT6Aec/FrjiW9RIwbGH/8o/lXBG9WBQfVOL8YBYiiuVYjS7uA+ek9MIMh5
-         tOMbJlNrwGQpwynnciTCso/bGubnzcV4bqLlVKDZsCFxDa9Iit0AUkPCCDsDTQTL3wIZ
-         tj/LUts9StzBpmL6kKmDhECQyLRazM1Bu4+eOMtTXs3Tp7Gk33FJUg0/IYCtXRqa3/UJ
-         cu+g3Tbh7pm76oX96T20qHJuqzMGEWwpjvexAF1NK6RcDUOz8fkO4kIJRyteeml71RfC
-         To0w==
-X-Forwarded-Encrypted: i=1; AL+hErGStDG/WBQNT2AaBkFCg5edCmDsEkYnu5Od5B8RmdBUv+zkcm6auPZ2g8Irt9R+Rw+saDNl3RCigVJR6C23msk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rgs028jeLyG0FZKqS85jGTzS3LpHAlUyP+jqQ1qxMD2SODwS3
-	FPDIv9yOpVirxBb/NPJOXoDwxNSHOAO2D/mvCD41OjUwA6d8hS+OrOgCP1OWuipCrUuyQwvBCAY
-	n4NH43haEFYe2ZHTzuv5/uUD1XgDUiL1NhhDOcbYz7g==
-X-Gm-Gg: AZFdTZfAHn6ZxjKP7lFU1wd+mhjsrbYISp2iOhi9PlVfuLmtpZ5ujWBrQKleUSPD3oJ
-	sbL4sgKqfKWeCo13Y3UG181MbQftstPvKRqFVQvfI5u15+bo62DJ5RAnpbXQeXQIxMHUTx5cQzw
-	mRnW8GWFrMVXIOcL7uXtu5CFhfE5jVeZzQVi3AXNAAwo/cGN8acLLoTkLLseRM0mygQzL3xgxL/
-	A7hOpdGQUT/hU/BENl/Ph5wYRFPsFnpWYwnu3RU2I4EbpVq5H54+m+0ErTrI0XUB6wywg+IaR03
-	igWFlhDbkmG9VWDEbSOQSIXySEJtLT9fgOCKIj2MvicoxSPQ7E1lUXaoVF84MZf/tpku2IEJ518
-	ULk5sRlB34rvIKHVuJKSJV+AtylteeXOuT71k
-X-Received: by 2002:a05:6808:1a0f:b0:4b5:7883:34fe with SMTP id
- 5614622812f47-57a09b162dbmr55696739b6e.5.1796197186488; Tue, 01 Dec 2026
- 23:39:46 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796198692; x=1827734692;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=ea2LoXeSXdmN2RyDSyiFmQkCPec/utamPR3/dtP3xCM=;
+  b=T9Qj/hpRWq+AzVktWwJifKePClpzZM5Xx9Ihi+mS4NLhQJnL/oeNVadb
+   /tsI8k61oF/xazf6L2pv9XwaZUzRnuuxe6+6WMO247qYD9+5Ba8sBjgwx
+   i11vFMaMhqt3uPU0yfDLI5l5QyQ5WL72jpuFpCnlc+aQlTJYbfnrAb6q8
+   EuKGlXjq5aYoj327MGAsUcr2WDySg9wzrYYX0oLgbKLJ9Z+9nFX9Shkek
+   ZgWxpHPcTFD5EDlOd+d/dNbqLA2kDoo+WtvTQ7TbrivmOrbq3HgBeSS0Q
+   u2LbsTTASVJqhBpwmI/h5PU6AMahIhyrysBHkvCfvAYtFgg2iJu0Ow79e
+   g==;
+X-CSE-ConnectionGUID: lVizU5RyRKmurdgGRCSvKw==
+X-CSE-MsgGUID: WTXz9SDqRD+0rzJjjwzJEA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5211610"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5211610"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:04:42 -0800
+X-CSE-ConnectionGUID: KOF9zFFHQpe5xJyOSbyjBQ==
+X-CSE-MsgGUID: 1U/DmoJxTO6PYw3IJyjV+Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="15428623"
+Received: from sohilmeh.sc.intel.com ([172.25.103.65])
+  by fmviesa013.fm.intel.com with ESMTP; 02 Dec 2026 00:04:42 -0800
+From: Sohil Mehta <sohil.mehta@intel.com>
+To: kvm@vger.kernel.org
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Xin Li <xin@zytor.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Cooper <andrew.cooper3@citrix.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Nikunj A Dadhania <nikunj@amd.com>,
+	Shivansh Dhiman <shivansh.dhiman@amd.com>,
+	Neeraj Upadhyay <Neeraj.Upadhyay@amd.com>,
+	David Woodhouse <dwmw@amazon.co.uk>,
+	Chao Gao <chao.gao@intel.com>,
+	Binbin Wu <binbin.wu@linux.intel.com>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	"Chang S . Bae" <chang.seok.bae@intel.com>,
+	Sohil Mehta <sohil.mehta@intel.com>,
+	Yosry Ahmed <yosry@kernel.org>,
+	David Matlack <dmatlack@google.com>,
+	x86@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH 1/4] KVM: x86: Track the event type of a queued exception
+Date: Wed,  2 Dec 2026 00:02:21 -0800
+Message-ID: <20261202080224.4165883-2-sohil.mehta@intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202080224.4165883-1-sohil.mehta@intel.com>
+References: <20261202080224.4165883-1-sohil.mehta@intel.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,83 +104,244 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202072705.1288588-1-tom.leiming@gmail.com> <20261202072705.1288588-5-tom.leiming@gmail.com>
-In-Reply-To: <20261202072705.1288588-5-tom.leiming@gmail.com>
-From: Caleb Sander Mateos <csander@purestorage.com>
-Date: Tue, 1 Dec 2026 23:39:34 -0800
-X-Gm-Features: Aa3M54pChSOPo3wbDUPVevvL-ZIrYXOCq1VrhouXhHHZamBHxWblQ_OrPkZAG9U
-Message-ID: <CADUfDZr4M+24Jp94EhAnfN+dQd2YVEXOooGYhcaVhhz4rQwsRg@mail.gmail.com>
-Subject: Re: [PATCH v3 4/5] ublk: fail a short zone append
-To: Ming Lei <tom.leiming@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org, 
-	Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 1, 2026 at 11:27=E2=80=AFPM Ming Lei <tom.leiming@gmail.com> wr=
-ote:
->
-> A zone append that the server completes short is ended in full, so the
-> caller is told that the whole bio was written while its tail never was.
-> Requeueing the rest, as is done for a short write, doesn't work either:
-> the rest is sent as a new zone append and written again at the moved
-> write pointer.
->
-> blk_update_request() fails a partial zone append, but only if it is
-> given the short byte count. A zone append is ended by
-> blk_mq_end_request(), which always passes blk_rq_bytes(), so that check
-> never sees the short result.
->
-> Fail a short zone append with BLK_STS_IOERR.
->
-> Fixes: 29802d7ca33b ("ublk: enable zoned storage support")
-> Signed-off-by: Ming Lei <tom.leiming@gmail.com>
-> Reviewed-by: Caleb Sander Mateos <csander@purestorage.com>
-> ---
->  drivers/block/ublk_drv.c | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-> index 61da50dcc298..ce4a5fe67b34 100644
-> --- a/drivers/block/ublk_drv.c
-> +++ b/drivers/block/ublk_drv.c
-> @@ -1602,10 +1602,16 @@ static inline void __ublk_complete_rq(struct requ=
-est *req, struct ublk_io *io,
->          * - the reply of report zones (DRV_IN) can be shorter than the b=
-uffer,
->          *   and a requeued rest would rerun the report
->          * - a requeued rest of zone append would be appended again at a =
-moved
-> -        *   write pointer
-> +        *   write pointer, so fail a short one here: blk_update_request(=
-)
-> +        *   fails a partial zone append only if it is given the short by=
-te
-> +        *   count, but the request is ended in full from here
->          */
-> -       if (req_op(req) !=3D REQ_OP_READ && req_op(req) !=3D REQ_OP_WRITE=
-)
-> +       if (req_op(req) !=3D REQ_OP_READ && req_op(req) !=3D REQ_OP_WRITE=
-) {
-> +               if (req_op(req) =3D=3D REQ_OP_ZONE_APPEND &&
-> +                   (unsigned int)io->res < blk_rq_bytes(req))
+KVM derives the event type of an exception from its vector when it
+injects the exception. However, the vector can't tell an INT1 (ICEBP)
+from any other #DB. An INT1 raises a #DB that is a privileged software
+exception, while every other #DB is a hardware exception.
 
-This allows io->res > blk_rq_bytes(req), treating it silently as
-blk_rq_bytes(req). Could change the comparison to !=3D to reject it. I
-suppose that could break a ublk server passing a nonsense large
-io->res, but this patch already breaks ublk servers passing io->res =3D
-0, so I don't see a problem with making the validation a bit stricter.
+Add the event type to the queued exception, so that KVM can inject an
+INT1 as what it is. Derive it from the vector, except in
+__vmx_complete_interrupts(), where VMX requeues an exception whose
+delivery was interrupted. Take the type from the IDT-vectoring
+information there.
 
-Best,
-Caleb
+The event type isn't part of the vCPU events uAPI, so derive it from the
+vector when userspace sets an exception.
 
-> +                       res =3D BLK_STS_IOERR;
->                 goto exit;
-> +       }
->
->         /*
->          * Only a READ on a device without user copy, zero copy, auto buf=
-fer
-> --
-> 2.56.1
->
+No functional change intended.
+
+Signed-off-by: Sohil Mehta <sohil.mehta@intel.com>
+---
+ arch/x86/include/asm/kvm_host.h |  2 ++
+ arch/x86/kvm/svm/svm.c          |  2 +-
+ arch/x86/kvm/vmx/vmx.c          |  4 +++-
+ arch/x86/kvm/x86.c              | 32 ++++++++++++++++++++++----------
+ arch/x86/kvm/x86.h              | 12 +++++++++++-
+ 5 files changed, 39 insertions(+), 13 deletions(-)
+
+diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
+index 3efef3415f8e..0b8d854f4a2f 100644
+--- a/arch/x86/include/asm/kvm_host.h
++++ b/arch/x86/include/asm/kvm_host.h
+@@ -687,6 +687,8 @@ struct kvm_queued_exception {
+ 	u32 error_code;
+ 	unsigned long payload;
+ 	bool has_payload;
++	/* Architectural EVENT_TYPE_* */
++	u8 event_type;
+ };
+ 
+ /*
+diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+index 721dc5e7e13a..bd775f02bd49 100644
+--- a/arch/x86/kvm/svm/svm.c
++++ b/arch/x86/kvm/svm/svm.c
+@@ -4502,7 +4502,7 @@ static void svm_complete_interrupts(struct kvm_vcpu *vcpu)
+ 
+ 		kvm_requeue_exception(vcpu, vector,
+ 				      exitintinfo & SVM_EXITINTINFO_VALID_ERR,
+-				      error_code);
++				      error_code, kvm_exception_event_type(vector));
+ 		break;
+ 	}
+ 	case SVM_EXITINTINFO_TYPE_INTR:
+diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
+index 68fa251dda60..a6c0e8ccdfad 100644
+--- a/arch/x86/kvm/vmx/vmx.c
++++ b/arch/x86/kvm/vmx/vmx.c
+@@ -7189,6 +7189,8 @@ static void __vmx_complete_interrupts(struct kvm_vcpu *vcpu,
+ 		vcpu->arch.event_exit_inst_len = vmcs_read32(instr_len_field);
+ 		fallthrough;
+ 	case INTR_TYPE_HARD_EXCEPTION: {
++		/* VMX's INTR_TYPE_* are the architectural EVENT_TYPE_* << 8. */
++		u8 event_type = type >> 8;
+ 		u32 error_code = 0;
+ 
+ 		if (idt_vectoring_info & VECTORING_INFO_DELIVER_CODE_MASK)
+@@ -7196,7 +7198,7 @@ static void __vmx_complete_interrupts(struct kvm_vcpu *vcpu,
+ 
+ 		kvm_requeue_exception(vcpu, vector,
+ 				      idt_vectoring_info & VECTORING_INFO_DELIVER_CODE_MASK,
+-				      error_code);
++				      error_code, event_type);
+ 		break;
+ 	}
+ 	case INTR_TYPE_SOFT_INTR:
+diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
+index 2cd9ee316aad..c27813bde407 100644
+--- a/arch/x86/kvm/x86.c
++++ b/arch/x86/kvm/x86.c
+@@ -454,7 +454,8 @@ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_deliver_exception_payload);
+ 
+ static void kvm_queue_exception_vmexit(struct kvm_vcpu *vcpu, unsigned int vector,
+ 				       bool has_error_code, u32 error_code,
+-				       bool has_payload, unsigned long payload)
++				       bool has_payload, unsigned long payload,
++				       u8 event_type)
+ {
+ 	struct kvm_queued_exception *ex = &vcpu->arch.exception_vmexit;
+ 
+@@ -467,11 +468,13 @@ static void kvm_queue_exception_vmexit(struct kvm_vcpu *vcpu, unsigned int vecto
+ 	ex->error_code = error_code;
+ 	ex->has_payload = has_payload;
+ 	ex->payload = payload;
++	ex->event_type = event_type;
+ }
+ 
+ static void kvm_multiple_exception(struct kvm_vcpu *vcpu, unsigned int nr,
+ 				   bool has_error, u32 error_code,
+-				   bool has_payload, unsigned long payload)
++				   bool has_payload, unsigned long payload,
++				   u8 event_type)
+ {
+ 	u32 prev_nr;
+ 	int class1, class2;
+@@ -485,7 +488,7 @@ static void kvm_multiple_exception(struct kvm_vcpu *vcpu, unsigned int nr,
+ 	if (is_guest_mode(vcpu) &&
+ 	    kvm_nested_call(is_exception_vmexit)(vcpu, nr, error_code)) {
+ 		kvm_queue_exception_vmexit(vcpu, nr, has_error, error_code,
+-					   has_payload, payload);
++					   has_payload, payload, event_type);
+ 		return;
+ 	}
+ 
+@@ -499,6 +502,7 @@ static void kvm_multiple_exception(struct kvm_vcpu *vcpu, unsigned int nr,
+ 		vcpu->arch.exception.error_code = error_code;
+ 		vcpu->arch.exception.has_payload = has_payload;
+ 		vcpu->arch.exception.payload = payload;
++		vcpu->arch.exception.event_type = event_type;
+ 		return;
+ 	}
+ 
+@@ -531,7 +535,8 @@ static void kvm_multiple_exception(struct kvm_vcpu *vcpu, unsigned int nr,
+ 
+ void kvm_queue_exception(struct kvm_vcpu *vcpu, unsigned nr)
+ {
+-	kvm_multiple_exception(vcpu, nr, false, 0, false, 0);
++	kvm_multiple_exception(vcpu, nr, false, 0, false, 0,
++			       kvm_exception_event_type(nr));
+ }
+ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_queue_exception);
+ 
+@@ -539,18 +544,20 @@ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_queue_exception);
+ void kvm_queue_exception_p(struct kvm_vcpu *vcpu, unsigned nr,
+ 			   unsigned long payload)
+ {
+-	kvm_multiple_exception(vcpu, nr, false, 0, true, payload);
++	kvm_multiple_exception(vcpu, nr, false, 0, true, payload,
++			       kvm_exception_event_type(nr));
+ }
+ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_queue_exception_p);
+ 
+ static void kvm_queue_exception_e_p(struct kvm_vcpu *vcpu, unsigned nr,
+ 				    u32 error_code, unsigned long payload)
+ {
+-	kvm_multiple_exception(vcpu, nr, true, error_code, true, payload);
++	kvm_multiple_exception(vcpu, nr, true, error_code, true, payload,
++			       kvm_exception_event_type(nr));
+ }
+ 
+ void kvm_requeue_exception(struct kvm_vcpu *vcpu, unsigned int nr,
+-			   bool has_error_code, u32 error_code)
++			   bool has_error_code, u32 error_code, u8 event_type)
+ {
+ 
+ 	/*
+@@ -575,6 +582,7 @@ void kvm_requeue_exception(struct kvm_vcpu *vcpu, unsigned int nr,
+ 	vcpu->arch.exception.error_code = error_code;
+ 	vcpu->arch.exception.has_payload = false;
+ 	vcpu->arch.exception.payload = 0;
++	vcpu->arch.exception.event_type = event_type;
+ }
+ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_requeue_exception);
+ 
+@@ -601,7 +609,8 @@ void kvm_inject_page_fault(struct kvm_vcpu *vcpu, struct x86_exception *fault,
+ 	if (is_guest_mode(vcpu) && fault->async_page_fault)
+ 		kvm_queue_exception_vmexit(vcpu, PF_VECTOR,
+ 					   true, fault->error_code,
+-					   true, fault->address);
++					   true, fault->address,
++					   kvm_exception_event_type(PF_VECTOR));
+ 	else
+ 		kvm_queue_exception_e_p(vcpu, PF_VECTOR, fault->error_code,
+ 					fault->address);
+@@ -639,7 +648,8 @@ void kvm_inject_nmi(struct kvm_vcpu *vcpu)
+ 
+ void kvm_queue_exception_e(struct kvm_vcpu *vcpu, unsigned nr, u32 error_code)
+ {
+-	kvm_multiple_exception(vcpu, nr, true, error_code, false, 0);
++	kvm_multiple_exception(vcpu, nr, true, error_code, false, 0,
++			       kvm_exception_event_type(nr));
+ }
+ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_queue_exception_e);
+ 
+@@ -3100,6 +3110,7 @@ static int kvm_vcpu_ioctl_x86_set_vcpu_events(struct kvm_vcpu *vcpu,
+ 	vcpu->arch.exception.error_code = events->exception.error_code;
+ 	vcpu->arch.exception.has_payload = events->exception_has_payload;
+ 	vcpu->arch.exception.payload = events->exception_payload;
++	vcpu->arch.exception.event_type = kvm_exception_event_type(events->exception.nr);
+ 
+ 	vcpu->arch.interrupt.injected = events->interrupt.injected;
+ 	vcpu->arch.interrupt.nr = events->interrupt.nr;
+@@ -9006,7 +9017,8 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+ 	    kvm_nested_call(is_exception_vmexit)(vcpu, ex->vector, ex->error_code)) {
+ 		kvm_queue_exception_vmexit(vcpu, ex->vector,
+ 					   ex->has_error_code, ex->error_code,
+-					   ex->has_payload, ex->payload);
++					   ex->has_payload, ex->payload,
++					   ex->event_type);
+ 		ex->injected = false;
+ 		ex->pending = false;
+ 	}
+diff --git a/arch/x86/kvm/x86.h b/arch/x86/kvm/x86.h
+index 43850b524774..00218af728d4 100644
+--- a/arch/x86/kvm/x86.h
++++ b/arch/x86/kvm/x86.h
+@@ -6,6 +6,7 @@
+ #include <asm/fpu/xstate.h>
+ #include <asm/mce.h>
+ #include <asm/pvclock.h>
++#include <asm/trapnr.h>
+ #include "msrs.h"
+ #include "mmu.h"
+ #include "regs.h"
+@@ -185,6 +186,15 @@ static inline bool kvm_exception_is_soft(unsigned int nr)
+ 	return (nr == BP_VECTOR) || (nr == OF_VECTOR);
+ }
+ 
++/*
++ * The vector can't identify the #DB of an INT1, a privileged software
++ * exception, so that one has to be queued with its event type explicitly.
++ */
++static inline u8 kvm_exception_event_type(unsigned int nr)
++{
++	return kvm_exception_is_soft(nr) ? EVENT_TYPE_SWEXC : EVENT_TYPE_HWEXC;
++}
++
+ static inline bool x86_exception_has_error_code(unsigned int vector)
+ {
+ 	static u32 exception_has_error_code = BIT(DF_VECTOR) | BIT(TS_VECTOR) |
+@@ -506,7 +516,7 @@ void kvm_queue_exception(struct kvm_vcpu *vcpu, unsigned nr);
+ void kvm_queue_exception_e(struct kvm_vcpu *vcpu, unsigned nr, u32 error_code);
+ void kvm_queue_exception_p(struct kvm_vcpu *vcpu, unsigned nr, unsigned long payload);
+ void kvm_requeue_exception(struct kvm_vcpu *vcpu, unsigned int nr,
+-			   bool has_error_code, u32 error_code);
++			   bool has_error_code, u32 error_code, u8 event_type);
+ void kvm_inject_page_fault(struct kvm_vcpu *vcpu, struct x86_exception *fault,
+ 			   bool from_hardware);
+ void __kvm_inject_emulated_page_fault(struct kvm_vcpu *vcpu,
+-- 
+2.43.0
+
