@@ -1,89 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290298;
-	b=tqGQ3YzgX9ZK4IxgrHrHL1xFg+cUrQTVt/BlwUq6y+wXfoDuvFUvGIzV3hiP2ljyJdYi
-	 SjtvVYN9md2QHW4Os2eDHqePFmWkMeG6LlbohA3v1PIhqndr/wv/UjduQRAimLtRbSJ1B
-	 aGRHIh5lfo1+Y7Urhmt4sBJBZolyWJEe5rfUdAXgbfs/sMH0WJ9J8+BOYYhUujUaBt6j6
-	 4ezVObsaK6POIEw321o8LdFpI7vuSBFXlDPD7fRfgxTzpF8/EuGyqBidfUyXc9jWyvtQr
-	 vZspBCl0M3c/kziN5Z3Nk4NtCqzoOOxi9p8nzATyVM1t4C2P8fN+03/Ebs6vKAIXXkA==
+	t=1796290466;
+	b=e2BVVx+C6EPJT3/UckXWl0DtR3mEOpp020roTx7BhvtSQiziY0io1VZa2evCsY3WdNJ2
+	 iFD0zUB4CEso1by16R3GakE20U8qAd32uGiZJlQmLJLP8n3WH+gXmEbbaRMkHrfLMsCZ8
+	 phFOcMUPXMlD4CgUOsRVT84Rs87pkcd8nJWx4kyeesd8gLZVjkWGcM0sLOTGvgrnkp9oB
+	 uyDlYQpqlgBk5hlAAO2ydMw50gGSlAuD7yKqY4kRozO8eMEn48+vUfgQHFCcMocyPZjx0
+	 e9t8slowghGye4/5Saq0kTRts955PJIgiFumGhxzIjfUHx3JPng39K9W5Cq5BJ7PU8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290298;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
-	 References:From:Content-Language:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vl0DkdeFvQayNfq+2sWPkgzjAAWf/t9ndmJDlkee7Mo=;
-	b=4qozIVSElTfOVSpscUpBdPRHRvAd0/ft2s4P4txtJbB/x4lK3QTA+lfzF06jLc3bU5OB
-	 fpkMmSvvlakODxb7nTlxZD197w/0flqPi9xUAb65cwPGVeDYVK8O0CefZ6ZuIiGrE+vDd
-	 dlyWVBubm5WbYqJkWefRPVpLgrvZPb5HjBpif0koiV8iG1+Sm/zalu6Vq7MVu0hZIAryS
-	 BA9tP/D6wydN+wtrJQnM6BesQMv2/1B1VCtK2tOsYSV4fjikaWN83K6oLYxNccFxO36W1
-	 /JUTKOkByiJXeQJYTMOiw+wFe+qFI68QwyczN+F8WoVY2ypZcLSJozPvb1uf/TzK5bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290466;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
+	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Rspamd-Queue-Id;
+	bh=qRRKMAQAK7PnqWdRoXtwp7MTnA0FwwCPiXQ4BHqi/p8=;
+	b=uMNQ6YxFZKw0YpwpnsCZ2wkacj+lJE+17fW9i2HBMYzkVjofH3P/Zh2Ei8m0nxQCY2Mp
+	 lvPAA4wIb/lEAzsIj+PU0Q6kEXE+jbfuxIasWZw0KreqcmZbPbPKpvqfB9dCh5ChrC6IJ
+	 7hWlGnZ1Ur4C4MpPPmmH69wG2PHfsQGcPmNi2YgKDnPigO/oCsOFqKD5iyuR35dBqjT3s
+	 SzTWiHo0q7Tw2kmUOLernM9KD3d+RUCYsSfn4XEaPFU/4RoZgFkgGDxpoRysXohcRBaIE
+	 Po8kuRauGu60w7bSTPO+jDCol5u3AyN+DFNq1ZOU1cwtrTJQ2y1+cqQKcX5T3NaeHGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=6wind.com;
-	spf=pass smtp.mailfrom=6wind.com;
-	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=hOmLyGGY;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=El4x2hS7;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=zqeYZf4k;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=El4x2hS7;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=zqeYZf4k;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0D9606A334
-	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 09:31:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF0D9606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 491C8606A334;
+	Thu,  3 Dec 2026 09:34:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 491C8606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=hOmLyGGY
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-49083b985d2so915219f8f.2
-        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 01:31:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=6wind.com; s=google; t=1796290296; x=1796895096; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=vl0DkdeFvQayNfq+2sWPkgzjAAWf/t9ndmJDlkee7Mo=;
-        b=hOmLyGGYPvss/4yLprVUoDOokJaxeOjqW9UQKL6TCnP2ZpBypqPOjuaC7XMwB0lOHF
-         P7gQzq9bue+bpzQcXnAOWCV2dRdkBg8A2gp1C1Se88G6InfmYH7mM2xOfkZ0HlJK11eG
-         KCKlSfMpl/KlbcqkoZ2NuRFTBRhUXlj+swKWzTU7Cmg/4x3/jj51yIh35GnDPoD29G+p
-         jYiNfqlKKYoZEPUir4maluRswCdvrMD5Q0amqQTftCAS3/o52XOk0hqKUV7z5bmrFjfT
-         Z+kSQv7UEZ4vnpGy1cek5u5/2FFFkONr32vwSLFCWErnu88pMXpwv865W79hDqTSAVdv
-         SigQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796290296; x=1796895096;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vl0DkdeFvQayNfq+2sWPkgzjAAWf/t9ndmJDlkee7Mo=;
-        b=V/N18Zqqk2vQDcrV2Z01aR10nVC1SSxc7ZHwK4+ZbyY1ZRBUH9DAzUM7NUeFUQgSx/
-         TsHhb/Af+XM7cEsOkT4tB6VFsr/h1zysOxdqqjWLBfEz3ngdfWZO1G6WYx0iSwSEJbTA
-         nqhdOEipf4tonx5WV8p++vJav9jsCNzvFWTSVq1TqR0ItTyBPBONF6K3zvbJLnuNUUVR
-         fNB3nnl9p2EBX41/hr4aKF9nEaGWMQas9fkxJFMU+sP+7g4PuqnNQmazo7CiTlrT3IpC
-         9Qb0fKq9ORmYxbEYltnJqBEM+FKydG/kxWd5g7X7OUDcDNgLaH3f1g46+yUjCSFj38X1
-         DD3Q==
-X-Forwarded-Encrypted: i=1; AL+hErFjihztig4OWd7qgaQF1EVeMO4mfiyNqoikC/4freoAsypHpS4RoNv9+tq54zVXJ4Mc4FFvvF60xMlDy3pCrnE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Df0UuCwd/AnJYX32tn538Q2BZ/doTuTiQ40KzrUTiBz0+rgyq
-	3ya82ogK4E28Qt59hE+e5y8tm1xZEKL56N8ZykrfMpvpd0TWMwKLLP8h+W4q6uPmJ84=
-X-Gm-Gg: AZFdTZe0couMvpYr6eE0gBtPsqpmFpC4PfOiNk9KklQc+Fvaf5y0OASCx6f45TQ2fbe
-	QLE2pPQrxNp598DeDrBlqqfEUVOUovxVw4OTw1zAu+eYALc68SbaeQu/cdYL7tUc/tA6rEPC0yC
-	1TCDUbT3JH3o+oGllIVH+QPj42R1dwJK5RKTTJWQGjiv52AyXGqzLovimhaB19naXCfoDMz9NL9
-	7LXSNgGLym0+pADtZR4vNH5NoMMGO//jsXbv5EIJxLqZXupAUR+UiSTS3ZGL+/8fU6keCZppSs/
-	3KukWJxXRfSMUFODELrmh2A51peJrIX/lYghqFM4PkN2Vtz6MVtIv4H01q0tsgtHpqJECrqYzAI
-	3uthtTdsMEP9R/Y/Te4RK/vfVxNi0gkcc3fEcfezN7ITD14gJ8Wc+RqqQznVwwSMyMXED8xBMKa
-	UB56fe9MWvqrPPv9zB6st5oit3nYxRhRk1+wsLWKY/0lajlUAyddJb609mqLMLojDmnesIdb+ga
-	MWVUTDsxnNIxqSC/fnzPhycBLItavGAL0mFvrRkcXs9p2KBwxakf/vSzC8VnbIWEBw0IbtDs7p+
-	mrBqeYJdzWqBFHXpqpeRz0uP1NuxmDUdn1GP6uCkjs9P6eQdmXKdrfjLvoY5j92NTfVXXnEOIMx
-	D19EH
-X-Received: by 2002:a7b:cb42:0:b0:4bb:b631:92e3 with SMTP id 5b1f17b1804b1-4bbe2ec4eddmr11645135e9.2.1796290296127;
-        Thu, 03 Dec 2026 01:31:36 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe007079fsm63500015e9.15.2026.12.03.01.31.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 01:31:35 -0800 (PST)
-Message-ID: <273c02a9-4801-48f3-9341-2b115629d6a1@6wind.com>
-Date: Thu, 3 Dec 2026 10:31:34 +0100
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=El4x2hS7;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=zqeYZf4k;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=El4x2hS7;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=zqeYZf4k
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 6AF4F33ECD;
+	Thu,  3 Dec 2026 09:34:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796290455; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qRRKMAQAK7PnqWdRoXtwp7MTnA0FwwCPiXQ4BHqi/p8=;
+	b=El4x2hS7b5M8aZ3mxEvnClF8l5NPayk6zpTVg3TYPTBbGqHYKQiRmZvuT5QL3Kkj7E0YIt
+	qPxKBXjszC0tom59e5GG/BfwgGhDhWlfhEMelHfNiCEgu4D2uVWFfonyx+w36BKFVl3O66
+	lWAF1uYlD3ht4N5t7uzbF5mQVM2LDZg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796290455;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qRRKMAQAK7PnqWdRoXtwp7MTnA0FwwCPiXQ4BHqi/p8=;
+	b=zqeYZf4kDjj1kLDE1XAkbwKL2ZXETIoKuIZbAgm3BFNz9deIEJAEqSaha1DLS46tBvoMDj
+	6Frx2xCMhomGVrAg==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=El4x2hS7;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=zqeYZf4k
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796290455; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qRRKMAQAK7PnqWdRoXtwp7MTnA0FwwCPiXQ4BHqi/p8=;
+	b=El4x2hS7b5M8aZ3mxEvnClF8l5NPayk6zpTVg3TYPTBbGqHYKQiRmZvuT5QL3Kkj7E0YIt
+	qPxKBXjszC0tom59e5GG/BfwgGhDhWlfhEMelHfNiCEgu4D2uVWFfonyx+w36BKFVl3O66
+	lWAF1uYlD3ht4N5t7uzbF5mQVM2LDZg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796290455;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qRRKMAQAK7PnqWdRoXtwp7MTnA0FwwCPiXQ4BHqi/p8=;
+	b=zqeYZf4kDjj1kLDE1XAkbwKL2ZXETIoKuIZbAgm3BFNz9deIEJAEqSaha1DLS46tBvoMDj
+	6Frx2xCMhomGVrAg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E6E501348F;
+	Thu,  3 Dec 2026 09:34:14 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id glCEL5Y3EWsgZgAAD6G6ig
+	(envelope-from <hare@suse.de>); Thu, 03 Dec 2026 09:34:14 +0000
+Message-ID: <a4a9942a-4e3a-4690-8edf-3dc3b95794a4@suse.de>
+Date: Thu, 3 Dec 2026 10:34:14 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -94,71 +109,174 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Reply-To: nicolas.dichtel@6wind.com
-Subject: Re: [PATCH ipsec v3 1/2] xfrm: advance the route generation when
- policies are removed
-To: Ralf Lici <ralf@mandelbit.com>,
- Steffen Klassert <steffen.klassert@secunet.com>,
- Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
- Sabrina Dubroca <sd@queasysnail.net>, netdev@vger.kernel.org,
- ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <cover.1796200887.git.ralf@mandelbit.com>
- <c8dd9a89e7a293b30f69b12a8b8888e7bb47c241.1796200887.git.ralf@mandelbit.com>
-From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
+ kernel
+To: Chuck Lever <cel@kernel.org>, Martin Belanger
+ <martin.nvme.dev@gmail.com>, Sabrina Dubroca <sd@queasysnail.net>
+Cc: John Fastabend <john.fastabend@gmail.com>,
+ Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ Hannes Reinecke <hare@kernel.org>, kernel-tls-handshake@lists.linux.dev,
+ linux-nvme@lists.infradead.org, Alistair Francis <alistair.francis@wdc.com>,
+ Martin Belanger <martin.belanger@dell.com>,
+ Daniel Pereira <danielmaraboo@gmail.com>
+References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
+ <au5JP__7P_PzwDUe@krikkit> <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
+ <aw6-EhjhIh5TuHIt@krikkit> <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
+ <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
 Content-Language: en-US
-Organization: 6WIND
-In-Reply-To: <c8dd9a89e7a293b30f69b12a8b8888e7bb47c241.1796200887.git.ralf@mandelbit.com>
-Content-Type: text/plain; charset=UTF-8
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-12.00 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	XM_UA_NO_VERSION(0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	ARC_NA(0.00)[];
+	FREEMAIL_TO(0.00)[kernel.org,gmail.com,queasysnail.net];
+	RCPT_COUNT_TWELVE(0.00)[23];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	MID_RHS_MATCH_FROM(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[gmail.com,kernel.org,davemloft.net,redhat.com,lwn.net,linuxfoundation.org,infradead.org,vger.kernel.org,lists.linux.dev,lists.infradead.org,wdc.com,dell.com];
+	DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
+	TAGGED_RCPT(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DKIM_TRACE(0.00)[suse.de:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:email,suse.de:dkim]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -12.00
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 6AF4F33ECD
 
-Le 02/12/2026 à 09:52, Ralf Lici a écrit :> Only xfrm_policy_insert and
-xfrm_set_default advance the IPv4 and IPv6
-> route generations. Deleting, flushing or expiring a policy does not, so
-> a route that a socket cached while an allow policy without templates
-> matched its flow keeps validating after that policy is removed, and the
-> socket keeps sending in plaintext although a policy requiring IPsec now
-> matches. xfrm_policy_insert also advances the generation before
-> unlinking the policy that the new one replaces, which can still be
-> matched until then, since the new policy can be linked behind it.
+On 12/2/26 7:51 PM, Chuck Lever wrote:
 > 
-> Advance the generation once a policy is unlinked by a delete, once after
-> all policies are unlinked by a flush, and after the replaced policy is
-> unlinked by an insert. xfrm_policy_delete also runs from the policy
-> timer, in softirq context, where the IPv6 bump, a walk of the FIB, would
-> run once for each expiring policy, so leave it to a work item, which
-> coalesces the expiries into one walk in process context. The IPv4 bump
-> is a plain atomic_inc, so order the unlink before it. Socket policies
-> only apply to their own socket and are left out.
 > 
-> Fixes: ee8372dd1989 ("xfrm: invalidate dst on policy insertion/deletion")
-> Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+> On Wed, Dec 2, 2026, at 10:37 AM, Martin Belanger wrote:
+>> Hi Sabrina,
+>>
+>> Welcome back, and thank you for the review.
+>>
+>>
+>> On 12/1/26 07:31, Sabrina Dubroca wrote:
+>>> I think almost all of it could be in net/handshake.
+>>
+>> I agree. Here is a proposal along that line. I would like your view
+>> before I post patches.
+>>
+>>> Stealing handshake messages under a full TLS implementation's feet
+>>> doesn't seem right.
+>>
+>> No new socket options. TLS_TX_TRAFFIC_SECRET, TLS_RX_TRAFFIC_SECRET
+>> and TLS_TX_KEY_UPDATE go away. User space cannot give secrets to kTLS,
+>> so kTLS never takes KeyUpdate away from a TLS library. Libraries keep
+>> the rekey support you added.
+>>
+>> This is less than v6 offered. Only kernel consumers (nvme-tcp,
+>> nvmet-tcp, sunrpc) get KeyUpdate in the kernel. User-space TLS
+>> libraries such as GnuTLS and OpenSSL get nothing new from this. They
+>> keep doing KeyUpdate themselves, as today.
+>>
+>> KeyUpdate moves to net/handshake. tlshd passes the traffic secrets in
+>> the DONE command. net/handshake keeps them and does all the TLS 1.3
+>> parts: HKDF-Expand-Label, the KeyUpdate message, the update_requested
+>> state, and the choice of the record limit. The consumers (nvme-tcp,
+>> nvmet-tcp, sunrpc) do not change.
+>>
+>> kTLS gives three record layer services to net/handshake.
+>> net/handshake registers for them on the socket when the handshake
+>> completes:
+>>
+>> 1. kTLS shows each received handshake record to net/handshake.
+>>     net/handshake consumes a KeyUpdate. Any other handshake message
+>>     goes to the consumer as today.
+>> 2. Before the next data record, kTLS sends a KeyUpdate from
+>>     net/handshake, with the current key. kTLS does this when a reply is
+>>     pending (net/handshake set this flag when it processed the received
+>>     KeyUpdate) or when rec_seq reaches a limit that net/handshake set.
+>>     Both are plain checks in kTLS: there is no call into net/handshake
+>>     for each record.
+>> 3. At a record boundary, kTLS installs the next key that net/handshake
+>>     derives, through tls_set_sw_offload(), the same path as your
+>>     rekey. The sequence number restarts at 0.
+>>
+>> kTLS has no secrets, no HKDF and no KeyUpdate logic. As in v6, this is
+>> for the software path only.
+> 
+> Do you have a long-term plan for KeyUpdate for hardware offload?
+> That's where we expect to win back some performance for NVMe and
+> NFS when using full encryption. (I realize that kTLS's TLSv1.3
+> implementation does not yet support hardware offload).
+> 
+Well, I'm less concerned with that. On my testbed TLS _software_
+encryption takes up only a few percents of the performance, so
+not really something to get worked on about.
 
-[snip]
+And TLS offloading tends to be a tricky thing (note the competing
+proposals from Mellanox/NVidia to do _either_ TLS offload _or_ NVMe 
+offload ...), so I wouldn't hold my breath.
 
-> @@ -2365,6 +2387,16 @@ int xfrm_policy_delete(struct xfrm_policy *pol, int dir)
->  
->  	spin_lock_bh(&net->xfrm.xfrm_policy_lock);
->  	pol = __xfrm_policy_unlink(pol, dir);
-> +	/* The policy timer calls this in softirq context, so leave the IPv6
-> +	 * FIB walk to process context, once for all the policies that expire
-> +	 * together. Socket policies only apply to their own socket.
-> +	 */
-> +	if (pol && dir < XFRM_POLICY_MAX) {
-> +		if (pol->family == AF_INET)
-> +			xfrm_policy_bump_rt_genid(net, AF_INET);
-> +		else
-> +			schedule_work(&net->xfrm.policy_genid_ipv6_work);
-> +	}
-With this, an IPv6 socket can still send in plaintext after the policy is
-removed, until the work runs. This also applies to a hard XFRM_MSG_POLEXPIRE,
-which goes through xfrm_policy_delete() too. The window is probably short, and
-the selftest tolerates it, but given the nature of the bug, I think the commit
-log should mention it.
+Plus the missing support for TLSv1.3 speaks for itself...
 
-Regards,
-Nicolas
+> 
+>> I have a working prototype. kTLS gets about 210 lines of code, instead
+>> of about 400 in v6. net/handshake gets about 230. I tested NVMe/TCP
+>> host and target with AES-128-GCM and AES-256-GCM, with and without
+>> update_requested, and with a KeyUpdate every 20000 records to make
+>> them frequent. The data read back matched the data written.
+>>
+>> Testing: the v6 selftests register the secrets from user space. That
+>> is not possible without the socket options. I plan KUnit tests in
+>> net/handshake, which already has KUnit tests. I have not checked yet
+>> how well KUnit can drive a kTLS socket pair. If you prefer another
+>> way, please tell me.
+>>
+>>> If we end up going further with this approach, please CC some crypto
+>>> folks on at least the first patch
+>>
+>> I will Cc the lib/crypto maintainers and Herbert Xu.
+>>
+>> Chuck, this adds attributes to the DONE command and per-socket state
+>> to net/handshake. Is that acceptable for you?
+> 
+> Not adding new socket options IMO is helpful, as that kind of kABI
+> change can be difficult to coordinate.
+> 
+> The netlink handshake protocol is fairly flexible about the addition
+> of new attributes. The only concern is about dealing with mismatched
+> tlshd and kernel versions with regard to KeyUpdate support. That
+> typically involves just a little bit of extra complexity to sort.
+> 
+But nothing insurmountable. We'll have to code a compat layer anyway,
+which, I'm sure, Claude is happy to do :-)
+
+Cheers,
+
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
