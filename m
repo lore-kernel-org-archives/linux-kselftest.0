@@ -1,75 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322845;
-	b=FxqzwqvyCVgtvDBeOQvuOGnl1poR5xYQ6MqmZT3+tL0r3vGJlg2Tsprj+Q6F0BzW/VZP
-	 OEfEva6Os16A0tT4hGiih7eoOMvGGCuAV/JcdOf7KgX17OAQ02KPcGOSZm8AwzTEXgfBR
-	 E1ev3BDmLTUKrUGxjc0O3RpIcwdNdw8BR3O+kqID4U7ij/2QyKiC/7SOc9ssnEQBfgmNN
-	 t/KqWr8czvogqE5yM7i5sImnvODJuPyR1wPEQ3vB3pgOLV6UTppzuRK0GYP1YGLyoovkn
-	 ifP7xwJR10FY1IcyDAcrCrPjkjBYa+I96HrHkQt08kPVpEs0QadK1ydqvkQqS6RAVtA==
+	t=1796323437;
+	b=BXjVDfNbUpkvUU+FL1fs4EJ0S2IO8uDyC1MTUE9wFO2lpM8CJBxKI4i25pZ1i3OHNU2x
+	 T0yqgh9KM5NaL4t2Wn7Xsv0QjGUksn4X3D8+1JfxZsr6Z3fYK0kyicjsf13gpIEUGkvBx
+	 d1QVp2WvXj8laY3f8IlpuaBsK7/T648B1koVF3vaeXN8/Piv9HmzsD1G7nozGMfkznbf0
+	 qY7240mrDUjBGUkmv2liWkxOEjTeGvIgMsNV94/pqmxXijofRjnmeuP55v3GU4NoSa39d
+	 IdDcYeHYsqtPa0HhYvLCONLFOF1me7W2Z6lgC5geN0AQXIfwToWtROAgxMOK2/N7OdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322845;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=7WbAIoq6nZSZDvaDa0TWVkBHqzdt693kkjMOgHVaGBY=;
-	b=oHGB7vx7fUInn/RmwLXJca8UTsOx6mm+QPh689Qum4rw0J+stLp6Wc+3R5bcYt1Jp1iR
-	 ETCbh5/ACVMf79FunVNRa+a6yqSIyrz8OX1uPnvyxE153NspikeNz4yhsp2eNXbhLZG+7
-	 1EGbS2riqntPaq2TglQxzUaJxA5pCJEurDovBbvu8ubt/060FRF2eyvRoyC0E+2JTYBSc
-	 4zhWnsemKvSd7VaHIFehf4CvV9uq6H+J5FX3Ra8DCUD0eguNqBr3trqqrUC95whdZ89KB
-	 o/J8plyodaOXBUdcN/4oi9BAtou13A9SLLWoda0h9aVn6dnG5ecbIBHuFKYJeC9mNNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323437;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=RzScMblVRRBm3jz9HRgXemxKe9+86CynMUxRsPETzoI=;
+	b=GizEUAFK7IEJ8lW5BMm734TfJdMsjcN7jPWXJKf5I9OVNQkAYz5EvL5rnwX0m6lWjONL
+	 MBswsIgg96sDLcYnxgOxdlwHBD8evblKgN8heYLDb3JhPM7PCG6/WJEf1mGR3Zb4m0yrL
+	 R0O/aw+lwqXnR0DELrq6vrcM0an3Ec+un2dkFspdoSRgwYHYs43zEXlTbu3iGAOgFgTXV
+	 DvY9Dr9GJ6xqOiuJ55jgrjGJZQbsXKyDiqGRt8qmeADe4XKjdVk7ZiiK7bCqgxleY5PoN
+	 EAo8NFu552P93yulUHj1GiodA7qyL+fXeJtD1kzw97FAcPWzyHoMiBmXXlxN6g3K9aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QrmgD8dL;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1mh6cDg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4EE606A32C
-	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 18:34:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C4EE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C87C606A322;
+	Thu,  3 Dec 2026 18:43:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QrmgD8dL
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-86313f7f4faso215682a34.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 10:34:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796322844; x=1796927644; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7WbAIoq6nZSZDvaDa0TWVkBHqzdt693kkjMOgHVaGBY=;
-        b=QrmgD8dLL8Fl1nuD4591NJWi+CHp0pDIHb+7W3txCTYLaXEm8hL2sicUl7hDT2g4qx
-         lvQlBTE/OQSPx0UFst5muOO8Q1qK5zk3eyUmOZNEKn55XEeMKqREu8efmlFr2tXNkeb1
-         lvhALg+OkYCbqPOwaOq86qMkSxCVPDnzBcLuoM3fOa2Vh5v5e1M6+aHOe8f1VUARfWuV
-         VK7RMmNveD/ydQHT4teA0kdPxEb9Doct4/sCKmeysTn3XxBA1G/jLh9JgDvRDwJaJ7W8
-         /nh1JrHb6RFgt+ktxuM81YPIYumQRu2Dv11pvTQ+JuLn2y5cS5lm/0nJXvwCBO4F2VsB
-         6hUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796322844; x=1796927644;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7WbAIoq6nZSZDvaDa0TWVkBHqzdt693kkjMOgHVaGBY=;
-        b=kSV7wJIB+5v5GrSU6dhUYKr0hWDFMF1AsE1vwd2X405x76vahaDCQ/gc/YHdKxXJgI
-         /qwF3oeSZoxUEeNtau0SSPe0p3+IuZtC0vcO0RyD3kt5ZnDMdNBqX4TUrAVm4DXj6fRQ
-         gsSd9ZWbc8iLmRlwwjFHNEUqgusYcaV2ZOi3JgSby28IHN8AUq1eC5f0QGolHWSrWgrf
-         XwfcV8HJKm9zHQiSIOUjurhvcIi2T4UbdY7pOJ3oieEUQuL+Q3vZ0G7UdDx5BRJ8hP1s
-         /Oda5rNrFCcpUTRmeFtoq2imloOzTwKm5th6OV6vWNxsYyAMD9t2A2Xua+gYj9RLWZWx
-         S9cQ==
-X-Forwarded-Encrypted: i=1; AL+hErHhJQrBehT5oAb3rbBSXBrecTWIdNs9UYVBpoVVESJ7RW9KY2p/GzpWfTEHMGPJ7/56RJmAR/FpcDFauzA9w5s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/sl2PiKdPm8bIzO7gx13pFyofI3W0bJhLd11P0yELDwlzE8WcP
-	2pMPiBLK8sQ80Ueu03as/zaI9INy6LeYwYqcJmkRXm/J/uMmcWTNhuop8paPSTW43gI1sddb7Kq
-	U4HVYarFzQVFqpA2+3mt8mfVyXg==
-X-Received: from ioop20.prod.google.com ([2002:a05:6602:2594:b0:9e9:db36:fd4])
- (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:55da:10b0:71a:f794:49c2 with SMTP id 006d021491bc7-71b39501d54mr26992739eaf.55.1796322843995;
- Thu, 03 Dec 2026 10:34:03 -0800 (PST)
-Date: Thu,  3 Dec 2026 18:34:03 +0000
-In-Reply-To: <aw9rQfH3OEoPPKMg@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1mh6cDg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 027A11F00896;
+	Thu,  3 Dec 2026 18:43:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796323437;
+	bh=RzScMblVRRBm3jz9HRgXemxKe9+86CynMUxRsPETzoI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=f1mh6cDg6loA3RyoHJvOSWal0FVTgou8tl7Ie5P1l0VyxMgsh4l9IVQdYAjNpiEUI
+	 /H5uyeWbxczj7m7xtG2Tj8aW0N7uq4dbdFIgdAIOv1WvOq6233OvsN6wsjW5Dr8+gO
+	 XY1vx1LLmeaQ6unRy2Sfb+VQ15kmpVFgfMN7/RTWEQkGsXNsu82d1XyomXGjX3M18O
+	 glyxZm25Q3rCvZoSiUK0C0AMVOH/wcsB8dhEnsNdupUAmO7LTTZfCWH8y0nJG9G8LA
+	 oLrjG5PQc0gJ/goPziP7uchSSf7+6g0VYYNa5NzB54Ng9S5kjcMSAoc1HIkVp7kGMH
+	 o+xVwnBynUEaw==
+Message-ID: <9e8f6c35-4080-4751-89d7-bde7e7f8c348@kernel.org>
+Date: Thu, 3 Dec 2026 19:43:51 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,36 +50,102 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261119185215.632334-1-coltonlewis@google.com>
- <20261119185215.632334-13-coltonlewis@google.com> <aw9rQfH3OEoPPKMg@kernel.org>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203183403.2143499-1-coltonlewis@google.com>
-Subject: Re: [PATCH v10 12/33] KVM: arm64: Set up FGT for Partitioned PMU
-From: Colton Lewis <coltonlewis@google.com>
-To: Oliver Upton <oupton@kernel.org>
-Cc: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net] selftests: net: nl_genl_mcast: unload drop_monitor if
+ already loaded
+Content-Language: fr
+To: nicolas.dichtel@6wind.com
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
+ Anil Kaushik <anilkaushikwireless@gmail.com>, netdev@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+References: <20261202-net-genetlink-sft-skip-v1-1-87cb0f64d522@kernel.org>
+ <f47eb739-f42e-4d16-bd3a-14d7c92fdae4@6wind.com>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <f47eb739-f42e-4d16-bd3a-14d7c92fdae4@6wind.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Oliver Upton <oupton@kernel.org> writes:
+Hi Nicolas,
 
-> On Thu, Nov 19, 2026 at 06:51:54PM +0000, Colton Lewis wrote:
->> +		*vcpu_fgt(vcpu, HDFGRTR_EL2) |= set & ~hdfgrtr_masks.res0;
->
-> There's no reason to use the RES0 mask. If one of the FGT bits you set
-> depends on a feature that's not present in hardware then it's up to
-> *hardware* to ignore the value.
+On 03/12/2026 10:07, Nicolas Dichtel wrote:
+> Le 02/12/2026 à 16:41, Matthieu Baerts (NGI0) a écrit :
+>> The bind_before_family subtest is skipped when the NET_DM family is
+>> already registered.
+>>
+>> On the netdev CI, this happens each time nl_genl_mcast.py is executed
+>> from the same VM after drop_monitor_tests.sh, which loads the
+>> drop_monitor module via dwdump, and does not unload it.
+>>
+>> Instead of skipping, try to unload drop_monitor first, and only skip if
+>> NET_DM is still registered after that, e.g. when it is built-in or in
+>> use. The subtest already unloads the module at the end.
+> With this change, the test now unloads a drop_monitor module that was
+> loaded by someone else, and does not load it again afterwards. This is
+> fine on NIPA, but on a developer machine where drop_monitor was loaded on
+> purpose, the test leaves the system in a different state. Would it be
+> worth loading it again at the end when it was registered before the
+> test? If not, maybe the commit log could say that this is acceptable.
 
-Good point. I'll drop that masking here.
+Agreed: it would be better to reload the drop_monitor module if it was
+loaded before this script.
+
+Here, the fix is small, for -net, just to fix the regression on NIPA,
+and keeping the prerequisite that the module can be loaded. People
+annoyed by this prerequisite can change it by sending a patch to -next :)
+
+> Anyway, the fix LGTM:
+> Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+
+Merci!
+
+Cheers,
+Matt
+
