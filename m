@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311504;
-	b=0Er4Tl8YcqVljodvneTSbikvtnp+aE+gld9FcZ+gGi92YpBvzajYSBsL8fWUGOlQHd3p
-	 ZzRbwXIWrDFS73MOaIEeGeSfde4z8E0EOL0iDOgzDHyP5k5j6IC1FeD98t3N56A4kXZF8
-	 iO0MS9gaUnId49dMSlee0GC58AlEAO4oHfbXqa7iuDQzkpY/briotwNioQpHuHBJYYAor
-	 FqSV9nSowmXLbIyUfe5i3fjqVwt3qfTzfaZzwHWRjsa/h0ZIJsoZHHXRafZ5ByqCyrtu4
-	 3nM8Fx6I/ZUfdyANqwjQsb1jlaUvAqZA1Tib08O2qwbUmzFA/v/yJltzU0W9IDkoVwA==
+	t=1796311629;
+	b=f0ValRz7i6xw7mGhu12lXHN3L6NjO6HEKAdDdmsUiCYl4pa/AIx3l5QtcmGodTH85z7A
+	 zu10TkQ9tO56AdUhexDF5Ayt2vma2OWpJ5i82cIXVIfdl8iFWa36i1p1w9KFutdnf8I4v
+	 POeTfto49tNfBQTK7Bg0sjYoPxb1ys0F3jTJ1lHM+b+NTgZyo27Tsk2XoRiHtPR/jl8/M
+	 ZEUMZ96WQd4ag3xXLkZ3zsfe4z+Ay89vbt8OZRmjBDmJf6G8V3gFVIHsWAqfMseEgXN+/
+	 oJ+0OyolfZpcWEDJaNpzzJlCLoj1W5KujI/4+CVwI/EF7mpjn0CdBaON6qQBxWG4EEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311504;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311629;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=cVFCsFyChb+eqTTz5r3DGXQklrbnyRsFWj/R2s1BbKM=;
-	b=KKnBfIcMvc/cSs9pwZXR/rtWWz96gMxSk1cbfb+PovqbW0NNyTvkT/d0ZeokbiR667rC
-	 RF931AoCue++oC2Z6bQCSzzn0aYUDPLI+H2PGxjZIv4nE0xp72HxRmugUx7jkaGHR+tD0
-	 iR5JoFbxGgV1aUZXHanTAkKfKwtEtoa1aZGXvf/ndvtRB1+kfced8ozFH4xoHdGgDhbgK
-	 zWeYTtXiD2eUr2/HYsTogxok5pT8SoYlQYdLFUNMnr0TAzo32PUsnFyMtQg9oFDCJXmk1
-	 SW1mP8NeMBS1AeRDlNcmTtQzaZGEu+MYB/BUms97WWue9Mu27rH5QvCn9FB1tgADIeg==
+	bh=hHdRwfaMvA7SivKxIC+4MhfYhVS7FEdHdMD9NhMxkR8=;
+	b=xximb0H974wJ8TdMgHgTOsu2UXYj8Iv4GxLLypBhZ1puujihnBV3fJjXZl4AJw5QILzT
+	 8sMKHetMbD4NkctE+Oy6ymcb/o5xp5nLY1RsDD32JI4I0SDPuZ0IFKHJ1qCVe7/VhZ1tD
+	 VXUBCUuy52N0bMyBpgMZPSCCM2zdiZIPGtKipyuhFygshqmqzgXZi7kcnZZqwhSLqJ4ur
+	 Q6N52efwyUnyz1iQjwx+kOsTDlEWm7pih+Q2oZzzltMmR13QDseXHA2V5X2gLHvS7f/+5
+	 PGXlc4NE2xCHiAckc98tRagA75tH4nl9xw1Q6bcNheh5inae2b6U8K3YpbcOLNFO6vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iHYj0X6C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ptv9lLAu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5960F606A322;
-	Thu,  3 Dec 2026 15:25:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E7C0606A322;
+	Thu,  3 Dec 2026 15:27:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iHYj0X6C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01A0F1F0089A;
-	Thu,  3 Dec 2026 15:25:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ptv9lLAu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 866D91F00899;
+	Thu,  3 Dec 2026 15:27:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311503;
-	bh=cVFCsFyChb+eqTTz5r3DGXQklrbnyRsFWj/R2s1BbKM=;
+	s=k20260515; t=1796311628;
+	bh=hHdRwfaMvA7SivKxIC+4MhfYhVS7FEdHdMD9NhMxkR8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=iHYj0X6C/ubdEsSdNGoA6769r2MsyE3O9Fs3YrFwvL2Osqt9Olv1oice45PP2kvel
-	 lvLgursJgIrFyyQ9lcfdGFNDkcE5dWIXa46VHejhNzN+g2aDPaD71QbxIhZXZCsi1F
-	 V5MH5Lh+eLEzavcHVDQ6zgLDFJYf9sfBTojhekhdGM8RhsPK45PjeiNGNGWPC2gnZR
-	 ZCJwk/bMhwhpLL0DV9dxgYMB8wwrLgwX68fXL6CCGNZIetIuE4fK3g2dFvoF4qqZUZ
-	 c2smoIY0Wsdh3HRVLBNOJbRHg/f+6cW2PO/XqV4/Ic3MwtV11RNEbjq7qtMxLcEjJ7
-	 shNmZt8enzIAQ==
-Message-ID: <7912d344-a882-4e95-8a39-a1c20401f024@kernel.org>
-Date: Thu, 3 Dec 2026 16:24:57 +0100
+	b=Ptv9lLAuhMMvk/RcjWgXlDu1n2ZUl76od90xt6Zqwk3sxz+niCPCajHTdncvSrHok
+	 GFlPHSfQGrllGrG5KVyy733fg6XOyW25E4h1DQAYmexkmVCYOFnfHDG1TdVGCPK497
+	 tzA6gGfXSgVugajqf12vCqpHhEUjf32WttEE66R2ofI9IuY8iSblhbG/qp955atHV4
+	 SGygPJ8PeEhIXRd38QFzbTC5ePe/5/wFAuzdaoMazL4bp37uN31wt2lNVBA06kXZ4z
+	 rq51uPRMnzDiZQAv7CKFCdhMxQuSpl78zuA5aJr8mKjxcTDXV1tpjUc9V7fnW4FuW7
+	 AXBJ3ND5jVcJA==
+Message-ID: <6d5eafe9-2abb-4473-b487-0b0a2ce2f619@kernel.org>
+Date: Thu, 3 Dec 2026 16:27:03 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -52,15 +52,15 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/4] userfaultfd: mark zero pages moved by UFFDIO_MOVE
+Subject: Re: [PATCH 3/4] userfaultfd: mark THPs moved by UFFDIO_MOVE
  soft-dirty
 To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>
 Cc: Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
  linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
+ linux-mm@kvack.org
 References: <20261202-fixes-uffd-sashiko-v1-0-a6f5a874334a@kernel.org>
- <20261202-fixes-uffd-sashiko-v1-2-a6f5a874334a@kernel.org>
+ <20261202-fixes-uffd-sashiko-v1-3-a6f5a874334a@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -107,26 +107,36 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261202-fixes-uffd-sashiko-v1-2-a6f5a874334a@kernel.org>
+In-Reply-To: <20261202-fixes-uffd-sashiko-v1-3-a6f5a874334a@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/2/26 19:20, Mike Rapoport (Microsoft) wrote:
-> Commit 75cb1cca2c88 ("mm: userfaultfd: correct dirty flags set for both
-> present and swap pte") made UFFDIO_MOVE set the soft-dirty bit on moved
-> PTEs, like mremap() does, so that soft-dirty trackers such as CRIU notice
-> the move.
+> UFFDIO_MOVE marks moved PTEs and a moved huge zero page soft-dirty, like
+> mremap() does.
 > 
-> It missed move_zeropage_pte(), so a zero page moved by UFFDIO_MOVE is not
-> marked soft-dirty.
+> A THP is the exception. move_pages_huge_pmd() creates the destination PMD
+> from scratch and does not mark it soft-dirty, so soft-dirty trackers such
+> as CRIU miss the move.
 > 
-> Mark the moved zero page PTE soft-dirty as well.
+> Mark the moved THP PMD soft-dirty with move_soft_dirty_pmd(), like
+> mremap() does for PMDs.
 > 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/bug/linux-0c1c66e4-231d-4567-a40c-42243a875a5d
-> Fixes: eb1521dad8f3 ("userfaultfd: handle zeropage moves by UFFDIO_MOVE")
+> Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
 > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 > ---
+>  mm/huge_memory.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index d065b26a94dfa..f0cb8b0e469f4 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -3014,6 +3014,7 @@ int move_pages_huge_pmd(struct mm_struct *mm, pmd_t *dst_pmd, pmd_t *src_pmd, pm
+>  		_dst_pmd = folio_mk_pmd(src_folio, dst_vma->vm_page_prot);
+>  		/* Follow mremap() behavior and treat the entry dirty after the move */
+>  		_dst_pmd = pmd_mkwrite(pmd_mkdirty(_dst_pmd), dst_vma);
+> +		_dst_pmd = move_soft_dirty_pmd(_dst_pmd);
 
 Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
