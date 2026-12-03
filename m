@@ -1,61 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296500;
-	b=ctnGD30wD73XCF0JQTAJ45lZCrNou/s7VwuuL8YXxcs1VFSAsElgPc3YUCs15bZxQfid
-	 zyNMQRh7fj3K5Nly8ST7t1X24eXMMNBELMh4dguckl69iizUbDKPUq1OmtSKk2TSNYy7J
-	 0D5ua0p2RJj1MiIkl2YKruYs6we7hSdgJQTs6YZz2PSrnpCINIhWjVG+pzZthaEKbxf0o
-	 jEa7N/wK3GWsTD13k7RqlrQ/2RTRVB1ULvQHkbAdN4QfX4QBZagAwikzxEuJ3jT50vbAd
-	 B1MwKEPbS67J6So7KwT4LWNhJIF/J+vCqMVU0TAAtJ7t7qnpbUzRW+5JdcenFLfzhig==
+	t=1796300265;
+	b=LRL9gK8Ep0CRHWbQqDweXJrZReKOPcZLFFwukOSFMM7pyq2O0ZnE3li36+T19QQAA+rb
+	 8eb9bBUybbvr+h+pDJkJAWE8HJWFh9GwtriDvzYUkqQKOzXj2IEHP0oeS8G+3lFSB4sx/
+	 oXVjC0hZrvH2nHqJ6mR/KzPB5xDk9At0cs68/HcWijwAwlr/3ZHNhaE+/8cp0LeZQCXhC
+	 oF8sdz17uERljUpJWFuoO6x6ebDl0TR0aC1oK5o6y5oQ6RFIyl9DqocPHR7cdNh7qbQcM
+	 8+JJW2A8tjVhachQLVdUJlJMu2yDNJ43BjbxH+L1izr84b4UR3E4H+kxsLgnPRyYaKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296500;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=P5p8TWlOx2pRRDZxitUKkfML4JTRj3JllQFnMG4X2qk=;
-	b=kFrMrcR80r2GjBHUwY/cF5DlRSPDQi7sK07DSPZd2CXjfJcvJVgvVwLoA1kEF46gQ0u5
-	 5s5ntRr8k0kxq9jpw6fNRyXOEhXkEH590sDvqj7xI1gNhzcuQFJc/aYAlOX9y2gjtcBb7
-	 WYBRFkpR2TyclVEHzV/iNOO3lR6k+HBt8vtQXeVk1T4CQQLLDbAqQWGHs7YFvJUlI0+x9
-	 qAaVCrKlGfycDTKdBwsE/aoN5GF2DfrAHFGsm55mQayFjEgOHAh7ZWeWVdCES4YxUqS5n
-	 eaeB1rJhQaosWSrrPDOeHNZtiXy5MVJ/iRM6SxDj1fdnEsGKhe3RL0sBIgIO0bAZGDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300265;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=LQrXc3LIvtY2ZLWnR16mUyHmdlscY8IcyrXSJM6ZBOY=;
+	b=hADdqocBaB6EdY7xmGI63NAukl9P3zLg0h5SLCrdZDk/n/AphzPmb8G2sJD3kVbLMHK+
+	 YxuDchk8S4pMPS5sFhiCMVrhL/Qq/iw/uVhUKW/+DzbQOyIJYc3FTHDU3fqL6rMp/yZqq
+	 b2iIMsAUHy+lRy9nMUa2QZPRkGA6UcgBj/Sg6VYt0MvzAgMEmd0j9LqygkEBBXNCP17sj
+	 zYo7J58C2agtw6e8PWvEY6AmVtYwKuO6pEu36agONWsEPrfJRk/obz5LcnZdBni9kRTtI
+	 TqxVMspV5H947Le0fOXMKqFYXbF7Moyrmdr3cGfweM79mY5WAkD8lr4wldNCRFtQbiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLyTU5Eo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Lupickho;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CCAC606A32F;
-	Thu,  3 Dec 2026 11:15:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCBAA606A685
+	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 12:17:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCBAA606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLyTU5Eo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72C421F00893;
-	Thu,  3 Dec 2026 11:14:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796296500;
-	bh=P5p8TWlOx2pRRDZxitUKkfML4JTRj3JllQFnMG4X2qk=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=oLyTU5Eo7tgUjc2FuAAoae6KfD/aKk29YlxMZctqOAlA6Kp1Bv7dHN7aIsHX83GZS
-	 0G/SxxaCk/WwOW1IsTF6j5V0vAhC5l4mb3ZYbEyx/TWGL7lLfu3n2uU0Qnt0YyjbaL
-	 UmSxrM7uVQ6ynIhHFsasX3m6l9lcMOKcy739NZ3Tht6tyHT8tHosMfGh4bs4z37L6Z
-	 iWex6MPIyIOvrDrM7fnRKRFEU1XFz6A/dGZllPV6bCL0Be/AXBla4TO5WnATEdaulg
-	 76Ysmi3zn6e0icXa8ZwdD32yC9nOXfi+lcxNgcPzJtMDpJ4Y+LO51EMkgpLeHzc967
-	 yJp8K7UPBWJdg==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,  Mike Rapoport
- <rppt@kernel.org>,  Pratyush Yadav <pratyush@kernel.org>,  Shuah Khan
- <shuah@kernel.org>,  Shuah Khan <skhan@linuxfoundation.org>,
-  linux-kselftest@vger.kernel.org,  kexec@lists.infradead.org,
-  linux-kernel@vger.kernel.org,  linux-api@vger.kernel.org,
-  sashiko-bot@kernel.org,  kernel-team@meta.com
-Subject: Re: [PATCH v2 2/2] selftests/liveupdate: Test ENOTTY for unknown
- ioctl numbers
-In-Reply-To: <af0418a555337f9f016f8bf5d4853ad2e132396e.1796251200.git.chris@chrisdown.name>
-	(Chris Down's message of "Wed, 02 Dec 2026 14:44:42 -0800")
-References: <cover.1796251200.git.chris@chrisdown.name>
-	<af0418a555337f9f016f8bf5d4853ad2e132396e.1796251200.git.chris@chrisdown.name>
-Date: Thu, 03 Dec 2026 11:14:55 +0000
-Message-ID: <2vxzv75aty34.fsf@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Lupickho
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261203121736euoutp02a0dd0058094efaefcd73bf1e66e4861d~tvZDOMQ9u1594315943euoutp02e
+	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 12:17:36 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261203121736euoutp02a0dd0058094efaefcd73bf1e66e4861d~tvZDOMQ9u1594315943euoutp02e
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796300256;
+	bh=LQrXc3LIvtY2ZLWnR16mUyHmdlscY8IcyrXSJM6ZBOY=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=LupickhorJUMpmygOli536LYFX5gbN07dFrQ0EvEkzPxzy0wJpxjorxQ9va0bfCKf
+	 6cc/+CpS09ptpq0MQJ42LSTwLtmPD2P5d24m6qL875HWr3hBHM3Hm1+cmI9STC+2A/
+	 gR0CZryDSgtiiYXx0GhHW/3QKuk+FWVMjV94LpIY=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261203121735eucas1p1a13ee6a4ae29e6b858121e68631246d5~tvZC4yGIW1389413894eucas1p1X;
+	Thu,  3 Dec 2026 12:17:35 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261203121734eusmtip1433525f664582e1d6153e96e65a3ff3f~tvZB1rvyA2496724967eusmtip1D;
+	Thu,  3 Dec 2026 12:17:34 +0000 (GMT)
+Message-ID: <778b6afe-b25e-4906-bf4d-c6cead3bddd3@samsung.com>
+Date: Thu, 3 Dec 2026 13:17:34 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -65,19 +64,55 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH 0/3] dma-debug: skip irrelevant buckets for partial
+ syncs
+To: Juanlu Herrero <juanlu@fastmail.com>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Jakub
+	Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Shuah Khan
+	<shuah@kernel.org>, Robin Murphy <robin.murphy@arm.com>, Eric Dumazet
+	<edumazet@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org, iommu@lists.linux.dev
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261110-zcrx-dma-debug-registration-v1-0-48743ea61631@fastmail.com>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261203121735eucas1p1a13ee6a4ae29e6b858121e68631246d5
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261110213736eucas1p1eab83ca5602049b731a5e4937b7d8c4f
+X-EPHeader: CA
+X-CMS-RootMailID: 20261110213736eucas1p1eab83ca5602049b731a5e4937b7d8c4f
+References: <CGME20261110213736eucas1p1eab83ca5602049b731a5e4937b7d8c4f@eucas1p1.samsung.com>
+	<20261110-zcrx-dma-debug-registration-v1-0-48743ea61631@fastmail.com>
 
-On Wed, Dec 02 2026, Chris Down wrote:
-
-> Check that command numbers outside the ioctl tables of /dev/liveupdate
-> and of a session fd fail with ENOTTY, not EINVAL.
+On 10.11.2026 22:36, Juanlu Herrero wrote:
+> Make the ZCRX area size configurable, skip DMA debug buckets that cannot
+> contain a partial sync, and add KUnit coverage for bucket bounds.
 >
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+> Earlier Fastio ZCRX registration means with DMA debug enabled:
+>
+>   driver   pages    before     after      time saved
+>   mlx5      65536   4.720 s    0.942 s     3.778 s
+>   bnxt_en  131072  10.658 s    0.556 s    10.102 s
+>
+> These runs used an earlier patch revision and workload. Later
+> SG-controlled CX7 runs showed no overall registration gain.
+>
+> Validation: KUnit with KASAN/lockdep, W=1 build and checkpatch passed.
+>
+> Codex assisted with implementation, review and validation.
+>
+> Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
 
-Reviewed-by: Pratyush Yadav <pratyush@kernel.org>
 
-[...]
+It took me a while to understand this optimization and indeed it looks
+correct. I would like to take the whole patchset to dma-mapping-for-next.
+Any objections about taking also the first patch via my tree?
 
+Best regards
 -- 
-Regards,
-Pratyush Yadav
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
+
