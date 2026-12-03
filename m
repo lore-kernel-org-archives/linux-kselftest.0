@@ -1,61 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796283579;
-	b=aK2P/b0FjnnZO1E6el0haNev7VRzJtBm76KwuDiZM5kfjlqU7r2hexgYyNN2ErKMjEK5
-	 v/Bo2lIi/cRgXY1teNSGvvy6La5v076GEXoCSy7+BDytiau2aBKBCC8mtdLyb9O4WxxYe
-	 Ove5cHHtDG5YiFleJGzYbAeEUhI0duqW01Y3LpWk4QUwZWcg799/BGSRu4EnGHbiRgte9
-	 bmEBWG16XfcM5CsndO+rZ1YoV1Dl+5D/0En34AN1YfrEq3K2ffztT10bTM72jWRq1upe8
-	 qu8H3tbSZiq2NOIsZJzZ1NsWpUG9s2Va4Bb37r0t1u53oAlQRJ6ujJ6/DwVIL6g+1qA==
+	t=1796284331;
+	b=MwamFGCpoEBNQFnfkd90gi1LGHeO5opgc+Pcjwbv7uQ20p/dwEKMAMB6JzVxb2G7NO1A
+	 v88EBFsrBeqdzPbWzRu1CPhhMjCuutpQRy2kcdzmrxMN8oAAbND+P32nvjSXrxZKW/3dT
+	 h4fb8z1uD5dqtzOStzMDQ0RU1YmsuOp8wmsqPJzFomMre2zXnIo5x8Xrzo5JWqv9SdU8i
+	 1+ZRR9wb3rvDd0AtdQGWj3iKwjoMEkpD41H69hcbWzxGVGoMQtQm8PQJ8qv/hD8xDESiY
+	 9sELapSx4SsvaJ3IHSL3535PuRgNynJUWuNfjLr2RH+Xg5zgWRhoL1OUPXSDD845bOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283579;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=a/cD/xig+LH8Zo+LxyLFtKfv7lQxtIeXyxNFWYWQswA=;
-	b=1KUqRv3n0W4TwDcYZhXLne4irb07f6fbmEYF7i++wL8rm9l9tqrXnlT1ZWSfn45zg+PK
-	 B2U1MfjDLjmpFd7lyOCFdeVL0SDm+PsgHSLE2oO8PYKOsK7qkQJOom9Xxkq164xr7TVJp
-	 dvQgzf9EBZGRfPYINlKTMgYnnxFkuy+9vaWsdyeoGlL1IAfBRmhSPmLqale1KJXT45qab
-	 vgixGL8vifY8gQnIqfh4RbdY+wFmU+WGEO9jCouECupnHeavc3+S18d5Lx07DO+EPUieI
-	 fVnuO4Yoa5DIg8K7Y6AnCmSliqZ/in56X0MDFCd8YtJDgLNma3JjHJZpTgFfNWCLNMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284331;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=elKuqGhRPUKzjOypfsb1UiP7euSbeF4KLcfVnFYNG+M=;
+	b=IUf4sekB8BJtavlXdMA1MhXSCZDQqP5Bn5WPEOWRrhTD6ay3mJ6qyMpr5b3QVBKT2gjb
+	 nDplzIZ+4xKZpXVWmlyDTfxSkPYwBsa6XKsJ6+/Dk7a6CdP1d0/SGrxe4e7czB2KdfHi8
+	 wzRgfW21FQ75h0C6paGF5Y1pRsOBcyqWKl9/CQTqoEldH0yL7gdwzjCND3Vjff7dtBQ7K
+	 O0tmOe/kGsAFXvN+0GVInjg4m9xpgxNDI6Cba5aiFXfLAM9r/JuxD3p8Jbc96SAImOqh2
+	 BLBpkcZs+YSUG0cKkHGWnmIbyfgsSrt/Z66pmEJ2sFaZJEb7iHVBT7vbMv1Lcd3YTkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="cuU8tR/k";
-	arc=none smtp.remote-ip=115.124.30.100
-Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="WV3wWQS/";
+	arc=none smtp.remote-ip=95.215.58.62
+Received: from mta1.migadu.com (out-62.mta1.migadu.com [95.215.58.62])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A287606A32D;
-	Thu,  3 Dec 2026 07:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A287606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA26606A334
+	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 07:52:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEA26606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cuU8tR/k
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796283575; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=a/cD/xig+LH8Zo+LxyLFtKfv7lQxtIeXyxNFWYWQswA=;
-	b=cuU8tR/kPQKnW/6Xb4n8gx2zSaR4JJlz6vTsgJ3LZqeE82o1s30+wN8Vd4WBpNxq8iNgNr94751JhFJmazGZz6Fu8QWg5E8a405mRnFOn1es8ftVxKogYiSD/hKDya4Wi1BlP6IFsRdTcZRweRojEOgOP4jEJcUTpmbJ9xPiZ8Q=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R211e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=yaoyuan@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XGDQeX1_1796283572;
-Received: from localhost(mailfrom:yaoyuan@linux.alibaba.com fp:SMTPD_---0XGDQeX1_1796283572 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 03 Dec 2026 15:39:33 +0800
-Date: Thu, 3 Dec 2026 15:39:32 +0800
-From: Yao Yuan <yaoyuan@linux.alibaba.com>
-To: Jia He <justin.he@arm.com>
-Cc: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, 
-	joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, 
-	yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
-	pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v3 2/4] KVM: arm64: nv: Inject an SEA when the VNCR walk
- cannot set the AF
-Message-ID: <jyiy4texxry42hupqiqhgfbikhjwcoulp76hdb2jho64gy3z7b@2nesaw5ni2s2>
-References: <20261128011447.3588988-1-justin.he@arm.com>
- <20261128011447.3588988-3-justin.he@arm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WV3wWQS/
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=bFPTo9IhJsBPZVzMB08LOhwAq04a4yN5DDn/MsvxvKU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796284327; v=1; x=1796889127;
+ b=WV3wWQS/93UL++GD8pwoT8aE/YpKwKFf81yTzFFHBVKhNBwIP+pl0YiMFFdJih2UmynyIJ87
+ lcSbR/dVzOwwdYbcGv063jD8o9hHY27wLhLMPqvwdj0/Pepx0THBaPSGmoFvzARnz9zk6wT/hR6
+ o8pRRanBAjjdM/qLkb217X2Y=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 9592dc38a39154d5;
+	Thu, 03 Dec 2026 07:52:06 +0000
+X-Mizu-Trace-ID: 9592dc38a39154d5
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 15:51:59 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: netdev-bot+sashiko@kernel.org
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	tonghao@bamaicloud.com, razor@blackwall.org, shuah@kernel.org,
+	jiangjiehua1@huawei.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net v2 1/3] Revert "bonding: do not set usable_slaves for
+ broadcast mode"
+Message-ID: <axEe43xZ6oilYqtp@fedora>
+References: <20261201-bond_broadcast_updelay-v2-1-969e1844f2c4@kylinos.cn>
+ <179627939130.3146.1019948269668529702@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -65,57 +69,131 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261128011447.3588988-3-justin.he@arm.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179627939130.3146.1019948269668529702@kernel.org>
 
-On Sat, Nov 28, 2026 at 01:14:45AM +0800, Jia He wrote:
-> When the guest hypervisor enables hardware Access flag management
-> (TCR_EL2.HA), KVM's stage-1 walker sets the AF in the descriptor that
-> maps VNCR_EL2 with __kvm_at_swap_desc(). If the descriptor is in a
-> read-only memslot, the update fails with -EPERM and walk_s1() records an
-> SEA on translation table walk in the walk result.
->
-> kvm_handle_vncr_abort() does not handle -EPERM. It neither injects the
-> fault nor maps the VNCR page, and returns to the guest. The guest takes
-> the same VNCR abort again and never makes progress.
->
-> -EPERM can only come from this AF update. The VNCR walk uses the EL2&0
-> translation regime, which has no stage-2.
-
-LGTM.
-
-Reviewed-by: Yuan Yao <yaoyuan@linux.alibaba.com>
-
->
-> Treat -EPERM like the other walk failures and inject the recorded fault
-> into the guest hypervisor.
->
-> Tested with the selftest added in the next patch on a Neoverse-N2 host.
-> Without this patch, the vCPU exits about 1.3 million times in 5 seconds
-> on the same VNCR abort and makes no progress. With this patch, the
-> guest hypervisor receives an SEA on translation table walk at level 3.
->
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/sashiko-outbox-230439@kernel.org/
-> Fixes: bff8aa213dee ("KVM: arm64: Implement HW access flag management in stage-1 SW PTW")
-> Signed-off-by: Jia He <justin.he@arm.com>
-> ---
->  arch/arm64/kvm/nested.c | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 08582fbc09d5..523d71d4df13 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -1743,6 +1743,7 @@ int kvm_handle_vncr_abort(struct kvm_vcpu *vcpu)
->  	case -EINVAL:
->  	case -ENOENT:
->  	case -EACCES:
-> +	case -EPERM:
->  		/*
->  		 * Translation failed, inject the corresponding
->  		 * exception back to EL2.
+On Thu, Dec 03, 2026 at 06:29:51AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] Looking only at this commit: after the revert,
+>   bond_set_slave_arr() publishes bond->usable_slaves for…
+> - [Low] bonding: missing Fixes trailer on revert of commit 45fc134bcfad
+> 
 > --
-> 2.34.1
->
+> 
+> Revert "bonding: do not set usable_slaves for broadcast mode"
+> 
+> This reverts 45fc134bcfad so that bond_set_slave_arr() publishes
+> bond->usable_slaves in broadcast mode again. The goal is to let
+> bond_miimon_inspect() skip updelay when no slaves are usable. The
+> commit message says the follow-up patch, "bonding: update slave array
+> on link change for broadcast mode", handles the stale array side.
+> 
+> > diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+> > index 042d7c75548fa..d6675e87d06b6 100644
+> > --- a/drivers/net/bonding/bond_main.c
+> > +++ b/drivers/net/bonding/bond_main.c
+> > @@ -5140,18 +5140,13 @@ static void bond_set_slave_arr(struct bonding *bond,
+> >  {
+> >  	struct bond_up_slave *usable, *all;
+> >  
+> > -	all = rtnl_dereference(bond->all_slaves);
+> > -	rcu_assign_pointer(bond->all_slaves, all_slaves);
+> > -	kfree_rcu(all, rcu);
+> > -
+> > -	if (BOND_MODE(bond) == BOND_MODE_BROADCAST) {
+> > -		kfree_rcu(usable_slaves, rcu);
+> > -		return;
+> > -	}
+> > -
+> >  	usable = rtnl_dereference(bond->usable_slaves);
+> >  	rcu_assign_pointer(bond->usable_slaves, usable_slaves);
+> 
+> [Severity: Low]
+> The changelog identifies the reverted commit and carries Cc: stable,
+> but there is no Fixes: trailer. This revert fixes a regression that
+> 45fc134bcfad introduced. bond_set_slave_arr() stopped publishing
+> bond->usable_slaves in broadcast mode, so bond_miimon_inspect() could
+> no longer set ignore_updelay. Shouldn't this carry a Fixes: tag
+> pointing at 45fc134bcfad ("bonding: do not set usable_slaves for
+> broadcast mode")?
+> 
+> This matters for more than tidiness. Stable backport tooling uses
+> Fixes: to decide which trees need a patch. Patch 2/3 in this series
+> carries Fixes: e0caeb24f538 ("net: bonding: update the slave array
+> for broadcast mode") and depends on this revert.
+
+Stable tree will backport the whole series.
+
+> 
+> Suppose only the follow-up is picked for a tree that already has
+> 45fc134bcfad. The broadcast early return in bond_set_slave_arr() is
+> still there, so usable_slaves stays NULL. The new rebuild calls would
+> then not change the ignore_updelay decision at all.
+> 
+> Could the Fixes: tag be added in the next revision?
+
+OK, if there is a new version, I can add the Fixes tag.
+
+> 
+> [Severity: Medium]
+> On its own, can this commit leave a stale usable_slaves array in
+> broadcast mode?
+> 
+> At this point in the series, broadcast mode rebuilds the array only in
+> bond_enslave() and __bond_release_one(). bond_miimon_link_change() only
+> rebuilds it for BOND_MODE_XOR:
+> 
+> bond_miimon_link_change() {
+>     ...
+> 	case BOND_MODE_XOR:
+> 		bond_update_slave_arr(bond, NULL);
+> 		break;
+>     ...
+> }
+> 
+> bond_open(), bond_slave_netdev_event() and the ARP load-balance monitor
+> only check bond_mode_can_use_xmit_hash(), so they skip broadcast too.
+> 
+> With miimon and updelay set, bond_enslave() puts a slave that already
+> has carrier into BOND_LINK_BACK:
+> 
+> 	if (bond->params.updelay) {
+> 		bond_set_slave_link_state(new_slave,
+> 					  BOND_LINK_BACK,
+> 		...
+> 
+> That means the array published at enslave time has count == 0.
+> bond_miimon_inspect() then sees this on every later pass:
+> 
+> 	if (usable_slaves && usable_slaves->count == 0)
+> 		ignore_updelay = true;
+> 
+> Wouldn't updelay be ignored permanently here? That is the behaviour
+> 45fc134bcfad fixed.
+> 
+> It can also go the other way. An array built while slaves were up stays
+> non-empty after every link drops. Wouldn't the first slave to recover
+> still wait out the full updelay, which is the symptom this revert is
+> meant to fix?
+> 
+> The next patch, "bonding: update slave array on link change for
+> broadcast mode", resolves this. It adds BOND_MODE_BROADCAST handling
+> to bond_miimon_link_change(), bond_loadbalance_arp_mon(),
+> bond_slave_netdev_event() and bond_open().
+
+As you said, the later patch fixed the issues.
+
+Thanks
+Hangbin
