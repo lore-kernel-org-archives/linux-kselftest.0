@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310254;
-	b=geGf5qJzvFhkMXkO44/8RfaXXiJ9g9noGTPc3ZLbVlVlf9KhxPLDcTUSqDQKzq7p6l6a
-	 K5vgjbT+BXed5okV8CFk+eDL08v3cNgAGpvzVsfP9AYUbAdX6jPWR3QosTUwrdzwPztvu
-	 LFwUECvTIJxy0CmNtCGUaEDBiC086eY3SQyc/qkdBsovCt5Wm1Aal8z1p+IpFMgH5Av7R
-	 Hv9ZHu/+d7V2LBIff3fs2rhZCxH4V9+xLNmTyB4LpHR3nc5rw9/C01c9YiUbbXEq7Cz5B
-	 FQFhQWuZLybIdxP12GeQjuAT8HMwWW+Ch0stwyM4nPAcuOM2g3UMhgmJac57jkdbeEg==
+	t=1796310509;
+	b=O3TK9GeOGBuRJxE5ZUsPBhCINOK7HhkmZAx8X78W3u4ZZQ5Z572xwGG0ycFjCd8dVHk0
+	 aZrIjyeiy1w8KAAGMgsG5PDWYT6glW3ZR39LocZrhmwa6I0wGo9jU/hrcZA1GpUmOxVW0
+	 cVOa+riUcgKy9TNoT/Mg1Y1sW7DKXHoG24qr5pDc9/asmCkkiydp9ZOzJSRsdAHacO4MG
+	 ga+5KCZ46fvGKgKtrpAaBbAblCXpeYnffkCSmssmiSs/cjmpdEAQjsbpc0SbsmYxr0LsT
+	 3WfrXoGe0281YnnFpCyOyJWt3nErcsw5NmHUQNTiMveBwK0fFv1OMUBfVe/gS3G8SGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310254;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5KytoTvkWLnM7TNyJfwrElo2UvJPzWDRAHpU2bLx3Yk=;
-	b=GyFV7FnkEV+r+t5I5Gysl7LKi6Fan5VAboKtXY/LLg3pjhu9uRiwzXj8O2sZBpGyZjKC
-	 IOS98Zk/UBr4eJRU/ITjSXcRCDwMYqnE2vupt5xRxqtrabP9IHj0ToGVKO+JVZAdGYFpC
-	 vKnIVphZEPe3YnUJtl7kJyxm/kXyu9CfrH3un5GygWNkx0Krc/LQG/4GIXLl6PljddxyF
-	 Akl/wuJzu3BwcgmUYuKlDzj3y1DlGpxanLRhBlQ7FyZRnBjrSRcu6SdeyK/PODz7qMtsM
-	 C5wtKLBCdvE0pt1KCH9pwBFXm4E9wXhoMAdUJP6OZn8UiPGDj/6wfAqAl+lkQOSni8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310509;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YmsaTAiDowvmq6KF2ImkzFLUsmm37otxa9ZI4Oz7F0I=;
+	b=VqduTbrqzrrl0KG2nxs0kNu+LK5JZW0t4Jv0I8qR83mQtbZZJSbfAfcgf24bqezgNvRt
+	 8O7haAeVpT8n4FeZWvYCwE/YedYiRAV4XIuuR/yUyAmy7jidGbYkm7XfTlj4EhjbqeiPx
+	 xzmX2kdXeKgIt74iAv/iktXid6GoUkW2tMnKsVHwLGoC50d20UTSbHgbIwI1yFahH1DCA
+	 Ioiw0XladUF7A27BiDnkwxwaSpaNT2lOP3Y6ki/vFgcNV1bYPn7bhjCRDMrFDChlQQGbf
+	 4OPckz6KCLa3CIsGefbsz+pNVJZFNmi2BxmsaBbq55MYplxuRfrpTYcLNKZyvoTWotQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Xv/2Y6r/";
-	arc=none smtp.remote-ip=91.218.175.78
-Received: from mta0.migadu.com (out-78.mta0.migadu.com [91.218.175.78])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KasltqWt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FF5A606AC58
-	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 15:04:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FF5A606AC58
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 649C1606A330;
+	Thu,  3 Dec 2026 15:08:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Xv/2Y6r/
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=5xRYp01W2HSkj0QJYEwtJzfVbLQyl6Om0N3cZVN6IkY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796310251; v=1; x=1796915051;
- b=Xv/2Y6r/et8ib2SfoVPIUR2YgimhsjKE6PXj5WuwKRA4IOBLL+uCLbPtxYkFud2MwR6ypto5
- TiAm61sFqtuUGWkssCOJC2nsckESO0AvytRT6oXL14FCrtSqrUvIpDcfcQ+lEVO8LciXO13Ex7J
- Ame0XlLZSK24DgnqXkadaKQw=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bba3f96e46581c2f;
-	Thu, 03 Dec 2026 15:04:10 +0000
-X-Mizu-Trace-ID: bba3f96e46581c2f
-X-Migadu-Flow: FLOW_OUT
-From: Tao Cui <cui.tao@linux.dev>
-To: tj@kernel.org,
-	josef@toxicopanda.com,
-	axboe@kernel.dk,
-	ast@kernel.org,
-	alexei.starovoitov@gmail.com
-Cc: cgroups@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	daniel@iogearbox.net,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KasltqWt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 024961F00893;
+	Thu,  3 Dec 2026 15:08:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796310509;
+	bh=YmsaTAiDowvmq6KF2ImkzFLUsmm37otxa9ZI4Oz7F0I=;
+	h=From:To:Cc:Subject:Date;
+	b=KasltqWtyzjZnqiMK13+GvTMQluql0zp33ZECJ2hceoPBVmMoxEC8XZBPYHsv+NL4
+	 i7Zitl66ByJRP7gMOVvDOGcUPmfc3Wztbz5fLUs6CJ3OYX7BdTkW82u5qNPe+mAviW
+	 pzNeIvIaBSURhlrbtHgy+MbAWAHAoLvg2oXMO4nym4T6yR43G+w1sk8o1imsME0c5S
+	 3n1L4NN6+3aRCM6p5JVvkfsjoACiMzBjtVeaGAqmyafUc8FxBSFDx80Fo58IBK0q5J
+	 QDuwU/ioz4VVIJv58SMhGb9DwM1/82lVxSh34pLRVQUgeE/oJhmouc5vkRL3Y8W+Ge
+	 XIcsVAZLyy7ww==
+From: SJ Park <sj@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: SJ Park <sj@kernel.org>,
+	Brendan Higgins <brendan.higgins@linux.dev>,
+	David Gow <davidgow@davidgow.net>,
+	damon@lists.linux.dev,
+	kunit-dev@googlegroups.com,
 	linux-kselftest@vger.kernel.org,
-	cui.tao@linux.dev,
-	cuitao@kylinos.cn,
-	ameryhung@gmail.com
-Subject: [PATCH v15 4/4] docs: cgroup-v2: document the iocost BPF cost model attachment
-Date: Thu,  3 Dec 2026 23:03:38 +0800
-Message-ID: <20261203150338.2625598-5-cui.tao@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203150338.2625598-1-cui.tao@linux.dev>
-References: <20261203150338.2625598-1-cui.tao@linux.dev>
+	linux-mm@kvack.org
+Subject: [PATCH v2 0/3] mm/damon: treat DAMOS core filters as a primary target selection method
+Date: Thu,  3 Dec 2026 07:08:16 -0800
+Message-ID: <20261203150821.730276-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -81,103 +63,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Tao Cui <cuitao@kylinos.cn>
+DAMOS access pattern and core filters are treated as a primary and a
+secondary target region selection method, respectively.  DAMOS target
+regions are initially selected with the access pattern.  Later core
+filters are applied additionally when needed, in the middle of lower
+level operations.  DAMOS quota goal type eligible_mem_bp is ignoring the
+core filters.
 
-Document the BPF cost model attachment in the io.cost.model section
-of the cgroup v2 documentation: attaching an iocost_model_ops
-struct_ops to a device by its major:minor, the model=bpf readback
-while attached (ctrl keeps describing the coefficients), the builtin
-model coming back on detach, and ctrl writes never selecting a model.
+Core filters are effectively applied on all places that
+damos_access_pattern is applied, except the eligible_mem_bp DAMOS quota
+goal type handling.
 
-Suggested-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
----
- Documentation/admin-guide/cgroup-v2.rst | 56 +++++++++++++++++++++----
- 1 file changed, 48 insertions(+), 8 deletions(-)
+Promote DAMOS core filters to a primary target selection method.  Use it
+in the central high level place that the damos_access_pattern is
+handled. Split out damos_access_pattern to a function and call it
+directly from the eligible_mem_bp handling, to keep the old behavior.
 
-diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-index 2f792ff29425..a3fafbea9657 100644
---- a/Documentation/admin-guide/cgroup-v2.rst
-+++ b/Documentation/admin-guide/cgroup-v2.rst
-@@ -2056,8 +2056,9 @@ IO Interface Files
- 	currently implements "io.weight" proportional control.  Lines
- 	are keyed by $MAJ:$MIN device numbers and not ordered.  The
- 	line for a given device is populated on the first write for
--	the device on "io.cost.qos" or "io.cost.model".  The following
--	nested keys are defined.
-+	the device on "io.cost.qos" or "io.cost.model", or when a BPF
-+	cost model is attached to it.  The following nested keys are
-+	defined.
- 
- 	  ======	=====================================
- 	  enable	Weight-based control enable
-@@ -2111,13 +2112,50 @@ IO Interface Files
- 	implements "io.weight" proportional control.  Lines are keyed
- 	by $MAJ:$MIN device numbers and not ordered.  The line for a
- 	given device is populated on the first write for the device on
--	"io.cost.qos" or "io.cost.model".  The following nested keys
--	are defined.
-+	"io.cost.qos" or "io.cost.model", or when a BPF cost model is
-+	attached to it.  The following nested keys are defined.
- 
--	  =====		================================
-+	  =====		==========================================
- 	  ctrl		"auto" or "user"
--	  model		The cost model in use - "linear"
--	  =====		================================
-+	  model		The cost model in use - "linear" or "bpf"
-+	  name		The name of the attached BPF cost model, shown only while "model" is "bpf"
-+	  =====		==========================================
-+
-+	When BPF cost model support is available, a BPF cost model
-+	can be bound to a device by attaching an
-+	"iocost_model_ops" struct_ops carrying the whole disk's
-+	major:minor as encoded by makedev(3) in its "dev" member (a
-+	partition's major:minor is rejected).  The loader supplies
-+	"dev" when the map is created and it cannot be changed
-+	afterward.  Attaching creates the controller if needed, like an
-+	io.cost.model write does, switches the device's pricing to the
-+	model and populates the device's line in this file and in
-+	"io.cost.qos" if it did not exist yet.  Attaching fails with
-+	-EBUSY if the device already has a model attached, with
-+	-EINVAL if the model fails its attach-time validation, with
-+	-EOPNOTSUPP if dev names a partition or a device without a
-+	multiqueue queue, and with -ENODEV if dev does not name an
-+	existing device or if the device has gone away.  Updating the
-+	link to a different model is not supported and fails with
-+	-EINVAL or -EOPNOTSUPP; switching models requires detaching
-+	first.  The attached model prices IOs only while the
-+	controller is enabled through "io.cost.qos"; attaching does
-+	not enable it.  IOs issued directly by the root cgroup bypass
-+	the model's per-IO pricing; the completion-time sizing of
-+	their requests still uses the attached model's transfer
-+	coefficients.
-+
-+	While a model is attached, "model" selects between it and the
-+	builtin model: "model=bpf" switches to the attached model and
-+	"model=linear" switches back to the builtin model, and neither
-+	detaches the struct_ops.
-+
-+	Detaching removes the model, after which "model=bpf"
-+	fails and the device prices with the builtin model again.
-+	Device removal ejects the attached model as well, while the
-+	struct_ops link remains until userspace destroys it.  "ctrl"
-+	accepts only "auto" and "user" and never selects a model.  The
-+	builtin coefficients take effect again when switched back.
- 
- 	When "ctrl" is "auto", the kernel may change all parameters
- 	dynamically.  When "ctrl" is set to "user" or any other
-@@ -2125,7 +2163,9 @@ IO Interface Files
- 	automatic changes are disabled.
- 
- 	When "model" is "linear", the following model parameters are
--	defined.
-+	defined.  They remain writable while "model" is "bpf"; while
-+	"bpf" is selected, the readback shows only "model=bpf" and the
-+	attached model's "name".
- 
- 	  =============	========================================
- 	  [r|w]bps	The maximum sequential IO throughput
+Remove unit tests that were too duplicated and will fail after the
+change, via patch 1.  Make the promotion via patch 2.  Clarify the
+changed eligible_mem_bp behavior on the kernel-doc comment, via patch 3.
+
+Changes from v1
+- v1: https://lore.kernel.org/20261202151518.618069-1-sj@kernel.org
+- Restore eligible_mem_bp behavior.
+- Wordsmith commit message.
+Changes from RFC v2
+- RFC v2: https://lore.kernel.org/20261201145302.91868-1-sj@kernel.org
+- Rebase to the latest mm-new.
+- Drop RFC.
+Changes from RFC
+- RFC: https://lore.kernel.org/20261130152242.90137-1-sj@kernel.org
+- Restore dasmos_test_apply_scheme_quota_sz().
+- Rebase to the latest mm-new.
+
+SJ Park (3):
+  mm/damon/tests/core-kunit: drop apply_scheme()-internal filter tests
+  mm/damon/core: apply damos core filter in __damos_valid_target()
+  mm/damon/api: clarify node_eligible_mem_bp is access pattern-eligible
+
+ include/linux/damon.h       |   5 +-
+ mm/damon/core.c             |  31 ++++--
+ mm/damon/tests/core-kunit.h | 210 ------------------------------------
+ 3 files changed, 23 insertions(+), 223 deletions(-)
+
+
+base-commit: 1a7610248a3802e38124ce66b07eef12277be9a0
 -- 
-2.43.0
-
+2.47.3
