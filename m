@@ -1,77 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796261079;
-	b=S7dQL3tQLbIsnSUL4LBKePW+eq4WfmNFlPUSydFv6br5MmHjmuosvD8bkJ4NmiaMh4wL
-	 KQFEL3IJSEdIRLD7cLMfDiFhAswcGACE/U19Cdh5sUlbISCnAYLm0iYSFZY4+oz1DYGj/
-	 UbtYsFtVL/8b1o/+TeAcWb0r9HwGtS5bjnDil4HLXfPhVjYP+sGr4K1TDSAL74jrCphwf
-	 Z2dvHySaWiL6W58LWQmHKgAZi4wUKZ3jFNdlE748T6UZABR5O1jhWfKX6u6uP7Nzih4gK
-	 3WEQUUsCzqyzfGbV6vefq3dvgZporV0mR81A3/P7bIeTvwubQAbK/bjpKDmBLXgJmyA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796261079;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Importance:User-Agent:X-Mailer;
-	bh=stOpbKJR9rvvJYXmo7eGoixQS75g8r1c4iRt5WfX2SU=;
-	b=YY31cFcla3DOV4Jp5EFH4l7ugouSXmrf5BjWXSQ3TX+gb/j+dZQeFfWIWSeLRhCYNEBH
-	 yGE/WRwPhBC1fEYDZSewnPkMiutEi9b0TwSUgEY5O+DJ4NIwUVUGpvAiLaQ0w0Y8i65fV
-	 wn0mryVxn7+IKIHRj3k0vodw2sHJ1UzVNS7obqhP4MzJKbwg6Fe0RW0e94wcmwRhAe7P1
-	 zLKXdNSvmh24+Y4PAhZoyHfD9U12CE25O5niWE2gO7h+W896PpAypsRpiTefz9MS3cwQA
-	 flDA6J0u9hWldAQ+B630zhMyjVnTmA7LzxNp4GuwnPArKBBNtmGLvLICGXa+RBWw95A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=asgari.net;
-	spf=pass smtp.mailfrom=asgari.net;
-	dkim=pass header.d=asgari.net header.i=@asgari.net header.a=rsa-sha256 header.s=zmail header.b=OoSyUpEM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.50
-Received: from sender-of-o50.zoho.eu (sender-of-o50.zoho.eu [136.143.169.50])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796262061;
+	b=mp9AhfN91xiFz2EzZrbAacKosIoyUQTpnNUiNWXlTVbai+qrhiPMxzyPGafrJBigxhS6
+	 qPuZx7cEuSPzGU6lpkzNYaEHPNkFNYwffPahiPhHRHv2XOYVvunawUUmum8Y1iYTYhSIR
+	 yYLSoPylskSw9OpGVYgMwqkH+6EicvZeTSL7rz6Iv6PQyRyeS9qjil9WoLBjICA/PIHUg
+	 MfVvnt2xXg32VI0R0/TeMoXLqi81kZNHIGPkaEiJofU4r4LsMIVH2gYYyKmwRqnHPlgbY
+	 LZgvMI2xqdArIWZPQ2KPmzd1i2FU9emHNBPTtqXU1eBKSOzfbta19O1qOhvKEwb4a4w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796262061;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=m8s+zto1FDw+JsETmFdAQeaB1KR87QNNtuRLNurlD+w=;
+	b=nBgdmRp7sk16o45BkBYJ1f38HNuw4NcaJ412y49m+J0X/ovHXyCYGiXShgtRcyYUTsrJ
+	 OimXNk0Kf7CK8X9g/jCed/0CzejFfcxhQsHPbb5OpcFpnBPfAgdJlMrDvEuuSKzmMO4rq
+	 VLNijsRnHacM4yiJoOgmyi4ACW1b0VKn0OnBvK/kwUOa8ejbrxIZbltNY+dIClGlTlf+t
+	 RptvvQbrZ3dcEQ/MLu07aV9kAMbwJ1xRh0rObNP3Vq2irPifF7oebhK/Gv5gbdjU4MGmf
+	 s9nFwwjrmafbGcgffxV2ztV3scNo7zjEIEh2Tisp4pbtZ0gKXfBwXbhLakYwaz0zpwQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nifqs2QL;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC9C2606A322;
-	Thu,  3 Dec 2026 01:24:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC9C2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=asgari.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asgari.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7E8E606A32F
+	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 01:41:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7E8E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=asgari.net header.i=@asgari.net header.a=rsa-sha256 header.s=zmail header.b=OoSyUpEM
-ARC-Seal: i=1; a=rsa-sha256; t=1796261041; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=BQAuN1EZOOLnatxn5I++rM3sU2WQoSNQwsvpoVvoQ/p05IyenJSNN052B96krmQ1NJFjYqUKw8PgU7SPC+qS+Ufp1OTnKDUm8gB9pG7cbabfFi5Ag94kPpxYJLuHca+k4DRlcqKXAFwIIjC1vQtSy/yO/BFuVS7csPT62y+yqV8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1796261041; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=stOpbKJR9rvvJYXmo7eGoixQS75g8r1c4iRt5WfX2SU=; 
-	b=Cg/saayvuTsBWDeM/auHC7vqc6Slekmgjco9vWiMnIQiQRysac3a1VXO5fmUelKEeNFKOTfG2Ud91eoMtSvQvudC8LEYLPbbZnySxUNlN61sZEicGWMiwDV5F1wos4Ft+23tfefuqV25v9LnTyvVC2hpN2DtqANvw1/jESF2BKI=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=asgari.net;
-	spf=pass  smtp.mailfrom=alireza@asgari.net;
-	dmarc=pass header.from=<alireza@asgari.net>
-DKIM-Signature: a=rsa-sha256; b=OoSyUpEMoU9sr6x9q3oUU1tEpfL+7v73kwnWrBbogmRrkTc7nx6DFZgynEf5pQ/lvA4aybnRdLSw6EEk/1uPRmAO/pkd93heba/RYq48huTIcwzzaAvOpxFPE/QqI0etHyLsTtQSviz/JO907J0biUJytIk6HMD1jRZ8phtxqJg=; c=relaxed/relaxed; s=zmail; d=asgari.net; v=1; bh=stOpbKJR9rvvJYXmo7eGoixQS75g8r1c4iRt5WfX2SU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: from mail.zoho.eu by mx.zoho.eu
-	with SMTP id 1796261040407239.82189989196013; Thu, 3 Dec 2026 02:24:00 +0100 (CET)
-Date: Thu, 03 Dec 2026 02:24:00 +0100
-From: Alireza Asgari <alireza@asgari.net>
-To: "Chris Down" <chris@chrisdown.name>
-Cc: "netfilter-devel" <netfilter-devel@vger.kernel.org>,
-	"linux-mm" <linux-mm@kvack.org>,
-	"Johannes Weiner" <hannes@cmpxchg.org>,
-	"Michal Hocko" <mhocko@kernel.org>,
-	"Roman Gushchin" <roman.gushchin@linux.dev>,
-	"Shakeel Butt" <shakeel.butt@linux.dev>,
-	"Muchun Song" <muchun.song@linux.dev>,
-	"Andrew Morton" <akpm@linux-foundation.org>,
-	"David Hildenbrand" <david@kernel.org>,
-	"Pablo Neira Ayuso" <pablo@netfilter.org>,
-	"Florian Westphal" <fw@strlen.de>, "Phil Sutter" <phil@nwl.cc>,
-	"Shuah Khan" <shuah@kernel.org>, "Tejun Heo" <tj@kernel.org>,
-	"Vladimir Davydov" <vdavydov.dev@gmail.com>,
-	"Zhang Jiao" <zhangjiao2@cmss.chinamobile.com>,
-	"Song Hu" <husong@kylinos.cn>, "cgroups" <cgroups@vger.kernel.org>,
-	"netdev" <netdev@vger.kernel.org>,
-	"linux-kselftest" <linux-kselftest@vger.kernel.org>
-Message-ID: <1a23980510b.3d4752d5694007.6472714936139772114@asgari.net>
-In-Reply-To: <av0dwzvTBXXLqWCa@chrisdown.name>
-References: <20261115-b4-nfqueue-memory-accounting-v1-0-b9cc30819997@asgari.net> <av0dwzvTBXXLqWCa@chrisdown.name>
-Subject: Re: [PATCH RFC nf-next 0/9] netfilter: nfqueue: account queued
- memory and reserve capacity
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nifqs2QL
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8a07078200fso7308166b3a.2
+        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 17:41:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796262060; x=1796866860; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=m8s+zto1FDw+JsETmFdAQeaB1KR87QNNtuRLNurlD+w=;
+        b=nifqs2QLEQ2MS6ESehbTcCpWWa3VQ2bzCQ9K+YvCvwVJWTpDAskcpJUdrCXkh1hUk8
+         29EHsVmYGz4fty+MJU3Ml99Kkfsl4h8Wy+C8TTRAPY1zBF9ldi/u6ZWwyD46Dj3VftGf
+         1PvODOzENZemsOSox61ldhKkEnv0LrJTI4LFFVo0xPPechMN2VeGIh3tLhJzrcNUsnwx
+         uuoNhgVyq3IZp77TqTyW0zZNSdDGT+RO9wzjb0ssUO0lDLLOZ+3FUqSBh3S1+jXG+ddr
+         gZLLsR+fV0URKxqvcuYb+DBT4tvcWMAoRNsgE56O+13S9Dgf4atC17pM6Owu5zQy+c/u
+         EgNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796262060; x=1796866860;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=m8s+zto1FDw+JsETmFdAQeaB1KR87QNNtuRLNurlD+w=;
+        b=Rmsup5PzhzHkWnd+bnO+VU1wL8HRGK4mU70caqs4K6noBWWOQmuU51v8ojqQqrOyq6
+         193fhCZpXc63BmTnU4xIIc5Puvrm75RDRwb2EC7LteHv/2thikm61bR8nuWLOnA2wexk
+         CdWxXlAARs5jxPt2KPB4r6CE2c1/0/EQV88WFDGMkT9CcSP6oDFGTU7lhGOp1+2HmfI3
+         mgEA/xvCyMN9vSOQKlhEeiQRpz14+F/RgRgrelXAhnAdU2FK3/MiyaoKqLeklN0AeGDf
+         B211gxXuwaU8n1AO0uT+gi2xWutEl6r0FKJ2VcUwnTauJ1gs/w3qnPkKtyqw05+EMIEd
+         +urg==
+X-Forwarded-Encrypted: i=1; AL+hErG3czZ4ksjWHQmEJAwdHitEOnZYVLAkq2zkjJmO/K2xgnrvlTMuG0rr9p51iU1gm/cQT4Lv7kp2MUsOq+wx8mo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XN19PgX27AoyB+KRYLKPBtyzpNe6FJtw1oaf32MOaXyk/nEXj
+	pgyUhpV/Cct4hTguO8xC1ZzWRtv0eW9u7epcKywhz2ZTLioCT5oq/6Ze
+X-Gm-Gg: AZFdTZdOKBcAPjLC71ep7tHhBxvFlyR4Au/lO5ZE6hiGBx0OJMtpib3m7189z1325gG
+	2OTIkpICssxWAOZTKFnia6pvClI4mJkiPU8axKufCx0UT2BS4/mD04BgQqK5HYMHdc4SWa3c+Aa
+	x5CMPct8eNE8aru3bij8GIZUXQHNTxoWXF/+TS1rB8QxOhPLSVHjGqdmex26dEcjEBfc7CbQkQ0
+	3ppE2DNcfwxbMqVPjpYlBTQCwHV/5YZXw2T2lvqXjvalbSEABoqGgyWZrMaB8Kd4kiRnzZT9A87
+	8IJaHjbzk5Z5l/hymRZfn1JndeGJWtVN+9y+zk0lArpAuntIbuJ0Xf5AJKOsNJfS7HPwHvJJ5k1
+	GRLx8NaqCJvrd92HGT7fqvg5J8tR77SLBBuZ+Ta3j8I5srLX0ztGdKobq5UMnQGFLiZCnETcpdv
+	UEwwbooWzKKDsBascH6FEMnORQph4b7m9gNJCAiD/5ij65QTX+mQ21Id9YWiTxKO3z3ydlKuKsU
+	ZWT+qBBiIGi94YAUqI4jPeWi82dLcXRZzqnWwRiXGNKdKqAIx483cguAsfUZ/qmi6aI1aRfsCTU
+	vK3iSQyL099fDM2kJ6p24syhiQXSdDu9wZKZ1C0Qlzv1+xvqZIbyr5q3A4GKxJgCDRZFfoqvKyb
+	4OaAfI135xr8SKKy6jy/G5/eI+qgYK03MkzsVCWlH6x+sbuTVR6I9jw0=
+X-Received: by 2002:a17:90b:3f0e:b0:3ab:1481:69e5 with SMTP id 98e67ed59e1d1-3b41c8ffb06mr44436895a91.11.1796262059785;
+        Wed, 02 Dec 2026 17:40:59 -0800 (PST)
+Received: from localhost ([153.61.198.253])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10dadsm1613981a91.5.2026.12.02.17.40.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 17:40:59 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -80,86 +88,97 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-Importance: Medium
-User-Agent: Zoho Mail
-X-Mailer: Zoho Mail
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 03 Dec 2026 01:40:58 +0000
+Message-Id: <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com>
+Cc: "Alexei Starovoitov" <ast@kernel.org>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu"
+ <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa"
+ <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "John Fastabend"
+ <john.fastabend@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
+ Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
+ <mathieu.desnoyers@efficios.com>, "Peter Zijlstra" <peterz@infradead.org>,
+ "Ingo Molnar" <mingo@redhat.com>, "Arnaldo Carvalho de Melo"
+ <acme@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Mark Rutland"
+ <mark.rutland@arm.com>, "Alexander Shishkin"
+ <alexander.shishkin@linux.intel.com>, "Ian Rogers" <irogers@google.com>,
+ "Adrian Hunter" <adrian.hunter@intel.com>, "James Clark"
+ <james.clark@linaro.org>, "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski"
+ <matt@bobrowski.net>, "Shuah Khan" <shuah@kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
+ <linux-perf-users@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH bpf-next 1/4] bpf: Add log support for perf link_create
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Leon Hwang" <leon.hwang@linux.dev>, <bpf@vger.kernel.org>
+X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
+References: <20261202153739.57959-1-leon.hwang@linux.dev>
+ <20261202153739.57959-2-leon.hwang@linux.dev>
+In-Reply-To: <20261202153739.57959-2-leon.hwang@linux.dev>
 
-Hi Chris,
+On Wed Dec 2, 2026 at 3:37 PM UTC, Leon Hwang wrote:
+> BPF_LINK_CREATE returns -EINVAL for several perf event attach failures.
+> It also returns -EEXIST when the perf event already has a program or
+> when the same program is attached to the trace event through another
+> perf event.
+>
+> Pass the link log through the perf event attach path so callers can
+> tell which check failed. Keep PERF_EVENT_IOC_SET_BPF on the same path
+> without a log. Provide a bpf_log() stub for builds without
+> CONFIG_BPF_SYSCALL.
+>
+> Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
+> ---
+>  include/linux/bpf_verifier.h |  7 ++++
+>  include/linux/trace_events.h |  9 ++--
+>  kernel/bpf/syscall.c         | 20 +++++----
+>  kernel/events/core.c         | 79 ++++++++++++++++++++++++------------
+>  kernel/trace/bpf_trace.c     | 15 +++++--
+>  5 files changed, 91 insertions(+), 39 deletions(-)
+>
+> diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
+> index 50b3f8ab9720..a27f66a25618 100644
+> --- a/include/linux/bpf_verifier.h
+> +++ b/include/linux/bpf_verifier.h
+> @@ -1607,8 +1607,15 @@ __printf(2, 0) void bpf_verifier_vlog(struct bpf_v=
+erifier_log *log,
+>  				      const char *fmt, va_list args);
+>  __printf(2, 3) void bpf_verifier_log_write(struct bpf_verifier_env *env,
+>  					   const char *fmt, ...);
+> +#ifdef CONFIG_BPF_SYSCALL
+>  __printf(2, 3) void bpf_log(struct bpf_verifier_log *log,
+>  			    const char *fmt, ...);
+> +#else
+> +static inline __printf(2, 3) void bpf_log(struct bpf_verifier_log *log,
+> +					  const char *fmt, ...)
+> +{
+> +}
+> +#endif
+>  int bpf_vlog_init(struct bpf_verifier_log *log, u32 log_level,
+>  		  char __user *log_buf, u32 log_size);
+>  void bpf_vlog_reset(struct bpf_verifier_log *log, u64 new_pos);
+> diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
+> index dff8a209875c..0fe900813581 100644
+> --- a/include/linux/trace_events.h
+> +++ b/include/linux/trace_events.h
+> @@ -781,7 +781,8 @@ trace_trigger_soft_disabled(struct trace_event_file *=
+file)
+>  #ifdef CONFIG_BPF_EVENTS
+>  unsigned int trace_call_bpf(struct trace_event_call *call, void *ctx);
+>  unsigned int trace_call_bpf_faultable(struct trace_event_call *call, voi=
+d *ctx);
+> -int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog=
+ *prog, u64 bpf_cookie);
+> +int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog=
+ *prog, u64 bpf_cookie,
+> +			       struct bpf_verifier_log *log);
 
-Thanks for looking at this, and sorry for the slow reply.
+This is not landable.
+Don't you remember how netdev folks objected to such thing?
+Same story here.
 
-> They would just need exporting.
-
-I'll try obj_cgroup_charge() and obj_cgroup_uncharge() on the objcg
-captured at BIND. On my base, the helpers take a size_t but use
-unsigned int for byte counts in the per-CPU stock. I'll check the
-largest charge and refund, and what happens if the owner cgroup is
-removed while the queue still holds a charge.
-
-> most of that memory could be reclaimed.
-
-Agreed. I'll try allowing reclaim during queue configuration and check
-that a failed resize leaves the previous configuration usable.
-
-> the excess doesn't have to come back as the queue drains.
-
-Yes. On shrink I'll keep enough charged for the larger of the new limit
-and the bytes still held. If those packets drain, the surplus can stay
-charged until the next configuration change or queue destruction. That
-lets me drop the refund worker.
-
-Thanks,
-Alireza
-
-
-
-
-From: Chris Down <chris@chrisdown.name>
-To: "Alireza Asgari via B4 Relay"<devnull+alireza.asgari.net@kernel.org>
-Cc: <netfilter-devel@vger.kernel.org>, <linux-mm@kvack.org>, "Johannes Weiner"<hannes@cmpxchg.org>, "Michal Hocko"<mhocko@kernel.org>, "Roman Gushchin"<roman.gushchin@linux.dev>, "Shakeel Butt"<shakeel.butt@linux.dev>, "Muchun Song"<muchun.song@linux.dev>, "Andrew Morton"<akpm@linux-foundation.org>, "David Hildenbrand"<david@kernel.org>, "Pablo Neira Ayuso"<pablo@netfilter.org>, "Florian Westphal"<fw@strlen.de>, "Phil Sutter"<phil@nwl.cc>, "Shuah Khan"<shuah@kernel.org>, "Tejun Heo"<tj@kernel.org>, "Vladimir Davydov"<vdavydov.dev@gmail.com>, "Zhang Jiao"<zhangjiao2@cmss.chinamobile.com>, "Song Hu"<husong@kylinos.cn>, <cgroups@vger.kernel.org>, <netdev@vger.kernel.org>, <linux-kselftest@vger.kernel.org>, "Alireza Asgari"<alireza@asgari.net>
-Date: Wed, 18 Nov 2026 04:38:43 +0100
-Subject: Re: [PATCH RFC nf-next 0/9] netfilter: nfqueue: account queued memory and reserve capacity
-
- > Hi Alireza, 
- >  
- > Alireza Asgari via B4 Relay writes: 
- > >3. Whether the proposed bulk reservation interface is an appropriate MM 
- > >   interface for this use, including the explicit restriction of charged 
- > >   growth to 64-bit kernels. Is this compatibility tradeoff acceptable for 
- > >   the initial interface? 
- >  
- > Hmm, I don't think this needs a new interface. obj_cgroup_charge() and 
- > obj_cgroup_uncharge() on the objcg you take at BIND already deal with root 
- > ownership, reparenting and the kmem statistics, which is most of what patch 
- > 4 reimplements. They would just need exporting. 
- >  
- > >4. Whether non-reclaiming reservation growth is the desired failure policy. 
- >  
- > I don't think so. A long-running cgroup usually sits at memory.max, mostly 
- > with page cache, so resizing the queue would fail with ENOMEM even though 
- > most of that memory could be reclaimed. 
- >  
- > >Increasing capacity obtains the additional reservation before publishing 
- > >the new limit. Failure leaves the existing configuration intact. Shrinking 
- > >preserves queued packets and retains page-rounded backing for the greater 
- > >of the configured allowance and outstanding saved charges. Excess capacity 
- > >is refunded as entries drain, with refund work serialized against resizing 
- > >and coordinated with queue destruction. Refunds settle the actual memory 
- >  
- > Keeping the charge at the larger of the limit and the bytes still queued 
- > makes sense. Otherwise one could shrink a full queue, charge the refund to 
- > another queue, and leave the old packets uncharged. But, unless I'm 
- > mistaken, the excess doesn't have to come back as the queue drains. 
- > Configuration already runs under the nfnl subsystem mutex, so if the excess 
- > is released at the next configuration change or when the queue is 
- > destroyed, it looks like mem_work, mem_mutex and mem_stopping can all go. 
- >  
- > Thanks! 
- >  
- > Chris 
- > 
-
-
+pw-bot: cr
