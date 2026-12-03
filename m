@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332164;
-	b=rriOnSo7xw4giG18XCWPWel8yxBL4zzfqb7vpgpDuMbZHff0dgNnpO1IzyIiMxMsabKs
-	 5/MIFFcle9YHJbUvPnfPvms/tlslo/eVEebc3KUs48QNSaT6F1MYbDwsEWYs56QWvxVO+
-	 23FgCNaTEKfLSYBZBB+TlvKRsWlxRm39BDi73Zn69FbXSY97Vww62yM7BbGzi2BoV6tfp
-	 n7RzKohaceuMTWBwRIoo11+zOBg8yZss+39PqL0Fj9VQPaQDM4ppGWdSK3bGxChYtq86/
-	 7uO+Wv/wMdhGG7vjQ/r8fqzlNo3rr6cTcISdx6xth0faV3dDW0FI+Nr+hyRnXlgP5BA==
+	t=1796332165;
+	b=mrLzRqnN0G0jdJxG0qHzsUFdMRrqy4qlB+ZnJfu6UhWw3Bt5+M/emZDRYAahqVVddXbs
+	 8gPn5GgjViDXivZ7wErfLc8lTnOHyWvrNhi0XII+ochyDiWMlSBivWf8YYYIC2EIc9iv7
+	 EqyaIpElZTyZoQCw+wv8aXPhsNIMuZ7YkmdijaezQJljulGaJpDDUesRzM2XH1GH8RhnS
+	 Fj1CDyThQwISy3q1bv6TRF4XK89ToZfGRZ6cr4tlEPBAflezKXSBQ1GsCDxPjWNkGKwdR
+	 rwfQ6VEyq4orbzATA2IiS62vVjVn9HQ79nDz2vgFVKDDCzav9XHV9OZNnhcRE4LkUNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332165;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=Yce54bLoCgqDmhEnXJB3/Iiu/x+u7mPGFbhwW8xW5W0=;
-	b=aEh1yhzx9wb7q8htRyqCTydZU0bckS4WWJLwsyCiOYqqk87N5CJJBSlIirba1icdMPKj
-	 AkF9cwGxPHt3/pr3mOtFTRNBiM2EmgEfK1Re3GbzyBGylEI9FT8kExk24pYMryIFHqXKB
-	 TS/cRmzysV3/BvRyEcbZUovyVDeKCfi/hXSQqAqEo+H3bZ90CcjlZ/QUBKCFoVixyAdx6
-	 lluLQEow2WrYhIwNtgFlssFDiNhOnSTFsnZjXUEOIFidpPm4fyWphNZT81wBQSKgmn3gc
-	 ZfBGNUuYfVRu0jh34FEPNpczUKLnEydk/+kIlzDoKAeGvv/BzmSe+mffeasGcKrYARQ==
+	bh=KZUl/wrgvZG0SuPfPUOscpw47SHYPHFGr+kpTuGZsag=;
+	b=VuYkNz8CO4gzBRXQs57mdMlP8+jNnL+4Jqoa28PmP3jC3BsY8qmOC2YuoJQOhZcXppw5
+	 p1MJbo4SCm+FsRePYqi+tIKvNAi+ax7jpL9Xc0JUzYhYkzCUz71kZZvxpuIVpgi1AP1Gt
+	 LSsjUeCY9Fd+E4CX+BlCt18DpROdqof8HrnkS/B5PM45FIXmY4b4qjHmee/yf8WeUQ4LJ
+	 CmJgTmG+TcoENeX1PWwLb3c9toQ7FRbY2pNZpIIt+FudE/KSh1zBnUYnFMFNvR3m1rgvE
+	 swVWipyjLj9TjyvAhv+xWt7Hv7Bp4dQQmDpgmFfQ09BhQ8ck4BjHPZvoBxMMQ1N27FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--tavip.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gKHK0yEI;
-	arc=none smtp.remote-ip=209.85.161.72
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hYcUFlAL;
+	arc=none smtp.remote-ip=209.85.214.198
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C27D606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E9E606A6A0
 	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 21:09:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C27D606A69D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5E9E606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tavip.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gKHK0yEI
-Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71aca016fdcso309324eaf.0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hYcUFlAL
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0291cc0f2so3536315ad.2
         for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 13:09:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796332163; x=1796936963; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796332164; x=1796936964; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Yce54bLoCgqDmhEnXJB3/Iiu/x+u7mPGFbhwW8xW5W0=;
-        b=gKHK0yEIF8ez7lzXzO6hrB7oxJrKigJvaYkCEeRBFsGiKPtv/372SQEzF95HV3Utf3
-         WPVszjQTTlcLq5x+9463Px/vj4UYXZCNC2LHtf/1Of83vZLBA70iFd27laiaTTrYltN2
-         Uphg41EgvJ3kNm410nsBWlWbwCKmq/2/795Ogtso4j8Wvy5JyFhjW/rwwKeT+R7FVL+o
-         V2K0RI3pYBw2wcxXYSGcs/EIt20oQ1FdYPIvn1xYTZ9IWCqeoF6Wb7dpXtoIBYHOZPsU
-         0UGpzVg+VIRrbhLOJeF09rPRdoOkIqqo5zTIJBi7kYDutuggE9JNGYnfoEmzFAPdNB2c
-         j9LA==
+        bh=KZUl/wrgvZG0SuPfPUOscpw47SHYPHFGr+kpTuGZsag=;
+        b=hYcUFlALLtu9Eo/f+kXeIgnaTtE73Q6jFJWHjdSntyBdsc5flXz6TK+rAwpM+Ooq36
+         uAjmgJ0kC9p+CMGycTg2odNcFldiRf94jpK+WiFAEG+7iMCmsGX6JFarUkrdBsSn8uYu
+         ixiqttcBsWhdVrPW+TdeKgg8qHr0tHRpsJTGG5dbn+ZmPajHPo52hSUPmajhJKpATE/Z
+         96T/3NYxgbVex8A6OSDZnoKLeo3wxGvDQOrp6fwgif15L8LZJfV/8MMtigEHeSZHulju
+         vXVVzPafz1rvEehKdMNVaojFB/zFTCt1j7UDCPRR6dzY/PQoQIxCdCDDB6FBwIlS281U
+         tVNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796332163; x=1796936963;
+        d=1e100.net; s=20260707; t=1796332164; x=1796936964;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Yce54bLoCgqDmhEnXJB3/Iiu/x+u7mPGFbhwW8xW5W0=;
-        b=Z8Y6U6ygubCk924elzNqkfVWnQwz4C4n6ln9L/8mkGdA/CdUpnXEVl/ZYe33MEnlMS
-         YAlVfnqv9lknaFxEb1z60seK1EYEH2wmY35l0HT7z+XJEStwjXL5vbzCaT4QxEBzPh/X
-         OZ5M3dX/+RJZAgNUqC61Im3Q2Jy+MPxEj5nzrPxbDMqCj3BQGVrTpcssI3aoByHPgru7
-         d1sERCcvvWclcA5mvzziAlZ7RRxco05UEE2lpHrQVSE+WITZUVmKkPn0e1TM+rTchGZ9
-         XZyuH2OOcB8ZcBPN9RJ5Eymm1gZQ0JNwvAnzrUfOl4UYP2dkFCZZ8p52vxPZQJiAGO/s
-         gyNA==
-X-Forwarded-Encrypted: i=1; AL+hErFgj0b/QR74newI9E05OqcOIfQaDIWzNBA3500opN618gymncuf89vKYibFGBpkJ6vlA7kS7t881htloM6sPck=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/IxG8FC/8r2XnafPfH+eQPo4JkuokUH/6lraQqoapyrsNUMQyp
-	rpvrcuTWY5WfD0Uy9X1zd58Hztpn8vzODiEtnzgPd81l3MTU8uQOH3YqogIrenbxQm6EOyPLO++
-	gtw==
-X-Received: from ilben9-n2.prod.google.com ([2002:a05:6e02:5109:20b0:522:8039:f8b4])
- (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:c0cf:20b0:71a:f794:49ab
- with SMTP id 006d021491bc7-71b39538a2bmr29203339eaf.61.1796332163178; Thu, 03
+        bh=KZUl/wrgvZG0SuPfPUOscpw47SHYPHFGr+kpTuGZsag=;
+        b=HSDK50waYbzCif9EWVRrdz9/KRPkOsDNcPa4jDgYMerssePILBtA8iWEfwVl7ScfYt
+         V46B2gCvNj4CpZ/bkKRs/FHOAXte5uHP0znVxYpa1ZKbhiFBDPfraCZHHYWqaSxBLcrQ
+         kMVRwOLU45T1TFo7p7ahjm0CU3GnKZkbA/jxf1VvPAQh5+H2TJiL0NyCFhIm9ILDfb4/
+         vTDiBWlCX+SLlhoE1zzjkPU3uOlUXO2mz3/tofSQ/ynzkTvaMDBEal37bQbcIeLwXZvk
+         0clCnbfvoV/fEN4YN/9y78toV8fRyYjaYK7MDPiIEnAu27ah42MISYCpCxAvpgNasLrb
+         Pvew==
+X-Forwarded-Encrypted: i=1; AL+hErFVAhRp0pssgP6z8Wv8BH3hsGpxuYe6u0khyN05+jWRDe6TBmKAPFl0yLK6ZlcqpLsl4UCqd2DkATIDV7/vAc4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9sBa1WTm3yNWP/S4AdkquH7mVuHFfOJ3Vw82UtoMQTK0GsOHy1
+	NS4va0S1HhA58+zYna+fC86uAIdti3F2J6DN/4MhXA6HoOEv9DZNjCBnAul1p9PgaifvH+aBDOJ
+	FpQ==
+X-Received: from plnx19.prod.google.com ([2002:a17:902:8213:b0:2eb:162b:6e4])
+ (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:fd8b:b0:2f1:95c8:a724
+ with SMTP id d9443c01a7336-2f195c8ad1cmr34232705ad.40.1796332163907; Thu, 03
  Dec 2026 13:09:23 -0800 (PST)
-Date: Thu,  3 Dec 2026 21:09:12 +0000
+Date: Thu,  3 Dec 2026 21:09:13 +0000
 In-Reply-To: <cover.1796329894.git.tavip@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1796329894.git.tavip@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <808e0a7c2cbb252654d1d55368858b774cf48853.1796329894.git.tavip@google.com>
-Subject: [PATCH net 02/10] net: gro: reset unreadable and pp_recycle in napi_reuse_skb
+Message-ID: <26a527b0c0dc802b38a8a25081a101b4e3263841.1796329894.git.tavip@google.com>
+Subject: [PATCH net 03/10] inet: frag: reject fragments with mixed readability
+ in reassembly
 From: Octavian Purdila <tavip@google.com>
 To: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
 	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -99,42 +100,79 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Neal Cardwell <ncardwell@google.com>,
 	linux-kselftest@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Drivers using napi_get_frags() and napi_gro_frags() cache and reuse the
-fragmentless head sk_buff on napi->skb whenever incoming fragments merge
-into an existing GRO flow. When an unreadable or page_pool-backed skb is
-cached and later reused for a normal readable packet (for instance across
-queue reconfiguration or shared NAPI instances), leaving skb->unreadable
-and skb->pp_recycle set on napi->skb leaks stale state onto subsequent
-packets, corrupting readability checks and causing skb_gro_receive() to
-refuse GRO merges due to mismatched pp_recycle state.
+A reassembled skb keeps the head fragment's unreadable bit while chaining
+subsequent fragments onto frag_list. Upper-layer socket receive paths
+dispatch based on skb_frags_readable() of the head skb (for example,
+tcp_recvmsg_locked() routes to skb_copy_datagram_msg() vs.
+tcp_recvmsg_dmabuf()), and require uniform readability across all
+frag_list entries. Mixing readable and unreadable fragments in the same
+reassembly queue (for example, when fragments split across a devmem queue
+and a normal queue, or when a size-threshold spill places only larger
+fragments in unreadable netmem) produces a mixed-readability reassembled
+skb that fails on delivery with -EFAULT or -ENODEV.
 
-Reset skb->unreadable and skb->pp_recycle in napi_reuse_skb().
+Reject a fragment in inet_frag_queue_insert() when its readability
+differs from the fragments already in the queue, mirroring
+IPFRAG_MIXED_SECPATH, while continuing to allow uniformly unreadable
+fragments to reassemble. Also propagate head->unreadable to the wrapper
+skb allocated by inet_frag_reasm_prepare() when the first fragment
+already carries a frag_list.
 
 This issue was found by code inspection while developing per-socket
 devmem RX and reproduced and verified with the accompanying net_test
 KUnit tests.
 
-Fixes: 6a5bcd84e886 ("page_pool: Allow drivers to hint on SKB recycling")
 Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
 Assisted-by: LLM
 Signed-off-by: Octavian Purdila <tavip@google.com>
 ---
- net/core/gro.c | 2 ++
- 1 file changed, 2 insertions(+)
+ include/net/inet_frag.h  |  1 +
+ net/ipv4/inet_fragment.c | 13 ++++++++++---
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/net/core/gro.c b/net/core/gro.c
-index fb730017fd3ba..c1d07bca1b4eb 100644
---- a/net/core/gro.c
-+++ b/net/core/gro.c
-@@ -697,6 +697,8 @@ static void napi_reuse_skb(struct napi_struct *napi, struct sk_buff *skb)
+diff --git a/include/net/inet_frag.h b/include/net/inet_frag.h
+index c1fb419a9cf03..668cb042b36b3 100644
+--- a/include/net/inet_frag.h
++++ b/include/net/inet_frag.h
+@@ -175,6 +175,7 @@ extern const u8 ip_frag_ecn_table[16];
+ #define IPFRAG_OVERLAP	2
+ #define IPFRAG_MIXED_SECPATH	3
+ #define IPFRAG_TOOBIG	4
++#define IPFRAG_MIXED_READABILITY	5
  
- 	skb->encapsulation = 0;
- 	skb->ip_summed = CHECKSUM_NONE;
-+	skb->unreadable = 0;
-+	skb->pp_recycle = 0;
+ /* Max sum of the truesize of fragments in a queue. This keeps the sums
+  * done in inet_frag_reasm_prepare() and inet_frag_reasm_finish() well
+diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
+index f330d0a398233..caf07cf1a411c 100644
+--- a/net/ipv4/inet_fragment.c
++++ b/net/ipv4/inet_fragment.c
+@@ -444,9 +444,15 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
+ {
+ 	struct sk_buff *last = q->fragments_tail;
  
- 	shinfo = skb_shinfo(skb);
- 	shinfo->gso_type = 0;
+-	/* The reassembled skb keeps the first fragment's secpath. */
+-	if (last && !secpath_equal(last, skb))
+-		return IPFRAG_MIXED_SECPATH;
++	/* The reassembled skb keeps the first fragment's secpath and
++	 * readability state.
++	 */
++	if (last) {
++		if (!secpath_equal(last, skb))
++			return IPFRAG_MIXED_SECPATH;
++		if (skb_frags_readable(last) != skb_frags_readable(skb))
++			return IPFRAG_MIXED_READABILITY;
++	}
+ 
+ 	if (skb->truesize > INET_FRAG_MAX_TRUESIZE - q->truesize)
+ 		return IPFRAG_TOOBIG;
+@@ -639,6 +645,7 @@ void *inet_frag_reasm_prepare(struct inet_frag_queue *q, struct sk_buff *skb,
+ 		head->truesize += clone->truesize;
+ 		clone->csum = 0;
+ 		clone->ip_summed = head->ip_summed;
++		clone->unreadable = head->unreadable;
+ 		add_frag_mem_limit(q->fqdir, clone->truesize);
+ 		skb_shinfo(head)->frag_list = clone;
+ 		nextp = &clone->next;
 -- 
 2.56.1.915.g69d5ec7298-goog
 
