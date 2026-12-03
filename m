@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796311671;
-	b=48mPaaGeYAuDtsT85spJNtYcm3BC296CdKkyx9JtiuC+hJ59KO9wJfYtrUzzpz1uDMrD
-	 jqbTIgnGD5XrnPaH7zbZvMhcud6FfW6FkWy0Cv10K/Y3SWdeVsnhAFUHinjyWaFiP3ldc
-	 axMlT5enkdSvzVC7aNzddg6EnTAkbe3gMln5eKNkDxj9yJdrtx2B4oIJyekZ5XqATWijY
-	 aB8g8f0hSCJ7M/g4khLZbzqYKGnf8Do5T7SFqrKd9OPfHgPDCGcX9eDNDx0MyVnx96XYD
-	 YX7St94FDd+h/bWij0awj30wCDV/pK+Ol7H7f8xxAxutrgVynth1De5NHhSm3eMsVgA==
+	t=1796311675;
+	b=O0TlLglBt/EGGnMIZUOKXGdqy1haU2LZbvmq3CbKCrD11jUJ+PoUQ4zzZ6JcAxj90U8V
+	 qjWtDdDbJViPivm5rcIRar9DHaWZMgZQhQJGWfMw0sJ6Vj8iM/Pxipgqe/FLc+G00r8R/
+	 PL+GmuJoebR+A1s9joccCOFUnFNgGIDwj4V0vwcPKTOcLzE7GpPt4Q1OMXYs06TjIy5O1
+	 U9ITAiVeQcFdF9X/eFbvBHuNc4OLiyfmbvteSS4wMSqBjxpfO/0XyD6LMmssmYzbkzBUD
+	 jnCj793lX0HpT5A2nmQg0W9vWXnILFRvvqL/EaG5IQC38PwgiAg5OVly6T12DTWPJtw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311671;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311675;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FLr6C33gws2BMjP+eflY/ZmTy7/lq6q4l0nozvvKb18=;
-	b=QgS8ndgRIQ/eSAkvA5kqrryZpuMRMyzgAxvaeggybAtLqJo2APm2AAOm7Qyv0KV9QbdQ
-	 h98mvJ4/46KPNvR5uuwZFJKdcHyGhBEvEG8jhDswQsjZGxsJc9lGZKdGfyh+xH0OppH8H
-	 2C4HMZopmiQw9nIQj8q8+l7Q8DfoBLqhv4Uh8EaMVN5rqMblD2DnUaX500drkNKl3kKFc
-	 TV0/Oi0IcZh6Z/n/kjOB46sn+EHaz1Jg3clOBWfdVmrlTbXEkNS395lNBtftprVqzh3F8
-	 8HvBXCIxpZtyI9fW/YkpKhv4OZMbj5bwI6ZZg00UEXA2jEozK7nEjygcMh1MO7EVPEg==
+	bh=PTARFkpFi1MSXmzJdK7GKERlWY42Ddg7IesSoTvqZ3Y=;
+	b=3ghh6vfBmLYLUcnejXqDN17NcI/Gk+tGSQZK97Z4VNZturEyRm1zmG4w/sKLibfkEy+k
+	 ulKJmY3j147s4xdplbyYY6FA9dgezoU65XZmuzfgrEjAR8Ha/lWndp/6ZI+VTePwtQcPY
+	 eS9wSNAlyXddQUAQ+PU2+cFejBBGq3EUzYBq5sl2XA+vb040Kc/GD0eK5dTS0g7Q8zV/y
+	 Q/DSYRffbH9ay2T8m+Ln8OpxRPT/oq62SUCQvhQpjI9eCNKGCd5eL+OWYoLYsAVyscVDy
+	 9T2NkbMCrtMgzfZy8wWhqnbbvllzMAqT5RCR6uQavLO+Dg6Mxm+mA5ilHXngzUsJFFw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=flRWJmIx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYJW6sZu;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C14F606A32C;
-	Thu,  3 Dec 2026 15:27:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B05606A682;
+	Thu,  3 Dec 2026 15:27:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=flRWJmIx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYJW6sZu
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796311670;
-	b=R6XY5peSg51rfpslSpClbp5xrQ/NEwY1XD/rYXnVnFAJ2nYj8cZnQWRc4r9EWUPtJ+GH
-	 zpSWfTVpUDZ+yjJdVVsMBOz4v+OnELV4Qq3Rl6U2IqKBXUaf1T/7MjAjDyT/8iEoVWXZ7
-	 4oOBgRVACUwv7KwKdOGDi5Ee0TP09j6D9Kx+mGESKO+Ps8C/4E7TrL176OSyjMn0H1vr5
-	 cMJ55iLfcLYT+kiSFR9csAmC0xJIBOIbdx+qoy+XEcqzi+G1kwRvkbCkUyen0cTxk3WWD
-	 eqN5c5TGWM2e2XkmJaEVphusbuI6/izcgM2dBU++8TnEFOqnjAXKNPjqmA8SJofuoZw==
+	t=1796311674;
+	b=xEDbXpuEiqO+XNYCupReNSSiI64+AmDegdSz6VnougswGzxVSY4TUN+peFSg39ZA3zAT
+	 QxPJMfXDMjzV5xWxN7+lv7ZYfHVkKXSn2EmF+gxGEY1ZxW6FORcG3DCdHD4ZJ2lCYw2vx
+	 3kfksu9GJyDC+CwSD5JBbQO6F9UF7U4a5+FU6PDPuDJzwq299zZa/gt/Y+eHHJE4ecAqW
+	 OOn8F5biWgvZVNlnEL9C4JJEKp09Z4PWvybOZHn1/CbT7dCuN2qOo5snENV7QfO8Ki98c
+	 st08Yg20Gj5LxZ6AwIhMVRLZ1zBxGnKUyeJa+Xy5zsi6dyeDuV9h8FxAW+eemz0w7Qw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796311670;
+	c=relaxed/relaxed; t=1796311674;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FLr6C33gws2BMjP+eflY/ZmTy7/lq6q4l0nozvvKb18=;
-	b=FaVMrDu/FWULH/WgRCXuUKmZ1tUQsi422qq52V/58StgdHpSi1KqgcNJppk7Ia7D+nHP
-	 9xPukyBZit58QBSpO9MXpj1nveGOGQYdFflhDeKU7pe61wymO5Kw5YGwlmYx+l3sXwpa1
-	 LZiq0nxGam/GBiBboHyGwE9d8BhuJduWdw0El3gAvOauoPaFe0yieUSrD0WFpwKTFEoHO
-	 8QbMNxjqNVDJ9ZO/aZgoL+uULqyQZdOXppukZCTkGDQeRshOF2ve36jQPe3B6I5Sp45Ax
-	 y5Fzd4s9jDHTL9sPu3yZ2AWAEC/sWvUsCG/QXpIavgvJrHUqVCI9vwtVKKwyR6y2UcA==
+	bh=PTARFkpFi1MSXmzJdK7GKERlWY42Ddg7IesSoTvqZ3Y=;
+	b=hZFuPWCv4xSbLliiBmw1VVR2cyWrd29yIoxY0sfHPMMZfryB4Ur7h98JGDySkIp1TNWn
+	 YpnV4d2tHSnzErrtEe49SFpW2XSrEB41gH1UMOati0hVO0r4VX42usQn1+0IAee3Brf5V
+	 6C3EEjXZn7//1RJ/dOkNvZdnQG/0ttrW6fXkpmxk2AiPREW6R+H8w7HGuB2RCUQukBb1y
+	 KF4bHzzmRmwBPlm4BgEDEGwvsbZN6793VWMZkRQZ6FjvC+YiduSkc4pordo86KrAKbhzb
+	 a1z8HUmEywGeL9cqXEYG1ylhWGSYNvzijpQ1YE84HFKRmjBOIsXbrUKehixAGGGf0pg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8DA371F00893;
+	by smtp.kernel.org (Postfix) with ESMTPS id B443F1F00896;
 	Thu,  3 Dec 2026 15:27:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311670;
-	bh=FLr6C33gws2BMjP+eflY/ZmTy7/lq6q4l0nozvvKb18=;
+	s=k20260515; t=1796311674;
+	bh=PTARFkpFi1MSXmzJdK7GKERlWY42Ddg7IesSoTvqZ3Y=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=flRWJmIxfx3NFt0XhNhXEydlTF6I7ctVwZQAiX7Wn4v9Vm+m8FOTARlVzyobJQTF8
-	 RSK9Zoa5c2/R+PRUl3LBAVl5EbqpqfBgn4t9edgTRIGzKNI1fbEiIkgJ5dKKI3/wuW
-	 agEgTBuopI6ysazlzudESF+uv/OlfeG13E7wrgVBdITQUqRs+NGguIlsOCi1KMCf4G
-	 A/9n0XrI/CQk9KvxTFaSft7QzZXdSmfyqFKY8n5ln2Tokutk5uP6KmNaKzsN/y9f0a
-	 ytSRfe7YqZecwSnKDtz2vKNeldqLaB97th9blcs8KCC+dhnOSj7/LRGZP+F/ug6AMR
-	 mruJnBBax/keg==
+	b=PYJW6sZuQoC8X8foZMI38gQRl5l/2ECA4ifruYLK3B1XKI9M6JRIW3diZjsdfHk6E
+	 2BRGmOiU/vzeyu5CUGcdItN24d283ODDUh99VrhvkS8JJWR0x6oOS6UJYm+QHojgsj
+	 RASpj0vLh4d/LD18yiYjIoCzg3iKssHhCV66riFOl7YIwDm9sQtHAWpT7ZKJLXZEno
+	 hZwEVr4NxWh/vcyT54E9cY8o4R4TIMD5D5euOoCor64uiN/3P5RdSGvy28KOohUDRh
+	 vdqD3hRFqdgplnHY/F7VPwaA2OOTyll8mDv7PebIAQztiddqH5E48awGioqCQZYlBG
+	 QjZQSe6tmn7hA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 21F7D4F9F1;
+	by lkml.kernel.org (Postfix) with ESMTP id 4782B4FA01;
 	Thu,  3 Dec 2026 15:27:44 +0000 (UTC)
 From: Ramses de Norre via B4 Relay <devnull+ramses.well-founded.dev@kernel.org>
-Date: Thu, 03 Dec 2026 17:27:42 +0200
-Subject: [PATCH net-next v2 1/2] bonding: reseed the ARP monitor when it
- starts
+Date: Thu, 03 Dec 2026 17:27:43 +0200
+Subject: [PATCH net-next v2 2/2] selftests: bonding: test that the ARP
+ monitor keeps UP slaves when it starts
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-bonding-arp-reseed-v2-1-de49c2a3bb1e@well-founded.dev>
+Message-Id: <20261203-bonding-arp-reseed-v2-2-de49c2a3bb1e@well-founded.dev>
 References: <20261203-bonding-arp-reseed-v2-0-de49c2a3bb1e@well-founded.dev>
 In-Reply-To: <20261203-bonding-arp-reseed-v2-0-de49c2a3bb1e@well-founded.dev>
 To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -95,14 +95,13 @@ To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Nikolay Aleksandrov <razor@blackwall.org>, 
  Hangbin Liu <hangbin.liu@linux.dev>, Shuah Khan <shuah@kernel.org>, 
- Ramses de Norre <ramses@well-founded.dev>, 
- Hangbin Liu <hangbin.liu@linux.dev>
+ Ramses de Norre <ramses@well-founded.dev>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796311662; l=7953;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796311662; l=5451;
  i=ramses@well-founded.dev; s=20260817; h=from:subject:message-id;
- bh=Xjq58B+hMq+xb77SXCLhqfdh8R/k8uebDGGaYZERMB4=;
- b=dVaErEFJBO1o0/KTly1NwaLL7HeXdRAzL3mnqqWfRI+YVsL2CecTh4cXo5nkeNRgw937SZnWa
- PkqnuCgY3QwC2LRH2dTjfuGbEkLmjIaMFCflAIfEp+YZ3PNqyAy5VvH
+ bh=7dWA9yESpkjuVzausMOsESdvlFB+GkdTkgoWFM572Qc=;
+ b=GyjF5JBmlTNIwvh7qk6X2iEtbzgtCNREmbaTgxPvMlw7M6Coxx+0gVz7yP0WY9nVTkKREjKyx
+ joae+sHJbAmCGHMj1Zd6Q03HkUu10u4bgUsqhGoASBxhJcS8GVT+CmV
 X-Developer-Key: i=ramses@well-founded.dev; a=ed25519;
  pk=1vBXHBVeJBMaC+2Zuonl0QQhEgGIQHERyF5RZNnrCmw=
 X-Endpoint-Received: by B4 Relay for ramses@well-founded.dev/20260817 with
@@ -113,199 +112,192 @@ Content-Transfer-Encoding: 7bit
 
 From: Ramses de Norre <ramses@well-founded.dev>
 
-When a slave is enslaved while the bond is down, the ARP monitor only
-starts when the bond is brought up. When it is enslaved while the bond
-uses miimon, the ARP monitor only starts when an arp_interval is set. In
-both cases the monitor sees the timestamps that were seeded at enslave
-time, which can be arbitrarily old. The first monitor run then marks the
-UP slaves down before a single probe went out, and the bond comes back
-on whichever slave answers first. With primary_reselect=failure it can
-stay on the backup.
+Add a test for the two ways the ARP monitor can start after the slaves
+were enslaved: bringing the bond up after enslaving into it while it is
+down, and setting arp_interval on a running bond that uses miimon. In
+both cases the test waits longer than the arp_missed_max window before
+the monitor starts, and checks that the primary stays active and that no
+slave gets a link failure.
 
-systemd-networkd hits this with a bond that is brought up separately,
-for example with ActivationPolicy=manual.
+Without the previous patch, both cases fail: the first monitor run takes
+both slaves down and the bond comes back on eth1, where it stays with
+primary_reselect=failure.
 
-Reseed the slaves when the ARP monitor goes from off to on. A slave that
-is UP and has carrier gets a fresh last_link_up and a full
-arp_missed_max window, as at enslave time. The timestamps of the other
-slaves are only moved back, out of the up window. Moving them forward
-could put last_rx of an active slave that is not UP, for example one in
-miimon downdelay, after its last_link_up, and bond_arp_rcv() would then
-trust ARPs on the backup slaves too early. Requiring carrier keeps a
-slave that lost its link while the bond was down from getting a grace
-period.
-
-Changing the interval of a running monitor leaves the timestamps alone.
-
-Link: https://lore.kernel.org/netdev/20261030-bonding-last-rx-v5-0-0b9b653f2f94@well-founded.dev/
 Signed-off-by: Ramses de Norre <ramses@well-founded.dev>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
 ---
- drivers/net/bonding/bond_main.c    | 90 +++++++++++++++++++++++++++++---------
- drivers/net/bonding/bond_options.c |  6 ++-
- include/net/bonding.h              |  1 +
- 3 files changed, 75 insertions(+), 22 deletions(-)
+ .../testing/selftests/drivers/net/bonding/Makefile |   1 +
+ .../drivers/net/bonding/bond_arp_monitor_start.sh  | 151 +++++++++++++++++++++
+ 2 files changed, 152 insertions(+)
 
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 754048ef4835d..bc66b130b765e 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -1888,6 +1888,72 @@ void bond_xdp_set_features(struct net_device *bond_dev)
- 	xdp_set_features_flag(bond_dev, val);
- }
- 
-+/* A timestamp outside the up window, see bond_time_in_interval(). */
-+static unsigned long bond_arp_down_seed(struct bonding *bond)
+diff --git a/tools/testing/selftests/drivers/net/bonding/Makefile b/tools/testing/selftests/drivers/net/bonding/Makefile
+index 46d9fede59185..12276c942506e 100644
+--- a/tools/testing/selftests/drivers/net/bonding/Makefile
++++ b/tools/testing/selftests/drivers/net/bonding/Makefile
+@@ -6,6 +6,7 @@ TEST_PROGS := \
+ 	bond-break-lacpdu-tx.sh \
+ 	bond-eth-type-change.sh \
+ 	bond-lladdr-target.sh \
++	bond_arp_monitor_start.sh \
+ 	bond_ipsec_offload.sh \
+ 	bond_lacp_independent_control.sh \
+ 	bond_lacp_prio.sh \
+diff --git a/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh b/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh
+new file mode 100755
+index 0000000000000..248d7279a3ced
+--- /dev/null
++++ b/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh
+@@ -0,0 +1,151 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Check that the ARP monitor does not take UP slaves down when it starts
++# after the slaves were enslaved. That happens when the slaves are enslaved
++# while the bond is down, or when arp_interval is set on a running bond
++# that used miimon. The monitor must give the slaves a full arp_missed_max
++# window from when it starts, not from when they were enslaved.
++#
++#  +------------------------+
++#  |  bond0 192.0.2.1/24    |  h_ns
++#  |  eth0          eth1    |
++#  +---+-------------+------+
++#      |             |
++#  +---+-------------+------+
++#  |  sw0           sw1     |  sw_ns
++#  |  br0 192.0.2.254/24    |
++#  +------------------------+
++
++# shellcheck disable=SC2034,SC2329
++ALL_TESTS="
++	arp_monitor_start_on_open
++	arp_monitor_start_on_interval_set
++"
++lib_dir=$(dirname "$0")
++# shellcheck disable=SC1091
++source "$lib_dir"/../../../net/lib.sh
++
++require_command jq
++
++# Assigned by setup_ns.
++h_ns=""
++sw_ns=""
++
++ARP_INTERVAL=100
++# Longer than the arp_missed_max window of the slaves, so that their
++# enslave time seeds are stale when the monitor starts.
++ENSLAVE_WAIT=1
++# Let the monitor run several times before checking the slaves.
++MONITOR_WAIT=1
++
++setup_prepare()
 +{
-+	return jiffies - (2 * msecs_to_jiffies(bond->params.arp_interval) + 1);
++	setup_ns h_ns sw_ns
++	defer cleanup_ns "$h_ns" "$sw_ns"
++
++	ip -n "$sw_ns" link add br0 type bridge
++	ip -n "$sw_ns" link set br0 up
++	ip -n "$sw_ns" addr add 192.0.2.254/24 dev br0
++
++	for i in 0 1; do
++		ip -n "$h_ns" link add "eth$i" type veth \
++			peer name "sw$i" netns "$sw_ns"
++		ip -n "$sw_ns" link set "sw$i" master br0
++		ip -n "$sw_ns" link set "sw$i" up
++	done
 +}
 +
-+/* Seed a slave that is not UP outside the up window. Give a slave that is
-+ * UP a full arp_missed_max window.
-+ */
-+static void bond_arp_seed_slave(struct bonding *bond, struct slave *slave)
++bond_create()
 +{
-+	unsigned long seed;
-+	int i;
-+
-+	if (slave->link == BOND_LINK_UP) {
-+		slave->last_link_up = jiffies;
-+		seed = slave->last_link_up;
-+	} else {
-+		seed = bond_arp_down_seed(bond);
-+	}
-+
-+	WRITE_ONCE(slave->last_rx, seed);
-+	for (i = 0; i < BOND_MAX_ARP_TARGETS; i++)
-+		WRITE_ONCE(slave->target_last_arp_rx[i], seed);
-+	WRITE_ONCE(slave->last_tx, seed);
++	ip -n "$h_ns" link add bond0 type bond mode active-backup \
++		primary eth0 primary_reselect failure \
++		arp_ip_target 192.0.2.254 "$@"
++	defer ip -n "$h_ns" link del bond0
++	ip -n "$h_ns" addr add 192.0.2.1/24 dev bond0
 +}
 +
-+static void bond_arp_age(unsigned long *ts, unsigned long seed)
++bond_enslave()
 +{
-+	if (time_after(READ_ONCE(*ts), seed))
-+		WRITE_ONCE(*ts, seed);
++	ip -n "$h_ns" link set eth0 master bond0
++	ip -n "$h_ns" link set eth1 master bond0
 +}
 +
-+/* Reseed the slaves when the ARP monitor starts. A slave that is UP and has
-+ * carrier gets a full arp_missed_max window from now. The timestamps of the
-+ * other slaves are only moved back, out of the up window. Moving them
-+ * forward could make an active slave that is not UP look like it got a
-+ * reply, see bond_arp_rcv().
-+ *
-+ * recv_probe can still be set here after a switch from the ARP monitor to
-+ * miimon and back. A receive that races with the reseed can then be lost,
-+ * the next one updates the timestamps again.
-+ */
-+void bond_arp_reseed_slaves(struct bonding *bond)
++active_slave_get()
 +{
-+	unsigned long seed = bond_arp_down_seed(bond);
-+	struct list_head *iter;
-+	struct slave *slave;
-+	int i;
-+
-+	ASSERT_RTNL();
-+
-+	bond_for_each_slave(bond, slave, iter) {
-+		if (slave->link == BOND_LINK_UP &&
-+		    netif_carrier_ok(slave->dev)) {
-+			bond_arp_seed_slave(bond, slave);
-+			continue;
-+		}
-+
-+		bond_arp_age(&slave->last_rx, seed);
-+		for (i = 0; i < BOND_MAX_ARP_TARGETS; i++)
-+			bond_arp_age(&slave->target_last_arp_rx[i], seed);
-+		bond_arp_age(&slave->last_tx, seed);
-+	}
++	ip -n "$h_ns" -d -j link show bond0 | \
++		jq -r '.[].linkinfo.info_data.active_slave'
 +}
 +
- /* enslave device <slave> to bond device <master> */
- int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 		 struct netlink_ext_ack *extack)
-@@ -1896,7 +1962,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 	const struct net_device_ops *slave_ops = slave_dev->netdev_ops;
- 	struct slave *new_slave = NULL, *prev_slave;
- 	struct sockaddr_storage ss;
--	int res = 0, i;
-+	int res = 0;
- 
- 	if (slave_dev->type == ARPHRD_CAN ||
- 	    slave_dev->type == ARPHRD_IEEE802154 ||
-@@ -2158,26 +2224,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 					  BOND_SLAVE_NOTIFY_NOW);
- 	}
- 
--	/* The ARP monitor's up test includes arp_interval/2 of slack, see
--	 * bond_time_in_interval(). Seed a slave that starts DOWN outside
--	 * that window, so it stays DOWN until it receives traffic.
--	 */
--	if (new_slave->link == BOND_LINK_DOWN) {
--		new_slave->last_rx = jiffies -
--			(2 * msecs_to_jiffies(bond->params.arp_interval) + 1);
--	} else {
--		/* Give a slave that starts UP a full arp_missed_max window.
--		 * Not seeding it later than last_link_up keeps bond_arp_rcv()
--		 * from trusting ARPs on backup slaves before the active one
--		 * got a reply.
--		 */
--		new_slave->last_link_up = jiffies;
--		new_slave->last_rx = new_slave->last_link_up;
--	}
--	for (i = 0; i < BOND_MAX_ARP_TARGETS; i++)
--		new_slave->target_last_arp_rx[i] = new_slave->last_rx;
--
--	new_slave->last_tx = new_slave->last_rx;
-+	bond_arp_seed_slave(bond, new_slave);
- 
- 	slave_dbg(bond_dev, slave_dev, "Initial state of slave is BOND_LINK_%s\n",
- 		  new_slave->link == BOND_LINK_DOWN ? "DOWN" :
-@@ -4415,6 +4462,7 @@ static int bond_open(struct net_device *bond_dev)
- 		queue_delayed_work(bond->wq, &bond->mii_work, 0);
- 
- 	if (bond->params.arp_interval) {  /* arp interval, in milliseconds. */
-+		bond_arp_reseed_slaves(bond);
- 		queue_delayed_work(bond->wq, &bond->arp_work, 0);
- 		WRITE_ONCE(bond->recv_probe, bond_rcv_validate);
- 	}
-diff --git a/drivers/net/bonding/bond_options.c b/drivers/net/bonding/bond_options.c
-index 9efadeff6a223..1f40adc0b7fb1 100644
---- a/drivers/net/bonding/bond_options.c
-+++ b/drivers/net/bonding/bond_options.c
-@@ -1128,6 +1128,8 @@ static int bond_option_use_carrier_set(struct bonding *bond,
- static int bond_option_arp_interval_set(struct bonding *bond,
- 					const struct bond_opt_value *newval)
- {
-+	bool start = !bond->params.arp_interval && newval->value;
++link_failures_get()
++{
++	local dev=$1; shift
 +
- 	netdev_dbg(bond->dev, "Setting ARP monitoring interval to %llu\n",
- 		   newval->value);
- 	WRITE_ONCE(bond->params.arp_interval, newval->value);
-@@ -1150,9 +1152,11 @@ static int bond_option_arp_interval_set(struct bonding *bond,
- 				WRITE_ONCE(bond->recv_probe, NULL);
- 			cancel_delayed_work_sync(&bond->arp_work);
- 		} else {
-+			cancel_delayed_work_sync(&bond->mii_work);
-+			if (start)
-+				bond_arp_reseed_slaves(bond);
- 			/* arp_validate can be set only in active-backup mode */
- 			WRITE_ONCE(bond->recv_probe, bond_rcv_validate);
--			cancel_delayed_work_sync(&bond->mii_work);
- 			queue_delayed_work(bond->wq, &bond->arp_work, 0);
- 		}
- 	}
-diff --git a/include/net/bonding.h b/include/net/bonding.h
-index 5980df71a358e..fbd49a52b7378 100644
---- a/include/net/bonding.h
-+++ b/include/net/bonding.h
-@@ -708,6 +708,7 @@ int bond_release(struct net_device *bond_dev, struct net_device *slave_dev);
- u32 bond_xmit_hash(struct bonding *bond, struct sk_buff *skb);
- int bond_set_carrier(struct bonding *bond);
- void bond_select_active_slave(struct bonding *bond);
-+void bond_arp_reseed_slaves(struct bonding *bond);
- void bond_change_active_slave(struct bonding *bond, struct slave *new_active);
- void bond_create_debugfs(void);
- void bond_destroy_debugfs(void);
++	ip -n "$h_ns" -d -j link show "$dev" | \
++		jq '.[].linkinfo.info_slave_data.link_failure_count'
++}
++
++active_slave_is()
++{
++	[[ $(active_slave_get) == "$1" ]]
++}
++
++slaves_check()
++{
++	local dev
++
++	slowwait 5 active_slave_is eth0
++	check_err $? "eth0 did not become the active slave"
++
++	sleep "$MONITOR_WAIT"
++
++	active_slave_is eth0
++	check_err $? "eth0 is no longer the active slave"
++	for dev in eth0 eth1; do
++		[[ $(link_failures_get "$dev") == 0 ]]
++		check_err $? "$dev went down when the ARP monitor started"
++	done
++}
++
++arp_monitor_start_on_open()
++{
++	RET=0
++
++	bond_create arp_interval "$ARP_INTERVAL" arp_validate all
++	bond_enslave
++	sleep "$ENSLAVE_WAIT"
++	ip -n "$h_ns" link set bond0 up
++
++	slaves_check
++
++	log_test "ARP monitor started by bringing the bond up"
++}
++
++arp_monitor_start_on_interval_set()
++{
++	RET=0
++
++	bond_create miimon 100
++	ip -n "$h_ns" link set bond0 up
++	bond_enslave
++	slowwait 5 active_slave_is eth0
++	check_err $? "eth0 did not become the active slave with miimon"
++	sleep "$ENSLAVE_WAIT"
++	# bond_changelink() rejects arp_validate and miimon in one request,
++	# so arp_validate is set here and not in bond_create.
++	ip -n "$h_ns" link set bond0 type bond arp_interval "$ARP_INTERVAL" \
++		arp_validate all
++	check_err $? "Failed to switch to the ARP monitor"
++
++	slaves_check
++
++	log_test "ARP monitor started by setting arp_interval"
++}
++
++trap defer_scopes_cleanup EXIT
++
++setup_prepare
++
++tests_run
++
++exit "$EXIT_STATUS"
 
 -- 
 2.56.1
