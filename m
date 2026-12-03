@@ -1,58 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323720;
-	b=gj28h1i7Tb+tqENJDY550y1qjiB/DKhDZwS1inpS8VfMS1dUTuj1IUBoyw0oDxUP3sqk
-	 GdvkxWEztFrk4w4unutmrFEC3Gi/WCVHM0w/JvGBxSloqMLSlGM7G6JbKfo4S1h4T4QUy
-	 wvhmQhx3qL3igJRv9/Eea1lp+TPGnOemTuskCdi0b7b4EUaxwJ9jXpi7UKmZzdIyIvNXh
-	 hKcKNr7DQIqgvk57aOil8mhsz9cDJ8MXdiLcACzuhvE8QTbmUNOwpY/X1oltIu7xSShKu
-	 QyjaoTLzubA+HCqiYVeEr1mtg85lHrgzh4sfhn4vDBfU8nkHYn/h5q1OiV7QX2Xt1+w==
+	t=1796324248;
+	b=3dB5l8rwLvo+lqSGwnf/A9fRK1UEB7NGgfMMN0d1oF6n9FeEI6CVo3/RtdtUPphqh2MH
+	 DFswZBJ5SbW7xvynUNcDOPYswIGH7tGbOqa7EJ5VoBu+YuSEm4FNWoADDdUPqcHHbrJYQ
+	 UKjnRGEenZPJb41+3wMeYEcwwkiqa0btoprPnMOk3mL7p81qrfg5IW7i3cDGioHJEge9p
+	 O4/omINlfn6DZVwWFbbp/tcnb+Oztv13aGOoQ6Z8UvVAjvMOVDpJrSfGZrrdmj/cyyhZH
+	 bJgdmx4P1TNo6VjNjzH4eEC0d5IwZ+DVUBL/Zlwv+N8u1iEPix3h/5fePmTNoOLD1IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323720;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0eIP0aKV8dbqXHYi0BBOhikYNa83NEiEv4L5LtTl2qc=;
-	b=iBFXkwb0V4MKo4jiN8c1xupBWLxXQh2hCpPglJlvlHkaRoMsRxPtZYOsGDly4b0xAULl
-	 m4s54vv32rwRy0VnB21XWoyL9jlpMNHfN3/iTGWakkrc+5SFNIg3hlqW1k0qX45BEnwHp
-	 GYI20CxOMZlM15pgTaIPGjJEQTl054hmbEo4VJa9gBMQ5GySXv9NH6uiV1RfFkedTDpYo
-	 ViXyvHuZ6Ks/EboEp6OUoIhP6f1hWz+xv56IxoqkfhdvHEMsFHxD5WOa4Q6gVBPX7KGFa
-	 9av+JUaokrQhb/S5ZzvIwznmHoTT4iaQ21iq7xaI8nb0NSEuO3zL6uL4iiNW7Si/WhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324248;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=wy5V8i/NZ3RNpxlkccmFY2YTUMIrNrakQg2K6iZes8s=;
+	b=mTa0h3bJcFVg2Eulf2aBoQxrkQrQy83jCrJ1J7etPJ7yGQ46yMnPDibire9LYXwbz2IO
+	 qs5p1vouL4ylXMipdrKw5Lm7bdO2/L2ar8Jap6/hoXe9lfWxoU5ZY4RskITksjfUilgDx
+	 pqh+F+O1vtgGr0w766v84rfupv59XDV+Vf/S99jPZArM+whQrPTPwYs3iOOLGBgXTKyHz
+	 /8VYbz/3wBkmCWd79yD7oQaBHFUTrYljrEXcxPSpqSe4c2jsLpWE2UPRzWsKRE4B/MaUn
+	 iL3YXmqasqbR7Z7I0s39hZJA3Z4o5e/V+xTmqBqmbUyPD9OlkPVPVGYcnwljkmNyevA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzJQS2qG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bac1Lb7U;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93259606A322;
-	Thu,  3 Dec 2026 18:48:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C89606A32C
+	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 18:57:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24C89606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzJQS2qG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B2891F00923;
-	Thu,  3 Dec 2026 18:48:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796323720;
-	bh=0eIP0aKV8dbqXHYi0BBOhikYNa83NEiEv4L5LtTl2qc=;
-	h=From:To:Cc:Subject:Date;
-	b=bzJQS2qGKoQkjRS9i87icDq2jHRhtEyYVwrZJQv9EkTen/1viQK0Na0LwOrTsmNs6
-	 XSDWPCYgpshI1y1/FPGNO1bKC+91trxZD4yKlzU9MO4KGEt5op+xSZJeps35LYv10q
-	 Ss36yMVM7u1JjComhR/R1VtHQscJpFlOLQuZdpNpM8+WTHDRkwn7OeS9mMHYQ+kDvA
-	 JTxWmXJdS0qibqJBdDLQNVGb9w9i56vgJIDP4zgDvo7aXdDIk7oTvc4WlU0bTRBZFY
-	 ogJT6U8QXyf4V8gEdJb3hO7/OuQ8DwHj6kH1D8bs8y2Of4u8/zg+0W4RvvsJxWp0A1
-	 FoB2V5tyIM4lg==
-From: Sasha Levin <sashal@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Cc: Shuah Khan <shuah@kernel.org>,
-	Dan Rue <dan.rue@linaro.org>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	linux-kbuild@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] kbuild: sort the config fragments in kselftest-merge
-Date: Thu,  3 Dec 2026 13:48:37 -0500
-Message-ID: <20261203184837.390792-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bac1Lb7U
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-862ae90bbdfso225665a34.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 10:57:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796324247; x=1796929047; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wy5V8i/NZ3RNpxlkccmFY2YTUMIrNrakQg2K6iZes8s=;
+        b=bac1Lb7UbRVeev/mtFhIVbBm+X+0gGD6bQ+F6PmnTtu8Pqk/Ch1n7aUbcwUWacWF+k
+         xI1WNGKOjh3O/74L8lvfdWhBKilJ2wTzj6JzLwX1bqnO631RsWNE/A6JnNHuTbHTnzQp
+         UaVfJAL1EnnG+N0F87eConYJFBsE9vfkq0Oc8Y3FzZZrteGqATCCzMgYfjYmt+/Mra6S
+         nHHTgT+vaUiU9kGSqtT+OyY+kJArfgFdJb6DiEhhegvFzeuYc58hjwekyRpDmwk+s4UN
+         PLn8D0dhpWlvmwDTKiI9QFRwFdrrnjyVnuGzSVbcqFMPfatZ+K2rSKTrxx9KpZnGpBge
+         52ig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796324247; x=1796929047;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wy5V8i/NZ3RNpxlkccmFY2YTUMIrNrakQg2K6iZes8s=;
+        b=V4C1TTcmS5I5aGHWqko4aziBEtjk24CQEeKOELx0tGRsQq1MVxEFAz0hZDFdlq5Cm5
+         RTVCfzYkfYngzzQoVyh7X5RYnFMmPs+Z/yFbwzEbBFV9a730abCHRMM96BvYJ9kIS7oM
+         JOSCdrv2cHn7V6r2GQ2mZ/7XES9LBRNZLyB8Ff5Zl2TL7B6m8mB0LzPnpMYF513Udc9R
+         HWPraS9TjQjbkGgp5HCMhFIC6/0O2gkPaMMqRa5Ov8esYik0jz/insQ5OIpdylE7LEmh
+         K0Cd2gHNt6tmINdQMkB4o8IO8lLL6RwPpa8dtouw4PGY7YcbJzVVCxjjErGYIinzihr1
+         OVug==
+X-Forwarded-Encrypted: i=1; AL+hErF+qBFt0HnkGybidsPUT0XVXChNcCkvjvGI5h6q4V46EC0rMlgEeO1/crsDXK/cM4UnAUqEtp4jsQpUEuJSJnQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9CuGNU4YuQ1XrcfLnVLPH+3kRL06pqK6bAq2pBT8Vn1hVKEfK+
+	w42w3XsLv/X54UeT1z4zZzl2lz5qrGWbTOrFEwhqapOKABPmPsAW5tjN77OjJeTbYSyhmnO6phK
+	GsUdD8S9nVAXVeMS7OuiiVBkKzw==
+X-Received: from ilei3-n1.prod.google.com ([2002:a05:6e02:61c3:10b0:520:6d86:da98])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:f012:b0:71b:3f10:c4ce with SMTP id 006d021491bc7-71b3f10c7f4mr38661864eaf.41.1796324246837;
+ Thu, 03 Dec 2026 10:57:26 -0800 (PST)
+Date: Thu,  3 Dec 2026 18:57:26 +0000
+In-Reply-To: <aw9vcwVL6DE1bGAV@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -61,66 +78,40 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261119185215.632334-1-coltonlewis@google.com>
+ <20261119185215.632334-14-coltonlewis@google.com> <aw9vcwVL6DE1bGAV@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261203185726.2214685-1-coltonlewis@google.com>
+Subject: Re: [PATCH v10 13/33] KVM: arm64: Make __vcpu_rmw_sys_reg() atomic
+From: Colton Lewis <coltonlewis@google.com>
+To: Oliver Upton <oupton@kernel.org>
+Cc: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-kselftest-merge passes the selftest config fragments to merge_config.sh
-in the order find(1) returns them, which is the directory order of the
-filesystem. Where two fragments select different members of a choice,
-the result depends on which of them is merged last, so the same tree can
-give different configurations on different machines.
+Oliver Upton <oupton@kernel.org> writes:
 
-Two choices are affected today:
+> Urgh, my strong preference is that we avoid upgrading all RMW patterns
+> to atomics. I'm guessing you only need this for the overflow flags?
+>
+> If that's the case then we should just special-case the handling of the
+> overflow flags, stuffing them in an atomic that can be drained from the
+> vCPU outside of an IRQ.
+>
+> You'd need to make sure those flags are architectural before re-entering
+> the guest or vcpu_put().
 
- - bpf/config.aarch64 and bpf/config.s390x select HZ_100, while
-   net/packetdrill/config selects HZ_1000;
- - bpf/config, exec/config and ftrace/config select DEBUG_INFO_DWARF4,
-   while vsock/config selects DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT.
-
-KernelCI builds its selftest kernels with this target. Its arm64 builds
-of v7.4-rc5-100-g0810bd27d7bb and v7.4-rc5-103-gd06ce6f1eb5e merged the
-fragments in different orders, and the two configurations differ only in
-the timer frequency: HZ is 100 in the first and 1000 in the second.
-
-Sort the list. The Makefile sets LC_COLLATE=C, so the order is the same
-everywhere. The shell glob that find replaced was sorted as well.
-
-Fixes: 6d3db46c8e33 ("kbuild: teach kselftest-merge to find nested config files")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-Based on mainline (d06ce6f1eb5e). It also applies to next-20261202.
-
-Tested with arm64 and x86_64 defconfig and LLVM=1. Merging the fragments
-by hand in sorted and in reverse order gives configs that differ in the
-HZ and DWARF choices on arm64, and in the DWARF choice on x86_64. With
-this patch kselftest-merge gives the sorted one, also with
-LC_ALL=en_US.UTF-8 in the environment.
-
-The conflicting fragments are not changed. With the sorted order both
-architectures get HZ_1000 and DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT.
-
-The two KernelCI builds, with the .config next to each log:
-
-  https://files.kernelci.org/kbuild-gcc-14-arm64-6b1087cd37f1074a9a2871b8/build.log.gz
-  https://files.kernelci.org/kbuild-gcc-14-arm64-6b10cf3037f1074a9a2b95c6/build.log.gz
-
- Makefile | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/Makefile b/Makefile
-index 3bd24ea8ff893..2327a97a061c0 100644
---- a/Makefile
-+++ b/Makefile
-@@ -1657,6 +1657,7 @@ PHONY += kselftest-merge
- kselftest-merge:
- 	$(if $(wildcard $(objtree)/.config),, $(error No .config exists, config your kernel first!))
- 	$(Q)find $(srctree)/tools/testing/selftests -name config -o -name config.$(UTS_MACHINE) | \
-+		sort | \
- 		xargs $(srctree)/scripts/kconfig/merge_config.sh -y -m $(objtree)/.config
- 	$(Q)$(MAKE) -f $(srctree)/Makefile olddefconfig
- 
-
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
--- 
-2.53.0
-
+Yes I only need it for the overflow flags. I'll handle it with a
+special-case atomic.
