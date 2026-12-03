@@ -1,47 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306347;
-	b=MWsAss9dxuTRpM38WxpHbwszVUmeJqrpNBiX0yi68tfNxT7hf1NHDLCIDjZwodkljFOC
-	 9S4e+N4WsPrwXmMpMBkbFhva8aDeKt7qzGrI8JYSMs3UlQcxNaoeebDEu/AdtWu//+CSm
-	 1WnAV/J7WuYDpyMFh8G1rAHSJLpLr0cjeDvBBiaezNimYOrlSPLTI6/U3hUL2o5xfutLS
-	 VFLHSB5/Z6teVvCDdZGWQao5NevZshRKB1M+OjWw63mjjG7MOj8ELzw6ehuCzxVXhiQsi
-	 SBCk/bpvS9sMEvR2ZwG1mAoxt6J5HbaMIIz7PSxG2WqID8sWcgrXTnjGeh+CkPnf6tQ==
+	t=1796307695;
+	b=u1wvFReFj6XR5YmB6hZdAbQebu3PpTKWMJIH3VnwongggH6HnZjFEc1eg3WNMdMu3hVl
+	 YFRAoJz1LuzyCfZLmMF3i5txiYM/6RKuf6q/fuCn2y6pjSQZazuCo2moccyoXxxAYxOu/
+	 NJfYsWhUznDWjJm9xZGo2OW4SpQb/V6GN3QRhWTBWoPbE79hBENN2Ld5iVY2YwhmdE3z0
+	 83wZ3hx/U5u5Q7L1FcJV+M9OrFIOD2Hzyxkc40w76GjZXm4WJ081Yoms4K+SF7x8Du3Xb
+	 2yk3QgGRvRo+gieiDKV3b00TxasiibyWUn1S+tmZHlbBpOpES/QNavlB9bMeTPWMVDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306347;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=iTL0vO7EYdo9tosw/Thg7EKMpx6I6Vb5FgG9sWuxWq4=;
-	b=WkJDgt39V7rVL/X+0bX47aqP20Y12muD4i9jU7LE4qu8gHMUHhp+31ejSEUkgU4HsUSj
-	 J7SPjBg7YemRIW0fLCO7uw7/rxbusbRnrRKOeRpskXUte/7v3esgGCelUE++Ubu70VnkH
-	 Y8ye8I+cGzvodg5Q9sZbcuZpwyv4yVILrc5rPfpbWslzQlV5t5shGXVBgvj9CLnsOYrjV
-	 FE5erNKA9i6B9hAhCZC0biNXAc0OpE5TULFXFCDkedCJaCPcz+GTNhX8sBXsi+cuIXj0N
-	 QM55Q21vFA2KowDoYuP+SKViByD1Ws9aTXiCCfVpAwU31wced6Kyfprk5lVNkIZStCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307695;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=eI8DgFk5Px6TSF/mqn0+efAcQOKEaPNjpohy/7mvHmI=;
+	b=gcs79UJXYXX5neNHzRNBjIXwWKcZiiJACsQKg4nWOXS86vqNZ8TezUnxvi93MrNEtT6q
+	 FhQcQm9+H06YNlnazoZg7LkiEvIw6KuSM93O2kWWmIyTTaFsG0LVKt8dOu0W8VfLOzroc
+	 FKww1+dvcs6n1pnBJlUVfTENAlNCO845Vv2qZji3IAI8fHLY08TqSrO8mqhE9RX+6mOr9
+	 ZKSykKO/oIIOvVzjjiooMpZtd9Z3KIn7LgnelpjVGcTj6XqqcaNB8FQ+IutQCGwkbnZn6
+	 Aa306ashBmEtBc/PpHPgTrpk58iFEGzexQgGDkxqnfrbTfqszqrMQJhCm7h1WI+yyzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcvGyWtR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=je61luG3;
+	arc=none smtp.remote-ip=74.125.227.133
+Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB644606A32C;
-	Thu,  3 Dec 2026 13:59:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0CBF606A32F
+	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 14:21:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0CBF606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WcvGyWtR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 963B21F00893;
-	Thu,  3 Dec 2026 13:58:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796306347;
-	bh=iTL0vO7EYdo9tosw/Thg7EKMpx6I6Vb5FgG9sWuxWq4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=WcvGyWtRlWlvfkKmOgwrGsMneMseY/TQsYXYeAyXSFS3kUfU3yu5kYhAY/TYjmOj9
-	 psbx6BM7OHYgh+WTtR/M3bwTktBTU0c/CmRbkzZMVA64iuHXFCDdOmiMgKLl6SDs3E
-	 mRUj9IevN73fAFfoP2t066n+tXTeq/+o7voSFQXdBZcK6SvJ4MIB7YYrt16Z38COVB
-	 PYQLOOALF0sbVxD+CxcK6VefutENHILtcFP7T28ffcsnAsfqtizo++RI9Sxd+EljxH
-	 L0afSAeucsxnquS1BHehHQHFTh4a1HJ0sJx5iudwc0O46B28ertinsGBtBmpuCHm9k
-	 YpABqcaQuXC+A==
-Message-ID: <c3fb44fb-e2f6-44f8-a8a5-706bcf0796c6@kernel.org>
-Date: Thu, 3 Dec 2026 14:58:56 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=je61luG3
+Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f03335ec43so50508465ad.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 06:21:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796307694; x=1796912494; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eI8DgFk5Px6TSF/mqn0+efAcQOKEaPNjpohy/7mvHmI=;
+        b=je61luG3QkT6TOIE5p9uTNKVfAwyPAEkhchlKZ7u2vx6aYIT48+LjFjrAmlLrQog4E
+         /GmsVEcj5TKiII8kc1pwzk6fQd4RIXHYLdlWGGM17Dc3xJNFHltf3vB9kKJDW9rouJVl
+         utrVz7VSPQcLt8gkzkVb9N/a4vVnCw1DMUMnPm/TagPSTciVoCFkBPwWTsNaUufCHsZy
+         +30+2H9H9EpIXWvKV1VHvhDbZ6yAuqL0qHTKCBMsVmzanreFrq9ivDGQtReOKM7wwLna
+         iCRbfLsJqmd51iybRtmBA96mjF1IP76GGBcy00whiXqtHfos96aiTyJtozNFfUcz8lMR
+         FI/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796307694; x=1796912494;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eI8DgFk5Px6TSF/mqn0+efAcQOKEaPNjpohy/7mvHmI=;
+        b=XF2poKpTHFalMmLnWO+xI06B0M6wJOHIuedd8v7UfgmWPckoRWN/DrYUfS0fCUQM1I
+         yv1Ni988wPV9kSrjGOMRHON2vbokkRJaDT8I6MC+RfhasgH/CaTv33aX923MpdZp8+H5
+         Spjkle+SSqcFT/7LuyQknZp3skQKHexNSZqK0HoX5/wv0EyrX5XDfHT8GfiSBNvNNR3t
+         Yuws+LModvL58x3+fmcBM/yLExQw2ZX5kIwH3pI90D4zjQDkbO/YNIrxkFyyvzhQJNpq
+         G/iLmVHsTlCui5OekEgfHROmWWc3G48cgF3i5F7CIRzfDgCXzAadhBr7gBnmlbCKr6Aq
+         7Bsw==
+X-Forwarded-Encrypted: i=1; AL+hErGs+x0UwoN8Bf+3pYAUPZ+9F4WAVixyrUq7U/V1wB4iKro0X5hf6Uk9oukZzEnhpbsmJxFZBkYVhioxEcxfxds=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+p/5p+2HR1iGp8Q4SsJ/IrkJ2/ULW9SHkJ7aXpFYgATHAb9Uku
+	CIYzQ0dxy9bZ70kwTmQz10e8bX+ByagzL9U74BELe+idxSVY34MR9XE=
+X-Gm-Gg: AZFdTZduhS/KR93mUg+XVFpKiHDc5gbOK7vVXaQgGV1O59vuUqIJ4fwa7PF6JKg9WnZ
+	wJJw8OvyGZ5LCJ9tNAqOQdAkd1T9x9QiSE449O+aQig4NubWf1BRCrFCpm9l/psCs52Ve8mw0RN
+	X+S1s/PT6+EYs0Zq4T2Hf4ia3QIdQizKvqxv13//p0InO3RJ59qcwWWlwFrHUHI/yKn1bFGomyO
+	XrgbU/hNZD3nrINt+uvUOQwjGECl4qKJU0DFp39scckrva8B7Xn4Bqx3dPW6h4bemsj5/IVtpfz
+	Bol+kgj8XXHPYzFqyWDRvNrkBbhs/ATamphXO1gcfpozcEZHBcN7FPQ+cGV13eQBikL86OwF3E1
+	jzcjUjJ1UFgrf8JFBTSzoku99hMSOiPbwoACi0Mdd9Q337xeL4ReuGP3V0QMl1YeuB7QaDW4KA5
+	VDqMWhtN3ygx7u0sh9gsztAk+ZgeMzwyJE5YMP7uv282hvtn+n3WVuj1I/k72QvHOCqE89E4PLJ
+	vBoWGy8KcTUZgX/9/oXL4pSlk37s2LGzhjTqmTj9JDNNWPQ+xQ1eJGcffCcd34uBRz/fDBMlhtp
+	ksRxhKtco1P6SsNjyBJR
+X-Received: by 2002:a17:903:b4b:b0:2e2:d09f:d770 with SMTP id d9443c01a7336-2f03f18fcdbmr475343925ad.26.1796307694066;
+        Thu, 03 Dec 2026 06:21:34 -0800 (PST)
+Received: from localhost ([2a09:bac1:36a0:40::243:a1])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0dbe86sm221141595ad.32.2026.12.03.06.21.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 06:21:33 -0800 (PST)
+From: Murali Krishna <muralikrishna2444b@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Murali Krishna <muralikrishna2444b@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Hangbin Liu <hangbin.liu@linux.dev>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v3] selftests: net: add tests for the QRTR socket family
+Date: Thu,  3 Dec 2026 19:50:01 +0530
+Message-ID: <20261203142024.15053-1-muralikrishna2444b@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179630210271.3146.11727363632224442979@kernel.org>
+References: <20261202120303.257866-1-muralikrishna2444b@gmail.com> <179630210271.3146.11727363632224442979@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,104 +108,49 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 00/15] xdp: add SKB core extensions to keep RX
- metadata until skb creation
-To: Jakub Kicinski <kuba@kernel.org>, Tianyi Gao <tianyi@cloudflare.com>
-Cc: Stanislav Fomichev <sdf.kernel@gmail.com>, bpf@vger.kernel.org,
- netdev@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Martin KaFai Lau <martin.lau@linux.dev>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Vladimir Vdovin <deliran@verdict.gg>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Donald Hunter
- <donald.hunter@gmail.com>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Magnus Karlsson <magnus.karlsson@intel.com>,
- Tushar Vyavahare <tushar.vyavahare@intel.com>,
- Jason Xing <kerneljasonxing@gmail.com>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Madalin Bucur <madalin.bucur@nxp.com>, Ioana Ciornei
- <ioana.ciornei@nxp.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
- <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Chris J Arges <carges@cloudflare.com>, Jakub Sitnicki
- <jakub@cloudflare.com>, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
- llvm@lists.linux.dev, kernel-team@cloudflare.com,
- Tianyi Gao <tianyi.gao@linux.dev>
-References: <cover.1794281983.git.tianyi@cloudflare.com>
- <avOvI8xrHI0dwyHj@devvm16445.scu0.facebook.com>
- <CAG4wq-egD55NZDw+OKVKTKN2tQJ9oKEC504wFv=xoMXyJ-0z4g@mail.gmail.com>
- <20261115113902.4834dda6@kernel.org>
- <CAG4wq-dhd5a5zxQcSShaKifYd2z+pMpHaCYtZJRX1QCxEH4dfg@mail.gmail.com>
- <20261116142710.347e8571@kernel.org>
- <CAG4wq-cDYa2GkpWSYeOLwEPv45BtucZk+r=N2b1Srd=gUUO4MQ@mail.gmail.com>
- <20261117161856.6f6c2ce9@kernel.org>
-Content-Language: en-US
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-In-Reply-To: <20261117161856.6f6c2ce9@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+On Thu, Dec 03, 2026 at 12:48:22PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> - [Medium] qrtr_endpoint.c gives the fake /dev/qrtr-tun endpoint the
+>   fixed node id TEST_SRC_NODE = 5.
 
+Agreed. qrtr_node_assign() gives the tun endpoint the id even when
+another node already has it, so a small fixed id can be taken for a
+real remote processor on a Qualcomm board. v4 still has this; v5 will
+use 0xfff0, near the top of the 16-bit v2 node field.
 
-On 11/18/26 01:18, Jakub Kicinski wrote:
-> On Mon, 16 Nov 2026 23:55:42 +0000 Tianyi Gao wrote:
-[...]
->> On the setup we want to build: an XDP program on the NIC does the
->> decap for all traffic. The services run in namespaces, so the packets
->> must be delivered into them. Some services attach their own XDP
->> program to the veth, and some do not. The host does not control the
->> service's program.
-> 
-> The host doesn't have to control the program, just know whether the
-> program will be attached, and therefore whether to use TC or XDP.
-True, the host can know. But TC does not fit our setup, because it
-builds the skb on the isolated RX CPU. The reason why we avoid that is
-in [1]. With bpf_redirect_peer() it is even more work: the RX CPU also
-runs the whole receive path into the netns, up to the socket.
+> - [Medium] qrtr.sh passes on only the binaries' failure status, so it
+>   exits 0 (PASS) whenever nothing actually runs
 
-bpf_redirect_peer() is great in a micro-benchmark, where one CPU does
-all the work. In production we handle much more concurrent traffic.
-There we split the netstack processing into pipeline stages: XDP on
-the RX CPUs, the skb and the netns stack on other CPUs. This scales to
-more CPUs.
+Fixed in v4: if no test passes and none fails, qrtr.sh now exits
+with the kselftest skip code.
 
-[...]
->> In a minimal benchmark, pktgen sends UDP, and perf stat counts the
->> cycles on the RX CPU. bpf_redirect_peer() from tc costs 3% more
->> cycles per packet than XDP_REDIRECT with the checksum status kept
->> (mlx5, one extra __netif_receive_skb_core()). So one XDP_REDIRECT path
->> for all namespaces is both simpler and cheaper.
-> 
-> That's noise.
-Agreed, but the test measured the wrong thing. veth runs its NAPI on
-the sending CPU unless NAPI is threaded. So both paths did all the
-work on the RX CPU, and the test compared two ways to do the same work
-on one CPU.
+> - [Medium] The commit message says the suite covers the CAP_NET_ADMIN
+>   boundary, but bind_privileged_port in qrtr_sock.c does not test it
 
-The number that matters is the cost on the RX CPU, with veth NAPI
-threaded on a CPU outside the RX set. I will work with Tianyi on a
-better test that shows this.
+Fixed in v4: the test drops CAP_NET_ADMIN itself, so a single run as
+root checks both sides: with it, binding a low port succeeds; without
+it, binding the port just below the ephemeral range fails with EACCES.
+v5 also checks that the first port of the range is not refused
+without it, and only trusts capget() in the initial user namespace,
+since capable() checks that one.
 
-I answered the rest of your mail in [2].
+> - [Medium] The qrtr_endpoint.c header comment (lines 11-12) and the
+>   commit message say each frame is malformed in exactly one way
 
---Jesper
+Fixed in v4: zero_size and unaligned_length now fail only the check
+they are named for, and the comments say which checks cannot be
+tested on their own. In v5, size_exceeds_frame uses a frame that only
+the size check rejects when size_t is 32-bit.
 
-[1] 
-https://lore.kernel.org/all/f4bc8388-e4b9-4451-bbd1-9f5d0a86256f@kernel.org/
-[2] 
-https://lore.kernel.org/all/b3e67ffc-5610-4598-9291-ee0264983a4a@kernel.org/
+> - [Low] Since commit 3b536db8fb32, qrtr_create() in net/qrtr/af_qrtr.c
+>   returns -EAFNOSUPPORT for any network namespace other than init_net
+
+Right. v5 mentions init_net in the skip messages and in the comment.
+qrtr.sh does not need to detect it: as root outside init_net,
+qrtr_endpoint still runs the tests that need no socket, and a run
+where no test passes or fails is reported as a skip.
+
+v4: https://lore.kernel.org/r/20261203122145.144381-1-muralikrishna2444b@gmail.com
+
+pw-bot: cr
