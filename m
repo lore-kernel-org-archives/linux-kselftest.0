@@ -1,54 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796278844;
-	b=XA8RCIrYySrVAkA/CsXMztohMa2NJHw1la9JmWGXHEulMoIJupNfOT2S7nCkbHTfkzj/
-	 kZRvKGXd6IkrZBDJNMfxCoBDDkICzMWSpcFrTv2WyM9ZOZcDzl2Q0nY7/IL9J+FFLGYi3
-	 jAr7IH2SYpOE1ceqhGMtxna0cRl8wDEFrWTFHj0Nn4K4HkNBBqYncZXhBduo78vyh+ekI
-	 IlRG/QNuw4JbjAEK1K65HGLoxmooGir1I1qn09Qj9oEy/XtvySFWNaYYzlZwFWTOewN/U
-	 0WC5+7nnHA3MkrP4XWwqYhFzX81DLlgUKO7Ozp6wV0rDGAeBdClRN3dX3/zJdCvj/Yw==
+	t=1796279392;
+	b=u/QJx/2/L2jQm35SxSSR8ZrMjOWRzj0ClYWNH77vh0bX7/odRvDuIxK/DdOk/iiLYTGI
+	 JqM5b6v/WZKV8LbiJuKPDbq4h6C9+9m+KCYcjxeujtokVph081GQVNmj97+uk0IlrHLKd
+	 Hj8RBtNssAAi4WNM5r1Ypityoh0WOzVgam0kczC1/ii3Z8i3LE52jCzlUm1bUW9I4i+mC
+	 226nSYeNA7nIqVFBcGRSmRkxzCUY8LxQ7HBy4rNfLt4H8UgPLs5C+a0RE5sVn9qfVhUDf
+	 2xkYxRUPDtM2KN9yq2rUrUjdkCKQ025tJZqQ4etdKaASmS4FdGaKEqm9glQtUMx/qOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796278844;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4wM4SClIHtRioKm8aRF/rpvJgqupcVShASdGT30ym5I=;
-	b=XCeh5g9L8C7P4HTbzWof8IpMUC6WXieHFs3GkgtyEHNJ4CB7zYiqJW7Ud+KoxGeEcjPp
-	 XiLc9u3dMskAJc+9E1gjKwnT7pAHzBwDKG/8XI9OLWefzM9IGc8SD1EV5KGwp952O55f1
-	 MzAWYGzMCJwlByHpb297AQpIW+rh5VZnoJuTUCCe3adBd1XAQGo929Fu8ViougfNN7+ZU
-	 3zGFLCl2OHUuGnyiC2GE8D/GFYWehY3ev1bcQsh3IT5NW6pq1MbA3NGDhymnW9/fBnbnp
-	 YPYBFpGCAyQxOqANgfWjYcFMSl9SqoWz0/JqoUAK+MQPgfp1ZY6iwt+VW1tUPtcEHTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796279392;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=tjrtLV41OvAWP4ovG//rlgmAKkHswDYFXA93luwTKFM=;
+	b=FukxmhBXXsnfnpyudOPP16bQb2mdoDLFyjeqXVVZ6YzJzeg+rpRU5fPmE94EPSaDZBPi
+	 Fv1HJhOAQTrg5OQAx9cDRfabO/4856QNKbdutSbhj4T+cit9iy5iixRF5uVhMtoQa/a3u
+	 ee0UQ3aEYdLBy281FgkGqerixQvJhBQN9Zdw+PyE7Heec0PBNZywKDgWli/nWrqYDWBCm
+	 VVI+swdLjoejvIqLy/XZ0mFxK09ypm/Y84aGSv9xweqmaaUq1kpsCOq116h4WV0/tDZIM
+	 JsCtz7rG9y4ImNNKHKSWlYhRD0vQZnciXYgHVzmMcbwg2lEAEw4sc/JXwYkJFHzNchQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KfyMsDmB;
-	arc=none smtp.remote-ip=95.215.58.62
-Received: from mta1.migadu.com (out-62.mta1.migadu.com [95.215.58.62])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OP3bgAEl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E25606A32D
-	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 06:20:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76E25606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC933606A322;
+	Thu,  3 Dec 2026 06:29:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KfyMsDmB
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Rld9UQfaFJS2TJYnzqybubmeKX+fAVWxWk56tCokxCY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796278841; v=1; x=1796883641;
- b=KfyMsDmBmvc2XCInzegKDw2c2mXXDrcJO2Y3K91Gyh6PTn/2Eqgt4r9G0CkFGZ4RwDrFgBeD
- rsUlxzMY1XL/F1JDx7z4R5aQJ5EBxzBzc9vahAenQfxkxwYNJJHzADo++jHMsaf8dijD424ZtPg
- STbcPCDw8EEPvqtFlGYO4wM0=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a837095c53da95cd;
-	Thu, 03 Dec 2026 06:20:33 +0000
-X-Mizu-Trace-ID: a837095c53da95cd
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <ff1ab41f-f6ec-49bb-90a1-5cfb9277f52b@linux.dev>
-Date: Thu, 3 Dec 2026 14:20:22 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OP3bgAEl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C514B1F000C1;
+	Thu,  3 Dec 2026 06:29:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796279392;
+	bh=tjrtLV41OvAWP4ovG//rlgmAKkHswDYFXA93luwTKFM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=OP3bgAElTCC1wmMPC9ZlbO45zWj7lsXji1VL3drEcj/zPpagFFZgoWLxja4+KWeMH
+	 FQV2UOtYOW7CiktHpFl5QtesVKPpuLzSHLq3bHIujhfNyvaBi3vPQz3+HDSCepjoGh
+	 orulLLfBF1URWzJbHQBTuRqX2Cg87xomIdzO4XwfrailhRv3zwuv0Dsh16ICWCQYny
+	 YMutqUU+pa2HvkkvZtcKPTUBXmUsoXJqbBBfqn5MF+uGnpXUGoXFC8MiMmf49gAVxq
+	 ewkvS+D9wZpM4gfYuO1kUvMCtrd8n6OCc80xOUEj5M9hQfyp3wldeL6gZxx7nV6XVP
+	 7+1bgnxl0GFNw==
+Subject: Re: [PATCH net v2 1/3] Revert "bonding: do not set usable_slaves for
+ broadcast mode"
+From: netdev-bot+sashiko@kernel.org
+To: hangbin.liu@linux.dev
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ tonghao@bamaicloud.com, razor@blackwall.org, shuah@kernel.org,
+ jiangjiehua1@huawei.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Date: Thu, 03 Dec 2026 06:29:51 +0000
+Message-ID: <179627939130.3146.1019948269668529702@kernel.org>
+In-Reply-To: <20261201-bond_broadcast_updelay-v2-1-969e1844f2c4@kylinos.cn>
+References: <20261201-bond_broadcast_updelay-v2-1-969e1844f2c4@kylinos.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -58,64 +65,131 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 1/4] bpf: Add log support for perf link_create
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- John Fastabend <john.fastabend@gmail.com>,
- Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
- James Clark <james.clark@linaro.org>, KP Singh <kpsingh@kernel.org>,
- Matt Bobrowski <matt@bobrowski.net>, Shuah Khan <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261202153739.57959-1-leon.hwang@linux.dev>
- <20261202153739.57959-2-leon.hwang@linux.dev>
- <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com>
-Content-Language: en-US
-From: Leon Hwang <leon.hwang@linux.dev>
-In-Reply-To: <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 3/12/26 09:40, Alexei Starovoitov wrote:
-> On Wed Dec 2, 2026 at 3:37 PM UTC, Leon Hwang wrote:
-[...]
->> diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
->> index dff8a209875c..0fe900813581 100644
->> --- a/include/linux/trace_events.h
->> +++ b/include/linux/trace_events.h
->> @@ -781,7 +781,8 @@ trace_trigger_soft_disabled(struct trace_event_file *file)
->>  #ifdef CONFIG_BPF_EVENTS
->>  unsigned int trace_call_bpf(struct trace_event_call *call, void *ctx);
->>  unsigned int trace_call_bpf_faultable(struct trace_event_call *call, void *ctx);
->> -int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog *prog, u64 bpf_cookie);
->> +int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog *prog, u64 bpf_cookie,
->> +			       struct bpf_verifier_log *log);
-> 
-> This is not landable.
-> Don't you remember how netdev folks objected to such thing?
-> Same story here.
-> 
-Got it.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Perf has no equivalent of netlink extack. I'd like to pass a 'const char
-**errmsg' to the perf attach helper, so it can return a static error
-msg. On failure, BPF_LINK_CREATE can write the msg to the log buffer if
-errmsg was set.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Thanks,
-Leon
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [Medium] Looking only at this commit: after the revert,
+  bond_set_slave_arr() publishes bond->usable_slaves for…
+- [Low] bonding: missing Fixes trailer on revert of commit 45fc134bcfad
+
+--
+
+Revert "bonding: do not set usable_slaves for broadcast mode"
+
+This reverts 45fc134bcfad so that bond_set_slave_arr() publishes
+bond->usable_slaves in broadcast mode again. The goal is to let
+bond_miimon_inspect() skip updelay when no slaves are usable. The
+commit message says the follow-up patch, "bonding: update slave array
+on link change for broadcast mode", handles the stale array side.
+
+> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+> index 042d7c75548fa..d6675e87d06b6 100644
+> --- a/drivers/net/bonding/bond_main.c
+> +++ b/drivers/net/bonding/bond_main.c
+> @@ -5140,18 +5140,13 @@ static void bond_set_slave_arr(struct bonding *bond,
+>  {
+>  	struct bond_up_slave *usable, *all;
+>  
+> -	all = rtnl_dereference(bond->all_slaves);
+> -	rcu_assign_pointer(bond->all_slaves, all_slaves);
+> -	kfree_rcu(all, rcu);
+> -
+> -	if (BOND_MODE(bond) == BOND_MODE_BROADCAST) {
+> -		kfree_rcu(usable_slaves, rcu);
+> -		return;
+> -	}
+> -
+>  	usable = rtnl_dereference(bond->usable_slaves);
+>  	rcu_assign_pointer(bond->usable_slaves, usable_slaves);
+
+[Severity: Low]
+The changelog identifies the reverted commit and carries Cc: stable,
+but there is no Fixes: trailer. This revert fixes a regression that
+45fc134bcfad introduced. bond_set_slave_arr() stopped publishing
+bond->usable_slaves in broadcast mode, so bond_miimon_inspect() could
+no longer set ignore_updelay. Shouldn't this carry a Fixes: tag
+pointing at 45fc134bcfad ("bonding: do not set usable_slaves for
+broadcast mode")?
+
+This matters for more than tidiness. Stable backport tooling uses
+Fixes: to decide which trees need a patch. Patch 2/3 in this series
+carries Fixes: e0caeb24f538 ("net: bonding: update the slave array
+for broadcast mode") and depends on this revert.
+
+Suppose only the follow-up is picked for a tree that already has
+45fc134bcfad. The broadcast early return in bond_set_slave_arr() is
+still there, so usable_slaves stays NULL. The new rebuild calls would
+then not change the ignore_updelay decision at all.
+
+Could the Fixes: tag be added in the next revision?
+
+[Severity: Medium]
+On its own, can this commit leave a stale usable_slaves array in
+broadcast mode?
+
+At this point in the series, broadcast mode rebuilds the array only in
+bond_enslave() and __bond_release_one(). bond_miimon_link_change() only
+rebuilds it for BOND_MODE_XOR:
+
+bond_miimon_link_change() {
+    ...
+	case BOND_MODE_XOR:
+		bond_update_slave_arr(bond, NULL);
+		break;
+    ...
+}
+
+bond_open(), bond_slave_netdev_event() and the ARP load-balance monitor
+only check bond_mode_can_use_xmit_hash(), so they skip broadcast too.
+
+With miimon and updelay set, bond_enslave() puts a slave that already
+has carrier into BOND_LINK_BACK:
+
+	if (bond->params.updelay) {
+		bond_set_slave_link_state(new_slave,
+					  BOND_LINK_BACK,
+		...
+
+That means the array published at enslave time has count == 0.
+bond_miimon_inspect() then sees this on every later pass:
+
+	if (usable_slaves && usable_slaves->count == 0)
+		ignore_updelay = true;
+
+Wouldn't updelay be ignored permanently here? That is the behaviour
+45fc134bcfad fixed.
+
+It can also go the other way. An array built while slaves were up stays
+non-empty after every link drops. Wouldn't the first slave to recover
+still wait out the full updelay, which is the symptom this revert is
+meant to fix?
+
+The next patch, "bonding: update slave array on link change for
+broadcast mode", resolves this. It adds BOND_MODE_BROADCAST handling
+to bond_miimon_link_change(), bond_loadbalance_arp_mon(),
+bond_slave_netdev_event() and bond_open().
+
+Both patches carry Cc: stable, but the dependency is only stated in
+prose. Could the revert be squashed into the follow-up, or could the
+follow-up be referenced explicitly for stable? Either way, a bisect or
+a backport of only this commit would not land on the broken
+intermediate state.
+
+>  	kfree_rcu(usable, rcu);
+> +
+> +	all = rtnl_dereference(bond->all_slaves);
+> +	rcu_assign_pointer(bond->all_slaves, all_slaves);
+> +	kfree_rcu(all, rcu);
+>  }
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-bond_broadcast_updelay-v2-0-969e1844f2c4%40kylinos.cn
