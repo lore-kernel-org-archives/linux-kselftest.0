@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270381;
-	b=LeHi/4VssuGWIPL5tLjP/FK/nTsv3adKQhNLVa1tZnRzi56FM0gtnEEOiz5uV6OVLIEZ
-	 r4zQr0lEp3cdtr2AnI3h5HIBt52RHw/mTl2XuWqcSozAfjxf1km9+hpAYtzJ2+2E6aobR
-	 avKLxFPtQm8YwedPseH9gulMCIt7exbK7csFuivXnEJ5uQPAzXtf5yzQvZfxDlt1oh3Hp
-	 EATwoAnHb6Q8ICeJRIkRU98lg4ZxdvDfL1lpl+pHXINodJwVQ51fnkYCbLmxEkRVUgbnQ
-	 w0TWbIdNwaJ5pGwCdpBg/KSPmRgvA5JNj0WDVkAaKgbtpUlFWGoXHDSLXVBiKt2FXCQ==
+	t=1796270382;
+	b=ophXvy9GHCaAqFSYybq0IlEAJQodMyL93piJzvnjGxQYzoN/ik3GhnVWODSsfmoVLM/s
+	 UkYNLWPo2I4eCl/LB5e0kpvMaiLx0e1vDdGF5UnKIgq7khhv/gja7MZ4B9IoghT8sls0+
+	 KlLLItYj+irMMDsVBbGU5GJcnUqk1ntvu2UjF+tSCJsQCJNTv1sREKCY4oV97pbeCbG9o
+	 yF95Cji5KF4jGKrbWAx+n3AbfCw369rtVjExQg+ZuUlvRObNfGMiHKUAM+MdpV5wwu+RU
+	 lzfk3hILrjySNwRbGF3dwlzHFLFlLZ3gLVynN80usPKGJgPD8RYNQS8G98f61dflscA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270382;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=yxyurfhNplXDYNzEX/ejfJMkAVWGC6OvjxA8Trm0AMw=;
-	b=rUwaRJRwUs4NE0SImhLY+OgKpD/XhgiOjIxOP+1Q+twvwnFmoHDlgoWj/p4oISrWIcqV
-	 o0tTsf3DLnJmwqhSGX6In9UQhbDq+byB1jJ7mjke9HxJpanrnkjfW2s+pEJP1f2LG490I
-	 o6pwUlU5Gp6cbH6rbNZTfr5U2IbTFZLNXR+Ajt8LzEOUVE/PTdf/6vKCJKCaqK8Cocjkv
-	 9/9nMvmpznNDQrWEcWUt5f3Qml7LKpBHgkSNBJumTolavU3v4qMbPge1lzENNgZ47ImnX
-	 weSrhdyb49hBinKUuoNNUEYRl/f6jk50HUsHh4BiiCmOFxshisjWEN60F3xRzWJHdPw==
+	bh=nJmjxv7P1zmLZLPqQKhJBD5QOZ5D+FIBSXoJcgbCH3s=;
+	b=zEV4kY4nA1fEJF/4/iBBCZVk2w9a1+E4ZrGcaif8xxnmVevbM08h89HhKGxUgJTVRrjZ
+	 O2G6GSVGb66zg0UZzYEw1YO6s39aimGy08SW4KgnchVWSOFaC8YXETcO8dn1DWfujlAPA
+	 uE1NeDX4K04d2UM+U2wXz7zvqcWA0CqUXVeaYBAqkIdw8lDL14eLNL4bOxKyxuGz4aIgd
+	 K8pAsT9n5PgiOF1Z8qFGy/FdWZLL3EiCNJUkhZsURRsr1YIvbZBSX387IM+mKReq9X3kr
+	 G0HLQMAmqUMePVjdHu1IXdAVVEG4dmvnTutUaPIRkuxpvC57Q42+YQPvaGBzWkMAECQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NomIh3rz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4LbI2Rk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E8E606A322;
-	Thu,  3 Dec 2026 03:59:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A49AB606A33C;
+	Thu,  3 Dec 2026 03:59:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NomIh3rz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B56EC1F00893;
-	Thu,  3 Dec 2026 03:59:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4LbI2Rk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F8AC1F000C1;
+	Thu,  3 Dec 2026 03:59:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796270380;
-	bh=yxyurfhNplXDYNzEX/ejfJMkAVWGC6OvjxA8Trm0AMw=;
+	s=k20260515; t=1796270382;
+	bh=nJmjxv7P1zmLZLPqQKhJBD5QOZ5D+FIBSXoJcgbCH3s=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NomIh3rzrbZklG93D3eGUmijOzLSRNN+nm12Y7CMzggswzBS3TCA9qQKGVomOFThI
-	 3KKMolsCtsTHRd3ZRz3WbSlALk1xJO/MWTRTqfo81jMPAxUcm49Ava4oFmG+tBvgnA
-	 OzVKQZywbZSegzfgP5E8fSzNy59cGoujExkfF6m5xCoukExkDmuutDFzrukET2r0W2
-	 tyWsSj5CaKqjrU5Sdbnh7wQBqMw2b/m7lGBTdpMLuXQIa5r5/inH8KpgxXKmbS3IG8
-	 70LCLqbebayp/REnRQjzPwV+BcXsznG8Jzlj1wvuiVOznYG3kiFAijxGpFvWpJt3Cc
-	 6SkgCEgC3nkmg==
-Subject: Re: [PATCH net-next v7 2/5] erspan: take the COS from the mirrored
- frame, not from the tunnel family
+	b=B4LbI2RkBcI1t+dQzJb4rwdvePylEqKe7Ijbs3oqja9URyw29SZ/TptDY2Vx2546X
+	 8PXUETWHZlYPoS46FLglGJzlBetsypdkKVYZ0KdnibuJ7597+ZRvEOGHO2xJ05ameh
+	 kR9wAztzX2021iY6+1Iu5YtNFZTjfcP75XmupMe36+iqXXzjWf3a0kY5xUBjVbj6iQ
+	 9O/WsZXzkrudBVJ5a5uDRrpCy4cWZsKrv9z86IpJZEnKgm9hMFvhzfqjlP8nqPdsup
+	 sbCtfn60F7P1897Q/CUOpUssGRRBd2pqIdlTIz8csFY/telxs0UAHfjOldh1UCkSlN
+	 o0OXWO4cpspiQ==
+Subject: Re: [PATCH net-next v7 4/5] ip6_gre: go by the inner protocol behind
+ VLAN tags in ip6erspan
 From: netdev-bot+sashiko@kernel.org
 To: littlesmilingcloud@gmail.com
 Cc: netdev@vger.kernel.org, edumazet@kernel.org, kuba@kernel.org,
@@ -50,11 +50,11 @@ Cc: netdev@vger.kernel.org, edumazet@kernel.org, kuba@kernel.org,
  mvohra@vmware.com, matthias.may@westermo.com, mazin@getstate.dev,
  shuah@kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 03:59:39 +0000
-Message-ID: <179627037924.3146.7104138756725327763@kernel.org>
-In-Reply-To: <20261201005941.1536429-3-littlesmilingcloud@gmail.com>
-References: <20261201005941.1536429-3-littlesmilingcloud@gmail.com>
-X-sashiko-severity: Low
+Date: Thu, 03 Dec 2026 03:59:40 +0000
+Message-ID: <179627038087.3146.15958875713666581523@kernel.org>
+In-Reply-To: <20261201005941.1536429-5-littlesmilingcloud@gmail.com>
+References: <20261201005941.1536429-5-littlesmilingcloud@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -67,94 +67,204 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-- [Low] The commit "erspan: take the COS from the mirrored frame, not
-  from the tunnel family" fixes two old bugs in erspan_build_header()…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] ip6erspan_tunnel_xmit() (net/ipv6/ip6_gre.c:1135-1139) now
+  picks the Packet Too Big type with `if (payload_protocol ==…
+- [Low] Switching the native-mode dispatch in ip6erspan_tunnel_xmit()
+  (net/ipv6/ip6_gre.c:1090) from skb->protocol to payload_protocol sends…
+- [Low] The subject says the change is 'in ip6erspan', but the
+  ip6_tunnel.c hunk changes the shared ip6_tnl_xmit() MTU floor…
+- [Low] The patch fixes misbehaviour that users can see in
+  ip6erspan_tunnel_xmit(), and the commit message says it was confirmed…
 
 --
 
-erspan: take the COS from the mirrored frame, not from the tunnel family
+ip6_gre: go by the inner protocol behind VLAN tags in ip6erspan
 
-The patch adds a helper, erspan_frame_tos(). erspan_build_header() and
-erspan_build_header_v2() now use it to read the TOS for the ERSPAN COS
-field from the mirrored frame, not from the tunnel family. The helper
-reads the two bytes with skb_header_pointer(), and the patch drops the
-is_ipv4 argument and the stale forward declaration in ip_gre.c.
+With this patch, ip6erspan_tunnel_xmit() uses the payload_protocol from
+ip6gre_xmit_classify() instead of skb->protocol for VLAN-tagged frames.
+That value now picks the traffic class, flow label, ERSPAN truncation bit
+and ICMP error type. The patch makes the same change to the minimum MTU
+floor in ip6_tnl_xmit().
 
-> erspan: take the COS from the mirrored frame, not from the tunnel family
->
-> erspan_build_header() and erspan_build_header_v2() take the TOS for
-> the COS field from ip_hdr(skb)->tos when the tunnel is IPv4 and from
-> the IPv6 traffic class when the tunnel is IPv6. But is_ipv4 describes
-> the tunnel, not the mirrored frame, so
-
-[ ... ]
-
->  - a frame that is neither gets its COS from whatever lies at the
->    network header offset, which for a short frame is past its end.
-
-[ ... ]
-
->  - a 14 byte non-IP frame gives a KMSAN report when the packet is
->    received on the other side; with the patch it does not.
->
-> Signed-off-by: Anton Danilov <littlesmilingcloud@gmail.com>
+> diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
+> index d7d7fd4782001..698cf1cdd4ab6 100644
+> --- a/net/ipv6/ip6_gre.c
+> +++ b/net/ipv6/ip6_gre.c
+> @@ -1021,11 +1021,11 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
+>  	}
+>  
+>  	nhoff = skb_network_offset(skb);
+> -	if (skb->protocol == htons(ETH_P_IP) &&
+> +	if (payload_protocol == htons(ETH_P_IP) &&
+>  	    (ntohs(ip_hdr(skb)->tot_len) > skb->len - nhoff))
+>  		truncate = true;
 
 [Severity: Low]
-Should this patch have Fixes: tags?
+Should this patch carry a Fixes: tag?
 
-It fixes two old problems in erspan_build_header() and
-erspan_build_header_v2() in include/net/erspan.h:
+The commit message says the behaviour was confirmed in a VM. Tagged
+frames went out with outer traffic class 0. The ERSPAN T bit was not set
+from the inner IP length. An oversized IPv4 packet behind a tag got an
+ICMPv6 Packet Too Big built from its IPv4 header.
 
-- For short non-IP frames, the ip_hdr(skb)->tos / ipv6_hdr(skb) read at
-  the network header is unbounded, and KMSAN reports it.
-- The COS is wrong when the mirrored frame's family differs from the
-  tunnel's.
+The first and previous patches in this series each have two Fixes: tags,
+but this one has none. Without a tag, stable selection has nothing that
+links this change to the classify patch it depends on.
 
-The previous patch in the series, "erspan: bound the VLAN tag read in
-erspan_build_header{,_v2}()", has these tags:
+>  
+> -	if (skb->protocol == htons(ETH_P_IPV6)) {
+> +	if (payload_protocol == htons(ETH_P_IPV6)) {
+>  		int thoff;
+>  
 
-    Fixes: 84e54fe0a5ea ("gre: introduce native tunnel support for ERSPAN")
-    Fixes: f551c91de262 ("net: erspan: introduce erspan v2 for ip_gre")
-    Reported-by: syzbot+9e27778c0edc62cb97d8@syzkaller.appspotmail.com
-    Closes: https://syzkaller.appspot.com/bug?extid=9e27778c0edc62cb97d8
+[ ... ]
 
-Its message also says it depends on this patch:
+> @@ -1087,7 +1087,7 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
+>  			goto tx_err;
+>  		}
+>  	} else {
+> -		switch (skb->protocol) {
+> +		switch (payload_protocol) {
+>  		case htons(ETH_P_IP):
+>  			memset(&(IPCB(skb)->opt), 0, sizeof(IPCB(skb)->opt));
+>  			prepare_ip6gre_xmit_ipv4(skb, dev, &fl6,
 
-    With this patch and the next one, which bounds the remaining
-    read of this kind, the same frames give no report on erspan.
+[Severity: Low]
+This switch now sends tagged IPv4/IPv6 frames through
+prepare_ip6gre_xmit_ipv4() and prepare_ip6gre_xmit_ipv6(). Before, they
+went to the default arm, which only copied t->fl.u.ip6. The commit
+message lists the traffic class, flow label, T bit and ICMP type. Doesn't
+this also change a few other things for tagged frames?
 
-Without Fixes: tags here, stable selection could take only the first
-patch. Stable kernels would then keep the uninitialized TOS read and the
-wrong COS.
+The encap limit is now applied unless IP6_TNL_F_IGN_ENCAP_LIMIT is set:
 
-The old read can be reached on existing kernels. erspan_xmit() checks the
-length only through pskb_inet_may_pull_reason(), and that pulls nothing
-for a non-IP skb->protocol:
-
-include/net/ip_tunnels.h:pskb_inet_may_pull_reason() {
-    ...
-	default:
-		nhlen = 0;
-	}
-
-	return pskb_network_may_pull_reason(skb, nhlen);
+prepare_ip6gre_xmit_ipv4() {
+	if (!(t->parms.flags & IP6_TNL_F_IGN_ENCAP_LIMIT))
+		*encap_limit = t->parms.encap_limit;
+	...
 }
 
-Blame on the baseline shows where the two reads came from:
+As a result, ip6_tnl_xmit() pushes the 8-byte tunnel encapsulation limit
+destination option and lowers its mtu by 8. With the iproute2 default
+encap limit of 4, tagged frames now carry an extra destination options
+header on the wire.
 
-- the one in erspan_build_header() with a3222dc95ca7
-- the one in erspan_build_header_v2() with f551c91de262
+fl6.flowi6_mark now becomes t->parms.fwmark or skb->mark. It used to
+be 0.
 
-Would it work to use the same two Fixes: tags as the previous patch,
-plus the commit that added the ip6erspan callers that pass is_ipv4 as
-false? A note saying that this patch completes the syzbot fix could
-also help.
+A statically configured tclass, ip6_tclass(t->parms.flowinfo), now
+reaches the outer header. Before, dsfield was 0.
+
+Tagged IPv6 frames also get two new drop paths:
+
+- the inner saddr equals t->parms.raddr
+- the inner TEL option has encap_limit 0, in which case
+  prepare_ip6gre_xmit_ipv6() also sends ICMPV6_PARAMPROB
+
+Untagged ip6erspan traffic and tagged ip6gretap traffic already get all
+of this, so the code itself looks fine. The previous patch listed its
+side effects under "What changes for traffic that was not broken before".
+Could this commit message mention these changes in the same way?
+
+[ ... ]
+
+> @@ -1132,7 +1132,7 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
+>  	if (err != 0) {
+>  		/* XXX: send ICMP error even if DF is not set. */
+>  		if (err == -EMSGSIZE) {
+> -			if (skb->protocol == htons(ETH_P_IP))
+> +			if (payload_protocol == htons(ETH_P_IP))
+>  				icmp_ndo_send(skb, ICMP_DEST_UNREACH,
+>  					      ICMP_FRAG_NEEDED, htonl(mtu));
+>  			else
+
+[Severity: Medium]
+Because of the catch-all else, every payload that is not IPv4 still gets
+icmpv6_ndo_send(skb, ICMPV6_PKT_TOOBIG, 0, mtu). Is that intended?
+
+Take a VLAN-tagged frame whose inner type is neither IPv4 nor IPv6, such
+as MPLS, ARP or PPPoE behind a tag. ip6gre_xmit_classify() leaves
+payload_protocol at the VLAN type and does not move the network header.
+The comment on ip6gre_xmit_classify() says such frames are sent:
+
+ * as it is, with the
+ * network header left alone, and no field is taken from it.
+
+icmp6_send() does not check the protocol. It reads the bytes at the
+network header as an ipv6hdr, within the linear area, and sends the
+Packet Too Big to hdr->saddr. Here hdr->saddr is just payload bytes. For
+ICMPV6_PKT_TOOBIG, icmp6_send() also skips the multicast and
+non-PACKET_HOST filter.
+
+The mtu passed here can also be below IPV6_MIN_MTU. ip6_tnl_xmit()
+clamps to IPV4_MIN_MTU when payload_protocol is not ETH_P_IPV6. For
+example, the mtu can be around 1210-1218 when the outer path MTU is 1280.
+
+The -EMSGSIZE check in ip6_tnl_xmit() does not depend on the protocol.
+A large non-GSO tagged frame can therefore reach this path when the outer
+path MTU is below the device MTU plus overhead.
+
+For comparison, ip6gre_xmit_other() sends no ICMP for the same result,
+and ipxip6_tnl_xmit() does nothing in its default case:
+
+	case IPPROTO_IPV6:
+		icmpv6_ndo_send(skb, ICMPV6_PKT_TOOBIG, 0, mtu);
+		break;
+	default:
+		break;
+
+Untagged non-IP payloads already behaved this way before the series.
+Since this hunk makes the ICMP family follow the real payload, should the
+else become else if (payload_protocol == htons(ETH_P_IPV6))?
+
+> diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
+> index 868c49b97a8f9..8ccc90333c99e 100644
+> --- a/net/ipv6/ip6_tunnel.c
+> +++ b/net/ipv6/ip6_tunnel.c
+> @@ -1227,7 +1227,7 @@ int ip6_tnl_xmit(struct sk_buff *skb, struct net_device *dev, __u8 dsfield,
+>  		max_headroom += 8;
+>  		mtu -= 8;
+>  	}
+> -	mtu = max(mtu, skb->protocol == htons(ETH_P_IPV6) ?
+> +	mtu = max(mtu, payload_protocol == htons(ETH_P_IPV6) ?
+>  		       IPV6_MIN_MTU : IPV4_MIN_MTU);
+
+[Severity: Low]
+The subject says "in ip6erspan", but every caller shares ip6_tnl_xmit().
+Doesn't this hunk also change ip6gretap?
+
+ip6gre_xmit_ipv6() already passes htons(ETH_P_IPV6) as payload_protocol
+for VLAN-tagged IPv6 frames:
+
+	err = __gre6_xmit(skb, dev, dsfield, &fl6, encap_limit,
+			  &mtu, skb->protocol, htons(ETH_P_IPV6));
+
+Before this patch, the floor for those frames came from the VLAN
+skb->protocol, so it was IPV4_MIN_MTU. After it, the floor is
+IPV6_MIN_MTU.
+
+On ip6gretap, that changes when -EMSGSIZE and the ICMPv6 Packet Too Big
+fire. It also changes the value passed to
+skb_dst_update_pmtu_no_confirm().
+
+For example, with an outer path MTU of 1280, a tagged IPv6 frame used to
+get -EMSGSIZE at around 1218 bytes. Now it passes the check and the outer
+IPv6 layer fragments it.
+
+The new floor looks correct and matches untagged IPv6 on ip6gretap. Could
+the commit message say that ip6gretap is affected too, given that it also
+says the minimum MTU was not measured?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201005941.1536429-1-littlesmilingcloud%40gmail.com
