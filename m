@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796301544;
-	b=i0H9Oe9JAFvVi5gPv8WIjwK8FWsF/BxYhhuyxG04YG9OhYsdXyArGVY7sufBtA0VV9sH
-	 CcH1KR7pVjqc3hhNioXqYs6aZAYFEB1hIDt2PPW9+FXFqW4rzIeCebrbfWom4H/rSQ7Kt
-	 +fxda3EnVmiiot+lOclydxhVr9ydL8mcZEgLfpyCxZDDHLxrp/Lf80lzU8eu3zguoNSNp
-	 W/xosjve+/P+6okUp4hdpbuXKCjIxUBoViIia+K3U5DPbyO5LxtNOafnSdADmkPoXmSj0
-	 mtvpX/0vQzXW8YmOr6zzT5uVdRGOIuH9j4604mI4NlDd8K+Z6kTH0C6I/p2QTrIR1Dw==
+	t=1796301728;
+	b=Y+CTmToWAZc/j70+aNibn0ffUirb4DiCAETxfAqr/7mSB30SiRiVWduvjf0UfiIVVHjG
+	 vCXaE+MDrBGfe1kBRorWVgwipmyqAYRGk1vd9jPUAHj19ZUHatoZjjjbOW+/1KyUyfRQH
+	 DmgQAMa9Hkhjs+J7sJYWWGJU23z29OBwAW48PgKM2qos4x5Yd65ExnF3w7Hl/NJ9RCfJx
+	 mgyU5YJFasUIooA843x1fpUBEoDnkbafXVJhpexbgLZovmX1rTmWg9RLZx/kSyvu6SqW0
+	 q82xrvK6ZoJPkr+bb4wD531IsGUBMuyq3awtxwGL7Dim8X1naiDKdqWkNPiIFn+Dt8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301544;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=2yNQMCtxGNPKwPPlW6QD3n3RrNao4cRQzpom4G7rSt8=;
-	b=WfomJ+arEFgoWEyOf0bL4kTy9nmUiTZeRT24yCWACObf6KQ79yXI+J2ESyrzmVcGPiEm
-	 Oeh53pqm2JOFcJKeiYMtoC7/gVn0OZLCjC8aUS+Pbj5DoSPrU+LwE2Aer7dHSR+dfoj3O
-	 vHhq5MQkaPKifroUT4O2dsM3M9RScUAiOF6MKY+IHomNPniWQ0SGcbmtmpraaCtxHHT7I
-	 Pblqw0SujuCyBlgiZGVPadsiTy0bNogBc7HnL4KYiq2Z7lfYBiuXJPdJD64oHKlvb/xto
-	 MpW7agI2j7zb8FQQ8VzhwmfN80AlozEn4MuL+QNsENUPS/kLD4K7y90VSGTAVsvOU6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301728;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=TK6e0gHDjs9uKQuSbK/OBY6bvmMWLinQo32xxkgVnhw=;
+	b=TR9Znx5aLyZDYatLHGb3AuYszYPuz/bYB6xAuQYOw2cGi/hhUn0LX3gI7b0GeWz0BbhP
+	 K9h18ALmli+SqtwPMUSBFbolsy0Ru0BKQnctvn/FaSxoksI2fd/JUpD1bmruY9uZZwNQ4
+	 U8TI6E4HoufFvNrrW4SAgj3ZBhYxATkWMB7/Y9AJXlzs6UISbLEIbIRgY1PsEbxdvi5CR
+	 rLhrdJMGcgzK76gwxa5I6DnAPNUfWsQ7jPRCQW77qFP66C+T0RnRQ3EILIMvzCL7uLzf1
+	 OYPyYyMgjLl7lII2osNPFRliTAhqa1IWuniPECa3ZqTOWaPYQ0ypd0L52WBLf1L9bsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PasfUVDO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=hmdjc6QT;
+	arc=none smtp.remote-ip=113.46.200.224
+Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 795CA606A330;
-	Thu,  3 Dec 2026 12:39:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36730606A322;
+	Thu,  3 Dec 2026 12:42:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36730606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PasfUVDO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 276071F000C1;
-	Thu,  3 Dec 2026 12:39:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796301544;
-	bh=2yNQMCtxGNPKwPPlW6QD3n3RrNao4cRQzpom4G7rSt8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PasfUVDOOoOGgfSpd4ybhr/CucZGPm5gG+fY+UYRPPqN4CDpDUAZ0B2FZlPU0ZBgp
-	 x0xLx/Ind3jixLO3evEi6cpCde/L2W+TL0gTlDEo7gn5cfKfF/hU7qcNqE0bgJe8Qb
-	 ah1KUrIwCBVsNv3c1La9tgUrtRNyUA619yWOJBUKllBQZwEdwxNNjqpxqdcSdlfgZm
-	 cTbuyDX4KMAMLRe8pnJYaygLtUtfwBiN6eTnyGSY5rjsY0NxK2fIeIPxqWtd95qolG
-	 qfAxsd3n27bwhVaX6FNvGueMs1NyFpckaQLTCiETS6E7/zrNxVEoUHKQHw/A9ZLSGB
-	 bx5xybH8LXuWg==
-Subject: Re: [PATCH net-next v8 4/5] ip6_gre: go by the inner protocol behind
- VLAN tags in ip6erspan
-From: netdev-bot+sashiko@kernel.org
-To: littlesmilingcloud@gmail.com
-Cc: netdev@vger.kernel.org, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, davem@davemloft.net, horms@kernel.org, dsahern@kernel.org,
- willemb@google.com, idosch@nvidia.com, fw@strlen.de, u9012063@gmail.com,
- mvohra@vmware.com, matthias.may@westermo.com, mazin@getstate.dev,
- shuah@kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 12:39:02 +0000
-Message-ID: <179630154270.3146.6100860750270294903@kernel.org>
-In-Reply-To: <20261202123613.1708463-5-littlesmilingcloud@gmail.com>
-References: <20261202123613.1708463-5-littlesmilingcloud@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=hmdjc6QT
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=TK6e0gHDjs9uKQuSbK/OBY6bvmMWLinQo32xxkgVnhw=;
+	b=hmdjc6QT4NcX40vr0YVzEmHZwH/GBuF1NeNe3aFfeRrt7FLtGFCni79+RqKPgBAAOs+ADxPcj
+	UI3lIzCh8RG8Q8HYaNCi4skCQ/Wn5CkHgFca1AWilaO1H9f1SFrI6nFY/D9eVJTQwEwJB/LQjlM
+	uMG3JLk7TTBTISkI/xz3Q1E=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jgDlH13PZz1cyps;
+	Thu,  3 Dec 2026 20:41:31 +0800 (CST)
+Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
+	by mail.maildlp.com (Postfix) with ESMTPS id 5ED564058A;
+	Thu,  3 Dec 2026 20:42:00 +0800 (CST)
+Received: from [10.67.110.140] (10.67.110.140) by
+ whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 3 Dec 2026 20:41:58 +0800
+Message-ID: <4e704b59-ebb5-4de7-8384-208f243e7bea@huawei.com>
+Date: Thu, 3 Dec 2026 20:41:57 +0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,184 +62,32 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 8/8] selftests/lsm: add lockdown securityfs test
+To: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
+CC: <xiujianfeng@huawei.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
+	<serge@hallyn.com>, <shuah@kernel.org>, <kalevi@kolttonen.fi>,
+	<maguicai@kylinos.cn>, <linux-security-module@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+	<bpf@vger.kernel.org>, <lujialin4@huawei.com>
+References: <20261130082914.129495-1-caixinchen1@huawei.com>
+ <20261130082914.129495-9-caixinchen1@huawei.com>
+ <179605039107.14142.2154985648258450166.b4-review@b4>
+Content-Language: en-US
+From: Cai Xinchen <caixinchen1@huawei.com>
+In-Reply-To: <179605039107.14142.2154985648258450166.b4-review@b4>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ whupemk100010.china.huawei.com (7.152.184.41)
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thanks for your review.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Ok, because it does not handle errno before, so I will not assign a value
+to errno.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+I will make other suggestions according to your recommendations, and
+it seems the code will be more elegant.
 
-- [Medium] The advertised MTU on the -EMSGSIZE path is too large for
-  ip6erspan, and this patch now sends it to VLAN-tagged IPv4 senders as…
-- [Low] The commit message does not mention several behaviour changes the
-  patch makes.
-- [Low] The patch fixes user-visible bugs in ip6erspan_tunnel_xmit() but
-  has no Fixes: tag.
-
---
-
-ip6_gre: go by the inner protocol behind VLAN tags in ip6erspan
-
-This patch makes ip6erspan_tunnel_xmit() and ip6_tnl_xmit() use the
-payload protocol classified on tunnel entry instead of skb->protocol. With
-this, VLAN-tagged IPv4/IPv6 frames get traffic class inheritance, length
-checks and the matching ICMP error. On -EMSGSIZE, non-IP payloads no
-longer go down the ICMPv6 error path.
-
-> ip6erspan_tunnel_xmit() uses skb->protocol to select the inner header
-> for traffic class and flow label inheritance, length checks and ICMP
-> errors. ip6_tnl_xmit() uses it to select the minimum MTU. When the
-> protocol is a VLAN EtherType, a tagged IPv4 packet can lose its traffic
-> class and take the ICMPv6 error path on -EMSGSIZE.
-
-[ ... ]
-
-> Signed-off-by: Anton Danilov <littlesmilingcloud@gmail.com>
-
-[Severity: Low]
-Should this patch have a Fixes: tag?
-
-Users can see both behaviours fixed here:
-
-- On native ip6erspan, tagged IPv4/IPv6 lost traffic class and flow
-  label inheritance because the switch fell into the default branch.
-- On -EMSGSIZE, every non-IPv4 payload (ARP, or IPv4 behind a tag) went
-  to icmpv6_ndo_send() through the unconditional else.
-
-Both go back to the original ip6erspan native and collect_md support.
-
-This patch also depends on payload_protocol, which comes from the
-previous patch in the series, "ip6_gre: classify the inner packet once
-on transmit". That patch does carry Fixes: tags.
-
-Without a tag here, could stable tooling pick up the prerequisite but
-miss this follow-up? That would leave ip6erspan only partly fixed in
-stable trees.
-
-> diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-> index c413e47c6ceb0..0ecee2271bbd1 100644
-> --- a/net/ipv6/ip6_gre.c
-> +++ b/net/ipv6/ip6_gre.c
-
-[ ... ]
-
-> @@ -1087,7 +1087,7 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
->  			goto tx_err;
->  		}
->  	} else {
-> -		switch (skb->protocol) {
-> +		switch (payload_protocol) {
-
-[Severity: Low]
-This isn't a bug, but should the commit message describe the other
-behaviour changes for tagged frames on native ip6erspan?
-
-With switch (payload_protocol), VLAN-tagged IPv4/IPv6 frames now go
-through prepare_ip6gre_xmit_ipv4() and prepare_ip6gre_xmit_ipv6(). They
-used to take the default branch, which left encap_limit at -1:
-
-		default:
-			memcpy(&fl6, &t->fl.u.ip6, sizeof(fl6));
-			break;
-
-For tagged traffic this means:
-
-- encap_limit now comes from t->parms.encap_limit unless
-  IP6_TNL_F_IGN_ENCAP_LIMIT is set. Unset is the default, because
-  ip6gre_netlink_parms() zeroes the flags. ip6_tnl_xmit() then lowers
-  mtu by 8 and pushes an 8-byte Tunnel Encapsulation Limit destination
-  option, so the packets on the wire change.
-- With IP6_TNL_F_USE_ORIG_FWMARK, the outer route lookup now uses
-  skb->mark.
-- Tagged IPv6 frames whose source equals t->parms.raddr are now dropped.
-- Tagged IPv6 frames that carry an encap limit option of 0 are now
-  dropped, and an ICMPv6 Parameter Problem is sent.
-
-The subject mentions only ip6erspan, but the floor change in
-ip6_tnl_xmit() also affects ip6gretap. ip6gre_xmit_ipv6() passes
-ETH_P_IPV6 as payload_protocol for tagged IPv6:
-
-	err = __gre6_xmit(skb, dev, dsfield, &fl6, encap_limit,
-			  &mtu, skb->protocol, htons(ETH_P_IPV6));
-
-So tagged IPv6 on ip6gretap now gets the IPV6_MIN_MTU floor instead of
-IPV4_MIN_MTU.
-
-Untagged traffic already behaves this way, so these changes are probably
-intended. The previous patch in the series, "ip6_gre: classify the inner
-packet once on transmit", has a "What changes for traffic that was not
-broken before" section. Could this patch have a similar one?
-
->  		case htons(ETH_P_IP):
->  			memset(&(IPCB(skb)->opt), 0, sizeof(IPCB(skb)->opt));
->  			prepare_ip6gre_xmit_ipv4(skb, dev, &fl6,
-> @@ -1132,10 +1132,10 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
->  	if (err != 0) {
->  		/* XXX: send ICMP error even if DF is not set. */
->  		if (err == -EMSGSIZE) {
-> -			if (skb->protocol == htons(ETH_P_IP))
-> +			if (payload_protocol == htons(ETH_P_IP))
->  				icmp_ndo_send(skb, ICMP_DEST_UNREACH,
->  					      ICMP_FRAG_NEEDED, htonl(mtu));
-> -			else
-> +			else if (payload_protocol == htons(ETH_P_IPV6))
->  				icmpv6_ndo_send(skb, ICMPV6_PKT_TOOBIG, 0, mtu);
-
-[Severity: Medium]
-Is the mtu reported here small enough for ip6erspan? VLAN-tagged IPv4
-senders now receive it too.
-
-In ip6_tnl_xmit(), the only tunnel header subtracted from the advertised
-value is the GRE header, via t->tun_hlen:
-
-	mtu = dst6_mtu(dst) - eth_hlen - psh_hlen - t->tun_hlen;
-	...
-	if (skb->len - t->tun_hlen - eth_hlen > mtu && !skb_is_gso(skb)) {
-		*pmtu = mtu;
-		err = -EMSGSIZE;
-
-ip6erspan_calc_hlen() sets tun_hlen to 8 and counts the ERSPAN header
-only in t->hlen:
-
-	tunnel->tun_hlen = 8;
-	tunnel->hlen = tunnel->tun_hlen + tunnel->encap_hlen +
-		       erspan_hdr_len(tunnel->parms.erspan_ver);
-
-By the time ip6_tnl_xmit() runs, ip6erspan_tunnel_xmit() has already
-pushed the ERSPAN and GRE headers. ip6gre_xmit_classify() has also put
-the network header behind the tags, at depth = ETH_HLEN + 4 * n_tags.
-
-So the length check passes only when the inner IP length is at most
-mtu - erspan_hdr_len - 4 * n_tags. Yet icmp_ndo_send() and
-icmpv6_ndo_send() advertise mtu itself, and
-skb_dst_update_pmtu_no_confirm() caches that same value on the inner
-route.
-
-A sender that honours this Frag Needed or Packet Too Big would shrink
-its packets to mtu, get rejected again with the same mtu, and never
-converge. Wouldn't packets in the window
-(mtu - erspan_hdr_len - 4 * n_tags, mtu] be black-holed?
-
-The test result in the commit message looks like an example of this:
-
-  "Each error quoted the original Echo Request and advertised MTU 1338."
-
-With that path MTU, the largest inner packet that passes the check seems
-to be 1330 bytes for v1 without a tag, and 1326 bytes for v1 with one
-802.1Q tag.
-
-The ERSPAN header part already affected untagged traffic before this
-patch. The tag bytes part is new exposure for tagged IPv4 on ip6erspan.
-
->  		}
->  
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202123613.1708463-1-littlesmilingcloud%40gmail.com
+On 11/30/2026 10:53 PM, Nicolas Bouchinet wrote:
+> EOVERFLOW is not correct in this case.
