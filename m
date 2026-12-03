@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332168;
-	b=TyZuuEylMnn02sQNW6CZD7i+y0g0iLJMtz1Ym6Gut39vUpIX/yvM5e2TFPB9NrqV5Ba0
-	 zPE9C8F44+RZsDQjyZdpBLfFr9Gu/QaQ9/BMSxWNcINUWYHxhizwcdYJS7yTob9hP0Mom
-	 FFURhfkZIR5aEUg1bOjB6EAwVM61DW150Hw2tSuWY8HekVHjCWk69/YOTTzFqS5S/ay41
-	 obbw7RlN/MFJ7arExMAMaANDPht9fqIpqrHLF+MojCScJVhQQzRLpZzuSKfYppfQp4T1L
-	 w4hQIhM9ZgpJ+bMtEE9bdsWegr/4e0gfANLyUkpKvSTygn7EfAosM+L38KSlhjJ3sXQ==
+	t=1796332169;
+	b=nXr2+Bhsa+3RBVY9QALaXoA4E6yyJuoVfV/MVmfyHptu+AGJeuLYapm3W3N9gwhf3/Lq
+	 tCQREwWnMjRjNmOt40xZC39Njwt/EKairtfapcYncGi59arR5ATAjNkfgJoPZnG3rRV6c
+	 NQg/6tsSnPbOvV0jwo9PuPT6TwXsSRD4oMKYfifNUHIg1rxL3ZfhnirPXlFN/KowHisbG
+	 6RksUjo6nVftJTq1CWwK98ePnApKT3rm5+Slno+Z9tzwm16DiAoLJVSpQaFYtCmInXv+u
+	 BG6q8E78UcDyvNhr7WbqgWrTey4Mfb4rgvicYLg8rdYmpKqJSO7o/4KaaqUptgH2byQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332169;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=OShN0auFP/Ck4iguPqBnR3rQBYEWA3IWM4wWQI4uOoY=;
-	b=ydx9gFDFQ95x6FpG2pFaKw/aGFEJzm9/gZuFgylEUJTJRUCDiw+L/jnvuO72i7m8dAYW
-	 ZjTyjPfHlwa9GCQ+Xipnc3yXNFS83iJ8sR5dTFCuci3mSUSy0Pz0VqN11euZv4so15WeM
-	 rpk6le5DO5F+yeu/6nOTYylbpXWkMOzymVu2vmwl4ttQKZdSsRrEbQKoRkcwkdIjWpJ2+
-	 gRXA6yoeA7fwk0kmhzVtBp0o8jLI9LH8S0rZRvvQyO9nE6IMpTLVXIiWXH7relgGuRD7U
-	 mZPnhH9xs64unKRXst55tiWZKsKKR9o8Xsxa7GmL3VHzOMW7rUUGvHRDPudyAe1ZKTw==
+	bh=UWImy33VBYQsoZ3NPxxUQJK6Oy6rPA3GEmVNWjj8P10=;
+	b=rPPTlN27tNQIG82p79DdvmQzmYHm++CMMEHGyQ9bo9S0OaWxUlq7QmAjOk1upKWtX0Mz
+	 dBwm4IQJ3QIOFT1bftM+VZSf+yutVb8IVLOe0p3lcMT6fHpYG2J1XXxA/sg6N+Z+hAKYk
+	 WaYsyi/4Nu+jEN3SelpIVXh6N/mzCHJjGzmfORPK7EmLr6YO/CGkHwsCJHzaF+kT/U54Q
+	 hZNGz6T9oHt0wwZ1hkLWBE7BpwIAsEUQWYjznjHz5aSEj+a/rukASxRNU1N8/ceqTW14I
+	 miRjxpPuDukl/wJ0FH6WEiODlvxgR/sTErpJbMY/0FCCAuTPdbAb+SLR+PL4jAQKOCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--tavip.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="OE9l0/MN";
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bVl+2onH;
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7985960A261E
-	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 21:09:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7985960A261E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4586660A262E
+	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 21:09:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4586660A262E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tavip.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OE9l0/MN
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2edd25534afso2447175ad.2
-        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 13:09:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bVl+2onH
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b58410c467so280617a91.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 13:09:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=google.com; s=20260707; t=1796332168; x=1796936968; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OShN0auFP/Ck4iguPqBnR3rQBYEWA3IWM4wWQI4uOoY=;
-        b=OE9l0/MNLZBGpZHtYzgNLVoQNdfzNaipLfY3mqKRgcviIL3BfkNicCz0ltkpydBIPv
-         ZD6CefbH7Wv3sG4uVxWNYJpwAQ+VYShuS415tH626vK3nrAOaMmyGKIuj+KDoGcSV6il
-         ldQFAylJXuJYdr0iL8c18F7864zYNHUhJgL8HmHqCr1DAgVoxduvNYlT0buLlprW6YVP
-         dp0PXD6+6I4LlGQ6H5umxkCV5z6Cgm8ljvyPCH35K1CtEYwnIntr8Sro9ePFy48QNIXi
-         hjBu/+PT9blTkJjQguE/sp9Z4EfsO4NBVbV62Npp0NtzFZHMXVUHvEhEcJWVqrUIrQ0z
-         uaAg==
+        bh=UWImy33VBYQsoZ3NPxxUQJK6Oy6rPA3GEmVNWjj8P10=;
+        b=bVl+2onHlDMBVQIp0OMbJTJMI0gYa7JaRV6+xdK2GkaPd74FcsgGO870fOK/71sz03
+         Z3WHBM1bZmBjnVN2HMyQitT1plvKkmDvPkGDJbwtVS57163NNeTIpoiEJ66c43GKXFgW
+         dJT+xajJRkmJXxfv9CaT0wO2OGvvjQz4rjtMti5CnlrRyrlsHx8K4O7MHuWRPRuM23Pf
+         PF/bxN8Kg2O4U69LACCt8VpWGwTFrivgKOAKa1b9fbo2Tv/4KLgxL4kPwUoSNo1a1kcg
+         zQ1sPSsXDquuS0/UmWREtR858VQ1x/nWk8sENsp8i0bW/b+qg0QGpqyjYcFIwit+bCjk
+         6qtw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796332168; x=1796936968;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OShN0auFP/Ck4iguPqBnR3rQBYEWA3IWM4wWQI4uOoY=;
-        b=NQmGPPb8ogls8h2KhvW/Jt9Im/43eLefvbli92qdZdlmcJCPlrPN1JvD8iPTtgOpSk
-         ESKg8t6DccjdCjgz53AgNDbcKxkQ2jbhMf7zYb9jWNo30B/cRa2xXokMw12g3CoQXggN
-         jFmGmIyO9/vgOGQgddVnfB+hFDIQqXp9RA8SZc9s09+QQWLQSFQy7iDbmD0k4qxJ/RJ1
-         XcyJSaZVWqzilTRp0TGohbnEVEXd6oZrJr/YLSlvoTwK283da2IJ5zF1eYltAzCywUES
-         jdmUBZsft4LqIT2awquurvLM7EwAt9fmsTGGRqvyIl4E8/vwQ3lm0WcSskWvgfNN3SJH
-         fFTw==
-X-Forwarded-Encrypted: i=1; AL+hErGsUFOd0AM7fgIR3viEW1Z5rf4eNJZVADk8ufQP8M2SE0oL5ax2xf1n4pXnml6LJkoH9YITHV4SoSA8j+Ihg/A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/riiN4X9NfU6g1UixVe0uh83S6RU2rCjGZy1zKcqPE70XvB55/
-	MUr/ycP2DS785f14pg8kSIzEKC8/YRKOcoAqbGDI7Lh90MPU2/EAyvrDQC+L17fewmbmep6+kb0
-	fuQ==
-X-Received: from plblf13.prod.google.com ([2002:a17:902:fb4d:b0:2e9:4bf0:5f17])
- (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:41cc:b0:2e6:7c6:8d40
- with SMTP id d9443c01a7336-2f1b6140528mr2149585ad.27.1796332167606; Thu, 03
- Dec 2026 13:09:27 -0800 (PST)
-Date: Thu,  3 Dec 2026 21:09:18 +0000
+        bh=UWImy33VBYQsoZ3NPxxUQJK6Oy6rPA3GEmVNWjj8P10=;
+        b=keqQg9A4DGIdsAgp9rFgzpjaA6MmVmcChj8kFTAG4vagPMeIQ0SlqSis7B1S/2+eE6
+         XKbKXRxBM9PKVa8xaetS2GnCs0IG7LHqYhmSTtLH++7Q0TXJDZl27adEjaScf5xHF/yp
+         ACpV155eHBmJYeFaftiY0BggHNY11P3xRblnpkYjEO1UC+8yKwhf5uy9VJWmkpmB8huv
+         Tl82EI7yrz+KcjNvgywP0FrLu/v8HAZ0yPQLu+jR3yWtWWsT7QjeyA3QkrUVnsV8CE7e
+         OLCrzK1EweUfeY8d9UW5lfCoGwtsSlCgsrTR2cSg2LGHyqpNi6mq1QhDfBc6pdT+14xy
+         qxiA==
+X-Forwarded-Encrypted: i=1; AL+hErG+ALEGGn+gQ1eQi0oQyYXP/W6etgHP1FPnLgehTbmDwqkhtTE9Aybz3hYUopNYSmApn0OCucMdedMnPTfuoTY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8bg7u8+T5T6eovQAa30wvbj73MiowKE5ET9Eob4wTR7AJ1b9bD
+	sdLf5cY6NQwQks1DudWc/4QCzyC+kxWFY+6M0/9ghPFbsOSF3n+IR/vTM2oJ3r5V1t9r6r1/+fr
+	Yxg==
+X-Received: from pjli24.prod.google.com ([2002:a17:90a:7e18:b0:3b5:4000:6cdb])
+ (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3a45:b0:3ac:4e18:2390
+ with SMTP id 98e67ed59e1d1-3b41c8528f4mr46974535a91.7.1796332168375; Thu, 03
+ Dec 2026 13:09:28 -0800 (PST)
+Date: Thu,  3 Dec 2026 21:09:19 +0000
 In-Reply-To: <cover.1796329894.git.tavip@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1796329894.git.tavip@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <7cd1ee7c97bba0d276b9a09aa7cdfa38b08c96cc.1796329894.git.tavip@google.com>
-Subject: [PATCH net 08/10] net: kunit: test unreadable net_iov defrag and skb helpers
+Message-ID: <62d1a0251d6eef295df7215f274cce53dec2d6e9.1796329894.git.tavip@google.com>
+Subject: [PATCH net 09/10] selftests: drv-net: devmem: test unreadable kTLS RX
 From: Octavian Purdila <tavip@google.com>
 To: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
 	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -99,433 +99,313 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Neal Cardwell <ncardwell@google.com>,
 	linux-kselftest@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Add KUnit regression tests in net_test covering mixed-readability
-rejection and uniformly unreadable reassembly across IPv4 and Netfilter
-IPv6 fragment reassembly, scatterlist conversion via skb_to_sgvec(),
-skb_send_sock_locked(), and strparser stream aborting, verifying that
-page_pool and binding reference counts remain balanced.
+Add an end-to-end devmem.py protocol regression test covering unreadable
+net_iov skbs on kTLS TLS_RX decryption, verifying that configuring
+TLS_RX on a socket with queued unreadable devmem fragments rejects the
+record cleanly with EFAULT.
+
+Bind the devmem RX queue directly from Python rather than via ncdevmem
+so the test owns the TCP socket and can install TLS_RX while unreadable
+devmem fragments are already queued.
 
 Assisted-by: LLM
 Signed-off-by: Octavian Purdila <tavip@google.com>
 ---
- net/core/net_test.c | 382 ++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 382 insertions(+)
+ .../selftests/drivers/net/hw/devmem.py        |   9 +-
+ .../selftests/drivers/net/hw/devmem_lib.py    | 210 +++++++++++++++++-
+ .../drivers/net/hw/lib/py/__init__.py         |  11 +-
+ 3 files changed, 221 insertions(+), 9 deletions(-)
 
-diff --git a/net/core/net_test.c b/net/core/net_test.c
-index b939cc93e9050..8da6c5ab4430c 100644
---- a/net/core/net_test.c
-+++ b/net/core/net_test.c
-@@ -516,14 +516,23 @@ static void ip_tunnel_flags_test_run(struct kunit *test)
- /* Netmem & SKB fragment refcounting */
+diff --git a/tools/testing/selftests/drivers/net/hw/devmem.py b/tools/testing/selftests/drivers/net/hw/devmem.py
+index 82c11ffc4add7..d15118060d261 100755
+--- a/tools/testing/selftests/drivers/net/hw/devmem.py
++++ b/tools/testing/selftests/drivers/net/hw/devmem.py
+@@ -3,7 +3,7 @@
  
- #include <linux/etherdevice.h>
-+#include <linux/ipv6.h>
-+#include <linux/scatterlist.h>
- #include <linux/skbuff_ref.h>
- #include <net/gro.h>
- #include <net/ip.h>
-+#if IS_REACHABLE(CONFIG_NF_DEFRAG_IPV6)
-+#include <net/ipv6_frag.h>
-+#include <net/netfilter/ipv6/nf_defrag_ipv6.h>
-+#endif
- #include <net/netdev_lock.h>
- #include <net/netdev_rx_queue.h>
- #include <net/netmem.h>
- #include <net/page_pool/helpers.h>
- #include <net/page_pool/memory_provider.h>
-+#if IS_REACHABLE(CONFIG_STREAM_PARSER)
-+#include <net/strparser.h>
-+#endif
- #include <net/tcp.h>
- #include "devmem.h"
- #include "netmem_priv.h"
-@@ -1962,6 +1971,377 @@ static void netmem_unreadable_test_napi_reuse(struct kunit *test)
- 	kunit_release_action(test, gro_test_napi_cleanup_action, ctx);
- 	netmem_unreadable_env_check(test, env);
- }
-+
-+static struct sk_buff *alloc_ipv4_frag_skb(u16 id, u16 frag_off)
-+{
-+	struct sk_buff *skb;
-+	struct iphdr *iph;
-+
-+	skb = alloc_skb(64, GFP_KERNEL);
-+	if (!skb)
-+		return NULL;
-+
-+	skb->dev = init_net.loopback_dev;
-+	skb_reset_network_header(skb);
-+	iph = skb_put_zero(skb, sizeof(*iph));
-+	iph->version = 4;
-+	iph->ihl = 5;
-+	iph->ttl = 64;
-+	iph->id = htons(id);
-+	iph->protocol = IPPROTO_UDP;
-+	iph->saddr = htonl(0x7f000001);
-+	iph->daddr = htonl(0x7f000001);
-+	iph->frag_off = htons(frag_off);
-+	iph->tot_len = htons(sizeof(*iph) + 16);
-+	ip_send_check(iph);
-+	return skb;
-+}
-+
-+#if IS_REACHABLE(CONFIG_NF_DEFRAG_IPV6)
-+static struct sk_buff *alloc_ipv6_frag_skb(u32 id, u16 frag_off)
-+{
-+	struct frag_hdr *fhdr;
-+	struct ipv6hdr *ip6h;
-+	struct sk_buff *skb;
-+
-+	skb = alloc_skb(128, GFP_KERNEL);
-+	if (!skb)
-+		return NULL;
-+
-+	skb->dev = init_net.loopback_dev;
-+	skb->protocol = htons(ETH_P_IPV6);
-+	skb_reset_network_header(skb);
-+	ip6h = skb_put_zero(skb, sizeof(*ip6h));
-+	ip6h->version = 6;
-+	ip6h->nexthdr = NEXTHDR_FRAGMENT;
-+	ip6h->hop_limit = 64;
-+	ip6h->saddr.s6_addr[15] = 1;
-+	ip6h->daddr.s6_addr[15] = 1;
-+	ip6h->payload_len = htons(sizeof(*fhdr) + 16);
-+	skb_set_transport_header(skb, skb->len);
-+	fhdr = skb_put_zero(skb, sizeof(*fhdr));
-+	fhdr->nexthdr = IPPROTO_UDP;
-+	fhdr->frag_off = htons(frag_off);
-+	fhdr->identification = htonl(id);
-+	return skb;
-+}
-+#endif
-+
-+static void netmem_unreadable_test_ip_defrag(struct kunit *test)
-+{
-+	struct netmem_unreadable_env *env = netmem_unreadable_env_init(test);
-+	struct sk_buff *frag1, *frag2, *child;
-+	int err;
-+
-+	/* IPv4: readable first fragment + unreadable second fragment must fail
-+	 * and tear down the fragment queue.
-+	 */
-+	frag1 = alloc_ipv4_frag_skb(0x4242, IP_MF);
-+	frag2 = alloc_ipv4_frag_skb(0x4242, 16 >> 3);
-+	if (!frag1 || !frag2) {
-+		consume_skb(frag1);
-+		consume_skb(frag2);
-+		KUNIT_FAIL_AND_ABORT(test, "failed to allocate IPv4 frags");
-+	}
-+	skb_put_zero(frag1, 16);
-+	netmem_unreadable_add_frag(frag2, env, 0, 16);
-+
-+	local_bh_disable();
-+	err = ip_defrag(&init_net, frag1, IP_DEFRAG_LOCAL_DELIVER);
-+	local_bh_enable();
-+	if (err != -EINPROGRESS) {
-+		if (!err)
-+			consume_skb(frag1);
-+		consume_skb(frag2);
-+		KUNIT_FAIL_AND_ABORT(test, "frag1 ip_defrag failed: %d", err);
-+	}
-+
-+	local_bh_disable();
-+	err = ip_defrag(&init_net, frag2, IP_DEFRAG_LOCAL_DELIVER);
-+	local_bh_enable();
-+	KUNIT_EXPECT_EQ(test, err, -EINVAL);
-+	if (!err)
-+		consume_skb(frag2);
-+
-+	/* IPv4: unreadable first fragment + readable second fragment must fail
-+	 * and release the queued unreadable fragment cleanly.
-+	 */
-+	frag1 = alloc_ipv4_frag_skb(0x4243, IP_MF);
-+	frag2 = alloc_ipv4_frag_skb(0x4243, 16 >> 3);
-+	if (!frag1 || !frag2) {
-+		consume_skb(frag1);
-+		consume_skb(frag2);
-+		KUNIT_FAIL_AND_ABORT(test, "failed to allocate IPv4 frags");
-+	}
-+	netmem_unreadable_add_frag(frag1, env, 0, 16);
-+	skb_put_zero(frag2, 16);
-+
-+	local_bh_disable();
-+	err = ip_defrag(&init_net, frag1, IP_DEFRAG_LOCAL_DELIVER);
-+	local_bh_enable();
-+	if (err != -EINPROGRESS) {
-+		if (!err)
-+			consume_skb(frag1);
-+		consume_skb(frag2);
-+		KUNIT_FAIL_AND_ABORT(test, "frag1 ip_defrag failed: %d", err);
-+	}
-+
-+	local_bh_disable();
-+	err = ip_defrag(&init_net, frag2, IP_DEFRAG_LOCAL_DELIVER);
-+	local_bh_enable();
-+	KUNIT_EXPECT_EQ(test, err, -EINVAL);
-+	if (!err)
-+		consume_skb(frag2);
-+
-+	/* IPv4: uniformly unreadable fragments reassemble cleanly. */
-+	frag1 = alloc_ipv4_frag_skb(0x4244, IP_MF);
-+	frag2 = alloc_ipv4_frag_skb(0x4244, 16 >> 3);
-+	if (!frag1 || !frag2) {
-+		consume_skb(frag1);
-+		consume_skb(frag2);
-+		KUNIT_FAIL_AND_ABORT(test, "failed to allocate IPv4 frags");
-+	}
-+	netmem_unreadable_add_frag(frag1, env, 0, 16);
-+	netmem_unreadable_add_frag(frag2, env, 0, 16);
-+
-+	local_bh_disable();
-+	err = ip_defrag(&init_net, frag1, IP_DEFRAG_LOCAL_DELIVER);
-+	local_bh_enable();
-+	if (err != -EINPROGRESS) {
-+		if (!err)
-+			consume_skb(frag1);
-+		consume_skb(frag2);
-+		KUNIT_FAIL_AND_ABORT(test, "frag1 ip_defrag failed: %d", err);
-+	}
-+
-+	local_bh_disable();
-+	err = ip_defrag(&init_net, frag2, IP_DEFRAG_LOCAL_DELIVER);
-+	local_bh_enable();
-+	KUNIT_EXPECT_EQ(test, err, 0);
-+	if (!err) {
-+		KUNIT_EXPECT_FALSE(test, skb_frags_readable(frag2));
-+		KUNIT_EXPECT_EQ(test, frag2->len, sizeof(struct iphdr) + 32);
-+		consume_skb(frag2);
-+	}
-+
-+	/* IPv4: uniformly unreadable first fragment that already carries a
-+	 * frag_list propagates unreadable to the wrapper skb.
-+	 */
-+	frag1 = alloc_ipv4_frag_skb(0x4245, IP_MF);
-+	frag2 = alloc_ipv4_frag_skb(0x4245, 16 >> 3);
-+	child = alloc_skb(0, GFP_KERNEL);
-+	if (!frag1 || !frag2 || !child) {
-+		consume_skb(frag1);
-+		consume_skb(frag2);
-+		consume_skb(child);
-+		KUNIT_FAIL_AND_ABORT(test, "failed to allocate IPv4 frags");
-+	}
-+	netmem_unreadable_add_frag(child, env, 0, 16);
-+	skb_shinfo(frag1)->frag_list = child;
-+	frag1->data_len = child->len;
-+	frag1->len += child->len;
-+	frag1->truesize += child->truesize;
-+	frag1->unreadable = 1;
-+	netmem_unreadable_add_frag(frag2, env, 0, 16);
-+
-+	local_bh_disable();
-+	err = ip_defrag(&init_net, frag1, IP_DEFRAG_LOCAL_DELIVER);
-+	local_bh_enable();
-+	if (err != -EINPROGRESS) {
-+		if (!err)
-+			consume_skb(frag1);
-+		consume_skb(frag2);
-+		KUNIT_FAIL_AND_ABORT(test, "frag1 ip_defrag failed: %d", err);
-+	}
-+
-+	local_bh_disable();
-+	err = ip_defrag(&init_net, frag2, IP_DEFRAG_LOCAL_DELIVER);
-+	local_bh_enable();
-+	KUNIT_EXPECT_EQ(test, err, 0);
-+	if (!err) {
-+		struct sk_buff *fl = skb_shinfo(frag2)->frag_list;
-+
-+		KUNIT_EXPECT_FALSE(test, skb_frags_readable(frag2));
-+		KUNIT_EXPECT_NOT_NULL(test, fl);
-+		if (fl)
-+			KUNIT_EXPECT_FALSE(test, skb_frags_readable(fl));
-+		consume_skb(frag2);
-+	}
-+
-+#if IS_REACHABLE(CONFIG_NF_DEFRAG_IPV6)
-+	/* Netfilter IPv6: mixed readability must fail and kill the queue. */
-+	frag1 = alloc_ipv6_frag_skb(0x4242, IP6_MF);
-+	frag2 = alloc_ipv6_frag_skb(0x4242, 16);
-+	if (!frag1 || !frag2) {
-+		consume_skb(frag1);
-+		consume_skb(frag2);
-+		KUNIT_FAIL_AND_ABORT(test, "failed to allocate IPv6 frags");
-+	}
-+	netmem_unreadable_add_frag(frag1, env, 0, 16);
-+	skb_put_zero(frag2, 16);
-+
-+	err = nf_ct_frag6_gather(&init_net, frag1, 0);
-+	if (err != -EINPROGRESS) {
-+		consume_skb(frag1);
-+		consume_skb(frag2);
-+		KUNIT_FAIL_AND_ABORT(test, "frag1 nf_ct_frag6_gather failed: %d",
-+				     err);
-+	}
-+
-+	err = nf_ct_frag6_gather(&init_net, frag2, 0);
-+	KUNIT_EXPECT_EQ(test, err, -EINVAL);
-+	if (err != -EINPROGRESS)
-+		consume_skb(frag2);
-+
-+	/* Netfilter IPv6: uniformly unreadable fragments reassemble cleanly. */
-+	frag1 = alloc_ipv6_frag_skb(0x4243, IP6_MF);
-+	frag2 = alloc_ipv6_frag_skb(0x4243, 16);
-+	if (!frag1 || !frag2) {
-+		consume_skb(frag1);
-+		consume_skb(frag2);
-+		KUNIT_FAIL_AND_ABORT(test, "failed to allocate IPv6 frags");
-+	}
-+	netmem_unreadable_add_frag(frag1, env, 0, 16);
-+	netmem_unreadable_add_frag(frag2, env, 0, 16);
-+
-+	err = nf_ct_frag6_gather(&init_net, frag1, 0);
-+	if (err != -EINPROGRESS) {
-+		consume_skb(frag1);
-+		consume_skb(frag2);
-+		KUNIT_FAIL_AND_ABORT(test, "frag1 nf_ct_frag6_gather failed: %d",
-+				     err);
-+	}
-+
-+	err = nf_ct_frag6_gather(&init_net, frag2, 0);
-+	KUNIT_EXPECT_EQ(test, err, 0);
-+	if (!err)
-+		KUNIT_EXPECT_FALSE(test, skb_frags_readable(frag2));
-+	if (err != -EINPROGRESS)
-+		consume_skb(frag2);
-+#endif
-+
-+	netmem_unreadable_env_check(test, env);
-+}
-+
-+KUNIT_DEFINE_ACTION_WRAPPER(sock_release_action, sock_release, struct socket *);
-+KUNIT_DEFINE_ACTION_WRAPPER(consume_skb_action, consume_skb, struct sk_buff *);
-+
-+#if IS_REACHABLE(CONFIG_STREAM_PARSER)
-+struct test_strp_ctx {
-+	struct strparser strp;
-+	struct socket *sock;
-+};
-+
-+static void test_strp_ctx_cleanup(struct test_strp_ctx *ctx)
-+{
-+	strp_stop(&ctx->strp);
-+	strp_done(&ctx->strp);
-+	ctx->sock->sk->sk_state = TCP_CLOSE;
-+	sock_release(ctx->sock);
-+}
-+
-+KUNIT_DEFINE_ACTION_WRAPPER(test_strp_cleanup_act, test_strp_ctx_cleanup,
-+			    struct test_strp_ctx *);
-+
-+static int dummy_strp_parse(struct strparser *strp, struct sk_buff *skb)
-+{
-+	return 64;
-+}
-+
-+static void dummy_strp_rcv(struct strparser *strp, struct sk_buff *skb)
-+{
-+	kfree_skb(skb);
-+}
-+#endif
-+
-+static void netmem_unreadable_test_sg_and_strp(struct kunit *test)
-+{
-+	struct netmem_unreadable_env *env = netmem_unreadable_env_init(test);
-+	struct scatterlist sg[4];
-+	struct socket *tx_sock;
-+	struct sk_buff *skb;
-+	int ret;
-+
-+	skb = alloc_skb(32, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, skb);
-+	skb_put_zero(skb, 8);
-+	netmem_unreadable_add_frag(skb, env, 0, 64);
-+	KUNIT_ASSERT_EQ(test,
-+			kunit_add_action_or_reset(test, consume_skb_action,
-+						  skb),
-+			0);
-+
-+	/* Linear prefix is readable; spanning into unreadable frag fails. */
-+	sg_init_table(sg, ARRAY_SIZE(sg));
-+	KUNIT_EXPECT_EQ(test, skb_to_sgvec(skb, sg, 0, 8), 1);
-+	sg_init_table(sg, ARRAY_SIZE(sg));
-+	KUNIT_EXPECT_EQ(test, skb_to_sgvec(skb, sg, 0, skb->len), -EFAULT);
-+
-+	KUNIT_ASSERT_EQ(test,
-+			sock_create_kern(&init_net, AF_INET, SOCK_DGRAM,
-+					 IPPROTO_UDP, &tx_sock),
-+			0);
-+	KUNIT_ASSERT_EQ(test,
-+			kunit_add_action_or_reset(test, sock_release_action,
-+						  tx_sock),
-+			0);
-+	lock_sock(tx_sock->sk);
-+	ret = skb_send_sock_locked(tx_sock->sk, skb, 8, 64);
-+	release_sock(tx_sock->sk);
-+	KUNIT_EXPECT_EQ(test, ret, -EFAULT);
-+	kunit_release_action(test, sock_release_action, tx_sock);
-+	kunit_release_action(test, consume_skb_action, skb);
-+
-+#if IS_REACHABLE(CONFIG_STREAM_PARSER)
-+	{
-+		static const struct strp_callbacks cb = {
-+			.parse_msg = dummy_strp_parse,
-+			.rcv_msg = dummy_strp_rcv,
-+		};
-+		struct test_strp_ctx *ctx;
-+
-+		ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-+		KUNIT_ASSERT_NOT_NULL(test, ctx);
-+		KUNIT_ASSERT_EQ(test,
-+				sock_create_kern(&init_net, AF_INET,
-+						 SOCK_STREAM, IPPROTO_TCP,
-+						 &ctx->sock),
-+				0);
-+		ctx->sock->sk->sk_state = TCP_ESTABLISHED;
-+		tcp_sk(ctx->sock->sk)->copied_seq = 0;
-+		tcp_sk(ctx->sock->sk)->rcv_nxt = 64;
-+		ret = strp_init(&ctx->strp, ctx->sock->sk, &cb);
-+		if (ret) {
-+			ctx->sock->sk->sk_state = TCP_CLOSE;
-+			sock_release(ctx->sock);
-+			KUNIT_ASSERT_EQ(test, ret, 0);
-+		}
-+		ret = kunit_add_action_or_reset(test, test_strp_cleanup_act,
-+						ctx);
-+		KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+		skb = alloc_skb(0, GFP_KERNEL);
-+		KUNIT_ASSERT_NOT_NULL(test, skb);
-+		netmem_unreadable_add_frag(skb, env, 0, 64);
-+		TCP_SKB_CB(skb)->seq = 0;
-+		TCP_SKB_CB(skb)->end_seq = 64;
-+		skb_queue_tail(&ctx->sock->sk->sk_receive_queue, skb);
-+
-+		local_bh_disable();
-+		bh_lock_sock(ctx->sock->sk);
-+		strp_data_ready(&ctx->strp);
-+		bh_unlock_sock(ctx->sock->sk);
-+		local_bh_enable();
-+
-+		KUNIT_EXPECT_TRUE(test, ctx->strp.stopped);
-+		KUNIT_EXPECT_EQ(test, READ_ONCE(ctx->sock->sk->sk_err), EFAULT);
-+
-+		kunit_release_action(test, test_strp_cleanup_act, ctx);
-+	}
-+#endif
-+
-+	netmem_unreadable_env_check(test, env);
-+}
- #endif
- #endif
+ from os import path
+ from devmem_lib import (setup_test, run_rx, run_tx, run_tx_chunks, run_rx_hds,
+-                        run_rx_large_niov)
++                        run_rx_large_niov, run_rx_tls)
+ from lib.py import ksft_run, ksft_exit, ksft_disruptive
+ from lib.py import NetDrvEpEnv
  
-@@ -2033,6 +2413,8 @@ static struct kunit_case net_test_cases[] = {
- 	KUNIT_CASE(netmem_ref_test_tcp_devmem_recv),
- 	KUNIT_CASE(netmem_unreadable_test_napi_pull_fail),
- 	KUNIT_CASE(netmem_unreadable_test_napi_reuse),
-+	KUNIT_CASE(netmem_unreadable_test_ip_defrag),
-+	KUNIT_CASE(netmem_unreadable_test_sg_and_strp),
- #endif
- #endif
- 	{ },
+@@ -36,12 +36,17 @@ def check_rx_large_niov(cfg) -> None:
+     run_rx_large_niov(cfg)
+ 
+ 
++def check_rx_tls(cfg) -> None:
++    """Run the unreadable kTLS RX test."""
++    run_rx_tls(cfg)
++
++
+ def main() -> None:
+     """Run the devmem test cases."""
+     with NetDrvEpEnv(__file__) as cfg:
+         setup_test(cfg, path.abspath(path.dirname(__file__) + "/ncdevmem"))
+         ksft_run([check_rx, check_tx, check_tx_chunks, check_rx_hds,
+-                  check_rx_large_niov],
++                  check_rx_large_niov, check_rx_tls],
+                  args=(cfg,))
+     ksft_exit()
+ 
+diff --git a/tools/testing/selftests/drivers/net/hw/devmem_lib.py b/tools/testing/selftests/drivers/net/hw/devmem_lib.py
+index 71b916c161969..75199a01ca3fc 100644
+--- a/tools/testing/selftests/drivers/net/hw/devmem_lib.py
++++ b/tools/testing/selftests/drivers/net/hw/devmem_lib.py
+@@ -2,12 +2,18 @@
+ # pylint: disable=invalid-name,too-many-arguments
+ """Shared helpers for devmem TCP selftests."""
+ 
++import base64
++import errno
++import fcntl
+ import os
+ import re
++import socket
++import struct
++import termios
+ 
+ from lib.py import (bkg, cmd, defer, ethtool, rand_port, wait_port_listen,
+-                    ksft_eq, KsftSkipEx, NetNSEnter, EthtoolFamily,
+-                    NetdevFamily)
++                    ksft_busy_wait, ksft_eq, ksft_raises, KsftSkipEx,
++                    CmdExitFailure, NetNSEnter, EthtoolFamily, NetdevFamily)
+ 
+ 
+ RX_PAGE_SIZE_DEFAULT = 0
+@@ -314,3 +320,203 @@ def run_rx_hds(cfg):
+             cmd(f"dd if=/dev/zero bs={size} count=1 2>/dev/null | "
+                 f"{socat}", host=cfg.remote, shell=True)
+         ksft_eq(ncdevmem.ret, 0, f"HDS failed for payload size {size}")
++
++
++SOL_TLS = 282
++TLS_RX = 2
++TLS_1_2_VERSION = 0x0303
++TLS_CIPHER_AES_GCM_128 = 51
++TCP_ULP = 31
++UDMABUF_FLAGS_CLOEXEC = 0x01
++UDMABUF_CREATE = 0x40187542
++NUM_DEVMEM_PAGES = 16000
++
++
++class _Udmabuf:
++    """Small udmabuf wrapper for Python socket protocol tests."""
++
++    def __init__(self, size=None):
++        if size is None:
++            size = os.sysconf("SC_PAGE_SIZE") * NUM_DEVMEM_PAGES
++        self.size = size
++        self.dmabuf_fd = -1
++        self.devfd = -1
++        self.memfd = -1
++        try:
++            self.memfd = os.memfd_create("devmem-test", os.MFD_ALLOW_SEALING)
++            os.ftruncate(self.memfd, size)
++            fcntl.fcntl(self.memfd, fcntl.F_ADD_SEALS, fcntl.F_SEAL_SHRINK)
++            try:
++                self.devfd = os.open("/dev/udmabuf", os.O_RDONLY)
++            except OSError as e:
++                if e.errno in (errno.ENOENT, errno.ENODEV, errno.EACCES):
++                    raise KsftSkipEx(f"/dev/udmabuf unavailable: {e}") from e
++                raise
++            req = bytearray(struct.pack("IIQQ", self.memfd,
++                                        UDMABUF_FLAGS_CLOEXEC, 0, size))
++            self.dmabuf_fd = fcntl.ioctl(self.devfd, UDMABUF_CREATE, req)
++        except BaseException:
++            self.close()
++            raise
++
++    def close(self):
++        """Close file descriptors."""
++        for attr in ("dmabuf_fd", "devfd", "memfd"):
++            fd = getattr(self, attr, -1)
++            if fd >= 0:
++                os.close(fd)
++                setattr(self, attr, -1)
++
++
++def _restore_hds(ethnl, ifindex, orig_split, has_thresh, orig_thresh):
++    req = {'header': {'dev-index': ifindex}, 'tcp-data-split': 'unknown'}
++    if has_thresh:
++        req['hds-thresh'] = orig_thresh
++    ethnl.rings_set(req)
++    cur = ethnl.rings_get({'header': {'dev-index': ifindex}})
++    if cur.get('tcp-data-split') != orig_split:
++        ethnl.rings_set({'header': {'dev-index': ifindex},
++                         'tcp-data-split': orig_split})
++
++
++def _setup_devmem_rx_queue(cfg):
++    """Isolate and bind one devmem RX queue; return its queue ID."""
++    require_devmem(cfg)
++    ethnl = EthtoolFamily()
++    channels = ethnl.channels_get({'header': {'dev-index': cfg.ifindex}})
++    qcnt = channels.get('rx-count', 0) + channels.get('combined-count', 0)
++    if qcnt < 2:
++        raise KsftSkipEx("Test requires at least 2 RX queues")
++
++    rxq = qcnt - 1
++    ubuf = _Udmabuf()
++    defer(ubuf.close)
++
++    rings = ethnl.rings_get({'header': {'dev-index': cfg.ifindex}})
++    orig_split = rings.get('tcp-data-split', 'unknown')
++    has_thresh = 'hds-thresh' in rings
++    orig_thresh = rings.get('hds-thresh', 0)
++    req = {'header': {'dev-index': cfg.ifindex}, 'tcp-data-split': 'enabled'}
++    if has_thresh:
++        req['hds-thresh'] = 0
++    ethnl.rings_set(req)
++    defer(_restore_hds, ethnl, cfg.ifindex, orig_split, has_thresh,
++          orig_thresh)
++
++    ethtool(f"-X {cfg.ifname} equal {rxq}")
++    defer(ethtool, f"-X {cfg.ifname} default")
++
++    netdevnl = NetdevFamily()
++    netdevnl.bind_rx({
++        "ifindex": cfg.ifindex,
++        "fd": ubuf.dmabuf_fd,
++        "queues": [{"type": "rx", "id": rxq}],
++    })
++    defer(netdevnl.close)
++    return rxq
++
++
++def _steer_tcp_flow(cfg, port, rxq, src_port):
++    proto = f"tcp{cfg.addr_ipver}"
++    spec5 = (f"flow-type {proto} src-ip {cfg.remote_addr} dst-ip {cfg.addr} "
++             f"src-port {src_port} dst-port {port} queue {rxq}")
++    spec3 = (f"flow-type {proto} dst-ip {cfg.addr} dst-port {port} "
++             f"queue {rxq}")
++    try:
++        out = ethtool(f"-N {cfg.ifname} {spec5}").stdout
++    except CmdExitFailure:
++        out = ethtool(f"-N {cfg.ifname} {spec3}").stdout
++    rule_id = int(re.search(r"ID (\d+)", out).group(1))
++    defer(ethtool, f"-N {cfg.ifname} delete {rule_id}")
++    return rule_id
++
++
++def _remote_py(cfg, script, bg=False):
++    cfg.require_cmd("python3", local=False, remote=True)
++    b64 = base64.b64encode(script.encode("utf-8")).decode("ascii")
++    py_cmd = f"python3 -c 'import base64; exec(base64.b64decode(\"{b64}\"))'"
++    if bg:
++        return bkg(py_cmd, host=cfg.remote, exit_wait=True)
++    return cmd(py_cmd, host=cfg.remote)
++
++
++def _listen_tcp(cfg, port):
++    af = socket.AF_INET6 if cfg.addr_ipver == "6" else socket.AF_INET
++    srv = socket.socket(af, socket.SOCK_STREAM)
++    defer(srv.close)
++    srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
++    srv.settimeout(5.0)
++    srv.bind((cfg.addr, port))
++    srv.listen(1)
++    return srv, af
++
++
++def _tcp_inq(sock):
++    buf = fcntl.ioctl(sock.fileno(), termios.FIONREAD, b"\x00\x00\x00\x00")
++    return struct.unpack("i", buf)[0]
++
++
++def run_rx_tls(cfg):
++    """Verify kTLS RX rejects queued unreadable devmem skbs with EFAULT."""
++    rxq = _setup_devmem_rx_queue(cfg)
++    port = rand_port()
++    srv, af = _listen_tcp(cfg, port)
++
++    sender_script = f"""
++import socket
++s = socket.socket({int(af)}, socket.SOCK_STREAM)
++s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
++s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
++s.bind(("{cfg.remote_addr}", 0))
++s.connect(("{cfg.addr}", {port}))
++s.sendall(b"\\x17\\x03\\x03\\x00\\x20" + (b"\\x05" * 8))
++s.recv(1)
++s.sendall(b"\\x11" * 24)
++try:
++    s.recv(1)
++except OSError:
++    pass
++s.close()
++"""
++    with _remote_py(cfg, sender_script, bg=True):
++        conn, peer = srv.accept()
++        defer(conn.close)
++        conn.settimeout(5.0)
++
++        ksft_busy_wait(lambda: _tcp_inq(conn) >= 13, deadline=5,
++                       comment="Timed out waiting for TLS header")
++        ksft_eq(len(conn.recv(13, socket.MSG_PEEK)), 13)
++
++        _steer_tcp_flow(cfg, port, rxq, peer[1])
++        conn.sendall(b"G")
++
++        ksft_busy_wait(lambda: _tcp_inq(conn) >= 37, deadline=5,
++                       comment="Timed out waiting for devmem TLS payload")
++        ksft_eq(_tcp_inq(conn), 37)
++
++        try:
++            conn.setsockopt(socket.IPPROTO_TCP, TCP_ULP, b"tls\x00")
++        except OSError as e:
++            if e.errno in (errno.ENOENT, errno.EOPNOTSUPP):
++                raise KsftSkipEx("TLS ULP is not available") from e
++            raise
++
++        crypto_info = struct.pack("=HH8s16s4s8s",
++                                  TLS_1_2_VERSION,
++                                  TLS_CIPHER_AES_GCM_128,
++                                  b"\x01" * 8,
++                                  b"\x02" * 16,
++                                  b"\x03" * 4,
++                                  b"\x04" * 8)
++        try:
++            conn.setsockopt(SOL_TLS, TLS_RX, crypto_info)
++        except OSError as e:
++            if e.errno in (errno.ENOENT, errno.EOPNOTSUPP):
++                raise KsftSkipEx("TLS_CIPHER_AES_GCM_128 unavailable") from e
++            raise
++
++        with ksft_raises(OSError) as cm:
++            conn.recv(64)
++        ksft_eq(cm.exception.errno, errno.EFAULT)
++        ksft_eq(conn.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR), 0)
++        conn.close()
+diff --git a/tools/testing/selftests/drivers/net/hw/lib/py/__init__.py b/tools/testing/selftests/drivers/net/hw/lib/py/__init__.py
+index 4077f5f1a1be3..1f7df889726aa 100644
+--- a/tools/testing/selftests/drivers/net/hw/lib/py/__init__.py
++++ b/tools/testing/selftests/drivers/net/hw/lib/py/__init__.py
+@@ -29,8 +29,9 @@ try:
+     from net.lib.py import KsftSkipEx, KsftFailEx, KsftXfailEx
+     from net.lib.py import ksft_disruptive, ksft_exit, ksft_pr, ksft_run, \
+         ksft_setup, ksft_variants, KsftNamedVariant
+-    from net.lib.py import ksft_eq, ksft_ge, ksft_in, ksft_is, ksft_lt, \
+-        ksft_ne, ksft_not_in, ksft_raises, ksft_true, ksft_gt, ksft_not_none
++    from net.lib.py import ksft_busy_wait, ksft_eq, ksft_ge, ksft_in, \
++        ksft_is, ksft_lt, ksft_ne, ksft_not_in, ksft_raises, ksft_true, \
++        ksft_gt, ksft_not_none
+     from drivers.net.lib.py import set_ethtool_feat
+     from drivers.net.lib.py import GenerateTraffic, Remote, Iperf3Runner
+     from drivers.net.lib.py import NetDrvEnv, NetDrvEpEnv, NetDrvContEnv
+@@ -46,9 +47,9 @@ try:
+                "KsftSkipEx", "KsftFailEx", "KsftXfailEx",
+                "ksft_disruptive", "ksft_exit", "ksft_pr", "ksft_run",
+                "ksft_setup", "ksft_variants", "KsftNamedVariant",
+-               "ksft_eq", "ksft_ge", "ksft_in", "ksft_is", "ksft_lt",
+-               "ksft_ne", "ksft_not_in", "ksft_raises", "ksft_true", "ksft_gt",
+-               "ksft_not_none", "ksft_not_none",
++               "ksft_busy_wait", "ksft_eq", "ksft_ge", "ksft_in", "ksft_is",
++               "ksft_lt", "ksft_ne", "ksft_not_in", "ksft_raises", "ksft_true",
++               "ksft_gt", "ksft_not_none", "ksft_not_none",
+                "NetDrvEnv", "NetDrvEpEnv", "NetDrvContEnv", "GenerateTraffic",
+                "Remote", "Iperf3Runner", "set_ethtool_feat"]
+ except ModuleNotFoundError as e:
 -- 
 2.56.1.915.g69d5ec7298-goog
 
