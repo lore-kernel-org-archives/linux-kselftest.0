@@ -1,83 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311645;
-	b=hPAhVQ1k41GAIGmBlqN+SMHBCXAW7UPuBsD5S2oZLus1a1sdVTQ+4FTQ4jOzsYvE+ikx
-	 QuJ3y7w8FC9vUzYDEi4qUvPkJ3wk5MByyTGRZpcpQRY/65kQtuzP/v5KS7piXIwQiiRSK
-	 N4bT34H2MXdRVuXOyucbmIHLAgv7XiZnf1rwlvZSQqY5KA7HtUEB4hTitMyPPZjZqKiwh
-	 D7gAnbxf8iSgGQOackfDLf1TZ7FnYZ9gJkBewFmWomxyIBCaepaTwfWUImA2XkkiJ1vwv
-	 UA7DKfaI35lBWIJXQUcTSAcm8Pdh5GUo6zsarU1JeQScwi99sHF1IErtRzQLE1D1pdg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311645;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=Nynn3NJurKz55vzU+DMjAyH+6V7FTsbR/aewAM8Por4=;
-	b=M2o+FKjRFldVS5PL4QYA9lY1Sw+txhz/IwKzeJy4W5CG+QywAaB/gvQFSrwqZCLON5BA
-	 m/WIy498QEaUKle4FYcKOH89lny3dLNwDdtTQr849WUR9Kc4qt0+8CrmS6a5SDCU4Va5V
-	 ZiG3ixahI/OPhU9kB493AHyizYamgNrj2sSbKgQ7Ys8iujaeuLTU3VpUBa4CfhuomiED8
-	 15k8GfKUv5gjLPNB1szB3qK6/Q3P9GozsTPA6jaPH4uGZkwjBcq0iIMnu4s1xGh4RNnyy
-	 i+WrBO2gloBJ83tnPbSCHEBvhXPWXt3rjNnnV9i4CSD3fOGXPXUPBEkB7f1YmJzCbaA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=t5HZ+ssx;
-	arc=none smtp.remote-ip=44.246.68.102
-Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796311666;
+	b=FxjbGN5sbUsqL9VzFJ/MNPS7CU8jre+NsDH/rpBsqS51281RT+gOU9cLcoWrSwxd1xxu
+	 JvduOmMGRzi5hbSAaTN5V3l0J4DeYVu2wO1aCBEjHOBzlLQm08H9sNtO7jfqCegB/Nd3m
+	 BUvdhL+1MKXjhRD29uAEImEip2oIFYk3UGWrHu7a1m1jn34IvjL28/+izfnx0eO1/TG9y
+	 GzEMWi7NsSIkboINHrBl8pzXYBkMIAxEcs0ryhkcAZmiuqqs5jtMT+dnBPY/VcFXQ4wve
+	 W2rihASuquc2gIdRZU6wTweTBPj2wGg3dbtivbxeoHf8HYfn5gn80h3kzkxPN5Xgdxw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311666;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=mbDaG9wsMTAHvXVAirVl1ZF77ii/hp9l/vKRiaePRG4=;
+	b=F0GQ5pS97COMsrnXTRG43IEn9teJYi3VjJs0M4c1RzDG3I3vHywXPZiqYyVT2UmWv2g+
+	 Pk7f1GZr6IbzMbg/jcdCeYmVwhEifWxQWp8FEJjaBxf08/dglm4ohwXA6WHKYqt2iyeKp
+	 7c9Llw0wlcyc7sh3J/eXvk2jdLAr9gYUdGxdDHPKiW3piMVS6A2MkoZ7vhLhIH+5ud6Ad
+	 Q3bb7kzgJvi2h7ZRXry4sWulQYv9hhRMVFqVjJ4ficxaC0IvNM+zgzeZaaRGjfWyw7Bwn
+	 TEeqi5xPYyPP+f6CRAaxx6M37xSdSyVZPLrKo8A8sAzppUZbD6SajeNAzfMqYs46DpA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcO51kyU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8562E606A32C
-	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 15:27:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8562E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6413F606A32F;
+	Thu,  3 Dec 2026 15:27:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=t5HZ+ssx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1796311645; x=1827847645;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=Nynn3NJurKz55vzU+DMjAyH+6V7FTsbR/aewAM8Por4=;
-  b=t5HZ+ssxVmUP+uCgH9w13r30dviOI7lXLqln7FeYig21O3/PrCIZtCum
-   3/pzWmdI41dHlkuaHD/yabnDvqCcrDH4xkcZ75d9jD+N6Q9BOvDOZEexM
-   DrSQqC2XzQFaBckDTkoRCm8SPU68ZRiRHAbYUaFcNzjpjn3g4c75fdf9r
-   C8tcHSbZrVtFUHKHi3Npxl9q2NDQzbDJyeUNrVFjbVnl3uw0NG+ILZ3xi
-   Wk/TtKtApDnmyZS11iRGGWy8AOZ/pBT34jkMzhbPhsW+dFJ3kLpDGk75j
-   24GeBXqkNXZl1JlLepBKlUSta9TaYx/0FeFlb9GlPtkMKR6MwFpbvDvR1
-   w==;
-X-CSE-ConnectionGUID: u5T0wgFsQuSJGlo43mETrA==
-X-CSE-MsgGUID: 7hK3bA1gSDyqF7kBUA2peA==
-X-IronPort-AV: E=Sophos;i="6.29,248,1794873600"; 
-   d="scan'208";a="35734693"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 15:27:25 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.178:27278]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.230:2525] with esmtp (Farcaster)
- id 074ee8bf-e12b-41ea-83c0-51bfafd084e6; Thu, 3 Dec 2026 15:27:24 +0000 (UTC)
-X-Farcaster-Flow-ID: 074ee8bf-e12b-41ea-83c0-51bfafd084e6
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 3 Dec 2026 15:27:24 +0000
-Received: from dev-dsk-jamz-1e-e35f4cd9.us-east-1.amazon.com (10.189.35.140)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 3 Dec 2026 15:27:23 +0000
-From: Jimmy Zuber <jamz@amazon.com>
-To: Miklos Szeredi <miklos@szeredi.hu>
-CC: <fuse-devel@lists.linux.dev>, <linux-kselftest@vger.kernel.org>, "Shuah
- Khan" <shuah@kernel.org>, Bernd Schubert <bernd@bsbernd.com>, Jim Harris
-	<jiharris@nvidia.com>, Horst Birthelmer <horst@birthelmer.de>, Luis Henriques
-	<luis@igalia.com>, NeilBrown <neil@brown.name>, Joanne Koong
-	<joannelkoong@gmail.com>
-Subject: Re: [PATCH v9 0/3] fuse: atomic open
-Date: Thu, 3 Dec 2026 15:27:11 +0000
-Message-ID: <20261203152711.4058852-1-jamz@amazon.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261121001608.996811-1-jamz@amazon.com>
-References: <20261121001608.996811-1-jamz@amazon.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcO51kyU
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796311666;
+	b=gLIw58rjZ2f1hYjaPOib4wPGmlg5HQ3i/FRkjuLl0oHGE+D/R6cqu8HaMMZeiP6D5VsW
+	 BhM3IVL9GxkxNqDAyLlV0lQevQLGPOy/Km9VqbHiHi+Redz06NRZubxae2RmDIaByefID
+	 MECMqyZKehMQ2mHyvC7xHYaA7ytZTWc6nfAz93sr7h5SaFDB4LpIXJ44rsjUeqbFsitXV
+	 itV2XgttEyBLVhpihpWfGlK4raT2FuwudpaoHEPd40ALCdr8oCnBWWaWFL8lZpkVSDtYx
+	 k/EVBt1V2TRFQdWgEC8Y6twRmVGRDogOiwlrGEOlO51VE91okV3lhZ6IJJuYffCMUEw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796311666;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=mbDaG9wsMTAHvXVAirVl1ZF77ii/hp9l/vKRiaePRG4=;
+	b=NtUlwn5v7q2xo97r+rdTepO6av66JIKpqblBN1pUPmdZony34wLDN/6QEmp1pxmi1sj4
+	 vTt58q83nL+3Bn9u1OjrbYJQOgv801mTefes8OhDgkM1TUdJpWxAyNYMrUrSn/Rb+SSEz
+	 K7ko4jtSYr3XfTJHFiGGxlpiT1qcN0pf8Roj+mRXg+HL2a8kpqcZi9cCKLlp/fjx55IUN
+	 Km6OcP8jS0lKdngcZYBGp/RDhnPjwa6WRj8Wf/OlaCIJTDzKalpfZw7CiNaaPGSS6QNbg
+	 Iz8M7gLcNsY+VE0/5R8bOz6bnFzgqkKI7KuKYSvE11nnxt6XR3o1RBV8QdT9BO/aLpQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 344C01F000C1;
+	Thu,  3 Dec 2026 15:27:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796311666;
+	bh=mbDaG9wsMTAHvXVAirVl1ZF77ii/hp9l/vKRiaePRG4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=XcO51kyUjaKiA5T5hMf4aWCmfGszDqAa65tz2nrSndbHpVW0JEhLFTBkHMhmcjJb/
+	 mQTEpn4wC+Cq4n3+mwPizm1szeRJgTQteJCZpGEAiyrzSMQQM9lFf/2n00MRGtSmRQ
+	 3A9lD0JBaNfYRDt0xP4TviQPtOwvpX5b/PzTg1Ion4+QXYRkm+p4aewTew7bnqGPMe
+	 ehUnoJJGD2jLPtoRMIMYaBf1eXhZxqEH0VSh+Jv+NtfbGzNiLzOQ9mnhclF2Bmx8/E
+	 Da1GuokuPeMoOAiPX5V9FvMtKeb0QXqdVSUi0ituj5O+UZYy3WH8aJTj0NpuA+OfH+
+	 BSSlr5RLiA/IQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BB58C4F9FD;
+	Thu,  3 Dec 2026 15:27:43 +0000 (UTC)
+From: Ramses de Norre via B4 Relay <devnull+ramses.well-founded.dev@kernel.org>
+Subject: [PATCH net-next v2 0/2] bonding: reseed the ARP monitor when it
+ starts
+Date: Thu, 03 Dec 2026 17:27:41 +0200
+Message-Id: <20261203-bonding-arp-reseed-v2-0-de49c2a3bb1e@well-founded.dev>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -87,19 +84,83 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Nyw6DIBREf8XcdW8jaB901f9oXAhclKYBA0htj
+ P9etfsuT2bmzAyRgqUIt2KGQNlG690K/FCA6lvXEVq9MvCSnxkvGUrvtHUdtmHAQJFIo+K1usi
+ TEcJUsA6HQMZOu/QBjhI6mhI0vySO8kkqbc6t29uYfPjs/5nti39XmWGJ4lrruq2EYEre3/R6o
+ fGj06SPmjI0y7J8AXjoSPvXAAAA
+X-Change-ID: 20261201-bonding-arp-reseed-c24c7b5f99f3
+To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Jiri Bohac <jbohac@suse.cz>, 
+ Eric Dumazet <edumazet@kernel.org>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Nikolay Aleksandrov <razor@blackwall.org>, 
+ Hangbin Liu <hangbin.liu@linux.dev>, Shuah Khan <shuah@kernel.org>, 
+ Ramses de Norre <ramses@well-founded.dev>, 
+ Hangbin Liu <hangbin.liu@linux.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796311662; l=2110;
+ i=ramses@well-founded.dev; s=20260817; h=from:subject:message-id;
+ bh=vWOFmE2R2jLMbwjkKf6HcoN355Pus91tvQ3hhjFnaXI=;
+ b=WeslhCxV7DfaOz2denveD26Nrt0KFBdF5tYQKww1wAziKAArlb4PMb+rGy3EphFBwG4ULY/tz
+ IAIRN0SSIUjAPxmnMtbv+KqgIld29JvtoO2Vgnn2vKNrbL431JNNDtd
+X-Developer-Key: i=ramses@well-founded.dev; a=ed25519;
+ pk=1vBXHBVeJBMaC+2Zuonl0QQhEgGIQHERyF5RZNnrCmw=
+X-Endpoint-Received: by B4 Relay for ramses@well-founded.dev/20260817 with
+ auth_id=957
+X-Original-From: Ramses de Norre <ramses@well-founded.dev>
+Reply-To: ramses@well-founded.dev
 
-Hi Miklos,
+bond_enslave() seeds the ARP monitor timestamps of a new slave. When the
+monitor starts later, from bond_open() or when arp_interval is set on a
+bond that uses miimon, those seeds are as old as the time since
+enslavement. The first monitor run then takes the UP slaves down before
+a single probe went out.
 
-Friendly ping on this series. I've iterated based on Bernd's feedback to
-add dedicated types and a more extensible reply format. I'm hoping this
-shape can enable a richer create/open capability without depending on
-full compounds. We ought to be able to extend this operation rather than
-adding many new operations or flags in the future. Also happy to rebase
-if desired.
+This is the follow-up I mentioned in the v5 cover letter of the last_rx
+series, which is now in net-next.
 
-Thanks,
-Jimmy
+Patch 1 reseeds the slaves when the monitor starts.
+
+Patch 2 adds a selftest for both start paths. It fails without patch 1
+and passes with it.
+
+Link: https://lore.kernel.org/netdev/20261030-bonding-last-rx-v5-0-0b9b653f2f94@well-founded.dev/
+
+Signed-off-by: Ramses de Norre <ramses@well-founded.dev>
+---
+Changes in v2:
+- Patch 1: only give a fresh seed to a slave that is UP and has
+  carrier. Only move the timestamps of other slaves back, so last_rx of
+  an active slave that is not UP cannot pass its last_link_up (Sashiko).
+- Patch 1: say that recv_probe can still be set when reseeding after a
+  switch from the ARP monitor to miimon and back (Sashiko).
+- Patch 2: use net/lib.sh instead of forwarding/lib.sh and drop
+  setup_wait (Hangbin).
+- Patch 2: fix the comment on why arp_validate is set separately
+  (Sashiko).
+- Link to v1: https://patch.msgid.link/20261201-bonding-arp-reseed-v1-0-984d4a3991cb@well-founded.dev
+
+---
+Ramses de Norre (2):
+      bonding: reseed the ARP monitor when it starts
+      selftests: bonding: test that the ARP monitor keeps UP slaves when it starts
+
+ drivers/net/bonding/bond_main.c                    |  90 +++++++++---
+ drivers/net/bonding/bond_options.c                 |   6 +-
+ include/net/bonding.h                              |   1 +
+ .../testing/selftests/drivers/net/bonding/Makefile |   1 +
+ .../drivers/net/bonding/bond_arp_monitor_start.sh  | 151 +++++++++++++++++++++
+ 5 files changed, 227 insertions(+), 22 deletions(-)
+---
+base-commit: 02e8a63b4685a4321c60d562edabecc097f4a0d9
+change-id: 20261201-bonding-arp-reseed-c24c7b5f99f3
+
+Best regards,
+--  
+Ramses de Norre <ramses@well-founded.dev>
+
+
