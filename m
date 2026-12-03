@@ -1,85 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315861;
-	b=UTM7FUbhIvNnWLSH6iyCBdwrYzfzRiBZiYBxn2mRD78HCwX8f6hMbtjBdMRPEqnr/yef
-	 b34KMIUIhPwcHnWsg7HRw9+fOCC8uY1b63Tu2xHelv3eR7tolNJWlSpuXF9UuqY9MDL04
-	 QrRMOgEShhkWvV77w8N0f8j9nCOsaMxsttob2LNx1y4Ai2z8zfNCvAt/7BtcEY7q4uvpq
-	 C1mumffM5kr9qrZfmdNO8pc7rShUdpN6UaNj2fOC/t6OsQCgG8Z7Ym8AgleEEaiqwG8cx
-	 QSPPfb5c1ya7R7aXe5C/vbUusKbmeKoXbFqQ96gm/Zf5pfx/Gr0vid8GXuFUqiOIAGw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315861;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=5qjGT4wYeGche18iTXCbojK8CIDdVD2CswELzdJd3SM=;
-	b=DsOgRDuFDZniXNVr5QR4xPRVS/aVdsk1IDQYkapBnU4mJXBISbcQD0UlzrS2fwgycRaN
-	 HBzjq+V7MSlPJhOW2OeA7jdwxDyWCnA23I7PgKV7oVcDZIEtmZJ+DrZNEmR5L+o3yD6f3
-	 LW2CIeyZfT5JR+e9GlOrMqe4BdGXzjXBaSlS645093F85ntEGvdIifNm55CkDaG/yoWLC
-	 h4NSqPHtDZDQdIkCO5CkOEAeD1cty0wunUz8BJ5MrETivKa6a20ZPYDx7LshyQD4YFt9w
-	 C4bPPOyHJwNWko7LJPXeSezc9A8eUYN3FqjRg8QEpZxSX4p93C3y9+foXXBeza0ybRA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pldr5yrn;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B42E8606A339;
-	Thu,  3 Dec 2026 16:37:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B42E8606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.84
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796316291;
+	b=sahEA4dwgcuL+4+2NayGI0vCESApCik12T2N7fZnynWjYwqlUmYxNCWfmhNEbdBTlEBt
+	 tqYO+psQIhgCp5UMJfprA/aI4xR2enOT+fAcvziRAtOtssggh36KRZk25j126Sfw2c0VU
+	 gNL4Z4FfoUef39QDxN9Vl7cFguYEUyHhoOMqH7LqU4imNZAafBFVixqFERg8kDKUCGPvF
+	 /75tdkyyxhv1yZCgGixnKJ+5tQgTIuz5i8CCCYTe2ztq3R7MuvefI3DmbrvlrFepk8siv
+	 BbrhGRhZJIaXwMtl5PwdoaIHoHoho1WWXy+2RlyPqPIUW/4hdQ7159gwDNpUuSiJj8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316291;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=56FtuYFlx4o8JH6H8HZlLg8c+DT78d7zE0tSs3aQJXA=;
+	b=Yag5neo2ypsjD0B6G2sSpNQ9rFhns5mseHpnHhJ5kQ8/TIpmhOLLLjQfxiAlLL55mQns
+	 l/eTvwcl/lEtWG4TGDKuaUqX6uHwStF+CO3KVLd1UvDgklweoG2ra2BPz7TY5xo9S+Ona
+	 cHdtjr9sFKIBFxZBSlCEGrgEttZNS2u4LpTP7LCUhqOcA9IKaC1CUg50Vc1QUS80gopsJ
+	 XnxPh+S8C9ZFs3JjxGFIvdxH6jARkTBmEqLwVui4QsHbsxs9lxFlRMSJsiCE1/6ZGxBQI
+	 PJeFyGF9ZkWNjz/4YlGb267EBEPFUuKCMIvlYcwkM0eORCz/U2r/2vlSyPko7m/ZkpQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=PiTzvJ3V;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.84
+Received: from YQZPR01CU011.outbound.protection.outlook.com (mail-canadaeastazon11020084.outbound.protection.outlook.com [52.101.191.84])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB9F606A32D;
+	Thu,  3 Dec 2026 16:44:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FB9F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pldr5yrn
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 105311477;
-	Thu,  3 Dec 2026 08:37:37 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 932C33F86F;
-	Thu,  3 Dec 2026 08:37:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796315859; bh=fjMZxdBKTKIlWfebuzBZd6/7ETRpBzTToItSC8CPYH4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=pldr5yrnWYuFQX4SWEynIu+QdmF1axfDqHbt2GfE8F1vfBQ6TVeGFZOh1N30x2gK6
-	 sGhOqgs18+riyTxqX1O1ah3kigkFDa+DaY1XrWErYDv1PzvT1JoU55FA9N3rkUOFNk
-	 U3B38sJ54L9h6sAP3enzrTCG7guJ/D7+voz8A+4w=
-From: Leonardo Bras <leo.bras@arm.com>
-To: Tian Zheng <zhengtian10@huawei.com>
-Cc: Leonardo Bras <leo.bras@arm.com>,
-	maz@kernel.org,
-	oupton@kernel.org,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	corbet@lwn.net,
-	pbonzini@redhat.com,
-	yuzenghui@huawei.com,
-	wangzhou1@hisilicon.com,
-	yangjinqian1@huawei.com,
-	caijian11@h-partners.com,
-	liuyonglong@huawei.com,
-	tangchengchang@huawei.com,
-	yezhenyu2@huawei.com,
-	yubihong@huawei.com,
-	linuxarm@huawei.com,
-	joey.gouly@arm.com,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	fuad.tabba@linux.dev,
-	mark.rutland@arm.com,
-	seanjc@google.com,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	skhan@linuxfoundation.org
-Subject: Re: [PATCH v5 13/15] KVM: arm64: Add HDBSS buffer size ioctl for dirty-bitmap mode
-Date: Thu,  3 Dec 2026 16:37:31 +0000
-Message-ID: <axGay9W103SJXo7S@LeoBrasDK>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <0a0952f9-30b3-4799-b3fc-fb871a7f40d8@huawei.com>
-References: <20260929103655.85107-1-zhengtian10@huawei.com> <20260929103655.85107-14-zhengtian10@huawei.com> <auioRICO9Frhk-zT@LeoBrasDK> <5a096cca-713a-4449-83dc-c763dc06c085@huawei.com> <au30PSHX_UBIIx_Y@LeoBrasDK> <0a0952f9-30b3-4799-b3fc-fb871a7f40d8@huawei.com>
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=PiTzvJ3V
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tZD/aTFV6OZnlY1amThbAJ6LPvUOMiolPejQvxk2KwvkI33404WsVXjUtC4BXXQRD0Vq0at/NnA5UQRb+E5mtHubsNb6deJOkEh0IWGvPA0TDa1AE4BAysj1Bzj/eLQYDhHSMUV4DuuHrQxNGiQ8NPKoKP+W2ODdNzoZlrKEMpsO3dhK2QJv0OG4lLyOXMU28pEV84QhIP4Fj1j+70j1KYHe1tAceeZ2ebywOZ6/L9aVxaiKUvhisJd35gGA/ASNB2QbSHyZOey/lQzRZPiMHzfRs67mOnGoCsjf+m0fAwoqHyJJ/1eQ6qbPl9ZOVD5mSbcTesFv/aU3Qa+WX0vNoA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=56FtuYFlx4o8JH6H8HZlLg8c+DT78d7zE0tSs3aQJXA=;
+ b=tDG98vxMm0nkNjsccTT1hVoIAOCosfPcmo7xQI4HRfk1zxbiOY6RYvRzDba6y0V5QC4aHzuju4jw/ltEj8PT02WEQhgLS6jzFmVvBP7AA8KwJqf/KgW9mUzCwtTZHcFu/r9qVBliTGrWCdCVgphGTZPz4IuDKiQKYjURKgB5JrFjkA6HzyjmYMDcMF5LftLc98w4ayDNmofXCeSOuWzwu9nHBuh3crJSCHBV3DEnaVWxQYirXoummiLWGDvtg2dReJWV5MynOlT/GNTBX/EPcVDjvQVeUTtlQvM6cuya1N93MgxhA3jPjikcyv9TSsRcBFkduIK92NsEcRltwPTKCA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=56FtuYFlx4o8JH6H8HZlLg8c+DT78d7zE0tSs3aQJXA=;
+ b=PiTzvJ3VSUv5PE2f3pxfF5cdB/4zUo/xRdDJw/JBUs//PA88GJ7ie0VEdwB6lSdgcqRfXtf3Znd4OoOLO1ak12WezuAWeA0/VvhZ141o0G1Pv79gEOZpRSAXg4kgF7c+VBKDJnzoRu6mM/yDRpiUBKEGR3ghFJryi6VzaRyP6mIo99z3SV53f+X2W7iTgLVTwARZaEBf5lDX2p3y6Vb9aTV7+snNW1w5+LOjC6eeIghIdfOClvAStHZdGBqZYKuCp56cj12RG3v4kiyKPncqdp5w/7xAwGFWFIRDXDt+8TQELWewOvzwR6AcLJpSBj3Qo0Rm137VsawGDAh24YXyPQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YT2PR01MB144618.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1cc::16) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 16:44:47 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 16:44:47 +0000
+Message-ID: <c2c22a4d-c254-4247-9822-0773d03270dd@efficios.com>
+Date: Thu, 3 Dec 2026 11:44:46 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 15/16] selftests/membarrier: Check the memory barriers
+ of each thread
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>
+Cc: Shuah Khan <shuah@kernel.org>, Aniket Gattani <aniketgattani@google.com>,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ "Paul E. McKenney" <paulmck@kernel.org>, bpf@vger.kernel.org,
+ Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Masami Hiramatsu <mhiramat@kernel.org>, linux-trace-kernel@vger.kernel.org
+References: <20261127185822.158216-1-mathieu.desnoyers@efficios.com>
+ <20261127185822.158216-16-mathieu.desnoyers@efficios.com>
+ <DN6E6AI3KW0Y.GIGIAPTDZFS@gmail.com>
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Content-Language: en-US
+In-Reply-To: <DN6E6AI3KW0Y.GIGIAPTDZFS@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YQZPR01CA0107.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:83::19) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -89,181 +105,164 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT2PR01MB144618:EE_
+X-MS-Office365-Filtering-Correlation-Id: a3430350-de16-4583-5cae-08df515cbe09
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|23010399003|1800799024|366016|376014|7416014|4143699003|6133799003|261009221727099003|261009223327099003|261009221227099003|261009223027099003|261009220027099003|3023799007|22082099003|18002099003|10067099003|56012099006|261026140227099003|261022105027099003|261022075727099003|261028144727099003|261102123227099003|261021121427099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	B7bhiE1+yJ5QKAUQd+NBMWt6bXC6Sz/HsX4oNj9MXol1CxIQsL/8ufOlv33RpP6Eh87Gk/LFTLkTpUj49fviR7ibcf0ry1r8zgtBqovPw+Z+R1UZcANvjqlb329teJstOTUJMyVzMoyCfg8G+1bAjTwWyoo4ACtm3JhqbV/0fDvAu1lC7QReikKClraQkKMFjfi3UsvheRuLscgU9c6brbM8vuUa4g74fsdgD4IuJX4Olerp7/0t1XCEjAia/Kmk4qBLCIzPoZTNqMVcTJPMkrgqz/kDQjLqyqgBJ/jcwd1eLUvXBfq3G1639RjwY/Ab4qcJmnav0ekfdNUmSRTZohp2Yzs1dFXiPxDUxSHCzj8v6KnVMMMkPE7WQmjxZLlxrgi5bUoHkyrzCpagM0vaMAWz+9kADr4YJY4Y83yxxOHaD5QuKkWmQlYtSVFgolsq3V0yNaaJGFifh3Hw/UTG43ikOGgW8wUxRXhotRppviQe5hnOxGiYWyKof5Ad9pO4sr0Qt0oEUg8RWjhNwJ5W02h8RvA8arXmxxG1L/F8Rf1etyfAp960oEgQHl/ZtR1AVyx3BISLkEb1KL9tiJ4aOv6kjnArci2bD9/NTWU0kbM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(1800799024)(366016)(376014)(7416014)(4143699003)(6133799003)(261009221727099003)(261009223327099003)(261009221227099003)(261009223027099003)(261009220027099003)(3023799007)(22082099003)(18002099003)(10067099003)(56012099006)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261102123227099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SHczSit5RTExazF0RzhVbWlGMTZVUnhPVFcvR3lXejdBMHd5WUJRZDNQZFhK?=
+ =?utf-8?B?bTZFaHVzSDdaNnJRM1Y0U1JQUzNsK2cvcTZueVNnSE5CWTFZTVFydHAyYXY1?=
+ =?utf-8?B?OTQ0a00yMkVHV0ltNDJseVJpSjN2bGJoaE1acytTNmxYK3d6anBENHhhMWxU?=
+ =?utf-8?B?RXlCRG1hZkxBTEpSelZaYXE3K1Y3TWlPYmIvODcvNTVCRjFuMlhZWXFuZDJ0?=
+ =?utf-8?B?ZVlGZjFpL1JYV2QvazRnaU9WVS9aU1BtMWtxMkZYL1JKOVM1M0tCbFF2UmRm?=
+ =?utf-8?B?Vko2OU1Qc1lDM0JDRmIyNFB2YnJmZThzWVp1SjdWeHF5K2R4cnFSK2JhT0Zp?=
+ =?utf-8?B?T25vcUN1Q01KanpNTExHY2pBVnBJcFR2NTViaFZGRHpDQUpRZzhNMGRoc3Fu?=
+ =?utf-8?B?dzMxYWRRaEdhRzJ5Q1pWaExOUTNlN1h0aTVwVG9kTy9Pb3hqZU1XSlFkMVVG?=
+ =?utf-8?B?WjR4SXBjUzVnOWN0aGQwZTlNZytjcWkvVXN0VHMvVW5uczY1VlRuVWlVNDJ1?=
+ =?utf-8?B?LzdpV3ZqWkNiWmFFSDhXOGhpVXFtRkNoamVKR09aTEVVcC9SZHRnWE9wVldD?=
+ =?utf-8?B?dFlmdEI2WGQ3Z3hKS1UrWllhUjlmL2UzQlUvTzNTbDhPTWQ5cW82ZEdOTXdl?=
+ =?utf-8?B?eTM4QzZDcFdEV1JUK24xOWlWT3U5MFkydGxYTFRSZ0djQmJ3TzRZdkk3Zisy?=
+ =?utf-8?B?cTYySjlyUHUrbXg4dEt3cjJ5VVp0Z0hUbWNiKzRlU2FndzI3Mlg3UGNpRU9p?=
+ =?utf-8?B?TVVzcnEyOXdMdG1RZVpyc3l5RFV5VndyU1VvWEpGemY4YktZQzVmUm5nODFh?=
+ =?utf-8?B?dEFQUEpXZlNHK3FMZEFJK1RLdHN2bTFheVc2RkR0MlhRVzdZb0VuUzN6a3hK?=
+ =?utf-8?B?S0llNVdGcEdpQ2o2WkJhNG9iQVFlUUZETm5UMkJwalNlckZEM2ZWS2RucHE0?=
+ =?utf-8?B?Z2g3dmpielFMVTFSNDk3MC9Sb2RZQjlMUWtOcUowZEprMWdsVzF5aWtldzRH?=
+ =?utf-8?B?ZzREeUJ1Ni8yeC93aUNqNFk3VGFJdWJOeWFlR3VuY0o0R29aQWlwSUdFK3BR?=
+ =?utf-8?B?cWxrUHVMOWRjMy9mOS9qQVNSTzN1MEpYM0VqWUxkTWpwM2FhYmJEejQ3d3Er?=
+ =?utf-8?B?RklSVm5jSDJDWERCb1Z0ZUZuRnZFUUd4YnFjRXVua1lhWE9rRVZMS09LazV2?=
+ =?utf-8?B?WFlSUDZzL0FFRTYyY2JlVm5RN3AxTG1aQ2ZKWDRsczBGMkp3a3lHSXJoL05k?=
+ =?utf-8?B?VE9CZVdQcjRrN01pQUtyTHhpWFBHbTVhNzJ1c09yeXNJbVkwbm9tanpNYXc5?=
+ =?utf-8?B?OUNpNjZOQTEwYlVtQi81anI4b0o4cTVKTkc5VDV5U05FM2FMSE9kR0VPd0dZ?=
+ =?utf-8?B?QmxqNWYrRDNhZE51a1ZFREhGRittM20zQmFlSlAxRHBWTXg5OG9RSHpVOGtJ?=
+ =?utf-8?B?dzNqa21zQVhTWkE0aTRveVNBb2xiSTRtNFFja3QwYUJIQnpYVS9aUWRKdkZH?=
+ =?utf-8?B?SWxFNzI4TEliejl0aWZVb3c3blVNOUtKZWs5WGF3UWkyVllveHN3TlpxL3BE?=
+ =?utf-8?B?Q1FjVzk4YS9UTmNpU2N3a2lneDdscVpCb1hzY1VaNldoWElqREo3dFJLeHBq?=
+ =?utf-8?B?dGIxMHhvTlRkRjdHWXZnOVpCOXZqcitHdHZrSHdWMHM3c1NZVlJSTDA5TmpM?=
+ =?utf-8?B?a1dOQWljbGRuR0dPWjRsT3ZzbEx6R2FCS3N1dUtIc0FMYVNjLzJMOXRHU0VD?=
+ =?utf-8?B?alNhWHoxNDJ4WVVTWHZvZEZEWCtybXhzcEFuaklNK0tEUUdpakdFcmJnS2Iy?=
+ =?utf-8?B?S3F2MVprK0ttbjhaMml6bkY5NHJSK2FRMVhza2t4WndZZU9qUHJZb3JYazZk?=
+ =?utf-8?B?THBselVOR2UwN0M0dFhIeklvQThxWFJuRmZWV2xmSjRCVmVaeFpSWklVcXky?=
+ =?utf-8?B?eUsvQW5SZ0dHUW5oODR5Q09SWk9Rd2I4WEJ4M1NYY09mN1c2RndRL09QeVVi?=
+ =?utf-8?B?WHFRVVVsYmtiOUsxTDNvUXlUNTdGdDA5Q1F5eTlFcEZkYlludkUyMEtnc2My?=
+ =?utf-8?B?OHhsbm9XalU1eDhnSVhTZ0NVUmFXQ0VXRGJtcEtmSmNlVS8yS3dRc3FZck1n?=
+ =?utf-8?B?SnF0RnVCb2x4VHhISUFKeEhMT2x3OGdqK2dyd3JEYmYxNjI0VjFNTlQyaHZo?=
+ =?utf-8?B?QnZjazNTZGFOcm9BMnhKalJrY21wcTBtNGlTWXhqZ2MrV2xKUExGTHA0Z1Er?=
+ =?utf-8?B?OCtkUndBZ3BwTFpTYldvcHVoT3A2NThKbTkrZlVNM1ZWNm1Jb0tHN1NDYXR3?=
+ =?utf-8?B?ODJlVG42cTZURnRUUVBQZ1VCNFduSU9QR2QyLzFJamVpTmp4QkZyUUFicmlO?=
+ =?utf-8?Q?mRAamBwNeG4MN3NFhpdXQi2yEnCV4uwc3kKR9Nk4XatAU?=
+X-MS-Exchange-AntiSpam-MessageData-1: WPktJajeio9lbt4aMNv6P1dbnf1YSEBz/K4=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a3430350-de16-4583-5cae-08df515cbe09
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 16:44:47.7867
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: QvmrHhcNORCtPx4RvQuNDBQRMR6TNsJmRGQvCKdrVOPmA9MaKHPzN5V8cCidfDjiAUmL0olNb0hucsz6znTYd3IT6easJf9X6BxeKcmnn34=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT2PR01MB144618
 
-On Thu, Dec 03, 2026 at 12:56:57PM +0800, Tian Zheng wrote:
-> 
-> 
-> On 11/6/2026 11:37 PM, Leonardo Bras wrote:
-> > On Fri, Nov 06, 2026 at 06:27:27PM +0800, Tian Zheng wrote:
-> > > 
-> > > 
-> > > On 11/2/2026 11:12 PM, Leonardo Bras wrote:
-> > > > On Tue, Sep 29, 2026 at 06:36:53PM +0800, Tian Zheng wrote:
-> > > > > In dirty-bitmap mode, a larger HDBSS buffer lets the guest dirty more
-> > > > > pages between VM exits, at the cost of memory. The default of one page
-> > > > > per vCPU is a reasonable starting point, so allow userspace to opt
-> > > > > into a larger buffer via KVM_CAP_ARM_HDBSS_BUFFER_SIZE.
-> > > > > 
-> > > > > The size is specified in bytes through KVM_ENABLE_CAP and must be a
-> > > > > power of two in [PAGE_SIZE, SZ_2M]: the upper bound is the largest
-> > > > > HDBSSBR_EL2.SZ encoding, and the power-of-two requirement matches the
-> > > > > buddy allocator. It must be set before any vCPU is created: -EINVAL
-> > > > > after vCPUs exist, -EBUSY if already set.
-> > > > > 
-> > > > > The capability is rejected in dirty-ring mode, where the size is
-> > > > > pinned by kvm_arch_dirty_ring_size_updated().
-> > > > > 
-> > > > > KVM_CHECK_EXTENSION returns the configured size for a VM, or SZ_2M
-> > > > > when queried globally with a NULL kvm.
-> > > > > 
-> > > > > Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
-> > > > > ---
-> > > > >    arch/arm64/kvm/arm.c     | 34 ++++++++++++++++++++++++++++++++++
-> > > > >    include/uapi/linux/kvm.h |  1 +
-> > > > >    2 files changed, 35 insertions(+)
-> > > > > 
-> > > > > diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> > > > > index 5a7046acb62e..eadbf3a88d31 100644
-> > > > > --- a/arch/arm64/kvm/arm.c
-> > > > > +++ b/arch/arm64/kvm/arm.c
-> > > > > @@ -19,6 +19,7 @@
-> > > > >    #include <linux/kvm.h>
-> > > > >    #include <linux/kvm_irqfd.h>
-> > > > >    #include <linux/irqbypass.h>
-> > > > > +#include <linux/log2.h>
-> > > > >    #include <linux/sched/stat.h>
-> > > > >    #include <linux/psci.h>
-> > > > >    #include <trace/events/kvm.h>
-> > > > > @@ -203,6 +204,31 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm,
-> > > > >    		r = 0;
-> > > > >    		set_bit(KVM_ARCH_FLAG_EXIT_SEA, &kvm->arch.flags);
-> > > > >    		break;
-> > > > > +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE: {
-> > > > > +		u64 size = cap->args[0];
-> > > > > +
-> > > > > +		if (!system_supports_hdbss())
-> > > > > +			break;
-> > > > > +		if (kvm->dirty_ring_size)
-> > > > > +			break;
-> > > > > +		if (size < KVM_ARM_HDBSS_DEFAULT_SIZE ||
-> > > > > +		    size > KVM_ARM_HDBSS_MAX_SIZE)
-> > > > > +			break;
-> > > > > +		if (!is_power_of_2(size))
-> > > > > +			break;
-> > > > > +
-> > > > > +		mutex_lock(&kvm->lock);
-> > > > > +		if (kvm->created_vcpus) {
-> > > > > +			r = -EINVAL;
-> > > > > +		} else if (kvm->arch.hdbss_buffer_size) {
-> > > > > +			r = -EBUSY;
-> > > > > +		} else {
-> > > > > +			kvm->arch.hdbss_buffer_size = size;
-> > > > > +			r = 0;
-> > > > > +		}
-> > > > > +		mutex_unlock(&kvm->lock);
-> > > > > +		break;
-> > > > > +	}
-> > > > >    	default:
-> > > > >    		break;
-> > > > >    	}
-> > > > > @@ -500,6 +526,14 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
-> > > > >    		else
-> > > > >    			r = KVM_ARM_EAGER_SPLIT_CHUNK_SIZE_DEFAULT;
-> > > > >    		break;
-> > > > > +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE:
-> > > > > +		if (!system_supports_hdbss())
-> > > > > +			r = 0;
-> > > > > +		else if (kvm)
-> > > > > +			r = kvm->arch.hdbss_buffer_size ?: KVM_ARM_HDBSS_DEFAULT_SIZE;
-> > > > 
-> > > > This whole thing of allowing hdbss_buf_size to be set only once makes
-> > > > everything more complex. Why do we have this limitation again?
-> > > > 
-> 
-> Hi Leo,
-> 
-> I'll drop the -EBUSY gate on hdbss_buffer_size:
-> 
-> ```
-> +		} else if (kvm->arch.hdbss_buffer_size) {
-> +			r = -EBUSY;
-> ```
-> 
-> On the ioctl design itself, I have two points: one on freeing the buffers,
-> one on when the size can change.
-> 
-> **when to free the buffers:**
-> 
-> I will free at vCPU destroy only, which means the buffers live from the
-> first enable until the vCPU is destroyed.
+Hi Alexei,
 
-If that's the case, changing buffer size should return error after the 
-buffer is allocated, if the set value != from current.
+On 2026-11-27 18:45, Alexei Starovoitov wrote:
+> A bunch of x86 specific kprobes?
+> Wow. I haven't seen such a heavy duty selftest before.
+> I'm glad that it works, but I asked my bot for a simpler solution...
+>
+> ipi_mb(), ipi_sync_core() and ipi_rseq() are straight-line code.
+> smp_mb() is their first statement. A call of the handler is an
+> executed barrier.
+> csd_do_func() has trace_csd_function_entry(func, csd) right before
+> func(info).
+>
+> count the IPIs there instead:
 
-> 
-> The alternative is freeing at disable, but the RELOAD request we send
-> when disabling only guarantees that every vCPU has left the guest; the
-> flush runs after the request IPI is acknowledged, so freeing right after
-> the request returns would race an in-flight drain.
+Thank you for the review and for the code.
 
-Wait.. reading your current patchset: when you receive the request, you 
-leave the guest and drain the HDBSS buffer. Then you reload stage2 to get 
-the updated VTCR_EL2. I don't see the in-flight drain happening here.
+I agree about the IPIs. On an SMP kernel, every call of a membarrier
+IPI handler goes through csd_do_func(), also on the local CPU.
 
-Could you please ellaborate?
+Your argument also holds for other kprobes of the test:
 
-> Moving the drain
-> ahead of the request-ack point would mean draining with interrupts
-> disabled, which is milliseconds on a full buffer. So vCPU destroy is the
-> simplest correct point.
-> 
-> > > > I mean, if we want to restrict size changes after the first hdbss buffer
-> > > > gets allocated, it makes sense, other than that, I would like to understand
-> > > > the reason for that.
-> > > > 
-> 
-> Based on the above freeing design, the second point is about when userspace
-> is allowed to use this ioctl to configure the size.
-> 
-> We adopt lazy allocation to save memory, which means the buffers are
-> allocated at the first dirty-logging enable and freed only at vCPU
-> destroy, so a VM that never migrates never allocates them. Given that,
-> the remaining question is **when the size can be changed** (there are three
-> methods):
-> 
-> - Allow changes only before the first vCPU is created. The size is a setup
-> parameter: no extra state, no races.
-> 
-> - Allow changes any time before the first HDBSS enable. This needs a flag
-> recording that the first enable happened, and the ioctl has to take the
-> memslot lock to serialize against a concurrent enable.
+- The two smp_mb() of the system call, from guard(mb) in
+  membarrier_global_expedited() and membarrier_private_expedited().
+  These functions return before the guard only on an error, with one
+  online CPU, or when the mm has a single user. The test fails on an
+  error, and its mm always has several users. With one online CPU, it
+  already does not expect these barriers.
 
-If you always allocate the buffers for every vcpu at once, you can only 
-check if one of the vcpus has a non-NULL buffer. No need to have a 
-'enabled' flag.
+- The core serialization in ipi_sync_core() (patch 16). On x86,
+  sync_core_before_usermode() skips it only with page table isolation.
+  The test already skips this check then. The other architectures
+  serialize the core when they return to user-space, as
+  include/linux/sync_core.h says.
 
-> 
-> - Allow changes any time HDBSS is off, even after an enable. This means
-> freeing the old buffers from the ioctl: serialize against concurrent
-> enables, drain in-flight exit-path drains, then free and let the next enable
-> allocate at the new size.
+It does not hold for the scheduler barrier (scenario C in
+kernel/sched/membarrier.c). This barrier comes after the store to
+rq->curr, before the thread returns to user-space. membarrier sends no
+IPI to a CPU which runs a kernel thread or a process it does not
+target. A thread can be scheduled in on such a CPU just after
+membarrier read rq->curr of that CPU. This barrier is then the only
+one the thread gets.
 
-If we opt to free buffers when we disable dirty-tracking, we could only 
-check if there is a buffer already, and then deny in this case.
+This barrier is not at the entry of a function, nor at a tracepoint.
+The comment after the store to rq->curr in __schedule() lists where
+each architecture puts it. On x86-64 it is in switch_mm_irqs_off(), or
+in finish_task_switch() after a kernel thread. Both functions reach it
+only on some paths. sched_switch fires for every switch, with or
+without the barrier. So your sched_switch program counts the
+switches, not the barriers.
 
-> 
-> I think the first two are reasonable. I'd also like to hear your opinion on
-> this, and I'd really appreciate a reply whenever you get a chance.
-> 
+> read_kernel(), scan_function(), probe_sites(), sites[], the cookies,
+> set_optprobes(), the signal handlers and the "probe hits were lost"
+> warning go away.
 
-I still did not get what is preventing us to free the buffer in dirty-track 
-disable. It should all be already flushed by the time we RELOAD_STAGE2.
+Planned for the next round:
 
-(If the race is about actually freeing the buffer (not draining), we could 
-do that in the RELOAD_STAGE2, but I don't think it's needed.)
+- Count the IPIs with your csd_function_entry program, on all
+  architectures. A call of ipi_sync_core() also counts as a core
+  serialization.
 
-Thanks!
-Leo
+- Skip the IPI checks when the __ksym address of a handler is 0. This
+  happens with kernel.kptr_restrict = 2, which hides the addresses in
+  /proc/kallsyms even from root. Skip them on a !CONFIG_SMP kernel
+  too: kernel/up.c calls the handler without the tracepoint.
+
+- Remove the kprobes of the IPI handlers and of the system call. This
+  also stops the whole test from skipping when the compiler inlines
+  membarrier_global_expedited().
+
+- Keep the kprobes of the scheduler barrier, on x86-64 only. Other
+  architectures skip this check. So these stay, for x86-64:
+  read_kernel(), scan_function(), probe_sites(), sites[], the cookies
+  and the "probe hits were lost" warning.
+
+- Skip only the scheduler checks when one of their sites cannot be
+  probed. Today, any such site makes the whole test skip.
+
+- Remove set_optprobes() and its signal handlers, if the tests show no
+  lost IPI count with optimized kprobes. They exist because an
+  optimized kprobe runs its BPF program with interrupts on. The kprobe
+  of an IPI handler which interrupts that program is then missed. A
+  tracepoint program still runs there.
+
+Is this split acceptable to you? Or do you see a way to observe the
+scheduler barrier without kprobes on instructions?
+
+Thanks,
+
+Mathieu
+
+-- 
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
