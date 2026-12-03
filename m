@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324502;
-	b=fmSo7uY//lctN1vk7ouVCXOyAxmVCRpLeSDYUJZGAp4MwLUB6cj22k+yxIzdV/Nd3S2W
-	 JYN9TPqadc6Uv97YC/PT4EpdYTIZ9GK9KujH8Yp27Lj/t0WbIT61/umC54m5p5Vc3vE9n
-	 CBby3v8Hh/jsPE8Wizv6V8QIy5jE/jmryhY0b0O/Gof2sclPT8Mx2pKIFGk1EoBjRROOB
-	 XKBf+MlC58fwO05iXEGnlR6i5sAVBENDT6qwdl59qPfgpHXcBameVFmLKTX1xqVSoEeC5
-	 xCAN7VBhVdYv07xfpL5JEFSe7eO/pwiRTS7PJdhtl00Q6M31EunVB3d3yJ3KVGd42xg==
+	t=1796324503;
+	b=T65yd59xmsFADpeqmwjrSs7TunKd5nozLKmE9KXn7wHDlaBaOSa56koPsZ/JsX8GQPOH
+	 nv7mA5pAgMyb9kid5BdHHDZgU90BR7gzkaaRELLFg4W2mAEGcUvuRVMM/cr6GnpBFYor2
+	 Fr4t1GXggs4i3etJBbuqTqTbs8sfSLBhnX5PWzpolBGwQUpnRlgxVSexMY3X8PH2q6asi
+	 Hc3YMTz+B7JuyS6JkkVTT6QlbEmF1RHsDBMZAlzA1vF1HsD0eD9VuCRMr62nly+oZSFzp
+	 RKNED+/QpyPqy0Mke9760eB0Ua7Gzqlxywwu5ZfXums3+SR8yRQgKaCyiEtltYV28iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324503;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=eWB8yeXwnubcQ1o7JRHr9gFMso0Qn9d0Mqu3DlRq94w=;
-	b=to0VZAA3zhZ2SVLfgWnXIjdkqyA/UsNQH2A/UAxu9BwYC48CaTNX2UObFNiYVhuqAFFu
-	 WU5g6gDCAeywWOcOouLB0RxiDGyuqOmwVVcTvGPMUCKBKzjDTg28e9KWxG533o0CLIbEO
-	 8s8b2PXbIplL2qlZusBxZwE9ll/jssmsaaqVTlOTUUGD5toUAzxTdrYZCll3aAORwUc0M
-	 JER+TGNxfga1ZXjXK2g0s0+ghxzg5eDR89s0jwVpiKSpFf4azsIQcKWqQZ6S0h40pVHtN
-	 N0J0mBfnscgdA833QvpeCgkU1CLe+XkyNfz+Y3wUzAAJw6TMiBpHs4GfSeYzxWU7xuA==
+	bh=Wa3B5IQJSlkkYAUevHdP8HknCXCmxN5Fk/UrsYpJ42Q=;
+	b=AuFC+EMXJjdOz+j1Pa7qlqe3MMnP3+PwmPsFyiKRpIR/tisU+aSlLchs9+Xdv/MwaN8U
+	 XRP+Zb5e10zkv4/2p6u9YnMK6yVJ3vYSkBc1SdcZltfdH5AC3hSZj3OY8T8hCTmr030LM
+	 262Bb+bV6dlcte8wc3U3S+r+9uGrGb8wy1ToisskFrck1fTNcS1duR/mr470B/Ok+CGpG
+	 JbxYiVp6AcoA+qBumcf1hlSOOyDuYSeJrQ1RNLw7344qu6hpVsRUGdoTzH/XV5rdmOnhl
+	 Vdn7/L+uZFgYAT+6GFhzqep7HvuowknKAbl9VeeQCFW4bx4sOzlXuEeMm0YIMbWVQCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTr7xQpG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMpRa24M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C761606A332;
-	Thu,  3 Dec 2026 19:01:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB6F2606A338;
+	Thu,  3 Dec 2026 19:01:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTr7xQpG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8989F1F0092C;
-	Thu,  3 Dec 2026 19:01:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMpRa24M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA0891F0092C;
+	Thu,  3 Dec 2026 19:01:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796324502;
-	bh=eWB8yeXwnubcQ1o7JRHr9gFMso0Qn9d0Mqu3DlRq94w=;
+	s=k20260515; t=1796324503;
+	bh=Wa3B5IQJSlkkYAUevHdP8HknCXCmxN5Fk/UrsYpJ42Q=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZTr7xQpGxl9TZnX9KGQYF7Ov39Io6kAsp8d2C5Q/2k3CsQpFeU/Qqvg28by/KMiRO
-	 BO3iEyf7lV9MA0C03MSDbgy8wwMItLCcMFP+SbglwMWJCnYEP3avQvAEsE23mnTk+p
-	 suGWhlls3B7/VTNA3xtK5kTL2chKuAxOOdIl9obI7PaDggGWj5uhHJmUHQFmKJbjIm
-	 CKuM+O7QYi8xZUw2YijgI+JkbfofAN9VPLpsBkk1dkhzXqrXIau2cgOtmbFpFwV7KZ
-	 EF2wWZ3RoD1Xdy3x1e+G6zc+MIAMepPQQLhcSYYuwL7oBoTVLNd33CoPsBmh7v94V4
-	 Q6W9Vhl8fiBfg==
-Subject: Re: [PATCH net-next v5 1/2] ipv6: Cache pmtu for all paths of a
- multipath route
+	b=GMpRa24MvFiUN6G/00VWJWd2MBUCFwJE7RPmXpRf/4dF7U2OEg+on8K/MmphsdyYK
+	 hDWpjw0VIg220XkskInrgC/OaBwi6zXJGBnXDX5seSP6s+2TMW4lxB5dnrBkTFG8hk
+	 D1/pmdB7s8aBb4dKodS5lpp2yk8ZIl5roJ39k0icIlMSoSWcSVoJzF8Rr22cOZOLVz
+	 nxozTVtBLZaeLyPjEf1rH6QzgA0X+3ACq5x5HbhLgCRRMZDhu3NdyHott6a4fZYsR4
+	 sE3qnjpbPpbg4qdEzcXYdk2Du0hNoPsEi/Bu3i+cWzzgbO4KU2/YuDX8uwxAt4xYdP
+	 YT2rklJ3itihw==
+Subject:
+ Re: [PATCH net-next v5 2/2] selftests: net: pmtu: Add IPv6 multipath tests
 From: netdev-bot+sashiko@kernel.org
 To: deliran@verdict.gg
 Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  horms@kernel.org, shuah@kernel.org, netdev@vger.kernel.org,
  linux-kselftest@vger.kernel.org
-Date: Thu, 03 Dec 2026 19:01:41 +0000
-Message-ID: <179632450109.3146.11168142309643609135@kernel.org>
-In-Reply-To: <20261202182545.19656-2-deliran@verdict.gg>
-References: <20261202182545.19656-2-deliran@verdict.gg>
-X-sashiko-severity: High
+Date: Thu, 03 Dec 2026 19:01:42 +0000
+Message-ID: <179632450234.3146.6973852608752869161@kernel.org>
+In-Reply-To: <20261202182545.19656-3-deliran@verdict.gg>
+References: <20261202182545.19656-3-deliran@verdict.gg>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -68,7 +68,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,154 +76,172 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The new walk over every path of a multipath route in
-  __ip6_rt_update_pmtu() (net/ipv6/route.c) still sits behind the…
-- [Medium] rt6_nh_update_pmtu() adds a check-then-write on exception
-  routes that holds no lock.
+- [Medium] ipv6: early return in __ip6_rt_update_pmtu() skips multipath
+  nexthops
+- [Low] In tools/testing/selftests/net/pmtu.sh, setup_multipath() now
+  writes `net.ipv4.ping_group_range="0 2147483647"` in ns_a for every…
 
 --
 
-ipv6: Cache pmtu for all paths of a multipath route
+selftests: net: pmtu: Add IPv6 multipath tests
 
-When a Packet Too Big is received, __ip6_rt_update_pmtu() now walks
-every path of a multipath route. This covers both legacy siblings and
-nexthop objects. On each path it updates an existing exception in place,
-or creates one if the reported MTU is lower than that path's MTU,
-following what IPv4 does since commit 7d3f3b4367f3.
+This commit extends the IPv4 multipath PMTU selftests in pmtu.sh to IPv6.
+It adds pmtu_ipv6_mp_exceptions and pmtu_ipv6_mp_asym_exceptions, and the
+asymmetric test uses IPv6 flow labels to send one ping through each
+router. It also enables ICMP datagram sockets for ping in ns_a, so that
+rawv6_err() does not process the same Packet Too Big twice.
 
-Link: https://lore.kernel.org/netdev/ad29493c-9e48-4a94-b327-e47af3a9d137@kernel.org/
-
-> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> index df843178e5ecc..cd3672287afed 100644
-> --- a/net/ipv6/route.c
-> +++ b/net/ipv6/route.c
-> @@ -2917,12 +2917,63 @@ static bool rt6_cache_allowed_for_pmtu(const struct rt6_info *rt)
+> diff --git a/tools/testing/selftests/net/pmtu.sh b/tools/testing/selftests/net/pmtu.sh
+> index a5d602a453c9b..9403e87ee608f 100755
+> --- a/tools/testing/selftests/net/pmtu.sh
+> +++ b/tools/testing/selftests/net/pmtu.sh
 
 [ ... ]
 
-> +static int rt6_nh_update_pmtu(struct fib6_nh *nh, void *_arg)
-> +{
-> +	struct rt6_pmtu_arg *arg = _arg;
-> +	struct fib6_result *res = &arg->res;
-> +	struct rt6_info *rt;
+> @@ -1003,49 +1014,119 @@ setup_ovs_bridge() {
+
+[ ... ]
+
+>  setup_multipath() {
+> +	family="$1"
 > +
-> +	res->nh = nh;
-> +	rt = rt6_find_cached_rt(res, arg->daddr, arg->saddr);
-> +	if (rt) {
-> +		/* Keep any gateway learned from a redirect. */
-> +		if (arg->mtu < dst6_mtu(&rt->dst)) {
-> +			rt6_do_update_pmtu(rt, arg->mtu);
+
+[ ... ]
+
+>  	# Set up routers with routes to dummies
+> -	run_cmd ${ns_r1} ip route add ${host4_a_addr} via ${prefix4}.${a_r1}.1
+> -	run_cmd ${ns_r2} ip route add ${host4_a_addr} via ${prefix4}.${a_r2}.1
+> -	run_cmd ${ns_r1} ip route add ${host4_b_addr} via ${prefix4}.${b_r1}.1
+> -	run_cmd ${ns_r2} ip route add ${host4_b_addr} via ${prefix4}.${b_r2}.1
+> +	run_cmd ${ns_r1} ip route add ${host_a_addr} via ${nh_r1_a}
+> +	run_cmd ${ns_r2} ip route add ${host_a_addr} via ${nh_r2_a}
+> +	run_cmd ${ns_r1} ip route add ${host_b_addr} via ${nh_r1_b}
+> +	run_cmd ${ns_r2} ip route add ${host_b_addr} via ${nh_r2_b}
+> +
+> +	# Let ping use ICMPv6 datagram sockets to avoid handling a PTB twice.
+> +	${ns_a} sysctl -q -w net.ipv4.ping_group_range="0 2147483647"
+> +}
+> +
+> +setup_multipath4() {
+> +	setup_multipath 4
+> +}
+
+[Severity: Low]
+Is it intended that this sysctl runs for both families? The comment above
+it only mentions ICMPv6.
+
+net.ipv4.ping_group_range is the only range that net/ipv4/ping.c checks,
+for both AF_INET and AF_INET6 ping sockets. setup_multipath4() also goes
+through setup_multipath(). That means pmtu_ipv4_mp_exceptions and
+pmtu_ipv4_mp_asym_exceptions now use ICMP datagram sockets as well.
+
+Before this patch, the netns default range of "1 0" denied datagram
+sockets, so ping fell back to SOCK_RAW. IPv4 Fragmentation Needed handling
+now goes through ping_err() instead of raw_err(). Both call
+ipv4_sk_update_pmtu(), so IPv4 coverage should stay about the same.
+
+The commit message describes the change as IPv6 only:
+
+  Use ICMP datagram sockets for ping. With a raw socket, rawv6_err() can
+  process the same Packet Too Big a second time.
+
+Could the sysctl be set only when family is 6? Alternatively, the comment
+and commit message could say that the IPv4 multipath tests also move from
+raw to datagram ping sockets.
+
+[ ... ]
+
+> @@ -2456,29 +2572,48 @@ test_pmtu_ipv4_mp_asym_exceptions() {
+>  	mtu "${ns_r2}" veth_R2-B 1300
+>  	mtu "${ns_b}"  veth_B-R2 1300
+>  
+> -	flow_r1="$(mp_flow_via ${host4_b_addr} veth_A-R1)" || {
+> +	flow_r1="$(mp_flow_via ${family} ${dst} veth_A-R1)" || {
+>  		err "  no flow through veth_A-R1 found"; return 1; }
+> -	flow_r2="$(mp_flow_via ${host4_b_addr} veth_A-R2)" || {
+> +	flow_r2="$(mp_flow_via ${family} ${dst} veth_A-R2)" || {
+>  		err "  no flow through veth_A-R2 found"; return 1; }
+> +	if [ ${family} -eq 4 ]; then
+> +		ping_r1="${ping} -I ${flow_r1}"
+> +		ping_r2="${ping} -I ${flow_r2}"
+> +	else
+> +		ping_r1="${ping} -I ${host6_a_addr} -F ${flow_r1}"
+> +		ping_r2="${ping} -I ${host6_a_addr} -F ${flow_r2}"
+> +	fi
+>  
+> -	# A Fragmentation Needed from R1 is cached on the path via R1, not on
+> -	# the path via R2, whose link can't carry 1400
+> -	run_cmd ${ns_a} ping -I ${flow_r1} -q -M want -i 0.1 -c 1 -s 1800 "${host4_b_addr}"
+> +	# The error from R1 is cached on the path via R1, not on the path via
+> +	# R2, whose link can't carry 1400
+> +	run_cmd ${ns_a} ${ping_r1} -q -M want -i 0.1 -c 1 -s 1800 "${dst}"
+>  
+> -	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R1)"
+> -	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R2)"
+> +	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R1)"
+> +	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R2)"
+>  	check_pmtu_value "1400" "${pmtu_a_R1}" "exceeding MTU via R1 (veth_A-R1)" || return 1
+>  	check_pmtu_value "" "${pmtu_a_R2}" "exceeding MTU via R1 (veth_A-R2)" || return 1
+>  
+>  	# The lower MTU behind R2 lowers the PMTU of both paths
+> -	run_cmd ${ns_a} ping -I ${flow_r2} -q -M want -i 0.1 -c 1 -s 1280 "${host4_b_addr}"
+> +	run_cmd ${ns_a} ${ping_r2} -q -M want -i 0.1 -c 1 -s 1280 "${dst}"
+>  
+> -	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R1)"
+> -	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R2)"
+> +	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R1)"
+> +	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R2)"
+>  	check_pmtu_value "1300" "${pmtu_a_R1}" "exceeding MTU via R2 (veth_A-R1)" || return 1
+>  	check_pmtu_value "1300" "${pmtu_a_R2}" "exceeding MTU via R2 (veth_A-R2)" || return 1
+>  }
+>  
+> +test_pmtu_ipv4_mp_asym_exceptions() {
+> +	test_pmtu_ipvX_mp_asym_exceptions 4
+> +}
+> +
+> +test_pmtu_ipv6_mp_asym_exceptions() {
+> +	test_pmtu_ipvX_mp_asym_exceptions 6
+> +}
+> +
+> +test_pmtu_ipv6_mp_exceptions() {
+> +	test_pmtu_ipvX_mp_exceptions 6
+> +}
+> +
+>  usage() {
+>  	echo
+>  	echo "$0 [OPTIONS] [TEST]..."
 
 [Severity: Medium]
-Can this in-place update race with a device MTU decrease?
+This checks that the error from R1 lands on the path via R1. Does the
+test ever reach the case where the PTB lookup picks the other nexthop?
 
-The check and the write here run under RCU only. There is no
-rt6_exception_lock and no re-check against fib6_mtu(res). The device MTU
-change path writes the same metric under the lock:
+For ICMPv6 datagram ping, icmpv6_err() calls ip6_update_pmtu() with oif
+set to skb->dev->ifindex. R1 routes host6_a_addr back over the A-R1
+link, so the Packet Too Big arrives on veth_A-R1 and ip6_route_output()
+resolves to the R1 nexthop. The second ping works the same way for R2.
 
-rt6_mtu_change()->fib6_nh_mtu_change()->rt6_exceptions_update_pmtu() {
-    ...
-			if (dst_metric_raw(&entry->dst, RTAX_MTU) &&
-			    rt6_mtu_change_route_allowed(idev, entry, mtu))
-				dst_metric_set(&entry->dst, RTAX_MTU, mtu);
-    ...
-}
+The preceding fix walks the nexthops with nexthop_for_each_fib6_nh() or
+the fib6_siblings list. However, __ip6_rt_update_pmtu() still returns
+early when mtu >= dst6_mtu(dst). That check uses only the single dst
+chosen by the lookup, and it runs before any other nexthop is visited.
 
-rt6_insert_exception() re-checks under the lock for this exact reason:
+Suppose the lookup lands on the path via R2. Then dst6_mtu(dst) is 1350,
+or 1300 once an exception exists there. A PTB of 1400 from R1 takes the
+early return, and rt6_nh_update_pmtu() is never called for the R1
+nexthop. The R1 path keeps its link MTU of 2000, so flows on it keep
+sending packets that R1 drops.
 
-	/* rt6_mtu_change() might lower mtu on f6i.
-	 * Only insert this exception route if its mtu
-	 * is less than f6i's mtu value.
-	 */
-	if (dst_metric_raw(&nrt->dst, RTAX_MTU) >= fib6_mtu(res)) {
+The lookup can land on another nexthop when the PTB comes back on a
+different interface than the one the packet left from. It can also land
+there through ip6_sk_update_pmtu() on unbound sockets and through the
+tunnel error handlers, which do the lookup with oif 0. The commit
+message describes this for rawv6_err().
 
-A possible interleaving:
-
-CPU0 (softirq, PTB mtu=1400)
-rt6_nh_update_pmtu()
-    arg->mtu (1400) < dst6_mtu(&rt->dst) (1500)
-
-CPU1 (NETDEV_CHANGEMTU to 1300)
-rt6_exceptions_update_pmtu()
-    dst_metric_set(&entry->dst, RTAX_MTU, 1300)
-
-CPU0
-rt6_do_update_pmtu(rt, 1400)
-    dst_metric_set(&rt->dst, RTAX_MTU, 1400)
-
-ip6_dst_mtu_maybe_forward() returns the raw metric without clamping it to
-the device MTU. The exception would then report 1400 on a 1300 MTU
-device until it expires (ip6_rt_mtu_expires, 600s by default).
-
-The RTF_CACHE branch for the selected dst in __ip6_rt_update_pmtu()
-already had this unlocked pattern. This patch adds a new instance that
-applies to the exceptions on every path.
-
-Should the in-place update take rt6_exception_lock and re-check
-fib6_mtu(), as rt6_insert_exception() does?
-
-> +			fib6_nh_update_exception(nh, res->f6i->fib6_src.plen,
-> +						 rt);
-> +		}
-> +		return 0;
-> +	}
-> +
-> +	if (arg->mtu >= fib6_mtu(res))
-> +		return 0;
-
-[ ... ]
-
-> @@ -2945,6 +2996,7 @@ static void __ip6_rt_update_pmtu(struct dst_entry *dst, const struct sock *sk,
->  
->  	if (mtu < IPV6_MIN_MTU)
->  		return;
-> +
->  	if (mtu >= dst6_mtu(dst))
->  		return;
-
-[Severity: High]
-Does this early return still block the per-path walk in the case the
-commit message describes?
-
-This check only compares against the MTU of the dst that the PTB lookup
-selected. ip6_update_pmtu() builds that lookup without protocol or
-ports:
-
-	struct flowi6 fl6 = {
-		.flowi6_oif = oif,
-		.flowi6_mark = mark ? mark : IP6_REPLY_MARK(net, skb->mark),
-		.daddr = iph->daddr,
-		.saddr = iph->saddr,
-		.flowlabel = ip6_flowinfo(iph),
-		.flowi6_uid = uid,
-	};
-
-	dst = ip6_route_output(net, NULL, &fl6);
-
-So the lookup can select path A while the flow actually uses path B.
-
-Path A may already have an MTU at or below the reported value. It may
-have a smaller link MTU, or it may still hold a lower exception after
-B's was flushed or evicted. In either case __ip6_rt_update_pmtu() returns
-here, before rcu_read_lock(), and never reaches the nexthop or sibling
-walk.
-
-For example, path A has link MTU 1400 and path B has 1500. The flow is
-hashed to B, and a router on B reports 1450. The lookup selects A, the
-check 1450 >= 1400 returns, and B keeps a PMTU of 1500. Oversized
-packets on B continue to be dropped.
-
-rt6_nh_update_pmtu() already makes its own per-path comparison:
-
-	if (arg->mtu >= fib6_mtu(res))
-		return 0;
-
-Could this check gate only the in-place update of rt6, and let the walk
-run either way?
-
-IPv4's __ip_rt_update_pmtu() has a similar old_mtu < mtu gate. However,
-the commit message here says "Compare the reported MTU with the MTU in
-use on each path".
+Should the early return in __ip6_rt_update_pmtu() be limited to routes
+without siblings? Or should it only apply per nexthop, after the
+multipath walk? Since these tests are meant to catch regressions of the
+fix, could they also cover a PTB whose lookup selects the lower MTU
+path?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202182545.19656-1-deliran%40verdict.gg
