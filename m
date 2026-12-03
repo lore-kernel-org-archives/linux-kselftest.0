@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312172;
-	b=MRqOsEYhbZv1ug7c1Mx3uterX8XRFWNNIVietO00W50/5CjaUt66QbBw8K9EUBScrbKP
-	 B9RXp3dMWeY31ghrvfpGTeRQJi8zuW1CJtQycVOj3XkLyR7jr/sBbnPexSijL1O65FTay
-	 pK2VYsw4s+hRxtOHeeBmn2kM8TWbSWc3uif0wnnDmICRxYVN0BX319UYP1W01/HM2H3tr
-	 she8RcfHM8ENNB8LjHOQ7N7upRvNqlf8WRbAs6t7lJu03rIDJnHf26L6ehdTaxz2RBd0e
-	 wEGuOrpTM45DSkZ6moDU22SqMStAExm+z0DqFfsKoFs9S1UEs7RTUfBHpTU8+2SDBuA==
+	t=1796312173;
+	b=PHET1AdWqkOiy5bUV4q37iSVw2obMMh6/OfZddX2mnhaSOyvXRXLqFwZ/S88hSWYdIl5
+	 4MwR6bgrkOiWqAg58jiBhwaeaIauelmQe3qiLwn6qjHGGIlNQCRlhoVxg/KZOxXExuUnF
+	 umJj6nR9mH2dRqHvh7OiYkynxmG+tsW1Fv5rFOSZGrUE3Px6yBtggO0PHCQN0TJq9wx3R
+	 imdANKPiupDzxBoow+pRvfFn3TaMc/TTrP4ekIuopbB1J56GQFd+dlQUctNNSNBAH+/bp
+	 IpeOL8Rd8BcFn3rCwmHIzFB5PDLhS1CIG6MHs7wrtMTP4m69ibItYWdftRd8JYe9+nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312173;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ZSLAdCvOmbyB66NMlLlk9bj/t28xP+ox/kX6MgtP0mI=;
-	b=NYTkSACVJULQhI7O7vp1wDu8eMO/CKcdf80tvCh4pI60s56VDIZkj9+Ql13D+x5pUyBq
-	 BgG46SPlKVSg9n5CEAeCDqIpnwtkqPcB1+jLH+auZ8WKgeESLDk9XPcdv70Zv7qTayexU
-	 4HmJOgTtd7zsgjGV12cKLVNLdKKHpBXkFgZOaKjerm/w8d1pnuI6GAOSojUA/EqnAC/cM
-	 vmIFDprf6rbQxRqzELW5r3hqPAD95bGmBDwpwxg5i2zIb7hqoJNCTWyIgcll65NqlGLdK
-	 rZiUS6HXrTNs13V4MkyPqxchiW3slYvIw/3+bP31/u5WIlX90PSpLesywggVKH9LQjA==
+	bh=aycFFZcRZyu8D7RDy1C+OgkkNgKwIDg5vgAkBkt6p6c=;
+	b=WZg1eXMI734O3b2MUFcaDEMr5htCDpHzqQyCJ7+GMuQZ9ObyhbhSrpkrd8MWzxh88YuJ
+	 rv0bS42D8WKBGUakXiEHIpzbTRP8eX74T2mvCsESrlB1HG2fVja7FdtZcCYpiILLkUHyc
+	 gEkxFBENjGIg7zDTfNT9HI9Inwgo2LEvzHtcRXW8kHyW0WgIfqEcujyty5aGuJgG8ww5O
+	 4P8dOKmmQZDqAZFJ7lJeAQ4GJKndqqsuvGL5Ww0tVIKTZdFDpC6vVOe50HPCl2JgUEuvS
+	 FHXAk/v1CQ4lAIerCEdKFCkq3tMJiGMvJnX5kazkfp5iKZt7OtZluoZqfVrmHa0uPuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cTUPT26J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Auy7+NE7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5868D606A32C;
-	Thu,  3 Dec 2026 15:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B3F3606A333;
+	Thu,  3 Dec 2026 15:36:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cTUPT26J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5C941F000C1;
-	Thu,  3 Dec 2026 15:36:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Auy7+NE7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46C971F0089A;
+	Thu,  3 Dec 2026 15:36:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796312171;
-	bh=ZSLAdCvOmbyB66NMlLlk9bj/t28xP+ox/kX6MgtP0mI=;
+	s=k20260515; t=1796312173;
+	bh=aycFFZcRZyu8D7RDy1C+OgkkNgKwIDg5vgAkBkt6p6c=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cTUPT26J/Y2gnQOkhJGZMeuvOQl3a8/g1S2wF7DnriRQHA7S3XhiPSKGX0EFw7IlY
-	 6b2sTB7kKmKwDvZIu1ALFI5+G3FOObELZEt7EPhXpdUfYNwb1F4VVJdHHSlcvFeIo0
-	 kjDwheWzfatUDbQi1MPF5+TfKKwKdx50PUls9H3f7DeeNk3MQhEaXKlH1SsXfDVTmj
-	 OUJ7s1H/YB+S4VihK9PTe68FfKFXxVjslSEVmR3mQzIg/cr2fnfKo5tbO4ZdMcWHfQ
-	 IZsOOHSby185Rf8zTfwDvxoZubCLRUScspcOI/dcuEbK3rA69KJIf5u2cKUCGjPnv1
-	 dmzxb8Wh3oj3w==
-Subject: Re: [PATCH net-next v6 10/14] selftests: dpll: add pin frequency test
+	b=Auy7+NE76SnvFPpvvkicoNjmWVkHSSQlf44p9rZXj3HvFdTi1DG7G+6VSnekAC96J
+	 GiyvU1AcnelQCgZT2elF3/Ae/ZxFikQ6/9wo14x7s1ASfnWJS7pZOAR16K0BhRJ6c6
+	 m5xycJn01iY/I4EGy0Hek3veuOyJlIv0faVAQSE4PzNAK9SBvdbUiPB9AqEiEwtR9Z
+	 SF37Z9ajyhlesLs6k5z5YwfmZbWw9FmO+zkNiqjmCoBlwo2izsic4dzDcljVjooSzz
+	 6IMW4MMvPhdNh72kw8FQeqlMiEOm4OkzjFYGcu/9grujMPgDUFqav6FVMpuK3ELGX5
+	 LRK2hP1YbL2lg==
+Subject:
+ Re: [PATCH net-next v6 14/14] selftests: dpll: add reference leak tests
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
@@ -49,10 +50,10 @@ Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
  ivecera@redhat.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 03 Dec 2026 15:36:10 +0000
-Message-ID: <179631217029.3146.839603646090989679@kernel.org>
-In-Reply-To: <20261202153223.2725780-11-poros@redhat.com>
-References: <20261202153223.2725780-11-poros@redhat.com>
+Date: Thu, 03 Dec 2026 15:36:11 +0000
+Message-ID: <179631217187.3146.6072670993050508350@kernel.org>
+In-Reply-To: <20261202153223.2725780-15-poros@redhat.com>
+References: <20261202153223.2725780-15-poros@redhat.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +67,10 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,153 +78,144 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] test_pin_frequency_set_get() in
-  tools/testing/selftests/drivers/dpll/dpll_features.sh can leave an…
+- [Medium] dpll_stress.sh now exits with KSFT_SKIP (4) on every kernel
+  where the DPLL reference tracker is missing or unconfirmed, even when…
+- [Low] dpll_ref_tracker_probe() in dpll_lib.sh deletes its probe device
+  and then clears only DPLLSIM_PROBE_DEVICE.
 
 --
 
-selftests: dpll: add pin frequency test
+selftests: dpll: add reference leak tests
 
-This adds test_pin_frequency_set_get() to the dpll selftests. It picks a
-supported frequency other than the current one for a spare input pin, sets
-it, reads it back and restores the original value. A deferred restore
-covers interrupted runs.
+This adds library helpers to the dpll selftests. They snapshot the
+ref_tracker debugfs entries for DPLL devices and pins, and they report
+entries created after the snapshot that still hold references once the
+test devices are removed. A throwaway probe device checks whether the
+tracker works. The probe runs first in dpll_stress.sh, which also gains a
+final leak check, and it also runs in the new dpll_reftrack.sh script.
 
-> diff --git a/tools/testing/selftests/drivers/dpll/dpll_features.sh b/tools/testing/selftests/drivers/dpll/dpll_features.sh
-> index e50b60608f1e9..dd5320a1e9498 100755
-> --- a/tools/testing/selftests/drivers/dpll/dpll_features.sh
-> +++ b/tools/testing/selftests/drivers/dpll/dpll_features.sh
-
-[ ... ]
-
-> +	# The core refuses a frequency outside the supported ranges, the
-> +	# current one included, and a driver may report one it does not
-> +	# offer, zl3073x reads a sub-Hz reference back as 0 Hz. Such a pin
-> +	# could not be restored, so bail out before it is touched.
-> +	if ! jq -e --argjson cur "$before" \
-> +		'any(.["frequency-supported"][]?;
-> +		     .["frequency-min"] <= $cur and
-> +		     .["frequency-max"] >= $cur)' <<< "$json" &> /dev/null; then
-> +		dpll_log_test_skip_or_fail "DPLL pin frequency set/get" \
-> +		    "current frequency is not a supported one"
-> +		return
-> +	fi
-> +	# A driver without a frequency setter refuses the current value as
-> +	# well, writing it changes nothing otherwise. The restore is
-> +	# deferred once that went through.
-> +	if ! dpll_pin_set_frequency "$PIN_TUNE_ID" "$before"; then
-> +		reason=${DPLL_LAST_ERR%%$'\n'*}
-> +		dpll_log_test_skip_or_fail "DPLL pin frequency set/get" \
-> +		    "cannot write the frequency back${reason:+, $reason}"
-> +		return
-> +	fi
-> +	TUNE_CHANGED=0
-> +	defer tune_restore dpll_pin_set_frequency "$PIN_TUNE_ID" "$before"
+> diff --git a/tools/testing/selftests/drivers/dpll/dpll_lib.sh b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
+> index 13b57e31593cd..0ca33dc75b125 100644
+> --- a/tools/testing/selftests/drivers/dpll/dpll_lib.sh
+> +++ b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
 
 [ ... ]
 
-> +	# A refused restore is taken like in the state test, the deferred
-> +	# one tries again. A driver may swallow the refusal of a value it
-> +	# cannot program, zl3073x lists the current frequency of a
-> +	# reference whether or not it can factorize it back into a base
-> +	# and a multiplier, so the restore of one it cannot reports
-> +	# success and leaves the pin at the target, which the readback
-> +	# reports and the interface cannot undo.
-> +	if ! dpll_pin_set_frequency "$PIN_TUNE_ID" "$before"; then
-> +		reason=${DPLL_LAST_ERR%%$'\n'*}
-> +		reason=${reason:+, $reason}
-> +		if [ "$RET" -eq 0 ]; then
-> +			dpll_log_test_skip_or_fail \
-> +			    "DPLL pin frequency set/get" \
-> +			    "cannot restore frequency$reason"
-> +			return
-> +		fi
-> +		check_err 1 "cannot restore frequency$reason"
+> @@ -824,3 +842,390 @@ dpllsim_setup_standard_device()
+>  		return 1
+>  	fi
+>  }
+
+[ ... ]
+
+> +dpll_ref_tracker_probe()
+> +{
+> +	local file=$1
+> +	local name attempt ret=2
+> +
+> +	dpll_ref_tracker_snapshot "$file"
+
+[ ... ]
+
+> +	for attempt in 1 2 3; do
+> +		dpllsim_alloc_clock_id
+> +		name="probe$DPLLSIM_CLOCK_ID"
+> +		dpllsim_create_device "$name" "$DPLLSIM_CLOCK_ID" && break
+
+[ ... ]
+
+> +	done
+> +	DPLLSIM_PROBE_DEVICE=$name
+> +
+> +	if dpllsim_add_pin "$name" ext0 ext 10000000 input &&
+> +	   dpllsim_deploy "$name"; then
+> +		ret=1
+> +		[ -n "$(__dpll_ref_tracker_new_entries "$file")" ] && ret=0
+> +	fi
+> +
+> +	if dpllsim_delete_device "$name"; then
+> +		DPLLSIM_PROBE_DEVICE=""
+
+[Severity: Low]
+Should DPLLSIM_CREATED_NAME be cleared here too? dpllsim_create_device()
+set it to probe<id>. After a successful delete, only DPLLSIM_PROBE_DEVICE
+is reset.
+
+In dpll_reftrack.sh with REF_TRACKER set to 0, test_basic_reftrack()
+returns before it creates a device, so nothing overwrites the name. At
+exit, cleanup() then runs this against the probe<id> path that the run
+already removed:
+
+	if [ -n "$DPLLSIM_CREATED_NAME" ]; then
+		dpllsim_delete_device "$DPLLSIM_CREATED_NAME" ||
+			log_info "cannot delete device $DPLLSIM_CREATED_NAME"
+	fi
+
+dpllsim_delete_device() returns 0 for a missing directory, so this is
+usually a no-op.
+
+However, dpllsim_create_device() refuses an existing directory so that a
+directory created by something else is never recorded as a device of this
+run. Suppose something outside the lock creates a probe<id> directory
+after the probe deletes its device and before the script exits. Could
+the exit handler then undeploy and remove that directory?
+
+destroy_device() in test_basic_reftrack() appears to leave the same stale
+record for the device created by dpllsim_setup_standard_device(). A fix
+that clears DPLLSIM_CREATED_NAME after a successful delete might need to
+cover both paths. cleanup() in dpll_stress.sh reads DPLLSIM_CREATED_NAME
+the same way.
+
 > +	else
-> +		TUNE_CHANGED=0
+> +		log_info "cannot delete device $name"
+> +		return 4
 > +	fi
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/drivers/dpll/dpll_stress.sh b/tools/testing/selftests/drivers/dpll/dpll_stress.sh
+> index 1474e1b98540d..dd11c0818d3cf 100755
+> --- a/tools/testing/selftests/drivers/dpll/dpll_stress.sh
+> +++ b/tools/testing/selftests/drivers/dpll/dpll_stress.sh
+> @@ -12,11 +12,13 @@ source "$SCRIPTDIR/../../net/lib.sh"
+>  source "$SCRIPTDIR/dpll_lib.sh"
+>  
+>  ALL_TESTS="
+> +	dpll_test_ref_tracker_probe
+>  	test_rapid_create_delete
+>  	test_concurrent_workers
+>  	test_pin_state_flooding
+>  	test_many_devices
+>  	test_deploy_cycle
+> +	test_ref_leaks
+>  "
 
 [Severity: Medium]
-Can this leave a zl3073x input reference on a user-provided device stuck
-at the target frequency?
+Will dpll_stress.sh now report SKIP as its overall result on kernels
+without CONFIG_DPLL_REFCNT_TRACKER, even when all five stress tests pass?
 
-The comment above describes this case, but neither of the two guards that
-run before the first set catches it.
+On those kernels, dpll_test_ref_tracker_probe() ends in log_test_skip()
+for one of two reasons. Either debugfs or the ref_tracker directory is
+missing ("ref_tracker debugfs not available"), or CONFIG_REF_TRACKER is
+enabled by another option ("no DPLL reference tracked"). Either way,
+REF_TRACKER stays 0, and test_ref_leaks() logs a second skip ("reference
+tracker not confirmed by the probe").
 
-The jq check always passes on zl3073x. zl3073x_pin_props_get() lists
-curr_freq without the zl3073x_pin_check_freq() factorizability check that
-the firmware-node entries go through:
+log_test() merges each result into EXIT_STATUS:
 
-drivers/dpll/zl3073x/prop.c:zl3073x_pin_props_get() {
-    ...
-	if (curr_freq) {
-		struct dpll_pin_frequency freq = DPLL_PIN_FREQUENCY(curr_freq);
-
-		ranges[j++] = freq;
-	}
-    ...
+tools/testing/selftests/net/lib.sh:ksft_exit_status_merge() {
+	...
+	__ksft_status_merge "$a" "$b" \
+		$ksft_xfail $ksft_pass $ksft_skip $ksft_fail
 }
 
-curr_freq is base * mult * M / N. With a fractional FEC ratio, for example
-156.25 MHz * 66 / 64 = 161132812, zl3073x_ref_freq_factorize() returns
--EINVAL for it.
+Skip ranks above pass, so one skip raises EXIT_STATUS from 0 to
+ksft_skip, and the script ends with exit $EXIT_STATUS.
 
-The write-back of $before never reaches the driver either. The core
-returns early when the value has not changed:
-
-drivers/dpll/dpll_netlink.c:dpll_pin_freq_set() {
-    ...
-	if (freq == old_freq)
-		return 0;
-    ...
-}
-
-So that probe only catches a missing setter or a value outside the
-advertised ranges.
-
-The set to the target then succeeds, because the firmware-node values
-factorize. On the restore, zl3073x_dpll_input_pin_frequency_set() drops
-the error from zl3073x_ref_freq_set() and commits the ref unchanged:
-
-drivers/dpll/zl3073x/dpll.c:zl3073x_dpll_input_pin_frequency_set() {
-    ...
-	/* Update frequency */
-	zl3073x_ref_freq_set(&ref, frequency);
-
-	/* Commit reference state */
-	return zl3073x_ref_state_set(zldev, ref_id, &ref);
-}
-
-That call returns 0, so the else branch here sets TUNE_CHANGED=0 and the
-deferred tune_restore does nothing. A retry would fail the same way. The
-readback only logs "frequency not restored", and the standby reference
-stays at a nominal frequency that no longer matches its signal.
-
-The commit message says:
-
-    the restore is deferred before the pin is changed so that an
-    interrupted run restores it too.
-
-and:
-
-    A refused restore is taken as in the state test, the deferred
-    one tries again.
-
-Neither of these holds in this case.
-
-The driver was already dropping this return value before this patch, but
-this test is what now exercises it on user hardware.
-
-Could zl3073x_dpll_input_pin_frequency_set() return the error as part of
-this series, along these lines:
-
-	rc = zl3073x_ref_freq_set(&ref, frequency);
-	if (rc)
-		return rc;
-
-Or could the test skip the destructive set on such a device? No later
-patch in the series touches drivers/dpll/zl3073x/ or dpll_netlink.c, and
-the comment above is still in dpll_features.sh at the end of the series.
+Before this patch, dpll_stress.sh had no skip path, so on these kernels
+it exited 0. Could the ref_tracker probe and final check be kept out of
+the stress script's merged exit status when the tracker is just not
+built in, or be left to dpll_reftrack.sh alone?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202153223.2725780-1-poros%40redhat.com
