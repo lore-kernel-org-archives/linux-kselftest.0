@@ -1,73 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295523;
-	b=fEBIwXQ0HU8MBIkRYG4vvm43TtrKuoO/VTVqGfEmhiRVU1q6HPthxflQdIK7wYN18IM5
-	 38kHHmzW1r1r2FYVxpTLAfqLebREw2SZfPmTokzcUEQriXiPVnJ1WKzqgt5cTelo73wCP
-	 uAiEE+EL0El4vER8DG/NCyHgLB9Wg+6PaB1LODUMWPCg6n7pqk+meQzjaayQ2AcmEQuGL
-	 ydPFdr0sD9Flxljdcx7xCe2gASuSs94ptvme5Y/Evqb2RWa2GwnENbKDizgobE79QvGz0
-	 Pt3SGp2rCPQ73qjw3r1gjdzePugZp/4Its/iPfAQO+UZ3XIIEkv+XYe9kBVOW2W/yYg==
+	t=1796295701;
+	b=C7C5k/oJzWvxyX+zxH9vbsZVgEV5rpO0L4YkrB/d7KVgrj+aJDsyQLUVK7p+/V0V+Lv3
+	 CW5dviVzxydKeXk+PfZCXKekjy0ArY3Z4vHiXwzJkh3vQaWT7aKB2XZtVs2rVTxWA7xTI
+	 8ivIo+0gmNKhZ8Jis6Ie8a4JxLgxbtQr3/djDBiWeI+XUATJH0KuEJb9fYollQNfwLmO9
+	 rulMlB5L5ZxtOos5kj5PydhuVTjZAv0fNgi3WguWzaILRoiWUJ7EUTa4ifEjYqd4EUeXj
+	 vJjEaUk77e8s489PbcABIOJPbNnpf5VOGUdFIqRVcPhDLBtSclQKCaQPN4y2Toud0rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295523;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pP+2iGzuCiOOUsLE5iW8ltE2dIVOncoL61qDF7YHPHY=;
-	b=YQ5gRdCs5ruGkSqPa6qaXrIrB9cKA7UcBYfMNs0DyywhOXmP8y7k+hT2ewUPno1uUsim
-	 P2blYvMOuR50PS27rZeDjXxB111b7P4KcY/5rNuuxiruOZYPQ2Tpya9sFBAG42klfI+wK
-	 QW55j53nNL8Hh5ioKd9dIoZhUvZDod4YVhCFikTQmq6+LCVeWMUJTYalA59T8XhCNbOCt
-	 K0+dJtIW6NkV8+hXQbn9En1t1xtDck0R7G2e3Cuw81GH8jTJbixyqcVvf1R4CJFHvRPS4
-	 SFr1DDcKOmDgKu+pHktxDvBQe9twmak+AJXSOQsyS70nnfugGyxxkURgAiT4djGf5JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295701;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3eSRRk2rRdaDMVZgfzH6e2gElghOyOfow/cn91gZPrg=;
+	b=YI+7IgX9z0NBETDnjB264M1yDx1g7b2xyop3E1ni0zcX7WcyA/G7uHvS3J57VE7Nkzx9
+	 RSLTRucFQxuC1wgVAU5nLLZNP3tuvXLZ3NQ6gAFi3mhXrEoT29qfjQegGabYFTbytj/F8
+	 xwqAJop7lpXEx+7/XHynnA4kELNWzFknAVnIsvnsUVwOiG5rHn3cR8Z6bLSyltz6FMyRW
+	 W53HP6VUY92Xkfn4HJQQdxhrY/i5A35E9t8WpfNpbvHwtKwe3KGf8hfKBrfylNGhcOlP6
+	 41iQG/GmIUo+AzyNYPER9u1irAjStQBqspFEdND0ljHfR3//iX6m6OtCJ5i1hKuRqRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=s9P1aNrW;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A071606A32D;
-	Thu,  3 Dec 2026 10:58:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A071606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxowhWcu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 766D0606A322;
+	Thu,  3 Dec 2026 11:01:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=s9P1aNrW
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8EC19152B;
-	Thu,  3 Dec 2026 02:58:39 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id F0B773F86F;
-	Thu,  3 Dec 2026 02:58:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796295522; bh=0xOYTXCwi9gb3k+3MhjbIG8XWYo5X8rw7hKYYXOLVao=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=s9P1aNrW5KuvMQ92GF8gq6uGj4SgjFzx1t0Z6OfBTToE+OY4NTb/7LYG1xIG8RlEj
-	 EgKK1DWc0JObEw5htTWvlgcYjRFx+nJYCsX1nTg2H3T2WN4DQFU19okvgbb5ES9hxe
-	 KRsXCW6e/8/zvRUisdOTeewlwf4RP/opOUu4+ZEM=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Jia He <justin.he@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxowhWcu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 784FE1F00893;
+	Thu,  3 Dec 2026 11:01:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796295701;
+	bh=3eSRRk2rRdaDMVZgfzH6e2gElghOyOfow/cn91gZPrg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IxowhWcuqSA7pWBLwiQi6ZWktudm1JtpYgRZzQ2VmaWURpMyuEzIqrmJZU0QEZ8eE
+	 22XGRxvAidpI4jNANXoeOaICUFOXJo/H8iJPiTSImdVPFZ2J0YkNikGUMfshrGA8iF
+	 iS1LinqTATQG7N4eUcaqU+ecAXxgSAH+8PczR/QTSxZt43spUcV0g7iohqnWMx/ut+
+	 oJtd0YsWm8XGpzNjF6OlpOOUDHQLbeXfQeAM+O0tDg363gAlHHv4jtfgwRa4SfhRkg
+	 bH9ogriqYP3TZ+ZYHPLdTqQJWO168Xdlk+1tcpSJM5a/EFj4GAkVNwzNnK2mt6nmf8
+	 gg7M/lEZM16TQ==
+Date: Thu, 3 Dec 2026 13:01:36 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Alexey Kardashevskiy <aik@amd.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Borislav Petkov <bp@alien8.de>, Jonathan Corbet <corbet@lwn.net>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
+	kvm@vger.kernel.org, linux-coco@lists.linux.dev,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	Lukas Wunner <lukas@wunner.de>, Ingo Molnar <mingo@redhat.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
 	Shuah Khan <shuah@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 4/4] KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
-Date: Thu,  3 Dec 2026 10:58:05 +0000
-Message-Id: <20261203105805.165749-5-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261203105805.165749-1-justin.he@arm.com>
-References: <20261203105805.165749-1-justin.he@arm.com>
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
+	Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
+	Yeoreum Yun <yeoreum.yun@arm.com>
+Subject: Re: [PATCH tsm 1/4] attestation: Start the new subsystem using
+ tsm_report and mr
+Message-ID: <20261203110136.GP31440@unreal>
+References: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+ <1-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -77,148 +71,73 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
 
-An L1 hypervisor can use cacheable PFNMAP memory as RAM and put its
-VNCR page there. KVM currently rejects the PFN if it lacks a linear
-mapping and injects an SEA on the first VNCR access.
+On Mon, Nov 30, 2026 at 08:52:21PM -0400, Jason Gunthorpe wrote:
+> Create a basic starting point for drivers/attestation by moving the
+> tsm_report and tsm_mr core code into drivers/attestation and revising the
+> Documentation.
+> 
+> The attestation subsystem is intended to support drivers for all Roots of
+> Trust (ROTs), both local to the CPU and on-device ROTs accessed through
+> SPDM. A well-known example of a ROT is a Trusted Platform Module, though
+> many different specifications for much simpler ROTs now exist.
+> 
+> In general, a ROT is a HW device that securely holds a private key, can
+> generate signed evidence reflecting its current state, and often includes
+> a measurement register system to create a tamper-proof log signed by its
+> private key. Sophisticated ROTs may also provide functions like sealing.
+> 
+> ROTs have become a significant security technology in the server space.
+> They are used to ensure the supply chain has not been tampered with and
+> to confirm directly that devices are running the expected, untampered
+> firmware and software.
+> 
+> tsm_report and tsm_mr each implement half of a ROT. tsm_mr allows
+> manipulating the measurement registers that tsm_report produces signed
+> evidence over. As things are restructured there will be one driver for
+> the ROT, and the two uAPIs of report and mr will continue forward using
+> that single driver.
+> 
+> Ultimately the subsystem should encompass at least the following devices:
+>  * A simplified TPM interface for quote and PCR extend
+>  * AMD CC VM signed reports
+>  * ARM CCA VM signed reports and REM measurement registers
+>  * ARM FIRME bare metal signed reports
+>  * Caliptra open source ROT
+>  * Intel TDX CC VM signed reports and RTMR measurement registers
+>  * SPDM protocol over PCIe DOE and other transports in bare metal
+>  * "SPDM" evidence inside a CC guest using a TDISP device
+> 
+> Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
 
-For PFNs outside the linear map, use the stage-2 VMA cacheability
-check for VM_PFNMAP and VM_MIXEDMAP mappings that KVM can fault in.
-Require FWB and DIC. Use gfn_to_hva_memslot_prot() to look up the
-VMA even for a read-only memslot.
+<...>
 
-During a concurrent MAP_FIXED replacement, GUP can fail on the old
-PFNMAP VMA and the fallback can find the new shmem VMA. The existing
-fault-in error path injects an SEA before checking for invalidation.
-The cacheability lookup can also see a replacement VMA. Check the
-invalidation sequence before injecting an SEA for either failure.
+> --- /dev/null
+> +++ b/drivers/attestation/Kconfig
+> @@ -0,0 +1,17 @@
+> +# SPDX-License-Identifier: GPL-2.0-only
+> +
+> +menuconfig ATTESTATION
+> +	tristate "Attestation and root of trust devices"
 
-Signed-off-by: Jia He <justin.he@arm.com>
----
- arch/arm64/include/asm/kvm_mmu.h |  2 ++
- arch/arm64/kvm/mmu.c             |  2 +-
- arch/arm64/kvm/nested.c          | 57 +++++++++++++++++++++++---------
- 3 files changed, 45 insertions(+), 16 deletions(-)
+I wonder if you really want this subsystem to be built as module. Why
+not to declare as bool?
 
-diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-index 32392abf2e21..e59c6603b137 100644
---- a/arch/arm64/include/asm/kvm_mmu.h
-+++ b/arch/arm64/include/asm/kvm_mmu.h
-@@ -385,6 +385,8 @@ static inline void kvm_fault_unlock(struct kvm *kvm)
- 		read_unlock(&kvm->mmu_lock);
- }
- 
-+bool kvm_vma_is_cacheable(struct vm_area_struct *vma);
-+
- /*
-  * ARM64 KVM relies on a simple conversion from physaddr to a kernel
-  * virtual address (KVA) when it does cache maintenance as the CMO
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 1db10d8d6db7..cbd563ba4dd9 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -1639,7 +1639,7 @@ static bool kvm_vma_mte_allowed(struct vm_area_struct *vma)
- 	return vma->vm_flags & VM_MTE_ALLOWED;
- }
- 
--static bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
-+bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
- {
- 	switch (FIELD_GET(PTE_ATTRINDX_MASK, pgprot_val(vma->vm_page_prot))) {
- 	case MT_NORMAL_NC:
-diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-index 867bcdd69382..e29fb1a8a9ba 100644
---- a/arch/arm64/kvm/nested.c
-+++ b/arch/arm64/kvm/nested.c
-@@ -1534,10 +1534,38 @@ static u64 read_vncr_el2(struct kvm_vcpu *vcpu)
- 	return (u64)sign_extend64(__vcpu_sys_reg(vcpu, VNCR_EL2), 48);
- }
- 
-+/*
-+ * Allow a non-memory PFN only if it comes from a cacheable VM_PFNMAP or
-+ * VM_MIXEDMAP VMA and the system supports cacheable PFNMAP at stage-2.
-+ */
-+static bool vncr_pfn_is_cacheable(struct kvm_memory_slot *memslot, gfn_t gfn,
-+				  kvm_pfn_t pfn)
-+{
-+	struct vm_area_struct *vma;
-+	unsigned long hva;
-+	bool ret = false;
-+
-+	if (pfn_is_map_memory(pfn))
-+		return true;
-+
-+	if (!kvm_supports_cacheable_pfnmap())
-+		return false;
-+
-+	hva = gfn_to_hva_memslot_prot(memslot, gfn, NULL);
-+
-+	mmap_read_lock(current->mm);
-+	vma = vma_lookup(current->mm, hva);
-+	if (vma && (vma->vm_flags & (VM_PFNMAP | VM_MIXEDMAP)))
-+		ret = kvm_vma_is_cacheable(vma);
-+	mmap_read_unlock(current->mm);
-+
-+	return ret;
-+}
-+
- static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
- {
- 	struct kvm_memory_slot *memslot;
--	bool write_fault, writable;
-+	bool write_fault, writable, cacheable;
- 	unsigned long mmu_seq;
- 	struct vncr_tlb *vt;
- 	struct page *page = NULL;
-@@ -1591,10 +1619,6 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
- 	if (!*is_gmem) {
- 		pfn = __kvm_faultin_pfn(memslot, gfn, write_fault ? FOLL_WRITE : 0,
- 					&writable, &page);
--		if (is_error_noslot_pfn(pfn)) {
--			fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
--			return -EFAULT;
--		}
- 	} else {
- 		ret = kvm_gmem_get_pfn(vcpu->kvm, memslot, gfn, &pfn, NULL);
- 		if (ret) {
-@@ -1606,16 +1630,8 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
- 		writable = !(memslot->flags & KVM_MEM_READONLY);
- 	}
- 
--	/*
--	 * FIXME: This check is too restrictive as KVM allows cacheable memory
--	 * attributes for PFNMAP VMAs that have cacheable attributes in host
--	 * stage-1.
--	 */
--	if (!pfn_is_map_memory(pfn)) {
--		kvm_release_faultin_page(vcpu->kvm, page, true, false);
--		fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
--		return -EINVAL;
--	}
-+	cacheable = !is_error_noslot_pfn(pfn) &&
-+		    vncr_pfn_is_cacheable(memslot, gfn, pfn);
- 
- 	scoped_guard(write_lock, &vcpu->kvm->mmu_lock) {
- 		if (mmu_invalidate_retry(vcpu->kvm, mmu_seq)) {
-@@ -1623,6 +1639,17 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
- 			return -EAGAIN;
- 		}
- 
-+		if (is_error_noslot_pfn(pfn)) {
-+			fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
-+			return -EFAULT;
-+		}
-+
-+		if (!cacheable) {
-+			kvm_release_faultin_page(vcpu->kvm, page, true, false);
-+			fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
-+			return -EINVAL;
-+		}
-+
- 		vt->gva = va;
- 		vt->hpa = (pfn << PAGE_SHIFT) | offset_in_page(vt->wr.pa);
- 		vt->hpa_writable = writable;
--- 
-2.34.1
+Thanks
 
+> +	select CONFIGFS_FS
+> +	select CRYPTO_HASH_INFO
+> +	help
+> +	  Attestation and root of trust (RoT) devices include a range of
+> +	  hardware used in machine attestation. Typically, this hardware
+> +	  protects a private key and can generate signed evidence to report
+> +	  its state. A root of trust often has measurement registers used to
+> +	  create a tamper-proof log.
+> +
+> +	  The subsystem supports drivers for devices of this class and provides
+> +	  uAPIs to get the information out to userspace.
+> +
+> +	  If you are unsure, say N.
