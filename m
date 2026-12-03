@@ -1,115 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312033;
-	b=Pqot9TQiO+AsCW3bOPCYO1MxRgJ8fqB1pLZwVEDvLTNR7KhKnDHxWFiSBOsl0QOeQ/af
-	 rTr2x30BiG/8vVUEQeRPGl3z4D3pNlt+d7jG+b1LJ5iyXzZ8ekvSgJ12hXT68aZnOOugC
-	 81ko7gixS9Z5RVn3wCWqm+jeOHlXENXjgaPho2ES+dDHeoZAMYOLcWKwlRqY2OkiLpW44
-	 1PWbTwb3kx+13DC81ClL4pWXf9vX7zRALD0ZoCYX2yDkcgXigp6P9KHi7+Zv5vcOEv0Rf
-	 koCKH8sdc9vA3kzpiwhH9kemvh1NlYvb9M+QnX4JKVVoxtJ43q+I7Ea3/z856wDGFSA==
+	t=1796312166;
+	b=jDcQmq1L8h6zZgd5linwj6WYvQGUVItP4ERJlvVBy4In+ia4/TClMPfq5kMK1KRU8bqV
+	 NFlTfSO0fkf2bDvi8gZb7+2T5CemnoAon4lCYUnETtw59H0w91VNNHA/oczuA8N8iEpHT
+	 aXsEbp368y/uJml0ypGlS0D3SNuCnyU4bwaAv8YfHXZ4ZWaNTgFGDz3DCBLBOmy2b2Tp3
+	 zbBO+45PiaR/798/8dRUSbHUI+WMhmIDNMeyMNtpC/OlKYcQY4XtRPvu9aaomOYc3d+wY
+	 bZSPdbb0ZUMY+B8U8JdcNaOHjkYKbQYM69DVFocN82i/KWTmhAvrnj6JjO4HCOZOY7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312033;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Ei3PmKLAGiJ6MfQg8RVc1XzK3qbnXofQ3vkkDwa8lc8=;
-	b=5rLHrsjCIyEeaYVlIWOqQyvgBvSE93w+6gng/B4XDnP/gff+HlUwR7V6cHiGGfofV9O0
-	 suqOqGuPrWU1pihg3BQ18OTD1Q17yk6foT9vfZGykrt9PF3IonUKJwYVCwdegGqMlJWX3
-	 Pj9Ox0LmOWqPFFBxzmuZxKJzwlas+SDFO/00Nvq0OIjUBa6C9nR0pMDpkOdxnqmP4OdHH
-	 YjV0po7N+xB2JfKrPumOUhqKoB7erMSxLvVyCa4u/9n85VZYyQ/YOVBcEs7P4DAOCv/xW
-	 myr5BSAlt/5kZ8/W0425ASBNBaXmRjIP5cvkqHVx0FIi7KiFPO7Q1mXVxoC19rwe0yQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312166;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=UriS/Lu73Bto7cpVEACXQgiExojtkfQnsBm3a1tCwbM=;
+	b=A6281sOes2QpHGbGeREB/juhmoWmJTNBPzgYEik9dR1sBuTuIRwjGxyJQX7RCqTxQ2nX
+	 B7kC/upNY3bR7C94ymdW49m+h8C2ttyOeY22VpWb1SJ1wpF/5wXb5t/HXtmAKAcahWJ9l
+	 pkoSngT0tzrzUM3c3v2fM3YWHV90qlqEud9TlrIgg7hGI7kb3FRHDjL9CI72pMdLY0pIv
+	 h3tdPPVE4nrjGuseCEnk9+4N0VQdtjWvO/oPsiRhbooey2s1shCJIdKaGVEGXyzA0ky2M
+	 hXmSRj8egtXh0lbYDEoPEqo4WQN/Kzzn0Q3bfuIrQmrNyXT/0AxMljn8HQpEvYuqAFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bsbernd.com;
-	spf=pass smtp.mailfrom=bsbernd.com;
-	dkim=pass header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm2 header.b=E12AJKt0;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=heiwUvYi;
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQ5vzGM8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F57606A322
-	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 15:33:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4F57606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bsbernd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bsbernd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C3CD606A332;
+	Thu,  3 Dec 2026 15:36:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm2 header.b=E12AJKt0;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=heiwUvYi
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.stl.internal (Postfix) with ESMTP id 263671D00153
-	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 10:33:52 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Thu, 03 Dec 2026 10:33:52 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bsbernd.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796312031;
-	 x=1796398431; bh=Ei3PmKLAGiJ6MfQg8RVc1XzK3qbnXofQ3vkkDwa8lc8=; b=
-	E12AJKt08311tGtHHe1Wtav471FBi8hJ1Njq9KfmYM1JNL+F4bZ7o35T4AsSDbzB
-	nmVzonI9wXkQ5emnxEejI/ClR23MxQtrcUibGEqERbu1uapFNHSqvmQleeykvbsw
-	8xdKkhnMPteR/lGa3nihvXncYukE2w8YOM3AX1wBUJU5vuRTgsgEMPXRV7kWFvvO
-	cnQIvp+mEQVOPBnb+mARpey93wNV9WnArbScPWTo0OBdyP3UXuEr96CZ6ynMEsaR
-	msV0kBpHi0Gt+c6fHNOuFwUwsLWtgy4T8j7lQx3kgyY489+DFXab1kLcEwmU90jg
-	d9lDMe3j+wghVQJ/wz+FXg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796312031; x=
-	1796398431; bh=Ei3PmKLAGiJ6MfQg8RVc1XzK3qbnXofQ3vkkDwa8lc8=; b=h
-	eiwUvYifn0Tk0hLwsVw0mng3CYoAa5Gg9NiNGJSESzYc4f6g9xTHK/XmiiyOYhTE
-	7+bx/702C63rttwTfjwAfCwtPMsegUfy6y06CZ5h7J5qW31uOxfEwmt1lWddElBq
-	AAJ09W8POaWOIkPW9BW38a1BX59kmB2iO+QEQc4EGfLRFFn48sUD76MBhuQzZB+A
-	MzIw5NxHVqOJSxpuk8k4oUCh9Y+R6aW1zmgzPGpOqzFnOfmMR8qRATQPs9NSYZ3e
-	k0pgcOJJwmbNA+QcVlolm1KGXTFPxotwkrbdRqyHnP4r5s9Cyrnn5JtmmZVCC+nS
-	gykc9v4opl0a3vhzditSQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bsbernd.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796312031; d=bsbernd.com;
-	mf=PGJlcm5kQGJzYmVybmQuY29tPg==;
-	rt=PGxpbnV4LWtzZWxmdGVzdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:ULpy1/ndiPRFJRubRn+DBqF3TNWAiwHCzwI5ffp17ncjgO+
-	Vd4hy3gN8NCJNYTTCqMVP2/uIW+ConeIJFEm3Nxfo0xqmoUj3SYbpGkWBFtDxuBo
-	caix8EQWUBXrVsrTT1yfv3A5W+O50+TQ/7yuqWwpfj8xk5voUWl+f1rIYt/D1sUU
-	F5geCLYngbl2MaXCv/sbU+FPX2AchqIvIRJCqM1qExQB1tLL0AblAmWxJZVa32Rd
-	HtJ/zfKwXNPqhwRM6uBfy05w1WjuDyO4nLqwJz9W9ar09YV6r+4r59Pg68rFqe1K
-	R3RrAZXqEB+zcptgbf+oNo1vLDA26Swy1LTtaHA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:JN+GFoflmpGmkRGdItETzhpoNnovTamJ1/6mK9yQjLI=:nFEEBtlvfrYXM3SkBaveLNL33XLyXhHHNOs5oPZznTA=;
-X-ME-Sender: <xms:3osRa4Y_7TV49NPZoIl2-bzEBZ89RNuMet0MtN9rF6u4uNeI-p2E_g>
-    <xme:3osRa2dxExFcQzEjLTieV4E917NpJ00Z1gtMWt1odVz3RwghXBtrXSLcZLDfkPHTl
-    zWFAAkbT0sK4w6eiSqhhuA82iWbaeY0sOFz6F9kN75J9VTF4nVF7Q>
-X-ME-Received: <xmr:3osRa9mqO_ag68sDHH_BJNN0zpps0pi5aFuo5rvDqifRr8p8bYSiCw23XM4Ds65i-gUPKv1rjeqpyBMZex8wBRqvOIYC8zolyu3e4bEYw2QOtpPP0A>
-X-ME-Proxy-Cause: dmFkZTGmdBQ6WnSVSpyLa/BWXS7gZB44Kb1Ljd8JZeI3SHqbQp6yLHMnRSAZCt/3HjvMGm
-    x4Rq8+g91gwJCxztTqmdOnJndsCizuu6R00uYZxSN9o+1LYYOqddRnUUoMxz7v2kKbQgKb
-    nQKe+5+a4hUYgUh3utmqUFyzok044WPoS8R0VblMbtg6MIVEBuBiIK4vDds7j6c50S9tKH
-    nF2GW2vCe4RYAtVu0d57FV3PiqUng8T8XgWt2f6U/28r4M6FfQgQRiLc+rSbZSUEblCzyB
-    zCo1DqXAfiPHs0B2oHsel+Nie8WOCaTXmucsC0PE+jCG6x81MNWjgVYWKEzit6nQs4Y3i3
-    +6zYdjQZl8byHLle8yu4UzKLiwtaTMc5d6AUPy+ltaiMKeex6+E4BPYvFs8YRvPsKnNI6O
-    XJubPwJ25Q5QIFzRV2QSaZAjXm2hehpXPigwQ9uKNaQ9jmhGPRJTGx1shGi/hW8GjAQV4c
-    S0r8Jw/rqrP56iBXY+lRXJZqJRS5iW/RZoKMz/dNAbrF0jUxJzm6xPBVPkBzOZCspnJyLv
-    zN4aGzMi2qyghKgpzHFJq5DGImBVALAOtqDz5bH3NJTxEbEhWy67owoIyVT06ij7dNWw5V
-    xWKM0HsVFO6u5N2iaIWX2QuB1QPPQ7TrUDGsi3EIMz1Q8hvlriXwjx9ypfwQ
-X-ME-Proxy: <xmx:3osRa-0r9fkISHb4ItM4iDQPtzQC7h5nSNYwb-8tO350mUFNt3Gccg>
-    <xmx:3osRa-cKF0vJZcBejnIlNYiJTcHU6L114U12PjMe0gsGG0AJcpkbGQ>
-    <xmx:3osRawY_Ac7oDJBXLVTdLW-XTeTZn4RDTCwz-VhEKRyi7WL9wRLpaA>
-    <xmx:3osRa7H7Kaz84V-shi0t2N5BF_dYayVx_ndVq8VKZgyYiO-chEDJcw>
-    <xmx:34sRa7R7Ye42q458YQs6k4gTte9xlXlYmtedsLbARcV88MOxiGZhUzcl>
-Feedback-ID: i5c2e48a5:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 10:33:49 -0500 (EST)
-Message-ID: <ac4c08e9-f348-47d5-966a-af84a381391c@bsbernd.com>
-Date: Thu, 3 Dec 2026 16:33:47 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQ5vzGM8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF7181F000C1;
+	Thu,  3 Dec 2026 15:36:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796312165;
+	bh=UriS/Lu73Bto7cpVEACXQgiExojtkfQnsBm3a1tCwbM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=iQ5vzGM8lu52u5cc6d8/r88W14ywT+FxdhgBkbYBAG/qLUsTeNOnUtAycQWHwJbD7
+	 rSABnvJP5jykJU0yJxdougd0ooCYYTo9FzEamYW9fZG0GBuqLl6+aDrT35Na6CbGCt
+	 9ohEoRKgSVgz62+93mGThDr98+KjmgE9LKvot7QgRB652O30IQPqVOSd49oF8ks4SX
+	 j/bbERWUfoHECNRaxp+X1MuQPVSRNAuALQsl71eGzP362GDu9I+RHznFry4fPqONyW
+	 /8lTy4DZ0znGpwI72fgdcu0Ilqzk3afYNY/keoYExh6/crM5WdVrZLO3eCpCunXRRL
+	 i4GcfNfsksAvg==
+Subject: Re: [PATCH net-next v6 02/14] selftests: dpll: add test library and
+ device lifecycle tests
+From: netdev-bot+sashiko@kernel.org
+To: poros@redhat.com
+Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+ shuah@kernel.org, rdunlap@infradead.org, jani.nikula@intel.com,
+ vadim.fedorenko@linux.dev, arkadiusz.kubalewski@intel.com, jiri@resnulli.us,
+ ivecera@redhat.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+Date: Thu, 03 Dec 2026 15:36:04 +0000
+Message-ID: <179631216428.3146.5011387728926987110@kernel.org>
+In-Reply-To: <20261202153223.2725780-3-poros@redhat.com>
+References: <20261202153223.2725780-3-poros@redhat.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -119,36 +66,212 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 0/3] fuse: atomic open
-To: Jimmy Zuber <jamz@amazon.com>, Miklos Szeredi <miklos@szeredi.hu>
-Cc: fuse-devel@lists.linux.dev, linux-kselftest@vger.kernel.org,
- Shuah Khan <shuah@kernel.org>, Jim Harris <jiharris@nvidia.com>,
- Horst Birthelmer <horst@birthelmer.de>, Luis Henriques <luis@igalia.com>,
- NeilBrown <neil@brown.name>, Joanne Koong <joannelkoong@gmail.com>
-References: <20261121001608.996811-1-jamz@amazon.com>
- <20261203152711.4058852-1-jamz@amazon.com>
-From: Bernd Schubert <bernd@bsbernd.com>
-Content-Language: fr, en-US, de-DE, ru-RU
-In-Reply-To: <20261203152711.4058852-1-jamz@amazon.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-On 12/3/26 16:27, Jimmy Zuber wrote:
-> Hi Miklos,
-> 
-> Friendly ping on this series. I've iterated based on Bernd's feedback to
-> add dedicated types and a more extensible reply format. I'm hoping this
-> shape can enable a richer create/open capability without depending on
-> full compounds. We ought to be able to extend this operation rather than
-> adding many new operations or flags in the future. Also happy to rebase
-> if desired.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Review comes today, sorry for the delay. Do you happen to have a libfuse
-patch?
+- [Medium] After a device has been removed, its name stays recorded in
+  DPLLSIM_CREATED_NAME, and the exit cleanup deletes whatever directory…
+- [Low] The header of tools/testing/selftests/drivers/dpll/dpll_stress.sh
+  (lines 4-5) says "Uses dpllsim to put the DPLL core under load, the…
+- [Low] dpll_lib_run_dir() in
+  tools/testing/selftests/drivers/dpll/dpll_lib.sh (lines 70-72) makes…
 
+--
 
-Thanks,
-Bernd
+selftests: dpll: add test library and device lifecycle tests
+
+This adds a shell library for DPLL selftests. It wraps the iproute2 dpll
+tool and the dpllsim configfs interface, and the patch adds two scripts
+built on it. dpll_basic.sh checks the mandatory netlink attributes of a
+hardware or simulated device. dpll_stress.sh drives dpllsim devices
+through repeated create/delete and register/unregister cycles.
+
+> diff --git a/tools/testing/selftests/drivers/dpll/dpll_lib.sh b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
+> new file mode 100644
+> index 0000000000000..0b75220d7d0bc
+> --- /dev/null
+> +++ b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
+> @@ -0,0 +1,448 @@
+
+[ ... ]
+
+> +# Create DPLL_RUN_DIR private when it is missing and make an existing
+> +# one private too, whatever the umask, others that can write to it
+> +# could plant a symlink in place of the lock file. Skip when that fails.
+> +dpll_lib_run_dir()
+> +{
+> +	mkdir -m 0700 "$DPLL_RUN_DIR" 2>/dev/null
+> +	if ! [ -d "$DPLL_RUN_DIR" ] ||
+> +	   ! chmod 0700 "$DPLL_RUN_DIR" 2>/dev/null; then
+> +		echo "SKIP: cannot set up $DPLL_RUN_DIR"
+> +		exit "$ksft_skip"
+> +	fi
+> +}
+> +
+> +dpll_lib_lock()
+> +{
+> +	if ! command -v flock &> /dev/null; then
+> +		echo "SKIP: flock not found"
+> +		exit "$ksft_skip"
+> +	fi
+> +	dpll_lib_run_dir
+> +	# A redirection that fails makes exec return non-zero here, bash
+> +	# exits the shell for it only in POSIX mode.
+> +	if ! { exec {DPLL_LOCK_FD}> "$DPLL_LOCK_FILE"; } 2>/dev/null; then
+
+[Severity: Low]
+Does dpll_lib_run_dir() fully provide the protection the commit message
+describes?
+
+  "Its directory is made private whatever the umask, for the same reason."
+
+mkdir -m 0700 sets the mode atomically only when it creates the directory.
+If /run/dpll-selftest already exists, the code falls through to [ -d ] and
+chmod 0700. Both of those follow symlinks, and neither checks the owner.
+
+If the existing directory belongs to a non-root user, chmod 0700 leaves
+that owner with write access. The owner can then replace lock with a
+symlink, and the truncating redirection in dpll_lib_lock() opens it as
+root and truncates the target.
+
+If /run/dpll-selftest is itself a symlink to a directory, chmod changes
+the mode of the target, and the lock file is opened inside it.
+
+/run is normally root:root 0755, so only a privileged process could set
+this up.
+
+Would a check such as [ ! -L "$DPLL_RUN_DIR" ] && [ -O "$DPLL_RUN_DIR" ],
+plus opening the lock file with >> or <> instead of >, close this? The
+code is the same at the end of the series, where this directory also
+holds the ref_tracker snapshot files.
+
+> +		echo "SKIP: cannot open $DPLL_LOCK_FILE"
+> +		exit "$ksft_skip"
+> +	fi
+
+[ ... ]
+
+> +dpllsim_create_device()
+> +{
+> +	local name=$1
+> +	local clock_id=$2
+> +	local dev_path="$DPLLSIM_CFG/$name"
+> +
+> +	# A directory of that name was left behind by something else and
+> +	# must never be recorded as a device of this run.
+> +	[ -e "$dev_path" ] && return 1
+> +
+> +	if ! mkdir "$dev_path" 2>/dev/null; then
+> +		return 1
+> +	fi
+
+[ ... ]
+
+> +	DPLLSIM_CREATED_NAME=$name
+> +	if ! echo "$clock_id" 2>/dev/null > "$dev_path/clock_id"; then
+> +		rmdir "$dev_path" 2>/dev/null && DPLLSIM_CREATED_NAME=""
+> +		return 1
+> +	fi
+> +}
+
+[ ... ]
+
+> +dpllsim_delete_device()
+> +{
+> +	local dev_path="$DPLLSIM_CFG/$1"
+> +	local ret=0
+> +
+> +	[ -d "$dev_path" ] || return 0
+> +
+> +	dpllsim_undeploy "$1" || ret=1
+> +	rmdir "$dev_path" || ret=1
+> +
+> +	return "$ret"
+> +}
+
+[Severity: Medium]
+Is DPLLSIM_CREATED_NAME left stale once the device it names is gone?
+dpllsim_delete_device() removes the directory but leaves the record
+alone. dpllsim_create_device() only clears it on the failed clock_id
+write path.
+
+None of the callers clear it after a successful delete either:
+
+  test_rapid_create_delete() and test_deploy_cycle() only call
+  untrack_device "$name".
+
+  create_stress_device() deletes on a deploy failure and returns.
+
+  dpllsim_setup_standard_device() deletes on a deploy or netlink wait
+  failure and returns 1.
+
+The early returns in dpllsim_create_device() (the [ -e ] check and a
+failed mkdir) also leave the previous, already deleted name in place.
+
+Both cleanup() handlers then run:
+
+tools/testing/selftests/drivers/dpll/dpll_stress.sh:cleanup() {
+    ...
+	if [ -n "$DPLLSIM_CREATED_NAME" ]; then
+		dpllsim_delete_device "$DPLLSIM_CREATED_NAME" ||
+			log_info "cannot delete device $DPLLSIM_CREATED_NAME"
+	fi
+    ...
+}
+
+dpll_basic.sh has the same lines. dpllsim_delete_device() checks only
+[ -d ] before it writes 0 to live and calls rmdir.
+
+After test_rapid_create_delete() ends, the record names the last
+"st<clock-id>" device for the rest of the run. Suppose something outside
+this run creates a dpllsim item with that name before exit. Would
+cleanup() then undeploy and remove it? The lock file only keeps out
+other dpll selftest runs. This looks the same at the end of the series,
+where more tests run between the first test and the cleanup at exit.
+
+The commit message says:
+
+  "A device name is recorded only once its directory exists, so that the
+  cleanup cannot remove a directory another user created in between."
+
+The cleanup comment also says "a double delete of a tracked one is
+harmless". Both seem to hold only while the directory still belongs to
+this run.
+
+Could dpllsim_delete_device() clear DPLLSIM_CREATED_NAME when it removes
+that name, or could the callers clear it after a successful delete?
+
+> diff --git a/tools/testing/selftests/drivers/dpll/dpll_stress.sh b/tools/testing/selftests/drivers/dpll/dpll_stress.sh
+> new file mode 100755
+> index 0000000000000..2c60ac9faefda
+> --- /dev/null
+> +++ b/tools/testing/selftests/drivers/dpll/dpll_stress.sh
+> @@ -0,0 +1,201 @@
+> +#!/bin/bash
+> +# SPDX-License-Identifier: GPL-2.0
+> +#
+> +# DPLL subsystem stress test. Uses dpllsim to put the DPLL core under
+> +# load, the tests below say what each of them exercises.
+
+[Severity: Low]
+This isn't a bug, but neither test has the description this header
+points to. test_rapid_create_delete() has no comment. The only comment
+in test_deploy_cycle() explains why the busywait timeouts cannot add up,
+not what the test exercises.
+
+The same holds at the end of the series for test_rapid_create_delete,
+test_pin_state_flooding and test_many_devices.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202153223.2725780-1-poros%40redhat.com
