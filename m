@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288869;
-	b=b6gtTNeAOIKDNGioz6PA9Tr7diypxfhMMjV2YbLtiriq0h7LobyUraB1Cfjs2gec9hJO
-	 GB16Gl8JbOgqWP45Rv+1VnlYbpUEHcEFy4cLygAWAw5C1aSGi/v33+9mSpmrDBmiDkGjb
-	 41FXQjHsL7TaY69OOqGP5P7dkbh9jB2LZq3PVeenJyMl2MS1fY/zpE3oW8IXw8u24gzU0
-	 GXfQ/Z8RPhRkLt6I7ALl7rR9Odq2G9DQtISm66u3y506IknOZl69JQc7YrydHYNr7kLcu
-	 lzDJ9QL5pLrY1iUtddJ7veOGYfky6y1bJjIIts+spatXVCr4rlGN/o5nTWQmlCz4xnQ==
+	t=1796290298;
+	b=tqGQ3YzgX9ZK4IxgrHrHL1xFg+cUrQTVt/BlwUq6y+wXfoDuvFUvGIzV3hiP2ljyJdYi
+	 SjtvVYN9md2QHW4Os2eDHqePFmWkMeG6LlbohA3v1PIhqndr/wv/UjduQRAimLtRbSJ1B
+	 aGRHIh5lfo1+Y7Urhmt4sBJBZolyWJEe5rfUdAXgbfs/sMH0WJ9J8+BOYYhUujUaBt6j6
+	 4ezVObsaK6POIEw321o8LdFpI7vuSBFXlDPD7fRfgxTzpF8/EuGyqBidfUyXc9jWyvtQr
+	 vZspBCl0M3c/kziN5Z3Nk4NtCqzoOOxi9p8nzATyVM1t4C2P8fN+03/Ebs6vKAIXXkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290298;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
 	 References:From:Content-Language:Organization:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=yc9osb/dl/zO7RtuBIgOrQ7lEr3giS8SSM36Q1o4oK0=;
-	b=aJY+RSYeJkUphrnLxJWdzHVZuCyvBfgnI69BcdAPfBvDSsxjDcJYsLdrKRpnvcj8uBJC
-	 T4eEqFUTLhTyv+42MKQ98C9WRDAAPLutuQkqcm/ykLfdE/SzrEvdESg/sojAxG4R6crTp
-	 20ae3kx8qYbUTAoPgXEgpSELMpe7TTytOWzY+Otd3A81WvumKIrYg2iPhslMIFdAcNQ9e
-	 SvH6WQdMqUXprkctWwz2MTcdFTfJhNxuAbE6xkudp27lAVCpkf8pKTXInKzM4rgXA+fCC
-	 8G08FG0icE2S604z7yrhBTcojEapNKujDWaBk48yJLdpbhQP5PwCp7+7mqf16jn+7Nw==
+	bh=vl0DkdeFvQayNfq+2sWPkgzjAAWf/t9ndmJDlkee7Mo=;
+	b=4qozIVSElTfOVSpscUpBdPRHRvAd0/ft2s4P4txtJbB/x4lK3QTA+lfzF06jLc3bU5OB
+	 fpkMmSvvlakODxb7nTlxZD197w/0flqPi9xUAb65cwPGVeDYVK8O0CefZ6ZuIiGrE+vDd
+	 dlyWVBubm5WbYqJkWefRPVpLgrvZPb5HjBpif0koiV8iG1+Sm/zalu6Vq7MVu0hZIAryS
+	 BA9tP/D6wydN+wtrJQnM6BesQMv2/1B1VCtK2tOsYSV4fjikaWN83K6oLYxNccFxO36W1
+	 /JUTKOkByiJXeQJYTMOiw+wFe+qFI68QwyczN+F8WoVY2ypZcLSJozPvb1uf/TzK5bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=6wind.com;
 	spf=pass smtp.mailfrom=6wind.com;
-	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=OLrXu7ws;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=hOmLyGGY;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF27A606A32C
-	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 09:07:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF27A606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0D9606A334
+	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 09:31:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF0D9606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=OLrXu7ws
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a56e05568aso32127755e9.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 01:07:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=hOmLyGGY
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-49083b985d2so915219f8f.2
+        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 01:31:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=6wind.com; s=google; t=1796288867; x=1796893667; darn=vger.kernel.org;
+        d=6wind.com; s=google; t=1796290296; x=1796895096; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :content-language:from:references:cc:to:subject:reply-to:user-agent
          :mime-version:date:message-id:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=yc9osb/dl/zO7RtuBIgOrQ7lEr3giS8SSM36Q1o4oK0=;
-        b=OLrXu7ws3pqKagYMY8v0PvM8m1xfc/emoIYobXonsLkw1gDmjwzCYSQEa10tT7boWq
-         EYlUGELcnK9ryvR1oXCzPJje+E7+NLJvx+9GA/ceO2gIzhMp2yOU9zPnm3ddGYw+Dfc3
-         19o2t4dE0FWF9ub4v7hg20wj0P/hEnJxgQvd2qECWLvzCdvo+rPV+0y7eGE0PswB66Ul
-         3Fblw+mno+MR8X+b8B1rfIPkfrLSM56HuaFV78/Pnhblx9QxjA217+Gwlu+k1cJnNn3E
-         Qu+f84tsqFLMSCngMp9Bz+le2A4Sogv7d5yC6hJ3645ChkQRFuP214dTxxICQg+JyfeW
-         ZqMg==
+        bh=vl0DkdeFvQayNfq+2sWPkgzjAAWf/t9ndmJDlkee7Mo=;
+        b=hOmLyGGYPvss/4yLprVUoDOokJaxeOjqW9UQKL6TCnP2ZpBypqPOjuaC7XMwB0lOHF
+         P7gQzq9bue+bpzQcXnAOWCV2dRdkBg8A2gp1C1Se88G6InfmYH7mM2xOfkZ0HlJK11eG
+         KCKlSfMpl/KlbcqkoZ2NuRFTBRhUXlj+swKWzTU7Cmg/4x3/jj51yIh35GnDPoD29G+p
+         jYiNfqlKKYoZEPUir4maluRswCdvrMD5Q0amqQTftCAS3/o52XOk0hqKUV7z5bmrFjfT
+         Z+kSQv7UEZ4vnpGy1cek5u5/2FFFkONr32vwSLFCWErnu88pMXpwv865W79hDqTSAVdv
+         SigQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796288867; x=1796893667;
+        d=1e100.net; s=20260707; t=1796290296; x=1796895096;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :content-language:from:references:cc:to:subject:reply-to:user-agent
          :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=yc9osb/dl/zO7RtuBIgOrQ7lEr3giS8SSM36Q1o4oK0=;
-        b=U51t07IDUXmjz3BfUaEJjRXe3K4Y8Mdyt3zIOowSjxSyQBo5JeEbc5r96FdNdF1eDj
-         BfMPvbj1kCC2io58vsyiAPKW4vxQBeZf0y4ovmx/rNb/ajHnGTgCwAAzgmtmax6rLTmO
-         dVkU6PbTvsFYLa3F2QMnC0gs30EbPXJCVHQBIlSKU/2REgyM8KSLt4PBEbSViv4nHf1V
-         H4y4vsfVKdJWSMGRlvDPPelOqMghipC/4b9Oq174KwoO6r7pKuMEzdunOlu9yPjGwxgl
-         oTzCfxcZvTCTFqY18o6PqAolcIJX6LOaFIpQPggj+XeHiAhU41X9GhgbZbpTeSDutSkj
-         +BfQ==
-X-Forwarded-Encrypted: i=1; AL+hErFLM0q49lWifed+3OSypBBD1vzoBjdcaa2/1M48tpAV1xATOnmnqdku6YXl01/62S4QaYFH5XUY1Oxf3BXGFQE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9xV7c9ZuEtdev6+/4cXNMQkZba8Cs/+FXASYdXnshbGOImiHQH
-	xiA0qvl5/0pf9bSPxulhs83+FWCXqpC78VU5uwVEwBZ8a1wxff/S0mzlqGKa1n1x8kw=
-X-Gm-Gg: AZFdTZdqjvSx5U95VDprsiRQ6pLXcx0ezHArwX85yhxwyed22iN6tbfUrwDebIQ8h73
-	M0/7oSdkWnHPnBdll/bvNKZrV7W9K6V9SS1zYTL/GTYA2Ujkre7ZhV8HZeJPE3xzr8LzUD8p3Ho
-	gy15J1FHAqSzqzKraT7dOFzlogOZKjawMakW6WL4y1mfPv5yShvVXgt+T2w8mEx1vFkrXD2vY+r
-	HlciZyPENIC12PdCDiG3CcC0iPtFK9LL+bjYzkwjsoYW8+lOxo935KsuJB3x6B/99pRyOICI4up
-	PmUP/XnsA7sJBlehWA7d8JZkdnPzBx1G+TUJAGEMvo27jKf1zyv4craUwlq48CIqnvRaqilgoLp
-	mAiTYAkbtkf/gk+XpMT231SkzNJhrqm6tsTU0NGrwNOv3jNw3lwelr+vuBm4s7rcwME0VsvWqfa
-	mdM1/7gkJTAEivoh3aXR3dgWT9Dugxp9Hpo8y8mEUB70c/nxUmc7Lg42RegYeru5Pedj+ZwdE86
-	VLVYNaZ7ixTOmWftjsFL3hrfymz2kWdTh0U/MR/2Z/69CimElnNE4uRJs6WME4PdZxmJoQFT4FY
-	rPgMUY9arCdhp4iADblQC432Fw/ixj3eqII7vpv1x7Ws69QxCVQnQbJ0AYgi6fr7MTq1K00q3TM
-	Nnu6j
-X-Received: by 2002:a05:600c:a105:b0:4bb:bf7e:e264 with SMTP id 5b1f17b1804b1-4bbe2e64accmr11829535e9.2.1796288866953;
-        Thu, 03 Dec 2026 01:07:46 -0800 (PST)
+        bh=vl0DkdeFvQayNfq+2sWPkgzjAAWf/t9ndmJDlkee7Mo=;
+        b=V/N18Zqqk2vQDcrV2Z01aR10nVC1SSxc7ZHwK4+ZbyY1ZRBUH9DAzUM7NUeFUQgSx/
+         TsHhb/Af+XM7cEsOkT4tB6VFsr/h1zysOxdqqjWLBfEz3ngdfWZO1G6WYx0iSwSEJbTA
+         nqhdOEipf4tonx5WV8p++vJav9jsCNzvFWTSVq1TqR0ItTyBPBONF6K3zvbJLnuNUUVR
+         fNB3nnl9p2EBX41/hr4aKF9nEaGWMQas9fkxJFMU+sP+7g4PuqnNQmazo7CiTlrT3IpC
+         9Qb0fKq9ORmYxbEYltnJqBEM+FKydG/kxWd5g7X7OUDcDNgLaH3f1g46+yUjCSFj38X1
+         DD3Q==
+X-Forwarded-Encrypted: i=1; AL+hErFjihztig4OWd7qgaQF1EVeMO4mfiyNqoikC/4freoAsypHpS4RoNv9+tq54zVXJ4Mc4FFvvF60xMlDy3pCrnE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Df0UuCwd/AnJYX32tn538Q2BZ/doTuTiQ40KzrUTiBz0+rgyq
+	3ya82ogK4E28Qt59hE+e5y8tm1xZEKL56N8ZykrfMpvpd0TWMwKLLP8h+W4q6uPmJ84=
+X-Gm-Gg: AZFdTZe0couMvpYr6eE0gBtPsqpmFpC4PfOiNk9KklQc+Fvaf5y0OASCx6f45TQ2fbe
+	QLE2pPQrxNp598DeDrBlqqfEUVOUovxVw4OTw1zAu+eYALc68SbaeQu/cdYL7tUc/tA6rEPC0yC
+	1TCDUbT3JH3o+oGllIVH+QPj42R1dwJK5RKTTJWQGjiv52AyXGqzLovimhaB19naXCfoDMz9NL9
+	7LXSNgGLym0+pADtZR4vNH5NoMMGO//jsXbv5EIJxLqZXupAUR+UiSTS3ZGL+/8fU6keCZppSs/
+	3KukWJxXRfSMUFODELrmh2A51peJrIX/lYghqFM4PkN2Vtz6MVtIv4H01q0tsgtHpqJECrqYzAI
+	3uthtTdsMEP9R/Y/Te4RK/vfVxNi0gkcc3fEcfezN7ITD14gJ8Wc+RqqQznVwwSMyMXED8xBMKa
+	UB56fe9MWvqrPPv9zB6st5oit3nYxRhRk1+wsLWKY/0lajlUAyddJb609mqLMLojDmnesIdb+ga
+	MWVUTDsxnNIxqSC/fnzPhycBLItavGAL0mFvrRkcXs9p2KBwxakf/vSzC8VnbIWEBw0IbtDs7p+
+	mrBqeYJdzWqBFHXpqpeRz0uP1NuxmDUdn1GP6uCkjs9P6eQdmXKdrfjLvoY5j92NTfVXXnEOIMx
+	D19EH
+X-Received: by 2002:a7b:cb42:0:b0:4bb:b631:92e3 with SMTP id 5b1f17b1804b1-4bbe2ec4eddmr11645135e9.2.1796290296127;
+        Thu, 03 Dec 2026 01:31:36 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0030c6fsm63830885e9.2.2026.12.03.01.07.46
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe007079fsm63500015e9.15.2026.12.03.01.31.35
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 01:07:46 -0800 (PST)
-Message-ID: <f47eb739-f42e-4d16-bd3a-14d7c92fdae4@6wind.com>
-Date: Thu, 3 Dec 2026 10:07:45 +0100
+        Thu, 03 Dec 2026 01:31:35 -0800 (PST)
+Message-ID: <273c02a9-4801-48f3-9341-2b115629d6a1@6wind.com>
+Date: Thu, 3 Dec 2026 10:31:34 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -95,42 +95,70 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Reply-To: nicolas.dichtel@6wind.com
-Subject: Re: [PATCH net] selftests: net: nl_genl_mcast: unload drop_monitor if
- already loaded
-To: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Shuah Khan <shuah@kernel.org>, Anil Kaushik <anilkaushikwireless@gmail.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261202-net-genetlink-sft-skip-v1-1-87cb0f64d522@kernel.org>
+Subject: Re: [PATCH ipsec v3 1/2] xfrm: advance the route generation when
+ policies are removed
+To: Ralf Lici <ralf@mandelbit.com>,
+ Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
+ Sabrina Dubroca <sd@queasysnail.net>, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <cover.1796200887.git.ralf@mandelbit.com>
+ <c8dd9a89e7a293b30f69b12a8b8888e7bb47c241.1796200887.git.ralf@mandelbit.com>
 From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
 Content-Language: en-US
 Organization: 6WIND
-In-Reply-To: <20261202-net-genetlink-sft-skip-v1-1-87cb0f64d522@kernel.org>
+In-Reply-To: <c8dd9a89e7a293b30f69b12a8b8888e7bb47c241.1796200887.git.ralf@mandelbit.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Le 02/12/2026 à 16:41, Matthieu Baerts (NGI0) a écrit :> The bind_before_family
-subtest is skipped when the NET_DM family is
-> already registered.
+Le 02/12/2026 à 09:52, Ralf Lici a écrit :> Only xfrm_policy_insert and
+xfrm_set_default advance the IPv4 and IPv6
+> route generations. Deleting, flushing or expiring a policy does not, so
+> a route that a socket cached while an allow policy without templates
+> matched its flow keeps validating after that policy is removed, and the
+> socket keeps sending in plaintext although a policy requiring IPsec now
+> matches. xfrm_policy_insert also advances the generation before
+> unlinking the policy that the new one replaces, which can still be
+> matched until then, since the new policy can be linked behind it.
 > 
-> On the netdev CI, this happens each time nl_genl_mcast.py is executed
-> from the same VM after drop_monitor_tests.sh, which loads the
-> drop_monitor module via dwdump, and does not unload it.
+> Advance the generation once a policy is unlinked by a delete, once after
+> all policies are unlinked by a flush, and after the replaced policy is
+> unlinked by an insert. xfrm_policy_delete also runs from the policy
+> timer, in softirq context, where the IPv6 bump, a walk of the FIB, would
+> run once for each expiring policy, so leave it to a work item, which
+> coalesces the expiries into one walk in process context. The IPv4 bump
+> is a plain atomic_inc, so order the unlink before it. Socket policies
+> only apply to their own socket and are left out.
 > 
-> Instead of skipping, try to unload drop_monitor first, and only skip if
-> NET_DM is still registered after that, e.g. when it is built-in or in
-> use. The subtest already unloads the module at the end.
-With this change, the test now unloads a drop_monitor module that was
-loaded by someone else, and does not load it again afterwards. This is
-fine on NIPA, but on a developer machine where drop_monitor was loaded on
-purpose, the test leaves the system in a different state. Would it be
-worth loading it again at the end when it was registered before the
-test? If not, maybe the commit log could say that this is acceptable.
+> Fixes: ee8372dd1989 ("xfrm: invalidate dst on policy insertion/deletion")
+> Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 
-Anyway, the fix LGTM:
-Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+[snip]
+
+> @@ -2365,6 +2387,16 @@ int xfrm_policy_delete(struct xfrm_policy *pol, int dir)
+>  
+>  	spin_lock_bh(&net->xfrm.xfrm_policy_lock);
+>  	pol = __xfrm_policy_unlink(pol, dir);
+> +	/* The policy timer calls this in softirq context, so leave the IPv6
+> +	 * FIB walk to process context, once for all the policies that expire
+> +	 * together. Socket policies only apply to their own socket.
+> +	 */
+> +	if (pol && dir < XFRM_POLICY_MAX) {
+> +		if (pol->family == AF_INET)
+> +			xfrm_policy_bump_rt_genid(net, AF_INET);
+> +		else
+> +			schedule_work(&net->xfrm.policy_genid_ipv6_work);
+> +	}
+With this, an IPv6 socket can still send in plaintext after the policy is
+removed, until the work runs. This also applies to a hard XFRM_MSG_POLEXPIRE,
+which goes through xfrm_policy_delete() too. The window is probably short, and
+the selftest tolerates it, but given the nature of the bug, I think the commit
+log should mention it.
 
 Regards,
 Nicolas
