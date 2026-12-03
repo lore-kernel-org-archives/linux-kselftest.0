@@ -1,54 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262098;
-	b=EDjl0cBm6eHO1pYxrhT/xwJcGBKvekm+IK7feppqdt9Ur3OuP4qCn5m3oIwmOclGCXkR
-	 7yw6IlLMwV0QwaEaPRNhBylBQZvRBvw7nRNOJSLeq0Bh8tN8asidUW5NiZIGZMf2vCK5J
-	 ySguDd8lmpDhMIpEPRl2FsMpxl/wirVHcBsCePqIu/GPoDkkXlFzLxfecV4Aca7kQHWGI
-	 SjI6EzeAersJAo7Crv1UTmPCLiTLQPTOY8whBRTekc0iIeFSEUqF8mLHqoIDFXuR5Bd21
-	 YCaeXSL76RsWXU7mhHbAD06gvl55gzjrdY7aOohtTJuo76+aX5XNXAOYScid/WJpF1Q==
+	t=1796262607;
+	b=dFxhFHr8FlIuCrstQbyerGXI6wTetEY/Z7XLlfqMQ3iiB/oK4CMEOvAx7pKodfUiBRZ5
+	 7jODUSktzi8bk0s48AgBODBCa19TNe9v/5e/2jB7EHjk6HB9Q5udCotup8tZO3gokpb/O
+	 IYOiz1612Q1GF6f7uK5EhWd9n/nMMOnlseptJE39JI/vfEnRED9wIGP1jXcLOF60dvr9M
+	 Feho1vFD5gbsAJvDaLnQPNu1NT76/7iZ2Yu6Tzlzvf3A6FeZ2YBu6fhVW6iL4wVBARU0Z
+	 +hPjYu/pATreTZB7wEy09EyYAjdcsuJ5JS7+jLoAy/KCYDvGZ2pYvqVcXjk24MfbT8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262098;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Do7x065K3k2EzpYxdCcUYFRH/wC647UoEnKc3Rx0fIM=;
-	b=LogReUwhaoNgQRFNQD9tHPBD0wn2vvoukZknu1MWvIHQyfImSCisZ00be6+pb7gl+Lnk
-	 jr2irzWrGIT5RFA4np4uVlUnN3W13MKFASFxmvYe0x1lBPOf7c4IUhBRoxtS+rX65S4Bn
-	 6snIflG5zGK8r760OHEOgxy4saLtJy9/PkKckZV+sweGcFuuqtcgdZ0AJd6PmRgC6CNdz
-	 ThJp06jUUH/qRhi8NMAC5QdKsOyq7eZFg26QfToKblMBBoAXyGdwzy+5x7beZU2EPXpEX
-	 JAcNOVI1GRbCaELNAzwaLEqQeARbn8MKJ9G1fDi7y4gs/p9Rpqlc/QEAiwa7vG9EuNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796262607;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=EDkdWzIx3zosRG2P7FuLTgoK28a3VNAc71/NzN0Cfpg=;
+	b=c4Pt2w79yqanrrOAGMwFWxHRZK8FKDPTW5Q/EQs1L1K4lrT4q3bL3yRZrgmdprIguS6C
+	 3/Xin4QEfT9Q9SrSW/a++LGZCfRNBFNNc7rXyvOr4qEnbdty0tscvyvjARSGI4oImUZC0
+	 X+fLHh4nxcWKICAGeNsmoZpvWPydTcFZs/lQfauOmfdwF9/p1xwn9mtW9y+AeItoDcK+9
+	 qLVOoHrJWDknlt2yZ1ygJcHaRBKKXy58jT7P9p803KGFrZ5BMyBkGg1d1XZ7SMHnL4pqK
+	 V+uY/dRMFcPIR+2D0QlQ4dIBOWQbjzvMOsFoE4LKDaLjZ/8dTgE4Fr4mJIWdcBH2koA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBKcn3zr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=muyZhw28;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DDDD606A32C;
-	Thu,  3 Dec 2026 01:41:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83FA6606A32D;
+	Thu,  3 Dec 2026 01:50:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBKcn3zr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77A7A1F00893;
-	Thu,  3 Dec 2026 01:41:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=muyZhw28
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 015601F000C1;
+	Thu,  3 Dec 2026 01:50:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796262098;
-	bh=Do7x065K3k2EzpYxdCcUYFRH/wC647UoEnKc3Rx0fIM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HBKcn3zrniEyD97xHJyM7mhxhTWXkR0E6/C6UTDwNyiBxmYWDEH8cgrOj2/566luT
-	 J2rufQvIuu4IIX1Wq/KPr/7lFvjoohGP/Xmde71rzEhZpe+7KGfgnQjLC6RVxkO0fo
-	 vyvsocF81b+DMr5BDyN6TCM2gHWWTHVIrHfy7YAhqvFIlmzahwtdQotCCXzKlAdGPh
-	 WaRjpn6mP4uGQoWPpIu/7WGJ3tYM2ejGRlxCdmXy1rcOmVcXFBQWvGxr9h2zZpP8cd
-	 HzhCBYl03QgUMGnZtrcIoEz6afUPSuvAiKPhbL7n2nkd/sXP1uBDRoVWdWD3m7CXD1
-	 hWfhfwwvRwArg==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Shuah Khan <shuah@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH] selftests/ftrace: Remove non-existent CONFIG_RESERVE_MEM from config
-Date: Thu, 03 Dec 2026 10:41:34 +0900
-Message-ID: <undine-1796262094608877590-8626bdcfbf6ed7e5@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <7f316b69-1910-4ec6-87df-0be4db05e362@linuxfoundation.org>
-References: <179547315291.329986.16935545207857031949.stgit@devnote2> <20261124091833.3c3d705d@gandalf.local.home> <7f316b69-1910-4ec6-87df-0be4db05e362@linuxfoundation.org>
+	s=k20260515; t=1796262607;
+	bh=EDkdWzIx3zosRG2P7FuLTgoK28a3VNAc71/NzN0Cfpg=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=muyZhw284YJQnb4PGyMUq8RhIsT1sX6Gc7LsR2vS3y7NoYuUrrZfeeeneNS3mTXVa
+	 tDelcWQnzIy1/Mxn+kLz+a1oL40pm14ietcZL5r7xged3xivKpO3eqnhFVJHY+j/M7
+	 JYe66cSYQuxVSzRfB1n0K6yz/Ldz4VPeqvZFKut7H0XR7wljwNoGcgS5FoWn4w60so
+	 5CqXBpR3Dc7MmpzJAqUne13DNaEHUtDS+PzXgtJdXLP7faZNyFcljaGMMbpZuNqx8n
+	 0sETdwfuRdkDXeVw7aTm1wmlXKobNqD2groY2cbGxhdTa9Ls5FLE8LmQ0KiQgo+9s5
+	 pMRd3hs4UTjHQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB9623808236;
+	Thu,  3 Dec 2026 01:50:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -58,43 +53,48 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH bpf-next v2 0/2] libbpf: Skip host /proc/kallsyms for
+ typeless
+ ksyms in gen_loader
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179626260575.2292292.3404980986586755279.git-patchwork-notify@kernel.org>
+Date: Thu, 03 Dec 2026 01:50:05 +0000
+References: <20261202212151.1288936-1-tweek@google.com>
+In-Reply-To: <20261202212151.1288936-1-tweek@google.com>
+To: =?utf-8?q?Thi=C3=A9baud_Weksteen_=3Ctweek=40google=2Ecom=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+ eddyz87@gmail.com, memxor@gmail.com, shuah@kernel.org, sidnayyar@google.com,
+ bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, martin.lau@linux.dev,
+ song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev
 
-On Wed, 2 Dec 2026 10:37:33 -0700, Shuah Khan <skhan@linuxfoundation.org> wrote:
-> On 11/24/26 07:18, Steven Rostedt wrote:
-> > On Tue, 24 Nov 2026 07:32:32 +0900
-> > "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
-> > 
-> >> From: Masami Hiramatsu <mhiramat@kernel.org>
-> >>
-> >> CONFIG_RESERVE_MEM does NEVER exist in Kconfig. The reserve_mem= boot
-> >> parameter and reserve_mem_find_by_name() are built unconditionally in
-> >> mm/memblock.c, and persistent ring buffer instances via trace_instance=
-> >> do not require a separate Kconfig option either.
-> >>
-> >> Remove the non-existent CONFIG_RESERVE_MEM=y entry from the ftrace
-> >> selftest config fragment and the boottime test README.
-> >>
-> >> Fixes: e666e6528359 ("selftests/ftrace: Add generic boot tracing test framework")
-> >> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-> > 
-> > Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
-> > 
-> Masami, are you taking this through your tree or do you want me to
-> pick this up?
+Hello:
 
-Hi Shuah,
+This series was applied to bpf/bpf-next.git (master)
+by Alexei Starovoitov <ast@kernel.org>:
 
-Can you pick this to your tree?
-
-Thansk,
-
+On Thu,  3 Dec 2026 08:21:49 +1100 you wrote:
+> When generating a light skeleton / loader program via
+> bpf_object__gen_loader(), libbpf is supposed to defer kernel symbol
+> resolution to the target kernel at load time rather than consulting the
+> build host. Typed ksyms and kfuncs already short-circuit on
+> obj->gen_loader in bpf_object__resolve_ksyms_btf_id(), but
+> bpf_object__resolve_externs() still reads the build host's
+> /proc/kallsyms for typeless ksyms.
 > 
-> thanks,
-> -- Shuah
-> 
->
+> [...]
 
+Here is the summary with links:
+  - [bpf-next,v2,1/2] libbpf: Skip reading /proc/kallsyms for typeless ksyms in gen_loader
+    https://git.kernel.org/bpf/bpf-next/c/27e9c99f6fef
+  - [bpf-next,v2,2/2] selftests/bpf: Test missing strong typeless ksym in light skeleton
+    https://git.kernel.org/bpf/bpf-next/c/e4e3d66b5e5d
+
+You are awesome, thank you!
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
