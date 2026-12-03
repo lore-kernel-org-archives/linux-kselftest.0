@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270384;
-	b=0v9XEGwSQZ2Xcfy0dqw3nKoDbpH805iglan0o59GhU8FU3ondmPnBQZi//O+W+9+9bkD
-	 r68X4uYyYoWGKSbWBUnENXDjU8wutRp45lOEZwWNfmbCZ7pGz5D/TBtaGFOCOkxwuzD4L
-	 yVbJtwJIi7uJcn+50ZrYug95TojjtDAprSrBVD5hJdwUVrdO3j/P87WAeoHL9/9cdNIaU
-	 wylI9KlG6COcSNEqm1bjmf88JZEQg8SjEmI0Xf+MILyVXrReM2j4ngUcTnXKR6ZbbCg/B
-	 pRVjY0wByFIaeHdW5w0FzFM733dZANc2k//XnrdcJwMB+7BlZOZHDOPPrFSZKkOkNYQ==
+	t=1796272399;
+	b=qhtwbSRir66oFDozlfmEeXCoDueHfzlv4vYFQlOHtgNue/goVaFqFGKgfJYgcQr2f5Oy
+	 TjhXoo92ZWQPREKn7V0G+ayU2VzHKc7MbZTrtDOGerQfDxOG3kbiRhoGq00sh3v0gzJmt
+	 XrDpcIulrjpZlWlRWLlsnS11sqF8/s8uh7FKMOIgFRtEn6FilQsDGJFeN5PtAW98HLwce
+	 evZ7o7bQdi5pGyOUQoYRLsEqe9PwYTb15n3NymA2uyrogFSLfWWL027i91GK3MZCAoshc
+	 d6deCUbhi4E1A5n3KOj7a2HY0Bmy417g18ci6y6jTOzGkI9WGylbvwY0QswdihxE/hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270384;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796272399;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=MJiLN/tC85uwK5U1vQAq6lJKIGyArUnR6Zu9z55tAiA=;
-	b=41NemrO9kDZJ+qTu6/ZybcBAxW4ENqtLzkSxW3BzbWAlkmSybCgqTJAfnB0YMRBTb899
-	 WOZ39VoIUYZER5wRoWxl0XNilUOKj5FLxzKwfc9tB8TjNfCqc6cSI3VbAai2aL9PP/GFp
-	 W/opZFlfZog5hpmXW09SnSALcjBKhVosE4xX1yoPoZDUM7g1V3PoOb+5NVdGoOGfWsXTQ
-	 pl9SaYXQogV8WGF8+EnabchCSQIKJcjuPwDZLFALUEfmIfbyTwXl3F0kXzEFm/TcVWgM9
-	 9XqqrdBkuTeAmdUE/qIF9aF8pg0cQFcYQJ5BAg1uwEqlO/cqQWrQ+VZskpEdCs5Zjww==
+	bh=wBd5XV692QrIaucyNkr374vVKSMY4QotocoNJOftSmc=;
+	b=sVnZxt9YX6c82s+AMst3R9iSOchRk2ki47aP4y5z18zbEjBS5EvsgUH+ELF0OevjvNr6
+	 vUZaiCqunbCBfzt9txMqa77NIh6IW9Hf1p0XU9xKFnOhmj7K8tYAPpn9UBh6eF3mXSdIx
+	 p6GWKNeqynxTIUeXr3tU3QNHjVVURbsG+e0TERHjOKMjO/IQgM15fDL5Fx3LQCC395rHr
+	 U7iICEyLhcFwwgpgyIsWx69jHji/4Q0ReSlmJoc34DHvlx+wilHcMq9M/EyVy2JlaZmdf
+	 cfV6WEHGrKmHg+fhpkDpqBJMvO2Jx2sl5HXyEr/tzLlIJ84YH85F3TVXbmVLwlkHvwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwguwIi4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Crm7diFW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 223BF606A339;
-	Thu,  3 Dec 2026 03:59:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33CF606A33F;
+	Thu,  3 Dec 2026 04:33:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwguwIi4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4EA31F000C1;
-	Thu,  3 Dec 2026 03:59:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Crm7diFW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC2E61F000C1;
+	Thu,  3 Dec 2026 04:33:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796270383;
-	bh=MJiLN/tC85uwK5U1vQAq6lJKIGyArUnR6Zu9z55tAiA=;
+	s=k20260515; t=1796272398;
+	bh=wBd5XV692QrIaucyNkr374vVKSMY4QotocoNJOftSmc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fwguwIi4CXAO1BYtINMj/M92dcCt/3B4ehsDH0E/r8sHVRFPj9O6KsMEBXH3+KSyk
-	 S8acxj9KYpEW/CAH5AdwbO+vsgJQZKL6MgujRTztjy0kFYOOkjWJ/CJLB+mOOV21Xf
-	 RSpPp1t7qyEoXcljOaJQWN/korVI8OOnaoJX1FxwiOAHrpTt1F8W7AlYhhVG8u1l8b
-	 /g0jRdJ7TvtGx1AET6zWPox6FkMNjD84C1z5znN/j/zE/LBZjs2CPZi8P1QnNBTXMR
-	 ju67HlbHc2Ai4zIluYjTa7DYHKI+R9fEjPZE4L2lWtoQfzib4rK1bxnaW0Wxq+ak6V
-	 EkMz5YlNqEa5w==
-Subject: Re: [PATCH net-next v7 5/5] selftests: net: add a test for ip6gretap
- and ip6erspan with VLAN tags
+	b=Crm7diFW4MMm6b+xbdmwCLnwMpsSRs9XO0uBX2CbwBDGF5vaNNd+kvc3L+965DckZ
+	 wz55TCqLdQsmYfszrAlI7w8r0R2FbzCdGlGFWedkVrr49tewO2cRaRrQR+O5oilWXh
+	 aZEN/8EFolorVHUOme/wWgTE8yxVqc9Qn1O5gGHAXnx9JUpbc9N5ddKh67WmEEdHTf
+	 8nImaO3xGT/x9eUS0w6LdoMjYfZT33tR0+ReZsFrOrQhYl/r1a2Wv0h/1NhV5L2MyH
+	 YHbmLPjUoidZyqfex9b27XoD1OYyr0YmfIBTGULMyOwlxZV/LSEomSOv1NxJVRRxtP
+	 +bZZAqv7YKNlw==
+Subject:
+ Re: [PATCH net-next v6 04/12] amt: send the Membership Query over IPv6
 From: netdev-bot+sashiko@kernel.org
-To: littlesmilingcloud@gmail.com
-Cc: netdev@vger.kernel.org, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, davem@davemloft.net, horms@kernel.org, dsahern@kernel.org,
- willemb@google.com, idosch@nvidia.com, fw@strlen.de, u9012063@gmail.com,
- mvohra@vmware.com, matthias.may@westermo.com, mazin@getstate.dev,
- shuah@kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 03:59:42 +0000
-Message-ID: <179627038245.3146.4048768052055131695@kernel.org>
-In-Reply-To: <20261201005941.1536429-6-littlesmilingcloud@gmail.com>
-References: <20261201005941.1536429-6-littlesmilingcloud@gmail.com>
-X-sashiko-severity: Medium
+To: omar@blockcast.net
+Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, willemb@google.com, dsahern@kernel.org,
+ idosch@nvidia.com
+Date: Thu, 03 Dec 2026 04:33:17 +0000
+Message-ID: <179627239740.3146.11347377511518606801@kernel.org>
+In-Reply-To: <20261202043200.286260-5-omar@blockcast.net>
+References: <20261202043200.286260-5-omar@blockcast.net>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -67,134 +66,94 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In tools/testing/selftests/net/ip6_gre_vlan_inherit.sh,
-  setup() and tunnel_create() ignore the exit status of every command…
+- [Low] amt_udp_xmit() in drivers/net/amt.c takes a `dscp_t dscp`
+  argument, but only the IPv4 branch uses it (`fl4.flowi4_dscp = dscp;`,…
 
 --
 
-selftests: net: add a test for ip6gretap and ip6erspan with VLAN tags
+amt: send the Membership Query over IPv6
 
-This adds ip6_gre_vlan_inherit.sh. It sends IPv4 and IPv6 packets with a
-given TTL and TOS through ip6gretap and ip6erspan, with and without a VLAN
-device on top of the tunnel. On the receiving side, tc flower and u32
-check the inherited outer hop limit, traffic class and ERSPAN COS.
+This commit moves the route lookup and transmit step of
+amt_send_membership_query() into a new helper, amt_udp_xmit(). The helper
+sends over IPv4 or IPv6 depending on the device's outer family.
+amt_send_igmp_gq() and amt_send_mld_gq() now take the gateway endpoint as a
+union amt_addr.
 
-> diff --git a/tools/testing/selftests/net/ip6_gre_vlan_inherit.sh b/tools/testing/selftests/net/ip6_gre_vlan_inherit.sh
-> new file mode 100755
-> index 0000000000000..94aed82e9441c
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/ip6_gre_vlan_inherit.sh
-
-[ ... ]
-
-> +setup()
-> +{
-> +	setup_ns ns1 ns2 || exit "$ksft_skip"
-> +
-> +	ip -n "$ns1" link add veth1 type veth peer name veth2 netns "$ns2"
+> diff --git a/drivers/net/amt.c b/drivers/net/amt.c
+> index bfdce6897f7cd..1f4914a635f48 100644
+> --- a/drivers/net/amt.c
+> +++ b/drivers/net/amt.c
 
 [ ... ]
 
-> +	tc -n "$ns2" qdisc add dev veth2 clsact
-> +	# Encapsulated packets with the inherited hop limit and traffic class.
-> +	# flower reads a numeric ip_proto as hexadecimal: 0x2f is GRE.
-> +	tc -n "$ns2" filter add dev veth2 ingress pref 1 handle 101 \
-> +		protocol ipv6 flower ip_proto 0x2f \
-> +		ip_ttl "$TTL" ip_tos "$TOS" \
-> +		action continue
-> +	# ERSPAN packets with the expected COS.
-> +	# shellcheck disable=SC2086 # COS_MATCH is a value and a mask
-> +	tc -n "$ns2" filter add dev veth2 ingress pref 2 \
-> +		protocol ipv6 u32 \
-> +		match u8 47 0xff at 6 \
-> +		match u8 $COS_MATCH at "$COS_OFF" \
-> +		action pass
-> +}
-> +
-> +tunnel_create()
+> @@ -1232,6 +1237,63 @@ static void amt_req_work(struct work_struct *work)
+>  				 msecs_to_jiffies(100));
+>  }
+>  
+> +/* Route and send an AMT message to @daddr over the device's family. Over
+> + * IPv6 @dst may hold the route already looked up; it is consumed.
+> + */
+> +static int amt_udp_xmit(struct amt_dev *amt, struct sock *sk,
+> +			struct sk_buff *skb, const union amt_addr *daddr,
+> +			__be16 sport, __be16 dport, dscp_t dscp)
 > +{
-> +	local kind=$1; shift
-> +	local -a args
+> +	struct rtable *rt;
+> +	struct flowi4 fl4;
 > +
-> +	case "$kind" in
-> +	ip6gretap)
-> +		args=(type ip6gretap);;
-> +	ip6gretap_key)
-> +		args=(type ip6gretap key 1);;
-> +	ip6erspan_v1)
-> +		args=(type ip6erspan seq key 1 erspan_ver 1 erspan 1);;
-> +	ip6erspan_v2)
-> +		args=(type ip6erspan seq key 1 erspan_ver 2
-> +		      erspan_dir ingress erspan_hwid 1);;
-> +	esac
+> +	if (amt_v6(amt)) {
+> +		struct dst_entry *dst;
 > +
-> +	ip -n "$ns1" link add tun "${args[@]}" \
-> +		local 2001:db8:1::1 remote 2001:db8:1::2 \
-> +		tclass inherit hoplimit inherit encaplimit none
+> +		dst = amt_route6(amt, sk, &amt->local_ipv6, &daddr->ip6,
+> +				 sport, dport);
 
-[Severity: Medium]
-What happens here if the tunnel cannot be created? The exit status of
-this ip link add is not checked. The same is true of the clsact qdisc and
-the flower and u32 filters in setup(), and of the VLAN, address and
-neighbour commands below. The case statement above also has no default
-branch. setup_ns is the only step whose failure is handled.
+[ ... ]
 
-These steps can fail when CONFIG_IPV6_GRE is not built, when iproute2
-does not know erspan_dir, erspan_hwid or encaplimit none, or when
-cls_flower, cls_u32, act_gact or sch_ingress is missing.
+> +	memset(&fl4, 0, sizeof(struct flowi4));
+> +	fl4.flowi4_oif         = amt->stream_dev->ifindex;
+> +	fl4.daddr              = daddr->ip4;
+> +	fl4.saddr              = amt->local_ip;
+> +	fl4.flowi4_dscp        = dscp;
 
-In those cases test_kind() still goes on into send_and_check(). The
-counters never increase, so each busywait in send_and_check() runs for the
-full BUSYWAIT_TIMEOUT of 20 s. It does not sleep between polls, so it keeps
-forking tc and jq the whole time:
+[Severity: Low]
+Is it intended that amt_udp_xmit() ignores its dscp argument over IPv6?
 
-tools/testing/selftests/net/lib.sh:busywait() {
-	local timeout_ms=$1; shift
+Only the IPv4 branch uses dscp. The IPv6 branch calls amt_route6() without
+it, and amt_route6() always routes on AMT_TOS:
 
-	loopy_wait : "$timeout_ms" "$@"
+drivers/net/amt.c:amt_route6() {
+    ...
+	/* Route on AMT_TOS too, for a policy rule that matches the DSCP. */
+	fl6.flowlabel		= ip6_make_flowinfo(AMT_TOS, 0);
+    ...
 }
 
-Would this give up to 24 FAIL lines saying "outer hop limit and traffic
-class not inherited" or "COS not taken from the inner header"? That would
-be about 8 minutes of busy-spinning and a non-zero exit, where a skip is
-expected.
+In this commit the only caller is amt_send_membership_query(). It passes
+inet_dsfield_to_dscp(AMT_TOS), so both families route the same way for now.
 
-Could these setup steps be checked so that the test exits with $ksft_skip,
-as it already does when setup_ns fails?
+The commit message says the Multicast Data and Membership Update will go
+through this helper later. Later in the series, amt_send_multicast_data()
+calls:
 
-> +	ip -n "$ns1" link add link tun name tun.10 type vlan id 10
-> +	ip -n "$ns1" link set dev tun up
-> +	ip -n "$ns1" link set dev tun.10 up
+    amt_udp_xmit(..., tunnel->source_port, 0, dst)
 
-[ ... ]
+Over IPv4, Multicast Data is routed with DSCP 0, as it was before the
+series. Over IPv6, the dst comes from amt_route6() with AMT_TOS, and the 0
+is ignored.
 
-> +	RET=0
-> +	busywait "$BUSYWAIT_TIMEOUT" until_counter_is \
-> +		">= $((inherit + COUNT))" inherit_count > /dev/null
-> +	check_err $? "outer hop limit and traffic class not inherited"
-> +	log_test "$kind: $what, hop limit and traffic class"
-> +
-> +	[[ "$kind" == ip6erspan* ]] || return 0
-> +
-> +	RET=0
-> +	busywait "$BUSYWAIT_TIMEOUT" until_counter_is \
-> +		">= $((cos + COUNT))" cos_count > /dev/null
-> +	check_err $? "COS not taken from the inner header"
-> +	log_test "$kind: $what, ERSPAN COS"
-> +}
+A DSCP-keyed policy rule (ip rule ... dsfield) would then match IPv6
+Multicast Data but not IPv4 Multicast Data, even though both carry AMT_TOS
+on the wire.
+
+Could the IPv6 path pass dscp through to amt_route6(), or could the
+parameter be dropped so that both families route the same way?
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201005941.1536429-1-littlesmilingcloud%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202043200.286260-1-omar%40blockcast.net
