@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318130;
-	b=xRYZFyp6u2v2QOiYu6nRB8ydsE/2nfpVFRgn2r/Iq2RONeV16j2QcS0gSoCAz5gIuW66
-	 GA1pn1CnfIUCPoySyfn3sPOrEBAvMeTBnadJavquqGjFOAcdEREmmKSq72qd3q0xc1DpL
-	 HR1ISflXLA41VzzCY03xC/Hm/guzmPSkKkqxV9F2awhwbWnBz5g1DpFjYPp5Zt41XLKjK
-	 rZsK2u0RCq05AzeJv5BqcYbfG2ECT1fv4Mv/UDe5brTCm49GEDksqW+JyY1AkeUaei2Py
-	 Mn1u00AQFBajmjedkPK1GI+JS5FBHKobV9r0rr0SasoV9Jv0+4QNZLsEjU6f6ddi6vQ==
+	t=1796318139;
+	b=TpVlj2X6uluRIJSYKL+NolLmoFzArQmE6rD15zb9jdVE5mQbB2KByCttYLcwvItYd0rp
+	 c3mlgvPfJXZdbWR4lTQFFIg+qP/RE0py9ffGn3qRsj6jHc8snMW1MuuMblzFzpX7SdAaS
+	 qq1jK/Q0ahu88p/dLsYbE563Nn6zToKI3G8M3Ik8PrDkcG474/kbuimwfFuKPAf49zNKk
+	 PlRnBeWHTeWOUiSBSCd6ZDFxQ1MAvMDlE5na3Dd9uFuorXxo0+YiZ30OdJxXjfiFKIy2b
+	 zw6+aE0irOy62vd3Nwip0e0BfV51wMzcs5JyLbVmmIqjhjK8cl16AcEWquXWsHX2xyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318130;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318139;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=M92Dcq3rQIhCrRQbkiPTNprexy2yL4GhqPxg6eYxiM4=;
-	b=fulYuGiemQeTAll4hYiczThYOJ8i59Bnk2jtq6meNk2tQAJA3ZlSvYFy9pCm1MCuu1Yn
-	 Pl4VczD+YKSEIyx6SZGljEXDP5dPP0/eIH3GOLVrkYPeWmeLydEtR6Lzj6fw0QyixpIcM
-	 EWKus0+5blWv9H5rr3ZeteXYAOi3rbbOH33nxe+D7wMuJ3zz8cmT2w85cdz9UFjAUKOZF
-	 iM8NcgROeyxYhTH5+i7/Vx5YJZAzhmwV2BjdPqV6Ao6tQl+re7Dzbq+mV8c7Tdf1yADIt
-	 C0b9n3jXkILe87otKzowsFx7vDQrX9iR5qrAh1/3vVlARvPjS9jTOSuQTbjtfKHnpBA==
+	bh=Q+Q/nu2uw2ms0oOiZUeD4KfaNAj0b1YISAS62drZMRo=;
+	b=TGpu4zKaS2jpMzK9xp3Ii0wqcyobJPz/LpuKKoA1il3C1nLenRS7UD1L4n5XUzzca1qG
+	 fchoELHfNRHZMkqWBwhEwTbgd7qx+3uoqCFo3Yz72wlEeeyRR1nSQAaqeJiNiJ3fDcRrB
+	 4TC91kaOuYT5VIbSQnLVmhnohE/H4FhaBWu5u3JSr4nbWrDLoaWYb2mfJW6xizb3npa/q
+	 7bZzVWP3Dm6UqR2FmQi/7s+65QBr/yfFkcY0ygtiEPNnC6gv+qAgKHIdQGGFhjwjRPPzS
+	 0XS5utxW209C0+6bnNB0a+IwOUGBu1Ms4RqfCBq4AH0ETcpAOHgKoMdX2Cf6h+HN0zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V21LobJE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvdqWo8+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE2E606A339;
-	Thu,  3 Dec 2026 17:15:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DEFB606A688;
+	Thu,  3 Dec 2026 17:15:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V21LobJE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 953891F00919;
-	Thu,  3 Dec 2026 17:15:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvdqWo8+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E5A41F0093B;
+	Thu,  3 Dec 2026 17:15:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796318129;
-	bh=M92Dcq3rQIhCrRQbkiPTNprexy2yL4GhqPxg6eYxiM4=;
+	s=k20260515; t=1796318138;
+	bh=Q+Q/nu2uw2ms0oOiZUeD4KfaNAj0b1YISAS62drZMRo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=V21LobJEeRJ3Dy5FO5+zQz8ezEh5VGOqyBfyX7OZiaOTAZv80WSZWu3vvfgje54w8
-	 r552bg5KuWozJvTpDR8q8i1BL6jAICoKhzCRmJ190QXAVoM5kjgikErv6D5QUIoR2L
-	 FrEmBipgD6iVpdEaUWZ43hLpaF1jDXvBgSIXa7ywleIO3bg/gbKzOSqU/vHD8n9IKF
-	 MfRZJhX9vjv0jA0rCN65XKvxUD5JFaElurIjT9oB6JtESbykDcxe3XraV3vSRvOhwA
-	 532altlSdiDwTXoDo2SRNnQfkLJ93M6iU8o47GWq6dFx4PJRJURGOd1/WPRWPZhmMA
-	 teZ0B2I+pD7AA==
+	b=AvdqWo8+5gyjtC7XYwNSiuByF/WmeahC/m5ePn/HgpVMKvqeFZwAFAMJXtmzeOrYa
+	 /6FpBoHGR1OjyQdedHmFELrZlg2g0eJoYMqXDy33KoxMR7102EVvK7siYHKR6IyOWT
+	 SU71xViw9uj8HT7cN8oFSWDnWWKjVgrUfXUxI8VS0zveOHlwb9Kyy1pETea0SEii6N
+	 wVStt/2m/OymTpH35cDxuOBY++/w5/9QDy6AyWiAvIhedG0Xi8GFRsYpSl2FuwVNR3
+	 JgXU9ikmE61w7qe9W6HG0iOY/WIrfpjlypg9hyTm1obq2yVWKcIUzWWPUmEvx+fRlq
+	 ExcPE237kieYQ==
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Date: Thu, 03 Dec 2026 19:15:21 +0200
-Subject: [PATCH v2 1/4] userfaultfd: write-lock the VMA before clearing its
- uffd state
+Date: Thu, 03 Dec 2026 19:15:24 +0200
+Subject: [PATCH v2 4/4] selftests/mm: free the test context when
+ uffd_test_ctx_init() fails
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-fixes-uffd-sashiko-v2-1-308ce557a7b6@kernel.org>
+Message-Id: <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
 References: <20261203-fixes-uffd-sashiko-v2-0-308ce557a7b6@kernel.org>
 In-Reply-To: <20261203-fixes-uffd-sashiko-v2-0-308ce557a7b6@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -66,67 +66,99 @@ Cc: Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
  Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.16.1-dev
 
-UFFDIO_COPY and other uffd operations run under the per-VMA lock. They
-check that the VMA is registered with a userfaultfd, but not that it is
-registered with the userfaultfd that issued the operation.
+uffd_test_ctx_init() returns on errors without unmapping the test areas
+it has already allocated, and userfaultfd_open() leaves the userfaultfd
+open when UFFDIO_API fails. uffd-unit-tests then skips the test and goes
+on to the next one in the same process, so everything allocated for the
+failed test stays around until the end of the run.
 
-When a userfaultfd is closed, userfaultfd_release_all() clears the uffd
-state of its VMAs without write-locking them. Another userfaultfd of the
-same mm can then install a write-protected PTE in a part of the VMA that
-userfaultfd_clear_ptes() has already walked. The PTE keeps its uffd bit
-after the VMA is unregistered, and a later write fault makes it writable
-with the uffd bit still set.
+For hugetlb, the leaked areas keep their huge pages reserved, and the
+following hugetlb tests can fail to allocate their areas and get skipped
+with a misleading "memory allocation failed".
 
-  close(uffd1)                        UFFDIO_COPY(uffd2, MODE_WP)
-
-  userfaultfd_release_all()
-    mmap_write_lock()
-    userfaultfd_clear_vma()
-      userfaultfd_clear_ptes()
-        change_protection()
-          // walks past addr
-                                      lock_vma_under_rcu()
-                                      validate_dst_vma()
-                                      // installs PTE with the uffd bit
-                                      // at addr
-                                      vma_end_read()
-      userfaultfd_reset_ctx()
-        vma_start_write()
-    mmap_write_unlock()
-
-  write fault at addr
-    do_wp_page()
-      // the PTE becomes writable with the uffd bit set
-
-UFFDIO_UNREGISTER is not affected since
-commit 35f7ecd55ce7 ("mm/userfaultfd: write-lock the VMA before waking
-waiters when unregistering").
-
-Write-lock the VMA in userfaultfd_clear_ptes() before walking it.
+Unmap the areas allocated so far when uffd_test_ctx_init() fails and
+close the userfaultfd when userfaultfd_open() fails.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-5cddfd13-146a-47fc-97f8-feca4b2339b4
-Fixes: c88033efe9a3 ("mm/userfaultfd: reset ptes when close() for wr-protected ones")
-Reviewed-by: Suren Baghdasaryan <surenb@google.com>
+Closes: https://sashiko.dev/bug/linux-3a91f55a-ede8-4950-bbda-cd0b03f9076a
+Fixes: 1c8d39fa7b63 ("selftests/mm: call uffd_test_ctx_clear at the end of the test")
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/userfaultfd.c | 3 +++
- 1 file changed, 3 insertions(+)
+ tools/testing/selftests/mm/uffd-common.c | 27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
 
-diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
-index 65f7399e79b65..772adff8883d3 100644
---- a/mm/userfaultfd.c
-+++ b/mm/userfaultfd.c
-@@ -2216,6 +2216,9 @@ static void userfaultfd_clear_ptes(struct vm_area_struct *vma,
- 	if (!userfaultfd_protected(vma))
- 		return;
+diff --git a/tools/testing/selftests/mm/uffd-common.c b/tools/testing/selftests/mm/uffd-common.c
+index a76851aced4d0..82af2b2964b23 100644
+--- a/tools/testing/selftests/mm/uffd-common.c
++++ b/tools/testing/selftests/mm/uffd-common.c
+@@ -269,12 +269,17 @@ int userfaultfd_open(uffd_global_test_opts_t *gopts, uint64_t *features)
+ 	uffdio_api.features = *features;
+ 	if (ioctl(gopts->uffd, UFFDIO_API, &uffdio_api))
+ 		/* Probably lack of CAP_PTRACE? */
+-		return -1;
++		goto err_close;
+ 	if (uffdio_api.api != UFFD_API)
+ 		err("UFFDIO_API error: %" PRIu64, (uint64_t)uffdio_api.api);
  
-+	/* keep uffd operations under the per-VMA lock away from the walk */
-+	vma_start_write(vma);
+ 	*features = uffdio_api.features;
+ 	return 0;
 +
- 	if (userfaultfd_wp(vma))
- 		mm_cp_flags |= MM_CP_UFFD_WP_RESOLVE;
- 	if (userfaultfd_rwp(vma))
++err_close:
++	close(gopts->uffd);
++	gopts->uffd = -1;
++	return -1;
+ }
+ 
+ static inline void munmap_area(uffd_global_test_opts_t *gopts, void **area)
+@@ -333,24 +338,30 @@ int uffd_test_ctx_init(uffd_global_test_opts_t *gopts, uint64_t features, const
+ 	}
+ 
+ 	ret = uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_src, true);
+-	ret |= uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_dst, false);
+ 	if (ret) {
+ 		if (errmsg)
+ 			*errmsg = "memory allocation failed";
+ 		return ret;
+ 	}
+ 
++	ret = uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_dst, false);
++	if (ret) {
++		if (errmsg)
++			*errmsg = "memory allocation failed";
++		goto err_unmap_src;
++	}
++
+ 	if (uffd_test_case_ops && uffd_test_case_ops->post_alloc) {
+ 		ret = uffd_test_case_ops->post_alloc(gopts, errmsg);
+ 		if (ret)
+-			return ret;
++			goto err_unmap_dst;
+ 	}
+ 
+ 	ret = userfaultfd_open(gopts, &features);
+ 	if (ret) {
+ 		if (errmsg)
+ 			*errmsg = "possible lack of privilege";
+-		return ret;
++		goto err_unmap_dst;
+ 	}
+ 
+ 	gopts->count_verify = malloc(gopts->nr_pages * sizeof(unsigned long long));
+@@ -399,6 +410,14 @@ int uffd_test_ctx_init(uffd_global_test_opts_t *gopts, uint64_t features, const
+ 			err("pipe");
+ 
+ 	return 0;
++
++err_unmap_dst:
++	munmap_area(gopts, (void **)&gopts->area_dst);
++	munmap_area(gopts, (void **)&gopts->area_dst_alias);
++err_unmap_src:
++	munmap_area(gopts, (void **)&gopts->area_src);
++	munmap_area(gopts, (void **)&gopts->area_src_alias);
++	return ret;
+ }
+ 
+ void wp_range(int ufd, __u64 start, __u64 len, bool wp)
 
 -- 
 2.53.0
