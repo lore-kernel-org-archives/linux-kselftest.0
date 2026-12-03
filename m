@@ -1,111 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796341739;
-	b=hGvmmXErZ7MyDsTxvScOQIiV/DgU7ckQ13Ow3StmgGv1OhdQPj+e0bz8str1gONbUGx1
-	 HTkGLwmh7M0idZrpceTD9OQpVqCQGKQLiF3Ynce+ieCVZLaXoQes8sPehm+I+dSvX6i/y
-	 VIXU+rNq8ck2CilVZjwPONtPZPyl6RdnXqSVn8lb72lvh2gvc/hHmgJRdwkmJAVUqPueV
-	 x9oy9k08WJLZDGmo+8kJi07jdDTIahLmrRwxbOmlI1nzX7dO1nyFDQumhHSOlPa7+YIjJ
-	 LnooZrXog3bw6CdjgAr/7jnJ5ZAWP3RmBpoDB9vv6XEZrTatWQVIWHHor0y1hKS7xQA==
+	t=1796341789;
+	b=P3/zAbDD6Zfvs8Pe85V25KYvIaaqCmgxMZtRdhsJYBvr8PC4s9V32UNcV1V2FWJdRSQO
+	 w5qonD4lXe9Xrgrfud9iYLc4WGZKaizoSAXgqQhYNvoXM5/2Akyq/NztwbnK154W4AN3k
+	 /BLaxUBDvS+Z+VScue0Hu703PYsMBfmpMhjPC3TJSek40JGGUBKKjMP/8XbSABdZDgmq4
+	 Uqg8soVzmexIlvoHQoJh8N+xbgX/UrXS4dM4nfoY2k5hnLQlxaZdj/Ubo4rIn8eUT7o9q
+	 NvLAwHA/Q0frfrFr7IT4uxsJaHixveDrXFWBPzASownXwMFEulrc6dcv9wwXA5TqGuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796341739;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sBZmXi4STG0UHkk8eGGsdZL2PgheAEOzGnkZQOhQJYI=;
-	b=42XS8ZKV4/XuldYvlGy1CwcqUbbruweKARdz29s3zTyAqCE2/5xcLgztpJCylVGsNb7D
-	 jXX75QO2qLH62uA0zoEl48dYM4AXJdSPMvimqIHyYI/yoealsaqv0dR1ygecdAzNFVlTy
-	 WRqf1g3BGExJDIZmxQpIMklVf3l7u9gGVm3ExDNtUCNgFTn6whs+556rxRnhgnwCf2oTD
-	 axA+daioGeCwutPuLqFfY3eJw6QVmw5xA4Rt1OnL6U3AtBGgR9MrVQRfosXqeZ8AObo6R
-	 8XN+9ae4J2SvPxeosdO/pK1IVzwOoTBU6s7n4y3WXubK95FF6SXVjKN6iwG62Qx03pA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796341789;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=gCBpH6bgkGV5pN0yDNpv0O8yreYUCmGTbo+a5PaYVr8=;
+	b=HGHUospkELAGmRPc9r6iq6kFo8LfHxmli37iQCD8GbjCFs+DXBq4r2pzM885M66NBoZW
+	 Wj6hnD2dZdM3M7Yh8idmKrzNaBUC76LRGYRG/reKkNMFzJL/6cqVqtBfT9AmDNJPze7tb
+	 +vG1fhGH9R4BoolYRYPHAS4hs/GNIu6eBiWiqXFsSlpH4+e87Gd1gDdy01RFG3zUljtlX
+	 TZkg4O+zDKgoRSI+ZXwDHp1Cq17yP6iC7vuK5Jv9eQcrJ2DvoHFny/l+MfevJcWY+G+nN
+	 ZXNyQkz7tNY+uGd3qnPo0uuUlb4N26Gqu6paxBDgEonjNsTFbvfPfc/igBfnI/4WFqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=everpuredata.com;
-	spf=pass smtp.mailfrom=everpuredata.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=OQWmOoiI;
-	arc=none smtp.remote-ip=209.85.128.97
-Received: from mail-wm1-f97.google.com (mail-wm1-f97.google.com [209.85.128.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=reusswig.codes;
+	spf=pass smtp.mailfrom=reusswig.codes;
+	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=UW37pGcY;
+	arc=none smtp.remote-ip=185.70.43.170
+Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF19B606A692
-	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 23:48:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF19B606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B55606A32D;
+	Thu,  3 Dec 2026 23:49:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01B55606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=OQWmOoiI
-Received: by mail-wm1-f97.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso2659645e9.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 15:48:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1796341735; x=1796946535; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sBZmXi4STG0UHkk8eGGsdZL2PgheAEOzGnkZQOhQJYI=;
-        b=OQWmOoiIK3J5RYq4eb6W50Xx4QLYCwHpOkKp/THnEb8zlTaFaZWkeIQ1nI58JW7XCr
-         2bw00o1k2VR5pERwp1OOjedKr1wA38aSI0LWXSyOtTk5CVvqWjrLW1EbPEi6sizFzfLP
-         MBbk+qnzx4Jl54AqQr7370gi9rTzoEv2tzKsb9WA+SF5itpoMpwQq79mbijWkFVTxoOI
-         381QNKw4CKDv5yLQS8fJpLVRb3kwXUa7jAlSniaDlM/NUaYTTc4cV2XdE5oSbihrUXla
-         FsQKnRv/XFumbD7MNgUNGPjdpCN4hXFBkOEpobB85bBNVBtcExaCvFvA1IuYImSDxKvw
-         c+3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796341735; x=1796946535;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sBZmXi4STG0UHkk8eGGsdZL2PgheAEOzGnkZQOhQJYI=;
-        b=QU90RGnBpQCJLb/i3AObj9FtfVTKdvXqE80IfSOhIlcRIqwceXgv6qr9yS/ADZNpda
-         L+I9y6y2ul55jzvrlAsnmb/ML40EsWP53FJz2gO35qs2nE2BVv3MhTHqAZWCeIgWa6nd
-         yrCm+/pveulvor2KPkQJmn6lPDWYyxhfXBBwokmx4lMX9GnelzMDKJkBLCjunhb2uBgn
-         3Og3R0ufXpz9+yettgTNv41Gg68n0kSsRwpkDA/Cmug8f3Xd0Ra4X6JAp5Yn/0/2zpUS
-         t4QWk8nEe0dHF7tkFJzmWzxfD5Wf+IWF6nivPjIm6IhkqOx6NH9edy6n8TSbvhA+vcqM
-         DEwQ==
-X-Forwarded-Encrypted: i=1; AL+hErGA6hjIEOZDc23293+yEvHuFoxX4QVlP7jhytDmp2A93FmeKqd2RI7aU0whykfZZgfEM8yzNlIGIgbPeyWUluw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8moo6HGuanlH+I6N0QQ2+Znmz2VmdhJDuCa34fPgi9u1OQC9Wz
-	Tovbw7tDsU+0k18Xv6Wwpkt0lwpEpD80GVbeUSOKkDeSTDXQUrRzRRmWxZDG46VE6cCaK/6/oAa
-	9aOTyUgrDooqSeYwSpykG9538sQVNe4TJQ5YT
-X-Gm-Gg: AZFdTZcI1Uo5zBwYL7nUaOV/4xIc3RwG5Wgo+mfK5BjJcj9I12K3c9Q0Bf/r+Dbdhce
-	muPwZgaWwYXIfuLidfddX3LZVD7fNQgaQHSlU8UpDfmhT568O3wS7poNdqCFr45JLpVUU4TEscX
-	CbI69eSdP9/2APsgMeVxain4ce3QAvQjpPolFcBl4UMC6EH+y5SAYirbBYjlo100W7Hk92kLUlY
-	krNjslNxEumYhIJYF1fF5ZzMwfH8wTpY+ze4PTF0yIK6abHkSpJspjJBzLxAaCSAIKZ8n3OQAsl
-	xbibEsLyYAwIQLS6rG8lL/UB6120nXx9NZpnlp01xEht5d1Hrrc9noWBbCfltZLH6WaJQkgc5ju
-	0tS63P3e2HyOr49c6hMEJKN21I74MfQVqm3L0CMI=
-X-Received: by 2002:a05:600c:4f07:b0:4bb:be79:27 with SMTP id 5b1f17b1804b1-4bbeb8ee95bmr4285445e9.29.1796341735451;
-        Thu, 03 Dec 2026 15:48:55 -0800 (PST)
-Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.129])
-        by smtp-relay.gmail.com with ESMTPS id 5b1f17b1804b1-4bbea11babesm1710025e9.7.2026.12.03.15.48.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 15:48:55 -0800 (PST)
-X-Relaying-Domain: everpuredata.com
-Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
-	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 1052834103F;
-	Thu,  3 Dec 2026 15:48:24 -0800 (PST)
-From: Tim Menninger <tmenninger@everpuredata.com>
-To: leon@kernel.org
-Cc: jgg@ziepe.ca,
-	bharat@chelsio.com,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	shuah@kernel.org,
-	slingappa@everpuredata.com,
-	rpatil@everpuredata.com,
-	linux-rdma@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Tim Menninger <tmenninger@everpuredata.com>
-Subject: [PATCH v2 3/3] RDMA/core: Use the CM source port in IP route lookups
-Date: Thu,  3 Dec 2026 23:47:20 +0000
-Message-ID: <20261203234720.2428689-4-tmenninger@everpuredata.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203234720.2428689-1-tmenninger@everpuredata.com>
-References: <20261203234720.2428689-1-tmenninger@everpuredata.com>
+	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=UW37pGcY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
+	s=protonmail3; t=1796341784; x=1796600984;
+	bh=gCBpH6bgkGV5pN0yDNpv0O8yreYUCmGTbo+a5PaYVr8=;
+	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=UW37pGcY7pyPvi/ehBOqi0aedAG9LUBeylk5x3zVGNtoHmoLgou7oqzQj3XonVLDT
+	 UuPt8R7FfP8N/bXfJ51/8hT75rZaYXio9wsOcBfFVKDLYcTB89hJFcuZHFwP+aLsEn
+	 8azDhpRIz/D+efJyih60lbdVWSFN95lhdun/XKcUC3gbJjGNMXvi52cHdn2hm+lMU+
+	 y+Pp/PyAMfElouQ3oAUpNAZd/2UNTWD7XRf+1IUVAO7x97gIZsEMsNEsof4s5KqPyQ
+	 QIoZ/AE4fcwXCANixuQ6XiNlr3YfvSTY0vlMLlByWduTdeGUj/YxxATYSI+HL6OyzC
+	 u34ydO43BRZYg==
+X-Pm-Submission-Id: 4jgWZH3hc4z2ScP2
+From: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
+Date: Fri, 04 Dec 2026 00:49:16 +0100
+Subject: [PATCH 03/10] KVM: VMX: Report shadow-stack accesses in EPT
+ violations as PFERR_SS
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -115,78 +59,87 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261204-nested-sss-v1-3-57de06f58b2b@reusswig.codes>
+References: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes>
+In-Reply-To: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes>
+To: Sean Christopherson <seanjc@google.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, Jon Kohler <jon@nutanix.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Chao Gao <chao.gao@intel.com>, Maxim Levitsky <mlevitsk@redhat.com>, 
+ Vitaly Kuznetsov <vkuznets@redhat.com>, 
+ Panayotis Katsaloulis <panayotis@panayotis.com>, 
+ =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2045; i=dennis@reusswig.codes;
+ h=from:subject:message-id; bh=DQdRhTuk/ebPcTLz8wdWsQFlbOuosIj88fo7w7ERBkI=;
+ b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrEgAKNaXC8LB18z2KJk8M6HgNbSfOlg4vt6ilU
+ gNYhuSBwA+JAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCaxIACgAKCRBgbnKEZUxr
+ gmCiD/wPDicApWdUfbWKhK23kMfCwX4Ew29JLxy+N54uSiFSB/Wx7NjASvchAJPLKcVNt3/SpoC
+ AoNlxRE5o53CJLuKog0ILZUd+a0K0DUq3nXWMpdHs3v8HG3ngqW409f5kCxmDNKR/oi6aM8iWej
+ 9UH77eFknXqN50wtN/fMhkt4EVodOBxWHhn9UcXrhsrIe1V4CRoIrMRWWOpij+n0dtrc/+bDngp
+ bqI7SIA4el8zl/K+iR/w8Z1N/FW/ZTH6Saz3PWPZPP+hwUWd/T86XCpRgB2rQsLa4Sfp70f3Td7
+ qgGWgG5VxF4F3Zc5UJwJJUzSjvTlQlflhcJMykQoR8AIy6T26hFBaeJ8GsLZYiAsMzqXcYjGiWF
+ JGJ7/rvWHpR+znVr4poqKU7e7grAKbxbBY/6CBhvPds2j1PcajJ8p7mEDHZ2VXws0AxR4TYLYDS
+ ajFVrmWTZUyQRXGG0xPa7Be8P+eqQSOQb1EDeNijZJnwb+VFRoljwhKJCyYeKBxRi5/hD590TwY
+ nHh5gsky9/QK740jCB9YAHV8urAxf0sXRlOaXYZDV/QMCQ6KvE31G2imPwS9HtGIaWcTJ0Mfxs3
+ 8juKiJOK5mBiO0bcJdx3lcj7FZceanHsdtDKDOL7a+fZ+zeEWzLK0/OLFvq4U7OUgH2gdc6dmGx
+ h6I1B616+ebA/BQ==
+X-Developer-Key: i=dennis@reusswig.codes; a=openpgp;
+ fpr=D8E955E3BCD7A0A0DEDE55D1B92D668A3A02E8CA
 
-From: Shiva Lingappa <slingappa@everpuredata.com>
+Bit 13 of the exit qualification of an EPT violation is set if the
+access was a shadow-stack access.  __vt_handle_ept_violation() does not
+pass it on, so the MMU cannot tell shadow-stack accesses from ordinary
+ones.  Translate it to PFERR_SS_MASK.  This is the VMX counterpart of
+commit e90ab3669181 ("KVM: x86/mmu: Cope with the SS bit being set
+in #NPF exit codes").
 
-addr4_resolve() and addr6_resolve() leave the flow's source port zero.
-With wildcard source addresses and identical routing constraints,
-connections to the same destination therefore select the same ECMP
-nexthop, even when fib_multipath_hash_policy includes L4 ports, leaving
-the other paths idle.
+No functional change on its own: permission_fault() ignores
+PFERR_SS_MASK.  Supervisor shadow-stack control for nested EPT uses the
+bit in a later patch.
 
-Populate fl4_sport/fl6_sport from the source sockaddr, which already
-contains the CM-assigned port. This provides per-connection entropy
-with hash policy 1, or policy 3 with the source-port field selected.
-The normal RoCE CM route setup retains the selected interface and
-destination MAC.
-
-This is the CM port-space port, not the RoCEv2 UDP source port, so it
-does not reproduce downstream switch hashing. It also changes matching
-of source-port FIB rules without an ipproto restriction, independently
-of the hash policy. Policies excluding the source port retain the same
-multipath hash.
-
-Tested over IPv4 with an NFSv4.1 flexfiles client (nconnect=16), one
-data server, two-way ECMP over two 400G ConnectX-7 ports, hash policy 1
-and default FIB rules. All 16 connections used one device without the
-change. With the change, connections used both devices on every tested
-mount. elbencho 1 MiB direct-read throughput increased from 46596 to
-92726 MiB/s.
-
-IPv6 relies on "ipv6: Use the selected nexthop for source address
-selection". Without it, IDs hashed to a nexthop group member other than
-the first fail address resolution. With both changes, address and route
-resolution of 64 rdma_cm IDs per destination over two-way IPv6 ECMP with
-hash policy 1 split between the devices on every run. A legacy multipath
-route went from 64/0 to between 30/34 and 33/31. Four destinations
-through a nexthop group, three of which failed for every ID before, split
-between 23/41 and 39/25 with no failures.
-
-Reported-by: Rohit Patil <rpatil@everpuredata.com>
-Signed-off-by: Shiva Lingappa <slingappa@everpuredata.com>
-Co-developed-by: Tim Menninger <tmenninger@everpuredata.com>
-Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
+Suggested-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
 ---
-Changes in v2:
-- Note the dependency on patch 1 for IPv6
-- Add the IPv6 nexthop group results
+ arch/x86/include/asm/vmx.h | 1 +
+ arch/x86/kvm/vmx/common.h  | 3 +++
+ 2 files changed, 4 insertions(+)
 
-v1: https://lore.kernel.org/all/20261130193648.3170657-1-tmenninger@everpuredata.com/
-
- drivers/infiniband/core/addr.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/infiniband/core/addr.c b/drivers/infiniband/core/addr.c
-index bdaa3eb83bcc..6b80cc2c84c8 100644
---- a/drivers/infiniband/core/addr.c
-+++ b/drivers/infiniband/core/addr.c
-@@ -382,6 +382,7 @@ static int addr4_resolve(struct sockaddr *src_sock,
- 	memset(&fl4, 0, sizeof(fl4));
- 	fl4.daddr = dst_ip;
- 	fl4.saddr = src_ip;
-+	fl4.fl4_sport = src_in->sin_port;
- 	fl4.flowi4_oif = addr->bound_dev_if;
- 	rt = ip_route_output_key(addr->net, &fl4);
- 	ret = PTR_ERR_OR_ZERO(rt);
-@@ -411,6 +412,7 @@ static int addr6_resolve(struct sockaddr *src_sock,
- 	memset(&fl6, 0, sizeof fl6);
- 	fl6.daddr = dst_in->sin6_addr;
- 	fl6.saddr = src_in->sin6_addr;
-+	fl6.fl6_sport = src_in->sin6_port;
- 	fl6.flowi6_oif = addr->bound_dev_if;
+diff --git a/arch/x86/include/asm/vmx.h b/arch/x86/include/asm/vmx.h
+index e49b836c7313..20e2ad19d65b 100644
+--- a/arch/x86/include/asm/vmx.h
++++ b/arch/x86/include/asm/vmx.h
+@@ -630,6 +630,7 @@ enum vm_entry_failure_code {
+ #define EPT_VIOLATION_GVA_USER		BIT(9)
+ #define EPT_VIOLATION_GVA_WRITABLE	BIT(10)
+ #define EPT_VIOLATION_GVA_NX		BIT(11)
++#define EPT_VIOLATION_SHADOW_STACK	BIT(13)
  
- 	dst = ip6_dst_lookup_flow(addr->net, NULL, &fl6, NULL);
+ #define EPT_VIOLATION_RWX_TO_PROT(__epte) (((__epte) & VMX_EPT_RWX_MASK) << 3)
+ #define EPT_VIOLATION_USER_EXEC_TO_PROT(__epte) (((__epte) & VMX_EPT_USER_EXECUTABLE_MASK) >> 4)
+diff --git a/arch/x86/kvm/vmx/common.h b/arch/x86/kvm/vmx/common.h
+index b2905335a2d2..eb60ba97074c 100644
+--- a/arch/x86/kvm/vmx/common.h
++++ b/arch/x86/kvm/vmx/common.h
+@@ -144,6 +144,9 @@ static inline int __vt_handle_ept_violation(struct kvm_vcpu *vcpu, gpa_t gpa,
+ 	/* Is it a fetch fault? */
+ 	error_code |= (exit_qualification & EPT_VIOLATION_ACC_INSTR)
+ 		      ? PFERR_FETCH_MASK : 0;
++	/* Is it a shadow-stack access? */
++	error_code |= (exit_qualification & EPT_VIOLATION_SHADOW_STACK)
++		      ? PFERR_SS_MASK : 0;
+ 	/* ept page table entry is present?  */
+ 	error_code |= (exit_qualification &
+ 		       (EPT_VIOLATION_PROT_MASK & ~EPT_VIOLATION_PROT_USER_EXEC))
+
 -- 
 2.53.0
 
