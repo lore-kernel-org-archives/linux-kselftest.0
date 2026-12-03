@@ -1,47 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323437;
-	b=BXjVDfNbUpkvUU+FL1fs4EJ0S2IO8uDyC1MTUE9wFO2lpM8CJBxKI4i25pZ1i3OHNU2x
-	 T0yqgh9KM5NaL4t2Wn7Xsv0QjGUksn4X3D8+1JfxZsr6Z3fYK0kyicjsf13gpIEUGkvBx
-	 d1QVp2WvXj8laY3f8IlpuaBsK7/T648B1koVF3vaeXN8/Piv9HmzsD1G7nozGMfkznbf0
-	 qY7240mrDUjBGUkmv2liWkxOEjTeGvIgMsNV94/pqmxXijofRjnmeuP55v3GU4NoSa39d
-	 IdDcYeHYsqtPa0HhYvLCONLFOF1me7W2Z6lgC5geN0AQXIfwToWtROAgxMOK2/N7OdA==
+	t=1796323720;
+	b=gj28h1i7Tb+tqENJDY550y1qjiB/DKhDZwS1inpS8VfMS1dUTuj1IUBoyw0oDxUP3sqk
+	 GdvkxWEztFrk4w4unutmrFEC3Gi/WCVHM0w/JvGBxSloqMLSlGM7G6JbKfo4S1h4T4QUy
+	 wvhmQhx3qL3igJRv9/Eea1lp+TPGnOemTuskCdi0b7b4EUaxwJ9jXpi7UKmZzdIyIvNXh
+	 hKcKNr7DQIqgvk57aOil8mhsz9cDJ8MXdiLcACzuhvE8QTbmUNOwpY/X1oltIu7xSShKu
+	 QyjaoTLzubA+HCqiYVeEr1mtg85lHrgzh4sfhn4vDBfU8nkHYn/h5q1OiV7QX2Xt1+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323437;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=RzScMblVRRBm3jz9HRgXemxKe9+86CynMUxRsPETzoI=;
-	b=GizEUAFK7IEJ8lW5BMm734TfJdMsjcN7jPWXJKf5I9OVNQkAYz5EvL5rnwX0m6lWjONL
-	 MBswsIgg96sDLcYnxgOxdlwHBD8evblKgN8heYLDb3JhPM7PCG6/WJEf1mGR3Zb4m0yrL
-	 R0O/aw+lwqXnR0DELrq6vrcM0an3Ec+un2dkFspdoSRgwYHYs43zEXlTbu3iGAOgFgTXV
-	 DvY9Dr9GJ6xqOiuJ55jgrjGJZQbsXKyDiqGRt8qmeADe4XKjdVk7ZiiK7bCqgxleY5PoN
-	 EAo8NFu552P93yulUHj1GiodA7qyL+fXeJtD1kzw97FAcPWzyHoMiBmXXlxN6g3K9aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323720;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0eIP0aKV8dbqXHYi0BBOhikYNa83NEiEv4L5LtTl2qc=;
+	b=iBFXkwb0V4MKo4jiN8c1xupBWLxXQh2hCpPglJlvlHkaRoMsRxPtZYOsGDly4b0xAULl
+	 m4s54vv32rwRy0VnB21XWoyL9jlpMNHfN3/iTGWakkrc+5SFNIg3hlqW1k0qX45BEnwHp
+	 GYI20CxOMZlM15pgTaIPGjJEQTl054hmbEo4VJa9gBMQ5GySXv9NH6uiV1RfFkedTDpYo
+	 ViXyvHuZ6Ks/EboEp6OUoIhP6f1hWz+xv56IxoqkfhdvHEMsFHxD5WOa4Q6gVBPX7KGFa
+	 9av+JUaokrQhb/S5ZzvIwznmHoTT4iaQ21iq7xaI8nb0NSEuO3zL6uL4iiNW7Si/WhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1mh6cDg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzJQS2qG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C87C606A322;
-	Thu,  3 Dec 2026 18:43:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93259606A322;
+	Thu,  3 Dec 2026 18:48:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1mh6cDg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 027A11F00896;
-	Thu,  3 Dec 2026 18:43:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzJQS2qG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B2891F00923;
+	Thu,  3 Dec 2026 18:48:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796323437;
-	bh=RzScMblVRRBm3jz9HRgXemxKe9+86CynMUxRsPETzoI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=f1mh6cDg6loA3RyoHJvOSWal0FVTgou8tl7Ie5P1l0VyxMgsh4l9IVQdYAjNpiEUI
-	 /H5uyeWbxczj7m7xtG2Tj8aW0N7uq4dbdFIgdAIOv1WvOq6233OvsN6wsjW5Dr8+gO
-	 XY1vx1LLmeaQ6unRy2Sfb+VQ15kmpVFgfMN7/RTWEQkGsXNsu82d1XyomXGjX3M18O
-	 glyxZm25Q3rCvZoSiUK0C0AMVOH/wcsB8dhEnsNdupUAmO7LTTZfCWH8y0nJG9G8LA
-	 oLrjG5PQc0gJ/goPziP7uchSSf7+6g0VYYNa5NzB54Ng9S5kjcMSAoc1HIkVp7kGMH
-	 o+xVwnBynUEaw==
-Message-ID: <9e8f6c35-4080-4751-89d7-bde7e7f8c348@kernel.org>
-Date: Thu, 3 Dec 2026 19:43:51 +0100
+	s=k20260515; t=1796323720;
+	bh=0eIP0aKV8dbqXHYi0BBOhikYNa83NEiEv4L5LtTl2qc=;
+	h=From:To:Cc:Subject:Date;
+	b=bzJQS2qGKoQkjRS9i87icDq2jHRhtEyYVwrZJQv9EkTen/1viQK0Na0LwOrTsmNs6
+	 XSDWPCYgpshI1y1/FPGNO1bKC+91trxZD4yKlzU9MO4KGEt5op+xSZJeps35LYv10q
+	 Ss36yMVM7u1JjComhR/R1VtHQscJpFlOLQuZdpNpM8+WTHDRkwn7OeS9mMHYQ+kDvA
+	 JTxWmXJdS0qibqJBdDLQNVGb9w9i56vgJIDP4zgDvo7aXdDIk7oTvc4WlU0bTRBZFY
+	 ogJT6U8QXyf4V8gEdJb3hO7/OuQ8DwHj6kH1D8bs8y2Of4u8/zg+0W4RvvsJxWp0A1
+	 FoB2V5tyIM4lg==
+From: Sasha Levin <sashal@kernel.org>
+To: Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>
+Cc: Shuah Khan <shuah@kernel.org>,
+	Dan Rue <dan.rue@linaro.org>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	linux-kbuild@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] kbuild: sort the config fragments in kselftest-merge
+Date: Thu,  3 Dec 2026 13:48:37 -0500
+Message-ID: <20261203184837.390792-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,101 +62,65 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net] selftests: net: nl_genl_mcast: unload drop_monitor if
- already loaded
-Content-Language: fr
-To: nicolas.dichtel@6wind.com
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
- Anil Kaushik <anilkaushikwireless@gmail.com>, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-References: <20261202-net-genetlink-sft-skip-v1-1-87cb0f64d522@kernel.org>
- <f47eb739-f42e-4d16-bd3a-14d7c92fdae4@6wind.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- xsFNBFXj+ekBEADxVr99p2guPcqHFeI/JcFxls6KibzyZD5TQTyfuYlzEp7C7A9swoK5iCvf
- YBNdx5Xl74NLSgx6y/1NiMQGuKeu+2BmtnkiGxBNanfXcnl4L4Lzz+iXBvvbtCbynnnqDDqU
- c7SPFMpMesgpcu1xFt0F6bcxE+0ojRtSCZ5HDElKlHJNYtD1uwY4UYVGWUGCF/+cY1YLmtfb
- WdNb/SFo+Mp0HItfBC12qtDIXYvbfNUGVnA5jXeWMEyYhSNktLnpDL2gBUCsdbkov5VjiOX7
- CRTkX0UgNWRjyFZwThaZADEvAOo12M5uSBk7h07yJ97gqvBtcx45IsJwfUJE4hy8qZqsA62A
- nTRflBvp647IXAiCcwWsEgE5AXKwA3aL6dcpVR17JXJ6nwHHnslVi8WesiqzUI9sbO/hXeXw
- TDSB+YhErbNOxvHqCzZEnGAAFf6ges26fRVyuU119AzO40sjdLV0l6LE7GshddyazWZf0iac
- nEhX9NKxGnuhMu5SXmo2poIQttJuYAvTVUNwQVEx/0yY5xmiuyqvXa+XT7NKJkOZSiAPlNt6
- VffjgOP62S7M9wDShUghN3F7CPOrrRsOHWO/l6I/qJdUMW+MHSFYPfYiFXoLUZyPvNVCYSgs
- 3oQaFhHapq1f345XBtfG3fOYp1K2wTXd4ThFraTLl8PHxCn4ywARAQABzSRNYXR0aGlldSBC
- YWVydHMgPG1hdHR0YmVAa2VybmVsLm9yZz7CwZEEEwEIADsCGwMFCwkIBwIGFQoJCAsCBBYC
- AwECHgECF4AWIQToy4X3aHcFem4n93r2t4JPQmmgcwUCZUDpDAIZAQAKCRD2t4JPQmmgcz33
- EACjROM3nj9FGclR5AlyPUbAq/txEX7E0EFQCDtdLPrjBcLAoaYJIQUV8IDCcPjZMJy2ADp7
- /zSwYba2rE2C9vRgjXZJNt21mySvKnnkPbNQGkNRl3TZAinO1Ddq3fp2c/GmYaW1NWFSfOmw
- MvB5CJaN0UK5l0/drnaA6Hxsu62V5UnpvxWgexqDuo0wfpEeP1PEqMNzyiVPvJ8bJxgM8qoC
- cpXLp1Rq/jq7pbUycY8GeYw2j+FVZJHlhL0w0Zm9CFHThHxRAm1tsIPc+oTorx7haXP+nN0J
- iqBXVAxLK2KxrHtMygim50xk2QpUotWYfZpRRv8dMygEPIB3f1Vi5JMwP4M47NZNdpqVkHrm
- jvcNuLfDgf/vqUvuXs2eA2/BkIHcOuAAbsvreX1WX1rTHmx5ud3OhsWQQRVL2rt+0p1DpROI
- 3Ob8F78W5rKr4HYvjX2Inpy3WahAm7FzUY184OyfPO/2zadKCqg8n01mWA9PXxs84bFEV2mP
- VzC5j6K8U3RNA6cb9bpE5bzXut6T2gxj6j+7TsgMQFhbyH/tZgpDjWvAiPZHb3sV29t8XaOF
- BwzqiI2AEkiWMySiHwCCMsIH9WUH7r7vpwROko89Tk+InpEbiphPjd7qAkyJ+tNIEWd1+MlX
- ZPtOaFLVHhLQ3PLFLkrU3+Yi3tXqpvLE3gO3LM7BTQRV4/npARAA5+u/Sx1n9anIqcgHpA7l
- 5SUCP1e/qF7n5DK8LiM10gYglgY0XHOBi0S7vHppH8hrtpizx+7t5DBdPJgVtR6SilyK0/mp
- 9nWHDhc9rwU3KmHYgFFsnX58eEmZxz2qsIY8juFor5r7kpcM5dRR9aB+HjlOOJJgyDxcJTwM
- 1ey4L/79P72wuXRhMibN14SX6TZzf+/XIOrM6TsULVJEIv1+NdczQbs6pBTpEK/G2apME7vf
- mjTsZU26Ezn+LDMX16lHTmIJi7Hlh7eifCGGM+g/AlDV6aWKFS+sBbwy+YoS0Zc3Yz8zrdbi
- Kzn3kbKd+99//mysSVsHaekQYyVvO0KD2KPKBs1S/ImrBb6XecqxGy/y/3HWHdngGEY2v2IP
- Qox7mAPznyKyXEfG+0rrVseZSEssKmY01IsgwwbmN9ZcqUKYNhjv67WMX7tNwiVbSrGLZoqf
- Xlgw4aAdnIMQyTW8nE6hH/Iwqay4S2str4HZtWwyWLitk7N+e+vxuK5qto4AxtB7VdimvKUs
- x6kQO5F3YWcC3vCXCgPwyV8133+fIR2L81R1L1q3swaEuh95vWj6iskxeNWSTyFAVKYYVskG
- V+OTtB71P1XCnb6AJCW9cKpC25+zxQqD2Zy0dK3u2RuKErajKBa/YWzuSaKAOkneFxG3LJIv
- Hl7iqPF+JDCjB5sAEQEAAcLBXwQYAQIACQUCVeP56QIbDAAKCRD2t4JPQmmgc5VnD/9YgbCr
- HR1FbMbm7td54UrYvZV/i7m3dIQNXK2e+Cbv5PXf19ce3XluaE+wA8D+vnIW5mbAAiojt3Mb
- 6p0WJS3QzbObzHNgAp3zy/L4lXwc6WW5vnpWAzqXFHP8D9PTpqvBALbXqL06smP47JqbyQxj
- Xf7D2rrPeIqbYmVY9da1KzMOVf3gReazYa89zZSdVkMojfWsbq05zwYU+SCWS3NiyF6QghbW
- voxbFwX1i/0xRwJiX9NNbRj1huVKQuS4W7rbWA87TrVQPXUAdkyd7FRYICNW+0gddysIwPoa
- KrLfx3Ba6Rpx0JznbrVOtXlihjl4KV8mtOPjYDY9u+8x412xXnlGl6AC4HLu2F3ECkamY4G6
- UxejX+E6vW6Xe4n7H+rEX5UFgPRdYkS1TA/X3nMen9bouxNsvIJv7C6adZmMHqu/2azX7S7I
- vrxxySzOw9GxjoVTuzWMKWpDGP8n71IFeOot8JuPZtJ8omz+DZel+WCNZMVdVNLPOd5frqOv
- mpz0VhFAlNTjU1Vy0CnuxX3AM51J8dpdNyG0S8rADh6C8AKCDOfUstpq28/6oTaQv7QZdge0
- JY6dglzGKnCi/zsmp2+1w559frz4+IC7j/igvJGX4KDDKUs0mlld8J2u2sBXv7CGxdzQoHaz
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <f47eb739-f42e-4d16-bd3a-14d7c92fdae4@6wind.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Nicolas,
+kselftest-merge passes the selftest config fragments to merge_config.sh
+in the order find(1) returns them, which is the directory order of the
+filesystem. Where two fragments select different members of a choice,
+the result depends on which of them is merged last, so the same tree can
+give different configurations on different machines.
 
-On 03/12/2026 10:07, Nicolas Dichtel wrote:
-> Le 02/12/2026 à 16:41, Matthieu Baerts (NGI0) a écrit :
->> The bind_before_family subtest is skipped when the NET_DM family is
->> already registered.
->>
->> On the netdev CI, this happens each time nl_genl_mcast.py is executed
->> from the same VM after drop_monitor_tests.sh, which loads the
->> drop_monitor module via dwdump, and does not unload it.
->>
->> Instead of skipping, try to unload drop_monitor first, and only skip if
->> NET_DM is still registered after that, e.g. when it is built-in or in
->> use. The subtest already unloads the module at the end.
-> With this change, the test now unloads a drop_monitor module that was
-> loaded by someone else, and does not load it again afterwards. This is
-> fine on NIPA, but on a developer machine where drop_monitor was loaded on
-> purpose, the test leaves the system in a different state. Would it be
-> worth loading it again at the end when it was registered before the
-> test? If not, maybe the commit log could say that this is acceptable.
+Two choices are affected today:
 
-Agreed: it would be better to reload the drop_monitor module if it was
-loaded before this script.
+ - bpf/config.aarch64 and bpf/config.s390x select HZ_100, while
+   net/packetdrill/config selects HZ_1000;
+ - bpf/config, exec/config and ftrace/config select DEBUG_INFO_DWARF4,
+   while vsock/config selects DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT.
 
-Here, the fix is small, for -net, just to fix the regression on NIPA,
-and keeping the prerequisite that the module can be loaded. People
-annoyed by this prerequisite can change it by sending a patch to -next :)
+KernelCI builds its selftest kernels with this target. Its arm64 builds
+of v7.4-rc5-100-g0810bd27d7bb and v7.4-rc5-103-gd06ce6f1eb5e merged the
+fragments in different orders, and the two configurations differ only in
+the timer frequency: HZ is 100 in the first and 1000 in the second.
 
-> Anyway, the fix LGTM:
-> Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+Sort the list. The Makefile sets LC_COLLATE=C, so the order is the same
+everywhere. The shell glob that find replaced was sorted as well.
 
-Merci!
+Fixes: 6d3db46c8e33 ("kbuild: teach kselftest-merge to find nested config files")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+Based on mainline (d06ce6f1eb5e). It also applies to next-20261202.
 
-Cheers,
-Matt
+Tested with arm64 and x86_64 defconfig and LLVM=1. Merging the fragments
+by hand in sorted and in reverse order gives configs that differ in the
+HZ and DWARF choices on arm64, and in the DWARF choice on x86_64. With
+this patch kselftest-merge gives the sorted one, also with
+LC_ALL=en_US.UTF-8 in the environment.
+
+The conflicting fragments are not changed. With the sorted order both
+architectures get HZ_1000 and DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT.
+
+The two KernelCI builds, with the .config next to each log:
+
+  https://files.kernelci.org/kbuild-gcc-14-arm64-6b1087cd37f1074a9a2871b8/build.log.gz
+  https://files.kernelci.org/kbuild-gcc-14-arm64-6b10cf3037f1074a9a2b95c6/build.log.gz
+
+ Makefile | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Makefile b/Makefile
+index 3bd24ea8ff893..2327a97a061c0 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1657,6 +1657,7 @@ PHONY += kselftest-merge
+ kselftest-merge:
+ 	$(if $(wildcard $(objtree)/.config),, $(error No .config exists, config your kernel first!))
+ 	$(Q)find $(srctree)/tools/testing/selftests -name config -o -name config.$(UTS_MACHINE) | \
++		sort | \
+ 		xargs $(srctree)/scripts/kconfig/merge_config.sh -y -m $(objtree)/.config
+ 	$(Q)$(MAKE) -f $(srctree)/Makefile olddefconfig
+ 
+
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+-- 
+2.53.0
 
