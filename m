@@ -1,61 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796279395;
-	b=nE/Y/w/4pxb3Qp+C/w58LDx59vWnziCYscrunbAU0nkGtvGRP+XgU4S87D8hvKOBklyX
-	 vbveXgrpR809PgYZUVAU7ZmfIRn1BsyibpEC8e2YjX4ZFWtv4zKU44U17kRkpwVhKOwGH
-	 E8zF1lCi7/UIpfOPQ+KlUFScXcbjjYj8BSWpxrFdGbNtjlBAlHIDdbLb1qqJ1XQwgN0Uc
-	 gArq7bPK49ZC6L3c/7qY23hFF3nPUTsjyDAWf9xuNhkqs3qCUxT3ZIMOX1NK9RwuUSW2B
-	 4zo9NUGK4BK9NB1hax2AHOqyToCO+IF8y6AssligAsppS5GKIA5NLz/l1swmqslxFTQ==
+	t=1796282875;
+	b=d0sOVz49m6e0vfs4i5JDeDm/xjGBbZcggL1WT3N1Uxw9z2HIbk/T0NGYiY17lwcs88fP
+	 bJDY5ilFO6tuHgM0Z4/xZwXc+R6OS0KJtw9r5RgKGQQpqzuj15St9jHww4ZL7gNhRBNPO
+	 QquTp7jOl+nU8bDyyg79s8Kv4kgKRSwjKMQv8DYh6InpS9OJFD7LBeobgZc4RE9nGeOdu
+	 JnsG3PBCTOUtTPBgpOyr7wGLjHu3MJKeOFehbrs6WpTjwUkFnjWUVg3GbAKipqp26Ep/v
+	 vzQYuC9eOJjFLgWCfN389X3TnVicEaS2wLf2GjWvROjfMI+0piqaUxvEVtPWpIg0t9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796279395;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=nPmQwSoOx0gLsiw7YEhcsf9iIYAGmWLIJHzYXpGWnfo=;
-	b=Ykj7GyELEkb/5KUTumk+r9N6MT8QtMSIXBRTuzUo79Wzba+2Bt2Cwev3i0g8oeSFM2ya
-	 K5Bkp1NkTQRnVwihGx2OOK2XZcqfBxN164fYArP3wS+LRjHLxLMWMQ6jKytvym1jfVrFC
-	 x6xa/GGbjNh7jC+cSExcO92lKb9pmSpzQrt0U4bEJKfA9Rf7YHtLeqMSd4fHJcJOidrY3
-	 dvwKHag2tuinYACQ8MCPx6f5CXJWxGizE/nHZqmaWMDipdZY1JzbDOOQmlY4i2f9oAv7y
-	 jANzsueAkcZZuU3qes6xRmZAUNAVohLqCJHagmMokDRkMbNsYXp4yYpODqFL2/m15oQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796282875;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mcWdaXfVk/T54NwwQcOCsYFsmbjndwA+gLReKFBYpIA=;
+	b=hf5zhxFyeRWFtpX4Y3pPkEVQLpIfXDIlPso8sqTvfyWY3H728e8eI2jA4ZXIpKt0Koqq
+	 4TIJvveugCHREgjQYewLmqtKTRU2FVg8G4Iyrjbe/semB0PP26vPqxAUNice9am5UCdf6
+	 brX71XlI5bFIWeSr5fViKGszuE/d/WbRUcLF+GYCgKAW9gpWNpzngHEDTcV/zRoWALrMu
+	 8DEUYhwmaDDw8+lbthKKrg+TEWwUe46+unwlRwiQWxnykAL0DA/EfuDWtjW8sdAVK9qpy
+	 aYuFFXTaRcYtiG2sknw+Kkr/bYA1U3opmNdhBt9luwaOWWc2X07WA9YxqrqkFOwLgEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRNXjcl5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WeHaRnpm;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JVkjQNmz;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 801EA606A697;
-	Thu,  3 Dec 2026 06:29:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C54606A32C
+	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 07:27:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18C54606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRNXjcl5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA47E1F000C1;
-	Thu,  3 Dec 2026 06:29:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796279395;
-	bh=nPmQwSoOx0gLsiw7YEhcsf9iIYAGmWLIJHzYXpGWnfo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HRNXjcl53fTM8zHpt7sg482kaX2nMmp3kx9U32oAwvxd3H+N1bGjbxS+615p7Wro8
-	 ZLoEnow6qeux/4GK6ZI1KOy5CfOyzdxuL6qrXfUO3DpbnswC4H8b4ulzMKIh43SP52
-	 WeL42QYC7jPUavkEC0+QGVMQ5O2umwB9GLnftgfIVa0ZK9/8cL8zJsExAe0ICEnhnu
-	 vbu7lML6KhiIEUgimHrCKzLNIQhmB4Zy6aZkimBoy+Woej34eXfQOcDOpb9DqV0dTQ
-	 V/GqTpSgNiut1r8CeD9ljyAMLJ0v5OrgP6fAGrZso/WDKvv619eqURrl7xvP2+4IRl
-	 ZeNVxS0XKqVlw==
-Subject: Re: [PATCH net v2 3/3] selftests: bonding: add recovery updelay test
- for broadcast mode
-From: netdev-bot+sashiko@kernel.org
-To: hangbin.liu@linux.dev
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- tonghao@bamaicloud.com, razor@blackwall.org, shuah@kernel.org,
- jiangjiehua1@huawei.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Date: Thu, 03 Dec 2026 06:29:54 +0000
-Message-ID: <179627939427.3146.1212423331497238818@kernel.org>
-In-Reply-To: <20261201-bond_broadcast_updelay-v2-3-969e1844f2c4@kylinos.cn>
-References: <20261201-bond_broadcast_updelay-v2-3-969e1844f2c4@kylinos.cn>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WeHaRnpm;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JVkjQNmz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796282874;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=mcWdaXfVk/T54NwwQcOCsYFsmbjndwA+gLReKFBYpIA=;
+	b=WeHaRnpmmEToS+UpJZHriHBFEtfNrm22crUN+Oq/MCWgC+nLDy2/dr7Iazxj03+fYRYS9p
+	YUiBqk7eo9acSUgJlZMFpBi9H0qJ2UPkyqlb/qrS432p59BDCinefHPKYefF+8hDcXUGje
+	znHM1aRB85xrSj1vpCm2qgnF9/sgBoM=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-502-Gm-OQcwVOLaOatT6pHFv4A-1; Thu, 3 Dec 2026 07:27:52 +0000
+X-MC-Unique: Gm-OQcwVOLaOatT6pHFv4A-1
+X-Mimecast-MFC-AGG-ID: Gm-OQcwVOLaOatT6pHFv4A_1796282871
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4ba078abd78so97452315e9.1
+        for <linux-kselftest@vger.kernel.org>; Wed, 02 Dec 2026 23:27:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796282871; x=1796887671; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mcWdaXfVk/T54NwwQcOCsYFsmbjndwA+gLReKFBYpIA=;
+        b=JVkjQNmznjTojIcqx/igGlc0WynZ417cEgF5S6OYqh8V1H/Ey1ha8wurvAZ/kElNG3
+         sS3mnsRs0Yqy9HFS8YpidvIc4ccin+BAl05DUiLXwQtdHz19G97ybP/iV4Wvz93TsJ4t
+         oEsn9h6SyIy4CaWxeOD7m4SpbMhW814aOMkZ8OySuc+e7R2zvNHz5mgiob3hbVTyu3U1
+         EiCfKQjY2LCqVBpT3imV0enBgW6NGx37D9+rZRyf6/E8GU5+++4V647IutVbGJ5FEbhv
+         WwUkKgctTsU7v/2Wm/0zpWdWWgB+7lJirngFuBtXC0FCRDQg2BdGQje+jwhjjcpx6QMd
+         UNJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796282871; x=1796887671;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mcWdaXfVk/T54NwwQcOCsYFsmbjndwA+gLReKFBYpIA=;
+        b=QOm5q5cho2naKVaIiPm0+Xs0jBQYff+Zsn51fQvxkwNBGy9Ojw6mSKWqX3t+rSg70i
+         vMwXzMHflB6ukl3xR0Txs+VOiJN22Yyb87RVGI/nTtsfVuDDQZyQ9trQTAl8FBaDpr5Z
+         DfBM5BCUFAJ8W0J2+zvcBKyN9rXeYSLhPx+/ql1DwYluStmu1xtzsyfNmwgLs+UoS/qg
+         oSO/zJds1Wfm4hecF+3uOI9i+8brfRnSBNdaeBelwXDvWS9lTu6509SfoUPpC3ASf2HX
+         FYNoy6lRzAt1G63Kh1q3BB3vsea0cQgR7bJ8K8I2+gnw3M203fYQOZQ19/UNWuSbO+LO
+         VzkA==
+X-Forwarded-Encrypted: i=1; AL+hErF3a/14brydumLxAwA63NLmZ/Aw9oNZyx5NXSpYWEFAof7g6o0xiGfmo2JG5mDwflG2Mfl+HHs2gbaiPh2RQaw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8+NndUwj6Ab08JTDGnvLKmhpFe58v7lcR1Z62BJP2eE90Xw2Mn
+	Bp7NRGZ418MJI2nXGqFRbRDvYkwVbWpFxprlT7m+4ISRAKPS/I1+hucSAtThd3T/+Y58uwdQlQd
+	Zu9lIJTufuaBcA4wIA61PzugZZW0C5BCJKx6rWlltSv1xau0FURFtKoCoS8sa/wPWAdAx1A==
+X-Gm-Gg: AZFdTZfEuNkhGtBKNfHzp2w8TgegOyUZtdp9OXKNMW5hibRef4+tECNFiNIhowXXACG
+	tTjCEJFQtxA89FYgMi6XgG1pc8vvg0gJrSMFWx/Btkx5UpY0QDQLWtIUab9GK7P/L276DwlmT9z
+	qchkF4YUX5qPlfaDB2OmYnzfGZOM+V2jtw+9kgKyk9wJpQFdimeBB1ZA9r0e/hTq7/KNGYmqW8f
+	BAARUyIZUsIFcbTNPJoWbmrxm295uDli57qKIOuzTgLw8CHSG5Hs2gd9C3Xwt+xILbGrnYYzLip
+	3SsSbSbGuxeqI3YDwhra8SGsu4i7Y6Ibo57AhD0PI6zlqtHkB32fj/WxF8aD4XvFsWPZZMNhAtX
+	nYfnxKmeM/kfXB68vjdb4sW/UKTeVQxEWuv0dhvMDKs6NBXy/czHiGWznMujse8PiUHZRZS5yAb
+	LUIt8=
+X-Received: by 2002:a05:600c:8906:b0:4bb:a60e:a316 with SMTP id 5b1f17b1804b1-4bba60ea355mr428688395e9.12.1796282871127;
+        Wed, 02 Dec 2026 23:27:51 -0800 (PST)
+X-Received: by 2002:a05:600c:8906:b0:4bb:a60e:a316 with SMTP id 5b1f17b1804b1-4bba60ea355mr428688025e9.12.1796282870739;
+        Wed, 02 Dec 2026 23:27:50 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.146.153])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba6a0d65fsm679589125e9.3.2026.12.02.23.27.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 23:27:50 -0800 (PST)
+Date: Thu, 3 Dec 2026 08:27:47 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, will@kernel.org, boqun@kernel.org,
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v13 05/36] sched/deadline: Keep a departing constrained
+ task until its next period
+Message-ID: <axEZ88Ol8IJdCGBv@jlelli-thinkpadt14gen4.remote.csb>
+References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
+ <835511935d961be832cbaf24e902762d1926e611.1796146461.git.mathieu.desnoyers@efficios.com>
+ <axAxdNEE1Q2OuxNQ@jlelli-thinkpadt14gen4.remote.csb>
+ <9430f4cd-bdb6-4003-98a2-740296aed499@efficios.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -65,122 +131,37 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9430f4cd-bdb6-4003-98a2-740296aed499@efficios.com>
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On 02/12/26 13:02, Mathieu Desnoyers wrote:
 
-Low priority / nit picks for your consideration:
+...
 
-- [Low] The new mode-3 (broadcast) cases in recovery-updelay.sh cannot
-  detect a regression of the fix in commit "bonding: update slave array…
-- [Low] The commit author identity 'Hangbin Liu <hangbin.liu@linux.dev>'
-  has no matching Signed-off-by.
+> One question. The inactive timer can be armed in one period. Its
+> handler can then wait for the rq lock while the task runs a new period.
+> If the task leaves the class then, task_non_contending() releases the
+> bandwidth at once, as on v7.4-rc2. This is before the 0-lag time of the
+> new period. The root domain can then admit another task into that
+> bandwidth too early. The task itself keeps its deadline, so it gains no
+> runtime. v13 closed this window with the timer restart. Is this window
+> fine with you, or should the planned next version close it?
 
---
+I'd leave it open. It is on v7.4-rc2 already, the rework doesn't make it
+wider, and it is hard to hit: nothing holds the rq lock across the
+wakeup, the run and the class change, and once the handler spins on
+pi_lock/rq lock the queued spinlock lets it in after a few short
+sections. The handler's CPU has to stall between __run_hrtimer() marking
+the timer running and task_rq_lock(), for about a period of the task (a
+preempted vCPU?).
 
-selftests: bonding: add recovery updelay test for broadcast mode
+Maybe we can list it as a known limit or corner case.
 
-This commit adds broadcast mode (mode 3) to the bonding recovery updelay
-selftest. It merges the mode 1 and mode 2 scripts into a single
-recovery-updelay.sh, which loops over modes 1, 2 and 3 and a set of
-updelay values.
+Thanks for picking up the two fixes and the bail as separate patches,
+and for the new test case. I'll look at the reworked version when it's
+out (but, again, it might take a while as, after today, I will only be
+back for a week on the 14th before disappearing again until new year :).
 
-> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-
-[Severity: Low]
-The Author: address (hangbin.liu@linux.dev) doesn't match the only
-Signed-off-by: address (liuhangbin@kylinos.cn). checkpatch reports this
-as FROM_SIGN_OFF_MISMATCH.
-
-The two earlier patches in the series have the same mismatch:
-"Revert "bonding: do not set usable_slaves for broadcast mode"" and
-"bonding: update slave array on link change for broadcast mode".
-
-Could the series be resent with a matching From:, or with an added
-Signed-off-by: for the author address?
-
-> diff --git a/tools/testing/selftests/drivers/net/bonding/mode-1-recovery-updelay.sh b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-> similarity index 72%
-> rename from tools/testing/selftests/drivers/net/bonding/mode-1-recovery-updelay.sh
-> rename to tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-> index 9d26ab4cad0b3..05edf9915cc0a 100755
-> --- a/tools/testing/selftests/drivers/net/bonding/mode-1-recovery-updelay.sh
-> +++ b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-> @@ -34,12 +34,11 @@ cleanup()
->  trap cleanup 0 1 2
->  
->  lag_setup_network
-
-[ ... ]
-
-> +
-> +for mode in 1 2 3; do
-> +	for delay in 0 200 500 1000 2000 5000 10000; do
-> +		test_bond_recovery mode "${mode}" miimon 100 updelay "${delay}"
-> +	done
-> +done
-
-[Severity: Low]
-Would the new mode 3 cases catch a regression of the follow-up fix
-"bonding: update slave array on link change for broadcast mode"?
-
-test_bond_recovery() in lag_lib.sh only checks ping before and after the
-flap:
-
-tools/testing/selftests/drivers/net/bonding/lag_lib.sh:test_bond_recovery() {
-    ...
-	ip netns exec ${SWITCH} ip link set eth0 down
-	sleep 2
-	ip netns exec ${SWITCH} ip link set eth0 up
-	ip netns exec ${SWITCH} ip link set eth1 down
-
-	# re-verify connectivity
-	slowwait 2 ip netns exec ${CLIENT} ping ${SWITCHIP} -c 2 -W 0.1 &> /dev/null
-    ...
-}
-
-Without the follow-up commit, only bond_enslave() and
-__bond_release_one() rebuild the broadcast usable_slaves array.
-
-When updelay is non-zero, bond_enslave() puts a slave whose carrier is
-up into BOND_LINK_BACK. bond_update_slave_arr() skips slaves that fail
-bond_slave_can_tx(), so the array is built empty.
-
-For broadcast mode, bond_open(), bond_miimon_link_change() and the
-NETDEV_CHANGE handler do not rebuild the array. So bond_miimon_inspect()
-always takes this branch:
-
-drivers/net/bonding/bond_main.c:bond_miimon_inspect() {
-    ...
-		if (usable_slaves && usable_slaves->count == 0)
-			ignore_updelay = true;
-    ...
-}
-
-In that state, updelay is skipped even while a peer slave is still
-forwarding. The recovery step still succeeds at once, so every mode 3
-case passes.
-
-So if someone removed the case the follow-up adds to
-bond_miimon_link_change():
-
-	case BOND_MODE_XOR:
-	case BOND_MODE_BROADCAST:
-		bond_update_slave_arr(bond, NULL);
-
-none of these cases would fail. The only state they seem to catch is a
-kernel without the revert, where usable_slaves is never published for
-broadcast.
-
-Separately, the updelay 0, 200, 500, 1000 and probably 2000 cases finish
-inside the roughly 2.3 second slowwait/ping window even when updelay is
-honoured. Only the 5000 and 10000 cases exercise the "ignore updelay
-when nothing is up" logic.
-
-Could the test also check that updelay still applies while another slave
-is up, for example by reading the slave link state or measuring timing?
-That would cover both directions described in the series.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-bond_broadcast_updelay-v2-0-969e1844f2c4%40kylinos.cn
+Thanks,
+Juri
