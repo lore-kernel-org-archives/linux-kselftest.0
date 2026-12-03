@@ -1,65 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287188;
-	b=SeSkcDrlXTlvjfHYYDT/OSbiolYH+o20TtmczJzsJHVArHBHEAr3C3qcTnEZATviqoH6
-	 exliTh1t711zXJRSSnSUyGBLF4fMO7YgNdZlBOvRJ/2ifSfTYZt4Q8qIgyZAg1tJ2G6ly
-	 VLU3v6G2oMnrAwGrFOJYLfSSpqWC7ax6N1EE5dYbk5H93V2vMnNGKw8H0sZ/VOeNE8u0v
-	 9oNHrFpZ9mBiTknZobYJ9ySyIySYhCHqHU01g4ThIjaAtMqPCxnqmwxU3m5DVgyDp8eXV
-	 b/1T4ND7Eb45Yn4b3SKlcj+BBE7j+bYrANsgkxdu0TUX4i0FMg02FdIfOALRiCLEIiQ==
+	t=1796287747;
+	b=oxDY6En8OzK6iBxskbao2hNzRRZhwlMJPzpT2YeAiwpVHj4EGzyIGyv6PtSnpVzsBVin
+	 PFfM0DnotBoPd60fGFIws0ni+MGSN11nYlwkJAoxFIm+O35WAPas6z5dULmzgbKsDJVNA
+	 7VXg64nLIBzsLzuUhEh3MLUz7+dsfkBg0hppiQ/Z4qlYWrUuwXdPJaIwxpIAwEyIwR/J2
+	 INVS0JXP64fZPuS8N1LlaTAY8v9cjCxY9XD+NQzOSvaa9ALLVo0Xr1NMCyd4q5qn24d3G
+	 oPwDszoyTNXG/FtpIS1IJnFUR99tAQULjZ/sR/uw8ikemKnqaUCA7yfqfD74o5/Jz6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287188;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=yOCAr2J64GhKuiMe/l+C6PLBgdjYnwIpdRihuoX0BXA=;
-	b=3okbML5koBZfDZKbVrMfexQmnPForURQEogRLT/NoC9iGkvnMEm7bNt2aC9ChEeFS8Uu
-	 yVW9fkbzugOMp/WsWbKv84xh67GFJ8vnSlI79VcTvycLbvTjeGh/ZgS2yMe6G4DNbZ8V/
-	 UqT/f6UbsrMt9D2zfOtTXvJ9TehpKTksVrEDNMbtyGgOBLm+U14K3EKIr6+eW/D4GOSWN
-	 Mn/8ApyXSGeI+AAsueYBWlNKrOx3D1cyM6/wNNlNc5vyCsWTiQD4FbpwS3KqlvUP+A9+v
-	 cbb3CWctag5K2KvKcabxFk++tcWBEqH/KHKUJC+/ouI6zzYT4CsNdIKV2QSoMSysX4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287747;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=MjXVnvA+Arg56CbrGOUR551f5usN1T9fc9n6GR0dQdo=;
+	b=SmFFZ/5oav6O8xUK+gDJ+5GizVNvjWdkex9SIHO8nFnTPtOZyYzDcy7OEbGCmHOK3C/L
+	 ne8NbjimvLbV+pYOO3CCTQ/miHv9P84/7zGs/cPD4kJndIV+XMPhHabvG2vkBFeKMlC18
+	 iu+r1MqMSeI+WRrPxsWw5oDv93s5bQgQuOmQ9gDmBK1pXPCWTKjbIpS0BLBVt9eycisTZ
+	 6r9MmENDCA7ujM8x2MmY0l5tZPy2XDgGcBmA9CmNqZOW48O3sCuEXLDWh/ORRMaWK0xFK
+	 qjiuhQk4Qioi55bO7jPdBDTctD0zHbb3x5CexIs2JP6MHECGL6jI2s8jHPbGamOufhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SSNsMGQ9;
-	arc=none smtp.remote-ip=91.218.175.173
-Received: from mta0.migadu.com (out-173.mta0.migadu.com [91.218.175.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWnJZs4X;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82BB5606A334
-	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 08:39:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82BB5606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC3E606A322;
+	Thu,  3 Dec 2026 08:49:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SSNsMGQ9
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=wN0xHqpy8bJPuQp/5RJNflEDED+QJXrsV9adSEeGsxU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796287185; v=1; x=1796891985;
- b=SSNsMGQ9At/c+hqgkidR3gm2mUfuaKEu4J80lQzELuy34A+J7tRYo3A37tFfu2vAj7Qe9Dq/
- DfBdlCRKKMcjnD/Wt4QkFtzQkzJ4Z1f8P1Z1DuQLGgXvgySXEexBd0eELUPjkI5bglsJT+O9d0d
- KWmIN7gWFeY+SuM+hdsD1p/U=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 11a3384faef43118;
-	Thu, 03 Dec 2026 08:39:45 +0000
-X-Mizu-Trace-ID: 11a3384faef43118
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 16:39:30 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: netdev-bot+sashiko@kernel.org
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	tonghao@bamaicloud.com, razor@blackwall.org, shuah@kernel.org,
-	jiangjiehua1@huawei.com, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net v2 2/3] bonding: update slave array on link change
- for broadcast mode
-Message-ID: <axEqwoKBn16RFXBz@fedora>
-References: <20261201-bond_broadcast_updelay-v2-2-969e1844f2c4@kylinos.cn>
- <179627939278.3146.9699110701797983880@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWnJZs4X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DDEB1F000C1;
+	Thu,  3 Dec 2026 08:49:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796287747;
+	bh=MjXVnvA+Arg56CbrGOUR551f5usN1T9fc9n6GR0dQdo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=kWnJZs4Xk3oFuvFg4G2OdoPJY2Ax8w2PbE35oBGT4lYOZwK7qvfbooYH0VRwnV6t3
+	 knewpyt4ltF1Tp27tdFwVKG/I57htTwuHg2BpcrD8Rs1oyVxDU8886M+TYGD/hG/Bz
+	 7l6Kx9cW/DHmYsZF6NX7Z1QShegyu82+pBzM/4b6WMHkmyF77I6jZuUx0DRvVQXwM0
+	 YPRizKW3XjwLCkBlNMDabbClgfVd/L77CL4QAS0AVRrzTEEjT3x+fJbInN8iRh7MO+
+	 7oMpuNRk9vOJIa9HAzCSibawnXv3bON0bNQShihXF9/jIBPIByh4H8UMvlFbvOcMp/
+	 nFdoZQN4M/htA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xZ2Uy-00000006UYX-2atx;
+	Thu, 03 Dec 2026 08:49:04 +0000
+Date: Thu, 03 Dec 2026 08:49:04 +0000
+Message-ID: <867bhqycjj.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Justin He <Justin.He@arm.com>
+Cc: "oupton@kernel.org" <oupton@kernel.org>,
+	"fuad.tabba@linux.dev"
+	<fuad.tabba@linux.dev>,
+	Joey Gouly <Joey.Gouly@arm.com>,
+	"seiden@linux.ibm.com" <seiden@linux.ibm.com>,
+	Suzuki Poulose
+	<Suzuki.Poulose@arm.com>,
+	"yuzenghui@huawei.com" <yuzenghui@huawei.com>,
+	Catalin Marinas <Catalin.Marinas@arm.com>,
+	"will@kernel.org"
+	<will@kernel.org>,
+	Mark Rutland <Mark.Rutland@arm.com>,
+	"pbonzini@redhat.com"
+	<pbonzini@redhat.com>,
+	"seanjc@google.com" <seanjc@google.com>,
+	"shuah@kernel.org" <shuah@kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>,
+	"kvmarm@lists.linux.dev"
+	<kvmarm@lists.linux.dev>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v3 4/4] KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
+In-Reply-To: <PAVPR08MB9795C05106A4324E4B27C193F74B2@PAVPR08MB9795.eurprd08.prod.outlook.com>
+References: <20261128011447.3588988-1-justin.he@arm.com>
+	<20261128011447.3588988-5-justin.he@arm.com>
+	<86a4mnycqc.wl-maz@kernel.org>
+	<PAVPR08MB9795C05106A4324E4B27C193F74B2@PAVPR08MB9795.eurprd08.prod.outlook.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -68,47 +91,72 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179627939278.3146.9699110701797983880@kernel.org>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: Justin.He@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, Joey.Gouly@arm.com, seiden@linux.ibm.com, Suzuki.Poulose@arm.com, yuzenghui@huawei.com, Catalin.Marinas@arm.com, will@kernel.org, Mark.Rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Thu, Dec 03, 2026 at 06:29:52AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
+On Thu, 03 Dec 2026 02:32:23 +0000,
+Justin He <Justin.He@arm.com> wrote:
+
+[...]
+
+> > > diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+> > > index 523d71d4df13..d3b77ed53ef6 100644
+> > > --- a/arch/arm64/kvm/nested.c
+> > > +++ b/arch/arm64/kvm/nested.c
+> > > @@ -1553,6 +1553,37 @@ static u64 read_vncr_el2(struct kvm_vcpu *vcpu)
+> > >  	return (u64)sign_extend64(__vcpu_sys_reg(vcpu, VNCR_EL2), 48);
+> > >  }
+> > >
+> > > +/*
+> > > + * Allow a non-memory PFN only if it comes from a cacheable VM_PFNMAP
+> > or
+> > > + * VM_MIXEDMAP VMA and the system supports cacheable PFNMAP at
+> > stage-2. The
+> > > + * VMA is looked up after the PFN has been faulted in: the caller must check
+> > > + * mmu_invalidate_retry() against a sequence count sampled before the
+> > > + * fault-in.
+> > > + */
+> > 
+> > This applies to normal mapping as well, doesn't it? We already have
+> > the non-gmem path doing VMA lookups, so this seems rather superfluous.
+> > Unless this is covering something else?
+> > 
 > 
-> Critical: 0 · High: 0 · Medium: 2 (2) · Low: 0 (2)
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] In balance-rr, updelay is ignored for good after the bond has
->   been switched from broadcast mode.
+> Yes, this adds a second VMA lookup for PFNMAP. The existing lookup
+> in hva_to_pfn_remapped() doesn't expose the VMA attributes to
+> kvm_translate_vncr(), so the patch looks up vm_page_prot again.
+> PFNs in the linear map bypass this lookup.
 
-This issue has been noted in the commit description.
-
-> - [Medium] bonding: stale usable_slaves in bond_change_active_slave() on
->   LINK_BACK promotion
-
-This is a valid concern. I'm think maybe we should remove usable arrays
-for broadcast other than all these followup patches.
+I understand what the patch does. My remark is about the comment
+itself: it seems to indicate that this does something special, but I
+don't see how this behaves differently from the code we already have
+(all code paths release their respective lookup locks and then check
+for a concurrent invalidation whilst holding the mmu_lock).
 
 > 
-> Pre-existing issues:
-> - [Medium] This problem wasn't introduced by this patch, but ALB mode and
->   TLB with tlb_dynamic_lb=1 have the same stale usable_slaves problem…
-> - [Medium] This problem wasn't introduced by this patch, but balance-rr
->   never implements the rule in bonding.rst section 13.1 ('when a bonding…
-> - [Low] This problem wasn't introduced by this patch, but two comments
->   are stale.
-> - [Low] This problem wasn't introduced by this patch, but
->   bond_miimon_inspect() reads usable_slaves->count with a plain load…
+> I'd prefer to keep this local to arm64 for v4 to stay aligned
+> with the stage-2 fault path, unless you'd rather extend the
+> generic fault-in interface to reuse the existing lookup.
 
-I will add these on my todo list.
+I think this is the correct place for now.
 
-Thanks
-Hangbin
+> 
+> I also reproduced a spurious SEA when replacing PFNMAP with shmem
+> using MAP_FIXED. In v4, both PFN fault-in errors and cacheability
+> failures are checked after mmu_invalidate_retry() under mmu_lock,
+> before SEA injection. If an invalidation is detected, KVM retries
+> instead.
+
+I don't immediately see it, but I'll find out once you post the
+patches.
+
+Thanks,
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
