@@ -1,47 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311746;
-	b=qdijFZxv9Nbxrc9IQlw9gNa2fyCsR12pY94+1VH+9DyHdEdgJzoY4fyeaHiAur/Af0hB
-	 2Sfo00zxLiv3Uj1LpI5BQ+N3/H1YEY2KmcwwvntXPN2xSlfVqCkVB2sLAZXUG7fVaBkhg
-	 vpRQ0rDS2so+nOfeTXkHglpU1uiWagQ30ERX02d8mLxqURzgqeuAARPWL61TPrH4uJq5C
-	 SPHe5JY1sbpntMMWx46c43rvWTOovFwqHIBHEDWW7tnK5CM2EJjC53cAhzI8FoDc3TiAy
-	 SkJ/KB17IEawTHbwNnCq9F+GGXN3ZziUuOGphM6UyTeP3Hb1CSEJRjuz1aUETSfI/Ww==
+	t=1796311888;
+	b=CCULVLj47H513bzgi2rsvrAXVWPekDrIS2ynAKgUjpRJDTxF9bKNo4e/4KNu+7k/lLkJ
+	 VkIuYIMHfX5R8fpi1ZhMhhZNko8Vgw9JpkLTduioIxN27LcrN9WwPihrMyIvzjAzA65Mx
+	 Wdull8tGuiFpkJrFE6xH7SIP/EHANEhopv1J2YCe6DcNmx/L6ko3rMV7Lh9ZOLFMF0OY4
+	 BIMnPMwUzRUoWBNHBa7l+3sCCEPVnHs5Ytj/3/JTmknb2n7eUB5i0Y6O85cI4zJTqXT+v
+	 FCG9bb8JTtVUz9FjpD3myEmUazTCIErFrs3K6z14Xb4hOuyZ3Jc535AgFS5GNi+vB3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311746;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wOfl/7P/wMXO7vEhOEpdXD/5EOTNVIHn8uNjT9y1qwE=;
-	b=TriCcTx5iKC2P0oK+8GLq7M5H8mWdqPoEt8NcXYxLwfz4UGVnNHe4wSUjamz/GctFZSB
-	 yWKv14zcqyxGXRhn2QNuMWygf09ZnU5WoCQ1vs8KpIC5/7ZJWQayODWOb22ElMRiSlW39
-	 r1amqF6ii4BYNe3g9GUMp6l/LhpBeMVCoKTVlLhx3p/rHB04kOvle5glTTMgsLzknQeBD
-	 M9i69b3T/TGvAvlNajm1F7XiHUhPohoN87t+eOadORuUa8krhtKvXEIEB6MGvJTNCsZ/z
-	 6+Gh9mOVFbMvP//uEL9OfOe3kqQc1+za0gt5JdHnyzO1OrcmOwzR3MP2t8pfCduGSSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311888;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=ylIREuQpDe4vaLqJQaUBqvAuRd6gT9guJd6D3d30kC8=;
+	b=UWNwiSds2JIF/j9THjuVlNEBu72+SbdjW9aVmPaJ4ngFCB6oBf2b3S93NoNF6QG6iWU0
+	 nGuck3Qh+sfxaLcSxBb3lwYNuIkLHNPOWvUHa8tncdTexgWDmcyV5eOuDIQ1Iva0a+9b9
+	 E78sQjZ4uRRzV+Q2sQuymo3LFoLhDpp353DJpmdgXCRBoTndJpMKolG4Rs4HpsfdXIuf4
+	 v9fXxW1qwvabeZzjM0W4BKGiqTdtBl6c/0/jIdmvnM62irTbw6c1kGgnrqEumgec9wNRD
+	 j8uVfP2GqqV7WIkoVo5wHZ0D24p8glUvRKpoyLdP8bp6jX/plZfZxmNsbzkgOY0PUzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I1O5F1TU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYtQFvIP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB73B606A332;
-	Thu,  3 Dec 2026 15:29:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D030606A32F;
+	Thu,  3 Dec 2026 15:31:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I1O5F1TU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D31C61F00923;
-	Thu,  3 Dec 2026 15:29:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYtQFvIP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE0461F0089B;
+	Thu,  3 Dec 2026 15:31:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311745;
-	bh=wOfl/7P/wMXO7vEhOEpdXD/5EOTNVIHn8uNjT9y1qwE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=I1O5F1TU9qXQvUQxnesZV89okMcKcXAHCNBZ5nV0qa/hh8X+SH6x9aDl5FM09I37g
-	 5VXY6iNHQ78sKx434VwfXYfH/VbaTwmJxxmXMLJnB8+7orR/HoXXoGVQ/5/eBvom4o
-	 toN0AH9uTKCDFxkxZ7zMJs0zvQLa0f1bgnMsbbORmrag4HYh/Oi5gHUe7a8Cf9pzSE
-	 qfvKSpj5az6lPjpyn3kPEkcwsfKQDAtVkp/hLNIIezEOY1iS3Pp1IhOCuK1ek17B/f
-	 HfWNPVrSxzgHX6l+lamkKFTgnyDoq63zR670/TApGH9qDxZMs/x5tIOJO9+7ntH7oI
-	 AAVdpiqM4j4Tg==
-Message-ID: <fe1051b7-3902-49c9-a984-4101e17b3d0e@kernel.org>
-Date: Thu, 3 Dec 2026 16:29:01 +0100
+	s=k20260515; t=1796311887;
+	bh=ylIREuQpDe4vaLqJQaUBqvAuRd6gT9guJd6D3d30kC8=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=fYtQFvIPQgUfueu26QuyHtufuxqjOyRzotrdEJzhkvtOpksDdX1aO1ssFPrx3PFfC
+	 WSnBDgMCQ+F9J5q+0OCHinBMd2faBh94+EKFi1glEAtYC5e+8M7FmAx84rPpZ+x+fz
+	 +rOX4HkDXfrYN97YPPVPxB33B0U7tNQg5qvJ69mtogt+tPx72oE3XBGiGwn8lKmSFY
+	 ENslhi+J8wlD7nrsksRNm0/aMcy8Fk6wJ/3DJy6IyDCkq1EYcNtSdG3hbiQSUq6TjZ
+	 62ooJGfL2H3aLXuldWJs6W8p951hJszju9U+1SdWl0Df4KoHPsTwSN/GzIBheyDdEc
+	 k1nIa4bejpRAQ==
+From: David Hildenbrand <david@kernel.org>
+To: David Hildenbrand <david@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Nikolai Dokutovich <ndokutovich@gmail.com>
+Cc: Shuah Khan <shuah@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+ Michal Hocko <mhocko@suse.com>, Xu Xin <xu.xin@linux.dev>, 
+ linux-mm@kvack.org, linux-kselftest@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261201191644.44219-1-ndokutovich@gmail.com>
+References: <20261201191644.44219-1-ndokutovich@gmail.com>
+Subject: Re: [PATCH v5 0/3] selftests/mm: skip tests when FOLL_FORCE writes
+ are not available
+Message-Id: <179631188467.8564.10584230986448999983.b4-ty@b4>
+Date: Thu, 03 Dec 2026 16:31:24 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,80 +64,48 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 3/3] selftests/mm: skip the ksm PROT_NONE test without
- FOLL_FORCE
-To: Nikolai Dokutovich <ndokutovich@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <shuah@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Xu Xin <xu.xin@linux.dev>,
- linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261201191644.44219-1-ndokutovich@gmail.com>
- <20261201191644.44219-4-ndokutovich@gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261201191644.44219-4-ndokutovich@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-On 12/1/26 20:16, Nikolai Dokutovich wrote:
-> test_prot_none() fails when the kernel does not allow forced writes:
+On Tue, 01 Dec 2026 22:16:40 +0300, Nikolai Dokutovich wrote:
+> A write through /proc/self/mem into a mapping that is not writable needs
+> FOLL_FORCE, which CONFIG_PROC_MEM_FORCE_PTRACE only grants to a caller that
+> traces the target.  mkdirty and the ksm PROT_NONE test then fail instead of
+> skipping on a distribution kernel:
 > 
+>     not ok 1 write() failed
 >     not ok 5 ptrace write failed
 > 
-> Check the permission at the start of the test and skip instead.
-> 
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+> [...]
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Applied, thanks!
+
+tree: mm/core.git
+branch: core-7.5.misc
+
+Applied patches will appear soon in mm-next, followed by linux-next.
+
+Please report any outstanding bugs that were missed during review, so we
+can either drop the patch series or decide how to fix it up.
+
+It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
+though the patches have already been applied. If possible, patch trailers
+will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. Further, this is not a guarantee that the
+patches will go upstream. If in doubt, please check the listed branch.
+
+[1/3] selftests/mm: add a probe for FOLL_FORCE writes through /proc/self/mem
+      https://git.kernel.org/mm/core/c/39aeff5a
+[2/3] selftests/mm: skip the mkdirty ptrace write tests without FOLL_FORCE
+      https://git.kernel.org/mm/core/c/cef3c46b
+[3/3] selftests/mm: skip the ksm PROT_NONE test without FOLL_FORCE
+      https://git.kernel.org/mm/core/c/fd420b6f
 
 -- 
 Cheers,
 
 David
+
