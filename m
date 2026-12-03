@@ -1,59 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.205.69.214
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310509;
-	b=Hn8OplLCPZI1a2dE1Gs8JXkETed6gC7D5wQ7fS7giZJZHAIFmEm20Qp6lF8NhSuIRQRD
-	 lLEtg1tJL7vzc9X/X7SEmgXgepEJbe1Wa0o1xqOs7R25mJZa76nTnvySENwZEP0Hm8GPz
-	 4zdj0Vo5wb3thINC3WXoIWhr0SyLynixgiAci+OzBXLQJcZvXBHBk8dw8uQDrsmJvuWbb
-	 qa07oiYxZo/EGSCqUX/ED1RuaOBUFNLOUkTBU0reusUhBg/OAt0bVrUXvu8hYAZTJ1oRc
-	 LULUMtLuf/1Su+qLzO3m0ovFQ7S2Q82nav0lW5aRN87+DPNtBMryQMqXRi4TcaVl+4Q==
+	t=1796311386;
+	b=nHRY8iVfFDb9ub893kyoQtPU0YfZ2Kk62C3OnZTGatV4zX3uv0ST+AbFSTQupDDC4MB/
+	 Lx3OWuKVN5VSbGlLJcTzOvY2/WOqhyE+MKFkXwsOAPtjJItC5abGDyDea8fxSZ2vE7Y3Q
+	 nQ6EtX4rZsur39IwDjDj2oqI0Bwh3u7bE772+1M2IqK1D5Ri+tFTuvX7df5Qb8jTXZW1s
+	 y8N53xbBfcpS5mOcKggYZrc2Ry+X0RC9syVLp+pI6xPdQ7siI+kkBjVXOP9c92JNSRIvT
+	 IoX/uLydJIxCfgTvDV8YYZJK3Rn9E8Omw48H9SCYOX83kggH35hH4qtayxrUQTSpo7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310509;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=p8mC3iVE0L7Pq6W3wkZBouRz3rzuWHGN3texZdMyHeQ=;
-	b=xf939Xu/3C/auxIrfdqUHWPZfCN9dk7wxcr0HcpfLq5sUwHqSvpbMVVL06jNN/Ouot8d
-	 4Flu3TGTT4ts45YdJfVy6dfoDvanlhk4Pnc4IJD4naEyEijKS1NoEGPRX0cyIRanQxCL/
-	 Ae+az/BCtPjtytYDb/Q/LJNBvXvsumuuY5hn9jMo7h1Tji3/8sqMK4OknuGVfVvloSBTd
-	 Se4OF97Xl3tF0AarCEJX7ZCqMR88Elt7ELez4fO8cGZRtP6ckpHG8PlkXliMLeMupaKuX
-	 jX4YekZQOvHt08aU4seS4jQj3zflWpq2teum40asqQlFAfRXlIFjbkhjAEYrXgt4yLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311386;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Feedback-ID;
+	bh=84cBGvqP5pGUDkeznJqx+Aurv11klC/lEQHnBKw3ZZw=;
+	b=G7i2zwDkG4VhQ9oE9e2hK1BMKD1jpADg4aId8gGdrk8Ubs3Zs5bYpOK2CPrYiqJjwW6S
+	 nWtWsEO9/LOW6o/tgOcTR396aBAwJ2lgl7Q4z9zVpEdv4ypnZoptP4ec6fG+2kRlOnZup
+	 B+IjeWvum1JZDFZdEskXF4gds4wXgsuKGqDAa6ZJKvV96fsUeH5LdrOROPHK4hZJCQh3c
+	 bcKjqnivBr+cOHmmnsuKqNdJ2SSBoi56XODPQGMCNCMcgB3LhUWaPf3x57AAGTew4Oq5T
+	 WCaEIMYMJQESVUW3o44mXwbIoxT55Hlt20akEFNYm4Xx4NOg/BRhawcjob9w4J3/WPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U30CG7gP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=well-founded.dev;
+	spf=pass smtp.mailfrom=well-founded.dev;
+	dkim=pass header.d=well-founded.dev header.i=@well-founded.dev header.a=rsa-sha256 header.s=s1 header.b=X1AnITiC;
+	arc=none smtp.remote-ip=185.205.69.214
+Received: from mail.w14.tutanota.de (mail.w14.tutanota.de [185.205.69.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE80F606A332;
-	Thu,  3 Dec 2026 15:08:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E66CD606A322
+	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 15:23:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E66CD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=well-founded.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=well-founded.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U30CG7gP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6747E1F00896;
-	Thu,  3 Dec 2026 15:08:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310509;
-	bh=p8mC3iVE0L7Pq6W3wkZBouRz3rzuWHGN3texZdMyHeQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U30CG7gP3IEkHMJIDnTV/L19ghnuizieEagBuqrQFSLZcCV3iOCRnqt/fcS15isrx
-	 D7qNAyKtnOYAygmBQ9vPDqqDzL30OKIdhtjxM2nQ1yoEUiIfc/9cEvQ2yAL/sdLO6+
-	 RJET7UWW/8z38ksgwbB9YMzlW5RnMbBUuD3lqJo4l7Si68xQptbC5EaRYbn2d6T3zo
-	 BJ1RidpQc1vzVm2D2Y9gpLgjUDcA2FeZx3VlyBM7dFvLJ+LiabLpZG4d1/1nUdItiW
-	 4qSrIXJpRBafFjFPqrjTZYRLG4zJNudhavW8h2PsySnaLXH2fLw/IyUd38k55DpNTD
-	 6n6Wmts5clWDw==
-From: SJ Park <sj@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: SJ Park <sj@kernel.org>,
-	Brendan Higgins <brendan.higgins@linux.dev>,
-	David Gow <davidgow@davidgow.net>,
-	damon@lists.linux.dev,
-	kunit-dev@googlegroups.com,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [PATCH v2 1/3] mm/damon/tests/core-kunit: drop apply_scheme()-internal filter tests
-Date: Thu,  3 Dec 2026 07:08:17 -0800
-Message-ID: <20261203150821.730276-2-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203150821.730276-1-sj@kernel.org>
-References: <20261203150821.730276-1-sj@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=well-founded.dev header.i=@well-founded.dev header.a=rsa-sha256 header.s=s1 header.b=X1AnITiC
+Received: from tutadb.w10.tutanota.de (w10.api.tuta.com [IPv6:fd:ac::d:10])
+	by mail.w14.tutanota.de (Postfix) with ESMTP id 1EC371B67F8F0
+	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 16:22:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796311378;
+	s=s1; d=well-founded.dev;
+	h=From:From:To:To:Subject:Subject:Content-Description:Content-ID:Content-Type:Content-Type:Content-Transfer-Encoding:Content-Transfer-Encoding:Cc:Cc:Date:Date:In-Reply-To:In-Reply-To:MIME-Version:MIME-Version:Message-ID:Message-ID:Reply-To:References:References:Sender:Feedback-ID;
+	bh=84cBGvqP5pGUDkeznJqx+Aurv11klC/lEQHnBKw3ZZw=;
+	b=X1AnITiCJ/zEEFpAX3BDlQFCnq6vDrbcwSz/BnzXWvJndVOdMBeLMZoh3+/gZfUS
+	FA6xM+691rKvwN2AYjdYq7Y5iBBieheC/NgXD0co7tP8oAKCdq9U7H02tHXDbO7iBj4
+	RtwPz0q9DM7U7rr3UHm8PgAuyK9RpZg6DALaPyZzAkWSRRSFGdRAW3on2W/Jv3+W1sG
+	0mPJV5I31kUP4WEjV3dNqBVf8/qpa4iUXFCJV5avN1kdRd37Qt3Z4bbW9V9qtzbqQVx
+	lB41/nnj9WzVIYlPN9iMT5GicaK8ZOi5qqMYIq6MGhSdb9kgWnU5hy9JE+acPxOlgKO
+	hv09Mpxa0Q==
+Date: Thu, 3 Dec 2026 16:22:58 +0100 (CET)
+From: Ramses <ramses@well-founded.dev>
+To: Netdev Bot+sashiko <netdev-bot+sashiko@kernel.org>
+Cc: Jv <jv@jvosburgh.net>, Andrew+netdev <andrew+netdev@lunn.ch>,
+	Davem <davem@davemloft.net>, Kuba <kuba@kernel.org>,
+	Pabeni <pabeni@redhat.com>, Jbohac <jbohac@suse.cz>,
+	Edumazet <edumazet@kernel.org>, Willemb <willemb@google.com>,
+	Horms <horms@kernel.org>, Netdev <netdev@vger.kernel.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Kselftest <linux-kselftest@vger.kernel.org>,
+	Razor <razor@blackwall.org>, Hangbin Liu <hangbin.liu@linux.dev>,
+	Shuah <shuah@kernel.org>
+Message-ID: <P7wV1nk--F-9@well-founded.dev>
+In-Reply-To: <179626889957.3146.496772262611026903@kernel.org>
+References: <20261201-bonding-arp-reseed-v1-0-984d4a3991cb@well-founded.dev> <20261201-bonding-arp-reseed-v1-1-984d4a3991cb@well-founded.dev> <179626889957.3146.496772262611026903@kernel.org>
+Subject: Re: [PATCH net-next 1/2] bonding: reseed the ARP monitor when it
+ starts
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -63,248 +72,39 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Feedback-ID: 0163e381fa67fa966160938ffa017803050e57578bb1735d37cd25d20463a96a9bb3a550250bbc5eaa94bfdfd8cf3defcf1aa43859ae980630826bb8230f264e7f:015d0a5cb0e8a5f43808ced771848fee1ff9468754da0ce49deb9d950ebf71ac5c39d599abc252e5d539386e4b7fbcbac6:tutamail
 
-Two kunit tests that were introduced by commit 1c3352282063
-("mm/damon/tests/core-kunit: test the size charged for a filter-trimmed
-region"), damos_test_apply_scheme_filter{ed_sz,_sz_unchanged}(), are
-arguably doing duplicated tests.  Those are testing core filter
-functionality in damos_apply_scheme(), only because the filters are
-applied in damos_apply_scheme().  But the core filter functionality is
-already tested by damos_test_filter_out().  Remove the duplicated tests.
+> [Severity: Medium]
+>
+> When a slave is not BOND_LINK_UP, this branch moves last_rx and
+> target_last_arp_rx[] forward to jiffies - (2 * delta + 1) and leaves
+> last_link_up alone. Can that make slave_last_rx() later than
+> last_link_up for curr_active_slave?
 
-Signed-off-by: SJ Park <sj@kernel.org>
----
- mm/damon/tests/core-kunit.h | 210 ------------------------------------
- 1 file changed, 210 deletions(-)
+You're right. At enslave time a slave that is not UP cannot be the active one, at reseed time it can. In v2 only a slave that is UP and has carrier gets a fresh seed. The timestamps of the other slaves are only moved back, out of the up window, never forward.
 
-diff --git a/mm/damon/tests/core-kunit.h b/mm/damon/tests/core-kunit.h
-index 73c3bd6a9612..e7cef4792923 100644
---- a/mm/damon/tests/core-kunit.h
-+++ b/mm/damon/tests/core-kunit.h
-@@ -2007,214 +2007,6 @@ static unsigned long damos_test_apply_scheme_stub(struct damon_ctx *c,
- 	return 0;
- }
- 
--static void damos_test_apply_scheme_filtered_sz(struct kunit *test)
--{
--	struct damos_access_pattern pattern = {
--		.min_sz_region = 0,
--		.max_sz_region = ULONG_MAX,
--		.min_nr_accesses = 0,
--		.max_nr_accesses = UINT_MAX,
--		.min_age_region = 0,
--		.max_age_region = UINT_MAX,
--	};
--	unsigned long min_sz = DAMON_MIN_REGION_SZ;
--	struct damos_watermarks wmarks = {};
--	struct damos_quota quota = {};
--	struct damon_ctx *c;
--	struct damon_target *t;
--	struct damon_region *r;
--	struct damos_filter *f;
--	struct damos *s;
--
--	c = damon_new_ctx();
--	if (!c)
--		kunit_skip(test, "ctx alloc fail");
--	c->ops.apply_scheme = damos_test_apply_scheme_stub;
--
--	s = damon_new_scheme(&pattern, DAMOS_STAT, 0, &quota, &wmarks,
--			NUMA_NO_NODE);
--	if (!s) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "scheme alloc fail");
--	}
--	damon_add_scheme(c, s);
--
--	t = damon_new_target();
--	if (!t) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "target alloc fail");
--	}
--	damon_add_target(c, t);
--
--	f = damos_new_filter(DAMOS_FILTER_TYPE_ADDR, true, false);
--	if (!f) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "filter alloc fail");
--	}
--	f->addr_range = (struct damon_addr_range){
--		.start = 2 * min_sz,
--		.end = 8 * min_sz
--	};
--	damos_add_filter(s, f);
--	damos_set_filters_default_reject(s);
--
--	/* reject filter, region starting before the range */
--	r = damon_new_region(0, 4 * min_sz);
--	if (!r) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "region alloc fail");
--	}
--	damon_add_region(r, t);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 2);
--	KUNIT_EXPECT_EQ(test, r->ar.end, 2 * min_sz);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
--
--	if (damon_nr_regions(t) != 2)
--		goto out;
--	damon_destroy_region(damon_next_region(r), t);
--	damon_destroy_region(r, t);
--	s->stat = (struct damos_stat){};
--
--	/* allow filter, region starting inside the range */
--	f->allow = true;
--	damos_set_filters_default_reject(s);
--	r = damon_new_region(2 * min_sz, 10 * min_sz);
--	if (!r) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "region alloc fail");
--	}
--	damon_add_region(r, t);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 2);
--	KUNIT_EXPECT_EQ(test, r->ar.end, 8 * min_sz);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 6 * min_sz);
--
--out:
--	damon_destroy_ctx(c);
--}
--
--static void damos_test_apply_scheme_filter_sz_unchanged(struct kunit *test)
--{
--	struct damos_access_pattern pattern = {
--		.min_sz_region = 0,
--		.max_sz_region = ULONG_MAX,
--		.min_nr_accesses = 0,
--		.max_nr_accesses = UINT_MAX,
--		.min_age_region = 0,
--		.max_age_region = UINT_MAX,
--	};
--	unsigned long min_sz = DAMON_MIN_REGION_SZ;
--	struct damos_watermarks wmarks = {};
--	struct damos_quota quota = {};
--	struct damos_filter *f, *f2;
--	struct damon_ctx *c;
--	struct damon_target *t;
--	struct damon_region *r;
--	struct damos *s;
--
--	c = damon_new_ctx();
--	if (!c)
--		kunit_skip(test, "ctx alloc fail");
--	c->ops.apply_scheme = damos_test_apply_scheme_stub;
--
--	s = damon_new_scheme(&pattern, DAMOS_STAT, 0, &quota, &wmarks,
--			NUMA_NO_NODE);
--	if (!s) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "scheme alloc fail");
--	}
--	damon_add_scheme(c, s);
--
--	t = damon_new_target();
--	if (!t) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "target alloc fail");
--	}
--	damon_add_target(c, t);
--
--	f = damos_new_filter(DAMOS_FILTER_TYPE_ADDR, true, false);
--	if (!f) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "filter alloc fail");
--	}
--	f->addr_range = (struct damon_addr_range){
--		.start = 2 * min_sz, .end = 8 * min_sz};
--	damos_add_filter(s, f);
--	damos_set_filters_default_reject(s);
--
--	/* wholly inside a reject range: not counted at all */
--	r = damon_new_region(4 * min_sz, 6 * min_sz);
--	if (!r) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "region alloc fail");
--	}
--	damon_add_region(r, t);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, s->stat.nr_tried, 0);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 0);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 1);
--
--	/* wholly inside an allow range: counted whole, not split */
--	f->allow = true;
--	damos_set_filters_default_reject(s);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 1);
--
--	/* two filters, each trimming: the size left after both is counted */
--	damon_destroy_region(r, t);
--	s->stat = (struct damos_stat){};
--	f->allow = false;
--	f->addr_range = (struct damon_addr_range){
--		.start = 4 * min_sz, .end = 12 * min_sz};
--	f2 = damos_new_filter(DAMOS_FILTER_TYPE_ADDR, true, false);
--	if (!f2) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "filter alloc fail");
--	}
--	f2->addr_range = (struct damon_addr_range){
--		.start = 2 * min_sz, .end = 3 * min_sz};
--	damos_add_filter(s, f2);
--	damos_set_filters_default_reject(s);
--
--	r = damon_new_region(0, 8 * min_sz);
--	if (!r) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "region alloc fail");
--	}
--	damon_add_region(r, t);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 3);
--	KUNIT_EXPECT_EQ(test, r->ar.end, 2 * min_sz);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
--
--	/* a core filter that never splits: counted whole */
--	damos_destroy_filter(f2);
--	damos_destroy_filter(f);
--	f = damos_new_filter(DAMOS_FILTER_TYPE_TARGET, true, true);
--	if (!f) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "filter alloc fail");
--	}
--	f->target_idx = 0;
--	damos_add_filter(s, f);
--	damos_set_filters_default_reject(s);
--	s->stat = (struct damos_stat){};
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 3);
--	KUNIT_EXPECT_EQ(test, r->ar.end, 2 * min_sz);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
--
--	damon_destroy_ctx(c);
--}
--
- static void damos_test_apply_scheme_quota_sz(struct kunit *test)
- {
- 	struct damos_access_pattern pattern = {
-@@ -2780,8 +2572,6 @@ static struct kunit_case damon_test_cases[] = {
- 	KUNIT_CASE(damos_test_age_ms_filter_is_core),
- 	KUNIT_CASE(damos_test_age_ms_filter_interval_changes),
- 	KUNIT_CASE(damos_test_filter_out),
--	KUNIT_CASE(damos_test_apply_scheme_filtered_sz),
--	KUNIT_CASE(damos_test_apply_scheme_filter_sz_unchanged),
- 	KUNIT_CASE(damos_test_apply_scheme_quota_sz),
- 	KUNIT_CASE(damon_test_feed_loop_next_input),
- 	KUNIT_CASE(damon_test_set_filters_default_reject),
--- 
-2.47.3
+> [Severity: Low]
+>
+> bond_arp_seed_slave() decides the seed from slave->link alone.
+
+v2 also requires netif_carrier_ok() for the fresh seed.
+
+> [Severity: Low]
+>
+> This isn't a bug, but the commit message says systemd-networkd users
+> hit this. Should the patch carry a Fixes: tag and Cc: stable?
+
+The patch builds on the last_rx series, which is only in net-next, so it targets net-next without a Fixes: tag.
+
+> [Severity: Low]
+>
+> The new bond_arp_reseed_slaves() has the comment "Call before
+> recv_probe is set and arp_work is queued." Does this caller always
+> meet that condition?
+
+No, recv_probe stays set after a switch to miimon. With v2 the only slaves that get newer timestamps are UP slaves seeded to jiffies, so a racing receive loses nothing. I updated the comment.
+
+pw-bot: cr
+
