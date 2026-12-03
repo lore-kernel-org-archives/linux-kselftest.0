@@ -1,126 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318968;
-	b=DN8lLjKMXdRZh8STV9PIa4pDURXqyRsLYG5esuij4buf7UjD0cCqoRFK+4oJDmz5o0Bv
-	 OFTpio9IBP188U2D9Vgsd95lRcHobLyRdDsFV3kC9gLc3y0o3WLWjAbPfkrEyWGz+9cAk
-	 4oirTWo966SyS6Zw2sCBBW6x/lQhggT8Nmp/qwlpyrWwshDqjPD1tCoCbKSEYtCVo/eRw
-	 P1BKQRiMqdbTJYlC/WVpb7KgJFoyqm+ub60NRuKsdtlfFBo2vDuFFFc+/DIYEP3GZWkB5
-	 dWRelbKKasQZmRhDGwCqhlufLDTGb94tTPK+6ZYfkmaAaiMngyVYWxMQZUXvS6i8dhg==
+	t=1796319246;
+	b=CP5VB4t84rJYVzb3bMLEMF9qmeupR8LfqxbjYs7rebOQRPE2aft4c9MBjhX6yCYLhVcs
+	 7mwTJlU3SnHKW4YNE5AbQ2y0MdeWF7fcrYtkVjhVG1tHKm+VPSx5SaLTNaErhadn2sp3y
+	 LHza4HRJwO4qSeVx1UqDnpy4kd4+zA3YioVlAcOFJ5eaoqMQF0IJnTHSbJfBmuBg1M4Fn
+	 LpmJMTIWPm8HMLuXPXOf7T6/FTP2ENz7XGiNIa6C62sZCGkL62Rpa4AE8y7gfjJ8x7gat
+	 uA/cR5cX9hLqlUlpmszhwNLt6WDXyvCkf4vgXAWVGidji7LQNjImaMP1gl2RQORUfeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318968;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=hHcl0LXrh9g1VYphEXTVffp0Xn5aIwTvYODc3mu1vM4=;
-	b=SbmKfoBGh5tk1JFGWNx7xUBTIoJP0ydSir6/S5t52QSygvXUF7xOaisXfZXqZI9k4FCW
-	 UTk4CW5E30rD8yz78+VNUFU1hOQqLWQvupt7zXgeBvu6IayWBiiJl9rvlNifhfW659t3F
-	 hOAwWs3Pt8PlkefoX/t1xXGyQaek33P5IzQMppLMagv9tRjzt9DUSfP9B3d0VOi9JX7MG
-	 VU4IcIx6uT6Z+CZGWPUT3oLa8F2wEFv1oVuzeI9pHI27AyOQFVg98J1EiKecIO8kqA0Y1
-	 IF4gWj1cK+8DmVjyauAImPRNirJ1pLRXoNfadMKisGV0Mpia+nH7HZI4xpbOxVBlAqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319246;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=XblXgIPBh/JTrvw0njHIhz1RADWLgtQDj9QvCcfZTjY=;
+	b=mVCBpwzMV4hlec0E08oXcy9bTkJAjaH9qqV4ayrKhi2ilX659IEMG7r2ynY5pfIdSIts
+	 CNuh/R84hXTCoKfB/XBMhJvmRAkhydnOlUXVpiMw2NMf3z8JET5bnRudiZcow7cg3X2BN
+	 4COm0OUliV6qYlehYRIf7wOBjHRn9z6UUIyQJ+L/pEwxnpW5vwsR20ND/W/k6n4f/Fu0J
+	 WGQJxKPHBXYjIJGnQfOjdcaBxdaH1WsJDG47IU7QgVvwCFB/kwGc35r3HXWEKNDJKWJv6
+	 h4MZHJxAazWUoO7zKJSmmvAosZlBEvnFlyrbntGKmIVaioxZgRdai8b8zBsX+5Nf+GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=VGc4+yN2;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="d1La/KmL";
-	arc=none smtp.remote-ip=202.12.124.156
-Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsDY7vsL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ECB4606A332
-	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 17:29:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ECB4606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4398E606A32C;
+	Thu,  3 Dec 2026 17:34:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=VGc4+yN2;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=d1La/KmL
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 92E207A0132
-	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 12:29:26 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 12:29:26 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796318965;
-	 x=1796405365; bh=hHcl0LXrh9g1VYphEXTVffp0Xn5aIwTvYODc3mu1vM4=; b=
-	VGc4+yN2Zw3FquNyAFHfqeBBEiZ6fE6m1G1FUTSp91XuYRUEp89nLzmpcZDMfOVs
-	8eUdMiBYJqDGpHPN/509cDfTQOgkMpKM8wQh3QtrI0kkOV7vJ29b1x/D+gFU5gzy
-	A2liSINmSHNw/Hz5MtkWrbe1kU/l1QSQL+0sgRHNrGUc07ff49YLqEQCT3S3Z+Qa
-	oROZK4eqy8pn3VxOifmfUlfB2HIA4uiX0hpXcW0cK/VT0GNc0+p3dGPZfOq5Wb77
-	hWKsFwxC9A/vGb6Z9GTxeIpk6B+0Lc13GO4Of59Cb7+RSj/AH5/BF13vlpoQNdQi
-	q3wrfWP+IzXhTnaZ/TK4xQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796318965; x=
-	1796405365; bh=hHcl0LXrh9g1VYphEXTVffp0Xn5aIwTvYODc3mu1vM4=; b=d
-	1La/KmLhxNgAux8Myo7X1SQXRjPcgLPVHkx7XMnH9BXwLX7EYwTrNi/RuvVTO13r
-	az9qNG1MFmOPJSDU8qIWZQJ7wStU9/iFzBiRSLblEetzq2Mb56S/71td3J5fKZdq
-	oMi0rqRRRgDTLWdXk03ymSrnH0G5KYq/eExuOs3IgEYL3JzIwGX7Ozk8p9iAGP7Z
-	mM42PL7BVqPiM73NbHg1ATfc2DM9xL4J95pctiQr+UKFmpxwVLAukD9K4fYMcZzf
-	ohXwTil9h65ZWgLq7+9eun4/GVm8rYfrjYkYxV0mGvqmk6Ss8ZvgqEUrGzE67Cod
-	EEtSlILF6BzJ0EsISE+3w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796318965; d=fastmail.com;
-	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
-	rt=PGxpbnV4LWtzZWxmdGVzdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Zhft8kfIU86lfWOWjcMm9p4xrk3WegQgvNO+Uvy4Pt5QPFH
-	385OLPU+d6rMVpqxjKe9l2pBvTi/Kj0t8tUoZUO0SJds6mIBgZSMDVrHk2pr8Pjc
-	6LoU3Z0ATuLfZjPfBsWCJs3UviNHTONKm9D9VrH2uR618/gMBK3IxktVQD2eVZus
-	gugXdD0d8kUEFAta5UInbwUymZaR+1Fi3evrclPCgr8WsBc/JLA142sjYjViE6mk
-	0xXeaIpJv/D78oev4L/1McYeRSxGqsvA/HVompN0qNH98y9IE+XBs7lrmEa0jwFr
-	2AW41jxmagSvh5/LgW0bGmNW1/iIjmlz/3Y4/SA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:mzpoZGq48JXPGLRAf3VOSrAVUzD2wUDR0Y2CVFHMbtQ=:NvTTgRN9B8L4rlfq1gXId0LrHyodd22ItBjpKQo6uT0=;
-X-ME-Sender: <xms:9KYRazUGnibz-xUWqxYgFe3rHdHIzF_seC2qlM8jGHF5ZEmbRlSpwA>
-    <xme:9KYRax_BImxiOwX43Wo3_9zqyDE4FrwAE9Teo0hfl8PLmYDDx-AqnGBWZILL2b0p7
-    JjSSbD_J75N96QPKBlJ188HD-QK3eceQV0qTS2IvcZytb-P3jzFHHrD>
-X-ME-Received: <xmr:9KYRa7o10qv3B8PA4YtiqQ39yTwBFVsLB0ct1cL0iENmpii-VDt08F1y1nlaLnkyz7OZoZtrS-Re4By8Wy0>
-X-ME-Proxy-Cause: dmFkZTFkPidiWVZSrLZFycZG9fF5FypzypnlGjHveUc5AX+9219wASrFOa+JouFp/17R9+
-    Ft5/ZGWUEwbUuz0B0W1Vgp2kn7YINlsV9bvjyAZUuN70VBCQUpZfrziftKd7HKBLkgks8/
-    B1Zr9G1y3Jk141BZg+GsWiUedXmkq1aGR8/mFeJeKwRstJXAqxlXnR3BOdp2bdSKLfLupz
-    nuL8eC8Vp67e9PRdoQt/GOjy5XM3CG5YV69H23CalUXc2mSBWPz50ZoUvFPxwpM9JSKCW9
-    2s23Fs44JYt+l2oP4SCy9YLK5W9kc/+giAYXgtydc+IVDGVzkH4tPj70pVv2TxuUFN5PhR
-    bSR7Jf2X8I3SHmH204B4ebHT9ESVHe2o4DWzLWNFP4gU6o05yKpiOAmIBvxT0xdGy8lSfi
-    0S5CdzvhICFb40Oyav4sWFf1fFPqjRb6piyflJwwExn0yyT9OKzITObw6hu2DxBiTr4oJF
-    h33qOaxaQnmtsqmWuAiXXkSg3uB+HI0m8kwAzTyqHUhIsBya8unnqfRIlYhLBVMZ5TKcUm
-    Qv7Mt9W16cGr0vxU7BEu84D2Zyt4gYF7N4KAqDDBp32p6+T4UwBQ3dvIjJa3mZDz5CPyXz
-    a1lOMxFwtn1ISQNifewK4oy1A6TwNXVNKD7R49NvYeP+CbELyPWQd8aWxOZw
-X-ME-Proxy: <xmx:9KYRa8Kbqz2feUDN6DNYcHed9QzL38SxrRJ2fSDaxbnxByL0EBycnw>
-    <xmx:9KYRa2Oow9t4TUowXtCewci5EACO4c51H5vLHzmNIqWo3-nPSvs6jA>
-    <xmx:9KYRaxrwhX7SdlvUgSMM2TnrM7FThbOynY2Q_KWtfV0Fsnp01ch0SQ>
-    <xmx:9KYRaxJ6pJKLVQsxilDkyfL6wg6Qv-CKMMzPElrel80d49nW4jolaQ>
-    <xmx:9aYRa3_t3M9Nip3hiKbwuiKVMDQhABuNFxeJXAY1q34EeMbu41-peei1>
-Feedback-ID: i80b64ba7:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 12:29:24 -0500 (EST)
-Date: Thu, 3 Dec 2026 09:29:23 -0800
-From: Juanlu Herrero <juanlu@fastmail.com>
-To: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Shuah Khan <shuah@kernel.org>, 
-	Robin Murphy <robin.murphy@arm.com>, Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, iommu@lists.linux.dev
-Subject: Re: [PATCH 0/3] dma-debug: skip irrelevant buckets for partial syncs
-Message-ID: <axGmK54eeH7A436k@devvm8761.dkl0.facebook.com>
-References: <CGME20261110213736eucas1p1eab83ca5602049b731a5e4937b7d8c4f@eucas1p1.samsung.com>
- <20261110-zcrx-dma-debug-registration-v1-0-48743ea61631@fastmail.com>
- <778b6afe-b25e-4906-bf4d-c6cead3bddd3@samsung.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsDY7vsL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AC491F00893;
+	Thu,  3 Dec 2026 17:34:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796319245;
+	bh=XblXgIPBh/JTrvw0njHIhz1RADWLgtQDj9QvCcfZTjY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NsDY7vsLkD38A0+GCHhpGHGGsp62wxe/uXpJ2Pc3soU9Bl8R4ShVx36q0KSknJAt/
+	 uYWSp4Sy+f9Ib1ME4Xz4H/gPiGXH7D5VTe4ixYchDKVbRMzxAAlNSqesAAWAEV99S2
+	 LTyOqbVEZt64bYgYhNkWhn4NWF1RqNwlk9k3T1e1KT76/ScgChTm1wFNTqjkPTiUEe
+	 Nra+BQxtY2rw7n/NO+1i2405uJsBqkFp3XElGnk4BbBk9JYxr1la5j7DTdSaixeECw
+	 WWakai8AXtZKHVz8Cm2FG4HDUH+QwUZLQsQXVJA2NBz+lMhjh9QRYcIui91tURIzFE
+	 PF82fhHf560BA==
+Subject: Re: [PATCH net-next 1/2] ipv6: Use the FIB prefix length when
+ suppressing cached routes
+From: netdev-bot+sashiko@kernel.org
+To: leonard@lausen.nl
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, pablo@netfilter.org, fw@strlen.de,
+ phil@nwl.cc, shuah@kernel.org, netfilter-devel@vger.kernel.org,
+ coreteam@netfilter.org, linux-kselftest@vger.kernel.org
+Date: Thu, 03 Dec 2026 17:34:03 +0000
+Message-ID: <179631924394.3146.336826619374005468@kernel.org>
+In-Reply-To: <20261202173023.17220-2-leonard@lausen.nl>
+References: <20261202173023.17220-2-leonard@lausen.nl>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -130,45 +65,154 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <778b6afe-b25e-4906-bf4d-c6cead3bddd3@samsung.com>
 
-On Thu, Dec 03, 2026 at 01:17:34PM +0100, Marek Szyprowski wrote:
-> On 10.11.2026 22:36, Juanlu Herrero wrote:
-> > Make the ZCRX area size configurable, skip DMA debug buckets that cannot
-> > contain a partial sync, and add KUnit coverage for bucket bounds.
-> >
-> > Earlier Fastio ZCRX registration means with DMA debug enabled:
-> >
-> >   driver   pages    before     after      time saved
-> >   mlx5      65536   4.720 s    0.942 s     3.778 s
-> >   bnxt_en  131072  10.658 s    0.556 s    10.102 s
-> >
-> > These runs used an earlier patch revision and workload. Later
-> > SG-controlled CX7 runs showed no overall registration gain.
-> >
-> > Validation: KUnit with KASAN/lockdep, W=1 build and checkpatch passed.
-> >
-> > Codex assisted with implementation, review and validation.
-> >
-> > Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
-> 
-> 
-> It took me a while to understand this optimization and indeed it爈ooks
-> correct. I would like to take the whole patchset to dma-mapping-for-next.
-> Any objections about taking also the first patch via my tree?
-> 
-> Best regards
-> -- 
-> Marek Szyprowski, PhD
-> Samsung R&D Institute Poland
-> 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-No objections from my side, but I can also re-send the dma-debug changes
-separate from the zcrx selftest changes to make life easier. Jakub and
-Paolo what do you prefer?
+Critical: 0 路 High: 1 路 Medium: 0 路 Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix reads the prefix length from rt->from, the route that
+  created the cached exception.
+- [Low] Baseline decision: false positive.
+
+--
+
+ipv6: Use the FIB prefix length when suppressing cached routes
+
+This patch changes fib6_rule_suppress() so that suppress_prefixlen is
+compared against the prefix length of the parent FIB entry (rt->from)
+instead of rt6i_dst.plen. PMTU and redirect exceptions are /128 even under
+a default route, so they could slip past suppress_prefixlength 0. If the
+parent is gone, the old rt6i_dst.plen check is still used.
+
+Link: https://lore.kernel.org/netdev/20261117091340.GA581197@shredder/
+
+> diff --git a/net/ipv6/fib6_rules.c b/net/ipv6/fib6_rules.c
+> index 7efb0515b5c8b..2f43e4e48e0d0 100644
+> --- a/net/ipv6/fib6_rules.c
+> +++ b/net/ipv6/fib6_rules.c
+
+[ ... ]
+
+> @@ -298,10 +300,13 @@ INDIRECT_CALLABLE_SCOPE bool fib6_rule_suppress(struct fib_rule *rule,
+>  	if (rt->rt6i_idev)
+>  		dev = rt->rt6i_idev->dev;
+>  
+> +	from = rcu_dereference(rt->from);
+> +	plen = from ? from->fib6_dst.plen : rt->rt6i_dst.plen;
+> +
+
+[Severity: High]
+Is rt->from always the fib6_info that was matched in the table this rule
+is evaluating?
+
+When routes use nexthop objects, the exception bucket lives in the
+nexthop's shared fib6_nh. Every fib6_info that references the same nhid
+shares that bucket, across tables. fib6_check_nexthop() says as much:
+
+net/ipv4/nexthop.c:fib6_check_nexthop() {
+	/* fib6_src is unique to a fib6_info and limits the ability to cache
+	 * routes in fib6_nh within a nexthop that is potentially shared
+	 * across multiple fib entries.
+	...
+}
+
+ip6_pol_route()->rt6_find_cached_rt() finds the bucket through res->nh.
+It then matches only on daddr, plus saddr when subtrees are enabled:
+
+net/ipv6/route.c:rt6_find_cached_rt() {
+	...
+	bucket = fib6_nh_get_excptn_bucket(res->nh, NULL);
+	rt6_ex = __rt6_find_exception_rcu(&bucket, daddr, src_key);
+	...
+}
+
+Nothing checks that rt6_ex->rt6i->from == res->f6i. One bucket can hold
+exceptions with different parents, which is why
+fib6_nh_flush_exceptions() filters on ->from:
+
+net/ipv6/route.c:fib6_nh_flush_exceptions() {
+	...
+			if (!from ||
+			    rcu_access_pointer(rt6_ex->rt6i->from) == from)
+				rt6_remove_exception(bucket, rt6_ex);
+	...
+}
+
+Can the bypass still happen with a setup like this?
+
+  ip -6 rule add fwmark 1 lookup 200
+  ip -6 rule add lookup main suppress_prefixlength 0
+  ip -6 rule add lookup 100        (VPN table)
+
+  table 200: 2001:db8::/32 via nhid 1
+  main:      default via nhid 1
+
+1. A remote ICMPv6 Packet Too Big arrives for a marked flow to D.
+   __ip6_rt_update_pmtu() sets res.f6i to the /32 route and res.nh to the
+   shared fib6_nh, then calls rt6_insert_exception().
+
+2. An unmarked flow to D matches the default route in main.
+   rt6_find_cached_rt() returns the exception from step 1.
+
+3. fib6_rule_suppress() computes plen as 32. That is greater than 0, so
+   the route is not suppressed.
+
+The traffic then leaves via main instead of falling through to table 100.
+
+The opposite direction looks like a new regression. Suppose the exception
+was created through a default route (from->fib6_dst.plen == 0), and
+another table matches a more specific route on the same nexthop:
+
+- The old code saw plen 128 and accepted the route.
+- With this patch, plen is 0, so the specific route is suppressed and the
+  lookup falls through to later rules.
+
+The fib6_table_lookup branch above already uses res->f6i->fib6_dst.plen,
+which is the entry matched in this table. On the rt6_info path, the
+matched res.f6i in ip6_pol_route() is dropped before fib6_rule_suppress()
+runs.
+
+Could the matched entry be passed through instead? Another option would
+be for rt6_find_cached_rt() to skip exceptions whose ->from does not match
+res->f6i.
+
+The selftest added later in the series does not use nexthop objects, so it
+would not catch this case.
+
+>  	/* do not accept result if the route does
+>  	 * not meet the required prefix length
+>  	 */
+> -	if (rt->rt6i_dst.plen <= rule->suppress_prefixlen)
+> +	if (plen <= rule->suppress_prefixlen)
+>  		goto suppress_route;
+
+[Severity: Low]
+This isn't a bug, but with only this patch applied, no in-tree test
+reaches the rt6_info branch of fib6_rule_suppress() with a cached /128
+exception under suppress_prefixlength 0.
+
+The IPv6 suppression cases in nft_fib.sh go through fib6_lookup() with
+lookup_ptr == fib6_table_lookup. fib_suppress_test() in fib_tests.sh only
+checks that nothing crashes.
+
+The next patch in the series closes this gap. It is "selftests:
+netfilter: cover IPv6 prefix suppression with a PMTU exception" and adds a
+"suppress cached default route" case to nft_fib.sh.
+
+That case creates an MTU 1280 exception under the default route. It then
+checks the device returned by:
+
+  ip -6 route get dead:1::99 from dead:1::1
+
+That lookup goes through ip6_pol_route() and reaches the new rt->from
+logic.
 
 -- 
-Juanlu Herrero
+Sashiko AI review 路 https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202173023.17220-1-leonard%40lausen.nl
