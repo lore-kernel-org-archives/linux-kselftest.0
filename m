@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796264378;
-	b=du3UNPh4HiDxRvDZFLOy3WgaRcHPc+jmQZ+N4OUcevNaKKI6qm6ks3qHv6ICxwOojrQ0
-	 4LC3KdzsSyK+bLKj12GxluqF/7foHU5eot6zU2Ve0qMzmWVVCCZW6nJYjYNhK2+OZK6at
-	 BV4/7xxv4ctBSrs7hX7jSEQdym43PVcAL9BsKaaiXontUUsLhD1pwc5jNidIz+AZl+AUq
-	 czzc96Z499xl6r+3LkZD7U4tgoZQnASMVQG957m0wl2jrJOadr13VbytInNVbor+FOjnV
-	 Z6QeinjOf5+XYqLoW6ig1wBi6dQgFZFtbywdFdcu0nTuWZv9EboxpEtUsKJYt850ivg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796264378;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Importance:User-Agent:X-Mailer;
-	bh=sv032rBcpQfRtNDAdgYh7e98yeXNXymFsY8Okrr3Kic=;
-	b=lLsE8Yhh1O8n4paruqbv2P93VQcz0gHRD4+b3iZ218nUxzc73GdB/akVqxvHG7ckGtzd
-	 ciyS3hKB1PbNarwqPc/opK/7MdZpPHuYAdJgBXcvVDb0d0P5sevgIw+zU3mk3Ozwyr3NO
-	 1WbUcIw95luU9s0bVqco5ghIICGMA0FSMa+5dGo/VFtlmEfbggNy21d2VjUOqb3wcMaYh
-	 Ue+pRMDRUSr0XGorlKrIcNypwt4qM+dUC82GcVEzWmpNAPv6m8JeZbsFbtNj0NpJYHscR
-	 vJ60yiwlwkabFk+j5kDSNf2r2eGGQZvHImB9J+FdAbqftSz7ji0vWZmdSjaghoSVfRQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=asgari.net;
-	spf=pass smtp.mailfrom=asgari.net;
-	dkim=pass header.d=asgari.net header.i=@asgari.net header.a=rsa-sha256 header.s=zmail header.b=QIRucv3J;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.50
-Received: from sender-of-o50.zoho.eu (sender-of-o50.zoho.eu [136.143.169.50])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.73
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796264412;
+	b=EypxbZEOYFN/2y6xhhTXNTid0OAK+KFTQAuCki5n3WSs+hTpAV9btFynxU3gdnPTqjoX
+	 3ecsMLApgw2IypzeDXnBiF/VWDH1nraI29YuFb5vE1VYz62846YFg+oU4qH2C29D82K7W
+	 X83Ovl4SrNmVOQTAr2m1Ojvl3j1st3K/DonkRRSyNwhLJwQGGFAo+rFyKYTrrQbhj2Fvs
+	 R0Pe2/08A5nch4PqUtgtaeQSTrqP8kW+9oaXW954n2Nhinzp94Q5CwD8zWfdlODm8L9ZB
+	 wOpxx0FD1Yt1Uq5VQYuARZm9WUiSfMwF08JagjnTr40G7dCWV/r615fFEwLuh1Blc/w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796264412;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8pXI14Gc0eWGJNaRar5F3hdPGpQBvkm58CTIBMwDUQQ=;
+	b=nzWimUZ+PgqpVpIwNWto4m/2ydvJ9xfip5ATwLmXAvTUHHNAqYlbTId0lbez4OeLxCq6
+	 UTWe/aS8L9R/I30btNc5Ou4rwevDn5X8ab84wxhnje+OBjWVd3FvEI/Ap2xqhspUna2Uu
+	 wLuxEcVyJ9WcX9jyo058oOcJH0iiom4SLbnm2fKAqdmdIcaGKSwQGjfqxZQSUY+B7tcnL
+	 q4Y97avGCxYbdcbv8ySQ2BBwva53p8aNq0CbWDaWfpp0p9oAcEQ/YW4ZhlSXJTAo+Q5Lh
+	 DTX5WXLvZnRl3wuSUVxrLgjClnCL42BsfBz94CXriyzXvRw4lU6FB+QMUurEJQN7isw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Lrxuxkff;
+	arc=none smtp.remote-ip=95.215.58.73
+Received: from mta1.migadu.com (unknown [95.215.58.73])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52671606A322;
-	Thu,  3 Dec 2026 02:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52671606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=asgari.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asgari.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8A5606A337
+	for <linux-kselftest@vger.kernel.org>; Thu,  3 Dec 2026 02:20:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A8A5606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=asgari.net header.i=@asgari.net header.a=rsa-sha256 header.s=zmail header.b=QIRucv3J
-ARC-Seal: i=1; a=rsa-sha256; t=1796264348; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=HRkP69oSiZm96TeQKKpRHAzmv6eZDACNJCYie6LemYEQ7S109r0/TvpKA9ot1TWbhVBE152pX/iBTV3nVEqbiPebzFLlwwea9p2aVRGoHXOVePaMMcBiXWn6hSmtM5W50o0XmlgWzBiv88FIOaZAaYll4x4NHna1nOTKi4QE5GU=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1796264348; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=sv032rBcpQfRtNDAdgYh7e98yeXNXymFsY8Okrr3Kic=; 
-	b=CJ+v2aRSTTXq4C2ahkvvR4l/zvGOL8n0xGKuJ/of852OX1TZyZCFaa0n8jgnNZZVZL+66WkPCETZ48tTz4vxAL8iDdAANvP+HXvn2rDqCc/4He6pMvj7xKp5l6+l88B62XDjFqMUe1PHKu5t7FBMUp/vLLRTvdOXJgIrChXowsQ=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=asgari.net;
-	spf=pass  smtp.mailfrom=alireza@asgari.net;
-	dmarc=pass header.from=<alireza@asgari.net>
-DKIM-Signature: a=rsa-sha256; b=QIRucv3Jn7c44A2goUg1s3rVzoVbSsr/5tpWaFllKgzFb/W5PShDvBfwi9ZR1LJW6ZAu2i+hgiWRcOviv1wdfHtPfuG8vaJwPVWja5DkDFc4cMh6Y9/H7rZm/tglWqWGmsi7tD9nGAM9lBbrRjg2Twnyw+qPDm0YPOcYwsNP1NE=; c=relaxed/relaxed; s=zmail; d=asgari.net; v=1; bh=sv032rBcpQfRtNDAdgYh7e98yeXNXymFsY8Okrr3Kic=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: from mail.zoho.eu by mx.zoho.eu
-	with SMTP id 1796264348253560.0219917246263; Thu, 3 Dec 2026 03:19:08 +0100 (CET)
-Date: Thu, 03 Dec 2026 03:19:08 +0100
-From: Alireza Asgari <alireza@asgari.net>
-To: "huizhu" <hui.zhu@linux.dev>
-Cc: "netfilter-devel" <netfilter-devel@vger.kernel.org>,
-	"linux-mm" <linux-mm@kvack.org>,
-	"Johannes Weiner" <hannes@cmpxchg.org>,
-	"Michal Hocko" <mhocko@kernel.org>,
-	"Roman Gushchin" <roman.gushchin@linux.dev>,
-	"Shakeel Butt" <shakeel.butt@linux.dev>,
-	"Muchun Song" <muchun.song@linux.dev>,
-	"Andrew Morton" <akpm@linux-foundation.org>,
-	"David Hildenbrand" <david@kernel.org>,
-	"Pablo Neira Ayuso" <pablo@netfilter.org>,
-	"Florian Westphal" <fw@strlen.de>, "Phil Sutter" <phil@nwl.cc>,
-	"Shuah Khan" <shuah@kernel.org>, "Tejun Heo" <tj@kernel.org>,
-	"Vladimir Davydov" <vdavydov.dev@gmail.com>,
-	"Chris Down" <chris@chrisdown.name>,
-	"Zhang Jiao" <zhangjiao2@cmss.chinamobile.com>,
-	"Song Hu" <husong@kylinos.cn>, "cgroups" <cgroups@vger.kernel.org>,
-	"netdev" <netdev@vger.kernel.org>,
-	"linux-kselftest" <linux-kselftest@vger.kernel.org>
-Message-ID: <1a239b2ca50.36a66e22694686.5140051424523797730@asgari.net>
-In-Reply-To: <20261115-b4-nfqueue-memory-accounting-v1-2-b9cc30819997@asgari.net>
-References: <20261115-b4-nfqueue-memory-accounting-v1-0-b9cc30819997@asgari.net> <20261115-b4-nfqueue-memory-accounting-v1-2-b9cc30819997@asgari.net>
-Subject: Re: [PATCH RFC nf-next 2/9] memcg: bound memory.high delay
- arithmetic
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Lrxuxkff
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=8pXI14Gc0eWGJNaRar5F3hdPGpQBvkm58CTIBMwDUQQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796264406; v=1; x=1796869206;
+ b=LrxuxkffYkPpKTCd0T5U++0BCY/Y+lOV1KZuEtKF/M33xNsJYFnGlF0KzHBnW7ysSQxxZNPN
+ 7mwHe8tRfdkgLPpDiQRQaJkaFzMBWnXCz2+uW0f+3xZfSTdgQh+orUM9DuQ/sSbGv+K6fPBBoio
+ /IWLqQU41H+SSHD8GvjS8zOg=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id d28ef897923103f2;
+	Thu, 03 Dec 2026 02:20:04 +0000
+X-Mizu-Trace-ID: d28ef897923103f2
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: rppt@kernel.org
+Cc: pasha.tatashin@soleen.com,
+	pratyush@kernel.org,
+	chenhuacai@kernel.org,
+	ardb@kernel.org,
+	shuah@kernel.org,
+	ilias.apalodimas@linaro.org,
+	akpm@linux-foundation.org,
+	baoquan.he@linux.dev,
+	ruirui.yang@linux.dev,
+	guodongtai@kylinos.cn,
+	kernel@xen0n.name,
+	graf@amazon.com,
+	liukexin@kylinos.cn,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kexec@lists.infradead.org,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	linux-efi@vger.kernel.org
+Subject: Re: [PATCH v6 4/8] kho: Add kho_disable()
+Date: Wed,  2 Dec 2026 18:19:43 -0800
+Message-ID: <20261203021944.11381-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <aux8MKSzObmqUBta@kernel.org>
+References: <aux8MKSzObmqUBta@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -82,27 +83,27 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-Importance: Medium
-User-Agent: Zoho Mail
-X-Mailer: Zoho Mail
+Content-Transfer-Encoding: 8bit
 
-Hi Hui and Zhang Jiao,
+Hi Mike,
 
-I saw your discussion about combining the memory.high fixes here:
-https://lists.openwall.net/linux-kernel/2026/11/18/558
+Sorry for the late reply.
 
-I worked on the same delay calculation in my NFQUEUE RFC. One case
-that might be useful for your combined fix is a task with one page of
-deferred debt when usage is three times memory.high. At HZ=250 the
-expected delay after the final clamp is 500 jiffies (two seconds).
+On Thu, Nov 05, 2026 at 02:53:04PM +0200, Mike Rapoport wrote:
+> The idea behind KHO and liveupdate is that the system uses kexec + KHO for
+> reboots after the cold boot unless a new cold reboot is a must.
+>
+> Doing one yes, one no, breaks that assumption.
+>
+> I don't like a global kho_disable() API. It's ambiguous and fragile.
 
-The case is in memcg_high_test_delay() in patch 3 of my RFC.
-https://lore.kernel.org/all/20261115-b4-nfqueue-memory-accounting-v1-3-b9cc30819997@asgari.net/
+I see, thanks for explaining. I'd like to keep the design simple too,
+so I will drop kho_disable() in v7.
 
-Would it be useful if I adapted that test for your series?
+The table is only missing if the cold-boot kernel did not install it.
+For that case, kho_fill_kimage() on LoongArch would return -EOPNOTSUPP,
+so kexec_file_load() fails at load time instead of KHO being turned off
+at boot.
 
 Thanks,
-Alireza
-
+George
