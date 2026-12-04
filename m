@@ -1,138 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404879;
-	b=sLdxZOPuGMhX+KHIPZzJW5xZrwQNjL/IAOPVVRRpLqlkoACUuIMPmzV4+O4vCHQ0rWKI
-	 miqUlvw78ZO9slgSZgy9Kw6EZFoAYqhuM2n9tGvAWqWFNipmXhW95iAbv5go6JcTKquL/
-	 u+bj8XU6cKSdFhmgNbpcoLSV3RliORc1If99owe3yMK1ZZqZWS8BJfT7dHgwcitM4MUvL
-	 rg3f0eZ502P9fJuMKxpjfT+uzkjbIIrCthCLXnZTVL532/i4yJRKR2AOchCc+gjTFvJtC
-	 JM2lTwAyQPyflepoZQVEhpunsoccLljlxDTgnZXW5VQjnoyrsHBLAMRr97r162nvxbg==
+	t=1796405218;
+	b=dkUBDpZUoUMa+2WH/ZP4hU6Akm5uOr2+zVMYhCghXnc3vL/68VqYcFVVXlEgV+y08x3d
+	 T39PIc519cpIyxtoWe9DqvtBwW4CiEnFkPGwbyKVdSpSupZYEQGOcUpLQxm8UiKIaW9lm
+	 9niRXmT5J2RabF8y+n2qp4kZqus+dVEoRGtsLG+8hjNJIRSC1ptOVaDkofS3kKUwNVFXB
+	 2GKrhPAo6sOLwGeOkvORsZv4+2s+MLo9G/3TTCIosCOR6SDK36827laYD0CSeYLRp3SR8
+	 JZBQ/mlvm7ZE5vRuxb+i2SyDN7ccLDBWkDqAK1BtahCgvQmK6jh5Xs18c4qwssC1bwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404879;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=RNbMBJYa4KEHtyLAKmxP/NYvMzTIiskqcYiS4Ysxoas=;
-	b=Nz3dtIMDiCi3aApZMAkq/xQZPLGhOilktxNYwnsCTO7BJmDZl9x8cIB0TIvETiIcyOdm
-	 p5t/Wbua/Zn4/zp9Y+FyK1IXJL8ZWd/uIEq8TkWnPrOr0xay6WRdvpGnKdzG8gTfs6e1S
-	 ITdjjrfXUmwY8JuhmnTwcPqdXaHRz2CFXYMeWCg6crnpYA53RXkm63orh2Neau9s2rd0X
-	 nSsVBDTSt+xUcQuuCH6v2tErm7nSykvCHNneQ48qK575eFf3sPRvnGzmNDR0RL33OrBEb
-	 irwKxJ98dIiEt5xhe+Pm+nZNFpXQFZrf0EI4oE3BNhUaJyari/QjHacdNpuMCMWXV9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405218;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Ty5jLbtYal5Uz/h1pVnlkSEcTV/f2n1quS8FKsKaS2M=;
+	b=H5O+F9rItG1HJEQHBycN9ndGLJZodzhHgm1R4FHlNm0a0vcVnGcPtPDMrSS7zEdT8mYS
+	 ULwpPbe8XMXpGs6KIWvRq+egR0GUy18vuYHm1qjPnszQdGl27XmZg7cCVCHTrm/LKtCwp
+	 xc23Ckk5tSnDZSWTHmcHnYM6cl5ETpVDHvWNQ9bRdCY8HmbK0yFaHyNYORH1OlaYOKj/8
+	 q2SGslOM/DCelb80GcAkdWfeepqb6vURe9Zdcpu+I+7FiOTOo/TpnVClHvcSmy1NypbWN
+	 VapQ57s+NKxBwPOu0K9Q6+HCcgVVEEtwOOgrfXR0PD9gcDaDQoMMAAydwBOaNoqixEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=queasysnail.net;
-	spf=pass smtp.mailfrom=queasysnail.net;
-	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b="VK/vS0GD";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=npuslhQc;
-	arc=none smtp.remote-ip=103.168.172.136
-Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b="DtP/wwLu";
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E1EA606A32C
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 17:21:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E1EA606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A1B4606A322;
+	Fri,  4 Dec 2026 17:26:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A1B4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=VK/vS0GD;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=npuslhQc
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailflow.phl.internal (Postfix) with ESMTP id 9968313801F0
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 12:21:18 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Fri, 04 Dec 2026 12:21:18 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm2; t=1796404878; x=
-	1796412078; bh=RNbMBJYa4KEHtyLAKmxP/NYvMzTIiskqcYiS4Ysxoas=; b=V
-	K/vS0GDTEiXRVzHgQOb28LdHhPYlhuWPUuk0QwaKoCvFYGWSXYgEnH3eP48nVbdy
-	uj1CsvzyEKA878KmdY5z1y+5RTlE2INnj2Tu55/RftrgsTvnszmZJ7fHVv8TFZ0C
-	JHewopNPb9CPLu7lYJPnnPjpDIh2Q8Qy9037Us9mjjyg9ukgvU/NOugluTNpBO8V
-	9f3YCXRbKYH48xLJK0fT6Gd04wq8sFybkgX7+gSwNBUbt+hAbmXVJ56Hfic19sd0
-	8zKiEl5Z663af2X51Fbg09lbiK50y7L7iMaq7+iBNd9fpaB3aPaz/GFI0KImLji1
-	V3oLX9jKZzDUnkaF2Yg5Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796404878; x=1796412078; bh=RNbMBJYa4KEHtyLAKmxP/NYvMzTIiskqcYi
-	S4Ysxoas=; b=npuslhQcfAvS1NXP6K6RcGMQ+tbl7+d/3Q6Hl6tJrm71ceqdU30
-	vRBQ0pMlJPdMJvLJKztlBvBYzGDhY4ui5s9iQqxa4ZUdMUbMUXMDxi8PEW9wc779
-	ZVD/fUf7q3/l1hsbXySmTOSJhqsm5pCiteep9PaujT9Y1JKhsDfCOWzAE7fbZdKk
-	vBcH5AV0GasS4NzfUVfrDUPt4AIPdCPiA9EMydzEAJ0u/kXSXf69CZwfyYfrZZ1X
-	VQqtUWUHPIprYWapDCPqHDbt0ohpftla64w7EDTeAmW8S43DVmXw/PUTuv4Na3h6
-	PV5nYHvkhteW/Scnm8U3uVnvDM3C9+0nv9g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=queasysnail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796404878; d=queasysnail.net;
-	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
-	rt=PGxpbnV4LWtzZWxmdGVzdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:ERE7vHuwBDQ93Gvw10gv3ahoIX9NfNB8JqfDTvs1L4P/oIx
-	51FuHBrYkflWGf2j2XhbS+/dMkhDWYxEiEba/oBPWQcEsjBF2JQdUsjL0qst0NWg
-	OM7m7yk1OIQvzfRfk7LeXwkaYGuLFyc54Pp35CARcDrMd2QcBjxr0FDWnZqQy46a
-	gfMCAj0Rlk14lNlOwAfADbkLXTS7WRcv6E0lK0KFKT7MWp/twFxdv5HYsGCF4PwF
-	Qigf2wbK8zH32r/sLPZXXph6SV9rZWo0FH8CrJf+/JIMW5OuJncRWwO8KJ8mDm5/
-	xw7pb4PSPILmNStkmymDIGUiI5XyG+huhXpsPcw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:TX0l3H0KPwaaXLyiS22gWYSOVI92lgZDEgD1HeV20kY=:jrsfYCpxkut0FsGBNhgQ0clCiI/48vgC9UtUj0LSc4o=;
-X-ME-Sender: <xms:jfYSa5BVwOXbRHJi3YKN0Sqw-hilRJAmpBmzShhF5KSLQV1_N3ersg>
-    <xme:jfYSa5LVTHYkmZBR2DjC4_FD0bFWVeccfsBunV1yVBfPUV-_f2yRuqYtjU6e899qi
-    LoSSDk8SKv0FmM2ClqvmYOhNY-G9tgvQcZPQkAvZHXK2slqWXjHNxN60g>
-X-ME-Received: <xmr:jfYSa4oA8kvLIgXA6RKQj47oR8nI0UigAO_pPjibeAA2u3eChfQL2Bof-iE>
-X-ME-Proxy-Cause: dmFkZTEozyvHhBdIx0F3bcTR1maZw61sY7fqPbw7pmE151X7MRC2fnMn96N1/CU0ZgGlUo
-    4TiGpTKJX8I0/l5U9eHuu5vUgxph1kpqHLsSzcV4z+h/WrPUQm3dX5k2F59TpyUvW/LRaw
-    4apwOqLvEK+5UT9h9deQJHLJbHwsBaGO7QTqWkoGK03waZ894pTjCK/zyNuL3106UffM55
-    ZuFvInnsVWzgqMo4ATXv8RA5PG/VO6a+PkjN/JfgcjlpGs6BmsRfdihS6W8p42Mcb1l9yT
-    aQ6FLbhNQM/mNknxFGTq0PZpuZUndsCNEYtQrBqwISfG6XCtdhzeH2tc4MkIDltM0QLzTC
-    j8a9NGTIpu74I8RcnPA2V9EVCtw6zzA2MXn05ijeLmEMavX/BpEkhe/kYiUFE5yVgFG2rZ
-    JzLb3HXE44wFgbiHAhRrwbf4kD/YN8n2AdNUBGGEUXH3dsGB48curKLjgHhVSLVlsF0xsw
-    1Srq0IUQcbK8pNmfbudnPF04OIMIhjvamUC36Wph0OsLCw1vMnx49+lP61du4BxxXJ+G4h
-    iX6fxEZ5mqHQn/tooOcIZ5/uROXKVPkqrTh73kYTtiXnTkZqpjTSF3yflzNNnzFfKxqFMJ
-    tvrnhkxyVnvE6Jw+7sInMq1LD0TPF9CTV7m0aFcdNbB6KjQXHtwcKe2yDXBA
-X-ME-Proxy: <xmx:jfYSa6Pdz7M0JxrPdwD7hfnHGuqu-Lc-KbO9xJFtMa9iXx75n1PzJw>
-    <xmx:jfYSa9Ns4Mord6WvbBjL5MLu3aBbg6cgZVacxBzUTCF1jwZgKp6hPA>
-    <xmx:jfYSa03bKFKsSYE1jYxe8ovDT1Mp2W8QyRz1NlJlPuX4NWKaEM5R7g>
-    <xmx:jfYSa52elPmpudGFXNJAIT05cHHxY4EHx2vKDd4j7Z2ZgJRathgCbA>
-    <xmx:jvYSa26gkx4puhsup9WakCR2VGxoYFYin317Zw_-wwuh54oLNNV2SBOk>
-Feedback-ID: i934648bf:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 12:21:16 -0500 (EST)
-Date: Fri, 4 Dec 2026 18:21:15 +0100
-From: Sabrina Dubroca <sd@queasysnail.net>
-To: Martin Belanger <martin.nvme.dev@gmail.com>
-Cc: Chuck Lever <cel@kernel.org>, John Fastabend <john.fastabend@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	Hannes Reinecke <hare@kernel.org>,
-	kernel-tls-handshake@lists.linux.dev,
-	linux-nvme@lists.infradead.org,
-	Alistair Francis <alistair.francis@wdc.com>,
-	Martin Belanger <martin.belanger@dell.com>,
-	Daniel Pereira <danielmaraboo@gmail.com>
-Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
- kernel
-Message-ID: <axL2iyuw7WxHz3Zp@krikkit>
-References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
- <au5JP__7P_PzwDUe@krikkit>
- <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
- <aw6-EhjhIh5TuHIt@krikkit>
- <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
- <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
- <2e7566b3-6b8e-40fa-99f3-033d7b276207@gmail.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=DtP/wwLu
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=Ty5jLbtYal5Uz/h1pVnlkSEcTV/f2n1quS8FKsKaS2M=; b=DtP/wwLuERM+JjzsX9LLzUjSTM
+	Wzom+CUNVo5WD/D3gEySIufw/mC7oxQ46Xy0/Xj8dcR4SltXcsA8Nb2QEIf9KJL3H8LpC+oj182Nk
+	dHAkJjTt9gIiLJrpCoP4Q7nEZuACeTieuALOxc9szwPyzRa7EnSgx5Z73FBg/dq2DwradQl3XhefZ
+	8dNKKbBNuVmXrgaUWj6xtg0TxIYZID5QW5ZRp5gXXA7h8jyvDoB0yDHm+S3R9R7+IyaTmkUt6+MMJ
+	KY7BlEacfaRpLdDQxXOJoWPMq0IytIYnhIve8TWS84q7QKauN8Ai6ixMWNgphT5pCwQWGtSdxm1Wj
+	RRXQAQeQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZX3a-0000000Ed8b-2t2G;
+	Fri, 04 Dec 2026 17:26:50 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 8B1753006DD; Fri, 04 Dec 2026 18:26:48 +0100 (CET)
+Date: Fri, 4 Dec 2026 18:26:48 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: juri.lelli@redhat.com, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v14 01/39] sched/deadline: Hold a reference on the
+ deadline donor of a boosted task
+Message-ID: <20261204172648.GY2668804@noisy.programming.kicks-ass.net>
+References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
+ <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -142,30 +81,95 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <2e7566b3-6b8e-40fa-99f3-033d7b276207@gmail.com>
+In-Reply-To: <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
 
-2026-12-02, 14:12:21 -0500, Martin Belanger wrote:
-> Hi Chuck,
-> 
-> On 12/2/26 13:51, Chuck Lever wrote:
-> > Do you have a long-term plan for KeyUpdate for hardware offload?
-> 
-> Not yet. Today the device path supports only TLS 1.2
-> (tls_set_device_offload() rejects other versions), so a TLS 1.3
-> socket always uses the software path. KeyUpdate in hardware needs TLS
-> 1.3 offload first.
+On Thu, Dec 03, 2026 at 09:58:15AM -0500, Mathieu Desnoyers wrote:
 
-This is in (slow) progress, and includes KeyUpdate support, which is
-quite complex:
-https://lore.kernel.org/all/20260917224355.2288021-1-rjethwani@purestorage.com/
+> +#ifdef CONFIG_RT_MUTEXES
+> +/*
+> + * Make @pi_se the deadline donor of @dl_se. The caller holds a reference
+> + * on the task of @pi_se, unless @pi_se is @dl_se. Put the reference on
+> + * the old donor.
+> + */
+> +static inline void dl_replace_donor(struct sched_dl_entity *dl_se,
+> +				    struct sched_dl_entity *pi_se)
+> +{
+> +	struct sched_dl_entity *old = dl_se->pi_se;
+> +
+> +	WRITE_ONCE(dl_se->pi_se, pi_se);
+> +	if (old != dl_se)
+> +		put_task_struct(container_of(old, struct task_struct, dl));
+> +}
+> +
+> +/* Reads of the donor of a waiter before the lookup falls back. */
+> +#define DL_DONOR_TRIES	8
+> +
+> +/*
+> + * Make the deadline donor of the waiter @pi_task the donor of @dl_se. A
+> + * boosted entity holds a reference on the task of its donor. The donor
+> + * is the deadline task at the head of the chain. It can stop waiting
+> + * and exit before the chain walk reaches @dl_se: that walk can be
+> + * preempted.
+> + *
+> + * The donor of @pi_task is read without the locks of @pi_task. Another
+> + * CPU can change it meanwhile, and put the last reference on the old
+> + * donor. That CPU stores the new donor first: read it again then. The
+> + * old task_struct stays readable while the rq lock is held:
+> + * put_task_struct() frees it through call_rcu(), and the rq lock holds
+> + * off the grace period.
+> + *
+> + * Each failed tryget_task_struct() means that another CPU stored a newer
+> + * donor. This holds as long as every writer of pi_se holds a reference
+> + * on the new donor. A writer that breaks this rule could leave a dead
+> + * donor in pi_se, and every read would fail on it. So stop after
+> + * DL_DONOR_TRIES reads, rather than spin forever with interrupts off.
+> + * Warn, and fall back to @pi_task itself. It waits on a lock, so it
+> + * cannot exit. If it has no parameters of its own,
+> + * replenish_dl_entity() handles it as a donor that left the class.
+> + *
+> + * The caller holds the rq lock and the pi_lock of the task of @dl_se.
+> + */
+> +static inline void dl_set_donor(struct sched_dl_entity *dl_se,
+> +				struct task_struct *pi_task)
+> +{
+> +	struct sched_dl_entity *pi_se;
+> +	int tries;
+> +
+> +	for (tries = 0; tries < DL_DONOR_TRIES; tries++) {
+> +		pi_se = READ_ONCE(pi_task->dl.pi_se);
+> +		if (pi_se == dl_se->pi_se)
+> +			return;
+> +		if (pi_se == dl_se ||
+> +		    tryget_task_struct(container_of(pi_se, struct task_struct, dl)))
+> +			goto set;
+> +		/* Pairs with the ordering of refcount_dec_and_test(). */
+> +		smp_rmb();
+> +	}
+> +	WARN_ON_ONCE(1);
 
-Since TLS offload is currently transparent to users, we want it to
-also be transparent for 1.3.
+*groan*, so it feels like this WARN is something that could be
+constructed to trigger, which would be bad.
 
-If you have time, you could run some tests using those patches. Maybe
-you'll hit some issues that haven't been seen yet.
+All this takes is for a high frequency pthread_cancel() or somesuch, no?
+Create a ton of high prio tasks, get them involved in a boost chain and
+cancel them.
 
--- 
-Sabrina
+Or am I missing soemthing?
+
+> +	pi_se = &pi_task->dl;
+> +	if (pi_se == dl_se->pi_se)
+> +		return;
+> +	if (pi_se != dl_se)
+> +		get_task_struct(pi_task);
+> +set:
+> +	dl_replace_donor(dl_se, pi_se);
+> +}
+> +
+> +/* Make @dl_se its own donor. The caller holds the rq lock of its task. */
+> +static inline void dl_clear_donor(struct sched_dl_entity *dl_se)
+> +{
+> +	dl_replace_donor(dl_se, dl_se);
+> +}
+> +#endif
