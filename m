@@ -1,54 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.126
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355334;
-	b=k5cF3Nm9tDLJwiszqKnYscJCcoOOhfxxsrJ3LZyI/gpUa7OqwwtSMJo39FjIbNTLaMBa
-	 RTV7vP/yZLhmTXmy0lyNQ6pxvz+YMyzU7CAB9BEskXyO1BWEug9kcKRMLbjKhxg/tLVze
-	 Bt7vEFi16Ah733m8oSNKdLhtpD7rke8VVxra+uCd5EjdN7XaZFTZHXFI22niUc19IdicV
-	 ar3ZfsGp+t0A1/zB//xcdT37c1BrkzeQm/z1A7vWYONt40eEK+eZviJg6K3RUfgfwnMs0
-	 l/890bgWq0kuCng2UHbDNd1e3HQtNzpMPbYtlVaJbdbtbYLP6aPeIbcdLqaJSj0eLJQ==
+	t=1796356923;
+	b=Jy5KrO26jQ4LsKnw4XCsI+U0t0U9wl1mqZrCjeIUFdEewpDVkFmqH03ytWbmFdaLIis6
+	 NxcCLcLDDR3f8PQoO4AlGe165uvhzLmgywFKjOC3KaZVGhgollOB524ygeZ4l4S5jWEYk
+	 Kp8Iltzvt9EYQ46MFZ1ZtIh685pC/+mSVWt1i41g9ol3yVk/PgYoo+oQQ4Q4id6z8AuDe
+	 +uaVSXVhXM4k63xoxw2L08eQq02uZv2Dkx1ODO2edqCLB2HI297JI+9+KN42N26OPlfvR
+	 wPxD8iTNMo2vW4jNINNhJnNYPoZOHkKQlGxHN5lz0Dl4VMpPUZwgMO9k7dLWIENVuyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355334;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MF1ZJxuPPg8L6L6+IFzCx8EqLaejgNow6QHbqHN3Ymo=;
-	b=4tTzVrXh//7GgFWFLx4ljlmsqxAul08gUS/9yDS4hGk26DD9MmTEOqIaQgUFb7ts1+eF
-	 f/zAFisB76SgA6JnEDObop552TLJ39hqk7eVVFEhx7t1pOw/wmMkXzneePNwQ+EYbXAVA
-	 2TWUn+zO96k27w3ZIh8tNjhErx/VkF67ASu52WDyJF9AZ/J1tEUM3nzuCUYeiv8khU3Cb
-	 ZsjLaknWjXpJ8c3yqsNpG5RFWwR6uknPaCCc1E341Z4nbb5ivQ+IRu7KKEhhKrtoH1JmZ
-	 kGgOX4AOYsugL+Z+xfbcHaRytrRbu0uOMrpG1REbrppOBx7t1mGzdybxd/POmkH8Z8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356923;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=6IkYzfrDO8c1R7Fo+da9vM4kkVNBIZnIAb2/tK8KrV8=;
+	b=p5+enlYIVPte3eUodtufUO2PC0TJTxdPCT92XCqdwSzELryC/doKa751bqByHWgg2rd9
+	 3wH+RX6MK5Yp5mef9J52t9yuGrQE2jmtf3DJu6gC00cQ/osf+a59wqFtwevkWVXYKkXpN
+	 CZdU1XwM1OucjiiaWk0FVtpXg6Bz5Nsur99nCqXi6DBGBJdGIMm5USoJoQ/OmxVHOkqjz
+	 WvNVDaGCTqmE0rOjE0ea+PBCWtxtbqeij2BhNRYqkYybwZdqPSBuFvd5MbXcqNyAj1UiQ
+	 Ogk1zjOrWJR9uBKI6OVU//HnadVGgPF5sk09c9k6H+FDzDaodnZgYjwJI6buAcdgHQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pLVhISuQ;
-	arc=none smtp.remote-ip=91.218.175.126
-Received: from mta0.migadu.com (out-126.mta0.migadu.com [91.218.175.126])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0q5dp3bj;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CABF606A32C
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 03:35:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CABF606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6EEE606A32D
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 04:02:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6EEE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pLVhISuQ
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=HcbLsosqpGgdGxY2NPxf0p/ngXUOO9mGIS0veFcwImY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796355331; v=1; x=1796960131;
- b=pLVhISuQjhq7I7PjCH6fUXPImZbqonY8l+Vz4J7VtF+K+DAsmLLbYkAREyWeAIUlmgqsK0sC
- DO5xtKDnTTURaLKGQCQBh01vZ36qPYpcRUdUsYooOXAHeJ/nsBdbNGaZKLcmNRnRVD+flHVmOYR
- 1w31YnsZEe30/0RDQRcdzjJ0=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9d2e481c69df70e0;
-	Fri, 04 Dec 2026 03:35:29 +0000
-X-Mizu-Trace-ID: 9d2e481c69df70e0
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f8bc8937-46d8-4f20-9c1b-460f579a5c6c@linux.dev>
-Date: Fri, 4 Dec 2026 11:35:23 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0q5dp3bj
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so349874a91.3
+        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 20:02:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796356922; x=1796961722; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6IkYzfrDO8c1R7Fo+da9vM4kkVNBIZnIAb2/tK8KrV8=;
+        b=0q5dp3bj7kFe60IqDIeRDNGon7prEL+XSEAc0fF2QHY/1rGmKCtWtySS8km+1JHJ71
+         HHuKWq2e/rHBFPfrEX4h8MaVscPrEtZXna8qzbFF5lCdjEo9kh2gGufE4mVzr+XWAW+1
+         VaOb1PyFDArFQD5bEJU0nUdEeZr+h887KkaCLiVyUs8sXIwIVMH15Ojid4SPjSvQOQk1
+         AYv2TokZGw7hrbjCTMYKrnBaGt3JX5tpB2MFCayxi6+JAY9BE/ABWx5pxUB2o4lCl6Ti
+         Fgco3E8YBVIK6OtqcMH/5Tq+HkAd085sNr+UZtNA3HfO6x/rJB7tWyOaI64c85cvJJWm
+         X1qg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796356922; x=1796961722;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6IkYzfrDO8c1R7Fo+da9vM4kkVNBIZnIAb2/tK8KrV8=;
+        b=gpq7xOPoELPpLgH3Yk1u2ZjR+ngi/s3uiTnV8q5WB3fvvo5b7LAfgzjoZbLqHgibcH
+         ZYIf4XEv0j6M8qzUwgubf81SHg5KqzqVOyiFaTvM6QptXelJEU3VOcV66t20FLg7yqUA
+         It8dvXnuigkmpoolvbQ0z9zR/pbmzGvqCkSOtzNgcB/So+cdIwjoE251FIUjPI3n9tK5
+         ic8Y6EQYbA13pCePe388Jjz0xSsB+7TgQOfU1DfP5qwWmRtiLYu4Vih7TxiL8a5tHztt
+         4VL+BnIkNCoorRoxOlfJjNFjPbKLufyU7bbuOilIOrUjSUZDPGzf9N3uJ16xXfsi7aWX
+         uAkw==
+X-Forwarded-Encrypted: i=1; AL+hErHQxCfMgp+8jIQm5C2yOMa4/0bGwfsaz03tYKLgYd/nq8uDyAZXgGN57Dyc++gnrKdXvAKVh1UbM/+T6iEcrYs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9TsB6ExFE/ld5oD7OtsXo8YW+iap/wJhcz8d61cwNJmxFf7bYg
+	lZbjFRcxf+qKXplB3n6dRTUxqz7NmTAuGyKMJX14sHmJfYaFuP6tFHq3
+X-Gm-Gg: AZFdTZdhFjRPQGyvG5iw2miz0qdDKvS6DWzj0kCU3Z/HpVUvNtKeBDY3/AFLsMha6ue
+	4ifdDVW3ZuRoenashIzmRNbds3UZwh66rMI2v2yNRYAMityo0128K/DRYLQM60WHSNTv5ta6kvk
+	Iij1o7KsnZb1njdpPk/wOVU2zaSj0NVgwcO9qcSYz1FUNTm5/7s5p1Za9OIYxEnPcREpmLAw2m9
+	zZUwTSEsGyWgPBK0ia/vl6nWCAeDSId8SzQg1II9E8R6n+EZRPeHHjg3mskkWxcKqmzwSG/Z6XS
+	9Iv96Ftq5Z7rCRltQ0THml4hYuiZ1g8Q/JrR42+AEo5orucudG3LYsYgXZBTsGu3eRn3nrnqDI2
+	HxTtVld+9DmJ/9BUHGP57IUW9mjjTcTkwVMPBcIMufNqAhEhGWeHwR7GiBWNZk9pa8P28bzabKf
+	p20aBEJA6A+WOg4y2jXXgkKuYIJ3Ol+vd8/eypFcNglZmR0gWRou0SMTgyBKleOpCoEeyLnsls4
+	lleo8QjjFJF3U1ZH06KOqSbMd7+FWPE3/FqBLepKNCdI0l6dA3X5Mun8cIc4l14hVdrpnLhbisp
+	RBWH5iZ3sg/jvi6SjmECIgwBAhzL6JHZV3RSTzSHgM0N3Zemo5ND1Cn6wwBMegm1GX1dftyiGqo
+	wi46tbgCO9VT1QgQ65ToWB5D4h4rhPDkFhQ==
+X-Received: by 2002:a17:90b:2241:b0:3b3:cae0:2b6c with SMTP id 98e67ed59e1d1-3b5e067825dmr687212a91.34.1796356921571;
+        Thu, 03 Dec 2026 20:02:01 -0800 (PST)
+Received: from localhost ([153.61.198.244])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d7a6b5sm6994057a91.14.2026.12.03.20.02.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 20:02:01 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 04:02:00 +0000
+Message-Id: <DNBNDSJSGYHX.1AHY82UXTEESJ@gmail.com>
+Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
+ <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau"
+ <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "John Fastabend" <john.fastabend@gmail.com>,
+ "Steven Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu"
+ <mhiramat@kernel.org>, "Mathieu Desnoyers"
+ <mathieu.desnoyers@efficios.com>, "Peter Zijlstra" <peterz@infradead.org>,
+ "Ingo Molnar" <mingo@redhat.com>, "Arnaldo Carvalho de Melo"
+ <acme@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Mark Rutland"
+ <mark.rutland@arm.com>, "Alexander Shishkin"
+ <alexander.shishkin@linux.intel.com>, "Ian Rogers" <irogers@google.com>,
+ "Adrian Hunter" <adrian.hunter@intel.com>, "James Clark"
+ <james.clark@linaro.org>, "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski"
+ <matt@bobrowski.net>, "Shuah Khan" <shuah@kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
+ <linux-perf-users@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH bpf-next 1/4] bpf: Add log support for perf link_create
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Leon Hwang" <leon.hwang@linux.dev>, <bpf@vger.kernel.org>
+In-Reply-To: <ff1ab41f-f6ec-49bb-90a1-5cfb9277f52b@linux.dev>
+References: <20261202153739.57959-1-leon.hwang@linux.dev> <20261202153739.57959-2-leon.hwang@linux.dev> <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com> <ff1ab41f-f6ec-49bb-90a1-5cfb9277f52b@linux.dev>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -58,168 +117,11 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] cgroup/cpuset: Update the parent when a partition
- switch adds CPUs
-To: Hang Zhengyang <hang.zhengyang1010@gmail.com>,
- Waiman Long <longman@redhat.com>, Tejun Heo <tj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
- <mkoutny@suse.com>, Shuah Khan <shuah@kernel.org>, cgroups@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261203195843.187930-1-hang.zhengyang1010@gmail.com>
- <20261203195843.187930-2-hang.zhengyang1010@gmail.com>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <20261203195843.187930-2-hang.zhengyang1010@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+On Wed, Dec 02, 2026 at 10:20 PM Leon Hwang <leon.hwang@linux.dev> wrote:
+> Perf has no equivalent of netlink extack. I'd like to pass a 'const char
+> **errmsg' to the perf attach helper, so it can return a static error
+> msg. On failure, BPF_LINK_CREATE can write the msg to the log buffer if
+> errmsg was set.
 
-
-On 12/4/2026 3:58 AM, Hang Zhengyang wrote:
-> When a valid partition is switched between "root" and "isolated",
-> update_prstate() updates isolated_cpus with the CPUs the partition has
-> and then calls update_cpumasks_hier(). That recomputes the exclusive
-> CPUs of the partition with compute_excpus(), which leaves out the
-> exclusive CPUs of its siblings. If the partition has no
-> cpuset.cpus.exclusive and a sibling has released exclusive CPUs since
-> the partition was created, the partition gets them, but they are not
-> taken from the parent, or from the top cpuset for a remote partition.
-> update_cpumasks_hier() does that for child partitions, but not for the
-> cpuset it starts from.
-> 
-> Example on an 8-CPU system:
-> 
->    cd /sys/fs/cgroup
->    echo +cpuset > cgroup.subtree_control
->    mkdir A1 B1
->    echo 3-4 > A1/cpuset.cpus.exclusive
->    echo 2-5 > B1/cpuset.cpus
->    echo root > B1/cpuset.cpus.partition	# B1: 2,5, root: 0-1,3-4,6-7
->    echo > A1/cpuset.cpus.exclusive	# B1 is still 2,5
->    echo isolated > B1/cpuset.cpus.partition
-> 
-> B1 now has CPUs 2-5, the root cpuset still has 0-1,3-4,6-7, and
-> cpuset.cpus.isolated shows only 2,5. Switching from isolated to root
-> instead makes two load balancing partitions overlap:
-> 
->    WARNING: kernel/cgroup/cpuset.c:919 at rebuild_sched_domains_locked+0x4f8/0x890
-> 
-> The same happens when the sibling was a partition root that became a
-> member or was removed. A remote partition also triggers a warning in
-> remote_partition_disable() when it becomes a member later.
-> 
-> Take the new CPUs after the new state is set, as update_cpumasks_hier()
-> does for child partitions: with update_parent_effective_cpumask() for a
-> local partition and with remote_cpus_update() for a remote one. If the
-> parent can't give them up, for example because it has tasks and no
-> other CPUs, the partition becomes invalid.
-> 
-> With this patch, B1 gets CPUs 2-5 in both directions, the root cpuset
-> keeps 0-1,6-7, and cpuset.cpus.isolated shows 2-5 when B1 is isolated.
-> 
-> Fixes: 2a3602030d80 ("cgroup/cpuset: Don't invalidate sibling partitions on cpuset.cpus conflict")
-> Cc: stable@vger.kernel.org # v7.0+
-> Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-> ---
->   kernel/cgroup/cpuset.c | 41 +++++++++++++++++++++++++++++++----------
->   1 file changed, 31 insertions(+), 10 deletions(-)
-> 
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index aa82080dd1fa..bc5b0fa5199b 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
-> @@ -1909,11 +1909,11 @@ static void remote_cpus_update(struct cpuset *cs, struct cpumask *xcpus,
->    * update_prstate(). An error code may be returned and the caller will check
->    * for error.
->    *
-> - * The partcmd_update command is used by update_cpumasks_hier() with newmask
-> - * NULL and update_cpumask() with newmask set. The partcmd_invalidate is used
-> - * by update_cpumask() with NULL newmask. In both cases, the callers won't
-> - * check for error and so partition_root_state and prs_err will be updated
-> - * directly.
-> + * The partcmd_update command is used by update_cpumasks_hier() and
-> + * update_prstate() with newmask NULL and update_cpumask() with newmask set.
-> + * The partcmd_invalidate is used by update_cpumask() with NULL newmask. In
-> + * both cases, the callers won't check for error and so partition_root_state
-> + * and prs_err will be updated directly.
->    */
->   static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
->   					   struct cpumask *newmask,
-> @@ -2081,6 +2081,7 @@ static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
->   		 * This can be called from:
->   		 * 1) update_cpumasks_hier()
->   		 * 2) cpuset_hotplug_update_tasks()
-> +		 * 3) update_prstate()
->   		 *
->   		 * Check to see if it can be transitioned from valid to
->   		 * invalid partition or vice versa.
-> @@ -2213,9 +2214,8 @@ static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
->   	}
->   
->   	/*
-> -	 * For partcmd_update without newmask, it is being called from
-> -	 * cpuset_handle_hotplug(). Update the load balance flag and
-> -	 * scheduling domain accordingly.
-> +	 * For partcmd_update without newmask, update the load balance flag
-> +	 * and scheduling domain accordingly.
->   	 */
->   	if ((cmd == partcmd_update) && !newmask)
->   		update_partition_sd_lb(cs, old_prs);
-> @@ -3008,8 +3008,9 @@ static int update_prstate(struct cpuset *cs, int new_prs)
->   				 ? PRS_ROOT : parent->partition_root_state;
->   
->   		/*
-> -		 * A change in load balance state only, no change in cpumasks.
-> -		 * Need to update isolated_cpus.
-> +		 * A change in load balance state. Need to update isolated_cpus.
-> +		 * The cpumasks change only if a sibling has released exclusive
-> +		 * CPUs, see below.
->   		 */
->   		if (prstate_housekeeping_conflict(new_prs, parent_prs,
->   						  cs->effective_xcpus, NULL))
-> @@ -3077,6 +3078,26 @@ static int update_prstate(struct cpuset *cs, int new_prs)
->   		isolated_cpus_update(new_prs, tmpmask.new_cpus);
->   	spin_unlock_irq(&callback_lock);
->   
-> +	/*
-> +	 * A sibling may have released exclusive CPUs since cs became a
-> +	 * partition. update_cpumasks_hier() recomputes the effective CPUs of
-> +	 * cs and would include them, so take them from the parent, or from
-> +	 * the top cpuset for a remote partition, first. This has to come
-> +	 * after the new partition state is set so that the new CPUs are
-> +	 * accounted with it. If the CPUs can't be given, cs becomes invalid.
-> +	 */
-> +	if (isolcpus_updated) {
-> +		if (is_remote_partition(cs)) {
-> +			compute_excpus(cs, tmpmask.new_cpus);
-> +			if (!cpumask_equal(cs->effective_xcpus, tmpmask.new_cpus))
-> +				remote_cpus_update(cs, NULL, tmpmask.new_cpus,
-> +						   &tmpmask);
-> +		} else {
-> +			update_parent_effective_cpumask(cs, partcmd_update,
-> +							NULL, &tmpmask);
-> +		}
-> +	}
-> +
->   	/* Force update if partition is disabled & update effective_xcpus */
->   	update_cpumasks_hier(cs, &tmpmask, disable_partition);
->   
-
-The fix looks correct to me, but it also makes the code more
-complex. update_prstate() now needs separate local and remote handling
-for the switch, and update_parent_effective_cpumask() gets one more
-caller with special cases to document.
-
-This would be much simpler to fix on top of my rework series [1]. There
-the switch is done in partition_switch(), and the fix is just calling
-local_partition_update(), or remote_cpus_update() for a remote
-partition, at its beginning. Those helpers already take the new CPUs
-from the parent and invalidate the partition on failure.
-
-[1] https://lore.kernel.org/cgroups/20261101114206.2434398-1-ridong.chen@linux.dev/
-
--- 
-Best regards
-Ridong
-
+It won't help.
