@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422073;
-	b=mPJWTwDV8U7I0I9/xgH6ZvkkusDWpnYN225C5vrmFThVDeR6qcICfZeFhO9bMvktxR9c
-	 eA2lZbaw2ziKxJN57XH3ScMHWaZuUPJ2YgZwZckpYVtNZM+s7vBOh0Tx87SjfKejgRo9S
-	 0pyxnnVyWtucGvfDSFFNdCmkHJWVd2wJdLrpCKBfWLk+fxXYVerzSfXNDxgV/GxS9g0eF
-	 YvKj47QNUhY5sjfMVskxxMTWJkKsAffJV79yxX6tAT9naOD8iIA+zyKSS+FBMtVP1iK63
-	 781Wjq12q3eNFGCOTAAxrynsmBt6KML7T91kxeiJYTfvStQ7w2YsWiZ9qUAd5QwTq4g==
+	t=1796422075;
+	b=jP1y4SSozJKhpF+25zMdB3eooOFARINCfssp1QqtcRGyuu6zVpxlXf66wdBb+H0DGFcL
+	 NXPFaVLbeM1/PJPuFESoj6J0a0V+qAmpxe6q/4IoE2IPLivn80HnkvlaqVs+Oogq9GhX+
+	 AaBwjjPMknNgvZYhN9uHe5Wx0NhgQ6mfgQcL4p5rl22t62WK8MAiVebW/yc5ZmxH7DUq3
+	 swnKz5v5ELV8cG2BJg2um6tcGROZFGdH7sq4pZAjIx6rR3pBBgZ1259pQhnGMUJRr3BuW
+	 9zcWKOj6XKiauTfPj/cRUuYsJtSprqCrNa+t4nKvq99RLLdswcYxpNH+aRKfppTLA8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422073;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422075;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=14LM5dfJndv8W5khK+h8ZAuQVui9nA6EfTGz3dQMuow=;
-	b=xjWhUZezxvHN/jdX0GhuMRrCFTjvHFYxrJLQeim5lqJ88lR6QkulQDN3F9CcqSjWcmmM
-	 hXvyEv76+tFErVEevpqkeAPwGWDQpVWxJAMcREJU8tmA5ifEdTvw0Z2eVkLX4r/lGbWr5
-	 X3Ia/GNk6T754hKchzGZLOVvQ1Uf001MDCMPrJ0Y0NjIX0qxcVtccc0USaVNWtpfsY2o3
-	 GzuD7elL6acFSjU5unw2lhhei6hOtVc5A06X/LwPDZBHFOmTxvREUZvgeTVRNgwGW9dP6
-	 S/ZL9rOzK1D9MA9NMQdU47SQtFEUg9iFM7DL5ZC+1itZWNi2ezR5SXLO+SCpv31Ne6g==
+	bh=yLfuRrZbpLA9mg/NT/CGUV6g0q7+MYZINIUbcGfSVDU=;
+	b=Q2ar9cQ/BKl3IRFMdwAW7vmwl9Y25j5h5aIxJN5R6PAjWTbaz1vtosSEXzBGLD/o970z
+	 KpOXC1CoF5cDb9oGnlMfBlaC+Pa2oUg5gmntW3ClrCAT33wBzd0nfZ6tFlUDjJuymDFzu
+	 ObM7sVUmdpffgpIvOScD6LYjiXuygyXY81Nd/rifRWt78XUGa49Bd8zKKjLa7r5tESFqK
+	 Oj2ssrTsQKdfEaRehhRoyfYZBjgvoDp8oNvgoxGAEF/Rf5rx41ka+4xtGbsYxoqOn/Jwd
+	 dbrg5yiDMYS5jchl5R/Kz7cMgiH5dKF5eEeT/4hcyF3pYx/Q3mcL2p3ImbmvBNhy6QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ1oKYq5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E62ZoV8O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5625606A32F;
-	Fri,  4 Dec 2026 22:07:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65523606A339;
+	Fri,  4 Dec 2026 22:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJ1oKYq5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B66861F00A10;
-	Fri,  4 Dec 2026 22:07:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E62ZoV8O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8A771F0093B;
+	Fri,  4 Dec 2026 22:07:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422073;
-	bh=14LM5dfJndv8W5khK+h8ZAuQVui9nA6EfTGz3dQMuow=;
+	s=k20260515; t=1796422075;
+	bh=yLfuRrZbpLA9mg/NT/CGUV6g0q7+MYZINIUbcGfSVDU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WJ1oKYq5yHAAzwnzeGXMJF1mVVpQ4/l5pWdKveJPyNWrpNe4LfPmEPDPDgP3/Yqeq
-	 ZvQY7tFNpZ0pKKe69m4VQ/nfPEuqAb8IhRshkanScZ+9Q6yKHLxLlCmfGnpWSULURD
-	 OOihkF27vozTkMRMELy/UYiQN1QBavUE+VsILufMxC7AQKi+HgG8fBaxb6JvZOLlI8
-	 586EyKL/WCbvrkdDX7AysQ+WMqbChD73tbQHZ8C3cm7agyJp0R0e4qXl5UEQ+SNHpZ
-	 icSwaWKdw6Rzm3yziOI1dRDh4BW6lC/MSqYQzWxDPUavz3EcBZvZXR+2kxrsTBsDSQ
-	 KlgGDuXSQysPg==
-Subject:
- Re: [PATCH net 04/10] net: skbuff, skmsg, strparser: reject unreadable frags
+	b=E62ZoV8OaZRC4yoznKlPrzfW26LKynZuFtsiOqUHyyNIXhFjR4S0NJHVWx8IyZ8OE
+	 vVnJEmQ740I8pXW/x5IzLavUTVKmm3kUMh5tfStFpKLUKdm0NaEWvC71+/Gn0eN/tr
+	 NzkuGO26PvigejgQl++avtZYLotXAmwq+T+KCovNpF8a7KR/GHSVjSsb2Wgi5oDKYe
+	 lxZIbX64RZJXxEhaPi6jzwF8VAH1zaZYoSWte0PgdDbGlcEufpVQWyDFyNDscNppJ6
+	 Xbycal3b8VvT4usVRQ682x7qvDft4UwE1ee28HuCkmE5/8N8bOgPTeGadhkE43ivLl
+	 B0ACJYiL68GWQ==
+Subject: Re: [PATCH net 05/10] tls: reject unreadable skbs in tls_strp
 From: netdev-bot+sashiko@kernel.org
 To: tavip@google.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -53,11 +52,11 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  kaiyuanz@google.com, ilias.apalodimas@linaro.org, hawk@kernel.org,
  mcroce@microsoft.com, herbert@gondor.apana.org.au, ecree.xilinx@gmail.com,
  bpf@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Fri, 04 Dec 2026 22:07:51 +0000
-Message-ID: <179642207129.3146.8928415353994266777@kernel.org>
-In-Reply-To: <45de3e0b30489d345270cdc5c582218dc119cc31.1796329894.git.tavip@google.com>
-References: <45de3e0b30489d345270cdc5c582218dc119cc31.1796329894.git.tavip@google.com>
-X-sashiko-severity: Low
+Date: Fri, 04 Dec 2026 22:07:53 +0000
+Message-ID: <179642207345.3146.9826928279954710925@kernel.org>
+In-Reply-To: <ca7838ea6e679590625fe463804e046b9bbe0244.1796329894.git.tavip@google.com>
+References: <ca7838ea6e679590625fe463804e046b9bbe0244.1796329894.git.tavip@google.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -70,120 +69,234 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-- [Low] Concern: the commit message says the issue was "reproduced and
-  verified with the accompanying net_test KUnit tests", but this commit…
-- [Low] The commit uses the trailer "Assisted-by: LLM".
-- [Low] The patch adds a new error class to skb_to_sgvec() but leaves its
-  documentation and the related comments unchanged.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch only closes part of the bug class it describes.
+- [Low] After this patch, a NULL return from tls_strp_skb_copy() can mean
+  two things.
+- [Low] tls_strp_check_queue_ok() now also rejects unreadable skbs, but
+  its comment still says only "Make sure there's no duplicate data in…
 
 --
 
-net: skbuff, skmsg, strparser: reject unreadable frags
+tls: reject unreadable skbs in tls_strp
 
-This patch makes scatterlist conversion, __skb_send_sock(), sockmap verdict
-processing and strparser return -EFAULT when they see skbs with unreadable
-net_iov frags, rather than dereferencing NULL page pointers.
-sk_psock_skb_ingress_enqueue() now passes errors other than -EMSGSIZE back to
-the caller instead of retrying skb_linearize(). The verdict path also clears
-SK_PSOCK_TX_ENABLED on the faulted psock.
+This patch makes tls_strp reject skbs with unreadable (net_iov) frags. It
+adds readability checks to tls_strp_check_queue_ok(), tls_strp_copyin()
+and tls_strp_skb_copy(), and aborts the parser with -EFAULT when it finds
+unreadable data. It also changes the WARN_ON_ONCE() around skb_copy_bits()
+in tls_strp_skb_copy() into a checked failure path.
 
-> This issue was found by code inspection while developing per-socket
-> devmem RX and reproduced and verified with the accompanying net_test
-> KUnit tests.
+> diff --git a/net/tls/tls_strp.c b/net/tls/tls_strp.c
+> index 53d3256d0114a..a9e49384a1692 100644
+> --- a/net/tls/tls_strp.c
+> +++ b/net/tls/tls_strp.c
+> @@ -45,6 +45,11 @@ tls_strp_skb_copy(struct tls_strparser *strp, struct sk_buff *in_skb,
+>  	struct sk_buff *skb;
+>  	int i, err;
+>  
+> +	if (unlikely(!skb_frags_readable(in_skb))) {
+> +		tls_strp_abort_strp(strp, -EFAULT);
+> +		return NULL;
+> +	}
+> +
+>  	skb = alloc_skb_with_frags(0, len, TLS_PAGE_ORDER,
+>  				   &err, strp->sk->sk_allocation);
+>  	if (!skb)
+> @@ -53,9 +58,13 @@ tls_strp_skb_copy(struct tls_strparser *strp, struct sk_buff *in_skb,
+>  	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
+>  		skb_frag_t *frag = &skb_shinfo(skb)->frags[i];
+>  
+> -		WARN_ON_ONCE(skb_copy_bits(in_skb, offset,
+> +		if (unlikely(skb_copy_bits(in_skb, offset,
+>  					   skb_frag_address(frag),
+> -					   skb_frag_size(frag)));
+> +					   skb_frag_size(frag)))) {
+> +			kfree_skb(skb);
+> +			tls_strp_abort_strp(strp, -EFAULT);
+> +			return NULL;
+> +		}
 
 [Severity: Low]
-This is probably fine, but the KUnit tests mentioned here are not in this
-commit. They seem to come later in the series, in "net: kunit: test
-unreadable net_iov defrag and skb helpers". There,
-netmem_unreadable_test_sg_and_strp() checks that skb_to_sgvec() returns
--EFAULT, and also exercises skb_send_sock_locked() and strp_data_ready().
+With this change, a NULL return from tls_strp_skb_copy() can mean either
+of two things. It can be a transient alloc_skb_with_frags() failure. It
+can also be a permanent fault, where tls_strp_abort_strp(strp, -EFAULT)
+has already set strp->stopped and sk_err.
 
-Would it be worth naming that patch here?
+The callers still turn every NULL into -ENOMEM:
 
-> Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
-> Assisted-by: LLM
-> Signed-off-by: Octavian Purdila <tavip@google.com>
+tls_strp_copyin_skb():
+	nskb = tls_strp_skb_copy(strp, in_skb, offset, chunk);
+	if (!nskb)
+		return -ENOMEM;
 
-[Severity: Low]
-This isn't a bug, but Assisted-by is not one of the tags in $signature_tags
-in scripts/checkpatch.pl. Checkpatch will give a non-standard signature
-(BAD_SIGN_OFF) warning for this line.
+tls_strp_msg_cow():
+	skb = tls_strp_msg_make_copy(strp);
+	if (!skb)
+		return -ENOMEM;
 
-"LLM" also doesn't name the tool. Documentation/process/generated-content.rst
-asks "What tools were used?".
+tls_device_reencrypt() passes the tls_strp_msg_cow() error up. Also,
+tls_rx_one_record() in tls_sw.c returns -ENOMEM when
+tls_strp_msg_detach() returns NULL. Could recvmsg then report ENOMEM while
+sk_err on the lower socket holds EFAULT?
 
-Documentation/process/maintainer-netdev.rst asks that bug fixes describe how
-the issue was found and validated "in plain English, not with special tags
-or annotations".
+In copy mode, tls_strp_check_rcv() also treats this as memory pressure:
 
-Could the tool use go in the commit message body instead? The same trailer is
-on the other patches in the series.
+	if (tls_strp_read_sock(strp) == -ENOMEM)
+		queue_work(tls_strp_wq, &strp->work);
 
-> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-> index 8ac7ad1378a12..d20d08682a132 100644
-> --- a/net/core/skbuff.c
-> +++ b/net/core/skbuff.c
+The queued work only exits because strp->stopped happens to be set.
+
+In practice, the new !skb_frags_readable(in_skb) check here doesn't seem
+reachable:
+
+- From tls_strp_copyin_skb(), tls_strp_copyin() checks first.
+- From tls_strp_msg_make_copy(), the anchor's unreadable bit is copied
+  from first, which tls_strp_check_queue_ok() has already validated.
+
+That leaves only the skb_copy_bits() failure branch, i.e. the nested
+frag_list case described below.
+
+Would returning ERR_PTR(-EFAULT), or passing the error back through an int
+pointer, better match the commit message's "abort stream parsing cleanly
+with -EFAULT"?
+
+>  		offset += skb_frag_size(frag);
+>  	}
+>  
 
 [ ... ]
 
-> @@ -5391,6 +5396,9 @@ __skb_to_sgvec(struct sk_buff *skb, struct scatterlist *sg, int offset, int len,
->  		offset += copy;
->  	}
+> @@ -349,6 +358,12 @@ static int tls_strp_copyin(read_descriptor_t *desc, struct sk_buff *in_skb,
+>  	if (strp->msg_ready)
+>  		return 0;
 >  
-> +	if (unlikely(!skb_frags_readable(skb)) && skb_shinfo(skb)->nr_frags)
-> +		return -EFAULT;
+> +	if (unlikely(!skb_frags_readable(in_skb))) {
+> +		tls_strp_abort_strp(strp, -EFAULT);
+> +		desc->error = -EFAULT;
+> +		return 0;
+> +	}
 > +
->  	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
->  		int end;
+
+[Severity: Medium]
+This only checks the unreadable bit on the head in_skb. Can a readable
+head skb still carry unreadable skbs on its own frag_list?
+
+skb_copy_bits() recurses into frag_list members and returns -EFAULT for
+any member where !skb_frags_readable() is true. tls_strp_copyin_frag()
+still ignores that return value, both in the header copy and in the "Load
+up more data" loop:
+
+tls_strp_copyin_frag() {
+    ...
+		WARN_ON_ONCE(skb_copy_bits(in_skb, offset,
+					   skb_frag_address(frag) +
+					   skb_frag_size(frag),
+					   chunk));
+
+		skb->len += chunk;
+		skb->data_len += chunk;
+		skb_frag_size_add(frag, chunk);
+    ...
+}
+
+If that happens, isn't this still the case the commit message describes:
+"triggers warnings and advances skb lengths over uninitialized memory when
+skb_copy_bits() fails"?
+
+The pages come from alloc_page() in tls_strp_read_copy() and are not
+zeroed. tls_rx_msg_size() would parse those bytes, and they would then be
+passed to decryption. For a record with decrypted set and mixed_decrypted
+== 0, which goes through tls_strp_copyin_frag(), the bytes would be
+treated as plaintext.
+
+The path would be:
+
+tls_strp_read_copy()
+  tls_strp_read_copyin()
+    tcp_read_sock()
+      tls_strp_copyin()            <- head check passes
+        tls_strp_copyin_frag()
+          skb_copy_bits()          <- -EFAULT on a frag_list child, ignored
+
+tls_strp_check_queue_ok() has the same gap. It checks each top-level queue
+skb, but not the skbs on their frag_list.
+
+As far as I can tell, the merge path in skb_gro_receive() and
+tcp_gro_receive() doesn't compare unreadable between p and skb before
+chaining onto frag_list. It checks pp_recycle, zcopy and decrypted, but not
+readability. The series adds a mixed-readability rejection for IP defrag,
+but I couldn't find an equivalent for GRO.
+
+I also couldn't find a concrete in-tree producer of a readable head with an
+unreadable child, since devmem RX needs tcp-data-split with hds-thresh=0.
+So this may be theoretical.
+
+This patch already converts the same pattern in tls_strp_skb_copy().
+Should the two skb_copy_bits() calls in tls_strp_copyin_frag() also abort
+with -EFAULT and return an error, without advancing skb->len,
+skb->data_len and the frag size?
+
+[ ... ]
+
+> @@ -438,6 +453,8 @@ static bool tls_strp_check_queue_ok(struct tls_strparser *strp,
+>  	u32 seq;
 >  
-> diff --git a/net/core/skmsg.c b/net/core/skmsg.c
-> index 8a3b8536c0c21..f56393b43a462 100644
-> --- a/net/core/skmsg.c
-> +++ b/net/core/skmsg.c
-> @@ -560,6 +560,9 @@ static int sk_psock_skb_ingress_enqueue(struct sk_buff *skb,
->  	 */
->  	num_sge = skb_to_sgvec(skb, msg->sg.data, off, len);
->  	if (num_sge < 0) {
-> +		if (num_sge != -EMSGSIZE)
-> +			return num_sge;
+>  	first = skb_shinfo(strp->anchor)->frag_list;
+> +	if (unlikely(!skb_frags_readable(first)))
+> +		return false;
+>  	skb = first;
+>  	seq = TCP_SKB_CB(first)->seq;
+>  
+> @@ -449,6 +466,9 @@ static bool tls_strp_check_queue_ok(struct tls_strparser *strp,
+>  		remaining -= skb->len;
+>  		skb = skb->next;
+>  
+> +		if (unlikely(!skb_frags_readable(skb)))
+> +			return false;
 > +
->  		/* skb linearize may fail with ENOMEM, but lets simply try again
->  		 * later if this happens. Under memory pressure we don't want to
->  		 * drop the skb. We need to linearize the skb so that the mapping
 
 [Severity: Low]
-Should the documentation and comments be updated now that skb_to_sgvec()
-can return -EFAULT?
+This isn't a bug, but the comment in tls_strp_check_queue_ok() still only
+mentions the old checks:
 
-The skb_to_sgvec() kernel-doc in net/core/skbuff.c still lists only one
-error:
+	/* Make sure there's no duplicate data in the queue,
+	 * and the decrypted status matches.
+	 */
 
- *	region of the buffer space attached to a socket buffer. Returns either
- *	the number of scatterlist items used, or -EMSGSIZE if the contents
- *	could not fit.
+Should it also mention the readability check?
 
-This caller now handles -EMSGSIZE differently from other errors. The comments
-around it still say skb_to_sgvec() fails only when MAX_MSG_FRAGS is exceeded,
-and that after linearizing "the mapping in skb_to_sgvec can not error".
+A false return now has two meanings. It can mean the zero-copy anchor isn't
+usable but copy mode will work, as before. It can also mean the data is
+unreadable and copy mode can't help. Both callers in tls_strp_read_sock()
+still handle it the same way:
 
-The comment in sk_psock_verdict_apply() also looks out of date:
+	if (!tls_strp_check_queue_ok(strp, strp->stm.full_len))
+		return tls_strp_read_copy(strp, false);
 
-		 * queue work otherwise we may get OOO data. Otherwise,
-		 * if sk_psock_skb_ingress errors will be handled by
-		 * retrying later from workqueue.
+With qshort == false, tls_strp_read_copy() allocates up to
+TLS_MAX_PAYLOAD_SIZE + PAGE_SIZE worth of pages and switches to copy mode.
+It then calls tls_strp_read_copyin() and ignores the return value.
 
-When the error is not -EAGAIN, sk_psock_backlog() does not retry. It treats
-the error as a hard error:
+Only after that does tls_strp_copyin() abort on the unreadable skb, and the
+-EFAULT is only visible through strp->stopped and sk_err. The pages are
+freed later on tls_strp_done(), so nothing leaks.
 
-				/* Hard errors break pipe and stop xmit. */
-				sk_psock_report_error(psock, ret ? -ret : EPIPE);
-				sk_psock_clear_state(psock, SK_PSOCK_TX_ENABLED);
+Would it be cleaner to abort directly from tls_strp_read_sock() in the
+unreadable case, rather than setting up copy mode first?
+
+>  		if (TCP_SKB_CB(skb)->seq != seq)
+>  			return false;
+>  		if (skb_cmp_decrypted(first, skb))
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796329894.git.tavip%40google.com
