@@ -1,95 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.237
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374953;
-	b=qTJ5DbP3EOshgbpaFSYlULlIoNJM3Dxm2SRUYW2ZGmlMgNhc12XZ+3Lh2Hr6goIrJA1d
-	 +K98H7rUnXhPJISiVGmajFU1R+wplAqxaKApGjMohqAACgIzvHpKkhAZ99/pO3BfV5x1I
-	 uMPqS9FJe6CL1VUtzLywaZ4JfY0HqOqLqkhPIM/skWeS+PzSKWkZ5JFpW5WuHm0VBRhOd
-	 X/IMsKbxnQqJpydMKDy5arqtqZuWRvRwx1r9Bp+3Vj/oxc0gP3o55Ydz0007uiXJpmjR2
-	 eoBXOP3H+h/IbZH1dHAu4b4FfbMWfhc7h/OdueDc4c8Rm0KW8vxGW91zW7nzLtVpbcg==
+	t=1796375201;
+	b=yDqmd1Fb3/Hfl05GL7pejFqZI2+ZKh5u9VnViioOOD+NVAEyNqh89jNOumVJnPxQYxse
+	 ae4wrV+vnWTrz7OxM5kHc4BLftwr59zmeQmmG+rUns8IaZtAgpdreQdMQ5VDGCEN6Wv6D
+	 CuXd1w3WVvdkKkz7eB4Cxco5H+ccQ3mV9h7BOFQ9AmJf5mLENP/df0oUbgfRR2lVn8Yj5
+	 lCbuu0crtIdqePPCyQkueC0tcMuE/E5VhASbxlGCrm1Tmai7BuIlwPS2RxQwhrvAnjmsu
+	 sBP1QXf1ZGJf95zUtOaZyIfvjxVWP3SV/GFb5yZZxPSij8K0Oj/MOSY23F72q2n8D9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374953;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375201;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Vu6gz41pRouiwvtRErlUk3fP9B9/TpaXhnvcimi5Yz8=;
-	b=uPz/W9HTxKR22Yduy31At//VG+h8Lyp5EWkQfwjdMu/9rfQIOOG442/PCKGzV8CoOrGw
-	 yjDKGASMliIWGdlMHJzE5ESw6Gh/T56t3/445MwFL3qAf0+9gQaDQT57UgkheZdi88Wd6
-	 wMnVcBWcp/4ehbv6ZGctcihIMjcW70kQIlK4AT71EwoFKdsAnEcxTafzrioXfCikPxGG7
-	 IKxf4PB2hJ9z68r2B1iqO7pG8zai9XAz/lwKUiOJOPViP+U3okpCFhlJfUqwBiOJLBIsM
-	 meUP5LeRb6/dLkcGQtoeVbCGPohSOczsr8tkzMNLthWT5V8GuDtk6MlD0jNOPoHE6jw==
+	bh=W/iV7RUyjYYkt4mdEHzsnVymUSa9C+nnGiV1XtUNs6s=;
+	b=z7dkWo1CZTmQHg4p9CXG6CMNnNUGsMqVuYJtABa2KlII0vVWE2GC2WG59YFtQFwjXYdi
+	 JC5forQA28ds/6s6d0K79TM/yONcjYSNHBnzC6kl8NuDsBieoEDf5mNTPdkb7RN7IR6sb
+	 +uOpYAkNIL+XSgZa3xFvufl1I691GpwfJ0lKHAEO9Z7ppCthT9NiQtGuY/ANqTDzBHX8b
+	 5K2RV0z+bC3DMiiRUdUKgY8MK8zafQBLeEDt1RjXja3FGwxZVn7xFkhh+hNQ33cuMRhMZ
+	 KF8h4FT6pO9J6JLkzT04NvLxQxieNoEtedP8fga+hpFGnWlDx7OX7uvfOQrNvz9CMhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sifive.com;
-	spf=pass smtp.mailfrom=sifive.com;
-	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=ihCVRBSP;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LhAxnO48;
+	arc=none smtp.remote-ip=95.215.58.237
+Received: from mta1.migadu.com (out-237.mta1.migadu.com [95.215.58.237])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D4D2606A33A
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 09:02:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D4D2606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC5AB606A32D
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 09:06:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC5AB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=ihCVRBSP
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso1298285c88.1
-        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 01:02:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1796374952; x=1796979752; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Vu6gz41pRouiwvtRErlUk3fP9B9/TpaXhnvcimi5Yz8=;
-        b=ihCVRBSPNQyZ+f9c9rL/Q4D5IkPD9ssznNRq+8obrrtUc2R/ZoCT5tkdB30R9+MQqV
-         XUn//M01AWBWb2FWhvM1WiuNxtZPWx8ZyhqE5sqaWhLpRw1h9Uw30vL86wii0qLzwsdC
-         EOks/ihBD/Vldb3BK8uNFf2l2+8/OE7DRhh7dm5SH7Vysp7Kgyc+q13b3LABjvibOt7b
-         /aT8BGd4m9jXVh93v5H/UjKyuPHcTM8elouZoTVSaS3vthiTPWoWbJxdEWKsY9MvSD4B
-         y7mJExbSSOPmVOJZ28ZqZl71do7/+w6T8Cn9hEAR23+NQ+NHfcPiICsRZc/pC73w5NP1
-         B09w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796374952; x=1796979752;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Vu6gz41pRouiwvtRErlUk3fP9B9/TpaXhnvcimi5Yz8=;
-        b=uaBeJ/LCzDmPjMK9XiK2K4wUfbhwdv4FhZUmKOo0W+HtDXlweqwySpg7VYf3hyFicy
-         J5hAt8z+xTOw9tSovP2jomXM0vaNJ6JU0Uv3hXfK7ppLjxiT34FEdN2D4VUaqYzENcqg
-         7RP4VNhC4ZFi3JtSHqVRjdz0vi3Ep+NXkH5IAAYamg0fbVoB2slfkoRSXEWIByFQWfZ8
-         eFv+Na5eRZSVIKkiuZoF84aBgAFsNIsPbvmQmU2crSqIXexv0c0keZYxyBZY7zdGyfEN
-         g4MIxr187xLh/ZjE+GhfA1KhP+6utrm3MarfzEPgup+q+ccxSaSdjvdkv5S3Uv8tMrUj
-         wg0Q==
-X-Forwarded-Encrypted: i=1; AL+hErEOmnK7FggzUJnjkM/ihYNiiFsOLR/0cQ8SCztcDm41AWy1v2K6UY47yGPYQDpHibbiK6e7MRavt/yaBCQFwRg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ftvme+gsjwFLgzjHqkPcQEXChhkfYpgLgV4euBy6xQ58orft9
-	J7JKtZQ/+wWS1KMHUHZodDwYPmSx+oGD6U4UNtnwmgFO06+vC7TmkM/owKNQQ7c4qvQ=
-X-Gm-Gg: AZFdTZe4PAOSgniDZUczbpLHi1rkW3ImwF6uGJtfAXuWo/xsqTH2IpSs9sYpetGldo1
-	Aui7eddfaAUFu36MpTBVnyhQ2PB4HhcevvjaFjQiYZXXtpdzOcot9AThub+oN4Eh//fELWHZpxL
-	Ro9K1LQiehVmnK6/FoNXoxDlPn46mQof+ThEKkcgH4Lv2h6mWO1BxhbWKXlCBnAvOSAohGI3tfw
-	cKb/pkmcFg8XmNPyzIV2fsiNUbAYsyBr68jJrhAddnkgbPxZAZ6BmhWhbt92NXNZMwGkS89k4jZ
-	GKDpLCDYyJLuhp//tBtmtxGIILoGmK2MxSqhjLcrVdNcpokKTvzpIM5/MLZfy2d2W5Pb31++Du7
-	ez0qgGsLFJNih47pBZPC2sWh3VtT0ZDbF0otKk44eVEAoQ7ZoweEbJ0A971yweZ5+3HhGZE68/j
-	iDurTzYMzFk7pzG1qs02Jqu9OcyDLKcR7WSqGP/LYQzu0Ak9sAICGc6aNQ2Fzs/4k6jNOU+HySi
-	leAfcOkhGZKtB/nnigA3yFTd6l+2wikXIcGgykvgsH+lsh9vj+mm7Rg7/15rVg3yACVsLvmjyfl
-	33tsI0QjmO+9anZVK2Gtct5bgai8/fG+4qa2yq0o8Q==
-X-Received: by 2002:a05:7022:1504:b0:1b2:6d5b:36bc with SMTP id a92af1059eb24-1b5d70e90ddmr1955533c88.23.1796374951449;
-        Fri, 04 Dec 2026 01:02:31 -0800 (PST)
-Received: from sw04.internal.sifive.com ([4.53.31.132])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm6104734c88.8.2026.12.04.01.02.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:02:30 -0800 (PST)
-From: Zong Li <zong.li@sifive.com>
-To: shuah@kernel.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	linux-kselftest@vger.kernel.org,
-	linux-riscv@lists.infradead.org
-Cc: Zong Li <zong.li@sifive.com>
-Subject: [PATCH] selftests/riscv: cfi: fix $(OUTPUT)/cfitests build rule ordering
-Date: Fri,  4 Dec 2026 01:02:28 -0800
-Message-ID: <20261204090228.3304832-1-zong.li@sifive.com>
-X-Mailer: git-send-email @GIT_VERSION@
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LhAxnO48
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=8nIVvTmIuPwn/13gB60j01zS9oA6G2FB/pVEJCO6Yes=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796375199; v=1; x=1796979999;
+ b=LhAxnO48891whTTSOyVXFST810FtlD5lk0meDYgVt3Vs+nM+NHeqd0nQ40uX0PpW/LEuIw09
+ 4tDtzhFD+Kc0ZOgNpHDoj6eAV+bkWtucGblxx5y2RyQg3AgMw/vpb0PETItpFs6TFT8Lzey1WH0
+ kfIp0NQgC8E5oBI2C5WYSmCg=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c3612290d3ef0d98;
+	Fri, 04 Dec 2026 09:06:38 +0000
+X-Mizu-Trace-ID: c3612290d3ef0d98
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <f9e1fa44-f925-4040-85c4-1b69ba832714@linux.dev>
+Date: Fri, 4 Dec 2026 17:06:34 +0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -99,53 +58,122 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: cui.tao@linux.dev, cgroups@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-kernel@vger.kernel.org, bpf@vger.kernel.org, andrii@kernel.org,
+ eddyz87@gmail.com, daniel@iogearbox.net, linux-kselftest@vger.kernel.org,
+ cuitao@kylinos.cn, ameryhung@gmail.com
+Subject: Re: [PATCH v15 0/4] blk-iocost: BPF struct_ops cost model
+To: tj@kernel.org, josef@toxicopanda.com, axboe@kernel.dk, ast@kernel.org,
+ alexei.starovoitov@gmail.com
+References: <20261203150338.2625598-1-cui.tao@linux.dev>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <20261203150338.2625598-1-cui.tao@linux.dev>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cfitests build rule referenced $(OUTPUT) before lib.mk (which
-defines it) was included, so $(OUTPUT) expanded to empty and the
-target literally became "/cfitests". Linking then failed with
-"ld: cannot open output file /cfitests: Permission denied" since a
-non-root user can't write to the filesystem root.
 
-Move the build rule to after "include ../../lib.mk", matching the
-convention used by other kselftest Makefiles, and capture the
-toolchain CFI-support check into CFI_SUPPORTED so it only needs to
-run once across both sides of the include.
 
-Signed-off-by: Zong Li <zong.li@sifive.com>
----
- tools/testing/selftests/riscv/cfi/Makefile | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+在 2026/12/3 23:03, Tao Cui 写道:
+> From: Tao Cui <cuitao@kylinos.cn>
+> 
+> This series lets a BPF program take over the cost model of one
+> device. The BPF model provides calc_cost() for charged IOs plus two
+> transfer coefficients for the completion-time sizing, io.cost.model
+> selects between the attached model and the builtin one, and enabling
+> and disabling the controller stays with io.cost.qos.
+> 
+> The builtin model is a linear formula derived from a handful of device
+> parameters, and the right formula is device specific. A BPF model can
+> be adapted to the device and updated without rebuilding the kernel.
+> 
+> The series is based on next-20261201.
+> 
+> Changes since v14:
+>  - p1: put the three BPF fields under CONFIG_BLK_CGROUP_IOCOST_BPF
+>    with stub helpers, and pass IOCOST_CALC_* flags into
+>    calc_vtime_cost() instead of a bool (review from tj)
+>  - p1: iocost_model_ops gains a name[] member; io.cost.model prints
+>    "model=bpf name=<name>" and the docs cover the new key (review
+>    from tj)
+>  - p1: rework the attach/detach lifecycle: .reg() keeps the bdev
+>    reference and stores the ops pointer in a private member,
+>    .unreg() reaches the queue through it and drops the reference,
+>    and ioc_rqos_exit() queues a work item running the usual
+>    .unreg(); a NULL-link attach is rejected with -EOPNOTSUPP
+>    (review from tj)
+>  - p1: switching the cost model resets the per-iocg vtime state
+>    accumulated under the old pricing: debts, delays and waiters are
+>    dropped and vtime snaps to the activation target. An RCU grace
+>    period before the reset ensures every bio priced by the outgoing
+>    model is accounted for; the accounting also resets on attach and
+>    on device removal, and the model write resets before freezing
+>    the queue so it cannot stall behind the waiters it releases
+>    (review from tj)
+>  - p1: clamp a bio's completion-time payoff to vtime so that stale
+>    costs from bios still in flight across a switch cannot push
+>    done_vtime past vtime
+>  - p2: drop the field documentation block that v14 added to the
+>    iocost_ioc_tick tracepoint and return it to its v13 form (report
+>    from bpf-ci)
+>  - p3: mount cgroup2 in a private mount namespace, return negative
+>    error codes from open_nullb_dev(), and preserve the working
+>    directory across the setns() unwind (reports from sashiko and
+>    bpf-ci)
+>  - p3: add the upper-bound validate case, snapshot the stream
+>    counters per phase so the assertions cover that phase alone, and
+>    probe the tracepoint via kallsyms instead of tracefs
+>  - p4: the coefficient readback under a BPF model shows only
+>    "model=bpf" plus the model name, and the io.cost.model key table
+>    lists name=
+> 
+> The p1 lifecycle rework and the model-switch reset change the
+> reference semantics Alexei's ack covered (the bdev handoff, the
+> workfn eject, the new iocost_model_ops members and the NULL-link
+> rejection); a re-review would be appreciated.
+> 
+Hmm，v15 turned out to be the worst posting of this series，three
+high-severity bugs in the lifecycle I had just reworked, one of them a
+recurrence of a defect already reported on RFC v7, and none of it
+caught before posting.  Sorry for the noise, and v16 will address all of the reported problems.
 
-diff --git a/tools/testing/selftests/riscv/cfi/Makefile b/tools/testing/selftests/riscv/cfi/Makefile
-index 418b4b5325a5..9d84ed24a73b 100644
---- a/tools/testing/selftests/riscv/cfi/Makefile
-+++ b/tools/testing/selftests/riscv/cfi/Makefile
-@@ -12,14 +12,19 @@ CC := $(CROSS_COMPILE)gcc
- endif
- 
- 
--ifeq ($(shell $(CC) $(CFLAGS) -nostdlib -xc /dev/null -o /dev/null > /dev/null 2>&1; echo $$?),0)
--TEST_GEN_PROGS := cfitests
-+CFI_SUPPORTED := $(shell $(CC) $(CFLAGS) -nostdlib -xc /dev/null -o /dev/null > /dev/null 2>&1; echo $$?)
- 
--$(OUTPUT)/cfitests: cfitests.c shadowstack.c
--	$(CC) -o $@ $(CFLAGS) $(LDFLAGS) $^
-+ifeq ($(CFI_SUPPORTED),0)
-+TEST_GEN_PROGS := cfitests
- else
--
- $(shell echo "Toolchain doesn't support CFI, skipping CFI kselftest." >&2)
- endif
- 
-+# $(OUTPUT) is only defined once lib.mk is included, so the build rule
-+# below must come after the include, not before.
- include ../../lib.mk
-+
-+ifeq ($(CFI_SUPPORTED),0)
-+$(OUTPUT)/cfitests: cfitests.c shadowstack.c
-+	$(CC) -o $@ $(CFLAGS) $(LDFLAGS) $^
-+endif
--- 
-2.43.7
+Thanks，
+Tao
+
+> Tested on next-20261201 (two qemu x86_64 VMs, rotational device):
+> the builtin model collapses two sequential 4K readers to ~2 MB/s,
+> switching to the attached BPF model completes the io.cost.model
+> write in 0.02s and recovers immediately, and switching back
+> collapses again; an overnight tidal run of 37 load cycles over 9.6h
+> completed 13M+ transactions with all 37 model switches in
+> 0.01-0.03s and nothing in dmesg. The selftests pass (3 tests,
+> 0 skipped). The final tree also rebuilds cleanly from the four
+> patches applied to a fresh next-20261201 tree, kernel and selftests
+> alike.
+> 
+> Link: https://lore.kernel.org/r/20261118131029.797007-1-cui.tao@linux.dev # v14
+> 
+> Tao Cui (4):
+>   blk-iocost: add BPF struct_ops cost model support
+>   blk-iocost: add iocost_ioc_tick tracepoint for per-period device
+>     summary
+>   selftests/bpf: add iocost cost model test
+>   docs: cgroup-v2: document the iocost BPF cost model attachment
+> 
+>  Documentation/admin-guide/cgroup-v2.rst       |  56 +-
+>  MAINTAINERS                                   |   1 +
+>  block/Kconfig                                 |   4 +
+>  block/blk-iocost.c                            | 705 ++++++++++++++-
+>  include/trace/events/iocost.h                 |  43 +
+>  tools/testing/selftests/bpf/config            |   2 +
+>  .../selftests/bpf/prog_tests/iocost_model.c   | 1021 +++++++++++++++
+>  .../selftests/bpf/progs/iocost_model.c        | 189 +++
+>  tools/testing/selftests/bpf/progs/iocost_ms.c | 206 +++
+>  9 files changed, 2192 insertions(+), 35 deletions(-)
+>  create mode 100644 tools/testing/selftests/bpf/prog_tests/iocost_model.c
+>  create mode 100644 tools/testing/selftests/bpf/progs/iocost_model.c
+>  create mode 100644 tools/testing/selftests/bpf/progs/iocost_ms.c
+> 
+> --
+> 2.53.0
 
