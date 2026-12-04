@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796358434;
-	b=cwNwN9+/ZsW2W5i/oTfgg9HEV1fmrVKWyUcq8k5wIaEePVEzZ3bnGD9uAvuaIQCVARd/
-	 JDGeHG8YxNQeTZDhlzpXCBNpBQ61fVThFPL3ehQyT9y7VsaD9SKlZVPb0d/IqgoSjX0C1
-	 5o+MIBk9WeJLk81OTir60JlLDj70KX//K+f5OLuFgr3VdNemZTp5jcHtgznP5Pf1EKmru
-	 pGNhUztg7rgfH+JG3kqLZLbYHWxo/+6wnzRzR0YZz4eFFIv1dZwCu0vqLps5nncysPiLz
-	 YFHvM/XlVlYkU2zP8yuQq8s0W9Uy/obvLNuDs4q2sdfA6rm80VaNJC6P1MLpwtXaFZQ==
+	t=1796358432;
+	b=s/5Ncio1PfpLbyG27WQInFtxT+eznouOUT5WYHUxSjb7L2CUxJg/oyCNJKUZcAW2wKJG
+	 D2yTaf0CzfS2MBbUT0ERMPBkXOF9FWoQ/LVS7M2nD94a0LQwbA3M+HJcyF4KOgwpKf+mY
+	 zQYhBzV6l9NK/xXb/lgrVyd6sqjyHeHicB9RWSjjhuHlGu8k2dRUyNO0DT+chTXjLtFbx
+	 X7+Jjq86TxnlUnAp4A1oR4RnTsdZYqK9OW/wMgyAGZcZ1s+0VAOfemFQGu7/gnK032wY0
+	 gkLgpVHeIMe2DSX5UhzA9KPCy8RRqtEc2epvazoDefn8mRxFEYqz/3CXzcXR9Ct7iCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796358434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796358432;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=7WGbkUCcsThLW4FGd9KxaZeyquCpk+U8ZtMEnnDvpsQ=;
-	b=FQzmsRD92zVGp08seM16rG3MM/b0ZN/h5eUmIXyUfZyHxs4t8R6wcwvd0FW+8FJOmhAg
-	 AIIgERyTQd0qPsEYG+VeHBZjAnjUlTZMGMpDhjUgQsIJDz7flE262x0SGPpzjPQcDt6r9
-	 2gfUs90JMkAahuMsLhcS370854X3xhNcNrIoisFn+9rqenCevqEBTTvbSxlEMnobHgxQz
-	 egog/DFDrMk1xzVB6Izqb/wyFp5hBMhcgv00jJvpMGGuOP2PWHYl1crOHQSzYOlt31lsO
-	 KqRllCefI+WeGF7LhnHgcbekcJS1o3CjHv4ZoFA4n4rvmIUjTtGemUie7kCPvXgU0jA==
+	bh=nKjKBi9USecokVP3Y27pgKYSvXSoLivB5gEpSVqhIFI=;
+	b=zsH/yiPBdACbbzvt3ZESWlK12nZdPczVx8ryvWZ2BPZaGrmNGfwQ7q14wzFpW78nSn6T
+	 CDqteDNlDjomuADM3Gk0oOoPiNu3rmPe33Cneezs4zr1jMcdTmO00adUkC0kUej3wF1j0
+	 q/ddiHRQeB6ItzE3rIY0oCMf/zsqyeTrZ6D2DAmSlGubt4yzp3WRkyj4h2+yctz5QihWK
+	 KebMZVKjD9GWJ4TcO/zPCTeSWOVxPvwKJVRwA7aBw99LXTVziRrkl2KHypZgaf5jZbgBC
+	 pa3tEseS0p1JstAm1FawCBRQP8qirH3ThXFNZLfFvi9F0wbpjRmG++QlgJ32rsoGIjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a1xVeiBr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQN3JOJY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C05F606A330;
-	Fri,  4 Dec 2026 04:27:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a1xVeiBr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E30461F000C2;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 951A7606A32C;
 	Fri,  4 Dec 2026 04:27:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQN3JOJY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57CEA1F00897;
+	Fri,  4 Dec 2026 04:27:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796358433;
-	bh=7WGbkUCcsThLW4FGd9KxaZeyquCpk+U8ZtMEnnDvpsQ=;
+	s=k20260515; t=1796358432;
+	bh=nKjKBi9USecokVP3Y27pgKYSvXSoLivB5gEpSVqhIFI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=a1xVeiBrEajZcFGuv0Wy/YJPPwAIArbt6+E8IS7xM5PVr9e8uNLRMULTRI7IeXYve
-	 dBLSY6JD2oVVGeRLfSX+vjwY3dWDjxvXgwTYaUegicYeHTuXTDOZ6Wv06x+nr+ouDz
-	 lGkUnbSjhP8PkSG1n+QaSjSdhLntupzgnIYqvAo8y5PSOoHKXaCXQw7IQETMLbxTGD
-	 CFpOxS+eaG5Ie9hy/CpvX6zvkHxbbhpSOQjxBwveIMnpV3pKFHmGL8ChfUh2hcNkyI
-	 NbKhICXuz1DYchuYMdVkVH449rlCczaNGOwD7oQhlCNDd1wDM6sd0oc1bRoLU36HPd
-	 oGrBK2pRCfJbw==
-Subject: Re: [PATCH net-next 2/2] selftests: net: add test for ipv6
- strict_router_selection
+	b=KQN3JOJYcTbLkqAV3DZoyJfXOSe+X2WtdwzI+eKDfs7OqcB41LogrLi3bTGZeQjpC
+	 5sxvWa5m+hHoO4ulep9lAvZSDBY7FsyEA9Fq1pFdpnxorUFm/B9qXivcaz+JM7RVks
+	 xwpD3SXR4BhjGFId6ta2hyCCxtC2PsKn0tJ4kh373gs62CMpar8utIpBT3BZw5ck+v
+	 KL2LUstNOr6QFO3gzgGbW90S3WA3W13tBKnO9HgBq6FjWsYS9C7zf1NyhDKpGYG5lo
+	 8bGinFQB+H7LhcOf5JOmAIlFcfU9bZyD/4Ompjs9H/7++gLEuXVwm2LkOM0+2VscK8
+	 gOXAqH/KFo0DQ==
+Subject: Re: [PATCH net-next 1/2] net: ipv6: add strict RFC 4861 6.3.6 default
+ router selection
 From: netdev-bot+sashiko@kernel.org
 To: florian.fainelli@broadcom.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
@@ -50,10 +50,10 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
  jiayuan.chen@linux.dev, angus.peng@broadcom.com, maoyi.xie@ntu.edu.sg,
  linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
  bcm-kernel-feedback-list@broadcom.com
-Date: Fri, 04 Dec 2026 04:27:12 +0000
-Message-ID: <179635843244.3146.11978347577706164720@kernel.org>
-In-Reply-To: <20261130222631.1786545-3-florian.fainelli@broadcom.com>
-References: <20261130222631.1786545-3-florian.fainelli@broadcom.com>
+Date: Fri, 04 Dec 2026 04:27:10 +0000
+Message-ID: <179635843084.3146.1303610985327893701@kernel.org>
+In-Reply-To: <20261130222631.1786545-2-florian.fainelli@broadcom.com>
+References: <20261130222631.1786545-2-florian.fainelli@broadcom.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +67,10 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 5 · Low: 3
+Critical: 0 · High: 0 · Medium: 4 · Low: 5
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,299 +78,412 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] dut_has_lladdr() in
-  tools/testing/selftests/net/ipv6_strict_router_select.sh (line 115)…
-- [Medium] reset_state() (lines 135/137) creates the two default routes
-  with `ip -6 route append default via fe80::N dev rN`.
-- [Medium] The strict-mode ranking added by commit "net: ipv6: add strict
-  RFC 4861 6.3.6 default router selection" does not hold for ECMP…
-- [Medium] pref_supported() and the positive control in
-  test_enabled_no_probing() infer the kernel config from runtime…
-- [Medium] setup() writes net.ipv6.conf.default.router_probe_interval=1
-  in the same sysctl command as the required…
-- [Low] The setup() comment (line 83) says router_probe_interval=1 second
-  is "the smallest the sysctl allows".
-- [Low] ip-sysctl.rst and the RT6_STRICT_RANK_* constants (VALID 0x200 >
-  PROBING 0x100 > UNREACH 0) define three reachability tiers.
-- [Low] test_enabled_incomplete_sticky() starts the resolver with `dut
-  ping -6 -c 1 -W 1 -I r2 "$GW2" &>/dev/null &` (line 364).
+- [Medium] The commit message, the block comment over
+  rt6_strict_router_select() and the sysctl documentation all say strict…
+- [Medium] The commit message says that with probing suppressed,
+  "unreachable routers are recovered through round-robin and traffic-…
+- [Medium] In strict mode, rt6_score_route() returns RT6_NUD_FAIL_DO_RR
+  (-1) for any gateway nexthop whose neighbour is missing, NUD_NONE or…
+- [Medium] The strict reachability rank (0x100 for INCOMPLETE, 0x200 for
+  VALID) is only added in rt6_score_route() for routes with a gateway…
+- [Low] RFC 4861 6.3.6 rule 1 puts routers in INCOMPLETE state and
+  routers with no Neighbor Cache entry in the same "unknown or suspect"…
+- [Low] The in-tree documentation and code comment describe value 0 as
+  "upstream default router selection" (Documentation/networking/ip-…
+- [Low] The sysctl is documented as "strict default router selection" for
+  a CPE learning default routers from RAs on its WAN, but the code is…
+- [Low] The block comment above rt6_strict_router_select() says that
+  ranking NUD_INCOMPLETE routers above DO_RR keeps selection on the…
+- [Low] ip6_rt_strict_router_select is read with READ_ONCE() several
+  times during a single route lookup: once in ip6_pol_route() to decide…
 
 --
 
-selftests: net: add test for ipv6 strict_router_selection
+net: ipv6: add strict RFC 4861 6.3.6 default router selection
 
-This adds a selftest for net.ipv6.route.strict_router_selection. It builds
-a namespace with two same-metric default routes via fe80::1 and fe80::2
-and sets the neighbour entries by hand. It then reads back the selected
-router with "ip route get" on the output and input paths.
+This adds a per-netns sysctl, net.ipv6.route.strict_router_selection.
+When set, reachability-based router selection also applies with forwarding
+enabled, and rt6_score_route() ranks candidates by neighbour state above
+the device and RFC 4191 preference scores. In that mode rt6_probe() also
+skips RFC 4191 router reachability probing.
 
-> diff --git a/tools/testing/selftests/net/ipv6_strict_router_select.sh b/tools/testing/selftests/net/ipv6_strict_router_select.sh
-> new file mode 100755
-> index 0000000000000..54500b25c9674
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/ipv6_strict_router_select.sh
-> @@ -0,0 +1,507 @@
-
-[ ... ]
-
-> +setup()
-> +{
-> +	setup_ns DUT PEER || exit $ksft_skip
+> diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
+> index 671011c74e14c..0ea2d7818ea29 100644
+> --- a/Documentation/networking/ip-sysctl.rst
+> +++ b/Documentation/networking/ip-sysctl.rst
+> @@ -2586,6 +2586,35 @@ skip_notify_on_dev_down - BOOLEAN
+>  
+>  	Default: 0 (disabled)
+>  
+> +route/strict_router_selection - BOOLEAN
+> +	Apply strict default router selection as described in RFC 4861
+> +	section 6.3.6.
 > +
-> +	# No DAD, no RA/RS, no autoconf: the only NS sent on r1/r2 must be the
-> +	# ones we trigger ourselves. Shorten the router probe interval (in
-> +	# seconds, the smallest the sysctl allows) so that probing can be
+> +	By default, neighbour reachability is only taken into account
+> +	when IPv6 forwarding is disabled, and a router with no neighbour
+> +	entry is considered reachable when CONFIG_IPV6_ROUTER_PREF is
+> +	enabled. When enabled, reachability is also considered when
+> +	forwarding is enabled, for example on a CPE that learns its
+> +	default routers from Router Advertisements on the WAN.
+> +
+> +	Candidate routers are ranked by neighbour state first: routers
+> +	with a valid neighbour entry come first, then routers whose
+> +	address resolution is in progress, which stay selected until
+> +	resolution completes or fails. The device match and the RFC 4191
+> +	router preference (CONFIG_IPV6_ROUTER_PREF) only break ties
+> +	between routers of equal reachability. If no router is known to
+> +	be reachable, routers are selected in round-robin.
 
 [Severity: Low]
-This isn't a bug, but is "the smallest the sysctl allows" accurate? The
-router_probe_interval entry in net/ipv6/addrconf.c uses
-proc_dointvec_jiffies with no extra1/extra2 bounds, so 0 is also accepted.
-1 is only the smallest non-zero value the seconds interface can express.
+Is the scope described here accurate? The text only mentions default router
+selection. Once the sysctl is set, though, ip6_pol_route() sets
+RT6_LOOKUP_F_REACHABLE for every lookup in the netns, including forwarded
+traffic.
 
-> +	# observed without waiting a minute. Set the defaults before the devices are
-> +	# created or moved so that they apply to them.
-> +	dut sysctl -qw net.ipv6.conf.default.dad_transmits=0 \
-> +		       net.ipv6.conf.default.accept_ra=0 \
-> +		       net.ipv6.conf.default.router_solicitations=0 \
-> +		       net.ipv6.conf.default.autoconf=0 \
-> +		       net.ipv6.conf.default.router_probe_interval=1 || exit $ksft_skip
+The strict branch in rt6_score_route() only checks this:
 
-[Severity: Medium]
-Will this skip the whole suite on kernels without CONFIG_IPV6_ROUTER_PREF?
+	if ((strict & RT6_LOOKUP_F_REACHABLE) &&
+	    !(fib6_flags & RTF_NONEXTHOP) && nh->fib_nh_gw_family) {
 
-In net/ipv6/addrconf.c the router_probe_interval ctl_table entry is only
-registered under #ifdef CONFIG_IPV6_ROUTER_PREF. On those kernels this
-sysctl write fails and setup() exits with $ksft_skip.
+There is no RTF_DEFAULT or RTF_ADDRCONF check. Static gateway routes of any
+prefix length are ranked by neighbour state too, including static ECMP
+siblings, and probing is suppressed for them.
 
-That also skips the sysctl range, prefers-reachable, round-robin and
-incomplete-sticky tests, none of which need ROUTER_PREF. Strict mode on
-ROUTER_PREF=n kernels, where the non-strict rt6_check_neigh() behaviour
-is different, is never tested either.
+The last sentence also seems to conflict with the INCOMPLETE handling. A
+NUD_INCOMPLETE router is not known to be reachable, but it gets
+RT6_STRICT_RANK_PROBING (0x100). find_match() then leaves do_rr false, so
+no round-robin happens while such a router exists.
 
-The commit message says:
+Could the documentation cover both of these points?
 
-    The preference and probing tests need CONFIG_IPV6_ROUTER_PREF and are
-    skipped at runtime when it is not enabled.
-
-Those per-test skips can't be reached in that configuration. Could the
-router_probe_interval write be done separately, without the exit?
-
-[ ... ]
-
-> +	# Make sure link-local addresses are in place before routes use them
-> +	slowwait 5 dut_has_lladdr r1 || exit $ksft_skip
-> +	slowwait 5 dut_has_lladdr r2 || exit $ksft_skip
-> +}
 > +
-> +dut_has_lladdr()
-> +{
-> +	dut ip -6 addr show dev "$1" scope link | grep -q "inet6 fe80:.*scope link$" &&
-
-[Severity: Medium]
-Can the "scope link$" pattern ever match? iproute2 prints the scope as
-"scope %s ", which leaves a trailing space. The kernel also sets
-IFAPROT_KERNEL_LL on autoconfigured link-local addresses and emits it:
-
-net/ipv6/addrconf.c:inet6_fill_ifaddr() {
-    ...
-	if (proto && nla_put_u8(skb, IFA_PROTO, proto))
-    ...
-}
-
-So the line reads "inet6 fe80::x/64 scope link proto kernel_ll ", or
-"... scope link " with older iproute2. Neither ends in "scope link".
-
-If that's right, slowwait 5 dut_has_lladdr r1 always times out. setup()
-then exits with $ksft_skip before strict_supported() or any test in
-ALL_TESTS runs.
-
-Doesn't that mean the script always reports a skip without giving a
-reason, so none of the new cases ever run?
-
-> +	! dut ip -6 addr show dev "$1" scope link | grep -q tentative
-> +}
-
-[ ... ]
-
-> +	# "append" is needed to get two same-metric default routes
-> +	# shellcheck disable=SC2086
-> +	dut ip -6 route append default via "$GW1" dev r1 $r1_opts || return 1
-> +	# shellcheck disable=SC2086
-> +	dut ip -6 route append default via "$GW2" dev r2 $r2_opts || return 1
-> +}
-
-[Severity: Medium]
-Do these two routes become ECMP siblings instead of independent routes in
-leaf order? Both are static gateway routes with the same metric and no
-nexthop object. So rt6_qualify_for_ecmp() is true and fib6_add_rt2node()
-links them:
-
-net/ipv6/ip6_fib.c:fib6_add_rt2node() {
-    ...
-			if (rt_can_ecmp &&
-			    rt6_qualify_for_ecmp(iter))
-				WRITE_ONCE(rt->fib6_nsiblings,
-					   rt->fib6_nsiblings + 1);
-    ...
-}
-
-In ip6_pol_route(), have_oif_match is false on both the output path and
-the iif path. fib6_select_path() therefore hashes the flow with a seed
-picked at random once per boot. Whenever the hashed sibling's score is
-non-negative, it replaces the rt6_select() choice:
-
-net/ipv6/route.c:fib6_select_path() {
-    ...
-		if (rt6_score_route(nh, sibling->fib6_flags, oif, strict) < 0)
-			break;
-		match = sibling;
-    ...
-}
-
-With this, the following expectations depend on the hash and not on
-leaf order:
-
-  test_disabled_forwarding_ignores_neigh(): GW1, and GW1 four times
-  test_enabled_prefers_reachable(): "permanent permanent $GW1"
-  pref_supported(): the out path must return GW2
-  test_enabled_preference_tiebreak(): GW2 on both paths, both valid
-
-The out flow and the in flow each land in one half for the whole boot.
-The disabled test needs both flows in r1's half, and the preference tests
-need both in r2's half.
-
-On a CONFIG_IPV6_ROUTER_PREF=y kernel, wouldn't the suite fail on most
-boots? On the others, it would pass only because pref_supported() skips
-the preference test.
-
-Strict-mode cases with one unreachable sibling are not affected, because
-RT6_NUD_FAIL_DO_RR is negative and keeps the rt6_select() result.
-
-The commit message says:
-
-    The test builds a single namespace with two same-metric default
-    routes, via fe80::1 on r1 and fe80::2 on r2, with r1 first in FIB leaf
-    order.
-
-and:
-
-     - disabled: with forwarding on, neighbour state is ignored, FIB leaf
-       order decides and there is no round-robin
-
-Neither seems to hold for this topology. The topology also doesn't model
-the RA-learned (RTF_ADDRCONF) routes the feature targets, since those
-never become ECMP siblings.
-
-Could the routes be built so that they can't coalesce, for example with
-separate nhid nexthop objects, or as RA-learned routes?
-
-[ ... ]
-
-> +	# Start resolving r2's address: NS goes out, nobody answers
-> +	dut ping -6 -c 1 -W 1 -I r2 "$GW2" &>/dev/null &
-> +	ping_pid=$!
+> +	RFC 4191 section 6.2.3 router reachability probing is not
+> +	performed when enabled.
+> +
+> +	Possible values:
+> +
+> +	- 0 (disabled) - upstream default router selection
 
 [Severity: Low]
-Is ping_pid really ping's PID? dut is a shell function, so backgrounding
-it forks a bash subshell that runs the function body. $! is that
-subshell's PID, and ip netns exec (and then ping) runs as its child.
+This isn't a bug, but once this is merged the documentation is itself
+upstream, so "upstream default router selection" no longer says what value
+0 does. The block comment above rt6_strict_router_select() uses the same
+wording ("default 0 = upstream behaviour, bit-for-bit").
 
-If so, the kill "$ping_pid" calls on the skip path, on the normal path
-and in cleanup() only signal the subshell. The cleanup() comment "Kill
-any background ping before dropping the namespaces" would then be
-inaccurate.
-
-The impact is small, since ping exits on its own after -W 1 and
-cleanup_ns() kills any processes left in the namespace.
-
-> +
-> +	if ! busywait "$BUSYWAIT_TIMEOUT" dut_neigh_incomplete r2 "$GW2"; then
+Could both describe the behaviour directly? For example: reachability is
+only considered when forwarding is disabled, and with
+CONFIG_IPV6_ROUTER_PREF, routers without a neighbour entry are assumed
+reachable.
 
 [ ... ]
 
-> +	# r1 (first in leaf order) has no neighbour entry, r2 is being resolved:
-> +	# r2 must be selected every time, not rotated away.
-> +	for path in $PATHS; do
-> +		seq=$(selected_gws "$path" 4)
-> +		if [ "$seq" != "$GW2 $GW2 $GW2 $GW2 " ]; then
+> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+> index df843178e5ecc..d1795e91602e6 100644
+> --- a/net/ipv6/route.c
+> +++ b/net/ipv6/route.c
+> @@ -653,6 +653,61 @@ static void rt6_device_match(struct net *net, struct fib6_result *res,
+>  	res->nh = nh;
+>  }
+>  
+> +/* Strict RFC 4861 6.3.6 default router selection, runtime-controlled
+> + * via net.ipv6.route.strict_router_selection (default 0 = upstream
+> + * behaviour, bit-for-bit).  When enabled:
+> + *  - reachability-based selection also applies with forwarding on
+> + *    (a CPE learns default routers from RAs on its WAN and must
+> + *    behave like a host there): see ip6_pol_route(),
+> + *  - candidate routers are ranked strictly by neighbour state in
+> + *    rt6_strict_reach_rank(), replacing the rt6_check_neigh() verdict
+> + *    entirely; the rank sits above the device score (bit 1) and the
+> + *    RFC 4191 preference score (bits 2+), so preference only breaks
+> + *    ties between equally reachable routers (RFC 4191 sec 3).  The
+
+[Severity: Medium]
+Does this ordering actually follow RFC 4191? The commit message makes the
+same claim ("so preference only breaks ties between equally reachable
+routers as RFC 4191 section 3 requires"). It also lists this as a defect:
+
+  with CONFIG_IPV6_ROUTER_PREF enabled, a missing or unresolved
+  neighbor entry is scored as reachable
+
+That scoring was added deliberately by commit 3630d40067a2 ("ipv6:
+rt6_check_neigh should successfully verify neigh if no NUD information are
+available"). That commit quotes RFC 4191:
+
+  "If the host has no information about the router's reachability, then
+  the host assumes the router is reachable."
+
+Strict mode does the opposite. For a missing, NUD_NONE or NUD_FAILED
+neighbour, rt6_strict_reach_rank() returns RT6_STRICT_RANK_UNREACH.
+rt6_score_route() turns that into RT6_NUD_FAIL_DO_RR, and find_match()
+scores it 0. That is below any VALID router (0x200), whatever the
+preference.
+
+As a result, a high-preference router the host knows nothing about loses
+to a low-preference router with a VALID entry. Under RFC 4191 the
+high-preference router would win. rt6_probe() also drops RFC 4191 router
+probing in this mode.
+
+Would it be more accurate for the commit message, this comment and
+ip-sysctl.rst to describe this mode as RFC 4861 host behaviour with the
+RFC 4191 changes turned off?
+
+> + *    reachability ordering itself does not depend on
+> + *    CONFIG_IPV6_ROUTER_PREF:
+> + *      NUD_VALID       known/probably reachable  -> highest rank
+> + *      NUD_INCOMPLETE  resolution in progress    -> middle rank; the
+> + *                      router stays selected while its solicitations
+> + *                      are in flight, so unrelated lookups cannot
+> + *                      rotate away and spread NS across routers,
 
 [Severity: Low]
-This only compares a missing entry with an INCOMPLETE one. No case in the
-script puts a valid router against an INCOMPLETE one. Would the test still
-pass if RT6_STRICT_RANK_PROBING were ranked equal to or above
-RT6_STRICT_RANK_VALID?
+Does this guarantee hold when lookups run concurrently? The rank only takes
+effect once a neighbour entry exists and is NUD_INCOMPLETE. That entry is
+created later, in the output path:
 
-A case with r1 INCOMPLETE and r2 permanent, expecting r2, would cover the
-middle rank.
+  ip6_finish_output2()->__neigh_create()->__neigh_event_send()
 
-[Severity: Medium]
-Related to the ECMP question above: does the strict-mode ranking from
-"net: ipv6: add strict RFC 4861 6.3.6 default router selection" hold for
-sibling routes? rt6_score_route() gives an INCOMPLETE neighbour a
-non-negative score:
+Nothing orders that against the rr_ptr rotation in rt6_select(). For
+example, with three routers R1, R2 and R3 and no neighbour entries yet:
 
-net/ipv6/route.c:rt6_score_route() {
-    ...
-			if (!rank)
-				return RT6_NUD_FAIL_DO_RR;
-			return m | rank;
-    ...
-}
+CPU0
+rt6_select()
+   R1 scores DO_RR, R1 selected, rr_ptr rotated to R2
 
-fib6_select_path() only rejects the hashed sibling when the score is
-negative. With r1 valid and r2 INCOMPLETE as siblings, rt6_select() picks
-r1. Wouldn't every flow that hashes into r2's half still go to the
-unresolved r2?
+CPU1, before CPU0's packet creates R1's neighbour
+rt6_select()
+   R1 and R2 still score DO_RR, R2 selected, rr_ptr rotated to R3
 
-That seems to contradict Documentation/networking/ip-sysctl.rst:
+CPU2
+rt6_select()
+   R3 selected
 
-    Candidate routers are ranked by neighbour state first: routers
-    with a valid neighbour entry come first, then routers whose
-    address resolution is in progress
+All three routers are then solicited at once. tb6_lock only serialises the
+rr_ptr store.
 
-RFC 4191 preference between two valid siblings is also ignored, because
-the hash decides. The wrong choice only lasts until resolution completes
-or fails. It also needs a static ECMP setup, since RA-learned routes are
-not ECMP-eligible.
+There is also a short window where a new neighbour is NUD_NONE (rank 0)
+before __neigh_event_send() moves it to NUD_INCOMPLETE.
 
-Neither the commit message nor ip-sysctl.rst mentions this limitation.
-Should it be handled in fib6_select_path(), or at least be documented?
+The outcome is harmless, because the first router to become VALID wins.
+Could the comment be reworded so it does not claim a guarantee?
 
 [ ... ]
 
-> +test_enabled_preference_tiebreak()
+> +static int rt6_strict_reach_rank(const struct fib6_nh *fib6_nh)
 > +{
-> +	local path
+> +	struct neighbour *neigh;
+> +	int rank = RT6_STRICT_RANK_UNREACH;
 > +
-> +	RET=0
+> +	rcu_read_lock();
+> +	neigh = __ipv6_neigh_lookup_noref(fib6_nh->fib_nh_dev,
+> +					  &fib6_nh->fib_nh_gw6);
+> +	if (neigh) {
+> +		u8 nud_state = READ_ONCE(neigh->nud_state);
 > +
-> +	if ! pref_supported; then
-> +		log_test_skip "strict_router_selection: enabled, preference breaks ties only" \
-> +			"CONFIG_IPV6_ROUTER_PREF not enabled"
-> +		return
-> +	fi
+> +		if (nud_state & NUD_VALID)
+> +			rank = RT6_STRICT_RANK_VALID;
+> +		else if (nud_state & NUD_INCOMPLETE)
+> +			rank = RT6_STRICT_RANK_PROBING;
+
+[Severity: Low]
+This isn't a bug, but it departs from the RFC the mode is named after. RFC
+4861 6.3.6 rule 1 puts routers in INCOMPLETE state and routers with no
+Neighbor Cache entry in the same "unknown or suspect" class. Rule 2 then
+requires round-robin among them.
+
+Here NUD_INCOMPLETE gets its own middle rank, above no-entry, NUD_NONE and
+NUD_FAILED. While any router is INCOMPLETE, find_match() picks it, do_rr
+stays false, and rt6_select() never advances rr_ptr.
+
+The code comment and ip-sysctl.rst present this as a deliberate choice. The
+subject, the commit message and the sysctl name still call it "strict RFC
+4861 section 6.3.6" selection.
+
+Could the commit message mention this departure from rules 1 and 2?
+
+[ ... ]
+
+> @@ -693,6 +748,12 @@ static void rt6_probe(struct fib6_nh *fib6_nh)
+>  	if (!fib6_nh->fib_nh_gw_family)
+>  		return;
+>  
+> +	/* See rt6_strict_router_select(): no RFC 4191 6.2.3 probing in
+> +	 * strict RFC 4861 6.3.6 mode.
+> +	 */
+> +	if (rt6_strict_router_select(dev_net(fib6_nh->fib_nh_dev)))
+> +		return;
 
 [Severity: Medium]
-Does a pref_supported() failure always mean the config is missing? Any
-lookup that doesn't return GW2 is reported as a skip with this reason.
-That includes a real regression in preference scoring, or the ECMP hash
-landing on r1.
+Can a router that failed once stay deselected indefinitely after it comes
+back? The commit message says:
 
-The positive control in test_enabled_no_probing() has the same problem:
+  unreachable routers are recovered through round-robin and
+  traffic-driven resolution instead.
 
-	if ! slowwait 3 ns_nsol_increased r1 "$before"; then
-		log_test_skip "strict_router_selection: enabled, router probing suppressed" \
-			"router probing not available (CONFIG_IPV6_ROUTER_PREF)"
+That only works when no candidate is VALID or INCOMPLETE. A VALID candidate
+scores m | 0x200. A FAILED, NONE or missing router returns
+RT6_NUD_FAIL_DO_RR, which find_match() scores as 0. find_match() only takes
+do_rr from the winner:
 
-Here, if no NS goes out within 3 seconds for any reason, including an
-rt6_probe() regression, the test reports a skip.
+	if (m > *mpri) {
+		*do_rr = match_do_rr;
+		*mpri = m;
+		rc = true;
+	}
 
-tools/testing/selftests/net/config sets CONFIG_IPV6_ROUTER_PREF=y, so on
-CI kernels these real failures would show up as skips. The code also
-doesn't match the commit message, which says these tests are skipped only
-when CONFIG_IPV6_ROUTER_PREF is not enabled.
+So do_rr stays false and rt6_select() never rotates. The deselected router
+gets no traffic, so no traffic-driven resolution happens. With this early
+return, no NS is sent to it either.
 
-Could these checks report a failure when the config is enabled?
+That leaves inbound ND as the only way back. For an RA without a Source
+Link-Layer Address option, ndisc_router_discovery() calls ndisc_update()
+with lladdr == NULL and NUD_STALE. __neigh_update() rejects that when the
+old state is not NUD_VALID:
+
+	err = -EINVAL;
+	if (!(old & NUD_VALID)) {
+		NL_SET_ERR_MSG(extack, "No link layer address given");
+		goto out;
+	}
+
+Take R1 (high preference) FAILED and R2 (low preference) STALE or
+REACHABLE. R2 is used until R1 sends an RA with SLLA, which is optional in
+RFC 4861, or an NS.
+
+Before this patch, a CONFIG_IPV6_ROUTER_PREF=y host scored R1 as
+RT6_NUD_FAIL_PROBE and probed it once per rtr_probe_interval.
+
+The reason given for suppressing all probing does not seem to apply while
+a VALID router exists. A probe would move R1 to INCOMPLETE (0x100). That is
+still below VALID (0x200), so the selection could not change until R1
+answers.
+
+Could probing be kept in that case?
+
+>  	nh_gw = &fib6_nh->fib_nh_gw6;
+>  	dev = fib6_nh->fib_nh_dev;
+>  	rcu_read_lock();
+> @@ -786,7 +847,28 @@ static int rt6_score_route(const struct fib6_nh *nh, u32 fib6_flags, int oif,
+>  #endif
+>  	if ((strict & RT6_LOOKUP_F_REACHABLE) &&
+>  	    !(fib6_flags & RTF_NONEXTHOP) && nh->fib_nh_gw_family) {
+> -		int n = rt6_check_neigh(nh);
+> +		int n;
+> +
+> +		/* Strict mode replaces the rt6_check_neigh() verdict with a
+> +		 * reachability rank ORed above the device and preference
+> +		 * scores (single neighbour lookup, no state races between
+> +		 * two reads).  Rank 0 means not reachable: hand back
+> +		 * FAIL_DO_RR so find_match() scores the candidate 0 and
+> +		 * round-robin applies (RFC 4861 6.3.6 rule 2).  A non-zero
+> +		 * rank (VALID or INCOMPLETE) outranks every DO_RR candidate;
+> +		 * INCOMPLETE additionally keeps selection on the router whose
+> +		 * solicitations are in flight, so unrelated concurrent lookups
+> +		 * cannot rotate it away before resolution completes or fails.
+> +		 */
+> +		if (rt6_strict_router_select(dev_net(nh->fib_nh_dev))) {
+> +			int rank = rt6_strict_reach_rank(nh);
+> +
+> +			if (!rank)
+> +				return RT6_NUD_FAIL_DO_RR;
+
+[Severity: Medium]
+The comment above only describes find_match(), but fib6_select_path() also
+calls rt6_score_route(). What happens to legacy ECMP siblings there?
+fib6_select_path() treats any negative score as an unusable sibling:
+
+	if (rt6_score_route(first->fib6_nh, first->fib6_flags, oif,
+			    strict) >= 0)
+		match = first;
+	...
+	if (rt6_score_route(nh, sibling->fib6_flags, oif, strict) < 0)
+		break;
+
+ip6_pol_route() now passes RT6_LOOKUP_F_REACHABLE for every lookup,
+including forwarded traffic.
+
+Take a static multipath route on a forwarding router, via fe80::a (A) dev
+eth1 and fe80::b (B) dev eth2. A is VALID or INCOMPLETE, and B is missing
+or FAILED. rt6_select() picks A. Every hash bucket owned by B breaks out on
+-1 and falls back to A.
+
+rt6_probe() also returns early in strict mode, so B is never solicited. B
+carries no traffic either, so it is never resolved, or re-resolved after a
+failure, unless the gateway itself sends ND.
+
+Before this patch, a forwarding router ignored neighbour state in
+fib6_select_path(). Nexthop-object multipath also treats a missing
+neighbour as good, in ipv6_good_nh():
+
+	int state = NUD_REACHABLE;
+
+So under the same sysctl, ECMP behaves differently for nexthop objects and
+legacy siblings. Is that intended?
+
+> +			return m | rank;
+
+[Severity: Medium]
+How does this rank compare with gateway-less routes in the same leaf?
+Those skip this block and score at most 0xe (2 | 3 << 2). Consider two
+routes at the same metric:
+
+  ip -6 route add default dev ppp0
+  default via fe80::1 dev wan0 (from an RA)
+
+Neither route qualifies for ECMP, so both exist side by side at metric
+1024.
+
+While fe80::1 is only NUD_INCOMPLETE, it is not known to be reachable, yet
+the gateway route scores m | 0x100 and beats the device route. Packets then
+queue or are dropped behind a router that may be dead, until it goes
+FAILED and drops to rank 0.
+
+Once fe80::1 is VALID, a low-preference RA route (2 | 1 << 2 | 0x200) beats
+a medium-preference device route (0xa), whatever the RFC 4191 preference.
+Before this patch, a CONFIG_IPV6_ROUTER_PREF=y host picked the device route
+on preference.
+
+Doesn't this conflict with the stated rule that preference only breaks ties
+between equally reachable candidates? A device route needs no router
+resolution, yet it ranks below every gateway that is not FAILED or missing.
+
+>  		}
+> +
+> +		n = rt6_check_neigh(nh);
+>  		if (n < 0)
+>  			return n;
+>  	}
+> @@ -2282,7 +2364,11 @@ struct rt6_info *ip6_pol_route(struct net *net, struct fib6_table *table,
+>  
+>  	strict |= flags & RT6_LOOKUP_F_IFACE;
+>  	strict |= flags & RT6_LOOKUP_F_IGNORE_LINKSTATE;
+> -	if (READ_ONCE(net->ipv6.devconf_all->forwarding) == 0)
+> +	/* Strict mode applies reachability-based selection also with
+> +	 * forwarding enabled, see rt6_strict_router_select().
+> +	 */
+> +	if (READ_ONCE(net->ipv6.devconf_all->forwarding) == 0 ||
+> +	    rt6_strict_router_select(net))
+>  		strict |= RT6_LOOKUP_F_REACHABLE;
+
+[Severity: Low]
+Can a single lookup see the sysctl change partway through? It is read here,
+then again for each candidate in rt6_score_route() (from both find_match()
+and fib6_select_path()), and again in rt6_probe().
+
+If an admin writes the sysctl at the same time, candidates in the same
+__find_rr_leaf() pass can be scored on different scales. Some get legacy
+rt6_check_neigh() scoring (at most 0xe), others get m | 0x100 or
+m | 0x200.
+
+On a forwarding router, a change from 1 to 0 after this point also runs
+the legacy rt6_check_neigh() path with forwarding on, which neither mode
+intends.
+
+Would it be cleaner to read the sysctl once here and carry the result in
+strict as a new RT6_LOOKUP_F_* bit? That would also remove the dev_net()
+lookups for each candidate.
+
+>  
+>  	rcu_read_lock();
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130222631.1786545-1-florian.fainelli%40broadcom.com
