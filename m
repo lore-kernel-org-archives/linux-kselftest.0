@@ -1,61 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401151;
-	b=vFd6v5mC7JWC9Yu7H8cz8YvEyIuNZ5RnFS9JHCKINwFZH5LRu25pIs2avs8kW3ta59hQ
-	 Qe5dUqDVddMuWC9hb7PRgbO6bNRVLUypeYcwmQ9xTkzAiEDtZukp6odL/LBsjAPpdAUVi
-	 6mc0i5EgoeEJTeVwBwpr1kbx9cPBbwEdaKlFov8iF4VDU/ib/btxBeS5KPEc/lOVPFfZR
-	 9ryiUbjFv3Yj2i29ZS2CSnUEZQdVl2N5tG5vFqJt81ovS2hzBNMqVIRvR+/iQlkacfZUs
-	 tJPtdiyuRjklnqrk5G/7FzAdciGcdPKkYPM/lHK7JOnAFektroVsVp++aZu+K5sEGxA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401151;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Tb2HiX7jSaFIiyM/3o/x0z0gxD9Owh2ZKSPB7El3a9A=;
-	b=XKbd4TapvocpRNF3pEKI1yce2KNTnTjEf54Cm63ZDmvmVJSBx06o/Oetrrlm3CvEqEdM
-	 chfBD+VpM2Hk78iQboEwH/p85Sb82Ha+yPWfc6WnfHCV4AfwhUY2HxPrpgGACJcSIyZfo
-	 VsvOqQor3CsJRCALBEgddQSWouiTY3Uei4kuUdyhAWI15zxQgToRK7pxmLZN1xO1fIlL2
-	 CnsKzgNoTW6MbDpju+lNOng/2IIn8ZqoZvZdJBU8+gOHNEGL9HcUjzmWueZU/FNvaAo2I
-	 oBswWY0d/1vnuIg6XkwgHl2OmB38fQtIRRbS2B8KtFExTNvs5N7ZUKHenXGjERgiQbA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPMrfsDq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796401658;
+	b=Uhii9q93AthAFjy3aDWmF3sEp+c1MNuzPYGon70ZHQNS6bx3kX393Ve7VWuqpjpA9z+v
+	 NrrnK7glfPnHFiP+GuWrZOEHZdbVB+0Wm8TUOjvuXGmIfUis12ETr1YlR08SAtQYozt2s
+	 4V36oMFBfVjTVwbgQhERqbwXmqcOU5gGRWvgCTUsif6964tO0ndmEIWaOldtAIDvGVitd
+	 1IkPCLsCWM5/K865eMLB9hPGLzvf+XIFovv6HcUgqUp6RETT21kYM4VjOLqswtSX+HPTY
+	 kKXokOrU3v3yRvLo/4EkoTsHJu7tEJG0xmyDC94JF+VzpjIjSvzH0TxKzzZo4TakEtQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401658;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gtqPpU00pxTfscVmdgYsa+fg3v829W+1L8LRemUCFR4=;
+	b=LEYAmzkxa0Er2Q+GHJnbQSbNz444oOTVIEi9ZKgXqu2Iv0/B9g9VAH9I5nxtEDD0VJyA
+	 TomdZWRrlcRM3CeilKQpDyemKWlgO/V46DZoaF+wkbgZCWr3+3jCeZBnv6R4zCs2MCtZ7
+	 maiwxaw59N7fvqF7C/MuS+36BkJbJJAcx/L+hhQCueSMGw/LZW++Ffu8zMvIun/2hxGUi
+	 AK4oqFHu81TAASSf4aXrwdWXFDaC8Je2+Tt7+4C6N1s58uR4g7JFM705bpJLd65G2uFzf
+	 jQUObjYqYXyjrSc6pMaW4DxU79w4IMjXzVIs2vHVNiyV0oy7pLJek2IBXrv8HYPfEwQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nexthop.ai;
+	spf=pass smtp.mailfrom=nexthop.ai;
+	dkim=pass header.d=nexthop.ai header.i=@nexthop.ai header.a=rsa-sha256 header.s=google header.b=gKMf2XRt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B48E1606A322;
-	Fri,  4 Dec 2026 16:19:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4220606A32C
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 16:27:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F4220606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nexthop.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nexthop.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPMrfsDq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 795A91F000C2;
-	Fri,  4 Dec 2026 16:19:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796401151;
-	bh=Tb2HiX7jSaFIiyM/3o/x0z0gxD9Owh2ZKSPB7El3a9A=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DPMrfsDqmepw/jIGiGtRgNPjjGL3k06d/Jfb/RT8mMGpZUmAATodvG3esWvTNxqWJ
-	 L7X582hxsPTT8dY4uU3k89qdGKYjq7WoBNjF0flhp7lhARc1nh0kDRY9QsuReTQ7iF
-	 CFm2DDBslW+iFN0ftCV+edcz9dTMdXiV0G4PEzvABbt6j5tVBP0ujuZHVH9hF5uTff
-	 K/ugCZjF/iDc1kDHRO9qOnhqYTaoaFe4tmmX+v3/zM5eEsQtI9q7ZbKXZ73hba6/n7
-	 YlLPbjhuBOa06mzRY2a779P5SZQn+n1DTyyMYY/3sFZosadoEB5/iqGb/6uTFj6mia
-	 4cag+NcjVASGA==
-Subject:
- Re: [PATCH net-next v2 1/2] bonding: reseed the ARP monitor when it starts
-From: netdev-bot+sashiko@kernel.org
-To: ramses@well-founded.dev
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- kuba@kernel.org, pabeni@redhat.com, jbohac@suse.cz, edumazet@kernel.org,
- willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- razor@blackwall.org, hangbin.liu@linux.dev, shuah@kernel.org
-Date: Fri, 04 Dec 2026 16:19:10 +0000
-Message-ID: <179640115000.3146.17224906099933916576@kernel.org>
-In-Reply-To: <20261203-bonding-arp-reseed-v2-1-de49c2a3bb1e@well-founded.dev>
-References: <20261203-bonding-arp-reseed-v2-1-de49c2a3bb1e@well-founded.dev>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=nexthop.ai header.i=@nexthop.ai header.a=rsa-sha256 header.s=google header.b=gKMf2XRt
+Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-67da564d9f2so1294668d50.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 08:27:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796401657; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OvDCzGK62wZVoeJ1VjV/7Yr5KTPywYUvTDW67H4dvCxDjJlwDW0L2aAaNCZWk9dC6r
+         3YpN+EojPvLxPWi4jkbnfELiELzkjvsjZcSfklQXztZnRBZ9LHKZ3acY20mFR4BI4OiB
+         QeVTeWeary9wrfLS+AEp840zik9XKgMAkz88irE6ZaGbxrixbVykntU076vhR5g35SrI
+         vqaqmhA8Bw1yfcNDdmfeIcYkXIuKC+VCPWW8iBl3qF1BL+O94/FymcvyhvXQwk8bI1r4
+         YrSWrnpXh72gj5ZSPDJ9T4dtq/40lxBnnKMekqsoE0XqpzGy2keKWurBuU3uHa9Awmaw
+         Yhdw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=gtqPpU00pxTfscVmdgYsa+fg3v829W+1L8LRemUCFR4=;
+        fh=cjsOTNlmFxOAzV405QzwwQbVYAYFs9PUKaugQkEIzTk=;
+        b=LMokS+5r2YdEcJS8PQfVhlfHktwDGd2pZaVAb73uk9Sf/CM7X0vhQaWCO2jKJGg+FD
+         XpK03Bkf9nJkbLiKp3DQJ6gcpoofeMis0FNdCM2b+1HFxC5Z4c3//6j5lWVnMtJSsD14
+         MOF869I7fygFjTWKtTan2LpSXwIAM451bJdBJ7Jn+pqa6ZB8cBOhAMEKGSoM0pptJz0G
+         fjv1OHakEDb3kjU7iTUpN5ANLIvFkOQrdqRHtQhpVyYcFvXKc/V1s4u3K0TZD+SIuR3D
+         FBo0MxKPpXWb5S6dwLfgOndU4yY46uleVpMmN7vESilAvwKJ5hQtzjHGc2ohBpZ2hHrk
+         oF+g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=nexthop.ai; s=google; t=1796401657; x=1797006457; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gtqPpU00pxTfscVmdgYsa+fg3v829W+1L8LRemUCFR4=;
+        b=gKMf2XRtlkAbAude0bZg+OJ/PB+TFVYkX3zDVfLemfB9uropfQGF9y00qOR4jrgJCQ
+         j3rrCChc3knZBVi92ofKf59alKrtgzy2J5Vz3NRXTy0kr4DFVkg3Q/UnXZmwFnCrBn+n
+         QuOzYfOaTNnNoPa1W0NWXbcIjsQLThXscWDi5H/cF5ZC1R1vlpUHF9IqOPiXwOboe2vw
+         MLr9mtXM1eX5gc5LjGVISKxhuw7C+RiF24h6hubaJWuNX1op7J0BAw3fqJa1CyqO7cVL
+         XqOEMwsZuaCtaIG3x2IerAoOeAQ9vwAURUGDNtw5/1PHf8X/YDQ8z7KEFe7rQ8OHS2O0
+         9OAg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796401657; x=1797006457;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gtqPpU00pxTfscVmdgYsa+fg3v829W+1L8LRemUCFR4=;
+        b=CGdHCjoPsCaV+YIofzOev5F8uFrhii0lsSscSzaqyx1lUNKIvG7WoH5oJazTcu3cOA
+         vLnnh8QxxlGOOByPP5W6pEtWNeMwIFVnl1c8BzOfFM+Fa9n1JmawbEebyAD+DsiIprZW
+         ikc1dGPe/p6qRWl/RsIfb9Ak95PTDi7xaUUylWHo7dGwPt3xbmOJnXtiIvc5zsm6eHhH
+         A2Rn6Uq9NVz3gSmd6R4MGn55G7eDbuUAHxarmaiffVy1PgfwfSywSOs8FoeFOYZnTrCu
+         NOuCsngU15hef6yVAlLVwWK7nYOzvaS+EgBJfddomJ/Q1JtN3/N425jETfN6w/dkF92f
+         kWhQ==
+X-Forwarded-Encrypted: i=1; AL+hErFJgQUOclVKF1wcKt+YcJNfG7jccx4rTk4eV3LMs1NEqfRgsDdhLWw60vdzZHZdH4FH6jIEO7YX9CGDdvfF6/A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uETg5GeDmFvhzkDHfpmMYoZuva0A06xqo0/2CzbgzgFhsCEeo9Y
+	9t0vmwHhE3fAdOiXUkj9dm5TTh6GIzgwOrkx1p3jMzpradokmvb17Rv0ll3ekJkNzeoGN1N1mBt
+	oWVLN6bdB4STlQmrln6VLKn0Hj3oycDtg9jK4JNEQ8w==
+X-Gm-Gg: AZFdTZfFuXxjPErdFmwU+KU1graPUs+xAoBOFssKUdvqQA8sdAWziaoCVg5JCqhrRuy
+	15kYMhuatBy+jedbePs2t2kO+jP4kmzJk/PhyVMkuV7JkrCDYzNC8Th6eGtBE05if/NyRZTtpvo
+	+CasHCIDZRgdvm+kNPV2rHn46CKiiw0VBJmavhjbNWZtntW/UsTRqzTdgMOHYGdxuDx0zoR0sqQ
+	+Hba6q4ffXWAUVdvybfdqmd9G51Y5My1eLynI3K1zkYh+A6cVjg//JR/W7z8KoMMPwR3yhTQbXp
+	x9JtIaKza9+pRN8t1FVtK7wfktSIGa0XrajD/qyGs3qid3/r7g2ENComJPEKYib27tUwx7bMlHj
+	kONdgonmaOIeP7GiYsbT0oo2uL7Rx8VS2EYt7Z9OVXmeMSnw6PY6cCRBoqBZfUcsbQ4BvIKWjmb
+	QTA+9oMSzbY94L9A==
+X-Received: by 2002:a05:690e:4012:b0:67d:ad6e:f90b with SMTP id
+ 956f58d0204a3-67f6ec5827fmr1371554d50.31.1796401656773; Fri, 04 Dec 2026
+ 08:27:36 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -65,260 +105,118 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261127-tcp-l3mdev-exempt-ports-v3-0-f875b1184f26@nexthop.ai>
+ <20261127-tcp-l3mdev-exempt-ports-v3-1-f875b1184f26@nexthop.ai> <willemb.ddd823353b4f@google.com>
+In-Reply-To: <willemb.ddd823353b4f@google.com>
+From: Kalash Nainwal <kalash@nexthop.ai>
+Date: Fri, 4 Dec 2026 09:27:25 -0700
+X-Gm-Features: Aa3M54p4ynK__tGeoH5S9A5WdrD325YALBQF1Umab1o-ij97gvTNv8rayDRua1U
+Message-ID: <CAAv61uR9z2t7TTS=oobVcuoTupUD+pghf-N2k+r6kobhsXC97Q@mail.gmail.com>
+Subject: Re: [PATCH net-next v3 1/2] tcp: add net.ipv4.tcp_l3mdev_exempt_ports sysctl
+To: willemb@google.com
+Cc: Kalash Nainwal via B4 Relay <devnull+kalash.nexthop.ai@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>, 
+	Ido Schimmel <idosch@nvidia.com>, Neal Cardwell <ncardwell@google.com>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, Shuah Khan <shuah@kernel.org>, 
+	Joel Granados <joel.granados@kernel.org>, netdev@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On Thu, Dec 3, 2026 at 9:03=E2=80=AFPM <willemb@google.com> wrote:
+>
+> Kalash Nainwal via B4 Relay wrote:
+> > From: Kalash Nainwal <kalash@nexthop.ai>
+>
+> > With tcp_l3mdev_accept=3D1, an unbound listener also matches connection=
+s
+> > that arrive in a VRF. If a VRF-bound listener exists on the same port
+> > and both use SO_REUSEPORT, the lookup returns whichever is first in the
+> > listen bucket, not the VRF-bound one. Since AF_INET and AF_INET6
+> > reuseport sockets are inserted at opposite ends of the bucket, the same
+> > setup can pick the VRF-bound listener for IPv4 and the unbound one for
+> > IPv6.
+>
+> > This breaks, for example, a BGP daemon with a TCP-MD5 key only on its
+> > VRF-bound listener: IPv6 peers in the VRF reach the unbound listener
+> > and the session comes up without MD5.
+>
+> > Add net.ipv4.tcp_l3mdev_exempt_ports, a per-netns port list in the
+> > same format as ip_local_reserved_ports. For a listed port, an unbound
+> > listener does not match connections that arrive in a VRF, so only a
+> > listener bound to the VRF or to the receiving device can take them.
+> > Only listener lookup changes. Other ports and default-VRF traffic are
+> > not affected. The default is empty.
+>
+> > This is opt-in rather than a change to the lookup itself. With both
+> > listeners present, existing setups get a stable result that depends on
+> > creation order and address family; making the bound listener always
+> > win would change that for every tcp_l3mdev_accept user.
+>
+>      This compatibility argument does not justify adding a permanent
+> 65536-bit
+>      port bitmap sysctl (and 8 KiB per network namespace) instead of fixi=
+ng
+>      listener lookup:
+>
+>      1. The current behavior is explicitly documented as unspecified, not=
+ a
+>         UAPI contract. Documentation/networking/vrf.rst (commit b1165777f=
+e0b)
+>         already warns that with tcp_l3mdev_accept=3D1 "it is unspecified =
+which
+>         listening socket will be selected to handle connections for VRF
+>         traffic" and calls out this exact TCP-MD5 failure mode.
+>
+>      2. No deployment can meaningfully rely on the current behavior. Beca=
+use
+>         inet_hash() prepends AF_INET sockets (LIFO) and appends AF_INET6
+>         SO_REUSEPORT sockets (FIFO), the same startup order selects oppos=
+ite
+>         listeners for IPv4 vs IPv6, and any daemon/VRF restart flips the
+>         winner. Worse, whenever the unbound listener sits ahead in the
+> bucket,
+>         the VRF-bound listener is completely unreachable (it cannot match
+>         non-VRF traffic and its own VRF traffic is stolen). For non-reuse=
+port
+>         listeners, compute_score() already prefers sk_bound_dev_if !=3D 0=
+.
+>
+>      3. Netdev precedent is to fix SO_REUSEPORT short-circuit shadowing i=
+n
+> the
+>         lookup without a sysctl:
+>         - d894ba18d4e4 ("soreuseport: fix ordering for mixed v4/v6 socket=
+s")
+>         - d9fbc7f6431f / 0ee58dad5b06 ("net: tcp[6]: prefer listeners bou=
+nd
+> to
+>           an address")
+>         - 8d6c414cd2fb ("net: prefer socket bound to interface when not i=
+n
+> VRF")
+>
+>      4. The bitmap sysctl leaves the real bug unfixed everywhere else: ev=
+ery
+>         unlisted port keeps the IPv4/IPv6 divergence and MD5/AO bypass,
+>         non-VRF SO_BINDTODEVICE + unbound SO_REUSEPORT (sdif =3D=3D 0) re=
+mains
+>         broken regardless of the sysctl, and UDP (udp_l3mdev_accept=3D1,
+>         udp[46]_lib_lookup2() when !reuseport_has_conns()) has the same e=
+arly
+>         return.
+>
+>      Please drop the sysctl and rework the series to fix device-bound
+>      listener preference in inet_lhash2_lookup() / inet6_lhash2_lookup()
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+Thanks Willem, really appreciate your inputs here.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Ack, I will rework this series. I wasn't too excited about introducing this
+exception knob, but I was trying to err on the side of caution to ensure I
+don't break some application implicitly relying on this incorrect lookup.
 
-- [Medium] bonding: bond_arp_reseed_slaves() reseeds administratively
-  down slaves
-- [Low] The commit fixes a user-visible failover bug but has no Fixes:
-  tag, and it does not say that it is meant for net-next only.
-- [Low] Two places describe the aged seed jiffies - (2*delta + 1) as
-  being outside "the up window": the comment on bond_arp_down_seed() and…
-- [Low] In its UP branch, bond_arp_seed_slave() does a plain store
-  `slave->last_link_up = jiffies` and then WRITE_ONCE(slave->last_rx,…
-
---
-
-bonding: reseed the ARP monitor when it starts
-
-This patch reseeds the per-slave ARP timestamps when the ARP monitor goes
-from off to on, either in bond_open() or when arp_interval changes from 0
-to non-zero. A slave that is UP and has carrier gets a fresh last_link_up
-and a full arp_missed_max window. The timestamps of all other slaves are
-only moved back, to the down seed.
-
-Link: https://lore.kernel.org/netdev/20261030-bonding-last-rx-v5-0-0b9b653f2f94@well-founded.dev/
-
-> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-> index 754048ef4835d..bc66b130b765e 100644
-> --- a/drivers/net/bonding/bond_main.c
-> +++ b/drivers/net/bonding/bond_main.c
-> @@ -1888,6 +1888,72 @@ void bond_xdp_set_features(struct net_device *bond_dev)
->  	xdp_set_features_flag(bond_dev, val);
->  }
->  
-> +/* A timestamp outside the up window, see bond_time_in_interval(). */
-> +static unsigned long bond_arp_down_seed(struct bonding *bond)
-> +{
-> +	return jiffies - (2 * msecs_to_jiffies(bond->params.arp_interval) + 1);
-> +}
-> +
-> +/* Seed a slave that is not UP outside the up window. Give a slave that is
-> + * UP a full arp_missed_max window.
-> + */
-> +static void bond_arp_seed_slave(struct bonding *bond, struct slave *slave)
-> +{
-> +	unsigned long seed;
-> +	int i;
-> +
-> +	if (slave->link == BOND_LINK_UP) {
-> +		slave->last_link_up = jiffies;
-> +		seed = slave->last_link_up;
-> +	} else {
-> +		seed = bond_arp_down_seed(bond);
-> +	}
-> +
-> +	WRITE_ONCE(slave->last_rx, seed);
-> +	for (i = 0; i < BOND_MAX_ARP_TARGETS; i++)
-> +		WRITE_ONCE(slave->target_last_arp_rx[i], seed);
-> +	WRITE_ONCE(slave->last_tx, seed);
-> +}
-
-[Severity: Low]
-Can a concurrent bond_arp_rcv() see the new last_rx together with the old
-last_link_up here?
-
-Before this patch, this pair was only written from bond_enslave(), before
-netdev_rx_handler_register() published the slave. Through
-bond_arp_reseed_slaves() it now also runs on live slaves.
-
-In bond_option_arp_interval_set() with start == true, recv_probe can still
-be bond_rcv_validate. Setting arp_interval=0 only clears it when
-arp_validate was set, and the comment above bond_arp_reseed_slaves() notes
-that recv_probe can still be set. For example:
-
-  arp_interval=X, arp_validate=0
-  arp_interval=0      (recv_probe stays bond_rcv_validate)
-  arp_validate=all
-  arp_interval=X      (start, bond_arp_reseed_slaves())
-
-At the same time, on a backup slave in softirq:
-
-bond_arp_rcv()
-	else if (curr_active_slave &&
-		 time_after(slave_last_rx(bond, curr_active_slave),
-			    curr_active_slave->last_link_up))
-		bond_validate_arp(bond, slave, tip, sip);
-
-last_link_up is written with a plain store here. bond_arp_rcv() and
-bond_na_rcv() read it with a plain load. There is no barrier between that
-store and the WRITE_ONCE() of last_rx.
-
-On a weakly ordered CPU, or if the compiler moves the plain store later,
-could the reader see the fresh last_rx with the stale last_link_up? It
-would then trust an ARP/NA on a backup slave before the active slave got
-any reply.
-
-The practical effect looks small. Still, would it make sense to annotate
-last_link_up with WRITE_ONCE()/READ_ONCE() and order the two stores, with a
-matching barrier on the read side? KCSAN would also report the plain
-last_link_up access as a data race.
-
-> +
-> +static void bond_arp_age(unsigned long *ts, unsigned long seed)
-
-[ ... ]
-
-> +/* Reseed the slaves when the ARP monitor starts. A slave that is UP and has
-> + * carrier gets a full arp_missed_max window from now. The timestamps of the
-> + * other slaves are only moved back, out of the up window. Moving them
-> + * forward could make an active slave that is not UP look like it got a
-> + * reply, see bond_arp_rcv().
-
-[ ... ]
-
-> +void bond_arp_reseed_slaves(struct bonding *bond)
-> +{
-> +	unsigned long seed = bond_arp_down_seed(bond);
-> +	struct list_head *iter;
-> +	struct slave *slave;
-> +	int i;
-> +
-> +	ASSERT_RTNL();
-> +
-> +	bond_for_each_slave(bond, slave, iter) {
-> +		if (slave->link == BOND_LINK_UP &&
-> +		    netif_carrier_ok(slave->dev)) {
-> +			bond_arp_seed_slave(bond, slave);
-> +			continue;
-> +		}
-> +
-> +		bond_arp_age(&slave->last_rx, seed);
-> +		for (i = 0; i < BOND_MAX_ARP_TARGETS; i++)
-> +			bond_arp_age(&slave->target_last_arp_rx[i], seed);
-> +		bond_arp_age(&slave->last_tx, seed);
-> +	}
-> +}
-
-[Severity: Medium]
-Should this test use bond_slave_is_up() instead of only
-netif_carrier_ok()?
-
-In bond_enslave() the seed comes right after dev_open() on the slave,
-so the slave is known to be running there. bond_arp_reseed_slaves()
-runs later, from bond_open() or bond_option_arp_interval_set(), and the
-slave may have been brought administratively down in the meantime.
-
-__dev_close_many() clears __LINK_STATE_START but leaves carrier alone
-unless the driver's ndo_stop calls netif_carrier_off(), which dummy and
-some other virtual or stacked devices don't do. The NETDEV_DOWN case in
-bond_slave_netdev_event() doesn't change slave->link, no monitor runs
-while the bond is down, and bond_open() doesn't reopen slaves. For
-example, in active-backup mode with arp_interval set:
-
-  ip link set bond0 down
-  ip link set eth0 down    (carrier stays on, slave->link stays UP)
-  ip link set bond0 up     (bond_arp_reseed_slaves())
-
-eth0 then passes this check and gets last_link_up = jiffies plus fresh
-last_rx and last_tx. If it is the active slave, the grace check on
-last_link_up in bond_ab_arp_inspect() keeps it UP for about
-2.5 * arp_interval, and bond_loadbalance_arp_mon() keeps such a slave
-for about missed_max intervals in the other modes. Meanwhile traffic
-keeps going to a stopped device. bond_loadbalance_arp_mon() itself
-won't send probes on such a slave, since it tests bond_slave_is_up().
-
-bond_slave_is_up() checks netif_running() as well as
-netif_carrier_ok(), and it's what bond_slave_can_tx() and the ARP
-monitors already use. The commit message says requiring carrier keeps
-a slave that went away while the bond was down from getting a grace
-period; that doesn't hold for a stopped slave whose driver leaves
-carrier on. Would bond_slave_is_up() be the right test here, or is
-there a reason to give a stopped slave the UP seed?
-
-[Severity: Low]
-Is "out of the up window" accurate for every slave that takes the aging
-path?
-
-bond_time_in_interval() accepts:
-
-	return time_in_range(jiffies,
-			     last_act - delta_in_ticks,
-			     last_act + mod * delta_in_ticks + delta_in_ticks/2);
-
-So a timestamp of jiffies - (2 * delta + 1) is outside only the mod=1
-window. That is the test that brings a slave up.
-
-Slaves with link == BOND_LINK_UP but no carrier also take the aging path.
-For them, the stay-up tests use larger windows:
-
-  bond_ab_arp_inspect(), active slave: missed_max
-  bond_ab_arp_inspect(), backup slave: missed_max + 1
-  bond_loadbalance_arp_mon(): missed_max
-
-The active-slave check in bond_ab_arp_inspect() is:
-
-		if (bond_is_active_slave(slave) &&
-		    (!bond_time_in_interval(bond, last_tx, bond->params.missed_max) ||
-		     !bond_time_in_interval(bond, last_rx, bond->params.missed_max))) {
-
-With the default missed_max=2 and delta >= 2 ticks, the upper bound is
-jiffies + delta/2 - 1. Suppose the monitor restarts soon after the last
-rx/tx, from a quick bond down/up or arp_interval 0->X. A carrier-less
-active slave whose timestamps were newer than the seed then survives the
-first monitor run and goes down one interval later. A backup survives two
-runs.
-
-The commit message also says:
-
-  Requiring carrier keeps a slave that lost its link while the bond was
-  down from getting a grace period.
-
-Such a slave still keeps up to (missed_max - 2) * delta + delta/2 of
-window.
-
-This isn't a regression compared with the old behaviour, which kept the
-original, newer timestamps. Could the comment here, the one on
-bond_arp_down_seed(), and the commit message say that the seed is only
-outside the mod=1 up window?
-
-[ ... ]
-
-> @@ -4415,6 +4462,7 @@ static int bond_open(struct net_device *bond_dev)
->  		queue_delayed_work(bond->wq, &bond->mii_work, 0);
->  
->  	if (bond->params.arp_interval) {  /* arp interval, in milliseconds. */
-> +		bond_arp_reseed_slaves(bond);
->  		queue_delayed_work(bond->wq, &bond->arp_work, 0);
->  		WRITE_ONCE(bond->recv_probe, bond_rcv_validate);
->  	}
-
-[Severity: Low]
-This isn't a bug in the code, but should this patch have a Fixes: tag, or a
-note that it is meant for net-next only?
-
-The stale enslave-time seed is long-standing. When the monitor starts late,
-the first bond_ab_arp_inspect() run gets past the grace check:
-
-		if (bond_time_in_interval(bond, slave->last_link_up, 2))
-			continue;
-
-It then marks healthy UP slaves down before any probe goes out.
-
-The earlier commit 9231c2b6f180 ("bonding: give a slave that starts UP a
-full arp_missed_max window") explicitly left the late-start case out. It
-went to net-next without a Fixes: tag, so leaving the tag off here may be
-on purpose. Without a tag or a note, though, stable maintainers can't tell
-which kernels are affected or whether to backport.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-bonding-arp-reseed-v2-0-de49c2a3bb1e%40well-founded.dev
+-Kalash
