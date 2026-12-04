@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344389;
-	b=tTcK47wLw1DYYCy29SNtt1G3sa9teQaq5hvjJZNGsOROu8jvvMDFaAc1UX5EW5msKu5K
-	 xMp+A8pZ3/WCCWjFRY2EbyIhRLN48I83J6zNlFvV6LW2Vv/OIsxf7UVVUerBFO9LBM1P3
-	 uCWhv4nXY6Yvenoac7UbacMApnoG0K4vVwdAAa/NyOaXilSPu2UABID06bqENMnOHD00t
-	 LslvRBs/lUfqWGRbQeRbsJmArHDhoZ0XB4wsy0NjrhtyxI6r8qpN0UA2kWz7ObaNzepUr
-	 i1LrtwuXR/sou6ENgFwAkR95n/WyA+FTRBxI0ECFpPiRVj7DsDCe5t0Igr2TryFJrcg==
+	t=1796344391;
+	b=4bxxYAewauEWK9eXrcAZ/nfdoe+ANjqXLq+vgV/6gijesukQJ/iuYGlHSkyvBOmwsUH3
+	 hh/YhHeEr//o6s3MSIuUirs/2U7/DrnksccAAASXfwNNdQ3bNId7oD/e+107eBYPdHOJ1
+	 MrjWMqSt6zfG1wWSHzvOYFbdFkvFPU2eSUIpE1qdIS92RvV/asZv4dsnpb9pnjF4FT+4D
+	 XXGxSwsDmyK9a8bTZLw0Qb8kwpDOivh33NHyzfvzzZnZTP+2lvUpHLS5xm80yEjJkJit0
+	 MHRRVTDSj3fLHVCE4gk+clUZ1Tk1uYJ/jofYX7f4/mbGjYDf33PObpZ3a+GkF2a1ykg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344391;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Developer-Key:X-Developer-Signature:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=y9ZEofVPjochR900ziI0NLsviZN3P608d70P7tkVNHY=;
-	b=Qw4Rv5a7iCypc4eNCPnxsE0R8OqRgQnbGxv8iYlng/PXvQevHTtIUuQpWCKfz5hmnG1l
-	 bD/QROzHF43S9Yyhd0UvFZHzzF0x/AFKAp46coj9bzWwV7R9WUB4hC5Xp8x9uy98EFLJa
-	 4u5+7wrQm59jNBgxOXwDTWjF14w7xowlDvZ+fKf6zh8XRM/bALZ9uTYI/Rb08ninNVq+p
-	 SMrVd8Wx2dSdBpbY2w9RIumzYvGqgwsKthTn4eVj+VPb0iVKClIzHev9xgxG+wRrGq25/
-	 IRRX1dRxE95MECWKNNIm4qHC76pHKgfCRw0yufTikORLcnGoIh7886c+wFy4fnXzZLg==
+	bh=1alnwo6KniN+LFyeSCZs4LvDUiF4QcLbIT5VKZkRiNU=;
+	b=f/29ZFg+vpIqG0aLeOaS0kHQz0VI3mDXadFG7vAggy7EqU0Zley3K3Bd0HC2mc94cIeH
+	 Sh5EsQ6Om1BYEUpw8oLymR9td19P4gAkgBhiB8x/zBuBtu5QsxizmIcRn7V2j30IWK3nr
+	 fayMks2LH5qeHrqXZjI91qwYajBpzu+s8AzzN7DBVUQ2SJdHZKhcsZCSaNLnI1ZjZS63T
+	 orldx5FNO0spLGzpY5dq7fIXaQZX4LpttxiOW9VZsj8ovJ77MSkBFIAZgyuS8uorfUlSM
+	 nBPzKCwi8mhpoF/x3RBh4RvIOtURK8q5ljMchyP5479ddFHMUWD5uSrvMXrYkCpOlLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--grahalt.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XfnKo17g;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m2sZXfB4;
+	arc=none smtp.remote-ip=209.85.215.200
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 198AC606A689
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 00:33:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 198AC606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5EBC606A6B9
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 00:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5EBC606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--grahalt.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XfnKo17g
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f03a137f6aso4071225ad.3
-        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 16:33:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m2sZXfB4
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdaf2073b0cso200313a12.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 16:33:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796344387; x=1796949187; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796344389; x=1796949189; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=y9ZEofVPjochR900ziI0NLsviZN3P608d70P7tkVNHY=;
-        b=XfnKo17gXYNE8eilS2KsPBgeUWuUSyKsBUw0jGM+aq95JdllsiwQpkM1D/hiKszNAq
-         DdPga6xjKu9kdnb40XhjUihBLavbKNYdtRlLrkloXDV9SA5FcJqc169Bocmc0Ll0IT10
-         yM9ePWWrmsmgYgOfTbz8+SOt8/hujiA5o7yaeHCIobR5Iq+dRpepMWS3FYUIDOww2e8E
-         h4ZoRKY0exOlG9kL+9eAfShOoOrEWaCv7m2f0D9R7lDZcK5IFBlrAdXajlEevjAybrzo
-         TyYhxiwX0Q8Vx9jEGrnxHPCYfsE0i8mx0Nvm5lxoeLo6pa1J9DKslgcE8WdxCLpFpyfk
-         QjSw==
+        bh=1alnwo6KniN+LFyeSCZs4LvDUiF4QcLbIT5VKZkRiNU=;
+        b=m2sZXfB4QqiQqGBczm/Xtuqxe4xtCrK1mT7JYnfxSexYhtpNGxdyLpcwdRF3DOSAtv
+         m2D3diyd10O44ktedqD1d0utrpFFdmrPLXriF+xAVDGigxQfm3p6CpE11VCjPPUO1Eij
+         tyx+1ugQWm5TpB+xKDOzugVzVnq3TBVh7QfDgJmwlxbQuAwc+IpT5DUDZI7hvmm766oh
+         YL8LWmI7quQth+od/tkSrFc2f3y5GaPdzC8RBDbRVi5TCK30JMaKKYF/EZI12ut1rDQB
+         7yGVhKsaE8bWmt0jejkCF1yGNvneILlrciXoKXOBc/HS6mkhq34AWlqLi13pmPB6yxCq
+         b1ow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796344387; x=1796949187;
+        d=1e100.net; s=20260707; t=1796344389; x=1796949189;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=y9ZEofVPjochR900ziI0NLsviZN3P608d70P7tkVNHY=;
-        b=DPRkV4tMWId4ESk21Ns7vR6iYBTNuA/wtk0fkIehNhlscvylfjqU3uuDNtgGAXWQsJ
-         V2ItxhzD1emLKUe0Ole0F9M5HABNzUKYl1Ai9tI92pgrWWDRhDpByvOW0N9j8t2xPK28
-         WxInedYPfAF0LeamPEe+U8+wOURxrggsOwT9qeKjOWl3xboZiDgWLgkenv6lo9Qnrl+h
-         m7KvR0WtHM81kKtBDylTwPSdrCgqavJHrbpNfdlAIpRYb6XDfHNRE1e8l6MNODFksZ0n
-         4jf3ie2rpLAbHvqJohf+V/Ve8uKE9e6UE5WxUGd6PALgYevcHlxKUW8N1i/NNVCepLK9
-         FIdg==
-X-Forwarded-Encrypted: i=1; AL+hErELSrHrxbf0kJbnsAfcCTAtaRQv/1c1zrJEkX64l62A+OLwRZuXM0nD7Y7ONTyQBZtZxqyGZWPylOGlsiYuOu0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+dvOJdGPz5k09dJT0S1hSRcHB1+6buFbHQ+Rm29kI1KObVWcuh
-	grmz7e80sAgif2w5QKJ/HU9c9473Tt69pCwns3xxMZuE3OUfOHEunKd86CGkXStbaeX52ax3OrK
-	ed7dpQEpwzA==
-X-Received: from plbjk4.prod.google.com ([2002:a17:903:3304:b0:2ed:e740:3702])
- (user=grahalt job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:f549:b0:2e8:9820:80cf
- with SMTP id d9443c01a7336-2f1ba22372bmr2240075ad.58.1796344386970; Thu, 03
- Dec 2026 16:33:06 -0800 (PST)
-Date: Fri, 04 Dec 2026 00:32:47 +0000
+        bh=1alnwo6KniN+LFyeSCZs4LvDUiF4QcLbIT5VKZkRiNU=;
+        b=0Kcc5mrhPRzZgGjYFitADtorWicN/jgzJMaddKQfpBDVhmWI8RdnnBTMPQInDa2Kdo
+         1Hon3E3qcG1pgszl05ql2WaIC0bhj+t0vdnWP+5MEGniRj/O4BJREURuNstlppX5dveB
+         2gL55UxV1PSLaj4az1UKEYyMyq6AZVnzVxMM4ZCTBPZff04TVZXb8an5w6wucB4wUgMM
+         ngccOYgGTTTVBj9UKqw7NSe1fkwPAj2Buvodb6g0Iy/hGeKKqK2PUmi7JLMoVh+s5Sdv
+         EyNVXHkUa5UnqG0BK4XfYJWpOKKQIdDaLVb+D7HLj49fhzQd15Rr8fF+LnyMx1mZhQJS
+         ueuA==
+X-Forwarded-Encrypted: i=1; AL+hErFPaX2G/D9vNorzSQvEhu4Vlweyg0T/ssaBQNPhbv264s1TPUR5/UhVQY6lmCGmzfKT5a3OJcg4Nz71Qv45t98=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Hk0e0Y1slkgA7SAUhMIx8cL6vWiM+WHlspCFDCzC2zd5qrtl0
+	u5ell+6tfV73Xy1++krrXOXKnDFw1Dm4afuhOwHXZ2DADMT6UK9dO+D1iQM2feL7Vx3X13KZ8xt
+	N5AO2UsGEhQ==
+X-Received: from plhz24.prod.google.com ([2002:a17:902:d9d8:b0:2eb:337a:cac])
+ (user=grahalt job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:1111:b0:2f0:ea76:1a19
+ with SMTP id d9443c01a7336-2f1ba203259mr2167315ad.54.1796344388658; Thu, 03
+ Dec 2026 16:33:08 -0800 (PST)
+Date: Fri, 04 Dec 2026 00:32:49 +0000
 In-Reply-To: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -81,13 +81,13 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
 X-Developer-Key: i=grahalt@google.com; a=ed25519; pk=Fdl8UB2iAFT3+RcdOulskhAYycOow7vcBsXiopOEuZQ=
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344384; l=23771;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344384; l=16308;
  i=grahalt@google.com; s=20261202; h=from:subject:message-id;
- bh=9MnNFQLQk1M2e6HwlSsv/12DFr5MTfrvLCQA4FluaoQ=; b=lYWWfzeGXFwKtnP8cULQufhFZg8Q2ilt5pg3YRZPxzU8kDEEOKDT97NmV7uJi/kvAZ7893gyx
- yuL3E8k5ZOHDUhCxoFuBaXgHidBzh8MH/1MLInmLnAlP9RXbTBhhdfM
+ bh=dImEYZM0pmdpezR+LTKqE4s1zjHlOIQMAM2uod2wi5w=; b=bBXAlevL5LbLwAfjyPPwri6o9MWr9pItyVMbdJNvlcqM4cBaNAkH2z2r9gF80bPi6s6Lxc6yu
+ DH1uHkwzNEzDnfoQKaXQVzHeOYfZb/OA8UF3yJBvLSYQix0xErXLwgN
 X-Mailer: b4 0.14.3
-Message-ID: <20261204-rust-binder-thread-spindown-v1-2-8702c42d4437@google.com>
-Subject: [PATCH 2/4] rust_binder: add support for thread timeout
+Message-ID: <20261204-rust-binder-thread-spindown-v1-4-8702c42d4437@google.com>
+Subject: [PATCH 4/4] selftests/binderfs: add idle timeout tests
 From: Nicholas Giunta <grahalt@google.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Carlos Llamas <cmllamas@google.com>, 
 	Alice Ryhl <aliceryhl@google.com>, 
@@ -104,549 +104,544 @@ Cc: Lyude Paul <lyude@redhat.com>, Daniel Almeida <daniel.almeida@collabora.com>
 	linux-api@vger.kernel.org, Nicholas Giunta <grahalt@google.com>
 Content-Type: text/plain; charset="utf-8"
 
-Allow idle registered binder looper threads to be terminated and have
-their resources reclaimed using the existing BINDER_SET_IDLE_TIMEOUT
-ioctl and BR_FINISHED return command, and document their semantics
-(including runtime reconfiguration) in
-include/uapi/linux/android/binder.h. Android's libbinder
-(IPCThreadState::joinThreadPool()) already consumes BR_FINISHED by
-breaking out of its looper loop and issuing BC_EXIT_LOOPER followed by
-BINDER_THREAD_EXIT.
+Add kselftest coverage under FIXTURE(binderfs_idle) for Rust binder's
+per-process idle thread timeout support (BINDER_SET_IDLE_TIMEOUT and
+BR_FINISHED):
 
-Per-process idle timeout defaults to disabled (Delta::ZERO) and can be
-configured in milliseconds via BINDER_SET_IDLE_TIMEOUT (rejecting
-negative values with EINVAL). Only registered looper threads spawned via
-BR_SPAWN_LOOPER are eligible to time out; main threads registered with
-BC_ENTER_LOOPER and polling threads remain exempt.
+- ioctl_and_default_disabled: verify a fresh binder fd defaults to
+  timeout=0 (disabled), validate BINDER_SET_IDLE_TIMEOUT argument bounds
+  (-1 and INT64_MIN return EINVAL; INT64_MAX, 100, and 0 succeed), and
+  verify resetting 100 -> 0 disables spin-down at runtime.
+- spindown_and_respawn: verify BC_ENTER_LOOPER threads remain immune
+  even with a peer in ready_threads, BC_REGISTER_LOOPER threads spin
+  down with BR_FINISHED (without BR_SPAWN_LOOPER), and BINDER_THREAD_EXIT
+  decrements started_thread_count so subsequent cycles spawn fresh
+  looper threads.
+- sole_ready_thread: verify the last remaining thread in ready_threads
+  defers its idle timeout until a peer joins (then exits with
+  BR_FINISHED), delivers BR_TRANSACTION rather than BR_FINISHED when
+  woken by incoming work, and stays alive when BINDER_SET_IDLE_TIMEOUT(0)
+  disables spin-down before a peer joins.
 
-When a thread's idle timeout expires while it is the sole thread in
-ready_threads, retain it with a deferred timeout flag
-(InnerThread::deferred_timeout / ProcessInner::has_deferred_timeout) so
-at least one ready thread remains warm for incoming work; once a peer
-joins ready_threads, notify the deferred thread to exit with BR_FINISHED
-(or deliver incoming work if a transaction arrives first). Resetting
-BINDER_SET_IDLE_TIMEOUT to 0 clears any active deferred timeout and
-prevents waiting threads from spinning down.
-
-Also suppress BR_SPAWN_LOOPER on timeout returns, guard
-BC_REGISTER_LOOPER's register_thread() with !inner.is_looper() under
-Process::inner -> Thread::inner while recording LooperFlag::Started, and
-decrement started_thread_count in Process::remove_thread() only for
-started loopers so spun-down threads can be respawned without leaking or
-double-counting under duplicate or mixed looper commands.
+Probe BINDER_SET_IDLE_TIMEOUT(0) on a throwaway fd during fixture setup
+so the tests skip cleanly on kernels without idle timeout support.
 
 Assisted-by: Gemini
 Signed-off-by: Nicholas Giunta <grahalt@google.com>
 ---
- drivers/android/binder/defs.rs      |   1 +
- drivers/android/binder/process.rs   | 110 ++++++++++++++++++++++++++++++---
- drivers/android/binder/thread.rs    | 117 +++++++++++++++++++++++++++++++++---
- include/uapi/linux/android/binder.h |  14 ++++-
- 4 files changed, 220 insertions(+), 22 deletions(-)
+ .../selftests/filesystems/binderfs/binderfs_test.c | 487 +++++++++++++++++++++
+ 1 file changed, 487 insertions(+)
 
-diff --git a/drivers/android/binder/defs.rs b/drivers/android/binder/defs.rs
-index cc4becd6e168..8c1d24e057f5 100644
---- a/drivers/android/binder/defs.rs
-+++ b/drivers/android/binder/defs.rs
-@@ -24,6 +24,7 @@ macro_rules! pub_no_prefix {
-     BR_REPLY,
-     BR_DEAD_REPLY,
-     BR_FAILED_REPLY,
-+    BR_FINISHED,
-     BR_FROZEN_REPLY,
-     BR_NOOP,
-     BR_SPAWN_LOOPER,
-diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
-index e97213250beb..7f51a500707e 100644
---- a/drivers/android/binder/process.rs
-+++ b/drivers/android/binder/process.rs
-@@ -35,6 +35,7 @@
-         Arc, ArcBorrow, CondVar, CondVarTimeoutResult, SetOnce, SpinLock, UniqueArc,
-     },
-     task::{Pid, Task},
-+    time::Delta,
-     uaccess::{UserSlice, UserSliceReader},
-     uapi,
-     workqueue::{self, Work},
-@@ -130,6 +131,10 @@ pub(crate) struct ProcessInner {
-     max_threads: u32,
-     /// The number of threads the started and registered with the thread pool.
-     started_thread_count: u32,
-+    /// The timeout duration that threads idle before being released via `BR_FINISHED`.
-+    idle_timeout: Delta,
-+    /// Whether the sole thread in `ready_threads` has a deferred idle timeout.
-+    has_deferred_timeout: bool,
- 
-     /// Bitmap of deferred work to do.
-     defer_work: DeferWorks,
-@@ -162,6 +167,8 @@ fn new() -> Self {
-             requested_thread_count: 0,
-             max_threads: 0,
-             started_thread_count: 0,
-+            idle_timeout: Delta::ZERO,
-+            has_deferred_timeout: false,
-             defer_work: DeferWorks::default(),
-             outstanding_txns: 0,
-             is_frozen: IsFrozen::No,
-@@ -190,6 +197,7 @@ pub(crate) fn push_work(
- 
-         // Try to find a ready thread to which to push the work.
-         if let Some(thread) = self.ready_threads.pop_front() {
-+            self.has_deferred_timeout = false;
-             // Push to thread while holding state lock. This prevents the thread from giving up
-             // (for example, because of a signal) when we're about to deliver work.
-             match thread.push_work_inner(work, sync) {
-@@ -297,7 +305,11 @@ fn get_existing_node(&self, ptr: u64, cookie: u64) -> Result<Option<DArc<Node>>>
-         }
-     }
- 
--    fn register_thread(&mut self) -> bool {
-+    pub(crate) fn idle_timeout(&self) -> Delta {
-+        self.idle_timeout
-+    }
-+
-+    pub(crate) fn register_thread(&mut self) -> bool {
-         if self.requested_thread_count == 0 {
-             return false;
-         }
-@@ -708,7 +720,14 @@ pub(crate) fn get_work_or_register<'a>(
-         }
- 
-         // Register the thread as ready.
--        GetWorkOrRegister::Register(Registration::new(thread, &mut inner))
-+        let mut deferred = None;
-+        let reg = Registration::new(thread, &mut inner, &mut deferred);
-+        let idle_timeout = inner.idle_timeout;
-+        drop(inner);
-+        if let Some(prev) = deferred {
-+            prev.notify_if_deferred_timeout();
-+        }
-+        GetWorkOrRegister::Register(reg, idle_timeout)
-     }
- 
-     fn get_current_thread(self: ArcBorrow<'_, Self>) -> Result<Arc<Thread>> {
-@@ -1194,12 +1213,22 @@ fn version(&self, data: UserSlice) -> Result {
-         data.writer().write(&BinderVersion::current())
-     }
- 
--    pub(crate) fn register_thread(&self) -> bool {
--        self.inner.lock().register_thread()
--    }
--
-     fn remove_thread(&self, thread: Arc<Thread>) {
--        self.inner.lock().threads.remove(&thread.id);
-+        {
-+            let mut inner = self.inner.lock();
-+            if inner.threads.remove(&thread.id).is_some() && thread.is_started_looper() {
-+                inner.started_thread_count = match inner.started_thread_count.checked_sub(1) {
-+                    Some(val) => val,
-+                    None => {
-+                        pr_warn_ratelimited!(
-+                            "started_thread_count underflow in pid: {}.\n",
-+                            self.pid_in_current_ns()
-+                        );
-+                        0
-+                    }
-+                };
-+            }
-+        }
-         thread.release();
-     }
- 
-@@ -1207,6 +1236,22 @@ fn set_max_threads(&self, max: u32) {
-         self.inner.lock().max_threads = max;
-     }
- 
-+    fn set_idle_timeout(&self, timeout: i64) -> Result {
-+        if timeout < 0 {
-+            return Err(EINVAL);
-+        }
-+        let timeout_duration = Delta::from_millis(timeout);
-+        let mut inner = self.inner.lock();
-+        inner.idle_timeout = timeout_duration;
-+        if timeout_duration.is_zero() && inner.has_deferred_timeout {
-+            if let Some(thread) = inner.ready_threads.iter().next() {
-+                thread.clear_deferred_timeout();
-+            }
-+            inner.has_deferred_timeout = false;
-+        }
-+        Ok(())
-+    }
-+
-     fn set_oneway_spam_detection_enabled(&self, enabled: u32) {
-         self.inner.lock().oneway_spam_detection_enabled = enabled != 0;
-     }
-@@ -1678,6 +1723,7 @@ fn ioctl_write_only(
-         let thread = this.get_current_thread()?;
-         match cmd {
-             uapi::BINDER_SET_MAX_THREADS => this.set_max_threads(reader.read()?),
-+            uapi::BINDER_SET_IDLE_TIMEOUT => this.set_idle_timeout(reader.read()?)?,
-             uapi::BINDER_THREAD_EXIT => this.remove_thread(thread),
-             uapi::BINDER_SET_CONTEXT_MGR => this.set_as_manager(None, &thread)?,
-             uapi::BINDER_SET_CONTEXT_MGR_EXT => {
-@@ -1833,13 +1879,22 @@ pub(crate) fn poll(
- /// The destructor of this type will unregister the thread from the list of ready threads.
- pub(crate) struct Registration<'a> {
-     thread: &'a Arc<Thread>,
-+    unregistered: bool,
+diff --git a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c b/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
+index 7059bc9d25bd..39510117e395 100644
+--- a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
++++ b/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
+@@ -6,13 +6,16 @@
+ #include <pthread.h>
+ #include <sched.h>
+ #include <stdbool.h>
++#include <stdint.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+ #include <sys/fsuid.h>
+ #include <sys/ioctl.h>
++#include <sys/mman.h>
+ #include <sys/mount.h>
+ #include <sys/stat.h>
++#include <sys/syscall.h>
+ #include <sys/sysinfo.h>
+ #include <sys/types.h>
+ #include <unistd.h>
+@@ -431,4 +434,488 @@ TEST(binderfs_test_unprivileged)
+ 	__do_binderfs_test(_metadata);
  }
  
- impl<'a> Registration<'a> {
--    fn new(thread: &'a Arc<Thread>, guard: &mut Guard<'_, ProcessInner, SpinLockBackend>) -> Self {
-+    fn new(
-+        thread: &'a Arc<Thread>,
-+        guard: &mut Guard<'_, ProcessInner, SpinLockBackend>,
-+        deferred: &mut Option<Arc<Thread>>,
-+    ) -> Self {
-         assert!(core::ptr::eq(&thread.process.inner, guard.lock_ref()));
-         // INVARIANT: We are pushing this thread to the right `ready_threads` list.
-         if let Ok(list_arc) = ListArc::try_from_arc(thread.clone()) {
-+            if guard.has_deferred_timeout {
-+                *deferred = guard.ready_threads.iter().next().map(Arc::from);
-+                guard.has_deferred_timeout = false;
-+            }
-             guard.ready_threads.push_front(list_arc);
-         } else {
-             // It is an error to hit this branch, and it should not be reachable. We try to do
-@@ -1847,17 +1902,52 @@ fn new(thread: &'a Arc<Thread>, guard: &mut Guard<'_, ProcessInner, SpinLockBack
-             // question will sleep forever.
-             pr_err_ratelimited!("Same thread registered with `ready_threads` twice.\n");
-         }
--        Self { thread }
-+        Self {
-+            thread,
-+            unregistered: false,
-+        }
-+    }
++#define BINDER_MMAP_SIZE (128 * 1024)
 +
-+    pub(crate) fn maybe_unregister(
-+        &mut self,
-+        guard: &mut Guard<'_, ProcessInner, SpinLockBackend>,
-+    ) -> bool {
-+        assert!(core::ptr::eq(&self.thread.process.inner, guard.lock_ref()));
-+        if self.unregistered {
-+            return true;
-+        }
-+        // SAFETY: We asserted above that `guard` is the lock for `self.thread.process.inner`, and
-+        // the thread has the invariant that we never push it to any other linked list than the
-+        // `ready_threads` list of its parent process. Therefore, the thread is either in that
-+        // list, or in no list.
-+        let Some(list_arc) = (unsafe { guard.ready_threads.remove(self.thread) }) else {
-+            self.unregistered = true;
-+            return true;
-+        };
-+        if guard.ready_threads.is_empty() {
-+            guard.ready_threads.push_front(list_arc);
-+            guard.has_deferred_timeout = true;
-+            return false;
-+        }
-+        self.unregistered = true;
-+        true
-     }
- }
- 
- impl Drop for Registration<'_> {
-     fn drop(&mut self) {
-+        if self.unregistered {
-+            return;
-+        }
-         let mut inner = self.thread.process.inner.lock();
-         // SAFETY: The thread has the invariant that we never push it to any other linked list than
-         // the `ready_threads` list of its parent process. Therefore, the thread is either in that
-         // list, or in no list.
-         unsafe { inner.ready_threads.remove(self.thread) };
-+        if inner.ready_threads.is_empty() {
-+            inner.has_deferred_timeout = false;
-+        }
-+        self.unregistered = true;
-     }
- }
- 
-@@ -1877,5 +1967,5 @@ fn drop(&mut self) {
- 
- pub(crate) enum GetWorkOrRegister<'a> {
-     Work(DLArc<dyn DeliverToRead>),
--    Register(Registration<'a>),
-+    Register(Registration<'a>, Delta),
- }
-diff --git a/drivers/android/binder/thread.rs b/drivers/android/binder/thread.rs
-index 8efda6e9ded1..b6318b276b07 100644
---- a/drivers/android/binder/thread.rs
-+++ b/drivers/android/binder/thread.rs
-@@ -17,7 +17,7 @@
-     seq_file::SeqFile,
-     seq_print,
-     sync::atomic::{ordering::Relaxed, Atomic},
--    sync::{aref::ARef, Arc, CondVar, SpinLock},
-+    sync::{aref::ARef, Arc, CondVar, CondVarTimeoutResult, SpinLock},
-     task::Task,
-     uaccess::{UserPtr, UserSlice, UserSliceReader},
-     uapi,
-@@ -252,6 +252,9 @@ struct InnerThread {
-     /// Determines whether the looper should return.
-     looper_need_return: bool,
- 
-+    /// Determines whether an expired idle timeout was deferred while sole ready thread.
-+    deferred_timeout: bool,
++enum {
++	BR_SEEN_SPAWN    = 1,
++	BR_SEEN_FINISHED = 2,
++	BR_SEEN_TXN      = 4,
++	BR_SEEN_COMPLETE = 8,
++};
 +
-     /// Determines if thread is dead.
-     is_dead: bool,
- 
-@@ -289,6 +292,7 @@ pub enum LooperFlag {
-         Waiting = bit_u32(4),
-         WaitingProc = bit_u32(5),
-         Poll = bit_u32(6),
-+        Started = bit_u32(7),
-     }
- );
- 
-@@ -302,6 +306,7 @@ fn next_err_id() -> u32 {
-         Ok(Self {
-             looper_flags: LooperFlags::default(),
-             looper_need_return: false,
-+            deferred_timeout: false,
-             is_dead: false,
-             process_work_list: false,
-             reply_work: ThreadError::try_new(pid)?,
-@@ -400,7 +405,9 @@ fn looper_enter(&mut self) {
- 
-     fn looper_register(&mut self, valid: bool) {
-         self.looper_flags |= LooperFlag::Registered;
--        if !valid || self.looper_flags.contains(LooperFlag::Entered) {
-+        if valid {
-+            self.looper_flags |= LooperFlag::Started;
-+        } else {
-             self.looper_flags |= LooperFlag::Invalid;
-         }
-     }
-@@ -415,6 +422,19 @@ fn is_looper(&self) -> bool {
-             .contains_any(LooperFlag::Entered | LooperFlag::Registered)
-     }
- 
-+    fn is_registered_looper(&self) -> bool {
-+        self.looper_flags.contains(LooperFlag::Registered)
-+            && !self.looper_flags.contains(LooperFlag::Invalid)
-+    }
++struct looper_worker {
++	int fd;
++	__u32 cmd;
++	int tid;
++	int done;
++	int seen;
++};
 +
-+    /// Ensures we don't time out the main thread as this would lead to needless wakeups.
-+    fn can_timeout(&self) -> bool {
-+        self.is_registered_looper()
-+            && !self
-+                .looper_flags
-+                .contains_any(LooperFlag::Entered | LooperFlag::Exited | LooperFlag::Poll)
-+    }
++static int binder_wr(int fd, const void *wbuf, size_t wlen,
++		     void *rbuf, size_t rlen)
++{
++	struct binder_write_read bwr = {
++		.write_buffer = (binder_uintptr_t)(uintptr_t)wbuf,
++		.write_size = wlen,
++		.read_buffer = (binder_uintptr_t)(uintptr_t)rbuf,
++		.read_size = rlen,
++	};
++	int ret;
 +
-     /// Determines whether the thread should attempt to fetch work items from the process queue.
-     /// This is generally case when the thread is registered as a looper and not part of a
-     /// transaction stack. But if there is local work, we want to return to userspace before we
-@@ -625,31 +645,76 @@ fn get_work(self: &Arc<Self>, wait: bool) -> Result<Option<DLArc<dyn DeliverToRe
-         }
- 
-         // Get work from the process queue. If none is available, atomically register as ready.
--        let reg = match self
-+        let (mut reg, idle_timeout) = match self
-             .process
-             .get_work_or_register(self, thread_has_deferred_work)
-         {
-             GetWorkOrRegister::Work(work) => return Ok(Some(work)),
--            GetWorkOrRegister::Register(reg) => reg,
-+            GetWorkOrRegister::Register(reg, idle_timeout) => (reg, idle_timeout),
-         };
- 
-+        // Updated on spurious wakeup with remaining timeout.
-+        let mut timeout = if idle_timeout.is_zero() {
-+            0
-+        } else {
-+            idle_timeout.to_jiffies_timeout().as_jiffies_unsigned() as kernel::time::Jiffies
-+        };
-         let mut inner = self.inner.lock();
-         loop {
-             if let Some(work) = inner.pop_work() {
-+                inner.looper_flags &= !(LooperFlag::Waiting | LooperFlag::WaitingProc);
-                 return Ok(Some(work));
-             }
- 
-             inner.looper_flags |= LooperFlag::Waiting | LooperFlag::WaitingProc;
--            let signal_pending = self.work_condvar.wait_interruptible_freezable(&mut inner);
--            inner.looper_flags &= !(LooperFlag::Waiting | LooperFlag::WaitingProc);
-+            let timeout_result = if inner.can_timeout() && timeout != 0 {
-+                self.work_condvar
-+                    .wait_interruptible_freezable_timeout(&mut inner, timeout)
-+            } else {
-+                let signal_pending = self.work_condvar.wait_interruptible_freezable(&mut inner);
-+                if signal_pending {
-+                    CondVarTimeoutResult::Signal { jiffies: 0 }
-+                } else {
-+                    CondVarTimeoutResult::Woken { jiffies: 0 }
-+                }
-+            };
-+            let deferred_timeout = inner.deferred_timeout;
-+            inner.deferred_timeout = false;
++	do {
++		ret = ioctl(fd, BINDER_WRITE_READ, &bwr);
++	} while (ret < 0 && errno == EINTR);
 +
-+            let signal_pending = matches!(timeout_result, CondVarTimeoutResult::Signal { .. });
-+            let timed_out = matches!(timeout_result, CondVarTimeoutResult::Timeout)
-+                || (deferred_timeout && !signal_pending);
++	return ret < 0 ? -1 : (int)bwr.read_consumed;
++}
 +
-+            if timed_out && !signal_pending && !inner.looper_need_return && !inner.process_work_list
-+            {
-+                drop(inner);
-+                let mut inner_process = self.process.inner.lock();
-+                inner = self.inner.lock();
-+                if !inner.looper_need_return && inner_process.idle_timeout().is_zero() {
-+                    timeout = 0;
-+                    drop(inner_process);
-+                    continue;
-+                }
-+                if !inner.looper_need_return
-+                    && !inner.process_work_list
-+                    && !reg.maybe_unregister(&mut inner_process)
-+                {
-+                    timeout = 0;
-+                    inner.deferred_timeout = true;
-+                    drop(inner_process);
-+                    continue;
-+                }
-+                drop(inner_process);
-+            }
- 
--            if signal_pending || inner.looper_need_return {
-+            if signal_pending || timed_out || inner.looper_need_return {
-                 // We need to return now.
-                 //
-                 // We need to pull the thread off the list of ready threads (by dropping `reg`),
-                 // then check the state again after it's off the list to ensure that something was
-                 // not queued in the meantime. If something has been queued (or if there is
-                 // deferred work), we just return it (instead of the error).
-+                inner.looper_flags &= !(LooperFlag::Waiting | LooperFlag::WaitingProc);
-                 drop(inner);
-                 drop(reg);
- 
-@@ -658,13 +723,30 @@ fn get_work(self: &Arc<Self>, wait: bool) -> Result<Option<DLArc<dyn DeliverToRe
-                 let res = match inner.pop_work() {
-                     Some(work) => Ok(Some(work)),
-                     None if signal_pending => Err(EINTR),
-+                    None if timed_out && !inner.looper_need_return => Err(ETIMEDOUT),
-                     None => Ok(None),
-                 };
-                 return res;
-             }
++static int binder_parse_read(const __u8 *buf, int len,
++			     binder_uintptr_t *txn_buf)
++{
++	size_t off = 0;
++	int seen = 0;
 +
-+            // Update timeout on spurious wake.
-+            if let CondVarTimeoutResult::Woken { jiffies } = timeout_result {
-+                timeout = jiffies;
-+            }
-+        }
-+    }
++	if (len < 0)
++		return -1;
 +
-+    pub(crate) fn notify_if_deferred_timeout(&self) {
-+        let should_notify = self.inner.lock().deferred_timeout;
-+        if should_notify {
-+            self.work_condvar.notify_one();
-         }
-     }
- 
-+    pub(crate) fn clear_deferred_timeout(&self) {
-+        self.inner.lock().deferred_timeout = false;
-+    }
++	while (off + sizeof(__u32) <= (size_t)len) {
++		__u32 cmd;
 +
-     /// Push the provided work item to be delivered to user space via this thread.
-     ///
-     /// Returns whether the item was successfully pushed. This can only fail if the thread is dead.
-@@ -1567,8 +1649,10 @@ fn write(self: &Arc<Self>, req: &mut BinderWriteRead) -> Result {
-                 BC_CLEAR_DEATH_NOTIFICATION => self.process.clear_death(&mut reader, self)?,
-                 BC_DEAD_BINDER_DONE => self.process.dead_binder_done(reader.read()?, self),
-                 BC_REGISTER_LOOPER => {
--                    let valid = self.process.register_thread();
--                    self.inner.lock().looper_register(valid);
-+                    let mut inner_process = self.process.inner.lock();
-+                    let mut inner = self.inner.lock();
-+                    let valid = !inner.is_looper() && inner_process.register_thread();
-+                    inner.looper_register(valid);
-                 }
-                 BC_ENTER_LOOPER => self.inner.lock().looper_enter(),
-                 BC_EXIT_LOOPER => self.inner.lock().looper_exit(),
-@@ -1625,6 +1709,7 @@ fn read(self: &Arc<Self>, req: &mut BinderWriteRead, wait: bool) -> Result {
- 
-         // Loop doing work while there is room in the buffer.
-         let initial_len = writer.len();
-+        let mut timed_out = false;
-         while writer.len() >= size_of::<uapi::binder_transaction_data_secctx>() + 4 {
-             match getter(self, wait && initial_len == writer.len()) {
-                 Ok(Some(work)) => match work.into_arc().do_work(self, &mut writer) {
-@@ -1638,6 +1723,13 @@ fn read(self: &Arc<Self>, req: &mut BinderWriteRead, wait: bool) -> Result {
-                     break;
-                 }
-                 Err(err) => {
-+                    // Timeout isn't an error for the caller so swallow it here and instead
-+                    // write BR_FINISHED.
-+                    if err == ETIMEDOUT {
-+                        timed_out = true;
-+                        writer.write_code(BR_FINISHED)?;
-+                        break;
-+                    }
-                     // Propagate the error if we haven't written anything else.
-                     if err != EINTR && err != EAGAIN {
-                         pr_warn_ratelimited!("Failure in work getter: {:?}\n", err);
-@@ -1654,7 +1746,7 @@ fn read(self: &Arc<Self>, req: &mut BinderWriteRead, wait: bool) -> Result {
-         req.read_consumed += read_len - writer.len() as u64;
- 
-         // Write BR_SPAWN_LOOPER if the process needs more threads for its pool.
--        if has_noop_placeholder && in_pool && self.process.needs_thread() {
-+        if has_noop_placeholder && in_pool && !timed_out && self.process.needs_thread() {
-             let mut writer = UserSlice::new(
-                 UserPtr::from_addr(req.read_buffer as usize),
-                 req.read_size as usize,
-@@ -1662,6 +1754,7 @@ fn read(self: &Arc<Self>, req: &mut BinderWriteRead, wait: bool) -> Result {
-             .writer();
-             writer.write(&BR_SPAWN_LOOPER)?;
-         }
++		memcpy(&cmd, buf + off, sizeof(cmd));
++		off += sizeof(cmd);
++		if (cmd == BR_NOOP) {
++			continue;
++		} else if (cmd == BR_TRANSACTION_COMPLETE) {
++			seen |= BR_SEEN_COMPLETE;
++		} else if (cmd == BR_SPAWN_LOOPER) {
++			seen |= BR_SEEN_SPAWN;
++		} else if (cmd == BR_FINISHED) {
++			seen |= BR_SEEN_FINISHED;
++		} else if (cmd == BR_TRANSACTION) {
++			struct binder_transaction_data tr;
 +
-         Ok(())
-     }
- 
-@@ -1708,6 +1801,10 @@ pub(crate) fn write_read(self: &Arc<Self>, data: UserSlice, wait: bool) -> Resul
-         ret
-     }
- 
-+    pub(crate) fn is_started_looper(&self) -> bool {
-+        self.inner.lock().looper_flags.contains(LooperFlag::Started)
-+    }
++			if (off + sizeof(tr) > (size_t)len)
++				return -1;
++			memcpy(&tr, buf + off, sizeof(tr));
++			off += sizeof(tr);
++			if (txn_buf)
++				*txn_buf = tr.data.ptr.buffer;
++			seen |= BR_SEEN_TXN;
++		} else {
++			return -1;
++		}
++	}
 +
-     pub(crate) fn poll(&self) -> Result<(bool, u32)> {
-         let mut inner = self.inner.lock();
-         Ok((inner.should_use_process_work_queue(), inner.poll()))
-diff --git a/include/uapi/linux/android/binder.h b/include/uapi/linux/android/binder.h
-index 96e5b0184a1b..c205cfb9a515 100644
---- a/include/uapi/linux/android/binder.h
-+++ b/include/uapi/linux/android/binder.h
-@@ -259,6 +259,14 @@ struct binder_extended_error {
- 
- enum {
- 	BINDER_WRITE_READ		= _IOWR('b', 1, struct binder_write_read),
++	return off == (size_t)len ? seen : -1;
++}
++
++static int binder_free_buffer(int fd, binder_uintptr_t ptr)
++{
++	__u32 cmd = BC_FREE_BUFFER;
++	__u8 buf[sizeof(cmd) + sizeof(ptr)];
++
++	memcpy(buf, &cmd, sizeof(cmd));
++	memcpy(buf + sizeof(cmd), &ptr, sizeof(ptr));
++	return binder_wr(fd, buf, sizeof(buf), NULL, 0);
++}
++
++static int binder_send_oneway(int cfd)
++{
++	__u32 cmd = BC_TRANSACTION;
++	struct binder_transaction_data txn = { .flags = TF_ONE_WAY };
++	__u8 wbuf[sizeof(cmd) + sizeof(txn)], rbuf[128];
++	int n, seen;
++
++	memcpy(wbuf, &cmd, sizeof(cmd));
++	memcpy(wbuf + sizeof(cmd), &txn, sizeof(txn));
++	n = binder_wr(cfd, wbuf, sizeof(wbuf), rbuf, sizeof(rbuf));
++	seen = binder_parse_read(rbuf, n, NULL);
++	return (seen > 0 && (seen & BR_SEEN_COMPLETE)) ? 0 : -1;
++}
++
++static int binder_trigger_spawn(int sfd, int cfd)
++{
++	__u8 rbuf[512];
++	binder_uintptr_t txn_buf = 0;
++	int n, seen;
++
++	if (binder_send_oneway(cfd) < 0)
++		return -1;
++	n = binder_wr(sfd, NULL, 0, rbuf, sizeof(rbuf));
++	seen = binder_parse_read(rbuf, n, &txn_buf);
++	if (seen < 0 || !(seen & BR_SEEN_SPAWN))
++		return -1;
++	if ((seen & BR_SEEN_TXN) && binder_free_buffer(sfd, txn_buf) < 0)
++		return -1;
++	return 0;
++}
++
++static void *looper_worker_fn(void *arg)
++{
++	struct looper_worker *w = arg;
++	__u8 rbuf[512];
++	binder_uintptr_t txn_buf = 0;
++	__u32 exit_cmd = BC_EXIT_LOOPER;
++	__s32 zero = 0;
++	int n, seen;
++
++	__atomic_store_n(&w->tid, (int)syscall(SYS_gettid), __ATOMIC_RELEASE);
++	n = binder_wr(w->fd, &w->cmd, sizeof(w->cmd), rbuf, sizeof(rbuf));
++
++	seen = binder_parse_read(rbuf, n, &txn_buf);
++	if (seen > 0 && (seen & BR_SEEN_TXN) &&
++	    binder_free_buffer(w->fd, txn_buf) < 0)
++		seen = -1;
++	if (binder_wr(w->fd, &exit_cmd, sizeof(exit_cmd), NULL, 0) < 0 ||
++	    ioctl(w->fd, BINDER_THREAD_EXIT, &zero) < 0)
++		seen = -1;
++
++	w->seen = seen;
++	__atomic_store_n(&w->done, 1, __ATOMIC_RELEASE);
++	return NULL;
++}
++
++static int proc_read_file(const char *path, char *buf, size_t len)
++{
++	int pfd;
++	ssize_t n;
++
++	pfd = open(path, O_RDONLY | O_CLOEXEC);
++	if (pfd < 0)
++		return -1;
++	do {
++		n = read(pfd, buf, len - 1);
++	} while (n < 0 && errno == EINTR);
++	close(pfd);
++	if (n < 0)
++		return -1;
++	buf[n] = '\0';
++	return (int)n;
++}
++
++static int looper_start(pthread_t *thr, struct looper_worker *w,
++			int fd, __u32 cmd)
++{
++	char wpath[64], spath[64], buf[256], *p;
++	int i, tid, n;
++
++	memset(w, 0, sizeof(*w));
++	w->fd = fd;
++	w->cmd = cmd;
++	if (pthread_create(thr, NULL, looper_worker_fn, w) != 0)
++		return -1;
++
++	for (i = 0; i < 5000; i++) {
++		tid = __atomic_load_n(&w->tid, __ATOMIC_ACQUIRE);
++		if (tid || __atomic_load_n(&w->done, __ATOMIC_ACQUIRE))
++			break;
++		usleep(1000);
++	}
++	if (__atomic_load_n(&w->done, __ATOMIC_ACQUIRE))
++		return 0;
++	if (!tid)
++		return -1;
++
++	snprintf(wpath, sizeof(wpath), "/proc/self/task/%d/wchan", tid);
++	snprintf(spath, sizeof(spath), "/proc/self/task/%d/stat", tid);
++	for (i = 0; i < 5000; i++) {
++		if (__atomic_load_n(&w->done, __ATOMIC_ACQUIRE))
++			return 0;
++		n = proc_read_file(wpath, buf, sizeof(buf));
++		if (n > 0) {
++			if (strcmp(buf, "rust_binder_wait") == 0)
++				return 0;
++			if (strcmp(buf, "0") == 0 || strstr(buf, "futex")) {
++				usleep(1000);
++				continue;
++			}
++		}
++		n = proc_read_file(spath, buf, sizeof(buf));
++		if (n < 0)
++			return __atomic_load_n(&w->done, __ATOMIC_ACQUIRE) ? 0 : -1;
++		p = strrchr(buf, ')');
++		if (p && p[1] == ' ' && p[2] == 'S')
++			return 0;
++		usleep(1000);
++	}
++	return -1;
++}
++
++static int looper_join(pthread_t thr, struct looper_worker *w)
++{
++	int i;
++
++	for (i = 0; i < 5000; i++) {
++		if (__atomic_load_n(&w->done, __ATOMIC_ACQUIRE))
++			return pthread_join(thr, NULL);
++		usleep(1000);
++	}
++	return -1;
++}
++
++struct binderfs_idle_ctx {
++	char mntpt[sizeof(P_tmpdir "/binderfs_XXXXXX")];
++	int sfd;
++	int cfd;
++	void *smap;
++};
++
++FIXTURE(binderfs_idle) {
++	struct binderfs_idle_ctx ctx;
++};
++
++static void idle_cleanup(struct binderfs_idle_ctx *ctx)
++{
++	if (ctx->cfd >= 0) {
++		close(ctx->cfd);
++		ctx->cfd = -1;
++	}
++	if (ctx->smap && ctx->smap != MAP_FAILED) {
++		munmap(ctx->smap, BINDER_MMAP_SIZE);
++		ctx->smap = MAP_FAILED;
++	}
++	if (ctx->sfd >= 0) {
++		close(ctx->sfd);
++		ctx->sfd = -1;
++	}
++	binderfs_umount(ctx->mntpt);
++}
++
++FIXTURE_SETUP(binderfs_idle)
++{
++	char path[sizeof(self->ctx.mntpt) + 1 + BINDERFS_MAX_NAME];
++	__u32 max_threads = 1, enter = BC_ENTER_LOOPER;
++	__s64 probe_timeout = 0;
++	__s32 zero = 0;
++	int probe_fd, ret;
++
++	self->ctx.mntpt[0] = '\0';
++	self->ctx.sfd = -1;
++	self->ctx.cfd = -1;
++	self->ctx.smap = MAP_FAILED;
++
++	if (geteuid() != 0) {
++		ret = enter_userns();
++		if (ret < 0)
++			SKIP(return, "enter_userns() unsupported: %s",
++			     strerror(-ret));
++	}
++
++	change_mountns(_metadata);
++
++	ret = binderfs_mount(self->ctx.mntpt, sizeof(self->ctx.mntpt));
++	if (ret == -ENODEV)
++		SKIP(return, "binderfs missing");
++	ASSERT_EQ(ret, 0);
++
++	ASSERT_EQ(binderfs_add_device(self->ctx.mntpt, "my-binder", NULL), 0) {
++		idle_cleanup(&self->ctx);
++	}
++
++	snprintf(path, sizeof(path), "%s/my-binder", self->ctx.mntpt);
++
++	/* Probe ioctl on a throwaway fd so sfd keeps its default timeout. */
++	probe_fd = open(path, O_RDWR | O_CLOEXEC);
++	ASSERT_GE(probe_fd, 0) {
++		idle_cleanup(&self->ctx);
++	}
++	ret = ioctl(probe_fd, BINDER_SET_IDLE_TIMEOUT, &probe_timeout);
++	if (ret < 0 && (errno == EINVAL || errno == ENOTTY)) {
++		close(probe_fd);
++		idle_cleanup(&self->ctx);
++		SKIP(return, "BINDER_SET_IDLE_TIMEOUT not supported");
++	}
++	close(probe_fd);
++	ASSERT_EQ(ret, 0) {
++		idle_cleanup(&self->ctx);
++	}
++
++	self->ctx.sfd = open(path, O_RDWR | O_CLOEXEC);
++	ASSERT_GE(self->ctx.sfd, 0) {
++		idle_cleanup(&self->ctx);
++	}
++	self->ctx.smap = mmap(NULL, BINDER_MMAP_SIZE, PROT_READ, MAP_PRIVATE,
++			      self->ctx.sfd, 0);
++	ASSERT_NE(self->ctx.smap, MAP_FAILED) {
++		idle_cleanup(&self->ctx);
++	}
++	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_MAX_THREADS, &max_threads), 0) {
++		idle_cleanup(&self->ctx);
++	}
++	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_CONTEXT_MGR, &zero), 0) {
++		idle_cleanup(&self->ctx);
++	}
++	ASSERT_GE(binder_wr(self->ctx.sfd, &enter, sizeof(enter), NULL, 0), 0) {
++		idle_cleanup(&self->ctx);
++	}
++
++	self->ctx.cfd = open(path, O_RDWR | O_CLOEXEC);
++	ASSERT_GE(self->ctx.cfd, 0) {
++		idle_cleanup(&self->ctx);
++	}
++	ASSERT_EQ(binder_trigger_spawn(self->ctx.sfd, self->ctx.cfd), 0) {
++		idle_cleanup(&self->ctx);
++	}
++}
++
++FIXTURE_TEARDOWN(binderfs_idle)
++{
++	idle_cleanup(&self->ctx);
++}
++
++static void assert_no_spindown(struct __test_metadata *_metadata,
++			       int sfd, int cfd, useconds_t wait_us,
++			       bool *spawned)
++{
++	struct looper_worker w_reg, w_enter;
++	pthread_t t_reg, t_enter;
++
++	ASSERT_EQ(looper_start(&t_reg, &w_reg, sfd, BC_REGISTER_LOOPER), 0);
++	ASSERT_EQ(looper_start(&t_enter, &w_enter, sfd, BC_ENTER_LOOPER), 0);
++
++	usleep(wait_us);
++	EXPECT_FALSE(__atomic_load_n(&w_reg.done, __ATOMIC_ACQUIRE));
++	EXPECT_FALSE(__atomic_load_n(&w_enter.done, __ATOMIC_ACQUIRE));
++
++	ASSERT_EQ(binder_send_oneway(cfd), 0);
++	ASSERT_EQ(binder_send_oneway(cfd), 0);
++	ASSERT_EQ(looper_join(t_reg, &w_reg), 0);
++	ASSERT_EQ(looper_join(t_enter, &w_enter), 0);
++
++	EXPECT_GT(w_reg.seen, 0);
++	EXPECT_EQ(w_reg.seen & (BR_SEEN_TXN | BR_SEEN_FINISHED), BR_SEEN_TXN);
++	EXPECT_GT(w_enter.seen, 0);
++	EXPECT_EQ(w_enter.seen & (BR_SEEN_TXN | BR_SEEN_FINISHED), BR_SEEN_TXN);
++
++	if (spawned)
++		*spawned = (w_reg.seen > 0 && (w_reg.seen & BR_SEEN_SPAWN)) ||
++			   (w_enter.seen > 0 && (w_enter.seen & BR_SEEN_SPAWN));
++}
++
++TEST_F(binderfs_idle, ioctl_and_default_disabled)
++{
++	bool spawned = false;
++	__s64 timeout;
++
++	/* Default timeout is disabled (0); verify idle threads stay parked. */
++	assert_no_spindown(_metadata, self->ctx.sfd, self->ctx.cfd, 600 * 1000,
++			   &spawned);
++
++	timeout = -1;
++	EXPECT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), -1);
++	EXPECT_EQ(errno, EINVAL);
++
++	timeout = INT64_MIN;
++	EXPECT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), -1);
++	EXPECT_EQ(errno, EINVAL);
++
++	timeout = INT64_MAX;
++	EXPECT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
++
++	timeout = 100;
++	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
++
++	/* Resetting 100 -> 0 must disable spin-down at runtime. */
++	timeout = 0;
++	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
++	if (!spawned)
++		ASSERT_EQ(binder_trigger_spawn(self->ctx.sfd, self->ctx.cfd), 0);
++	assert_no_spindown(_metadata, self->ctx.sfd, self->ctx.cfd, 250 * 1000,
++			   NULL);
++}
++
++TEST_F(binderfs_idle, spindown_and_respawn)
++{
++	__s64 timeout = 100;
++	int cycle;
++
++	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
++
 +	/*
-+	 * Configure the per-process idle timeout in milliseconds for registered
-+	 * looper threads (BC_REGISTER_LOOPER). A value of 0 disables spin-down
-+	 * (default); negative values return -EINVAL. Very large values saturate
-+	 * to the kernel's maximum timeout. Non-zero updates apply to subsequent
-+	 * waits; resetting to 0 also cancels pending spin-down for waiting and
-+	 * deferred threads.
++	 * Two cycles with max_threads=1 prove:
++	 * 1. BC_ENTER_LOOPER is immune even with a peer (lead-wait on cycle 0
++	 *    would trigger deferred timeout + BR_FINISHED on w_reg arrival if
++	 *    Entered could time out).
++	 * 2. BC_REGISTER_LOOPER exits with BR_FINISHED (no BR_SPAWN_LOOPER).
++	 * 3. BINDER_THREAD_EXIT decrements started_thread_count so waking
++	 *    w_enter emits a fresh BR_SPAWN_LOOPER for the next cycle.
 +	 */
- 	BINDER_SET_IDLE_TIMEOUT		= _IOW('b', 3, __s64),
- 	BINDER_SET_MAX_THREADS		= _IOW('b', 5, __u32),
- 	BINDER_SET_IDLE_PRIORITY	= _IOW('b', 6, __s32),
-@@ -438,8 +446,10 @@ enum binder_driver_return_protocol {
- 
- 	BR_FINISHED = _IO('r', 14),
- 	/*
--	 * not currently supported
--	 * stop threadpool thread
-+	 * No parameters.  The driver has determined that a registered looper
-+	 * thread has been idle past the timeout configured via
-+	 * BINDER_SET_IDLE_TIMEOUT and should exit its looper loop via
-+	 * BC_EXIT_LOOPER and BINDER_THREAD_EXIT.
- 	 */
- 
- 	BR_DEAD_BINDER = _IOR('r', 15, binder_uintptr_t),
++	for (cycle = 0; cycle < 2; cycle++) {
++		struct looper_worker w_enter, w_reg;
++		pthread_t t_enter, t_reg;
++
++		ASSERT_EQ(looper_start(&t_enter, &w_enter, self->ctx.sfd,
++				       BC_ENTER_LOOPER), 0);
++		if (cycle == 0)
++			usleep(200 * 1000);
++		ASSERT_EQ(looper_start(&t_reg, &w_reg, self->ctx.sfd,
++				       BC_REGISTER_LOOPER), 0);
++
++		ASSERT_EQ(looper_join(t_reg, &w_reg), 0);
++		EXPECT_EQ(w_reg.seen, BR_SEEN_FINISHED);
++		EXPECT_FALSE(__atomic_load_n(&w_enter.done, __ATOMIC_ACQUIRE));
++
++		ASSERT_EQ(binder_send_oneway(self->ctx.cfd), 0);
++		ASSERT_EQ(looper_join(t_enter, &w_enter), 0);
++		EXPECT_EQ(w_enter.seen, BR_SEEN_TXN | BR_SEEN_SPAWN);
++	}
++}
++
++TEST_F(binderfs_idle, sole_ready_thread)
++{
++	struct looper_worker w_reg, w_enter;
++	pthread_t t_reg, t_enter;
++	__s64 timeout = 100;
++
++	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
++
++	/* Sole ready thread defers timeout, then exits once a peer joins. */
++	ASSERT_EQ(looper_start(&t_reg, &w_reg, self->ctx.sfd,
++			       BC_REGISTER_LOOPER), 0);
++	usleep(250 * 1000);
++	EXPECT_FALSE(__atomic_load_n(&w_reg.done, __ATOMIC_ACQUIRE));
++
++	ASSERT_EQ(looper_start(&t_enter, &w_enter, self->ctx.sfd,
++			       BC_ENTER_LOOPER), 0);
++	ASSERT_EQ(looper_join(t_reg, &w_reg), 0);
++	EXPECT_EQ(w_reg.seen, BR_SEEN_FINISHED);
++
++	ASSERT_EQ(binder_send_oneway(self->ctx.cfd), 0);
++	ASSERT_EQ(looper_join(t_enter, &w_enter), 0);
++	EXPECT_EQ(w_enter.seen, BR_SEEN_TXN | BR_SEEN_SPAWN);
++
++	/* Deferred timeout woken by work delivers BR_TRANSACTION, not BR_FINISHED. */
++	ASSERT_EQ(looper_start(&t_reg, &w_reg, self->ctx.sfd,
++			       BC_REGISTER_LOOPER), 0);
++	usleep(250 * 1000);
++	EXPECT_FALSE(__atomic_load_n(&w_reg.done, __ATOMIC_ACQUIRE));
++
++	ASSERT_EQ(binder_send_oneway(self->ctx.cfd), 0);
++	ASSERT_EQ(looper_join(t_reg, &w_reg), 0);
++	EXPECT_EQ(w_reg.seen, BR_SEEN_TXN);
++
++	/* Disabling timeout while deferred prevents BR_FINISHED when a peer joins. */
++	ASSERT_EQ(binder_trigger_spawn(self->ctx.sfd, self->ctx.cfd), 0);
++	ASSERT_EQ(looper_start(&t_reg, &w_reg, self->ctx.sfd,
++			       BC_REGISTER_LOOPER), 0);
++	usleep(250 * 1000);
++	EXPECT_FALSE(__atomic_load_n(&w_reg.done, __ATOMIC_ACQUIRE));
++
++	timeout = 0;
++	ASSERT_EQ(ioctl(self->ctx.sfd, BINDER_SET_IDLE_TIMEOUT, &timeout), 0);
++	ASSERT_EQ(looper_start(&t_enter, &w_enter, self->ctx.sfd,
++			       BC_ENTER_LOOPER), 0);
++	usleep(150 * 1000);
++	EXPECT_FALSE(__atomic_load_n(&w_reg.done, __ATOMIC_ACQUIRE));
++
++	ASSERT_EQ(binder_send_oneway(self->ctx.cfd), 0);
++	ASSERT_EQ(binder_send_oneway(self->ctx.cfd), 0);
++	ASSERT_EQ(looper_join(t_reg, &w_reg), 0);
++	ASSERT_EQ(looper_join(t_enter, &w_enter), 0);
++	EXPECT_GT(w_reg.seen, 0);
++	EXPECT_EQ(w_reg.seen & (BR_SEEN_TXN | BR_SEEN_FINISHED), BR_SEEN_TXN);
++	EXPECT_GT(w_enter.seen, 0);
++	EXPECT_EQ(w_enter.seen & (BR_SEEN_TXN | BR_SEEN_FINISHED), BR_SEEN_TXN);
++}
++
+ TEST_HARNESS_MAIN
 
 -- 
 2.56.1.915.g69d5ec7298-goog
