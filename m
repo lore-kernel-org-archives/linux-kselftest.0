@@ -1,77 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405218;
-	b=dkUBDpZUoUMa+2WH/ZP4hU6Akm5uOr2+zVMYhCghXnc3vL/68VqYcFVVXlEgV+y08x3d
-	 T39PIc519cpIyxtoWe9DqvtBwW4CiEnFkPGwbyKVdSpSupZYEQGOcUpLQxm8UiKIaW9lm
-	 9niRXmT5J2RabF8y+n2qp4kZqus+dVEoRGtsLG+8hjNJIRSC1ptOVaDkofS3kKUwNVFXB
-	 2GKrhPAo6sOLwGeOkvORsZv4+2s+MLo9G/3TTCIosCOR6SDK36827laYD0CSeYLRp3SR8
-	 JZBQ/mlvm7ZE5vRuxb+i2SyDN7ccLDBWkDqAK1BtahCgvQmK6jh5Xs18c4qwssC1bwQ==
+	t=1796405546;
+	b=sHAFDw889CEfzyyKe3iNH+QHfkLnRAMpl9YFV167r+4Yg6Ch0xYusPXrmTsXJ0M+/3NS
+	 YsTacr69Q5/Bol8tFE9BAVLKDCPLt0CaWx97xnWU36xbEOqQn6dsiGyycFp9MjkAMElk8
+	 xrOwggnGG9EMQ/7rNlir0WpW7/r+7cEEzFkEgGLImOidJRW7H0beCtFB1/duZkHhT1GNq
+	 CCdLzr648Mc1FreALZIjOJCrRY6hUX317KtGQgGODtLEr5L/8Rh4D4vUeTAQOHS6RyIqB
+	 ln728CpLDa0pZa/iQQIhyfBdCjBKve0VZLutac5qRF0KJcAFtFNunoWSEaR+JsGZ52A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405218;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Ty5jLbtYal5Uz/h1pVnlkSEcTV/f2n1quS8FKsKaS2M=;
-	b=H5O+F9rItG1HJEQHBycN9ndGLJZodzhHgm1R4FHlNm0a0vcVnGcPtPDMrSS7zEdT8mYS
-	 ULwpPbe8XMXpGs6KIWvRq+egR0GUy18vuYHm1qjPnszQdGl27XmZg7cCVCHTrm/LKtCwp
-	 xc23Ckk5tSnDZSWTHmcHnYM6cl5ETpVDHvWNQ9bRdCY8HmbK0yFaHyNYORH1OlaYOKj/8
-	 q2SGslOM/DCelb80GcAkdWfeepqb6vURe9Zdcpu+I+7FiOTOo/TpnVClHvcSmy1NypbWN
-	 VapQ57s+NKxBwPOu0K9Q6+HCcgVVEEtwOOgrfXR0PD9gcDaDQoMMAAydwBOaNoqixEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405546;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=24lUwjwqfg6SpQGCXFRuGBVTEj+R6auOWB1YBxvI7nE=;
+	b=KttR2kaAQIz1zpMO6elpnT+2RzmvhrxKahXxnlePZYBHNW+7X76yFOwSHeyhbBumnTYU
+	 KBVtP0bA5djMBF8y9J3cnFCue18i4+nZDvFPKRmhAfRSgdEy4Q+2sWyBXYctVX7buRG0U
+	 64eyqIL6yRyj+HwGFHE0TuuzLlySZPb8C9sUdvamYLqptcNePdP9ct8WJNEBgbnOUluyp
+	 +EQpi82YPdtwLeMXNP0PE6LnaIuo3qYrevNLZVW6xcWQ0eIPRgYDXPYUZ8HNSl6kpKthr
+	 nDnVU8Theav5gwc/DSwj9QmaPzPKAhuoICP1k6XKEvSVX070KZYirMXr7TBgKzso95w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b="DtP/wwLu";
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g3jr5C4J;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A1B4606A322;
-	Fri,  4 Dec 2026 17:26:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A1B4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21EC2606A32C
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 17:32:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21EC2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=DtP/wwLu
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=Ty5jLbtYal5Uz/h1pVnlkSEcTV/f2n1quS8FKsKaS2M=; b=DtP/wwLuERM+JjzsX9LLzUjSTM
-	Wzom+CUNVo5WD/D3gEySIufw/mC7oxQ46Xy0/Xj8dcR4SltXcsA8Nb2QEIf9KJL3H8LpC+oj182Nk
-	dHAkJjTt9gIiLJrpCoP4Q7nEZuACeTieuALOxc9szwPyzRa7EnSgx5Z73FBg/dq2DwradQl3XhefZ
-	8dNKKbBNuVmXrgaUWj6xtg0TxIYZID5QW5ZRp5gXXA7h8jyvDoB0yDHm+S3R9R7+IyaTmkUt6+MMJ
-	KY7BlEacfaRpLdDQxXOJoWPMq0IytIYnhIve8TWS84q7QKauN8Ai6ixMWNgphT5pCwQWGtSdxm1Wj
-	RRXQAQeQ==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZX3a-0000000Ed8b-2t2G;
-	Fri, 04 Dec 2026 17:26:50 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 8B1753006DD; Fri, 04 Dec 2026 18:26:48 +0100 (CET)
-Date: Fri, 4 Dec 2026 18:26:48 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: juri.lelli@redhat.com, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
-	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
-	vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v14 01/39] sched/deadline: Hold a reference on the
- deadline donor of a boosted task
-Message-ID: <20261204172648.GY2668804@noisy.programming.kicks-ass.net>
-References: <cover.1796296313.git.mathieu.desnoyers@efficios.com>
- <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g3jr5C4J
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b5489c6b26so808920a91.2
+        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 09:32:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796405545; x=1797010345; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=24lUwjwqfg6SpQGCXFRuGBVTEj+R6auOWB1YBxvI7nE=;
+        b=g3jr5C4JaJBDDUFFuLvU+nuSm34jnnKu7dAPubrigNC2+aobAIHRykXASX2QZBnQNy
+         ua7ISlMB2qkwh2rFyN0V1pAT6H7FVn1tG7FpCp5TVJpJO1i7Z7omtcgW7hmDTjFoYXSX
+         IiaakLxL935ohk8q02n5WopVjEAkw/1cCFG2b//viqADlmZ7KR65FdFYSYBWVD6Azdcm
+         RcqElHESC5WBTeZJwuRETPPGy6uOtrkbcBZAQG0EYlHUW6IwW7UURCDt1vkgMsegxOu5
+         GrWxR8EFnNyE+AVtlDlHmYx53M9IoBWhmaIs+XUByw8onYcS2H4MUbLAy9MCKIhX+jCm
+         lAMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796405545; x=1797010345;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=24lUwjwqfg6SpQGCXFRuGBVTEj+R6auOWB1YBxvI7nE=;
+        b=IJLu0LJMf2mfThdjAUYp4vBDuJZBM9I2UaGgIsPdSxPAUKiKoJnc+JPL2tWokxOPKS
+         OGMxxR83vUb4XCDRwf54B1xRPjM+EKXGQyQPOTnf/2KYoO8R+y08eq6FwTAlhdPrY4B9
+         QEdDOGnKDafKNvzK0Jw3rRwJeMJNH+Q/bqr5ESSt9CRlVk54RzT64IcBxg3Wb8wERC2+
+         OslkRSzGLgRA3bbryZY/d81ipCcywGsUfAoCxXgvbjM7P+61B8m39laWoVztv6BcENiY
+         oWN6G3ItnCDFO+uK55N6jOO0I/jlgddOWlkx0UqloNcuB1EErr4LY1Oc8Jkk6NNDlCa8
+         AyKw==
+X-Forwarded-Encrypted: i=1; AL+hErGfwYN4/RjpuWJcB3DD/wXtN5vibTYnmYVNN6W611Iw4woQlDjn9lO3OVgolJX9/wHVWaMcekBSvTGD1Rm/DKU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFuBYqReoirSiLTZY5+p0RbFFltyeXZnWscsB41+jL/HDTbY5Nt
+	adbh8MdzwPxJEmAWrz7ESQ3PWdorX8RUcFEZAhx98FUTZN0PqCEVjw4Q
+X-Gm-Gg: AZFdTZfslM8kI9J/c8E38IVW7kv+GoQnn7XP3oD9moEZy39dhI2slPVXxMCtQcs7q3a
+	Egj8lUt2sHhRoTqS+YuLA4e7rzDbE5Cz9OEEDZ+7iLe5yLiJL8+ab1RElf1AZY66aKJX/uAxzLl
+	S7fHlRr+swHif7zv9aBsyRFmLDtb7NpEn6kwfPwrqlS/6q6uVnU61j6kGVZ2N/njxWyVknQ2Khq
+	Ma05+8qji1YKuIGcU9r9H4POwQER9OTdt6MOdT7uzLpTCwyHtX/bik9gjhLyu6N9H9QSU7VaWpk
+	xpjEzkoAM2+aXT+8dLg9u9wmW0DrbyPUSKKxQUdm4En8qPYnXR8NgD5ynArx6mSX9XBZvxWfrJk
+	RR9lWqR1XawtP/ui5FQvPjb/GTeyB1dQIIBJq/mQ3c4wXklPazQ2MtTgTfVmYxKVXR4ovxs5GD7
+	tdLcS+/JI/3JT+CkTasDwL8gAzAoVSJ5zXNpE1plT9g5Ou+dE+PUwwWObFMzzyfOuoV1TMFAjdI
+	2q6dEz9VVdIM+LOE9MdcJiRA7cTKvnE4U0wxvhBAuAclXF6McxRsbayuozakJaB5YhZ6Pc9WqI/
+	pRMZUoY2pG9btu+ehSiYReLDIFVrUJDUq044T2M=
+X-Received: by 2002:a17:90b:3c45:b0:3b5:4162:368e with SMTP id 98e67ed59e1d1-3b5e0636800mr2515604a91.25.1796405545185;
+        Fri, 04 Dec 2026 09:32:25 -0800 (PST)
+Received: from [192.168.18.15] ([118.150.29.205])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc732b1sm4993686a91.16.2026.12.04.09.32.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 09:32:24 -0800 (PST)
+From: Kurt Lin <lylin1023@gmail.com>
+Subject: [PATCH 0/4] selftests/mm: run all hugetlb cgroup reservation tests
+Date: Sat, 05 Dec 2026 01:31:56 +0800
+Message-Id: <20261205-hugetlb-charge-multi-cgroup-v1-0-e88105afc12a@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -81,95 +91,58 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqDMAwA0KuEfBtowxzSq4gfrottwKmkVgbFu
+ w/2DvAaFjGVggEamlxadN8wgO8AY563JKRvDIDs+OnZ9ZRrknN9UcyzJaFPXU+lmGyvB0VmHh6
+ 9G9zisQM8TBb9/vdxuu8fLdv9gW0AAAA=
+X-Change-ID: 20261205-hugetlb-charge-multi-cgroup-c222845080f1
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Shuah Khan <shuah@kernel.org>, Mina Almasry <almasrymina@google.com>, 
+ Sayali Patil <sayalip@linux.ibm.com>, Zi Yan <ziy@nvidia.com>, 
+ Song Hu <husong@kylinos.cn>, linux-mm@kvack.org, 
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Li Wang <li.wang@linux.dev>, Kurt Lin <lylin1023@gmail.com>
+X-Mailer: b4 0.14.3
 
-On Thu, Dec 03, 2026 at 09:58:15AM -0500, Mathieu Desnoyers wrote:
+Song's "selftests/mm: restore hidden hugetlb reservation scenarios" was
+dropped from mm-unstable because it made the hugetlb category of the
+linux-mm CI time out [1]. The time goes into a 60 second wait in the
+cases that expect a reservation to fail. As there has been no follow-up,
+this series carries Song's patch (3/4, unchanged) behind fixes for that
+(1-2/4), and fixes the multiple cgroups test it had to leave skipped
+(4/4). That test failed only because of bugs in the script.
 
-> +#ifdef CONFIG_RT_MUTEXES
-> +/*
-> + * Make @pi_se the deadline donor of @dl_se. The caller holds a reference
-> + * on the task of @pi_se, unless @pi_se is @dl_se. Put the reference on
-> + * the old donor.
-> + */
-> +static inline void dl_replace_donor(struct sched_dl_entity *dl_se,
-> +				    struct sched_dl_entity *pi_se)
-> +{
-> +	struct sched_dl_entity *old = dl_se->pi_se;
-> +
-> +	WRITE_ONCE(dl_se->pi_se, pi_se);
-> +	if (old != dl_se)
-> +		put_task_struct(container_of(old, struct task_struct, dl));
-> +}
-> +
-> +/* Reads of the donor of a waiter before the lookup falls back. */
-> +#define DL_DONOR_TRIES	8
-> +
-> +/*
-> + * Make the deadline donor of the waiter @pi_task the donor of @dl_se. A
-> + * boosted entity holds a reference on the task of its donor. The donor
-> + * is the deadline task at the head of the chain. It can stop waiting
-> + * and exit before the chain walk reaches @dl_se: that walk can be
-> + * preempted.
-> + *
-> + * The donor of @pi_task is read without the locks of @pi_task. Another
-> + * CPU can change it meanwhile, and put the last reference on the old
-> + * donor. That CPU stores the new donor first: read it again then. The
-> + * old task_struct stays readable while the rq lock is held:
-> + * put_task_struct() frees it through call_rcu(), and the rq lock holds
-> + * off the grace period.
-> + *
-> + * Each failed tryget_task_struct() means that another CPU stored a newer
-> + * donor. This holds as long as every writer of pi_se holds a reference
-> + * on the new donor. A writer that breaks this rule could leave a dead
-> + * donor in pi_se, and every read would fail on it. So stop after
-> + * DL_DONOR_TRIES reads, rather than spin forever with interrupts off.
-> + * Warn, and fall back to @pi_task itself. It waits on a lock, so it
-> + * cannot exit. If it has no parameters of its own,
-> + * replenish_dl_entity() handles it as a donor that left the class.
-> + *
-> + * The caller holds the rq lock and the pi_lock of the task of @dl_se.
-> + */
-> +static inline void dl_set_donor(struct sched_dl_entity *dl_se,
-> +				struct task_struct *pi_task)
-> +{
-> +	struct sched_dl_entity *pi_se;
-> +	int tries;
-> +
-> +	for (tries = 0; tries < DL_DONOR_TRIES; tries++) {
-> +		pi_se = READ_ONCE(pi_task->dl.pi_se);
-> +		if (pi_se == dl_se->pi_se)
-> +			return;
-> +		if (pi_se == dl_se ||
-> +		    tryget_task_struct(container_of(pi_se, struct task_struct, dl)))
-> +			goto set;
-> +		/* Pairs with the ordering of refcount_dec_and_test(). */
-> +		smp_rmb();
-> +	}
-> +	WARN_ON_ONCE(1);
+Tested in a virtme-ng guest on mm-new: charge_reserved_hugetlb.sh
+-cgroup-v2 passes all 84 checks in about 62 seconds, and
+run_vmtests.sh -t hugetlb passes in 87 seconds. It also passes with
+KASAN and lockdep on an mm-new that includes David's "mm/hugetlb:
+various fixes (2)" v1. Not tested with cgroup v1 or other huge page
+sizes.
 
-*groan*, so it feels like this WARN is something that could be
-constructed to trigger, which would be bad.
+Found and fixed with the help of an AI coding assistant.
 
-All this takes is for a high frequency pthread_cancel() or somesuch, no?
-Create a ton of high prio tasks, get them involved in a boost chain and
-cancel them.
+[1] https://lore.kernel.org/20260714021630.1063823-1-husong@kylinos.cn
 
-Or am I missing soemthing?
+---
+Kurt Lin (3):
+      selftests/mm: don't wait for a hugetlb reservation that is expected to fail
+      selftests/mm: don't use killall --wait in charge_reserved_hugetlb.sh
+      selftests/mm: fix and enable the multiple cgroups hugetlb tests
 
-> +	pi_se = &pi_task->dl;
-> +	if (pi_se == dl_se->pi_se)
-> +		return;
-> +	if (pi_se != dl_se)
-> +		get_task_struct(pi_task);
-> +set:
-> +	dl_replace_donor(dl_se, pi_se);
-> +}
-> +
-> +/* Make @dl_se its own donor. The caller holds the rq lock of its task. */
-> +static inline void dl_clear_donor(struct sched_dl_entity *dl_se)
-> +{
-> +	dl_replace_donor(dl_se, dl_se);
-> +}
-> +#endif
+Song Hu (1):
+      selftests/mm: restore hidden hugetlb reservation scenarios
+
+ .../selftests/mm/charge_reserved_hugetlb.sh        | 62 +++++++++++-----------
+ 1 file changed, 32 insertions(+), 30 deletions(-)
+---
+base-commit: 872ceec1e3caf227655a58f7407a9c8493dcf56f
+change-id: 20261205-hugetlb-charge-multi-cgroup-c222845080f1
+
+Best regards,
+-- 
+Kurt Lin <lylin1023@gmail.com>
+
