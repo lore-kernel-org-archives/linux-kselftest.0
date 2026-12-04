@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397047;
-	b=15HJ4o8QOBjnk0rotomN3SAF7Bnx8NAI4rlY8tnGR+HRYPR3ts/3BMlcGJalqmhLZAwd
-	 4XoHFa0yPucIB0Ra6UocNhbRIgayBJWVk3UQKXaMRYahP0P+6kqrECcawJDdr/ntFG3Gb
-	 tEVbYUqT7m3hXcMAd7tzQ4XVfZcLxP5JQMZCvF24aQjeM7wK37OZChSn9hC9kJHFuhqUG
-	 WdQ6tyzJeeUrPbEBJffufc3zwc8iUbomin2hMYCfYKPz9sMwl7Ph7Gsr4Zy/MYm6R27n2
-	 6Vrxl6qC22tu6RdiZSSTuUr9h+MpUp4LA47PnTClbtf7tT53UjRnVyamMuYJfQT50yw==
+	t=1796397423;
+	b=tStZUr5iltTTFLoFEXfPgS1R3Z3KQ7iyPztSlT6cdu+uC3Z2vUfDFWRbPDYqMHsBZtQZ
+	 jKb6o1AFGkXC0IF1LbAxA2RIS8yTntg4daxXk2NfWPceMmo8wTssoPlA/7wrBdV6So9yB
+	 /1FJB1eObXChwbFR6sNhHipfmovfcX9Gv3+8cT3qybSKJ2AQ3pkNM9PRUR2NWHshqgNMj
+	 8XLoXlscqieB+r1cZlexlrEoPAou7B0w6b5iY/0tbast9/AldNMNjlsyy9O9Y+UGg4ZX5
+	 qIn1NMF8zrH7U2TCY9r449mMRDyISplMuGMkrStQn+Uyonk/kyqF+6UCaERtqPk/t+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397047;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=oYlVDu9eO4IL8jy0wPc2O8aR9sty4qaq9+jgWWInhos=;
-	b=bPXcdgeP/AEOiOto/r5Za3KYVyPYyaGrEwVIsQMwJZJ9EMCKVoruleW3DQryEwOERQXx
-	 TGQMCPUNpwj4f+fOemt7u7M1aOS1bteR0QtQsrU4plIO3nKiSUM9QFboHri1UnoaBbetP
-	 SoMBf/g2qBGj9mTxDMwlA3XxvTiSqqorN9PEyl1edBWgDR9NdgdowdLoUvWLCrvl4Od1x
-	 v75S06RX0eDCvgUsQ70t4Buh7dY3y3meMbuRHB7TSTLKqrOo6rsgSGSxmlX5jzre/x2UD
-	 rpeUfso/qDRr1crAhX5lqmSbgARyQijIFztMYfQAiF3P6csti6vxq8lBmVHeXpa8eFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397423;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=BVUbRcBQ4X66TTikOJIGKoXwJ92AZDbuZFAZqc64Zwg=;
+	b=Q1LcjGlO/xI6Nmrl3SINAbL0Zt5Gf3HPcU/Qbp+SBaCPTBpifII3v+L2/HvfuP5Lh1bg
+	 gem6bBBnuoMF2/n6GSltN/zoes5YkVLeRYj8bbxDfxIJMAMBTWhMEmzVJ2QY6jmQ9jlcZ
+	 q3n6P1BvUERr5pjP9TyTDvTSS4Qy0nImeR5OIS0kD7M7HFK6gdpy6CsZjaO4iLaYMHlQc
+	 ctCNHsr5J6PlZFkL4RJqohHUeSLNNfTPT75DN6VXcItsHL4gDvjK/rqR+q6aktZBOuL6v
+	 ju5iCunQ5At0FEI+xNp5AHGUJm3WLR9z5nhVu44jNcbha0Lu2hxjXSfPJzBQTl/TiTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzTMtpdT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=jXsiL2UJ;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 061DB606A32C;
-	Fri,  4 Dec 2026 15:10:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96911606A32C
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 15:16:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96911606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzTMtpdT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C04E31F000CE;
-	Fri,  4 Dec 2026 15:10:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796397046;
-	bh=oYlVDu9eO4IL8jy0wPc2O8aR9sty4qaq9+jgWWInhos=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=FzTMtpdTodcFS68pk4l8kFjKKmfvDBrj0d2qzXQF8HoFpsrtHJtrkcIW0EbUOg98D
-	 VxKf9sCAKNnVH5wQgV8z4KkbGRGQA25GNVpwyXFm8/9AmpFAyA4ewVM2Vxm6VB+84N
-	 5uMsg/nx45ccZ8dblf2QZ0I5w9Xts5jEIDKVmgT+Nflic53ep716fS9gs1dfORTWvP
-	 W5aqrGDH8TftHcMrwj0yU5XRpUr3ArXdLqxObiv8BN2bUiY+xQqRccqxSxdzb1oNn8
-	 vQRgEV5lq4nLSahSgSQbEK5EeRni7K3fkkYK1pJnfjc7iJqaesyQmgSn3ql/9Mf3Gd
-	 l4uql4VTcR9PQ==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>,  Pasha Tatashin
- <pasha.tatashin@soleen.com>,  Pratyush Yadav <pratyush@kernel.org>,  Chris
- Down <chris@chrisdown.name>,  Shuah Khan <shuah@kernel.org>,
-  kexec@lists.infradead.org,  linux-kselftest@vger.kernel.org,
-  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] selftests/liveupdate: include <termios.h> for TCGETS
-In-Reply-To: <20261204123303.3067471-1-sashal@kernel.org> (Sasha Levin's
-	message of "Fri, 4 Dec 2026 07:33:03 -0500")
-References: <20261204123303.3067471-1-sashal@kernel.org>
-Date: Fri, 04 Dec 2026 15:10:43 +0000
-Message-ID: <2vxzik19t72k.fsf@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=jXsiL2UJ
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261204151650euoutp01bff652c20b1da84637876517fcca6796~uFe1KpfWs1269312693euoutp01x
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 15:16:50 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261204151650euoutp01bff652c20b1da84637876517fcca6796~uFe1KpfWs1269312693euoutp01x
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796397410;
+	bh=BVUbRcBQ4X66TTikOJIGKoXwJ92AZDbuZFAZqc64Zwg=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=jXsiL2UJxnuZBp18GAK/UW0y0V//+aJCp1YoVXo+EpLvGS097u5iTq3yWP+DgSL6c
+	 4Il4m4FqfkFyr3pt5KjTohzMsbnvOwbb/dgi36c5bJSTXsUFHW4RnOMR+isjITaf0o
+	 gxD8LuCpSPTwnskv2vdybDhrIYETQgYsEsNDaEXk=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261204151650eucas1p13d643d9f7317813896e0ef29683a54b7~uFe06gSXH0656406564eucas1p1b;
+	Fri,  4 Dec 2026 15:16:49 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261204151648eusmtip2d9b806f94220bd0679febfa5c7d594b6~uFez4IK_01762217622eusmtip2M;
+	Fri,  4 Dec 2026 15:16:48 +0000 (GMT)
+Message-ID: <59325d7b-846e-4e5e-9c82-741f87523397@samsung.com>
+Date: Fri, 4 Dec 2026 16:16:48 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -62,28 +64,58 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH 2/3] dma-debug: skip irrelevant buckets for partial
+ syncs
+To: Robin Murphy <robin.murphy@arm.com>, Juanlu Herrero
+	<juanlu@fastmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+	Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Shuah Khan <shuah@kernel.org>, Eric Dumazet
+ <edumazet@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org, iommu@lists.linux.dev
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <41001cf2-6304-45ff-977f-ac1b66ecf559@arm.com>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261204151650eucas1p13d643d9f7317813896e0ef29683a54b7
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261203173915eucas1p1d54b3770b24cf04e25ef5ce565bbe100
+X-EPHeader: CA
+X-CMS-RootMailID: 20261203173915eucas1p1d54b3770b24cf04e25ef5ce565bbe100
+References: <20261110-zcrx-dma-debug-registration-v1-0-48743ea61631@fastmail.com>
+	<20261110-zcrx-dma-debug-registration-v1-2-48743ea61631@fastmail.com>
+	<CGME20261203173915eucas1p1d54b3770b24cf04e25ef5ce565bbe100@eucas1p1.samsung.com>
+	<41001cf2-6304-45ff-977f-ac1b66ecf559@arm.com>
 
-On Fri, Dec 04 2026, Sasha Levin wrote:
-
-> The unknown_ioctl_number test passes TCGETS to a session fd. On powerpc
-> TCGETS is _IOR('t', 19, struct termios), and nothing that liveupdate.c
-> includes declares struct termios, so the test does not build there:
+On 03.12.2026 18:38, Robin Murphy wrote:
+> On 2026-11-10 9:36 pm, Juanlu Herrero wrote:
+>> Partial syncs may start after a mapping's first hash bucket. Finding the
+>> mapping then requires locking earlier buckets.
+>>
+>> Keep a conservative size bound per bucket and skip those that cannot
+>> span the sync range. Raise the bound on insertion and reset it when the
+>> bucket empties. Stale larger bounds only add searches, so removal needs
+>> no list rescan to update the bound.
+>>
+>> This relies on ordered map publication before sync and unmapping after
+>> sync. The bucket lock carries earlier bound updates through later
+>> insertions even when the bound is unchanged.
 >
->   liveupdate.c:560:37: error: invalid application of 'sizeof' to
->     incomplete type 'struct termios'
->
-> Include <termios.h>. The test only needs a command that is not a
-> liveupdate ioctl, so it does not matter that glibc's struct termios is
-> larger than the kernel's on powerpc.
->
-> Fixes: 6f8be8fa8e6f ("selftests/liveupdate: Test ENOTTY for unknown ioctl numbers")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> Doesn't this then run the risk of then mis-reporting a sync/unmap with a larger-than-mapped size? The whole point of dma-debug is to catch bad API usage, so obviously it cannot rely on callers being correct. It is an explicit choice for developers who want to check correctness and accept the massive performance impact of doing so, so any reduction of robustness/coverage for the sake of making the inherently slow thing a little less slow seems like a wrong move, and rather missing the point.
 
-Reviewed-by: Pratyush Yadav <pratyush@kernel.org>
 
-[...]
+If I got it right, this optimization only speeds up the lookup of the
+entries. When entry is found then all checks on it are still being
+performed and same issues are reported as without this speedup. The
+only thing that might be improved to ensure proper reporting of all 
+possible API violations is to redo the full search if no entry has been
+found and some buckets has been skipped.
 
+
+Best regards
 -- 
-Regards,
-Pratyush Yadav
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
+
