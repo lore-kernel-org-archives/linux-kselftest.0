@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376740;
-	b=J5ZuQ2ju2WnjoYYE7OZ0j+4PhtXXMXuWrJTqt8E55RexVNHAafNbN1Rd5vVuEa/xQNnZ
-	 VmYfTx88IdyZ5FS297OmlIA/uIBSd3wosxKL7gLSF6nc2rjmq70It41wWDnld+JxNrSUQ
-	 d02+bAT5iHMnq47Ug3y3W6dthfzXGHZvD6+Cg5/umFporbMZK6aMWLA6BIzXJ41oRVMVP
-	 /2v/cweAlppj2F4UTGCnBRfH1Bp58v/mDVRUNjKVy5eSy7NyO+XSiVAy3dYMnwLyRuM2A
-	 y67S4yUxhUg9TGuU7nv2bs1s95AKcP7rh5gYI9TQpwrJYafbpbU6IE/gc7nQyPnlj2A==
+	t=1796377154;
+	b=yj5hMx+Mv8NF6PRJrxECPJoT9tLsMpXpewdCLG0RHjQHaR/dZwrsCNVXc5g4ZU3oFhL/
+	 PLxrhBO3e/CLsmK6bC+Rccs9LTw83Q0PivN99euzffozLHWygJTXFPIvlpAgVZYnyy3zS
+	 O+zYhidUTU5nnwJk5FI+fpyLWJ2dWmHOzSCxLPrJDSn8idWddX88VXHpb/jeywe+eiB29
+	 qXl8+ZtSLJnjSsWUyApXqlSi3mdaSf1YvpM8fXioRVIO+bpwHjlsUmg9HG7FJXbhBRIr5
+	 YLoQyCwR33I/YBwBZObxN0Evu8Jq7ymAjKrXzZz1uxZgXivPyYaLFqCCHz6ygOuId8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377154;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=eZGkpcXdxaupEFzL8Evu2QWcrYDgz1Aw3JSoecvRRbU=;
-	b=idOXJENgVtqnhhcOkqWHVU8X69NxfdKsCNYGf5gUqLXJCC1WE4rmkMv0eQveIMgj9Arx
-	 RAQbALQ6IwSkRyp3Q2h4AcrcQPf8orhcQ87oGYtPDKVllrTc9ouaAAvC80WUVA95gMDAr
-	 3U0cFJ7CFT3D7twwdkqxigtCNHwg6ztFAekPiLnlywYIAX1787nas7UjlJLJfR8PjLme8
-	 2gjz/KkusaLhzSb1ROx3a26BGPvCOl7N+Hf/fT3zs+GCIGpsB6hUatwFTgZmyy01VlAKn
-	 flfBe7t1CNib1vhQmcocGIJ6LnFJX36Uyzhje/e4MB94odpUO6zcizv32Y8cEOxhDLw==
+	bh=fcTAFNwI9D/bzvGFgxqJ43r3O7QCzr42aQg52hzCWg8=;
+	b=kvB0HmggIyh7MFV6GP0T2IERJ8LL6+RDKdHZ4D232tkdEbgw0M37uEkdRoC5cje7IbrQ
+	 2IQlHMl5TBEbLwNhrvEx8RQsD/8hWrELdrTNEHauCrYjJgJVlUgf1C4zx4iYGrMfZyXzf
+	 YPoKIPGHULMmAFJhPTyX9XP78b3dmc6nvQwHzbV9u8FLcmzru6vTDPWr27pyqc1uaB5Md
+	 FP7hZajqZxQzM3BfkKzXIPvK8u2MQABkM/WBIAogMRHqPcyMIK3KBsldSHsaQbFf2SOfT
+	 IYTIfAbY6TvJRhhxks/6B2erecLAvKA9pkjXU8BrByATN8L7MG1xMwbgIjNo+MtEngA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r5GIxIM5;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hn3hVsCW;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2334606A32D
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 09:32:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2334606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA789606A32D
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 09:39:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA789606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r5GIxIM5
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-48dee593f18so722813f8f.3
-        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 01:32:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hn3hVsCW
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so6499795e9.3
+        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 01:39:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796376738; x=1796981538; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796377152; x=1796981952; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eZGkpcXdxaupEFzL8Evu2QWcrYDgz1Aw3JSoecvRRbU=;
-        b=r5GIxIM5xLXkkFCBlkFsz3AgJ+kCYz22P0VrtqE6xiJQlB+NwuiDZotJWSkb1cNVAK
-         wpPDYpm3BYN6UKkDwOd0H/242CGct2JsfrI1FssuXTGXoQaPcbQVqwDfLnmqmDhpA8sv
-         ugSWXwMUvMpKCBZjEOxYmQAtbas3Z5M6bkM/It3nXaZGlWhVtvzuquWWax1x5WMoWQMK
-         Cjh3Tgm9qigvpdZ40LnZsDE87vw7d2xzLSSuXuhB6LSxcL8QskAg8zHnGVvkmW5E/dCI
-         lDME4BAytnO8ZZy9M3Jrt9WBYT7e/c5MPxJPCMfT7SDY9O8S6ph/h1cEr/FOuXSSkPFU
-         oVaw==
+        bh=fcTAFNwI9D/bzvGFgxqJ43r3O7QCzr42aQg52hzCWg8=;
+        b=hn3hVsCWPmpqJOzsOKeGEFdKq8XhZWcWe3kgIUbeJXuOfQopglJxYrABP79qIC/MwH
+         JMT+8wlkRF7RJ4jk0zZmEf9IJpsK+qdcwfNNuq2Wk54rngYc57MFwNTsBKPMAYkQ59cd
+         Bg/Vui4DVxZ0vv3+yMn/+6yTsPPs5frJl6c5drPi5jpcotJsHzl5V02wYT5Fh7i7a9Kk
+         vvGiyPDAXCIq78rxLtHrNcewpS+sNgTJoEcpTrV87P2n60uoZFf4jj8cms1oVxWxIi9+
+         sSheMGbasW0Mtm7mYutoXDxRzDRC+9RtvaaFu2Iz0/XOpGSfLzCgjxc4kMu8ueUwhp2A
+         7yNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796376738; x=1796981538;
+        d=1e100.net; s=20260707; t=1796377152; x=1796981952;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eZGkpcXdxaupEFzL8Evu2QWcrYDgz1Aw3JSoecvRRbU=;
-        b=L8Uf2Fj5tezSAME7CWKWF2ye/yj5CpKDc5SizepFp5+n2MjcHxrAl1wz3gsDMa9to4
-         7i5D7iEV4Krr1xVmO8krQPCFi8qjKgOdHN1OayUcaTdgPp9Z5QTUOXJl7TLdc/HE7ms/
-         kQWkUYT9T7qtb83XHQG9Sby09dvGbb2sfIj39EXGfsjDVpaXoZ7fsCajS/xy1pd3fcTi
-         3eGDDfikBu8xxLbqLqqF7mYtrEf7taVRZHFUrcuHCjPmaz5Bi9u99aMEln5tK+hObZU8
-         HU4k2IH7tDNfRznwEYzA35qA8JFyYlfEcvBu6pTNxxr8nqUIV4fsEfQMamgSoHmnpaK7
-         dIsw==
-X-Forwarded-Encrypted: i=1; AL+hErHmM3ESO1zRZlOVxfwBSDM7faaTcc+0ENDhpFlc9ITkgi6aIRxNIoXw7OdBtBmP+pQkHEeU5DsCnkkrZDjER6g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6njuv86S5y4g/G3zaymYYiTJUsLE/Dml8WmLu4RE7RSVAXLKU
-	mnRXJi6pHzNi8Hb1v7jp38El2iNloDR5cZez0GXlD5ExHpPvCZakpzNg
-X-Gm-Gg: AZFdTZe34mrMAAO+k1m9LMQmDpolGMZ9PlAyRST68eN769RMqHE1L0Rlj3sLE0k3+Ae
-	rWvg72TZjrbIDilBt8sLa03LBPbfpbtcsWgKyOOiUMOx9mbI167aWjhuUtfkPUC9U/2e1ULH2pb
-	9H/+sIILRtklveIr1mFq++P5c4srfZJHoFWtPx3XaZ97qT28FS2Td9GhHolDdqpxWnQ3cL2ruJi
-	InSczNHK27HOXFXCDH2i01pH75PK5sLD0MLb/Hcw9IV0tZFNjDcwWL3Sf8MintnH934k15PHL8y
-	mjT9T03i5nw3wAa2Y3TZqjtjdEit6gxIdd9AbOlnZ+XVpmyqF8Z65Ffqrsc7Gu7ZU37V5JeaKlw
-	mUdMMCMdfm7ePv8A06ADBBDZtxrq4+hnbgVWCnhEpt/B6jEHHi9Es0KSAA0mr8h1VsErmFyKJ5R
-	AJjskaf1P6ANJL+0XhSUf0Ei/U7DcLucIIdIsnHAoHTKk4rrQR2D2qymiGTdw53MWwGg1dE0XMu
-	ea9bFZfoSr5gijXOxsMpdi3P2+BQk9Gm6I609CY2qwQrU2Q4QAXYvMpcoAkMlAueYw0mmxStKta
-	WkTf8Rc16OSEls349yF72stn3uN7d6tOwgWHrW8hP71+6UJYITHZTchcSomO1vEtRMWROMXDDF5
-	4
-X-Received: by 2002:adf:e183:0:b0:4a7:9630:7b5a with SMTP id ffacd0b85a97d-4d1ec6343admr2626765f8f.47.1796376738036;
-        Fri, 04 Dec 2026 01:32:18 -0800 (PST)
+        bh=fcTAFNwI9D/bzvGFgxqJ43r3O7QCzr42aQg52hzCWg8=;
+        b=w5PTXmFlr+gYxZGurTpChWTD4+NbKxeSsgyheTkchux74C5+Uz0N7gZwgX6sm2jP0t
+         cMK2/cMx6SMOrvs3FdeshLhvdREgEwrkJc11iPNQdhxNvT/1UKFBN8d4Itj1bYVPor6Y
+         ZXDjslxRrSVGCqBwqGpLu9jYu31FUzaS94FB7QiTEg0/2w3zwI+ycWEuEKqQo36HjMyr
+         uMs+CtunH0ucbA500Sr2gU77ebQZcerOcBgO5Ar1VZ+cWi1xraPchjjvssCstyxh02w/
+         Lt0I+mqdIr0juVtD4C2QGmC4DeNq8eMf6IsT/byywE9LDyBjiHpUwSLahbbtUQgyX0Ck
+         XSlw==
+X-Forwarded-Encrypted: i=1; AL+hErFohyPu5T3+jc3M9TA2LhYnuOtKnbM0JLaBeH6EmolXcGO4teVZbEk2KcnJwHAAle1+o1NMCgsV1K2XAeeHHPQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+X1E5+PUq/tUtP2rX4lQa//lNHOy1pWpaUquDkkZ9J6kyVSzSU
+	EEfHHviz3WsLyDfQwfnBOxVZe68NxFiqCol2t1hELsO1Th1+f2uRBBUk
+X-Gm-Gg: AZFdTZdml6lnu8M3mmLGHddbbSIuDH0WARIrzEVfHYMZ1C3BMDEOgpjyYZwEJjKkZDw
+	b5F/aV0O8cytkSaozX+6QJbsYxpkAp3CTdf1eOrmxszAAkTnvwzRjpvLIDdeALkLHt86wf4ebHq
+	C83i57SACFkzYTzLT8hB7ZD1m1xyfSqO2FDPXv4HbK96GcMye55zwQo1qCrk9STNAeaViNd2RhN
+	2f7koyHkbtSFgC4FNXf0E8k/DjcZjaWqEBFXo7msoDt1KnM+0xRGuyGbq5CEnON2db9rJj4TnV9
+	10kE5dBTKkasqwE+fM/rTLT8X/O1A30fL0dILkt7fV4g3uXlik8TY4ucncBsEACt3pigICHRCYn
+	R+u6rBwccyed0paG94f9nA8rJM75Jd8KxoIkywOpH6MGdAntjT87MXC9WVTOwnDT4F2Hm66EsEU
+	IJwY5vflyXediY6GWh7ssTwuIC77keMw2rIRSnkkPlZPTTwJpdbL7P6JBjTfD5BmsboedqD/tmA
+	RQ2VeTn32SnkLSt9FOmJNbOddXYs1oVWtglcP23EaM6MhZKXs8BOd9bF0247KLXGFKnbi77CqWd
+	i3SmwQ6Jqoj73b5PfN9nvD3dxZZuQjRF8Z1MZ+mz5fFaZTi13X/07K8=
+X-Received: by 2002:a05:600c:4703:b0:4a2:8c5:5e5 with SMTP id 5b1f17b1804b1-4bbeb8bf3efmr27172405e9.7.1796377152201;
+        Fri, 04 Dec 2026 01:39:12 -0800 (PST)
 Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ace05sm4656214f8f.12.2026.12.04.01.32.17
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2aa993sm35425105e9.2.2026.12.04.01.39.11
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 01:32:17 -0800 (PST)
-Message-ID: <7ef2d75c-defc-4714-97a9-83838b4c4f09@gmail.com>
-Date: Fri, 4 Dec 2026 10:32:16 +0100
+        Fri, 04 Dec 2026 01:39:11 -0800 (PST)
+Message-ID: <ebea07dc-c525-4c72-a56b-dea401fd626f@gmail.com>
+Date: Fri, 4 Dec 2026 10:39:10 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -94,35 +93,39 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/4] userfaultfd: mark THPs moved by UFFDIO_MOVE
- soft-dirty
+Subject: Re: [PATCH v2 4/4] selftests/mm: free the test context when
+ uffd_test_ctx_init() fails
 To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>,
  David Hildenbrand <david@kernel.org>
 Cc: Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
  linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-mm@kvack.org
+ linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
 References: <20261203-fixes-uffd-sashiko-v2-0-308ce557a7b6@kernel.org>
- <20261203-fixes-uffd-sashiko-v2-3-308ce557a7b6@kernel.org>
+ <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
 Content-Language: en-US
 From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261203-fixes-uffd-sashiko-v2-3-308ce557a7b6@kernel.org>
+In-Reply-To: <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/3/26 6:15 PM, Mike Rapoport (Microsoft) wrote:
-> UFFDIO_MOVE marks moved PTEs and a moved huge zero page soft-dirty, like
-> mremap() does.
+> uffd_test_ctx_init() returns on errors without unmapping the test areas
+> it has already allocated, and userfaultfd_open() leaves the userfaultfd
+> open when UFFDIO_API fails. uffd-unit-tests then skips the test and goes
+> on to the next one in the same process, so everything allocated for the
+> failed test stays around until the end of the run.
 > 
-> A THP is the exception. move_pages_huge_pmd() creates the destination PMD
-> from scratch and does not mark it soft-dirty, so soft-dirty trackers such
-> as CRIU miss the move.
+> For hugetlb, the leaked areas keep their huge pages reserved, and the
+> following hugetlb tests can fail to allocate their areas and get skipped
+> with a misleading "memory allocation failed".
 > 
-> Mark the moved THP PMD soft-dirty with move_soft_dirty_pmd(), like
-> mremap() does for PMDs.
+> Unmap the areas allocated so far when uffd_test_ctx_init() fails and
+> close the userfaultfd when userfaultfd_open() fails.
 > 
-> Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
-> Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/bug/linux-3a91f55a-ede8-4950-bbda-cd0b03f9076a
+> Fixes: 1c8d39fa7b63 ("selftests/mm: call uffd_test_ctx_clear at the end of the test")
 > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
 LGTM:
