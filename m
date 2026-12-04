@@ -1,99 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342753;
-	b=X/4tL2c5Ur9xMBXTBr+0TS/mRCiU519tJatjVRY8JAANdExAKgSTncv4ENICIFBH0g3a
-	 wgSEravk17FI+q9ufBYrRrNhbtAl4dbvJxYfapuWXl+ZVAbdaDZ/rrHhyYTtWIU4g7iHc
-	 V/APg7HvB2Ck9xtG3BJREyB6oyFwtSCuNzbYXmQrnxoHwcNF9WlY1nK/+IshTXD146OiP
-	 yBaqXlsKCRsZXS+kpbbKGNdQ5mKH/wgqKhpG4vWYtm1jFoQwqI+7I/HHrViwF8U3+kWtT
-	 lNZYwv/0DS3o62kuDL7t133+inGkzteh9fBtboHeCMaqbhFgHG4r95mSHcN/61SHYqg==
+	t=1796344386;
+	b=XcFrImEWVisKxJePaBpQ5qvik4WxRccJD7D9ioipNZXUA4okB7im2eOQe+Eo9ULDTLi+
+	 WOtADvBIkLszJ3k6QfCMKYV+4JhiFzTM3fkcocMp9fGGmnsyLjdkgUVcKh3mpq03xH9HY
+	 pAL2SlKd9UoFDZsnnSWBIZH1F2E+AkRj5QArKB8ee4a8BAw3yM6vnu3z+BCg+gXPzYYbY
+	 hkE6qLLRT34pvo5jhusIGvi7z5Kp7nUsMZx1YNcmVVYW5nog0bVy1ok0wQgHvFRYRiqK1
+	 2GffZ3VpirK+tuLuHhwQuGXu+LpNN27ssMhfgGQtWzqBl96n06GecvMVgXaVk+vftYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344386;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GPHRmwoxsUixX/T6lLS1lzwDLuBkjzOBvGHbbj2ub3s=;
-	b=pAOWE7qbPEmehe2HcF/e5kdbDYwOshvwMHOtxHhVu9InSDGQAY7AuBHyzdRdF6Zh+SP6
-	 WVrDxp8KsMMt+rs9x3YkWN1YLXuYj3La+jX9A0LqD86Pwew08rKZbrYKiCGOPXlIVVFqR
-	 yxF0NHJqtrtVBm4ZU3MRYbowD6csGQ0wZ/YVk71WLtjk3G6SQpvcbqtpsfOLVDOmVXS9b
-	 uMsBZ4J2/evfldz05NpNvCpxBHWlbEDlo4iRW58MpJZFdSCT/lX8o7Q6XL+UOTGXOKkDt
-	 tY6db0G5berRvqEcHPTXuCRDXPg7cip2il4i7wfo/ZT8arWfCOvPhUAx5nCHdUys//Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Gdr81bmrhFd56H9BbZIrTo5pht4eFw10fNvdVoszRr4=;
+	b=l/Q3RTURoK6JEf/Lz+I3DLLlonXRM7cLU1Rm9og7d/OwDTxnLQ02RyP6iLO78n/K34Tm
+	 17QZz8TupzZO/QLmED8QA9BVZh3sxHXOMJfexwtiOF8ZyBgrmH0iRyDHYlVHb251pzyGx
+	 cq1EY5vZ/XyntioPaWh9VGYRcdmVj/ZvKCZn75h986xGgrrri6DjZLjCX4UDhBfCzX5G9
+	 7xviJ9KxLIUYkkNigWA4AgryJBsx6D6eHZaI8MqUf9nTiLf/gcKorTOX3L8MlccyxpY2e
+	 wakATjS4byE3sU8yuQpvPjL/ygsuRcEfE/9i6imm8EkA75pLijACX+5Ckf4OKQ9hKYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XQtBxad0;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--grahalt.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W9bGbwqn;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D530A606A690
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 00:05:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D530A606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DD1F606A32D
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 00:33:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DD1F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--grahalt.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XQtBxad0
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso2238985e9.2
-        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 16:05:52 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W9bGbwqn
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f045e399acso1597485ad.2
+        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 16:33:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796342751; x=1796947551; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GPHRmwoxsUixX/T6lLS1lzwDLuBkjzOBvGHbbj2ub3s=;
-        b=XQtBxad0eM4NcI9JYsVbXHnBwSgdxMEKooDXDcfev9xR8m1s6b7J8BFrnY+DGoocMd
-         2DygAhL7/ff7oUdatU00V7e/zJ+42HuAdP6C0qivaHhoyr7mvWE4N+awNfqqBzShNbni
-         DunPG1l+PencU9lWCyTwIrthoi3QRaV82e0mu5UT+lot2fOPrWyibGMSR+vLyXYF1xcM
-         B3CP09SmbaLTJzQXKGTrmzhE9hRcK7d5ujix0sil+C0kM6sMq4sEcdEWMb8FUsZA86bt
-         MODD0ZJmL3pAptPd01M//OGweih1kWZNtEpxQalYorImOtfz3zsUMqxpxrBmzdyUhWDF
-         hMmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796342751; x=1796947551;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=google.com; s=20260707; t=1796344385; x=1796949185; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GPHRmwoxsUixX/T6lLS1lzwDLuBkjzOBvGHbbj2ub3s=;
-        b=sywmgTGf+zv+vv9VeG16bP4GtyuIzSk3koy3jSHNwptj/PisZVBzN0IdobmoUudTqZ
-         pxB2Y0SGbIC+gaiXJlar83WX1xOgCQUjpnmXnZ/yP7WP6Bq1IMHK/GYymvTdFzRUYiqF
-         CvpZHOgARYH+2X5x31yCN86wPHDPTKmJxr4EZQO8EIn5HaadU3b7Ovy7u1HTzHug55nI
-         vUmpLy8eKA21QYQJQujGzi/eujfbd7F9OHwHdQLWAfqFztz/IXudIl/MtLsx5Gv9DbhC
-         qR3zukHuXTFHoHJO1jzfOoS7fVGR7Ew6eKLYHIFcoJ7nkcw2VczyWuEyi/dcWKqUIpql
-         FdPw==
-X-Forwarded-Encrypted: i=1; AL+hErHgwLgTUsR+h+NR8hB+O4m6Wdk20DGVKiVE6vTf7JDNtvAWYzvTGzPlTUE5yt7tOH7OcVqxgOqGGj4WUCxw074=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8257K7nUrBMAwpVECsPjB8ao9b3Y1iSjo/Yna3Rxp0jkeUY7oT
-	YgW9TvXCSOmX8F6D1LmOaziKNVQ+gkFy1Jg/TzAfo8N/sCMTpqWju2jBAfwxnoEy
-X-Gm-Gg: AZFdTZcqge+iz9H0CZRFLu2d2qE1TAttktyp5LrvRYKCjreC8288y6AoT4iu7M3+jJs
-	Jo53OrdKlrbT9Q/++xxBz/tYL7BCgbZPFAmJwhKBb8IeSDGFAVa8shijUAfAfzifTnM0APY1bX9
-	V3Dj+R8NXYWxBohnSaPWrvt3I+gDwmr39onBBhCfXQwXVgfBlotnw0/Jd7F9uL2Q3tyXgX9nfRi
-	qXkY4Fyohu7EfzfAFCDGfEj+IYJUL43uv8R9YJ/k51yvV5L2cUIyobNJns1rG1HmN6j+uu+FrWP
-	Nhju2gpSTE8pkFkZFy6aU3rea1pK1VBKC/6/7hxyaGxNte4vO/3Lb5VtyTD3YM1NgjP3FtbiK4w
-	Z0UGpqm4Hdg07MEWI6p9JHaYBlfzhyu+zBbjDt8Y0OYA/0zYFEwD8cNSGzg4zUSOXjRBgrOJGNT
-	8RvAbpHqoykK8mUjYrBYVm9q65+E9b1wHoXtBGhdePthVo/Q3ZmHfdE+XPZbFJuR2DlnD2TkKyY
-	a2McmEk7VcbzEnvmlUsuKvh652Mk4yactVvHhyAGojXNUtp6o/gptUKLe6DEuO7VV3wLidoAWWX
-	Nl3IJ0s2bOuoS6JLtpPEelbBQ4dq2yBfNnci0dvC8QmVRZ+i
-X-Received: by 2002:a05:600c:628b:b0:4bb:8711:fee8 with SMTP id 5b1f17b1804b1-4bbeb8d43f9mr4219095e9.20.1796342751284;
-        Thu, 03 Dec 2026 16:05:51 -0800 (PST)
-Received: from localhost ([2a03:2880:31ff:1a::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2acc6esm14208235e9.14.2026.12.03.16.05.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 16:05:50 -0800 (PST)
-From: Mohsin Bashir <mohsin.bashr@gmail.com>
-To: netdev@vger.kernel.org
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next 11/11] selftests: drv-net: tc_flower_police: Test policing with RSS contexts
-Date: Thu,  3 Dec 2026 16:05:21 -0800
-Message-ID: <20261204000521.3396802-12-mohsin.bashr@gmail.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261204000521.3396802-1-mohsin.bashr@gmail.com>
-References: <20261204000521.3396802-1-mohsin.bashr@gmail.com>
+        bh=Gdr81bmrhFd56H9BbZIrTo5pht4eFw10fNvdVoszRr4=;
+        b=W9bGbwqnLYYikg1dqZ5rszNDUZzBoZt5QSCs2SXolHEBKLfJoQtUYv4MpREkhytUzB
+         7QfrmxgTmj2ZiCDRp8pkN49OFnKVClP2L8hJb6KnjvQFl1NR28yKjzVHmmiG0dyZ7GCj
+         hVCOZjXBypG18dBhl9gPSNyhhWKJh2VZJAcjg8MTt95YetZULUau1k91YnXUjTqFiSZH
+         QrNr8zrTkDrvM+UzQ4W5McWkBj9AyHjVMagB4jMl9qed6xBwHUlaP1l/loniYjfYktjc
+         670i07fjrb/mawyZsFH7zoLSFrW0a6WzVdcJFSRNlAsmjGqxmWcisc8RVdh8hMFb/uIG
+         h9AA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796344385; x=1796949185;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gdr81bmrhFd56H9BbZIrTo5pht4eFw10fNvdVoszRr4=;
+        b=X3ke3Mru+6qBHtiEUnqwMFxWvbMG/qkrAI1tRfeZ6MR3e7nE+55LkVe1+UsLTEJflW
+         WOojFRvRKa7PbKydY907ConhKMcQlbH97BDxbs87Oy5Q4vUvtmquY6p+GyrJtZw4fg41
+         TlhWj2Ef9jaz4l1vc5PpIcsbCdTr3dJXebRz0qmVISqGVkSN83FGmlkcJNk8oBRHOYX6
+         H8fMzXgwIgNVT4nzjA8iK84gTHAz98g1Il/GyMw67SQyQJdCKGoIy3aOLJt1NgeZTCGf
+         skeGDM5HCp3KzHLxYuGQLHpbvUSiMBQkde7NmFZFDOhHIVt8SASieYvGloYrLrV9nTi0
+         Q+9Q==
+X-Forwarded-Encrypted: i=1; AL+hErF0ZnJI3q7KyL6tJMfCTlemLENevV0wyTOqr6Q10IGtU6TMiyduMsqsLXPO1gpfX3aepRNvUYoZfsqEJPDYXWw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z98ipv9y5W+EuWrzIakZsF7+QlV81BgpbDFLRJif1wuyttzXM3j
+	yf05kpH0IgI9kOtah9PWOyHZQlJlPaqZjuEBXQfqI1yURfVCvwbJTEKm8LgldQ33CX6UVspDv7J
+	JqtlUEnYoxQ==
+X-Received: from plbmo16.prod.google.com ([2002:a17:903:a90:b0:2f0:4ed9:64dd])
+ (user=grahalt job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:ef46:b0:2f0:dbe8:bb7d
+ with SMTP id d9443c01a7336-2f1ba224d08mr2258685ad.53.1796344385116; Thu, 03
+ Dec 2026 16:33:05 -0800 (PST)
+Date: Fri, 04 Dec 2026 00:32:45 +0000
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -102,106 +76,131 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAC0KEmsC/x3MMQ6DMAwAwK8gz7WUBJqm/QpigMaAl4BsaJFQ/
+ k7EeMudoCRMCp/qBKEfKy+pwD4q+M59mgg5FoMzzlvjAsquGw6cIglus1AfUdfC5Z+wsU14PX3 w9dtBGVahkY97b7ucL98ID7dtAAAA
+X-Change-Id: 20261028-rust-binder-thread-spindown-414875686392
+X-Developer-Key: i=grahalt@google.com; a=ed25519; pk=Fdl8UB2iAFT3+RcdOulskhAYycOow7vcBsXiopOEuZQ=
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344384; l=5289;
+ i=grahalt@google.com; s=20261202; h=from:subject:message-id;
+ bh=2ayv7Gwsf+9oK6BwHkB6Y6q28NdQVoteHK5rV0ednCI=; b=sKxbZgaPap8/c+8rjYIiuZPsr54J5OQBmJdiI3OvyQU6aK57us/vkF7Q8pXdyGJuR0tH40QfQ
+ RjXlnObSHjqDYu5f1BtoZDKkof2S5ekwnfkX7kx4rbWThRLqZu5ZneM
+X-Mailer: b4 0.14.3
+Message-ID: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
+Subject: [PATCH 0/4] rust_binder: add support for idle thread timeout
+From: Nicholas Giunta <grahalt@google.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Carlos Llamas <cmllamas@google.com>, 
+	Alice Ryhl <aliceryhl@google.com>, 
+	"=?utf-8?q?Arve_Hj=C3=B8nnev=C3=A5g?=" <arve@android.com>, Todd Kjos <tkjos@android.com>, 
+	Christian Brauner <brauner@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	Miguel Ojeda <ojeda@kernel.org>, Shuah Khan <shuah@kernel.org>
+Cc: Lyude Paul <lyude@redhat.com>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	"=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, 
+	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, linux-kernel@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-api@vger.kernel.org, Nicholas Giunta <grahalt@google.com>
+Content-Type: text/plain; charset="utf-8"
 
-From: Mohsin Bashir <hmohsin@meta.com>
+This series adds opt-in per-process idle thread timeout support to the
+Rust Binder driver using the existing BINDER_SET_IDLE_TIMEOUT ioctl and
+BR_FINISHED return command, along with kselftest coverage in
+binderfs_test.
 
-Containers often get their own RSS context, with an ntuple rule steering
-the container address to its queues. Add police_rss_ctx to verify that
-the policers of two such containers limit their own traffic at their own
-rate once it is steered to their context. The test needs 6 combined
-channels, ntuple filters and RSS contexts, and skips otherwise.
+Today, extra binder looper threads spawned via BR_SPAWN_LOOPER remain
+blocked waiting for work indefinitely even after bursts of IPC traffic
+subside, preventing userspace from terminating idle threads and
+reclaiming their resources. With Android's libbinder default of 15 max
+threads, this can leave up to 15 extra threads per process parked in the
+binder driver.
 
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Mohsin Bashir <hmohsin@meta.com>
+With this series, a process can opt into idle thread spin-down by
+configuring a millisecond timeout via BINDER_SET_IDLE_TIMEOUT (defaulting
+to disabled, Delta::ZERO). Only registered looper threads spawned via
+BR_SPAWN_LOOPER are eligible to time out; main threads registered with
+BC_ENTER_LOOPER and polling threads remain exempt. To keep at least one
+ready thread warm for incoming work, a thread whose timeout expires while
+it is the sole entry in ready_threads defers its timeout until either a
+peer joins ready_threads (waking it via notify_if_deferred_timeout() so
+it exits with BR_FINISHED, unless timeout was disabled at runtime) or
+incoming work arrives (waking it via push_work_inner() to deliver the
+transaction instead). On timeout returns, BR_SPAWN_LOOPER is suppressed,
+and Process::remove_thread() decrements started_thread_count on
+BINDER_THREAD_EXIT so threads can be respawned when demand returns.
+
+Series overview:
+  1. rust: sync: condvar: add wait_interruptible_freezable_timeout()
+     Adds a freezable interruptible condvar wait with timeout so Rust
+     Binder threads can time out while still allowing process freeze.
+  2. rust_binder: add support for thread timeout
+     Implements BINDER_SET_IDLE_TIMEOUT, BR_FINISHED spin-down,
+     sole-ready-thread timeout deferral, started_thread_count accounting
+     on BC_REGISTER_LOOPER / BINDER_THREAD_EXIT, and UAPI docs in
+     include/uapi/linux/android/binder.h.
+  3. selftests/binderfs: extract shared namespace and mount helpers
+     Factors out duplicated userns, binderfs mount/unmount, and
+     binder-control device allocation helpers across existing tests.
+  4. selftests/binderfs: add idle timeout tests
+     Adds FIXTURE(binderfs_idle) tests covering default-disabled
+     behavior, ioctl validation and runtime reset, spin-down/respawn
+     cycles, BC_ENTER_LOOPER immunity, and sole-ready-thread retention
+     (with automatic SKIP on kernels without idle timeout support).
+
+Base and routing:
+This series is based on char-misc-next, commit 86266f137b5c ("rust_binder:
+fix process leak on proc file creation failure"). Patch 1 touches
+rust/kernel/sync/condvar.rs and Patches 3-4 touch
+tools/testing/selftests/filesystems/binderfs/binderfs_test.c; if
+acceptable to the Rust sync and kselftest maintainers, Acked-by tags
+would allow the full series to go through char-misc-next together.
+
+Testing:
+- scripts/checkpatch.pl --strict (clean except for the expected
+  Assisted-by: tag), make LLVM=1 rustfmtcheck, make LLVM=1 CLIPPY=1,
+  and make LLVM=1 rusttest (6 passed; 0 failed).
+- x86_64 QEMU+KVM with CONFIG_USER_NS=y, lockdep, and KUnit enabled
+  (CONFIG_PROVE_LOCKING=y, CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_FREEZER=y,
+  CONFIG_KUNIT=y, CONFIG_RUST_KUNIT_TESTS=y):
+  - rust_kernel_time KUnit suite passed (2/2, covering
+    Delta::to_jiffies_timeout()).
+  - Full tools/testing/selftests/filesystems/binderfs/binderfs_test
+    (binderfs_stress, binderfs_test_privileged,
+    binderfs_test_unprivileged, and binderfs_idle.*): 3 consecutive root
+    runs (6/6 passed each) and 2 consecutive non-root runs (5/6 passed +
+    1 expected privileged skip each) with zero lockdep or atomic-sleep
+    warnings.
+- Cuttlefish Android GKI runs and Android binder integration test suites
+  (default-disabled regression coverage).
+
+Tooling disclosure (Documentation/process/generated-content.rst):
+An AI coding assistant (Gemini) was used to help review concurrency edge
+cases (including sole-ready-thread timeout deferral), refactor and write
+the binderfs_test.c selftests, and draft commit messages and this cover
+letter. All code and descriptions were reviewed, built, and verified by
+the submitter.
+
+Signed-off-by: Nicholas Giunta <grahalt@google.com>
 ---
- .../drivers/net/hw/tc_flower_police.py        | 65 +++++++++++++++++++
- 1 file changed, 65 insertions(+)
+Nicholas Giunta (4):
+      rust: sync: condvar: add wait_interruptible_freezable_timeout()
+      rust_binder: add support for thread timeout
+      selftests/binderfs: extract shared namespace and mount helpers
+      selftests/binderfs: add idle timeout tests
 
-diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-index d0315e8bf2b2..d3051dda49ed 100755
---- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-+++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-@@ -683,6 +683,70 @@ def police_with_ntuple(cfg, ntuple_first):
-     ksft_eq(idle, 0, f"Traffic on queues other than 0 and {queue}: {delta}")
- 
- 
-+def police_rss_ctx(cfg):
-+    """
-+    Check policing of flows steered to RSS contexts: each flow is limited
-+    to its own rate and stays on the queues of its context.
-+    """
-+    _setup_clsact(cfg)
-+    _require_ntuple(cfg)
-+    _rx_queue_pkts(cfg)
-+
-+    ehdr = {"header": {"dev-index": cfg.ifindex}}
-+    try:
-+        channels = cfg.ethnl.channels_get(ehdr)
-+    except NlError as ex:
-+        raise KsftSkipEx("channel-get not supported by device") from ex
-+    cnt = channels.get("combined-count", 0)
-+    if cnt < 6:
-+        if channels.get("combined-max", 0) < 6:
-+            raise KsftSkipEx("Need 6 combined channels")
-+        defer(wait_file, f"/sys/class/net/{cfg.ifname}/carrier",
-+              lambda x: x.strip() == "1", deadline=30)
-+        defer(cfg.ethnl.channels_set, ehdr | {"combined-count": cnt})
-+        try:
-+            cfg.ethnl.channels_set(ehdr | {"combined-count": 6})
-+        except NlError as ex:
-+            raise KsftSkipEx("Cannot set 6 combined channels") from ex
-+        wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
-+                  lambda x: x.strip() == "1", deadline=30)
-+
-+    # Steer all other traffic to the default queues 0 and 1
-+    _set_rss_indir(cfg, ehdr, [0, 1])
-+    flows = []
-+    for i in range(2):
-+        queues = [2 + 2 * i, 3 + 2 * i]
-+        try:
-+            ctx = cfg.ethnl.rss_create_act(ehdr | {"indir": queues})["context"]
-+        except NlError as ex:
-+            raise KsftSkipEx("RSS context not created") from ex
-+        defer(cfg.ethnl.rss_delete_act, ehdr | {"context": ctx})
-+
-+        dst = _add_secondary_addr(cfg)
-+        _add_ntuple(cfg, f"flow-type ip6 dst-ip {dst} context {ctx}")
-+
-+        rule = f"protocol ipv6 flower dst_ip {dst}"
-+        limit = RATE_MBIT // 2 * (i + 1)
-+        flows.append((rule, dst, limit, queues))
-+
-+    _check_baseline_rate(cfg)
-+    for i, (rule, _, limit, _) in enumerate(flows):
-+        _add_filter(cfg, rule, _police(limit), pref=10 + i)
-+
-+    for i, (_, dst, limit, queues) in enumerate(flows):
-+        other = flows[1 - i][3]
-+        before = _rx_queue_pkts(cfg)
-+        got = _iperf3(cfg, dst, OFFERED_MBIT)
-+        after = _rx_queue_pkts(cfg)
-+        delta = {q: after[q] - before.get(q, 0) for q in after}
-+        expected = _expected_pkts(got)
-+        _check_rate(got, limit, f"context {i}")
-+        ksft_ge(sum(delta.get(q, 0) for q in queues), expected * 0.9,
-+                f"Context {i} traffic not on queues {queues}: {delta}")
-+        ksft_eq(sum(delta.get(q, 0) for q in other), 0,
-+                f"Context {i} traffic on the other context: {delta}")
-+
-+
- def _link_down(cfg):
-     ctl_file_write("/proc/sys/net/ipv6/conf/all/keep_addr_on_down", 1)
-     ip(f"link set dev {cfg.ifname} down")
-@@ -758,6 +822,7 @@ def main() -> None:
-                   police_channels,
-                   police_ring_size,
-                   police_with_ntuple,
-+                  police_rss_ctx,
-                   police_link_flap,
-                   police_add_while_down],
-                  args=(cfg,))
+ drivers/android/binder/defs.rs                     |   1 +
+ drivers/android/binder/process.rs                  | 110 ++-
+ drivers/android/binder/thread.rs                   | 117 ++-
+ include/uapi/linux/android/binder.h                |  14 +-
+ rust/kernel/sync/condvar.rs                        |  47 +-
+ .../selftests/filesystems/binderfs/binderfs_test.c | 862 +++++++++++++++------
+ 6 files changed, 881 insertions(+), 270 deletions(-)
+---
+base-commit: 86266f137b5c18d477a2df8168149203852b037d
+change-id: 20261028-rust-binder-thread-spindown-414875686392
+
+Best regards,
 -- 
-2.53.1-Meta
+Nicholas Giunta <grahalt@google.com>
 
