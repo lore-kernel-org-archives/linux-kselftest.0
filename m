@@ -1,49 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360417;
-	b=KX7zdpUL/3iZVqwlI0v8EOTeaoBYCw3qAUhuhIpesD8Z/SIx6qomViAtBhnvy8JmvATN
-	 elqYcQYsijj296hNtmPYMXmneKuNopyOP4RfeANfHOt+VmpzZq/+Lsh1c0PLCoAsvoCI0
-	 g+QvzBe5RAUaxZpPk1bbCKo+GQtx/USCj3BdAv2cWOAkkVxcDb55+EvvDGFcpFbF+vlRI
-	 z8JF84xwgcrdS8tGN1R/saQoktj26F84JV/1yt3xMSfmEU+gSqGbBbyP1SY6l56jW/ZGB
-	 iF1C7/y8oaYbxN1WYln22BjD78LoEI1h0Y8QhS0ql2gNRae72nc+BOjdgDUKiJFoBFw==
+	t=1796361743;
+	b=H+pyiXYiElrsbwqWsKSlYFK5WUTDAZoLvOC8bbwdLE1UfI3hSgOywXNhh3U9EwOehWtP
+	 snkokT6er7VFVFeOFdRIP17VAze7N1ExkL3tH7JxIPsAdWX7/RxXIBXAJITV49NydhiyR
+	 QBOJ26ZyGt5VTmebUL0Zkeunk1BnVUF2CmYedQujj4X/uT5ZsLyxBzubotdWzWCFDXsKn
+	 yPQZkinnjZSQWvZQPsAmCrXZXuF1usplrB/OtM9yHd3rpF1A+6WOJ5e2dDZp5Hp14P8xi
+	 9QnWTW5B5TCsMS9URRnsxvujW6b9Li8Lspfj8RZGdc/iZyo9jAsB1bJ5sPprDzqV1TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360417;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=wmT9FCWVIvhiqOE1K6SGArmFgOPipbRwkdFx3JIPQ+U=;
-	b=a29FVB0vWpaaG/1rTJHMauxQiPg9Lwvg2cwE6LP3x7Dq3lhjTAkU+qIF1LZyz1D5+Xqv
-	 wgMhwUmCOmq4WMChe8K4KpTXpWNqcnyUyFM0Ein8CJ2nzBxVenCzSH8vC+KkaKNkyeWw/
-	 W6KXFoKnI2dg25+oURF5b0Y5rpet382gmouX5MwuYS1X5+PsK5jAa8w4R9gXF/g8eEFU9
-	 Esej+wplmQZoA1HSAzZzNZk9B4X7Sa18FHsDedguKm/ir0WUdl4x7MhzabAFaeMzsYnaR
-	 QfAMrgo+fTnanv4JRsnJLsH7+b2tdDMKi8dC+bApWeDsE154vnBxPN5J8Z3ip26cznA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796361743;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
+	b=GGj1THVmnXctsWsyuM/ezMzgtNi6ZMk/NQypjeX/LW/EEYGSytLiC5nqDYGU2BtCXSTT
+	 oXfI7OUcH93nyIbMYCIV1bpOQ64d/O5x9SyaZBqh9AFy+3lPLIygRTS44wzAZSSBTRPms
+	 zU7HDJjj6n6I7azs0UKIAtmKhcHe49eOvvsu5BubEff2h30StTOYXdmHu+wtMpeVSO2fz
+	 tURw9k9mG468eiUkXbdRex/9YEa/Xn3qaVSsHvp+mM3aim+nrZ8ie80W1XjbeaSLlhlMa
+	 AIv7Q3N+5TtBh7RvPBsevHB0vHJHmZx6M4BGjpm6rMg96edhvXM39ZdQZM2pJw02FTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fQeEY/+v";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYGwd3bo;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8CAA606A6A9;
-	Fri,  4 Dec 2026 05:00:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2692F606A32D
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 05:22:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2692F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQeEY/+v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3045C1F000C2;
-	Fri,  4 Dec 2026 05:00:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796360417;
-	bh=wmT9FCWVIvhiqOE1K6SGArmFgOPipbRwkdFx3JIPQ+U=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=fQeEY/+vfSMBsyf/3QG+HVv1HSn66Z6rzh67Zyc97mI/ew9Y6rb3N0h1VhRPe46pl
-	 OIzw/pbqnDutVzKbJZ314FOJt8avsdqUfFlQhq0he6qilZskqQUGCBBrhccDlpWE/j
-	 seB4eAXr46C3XYZQWtCkjAGEQRfTog7fLZBhcUkFKQvTQDtt6UpgUQ7sN+zoxiCX3D
-	 y1hYosXaTHEms4Zug6m4rsLs9dkdZ6e00iyCc0YjMR7ETlbgjLjOwrXOaKad7esDKC
-	 AcCgkUXyMcraGiyFnujjlUTUOJSUQeDCxLhiOPJ1CTVCvybxmMsxoyj9R8HleqVzW+
-	 Fe1VAhxdCkgUQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9D83924A7A;
-	Fri,  4 Dec 2026 05:00:17 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYGwd3bo
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386c71feeeaso672271eec.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 21:22:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796361742; x=1796966542; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
+        b=eYGwd3boeEX1HJfWBr19M+AsrIpYnaj2GENKJP4a/iX6OK/PyZgP3J8p5KDwOWKDAH
+         B0HV/Ju9g2O5tNTw4lz5e2ox7FOASn7y7OLbj1ZwLBssQiNiRVZwHriYLmJgAwKuNLTy
+         c7FTQfKapmbiMv42XlPMIvrWASQMAIzgp4rcgq/IS11kdBnkxapITuy8gGXRq+UKIRQU
+         2AoxRCtLWKW2tcoIsRKSI6DgqhWTPOfwIUGvvWj9kmZxdZ398BAUcvSnZN6km9w7au5K
+         VC/1ccpRqkjVO4ojolWELCj+e9W7xXwoWMQvrs1crHuaw68mFEVzvMdYlwKDpGij2KTs
+         F94w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796361742; x=1796966542;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
+        b=tmA+3eTZnvmYai+pYul5+Uc1r4SPHpWdSVg9gqSl4oA2HckB8IHPBoaeLVyTjXbYDI
+         bzfh1b+sEnlarhOcnLw/llMOBeLPHy6Hd/oolquwkkNI2+gWU7pgx6HawrAmJe/rltHA
+         KaTIz5QrJV1/Qv2LJC0NJrW4TzaaGVoJ5W+Xtpn6oL654wBlhbDBQHVFB4ewD6EUrzSj
+         n0yYNM4cxwUivi244h1vcfzEXiRFv7Usq8k5VrUjziK8iipqzjNhp9ANWZKLJ/ECaTT3
+         JeDFlJCdVppVlRSmxcCUyYTHAo2iTssrBgedlFAporRv5YiZKjHY1sX5uJLK0P9kq2SH
+         RXNA==
+X-Forwarded-Encrypted: i=1; AL+hErG1DBn1ZoobXS7kZENyiN9QA/nwrWcXuMw0iV7Cxds2JeX00q2F8tbVnV6afp8HgZ99VvtXOg1BrgoVx8j+qWQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/4L0Sd15vfyyInO91vhjxf0x9RQMvs7+mp/fEn+7yWTaUdAZC2
+	rpjQx12qMmHYsLhEoVdyX+n3bIEB2XES7YHLcNBMSr2WUgFVx91oifVG
+X-Gm-Gg: AZFdTZdcdteJQXUB9y99X9ntOEL4XRj+7CELRu6Gsk+pcQhARK1q8CFkfIXYvUdC7S4
+	e87gb8mIsANNUy5TYhlFloUas0uiviZAiXBzCVxu75JD9DlxZLkLmv4ihfZ8oQ/xFzN7anNGLxx
+	69v1STUdHLLm22wHRAqeeIrICmdsQJRxq7bwgRf1L2xoyNkcVg3oc6RxaI1NV7E1ot78NcIzfHj
+	M5BihJ6vVL+86O5Wg2r39TH5Utd10+HPIuL79+9DjcMZabH9QAHNKomNif5Rjiu6mFyet8tU5/v
+	UenIWa0JKbnJIdS/P9VBLCJ72FennRnK8HHsZagGl0h5ky+YSTdOneQxoCr9aY0+dn7Z/h3Lobd
+	Eg+LgVoEazC5/MEcklyWuhsw+V1RMni3aUGK8ZGSQilEgssiD1eicrtXk8aATSo0Fhpf2NPBiS6
+	gdNDssXi4awoz8N7qPZOLvOqZb93rMbqOqd0LcC2G790TQt9iYZvOAKLd1YlxhOVOEOvZlqh95I
+	BEaGIFVN1BITBoLtMOssuRjkR/m8tT1z6OUWl+5YY3bh8qzwMuUfpXQxq3qKxkeyLpmbxGdaRc8
+	3SYOQlj8y/ebae65QPGM61d10U3cSyrZd9oGwUAoCyqHibWqxvFCFc+XNH6rYpyoiw==
+X-Received: by 2002:a05:7300:339c:b0:36c:a154:db1d with SMTP id 5a478bee46e88-3875201916dmr1150953eec.4.1796361741997;
+        Thu, 03 Dec 2026 21:22:21 -0800 (PST)
+Received: from 6610b1a2ef46 ([203.116.140.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm3933330eec.0.2026.12.03.21.22.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 21:22:21 -0800 (PST)
+From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+To: Tejun Heo <tj@kernel.org>,
+	Andrea Righi <arighi@nvidia.com>
+Cc: David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Kuba Piecuch <jpiecuch@google.com>,
+	Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>,
+	Hui Su <sh_def@163.com>,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH sched_ext/for-7.5 0/2] sched_ext: idle: Don't stack a sync wakee behind a higher-class task
+Date: Fri,  4 Dec 2026 05:22:13 +0000
+Message-ID: <20261204052213.239229-1-hang.zhengyang1010@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261120-scx-fix75-v1-0-254f782ff9b0@gmail.com>
+References: <20261120-scx-fix75-v1-0-254f782ff9b0@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -54,52 +117,13 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v8 0/2] selftests: net: veth: propagate check
- failures to exit status
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179636041564.834438.4365092761908559921.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 05:00:15 +0000
-References: <20261201071206.7311-1-emmaonana18@gmail.com>
-In-Reply-To: <20261201071206.7311-1-emmaonana18@gmail.com>
-To: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-Cc: tianyi@cloudflare.com, hangbin.liu@linux.dev, willemb@google.com,
- kuba@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, shuah@kernel.org,
- ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, skhan@linuxfoundation.org,
- kernel-team@cloudflare.com, tianyi.gao@linux.dev
 
-Hello:
+Hi Tejun, Andrea,
 
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+Gentle ping on this series. It still applies to sched_ext/for-next
+(05fb9c3599fa).
 
-On Tue,  1 Dec 2026 08:12:04 +0100 you wrote:
-> Four checks in tools/testing/selftests/net/veth.sh report failures
-> without setting ret, allowing the script to exit 0 even when a check
-> fails. Set ret=1 in chk_channels() and the three "bad setting"
-> negative tests identified by Tianyi during review of v2.
-> 
-> Patch 1 fixes the invalid TX channel test, which used nproc + 1
-> to determine an out-of-range value. However, nproc can be lower
-> than num_possible_cpus() when CPU affinity or cpusets restrict
-> a process, meaning the kernel may accept the requested queue count.
-> This could cause false failures on a correctly functioning
-> kernel once the propagation patch makes failures honest.
-> 
-> [...]
+Happy to resend or change the approach if you prefer.
 
-Here is the summary with links:
-  - [net-next,v8,1/2] selftests: net: veth: derive invalid-tx test value from kernel max
-    https://git.kernel.org/netdev/net-next/c/8c7c33b40c10
-  - [net-next,v8,2/2] selftests: net: veth: propagate check failures to exit status
-    https://git.kernel.org/netdev/net-next/c/912e6e578d91
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Thanks,
+Hang
