@@ -1,88 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405564;
-	b=WKCi2rSxJLxwjeZqxWruE8BzJrm+X/Ffix+tdpse96eeO0fnVUMNFM0Y4dAn22wEqR/F
-	 m08yCRV2uyzj3EIX6ji5cbIv6sYss1+q4de48ETGL3aCcyEc3ko2ucMpn8uCSWegTiO93
-	 iXVX0EXWVXrz9tLC0I8rs1Q63ARYCxG756oCYRxHQl7HovTGMX18EuI6FfKf1Vaz4Wt07
-	 qDBvTVqGi7JOE+7n1CFxT3xYWh8BPS9cuKV28+8fixheWF8Mn7w2A2y9mJZzsLi+gKOnr
-	 Dtcm3XNepz7YixC0+BHdq+h3fac3/0RnMRfW7AYHqPhqCVC9btH3qUlIESe+qM3YVcg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405564;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796405874;
+	b=Nke2mZ6VzNyxN6BrMPPvEA3zNZMvTkJbfVPjMt+WcW8RzA7KFAHdsLDGXhShP8yQics1
+	 laQHXU401PnzB5SAy1UIMGe5pHzznwiImTugwYmzsKXyrmNMwL3KQgfr2CzL4dOPeV0JO
+	 JJOEzq5qN+eKr9E0XPYF/DAAyy4oRztbDBuWjyKCZ/bZoIQObJdoh+RdYswPzb+b/HoQo
+	 GfALEbe2aLfUZqZyNy/VOzqUKf7TBU3IghOMCPQsZhebAlu27YGx4/WhqC/C355CYtN3q
+	 MRTF00ePml2C4eLW1pPTs0nyF92hO9fBya9mytPVKurm3rXwHyFg0khgVlHCXk7cvPQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405874;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=mxlWbZHIQO13peBZ+o7BLt/u3ldoW6AA7bIYAzMC95w=;
-	b=RxwhoOzQn8NHudP5TcyyfNDc3sDbwTfSJQRiGeuqCKuj2HACltLzJEKat0pCguY1GH+O
-	 Uhd62TCg1dDch3OORhQyumNtLYCLje3ssLRTMjC4b7/ZaDIGRGMM4QsuJKPXLLLBrxVEC
-	 tV94j3Fq7OrA8oY8D6LHCd/Xk69uJLWOLq+wu75HFIVbBCcBf1QRBGjkJbOLkLZ2KV5A9
-	 IicRc+I02kmhMZ2MzLnOaZWsXttBkrjpi3Y6jLOE8iaxhdEX/ucpR0DHA3bEtyUj7GQi3
-	 MLThnlM8S45fM6f85JTkkljPmNBv78zh74xdyXwiB347nyN+MpwGntEt24xrtqd7oKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lAwotwwb;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=3QXGc086xcmIWcd3tqFZv++RaGuJibjb1p/Zh6nCp6o=;
+	b=jGNWqVcZ5wmgXMKZnn5cc/R9uYdXWCh+se477l1vaox74aStOYBTp7VsYYh84yR3wcoC
+	 oht37hz6nwBqjeEj9J8X8vBW0oXxqCkhO4ePgsA4Jmth/kuN9Vpj6ZNn/1f//q8wEwaAc
+	 Bo2uoQmmjeN/Qcxh55kSMw+68X2xOLBsoqlckPBgewlJ9c9vYSP//SJepH3FU+nRUP1C+
+	 Xi+469Pn0CGE7RF6FTVlkGS53VS5SJjuH1PtPY6LV+QEjCTe/Dnpm1eZRYEpXTLzB/aiz
+	 sh1mprOc60OhH/Z4K4J128p9ddIW0QIK8tHus5W5U06Q+fqebiD7jM3pZO8uKQMmzbQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="KOBo/rz0";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B0C606A32F
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 17:32:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0B0C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 396FB606A32C
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 17:37:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 396FB606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lAwotwwb
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso661205a91.1
-        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 09:32:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KOBo/rz0
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb6860f867so65675e9.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 09:37:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796405872; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WGlwfagy47LQ13Hv49f1k/4/77f/HE5Tt4qo5i22KWmYr/5IvPlIrNfctQnMuN3Q51
+         ynVR/609VXAwmqjSZ/91MyQO1vCYSCycZx3t/BlXzyJ2J+TIQKApvNtVCgBQGrZhhxIx
+         O51rjyb09IyOZXumnMSOqSqJYOVkBv8ir1McABsS9AvixM5ADr8Zig9EcFrT3SDJLRXd
+         hPmn1wAz38Rxn9Bi5B+BqhLqipLlXbSXNUPW6XO1gqPQsCyKrZu+oY8DpjRxblD65f79
+         FifwvGjSq/lTrVqhMgs+dn/CfHZtQhQlj6L2HRzSCq1S0Cag/PmLnh+dDm9xw/HnBXhA
+         V0DA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=3QXGc086xcmIWcd3tqFZv++RaGuJibjb1p/Zh6nCp6o=;
+        fh=bBM3cD3Y9j+bqyCSy9h9M0reX4Hx+c4q9UvMJhSQkds=;
+        b=qmLvkpGtqx5IrsF8pRkxQpjjFloVLNKNcRxYoGcrWKK5kX+8ysgMN99DWer7tcOTOS
+         JWLfH3ezZ9ZeOcHsHbn6mlraCzAMFtw0pkDmokzKWBqH5LXjdD3sIuqQre11PYhuk1sU
+         xndaZbGBFlk54L5WC7bxN30sHAup2X6eE82muoMoS03B9NAciulurBUZM7K3Nsgi304r
+         CV6Z2XjO4/ZihAGFC0epHOgYdZf67ycn+S0qaYmooxOzJSfTwDgSt67JcXF0MvPpPPFy
+         qZslLCFG1SDb8XN+yxWMARIn336MrbB67DQflDb9VBopPHETSdfp4ObHe87zOS40WRRy
+         gRVQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796405563; x=1797010363; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mxlWbZHIQO13peBZ+o7BLt/u3ldoW6AA7bIYAzMC95w=;
-        b=lAwotwwbj6jo/s4oz7EtS4Sime0KJUhv/Q2+Ei7W+TK159WYzkXKrduiyIZHPtHkN/
-         6R2c0Ww5nbHvTGspRRrAiwdCres19PKNYbo6ScMkfA8ICrRvy0akFDzbDRChz2we6R+D
-         /03Vd8T45ainXNgoxDauPVPO2Hi0M00o4jGC5fMRsqgEoI/FjyAlvreI5DjQcAJTRbjD
-         kNqMMXNz0BirWQoVz+AolssYawzkLSMBEPWgeu44dVWaEsubaP4YkVP3mEVEJ4/LJRbV
-         zNB9TekN9JV8AFhzNCz2Bho7Axd9mLMkKjK2WjczN7XML2RAzCG1kyNyHqaJYLtUHz/I
-         rrQQ==
+        d=google.com; s=20260707; t=1796405872; x=1797010672; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3QXGc086xcmIWcd3tqFZv++RaGuJibjb1p/Zh6nCp6o=;
+        b=KOBo/rz025ybslZ6P2+L6xd9Qv1U2ba7Sqx2Il6v2fzEb5htz2mpdij8wV7qqXG0cn
+         fzaLUYzEF71/CRoyQAqzmpVhLs/Gy73cg28mv/WV1kPu3VYdjN5BXrwluBBHhBtcsLax
+         R9hA2HG7qNPBVx1npN3InhxnRMUihzNg3tso1NU5A+oMxmg2AQrPT06RG9evkWas0E6W
+         1N5a4jQyc0YkA+h91a13GjD7MXnlQYqj3jdG4oU8MZYbdzUQiaeyN6wEMZQsFfZNAjtQ
+         Uw8hQKFNTJE7HZVEJsemmpUnjbmztpbZT3YP7+vh9JvxY6YZrZzv/4OobvG2Tp/z/Nd0
+         cvLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796405563; x=1797010363;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796405872; x=1797010672;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mxlWbZHIQO13peBZ+o7BLt/u3ldoW6AA7bIYAzMC95w=;
-        b=FLP/3PCyVHxeHPqPv9gfNSeYhb/RP06xP66Kt60HAGyUcb5VWRPBH+Db1bC58or9fi
-         x/IogDcXqKtjH5ropcSDrX06o2bMuvSENh4a5zNxIuZejB/gtmuMsT6o7PKCt5YmEGDX
-         YK5lyPv3SjX2rOYLTf9iEkqiVEByT2QQwizAqsFFjpk60s5+QvFJfpvNXsQjhtf3MBuJ
-         TKwA1qKdoAQKLVYCtwxCh+mD4bVRv0iSVKXmZCPLVNBJBGw2xHNbVQVXdhr6gPNhv2AT
-         U5vn3774N7/Eh3kRxT2wspm00Zr7rtE410Hjd5/LVAYDFkLOTg1olJnwVWDZpY93E6Vc
-         TjVw==
-X-Forwarded-Encrypted: i=1; AL+hErFG1Qn86vHJzLLLtfA3FB2wV/BOdL8IIoVobty/UdTooK7iDtR9rH0v6KgXdN/Fx5iMfrRA5rQlrDp3bHQtR+c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2/PD3CDe2MRzFAEbAZv8iMxIwzGBVMkfsiTJ0xeE69aTrS1sp
-	STfLaYeAZ838rMzQLauFQFsEDeu4zKl7Sb3jlMf1AtsUtS8p7dw25Lfa
-X-Gm-Gg: AZFdTZcx2hzOtpE2mPtw6KT/kob9UcQbiAca7a4DP9OGOkP4uVTdc9dkjEE5rXWhqPZ
-	WFtL0E0FH1XoAdRKcXke/4eYn95/n4YDeW+rCejsCmKcV2fgWOLduFUpVmvIP5QywVhhze/S47h
-	Ug6CAqOuApitw6EPyX9s8D+EylvDeybNH51EoZXsTO57lH9liICcP5ChPNc/gQznUvmG8JQ9NVg
-	YcssNCZz0rf67dOY5gSeHxYhN+9t76355p/C7uWKiSp/HNo3yFD0LjhsnbfHzJ8G6zZNWm+gqE7
-	oOq7gE6YjSIyxpvFiykX7oADwpLH6vbtNpeN1r903095cLs7uGmBqhau0Kh0LqBRkahy0cWYIaH
-	xHMcc3fXE+WAihudMFgA2HW2EyZvuEsl7F+C5JCXhIWZnhbqPxAeYjvYi9qVksFCr7MbQ4gCp9W
-	0/b0dL08KOVpKvzaF7p1lCciuTb7JXBg6HTfDnq2F7SCUb+WMZyQageCb+2lgwK1mQ8A2ewafRq
-	PAKxZBr1ZjXQbXfzPFGjyEsb7/6HlbNcqe73QYB9zn/ZW+4FOJVd1DHf3AZNiqG5dFvvU4ENrnk
-	KOYEGLogqdicDXYMimi4sB9OLvgs9MgueukWZw==
-X-Received: by 2002:a17:90b:58c5:b0:3b1:7329:a127 with SMTP id 98e67ed59e1d1-3b5e05d66ffmr2194864a91.20.1796405562801;
-        Fri, 04 Dec 2026 09:32:42 -0800 (PST)
-Received: from [192.168.18.15] ([118.150.29.205])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc732b1sm4993686a91.16.2026.12.04.09.32.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 09:32:42 -0800 (PST)
-From: Kurt Lin <lylin1023@gmail.com>
-Date: Sat, 05 Dec 2026 01:32:00 +0800
-Subject: [PATCH 4/4] selftests/mm: fix and enable the multiple cgroups
- hugetlb tests
+        bh=3QXGc086xcmIWcd3tqFZv++RaGuJibjb1p/Zh6nCp6o=;
+        b=JylOqudFVBNwtsX47YLXraU4iu6TsXdRmDtsDD4B3VQKhX3/VjpZGh3vVNcN0xQkyT
+         tyuqcYdmDlQeqIq62w7gngycxbmyQMjdqNHxa4TD0zzsIM2pQUrQgjG7xxux3L7hUik6
+         CeGPbKtv1R1SbMNkuza4L17n3jsTF72pl/HwiR67PdBwjveuYa/q1pa30tz7kbaRGAV3
+         x9hPFfqTjDe71Pexz/dHTGs/FnJO3R+3Nm27qyiNRe+voPEBGMu0EOR7yjSFc7K2OPPl
+         TO9s50ip6/5Gv7uKOorg8x6YNSd+4QsIaRZ3DwiHAgMlqkzibTdN/GB6pMGDYQeIURFw
+         ojNQ==
+X-Forwarded-Encrypted: i=1; AL+hErF/axRyjlw6i7GOvWSwo3xRyWDceDXd4y0dI3m6MYYyscCxV97m0iFbYoVEIYU5BPPiYOuoYpPDjTuM5eFMLVQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9jOMnqNXwL0RWvQI7jevj8C8/KhhxMw9cDO2gQsFh99IYSiAVg
+	RtAly7SWaX9o9vcSdKmOYGpPeH3/CC575D0z+15y2G182b8fPrNfafPOH0sZZ3Ak06kY48Iv5bk
+	SslDU0deJ6pKI8wDY2ATVIPmT+G9BKrKxeNvGoQWa
+X-Gm-Gg: AZFdTZe00yxWXcf3AJ3nzvuE5mJ1Pmf7qR4eD/Bb6gPDCV4u4ZV4L2h1pe3I5Ngpt5t
+	MBxBgvuraGSTi/qodCq4SoatYRMSW7T8zdscetWMGvgo0gItEQNpfCotk8/lYi8QEYMq/gbQ/S1
+	oKr0T1Ejsob/r9n3CzqAhLGAeO35VBaK1ItP9A09iyNhOiq1YjRXgkBApk5qusv6HS1TdBKUwf2
+	jvOyzG6EHhyhfSgTP34ir+21pm+2yFSwBcYFfj1d9gRDnzGBDLlKiQBSc3yHPnhgpeAlrtdjCjI
+	ipFfC5xhb6Pf0QDXi4EdFeBvg+rqbre3MMwVpLlS6rPsCTZY4i/U4vmEoWs+ksvxzDdoEZg758m
+	2M6ei0wwzOzIw+w16PMS32O9BA2rJq5CWHfAsmA5EDguFk6pdRNXXLwlU6eEUaVhDMDcdNw==
+X-Received: by 2002:a05:600c:214e:b0:4a1:eb02:37c with SMTP id
+ 5b1f17b1804b1-4bbf1093384mr36425e9.6.1796405871973; Fri, 04 Dec 2026 09:37:51
+ -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -92,184 +104,207 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-hugetlb-charge-multi-cgroup-v1-4-e88105afc12a@gmail.com>
-References: <20261205-hugetlb-charge-multi-cgroup-v1-0-e88105afc12a@gmail.com>
-In-Reply-To: <20261205-hugetlb-charge-multi-cgroup-v1-0-e88105afc12a@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Shuah Khan <shuah@kernel.org>, Mina Almasry <almasrymina@google.com>, 
- Sayali Patil <sayalip@linux.ibm.com>, Zi Yan <ziy@nvidia.com>, 
- Song Hu <husong@kylinos.cn>, linux-mm@kvack.org, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Li Wang <li.wang@linux.dev>, Kurt Lin <lylin1023@gmail.com>
-X-Mailer: b4 0.14.3
+References: <20261201-feat-udmabuf-huge-pfnmap-v3-0-144cc7a48f09@linux.dev> <20261201-feat-udmabuf-huge-pfnmap-v3-2-144cc7a48f09@linux.dev>
+In-Reply-To: <20261201-feat-udmabuf-huge-pfnmap-v3-2-144cc7a48f09@linux.dev>
+From: "T.J. Mercier" <tjmercier@google.com>
+Date: Fri, 4 Dec 2026 09:37:40 -0800
+X-Gm-Features: Aa3M54rW6Wkj9awabJLrJNoWuV0idq6c3P_N2gvv_WQk9gXGHdkFaQZotn0RGos
+Message-ID: <CABdmKX1wU79BVY8+YUYY2rJMwitxUzqtnLLdGzT0MNWSk33_dw@mail.gmail.com>
+Subject: Re: [PATCH v3 2/3] udmabuf: map huge page backed ranges with PMDs
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Philipp Stanner <phasta@kernel.org>, Gerd Hoffmann <kraxel@redhat.com>, 
+	Vivek Kasireddy <vivek.kasireddy@intel.com>, Shuah Khan <shuah@kernel.org>, 
+	=?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+	Philip Yang <Philip.Yang@amd.com>, linux-media@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	Natalie Vock <nat@pixelcluster.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-run_multiple_cgroup_test() has never worked:
+On Tue, Dec 1, 2026 at 9:16=E2=80=AFAM Qiliang Yuan <qiliang.yuan@linux.dev=
+> wrote:
+>
+> QEMU and crosvm hand guest memory to the host renderer and display as
+> udmabufs for virtio-gpu blob resources. The guest memory is a memfd that
+> is often backed by 2 MiB huge pages, and the host process mmap()s the
+> dma-buf to access it with the CPU.
+>
+> udmabuf maps every page with its own PTE: the first fault inserts a PFN
+> for each 4 KiB page of the whole VMA. Mapping and touching 4 GiB this way
+> takes over 200 ms and a million PTEs, although the memory behind it is
+> 2048 huge pages.
+>
+> Add a ->huge_fault() handler that maps a PMD-sized range with one PMD whe=
+n
+> it is backed by an aligned run of contiguous PFNs, and falls back to PTEs
+> otherwise. Limit the pre-mapping on a fault to the PMD-sized range of the
+> fault, so that it stays within one page table and never covers a range th=
+at
+> is mapped with a PMD. Buffers backed by 4 KiB pages now take a fault for
+> each PMD-sized range rather than one for the whole VMA, about 1.5 us each=
+,
+> or under 1 ms per GiB. The THP settings in sysfs don't apply to VM_PFNMAP
+> mappings, so only MADV_NOHUGEPAGE and PR_SET_THP_DISABLE stop the PMD
+> mappings.
+>
+> This depends on the series "mm: fix races between huge and non-huge
+> faults in PFN mappings", which keeps a PTE fault that races with a PMD
+> fault on the same range, after THP was disabled, from hitting a
+> VM_BUG_ON or failing with VM_FAULT_OOM.
+>
+> Mapping a udmabuf over a memfd filled with data and reading a byte of
+> each 4 KiB page through the mapping, base and patched kernels alternating
+> over 6 rounds of 5 runs (7 runs for shmem 4K), median of the per-round
+> medians and range in parentheses; nothp marks a task with
+> PR_SET_THP_DISABLE set:
+>
+>   backing         size         before (ms)         after (ms)   change
+>   hugetlb         256M    12.7 (12.6-13.9)      0.9 (0.9-0.9)     -93%
+>   hugetlb           1G    50.5 (50.5-50.9)      3.7 (3.6-3.7)     -93%
+>   hugetlb           4G       201 (201-202)   13.8 (13.5-13.9)     -93%
+>   hugetlb           8G       402 (402-403)   26.8 (26.3-27.0)     -93%
+>   shmem THP         1G    50.6 (50.6-50.8)      3.7 (3.6-3.7)     -93%
+>   shmem THP         4G       201 (199-203)   13.7 (13.3-13.8)     -93%
+>   shmem 4K          1G    50.5 (50.0-50.6)   51.4 (51.2-52.1)      +2%
+>   shmem 4K nothp    1G    50.5 (50.2-50.7)   51.4 (51.1-51.5)      +2%
+>   shmem 4K          4G       202 (201-202)      204 (204-205)      +1%
+>
+> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+> ---
+>  drivers/dma-buf/udmabuf.c | 73 +++++++++++++++++++++++++++++++++++++++++=
+++----
+>  1 file changed, 68 insertions(+), 5 deletions(-)
+>
+> diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
+> index 018937435356e..dd98d5a1b69fc 100644
+> --- a/drivers/dma-buf/udmabuf.c
+> +++ b/drivers/dma-buf/udmabuf.c
+> @@ -44,12 +44,67 @@ struct udmabuf {
+>         struct miscdevice *device;
+>  };
+>
+> +#ifdef CONFIG_ARCH_SUPPORTS_HUGE_PFNMAP
 
- - Its sizes and limits are page counts, but unlike run_test() it never
-   converts them to bytes, so all reservations fail.
- - Its checks compare page counts with differences in bytes.
- - Its local declarations, split over two lines, became
-   "local x= /path", which aborts the script under set -e.
- - It calls cleanup_hugetlb_memory() without a cgroup, so the cleanup
-   waits for nothing.
+I think you can switch both guards to CONFIG_ARCH_SUPPORTS_PMD_PFNMAP
+and drop the if (!IS_ENABLED(CONFIG_ARCH_SUPPORTS_PMD_PFNMAP)) below.
+(That's also what the DRM helper does in drm_gem_shmem_helper.c.)
 
-Fix all four and stop skipping the test. Each cgroup is now charged
-exactly 3 and 5 huge pages, and the write in the second cgroup leaves
-the usage of the first one unchanged.
+> +/*
+> + * Return whether the PMD-sized range of @vma at @addr is backed by one =
+aligned
+> + * run of contiguous PFNs, which can then be mapped with a single PMD.
+> + */
+> +static bool udmabuf_pmd_mappable(struct vm_area_struct *vma, unsigned lo=
+ng addr,
+> +                                unsigned long *pfn)
+> +{
+> +       struct udmabuf *ubuf =3D vma->vm_private_data;
+> +       const pgoff_t nr =3D PMD_SIZE >> PAGE_SHIFT;
+> +       unsigned long first;
+> +       pgoff_t pgoff, i;
+> +
+> +       if (!IS_ENABLED(CONFIG_ARCH_SUPPORTS_PMD_PFNMAP))
+> +               return false;
+> +
+> +       if (!IS_ALIGNED(addr, PMD_SIZE) || addr < vma->vm_start ||
+> +           vma->vm_end - addr < PMD_SIZE)
+> +               return false;
+> +
+> +       pgoff =3D vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT);
 
-Fixes: 29750f71a9b4 ("hugetlb_cgroup: add hugetlb_cgroup reservation tests")
-Fixes: 404c04e010da ("selftests/mm: fix hugetlb pathname construction in charge_reserved_hugetlb.sh")
-Signed-off-by: Kurt Lin <lylin1023@gmail.com>
----
- .../selftests/mm/charge_reserved_hugetlb.sh        | 59 +++++++++-------------
- 1 file changed, 25 insertions(+), 34 deletions(-)
+You can use linear_page_index(vma, addr) here and below in udmabuf_vm_fault=
+().
 
-diff --git a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-index e43b7bc1ad1b..ca84c353e28f 100755
---- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-+++ b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-@@ -283,14 +283,16 @@ function write_hugetlbfs_and_get_usage() {
- 
- function cleanup_hugetlb_memory() {
-   set +e
--  local cgroup="$1"
-+  local cgroup
-   if [[ "$(pgrep -f write_to_hugetlbfs)" != "" ]]; then
-     echo killing write_to_hugetlbfs
-     killall -2 write_to_hugetlbfs
-     while pgrep -f write_to_hugetlbfs > /dev/null; do
-       sleep 0.1
-     done
--    wait_for_hugetlb_memory_to_get_depleted $cgroup
-+    for cgroup in "$@"; do
-+      wait_for_hugetlb_memory_to_get_depleted $cgroup
-+    done
-   fi
-   set -e
- 
-@@ -345,17 +347,17 @@ function run_test() {
- }
- 
- function run_multiple_cgroup_test() {
--  local size1="$1"
-+  local size1=$(($1 * ${MB} * 1024 * 1024))
-   local populate1="$2"
-   local write1="$3"
--  local cgroup_limit1="$4"
--  local reservation_limit1="$5"
-+  local cgroup_limit1=$(($4 * ${MB} * 1024 * 1024))
-+  local reservation_limit1=$(($5 * ${MB} * 1024 * 1024))
- 
--  local size2="$6"
-+  local size2=$(($6 * ${MB} * 1024 * 1024))
-   local populate2="$7"
-   local write2="$8"
--  local cgroup_limit2="$9"
--  local reservation_limit2="${10}"
-+  local cgroup_limit2=$(($9 * ${MB} * 1024 * 1024))
-+  local reservation_limit2=$((${10} * ${MB} * 1024 * 1024))
- 
-   local nr_hugepages="${11}"
-   local method="${12}"
-@@ -392,14 +394,12 @@ function run_multiple_cgroup_test() {
-   reservation_failed1=$reservation_failed
-   oom_killed1=$oom_killed
- 
--  local cgroup1_hugetlb_usage=\
--	  $cgroup_path/hugetlb_cgroup_test1/hugetlb.${MB_DISPLAY}${UNIT}.$fault_usage_file
--  local cgroup1_reservation_usage=\
--	  $cgroup_path/hugetlb_cgroup_test1/hugetlb.${MB_DISPLAY}${UNIT}.$reservation_usage_file
--  local cgroup2_hugetlb_usage=\
--	  $cgroup_path/hugetlb_cgroup_test2/hugetlb.${MB_DISPLAY}${UNIT}.$fault_usage_file
--  local cgroup2_reservation_usage=\
--	  $cgroup_path/hugetlb_cgroup_test2/hugetlb.${MB_DISPLAY}${UNIT}.$reservation_usage_file
-+  local prefix1=$cgroup_path/hugetlb_cgroup_test1/hugetlb.${MB_DISPLAY}${UNIT}
-+  local prefix2=$cgroup_path/hugetlb_cgroup_test2/hugetlb.${MB_DISPLAY}${UNIT}
-+  local cgroup1_hugetlb_usage=$prefix1.$fault_usage_file
-+  local cgroup1_reservation_usage=$prefix1.$reservation_usage_file
-+  local cgroup2_hugetlb_usage=$prefix2.$fault_usage_file
-+  local cgroup2_reservation_usage=$prefix2.$reservation_usage_file
- 
-   local usage_before_second_write=$(cat $cgroup1_hugetlb_usage)
-   local reservation_usage_before_second_write=$(cat $cgroup1_reservation_usage)
-@@ -418,7 +418,7 @@ function run_multiple_cgroup_test() {
-   expect_equal "$reservation_usage_before_second_write" \
-     "$(cat $cgroup1_reservation_usage)" "Reservation usage changed."
- 
--  cleanup_hugetlb_memory
-+  cleanup_hugetlb_memory "hugetlb_cgroup_test1" "hugetlb_cgroup_test2"
- 
-   local final_hugetlb=$(cat $cgroup1_hugetlb_usage)
-   local final_reservation=$(cat $cgroup1_reservation_usage)
-@@ -524,15 +524,6 @@ for populate in "" "-o"; do
- 
-         cleanup
- 
--        # The "multiple cgroups" scenario (run_multiple_cgroup_test) is
--        # multiply broken and has never run in CI: a backslash
--        # line-continuation breaks its local declarations, it passes
--        # reservation sizes in bytes rather than pages (unlike
--        # run_test), and its assertions compare page counts to byte
--        # values. Skip it until properly rewritten; the two scenarios
--        # above are restored by this change.
--        continue
--
-         echo
-         echo
-         echo
-@@ -564,10 +555,10 @@ for populate in "" "-o"; do
-         echo Memory charged to reservation2=$reserved_difference2
- 
-         if [[ "$reserve" != "-n" ]] || [[ "$populate" == "-o" ]]; then
--          expect_equal "3" "$reserved_difference1" \
-+          expect_equal "$((3 * $MB * 1024 * 1024))" "$reserved_difference1" \
-             "Incorrect reservations charged to cgroup 1."
- 
--          expect_equal "5" "$reserved_difference2" \
-+          expect_equal "$((5 * $MB * 1024 * 1024))" "$reserved_difference2" \
-             "Incorrect reservation charged to cgroup 2."
- 
-         else
-@@ -579,10 +570,10 @@ for populate in "" "-o"; do
-         fi
- 
-         if [[ "$populate" == "-o" ]]; then
--          expect_equal "3" "$hugetlb_difference1" \
-+          expect_equal "$((3 * $MB * 1024 * 1024))" "$hugetlb_difference1" \
-             "Incorrect hugetlb charged to cgroup 1."
- 
--          expect_equal "5" "$hugetlb_difference2" \
-+          expect_equal "$((5 * $MB * 1024 * 1024))" "$hugetlb_difference2" \
-             "Incorrect hugetlb charged to cgroup 2."
- 
-         else
-@@ -609,16 +600,16 @@ for populate in "" "-o"; do
-         echo Memory charged to hugtlb2=$hugetlb_difference2
-         echo Memory charged to reservation2=$reserved_difference2
- 
--        expect_equal "3" "$hugetlb_difference1" \
-+        expect_equal "$((3 * $MB * 1024 * 1024))" "$hugetlb_difference1" \
-           "Incorrect hugetlb charged to cgroup 1."
- 
--        expect_equal "3" "$reserved_difference1" \
-+        expect_equal "$((3 * $MB * 1024 * 1024))" "$reserved_difference1" \
-           "Incorrect reservation charged to cgroup 1."
- 
--        expect_equal "5" "$hugetlb_difference2" \
-+        expect_equal "$((5 * $MB * 1024 * 1024))" "$hugetlb_difference2" \
-           "Incorrect hugetlb charged to cgroup 2."
- 
--        expect_equal "5" "$reserved_difference2" \
-+        expect_equal "$((5 * $MB * 1024 * 1024))" "$reserved_difference2" \
-           "Incorrected reservation charged to cgroup 2."
-         echo 'PASS'
- 
+> +       if (pgoff >=3D ubuf->pagecount || ubuf->pagecount - pgoff < nr)
+> +               return false;
+> +
+> +       first =3D page_to_pfn(ubuf->pages[pgoff]);
+> +       if (!IS_ALIGNED(first, nr))
+> +               return false;
+> +
+> +       for (i =3D 1; i < nr; i++) {
+> +               if (page_to_pfn(ubuf->pages[pgoff + i]) !=3D first + i)
+> +                       return false;
+> +       }
+> +
+> +       *pfn =3D first;
+> +       return true;
+> +}
+> +
+> +/*
+> + * The THP settings in /sys/kernel/mm/transparent_hugepage/ don't apply =
+to
+> + * VM_PFNMAP mappings, so this is called even when THP is set to "never"=
+.
+> + * Only MADV_NOHUGEPAGE or PR_SET_THP_DISABLE keep it from being called.
+> + */
+> +static vm_fault_t udmabuf_vm_huge_fault(struct vm_fault *vmf,
+> +                                       unsigned int order)
+> +{
+> +       unsigned long pfn;
+> +
+> +       if (order !=3D PMD_ORDER ||
+> +           !udmabuf_pmd_mappable(vmf->vma, vmf->address & PMD_MASK, &pfn=
+))
+> +               return VM_FAULT_FALLBACK;
+> +
+> +       return vmf_insert_pfn_pmd(vmf, pfn, vmf->flags & FAULT_FLAG_WRITE=
+);
+> +}
+> +#endif
+> +
+>  static vm_fault_t udmabuf_vm_fault(struct vm_fault *vmf)
+>  {
+>         struct vm_area_struct *vma =3D vmf->vma;
+>         struct udmabuf *ubuf =3D vma->vm_private_data;
+>         pgoff_t pgoff =3D vmf->pgoff;
+> -       unsigned long addr, pfn;
+> +       unsigned long addr, end, pfn;
+>         vm_fault_t ret;
+>
+>         if (pgoff >=3D ubuf->pagecount)
+> @@ -61,11 +116,16 @@ static vm_fault_t udmabuf_vm_fault(struct vm_fault *=
+vmf)
+>         if (ret & VM_FAULT_ERROR)
+>                 return ret;
+>
+> -       /* pre fault */
+> -       pgoff =3D vma->vm_pgoff;
+> -       addr =3D vma->vm_start;
+> +       /*
+> +        * Pre-fault the rest of the PMD-sized range of the fault. Stayin=
+g
+> +        * within its page table keeps the walk off the ranges that
+> +        * udmabuf_vm_huge_fault() maps with a PMD.
+> +        */
+> +       addr =3D max(vma->vm_start, vmf->address & PMD_MASK);
+> +       end =3D pmd_addr_end(vmf->address, vma->vm_end);
+> +       pgoff =3D vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT);
 
--- 
-2.56.1
+I saw your reply to sashiko. Kind of too bad we can't use
+pte_table_clamped_end(vmf->address, vma->vm_end) (commit 169169e26ab4)
+here yet since drm-misc-next is based on 7.4-rc2 and doesn't have it
+yet. I guess we have to wait on Lorenzo's series anyway.
 
+> -       for (; addr < vma->vm_end; pgoff++, addr +=3D PAGE_SIZE) {
+> +       for (; addr < end; pgoff++, addr +=3D PAGE_SIZE) {
+>                 if (addr =3D=3D vmf->address)
+>                         continue;
+>
+> @@ -89,6 +149,9 @@ static vm_fault_t udmabuf_vm_fault(struct vm_fault *vm=
+f)
+>
+>  static const struct vm_operations_struct udmabuf_vm_ops =3D {
+>         .fault =3D udmabuf_vm_fault,
+> +#ifdef CONFIG_ARCH_SUPPORTS_HUGE_PFNMAP
+> +       .huge_fault =3D udmabuf_vm_huge_fault,
+> +#endif
+>  };
+>
+>  static int mmap_udmabuf(struct dma_buf *buf, struct vm_area_struct *vma)
+>
+> --
+> 2.43.0
+>
