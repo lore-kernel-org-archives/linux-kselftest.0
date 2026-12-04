@@ -1,112 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796361743;
-	b=H+pyiXYiElrsbwqWsKSlYFK5WUTDAZoLvOC8bbwdLE1UfI3hSgOywXNhh3U9EwOehWtP
-	 snkokT6er7VFVFeOFdRIP17VAze7N1ExkL3tH7JxIPsAdWX7/RxXIBXAJITV49NydhiyR
-	 QBOJ26ZyGt5VTmebUL0Zkeunk1BnVUF2CmYedQujj4X/uT5ZsLyxBzubotdWzWCFDXsKn
-	 yPQZkinnjZSQWvZQPsAmCrXZXuF1usplrB/OtM9yHd3rpF1A+6WOJ5e2dDZp5Hp14P8xi
-	 9QnWTW5B5TCsMS9URRnsxvujW6b9Li8Lspfj8RZGdc/iZyo9jAsB1bJ5sPprDzqV1TA==
+	t=1796362899;
+	b=IkM0t4HqElKHK3ws1rZdfexXdQ5XPSfD/+KCEKHr2rYXnxLXoTTdsBmLQZGGFG6FtKTw
+	 sEySo6qQT+o7c0Lnw58nIWjkvtUIK5D0HT8ji7994gwLxNw3S6gAsGKwJrDt2cJ8zUhIU
+	 3T5bDLdyBal2Pcyr7/ftSyusv028IG85R8sMzVOhAZ013He/Z+e8yHTJDTV7L3Qo9/BrH
+	 JpSHOcJFUWtw2GztbfvEMU8QJ5m7Lz+c0CM7auWV6K8Iv8JWs9zOxNqcE/RZoyryRJX9R
+	 oqVHij4tjjob+sH2qq4OlAi3TGHStd99P+6+KTuOSerMqQ25V8fqYbqlVkzKCE/Xqvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796361743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796362899;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
-	b=GGj1THVmnXctsWsyuM/ezMzgtNi6ZMk/NQypjeX/LW/EEYGSytLiC5nqDYGU2BtCXSTT
-	 oXfI7OUcH93nyIbMYCIV1bpOQ64d/O5x9SyaZBqh9AFy+3lPLIygRTS44wzAZSSBTRPms
-	 zU7HDJjj6n6I7azs0UKIAtmKhcHe49eOvvsu5BubEff2h30StTOYXdmHu+wtMpeVSO2fz
-	 tURw9k9mG468eiUkXbdRex/9YEa/Xn3qaVSsHvp+mM3aim+nrZ8ie80W1XjbeaSLlhlMa
-	 AIv7Q3N+5TtBh7RvPBsevHB0vHJHmZx6M4BGjpm6rMg96edhvXM39ZdQZM2pJw02FTA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=7QE3PI7ldvblkBeQtqOOXltFfhnUn6Vc4WKsYN0oEQc=;
+	b=Z8l5gE51ouxxsxO/bcjOTPFFtSKfu3C6mQP+M0bPfp6utD3s7Zri1luzSYVAnERumbYD
+	 8yfXvjMmvV3GF91CE7+HEZNzuwNvfAc46jj3Iul3TgtF1Ew6c0ucNeQSTo4FM4jiS44En
+	 0s4hsyLDjIT6vbw3nVNYhZU1Hdetrd4tKAF6mxhnYGJgWYU+NSrkdHTKGkfWjfU6nyFTq
+	 AG2xhtVmLKN+xavXCv3hXk09+je5LXjnA3Q9Qwg3RuSvbqv2l05LbYgKaPquP88BOVuZf
+	 0sFQnrQxdPL0FJ9SqjqdEaYftDnmic+1Xa5sBf8D20OPLAAqeKQL4IqOT0jSwWqsjgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYGwd3bo;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tavip.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eYaj8wZ6;
+	arc=none smtp.remote-ip=209.85.215.198
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2692F606A32D
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 05:22:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2692F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CB88606A69B
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 05:41:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CB88606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tavip.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYGwd3bo
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386c71feeeaso672271eec.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 21:22:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eYaj8wZ6
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd3b9e70f88so783279a12.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 21:41:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796361742; x=1796966542; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
-        b=eYGwd3boeEX1HJfWBr19M+AsrIpYnaj2GENKJP4a/iX6OK/PyZgP3J8p5KDwOWKDAH
-         B0HV/Ju9g2O5tNTw4lz5e2ox7FOASn7y7OLbj1ZwLBssQiNiRVZwHriYLmJgAwKuNLTy
-         c7FTQfKapmbiMv42XlPMIvrWASQMAIzgp4rcgq/IS11kdBnkxapITuy8gGXRq+UKIRQU
-         2AoxRCtLWKW2tcoIsRKSI6DgqhWTPOfwIUGvvWj9kmZxdZ398BAUcvSnZN6km9w7au5K
-         VC/1ccpRqkjVO4ojolWELCj+e9W7xXwoWMQvrs1crHuaw68mFEVzvMdYlwKDpGij2KTs
-         F94w==
+        d=google.com; s=20260707; t=1796362897; x=1796967697; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7QE3PI7ldvblkBeQtqOOXltFfhnUn6Vc4WKsYN0oEQc=;
+        b=eYaj8wZ62f47rN9IqptUwFmdW+oynicp8NwHKhrs2jPoVZn11FnBbVeoKEHI30u3NM
+         etFvPE/JUXo9/NIn5mRsTR3s48h9T+13imlN1seNgdVbMk1nIxjk+Rv4Cdh27BuX3fsP
+         wlqOq3L078acGrXiqXwHc44WRkoUPAss4TLvZ/jj5ncYIl6oK6ErNPYSVBPg0xgUAy68
+         ztER7FwhhTZEbWOYirxDcdcJ1aq1Pxzkr5E7C9kPNZkxz20UU2hjBNyaFUxp21MDXsSw
+         9kFw+M0Vf5fShnjtmakxUH5BjkbB5JrksDYY4M+tBYVPQBO1+3oWtBMJ2yKvt5Idm7aS
+         VnXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796361742; x=1796966542;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0CO3Dl5sxcbiotHx5J6NO8fht7tRlrlo48L/GubLwgw=;
-        b=tmA+3eTZnvmYai+pYul5+Uc1r4SPHpWdSVg9gqSl4oA2HckB8IHPBoaeLVyTjXbYDI
-         bzfh1b+sEnlarhOcnLw/llMOBeLPHy6Hd/oolquwkkNI2+gWU7pgx6HawrAmJe/rltHA
-         KaTIz5QrJV1/Qv2LJC0NJrW4TzaaGVoJ5W+Xtpn6oL654wBlhbDBQHVFB4ewD6EUrzSj
-         n0yYNM4cxwUivi244h1vcfzEXiRFv7Usq8k5VrUjziK8iipqzjNhp9ANWZKLJ/ECaTT3
-         JeDFlJCdVppVlRSmxcCUyYTHAo2iTssrBgedlFAporRv5YiZKjHY1sX5uJLK0P9kq2SH
-         RXNA==
-X-Forwarded-Encrypted: i=1; AL+hErG1DBn1ZoobXS7kZENyiN9QA/nwrWcXuMw0iV7Cxds2JeX00q2F8tbVnV6afp8HgZ99VvtXOg1BrgoVx8j+qWQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/4L0Sd15vfyyInO91vhjxf0x9RQMvs7+mp/fEn+7yWTaUdAZC2
-	rpjQx12qMmHYsLhEoVdyX+n3bIEB2XES7YHLcNBMSr2WUgFVx91oifVG
-X-Gm-Gg: AZFdTZdcdteJQXUB9y99X9ntOEL4XRj+7CELRu6Gsk+pcQhARK1q8CFkfIXYvUdC7S4
-	e87gb8mIsANNUy5TYhlFloUas0uiviZAiXBzCVxu75JD9DlxZLkLmv4ihfZ8oQ/xFzN7anNGLxx
-	69v1STUdHLLm22wHRAqeeIrICmdsQJRxq7bwgRf1L2xoyNkcVg3oc6RxaI1NV7E1ot78NcIzfHj
-	M5BihJ6vVL+86O5Wg2r39TH5Utd10+HPIuL79+9DjcMZabH9QAHNKomNif5Rjiu6mFyet8tU5/v
-	UenIWa0JKbnJIdS/P9VBLCJ72FennRnK8HHsZagGl0h5ky+YSTdOneQxoCr9aY0+dn7Z/h3Lobd
-	Eg+LgVoEazC5/MEcklyWuhsw+V1RMni3aUGK8ZGSQilEgssiD1eicrtXk8aATSo0Fhpf2NPBiS6
-	gdNDssXi4awoz8N7qPZOLvOqZb93rMbqOqd0LcC2G790TQt9iYZvOAKLd1YlxhOVOEOvZlqh95I
-	BEaGIFVN1BITBoLtMOssuRjkR/m8tT1z6OUWl+5YY3bh8qzwMuUfpXQxq3qKxkeyLpmbxGdaRc8
-	3SYOQlj8y/ebae65QPGM61d10U3cSyrZd9oGwUAoCyqHibWqxvFCFc+XNH6rYpyoiw==
-X-Received: by 2002:a05:7300:339c:b0:36c:a154:db1d with SMTP id 5a478bee46e88-3875201916dmr1150953eec.4.1796361741997;
-        Thu, 03 Dec 2026 21:22:21 -0800 (PST)
-Received: from 6610b1a2ef46 ([203.116.140.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm3933330eec.0.2026.12.03.21.22.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 21:22:21 -0800 (PST)
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-To: Tejun Heo <tj@kernel.org>,
-	Andrea Righi <arighi@nvidia.com>
-Cc: David Vernet <void@manifault.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Kuba Piecuch <jpiecuch@google.com>,
-	Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>,
-	Hui Su <sh_def@163.com>,
-	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH sched_ext/for-7.5 0/2] sched_ext: idle: Don't stack a sync wakee behind a higher-class task
-Date: Fri,  4 Dec 2026 05:22:13 +0000
-Message-ID: <20261204052213.239229-1-hang.zhengyang1010@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261120-scx-fix75-v1-0-254f782ff9b0@gmail.com>
-References: <20261120-scx-fix75-v1-0-254f782ff9b0@gmail.com>
+        d=1e100.net; s=20260707; t=1796362897; x=1796967697;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7QE3PI7ldvblkBeQtqOOXltFfhnUn6Vc4WKsYN0oEQc=;
+        b=QPBqLW05J7cKBRNow2zIBnGIXF1cO7Dhnn+oz23zhmhvKq4+zqIZmspEStdzSWuGou
+         nOIMGFkIcDoFNyh3/ov8ccG6/yRM4eFr/11Xli2VQpT+f92PDlIUKGJ/4k8Y+8QPs+6z
+         LdhHwXgJzyibet1ZZiH9ph/oKHdyHLKD4fCqNzcPx+bKyAYMbT+8/8QjM2opHPeZ/4f/
+         wd54q8coXu1jsGrAQAvm2HwHUbt6bje+8gKsb8OmRnbv1JunOI7Qem2GEAb2QftKyFL5
+         SZY8oDqtkohzz3I0L0hEd6fPgr5doC2sD57Hpulzf+36IhL9ZXK6HKdyNiL/8WmbYO2Q
+         ZQSQ==
+X-Forwarded-Encrypted: i=1; AL+hErHuJIs33tpHj80ssEpNtPkviOP7/N1+gWgyZB0snIXWb0zK29pnpohbaUIEGBtoE3LDT1VzW8R1Yf0zkP84dk4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9u8+ZhD6CZdFbFXUshcMB0CKMG3Dvt+BXhCeMx69aAnEfeeXdx
+	QVN4jDyCmukBTaoJJzvlhaP93FCBNRGUDxadV9cNBulQc55JF/IyW6bm2kbK9f+aQ3o0WCqNP1b
+	lMA==
+X-Received: from pgfd20-n2.prod.google.com ([2002:a05:6a02:6554:20b0:cd8:c4be:4fc3])
+ (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:6a1b:b0:3fa:f23f:a1d2
+ with SMTP id adf61e73a8af0-41562128a55mr1119178637.37.1796362896501; Thu, 03
+ Dec 2026 21:41:36 -0800 (PST)
+Date: Fri,  4 Dec 2026 05:41:05 +0000
+In-Reply-To: <20261204054107.96092-1-tavip@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -115,15 +78,65 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261204054107.96092-1-tavip@google.com>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261204054107.96092-2-tavip@google.com>
+Subject: [PATCH net 1/3] tcp: avoid spurious leftover copy in tcp_zerocopy_receive()
+From: Octavian Purdila <tavip@google.com>
+To: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>
+Cc: Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	Simon Horman <horms@kernel.org>, Arjun Roy <arjunroy@google.com>, 
+	Soheil Hassas Yeganeh <soheil@google.com>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Octavian Purdila <tavip@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Tejun, Andrea,
+In tcp_zerocopy_receive(), zc->recv_skip_hint tracks the remaining unread
+bytes in the current skb while mapping pages into the user VMA. When the
+mapping loop finishes because length reached zc->length while at least
+PAGE_SIZE bytes remain in the current skb, zc->recv_skip_hint still holds
+those remaining bytes rather than an unmappable skip length.
 
-Gentle ping on this series. It still applies to sched_ext/for-next
-(05fb9c3599fa).
+Because tcp_zc_handle_leftover() runs before zc->recv_skip_hint is
+cleared for length == zc->length, a caller that supplies a copybuf gets
+copybuf_len bytes copied out of the next mappable page. That advances
+copied_seq into the middle of a page frag, forcing subsequent
+TCP_ZEROCOPY_RECEIVE calls on the same skb to fall back to copying. This
+commonly triggers when GRO, coalescing, or BIG TCP produces skbs larger
+than the user's receive mapping buffer.
 
-Happy to resend or change the approach if you prefer.
+Skip tcp_zc_handle_leftover() when the requested mapping length was
+filled and at least PAGE_SIZE bytes remain in the skb, while preserving
+sub-page tail straggler copying when fewer than PAGE_SIZE bytes remain.
 
-Thanks,
-Hang
+Observed while investigating low TCP receive zerocopy rates in
+throughput benchmarks with BIG TCP and copybuf enabled, and confirmed
+via code inspection. Reproduced on an unmodified kernel with a BIG TCP
+loopback reproducer and the new tcp_zerocopy_receive selftest added in
+this series, and tested against both as well as tcp_mmap.
+
+Fixes: 18fb76ed5386 ("net-zerocopy: Copy straggler unaligned data for TCP Rx. zerocopy.")
+Assisted-by: LLM
+Signed-off-by: Octavian Purdila <tavip@google.com>
+---
+ net/ipv4/tcp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 80de376a9d2ef..b94d5b2d77daf 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -2333,7 +2333,7 @@ static int tcp_zerocopy_receive(struct sock *sk,
+ out:
+ 	vma_end_read(vma);
+ 	/* Try to copy straggler data. */
+-	if (!ret)
++	if (!ret && (length != zc->length || zc->recv_skip_hint < PAGE_SIZE))
+ 		copylen = tcp_zc_handle_leftover(zc, sk, skb, &seq, copybuf_len, tss);
+ 
+ 	if (length + copylen) {
+-- 
+2.56.1.915.g69d5ec7298-goog
+
