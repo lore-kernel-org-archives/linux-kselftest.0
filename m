@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796416667;
-	b=JjudLq4ZsspIx5AgLy2SGnTnGFlKD3ZSZOqCXy5nyrrPAww9Fx8FDajT0NN2HItprLNo
-	 I2cXXw6LkfsA0nq01fgZX0PI+NtGr14bUrYEdbN4KuNLJvHE57gBocJEWvogjEf+84jUd
-	 NIwgVuOLyqVbAE7/Qd1SvZf2L05QCP0GX/rG2A3ZuhHEpy78fsize3or/+FPXobrovDYn
-	 wTKzsr8Il7lA3TO63XnCI/jyAclCfvXhLrYqe+Dqx6H7LVws9z3UuM9gglMsd3iCdv97O
-	 UjKNLwfDVLpH3a+W950QEiVMmDgSr7uGGTE2DfbTVQEPLPRQbVb0hHlHxM1GdA+tbCw==
+	t=1796416668;
+	b=FN85emjotAw1wq5wuamNflCKJGuUYl34VlK7cjUrrulMYx4XsYPN77OwQce/NqTAUowR
+	 ETM6R2BUylg8oJGBW4McgFOZsyGoWxdWgMHz4zceEJABq+QhG2l4JVvfbYzJSqsloS/xr
+	 Bu+GhcZENZk3E1ssFGAIQ7K/OIc5C5spw94LdkCjOTRrNPYZxS9AnhHBDwEP7hnHXtt/j
+	 kK3CCOytEZDs+u3VSgp4Wi31X9G4mV1vUxGyqiVRtxa+UsNlXEHz+T4PCgITq7daWZgfF
+	 SQFs9wWio0mcFwwnYEJpeBPVU9Pmv2Lnzw7e6e6YbEs7srjq7Ew35Ls1A8M+YE1T8Rw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416668;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aK1BZl0TPBmu99OgE1F8CajRtQYFJTib9f0LIOJtB70=;
-	b=iMEas5aUG6DlWyOn/oLwheE+l+sDaxZ5WzoqA3auwm9ypKwd8YT2+MGgQk6gVLImAAlL
-	 VfXGYE56W0mEbWVOWjiBEj1859/sVHIFGu++m1bnp52hqhuiOSvscdRz40xOFeQRpJWoM
-	 DnI83aflC1seoeyR+hGlickP1KXlauf2bMjkoAFN3ZbwuFxeyq8huZZwL6SJ0EhSp02iD
-	 6sM86HfxpZKGHxrkJLQa63beBqI71UEwbKXEusmwcFA0wDj6sY96V/d7X3ZKVCrv7E40c
-	 WP3nmXORlht6waPehxWVwXQwOPFusnQRgfgx4fycCAghhIbiZ+Im/jFfwi0TX1sRbkA==
+	bh=0MlZcObDNryL861QIB8N0BX5bag5GYSdjXFh5nNY9J0=;
+	b=oKVM7x1rjE9w5mkSxc73cxsVXMQWxLo3Xz4hhDfCt6UHa1HwzSZtND8HqSbgwLRZihJ7
+	 ANEZ0XF/7faDDTUIh7wh0hu5xNIBmkX0nZNdHaLWWOxTTpqp8+vKaa+cXMQgytz80WiW+
+	 wi6npggxQCkaiYUV+nim2bPTjjB+BNfjGlvqBPqL6U1JgjXAye/ft3Q6lr5pg1PQGAiwj
+	 d4sNj7IxwxdIUYQARy8dwmbcvcuINWI66XF/isTHpoYPgbg9wtbiuvDMnIPGrz9dI6trN
+	 O2ApPuwQ2P1eZ1Kx2phRE3V00gbOVHQz7EZBXQES5+u05XdcepDHI53pUe3YmaWrXuQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1P+5K9Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XyfxUdF7;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4CAA606A32C;
-	Fri,  4 Dec 2026 20:37:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69420606A683;
+	Fri,  4 Dec 2026 20:37:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1P+5K9Q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XyfxUdF7
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796416667;
-	b=KgrNfIFCLndVvHLj3PaC+T3WjHzql4x53hhhXEpedL+dT/cmEv5sJ+ytbGv8y4PzW1cd
-	 Z3uoUWY5Pa5KTqw+nQSeimQWpBkVxq9CKxOQ+6qatTx8rk5bnAzcUqI/Qy6q76r/4hvLT
-	 kpAcn3+nw5PNH2broIqQknNY7VdTqhGsoVhdIpq+L3HxAy+6m6QK8QaOLsQ5Vrw1gFNnX
-	 MgK+roCrXddie7SAmkKwH/rmhWeeEtUR9shrqFp+kIOQva6py/+/J9r1FAQCJO6ozVWa+
-	 +Y80bNVYhxoydzk52lmKpirytjbXsLY2070ra6HPSa2yo9Gn6oQDU3BVWJouFrXy2xA==
+	t=1796416668;
+	b=T3vMI8AkgHxZK52tdtABwvf1ixh/uIlqbUqIwhfOsAbkZYSmnYfGwmY8dsmMF8jQRiw3
+	 BZMNTqAdmG95+Nhy1QlLdzTh8830ZN7mZiWhQz4IuMtIQfIyjI09ty/AhWm1CI2tp462E
+	 0DdO5yJMvTam2w3Azt+p3LLZwfsphdAqbpbEYQ5dzeqQ3zN+f3FthiY8r2ekXE4kEaApr
+	 NsEMV8ffsRIQj57o3/YAhqD/CFqY2V1L9RAkKCC6RyMUS9PV6wCdetBjEJMaNFQwIpmAS
+	 /QxNGwg115ToMTqR/6yyFDrAl3PhArO6rBHfkSHGdp624Ss4YDPJb0hpuOYy21VD6lg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796416667;
+	c=relaxed/relaxed; t=1796416668;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aK1BZl0TPBmu99OgE1F8CajRtQYFJTib9f0LIOJtB70=;
-	b=qN541hKNA9QCnFod+oq8z/WwwsPXc2EN8vQcjVm3p63dP15czTUrV9/DM0u2oMN0asK6
-	 n6IfkJw61Y83YOgOIR/0pdi8f32ewiVU3GOHHFnAt3+RbG1tSZiE7uB21NCV8QdsyghDQ
-	 rylzqEZ2QZy4r3eLCcuPlCh9GUlObLjNf5s/g8nZ5/k14OtznS51jbhSc/qDF+5iTPUaa
-	 1WKqrgOqwHp4dJl2G8TDdj//mj4JFCgKm3IFB/ZpavvxS/S0PbSYNpxjSQN1ue1hb9RAP
-	 fhhoDbSdHLE8lruSqssrDMEL/EIipzlrUpavm0qiXSBKNR1QdV4JUl/2Z5AKnKMTE6g==
+	bh=0MlZcObDNryL861QIB8N0BX5bag5GYSdjXFh5nNY9J0=;
+	b=1uqAdDK+0wijbl7dJgoZ3N3MPf2M9Y83r5lu/qU22jrzjfSzDtqLC/Dr0SGLcjVVtDhr
+	 rvnwwx/OO6B7KFIzkUCfLMvbhFlgikDEwZy6YuPQ3e+iW7goOyY9VEC9mOmqe0vWnWcA+
+	 e+6eVbDZjktZ0h9utFozpu+uEBLNReuc7iArei89cocQlNpljouvAC7Qdl1ZanG85b79P
+	 ItHMhfUmUyQp3BbGwDGFVWUB/NXs+MEte3yLVpWn+6OhU86eZAa4Sl4ydQ94ZuzsIGr8W
+	 y1TPx/shHQ0GURw4QbR2B0Voj96wHSF+fFxPkTJnCmQg5W4xb3opTKtOFXFadcScESQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 155B81F00A06;
+	by smtp.kernel.org (Postfix) with ESMTPS id 683981F00A07;
 	Fri,  4 Dec 2026 20:37:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796416667;
-	bh=aK1BZl0TPBmu99OgE1F8CajRtQYFJTib9f0LIOJtB70=;
+	s=k20260515; t=1796416668;
+	bh=0MlZcObDNryL861QIB8N0BX5bag5GYSdjXFh5nNY9J0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=G1P+5K9QBRyf3VJgFOLoKyrpyYADD5CRZaxVgLwNC9tcfxv9eEjjveKUnreGyL3pl
-	 6NMqx/uK+ctZKU6Y3wEcXVKB+6yCIgqL5so1yhT1KOqx650ANsy22CaF+I37jesC4s
-	 9sobvTPylXr6E51xQ0RJVnjYJkD+2SLx+8k9sQvfumlU7zJQMSyOQfn9c5wReuqeLJ
-	 6ml4Z0EcJS95HVD9TjPPR3XhiwWQQcur+T+Ze2aTU6GTaQifxpDM9JH1/2co7WtWSU
-	 rO3z3iSH8K0MFDMS/H1hntqJ05LNVihzzXF2k2WlaIrbBrVO6CACmCqoLBTb1w/jVG
-	 KPo+zeXHZbI9g==
+	b=XyfxUdF7SUI1q6b2KDTLg64zhl/6NajSYI+QYV86H9YRg1xJXynATj7jXW+Ant9HR
+	 nkakIxSwoO0qzU6gTBM/PmsiCn31D+rzblHUvGPRCPdyWbyLEVtkmSddXlcHsqrv6V
+	 rKMsvEAab9kr1r6+H9gdGN+swteOR7wsodLZEpEkUG+asPN7kkJcDm2D9T0aYCqBhK
+	 r5K/Mw3Q4dyDbKZWCXidel6QbGwi9c0fNLTOYZ5WRv8lMpPZrb9+Q2dB4tz4VSiAco
+	 s4YmvTgWi8UetFUc0xtycKy/cU17+u2qZ6wE+qAirRhmv5Gcq+6WfqpqwxnCDJGOI6
+	 oiLkt9qg8Hfcw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9D7385002E;
+	by lkml.kernel.org (Postfix) with ESMTP id EF08C5003E;
 	Fri,  4 Dec 2026 20:37:46 +0000 (UTC)
 From: Yassine Ouamer via B4 Relay <devnull+yassine.ouamer.proton.me@kernel.org>
-Date: Fri, 04 Dec 2026 21:36:55 +0100
-Subject: [PATCH v2 1/4] HID: bpf: don't allocate an empty device event
- buffer
+Date: Fri, 04 Dec 2026 21:36:57 +0100
+Subject: [PATCH v2 3/4] HID: bpf: don't copy a report longer than the
+ device event buffer
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-hid-bpf-event-buffer-v2-1-188e8e960231@proton.me>
+Message-Id: <20261204-hid-bpf-event-buffer-v2-3-188e8e960231@proton.me>
 References: <20261204-hid-bpf-event-buffer-v2-0-188e8e960231@proton.me>
 In-Reply-To: <20261204-hid-bpf-event-buffer-v2-0-188e8e960231@proton.me>
 To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
@@ -94,11 +94,11 @@ Cc: linux-input@vger.kernel.org, bpf@vger.kernel.org,
  linux-kselftest@vger.kernel.org, Yassine Ouamer <yassine.ouamer@proton.me>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796416619; l=2662;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796416619; l=2974;
  i=yassine.ouamer@proton.me; s=20261202; h=from:subject:message-id;
- bh=2LA3Hed/OqXgXRR0pnvSAHT9Wv44SV+rWO0SseNBSdk=;
- b=i5iSs1HdyVNyL8QfT2BK6WwPa6Qy1Knr2n7CNN8X016IG19bIf7A26KHQLhwTv76lvuxSyedZ
- T4o+xznxgPNDWtG6npO3X5o51XvVykLIc0p2IliidMa47D3IeMdSMcj
+ bh=DN62dmQ3kDEHO7aAqNqslCMCtFs/MmlDZMK9qme5ZVg=;
+ b=YnSRDyIcPdDQ+R+VQrtRDTP6L9g+nGkDec1KXKVGlbrESZkMryL4tXqaNXW+KSaZtgUraPBNt
+ Xh+AFEQnrHAB/oQiaf3iX0I7ko/eNFshHD4I+7Dy4bc0FngSKLT0amB
 X-Developer-Key: i=yassine.ouamer@proton.me; a=ed25519;
  pk=gkJ91ZESe2vybH06g6rhwkRKLj/Uh2p1mvCXczI4azU=
 X-Endpoint-Received: by B4 Relay for yassine.ouamer@proton.me/20261202 with
@@ -109,34 +109,34 @@ Content-Transfer-Encoding: 7bit
 
 From: Yassine Ouamer <yassine.ouamer@proton.me>
 
-A device whose own report descriptor the HID core refuses (for instance
-one with a report size over 256 bits) has no reports until a HID-BPF
-report descriptor fixup is attached and the device is probed again. If
-the struct_ops carrying the fixup also has a hid_device_event hook,
-hid_bpf_allocate_event_data() runs when it is attached, before that
-probe, finds no report, and kzalloc(0) returns ZERO_SIZE_PTR. When the
-probe then connects the device, hid_bpf_connect_device() sees a
-non-NULL device_data, takes it as already allocated and keeps it, so
-the first input report is copied to ZERO_SIZE_PTR:
+dispatch_hid_bpf_device_event() copies each input report whole into
+device_data, which is sized from the longest report the device's report
+descriptor declares, rounded up to 64 bytes. Nothing makes a device
+keep to its descriptor: through uhid (as bluetoothd does for Bluetooth
+LE HID) or HIDP, a report is as long as the device sent it, and the HID
+core accepts a longer report, ignoring the extra bytes. So once a
+HID-BPF program with a hid_device_event hook is attached, a device can
+write past device_data, with data of its choosing:
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000010
-  #PF: supervisor write access in kernel mode
-  RIP: 0010:memcpy_orig+0xcd/0x140
+  BUG: KASAN: slab-out-of-bounds in dispatch_hid_bpf_device_event+0x1a9/0x3a0
+  Write of size 128 at addr ffff888002baa500 by task hid_bpf/248
   Call Trace:
+   __asan_memcpy
    dispatch_hid_bpf_device_event
    __hid_input_report
    hid_safe_input_report
    uhid_char_write
 
-Seen with the Apple Siri Remote (4th generation, 004C:0316) over
-Bluetooth LE, whose report descriptor declares a single 1664-bit
-report, and a HID-BPF program replacing it: the machine had to be
-rebooted, bluetoothd being stuck in D state.
-
-Allocate nothing while the device has no reports: device_data stays
-NULL, which dispatch_hid_bpf_device_event() already takes as no buffer
-yet, and hid_bpf_connect_device() allocates it once the fixed report
-descriptor has been parsed.
+Copy only what fits and give the programs that size; the HID core and
+hidraw then get the report cut the same way. Cut the size given back to
+the HID core too, not only the programs' one: a program may set
+ctx->size to 0, which keeps the size the report came with, and the HID
+core would then read device_data up to the device's size, in
+hid_dump_report() and the driver's raw_event(). The buffer still holds
+the longest report the descriptor declares, so only bytes the descriptor
+doesn't define are lost. Dropping such a report instead, as is done
+when a program returns a size larger than the buffer, would lose every
+report of a device that pads them as soon as a program is attached.
 
 The bug was found while writing a HID-BPF program for that device; the
 analysis, this change and its commit message were written with an AI
@@ -146,29 +146,32 @@ Fixes: 658ee5a64fcf ("HID: bpf: allocate data memory for device_event BPF progra
 Cc: stable@vger.kernel.org
 Signed-off-by: Yassine Ouamer <yassine.ouamer@proton.me>
 ---
- drivers/hid/bpf/hid_bpf_dispatch.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/hid/bpf/hid_bpf_dispatch.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/hid/bpf/hid_bpf_dispatch.c b/drivers/hid/bpf/hid_bpf_dispatch.c
-index 6b467c74601c..714014560fb8 100644
+index 714014560fb8..656fabeff874 100644
 --- a/drivers/hid/bpf/hid_bpf_dispatch.c
 +++ b/drivers/hid/bpf/hid_bpf_dispatch.c
-@@ -243,6 +243,15 @@ static int __hid_bpf_allocate_data(struct hid_device *hdev, u8 **data, u32 *size
- 		}
- 	}
+@@ -50,8 +50,17 @@ dispatch_hid_bpf_device_event(struct hid_device *hdev, enum hid_report_type type
+ 	if (!hdev->bpf.device_data)
+ 		return data;
  
 +	/*
-+	 * A device whose own report descriptor was refused has no reports
-+	 * until a report descriptor fixup makes them and the device is probed
-+	 * again: nothing to allocate before, hid_bpf_connect_device() does it
-+	 * then. kzalloc(0) would give ZERO_SIZE_PTR, which looks allocated.
++	 * A device may send a report longer than its report descriptor
++	 * declares, and so longer than the buffer: the programs get what
++	 * fits, which holds the longest report the descriptor declares.
++	 * Cut *size itself: a program leaving ctx->size at 0 keeps it.
 +	 */
-+	if (!max_report_len)
-+		return 0;
++	*size = min(*size, hdev->bpf.allocated_data);
++	ctx_kern.ctx.size = *size;
 +
- 	/*
- 	 * Give us a little bit of extra space and some predictability in the
- 	 * buffer length we create. This way, we can tell users that they can
+ 	memset(ctx_kern.data, 0, hdev->bpf.allocated_data);
+-	memcpy(ctx_kern.data, data, *size);
++	memcpy(ctx_kern.data, data, ctx_kern.ctx.size);
+ 
+ 	rcu_read_lock();
+ 	list_for_each_entry_rcu(e, &hdev->bpf.prog_list, list) {
 
 -- 
 2.53.0
