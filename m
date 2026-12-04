@@ -1,49 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796352011;
-	b=t6iKzVOMpAJzhMpUuyHsQrRpvtiNROuPSdP6yrBSwdjmzpc+HkOlD1YiNuE0lvfPvkbb
-	 Kz8oSCLVHrC3hGDvu48tQpb1jxBcL1OltzggmsOlfMBPu+luPJGiB3B37ZL92jpVHcjVI
-	 V/1ES/lpa2lPZwjwLM60s7kt2UvVk2t4ZsH4kJfM2yeeHVcOTgC+Pjm9gAKyfalLNPDnn
-	 ppBDQtrpvxqjAl3SZ/8NyYVNZ+cdRjiT/dNTcwSjOXIXO0MXbqILw83e12ism07JXSRsx
-	 OqdkqrlSBm99runn6/j6qbBqr6G3c8IWDAR/vbELX39X8bNZk2afpl+lbYPBgdGo2aQ==
+	t=1796353018;
+	b=X/Nb3XYSEJrmmmDAx5xwUaLMCTy2wt6DQv0v4KoLNXvwkqO85sauJ1viAgg1BCfclcf5
+	 +C6r2Vq9uDwXCvc09Dg6p1SI7FuKaI5wV9N1koU9firM+ICZiFA/u1cidUSXfkcFpYwHp
+	 nERvUkZJoxAUExYNP2sLyf5T5mJ4/irZiZ6tj1okXuKHW+gdfKoZosKDeXq99e8+9Fm8q
+	 7MyV1zkKk1+dBef1vOPTOFaczuIfjSOD2bg1H2qDDViyEYKr8pJQtjHqN01ptON2RYp8z
+	 JAMN5QTRr4OGcfwDNlG+771DACT9UYX2nsc7OzJC4d8H/bJyr/uX1UPm2ntMb8Ta0tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796352011;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=yFvsoSDRIHP0PvvIFHExmGb8TDKBZ9HR4YwuY2DmqTU=;
-	b=rsHKsENdd8mSlBTfJuuszYha4O9CMiqyrvAIjWddg5m+muGM0MhC9tGw/a7Xx2M3TU/y
-	 VrrDStOwLF9KkLBo2btsZz/LJlQTb1LCPxnsdG+ctCOin5lNyJuVV6z2EzVJHoi55QoWA
-	 hqVASnXpyh3uFf26QgWMymHN5sM9q3g/65nehKMSmo+GFMVr15PZuCONAsdNo61tZ+8xY
-	 EVg0ht/+6WoUYG+nOPUuTuIKe4yTzcHc6wF3dOBIcphUKmhVcD36ayetgtq0FEtSc2lht
-	 4Tf1oh4so1W15ZoUSCJawRLl7aKPljSsjdDW309SMZScBKcpIMCr9xwTXtWoW3S44sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796353018;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eiqaGD0CqiJ6GkowJJnPjYfeuRqBEhhya8RH0IeRGEg=;
+	b=Bz+i3jav1A4ySuNamLXA0oYfYus2YaEpJmIAwgBWxioWBgpgYJjW76aitdD3mkrCDYyC
+	 HQ9oGsitRFIkPx+NZTjmefqQDFaXsA/y7zebh0guOGgkIOpzh7uexNOTPr6EpCm2OyR+7
+	 l8Vi6xCswmqITPYl1jeoA4AOpNv3WqC5Xuda1cPdCVUCbuhpLD+IGOdEC6VCUrOIseZmv
+	 wsgk/73TT2Q9Pl0+j2/WnftTIwBJlyfgk9S7BFxd7exCY7TGKtoOqCEIqIqY9dlLe3l57
+	 7swribX1kNrw+XxPcPT7R8m3Mp9PCPlCJsIFXqX+IQDO6gocQW2P8R0aoBNVWdD8Elg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I4C50pcg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ilo3M7cG;
+	arc=none smtp.remote-ip=43.163.128.43
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.43])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE281606A334;
-	Fri,  4 Dec 2026 02:40:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0254606A32D;
+	Fri,  4 Dec 2026 02:56:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0254606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I4C50pcg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A245C1F000CE;
-	Fri,  4 Dec 2026 02:40:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796352011;
-	bh=yFvsoSDRIHP0PvvIFHExmGb8TDKBZ9HR4YwuY2DmqTU=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=I4C50pcg9m4P6PT4vTgGJPBp9kylQteZuJlprhowxSBi31TyZJjfcaz3SnUL3/dFG
-	 rZ2gScBz6p/SdOp6yAVbLsRqvFjPimDPVJVnWb8QTTEO1YoIEqAm/zOTQ1Xi5aP7lD
-	 S3tx4gu6tQ01SNfLHTNgldTHFGL3O1h2j5sp1UpTJoA7C3s0jEcKTwiulNrgabO/dc
-	 OyjGt4IeCyf8YukLjZ1wl2UtNgiQhuNjNq8D6P4M7fy0YMbGtbFj/kize7hp9HaEaH
-	 sqD/63TceGyHqzIoyB0P4uMujvbRoEn7jVkRmK7Aa8ypvvVlN6Vt8AKA2p5zf8t0CS
-	 z0FJWA08qrqqQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B613924A6F;
-	Fri,  4 Dec 2026 02:40:11 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ilo3M7cG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796353006; bh=eiqaGD0CqiJ6GkowJJnPjYfeuRqBEhhya8RH0IeRGEg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ilo3M7cGI454XT71jL9oEChUpdbDi7ns4Uf9JgpJ9lVuszAE1o0ZDzzfmENCoMp+5
+	 dHkPXcjkuHBJAFZXXychTeIrJ00Fc2QALU1NeEubRWEMjHN/doVpacR6pyn3N89TK0
+	 DMdC1+aK+A1mPHdGAoVqkmGWewBQ3laJRdWktZFA=
+Received: from archlinux.localdomain ([2409:892b:6702:9cef:e5db:2bdb:aa25:5a00])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id E2A1AAED; Fri, 04 Dec 2026 10:56:42 +0800
+X-QQ-mid: xmsmtpt1796353005tr1pka073
+Message-ID: <tencent_20FF1E9282C0868E226A309E50F70F61D908@qq.com>
+X-QQ-XMAILINFO: OVFdYp27KdlJcREJkrvuUFCMTBziL54DlV2zTXQaeJWmoFMjq+DoCY9biot80n
+	 Hi8iBaR34Ocy4TyOtUDbhL8Ehs/BUcP0MZ8KVRFJxqvqk6O9cEG9LMUql8s41trTHM9Nf1UGdCP6
+	 xSeWP4tiwb8Og01qrXmhOOIdBfOIBgsf/kPwMQ0+PF5eGknWfTBC+FBgu2RxqvWvo43NPlXvLUUu
+	 ek5ePOORXeuK5HRlD9aiphpAUixSvIjD52Edj3qGJjAEiidliepVtdVKSrTD0nsR1wYivEgw0/Y0
+	 SCpt5YYijSyZowH8t2LgA8XchSUnGa1c2XxpSkqe4s/5vUVOvcc+QFplZddG7rI4Ww+8lZpOrIsR
+	 FY/OYI23fLqI9U4eBZ1OTK+V5vJ1R6d3v+1EmWPhgJzMLviFdr5pCFNROTW/CGSqeXdCovEMgLEj
+	 7yBkQCimEskMvDpOjpU86aujx6KVv4cjQwgwauVjdilajcaX8xXOby2Pm92ubhxntS/2nshWWavz
+	 3xFiKD74UAAbcgOxsr3vbIbkbASZaSJg8V4CfEKpymbgYS1g0sd26CkWJ1pbHvx1TxoZMazdc9Vm
+	 MrQj1A8XCCZyc4+/A8a0iLzlB0dc+slDvc8X3xlMZN9G7LjwYsCeZj/35c4Yvm9Sfc5zwrLws5Mk
+	 stuMM+1H1bWkQXem7y96dS/N6Iz/notT98o0Ba6fZTrMoPCjTU4tzB2vVkIKzJ7nhj77zJHHNVOO
+	 EKT5cHlP94uqaVIfx34o//xWP34Gg+5NfI6s3AQ6tzZIADpcdGWGpQiX9Y09iVh3/ShJNVDt8YPV
+	 4tF/oJ58evn5eWVoOi6/bp414WD2ZaAl/9yqQwmIWfpVDAfGuQhsmuy9KkFWdjgzi71AztOYNioE
+	 5sRDhgCZrjZ97cL7i+cJwQqC4dlGNdDl7pQsb5zojCpH5iJmgghO/uqPFUZYzpvV3HTr7dy0oX4+
+	 Dq/C3prMVxPP+lMue0uC8wywp+BhRZ28HJrKZCUgkbc0o+eKbX6W3lZL6WYhezlnZelMYaJuhFKb
+	 tKx8uwO6GxNGOgA9ym2sPjjmRPhC+RA+1uSo0R/T62dKJUYEon
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Miao Tianzhong <3514767322@qq.com>
+To: brendan.higgins@linux.dev,
+	david@davidgow.net
+Cc: raemoar63@gmail.com,
+	linux-kselftest@vger.kernel.org,
+	kunit-dev@googlegroups.com,
+	linux-kernel@vger.kernel.org,
+	Miao Tianzhong <3514767322@qq.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 2/3] kunit: fix NULL pointer dereference when filtering on module
+Date: Fri,  4 Dec 2026 10:57:21 +0800
+X-OQ-MSGID: <91e0f3bda6f117ee96ae613582f5e4211e95ac88.1796351229.git.3514767322@qq.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796351229.git.3514767322@qq.com>
+References: <cover.1796351229.git.3514767322@qq.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -54,51 +85,37 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2 0/3] selftests: net: fix receive metadata and
- failure reporting
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179635201039.779478.8824675799075956692.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 02:40:10 +0000
-References: <20261125064110.1396439-1-xujingjing@cmss.chinamobile.com>
-In-Reply-To: <20261125064110.1396439-1-xujingjing@cmss.chinamobile.com>
-To: Jingjing Xu <xujingjing@cmss.chinamobile.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, kuba@kernel.org,
- edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, shuah@kernel.org,
- willemb@google.com, annaemesenyiri@gmail.com, idosch@nvidia.com,
- hangbin.liu@linux.dev
 
-Hello:
+kunit_filter_attr_tests() evaluates the attribute filter for the test,
+suite and default attribute values.  A test case that has no module_name
+(or a suite whose first test case has none) produces a NULL attribute
+value, and attr_string_filter() passes it to strcmp(), which dereferences
+NULL and panics the kernel.
 
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+Treat a NULL string attribute as an empty string, which matches the
+default value used for the module attribute.
 
-On Wed, 25 Nov 2026 06:41:07 +0000 you wrote:
-> Separate the failure-status correction from the zero-value tests, as
-> requested by Hangbin Liu. The first patch repairs script failure reporting,
-> the second enables reception independently of the expected metadata, and
-> the third adds the zero mark/priority cases to the existing test.
-> 
-> Changes in v2:
-> - Split the exit-constant correction into a standalone fix (Hangbin Liu).
-> - Put both fixes before the added regression cases.
-> - Retain Hangbin Liu's Reviewed-by only on the receive-enable fix.
-> - Wrap that setsockopt() call to stay within 80 columns; behavior unchanged.
-> - Rebase onto net-next 57f165ff2f30.
-> 
-> [...]
+Fixes: 529534e8cba3 ("kunit: Add ability to filter attributes")
+Cc: stable@vger.kernel.org
+Signed-off-by: Miao Tianzhong <3514767322@qq.com>
+---
+ lib/kunit/attributes.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Here is the summary with links:
-  - [net-next,v2,1/3] selftests: net: report SO_RCV test failures to the runner
-    https://git.kernel.org/netdev/net-next/c/f7bf67e60111
-  - [net-next,v2,2/3] selftests: net: enable receive metadata independently of its value
-    https://git.kernel.org/netdev/net-next/c/1eaa40156889
-  - [net-next,v2,3/3] selftests: net: cover zero receive mark and priority
-    https://git.kernel.org/netdev/net-next/c/c73c7be6cf0c
-
-You are awesome, thank you!
+diff --git a/lib/kunit/attributes.c b/lib/kunit/attributes.c
+index 9d368a2844d8..1b26374a018f 100644
+--- a/lib/kunit/attributes.c
++++ b/lib/kunit/attributes.c
+@@ -158,6 +158,9 @@ static int attr_string_filter(void *attr, const char *input, int *err)
+ {
+ 	char *str = attr;
+ 
++	if (!str)
++		str = "";
++
+ 	if (!strncmp(input, "<", 1)) {
+ 		*err = -EINVAL;
+ 		pr_err("kunit executor: invalid filter input: %s\n", input);
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.56.1
 
