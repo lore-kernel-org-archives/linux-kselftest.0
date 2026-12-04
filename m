@@ -1,54 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364299;
-	b=DeUgcykD6UQLJDOwZnS982iQjhH0K9Qi+QjHlrWEvmoFlzDAWkqtdksVTuYiopHj/T9A
-	 YPBwnYf5LHK4X9lztKFO9Br/6MCmUHQzt26+ct371b2P23qGrjZ1+JhOu6R8hXA1+cqRr
-	 asgu5yScI4VgUzldKZ+0tl8A+45kltktRaXtfDH2RbiXNbg1NbyJ8BMKZWpho8I9kFlQw
-	 KIY5AwB9HqLxwkvLspEriXRjQdJQ7VYHn5xqfkQzKDpSAvzJG5xewrJ5w9uepbXkx/NHZ
-	 hl2aHwN5KR2RxM9V/+7r4RxgeWI6tX28COlQntHiPGUhbDfjtXggWjV7PyEqDwqNyUw==
+	t=1796367573;
+	b=Fg0qGGe8kjqzrHQ4czaNoKypzxWUxHrkgkmSoS+EBpX3hVXVCYZn6GPZwQhIWyEr9ljo
+	 gnO7fcSzqtwmg05IwuDKqjsr5QjResWZAHC/jwnFJRCfoWzXvHwIydZRQ76kyOhCFMSFO
+	 rtxRzD75mBX2UQkojTHAIW+quIxIsJ751jFKM1aN5JzgLQBobni1HL7X+WgY6i6hkqS6c
+	 rziRpV1z+LCqGbLKqtDaadt/ZBS7t8iX5SkKw05T7UMS3Eb0ddSeqTVMQd0qLa/qMHDvw
+	 PHxksH3yi6dm7v/9C1kAC9hBJSRvhFiajKxhvWjaGeE5oP5L8vR1RdgJi/Z7gNoMs5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364299;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=JtCoZmC8j/xhfLFgEGGH1BZ2wf0CsVTSFKzjXJhBdJU=;
-	b=PvdxRteVfqUzDTVr37SOfNsYqTkqyQpvZINTomzY44HCvUfGD1x4N9SLG0rt8CizrodU
-	 kaUp+v5LUe8S9ofuJ41duBvC6Rl+VoRNKPxS69nekLdZrl3QbzJjvy9lim2PSc4u0o9VH
-	 EvJaTT/d68R3cB9P6jKfq3CTUzv5i0ONrSf+Wj2XieizQl9YRcJoUiWxSN1GaovwpGHp+
-	 RrBmbeiFIuKIu+GHcjzwb1AcgR74vtTThw1ceBADW1AGCLgA/6iVvQ9rJlaWu+2gFIQfS
-	 +Gj+V1sGdhjtsPjD4saAe0BfVgAId2vOwtO2uD2w31R0Tdx30OeP7p8Hd3y7t4sYjuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796367573;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=hD2NzdPGyIQwXZpl6wIdCwyySBbelWBExv+HToPA+rk=;
+	b=2niQ6HNYEspEZOVcKAQIPQO80XU2nF11oEPHsXXgktPxwZSjhtWEU0mwTdeg1BfQzUJC
+	 to+wqGWS4QvHTJRJxhum0tqjT+yzH8Z8JqN177PjfjXTaaqT8L/+uaY3n9Za5BN6oGsZH
+	 q7Y+mgh3UKOv8PerOQJxfINs+BGl3yNda5/knxafu24xRWTbEPTJcnbrYdTl1zI+J8FhR
+	 dS2mlWXVBGZwgP2ND9toUTyJnZIPAsO3V5mNOGhsHNer8V8TemF/I7aOrmOB6swpheXbz
+	 m5qWWCWXvDpY6wOTbx5pMt+mglRdK+kRPttlaCZbWhNekQJy5iQ+jkz39s3c7Seu8uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u2PKh3Gr;
-	arc=none smtp.remote-ip=91.218.175.149
-Received: from mta0.migadu.com (out-149.mta0.migadu.com [91.218.175.149])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fqg8uy6v;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A7B606A32F
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 06:04:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73A7B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C48606A322
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 06:59:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1C48606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u2PKh3Gr
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=CMXgoKqhlpdZnJPwOlhpMDvnI5eRYt01MYWt1a3cMA4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796364296; v=1; x=1796969096;
- b=u2PKh3GrG5rQZ3qz22rHOPk17eW9D2We9EuFnCg7x2FyPW7SCObcEAjV5ZzzAHMlMfxXuW6I
- ue8VJts/mOC2hbhn4MZ+twD8yxFWjG9jZ9v9gTeCTr4K2/fUHhKdGfBUDK8D3hRDPl5qJKvvWbG
- tOXogtRgKW1Lsttm/WOJaUx8=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1ee98b970c043b50;
-	Fri, 04 Dec 2026 06:04:55 +0000
-X-Mizu-Trace-ID: 1ee98b970c043b50
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8b01fed6-7b6b-42fc-af9e-8f49cc5c5ea0@linux.dev>
-Date: Fri, 4 Dec 2026 14:04:44 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fqg8uy6v
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cdab938dc83so284033a12.3
+        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 22:59:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796367572; x=1796972372; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hD2NzdPGyIQwXZpl6wIdCwyySBbelWBExv+HToPA+rk=;
+        b=Fqg8uy6veRVQ853V6THesw6zzgSXbmWqLWjce4jYCBXtMkRoySm6fJOH3nkgjtgKx4
+         4G0mLw4Ct/B2Chb9jtNHw5bgm5+2rkcLCeHSaSshwG40TKWwFpuahmyMKCmwxY1UveGx
+         0zZ2DZz6tNrmkCjljq9amEjqasthUx3odnVflcjIQ+eNtb4m23wiDjO4ncFyaGUXYgW2
+         qS+37tnSvMfwkWguLTV2GROtYdwnx06/pEiifjxxs2RXC50QiRr97fkO09lu0dKzRs6l
+         5SRjttaTp0VAOyKxRzFZ+XJzBw5lmn404zCYEvXNsalE9InCCZBqjl9FENpwk9+qxPOD
+         8A2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796367572; x=1796972372;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hD2NzdPGyIQwXZpl6wIdCwyySBbelWBExv+HToPA+rk=;
+        b=HeB5AuCr6lRhMHn3LxWOxNLn+v7E48dB/00riD7NfKoBNOOk3w9dbkCyxMDcQhNbkz
+         F+6UWaOaFyv4mUgt0wvVqrwVC8c5SPz0ClQpYdCVdeD7nZOR6A+SX1b8MRlLDf+t0wTJ
+         20PanXEeroS28vSj6OPLtEKylaAq1RpemwVRord3AsAAtY3idi7j61X3Ot5KeMcPdORC
+         nfs8S7/3a5fH0eNZafWIrl77Usk95v+GfbsTc3CLEbka7MwBAqIrKF8ACiwXQxKNL6tM
+         7NnQuMVzzXuG4ADhu6xE5R7zA2W7/624szT1QEnnban+PnO7/xapFj18zef+A+ZEq05o
+         iQgw==
+X-Gm-Message-State: APuU4Z/gb5Hc+x9Yd+EizKJBNOIRsWWElHWBcOaiJg9QdhTRmoIHeCqP
+	xwcsnwvfIa7TmdU53COlLScfRpCY5CauyJre3vQ2OjJZTdVKn5ZaVEJL
+X-Gm-Gg: AZFdTZceha5tTXT8qYyIfIJZfbDYoSvo322TN3hVuFfSAGU24hdZZF9A/0Q5EJW7gBx
+	tvZcvZf+6Qx2de6R86PDih+qDql4Xp7Uhvj7sF0Kjg7rnsq4eMbLp+kuPIxp15wTreruh+xxhpn
+	bKqUdeDm7ID0RXSNq1+oU9tcfM/+OybTQPmd+RFbpU1r7VzlyRYCA/UZPZXxKgDUku93AFMK+Tt
+	iAGY/gqQA9lOTwx6jqgBIPzbFmFB+LwNRaBwbhXuMeZuOah1UcxKlF23iAmHG36DoGallgW5ice
+	8CPwcBNq9JpStm4Y+R3By3ebBz3F8cNuchpqsVIbARugJKgflu2VDObeqHIRcOGjhSyVlnBa/W/
+	CVUAZvxkoaZX45NrmoxlMOgHyX39wPGFLwIWC5cbgrzvguyCurVGDa570qAGeIBobFZ9iXo7tbw
+	7ZnyKErOBK9R/xzj/7Vy8tlIRgO8WbZx7P/FEHCfqg1S7GmpLX2pyzNrrCP1XdvxxLNzjXn25xE
+	FpOkvYjztJELxzpnv9bkfYY5PUQ22vxjkVYwBtu6gW0aCnpPrH9OMmW/px4BmmCj5t7wD3I9CvN
+	jZBK1qTXXhZL3LxkVTiuEtj4xvxufOmyyw==
+X-Received: by 2002:a17:90b:50:b0:3b3:ba43:54bf with SMTP id 98e67ed59e1d1-3b5e060527bmr773752a91.27.1796367572040;
+        Thu, 03 Dec 2026 22:59:32 -0800 (PST)
+Received: from dreamer-R7000P ([52.141.46.75])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de122e9b4bsm846019b3a.16.2026.12.03.22.59.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 22:59:31 -0800 (PST)
+From: Haowen Deng <denghaowen59@gmail.com>
+To: bpf@vger.kernel.org
+Cc: linux-kselftest@vger.kernel.org,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	deso@posteo.net,
+	dreamer <dreamer@dreamer-R7000P.localdomain>
+Subject: [PATCH bpf-next v2 0/2] libbpf: Fix CO-RE integer type matching
+Date: Fri,  4 Dec 2026 14:59:04 +0800
+Message-ID: <20261204065906.1256-1-denghaowen59@gmail.com>
+X-Mailer: git-send-email 2.56.0.windows.4
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -58,50 +107,48 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 1/4] bpf: Add log support for perf link_create
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- John Fastabend <john.fastabend@gmail.com>,
- Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
- James Clark <james.clark@linaro.org>, KP Singh <kpsingh@kernel.org>,
- Matt Bobrowski <matt@bobrowski.net>, Shuah Khan <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261202153739.57959-1-leon.hwang@linux.dev>
- <20261202153739.57959-2-leon.hwang@linux.dev>
- <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com>
- <ff1ab41f-f6ec-49bb-90a1-5cfb9277f52b@linux.dev>
- <DNBNDSJSGYHX.1AHY82UXTEESJ@gmail.com>
-Content-Language: en-US
-From: Leon Hwang <leon.hwang@linux.dev>
-In-Reply-To: <DNBNDSJSGYHX.1AHY82UXTEESJ@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 4/12/26 12:02, Alexei Starovoitov wrote:
-> On Wed, Dec 02, 2026 at 10:20 PM Leon Hwang <leon.hwang@linux.dev> wrote:
->> Perf has no equivalent of netlink extack. I'd like to pass a 'const char
->> **errmsg' to the perf attach helper, so it can return a static error
->> msg. On failure, BPF_LINK_CREATE can write the msg to the log buffer if
->> errmsg was set.
-> 
-> It won't help.
+From: dreamer <dreamer@dreamer-R7000P.localdomain>
 
-Okay, let me drop the change in kernel/events/core.c.
+This series makes CO-RE match equal-sized integers across compiler
+spelling differences and fixes matching of plain char when its
+signedness differs between a BPF object and the kernel.
 
-Thanks,
-Leon
+Changes since v1:
+- Target bpf-next and split the matcher and documentation changes from
+  the selftests.
+- Follow Alexei's review by accepting same-name, same-size integers with
+  differing signedness.
+- Extend the existing type_based___diff and kernel selftest fixtures.
+- Put the opening delimiter of the multi-line comment on its own line.
+
+Tested in an x86-64 QEMU guest with Clang/LLVM 20 using:
+
+  ./test_progs -t core_reloc,core_reloc_btfgen
+
+On bpf-next with only the test changes, core_reloc/kernel,
+core_reloc/type_based___diff and core_reloc_btfgen/type_based___diff
+failed. With the matcher fix, all three passed. The complete filtered
+run reported 3 tests and 158 subtests passed, 16 skipped, and no failures.
+
+Codex assisted with adapting the patches to the review and validating
+them against bpf-next.
+
+v1: https://lore.kernel.org/bpf/20261202141620.366-1-denghaowen59@gmail.com/
+
+Haowen Deng (2):
+  libbpf: Fix integer matching in CO-RE relocations
+  selftests/bpf: Cover CO-RE integer type differences
+
+ Documentation/bpf/llvm_reloc.rst              |  3 ++-
+ tools/lib/bpf/relo_core.c                     | 24 ++++++++++++++-----
+ .../selftests/bpf/progs/core_reloc_types.h    |  2 +-
+ .../bpf/progs/test_core_reloc_kernel.c        |  1 +
+ 4 files changed, 22 insertions(+), 8 deletions(-)
+
+
+base-commit: 988a2b6378e65021d5d1e4a001f5005f5bfbaa54
+-- 
+2.43.0
 
