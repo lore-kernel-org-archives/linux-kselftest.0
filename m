@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408266;
-	b=5BMThOq8hNAINIzY4+NNvPe6/WCdpElT6CzTOfdYajVHXdJGfaYAYpqRKzQ8n1wDViwI
-	 zwin1oggeBFfH7HBBD3V+cYi4puP/uxjse5KRxUGLPxcnzbFnX/AwPVoX6ZZ7/c2134nj
-	 I9k2M564HR0AZvpfQ+e8Pvl/EfWgs24UiS6lwhDk2Xv0C0ZHwW1MuBLWQt5CMZOgq45EA
-	 Wb1FvxgHtuvDa5NiwOD+QJd9xJzOTuEQ/GmR0ImArJpTcagbUrXoT/XytSLf1QTIIq7Yy
-	 GwwZjcFJ8xoh+iZFopMSm7eb071e8VbwaSoqBV/be0e3fvvevTRA2sNh9FUnppTTtew==
+	t=1796408352;
+	b=gDYKoMRCmIbVjmrH7nUE+gdnyLn8mm4GH8Wzestv2zqWpT256ubE1jljYdjcGUVhlknu
+	 8U+9yHhgwhduJ3sVsJLvYXW1mQ5/v9M8Vww1F2iB8hleZTL9vsFdNM9ohHkaAaxG3JQTX
+	 awaGQfxPPTCFkx/C0MXChB3+QHtRCB4TckyKhnYXnVMmpkkAstuMUYzbI5n7uH+1mgOks
+	 Rqt22Qb1gv4U6dwCPi5knzEmiZY+3cTo8GzWZebmxJr6UHCUr8Dprj+ThJA/mxLwgOVFH
+	 fpkS5v6F6iacVv+GfVd+Al3ATyyZ97XCMhFppnZgwRzcPdSKbdboeelFYD4q88z4Nsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408266;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=HPhdr+M/Px3JCpCYdjnjgXTn0CegVFlPrVxoRrrmWss=;
-	b=5TDQCvOycsUs5lqZPKCn+UOxClsV0SKZiAKTHjtmTnE1XDOIOPSI1nKuR8RJnUKlKhtm
-	 5ox1FAlEG2ah8psbhsGas3U3hTuYA4bZ00cT1V0qvyS29/Eugtrj7lu9HEiVGhrnKsM4r
-	 xTTBBeKMOHs8AMt88DVBTX9w2rYsXkfSF/YeqwtTLL5zNy4ksmTcIjo3nj9sflmvaNh0F
-	 t4b0DlyLl4piePGzwH4bca9sGyxcvpSXkgMttfMOexedPDS4JF8TlHHDmbNs9fxkfGDtR
-	 H9+3FQ/1f53ZKjsZJBzmGEXzBF7aSzTQ6dVzHggrRfWv58Q0vCCWI+wjenRmT4tRJPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408352;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=k8WlGM200wRsyd8Prvh1vW86kW8YIT6aR+KvTmbFeBs=;
+	b=JRzeThR0JxGcKnSgV/5WgzCcGfwXXMITfMjyq7+PfQiq4fuKwtU0R2Cn6jCiXN7glWLR
+	 sdf3BHEd0CQA//odpumNaf3CHB0Q/F8vTySNTc9HIBzzekpP3id2tZzyM1wbUGSGsGg4U
+	 KGTQ4pEPaZtj+ZKUUMokoiusbihS6m5A8h7k4JY98FneC+vhcROLH9y28Woxop9Mz6LyW
+	 1Xwl+v34XZuD5pIs4UtQSFY81qp/UiGjCTkyxCYxfnsHKseKxs7LKFwHK+6PSepLVACrk
+	 WE+Cl12YB5K7eSk32+F35xZvsBlvoVDDUa5L3J48HyKNUEY4I/w6klfC+izBBmGFOYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y87l8VaH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByPOF2VK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 257DF606A322;
-	Fri,  4 Dec 2026 18:17:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4E3D606A32D;
+	Fri,  4 Dec 2026 18:19:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y87l8VaH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639971F00A10;
-	Fri,  4 Dec 2026 18:17:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByPOF2VK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 128E61F00936;
+	Fri,  4 Dec 2026 18:19:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796408265;
-	bh=HPhdr+M/Px3JCpCYdjnjgXTn0CegVFlPrVxoRrrmWss=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Y87l8VaH+65x0/0KfldlrQigHeh00x+u3Nncx4lWHfyLSImcVE8ZepZrW1W7XgT2/
-	 iW9onScYTeKUvm8XX0ndsvqHsT4HSuZIeSBHEJ2sTyC5IdCQMVoa6tzjcDlQ2gSsjU
-	 0HYpNTsEqVI6Gg4MXBP0EJ3LjCjU/7QdeaLK17K3LjXZ2zF7o6B0VOXJ75vSvtOwib
-	 bQ9Lc13XPpxw+HVPTYr3vfnxgf8scyNmiBbR67foksu4EUBZLhrV5d6gRP17v0YZHV
-	 QpWVFCyAlVp1CldZbGFXHw+tmlaYfj7iDGwB7MkTJjppA5qWEPMsKX0Rf9Z0TBlVHA
-	 POCE9aLe5NcIg==
-Message-ID: <3f3aa6ef-60da-4320-ac05-305311fd6dd4@kernel.org>
-Date: Fri, 4 Dec 2026 19:17:31 +0100
+	s=k20260515; t=1796408351;
+	bh=k8WlGM200wRsyd8Prvh1vW86kW8YIT6aR+KvTmbFeBs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ByPOF2VKN7X4eiQJ9MshTnPOo7YQfNd9a3CtqptXdapBZVf8NCOW4JXt6GfQNG8Ji
+	 HXc4jcAEquiM8l4tCUxh3Y5Fib0V4iImEPZkhLZFg4mAecX/W5oz1l7MuskkaXpElq
+	 TYyRJoI/1qAtw5SEveChldYJKMQogA1wPERk0aGhwjDt0QsJrwdF/S60n+Af+aCesc
+	 ADMSwZxmhNFtSrq7y09BSs3vVZaEvpZ4uF23urqPT9Mp+PwHBo7sRBm8ZRo8jkfaLX
+	 H6k6Wvh2R1rf7u8227OQkVDzFsJu1+jqgHkJzBKY7kFQpPh5JV5nDW34et0oYvei3W
+	 vhLwpzQKU7dRg==
+Date: Fri, 4 Dec 2026 18:19:07 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>
+Cc: Andy Lutomirski <luto@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v3 1/4] selftests: vDSO: vdso_test_abi: Also test ALARM
+ clocks
+Message-ID: <d786c1fc-b987-456f-8de2-a28e3f1df8e0@sirena.org.uk>
+References: <20261110-vdso-alarm-clocks-v3-0-8f3c0c5b5a11@weissschuh.net>
+ <20261110-vdso-alarm-clocks-v3-1-8f3c0c5b5a11@weissschuh.net>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,114 +61,111 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v3 00/12] psp: introduce socket-less associations
-Content-Language: fr
-To: Alexandre Cassen <acassen@corp.free.fr>
-Cc: Todd Bert Freed <toddfreed@meta.com>, netdev@vger.kernel.org,
- "David S. Miller" <davem@davemloft.net>, Andrew Lunn
- <andrew+netdev@lunn.ch>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
- <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
- Donald Hunter <donald.hunter@gmail.com>, Dragos Tatulea
- <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
- Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>,
- Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Wei Wang <weiwan@google.com>,
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Qingfang Deng <qingfang.deng@linux.dev>,
- =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
- Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
- Hangbin Liu <hangbin.liu@linux.dev>
-References: <20261124221758.3230929-1-toddfreed@meta.com>
- <290defad-73c4-48e7-992f-2f34e9520bd9@kernel.org>
- <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
- <ec7fb901-625d-41b2-a80c-94e733d4e739@kernel.org>
- <5a9668b2-2405-4215-a6b3-057b4cd7f9e2@corp.free.fr>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <5a9668b2-2405-4215-a6b3-057b4cd7f9e2@corp.free.fr>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="MD9dY68n1E2aWWhg"
+Content-Disposition: inline
+In-Reply-To: <20261110-vdso-alarm-clocks-v3-1-8f3c0c5b5a11@weissschuh.net>
+X-Cookie: Use only as directed.
 
-Hi Alexandre,
 
-On 03/12/2026 20:46, Alexandre Cassen wrote:
-> I propose to prioritize Todd series over mine, so I will wait.
+--MD9dY68n1E2aWWhg
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Thank you!
+On Tue, Nov 10, 2026 at 01:19:32PM +0000, Thomas Wei=DFschuh wrote:
+> Extend the tests to also handle CLOCK_REALTIME_ALARM and
+> CLOCK_BOOTTIME_ALARM. These are currently not handled by the vDSO,
+> so will fall through to the system call and succeed.
+>=20
+> The tests will become useful when the vDSO will start handling these
+> clocks in later patches.
 
-I just re-applied Todd's iproute2 patches.
+FWIW these tests are failing on at least Raspberry Pi 4:
 
-> Todd: push yours and ping me when I can send a new version of mine.
+# ok 7 # SKIP __kernel_clock_gettime64 CLOCK_REALTIME_ALARM
+# # The syscall resolution is 281474584329421 0
+# not ok 8 __kernel_clock_getres CLOCK_REALTIME_ALARM
 
-And me as well, so I can update iproute2 in time.
+# ok 15 # SKIP __kernel_clock_gettime64 CLOCK_BOOTTIME_ALARM
+# # The syscall resolution is 281474584329421 0
+# not ok 16 __kernel_clock_getres CLOCK_BOOTTIME_ALARM
 
-> Matthieu: Does the history on my patchset will be preserved ? (I am
-> terribly scared about Sashiko boy :)). Will I be able to just sent a v4
-> and the rest will reference it ?
+which is causing the top level vDSO ABI test to fail, bisection
+identified that it was adding the test so it's a preexisting issue or
+some issue with the test that happens to manifest on these clocks.
 
-Sorry, I'm not sure to understand the question. The mailing list will
-still contain your patches, and the links will be preserved if that's
-what you are worried about.
+Full log: https://lava.sirena.org.uk/scheduler/job/320649#L6888
 
-For Sashiko, I see that you are replying "same as on vX": don't hesitate
-to add something in the body of the commit message (e.g. it's OK to do X
-because Y) if that can be helpful to other devs/reviewers, or in the
-note section (under '---') and addressed to Sashiko.
+Bisect:
 
-Cheers,
-Matt
+# bad: [29beb21c21ada7207692b2d69fc58dcd15dab6e9] Add linux-next specific f=
+iles for 20261204
+# good: [424d82264d1b3f15766eaa2723d27afbbd7eaeb1] Merge branch 'for-linux-=
+next-fixes' of https://gitlab.freedesktop.org/drm/misc/kernel.git
+# good: [31f25184fa85ac925f287e9857914fd9d05deec5] Merge branch 'timers/cor=
+e' into timers/merge, to aid CI testing
+# good: [fd53edfed1fe74298d47a958de6635389c4e79ff] timers/migration: Read j=
+iffies only when the migrator walk needs it
+# good: [a877a3089b96ac0f7f8aa65a05ae5a441dbae1a5] vdso/datapage: Correct t=
+he vdso_timestamp kernel-doc
+# good: [689868cc2af9cae9a4eff90eadf5726bdc20cd82] vdso/gettimeofday: Repla=
+ce the clock_data array with regular members
+git bisect start '29beb21c21ada7207692b2d69fc58dcd15dab6e9' '424d82264d1b3f=
+15766eaa2723d27afbbd7eaeb1' '31f25184fa85ac925f287e9857914fd9d05deec5' 'fd5=
+3edfed1fe74298d47a958de6635389c4e79ff' 'a877a3089b96ac0f7f8aa65a05ae5a441db=
+ae1a5' '689868cc2af9cae9a4eff90eadf5726bdc20cd82'
+# test job: [31f25184fa85ac925f287e9857914fd9d05deec5] https://lava.sirena.=
+org.uk/scheduler/job/320558
+# test job: [fd53edfed1fe74298d47a958de6635389c4e79ff] https://lava.sirena.=
+org.uk/scheduler/job/320482
+# test job: [a877a3089b96ac0f7f8aa65a05ae5a441dbae1a5] https://lava.sirena.=
+org.uk/scheduler/job/320825
+# test job: [689868cc2af9cae9a4eff90eadf5726bdc20cd82] https://lava.sirena.=
+org.uk/scheduler/job/320757
+# test job: [29beb21c21ada7207692b2d69fc58dcd15dab6e9] https://lava.sirena.=
+org.uk/scheduler/job/335765
+# bad: [29beb21c21ada7207692b2d69fc58dcd15dab6e9] Add linux-next specific f=
+iles for 20261204
+git bisect bad 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+# test job: [f73ba17fefc23f848ce829bd5f1684207bb935b2] https://lava.sirena.=
+org.uk/scheduler/job/320412
+# bad: [f73ba17fefc23f848ce829bd5f1684207bb935b2] Merge branch 'timers/vdso=
+' into timers/merge, to resolve conflict
+git bisect bad f73ba17fefc23f848ce829bd5f1684207bb935b2
+# test job: [befb4225588c93796054be49dc589c20ad848ce5] https://lava.sirena.=
+org.uk/scheduler/job/320649
+# bad: [befb4225588c93796054be49dc589c20ad848ce5] selftests: vDSO: vdso_tes=
+t_abi: Also test ALARM clocks
+git bisect bad befb4225588c93796054be49dc589c20ad848ce5
+# first bad commit: [befb4225588c93796054be49dc589c20ad848ce5] selftests: v=
+DSO: vdso_test_abi: Also test ALARM clocks
+# test job: [308b373c295853b367a42b6f62df0ab2007065e2] https://lava.sirena.=
+org.uk/scheduler/job/323240
+# bad: [308b373c295853b367a42b6f62df0ab2007065e2] vdso: Add alarmclock supp=
+ort infrastructure
+git bisect bad 308b373c295853b367a42b6f62df0ab2007065e2
+# test job: [befb4225588c93796054be49dc589c20ad848ce5] https://lava.sirena.=
+org.uk/scheduler/job/320649
+# bad: [befb4225588c93796054be49dc589c20ad848ce5] selftests: vDSO: vdso_tes=
+t_abi: Also test ALARM clocks
+git bisect bad befb4225588c93796054be49dc589c20ad848ce5
+# first bad commit: [befb4225588c93796054be49dc589c20ad848ce5] selftests: v=
+DSO: vdso_test_abi: Also test ALARM clocks
+
+--MD9dY68n1E2aWWhg
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsTBBoACgkQJNaLcl1U
+h9Cf7gf/VvyxLbV9UR2yW/NbckXuSVCB/ATZOqVsm4H4SlHYbW7SQ3juiNk1++y9
+4EjoubZF7bGgW8fgQCwTMrV+24EGcXI9aBlnOcHH2Mrh6MJhZ+3n148TDuSPg2dP
+0G6rNFa23ECwVtACXW00A6UBgIMWAyAdWfwHn+8fGWfuikM8Pw1T4/uBgA1Y0Ip7
+fOJrBsHa3nx8OGd8h3fAX8tugpmIJCwBX+ZqRFLfEc6Ybui5wEuEWWUXwqQ0n2Dy
+6r3+kN4+Cv4bVyl4h+Ngjy5huNrxioqjfOgc2zYrHFz3GhDPXHyQSJTFPOs+uyak
+gFdleOIk2Au5B7jTK0Zq0PzQg51Gkw==
+=MiaG
+-----END PGP SIGNATURE-----
+
+--MD9dY68n1E2aWWhg--
