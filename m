@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796362985;
-	b=wJDq0P/zZcsMwfdIZbcpyvRwgxDczShaNeTe1BJRkEUzx1Wv30eYOEfyarMInlk8Edc1
-	 /47Z7y+on5HseHYudGMAIUYfITRRl126/FuvjHskU7g6ulU0wMiDn4XRMelSJdydPcTiv
-	 mFzevKbWO0FHd+TsUkLhEhS5+/u1sja4YpfZ8vxaXcoD1uqkiUX6h8bubdt0NEpIQRe/v
-	 h8fx8rWVITVyUgTHEAAsgaZe4vduotSxRj7Z3XCJ2+eaq2isuZaDgxZiJyP43oLGXKZAn
-	 2V2wD19+9ReypOGR4yclom2IfPEtInoE6O29+boWyzlMCLIw82/jDmXn3X2HXf0eyQg==
+	t=1796362993;
+	b=lsjKvzva/7dXDy7s8GepWooDLJrekif+3hMat0tXUWTOVfco949R8D7GZz49sJ/9iBmC
+	 pwjIzFhyFQmU4Q0Tee1Po8tFKl/BPDRsESrQn3k/k5KovoA3aX2Fa884RhFCgn681RF9f
+	 Uw9JoaibVjpXRmiGAjmg39212SVghZleTGp2lyM0doDGd4UULHFLgS/dEw2mA/WumuBpC
+	 iqIaomtyUAENBr/umNAobX4q8Yei1RtnG+oFJj5RbeexrzwTqhsPB7sZPxlkuumjqgub7
+	 gZI6kNOEW62ykNcgsyYQncFsUfDlYjjvFAAoVT2O+FRsGmVjPQU0T+whU3dtrGcBb9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796362985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796362993;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
 	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
-	bh=Rt2I0fx6FzJ5dL44tpg3RS7t5PVUotH1VZQu5kNG4tQ=;
-	b=N1gXjfdJxsq0mtLl7OwTGgYQObi61EwbhL1cpJNrmpFPMxF8q6mnupYGNEj5yygeIg/I
-	 lhw9CnD/Re3lwu0cde4k7n22K2jEnOygfVhu9EDnr7QlmhsLnyb+Uby1atkmAMqQOdCnP
-	 3XtPQ049P7yxA8absfeCK8ZwKDj+BVz4aYUPhrM0HMUrDWf8BQKYv/ycm0ebu+UawGJ5U
-	 MqJyPllWJY+dpwXdsticvETowdGPr4Dem7af23MksVE0Fb4iXc30dGgYFuvzKRM2dWypr
-	 hKgcJLai3XJWFh+FaXQLEYuI2iPZY0FapxEVHK7IkW1jrcCfLz4OxuegHVhFvSMKnSw==
+	bh=ig77tza6VKRYLTsiLpG0mZ7yjPkNF2KcelXMr20yL0U=;
+	b=Zg1TlwYJmCytAymzLk5f7p5Jt73d3qwlEJIyOIYf5rS2biJDR/mDL3/pKHbnWgY6yI+Y
+	 5P5ZltFFxDFdYnwS+OiVhiOFLg4kUpl0bmvVjxY4ivvpOBCPQgcdlY0OYzmxdhualOdHs
+	 mRovNndgUpe63r5MyzjOBBMv0o/+aE62PUOGn+0MI6KXyxFt7koNQ2Ty5H7JIIJ7KalFw
+	 RMpBC2gXat/msu/2OL7tPm46PLW10snPOstGztqGb2jZOfrifAneLKwmfznteOwBoFYbV
+	 +ps6LIu/iu3nk7nRioRYi4jfM9rDZPLmD/eFEZhkQLUvVM3JnB6azXNrwbQMpUHTWEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLR8478U;
-	arc=none smtp.remote-ip=74.125.227.139
-Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z4OYOiV8;
+	arc=none smtp.remote-ip=74.125.227.130
+Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0921606A32F
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 05:43:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0921606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA8F606A32C
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 05:43:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EA8F606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLR8478U
-Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f14dd53363so1787875ad.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 21:43:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z4OYOiV8
+Received: by mail-pj2-f2.google.com with SMTP id d9443c01a7336-2efc8c9ba9fso2694865ad.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 21:43:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796362984; x=1796967784; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796362993; x=1796967793; darn=vger.kernel.org;
         h=references:in-reply-to:cc:to:message-id:date:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=Rt2I0fx6FzJ5dL44tpg3RS7t5PVUotH1VZQu5kNG4tQ=;
-        b=gLR8478UgsX9iuZfKkPl7lGRgeWnvG3MdO932wD0eBtjxypHrT5zJtNGBwRNJu4dbH
-         5eAYdZGz/DnPIkaa3MYc4hzeYtRehf7leGURvJx+IzXFMsQcMlBvV4ylHkVOh3eNuQEx
-         d7uBmv246IvbXdhXzW5QFp+D0huwRnSNwHf7ioF90S3kkEHYp99t2J/SAW4WZfABUVUC
-         ItehUyhhJi4xsX8UQh0+ihNfOSLGSX2gv6taHTQt73q2nwRRSlkMFtPUp4Z2vYbXhRBB
-         h6xpI9POCEW/5UfICl9qV2pYmZPh72q9ZMkuoTMfkSHbmsoulxr8e1kvBTlioqrUdJsU
-         RuPw==
+        bh=ig77tza6VKRYLTsiLpG0mZ7yjPkNF2KcelXMr20yL0U=;
+        b=z4OYOiV8gLnxIgJ5blyXTcbramagEZS7N+PHW3jr6os9ghenw0LCkPOWNd56YGJfZ3
+         bPi/nWe32liw/8nC3JPV47PNZBu/AixgMsAlPKWwXosMW7EvfHuuqhzSqkST9v1qp+1r
+         hya0WerDHcHoTaipwKsq1yu39BNkBcHhlaoq5FsIzKZ7pDZxQYGOMai3MByqd361N3II
+         /SNVtAZsVFyIsWcPQctqvW0M6lD9NMwJTzEKdBdIOCJ92ER1OwT1cBPHnuw24t28VI6B
+         v1QotEJR22+82atGx0KeAvLMzSLAjdxm/gzopcbJaeU/SKWVfPJuz8fdAkJJ1g0tdAL/
+         5BdQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796362984; x=1796967784;
+        d=1e100.net; s=20260707; t=1796362993; x=1796967793;
         h=references:in-reply-to:cc:to:message-id:date:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Rt2I0fx6FzJ5dL44tpg3RS7t5PVUotH1VZQu5kNG4tQ=;
-        b=km/5ke1lmCeX8riYQF6djwYH+CXtgOK+zFGjrN2TscBSHjebuFBAe2PVnp6SipXmsi
-         3iHqF4aCtzkN4Kc0B5xriWs7PCICOmPAESN2Pae9kzFs2/nSGQjGW3VZHMbs3UF25y3V
-         zF8vXiPDyOo79lhKz6qJq1xC76WFaqNhQgyWpsZd2nonCgcuzcZ0Uti53uuVxaMsnDTk
-         QqAwpohf8OQqe6SRPEAPZehxPDg2hV2TnhNeKYXjmMjN+3pv6GeoFW1jYPxhlvvRZ8TK
-         rrI0lMj5XxFeQiJl7oYf51p2w0poUaJ01swXnKSmnLtckGvg68E1Xk0AMtdyECCBioQ0
-         YilA==
-X-Forwarded-Encrypted: i=1; AL+hErHLr8EaXxVGwuxswKukPzHqySjnt7UI8/ouExDb+SaXdQzVsZ43o7Tdanvqg5LC+oPLYunLTLjy9OD3JLch1L0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+hu4GW45gYSqwLa+bkxeOYy7BAlv8YagGczODkW3oBdYcaxvZn
-	MQkXGCBLktUy4t/3pVlmVrTMeUQKx6FlKtIok8Pm9DFI91xs3UzMRqu1
-X-Gm-Gg: AZFdTZeXlBLOofwLdZGHogh3vtxTE662HaStu34/oC8MeMKZAeIE/igb54BXEPiYGzs
-	BLtS3YWul4PWfTrHNs66Mn0kBV6TDmAJA+si7rxnCF7fzET1lj6N7vBCMMOZl0Fv0Lk6Fn/pFFh
-	AaCSp6GOOj64mOMUqWdfOvoIIQOMj0aIN2AcRkg7l/s3vhuEjaKzFGA4+6kQ4nT6b6G6uqHlW7d
-	TLVLPrmgsrLkxNVC08aa5K/OyBJ7imo75QabcyPOuB89+w21rva6+/X6lNazZtKfghat7T+oNI5
-	77ZqZ7BV/HfvCYhepBeozHKW7QqsWGJkSsBgI5pVC0CJqvVz7iGpC4xePWT8ZJIMlDmeYGyiyR+
-	oWrkAW/HEbcCXRtilLOKQBgjH2u4AgZuD2waJ53jKXnrLLqUlm4rbEq3QeSsDSKuc2vePi6/9FY
-	AHj2mvfggAgkiGO3wb8X3XjLwXJ0vALit+p5SCCkTM/QF/bEG9XmySW+VNEERvL0AQ0j5Mhs0jc
-	exXCqdgbyyxpjzczpKY3ejT6ZQ5PGl5WNeCK2RDpFpfK3gpV18SfRMynsJwrsnhHM0+y0YMS+fB
-	NoLc4qbO6K3KMVhNyMHhHgM9so+hu5BciwyQ2CaMiLOddCb57d+NngP4o9dNvS3ycyVA32b8A6B
-	1GuqII/02fbT+Ym4V3mmiMzOODTBnBRlXo+JQ380KJCTJCKG7zl+58/20qfnsbro=
-X-Received: by 2002:a17:902:e541:b0:2ed:2b43:483c with SMTP id d9443c01a7336-2f1ba1abab3mr8900215ad.38.1796362984079;
-        Thu, 03 Dec 2026 21:43:04 -0800 (PST)
+        bh=ig77tza6VKRYLTsiLpG0mZ7yjPkNF2KcelXMr20yL0U=;
+        b=ZUiO7oCWeWrkMQx61TswCuYrKQTjUJFdJURuVx2L1UItacnCxqwtxXvsyEKf1XNGiu
+         uIknIyN9AN2mOyqxiYUWPhcCsd0j2hjOW6N1/LJ4UWUl9JvmRH47YQ3MKMm0xKNCpPwg
+         5S5oKxkWxFNicYW1L056z81O0RpDcItMDReF+jrYWLNJvXeCG4Ymh9tDCXpYV8UnQKMV
+         MtyMSh14Gv1vCIq7F/vZoCKvZYBqxaxS2239oTBnK26eUULyL+Q85fMSWIDcfdJ9iumv
+         6kSE1l/+pArvgaTjlPYgHM6TpCkcd20Oddd+5XMU1OTUx2JRxBpPWMZTyFmqHGve/hBa
+         KtPQ==
+X-Forwarded-Encrypted: i=1; AL+hErHLVAfozBhtIwDuAc2Ub6XH/OvlpChgkFC6MqCLWMUpM7mvs4ABTrQMsMDCxaJud7Gft6v4rsh6IDA/HXC5o38=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1RNH4gAwqEWfQs5euXQD8jRGHv5QBjkBKNGNcDMinI5Dy60qo
+	ZHV4xCVrUR3zY/6P6hXE7LEPtXxeIl/PST6R676/W3KD6ADsmHzMTzAC
+X-Gm-Gg: AZFdTZcanHD6Hqz14bmkip6Fi7qLy0f582HUPT5iU8sj7sSPAkV13HvZ5vXNz31h4p+
+	WLOcIS6EJ01AUc/FvVxx8TeV0SgJAzD6UzmzBqFA41yaVblWpEYX7naWRpOkAHTEifcw5VSsFMb
+	7GC7g92eiPCdgdT4B97AosocmiZcV7CKiLhVit2B/SQKOatLDbSLmLy8XyPyH7bumdfDx+dXaVi
+	iP0ge+NhaSVJdAnAQwt9vxu6xHqdSQ5u/+BTC62C39iWmf18NLisuv9+VJ9ZSeYOXZwYwbhYWTP
+	l8gs0DkYXXYBLVBbAqg2qzJQyfQ7aBeUPHjwgubvkfK/xE1zd7FD7TQaM4anZUuVId6QfmbPwgj
+	y4OaeWDnyWNsr7tVnd8cFb33+M9Obf59WQjJYXhAy2ZUrxREPwjVjBJY5seI4OIjpicsoCj6p2j
+	rduhtV1nfv+MK55iv3hwc1fX6fBby8idx0Qjz0enaFdKcEN7roBUUwgTwRZ2YbbZ6ENrdBNBj/K
+	0DUESNYqOD8WTTqtjdEJOzfwKL0Wp5OdqQswLVprhUuKsHeyyzDfxyEZXAiVAb9T89PDVQR+fY0
+	MhcqhkSaNn8zCF4ZOA5dHwXvfhWUKts1+p7Z+KhEvfllw3P9Kakl8IS5DyWRvdfbkVchpLzZ0bK
+	BY+5UbQhiSK1yyEgolfTquym6RMGI9NMUD1BQd25OCkgLc2yF8ZDHSNcHEGNtxw==
+X-Received: by 2002:a17:903:b0d:b0:2ef:cf88:25e1 with SMTP id d9443c01a7336-2f1ba009a06mr8407375ad.5.1796362992549;
+        Thu, 03 Dec 2026 21:43:12 -0800 (PST)
 Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78fac23sm5103865ad.18.2026.12.03.21.42.55
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78fac23sm5103865ad.18.2026.12.03.21.43.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 21:43:03 -0800 (PST)
+        Thu, 03 Dec 2026 21:43:12 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -91,44 +91,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 3/3] kunit: add tests for the test attribute API
+Subject: Re: [PATCH 0/3] kunit: add attribute API tests and fix two
+ filtering bugs
 From: Aveline Noir <jm5905938@gmail.com>
-Date: Fri, 04 Dec 2026 16:32:25 +1100
-Message-Id: <179636234581.129979.7584710169510763123.b4-reply@b4>
+Date: Fri, 04 Dec 2026 16:39:27 +1100
+Message-Id: <179636276775.139641.10306192429857607295.b4-reply@b4>
 To: Miao Tianzhong <3514767322@qq.com>
 Cc: brendan.higgins@linux.dev, david@davidgow.net, 
  kunit-dev@googlegroups.com, linux-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, raemoar63@gmail.com
-In-Reply-To: <tencent_D9A4E7FB3D4158DF3F9D6426B095639EDA06@qq.com>
-References: <cover.1796351229.git.3514767322@qq.com>
- <tencent_D9A4E7FB3D4158DF3F9D6426B095639EDA06@qq.com>
+In-Reply-To: <tencent_D32781991C87D53E3D2DEED9C25AFE752509@qq.com>
+References: <tencent_D32781991C87D53E3D2DEED9C25AFE752509@qq.com>
 X-Mailer: b4 0.16.0
 
 Hi Tianzhong,
 
-On Fri, 04 Dec 2026 10:57:22 +0800 Miao Tianzhong wrote:
+On Fri, 04 Dec 2026 10:57:19 +0800 Miao Tianzhong wrote:
 
-> +static int count_bits(int mask)
+> This is my first series for KUnit and I am still new to the kernel
+> community, so I would really appreciate any feedback on the approach, on
+> how the series is split, or on the way the tests are written.
 
-hweight32() already does this.
+Welcome! I left some comments on the patches.
 
-> +	{ ",", 0 },
+One more thing, the patches are not threaded under this cover letter. QQ
+Mail replaced the Message-ID, so their In-Reply-To points to an ID that
+never reached the list. Sending v2 with the b4 web endpoint should avoid
+that:
 
-kunit.filter=, used to fail with -EINVAL, and now it runs every test. Is
-that intended?
+https://b4.docs.kernel.org/en/latest/contributor/send.html
 
-> +static void module_desc(const struct module_case *param, char *desc)
-> +{
-> +	snprintf(desc, KUNIT_PARAM_DESC_SIZE, "%s", param->filter);
-> +}
-
-Four of these cases are named module=foo, so a failure doesn't show which
-one it was. Same for some of the speed ones.
-
-> +		kunit_print_attr(&suite, false, 0);
-
-This prints nothing, since no attribute is set on the suite, and the test
-has no expectations either. Maybe check the output, or drop it?
+No worries about it though, and looking forward to more patches from you :)
 
 Thanks,
 Aveline Noir
