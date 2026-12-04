@@ -1,55 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416960;
-	b=fNVv+YCrPvqWxYiqtP6Xx0t6BCMbdav1r8kme4ouSh2E7zhj68ibRxx5rbe1z5C4u6Oj
-	 wGzY5moK1EGMrw9ClChHmKBiNjWgseIsDi/e3EF609j9j/5hY23hi9KKCodJ9YFL5arU9
-	 aO2kaZRxciCxu5h1lQegrynWK2R2m1DB0W4VFzaRFbd9oMahu3HD3OEa/O5tx031m3sT6
-	 2b5CfXSOn5uq7mu15jqCA0pvFbTj8qwDez9GPJysEnhrIp4Zk3/HL254pM1rIXZ/dVH6e
-	 em88vjhm3rv1VVN4uxHQC4YYv+fCxaycni7h0Us5RRMDAjpWSG15jrGIa+c21jsTrsw==
+	t=1796417074;
+	b=m7sF2E85y0qdk8AfrKMidnlLkpPz4PJSIQYsZDOGbUBDPvo/W5iXJWOfLpuYpZiKhoE4
+	 Uf2ZQiF8IU0UR8ZEULlKrlwbxcuEdrw9OWEoPRwirDVb6DSShP0mxBJ+le8JI2y6vNnQe
+	 u2nvOX3+1KDtv8fXPkfN8cOLW0rb0wX7e5qG3hNnr6BaX1kTR4hDtoY8GHGLg+adld4AO
+	 O8xuQtJWO6BCdwmXEF8ozh69ThhZg5lEB0G6SjXfBIAff6Tyl6+OmF3jvR7im7tbP6NEz
+	 leWb/CyfcaUogUb2+Ll74WAiCj1r4GvPx2W0WLZY7GaN3+GTx5pMxA6rmtUMkSHNguA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416960;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ojkNKFs09NTdOHXbMaupKpZ8nallNM+HaENxTTYaACU=;
-	b=2BhaaB038dW4pwn0aYrnNPTOmAwRkbsjfsv8w/F82B4uUEPPZtda85NO3jrEyz3zwTS/
-	 6J/QxdwvAHlhsMn3x8Y2z0gurS3BZyBZCzEt7p6uCMNd6X2DcLWnpFVtuBWIf2l+TugTI
-	 4Dq7vW5QeyEPBg5D8cFwrEETUcYcP9ttgF3LMSEZWcf4QFRstjPopQ7IUyPEQHQnoI8NF
-	 Ky1xx4UCHHUacyLCSZ4mXrU+MJSygZbGZBs8tL4hFiEyGIxPvpyVpcJ00IjUljGcGmUO5
-	 p5Sd9FM8BsSxsc9tpFdyq8lqLHElnS+D2EsE9/8iSifOZXX6ziEIbrOcx4Bps71jmPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417074;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=NBipODLpjFZmmlLzZbx6bcHCsZNZSz8OmVmtCWkAfhc=;
+	b=ku2dYdfFkelEpp2hkMP9qeY7ll93VWR73nhKYYCPsd6T9gYgUK674BnwTVDEMy8h5uwO
+	 NAgJnD3HQk0Xzw6jwG067QqLTYRti2yVDtEfbyhOhzX2QJI72paWDRKzlOFQPahowh09m
+	 jWUm2mJa+CI1hUzkIvuY3yLFGky1c+r1Aw8AXEzZgFsFSfP5NqLotZi+aJwDtR+f3+ozD
+	 LfwNezxSo1uajJFMV0FQtwuJ7QLYX7frw37TVvX6qDMywDsPXoRq55jyTaeaINb+frQ/f
+	 KVbyT52CbIDGN3RqaMvs077cBaGaUWu9We0tIFY+8ndYXc1WBpQ11Hav8E/BraCNIOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lYJnAPQF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S9SRZNOR;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A78606A322
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 20:42:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 206A7606A332;
+	Fri,  4 Dec 2026 20:44:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 206A7606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lYJnAPQF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 778E51F00A18
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 20:42:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796416960;
-	bh=ojkNKFs09NTdOHXbMaupKpZ8nallNM+HaENxTTYaACU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=lYJnAPQF2mkY8kSLO11EIFvjWAI6ld65o3sW87bezP4OZAVQ9NeOR0lmZ1livr1Vz
-	 k/+VyLtwsIXYbny1Ce9/I030Avzb04AV6kiDW13ARu3ZK7oYmeG4HhRd2yWASUR+Wm
-	 BifgSlHJAlcM074gQlvdR7TD+ffGi+58V6n+CD8bhYc1mCe9spC/CQ4LghqqxuE+N8
-	 GNFS/m1wJBZ56nGsbuHAGecKH8KWC5h2P9592QFn3oEBusZTV7rV79iLnHAZ3VRh4L
-	 QLIrZGHais++ycqlc3MCk2KF2dPKM/3wN0fQwVNWXFLkDbhlLKM59D77sOImIH9hLY
-	 AgsZqs1U5ItuQ==
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3afeb9b16e8so12218261fa.0
-        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 12:42:40 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGfkmmAdlZz0yuEMA1UbaMjVGDQvnPN6SwliHU3PJszpJOGv6+cP232MqEQYqDxSMmgsickJmPfeZhRuP1dJQg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/qASh/W5V5r7o6zI3kFtwxAZiN9zjfixm+KcMpF79twG/VRWNG
-	ukfQKeTSlRttHTNMCrTokPRSJ26t4c+SuYS9aH+LqNXuJfpUjHXMWzoQyIrKCdF3KZdsO0sJq5g
-	k4WwRNR+cHGb+qZeXnnjlFVJFYsYo9r8=
-X-Received: by 2002:a05:6512:2216:b0:5bf:b996:d8ee with SMTP id
- 2adb3069b0e04-5c3861b8982mr765810e87.47.1796416958892; Fri, 04 Dec 2026
- 12:42:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S9SRZNOR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796417074; x=1827953074;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ZfqkhERz72J/LnPq/KnLivm5pp9FfBMC1LDyOnBU2Ms=;
+  b=S9SRZNORdP3hcHOShzWluAkFJrskkEz7RUlYXbzH8nsOR7p0j4NnBJSD
+   uyrGtGmIZgySlZgaiMUcNuJb1vCJ1BLxuYaogGnBwIv5W6k0ooFLE7vhY
+   CjR2MUWCNoUGQWnEgBvNXBPS0RrJO3krs/WPAdpP8wi9RO28dQ/65PSfh
+   ctzUcYq02UbQEjiVJCTSR4HfQM4aldmqFDrL8QtvdejNUNN10KvPYUY3d
+   YYvM8KUy5xIHvUes1pr4n9OXTjroGjkSfRYEpf1tqntsc84E12gCQAHD1
+   ukNkJgg8m3zHP6IodjQrnJZKdNiv5m1zeWpx7fY8Ns9kpeocKhwe+8U4u
+   Q==;
+X-CSE-ConnectionGUID: zqw9PwWGQfKaezzLYHHnzg==
+X-CSE-MsgGUID: O1Uxo9hmTA+aD1Go34/skA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="160791"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="160791"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:44:33 -0800
+X-CSE-ConnectionGUID: KBhiV/sxTviWoWqEGdRCKw==
+X-CSE-MsgGUID: S6HUfg39R/uTxko2sTNJ1A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="15921997"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:44:28 -0800
+Date: Fri, 4 Dec 2026 22:44:26 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Gustavo Luiz Duarte <gustavold@gmail.com>,
+	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, pmladek@suse.com,
+	john.ogness@linutronix.de, printk@lists.linux.dev,
+	kernel-team@meta.com
+Subject: Re: [PATCH 1/2] netconsole: give the console of each target a unique
+ name
+Message-ID: <axMmKtBfzEW00KSR@ashevche-desk.local>
+References: <cover.1796410817.git.chris@chrisdown.name>
+ <17873a1a6af2e6523697df22d83bb0a25b5298bc.1796410817.git.chris@chrisdown.name>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -59,86 +89,116 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-kselftests-cpufreq-exit-status-v2-1-d7ce1f091383@oss.qualcomm.com>
-In-Reply-To: <20261204-kselftests-cpufreq-exit-status-v2-1-d7ce1f091383@oss.qualcomm.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 21:42:25 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0j8ikt8r68OrF3sWde1GcNa7Of1R1rs7j7BhCZ5cFf5zA@mail.gmail.com>
-X-Gm-Features: Aa3M54qcpWlkFOLEOuGy6vMQMoseB_fbz3MlO2GQJTTO2Ohk0H_y2zNE6ceNOjU
-Message-ID: <CAJZ5v0j8ikt8r68OrF3sWde1GcNa7Of1R1rs7j7BhCZ5cFf5zA@mail.gmail.com>
-Subject: Re: [PATCH v2] selftests: cpufreq: Propagate do_test() exit status
-To: =?UTF-8?B?TG/Dr2MgTWluaWVy?= <loic.minier@oss.qualcomm.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, 
-	Shuah Khan <shuah@kernel.org>, Muhammad Usama Anjum <usama.anjum@arm.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, linux-pm@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
-	=?UTF-8?B?TsOtY29sYXMgRi4gUi4gQS4gUHJhZG8=?= <nfraprado@collabora.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <17873a1a6af2e6523697df22d83bb0a25b5298bc.1796410817.git.chris@chrisdown.name>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 4, 2026 at 3:45=E2=80=AFPM Lo=C3=AFc Minier <loic.minier@oss.qu=
-alcomm.com> wrote:
->
-> main.sh runs do_test through tee and checks ${PIPESTATUS[0]}, but by the
-> time the "exit ${PIPESTATUS[0]}" in the if body is executed, PIPESTATUS
-> has already been overwritten by the [ test, so the script exits 0.
->
-> The exit status of do_test() has been lost since commit 40d70d4d6097
-> ("selftests: cpufreq: Write test output to stdout as well") moved it
-> into a pipeline, so that its exit no longer terminates the script.
-> Commit c7e84706fd3b ("selftests: cpufreq: conform test to TAP") added
-> the PIPESTATUS check to propagate it, but the check never worked.
->
-> As a result, when do_test() bails out, e.g. with "No cpu is managed by
-> cpufreq core, exiting", the test is reported as passing:
->
->   # Bail out!  No cpu is managed by cpufreq core, exiting
->   # # Totals: pass:0 fail:0 xfail:0 xpass:0 skip:0 error:0
->   ok 1 selftests: cpufreq: main.sh
->
-> This was hit on a Qualcomm Glymur laptop with CONFIG_CPU_FREQ=3Dy but
-> without CONFIG_ARM_SCMI_CPUFREQ, so no CPU had a cpufreq policy.
->
-> Save the pipeline status before testing it, so that the failure is
-> reported:
->
->   not ok 1 selftests: cpufreq: main.sh # exit=3D1
->
-> Fixes: 40d70d4d6097 ("selftests: cpufreq: Write test output to stdout as =
-well")
-> Signed-off-by: Lo=C3=AFc Minier <loic.minier@oss.qualcomm.com>
-> ---
-> Tested on a Qualcomm Glymur laptop without CONFIG_ARM_SCMI_CPUFREQ:
-> the bail-out was reported as "ok 1" before this change and as "not
-> ok 1 ... # exit=3D1" after it.
-> ---
-> Changes in v2:
-> - Point Fixes: at 40d70d4d6097, which introduced the issue, and explain
->   that c7e84706fd3b's PIPESTATUS check never worked (Zhongqiu Han)
-> - Link to v1: https://patch.msgid.link/20261202-kselftests-cpufreq-exit-s=
-tatus-v1-1-05e9c2a9a075@oss.qualcomm.com
-> ---
->  tools/testing/selftests/cpufreq/main.sh | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
->
-> diff --git a/tools/testing/selftests/cpufreq/main.sh b/tools/testing/self=
-tests/cpufreq/main.sh
-> index f12ff7416e41..03163cd7813e 100755
-> --- a/tools/testing/selftests/cpufreq/main.sh
-> +++ b/tools/testing/selftests/cpufreq/main.sh
-> @@ -207,8 +207,9 @@ prerequisite
->  # Run requested functions
->  clear_dumps $OUTFILE
->  do_test | tee -a $OUTFILE.txt
-> -if [ "${PIPESTATUS[0]}" -ne 0 ]; then
-> -    exit ${PIPESTATUS[0]};
-> +ret=3D${PIPESTATUS[0]}
-> +if [ "$ret" -ne 0 ]; then
-> +    exit "$ret"
->  fi
->  dmesg_dumps $OUTFILE
->
->
+On Fri, Dec 04, 2026 at 12:01:51PM -0800, Chris Down wrote:
+> Since commit 0d97bae9abbe ("netconsole: register one console per
+> target") the console of a target is called netcons_<target name>. Only
+> 15 characters of that fit in the name of a console and a target made
+> through configfs always has index 0, so targets whose names start with
+> the same seven characters get consoles with the same name and index.
+> For example, with targets called target_alpha and target_beta:
+> 
+>     # grep netcons /proc/consoles
+>     netcons_target_0     -W- (E  N   )
+>     netcons_target_0     -W- (E  N   )
+> 
+> The targets which netcons_torture.sh creates all register as
+> netcons_netcons0 in the same way. A target called cmdline5 which was
+> not set up by netconsole= is cut to netcons_cmdline0 as well, and that
+> is already the console of the first target from the command line.
+> 
+> That commit said that names could collide, and on its own all this
+> means is that /proc/consoles can't tell these consoles apart. It
+> becomes a real problem once something is keyed by the name. The
+> per-console loglevel series [0] adds /sys/class/console/<name><index>
+> for each console, which is also where the replay trigger for
+> netconsole is expected to go [1]. With that series applied on top,
+> enabling target_beta above prints a stack trace with
+> 
+>     sysfs: cannot create duplicate filename '/devices/virtual/console/netcons_target_0'
+> 
+> and the target is left without a directory in /sys/class/console, so
+> there is no way to set its loglevel.
+> 
+> To fix this, let's give a new target the lowest index which no other
+> target with the same console name has. The targets above become
+> netcons_target_0 and netcons_target_1. A console name shorter than 15
+> characters, like netcons_foo, can only belong to one target, so target
+> foo keeps index 0 and is still netcons_foo0.
+> 
+> The index is chosen when the target is created, and not when its
+> console is registered, so that the console keeps its name while the
+> target is disabled and enabled again. Choosing it means looking at
+> every other target. A target is on target_list or
+> target_cleanup_list, except while process_resume_target() has taken it
+> off both, which it does with dynamic_netconsole_mutex held.
+> make_netconsole_target() thus takes that mutex and
+> target_cleanup_list_lock as well as target_list_lock.
+> 
+> Numbering all the consoles from one counter would be simpler, but then
+> target foo is no longer always netcons_foo0, and target a with index
+> 10 would show up under the same name as target a1 with index 0.
+> 
+> I ran into this while testing the per-console loglevel series on top
+> of net-next, with the two targets above. With this patch they get
+> different names in /proc/consoles and, with that series applied, a
+> directory each in /sys/class/console. The netconsole selftests still
+> pass.
+
+> [0]: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.1764272407.git.chris@chrisdown.name
+> [1]: https://lore.kernel.org/r/at84qygscue8crQi@gmail.com
+> 
+
+Convert them to Link tags in a form of Link: $URL [0] and so on...
+With that, drop the blank line.
+
+> Fixes: 0d97bae9abbe ("netconsole: register one console per target")
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 > ---
 
-Applied as 7.5 material, thanks!
+...
+
+> +/* Return the lowest index that no target uses together with the console name
+> + * @name. A target is on target_list or on target_cleanup_list, unless
+> + * process_resume_target() is resuming it under dynamic_netconsole_mutex, so
+> + * the caller holds that mutex and the locks of both lists.
+> + */
+
+You should decide consistently which style (network or usual) of multi-line
+comment should this driver use.
+
+...
+
+> +	lockdep_assert_held(&dynamic_netconsole_mutex);
+> +	lockdep_assert_held(&target_cleanup_list_lock);
+> +	lockdep_assert_held(&target_list_lock);
+
+Would __must_hold() also help compiler to catch some problematic cases at
+compile-time?
+
+...
+
+>  /*
+>   * Group operations and type for netconsole_subsys.
+>   */
+
+You see, this is different style.
+
+...
+
+> +	/* netcons_<name> is cut to fit, so targets can share it. printk shows
+> +	 * the index after the name, which is 0 unless the name is taken.
+> +	 */
+
+Same here.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
