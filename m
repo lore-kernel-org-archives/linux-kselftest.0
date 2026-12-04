@@ -1,107 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390874;
-	b=CeyH7q/sfwO7tZLO7DRKDxc2UAkoVdkWb8agFcWLvTsETuCPGzUzHAoK4WTTeRWyj+QE
-	 7zM4A44mPt8NLI6Cx6Tbqy3AkHF9CR5foFZbW2+HwzQS1fOJ9iX5ZtfvWER1XAqwpI//a
-	 bLc5llR8whKPypT9VDYFGksP+DMFy5GCqgbTwPw0kcXcXIFaxWmfWHsIjnRS5TQADERav
-	 W7F/rOu0mjSSvXxmdFAb0aLuMYLQ4jgkwyu24xrxwdgz7LVoSM6rdORIp7CVqM0hBTpE4
-	 dC42z1pGLxBlxvuxS5TUvY1jJCoZNm2T8NssUvB9o5IgCtXBWl5esFpF4CB2WcgF+5g==
+	t=1796392293;
+	b=CXyy9C9FxXxIRqDGrT+/HoAtU/a9zgiD8kKq6UPtOGKTpLOmnXYczY07nKLmOY0p9phm
+	 ZqKwM+/VXajN1AlxXJYjZbJO6Jmx/A7ofIVzhSqWWAUoDrk0RqdA/9slHwgejIQxEguq/
+	 BA5CIOqbLI95V81I2z19mBuE0jq4hZPtU9C0Hq7wI6TPgedbfQ1xhCk5F1nmLZUnFkvak
+	 wo/0djV+F6CCtf2RhUL9kB69UQjG1ooQxNrguO/JvD69wVTopsd/alRtGGTnCdx1IU2Mi
+	 YRy3jgOxkJSiesCjiJeHmc8Cf/HQBhz4ywji+bJhQr1md9bIRqcy1hWk0DUeQKMm6HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390874;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392293;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5YRcCiHcntJw2A59NVwOgM1R76sQcTBZ6b4BoWU+5RM=;
-	b=fOgjTmmqQaBnivLnAHhQKLjo/iglGQE3QlYRuBEs1iH9bQdAAJxio2S870agX6YoxHT6
-	 mD2q1VfEBrRovM0puiy1e8OLB3ex61ynItXCSSR1z3PRjmGFDn44aHS8Q90DrgePXEns9
-	 oVgOxqRy3LBAYBoDfYfAjEs1bGiTGopJd282gFc2Djx4hkreV5aYpJCKlOG2SN8/V9iLW
-	 DOdaxt/1VsWWYiFtFwUrzg37uCHe51m9kdmgQZr9epuw469JJMYKpyhud72cDigjhCqkd
-	 G3WogQgOUXDs4Z++QcYzvJgKUi4YUxS/OBgy+WS7jTgDaWakG9AHB9qEnNZ8oxhRKqQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+HwBI06iywIFJV5o5/dcRp1CIGvRGXMcr1T3Z6tUtTs=;
+	b=S8YxvliDSNxeY+VI/6KVCTvxzOoLLON2VIShAbfNo5kccERkVceUhVoKTAU+Dn1Hzd38
+	 iu4eAYAKu/GbK9Ysik/EvGwFXzo0Qc3RM7FkqBn/INONi2rNorLFs1bCRR7hbU+Ik4Sfy
+	 /uUVE9M6/ytX4vvE8q4ASrtOWXp+8pzkPtS/3ZvM0wEZYfz1o7SdVkd3lArn9lsJ5N2+9
+	 CYRVdeUby/xPxJNJGh8lwJz0G7QGalSzNeCW4/Rgxej0Wl5/g1DQ9RSlNqbkCqxiJm+sp
+	 g16ybxpUmtIuV0XGwUPJi/phtRe9LSMOmeLNhfvEJIKIHha7ZTEUS1L6ZXzBQ2vMTPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rXh1z/4x";
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Whkvil6h;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A206B606A322
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 13:27:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A206B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D799B606A322
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 13:51:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D799B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rXh1z/4x
-Received: by mail-pj2-f8.google.com with SMTP id 98e67ed59e1d1-3b3fa8df5c4so424093a91.0
-        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 05:27:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Whkvil6h
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3282db206d3so2011788eec.0
+        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 05:51:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390873; x=1796995673; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5YRcCiHcntJw2A59NVwOgM1R76sQcTBZ6b4BoWU+5RM=;
-        b=rXh1z/4xBFEu8xY6Y3sz6/+Sch48bjosQzBvzq+L+6rJO4V5vhzi16PizE6q46OV4n
-         bP0y3LpqBqqoum5arQgOd8RKIllBf23XEh5uzIVHAyvv0ysmENXfE11E9HBpkSOP1cgF
-         2sgFG8njFRtuSuc/SLaY8hOMi+CrPuPi8dofzHX661YA5NKMSvyRq080sR0BaQAAX5ob
-         bYMRCb4CE68W77pLE4QVBQ/gF/aDiX7TQXSmUQpBFLJo5g8onKig3dTBnOjIHA5Lk63y
-         M+QcKz8laXwy/K6I7Pcx3lFXra1QsBcWD8agkeHv6Ch/iWuHvlbMa7NP0ZsTerLz/wAf
-         9ZqA==
+        d=gmail.com; s=20260707; t=1796392292; x=1796997092; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+HwBI06iywIFJV5o5/dcRp1CIGvRGXMcr1T3Z6tUtTs=;
+        b=Whkvil6h3a0RZ2ps5TiUklexhKRTfJmtrtU6BGbz4DujVg3LdgLSB3l/tRCTr0Vu1H
+         soZ9v+DzgN4LQv9ZLrwCge/0pAUfP2BYiKidaoP0mdgEt2WyPrlMXRx6irofe3wKP+FG
+         +ZEuHWnY0Rl2HJpM4Cu8/oofzag77E0ZiISKFlWFj0/Px93ae3r3c1EQQ1fjZbbFgP1N
+         5gd4x1jTcDhUg0+zARinafCmDyyjGMNgHbzZwEKCfZitZFVh6Qhg6eZEL7DiRIDkm24i
+         7IJAqv4aCbK536NTe/P8pP9gho7/x9OWZsE+5OvaKo5j0xlsVw/8wPQe/NxAWBB7flTQ
+         E+pQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390873; x=1796995673;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5YRcCiHcntJw2A59NVwOgM1R76sQcTBZ6b4BoWU+5RM=;
-        b=LYPsoN/s7Tiq5CMxdzH85ixVBuHn+kO1kXCV1oMwuMZUkk0LJ2R90uBhpA4PsNAeoo
-         rlK/CkpOEd03gcjPTAlcs+AHZAVt4kysLdM4/2vQLbRSp5HkHbPELOmgrUqqW4TW1O8z
-         AqzFMMCICFz3UlA841JuWwqEJIC0xuo5OuiA1aYTnrOyJ3q07VkURNTEipx1v/deXd+y
-         s3pwlADaqMuIIk1MNcNHa/iijAuby2UYosh7jPFRoT2IrUgCc/BPP5ax7WF9FZzgasQ0
-         ooaFeZDISxOk0q1pispDeQVTDmRmPONy6YpE5YLZNCzJXL48ZLu/pURLI/DGVnuUCL3L
-         gW3w==
-X-Forwarded-Encrypted: i=1; AL+hErEYfS6lIeSKSTZx38QAJMXjsTsOglj98rH76FkU3f0PY0AqNi6ppETFtf1axUCQvzb7TCgXIWgpPKMa3Tq8Rik=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2DbtCTg9hABnBjNXe78EcnPnEceUjioBICbkx4KGy49pyHTfa
-	tIbG2WN3MSVjP0k/QGfHVyNiIPKf0kcS/8P2eNnilIW6gTH7e8zhrRzB
-X-Gm-Gg: AZFdTZf49i5Yo7efKGtoKEbbC9xvzkgUAn77NxUaAzrWRg0jsGwsQvpswm5vmGCZ240
-	7pmCz2Z4IqRk5X9xl8hw8Qtcus9ic2+cYhzrx5Q7rsY4sZ0DNqQOwZ1Eb8C+shq8A/LC65hgyDW
-	8zcgE41IhXLPjsNam3TgEe5ojLnMHInUhVoh0J5wqpLZoOsKv14ITnKBc581XxMfMXaHeSyYimy
-	gCPkElDoyiXZSsBdvYlOB6ifsjNY8N3dkry2NZqQC2QejFiRysvaoQq18MR3uxK24py7x5QUWk+
-	FedgkP6HRGsM40akiOoZVvgDOeobqxCOHZNyH1xE5wgGuxpbTd3YVgfP1kfsDolS5DIwtm0A7/1
-	xn9s5ejJ071ZWa4JjtEEt3LQp5+MODZaQIIft05cG8VW0PnyqY2uUekTX31ROjznoaTFfSI1w7S
-	1N6Hv+eaJBQpAUgnNUOC7/rf1ccG1xlau4/RidGuGGBOzkWuX3xnGiwqBzcm4c0wUzGPD02fxHh
-	P3x5K3f6ytligY6TAR1xd/QfxQ45rgXcx47uUiqr6OA736O+DGOI4Hmg07mcW19WKwWDVUiItCI
-	nK2Oasrg3ae+/KjITQRymEV90QoLcd2M+Q==
-X-Received: by 2002:a17:90b:580b:b0:3ac:95d7:2fa5 with SMTP id 98e67ed59e1d1-3b5e0695f7emr1816217a91.44.1796390872969;
-        Fri, 04 Dec 2026 05:27:52 -0800 (PST)
-Received: from [127.0.1.1] ([2401:c080:1400:1cd5:5400:7ff:fe1a:9a4c])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc54888sm3991646a91.11.2026.12.04.05.27.41
+        d=1e100.net; s=20260707; t=1796392292; x=1796997092;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+HwBI06iywIFJV5o5/dcRp1CIGvRGXMcr1T3Z6tUtTs=;
+        b=GbnZTz7etmG+HO14MP6X039YhK3sMZZBIJxLrwgt1hzFdPzdQugf+SniNGmj8htJhR
+         SJ6FUBL9Eja7gjOrQLCd1BV7TA9g978ZUYR5JGK/6CI+qWh3de0VE9TP2BMzqFjf67Jb
+         hv02CoYEdxUvP6/TroLGQxTbIyjRkRtaxVsa0YnGkvTxDmt7x3boS49uqxZg/YSFV/kY
+         Fj0k4nLm0Tu51j5VSH4IV2WG0SGjgznOc24HLnZhAVdnN7VCFLIVyvuoXwRjvQx/FrRi
+         Cp3SPJcFjvFFBvm6rVXuoOgCqPEBDGXLE0qJH93eO/m/u6HxgUZ1/n2jd467s/sfdaUl
+         1JZA==
+X-Forwarded-Encrypted: i=1; AL+hErHeD01jiFujCy8JHMyJ4HhzyQo2hGbmrVv4EjFQW/nYIAvIksxkQs3oQ3ISlyvIW4Vz0BQy1d023Oxc0pmk3cM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGHQzOtRsnBAOmoWMDla3NhwNuUqmbX7oWmi89/DcOGwJkuDpix
+	kUiIYPddtoS5CISeCAHbzf0QEGUwYIO0hzWedbNZCFHu9xcJE8RTtEXG
+X-Gm-Gg: AZFdTZelt+1qxZU5GzlFOey1qMQMDltzPDztjzfoNybhOoCF9HhG+WzcvxF8/vySxsy
+	5oyI/iuF/RfdLnkDcGSqXNYQZSrgFsyb2n3z4Ee0hsBzeybxOpbHlORLohFoUXoy1nVa+5fkufK
+	Co2f+mIL8J+Iudi3XfCXM5qREH8Yp0cKi3ZtMFj+PmI0CdEusiUlRk9M8niDXt6WUN8ROvg34Hq
+	7tbMZuf05TAvZ6P0oAfy7vuhIbSED7Hhi7Swap0hlRKIi4V7q0AJISI8YpKkyGwcICVlDv66UuP
+	y/RPl5mQ56hWW60CLcriCp498cAhOy4mDha/Ctz/796rs6AbGE/6SAIXnyfVcRKOAN+pzHbL3h7
+	Sy27qLqAJnIVb1kRYX1lNZIU/7gBYme2/SDP61uhSxubxI+lABEA5rPvkBOz8exlnHJoYg/WRpK
+	JmO/OUyEfpN91CMtZmlHhz7lJ7i+nU0YjQGB9CodbuGhziMF5f2YUdvUD6bdFg6EFxBDaxt6HG1
+	cMpE7c848Zn2JwSk2JHfalux7C5Bx+4mYAC2x8aALRii+8ZAB4AtlgKmGxaB+UCefN6x8LtI9I8
+	xTrjVwLTqJEyPprtTddpazvbme2g17HmaJF499on9slX1c2Zn98U2Xh7sgYbZfmedE3HBMlBb2S
+	954o04lXEF2o=
+X-Received: by 2002:a05:7301:d805:b0:386:e9bb:d9d3 with SMTP id 5a478bee46e88-3875216c2a3mr2037108eec.28.1796392291852;
+        Fri, 04 Dec 2026 05:51:31 -0800 (PST)
+Received: from 6610b1a2ef46 ([203.116.140.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875222ff7fsm8972759eec.25.2026.12.04.05.51.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:27:52 -0800 (PST)
-From: "Bingyu.Xian" <shanbeeyoo@gmail.com>
-To: Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>
-Cc: Andrew Jones <andrew.jones@linux.dev>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
+        Fri, 04 Dec 2026 05:51:31 -0800 (PST)
+From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+To: Waiman Long <longman@redhat.com>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
 	Shuah Khan <shuah@kernel.org>,
-	Quan Zhou <zhouquan@iscas.ac.cn>,
-	"Bingyu . Xian" <shanbeeyoo@gmail.com>,
-	kvm-riscv@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
+	Christian Brauner <brauner@kernel.org>,
+	Matthew Ruffell <matthew.ruffell@canonical.com>,
+	Caron Wills <caron.wills@pulsar.com>,
+	cgroups@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] KVM: selftests: riscv: Add G-stage binary stats test
-Date: Fri,  4 Dec 2026 21:26:51 +0800
-Message-Id: <20261204132651.413976-3-shanbeeyoo@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204132651.413976-1-shanbeeyoo@gmail.com>
-References: <20261204132651.413976-1-shanbeeyoo@gmail.com>
+Subject: [PATCH cgroup/for-7.4-fixes 0/2] cgroup/cpuset: Don't migrate the parent's memory on CLONE_INTO_CGROUP
+Date: Fri,  4 Dec 2026 13:51:24 +0000
+Message-ID: <20261204135126.598380-1-hang.zhengyang1010@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -113,199 +106,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a RISC-V KVM selftest exercising the per-VM G-stage binary stats
-counters (pgtable_pages, pages_4k, pages_2m, pages_1g) across initial
-VM creation, 4K pre-faulting, dirty-log write-protection, 2M THP eager
-splitting when enabled and backed by transparent huge pages, and
-memslot removal.
+Since v7.3, a child created with CLONE_INTO_CGROUP in a cpuset with
+other mems has its mm migrated at fork. This moves the parent's memory:
+the pages the two share, and with CLONE_VM, as posix_spawn() uses, also
+the policies of the parent's mappings. Patch 1 stops the migration at
+fork and leaves a shared mm alone. Patch 2 adds tests.
 
-Assisted-by: YuanSheng: deepseek-v4-pro
-Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Bingyu.Xian <shanbeeyoo@gmail.com>
----
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/riscv/gstage_stats_test.c   | 158 ++++++++++++++++++
- 2 files changed, 159 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/riscv/gstage_stats_test.c
+Caron Wills's "cgroup/cpuset: Don't make a forking task wait for memory
+migration" [1], posted by Matthew Ruffell, removes the wait for this
+migration, and Tejun asked for it to be split. With patch 1 there is
+nothing to wait for at fork, so only its change for cpuset_attach() is
+still needed. That part applies on top of patch 1; the cpuset_fork()
+part conflicts.
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 283c59d76..878384476 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -236,6 +236,7 @@ TEST_GEN_PROGS_s390 += s390/irq_injection
- TEST_GEN_PROGS_riscv = $(TEST_GEN_PROGS_COMMON)
- TEST_GEN_PROGS_riscv += riscv/sbi_pmu_test
- TEST_GEN_PROGS_riscv += riscv/ebreak_test
-+TEST_GEN_PROGS_riscv += riscv/gstage_stats_test
- TEST_GEN_PROGS_riscv += access_tracking_perf_test
- TEST_GEN_PROGS_riscv += arch_timer
- TEST_GEN_PROGS_riscv += coalesced_io_test
-diff --git a/tools/testing/selftests/kvm/riscv/gstage_stats_test.c b/tools/testing/selftests/kvm/riscv/gstage_stats_test.c
-new file mode 100644
-index 000000000..1b74edd50
---- /dev/null
-+++ b/tools/testing/selftests/kvm/riscv/gstage_stats_test.c
-@@ -0,0 +1,158 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * RISC-V KVM G-stage binary stats test.
-+ *
-+ * Verify that per-VM G-stage page table and leaf mapping statistics
-+ * (pgtable_pages, pages_4k, pages_2m, pages_1g) stay accurate across
-+ * 4K mapping, write-protection, huge-page splitting, and memslot removal.
-+ */
-+#include <stdint.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <unistd.h>
-+
-+#include "kvm_util.h"
-+#include "kselftest.h"
-+#include "test_util.h"
-+
-+#define TEST_SLOT		1
-+#define TEST_GPA		0x10000000ULL
-+#define TEST_NR_4K_PAGES	16
-+
-+#define TEST_HUGE_SLOT		2
-+#define TEST_HUGE_GPA		0x20000000ULL
-+#define SZ_2M			(2ULL * 1024 * 1024)
-+#define TEST_NR_2M_PAGES	(SZ_2M / 4096)
-+
-+static void pre_fault_range(struct kvm_vcpu *vcpu, u64 gpa, u64 size)
-+{
-+	struct kvm_pre_fault_memory range = {
-+		.gpa = gpa,
-+		.size = size,
-+		.flags = 0,
-+	};
-+
-+	while (range.size) {
-+		int ret = __vcpu_ioctl(vcpu, KVM_PRE_FAULT_MEMORY, &range);
-+
-+		TEST_ASSERT(!ret, "KVM_PRE_FAULT_MEMORY failed: %d (gpa=0x%llx, rem=0x%llx)",
-+			    ret, (unsigned long long)range.gpa,
-+			    (unsigned long long)range.size);
-+	}
-+}
-+
-+static void test_4k_lifecycle(void)
-+{
-+	struct kvm_vm *vm;
-+	struct kvm_vcpu *vcpu;
-+	u64 pgtable_init, pgtable_mapped;
-+	u64 expected_root_pages = 16384 / getpagesize();
-+	void *hva;
-+
-+	vm = vm_create_barebones();
-+	vcpu = __vm_vcpu_add(vm, 0);
-+
-+	pgtable_init = vm_get_stat(vm, pgtable_pages);
-+	TEST_ASSERT_EQ(pgtable_init, expected_root_pages);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_1g), 0);
-+
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, TEST_GPA,
-+				    TEST_SLOT, TEST_NR_4K_PAGES, 0);
-+	hva = addr_gpa2hva(vm, TEST_GPA);
-+	memset(hva, 0x5a, TEST_NR_4K_PAGES * 4096);
-+
-+	pre_fault_range(vcpu, TEST_GPA, TEST_NR_4K_PAGES * 4096);
-+
-+	pgtable_mapped = vm_get_stat(vm, pgtable_pages);
-+	TEST_ASSERT(pgtable_mapped > pgtable_init,
-+		    "Expected pgtable_pages (%llu) > initial (%llu)",
-+		    (unsigned long long)pgtable_mapped,
-+		    (unsigned long long)pgtable_init);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_1g), 0);
-+
-+	/* Re-faulting and write-protecting must not drift leaf counts. */
-+	pre_fault_range(vcpu, TEST_GPA, TEST_NR_4K_PAGES * 4096);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
-+
-+	vm_mem_region_set_flags(vm, TEST_SLOT, KVM_MEM_LOG_DIRTY_PAGES);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
-+
-+	pre_fault_range(vcpu, TEST_GPA, TEST_NR_4K_PAGES * 4096);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
-+
-+	vm_mem_region_delete(vm, TEST_SLOT);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_1g), 0);
-+
-+	kvm_vm_free(vm);
-+	ksft_test_result_pass("4k_mapping_and_unmap\n");
-+}
-+
-+static void test_2m_split_lifecycle(void)
-+{
-+	struct kvm_vm *vm;
-+	struct kvm_vcpu *vcpu;
-+	u64 pgtable_before_split, pages_2m_mapped, pages_4k_mapped;
-+	void *hva;
-+
-+	vm = vm_create_barebones();
-+	vcpu = __vm_vcpu_add(vm, 0);
-+
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS_THP, TEST_HUGE_GPA,
-+				    TEST_HUGE_SLOT, TEST_NR_2M_PAGES, 0);
-+	hva = addr_gpa2hva(vm, TEST_HUGE_GPA);
-+	madvise(hva, SZ_2M, MADV_HUGEPAGE);
-+	memset(hva, 0xa5, SZ_2M);
-+
-+	pre_fault_range(vcpu, TEST_HUGE_GPA, SZ_2M);
-+
-+	pages_2m_mapped = vm_get_stat(vm, pages_2m);
-+	pages_4k_mapped = vm_get_stat(vm, pages_4k);
-+	pgtable_before_split = vm_get_stat(vm, pgtable_pages);
-+
-+	if (pages_2m_mapped == 1) {
-+		TEST_ASSERT_EQ(pages_4k_mapped, 0);
-+
-+		if (get_kvm_param_bool("eager_page_split")) {
-+			/* Enabling dirty logging eagerly splits the 2M leaf into 512 4K leaves. */
-+			vm_mem_region_set_flags(vm, TEST_HUGE_SLOT, KVM_MEM_LOG_DIRTY_PAGES);
-+			TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+			TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_2M_PAGES);
-+			TEST_ASSERT_EQ(vm_get_stat(vm, pgtable_pages), pgtable_before_split + 1);
-+		}
-+
-+		vm_mem_region_delete(vm, TEST_HUGE_SLOT);
-+		TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
-+		TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+		ksft_test_result_pass("2m_thp_and_dirty_log_split\n");
-+	} else {
-+		TEST_ASSERT_EQ(pages_2m_mapped, 0);
-+		TEST_ASSERT_EQ(pages_4k_mapped, TEST_NR_2M_PAGES);
-+
-+		vm_mem_region_delete(vm, TEST_HUGE_SLOT);
-+		TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
-+		ksft_test_result_pass("2m_slot_4k_fallback_and_unmap\n");
-+	}
-+
-+	kvm_vm_free(vm);
-+}
-+
-+int main(void)
-+{
-+	ksft_print_header();
-+
-+	TEST_REQUIRE(kvm_has_cap(KVM_CAP_BINARY_STATS_FD));
-+	TEST_REQUIRE(kvm_has_cap(KVM_CAP_PRE_FAULT_MEMORY));
-+
-+	ksft_set_plan(2);
-+
-+	test_4k_lifecycle();
-+	test_2m_split_lifecycle();
-+
-+	ksft_finished();
-+}
+Tested on cgroup/for-7.4-fixes in a KVM guest with two NUMA nodes: the
+new tests fail without patch 1, also with only [1] applied, and pass
+with patch 1. test_core, test_cpuset_prs.sh and the other test_cpuset
+tests pass.
+
+I used Claude Code to find the issue, write the patches and run the
+tests. I reviewed the patches.
+
+[1] https://lore.kernel.org/all/20261103075940.110308-7-matthew.ruffell@canonical.com/
+
+Hang Zhengyang (2):
+  cgroup/cpuset: Don't migrate the parent's memory on CLONE_INTO_CGROUP
+  selftests/cgroup: Test CLONE_INTO_CGROUP into a cpuset with other mems
+
+ kernel/cgroup/cpuset.c                       |  23 ++-
+ tools/testing/selftests/cgroup/test_cpuset.c | 201 +++++++++++++++++++
+ 2 files changed, 220 insertions(+), 4 deletions(-)
+
+
+base-commit: f7d2a428108d90a4e3fdd2c4d7e4660e780855ff
 -- 
-2.34.1
-
+2.53.0
 
