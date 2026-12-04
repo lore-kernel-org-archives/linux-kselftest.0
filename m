@@ -1,107 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414517;
-	b=bkd5MjPFI4iFsLBwFHPMVft0iUtGLmYXA+3a1aIiQ7YwE2tSdiqV3+Av+XiYqsJ0YTzu
-	 7zTvJspkgCICyDYemUWM8y1WgJumbMgA7oQhbpvH9SFz2Xi+meL9tmKHtxEfSqHQlobOl
-	 jYbuZ87i4GeFgjS3dE/EiTWj231EDyRmK7awuBdYcVRAcDT22kJ1bfb38UA1g2oD+ARKq
-	 Hodbn2IrKGIMewkGCmiUHHk/ef0YOqUblVk6CI0ke15Vo6xNxjWa4mCsj7liuRVIAH7yR
-	 W5DLQJMQ5fE8lCb7PoYNnLgqtzmb6fagXkrr2JchOo06/INowSaBa7VjbFtwEvZtkCA==
+	t=1796416224;
+	b=z6OGnEwQLPjrsgy5CupvfYka2YSsihoVZ0bFNqNlgQuyTeTT7hGyP5VFVmS9eoPbUdSw
+	 PFwwYJJR1zxQKspxXrXv20ho0nHwfoRhEL0fWkgiIN4MH2iFoXLj7tSslFakuS3AVMfQH
+	 g7LYEChzWn86r46eEB/pPvZYfaVWztPYMtnABF2jw5sueK38WCRSwKozNeNOPo1/NKDFh
+	 SZm5b6NP7PM2t4cHfnYLpiC1FMiGyLH72uC163BDttYRTDxsEoGRqon96LqXzsLOXiFh/
+	 15rCFxLyBHWsBj7xw5ZNkt4OCOfkEtTWqdM/dsg+9wjEhRryVfuEeRHOBraqAeLY08g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416224;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=L16YMyPRYX9sbsVYPrbJgB9DzHpnOvSQ9jU9Af8dk+g=;
-	b=uMYQ0KN3PA2ds9EUz3iyoz74QiiHJ9FmR1LNmMgfGRwYTbuAaUuM4n6IUbq9mOME+DJL
-	 bxKsgRPJrMK+OrWfvKQrkRMqExIpalBNPTYeRTrF6IU0rg3s1wBmdZmmnXIUGkaM+b5i4
-	 6cOC5OfAIIZeDLnKLm6bJeN/+MFkZ6L2qjjWXSIN3koE9nhCOf597cTHEJEwrMTiJW0d3
-	 Tff+x9qF4/5tn1QU5FCQJD6s+r/2IBBZU9YQ0TQHWBxLThNoxOmiNnZykmgwFZCBIFk+6
-	 F9AMUwuKNzJTNa7/Jt8wBHeSr1OwrzCPVZylrKElGVdcbuiBk9+HlWc5mChUHI+vkhA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=otd4bTQ5FpMtWZy+eMHizNTtqPlY9crhxEwL9Dq1Es8=;
+	b=llC8MPWEKzJ9MZ9ORqlUOdKlZi7vQrT8ori5uoq0r27DqoPMNsqXxGYjcTadgfFvYSfx
+	 MZKs/8qGVUzGFYt89jf02lrp1h+7JX/jDnW6/ghTFlug4ZbGT3lJRbLxNZ2gVzYK/siDy
+	 JcUx5jZ7uWbfvVyPIoGSQQ3DtIKQc2FYILhcFbmw7YYDgkbU4KPDi1L2xoUCn5Iwr8huf
+	 QoPJQRcDhtoKelZhhuhIG2oUQD1bSY+mcxCOTZEzUyyPgaIgPFs0UMc20YSKhbWEuWOrO
+	 B+hcpVAd98PgREi+iIEqtP2xAWb0/TW3YDEg2o7A1LwbN+3o2OKbCgkXIBycqAp+Iaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZEnIzGjs;
-	arc=none smtp.remote-ip=209.85.128.178
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gjBc0/4w";
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E21606A333
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 20:01:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7E21606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86AFA606A322
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 20:30:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86AFA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZEnIzGjs
-Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b4dd5cb4f6so10961827b3.2
-        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 12:01:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gjBc0/4w
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so9718545e9.0
+        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 12:30:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796414516; x=1797019316; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=L16YMyPRYX9sbsVYPrbJgB9DzHpnOvSQ9jU9Af8dk+g=;
-        b=ZEnIzGjsH/pGvdiAKlpXrJ6ShZazVXTwWMV0Qq4fPBIlIpASNBi8J0YrMnq1SJth/O
-         7js3a32lH6u9oMEnYmOFkMheqplShM4zeUDFbAzUqixpk0+PUJB+DPPb0YFCD15jn57l
-         QJb3EmBAKRuqOjXMBqVFw8QI9C48bgz7pyqUI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796414516; x=1797019316;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796416222; x=1797021022; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=L16YMyPRYX9sbsVYPrbJgB9DzHpnOvSQ9jU9Af8dk+g=;
-        b=ZwCHkPCDaHwc2kmizudaSpv0T4Bdc44xoQ+uAAnA72kwqXevGxYjRmft5qLx2TIiPZ
-         tpRonkVKVsbOTjnD8thDPOu9gyalXOenrUjofJMKL5189sG5nBemlHk7tB6bQvWhy2qy
-         M8wXmxtLU/dkOoOBatBQLAQcJjNkkI73dl00P0E1L9gSlMstCb5ecUaxRshMUb90eW+h
-         daPA+Di0WiBm8vil6yjIBjIM+aGFiT9T+sr5bE7Dr7zNK8uQdvH4qzwfEn+AjNHWYoCz
-         VqNp4GVf98TeripIF9gJz/j8J85AlVOdKwbV4Oc9XzG/vcU199Ix59BV2oc7hYRMi06i
-         dUCQ==
-X-Forwarded-Encrypted: i=1; AL+hErFRHKfKqc1Mtwm0ydkXaYEfoBfze2eKvEpSed+niiOkVivUch3x6DLHokPaan2d4fZPqlVT8/FZwZ7IyQdnISM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQ0TUfVY08VX1TEnfU/XO8fEQuIefxIV/qBJfZ46lfeT5PCvs6
-	S4r9Gpaywu+ryWpXDunoPTXJaEZvd8mrb0BVGZCFnXb4/DeR0gmsp7Ng7Hr6hnozmFs=
-X-Gm-Gg: AZFdTZe9qx46BGTc9e237ONcvP9XDx+7ANUGSNl6Q61B2lT8e+eDBr/LqUXjNa9cQSP
-	ebEkVakYv3t1DlFnuo+tU3P4A+V4H7WPSoskBMR+9vqOGc1kZ48gLSPWv7GVVOpBSpo37UkzFxe
-	Or5QQbTBYq1vbJm45qfLRWGbnlIBG1TWA2S1BSmimmeP75zgohwF06Sc4mI7sf0nlG1kkDMtJay
-	FfBgmo+8uzrdyWOzXQ1/o10kwCJZC9F+MjqjiwPQNaYmNCNKPlPck6Rfotq/ca0FVAMDIsOjzv5
-	wH3U1Iyh0jK9ogiuMwmhiP9BdlteVr9i1Zi8Cz4fUzR84sKfr8KzGouX8+W9Hmza2lUDeTq7rkl
-	borz8Nvz9cGQ009+yX5Ulzj8NG+W4PsFpjqyk7CFwy/ttjgOzKbfwjB/hHZWQJhkC0iwkfI/0UV
-	opzE+kkVhIhrIaY1CWA0sFqTwRMn8NzVMFSrLxYqWCwQCBSUCyiGxICp6wBxiJlNw80A57sWT7I
-	G3jsPVOXVptYFgTQi02FzhepQdjOH3LwFJ1CoqBs911kRVulpUetGSJsMauM9AMxXbrj5MKFN+0
-	YBjhkXuEk9VojLyLUcI3sWbjcOdDT8B17UlD3xwmq0uslgR4RlQou2qGZ86jAWzJFT3I31gRkyW
-	N2wEH1c4G5x++MtYNTRn7jF4zk7hJidmUxaXoFMwUHeNbxxDwqaCRdnz+AjIpB/2/rr56JccusF
-	8atzTAEM2nx7jiVRpczPIJl5yMMl1kM3BGNzlOcpPTmbm0UNm8eNfkRWdb40QphAUyGY9ASeFKF
-	XmmDvVkCBMI+DeRmESZf64=
-X-Received: by 2002:a05:690c:3008:b0:8b2:edd2:453c with SMTP id 00721157ae682-8b660d6bde1mr17147787b3.32.1796414515830;
-        Fri, 04 Dec 2026 12:01:55 -0800 (PST)
-Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d567b0sm14346517b3.20.2026.12.04.12.01.54
+        bh=otd4bTQ5FpMtWZy+eMHizNTtqPlY9crhxEwL9Dq1Es8=;
+        b=gjBc0/4wJLfcfGPWNXXi5/kNY9dvqrnncKK8iBbWlGBj8iflze4ZdeBGq4Rd1ZROGu
+         d+R8vWE0tDd9cH/R6U7jHgR6E6hf14UdrbcoZSdJAO/nwmMhTLFw7hBg5lJk86QrNDqT
+         ghmqXKBnHdenJopoq+i9/e6kBUftWRcK8uJ/InmG+Onh+achGPEzhfSVgBF4uSJ4d3rn
+         MGTgAb8/PAeMifboebRPNJYGtLG1vlzEcsfw8PK2H9gZwcqjRZBe3A/3e4f18vdQ/9lv
+         i0E1fQL4303fpm/cJa4nWcrrUZ36oUmZBKiWwvVujeN3GzLxKh5a3FKblgU0S/WLbVRO
+         lUUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796416222; x=1797021022;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=otd4bTQ5FpMtWZy+eMHizNTtqPlY9crhxEwL9Dq1Es8=;
+        b=vLJV3pUzO4xiNho/IeBr/PW/sToX4/Emq/xlVM2y7tsnIV6BB91uyAAvUZLRiqUv0Z
+         ke963t2gt3IvbyPOFRpascPdsdG69hNI2kBYMsNjaa+cfZZAISgpdE8A+AKpOTVtf/gb
+         nzCPxhCIQSvrUxvOFQm7Fddm8FcN9UBm+B+/jfn3ER6VhNR7Sgm4Dppl65TYSsz24mA/
+         h1PJTqj9sOSMi97DDscw/1BaHaRzOKWVfESgAd3GGPrEL2NIYb1SYvYnG8xp0urWxE9f
+         ztD2Yl0xO9YPzOweAQTa6TEI2wurzedWfrMvNRyxdnScKDZfuSmsbGBXSRg1OCC07def
+         7KVA==
+X-Forwarded-Encrypted: i=1; AL+hErH+QbknZTZb8MwTHkUkbaYPV9bH9tt7Q+UQC3m8c5Rsyv2WdjQiyg7+me4UoM9QZq3ExBTUphfUWQyRFun4M30=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Y77FW53dmvOL7PYZvKgwd0N7j9XGKpawa5YZDiwUYo+ybJF5G
+	rWF5FqrsAxXcTRYzDxIC7BwF/yIHzV7axMG/S/afchDUqaaVoho+LDbm
+X-Gm-Gg: AZFdTZcxB9jjMamjTB/izuhVeJopH490rNitg7F+UNqQ1wlQ38+Dd8qxKEGAApdq6Xm
+	g2Gpfe1snzqpW200vZ8Lz3XGzdY+JPC/QMkcFk7I0CAm1Scp5ON4m7iAPOA3880GAHxhj6AlUja
+	Sv9EZFhgS/8OS91/DGqLq3kOJZiCXCp4fRzgUmK9/Fxi8Dvkz3paEZgVldiiJbGGCRWixqDRttK
+	jB6/63yiiUj37wrpJlKIGRQTFFBVKs98aiNBSxLXJ+2m8VTEOB7CCDPQqt6Sa3OIELH7Jt6tmiG
+	biZkhkIAW/ASV6fQX3AM9ICpZ4C1eoQWe7Kt9JkxQzi704mdDl7/DSmLDuopWJR82VFgDfcHrvH
+	Z/ffXeNe8K/CywTEK0may1Ul3vL5qnCaz3qXr8xBRo2oH2simvyFr5GoNoCgr6zjvh6iOIFlwqz
+	d/cAG02TBDBZZIqCbBc7BpbYUQF64LIYEihZLdT56pQPAQuJ/2M9eS7IGTK5V2jddRvfEI8L1vN
+	OA/HI+ZhN4i7ZiQeR8D9nVd6H0x57exDcK5tPfItOybfp30PBw9wgEIM1UY2BbwU2CI0jIvfam7
+	3DdH/ujmlRfl8/oXc77zk2lsYw3c1SBUUM9OTCA6hDPY49RwPNaoDcp3+3DD1+0345goP/LQcDB
+	qFk7Q8HJsCRvetB+N
+X-Received: by 2002:a05:600d:1c:b0:4bb:e561:dda2 with SMTP id 5b1f17b1804b1-4bbeb8dda5emr47940515e9.23.1796416221919;
+        Fri, 04 Dec 2026 12:30:21 -0800 (PST)
+Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0030c6fsm195767905e9.2.2026.12.04.12.30.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:01:55 -0800 (PST)
-Date: Fri, 04 Dec 2026 12:01:53 -0800
-Message-ID: <7fd87b4bfe8ce69ba01365405ab9fec80753ad11.1796410817.git.chris@chrisdown.name>
-In-Reply-To: <cover.1796410817.git.chris@chrisdown.name>
-References: <cover.1796410817.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH 2/2] selftests: netconsole: check that targets get distinct
- console names
-To: Breno Leitao <leitao@debian.org>,
-    Andrew Lunn <andrew+netdev@lunn.ch>,
-    "David S. Miller" <davem@davemloft.net>,
-    Eric Dumazet <edumazet@kernel.org>,
-    Jakub Kicinski <kuba@kernel.org>,
-    Paolo Abeni <pabeni@redhat.com>
-Cc: Shuah Khan <shuah@kernel.org>,
-    Shuah Khan <skhan@linuxfoundation.org>,
-    Gustavo Luiz Duarte <gustavold@gmail.com>,
-    linux-kselftest@vger.kernel.org,
-    netdev@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    pmladek@suse.com,
-    john.ogness@linutronix.de,
-    printk@lists.linux.dev,
-    kernel-team@meta.com
+        Fri, 04 Dec 2026 12:30:21 -0800 (PST)
+From: Christian Sagstetter <christian.sagstetter@gmail.com>
+To: Shuah Khan <shuah@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-kselftest@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	Andrew Jones <andrew.jones@oss.qualcomm.com>,
+	=?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>
+Subject: [PATCH v2] selftests: riscv: Handle a missing IMA_EXT_1 in which-cpus
+Date: Fri,  4 Dec 2026 20:29:17 +0000
+Message-ID: <20261204202918.1884856-1-christian.sagstetter@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -111,117 +102,137 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Add a test which creates two targets whose names start with the same
-seven characters, so that netcons_<target name> is cut to the same
-console name for both, and checks that /proc/consoles lists a
-different console for each of them.
+The which-cpus selftest started requiring IMA_EXT_1 when support for
+that key was added. Older kernels that support WHICH_CPUS return -1
+in the key field as specified. The assertion in the selftest then
+aborts before it can run any of the seven checks.
 
-It fails without the previous patch:
+Build the CPU filters from the extension keys that hwprobe recognizes.
+Keep requiring BASE_BEHAVIOR and IMA_EXT_0. Omit an unknown optional
+key wherever it appears in the list, and keep a recognized key even
+when its bitmap is zero. Reuse those filters for the two positive
+queries and complement the extension bitmaps for the negative query.
 
-    # ./netcons_console_name.sh
-    FAIL: targets 9gqXFYF_alpha 9gqXFYF_beta share a console name in /proc/consoles:
-    netcons_9gqXFYF0
-    netcons_9gqXFYF0
+On two-CPU riscv64 QEMU guests, all seven checks pass on Linux 6.12.117
+without IMA_EXT_1 and Linux 7.0.13 with it. Codex helped identify the
+selftest regression, draft the change and commit message, and test it.
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
+Fixes: 462a94fb8ae8 ("riscv: hwprobe: add support for RISCV_HWPROBE_KEY_IMA_EXT_1")
+Reviewed-by: Clément Léger <clement.leger@linux.dev>
+Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
 ---
- .../selftests/drivers/net/netconsole/Makefile |  1 +
- .../net/netconsole/netcons_console_name.sh    | 70 +++++++++++++++++++
- 2 files changed, 71 insertions(+)
- create mode 100755 tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
+Changes since v1:
+- Append recognized extension keys as they are probed, instead of
+  shortening a fixed list. An unknown key can appear before a known one.
+- Clarify that Fixes identifies the commit that introduced the selftest
+  assertion. Both kernels returned the documented hwprobe results.
+- Tested the ordering case by inserting an unknown key before IMA_EXT_0.
+  Traced all three filter queries on 6.12.117 and 7.0.13. The supported
+  keys after the missing key remained in each query.
 
-diff --git a/tools/testing/selftests/drivers/net/netconsole/Makefile b/tools/testing/selftests/drivers/net/netconsole/Makefile
-index c7972a40babf..0a689d75aed4 100644
---- a/tools/testing/selftests/drivers/net/netconsole/Makefile
-+++ b/tools/testing/selftests/drivers/net/netconsole/Makefile
-@@ -9,6 +9,7 @@ TEST_INCLUDES := \
- TEST_PROGS := \
- 	netcons_basic.sh \
- 	netcons_cmdline.sh \
-+	netcons_console_name.sh \
- 	netcons_fragmented_msg.sh \
- 	netcons_overflow.sh \
- 	netcons_resume.sh \
-diff --git a/tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh b/tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
-new file mode 100755
-index 000000000000..28a3f17f560d
---- /dev/null
-+++ b/tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
-@@ -0,0 +1,70 @@
-+#!/usr/bin/env bash
-+# SPDX-License-Identifier: GPL-2.0
-+
-+# This test creates two netconsole targets whose names start with the same
-+# seven characters. The console of a target is called netcons_<target name>,
-+# cut to the 15 characters that fit in the name of a console, so the consoles
-+# of these two targets get the same name and only the index that follows it
-+# can tell them apart.
-+#
-+# The test checks that /proc/consoles lists a different console for each of
-+# the two targets.
-+#
-+# Author: Chris Down <chris@chrisdown.name>
-+
-+set -euo pipefail
-+
-+SCRIPTDIR=$(dirname "$(readlink -e "${BASH_SOURCE[0]}")")
-+
-+source "${SCRIPTDIR}"/../lib/sh/lib_netcons.sh
-+
-+# The seven characters that both target names start with
-+PREFIX=$(mktemp -u XXXXXXX)
-+CONSOLE="netcons_${PREFIX}"
-+TARGETS=("${PREFIX}_alpha" "${PREFIX}_beta")
-+
-+function cleanup() {
-+	local T
-+
-+	for T in "${TARGETS[@]}"
-+	do
-+		cleanup_netcons "${NETCONS_CONFIGFS}/${T}"
-+	done
-+	do_cleanup
-+}
-+
-+modprobe netdevsim 2> /dev/null || true
-+modprobe netconsole 2> /dev/null || true
-+
-+# Check for basic system dependency and exit if not found
-+check_for_dependencies
-+# Remove the namespace, interfaces and netconsole targets on exit
-+trap cleanup EXIT
-+# Create one namespace and two interfaces
-+set_network
-+
-+for T in "${TARGETS[@]}"
-+do
-+	create_dynamic_target "extended" "${NETCONS_CONFIGFS}/${T}"
-+done
-+
-+# /proc/consoles starts each line with the name and the index of a console
-+NAMES=$(awk -v con="${CONSOLE}" 'index($1, con) == 1 { print $1 }' \
-+	/proc/consoles)
-+NR_CONSOLES=$(echo "${NAMES}" | grep -c . || true)
-+NR_NAMES=$(echo "${NAMES}" | sort -u | grep -c . || true)
-+
-+if [ "${NR_CONSOLES}" -ne "${#TARGETS[@]}" ]
-+then
-+	echo "FAIL: found ${NR_CONSOLES} consoles called ${CONSOLE}<index>, not ${#TARGETS[@]}" >&2
-+	exit "${ksft_fail}"
-+fi
-+
-+if [ "${NR_NAMES}" -ne "${NR_CONSOLES}" ]
-+then
-+	echo "FAIL: targets ${TARGETS[*]} share a console name in /proc/consoles:" >&2
-+	echo "${NAMES}" >&2
-+	exit "${ksft_fail}"
-+fi
-+
-+exit "${ksft_pass}"
+v1: https://lore.kernel.org/r/20261204124130.1830295-1-christian.sagstetter@gmail.com/
+Review: https://lore.kernel.org/r/d504117f-c34e-4963-9e5f-6a191ab73dbd@linux.dev/
+
+ .../selftests/riscv/hwprobe/which-cpus.c      | 57 ++++++++++---------
+ 1 file changed, 31 insertions(+), 26 deletions(-)
+
+diff --git a/tools/testing/selftests/riscv/hwprobe/which-cpus.c b/tools/testing/selftests/riscv/hwprobe/which-cpus.c
+index 587feb198..66d6e2512 100644
+--- a/tools/testing/selftests/riscv/hwprobe/which-cpus.c
++++ b/tools/testing/selftests/riscv/hwprobe/which-cpus.c
+@@ -83,9 +83,16 @@ static void do_which_cpus(int argc, char **argv, cpu_set_t *cpus)
+ 
+ int main(int argc, char **argv)
+ {
+-	struct riscv_hwprobe pairs[3];
++	static const __s64 ext_keys[] = {
++		RISCV_HWPROBE_KEY_IMA_EXT_0,
++		RISCV_HWPROBE_KEY_IMA_EXT_1,
++	};
++	struct riscv_hwprobe filters[1 + ARRAY_SIZE(ext_keys)] = {
++		{ .key = RISCV_HWPROBE_KEY_BASE_BEHAVIOR },
++	};
++	size_t nr_filters = 1;
++	struct riscv_hwprobe pairs[2];
+ 	cpu_set_t cpus_aff, cpus;
+-	__u64 ext0_all, ext1_all;
+ 	long rc;
+ 
+ 	rc = sched_getaffinity(0, sizeof(cpu_set_t), &cpus_aff);
+@@ -102,20 +109,22 @@ int main(int argc, char **argv)
+ 	ksft_print_header();
+ 	ksft_set_plan(7);
+ 
+-	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_BASE_BEHAVIOR, };
+-	rc = riscv_hwprobe(pairs, 1, 0, NULL, 0);
+-	assert(rc == 0 && pairs[0].key == RISCV_HWPROBE_KEY_BASE_BEHAVIOR &&
+-	       pairs[0].value == RISCV_HWPROBE_BASE_BEHAVIOR_IMA);
++	rc = riscv_hwprobe(filters, 1, 0, NULL, 0);
++	assert(rc == 0 && filters[0].key == RISCV_HWPROBE_KEY_BASE_BEHAVIOR &&
++	       filters[0].value == RISCV_HWPROBE_BASE_BEHAVIOR_IMA);
+ 
+-	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_0, };
+-	rc = riscv_hwprobe(pairs, 1, 0, NULL, 0);
+-	assert(rc == 0 && pairs[0].key == RISCV_HWPROBE_KEY_IMA_EXT_0);
+-	ext0_all = pairs[0].value;
++	for (size_t i = 0; i < ARRAY_SIZE(ext_keys); i++) {
++		struct riscv_hwprobe pair = { .key = ext_keys[i] };
+ 
+-	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_1, };
+-	rc = riscv_hwprobe(pairs, 1, 0, NULL, 0);
+-	assert(rc == 0 && pairs[0].key == RISCV_HWPROBE_KEY_IMA_EXT_1);
+-	ext1_all = pairs[0].value;
++		rc = riscv_hwprobe(&pair, 1, 0, NULL, 0);
++		assert(rc == 0);
++		if (pair.key == -1 && ext_keys[i] != RISCV_HWPROBE_KEY_IMA_EXT_0) {
++			ksft_print_msg("Omitting unsupported extension key %lld\n", ext_keys[i]);
++			continue;
++		}
++		assert(pair.key == ext_keys[i]);
++		filters[nr_filters++] = pair;
++	}
+ 
+ 	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_BASE_BEHAVIOR, .value = RISCV_HWPROBE_BASE_BEHAVIOR_IMA, };
+ 	CPU_ZERO(&cpus);
+@@ -137,25 +146,21 @@ int main(int argc, char **argv)
+ 	rc = riscv_hwprobe(pairs, 2, sizeof(cpu_set_t), (unsigned long *)&cpus, RISCV_HWPROBE_WHICH_CPUS);
+ 	ksft_test_result(rc == 0, "duplicate keys\n");
+ 
+-	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_BASE_BEHAVIOR, .value = RISCV_HWPROBE_BASE_BEHAVIOR_IMA, };
+-	pairs[1] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_0, .value = ext0_all, };
+-	pairs[2] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_1, .value = ext1_all, };
+ 	CPU_ZERO(&cpus);
+-	rc = riscv_hwprobe(pairs, 3, sizeof(cpu_set_t), (unsigned long *)&cpus, RISCV_HWPROBE_WHICH_CPUS);
++	rc = riscv_hwprobe(filters, nr_filters, sizeof(cpus), (unsigned long *)&cpus,
++			   RISCV_HWPROBE_WHICH_CPUS);
+ 	ksft_test_result(rc == 0 && CPU_COUNT(&cpus) == sysconf(_SC_NPROCESSORS_ONLN), "set all cpus\n");
+ 
+-	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_BASE_BEHAVIOR, .value = RISCV_HWPROBE_BASE_BEHAVIOR_IMA, };
+-	pairs[1] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_0, .value = ext0_all, };
+-	pairs[2] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_1, .value = ext1_all, };
+ 	memcpy(&cpus, &cpus_aff, sizeof(cpu_set_t));
+-	rc = riscv_hwprobe(pairs, 3, sizeof(cpu_set_t), (unsigned long *)&cpus, RISCV_HWPROBE_WHICH_CPUS);
++	rc = riscv_hwprobe(filters, nr_filters, sizeof(cpus), (unsigned long *)&cpus,
++			   RISCV_HWPROBE_WHICH_CPUS);
+ 	ksft_test_result(rc == 0 && CPU_EQUAL(&cpus, &cpus_aff), "set all affinity cpus\n");
+ 
+-	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_BASE_BEHAVIOR, .value = RISCV_HWPROBE_BASE_BEHAVIOR_IMA, };
+-	pairs[1] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_0, .value = ~ext0_all, };
+-	pairs[2] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_1, .value = ~ext1_all, };
++	for (size_t i = 1; i < nr_filters; i++)
++		filters[i].value = ~filters[i].value;
+ 	memcpy(&cpus, &cpus_aff, sizeof(cpu_set_t));
+-	rc = riscv_hwprobe(pairs, 3, sizeof(cpu_set_t), (unsigned long *)&cpus, RISCV_HWPROBE_WHICH_CPUS);
++	rc = riscv_hwprobe(filters, nr_filters, sizeof(cpus), (unsigned long *)&cpus,
++			   RISCV_HWPROBE_WHICH_CPUS);
+ 	ksft_test_result(rc == 0 && CPU_COUNT(&cpus) == 0, "clear all cpus\n");
+ 
+ 	ksft_finished();
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.56.1
+2.53.0
 
