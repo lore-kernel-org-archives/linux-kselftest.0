@@ -1,136 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404755;
-	b=xN2IlA4a/b0VfnM6+o5JuLF1Bb9Bf8G+ZirPMXxmsEh4ce0DdQQ8t/DRTh4F1p4YnS8g
-	 z3HCtTWoUzEiLxB+nWjC9E2ABTtAljX/XyYO1uEF2VqTS9ZQq+Wpa8qjIV9YCXzuEUa3f
-	 R74XEx6MdC4+r6Ph+AZyFcAuMawf/PLcjcPpUZ/QCexvf3386bwwikagw9kF9cd1JcX8F
-	 cdHid8zM8T86Mb7+VzJk4cem7309ggbrPF9XKEw4M4yTFKzXBc8kr5peKBEuweVxrRuzY
-	 BsxOXDZUpM8MAXZhAUwvGfw52PDEWCf2hzNpJBvC5+hBn5eOz79g/uVaUrcDqBUii5w==
+	t=1796404811;
+	b=dAAfa2Hf6HH0Ljdc8whbE5mFOAKKdYMVXld8cgUCw+gwlJ5F2NofRhPkiD4JlSKl9Zpm
+	 I0NEDiqbYQrFiVRVU1Ol9f0wkIh3YVckmCF74Pqbi216mHvrhr9yxE4+6SXmw2J8w7ohJ
+	 YLKNCPpRWSRwXFh/6Tb1543CG7KJkHwUKD6RSyITuQnCa2TTIWD2XD7ciKAAzcsXWMxa5
+	 lpirMRvXQvxnyN5S6zxVz7oZqMDcqSXTj2T6XsXYdPjeU8kQBnw7tDukxZqkhCa+gCKCB
+	 Wmyj9LuiC8dQXAhqHuDFsRKtFkt/1ay7jHcIDHVO++IttaKdeXJNyBLXb0bQmUXGghA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404755;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=JzfNV91ALuuVStAIoRd+BaBwUbslBxOJgwPIWEAtjQA=;
-	b=K6cjueNibbqVpUagQJ1U5xhB6EQgNv6lsl5BzeFHTgwsDhSGewJDx/qLhgq8ClatA4bk
-	 10+ijVfoibOsa8Fw9v9n6DTaTdJEkYRoVkYmtOdFjYCsCHOGNrEX6e3u+YnurSBatCtne
-	 meeeGgFpwrCjOGDU40ErL426qwqBwHJSuwIKbNFQ5Yw1ZMl7n+yR4I+AY37KgiajEdekH
-	 6yRuNwt3oXCvpvYSdU4TgKIDNjw6YFzmtovLuVbeQ5NoAIMhOn4IoavLAT3jbj+GyeYoJ
-	 oddQvlZ+8I8WD6VuYSdVN3KyaAsUHn71YB7711mNSZF+nm2+aRYe2T6Yxsn50LokqKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404811;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=aockRk5gpPpGOy3PHTavRky9xm2g28iuDaK/httBvYs=;
+	b=GrR0ZboRWsmzulpP/DgU5chdmWF0r6xHKLaxCEevT8WOw8DELb8Kick8dHLyK+F+TkdM
+	 LXX8Ispiv0JpbhVvLG/8D40S5TZYmhY/CXJlHd02U7IpNmWo9moeI5I+SHgMjQ9yxNBMq
+	 WdJeTyQPRXXT/Hl9lWqZpePWs7xdTz+FWqdrrV0hKTv5Fljys8pvFD0GGg+vWZyvVi/6/
+	 tY9yERlH52dhjHLgjzqheRPrPucCS4PiCLYG1rkQ6Q/6IqfnBB7LxT85ml8XVZ7zpule4
+	 NAZS/2yDD4z0zUWXtvnnEoCMiHlvP9CT0dbzGWpfy/bTvx56sOrxub+h/NZAcVGMgjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=queasysnail.net;
-	spf=pass smtp.mailfrom=queasysnail.net;
-	dkim=temperror header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=JkjmGO1N;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sOTb6N+W;
-	arc=none smtp.remote-ip=103.168.172.136
-Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TZc7Bszi;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADD0606A330
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 17:19:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ADD0606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61077606A32F
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 17:20:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61077606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=JkjmGO1N;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sOTb6N+W
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailflow.phl.internal (Postfix) with ESMTP id 3EBDE13801B6
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 12:19:13 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Fri, 04 Dec 2026 12:19:13 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm2; t=1796404753; x=
-	1796411953; bh=JzfNV91ALuuVStAIoRd+BaBwUbslBxOJgwPIWEAtjQA=; b=J
-	kjmGO1NkXzDs7Dajlrv3ZKSGWiWHKB0Dt9BJD8kft73POgbagW3ufuQxmg95DuqA
-	t1Wo/xhdxlke1IrYxkcdEAQWF1BQ1DhO8mVgwJQkbt5eMvCoMXRrEaxDFxQx27ge
-	uNlSMwoh2c9dIgpcJSeConTZ/RxvoRQDNeothbDbCfQLYBPcCNEM1aaDxqaMAWfl
-	zrTcKA0xo1ogWNJpjXIl/sBhDVckF487L0NE5fEa+jEiiwuMKcx3si2Ps8LXQrjs
-	lUJqCGjdl3sG9SL8hR/St4h5Oe6RnMR7g8+CvGl2P1+o3M5LFk32nZsNxFqXLIsM
-	aOgRMeVYB3GWkt/yonpWQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1796404753; x=1796411953; bh=JzfNV91ALuuVStAIoRd+BaBwUbslBxOJgwP
-	IWEAtjQA=; b=sOTb6N+WqeewS0gIfaLKa+50/LRi3cqBS7Slfp4C+pL/d1L1/V0
-	SJ1e9EYGJA17DUk7rr2dlbZ8qsjKYWjytKR/SVGi0/CqYkU2I8p7SXJz2ZOMYdGC
-	iHoIN0PS6NHVTspH0idVvxo63eK5CkNXbOSgt3EVDguLtjsl8Kjs8pUkhShh8Fir
-	oLW+ozO5kw7WHgcuz9a07oGWCBOuL1p8oL6/z7Aszx5SXFfi4udvtn9oAC0gr/dw
-	FhOR0/OdKls9ia/OV7XOhFxJK1B0diPFFIQSRPVIfmnzxFTkonth67QzUi0qAZ3J
-	/wosaFaMUBlTFYSKlmzc7dMuSHRj8uxwU9A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=queasysnail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796404753; d=queasysnail.net;
-	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
-	rt=PGxpbnV4LWtzZWxmdGVzdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:n0YBdJ6xeTIz9TVI25tkiRjHxPSlzzE2k1v831TgCT6dHq3
-	u5wHHakb5BmwcSI6LnkR7pSOXjERTr0veonmTN1xhp7S7WQPJ3XwH/x7s6Lszg4S
-	oiAOGGzz0P+fYkG+Xjo2WtAkpnB2xWfESNsomRcoSwecq8Yyg0szgceDJ+euVmuu
-	0OkT7wjdPoN0HKt1VTQlivp/BlLBG0rrOf0dgo6LlaB8EBXjFRdrxqlZ/gp6pBHJ
-	2Lhe3eDjyjFPLUKOz0y4yAErROYQHg/X7cdiyTEgfH7B+pjE0GtMmCFx7JHhXQmt
-	2189vV5kfTqaKhzUaMmHv5Z25MCRCQJ7Lbf0TTA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:fnwxAIGxlspIdO/jpzGC3X0DH/aL7bbLHKmeIcoiL0A=:tK7APolDXrt/Nfs0X63mhdvGO7UADvlliXyvqBLa9ZY=;
-X-ME-Sender: <xms:EPYSa1cYKhkfLF2P6HYDYRv9cUi8E3emzpQ3LllQt7Sm9Igv_DllKA>
-    <xme:EPYSa02Ox4DFxJP266PqFUXGOb1APGP5UGAV_j82TbbhMJCF7PBzcLHuWQncYd_Q2
-    0DpxZPN0uA_A8v5sSHRnjWEM08u-H6qm9Jz45j8SEFUA0d5z1edrAbB>
-X-ME-Received: <xmr:EPYSaymqjnpzT48S9abunIKMDgLKP7x7Buoc-TATBLgeT0hjliKdJ2u4HVw>
-X-ME-Proxy-Cause: dmFkZTFTVyNDa4yyRSewiFE2SdZx8ag7hF/uIVmQQ/6MgN50kpFYUPusgo9veGn2F2ECjF
-    QaGl80kV5vYY8qNLtFNcOWxIWfb56XwFbJ9zIKXwdkuWks2M5nTSUVbkNtCMXzKDs5qBWn
-    ToItBKCSVOmSOZBPp2/OLLqFydZ2OGu0F7WHwj4eQrmUNrNuhy2bjYvzr5C1XtKIVbOF2Y
-    0Xs3ixIA5RLHGWZe3UmpSV2ypitdnx3aDnClP2D6jgOvoeLKcpdXfybpnEToom229HkjDi
-    zHsno4rsQBsgzKv1BTx+3ER/mt/h7IImpMN+wUc7oH3bpb1UwqaGssEiVylVjXamGz9RMQ
-    P6D0DDg3uIgWfvcXoo1RnwGKsJClfesAT8sJ1rAE0SDnkA1S6RdtuRLUkC0iuaK2ggxhGd
-    36Cqs41iCC5g2wR6M5c3QJmen4W1G7jik7p7w8E/hUPyLmu1qwaUz1p6KffQg+0bxkBpKJ
-    pwD+J/xeSAfipKZCO34gxbAC6lMx43xE7raI51E9C1XGN7JgS7qn6RdZeKeUuErCW3gxsw
-    tXQPhXYFs2wyYeETI3eJHOix9CEAutG+X8765TSZMzghhNK52asZLXTTJHnxkw64oN9uy2
-    OwSwhhE8sbLeUHeJlX8uUhVkfkL8PoJzx33jswGqBhPUZ9+MalpYIpATHJAA
-X-ME-Proxy: <xmx:EPYSa1bwfI2wp5Ir2EdgOfFoxv5ma7J2UIGCMEiQw61SDCz5mQiaNQ>
-    <xmx:EPYSawo1Ym_2oFVDytxG6c5rdkpoP9HxCdiTCLXSkMSh4ia6d21h2g>
-    <xmx:EPYSa7iEADziemUVF5O0zhplMU6qyTpQcmaQ63b4gG0hGZ-dWCL0gw>
-    <xmx:EPYSayzjQUXZG3unSfLWToE6AngpRIkv7lYmt1thDeAvn1bB1nYhPw>
-    <xmx:EfYSa7p5YtRv92qDZa5Zvfmpf7t9QipISEuvQlV6ysxNuj4tHDN3732g>
-Feedback-ID: i934648bf:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 12:19:11 -0500 (EST)
-Date: Fri, 4 Dec 2026 18:19:09 +0100
-From: Sabrina Dubroca <sd@queasysnail.net>
-To: Martin Belanger <martin.nvme.dev@gmail.com>
-Cc: John Fastabend <john.fastabend@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	Hannes Reinecke <hare@kernel.org>, Chuck Lever <cel@kernel.org>,
-	kernel-tls-handshake@lists.linux.dev,
-	linux-nvme@lists.infradead.org,
-	Alistair Francis <alistair.francis@wdc.com>,
-	Martin Belanger <martin.belanger@dell.com>,
-	Daniel Pereira <danielmaraboo@gmail.com>
-Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
- kernel
-Message-ID: <axL2DV43klkpbqiY@krikkit>
-References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
- <au5JP__7P_PzwDUe@krikkit>
- <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
- <aw6-EhjhIh5TuHIt@krikkit>
- <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TZc7Bszi
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8df56ef2a1aso42053b3a.2
+        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 09:20:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796404810; x=1797009610; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aockRk5gpPpGOy3PHTavRky9xm2g28iuDaK/httBvYs=;
+        b=TZc7BsziCxP+QMw4vzFXpulZQQQ8C3kIOUyORfig8yv7SKsX5wCYBEEBvj+mTvrv/Y
+         kpk3kKSoeIPDmkOADEjnZkztVN7PUDm0MmvPq07ErIPpuvFZLFt7Qql3OmpmkhLY6Rhm
+         FdbM4SxZ8bCU5lbnUbOAe+wrzhKvQJF/FoAZabvW5nEgsx97uGq2x0+T3Eol3yYuJr79
+         ny+wu1DKSOCCUIe0iGQylfrFKlYQJ6TZ95DFoj9MF4t2zUkCdziKSkqixS8m+lgy5ey9
+         bxMvkQJQKmtpkP//E+d/ChD7uMf43s7a8MjzlfegHDN3rp+5//UBwDZVUyLIIfmYndRb
+         Kq7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796404810; x=1797009610;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aockRk5gpPpGOy3PHTavRky9xm2g28iuDaK/httBvYs=;
+        b=fWGcXvbTiMaxdJObxvtgLAE/kGhpeEQSXsMu7UCg/Ur35wgAPsNzdUFefeBHU9yKxm
+         IdEfoT1kF0q9tkMp7qVuEuXnySv5WKfIIQTcRR135jAykiDQ0QFjTCBuI8jDJzjdGucQ
+         pcAQ4eu+OFZ87CNuowlNCxDig1ypn0Or1FtuXTazMsDrY6vcdgkXdj5ceUNFirQWuFpI
+         rPXNwpkGHcVcJLLkhvs1cHwLh54gwAXP4SqQ1o4wPJuXev5E985H2cUos4oK3NOmEHYC
+         giRNrmZk2U5Ewff1UAx91bp2EL/nMOLy+yo59PIPnwRDZzwuxSTrobfoKsWuHQSXVR86
+         5Uag==
+X-Gm-Message-State: AB4q+uEJ0aSgAp84bgsUdgcyVa7QPDHJI8sH68hC28LO1BUuWIcKyNOA
+	WV+NdJv4OeZZGcvqUnffEDPNDyXbC98KFdm5G/MFYyryURzkyZ63YeHC
+X-Gm-Gg: AZFdTZestc3mCj7grE7eMbi4KRS2nl7nUsVZYzHGjJH/EDCXxhQAcxyRmZwF5HuZ3QY
+	FMp++pxHAq7Qh1sBmhLE1Vkpmi030364I8UFFSjmCQGYN9kRotmznSImmzgkQb9Jp3k5lJcGWe+
+	7uNNa6UXcSfeCJhR+JG4jMKWn9MUHYbpftNVx/gLOFqQ5b3ztJTXcHxctUA5Va26LD3Mrr93558
+	N6rbUI11u6gzh9x0NXNhsIH7T8gzj0o1blU8m2URVsEfoGAvOYeBNLbFw6KO7UqS2I+KTQHbOEA
+	aHRYYMbsIkIvgZNLdHSBi2qy364RYdNbZKVVDvEu0G8czYuVsBPvo6H5zKaHfPZ7PXajAuMQmGv
+	V/zYmMZ3//slkQ/lySGo02o1LjcqfKKehJdnk7EGQ0LVxDMkMMr/dFbViW+wDHtkGg6mWFJsC5c
+	3vYv7/EHn6j6tiSTPOyeq2moFg759uqr3Ukfr2YO96UfneQmNN9193L/NxFzqWZcAGe4NfVryWS
+	mxkIlyd8W9rhXVWEUc7C+9cIRFR//m6U7LulOLDnLkKtcr0Fr3bvTnoasTUd9caY6BKzkNxH2Av
+	KcEFlMS2NVv75jeXcmewPSIrxcLRL+QF+tnqU+M/I69mGCws+wrLSzHxwxPHDCAyCRY/s+Zdtnm
+	RRDy6tW5NbG2hY1mGXJcpCnDtyBPq7MX0UjPDs6+BtFZItiYvnr5o8bOJ6eJUy/bnZg==
+X-Received: by 2002:a17:90b:3909:b0:3b0:ae41:2711 with SMTP id 98e67ed59e1d1-3b5e063ee26mr2088130a91.24.1796404809321;
+        Fri, 04 Dec 2026 09:20:09 -0800 (PST)
+Received: from fedora ([103.159.72.81])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddabfda4sm5145515a91.0.2026.12.04.09.20.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 09:20:09 -0800 (PST)
+From: sifat <hakim.shifat@gmail.com>
+To: shuah@kernel.org
+Cc: linux-kselftest@vger.kernel.org,
+	corbet@lwn.net,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org,
+	workflows@vger.kernel.org,
+	sifat <hakim.shifat@gmail.com>
+Subject: [PATCH] docs: kselftest: fix nanosleep test selector
+Date: Fri,  4 Dec 2026 23:19:44 +0600
+Message-ID: <20261204171944.109174-1-hakim.shifat@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -140,39 +97,37 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-2026-12-02, 10:37:16 -0500, Martin Belanger wrote:
-[...]
-> kTLS gives three record layer services to net/handshake.
-> net/handshake registers for them on the socket when the handshake
-> completes:
-> 
-> 1. kTLS shows each received handshake record to net/handshake.
->    net/handshake consumes a KeyUpdate. Any other handshake message
->    goes to the consumer as today.
-> 2. Before the next data record, kTLS sends a KeyUpdate from
->    net/handshake, with the current key. kTLS does this when a reply is
->    pending (net/handshake set this flag when it processed the received
->    KeyUpdate) or when rec_seq reaches a limit that net/handshake set.
->    Both are plain checks in kTLS: there is no call into net/handshake
->    for each record.
-> 3. At a record boundary, kTLS installs the next key that net/handshake
->    derives, through tls_set_sw_offload(), the same path as your
->    rekey. The sequence number restarts at 0.
+The installed selftest runner rejects timer:nanosleep because nanosleep
+belongs to the timers collection. Use timers:nanosleep so the example
+can select both timer tests.
 
-I'm struggling to parse this and see what hooks into what.
+I identified the mismatch with assistance from Codex and verified both
+selectors with --dry-run after building and installing the timers
+collection.
 
-> kTLS has no secrets, no HKDF and no KeyUpdate logic. As in v6, this is
-> for the software path only.
-> 
-> I have a working prototype. kTLS gets about 210 lines of code, instead
-> of about 400 in v6. net/handshake gets about 230.
+Fixes: 4c8511317b4e ("doc: dev-tools: kselftest.rst: Update examples and paths")
+Signed-off-by: sifat <hakim.shifat@gmail.com>
+---
+ Documentation/dev-tools/kselftest.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-I wonder how you still get 200 lines in net/tls, since socket options
-and key computation were a very large chunk of those 400 lines.
+diff --git a/Documentation/dev-tools/kselftest.rst b/Documentation/dev-tools/kselftest.rst
+index 0772525..68d0f27 100644
+--- a/Documentation/dev-tools/kselftest.rst
++++ b/Documentation/dev-tools/kselftest.rst
+@@ -219,7 +219,7 @@ To see the list of available tests, the `-l` option can be used::
+ The `-c` option can be used to run all the tests from a test collection, or
+ the `-t` option for specific single tests. Either can be used multiple times::
+ 
+-   $ ./run_kselftest.sh -c size -c seccomp -t timers:posix_timers -t timer:nanosleep
++   $ ./run_kselftest.sh -c size -c seccomp -t timers:posix_timers -t timers:nanosleep
+ 
+ For other features see the script usage output, seen with the `-h` option.
+ 
 
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
 -- 
-Sabrina
+2.56.1
+
