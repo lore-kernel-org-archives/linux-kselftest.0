@@ -1,64 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386840;
-	b=5G34VaPIViJQ3gubs5ci3WNWKXzMI7r/RwSLWy5c32HgzSbkuCM8V1CY9+VcnZxmy2+j
-	 2FiSeMqyUJgTjChB8wSnat5Fvr72yistR6T0DsUbnEtBlw8LkBEZ/SJCjmnXBdEuz/0gr
-	 a5jbbgkME+zkQv5nLhm7xxDvPOs1x71zp9EEdN6C1gmN0VSX/OVgB+EOSn+EkGaKvKBt0
-	 J0GG3lS0PV9eFy+n4DkRoJJ5Nh+Ngae4slBeKMQZgC0xTDaCbfKujd95ynhm/AxISO68b
-	 wkq82ESSx7AOF9ZX+VK3M/UVkiFXhUssdAhCTj23tobkMZlMeLlaPFcNrXXAYSHxa1g==
+	t=1796387016;
+	b=XvaN4nGEV2g6DRoqUFcDqq4oF31Cu0omPQsWKlotEKlWMeEXgn61xnJ+rdfuG/Z1FR9c
+	 mzsZzSZM8aA5lkdn7zt8bgCEDNjyUqQIPX1r4jOxvEQzw37kY9ROYEAEVQouK+LU4GoMr
+	 H63sWbWOdnXT7BTfIYYFamIbQjVbPRospDdVBaKhJ0pfuwjy0HIwBIWyfHOfpHHrt1ehP
+	 1liTqkL0p98xW5Pw/q1rxcBx4TjwemciXi2ALPz/bXBaBWkgGswGYLSYAw0nY2mIFwZHp
+	 U9jCtgiB+7L4oPQQkE9aJ0pK1zbNEdg+KuwSImK3GF9bn+gTw6Wq4jZ9UKu/tRztRlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386840;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=XBoz6k2mrjrhAPRhOg/RWGnSSOtvfti12mW1avqUaGw=;
-	b=teRrAHkSYeOUHs9wKWRNI+WhIFCe962Z9NsKRi3TC7REO15ddI2jQf7pr2Sp5LWLTtcM
-	 cKXlOq8Xm/JkVdF8EN2bDTpfQuL5bd8YhahRhr/4wxXqkVtLlYSZvrL9FdDNwY3Ozn8up
-	 sQ0WRgs4E9alRQyBFl+ZPVetAFbYrqoSYqulROS69w0YdwNuBkI8mLegDl7WXavycQUaC
-	 qhdKy+P70Ska93/7skjFQlwZFVEBjh/dxujMciy34ifg3N3PbTEDmsuMkuQnCvGJYv1td
-	 /SHa4RGLW+eZTD2tVuRGoJemUtqbnTtsNPHr22SbybRtPsWhGbd8OQnic6/xCO3jg2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387016;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rHLlOahHvweBkVnR8R4ZcNNcioGtHUgx9Zj4SUp+LEA=;
+	b=WKrunwleA0OIIiCRJbGn6mmjfNzHJRhTORb1uzROrP6N6zdbWeiD++RsypjHFAs2hRpg
+	 M2jnIcQjgjHlKrTGlGfefCPRIdy6FJ2BzlRLK2OaXvdfeqB1Zlhgvq6sq9YD2NSLrK2Kd
+	 W0BZx2BYMrfJaKuhq9nEarom/IlT4ruEwVBndK4fWIbCh0u/nBZRsv/CFDBPOWyaILv+9
+	 rc3CRHYExwjp07yHv4Q+73RbEe972d37LJvARafQDBS5BQZLLL3Qt/eW2Xh/qAkUahx6r
+	 Fz+PgQWDd9yV/z7y0m4IUaNpQ3ksenwveB1QvrsxmdFqo0vmUCf7bdtCMBl7EZyMQJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WCSu6hPK;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E9EA8606A32D;
-	Fri,  4 Dec 2026 12:20:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9EA8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wljG/pOd";
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98EE606A32C
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 12:23:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D98EE606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WCSu6hPK
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2A0DD1477;
-	Fri,  4 Dec 2026 04:20:35 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8B29F3F86F;
-	Fri,  4 Dec 2026 04:20:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796386837; bh=ENCDSbm3MO5Rk+ZBy12w8GyLTMOX700D1p7myfKpq8A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=WCSu6hPKu1LoQgUzK7CHl58qn8kWt2D3iUXBGHo2gMgeaeRYmwzELM7nVWRJlPelr
-	 m3J6Qrls25vTfzDJIkXUu/sPg+/yV8OZhfzXLFMlnhx1HA/XjzyM+R84tTNCc0qQwj
-	 c5UYpW1zR0nwzD4qQzlPFhanEVW2G/5CFRqSYuLc=
-Date: Fri, 4 Dec 2026 12:20:35 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: James Clark <james.clark@linaro.org>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wljG/pOd
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-15ea896ddc8so1167709c88.0
+        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 04:23:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796387015; x=1796991815; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rHLlOahHvweBkVnR8R4ZcNNcioGtHUgx9Zj4SUp+LEA=;
+        b=wljG/pOdHfMrAIVpb2yO4VaRzxyf5R8LRk7hBj9KcXjdt5mcePRQZmg8VNj1GLEAjF
+         ATBoX+IAAjyansHjaMx7TLdEER/mICG+nNWLk1ijm6c2HoRrsK7whI+tgWArfQ+BR5h3
+         TdzxpeOgLA5Kp5T2VNTyIqZRBCTyLf+bYWqg6EeJ+/upmvl1NBpR3u28hyif3T1Eleo7
+         MqRbAqDXx2n+lHALf9rgRdF3Y/4eKst49wjacmGq7xkLi4RbbKNcFfxgDdEGgvlypiuc
+         +2cUF0lo9Hljo/3wOgcYsuh+pSEezmy1y/QXo0vOjOpa0ah2HaXyJsAV6hlHNr809Cjb
+         tFeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796387015; x=1796991815;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rHLlOahHvweBkVnR8R4ZcNNcioGtHUgx9Zj4SUp+LEA=;
+        b=Mrb2nxV+/xkQWTiNC5Czd0CBYq0TcGhvskwOI43gbwCAzI0ktNLJ0/Jcq9CroLERk0
+         Ieeqavdb9RmuZoDZLlxqS/sb36X7GoA8SIxQC50UK3bhh+nskkGyM2ziEswxUnkKBhZV
+         0uZh01A+PPZHf3ZgRKxBWh8HoS/2TrPxZj913UGdfX13P15gm0HHcPhC1aJy4Qf3BwTj
+         gepwcXJQY6Q+c5wI3FdihKR82qXV3h13LOUlx0cto+CFwXLJrjwNXTuhFQ4ImbiR3CpR
+         rs0c7YRzKu4Nq9P6WlelYqCSeYN7OYg6y1/5TO0iM/TrtQb3Em+frgr4WUhgW6UCjX5q
+         if/w==
+X-Forwarded-Encrypted: i=1; AL+hErGsqGCtYvcSB2F2Tx/hAUtVT8y/LjRwtOeXvugKbv69/lQjOlH4O46trpmmL1gbtXmWwT1iLlrSYy6WPf3g0NU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9cjQEgw8ff+o+FQrd9JIKtY9HT7SsYYJSOoNjRqrA2LMSfh+GQ
+	qi/JA9pkdt4YxBo4rBgSBaFuJU+k+if7KpS5G/oKhGuaTP1kFWq/BR+p
+X-Gm-Gg: AZFdTZd2GsviJJHtlyaCpNNs1CSA46vBIYThcOgFIVA1Zf2j6xfIfQu8iRpd5bQH5us
+	YydcQweSRQu68T/o8O2UdGpjAFI+NBlQL6OvXejAFD1XuNx/uaQU1RjipgcOrvF2uZ5eJI4wTdn
+	grofaFC7ZLYnFU2uheydUc7VNeckyaUomVqugkuaxTzE28w/4R4KfapG/1oOVY6KU3KstCEeiZd
+	BIAnDAkVVbPIvjRhruNFaC5vsn5RLN69nfQ0BN/EoUEaJjFUsNj5dd6Rq7XwEbSzANykpGlofC/
+	eLYI5PGR4raGReFHfK/hW8duw98dxmbpKjkMi2/e/NKfDCJp6a+5oGx4uelrjgzqvaE37PLPmQ+
+	/eNhE2tiHJM3XsN4WeLafKYylX5xwxb93ecZdo+h+QOAmJ9DBx7cJ7oeRMhlDMjca8gpqmTeHCT
+	magyrlwKP15PTPoTqVLs/OKT+kRqXE7WyxjJc4vyLi0G6mu2VyycdCi/luA6TbYgaU1msSjkFcV
+	S5ah4EJC/dWhOtGVSPErSflIOLezMDYqpe+92Pt0mJPg7dPVE/3fHPVLm/XeAmQaIe63GFFkbEV
+	F8pihDuuyBh5vjKnQcpyM9MY8KAjgjIrRkOcvInixkSetzEbaGRQL0nABcjooPt6/w==
+X-Received: by 2002:a05:7022:b18a:10b0:1b5:87b6:2906 with SMTP id a92af1059eb24-1b5d70c37eemr1890729c88.13.1796387014633;
+        Fri, 04 Dec 2026 04:23:34 -0800 (PST)
+Received: from 6610b1a2ef46 ([203.116.140.24])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642f101sm7336851c88.5.2026.12.04.04.23.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 04:23:34 -0800 (PST)
+From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+To: Andrea Righi <arighi@nvidia.com>
+Cc: Tejun Heo <tj@kernel.org>,
+	David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
 	Shuah Khan <shuah@kernel.org>,
-	Colton Lewis <coltonlewis@google.com>,
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: selftests: Pin vpmu_counter_access to one CPU
-Message-ID: <20261204122035.GA3159023@e132581.arm.com>
-References: <20261125-james-kvm-pin-pmu-test-v1-1-c3ce989233fb@linaro.org>
+	Kuba Piecuch <jpiecuch@google.com>,
+	Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>,
+	Hui Su <sh_def@163.com>,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH sched_ext/for-7.5 1/2] sched_ext: idle: Don't stack a sync wakee behind a higher-class task
+Date: Fri,  4 Dec 2026 12:23:24 +0000
+Message-ID: <20261204122324.579433-1-hang.zhengyang1010@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <axJk5TQEcU73dz8O@gpd4>
+References: <axJk5TQEcU73dz8O@gpd4>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -68,31 +116,23 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-james-kvm-pin-pmu-test-v1-1-c3ce989233fb@linaro.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 25, 2026 at 03:36:03PM +0000, James Clark wrote:
-> The vpmu_counter_access test reads the maximum PMCR_EL0.N from one VM
-> and then creates new VMs for each number of counters up to that limit.
-> If the test migrates between CPU types the limit may not be valid for
-> the new VM which causes:
-> 
->   ==== Test Assertion Failure ====
->     arm64/vpmu_counter_access.c:483: !ret
->     pid=9165 tid=9165 errno=22 - Invalid argument
->   ...
->     KVM_SET_DEVICE_ATTR failed, rc: -1 errno: 22 (Invalid argument)
-> 
-> For example on a Radxa Orion O6 with 20 counters on the big cores and 6
-> on the little cores, this happens on most runs.
-> 
-> Fix it by pinning the test to the CPU that it starts on before any VMs
-> are created.
+Hi Andrea,
 
-It seems pinning the test thread is sufficient here. The same thread
-calls vcpu_run(), so the guest also runs on that CPU.
+Thanks for the review. I agree that this doesn't fix the root cause,
+but I looked at the callers and couldn't find a better fix that would
+work upstream. pipe_write() and sock_def_readable() use a sync wakeup on
+purpose, so that the reader runs soon, and at that point they can't
+know whether the writer keeps running. fair copes with this:
+select_idle_sibling() moves the wakee to an idle CPU when the waker's
+CPU is busy. The ext shortcut picks the waker's CPU even while other
+CPUs are idle, so behind an RT or DL waker, the wakee can wait for the
+dl_server for up to about a second.
 
-> Signed-off-by: James Clark <james.clark@linaro.org>
+If you have a solution in mind, or can share the direction, I'm happy
+to implement it. Or I can drop the patch if you prefer to keep it as it
+is.
 
-Reviewed-by: Leo Yan <leo.yan@arm.com>
+Thanks,
+Hang
