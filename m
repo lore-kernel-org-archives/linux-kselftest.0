@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405546;
-	b=sHAFDw889CEfzyyKe3iNH+QHfkLnRAMpl9YFV167r+4Yg6Ch0xYusPXrmTsXJ0M+/3NS
-	 YsTacr69Q5/Bol8tFE9BAVLKDCPLt0CaWx97xnWU36xbEOqQn6dsiGyycFp9MjkAMElk8
-	 xrOwggnGG9EMQ/7rNlir0WpW7/r+7cEEzFkEgGLImOidJRW7H0beCtFB1/duZkHhT1GNq
-	 CCdLzr648Mc1FreALZIjOJCrRY6hUX317KtGQgGODtLEr5L/8Rh4D4vUeTAQOHS6RyIqB
-	 ln728CpLDa0pZa/iQQIhyfBdCjBKve0VZLutac5qRF0KJcAFtFNunoWSEaR+JsGZ52A==
+	t=1796405551;
+	b=FBOfqd6xNnm0/v/i16jdwFt0shrIVMdWN0p2EDCgRduQHSIzqs6LaoHSjhRWBj/eDZAh
+	 44A/I8eiLDbyHwjSbllBulORP49zoiAf6eu5P/T84SagOR0vprHa42bsTY0J/Y9B7ZQex
+	 Ka36a0oku7tUVbhVVHoXfWRw8q7UecQE8i7Xfi7woix6Bp5IpXXvE4TpDV0ZDIu0Y9Nw0
+	 U0rHu3oR/h7drVy+WsQatZDJtqECRhLQ2Jser4iVx8kK1xHa+NIqkUXPcNvKmu/TKcWnN
+	 uG+pEk/LnLzC0rOVof4oeILdPCoGLiLZ30LPk6+/EX51bwMXaSdHdTUOjiv9LXmb7sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405551;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=24lUwjwqfg6SpQGCXFRuGBVTEj+R6auOWB1YBxvI7nE=;
-	b=KttR2kaAQIz1zpMO6elpnT+2RzmvhrxKahXxnlePZYBHNW+7X76yFOwSHeyhbBumnTYU
-	 KBVtP0bA5djMBF8y9J3cnFCue18i4+nZDvFPKRmhAfRSgdEy4Q+2sWyBXYctVX7buRG0U
-	 64eyqIL6yRyj+HwGFHE0TuuzLlySZPb8C9sUdvamYLqptcNePdP9ct8WJNEBgbnOUluyp
-	 +EQpi82YPdtwLeMXNP0PE6LnaIuo3qYrevNLZVW6xcWQ0eIPRgYDXPYUZ8HNSl6kpKthr
-	 nDnVU8Theav5gwc/DSwj9QmaPzPKAhuoICP1k6XKEvSVX070KZYirMXr7TBgKzso95w==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=A5NRbmdhCpMSHx5N4ArqaTZVzcHQ/dXEcFRUQ94Ns5A=;
+	b=TakStb9oB5sob7gwvLQs0Z+caqJAoWTDjkUz8gI97gRhqXTIbni8jt7pEB3Fp9ImpIGx
+	 t4TTJKgcLdi41kScp06ekrF1fPFKvBHHYmeLJ1743fRWyvqdF5800hssOgHQKGyVDA7W4
+	 uWilTDjKXtrJOz9UdMRISAN5B2HB0fpS9yiM0q6ZgtBREW5tLpQFyQZoPxrw25KLIFJ0I
+	 SXZPIARBGcXF2ESrOG+qfXmLHypswJSkAF3o7HRFX3iYivq3vh99MDO7EPCCjyjiQRRkY
+	 E6h+VlOfGq+mWMgAWAObTLrQWvzUM8Aqc4/iXrTKTRzuHUMMX8IFPC/+yxSUbDRGHkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g3jr5C4J;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Upaz+9z+;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21EC2606A32C
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 17:32:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21EC2606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC870606A32F
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 17:32:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC870606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g3jr5C4J
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b5489c6b26so808920a91.2
-        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 09:32:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Upaz+9z+
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce12ecc2af9so141332a12.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 09:32:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796405545; x=1797010345; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=24lUwjwqfg6SpQGCXFRuGBVTEj+R6auOWB1YBxvI7nE=;
-        b=g3jr5C4JaJBDDUFFuLvU+nuSm34jnnKu7dAPubrigNC2+aobAIHRykXASX2QZBnQNy
-         ua7ISlMB2qkwh2rFyN0V1pAT6H7FVn1tG7FpCp5TVJpJO1i7Z7omtcgW7hmDTjFoYXSX
-         IiaakLxL935ohk8q02n5WopVjEAkw/1cCFG2b//viqADlmZ7KR65FdFYSYBWVD6Azdcm
-         RcqElHESC5WBTeZJwuRETPPGy6uOtrkbcBZAQG0EYlHUW6IwW7UURCDt1vkgMsegxOu5
-         GrWxR8EFnNyE+AVtlDlHmYx53M9IoBWhmaIs+XUByw8onYcS2H4MUbLAy9MCKIhX+jCm
-         lAMQ==
+        d=gmail.com; s=20260707; t=1796405550; x=1797010350; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=A5NRbmdhCpMSHx5N4ArqaTZVzcHQ/dXEcFRUQ94Ns5A=;
+        b=Upaz+9z+oA77D6DauLzcB+pAO+zgWQwxPVPXSnIADQvKEi+aCzCAGLprWEhZN69RHx
+         7MG52Te33oeP22HGqkVI5NCOnBiNDdxVnkYnzdIh9OLPfpuSqT2/nHPNM6g80W6NmPDD
+         Q+ebxMeZPjs6ToTFWCRpz9nsarTarKdkaGNRKJBysdNfZBAi1weiJH5GvRTxT+gXoPyT
+         Tjslbc1vyGdNL05EXJkjtyLxGCBrXEbXvqvGvu6SN0+XJNLzFsBlYiH3G17SYdAkwI1x
+         YKzow4QstephBb+APmFcGUGfGbnwUwDlZu+9dXoWhxGrvZBsLRh0Om9aRHpXaRFduP/9
+         HkDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796405545; x=1797010345;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=24lUwjwqfg6SpQGCXFRuGBVTEj+R6auOWB1YBxvI7nE=;
-        b=IJLu0LJMf2mfThdjAUYp4vBDuJZBM9I2UaGgIsPdSxPAUKiKoJnc+JPL2tWokxOPKS
-         OGMxxR83vUb4XCDRwf54B1xRPjM+EKXGQyQPOTnf/2KYoO8R+y08eq6FwTAlhdPrY4B9
-         QEdDOGnKDafKNvzK0Jw3rRwJeMJNH+Q/bqr5ESSt9CRlVk54RzT64IcBxg3Wb8wERC2+
-         OslkRSzGLgRA3bbryZY/d81ipCcywGsUfAoCxXgvbjM7P+61B8m39laWoVztv6BcENiY
-         oWN6G3ItnCDFO+uK55N6jOO0I/jlgddOWlkx0UqloNcuB1EErr4LY1Oc8Jkk6NNDlCa8
-         AyKw==
-X-Forwarded-Encrypted: i=1; AL+hErGfwYN4/RjpuWJcB3DD/wXtN5vibTYnmYVNN6W611Iw4woQlDjn9lO3OVgolJX9/wHVWaMcekBSvTGD1Rm/DKU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuBYqReoirSiLTZY5+p0RbFFltyeXZnWscsB41+jL/HDTbY5Nt
-	adbh8MdzwPxJEmAWrz7ESQ3PWdorX8RUcFEZAhx98FUTZN0PqCEVjw4Q
-X-Gm-Gg: AZFdTZfslM8kI9J/c8E38IVW7kv+GoQnn7XP3oD9moEZy39dhI2slPVXxMCtQcs7q3a
-	Egj8lUt2sHhRoTqS+YuLA4e7rzDbE5Cz9OEEDZ+7iLe5yLiJL8+ab1RElf1AZY66aKJX/uAxzLl
-	S7fHlRr+swHif7zv9aBsyRFmLDtb7NpEn6kwfPwrqlS/6q6uVnU61j6kGVZ2N/njxWyVknQ2Khq
-	Ma05+8qji1YKuIGcU9r9H4POwQER9OTdt6MOdT7uzLpTCwyHtX/bik9gjhLyu6N9H9QSU7VaWpk
-	xpjEzkoAM2+aXT+8dLg9u9wmW0DrbyPUSKKxQUdm4En8qPYnXR8NgD5ynArx6mSX9XBZvxWfrJk
-	RR9lWqR1XawtP/ui5FQvPjb/GTeyB1dQIIBJq/mQ3c4wXklPazQ2MtTgTfVmYxKVXR4ovxs5GD7
-	tdLcS+/JI/3JT+CkTasDwL8gAzAoVSJ5zXNpE1plT9g5Ou+dE+PUwwWObFMzzyfOuoV1TMFAjdI
-	2q6dEz9VVdIM+LOE9MdcJiRA7cTKvnE4U0wxvhBAuAclXF6McxRsbayuozakJaB5YhZ6Pc9WqI/
-	pRMZUoY2pG9btu+ehSiYReLDIFVrUJDUq044T2M=
-X-Received: by 2002:a17:90b:3c45:b0:3b5:4162:368e with SMTP id 98e67ed59e1d1-3b5e0636800mr2515604a91.25.1796405545185;
-        Fri, 04 Dec 2026 09:32:25 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796405550; x=1797010350;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=A5NRbmdhCpMSHx5N4ArqaTZVzcHQ/dXEcFRUQ94Ns5A=;
+        b=iBwDjAGI4ZwJpk15l0usRtK9ZY50Bbj9QYnvtWoQDCn8vqywG6eO7AfHIm3mSK2MIe
+         TNt9Um19/Hyl9IUHd6t2yXqqUa0k5etng0ECj9nHwgYDKBicZuD6gMCUr7m+HurwjpRx
+         1Gt0oGousdcV67cryAPNN8z7btr2a2KdSK2RKxbMVjzexgz+ChVxMbaXRixD4m+IgJBq
+         ASHRBZQ4GbKB8Z013QkwqAWh7ncP8Zz7Fp8HU4iWU6tYvQbhU60ZQc7Z0GVbMzz26xc9
+         qCt5dTi/2fBUN9HFKw2qVHizoyAfcyjDklqB6Eb4WvKO9FknBdnIT9sf5RwGG+Crvm92
+         wpyg==
+X-Forwarded-Encrypted: i=1; AL+hErHVY4eWnxEKe+qooR0s+Vpa2MC2OSJayltVBJLr7pKiqVYwOcIVhQWVsw5cFDl5FaqPB0e6DEXnDoQmmSCq+HA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDK9d51mywZ/+hLe/ccUgZ/j9BgLbmnmlQm1KrgdbUuc8uxxIZ
+	OfUrMl7hozWBj1NQRGgMU2JbtEYqUzmjZz2SVGoHh/MW3saZZnO/PdKe
+X-Gm-Gg: AZFdTZel+8FrNK7XzaFONXhbeLU4lRNbVWbLOnFeGWgeGYPkDgH7UH+po6o3SWqDV6A
+	F/nx1fpXdzooqOE1nCUKqxHFbubdGv1kVbZtrD3sSVtOV6zrTQgmgbWF2vriSIrsia1LzNpmfGY
+	zceTMa6yqGtsCYRLC551tdf70aNyo/7SrbjykeaqQO5rxLlSL86dMcmHL/JqJhNJGbejT56Zmal
+	z4ZzIgoFdAnXKccqzWEYTlKuCIfaIJDPHyH8oNFFt+RG/szagYC2yQUqRh94NcQvUYzhMBPxvD4
+	Q2KpXPc65Koc9t8XmKvsMbGcr6ZCxqFqVqYx+yVomCJ7EKYeC+y7OxzCRtoHbHAJP6WFrtAqfEv
+	z6qs8ISt9PO3dAMi/Ty515LbqIo95GJskGp8w8mSdb83jdZWD4c8Z0zJfYK6WEAwUEvBy0CNuA0
+	r+AZKeXYKw9POeiNbxOTyYOknCKOZGrC1r+EhhNf+dV87Sa7m5QQ1GTKx9d8bEQEgPLOtNjrqln
+	oQw4N5PywhlXKYdA69Ef8Ym4hBTBQBfCgkh2BBtmCUwlqEtXftolvkI0ML0SSyFBQHS6T0yFei/
+	DFh73oHtvhoT5kFOgI6sDmO91Oz+HX/K8a2SyhsArFzCjSVcEz9xTIh6Pm8=
+X-Received: by 2002:a17:90b:4b87:b0:3a0:d82b:237b with SMTP id 98e67ed59e1d1-3b5e0648cd3mr1626667a91.25.1796405549929;
+        Fri, 04 Dec 2026 09:32:29 -0800 (PST)
 Received: from [192.168.18.15] ([118.150.29.205])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc732b1sm4993686a91.16.2026.12.04.09.32.21
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc732b1sm4993686a91.16.2026.12.04.09.32.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 09:32:24 -0800 (PST)
+        Fri, 04 Dec 2026 09:32:29 -0800 (PST)
 From: Kurt Lin <lylin1023@gmail.com>
-Subject: [PATCH 0/4] selftests/mm: run all hugetlb cgroup reservation tests
-Date: Sat, 05 Dec 2026 01:31:56 +0800
-Message-Id: <20261205-hugetlb-charge-multi-cgroup-v1-0-e88105afc12a@gmail.com>
+Date: Sat, 05 Dec 2026 01:31:57 +0800
+Subject: [PATCH 1/4] selftests/mm: don't wait for a hugetlb reservation
+ that is expected to fail
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -93,10 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqDMAwA0KuEfBtowxzSq4gfrottwKmkVgbFu
- w/2DvAaFjGVggEamlxadN8wgO8AY563JKRvDIDs+OnZ9ZRrknN9UcyzJaFPXU+lmGyvB0VmHh6
- 9G9zisQM8TBb9/vdxuu8fLdv9gW0AAAA=
-X-Change-ID: 20261205-hugetlb-charge-multi-cgroup-c222845080f1
+Message-Id: <20261205-hugetlb-charge-multi-cgroup-v1-1-e88105afc12a@gmail.com>
+References: <20261205-hugetlb-charge-multi-cgroup-v1-0-e88105afc12a@gmail.com>
+In-Reply-To: <20261205-hugetlb-charge-multi-cgroup-v1-0-e88105afc12a@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: David Hildenbrand <david@kernel.org>, 
  "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
@@ -108,41 +108,37 @@ Cc: David Hildenbrand <david@kernel.org>,
  Li Wang <li.wang@linux.dev>, Kurt Lin <lylin1023@gmail.com>
 X-Mailer: b4 0.14.3
 
-Song's "selftests/mm: restore hidden hugetlb reservation scenarios" was
-dropped from mm-unstable because it made the hugetlb category of the
-linux-mm CI time out [1]. The time goes into a 60 second wait in the
-cases that expect a reservation to fail. As there has been no follow-up,
-this series carries Song's patch (3/4, unchanged) behind fixes for that
-(1-2/4), and fixes the multiple cgroups test it had to leave skipped
-(4/4). That test failed only because of bugs in the script.
+After a synchronous write, write_hugetlbfs_and_get_usage() waits for
+the reservation usage to reach the requested size, even when the
+reservation is expected to fail. That wait then times out after 60
+seconds.
 
-Tested in a virtme-ng guest on mm-new: charge_reserved_hugetlb.sh
--cgroup-v2 passes all 84 checks in about 62 seconds, and
-run_vmtests.sh -t hugetlb passes in 87 seconds. It also passes with
-KASAN and lockdep on an mm-new that includes David's "mm/hugetlb:
-various fixes (2)" v1. Not tested with cgroup v1 or other huge page
-sizes.
+The "more than reservation" and "more than cgroup limit" cases, hidden
+by a stray 'continue' today, take this path. When they were restored,
+the hugetlb category of the linux-mm CI hit its 300 second timeout
+after three such waits.
 
-Found and fixed with the help of an AI coding assistant.
+Only wait when the reservation is expected to succeed.
 
-[1] https://lore.kernel.org/20260714021630.1063823-1-husong@kylinos.cn
-
+Signed-off-by: Kurt Lin <lylin1023@gmail.com>
 ---
-Kurt Lin (3):
-      selftests/mm: don't wait for a hugetlb reservation that is expected to fail
-      selftests/mm: don't use killall --wait in charge_reserved_hugetlb.sh
-      selftests/mm: fix and enable the multiple cgroups hugetlb tests
+ tools/testing/selftests/mm/charge_reserved_hugetlb.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Song Hu (1):
-      selftests/mm: restore hidden hugetlb reservation scenarios
+diff --git a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+index 65065b1377b2..043cc1b1eb5f 100755
+--- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
++++ b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+@@ -252,7 +252,7 @@ function write_hugetlbfs_and_get_usage() {
+       "$cgroup" "$path" "$method" "$private" "$reserve"
+     local write_result=$?
+ 
+-    if [[ "$reserve" != "-n" ]]; then
++    if [[ "$reserve" != "-n" ]] && [[ "$expect_failure" != 1 ]]; then
+       wait_for_hugetlb_memory_to_get_reserved "$cgroup" "$size"
+     fi
+   fi
 
- .../selftests/mm/charge_reserved_hugetlb.sh        | 62 +++++++++++-----------
- 1 file changed, 32 insertions(+), 30 deletions(-)
----
-base-commit: 872ceec1e3caf227655a58f7407a9c8493dcf56f
-change-id: 20261205-hugetlb-charge-multi-cgroup-c222845080f1
-
-Best regards,
 -- 
-Kurt Lin <lylin1023@gmail.com>
+2.56.1
 
