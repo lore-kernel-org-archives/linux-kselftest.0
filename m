@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344388;
-	b=j2QHrwHgVRqRdtRQ6eAHxz/V5ziGMK1haNzHMb0md5L+q1c1pq35H+iArZo+01DGeecY
-	 kwyL4TtGHc3FKI1w7otrGEK4vCFShL7usjRSTvOiB6CETHa7aNIyZeb3cNt4mdSy5dz4z
-	 1I00zl5/4hkCZegOdnMoHeI6i6kKLmzO24PA1+QtIV/5ML+F2MwODm+r8qIpySlbBgSLu
-	 vOdDx3Uq9Ok9Yjh0yx3hojk4ZbUbak/oNqZoy0/DrS+giyeaEgmHZWIPPd9Kcw1WvbAsz
-	 x6oQNyRkPwxn4JJeWBPrAokYCiODuCpWWOxhyPM9R1MgGSIK/4TM6aKdN4Fo7+NFVHg==
+	t=1796344389;
+	b=Nc+tkiItiGhw7t4gCX1pZ8oh1MTn6MKOsjAJp5p+gdWpI7s+KMA/CNcE9O20PXpg7slB
+	 Rl1tQ47C4As16K6VidDmJadAk2qZxb33/WoLkcTzDJQbRY/Gpq4MAiwz4JRaVzF6b2Bsm
+	 m1ydyMFMQFiTwq1NiP1gy6m2TBHnNOd7qxs3eCqoTpGSAvzTxMJjai1Ydod8q3+uPgcik
+	 ukV9Wrgw5NpMNTUKeBJ1moKY3FnRNtoZGQ59HF3cQp1wYAaVUTMZJrUDKMa6Qhj5oPbWy
+	 1n8c6ZyerOPQ3ExLOY1cYO9FC29L8bJ9dOKJgzws66DaMdCld+t5R3wGt40eqFRDOzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344389;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Developer-Key:X-Developer-Signature:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=GP9k57UDzPhZASRbKd63fKNrQQOBL5Rsnz8pE+zaklo=;
-	b=CfezIEpNwP2N16e8ay4BriEEvVYbA9O6EiLvinDjCCzZttRHU0k/yzdkCU5n2gfl1jrl
-	 gP4XVLFmDMk1ykaPGNMB4m2+h4KOzZfmMqotTSfZfW2PtyURFbBqaCtzTFfm1tG4mU8w6
-	 nrQUsRNkY3pa27nlTqNGwtT3pufKrNyYJ5fMQhTiIGBx3k87e47PwFUz4TyruoljbbyIo
-	 2Tg6j+WcMRK+mdxP/h/ocQSW+OADD4VMudyPA5It4E15HNnN3lIO/HcErBlVY9zzk0YCq
-	 OHJi/TNlpvCMMQfE7Szlr5OGgXoh7NHejlEgBHt5lomfRjrtQnEKm2u5cKh2IdGWkbg==
+	bh=NpUFnNOZOX90r+KvwBLjQRgyClEbayV/RBqJtVL8kmQ=;
+	b=OCkwkMGaofViI/e1mPSDpBYp6KjWQyaW+ZS/v7CMd2oCT6trbXNFRXfi2D31eNXk3kRi
+	 VY2zlI5ayZjfk1fdVVkEvFwZjPKEP8s5QgO6NviO9I1vEMz1gSi1Ltj5lI9I4NcgVb6qT
+	 RQuI79osA1no2W+L/BuJz0UYTqEaE9hIXSxsX02ekfTjT6Ima/r3jsKhs5xzY7vrdS75L
+	 OjjJZI91TuTf0KynrepC5HbBNhtrWq0Q5OCBbJfmO9PcfpxCAYBWaMdrsmwi51/mBdczP
+	 2XuoDW46K7HhHGnm5kfPRW3H2oP3PPUxfiC7NSPydq8ywC+FDeiDJ2SV6GTrTtcd5pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--grahalt.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q59PLQiV;
-	arc=none smtp.remote-ip=209.85.210.197
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ud2k9NnR;
+	arc=none smtp.remote-ip=209.85.214.198
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C31606A333
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 00:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19C31606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A27DC606A693
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 00:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A27DC606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--grahalt.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q59PLQiV
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b691cf0eeaso113727b3a.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 16:33:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ud2k9NnR
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0e3ffabe0so2456975ad.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 16:33:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796344386; x=1796949186; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796344388; x=1796949188; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GP9k57UDzPhZASRbKd63fKNrQQOBL5Rsnz8pE+zaklo=;
-        b=Q59PLQiVIjcayQDimXq2wvoKAXrxKscv/bFfC9mhgeQn0jWc3/rGgT1lm8k+8BeQLx
-         uArGeVzO6gt5rn0hiDaPj4ffvia+Kjp1PKL8vKFVQ0fdDTIgbOGgFIZ/woBDALUnWaw2
-         d2tP/ygq7FUYlW9Tc8mc4CxvdIdzyVXM2lFfwIzRFKcJIffSLw5hs6rQLlw43IvCrb3p
-         chlUo+D95LHGCMWOwnDEB+1tAdwrOwQt6ZPCFdEmDcTp60D0qYcxxiWV4dtbCSPTKs8d
-         c95RN/AlHO2gRCrPSSU7NuMDjlIvHRQ5sEh6egCGEkHuG/69SgXjakYApHC76DnYXzdj
-         JN+Q==
+        bh=NpUFnNOZOX90r+KvwBLjQRgyClEbayV/RBqJtVL8kmQ=;
+        b=Ud2k9NnRLMwt+nNmBV1Tkv/Lw+ZL1dnDIQph2H3hylXXoQMCRyNDZ1ybVl2Omc+NT6
+         7wL3TjxdUV/BZCHErpncOvSXen125wtW4rYC72P/uptutsVt2oFg73HZS+R8q+GUrH9h
+         HmCWRu1aSkxPTH/MXN4l3SS3+lsyCmXpSpmbklhe7Q6aLtYDnsBsrHOk5VdQZQEvxJl+
+         q7mDvRc/FYh55iV9D+Ai5I9CVMiB2pjJ0Uc88j908PAHj3Be1Kint5i6P+4wsJrNWljf
+         ddhSy/uv50XgLNqNFbkTOCljvkIML/Ddzccg15IIYUNlgcZXn8MBAZetY5uKkUWjo+K9
+         ws5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796344386; x=1796949186;
+        d=1e100.net; s=20260707; t=1796344388; x=1796949188;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GP9k57UDzPhZASRbKd63fKNrQQOBL5Rsnz8pE+zaklo=;
-        b=yOA4VojRp6Qw0fBUk0ajuyKCsayzpK7Ybpw/zP4auiXUCEiKh84YOC5q5HDD6twWLu
-         zrLL1I6CfZqLZOdqvlizwcU6J6QhzdRfnpLylfyeZQVMoMDa43nqWL05Wgybk2O1K5LD
-         Te+zH8T0JcvYtoLPsj7tKnByH5RpyfiLqNTnFo0/Yuv2kOEtSWiTNrJUbHjflN8js/8s
-         1eEKCZM/gpxHhHpavP7lccF7ML3io8FHx23LGYgvvBVpFWk4gK7ctm0hQxQ4nm/6tVi8
-         yK3uXryc8zuPA7IT2oCqgBR7XphV/s4VupVyD/aG2Y9zQEGwcDeb1FqFNedEPL4n/v2y
-         x3mw==
-X-Forwarded-Encrypted: i=1; AL+hErHKAwbquBLGW6T6eLOvJ4R5SJdHtp+mDHoEsActyVWKATL8R7i1tqqI6ymvvhTWSAEXvndydr9ltMgLXGdiKCU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/2Wph5GchL+Rf4ITJKNOAI7Mbkss5klsRJTWPKlgP5rvy+uXkL
-	3mgg04U4R4dWHkoulgGCCcfOkT6chS966n/QKllYqd/CvdfY+gQ8ubLyp0ZKWrKbM0CSwQXsYrz
-	gSz3wIhDf6g==
-X-Received: from pfbmt10.prod.google.com ([2002:a05:6a00:6e6a:b0:8a0:4085:d831])
- (user=grahalt job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:b96:b0:89e:f8e9:205f
- with SMTP id d2e1a72fcca58-8de2d426bc4mr478256b3a.32.1796344385994; Thu, 03
- Dec 2026 16:33:05 -0800 (PST)
-Date: Fri, 04 Dec 2026 00:32:46 +0000
+        bh=NpUFnNOZOX90r+KvwBLjQRgyClEbayV/RBqJtVL8kmQ=;
+        b=2UAx04+eLHYz0KEu6DXnQv7FfWt93l1M0xJoHFMrns/q0hynT3qB5JMxzLFUvMU0mG
+         N7qoNWqtx+W+xTBJCQWN7rnUBzg96yAOwwI01xBzfHAfQKiY0SA6sGrF5asgb7xpDtlr
+         LlUXOeEhci7cdlf3I9ppyFKh1f60QMqa2gpxI/4chnLPyZLraOD9g5p5qU+fgeABcd6S
+         zIQGLQJkPMkmnqjt5W1P8T2ckhFIB8xS/HKsva6Vn0+oVjOcT3y1Fmhkwnzitg7Hw0c8
+         SoJrwIP8LDe9UR5M2gfGOjdtZB7LP5i1bfi8h/Un9Mwq/T02gfWOiKkwLW9eXqxFJhwX
+         NI2A==
+X-Forwarded-Encrypted: i=1; AL+hErHYnclH7Xmcp5ak/Jzp40C3vnvZycp/xBy4H+aLdMlvfBafGUqvD2uX1oTe9p5YgdgaJmO5/kf9DkrekIPJjAw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/nqKxrv41MaTrIb2a/tcIhnhh3r7yWEtEKh4HxOVk9Qsy9z+LL
+	OP5ds+6AbVZ850EkIWaeSX/4BKeOtz5oikddrlnRjM7YuhRli8PMGe9sqeDyBPcvDqvfMqp2zYr
+	8g7NTYtGvVw==
+X-Received: from pjbnw16.prod.google.com ([2002:a17:90b:2550:b0:3b1:9f5f:c943])
+ (user=grahalt job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4d10:b0:3b3:b417:607d
+ with SMTP id 98e67ed59e1d1-3b5e0649161mr218014a91.18.1796344387844; Thu, 03
+ Dec 2026 16:33:07 -0800 (PST)
+Date: Fri, 04 Dec 2026 00:32:48 +0000
 In-Reply-To: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -81,13 +81,13 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
 X-Developer-Key: i=grahalt@google.com; a=ed25519; pk=Fdl8UB2iAFT3+RcdOulskhAYycOow7vcBsXiopOEuZQ=
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344384; l=3803;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344384; l=15381;
  i=grahalt@google.com; s=20261202; h=from:subject:message-id;
- bh=u9rlL+wj0jYgXYhflQvhfXGjeqIMYQhzIjgUlyHg3bs=; b=qUJeEeydi4F04dSpIt9x8j0+klZy/GnPONAkfBf0VGyCgaaGU3MpIAOH2qvxClqM7nepCJY/t
- DCfsNUdVduKA37JoK7tQDWEx4KdO63PPg5REYfSpoz24kpemaFTgrmf
+ bh=mnfXuYwLF+9CBi9FUaBC83ygI9G29xyvslPyWBrYM70=; b=hnw82uOSmojBhVjbH/81P7jC+7mkNx7at8sE1Pjr9PY5mOsGwWno6iJhp+L5Z4yswHfnnb9OW
+ TpvCTqKMk5VA9oNt2UWw/+ZBpGWklQvq5+rzCUaytw1ksd65CdoFGpu
 X-Mailer: b4 0.14.3
-Message-ID: <20261204-rust-binder-thread-spindown-v1-1-8702c42d4437@google.com>
-Subject: [PATCH 1/4] rust: sync: condvar: add wait_interruptible_freezable_timeout()
+Message-ID: <20261204-rust-binder-thread-spindown-v1-3-8702c42d4437@google.com>
+Subject: [PATCH 3/4] selftests/binderfs: extract shared namespace and mount helpers
 From: Nicholas Giunta <grahalt@google.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Carlos Llamas <cmllamas@google.com>, 
 	Alice Ryhl <aliceryhl@google.com>, 
@@ -104,85 +104,536 @@ Cc: Lyude Paul <lyude@redhat.com>, Daniel Almeida <daniel.almeida@collabora.com>
 	linux-api@vger.kernel.org, Nicholas Giunta <grahalt@google.com>
 Content-Type: text/plain; charset="utf-8"
 
-To support waiting on a condition variable with a timeout as a freezable
-task, add CondVar::wait_interruptible_freezable_timeout().
+Extract the duplicated user-namespace entry, binderfs mount/unmount, and
+binder-control device allocation logic into reusable helpers
+(enter_userns(), binderfs_mount(), binderfs_umount(), and
+binderfs_add_device()) and convert __do_binderfs_test(),
+binderfs_stress, binderfs_test_privileged, and
+binderfs_test_unprivileged to use them.
 
-Rust Binder requires this functionality to allow idle looper threads to
-time out and spin down while still allowing processes to be frozen when
-their threads are blocked in the binder driver.
+Since kselftest_harness already runs each TEST() in an isolated child
+process, enter_userns() sets up single-ID uid/gid mappings in-process
+without an extra fork()/socketpair() handshake. binderfs_mount() and
+binderfs_umount() also ensure temporary mount directories are always
+removed on both normal exit and ENODEV skip paths.
+
+Also convert __do_binderfs_test() to return void and call SKIP() only on
+-ENODEV, fixing a pre-existing issue where binderfs_test_privileged and
+binderfs_test_unprivileged turned any non-ENODEV failure inside
+__do_binderfs_test() into a SKIP.
+
+This prepares binderfs_test.c for adding idle timeout selftests without
+duplicating namespace and binderfs setup boilerplate.
 
 Assisted-by: Gemini
 Signed-off-by: Nicholas Giunta <grahalt@google.com>
 ---
- rust/kernel/sync/condvar.rs | 47 ++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 40 insertions(+), 7 deletions(-)
+ .../selftests/filesystems/binderfs/binderfs_test.c | 395 ++++++++-------------
+ 1 file changed, 144 insertions(+), 251 deletions(-)
 
-diff --git a/rust/kernel/sync/condvar.rs b/rust/kernel/sync/condvar.rs
-index 69d58dfbad7b..e5ddf7427eea 100644
---- a/rust/kernel/sync/condvar.rs
-+++ b/rust/kernel/sync/condvar.rs
-@@ -177,6 +177,22 @@ pub fn wait_interruptible_freezable<T: ?Sized, B: Backend>(
-         crate::current!().signal_pending()
-     }
+diff --git a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c b/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
+index cd82c89f558f..7059bc9d25bd 100644
+--- a/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
++++ b/tools/testing/selftests/filesystems/binderfs/binderfs_test.c
+@@ -12,11 +12,9 @@
+ #include <sys/fsuid.h>
+ #include <sys/ioctl.h>
+ #include <sys/mount.h>
+-#include <sys/socket.h>
+ #include <sys/stat.h>
+ #include <sys/sysinfo.h>
+ #include <sys/types.h>
+-#include <sys/wait.h>
+ #include <unistd.h>
+ #include <linux/android/binder.h>
+ #include <linux/android/binderfs.h>
+@@ -53,13 +51,70 @@ static void change_mountns(struct __test_metadata *_metadata)
+ 	}
+ }
  
-+    fn wait_interruptible_timeout_internal<T: ?Sized, B: Backend>(
-+        &self,
-+        wait_state: c_int,
-+        guard: &mut Guard<'_, T, B>,
-+        jiffies: Jiffies,
-+    ) -> CondVarTimeoutResult {
-+        let jiffies = jiffies.try_into().unwrap_or(MAX_SCHEDULE_TIMEOUT);
-+        let res = self.wait_internal(wait_state, guard, jiffies);
+-static int __do_binderfs_test(struct __test_metadata *_metadata)
++static int binderfs_mount(char *mntpt, size_t len)
+ {
+-	int fd, ret, saved_errno, result = 1;
+-	size_t len;
++	int err;
 +
-+        match (res as Jiffies, crate::current!().signal_pending()) {
-+            (jiffies, true) => CondVarTimeoutResult::Signal { jiffies },
-+            (0, false) => CondVarTimeoutResult::Timeout,
-+            (jiffies, false) => CondVarTimeoutResult::Woken { jiffies },
-+        }
-+    }
++	if (len < sizeof(P_tmpdir "/binderfs_XXXXXX"))
++		return -EINVAL;
++	memcpy(mntpt, P_tmpdir "/binderfs_XXXXXX",
++	       sizeof(P_tmpdir "/binderfs_XXXXXX"));
++	if (!mkdtemp(mntpt)) {
++		mntpt[0] = '\0';
++		return -errno;
++	}
 +
-     /// Releases the lock and waits for a notification in interruptible mode.
-     ///
-     /// Atomically releases the given lock (whose ownership is proven by the guard) and puts the
-@@ -188,14 +204,31 @@ pub fn wait_interruptible_timeout<T: ?Sized, B: Backend>(
-         guard: &mut Guard<'_, T, B>,
-         jiffies: Jiffies,
-     ) -> CondVarTimeoutResult {
--        let jiffies = jiffies.try_into().unwrap_or(MAX_SCHEDULE_TIMEOUT);
--        let res = self.wait_internal(TASK_INTERRUPTIBLE, guard, jiffies);
-+        self.wait_interruptible_timeout_internal(TASK_INTERRUPTIBLE, guard, jiffies)
-+    }
++	if (mount(NULL, mntpt, "binder", 0, 0) < 0) {
++		err = errno;
++		rmdir(mntpt);
++		mntpt[0] = '\0';
++		return -err;
++	}
++
++	return 0;
++}
++
++static int binderfs_umount(char *mntpt)
++{
++	int ret = 0;
++
++	if (!mntpt[0])
++		return 0;
++	if (umount2(mntpt, MNT_DETACH) < 0)
++		ret = -errno;
++	if (rmdir(mntpt) < 0 && !ret)
++		ret = -errno;
++	mntpt[0] = '\0';
++	return ret;
++}
++
++static int binderfs_add_device(const char *mntpt, const char *name,
++			       struct binderfs_device *dev_out)
++{
++	char ctl_path[sizeof(P_tmpdir "/binderfs_XXXXXX/") + BINDERFS_MAX_NAME];
++	struct binderfs_device dev = { 0 };
++	int fd, ret, err;
++
++	snprintf(ctl_path, sizeof(ctl_path), "%s/binder-control", mntpt);
++	fd = open(ctl_path, O_RDONLY | O_CLOEXEC);
++	if (fd < 0)
++		return -errno;
++
++	snprintf(dev.name, sizeof(dev.name), "%s", name);
++	ret = ioctl(fd, BINDER_CTL_ADD, &dev);
++	err = ret < 0 ? -errno : 0;
++	close(fd);
++	if (!err && dev_out)
++		*dev_out = dev;
++	return err;
++}
++
++static void __do_binderfs_test(struct __test_metadata *_metadata)
++{
++	int fd, ret, saved_errno;
+ 	struct binderfs_device device = { 0 };
+ 	struct binder_version version = { 0 };
+-	char binderfs_mntpt[] = P_tmpdir "/binderfs_XXXXXX",
++	char binderfs_mntpt[sizeof(P_tmpdir "/binderfs_XXXXXX")],
+ 		device_path[sizeof(P_tmpdir "/binderfs_XXXXXX/") + BINDERFS_MAX_NAME];
+ 	static const char * const binder_features[] = {
+ 		"oneway_spam_detection",
+@@ -70,39 +125,19 @@ static int __do_binderfs_test(struct __test_metadata *_metadata)
  
--        match (res as Jiffies, crate::current!().signal_pending()) {
--            (jiffies, true) => CondVarTimeoutResult::Signal { jiffies },
--            (0, false) => CondVarTimeoutResult::Timeout,
--            (jiffies, false) => CondVarTimeoutResult::Woken { jiffies },
--        }
-+    /// Releases the lock and waits for a notification in interruptible and freezable mode.
-+    ///
-+    /// Atomically releases the given lock (whose ownership is proven by the guard) and puts the
-+    /// thread to sleep. It wakes up when notified by [`CondVar::notify_one`] or
-+    /// [`CondVar::notify_all`], or when a timeout occurs, or when the thread receives a signal.
-+    ///
-+    /// The process is allowed to be frozen during this sleep. No lock should be held when calling
-+    /// this function, and there is a lockdep assertion for this. Freezing a task that holds a lock
-+    /// can trivially deadlock vs another task that needs that lock to complete before it too can
-+    /// hit freezable.
-+    #[must_use = "wait_interruptible_freezable_timeout returns if a signal is pending, \
-+                  so the caller must check the return value"]
-+    pub fn wait_interruptible_freezable_timeout<T: ?Sized, B: Backend>(
-+        &self,
-+        guard: &mut Guard<'_, T, B>,
-+        jiffies: Jiffies,
-+    ) -> CondVarTimeoutResult {
-+        self.wait_interruptible_timeout_internal(
-+            TASK_INTERRUPTIBLE | TASK_FREEZABLE,
-+            guard,
-+            jiffies,
-+        )
-     }
+ 	change_mountns(_metadata);
  
-     /// Calls the kernel function to notify the appropriate number of threads.
+-	EXPECT_NE(mkdtemp(binderfs_mntpt), NULL) {
+-		TH_LOG("%s - Failed to create binderfs mountpoint",
+-			strerror(errno));
+-		goto out;
+-	}
+-
+-	ret = mount(NULL, binderfs_mntpt, "binder", 0, 0);
+-	EXPECT_EQ(ret, 0) {
+-		if (errno == ENODEV)
+-			SKIP(goto out, "binderfs missing");
+-		TH_LOG("%s - Failed to mount binderfs", strerror(errno));
+-		goto rmdir;
++	ret = binderfs_mount(binderfs_mntpt, sizeof(binderfs_mntpt));
++	if (ret == -ENODEV)
++		SKIP(return, "The Android binderfs filesystem is not available");
++	ASSERT_EQ(ret, 0) {
++		TH_LOG("%s - Failed to mount binderfs", strerror(-ret));
+ 	}
+ 
+ 	/* success: binderfs mounted */
+ 
+-	memcpy(device.name, "my-binder", strlen("my-binder"));
+-
+-	snprintf(device_path, sizeof(device_path), "%s/binder-control", binderfs_mntpt);
+-	fd = open(device_path, O_RDONLY | O_CLOEXEC);
+-	EXPECT_GE(fd, 0) {
+-		TH_LOG("%s - Failed to open binder-control device",
+-			strerror(errno));
+-		goto umount;
+-	}
+-
+-	ret = ioctl(fd, BINDER_CTL_ADD, &device);
+-	saved_errno = errno;
+-	close(fd);
+-	errno = saved_errno;
+-	EXPECT_GE(ret, 0) {
++	ret = binderfs_add_device(binderfs_mntpt, "my-binder", &device);
++	EXPECT_EQ(ret, 0) {
+ 		TH_LOG("%s - Failed to allocate new binder device",
+-			strerror(errno));
++			strerror(-ret));
+ 		goto umount;
+ 	}
+ 
+@@ -169,39 +204,12 @@ static int __do_binderfs_test(struct __test_metadata *_metadata)
+ 	}
+ 
+ 	/* success: binder feature files found */
+-	result = 0;
+ 
+ umount:
+-	ret = umount2(binderfs_mntpt, MNT_DETACH);
+-	EXPECT_EQ(ret, 0) {
+-		TH_LOG("%s - Failed to unmount binderfs", strerror(errno));
+-	}
+-rmdir:
+-	ret = rmdir(binderfs_mntpt);
++	ret = binderfs_umount(binderfs_mntpt);
+ 	EXPECT_EQ(ret, 0) {
+-		TH_LOG("%s - Failed to rmdir binderfs mount", strerror(errno));
+-	}
+-out:
+-	return result;
+-}
+-
+-static int wait_for_pid(pid_t pid)
+-{
+-	int status, ret;
+-
+-again:
+-	ret = waitpid(pid, &status, 0);
+-	if (ret == -1) {
+-		if (errno == EINTR)
+-			goto again;
+-
+-		return -1;
++		TH_LOG("%s - Failed to unmount/rmdir binderfs", strerror(-ret));
+ 	}
+-
+-	if (!WIFEXITED(status))
+-		return -1;
+-
+-	return WEXITSTATUS(status);
+ }
+ 
+ static int setid_userns_root(void)
+@@ -222,17 +230,6 @@ enum idmap_type {
+ 	GID_MAP,
+ };
+ 
+-static ssize_t read_nointr(int fd, void *buf, size_t count)
+-{
+-	ssize_t ret;
+-again:
+-	ret = read(fd, buf, count);
+-	if (ret < 0 && errno == EINTR)
+-		goto again;
+-
+-	return ret;
+-}
+-
+ static ssize_t write_nointr(int fd, const void *buf, size_t count)
+ {
+ 	ssize_t ret;
+@@ -292,67 +289,27 @@ static int write_id_mapping(enum idmap_type type, pid_t pid, const char *buf,
+ 	return 0;
+ }
+ 
+-static void change_userns(struct __test_metadata *_metadata, int syncfds[2])
+-{
+-	int ret;
+-	char buf;
+-
+-	close_prot_errno_disarm(syncfds[1]);
+-
+-	ret = unshare(CLONE_NEWUSER);
+-	ASSERT_EQ(ret, 0) {
+-		TH_LOG("%s - Failed to unshare user namespace",
+-			strerror(errno));
+-	}
+-
+-	ret = write_nointr(syncfds[0], "1", 1);
+-	ASSERT_EQ(ret, 1) {
+-		TH_LOG("write_nointr() failed");
+-	}
+-
+-	ret = read_nointr(syncfds[0], &buf, 1);
+-	ASSERT_EQ(ret, 1) {
+-		TH_LOG("read_nointr() failed");
+-	}
+-
+-	close_prot_errno_disarm(syncfds[0]);
+-
+-	ASSERT_EQ(setid_userns_root(), 0) {
+-		TH_LOG("setid_userns_root() failed");
+-	}
+-}
+-
+-static void change_idmaps(struct __test_metadata *_metadata, int syncfds[2], pid_t pid)
++static int enter_userns(void)
+ {
+-	int ret;
+-	char buf;
+-	char id_map[4096];
++	uid_t uid = getuid();
++	gid_t gid = getgid();
++	char id_map[64];
+ 
+-	close_prot_errno_disarm(syncfds[0]);
++	if (unshare(CLONE_NEWUSER) < 0)
++		return -errno;
+ 
+-	ret = read_nointr(syncfds[1], &buf, 1);
+-	ASSERT_EQ(ret, 1) {
+-		TH_LOG("read_nointr() failed");
+-	}
++	snprintf(id_map, sizeof(id_map), "0 %u 1\n", uid);
++	if (write_id_mapping(UID_MAP, getpid(), id_map, strlen(id_map)) < 0)
++		return errno ? -errno : -EIO;
+ 
+-	snprintf(id_map, sizeof(id_map), "0 %d 1\n", getuid());
+-	ret = write_id_mapping(UID_MAP, pid, id_map, strlen(id_map));
+-	ASSERT_EQ(ret, 0) {
+-		TH_LOG("write_id_mapping(UID_MAP) failed");
+-	}
++	snprintf(id_map, sizeof(id_map), "0 %u 1\n", gid);
++	if (write_id_mapping(GID_MAP, getpid(), id_map, strlen(id_map)) < 0)
++		return errno ? -errno : -EIO;
+ 
+-	snprintf(id_map, sizeof(id_map), "0 %d 1\n", getgid());
+-	ret = write_id_mapping(GID_MAP, pid, id_map, strlen(id_map));
+-	ASSERT_EQ(ret, 0) {
+-		TH_LOG("write_id_mapping(GID_MAP) failed");
+-	}
++	if (setid_userns_root() < 0)
++		return errno ? -errno : -EPERM;
+ 
+-	ret = write_nointr(syncfds[1], "1", 1);
+-	ASSERT_EQ(ret, 1) {
+-		TH_LOG("write_nointr() failed");
+-	}
+-
+-	close_prot_errno_disarm(syncfds[1]);
++	return 0;
+ }
+ 
+ struct __test_metadata *_thread_metadata;
+@@ -380,116 +337,79 @@ static void *binder_version_thread(void *data)
+ TEST(binderfs_stress)
+ {
+ 	int fds[1000];
+-	int syncfds[2];
+-	pid_t pid;
+-	int fd, ret;
+-	size_t len;
+-	struct binderfs_device device = { 0 };
+-	char binderfs_mntpt[] = P_tmpdir "/binderfs_XXXXXX",
++	int i, j, k, nthreads, ret;
++	pthread_attr_t attr;
++	pthread_t threads[DEFAULT_THREADS];
++	char binderfs_mntpt[sizeof(P_tmpdir "/binderfs_XXXXXX")],
+ 		device_path[sizeof(P_tmpdir "/binderfs_XXXXXX/") + BINDERFS_MAX_NAME];
+ 
+-	ret = socketpair(PF_LOCAL, SOCK_STREAM | SOCK_CLOEXEC, 0, syncfds);
++	ret = enter_userns();
+ 	ASSERT_EQ(ret, 0) {
+-		TH_LOG("%s - Failed to create socket pair", strerror(errno));
++		TH_LOG("%s - Failed to enter user namespace", strerror(-ret));
+ 	}
++	change_mountns(_metadata);
+ 
+-	pid = fork();
+-	ASSERT_GE(pid, 0) {
+-		TH_LOG("%s - Failed to fork", strerror(errno));
+-		close_prot_errno_disarm(syncfds[0]);
+-		close_prot_errno_disarm(syncfds[1]);
++	ret = binderfs_mount(binderfs_mntpt, sizeof(binderfs_mntpt));
++	ASSERT_EQ(ret, 0) {
++		TH_LOG("%s - Failed to mount binderfs (check CONFIG_ANDROID_BINDER_IPC_RUST)",
++		       strerror(-ret));
+ 	}
+ 
+-	if (pid == 0) {
+-		int i, j, k, nthreads;
+-		pthread_attr_t attr;
+-		pthread_t threads[DEFAULT_THREADS];
+-		change_userns(_metadata, syncfds);
+-		change_mountns(_metadata);
++	for (i = 0; i < ARRAY_SIZE(fds); i++) {
++		char name[16];
+ 
+-		ASSERT_NE(mkdtemp(binderfs_mntpt), NULL) {
+-			TH_LOG("%s - Failed to create binderfs mountpoint",
+-				strerror(errno));
+-		}
+-
+-		ret = mount(NULL, binderfs_mntpt, "binder", 0, 0);
++		snprintf(name, sizeof(name), "%d", i);
++		ret = binderfs_add_device(binderfs_mntpt, name, NULL);
+ 		ASSERT_EQ(ret, 0) {
+-			TH_LOG("%s - Failed to mount binderfs, check if CONFIG_ANDROID_BINDER_IPC_RUST is enabled in the running kernel",
+-				strerror(errno));
++			TH_LOG("%s - Failed to allocate new binder device",
++			       strerror(-ret));
+ 		}
+ 
+-		for (int i = 0; i < ARRAY_SIZE(fds); i++) {
+-
+-			snprintf(device_path, sizeof(device_path),
+-				 "%s/binder-control", binderfs_mntpt);
+-			fd = open(device_path, O_RDONLY | O_CLOEXEC);
+-			ASSERT_GE(fd, 0) {
+-				TH_LOG("%s - Failed to open binder-control device",
+-					strerror(errno));
+-			}
+-
+-			memset(&device, 0, sizeof(device));
+-			snprintf(device.name, sizeof(device.name), "%d", i);
+-			ret = ioctl(fd, BINDER_CTL_ADD, &device);
+-			close_prot_errno_disarm(fd);
+-			ASSERT_EQ(ret, 0) {
+-				TH_LOG("%s - Failed to allocate new binder device",
+-					strerror(errno));
+-			}
+-
+-			snprintf(device_path, sizeof(device_path), "%s/%d",
+-				 binderfs_mntpt, i);
+-			fds[i] = open(device_path, O_RDONLY | O_CLOEXEC);
+-			ASSERT_GE(fds[i], 0) {
+-				TH_LOG("%s - Failed to open binder device", strerror(errno));
+-			}
++		snprintf(device_path, sizeof(device_path), "%s/%s",
++			 binderfs_mntpt, name);
++		fds[i] = open(device_path, O_RDONLY | O_CLOEXEC);
++		ASSERT_GE(fds[i], 0) {
++			TH_LOG("%s - Failed to open binder device",
++			       strerror(errno));
+ 		}
++	}
+ 
+-		ret = umount2(binderfs_mntpt, MNT_DETACH);
+-		ASSERT_EQ(ret, 0) {
+-			TH_LOG("%s - Failed to unmount binderfs", strerror(errno));
+-			rmdir(binderfs_mntpt);
+-		}
+-
+-		nthreads = get_nprocs_conf();
+-		if (nthreads > DEFAULT_THREADS)
+-			nthreads = DEFAULT_THREADS;
+-
+-		_thread_metadata = _metadata;
+-		pthread_attr_init(&attr);
+-		for (k = 0; k < ARRAY_SIZE(fds); k++) {
+-			for (i = 0; i < nthreads; i++) {
+-				ret = pthread_create(&threads[i], &attr, binder_version_thread, INT_TO_PTR(fds[k]));
+-				if (ret) {
+-					TH_LOG("%s - Failed to create thread %d",
+-						strerror(errno), i);
+-					break;
+-				}
+-			}
+-
+-			for (j = 0; j < i; j++) {
+-				void *fdptr = NULL;
+-
+-				ret = pthread_join(threads[j], &fdptr);
+-				if (ret)
+-					TH_LOG("%s - Failed to join thread %d for fd %d",
+-						strerror(errno), j, PTR_TO_INT(fdptr));
++	ret = binderfs_umount(binderfs_mntpt);
++	ASSERT_EQ(ret, 0) {
++		TH_LOG("%s - Failed to unmount/rmdir binderfs", strerror(-ret));
++	}
++
++	nthreads = get_nprocs_conf();
++	if (nthreads > DEFAULT_THREADS)
++		nthreads = DEFAULT_THREADS;
++
++	_thread_metadata = _metadata;
++	pthread_attr_init(&attr);
++	for (k = 0; k < ARRAY_SIZE(fds); k++) {
++		for (i = 0; i < nthreads; i++) {
++			ret = pthread_create(&threads[i], &attr,
++					     binder_version_thread,
++					     INT_TO_PTR(fds[k]));
++			if (ret) {
++				TH_LOG("%s - Failed to create thread %d",
++				       strerror(errno), i);
++				break;
+ 			}
+ 		}
+-		pthread_attr_destroy(&attr);
+ 
+-		for (k = 0; k < ARRAY_SIZE(fds); k++)
+-			close(fds[k]);
++		for (j = 0; j < i; j++) {
++			void *fdptr = NULL;
+ 
+-		exit(EXIT_SUCCESS);
++			ret = pthread_join(threads[j], &fdptr);
++			if (ret)
++				TH_LOG("%s - Failed to join thread %d for fd %d",
++				       strerror(errno), j, PTR_TO_INT(fdptr));
++		}
+ 	}
++	pthread_attr_destroy(&attr);
+ 
+-	change_idmaps(_metadata, syncfds, pid);
+-
+-	ret = wait_for_pid(pid);
+-	ASSERT_EQ(ret, 0) {
+-		TH_LOG("wait_for_pid() failed");
+-	}
++	for (k = 0; k < ARRAY_SIZE(fds); k++)
++		close(fds[k]);
+ }
+ 
+ TEST(binderfs_test_privileged)
+@@ -497,45 +417,18 @@ TEST(binderfs_test_privileged)
+ 	if (geteuid() != 0)
+ 		SKIP(return, "Tests are not run as root. Skipping privileged tests");
+ 
+-	if (__do_binderfs_test(_metadata))
+-		SKIP(return, "The Android binderfs filesystem is not available");
++	__do_binderfs_test(_metadata);
+ }
+ 
+ TEST(binderfs_test_unprivileged)
+ {
+-	int ret;
+-	int syncfds[2];
+-	pid_t pid;
++	int ret = enter_userns();
+ 
+-	ret = socketpair(PF_LOCAL, SOCK_STREAM | SOCK_CLOEXEC, 0, syncfds);
+ 	ASSERT_EQ(ret, 0) {
+-		TH_LOG("%s - Failed to create socket pair", strerror(errno));
+-	}
+-
+-	pid = fork();
+-	ASSERT_GE(pid, 0) {
+-		close_prot_errno_disarm(syncfds[0]);
+-		close_prot_errno_disarm(syncfds[1]);
+-		TH_LOG("%s - Failed to fork", strerror(errno));
+-	}
+-
+-	if (pid == 0) {
+-		change_userns(_metadata, syncfds);
+-		if (__do_binderfs_test(_metadata))
+-			exit(2);
+-		exit(EXIT_SUCCESS);
++		TH_LOG("%s - Failed to enter user namespace", strerror(-ret));
+ 	}
+ 
+-	change_idmaps(_metadata, syncfds, pid);
+-
+-	ret = wait_for_pid(pid);
+-	if (ret) {
+-		if (ret == 2)
+-			SKIP(return, "The Android binderfs filesystem is not available");
+-		ASSERT_EQ(ret, 0) {
+-			TH_LOG("wait_for_pid() failed");
+-		}
+-	}
++	__do_binderfs_test(_metadata);
+ }
+ 
+ TEST_HARNESS_MAIN
 
 -- 
 2.56.1.915.g69d5ec7298-goog
