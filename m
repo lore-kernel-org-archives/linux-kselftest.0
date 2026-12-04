@@ -1,85 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387762;
-	b=h9So5f/LTceBvsa7Zg+nIblxPt+B14MlkFVszFr+lNmhuvaHpgJBBKZPVu1hbkQd2l5U
-	 tFkPf1LNShb58exacRhC/ZtpStJgE8awvyrgsXyW2LnKtq6CeeBKk2ZGFfevPpa618iOn
-	 Xn3FFE/altxQ3bVXvidxBxn6/7dpRInFkJDA//g64cXfTe2buCvbokiU0v8kn3kFch8aw
-	 ulucTIZ2cHUQa+1qfkF8DjuVVkbUJIuvdu+weeMxZybtMFNIYcuVZomL8+gUojIbflHPJ
-	 iR2TturOaqOb8LT6FtqQ4SxNjoiN+xJlWksMaVmzNNRj94t4ZSMxBnb6U9R7RL86oNA==
+	t=1796388167;
+	b=fBxNhSe50KEHsgDpVmoRaMlvvYUcn/hSgSjyKdfGmSlAGaDVhOnqf8kyvX0wmhF4cntU
+	 18cY0RVgN4FPHStxMttF5ykqNvwyRJpSLfwaWC+l+bj7pXrCwe1qIpXuY8wTpWg+EtSRD
+	 2/AjTcEQt0PakvFDNFUdu3xuef3yycv7IU/kgGoOwi9pMlBk1DZ4kDI5BAuGrP31tk9UR
+	 pmclhj5SZmC7sp8jv/Q7hUP5OFnXgeb76/kEsDX11JaAOh2kygniWIBgntRFXO7E2Z2y4
+	 fmWuN5TAlBksF085FPSnr+SdO7otwVA28O6AQivMHf4T01EokMpQLW945lYxVNkcJbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387762;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=PDKrnL5CugB3fA8ven5wjvLzPO9vCuue6lpSxsfKYbk=;
-	b=DFCl0qcdYwAm6v0rtAuzO1+gRf4NsAOw1bE2KzoUBAIXlNeHzRLWYo1XNFb2nC+eLXZi
-	 wDj11rPc6lxu1CL6je2rQoA2gSacTRjezKTAFYGT+HvHjzknBNpg8iR7R6iXLAR1u27gr
-	 Zc+9SzFaHXtCMgBUgTQP7VdaDsd2fXer6szRmg91tHliC4xgYm3osBGau/5SWP01N8Q4w
-	 5F81mBxh0hF+W19KmBdu0FiXlWK/SLNFXOPjJ/yUJbm35qVuUv/0Mp5DsjZEkeurRrNTP
-	 cz4sZKGnJOpjTQlO4/hGMFdmr3vNNTdoJYP9xQ9eGon0PJIsHOUKZ0mgDrnVdNagDUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388167;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GsxF41E3DyGvSLkgYN9bwF9cdF4epFugC9ooHFz4uDc=;
+	b=0nAG7lbzXpSb7+4Kn1/SSQyMsQk4sTNzH8keHeJW9flpGMd+gdOc6DHSwczpBh59nFIt
+	 2TqDmMSnDRkNavREhgCy4zDFZV50zYiDSdufRSG9d+c/yOZGpWHtH5BYEvLLL13s4sEFY
+	 6B4XmqNrVeWeLJeqKyBb+OQF5nobk6Gtso0128INIAI4CFt3J2JMINY3zyJpoDtRZtEBg
+	 fxdepUc5xqwE3nKB6yiU3HV1mBGJX9lfWi7xL11IZk5riNtkojEOW837cL+iQ83+eMEep
+	 u/XBobw6Ni53Yg0SK+Z6ieg8JUKdwkf/PshZB1Vp1Es0RhFrUqIO/SmYIV0Y4HbvnwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=TWKEvh3P;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B3D8606A32C;
-	Fri,  4 Dec 2026 12:36:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B3D8606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fV/P5E+4";
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A851F606A330
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 12:42:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A851F606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=TWKEvh3P
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B40891477;
-	Fri,  4 Dec 2026 04:35:58 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D17FA3F86F;
-	Fri,  4 Dec 2026 04:35:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796387761; bh=l6/ma8C8RhsLWYvZtbwPGs0AeRrOz+nSnJXc/esciYM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=TWKEvh3PEDEKSG1Fg7Fa7zvE2RRiVv4rWsTKtjxvm3DrwKXPro3Wqya4LbEO/dLsc
-	 AO2TsvxrJ54j7mpR0YfuQwOAjJN5rrxWH0Ky3qQjUdnXkfL0NIheCo6NBX870e7KfO
-	 MlwIUgQcRWhk1tojsbb3NsI/xB2mUel80YPxV4ag=
-From: Leonardo Bras <leo.bras@arm.com>
-To: Tian Zheng <zhengtian10@huawei.com>
-Cc: Leonardo Bras <leo.bras@arm.com>,
-	maz@kernel.org,
-	oupton@kernel.org,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	corbet@lwn.net,
-	pbonzini@redhat.com,
-	yuzenghui@huawei.com,
-	wangzhou1@hisilicon.com,
-	yangjinqian1@huawei.com,
-	caijian11@h-partners.com,
-	liuyonglong@huawei.com,
-	tangchengchang@huawei.com,
-	yezhenyu2@huawei.com,
-	yubihong@huawei.com,
-	linuxarm@huawei.com,
-	joey.gouly@arm.com,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	fuad.tabba@linux.dev,
-	mark.rutland@arm.com,
-	seanjc@google.com,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fV/P5E+4
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso8760185e9.0
+        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 04:42:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796388165; x=1796992965; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GsxF41E3DyGvSLkgYN9bwF9cdF4epFugC9ooHFz4uDc=;
+        b=fV/P5E+4BG0TrXQlC63VSn+r7uM3+h1oJuUinIWJdBexh78HHKmr7y4DS8Tc+Maf7o
+         e+xOJZX4qhTY6F8EOTqyoTEgQQDVufe1evVJNM8T/iMRz6ZuaOEccdCJ37RlqIWGXae3
+         AhRjtfLmitRskFMTCOedR09AhSnK+Dy4qz123DdGB7fBKamdi+a12qqpHsQ+SnYalafW
+         sR9xYT0tX/l/ouXMDX+eztsMPjvDojHHDCCBfUqDB+lIbLsQ4/WSQPkCzK8Me4Ma5NLN
+         X2z5UYKplPdlpTJJxyie+tgHS9dLn6uHXcDuezCh1+7YiMOdiPXiu6LadSqfYr+DID76
+         WwnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796388165; x=1796992965;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GsxF41E3DyGvSLkgYN9bwF9cdF4epFugC9ooHFz4uDc=;
+        b=U2izfU+9r8Rwtq6Rll3Z/ubweLFCBM0C5NX3O5bVkJiexmaMnlVJ2jKf0989J77ldZ
+         9zA7xWnSD8wTbF9Avvs/ot3p54UTvA/giTlLFjLaVMnKik87e4Y1MdYVo6LAPQ7OJ/T+
+         LHC3ByP2Ef6CuQQ0ZjfNwobgi5kjaofAGsb1Kdd/4hs/AxxGx+AW5fG7EWelxXaM385M
+         49Gs/0f7EJEIH5PemyyL7N4dO9JIViEaBShQP95yBME/2s7pza08w6SxN+Go947fUl2T
+         VoC+V0RXUsvhYaWF0sPVZAj3t87fePhEnrwwWujmeaIHcjoO2zyF6YiBulQmABHHldp9
+         PzAQ==
+X-Forwarded-Encrypted: i=1; AL+hErHkpOWdOCm8yGQggN+3tjTFUW0K920Yralyz3lYU8CLqhWYiCCN478blVW//ob4ZXJGLfWSU8Vk1iDORMrZ0mc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9d6rdD4oaLIa1ioUVWR/jNZ2FSHpx+usAvdPttismvxPmzf5Bp
+	7Qj0nrI/qBfAgstx0dTPBWUqZIk/UfBNq1OwPg1T5mSLwiwQqslkioGl
+X-Gm-Gg: AZFdTZc+JRUvVXw3oWt1MQVq1NoTsdQ8O9L2ro3FX03814xV2TRtn2ltOUL+pEYOwP8
+	WUinQxjF2eZSDkwpTdtz5uaiupE8k0d4hwYwr7cp+bVa94iKdZCougZie8Biw7Jb4xMeHCT/bJq
+	wOJZhpYTkYj8iusqT0AcPFozMp8KTJY7hc7s/vjgipCi2Z9L3Weln+rbPEBX2HIVqdMO7dKjVBX
+	nnZUoCuHdvwygNHYRIQaOs5vTjUwf3QnrrvT5qlGnXEFsYqvHJ0MpfNdZP0Kqde/CCU3AlCKUS2
+	08m/vvpa6J/THPqa5qoCrUGeIVCyFYaPJjqctBxvpuH0KyGcsgkQMAwBxU7x4c9B5JLyGwUo7wt
+	IqwDsKnSnpcvZxQKY50KdlWvytQcAlOx81LkWftf4ZVVDG9M7n+1xTMTT/928vpFev6kyDagykm
+	aPjcSVkoWwo02/X9pzmbYuh/s9PdKkcmkqqZjBe6T5552XQmu2Pr5QquRiTjHG/WOOZmkP3XtDI
+	qbM3znbxQ2wRoLW6LSB2gdbqnCbVR18myw6GR4ZUtzrlFSlunQYofP6rgjETMMrSE5QKXvQWIyh
+	b2U4Hrbi7P2ro469OvK+HmwLXLtqd+WM3n6SDEMuA2YaHj87iapu9f6TSiNVwob6Iz8JOio=
+X-Received: by 2002:a05:600c:3e07:b0:4bb:6ac0:6dc1 with SMTP id 5b1f17b1804b1-4bbeb6eedf1mr35832535e9.2.1796388164912;
+        Fri, 04 Dec 2026 04:42:44 -0800 (PST)
+Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a2f98sm164590775e9.9.2026.12.04.04.42.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 04:42:44 -0800 (PST)
+From: Christian Sagstetter <christian.sagstetter@gmail.com>
+To: Shuah Khan <shuah@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
 	linux-kselftest@vger.kernel.org,
-	skhan@linuxfoundation.org
-Subject: Re: [PATCH v5 13/15] KVM: arm64: Add HDBSS buffer size ioctl for dirty-bitmap mode
-Date: Fri,  4 Dec 2026 12:35:55 +0000
-Message-ID: <axKzq_4xl-lky4Hc@LeoBrasDK>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <ca41596c-5784-4321-8673-748b83a0204e@huawei.com>
-References: <20260929103655.85107-1-zhengtian10@huawei.com> <20260929103655.85107-14-zhengtian10@huawei.com> <auioRICO9Frhk-zT@LeoBrasDK> <5a096cca-713a-4449-83dc-c763dc06c085@huawei.com> <au30PSHX_UBIIx_Y@LeoBrasDK> <0a0952f9-30b3-4799-b3fc-fb871a7f40d8@huawei.com> <axGay9W103SJXo7S@LeoBrasDK> <ca41596c-5784-4321-8673-748b83a0204e@huawei.com>
+	linux-riscv@lists.infradead.org,
+	Andrew Jones <andrew.jones@oss.qualcomm.com>
+Subject: [PATCH] selftests: riscv: Handle a missing IMA_EXT_1 in which-cpus
+Date: Fri,  4 Dec 2026 12:41:30 +0000
+Message-ID: <20261204124130.1830295-1-christian.sagstetter@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -89,284 +99,87 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 06:57:58PM +0800, Tian Zheng wrote:
-> 
-> 
-> On 12/4/2026 12:37 AM, Leonardo Bras wrote:
-> > On Thu, Dec 03, 2026 at 12:56:57PM +0800, Tian Zheng wrote:
-> > > 
-> > > 
-> > > On 11/6/2026 11:37 PM, Leonardo Bras wrote:
-> > > > On Fri, Nov 06, 2026 at 06:27:27PM +0800, Tian Zheng wrote:
-> > > > > 
-> > > > > 
-> > > > > On 11/2/2026 11:12 PM, Leonardo Bras wrote:
-> > > > > > On Tue, Sep 29, 2026 at 06:36:53PM +0800, Tian Zheng wrote:
-> > > > > > > In dirty-bitmap mode, a larger HDBSS buffer lets the guest dirty more
-> > > > > > > pages between VM exits, at the cost of memory. The default of one page
-> > > > > > > per vCPU is a reasonable starting point, so allow userspace to opt
-> > > > > > > into a larger buffer via KVM_CAP_ARM_HDBSS_BUFFER_SIZE.
-> > > > > > > 
-> > > > > > > The size is specified in bytes through KVM_ENABLE_CAP and must be a
-> > > > > > > power of two in [PAGE_SIZE, SZ_2M]: the upper bound is the largest
-> > > > > > > HDBSSBR_EL2.SZ encoding, and the power-of-two requirement matches the
-> > > > > > > buddy allocator. It must be set before any vCPU is created: -EINVAL
-> > > > > > > after vCPUs exist, -EBUSY if already set.
-> > > > > > > 
-> > > > > > > The capability is rejected in dirty-ring mode, where the size is
-> > > > > > > pinned by kvm_arch_dirty_ring_size_updated().
-> > > > > > > 
-> > > > > > > KVM_CHECK_EXTENSION returns the configured size for a VM, or SZ_2M
-> > > > > > > when queried globally with a NULL kvm.
-> > > > > > > 
-> > > > > > > Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
-> > > > > > > ---
-> > > > > > >     arch/arm64/kvm/arm.c     | 34 ++++++++++++++++++++++++++++++++++
-> > > > > > >     include/uapi/linux/kvm.h |  1 +
-> > > > > > >     2 files changed, 35 insertions(+)
-> > > > > > > 
-> > > > > > > diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> > > > > > > index 5a7046acb62e..eadbf3a88d31 100644
-> > > > > > > --- a/arch/arm64/kvm/arm.c
-> > > > > > > +++ b/arch/arm64/kvm/arm.c
-> > > > > > > @@ -19,6 +19,7 @@
-> > > > > > >     #include <linux/kvm.h>
-> > > > > > >     #include <linux/kvm_irqfd.h>
-> > > > > > >     #include <linux/irqbypass.h>
-> > > > > > > +#include <linux/log2.h>
-> > > > > > >     #include <linux/sched/stat.h>
-> > > > > > >     #include <linux/psci.h>
-> > > > > > >     #include <trace/events/kvm.h>
-> > > > > > > @@ -203,6 +204,31 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm,
-> > > > > > >     		r = 0;
-> > > > > > >     		set_bit(KVM_ARCH_FLAG_EXIT_SEA, &kvm->arch.flags);
-> > > > > > >     		break;
-> > > > > > > +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE: {
-> > > > > > > +		u64 size = cap->args[0];
-> > > > > > > +
-> > > > > > > +		if (!system_supports_hdbss())
-> > > > > > > +			break;
-> > > > > > > +		if (kvm->dirty_ring_size)
-> > > > > > > +			break;
-> > > > > > > +		if (size < KVM_ARM_HDBSS_DEFAULT_SIZE ||
-> > > > > > > +		    size > KVM_ARM_HDBSS_MAX_SIZE)
-> > > > > > > +			break;
-> > > > > > > +		if (!is_power_of_2(size))
-> > > > > > > +			break;
-> > > > > > > +
-> > > > > > > +		mutex_lock(&kvm->lock);
-> > > > > > > +		if (kvm->created_vcpus) {
-> > > > > > > +			r = -EINVAL;
-> > > > > > > +		} else if (kvm->arch.hdbss_buffer_size) {
-> > > > > > > +			r = -EBUSY;
-> > > > > > > +		} else {
-> > > > > > > +			kvm->arch.hdbss_buffer_size = size;
-> > > > > > > +			r = 0;
-> > > > > > > +		}
-> > > > > > > +		mutex_unlock(&kvm->lock);
-> > > > > > > +		break;
-> > > > > > > +	}
-> > > > > > >     	default:
-> > > > > > >     		break;
-> > > > > > >     	}
-> > > > > > > @@ -500,6 +526,14 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
-> > > > > > >     		else
-> > > > > > >     			r = KVM_ARM_EAGER_SPLIT_CHUNK_SIZE_DEFAULT;
-> > > > > > >     		break;
-> > > > > > > +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE:
-> > > > > > > +		if (!system_supports_hdbss())
-> > > > > > > +			r = 0;
-> > > > > > > +		else if (kvm)
-> > > > > > > +			r = kvm->arch.hdbss_buffer_size ?: KVM_ARM_HDBSS_DEFAULT_SIZE;
-> > > > > > 
-> > > > > > This whole thing of allowing hdbss_buf_size to be set only once makes
-> > > > > > everything more complex. Why do we have this limitation again?
-> > > > > > 
-> > > 
-> > > Hi Leo,
-> > > 
-> > > I'll drop the -EBUSY gate on hdbss_buffer_size:
-> > > 
-> > > ```
-> > > +		} else if (kvm->arch.hdbss_buffer_size) {
-> > > +			r = -EBUSY;
-> > > ```
-> > > 
-> > > On the ioctl design itself, I have two points: one on freeing the buffers,
-> > > one on when the size can change.
-> > > 
-> > > **when to free the buffers:**
-> > > 
-> > > I will free at vCPU destroy only, which means the buffers live from the
-> > > first enable until the vCPU is destroyed.
-> > 
-> > If that's the case, changing buffer size should return error after the
-> > buffer is allocated, if the set value != from current.
-> > 
-> 
-> Yes.
-> 
-> > > 
-> > > The alternative is freeing at disable, but the RELOAD request we send
-> > > when disabling only guarantees that every vCPU has left the guest; the
-> > > flush runs after the request IPI is acknowledged, so freeing right after
-> > > the request returns would race an in-flight drain.
-> > 
-> > Wait.. reading your current patchset: when you receive the request, you
-> > leave the guest and drain the HDBSS buffer. Then you reload stage2 to get
-> > the updated VTCR_EL2. I don't see the in-flight drain happening here.
-> > 
-> > Could you please ellaborate?
-> > 
-> 
-> You're right that the drain completes before the RELOAD is processed. The
-> problem is that the disable path doesn't wait for the RELOAD to be
-> processed. kvm_make_all_cpus_request() returns at the IPI ack, which is
-> before the drain, so free happens while the drain is still in flight.
-> 
-> ```
-> CPU 0                                CPU 3 (vCPU-1, in guest)
-> ----------------------------------   ------------------------------
-> HDBSS off (shared VTCR)
-> kick all vCPUs and wait
-> 
->                                      IPI arrives -> exits guest
->                                      IRQs re-enabled
->                                      ack_kick() runs here
-> (1) wait returns <------------------
-> 
-> free the HDBSS buffers
-> (2) frees the pages                  drain the HDBSS buffer
->     ^ CPU 3 still reading -> UAF       (2) still running...
-> 
->                                      ...
->                                      process the request, reload
->                                      VTCR_EL2 (3) only here
-> 
->                                      enter guest
-> ```
-> 
-> Which will cause UAF if we do so without a lock.
-> 
-> > > Moving the drain
-> > > ahead of the request-ack point would mean draining with interrupts
-> > > disabled, which is milliseconds on a full buffer. So vCPU destroy is the
-> > > simplest correct point.
-> > > 
-> > > > > > I mean, if we want to restrict size changes after the first hdbss buffer
-> > > > > > gets allocated, it makes sense, other than that, I would like to understand
-> > > > > > the reason for that.
-> > > > > > 
-> > > 
-> > > Based on the above freeing design, the second point is about when userspace
-> > > is allowed to use this ioctl to configure the size.
-> > > 
-> > > We adopt lazy allocation to save memory, which means the buffers are
-> > > allocated at the first dirty-logging enable and freed only at vCPU
-> > > destroy, so a VM that never migrates never allocates them. Given that,
-> > > the remaining question is **when the size can be changed** (there are three
-> > > methods):
-> > > 
-> > > - Allow changes only before the first vCPU is created. The size is a setup
-> > > parameter: no extra state, no races.
-> > > 
-> > > - Allow changes any time before the first HDBSS enable. This needs a flag
-> > > recording that the first enable happened, and the ioctl has to take the
-> > > memslot lock to serialize against a concurrent enable.
-> > 
-> > If you always allocate the buffers for every vcpu at once, you can only
-> > check if one of the vcpus has a non-NULL buffer. No need to have a
-> > 'enabled' flag.
-> > 
-> 
-> Sure. If we end up going with option 2, we don't need a flag.
-> 
-> > > 
-> > > - Allow changes any time HDBSS is off, even after an enable. This means
-> > > freeing the old buffers from the ioctl: serialize against concurrent
-> > > enables, drain in-flight exit-path drains, then free and let the next enable
-> > > allocate at the new size.
-> > 
-> > If we opt to free buffers when we disable dirty-tracking, we could only
-> > check if there is a buffer already, and then deny in this case.
-> > 
-> 
-> About this problem, please see my analysis below.
-> 
-> > > 
-> > > I think the first two are reasonable. I'd also like to hear your opinion on
-> > > this, and I'd really appreciate a reply whenever you get a chance.
-> > > 
-> > 
-> > I still did not get what is preventing us to free the buffer in dirty-track
-> > disable. It should all be already flushed by the time we RELOAD_STAGE2.
-> > 
-> > (If the race is about actually freeing the buffer (not draining), we could
-> > do that in the RELOAD_STAGE2, but I don't think it's needed.)
-> > 
-> > Thanks!
-> > Leo
-> 
-> If we want to avoid UAF, we should lock and wait for all vcpus finish drain.
-> The request wait only guarantees the IPI was acked, not that the drain
-> finished:
-> 
-> ```
-> CPU 0 (disabling HDBSS)              CPU 3 (vCPU-1, in guest)
->       ----------------------------      -----------------------------
-> 
->       HDBSS off (shared VTCR)            running guest
->       kick all vCPUs, wait for           IPI arrives -> exits guest
->       the IPIs to be acked               mode = OUTSIDE_GUEST_MODE
-> 
->                                          [IRQs still off]
->                                          if (HDBSS has entries)
->                                              enter kvm->srcu       (1)
->                                          local_irq_enable()
->                                            IPI acknowledged  ----> wait
-> returns
->                                          drain the HDBSS buffer
->                                              (2) inside kvm->srcu
->                                          ...
->                                          leave kvm->srcu     ----> sync done
->                                          process RELOAD,
->                                          VTCR_EL2 updated
-> 
->       synchronize_srcu(&kvm->srcu)
->       [waits for the last (2) to leave]
->       free the HDBSS buffers
->       (3) no readers left
-> ```
-> 
-> So the UAF can be resolved, but only by adding synchronize_srcu() to the
-> disable path and moving the drain inside the SRCU section.
-> 
-> So here are the three size-change options and how each would be implemented:
-> 
-> 1. Only before the first vCPU is created.
-> 2. Before the first HDBSS enable.
-> 3. Any time HDBSS is off.(Need lock)
-> 
-> Is this explanation clear? And which of the three would you prefer?
+Kernels that support RISCV_HWPROBE_WHICH_CPUS can predate IMA_EXT_1.
+They return -1 in the key field when asked for the extension bitmap.
+The which-cpus selftest asserts that the key is recognized and aborts
+before running any of its seven checks.
 
-Ah, yes, I got it now. Thanks for explaining!
+Omit the last key from the three CPU filter queries when the probe
+reports it as unknown. Keep using IMA_EXT_1 when recognized, including
+when its bitmap is zero.
 
-> > (If the race is about actually freeing the buffer (not draining), we could
-> > do that in the RELOAD_STAGE2, but I don't think it's needed.)
+On a two-CPU riscv64 QEMU guest running Linux 6.12.117, the original
+test aborts and the updated test passes all seven checks. On Linux
+7.0.13 both versions pass all seven checks with IMA_EXT_1 available.
 
-What I meant by the above is a 4th option, in which we can free the buffers 
-when processing the RELOAD_STAGE2 request, such as: 
+Codex identified the compatibility issue, drafted the change and commit
+message, and ran the before-and-after tests.
 
-Reload stage2. If HDBSS was enabled for this vcpu and now is disabled, we 
-free the buffer (and zero the buffer variable). Since every vcpu will be 
-freeing it's own buffer, we don't need locks, as none will be 
-using/draining the buffer when dealing with a request.
+Fixes: 462a94fb8ae8 ("riscv: hwprobe: add support for RISCV_HWPROBE_KEY_IMA_EXT_1")
+Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
+---
+ .../selftests/riscv/hwprobe/which-cpus.c       | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-Thoughts?
+diff --git a/tools/testing/selftests/riscv/hwprobe/which-cpus.c b/tools/testing/selftests/riscv/hwprobe/which-cpus.c
+index 587feb198..4a8222a33 100644
+--- a/tools/testing/selftests/riscv/hwprobe/which-cpus.c
++++ b/tools/testing/selftests/riscv/hwprobe/which-cpus.c
+@@ -84,6 +84,7 @@ static void do_which_cpus(int argc, char **argv, cpu_set_t *cpus)
+ int main(int argc, char **argv)
+ {
+ 	struct riscv_hwprobe pairs[3];
++	size_t nr_filter_pairs = ARRAY_SIZE(pairs);
+ 	cpu_set_t cpus_aff, cpus;
+ 	__u64 ext0_all, ext1_all;
+ 	long rc;
+@@ -114,7 +115,13 @@ int main(int argc, char **argv)
+ 
+ 	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_1, };
+ 	rc = riscv_hwprobe(pairs, 1, 0, NULL, 0);
+-	assert(rc == 0 && pairs[0].key == RISCV_HWPROBE_KEY_IMA_EXT_1);
++	assert(rc == 0);
++	if (pairs[0].key == -1) {
++		ksft_print_msg("IMA_EXT_1 unavailable, omitting it from CPU filters\n");
++		nr_filter_pairs--;
++	} else {
++		assert(pairs[0].key == RISCV_HWPROBE_KEY_IMA_EXT_1);
++	}
+ 	ext1_all = pairs[0].value;
+ 
+ 	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_BASE_BEHAVIOR, .value = RISCV_HWPROBE_BASE_BEHAVIOR_IMA, };
+@@ -141,21 +148,24 @@ int main(int argc, char **argv)
+ 	pairs[1] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_0, .value = ext0_all, };
+ 	pairs[2] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_1, .value = ext1_all, };
+ 	CPU_ZERO(&cpus);
+-	rc = riscv_hwprobe(pairs, 3, sizeof(cpu_set_t), (unsigned long *)&cpus, RISCV_HWPROBE_WHICH_CPUS);
++	rc = riscv_hwprobe(pairs, nr_filter_pairs, sizeof(cpus), (unsigned long *)&cpus,
++			   RISCV_HWPROBE_WHICH_CPUS);
+ 	ksft_test_result(rc == 0 && CPU_COUNT(&cpus) == sysconf(_SC_NPROCESSORS_ONLN), "set all cpus\n");
+ 
+ 	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_BASE_BEHAVIOR, .value = RISCV_HWPROBE_BASE_BEHAVIOR_IMA, };
+ 	pairs[1] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_0, .value = ext0_all, };
+ 	pairs[2] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_1, .value = ext1_all, };
+ 	memcpy(&cpus, &cpus_aff, sizeof(cpu_set_t));
+-	rc = riscv_hwprobe(pairs, 3, sizeof(cpu_set_t), (unsigned long *)&cpus, RISCV_HWPROBE_WHICH_CPUS);
++	rc = riscv_hwprobe(pairs, nr_filter_pairs, sizeof(cpus), (unsigned long *)&cpus,
++			   RISCV_HWPROBE_WHICH_CPUS);
+ 	ksft_test_result(rc == 0 && CPU_EQUAL(&cpus, &cpus_aff), "set all affinity cpus\n");
+ 
+ 	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_BASE_BEHAVIOR, .value = RISCV_HWPROBE_BASE_BEHAVIOR_IMA, };
+ 	pairs[1] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_0, .value = ~ext0_all, };
+ 	pairs[2] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_1, .value = ~ext1_all, };
+ 	memcpy(&cpus, &cpus_aff, sizeof(cpu_set_t));
+-	rc = riscv_hwprobe(pairs, 3, sizeof(cpu_set_t), (unsigned long *)&cpus, RISCV_HWPROBE_WHICH_CPUS);
++	rc = riscv_hwprobe(pairs, nr_filter_pairs, sizeof(cpus), (unsigned long *)&cpus,
++			   RISCV_HWPROBE_WHICH_CPUS);
+ 	ksft_test_result(rc == 0 && CPU_COUNT(&cpus) == 0, "clear all cpus\n");
+ 
+ 	ksft_finished();
 
-Thanks!
-Leo
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.53.0
+
