@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796423198;
-	b=h9oECBcqXgJCwko1Zqk3Uj6xTBdvaohzODSaXZIfBIY5pP2OesWjaphm4IUkdzufCLG8
-	 o6U6gRUGa/CPF804TJcraQOdrAY3ONhWZqTAafQjZCrydpY6CaSQ1xdo9UOU7bMWTTcBo
-	 qSlFZWzZPoZ1woW4tVSklt8KZNVgvZABhH1VeMkmN2Y1KX0GczglME59uokDrucsFuTGh
-	 IA7AbXEvuOpK5aSuQyp+cNwEiOiPITP0u+xKd0cPHrEiu3chLIloimCGv2rHZuqX3/9k3
-	 H7FoBw5V3fX34PYveZX8xnkzRZ4ms1d+FpePpLrXDQz0IjRBQ/TZpIHjyC0OJenntgA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423198;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796423337;
+	b=SfaccmUJsjeg16uRdomhJyD1zVSMjJfyVSPQ7HQVC8TWUOH3IuIgCGUgmdkrpIiOHlau
+	 yBDj5GcZyoufMuP5XJYn88o001WYw2danui+3KYZIhHF2W/XJUNyEO4gusktaXg+osleA
+	 LvlLmhtyvDvMEe/i5BP+e8emCwAowZQnLyRHc6lootOARbJncMo9wbn/p1rBYnAonkz21
+	 m9pUkPfE6zGcDlRJw2OJwPhaNfva4KQoZZ2Jfq10PCgLTZvdM0uZFG5PwFdVNg9U1AYn2
+	 VXGwWsG5LF//n6hRwrBQXPrbCMBzsQas3PV9tlkmzzA5VR6ZuntAR9lT6XqIOH6ukow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423337;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vf6Hzp2TuOG3n4n79grZLa87qDpW+EbOoLSggNcJa0c=;
-	b=AcFt0b1QE0Zr7fMxxOPIyCJ/aqW6mgFcyiIg3OWYB3x37YhukbmyvQUrJRs9DD3GJM1p
-	 1tWMjgKZJXPTRzo4Q422q70Kr4DwyFw1//frD+oSyW9+4vEN3s8NPRSQAI1lYDgtysJ+b
-	 JqQgaa4SO2rYD9/LgZnAq1zQYQaXUWqox7JNMmw3z2EAlfd7Rokd9ZvcFJD0oZM2U/uQj
-	 n7Rp9rDXCJMMGMc14+XuhaTkbwLBoxi96UkG07IeUn4tMMhX9+tmu5B23c7edScN9ynk/
-	 Gl8+YlMhohZdLIyIrvpPdNNIiDOeDtBGmpclYeZZjjHhSyo2wOIKPLC384Rlb6CDqhg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P1SjFYWO;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=G0G6e624kT0Mh8QTqP7RbzYyDrWt4qRG2eMA144E5Lg=;
+	b=pGz/asNwf3ZVECC62l9tPHSEzMUVM8Q3moyXCxISsdkYXzqIO2JGi7Bd+jm7P9r2iLcg
+	 GfzWYbXQyHUB0xHaeGu0EyE2DtZLSSIy1s+ZXJCHQG87yTzlqI1WGh/fGCoOLQzjkyE5j
+	 gFwar87BNLGaagiv0rR4Y5q7k+52AqgrpLq7VrfH3vdTrWJowKgj/QlF5wf/60a9lpX4Q
+	 mSfND80L0KFTb8cH2JsFkQeJY4zB/5KFn1jkNadliUEqtOC14Ili9m6ch8vWEwY87nIUm
+	 b2U81zBdYGUy3DRXwNPHwgNNNrgMlEUC6nzkUXBxWdd6ujna8oXTEDMn9VUStr5emLg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GfcYwwO7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36EC1606A32F
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 22:26:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36EC1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C25606A336
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 22:28:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78C25606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P1SjFYWO
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f06ff94acfso10273375ad.0
-        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 14:26:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GfcYwwO7
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6ba2bd43dd8so1298a12.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 14:28:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796423335; cv=none;
+        d=google.com; s=arc-20260327;
+        b=STDdDQJeacRvg7F+/cXlgPVPlr3+qssNXCojuGrzwRpANBkf1S4HXV9Lv4xdt4rcnj
+         mP2tL19ogL+TB4Q4D/L2/c1quD1M2AyyC/CIN1IbNl1y5aD1yBBK/cVM7LAKCaxUAr9+
+         Vx48cT7oh4Js0fnHdAzP+CIttOZff6/rtkvG5PIzDfkYdtUsRbIo00aGF3EU0Tx6+eZI
+         Og555PrH20yt5ZHETE+JGmsQUy1UmySbxBZgZaeIlp1Yk65s0UOMpUXM0R1b/7wk+p1L
+         zwF++/dQ3l5a5r3S7JF1krpKtQhQDgeJUQ/VCBXUVURj07Pkx5KqqkzQYD9lW+3HIYOd
+         AKXQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=G0G6e624kT0Mh8QTqP7RbzYyDrWt4qRG2eMA144E5Lg=;
+        fh=Ck80Squbsd+3jA3WH8ZM6zhxu7cYaBfCpj9HKVgVe2A=;
+        b=FjJqy6m2v89yiw5dze9vODLEZq0moPwCGprSVW0pTdT5LWrV03iHMRTuN7FU1AL+Yi
+         ugWkHmol8UG9yZp85rhj8Blo3N1FBF34u6kfby5wzvNZMAjU2I2Po3H/4+RmRdIx9bH3
+         SR5y9s2lHsAfH//UbGGDq2xrVOm3XBWjYOKiZAH+nAH0P27HWoUFrAVKNEkqmckRUwmv
+         WIWtFOllvcL7NSMDrNYf1LC+VGs2c8SS1V9f6UdMGp3dsO7mhHG8cO9fQ145YoDwGNZ8
+         azKlccsV1tFbkkPSFesomOJALx52FUxWFlnvXuB8sEmLOYFprqtxruA1Vs0b5caUDvQW
+         JT9A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796423196; x=1797027996; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vf6Hzp2TuOG3n4n79grZLa87qDpW+EbOoLSggNcJa0c=;
-        b=P1SjFYWOZf227TdD0aM68tVhHLWkllYxXWdQXNi0DTbE/3WVNQ8PAsFjHTJ4mUM+6A
-         HY6QUYj9N3jMkdph09eh11f5pbiJTgpOIvqUFJ07fm4k2kbNckYwcHoZq5Df24yh9q2i
-         Gc/2hBpgDA48AIQEOAbR8f6f4yPvQ63aK3wdUPHFojW3AhVN6/XrPfyMk4dBaSSlF+Dk
-         4cP3tIc7QxaNbizsAvSR7l0faW53sgpvA5caORqpXiN4jp9+KQOopSucXCl+EjbjRH5m
-         YozL9euQqzf3nCdSlMhIF84E72p8AzvaaqAVWkJ1oiEHCBytTOa+wUTFxlPNIzGdwF3c
-         OkxQ==
+        d=google.com; s=20260707; t=1796423335; x=1797028135; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=G0G6e624kT0Mh8QTqP7RbzYyDrWt4qRG2eMA144E5Lg=;
+        b=GfcYwwO76dsehdjQMaKgiKVEivZlVKDCsvmG7+uH0TeGOK1p/+6pI2/PIKpUQMU48A
+         96JB8q95esl13BYy3Z0VbDK19ZG3DcnUQFtcCdBuOKm0VRSPUaXhPKdLkZIpxxmaj0Oa
+         8Z2VEvJ2eLS+c9qwKEKzoH2xwVWvc1WxtGTkuG9K2balb6zN3UcDlbo6vXxYT/i8V7U5
+         FUITmUX7admTnMJPGRHJSi6hyDQVkiM2XjVUbdewV8SvFBIFhdkbtyGf+aAdLOU5AtIg
+         qk1USKzCB2rj90Oua4k2g746LEnv28o/pXPuK7/iPDaDADsiElKp5tBGuTqtblqfoSLH
+         EOLw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796423196; x=1797027996;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vf6Hzp2TuOG3n4n79grZLa87qDpW+EbOoLSggNcJa0c=;
-        b=oJM9J8mz4drNZKrVsJqfUhrZuTYzR+dRdOjixhBrTH1poLnKQLtZ1ajdcdO0q8Nlit
-         eUlY2IpCF1hHs0pE0fKmniTFH9a6bEdvP4I9Y73IkA4+5K3hD/I8uICGNz5ZjYGqOy6D
-         LwgaBpUhZcdq/tCR//mFLEU7MbIAu/pOTn8BZKeIobociaTyr0tDxyJVfTV1aWr+xobY
-         zeT11lGcCvWYasRJJ0Sp/GOPnhO6TW7yEnxM0edTXvntKdzlO3amyNGCrzFnTDj+ahUk
-         DMeFbFJf1A0dKBzNy8Z1igjiVr5gnHCz83cyYfDGES2l7+PLvzwA0N9mkj+qjq3cXCMP
-         ZoGA==
-X-Forwarded-Encrypted: i=1; AL+hErH14gVeYSulNZ1znMGCCSb9L/kFQqDvnoRaN1dwTpNrznYer1Z40RGPxOk/aH9eIi10YIxjEIngIyNFm9s/yCU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1Wyctx+RHFLNxYO6NLR+FWqpSuTz2pALsr3QobyurIYhGc1WO
-	iWYJtIYJjut0ztgMd2v0uutgPC6YjS0G7TFT0nJOp8451gwlKCsF9oSq
-X-Gm-Gg: AZFdTZc36leR8XvJ2BZ5XUC7ACU1I/ase5fDK6sUgSYgjgSeHIHaJIgp4mBHl9mOTQs
-	avczNd2UCwE/LHVeqp2UIWE4K/GqcLTei5h95pBI4oDbG36jJdVYgdZpetKcRoW5bpwt7O53I2Z
-	/3PPMtAk1HHFAVu3NLttVpZdKeAVrXW4SB2Nmv2h5CVGLYMqW00NVT9IwaHzSRpd8Hy6j6NAQJS
-	7AujOv7RVVLfEYpIzcip6r+S51RSqiE2Ed0vt6LmO4OAA3eLz8kqNdDUPgxtcL8tVE5Pg3oP0yg
-	hG45pcitoh85r9nxloozY+fDs+IlEQDu8frbioYh0rChErzUdSUfFC/4QZJrivGfjN292vChp5q
-	OfJqUBEXPd7xRudxVmUU0RzmF2jahdVYvL7AmuEn22btqHtw7PrM1IXGkuZ3g0G5BHQ8dTWkdgv
-	QYdqJxpHczCipyYFHxCjS44579aOv4t6Bs9w/Mwtc5SfyrtZUnwbuMVz6eiJ/XZ9WSIwWOAMwkj
-	PyEacK9ZfiYNr9ckFTVEeplygstxERyj+jlnovwGPZFfDt3j6sire8aBXXvh6x1qjpxPVJpOnC+
-	o5FllokwsAkmfanJR6H4ebpFjoQcXLlpl4QlSdtD5e2Gqm0If6UkSLIwBUypyZ6UgRY6NNYkHPH
-	FHgvPixjXihLFGVsQmQ==
-X-Received: by 2002:a17:903:468c:b0:2ea:778e:8652 with SMTP id d9443c01a7336-2f1ba16ba99mr30351375ad.14.1796423196271;
-        Fri, 04 Dec 2026 14:26:36 -0800 (PST)
-Received: from jets-psd-laptop ([2401:4900:ab99:318a:7328:f8e2:460d:b383])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784da70sm18858125ad.5.2026.12.04.14.26.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 14:26:35 -0800 (PST)
-From: Preetam Sundar Das <daspreetam4@gmail.com>
-To: nphamcs@gmail.com
-Cc: hannes@cmpxchg.org,
-	shuah@kernel.org,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Preetam Sundar Das <daspreetam4@gmail.com>
-Subject: [PATCH] selftests/cachestat: test unaligned and zero-length ranges
-Date: Sat,  5 Dec 2026 03:56:23 +0530
-Message-ID: <20261204222623.50735-1-daspreetam4@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1796423335; x=1797028135;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=G0G6e624kT0Mh8QTqP7RbzYyDrWt4qRG2eMA144E5Lg=;
+        b=CMiEMMPE3FBSxf6DqXxE6+n/F9P0mpLSQHnI2coNnA6oKrYrgjFuDOcQ2EhZFzwbJ/
+         IiFb0uQdWTcs0IlFOGSzZM8CYcWa2xrIJU8GA7ppCvadODOmUdIuIICoUeE+Yt3djktW
+         hj52nC2OTRrVXuaIcWC0LqeqP6ahwvOJm0IFSZrcffEc9OWGJifU1BJInhUablE4+Ivi
+         G6rekh4VQSej4iwWN6PMWL5ipCloWTcQgnHbhTZPgi0rf1d1jBS5QCvf7o6CN4uiq1ev
+         2nldr+rdc6OJBEnSeFQa0XWaB6QpzyQ6HwiwxWfmyvKQLl7ODP6Zxb2zGwf8IXQLrFTG
+         3cMQ==
+X-Forwarded-Encrypted: i=1; AL+hErH5gv5X+vtn5VT4kqGf/3yb2gAfPmtYZgW4LwqcSxV5KyuHYnn9be0RuspM7aiLngUuixgyzbj04hCw9UqtDCA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHBLQUO6ymUJzZd7WBr0vaKnbF5Y0ayRwBoQVZbjyqISs5lNNK
+	uqT/ZIk8NfXen8fhquG8mjLfbxZK2FkDRd0mp/JsdDwqYBdkDk9L3jceMge0Eo2HqQBVF0xJzxW
+	GQQSTip1CAO6XSyzAUuW2NFUubqi39W72DYI3zF/x
+X-Gm-Gg: AZFdTZeAl9wmi/9HoN6RRC82jUgcaoTLyKvyw9M0zfbkaJSf9+eVtJbTEO28Q9P/6en
+	huCOtNW9OnkL7on54bmyV8RckrmB2qqMPzV3xhgKn/lhikbZG+gZdT7+yfHJ/8gEPUd/BgWf/4R
+	LP65FX8HI9Hqpz50slfBhX0ZMOl5g2Gj5fEKsd1DRdnCkQNdFygDJYRGQgXjQ0el6cugpiBr++4
+	3J/B027HvOFNZqOISXWTyf5qOFkEuKyNHgA3leVEsbq/F/xtCbQnzy6bzHPaEyuHQMtBUIphT2t
+	soNh5h9M7b84tp3iAUOfCVx6x0qTPjlB+ry28/eQ13sfEKh1fZQJxkVjQ44xtt2/72HAvQvBkOu
+	ZsI59hxyv+Z1taM3V25orLcgtStGesIqXm1VVtA==
+X-Received: by 2002:a05:6402:11cd:b0:6bc:ab23:6ff1 with SMTP id
+ 4fb4d7f45d1cf-6bce062ce15mr2590a12.9.1796423334473; Fri, 04 Dec 2026 14:28:54
+ -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -98,173 +104,57 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <cover.1796329894.git.tavip@google.com> <62d1a0251d6eef295df7215f274cce53dec2d6e9.1796329894.git.tavip@google.com>
+ <CAHS8izMK78wmAiYvsLL4XAamu_UwnyCE=y5+YYDBgHEKSzS6dg@mail.gmail.com>
+In-Reply-To: <CAHS8izMK78wmAiYvsLL4XAamu_UwnyCE=y5+YYDBgHEKSzS6dg@mail.gmail.com>
+From: Octavian Purdila <tavip@google.com>
+Date: Fri, 4 Dec 2026 14:28:42 -0800
+X-Gm-Features: Aa3M54pEiemXI_ZobElxMwQqyjnD9i9qtsfELI6fS0HX9w_Bfr5YCY9RKkAYKtQ
+Message-ID: <CAGWr4cSNQp0HHWSviVJXgpFjOAu0J-UPSLBpUB=CQkHhN8j7KA@mail.gmail.com>
+Subject: Re: [PATCH net 09/10] selftests: drv-net: devmem: test unreadable
+ kTLS RX
+To: Mina Almasry <almasrymina@google.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Neal Cardwell <ncardwell@google.com>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
+	John Fastabend <john.fastabend@gmail.com>, Jakub Sitnicki <jakub@cloudflare.com>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, Sabrina Dubroca <sd@queasysnail.net>, 
+	Shuah Khan <shuah@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Kaiyuan Zhang <kaiyuanz@google.com>, 
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	Matteo Croce <mcroce@microsoft.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Preetam Sundar Das <daspreetam4@gmail.com>
----
- .../selftests/cachestat/test_cachestat.c      | 101 +++++++++++++++---
- 1 file changed, 89 insertions(+), 12 deletions(-)
+On Fri, Dec 4, 2026 at 10:49=E2=80=AFAM Mina Almasry <almasrymina@google.co=
+m> wrote:
+>
+> On Thu, Dec 3, 2026 at 1:09=E2=80=AFPM Octavian Purdila <tavip@google.com=
+> wrote:
+> >
+> > Add an end-to-end devmem.py protocol regression test covering unreadabl=
+e
+> > net_iov skbs on kTLS TLS_RX decryption, verifying that configuring
+> > TLS_RX on a socket with queued unreadable devmem fragments rejects the
+> > record cleanly with EFAULT.
+> >
+> > Bind the devmem RX queue directly from Python rather than via ncdevmem
+> > so the test owns the TCP socket and can install TLS_RX while unreadable
+> > devmem fragments are already queued.
+> >
+> > Assisted-by: LLM
+> > Signed-off-by: Octavian Purdila <tavip@google.com>
+>
+> I would drop this. ktLS + unreadable is not an interesting use case
+> worthy of a test case in the tree. It's just an LLM-ism to add a test
+> for everything it does I think.
+>
 
-diff --git a/tools/testing/selftests/cachestat/test_cachestat.c b/tools/testing/selftests/cachestat/test_cachestat.c
-index 542cd09cb443..c7aa58bdcf7a 100644
---- a/tools/testing/selftests/cachestat/test_cachestat.c
-+++ b/tools/testing/selftests/cachestat/test_cachestat.c
-@@ -18,7 +18,7 @@
- 
- #include "kselftest.h"
- 
--#define NR_TESTS	9
-+#define NR_TESTS	12
- 
- static const char * const dev_files[] = {
- 	"/dev/zero", "/dev/null", "/dev/urandom",
-@@ -121,8 +121,8 @@ static bool is_on_tmpfs(int fd)
-  * pages.
-  */
- static int test_cachestat(const char *filename, bool write_random, bool create,
--			  bool test_fsync, unsigned long num_pages,
--			  int open_flags, mode_t open_mode)
-+			  bool test_fsync, bool allow_eperm,
-+			  unsigned long num_pages, int open_flags, mode_t open_mode)
- {
- 	size_t PS = sysconf(_SC_PAGESIZE);
- 	int filesize = num_pages * PS;
-@@ -154,10 +154,14 @@ static int test_cachestat(const char *filename, bool write_random, bool create,
- 	ksft_print_msg("Cachestat call returned %ld\n", syscall_ret);
- 
- 	if (syscall_ret) {
--		ksft_print_msg("Cachestat returned non-zero.\n");
--		ret = KSFT_FAIL;
--		goto out1;
--
-+		if (allow_eperm && errno == EPERM) {
-+			ksft_print_msg("Cachestat denied by permission check.\n");
-+		} else {
-+			ksft_print_msg("Cachestat returned non-zero: %s.\n",
-+				       strerror(errno));
-+			ret = KSFT_FAIL;
-+			goto out1;
-+		}
- 	} else {
- 		print_cachestat(&cs);
- 
-@@ -206,6 +210,60 @@ static int test_cachestat(const char *filename, bool write_random, bool create,
- out:
- 	return ret;
- }
-+
-+/*
-+ * Check that cachestat() accounts for the pages intersecting a byte range.
-+ */
-+static bool check_cachestat_range(int fd, size_t off, size_t len,
-+				  unsigned long expected_pages)
-+{
-+	struct cachestat_range range = { off, len };
-+	struct cachestat cs;
-+
-+	if (syscall(__NR_cachestat, fd, &range, &cs, 0)) {
-+		ksft_print_msg("Cachestat range query failed: %s.\n",
-+			       strerror(errno));
-+		return false;
-+	}
-+
-+	if (cs.nr_cache + cs.nr_evicted != expected_pages) {
-+		ksft_print_msg("Expected %lu pages, got %llu cached and %llu evicted.\n",
-+			       expected_pages, cs.nr_cache, cs.nr_evicted);
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
-+static int test_cachestat_ranges(void)
-+{
-+	size_t ps = sysconf(_SC_PAGESIZE);
-+	int fd, ret = 0;
-+
-+	fd = open("tmpfilecachestat-range",
-+		  O_CREAT | O_RDWR | O_TRUNC, 0600);
-+	if (fd < 0) {
-+		ksft_print_msg("Unable to create range test file.\n");
-+		return 0;
-+	}
-+
-+	if (!write_exactly(fd, 4 * ps)) {
-+		ksft_print_msg("Unable to populate range test file.\n");
-+		goto out;
-+	}
-+
-+	if (check_cachestat_range(fd, ps - 1, 2, 2))
-+		ret |= 1;
-+
-+	if (check_cachestat_range(fd, ps, 0, 3))
-+		ret |= 2;
-+
-+out:
-+	close(fd);
-+	unlink("tmpfilecachestat-range");
-+	return ret;
-+}
-+
- const char *file_type_str(enum file_type type)
- {
- 	switch (type) {
-@@ -317,9 +375,9 @@ int main(void)
- 	for (int i = 0; i < 5; i++) {
- 		const char *dev_filename = dev_files[i];
- 
--		if (test_cachestat(dev_filename, false, false, false,
--			4, O_RDONLY, 0400) == KSFT_PASS)
--			ksft_test_result_pass("cachestat works with %s\n", dev_filename);
-+		if (test_cachestat(dev_filename, false, false, false, i >= 3,
-+				   4, O_RDONLY, 0400) == KSFT_PASS)
-+			ksft_test_result_pass("cachestat handles %s\n", dev_filename);
- 		else {
- 			ksft_test_result_fail("cachestat fails with %s\n", dev_filename);
- 			ret = 1;
-@@ -327,7 +385,7 @@ int main(void)
- 	}
- 
- 	if (test_cachestat("tmpfilecachestat", true, true,
--		false, 4, O_CREAT | O_RDWR, 0600) == KSFT_PASS)
-+		false, false, 4, O_CREAT | O_RDWR, 0600) == KSFT_PASS)
- 		ksft_test_result_pass("cachestat works with a normal file\n");
- 	else {
- 		ksft_test_result_fail("cachestat fails with normal file\n");
-@@ -335,7 +393,7 @@ int main(void)
- 	}
- 
- 	switch (test_cachestat("tmpfilecachestat", true, true,
--		true, 4, O_CREAT | O_RDWR, 0600)) {
-+		true, false, 4, O_CREAT | O_RDWR, 0600)) {
- 	case KSFT_FAIL:
- 		ksft_test_result_fail("cachestat fsync fails with normal file\n");
- 		ret = KSFT_FAIL;
-@@ -361,5 +419,24 @@ int main(void)
- 		ksft_test_result_fail("cachestat fails with a mmap file\n");
- 		ret = 1;
- 	}
-+
-+	{
-+		int range_results = test_cachestat_ranges();
-+
-+		if (range_results & 1) {
-+			ksft_test_result_pass("cachestat handles an unaligned range\n");
-+		} else {
-+			ksft_test_result_fail("cachestat handles an unaligned range\n");
-+			ret = 1;
-+		}
-+
-+		if (range_results & 2) {
-+			ksft_test_result_pass("cachestat handles a zero-length range\n");
-+		} else {
-+			ksft_test_result_fail("cachestat handles a zero-length range\n");
-+			ret = 1;
-+		}
-+	}
-+
- 	return ret;
- }
--- 
-2.53.0
+Fine with me, I'll drop it.
 
+> --
+> Thanks,
+> Mina
