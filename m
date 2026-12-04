@@ -1,99 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378837;
-	b=q34LwaD/r8SlM+wqQOZVuEnucY6bcJ6aXgNvrKPyeJukYUHbEhYUtxj6stNZBF/Z8/f2
-	 sUAJhOY0RwPQhnGA68/vgnBqzDwb23eyO1nEM1rcjz+rYbT25ev5RN7gJXzHD7OJko0Ck
-	 Rqpe+WoQ+EcwRM6FRT2bdjIB0PwQDzlDwGUdDSXlAaoBSO/5vLWiZiUu1mFojdgBzVmHX
-	 U+16qskPni7lWtYvG5deJTTkgiNfNB2TGT1W6l482dlSf0V2cMsttbTT+vGnU2eeVpQO+
-	 RKICjujpNN1AkFUomiDvPASvSevm3Sz0VjCCLdESyDLBvGtVIzqt32XxzH55xzR9tdQ==
+	t=1796380625;
+	b=pTtN4nqqzayUzHRWff65mVTg1HY9Mc7O6OCQ7LptvpML+TVYuZmFVF4KXw2jJbn4/Lwc
+	 FR5Hv7gnhsf7gpCQa6KvNghW/+X23ZT/k5E/bqUItDo8EODXNlszdoqSw1jh4rO37tFxt
+	 jHoDzDCbQtgpJXhNifjJMVNSGL151bgXcu4pbUPsiEEAsCAb9DwGjDYoW6rhuMFSP2Wge
+	 vcIMN8cPCqSJVK5oUsm7j5a8pEnJmQb+eh2U5mQ+5eASMgKPz/BaYQVk+DsfOki+lNJOl
+	 cSA+udxCh8gw47JYc/izWPVApDMRieqbVqeVDXXrF8uMI8utnDeRLa1dqwp8fEveCrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378837;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=I3Up84nsBjzexlRVJWIFxnTokBcEJ0ExKHTre12EQdU=;
-	b=n2Zv5frID7Wnc5R10vPGo090pwLtQ7rGk2Aa9Gj/O71jaxsBMEc6jPCVLdcRHEhTJLc3
-	 UBP7ohZXLF+88WJ/rFC6dmrRazDQkOzAObbtvRbRxBg7EP3QJCyDYFFMibcFHHEfTDxuj
-	 yEWv/mwpsES0URCaAAtwXISZHhVBobyWKKYVl+Cp7OvUIn9By8BuL9mhR2Kswj+hCZp3d
-	 g3MOc55dMB4qqbw/ofhOPvzDxrzjI8U4PkipopIKfv61lUfUJMJ3whghI3ot6S8THP0lu
-	 bv2CgjkIizFsl7DNO6Qb89zmhT5sgKVkmAxo/pC6ylhqLemdC3yJ9S9VC53Cp10Ytxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380625;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=i/5wZNMzuPxe85xTnon0P2+KZ+5Mia0rw55oHrRE8Qg=;
+	b=ZS6N4+m+eeGA7fPxkbeLRcTZdxvu99Jxq8ogHVnXAwZ2mqguAmtJ23rA0YJ+zRO76IeI
+	 hly2xy/PdYORmkJyV6apLeS6oekbTJCuEZix2uJ4GViWIW6X4/1Kq0zX9TA4VqpcuEQHx
+	 +t4bZZ9NSb9eUIRZd8AGJG5i/JQZiN+HEAVANxrBHUIm8h9CEpqVCFHUlyLuUUErXh2cD
+	 1titqNWs1ly3QvujoyS52p7EOpSlESNVwrEeLX+kzxXJx/cprc7w6k7ZA8LoglbGjE2lo
+	 +n51Xim5ce4TIrXWIJkzwNYPJdaYiZWmARHmqXKxXBOvxXuhjF6EbcNqRjKGQSa4Nqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pUxFMRdj;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=K6zRj1XZ;
+	arc=none smtp.remote-ip=113.46.200.224
+Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07412606A32C
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 10:07:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07412606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C823606A685;
+	Fri,  4 Dec 2026 10:37:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C823606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pUxFMRdj
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so6746525e9.1
-        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 02:07:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796378834; x=1796983634; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I3Up84nsBjzexlRVJWIFxnTokBcEJ0ExKHTre12EQdU=;
-        b=pUxFMRdjeLPeIlRP8KTqKQ6Y4Zcm24NLtADyWesWJESfR5MhBdHyHHJHB9r8lu6JSF
-         y3AqfHZ01yTEdfSZtN66gEpJ3xUvdW/k2ohSJdj0B475w4LVzDYoeqUGiJIVtkW++CIX
-         Qnfzn+yxi2rggv5xPAb52NlIhI5r962hfF51WSpOgnwHvUW08wwyHwR2pbKMro/KQuN5
-         28llcMhL1+omcX+yxWr0o4KgNtC5dxWc58s9Zkv9IAY2EltHBswUrQuNLjienOpSB9yA
-         Jr6HNK5eP2/9YEa9AvusXPXs0pN/Vja4munJadlnKTvUpOBI4KZbY49Ansfnp00j/9Qb
-         o85w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796378834; x=1796983634;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=I3Up84nsBjzexlRVJWIFxnTokBcEJ0ExKHTre12EQdU=;
-        b=nAxi1GUz308uHNmWmliSQ4XbrMjqMBRvAV/riTGck5Y20diVfgvH99ElGFYiJHUlXm
-         v/s3DIqAG988S2x5aQH3gk69p/0P7wD9nc7GdLA6yKS/Oss6y+sdGObQ7FmAigYy/qWy
-         xQvUKy8nIPeGr5YZA1zCKQ6mxsYxytSFTMmHjArBZbbPaclF/vdMU77TEIYtOzSysLHE
-         EOoP8M5HMrzi2yvUGHm//5w1dAqQwaE3QNn/mSrnEDASKqjYYgF6SzVfdhGLACkcyj4U
-         yKqTjpMqQ6fZkbG0E0m7xpKgU742RYFqQjGexUD7numlEscuJG7GFuukyRMQa6gIyX+O
-         69mg==
-X-Forwarded-Encrypted: i=1; AL+hErH7eZ7Q0BWNA7GLK6LI4vqw3Z2XHPmStYO8TJqM8dntsBWK/aXK52gF4/BtQKARyCgchhPE/L3c4qh+URim1x4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8zP6kzfKNZPmngX3jLgDAHJPylOwBhqh9oBXzLmhiUqy99YwkY
-	zOktP02Kr4fRPF8LwwxknwUNHdTvNsHu723HsrHEEyqM1wDV7qplBWEY
-X-Gm-Gg: AZFdTZcAgbarTlEv34tvbq4CimpqgcLbRS0moT3crT5A2sbLTqhBkvDIM79a67raCnr
-	/aDQIa9Gq/iqFg+0+ad6DMlbynVG6N/R+QCU8rAP7rW/lFL4bnlyti2aEvowlB5GP008qJ5CctY
-	82yVZsOC2qyiT9s7kLmlTm5mhM2XOSET0zPo/KEN+8XImaXAcZi6nNlCMTDZKbRgHJe/xkmjT40
-	czuOBkbuMhF38TaczikWmFJ59XOJz5HzjRKKCSSdZeT/fA9Z8eP536D0whkjoyZ4WVLmA7LYQcq
-	R/6XVJZh/ybVEkCTOXv99xg1JwiJSD8P5WhPKsZb8YrzYcGKo5V8yKrlDpoTOd20XQXscjdLmof
-	o6mlxfLQjE/2BNYY1BDXvVLdIelLOxDpPw4Hi/+s3mayGmpLJoZZEbUXC2N8pxeUfNolwUh48Wb
-	uNi9S8fU1h/fYYcVbxyEvxKQ43C9atbLSiilCp/3ECGuweuhDhOxsLX0fWxrL0FMU5/O6aD7mWW
-	ZCoOgY497lIdl8c2rtTiJen0pZbYillZCrD5SEYggkAzOUUmNlxzv+iGJLyl1lSebaIHBfyl/1s
-	5Ka+cJMVDtqy+kDKY+iTElOLDXWmuVMsqRlNLwFn3If/QHvFR4c=
-X-Received: by 2002:a05:600c:1d05:b0:4bb:53e4:a7cc with SMTP id 5b1f17b1804b1-4bbeb8d1ffbmr24095195e9.30.1796378834233;
-        Fri, 04 Dec 2026 02:07:14 -0800 (PST)
-Received: from thinkpad ([2a00:1370:81ac:4181:10b1:754b:3cfe:5139])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174fe6fbcsm4342699f8f.58.2026.12.04.02.07.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:07:13 -0800 (PST)
-From: Andrey Zakharov <dedemorow@gmail.com>
-To: tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org
-Cc: hpa@zytor.com,
-	david@davidgow.net,
-	raemoar63@gmail.com,
-	linux-kselftest@vger.kernel.org,
-	kunit-dev@googlegroups.com,
-	linux-kernel@vger.kernel.org,
-	Andrey Zakharov <dedemorow@gmail.com>
-Subject: [PATCH] x86/e820: Add KUnit tests for append_e820_table()
-Date: Fri,  4 Dec 2026 13:07:01 +0300
-Message-ID: <20261204100701.114566-1-dedemorow@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=K6zRj1XZ
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=i/5wZNMzuPxe85xTnon0P2+KZ+5Mia0rw55oHrRE8Qg=;
+	b=K6zRj1XZHQ7ejtIMPco6MTGfRG8pmcrBjcshyXZTs8YGbzYWRljB0wkHtoj3Kp2VVIs74rqZ0
+	3TaPwRiCSr81z4L0sV1VG+6sW4ZVACu+qQtT6Q1xOMyh60NZrhMk+uc2Z9X5ezcumJKx526k2+U
+	z7JfXoC+5VUH4sNfPLpNn9w=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jgnwQ6Nnqz1cyPW;
+	Fri,  4 Dec 2026 18:36:22 +0800 (CST)
+Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
+	by mail.maildlp.com (Postfix) with ESMTPS id A20F140563;
+	Fri,  4 Dec 2026 18:36:52 +0800 (CST)
+Received: from [10.67.120.103] (10.67.120.103) by
+ kwepemr100010.china.huawei.com (7.202.195.125) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.45; Fri, 4 Dec 2026 18:36:51 +0800
+Message-ID: <0777b67f-d58d-4d23-9fd8-18785cab7c8b@huawei.com>
+Date: Fri, 4 Dec 2026 18:36:51 +0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -103,264 +62,403 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 11/15] KVM: arm64: Reserve dirty ring space for the
+ HDBSS buffer
+To: Leonardo Bras <leo.bras@arm.com>
+CC: <maz@kernel.org>, <oupton@kernel.org>, <catalin.marinas@arm.com>,
+	<will@kernel.org>, <corbet@lwn.net>, <pbonzini@redhat.com>,
+	<yuzenghui@huawei.com>, <wangzhou1@hisilicon.com>, <yangjinqian1@huawei.com>,
+	<caijian11@h-partners.com>, <liuyonglong@huawei.com>,
+	<tangchengchang@huawei.com>, <yezhenyu2@huawei.com>, <yubihong@huawei.com>,
+	<linuxarm@huawei.com>, <joey.gouly@arm.com>, <kvmarm@lists.linux.dev>,
+	<kvm@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <seiden@linux.ibm.com>,
+	<suzuki.poulose@arm.com>, <fuad.tabba@linux.dev>, <mark.rutland@arm.com>,
+	<seanjc@google.com>, <rdunlap@infradead.org>, <linux-doc@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <skhan@linuxfoundation.org>
+References: <auikG0clmr19sAjh@LeoBrasDK>
+ <afcbf19b-bd13-4afc-ab56-8bc50c793e50@huawei.com>
+ <au30DqzWIFny1tpr@LeoBrasDK>
+ <d81243e3-d790-4ee8-9b28-36d35591ee77@huawei.com>
+ <avIOZTvQF-1sxs2p@LeoBrasDK>
+ <90775cb3-84ab-4690-a252-1ac41488118f@huawei.com>
+ <avMSw3LLDIFT3kSR@LeoBrasDK>
+ <fee835a5-a027-4b68-b933-6f8e81987bce@huawei.com>
+ <avXak02I6i0tLLN9@LeoBrasDK>
+ <a6e3857c-54fa-4aaa-8d0f-b00380c8ae4d@huawei.com>
+ <axGOdB0ZfoJEZsvD@LeoBrasDK>
+From: Tian Zheng <zhengtian10@huawei.com>
+In-Reply-To: <axGOdB0ZfoJEZsvD@LeoBrasDK>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ kwepemr100010.china.huawei.com (7.202.195.125)
 
-The existing e820 KUnit tests cover the table sanitizing and range
-update helpers only. Add tests for append_e820_table(), which copies
-the entries of the BIOS-provided map into the e820 table. It returns
--ENOENT for an empty input and -EINVAL for an entry that wraps around
-the address space.
 
-To see what append_e820_table() hands over without touching the real
-table, e820__range_add() is redirected with a KUnit static stub and the
-test records the arguments of each call. append_e820_table() is made
-visible to the tests with VISIBLE_IF_KUNIT, and its prototype is
-declared under CONFIG_KUNIT in asm/e820/api.h.
 
-The new tests cover an empty input, entries keeping their order and
-types, an entry wrapping around the address space, entries of zero
-size and an entry ending at the end of the address space.
+On 12/3/2026 11:44 PM, Leonardo Bras wrote:
+> On Thu, Dec 03, 2026 at 04:35:12PM +0800, Tian Zheng wrote:
+>>
+>>
+>> On 11/12/2026 11:26 PM, Leonardo Bras wrote:
+>>> On Thu, Nov 12, 2026 at 09:15:02PM +0800, Tian Zheng wrote:
+>>>>
+>>>>
+>>>> On 11/10/2026 8:49 PM, Leonardo Bras wrote:
+>>>>> On Tue, Nov 10, 2026 at 04:54:30PM +0800, Tian Zheng wrote:
+>>>>>>
+>>>>>>
+>>>>>> On 11/10/2026 2:18 AM, Leonardo Bras wrote:
+>>>>>>> On Mon, Nov 09, 2026 at 12:00:52PM +0800, Tian Zheng wrote:
+>>>>>>>>
+>>>>>>>>
+>>>>>>>> On 11/6/2026 11:36 PM, Leonardo Bras wrote:
+>>>>>>>>> On Fri, Nov 06, 2026 at 06:36:04PM +0800, Tian Zheng wrote:
+>>>>>>>>>>
+>>>>>>>>>>
+>>>>>>>>>> On 11/2/2026 10:54 PM, Leonardo Bras wrote:
+>>>>>>>>>>> On Tue, Sep 29, 2026 at 06:36:51PM +0800, Tian Zheng wrote:
+>>>>>>>>>>>> The dirty ring reserves room for CPU-side dirty buffers via
+>>>>>>>>>>>> kvm_cpu_dirty_log_size(). Report the HDBSS buffer entry count
+>>>>>>>>>>>> through it, so a full buffer flush always fits in the ring.
+>>>>>>>>>>>>
+>>>>>>>>>>>> Pin the HDBSS buffer size to PAGE_SIZE when dirty-ring is enabled,
+>>>>>>>>>>>> via kvm_arch_dirty_ring_size_updated(): a larger buffer only
+>>>>>>>>>>>> shrinks the soft_limit and forces more frequent userspace drains.
+>>>>>>>>>>>>
+>>>>>>>>>>>> Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
+>>>>>>>>>>>> ---
+>>>>>>>>>>>>        arch/arm64/kvm/arm.c | 8 ++++++++
+>>>>>>>>>>>>        arch/arm64/kvm/mmu.c | 8 ++++++++
+>>>>>>>>>>>>        2 files changed, 16 insertions(+)
+>>>>>>>>>>>>
+>>>>>>>>>>>> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+>>>>>>>>>>>> index 9d7bdece149a..5a7046acb62e 100644
+>>>>>>>>>>>> --- a/arch/arm64/kvm/arm.c
+>>>>>>>>>>>> +++ b/arch/arm64/kvm/arm.c
+>>>>>>>>>>>> @@ -215,6 +215,14 @@ static int kvm_arm_default_max_vcpus(void)
+>>>>>>>>>>>>        	return vgic_present ? kvm_vgic_get_max_vcpus() : KVM_MAX_VCPUS;
+>>>>>>>>>>>>        }
+>>>>>>>>>>>>
+>>>>>>>>>>>> +void kvm_arch_dirty_ring_size_updated(struct kvm *kvm)
+>>>>>>>>>>>> +{
+>>>>>>>>>>>> +	if (!system_supports_hdbss())
+>>>>>>>>>>>> +		return;
+>>>>>>>>>>>> +
+>>>>>>>>>>>> +	kvm->arch.hdbss_buffer_size = KVM_ARM_HDBSS_DEFAULT_SIZE;
+>>>>>>>>>>>> +}
+>>>>>>>>>>>> +
+>>>>>>>>>>>
+>>>>>>>>>>> On the same subject as a previous patch:
+>>>>>>>>>>> I don't think this is the best approach, on top of adding a new weak
+>>>>>>>>>>> function to take care.
+>>>>>>>>>>>
+>>>>>>>>>>> Maybe during the dirty-ring allocation, on vcpu creation, we could take
+>>>>>>>>>>> into account the requested dirty-ring size, and just allocate the HDBSS
+>>>>>>>>>>> buffer taking that into account. That would make it simpler, don't you
+>>>>>>>>>>> agree?
+>>>>>>>>>>>
+>>>>>>>>>>> Thanks!
+>>>>>>>>>>> Leo
+>>>>>>>>>>
+>>>>>>>>>> Hi Leo,
+>>>>>>>>>>
+>>>>>>>>>> The "set once" guard we're discussing comes from the patch that adds the
+>>>>>>>>>> ioctl, and it isn't really needed. We discussed this earlier [1]: we can
+>>>>>>>>>> just initialize hdbss_buffer_size to PAGE_SIZE at VM creation and let
+>>>>>>>>>> the ring reservation use it directly. **That also means
+>>>>>>>>>> kvm_arch_dirty_ring_size_updated() can be removed.** Thanks for your
+>>>>>>>>>> suggestion.
+>>>>>>>>>
+>>>>>>>>> :)
+>>>>>>>>>
+>>>>>>>>>>
+>>>>>>>>>> As for why PAGE_SIZE is the right value in ring mode: the HDBSS buffer
+>>>>>>>>>> is flushed on every VM exit, so a larger buffer doesn't reduce the flush
+>>>>>>>>>> frequency. It only inflates the ring reservation (64 + size/
+>>>>>>>>>> sizeof(u64)), which shrinks the soft_limit and forces more frequent
+>>>>>>>>>> exits to userspace for the ring to be drained. Draining the dirty ring
+>>>>>>>>>> from QEMU is more expensive than draining the HDBSS buffer from the
+>>>>>>>>>> kernel, so the smallest buffer gives the best performance. In this mode,
+>>>>>>>>>> a larger buffer provides no benefit to users.
+>>>>>>>>>
+>>>>>>>>> Humm, if properly dimensioned larger buffers would be benefitial for
+>>>>>>>>> memory-intensive workloads, unless they are guest_exiting for other
+>>>>>>>>> reasons in the meantime.
+>>>>>>>>>
+>>>>>>>>
+>>>>>>>> Agreed, and the workload I tested is on the "unless" side. The guest
+>>>>>>>> exits constantly for other reasons, so the larger buffer never got a
+>>>>>>>> chance to pay off, and only cost ring capacity.
+>>>>>>>>
+>>>>>>>>>>
+>>>>>>>>>> In my tests, I also saw performance degrade when more space is reserved.
+>>>>>>>>>>
+>>>>>>>>>
+>>>>>>>>> Humm, what kind of workloads did you test?
+>>>>>>>>> Did you have the chance to monitor what were the reasons for VM exiting?
+>>>>>>>>>
+>>>>>>>>
+>>>>>>>> For the workload question, it's a Redis server in the guest under redis-
+>>>>>>>> benchmark (SET-only, 2KB values, 1M keys, 100M requests). The traffic is
+>>>>>>>> network-driven, so the guest exits constantly to service requests. The
+>>>>>>>> HDBSS buffer only accumulates entries between two exits and is flushed
+>>>>>>>> on every exit, so it rarely fills regardless of size. A larger buffer
+>>>>>>>> only inflated the ring reservation, which shrinks the soft_limit and
+>>>>>>>> makes the ring-full exit and userspace drain fire more often.
+>>>>>>>>
+>>>>>>>>> I am not saying this is mandatory for the HDBSS implementation, but the
+>>>>>>>>> whole idea of letting the user choose their own HDBSS buffer size is
+>>>>>>>>> because different workloads may benefit from different buffer sizes: if a
+>>>>>>>>> VM writes a lot to new memory, and exits very little for other reasons,
+>>>>>>>>> then a larger buffer will cause the VM to guest_exit much less often.
+>>>>>>>>>
+>>>>>>>>> Does that make sense?
+>>>>>>>>>
+>>>>>>>>> Thanks!
+>>>>>>>>> Leo
+>>>>>>>>
+>>>>>>>> It does make sense. That's exactly the workload where a larger buffer
+>>>>>>>> pays off, and the next version no longer gets in its way. The two ioctls
+>>>>>>>> are no longer mutually exclusive.
+>>>>>>>>
+>>>>>>>> The only coupling left is the reservation. hdbss_buffer_size starts at
+>>>>>>>> SZ_4K at VM creation, so a ring enabled right away reserves for the
+>>>>>>>> default buffer (64 + 512 entries), and the minimum ring size accepted is
+>>>>>>>> unchanged from v5. KVM_CAP_ARM_HDBSS_BUFFER_SIZE is the gate. When the
+>>>>>>>> ring is already enabled, a size is accepted only if its reservation
+>>>>>>>> still fits in the ring, otherwise -EINVAL. In the other order, ring-
+>>>>>>>> enable validation rejects a ring too small for the configured size.
+>>>>>>>
+>>>>>>> I don't think this is needed. If using dirtyring, we don't need to allow
+>>>>>>> user to set hdbss size: HDBSS size should be sized according to the
+>>>>>>> dirty-ring dimensions, that are set by userspace before the first vcpu is
+>>>>>>> created.
+>>>>>>>
+>>>>>>>
+>>>>>>>> So SZ_4K is just the conservative default for guests that exit often.
+>>>>>>>> Anything larger, within what the ring can reserve, is up to the user.
+>>>>>>>>
+>>>>>>>> Does this work for you?
+>>>>>>>
+>>>>>>> I still think we should do PAGE_SIZE for dirty-bitmap. Dirty ring should do
+>>>>>>> based on the dirty-ring size, and maybe review the use of reserved
+>>>>>>> entries, or it's accounting.
+>>>>>>>
+>>>>>>> What do you think?
+>>>>>>>
+>>>>>>> Thanks!
+>>>>>>> Leo
+>>>>>>
+>>>>>> Hi Leo,
+>>>>>>
+>>>>>> Thanks for your review. It does make sense!
+>>>>>>
+>>>>>> I agree that dirty-bitmap mode will keep PAGE_SIZE as the default, and
+>>>>>> in that mode the ioctl stays available for a larger buffer.
+>>>>>>
+>>>>>> In ring mode we will drop the ioctl, the two remain mutually exclusive,
+>>>>>> and the buffer will be derived from the ring size userspace configured
+>>>>>> before the first vCPU is created:
+>>>>>>
+>>>>>> ```
+>>>>>> hdbss_buffer = clamp_t(unsigned long,
+>>>>>>                           rounddown_pow_of_two(ring_size / 16),
+>>>>>>                           SZ_4K, KVM_ARM_HDBSS_MAX_SIZE);
+>>>>>> ```
+>>>>>>
+>>>>>
+>>>>> Are you allocating 1/16th of the ring size in bytes as an hdbss buffer?
+>>>>> That's confusing. I recommend we rather have something like:
+>>>>>
+>>>>> ring_entries = ring_size / sizeof(struct kvm_dirty_gfn);
+>>>>> hdbss_entries = ring_entries / 2; // Or any number we decide to use here.
+>>>>> hdbss_buf_size = hdbss_entries * sizeof(hdbss_buf_entry);
+>>>>>
+>>>>> Then we do
+>>>>> hdbss_buf_size = clamp_t(unsigned long,
+>>>>>                             rounddown_pow_of_two(hdbss_buf_size),
+>>>>>                             SZ_4K, KVM_ARM_HDBSS_MAX_SIZE);
+>>>>>
+>>>>> So it's clear what is what here.
+>>>>> Just dividing by 16 above can be confusing to whoever is reading the code.
+>>>>>
+>>>>>
+>>>>>> A buffer entry is 8 bytes and a ring entry is 16 bytes, so:
+>>>>>>
+>>>>>> ```
+>>>>>> buffer entries = buffer_size / 8
+>>>>>> ring entries   = ring_size / 16
+>>>>>> ```
+>>>>>
+>>>>> Remember to use the sizeof instead of fixed numbers.
+>>>>>
+>>>>>>
+>>>>>> This means ring_size / 16 reserves at most one eighth of the ring
+>>>>>> entries for the HDBSS buffer. That keeps the usable ring above 85% while
+>>>>>> the buffer still grows with the configured ring size, and the result is
+>>>>>> independent of the kernel page size, with SZ_4K as the only minimum.
+>>>>>
+>>>>> Yeah, remember that if you are dealing with the ringbuffer like this, an
+>>>>> user can request a 4k ringbuffer and we just won't be able to use hdbss, as
+>>>>> it means 4k/16 entries, and hdbss has the minimum of 4k/8.
+>>>>>
+>>>>> As I mentioned, maybe this approach of reserved entries is not the right
+>>>>> way of dealing with it in arm64.
+>>>>>
+>>>>>>
+>>>>>> One eighth is the ratio that looks reasonable to me so far. What do you
+>>>>>> think?
+>>>>>>
+>>>>>
+>>>>> I see no reason why it could not be higher than that. It all depends on how
+>>>>> you want to deal with the full buffer in the future patchset. If hdbss
+>>>>> buffer is full, it has to exit and drain to the dirtyring. The guarantee
+>>>>> you seek with reserved entries is that all hdbss entries fit in the
+>>>>> dirty-ring.
+>>>>>
+>>>>> As long as the user is required to drain entries until the dirty-ring is
+>>>>> not 'full' anymore, we could easily work with dirty-ring having twice as
+>>>>> many entries as the hdbss buffer.
+>>>>>
+>>>>> How does it sound?
+>>>>>
+>>>>> Thanks!
+>>>>> Leo
+>>>>
+>>>> Hi Leo,
+>>>>
+>>>> Thanks for the suggestion.
+>>>>
+>>>> For the next version I'll still go with the reservation scheme. It's the
+>>>> safest approach I can think of. The guarantee I want is that a full
+>>>> buffer flush always fits in the ring by construction, without depending
+>>>> on how quickly userspace drains it.
+>>>
+>>> Of course, it should never depend on how quickly userspace drains the ring.
+>>> My point is that reserved entries is not the only option that satisfies
+>>> that.
+>>>
+>>
+>> Hi Leo,
+>>
+>> You're right, the reservation isn't the only one. The other approach is
+>> option 3 below, which I've also implemented and tested, but it has a
+>> side effect that I'll explain.
+>>
+>>>>
+>>>> I'll also switch to sizeof(struct kvm_dirty_gfn) and
+>>>> sizeof(hdbss_buf_entry) instead of the hardcoded 16 and 8, and size the
+>>>> HDBSS buffer at half the ring entries as you suggested.
+>>>>
+>>>> On the 4K ring case: HDBSS can't fit there. One option is to just not
+>>>> enable HDBSS in that scenario, but I'll start with returning -EINVAL for
+>>>> now. I'm happy to switch to the other option if you think that's better.
+>>>>
+>>>
+>>> Return -EINVAL meaning what? userspace can't set the dirty-ring to 4k? that
+>>> could break a lot of users.
+>>>
+>>
+>> Yes, that's what it means.
+>>
+>>> Disabling HDBSS for that range could be the solution, but then we
+>>> would have HDBSS being used for dirty-rings above some size, which could be
+>>> kind of odd in the code, and possibly lead to trouble in the future.
+>>>
+>>> That's one of the reasons I mentioned reserved entries may not be the best
+>>> solution for us.
+>>>
+>>> Thanks!
+>>> Leo
+>>
+>> I've adapted all three dirty ring options:
+>>
+>> 1. Keep the reservation, and reject 4KB and 8KB ring sizes on any page
+>> size.
+>>
+>> 2. Keep the reservation, accept those sizes but leave HDBSS disabled for
+>> them, so those users simply don't get HDBSS.
+>>
+>> 3. Fully decouple the ring size from the HDBSS buffer size, so userspace
+>> can configure any buffer size. The problem here is that disabling
+>> logging triggers KVM_RESET_DIRTY_RINGS, and with the two decoupled
+>> there's no way to guarantee the last HDBSS flush has completed.
+>> Userspace would have to loop on the ioctl until the buffer is fully
+>> drained.
+>>
+>> I think option 3 is the least acceptable of the three. For the next
+>> version I'd keep option 1: rejecting those two small ring sizes seems
+>> like a minor restriction compared to the alternatives.
+>>
+> 
+> 
+> Hi Tian,
+> 
+> I would say 1 is not accetpable also.
+> Imagine you manage your VMs, and your setup uses dirty-ring with 4k for
+> migrating your guests, as that makes sense for you. Now you update your
+> kernel and that same configuration that just worked now returns error.
+> I.e. this breaks a legit use case.
+> 
+> 2 is kind of weird, because you have the feature working for just a range
+> of ring sizes, so performance should be wildly different between those.
+> It's not a bad solution, but could be weird for people debugging it.
+> 
+> About 3, what you mean by disabling logging?
+> IIRC when user disables logging, they don't care about tracking anymore, so
+> we could just discard everything from both buffers.
+> 
+> I think you mean when user pauses the VM and ask for the remaining dirty
+> pages, it that it? (like in the end of a VM live migration)
+> If that's the case, I think I see your point, as the dirty-ring could be
+> full, while there are still entries in the HDBSS buffer, and there would be
+> no way of signaling that with the current API, as any current userspace
+> VMM does not expect a second buffer to exist.
+> 
+> And therefore 3 does not work properly.
+> 
+> That's an 4th approach:
+> 
+> One thing we can do is set a offset in HDBSSPROD_EL2 on start, so we can
+> have a smaller size of HDBSS: we still use the 4k area in HDBSS, but just
+> a fraction of it is touched by HDBSS:
+> 
+> Let's say the ring buffer is 4k, it means 256 entries:
+> - Allocate 4k area (page or fraction of page),
+> - Configure HDBSSBR_EL2.SZ to 0 (SZ_4K) - (Would be 512 entries)
+> - Configure HDBSSPROD_EL2.index to 256.
+> - Enter guest
+> 
+> Guest starts dirtying. When it dirties the page number 256, index will be
+> 512, and guest will fault, and exit. That's when we transfer entries from
+> HDBSS buffer to the dirty ring.
+> 
+> Every time we flush all entries to the dirty-ring, we reset the
+> HDBSSPROD_EL2 index, right? Usually it's to zero, but at this moment we can
+> reset it to X again, and it will always be full with 512-X entries.
+> (X=256 in our example)
+> 
+> (We could even set X so 256-X fits tightly the current space available in
+> the dirty-ring, for instance).
+> 
+> That approach would take care of the issue when stopping the VM for a final
+> sweep, using the reserved entries approach.
+> 
+> Thoughts?
+> 
+> Thanks!
+> Leo
 
-The approach and the first test follow a sketch by David Gow.
+Hi Leo,
 
-Tested with kunit.py on x86_64 and i386: 25 of 25 tests pass (the 20
-existing ones and the 5 new ones). Breaking append_e820_table() in five
-different ways makes the new tests fail. One of those runs printed no
-KTAP output and worked when repeated without changes; I did not find
-out why. Not tested: real hardware.
+Thank you for this! Great idea. I'll take it for v6, and I've added a
+Suggested-by: for you in the commit message. This also gives us a way to
+handle the 4K/8K ring case without disabling HDBSS, which is better than
+what I proposed earlier.
 
-Suggested-by: David Gow <david@davidgow.net>
-Signed-off-by: Andrey Zakharov <dedemorow@gmail.com>
----
-Hi,
+Thanks for all the time you spent on this.
 
-This applies on top of "x86/e820: Add KUnit tests for table sanitizing
-and range update", which is still waiting for review:
-https://lore.kernel.org/all/20261126223400.1549478-1-dedemorow@gmail.com/
-
-David Gow suggested this follow-up in that thread. Would you rather
-receive it only after the first patch is applied? I am happy to hold it
-back and resend it then.
-
-Based on next-20261126 plus the patch above.
-
- arch/x86/include/asm/e820/api.h |   4 +
- arch/x86/kernel/e820.c          |   6 +-
- arch/x86/kernel/e820_kunit.c    | 140 ++++++++++++++++++++++++++++++++
- 3 files changed, 149 insertions(+), 1 deletion(-)
-
-diff --git a/arch/x86/include/asm/e820/api.h b/arch/x86/include/asm/e820/api.h
-index bbe0c8de976c..a3bbecf54df0 100644
---- a/arch/x86/include/asm/e820/api.h
-+++ b/arch/x86/include/asm/e820/api.h
-@@ -20,6 +20,10 @@ extern void e820__range_remove(u64 start, u64 size, enum e820_type filter_type);
- extern u64  e820__range_update_table(struct e820_table *t, u64 start, u64 size, enum e820_type old_type, enum e820_type new_type);
- 
- extern int  e820__update_table(struct e820_table *table);
-+
-+#if IS_ENABLED(CONFIG_KUNIT)
-+int append_e820_table(struct boot_e820_entry *entries, u32 nr_entries);
-+#endif
- extern void e820__update_table_print(void);
- 
- extern unsigned long e820__end_of_ram_pfn(void);
-diff --git a/arch/x86/kernel/e820.c b/arch/x86/kernel/e820.c
-index 0967b485f38b..105ae9858f12 100644
---- a/arch/x86/kernel/e820.c
-+++ b/arch/x86/kernel/e820.c
-@@ -16,6 +16,9 @@
- #include <linux/sort.h>
- #include <linux/kvm_types.h>
- 
-+#include <kunit/static_stub.h>
-+#include <kunit/visibility.h>
-+
- #include <asm/e820/api.h>
- #include <asm/setup.h>
- 
-@@ -184,6 +187,7 @@ __init static void __e820__range_add(struct e820_table *table, u64 start, u64 si
- 
- __init void e820__range_add(u64 start, u64 size, enum e820_type type)
- {
-+	KUNIT_STATIC_STUB_REDIRECT(e820__range_add, start, size, type);
- 	__e820__range_add(e820_table, start, size, type);
- }
- 
-@@ -446,7 +450,7 @@ __init int e820__update_table(struct e820_table *table)
-  *
-  * Sanity-check it while we're at it..
-  */
--__init static int append_e820_table(struct boot_e820_entry *entries, u32 nr_entries)
-+__init VISIBLE_IF_KUNIT int append_e820_table(struct boot_e820_entry *entries, u32 nr_entries)
- {
- 	struct boot_e820_entry *entry = entries;
- 
-diff --git a/arch/x86/kernel/e820_kunit.c b/arch/x86/kernel/e820_kunit.c
-index efd0323bcfc8..2a7f05da0912 100644
---- a/arch/x86/kernel/e820_kunit.c
-+++ b/arch/x86/kernel/e820_kunit.c
-@@ -8,7 +8,10 @@
-  *
-  * The layouts are written in units of one 4K page.
-  */
-+#include <kunit/static_stub.h>
-+#include <kunit/test-bug.h>
- #include <kunit/test.h>
-+#include <linux/errno.h>
- #include <linux/init.h>
- #include <linux/limits.h>
- #include <linux/sizes.h>
-@@ -337,6 +340,138 @@ static void __init range_update_several_entries(struct kunit *test)
- 			E820_TYPE_RAM, E820_TYPE_NVS, PG(2), exp, ARRAY_SIZE(exp));
- }
- 
-+/*
-+ * append_e820_table() adds every firmware entry to the kernel table with
-+ * e820__range_add(). The tests replace that function with a stub which only
-+ * records its arguments, so the real E820 table is never touched.
-+ */
-+struct range_add_log {
-+	u32 nr;
-+	struct e820_entry calls[8];
-+};
-+
-+#define BOOT_E(a, s, t)    { .addr = PG(a), .size = PG(s), .type = (t) }
-+
-+static void __init fake_e820_range_add(u64 start, u64 size, enum e820_type type)
-+{
-+	struct kunit *test = kunit_get_current_test();
-+	struct range_add_log *log = test->priv;
-+
-+	if (log->nr >= ARRAY_SIZE(log->calls)) {
-+		KUNIT_FAIL(test, "too many e820__range_add() calls");
-+		return;
-+	}
-+	log->calls[log->nr].addr = start;
-+	log->calls[log->nr].size = size;
-+	log->calls[log->nr].type = type;
-+	log->nr++;
-+}
-+
-+static struct range_add_log *__init stub_range_add(struct kunit *test)
-+{
-+	struct range_add_log *log = kunit_kzalloc(test, sizeof(*log), GFP_KERNEL);
-+
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, log);
-+	test->priv = log;
-+	kunit_activate_static_stub(test, e820__range_add, fake_e820_range_add);
-+	return log;
-+}
-+
-+static void __init expect_range_add_log(struct kunit *test,
-+					const struct range_add_log *log,
-+					const struct e820_entry *exp, u32 n)
-+{
-+	u32 i;
-+
-+	KUNIT_ASSERT_EQ(test, log->nr, n);
-+	for (i = 0; i < n; i++) {
-+		KUNIT_EXPECT_EQ_MSG(test, log->calls[i].addr, exp[i].addr, "call %u addr", i);
-+		KUNIT_EXPECT_EQ_MSG(test, log->calls[i].size, exp[i].size, "call %u size", i);
-+		KUNIT_EXPECT_EQ_MSG(test, (u32)log->calls[i].type, (u32)exp[i].type,
-+				    "call %u type", i);
-+	}
-+}
-+
-+static void __init append_empty(struct kunit *test)
-+{
-+	struct boot_e820_entry unused = {};
-+	struct range_add_log *log = stub_range_add(test);
-+
-+	KUNIT_EXPECT_EQ(test, append_e820_table(NULL, 0), -ENOENT);
-+	KUNIT_EXPECT_EQ(test, append_e820_table(&unused, 0), -ENOENT);
-+	KUNIT_EXPECT_EQ(test, log->nr, 0);
-+}
-+
-+/* Entries are added one by one in firmware order, and the types are passed on as they are. */
-+static void __init append_keeps_order_and_types(struct kunit *test)
-+{
-+	struct boot_e820_entry in[] = {
-+		BOOT_E(8, 1, E820_TYPE_ACPI),
-+		BOOT_E(0, 2, E820_TYPE_RAM),
-+		BOOT_E(4, 1, E820_TYPE_SOFT_RESERVED),
-+		BOOT_E(6, 1, 99),
-+	};
-+	static const struct e820_entry exp[] = {
-+		E(8, 1, ACPI), E(0, 2, RAM), E(4, 1, SOFT_RESERVED),
-+		{ .addr = PG(6), .size = PG(1), .type = 99 },
-+	};
-+	struct range_add_log *log = stub_range_add(test);
-+
-+	KUNIT_EXPECT_EQ(test, append_e820_table(in, ARRAY_SIZE(in)), 0);
-+	expect_range_add_log(test, log, exp, ARRAY_SIZE(exp));
-+}
-+
-+/* The first entry that wraps around ends the scan, the entries after it are ignored. */
-+static void __init append_wrapping_entry_stops(struct kunit *test)
-+{
-+	struct boot_e820_entry in[] = {
-+		BOOT_E(0, 1, E820_TYPE_RAM),
-+		{ .addr = ULLONG_MAX - 0xfff, .size = SZ_8K, .type = E820_TYPE_RESERVED },
-+		BOOT_E(4, 1, E820_TYPE_RAM),
-+	};
-+	static const struct e820_entry exp[] = { E(0, 1, RAM) };
-+	struct range_add_log *log = stub_range_add(test);
-+
-+	KUNIT_EXPECT_EQ(test, append_e820_table(in, ARRAY_SIZE(in)), -EINVAL);
-+	expect_range_add_log(test, log, exp, ARRAY_SIZE(exp));
-+}
-+
-+/* An empty entry is not an error, even though start - 1 wraps around for start 0. */
-+static void __init append_zero_size_entries(struct kunit *test)
-+{
-+	struct boot_e820_entry in[] = {
-+		BOOT_E(5, 0, E820_TYPE_RAM),
-+		BOOT_E(0, 0, E820_TYPE_RESERVED),
-+	};
-+	static const struct e820_entry exp[] = { E(5, 0, RAM), E(0, 0, RESERVED) };
-+	struct range_add_log *log = stub_range_add(test);
-+
-+	KUNIT_EXPECT_EQ(test, append_e820_table(in, ARRAY_SIZE(in)), 0);
-+	expect_range_add_log(test, log, exp, ARRAY_SIZE(exp));
-+}
-+
-+/* The last page of the address space is valid, one byte more is not. */
-+static void __init append_end_of_address_space(struct kunit *test)
-+{
-+	struct boot_e820_entry last[] = {
-+		{ .addr = ULLONG_MAX - 0xfff, .size = SZ_4K, .type = E820_TYPE_RAM },
-+	};
-+	struct boot_e820_entry over[] = {
-+		{ .addr = ULLONG_MAX - 0xfff, .size = SZ_4K + 1, .type = E820_TYPE_RAM },
-+	};
-+	static const struct e820_entry exp[] = {
-+		{ .addr = ULLONG_MAX - 0xfff, .size = SZ_4K, .type = E820_TYPE_RAM },
-+	};
-+	struct range_add_log *log = stub_range_add(test);
-+
-+	KUNIT_EXPECT_EQ(test, append_e820_table(last, ARRAY_SIZE(last)), 0);
-+	expect_range_add_log(test, log, exp, ARRAY_SIZE(exp));
-+
-+	log->nr = 0;
-+	KUNIT_EXPECT_EQ(test, append_e820_table(over, ARRAY_SIZE(over)), -EINVAL);
-+	KUNIT_EXPECT_EQ(test, log->nr, 0);
-+}
-+
- static struct kunit_case __refdata e820_test_cases[] = {
- 	KUNIT_CASE(update_table_too_few),
- 	KUNIT_CASE(update_table_overflow),
-@@ -358,6 +493,11 @@ static struct kunit_case __refdata e820_test_cases[] = {
- 	KUNIT_CASE(range_update_no_match),
- 	KUNIT_CASE(range_update_clamps_size),
- 	KUNIT_CASE(range_update_several_entries),
-+	KUNIT_CASE(append_empty),
-+	KUNIT_CASE(append_keeps_order_and_types),
-+	KUNIT_CASE(append_wrapping_entry_stops),
-+	KUNIT_CASE(append_zero_size_entries),
-+	KUNIT_CASE(append_end_of_address_space),
- 	{}
- };
- 
--- 
-2.56.1
-
+Thanks!
+Tian
