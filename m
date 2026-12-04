@@ -1,101 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796401658;
-	b=Uhii9q93AthAFjy3aDWmF3sEp+c1MNuzPYGon70ZHQNS6bx3kX393Ve7VWuqpjpA9z+v
-	 NrrnK7glfPnHFiP+GuWrZOEHZdbVB+0Wm8TUOjvuXGmIfUis12ETr1YlR08SAtQYozt2s
-	 4V36oMFBfVjTVwbgQhERqbwXmqcOU5gGRWvgCTUsif6964tO0ndmEIWaOldtAIDvGVitd
-	 1IkPCLsCWM5/K865eMLB9hPGLzvf+XIFovv6HcUgqUp6RETT21kYM4VjOLqswtSX+HPTY
-	 kKXokOrU3v3yRvLo/4EkoTsHJu7tEJG0xmyDC94JF+VzpjIjSvzH0TxKzzZo4TakEtQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401658;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gtqPpU00pxTfscVmdgYsa+fg3v829W+1L8LRemUCFR4=;
-	b=LEYAmzkxa0Er2Q+GHJnbQSbNz444oOTVIEi9ZKgXqu2Iv0/B9g9VAH9I5nxtEDD0VJyA
-	 TomdZWRrlcRM3CeilKQpDyemKWlgO/V46DZoaF+wkbgZCWr3+3jCeZBnv6R4zCs2MCtZ7
-	 maiwxaw59N7fvqF7C/MuS+36BkJbJJAcx/L+hhQCueSMGw/LZW++Ffu8zMvIun/2hxGUi
-	 AK4oqFHu81TAASSf4aXrwdWXFDaC8Je2+Tt7+4C6N1s58uR4g7JFM705bpJLd65G2uFzf
-	 jQUObjYqYXyjrSc6pMaW4DxU79w4IMjXzVIs2vHVNiyV0oy7pLJek2IBXrv8HYPfEwQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nexthop.ai;
-	spf=pass smtp.mailfrom=nexthop.ai;
-	dkim=pass header.d=nexthop.ai header.i=@nexthop.ai header.a=rsa-sha256 header.s=google header.b=gKMf2XRt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
-Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796401660;
+	b=u0UL2nzsn/Va+MWXPRD8CG76+UOEVwtFRl3s4JsoPrZ2SZg1VkQlWD6s5YRBr5NOc/j9
+	 UAQTTPnyQGfgkMhgVIc8rvp1855GCTBB7xv1JRBiIC28JpId8HJo4sZTYt8o+bxlgRK6P
+	 BynflMzCDCG9FyFYNTniG7btSvahQDO5U86aE/Z/nSlkhzNZGFcFPnLpp5paLmoOzMhHG
+	 SPVRsGofsF82NuneLQU1U5TxJ6J3FVI6GsrORqlG86+TMB5NgHpPIkgjtIF+YiNECWVxP
+	 E+TSyymIvQiMHoxsWvA5XQHIRL7mUzsRlmHEM49laz9SjHjGeGBMILAJTz3VxcMQlAQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401660;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=2LMkYRTeqw34yFVH5rmu3fod1f0Y7ynxU6iL2gWVyCg=;
+	b=x16p3MgdjjwzirBjaUtkaFEikgaQSLhdLtNs+Gvw6QvBtNqFFqM1m2oYITOxO8HcFk+o
+	 PHy22YGU1QEPb/gMD8m74rl6vUYNtSlYXLsDxBsPj7pRjcDnWo0Pm7/qGa3QYIASxnOH/
+	 2hukBrCefHHzOer9apm0jHTPZ6YsT0KqtmKSviGsCxmc306INxnrnH+bbh4lmcbr96mGN
+	 /W418CJ10H6NmbZqQaPZiMle0gJEatAJzes1+g8aYWz054siucM8aw2KxMEr784OIL4AS
+	 YM2AOUVoyGVAwBpX8c36Ps+19Nb/V4j2zOHMBTz/dXb6RX891LMNHIdNbzqocKaH8nA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iJD1gK1c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4220606A32C
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 16:27:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F4220606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nexthop.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nexthop.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2460606A32D;
+	Fri,  4 Dec 2026 16:27:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nexthop.ai header.i=@nexthop.ai header.a=rsa-sha256 header.s=google header.b=gKMf2XRt
-Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-67da564d9f2so1294668d50.1
-        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 08:27:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796401657; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OvDCzGK62wZVoeJ1VjV/7Yr5KTPywYUvTDW67H4dvCxDjJlwDW0L2aAaNCZWk9dC6r
-         3YpN+EojPvLxPWi4jkbnfELiELzkjvsjZcSfklQXztZnRBZ9LHKZ3acY20mFR4BI4OiB
-         QeVTeWeary9wrfLS+AEp840zik9XKgMAkz88irE6ZaGbxrixbVykntU076vhR5g35SrI
-         vqaqmhA8Bw1yfcNDdmfeIcYkXIuKC+VCPWW8iBl3qF1BL+O94/FymcvyhvXQwk8bI1r4
-         YrSWrnpXh72gj5ZSPDJ9T4dtq/40lxBnnKMekqsoE0XqpzGy2keKWurBuU3uHa9Awmaw
-         Yhdw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=gtqPpU00pxTfscVmdgYsa+fg3v829W+1L8LRemUCFR4=;
-        fh=cjsOTNlmFxOAzV405QzwwQbVYAYFs9PUKaugQkEIzTk=;
-        b=LMokS+5r2YdEcJS8PQfVhlfHktwDGd2pZaVAb73uk9Sf/CM7X0vhQaWCO2jKJGg+FD
-         XpK03Bkf9nJkbLiKp3DQJ6gcpoofeMis0FNdCM2b+1HFxC5Z4c3//6j5lWVnMtJSsD14
-         MOF869I7fygFjTWKtTan2LpSXwIAM451bJdBJ7Jn+pqa6ZB8cBOhAMEKGSoM0pptJz0G
-         fjv1OHakEDb3kjU7iTUpN5ANLIvFkOQrdqRHtQhpVyYcFvXKc/V1s4u3K0TZD+SIuR3D
-         FBo0MxKPpXWb5S6dwLfgOndU4yY46uleVpMmN7vESilAvwKJ5hQtzjHGc2ohBpZ2hHrk
-         oF+g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nexthop.ai; s=google; t=1796401657; x=1797006457; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gtqPpU00pxTfscVmdgYsa+fg3v829W+1L8LRemUCFR4=;
-        b=gKMf2XRtlkAbAude0bZg+OJ/PB+TFVYkX3zDVfLemfB9uropfQGF9y00qOR4jrgJCQ
-         j3rrCChc3knZBVi92ofKf59alKrtgzy2J5Vz3NRXTy0kr4DFVkg3Q/UnXZmwFnCrBn+n
-         QuOzYfOaTNnNoPa1W0NWXbcIjsQLThXscWDi5H/cF5ZC1R1vlpUHF9IqOPiXwOboe2vw
-         MLr9mtXM1eX5gc5LjGVISKxhuw7C+RiF24h6hubaJWuNX1op7J0BAw3fqJa1CyqO7cVL
-         XqOEMwsZuaCtaIG3x2IerAoOeAQ9vwAURUGDNtw5/1PHf8X/YDQ8z7KEFe7rQ8OHS2O0
-         9OAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796401657; x=1797006457;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gtqPpU00pxTfscVmdgYsa+fg3v829W+1L8LRemUCFR4=;
-        b=CGdHCjoPsCaV+YIofzOev5F8uFrhii0lsSscSzaqyx1lUNKIvG7WoH5oJazTcu3cOA
-         vLnnh8QxxlGOOByPP5W6pEtWNeMwIFVnl1c8BzOfFM+Fa9n1JmawbEebyAD+DsiIprZW
-         ikc1dGPe/p6qRWl/RsIfb9Ak95PTDi7xaUUylWHo7dGwPt3xbmOJnXtiIvc5zsm6eHhH
-         A2Rn6Uq9NVz3gSmd6R4MGn55G7eDbuUAHxarmaiffVy1PgfwfSywSOs8FoeFOYZnTrCu
-         NOuCsngU15hef6yVAlLVwWK7nYOzvaS+EgBJfddomJ/Q1JtN3/N425jETfN6w/dkF92f
-         kWhQ==
-X-Forwarded-Encrypted: i=1; AL+hErFJgQUOclVKF1wcKt+YcJNfG7jccx4rTk4eV3LMs1NEqfRgsDdhLWw60vdzZHZdH4FH6jIEO7YX9CGDdvfF6/A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uETg5GeDmFvhzkDHfpmMYoZuva0A06xqo0/2CzbgzgFhsCEeo9Y
-	9t0vmwHhE3fAdOiXUkj9dm5TTh6GIzgwOrkx1p3jMzpradokmvb17Rv0ll3ekJkNzeoGN1N1mBt
-	oWVLN6bdB4STlQmrln6VLKn0Hj3oycDtg9jK4JNEQ8w==
-X-Gm-Gg: AZFdTZfFuXxjPErdFmwU+KU1graPUs+xAoBOFssKUdvqQA8sdAWziaoCVg5JCqhrRuy
-	15kYMhuatBy+jedbePs2t2kO+jP4kmzJk/PhyVMkuV7JkrCDYzNC8Th6eGtBE05if/NyRZTtpvo
-	+CasHCIDZRgdvm+kNPV2rHn46CKiiw0VBJmavhjbNWZtntW/UsTRqzTdgMOHYGdxuDx0zoR0sqQ
-	+Hba6q4ffXWAUVdvybfdqmd9G51Y5My1eLynI3K1zkYh+A6cVjg//JR/W7z8KoMMPwR3yhTQbXp
-	x9JtIaKza9+pRN8t1FVtK7wfktSIGa0XrajD/qyGs3qid3/r7g2ENComJPEKYib27tUwx7bMlHj
-	kONdgonmaOIeP7GiYsbT0oo2uL7Rx8VS2EYt7Z9OVXmeMSnw6PY6cCRBoqBZfUcsbQ4BvIKWjmb
-	QTA+9oMSzbY94L9A==
-X-Received: by 2002:a05:690e:4012:b0:67d:ad6e:f90b with SMTP id
- 956f58d0204a3-67f6ec5827fmr1371554d50.31.1796401656773; Fri, 04 Dec 2026
- 08:27:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iJD1gK1c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E28DB1F000CE;
+	Fri,  4 Dec 2026 16:27:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796401660;
+	bh=2LMkYRTeqw34yFVH5rmu3fod1f0Y7ynxU6iL2gWVyCg=;
+	h=From:To:Cc:Subject:Date;
+	b=iJD1gK1cyjVTP99/t65IkSxk8dRhfSko2xbTSAk93edhJOfmQ0jPixsHcEFHXjsn/
+	 IHKZ0O2rtF9LX4TDZ3dpYUaulyQqN4VkstWU0yXCebIOuJN7o9AKplSXJ0VSn1mqKu
+	 1F3S5Y3ryzaxs5iKB0Nty4qvPoEz2leJrPyb5mRBb+uj/pePc6jYjzbQslJe5d7T8c
+	 wcJ5zsJarMWcwPZQpYFVCnZHXlbwmGCb0Ev7QHzWLJH0UbqqWMkbAuTdwSE2Mt2zaf
+	 1stnjpDZUKKZxSetYmYanR9SA3RS44AqtcZSbOe3jiaV0ULICvWs1c5E4VraTDI7lg
+	 qUdQ3v84MCehA==
+From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Alexander Duyck <alexanderduyck@fb.com>,
+	Saeed Mahameed <saeedm@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org
+Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	David Wei <dw@davidwei.uk>,
+	Tao Cui <cuitao@kylinos.cn>,
+	linux-kernel@vger.kernel.org,
+	kernel-team@meta.com,
+	"Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
+	linux-rdma@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org
+Subject: [PATCH net-next v2 00/15] xsk: Return UMEM chunks explicitly
+Date: Fri,  4 Dec 2026 17:27:05 +0100
+Message-ID: <20261204162723.755897-1-bjorn@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,118 +99,206 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127-tcp-l3mdev-exempt-ports-v3-0-f875b1184f26@nexthop.ai>
- <20261127-tcp-l3mdev-exempt-ports-v3-1-f875b1184f26@nexthop.ai> <willemb.ddd823353b4f@google.com>
-In-Reply-To: <willemb.ddd823353b4f@google.com>
-From: Kalash Nainwal <kalash@nexthop.ai>
-Date: Fri, 4 Dec 2026 09:27:25 -0700
-X-Gm-Features: Aa3M54p4ynK__tGeoH5S9A5WdrD325YALBQF1Umab1o-ij97gvTNv8rayDRua1U
-Message-ID: <CAAv61uR9z2t7TTS=oobVcuoTupUD+pghf-N2k+r6kobhsXC97Q@mail.gmail.com>
-Subject: Re: [PATCH net-next v3 1/2] tcp: add net.ipv4.tcp_l3mdev_exempt_ports sysctl
-To: willemb@google.com
-Cc: Kalash Nainwal via B4 Relay <devnull+kalash.nexthop.ai@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>, 
-	Ido Schimmel <idosch@nvidia.com>, Neal Cardwell <ncardwell@google.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Shuah Khan <shuah@kernel.org>, 
-	Joel Granados <joel.granados@kernel.org>, netdev@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 3, 2026 at 9:03=E2=80=AFPM <willemb@google.com> wrote:
->
-> Kalash Nainwal via B4 Relay wrote:
-> > From: Kalash Nainwal <kalash@nexthop.ai>
->
-> > With tcp_l3mdev_accept=3D1, an unbound listener also matches connection=
-s
-> > that arrive in a VRF. If a VRF-bound listener exists on the same port
-> > and both use SO_REUSEPORT, the lookup returns whichever is first in the
-> > listen bucket, not the VRF-bound one. Since AF_INET and AF_INET6
-> > reuseport sockets are inserted at opposite ends of the bucket, the same
-> > setup can pick the VRF-bound listener for IPv4 and the unbound one for
-> > IPv6.
->
-> > This breaks, for example, a BGP daemon with a TCP-MD5 key only on its
-> > VRF-bound listener: IPv6 peers in the VRF reach the unbound listener
-> > and the session comes up without MD5.
->
-> > Add net.ipv4.tcp_l3mdev_exempt_ports, a per-netns port list in the
-> > same format as ip_local_reserved_ports. For a listed port, an unbound
-> > listener does not match connections that arrive in a VRF, so only a
-> > listener bound to the VRF or to the receiving device can take them.
-> > Only listener lookup changes. Other ports and default-VRF traffic are
-> > not affected. The default is empty.
->
-> > This is opt-in rather than a change to the lookup itself. With both
-> > listeners present, existing setups get a stable result that depends on
-> > creation order and address family; making the bound listener always
-> > win would change that for every tcp_l3mdev_accept user.
->
->      This compatibility argument does not justify adding a permanent
-> 65536-bit
->      port bitmap sysctl (and 8 KiB per network namespace) instead of fixi=
-ng
->      listener lookup:
->
->      1. The current behavior is explicitly documented as unspecified, not=
- a
->         UAPI contract. Documentation/networking/vrf.rst (commit b1165777f=
-e0b)
->         already warns that with tcp_l3mdev_accept=3D1 "it is unspecified =
-which
->         listening socket will be selected to handle connections for VRF
->         traffic" and calls out this exact TCP-MD5 failure mode.
->
->      2. No deployment can meaningfully rely on the current behavior. Beca=
-use
->         inet_hash() prepends AF_INET sockets (LIFO) and appends AF_INET6
->         SO_REUSEPORT sockets (FIFO), the same startup order selects oppos=
-ite
->         listeners for IPv4 vs IPv6, and any daemon/VRF restart flips the
->         winner. Worse, whenever the unbound listener sits ahead in the
-> bucket,
->         the VRF-bound listener is completely unreachable (it cannot match
->         non-VRF traffic and its own VRF traffic is stolen). For non-reuse=
-port
->         listeners, compute_score() already prefers sk_bound_dev_if !=3D 0=
-.
->
->      3. Netdev precedent is to fix SO_REUSEPORT short-circuit shadowing i=
-n
-> the
->         lookup without a sysctl:
->         - d894ba18d4e4 ("soreuseport: fix ordering for mixed v4/v6 socket=
-s")
->         - d9fbc7f6431f / 0ee58dad5b06 ("net: tcp[6]: prefer listeners bou=
-nd
-> to
->           an address")
->         - 8d6c414cd2fb ("net: prefer socket bound to interface when not i=
-n
-> VRF")
->
->      4. The bitmap sysctl leaves the real bug unfixed everywhere else: ev=
-ery
->         unlisted port keeps the IPv4/IPv6 divergence and MD5/AO bypass,
->         non-VRF SO_BINDTODEVICE + unbound SO_REUSEPORT (sdif =3D=3D 0) re=
-mains
->         broken regardless of the sysctl, and UDP (udp_l3mdev_accept=3D1,
->         udp[46]_lib_lookup2() when !reuseport_has_conns()) has the same e=
-arly
->         return.
->
->      Please drop the sysctl and rework the series to fix device-bound
->      listener preference in inet_lhash2_lookup() / inet6_lhash2_lookup()
+Currently, AF_XDP zero copy fills one UMEM chunk per buffer at the
+UMEM headroom, and each RX descriptor gives its chunk back. Drivers
+carry a second RX path for that layout, and cannot use their own
+buffer sizes or pack small packets into a page.
 
-Thanks Willem, really appreciate your inputs here.
+This series adds explicit chunk return. With XDP_UMEM_EXPLICIT_RETURN,
+the device lays out buffers in chunks as in pages, so a chunk may hold
+several buffers and a packet may span chunks. Each buffer reaches the
+socket as an RX descriptor. A chunk comes back on a descriptor with
+XDP_RX_CHUNK_RETURNED, or without one once the receiving socket is
+gone. The application cannot influence where packets land, how many
+share a chunk, or the headroom.
 
-Ack, I will rework this series. I wasn't too excited about introducing this
-exception knob, but I was trying to err on the side of caution to ensure I
-don't break some application implicitly relying on this incorrect lookup.
+The design came out of off-list discussions with Magnus, Maciej,
+Stanislav and Jakub, where Jakub proposed letting the device keep its
+own buffer layout.
 
--Kalash
+The chunks back the bound queue's RX page pools through an AF_XDP
+memory provider, so drivers need no AF_XDP code. fbnic and mlx5 add 54
+and 165 lines, to handle buffers as netmem, refuse settings that the
+provider cannot take and, for mlx5, restart queues with a provider
+bound. A native XDP program steers packets to the socket. The kernel
+keeps nothing in the chunks, as userspace may write them at any time.
+
+The provider takes no lock. The driver uses the queue's buffers from
+one context at a time, its NAPI or an operation that runs only while
+that NAPI cannot use the rings. It runs that NAPI once after the queue
+starts, and passes the buffers only to the queue's socket. That
+context writes every return at once, as the RX ring keeps room for
+each chunk the kernel owes, so packets drop a little before the ring
+is full.
+
+This posting drops XDP_PASS and XDP_TX of these buffers. Both need a
+copy, which a follow-up adds. Until then, management traffic should
+use other queues. Sockets transmit in copy mode only.
+
+Performance in Mpps with 4 KiB chunks and preferred busy polling, so
+application and NAPI share one CPU. Native XDP drops each packet and
+AF_XDP sockets only return it, untouched. Min-max of 3 runs, 5 for
+mlx5 XDP_DROP below 300 B; * is within 2% of the offered load, ** a
+PCIe limit (Gen4 x4).
+
+MTU 1500:
+
+                 offered  native        explicit      classic
+  frame   NIC             XDP_DROP      return        zero copy
+  66 B    mlx5   61.0     31.38-32.71   18.19-18.25   23.40-23.87
+          fbnic  65.3     37.68-38.15   26.61-26.96   n/a
+  128 B   mlx5   37.0     31.07-31.27** 18.09-18.28   23.22-23.64
+          fbnic  40.5     37.99-38.21   26.81-27.14   n/a
+  300 B   mlx5   19.3     17.70-17.71** 17.72-17.73** 17.72-17.73**
+          fbnic  17.4     17.38-17.43*  17.41-17.52*  n/a
+  1500 B  mlx5   4.10     4.10*         4.10*         4.09*
+          fbnic  4.04     4.03-4.08*    4.03-4.05*    n/a
+
+MTU 5000, where classic zero copy cannot bind on mlx5; fbnic has none:
+
+                 offered  native        explicit      classic
+  frame   NIC             XDP_DROP      return        zero copy
+  300 B   mlx5   19.3     17.78**       17.21-17.48** n/a
+          fbnic  17.4     17.41-17.48*  17.39-17.46*  n/a
+  1500 B  mlx5   4.10     4.10*         4.10*         n/a
+          fbnic  4.04     4.04-4.06*    4.03-4.04*    n/a
+  3000 B  mlx5   2.07     2.07*         2.07*         n/a
+          fbnic  2.02     2.02*         2.02*         n/a
+  5000 B  mlx5   1.24     1.24*         1.24*         n/a
+          fbnic  1.21     1.20-1.21*    1.20-1.21*    n/a
+
+Native XDP (XDP_DROP, XDP_TX and XDP_REDIRECT), classic AF_XDP and the
+kernel UDP and TCP paths run at the rate of the base on mlx5, fbnic
+and bnxt, within the run-to-run spread.
+
+This series transmits in copy mode; the full branch, with bnxt,
+zero-copy TX and the follow-up optimizations, and its numbers are at
+https://github.com/fb-bjorn/linux/tree/xsk-explicit-return-v2.
+
+Dependencies:
+ - "xsk: Keep the shared info of zero-copy buffers in kernel memory",
+   https://lore.kernel.org/netdev/20261204142030.626820-1-bjorn@kernel.org/;
+ - "eth: fbnic: Support XDP redirect",
+   https://lore.kernel.org/netdev/20261203180924.3862144-1-bjorn@kernel.org/;
+ - "net/mlx5e: Report a down device as -ENETDOWN to queue restarts",
+   https://lore.kernel.org/netdev/20261201113925.1245805-1-bjorn@kernel.org/;
+ - "ethtool: Allow the channel count that a memory provider needs",
+   https://lore.kernel.org/netdev/20261201115458.1254880-1-bjorn@kernel.org/;
+ - "bpf: Use the checked TCP header length in the syncookie helpers",
+   https://lore.kernel.org/netdev/20261201091755.1130605-1-bjorn@kernel.org/.
+
+v1: https://lore.kernel.org/netdev/20261124112707.118678-1-bjorn@kernel.org/
+
+Changes since v1:
+ - v1 was "xsk: Receive in the device's buffer layout". The flags are
+   now XDP_UMEM_EXPLICIT_RETURN and XDP_RX_CHUNK_RETURNED, not
+   XDP_UMEM_DRV_LAYOUT and XDP_RX_CHUNK_FREE, after Magnus. xsk_sink
+   is now xsk_mp, and "sink" is "XDP-only" in kernel names;
+ - v1 patch 2 became a net series, see Dependencies, which also moves
+   the shared info of classic zero-copy buffers out of the UMEM,
+   after Maciej;
+ - v1 patch 9, fbnic XDP_REDIRECT, is a dependency. v1 patch 11
+   is part of patch 2, and v1 patch 12 is split into patches 10 and
+   11. bnxt, v1 patch 13, comes back in a follow-up, after fixes to
+   its queue restarts. Patches 8, 12 and 13 are new;
+ - binding also needs CAP_NET_ADMIN, and XDP_ZEROCOPY fails as
+   XDP_COPY did. Classic zero copy may bind next to an XDP-only
+   provider on another queue;
+ - an empty head with metadata reaches the socket as a zero-length
+   first descriptor with XDP_PKT_CONTD. v1 dropped such packets;
+ - a returned chunk counts against no page pool, so a restart while
+   bound does not starve the new queue;
+ - the provider takes no lock, as the driver uses a queue's buffers
+   from one context at a time. Returns go into RX ring room kept for
+   them, and need_wakeup reports only an empty FILL ring;
+ - the provider drops the references of a run of buffers at once, and
+   mlx5 lets go of a page after its last stride, so fewer chunks need
+   an extra empty descriptor;
+ - the provider goes with the last socket of the queue, not with the
+   receiving socket. Once the receiver is gone, the queue drops what
+   it redirects and the chunks the kernel owes return. The rest
+   return with the last socket, and a program detach right after that
+   may briefly fail with EBUSY;
+ - redirects show in the xdp_redirect_map tracepoints, and page-pool
+   dumps carry a new, empty xsk nest, NETDEV_A_PAGE_POOL_XSK;
+ - mlx5 takes the provider on striding RQs only. While a queue has
+   one, it refuses to leave them, PTP, HTB offload and growing the
+   RQs of a down device. A channel switch closes the old channels
+   first;
+ - xskxceiver's --drv-layout is now --explicit-return, -H checks the
+   headroom, and RX_RING_FULL_RETURNS is new. The test now fits the
+   reworked xsk selftests, and drivers/net/xsk.py runs its rx cases
+   with explicit return on a NIC. The af_xdp.rst section
+   "Device Buffer Layout" is now "Explicit Chunk Return", with a part
+   for drivers;
+ - many fixes from a machine review of v1, listed in each patch.
+
+Björn Töpel (15):
+  xdp: Let memory providers expose net_iovs to XDP
+  net: Add memory providers that only feed XDP
+  page_pool: Let memory providers take back net_iovs
+  xdp: Run programs on XDP-only buffers
+  xsk: Back a queue's page pools with UMEM chunks
+  xsk: Deliver packets and return chunks explicitly
+  xsk: Receive with explicit chunk return
+  xsk: Drop references of a run of buffers at once
+  eth: fbnic: Receive into XDP-only memory providers
+  net/mlx5e: Handle restarts with XDP-only providers
+  net/mlx5e: Receive into XDP-only memory providers
+  net/mlx5e: Release XDP-only pages earlier
+  net/mlx5e: Test for XDP-only pages per RQ
+  selftests: net: xsk: Test explicit chunk return
+  Documentation: xsk: Describe explicit chunk return
+
+ Documentation/netlink/specs/netdev.yaml       |   8 +
+ Documentation/networking/af_xdp.rst           | 244 ++++-
+ drivers/net/ethernet/mellanox/mlx5/core/en.h  |   1 +
+ .../net/ethernet/mellanox/mlx5/core/en_main.c | 100 +-
+ .../net/ethernet/mellanox/mlx5/core/en_rx.c   |  83 +-
+ .../net/ethernet/meta/fbnic/fbnic_ethtool.c   |  22 +
+ drivers/net/ethernet/meta/fbnic/fbnic_txrx.c  |  41 +-
+ drivers/net/ethernet/meta/fbnic/fbnic_txrx.h  |   8 +
+ drivers/net/netkit.c                          |   2 +-
+ include/linux/netdevice.h                     |   2 +
+ include/net/netdev_queues.h                   |   1 +
+ include/net/netdev_rx_queue.h                 |   5 +
+ include/net/netmem.h                          |  31 +-
+ include/net/page_pool/helpers.h               |   4 +-
+ include/net/page_pool/memory_provider.h       |  22 +
+ include/net/page_pool/types.h                 |  24 +-
+ include/net/xdp.h                             | 117 ++-
+ include/net/xdp_sock.h                        |   8 +
+ include/net/xsk_buff_pool.h                   |   3 +
+ include/uapi/linux/if_xdp.h                   |  23 +-
+ include/uapi/linux/netdev.h                   |   1 +
+ net/core/dev.c                                |  56 +-
+ net/core/filter.c                             |  46 +-
+ net/core/netdev_rx_queue.c                    |  51 +-
+ net/core/page_pool.c                          |  71 +-
+ net/core/xdp.c                                |  55 ++
+ net/ethtool/rings.c                           |   5 +-
+ net/xdp/Kconfig                               |   1 +
+ net/xdp/Makefile                              |   2 +-
+ net/xdp/xdp_umem.c                            |   5 +
+ net/xdp/xsk.c                                 | 110 ++-
+ net/xdp/xsk_buff_pool.c                       |  38 +-
+ net/xdp/xsk_mp.c                              | 900 ++++++++++++++++++
+ net/xdp/xsk_mp.h                              |  21 +
+ tools/include/uapi/linux/if_xdp.h             |  23 +-
+ tools/include/uapi/linux/netdev.h             |   1 +
+ tools/testing/selftests/drivers/net/xsk.py    |  28 +-
+ .../testing/selftests/net/lib/xsk/test_xsk.c  | 556 ++++++++++-
+ .../testing/selftests/net/lib/xsk/test_xsk.h  |   9 +
+ .../selftests/net/lib/xsk/xskxceiver.c        |  57 +-
+ 40 files changed, 2659 insertions(+), 126 deletions(-)
+ create mode 100644 net/xdp/xsk_mp.c
+ create mode 100644 net/xdp/xsk_mp.h
+
+
+base-commit: e5ba10df689a988da8480e4f3e2a6cd88a506f97
+-- 
+2.56.1
+
