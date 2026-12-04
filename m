@@ -1,78 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381363;
-	b=M6ByvxkV+N4rjswRaDeopE4gwMOKpaDNJ4bPuR8x4j8WO9cT8Cm03uIP0pEvqAEsiY03
-	 lldW8THlBsKAZvzKpbCp21BxZ6RPta+Mdh2xBqjSZ7Bms6ETwSz0ujQcJu0EnIJrwppBO
-	 tq5u3N9/D7zoTkR7gBqoy2OVPKixQVAsoxJUrOjdLvqrNEfWOjB+1s5/6SHioATPNk0Eh
-	 mmhUCRFb8Ad74A61dRRLq1jbThoGEEELkiDrIb4ljjGnfgVZLrG3Jc+4cyb57nMw4d7il
-	 uxEWbWsAbD2RWKQ69b9/VJfgUc9CXOnwgIj/FsLGXAn5dbiN6xOwQM4c5v+h9Tkm9LQ==
+	t=1796381862;
+	b=NAgwvuo/YNdl7cPVttNHPh8jEcaJTgx6KHoO8Z0w2pjcpGm/JMkcVnrBcat3gzBZqmGf
+	 p+hJIdF6dg7nzMRlLxjBSyxTWGbFBkGn9TaCJjYJoSi+4pC4JhbRYHLUx5iFR0idPPqhF
+	 pODITCMHD+sKTfe9RovwjB/VTQ2WVijGy2IBMlBJQKDvQvcDw9/XuHkguzSCEbVydWPJC
+	 xzrzn3MRyP9ioX4j4ej7iogYwT2zoaDFc4jy0G3pdS0tw35CN9G/rlsmquJ7aNplUtQMI
+	 UHQucD0MUm8XMnsWwOc9Noqg7A4B3KJ3/a9GGY+/hASJAlORX/+kz08hC4ANvW8EmmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381363;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381862;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=N3ZsOwOZRUBhP41WGsK1mRE2o+8kAOeRn5DcVV2byk4=;
-	b=RfMDnqej4aJT0I7tpXuWz67h+KR2CotOvoxNTycdnpfqqbWSJFB7SBvDPXHbwBAqkRRS
-	 uj19UHuIVUjg6e59FDXGT+YKlh9bwNofUr7G3OtBLWoPaN+6Bl6cQWxbODtWcOblFMZEG
-	 +n6Eean2/j39dMkAT0GA5YcJfliOJvrgudFJjx29xfxU5Hw8HCKQMfKQWmEvBpGjrtg/r
-	 1lX7Fp5xR59N4Y8mWk0UM82Nmunp60QspVGRznOJm7zEpBvP31aYIpphM9pK8y7MNjvPM
-	 haN62m9poRqra4l0IK50C9qJir9xNkY7aIexjlBuRFpbvKX329fN0W0ktx9KgceqFkg==
+	bh=OlH1RNnXpNMhPRfZ0EwADr1OZ/yMJdUUQ4pkmJ5fjJc=;
+	b=aZ2i4qC7QUPekFJLl/KvcJFzAuuZppFdwOx+3CavRYURxhNm/myccRu3CFhZ2eg56EUG
+	 KMsV2ArNdTYmn0RN64D/SSV4vplf1YcDnDhNQdS6uwSCSq15IEJR2XsR0yW2vygdokRNy
+	 suOTpC4zml9/YljYbVZgL/3tmZzfSjb8htAIu7a1oZWNUMVm9qTZbO23qH2M+G+m8D4SD
+	 Yjdmlz25nxhFwuRANBLvDVvZvW6qqGW5sL2bp8XO6yEYR0j17vE34Tp7kjsWMFx5uXGjs
+	 iqZ7nFv7piU3UnXTCDZgoYLzyofRcBEGoj+YdZK5YRTmId/Q17W65SY2vtX6VfX2z+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dFMzFZos;
-	arc=none smtp.remote-ip=95.215.58.78
-Received: from mta1.migadu.com (out-78.mta1.migadu.com [95.215.58.78])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="RShDTCY/";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=q+kuKYYi;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C84606A682
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 10:49:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00C84606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B510E606A330
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 10:57:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B510E606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dFMzFZos
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=SN2zqarCNRMKSmPpveDMGcZLof9ja1hF9EfJsKYxAbM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796381361; v=1; x=1796986161;
- b=dFMzFZosrKARSE90o834jBAGUO9isUAPznmrj5asbBQNkaAICkUkGBxd9eQd+yc3wCBH7XOh
- 3Ac8FGS694363wE2qiYohHcGwYoSlUstJWLl0PZ3Mk5J+8Vha5VHxG8ufstx7EsAHTLybM2iYsR
- lov1U+Y6AAUxJRhBEz4IkJcU=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 13292667ff45b602;
-	Fri, 04 Dec 2026 10:49:20 +0000
-X-Mizu-Trace-ID: 13292667ff45b602
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	James Clark <james.clark@linaro.org>,
-	Fuad Tabba <tabba@google.com>
-Subject: [PATCH 2/2] KVM: arm64: selftests: Test PMU counter overflow in vpmu_counter_access
-Date: Fri,  4 Dec 2026 10:49:11 +0000
-Message-ID: <20261204104911.2797512-3-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261204104911.2797512-1-fuad.tabba@linux.dev>
-References: <20261204104911.2797512-1-fuad.tabba@linux.dev>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RShDTCY/;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=q+kuKYYi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796381860;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OlH1RNnXpNMhPRfZ0EwADr1OZ/yMJdUUQ4pkmJ5fjJc=;
+	b=RShDTCY/Q6Qw1YChZzdEly4CS4nLwmzkMa3EiyyDYp/y7lPacQLDiEIRwI4LpneY1HONMn
+	KNTkjwl5SCajBB/aG4yEWDTe6JiEpYl+02gOL/FTcPY96F9y3KD7xarFhaEASvgeAQmK3z
+	lAn8r1kBKFKU9UlWqMOrF2JggaZICRA=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-583--Avp7oLdNyuxKcnTxgC3hQ-1; Fri, 4 Dec 2026 10:57:39 +0000
+X-MC-Unique: -Avp7oLdNyuxKcnTxgC3hQ-1
+X-Mimecast-MFC-AGG-ID: -Avp7oLdNyuxKcnTxgC3hQ_1796381858
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4c42d1a8d38so528214f8f.3
+        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 02:57:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796381858; x=1796986658; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OlH1RNnXpNMhPRfZ0EwADr1OZ/yMJdUUQ4pkmJ5fjJc=;
+        b=q+kuKYYiX2mHyeJ7PPDmhymgSSxdMFlSbP+VycC1Y/Mx7sjWqJtAnCKTW8VOZ8hrks
+         e+jUj7h/74Iwjw54wDqRuMavg1ZHPcW7bz7tljsa6w151Z/+WVEilV/2LlDWkIfsDJif
+         KMBCoe8knN2GotNlJJMglRmCFUAoWbz89vBkMG35BL0kKSvHtfrOif6yKPpYmglQBslu
+         0xov/S+lj0R6p4ilLSMLRrVCqySd3r2LjRsXpacQ90Gub9PdO+cnTqQBATfkYMXUjUb9
+         RjansY5cXABUcXxRyc2zGFspK1ophWHrH/RJnJy1hPH9qYIl81+e4yEoUQ2jhkK0tFob
+         XLoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796381858; x=1796986658;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OlH1RNnXpNMhPRfZ0EwADr1OZ/yMJdUUQ4pkmJ5fjJc=;
+        b=TDU+9WaHdo5ZKXfiWIsJ9aNJqakULAU29ZKNH8usSCatGB/OA9ACbz0jfqXwSiQKEg
+         V8DYXTcmr+ClkLjr6lkMsxnTEhpkF43/dGxAKZE44gQJpl8FzvkVD5VdR2Kw93eRXWdk
+         taswF9lX20du92R8OF82+FPonDdTlUqwYwyoqTC9BPU72V1CGS5QIEwdDA2de05qL9Ef
+         nB/FPp0ZuLhcM3Unjvx5E+1zZlWwSgnmUL2MbRUHXRhdUfT3jPLtyZzg7ldV5rG0dtcK
+         rdHOJoNk/XCBHE3kaMdSX9gWyGQzx1rtZojTKs2dR2hFCc6icyn/DHIcxeybhOecldqJ
+         DrvQ==
+X-Forwarded-Encrypted: i=1; AL+hErHNXJ4s0od61IcYazNkuy2P7p5DQdjXPNFQMR0ZUGSZTHZUCqnKjbOKJZYrmmeMoVrhOg/ss0wOZXgzFgzLryk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+nHg1794ilYEk+d1/HDWkcl081V0lRqQis8v88hohza5tvCz17
+	n+Uj02bKLKNbkq7eoPtN4vBnfdThKTYVCFL2yQj9gO2OYsHidrOwIY2EpJWHEdgJPNB/WiU7TIX
+	f3WmY65ScJYR0bSzaA/UJoHjZ4kWcd9Ts0mMEkP8JSlgi6yTmHgRbnU31FVXePTEoshwo5w==
+X-Gm-Gg: AZFdTZfteTLf1lVOhve3SKbJr6wqc9vaDgj5y4oMs7vqGKqWOaWPpnxrDY1ihSK3aNU
+	N3ScC5ukGZq80M/8aFOB4whUFmPd3lgTSmNoSDbgB1AD/1CaAmV/HknfPpHd3ZftMwfTwODpn1C
+	vh61Tpo4E71Xq6zJLlOalVi5ztpVRUmmRfyyCnh92AsAtH0khV2q/HxjSTDTx7rRzq2skSCnD+B
+	n0c2uXTg0TiW7vDexMHNPtE2c+8PunCc+8ix/WhIRDDVmKEO9H0cPH5wggKUQHsKvmx2c+44vPE
+	slXK0ks5IuzZixmYS4vXvOt39h6P+Qyw1QY7iFlpm5Rqxd8MDL9EIwgoPo80638gVT31ocT6cKz
+	VF7ynaViaMMCWiwSNpPFj3EeLSzlfeUwGWcnmtToZQIElpn0Zm+thKHPHPq3sMEqbrO2O+D4Txo
+	7J63ERnkwr8z/2A5PQwt0o7etWhl/u4viuLKpZcMs5nJw=
+X-Received: by 2002:a5d:5f85:0:b0:48e:66d0:664c with SMTP id ffacd0b85a97d-4d1e8dbcf2dmr3103148f8f.15.1796381857755;
+        Fri, 04 Dec 2026 02:57:37 -0800 (PST)
+X-Received: by 2002:a5d:5f85:0:b0:48e:66d0:664c with SMTP id ffacd0b85a97d-4d1e8dbcf2dmr3103103f8f.15.1796381857328;
+        Fri, 04 Dec 2026 02:57:37 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302edc3sm4519352f8f.32.2026.12.04.02.57.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 02:57:36 -0800 (PST)
+Message-ID: <59dd8946-e327-4847-9bb6-99e9aa5e391d@redhat.com>
+Date: Fri, 4 Dec 2026 11:57:35 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -82,286 +112,32 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 2/2] selftests: net: test IPv4 nexthop fallback in
+ the same trie leaf
+To: Yifei Sun <yifei.sun@inria.fr>, netdev@vger.kernel.org
+Cc: idosch@nvidia.com, dsahern@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, willemb@google.com, horms@kernel.org,
+ razor@blackwall.org, shuah@kernel.org, linux-kselftest@vger.kernel.org
+References: <20261126162538.2509994-1-yifei.sun@inria.fr>
+ <20261126162538.2509994-2-yifei.sun@inria.fr>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261126162538.2509994-2-yifei.sun@inria.fr>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The vpmu_counter_access test accesses the guest's PMU registers, but
-doesn't check what happens when a counter overflows.
+On 11/26/26 17:25, Yifei Sun wrote:
+> Check that a lookup bound to dummy0 selects the preferred route, while
+> one bound to dummy1 falls back to another route in the same trie leaf.
+> Cover both a shorter prefix and a higher metric for the same prefix.
+> Run the same checks with legacy nexthops and for IPv6.
+> 
+> Signed-off-by: Yifei Sun <yifei.sun@inria.fr>
+> ---
+> v2: Moved to fib_tests.sh. Added legacy and IPv6 cases.
+> v1: https://lore.kernel.org/netdev/20261121182031.36626-2-yifei.sun@inria.fr/
+Please no new test for 'net' at this point of the cycle. Please re-submit
+2/2 for net-next after that the fix will land there (around Fri next week)
 
-Add a case where the guest lets its cycle counter overflow, and check
-that it takes the PMU interrupt with the counter's bit set in
-PMOVSSET_EL0, whether it waits without trapping or traps in a loop. Do
-the same for a chained pair of event counters, where the high counter
-must also go up by one. With the cycle counter's interrupt disabled,
-check that the guest reads the bit as set and doesn't take the
-interrupt.
-
-Add a define for the PMU's interrupt number now that the guest uses it.
-
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
----
- .../selftests/kvm/arm64/vpmu_counter_access.c | 214 +++++++++++++++++-
- 1 file changed, 213 insertions(+), 1 deletion(-)
-
-diff --git a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-index 22223395969e0..57e2f39863767 100644
---- a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-+++ b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-@@ -10,14 +10,18 @@
-  * other counters.
-  * It also checks if the userspace accesses to the PMU regsisters honor the
-  * PMCR.N value that's set for the guest.
-+ * Finally, it checks the overflow status and interrupt on a counter overflow.
-  * This test runs only when KVM_CAP_ARM_PMU_V3 is supported on the host.
-  */
-+#include <arch_timer.h>
-+#include <gic.h>
- #include <kvm_util.h>
- #include <processor.h>
- #include <test_util.h>
- #include <vgic.h>
- #include <perf/arm_pmuv3.h>
- #include <linux/bitfield.h>
-+#include <linux/psci.h>
- 
- /* The max number of the PMU event counters (excluding the cycle counter) */
- #define ARMV8_PMU_MAX_GENERAL_COUNTERS	(ARMV8_PMU_MAX_COUNTERS - 1)
-@@ -25,6 +29,9 @@
- /* The cycle counter bit position that's common among the PMU registers */
- #define ARMV8_PMU_CYCLE_IDX		31
- 
-+/* The PPI that the PMU interrupt is delivered on */
-+#define PMU_IRQ				23
-+
- struct vpmu_vm {
- 	struct kvm_vm *vm;
- 	struct kvm_vcpu *vcpu;
-@@ -403,7 +410,7 @@ static void create_vpmu_vm(void *guest_code)
- {
- 	struct kvm_vcpu_init init;
- 	u8 pmuver, ec;
--	u64 dfr0, irq = 23;
-+	u64 dfr0, irq = PMU_IRQ;
- 	struct kvm_device_attr irq_attr = {
- 		.group = KVM_ARM_VCPU_PMU_V3_CTRL,
- 		.attr = KVM_ARM_VCPU_PMU_V3_IRQ,
-@@ -596,6 +603,209 @@ static void run_error_test(u64 pmcr_n)
- 	destroy_vpmu_vm();
- }
- 
-+#define CYCLE_COUNTER		BIT(ARMV8_PMU_CYCLE_IDX)
-+#define CHAIN_LOW		BIT(0)
-+#define CHAIN_HIGH		BIT(1)
-+
-+#define NR_OVERFLOWS		8
-+#define CYCLES_TO_OVERFLOW	100000
-+#define OVERFLOW_TIMEOUT_MS	2000
-+
-+enum overflow_wait {
-+	/* The guest doesn't trap, so it exits on the overflow interrupt. */
-+	WAIT_QUIET,
-+	WAIT_TRAPPING,
-+};
-+
-+static u64 irq_count, irq_ovs;
-+
-+static void guest_irq_handler(struct ex_regs *regs)
-+{
-+	unsigned int intid = gic_get_and_ack_irq();
-+
-+	if (intid == PMU_IRQ) {
-+		WRITE_ONCE(irq_ovs, read_sysreg(pmovsclr_el0));
-+		WRITE_ONCE(irq_count, READ_ONCE(irq_count) + 1);
-+
-+		write_sysreg(CYCLE_COUNTER | CHAIN_LOW | CHAIN_HIGH, pmovsclr_el0);
-+		isb();
-+	}
-+
-+	gic_set_eoi(intid);
-+}
-+
-+static void overflow_stop(u64 counters)
-+{
-+	write_sysreg(counters, pmcntenclr_el0);
-+	write_sysreg(counters, pmintenclr_el1);
-+	write_sysreg(counters, pmovsclr_el0);
-+	isb();
-+}
-+
-+static void overflow_start(u64 counters, u64 irq_counter)
-+{
-+	WRITE_ONCE(irq_count, 0);
-+	WRITE_ONCE(irq_ovs, 0);
-+
-+	write_sysreg(irq_counter, pmintenset_el1);
-+	write_sysreg(counters, pmcntenset_el0);
-+	isb();
-+}
-+
-+static void wait_for_overflow(enum overflow_wait wait, u64 counter)
-+{
-+	u64 deadline = timer_get_cntct(VIRTUAL) + msec_to_cycles(OVERFLOW_TIMEOUT_MS);
-+	struct arm_smccc_res res;
-+
-+	while (!READ_ONCE(irq_count) && timer_get_cntct(VIRTUAL) < deadline) {
-+		if (wait == WAIT_TRAPPING)
-+			do_smccc(PSCI_0_2_FN_PSCI_VERSION, 0, 0, 0, 0, 0, 0, 0, &res);
-+	}
-+
-+	__GUEST_ASSERT(READ_ONCE(irq_count),
-+		       "No interrupt for the overflow of counter 0x%lx", counter);
-+	__GUEST_ASSERT(READ_ONCE(irq_ovs) & counter,
-+		       "Overflow interrupt for counter 0x%lx with PMOVSCLR_EL0 = 0x%lx",
-+		       counter, READ_ONCE(irq_ovs));
-+}
-+
-+static void test_cycle_counter_overflow(enum overflow_wait wait)
-+{
-+	int i;
-+
-+	for (i = 0; i < NR_OVERFLOWS; i++) {
-+		overflow_stop(CYCLE_COUNTER);
-+		write_sysreg(-CYCLES_TO_OVERFLOW, pmccntr_el0);
-+		overflow_start(CYCLE_COUNTER, CYCLE_COUNTER);
-+
-+		wait_for_overflow(wait, CYCLE_COUNTER);
-+	}
-+
-+	overflow_stop(CYCLE_COUNTER);
-+}
-+
-+static void test_overflow_irq_disabled(void)
-+{
-+	u64 deadline, ovs;
-+	int i;
-+
-+	for (i = 0; i < NR_OVERFLOWS; i++) {
-+		overflow_stop(CYCLE_COUNTER);
-+		write_sysreg(-CYCLES_TO_OVERFLOW, pmccntr_el0);
-+		overflow_start(CYCLE_COUNTER, 0);
-+
-+		deadline = timer_get_cntct(VIRTUAL) + msec_to_cycles(OVERFLOW_TIMEOUT_MS);
-+		do {
-+			ovs = read_sysreg(pmovsclr_el0);
-+		} while (!(ovs & CYCLE_COUNTER) && timer_get_cntct(VIRTUAL) < deadline);
-+
-+		/* The handler clears the status bit, so check for an interrupt first. */
-+		__GUEST_ASSERT(!READ_ONCE(irq_count),
-+			       "Overflow interrupt for the cycle counter with its interrupt disabled");
-+		__GUEST_ASSERT(ovs & CYCLE_COUNTER,
-+			       "No overflow status for the cycle counter with its interrupt disabled");
-+	}
-+
-+	overflow_stop(CYCLE_COUNTER);
-+}
-+
-+static void test_chained_counter_overflow(enum overflow_wait wait)
-+{
-+	u64 high;
-+	int i;
-+
-+	write_pmevtypern(0, ARMV8_PMU_INCLUDE_EL2 | ARMV8_PMUV3_PERFCTR_CPU_CYCLES);
-+	write_pmevtypern(1, ARMV8_PMUV3_PERFCTR_CHAIN);
-+
-+	for (i = 0; i < NR_OVERFLOWS; i++) {
-+		overflow_stop(CHAIN_LOW | CHAIN_HIGH);
-+		write_pmevcntrn(0, (u32)-CYCLES_TO_OVERFLOW);
-+		write_pmevcntrn(1, 0);
-+		overflow_start(CHAIN_LOW | CHAIN_HIGH, CHAIN_LOW);
-+
-+		wait_for_overflow(wait, CHAIN_LOW);
-+
-+		write_sysreg(CHAIN_LOW | CHAIN_HIGH, pmcntenclr_el0);
-+		isb();
-+		high = read_pmevcntrn(1);
-+		__GUEST_ASSERT(high == 1,
-+			       "Chained counter at %lu after one overflow of the counter below it",
-+			       high);
-+	}
-+
-+	overflow_stop(CHAIN_LOW | CHAIN_HIGH);
-+}
-+
-+static void guest_overflow_code(void)
-+{
-+	local_irq_disable();
-+	gic_init(GIC_V3, 1);
-+	gic_irq_enable(PMU_IRQ);
-+
-+	/* The bits for implemented counters are reset to UNKNOWN. */
-+	write_sysreg(~0ul, pmcntenclr_el0);
-+	write_sysreg(~0ul, pmintenclr_el1);
-+	write_sysreg(~0ul, pmovsclr_el0);
-+
-+	/* On a host with NV, the guest runs at EL2, where a counter doesn't count by default. */
-+	write_sysreg(ARMV8_PMU_INCLUDE_EL2, pmccfiltr_el0);
-+
-+	/* Leave PMCR_EL0.LP clear, since a counter chains only if it overflows at 32 bits. */
-+	write_sysreg(ARMV8_PMU_PMCR_E | ARMV8_PMU_PMCR_LC, pmcr_el0);
-+	isb();
-+	local_irq_enable();
-+
-+	test_cycle_counter_overflow(WAIT_QUIET);
-+	test_cycle_counter_overflow(WAIT_TRAPPING);
-+	test_overflow_irq_disabled();
-+
-+	if (get_pmcr_n(read_sysreg(pmcr_el0)) >= 2 &&
-+	    (read_sysreg(pmceid0_el0) & BIT(ARMV8_PMUV3_PERFCTR_CPU_CYCLES))) {
-+		test_chained_counter_overflow(WAIT_QUIET);
-+		test_chained_counter_overflow(WAIT_TRAPPING);
-+	} else {
-+		/* Tell the host that the chained counters weren't tested. */
-+		GUEST_SYNC(0);
-+	}
-+
-+	GUEST_DONE();
-+}
-+
-+/*
-+ * Create a guest with one vCPU, and check that it sees the overflow status for
-+ * each counter overflow, and takes the PMU interrupt only if it's enabled.
-+ */
-+static void run_overflow_test(void)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct ucall uc;
-+
-+	create_vpmu_vm(guest_overflow_code);
-+	vcpu = vpmu_vm.vcpu;
-+	vm_install_exception_handler(vpmu_vm.vm, VECTOR_IRQ_CURRENT, guest_irq_handler);
-+	vcpu_device_attr_set(vcpu, KVM_ARM_VCPU_PMU_V3_CTRL, KVM_ARM_VCPU_PMU_V3_INIT, NULL);
-+
-+	do {
-+		vcpu_run(vcpu);
-+
-+		switch (get_ucall(vcpu, &uc)) {
-+		case UCALL_ABORT:
-+			REPORT_GUEST_ASSERT(uc);
-+			break;
-+		case UCALL_SYNC:
-+			pr_info("Chained counter overflow not tested: needs two event counters and CPU_CYCLES\n");
-+			break;
-+		case UCALL_DONE:
-+			break;
-+		default:
-+			TEST_FAIL("Unknown ucall %lu", uc.cmd);
-+			break;
-+		}
-+	} while (uc.cmd != UCALL_DONE);
-+
-+	destroy_vpmu_vm();
-+}
-+
- /*
-  * Return the default number of implemented PMU event counters excluding
-  * the cycle counter (i.e. PMCR_EL0.N value) for the guest.
-@@ -639,5 +849,7 @@ int main(void)
- 	for (i = pmcr_n + 1; i < ARMV8_PMU_MAX_COUNTERS; i++)
- 		run_error_test(i);
- 
-+	run_overflow_test();
-+
- 	return 0;
- }
--- 
-2.47.3
-
+/P
