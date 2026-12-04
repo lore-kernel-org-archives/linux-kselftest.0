@@ -1,59 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796349857;
-	b=bkQCQTsOyY17DrH96rvGz/nW+12aQCC+2FDSaExE70foHh3B4VJAjLMkjzeZQcSsQm/X
-	 uxqRuYeMViYhaYSReGNEHNLubTluogWfxsF0N4W3n7Dz3yC58jyZF4muswxMRpfZ2v8mG
-	 Jwol/lPcO0biGG3846tDP/lSwGW/4UdsWag8IGaouXm7QSg/QWL1Koc5RY90+lQ+MXkhM
-	 b6ZOoGPfCijFlzVsNDVz7047Ojt+UvrvONmkU6LqV/IRxAcbOLr9bP4n1ubNDNnXcHCzn
-	 R4sa+CKaGVtE/gGWJ68ASyuMA5kTMJiE0cjZc1Ce7O7a5L7IM+8dIy8c7w82vkAHL3w==
+	t=1796352011;
+	b=t6iKzVOMpAJzhMpUuyHsQrRpvtiNROuPSdP6yrBSwdjmzpc+HkOlD1YiNuE0lvfPvkbb
+	 Kz8oSCLVHrC3hGDvu48tQpb1jxBcL1OltzggmsOlfMBPu+luPJGiB3B37ZL92jpVHcjVI
+	 V/1ES/lpa2lPZwjwLM60s7kt2UvVk2t4ZsH4kJfM2yeeHVcOTgC+Pjm9gAKyfalLNPDnn
+	 ppBDQtrpvxqjAl3SZ/8NyYVNZ+cdRjiT/dNTcwSjOXIXO0MXbqILw83e12ism07JXSRsx
+	 OqdkqrlSBm99runn6/j6qbBqr6G3c8IWDAR/vbELX39X8bNZk2afpl+lbYPBgdGo2aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796349857;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=vjCxkPI+6I5R/CoNlxiT3jxQmwsQscgCN5LB26Wogoc=;
-	b=cbbp6gGNg4W4nHEU4fDg+awxFemD4QPK8DFmVDiYNEk+0DQXGs3tz70Llh2y2cgGWT8j
-	 DPkZB+tq5JA6ShZvzxI1czvllRyTW38amjMhOsw3E09XP0OQB+iUOCaUfdILY3zp5n9AU
-	 AB8Md03J2zY6zMtAihj5Qc2/l4JSvKNfFSNCbFtbUo5zGzqfOCctQUfUlX0yCL4QpPWSz
-	 9rN/FJT23hPnLWbBafKd/iiIg8gUJN3R7zHWvsZfLY/BWQdEh3IVJ1PXEdYiEd/zP+Z/d
-	 ZNOwlmd8EvEMh6hoDOsDE6umvzRzxUsr1ri4QHcLgytCi0e8rp8Diw62gttNU+v3ChQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796352011;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=yFvsoSDRIHP0PvvIFHExmGb8TDKBZ9HR4YwuY2DmqTU=;
+	b=rsHKsENdd8mSlBTfJuuszYha4O9CMiqyrvAIjWddg5m+muGM0MhC9tGw/a7Xx2M3TU/y
+	 VrrDStOwLF9KkLBo2btsZz/LJlQTb1LCPxnsdG+ctCOin5lNyJuVV6z2EzVJHoi55QoWA
+	 hqVASnXpyh3uFf26QgWMymHN5sM9q3g/65nehKMSmo+GFMVr15PZuCONAsdNo61tZ+8xY
+	 EVg0ht/+6WoUYG+nOPUuTuIKe4yTzcHc6wF3dOBIcphUKmhVcD36ayetgtq0FEtSc2lht
+	 4Tf1oh4so1W15ZoUSCJawRLl7aKPljSsjdDW309SMZScBKcpIMCr9xwTXtWoW3S44sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dolIwlrc;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I4C50pcg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDCEC606A322;
-	Fri,  4 Dec 2026 02:04:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDCEC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE281606A334;
+	Fri,  4 Dec 2026 02:40:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dolIwlrc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=vj
-	CxkPI+6I5R/CoNlxiT3jxQmwsQscgCN5LB26Wogoc=; b=dolIwlrchGlDxyFOMn
-	H2EWa8lx9Id0mrP+Szj/67eP4cgaBfpkXxOuqUWbUn31exCRB8eu1sJo2mt8dQU2
-	ZcA4S8d1aUD+dbYZCyYZFRM06mG0+7IZGR4w/DpSv/FUp0GbOd60qv/BENl6r2EM
-	NgSbXhp56lLh0L/XAobSfb/VE=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgAXzx2CHxJrmqbVJA--.57728S2;
-	Fri, 04 Dec 2026 10:03:47 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-	Pengpeng Hou <hppiscas@163.com>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Bart Van Assche <bvanassche@acm.org>,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH] scsi: core: include scsi_lib KUnit tests in modular builds
-Date: Fri,  4 Dec 2026 10:03:44 +0800
-Message-ID: <179634982482.74470.2785930501744791630@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I4C50pcg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A245C1F000CE;
+	Fri,  4 Dec 2026 02:40:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796352011;
+	bh=yFvsoSDRIHP0PvvIFHExmGb8TDKBZ9HR4YwuY2DmqTU=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=I4C50pcg9m4P6PT4vTgGJPBp9kylQteZuJlprhowxSBi31TyZJjfcaz3SnUL3/dFG
+	 rZ2gScBz6p/SdOp6yAVbLsRqvFjPimDPVJVnWb8QTTEO1YoIEqAm/zOTQ1Xi5aP7lD
+	 S3tx4gu6tQ01SNfLHTNgldTHFGL3O1h2j5sp1UpTJoA7C3s0jEcKTwiulNrgabO/dc
+	 OyjGt4IeCyf8YukLjZ1wl2UtNgiQhuNjNq8D6P4M7fy0YMbGtbFj/kize7hp9HaEaH
+	 sqD/63TceGyHqzIoyB0P4uMujvbRoEn7jVkRmK7Aa8ypvvVlN6Vt8AKA2p5zf8t0CS
+	 z0FJWA08qrqqQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B613924A6F;
+	Fri,  4 Dec 2026 02:40:11 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -64,55 +54,51 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgAXzx2CHxJrmqbVJA--.57728S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJr4UWrWkKFyrAryDWry3Arb_yoW8ZF15pa
-	yrKa4jyrWDXa48Ca98Cr15GFyava95Jrn0qFyfWw4UZF98XFy8Cw4DKw13ZFWDJ3Wkt3W0
-	v34Yvay3JFykJFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pMg4frUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QNHEGsSH4MG7wAA31
+Subject: Re: [PATCH net-next v2 0/3] selftests: net: fix receive metadata and
+ failure reporting
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179635201039.779478.8824675799075956692.git-patchwork-notify@kernel.org>
+Date: Fri, 04 Dec 2026 02:40:10 +0000
+References: <20261125064110.1396439-1-xujingjing@cmss.chinamobile.com>
+In-Reply-To: <20261125064110.1396439-1-xujingjing@cmss.chinamobile.com>
+To: Jingjing Xu <xujingjing@cmss.chinamobile.com>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, kuba@kernel.org,
+ edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, shuah@kernel.org,
+ willemb@google.com, annaemesenyiri@gmail.com, idosch@nvidia.com,
+ hangbin.liu@linux.dev
 
-The SCSI library tests are included from scsi_lib.c rather than built as
-a separate module. Selecting the test as m therefore defines the module
-form of the option, which the existing ifdef ignores.
+Hello:
 
-Use IS_REACHABLE at the inclusion site. This enables the tests for a
-modular SCSI host with modular tests without making built-in SCSI
-reference module-only tests.
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-The issue was found by our static-analysis tool and manually reviewed.
+On Wed, 25 Nov 2026 06:41:07 +0000 you wrote:
+> Separate the failure-status correction from the zero-value tests, as
+> requested by Hangbin Liu. The first patch repairs script failure reporting,
+> the second enables reception independently of the expected metadata, and
+> the third adds the zero mark/priority cases to the existing test.
+> 
+> Changes in v2:
+> - Split the exit-constant correction into a standalone fix (Hangbin Liu).
+> - Put both fixes before the added regression cases.
+> - Retain Hangbin Liu's Reviewed-by only on the receive-enable fix.
+> - Wrap that setsockopt() call to stay within 80 columns; behavior unchanged.
+> - Rebase onto net-next 57f165ff2f30.
+> 
+> [...]
 
-Fixes: 25a1f7a0a1fe ("scsi: core: Add kunit tests for scsi_check_passthrough()")
-Fixes: f7c7190f49b8 ("scsi: core: Really include kunit tests with SCSI_LIB_KUNIT_TEST")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-Geert previously proposed a separate SCSI test module. This fix keeps
-the tests in scsi_lib and needs no exported SCSI helper. It does not
-enable independent loading of these tests.
-https://lore.kernel.org/r/48ca5e827ca420bbdbabb1643e2179dc95c9e0b7.1710849638.git.geert@linux-m68k.org
+Here is the summary with links:
+  - [net-next,v2,1/3] selftests: net: report SO_RCV test failures to the runner
+    https://git.kernel.org/netdev/net-next/c/f7bf67e60111
+  - [net-next,v2,2/3] selftests: net: enable receive metadata independently of its value
+    https://git.kernel.org/netdev/net-next/c/1eaa40156889
+  - [net-next,v2,3/3] selftests: net: cover zero receive mark and priority
+    https://git.kernel.org/netdev/net-next/c/c73c7be6cf0c
 
-The patch was prepared with Gemini and revised with Codex assistance
-(Assisted-by: gpt 5).
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-Built scsi_lib.o on x86-64 with GCC 11.4 and W=1, with KUNIT=m and
-SCSI_LIB_KUNIT_TEST=m. With SCSI=m the suite was absent before and
-present after the change. With SCSI=y it remained excluded after the
-change. The suite was not executed.
-
- drivers/scsi/scsi_lib.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/scsi/scsi_lib.c b/drivers/scsi/scsi_lib.c
-index ab39514cc0c6bd485e424f103619c692e710ca7b..948918803831907488f0ccf68b741f4b2f902f0a 100644
---- a/drivers/scsi/scsi_lib.c
-+++ b/drivers/scsi/scsi_lib.c
-@@ -3611,6 +3611,6 @@ void scsi_set_sense(struct scsi_cmnd *scmd, int desc, u8 key, u16 code)
- }
- EXPORT_SYMBOL_GPL(scsi_set_sense);
- 
--#ifdef CONFIG_SCSI_LIB_KUNIT_TEST
-+#if IS_REACHABLE(CONFIG_SCSI_LIB_KUNIT_TEST)
- #include "scsi_lib_test.c"
- #endif
-
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
