@@ -1,85 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796362993;
-	b=lsjKvzva/7dXDy7s8GepWooDLJrekif+3hMat0tXUWTOVfco949R8D7GZz49sJ/9iBmC
-	 pwjIzFhyFQmU4Q0Tee1Po8tFKl/BPDRsESrQn3k/k5KovoA3aX2Fa884RhFCgn681RF9f
-	 Uw9JoaibVjpXRmiGAjmg39212SVghZleTGp2lyM0doDGd4UULHFLgS/dEw2mA/WumuBpC
-	 iqIaomtyUAENBr/umNAobX4q8Yei1RtnG+oFJj5RbeexrzwTqhsPB7sZPxlkuumjqgub7
-	 gZI6kNOEW62ykNcgsyYQncFsUfDlYjjvFAAoVT2O+FRsGmVjPQU0T+whU3dtrGcBb9Q==
+	t=1796364299;
+	b=DeUgcykD6UQLJDOwZnS982iQjhH0K9Qi+QjHlrWEvmoFlzDAWkqtdksVTuYiopHj/T9A
+	 YPBwnYf5LHK4X9lztKFO9Br/6MCmUHQzt26+ct371b2P23qGrjZ1+JhOu6R8hXA1+cqRr
+	 asgu5yScI4VgUzldKZ+0tl8A+45kltktRaXtfDH2RbiXNbg1NbyJ8BMKZWpho8I9kFlQw
+	 KIY5AwB9HqLxwkvLspEriXRjQdJQ7VYHn5xqfkQzKDpSAvzJG5xewrJ5w9uepbXkx/NHZ
+	 hl2aHwN5KR2RxM9V/+7r4RxgeWI6tX28COlQntHiPGUhbDfjtXggWjV7PyEqDwqNyUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796362993;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
-	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
-	bh=ig77tza6VKRYLTsiLpG0mZ7yjPkNF2KcelXMr20yL0U=;
-	b=Zg1TlwYJmCytAymzLk5f7p5Jt73d3qwlEJIyOIYf5rS2biJDR/mDL3/pKHbnWgY6yI+Y
-	 5P5ZltFFxDFdYnwS+OiVhiOFLg4kUpl0bmvVjxY4ivvpOBCPQgcdlY0OYzmxdhualOdHs
-	 mRovNndgUpe63r5MyzjOBBMv0o/+aE62PUOGn+0MI6KXyxFt7koNQ2Ty5H7JIIJ7KalFw
-	 RMpBC2gXat/msu/2OL7tPm46PLW10snPOstGztqGb2jZOfrifAneLKwmfznteOwBoFYbV
-	 +ps6LIu/iu3nk7nRioRYi4jfM9rDZPLmD/eFEZhkQLUvVM3JnB6azXNrwbQMpUHTWEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364299;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=JtCoZmC8j/xhfLFgEGGH1BZ2wf0CsVTSFKzjXJhBdJU=;
+	b=PvdxRteVfqUzDTVr37SOfNsYqTkqyQpvZINTomzY44HCvUfGD1x4N9SLG0rt8CizrodU
+	 kaUp+v5LUe8S9ofuJ41duBvC6Rl+VoRNKPxS69nekLdZrl3QbzJjvy9lim2PSc4u0o9VH
+	 EvJaTT/d68R3cB9P6jKfq3CTUzv5i0ONrSf+Wj2XieizQl9YRcJoUiWxSN1GaovwpGHp+
+	 RrBmbeiFIuKIu+GHcjzwb1AcgR74vtTThw1ceBADW1AGCLgA/6iVvQ9rJlaWu+2gFIQfS
+	 +Gj+V1sGdhjtsPjD4saAe0BfVgAId2vOwtO2uD2w31R0Tdx30OeP7p8Hd3y7t4sYjuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z4OYOiV8;
-	arc=none smtp.remote-ip=74.125.227.130
-Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u2PKh3Gr;
+	arc=none smtp.remote-ip=91.218.175.149
+Received: from mta0.migadu.com (out-149.mta0.migadu.com [91.218.175.149])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA8F606A32C
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 05:43:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EA8F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A7B606A32F
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 06:04:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73A7B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z4OYOiV8
-Received: by mail-pj2-f2.google.com with SMTP id d9443c01a7336-2efc8c9ba9fso2694865ad.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 03 Dec 2026 21:43:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796362993; x=1796967793; darn=vger.kernel.org;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ig77tza6VKRYLTsiLpG0mZ7yjPkNF2KcelXMr20yL0U=;
-        b=z4OYOiV8gLnxIgJ5blyXTcbramagEZS7N+PHW3jr6os9ghenw0LCkPOWNd56YGJfZ3
-         bPi/nWe32liw/8nC3JPV47PNZBu/AixgMsAlPKWwXosMW7EvfHuuqhzSqkST9v1qp+1r
-         hya0WerDHcHoTaipwKsq1yu39BNkBcHhlaoq5FsIzKZ7pDZxQYGOMai3MByqd361N3II
-         /SNVtAZsVFyIsWcPQctqvW0M6lD9NMwJTzEKdBdIOCJ92ER1OwT1cBPHnuw24t28VI6B
-         v1QotEJR22+82atGx0KeAvLMzSLAjdxm/gzopcbJaeU/SKWVfPJuz8fdAkJJ1g0tdAL/
-         5BdQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796362993; x=1796967793;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ig77tza6VKRYLTsiLpG0mZ7yjPkNF2KcelXMr20yL0U=;
-        b=ZUiO7oCWeWrkMQx61TswCuYrKQTjUJFdJURuVx2L1UItacnCxqwtxXvsyEKf1XNGiu
-         uIknIyN9AN2mOyqxiYUWPhcCsd0j2hjOW6N1/LJ4UWUl9JvmRH47YQ3MKMm0xKNCpPwg
-         5S5oKxkWxFNicYW1L056z81O0RpDcItMDReF+jrYWLNJvXeCG4Ymh9tDCXpYV8UnQKMV
-         MtyMSh14Gv1vCIq7F/vZoCKvZYBqxaxS2239oTBnK26eUULyL+Q85fMSWIDcfdJ9iumv
-         6kSE1l/+pArvgaTjlPYgHM6TpCkcd20Oddd+5XMU1OTUx2JRxBpPWMZTyFmqHGve/hBa
-         KtPQ==
-X-Forwarded-Encrypted: i=1; AL+hErHLVAfozBhtIwDuAc2Ub6XH/OvlpChgkFC6MqCLWMUpM7mvs4ABTrQMsMDCxaJud7Gft6v4rsh6IDA/HXC5o38=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/1RNH4gAwqEWfQs5euXQD8jRGHv5QBjkBKNGNcDMinI5Dy60qo
-	ZHV4xCVrUR3zY/6P6hXE7LEPtXxeIl/PST6R676/W3KD6ADsmHzMTzAC
-X-Gm-Gg: AZFdTZcanHD6Hqz14bmkip6Fi7qLy0f582HUPT5iU8sj7sSPAkV13HvZ5vXNz31h4p+
-	WLOcIS6EJ01AUc/FvVxx8TeV0SgJAzD6UzmzBqFA41yaVblWpEYX7naWRpOkAHTEifcw5VSsFMb
-	7GC7g92eiPCdgdT4B97AosocmiZcV7CKiLhVit2B/SQKOatLDbSLmLy8XyPyH7bumdfDx+dXaVi
-	iP0ge+NhaSVJdAnAQwt9vxu6xHqdSQ5u/+BTC62C39iWmf18NLisuv9+VJ9ZSeYOXZwYwbhYWTP
-	l8gs0DkYXXYBLVBbAqg2qzJQyfQ7aBeUPHjwgubvkfK/xE1zd7FD7TQaM4anZUuVId6QfmbPwgj
-	y4OaeWDnyWNsr7tVnd8cFb33+M9Obf59WQjJYXhAy2ZUrxREPwjVjBJY5seI4OIjpicsoCj6p2j
-	rduhtV1nfv+MK55iv3hwc1fX6fBby8idx0Qjz0enaFdKcEN7roBUUwgTwRZ2YbbZ6ENrdBNBj/K
-	0DUESNYqOD8WTTqtjdEJOzfwKL0Wp5OdqQswLVprhUuKsHeyyzDfxyEZXAiVAb9T89PDVQR+fY0
-	MhcqhkSaNn8zCF4ZOA5dHwXvfhWUKts1+p7Z+KhEvfllw3P9Kakl8IS5DyWRvdfbkVchpLzZ0bK
-	BY+5UbQhiSK1yyEgolfTquym6RMGI9NMUD1BQd25OCkgLc2yF8ZDHSNcHEGNtxw==
-X-Received: by 2002:a17:903:b0d:b0:2ef:cf88:25e1 with SMTP id d9443c01a7336-2f1ba009a06mr8407375ad.5.1796362992549;
-        Thu, 03 Dec 2026 21:43:12 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78fac23sm5103865ad.18.2026.12.03.21.43.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 21:43:12 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u2PKh3Gr
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=CMXgoKqhlpdZnJPwOlhpMDvnI5eRYt01MYWt1a3cMA4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796364296; v=1; x=1796969096;
+ b=u2PKh3GrG5rQZ3qz22rHOPk17eW9D2We9EuFnCg7x2FyPW7SCObcEAjV5ZzzAHMlMfxXuW6I
+ ue8VJts/mOC2hbhn4MZ+twD8yxFWjG9jZ9v9gTeCTr4K2/fUHhKdGfBUDK8D3hRDPl5qJKvvWbG
+ tOXogtRgKW1Lsttm/WOJaUx8=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1ee98b970c043b50;
+	Fri, 04 Dec 2026 06:04:55 +0000
+X-Mizu-Trace-ID: 1ee98b970c043b50
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8b01fed6-7b6b-42fc-af9e-8f49cc5c5ea0@linux.dev>
+Date: Fri, 4 Dec 2026 14:04:44 +0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -89,39 +58,50 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 1/4] bpf: Add log support for perf link_create
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
+Cc: Daniel Borkmann <daniel@iogearbox.net>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>,
+ James Clark <james.clark@linaro.org>, KP Singh <kpsingh@kernel.org>,
+ Matt Bobrowski <matt@bobrowski.net>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261202153739.57959-1-leon.hwang@linux.dev>
+ <20261202153739.57959-2-leon.hwang@linux.dev>
+ <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com>
+ <ff1ab41f-f6ec-49bb-90a1-5cfb9277f52b@linux.dev>
+ <DNBNDSJSGYHX.1AHY82UXTEESJ@gmail.com>
+Content-Language: en-US
+From: Leon Hwang <leon.hwang@linux.dev>
+In-Reply-To: <DNBNDSJSGYHX.1AHY82UXTEESJ@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 0/3] kunit: add attribute API tests and fix two
- filtering bugs
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Fri, 04 Dec 2026 16:39:27 +1100
-Message-Id: <179636276775.139641.10306192429857607295.b4-reply@b4>
-To: Miao Tianzhong <3514767322@qq.com>
-Cc: brendan.higgins@linux.dev, david@davidgow.net, 
- kunit-dev@googlegroups.com, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, raemoar63@gmail.com
-In-Reply-To: <tencent_D32781991C87D53E3D2DEED9C25AFE752509@qq.com>
-References: <tencent_D32781991C87D53E3D2DEED9C25AFE752509@qq.com>
-X-Mailer: b4 0.16.0
 
-Hi Tianzhong,
+On 4/12/26 12:02, Alexei Starovoitov wrote:
+> On Wed, Dec 02, 2026 at 10:20 PM Leon Hwang <leon.hwang@linux.dev> wrote:
+>> Perf has no equivalent of netlink extack. I'd like to pass a 'const char
+>> **errmsg' to the perf attach helper, so it can return a static error
+>> msg. On failure, BPF_LINK_CREATE can write the msg to the log buffer if
+>> errmsg was set.
+> 
+> It won't help.
 
-On Fri, 04 Dec 2026 10:57:19 +0800 Miao Tianzhong wrote:
-
-> This is my first series for KUnit and I am still new to the kernel
-> community, so I would really appreciate any feedback on the approach, on
-> how the series is split, or on the way the tests are written.
-
-Welcome! I left some comments on the patches.
-
-One more thing, the patches are not threaded under this cover letter. QQ
-Mail replaced the Message-ID, so their In-Reply-To points to an ID that
-never reached the list. Sending v2 with the b4 web endpoint should avoid
-that:
-
-https://b4.docs.kernel.org/en/latest/contributor/send.html
-
-No worries about it though, and looking forward to more patches from you :)
+Okay, let me drop the change in kernel/events/core.c.
 
 Thanks,
-Aveline Noir
+Leon
+
