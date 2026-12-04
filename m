@@ -1,54 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.237
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375201;
-	b=yDqmd1Fb3/Hfl05GL7pejFqZI2+ZKh5u9VnViioOOD+NVAEyNqh89jNOumVJnPxQYxse
-	 ae4wrV+vnWTrz7OxM5kHc4BLftwr59zmeQmmG+rUns8IaZtAgpdreQdMQ5VDGCEN6Wv6D
-	 CuXd1w3WVvdkKkz7eB4Cxco5H+ccQ3mV9h7BOFQ9AmJf5mLENP/df0oUbgfRR2lVn8Yj5
-	 lCbuu0crtIdqePPCyQkueC0tcMuE/E5VhASbxlGCrm1Tmai7BuIlwPS2RxQwhrvAnjmsu
-	 sBP1QXf1ZGJf95zUtOaZyIfvjxVWP3SV/GFb5yZZxPSij8K0Oj/MOSY23F72q2n8D9A==
+	t=1796375370;
+	b=LgovDdHRSVGvj9SUyiIRgtr2QbPZZ54Or3466WmIXr/GPmjW+fRv6frA95bX5Sw88OaG
+	 EfAKJ9tSvbST932HUsqg8b10j83Tb3Q1WsT4z6C5G9DzkxzQvGxrTif4EcPLQxRnCQ77C
+	 6GzvIVtUwxodqCLJGSrvH1XIcAACjyo4TPj+sVIetIkoedwGjGgQHI6mfaJGV04uT3SD6
+	 oK3lMA8+UbYWwK31WaGDbrOiVUy3WTNefJx8bHtSSur6NylBeNuA/Qo3Kr7zQ0vDmk0Pc
+	 aFpvVzzleRU4h7760QKVtgKFyM4mcL4O1ioqQIa9daLfMdQfIru0jvs6fU5UWbRfAlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375201;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=W/iV7RUyjYYkt4mdEHzsnVymUSa9C+nnGiV1XtUNs6s=;
-	b=z7dkWo1CZTmQHg4p9CXG6CMNnNUGsMqVuYJtABa2KlII0vVWE2GC2WG59YFtQFwjXYdi
-	 JC5forQA28ds/6s6d0K79TM/yONcjYSNHBnzC6kl8NuDsBieoEDf5mNTPdkb7RN7IR6sb
-	 +uOpYAkNIL+XSgZa3xFvufl1I691GpwfJ0lKHAEO9Z7ppCthT9NiQtGuY/ANqTDzBHX8b
-	 5K2RV0z+bC3DMiiRUdUKgY8MK8zafQBLeEDt1RjXja3FGwxZVn7xFkhh+hNQ33cuMRhMZ
-	 KF8h4FT6pO9J6JLkzT04NvLxQxieNoEtedP8fga+hpFGnWlDx7OX7uvfOQrNvz9CMhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375370;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Dqf3TZ9MTZmDfVeH0LaZfe00JbwVICL7gv+2YdLjrv8=;
+	b=fypRsvTZBvDfYdAF6N9F2t1E/0d6GD7cHyv6zVaOCVgvSHNZYR5ctRM+0yI7XZL698A3
+	 tfSfzjHCE0d9cfNo9bns5dxizEXb79FVDTfH6AOK1hBDTjbwVkjioBUvLLfIZcxKshOgT
+	 80wCBDI/jJh1skQXh2RW5clXsu+xcytoPF5+Kcnz0GLF1NtixjSy/HAR5cl7CrS0dXOj9
+	 rfD3TcNkOh0G2THzwRb8GA84yFO6n7ivJQsLDUwxBjRUx8AJTZgj8STud15iMDsRPAL0s
+	 dYnT9eepk1yOStzfr/pBGuUwBgZSbFAwPc8e+8mcQr4amtHXlmjrGy/wtewYxyfRHIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LhAxnO48;
-	arc=none smtp.remote-ip=95.215.58.237
-Received: from mta1.migadu.com (out-237.mta1.migadu.com [95.215.58.237])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC5AB606A32D
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 09:06:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC5AB606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="t7O/pS5i";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28A15606A32C;
+	Fri,  4 Dec 2026 09:09:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28A15606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LhAxnO48
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=8nIVvTmIuPwn/13gB60j01zS9oA6G2FB/pVEJCO6Yes=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796375199; v=1; x=1796979999;
- b=LhAxnO48891whTTSOyVXFST810FtlD5lk0meDYgVt3Vs+nM+NHeqd0nQ40uX0PpW/LEuIw09
- 4tDtzhFD+Kc0ZOgNpHDoj6eAV+bkWtucGblxx5y2RyQg3AgMw/vpb0PETItpFs6TFT8Lzey1WH0
- kfIp0NQgC8E5oBI2C5WYSmCg=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c3612290d3ef0d98;
-	Fri, 04 Dec 2026 09:06:38 +0000
-X-Mizu-Trace-ID: c3612290d3ef0d98
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f9e1fa44-f925-4040-85c4-1b69ba832714@linux.dev>
-Date: Fri, 4 Dec 2026 17:06:34 +0800
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t7O/pS5i
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7A8BA14BF;
+	Fri,  4 Dec 2026 01:09:26 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 9B4603F632;
+	Fri,  4 Dec 2026 01:09:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796375369; bh=VHHa3b8JfR9bou5aBWqoOGruS1FpiCmn352lEMjc928=;
+	h=From:To:Cc:Subject:Date:From;
+	b=t7O/pS5iiZ3hQ0+WarESXXT1xaYggWLuaoXjXfLwc6eTP9USGlUdEO7vtU7e2C4jr
+	 Cryp7sNdhzN/oXfLTxakUjJnXij8Gi4V7tCc++5ZJKyorZIhPL7zS3fdoJUXlb6YX3
+	 3bHc0bjYkjhJ6VzPobCGMiUov5F6hTl7y9mrpHRQ=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Jia He <justin.he@arm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Dan Carpenter <dan@pereq.eu>,
+	Yao Yuan <yaoyuan@linux.alibaba.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v2 0/2] KVM: arm64: Don't load hardware vCPU state before first run
+Date: Fri,  4 Dec 2026 09:09:12 +0000
+Message-Id: <20261204090914.459990-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -58,122 +78,54 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: cui.tao@linux.dev, cgroups@vger.kernel.org, linux-block@vger.kernel.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, andrii@kernel.org,
- eddyz87@gmail.com, daniel@iogearbox.net, linux-kselftest@vger.kernel.org,
- cuitao@kylinos.cn, ameryhung@gmail.com
-Subject: Re: [PATCH v15 0/4] blk-iocost: BPF struct_ops cost model
-To: tj@kernel.org, josef@toxicopanda.com, axboe@kernel.dk, ast@kernel.org,
- alexei.starovoitov@gmail.com
-References: <20261203150338.2625598-1-cui.tao@linux.dev>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <20261203150338.2625598-1-cui.tao@linux.dev>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS call vcpu_load() before
+the first KVM_RUN, while arm64 only finalises VM and vCPU state on the
+first KVM_RUN. On NV, this lets userspace queue KVM_REQ_MAP_L1_VNCR_EL2
+without a vncr_tlb and dereference NULL in kvm_map_l1_vncr() on the
+first KVM_RUN. With 5651590be08a ("KVM: arm64: Load the vcpu in
+KVM_SET_VCPU_EVENTS"), an all-zero KVM_SET_VCPU_EVENTS before the first
+KVM_RUN is enough, even with pre-faulting disabled.
 
+Patch 1 skips the arch vcpu_load()/vcpu_put() callbacks until the vCPU
+has run once, and switches VHE enter_vmid_context() to
+__hyp_running_vcpu. Patch 2 extends nv_pre_fault_memory_test.
 
-在 2026/12/3 23:03, Tao Cui 写道:
-> From: Tao Cui <cuitao@kylinos.cn>
-> 
-> This series lets a BPF program take over the cost model of one
-> device. The BPF model provides calc_cost() for charged IOs plus two
-> transfer coefficients for the completion-time sizing, io.cost.model
-> selects between the attached model and the builtin one, and enabling
-> and disabling the controller stays with io.cost.qos.
-> 
-> The builtin model is a linear formula derived from a handful of device
-> parameters, and the right formula is device specific. A BPF model can
-> be adapted to the device and updated without rebuilding the kernel.
-> 
-> The series is based on next-20261201.
-> 
-> Changes since v14:
->  - p1: put the three BPF fields under CONFIG_BLK_CGROUP_IOCOST_BPF
->    with stub helpers, and pass IOCOST_CALC_* flags into
->    calc_vtime_cost() instead of a bool (review from tj)
->  - p1: iocost_model_ops gains a name[] member; io.cost.model prints
->    "model=bpf name=<name>" and the docs cover the new key (review
->    from tj)
->  - p1: rework the attach/detach lifecycle: .reg() keeps the bdev
->    reference and stores the ops pointer in a private member,
->    .unreg() reaches the queue through it and drops the reference,
->    and ioc_rqos_exit() queues a work item running the usual
->    .unreg(); a NULL-link attach is rejected with -EOPNOTSUPP
->    (review from tj)
->  - p1: switching the cost model resets the per-iocg vtime state
->    accumulated under the old pricing: debts, delays and waiters are
->    dropped and vtime snaps to the activation target. An RCU grace
->    period before the reset ensures every bio priced by the outgoing
->    model is accounted for; the accounting also resets on attach and
->    on device removal, and the model write resets before freezing
->    the queue so it cannot stall behind the waiters it releases
->    (review from tj)
->  - p1: clamp a bio's completion-time payoff to vtime so that stale
->    costs from bios still in flight across a switch cannot push
->    done_vtime past vtime
->  - p2: drop the field documentation block that v14 added to the
->    iocost_ioc_tick tracepoint and return it to its v13 form (report
->    from bpf-ci)
->  - p3: mount cgroup2 in a private mount namespace, return negative
->    error codes from open_nullb_dev(), and preserve the working
->    directory across the setns() unwind (reports from sashiko and
->    bpf-ci)
->  - p3: add the upper-bound validate case, snapshot the stream
->    counters per phase so the assertions cover that phase alone, and
->    probe the tracepoint via kallsyms instead of tracefs
->  - p4: the coefficient readback under a BPF model shows only
->    "model=bpf" plus the model name, and the io.cost.model key table
->    lists name=
-> 
-> The p1 lifecycle rework and the model-switch reset change the
-> reference semantics Alexei's ack covered (the bdev handoff, the
-> workfn eject, the new iocost_model_ops members and the NULL-link
-> rejection); a re-review would be appreciated.
-> 
-Hmm，v15 turned out to be the worst posting of this series，three
-high-severity bugs in the lifecycle I had just reworked, one of them a
-recurrence of a defect already reported on RFC v7, and none of it
-caught before posting.  Sorry for the noise, and v16 will address all of the reported problems.
+KVM_SET_VCPU_EVENTS before the first run still evaluates injection
+against unfinalised state; that is left for a separate change.
 
-Thanks，
-Tao
+Tested on a Neoverse-N2 host (with lockdep enabled):
+- With pre-faulting disabled, an all-zero KVM_SET_VCPU_EVENTS before
+  the first KVM_RUN reproduces the NULL vncr_tlb dereference.
+- With this series applied, neither KVM_PRE_FAULT_MEMORY nor
+  KVM_SET_VCPU_EVENTS triggers the oops (10 runs each), and
+  nv_pre_fault_memory_test passes.
 
-> Tested on next-20261201 (two qemu x86_64 VMs, rotational device):
-> the builtin model collapses two sequential 4K readers to ~2 MB/s,
-> switching to the attached BPF model completes the io.cost.model
-> write in 0.02s and recovers immediately, and switching back
-> collapses again; an overnight tidal run of 37 load cycles over 9.6h
-> completed 13M+ transactions with all 37 model switches in
-> 0.01-0.03s and nothing in dmesg. The selftests pass (3 tests,
-> 0 skipped). The final tree also rebuilds cleanly from the four
-> patches applied to a fresh next-20261201 tree, kernel and selftests
-> alike.
-> 
-> Link: https://lore.kernel.org/r/20261118131029.797007-1-cui.tao@linux.dev # v14
-> 
-> Tao Cui (4):
->   blk-iocost: add BPF struct_ops cost model support
->   blk-iocost: add iocost_ioc_tick tracepoint for per-period device
->     summary
->   selftests/bpf: add iocost cost model test
->   docs: cgroup-v2: document the iocost BPF cost model attachment
-> 
->  Documentation/admin-guide/cgroup-v2.rst       |  56 +-
->  MAINTAINERS                                   |   1 +
->  block/Kconfig                                 |   4 +
->  block/blk-iocost.c                            | 705 ++++++++++++++-
->  include/trace/events/iocost.h                 |  43 +
->  tools/testing/selftests/bpf/config            |   2 +
->  .../selftests/bpf/prog_tests/iocost_model.c   | 1021 +++++++++++++++
->  .../selftests/bpf/progs/iocost_model.c        | 189 +++
->  tools/testing/selftests/bpf/progs/iocost_ms.c | 206 +++
->  9 files changed, 2192 insertions(+), 35 deletions(-)
->  create mode 100644 tools/testing/selftests/bpf/prog_tests/iocost_model.c
->  create mode 100644 tools/testing/selftests/bpf/progs/iocost_model.c
->  create mode 100644 tools/testing/selftests/bpf/progs/iocost_ms.c
-> 
-> --
-> 2.53.0
+Based on kvmarm/fixes (kvmarm-fixes-7.4-3).
+
+Changes since v1:
+- Rebased on kvmarm/fixes.
+- Patch 1: cover KVM_SET_VCPU_EVENTS as well.
+- Patch 1: keep the VHE enter_vmid_context() change and explain the
+  MMU notifier/reclaim case (Marc, Lorenzo).
+- Patch 1: drop the vgic_maintenance_handler() change (Marc, Lorenzo).
+- Patch 1: tighten commit message and move test notes to cover letter.
+- Drop v1 patch 2 (Marc).
+- Patch 2: list the test cases in the commit message, fix two comments
+  and a message (Yao Yuan).
+
+v1: https://lore.kernel.org/r/20261123150917.2679600-1-justin.he@arm.com
+
+Jia He (2):
+  KVM: arm64: Don't load hardware vCPU state before first run
+  KVM: selftests: arm64: Test KVM_PRE_FAULT_MEMORY before first KVM_RUN
+
+ arch/arm64/kvm/arm.c                          |  17 +-
+ arch/arm64/kvm/hyp/vhe/tlb.c                  |   3 +-
+ .../kvm/arm64/nv_pre_fault_memory_test.c      | 338 ++++++++++++++++--
+ 3 files changed, 318 insertions(+), 40 deletions(-)
+
+-- 
+2.34.1
 
