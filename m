@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796425833;
-	b=iGSTfoRiYwlmmDDSdss3ScaonRQyy7WK6F+d322pp3DzcUF20/8xMqKET7iZbUqOJkgD
-	 QrfCgzrzN70SsGMgJn6eJZeBt/6hGrfR/DiSxkHoB7USZPYnxlMWLt37gjtxHaIwoZ5Eu
-	 m2prVFxEiWExQ92GuheEe4go1/o4KwAKh0BlHMPQtU2ChJxCmsxX0Fp8Syu5WLpMZjdqN
-	 FWDIsxRmQ4s6wamS2kVa1vZGpgQAgUOskeWsTQZ0TUZsR3G24XkJJilVwc9r0wEFHXpmu
-	 YPvAXjXIijKlCI4AQkmtKB5Uy+i4wQjx5Tn85/ozt2TIwX1EiZEQo7Hc4KIbcWpXy3g==
+	t=1796425834;
+	b=A+J5sdyJARanno3y9xz5Nevs8iOxcRpzt4ipgaL5B+e589FPcRGVdCR/3CWjnsSAWDCv
+	 SftejF5bTyq7gKjYvpu8lnbXfMDzmghos3AGo89j+yZU0R26hN4N6oO0JoyeOE4dvScnO
+	 QitcE8wR94PNVjV5EXd+XQGFT0lKxihVjz0XxmtPqbvgNStPyuPOqosbiYdLYU3zPW+d8
+	 SbjBzh76owYrAGfvQtDelXHxDrbZ/OinXNV5UCg0Qnu+VQBL6gmFlaT5vUWaIEObtM+Iz
+	 jortllShy+xzr3NNo8RNkxQA+3sOwTwsmyj5+oHBK+56/GlaEaNBtB3+LOHA6QsaVfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796425833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425834;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=RzmZPPyu4z3dsCWdUOO45/WFPtIqiUIzd5Ng0IyoQPc=;
-	b=eouxMGQknpt2ICF3U4irEB9dPlDnsypmKY/Ot0Bp7Bm5fuTMe+WmBDaTkJ0PZgkdaK/E
-	 zqRkx/MLJS87nGX1dtlRV1KB4AwydqQbIxpA72xTuXYCD+9D7JqufbUhE079CeBbntAqo
-	 ulbPDKh2rtTJtzkFWz8SZ0HRDDEyPzg+a+GrMwFp75gO8xXmiGOOKmZubYdQHUWi4yTn7
-	 QzmfjkPGByvvdwaRhuQvhr8kdzzzsdEloNjejiGc8+4w1ZCmDp6rkW4sAWUB73vyvLZUr
-	 4XPsli6D87ZAO/KldhDsNa9mTCzjLnOP4l1rYtfMq3joUcQVuuF7NohsnSqm2wNKyZA==
+	bh=JZfj855Kby4v9Kvv8frLY7Cm/Wi8yBXY6c5yGYaT1RU=;
+	b=FByQXEZO7/50Ftx1T+jW3WmUpgq0FbEd3zsAcp1ynbhrRl2zPSxXaAh+N6w+rFkY3h9f
+	 Q4uebutJqKm2215Uh3b1DHcQtuXgLW345NmSv8Q2/DGp334oZMjgLQedpHj3PDaUpf4r0
+	 aVMMUPA0E0o4tbCldYlxotuqkMjFHkABiCq/uQj3SRl4t5oGpyayJL9KkPgMu4ez9dp+o
+	 PNh/07S6CPrIatgHpmChJQa8TwdImKdeG6gqD1CbE2anIAmsKohW4z/V0o7v3YFXBTkZG
+	 sU/o+MiA3xO63KKXz7vR+l6XSQCOsutZRJUhQl9sIAmTtdP0ITx5LCfasHciJzc0zEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LZPnjWOj;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="p/dFKp4w";
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F19B5606A333
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 23:10:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F19B5606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24675606A685
+	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 23:10:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24675606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LZPnjWOj
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-30bcb065bfdso2046947eec.0
-        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 15:10:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p/dFKp4w
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-30bcb065bfdso2046975eec.0
+        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 15:10:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796425832; x=1797030632; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796425833; x=1797030633; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RzmZPPyu4z3dsCWdUOO45/WFPtIqiUIzd5Ng0IyoQPc=;
-        b=LZPnjWOjT5DjGr2GgvFPa7Ul/MLT2VZ8IQFuTN1b5WD2oF0+SsWN42WoCCuYHhlN9b
-         vy++Xnfanejvrj9Ip5qAt9VEY+Nb3jogQBfTbP5aJhEvCYB1Ug5n9Tqp+811K4gowVuU
-         quVItUvs6l6R6KgilJDQ/RCjx+oECVyQpLFV+pUqP4J5NoBYGk8bi+f4RNjvyAvQTMc1
-         EJ87tTxOo6LSdMSzhCFviR5v3+34+Cg7IkWa4D9WtWVNkM6cUmg6pYAKCvpr9YXVA5lR
-         ImZDp+evt0+nzNsSfnhBO2hijjD5yU1kY379wtCnRwFeOjxo4Rn3aFm5RW1ryF0y9ofN
-         ulbg==
+        bh=JZfj855Kby4v9Kvv8frLY7Cm/Wi8yBXY6c5yGYaT1RU=;
+        b=p/dFKp4wttVyQo2V3vCjjoVf+srLVT9YAx1emuHqn9JPzGAhQbCQuBGiPUlv0Sd9pn
+         CB07r20gIttlged8p4uiEAS/ktto3wxtHry05Feaw0A+mKe9NC9uF7Jtv90SZLOXRiF+
+         3lVVRt2jS4rOy6S0sV3HXv7ZMVuob8VmKs43x2a1WQwAHqCTMRRd6nk+ImumYk//tFBw
+         otzWS4wM2YCUFNOz446MkvI7nRhtkSFzuWXEgcYgIQL9wq42Cpc9NzAsRvbSuFNCor/O
+         RMgUwWeU90+7lPMqZBvSgNDpEPnOXeXcq3gu9tR9JYV50MFIVWv02xBg8lQJtGW43WN0
+         WIHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796425832; x=1797030632;
+        d=1e100.net; s=20260707; t=1796425833; x=1797030633;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RzmZPPyu4z3dsCWdUOO45/WFPtIqiUIzd5Ng0IyoQPc=;
-        b=o7zTcuL2lcJCmt4oMytjG7XXVYBLdvghDTPsyrQDnbnYcqyQjGoeoKD3DMuYOwGsmn
-         WLiH5U1IxOSgfP5JMhLTF+ekqabvSuzPDkTWH3NM4vb6wgmymSTQIeGAtl9zmQi7t/nn
-         kpsYfk52pTc2vn3jbhQpK8ezWzgirjC2KQVzczlnwQzeOVjR2FLZkZx+1jd7UFe7uzNZ
-         uUeOMbOaOvAp8goiaf7p2duGFHTfozSZwoBlNN/e65wA4euKUEMkI+OE1scIU2FG0mnH
-         pix5WCBAu171X1Z4TBxJkpWcvSQFzX1bdwFRcwC6FYj9i3RqFGOAPWUhOVv0/GU3wIAc
-         n2yA==
-X-Forwarded-Encrypted: i=1; AL+hErHS78CYjdTLv7vBBroQ9jqqAX03/cPSlyJ8x/KWlUROnZvBQpJbiz8dYuTcmhG0yyT5ucIjRa9e1Uwmtxtp1nw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFj8CUTAnBJfJUFdhknmGb7n0XOqiM/E5Tq/vnbekgscL1tl45T
-	J0gUjKgmOzddLDRn0E5cBbsop1kOa4YpzPuvO9IvsLV5xZKPBGOW6MYR46XAwGRWkckn/6QbFhO
-	mUGQiFtHgjAd0ybE9qLPr34Ryrw==
-X-Received: from dybnj9.prod.google.com ([2002:a05:7300:d089:b0:386:33c7:a7de])
+        bh=JZfj855Kby4v9Kvv8frLY7Cm/Wi8yBXY6c5yGYaT1RU=;
+        b=Xy15VAZwoyYT6DOEASoeqcDcZStDWVO3kMaUKYE68hq6vfmf27yroe84KkZt2YfhlX
+         l5CtEJwRd1ETgWFbK1Sv9ZqBluVskHU4O17R+1QF7JFQOigGhJMzX6Xhv2yxZLdwpKXn
+         pBDcrD7yeX3ZTgSOk0lnw56xHsX7qfTlhxuxCnOKiYHxmaTTKbhKAu6Q/Xv3CDef6tji
+         P6PCrrge/GS38ufUn2cRl8p+9li9z2fZ+z5ZZnWeb2uKann+G9BD+lnzvYf5odo1BD71
+         75kBRGh6Vwnd8/H5ZqU4GDO5fpBRjL2F80wwxOYgJ/cGYLzwXjVgdzWbthORJYsqGHKK
+         cWUA==
+X-Forwarded-Encrypted: i=1; AL+hErGyIWM722USFfgrDWLfio+3Qs8jT8WOAFNoGqTQHXAx9Hct7mcPUkd9YNuw2d6M6akSjQurIGC5OAdvrw6FniI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+fNxZFyFp89CEeR1Mcm3TdLbxy/2+IkL3YV1I+coTXb4JE08F
+	z4k18rsQVmZDnORYUghZYOWoxBnLoCOlF/DKcdoHmoFee0oJGU58Xlz9W8ajXAI+B27DIfi959b
+	uJA0BjtgbN7Q0iR8lr44garpPNA==
+X-Received: from dybih51.prod.google.com ([2002:a05:7301:30b3:b0:353:7f27:8a45])
  (user=almasrymina job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7301:1402:b0:36e:b3e6:ebe7 with SMTP id 5a478bee46e88-387521c9ec2mr3336975eec.26.1796425831904;
- Fri, 04 Dec 2026 15:10:31 -0800 (PST)
-Date: Fri,  4 Dec 2026 23:10:25 +0000
+ 2002:a05:7301:9c90:b0:376:b957:bfb with SMTP id 5a478bee46e88-3875218d7ecmr4864873eec.17.1796425832845;
+ Fri, 04 Dec 2026 15:10:32 -0800 (PST)
+Date: Fri,  4 Dec 2026 23:10:26 +0000
 In-Reply-To: <20261204231030.3815575-1-almasrymina@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261204231030.3815575-1-almasrymina@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204231030.3815575-2-almasrymina@google.com>
-Subject: [PATCH net-next v5 1/6] net: guard leased queue ops against physical
- netdev unregister
+Message-ID: <20261204231030.3815575-3-almasrymina@google.com>
+Subject: [PATCH net-next v5 2/6] net: devmem: fold net_devmem_lookup_dmabuf()
+ into net_devmem_get_binding()
 From: Mina Almasry <almasrymina@google.com>
 To: netdev@vger.kernel.org
 Cc: Mina Almasry <almasrymina@google.com>, "David S. Miller" <davem@davemloft.net>, 
@@ -94,166 +94,147 @@ Cc: Mina Almasry <almasrymina@google.com>, "David S. Miller" <davem@davemloft.ne
 	Daniel Borkmann <daniel@iogearbox.net>, David Wei <dw@davidwei.uk>, 
 	Pavel Begunkov <asml.silence@gmail.com>, Jens Axboe <axboe@kernel.dk>, 
 	Weiming Shi <bestswngs@gmail.com>, io-uring@vger.kernel.org, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>
+	Jesper Dangaard Brouer <hawk@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+	Stanislav Fomichev <sdf@fomichev.me>
 Content-Type: text/plain; charset="UTF-8"
 
-When a virtual device (e.g. netkit) leases an RX queue from a physical
-device, netdev_rx_queue_lease() holds a reference on the physical device
-until netkit's ndo_uninit() runs. During unregister_netdevice_many_notify()
-on the physical device, operations traversing the lease from the virtual
-device can race with teardown after Loop 1 marks the physical device
-NETREG_UNREGISTERING:
+net_devmem_lookup_dmabuf() has only one caller, net_devmem_get_binding(),
+which currently enters two separate RCU read-side critical sections: one
+inside net_devmem_lookup_dmabuf() to find the NET_DEVMEM_BINDING_LIVE
+entry and acquire a reference, and a second in net_devmem_get_binding()
+to verify dst_dev against binding->dev and binding->vdev.
 
-  CPU0 (unregister phys_dev)          CPU1 (leasee path)
-  --------------------------          ------------------
-  dev_close(phys_dev)
-  reg_state = NETREG_UNREGISTERING
-                                      netdev_lock(virt_dev)
-                                      netdev_lock(phys_dev)
-                                        -> binds/opens/queries dying dev
-                                        -> or reconfigs closed phys_dev
-  dev_memory_provider_uninstall(phys)
-  NETDEV_UNREGISTER(phys)
-  cascaded netkit_uninit() -> unlease
+Because the lookup and device checks are split across two RCU read-side
+critical sections, waiting for synchronize_net() after clearing
+NET_DEVMEM_BINDING_LIVE does not guarantee that in-flight
+net_devmem_get_binding() callers have finished validating the binding
+and returned.
 
-In addition, in a same-batch unregister_netdevice_many([netkit, phys_dev]),
-Loop 1 sets NETREG_UNREGISTERING on both devices and netkit's ndo_uninit()
--> netif_rxq_cleanup_unlease() can call __netif_mp_close_rxq(phys_dev)
-before phys_dev's dev_memory_provider_uninstall() runs, attempting queue
-reconfiguration on an unregistering device.
+Fold net_devmem_lookup_dmabuf() into net_devmem_get_binding() so the
+entire lookup, validation, device check, and
+net_devmem_dmabuf_binding_get() run inside a single rcu_read_lock()
+section. The binding stays alive for the duration of the RCU read-side
+critical section because net_devmem_unbind_dmabuf() calls
+synchronize_net() after clearing NET_DEVMEM_BINDING_LIVE and before
+percpu_ref_kill(). Deferring net_devmem_dmabuf_binding_get() until all
+checks pass also eliminates the error-path reference put.
 
-Add netdev_lock_if_alive() to atomically lock a net_device only if it has
-not entered unregistration, and use it in netif_mp_open_rxq(),
-netdev_queue_get_dma_dev(), and netdev_nl_bind_tx_doit() (also re-checking
-netif_device_present() under the physical device's lock).
-
-In __netif_mp_close_rxq(), when !netif_is_alive(dev) and mp_params is
-still installed, validate and clear rxq->mp_params directly without
-invoking netdev_rx_queue_reconfig(), since the device has already been
-closed.
-
-These races were identified by code inspection while adding leased-queue
-unregister support for devmem; they have not been observed in production
-or tested on real hardware. Verified with netdevsim and netkit selftests
-in nl_netdev.py and nk_qlease.py.
-
+Acked-by: Stanislav Fomichev <sdf@fomichev.me>
+Reviewed-by: Nikolay Aleksandrov <razor@blackwall.org>
 Signed-off-by: Mina Almasry <almasrymina@google.com>
 ---
-v4 -> v5:
-- Replace netif_lease_valid() with netdev_lock_if_alive() and guard
-  netdev_queue_get_dma_dev(), netif_mp_open_rxq(), and
-  netdev_nl_bind_tx_doit() (Paolo).
+ net/core/devmem.c | 38 ++++++++++++--------------------------
+ net/core/devmem.h |  6 ------
+ 2 files changed, 12 insertions(+), 32 deletions(-)
 
----
- include/net/netdev_lock.h  |  9 +++++++++
- net/core/netdev-genl.c     | 14 ++++++++++++--
- net/core/netdev_queues.c   |  3 ++-
- net/core/netdev_rx_queue.c | 19 ++++++++++++++-----
- 4 files changed, 37 insertions(+), 8 deletions(-)
-
-diff --git a/include/net/netdev_lock.h b/include/net/netdev_lock.h
-index edd8cc2e2b36e..71e6f26b0d971 100644
---- a/include/net/netdev_lock.h
-+++ b/include/net/netdev_lock.h
-@@ -12,6 +12,15 @@ static inline bool netdev_trylock(struct net_device *dev)
- 	return mutex_trylock(&dev->lock);
+diff --git a/net/core/devmem.c b/net/core/devmem.c
+index 3714364b5d9a5..f00c1d8fcc2d2 100644
+--- a/net/core/devmem.c
++++ b/net/core/devmem.c
+@@ -211,7 +211,7 @@ void net_devmem_unbind_dmabuf(struct net_devmem_dmabuf_binding *binding)
+ 	xa_clear_mark(&net_devmem_dmabuf_bindings, binding->id,
+ 		      NET_DEVMEM_BINDING_LIVE);
+ 
+-	/* Ensure no tx net_devmem_lookup_dmabuf() are in flight after the
++	/* Ensure no tx net_devmem_get_binding() are in flight after the
+ 	 * mark is cleared.
+ 	 */
+ 	synchronize_net();
+@@ -519,23 +519,6 @@ net_devmem_bind_dmabuf(struct net_device *dev, void *vdev,
+ 	return ERR_PTR(err);
  }
  
-+static inline bool __must_check netdev_lock_if_alive(struct net_device *dev)
-+{
-+	netdev_lock(dev);
-+	if (netif_is_alive(dev))
-+		return true;
-+	netdev_unlock(dev);
-+	return false;
-+}
-+
- static inline void netdev_assert_locked(const struct net_device *dev)
+-struct net_devmem_dmabuf_binding *net_devmem_lookup_dmabuf(u32 id)
+-{
+-	struct net_devmem_dmabuf_binding *binding;
+-	unsigned long xa_idx = id;
+-
+-	rcu_read_lock();
+-	binding = xa_find(&net_devmem_dmabuf_bindings, &xa_idx, id,
+-			  NET_DEVMEM_BINDING_LIVE);
+-	if (binding) {
+-		if (!net_devmem_dmabuf_binding_get(binding))
+-			binding = NULL;
+-	}
+-	rcu_read_unlock();
+-
+-	return binding;
+-}
+-
+ void net_devmem_net_iov_inc_ref(struct net_iov *niov)
  {
- 	lockdep_assert_held(&dev->lock);
-diff --git a/net/core/netdev-genl.c b/net/core/netdev-genl.c
-index d2ccb1090496d..87dac9c5e84c3 100644
---- a/net/core/netdev-genl.c
-+++ b/net/core/netdev-genl.c
-@@ -1253,8 +1253,18 @@ int netdev_nl_bind_tx_doit(struct sk_buff *skb, struct genl_info *info)
- 		goto err_unlock_netdev;
+ 	net_devmem_dmabuf_binding_get(net_devmem_iov_binding(niov));
+@@ -550,19 +533,21 @@ struct net_devmem_dmabuf_binding *net_devmem_get_binding(struct sock *sk,
+ 							 unsigned int dmabuf_id)
+ {
+ 	struct net_devmem_dmabuf_binding *binding;
++	unsigned long xa_idx = dmabuf_id;
+ 	struct net_device *dst_dev;
+ 	struct dst_entry *dst;
+-	int err = 0;
++	int err;
+ 
+-	binding = net_devmem_lookup_dmabuf(dmabuf_id);
++	rcu_read_lock();
++	binding = xa_find(&net_devmem_dmabuf_bindings, &xa_idx, dmabuf_id,
++			  NET_DEVMEM_BINDING_LIVE);
+ 	if (!binding || !binding->tx_vec ||
+ 	    !net_eq(sock_net(sk), read_pnet(&binding->net)) ||
+ 	    !uid_eq(sk_uid(sk), binding->uid)) {
+ 		err = -EINVAL;
+-		goto out_err;
++		goto out_unlock;
  	}
  
--	if (bind_dev != netdev)
--		netdev_lock(bind_dev);
-+	if (bind_dev != netdev) {
-+		if (!netdev_lock_if_alive(bind_dev)) {
-+			err = -ENODEV;
-+			NL_SET_ERR_MSG(info->extack,
-+				       "Device is being unregistered");
-+			goto err_unlock_netdev;
-+		}
-+		if (!netif_device_present(bind_dev)) {
-+			err = -ENODEV;
-+			goto err_unlock_bind_dev;
-+		}
-+	}
- 
- 	dma_dev = netdev_queue_get_dma_dev(bind_dev, 0, NETDEV_QUEUE_TYPE_TX);
- 
-diff --git a/net/core/netdev_queues.c b/net/core/netdev_queues.c
-index 27cb6397bdd4e..c796957c07f4b 100644
---- a/net/core/netdev_queues.c
-+++ b/net/core/netdev_queues.c
-@@ -50,7 +50,8 @@ struct device *netdev_queue_get_dma_dev(struct net_device *dev,
- 
- 	hw_rxq = __netif_get_rx_queue(dev, idx)->lease;
- 
--	netdev_lock(hw_rxq->dev);
-+	if (!netdev_lock_if_alive(hw_rxq->dev))
-+		return NULL;
- 	idx = get_netdev_rx_queue_index(hw_rxq);
- 	dma_dev = __netdev_queue_get_dma_dev(hw_rxq->dev, idx);
- 	netdev_unlock(hw_rxq->dev);
-diff --git a/net/core/netdev_rx_queue.c b/net/core/netdev_rx_queue.c
-index a7261fedd5e76..e3ae99210caeb 100644
---- a/net/core/netdev_rx_queue.c
-+++ b/net/core/netdev_rx_queue.c
-@@ -269,7 +269,10 @@ int netif_mp_open_rxq(struct net_device *dev, unsigned int rxq_idx,
- 		return -EOPNOTSUPP;
+-	rcu_read_lock();
+ 	dst = __sk_dst_get(sk);
+ 	/* If dst is NULL (route expired), attempt to rebuild it. */
+ 	if (unlikely(!dst)) {
+@@ -588,15 +573,16 @@ struct net_devmem_dmabuf_binding *net_devmem_get_binding(struct sock *sk,
+ 		goto out_unlock;
  	}
  
--	netdev_lock(dev);
-+	if (!netdev_lock_if_alive(dev)) {
-+		NL_SET_ERR_MSG(extack, "Device is being unregistered");
-+		return -ENODEV;
-+	}
- 	ret = __netif_mp_open_rxq(dev, rxq_idx, p, extack);
- 	netdev_unlock(dev);
- 	return ret;
-@@ -284,17 +287,23 @@ static int __netif_mp_close_rxq(struct net_device *dev, unsigned int rxq_idx,
- 
- 	rxq = __netif_get_rx_queue(dev, rxq_idx);
- 
--	/* Callers holding a netdev ref may get here after we already
--	 * went thru shutdown via dev_memory_provider_uninstall().
-+	/* Callers holding a netdev ref may get here after the device entered
-+	 * unregistration, either before or after
-+	 * dev_memory_provider_uninstall() ran. The device is already closed,
-+	 * so clear mp_params without reconfiguring the queue.
- 	 */
--	if (dev->reg_state > NETREG_REGISTERED &&
--	    !rxq->mp_params.mp_ops)
-+	if (!netif_is_alive(dev) && !rxq->mp_params.mp_ops)
- 		return 0;
- 
- 	if (WARN_ON_ONCE(rxq->mp_params.mp_ops != old_p->mp_ops ||
- 			 rxq->mp_params.mp_priv != old_p->mp_priv))
- 		return -EINVAL;
- 
-+	if (!netif_is_alive(dev)) {
-+		memset(&rxq->mp_params, 0, sizeof(rxq->mp_params));
-+		return 0;
++	if (!net_devmem_dmabuf_binding_get(binding)) {
++		err = -EINVAL;
++		goto out_unlock;
 +	}
 +
- 	netdev_queue_config(dev, rxq_idx, &qcfg[0]);
- 	memset(&rxq->mp_params, 0, sizeof(rxq->mp_params));
- 	netdev_queue_config(dev, rxq_idx, &qcfg[1]);
+ 	rcu_read_unlock();
+ 	return binding;
+ 
+ out_unlock:
+ 	rcu_read_unlock();
+-out_err:
+-	if (binding)
+-		net_devmem_dmabuf_binding_put(binding);
+-
+ 	return ERR_PTR(err);
+ }
+ 
+diff --git a/net/core/devmem.h b/net/core/devmem.h
+index c4f476947dfaa..d3a5a482d99bf 100644
+--- a/net/core/devmem.h
++++ b/net/core/devmem.h
+@@ -98,7 +98,6 @@ net_devmem_bind_dmabuf(struct net_device *dev, void *vdev,
+ 		       struct netdev_nl_sock *priv,
+ 		       const struct sock *nl_sk,
+ 		       struct netlink_ext_ack *extack);
+-struct net_devmem_dmabuf_binding *net_devmem_lookup_dmabuf(u32 id);
+ struct net_device *
+ net_devmem_lock_dev(struct net_devmem_dmabuf_binding *binding,
+ 		    netdevice_tracker *dev_tracker);
+@@ -183,11 +182,6 @@ net_devmem_bind_dmabuf(struct net_device *dev, void *vdev,
+ 	return ERR_PTR(-EOPNOTSUPP);
+ }
+ 
+-static inline struct net_devmem_dmabuf_binding *net_devmem_lookup_dmabuf(u32 id)
+-{
+-	return NULL;
+-}
+-
+ static inline struct net_device *
+ net_devmem_lock_dev(struct net_devmem_dmabuf_binding *binding,
+ 		    netdevice_tracker *dev_tracker)
 -- 
 2.56.1.915.g69d5ec7298-goog
 
