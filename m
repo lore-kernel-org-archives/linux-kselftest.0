@@ -1,95 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388167;
-	b=fBxNhSe50KEHsgDpVmoRaMlvvYUcn/hSgSjyKdfGmSlAGaDVhOnqf8kyvX0wmhF4cntU
-	 18cY0RVgN4FPHStxMttF5ykqNvwyRJpSLfwaWC+l+bj7pXrCwe1qIpXuY8wTpWg+EtSRD
-	 2/AjTcEQt0PakvFDNFUdu3xuef3yycv7IU/kgGoOwi9pMlBk1DZ4kDI5BAuGrP31tk9UR
-	 pmclhj5SZmC7sp8jv/Q7hUP5OFnXgeb76/kEsDX11JaAOh2kygniWIBgntRFXO7E2Z2y4
-	 fmWuN5TAlBksF085FPSnr+SdO7otwVA28O6AQivMHf4T01EokMpQLW945lYxVNkcJbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388167;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GsxF41E3DyGvSLkgYN9bwF9cdF4epFugC9ooHFz4uDc=;
-	b=0nAG7lbzXpSb7+4Kn1/SSQyMsQk4sTNzH8keHeJW9flpGMd+gdOc6DHSwczpBh59nFIt
-	 2TqDmMSnDRkNavREhgCy4zDFZV50zYiDSdufRSG9d+c/yOZGpWHtH5BYEvLLL13s4sEFY
-	 6B4XmqNrVeWeLJeqKyBb+OQF5nobk6Gtso0128INIAI4CFt3J2JMINY3zyJpoDtRZtEBg
-	 fxdepUc5xqwE3nKB6yiU3HV1mBGJX9lfWi7xL11IZk5riNtkojEOW837cL+iQ83+eMEep
-	 u/XBobw6Ni53Yg0SK+Z6ieg8JUKdwkf/PshZB1Vp1Es0RhFrUqIO/SmYIV0Y4HbvnwA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fV/P5E+4";
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796388346;
+	b=4yrKUkF6uuFZInUSKakdiEZVTgcC0pzqmamBF8HJR2wPkw7HiErsXxitbYpOeI1uxUHP
+	 1l0Sodp7JIMmw6DkheyeUotW4GSNiRdL0DIe6ZufLe+g3UpQW1cJ0f1+crf1BGF2M5sbU
+	 rXzNZOFJYbQKlkEIVyeu5bpVNMCg0B72L20Q8oEJg866sh7oBieK7rqZCAWtTrEnzvrWU
+	 +EjPtT7R4RIxjQtBS4tQY0MFKT4q8AwX+8KpQwKv51SpIN14aPKp3BtYqtPB4J8a/W7mC
+	 WH/6zqhzgfqF6s4Nt8Ata4Ey9FtNH+bz0YWrJ+EZg1vBBXwAw+gi1FlD819/Tk+zUzQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388346;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4KuA7uOFsaa4mwm5xl6IYQQDmWhytF+NjiiiZh4MqoA=;
+	b=gZkfd7OhLKO5VAYqjvrdT7M15bum4bjqn55gvxMnAcvtsNYMATLqdkGBRY4tx4mLdkfX
+	 vLytauEl7+QE1FOzFlbq9SXUc1IOw+PVa2im7MoSU++szMg91Un2T8/5UElXVTSY1ArI8
+	 mU9fmyjpRS6RlJ2HaXlC/tXwOMOqNzhFO2AjXqElFce6nvHRYLVlhUsBBFUgPBSLsNfie
+	 wQnAkFekG2+MgDUBCZRqVbgaruewDBLJge43rUFCYAnqmOLsFUqR+p3/v2mqZl2Qmr6kz
+	 gPMrK3F4LMmsI9YGvPNpFI85mhzc4U+S6Edm7pWhgxkwNhZvNx4r0qv3tzv7ef40pKQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=D2hcrfOn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.45
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013045.outbound.protection.outlook.com [40.93.196.45])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A851F606A330
-	for <linux-kselftest@vger.kernel.org>; Fri,  4 Dec 2026 12:42:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A851F606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77DBF606A336;
+	Fri,  4 Dec 2026 12:45:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77DBF606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fV/P5E+4
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso8760185e9.0
-        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 04:42:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796388165; x=1796992965; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GsxF41E3DyGvSLkgYN9bwF9cdF4epFugC9ooHFz4uDc=;
-        b=fV/P5E+4BG0TrXQlC63VSn+r7uM3+h1oJuUinIWJdBexh78HHKmr7y4DS8Tc+Maf7o
-         e+xOJZX4qhTY6F8EOTqyoTEgQQDVufe1evVJNM8T/iMRz6ZuaOEccdCJ37RlqIWGXae3
-         AhRjtfLmitRskFMTCOedR09AhSnK+Dy4qz123DdGB7fBKamdi+a12qqpHsQ+SnYalafW
-         sR9xYT0tX/l/ouXMDX+eztsMPjvDojHHDCCBfUqDB+lIbLsQ4/WSQPkCzK8Me4Ma5NLN
-         X2z5UYKplPdlpTJJxyie+tgHS9dLn6uHXcDuezCh1+7YiMOdiPXiu6LadSqfYr+DID76
-         WwnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796388165; x=1796992965;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GsxF41E3DyGvSLkgYN9bwF9cdF4epFugC9ooHFz4uDc=;
-        b=U2izfU+9r8Rwtq6Rll3Z/ubweLFCBM0C5NX3O5bVkJiexmaMnlVJ2jKf0989J77ldZ
-         9zA7xWnSD8wTbF9Avvs/ot3p54UTvA/giTlLFjLaVMnKik87e4Y1MdYVo6LAPQ7OJ/T+
-         LHC3ByP2Ef6CuQQ0ZjfNwobgi5kjaofAGsb1Kdd/4hs/AxxGx+AW5fG7EWelxXaM385M
-         49Gs/0f7EJEIH5PemyyL7N4dO9JIViEaBShQP95yBME/2s7pza08w6SxN+Go947fUl2T
-         VoC+V0RXUsvhYaWF0sPVZAj3t87fePhEnrwwWujmeaIHcjoO2zyF6YiBulQmABHHldp9
-         PzAQ==
-X-Forwarded-Encrypted: i=1; AL+hErHkpOWdOCm8yGQggN+3tjTFUW0K920Yralyz3lYU8CLqhWYiCCN478blVW//ob4ZXJGLfWSU8Vk1iDORMrZ0mc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9d6rdD4oaLIa1ioUVWR/jNZ2FSHpx+usAvdPttismvxPmzf5Bp
-	7Qj0nrI/qBfAgstx0dTPBWUqZIk/UfBNq1OwPg1T5mSLwiwQqslkioGl
-X-Gm-Gg: AZFdTZc+JRUvVXw3oWt1MQVq1NoTsdQ8O9L2ro3FX03814xV2TRtn2ltOUL+pEYOwP8
-	WUinQxjF2eZSDkwpTdtz5uaiupE8k0d4hwYwr7cp+bVa94iKdZCougZie8Biw7Jb4xMeHCT/bJq
-	wOJZhpYTkYj8iusqT0AcPFozMp8KTJY7hc7s/vjgipCi2Z9L3Weln+rbPEBX2HIVqdMO7dKjVBX
-	nnZUoCuHdvwygNHYRIQaOs5vTjUwf3QnrrvT5qlGnXEFsYqvHJ0MpfNdZP0Kqde/CCU3AlCKUS2
-	08m/vvpa6J/THPqa5qoCrUGeIVCyFYaPJjqctBxvpuH0KyGcsgkQMAwBxU7x4c9B5JLyGwUo7wt
-	IqwDsKnSnpcvZxQKY50KdlWvytQcAlOx81LkWftf4ZVVDG9M7n+1xTMTT/928vpFev6kyDagykm
-	aPjcSVkoWwo02/X9pzmbYuh/s9PdKkcmkqqZjBe6T5552XQmu2Pr5QquRiTjHG/WOOZmkP3XtDI
-	qbM3znbxQ2wRoLW6LSB2gdbqnCbVR18myw6GR4ZUtzrlFSlunQYofP6rgjETMMrSE5QKXvQWIyh
-	b2U4Hrbi7P2ro469OvK+HmwLXLtqd+WM3n6SDEMuA2YaHj87iapu9f6TSiNVwob6Iz8JOio=
-X-Received: by 2002:a05:600c:3e07:b0:4bb:6ac0:6dc1 with SMTP id 5b1f17b1804b1-4bbeb6eedf1mr35832535e9.2.1796388164912;
-        Fri, 04 Dec 2026 04:42:44 -0800 (PST)
-Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a2f98sm164590775e9.9.2026.12.04.04.42.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 04:42:44 -0800 (PST)
-From: Christian Sagstetter <christian.sagstetter@gmail.com>
-To: Shuah Khan <shuah@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>
-Cc: Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	linux-kselftest@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	Andrew Jones <andrew.jones@oss.qualcomm.com>
-Subject: [PATCH] selftests: riscv: Handle a missing IMA_EXT_1 in which-cpus
-Date: Fri,  4 Dec 2026 12:41:30 +0000
-Message-ID: <20261204124130.1830295-1-christian.sagstetter@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=D2hcrfOn
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=etDluHGSN4xGQOitO0XVg289PJGtE8gCsk4ydACiOyxq6XTATRBoDt0w6C4HXkWZ2PJhDExg/nZkA+23YpySxRc3fxTtlPEute52jvCTm68ZzwaXgGPczxpZHsTrEeFpfUCzfaSXf17F+VYED9omMJO7KPpgtPnQtfvt8qj2E7yQ7NVbBdEXYQtJHGD6TY7t5sSNW1UEllPISkAYBsJj/efWolyrieRf/Pmj2+xPhjtirIZjigxS3e3ziCrNgTUPkIRt5hqY7mRSoMESQ1xmZ3O3185lIJga662ODjAiO+Mwwu7J3t3HcueiX6CZ6fvrGj0KxsbCt9d+NGMvzrEsTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4KuA7uOFsaa4mwm5xl6IYQQDmWhytF+NjiiiZh4MqoA=;
+ b=Y6WfBRqykHleOPBRoaMAMhP+rQlUo+H/Edq52ipwC8IVwhYk/S+dOSzAWmShsUcirA6lhyu+UwWK6rwITcJSWHTwv+iZk/gha14ZXeWmBDOIoYYbX24Fl2Swr8MLm0FsiuzbDrjbwACzBdAsiZFfr7fgPg3QN8yIruEJrRcTVqbilfjVDzhg0oU/oz2iRnhQM8R/Kk17doX0chiTNCRhAqG+6qoBMwCCrJmTRvdjuyTGiEK5O7Rn54Hzs3deNMMWnHSzOzwA9UcxypZNNBbPHgO0IvhB4vzf8hEfcqgIPClSfcdL1Wx/d0BSZGRGStLwxdnw5vgdM3lSdcX7AJprNg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=davemloft.net smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4KuA7uOFsaa4mwm5xl6IYQQDmWhytF+NjiiiZh4MqoA=;
+ b=D2hcrfOnZooCc1wMLvy/IkxxaKJuKyu3UAKza2xRtQOaC5ow6C1E1TKcX80nTBQxeIFF5L0fQTZyNdgz6p9J72f6T6Ohu33E/3OrsfLFgECX5Dfv+G5OK2tq+/V8EaVVvsvUEVtTDpItUZ4BVhf8fz+PaPkJkooUvEtmSTPqT/bTkyPT4j2t+L5+ikwsgi9ZSvKbLVUNbBC67OdmS5mHsDWn/XQMy8o0r5soj6HVJzy07NvLLt7bhnM9dvsaYRfh78gSyA6n0AeTYgxlBzbzjGEx6AJ1cGO2mSJIsWBW40+NgQlpjS5ghlEyLJCIeZPD8nWD2hUG1pTT93zGEyKL8w==
+Received: from BN9PR03CA0986.namprd03.prod.outlook.com (2603:10b6:408:109::31)
+ by CY5PR12MB6035.namprd12.prod.outlook.com (2603:10b6:930:2d::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 12:45:38 +0000
+Received: from BN3PEPF00022BCE.namprd03.prod.outlook.com
+ (2603:10b6:408:109:cafe::1b) by BN9PR03CA0986.outlook.office365.com
+ (2603:10b6:408:109::31) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Fri, 4
+ Dec 2026 12:45:38 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ BN3PEPF00022BCE.mail.protection.outlook.com (10.167.248.165) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 12:45:37 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 04:45:22 -0800
+Received: from tuxedo.mtl.com (10.126.230.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 04:45:17 -0800
+From: Petr Machata <petrm@nvidia.com>
+To: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+	<netdev@vger.kernel.org>
+CC: Andrew Lunn <andrew+netdev@lunn.ch>, Nikolay Aleksandrov
+	<razor@blackwall.org>, <bridge@lists.linux.dev>, Ido Schimmel
+	<idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>, Andy Roulin
+	<aroulin@nvidia.com>, <mlxsw@nvidia.com>, Przemek Kitszel
+	<przemyslaw.kitszel@intel.com>, Shuah Khan <shuah@kernel.org>,
+	<linux-kselftest@vger.kernel.org>
+Subject: [PATCH net-next v3 12/13] selftests: net: lib: py: Add RtnlNeighFamily
+Date: Fri, 4 Dec 2026 13:43:55 +0100
+Message-ID: <8d16d5d46054b0d843c89a658c2b00a254712d24.1796387296.git.petrm@nvidia.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796387296.git.petrm@nvidia.com>
+References: <cover.1796387296.git.petrm@nvidia.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -100,86 +119,99 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BCE:EE_|CY5PR12MB6035:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1747cfed-1af1-4ea5-03bd-08df52047f41
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|1800799024|36860700016|376014|7416014|11063799006|6133799003|261009223027099003|3023799007|22082099003|18002099003|261026140227099003|56012099006|261021123027099003|261102130727099003|261022105027099003|261102123227099003|261028144727099003|261021121427099003|261022075727099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	GCwLH3b+KWvtiG7BKwm/jcAsS7B8jKwUhT72evFZZug9WXiA7m1osOaZw6p9M8qqa2Izk+0VuWBpBiGl7mID2CCZiv9uYJKH6Zs4vrYPL+S6GtIlIetKkiujVNYEKu7x/0nqThPgNLH+wcehLq2f7pNzNInlmZULWMSjsxRdA/CcD+hgQOw00u6bkXKHHhEIIOVHtPFv67QX0aqwc8Bf28c/XLxmAlF01gatiJunvhOX4YdzOb1NbaRHPS/PHLL2fRm+5PRgFjBP6P5f5bSSh6Qx40DVOpQ/2fPtT4p8VsgBDTgtgQ7zGISGdUzFDqfx4pvCINtg9fWmMqsqiO03jaEMEJuCv+e+UyZeCb3CGjlT/bIKpJdAeQn7Y7H2wAOmx82CJmqVPDV+IgPixj+I0k3hHGs0zHXwtaNYUBWaJN6i9QiD08hLmruVZL77q4solyqx9um6YAk8sZG0RaDvgLtWt1lamz9NbDMcnKsSw/2V7JESWO5/orwjI6EIjJrpBXPL1If6EjIeH2S7SMF9h0XqKAZRqcS6wEDaRrAqfAqha8HxcPKT1r0X2Nuwm6ShvMa7GRXlFUWnX0Qbm6z3Uzla0ORY3ahMsle/3xaHXY3POXOFC6ZJx0wFMpONtFow6megDZV0xk5QHvhOKHduYjQtRXzD5HoHj/B/x0GG2rCnldRXL9vEJSRXEV5LcKCuRqkGhg/T1xqS/va1nkY+GQ==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(36860700016)(376014)(7416014)(11063799006)(6133799003)(261009223027099003)(3023799007)(22082099003)(18002099003)(261026140227099003)(56012099006)(261021123027099003)(261102130727099003)(261022105027099003)(261102123227099003)(261028144727099003)(261021121427099003)(261022075727099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	xh662QKFuZKQYjokeOosD6kt56gwuhIFil5tXsa6MOQtGrYeCGYUAoapEiBJeYCs3yYkyYI3pFye1anNkUB/mv6WbkD41D/C8OPGeRfQqSI6R0MboYKri9qbLmftwyrsDt3puYA2NdAiL5mCC8HMmS+IaxqSngrCU0kCulxlPZUbrxEQ1rHWOuFub1XOvapZHL1gAFb3O4ocAdQkeILw86tsBsp0w8Ip77wnzZ3Hl9eIZbMqRlWMquKHSFtWqXeHjh4Za/Ugq1BuGJvjQtXXuc11i/DqTeQ0wu8vGF8Yk0NDaKESQ+16lXT/3R6U4w5Gr7bS+Tb/S5lPoMMTgCAVa2H2TlnGNpuQBBmlHxNbHFOayvPpuZdGmAMTlS+3rivlLeUMBApwbviFsW0K8xOBJBkkpZ9wIEUALLbWoLfzMRTKnNl0gc6Fve8InO6XfM38
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 12:45:37.6395
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1747cfed-1af1-4ea5-03bd-08df52047f41
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN3PEPF00022BCE.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6035
 
-Kernels that support RISCV_HWPROBE_WHICH_CPUS can predate IMA_EXT_1.
-They return -1 in the key field when asked for the extension bitmap.
-The which-cpus selftest asserts that the key is recognized and aborts
-before running any of its seven checks.
+Add a YnlFamily wrapper for the rt-neigh spec, next to the ones for
+rt-link, rt-addr and rt-route, and export it from lib.py.
 
-Omit the last key from the three CPU filter queries when the probe
-reports it as unknown. Keep using IMA_EXT_1 when recognized, including
-when its bitmap is zero.
-
-On a two-CPU riscv64 QEMU guest running Linux 6.12.117, the original
-test aborts and the updated test passes all seven checks. On Linux
-7.0.13 both versions pass all seven checks with IMA_EXT_1 available.
-
-Codex identified the compatibility issue, drafted the change and commit
-message, and ran the before-and-after tests.
-
-Fixes: 462a94fb8ae8 ("riscv: hwprobe: add support for RISCV_HWPROBE_KEY_IMA_EXT_1")
-Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
+Signed-off-by: Petr Machata <petrm@nvidia.com>
+Reviewed-by: Nikolay Aleksandrov <razor@blackwall.org>
+Acked-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
 ---
- .../selftests/riscv/hwprobe/which-cpus.c       | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+CC: Shuah Khan <shuah@kernel.org>
+CC: linux-kselftest@vger.kernel.org
 
-diff --git a/tools/testing/selftests/riscv/hwprobe/which-cpus.c b/tools/testing/selftests/riscv/hwprobe/which-cpus.c
-index 587feb198..4a8222a33 100644
---- a/tools/testing/selftests/riscv/hwprobe/which-cpus.c
-+++ b/tools/testing/selftests/riscv/hwprobe/which-cpus.c
-@@ -84,6 +84,7 @@ static void do_which_cpus(int argc, char **argv, cpu_set_t *cpus)
- int main(int argc, char **argv)
- {
- 	struct riscv_hwprobe pairs[3];
-+	size_t nr_filter_pairs = ARRAY_SIZE(pairs);
- 	cpu_set_t cpus_aff, cpus;
- 	__u64 ext0_all, ext1_all;
- 	long rc;
-@@ -114,7 +115,13 @@ int main(int argc, char **argv)
- 
- 	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_1, };
- 	rc = riscv_hwprobe(pairs, 1, 0, NULL, 0);
--	assert(rc == 0 && pairs[0].key == RISCV_HWPROBE_KEY_IMA_EXT_1);
-+	assert(rc == 0);
-+	if (pairs[0].key == -1) {
-+		ksft_print_msg("IMA_EXT_1 unavailable, omitting it from CPU filters\n");
-+		nr_filter_pairs--;
-+	} else {
-+		assert(pairs[0].key == RISCV_HWPROBE_KEY_IMA_EXT_1);
-+	}
- 	ext1_all = pairs[0].value;
- 
- 	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_BASE_BEHAVIOR, .value = RISCV_HWPROBE_BASE_BEHAVIOR_IMA, };
-@@ -141,21 +148,24 @@ int main(int argc, char **argv)
- 	pairs[1] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_0, .value = ext0_all, };
- 	pairs[2] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_1, .value = ext1_all, };
- 	CPU_ZERO(&cpus);
--	rc = riscv_hwprobe(pairs, 3, sizeof(cpu_set_t), (unsigned long *)&cpus, RISCV_HWPROBE_WHICH_CPUS);
-+	rc = riscv_hwprobe(pairs, nr_filter_pairs, sizeof(cpus), (unsigned long *)&cpus,
-+			   RISCV_HWPROBE_WHICH_CPUS);
- 	ksft_test_result(rc == 0 && CPU_COUNT(&cpus) == sysconf(_SC_NPROCESSORS_ONLN), "set all cpus\n");
- 
- 	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_BASE_BEHAVIOR, .value = RISCV_HWPROBE_BASE_BEHAVIOR_IMA, };
- 	pairs[1] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_0, .value = ext0_all, };
- 	pairs[2] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_1, .value = ext1_all, };
- 	memcpy(&cpus, &cpus_aff, sizeof(cpu_set_t));
--	rc = riscv_hwprobe(pairs, 3, sizeof(cpu_set_t), (unsigned long *)&cpus, RISCV_HWPROBE_WHICH_CPUS);
-+	rc = riscv_hwprobe(pairs, nr_filter_pairs, sizeof(cpus), (unsigned long *)&cpus,
-+			   RISCV_HWPROBE_WHICH_CPUS);
- 	ksft_test_result(rc == 0 && CPU_EQUAL(&cpus, &cpus_aff), "set all affinity cpus\n");
- 
- 	pairs[0] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_BASE_BEHAVIOR, .value = RISCV_HWPROBE_BASE_BEHAVIOR_IMA, };
- 	pairs[1] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_0, .value = ~ext0_all, };
- 	pairs[2] = (struct riscv_hwprobe){ .key = RISCV_HWPROBE_KEY_IMA_EXT_1, .value = ~ext1_all, };
- 	memcpy(&cpus, &cpus_aff, sizeof(cpu_set_t));
--	rc = riscv_hwprobe(pairs, 3, sizeof(cpu_set_t), (unsigned long *)&cpus, RISCV_HWPROBE_WHICH_CPUS);
-+	rc = riscv_hwprobe(pairs, nr_filter_pairs, sizeof(cpus), (unsigned long *)&cpus,
-+			   RISCV_HWPROBE_WHICH_CPUS);
- 	ksft_test_result(rc == 0 && CPU_COUNT(&cpus) == 0, "clear all cpus\n");
- 
- 	ksft_finished();
+ tools/testing/selftests/net/lib/py/__init__.py |  6 ++++--
+ tools/testing/selftests/net/lib/py/ynl.py      | 10 +++++++++-
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/tools/testing/selftests/net/lib/py/__init__.py b/tools/testing/selftests/net/lib/py/__init__.py
+index b1696f432c7c..3f7696d06e6f 100644
+--- a/tools/testing/selftests/net/lib/py/__init__.py
++++ b/tools/testing/selftests/net/lib/py/__init__.py
+@@ -17,7 +17,8 @@ from .utils import CmdExitFailure, fd_read_timeout, cmd, bkg, defer, \
+     ctl_file_write, wait_file, tool, tc
+ from .bpf import bpf_map_set, bpf_map_dump, bpf_prog_map_ids
+ from .ynl import NlError, NlctrlFamily, YnlFamily, \
+-    EthtoolFamily, NetdevFamily, RtnlFamily, RtnlAddrFamily, RtnlRouteFamily
++    EthtoolFamily, NetdevFamily, RtnlFamily, RtnlNeighFamily, \
++    RtnlAddrFamily, RtnlRouteFamily
+ from .ynl import NetshaperFamily, DevlinkFamily, GtpFamily, PSPFamily, Netlink
+ 
+ __all__ = ["KSRC",
+@@ -36,4 +37,5 @@ __all__ = ["KSRC",
+            "NetshaperFamily", "DevlinkFamily", "GtpFamily", "PSPFamily",
+            "NlError",
+            "YnlFamily", "EthtoolFamily", "NetdevFamily", "RtnlFamily",
+-           "NlctrlFamily", "RtnlAddrFamily", "RtnlRouteFamily", "Netlink"]
++           "RtnlNeighFamily", "NlctrlFamily", "RtnlAddrFamily",
++           "RtnlRouteFamily", "Netlink"]
+diff --git a/tools/testing/selftests/net/lib/py/ynl.py b/tools/testing/selftests/net/lib/py/ynl.py
+index 69a6e9d9b390..ac13bf1ff23d 100644
+--- a/tools/testing/selftests/net/lib/py/ynl.py
++++ b/tools/testing/selftests/net/lib/py/ynl.py
+@@ -29,7 +29,8 @@ except ModuleNotFoundError as e:
+ 
+ __all__ = [
+     "NlError", "NlPolicy", "Netlink", "YnlFamily", "SPEC_PATH",
+-    "EthtoolFamily", "RtnlFamily", "RtnlAddrFamily", "RtnlRouteFamily",
++    "EthtoolFamily", "RtnlFamily", "RtnlNeighFamily", "RtnlAddrFamily",
++    "RtnlRouteFamily",
+     "NetdevFamily", "NetshaperFamily", "NlctrlFamily", "DevlinkFamily",
+     "GtpFamily", "PSPFamily",
+ ]
+@@ -49,6 +50,13 @@ class RtnlFamily(YnlFamily):
+         super().__init__((SPEC_PATH / Path('rt-link.yaml')).as_posix(),
+                          schema='', recv_size=recv_size)
+ 
++class RtnlNeighFamily(YnlFamily):
++    """Netlink interface for neighbour messages."""
++    # pylint: disable=too-few-public-methods
++    def __init__(self, recv_size=0):
++        super().__init__((SPEC_PATH / Path('rt-neigh.yaml')).as_posix(),
++                         schema='', recv_size=recv_size)
++
+ class RtnlAddrFamily(YnlFamily):
+     def __init__(self, recv_size=0):
+         super().__init__((SPEC_PATH / Path('rt-addr.yaml')).as_posix(),
 -- 
-2.53.0
+2.56.1
 
