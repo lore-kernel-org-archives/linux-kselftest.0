@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441288;
-	b=UIvf3Dd2Wn8aU/yJY6NPNmjeHmaXQfdqzX6jFQW4622QOWK0XqiDEn36ANcHwmisyUxh
-	 t/e3J+L6EkVjwKIcbT582MS8hS4Ic1nkAlA6LAdhfvxhXqUDh7fogsCfRvu3V5NGfKmDI
-	 zeDZEDugSqE3NaWCvMWDVC8bmQRMM0hoVKVplOcwqmWYTTLnkfsAu4wGD8g/brlMGUdwp
-	 ziEH7ofs2pDf+ijmgkIDnTg18P+W61SX0QKFnFzv2S0uQ2xORAxxrhaL+7uIOv0H99m4m
-	 XFaf49ahlIJOCoPelItDAc27AfxqxmBjiIF/QN5E6N3fz4Fi6lhFjXDjqAxKjKDTS+g==
+	t=1796441295;
+	b=D/UgKMVA2DWN84XMzVKxkkVAwP+S+wLO5bG5+2wA2PkxQ0eCmS9ubdSFuHgnhnmBnYEJ
+	 QmJ6kKwg4HVEubquZ1GewhJfXr95AkLU7dexv2FwY8yNkZLCWeiKk0Bw56/cse2/Bfc3f
+	 w4sHzTBq1yAfJPuh4nbs4/FWQ8wt7Za5exoPdK7iGnEs3EZrXT9ErEMEcUTS6qFYah7n0
+	 NnvYcvsAVc3tnEDM7RXsEyNarXMd8dVtoKbOu2pWqg8AwzZ7iEugpgaE1pShSCwSrUNLh
+	 5LiKkXDg5FLzpcOqfUy4sVXoeKmFOgOsE9c7E+W6tN7DHGU1ARGU/eblPin5nxhy+Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441295;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7jiMvZAA58AqIxDwzO1QdJZpkwXsP7IdTfZOd7CLBoE=;
-	b=dSYTc+uWkxtD0fmyr78Y0JlthTyFHvz/AYru9cEHOpDOy8Pgr0Bh8dVMC8xwwIhJVFeN
-	 /k7VBUOi2hkwBHUqz1zDDxfJ6Pup3egf/Err4BUGMiVs1owxLl7oQKnNQEtZC6s3387uF
-	 LYsXVMB0ezRokaadE0Ocg6Qbtvm0SqSa2IiYrN2+Xr5KgY21TfiljkfEBoYMb2C6gR+qJ
-	 QqAmG5Y0eW07LNKV7aSp4+PX90lF8fHi0QjQrVhhObW73A58arshcMiEUPXvcFKOqPqoW
-	 lKN06u+wzifyjo6O/fFyc43NwqNzA0wOEFVXs4HXeTNLXwn9KzI9+E6B6R2IQ0ad4Gw==
+	bh=OvG6aeuAPeCHNkeM6ObdGBtVWUBOJ1LBv1yh0GFxyPo=;
+	b=kVPvCKvtZ9dOxlWRC9qsEWg93ByGeqXfF3q9kWBwrsmu4urKwnruu4GFRqpnlCYf2mRi
+	 NcbSg1cswZvDfbahr/Y6iLoC54fiB2k82hLTn4zZNF2LeCD2tMcqp9MJH1xAc0NRyZhln
+	 6+mYdMw35K14HlptiCW3LUYZdlnagehy65lqPvC/KQuWK9IjfjL5AzyF01H6rgFMuN3bo
+	 LId7zea7yZp1U8wv4LiKsmqSGEWOR3rr1QMO2WfVn8MTVCo6AFWaRP2YbnCE17WXXFDBV
+	 eLGxjpa0qGaKhuAYPhnfPsB8ndeM1FZ7K4SA2sUfcX62jvNrVOpfLBaLPsfcZ8Q0Tsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSQfOutN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdNxOfWr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 37080606A33C;
-	Sat,  5 Dec 2026 03:28:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9A19F606BA42;
+	Sat,  5 Dec 2026 03:28:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSQfOutN
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 146A51F00A07;
-	Sat,  5 Dec 2026 03:28:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdNxOfWr
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B98E51F00A13;
+	Sat,  5 Dec 2026 03:28:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441287;
-	bh=7jiMvZAA58AqIxDwzO1QdJZpkwXsP7IdTfZOd7CLBoE=;
+	s=k20260515; t=1796441295;
+	bh=OvG6aeuAPeCHNkeM6ObdGBtVWUBOJ1LBv1yh0GFxyPo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PSQfOutNpaqJCHWHVCC1U2STGZdXL9gOLcfC2SifbAdtBGSC5JsbKNsRv9AE+1Hn0
-	 EHb0djYp0uaRQHonwqbK4PdND9LaPjseqTblygHM2q7OLPVauG0Kye6xbLfoi2s0Mu
-	 ge3UVyfkrmx0yRPjwK5EEz706kErE1V7269v8fJBCadb4qdtLG2co5WPhpdHfsJKMR
-	 QME+UkENkY8qLmjYVE6JYzWtMhNK/TutJn5uYNAAuBbZhAznhwdvFjc8ARitv7ZGiy
-	 h7TRVgEV+Yext+shSk226Dv5oP8Esy9BTBTHr6nnQBiEE/A0h5rPpdmZXeRzR0ttPP
-	 +gFCgOLzAsIbw==
+	b=WdNxOfWr9eOFlbp5RLf7Qc564gUvvRoy0ZC6YNz3xU/Qxmakpfe6KbSTN0jfzq+H2
+	 MJAWt2aLYzW6EvFToqO7L1uc89moA37IGN9lj2yIu0LqpeLKKL3D8Zj/vi+nDJqX1q
+	 gUTv/O1tIClIQRDHoI8YytE8xfTZg6xRd5WHDtfeF9zDLWgmsL8EZ2gDGpYtbnw4Zv
+	 jbN3S4Y6ZwyJIH3PKqJojIEWgMj87amFpGOe8h/+qNQ7NzCcSwZCdI/D39dbGlIF2C
+	 7ei6IppQs9cpCa0kkjxo/uBjgm6B0vWxwVv3tu+skGpWKYRq8xaS/F9wyoaTPvFbk3
+	 diRkxqsrsE9VQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 20/28] proc: Implement ->set_run() fs_context operation
-Date: Sat,  5 Dec 2026 05:26:25 +0200
-Message-ID: <20261205032633.1702772-21-jarkko@kernel.org>
+Subject: [RFC PATCH v10 22/28] security: Add run LSM hooks
+Date: Sat,  5 Dec 2026 05:26:27 +0200
+Message-ID: <20261205032633.1702772-23-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
@@ -134,186 +134,363 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-proc_init_fs_context() binds ctx->pid_ns to task_active_pid_ns(current)
-and resets fc->user_ns to ctx->pid_ns->user_ns, overriding the user
-namespace delegated by FSCONFIG_SET_RUN and leaving the context
-attached to the caller's PID namespace.
+Security modules need visibility into run creation, teardown,
+namespace sharing, process entry, and run-wide signal delivery so
+policies can attach per-run security state and mediate operations
+on run file descriptors.
 
-Wire up proc_set_run() to verify that the target run's PID
-namespace is a descendant of the caller's active PID namespace and
-rebind ctx->pid_ns and fc->user_ns accordingly, and mark proc with
-FS_RUN_MOUNT.
+Add lbs_runfd and run->security blob management alongside
+security_runfd_alloc(), security_runfd_free(),
+security_runfd_share(), security_runfd_clone(), and
+security_runfd_kill().
 
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/proc/root.c | 61 +++++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 46 insertions(+), 15 deletions(-)
+ include/linux/lsm_hook_defs.h |  8 ++++
+ include/linux/lsm_hooks.h     |  3 ++
+ include/linux/runfd.h         |  3 ++
+ include/linux/security.h      | 37 ++++++++++++++++++
+ kernel/runfd.c                | 43 ++++++++++++++++-----
+ security/lsm_init.c           |  6 +++
+ security/security.c           | 72 +++++++++++++++++++++++++++++++++++
+ 7 files changed, 163 insertions(+), 9 deletions(-)
 
-diff --git a/fs/proc/root.c b/fs/proc/root.c
-index 7fbbe92bf73a..de14a7933ee5 100644
---- a/fs/proc/root.c
-+++ b/fs/proc/root.c
-@@ -15,6 +15,8 @@
- #include <linux/sched/stat.h>
- #include <linux/module.h>
- #include <linux/bitops.h>
-+#include <linux/runfd.h>
-+#include <linux/nsproxy.h>
- #include <linux/user_namespace.h>
- #include <linux/fs_context.h>
- #include <linux/mount.h>
-@@ -30,7 +32,7 @@ struct proc_fs_context {
- 	struct pid_namespace	*pid_ns;
- 	unsigned int		mask;
- 	enum proc_hidepid	hidepid;
--	int			gid;
-+	kgid_t			gid;
- 	enum proc_pidonly	pidonly;
+diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
+index 005a350681c3..e2ec29671269 100644
+--- a/include/linux/lsm_hook_defs.h
++++ b/include/linux/lsm_hook_defs.h
+@@ -480,3 +480,11 @@ LSM_HOOK(int, 0, bdev_alloc_security, struct block_device *bdev)
+ LSM_HOOK(void, LSM_RET_VOID, bdev_free_security, struct block_device *bdev)
+ LSM_HOOK(int, 0, bdev_setintegrity, struct block_device *bdev,
+ 	 enum lsm_integrity_type type, const void *value, size_t size)
++
++#ifdef CONFIG_RUNFD
++LSM_HOOK(int, 0, runfd_alloc, struct run *run, unsigned int flags)
++LSM_HOOK(void, LSM_RET_VOID, runfd_free, struct run *run)
++LSM_HOOK(int, 0, runfd_share, struct run *run, struct ns_common *ns)
++LSM_HOOK(int, 0, runfd_clone, struct run *run)
++LSM_HOOK(int, 0, runfd_kill, struct run *run, int sig)
++#endif /* CONFIG_RUNFD */
+diff --git a/include/linux/lsm_hooks.h b/include/linux/lsm_hooks.h
+index 13621e9e233e..b4134b5a6ac7 100644
+--- a/include/linux/lsm_hooks.h
++++ b/include/linux/lsm_hooks.h
+@@ -121,6 +121,9 @@ struct lsm_blob_sizes {
+ 	unsigned int lbs_bpf_map;
+ 	unsigned int lbs_bpf_prog;
+ 	unsigned int lbs_bpf_token;
++#ifdef CONFIG_RUNFD
++	unsigned int lbs_runfd;
++#endif
  };
  
-@@ -42,7 +44,7 @@ enum proc_param {
- };
+ /*
+diff --git a/include/linux/runfd.h b/include/linux/runfd.h
+index 7ee0edf383b0..82c498ee65f1 100644
+--- a/include/linux/runfd.h
++++ b/include/linux/runfd.h
+@@ -64,6 +64,9 @@ enum runfd_state {
+ struct run {
+ 	refcount_t		usage;
+ 	int			exit_code;
++#ifdef CONFIG_SECURITY
++	void			*security;
++#endif
+ 	struct user_namespace	*user_ns;
+ 	struct nsproxy		*ns;
+ 	struct pid		*init_pid;
+diff --git a/include/linux/security.h b/include/linux/security.h
+index 9c8f8da83251..69d180c39c6a 100644
+--- a/include/linux/security.h
++++ b/include/linux/security.h
+@@ -84,6 +84,7 @@ struct audit_krule;
+ struct ns_common;
+ struct user_namespace;
+ struct timezone;
++struct run;
  
- static const struct fs_parameter_spec proc_fs_parameters[] = {
--	fsparam_u32("gid",		Opt_gid),
-+	fsparam_gid("gid",		Opt_gid),
- 	fsparam_string("hidepid",	Opt_hidepid),
- 	fsparam_string("subset",	Opt_subset),
- 	fsparam_file_or_string("pidns",	Opt_pidns),
-@@ -178,7 +180,9 @@ static int proc_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 
- 	switch (opt) {
- 	case Opt_gid:
--		ctx->gid = result.uint_32;
-+		if (!kgid_has_mapping(fc->user_ns, result.gid))
-+			return invalfc(fc, "Invalid gid");
-+		ctx->gid = result.gid;
- 		break;
- 
- 	case Opt_hidepid:
-@@ -206,6 +210,10 @@ static int proc_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 			errorfc(fc, "cannot reconfigure pidns for existing procfs");
- 			return -EBUSY;
- 		}
-+		if (fc->run_bound) {
-+			errorfc(fc, "cannot override pidns on run-bound procfs");
-+			return -EBUSY;
-+		}
- 		err = proc_parse_pidns_param(fc, param, &result);
- 		if (err)
- 			return err;
-@@ -224,8 +232,7 @@ static int proc_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ enum lsm_event {
+ 	LSM_POLICY_CHANGE,
+@@ -2471,4 +2472,40 @@ static inline void security_initramfs_populated(void)
  }
+ #endif /* CONFIG_SECURITY */
  
- static int proc_apply_options(struct proc_fs_info *fs_info,
--			       struct fs_context *fc,
--			       struct user_namespace *user_ns)
-+			      struct fs_context *fc)
- {
- 	struct proc_fs_context *ctx = fc->fs_private;
- 
-@@ -234,8 +241,11 @@ static int proc_apply_options(struct proc_fs_info *fs_info,
- 	    ctx->pidonly != fs_info->pidonly)
- 		return invalf(fc, "proc: subset=pid cannot be changed\n");
- 
--	if (ctx->mask & (1 << Opt_gid))
--		fs_info->pid_gid = make_kgid(user_ns, ctx->gid);
-+	if (ctx->mask & (1 << Opt_gid)) {
-+		if (!kgid_has_mapping(fc->user_ns, ctx->gid))
-+			return invalfc(fc, "Invalid gid");
-+		fs_info->pid_gid = ctx->gid;
-+	}
- 	if (ctx->mask & (1 << Opt_hidepid))
- 		fs_info->hide_pid = ctx->hidepid;
- 	if (ctx->mask & (1 << Opt_subset))
-@@ -261,7 +271,8 @@ static int proc_fill_super(struct super_block *s, struct fs_context *fc)
- 
- 	fs_info->pid_ns = get_pid_ns(ctx->pid_ns);
- 	fs_info->mounter_cred = get_cred(fc->cred);
--	ret = proc_apply_options(fs_info, fc, current_user_ns());
-+	s->s_fs_info = fs_info;
-+	ret = proc_apply_options(fs_info, fc);
- 	if (ret)
- 		return ret;
- 
-@@ -273,8 +284,6 @@ static int proc_fill_super(struct super_block *s, struct fs_context *fc)
- 	s->s_magic = PROC_SUPER_MAGIC;
- 	s->s_op = &proc_sops;
- 	s->s_time_gran = 1;
--	s->s_fs_info = fs_info;
--
- 	if (fs_info->pidonly == PROC_PIDONLY_ON)
- 		s->s_iflags |= SB_I_RESTRICTED_VARIANT;
- 
-@@ -315,7 +324,7 @@ static int proc_reconfigure(struct fs_context *fc)
- 
- 	sync_filesystem(sb);
- 
--	return proc_apply_options(fs_info, fc, current_user_ns());
-+	return proc_apply_options(fs_info, fc);
- }
- 
- static int proc_get_tree(struct fs_context *fc)
-@@ -323,6 +332,21 @@ static int proc_get_tree(struct fs_context *fc)
- 	return get_tree_nodev(fc, proc_fill_super);
- }
- 
-+static int proc_set_run(struct fs_context *fc, struct run *run)
++#ifdef CONFIG_RUNFD
++#ifdef CONFIG_SECURITY
++int security_runfd_alloc(struct run *run, unsigned int flags);
++void security_runfd_free(struct run *run);
++int security_runfd_share(struct run *run, struct ns_common *ns);
++int security_runfd_clone(struct run *run);
++int security_runfd_kill(struct run *run, int sig);
++#else
++static inline int security_runfd_alloc(struct run *run,
++				       unsigned int flags)
 +{
-+	struct proc_fs_context *ctx = fc->fs_private;
-+	struct pid_namespace *target = run->ns->pid_ns_for_children;
-+
-+	if (!pidns_is_ancestor(target, task_active_pid_ns(current)))
-+		return invalfc(fc, "cannot set pidns to non-descendant pidns");
-+
-+	put_pid_ns(ctx->pid_ns);
-+	ctx->pid_ns = get_pid_ns(target);
-+	put_user_ns(fc->user_ns);
-+	fc->user_ns = get_user_ns(ctx->pid_ns->user_ns);
 +	return 0;
 +}
 +
- static void proc_fs_context_free(struct fs_context *fc)
++static inline void security_runfd_free(struct run *run)
++{
++}
++
++static inline int security_runfd_share(struct run *run,
++				       struct ns_common *ns)
++{
++	return 0;
++}
++
++static inline int security_runfd_clone(struct run *run)
++{
++	return 0;
++}
++
++static inline int security_runfd_kill(struct run *run, int sig)
++{
++	return 0;
++}
++#endif /* CONFIG_SECURITY */
++#endif /* CONFIG_RUNFD */
++
+ #endif /* ! __LINUX_SECURITY_H */
+diff --git a/kernel/runfd.c b/kernel/runfd.c
+index 6296b2eab12f..843f7f52fa95 100644
+--- a/kernel/runfd.c
++++ b/kernel/runfd.c
+@@ -42,15 +42,13 @@
+ #include <linux/uts_namespace.h>
+ #include <net/net_namespace.h>
+ #include <linux/idr.h>
++#include <linux/security.h>
+ #include <uapi/linux/runfd.h>
+ 
+ #include "exit.h"
+ 
+-void runfd_put(struct run *c)
++static void runfd_free(struct run *c)
  {
- 	struct proc_fs_context *ctx = fc->fs_private;
-@@ -334,6 +358,7 @@ static void proc_fs_context_free(struct fs_context *fc)
- static const struct fs_context_operations proc_fs_context_ops = {
- 	.free		= proc_fs_context_free,
- 	.parse_param	= proc_parse_param,
-+	.set_run	= proc_set_run,
- 	.get_tree	= proc_get_tree,
- 	.reconfigure	= proc_reconfigure,
- };
-@@ -346,9 +371,13 @@ static int proc_init_fs_context(struct fs_context *fc)
- 	if (!ctx)
- 		return -ENOMEM;
+-	if (!c || !refcount_dec_and_test(&c->usage))
+-		return;
+-
+ 	if (c->ns)
+ 		put_nsproxy(c->ns);
+ 	if (c->init_pid)
+@@ -62,6 +60,15 @@ void runfd_put(struct run *c)
+ 	kfree(c);
+ }
  
--	ctx->pid_ns = get_pid_ns(task_active_pid_ns(current));
--	put_user_ns(fc->user_ns);
--	fc->user_ns = get_user_ns(ctx->pid_ns->user_ns);
-+	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE) {
-+		ctx->pid_ns = get_pid_ns(proc_sb_info(fc->root->d_sb)->pid_ns);
-+	} else {
-+		ctx->pid_ns = get_pid_ns(task_active_pid_ns(current));
-+		put_user_ns(fc->user_ns);
-+		fc->user_ns = get_user_ns(ctx->pid_ns->user_ns);
-+	}
- 	fc->fs_private = ctx;
- 	fc->ops = &proc_fs_context_ops;
- 	return 0;
-@@ -371,7 +400,9 @@ static struct file_system_type proc_fs_type = {
- 	.init_fs_context	= proc_init_fs_context,
- 	.parameters		= proc_fs_parameters,
- 	.kill_sb		= proc_kill_sb,
--	.fs_flags		= FS_USERNS_MOUNT | FS_USERNS_MOUNT_RESTRICTED | FS_DISALLOW_NOTIFY_PERM,
-+	.fs_flags		= FS_USERNS_MOUNT | FS_RUN_MOUNT |
-+				  FS_USERNS_MOUNT_RESTRICTED |
-+				  FS_DISALLOW_NOTIFY_PERM,
- };
++void runfd_put(struct run *c)
++{
++	if (!c || !refcount_dec_and_test(&c->usage))
++		return;
++
++	security_runfd_free(c);
++	runfd_free(c);
++}
++
+ static __poll_t runfd_poll(struct file *file, poll_table *wait)
+ {
+ 	struct run *run = file->private_data;
+@@ -144,6 +151,7 @@ static long runfd_share_nsfd(struct run *c, unsigned long arg)
+ 	struct ns_common *old_time_children = NULL;
+ 	struct ns_common *old_ns = NULL;
+ 	struct ns_common *ns;
++	int ret;
  
- void __init proc_root_init(void)
+ 	if (arg > INT_MAX)
+ 		return -EBADF;
+@@ -174,6 +182,10 @@ static long runfd_share_nsfd(struct run *c, unsigned long arg)
+ 	if (!runfd_may_use_ns(ns))
+ 		return -EPERM;
+ 
++	ret = security_runfd_share(c, ns);
++	if (ret)
++		return ret;
++
+ 	scoped_guard(spinlock, &c->lock) {
+ 		if (c->state != RUNFD_INIT)
+ 			return -EBUSY;
+@@ -322,6 +334,7 @@ int runfd_send_signal(struct file *file, int sig,
+ 	bool any_perm = false;
+ 	int other_err = 0;
+ 	struct pid *pid;
++	int ret;
+ 	int nr;
+ 
+ 	if (info || flags || sig < 0 || !valid_signal(sig))
+@@ -331,6 +344,10 @@ int runfd_send_signal(struct file *file, int sig,
+ 	if (READ_ONCE(run->state) != RUNFD_RUNNING)
+ 		return -ESRCH;
+ 
++	ret = security_runfd_kill(run, sig);
++	if (ret)
++		return ret;
++
+ 	scoped_guard(rcu) {
+ 		read_lock(&tasklist_lock);
+ 		idr_for_each_entry(&pid_ns->idr, pid, nr) {
+@@ -494,20 +511,20 @@ static struct run *runfd_create(unsigned int flags)
+ 	user_ns = runfd_create_user_ns();
+ 	if (IS_ERR(user_ns)) {
+ 		ret = PTR_ERR(user_ns);
+-		goto err_put;
++		goto err_free;
+ 	}
+ 	c->user_ns = user_ns;
+ 	ns_ref_active_get(user_ns);
+ 
+ 	if (!ns_capable(user_ns, CAP_SYS_ADMIN)) {
+ 		ret = -EPERM;
+-		goto err_put;
++		goto err_free;
+ 	}
+ 
+ 	ns = create_new_namespaces(clone_flags, current, user_ns, NULL);
+ 	if (IS_ERR(ns)) {
+ 		ret = PTR_ERR(ns);
+-		goto err_put;
++		goto err_free;
+ 	}
+ 
+ 	if (ns->time_ns != ns->time_ns_for_children) {
+@@ -518,10 +535,14 @@ static struct run *runfd_create(unsigned int flags)
+ 	c->ns = ns;
+ 	nsproxy_ns_active_get(ns);
+ 
++	ret = security_runfd_alloc(c, flags);
++	if (ret < 0)
++		goto err_free;
++
+ 	return c;
+ 
+-err_put:
+-	runfd_put(c);
++err_free:
++	runfd_free(c);
+ 	return ERR_PTR(ret);
+ }
+ 
+@@ -682,6 +703,10 @@ int runfd_prepare_fork(struct kernel_clone_args *args)
+ 	if (ret)
+ 		goto err_forking;
+ 
++	ret = security_runfd_clone(run);
++	if (ret)
++		goto err_forking;
++
+ 	args->run_file = no_free_ptr(file);
+ 	args->run = run;
+ 	args->run_bootstrapping = bootstrapping;
+diff --git a/security/lsm_init.c b/security/lsm_init.c
+index 8d5ecea99c46..ec74af5c8652 100644
+--- a/security/lsm_init.c
++++ b/security/lsm_init.c
+@@ -316,6 +316,9 @@ static void __init lsm_prepare(struct lsm_info *lsm)
+ 	lsm_blob_size_update(&blobs->lbs_bpf_map, &blob_sizes.lbs_bpf_map);
+ 	lsm_blob_size_update(&blobs->lbs_bpf_prog, &blob_sizes.lbs_bpf_prog);
+ 	lsm_blob_size_update(&blobs->lbs_bpf_token, &blob_sizes.lbs_bpf_token);
++#ifdef CONFIG_RUNFD
++	lsm_blob_size_update(&blobs->lbs_runfd, &blob_sizes.lbs_runfd);
++#endif
+ }
+ 
+ /**
+@@ -460,6 +463,9 @@ int __init security_init(void)
+ 		lsm_pr("blob(bpf_map) size %d\n", blob_sizes.lbs_bpf_map);
+ 		lsm_pr("blob(bpf_prog) size %d\n", blob_sizes.lbs_bpf_prog);
+ 		lsm_pr("blob(bpf_token) size %d\n", blob_sizes.lbs_bpf_token);
++#ifdef CONFIG_RUNFD
++		lsm_pr("blob(run) size %d\n", blob_sizes.lbs_runfd);
++#endif
+ 	}
+ 
+ 	if (blob_sizes.lbs_file)
+diff --git a/security/security.c b/security/security.c
+index c93c94103d2e..c8e47ac9ed39 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -30,6 +30,7 @@
+ #include <linux/overflow.h>
+ #include <linux/perf_event.h>
+ #include <linux/fs.h>
++#include <linux/runfd.h>
+ #include <net/flow.h>
+ #include <net/sock.h>
+ 
+@@ -5804,3 +5805,74 @@ void security_initramfs_populated(void)
+ {
+ 	call_void_hook(initramfs_populated);
+ }
++
++#ifdef CONFIG_RUNFD
++/**
++ * security_runfd_alloc() - Allocate LSM blob and check run creation
++ * @run: the new run
++ * @flags: creation flags passed to runfd()
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++int security_runfd_alloc(struct run *run, unsigned int flags)
++{
++	int rc;
++
++	rc = lsm_blob_alloc(&run->security, blob_sizes.lbs_runfd,
++			    GFP_KERNEL);
++	if (unlikely(rc))
++		return rc;
++
++	rc = call_int_hook(runfd_alloc, run, flags);
++	if (unlikely(rc))
++		security_runfd_free(run);
++
++	return rc;
++}
++
++/**
++ * security_runfd_free() - Release LSM blob from @run
++ * @run: the run being freed
++ */
++void security_runfd_free(struct run *run)
++{
++	call_void_hook(runfd_free, run);
++	kfree(run->security);
++	run->security = NULL;
++}
++
++/**
++ * security_runfd_share() - Check permission to share @ns into @run
++ * @run: the target run
++ * @ns: the namespace being shared
++ *
++ * Return: 0 if permission is granted, negative error code on failure.
++ */
++int security_runfd_share(struct run *run, struct ns_common *ns)
++{
++	return call_int_hook(runfd_share, run, ns);
++}
++
++/**
++ * security_runfd_clone() - Check permission to spawn into @run
++ * @run: the target run
++ *
++ * Return: 0 if permission is granted, negative error code on failure.
++ */
++int security_runfd_clone(struct run *run)
++{
++	return call_int_hook(runfd_clone, run);
++}
++
++/**
++ * security_runfd_kill() - Check permission to signal @run
++ * @run: the target run
++ * @sig: signal number (or 0 for permission probe)
++ *
++ * Return: 0 if permission is granted, negative error code on failure.
++ */
++int security_runfd_kill(struct run *run, int sig)
++{
++	return call_int_hook(runfd_kill, run, sig);
++}
++#endif /* CONFIG_RUNFD */
 -- 
 2.47.3
 
