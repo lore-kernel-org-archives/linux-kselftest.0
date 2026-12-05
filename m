@@ -1,56 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796490590;
-	b=oLd65HGjqKClQO3mOZbGhZI8Vh5wCKf1hZ6BytWGy0jma0LJqFB5rGDY6U88MvhAeSvx
-	 DRQGF0rv7s/wfVdV1QnU1dIFaElRhqrfdfmcWQdwS4zJMFu4MhNdHD24/UnHOp/eOkvLz
-	 ESMMYvHOXQFGwRSvEWzaOQw8ULROIbE8BvQMr/GwaXCN6poSV98ONfxXf+s4qYkTGg4Ed
-	 YYJZW+xaPWulY9XUvTKsu1HSa0/B5Out8blLh6fFH7vARXOhgqhUTt2ml0YdARV+uzr9C
-	 1tUrIUHhwNjj9Y+HbJeb557IRBAIxHcxQaynekG3Dl7q18eda5xzfwPgQch754NaaLQ==
+	t=1796491179;
+	b=R3fuGUWxPHKP6CtF5G+F+Q8R2BxDDhJqpGgW5tmAZR271F/h0yB4XoBidrx1fPKNEjUz
+	 CqnrtCtur4MITzLWrKffjDxBvhazcw0lPV+ZfzKCPyIXVLwPIzDMJrEkwdJdHGg/UUK86
+	 AOiAU0dmfLh0KxGbRFhX7p4tR0aywsgA6uZDADXkpgnsKe96ewc/4lBwZRQLZ/Mg70pt7
+	 6qUumTIIiJGk3b+DMdEnJ4CIXV5CL2LGwzhqMImM/l1Hc1Ripz74LArxPT2agl8vYjE4g
+	 1BrDUFcDCBxpPr8FJxm9F1GW89iOrgTUrki9O8Pkmx9fJAMebKWkIPKXMORjvGe+jrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796490590;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=c/91TLgKE4x0sGksy1k+f+3iWvvX8cFeWqvxhQb8OX4=;
-	b=rDyIE8Mtx0jN4md5XITSZ31pPNrd0O7BdgpiTYdIrzVNxy5hsJ0mw/JHK6/BygeCxHma
-	 PCbMpt9GRk8k/eDOp0SA5zoVoXOojUas2UaEWcyVVsNqwUbunb1NGq3nf0x8MkmtRAtGJ
-	 mWfLBYUkY3pqxXPMDlEh+hm5WBXoC/2r7cdb8nzp0wIxymt1EneOIPBwVw4NnSzjwL/IC
-	 esZyBWUtTEMir17i9x23fN72DW0DTpCcM1RCi7uSZlZTNJ3pOt3sLAJ0DhyMZ07CxgTzL
-	 qbTn3AYj2p0RH0vu5WnJDFa1ProBaQ7EC+qQ0uc8HvekIjo5YRYUQ9uqkYqeKGtFyHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491179;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=aj8aBIiIVXUJTFUtOQZbeps84ZraZ0MyINj4FUZz3uI=;
+	b=2tkReKj8LLLoTZGpuNau+kO+1Csn5XENah67v37/6WczcAQTCQpz7xEPjYKZTeJeEO47
+	 Nc39eVdu3SLxumDKdTF7BiS9+Ntwr8Lk7qWmZbhhbOmqIrsmBYqNh30lRGNVHPCiRE1Hz
+	 B550wi5A6oQlUrCkdHAK8sLW41WtwCrMqDq0V8ZWQlTUUG+X0FYRm71jbliBWHOQitu6+
+	 gKzBz8OBTzpcywY5CafCF/sdkvChSP6XUuyMKe8Sn3uwu5LugFC/AmQFW4YLS2i0B2EIW
+	 8UpOHrbPOJ9ueH6Ycdln3sEW1TjIiQE+NqEQlEOHOXWjfoqMpHyqS5YfC4lArfXmg/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NInK5WxZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHF62Uhy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC89606A31F;
-	Sat,  5 Dec 2026 17:09:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 33D34606A31F;
+	Sat,  5 Dec 2026 17:19:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NInK5WxZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE3721F0092B;
-	Sat,  5 Dec 2026 17:09:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796490589;
-	bh=c/91TLgKE4x0sGksy1k+f+3iWvvX8cFeWqvxhQb8OX4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=NInK5WxZL1oG3nsXOAX7YFNeQshALfnrfT/dZei74eJWpA53pLwLvnY2gvSLf0NUV
-	 p/qlrBh1ygnWchagIUm5opmwN4hYSeFXvDO7zkW1cv6gy4YHfi3J6EEWDqcFyoVpGg
-	 R4XZgeG9TTVpbXJGVhYSfEbjPanZlvYy1yUfF5ss=
-Date: Sat, 5 Dec 2026 09:09:49 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>, Peter Xu <peterx@redhat.com>,
- Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-mm@kvack.org, Sashiko
- <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v2 4/4] selftests/mm: free the test context when
- uffd_test_ctx_init() fails
-Message-Id: <20261205090949.5bae6070d8a30e7da4617535@linux-foundation.org>
-In-Reply-To: <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
-References: <20261203-fixes-uffd-sashiko-v2-0-308ce557a7b6@kernel.org>
-	<20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHF62Uhy
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4FA1F1F00936;
+	Sat,  5 Dec 2026 17:19:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796491179;
+	bh=aj8aBIiIVXUJTFUtOQZbeps84ZraZ0MyINj4FUZz3uI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MHF62UhyXQg4fxh81Y1fkBDwzthJBzs7iA/U2T/zzjVPxwPKXC0CK5vfuwqFLh4lw
+	 ogTMhDJPgejWs5DebgnZvYrvnDjwJKUerulvHak1WSX01IiWYk4bQH0B//PoyMddDv
+	 t0hXPPg0Lpac4ppnHVV6yvJzUG5bC7j6k+yF5kFcpJ+Hq8Z/ZcfPZgSghDhRwc4svp
+	 8R8a5E/1veW4tB7CPld+Dtwwmwx24zEHXT4nnZ1zELQhlTF/AW8h090cGT5BTGpWct
+	 SH358DEGnUGGwItcHjonPvQk7IV7Py48JhAgp1tsrfcjpU1qPnqRFa+rA2OMu1ByPD
+	 wfPMNPdzbeWTg==
+Date: Sat, 5 Dec 2026 19:19:35 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
+Message-ID: <axRHp_BTYeH7nDFg@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <axRCTbaneaPNOEBz@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -59,103 +116,54 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axRCTbaneaPNOEBz@kernel.org>
 
-On Thu, 03 Dec 2026 19:15:24 +0200 "Mike Rapoport (Microsoft)" <rppt@kernel.org> wrote:
-
-> uffd_test_ctx_init() returns on errors without unmapping the test areas
-> it has already allocated, and userfaultfd_open() leaves the userfaultfd
-> open when UFFDIO_API fails. uffd-unit-tests then skips the test and goes
-> on to the next one in the same process, so everything allocated for the
-> failed test stays around until the end of the run.
+On Sat, Dec 05, 2026 at 06:56:49PM +0200, Jarkko Sakkinen wrote:
+> On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
+>  > v10:
+> > - Reduced to *SINGLE* new syscall.
+> > - Rename nsexec_open() to runfd() and update the related interface names.
+> > - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
+> >   namespace descriptor.
+> > - Drop the in-tree nsexec selftests and package the standalone ucells
+> >   runner in the Buildroot runfd image.
+> > - Include the runfd kernel-doc in the userspace API manual and register
+> >   the ioctl range in a separate patch.
 > 
-> For hugetlb, the leaked areas keep their huge pages reserved, and the
-> following hugetlb tests can fail to allocate their areas and get skipped
-> with a misleading "memory allocation failed".
+> LSM pollution is the next potential target of redundancy now that
+> syscall pollution has been fully addressed.
 > 
-> Unmap the areas allocated so far when uffd_test_ctx_init() fails and
-> close the userfaultfd when userfaultfd_open() fails.
+> At least these are low-hanging fruit:
+> 
+> 1. security_runfd_free() is redundant against namespace_free().
+> 2. security_runfd_share() should be replaced a shared hook with
+>    Landlock, which already contains an equal hook.
+> 
+> I'll address this and then I don't know i.e., need to see first 
+> how LSM surface appears after these updates.
+> 
+> My goal is to squeeze this patch set around 2000 LOC but not
+> sure if that is possible :-) A realistic bet would be something
+> like 2300 LOC of added complexity but let's see how this goes.
 
-testbot hit a leak after fault-injecting an mmap failure.  How does
-this -fix look?
+A patch set could not get much more legal-safe core feature patch set than
+this. It has back-trackable source of origin starting from 2017, and has
+been ever only hosted by git.kernel.org.
 
+I believe it all started from the input of a Netflix engineer at LPC
+2016 that I also had a hallway discussion with. He complained about
+having to spawn VM per stream. Soon after David's patches appeared. And
+Netflix has switched to FreeBSD Jails since. I would bet that David
+met the sam guy.
 
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: selftests/mm: release partial hugetlb area on allocation failure
-Date: Sat, 05 Dec 2026 08:53:51 -0800
+The progress has been moved slowly but steadily with multi-annual
+pauses now a full decade cycle as LPC 2016 was at late November.
 
-hugetlb_allocate_area() creates a memfd before mapping the test area.  If
-the first mmap() fails, the memfd stays open.  If mapping a shared alias
-fails, the first area also remains mapped.  An error allocating the source
-area returns directly from uffd_test_ctx_init(), bypassing the cleanup
-added by the preceding patch.  A skipped test can therefore leave huge
-pages reserved for later tests.
+This is why a legit and backtrackable re-use is so awesome. No matter
+what you start with, you're always on path from "more broken" to "less
+broken".
 
-Close the memfd on both failures, unmap the first area when its alias
-fails, and enter err_unmap_src for source allocation errors.  Preserve the
-original errno across cleanup.
-
-Fault injection of the alias mmap() left one live mapping before this
-change and none afterward.  The first mmap() failure and subsequent normal
-cases were also checked.  The userfaultfd selftests passed 122/122 with
-CONFIG_USERFAULTFD=y, CONFIG_HUGETLB_PAGE=y and CONFIG_HUGETLBFS=y. 
-CONFIG_CPA_DEBUG was disabled in the test kernel.
-
-Link: https://lore.kernel.org/r/20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Suren Baghdasaryan <surenb@google.com>
-
- tools/testing/selftests/mm/uffd-common.c |   16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
-
---- a/tools/testing/selftests/mm/uffd-common.c~selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix
-+++ a/tools/testing/selftests/mm/uffd-common.c
-@@ -90,21 +90,29 @@ static int hugetlb_allocate_area(uffd_gl
- 	void *area_alias = NULL;
- 	char **alloc_area_alias;
- 	int mem_fd = uffd_mem_fd_create(size * 2, true);
-+	int ret;
- 
- 	*alloc_area = mmap(NULL, size, PROT_READ | PROT_WRITE,
- 			   (gopts->map_shared ? MAP_SHARED : MAP_PRIVATE) |
- 			   (is_src ? 0 : MAP_NORESERVE),
- 			   mem_fd, offset);
- 	if (*alloc_area == MAP_FAILED) {
-+		ret = -errno;
- 		*alloc_area = NULL;
--		return -errno;
-+		close(mem_fd);
-+		return ret;
- 	}
- 
- 	if (gopts->map_shared) {
- 		area_alias = mmap(NULL, size, PROT_READ | PROT_WRITE,
- 				  MAP_SHARED, mem_fd, offset);
--		if (area_alias == MAP_FAILED)
--			return -errno;
-+		if (area_alias == MAP_FAILED) {
-+			ret = -errno;
-+			munmap(*alloc_area, size);
-+			*alloc_area = NULL;
-+			close(mem_fd);
-+			return ret;
-+		}
- 	}
- 
- 	if (is_src) {
-@@ -341,7 +349,7 @@ int uffd_test_ctx_init(uffd_global_test_
- 	if (ret) {
- 		if (errmsg)
- 			*errmsg = "memory allocation failed";
--		return ret;
-+		goto err_unmap_src;
- 	}
- 
- 	ret = uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_dst, false);
-_
-
+Br, Jarkko
