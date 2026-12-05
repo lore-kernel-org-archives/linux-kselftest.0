@@ -1,49 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481278;
-	b=e+NkzzMxBLwHnDu8X/wmH5ub3TQPXc1UbpY5LKFouZeFm/MTRgjCE913rv734s4AbU6i
-	 k91WO9qidRRdOTS5nqxFplE+6ifcpR+JehGdFLUaG+VhmBwU5bYfKDsJoLdeMo4l/b0zO
-	 TjX+c/E62eUkK6mzzN5MVGdjMBIWYdqLq2COILAUiJnI6kQ2IO/nM0sUG27KGhJcqA5Ef
-	 S6IHhJO3mm+EMr4JcIbNzrV7kR6b4lSB3995GLEEv/Utn6VsYuF2gWgnS2k6sQKXWxcX0
-	 +hEhB6UrEmekKsEjkEd8JIe/QuJo6V6rR6ZUWCRUzO/IO/VRkXXvtQNg+arqMEZzmgg==
+	t=1796482793;
+	b=YWzx0oxHbVcxVLaFHADChgOXEQM+izvcUvekmms0+4DQPxoXDVRz6q1S2lzqnqCzV9l3
+	 OM0+8GIDTdY8snd/fSYRLo8rYbCCLpmTYe2h7gtXEHPZ4cvrliPTmD/HymMYJy3njn/pg
+	 p4AK87S1fxlWibpt/MNlYa6srsFOljjv5+v28iUI6vjUf798hT64vYRaJfroy8uaYgAlJ
+	 iuBGn48PpfK/jk5drenGkY0uuOnHIC8g7CCVs7GAmPixI/iF4qMbwiTy/Wsxj9NSzZ3Xo
+	 qilhGyxGVMyxw1K221NuOwQEdoIREAqcEk3VACk6z7RphDCyc9UdQcfxjweLMy8vBvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481278;
-	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=H+IdhcJ+8iObqpYawrgSKHnZlc5lGzgXF75Qdqq7uDg=;
-	b=Krk03T0YDItcX3TUIreSPr6zVO8KsEayslii2yqZk37T8eAMrPv44sk+ZamMPQKIJD6s
-	 eNGq2N3Zq8JSxpqTXjwaLoZCVzvQF8ocu7zg5/DuiwfhP+19cV89HFCIbdZDR185dSeF/
-	 Nizo3AvwwBEfqUZKKRAvQXOKs8xx2ysPblYWvLtKb6L3EDFLhYVSjVXG3JeeR4kou0g+2
-	 JLcOjUdUmiNaB1yq1KrsoGFgi1YV1pSWy5RJOofgAJxbPurXVN70khNq2uJlQmLvwAuMJ
-	 zsUHP7NAM2/wcL9U9zcjZzT33UbGMElsUXcP9ufMJDkZmJPOwvR3y91Pq8GxH1tRwrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796482793;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OTZGTT6Xw0+d5OduF9j7qPKsD0zJY3VOXfda416kF5Q=;
+	b=ePtr+gQ7W6gcjKPbNhoYgnXWdn6SAa/0g989DqlbSuWL1PBKQaUaITl/MsHTyMyl2V69
+	 gpkaAeOEyKDHzQI0G8Pur9EQG+IQ94QBTJ2+zbxfekbZFqrigYcKwV1qVbX3kviXv6X7z
+	 AhRjFrJtoTBg8UhtEL8HRf70VQ2L7XI3gYqKJkGz96Zz81XBvUKSAjGWaHit47hHSN3Gy
+	 PKQyjm1dT4OkeQFWj3eY7XLDZ1wrQnv4mVwTrQy65quphcApUXfTIWL4eMrKwGc+L47BP
+	 mhnFWuanxoSXvEsqlY9r8oL4WtksJl1xfCPfHku7/tx/4zrdx60kM7p/tz7x/GU6ZNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=weissschuh.net;
-	spf=pass smtp.mailfrom=weissschuh.net;
-	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=Cu+s8pSE;
-	arc=none smtp.remote-ip=159.69.126.157
-Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E82C606A695;
-	Sat,  5 Dec 2026 14:34:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E82C606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=Cu+s8pSE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
-	s=mail; t=1796481274;
-	bh=DCj4zXyFsJ+uKZbRwBWThMfs+PBrkFvhRuxAEV/mr1w=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Cu+s8pSEn+Pn2s3KVBPp6GlepdXUwisP9PjuZYe0C87WItKpnYAulV3bvU1JV/3bo
-	 hUpOUz1H1gMkq9Upvt50NLoVxGKwcJ11f51xsq3e22V+ED4wkNVQ2R2sSTziQ492UU
-	 1HbG5pdlY1AsEXQEvUmEbLS9a36Q497pqCtWyKXk=
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
-Date: Sat, 05 Dec 2026 15:34:32 +0100
-Subject: [PATCH 5/5] selftests: vDSO: vdso_test_correctness: Add tests for
- clock_getres()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B895606A336
+	for <linux-kselftest@vger.kernel.org>; Sat,  5 Dec 2026 14:59:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B895606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 809211fef0bc11f19a56ed5b684f684d-20261205
+X-CTIC-Tags:
+	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
+	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
+	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
+	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NO_NAME
+	SA_TRUSTED, SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS
+	DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD_SPF, GTI_FG_BS
+	GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:10e43cd4-0697-4a24-a0ea-1464486bdd0a,IP:20,
+	URL:0,TC:0,Content:0,EDM:-20,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
+	ON:release,TS:0
+X-CID-INFO: VERSION:1.3.19,REQID:10e43cd4-0697-4a24-a0ea-1464486bdd0a,IP:20,UR
+	L:0,TC:0,Content:0,EDM:-20,RT:0,SF:0,FILE:0,BULK:0,RULE:EDM_GE969F26,ACTIO
+	N:release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:bd364b5170c254314cfe3404c7e9ad3a,BulkI
+	D:261205225945TW9UZHQF,BulkQuantity:0,SF:17|19|66|78|102|127|153|865|898,T
+	C:nil,Content:0|15|50|99,EDM:1|-100,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil,Q
+	S:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,
+	ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_AEC,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 809211fef0bc11f19a56ed5b684f684d-20261205
+X-User: lienze@kylinos.cn
+Received: from ubuntu [(111.193.136.161)] by mailgw.kylinos.cn
+	(envelope-from <lienze@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1326470681; Sat, 05 Dec 2026 22:59:42 +0800
+From: Enze Li <lienze@kylinos.cn>
+To: sj@kernel.org,
+	shuah@kernel.org
+Cc: damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	Enze Li <lienze@kylinos.cn>
+Subject: [PATCH] selftests/damon/access_memory: disable THP for deterministic access pattern
+Date: Sat,  5 Dec 2026 22:59:17 +0800
+Message-ID: <20261205145917.875356-1-lienze@kylinos.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -53,222 +82,66 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261205-vdso-selftests-alarmtimer-v1-5-da2313f7e6b3@weissschuh.net>
-References: <20261205-vdso-selftests-alarmtimer-v1-0-da2313f7e6b3@weissschuh.net>
-In-Reply-To: <20261205-vdso-selftests-alarmtimer-v1-0-da2313f7e6b3@weissschuh.net>
-To: Andy Lutomirski <luto@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Vincenzo Frascino <vincenzo.frascino@arm.com>, 
- Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Mark Brown <broonie@kernel.org>, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796481273; l=6091;
- i=linux@weissschuh.net; s=20221212; h=from:subject:message-id;
- bh=DCj4zXyFsJ+uKZbRwBWThMfs+PBrkFvhRuxAEV/mr1w=;
- b=LU2yL5NGji89DJXt1MHculyZZ/FCmdGalIhbXaIYSO3RBQLjcU0EwJF9bBMxFLF+ipTZ3HD56
- 0rhqQq6fAreC3CIXmuJHrKnCv0uofk1lS4Upw17sQelygrIdnjpInFD
-X-Developer-Key: i=linux@weissschuh.net; a=ed25519;
- pk=KcycQgFPX2wGR5azS7RhpBqedglOZVgRPfdFSPB1LNw=
 
-Make sure that both the system call and the vDSO path return the same
-errors or values.
+The WSS estimation selftest always reports zero with a 100% error when
+the system runs with THP='always'.  The reason is that DAMON clears the
+page table Accessed bits but does not flush the TLB.  If the TLB still
+covers the whole workload, the CPU never walks the page table again, so
+DAMON sees no accesses at all.
 
-Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+Commit 891d206e27dc ("selftests/damon/wss_estimation: test for up to 160
+MiB working set size") tried to fix this by making the workload bigger.
+That only works with base pages, though.  With THP='always', khugepage
+turns the workload into 2MB pages, so even a big working set fits in
+just a few TLB entries.  TLB sizes also differ a lot between CPUs, so
+there is no single working set size that works everywhere.
+
+On a 4 vCPU / 8 GB x86_64 VM, the test fails with THP='always':
+
+    50-th percentile error 1.000000 (expect 10485760, result 0)
+
+Setting THP to 'never' makes it pass at 20MB:
+
+    50-th percentile error 0.001758 (expect 20971520, result 20934656)
+    75-th percentile error 0.002734 (expect 20971520, result 21028864)
+
+So make the workload itself predictable: turn off THP for access_memory
+with prctl(PR_SET_THP_DISABLE).  Then it only uses base pages and DAMON
+can see the accesses no matter how the system is configured.  It is a
+process-wide setting, so one call before the allocations is enough.
+
+Signed-off-by: Enze Li <lienze@kylinos.cn>
 ---
- .../testing/selftests/vDSO/vdso_test_correctness.c | 120 +++++++++++++++++++++
- 1 file changed, 120 insertions(+)
+ tools/testing/selftests/damon/access_memory.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/tools/testing/selftests/vDSO/vdso_test_correctness.c b/tools/testing/selftests/vDSO/vdso_test_correctness.c
-index 5c5a07dd1128..93272c7a0fac 100644
---- a/tools/testing/selftests/vDSO/vdso_test_correctness.c
-+++ b/tools/testing/selftests/vDSO/vdso_test_correctness.c
-@@ -31,6 +31,10 @@ static const char **name;
- #define __NR_clock_gettime64	403
- #endif
+diff --git a/tools/testing/selftests/damon/access_memory.c b/tools/testing/selftests/damon/access_memory.c
+index 567793b11107..9bdd6244b3ba 100644
+--- a/tools/testing/selftests/damon/access_memory.c
++++ b/tools/testing/selftests/damon/access_memory.c
+@@ -7,6 +7,7 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <time.h>
++#include <sys/prctl.h>
  
-+#ifndef __NR_clock_getres_time64
-+#define __NR_clock_getres_time64	406
-+#endif
-+
- #ifndef __kernel_timespec
- struct __kernel_timespec {
- 	long long	tv_sec;
-@@ -46,10 +50,12 @@ int nerrs = 0;
- typedef int (*vgettime_t)(clockid_t, struct timespec *);
+ enum access_mode {
+ 	ACCESS_MODE_ONCE,
+@@ -37,6 +38,11 @@ int main(int argc, char *argv[])
+ 	if (argc > 4 && !strcmp(argv[4], "repeat"))
+ 		mode = ACCESS_MODE_REPEAT;
  
- vgettime_t vdso_clock_gettime;
-+vgettime_t vdso_clock_getres;
- 
- typedef int (*vgettime64_t)(clockid_t, struct __kernel_timespec *);
- 
- vgettime64_t vdso_clock_gettime64;
-+vgettime64_t vdso_clock_getres_time64;
- 
- typedef long (*vgtod_t)(struct timeval *tv, struct timezone *tz);
- 
-@@ -127,10 +133,18 @@ static void fill_function_pointers(void)
- 	if (!vdso_clock_gettime)
- 		printf("Warning: failed to find clock_gettime in vDSO\n");
- 
-+	vdso_clock_getres = (vgettime_t)vdso_sym(version, name[3]);
-+	if (!vdso_clock_getres)
-+		printf("Warning: failed to find clock_getres in vDSO\n");
-+
- #if defined(VDSO_32BIT)
- 	vdso_clock_gettime64 = (vgettime64_t)vdso_sym(version, name[5]);
- 	if (!vdso_clock_gettime64)
- 		printf("Warning: failed to find clock_gettime64 in vDSO\n");
-+
-+	vdso_clock_getres_time64 = (vgettime64_t)vdso_sym(version, name[7]);
-+	if (!vdso_clock_getres_time64)
-+		printf("Warning: failed to find clock_getres_time64 in vDSO\n");
- #endif
- 
- 	vdso_gettimeofday = (vgtod_t)vdso_sym(version, name[0]);
-@@ -154,11 +168,21 @@ static inline int sys_clock_gettime(clockid_t id, struct timespec *ts)
- 	return syscall(__NR_clock_gettime, id, ts);
- }
- 
-+static inline int sys_clock_getres(clockid_t id, struct timespec *ts)
-+{
-+	return syscall(__NR_clock_getres, id, ts);
-+}
-+
- static inline int sys_clock_gettime64(clockid_t id, struct __kernel_timespec *ts)
- {
- 	return syscall(__NR_clock_gettime64, id, ts);
- }
- 
-+static inline int sys_clock_getres_time64(clockid_t id, struct __kernel_timespec *ts)
-+{
-+	return syscall(__NR_clock_getres_time64, id, ts);
-+}
-+
- static inline int sys_gettimeofday(struct timeval *tv, struct timezone *tz)
- {
- 	return syscall(__NR_gettimeofday, tv, tz);
-@@ -328,6 +352,53 @@ static void test_clock_gettime(void)
- 	test_one_clock_gettime(INT_MAX, "invalid");
- }
- 
-+static void test_one_clock_getres(int clock, const char *name)
-+{
-+	struct timespec vdso, sys;
-+	int vdso_ret, sys_ret;
-+
-+	printf("[RUN]\tTesting clock_getres for clock %s (%d)...\n", name, clock);
-+
-+	vdso_ret = VDSO_CALL(vdso_clock_getres, 2, clock, &vdso);
-+	sys_ret = sys_clock_getres(clock, &sys);
-+
-+	if (sys_ret)
-+		sys_ret = -errno;
-+
-+	if (vdso_ret != sys_ret) {
-+		printf("[FAIL]\tInconsistent return values: vdso=%d sys=%d\n",
-+		       vdso_ret, sys_ret);
-+		nerrs++;
-+		return;
++	if (prctl(PR_SET_THP_DISABLE, 1, 0, 0, 0)) {
++		printf("prctl(PR_SET_THP_DISABLE) failed.\n");
++		return -1;
 +	}
 +
-+	if (vdso_ret == 0 && (sys.tv_sec != vdso.tv_sec || sys.tv_nsec != vdso.tv_nsec)) {
-+		printf("[FAIL]\tInconsistent resolution: vdso=%llu.%09ld sys=%llu.%09ld\n",
-+		       (unsigned long long)vdso.tv_sec, vdso.tv_nsec,
-+		       (unsigned long long)sys.tv_sec, sys.tv_nsec);
-+		nerrs++;
-+		return;
-+	}
-+
-+	printf("[OK]\tTest Passed.\n");
-+}
-+
-+static void test_clock_getres(void)
-+{
-+	if (!vdso_clock_getres) {
-+		printf("[SKIP]\tNo vDSO, so skipping clock_getres() tests\n");
-+		return;
-+	}
-+
-+	for (int clock = 0; clock < ARRAY_SIZE(clocknames); clock++)
-+		test_one_clock_getres(clock, clocknames[clock]);
-+
-+	/* Also test some invalid clock ids */
-+	test_one_clock_getres(-1, "invalid");
-+	test_one_clock_getres(INT_MIN, "invalid");
-+	test_one_clock_getres(INT_MAX, "invalid");
-+}
-+
- static void test_one_clock_gettime64(int clock, const char *name)
- {
- 	struct __kernel_timespec start, vdso, end;
-@@ -390,6 +461,53 @@ static void test_clock_gettime64(void)
- 	test_one_clock_gettime64(INT_MAX, "invalid");
- }
- 
-+static void test_one_clock_getres_time64(int clock, const char *name)
-+{
-+	struct __kernel_timespec vdso, sys;
-+	int vdso_ret, sys_ret;
-+
-+	printf("[RUN]\tTesting clock_getres_time64 for clock %s (%d)...\n", name, clock);
-+
-+	vdso_ret = VDSO_CALL(vdso_clock_getres_time64, 2, clock, &vdso);
-+	sys_ret = sys_clock_getres_time64(clock, &sys);
-+
-+	if (sys_ret)
-+		sys_ret = -errno;
-+
-+	if (vdso_ret != sys_ret) {
-+		printf("[FAIL]\tInconsistent return values: vdso=%d sys=%d\n",
-+		       vdso_ret, sys_ret);
-+		nerrs++;
-+		return;
-+	}
-+
-+	if (vdso_ret == 0 && (sys.tv_sec != vdso.tv_sec || sys.tv_nsec != vdso.tv_nsec)) {
-+		printf("[FAIL]\tInconsistent resolution: vdso=%llu.%09lld sys=%llu.%09lld\n",
-+		       (unsigned long long)vdso.tv_sec, vdso.tv_nsec,
-+		       (unsigned long long)sys.tv_sec, sys.tv_nsec);
-+		nerrs++;
-+		return;
-+	}
-+
-+	printf("[OK]\tTest Passed.\n");
-+}
-+
-+static void test_clock_getres_time64(void)
-+{
-+	if (!vdso_clock_getres_time64) {
-+		printf("[SKIP]\tNo vDSO, so skipping clock_getres_time64() tests\n");
-+		return;
-+	}
-+
-+	for (int clock = 0; clock < ARRAY_SIZE(clocknames); clock++)
-+		test_one_clock_getres_time64(clock, clocknames[clock]);
-+
-+	/* Also test some invalid clock ids */
-+	test_one_clock_getres_time64(-1, "invalid");
-+	test_one_clock_getres_time64(INT_MIN, "invalid");
-+	test_one_clock_getres_time64(INT_MAX, "invalid");
-+}
-+
- static void test_gettimeofday(void)
- {
- 	struct timeval start, vdso, end;
-@@ -495,7 +613,9 @@ int main(int argc, char **argv)
- 	fill_function_pointers();
- 
- 	test_clock_gettime();
-+	test_clock_getres();
- 	test_clock_gettime64();
-+	test_clock_getres_time64();
- 	test_gettimeofday();
- 	test_time();
- 
+ 	regions = malloc(sizeof(*regions) * nr_regions);
+ 	for (i = 0; i < nr_regions; i++)
+ 		regions[i] = malloc(sz_region);
 
+base-commit: d0d65ff2e433e741c23715e8359c4a248d432179
 -- 
-2.56.1
+2.53.0
 
