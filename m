@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796447177;
-	b=rC3B5wMwXJp2+MP/7yjetX0dDBq3slMFpgW+B3V+vliDQEkojzs+PVHIhVRXP7B+em9u
-	 iOyNsWZn8X8g185YhoVTeY/EfLcs4yefdElOJQAGZMLVnl1mx+zYIGALvc8Zma+0ObEnu
-	 ABrD3Ck710hRhqn9scR6iIeNHSAk2EAR0Z79cexnamd+hHQxWeqqI9ELsbaf39gak7XlJ
-	 MxRMKz7QmiRLc0R5PJSHhMIiW2sSDPZNJJV769c9qmY5iP7RAi6HLiXNAGnw369YjtpDt
-	 4C6TGFHSmZzc17XT0bK5C5X1KGlvmg7C4z1BE2yLJeWQEX+XBxhc8H+Rfn5IVnXpynQ==
+	b=nGO/Uzb7aI9Z4E0TIX1HvnhPIT3j1oKNhRPKFooDhBuGGktnoJY+JEElkNDJe9mi5AGe
+	 T6cu+6ZN+2SiPvOfNKP9C3ZlPRvBBaXy8IKOhSli1bGXZnKMuXMY+fn+45ud4DgeGGEwq
+	 vNkUafRQwL8Ya2lEwdMAmyopkR2h3LIIT4iZUtn5l5SM1n93nM1pfhkl89lO+QO29cCbU
+	 ihm5K8xKQZf4IZYZPW9vEYXbyjz2Oh1ob7PTqy/+OEg6vl2TZqzyc3o0GZEgmvQwSu0y6
+	 YydXw8O0+ac26o9waohHAYyvuE4X5taftTJP52T66iw6SRY/ZD1WBc/0ov2pHhdmxEw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796447177;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=uJy7FLLTAwpCjIIed9wQA8x2A4u1yhX+dY3ac4mcnaQ=;
-	b=eGUweqS55dKQVLIU+eVKMpVbClbYfYFebmKTDJS8Jv2EozeTLo0PWN2k81uXhzKvmM6I
-	 Z4OgzDiBzEsauWfQAF0NE6qiuec39VyyfUcyJlF70v3HWIAL10HpBRPbXj9UsPxe/nYoU
-	 ACOUHK3CB/ldnIUky4eLx3wrW6cc6Rtan3YVWUtCvhUeIV8Vbc9MU/v+s1T5CuHVXupM9
-	 yzEZYsfBKaKcvrkMLdi0u8oQaR9fxHhdx2Me8eWwAGsGxR8LLi+ghQYJCTPZsZ3/xies4
-	 FTi/7HH818nEo33WrJcPIBwtd8f8oIpNZKTTk7bDwj96+AbR6ORdUHqtqc4Af0uIwAw==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PrCsobiPFRQBZmH9qlmkrgGiidnYDGB0PEOB3ZU+DxI=;
+	b=e4KzHe1ZZj/U0rWuG8yurBBKxUaPej9K6A9CrTBu4Bmji9zi2PMRhqviMW4dZkLAjrz4
+	 94uony7Be6i5+GewT0so319FihVGDCdz0IZpw/+GyaVu7CToVGnfwIdG30MjddxPrpius
+	 +M3idVBqcJUXOcblnWOHHdWg6Cq4CRmppCN0nCMGQN3Q22rde/+E5Fnhpj/+oEBxkuIMC
+	 erqQjAp/Kxe3QhALhylPw4UDd5g2TTq2KVFwGvsSB+raBbdyxdVx9lIfxH/Mg0/5GChEH
+	 +mFK5OrMkBFJAlmC4erUw0wFAjzsVszgXSwBZUzXhHyOuiyLY/r9FmAN2MpzPYJW4xw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaLCTgIC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEXvOWpQ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F7C606A322;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93116606A333;
 	Sat,  5 Dec 2026 05:06:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaLCTgIC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEXvOWpQ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796447176;
-	b=xM7hPmQsc6SSg5GY1o2VUetNLFvFKCkVm6MufP5V21QqfsSlsIXCg8BjkXMIiCi065j/
-	 MPlIirZDy1oJicx2JY9P3/mRDlITDZAitQHQZTpQVvNggmORM6cdRWwCN+20x7pCeEf/T
-	 R3Tm9TkjsEZB3FDvIXXnksEz3UM+VN0gjJDhZDoQZZ2PLmIRdKQNRrXLwtoPufw7z17Ti
-	 aKomCcqJlnxfDkpHYv3vzSZf7cmxHdeekt/SVQzePUNKCD73O54zJ26mB0QqBdKg/mjEm
-	 nUxhMBw+q1BA2V/MOd+sSDBMTMWV7kZiiBeA/+ogAW6qa5JhwiEQd/6bhLnuCp08OPw==
+	t=1796447177;
+	b=kRCt8rm9lhKrg+x234tN4R3vjOBo8LbxnYr8NFRKsOveOVSyeYte6Ckjit0HnvSWcZh8
+	 ca3InfZxLfWA36ymIaaqSHzsU2AJDohZkjDA4HGgHXEviAtF3PSGUaFFBOMX7fSLyrh2c
+	 U6xeGlt9ASvo8BpCGlMzGwD82/k6FOzqQP9nZnNsxpOVPTiP5zTqDLDQBHebSyznubti6
+	 Pg7pP1/a8yHCgy7IFdx3r/JrnaiwuMrpiD0EJGpRrLuicVhWN6SYLNSpkBtnLsPvbZ7DS
+	 esKTtK2K1qSMrAf+o/G+dSf6TlVFkQevI/dxcOhvN0nISOeIUhLmWGsyt1XwptK1Smw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796447176;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=uJy7FLLTAwpCjIIed9wQA8x2A4u1yhX+dY3ac4mcnaQ=;
-	b=ZqwLk9bztEsJF0iOKYWEXEVLJfrZWiy+dm9zc/V0dYm8vEpzytCoU6IZE9f7zFI/nn9W
-	 xM028i5LzpdTRQYRLBewDxgIKPztmjkLaL/TVUdkr7HK5ra4hFrm3NHYQTQqMavDDg4Ei
-	 uWXD6WCRn7v1PTE/8PG1D3QRe3l9rhoRTPZbdZTisXKGqV+5Y5ZHvKBSEGNxTc/eoolW7
-	 5Kt+dTH9gOVWhW8pIKGjNKOCvXzOLlXM+pVkzUVRoInjdEhosXIHJUi0h68Abs0X8W36S
-	 YK9RzL8QJjvUUqxjC/AZsIh+gJejJZ///57enaLe2NGjZkiS0n1BwGriZ4+L6UNvzfQ==
+	c=relaxed/relaxed; t=1796447177;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PrCsobiPFRQBZmH9qlmkrgGiidnYDGB0PEOB3ZU+DxI=;
+	b=K7/l7rlDNnxWvdzYz38onb1uWl8H4A9QMEtA4kxmyPN6Y422rX+xzyZjOuGYTeAqt9dB
+	 Qdxr8A/nPILxNCBNLYMuyk17ji0mkdfLdOMEzip/nurDNTZvCorNSSJ3bmpfpvcYQ61BU
+	 bEos+6L/+nDTHkPMyAEwxwrVOsVuegke+Iuyndh0nn4NtvbhhAuwL0UVca0UmXjgn/rIi
+	 91kKBeJ59U3sP/6dLWAURC/SkKP8gz8m/ImEejiBzD/1WpdVGmS5rldGhsCdcjnPW1bTc
+	 WBoTkFCM7CSeGnh0ULNUUFLl+RIijVqSTTDpHANOGmVCRjyTl8I4IC/lbpmHAGEfEZg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 12DA91F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 5F32C1F00A07;
 	Sat,  5 Dec 2026 05:06:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796447176;
-	bh=uJy7FLLTAwpCjIIed9wQA8x2A4u1yhX+dY3ac4mcnaQ=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=aaLCTgICqERlo23yICruxKvws8QyhtwE8ndSH0NEMTTMPU6q0ZR/yNSblBaTKfXzi
-	 MpWTVrM0gwTxd2QZ5M/cxWjAj77nKY3gz7wsNuR5fZW+2odEVqIY46MeKOyYCsa1of
-	 6LoFBkVtaO+ai5yFOmzkorW01cloCDVPkWwPyH1b35RbrDWOO0qMGzErqd7mFcqAA4
-	 hdX6CRs+H0GVOdTC2VEQPcKt7RnUDwbIKU8b/LcP1+8aNx2JAuUZIqIrDDgSHktue+
-	 m37mv0vCPpFrtIDX92BiOVNF3Tmr+qtgfbarZI0ql7DLv2qZiYXKfcgI6VZ4HnsfFz
-	 a7rThIY/ODHeg==
+	s=k20260515; t=1796447177;
+	bh=PrCsobiPFRQBZmH9qlmkrgGiidnYDGB0PEOB3ZU+DxI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=fEXvOWpQQF3sXTA1TmspnWmcMjiN9B2+dKLZLP1+Ro7+rSaitg4bqAiKCg2+GVqol
+	 0bp8ptqeDxLCsZ92YH4bcKfLj7RptJIo6AzlKYPen3BCKb8zeNzTnWw5A/wICvt+r6
+	 ipnNSHGTTYSjMlfmyMhTx94TxaP9mG9Nr9kGHATwJ31cueFGgv0onoByWOgFr6ymdZ
+	 pv0GXWHMldPlsNN5vmaT1xxtWoK1v63FH2chTzbXWRNRSO9ESKwSBw5iICWAhKH/0S
+	 9CLDnoiBonNhU2om9WkXCG60Ojlri3gfrXDXNf3LpEpNPyQquvx/axVWktX5GW0z3c
+	 siwP+651GKbdA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5ED0850197;
+	by lkml.kernel.org (Postfix) with ESMTP id E11EB50165;
 	Sat,  5 Dec 2026 05:06:15 +0000 (UTC)
 From: Kalash Nainwal via B4 Relay <devnull+kalash.nexthop.ai@kernel.org>
-Subject: [PATCH net-next v4 0/2] tcp: prefer device-bound listeners over
- unbound SO_REUSEPORT ones
-Date: Fri, 04 Dec 2026 22:06:13 -0700
-Message-Id: <20261204-tcp-l3mdev-exempt-ports-v4-0-b2d4465a937c@nexthop.ai>
+Date: Fri, 04 Dec 2026 22:06:14 -0700
+Subject: [PATCH net-next v4 1/2] tcp: prefer a device-bound listener over
+ an unbound SO_REUSEPORT one
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -85,13 +84,9 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAMabE2sC/4XOTY7CMAwF4KugrMcoP01pWXEPxKJNbRo0tFESo
- iLUu5OWDWiEZmnZ73t+sIDeYmD7zYN5TDbYcchD8bNhpm+GM4Lt8swkl6UQkkM0Dn7VtcMEOOH
- VRXCjjwFMTbojbFHpkuW080h2WuUjGzDCgFNkp9cm3NoLmrjAy21vQxz9fX0iiTXxb18SwMEYI
- xvVlKbj9WEp6Ee3bexak+Q7pL9DMkNtLTkpooo0/oHUO7T7DqkMUbXTrRBVQbL8gOZ5fgI81Zk
- VbQEAAA==
-X-Change-ID: 20261120-tcp-l3mdev-exempt-ports-c9f5dfebe356
+Message-Id: <20261204-tcp-l3mdev-exempt-ports-v4-1-b2d4465a937c@nexthop.ai>
+References: <20261204-tcp-l3mdev-exempt-ports-v4-0-b2d4465a937c@nexthop.ai>
+In-Reply-To: <20261204-tcp-l3mdev-exempt-ports-v4-0-b2d4465a937c@nexthop.ai>
 To: "David S. Miller" <davem@davemloft.net>, 
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
  Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
@@ -104,127 +99,273 @@ Cc: Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Kalash Nainwal <kalash@nexthop.ai>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5208; i=kalash@nexthop.ai;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10197; i=kalash@nexthop.ai;
  h=from:subject:message-id;
- bh=oJqRLKEfo1vYAy+j3/hNj+zlWn/2udqqodwx49tDCiQ=;
- b=owEB7QES/pANAwAKAdTKslu1X9B2AcsmYgBrE5vGTyppwrt0LSPkZCYMdD/Qxguxbs2+D0+Ci
- 1boO+o349GJAbMEAAEKAB0WIQSWKdfHnHcAucb08LDUyrJbtV/QdgUCaxObxgAKCRDUyrJbtV/Q
- dls/DACXC0fsG1sBPuvKMYkU1K4lGZs/VUtx3qE40YFYzZN37IlaGEL2KT5lx0GZvxQYj4rj75j
- QjHojjoLabLL5HZXkrTtTOMCNZDLKgEnAIe6zT5dbFKGCTfJDoIeFNXjJKXgSc3FiFkKGYCaOFj
- QvB2ols8ggSG2GOWIayuogmd2f3LMy7+zrIKnwMlDIhzlqBrlQXicF8vJaxhX2DhtKGWalxpLnL
- sxkSMpImtixUzSm+t/ejDeWK3yKfei0Gk2xCVumDdD2LD8WfB8nDoGr0y9RWopu7JL0oGa6fSkg
- Lmx0bTRJ529kIxTG5w6G55WOZTEQ5CQW2E17a8zcZt8kO1E+AX3IWmymKfgKj/ElrdvP4kYeqFV
- /1cDUPtl07iSRTH4GM0KsJ/frZeSyVgtYShMYgv9E9+1vSfLn77B344XpOonWq6vDrdZw3SQjTr
- wyW3PBC+xCEEo5obuVH1/vWXLWEu4YMoha0a57qotDgESpRT9wWCmQnPO6I3+OV+0/GIY=
+ bh=e0AfVAqLt8Jgil0ZQtzuUnDU1MHGzlhtDYr/ASCrboU=;
+ b=owEB7QES/pANAwAKAdTKslu1X9B2AcsmYgBrE5vGH+nHBv0OR1I+InJBCFe3HeBaSVYy3wtIL
+ g1Kw6l3EpSJAbMEAAEKAB0WIQSWKdfHnHcAucb08LDUyrJbtV/QdgUCaxObxgAKCRDUyrJbtV/Q
+ dgSeC/wNtY7qWiarcjw+OO/7VTKPQPCezw09nv4jD2+ZrtvpnI685Hzncx7uRX2ZbLePCz9S/+M
+ VT7+P83Zrv6RzS6LAcmkMnucOmyk1UfwDPRgJO3KPwKKvLCubOXPxO8p6kl66OUt5we0Y9Bsp0p
+ c98wG8/whRuaijfPDnPxCiFvH04P31bhBFiaZuAexrTbOG5cSv9GAAq2jXjnQcuaCkSwFXGKEck
+ C8fUWsnD0g4brN5oYasncYAtP0viWzi5QnGYz6ZtreIfshzkE3Jt0RALEvnJk5gs3ED52qnmamX
+ 3+f66mfPjxMukFRXygSsKc2DPhtmSSyIdAL+fOjA7VrsCeDRgdf6K+BBwq356ULWF3um+g+9iob
+ l96rapNuf04/9kfALHgAfwOS2D9q73mOmnTJglWxRQSzQKn1CKTpbYUUeX+9jq4RqSVCg1XxF5y
+ lvJm6eRtlLLS/L0cpwXSklR+HoHuRZzqo0pCDPguc914/AM+hw41q3vBpxaK/md0vualY=
 X-Developer-Key: i=kalash@nexthop.ai; a=openpgp;
  fpr=9629D7C79C7700B9C6F4F0B0D4CAB25BB55FD076
 X-Endpoint-Received: by B4 Relay for kalash@nexthop.ai/default with
  auth_id=1588
 X-Original-From: Kalash Nainwal <kalash@nexthop.ai>
 Reply-To: kalash@nexthop.ai
+Content-Transfer-Encoding: 7bit
 
-When an unbound TCP listener and a listener bound to a device share a
-port with SO_REUSEPORT, the listener lookup returns whichever is first
-in the listen bucket, so the more specific device-bound listener can
-lose. AF_INET and AF_INET6 reuseport listeners are added at opposite
-ends of the bucket, so the same setup picks different listeners for
-IPv4 and IPv6.
+From: Kalash Nainwal <kalash@nexthop.ai>
 
-We hit this with a BGP daemon in a VRF with tcp_l3mdev_accept=1: only
-the VRF-bound :179 listener had TCP-MD5 keys, and IPv6 peers in the VRF
-reached the unbound listener and came up without MD5. The same happens
-without a VRF, with SO_BINDTODEVICE.
+compute_score() scores a listener bound to a device higher than an
+unbound one, but inet_lhash2_lookup() and inet6_lhash2_lookup() return
+the SO_REUSEPORT pick of the first socket that beats the current best
+score. An unbound and a device-bound listener are never in the same
+reuseport group, so when the unbound one is first in the bucket it
+takes the connections the device-bound one should get. AF_INET
+reuseport listeners are added at the head of the bucket and AF_INET6
+ones at the tail, so the result also differs between IPv4 and IPv6.
 
-v1-v3 added a sysctl to exempt ports from tcp_l3mdev_accept in the
-listener lookup. Following review, v4 drops it and fixes the lookup
-instead (patch 1). Patch 2 replaces the selftest.
+This affects connections that arrive in a VRF with tcp_l3mdev_accept=1,
+for example when only the VRF-bound listener has TCP-MD5 keys, and
+connections that arrive on a device that a listener is bound to with
+SO_BINDTODEVICE.
 
-Notes:
-- The fast reuseport return is kept unless the listen bucket holds a
-  device-bound listener. Each bucket counts its device-bound listeners
-  under the bucket lock, so a bucket without one behaves as before. With
-  one, after a pick from an unbound reuseport group, the lookup walks
-  the rest of the bucket for a device-bound socket, skipping unbound
-  sockets without scoring them. This follows the has_conns check that
-  commit acdcecc61285 added for UDP.
-- If the SK_REUSEPORT program of an unbound group refuses a connection,
-  a matching device-bound listener still gets it. Without one, the
-  connection is refused as before.
-- UDP (udp4_lib_lookup2() and udp6_lib_lookup2()) has the same early
-  return. I can send a follow-up for it if this approach is acceptable.
+Prefer a matching device-bound socket over an unbound one whatever
+their scores, and use the score only between sockets of the same kind.
+After a pick from an unbound reuseport group, keep scanning the bucket
+for a device-bound socket instead of returning the pick.
 
-Testing:
-- New selftest in virtme-ng: all 20 cases pass. Without patch 1, 7
-  cases fail in the expected pattern: IPv4 when the device-bound
-  listener is created first, IPv6 when the unbound one is.
-- Without the SO_BINDTODEVICE update of the count, the IPv4 case with
-  a listener bound after listen() fails.
-- fcnal-test.sh ipv4_tcp (134 tests) and ipv6_tcp (132 tests),
-  reuseport_addr_any, reuseport_dualstack, reuseport_bpf,
-  reuseport_bpf_cpu and so_incoming_cpu pass.
+To keep the fast reuseport return for everyone else, count the
+device-bound listeners in each listening bucket, and only keep
+scanning when the count is not zero. The count is updated under the
+bucket lock when a listener is hashed or unhashed, and when
+SO_BINDTODEVICE changes the device of a hashed listener. This follows
+commit acdcecc61285 ("udp: correct reuseport selection with connected
+sockets"), which falls back to scoring only for reuseport groups that
+have connected sockets.
 
+Update Documentation/networking/vrf.rst, which described the listener
+choice for VRF traffic as unspecified.
+
+Signed-off-by: Kalash Nainwal <kalash@nexthop.ai>
 ---
-Changes in v4:
-- Drop the tcp_l3mdev_exempt_ports sysctl and fix the listener lookup
-  instead: prefer a matching device-bound listener over an unbound one
-  whatever their scores, and after a pick from an unbound reuseport
-  group, keep looking for one when the bucket has device-bound
-  listeners.
-- Update Documentation/networking/vrf.rst, which described the listener
-  choice for VRF traffic as unspecified.
-- Replace the selftest with tcp_bound_dev_listener.sh, which also covers
-  SO_BINDTODEVICE without a VRF, and a listener bound to the VRF after
-  listen() (new nettest --bind-after-listen option).
-- Rebase on current net-next.
-- Link to v3: https://patch.msgid.link/20261127-tcp-l3mdev-exempt-ports-v3-0-f875b1184f26@nexthop.ai
+ Documentation/networking/vrf.rst | 24 +++++++++++------------
+ include/net/inet_hashtables.h    |  3 +++
+ net/core/sock.c                  |  5 +++++
+ net/ipv4/inet_hashtables.c       | 42 +++++++++++++++++++++++++++++++++++++---
+ net/ipv6/inet6_hashtables.c      | 21 +++++++++++++++++---
+ 5 files changed, 77 insertions(+), 18 deletions(-)
 
-Changes in v3:
-- Patch 1: explain in the commit message why this is opt-in instead of
-  a change to the default lookup.
-- Patch 1: drop the fast path annotation from the net_cachelines row;
-  the field is not in a fast path cacheline group.
-- Patch 2: add cases with a listener bound to the VRF slave device, and
-  say in the header that such a listener also matches.
-- Patch 2: stop the listener that must not get the connection instead
-  of waiting for its timeout, so a slow setup cannot make it exit early.
-- Patch 2: do not connect if the listeners did not start.
-- Rebase on current net-next.
-- Link to v2: https://patch.msgid.link/20261125-tcp-l3mdev-exempt-ports-v2-0-b920f3ff8f5e@nexthop.ai
+diff --git a/Documentation/networking/vrf.rst b/Documentation/networking/vrf.rst
+index 0a9a6f968cb9..e49ce85c235e 100644
+--- a/Documentation/networking/vrf.rst
++++ b/Documentation/networking/vrf.rst
+@@ -144,18 +144,18 @@ default VRF are only handled by a socket not bound to any VRF::
+ netfilter rules on the VRF device can be used to limit access to services
+ running in the default VRF context as well.
+ 
+-Using VRF-aware applications (applications which simultaneously create sockets
+-outside and inside VRFs) in conjunction with ``net.ipv4.tcp_l3mdev_accept=1``
+-is possible but may lead to problems in some situations. With that sysctl
+-value, it is unspecified which listening socket will be selected to handle
+-connections for VRF traffic; ie. either a socket bound to the VRF or an unbound
+-socket may be used to accept new connections from a VRF. This somewhat
+-unexpected behavior can lead to problems if sockets are configured with extra
+-options (ex. TCP MD5 keys) with the expectation that VRF traffic will
+-exclusively be handled by sockets bound to VRFs, as would be the case with
+-``net.ipv4.tcp_l3mdev_accept=0``. Finally and as a reminder, regardless of
+-which listening socket is selected, established sockets will be created in the
+-VRF based on the ingress interface, as documented earlier.
++VRF-aware applications (applications which simultaneously create sockets
++outside and inside VRFs) can be used in conjunction with
++``net.ipv4.tcp_l3mdev_accept=1``. With that sysctl value, both a listening
++socket bound to the VRF and an unbound one match connections from the VRF.
++Among listening sockets bound to the same local address, the one bound to the
++VRF (or to the ingress device) is selected, also when the sockets use
++SO_REUSEPORT; the unbound socket only accepts connections from VRFs that have
++no listening socket of their own. A listening socket bound to a specific local
++address is still selected before one bound to the wildcard address, whether or
++not it is bound to a device. Finally and as a reminder, regardless of which
++listening socket is selected, established sockets will be created in the VRF
++based on the ingress interface, as documented earlier.
+ 
+ --------------------------------------------------------------------------------
+ 
+diff --git a/include/net/inet_hashtables.h b/include/net/inet_hashtables.h
+index 44b7e39a1245..4638bf292942 100644
+--- a/include/net/inet_hashtables.h
++++ b/include/net/inet_hashtables.h
+@@ -140,6 +140,8 @@ struct inet_bind_hashbucket {
+ #define LISTENING_NULLS_BASE (1U << 29)
+ struct inet_listen_hashbucket {
+ 	spinlock_t		lock;
++	/* Number of listeners in nulls_head bound to a device */
++	unsigned int		bound;
+ 	struct hlist_nulls_head	nulls_head;
+ };
+ 
+@@ -308,6 +310,7 @@ bool inet_ehash_nolisten(struct sock *sk, struct sock *osk,
+ 			 bool *found_dup_sk);
+ int inet_hash(struct sock *sk);
+ void inet_unhash(struct sock *sk);
++void inet_listen_bound_change(struct sock *sk, int delta);
+ 
+ struct sock *__inet_lookup_listener(const struct net *net,
+ 				    struct sk_buff *skb, int doff,
+diff --git a/net/core/sock.c b/net/core/sock.c
+index aa2fc17b78ef..9ec8a9727be6 100644
+--- a/net/core/sock.c
++++ b/net/core/sock.c
+@@ -644,6 +644,11 @@ static int sock_bindtoindex_locked(struct sock *sk, int ifindex)
+ 	if (ifindex < 0)
+ 		return -EINVAL;
+ 
++	/* Keep the count of device-bound TCP listeners up to date */
++	if (IS_ENABLED(CONFIG_INET) && sk_is_tcp(sk) &&
++	    !sk->sk_bound_dev_if != !ifindex)
++		inet_listen_bound_change(sk, ifindex ? 1 : -1);
++
+ 	/* Paired with all READ_ONCE() done locklessly. */
+ 	WRITE_ONCE(sk->sk_bound_dev_if, ifindex);
+ 
+diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
+index 860145d810ed..86c58dcc16ea 100644
+--- a/net/ipv4/inet_hashtables.c
++++ b/net/ipv4/inet_hashtables.c
+@@ -421,18 +421,33 @@ static struct sock *inet_lhash2_lookup(const struct net *net,
+ 				const int dif, const int sdif)
+ {
+ 	struct sock *sk, *result = NULL;
++	bool result_bound = false, unbound_reuse = false;
+ 	struct hlist_nulls_node *node;
+ 	int score, hiscore = 0;
+ 
+ 	sk_nulls_for_each_rcu(sk, node, &ilb2->nulls_head) {
++		bool bound = sk->sk_bound_dev_if;
++
++		/* A matching device-bound socket is always preferred over an
++		 * unbound one.
++		 */
++		if (!bound && (result_bound || unbound_reuse))
++			continue;
++
+ 		score = compute_score(sk, net, hnum, daddr, dif, sdif);
+-		if (score > hiscore) {
++		if (score > hiscore || (score > 0 && bound && !result_bound)) {
+ 			result = inet_lookup_reuseport(net, sk, skb, doff,
+ 						       saddr, sport, daddr, hnum, inet_ehashfn);
+-			if (result)
++			/* Without device-bound listeners in the bucket, the
++			 * pick of the first matching reuseport group is final.
++			 */
++			if (result && (bound || !READ_ONCE(ilb2->bound)))
+ 				return result;
+ 
+-			result = sk;
++			unbound_reuse = !!result;
++			if (!result)
++				result = sk;
++			result_bound = bound;
+ 			hiscore = score;
+ 		}
+ 	}
+@@ -818,6 +833,8 @@ int inet_hash(struct sock *sk)
+ 			goto unlock;
+ 	}
+ 	sock_set_flag(sk, SOCK_RCU_FREE);
++	if (sk->sk_bound_dev_if)
++		WRITE_ONCE(ilb2->bound, ilb2->bound + 1);
+ 	if (IS_ENABLED(CONFIG_IPV6) && sk->sk_reuseport &&
+ 		sk->sk_family == AF_INET6)
+ 		__sk_nulls_add_node_tail_rcu(sk, &ilb2->nulls_head);
+@@ -853,6 +870,8 @@ void inet_unhash(struct sock *sk)
+ 			reuseport_stop_listen_sock(sk);
+ 
+ 		__sk_nulls_del_node_init_rcu(sk);
++		if (sk->sk_bound_dev_if)
++			WRITE_ONCE(ilb2->bound, ilb2->bound - 1);
+ 		sock_prot_inuse_add(sock_net(sk), sk->sk_prot, -1);
+ 		spin_unlock(&ilb2->lock);
+ 	} else {
+@@ -865,6 +884,22 @@ void inet_unhash(struct sock *sk)
+ 	}
+ }
+ 
++/* A listener changed between unbound and device-bound: update the count
++ * of device-bound listeners in its bucket.
++ */
++void inet_listen_bound_change(struct sock *sk, int delta)
++{
++	struct inet_listen_hashbucket *ilb2;
++
++	if (sk->sk_state != TCP_LISTEN || sk_unhashed(sk))
++		return;
++
++	ilb2 = inet_lhash2_bucket_sk(tcp_get_hashinfo(sk), sk);
++	spin_lock(&ilb2->lock);
++	WRITE_ONCE(ilb2->bound, ilb2->bound + delta);
++	spin_unlock(&ilb2->lock);
++}
++
+ static bool inet_bind2_bucket_match(const struct inet_bind2_bucket *tb,
+ 				    const struct net *net, unsigned short port,
+ 				    int l3mdev, const struct sock *sk)
+@@ -1305,6 +1340,7 @@ void __init inet_hashinfo2_init(struct inet_hashinfo *h, const char *name,
+ 
+ 	for (i = 0; i <= h->lhash2_mask; i++) {
+ 		spin_lock_init(&h->lhash2[i].lock);
++		h->lhash2[i].bound = 0;
+ 		INIT_HLIST_NULLS_HEAD(&h->lhash2[i].nulls_head,
+ 				      i + LISTENING_NULLS_BASE);
+ 	}
+diff --git a/net/ipv6/inet6_hashtables.c b/net/ipv6/inet6_hashtables.c
+index 1eea584d80df..ecebac66ba0c 100644
+--- a/net/ipv6/inet6_hashtables.c
++++ b/net/ipv6/inet6_hashtables.c
+@@ -192,18 +192,33 @@ static struct sock *inet6_lhash2_lookup(const struct net *net,
+ 		const unsigned short hnum, const int dif, const int sdif)
+ {
+ 	struct sock *sk, *result = NULL;
++	bool result_bound = false, unbound_reuse = false;
+ 	struct hlist_nulls_node *node;
+ 	int score, hiscore = 0;
+ 
+ 	sk_nulls_for_each_rcu(sk, node, &ilb2->nulls_head) {
++		bool bound = sk->sk_bound_dev_if;
++
++		/* A matching device-bound socket is always preferred over an
++		 * unbound one.
++		 */
++		if (!bound && (result_bound || unbound_reuse))
++			continue;
++
+ 		score = compute_score(sk, net, hnum, daddr, dif, sdif);
+-		if (score > hiscore) {
++		if (score > hiscore || (score > 0 && bound && !result_bound)) {
+ 			result = inet6_lookup_reuseport(net, sk, skb, doff,
+ 							saddr, sport, daddr, hnum, inet6_ehashfn);
+-			if (result)
++			/* Without device-bound listeners in the bucket, the
++			 * pick of the first matching reuseport group is final.
++			 */
++			if (result && (bound || !READ_ONCE(ilb2->bound)))
+ 				return result;
+ 
+-			result = sk;
++			unbound_reuse = !!result;
++			if (!result)
++				result = sk;
++			result_bound = bound;
+ 			hiscore = score;
+ 		}
+ 	}
 
-Changes in v2:
-- Patch 1: only build the sysctl with CONFIG_NET_L3_MASTER_DEV, next to
-  tcp_l3mdev_accept.
-- Patch 1: say in the docs that only listener lookup changes, and that
-  a listener bound to the receiving device also matches.
-- Patch 1: add the field to net_cachelines/netns_ipv4_sysctl.rst.
-- Patch 2: wait for the listeners with ss instead of a fixed sleep.
-- Patch 2: skip if VRF is not supported; fail if setup fails.
-- Patch 2: require a timeout from the listener that must not get the
-  connection.
-- Patch 2: use ALL_TESTS and check_gen_prog; fix shellcheck warnings.
-- Wrap lines at 80 columns.
-- Link to v1: https://patch.msgid.link/20261120-tcp-l3mdev-exempt-ports-v1-0-ccc2a3a6cd09@nexthop.ai
-
----
-Kalash Nainwal (2):
-      tcp: prefer a device-bound listener over an unbound SO_REUSEPORT one
-      selftests: net: add tcp_bound_dev_listener test
-
- Documentation/networking/vrf.rst                   |  24 +-
- include/net/inet_hashtables.h                      |   3 +
- net/core/sock.c                                    |   5 +
- net/ipv4/inet_hashtables.c                         |  42 ++-
- net/ipv6/inet6_hashtables.c                        |  21 +-
- tools/testing/selftests/net/Makefile               |   1 +
- tools/testing/selftests/net/nettest.c              |  17 +-
- .../selftests/net/tcp_bound_dev_listener.sh        | 308 +++++++++++++++++++++
- 8 files changed, 401 insertions(+), 20 deletions(-)
----
-base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
-change-id: 20261120-tcp-l3mdev-exempt-ports-c9f5dfebe356
-
-Best regards,
---  
-Kalash Nainwal <kalash@nexthop.ai>
+-- 
+2.43.0
 
 
