@@ -1,87 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796462208;
-	b=b+lUqUt6cTu+gCqfJfVab9nveeAsNZZ0a7chV2Wzkmqdlay4vtoKXYHPmIuXCm1ndkW4
-	 +QHnL/fUvYoP4+FEpA3PRKYOu3YTmf+BnDhRWxw2Yy/P9YoRspZfXFjIG5nmziJpZO+Ia
-	 AoFrb/2S5BSug4J+sU2D+yqLcZNaQsvydEdu0HvQpA99JZWAkbw3olIBb8VRdbmDX5U8H
-	 hTbLLa0hOkg6K3bqbNgiNa+Ggq22Lztzr49LmpRWD9Q99jUvCJPQjzvKm3sdXjR3NDF4x
-	 2hvB8r6MDQTZxOhxAE8lmlN4+ehQgVICnEfECf8eTS5NW+BuYBLl2Tb11Yra8pMuwTA==
+	t=1796462572;
+	b=exAhmbzO6R8g+Nfx1tGbvpEap2ahy8bJh9tt7jQbvMeTOaYz3s6vowllEeCyNQ+Z2S3D
+	 EyldxNyg9uTwQdNtrcqkNvteEq6Jbb+hUg5jDHp8fy9+zQ/T+eaUcb1RX7Xa/0ltV+9JH
+	 hiYzAF60Hn3vkQUosHdromjuP4f+GwtJtYudsqtiZgLG9hAqkIuPWTf1LsLZo10I89I5r
+	 qHTQJwhw42giBo+F9aTm3L4prrvGt27e7IKIZGjYr/aIyosYN1LHswUhwFU/cLDYenPDG
+	 omblvG9jGQ6e4nh1Z9kHv0ykQD1ri74h6c/nm2W59wyCMHREbx13qtMUzvcPqBm4ZWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796462208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796462572;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=hYJN6SFZkmsLEWNhgYLZrnEiNe/SNJW9esbxt+5LSag=;
-	b=cSAzIxBKkU6z3PYj4nLZP3djetkELE4ByKhCUUd8hNguxVCjRT6//eMeOj0mGsBaygry
-	 /9nW0bhns2+PJs7IUhUb0SWdijFauXs43ShSQdCNFGpiIUIup2c4VEPYCvrZOLxb99iH2
-	 Acy8g1ohskz+FaCm9e36R9GmUedtOgBStxtXFwFH14+PswgRBF1cFNEpsoYEoZXoS4lXz
-	 DUX6lQWvRRMnhSZT7OvRgaw/hcuaOvPptqLK1r7v+pEPc6/CMW3nDhtpbMsvdHWlaCYpe
-	 sozyVrSWrYV8gwpe3UDSePrdrTT07YMVYgKfLiLsIaZhTWDx89SKkvuXe4i5o6sBFyg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lJ3VTYFiRXs5xEKWvq7wLTP4V4NC88YEC6QO05ssWu4=;
+	b=hnM+2lpbzMq+OYUnlitccDx0/P/D+7iGG4qxDeXuCDZDpGtKSLl2vblz4lyUagIXSSVH
+	 wn7ubPKHCFfuALAC+ladBxG9vxpX8JC4Ln3erFngO4N6+s4a7/VAyH79Boa4HB6lo1wu+
+	 DK3dZ2tLWCCZ6A3C0HBQvJ/h47rLCVRbu6cTmEnzzMz7P6jEupY4IYAAbMxGgF9a5eAde
+	 LxuKPBiCgCDEV0KGPcmnhiw3B157BxtTIc7YwpsH82Yh+rjqS+sqvLfvjaj+JznYhlq0f
+	 OMxA+T7KzJEmx5Ty2ssCCKxxxxwQ5LDcY5xZFJVMvP/4KPdYxUurZjvxjiFovC1Gh0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SlWD+kV2;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q6HEj904;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27444606A322
-	for <linux-kselftest@vger.kernel.org>; Sat,  5 Dec 2026 09:16:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27444606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1661606A322
+	for <linux-kselftest@vger.kernel.org>; Sat,  5 Dec 2026 09:22:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1661606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SlWD+kV2
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f09190e85fso3207275ad.3
-        for <linux-kselftest@vger.kernel.org>; Sat, 05 Dec 2026 01:16:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q6HEj904
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so11945195e9.3
+        for <linux-kselftest@vger.kernel.org>; Sat, 05 Dec 2026 01:22:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796462206; x=1797067006; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=hYJN6SFZkmsLEWNhgYLZrnEiNe/SNJW9esbxt+5LSag=;
-        b=SlWD+kV2ALu0ToF4m64ldOaG3YNNxNFQRdXijh1M353FnsNjzLUBD5Ps/DWXtvDWVl
-         sX0+jukP5+a4lFLO4GajwRzS0MPejT78WzulLg/MPVNSrslv4IINOOfBf2gOBj1n5EEq
-         Th/ZAxeCcdoN8j0uivXVyEou31LLbXdZt25YFcvlispKSLJRpeRQ1Yj0cJywxs+CWUq1
-         sUvYmbS2ePMj5TjlCuD4NFqHVM3YQtCGW05XdkiRXmRF4Fl7kojVXzmb0iPiTFMYWs2l
-         +GYybu1qF2wJzOFyRjO6iOA3xoyCytHn6JuSrZFbDfqEVtCQhaMhXpJoHRrPmJK9qL4B
-         Gljg==
+        d=gmail.com; s=20260707; t=1796462570; x=1797067370; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lJ3VTYFiRXs5xEKWvq7wLTP4V4NC88YEC6QO05ssWu4=;
+        b=Q6HEj904pfNq8aBKYlbC3ueCeVBlcuzKA3TqTwPRSZS8jcEQc/irgUHYDutS8kXgvo
+         7VJiShojWqPwIiKbXwR6f5AD2n+GzIUwEc+OPpPGVCf/sYBCz9OH9ETUWXOmo+mMh0Hb
+         qF/5f4n0YIku6sXU0ryjSLUFNkht7cugs2ZyXjboexSAl//5GeAqgZMFMphC8DKkd9lW
+         cEFAM0qSg4y5/kQ8PjUGskTuozGPQpsw/IeQ913wCCkJur+XpmnefKVDYeZUg9ZoC1Vn
+         ciXgRTCl6Xfhb3/U5eMUU5uTk4rPXFIZt842sYQs0z/nkxxV1beWZIdmAcRQt+Tsqgjs
+         aQiA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796462206; x=1797067006;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=hYJN6SFZkmsLEWNhgYLZrnEiNe/SNJW9esbxt+5LSag=;
-        b=aJA1jICQD42tMY3okaBLrVg/77S9U+z/HSdg1HcoBeJFDXk3Tf+gXAna39iicITxX4
-         vYE/QMfDVgzncwi0bN/Q+QA/fV6jQfm5y1KF+/bXhqPFaOgfuw13Pahb0Co+CtMxRQjh
-         a5sS/LoWCOP/z/2pvMH1PfHH7IyIZEPYoqt7uDw/Lxd9EodNNslN5Te+W7kFG7g1u+20
-         uIM23pKpb5KKNKFyjTqkt7CqDkI0mowJCByL0nEDFU3sEzAIGZwSPCTqMEav3a9mBLvg
-         gATkVEoHC/U8RjAxOJ4MI664HuTIMxioJJKcSEY9WinYuVT9vcAzJ2gOWCZ5cjOh5X80
-         h20g==
-X-Forwarded-Encrypted: i=1; AL+hErHXmScOOCgfdKz0WHvrNXwDlt4YyqicnC2ThomhLkArXtWQYyAkCw5BN5ZamXpSTCcjx1aN5K/SJGUlYsClB7w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGaS5UcYvYz7OamM8b0YokM4f24oOyDahy7V5rmp8uW+VDVVp52
-	+tJ80CvzsPaZuiscxrXenpQGYo8qk7uGu7kvPvZ+j7Q0aKwGFNqBUasfCLvUYA==
-X-Gm-Gg: AZFdTZd/UDobpHxDwOca8o9zt3SDIiJRqL3CZDSjE59InIQjSTFVnwAQ7cpE2C5ih7k
-	vwc+RHq9tJP5/6T/loFivf33UZXGnuMUUm1cg9cyBsiv5HY01QPJPpkGLO71s83K0Y1QkKGHsAE
-	KprX1F1RCGJKJybJv+2+gtLQsDqepqM4e9KtjmcEI5WpFpcnN+MB4A8YlS86+JFctKfoOAkeeuF
-	GU1eg33qNP2T/vGe738UYVmhD/MfC5y6s7VZtfKEEz0NDzzSLYi7LAUjEiCI/Vxr0uVtFFoRqrY
-	YJoH8zHsBYyBclxzliCI7nm1vlvDj9rODPZxiQk35b+F1vP6vAarMC9dB4cbawdy73UX/L29r0G
-	bHssPDEOuHk6XfYUyGKSLH3HFGwu8O2JslKF1TbWb0jPgQmU9roYplw4sDH3q9OJRElOQYDDg2W
-	pQAntFJlOP5VRca7GzKs3f4qasx1Bpnfek8mzhTjuatZBcHWfXseS1/8L+gp8wGE83Ft5ICvN+S
-	Gmsl9S6yv1+wTsZNo8qZ1vC0DDDK+zFb9PAf1LGA5MOuvwlyqgeiXK+yCsSoaHv8eSNcVwvnbdD
-	/fHHKjZlkJHA+jPillxS82dwh62W5oEOY3Fb
-X-Received: by 2002:a17:903:2ce:b0:2f0:33d8:f88d with SMTP id d9443c01a7336-2f1e7fc1735mr32501295ad.0.1796462206293;
-        Sat, 05 Dec 2026 01:16:46 -0800 (PST)
-Received: from [192.168.20.112] ([2400:4050:d860:9700:75bf:9e2e:8ac9:3001])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9e40sm24644955ad.23.2026.12.05.01.16.44
+        d=1e100.net; s=20260707; t=1796462570; x=1797067370;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lJ3VTYFiRXs5xEKWvq7wLTP4V4NC88YEC6QO05ssWu4=;
+        b=dwrS/5WRq79FiWLaONX3YokRfvus6GKolkJy8AjTU0StpTd0jibKiyRG+K5s11+0pb
+         R8FCs+s7ojozdvYji5COLsHXdwdRNN5j1cSNOqslgBMdlJdGimmiSjvsgvEdYY0VxwnQ
+         C/X8FlVhipUCihVhKi5vGfepTJXxIAJi7TyhzYdsMw07uGdP+OSvX5D2iQfYF5XnCIa+
+         N9fbQvpX2CHWRMGT1J0gD7Ab030zS4upquolzHInCUm3A/wIWMWOLyglX3ysviaOQNDS
+         lVqlzmyD2w3oOtY29H+YkQUVKXWlN4mKrD/oobpfsHjD+zavfkF8U7QumlqV/zT/4Psr
+         DEyA==
+X-Forwarded-Encrypted: i=1; AL+hErHLk3zzZcZR0x1O47rSUwmCM0PdBMHYfj1gF3J7FdmnU6iKapmzcFuUaaVF36kZ/e4vWaz/kLYT53YMpbb2zCQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+kO/pnbdvpJFNmwM8LCnYe6EDy2Ohywfr4SognoTPNVQbfUEaZ
+	el3A4LvaDtl1FJ2BdMAUVT5Ty28OrYhZQC1icwAqC9mngCoyrld+iD8o
+X-Gm-Gg: AZFdTZfBhLTtDynVxch3S1sIbj/7OK7MEVUyE1VLqm1GAB6OfsJgAGlM3ZhjUD4ATLV
+	WO5FcaA9Yect3x5x7NoZwsvACb2kMz/q2WDLyummzT1RI6podVrOhwhxS4dWBKEyr8BgVoOd97F
+	0b2bgCke77IAM1faYtMwPL3o0du+fJefIGp7ssL2ZPYB1hSomUAa2pM6S01rsmXQf1K2dujvPSO
+	d87oriAtZNS+t6Y2ovM9dSuTF9iLuh4NI1IYq25EvaLO6OHhENXNIBjt8TM1juV7nZzWOy987IY
+	i3QdMi5Vu5v69M09kLuFxeMToPv12Oy7kZjBMPoj0G2GmmQBreATKDaLtYhlGqQXYJLG0t/BgYv
+	mMQg6iFuhRImZ2MkR/vkR/dAycuw/rQxgFVopAcqywellt7vhtg7+f36GBPvubIsAz4d0w9K+ql
+	LOgBsSFFCeabLeQcTrDUtGp22CMh2HnWWgxflAnOUz3k3UU3xyfsXmFSa2kKYjTp3mU58H3d8gY
+	A7Qka0R6KUfQPGr4qezKz5qimGtWTFny/iddO59kWsxyOA+ymKlhi0UTK9wmq+A6Pae2dZe2EN7
+	P6F1uM0schGOgVN2v4viPYbHFBTTLeUqfPKpyh8JjTZmZaunQKbiMxsa7aWc5sP7ykHcSAs=
+X-Received: by 2002:a05:600c:3acd:b0:4a4:3a2d:15da with SMTP id 5b1f17b1804b1-4bbeb8cafadmr82631205e9.15.1796462570178;
+        Sat, 05 Dec 2026 01:22:50 -0800 (PST)
+Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe21895edsm219288115e9.15.2026.12.05.01.22.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 01:16:45 -0800 (PST)
-From: Masaharu Noguchi <nogunix@gmail.com>
-Date: Sat, 05 Dec 2026 18:16:42 +0900
-Subject: [PATCH] lib/tests: add KUnit tests for generic radix trees
+        Sat, 05 Dec 2026 01:22:49 -0800 (PST)
+From: Christian Sagstetter <christian.sagstetter@gmail.com>
+To: Shuah Khan <shuah@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Charlie Jenkins <thecharlesjenkins@gmail.com>,
+	linux-kselftest@vger.kernel.org,
+	linux-riscv@lists.infradead.org
+Subject: [PATCH] selftests/riscv: Report mmap layout test failures
+Date: Sat,  5 Dec 2026 09:21:51 +0000
+Message-ID: <20261205092151.1904374-1-christian.sagstetter@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -91,458 +99,54 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-genradix-kunit-v1-1-c8ca8001a982@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MWwqAIBAF0K0M9zuhTCXcSvTRY7IhsNCKINp70
- FnAeZA5CWd4epD4kixbhKeqIIxLHwMrmeAJutSu0qVVgWPqJ7nVekY51Dg401hT184ZFIQ98Sz
- 3H7bd+358F5aVYAAAAA==
-X-Change-ID: 20261205-genradix-kunit-cb6485433664
-To: Andrew Morton <akpm@linux-foundation.org>, 
- Kent Overstreet <kent.overstreet@linux.dev>
-Cc: linux-kernel@vger.kernel.org, kunit-dev@googlegroups.com, 
- linux-kselftest@vger.kernel.org, Masaharu Noguchi <nogunix@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796462204; l=14141;
- i=nogunix@gmail.com; s=20261202; h=from:subject:message-id;
- bh=rvGkXoecMBLTYbG55/6+2oSYxnLSomGb2XJNRwJBn60=;
- b=GHXeK/hVLRhpIqlU6ELehrFO2KfVkWbxhv7oipfQfOtUkkFeEuIsvy7ATLLGLHWe+ZAAKZzS5
- 87n8AnKDbtRB1oUQgFIotolK5rX8AWmhDNZgeiByrDiY/hBcovlHiAn
-X-Developer-Key: i=nogunix@gmail.com; a=ed25519;
- pk=NgtNsZ+zeVmdqlocewi1nv2/pD3VYxk5S++pnPHKDf8=
+Content-Transfer-Encoding: 8bit
 
-lib/generic-radix-tree.c provides typed sparse arrays (GENRADIX) used
-across the kernel, but currently has no KUnit regression tests.
+run_mmap.sh returns the status of the ulimit command that restores the
+stack limit. For example, on riscv64, running the script with an
+unlimited stack makes mmap_default fail its top-down layout assertion.
+Even so, kselftest reports that run_mmap.sh passed.
 
-Add a KUnit test suite (lib/tests/genradix_kunit.c) covering the core
-semantics of generic radix trees:
+Remember failures from either binary. Run mmap_bottomup only when the
+unlimited stack it needs can be set. If that fails and mmap_default
+passed, return KSFT_SKIP. The script runs in its own process, so its
+stack limit needs no restoration.
 
- - empty tree lookups and forward/reverse iteration
- - basic allocation, zero-initialization, and idempotent re-allocation
- - sparse indexing across multiple tree depths
- - non-power-of-two element sizes (12-byte struct with node remainder)
-   for offset calculation and forward/reverse iteration
- - genradix_for_each_from() and genradix_for_each_reverse()
- - genradix_prealloc() and genradix_ptr_alloc_preallocated()
- - genradix_free() and tree reuse
- - boundary iterator peek behavior at SIZE_MAX and past tree depth
+Codex helped find the issue, write the fix and changelog, and verify
+the results with kselftest in a riscv64 QEMU guest.
 
-Tested under ARCH=um with:
-  ./tools/testing/kunit/kunit.py run \
-    --kconfig_add CONFIG_GENRADIX_KUNIT_TEST=y 'genradix'
-
-Sample KUnit output:
-
-    [PASSED] genradix_test_empty
-    [PASSED] genradix_test_basic_alloc_and_lookup
-    [PASSED] genradix_test_sparse_growth
-    [PASSED] genradix_test_non_pow2_struct
-    [PASSED] genradix_test_iter_from_and_reverse
-    [PASSED] genradix_test_prealloc
-    [PASSED] genradix_test_ptr_alloc_preallocated
-    [PASSED] genradix_test_free_and_reuse
-    [PASSED] genradix_test_iter_boundary
-    ==================== [PASSED] genradix =====================
-    Testing complete. Ran 9 tests: passed: 9
-
-Also verified W=1 compilation of lib/tests/genradix_kunit.o with no
-warnings.
-
-Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
+Fixes: 4d0c04eac0c2 ("RISC-V: mm: Add tests for RISC-V mm")
+Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
 ---
-Note: An LLM (Gemini) was used to help draft the initial test cases and
-commit message; all changes were reviewed, verified, and signed off by
-the submitter.
----
- MAINTAINERS                |   1 +
- lib/Kconfig.debug          |  15 +++
- lib/tests/Makefile         |   1 +
- lib/tests/genradix_kunit.c | 321 +++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 338 insertions(+)
+ tools/testing/selftests/riscv/mm/run_mmap.sh | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 84cb98ef4c49..3856db8e9424 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -11304,6 +11304,7 @@ S:	Supported
- C:	irc://irc.oftc.net/bcache
- F:	include/linux/generic-radix-tree.h
- F:	lib/generic-radix-tree.c
-+F:	lib/tests/genradix_kunit.c
+diff --git a/tools/testing/selftests/riscv/mm/run_mmap.sh b/tools/testing/selftests/riscv/mm/run_mmap.sh
+index ca5ad7c48..1e53f6bf9 100755
+--- a/tools/testing/selftests/riscv/mm/run_mmap.sh
++++ b/tools/testing/selftests/riscv/mm/run_mmap.sh
+@@ -1,12 +1,15 @@
+ #!/bin/sh
+ # SPDX-License-Identifier: GPL-2.0
  
- GENERIC RESISTIVE TOUCHSCREEN ADC DRIVER
- M:	Eugen Hristev <ehristev@kernel.org>
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 2d22638ec13a..01771c362fba 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -2845,6 +2845,21 @@ config ERRSEQ_KUNIT_TEST
+-original_stack_limit=$(ulimit -s)
++ret=0
  
- 	  If unsure, say N.
+-./mmap_default
++./mmap_default || ret=1
  
-+config GENRADIX_KUNIT_TEST
-+	tristate "KUnit test for generic radix trees" if !KUNIT_ALL_TESTS
-+	depends on KUNIT
-+	default KUNIT_ALL_TESTS
-+	help
-+	  This builds the generic radix tree KUnit test suite.
-+	  It tests allocation, sparse lookup, forward and reverse iteration,
-+	  non-power-of-two element sizes, preallocation, and cleanup of
-+	  generic radix trees (lib/generic-radix-tree.c).
+-# Force mmap_bottomup to be ran with bottomup memory due to
+-# the unlimited stack
+-ulimit -s unlimited
+-./mmap_bottomup
+-ulimit -s $original_stack_limit
++# An unlimited stack selects the bottom-up mmap layout at exec.
++if ulimit -s unlimited; then
++	./mmap_bottomup || ret=1
++elif [ "$ret" -eq 0 ]; then
++	ret=4 # KSFT_SKIP
++fi
 +
-+	  For more information on KUnit and unit tests in general please refer
-+	  to the KUnit documentation in Documentation/dev-tools/kunit/.
-+
-+	  If unsure, say N.
-+
- config KFIFO_KUNIT_TEST
- 	tristate "KUnit Test for the generic kernel FIFO implementation" if !KUNIT_ALL_TESTS
- 	depends on KUNIT
-diff --git a/lib/tests/Makefile b/lib/tests/Makefile
-index df0537e1b91f..9658b0051058 100644
---- a/lib/tests/Makefile
-+++ b/lib/tests/Makefile
-@@ -23,6 +23,7 @@ CFLAGS_fortify_kunit.o += $(DISABLE_STRUCTLEAK_PLUGIN)
- obj-$(CONFIG_FORTIFY_KUNIT_TEST) += fortify_kunit.o
- CFLAGS_test_fprobe.o += $(CC_FLAGS_FTRACE)
- obj-$(CONFIG_FPROBE_SANITY_TEST) += test_fprobe.o
-+obj-$(CONFIG_GENRADIX_KUNIT_TEST) += genradix_kunit.o
- obj-$(CONFIG_GLOB_KUNIT_TEST) += glob_kunit.o
- obj-$(CONFIG_HASHTABLE_KUNIT_TEST) += hashtable_test.o
- obj-$(CONFIG_HASH_KUNIT_TEST) += test_hash.o
-diff --git a/lib/tests/genradix_kunit.c b/lib/tests/genradix_kunit.c
-new file mode 100644
-index 000000000000..93b20ee14cc5
---- /dev/null
-+++ b/lib/tests/genradix_kunit.c
-@@ -0,0 +1,321 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * KUnit tests for the generic radix tree (lib/generic-radix-tree.c).
-+ *
-+ * Exercises allocation, zero-initialization, sparse indexing across
-+ * multiple tree depths, power-of-two and non-power-of-two element sizes,
-+ * forward and reverse iteration, preallocation, boundary peek behavior,
-+ * and freeing/reinitialization.
-+ */
-+#include <kunit/resource.h>
-+#include <kunit/test.h>
-+
-+#include <linux/generic-radix-tree.h>
-+#include <linux/gfp.h>
-+#include <linux/limits.h>
-+#include <linux/module.h>
-+
-+struct odd_entry {
-+	u32 a;
-+	u32 b;
-+	u32 c;
-+};
-+
-+struct u64_radix_ctx {
-+	GENRADIX(u64) radix;
-+};
-+
-+struct odd_radix_ctx {
-+	GENRADIX(struct odd_entry) radix;
-+};
-+
-+static void genradix_test_free_action(void *data)
-+{
-+	__genradix_free(data);
-+}
-+
-+static struct u64_radix_ctx *alloc_u64_radix(struct kunit *test)
-+{
-+	struct u64_radix_ctx *ctx;
-+
-+	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, ctx);
-+	genradix_init(&ctx->radix);
-+	KUNIT_ASSERT_EQ(test,
-+			kunit_add_action_or_reset(test, genradix_test_free_action,
-+						  &ctx->radix.tree),
-+			0);
-+	return ctx;
-+}
-+
-+static void genradix_test_empty(struct kunit *test)
-+{
-+	struct u64_radix_ctx *ctx = alloc_u64_radix(test);
-+	struct genradix_iter iter;
-+	u64 *p;
-+	unsigned int count = 0;
-+
-+	KUNIT_EXPECT_NULL(test, genradix_ptr(&ctx->radix, 0));
-+	KUNIT_EXPECT_NULL(test, genradix_ptr(&ctx->radix, 1024));
-+	KUNIT_EXPECT_NULL(test, genradix_ptr_inlined(&ctx->radix, 0));
-+
-+	genradix_for_each(&ctx->radix, iter, p)
-+		count++;
-+	KUNIT_EXPECT_EQ(test, count, 0U);
-+
-+	genradix_for_each_reverse(&ctx->radix, iter, p)
-+		count++;
-+	KUNIT_EXPECT_EQ(test, count, 0U);
-+}
-+
-+static void genradix_test_basic_alloc_and_lookup(struct kunit *test)
-+{
-+	struct u64_radix_ctx *ctx = alloc_u64_radix(test);
-+	u64 *p1, *p2;
-+
-+	p1 = genradix_ptr_alloc(&ctx->radix, 0, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, p1);
-+	KUNIT_EXPECT_EQ(test, *p1, 0ULL);
-+
-+	*p1 = 0xdeadbeefcafebabeULL;
-+
-+	/* Re-allocating the same index returns the same slot without zeroing. */
-+	p2 = genradix_ptr_alloc(&ctx->radix, 0, GFP_KERNEL);
-+	KUNIT_EXPECT_PTR_EQ(test, p2, p1);
-+	KUNIT_EXPECT_EQ(test, *p2, 0xdeadbeefcafebabeULL);
-+
-+	KUNIT_EXPECT_PTR_EQ(test, genradix_ptr(&ctx->radix, 0), p1);
-+	KUNIT_EXPECT_PTR_EQ(test, genradix_ptr_inlined(&ctx->radix, 0), p1);
-+}
-+
-+static void genradix_test_sparse_growth(struct kunit *test)
-+{
-+	static const size_t indices[] = { 0, 1, 63, 64, 512, 4096, 100000, 1000000 };
-+	struct u64_radix_ctx *ctx = alloc_u64_radix(test);
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(indices); i++) {
-+		u64 *p = genradix_ptr_alloc(&ctx->radix, indices[i], GFP_KERNEL);
-+
-+		KUNIT_ASSERT_NOT_NULL(test, p);
-+		KUNIT_EXPECT_EQ(test, *p, 0ULL);
-+		*p = (u64)indices[i] + 1;
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(indices); i++) {
-+		u64 *p = genradix_ptr(&ctx->radix, indices[i]);
-+
-+		KUNIT_ASSERT_NOT_NULL(test, p);
-+		KUNIT_EXPECT_EQ(test, *p, (u64)indices[i] + 1);
-+	}
-+
-+	/* Unallocated intermediate and out-of-range indices return NULL. */
-+	KUNIT_EXPECT_NULL(test, genradix_ptr(&ctx->radix, 50000));
-+	KUNIT_EXPECT_NULL(test, genradix_ptr(&ctx->radix, 2000000));
-+}
-+
-+static void genradix_test_non_pow2_struct(struct kunit *test)
-+{
-+	/*
-+	 * 12 bytes does not evenly divide GENRADIX_NODE_SIZE (512), leaving
-+	 * a node remainder and exercising the non-power-of-two offset and
-+	 * iterator advance/rewind paths.
-+	 */
-+	static const size_t indices[] = { 0, 1, 41, 42, 43, 84, 200, 5000 };
-+	struct odd_radix_ctx *ctx;
-+	struct genradix_iter iter;
-+	struct odd_entry *p;
-+	unsigned int i, found;
-+
-+	static_assert(sizeof(struct odd_entry) == 12);
-+	static_assert(GENRADIX_NODE_SIZE % sizeof(struct odd_entry) != 0);
-+
-+	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, ctx);
-+	genradix_init(&ctx->radix);
-+	KUNIT_ASSERT_EQ(test,
-+			kunit_add_action_or_reset(test, genradix_test_free_action,
-+						  &ctx->radix.tree),
-+			0);
-+
-+	for (i = 0; i < ARRAY_SIZE(indices); i++) {
-+		p = genradix_ptr_alloc(&ctx->radix, indices[i], GFP_KERNEL);
-+		KUNIT_ASSERT_NOT_NULL(test, p);
-+		KUNIT_EXPECT_EQ(test, p->a, 0U);
-+		KUNIT_EXPECT_EQ(test, p->b, 0U);
-+		KUNIT_EXPECT_EQ(test, p->c, 0U);
-+
-+		p->a = indices[i] + 1;
-+		p->b = (indices[i] + 1) * 3;
-+		p->c = (indices[i] + 1) * 7;
-+	}
-+
-+	/* Forward iteration visits all populated entries in ascending order. */
-+	found = 0;
-+	genradix_for_each(&ctx->radix, iter, p) {
-+		if (!p->a)
-+			continue;
-+		KUNIT_ASSERT_LT(test, found, (unsigned int)ARRAY_SIZE(indices));
-+		KUNIT_EXPECT_EQ(test, iter.pos, indices[found]);
-+		KUNIT_EXPECT_EQ(test, p->a, (u32)(indices[found] + 1));
-+		KUNIT_EXPECT_EQ(test, p->b, (u32)((indices[found] + 1) * 3));
-+		KUNIT_EXPECT_EQ(test, p->c, (u32)((indices[found] + 1) * 7));
-+		found++;
-+	}
-+	KUNIT_EXPECT_EQ(test, found, (unsigned int)ARRAY_SIZE(indices));
-+
-+	/* Reverse iteration visits all populated entries in descending order. */
-+	found = ARRAY_SIZE(indices);
-+	genradix_for_each_reverse(&ctx->radix, iter, p) {
-+		if (!p->a)
-+			continue;
-+		KUNIT_ASSERT_GT(test, found, 0U);
-+		found--;
-+		KUNIT_EXPECT_EQ(test, iter.pos, indices[found]);
-+		KUNIT_EXPECT_EQ(test, p->a, (u32)(indices[found] + 1));
-+	}
-+	KUNIT_EXPECT_EQ(test, found, 0U);
-+}
-+
-+static void genradix_test_iter_from_and_reverse(struct kunit *test)
-+{
-+	static const size_t indices[] = { 3, 70, 1024, 65536 };
-+	struct u64_radix_ctx *ctx = alloc_u64_radix(test);
-+	struct genradix_iter iter;
-+	u64 *p;
-+	unsigned int i, found;
-+
-+	for (i = 0; i < ARRAY_SIZE(indices); i++) {
-+		p = genradix_ptr_alloc(&ctx->radix, indices[i], GFP_KERNEL);
-+		KUNIT_ASSERT_NOT_NULL(test, p);
-+		*p = indices[i] + 10;
-+	}
-+
-+	/* genradix_for_each_from() skips entries strictly below @start. */
-+	found = 1;
-+	genradix_for_each_from(&ctx->radix, iter, p, 70) {
-+		if (!*p)
-+			continue;
-+		KUNIT_ASSERT_LT(test, found, (unsigned int)ARRAY_SIZE(indices));
-+		KUNIT_EXPECT_EQ(test, iter.pos, indices[found]);
-+		KUNIT_EXPECT_EQ(test, *p, (u64)(indices[found] + 10));
-+		found++;
-+	}
-+	KUNIT_EXPECT_EQ(test, found, (unsigned int)ARRAY_SIZE(indices));
-+
-+	/* Reverse iteration covers all entries in strictly descending order. */
-+	found = ARRAY_SIZE(indices);
-+	genradix_for_each_reverse(&ctx->radix, iter, p) {
-+		if (!*p)
-+			continue;
-+		KUNIT_ASSERT_GT(test, found, 0U);
-+		found--;
-+		KUNIT_EXPECT_EQ(test, iter.pos, indices[found]);
-+		KUNIT_EXPECT_EQ(test, *p, (u64)(indices[found] + 10));
-+	}
-+	KUNIT_EXPECT_EQ(test, found, 0U);
-+}
-+
-+static void genradix_test_prealloc(struct kunit *test)
-+{
-+	const size_t nr = 300;
-+	struct u64_radix_ctx *ctx = alloc_u64_radix(test);
-+	size_t i;
-+
-+	KUNIT_ASSERT_EQ(test, genradix_prealloc(&ctx->radix, nr, GFP_KERNEL), 0);
-+
-+	for (i = 0; i < nr; i++) {
-+		u64 *p = genradix_ptr(&ctx->radix, i);
-+
-+		KUNIT_ASSERT_NOT_NULL(test, p);
-+		KUNIT_EXPECT_EQ(test, *p, 0ULL);
-+		*p = i + 1;
-+	}
-+
-+	for (i = 0; i < nr; i++) {
-+		u64 *p = genradix_ptr(&ctx->radix, i);
-+
-+		KUNIT_ASSERT_NOT_NULL(test, p);
-+		KUNIT_EXPECT_EQ(test, *p, (u64)(i + 1));
-+	}
-+}
-+
-+static void genradix_test_ptr_alloc_preallocated(struct kunit *test)
-+{
-+	struct u64_radix_ctx *ctx = alloc_u64_radix(test);
-+	struct genradix_node *prealloc;
-+	u64 *p;
-+
-+	prealloc = genradix_alloc_node(GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, prealloc);
-+
-+	p = genradix_ptr_alloc_preallocated(&ctx->radix, 5, &prealloc, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, p);
-+	KUNIT_EXPECT_NULL(test, prealloc);
-+	KUNIT_EXPECT_EQ(test, *p, 0ULL);
-+
-+	*p = 0x12345678ULL;
-+	KUNIT_EXPECT_PTR_EQ(test, genradix_ptr(&ctx->radix, 5), p);
-+	KUNIT_EXPECT_EQ(test, *genradix_ptr(&ctx->radix, 5), 0x12345678ULL);
-+}
-+
-+static void genradix_test_free_and_reuse(struct kunit *test)
-+{
-+	struct u64_radix_ctx *ctx = alloc_u64_radix(test);
-+	u64 *p;
-+
-+	p = genradix_ptr_alloc(&ctx->radix, 128, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, p);
-+	*p = 0xabcdULL;
-+
-+	genradix_free(&ctx->radix);
-+	KUNIT_EXPECT_NULL(test, genradix_ptr(&ctx->radix, 128));
-+
-+	p = genradix_ptr_alloc(&ctx->radix, 128, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, p);
-+	KUNIT_EXPECT_EQ(test, *p, 0ULL);
-+}
-+
-+static void genradix_test_iter_boundary(struct kunit *test)
-+{
-+	struct u64_radix_ctx *ctx = alloc_u64_radix(test);
-+	struct genradix_iter iter;
-+	u64 *p;
-+
-+	p = genradix_ptr_alloc(&ctx->radix, 0, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, p);
-+	*p = 42;
-+
-+	/* Peeking at SIZE_MAX offset must cleanly return NULL. */
-+	iter.offset = SIZE_MAX;
-+	iter.pos = SIZE_MAX;
-+	KUNIT_EXPECT_NULL(test, genradix_iter_peek(&iter, &ctx->radix));
-+	KUNIT_EXPECT_NULL(test, genradix_iter_peek_prev(&iter, &ctx->radix));
-+
-+	/* Peeking past the allocated tree depth must cleanly return NULL. */
-+	iter = genradix_iter_init(&ctx->radix, 1000000);
-+	KUNIT_EXPECT_NULL(test, genradix_iter_peek(&iter, &ctx->radix));
-+}
-+
-+static struct kunit_case genradix_test_cases[] = {
-+	KUNIT_CASE(genradix_test_empty),
-+	KUNIT_CASE(genradix_test_basic_alloc_and_lookup),
-+	KUNIT_CASE(genradix_test_sparse_growth),
-+	KUNIT_CASE(genradix_test_non_pow2_struct),
-+	KUNIT_CASE(genradix_test_iter_from_and_reverse),
-+	KUNIT_CASE(genradix_test_prealloc),
-+	KUNIT_CASE(genradix_test_ptr_alloc_preallocated),
-+	KUNIT_CASE(genradix_test_free_and_reuse),
-+	KUNIT_CASE(genradix_test_iter_boundary),
-+	{},
-+};
-+
-+static struct kunit_suite genradix_test_suite = {
-+	.name = "genradix",
-+	.test_cases = genradix_test_cases,
-+};
-+
-+kunit_test_suite(genradix_test_suite);
-+
-+MODULE_DESCRIPTION("KUnit tests for generic radix trees");
-+MODULE_LICENSE("GPL");
-
----
-base-commit: 0810bd27d7bbccb4f579f1fbb1afc98687c4c7c3
-change-id: 20261205-genradix-kunit-cb6485433664
-
-Best regards,
++exit "$ret"
 -- 
-Masaharu Noguchi <nogunix@gmail.com>
+2.53.0
 
