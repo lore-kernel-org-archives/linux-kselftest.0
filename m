@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796433441;
-	b=Q0qv9tO2nyAtfCR5bIJcwvlFHhoL56BFqiAZA0K/P1jW6o2YobNIhUi9CKffxlzjc5du
-	 8U65uqEgjaDvuUq86w74dYzhmUkyc/dzoXz+5YpA6gTzYNb0Ac5h8GX4hX1A+O3n76NtP
-	 VQkF0JGJn+DZlbNSLZffBjlmpErDqdHYCiTPM5OhstuOvSCtNydf1ouxcZqOvk9uBPbLe
-	 6udIRuQLeNOt5OFGmDlZVii0yohfZrSoJOkZThKOHKe3EmV9gTMKK3zKZVak1QjKGLGBO
-	 7pxKgeNTMBW9XWXs2M6IENmJ4kTY+T0po4gZHaEjn04D7trOTSKKIG5m25vVeysAzQQ==
+	b=D86dM9/tCbvKQuyclDpVioQSIfNwJeIq2aP/uOALkva974WtOg0OF7XY73NMOVojtkUz
+	 NNe6YTAaY4BAqx3L36pfFev7x4PIlb/ldLyK0Q8oCMYH+Q2dyT27/0pQFJau+0pqdONbT
+	 f3p/T0jmlug9uYBuCoSNyjTsodzV6NYAduOKgcLh7ms751v7F6Hx4wM+tt/W7361Denqj
+	 P1vapMJTgzJnd4fbCaGLotSg3uVzCmxROfaa3V0JN27+bwgglFgbVHGVx2v42yNn4SiUt
+	 sZ0XvFY1JXzmS0bGLGlfMfT3tGnlyzWUj+YajMvFak38bsgzG3ysM1PWSxHh0sSa7BQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796433441;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=hGwE3pKLFFhDBYthcnL2FVufbO5AnMjzqQv373nFFpI=;
-	b=QCNal/XfuuXWIPIM97a2T4YvrRA5L38hhkEJIm64L8b3PjVT7KkkIYLdeQr+MdXy1vgL
-	 de3taUPAWcplQP+F6bwzCYzLqXIGTy197ilAh/4ALwrZ2/AHstouNGHAF1yGOE8mbbHCE
-	 o1Vayh4TNkqcdyUdLbLvm0kpRznVitQ2bcVsTOWfBMiO9qCvBzGB6kyHPa5wrlmf3R6wB
-	 EWxCupW9kV1rZVMNWDR7YfrgZV2GbNihO0lZHMULcdf+1uxQQGaxZoajGsfcVipHtkgVH
-	 fvyhqVPC4Iu6rOsvWkWA1oJ2t+pzP1CkkxuaCRy/ns25NiFsj8zb1SV6D3Rnc0MDQlA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NjnHOZJGFWtoydI5R8B8gl2Qo6X1sL9G4AFRwYsX8mM=;
+	b=SEbVsJGQuVaWem9urao4GMik49sFPC4bH/eQly9PHeKFvSYQkkjMXKaNbr5a5eB4i7zw
+	 PiOV4zSBDF9+FNsDMTS587AyPfiiIWarffjGahUr5O2tXFBU20FKH7N9mALC16Ip6V/4i
+	 JzPg5CYHKXF3LgZdH+I79Rf6rTWBJDsl76rxCe7GO4BttrQ7NX57+QuZYpl2eWRSbxbZC
+	 xZ6A1sJSqOIJdpf7HIxSmzYHXiPHUv7IQja6j/WyfYqOxhFg1tDKNgSJuLivfb6zkF7AC
+	 4W6qjJrIy1x0UqDRbw2flUHqw8u7xD8AuylL2S6YX3h6hoTkxNdD9ALXMv0L24rPiGQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mXDp/RCd";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gps4XcTV;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A91E606A32C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9CC606A32D;
 	Sat,  5 Dec 2026 01:17:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXDp/RCd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gps4XcTV
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796433440;
-	b=cB4FmFVtYyaABQ3GEVCUQN3EAbf2VhngIDTykxauDYlxER80VLhqPDP9ZqKMRCS0Yucl
-	 QDLigtrn4DDgNdXO6jnzxh8jEADZKty/pKdcBOZx+Zc8/33foC+fR0WYWRjaB2NiIPpix
-	 ae4h/w+gDip2fyfgax0K1WB+s7kS5aJ8ojgzG5OcIiGw9aEAQe9LOjwxBRLYOv1DnHr3f
-	 9CX+tZ6PR9GNAe6r72w3d23Rn1KPQZGcjUR7mAtntp+w1mfdqsDfRsir3Qqo/XSYOgPCH
-	 /cbLFActACK163vWx1Xs3POXcFV6mmUa4KyHHmjNBMhxynhLBno3oRcnbbOoxOsKQSA==
+	t=1796433441;
+	b=RodvdqoMLZGpYAQcoMSrPsLlgsKq+kuHBSkwT0GoCZoiz6lqriNva++ktvLwCzi3dvxu
+	 Ij/X35+DgRnVhRsYGLS54qCzAZJmEJQqcmCV/wlpnG0JAwrMpxPvXszBs3FAUoUtizulG
+	 ApRIYfnYflVaZvvn9hkr87lqvODl866O8FMkQuPaem7b+l16rwxkavpwEJlGQyxw+Dmwl
+	 NYj6oh6S5Zh2mIStwXyn7nTgrKWliOmlqkDJN0I4bqA4L9VwONNFwH7oVvc3u8H/v7bma
+	 vRY/A0wOsrjHPLLYWFviINaDGyUmYcYfZRlCGT0X/rMocLGyPkXxG2rX/lbVb+GYq4g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796433440;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=hGwE3pKLFFhDBYthcnL2FVufbO5AnMjzqQv373nFFpI=;
-	b=g01nEYOPgCdIvekX2LzwSjQZdgiN8dp7l2Tv7/wVG88Dcvk11x+0J2G7NYZTOOl+2tef
-	 TEAtToQyp0KU8a//Xt+uxVPcBwRRDRkCyEYhqGVleQMvqb7hTYygvsHotxRWXtXej2yGI
-	 TXYXT3r4rf2Px4iDBS1zGml0a8dH09fLw+NYOqREYo+DgD2Pz3Z5Eg17JjOW3xMNmts6/
-	 42BvUzmbmG4Tn26tvkamgRSUE0JcsIY2BJTt78zzcm0u9/mK72hd1DMf6yszXwzsvB88m
-	 KDa6lzfD+sJ9XOIrUYQKK+5AoFChji9hQFjzU3ARVtGrfj4G2kkzvIPvRBTuxMbwizg==
+	c=relaxed/relaxed; t=1796433441;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NjnHOZJGFWtoydI5R8B8gl2Qo6X1sL9G4AFRwYsX8mM=;
+	b=t31DNNX988mCdAEnnj7OLRO1vnlzI7ebA2IxEzWf/rb63TrtpBBBBPPSGCPxJAhqD8BY
+	 lsHEjs1fbmEsk/zzcA2pM7QJUqG4paluGhoILciEOu8J1qW9F+WK3e2I+f4Yg2sz2Dc38
+	 LosYcQdCMaLogrWR/IPZvtOmfCQjXt3nS3+zZBWZyuHjlQxIbXFPop3yRwpHv7h6sTO82
+	 19PfkOvpSyG4l+mJJgetaZmqU4q7cbITf7ymnalU+gjM4w1ofTqjUBQp1SXL64zhZcIiC
+	 Gq/BWr0134+uDbWPyDowtocwi66NcjFaTBjjGB7769SWDMwoxIs8+WhEVUTxQPrU7/g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5C22C1F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 60FDA1F00936;
 	Sat,  5 Dec 2026 01:17:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796433440;
-	bh=hGwE3pKLFFhDBYthcnL2FVufbO5AnMjzqQv373nFFpI=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=mXDp/RCdP++Wm5/ggWkD3CQlkYI9eYwM56uUmiu21SffjwBvB/6ww0W5KLQuAheEZ
-	 4X44nBkteyqMq4yapUlnlKI8R1qT4t+VEAPdkPYK8x08m/p+N+ECUucrL1gx7i1nKM
-	 jMxWPBdYO46IPHeof3kIeKV+dSAoiUtG2aAMPOm0zCNPoR1pRGYOtZr6Y0GfFhVAZW
-	 r4qEJpKs/u7dgOCDBnx5eqAUXrW+YtJFRxsxg1skadmPR8vqdae742b+tAUT4LAHW2
-	 1620/1Qvd8myZn45zXy9UBqPmy75QvY4hlWkin9n+SsPDc5TxFAidps70e6XU8Jw3V
-	 f9f8OcK4UMHmQ==
+	s=k20260515; t=1796433441;
+	bh=NjnHOZJGFWtoydI5R8B8gl2Qo6X1sL9G4AFRwYsX8mM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Gps4XcTVAP/Xqx/iuRi1uX0/OYD06AV9Q9uAkQiLyG8rtOD1lXMHfZ/KdT2iwsioZ
+	 ppW5KgkDsDKLJyul7ORw6x7DAmu7RTFk3fYszweE+SvXkZCmiMY4ud2XRiUQklnaVW
+	 DYH80mnGcUZrATbRkXRalxq4dTqIqEboYDMWNTqWGVphjiJGXM9+RQTRNdoqkPEaJn
+	 vDi1GtAVFkq6Jf9wBwG1M13rYKzYDB6L3YH8bej6z6XKXwopm2TA7KmPo8tfQ3Ukwq
+	 5IXsShgpiBRsUjMBLjelOEq5tOEHfCImBy57zafFJBDG01YB3Rmmpn0J8+M/wUcfNh
+	 9RZ5eBJD6HyAg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B5D9150101;
+	by lkml.kernel.org (Postfix) with ESMTP id E6353500F8;
 	Sat,  5 Dec 2026 01:17:19 +0000 (UTC)
 From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
-Subject: [PATCH 0/2] kunit: tool: Create missing build directories and
- parents
-Date: Sat, 05 Dec 2026 09:17:13 +0800
-Message-Id: <20261205-patch-kunit-build-dir-v1-0-52d42f301f40@gmail.com>
+Date: Sat, 05 Dec 2026 09:17:14 +0800
+Subject: [PATCH 1/2] kunit: tool: Create missing parent directories for
+ build_dir
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBBFf6XM2sEmUgV/RVwkk4kZlVjyKELpv
- 5vU5bncc1bInIQzXIcVEi+S5RMbqMMAFEx8MIprDHrUZ6XHCWdTKOCrRiloq7wdOkl4UeSJ/En
- biaC5c2Iv3717u/85V/tkKj3WH9ZkRptMpNCnHKoJxz0L2/YD7ehK+ZcAAAA=
-X-Change-ID: 20261205-patch-kunit-build-dir-71cfccf32b5c
+Message-Id: <20261205-patch-kunit-build-dir-v1-1-52d42f301f40@gmail.com>
+References: <20261205-patch-kunit-build-dir-v1-0-52d42f301f40@gmail.com>
+In-Reply-To: <20261205-patch-kunit-build-dir-v1-0-52d42f301f40@gmail.com>
 To: Brendan Higgins <brendan.higgins@linux.dev>, 
  David Gow <david@davidgow.net>
 Cc: Rae Moar <raemoar63@gmail.com>, Shuah Khan <skhan@linuxfoundation.org>, 
@@ -97,78 +94,148 @@ Cc: Rae Moar <raemoar63@gmail.com>, Shuah Khan <skhan@linuxfoundation.org>,
  kunit-dev@googlegroups.com, linux-kernel@vger.kernel.org, 
  Pavee Zheng <pavee.zheng@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796433438; l=3069;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796433438; l=5833;
  i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
- bh=YRL3RwaQmieA5WpQG6RNTDN2pfQIDb4wJ+6UVzonTRo=;
- b=D3o6kJu1rqS61+JQZmAKeAN4EYZ1U6cCzayeDRvRaTSKo0tbqED1hAAc9uBATghh0mpfaDJwR
- CUmS8ijlDdxDYD35+7koQz5BmDXXh/NFhkjmi3MRtXwe/cxq0FvJLkO
+ bh=2a1ljM4JsujP+53SPbrrARG4KthCh4GZcsripmDcmwE=;
+ b=xiCc5fwIvFEY78eyQbuyyUMKgiRmNHPYcP3k6xiQ42U0iLAbd0Xa6iH2kp/qgUtzPvS1PDlxN
+ m+7hig7lcaxBaEaGr3R/ClJW8W8IQ/Bw2aFb6j4HRY+QB44qibBeDNS
 X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
  pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
 X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
  auth_id=1729
 X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
 Reply-To: pavee.zheng@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This 2-patch series fixes two build-directory creation issues in kunit.py
-and kunit_kernel.py:
+From: Pavee Zheng <pavee.zheng@gmail.com>
 
-1. run_handler(), config_handler(), and LinuxSourceTree.build_config()
-   use os.mkdir(), which fails with FileNotFoundError when any parent
-   directory does not yet exist (for example with nested --build_dir
-   paths or a not-yet-created KBUILD_OUTPUT directory). Patch 1 switches
-   them to os.makedirs(..., exist_ok=True) while keeping run_handler()'s
-   existing fail-fast behavior for empty --build_dir=.
+run_handler(), config_handler(), and LinuxSourceTree.build_config() use
+os.mkdir() to create build_dir, which fails with FileNotFoundError when
+any parent directory does not yet exist. This breaks nested --build_dir
+paths (such as --build_dir=out/arm64) as well as KBUILD_OUTPUT when the
+target directory has not been created yet, because kunit.py appends
+.kunit to KBUILD_OUTPUT.
 
-2. build_handler() does not create build_dir before tree_from_args()
-   copies the default .kunitconfig into build_dir, so running
-   kunit.py build on a clean checkout or with a missing build directory
-   fails with FileNotFoundError before configuring or building. Patch 2
-   creates non-empty build_dir with os.makedirs(..., exist_ok=True)
-   before calling tree_from_args() in build_handler().
+Replace the os.path.exists() check and os.mkdir() call with
+os.makedirs(..., exist_ok=True) in run_handler(), config_handler(), and
+LinuxSourceTree.build_config() so missing parent directories are created
+automatically.
 
-Verification:
-- python3 tools/testing/kunit/kunit_tool_test.py: 96/96 tests pass on
-  Patch 1 alone and 96/96 tests pass on Patch 1+2 (up from 94 on
-  shuah/kunit; tested on Python 3.9.6 and Python 3.11.2).
-- End-to-end arm64 build and QEMU boot (Linux aarch64 container, GCC
-  12.2.0, QEMU 7.2.22, Python 3.11.2):
-  - Clean-tree kunit.py build --arch=arm64 creates .kunit and builds
-    .kunit/arch/arm64/boot/Image.gz cleanly.
-  - Fresh nested KBUILD_OUTPUT=ci/arm64 kunit.py config --arch=arm64
-    creates ci/arm64/.kunit/.config with CONFIG_KUNIT=y, and a second
-    config run preserves a customized .kunitconfig while regenerating
-    .config.
-  - Fresh nested KBUILD_OUTPUT=/tmp/kunit-run-out/arm64 kunit.py run
-    --arch=arm64 --kunitconfig=lib/kunit builds and boots QEMU cleanly
-    (Ran 95 tests: passed: 89, skipped: 6, failed: 0, crashed: 0).
-- Isolated CLI reproducer matrix (stub make stopping at olddefconfig)
-  verified across shuah/kunit, Patch 1, and Patch 2 covering build,
-  KBUILD_OUTPUT=out config, KBUILD_OUTPUT=out/sub run,
-  run --build_dir=nested/dir, build --build_dir=nested/dir, fail-fast
-  run --build_dir=, and exec --build_dir=missing/dir (no dirs created).
-- scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks on
-  each patch and on the full series.
-- Limitations: mypy and pytype are unavailable in the local host and
-  container environments, and UML execution was not run.
+Update test_run_builddir_from_env to use a non-existent temporary
+KBUILD_OUTPUT directory instead of /tmp, and add unit tests for nested
+build_dir creation in KUnitMainTest and LinuxSourceTreeTest.
 
-An AI coding assistant helped refine the code, tests, commit messages,
-and cover letter, and ran the checks above.
-
+Fixes: 6ebf5866f2e8 ("kunit: tool: add Python wrappers for running KUnit tests")
+Fixes: 5c7a4741431b ("kunit: respect KBUILD_OUTPUT env variable by default")
+Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
 ---
-Pavee Zheng (2):
-      kunit: tool: Create missing parent directories for build_dir
-      kunit: tool: Create missing build directory before build
-
- tools/testing/kunit/kunit.py           | 11 ++++++-----
+ tools/testing/kunit/kunit.py           |  8 +++-----
  tools/testing/kunit/kunit_kernel.py    |  4 ++--
  tools/testing/kunit/kunit_tool_test.py | 35 +++++++++++++++++++++++++++++++---
- 3 files changed, 40 insertions(+), 10 deletions(-)
----
-base-commit: 79cffdf134300a8c0e95e26224691263477b5f15
-change-id: 20261205-patch-kunit-build-dir-71cfccf32b5c
+ 3 files changed, 37 insertions(+), 10 deletions(-)
 
-Best regards,
---  
-Pavee Zheng <pavee.zheng@gmail.com>
+diff --git a/tools/testing/kunit/kunit.py b/tools/testing/kunit/kunit.py
+index 6db09144d7cf..5070a831e4e8 100755
+--- a/tools/testing/kunit/kunit.py
++++ b/tools/testing/kunit/kunit.py
+@@ -523,8 +523,7 @@ def tree_from_args(cli_args: argparse.Namespace) -> kunit_kernel.LinuxSourceTree
+ 
+ 
+ def run_handler(cli_args: argparse.Namespace) -> None:
+-	if not os.path.exists(cli_args.build_dir):
+-		os.mkdir(cli_args.build_dir)
++	os.makedirs(cli_args.build_dir, exist_ok=True)
+ 
+ 	linux = tree_from_args(cli_args)
+ 	request = KunitRequest(build_dir=cli_args.build_dir,
+@@ -550,9 +549,8 @@ def run_handler(cli_args: argparse.Namespace) -> None:
+ 
+ 
+ def config_handler(cli_args: argparse.Namespace) -> None:
+-	if cli_args.build_dir and (
+-			not os.path.exists(cli_args.build_dir)):
+-		os.mkdir(cli_args.build_dir)
++	if cli_args.build_dir:
++		os.makedirs(cli_args.build_dir, exist_ok=True)
+ 
+ 	linux = tree_from_args(cli_args)
+ 	request = KunitConfigRequest(build_dir=cli_args.build_dir,
+diff --git a/tools/testing/kunit/kunit_kernel.py b/tools/testing/kunit/kunit_kernel.py
+index 58557c47d85f..5294786442fe 100644
+--- a/tools/testing/kunit/kunit_kernel.py
++++ b/tools/testing/kunit/kunit_kernel.py
+@@ -295,8 +295,8 @@ class LinuxSourceTree:
+ 
+ 	def build_config(self, build_dir: str, make_options: Optional[List[str]]) -> bool:
+ 		kconfig_path = get_kconfig_path(build_dir)
+-		if build_dir and not os.path.exists(build_dir):
+-			os.mkdir(build_dir)
++		if build_dir:
++			os.makedirs(build_dir, exist_ok=True)
+ 		try:
+ 			self._kconfig = self._ops.make_arch_config(self._kconfig)
+ 			self._kconfig.write_to_file(kconfig_path)
+diff --git a/tools/testing/kunit/kunit_tool_test.py b/tools/testing/kunit/kunit_tool_test.py
+index 11b8f6dc88ae..95809cdec7d2 100755
+--- a/tools/testing/kunit/kunit_tool_test.py
++++ b/tools/testing/kunit/kunit_tool_test.py
+@@ -647,6 +647,18 @@ class LinuxSourceTreeTest(unittest.TestCase):
+ 			self.assertTrue(tree.build_reconfig(build_dir, make_options=[]))
+ 			mock_build_config.assert_called_once_with(build_dir, [])
+ 
++	def test_build_config_creates_nested_builddir(self):
++		with tempfile.TemporaryDirectory('') as tmpdir:
++			build_dir = os.path.join(tmpdir, 'nested', 'arm64')
++			tree = kunit_kernel.LinuxSourceTree(build_dir, kunitconfig_paths=[os.devnull])
++			tree._ops = kunit_kernel.LinuxSourceTreeOperations('none', None)
++			with mock.patch.object(tree._ops, 'make_olddefconfig') as mock_olddefconfig:
++				self.assertTrue(tree.build_config(build_dir, make_options=[]))
++				mock_olddefconfig.assert_called_once_with(build_dir, [])
++			self.assertTrue(os.path.isdir(build_dir))
++			self.assertTrue(os.path.isfile(kunit_kernel.get_kconfig_path(build_dir)))
++			self.assertTrue(os.path.isfile(kunit_kernel.get_old_kunitconfig_path(build_dir)))
++
+ 	# TODO: add more test cases.
+ 
+ 
+@@ -870,15 +882,32 @@ class KUnitMainTest(unittest.TestCase):
+ 			args=None, build_dir=build_dir, filter_glob='', filter='', filter_action=None, timeout=300)
+ 		self.print_mock.assert_any_call(StrContains('Testing complete.'))
+ 
+-	@mock.patch.dict(os.environ, {'KBUILD_OUTPUT': '/tmp'})
+ 	def test_run_builddir_from_env(self):
+-		build_dir = '/tmp/.kunit'
+-		kunit.main(['run'])
++		with tempfile.TemporaryDirectory() as tmpdir:
++			output = os.path.join(tmpdir, 'build')
++			build_dir = os.path.join(output, '.kunit')
++			with mock.patch.dict(os.environ, {'KBUILD_OUTPUT': output}):
++				kunit.main(['run'])
++			self.assertTrue(os.path.isdir(build_dir))
+ 		self.assertEqual(self.linux_source_mock.build_reconfig.call_count, 1)
+ 		self.linux_source_mock.run_kernel.assert_called_once_with(
+ 			args=None, build_dir=build_dir, filter_glob='', filter='', filter_action=None, timeout=300)
+ 		self.print_mock.assert_any_call(StrContains('Testing complete.'))
+ 
++	def test_commands_create_nested_builddir(self):
++		def init_linux(build_dir, **kwargs):
++			self.assertTrue(os.path.isdir(build_dir))
++			return self.linux_source_mock
++
++		self.mock_linux_init.side_effect = init_linux
++		with tempfile.TemporaryDirectory() as tmpdir:
++			for command in ('config', 'run'):
++				with self.subTest(command=command):
++					self.mock_linux_init.reset_mock()
++					build_dir = os.path.join(tmpdir, command, 'arm64')
++					kunit.main([command, '--build_dir', build_dir])
++					self.mock_linux_init.assert_called_once()
++
+ 	@mock.patch.dict(os.environ, {'KBUILD_OUTPUT': '/tmp'})
+ 	def test_run_builddir_override(self):
+ 		build_dir = '.kunit'
+
+-- 
+Git-157)
 
 
