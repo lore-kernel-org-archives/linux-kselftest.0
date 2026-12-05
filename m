@@ -1,88 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441458;
-	b=zrMlaIA5nSKIbI28/NypbVNUBFpvZkUlV9qwAxTn+ClaqR5Q/uNS3PoCeIAL9EoOFNlX
-	 HwiEUZQAt+c3rMQV+WKJwjLSdRmJIfiIlnHRIkHo8gxU/fJN3Kj6cPbYI7gcVnjSn6JWB
-	 mTBkluTdbVPKDSHtFLKeu0hVTmiw91Ua9c7WX6qn1ec6BenhKdx6zE4SUhatO0AxO6p0A
-	 O5/jH9KRmKyI1uwsKqKKJaMpkaI0T1p6rIrU4TnmtbjWPGi38lT3ABYXbkPlSVmuMkdWd
-	 UcqtbXhjR555SYV01kvIxo8Zsh3jITMDGoIJI1ZCXpPMmlMxHb+hCrTmwKh3pJfNtmA==
+	t=1796442785;
+	b=x2DC+sbw4ejscw6CdLDOA3g2R4XK8A5vBgbGvmPj8dZjXHgx3u/Q917yVB/o2/0G2bd4
+	 a+uSBnrxo2SYT4ibFG9/ZI4YQbRa1Ru99KO12SP7MUdWvN6yzjlLTXvYw99ITiEmxGi3r
+	 8lwFnPdJKXamWQC3iGrodOQd8MrZJ1c8MA9smk2kUW3Nzi4r9Ug2X/6/cpzaHD3BxDpHw
+	 2TAWbDjZCRiDWZ0z+PIZ88Pqn8O791Tpy6IdgOAxsOrrkv+uCtzzx+6soFAiDWKgn3N8z
+	 4IAHOMZ7Z7o3Xqf3ZTpmlv2pCMpyg441Jyu8IDSyhr93hwK4DX1XJY9TN9hlZDpDHgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441458;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
-	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
-	 X-Virus-Status;
-	bh=SBwITc31Dy1oYLkMiEpeoKw7ZmLqrDlsgTLJ/zelD6g=;
-	b=tXr/80Yt1PThP6Q+lNSp4HvWjgfVDGsqN20FGuRt9tXeY+gy8kRclYAVatssYeYRsrbW
-	 +ghbkJbomMvNrM1PbOXC8DjCa09MzLt+WfQkgjqEmH4HqVjc3uJOcDZmGjgfWSgoDwN/2
-	 fcwh/aEYOBANVMUOtYYv+yNU+5JYOxzzw/YI2V67IVYn2dBxyRYpMLqWCRs5tRhFoQcUz
-	 nCtBCawZn/lZcWhlTs3GQ/Iwk/TAr4SSCeu8/4urzMpud89nYVOuc8TQ+7E76Q144G7e7
-	 Es+O5x4fnFzYDcthc2uFMbBXH8WOsmULb5P63ISfX4oEcjaKcuKUF7qDeTCbx2lCfzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796442785;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=lAH189zvweuQFybAfrqLHL+FxPL3WvHbqYrp9/delAU=;
+	b=zdbCZe6sdUACGPgjDe7z1BGbRUm23d5fKwOGTw612BaTeXxekEVH+yDVPcJRT3wVcfOK
+	 qRvlCXhTWi1JkFLcj16etCKeyIQ11W5P3ufYmmF4zEPKtNwrxPUyB04xeoLOJEYxUY826
+	 zdvB0pLo5l0cl7NFj6UiBDKdsoyNAjqhm3Y53CGtoOebfr3lzqeMuBTQ8RIMf8UdfJRma
+	 UijmKbHl6K3BB/fXCipBDPD25sTwGLDJ/fOcBIXDtgxKRGmCOvwm4+/dm/r0eQHAiED8I
+	 Ll7QFdaEHstzxns8OxBpjOA9OxweIy8GDnHyNTzdmEM7MHFuqzTPJDW/2aywPGyHCqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniroma2.it;
-	spf=pass smtp.mailfrom=uniroma2.it;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=ADghqUug;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b="ERvEaT/O";
-	arc=none smtp.remote-ip=160.80.4.32
-Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C88D606A32F;
-	Sat,  5 Dec 2026 03:30:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C88D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
+	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UcitjWlg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C59D0606A322;
+	Sat,  5 Dec 2026 03:53:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=ADghqUug;
-	dkim=pass (2048-bit key) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=ERvEaT/O
-Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
-	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6B53UUNi009102;
-	Sat, 5 Dec 2026 04:30:35 +0100
-Received: from lubuntu-18.04 (unknown [160.80.103.126])
-	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 5F5401206DD;
-	Sat,  5 Dec 2026 04:30:26 +0100 (CET)
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
-	s=ed201904; t=1796441426; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SBwITc31Dy1oYLkMiEpeoKw7ZmLqrDlsgTLJ/zelD6g=;
-	b=ADghqUugp29JWew/T2KtLEC2tMEZDA7ep0WfhKa2tcm4nYSlBmDM2/dXXPzg4a8Ct0pyAT
-	AqI/hDAgJ6O07KAg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
-	t=1796441426; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SBwITc31Dy1oYLkMiEpeoKw7ZmLqrDlsgTLJ/zelD6g=;
-	b=ERvEaT/O7NFsLxQlWnm3DCvOS4hmCFmjFka0RFfhTluot4NgsgI2R4uNZSwvxm6xCDIEVy
-	xZvno+PCjoNGZkHKuZHUUH0oFZKOC9tsYZsqLz6bjZTawsGwwvb6UWAz6ncJY/NfKSX9Fk
-	kGRuGCs9ffloO9VrgCFNm8XJqFMbo1HJgH/VKgpaYo8+6E30+xwop6NbN/fSpAOS9uIcXu
-	W5A1pvBumfOSz7GQ+6jd1BHBPtmvWsfuQ1wp3ApIHCOObDiOygE+fWT3+wW/bviB+he+6v
-	DIKMx1WhbPYems3cVHiXfQY5QCki+uMj6My7IST8aFy+QCCuLlZ8v2zI+TBVYQ==
-Date: Sat, 5 Dec 2026 04:30:26 +0100
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
-To: Hangbin Liu <hangbin.liu@linux.dev>
-Cc: "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni
- <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        Shuah Khan
- <shuah@kernel.org>, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-        Hangbin Liu <liuhangbin@kylinos.cn>,
-        Stefano Salsano <stefano.salsano@uniroma2.it>,
-        Andrea Mayer
- <andrea@common-net.org>,
-        Andrea Mayer <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net-next v6 4/6] selftests: seg6: explicit cleanup for
- SRv6 End PSP test
-Message-Id: <20261205043026.f99e26627de3ef2cb70a847d@uniroma2.it>
-In-Reply-To: <20261202-srv6_flavors_endx-v6-4-4e50b828e702@kylinos.cn>
-References: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
- <20261202-srv6_flavors_endx-v6-4-4e50b828e702@kylinos.cn>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UcitjWlg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E49C1F00936;
+	Sat,  5 Dec 2026 03:52:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796442785;
+	bh=lAH189zvweuQFybAfrqLHL+FxPL3WvHbqYrp9/delAU=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=UcitjWlgDTpSBeIOitb095u2vu+KcMtAwYEtpRrDgdMLEKdb8GqgG1gTA1/pbzKKH
+	 VKF/Qp6xQgzjA7ga9sAGLcz2t2wvpUvn8sQsFIGPw3inEZJxC1sqyM4kpIAWRX9ycd
+	 o6vaEDBY2C6cUi2+rZIAnr4jmbnJ7IL0rcNnpU90HLnhg5DeFaVkK09uwDHQRIvS1s
+	 7wEJr0/prYpHVUO+9RB2trEfMXnjYKcYTBHQvos4xF8R/7MslFn7xnGz5fV7fvvIZF
+	 EFm0i7D/S21o6e+68/fZl4468gluy7g2YqgEQwEvpeekmIrlMrWXE+AhNzCP3AJWkK
+	 2lOgZ+ZmfqTMw==
+Content-Type: multipart/mixed; boundary="===============1338737120893096628=="
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -91,37 +48,71 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+Message-Id: <a679d457866ff79e81c4e12b19c7994d98604fef846acef678ffee3c2e6fa0ca@mail.kernel.org>
+In-Reply-To: <20261205032633.1702772-27-jarkko@kernel.org>
+References: <20261205032633.1702772-27-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 26/28] ioctl: Register the runfd ioctl range
+From: bot+bpf-ci@kernel.org
+To: jarkko@kernel.org,fsdevel@vger.kernel.org
+Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
+ a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Sat,  5 Dec 2026 03:52:59 +0000 (UTC)
+
+--===============1338737120893096628==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
-X-Virus-Status: Clean
 
-On Wed, 02 Dec 2026 16:46:30 +0800
-Hangbin Liu <hangbin.liu@linux.dev> wrote:
+> ioctl: Register the runfd ioctl range
 
-> From: Hangbin Liu <liuhangbin@kylinos.cn>
->
-> The End PSP tests install policy and localsid state but rely on the
-> global namespace teardown to remove it. That leaves flavor-specific
-> state behind once more tests share this script.
->
-> Use the defer helper to remove the configurations installed for the
-> PSP tests:
->
->   * cafe::1, cafe::1:e9, cafe::2, cafe::2:e9 routes and proxy neighs
->     on rt1, rt2, and the cafe::1:e9, cafe::2:e9 addresses on the
->     hosts' loopback
->   * fcbb:0:x0e9::/48 End next-csid,psp policies on rt 1,2,3,4
->   * fcff:x::0ef1 End psp policies on rt 1,2,4
->
-> After the change, we can wrap the whole end test with test_end_flv()
-> and run it separately.
->
-> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-> [snip]
+TL;DR:
+- Possible misaligned ioctl-number.rst row may trigger a Sphinx docs build
+  warning or error
+- Commit message ioctl names don't match the header (RUNFS_GET_NFSD vs
+  RUNFD_GET_NSFD)
 
-Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
+>     ioctl: Register the runfd ioctl range
+>
+>     Reserve ioctl magic 0xB9, sequence numbers 0x00 through 0x0F, for
+>     RUNFS_GET_NFSD and RUNFS_SHARE_NFSD.
+>
+>     Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-Thanks,
-Andrea
+This isn't a bug, but the ioctl names look wrong here.
+include/uapi/linux/runfd.h defines RUNFD_GET_NSFD and RUNFD_SHARE_NSFD, not
+RUNFS_GET_NFSD and RUNFS_SHARE_NFSD.  Could the commit message use the
+names from the header?
+
+> diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
+> --- a/Documentation/userspace-api/ioctl/ioctl-number.rst
+> +++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
+
+[ ... ]
+
+> @@ -385,6 +385,7 @@ Code  Seq#    Include File                                             Comments
+>  0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Marvell CN10K DPI driver
+>  0xB8  all    uapi/linux/mshv.h                                         Microsoft Hyper-V /dev/mshv driver
+>                                                                         <mailto:linux-hyperv@vger.kernel.org>
+> +0xB9  00-0F  uapi/linux/runfd.h                                       runfd uAPI
+
+Is the Comments column aligned here?  "runfd uAPI" starts one column to the
+left of the Comments text in the neighbouring rows, which puts it in the
+blank margin between the columns of this simple table.
+
+docutils can report "Text in column margin" for such a row, which would
+turn into a warning or error in the Sphinx documentation build.
+
+Could one space be added before "runfd uAPI" so it lines up with the
+other rows?
+
+>  0xBA  00-0F  uapi/linux/liveupdate.h                                   Pasha Tatashin
+>                                                                         <mailto:pasha.tatashin@soleen.com>
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47474652355
+--===============1338737120893096628==--
