@@ -1,128 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441319;
-	b=USKJK1MKnbhCzz3QuQTJpI6/aA/+Enb5xGE++ptv4o7Fr/Rol6e3NVSYYj+LBg1Q0x+S
-	 +xZaP9r/YC9NnacmQGPOAdysG0dAApiKt1XtYUT4tspupRVE3lbwXVd1xXdzjr7uH7Xlv
-	 gL0ymdqHQH7ogjtRu2BKhaeW35dK6I3AQR3XjPi9sCqVj1jQnE+ql+bDgtkQw1ex/aFP5
-	 7bln+sfPYItfEgomJ8jcU9B64XMFkdez8c97lNn7f4C3/Z1XWHYITIJH57uZrUoTwICFF
-	 6ChPFlvA2zX6BB1PcANhAAgNcLdlu5BEfbfuWLcB0mfFEnQqX4bQ0ZeEvT0ok9ZRJvA==
+	t=1796441458;
+	b=zrMlaIA5nSKIbI28/NypbVNUBFpvZkUlV9qwAxTn+ClaqR5Q/uNS3PoCeIAL9EoOFNlX
+	 HwiEUZQAt+c3rMQV+WKJwjLSdRmJIfiIlnHRIkHo8gxU/fJN3Kj6cPbYI7gcVnjSn6JWB
+	 mTBkluTdbVPKDSHtFLKeu0hVTmiw91Ua9c7WX6qn1ec6BenhKdx6zE4SUhatO0AxO6p0A
+	 O5/jH9KRmKyI1uwsKqKKJaMpkaI0T1p6rIrU4TnmtbjWPGi38lT3ABYXbkPlSVmuMkdWd
+	 UcqtbXhjR555SYV01kvIxo8Zsh3jITMDGoIJI1ZCXpPMmlMxHb+hCrTmwKh3pJfNtmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441319;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qfSRkkyjnk2ycCjcav6TQIvo0AFJ/vgddQa81NRPMzI=;
-	b=gIjbe8v5tDGIaE/oQ/zIdHf7ZEFD/pChKrYyadf0U0fWcLHh7vB1zNp9MR4+lVDwgj6w
-	 RgMPtO2ZRHlOqWp/tOqBMx3xE8czweb42o5WYI4gFbc+H0Xgs6XEwIz1t0etX0g0/Z3ng
-	 YV0//oTwgrxbaVd4ERQNJfceEYhx8MXgFmA1Xt0nt7zSjTwiK3XFeQ47E65G8mNMPAmlI
-	 UrqaI3x0seM8pD+VMjs1gRj0x2tJwsIUo1UTJ96ZQwYB3cdKN66UrCJUfJQRkeudvyaAn
-	 kscZ85ndRI3BMa/hd+kbPVcW7pgWYn0ynAHcPqwVzc8lHYJrrQmgGGBKiZ9z4A07Btw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441458;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
+	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=SBwITc31Dy1oYLkMiEpeoKw7ZmLqrDlsgTLJ/zelD6g=;
+	b=tXr/80Yt1PThP6Q+lNSp4HvWjgfVDGsqN20FGuRt9tXeY+gy8kRclYAVatssYeYRsrbW
+	 +ghbkJbomMvNrM1PbOXC8DjCa09MzLt+WfQkgjqEmH4HqVjc3uJOcDZmGjgfWSgoDwN/2
+	 fcwh/aEYOBANVMUOtYYv+yNU+5JYOxzzw/YI2V67IVYn2dBxyRYpMLqWCRs5tRhFoQcUz
+	 nCtBCawZn/lZcWhlTs3GQ/Iwk/TAr4SSCeu8/4urzMpud89nYVOuc8TQ+7E76Q144G7e7
+	 Es+O5x4fnFzYDcthc2uFMbBXH8WOsmULb5P63ISfX4oEcjaKcuKUF7qDeTCbx2lCfzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7j4saV1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2CA0F606D018;
-	Sat,  5 Dec 2026 03:28:38 +0000 (UTC)
+	dmarc=pass header.from=uniroma2.it;
+	spf=pass smtp.mailfrom=uniroma2.it;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=ADghqUug;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b="ERvEaT/O";
+	arc=none smtp.remote-ip=160.80.4.32
+Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C88D606A32F;
+	Sat,  5 Dec 2026 03:30:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C88D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7j4saV1
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 14A0F1F00A1C;
-	Sat,  5 Dec 2026 03:28:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441318;
-	bh=qfSRkkyjnk2ycCjcav6TQIvo0AFJ/vgddQa81NRPMzI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W7j4saV1+Te6sTIVQFQgb62YXGnvkKNhhUnRSeIP4Y6DwdcoPrRZsDI/qNZ2+ciMK
-	 PvSYRKvVjzt9DxZ9Eqs7Y21wnBDCuVN+TNmj2fJ8viDQtvbkcLJDpEP0zBgK8X6FT/
-	 bjP435dkuLRb30w67CEQ7YMqUwqhlyYnQUwDmS5GwT+jPTeDppJdTHIxMIqRGpJF3T
-	 vTLTjK/esaO7ECznal4oZaXgrRWp/tf8JzK7UB41sqdm8EFMS5EXkL6fcnqSOx7wg0
-	 xr0YeKqKqqt6naN8zW+uN9aU5f7XrPNWO159Sc3Z5Ltdy4e8tsJya6Tcb2TYiw484p
-	 uh4j4R6GPp97A==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	bpf@vger.kernel.org,
-	containers@lists.linux.dev,
-	linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>,
-	James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>,
-	Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 28/28] MAINTAINERS: Add entry for RUNFD
-Date: Sat,  5 Dec 2026 05:26:33 +0200
-Message-ID: <20261205032633.1702772-29-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=ADghqUug;
+	dkim=pass (2048-bit key) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=ERvEaT/O
+Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
+	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6B53UUNi009102;
+	Sat, 5 Dec 2026 04:30:35 +0100
+Received: from lubuntu-18.04 (unknown [160.80.103.126])
+	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 5F5401206DD;
+	Sat,  5 Dec 2026 04:30:26 +0100 (CET)
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
+	s=ed201904; t=1796441426; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=SBwITc31Dy1oYLkMiEpeoKw7ZmLqrDlsgTLJ/zelD6g=;
+	b=ADghqUugp29JWew/T2KtLEC2tMEZDA7ep0WfhKa2tcm4nYSlBmDM2/dXXPzg4a8Ct0pyAT
+	AqI/hDAgJ6O07KAg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
+	t=1796441426; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=SBwITc31Dy1oYLkMiEpeoKw7ZmLqrDlsgTLJ/zelD6g=;
+	b=ERvEaT/O7NFsLxQlWnm3DCvOS4hmCFmjFka0RFfhTluot4NgsgI2R4uNZSwvxm6xCDIEVy
+	xZvno+PCjoNGZkHKuZHUUH0oFZKOC9tsYZsqLz6bjZTawsGwwvb6UWAz6ncJY/NfKSX9Fk
+	kGRuGCs9ffloO9VrgCFNm8XJqFMbo1HJgH/VKgpaYo8+6E30+xwop6NbN/fSpAOS9uIcXu
+	W5A1pvBumfOSz7GQ+6jd1BHBPtmvWsfuQ1wp3ApIHCOObDiOygE+fWT3+wW/bviB+he+6v
+	DIKMx1WhbPYems3cVHiXfQY5QCki+uMj6My7IST8aFy+QCCuLlZ8v2zI+TBVYQ==
+Date: Sat, 5 Dec 2026 04:30:26 +0100
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        Shuah Khan
+ <shuah@kernel.org>, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        Hangbin Liu <liuhangbin@kylinos.cn>,
+        Stefano Salsano <stefano.salsano@uniroma2.it>,
+        Andrea Mayer
+ <andrea@common-net.org>,
+        Andrea Mayer <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH net-next v6 4/6] selftests: seg6: explicit cleanup for
+ SRv6 End PSP test
+Message-Id: <20261205043026.f99e26627de3ef2cb70a847d@uniroma2.it>
+In-Reply-To: <20261202-srv6_flavors_endx-v6-4-4e50b828e702@kylinos.cn>
+References: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
+ <20261202-srv6_flavors_endx-v6-4-4e50b828e702@kylinos.cn>
+X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -131,38 +91,37 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
+X-Virus-Status: Clean
 
-Record maintainership and mailing list routing for runs across
-their uAPI headers, core implementation, and documentation.
+On Wed, 02 Dec 2026 16:46:30 +0800
+Hangbin Liu <hangbin.liu@linux.dev> wrote:
 
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
----
- MAINTAINERS | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
+>
+> The End PSP tests install policy and localsid state but rely on the
+> global namespace teardown to remove it. That leaves flavor-specific
+> state behind once more tests share this script.
+>
+> Use the defer helper to remove the configurations installed for the
+> PSP tests:
+>
+>   * cafe::1, cafe::1:e9, cafe::2, cafe::2:e9 routes and proxy neighs
+>     on rt1, rt2, and the cafe::1:e9, cafe::2:e9 addresses on the
+>     hosts' loopback
+>   * fcbb:0:x0e9::/48 End next-csid,psp policies on rt 1,2,3,4
+>   * fcff:x::0ef1 End psp policies on rt 1,2,4
+>
+> After the change, we can wrap the whole end test with test_end_flv()
+> and run it separately.
+>
+> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> [snip]
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0308f4f17cd8..9076380f04e7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -24597,6 +24597,16 @@ L:	linux-rdma@vger.kernel.org
- S:	Maintained
- F:	drivers/infiniband/ulp/rtrs/
- 
-+RUNFD (CONTAINER RUN DESCRIPTORS)
-+M:	David Howells <dhowells@redhat.com>
-+M:	Jarkko Sakkinen <jarkko@kernel.org>
-+L:	linux-fsdevel@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/userspace-api/runfd.rst
-+F:	include/linux/runfd.h
-+F:	include/uapi/linux/runfd.h
-+F:	kernel/runfd.c
-+
- RUNTIME VERIFICATION (RV)
- M:	Steven Rostedt <rostedt@goodmis.org>
- M:	Gabriele Monaco <gmonaco@redhat.com>
--- 
-2.47.3
+Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
 
+Thanks,
+Andrea
