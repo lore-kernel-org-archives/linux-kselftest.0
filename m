@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796498263;
-	b=EJI7Vf+viJHI/HGHj7O0F6yAqL5/g9d/cQTnlzvi2zjLM4WC9mAJHk4z7vxl2pMJJ/I7
-	 W/vvm5fWAr5lurOYdRVCXKKKXvkm5Ti918qeyODDSbLDVN6K+WxZHTUZdYxtbFRJhVsFe
-	 K/KbHexdm5N3Me8UAPCQCV0l5PPgGq/YcUu1SQLR4Se/e/7BuEQQrKWFHHG1RtGK/jdQN
-	 LuPePqRaXEv2Ty/9SjkH3EXiSQ9TCB4kdB9AMKSW/qrDFSE3ugxt+jI7XV0hxO90cOPcA
-	 RGitbKO0VgZmNCvue7nXi1s5RgxJiQ+7SZHED9DCMc0ZQmHdG82JA6yhu1C7iNbKjfA==
+	t=1796498265;
+	b=4cqgPRpbIUtOohfw7bBVQcHytlIP0hJEz7cvke30WaYWi8dulXyA8TH6C1gm5qzbjXfm
+	 DNW0onjAEhvflHR0lnTBggd89I7MIQPgx9GQFjwTgSuPYrinLXaIg/zCmKDF6nBbrjTSe
+	 dX32v+IiwZS18lSc2sonAFnxg89KXbPc6rZ+N5SblJ1QYzEDyCtaTW6YYMGbCgoZQDS1p
+	 zfGHiUy7sVm/sjBJCtmuMEZTXMqTtpV8QqY4OjSlvd/tyOWTqUd3vUHIIULCZGc1BnVXB
+	 v4p20MVMC5/z8IppZHmjyoVVWofT1dS7NveDVvOsz2H2t8sYMuYFZmSDaRPCNdNvrJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796498263;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796498265;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ArLcFXDROI9i2fbz8zHQGHMBvNg41cwRwjSB0uZPzD0=;
-	b=31BMOeSE/BfRiZiEhz6Y8RON7GU8um3efLkfHv/wkFEzXoVjb9zF9FE6oEmwRnWNKDjD
-	 D1dJdQ3ZxOvzo+jLLsZP0pWerCttLWyuJd3ziLekVWr5r10rVEkTD/hHtN9RlNKeBSDD0
-	 32dK50aNPRkmrY7Lax4EzQ1/vVzlKY+DCxVOinWVEPWedA2qXEqQGOskaEuy3BwugqO3h
-	 QBuOSmFHsTBluPw20OAi72vAYSq2O3I1sa9QMNzjmMc9+UzQR0mmnBNnyv8J0PGsB73/c
-	 Evjyl9l8uG4jL71oejfSNUr1GrgXO+ccXzec+ZVSh/NhMDPLntNQuey0eaPwCJwL4Vw==
+	bh=FrRCwzic3ossuCoyQR6QIAAuGdAW01Qd9CK6QLAEcgY=;
+	b=Y0g8Rc8P+ynovx6Aaq3HK57uBurmGSJzs7iehnR63TDsWW7omCNt72RxJmubU1I9pSd6
+	 U5q88zTowXKVgFpl/oGdM+givNh+vhhdk1EsFsIHON40wUFY2fkAxsU7QZ826BagXfO2A
+	 Zr3/3xwF3mwVOknSFoCGUYCLDmbmVbIQN1/MySvOkfWt7HKYZNyhKhQVcBpFrVNZ3fDOc
+	 QEIXdzjOWTcB+pjoMpBkqo9Od4Y9DyA+Uypg+gAjYrpmIuPTnG/J5HQUiLV/AXBEFswRr
+	 Zdt/wPrleRtPhMbka+DLlwVe7dxNbTENg08mQwnIFHUxun6No+NtrJBuDR7Gw2bPeNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9LbOUaM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLBKoqL6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6792606A33B;
-	Sat,  5 Dec 2026 19:17:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE24606A333;
+	Sat,  5 Dec 2026 19:17:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9LbOUaM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8390B1F00A11;
-	Sat,  5 Dec 2026 19:17:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLBKoqL6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF441F00A12;
+	Sat,  5 Dec 2026 19:17:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796498263;
-	bh=ArLcFXDROI9i2fbz8zHQGHMBvNg41cwRwjSB0uZPzD0=;
+	s=k20260515; t=1796498265;
+	bh=FrRCwzic3ossuCoyQR6QIAAuGdAW01Qd9CK6QLAEcgY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=l9LbOUaMvamIYyh6NIRt0ZLLPh9k8MJwCv2suFEiJbxTM5Yck97fCqBxAyunRoHs/
-	 Nj3AvQGr0p6Usu9/5+GM3uifhNWJ3iP6kDdp/Ylc98S37+tF52XmWJorIZvwDARjoG
-	 4t4JcmsOkXBK0VMYWWIFlAVPmnxirBqJ8j3Sr0sXERsNaw1jryO2vFvtbezvLVX58Z
-	 jgy6GWc4YaaVs2K86TwxzbGs/Js2SEkxsHdbFVUwdJi7V1VUdjVQcCmrnKlEwFf4D5
-	 G4aSXidVAuxfXYTWTNmjfAkA5xUMM1MIejGIx8B8d41+loMHe3yobkAuDsWHPW3kJr
-	 iLn67rLjX3LgA==
-Subject: Re: [PATCH net-next v11 2/4] selftests: tc-testing: add fq_pie
- per-flow class stats test
+	b=VLBKoqL667ZFltmTChHQs+aRhJOxUZjLEBpk7CMLh9vyGxjVpo0j3pIYF/0DmviNy
+	 OHavdO1nPwRqnzi/adDKcq7NxlgCHDAXda3eqMGX5t3aSyLdWl6zVateIPIczlXc36
+	 qCXWmYI1L4XCmXFhK8REFJCyyFW3WgQUhnPP1o+gcJH//TwT3Sh9AtWD7uutOjcqvS
+	 5n7QxfuYBipVhqJ60EkCZ4lXiIaolG2B57DiM11Qp93YjcjB26RL72rl1Vp7N/rXbF
+	 +Rkss4iV87OwxrF7xOiz5LRL1DFKn9INHRbmF264v8WQ0i+2lU5QeawPniy0GgU8br
+	 z+3WQvm50IeIQ==
+Subject: Re: [PATCH net-next v11 4/4] Documentation/netlink/specs: tc:
+ describe fq_pie per-flow class stats
 From: netdev-bot+sashiko@kernel.org
 To: hemendranaik@gmail.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -50,10 +50,10 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  toke@redhat.com, liuhangbin@kylinos.cn, j.koeppeler@tu-berlin.de,
  linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
  vishy0777@gmail.com, tahiliani@nitk.edu.in
-Date: Sat, 05 Dec 2026 19:17:42 +0000
-Message-ID: <179649826210.3148.8670883871173722658@kernel.org>
-In-Reply-To: <20261204190143.633361-3-hemendranaik@gmail.com>
-References: <20261204190143.633361-3-hemendranaik@gmail.com>
+Date: Sat, 05 Dec 2026 19:17:43 +0000
+Message-ID: <179649826362.3148.7609035964951816843@kernel.org>
+In-Reply-To: <20261204190143.633361-5-hemendranaik@gmail.com>
+References: <20261204190143.633361-5-hemendranaik@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -78,84 +78,84 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The new test 83c0 in tools/testing/selftests/tc-testing/tc-
-  tests/qdiscs/fq_pie.json fails on any system with a released iproute2.
+- [Medium] The spec now describes the fq_pie xstats fixed header as 64
+  bytes.
 
 --
 
-selftests: tc-testing: add fq_pie per-flow class stats test
+Documentation/netlink/specs: tc: describe fq_pie per-flow class stats
 
-This adds tc-testing case 83c0 to fq_pie.json. The test builds a TBF +
-fq_pie hierarchy on $DUMMY and sends ping traffic through it. It then
-checks the tc -s class show output for an fq_pie class.
+This commit adds a tc-fq-pie-cl-stats struct to the tc netlink spec. It
+also extends the tc-fq-pie-xstats fixed header with a type discriminator
+and a class-stats member, and corrects the units in the tc-pie-xstats
+member docs.
 
-> diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-> index 229fe1bf4a906..15b2667285eb4 100644
-> --- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-> +++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-> @@ -40,5 +40,32 @@
-
-[ ... ]
-
-> +    {
-> +        "id": "83c0",
-> +        "name": "FQ-PIE class stats accessible via tc class show",
+> diff --git a/Documentation/netlink/specs/tc.yaml b/Documentation/netlink/specs/tc.yaml
+> index b6ccc645b0e33..ff71042e31c15 100644
+> --- a/Documentation/netlink/specs/tc.yaml
+> +++ b/Documentation/netlink/specs/tc.yaml
 
 [ ... ]
 
-> +        "cmdUnderTest": "$TC -s class show dev $DUMMY",
-> +        "expExitCode": "0",
-> +        "verifyCmd": "$TC -s class show dev $DUMMY",
-> +        "matchPattern": "class fq_pie 2:[0-9]+ .*prob .*delay .*deficit",
-> +        "matchCount": "1",
+> @@ -901,39 +926,48 @@ definitions:
+
+[ ... ]
+
+>        -
+>          name: memory-usage
+>          type: u32
+> -        doc: Total memory across all queues
+> +        doc: Total memory across all queues (qdisc dumps only)
+> +      -
+> +        name: type
+> +        type: u32
+> +        doc: TCA_FQ_PIE_XSTATS_QDISC (0) or TCA_FQ_PIE_XSTATS_CLASS (1)
+> +      -
+> +        name: class-stats
+> +        type: binary
+> +        struct: tc-fq-pie-cl-stats
+> +        doc: Class statistics of a particular flow (invoked via tc class show)
 
 [Severity: Medium]
-On a system with a released iproute2, will this test fail instead of
-skipping?
+With these two members appended, the fq_pie fixed header described by the
+spec grows from 36 bytes to 64 bytes. Kernels without the earlier change
+in this series, "net/sched: sch_fq_pie: add per-flow statistics via class
+ops", still send the 36-byte struct tc_fq_pie_xstats (nine __u32
+counters) from fq_pie_dump_stats():
 
-The matchPattern needs the labels prob, delay and deficit in the tc -s
-class show output. On the kernel side, fq_pie_dump_class_stats() in
-net/sched/sch_fq_pie.c only sends a binary tc_fq_pie_xstats blob. That
-blob uses the new type/class_stats layout:
+    gnet_stats_copy_app(d, &st, sizeof(st));
 
-    xstats.type = TCA_FQ_PIE_XSTATS_CLASS;
-    xstats.class_stats.prob = READ_ONCE(flow->vars.prob) << BITS_PER_BYTE;
+Can the in-tree YNL decoder handle that shorter payload?
 
-Released tc only knows the qdisc xstats layout (pkts_in, overlimit,
-dropped, ecn_mark, new_flow_count and so on). Those words do not appear
-in the tbf class line or in the generic stats lines either.
+The fq_pie entry in tca-stats-app-msg maps to fixed-header
+tc-fq-pie-xstats. YnlFamily._decode_sub_msg() therefore calls
+_decode_struct() on the TCA_XSTATS and TCA_STATS_APP payloads, and
+_decode_struct() in tools/net/ynl/pyynl/lib/ynl.py walks every member
+without checking len(data):
 
-So the regex finds 0 matches, and run_one_test() in tdc.py marks the test
-as failed:
+                format_ = NlAttr.get_format(m.type, m.byte_order)
+                [ value ] = format_.unpack_from(data, offset)
+                offset += format_.size
 
-    if len(match_index) != int(tidx["matchCount"]):
-        res.set_result(ResultState.fail)
+For the new type member this becomes unpack_from(data, 36) on a 36-byte
+buffer, which raises struct.error. Nothing in the decode path catches it.
 
-Later patches in the series don't touch tools/testing/selftests/tc-testing/.
-The test will keep failing until the iproute2 change ships and is
-installed.
+As a result, something like:
 
-tdc already supports a dependsOn probe: if the probe exits non-zero, the
-test is marked SKIP. mirred.json, tunnel_key.json and taprio.json already
-use it. Could 83c0 add a dependsOn probe that checks for the new iproute2
-support?
+  cli.py --spec Documentation/netlink/specs/tc.yaml --dump getqdisc
 
-The commit message also describes a weaker check than the one the test
-does:
+run against an older kernel with an fq_pie qdisc configured would fail to
+decode the whole message. Before this patch it decoded the nine legacy
+counters correctly.
 
-  ... and verify that 'tc -s class show' reports
-  an fq_pie class.
+tc-fq-qd-stats seems to have the same limitation, since it lists members
+that older kernels lack. This patch adds a new instance of it for fq_pie,
+though.
 
-  The per-flow counters themselves (prob, delay, deficit) are printed with
-  the companion iproute2 change, ...
+Could _decode_struct() stop at the end of the available data, or could
+the spec stay decodable for the legacy 36-byte layout in some other way?
 
-The regex requires those counters. That gives the test a hard dependency
-on the unmerged iproute2 change "tc: fq_pie: add support for printing
-per-flow PIE statistics".
-
-Should the pattern match only the class line, for example
-"class fq_pie 2:[0-9]+ parent 2:"? If the counter check stays, should the
-commit message state the dependency on the iproute2 change?
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204190143.633361-1-hemendranaik%40gmail.com
