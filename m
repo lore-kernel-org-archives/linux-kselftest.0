@@ -1,45 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796443367;
-	b=n5r7rVOSob2xDVptTmN/hxemF0wJKKZKxeTe9joVdWXmuTVa0MuEVdiH3Xg0aQ3rPatB
-	 EbMik0FJ9qw5DskpIx1RKNd9Gt7wOJoO813Ezwsyw/SZmuLOh6yNwHoP07Za0Uc7ngoWa
-	 sGDTbyANnxJ0YyJqWllA5esb2g41/KRk6QGXN1r2DBLUl7e5b2rH0KsUMQB/5NYMwn1Ko
-	 N2t1bXRPLgqD8ig3KH4mHoE18/s2wWmF0EC1VxIDIy40MZqok/jqRnD79ADQxats6O6Bn
-	 T0jcnpoNY17oHZthaJBVwLZNyVQPv2NCMZ2gGUc24ztawY8+Ax9s7iXCimHxnUU5phw==
+	t=1796444201;
+	b=NYKmKDpg34F32XE4nMTY75iMe581vBETMWYirroKYb4QeuXE1cr5i2yKlZjOF0RABP0W
+	 unGdRicHacGE9Aog/zaTbFe4phfoFrGpnC0eikkDqABszfC9lV1arYNaRJszCJVW6AIQK
+	 s0B0ZfjMNH3ujeE0TIvgtg1Vkwdp33rX+8eD5weapqGcOIt/tcbqfd6KdwYj7skfJ30JH
+	 xTqRCdlmLug9uXJdSOlYk8Qb0lQ3HS2RJ1yux7YcLcOCQ4+5/F80xWyZgKcFPge6g5Kp/
+	 3sEm+krCcOc1PkfMQujALZ2JR/MQyPYhRo1IUj0/fGVuaWpPjJ5ezAmITNgoKbSBlTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796443367;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=ZRJUbPbXIjQ4mqckU9XnnauO1JFEoBDC2+T45v92OU0=;
-	b=nYiAdlV8M7FvKHcP+eMh6DOgC4sv7kRjtD8nM6aI6CkxsxApnLPCQ5G2fpZmEupm3Uiu
-	 tORrkjPVQCzO9wSzIkmUTEzPezhJ6On6qL3xYbsYcuUq/rUHRgtmMuANuGRh/YPCCpSjy
-	 ApIA8Zb0P8ZJjbKi/LF6157DNdqig877ViLVTYuW3BauOMZmnIVf1qe4R4Tq5toieIL2Y
-	 X/87vKcWMrlm8yId1gAPaJgM1HfSlC3fCsAXgSxkTW1dlvP2CB97UiysBZElp5DWl3EqX
-	 DZvq58uUbTbSz5YV/xRyPas8r62oBiNWZmWgfIMTAW50ExRPPzFZ10Yz/JG8offRe7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796444201;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
+	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=ikrb1wJZDlyvKMD+ap+Z7gB4nO6lBi8N7Hx147y56FU=;
+	b=pdYeP+2cZdPvkHnl0n/rFrpViGMgmsokyrxZ1oN9BMq63pDV7NLEZLVoR7IdPVEI1dLM
+	 qZWa+MAyJlod74TnWKS6xv4Bl3Fq6EwLD5+UnCzIYdgu9PKxq1h/29hLnKheXUAdKdR4L
+	 ABKYEBuCvAQqCXrwsMh6UaNmOqTY9/8xG+8QynYVM6yBm5IbQyC9zOZq56rtT869/euKp
+	 UqO/LaFtDx8ln16+BkqsyJrywjpCzHP1YzJ12tIq9EY8hT22gq++rbOXLue6izgLZBxNU
+	 c3JyeYhxiOftsAh+v48/z6bWBcE/60PmMtVRbJ3G4mpManucELd+SCaY2g9FF/Yz2qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Rw/aDh2k";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB25A606A69F;
-	Sat,  5 Dec 2026 04:02:46 +0000 (UTC)
+	dmarc=pass header.from=uniroma2.it;
+	spf=pass smtp.mailfrom=uniroma2.it;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=laELZqBU;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=YMwlXvxk;
+	arc=none smtp.remote-ip=160.80.4.32
+Received: from smtp.uniroma2.it (smtp-2015.uniroma2.it [160.80.4.32])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 995A6606A330;
+	Sat,  5 Dec 2026 04:16:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 995A6606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rw/aDh2k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E0B1F00A14;
-	Sat,  5 Dec 2026 04:02:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796443366;
-	bh=ZRJUbPbXIjQ4mqckU9XnnauO1JFEoBDC2+T45v92OU0=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=Rw/aDh2kAxM6psv7HFs2yURNDHIKJ9sCDWJfLPRKf30sfcxgJzT73cA1jnvcXwyny
-	 BNEnFTzubZo5R1Udyn2IKsT/QAYz4AOgTT4gqjl3AjPpBOFY9vX80zjTShJQRNdokr
-	 kszIKWoiCmL+MSEuXAdvnq5iRiUgsjIeQq4h/t5zM8k3z4u9Tk7YJM0+4/VKcUXgiH
-	 W+RSKdsNJsEh3fMbOhNfyvFU1inyKOfbr2qLEcjUTy9vrx7wC49zro/EWahrYQqGuw
-	 Ikp0GOcCA6BlgaCX2tNxYL97Ujmi1ZCZoN5DznAi3i79+qg9ndufN9Ucfr7bAGb8m1
-	 lOnyl4Ua0CeUw==
-Content-Type: multipart/mixed; boundary="===============2655639886765532700=="
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=laELZqBU;
+	dkim=pass (2048-bit key) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=YMwlXvxk
+Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
+	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6B54GBxZ009486;
+	Sat, 5 Dec 2026 05:16:16 +0100
+Received: from lubuntu-18.04 (unknown [160.80.103.126])
+	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 6FB4712287D;
+	Sat,  5 Dec 2026 05:16:07 +0100 (CET)
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
+	s=ed201904; t=1796444167; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ikrb1wJZDlyvKMD+ap+Z7gB4nO6lBi8N7Hx147y56FU=;
+	b=laELZqBUrTfWT9Pn1VZzwOr1lKkqenbc9bV03lsmBfU8Cn5XkXjkQkLlVWZls5Ybe1eNly
+	4potNyKmtsRUICCw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
+	t=1796444167; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ikrb1wJZDlyvKMD+ap+Z7gB4nO6lBi8N7Hx147y56FU=;
+	b=YMwlXvxkUPoghaA/MNOEOOZIq//7Nq86L3zfwWNHriT4NR9EPsrYSX6g2rnp94xT+pUqS7
+	ulXOCEjljYOI4mTgU4w5aC/YoCgIBEiJTCIfgXpvn7lIkFWpdM2KoDnIgjUKKtAnlP8GxR
+	iE4sTBpjiGT/50SiY8dGCrOR9Z7ZpITO6toNmfOyaDUyO8KCf+hfHRVTnxEelOqf1h0Ma9
+	7sOAmpXblgPfwHc4lZrMh60WEF0ov1dSdjR4/lCDXuCVj3KCsbrik9FwpgAA8xQ/GUoftB
+	IU74RGH9cqVWZDftN5byTBq/Ch5DJ0n2tJiOs4WnrNHBaURFHBDqPNrtjVqbiw==
+Date: Sat, 5 Dec 2026 05:16:07 +0100
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        Shuah Khan
+ <shuah@kernel.org>, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        Hangbin Liu <liuhangbin@kylinos.cn>,
+        Stefano Salsano <stefano.salsano@uniroma2.it>,
+        Andrea Mayer
+ <andrea@common-net.org>,
+        Andrea Mayer <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH net-next v6 5/6] selftests: seg6: verify PSP flavor on
+ the installed probe route
+Message-Id: <20261205051607.b335121a042af3a6a48c8ef7@uniroma2.it>
+In-Reply-To: <20261202-srv6_flavors_endx-v6-5-4e50b828e702@kylinos.cn>
+References: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
+ <20261202-srv6_flavors_endx-v6-5-4e50b828e702@kylinos.cn>
+X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -48,83 +91,47 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-Id: <8ab4f86fb3a9ddb45d72ed52c9fe2338e7ec22fb361b7ed18d0268729d7832b3@mail.kernel.org>
-In-Reply-To: <20261205032633.1702772-3-jarkko@kernel.org>
-References: <20261205032633.1702772-3-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v10 02/28] userns: Add NS_SET_IDMAP ioctl
-From: bot+bpf-ci@kernel.org
-To: jarkko@kernel.org,fsdevel@vger.kernel.org
-Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
- a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sat,  5 Dec 2026 04:02:39 +0000 (UTC)
-
---===============2655639886765532700==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
+X-Virus-Status: Clean
 
-> userns: Add NS_SET_IDMAP ioctl
+On Wed, 02 Dec 2026 16:46:31 +0800
+Hangbin Liu <hangbin.liu@linux.dev> wrote:
 
-TL;DR: NS_SET_IDMAP in userns_set_idmap() runs both caller and opener
-capability checks eagerly, so successful calls may log spurious audited
-LSM/SELinux denials; the review suggests a noaudit check first.
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
+>
+> Older kernels (v6.0) can accept an End PSP route while ignoring the
+> flavor attribute. A successful route add then lets the selftest proceed,
+> and the PSP tests fail instead of being skipped.
+>
+> Read back the probe route and check that it reports the requested
+> flavor before running the tests.
+>
+> Split the probe into check_kernel_support() so the follow-up End.X
+> tests can handle probe failure independently. Keep the existing
+> kselftest skip behavior for End.
+>
+> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> [snip]
+> -test_kernel_supp_or_ksft_skip()
+> +check_kernel_support()
+>  {
+> -	local flavor="$1"
+> +	local action="$1"
+> +	local flavor="$2"
+>  	local test_netns
+> +	local policy=()
 
-> diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-> --- a/kernel/user_namespace.c
-> +++ b/kernel/user_namespace.c
+Style nit: policy is assigned just below, so the "=()" is not really
+needed. Just something to consider for a v7.
 
-[ ... ]
+>  
+>  	test_netns="kflv-$(mktemp -u XXXXXXXX)"
+> +	policy=(action "${action}" flavors "${flavor}")
 
-> +long userns_set_idmap(struct file *filp, struct user_namespace *ns,
-> +		      const struct userns_idmap __user *map, size_t size)
-> +{
+Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
 
-[ ... ]
-
-> +	if (!ns->parent)
-> +		return -EPERM;
-> +	if (current_user_ns() != ns && current_user_ns() != ns->parent)
-> +		return -EPERM;
-> +
-> +	file_ok = (filp->f_cred->user_ns == ns ||
-> +		   filp->f_cred->user_ns == ns->parent) &&
-> +		  file_ns_capable(filp, ns, CAP_SYS_ADMIN);
-> +	if (!ns_capable(ns, CAP_SYS_ADMIN) && !file_ok)
-> +		return -EPERM;
-
-Is it intended that both capability checks always run here?  file_ok is
-computed eagerly through file_ns_capable(), and ns_capable() is then
-evaluated as well.  Both are audited checks, so every NS_SET_IDMAP call
-produces two LSM capability decisions.
-
-In the main use case from the commit message, an unprivileged owner opens
-its user namespace and passes the fd to a privileged mapping helper.  The
-helper's ns_capable() check is sufficient, but the opener check still runs
-and SELinux checks cap_userns { sys_admin } for the opener's domain.  If
-policy denies that, an AVC denial is logged for an ioctl that then
-succeeds.
-
-The reverse case behaves the same way: a caller without the capability,
-whose fd opener had it, gets an audited ns_capable() failure before
-file_ok allows the ioctl.
-
-Other code that accepts either of two capability checks uses the noaudit
-variant for the first one, for example checkpoint_restore_ns_capable_noaudit()
-in include/linux/capability.h and pid_table_root_permissions() in
-kernel/pid.c.
-
-Could the caller be checked first with ns_capable_noaudit(ns,
-CAP_SYS_ADMIN), consulting the opener through file_ns_capable() only when
-that fails?
-
-This does not appear to be addressed later in the series; the capability
-check in userns_set_idmap() is unchanged at the end of it.
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47474652355
---===============2655639886765532700==--
+Thanks,
+Andrea
