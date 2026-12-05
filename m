@@ -1,61 +1,116 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796508255;
-	b=JAxPvvoNL1m+MsK5kjokLkD4a+APoAW1sd2VC49uhA1Ogg8HoGZZHa3d2e208DmFS1JL
-	 3SlFgkMvH0fNy0AZ+YTqZYGdYnU5wraespB+2eiKpbivkDBEuwatO2cIRFN+P0lsJea76
-	 S/1jhhbegwLSmHRo2MMMYfvcHeGNiViOyh/pnklfb9t6nXKqcD1/abxyUZJEhXm3/6cht
-	 +NmuPsyk340zlXk0a8Qz+tRswh5GUa7l0gaXlydnM+xlz4WNc85gaBRDJVeXVzqo6Vwn3
-	 SWhXKTUlMjiBg9p5OOhwyvv3zqcOM0LgrTBHGkdt5NP2hWcRrEuT/JxuqktwPFvGOLQ==
+	t=1796509930;
+	b=nxF2QrrCNOr1tJ/OmlIaJeIQvdb5l4WgqG8veDiftop+T2tzwdMvQpD/d5/nXc/Ox33O
+	 TAmqljA1WmZ93xlDy5elMDmZQfU2SSWvMJyJAF57126slnt6Ihg32k/yEKWVGYlNn7Ifz
+	 Of+g4q6+ENUeHEG2x3Y6kD5sKul5AjV/tkRf9/CJkiPwmOj3nkTI9P85XtOXAadDNyfTO
+	 PhXGny6D5cGiQZHbTwEBEFFFBGGSmqzjpn30GXngVLhl13dS7oloJNQoLgRpTC8+hvFso
+	 rP4dmIo1LEC03/rJCNA92rYFdBJ9THU22jm+P9hITRm/DEixnbHurFkhuZE6PTBiP+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796508255;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=yY5D6KrzlfW/OYY2KyoO91ma+29T6eyspkwZcdqixGw=;
-	b=yKkjPd4alOYG26SoQ94mECTg+djoyFY4YHSY70rn0ArGRJzyKihbJwpBKvBnQDWr+bxq
-	 mcLbyGaZQdRrW5a2opVle8+emEjA6RetWWZKBpx37Z3L+p2ZbbxTP0kqAWCKFoKDL0RJf
-	 R3u1Ib/aqkPJ1wWDS0AFyt8pf5ef2PQ+fPZBFHfcs8tO64POKK1i1+Vr1GdReVilZRTIt
-	 ltC11rehqAYUE4sRQJ2J3UH3I5ycJ3XubpM9Npw2bqDYcN6Uo5TkMn3+i/ddoTpTFc9Y7
-	 ir6pr+N4tUHEn8sgrIDxSa3I9TmbfP+6zU4LZuEKx7L4snlG4gOCVvParcizzmJ20YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796509930;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=qexlvZpNzl/WfMCfMB7UMjCYQgimwGn/ZILD8RoLZKk=;
+	b=jaSf8PUh1Vi/Px4nSqHnzvWQjYt2ebWoDiE4YnUjrlaCY6yICrC5GHpz2IYVujzWui/E
+	 orvixBi3jtG/MqzEFwBTtlKlzCsG9ZKLAJBbkAjuf7D9ldqKjakJD+L1WJY9xwGFQaAIS
+	 8A1cD+8IqfPo8JxjZZqrCilMYs4Mf3VknSFq9VDxUo7/pIZgTFv/8sp3Y/trNQSx/PSYv
+	 4tslEJf5aUWK4hdJ7RMUOojIzZyUaZTR5WfJhYO9GBRiTvt2CBFv1ObIG2rYFoHnyGiL8
+	 q2Xvs7HoHkYCjA3MYBVFiwXQurnJqa/MtmeGazOeBJgYR1kSGee+htnFWhb7GcSfaHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npSCHJ8m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCUWSCr5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 668ED606A334;
-	Sat,  5 Dec 2026 22:04:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8A4ED606A31F;
+	Sat,  5 Dec 2026 22:32:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npSCHJ8m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B6CB1F00A07;
-	Sat,  5 Dec 2026 22:04:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCUWSCr5
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 71CF81F0092B;
+	Sat,  5 Dec 2026 22:32:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796508255;
-	bh=yY5D6KrzlfW/OYY2KyoO91ma+29T6eyspkwZcdqixGw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=npSCHJ8mM5lzpgQV3iBmuKrA/reKyCtG/S5XU8KLt1pNjSQ0fKgAZc8MhC41j04w2
-	 L0y4/Fq/nP5Q74/l6i0h8WKTooXTx/0KOB5cqpAxNmT69uVFfW+HnT9J++gILUGFLn
-	 nz+SPPUWQAj4T6QKnyj6BSnXfebQrBLz0ougGOkG8Rpz/a7XgbABahz9StxVewrDhu
-	 I2nr0tqszKwVH9+eCvl6fU/duh1S+Bz0YFPrUPLtNxxwOOkIMwelUCCNUrkOvlgqm/
-	 IBy3dwQ8fUs1MbeBXX/RyaZARzmgtwAc4df+4G+SATJ0g1FzxJtOGsQ2loYQC+6emJ
-	 s4N6uIZ1G2Dqg==
-Subject: Re: [PATCH net-next 08/10] selftests: mptcp: sockopt: drop
- unreachable FIN accounting
-From: netdev-bot+sashiko@kernel.org
-To: matttbe@kernel.org
-Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, liyonglong@chinatelecom.cn, shuah@kernel.org, fw@strlen.de,
- netdev@vger.kernel.org, mptcp@lists.linux.dev,
- linux-kselftest@vger.kernel.org
-Date: Sat, 05 Dec 2026 22:04:13 +0000
-Message-ID: <179650825388.3148.5503592824533064994@kernel.org>
-In-Reply-To: <20261204-net-next-mptcp-misc-feat-7-5-v1-8-1449de51adae@kernel.org>
-References: <20261204-net-next-mptcp-misc-feat-7-5-v1-8-1449de51adae@kernel.org>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796509930;
+	bh=qexlvZpNzl/WfMCfMB7UMjCYQgimwGn/ZILD8RoLZKk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kCUWSCr5HLLBUYXXP5RCNfBt0jko7J3jvoSgT9/6oQNnJe2wUxjRqKBN+LQm0akgI
+	 ce/0mvCbmNmpkJRdmhM69XuonbliitPO6j4qo7Ys0CqbN7TQaKFutHc3TMXDUWI7+H
+	 /pWfzyywZuvxmiAL8wBjFW9ZTXnpA9sw3T3/ASWChGCnO9t9Eldd8o5yDRvYmrgxp7
+	 RKa//JWi/T3TbTSI1L9RUauESxmMn9HaAD0eft9+FW+KkOn2zNVv3m6APqRiKnZd/c
+	 jgAPiwPjHQxx2yrNNOU3lY7+nFheQodh4ziio7Ts4aAQ+kIvhcFv1bmOB2F5UtmD89
+	 nlvg8dyhYKLIg==
+Date: Sun, 6 Dec 2026 00:32:06 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
+Message-ID: <axSQ5p303usodeX3@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <axRCTbaneaPNOEBz@kernel.org>
+ <axRdou_LGQ0L9RCA@kernel.org>
+ <axRz48HlUe--NnpX@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -65,107 +120,83 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <axRz48HlUe--NnpX@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Sat, Dec 05, 2026 at 10:28:23PM +0200, Jarkko Sakkinen wrote:
+> On Sat, Dec 05, 2026 at 08:53:26PM +0200, Jarkko Sakkinen wrote:
+> > On Sat, Dec 05, 2026 at 06:56:49PM +0200, Jarkko Sakkinen wrote:
+> > > On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
+> > >  > v10:
+> > > > - Reduced to *SINGLE* new syscall.
+> > > > - Rename nsexec_open() to runfd() and update the related interface names.
+> > > > - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
+> > > >   namespace descriptor.
+> > > > - Drop the in-tree nsexec selftests and package the standalone ucells
+> > > >   runner in the Buildroot runfd image.
+> > > > - Include the runfd kernel-doc in the userspace API manual and register
+> > > >   the ioctl range in a separate patch.
+> > > 
+> > > LSM pollution is the next potential target of redundancy now that
+> > > syscall pollution has been fully addressed.
+> > > 
+> > > At least these are low-hanging fruit:
+> > > 
+> > > 1. security_runfd_free() is redundant against namespace_free().
+> > > 2. security_runfd_share() should be replaced a shared hook with
+> > >    Landlock, which already contains an equal hook.
+> > > 
+> > > I'll address this and then I don't know i.e., need to see first 
+> > > how LSM surface appears after these updates.
+> > > 
+> > > My goal is to squeeze this patch set around 2000 LOC but not
+> > > sure if that is possible :-) A realistic bet would be something
+> > > like 2300 LOC of added complexity but let's see how this goes.
+> > 
+> > After:
+> > 
+> > 	85 files changed, 2446 insertions(+), 267 deletions(-)
+> > 
+> > That's ~100 insertions of complexity reduction.
+> > 
+> > I'll look the remaining LSM surface and try to see if they can be
+> > tackled; or do they stick. Less is definitely more here.
+> 
+> This is the refined set of hooks and I think all have a place in the
+> life-cycle:
+> 
+> - runfd_alloc(): authorize creating a run.
+> - runfd_clone(): authorize spawning into a specific run.
+> - namespace_use():
+>   - RUNFD_SHARE_NSFD: check whether the caller may add the namespace to
+>     the run.
+>   - clone3(CLONE_INTO_RUN): check whether the caller may enter each
+>     destination namespace it isn’t already in.
+> 
+> Only by a pure guess, I'd expect security vulnerabilities appearing if
+> namesace_use() is not invoked both at the time of namespace addition and
+> entrance.
 
-Low priority / nit picks for your consideration:
+A new OCI monitor is not required as runfd() can be supplemented into
+any pre-existing container build flow when the syscall is available.
 
-- [Low] The commit message presents a change with no effect on the test
-  as a fix for a problem someone could hit.
-- [Low] The new xerror("unexpected EOF, total %lu, len %lu\n", total,
-  len) in connect_one_server() and the rewritten xerror("total %lu, len…
+In order to address the thread scenario that agents impose in the actual
+sense of the word we need to count in SystemD and all the possible crazy
+ways namespaces and other shenanigans are used at wild so that anything
+can be patchable.
 
---
+This is a consequence of steep decrease in the price of the cybercrime
+activities for relatively obscure targets that might have only a few
+users but the assets might still be mission critical (for a company or
+for society). SystemD focused, or policy-focused designs, will
+inevitably leave this territory vulnerable.
 
-selftests: mptcp: sockopt: drop unreachable FIN accounting
+E.g., Landstrip is sort of niche but it is still widely used in Pi and
+OpenCode communities, and I've heard that it is even standardized tool
+in some university departments. The user base is not comparable
+to SystemD but it might still be part of protecting value assets
+for companies and educational insititutes.
 
-This commit removes the eof flag and the unreachable DATA_FIN "total += 1"
-adjustment in connect_one_server(). When read() returns 0 inside the
-receive loop, the code now calls xerror() directly. The post-loop
-length mismatch message is simplified to match.
-
-Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/637
-
-> This issue has been reported by Sashiko and not seen in CI environments.
-> Yet, it could be visible, especially when the test is launched manually.
->
-> Fixes: ce9979129a0b ("selftests: mptcp: add mptcp getsockopt test cases")
-
-[Severity: Low]
-Is this paragraph accurate for this patch?
-
-Before the change, read() returning 0 set eof and broke out of the loop
-while total was still below len, and len is at least 128. That means the
-check right after the loop always fired:
-
-    if (total != len)
-        xerror("total %lu, len %lu eof %d\n", total, len, eof);
-
-xerror() is __noreturn, so the process already exited with status 1 on an
-early EOF. After the patch, xerror() is called directly inside the loop
-and the result is the same.
-
-The commit message itself says the removed "total += 1" could never run.
-So there doesn't seem to be any symptom that "could be visible" when the
-test is launched manually.
-
-The sentence looks like it was carried over from the previous patch in
-the series, "selftests: mptcp: sockopt: pass total bytes to
-do_getsockopts". That patch fixed an assertion failure that could really
-be hit.
-
-Could this be described as a cleanup with no functional change instead?
-The "could be visible" sentence, and possibly the Fixes tag, could then be
-dropped so stable tooling doesn't treat this as a flake fix.
-
-> diff --git a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-> index 7b4ccbe10ae18..10bef56acc6c9 100644
-> --- a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-> +++ b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-
-[ ... ]
-
-> @@ -610,16 +609,15 @@ static void connect_one_server(int fd, int pipefd)
->  		ret = read(fd, buf2 + total, sizeof(buf2) - total);
->  		if (ret < 0)
->  			die_perror("read");
-> -		if (ret == 0) {
-> -			eof = true;
-> -			break;
-> -		}
-> +		if (ret == 0)
-> +			xerror("unexpected EOF, total %lu, len %lu\n",
-> +			       total, len);
->  
->  		total += ret;
->  	} while (total < len);
->  
->  	if (total != len)
-> -		xerror("total %lu, len %lu eof %d\n", total, len, eof);
-> +		xerror("total %lu, len %lu\n", total, len);
-
-[Severity: Low]
-This isn't a bug, but total and len are size_t in connect_one_server().
-Should these two messages use %zu, like the existing xerror() call in
-do_getsockopt_tcp_info()?
-
-    xerror("tcpi_bytes_sent %" PRIu64 ", want %zu. tcpi_bytes_received %" PRIu64 ", want %zu",
-
-xerror() has no printf format attribute, so the compiler won't flag the
-mismatch.
-
-Also, xerror() already appends its own newline:
-
-    vfprintf(stderr, fmt, ap);
-    ...
-    fputc('\n', stderr);
-
-so the trailing "\n" in both formats prints an extra blank line. Could the
-"\n" be dropped from the new message and the rewritten one?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae%40kernel.org
+Br, Jarkko
