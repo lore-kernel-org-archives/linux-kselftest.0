@@ -1,85 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796492509;
-	b=5lrF5tWQoCYLuwUMKRcRe07t2/a2Irkdhja1CWq3LoRLdYTQTEYb/0KgAREeGHug6+rE
-	 hyrWcmLU/dsRbKUnMjhgVZtdsCcTc8b3avuZ+J2lUym8JCR6gW1cs3/Tz98b8ycyeOjNs
-	 MT1JdkEhnQWB/2f2lmhzW7zsxcqhMTxwO+mTuMLGL4x2rKrLwsuuQg5HsHNgPm2LoYMzc
-	 qlESz5wuCHxU7BoHsH0GJ+3iH9i05f/XN8ei5LMGM9tgWU4KNNiuKrBkfgPnlsdt0IZPM
-	 d8bkI+bIr5yajiua3i7r7fcLweCz/WKr8BKPepwTin4gdGn2QkhFDzPsxUCa9HkOT0w==
+	t=1796492608;
+	b=hemQZDaC0E8pjlBUdv+jwQMWH5js5fzATt9tBtDAhAMLumMpRDMAAFg3DIc/dRapJkk5
+	 8FGrrVDdwKXNvfxI7Mpan4W8mX1ejR5qRIFtTVhc9yMw56B7AaME4rkjxdAG33RhTxzQB
+	 34RpsEnXaWk04cOWK1rdpuBGroFbMfwhgNrjiUkmM7JSY4LVML7Wez/FRSPpV9GXRdsFa
+	 pxouee/66LruSjm66ZaHfaO+xbjlCdrOuFj699oTVaABjujzgWBaJlJBqwCY77sBYs7eF
+	 HMbKwcmEYWoHQ9oOIk9WIrJVO1thJoI4UMxxucrE+MM3AbQ/KkTKPCHsIaaggJB25fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796492509;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=tsZWriQDXTxwengdwQkUg8yKlqF45s50gTti3idXd00=;
-	b=y1Z4r1kDfQXiZhxSk+Oe3O9gtems34wU6z/574j/oe7WaLpivb/D/tZSmWmLm0/+RokQ
-	 MCewbvQt1+Aqm9UbiEMy/MSxhZRUTZrb9bs/DhX1sRiiyhIe4RZk6Ugb2b6c57XJNUU1i
-	 R6RagZlLrVqKw8vrVMRcBAzfS7MxntlCVgtmnGpCydeVHHQeSgJuv642OUpFGUoZuDHgG
-	 KqqEc0q1lGt/JedwcLbabL63LSKcvGe7meU3WQaJPY/54ppBYYhTL2hlMbRbt76glcASn
-	 KRC1Rr/GH9SfykTuFB1rwyl7FIVn6WdRTmgUFu123eJE5v4iIwuOi+mwsv8GM9M2OXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796492608;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=cFqye2kNQwPyeNt0AUg4svHzlfynrqadFbG6wdaQCRI=;
+	b=42U4EIe5GiLg4xOjJjXc4sQD5H3634KYCLT4FdsaGWe5K5iXjTABozMhtyrRG74AJU/8
+	 hduWIze3b7pcyof6aqrv4Kk8o9yoczTIeRVB5axFE0jxG8uUvXrXEp9Oo7nUs9BT+5JmB
+	 aqtpwTYFVJ6VqqhzTgeZkHa6leXzUFd52iO9SU03FQo91tuhotwhu48RQVsaEP1X4u9RI
+	 Zrsrn2GjOxROeO3uBigwThrXu7MrqnNp47GctT8XGRRwxJRJsi3Z7bK/xxoE3vepEdLCK
+	 ODQBIQY09KhFLQEWcleajYFvq8loe9bJOcMjelk6w62vHA6x2NJol55u0/haWPHC54w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BHIPfLNW;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NI+9YBqS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F03B0606A31F
-	for <linux-kselftest@vger.kernel.org>; Sat,  5 Dec 2026 17:41:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F03B0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEEE0606A31F;
+	Sat,  5 Dec 2026 17:43:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BHIPfLNW
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cde1479f76fso1114272a12.0
-        for <linux-kselftest@vger.kernel.org>; Sat, 05 Dec 2026 09:41:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796492508; x=1797097308; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tsZWriQDXTxwengdwQkUg8yKlqF45s50gTti3idXd00=;
-        b=BHIPfLNWofVYgKM5SnChp0N6TciyNgauQR1IlHEuMgA+MFxRMs46I8WwCTSbrGgGke
-         PrtGqkyf+GXyHUunbFrAhEta7d0xgKPPBbdTV39asxSWS1CoMTFF+mlIefs1PtZHy1fN
-         c3Sjp0fOzSzPPLMPo8oNEndhuD7nxAqWfc21g8rhhr1D4R5+mGQfABlw/uHGGUw9O+Ut
-         MkHQoPR5xpqiFNRQWpndWjKGwwU8aHOncPkdrAe5WAqhsHIc87Em+os4A2/+I7wc+Qe4
-         IdPsUtXe0MSFdQ2kFwLBdz3dEZAP9o/9bYfECL2Gi262HwNYVKZ+iTgsAQMwxVqGvSmd
-         iJvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796492508; x=1797097308;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tsZWriQDXTxwengdwQkUg8yKlqF45s50gTti3idXd00=;
-        b=sU+uVnGS4FXmtgV3yJkYFyKuYbi1fFDY7a3bFv6u+yA7e3PNN3+gDSRpuLCuTziF5p
-         eoEPZjhqtUvwUoMkcWg5OLQ1zjtLZqqIXhlOK48bQufUhY02GaUvea+PMi23pA9h0ZCU
-         Z/L+mVn/3l8OsbohTZvJSrZYcQuyJ2a8lFl04Q1UgQh1KTAS636yyeqOMGfTTdpCZgks
-         5+8zaSIBHAtmnu2yzwc5X1P4DHDPv3WD+loMhW5cV9aeLf3fdeIhUJ8IJVchwIKzYwfp
-         lvblsOlDrZKGE1Aihl4oq+KIMflsWEdvWUyAT4p0CYkZuzO2X+F9vGKL7QPrI/ZooYG4
-         OLuQ==
-X-Forwarded-Encrypted: i=1; AL+hErE8CrLyEmuR1T4W0mgQxiSfl5Xf68mX1m1Je5LlYiVPQSn/S/F4FjaZYmbRF44Mb5Dsrw8iIg8QY8M4NxU+ZYU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7UBudEeJlO7WZHkNcvg5oGvbdjaqpSLJK78AHSzdJc+adWOX1
-	a/esMtQn6Ohbyem8ACwKJD6+wqRiYGBSBDLr2UwKH6B+vkdjEi+vlBkM
-X-Gm-Gg: AZFdTZc6o6liFTlsEOyphqx9zF6+WiFncRacTbls5s4V5GRg4gtKvBbbvZekfpd6FtW
-	DTS+xPJf2W8HA7tOiEm1SG8b9Tnh2o2w4qMeLmYF+ofwqT/gyK3Qf9dW/BAaKUOBfC6+Rq8jcfX
-	EtefSuwz63Zzz6aFuNH9rQGdeiTbLlz9zKOL8taLK4QuFLK8xFsto/gynbxi7aAYShAy14aCP9u
-	Wgj/lFMNHEix76WijdeUx61cf0QWV8esBgp0NfKMvi5xfLoSqXaf2P1EKei5AzeynIZRiYD9VBj
-	evPBjZ8gY9Vi+0dIfXwMqPpUvmWQl5m7Kwc88rFNbQHYhuT7o4vqPkMnDMwjev72s1f2fakg4Yh
-	ldsQaTvRolGOxbb+YflFLOQK1xQUKBOUoT0sLgWnqCgbAGSpyLEXAs55bsJLmHTUIVTqI5IFPEG
-	u+DUvmiFGdsKmTox/VE13Shjmy01RvKTo272o0lmnWZSW4U/f0s7sOUgHPf+qsHu2bN+Q/hV2nd
-	lCg41lkBmjh9HkqASWnYTa7h8Bfl9xlG9je604L9mBuGnpl/yw4ndlF4rDVjpNkCm62TzubkP2q
-	rF1OueRPEZpnNFu+Tx9rkFBncpieLqXByYBPNjIpO24O35GGVcczvZT7gl+71weu7/9JINmigOB
-	gwwGM6sbFURir2F3ZCxrbswY435sBprs4iFUCPQUHzf0UxGDy+Nsb7PJ2
-X-Received: by 2002:a17:90b:5886:b0:3b0:d0c5:c110 with SMTP id 98e67ed59e1d1-3b5e0699913mr5502984a91.56.1796492508175;
-        Sat, 05 Dec 2026 09:41:48 -0800 (PST)
-Received: from localhost ([153.61.198.241])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6166af840sm2629213a91.2.2026.12.05.09.41.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 05 Dec 2026 09:41:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NI+9YBqS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A272A1F00936;
+	Sat,  5 Dec 2026 17:43:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796492608;
+	bh=cFqye2kNQwPyeNt0AUg4svHzlfynrqadFbG6wdaQCRI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NI+9YBqSs71SBBEKFOsMUqv+scZtpa4Df1flpAR1RhpvRJxXgfnY29u0AQFfH0VRv
+	 m0TBIUknUgw80xq5BvkyzmPZVrN5O/Pa/ts9Zfbcr8g082YvSZauvaS1uWmTncPRJA
+	 qSj4OehlGYpfk7zyl12tThdXuy8bjUDb/Fte91ZdTTmmrg/npmGUazNJIsVwS5pCKv
+	 uAZlBJVWLk7g11eQOCLiTpj+slPeoqpEYug8AJn9zm1Zhwl3IArD2oGZ38H130qpzS
+	 7HlOISoc9TSbSCcElaOxiNOaKW58Kl5i2hKtufF7gCtfXm1G+Rv8IPjXWIUCyz64CH
+	 5t4b0Gg+p5NBg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xZtnC-00000007Zbh-0Mt1;
+	Sat, 05 Dec 2026 17:43:26 +0000
+From: Marc Zyngier <maz@kernel.org>
+To: Oliver Upton <oupton@kernel.org>,
+	Jia He <justin.he@arm.com>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 0/3] KVM: arm64: nv: VNCR page mapping fixes
+Date: Sat,  5 Dec 2026 17:43:23 +0000
+Message-ID: <179649257064.1448758.15848623648088168282.b4-ty@b4>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205103844.3405166-1-justin.he@arm.com>
+References: <20261205103844.3405166-1-justin.he@arm.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -88,27 +80,42 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 17:41:47 +0000
-Message-Id: <DNCZG0FYOXH5.QSJMLYZN0LS2@gmail.com>
-Cc: <varunrmallya@gmail.com>, <kc@kcsrk.info>, <ngs@cse.iitm.ac.in>,
- <ast@kernel.org>, <daniel@iogearbox.net>, <andrii@kernel.org>,
- <eddyz87@gmail.com>, <yonghong.song@linux.dev>, <memxor@gmail.com>,
- <netdev@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
-Subject: Re: bpf: tail-call targets bypass max_ctx_offset checks (OOB read,
- KASAN splats)
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Pragyansh Chaturvedi" <r41k0u@ubuntu.com>, <bpf@vger.kernel.org>
-X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
-References: <axPUDKyHAFXUXdp_@x1c>
-In-Reply-To: <axPUDKyHAFXUXdp_@x1c>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: oupton@kernel.org, justin.he@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Sat Dec 5, 2026 at 9:06 AM UTC, Pragyansh Chaturvedi wrote:
->
-> [sources attached]
+On Sat, 05 Dec 2026 10:38:41 +0000, Jia He wrote:
+> Fix the VNCR fixmap offset on hosts with 16K or 64K pages and inject
+> the fault recorded by the stage-1 walker when an AF update fails.
+> Add a selftest for both fixes.
+> 
+> Changes since v4:
+> - Drop patch 4 (cacheable PFNMAP VNCR support) per Marc's feedback.
+> - Patch 3: check EL2/vGICv3 support via test_supports_el2(), save errno
+>   before calling vcpu_get_stat(), track SIGALRM with a flag and
+>   setitimer(), and report results with kselftest TAP helpers (Sashiko).
+>   Verified on Neoverse-N2 with 4K host pages (3/3 TAP pass, clean SKIP
+>   under NV=0).
+> 
+> [...]
 
-this is not the way to submit patches to the mailing list.
+Applied to fixes, thanks!
 
-pw-bot: cr
+[1/3] KVM: arm64: nv: Locate the VNCR page in the host page from its PA
+      commit: b812841b80b2c489ff0ca4b1e489691d2e19d59b
+[2/3] KVM: arm64: nv: Inject an SEA when the VNCR walk cannot set the AF
+      commit: 553057b66907826e4d78334a2f85c8eb22d22dca
+[3/3] KVM: arm64: selftests: Add a test for VNCR_EL2 translation faults
+      commit: 7d9aa65ce555c0fe0492dc0df50cedca5e6ac44e
+
+Cheers,
+
+	M.
+-- 
+Without deviation from the norm, progress is not possible.
+
+
