@@ -1,85 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796455476;
-	b=rkYyC7EuF/Du7WyOuzs4DzXaKsc8XegnZV7fE8OMu/nPSDcVEJzq61AHSThXcAelVGKn
-	 X0UOd85IG8AExE31tlItu6HjJh63ftJVrkVkH0ujVsL6HLiyAgNBxfsYCjZtfUjWp6Yja
-	 vs3Y4+9JEvJcX1G8o4N0110aE4Ju2Yv6fs2gyK7pVeuu4rlodacyu3CWUjNE2RDRwEohc
-	 Q/+9ejVgFZIXsJxIGdwYPZKQFrjV1KtfSV9h/iGYEQ1+gUX6K5gvm61zaRbDNsH6dgsYH
-	 ViVQv9P2MIHWYOwCh22HFnn8kUfkPk/lyNpm7A0YqXIqqoVaXy1hGwMwRoFqLLVpkSg==
+	t=1796459641;
+	b=cCA+x794ZLVCLb3y2JeGPsRjPUrGG/YtlgHV1rsvXwo6M3EU3XTdAeZ0HDQdePtzKH5T
+	 2mK7Wzw776D38Q7adc1Eh4K8x35OhDI3Owg4rfLYzbG911/SD/1SFZLs61MnzjoLp5bwl
+	 s2vaHauc0lTkLvSiEygMiFVguCdU7fpdRRiqO79dEXAFeau8OH3trh9e4aR+VlND90Qfo
+	 2t34x7+2148uNyLr8SF0ywrxDdDqnu3NO5RDea3DvqEDBtXy1bNyUDuoPwgBz9f+gsKwy
+	 PwGDun2Lsn3Hitjw25qNuqi6S37cqvUqR5IwjK2RJMFCr8EzgAknrwz2H98ik7k5UyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796455476;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=zr3e9QjVVDfrRiR4NuomLzU5dsi36M2uM2fiMNLGSXE=;
-	b=43dtmsMoXVADwt/Ztr74oWotUn8GkYgup2oK11Ksg89uDgO9MDifoFo+VCVrjjQTHNIa
-	 YTS5hVEqnC+k79DK+BMU0N9JB653E7CVJwOrgc5ix0k4AqXQ+3dWkNEAqeru8fiqyqJf7
-	 znrwsvhBbuydMZWc7dWkdHFbNNgCieZkzI0ruEsS4RdHt8ozYQJ9azolmJXvpb1i4sVp6
-	 9swk9auEk5A/10vjXurxYWW+0wdH+seDJuYD3BU1pmbw7ON+B4WYFnjbEwwmSIWH8ckfn
-	 836MA4LXvgi8ZxadfPlbkpHnI3qiPqqQcAzEfv0iQncW9l4JdgYAXLqYP0eQy5Y7T/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796459641;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lE/UL3EDiv7msbXjiVDbM62CMrrFv21GlSCf/gJ0vVE=;
+	b=yEAmGvtyOm8ZSGIqUqL/FqEv6imrrTCByjH4lBmivXiAkTQgLLL3KFwvFxqp2nq7okby
+	 HC3qfFBAWtTICezVL6DNudmpf+DiMdIW1C0XZw62P3+KZiJUVcPj5E14eWO1ilB9jOfr+
+	 6J47fAemiqjvGOmh0nkySEJSMN3+dZPI9Up7uBCqNGmBNUPJ5SRCKDp4uGO+RD1fb/ow1
+	 nRdbG6jcg4697z1wryaQdnnrnFCfejbQDeOM4X2mcZlgeDKRP86O6xMIEN5LEbBDbaZ2j
+	 pvUy/RVF8SCR4PMpBQCN5K/HSLhCZwXxCbBNKZrfy8RDXh5U0caKAJpCk4s4O9E0BXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wBJ8qkm7;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uQGU6A3Q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E889606A322
-	for <linux-kselftest@vger.kernel.org>; Sat,  5 Dec 2026 07:24:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E889606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B21606A322;
+	Sat,  5 Dec 2026 08:34:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wBJ8qkm7
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cc4aa18f9afso730715a12.3
-        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 23:24:36 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uQGU6A3Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 582D51F00936;
+	Sat,  5 Dec 2026 08:34:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796455476; x=1797060276; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=zr3e9QjVVDfrRiR4NuomLzU5dsi36M2uM2fiMNLGSXE=;
-        b=wBJ8qkm7CEuGiLsgE7iBPNnor5/mFiJXllEU6bTPb1Ii4nBU1yhaHw0IAz2gwd0anM
-         /tvaw2eWLgC1bzI2RX7z6iInwzNTTTR8/D0aKzLHRUeLTmnYhjj/NHKoBOdpe8Lu9e8H
-         7Q4oa8As802HmwTPN+3M+O3y+qCVAlzgJ2/QMN8UsTTUiihq9h3LpCLnNz7z86lkKyKo
-         a4l2aj0rjFpTAZ0oVFCDVqFOunqsbQRmWr2iwiMF0jGnaXSiUD2MgkdLIRq9SVO71Y4u
-         etr7UxdzfajeRzhMXTkpvbnUWhQPa1X3vGXfLp/zj40WadJIw3Qt2Ix4HcZAsYqrC12i
-         o9VA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796455476; x=1797060276;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zr3e9QjVVDfrRiR4NuomLzU5dsi36M2uM2fiMNLGSXE=;
-        b=nXPT7Xz+mr/4SNG3/hBreudWBe3c4nF/tb2FibBdy6M2h8keqb3FfqydkJQXOa+t7c
-         eUit5KhdShclafOx0lpgh3bHVI5XrOhtnDdmWhfZc73biupbSL9pVMnSOvjr+fkIrfSy
-         NY7y+3HRYdexiArQldtczlzYGeu9o3v4h4RruaPKtv4vpg/n7nGW1KVo6BUrWD84ik5G
-         38VQM1L6w2K3vq9i9KQsEKzIp9r1cGArC6dwzI+wtdOSp0MmuMcsHS40TAmisDNHwySB
-         9RtY3dlnrQ2veecpnAuc4NW3tBOXb8zGd7dnlVcPCVs64+yhEm6wtUL9e1jmPFyrjSAI
-         UJYA==
-X-Forwarded-Encrypted: i=1; AL+hErG/1I2DgmmzgnYjYygk9E3iJ5zBK+qd7IqtXHxkBA4+lLqy2kUtq0k+w+tc3D1EHOs5k4rCJSJH3WXL4vyEpyE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8PwiUQpNBLciwkvWbDXpLMzIAPdZulHDa9N7/LUjeWeEW44G6+
-	omGZk9xdMgx9GBA0LAl+tgVOwWOdl5wQMu+q/pndLONl0defZmArRPGe
-X-Gm-Gg: AZFdTZdMB1OPzXCjDrkDQPu4qBbkaexBUE4ABuoJEYZXHyMPdIoaYnwSFC/he59jrZ9
-	Xr51u5ym5I7m377HOwH+JT2NvHdp/7kdFBkW55qP6DSROfXxPALlZyQPNuyzqq6j+vasX8gChUK
-	YWiH5RB80bzBxrIe6zJTjDJHp3vZ5NsIh7+76Bbwhc5ZgaE1aXGPaA7bT1OQhNjmajCD/QAgEDJ
-	9xRREZLi3LoHtdLTnzWGmAeMK2R5DsyRP0H9S/LQ4Rve3uv2O1Jx5JsiyqKAzu/8qObJDBeythP
-	8lP5F46y5LS8pz52Sw79IOpwz5l2U35H+lbx6TFc/TdpV658ah28oSjg6F/FUHFHgrN2OnevoGP
-	hj+W/BWB14XNxik3yH2w0UZzU5bio0Pk7fJ36lsCDFP1yHBaqi+saM16D7ahqmIyOcR3RcRkGIs
-	0dmaKAlfhguy6Hez16wxesAn5BjrPbK/jjGjlSJUDj1DgejDUaYnaB1JDr4TgkSof4FkZoXdnNU
-	mWuKr3aCBZqeQaBSp2pX0QPUWHmiHZ4gLFKjEcEqOgFcZgjpDQN6l5THvDWxBKgOG/adTHAHppo
-	ZlOJmMgI7TIxPYEUKDikWTo/OcmhKCZ87YTSf0xVCllVk8GRquVIhC1N9KFl7Z8EucHghU3Raoc
-	Q6koJT4B557MdSzYQuwxcgzpaSxuX2Tz6yzY=
-X-Received: by 2002:a05:6a21:1f8d:b0:3f4:79fa:414 with SMTP id adf61e73a8af0-4156163d678mr4877487637.13.1796455475336;
-        Fri, 04 Dec 2026 23:24:35 -0800 (PST)
-Received: from localhost ([153.61.198.251])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1234649eesm2689919a12.4.2026.12.04.23.24.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 23:24:34 -0800 (PST)
+	d=linux-foundation.org; s=korg; t=1796459640;
+	bh=lE/UL3EDiv7msbXjiVDbM62CMrrFv21GlSCf/gJ0vVE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=uQGU6A3QOmuhp/6l8S1SoDDqvzbLE2bJziyJHxX5B1EC8kDW2MUGAgrcVFXPkqSxD
+	 fndTzlAODoclz2Q2CJOZrjo9fdzHD5WXwnG+LdLkBYhn5tNlUmqm8Cgot48xIrT6ri
+	 HuZuJr0+Wn1BBUSmX90ysoVpe2dvkuH1qFq8kEpE=
+Date: Sat, 5 Dec 2026 00:33:59 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Kurt Lin <lylin1023@gmail.com>
+Cc: David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport
+ <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Shuah Khan
+ <shuah@kernel.org>, Mina Almasry <almasrymina@google.com>, Sayali Patil
+ <sayalip@linux.ibm.com>, Zi Yan <ziy@nvidia.com>, Song Hu
+ <husong@kylinos.cn>, linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Li Wang <li.wang@linux.dev>
+Subject: Re: [PATCH 0/4] selftests/mm: run all hugetlb cgroup reservation
+ tests
+Message-Id: <20261205003359.261a676af447f5e8d90ef790@linux-foundation.org>
+In-Reply-To: <20261205-hugetlb-charge-multi-cgroup-v1-0-e88105afc12a@gmail.com>
+References: <20261205-hugetlb-charge-multi-cgroup-v1-0-e88105afc12a@gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -89,89 +62,65 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 07:24:33 +0000
-Message-Id: <DNCMBFMJW17C.36HNP6GCWA26K@gmail.com>
-Cc: "David S. Miller" <davem@davemloft.net>, "Eric Dumazet"
- <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo Abeni"
- <pabeni@redhat.com>, "Simon Horman" <horms@kernel.org>, "Alexei
- Starovoitov" <ast@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Martin
- KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "Shuah Khan" <shuah@kernel.org>, "Fernando
- Fernandez Mancera" <fmancera@suse.de>, "Junseo Lim" <zirajs7@gmail.com>,
- "Xuanqiang Luo" <luoxuanqiang@kylinos.cn>, "Leon Hwang"
- <leon.hwang@linux.dev>, "Yuqiang Sun" <izaiahsun@gmail.com>, "Peter
- Oskolkov" <posk@google.com>, <netdev@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH bpf 1/2] bpf: lwt: fix NULL deref in IPv6 reroute
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Jiayuan Chen" <jiayuan.chen@linux.dev>, <bpf@vger.kernel.org>
-X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
-References: <20261122041401.189733-1-jiayuan.chen@linux.dev>
-In-Reply-To: <20261122041401.189733-1-jiayuan.chen@linux.dev>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sun Nov 22, 2026 at 4:13 AM UTC, Jiayuan Chen wrote:
-> After an lwt prog pushed an IPv6 header, bpf_lwt_xmit_reroute() hands
-> skb->sk to ip6_dst_lookup_flow(). When the flow has no source address,
-> the lookup reads inet6_sk(sk)->srcprefs, and inet6_sk() is NULL for
-> example when:
->
->  - skb->sk is a request_sock, e.g. for a SYN-ACK.
->  - skb->sk is an IPv4 socket, the IPv6 header was pushed on an IPv4
->    packet.
->
-> KASAN: null-ptr-deref in range [0x0000000000000040-0x0000000000000047]
-> RIP: 0010:ip6_route_output_flags+0x279/0x4c0
-> Call Trace:
->  <TASK>
->  ip6_dst_lookup_tail.constprop.0+0x26e/0x1050
->  ip6_dst_lookup_flow+0x101/0x1e0
->  bpf_lwt_xmit_reroute+0xc18/0x18b0
->  bpf_xmit+0x28f/0x400
->  lwtunnel_xmit+0x2a7/0x620
->  ip_finish_output2+0xa67/0x1f80
->  __ip_finish_output+0x510/0x7e0
->  ip_finish_output+0x2f/0x320
->  ip_output+0x171/0x3e0
->  ip_push_pending_frames+0x200/0x260
->  raw_sendmsg+0x114c/0x3680
->  inet_sendmsg+0xdf/0x100
->  __sys_sendto+0x3ef/0x500
->  __x64_sys_sendto+0xe0/0x1b0
->  x64_sys_call+0x1375/0x27e0
->  do_syscall_64+0xe7/0x630
->  entry_SYSCALL_64_after_hwframe+0x76/0x7e
->  </TASK>
->
-> Pass the full socket, and no socket if it is not an IPv6 one while the
-> flow has no source address.
->
-> Fixes: 3bd0b15281af ("bpf: add handling of BPF_LWT_REROUTE to lwt_bpf.c")
-> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-> ---
->  net/core/lwt_bpf.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
->
-> diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
-> index 72c86ff2a847..33f710d92106 100644
-> --- a/net/core/lwt_bpf.c
-> +++ b/net/core/lwt_bpf.c
-> @@ -278,7 +278,11 @@ static int bpf_lwt_xmit_reroute(struct sk_buff *skb)
->  		fl6.daddr =3D iph6->daddr;
->  		fl6.saddr =3D iph6->saddr;
-> =20
-> -		dst =3D ip6_dst_lookup_flow(net, skb->sk, &fl6, NULL);
-> +		if (ipv6_addr_any(&fl6.saddr) &&
-> +		    sk && sk->sk_family !=3D AF_INET6)
-> +			sk =3D NULL;
-> +
-> +		dst =3D ip6_dst_lookup_flow(net, sk, &fl6, NULL);
+On Sat, 05 Dec 2026 01:31:56 +0800 Kurt Lin <lylin1023@gmail.com> wrote:
 
-Is this still needed? Resend if necessary.
+> Song's "selftests/mm: restore hidden hugetlb reservation scenarios" was
+> dropped from mm-unstable because it made the hugetlb category of the
+> linux-mm CI time out [1]. The time goes into a 60 second wait in the
+> cases that expect a reservation to fail. As there has been no follow-up,
+> this series carries Song's patch (3/4, unchanged) behind fixes for that
+> (1-2/4), and fixes the multiple cgroups test it had to leave skipped
+> (4/4). That test failed only because of bugs in the script.
+> 
+> Tested in a virtme-ng guest on mm-new: charge_reserved_hugetlb.sh
+> -cgroup-v2 passes all 84 checks in about 62 seconds, and
+> run_vmtests.sh -t hugetlb passes in 87 seconds. It also passes with
+> KASAN and lockdep on an mm-new that includes David's "mm/hugetlb:
+> various fixes (2)" v1.
 
-pw-bot: cr
+argh, this thing.  60 seconds isn't acceptable for a selftest! 
+selftests are to test kernel functionality and nothing else.  No stress
+testing, no performance testing.  In, check, out, done.
+
+I'll grab these 4 on the grounds that they take the situation from
+"utterly awful" to merely "really bad", but tokenbot tells me that all
+this functionality (plus the functionality which the script fails to
+check) can be tested in about 1 second.
+
+
+
+> Found and fixed with the help of an AI coding assistant.
+
+I told it
+
+: That script takes about a minute to run whch is not acceptable for a
+; selftest.  Selftests are to test kernel fuctionality and nothing else. 
+: No stress tests, no performance tests.
+:
+: I want you to figure out what kernel functionality that thing is
+: testing then propose a replacement C program which tests the same
+: functionality in a few seconds.  Don't write anything yet - just scope
+: out the work.
+
+then
+
+: Is there additional related functionality which this script should test
+: but fails to so do?
+
+Result: it's not a trivial project.  Numerous design-level decisions
+must be made which will require understanding of the APIs which are
+being tested and, in some cases, of their internal implementation
+details.
+
+And the "internal implementation details" part is problematic.  Those
+things can change and we shouldn't implement tests which are designed
+to match observed current-kernel behavior!  The tests should test the
+interface as we designed it and as we documented it and as we expect
+userspace to use it.
+
+> Not tested with cgroup v1 or other huge page sizes.
+
+That would need to change ;)
