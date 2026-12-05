@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796431155;
-	b=rrlyuPeoo8g6GMSASWq18QsYUC8me2LMapztXv/5Dmyu8Tvj0+6oqGxR+PZY8VQiq9qr
-	 1GYIvQ6rAm2Eo6PnTgzF35cq50hGQh1f25zzLiTilLV99GDRYGo5Z2BQphOh4kMWI0eCb
-	 yOjqD63Aimb90cb3On9tj06rwAulfeEOntJKfAB2mubYJ1femTnG9VCnUF7r2eHofWmet
-	 NLr5vFQEnvPL+cU4YZKreKnjj0AYjLz/TMgYyrhDBiYdVTlW1mRh8lspBEXNwnIk0ahYX
-	 j1bqWW7sBXOSMNIIM4A80XafawZ9wkyN+lCBYLAMn/v8XbsshGVKvNipqQ8ZjgmCt6g==
+	t=1796431156;
+	b=3xKNDyCMOHm8iUvBQBV/xtaGf5sB+bhTJywkzLG68OUxtkr/2up33FwfdCWxTGU5nz1N
+	 B7T1tBf9gQO1rDPr5HcYhG5p4Rt/NsqtUSweDvHUZKRG5EYu+qDkujcvHCV+/sVYAWgL7
+	 wiIGhINJ9sjFAuFDJCMFe+UIH7GU3ZM/M1sc9UUg15MQuRMGgLmBtBt4yFLAugDI+EYlv
+	 xzswBWklX0c4RoSjubYOMkALXhUWm42iV1rF8h/SU0ulRXCspLN8F2gYodGc8Fyl5c96s
+	 Ceyqm+EiHxCfl3O5VxnI6SkCrDA6cYGOmdmJyibmJl8/ODAX3xIHALQ1LqPo+mD0CPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796431155;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796431156;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Developer-Key:X-Developer-Signature:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=uA8ltNsY2U1SgjdZ8LE4KBCDZXwAUhscYarJrlPOh6c=;
-	b=Lw0OI2zEUfaQwRg+szT8j6LaeIyZKU85Ln46QtmPi96h5EMwufLFTRFP2dBYCb9gzl5G
-	 cdggiZ4L5T0Pi0Uk5lX900BL/mRDJ5wjalUatVvHFbGbzCQkQ6ppPxCltTxmXv11nCOsn
-	 pLQHFbkOo8PjIZofU2gb69XNxfF/TrcLfMFigTnu/4ddWS31snWnqx3iDnMiuvfqYJ7x7
-	 aeJFmketHgtAlIodW8WnaHX4YgaOBkNJ3G1oYBDzZoJJCuC4/eCrmJ8M7RFBgw8mXkQgB
-	 uUY5bfZFyqnteH1UFHYwNgJn5sCNKdTzmbUmOpY+LNSpZA2nK0rjaP8ovlPNnrIlwcQ==
+	bh=rS9xcTpiqhVYzk6nwdVDV/jw6oPQqd/BOuYqgUUULKk=;
+	b=JBHYca8rFo+M+HUBYz2EQYWzWTwPJa2uT0lRRjUC6O1alVw6okpS45ZgXJ79PiwymUCm
+	 Q/8kxk7FfC7eQtcX+etgGKBrngBGtDyu+TWpCDxJkmKlVqoP2PGeB2rm8gs0Py9D5N/bQ
+	 OOdg5odW+v39Jn13eU0/olceEmHlmlvGtA83DxjOBjh1MB1BpdaMyK4RrrUA7V8z6rVgV
+	 P5NyVlo7F6yr7eSHUuJAOkNWYapan5aXM3C1ld0gol+tfH7dpqEilNur2JmwVi1RlfX5V
+	 1v7NnioPpjlBjqT8ctl3JFYUE2qccKQmqppfRdQ+w0Py+JqxK1lYwsSWLhUegf3ULgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--wyihan.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eAc2WTgt;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dw1TQpPD;
+	arc=none smtp.remote-ip=209.85.214.198
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF17760A2626
-	for <linux-kselftest@vger.kernel.org>; Sat,  5 Dec 2026 00:39:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF17760A2626
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B43C606A69E
+	for <linux-kselftest@vger.kernel.org>; Sat,  5 Dec 2026 00:39:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B43C606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wyihan.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eAc2WTgt
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b41333cb47so1281160a91.0
-        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 16:39:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dw1TQpPD
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2efa9aea3c0so24983865ad.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 04 Dec 2026 16:39:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796431154; x=1797035954; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796431155; x=1797035955; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uA8ltNsY2U1SgjdZ8LE4KBCDZXwAUhscYarJrlPOh6c=;
-        b=eAc2WTgt+9JPcKhvsX+7fVNODgSflWDJgbr52Znz7PONU7fLro7e9t4dtPx3qqbwDl
-         A43L9qedVxRWPGPe2UTAAtpu5dflHxFkzI9sxkQGjN6bFcDb7utc2P1sKwtqLdEIsYI0
-         ADb60E/80u86+Cml5tnem5KvOQUAZ4o8N+93LxMIuqm5l+9H6pADQyAeVJWl1iJQA+LI
-         zbaW1p/g5FnwBgkw9U3boSykB73VWNmxKWK7Iga0WEyXVu/2pcbCnx4DRLhe/SFHZktb
-         b8qeihPxYA+dTM7zQhWjf9M6UL6C8buBO+QkyHYnO4EeUztnrBqdl98NB4K1Psh1bQT/
-         IoMg==
+        bh=rS9xcTpiqhVYzk6nwdVDV/jw6oPQqd/BOuYqgUUULKk=;
+        b=dw1TQpPD+LWNRiCBykKhCH3+7Ere9uYhlALsfxnNkuvpQjjUiiQPKnS24Ec3e0lhPd
+         20+PC2zpDm/uUbBrenVLU46/aDuAeORe0/J9Ev2jrVh/srXsSJ7rK1SjoXInhHJv+D42
+         au8QGEXn4y90R/Vj3NsWy2EKJkT6L4PHcug6jXqdbFi1JC9doWTBQd1urcyFsrg9vLEI
+         Zo3bNQgePu0DCElL3m2EI0Bh5JvJuPgYTppUjfeHAXYxjlXvOp6XW9+8KpeBCQN4bgGF
+         Q+vLLS4XBWVk8ihv/amTXRiyyHUELK3evAI3FWxnjA1xzmrQVvPAdRR37TYaO8JoSrP4
+         aI0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796431154; x=1797035954;
+        d=1e100.net; s=20260707; t=1796431155; x=1797035955;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uA8ltNsY2U1SgjdZ8LE4KBCDZXwAUhscYarJrlPOh6c=;
-        b=VajFVRO3coklVDpE6S32imJtDcO0CDCbn4J6E+3ijzLy+PGRk0SDOvzQxCj9mljxEY
-         wvJbfAl+d/iEka0tjJvZHNnoBvBTbJThGM4xwUO7+PQMkBtuQtYzKSixQj8DbEE/6hWP
-         /3fYl/4r0wvzgMnVpLby2uGLjFEiW610rBva4Xf94wpxeaYixvuZCZ1cLnklvmtHvZ5r
-         dAR2Vxhm0qgSnDFUgdkjpfzlBdDkhZNxk3diOjrO7zpCR0wHQhvEfRyZBkQ4A5USI42g
-         uXZ7pX5k7vn3CLmAfYfGL8DUhwsKJqQ0FoL+l0FXT1BzWH/jeoWAN9IiBwb/7KZVKDB0
-         7MOA==
-X-Forwarded-Encrypted: i=1; AL+hErEpj7HcNXcyJNCmxMaUlrAMEmDSMXO6Iu4UowZlIGG6laah7aLdgKxRGSoSBlTLX87Qe8iJ8GhGL//EsgspPO8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzJX+jcVqjSyw7+NKnOZWbSfzannnEMeHExFGdm9otlOUZ7u5V
-	kQ2niuzJVH81fzStlwCqTsQvtoxMir3Cedh0e+5LfAiRxAWsslSB0JSws7C46ZeqXG3xJw+KDmE
-	Aec8l+g==
-X-Received: from pjbnr5.prod.google.com ([2002:a17:90b:2405:b0:3b5:ec72:8a6c])
- (user=wyihan job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:5848:b0:3b3:ab75:c94f
- with SMTP id 98e67ed59e1d1-3b5e060703bmr3100448a91.31.1796431153981; Fri, 04
- Dec 2026 16:39:13 -0800 (PST)
-Date: Sat, 05 Dec 2026 00:36:41 +0000
+        bh=rS9xcTpiqhVYzk6nwdVDV/jw6oPQqd/BOuYqgUUULKk=;
+        b=WQvV2kb1D/dvH6os/RMoeJw6jHFod6f8bDa/e/y9izKc6VSM41DrqOGdDVFEGgFdXQ
+         kvuuo/9ewNKBvCliYIqLRUjear6PBlq0/a983g5hIr2LLAI4645iXrkD2aO1lDH12f/J
+         LbkH1acaG+WOSAE2pz4m/EzjkJX/K0tBfmTrkMfvHJ4B/FcwWKOd3pA0kMZs64JnjTY6
+         vJggWlotyhHccwvSlPxuBUYPOG3Wg8efjpG5713jt5EUwPEh2OYhinDqQAkt9rd6y0qH
+         oK3eAEWNN7hU2QaFcN4hw4sBXlOLgsEIQXKFI6gNkXJxu0QA2ew7XiJJC3NhR3gw52MS
+         TQwQ==
+X-Forwarded-Encrypted: i=1; AL+hErHuAYyCfOpHJE5XwlHzwq/qCfL8HWAanLldu5g8pCbzKInNQJOkR7F2RALmN3VFTocZS3VCqcLU7j/bJZUd0fE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGM+HHJpOymx4YwoneEU6KHuNTnIbNSF5qRiMJin/06tPyhAUHz
+	srAPTN5P7Bt8MccX6XFG5jgSDVRNuTDRVRnkZeVltVPkY4hcna016fSRE3BYzsUR5H7FQkH2Tce
+	gF8j1Bw==
+X-Received: from plnn2.prod.google.com ([2002:a17:902:d0c2:b0:2ef:e2d8:5cc3])
+ (user=wyihan job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:2a83:b0:2eb:3599:aa2a
+ with SMTP id d9443c01a7336-2f1ba236550mr37646925ad.56.1796431154794; Fri, 04
+ Dec 2026 16:39:14 -0800 (PST)
+Date: Sat, 05 Dec 2026 00:36:42 +0000
 In-Reply-To: <20261205-tdx-selftests-ii-v1-0-dd9f6b6fe20c@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -81,13 +81,13 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261205-tdx-selftests-ii-v1-0-dd9f6b6fe20c@google.com>
 X-Developer-Key: i=wyihan@google.com; a=ed25519; pk=cRi0fKzS5BMxlHyHY2pJv3w/1zcgfYKr6EYGYppdMYc=
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796431148; l=2798;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796431148; l=3128;
  i=wyihan@google.com; s=20260319; h=from:subject:message-id;
- bh=8/G1hdJgjt89glbJ6q1Vdy5gVXot6GScGMN5ABOBztM=; b=AETVwILWnFkx0yOIKF1AwzgwnyRfvCAp0WyNcEEBszpEmVMoe1fbu9QMtBCw1g+v9/SSgxddK
- 5XJyeHsni7mDqE0lSvO5q76KMa4YL1dnbXXTFSEmnAdUo7T4SJecsGC
+ bh=HBQzcAK0j4E2eCXNsOfExZ7ZiEP1S/2m0puqO7GZ6go=; b=CMh0h3o3C7dKBbuxUTEc8bWvYt9woS9dJajI9kCvkViL2TW4I0RRTCevnwzZueLL1b9QfJE02
+ xKiI2VyUBCEARizvjCDebGFyE4QmYGxizoVfzy4HoYBUTiIgcCvSuMK
 X-Mailer: b4 0.14.3
-Message-ID: <20261205-tdx-selftests-ii-v1-6-dd9f6b6fe20c@google.com>
-Subject: [PATCH RFC 6/9] KVM: selftests: TDX: Add TDX MSR reads test
+Message-ID: <20261205-tdx-selftests-ii-v1-7-dd9f6b6fe20c@google.com>
+Subject: [PATCH RFC 7/9] KVM: selftests: TDX: Add TDX MMIO writes test
 From: Lisa Wang <wyihan@google.com>
 To: Ackerley Tng <ackerleytng@google.com>, Binbin Wu <binbin.wu@linux.intel.com>, 
 	Chao Gao <chao.gao@intel.com>, Chenyi Qiang <chenyi.qiang@intel.com>, 
@@ -104,78 +104,90 @@ Cc: Jeremiah McReynolds <jmcrey@google.com>, kvm@vger.kernel.org, linux-coco@lis
 	linux-kernel@vger.kernel.org, x86@kernel.org, Lisa Wang <wyihan@google.com>
 Content-Type: text/plain; charset="utf-8"
 
-From: Sagi Shahar <sagis@google.com>
+The test verifies legal and illegal MMIO writes from the guest to the
+host.
 
-Following the previous patch that verified TDX MSR writes, add
-selftests to verify MSR reads in the TDX environment using the same
-MSR filter (allowing reads of MSR_IA32_MISC_ENABLE and denying reads
-of MSR_IA32_POWER_CTL).
-
-This selftest verifies KVM's TDX RDMSR handling:
-- Allowed read: KVM parses the requested MSR index, fetches the 64-bit
-  value from its shadow state, and returns it in the guest's %r11.
-- Denied read: KVM blocks MSR reads denied by KVM_X86_SET_MSR_FILTER
-  and returns TDVMCALL_STATUS_INVALID_OPERAND to the guest.
-
-Signed-off-by: Sagi Shahar <sagis@google.com>
-Co-developed-by: Lisa Wang <wyihan@google.com>
 Signed-off-by: Lisa Wang <wyihan@google.com>
 ---
- tools/testing/selftests/kvm/include/x86/tdx/tdx.h |  6 ++++++
- tools/testing/selftests/kvm/x86/tdx_vm_test.c     | 26 +++++++++++++++++++++++
- 2 files changed, 32 insertions(+)
+ tools/testing/selftests/kvm/include/x86/tdx/tdx.h |  8 +++++
+ tools/testing/selftests/kvm/x86/tdx_vm_test.c     | 41 +++++++++++++++++++++++
+ 2 files changed, 49 insertions(+)
 
 diff --git a/tools/testing/selftests/kvm/include/x86/tdx/tdx.h b/tools/testing/selftests/kvm/include/x86/tdx/tdx.h
-index 1dd18f1411c1..e0916d9bce4b 100644
+index e0916d9bce4b..055756b74b45 100644
 --- a/tools/testing/selftests/kvm/include/x86/tdx/tdx.h
 +++ b/tools/testing/selftests/kvm/include/x86/tdx/tdx.h
-@@ -6,6 +6,7 @@
- 
- /* TDX hypercall Leaf IDs */
+@@ -8,6 +8,7 @@
  #define TDVMCALL_IO				30
-+#define TDVMCALL_RDMSR				31
+ #define TDVMCALL_RDMSR				31
  #define TDVMCALL_WRMSR				32
++#define TDVMCALL_MMIO				48
  #define TDVMCALL_GET_TD_VM_CALL_INFO		0x10000
  #define TDVMCALL_MAP_GPA			0x10001
-@@ -39,4 +40,9 @@ static inline u64 tdx_msr_write(u32 index, u64 data)
- 	return __tdvmcall(TDVMCALL_WRMSR, index, data, 0, 0, NULL);
+ #define TDVMCALL_GET_QUOTE			0x10002
+@@ -20,6 +21,7 @@
+ /* TDX hypercall direction arguments */
+ #define TDVMCALL_IO_READ			0
+ #define TDVMCALL_IO_WRITE			1
++#define TDVMCALL_MMIO_WRITE			1
+ 
+ u64 __tdvmcall(u64 fn, u64 r12, u64 r13, u64 r14, u64 r15, u64 *out_r11);
+ 
+@@ -45,4 +47,10 @@ static inline u64 tdx_msr_read(u32 index, u64 *data_out)
+ 	return __tdvmcall(TDVMCALL_RDMSR, index, 0, 0, 0, data_out);
  }
  
-+static inline u64 tdx_msr_read(u32 index, u64 *data_out)
++static inline u64 tdx_mmio_write(u64 address, u32 size, u64 data_in)
 +{
-+	return __tdvmcall(TDVMCALL_RDMSR, index, 0, 0, 0, data_out);
++	return __tdvmcall(TDVMCALL_MMIO, size, TDVMCALL_MMIO_WRITE, address,
++			  data_in, NULL);
 +}
 +
  #endif /* SELFTEST_KVM_TDX_TDX_H */
 diff --git a/tools/testing/selftests/kvm/x86/tdx_vm_test.c b/tools/testing/selftests/kvm/x86/tdx_vm_test.c
-index 5e043f1fd62c..935d9463fd3f 100644
+index 935d9463fd3f..06748ffaebdc 100644
 --- a/tools/testing/selftests/kvm/x86/tdx_vm_test.c
 +++ b/tools/testing/selftests/kvm/x86/tdx_vm_test.c
-@@ -152,6 +152,32 @@ TDX_TEST(verify_td_msr_write, guest_msr_write)
- 	TEST_ASSERT_EQ(vcpu_get_msr(vcpu, MSR_IA32_POWER_CTL), TEST_MSR_DATA_VALUE);
+@@ -178,6 +178,47 @@ TDX_TEST(verify_td_msr_read, guest_msr_read)
+ 	TEST_ASSERT_EQ(get_ucall(vcpu, &uc), UCALL_DONE);
  }
  
-+static void guest_msr_read(void)
++#define TEST_MMIO_GPA		0x80000000
++#define TEST_MMIO_DATA_VALUE	0x87654321
++
++static void guest_mmio_write(void)
 +{
-+	u64 data = 0, ret;
++	u64 mmio_gpa = TEST_MMIO_GPA | PTE_S_BIT_MASK(&guest_mmu);
++	u64 ret;
 +
-+	ret = tdx_msr_read(MSR_IA32_MISC_ENABLE, &data);
++	ret = tdx_mmio_write(mmio_gpa, sizeof(TEST_MMIO_DATA_VALUE),
++			     TEST_MMIO_DATA_VALUE);
 +	GUEST_ASSERT(!ret);
-+	GUEST_ASSERT_EQ(data, TEST_MSR_DATA_VALUE);
 +
-+	ret = tdx_msr_read(MSR_IA32_POWER_CTL, &data);
++	ret = tdx_mmio_write(mmio_gpa, 5, TEST_MMIO_DATA_VALUE);
++	GUEST_ASSERT_EQ(ret, TDVMCALL_STATUS_INVALID_OPERAND);
++
++	/* Unshared address should fail */
++	ret = tdx_mmio_write(TEST_MMIO_GPA, sizeof(TEST_MMIO_DATA_VALUE),
++			     TEST_MMIO_DATA_VALUE);
 +	GUEST_ASSERT_EQ(ret, TDVMCALL_STATUS_INVALID_OPERAND);
 +
 +	GUEST_DONE();
 +}
 +
-+TDX_TEST(verify_td_msr_read, guest_msr_read)
++TDX_TEST(verify_td_mmio_write, guest_mmio_write)
 +{
 +	struct ucall uc;
++	u32 data;
 +
-+	apply_tdx_msr_test_filter(vm);
++	vcpu_run(vcpu);
++	TEST_ASSERT_EQ(vcpu->run->exit_reason, KVM_EXIT_MMIO);
++	TEST_ASSERT_EQ(vcpu->run->mmio.phys_addr, TEST_MMIO_GPA);
++	TEST_ASSERT_EQ(vcpu->run->mmio.len, sizeof(TEST_MMIO_DATA_VALUE));
++	TEST_ASSERT_EQ(vcpu->run->mmio.is_write, 1);
 +
-+	vcpu_set_msr(vcpu, MSR_IA32_MISC_ENABLE, TEST_MSR_DATA_VALUE);
++	data = *(u32 *)vcpu->run->mmio.data;
++	TEST_ASSERT_EQ(data, TEST_MMIO_DATA_VALUE);
 +
 +	vcpu_run(vcpu);
 +	TEST_ASSERT_EQ(get_ucall(vcpu, &uc), UCALL_DONE);
