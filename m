@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796515664;
-	b=bhJyAl911hWLZN6ChFxu7GMfMrKOJwnn919jpSK2an0xvR39rl0GgQCsVvViQAPSA9g5
-	 prh8GFEVyLOelZQOuzKBtpwNbK96dzClt/h7ad6jFN8fDESeERcVw/qI1wJJGlgT0+2Au
-	 rTxkt+vOqLKhdgEP8o0q+6g4BP7PjTgz+0rnH9UgDw6IMJT8wAq+nqdjYCZh6WW1RwGAp
-	 mK/RA8mcCUKwKklRRTzkqk/6IERohO/fZ2EcvzBhehHLI55d3Jg/1WtTyILKjyXzQCZBM
-	 REwAcIAhaqRqRrwbhfzXlmP56zJ9gffSmhEqEbfVpoHUoKEZUcLsbco8j9LnmFIA4Fw==
+	t=1796515666;
+	b=sKr02lc361Yt/4A3lYYMEd62MRC4iEWMGzoJMJ92GCnN/3Iw8jVJLwMuXSqpDgI56F5S
+	 Jnva/9I0j0oqRbFwLTcxLl6nlXIYSeROVFIVNFTJubnf2GHX9EuPfMzVA5T7vqVzlcLNJ
+	 i06WPdMjrJpjFV5DLgBcwDxTHR3WiR9ZncZ0B8fmiI7j+HstewZXTE98Y2VOfdZcJjjJ6
+	 TeHnHDxjWVg+v2e5jGG9HYX8eIvw6zen8bu05Bh8V0b1eUIK3htA2t0KhlEzwvZjMol76
+	 Ap3VnNiN8VlkxKijKA77sPAUKSRdWaSlCrUg2XcEWkzR0JLPrrtoCIee96h1wLr31ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796515664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796515666;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=URGnOM0EI0EtcSw3Nlsx6IkODxn07SrX0PuVEFd+NGw=;
-	b=JbpNjecXcTam+2H/tna4AH/A6EjbDkJ/5BE2+QUla8bbV+nqFuDa4rhbB+5V2c6KOEPZ
-	 8cPSMqU+GwclO4YNp1hAhhNHamtpx1BTqnf+pmLS0SXIea607UFKqdtp4JdM9ssRwkqsl
-	 ttc4KOQsxvfox39BJ5zlJmt30dl44rklK/2QFMNzmWrI9jpOu+evEoWo0aCWnRz/jZyTM
-	 M6Wq5STBnBretz56w3NLovc9orRIU1kpXpgCuLQZwyEjV/zjtDkd87BFg2LuD1qKUvFSq
-	 /40xgXkvuXrskoF2OKzkJa7bpEXMIIaWMacFFNU0FO2AxFOT7mkGB8npmnKlBPpSteA==
+	bh=UGPhK0SqeW+wSfwXGqayUdl3ORvUuqc5/J6mm0626Ts=;
+	b=4ikLbNAFyKgOXiNYYin8wxFRS6W3BDkyuUwmy8HVXXxdtpYBOPEClykKkB3ZpLnmvGG3
+	 gCHf3DSjokw5QU0STdB+ZANglTzMxQqe2iXAZc6Ju2f0fgZEvmmtR7/dmbKCM35/oaDnR
+	 uWV25jMka6BUFnAqy4e39ISEfq6yHUcJrwATnKvDIWhCOQyEwdMacjOfBqGltJCEgDpgv
+	 LjnZLXzoFUTvIaJ/ItCwhIuEzQA6RU99PU5d+cQa420Be3LTTVwSSCa9YGutLKVpZ7Fk5
+	 NHeahkCd/EPcoJXPj6PQWceT4mDFD3EISsNfT2585kP2QvawWdFwAa0oi1tFNAAxvbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eWBRjVuy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYyxDPNY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F6F606A32F;
-	Sun,  6 Dec 2026 00:07:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C721606A332;
+	Sun,  6 Dec 2026 00:07:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eWBRjVuy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 042481F0092B;
-	Sun,  6 Dec 2026 00:07:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYyxDPNY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B590F1F00A10;
+	Sun,  6 Dec 2026 00:07:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796515664;
-	bh=URGnOM0EI0EtcSw3Nlsx6IkODxn07SrX0PuVEFd+NGw=;
+	s=k20260515; t=1796515665;
+	bh=UGPhK0SqeW+wSfwXGqayUdl3ORvUuqc5/J6mm0626Ts=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eWBRjVuyX2OvM754yqFOMq4YbLUQyGUaVcZuWOVKNlNIfMT5Lvj0LPYhxbz+D4GtX
-	 r7qi8hy3I8Iv4/nNhCCA6Ggq8Tu71hZhzouXpQslIPZvuUJWu0KqtL6PAs72XlZvx4
-	 kZadeCOXwvtRdRDuO+/DlfCZEbdQhU7H3XFDUlPkrgAbBywI741HrHAu4X+wXf9v4s
-	 wZ4TEM6bXYrMIBdTorWZANPWvFTIzNsv/exkWu/QEvT+7/kLhr53VqKiCRPKqyFrYb
-	 0cSt3XmCR2B057t7vEmhZ20Ia0e097/kKNzda6CpLIxEZG3ajIgERKLIYBSHT0NtXQ
-	 TA3fgBMeFOEtQ==
-Subject: Re: [PATCH net-next v5 4/6] net: devmem: synchronize and unmap all
- device bindings on unregister
+	b=WYyxDPNYHwu0yPjDDLScMtj7huV8QK9jZvayJWC2w2sLpHfKWjowutiFuP2g07Tzh
+	 c+D/G1Bqj3NPg08GG6kXv/KqHLoPpFbhUSuPNXP3Jp9wXAJX+Td75VicPLz4nGsV3Q
+	 14VwyReosQaV9Bf39rDAtKEf+0q8L53QeEeIl2xYfNubQF8C2LYfqknhjbpFPmZmFf
+	 EyLP7kztmukDsuJ8MVTJI1gYd4rsmJ36jLyvrRmO/UPtwpu4QsfUuJVEErMvVM5GBg
+	 NvqdlYyESv1FAMh+TwCLG2h2cwhu9YyKK59+XK4XGUXFfLqzN7/kcaoiVp4nS2l95N
+	 bDu+ErWQDBBrA==
+Subject: Re: [PATCH net-next v5 5/6] net: propagate busy status on memory
+ provider uninstall
 From: netdev-bot+sashiko@kernel.org
 To: almasrymina@google.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -50,11 +50,11 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  bobbyeshleman@meta.com, razor@blackwall.org, daniel@iogearbox.net,
  dw@davidwei.uk, asml.silence@gmail.com, axboe@kernel.dk, bestswngs@gmail.com,
  io-uring@vger.kernel.org, hawk@kernel.org, ilias.apalodimas@linaro.org
-Date: Sun, 06 Dec 2026 00:07:42 +0000
-Message-ID: <179651566257.3148.13711388561537542637@kernel.org>
-In-Reply-To: <20261204231030.3815575-5-almasrymina@google.com>
-References: <20261204231030.3815575-5-almasrymina@google.com>
-X-sashiko-severity: Low
+Date: Sun, 06 Dec 2026 00:07:44 +0000
+Message-ID: <179651566429.3148.3695287259978976134@kernel.org>
+In-Reply-To: <20261204231030.3815575-6-almasrymina@google.com>
+References: <20261204231030.3815575-6-almasrymina@google.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -67,126 +67,174 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-- [Low] Issue #1 in the commit message is not a real defect, and the new
-  synchronize_net() does not change what can happen.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The patch adds `bool busy` to memory_provider_ops->uninstall()
+  and documents it as "If @busy is true, closing @rxq failed and…
+- [Medium] The commit message describes this as a fix for an older
+  defect: "netif_rxq_cleanup_unlease() currently discards the return…
 
 --
 
-net: devmem: synchronize and unmap all device bindings on unregister
+net: propagate busy status on memory provider uninstall
 
-This commit splits net_devmem_dev_unregister() into two passes with one
-synchronize_net() between them. The first pass clears binding->vdev and
-the NET_DEVMEM_BINDING_LIVE mark. The second pass unmaps every binding
-whose binding->dev matches the unregistering device, including RX
-bindings that still had LIVE set, and drops the netif_is_queue_leasee()
-check.
+This patch adds a bool busy argument to memory_provider_ops->uninstall().
+netif_rxq_cleanup_unlease() sets it from the __netif_mp_close_rxq()
+result. Devmem records failed closes in a new binding->rxq_busy flag and
+defers the dma_buf unmap while any queue of the binding failed to close.
 
-> 1. For TX bindings, it clears NET_DEVMEM_BINDING_LIVE and immediately
->    calls net_devmem_dmabuf_binding_unmap() without waiting for an RCU
->    grace period, racing with in-flight net_devmem_get_binding() lookups
->    (both direct on dev and leased via binding->vdev).
+> netif_rxq_cleanup_unlease() currently discards the return value of
+> __netif_mp_close_rxq(), so memory providers cannot tell whether closing
+> a leased queue failed and hardware may still be using the page pool.
 
-[ ... ]
+[Severity: Medium]
+Is this an older defect, or one that came in earlier in this series?
 
-> diff --git a/net/core/devmem.c b/net/core/devmem.c
-> index 3a894ff06b32b..a395f100d2f33 100644
-> --- a/net/core/devmem.c
-> +++ b/net/core/devmem.c
+At the baseline, mp_dmabuf_devmem_uninstall() only unmapped behind a lease
+guard:
 
-[ ... ]
+    if (!rxq->lease)
+        net_devmem_dmabuf_binding_unmap(binding);
 
-> +	xa_unlock(&net_devmem_dmabuf_bindings);
-> +
-> +	if (!unmap)
-> +		return;
-> +
-> +	/* Ensure no tx net_devmem_get_binding() are in flight after the
-> +	 * mark is cleared.
+At that point netif_rxq_cleanup_unlease() passed virt_rxq, whose ->lease
+is still set, so the unlease path never unmapped.
+
+Commit c4466d2c3e77 ("net: devmem: unmap dma_buf synchronously on queue
+uninstall") added that guard for this case: "except when a leased queue is
+unleased: the physical device is still registered and, if restarting its
+queue failed, may still be using the binding."
+
+The earlier series patch "net: devmem: resolve leased RX queues to
+physical device on bind" did three things:
+
+  - dropped the guard
+  - made the unmap unconditional once bound_rxqs is empty
+  - switched netif_rxq_cleanup_unlease() to pass phys_rxq
+
+It still ignored the __netif_mp_close_rxq() result.
+
+In that commit, and in "net: devmem: synchronize and unmap all device
+bindings on unregister", a failed leased-queue close during unlease
+appears to lead to this:
+
+netdev_rx_queue_unlease()
+  netif_rxq_cleanup_unlease()
+    __netif_mp_close_rxq()          <- netdev_rx_queue_reconfig() fails
+    __netif_mp_uninstall_rxq(phys_rxq, ...)
+      mp_dmabuf_devmem_uninstall()
+        net_devmem_dmabuf_binding_unmap()
+          dma_buf_unmap_attachment()
+          dma_buf_unpin()
+          dma_buf_detach()
+
+The physical RX queue is still running on the old devmem page pool when
+this happens.
+
+Could the busy/rxq_busy plumbing be folded into, or placed before, "net:
+devmem: resolve leased RX queues to physical device on bind"? Then the
+!rxq->lease guard would be replaced in one step, with no bisect window
+where DMA can happen after unmap. If not, could the commit message at
+least name the series patch that introduced the regression?
+
+> diff --git a/include/net/page_pool/memory_provider.h b/include/net/page_pool/memory_provider.h
+> index bceb5f7740e2f..82eac3feefc94 100644
+> --- a/include/net/page_pool/memory_provider.h
+> +++ b/include/net/page_pool/memory_provider.h
+> @@ -26,7 +26,12 @@ struct memory_provider_ops {
+>  	void (*destroy)(struct page_pool *pool);
+>  	int (*nl_fill)(void *mp_priv, struct sk_buff *rsp,
+>  		       struct netdev_rx_queue *rxq);
+> -	void (*uninstall)(void *mp_priv, struct netdev_rx_queue *rxq);
+> +	/* Called under netdev_lock(rxq->dev) on device unregister or queue
+> +	 * unlease. If @busy is true, closing @rxq failed and hardware may
+> +	 * still be using the page pool.
 > +	 */
-> +	synchronize_net();
->
-> -		xa_unlock(&net_devmem_dmabuf_bindings);
-> -		if (!netif_is_queue_leasee(dev))
-> +	xa_lock(&net_devmem_dmabuf_bindings);
-> +	xa_for_each(&net_devmem_dmabuf_bindings, xa_idx, binding) {
-> +		if (READ_ONCE(binding->dev) == dev) {
-> +			xa_unlock(&net_devmem_dmabuf_bindings);
->  			net_devmem_dmabuf_binding_unmap(binding);
-
-[Severity: Low]
-Is the race in item 1 of the changelog accurate? The changelog doesn't
-say what goes wrong when the unmap happens right after the LIVE mark is
-cleared.
-
-net_devmem_get_binding() reads the xarray entry, the LIVE mark, tx_vec,
-net and uid. It compares the dev/vdev pointers and then takes a ref:
-
-net/core/devmem.c:net_devmem_get_binding() {
-    ...
-	if (unlikely(!dst_dev) ||
-	    unlikely(dst_dev != READ_ONCE(binding->dev) &&
-		     dst_dev != READ_ONCE(binding->vdev))) {
-		err = -ENODEV;
-		goto out_unlock;
-	}
-
-	if (!net_devmem_dmabuf_binding_get(binding)) {
-    ...
-}
-
-It never reads binding->sgt or binding->attachment. Those are the only
-fields net_devmem_dmabuf_binding_unmap() tears down.
-
-A lookup that completed before __xa_clear_mark() also still returns a
-referenced binding. tcp_sendmsg_locked() keeps using it until
-net_devmem_dmabuf_binding_put(), and that can be after this second pass
-has unmapped it, with or without the new synchronize_net(). So waiting
-for in-flight lookups doesn't seem to change whether a binding can be
-used after it is unmapped.
-
-What keeps this safe looks the same as before the patch. The device is
-already closed by the time reg_state is NETREG_UNREGISTERING. Also,
-validate_xmit_unreadable_skb() drops skbs whose binding->dev no longer
-matches, and this pass sets binding->dev to NULL:
-
-net/core/dev.c:validate_xmit_unreadable_skb() {
-    ...
-		if (net_is_devmem_iov(niov) &&
-		    (net_devmem_iov_binding(niov)->direction != DMA_TO_DEVICE ||
-		     READ_ONCE(net_devmem_iov_binding(niov)->dev) != dev))
-			goto out_free;
-    ...
-}
-
-This also goes against commit ede1618064a9 ("net: devmem: detach TX
-bindings on NETDEV_UNREGISTER"), which said:
-
-    No grace period is needed: the device is already closed, so nothing
-    hands the DMA addresses to the hardware anymore, and concurrent
-    senders only compare against binding->dev.
-
-The changelog doesn't say why that reasoning no longer holds.
-
-The v4 -> v5 notes say the barrier was added at a reviewer's request.
-Could the commit message and the comment above synchronize_net() say
-what it actually guarantees, which is that no new TX references are
-taken after this point? As written, they suggest it closes a hazard
-with the unmap. Later patches in the series leave this code unchanged.
-
-> -		xa_lock(&net_devmem_dmabuf_bindings);
-> -		WRITE_ONCE(binding->dev, NULL);
-> +			xa_lock(&net_devmem_dmabuf_bindings);
-> +			WRITE_ONCE(binding->dev, NULL);
-> +		}
->  	}
->  	xa_unlock(&net_devmem_dmabuf_bindings);
+> +	void (*uninstall)(void *mp_priv, struct netdev_rx_queue *rxq,
+> +			  bool busy);
+>  };
+>  
+>  bool net_mp_niov_set_dma_addr(struct net_iov *niov, dma_addr_t addr);
+> diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
+> index 20597bfa146d6..ed44835a783b5 100644
+> --- a/io_uring/zcrx.c
+> +++ b/io_uring/zcrx.c
+> @@ -1457,7 +1457,8 @@ static int io_pp_nl_fill(void *mp_priv, struct sk_buff *rsp,
+>  	return 0;
 >  }
+>  
+> -static void io_pp_uninstall(void *mp_priv, struct netdev_rx_queue *rxq)
+> +static void io_pp_uninstall(void *mp_priv, struct netdev_rx_queue *rxq,
+> +			    bool busy)
+>  {
+>  	struct io_zcrx_ifq *ifq = mp_priv;
+>  
+
+[Severity: High]
+The new comment above says that when busy is true, hardware may still be
+using the page pool. io_pp_uninstall() never reads busy, though, and
+still unmaps every time:
+
+io_uring/zcrx.c:io_pp_uninstall() {
+	struct io_zcrx_ifq *ifq = mp_priv;
+
+	guard(mutex)(&ifq->pp_lock);
+	io_zcrx_unmap_areas(ifq);
+	io_zcrx_drop_netdev(ifq);
+}
+
+Can zcrx reach the busy=true path? zcrx_register_netdev() calls
+netif_mp_open_rxq(). That function resolves a leased virtual queue to the
+physical queue and installs io_uring_pp_zc_ops on phys_rxq.
+
+When the netkit device is then deleted:
+
+netdev_rx_queue_unlease()
+  netif_rxq_cleanup_unlease()
+    __netif_mp_close_rxq()          <- netdev_rx_queue_reconfig() fails
+    __netif_mp_uninstall_rxq(phys_rxq, &p, true)
+      io_pp_uninstall()
+        io_zcrx_unmap_areas()
+          __io_zcrx_unmap_area()
+
+The old hardware queue keeps using the zcrx page pool in either failure
+case:
+
+  - a failure in kvzalloc, ndo_queue_mem_alloc,
+    page_pool_check_memory_provider or ndo_queue_stop leaves the old
+    queue untouched
+  - a start failure restarts the old queue with old_mem
+
+__io_zcrx_unmap_area() then sets each niov DMA address to 0 with
+net_mp_niov_set_dma_addr(niov, 0). It also calls dma_unmap_sgtable() or
+io_unmap_dmabuf().
+
+None of io_pp_zc_alloc_netmems(), io_zcrx_ring_refill() or
+io_zcrx_refill_slow() checks area->is_mapped. Descriptors that were
+already posted still point at the unmapped IOVAs.
+
+Could the NIC then DMA into any of these?
+
+  - unmapped or reused IOVAs
+  - freed swiotlb slots
+  - physical address 0, when there is no IOMMU
+
+io_close_queue() follows the same pattern: it ignores the return value of
+netif_mp_close_rxq() and then calls io_zcrx_unmap_areas().
+
+The commit message only says "Existing io_uring/zcrx uninstall behavior
+is left unchanged". Should io_pp_uninstall() skip or defer
+io_zcrx_unmap_areas() when busy is set, as mp_dmabuf_devmem_uninstall()
+now does? If zcrx is meant to stay as it is, could the commit message say
+why that is safe, and could the io_uring maintainers be asked about it?
 
 [ ... ]
 
