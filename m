@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796561173;
-	b=1Cp4TlrUkDO7g8/QvQSVZ/cI52zeNcEZk85f+VCO0adztmePQ7RUTgS6E7HauFtliw3M
-	 7mWkYNaRMFp3kj6qBEqQxsIUbumVsIr2y7GyMtPmAckRSrSKri40F/2WJk7s3klQ+rSh4
-	 6nHdf9Xwkoz0OzpqxyOrb1HW3h0T6oTqFzpw2aYhNS6mez8QjFUciAu8hoZK/unGyBGTS
-	 uSO4kUHZawC8NyTt7opTTNu4452lDGgkQCPb3Z0khWUd1wOanfmgW78/pow2N21gcIhw3
-	 +sihlk4LjZs1BcUfZJxq2uX3PR7NzlAf9Vr5Dl9aTdgEKDTTnpHejFR5boJ5zlFCnwQ==
+	t=1796565252;
+	b=vTPL6+U0ch1bVKvBu9yp4+H7om+Gc83K4qVbryRhXsnSIUF8GDUZzdWL6DYUF8LECL4P
+	 XVjv7RY+LCw3c+hkV/QKaKnsgnuxuWuzRSy2zKwJUsZX/FvbExH4ebTxrUjh7eKUwbDwe
+	 S7ZGKfJa543F0hahW2lZSXdH/1Y5w2DlXdQFT8dpP4tVotEIfD2XLlIE/4e3MZ97i0MnS
+	 jskdK4iljoZe/qT2PC3IKKZLFB/7Y9m4gXqbZFjJM+pBR8o1htKa37Su47Dz/kDxMcGCy
+	 7Mya6HD5Vgs01eA9IlsE3Zg6jMVndjdjapa66xwhwzTmuZkoWjsjZo4NyuFIsEVBElg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796561173;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=YRxMUPmnNV9/lDk82uV5RaaDwxwFEEeVsI++33kf9vg=;
-	b=aMFCE3o878h4gHpTyQzwWVrebBImXKua5FkLNf0ERgWZ7nXZXWjKLhpk9LUeZ7k72A0P
-	 yMDkSOo/G9bcL8gih4yumoJBzn60eBSH90OaPYH5c9dCE+OQ10dF57ahV9paGCsLekgYi
-	 CPaEpFhyZod46z5AwU5U7qgDAEzIBrfWkqBCQXFEiizjudJo+4KMipcsKXTfw1oAEfqm9
-	 NVW249pmoVXXr47WD3woIZG0rgVQ1yEyNKBVqP1lwa9xnw7eFmqFrCUphZu8GYJM6PKID
-	 sAOmzLhDhQR7JvUD5qw8YZlNiDkXqWlWQaJOibthLz8pj7ZaBP3HYPdlCivGiEFxh4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565252;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=y45O7ejyAMyUoxJsbIjHjcu+tluEAW8T/+lF/jkYQVI=;
+	b=P2zFcrZZIVBw52EFTYhNhh+1apISqXUXfb7geAr2bz7mKhQvxRFdkOseEVCDy3MDh1Rp
+	 6ZookY1K5sYIHfjZVjk82bcqx/vDVu7ENuk6iw/cNk89JrjROmGVpaTTRquxMIPgIhbFr
+	 e/WKqxsrIed8+UlJY0U+0N5PUeEQ/04VwW+pfQ8HxZ5+dq5fYKtFjxfVRrr8Y7UKotMlp
+	 8WWFsESX9OovOyd16tYAQBF03llA73z7GkbU1jexei6JL0umtZOgRuoAS95K6GFg1f3de
+	 NYk9t76MLc455xUXS+5xm/zQYZ1f25cdrdQEZmb9im4q0dR1g9jr5/qtoNejyz3uG6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="crX/L6wj";
-	arc=none smtp.remote-ip=95.215.58.149
-Received: from mta1.migadu.com (out-149.mta1.migadu.com [95.215.58.149])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E50A606A31F
-	for <linux-kselftest@vger.kernel.org>; Sun,  6 Dec 2026 12:46:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E50A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="s/c5env4";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AC8E2606A33F;
+	Sun,  6 Dec 2026 13:54:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC8E2606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=crX/L6wj
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=p36zpBT5zt7qnbOYHunNicscc7okBisKvlvADLXI22k=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796561170; v=1; x=1797165970;
- b=crX/L6wjKIHCiXIJ2yzcXeD8kbI7/x8Pad8nv+5T9Un6oBqnfb1fS5G0iBt+EmPPu3EUQ/D/
- f9biWPElUJZIHLkP9Ew736lR9NMpZ1FBdXRZuEsmYtb5tBMJoV8mak8i2mB0yury4NENssyGkA1
- X2IHwktoFXeX5Tyn7si2w2WA=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id aa0171c6f518511a;
-	Sun, 06 Dec 2026 12:46:10 +0000
-X-Mizu-Trace-ID: aa0171c6f518511a
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Sun, 06 Dec 2026 07:46:01 -0500
-Subject: [PATCH] selftests/sched: skip cs_prctl_test without core
- scheduling support
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=s/c5env4
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DAF2A1477;
+	Sun,  6 Dec 2026 05:54:06 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id A6FB63F632;
+	Sun,  6 Dec 2026 05:54:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796565249; bh=avwWOl3KKAt0cGJEpF6DcEOFS2HJ0VtIbul6fWqufYY=;
+	h=From:To:Cc:Subject:Date:From;
+	b=s/c5env4OzMfWXrDahASMPUrf6Lbl80NCw9+9hwjWRFBHEawRuTiO0zV7aPuN0L0q
+	 7y5dV6sZs+NTCKOL/8niZ36rBdH9UscO1jfa2g2oCmNa7PS8joENyvVkQchiz5qxkq
+	 JOJGV+fTa3XdkGdaf7c0VB/l/YZO2xI4hhj2maSw=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Radu Rendec <radu@rendec.net>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Ricardo Koller <ricarkol@google.com>,
+	Andrew Jones <andrew.jones@linux.dev>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 00/10] KVM: arm64: GICv4.1 vSGI error handling and VGIC state fixes
+Date: Sun,  6 Dec 2026 13:53:44 +0000
+Message-Id: <20261206135354.1519499-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -60,114 +76,85 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-fix-selftests-sched-cs-prctl-skip-v1-1-b8bf6e7cd711@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAAhZFWsC/x2NQQqEQAwEvyI5GxiHxYNfWTxoJq5BcYfpQQTx7
- xv2WNDVdRO0mIKG5qaip8G+h0PXNiTrdHyULTlTDLHvYuh5sYuh+1IVFQxZNbGAc5G6MzbLLGE
- OPp3mJC/yn1zUpX/jPT7PD/ROW3lzAAAA
-To: Shuah Khan <shuah@kernel.org>, Peter Zijlstra <peterz@infradead.org>
-Cc: Chris Hyser <chris.hyser@oracle.com>, 
- Sinadin Shan <sinadin.shan@oracle.com>, Yifei Liu <yifei.l.liu@oracle.com>, 
- Shrikanth Hegde <sshegde@linux.ibm.com>, linux-kselftest@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Content-Transfer-Encoding: 8bit
 
-PR_SCHED_CORE fails with ENODEV when SMT is not active, and with EINVAL
-when the kernel is built without CONFIG_SCHED_CORE. In both cases core
-scheduling cannot be tested.
+This series fixes GICv4.1 vSGI error handling and VGIC state
+synchronisation bugs.
 
-cs_prctl_test does not check for either and runs anyway, so it reports a
-failure on any machine without SMT or with such a kernel:
+Patches 1-4 handle ITS and redistributor failures in the vSGI code.
+Previously, KVM ignored failed pending queries and only logged command
+queue errors, including failures to clear pending state when moving a
+vSGI to SW. On failure, KVM now keeps interrupt state consistent and
+marks the VM dead.
 
-  Not a core sched system
-  tid=2445, / tgid=2445 / pgid=2445: ffffffffffffffff
-  ...
-  (283) FAILED: get_cs_cookie(0) == 0
-  ...
-  (cs_prctl_test.c:287) - core_sched create failed -- PGID: Invalid argument
+Patches 5-7 fix missed or unwanted interrupts when enabling the
+distributor or switching vSGIs between HW and SW, for both guest writes
+and userspace restore:
 
-Read the cookie of the test itself before anything else and exit with
-KSFT_SKIP on ENODEV or EINVAL, saying which one applies. Any other error
-still fails the test.
+- Patch 5: interrupts made pending while the distributor is disabled
+  were not delivered after re-enabling it.
+- Patch 6: SGI enable/disable writes from the guest or userspace did
+  not reach the ITS for direct vSGIs.
+- Patch 7: userspace writes to GICD_CTLR did not switch vSGIs between
+  HW and SW (depends on patch 6 because userspace restores GICD_CTLR
+  before the SGI enable bits).
 
-Fixes: 9f26990074931 ("kselftest: Add test for core sched prctl interface")
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
-Sinadin Shan [1] and Yifei Liu [2] posted fixes for this before, and
-neither was merged. [2] returns 1 after reporting the skip, so the
-runner still counts a failure, and it does not cover kernels without
-CONFIG_SCHED_CORE. [1] probes with pid_max + 1 and treats any error but
-ESRCH as unsupported. This one reads the test's own cookie and skips
-only on ENODEV or EINVAL.
+Patches 8-10 update the KVM selftests: patch 8 fixes GIC write-one
+register helpers in the selftest library, and patches 9 and 10 add
+selftests for the fixes above.
 
-[1] https://lore.kernel.org/r/20250225200910.260569-3-sinadin.shan@oracle.com
-[2] https://lore.kernel.org/r/20251120230235.2857291-1-yifei.l.liu@oracle.com
----
- tools/testing/selftests/sched/cs_prctl_test.c | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+Patch 2 touches drivers/irqchip and is needed by the following KVM
+patches. I'd suggest taking the whole series through the kvmarm tree,
+with an ack from the irqchip side.
 
-diff --git a/tools/testing/selftests/sched/cs_prctl_test.c b/tools/testing/selftests/sched/cs_prctl_test.c
-index 52d97fae4dbd8..727cbe0459816 100644
---- a/tools/testing/selftests/sched/cs_prctl_test.c
-+++ b/tools/testing/selftests/sched/cs_prctl_test.c
-@@ -20,6 +20,7 @@
-  */
- 
- #define _GNU_SOURCE
-+#include <linux/types.h>
- #include <sys/eventfd.h>
- #include <sys/wait.h>
- #include <sys/types.h>
-@@ -32,6 +33,8 @@
- #include <stdlib.h>
- #include <string.h>
- 
-+#include "../kselftest.h"
-+
- #if __GLIBC_PREREQ(2, 30) == 0
- #include <sys/syscall.h>
- static pid_t gettid(void)
-@@ -109,6 +112,24 @@ static void handle_usage(int rc, char *msg)
- 	exit(rc);
- }
- 
-+/* Skip unless this kernel can do core scheduling on this machine */
-+static void check_core_sched(void)
-+{
-+	/* Keep it aligned or PR_SCHED_CORE_GET fails with EINVAL */
-+	__aligned_u64 cookie;
-+
-+	if (!prctl(PR_SCHED_CORE, PR_SCHED_CORE_GET, 0, PIDTYPE_PID,
-+		   (unsigned long)&cookie))
-+		return;
-+
-+	if (errno == ENODEV)
-+		ksft_exit_skip("core scheduling needs SMT, which is not active\n");
-+	if (errno == EINVAL)
-+		ksft_exit_skip("core scheduling is not supported (CONFIG_SCHED_CORE)\n");
-+
-+	handle_error("core_sched get failed");
-+}
-+
- static unsigned long get_cs_cookie(int pid)
- {
- 	unsigned long long cookie;
-@@ -270,6 +291,8 @@ int main(int argc, char *argv[])
- 	if (keypress)
- 		delay = -1;
- 
-+	check_core_sched();
-+
- 	srand(time(NULL));
- 
- 	/* put into separate process group */
+Testing (on GIC-700 / GICv4.1):
 
----
-base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
-change-id: 20261206-fix-selftests-sched-cs-prctl-skip-c0b0120abdc4
+- Existing and new vgic selftests plus guest boot and vSGI traffic pass.
+- vgic_dist_reenable fails without patch 5 (SPI, vtimer PPI, and LPI
+  are not delivered).
+- vgic_sgi_restore fails without patch 6 or 7: without patch 6 the
+  guest takes a disabled SGI in enable-warm and enable-guest (and in
+  enable-cold with patch 7 applied). Patch 8 was verified separately.
+- Patches 1-4 and patch 6's error paths were tested with local fault
+  injection failing the Nth pending query, activation, pending
+  transfer, or VSGI command on a 4-vCPU VM (triggered by userspace
+  GICD_CTLR write or guest toggle under concurrent SGI traffic).
+  Without patch 4 or patch 6's error handling, the guest takes an SGI
+  twice after switching to SW or takes a disabled SGI. With them, the
+  userspace write or KVM_RUN returns -EIO, the VM is marked dead, and
+  no warnings or leaked IRQs occur.
 
-Best regards,
+Jia He (10):
+  KVM: arm64: Preserve vSGI state when pending queries fail
+  irqchip/gic-v3-its: Propagate vSGI command queue failures
+  KVM: arm64: Stop vSGI enablement on state transfer errors
+  KVM: arm64: Check clearing the pending state of vSGIs moved to SW
+  KVM: arm64: vgic: Queue pending interrupts when the distributor is
+    enabled
+  KVM: arm64: vgic: Pass the enable state of HW SGIs to the ITS
+  KVM: arm64: Synchronize vSGI state when restoring GICD_CTLR
+  KVM: arm64: selftests: Avoid read-modify-write for GIC write-one
+    registers
+  KVM: arm64: selftests: Add vgic_dist_reenable test
+  KVM: arm64: selftests: Check SGI delivery after VGIC restore
+
+ arch/arm64/kvm/vgic/vgic-mmio-v2.c            |   4 +-
+ arch/arm64/kvm/vgic/vgic-mmio-v3.c            |  36 ++-
+ arch/arm64/kvm/vgic/vgic-mmio.c               |  69 ++--
+ arch/arm64/kvm/vgic/vgic-v4.c                 |  71 ++--
+ arch/arm64/kvm/vgic/vgic.c                    |  38 +++
+ arch/arm64/kvm/vgic/vgic.h                    |   3 +-
+ drivers/irqchip/irq-gic-v3-its.c              |  26 +-
+ tools/testing/selftests/kvm/Makefile.kvm      |   2 +
+ .../selftests/kvm/arm64/vgic_dist_reenable.c  | 228 +++++++++++++
+ .../selftests/kvm/arm64/vgic_sgi_restore.c    | 306 ++++++++++++++++++
+ .../testing/selftests/kvm/lib/arm64/gic_v3.c  |  14 +-
+ 11 files changed, 740 insertions(+), 57 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/arm64/vgic_dist_reenable.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c
+
+
+base-commit: eedaa7d61f1ec8ae053a9ece0d553785350ac486
 -- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
+2.34.1
 
