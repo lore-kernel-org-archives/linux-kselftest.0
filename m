@@ -1,101 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796578896;
-	b=mvogSu+w4hQiYXfsemkv1uvkX0JDvFicKNWoQS8euqAqGB8mS8tfULoMnGcGNQ+gOFKC
-	 FQf+uXNJd/rDyNXG1cJCOR34ov7dAmdveT46K/GNUaB0nm5u84oSJwpu14FsGfEE/maFe
-	 bmC1KyxUmeZx+x7EUVCpeyvnz4Moj23dj3TWXe6UzMRKt9+LXMjmoOxAij4FtxRIBmlGT
-	 WamoARQDJZe2Ff7MlaUYfO2Wo23NASc7ea5wqoPGxJgbuyX3uhwPkSGF3dfBFD5lanqIJ
-	 Ocn21vtfvWvqRfayee+4qcFAfIYIkD744zdVZKdSFkaJ/MLaQ6LoEwiwrpSJoXVIbug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796578896;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gjC2/0biWbBArj6TYMau5so0wTqhnRQFCZK+RoGfCR4=;
-	b=srrz9XWxAStKNMECNB9Ht1giUTSoFnVUHZbRZTlmzpZ3xLUHvfJQ3MOzm+06mqjdITDo
-	 FR/trohppQuBaaaIJX/EBsFWG4t+hvI0qj5rLLie5GpAjKvgTeUlB2jSPqAYUJS8gTWRd
-	 h0AcpRZGQ7ZRGZ1/qWhuS5fkXW4ocOjEJY/eeEdKogktDx7LD0QHH5hWX3KUATAV3b5np
-	 cL5n2dBzu896AVd051f2oGfiFa9eE99t+/JBcyFDCItVnH/37B3KaiRYaNV7dvhDWBDgr
-	 tuTmdsoN2GbvuNVAhxwo6urSJiqrAh9tihdLHtzI5a9mpsxXW5L2DAHa7yiIQ4oXPLg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="SAQ0P/SC";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796580743;
+	b=iqhyiJqeav78HJflCES28tipL6m5+zXrVOL9JB+Q3DrY47jZFEyuZ85QNAEEx3FtA+L3
+	 qfjIyy8Cb6sFpXWHp0iaucZaVTgRrsnmAwWpUV1seyhNjZNUx9YxiS6BHp1RrM4S8Fmwi
+	 enhJs6v+MVEaF0yc/Aj4SV1ym+hHVfdrLvC8QCiiPAX3EC/WbJiH2Qr4+umLSZsEASH62
+	 uGB13yPo5LukcSMark03lfh2iZn9O/P95aBuBPPuHBTAHDJ0zICRUrhDoJ7wjSszpfNUm
+	 5I79l/8Dskqj4uHGQiw3BvAGbO6mtrQkBBLTb8/CBi1eA9qUuKppp5h61OBF2mwDMOA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796580743;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=B3QOHfy999znOhUbWQrezG5j2J9oMze+YkHYQp5dhbk=;
+	b=ZB/HxCkdgM6qt7UTVtaLSnTNG4jIaW/h1lQDed4ZfME7muuN2ZN0r17iCeuAEhXaySzu
+	 HTyMSsYhpxhi1vcpYrGqJG/LY7PMlJ5kqPjhoSwOvdIrEKsKz/Z7E5YDF7n8IvT25OH7/
+	 IQCGQcQ7Ps08xpJntHD9cr2PJGqTvH0lyLQwY9MCsGGwVtEFe4o4b3FVPR+eTRlGdbbfh
+	 yrjcbCXZiyBrdox6uiGnPs+EHiW9SBGTZHgjn9Mhf6rFdmHrpbvT5agZvdzC9kx07VrCo
+	 c1SR/xk2K8iGkUpjXb22jmP0M5tlNxgH7YgRqhN3+MgWZfuMMjnOQTDdcIezISSqorw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aau4i003;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA01606A321
-	for <linux-kselftest@vger.kernel.org>; Sun,  6 Dec 2026 17:41:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DA01606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB4B9606A31F;
+	Sun,  6 Dec 2026 18:12:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SAQ0P/SC
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso16854345ad.0
-        for <linux-kselftest@vger.kernel.org>; Sun, 06 Dec 2026 09:41:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796578895; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dJN8UeAHMBtRUeXVW7d9e/ElmJeoeZ8n24Ew41KutG3/3llAwgt607K04tXRODiLuM
-         lZCK0v8tKGuU9NpgajO0cEYA7z0myGn2GgnLtpw2MpTJS9AHuaTsgwctTrxpxn3Mjk57
-         eIGC771IF7cDVujv6R+nhYGCALDSFudOkjKa6u/CnT2eOzgar+fpwFnX76ZxBnJRTMCx
-         3NDN0ASj7IwpRpppLykE9W1TSFLkm+LT2fdhNkcqD0LhjEWLrSQFXlpuJDn9Y8GEd7WY
-         8X55XyCADPuVQzhDTAej1WM0GtIh7WEr3lSFBCB+tXgG9T39glpaqPxVAZPlQSBFH6jy
-         FYVA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=gjC2/0biWbBArj6TYMau5so0wTqhnRQFCZK+RoGfCR4=;
-        fh=e5Ss+YMTXuAflS4nnEC9ARxgGBynOHbYULZJGHqZEvg=;
-        b=otlDEZSm9Pm30srHvPwuaAT7eHa8SnQis7rIVJgmSbXQpTlhv7uE7a+6JDlkcYXIde
-         LnTcjazhLvxTJY6jrKKvsSYXnM3/QMwNm6dU36a05JXGCUi5RMANqQLVXNxNsZoyuAd3
-         Vg/3M81EWFPBZt99kqfZp4WyNfkMRzW2fieEMzWSOJ9eUdRZpQLV4rvY2XI/FJikZVF/
-         UGfzi8BzOtiTU43jqytZrSujKO8e2OxF65tsMgVEZT2CzHTuoef2h1JgExmHs67YAH+z
-         EO5u4aLGtcwNWNptGmQIZZkXLAbL1yMh6y57XkyBpQM9CNgXl5hWguz8xRaN3r+5Enn9
-         P7xA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796578895; x=1797183695; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gjC2/0biWbBArj6TYMau5so0wTqhnRQFCZK+RoGfCR4=;
-        b=SAQ0P/SC7qVSt9YH3hFZ4COZrjeLDWwQJrc2SqmIyOX5SJEJcdY8mqJELMnQOMAQWB
-         5qMtcHCDszOSmgNHFqvjvKtv3f+B/Thi9hLud0RaMU0KGsy9b2zTcmU47AcaX33ikFua
-         iRWaHT/MpgYN2UCwSBzklmD7LV7swnBglToXl0tYDwzYX2nNuBEzcbI7IOgPr8DUmPB1
-         ns6LzloQgnaLYRSyFh/asORZcDLWNsVkB/hEplBNBh4PJhl2ndZwDk5A5CPXdHqBzQVB
-         szC84dVDRy0fFp/Y367cqiN0SOjRCpm9VTM0zCNLo4E6ygh01Z4aiJM0AvieFwNn3PkG
-         +7cA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796578895; x=1797183695;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gjC2/0biWbBArj6TYMau5so0wTqhnRQFCZK+RoGfCR4=;
-        b=vXyDXjIn+XOAoyvaPQ4xzD0AmUn3hI0iB3lslnZ1IiSwFijD5+UVdyUPHd6ehm79I8
-         fHkGO3F8glgCvtCqGAcgITv+eeKvF6V1w1Aqs01s/DqrkCT31/LIVUDYOMZyB3kWT6Dl
-         b+7lM74BwAcTfocyeyzYQKga6Gjs9kW/E1DfbSW27XyOyIn/utDgJiR4JN6OjxHgKSbB
-         Vu70tg/kAaBVZmHUD/caB5Z+RXGOJ8zG8muhFTeHXyTKGgGfObC94s2Qq8azWaBXx+lk
-         7S2rtsDFIV9GlQpeUHOMHi+Cq07hFpVgojZiRaHDVCkz7KTuTlgxzKXUe30+4gqEt/dO
-         LIEA==
-X-Forwarded-Encrypted: i=1; AL+hErFvK5Nw60PUa5t6CayjhwieR/iXxeTFfWkbBIfkC7nYLfCCs8eU3V4W2Ra1546SejT+4EouWkn9Y5Pq4yw9j3o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+A/Hxy583iJ9grXTvpvbv3k5Z+P406FdA/zta6+XP2EHjUru0I
-	L9v2nwxbWurvMVSmgeHyq9JDbZDUHeGIfnG/1v/bOw2alUjFAYzqXtkkkpndsgcbbHFuj36SqoZ
-	qFw7MBqDRLsr/GPh/h2zSo69IuDwxvWY=
-X-Gm-Gg: AZFdTZdJh31kunFOWn9bCX+2jPqtIn3eEaUgC0zt+/kDm+cw8GP1S2lGCxpCu99kbHJ
-	eZq0Zm/ELmf6G54If0E2ok5Frd6t6XGpBaUJzGh88+fkaLllvEAyLFfiw8r7MGiDhvsdHzzHMOF
-	PHX35D1Ii7yMH5sfy+GJgw44owbVvv15aM9x0lXF8ZNZHaPdWzLapQLZ4J0b34dT5y+rrZvQxkF
-	cEU2XWXkTL1K8GfFktIqB9xdb0evOwymazqLjDSFWrSeqv0losRnoEaMe2huSUa3gX/DRX6Cl+z
-	yMyM7IEM6NOj86fj8PZFdCHcUHabHjeWkbT4lAfjOf4BFh9BmC317BCVId8XUbIBI7IlYe1h+Zf
-	I+tD/J1SDgqC7aFy/F4JLwdxHGwj1L3TRG4BPRB5Y41R9O1KgqAd9X/+dEZ81lpAsxdK1K6DTVf
-	GmMADXbD7s1FrGR+7QmIAt
-X-Received: by 2002:a17:903:b87:b0:2ef:e8c6:ebaa with SMTP id
- d9443c01a7336-2f1ba24e8a3mr59994275ad.12.1796578894778; Sun, 06 Dec 2026
- 09:41:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aau4i003
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604201F0092B;
+	Sun,  6 Dec 2026 18:12:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796580743;
+	bh=B3QOHfy999znOhUbWQrezG5j2J9oMze+YkHYQp5dhbk=;
+	h=From:To:Cc:Subject:Date;
+	b=Aau4i003ptEEGHuIgq/0OWdNH8ovyWlneUyijMLTpnOVFX3kOzsxFklwttQDDf6qw
+	 HLu3ZFPK5zjgVNKSDze1NyjWUe36bnfsBu8gycZkahk9l3ohVaJZ4rCc8P/JSjfs0r
+	 usiYr20O9Hlm8+eJK2CHvVuV/U3nEZPL+6QOCed914I9yY1CHOj3BHEPJZFNuMpVA7
+	 u2A9FKe721RkmRPSr1BYER/PecR906qptgSFyoyn5cURIxKJQmd+7INE7NXisffh34
+	 T11dKUkXAEOhJUCmBzgu1rkFvj/IvEQEBC7RXQQzaVIcgDanh7SsdsedCqe19feMVO
+	 6iuUbk/i2ZolA==
+From: SJ Park <sj@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: SJ Park <sj@kernel.org>,
+	Aveline Noir <jm5905938@gmail.com>,
+	Enze Li <lienze@kylinos.cn>,
+	Lian Wang <lianux.mm@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	damon@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: [PATCH 0/3] mm/damon: fixup intervals auto-tune and selftests
+Date: Sun,  6 Dec 2026 10:12:11 -0800
+Message-ID: <20261206181216.85373-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,53 +62,33 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125004911.3937193-1-tweek@google.com> <179652060664.2428268.17171719411523418801.git-patchwork-notify@kernel.org>
-In-Reply-To: <179652060664.2428268.17171719411523418801.git-patchwork-notify@kernel.org>
-From: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Date: Sun, 6 Dec 2026 09:41:22 -0800
-X-Gm-Features: Aa3M54rM6uQjH-MKoXwSP36dfPQgUgwJkdlCVxsfF28qLooe6Zu_EAoJWBU6Mhs
-Message-ID: <CAADnVQLXP1zXHRtTvHz6uGg52VUftGT5y01f8yrACx5ydL6rLw@mail.gmail.com>
-Subject: Re: [PATCH bpf 0/3] bpftool: Reject non-autoload programs for light skeletons
-To: patchwork-bot+netdevbpf@kernel.org
-Cc: Quentin Monnet <qmo@kernel.org>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Shuah Khan <shuah@kernel.org>, Leon Hwang <leon.hwang@linux.dev>, 
-	bpf <bpf@vger.kernel.org>, 
-	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, Martin KaFai Lau <martin.lau@linux.dev>, 
-	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Siddharth Nayyar <sidnayyar@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 5, 2026 at 5:30=E2=80=AFPM <patchwork-bot+netdevbpf@kernel.org>=
- wrote:
->
-> Hello:
->
-> This series was applied to bpf/bpf-next.git (master)
-> by Alexei Starovoitov <ast@kernel.org>:
->
-> On Wed, 25 Nov 2026 11:49:08 +1100 you wrote:
-> > When generating a light skeleton (bpftool gen skeleton -L),
-> > bpf_object__load() skips non-autoload programs (e.g. SEC("?...")), but
-> > bpftool still emits struct bpf_prog_desc and link fields for all
-> > programs. This causes the loader program to store subsequent program FD=
-s
-> > into preceding struct fields and leave trailing prog_fd fields
-> > unpopulated (0).
-> >
-> > [...]
->
-> Here is the summary with links:
->   - [bpf,1/3] selftests/bpf: Move verifier failure tests out of test_glob=
-al_percpu_data
->     https://git.kernel.org/bpf/bpf-next/c/ffdbdc1d9f34
->   - [bpf,2/3] bpftool: Reject non-autoload programs for light skeletons
->     https://git.kernel.org/bpf/bpf-next/c/1b1048d8af5e
->   - [bpf,3/3] selftests/bpf: Test non-autoload rejection in light skeleto=
-ns
->     https://git.kernel.org/bpf/bpf-next/c/79c87fa4527b
+Avoid unnecessary operation delays from intervals auto-tuning, via
+patch 1 from Aveline Noir.  Fixup selftest typos and make the tests more
+reliable by disabling THP on access pattern generator, via patches 2
+and 3 from Enze Li.
 
-I reverted this set.
-The patches are not correct anymore and conflict with struct-ops lskel.
+This is a batched reposting of separately posted and reviewed patches
+for being merged into the mm.git.  Refer to changelog on each patch for
+changes that were made before this reposting.
+
+Aveline Noir (1):
+  mm/damon/core: preserve deadlines when tuned intervals are unchanged
+
+Enze Li (1):
+  selftests/damon/access_memory: disable THP for deterministic access
+    pattern
+
+zhaozhengzhuo (1):
+  selftests/damon/sysfs.sh: fix typos in test messages
+
+ mm/damon/core.c                               |  3 +++
+ tools/testing/selftests/damon/access_memory.c |  6 ++++++
+ tools/testing/selftests/damon/sysfs.sh        | 10 +++++-----
+ 3 files changed, 14 insertions(+), 5 deletions(-)
+
+
+base-commit: 6855c02e7d65a8539dc3f8a24946c1ff9bd81361
+-- 
+2.47.3
