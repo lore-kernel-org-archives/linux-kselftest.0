@@ -1,89 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796571777;
-	b=ud1i42W7jKdLzwwnS2CuHB5OGVLIthiQzfzLEbu3dgsFSEL5nACHCqpPFJXcodAd3RRI
-	 Q5mBL17p7n4X+YvArSmx2Xvpg+NLP6Z/jryaQrtYz1dy14zQGtaljYSxqLHg+qvUi6c66
-	 FCxk/BuQtaG2/pn3zmVMWyyBb4OV13yvEG852roAiIgUkatZxUy023ur4EO17Pmyn9Kp+
-	 rkpIFj8VOY9KZL1kA4CEmrqC1L0Lw0Na5yb0+ImtxgvqgswJJdJaysLsP0KV0V4vSzOWp
-	 c+4kKhKCRz3HchWMKEvj/0qhoUbm5X2Kd9QZ0f+WkrxwKG9idh2RV6MG/KWdosfOhyg==
+	t=1796571819;
+	b=G5EfkR8XQLIY6cejRZUC9ps/7jWMfeQ04sMX+kNmoKE7BB+JBwEXPtkgQ7VQEn06eh79
+	 qk3pW1ya469I8Mk3kg0sQrQg5F00s0zAiMBnxU4yrQ3WHRcOVOx6t9YqJlD2ehZJDxRvL
+	 6//sOAcVSUSl4eQsprPd/2bHvWXvuOJ2Vjww9ewmKVwAEjQLE2E0fJazxOJwy14o00oA/
+	 HBDgScZ9fAr6TRRfj4EKD/UfnHrQegXXZfDq0pXphmlBq6XHwpGYYr79T2vA1b0pOI2Uo
+	 H2o+xZcIGIRXJqpzRz+0f2ziZ7sDtOvUtuS1mNayHYS4O+QhctaREaxy4LjeWbNMimw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796571777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796571819;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RHLhyR5OZidlIgARCSrDzATiZilOfOMYr1bFaODhGwY=;
-	b=Jwu4EqwG3lTRa7BhCypJ3863itNUHxoz1O4lwbm+Z+mwlALywXpsCzPKpo4uYv+mM97o
-	 t9sFlNmZJnLILJue65g5RIOslrITzoOF65WrSsF6Hnma0QIbBXbtMv+nzMgkMh0H0UwsG
-	 7MuXo5ww/qOBoYOnrTBla74XR9PmHEn0P8s6ZidKnWk0CFyW3jG3p763W4QSQo0zu9/2B
-	 CWKo6jT2iI4HbLXThU0D24ClB4uJImN8ncXRPIxDLxCfShbGjwVGftxQkV6Ok6BBbkkmq
-	 PZ3IQbi3wGxaUww2tE/SKHPy6rb178gzdUqNIgeEK2eDfEtkluoNA5tCO/DFOZIyH3A==
+	 X-Relaying-Domain:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=jp+zDCUBgrxRzOVnzN0SLQYI68pEW0JFfkekHBZF/Ak=;
+	b=DfCXc6AMXurr+VBYZ+zikQ5l2rOxPq4zA5LtR7+urk7ub8wqz0YZqBbeR3hwW+Tyvt69
+	 jVpavMLax/PGJvEf0QURcThlR/OCVBJrZcn4NA87Q/jzgbZfVTD9IwIK3fN5tKuYxN+Jq
+	 nVWCiM4mk/IAmA9MYK/XpiajcyVLulSg3dXiWuKV0m8aN66JolFMK++JJhEh8b2ZyQGJD
+	 /YBvpnOzn/OUh/uYW5IvU6XJYBinNXwcM8AhLhP74VWYZBcl9PcgUtdpOWXIbXKoUdl+C
+	 ke7uTg5DLtw2e20+3Y370JePA0nMvmEftmW9hCRVQF3vTxBXDZI0kwssUYJ48oLETUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivVdfe5A;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dmarc=pass header.from=everpuredata.com;
+	spf=pass smtp.mailfrom=everpuredata.com;
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=Q6gzEyCf;
+	arc=none smtp.remote-ip=209.85.216.97
+Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD6B606A322
-	for <linux-kselftest@vger.kernel.org>; Sun,  6 Dec 2026 15:42:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DD6B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B647606A31F
+	for <linux-kselftest@vger.kernel.org>; Sun,  6 Dec 2026 15:43:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B647606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivVdfe5A
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a358881793so1383702f8f.0
-        for <linux-kselftest@vger.kernel.org>; Sun, 06 Dec 2026 07:42:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=Q6gzEyCf
+Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b439e37813so1646530a91.3
+        for <linux-kselftest@vger.kernel.org>; Sun, 06 Dec 2026 07:43:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796571776; x=1797176576; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RHLhyR5OZidlIgARCSrDzATiZilOfOMYr1bFaODhGwY=;
-        b=ivVdfe5AQtbYSGUbBvPSSq/KxwCmlrjaxqKoS4WPA6K+9Vat8+PEwSo3OLDuUtzl1s
-         3IsKxlXFR3otIPdlynKtlA0as0PS9+FpUTBKJFnn8O4PIeX60dJg3zSLPJD94VDOCgyQ
-         2jpfOpQ2/9pJgogQwTvhba6I4WLVZNiocOfY328+pU2vNH918I4ib3O5IUBF4oMi/hi6
-         P07kQBhJm9etIU4JxvIeIulrbK5BgYfQjopT5D5xlTSCwjt7WJAp+a2qjxrx1mrlpJTA
-         mqR7EoEnsA4C9+AiYfxUSDGy1OjdHeyjqLixOaVcnOwxWc4zmN/SbwF9a2X3r5twDK8l
-         syaQ==
+        d=everpuredata.com; s=google; t=1796571818; x=1797176618; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jp+zDCUBgrxRzOVnzN0SLQYI68pEW0JFfkekHBZF/Ak=;
+        b=Q6gzEyCfqqVj9+zqmY2NzeGY7M2mP+r69kbKbP31atHzKo4i2oL0aaY48lCBjaKJ9D
+         eEIykRMEfCHx5T20SbK44EMCYJrhkIHNAl9Y2OaEQA+a8mmHockqbmBqQbDKDBptvjw8
+         hojTvvm/0f+US+ZzK7e9oVajEjvTupNErBvzuGWA2aHGKqrhddegqEaM/6tuIsmvNmR4
+         4bmdpMB4mElXqA2ntyxC/nJyatXkhoFAiI2K6q+uoNQ5gD7zAjKVNZIyB6hgo/jG4imf
+         nLJlluZZPYo8uXRP2BhdjJGovq77y6nf5bDyro+vLrJqR6GMhZQtoKZLFt2hXpFNT/NJ
+         6png==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796571776; x=1797176576;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796571818; x=1797176618;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RHLhyR5OZidlIgARCSrDzATiZilOfOMYr1bFaODhGwY=;
-        b=J/4oMmbY80NgR379F+4Tdka0baLKA9aFzQsFq9bSwXkAwN78VEfsD8jlRG3Ij+7SFH
-         lp1U98/EbEPlFcTZnFBeaJP1DW/RG5LkyE4JuCObGRQYKFtm8uD7hGeHXLJKsG8s4/xt
-         0MS6TqjSHQTzK3E6zwFq8bmNkqQnkZIpZr0YnYx+SOVrCVaCXrkMCTaGZ7de04ebIt0Z
-         pfFxJsJmKiuWKENbiMcGPuoIdzkekKVEosN2jGejAAWgaDCmuNRuDFeQk4JUCVy8lNm9
-         NFl0w5h6qMChT2e9Rj9XF731VjbzzlEcdR9der/mf3L8VTUSUDuE3Vi8GVpx5DnFdLQC
-         PnhA==
-X-Forwarded-Encrypted: i=1; AL+hErF8dw6auPIFYGGt2layz3rFFHzPNTwZrCFYsXrxBj5xgvSsFi5H3qHzrOTbffeB66Xg4feGrNCRO3xQfO8cWSs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEp77BdqgJFTmPpGA7wbnmYBSDF64RaXHzmtK6JHHl45jHu3+tY
-	40Peh+8uB47RMFY+4+tiq+KPEZclK6sLu0UfkSB+39OpEy9kVtroMdGr
-X-Gm-Gg: AZFdTZcF280oyGtVPV9Tbq/e4erICeRGAkIWhqB2Xzp0YEB2p2Imen3N6GoqkU1D1ZC
-	CukvJMCrHP5Ycul8aV2p5mXwfC7K3sw7ZbiiPGamowMZAf08cYwRTQkQF+vtbL5j8wXazlCMI80
-	tHo3fqgx2HgP94lA3tCyeT2Npkd++WkbYOwxGmuANPtOt/awEkRy5NKOAy7yD7NOPXjzvjq94kC
-	HKrSpbDQpkiymEEo/1+UmMXryScjn9FjmgSNfzaky5ov8l027m3jT0B5zsYbix4v22cYbw2TeAP
-	TZ9Cahgfi00GUR9ASTQrTIr+32X10tkMVvxGTn6XtiZRegDlMogsO9uT6b6bLJ+nT044fWqDqMJ
-	1kaRsJ0V4GKXdo2kAyOG7PzAJCe3H426EaNqUn/NAyk6cN9Yzhz0MVqh/rIcZOOm6Qzn3YM2k0X
-	rOc+KUs0gYRuqrE/00r1fC+BH1yUJN/7InbucRdEWd6BeffiBWK/hSuMU2nU+FFOu8HuvIZVr5v
-	7GimdtCVqlb/5NzdanPsxGomNo/iP3HMiI+g8hvQCLGPgej90mzZJOQWxvDnegqhDTmFmw/UeMo
-	cyvd3WTUipp6N9oSzc7GSbahh9gx3ItdCXa/dzu3yZhA7Em9JrhBNYOXZufsR+hzGAgUetzlnV3
-	FKRSjxAX6/xPP/2T89tgG
-X-Received: by 2002:a05:6000:18a4:b0:48f:bcbf:26fc with SMTP id ffacd0b85a97d-4d1ecced498mr15892358f8f.53.1796571775580;
-        Sun, 06 Dec 2026 07:42:55 -0800 (PST)
-Received: from ?IPV6:2a0d:e487:419d:c934:db1f:58a0:980:8f76? ([2a0d:e487:419d:c934:db1f:58a0:980:8f76])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e113sm18256768f8f.52.2026.12.06.07.42.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 07:42:55 -0800 (PST)
-Message-ID: <4af6f568-77b5-4c6d-9189-c20871bcaf58@gmail.com>
-Date: Sun, 6 Dec 2026 16:42:52 +0100
+        bh=jp+zDCUBgrxRzOVnzN0SLQYI68pEW0JFfkekHBZF/Ak=;
+        b=rOsmG35VZPTQ6rF93AYzxLiTNv+Zi4oZU348cNV1WYc5x88wyU1/9hmXYd2QrHye/8
+         TckWoKWOUVW4rU192zrgsQeMnvYYGklfHG8+d11CcTb7NpG6FGGU7Ci+E/CTHlX875am
+         IJ6rOjR+rhPHbuojDXajKIq/2c4OkF1JOyFYaQvBX+eqFlT+6qiG1mk03knROK7sP1uR
+         SJDB6wgPRINsBoso/h6H34iqcA9hwtK34++DRcFF2IanTzLLdXmiNNyFUJHNoL5eQfz/
+         uZTMlbODzLRrzMkZV7PRNTI37jKJr7kVZubao7jKpQ1DBtmk8HZzDDNLKj99Uu4RGi6s
+         BKqg==
+X-Forwarded-Encrypted: i=1; AL+hErF1w8nX17u1VP2HELHpFQNCkRzX26w4kydJR3rhyyM2DKu4nr2ilsuArNvQb9eLsD3UWMAHW+r2iKVPecrPINY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWn34E7tU7+2x1Oj5DESAQZ+MTocWoxyGgKw9uf8aVCrPishGH
+	n6KkU+HVNnuhZlqL5mtfEMQ16vEDbBgp/Gly9MGADh1GVwhuju0qGmdTGr5hS7j45WH/KNb+dHb
+	OR33kZTr5iopfszFD+YCRZFAX6slyOqFzjX6e
+X-Gm-Gg: AZFdTZe2VFmykd5iUQBCzdTg5Y+vMFvXkcMGOXvlNFzNSNOkbZTM17nH0A0SY44Vmhz
+	ThLOMjzkvyF66uCjWwVYmJICq07bVWZnnwYL5mkCXbDduPZVNBEtJHs+5YZBA55SiDowiEwS2Yg
+	XpaME33Nfk4VhX/OBtaHT/D9uJ5FNVZzH3Wp3Ro0nA4gmefNerXacqp4/czjeMrQSrQLCHIk2e4
+	mLZgVGsL/UeI9tUxzEVwOirxFuvLt4UKaNKN67w8UpEzQtWqBLjAkdz72iSAqzRiX2WZrXo4Eoy
+	IOoSZ6nCmbyPFQ2R9RW3T3v0pbviX6VojuKYeOeIYVqJ766S7UlVqL4EWYSl42Wtoqb26kEDZVS
+	PbML1sknbWDtBWSMmxcu5YY9Fzf2yCwyfeBjTQKY=
+X-Received: by 2002:a17:90b:4b86:b0:3ac:96a3:77d5 with SMTP id 98e67ed59e1d1-3b5e06392f9mr6622780a91.36.1796571817634;
+        Sun, 06 Dec 2026 07:43:37 -0800 (PST)
+Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.129])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b6166d6b8asm1607377a91.2.2026.12.06.07.43.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 07:43:37 -0800 (PST)
+X-Relaying-Domain: everpuredata.com
+Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
+	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id D9B2934067E;
+	Sun,  6 Dec 2026 07:43:35 -0800 (PST)
+From: Tim Menninger <tmenninger@everpuredata.com>
+To: netdev@vger.kernel.org
+Cc: dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Tim Menninger <tmenninger@everpuredata.com>
+Subject: [PATCH net] selftests: fib_nexthops: Reset rc before the no valid neighbor tests
+Date: Sun,  6 Dec 2026 15:43:25 +0000
+Message-ID: <20261206154325.791727-1-tmenninger@everpuredata.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -93,87 +105,38 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [libc-coord] [PATCH v9 04/14] futex: Introduce
- futex_get_robust_lists() and futex_sched_data::robust_lists
-To: libc-coord@lists.openwall.com, =?UTF-8?Q?Andr=C3=A9_Almeida?=
- <andrealmeid@igalia.com>, Ingo Molnar <mingo@redhat.com>,
- Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>,
- Davidlohr Bueso <dave@stgolabs.net>, Arnd Bergmann <arnd@arndb.de>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Waiman Long <longman@redhat.com>, Ryan Houdek <Sonicadvance1@gmail.com>,
- Florian Weimer <fweimer@redhat.com>, Thomas Gleixner <tglx@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-api@vger.kernel.org, kernel-dev@igalia.com
-References: <20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com>
- <20261204-tonyk-robust_futex-v9-4-743d68d488b5@igalia.com>
-Content-Language: en-US
-From: Gabriel Ravier <gabravier@gmail.com>
-In-Reply-To: <20261204-tonyk-robust_futex-v9-4-743d68d488b5@igalia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 12/4/26 5:15 PM, André Almeida wrote:
-> Add a new field robust_lists to struct futex_sched_data. This field stores
-> a pointer to an array of robust list head pointers, to support multi-lists
-> per task.
-> 
-> Create futex_get_robust_lists() to get the robust_lists pointer. If the
-> list is not yet allocated, try to allocate it. The caller is responsible
-> for checking if the allocation failed and if it's a NULL pointer.
-> Allocation is race free giving that this is a per-task data, allocated from
+The "Multipath selection with no valid neighbor" tests in
+ipv4_mpath_select() and ipv6_mpath_select() don't set rc themselves,
+so they report the result of the test before them. Reset rc first.
 
-given that :)
+Fixes: c7e95bbda822 ("selftests: net: Add test cases for nexthop groups with invalid neighbors")
+Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
+---
+ tools/testing/selftests/net/fib_nexthops.sh | 2 ++
+ 1 file changed, 2 insertions(+)
 
-> syscall context.
-> 
-> futex_sched_data::robust_lists has two reserved indexes:
-> `FUTEX_ROBUST_LIST2_NATIVE_IDX` to store the robust list head pointer for
-> the current syscall set_robust_list() and `FUTEX_ROBUST_LIST2_COMPAT_IDX`
-> for the compat entry point head pointer. Those elements will be used to
-> replace futex_sched_data::{robust_list, robust_list32}.
-> 
-> futex_sched_data::robust_lists will be freed in a following commit.
-> 
-> Signed-off-by: André Almeida <andrealmeid@igalia.com>
-> ---
->   include/linux/futex.h       |  1 +
->   include/linux/futex_types.h |  2 ++
->   kernel/futex/core.c         | 12 ++++++++++++
->   kernel/futex/futex.h        |  8 ++++++++
->   4 files changed, 23 insertions(+)
-> 
-> [...]
-> 
-> diff --git a/kernel/futex/core.c b/kernel/futex/core.c
-> index bcfa59168911..dc5b6379060e 100644
-> --- a/kernel/futex/core.c
-> +++ b/kernel/futex/core.c
-> @@ -1124,6 +1124,18 @@ static int handle_futex_death(u32 __user *uaddr, struct task_struct *curr,
->   	return 0;
->   }
->   
-> +uintptr_t *futex_get_robust_lists(void)
-> +{
-> +	uintptr_t *rl = current->futex.robust_lists;
-> +
-> +	if (!rl) {
-> +		rl = kcalloc(FUTEX_ROBUST_LIST2_MAX_IDX, sizeof(*rl), GFP_KERNEL);
-> +		current->futex.robust_lists = rl;
+diff --git a/tools/testing/selftests/net/fib_nexthops.sh b/tools/testing/selftests/net/fib_nexthops.sh
+index adbec51917eb..264ac202d188 100755
+--- a/tools/testing/selftests/net/fib_nexthops.sh
++++ b/tools/testing/selftests/net/fib_nexthops.sh
+@@ -814,6 +814,7 @@ ipv4_mpath_select()
+ 	done
+ 	log_test $rc 0 "Use valid neighbor during multipath selection"
+ 
++	rc=0
+ 	run_cmd "$IP neigh add 172.16.1.2 dev veth1 nud incomplete"
+ 	run_cmd "$IP neigh add 172.16.2.2 dev veth3 nud incomplete"
+ 	run_cmd "$IP route get 172.16.101.1"
+@@ -867,6 +868,7 @@ ipv6_mpath_select()
+ 	done
+ 	log_test $rc 0 "Use valid neighbor during multipath selection"
+ 
++	rc=0
+ 	run_cmd "$IP neigh add 2001:db8:91::2 dev veth1 nud incomplete"
+ 	run_cmd "$IP neigh add 2001:db8:92::2 dev veth3 nud incomplete"
+ 	run_cmd "$IP route get 2001:db8:101::1"
+-- 
+2.53.0
 
-Weak-ordering architectures like AArch64 or POWER (from another CPU's 
-get_robust_list, starting on patch 6) can see this pointer before the 
-zeroing stores, so thus can leak the stale heap contents (from before 
-kcalloc's stores) straight to userspace.
-
-
-> +	}
-> +
-> +	return rl;
-> +}
-> +
->   /*
->    * Fetch a robust-list pointer. Bit 0 signals PI futexes:
->    */
-> 
-> [...]
