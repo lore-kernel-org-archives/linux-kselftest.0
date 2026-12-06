@@ -1,49 +1,116 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796533806;
-	b=2U/ej0IPv2kH6y5A6HKsiN0WrxQ6hUDKCdf1mLetGClYc29njSjrnln0A3K9woFv64h8
-	 oNANanOUeYO1oVl5NwdDoHCZeEm0EfIbDNyIKz4FAB5WdXbJO+6igGYJ7Pdazt8A0czuW
-	 LobXu4F9nFs9rnHjQ6qJt2R4hWHR8KWJBbGgfc9SYlfA8VAf4TfqFXFYvvlsganhOtkHq
-	 rLJnbVYw0AqZXS3YKmB0QYIA4tqikaYEPomXBTtvLKPoXDcUiS/IYO/SbrmFj/mzBkMuW
-	 BeKPCh1+ckpG8zQ/s5E0K0hThBfJpm6iA2fBWJUpe9enO35qFQFAZpCW6gYImUvFR9w==
+	t=1796534496;
+	b=HSQTiX5sLx8QWQxNLuE/6TcGTjFDZsPbz3Spy9nog8juF6WQeLjhQ6RM2wRqoa4+PRXN
+	 0iAtueRJxS17qncRo+9PPIGqCtkxP1oIdfhYG7C566O2IUcLm9ZwEiPxN6XSp7E3ms9rI
+	 rwDDTsH5+NuHDoC6YiaoIuTxIHxRTWptVjiIYvhl8vKGlYhs1Tvi1EeL72j47BDOrAyKU
+	 dSb6d2b7vykxvbbq1McgXDkYLgRKlSgnWMx9Gh+zeZaPI9FnUeitzBq+JxjHl99d8PiVI
+	 8lDfyb3z9XSjLEpFa0Vj6jGZtcFJEDpSF4byGb6e4SEQJiUmpN3kqw3tTj52woLoMxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796533806;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=5GIEU4CgdGDiownzh2eL1XYklcEkIfy7KYEEJnXoHrE=;
-	b=kOqF/LnU1is+YjwmtoN5OfVZDrBkWsEBaO+aHS9rNqkeO+mrJNmaZxxoWzp0PNOT6Av9
-	 N6Ix7CAr4RuAqXjw9R67Nu+ULfxQvEEHR8A33ZCbgiSk5NpntRE2v+Tf8Ny5VMbPwAR+q
-	 yzg9jwI3MGj++3+hvM6CqAvt9TE/rtfxbtc9RrFWvoY0fKUZyuGwUaVmVN6eOz02+LOfT
-	 iEB1/9jnmLgDCvVbT43nn3z9APrqmJC4wTip3aKQszrCa0cg9dFWB2zBMa4fG3gmKAcmV
-	 0knsf6mwDglV+wy6S8tHjP7ufYxbQDYOqlGKo+7xyf8v9eCG5whjD0j75mqjxmRnHkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796534496;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TKQ+3O5nhRwOaZSAmZF5TyfPL7SdwCiKP8VqLIgAj04=;
+	b=qWJkRKbvU3nJabV0rQ+i2EzSUju5y+wXGAqqCJxXcUQrWKbINgR6xiZs3hEnTR3kTInM
+	 df8w/oIkEW8VX3oJBe5ZjXj4KTcju1PCOmIXeyu4RF/5CpVpD4WDhf7Ud82fxgJU+uWGH
+	 sk+RUhZd802dHB8zl6Ju6DEE5Qzcm7KaI1+3oyrSgGmKIynzRXnIgH10Hbzi2i3//anUP
+	 PUiU9UF3TXskwbga36IDiIpmyda9lhYVFJMPNrjik/mocnfqXNxR5mOUSGjUsdSVVYelT
+	 HjXZI6rJyaDF1vDHzeoPs/8q7biM9NOkk3RICIrJ+AjMFTiwy2HiuF/YGvzmIvwwn5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SDIc6y/4";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoccqCN5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 511F6606A31F;
-	Sun,  6 Dec 2026 05:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2AA8A606A31F;
+	Sun,  6 Dec 2026 05:21:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDIc6y/4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27A0A1F0092B;
-	Sun,  6 Dec 2026 05:10:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoccqCN5
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 31D3B1F0092B;
+	Sun,  6 Dec 2026 05:21:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796533806;
-	bh=5GIEU4CgdGDiownzh2eL1XYklcEkIfy7KYEEJnXoHrE=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=SDIc6y/4cRKlttsGkyMTHeTRhd1g4Hl1pMgHzvIP5WN+FB/M/o6XUC+t32kPcK0GE
-	 y+zykUfDIPs/7E6+TDuJDqHzRC6BY2s7iCBunihEPWq/rASVQI60psqmPcR6P1v9+Z
-	 KPWNA7T4tIOJQ6LdjYk0xZUuD5mTub7vyIhUKnyuxk3fRm22ONg2SLuOgdH9hFo5GT
-	 pG48ViCfA0lkYS6UBHEJDVzDOyVMoKKvYfTrc05czBHLTnb4va2646V0cgQRUKsEBo
-	 738D+cyhQK4RY6Y5Cke7PoDqDWiHTS9RwJBD12bHQh8XcVwMrVMVTW76JnEGHhPekY
-	 qB4zqlkQhCJcQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB243808236;
-	Sun,  6 Dec 2026 05:10:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796534495;
+	bh=TKQ+3O5nhRwOaZSAmZF5TyfPL7SdwCiKP8VqLIgAj04=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LoccqCN5pzK4tir7n72B5EXBUjW4P/UZ5+LrV5pG+GN9cBMdOHJBtwzuuJxqiMG7d
+	 oCxIk+Yizv6iuKJ93Pd1YaUaiVk0PoJA+rZ6r2664v/XuKFVyiclSGm0zpUSG3GgiF
+	 rUTCbFmDmzoTwky9rQMN3rgHQfNXIqq9Byn3TXcTggGgjBF8tGVBDwBheeJQGehltN
+	 RnHlJsQfdknZhKhUpqVEY5zLq2VyhtEmSgYyIV+uPUPjIpwX9hDaYFX8sqVHacKiZp
+	 Oz6zzQIh40DIBu+9BMUyVbCvnbF/OwR6IZXXn2T0On5ySHYW4AbMsc2nZQ/06puinO
+	 a9destGk0bz9Q==
+Date: Sun, 6 Dec 2026 07:21:32 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the
+ userspace API manual
+Message-ID: <axTw3CVt2evqesZ4@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <20261205032633.1702772-28-jarkko@kernel.org>
+ <axTqOcDc2MuGtrGa@kernel.org>
+ <axTtYKYBL50Ppboc@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -53,43 +120,52 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] selftests: net: nl_genl_mcast: unload drop_monitor if
- already loaded
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179653380490.2489738.4231917693111839492.git-patchwork-notify@kernel.org>
-Date: Sun, 06 Dec 2026 05:10:04 +0000
-References: <20261202-net-genetlink-sft-skip-v1-1-87cb0f64d522@kernel.org>
-In-Reply-To: <20261202-net-genetlink-sft-skip-v1-1-87cb0f64d522@kernel.org>
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, shuah@kernel.org,
- anilkaushikwireless@gmail.com, nicolas.dichtel@6wind.com,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axTtYKYBL50Ppboc@kernel.org>
 
-Hello:
-
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Wed, 02 Dec 2026 16:41:24 +0100 you wrote:
-> The bind_before_family subtest is skipped when the NET_DM family is
-> already registered.
+On Sun, Dec 06, 2026 at 07:06:44AM +0200, Jarkko Sakkinen wrote:
+> On Sun, Dec 06, 2026 at 06:53:17AM +0200, Jarkko Sakkinen wrote:
+> > On Sat, Dec 05, 2026 at 05:26:32AM +0200, Jarkko Sakkinen wrote:
+> > > Add a page that pulls in existing kernel-doc and link it from the
+> > > userspace API index.
+> > > 
+> > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> > 
+> > Documentation has been extensively refined:
+> > 
+> > https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/plain/Documentation/userspace-api/runfd.rst?h=runfd
+> > 
+> > It contains a lot of datasheet type of tabular information and lists for
+> > checking up things, and is actually a useful guide now to navigate all
+> > of this.
+> > 
+> > The kdoc inclusions from other subsystems than runfd have been removed
+> > as a result. Also associated kdocs have been rewritten in the style
+> > and conventions of the respective subsystems.
+> > 
+> > The supplemental documentation I added fully supplements it (and more),
+> > and kdoc-inclusions are only used for runfd API.
+> > 
+> > I made these changes because documentation was not in par with the
+> > implementation anymore, and any interleaving between subsystem
+> > changes should be wiped away as spotted.
+> > 
+> > The documentation contains detailed information of all phases of the
+> > container life-cycle and various constraints affecting them.
+> > There's also code examples.
 > 
-> On the netdev CI, this happens each time nl_genl_mcast.py is executed
-> from the same VM after drop_monitor_tests.sh, which loads the
-> drop_monitor module via dwdump, and does not unload it.
+> I chose datasheet/spec style format because it is a checkup list for the
+> patch set. Something is probably wrong if there is a mismatch between
+> the written assumptions and implementation, and this parity must be
+> reached and retained.
 > 
-> [...]
+> Anything written to rst applies only to the version at the Git branch,
+> at most (as I need to actually check that), and future versions of the
+> patch set (as a precondition).
 
-Here is the summary with links:
-  - [net] selftests: net: nl_genl_mcast: unload drop_monitor if already loaded
-    https://git.kernel.org/netdev/net-next/c/76c4fde24582
+Verification is totally doable manually as there is not whole a lot code
+to begin with. I think this can be considered as an objective security
+advantage, if the implementation is transparent like this.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Br, Jarkko
