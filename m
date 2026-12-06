@@ -1,88 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796524439;
-	b=FOJH3cnisouONvD5pf2r76ZCd3WsW/LR03YM7CGvqpiic+mCZQl2bigbbyBV+yEehXB8
-	 0CB5DfpaRZdpd9eNMZh98UkcDihmp55shd4fMGScN1/h2JQhQa4F8S8k+TyGbeG2iVSYS
-	 ux4yvKiNvk8PJGOjEH60Vd9V+v4HIdKvoPkWO00UClX7oyqxE5YuwWTkzQEUn3izfbz3l
-	 IXpgLiKhowb7pYWtmevGASfLj6CwpDsxbsRPD7HFQ8/KhVKgKX5Ms9cuF+ivjn4eSCQWY
-	 xiXyr+2desFUUFa77x27vuUAGgjMOHtwTt/fDEicgrGh2bJVzEHlsehIukqG6hBpwzw==
+	t=1796525619;
+	b=dXJLncBCBrctwfQKzlSE6yji3t8vTflMdEUrfDPiJ/B6MDvX3CILMdynUIsRmQDZZzsv
+	 H2jeY1+JeNYuCk3jrE59nWU7xEtIL+Z2zqK5f0gAjoa8fpzM/HNeoZvkqrJqTGtzLauCQ
+	 C7GCZwWZAs++GDg4xCXMmHTXj/luK8G7Rd0hvzH43tcn6Nxvk1f3wuj1Und7f57+PZRc4
+	 k7pSfhxP0wyMdaAPRUr6tAZUFgZ6CVbfrS+F9hiosUDVe8jWjQkMNxmFMibh6QgUSoaMn
+	 hLdyzf65LdjX6idYQ8+76FvTYSOw6KkOY0UnOwH20k9pCOQwjqU7HfuUzoP2c3/csUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796524439;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=NCE+/XWtTO8EVCV3fDXPza1033AruO0VXO7TjPRjWpA=;
-	b=tqKRAhC2yyUay+OPEvT1F1GCIPW8nk2qyjIPJM/bX8Hp6K4yWMa7/V+fyydleTCCIMll
-	 ig71oOgETNCaRpLVrGLSvLx+t0RBUJC9iQQRqWPnHKpPDMibTflBW83vdKY+LD3ErH24q
-	 z8uyQswlRBIIodLJnEA2bA2SAj0OdppIkRSuKa2FbG7WjQLxwYJ7jbQXJZjZDo7JwMnYM
-	 YVxHRb1d1/RssKofeUhb2Z4QK6eGdv3DjLH3w1vq9zslu8GqAPbIsIT2ZNYgGi87rvGrH
-	 zR9f/gNL9H7D5aNRQa7f+N8YHQ8Kxfvj4v6VeGt5D+LFm0Y1IO4FvpmzKrrTTntuXgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796525619;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=EU2EBKiEOwXK8VFZceq16DeAPho+TUAK4x5qkAPO7/s=;
+	b=rVGeJZO92Wl3dIciDVsYYNRtoG8uElqtscYFBnYELAAjwT0tuU8xxI5S6F+1t8Lgsl/r
+	 XAnS5MHBb9qz2vJuHM2Cbka5mW7zXmx8z+rIAufYToww/e0CNLcS6vwxVS77QaZulAzq6
+	 ALZTyCkak44CwWRw1FKdL95Ohl/MDHrX9KwTGmLdWw6M+4hdLlaSd3/GxY5/5NOJ9Gx62
+	 Xjd1emrnxvX1NkvmIgqG+RfGan366/pO/ttEF9r7Ahl/OSbW7cXoZIR456VR9PzPShzLv
+	 22EyFCtX9P3X9KjcYiyTOTXHLjJ29BSD+3yqy2WYfnvpMk6nGjDLhTj3gaVBrazUGJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KkjSealY;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofXcqP+r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3842B606A31F
-	for <linux-kselftest@vger.kernel.org>; Sun,  6 Dec 2026 02:33:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3842B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474E5606A321;
+	Sun,  6 Dec 2026 02:53:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KkjSealY
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f0b8a221acso3657305ad.2
-        for <linux-kselftest@vger.kernel.org>; Sat, 05 Dec 2026 18:33:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796524438; x=1797129238; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=NCE+/XWtTO8EVCV3fDXPza1033AruO0VXO7TjPRjWpA=;
-        b=KkjSealYWDaoB2CoprvbssNpWTgiHapaaK3t2gjatUZl7ottAW9APA2Wku+IIID/Tp
-         nzYqifhz3ScOZsbTwKXXSANsJ9jMkfjmctVi+Pf5sUdDHPaW9/M0/dL+HYTl6SJly2u9
-         kmrd8ZGvH04qrDsN+ZcLiYMiQOKAjhl3maLgryPhmLQN5qBqb85CXz3CWloxZIVNMpmK
-         J7pen7At6wMzICoi7LL+yxJv10qx8i1DddAc6fBfOmYNxPmqfdWZttDL8q9IFphGtbXr
-         +BqtEFsAps33rECr2zlsznp4zdhTSEw2VuACHzV/p1gOQgJqSRJrttu7TvMwedLMybWG
-         T81A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796524438; x=1797129238;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=NCE+/XWtTO8EVCV3fDXPza1033AruO0VXO7TjPRjWpA=;
-        b=JQGDCv41GSLe7ppu9KDwzKB0A6DhqDJYANDVE2noYqSHY11INiapftSaw8F582C7TC
-         +mttU0uAbF68l6Fknlp28YqRGrWnaTKBxuQf6BDlNqWgCDdn6dcjHcg1rbGidekTQl/W
-         syW94SQtJPl64SJaTeBjz4ahfWKBzl/gOTV8RA+SubI9PHhZVPw9SwrEZzFxl6ox1nEk
-         uMbvJAwgt9aH6SfZqW1TUI5K/VPx//AMrL0lrDqpMxUAXDbImN/v7erIS3m+JC5LNKvZ
-         aIh7JnQpLmWx5sVSIvFaRYcZ0wa3BtxVxAOVpXJTqYl9HG4MeQ018YjO1s88kakj092W
-         k0mw==
-X-Forwarded-Encrypted: i=1; AL+hErGu6QijmMDIQZqIjEi6eYoaH1K5mbWo+nBkxOjfTX/ozXHnMMwPXBvDye5inxGVt3wYlqObJWCzXrx6MLX+rH4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEFV/DIDmOtD7g3mu5h0BuARnfbDt9o3h6l9wu16x/3isqxsuNK
-	ipa5u14tigBTdjE+PoFFKhcrqU71gFzsM6j9l3sTvfZoGT2VgyhgrPYH
-X-Gm-Gg: AZFdTZcQvMKHDgGngpvr4F/8v2jpIHSG9dSm282VtACsg9RSPKPDpraGwyOIsQFZnt0
-	wmz42yy92jzLMZOmArvcfYbuKcSlitXkQOf16PntZQAvTNrH/O3nULy5J7EcJwjc37fE0uTRq8g
-	hDeyLJsXgMpY06TEIomLIoFr3/THOIiwScP47EcNRtOmoVubSeqtyAP5SzPbKh1111/cepwTeUN
-	vDBrVHx51AwJ1AxNVRbNZZqeQ2pGWwKp6L5GHjfb4Y3q8hdxrn/V0PlHsgs50d0z2l0Dyc8aaQN
-	FcOOTqj9xQyWjmednN7W2jDWb2hjsNP7kwwMJY44IMeG6UJDUisYZhlSn/q5POOczbQAQtj47Gi
-	RV05yZJK/MD7Wdhl9mYVQRw1VvkrNc8M2tlXlJm95Q7iTzEvM561bmugAr4fOSf14D4x45/wctT
-	emCOO0TIXBGeIVlXzxv7KSM25q3dDePhcaDHDJqTtvKR8f3KrQjeBDMaBOiU66mlzS8xTR5OFDY
-	uvMFSt6Eng2qyEupqQkx+7t/5Qo7qQJ4YnwAIq1ELj4pGzCo68+SQmmcIETLcN+Efvo6LfOV4Xw
-	R91aWDqxja8cUuIpzAIQVOacRnoDibxuUdip
-X-Received: by 2002:a17:90b:3912:b0:3b0:9a3e:bf8b with SMTP id 98e67ed59e1d1-3b6124291cbmr6395687a91.6.1796524438494;
-        Sat, 05 Dec 2026 18:33:58 -0800 (PST)
-Received: from [192.168.20.112] ([2400:4050:d860:9700:75bf:9e2e:8ac9:3001])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e0f450923dsm285978b3a.51.2026.12.05.18.33.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 18:33:57 -0800 (PST)
-From: Masaharu Noguchi <nogunix@gmail.com>
-Date: Sun, 06 Dec 2026 11:33:51 +0900
-Subject: [PATCH v2] lib/tests: extend KUnit test for bitops with bitrev
- APIs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ofXcqP+r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11BA21F00A07;
+	Sun,  6 Dec 2026 02:53:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796525618;
+	bh=EU2EBKiEOwXK8VFZceq16DeAPho+TUAK4x5qkAPO7/s=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ofXcqP+rNHA5rQ7me1kxE4pgWjkRj+Evf9yGNYdu5EiuJD1Ts9JF6PvQTusiCTZR9
+	 lTY/8obAZIpts47yKrcbooR7GTaJIyJPs64x+SQF0oO7MonLKciBPGaxCzxLq9XWHl
+	 Sc6Az5k1XbB6b4BaSOd64TTFnAoMVEBpGicshwtXPhEDJZy5vntPMctjfLiZNKB2y6
+	 Y5ouSVYXAuzpJd4/MBy7tmW9UEbBkhWqdeFUXN8GTN3MiXBEzn8Er4bCUywLOcYgw9
+	 sVw7xcEsMcA9OgKN0WUpqDhasUguvKCg2eALv9oqiTS4rpUH1COEerPctacEnMQ48w
+	 uosiL/kU+KXlQ==
+Subject: Re: [PATCH net-next] selftests: net: tcp_ao: test listen socket RST
+ to a v4-mapped peer
+From: netdev-bot+sashiko@kernel.org
+To: dennylin0707@gmail.com
+Cc: edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ davem@davemloft.net, willemb@google.com, horms@kernel.org, shuah@kernel.org,
+ 0x7f454c46@gmail.com, dsahern@kernel.org, rastislav.szabo@isovalent.com,
+ netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+Date: Sun, 06 Dec 2026 02:53:37 +0000
+Message-ID: <179652561759.3148.5987827821452714745@kernel.org>
+In-Reply-To: <20261205022210.49972-1-dennylin0707@gmail.com>
+References: <20261205022210.49972-1-dennylin0707@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -92,307 +64,166 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-bitrev-kunit-v2-1-9d5f63c52774@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XMSw7CIBAA0KuQWYOBif3IynuYLqCdthMtNYBE0
- /Tuxu7dvsXbIFFkSmDFBpEKJ14DWIFSQD+7MJHiAawA1Fgb1JXynCMVdX8Fzko7V6FraGg9ghT
- wjDTy++hunRQwc8pr/Bx7MT/9ExWjjBpb3xisL4b0+Totjh+nfl2g2/f9C4/MFMGoAAAA
-X-Change-ID: 20261205-bitrev-kunit-0aa52a7ed8b2
-To: Andrew Morton <akpm@linux-foundation.org>, 
- Yury Norov <yury.norov@gmail.com>, 
- Rasmus Villemoes <linux@rasmusvillemoes.dk>
-Cc: Yury Norov <ynorov@nvidia.com>, kunit-dev@googlegroups.com, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Masaharu Noguchi <nogunix@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796524436; l=7951;
- i=nogunix@gmail.com; s=20261202; h=from:subject:message-id;
- bh=yvwRY22lHSsm3JQqH1OmwwcSvgcmjuScTfhSu8vtSBw=;
- b=OoSYR1fUzxI/x9LGJ9dK3EQUlxdRTDRci1VSVdg1RdL5ZYuWCqWS+tJmhWWvZKdneYtq23qup
- j94RTPXyPh5CzVsTPq60QT+gaCy5itS85SOtbOmIy4ksAHSCOZxhhrj
-X-Developer-Key: i=nogunix@gmail.com; a=ed25519;
- pk=NgtNsZ+zeVmdqlocewi1nv2/pD3VYxk5S++pnPHKDf8=
 
-Extend the bitops KUnit test suite (lib/tests/bitops_kunit.c) to cover
-the bit reversal APIs in include/linux/bitrev.h, and have BITOPS_KUNIT
-select BITREVERSE:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
- - bitrev8() (exhaustive over all 256 u8 values plus involution check)
- - bitrev16(), bitrev32(), and bitrev8x4() (boundary patterns,
-   involution checks, and single-bit / inverted single-bit sweeps)
- - compile-time constant evaluation via BUILD_BUG_ON() and runtime
-   verification of constant expressions
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Runtime tests use OPTIMIZER_HIDE_VAR() to ensure the runtime
-architecture/generic table implementation is exercised rather than
-folded into the compile-time constant path.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Tested under ARCH=um with:
-  ./tools/testing/kunit/kunit.py run \
-    --kconfig_add CONFIG_BITOPS_KUNIT=y 'bitops'
+- [Medium] The only client-side check in test_client_listen_rst()
+  (tools/testing/selftests/net/tcp_ao/rst.c) can never fail.
+- [Low] The file-level header comment of
+  tools/testing/selftests/net/tcp_ao/rst.c says the test covers two…
 
-Sample KUnit output:
+--
 
-    [PASSED] test_bitrev8
-    [PASSED] test_bitrev16
-    [PASSED] test_bitrev32
-    [PASSED] test_bitrev8x4
-    [PASSED] test_bitrev_const
-    ===================== [PASSED] bitops ======================
-    Testing complete. Ran 39 tests: passed: 39
+selftests: net: tcp_ao: test listen socket RST to a v4-mapped peer
 
-Also verified W=1 compilation of lib/tests/bitops_kunit.o with no
-warnings.
+This adds a case to the tcp_ao rst selftest. A dual-stack listen socket
+must reply with an AO-signed RST to an IPv4 peer whose key was added with
+a v4-mapped address. The patch also makes __test_listen_socket() take the
+family from the address, and lets test_cmp_getsockopt_setsockopt()
+compare v4-mapped key addresses.
 
-Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
----
-Note: An LLM (Gemini) was used to help draft the initial test cases and
-commit message; all changes were reviewed, verified, and signed off by 
-the submitter.
----
-Changes in v2:
-- Merge the bitrev tests into lib/tests/bitops_kunit.c and have
-  BITOPS_KUNIT select BITREVERSE instead of adding a separate
-  bitrev_kunit.c module (suggested by Yury Norov).
-- Link to v1: https://lore.kernel.org/r/20261205-bitrev-kunit-v1-1-f8b712691e04@gmail.com
----
- lib/Kconfig.debug        |   1 +
- lib/tests/bitops_kunit.c | 189 +++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 190 insertions(+)
+Link: https://lore.kernel.org/all/CAL4WiiovxhEi8G4W9F7faF9COPTaUcjo_1VF2ObJpbUB0i1ibw@mail.gmail.com/
 
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 2d22638ec13a..d9888fb8852c 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -2726,6 +2726,7 @@ config TEST_SYSCTL
- config BITOPS_KUNIT
- 	tristate "KUnit test for bitops" if !KUNIT_ALL_TESTS
- 	depends on KUNIT
-+	select BITREVERSE
- 	default KUNIT_ALL_TESTS
- 	help
- 	  This option enables the KUnit test for the bitops library
-diff --git a/lib/tests/bitops_kunit.c b/lib/tests/bitops_kunit.c
-index 7fd9d697f131..95cdbb1575da 100644
---- a/lib/tests/bitops_kunit.c
-+++ b/lib/tests/bitops_kunit.c
-@@ -5,6 +5,9 @@
-  */
- 
- #include <linux/bitops.h>
-+#include <linux/bitrev.h>
-+#include <linux/build_bug.h>
-+#include <linux/limits.h>
- #include <linux/module.h>
- #include <kunit/test.h>
- 
-@@ -179,6 +182,187 @@ static void test_get_count_order_long(struct kunit *test)
- }
- #endif
- 
-+static u32 reference_bitrev(u32 val, unsigned int bits)
-+{
-+	u32 res = 0;
-+	unsigned int i;
-+
-+	for (i = 0; i < bits; i++) {
-+		res = (res << 1) | (val & 1U);
-+		val >>= 1;
-+	}
-+
-+	return res;
-+}
-+
-+static void test_bitrev8(struct kunit *test)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i <= U8_MAX; i++) {
-+		u8 val = i;
-+		u8 rev;
-+
-+		OPTIMIZER_HIDE_VAR(val);
-+		rev = bitrev8(val);
-+		KUNIT_EXPECT_EQ(test, rev, (u8)reference_bitrev(i, 8));
-+
-+		OPTIMIZER_HIDE_VAR(rev);
-+		KUNIT_EXPECT_EQ(test, bitrev8(rev), (u8)i);
-+	}
-+}
-+
-+static void test_bitrev16(struct kunit *test)
-+{
-+	static const struct {
-+		u16 val;
-+		u16 expected;
-+	} cases[] = {
-+		{ 0x0000, 0x0000 },
-+		{ 0x0001, 0x8000 },
-+		{ 0x8000, 0x0001 },
-+		{ 0x00ff, 0xff00 },
-+		{ 0xff00, 0x00ff },
-+		{ 0x5555, 0xaaaa },
-+		{ 0xaaaa, 0x5555 },
-+		{ 0x0f0f, 0xf0f0 },
-+		{ 0x1234, 0x2c48 },
-+		{ U16_MAX, U16_MAX },
-+	};
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
-+		u16 val = cases[i].val;
-+		u16 rev;
-+
-+		OPTIMIZER_HIDE_VAR(val);
-+		rev = bitrev16(val);
-+		KUNIT_EXPECT_EQ(test, rev, cases[i].expected);
-+
-+		OPTIMIZER_HIDE_VAR(rev);
-+		KUNIT_EXPECT_EQ(test, bitrev16(rev), cases[i].val);
-+	}
-+
-+	for (i = 0; i < 16; i++) {
-+		u16 single = BIT(i);
-+		u16 expected = BIT(15 - i);
-+		u16 inverted = ~single;
-+
-+		OPTIMIZER_HIDE_VAR(single);
-+		OPTIMIZER_HIDE_VAR(inverted);
-+		KUNIT_EXPECT_EQ(test, bitrev16(single), expected);
-+		KUNIT_EXPECT_EQ(test, bitrev16(inverted), (u16)~expected);
-+	}
-+}
-+
-+static void test_bitrev32(struct kunit *test)
-+{
-+	static const struct {
-+		u32 val;
-+		u32 expected;
-+	} cases[] = {
-+		{ 0x00000000U, 0x00000000U },
-+		{ 0x00000001U, 0x80000000U },
-+		{ 0x80000000U, 0x00000001U },
-+		{ 0x0000ffffU, 0xffff0000U },
-+		{ 0xffff0000U, 0x0000ffffU },
-+		{ 0x55555555U, 0xaaaaaaaaU },
-+		{ 0xaaaaaaaaU, 0x55555555U },
-+		{ 0x12345678U, 0x1e6a2c48U },
-+		{ U32_MAX, U32_MAX },
-+	};
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
-+		u32 val = cases[i].val;
-+		u32 rev;
-+
-+		OPTIMIZER_HIDE_VAR(val);
-+		rev = bitrev32(val);
-+		KUNIT_EXPECT_EQ(test, rev, cases[i].expected);
-+
-+		OPTIMIZER_HIDE_VAR(rev);
-+		KUNIT_EXPECT_EQ(test, bitrev32(rev), cases[i].val);
-+	}
-+
-+	for (i = 0; i < 32; i++) {
-+		u32 single = BIT(i);
-+		u32 expected = BIT(31 - i);
-+		u32 inverted = ~single;
-+
-+		OPTIMIZER_HIDE_VAR(single);
-+		OPTIMIZER_HIDE_VAR(inverted);
-+		KUNIT_EXPECT_EQ(test, bitrev32(single), expected);
-+		KUNIT_EXPECT_EQ(test, bitrev32(inverted), ~expected);
-+	}
-+}
-+
-+static void test_bitrev8x4(struct kunit *test)
-+{
-+	static const struct {
-+		u32 val;
-+		u32 expected;
-+	} cases[] = {
-+		{ 0x00000000U, 0x00000000U },
-+		{ 0x01020408U, 0x80402010U },
-+		{ 0x80402010U, 0x01020408U },
-+		{ 0x55555555U, 0xaaaaaaaaU },
-+		{ 0xaaaaaaaaU, 0x55555555U },
-+		{ 0x0f0f0f0fU, 0xf0f0f0f0U },
-+		{ 0x12345678U, 0x482c6a1eU },
-+		{ U32_MAX, U32_MAX },
-+	};
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
-+		u32 val = cases[i].val;
-+		u32 rev;
-+
-+		OPTIMIZER_HIDE_VAR(val);
-+		rev = bitrev8x4(val);
-+		KUNIT_EXPECT_EQ(test, rev, cases[i].expected);
-+
-+		OPTIMIZER_HIDE_VAR(rev);
-+		KUNIT_EXPECT_EQ(test, bitrev8x4(rev), cases[i].val);
-+	}
-+
-+	for (i = 0; i < 32; i++) {
-+		unsigned int byte_shift = (i / 8) * 8;
-+		unsigned int bit_in_byte = i % 8;
-+		u32 single = BIT(i);
-+		u32 expected = BIT(byte_shift + (7 - bit_in_byte));
-+
-+		OPTIMIZER_HIDE_VAR(single);
-+		KUNIT_EXPECT_EQ(test, bitrev8x4(single), expected);
-+	}
-+}
-+
-+static void test_bitrev_const(struct kunit *test)
-+{
-+	BUILD_BUG_ON(bitrev8(0x00) != 0x00);
-+	BUILD_BUG_ON(bitrev8(0x01) != 0x80);
-+	BUILD_BUG_ON(bitrev8(0xa5) != 0xa5);
-+	BUILD_BUG_ON(bitrev8(0x12) != 0x48);
-+	BUILD_BUG_ON(bitrev8(0xff) != 0xff);
-+
-+	BUILD_BUG_ON(bitrev16(0x0000) != 0x0000);
-+	BUILD_BUG_ON(bitrev16(0x1234) != 0x2c48);
-+	BUILD_BUG_ON(bitrev16(0xffff) != 0xffff);
-+
-+	BUILD_BUG_ON(bitrev32(0x00000000U) != 0x00000000U);
-+	BUILD_BUG_ON(bitrev32(0x12345678U) != 0x1e6a2c48U);
-+	BUILD_BUG_ON(bitrev32(0xffffffffU) != 0xffffffffU);
-+
-+	BUILD_BUG_ON(bitrev8x4(0x00000000U) != 0x00000000U);
-+	BUILD_BUG_ON(bitrev8x4(0x12345678U) != 0x482c6a1eU);
-+	BUILD_BUG_ON(bitrev8x4(0xffffffffU) != 0xffffffffU);
-+
-+	KUNIT_EXPECT_EQ(test, bitrev8(0x12), (u8)0x48);
-+	KUNIT_EXPECT_EQ(test, bitrev16(0x1234), (u16)0x2c48);
-+	KUNIT_EXPECT_EQ(test, bitrev32(0x12345678U), 0x1e6a2c48U);
-+	KUNIT_EXPECT_EQ(test, bitrev8x4(0x12345678U), 0x482c6a1eU);
-+}
-+
- static struct kunit_case bitops_test_cases[] = {
- 	KUNIT_CASE_PARAM(test_set_bit_clear_bit, bitops_gen_params),
- 	KUNIT_CASE_PARAM(test_change_bit, bitops_gen_params),
-@@ -188,6 +372,11 @@ static struct kunit_case bitops_test_cases[] = {
- #ifdef CONFIG_64BIT
- 	KUNIT_CASE_PARAM(test_get_count_order_long, order_long_gen_params),
- #endif
-+	KUNIT_CASE(test_bitrev8),
-+	KUNIT_CASE(test_bitrev16),
-+	KUNIT_CASE(test_bitrev32),
-+	KUNIT_CASE(test_bitrev8x4),
-+	KUNIT_CASE(test_bitrev_const),
- 	{},
- };
- 
+> diff --git a/tools/testing/selftests/net/tcp_ao/rst.c b/tools/testing/selftests/net/tcp_ao/rst.c
+> index 883cddf377cff..ce9d24ac6437b 100644
+> --- a/tools/testing/selftests/net/tcp_ao/rst.c
+> +++ b/tools/testing/selftests/net/tcp_ao/rst.c
+> @@ -170,6 +170,74 @@ static void test_server_passive_rst(unsigned int port)
 
----
-base-commit: 0810bd27d7bbccb4f579f1fbb1afc98687c4c7c3
-change-id: 20261205-bitrev-kunit-0aa52a7ed8b2
+[ ... ]
 
-Best regards,
+> +static void test_server_listen_rst(unsigned int port)
+> +{
+> +	uint64_t before_cnt, after_cnt;
+> +	int sk, lsk;
+
+[ ... ]
+
+> +	sk = accept(lsk, NULL, NULL);
+> +	if (sk < 0)
+> +		test_error("accept()");
+> +
+> +	test_kill_sk(sk);
+> +	before_cnt = netstat_get_one("OutRsts", NULL);
+> +
+> +	synchronize_threads(); /* 2: accepted socket killed => send data */
+> +	synchronize_threads(); /* 3: client counters read => data sent */
+> +	synchronize_threads(); /* 4: client waited for the RST */
+> +	after_cnt = netstat_get_one("OutRsts", NULL);
+> +	if (after_cnt <= before_cnt)
+> +		test_fail("listen RST: OutRsts counter did not increase: %" PRIu64 " <= %" PRIu64,
+> +			  after_cnt, before_cnt);
+> +	else
+> +		test_ok("listen RST: counter OutRsts increased %" PRIu64 " => %" PRIu64,
+> +			before_cnt, after_cnt);
+
+[Severity: Low]
+This isn't a bug, but the header comment at the top of rst.c still
+describes only the active reset and the passive (TIME-WAIT) reset:
+
+ * In both cases TCP-AO signatures have to be correct, which is verified by
+ * (1) checking that the TCP-AO connection was reset and (2) TCP-AO counters.
+
+In the new listen socket case the client is expected to reject the RST
+with a TCP_AO_MISMATCH instead of being reset. The case is checked with
+the OutRsts counter and a trace event, not with a reset plus TCP-AO
+counters.
+
+Should the header be updated to describe this third case?
+
+> +
+> +	close(lsk);
+> +}
+
+[ ... ]
+
+> @@ -433,6 +503,32 @@ static void test_client_passive_rst(unsigned int port)
+>  	test_assert_counters("client passive RST", &cnt1, &cnt2, TEST_CNT_GOOD);
+>  }
+>  
+> +static void test_client_listen_rst(unsigned int port)
+> +{
+
+[ ... ]
+
+> +	trace_ao_event_expect(TCP_AO_MISMATCH, this_ip_dest, this_ip_addr,
+> +			      port, -1, 0, 0, 0, 1, 0, 0, 100, 100, -1);
+> +
+> +	synchronize_threads(); /* 2: accepted socket killed => send data */
+> +	if (!test_skpair_client(sk, packet_sz, 1, TEST_CNT_BAD, &dummy))
+> +		test_fail("listen RST: client sock is yet connected");
+
+[Severity: Medium]
+Can this test_fail() ever be reached? test_skpair_client() returns 0 only
+when test_client_loop() gets back all buf_sz bytes:
+
+tools/testing/selftests/net/tcp_ao/lib/sock.c:test_skpair_client() {
+    ...
+	ret = test_client_loop(sk, buf_sz, msg_len, &c, cond, err);
+	test_tcp_counters_free(&c);
+	if (ret < 0)
+		return (int)ret;
+	return ret != buf_sz ? -1 : 0;
+}
+
+test_server_listen_rst() calls test_kill_sk() on the accepted socket and
+never echoes anything back. Every outcome seems to give a non-zero
+return:
+
+  - RST accepted: -ECONNRESET from __test_wait_fd()
+  - RST rejected and the TEST_CNT_BAD condition met: -ETIMEDOUT
+  - no RST at all: a real timeout, also -ETIMEDOUT
+  - short recv(): -1
+
+The condition-met case and the real timeout both end up here in
+__test_skpair_poll():
+
+		if (c && cond && __skpair_poll_should_stop(sk, c, cond))
+			break;
+	...
+	if (err)
+		*err = -ETIMEDOUT;
+
+So the caller cannot tell those two apart either.
+
+As a result, the client never asserts that its TCP-AO bad counters went
+up. Two checks remain. One is the server's netns-wide OutRsts counter,
+which goes up for any RST, signed or unsigned. The other is the
+TCP_AO_MISMATCH trace expectation, which is dropped on kernels without
+ftrace:
+
+tools/testing/selftests/net/tcp_ao/lib/ftrace-tcp.c:trace_ao_event_expect() {
+	if (!kernel_config_has(KCONFIG_FTRACE))
+		return 0;
+    ...
+}
+
+In that case the final trace check becomes test_skip(). The OutRsts check
+does catch the failure from the commit message, where no RST is sent at
+all.
+
+On a kernel without ftrace, though, would a regression where the listener
+sends an unsigned or wrongly keyed RST still pass?
+
+For comparison, test_client_passive_rst() checks err == -ECONNRESET and
+then calls test_assert_counters(). Could this case read the client
+counters before and after and assert that the bad counters increased?
+
+> +
+> +	synchronize_threads(); /* 4: client waited for the RST */
+> +	test_kill_sk(sk);
+> +}
+
+[ ... ]
+
 -- 
-Masaharu Noguchi <nogunix@gmail.com>
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205022210.49972-1-dennylin0707%40gmail.com
