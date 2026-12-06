@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796595711;
-	b=kI+Enze47z7iF3U65KIWL50A2PSWPfFrzEDJ3qPl+U3cGUWqKjvV2bC+2YXynihv3V9K
-	 mhj2Gv6b2iMl/Jd3YYzVcFwpaT4AdRO38HtDeZMp7rLICieaFtJVkkHyQHhpyrsNJ5y4o
-	 9/kW+H0c7gdlDkbQ8zWAnDkM8CjnMB5w7fBGOrmUY2ayMul05aLHjdPTzP9Pt/QEAipsm
-	 DN3K1c0wNmPFaTZaDxURQOcashP8E38Va1y/ftc64m3U+pV9msaFCIWrwr+FW50A9xNfc
-	 mScTfOVi7f1UDnx2Peo7XAyG3PascjEHaPIvZM7arcK7OKnfXY4RfgFegmCHvXI+4Ug==
+	t=1796595718;
+	b=i0t7ASK9ECjAQR36BOPyQ5uZi+MHlBl11zWeFxb48pkbFNAIpZmsOxbFwkLByLYv4aDS
+	 qfJgdNDOqp4vdNkPiUs6i+9cM3W0MXw3OIDLTaneIxj++F6eZYc+44FRv5cBOe1TMgD3w
+	 /M6Ic03580A+Nycyi3cwcZwABTh6o1IHFS1obf5Bsbs9YcRKisuSowT4AF9COgCjytwSq
+	 PlLFEJfhFsApvpw9Ib4jKmGBfa0kPakbl9QAINhzX2t5b9XgnN19xQwnvLWMQ+9aq+wHY
+	 UKH58FunA5IHtSUQ7aYCA1Om2dzgnGZ/chZd29QjoNyDNMjvry3GlQyF1U7W8bjgbMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796595711;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796595718;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=vsWndIqQ9Iczf4uwRJDLQDPAd6NbAdx17m6QLvo0bz4=;
-	b=fUTBLJyYW6U0EKivpWgQdcwMMxo9e1ZUiHC08VWNl1HzJ0/cEmP/GmKvq+qVvIA2cHbc
-	 gfITkzJvCbKxkVTwfaRwGwF3FPXDbOwP5+HF95RgvbcDINDE6/e16ApUtrsRb3LDTA5fn
-	 p6yN2L4frFMnXtui82W9cXXyzB+OgbMHsIHqRHEXEfjK2Uh+BEsunMQQs2ON4D/MuY2+U
-	 FQisoDfV1l7bvWK0sEHNFUl6Rt7a0G0lJtzhRfQvsZUr8srNKU9R++UlvooZuMnodBDRG
-	 1jHzL/K6GNIR6nht3Y6wmbw17e2HR7Xn4IdoP7q77m8VwJaocGN9KKf9pYr75DzgTOw==
+	bh=MIyQhTEz7pWjB3ppdUzKVJD+IJ/oXytHouGmD806Udc=;
+	b=ndicFdKMWy4A8wRXONmNP64s7HeWuwTv6oN1GsfqvVj7k5MV6IXTnVdK3U81+opY3kiF
+	 ADWtc9o8r6qOZQr7wXSA5onmJXKkS3BHOPacaW4nA3PaIlbKfp/KpliluwUsuZ/wczp0C
+	 RLsblf8Gdw3UYVsHJMs0bzOpo4uE8KXJ7tZpvMCV7p/qx+ZuCwoLnVB+noTKVKGHaIG9W
+	 8VtIO3sY6v1BfrqZ+7qx3JThGCvNE+fApHNZQggOkzFS3qBozeMYcVbQlMAOsYT1saZWP
+	 Z3CGhogxUv/GP2RmFT+lfBwg6Ff/eztQ/Ut9okaxRSVmYzXySmaXmrN5+l1crqgwQ0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=reusswig.codes;
 	spf=pass smtp.mailfrom=reusswig.codes;
-	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=Ad1BrTuh;
-	arc=none smtp.remote-ip=109.224.244.106
-Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
+	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=XPGpO5wF;
+	arc=none smtp.remote-ip=79.135.106.112
+Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873BF606A322;
-	Sun,  6 Dec 2026 22:21:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 873BF606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C3F606A686
+	for <linux-kselftest@vger.kernel.org>; Sun,  6 Dec 2026 22:21:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37C3F606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=Ad1BrTuh
+	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=XPGpO5wF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
-	s=protonmail3; t=1796595708; x=1796854908;
-	bh=vsWndIqQ9Iczf4uwRJDLQDPAd6NbAdx17m6QLvo0bz4=;
+	s=protonmail3; t=1796595716; x=1796854916;
+	bh=MIyQhTEz7pWjB3ppdUzKVJD+IJ/oXytHouGmD806Udc=;
 	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
 	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Ad1BrTuhPk2Uz3ZgP/CWaRN8D+jZIOwtuZ3xNTxpXDN05UE1KXARMKhd9pv/rQL56
-	 XSyqbpzRk7ebwvmtBbHMm6BCzh7uBum7OjO6X3J2wOepfctgqQQ9JhL3axSBFr3Ji3
-	 CGJMa2mZZPD6gsmVxKTKxhWfU3ml7eppWQmahpKKuKN6h49t6mzcbfKLZAzHZGgCd4
-	 VSotaXLBonyDh/g2wmksvnzPnH+riNRRPXAQpfZ3zjtZ9blXZOp9jmGk5nKmcKFvjm
-	 O9Rm59PV6kY4QrK/Q+803YexVpyBcgWwtxc9JHJctApBGawzzAH33wJ65S2pwLd2yi
-	 PcFrPcGs6g4WA==
-X-Pm-Submission-Id: 4jjKTN2NK6z2ScNx
+	b=XPGpO5wFndSch1pNnPUHFRESgwHAKxDzChg+doWpxc6H23voRtb4MUOXU5or1ClZ9
+	 WnTHmV6lPr7+ElsFb2aOusESJRanFjwqTGE8NK/IhDXlVXvZVMQDa09gOkkYct1aC4
+	 IjIqayU6dbQ9C1c1flUeNOQb2ZWsB63BLXjxQJuNWx56ep+Np++nT7rdOP+PZc5eF7
+	 6I4f50zuh2O+tjGFhkk1//1wqmx1aDwglfYn8j4/v+q7pQY6nh94P+CneLXued3AWu
+	 6JgNB7vFjlAMiRNk/1ZLUuSutrLmTsp/2bEvy7pKSlHGxB9y2Tn+v5bo0d7ZYKvtZt
+	 mTS9FMVerD9eQ==
+X-Pm-Submission-Id: 4jjKTS1hjpz2ScP4
 From: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Date: Sun, 06 Dec 2026 23:21:15 +0100
-Subject: [PATCH v2 01/10] KVM: nVMX: Allow CET entry/exit controls with
- enlightened VMCS
+Date: Sun, 06 Dec 2026 23:21:16 +0100
+Subject: [PATCH v2 02/10] KVM: x86/mmu: Move TDP A/D tracking type to SPTE
+ bits 56-57
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -61,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261206-nested-sss-v2-1-851d1ce6f418@reusswig.codes>
+Message-Id: <20261206-nested-sss-v2-2-851d1ce6f418@reusswig.codes>
 References: <20261206-nested-sss-v2-0-851d1ce6f418@reusswig.codes>
 In-Reply-To: <20261206-nested-sss-v2-0-851d1ce6f418@reusswig.codes>
 To: Sean Christopherson <seanjc@google.com>, 
@@ -78,197 +78,82 @@ Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
  Panayotis Katsaloulis <panayotis@panayotis.com>, 
  =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7962; i=dennis@reusswig.codes;
- h=from:subject:message-id; bh=MyKlpgUuwLA6OnJ9oUUUAsNYYt0kvoCXT6oyIcZaCps=;
- b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrFd/nUeqOXUpGozhJmSRsSaa2cYJy7kjpKgCJt
- wLkUkQ4WoqJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCaxXf5wAKCRBgbnKEZUxr
- gkC1D/930xXmfRINdDsdENoD0Dzc3K9MYdhaZnztvLWHfoFUNEzev2lrrPGNEqirnmTPP9X+uCF
- GHpLbyNJ27L0ftPlbsn+pH101tiE5G8KvB8t3MbHLuwsqJT5ASkK1DAYhqxxfnDXmJWBFxtODVk
- W5EMX4WjmwwEMsYhuVkGT51DI4ReiEN03hErOTWbsAOGu6su/fGn+bEaj9paQi5MNP9aZDhO2Zg
- 2fpRc3Qs+NcswQCvv2X/oKJg2lpfPLYZwN9TW7ZZNYrWoex4UDYFMDHFcyhGOrwJWVSUyTm366a
- mAbR9k+0R4sgkfhCS/0Br0aVuteACpN80moUyp4cYKURJVLHHSieW8uM6KWAEw/i0jgRgdNSuI1
- m244soK6fFOYHCIymAcYW3FvALQX/7LCLEMv2bBrEpadc6fvs1sxfKzjQqt/Xw2mOf30yL0FUVq
- X1peHnp5KBXRboxfERhAc9T26opsQ0p7dU8OH7Pvbc5zJcZcyBpD7dVl061y/uOmCGz8RKtDtcM
- /U7OoIkoPnErgLW7EIzucjiWAirNXSmcCG2vJhwDMbyOZXNwF7tFZZUpoNyz8bBRAdqGtEcO7Vg
- 5QnFgGxiCNnpV3SiUoFbONFe065CSzGgooUgh1JY0LPjlymPXVdAspscMseIrGsoesaJyWO4iOJ
- CLYInLq9hqOCFgQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2818; i=dennis@reusswig.codes;
+ h=from:subject:message-id; bh=qoOzO9O5k6a3wGaa1QXsPHvj0Fp4/7VGzHee/mwS4RI=;
+ b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrFd/o/UkmWH7eSZo27DJkq8zqrqV8GJ44h70zT
+ +ycDbiJAT+JAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCaxXf6AAKCRBgbnKEZUxr
+ gsT0D/sGwc7mksCc/+VlU4PJZhLjceBTXwW00n3hoQJdo/AbNMxZdIgKs2V/fE8LxSo6IuObXVA
+ Byi+7kUFi303wkWF5y1pIMSqFgwZIqwkL+VvFaw/cZXtsQxz8OW7reTmrvo4lgTMLoO7801oy5w
+ hGq8dpDqGnhBdrka7UlcdoOULXyvnwracsfMqMOM4VGT58GDo39jWe7gQvRAY6MLoVhMwIHJ3O1
+ WbMHAhXkeKTja9RGs2Lt5tdwwVtKScb+2ddU805MKOUhOYBK72IBonine/QxVurRAOGUhou419b
+ wgm+5vRhWyWQnOBYeiBSLKGEvsphv2tY67KgYb24//aI1LjtYLdjS0gj7JF5CGkOpbyWw5nWgJN
+ znQbpNVP5paKQvTT5WY5DUefe6xxTFjFljtEvslm0A1prP7wOyRxIY4xz/UaNETFyMfkbWhidCq
+ wih22QR03LZoPQQnXAlQlAlRE4WPBeaYqseM0CR+6wF9jOG3xCiLugAvuLgKe1a9yiZjPwLgc5Q
+ RLTaibUCY8zVoPowRYJ/3pBaS9kg7nKe+bhaRelLHF+SSaE/y3La5AIIKAlsCnpakP0kMc3e4wM
+ AqqNgxGLj4fpUYQy5AKilxuSgrSrKyG30cY4nP1On3TZ726BNFXZjJcvf8TwHY3rKE9blno0XAY
+ qkVOXxBYNwhdufw==
 X-Developer-Key: i=dennis@reusswig.codes; a=openpgp;
  fpr=D8E955E3BCD7A0A0DEDE55D1B92D668A3A02E8CA
 
-Since commit 55a71224bd90 ("KVM: nVMX: allow MBEC with EVMCS"), L1 is
-offered mode-based execute control also when it uses the enlightened
-VMCS.  Windows Hyper-V then enables CET for its guests and needs the
-VM-entry and VM-exit controls that load CET state.  With eVMCS,
-nested_evmcs_filter_control_msr() hides them from L1, because they are
-missing from EVMCS1_SUPPORTED_VMENTRY_CTRL and
-EVMCS1_SUPPORTED_VMEXIT_CTRL, and the CET fields of the eVMCS are
-neither in vmcs_field_to_evmcs_1[] nor copied to and from vmcs12.
+Bits 60 and 61 of TDP SPTEs hold the type of A/D tracking.  If bit 7 of
+the EPTP is set, the CPU uses bit 60 of an EPT leaf as the supervisor
+shadow-stack permission (SDM Vol. 3C, 31.3.3.2).  KVM needs to set that
+bit in shadow EPT SPTEs to support supervisor shadow-stack control for
+nested EPT, so it cannot hold software state.
 
-Add the CET fields (GUEST_S_CET, GUEST_SSP, GUEST_INTR_SSP_TABLE,
-HOST_S_CET, HOST_SSP, HOST_INTR_SSP_TABLE) to the field table, using
-the clean-field groups of the entries that were commented out, copy
-them in copy_enlightened_to_vmcs12() and the guest fields back in
-copy_vmcs12_to_enlightened(), and allow the two controls.
+Move the A/D tracking type to bits 56 and 57, which are unused since
+commit be4e45f360a2 ("KVM: x86/mmu: shuffle high bits of SPTEs in
+preparation for MBEC").  The CPU ignores bit 56.  Bit 57 is "verify
+guest paging" only if the guest-paging verification VM-execution
+control is set, which KVM never does; bit 61 was in the same situation
+with the sub-page write permission control.  The existing static
+asserts against the host-writable, MMU-writable and access-tracking
+bits still hold.
 
-This alone does not make Windows boot: Hyper-V also needs supervisor
-shadow-stack control for nested EPT, which is added later in this
-series.
+No functional change intended.
 
-Fixes: 55a71224bd90 ("KVM: nVMX: allow MBEC with EVMCS")
-Reported-by: Panayotis Katsaloulis <panayotis@panayotis.com>
-Closes: https://lore.kernel.org/kvm/58dcd595e3187d335e103a042d196cb7@panayotis.com/
 Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
 ---
- arch/x86/kvm/vmx/hyperv_evmcs.c | 24 ++++++++++++------------
- arch/x86/kvm/vmx/hyperv_evmcs.h |  6 ++++--
- arch/x86/kvm/vmx/nested.c       | 31 +++++++++++++------------------
- 3 files changed, 29 insertions(+), 32 deletions(-)
+ arch/x86/kvm/mmu/spte.h | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/arch/x86/kvm/vmx/hyperv_evmcs.c b/arch/x86/kvm/vmx/hyperv_evmcs.c
-index cc728c9a3de5..f00e4edf1e6c 100644
---- a/arch/x86/kvm/vmx/hyperv_evmcs.c
-+++ b/arch/x86/kvm/vmx/hyperv_evmcs.c
-@@ -128,23 +128,23 @@ const struct evmcs_field vmcs_field_to_evmcs_1[] = {
- 		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_CONTROL_GRP2),
- 	EVMCS1_FIELD(TSC_MULTIPLIER, tsc_multiplier,
- 		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_CONTROL_GRP2),
-+	EVMCS1_FIELD(GUEST_S_CET, guest_ia32_s_cet,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
-+	EVMCS1_FIELD(GUEST_SSP, guest_ssp,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_BASIC),
-+	EVMCS1_FIELD(GUEST_INTR_SSP_TABLE, guest_ia32_int_ssp_table_addr,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
-+	EVMCS1_FIELD(HOST_S_CET, host_ia32_s_cet,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
-+	EVMCS1_FIELD(HOST_SSP, host_ssp,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
-+	EVMCS1_FIELD(HOST_INTR_SSP_TABLE, host_ia32_int_ssp_table_addr,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
- 	/*
- 	 * Not used by KVM:
- 	 *
--	 * EVMCS1_FIELD(0x00006828, guest_ia32_s_cet,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
--	 * EVMCS1_FIELD(0x0000682A, guest_ssp,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_BASIC),
--	 * EVMCS1_FIELD(0x0000682C, guest_ia32_int_ssp_table_addr,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
- 	 * EVMCS1_FIELD(0x00002816, guest_ia32_lbr_ctl,
- 	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
--	 * EVMCS1_FIELD(0x00006C18, host_ia32_s_cet,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
--	 * EVMCS1_FIELD(0x00006C1A, host_ssp,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
--	 * EVMCS1_FIELD(0x00006C1C, host_ia32_int_ssp_table_addr,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
- 	 */
+diff --git a/arch/x86/kvm/mmu/spte.h b/arch/x86/kvm/mmu/spte.h
+index e730717824b3..237a0484367a 100644
+--- a/arch/x86/kvm/mmu/spte.h
++++ b/arch/x86/kvm/mmu/spte.h
+@@ -22,16 +22,19 @@
+  * - bits 52, 54: saved X-R bits for access tracking when EPT does not have A/D
+  * - bits 53 (EPT only): host writable
+  * - bits 55 (EPT only): MMU-writable
+- * - bits 56-59: unused
+- * - bits 60-61: type of A/D tracking
++ * - bits 56-57: type of A/D tracking
++ * - bits 58-61: unused; bit 60 is the EPT supervisor shadow-stack page bit
++ *   when EPTP[7] is set, so it must not be used for software state
+  * - bits 62 (EPT only): saved XU bit for disabled AD
+  */
  
- 	/* 64 bit read only */
-diff --git a/arch/x86/kvm/vmx/hyperv_evmcs.h b/arch/x86/kvm/vmx/hyperv_evmcs.h
-index 052b62b8ed8e..a6e9210e4fa5 100644
---- a/arch/x86/kvm/vmx/hyperv_evmcs.h
-+++ b/arch/x86/kvm/vmx/hyperv_evmcs.h
-@@ -104,7 +104,8 @@
- 	 VM_EXIT_LOAD_IA32_EFER |					\
- 	 VM_EXIT_CLEAR_BNDCFGS |					\
- 	 VM_EXIT_PT_CONCEAL_PIP |					\
--	 VM_EXIT_CLEAR_IA32_RTIT_CTL)
-+	 VM_EXIT_CLEAR_IA32_RTIT_CTL |					\
-+	 VM_EXIT_LOAD_CET_STATE)
- 
- #define EVMCS1_SUPPORTED_VMENTRY_CTRL					\
- 	(VM_ENTRY_ALWAYSON_WITHOUT_TRUE_MSR |				\
-@@ -115,7 +116,8 @@
- 	 VM_ENTRY_LOAD_IA32_EFER |					\
- 	 VM_ENTRY_LOAD_BNDCFGS |					\
- 	 VM_ENTRY_PT_CONCEAL_PIP |					\
--	 VM_ENTRY_LOAD_IA32_RTIT_CTL)
-+	 VM_ENTRY_LOAD_IA32_RTIT_CTL |					\
-+	 VM_ENTRY_LOAD_CET_STATE)
- 
- #define EVMCS1_SUPPORTED_VMFUNC (0)
- 
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index 1a98f28651f7..a7c8bbdfe4ca 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -1758,10 +1758,7 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
- 		vmcs12->guest_rflags = evmcs->guest_rflags;
- 		vmcs12->guest_interruptibility_info =
- 			evmcs->guest_interruptibility_info;
--		/*
--		 * Not present in struct vmcs12:
--		 * vmcs12->guest_ssp = evmcs->guest_ssp;
--		 */
-+		vmcs12->guest_ssp = evmcs->guest_ssp;
- 	}
- 
- 	if (unlikely(!(hv_clean_fields &
-@@ -1809,12 +1806,9 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
- 		vmcs12->host_gs_selector = evmcs->host_gs_selector;
- 		vmcs12->host_tr_selector = evmcs->host_tr_selector;
- 		vmcs12->host_ia32_perf_global_ctrl = evmcs->host_ia32_perf_global_ctrl;
--		/*
--		 * Not present in struct vmcs12:
--		 * vmcs12->host_ia32_s_cet = evmcs->host_ia32_s_cet;
--		 * vmcs12->host_ssp = evmcs->host_ssp;
--		 * vmcs12->host_ia32_int_ssp_table_addr = evmcs->host_ia32_int_ssp_table_addr;
--		 */
-+		vmcs12->host_s_cet = evmcs->host_ia32_s_cet;
-+		vmcs12->host_ssp = evmcs->host_ssp;
-+		vmcs12->host_ssp_tbl = evmcs->host_ia32_int_ssp_table_addr;
- 	}
- 
- 	if (unlikely(!(hv_clean_fields &
-@@ -1932,11 +1926,11 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
- 		vmcs12->guest_activity_state = evmcs->guest_activity_state;
- 		vmcs12->guest_sysenter_cs = evmcs->guest_sysenter_cs;
- 		vmcs12->guest_ia32_perf_global_ctrl = evmcs->guest_ia32_perf_global_ctrl;
-+		vmcs12->guest_s_cet = evmcs->guest_ia32_s_cet;
-+		vmcs12->guest_ssp_tbl = evmcs->guest_ia32_int_ssp_table_addr;
- 		/*
- 		 * Not present in struct vmcs12:
--		 * vmcs12->guest_ia32_s_cet = evmcs->guest_ia32_s_cet;
- 		 * vmcs12->guest_ia32_lbr_ctl = evmcs->guest_ia32_lbr_ctl;
--		 * vmcs12->guest_ia32_int_ssp_table_addr = evmcs->guest_ia32_int_ssp_table_addr;
- 		 */
- 	}
- 
-@@ -2046,6 +2040,9 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
- 	 * evmcs->vm_entry_msr_load_count = vmcs12->vm_entry_msr_load_count;
- 	 * evmcs->guest_ia32_perf_global_ctrl = vmcs12->guest_ia32_perf_global_ctrl;
- 	 * evmcs->host_ia32_perf_global_ctrl = vmcs12->host_ia32_perf_global_ctrl;
-+	 * evmcs->host_ia32_s_cet = vmcs12->host_s_cet;
-+	 * evmcs->host_ssp = vmcs12->host_ssp;
-+	 * evmcs->host_ia32_int_ssp_table_addr = vmcs12->host_ssp_tbl;
- 	 * evmcs->encls_exiting_bitmap = vmcs12->encls_exiting_bitmap;
- 	 * evmcs->tsc_multiplier = vmcs12->tsc_multiplier;
- 	 *
-@@ -2054,13 +2051,7 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
- 	 * evmcs->exit_io_instruction_esi = vmcs12->exit_io_instruction_esi;
- 	 * evmcs->exit_io_instruction_edi = vmcs12->exit_io_instruction_edi;
- 	 * evmcs->exit_io_instruction_eip = vmcs12->exit_io_instruction_eip;
--	 * evmcs->host_ia32_s_cet = vmcs12->host_ia32_s_cet;
--	 * evmcs->host_ssp = vmcs12->host_ssp;
--	 * evmcs->host_ia32_int_ssp_table_addr = vmcs12->host_ia32_int_ssp_table_addr;
--	 * evmcs->guest_ia32_s_cet = vmcs12->guest_ia32_s_cet;
- 	 * evmcs->guest_ia32_lbr_ctl = vmcs12->guest_ia32_lbr_ctl;
--	 * evmcs->guest_ia32_int_ssp_table_addr = vmcs12->guest_ia32_int_ssp_table_addr;
--	 * evmcs->guest_ssp = vmcs12->guest_ssp;
- 	 */
- 
- 	evmcs->guest_es_selector = vmcs12->guest_es_selector;
-@@ -2154,6 +2145,10 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
- 
- 	evmcs->guest_bndcfgs = vmcs12->guest_bndcfgs;
- 
-+	evmcs->guest_ia32_s_cet = vmcs12->guest_s_cet;
-+	evmcs->guest_ssp = vmcs12->guest_ssp;
-+	evmcs->guest_ia32_int_ssp_table_addr = vmcs12->guest_ssp_tbl;
-+
- 	return;
- #else /* CONFIG_KVM_HYPERV */
- 	KVM_BUG_ON(1, vmx->vcpu.kvm);
+ /*
+  * TDP SPTES (more specifically, EPT SPTEs) may not have A/D bits, and may also
+  * be restricted to using write-protection (for L2 when CPU dirty logging, i.e.
+- * PML, is enabled).  Use bits 60 and 61 to hold the type of A/D tracking that
+- * is must be employed for a given TDP SPTE.
++ * PML, is enabled).  Use bits 56 and 57 to hold the type of A/D tracking that
++ * is must be employed for a given TDP SPTE.  Bit 57 is "verify guest paging"
++ * only if the guest-paging verification VM-execution control is set, which
++ * KVM never does.
+  *
+  * Note, the "enabled" mask must be '0', as bits 62:52 are _reserved_ for PAE
+  * paging, including NPT PAE.  This scheme works because legacy shadow paging
+@@ -39,7 +42,7 @@
+  * TDP with CPU dirty logging (PML).  If NPT ever gains PML-like support, it
+  * must be restricted to 64-bit KVM.
+  */
+-#define SPTE_TDP_AD_SHIFT		60
++#define SPTE_TDP_AD_SHIFT		56
+ #define SPTE_TDP_AD_MASK		(3ULL << SPTE_TDP_AD_SHIFT)
+ #define SPTE_TDP_AD_ENABLED		(0ULL << SPTE_TDP_AD_SHIFT)
+ #define SPTE_TDP_AD_DISABLED		(1ULL << SPTE_TDP_AD_SHIFT)
 
 -- 
 2.53.0
