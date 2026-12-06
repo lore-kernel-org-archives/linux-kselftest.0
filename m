@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796559970;
-	b=xAC3VRqabhvS1rkuUh8Q4+AXez4n1nfZB0I1rxwO/j7gi+kTCB4xKygbNgYGHoG2Os/3
-	 Eno8Q3andqIQGBrIHyVsrebQzhFRlummh45T2JzXH+F62Q55Q2AUAeVZe32vvpZgM7MPe
-	 VprimU9YbSttCCj1AtjhCz1hBefyJqWX24e5Ygerf3+KfK3b5HLl35MZaoQy3riwRJv2t
-	 nr2E3XMUihEdYQaWCM7bERk7+puI/x4Pt9JNM3fs1iQGsOuX/9bvdM5JuQ7m+Lw5oFqNI
-	 MUJs8n62kMTsVeBH03Q4K4Ez8pBdFIH2qMOw7z3xoKTgxYAvyQ/vqEKs/cD5VGkaDJw==
+	t=1796561173;
+	b=1Cp4TlrUkDO7g8/QvQSVZ/cI52zeNcEZk85f+VCO0adztmePQ7RUTgS6E7HauFtliw3M
+	 7mWkYNaRMFp3kj6qBEqQxsIUbumVsIr2y7GyMtPmAckRSrSKri40F/2WJk7s3klQ+rSh4
+	 6nHdf9Xwkoz0OzpqxyOrb1HW3h0T6oTqFzpw2aYhNS6mez8QjFUciAu8hoZK/unGyBGTS
+	 uSO4kUHZawC8NyTt7opTTNu4452lDGgkQCPb3Z0khWUd1wOanfmgW78/pow2N21gcIhw3
+	 +sihlk4LjZs1BcUfZJxq2uX3PR7NzlAf9Vr5Dl9aTdgEKDTTnpHejFR5boJ5zlFCnwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796559970;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
-	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=SJUqbV5DArTOekg79H10P4BpTnzVLd6amw7q7LbJSEg=;
-	b=wL6axu9JGcXCStjIsu6aVOdkWcz+MD41yQeYagdoNfDaeIuR+/9+r0jUb34J3jkuvhr7
-	 NYdMDPR9bBCQuGrkP8F0OevLC0/F0+8wvKLV5KeQt8NebGNB8P6J3eQ1bKHAkpK0FTl4V
-	 s4aej0iJJeLYHNgQFG6NoWxJfGZFiF/xB8NqxI56gXCy2ZTlVMipIzQLJsxMX8gDqIpvw
-	 SIWdr9tLj9qFigBqxCEp34dUo3FiwLDr7nxnBUeqP5H7oj0tGbpC6REGUc3GvmyzZ9oGG
-	 YgG4EQWyJatK0TMWMx/2U9YbG+lJrBY829pMW8MOMR2rLcN1lh6du06Che1SQShRyjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796561173;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=YRxMUPmnNV9/lDk82uV5RaaDwxwFEEeVsI++33kf9vg=;
+	b=aMFCE3o878h4gHpTyQzwWVrebBImXKua5FkLNf0ERgWZ7nXZXWjKLhpk9LUeZ7k72A0P
+	 yMDkSOo/G9bcL8gih4yumoJBzn60eBSH90OaPYH5c9dCE+OQ10dF57ahV9paGCsLekgYi
+	 CPaEpFhyZod46z5AwU5U7qgDAEzIBrfWkqBCQXFEiizjudJo+4KMipcsKXTfw1oAEfqm9
+	 NVW249pmoVXXr47WD3woIZG0rgVQ1yEyNKBVqP1lwa9xnw7eFmqFrCUphZu8GYJM6PKID
+	 sAOmzLhDhQR7JvUD5qw8YZlNiDkXqWlWQaJOibthLz8pj7ZaBP3HYPdlCivGiEFxh4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+PKcfgK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="crX/L6wj";
+	arc=none smtp.remote-ip=95.215.58.149
+Received: from mta1.migadu.com (out-149.mta1.migadu.com [95.215.58.149])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68D50606A322;
-	Sun,  6 Dec 2026 12:26:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E50A606A31F
+	for <linux-kselftest@vger.kernel.org>; Sun,  6 Dec 2026 12:46:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E50A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+PKcfgK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41EAB1F0093B;
-	Sun,  6 Dec 2026 12:26:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796559970;
-	bh=SJUqbV5DArTOekg79H10P4BpTnzVLd6amw7q7LbJSEg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i+PKcfgKqmp+37aGSySlO7TWgTV73Lj7YKmqeWyFg7igWoBPodng99QVPu+I2YOOj
-	 0DeA8uhBhP3yhp3Kona4R+a7w+3YHcuroI9e0YfKjOe8uCSwgPUs6UHgArQ2PP50Ev
-	 bgJrWIuMIPcywP6muM0tPZhMkCXkw9bED9Go1kYXgJeZX+oaBWkDCEHhncggAwp5Po
-	 LIKzMGPSgzNmmjejD9OelntO+kZe5FUH6uVhwjLQbpOu4kXSDWbD6Yur4P8uCEV/Bq
-	 LCbVKcHXrckMHf27SxOE5IoXadY/7lKSq0deNH5A9IprroktrOCSTZl6X0L/T93mtz
-	 L7oKQvxEhc0Eg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xaBJg-00000007kYW-0K10;
-	Sun, 06 Dec 2026 12:26:08 +0000
-From: Marc Zyngier <maz@kernel.org>
-To: Leo Yan <leo.yan@arm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Colton Lewis <coltonlewis@google.com>,
-	James Clark <james.clark@linaro.org>
-Cc: linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: selftests: Pin vpmu_counter_access to one CPU
-Date: Sun,  6 Dec 2026 12:26:03 +0000
-Message-ID: <179655995034.1548505.4202642118016071567.b4-ty@b4>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261125-james-kvm-pin-pmu-test-v1-1-c3ce989233fb@linaro.org>
-References: <20261125-james-kvm-pin-pmu-test-v1-1-c3ce989233fb@linaro.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=crX/L6wj
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=p36zpBT5zt7qnbOYHunNicscc7okBisKvlvADLXI22k=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796561170; v=1; x=1797165970;
+ b=crX/L6wjKIHCiXIJ2yzcXeD8kbI7/x8Pad8nv+5T9Un6oBqnfb1fS5G0iBt+EmPPu3EUQ/D/
+ f9biWPElUJZIHLkP9Ew736lR9NMpZ1FBdXRZuEsmYtb5tBMJoV8mak8i2mB0yury4NENssyGkA1
+ X2IHwktoFXeX5Tyn7si2w2WA=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id aa0171c6f518511a;
+	Sun, 06 Dec 2026 12:46:10 +0000
+X-Mizu-Trace-ID: aa0171c6f518511a
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Sun, 06 Dec 2026 07:46:01 -0500
+Subject: [PATCH] selftests/sched: skip cs_prctl_test without core
+ scheduling support
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -80,35 +61,113 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: leo.yan@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, coltonlewis@google.com, james.clark@linaro.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261206-fix-selftests-sched-cs-prctl-skip-v1-1-b8bf6e7cd711@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAAhZFWsC/x2NQQqEQAwEvyI5GxiHxYNfWTxoJq5BcYfpQQTx7
+ xv2WNDVdRO0mIKG5qaip8G+h0PXNiTrdHyULTlTDLHvYuh5sYuh+1IVFQxZNbGAc5G6MzbLLGE
+ OPp3mJC/yn1zUpX/jPT7PD/ROW3lzAAAA
+To: Shuah Khan <shuah@kernel.org>, Peter Zijlstra <peterz@infradead.org>
+Cc: Chris Hyser <chris.hyser@oracle.com>, 
+ Sinadin Shan <sinadin.shan@oracle.com>, Yifei Liu <yifei.l.liu@oracle.com>, 
+ Shrikanth Hegde <sshegde@linux.ibm.com>, linux-kselftest@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-On Wed, 25 Nov 2026 15:36:03 +0000, James Clark wrote:
-> The vpmu_counter_access test reads the maximum PMCR_EL0.N from one VM
-> and then creates new VMs for each number of counters up to that limit.
-> If the test migrates between CPU types the limit may not be valid for
-> the new VM which causes:
-> 
->   ==== Test Assertion Failure ====
->     arm64/vpmu_counter_access.c:483: !ret
->     pid=9165 tid=9165 errno=22 - Invalid argument
->   ...
->     KVM_SET_DEVICE_ATTR failed, rc: -1 errno: 22 (Invalid argument)
-> 
-> [...]
+PR_SCHED_CORE fails with ENODEV when SMT is not active, and with EINVAL
+when the kernel is built without CONFIG_SCHED_CORE. In both cases core
+scheduling cannot be tested.
 
-Applied to fixes, thanks!
+cs_prctl_test does not check for either and runs anyway, so it reports a
+failure on any machine without SMT or with such a kernel:
 
-[1/1] KVM: arm64: selftests: Pin vpmu_counter_access to one CPU
-      commit: 2d81a318a2b6862cd9901f05c24d199e906d9487
+  Not a core sched system
+  tid=2445, / tgid=2445 / pgid=2445: ffffffffffffffff
+  ...
+  (283) FAILED: get_cs_cookie(0) == 0
+  ...
+  (cs_prctl_test.c:287) - core_sched create failed -- PGID: Invalid argument
 
-Cheers,
+Read the cookie of the test itself before anything else and exit with
+KSFT_SKIP on ENODEV or EINVAL, saying which one applies. Any other error
+still fails the test.
 
-	M.
+Fixes: 9f26990074931 ("kselftest: Add test for core sched prctl interface")
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+Sinadin Shan [1] and Yifei Liu [2] posted fixes for this before, and
+neither was merged. [2] returns 1 after reporting the skip, so the
+runner still counts a failure, and it does not cover kernels without
+CONFIG_SCHED_CORE. [1] probes with pid_max + 1 and treats any error but
+ESRCH as unsupported. This one reads the test's own cookie and skips
+only on ENODEV or EINVAL.
+
+[1] https://lore.kernel.org/r/20250225200910.260569-3-sinadin.shan@oracle.com
+[2] https://lore.kernel.org/r/20251120230235.2857291-1-yifei.l.liu@oracle.com
+---
+ tools/testing/selftests/sched/cs_prctl_test.c | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/tools/testing/selftests/sched/cs_prctl_test.c b/tools/testing/selftests/sched/cs_prctl_test.c
+index 52d97fae4dbd8..727cbe0459816 100644
+--- a/tools/testing/selftests/sched/cs_prctl_test.c
++++ b/tools/testing/selftests/sched/cs_prctl_test.c
+@@ -20,6 +20,7 @@
+  */
+ 
+ #define _GNU_SOURCE
++#include <linux/types.h>
+ #include <sys/eventfd.h>
+ #include <sys/wait.h>
+ #include <sys/types.h>
+@@ -32,6 +33,8 @@
+ #include <stdlib.h>
+ #include <string.h>
+ 
++#include "../kselftest.h"
++
+ #if __GLIBC_PREREQ(2, 30) == 0
+ #include <sys/syscall.h>
+ static pid_t gettid(void)
+@@ -109,6 +112,24 @@ static void handle_usage(int rc, char *msg)
+ 	exit(rc);
+ }
+ 
++/* Skip unless this kernel can do core scheduling on this machine */
++static void check_core_sched(void)
++{
++	/* Keep it aligned or PR_SCHED_CORE_GET fails with EINVAL */
++	__aligned_u64 cookie;
++
++	if (!prctl(PR_SCHED_CORE, PR_SCHED_CORE_GET, 0, PIDTYPE_PID,
++		   (unsigned long)&cookie))
++		return;
++
++	if (errno == ENODEV)
++		ksft_exit_skip("core scheduling needs SMT, which is not active\n");
++	if (errno == EINVAL)
++		ksft_exit_skip("core scheduling is not supported (CONFIG_SCHED_CORE)\n");
++
++	handle_error("core_sched get failed");
++}
++
+ static unsigned long get_cs_cookie(int pid)
+ {
+ 	unsigned long long cookie;
+@@ -270,6 +291,8 @@ int main(int argc, char *argv[])
+ 	if (keypress)
+ 		delay = -1;
+ 
++	check_core_sched();
++
+ 	srand(time(NULL));
+ 
+ 	/* put into separate process group */
+
+---
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+change-id: 20261206-fix-selftests-sched-cs-prctl-skip-c0b0120abdc4
+
+Best regards,
 -- 
-Without deviation from the norm, progress is not possible.
-
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
