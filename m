@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796581482;
-	b=Ga/Zsj80qWCxqOFlr9RNwE6ZZXS5FOGFOHSyrGeyd9GOxbbYc3PmuzwXwYa0QwC8nDaO
-	 PqblmXJg6EUOhuft4uPJU/0DhiPnN9S7n31clihn5hIxP+4p+cycwV+e6qVsalL1ojMhY
-	 4bBymT6DxTRB6Cb7n0ovnul7W5m/7DsfgXETykO8WNbjMqY0V1pyBcOV62Q4yLWvE4MO/
-	 qRlEqwya0M9izAit3ejYYJpa4HUugRDVdgq+02n7ndr9cOwgdk/HId151+uEJ9miXO+Qs
-	 eOUMeuGb/vs6mfkVQLI/lmmmWcII2Ip8TV+lEpURcKb5yflG21EcSxK1rhtD33ctViA==
+	t=1796581489;
+	b=ZXA6jtZG3Lc+Jjmyfyc0hKKXwOx9xvCf3hE7fglsJb36/wJY4N+ljnOAWkz9UIKbA6Sz
+	 qjYrvNxhBP63f0YZ+hVG7615v30jevsViWnyG/LZwFEU+J+sBrpqZbkV/B9wY8CUssG9s
+	 j/w1mZ7nN1umeeLlTxDJWdPHdVwO+1/8Z++hUHLJrLhavvFKairYzLiVCckMMm8NEx5W7
+	 bsLL6ePeWXy6OhTk8KZUoHuS7myBgLpfPFi+A4sS7VKtk8WPaK5vFDx/c58RfOqxytZus
+	 sZ9PIjur64Hys2Ohrlqg/JJIw20spf4ykGR/YPpKngyrcHzuo3EhheTbsP7HtYc/aZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796581482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796581489;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+UGSQlI+pvjE5Qwzcf02ozCZvi2u8jwIRQd7GMyROqQ=;
-	b=NoOC6SVz00rrB4EYUolZZHy1SXUqQE3eH5ZJdSitRiW3X87YV+0NiDUcc81Bx/4q2/Un
-	 gc+8eNP86Vmf45dqszQxWb+PdHEaqRSQ1O2nE+Uo4gu2Vkqp3k7mGLYLsVzHIyJhlCuXQ
-	 qMJh8bRJ2emzrx3ELyfE2Ui9tAkaFCHTVP26JC/alDVLQVAqotRMaiigRb5QTmYaywpv5
-	 eSeDFgZTYPxVlbVZ/+4TMxn5GZp9mOqVIpKAlUgY3Jbb3sq6hlB5SHNnkSNR10k6CgDV7
-	 cejGwG6IBvS7Nc8rsoMQ4nEvU/S3EUIge4ClOkcij4Ofh93aFQ+uJVzS8B4LjIdmQ6A==
+	bh=w1773JaZdHJ9uuJnzZg0ltVolqmQhLrUS7CzPBPvHs0=;
+	b=hlilB6oPasCk1gsd7La5C7wccl7cyU8OuQ7lGeuTUK0Rcvcv7jze0tLB0nztVRAdMPnq
+	 4RDXo9b0Fv9Iaf/dh/CCl+4GDawrWW/3JVUzfS0W36NrE56gqTZs1e2WfeqMEt5mM8wKa
+	 KCaK9TwuPYTff4JGJFj8T6HNhcdZIZdF1hf5ohKR9CXTYg2nV8f5omEt9Dgzs8yH+EgcV
+	 7H5xcenjz67nsOpBsdRIOTHYj42yjBlpNj5BiQGBfyyvVLJS/ywlC/pbnX0CNpQaHP8hg
+	 j+m00dnE5g6VETzmdetwE9rpvLNs40Rh/IldiKZcloTB7KVVsQ+cL56vRp6lOa2/PJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vOjZ29Ii;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hv7leF/8";
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 619BA606A321
-	for <linux-kselftest@vger.kernel.org>; Sun,  6 Dec 2026 18:24:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 619BA606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C16F606A324
+	for <linux-kselftest@vger.kernel.org>; Sun,  6 Dec 2026 18:24:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C16F606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vOjZ29Ii
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3282db206d3so2292006eec.0
-        for <linux-kselftest@vger.kernel.org>; Sun, 06 Dec 2026 10:24:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hv7leF/8
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3874cf36e63so3905635eec.0
+        for <linux-kselftest@vger.kernel.org>; Sun, 06 Dec 2026 10:24:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796581481; x=1797186281; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796581488; x=1797186288; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+UGSQlI+pvjE5Qwzcf02ozCZvi2u8jwIRQd7GMyROqQ=;
-        b=vOjZ29IienAjktXyRJPs/EcB4QI1WIbpnO9cbcMm/Jb5e+2ZHgw+v3QSoFWtLpaN9P
-         xBshqrpoZ86fUYbFCYwV79oKXI2I1dwjHz+nK5soep5HA59nKhwXDNB/AHC1z3Mli5+O
-         hVtVjzfRcv86CkmTjxBvIj4H5ce+qnKbNlAIgvX6WOUgoRaPN73ZMylEWnUfBWMBeT5z
-         ZdVfDRr0eci81u1w3pzTbRWhJa/YwzE+c7tuXP6BIxWAM5D9ZGF7k5wF/pOjmKYy1h1e
-         zHuEB0T92/Uie3xYPcmQYJfM0/nk/fsGfMUveDrtCA/5B8OaPTcBn7l2YNVpNE1Ia+ZQ
-         ZlHQ==
+        bh=w1773JaZdHJ9uuJnzZg0ltVolqmQhLrUS7CzPBPvHs0=;
+        b=hv7leF/8b3gR5/1PXIWl4VG88/P/OEUjSt5i9vpmJhiBqBYCOeW+60ESnYTqxO9tJY
+         Q4ipSnFkRqZOKkMao0aZg6ri1b1Wv+zGVcc82iGGJ/ROqOEgJ3YR37jr/B4ZENIbJmJi
+         MxHrCqJRtBTECub3ckBmcJG2ucH3b+0TXJ4Ab9ZwVidIyWM4Ht7Bv4pC4LMZEeG4bgWB
+         vXsfVtNMYWcYrqiVyLO/GLcV6hgyG4lI79iwIgOu6fUGH/pRhta+CyqTTGARY6c5ai00
+         BNdBIDiygpouGl42pS4dFk7D0Zd9pMP6uQzFvtkhhQPos/i1mZb3ZLl2Xu+LHBEppyM0
+         kmvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796581481; x=1797186281;
+        d=1e100.net; s=20260707; t=1796581488; x=1797186288;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+UGSQlI+pvjE5Qwzcf02ozCZvi2u8jwIRQd7GMyROqQ=;
-        b=JIPqUFsqd/DpyQuDR+1jIJxcLt38HdWpahsJVAzyMFtkgXwyGd2RujgHIq/YXzBzRQ
-         sf/XIt0ThbbBt+jc+6RCCVBjYmgAe7X1sEb7UjfLXEICQiVQEWJ3YWPyKTW9uPEtlcwB
-         VRi7ewx7TeOeQOyfHPYE2CX7qLdDuKZkKWCw3R7Q2Nj0v1jhliX3Q5wuggInenQ2oV7l
-         Aisjl5pmZyA6yjHEF1yliuU1t3wuXNv0vpmyxGUuHhvmN6DYJlq14hJ5VxhQ45wLPwfK
-         TEPRRTnYgv+L2KWVXTKTw2SzgxR/coZ0c8RIGQes16DQDu8Qegz1FoQu9oRVJRmxdRzJ
-         i2eQ==
-X-Forwarded-Encrypted: i=1; AL+hErHWGsUsEAWV0ZQlPmsB//g0MLQysUDG+5fgkEnlWeFVEa+s0YyJQMFyJXr0L+JGotnvt+YprIRvnlrc6hI6CtE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9bss1OoyXlZ8KgFJoyOkSHrqe3kqfGdgFEq0msqCWHFvX7pko
-	5V74xwP5nyxpzlnXn6srfxbGYY2jViVBWSw3fSmwszMLltcupDxKFcJM
-X-Gm-Gg: AZFdTZfkb/9I+duap11nKk6brNU+3/q1zcEu7uXxl4qGfIsJhIK3imMLNoyqCTYbTas
-	8OHF7IcVr472gfj17MBVnG/003MA6s1jdOhBAo6562lXgd4gVNhCRYqyCju7FFEPOiZqd//8Y0M
-	JDvWwWQYK5B75eTNtavN0aoWQytVSsPM1tpXI5OeSFbxi39SDj78iRI9Ct+gKzFiOg1P895to9+
-	64fXCC7w3TKxyhIKUjC6Mtw6baxvJW5UvwYZK7Ig2gE4Yn62PNCABctUSBx7AM/mAkjQWZKLdG/
-	fl5SZ/9BnhE54v8EsbVrdMhbEI39I/Hc6rnRU9LO64/8JenYnn30Bn08RQqpLY+ExSYIy7/62K/
-	aQ4Hw+gZ5nL9Z631JK+PLhtnVy85MRDFaUj2v7uXwVR4tsscL2p80tZoME8/69Lr1I41jVcM/Ra
-	hJKlx4dUwzIN4EVgMS/5gXb7zoIk348t6d5/5tgi5gg5MWGs4hMTDMWUGD7nBMLYN2SGKOA05CC
-	pqXPCPIOnfpSDh+fgwtCzfRnt/SAQf/uvbdDs+Nt8j//d1W/ni63f58ax7tZzmLSnw4Na4U4Daa
-	Xmq1Ug/iO7LGJwkBk8tb6sJoHrkvrO5U2hJX1wOmMzX4Vfo=
-X-Received: by 2002:a05:7300:d205:b0:36a:12c1:3adb with SMTP id 5a478bee46e88-38752133efamr9042749eec.20.1796581481455;
-        Sun, 06 Dec 2026 10:24:41 -0800 (PST)
+        bh=w1773JaZdHJ9uuJnzZg0ltVolqmQhLrUS7CzPBPvHs0=;
+        b=B1w8RvFiKVdzzsbd5uVcHcVHy9Horx9k4NJbjgPrL4Ig41iD8REjQ8XZcPckxQBryW
+         Mfkwr4XCPUuOMr/JvpHaRbXgVYU4bEesAmvCRLWhYEO8vSwYpu/jKyWUALKG5SwQyw9Q
+         EJKPJwHqiySdfkvyhQ0yQNRBWVg2c/n33eanDfNnHNWkGsETw0o72J7jcnZJsYjVmXgb
+         MO42FK2jbBvBjnkz9wEqqrSAAPBDIP27k05w91l71OFgPGdPzNXbYEUPOCoRtPFzmaKx
+         +TKG340Ht2lzcHI6h3r+PqXZ970e94f5x7rifMk5UG91Or03hgEuuQI+ia4U3mB5L4Vy
+         6EXQ==
+X-Forwarded-Encrypted: i=1; AL+hErExqO4f4poGh3AoKGgCkI/9mXzEc88hDiYut3aWOXxRKFp289RMQ7vP7V6lBM6MEoWgGqXsVL62DDtootqraqw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXdETrkLtAD+p6sWAxvMDn4oX9ziLhVXVJdAuY8eiJC/M+F27f
+	YLUgP2AjAPuHkmZNAgEPW0pJ68GsW8wslQemDFVDAAbZcMRWZOnL43xC
+X-Gm-Gg: AZFdTZerJ9DYapdOTKc4U0Ce7PW0N/s7L2r3uVmXuGGONLzG6FXIk6fv4lIs74XMqRj
+	PqYXwAmcOw7taCeZhXOi9T7778pHYAxBh9e1LawHzxIODab/ZurkVcYq3NDTMM3YJmIa+OGgjsS
+	m97pN8vc29GK3F5gk2GhY90l4cbMtd+Wa/RgBhxQ01Lo4TgC7dzI/z+60QEbze2thP1E09vndO0
+	S+gkTXjprOsSer+DccLCcwyoi19kd8y4siMSw9z/k/Q1oHQC6caDLnBYNv+tGfontGTk2grUn+i
+	LvvPHtaKqMfz0iQQxYAIlPM/g6IsVm5OlWhjoXwjEpQqgtnIDTZ7PelN8h+fT2iN6zdlciji9Ql
+	izKNmrFkdUiXRHhM96CbGvQwi62bFOCTZkIat0P/b3TxdWK1FhXu1UiW2PEeCFI0CgCPeBIyv6h
+	5r7Pdmi0WRUXzYyyiTjS8Jc1EBlRxQWPX745VcaXWuQb52oYGsg7rs1Kv+yMApsEJ0V3G120Edf
+	WtwISAFD6mtvyHLnJ8pT3hlzH64IzRk5Cylv6EQX++f9pfrBbWFiSsUpeJSAfuDs2dQ6Xd4MgIS
+	lTOo8UKXuGNy9VtN7I73XQHdWwZ2bAN/YJobGiWqphNYzsk=
+X-Received: by 2002:a05:7300:2a93:b0:389:9662:df38 with SMTP id 5a478bee46e88-3899662dfd1mr1663305eec.5.1796581488043;
+        Sun, 06 Dec 2026 10:24:48 -0800 (PST)
 Received: from debian.prasanth ([103.175.135.204])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm33301315eec.12.2026.12.06.10.24.36
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm33301315eec.12.2026.12.06.10.24.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 10:24:41 -0800 (PST)
+        Sun, 06 Dec 2026 10:24:47 -0800 (PST)
 From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
 To: linux-remoteproc@vger.kernel.org
 Cc: Bjorn Andersson <andersson@kernel.org>,
@@ -95,9 +95,9 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH v1 4/6] remoteproc: Add fail-closed AST2600 SSP bring-up driver
-Date: Sun,  6 Dec 2026 23:53:02 +0530
-Message-ID: <20261206182304.105150-5-prasanth.padarthi10@gmail.com>
+Subject: [RFC PATCH v1 5/6] selftests: firmware: Add AST2600 SSP counter test image
+Date: Sun,  6 Dec 2026 23:53:03 +0530
+Message-ID: <20261206182304.105150-6-prasanth.padarthi10@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
 References: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
@@ -112,272 +112,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Register the SSP for manual remoteproc boot and validate the entire
-Cortex-M3 counter ELF layout. Block prepare, load and start until the
-AST2600 A3 DDR quiescence condition is established. The ASPEED SDK
-loader provides a reference for the DDR window and SCU sequence.
+Provide a minimal Cortex-M3 ELF source for the B650D4U SSP bring-up
+test. Use the same vector, stack and observation addresses as the
+driver validator.
 
-Link: https://github.com/AspeedTech-BMC/linux/commit/e2eb082ff25be4e8f0728ff06f9c7fe78953a7c9
 Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
 ---
- drivers/remoteproc/Kconfig                    | 13 +++
- drivers/remoteproc/Makefile                   |  1 +
- drivers/remoteproc/aspeed_ast2600_ssp.c       | 98 +++++++++++++++++++
- drivers/remoteproc/aspeed_ast2600_ssp_elf.h   | 84 ++++++++++++++++
- .../remoteproc/aspeed_ast2600_ssp_layout.h    | 12 +++
- 5 files changed, 208 insertions(+)
- create mode 100644 drivers/remoteproc/aspeed_ast2600_ssp.c
- create mode 100644 drivers/remoteproc/aspeed_ast2600_ssp_elf.h
- create mode 100644 drivers/remoteproc/aspeed_ast2600_ssp_layout.h
+ .../selftests/firmware/ast2600-ssp/counter.S  | 40 +++++++++++++++++++
+ .../firmware/ast2600-ssp/counter.lds.S        | 18 +++++++++
+ 2 files changed, 58 insertions(+)
+ create mode 100644 tools/testing/selftests/firmware/ast2600-ssp/counter.S
+ create mode 100644 tools/testing/selftests/firmware/ast2600-ssp/counter.lds.S
 
-diff --git a/drivers/remoteproc/Kconfig b/drivers/remoteproc/Kconfig
-index 70dec8c3fe4e..4f90b96d3762 100644
---- a/drivers/remoteproc/Kconfig
-+++ b/drivers/remoteproc/Kconfig
-@@ -23,6 +23,19 @@ config REMOTEPROC_CDEV
- 
- 	  It's safe to say N if you don't want to use this interface.
- 
-+config ASPEED_AST2600_SSP_REMOTEPROC
-+	tristate "ASPEED AST2600 SSP remoteproc bring-up support"
-+	depends on ARCH_ASPEED || COMPILE_TEST
-+	depends on !CPU_BIG_ENDIAN
-+	help
-+	  Enable this for AST2600 SSP bring-up with the B650D4U lab
-+	  Device Tree. It lets developers verify remoteproc registration,
-+	  counter firmware validation, and rejection of manual start
-+	  before the driver writes firmware to SSP memory.
-+
-+	  Firmware loading and SSP execution remain blocked pending
-+	  verification of DDR quiescence. If unsure, say N.
-+
- config AMD_MBV_BRAM_REMOTEPROC
- 	tristate "AMD MicroBlaze/V BRAM-based remoteproc support"
- 	depends on OF && COMMON_CLK && (GPIOLIB || COMPILE_TEST)
-diff --git a/drivers/remoteproc/Makefile b/drivers/remoteproc/Makefile
-index 689686de0d41..761c7ffdcd0a 100644
---- a/drivers/remoteproc/Makefile
-+++ b/drivers/remoteproc/Makefile
-@@ -11,6 +11,7 @@ remoteproc-y				+= remoteproc_sysfs.o
- remoteproc-y				+= remoteproc_virtio.o
- remoteproc-y				+= remoteproc_elf_loader.o
- obj-$(CONFIG_REMOTEPROC_CDEV)		+= remoteproc_cdev.o
-+obj-$(CONFIG_ASPEED_AST2600_SSP_REMOTEPROC) += aspeed_ast2600_ssp.o
- obj-$(CONFIG_AMD_MBV_BRAM_REMOTEPROC)	+= amd_mbv_bram_rproc.o
- obj-$(CONFIG_IMX_REMOTEPROC)		+= imx_rproc.o
- obj-$(CONFIG_IMX_DSP_REMOTEPROC)	+= imx_dsp_rproc.o
-diff --git a/drivers/remoteproc/aspeed_ast2600_ssp.c b/drivers/remoteproc/aspeed_ast2600_ssp.c
+diff --git a/tools/testing/selftests/firmware/ast2600-ssp/counter.S b/tools/testing/selftests/firmware/ast2600-ssp/counter.S
 new file mode 100644
-index 000000000000..955ffd30d33c
+index 000000000000..32f2fa8cbdd0
 --- /dev/null
-+++ b/drivers/remoteproc/aspeed_ast2600_ssp.c
-@@ -0,0 +1,98 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include <linux/elf.h>
-+#include <linux/firmware.h>
-+#include <linux/ioport.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/of_reserved_mem.h>
-+#include <linux/platform_device.h>
-+#include <linux/remoteproc.h>
-+#include <linux/sizes.h>
-+
-+#include "aspeed_ast2600_ssp_elf.h"
-+
-+static int ast2600_ssp_sanity_check(struct rproc *rproc, const struct firmware *fw)
-+{
-+	return ast2600_ssp_validate_elf(fw->data, fw->size);
-+}
-+
-+static int ast2600_ssp_prepare(struct rproc *rproc)
-+{
-+	/*
-+	 * SCU reset readback and the reset event log do not establish that
-+	 * outstanding SSP DDR transactions have drained or been canceled.
-+	 */
-+	dev_err(&rproc->dev, "SSP DDR quiescence is unverified\n");
-+	return -EOPNOTSUPP;
-+}
-+
-+static int ast2600_ssp_load(struct rproc *rproc, const struct firmware *fw)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static int ast2600_ssp_start(struct rproc *rproc)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static const struct rproc_ops ast2600_ssp_ops = {
-+	.prepare = ast2600_ssp_prepare,
-+	.sanity_check = ast2600_ssp_sanity_check,
-+	/* An explicit load op keeps the core from installing default ELF ops. */
-+	.load = ast2600_ssp_load,
-+	.start = ast2600_ssp_start,
-+};
-+
-+static int ast2600_ssp_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct resource memory;
-+	struct rproc *rproc;
-+	int ret;
-+
-+	struct device_node *region __free(device_node) =
-+		of_parse_phandle(dev->of_node, "memory-region", 0);
-+	if (!region || !of_property_read_bool(region, "no-map") ||
-+	    of_property_read_bool(region, "reusable"))
-+		return dev_err_probe(dev, -EINVAL, "expected a dedicated no-map memory-region\n");
-+
-+	ret = of_reserved_mem_region_to_resource(dev->of_node, 0, &memory);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "could not resolve SSP memory reservation\n");
-+
-+	/*
-+	 * SCUA04 encodes the DDR base in 1 MiB units. Use the SDK's lab
-+	 * window size and ensure its one-past-end limit fits in 32 bits.
-+	 */
-+	if (!IS_ALIGNED(memory.start, SZ_1M) ||
-+	    resource_size(&memory) != SZ_32M || memory.end >= U32_MAX)
-+		return dev_err_probe(dev, -EINVAL, "invalid SSP DDR window\n");
-+
-+	rproc = devm_rproc_alloc(dev, dev_name(dev), &ast2600_ssp_ops,
-+				 "ast2600-ssp-counter.elf", 0);
-+	if (!rproc)
-+		return -ENOMEM;
-+
-+	rproc->auto_boot = false;
-+
-+	return devm_rproc_add(dev, rproc);
-+}
-+
-+static const struct of_device_id ast2600_ssp_of_match[] = {
-+	{ .compatible = "aspeed,ast2600-ssp" },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(of, ast2600_ssp_of_match);
-+
-+static struct platform_driver ast2600_ssp_driver = {
-+	.probe = ast2600_ssp_probe,
-+	.driver = {
-+		.name = "ast2600-ssp-remoteproc",
-+		.of_match_table = ast2600_ssp_of_match,
-+	},
-+};
-+module_platform_driver(ast2600_ssp_driver);
-+
-+MODULE_DESCRIPTION("ASPEED AST2600 SSP remoteproc bring-up driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/remoteproc/aspeed_ast2600_ssp_elf.h b/drivers/remoteproc/aspeed_ast2600_ssp_elf.h
-new file mode 100644
-index 000000000000..ad5c68f133d0
---- /dev/null
-+++ b/drivers/remoteproc/aspeed_ast2600_ssp_elf.h
-@@ -0,0 +1,84 @@
++++ b/tools/testing/selftests/firmware/ast2600-ssp/counter.S
+@@ -0,0 +1,40 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef ASPEED_AST2600_SSP_ELF_H
-+#define ASPEED_AST2600_SSP_ELF_H
-+
 +#include "aspeed_ast2600_ssp_layout.h"
 +
-+#define AST2600_SSP_MAX_PHDRS	16
-+#define AST2600_SSP_VECTOR_SIZE	64
++#ifndef SSP_RUN_ID
++#define SSP_RUN_ID 1
++#endif
 +
-+/* The counter image and its loader both use little-endian ELF32. */
-+static inline int ast2600_ssp_validate_elf(const void *data, size_t size)
++.syntax unified
++.cpu cortex-m3
++.thumb
++
++.section .vectors, "a", %progbits
++.word AST2600_SSP_STACK_TOP
++.word reset_handler
++.rept 14
++.word default_handler
++.endr
++
++.section .text, "ax", %progbits
++.global reset_handler
++.thumb_func
++reset_handler:
++	ldr	r0, =AST2600_SSP_COUNTER
++	movs	r1, #0
++	str	r1, [r0]
++	dmb	sy
++	ldr	r2, =AST2600_SSP_RUN_ID
++	ldr	r3, =SSP_RUN_ID
++	str	r3, [r2]
++	dmb	sy
++1:
++	adds	r1, #1
++	str	r1, [r0]
++	b	1b
++
++.thumb_func
++default_handler:
++	b	default_handler
++
++.ltorg
+diff --git a/tools/testing/selftests/firmware/ast2600-ssp/counter.lds.S b/tools/testing/selftests/firmware/ast2600-ssp/counter.lds.S
+new file mode 100644
+index 000000000000..d6ecc6ccdfbb
+--- /dev/null
++++ b/tools/testing/selftests/firmware/ast2600-ssp/counter.lds.S
+@@ -0,0 +1,18 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#include "aspeed_ast2600_ssp_layout.h"
++
++ENTRY(reset_handler)
++
++PHDRS
 +{
-+	const unsigned char *image = data;
-+	struct {
-+		Elf32_Addr start;
-+		Elf32_Addr end;
-+	} ranges[AST2600_SSP_MAX_PHDRS];
-+	unsigned int i, j, nranges = 0;
-+	bool have_vectors = false, have_entry = false;
-+	struct elf32_hdr ehdr;
-+	Elf32_Addr entry;
-+
-+	if (size < sizeof(ehdr))
-+		return -EINVAL;
-+
-+	memcpy(&ehdr, image, sizeof(ehdr));
-+	if (memcmp(ehdr.e_ident, ELFMAG, SELFMAG) ||
-+	    ehdr.e_ident[EI_CLASS] != ELFCLASS32 ||
-+	    ehdr.e_ident[EI_DATA] != ELFDATA2LSB ||
-+	    ehdr.e_ident[EI_VERSION] != EV_CURRENT ||
-+	    ehdr.e_version != EV_CURRENT || ehdr.e_type != ET_EXEC ||
-+	    ehdr.e_machine != EM_ARM || ehdr.e_ehsize != sizeof(ehdr) ||
-+	    ehdr.e_phentsize != sizeof(struct elf32_phdr) ||
-+	    !ehdr.e_phnum || ehdr.e_phnum > AST2600_SSP_MAX_PHDRS ||
-+	    ehdr.e_phoff < sizeof(ehdr) || ehdr.e_phoff > size ||
-+	    ehdr.e_phnum > (size - ehdr.e_phoff) / sizeof(struct elf32_phdr) ||
-+	    !(ehdr.e_entry & 1))
-+		return -EINVAL;
-+
-+	entry = ehdr.e_entry & ~1U;
-+	for (i = 0; i < ehdr.e_phnum; i++) {
-+		struct elf32_phdr phdr;
-+
-+		memcpy(&phdr, image + ehdr.e_phoff + i * sizeof(phdr), sizeof(phdr));
-+		if (phdr.p_type != PT_LOAD)
-+			continue;
-+
-+		/* Check by subtraction before adding any untrusted size. */
-+		if (!phdr.p_memsz || phdr.p_filesz > phdr.p_memsz ||
-+		    phdr.p_offset > size || phdr.p_filesz > size - phdr.p_offset ||
-+		    phdr.p_vaddr != phdr.p_paddr ||
-+		    phdr.p_paddr >= AST2600_SSP_STACK_BASE ||
-+		    phdr.p_memsz > AST2600_SSP_STACK_BASE - phdr.p_paddr)
-+			return -EINVAL;
-+
-+		ranges[nranges].start = phdr.p_paddr;
-+		ranges[nranges].end = phdr.p_paddr + phdr.p_memsz;
-+		for (j = 0; j < nranges; j++)
-+			if (ranges[nranges].start < ranges[j].end &&
-+			    ranges[j].start < ranges[nranges].end)
-+				return -EINVAL;
-+		nranges++;
-+
-+		if (phdr.p_paddr == AST2600_SSP_VECTOR_BASE) {
-+			Elf32_Addr vectors[2];
-+
-+			if (phdr.p_filesz < AST2600_SSP_VECTOR_SIZE)
-+				return -EINVAL;
-+			memcpy(vectors, image + phdr.p_offset, sizeof(vectors));
-+			if (vectors[0] != AST2600_SSP_STACK_TOP ||
-+			    vectors[1] != ehdr.e_entry)
-+				return -EINVAL;
-+			have_vectors = true;
-+		}
-+
-+		if ((phdr.p_flags & PF_X) && entry >= phdr.p_paddr &&
-+		    entry - phdr.p_paddr < phdr.p_filesz)
-+			have_entry = true;
-+	}
-+
-+	return have_vectors && have_entry ? 0 : -EINVAL;
++	image PT_LOAD FLAGS(5);
 +}
 +
-+#endif
-diff --git a/drivers/remoteproc/aspeed_ast2600_ssp_layout.h b/drivers/remoteproc/aspeed_ast2600_ssp_layout.h
-new file mode 100644
-index 000000000000..c51442236c6f
---- /dev/null
-+++ b/drivers/remoteproc/aspeed_ast2600_ssp_layout.h
-@@ -0,0 +1,12 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef ASPEED_AST2600_SSP_LAYOUT_H
-+#define ASPEED_AST2600_SSP_LAYOUT_H
++SECTIONS
++{
++	.vectors AST2600_SSP_VECTOR_BASE : { KEEP(*(.vectors)) } :image
++	.text : { *(.text) } :image
 +
-+/* M3 device addresses for the counter test image. */
-+#define AST2600_SSP_VECTOR_BASE	0x00000000
-+#define AST2600_SSP_STACK_BASE	0x0000e000
-+#define AST2600_SSP_STACK_TOP	0x0000f000
-+#define AST2600_SSP_COUNTER	0x0000f000
-+#define AST2600_SSP_RUN_ID	0x0000f004
-+
-+#endif
++	ASSERT(SIZEOF(.vectors) == 64, "invalid Cortex-M3 vector table")
++	ASSERT(. <= AST2600_SSP_STACK_BASE, "image overlaps the SSP stack")
++}
 -- 
 2.47.3
 
