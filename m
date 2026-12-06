@@ -1,110 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796590881;
-	b=01+lrsqN/QmULojUhNCTnyHV4WiDEl3J6ryyeHcb8Abrq65paqAUA+66zK3UMcXkoh2I
-	 TtTlTYSFSQmKieDLkVeEua36+MHuadP9WUXahX8XnuE7hHvBa4HI1SIK+fTlImndQnk2y
-	 8CdGz1y2yYUmrh0MIodt/fD/MmAiW+gLUOoDG5t9w9YHY3JT2YGsT6HldXihBg5/7MFUC
-	 JPRZZtZwbDuM0Hom1+gFTBlk8GY3sXGYvy0q7tUIffjKuDQKC5V6c3KT3qmNAVurAfi1V
-	 mKRwFfEtuLw2Vg8ddxdTbP8/kRQvpoc8vrNmZ4ksDD3CHUJ10rPnZKc9UJTfQzMcOnw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796590881;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=bYil0Xojo487B8VJ7Q1rg92BGOsDSwaMygywphcCino=;
-	b=TsV5rvwPz538G2tMUg5qEilWuy4RrRlQqAq841RI2gdQTnU7QDkHFgjIi8CDD8p2tNOc
-	 2cqdOXRzAvrjVqtzBQt9xkjvfN23Dxx9LD/UyjNN1opL/0+RgL8l3NUC27DPsLbr6SzZY
-	 zGq2CVqE7s4fBz84/nrSH4oACVZApthCFMCC57jHj3fBlgIpg23I5y3IPFvPtmUapDxht
-	 pR6PT8WaDIvaQC2YT/7mgssc1/LodJSKDhiOIq9v4PWxafSr5+b2Cxca3jN9+rMTGA89f
-	 d50H/eSZAfGljFuDIDOb8H2z2zdPNgxYaziwr+6inerDqJvbag0refrl6yGXy5AlkAQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=everpuredata.com;
-	spf=pass smtp.mailfrom=everpuredata.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=uYl3RxcC;
-	arc=none smtp.remote-ip=209.85.216.99
-Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796592250;
+	b=mpVVT948JREvg/pWK2SKaZrO2hURnMMU8owSRYT9mbmZCeu0fQ/HECCYSjZ6Kgk+l4SM
+	 fKReM4kELUPPew7Y+JCRpczvP6jkp4QYkWgiio09dReLzIOUWa+CLBWjMmI6YQL3B+w8j
+	 pM4ZXpJaODUV65sQRdMAKRCy0lIieN3iKxW/WJSF/6heB6x6dCvcJm1Joa9R33NlqauUd
+	 8j9UWEkbEw4UqbcHQQECZRf8SSAhLjL5o9Bo0CFSnhUhlK681z1YZnFhzgB7GL7Wu8Dgx
+	 eTaZpjEnzoJglka9j7+886YEcuXSj9u+X/NELsIQskMncLIQkNnacsyU4/j79t8aGXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592250;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hJyvZSDpJn6OASvYvkMsHCMrhI46Dwtwm/aG16ZtoQg=;
+	b=L626oShGGaEnIngjx9HCH6PO3Z0x+kp7a6N3gaCaIBzaX4efAXco1RnxwYeLS8UWRQjn
+	 xNYoZ9SVPv2Ulocp002Ezyxw1YVqhZ9yBCff+hqC/cd0lQCRyF1TAN/beURE99Ctb3cmy
+	 2JZGydkdcQBS3QbseRlXZZcdQn1UZGuNUnWo2vldzEpT105P+VCgpmpIwI/OeZ5VhwmXD
+	 cNzyzMbQLH8N10WtxHrYV9TVs4XeBE7bQtphTeQpQC2Q62ZPdktfCwcFYNQl7+Rihx5+t
+	 nxRAPPflJb2FBxyCj0TFzawYJIxnLeNR9H1B7i+fiFK1gW4Lc1MQaHF/TGYCkzDmIWQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfeUUbtg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92D2C606A334;
+	Sun,  6 Dec 2026 21:24:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfeUUbtg
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796592250;
+	b=iUOT3D+JZXNWCivdKnc15ecPdx1bBGGjOGXTZdFhRM5Yxx6zIllKwVXbkwAgL2I6XdFe
+	 gpzq2sJTWiFYwlS2Z1BgSjk7Uk5orcOioJcbqhFY/5nTLENI+3qXq367lq/wYzSeSo4yg
+	 GdP9baTqPVP+qY21z9gm0P0VdRY6CXPIDtSEYADRSStM+ttlyuGMyq8TIgYbTQyr/PbIa
+	 TGszNpZzq8QqtnCX2ngaHu589urQEnFWw4vd4GQgsy6bU1jnNbZ0kfLEzHHPgUas+s+nE
+	 ljEqqkHaAYAx7+pNxI4YlNoJ692XzAau+6jGIQUkmzSL/aPoIoEHTc2BE0EK37QzHwg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796592250;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hJyvZSDpJn6OASvYvkMsHCMrhI46Dwtwm/aG16ZtoQg=;
+	b=m/h7xoR9WSHTF+ep+KkJI74v6ylOlz9nnMcEsEFV6kZKJfJUuCz+TGiZxaVM6JSyzUBt
+	 /WfmB+rG4UUZpTPswziD1cqh/NAFZ/kkXrGUAf49wKzsMZE/EKtonZ5rLH2fW4lzg6FWL
+	 P6Mul8J6dTaa8um5X5Gci0hDBLH+qv93Oor+UANq8KI9M5oivrDsVVqH/sYvwfoD0zEmk
+	 tpeQuMdYGGf+V2/m2sawX2bpiaC0ePomnoCa/2bFVH62d0DqOnWwY0B2os1tuDmXlcE93
+	 dSfLgY9yIaAS1qMwd2tOKpD+d05t9GmMegZT560ZxTb0oTLOa3L0mY7ARrufwfbq0Xg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5480C606A326
-	for <linux-kselftest@vger.kernel.org>; Sun,  6 Dec 2026 21:01:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5480C606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=uYl3RxcC
-Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so1436592a91.2
-        for <linux-kselftest@vger.kernel.org>; Sun, 06 Dec 2026 13:01:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1796590881; x=1797195681; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bYil0Xojo487B8VJ7Q1rg92BGOsDSwaMygywphcCino=;
-        b=uYl3RxcCQXBbyEb1XluWn/QEXFdOlfzhW0SsFnLqUQYAUdatTjD0gnxsy5at4MKwLB
-         MA2plLu0JHD87LfakH6U0badOzYgsk6sBx6RIFZaSi1t7I+kgscq95SmOAsnczoOoz6e
-         qRvkXIrz39Mq5TdX8aFlCdmNT5Z9kXpKHuomlzhYWDWikaLfLlrhypo/YCR0JnDVqBvT
-         U2qm6ZWT28LO7MtZfV87jEJkQdUJfghAVlODRCOLaTXPZIUJQTqkIqH3NWkRTRJ+NxWZ
-         MgQ1YI4UYbqclQpQYWJXCj0TLCXxB+EcXYPDnbPHqxcnfxvC4TjfWBbPei23S/wQUx/9
-         Tq2g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796590881; x=1797195681;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bYil0Xojo487B8VJ7Q1rg92BGOsDSwaMygywphcCino=;
-        b=ianDoWyid0sHEcISLpOSas/5tV9giKUYUob4S7oj3661iGaaMGYHUn6dJns/c1+0Z0
-         tkwiQyDcC2kdAlcf5bgHF1KqLimFdtyNUvSqIXhdS4NNLta5X1hhr51/ztSvn1Wui2TA
-         9MY9GhkM3K7ZXiWUrUrNg4OW4wgn8tU94Yu7kddBxxVncQgTtuHcKJP0pkkPYlFH8u5U
-         w4hqxKw34+w6gb3ylHehbrfVbsTIDhJ8dcmW5WJNJu3igApKwABJXoNV3vdT+MCivwti
-         RpOmFiRGcoROSIqvqufVBbOEvUa1pWwvcaL3pz4q7MI6NrtuJk9HVcsRXIdFBwh1sb3p
-         tsVA==
-X-Forwarded-Encrypted: i=1; AL+hErFq+uyTuhc39pU+92mu47+YmAYgdRMP1wRE5wKG4H9Sg+fV2RDXryoKRucUPqdJchfUaAAcbA1gQHRMMctpKiE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEi9WwyGOTOylP4yMBqvmFK5vAWyVDw+yqmZRYrQjIYdT7U1/aS
-	fQTpvTGGtH74mux4JHtHh7uOKohXlluxNJEAFep1Am4BVzMXEtZz0xj59aSfh6U2TtnDl3/spYM
-	qI3syZ5oPI284vqe/J8a0MajRQsomwr9lJTC2
-X-Gm-Gg: AZFdTZenMudh+WUAInrjPz+NCKcEjA7GilPnbGA5u/sm1b1tB0Oi5NufJbG0rLD2lNJ
-	a4ZGS2U3Ehn9KeEZy7VebS29/uUACYAx5LdPpiBnVZwl4IZcYYstXYkmp3DFdR4mCU1UXoKEWFv
-	8hUpI4d8llfIcVQ2NYxG6WvTCVfrOCwvQhEtpeZW/WX7YB3SgHJmo9EbKQEpGnYZGfIIsVMUNCz
-	gO9e+CBGKr4gFFFRkuGd3EVsLLOax+xcuCVXTI5O3/rhYQH41kW/kVHNDI9KoKZuf7+XWH9O2GQ
-	MmGQl8ZEji92+qlgpmDaPivgu5VDB4kOpCTTl71+GYYBonD+VZmnrqyfdTCwRu9FY0pB9Wa8qe/
-	cA2hM+7tNmesgclBbU2+71NeIzjlcPiOfUeEb8KM=
-X-Received: by 2002:a17:90b:274b:b0:3b4:d22:85fa with SMTP id 98e67ed59e1d1-3b5e0600e4dmr6984807a91.14.1796590880723;
-        Sun, 06 Dec 2026 13:01:20 -0800 (PST)
-Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.128])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c72ff2b4sm8237295a91.0.2026.12.06.13.01.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 13:01:20 -0800 (PST)
-X-Relaying-Domain: everpuredata.com
-Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
-	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id DA9BA3417A7;
-	Sun,  6 Dec 2026 13:00:48 -0800 (PST)
-From: Tim Menninger <tmenninger@everpuredata.com>
-To: leon@kernel.org
-Cc: jgg@ziepe.ca,
-	bharat@chelsio.com,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	shuah@kernel.org,
-	slingappa@everpuredata.com,
-	rpatil@everpuredata.com,
-	linux-rdma@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] selftests: fib_nexthops: Check the IPv6 multipath source address
-Date: Sun,  6 Dec 2026 21:00:48 +0000
-Message-ID: <20261206210048.1022579-1-tmenninger@everpuredata.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-250816@kernel.org>
-References: <sashiko-outbox-250816@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id D8B1B1F00A07;
+	Sun,  6 Dec 2026 21:24:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796592250;
+	bh=hJyvZSDpJn6OASvYvkMsHCMrhI46Dwtwm/aG16ZtoQg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hfeUUbtgTLc/HhaOZFChKQEIVtQ5NoU1HkCIzzE/RaIriRvqDlhlZgzwk1qw275dV
+	 olYIhs2Jz34N1FkmmKVguuMI/21vZm8jk8gwl9V2OsDjWXy0+iQTiYHQKb1f+DZieE
+	 5f+KLWUE4LwirTLZ3biPHlnA0mRg2nLtlHjtELNqXS6uA8GSuIkP3K/5IRYknMeHR8
+	 Mz1oNDLJuywP2N7K3RJeOX+y3tNzNGkwY7V8emQ0i8u4IZJpn4YpNb2InvGeBt7aAK
+	 cbBKXGIbej7MzksXXl0m8zYMHgW0SuifPjGxQQulSWpz+i32HNRHRV393eWbSlec1t
+	 jIwYhNgSvuZGw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6A8CD50967;
+	Sun,  6 Dec 2026 21:24:09 +0000 (UTC)
+From: Xuheng Li via B4 Relay <devnull+xuheng.cs.columbia.edu@kernel.org>
+Date: Sun, 06 Dec 2026 21:23:51 +0000
+Subject: [PATCH v2 2/2] KVM: arm64: selftests: Test non-default binary
+ points in vgic_irq
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -114,9 +83,166 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-vgic-v3-active-priority-v2-2-5319af0896d2@cs.columbia.edu>
+References: <20261206-vgic-v3-active-priority-v2-0-5319af0896d2@cs.columbia.edu>
+In-Reply-To: <20261206-vgic-v3-active-priority-v2-0-5319af0896d2@cs.columbia.edu>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, Eric Auger <eric.auger@redhat.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Xuheng Li <xuheng@cs.columbia.edu>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796592248; l=4031;
+ i=xuheng@cs.columbia.edu; s=20261028; h=from:subject:message-id;
+ bh=b/iJvk0vpXfPzy/D8v1KhzdRnHEYQcIWtn6jj/xBWfw=;
+ b=u5QhOZSgSqOeTYFhsLmjYlmzHAzpwUHkKfhbjae94LiX6i2RwzNDptKrVjb3DWhPQmlNmjKXU
+ sj4OGAZGJkCCiHOpZAiifOkuRgH3j/fkNN//OfEdoqJ0lHSmQN96Ohp
+X-Developer-Key: i=xuheng@cs.columbia.edu; a=ed25519;
+ pk=L1HVV+goqxYmEMO/OXakL6uf9isSpgk2QrLlFqyZ2Qs=
+X-Endpoint-Received: by B4 Relay for xuheng@cs.columbia.edu/20261028 with
+ auth_id=1349
+X-Original-From: Xuheng Li <xuheng@cs.columbia.edu>
+Reply-To: xuheng@cs.columbia.edu
+Content-Transfer-Encoding: 7bit
 
-> Setting rc=$ksft_skip and breaking out of the loop so execution reaches
-> log_test() would record the skip and still run the remaining subtest.
+From: Xuheng Li <xuheng@cs.columbia.edu>
 
-Will change to breaking with `rc=$ksft_skip` in v3.
+vgic_irq only runs with the guest's BPR at its reset value.
+
+Add a test that takes three SGIs at priorities 0x78, 0x70 and 0x40,
+first with ICC_BPR1_EL1 = 7, where none of them can preempt another,
+then with ICC_BPR1_EL1 = 4, where only 0x40 can preempt the other two.
+After each acknowledge and EOI, check ICC_AP1R0_EL1, ICC_RPR_EL1 and the
+active state.
+
+This mostly matters when KVM emulates the GIC CPU interface (on
+ThunderX, on Apple M1/M2, or with kvm-arm.vgic_v3_group1_trap=1), where
+the previous patch fixes these values. QEMU's GICv3 model has the same
+bug (since v2.9, still in v10.2), so under QEMU the test also fails
+without the trap.
+
+Signed-off-by: Xuheng Li <xuheng@cs.columbia.edu>
+---
+ tools/testing/selftests/kvm/arm64/vgic_irq.c | 89 ++++++++++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
+
+diff --git a/tools/testing/selftests/kvm/arm64/vgic_irq.c b/tools/testing/selftests/kvm/arm64/vgic_irq.c
+index 3cb85932ee85..2bcb7b5c2164 100644
+--- a/tools/testing/selftests/kvm/arm64/vgic_irq.c
++++ b/tools/testing/selftests/kvm/arm64/vgic_irq.c
+@@ -488,6 +488,93 @@ static void test_restore_active(struct test_args *args, struct kvm_inject_desc *
+ 		guest_restore_active(args, MIN_SPI, 31, f->cmd);
+ }
+ 
++static u64 gic_read_rpr(void)
++{
++	return read_sysreg_s(SYS_ICC_RPR_EL1);
++}
++
++static void gic_write_bpr1(u64 val)
++{
++	write_sysreg_s(val, SYS_ICC_BPR1_EL1);
++	isb();
++}
++
++static void bpr_ack(u32 intid, u64 ap1r0, u64 rpr)
++{
++	GUEST_ASSERT_EQ(wait_for_and_activate_irq(), intid);
++	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
++	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
++}
++
++static void bpr_eoi(struct test_args *args, u32 intid, u64 ap1r0, u64 rpr)
++{
++	gic_set_eoi(intid);
++	if (args->eoi_split)
++		gic_set_dir(intid);
++
++	GUEST_ASSERT(!gic_irq_get_active(intid));
++	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
++	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
++}
++
++/*
++ * Test acknowledge, EOI and preemption with non-default binary points.
++ * Acknowledging an interrupt of priority p always sets bit (p >> n) of the
++ * active priority registers, where n is the minimal BPR1, whatever the
++ * current BPR. The BPR only decides which interrupts can preempt.
++ */
++static void test_bpr(struct test_args *args)
++{
++	const u32 low = 1, mid = 2, high = 3;	/* SGIs */
++	const u64 idle = 0xff;			/* RPR with nothing active */
++	u64 bpr1 = read_sysreg_s(SYS_ICC_BPR1_EL1);
++	u64 n;
++
++	/* Writing 0 sets BPR1 to its minimum. */
++	gic_write_bpr1(0);
++	n = read_sysreg_s(SYS_ICC_BPR1_EL1);
++	if (n < 2) {
++		/* 0x78 >> n would be outside ICC_AP1R0_EL1. */
++		gic_write_bpr1(bpr1);
++		return;
++	}
++
++	gic_set_priority(low, 0x78);
++	gic_set_priority(mid, 0x70);
++	gic_set_priority(high, 0x40);
++
++	local_irq_disable();
++
++	/* BPR1 = 7: all three have group priority 0x00, none preempts. */
++	gic_write_bpr1(7);
++	gic_irq_set_pending(low);
++	bpr_ack(low, BIT(0x78 >> n), 0x78);
++	gic_irq_set_pending(high);
++	GUEST_ASSERT_IAR_EMPTY();
++	bpr_eoi(args, low, 0, idle);
++	bpr_ack(high, BIT(0x40 >> n), 0x40);
++	bpr_eoi(args, high, 0, idle);
++
++	/* BPR1 = 4: group priorities 0x70, 0x70 and 0x40, only high preempts. */
++	gic_write_bpr1(4);
++	gic_irq_set_pending(low);
++	bpr_ack(low, BIT(0x78 >> n), 0x78);
++	gic_irq_set_pending(mid);
++	GUEST_ASSERT_IAR_EMPTY();
++	gic_irq_set_pending(high);
++	bpr_ack(high, BIT(0x78 >> n) | BIT(0x40 >> n), 0x40);
++	bpr_eoi(args, high, BIT(0x78 >> n), 0x78);
++	GUEST_ASSERT_IAR_EMPTY();
++	bpr_eoi(args, low, 0, idle);
++	bpr_ack(mid, BIT(0x70 >> n), 0x70);
++	bpr_eoi(args, mid, 0, idle);
++
++	gic_write_bpr1(bpr1);
++	local_irq_enable();
++
++	reset_priorities(args);
++}
++
+ static void guest_code(struct test_args *args)
+ {
+ 	u32 i, nr_irqs = args->nr_irqs;
+@@ -526,6 +613,8 @@ static void guest_code(struct test_args *args)
+ 	for_each_supported_activate_fn(args, set_active_fns, f)
+ 		test_restore_active(args, f);
+ 
++	test_bpr(args);
++
+ 	GUEST_DONE();
+ }
+ 
+
+-- 
+2.53.0
+
+
