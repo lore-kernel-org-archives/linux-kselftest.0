@@ -1,116 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796534496;
-	b=HSQTiX5sLx8QWQxNLuE/6TcGTjFDZsPbz3Spy9nog8juF6WQeLjhQ6RM2wRqoa4+PRXN
-	 0iAtueRJxS17qncRo+9PPIGqCtkxP1oIdfhYG7C566O2IUcLm9ZwEiPxN6XSp7E3ms9rI
-	 rwDDTsH5+NuHDoC6YiaoIuTxIHxRTWptVjiIYvhl8vKGlYhs1Tvi1EeL72j47BDOrAyKU
-	 dSb6d2b7vykxvbbq1McgXDkYLgRKlSgnWMx9Gh+zeZaPI9FnUeitzBq+JxjHl99d8PiVI
-	 8lDfyb3z9XSjLEpFa0Vj6jGZtcFJEDpSF4byGb6e4SEQJiUmpN3kqw3tTj52woLoMxA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796534496;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TKQ+3O5nhRwOaZSAmZF5TyfPL7SdwCiKP8VqLIgAj04=;
-	b=qWJkRKbvU3nJabV0rQ+i2EzSUju5y+wXGAqqCJxXcUQrWKbINgR6xiZs3hEnTR3kTInM
-	 df8w/oIkEW8VX3oJBe5ZjXj4KTcju1PCOmIXeyu4RF/5CpVpD4WDhf7Ud82fxgJU+uWGH
-	 sk+RUhZd802dHB8zl6Ju6DEE5Qzcm7KaI1+3oyrSgGmKIynzRXnIgH10Hbzi2i3//anUP
-	 PUiU9UF3TXskwbga36IDiIpmyda9lhYVFJMPNrjik/mocnfqXNxR5mOUSGjUsdSVVYelT
-	 HjXZI6rJyaDF1vDHzeoPs/8q7biM9NOkk3RICIrJ+AjMFTiwy2HiuF/YGvzmIvwwn5w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoccqCN5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796535189;
+	b=w9oha+89GMdLeTkFVnd8ZcJwze4Eb7mRRsFEtdTlI62Nl+/NI+7/pWLSVFeaypeu5DZk
+	 gHydi96ukppzMJEQ8iPLuWNKhK5X1/GmRKDjBvalKzWkQAJVc7Qvd1KhG7v2k2fclGZ5C
+	 JoVJFWSApjCjdMG8mKJvB3ewcwSNTvLtcwBJD+aHC+nqFH0gt0kK7Jjb5iVZUo1KH4+QS
+	 gn9LKce1Re2ZA1qXq/OtAB7RnjVwJRBq0ojs7pBKxJgqaAynuWbR/+Oy8OeILH9g2HefF
+	 nxC0QSU6X9/PZcHxCO1awGT55P3ttyFDS60CElQCQ0mIjKuZGjUGHPGD3TN4/qtHU7w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796535189;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:From:Date:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=7v+3WPtzAB2L51uRIFnDFABMd+y4oOb6AgqIhRred9w=;
+	b=Qb9HIyKw8qQpWPedOpRS1w/sDjRTESvzzHYE2uIXGnHGxXdiWFgbdKYa0Frpz7spK6Y6
+	 y+z2AAwF+isWX/QOixcjqqor9yV/I0N6TCu+KcTB/LWShnD45WV89H1GslYcre5Rb5BpG
+	 EAUZrIIuxKpFSb/GhFcHOCbJRWsWQD/MCb6kKca3WyWXzgg4BmxQ8s5JONCOI/e+niuED
+	 rks7Jvdf8reMG1qWuOMpX1XcEcNU9amQaINGMx8LkDXD672JFLZDPdBAovrHXMDCZnUFY
+	 6i2mGF2DMwnDFRXAU/GV+g96knn9qU+aCHeuNi5YCPueaKmxOsk2/whu3kvinyHZVZw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fIJoSwiH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.182
+Received: from mail-vk1-f182.google.com (mail-vk1-f182.google.com [209.85.221.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2AA8A606A31F;
-	Sun,  6 Dec 2026 05:21:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C8BC606A31F
+	for <linux-kselftest@vger.kernel.org>; Sun,  6 Dec 2026 05:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C8BC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoccqCN5
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 31D3B1F0092B;
-	Sun,  6 Dec 2026 05:21:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796534495;
-	bh=TKQ+3O5nhRwOaZSAmZF5TyfPL7SdwCiKP8VqLIgAj04=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LoccqCN5pzK4tir7n72B5EXBUjW4P/UZ5+LrV5pG+GN9cBMdOHJBtwzuuJxqiMG7d
-	 oCxIk+Yizv6iuKJ93Pd1YaUaiVk0PoJA+rZ6r2664v/XuKFVyiclSGm0zpUSG3GgiF
-	 rUTCbFmDmzoTwky9rQMN3rgHQfNXIqq9Byn3TXcTggGgjBF8tGVBDwBheeJQGehltN
-	 RnHlJsQfdknZhKhUpqVEY5zLq2VyhtEmSgYyIV+uPUPjIpwX9hDaYFX8sqVHacKiZp
-	 Oz6zzQIh40DIBu+9BMUyVbCvnbF/OwR6IZXXn2T0On5ySHYW4AbMsc2nZQ/06puinO
-	 a9destGk0bz9Q==
-Date: Sun, 6 Dec 2026 07:21:32 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the
- userspace API manual
-Message-ID: <axTw3CVt2evqesZ4@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org>
- <20261205032633.1702772-28-jarkko@kernel.org>
- <axTqOcDc2MuGtrGa@kernel.org>
- <axTtYKYBL50Ppboc@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fIJoSwiH
+Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5f02c224215so488670e0c.0
+        for <linux-kselftest@vger.kernel.org>; Sat, 05 Dec 2026 21:33:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796535188; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JNTELwI9S9awCddGUSoRwrCuXIwTIPG51b/3CPnV490HJaeQLVPDNAbcoVuxUJAajS
+         8jYyE3Tyo+XJKxR2zgF5yw5XQI2Xj5IMkuDC8O4GMu3vUjFqTsnsMnawB1iraKit1sVA
+         mvM7HoxdWmmW7ATiGi5KpBC7/C4jlr4n7/einhaA0/tFtPD4dj46V+BwQdhqAVpdcFow
+         Jx0rxahB03JOtNEglxjPrHUBHPy8Aelbk4F8HXq0VdE0e38XrS55E7QPMBvyCuVFTRF7
+         eo4Zhio4chJpSGV7lsAESVPpwOxAiwjb8pWlO5A7BN43j+LcTbYYs45X+QkhG1UBz24z
+         Sj1Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=7v+3WPtzAB2L51uRIFnDFABMd+y4oOb6AgqIhRred9w=;
+        fh=k1srSry3+o5MLGykFweCIYyGAyU5ycBtY0PS3J1+qs4=;
+        b=gsdECAdT9Thluxddz5HXEkZMHb+QFymL6r0iB/pHxbwa1xIQ2zko5WT7D8vHa/XMYS
+         u00/lnKBu2WtouTp+DfMljaRW05+CJE+RoeBInPvQgmQJgql93u/HxS4jeeZ5bt2MbTb
+         7I8vG8V+5q+yLUVaFNQD6VyOxjgkuts2pOpcrOhxAq0lwTasT0LrLLbd8c2wDlTEkibE
+         Ars0bfd+V6w+S0/WrX8NQ1pOMxOCevi+jn5ikvae7ioIX2X/VbJI3FJCl3G76Bb4W2oF
+         5l5ZXtNPELNJtQqVoUPwGeR22Zn4c9VK8Of7l51kQ6NtDr2UnzRZBdIMmkYIRbmxaFlE
+         Ospw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796535188; x=1797139988; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7v+3WPtzAB2L51uRIFnDFABMd+y4oOb6AgqIhRred9w=;
+        b=fIJoSwiH12fF2f7yIOc+uwGu18vLUP1UiBGn8MVCFipZse/dNn7yTsYzSfblBTnUuE
+         LblRNjGbxMss/L82yEN/Mxbh3iKskIgjBVypkJTylsDTnEmPxiWvcpnVgoQPsWOGQqeu
+         XN0qTleZZVJ4UJikVMC3e7NHrt0+Kkmctv9erYDXz6ZfooIVk35Jtk4LolnZQK8ePQTp
+         DGy7YtZ1mPy8BJppxoaxwwjmF/NjqmWYji2ZTzBG2TBGDscjKXqNUVzADPYaamEaWMnw
+         UiNxFc+40ewS+oWQmnf6uKKnsaHTBtBPcZmV5UkjtCP5JXSE5R6E/CSogk/P+2Nw8JG+
+         qMZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796535188; x=1797139988;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=7v+3WPtzAB2L51uRIFnDFABMd+y4oOb6AgqIhRred9w=;
+        b=uL+pNLpzfZjDUO7diVr7OwBgj6VT6vVejP5sH2IdN511Rv/ZQX7dBWfXK8Efd2DDeu
+         ZF2CuMh+09Ef9FijMwnovIC2gbXEKLSwoeT7hO9pMpVnZ2C/9/L3zWzG9HVV04gD+TFQ
+         ezOU+fcSF++j4imGDjSpVM5YdxD7kAyZsYrWskkqJjxLp7oefzChyCmb+t1L+y5VJ3FQ
+         4gzLyPQkUmc2uIrjo+tLMLhkVjjrV/m33i/WnRrN3tb7f/TGfeQzkKvawEeeTJqjLJXE
+         JBV5an2x+JBMjUIqh1IVnr8JXFRydKlcJ2nGShXujmX/XYo2DcbwVG5b1WnQFJDm5j5q
+         PKdA==
+X-Forwarded-Encrypted: i=1; AL+hErFW/sUkH03zOWqxOnRLWvTT2W+TNDvUySe7OfIReVEx1QyF+rS8x+U5NI7bXUH3xl2XWE+r4FoI8+SgcVAPxzc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWbqACgE66QNXVNKIDl5HbA5hX8RXA4lM3snzOkdcj/jGjcC8w
+	sYhMnzvfxmny6+3E/WezuH4VtTYpYMw2wIg9OzJn/D8rmPQXDn+e2EPOBdqq/tEJAigxEGrsvXC
+	IKePbCBBYpUcc81a9yQwzBolodsoivGk=
+X-Gm-Gg: AZFdTZdnJw5HUw8FpTJ+CVFU3sNo6Fyrk6DeZqAbeIh3rveX3O5VFt3ZF9zsUpRnAve
+	rM+gF9toN7QDpCIzcQEtuAmVyO2WPP+92EyK3exAnaVJOUx2gEk8OSYCTJnoTguEAJLqhqSg6dN
+	rSywW9PSodk+qy0M+5jVBjqw2SjI240uxYYq0dG7SjkIOZ/fydr0L2ftr5hWT0Cbom67b3SCZjd
+	OEiH5/lM41vRs4FzJfuZD9zi4NIDPwKchW9DiheZ58oqxnQ0JV4kMC/hOtU+Wxr21ZPFu1wp/gA
+	kwqVld5K2Xo6OVvIqbR+IzhZBULtueq1jVbeTLMTvita33YF7de7tqJDFN2ctoSUsP5vBiDzliV
+	VcXiDvA8T+icdzcknEUetuJk2l/MOWJHXiIs=
+X-Received: by 2002:a05:6122:468f:b0:5ee:5a50:be0d with SMTP id
+ 71dfb90a1353d-5f01cdfe33emr4856729e0c.1.1796535187907; Sat, 05 Dec 2026
+ 21:33:07 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 6 Dec 2026 00:33:07 -0500
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sat, 5 Dec 2026 21:32:54 -0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -120,52 +105,107 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axTtYKYBL50Ppboc@kernel.org>
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Sat, 5 Dec 2026 21:28:04 -0800
+From: ashish65558@gmail.com
+Date: Sun, 6 Dec 2026 00:33:07 -0500
+X-Gm-Features: Aa3M54oiDHtJRuq2qst4bSXbJE0fUMiAA1PyEwhlNFx-wJlrun4rTmFkBMWl7HM
+Message-ID: <CAEHpW8bc0p9SJdNFyrUohL4zLW7z+x3+R35E8GQcgmfC_RtaZA@mail.gmail.com>
+Subject: [PATCH] kunit: tool: Stop matching SKIP inside diagnostic text
+To: brendan.higgins@linux.dev, david@davidgow.net
+Cc: raemoar63@gmail.com, linux-kselftest@vger.kernel.org, 
+	kunit-dev@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, Dec 06, 2026 at 07:06:44AM +0200, Jarkko Sakkinen wrote:
-> On Sun, Dec 06, 2026 at 06:53:17AM +0200, Jarkko Sakkinen wrote:
-> > On Sat, Dec 05, 2026 at 05:26:32AM +0200, Jarkko Sakkinen wrote:
-> > > Add a page that pulls in existing kernel-doc and link it from the
-> > > userspace API index.
-> > > 
-> > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > 
-> > Documentation has been extensively refined:
-> > 
-> > https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/plain/Documentation/userspace-api/runfd.rst?h=runfd
-> > 
-> > It contains a lot of datasheet type of tabular information and lists for
-> > checking up things, and is actually a useful guide now to navigate all
-> > of this.
-> > 
-> > The kdoc inclusions from other subsystems than runfd have been removed
-> > as a result. Also associated kdocs have been rewritten in the style
-> > and conventions of the respective subsystems.
-> > 
-> > The supplemental documentation I added fully supplements it (and more),
-> > and kdoc-inclusions are only used for runfd API.
-> > 
-> > I made these changes because documentation was not in par with the
-> > implementation anymore, and any interleaving between subsystem
-> > changes should be wiped away as spotted.
-> > 
-> > The documentation contains detailed information of all phases of the
-> > container life-cycle and various constraints affecting them.
-> > There's also code examples.
-> 
-> I chose datasheet/spec style format because it is a checkup list for the
-> patch set. Something is probably wrong if there is a mismatch between
-> the written assumptions and implementation, and this parity must be
-> reached and retained.
-> 
-> Anything written to rst applies only to the version at the Git branch,
-> at most (as I need to actually check that), and future versions of the
-> patch set (as a precondition).
+From: Ashish Mainali <ashish65558@gmail.com>
 
-Verification is totally doable manually as there is not whole a lot code
-to begin with. I think this can be considered as an objective security
-advantage, if the implementation is transparent like this.
+TEST_RESULT_SKIP allows '#' in the test description. Its greedy match
+can therefore treat a later '# SKIP' in diagnostic text as the directive.
+For example, 'not ok 1 test # ERROR saw # SKIP in output' is reported
+as skipped instead of failed. A genuine skip reason containing '# SKIP'
+also gets split at the last marker, corrupting the name and reason.
 
-Br, Jarkko
+Exclude '#' from the description, as TEST_RESULT already does, so only
+the first diagnostic delimiter can introduce the SKIP directive. Keep
+the existing SKIP keyword and whitespace handling unchanged. Add tests
+for both result values, aggregate counts, names, and complete reasons.
+
+Found with OpenAI Codex while reviewing KTAP directive parsing.
+
+Fixes: 5acaf6031f53 ("kunit: tool: Support skipped tests in kunit_tool")
+Signed-off-by: Ashish Mainali <ashish65558@gmail.com>
+---
+Testing on macOS x86_64 with Python 3.9.0:
+- python3 tools/testing/kunit/kunit_tool_test.py: all 93 tests pass.
+- The two new tests fail in four subcases against the unmodified parser.
+- A two-test KTAP log with a passing control and a failing result whose
+  diagnostic contains "# SKIP" exits 0 before the fix and 1 after it.
+No Linux kernel was built or booted; this change is in the Python tool.
+
+AI assistance: OpenAI Codex identified the issue and prepared the fix,
+regression tests and commit message, following a request to find and test
+one small Linux contribution. The assistant executed the checks above.
+
+ tools/testing/kunit/kunit_parser.py    |  2 +-
+ tools/testing/kunit/kunit_tool_test.py | 26 ++++++++++++++++++++++++++
+ 2 files changed, 27 insertions(+), 1 deletion(-)
+
+diff --git a/tools/testing/kunit/kunit_parser.py
+b/tools/testing/kunit/kunit_parser.py
+index d722874..130d609 100644
+--- a/tools/testing/kunit/kunit_parser.py
++++ b/tools/testing/kunit/kunit_parser.py
+@@ -355,7 +355,7 @@ def parse_test_plan(lines: LineStream, test: Test) -> bool:
+
+ TEST_RESULT = re.compile(r'^\s*(ok|not ok) ([0-9]+) ?(:?- )?([^#]*)( # .*)?$')
+
+-TEST_RESULT_SKIP = re.compile(r'^\s*(ok|not ok) ([0-9]+) ?(:?- )?(.*)
+# SKIP ?(.*)$')
++TEST_RESULT_SKIP = re.compile(r'^\s*(ok|not ok) ([0-9]+) ?(:?-
+)?([^#]*) # SKIP ?(.*)$')
+
+ def peek_test_name_match(lines: LineStream, test: Test) -> bool:
+ 	"""
+diff --git a/tools/testing/kunit/kunit_tool_test.py
+b/tools/testing/kunit/kunit_tool_test.py
+index 85ae217..6765799 100755
+--- a/tools/testing/kunit/kunit_tool_test.py
++++ b/tools/testing/kunit/kunit_tool_test.py
+@@ -257,6 +257,32 @@ class KUnitParserTest(unittest.TestCase):
+ 		self.assertEqual(kunit_parser.TestStatus.SKIPPED, result.subtests[0].status)
+ 		self.assertEqual("", result.subtests[0].skip_reason)
+
++	def test_skip_directive_in_diagnostic(self):
++		for result, status, counts in [
++			('ok', kunit_parser.TestStatus.SUCCESS, kunit_parser.TestCounts(passed=1)),
++			('not ok', kunit_parser.TestStatus.FAILURE,
+kunit_parser.TestCounts(failed=1)),
++		]:
++			with self.subTest(result=result):
++				output = ['KTAP version 1', '1..1',
++					  f'{result} 1 test # ERROR saw # SKIP in output']
++				parsed = kunit_parser.parse_run_tests(output, stdout)
++				self.assertEqual(parsed.status, status)
++				self.assertEqual(parsed.counts, counts)
++				self.assertEqual(parsed.subtests[0].name, 'test')
++				self.assertEqual(parsed.subtests[0].skip_reason, '')
++
++	def test_skip_reason_with_directive_text(self):
++		for result in ['ok', 'not ok']:
++			for reason in ['', 'unavailable', 'dependency # SKIP marker']:
++				with self.subTest(result=result, reason=reason):
++					output = ['KTAP version 1', '1..1',
++						  f'{result} 1 test # SKIP {reason}']
++					parsed = kunit_parser.parse_run_tests(output, stdout)
++					self.assertEqual(parsed.status, kunit_parser.TestStatus.SKIPPED)
++					self.assertEqual(parsed.counts, kunit_parser.TestCounts(skipped=1))
++					self.assertEqual(parsed.subtests[0].name, 'test')
++					self.assertEqual(parsed.subtests[0].skip_reason, reason)
++
+ 	def test_skipped_all_tests(self):
+ 		skipped_log = _test_data_path('test_skip_all_tests.log')
+ 		with open(skipped_log) as file:
+
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+-- 
+2.37.2
