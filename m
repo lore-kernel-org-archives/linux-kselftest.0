@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796552681;
-	b=URgxTibiGS+pxY2/k5uzAuMMFg0eJmCT0jO7v7kIBMx8ZsQEziOlFwpox1sC/vIPVFOI
-	 HzCcfar3/7cCruvM5lS3C7ibW4zW+zaJvhx2xBPQTPpqU7QrMgNiQQ/lflKFHGX4AydBo
-	 uI1XQFgPG4OD40ZAIiVerKMmfDhSJYqDHuWXqJAeF8oI46r7NIdzJkzj9Up9Un9aK0+Vq
-	 7K+f+YaNMwubkLr1g/bnKZ+BP2EqPyCD9bPP7h2W1iRZoNWhxqrAmoBOPDZYIWtFxYUzg
-	 Nqziqcp1H7H2YGe5ssWGXCUSCgYDV405wmhOOHC15Gvrh7h+JKG4OQN/ZqVa5Q2ddjg==
+	t=1796552680;
+	b=b9EzlqflS0xPgb6pCfaKnH7Yds/ooMktv4ifAYqF1L+STc6oWrlsu5NQb6VWpcohPWbz
+	 HGt08AkHhR0ijKBZEgUTJOzSdOM2zFlIbBw/7jgx4wuSojfj2dN4yALA8yuljCjTrlupe
+	 KnEF8HYzf/gSAn4TIxlR5+jpgY0L68NP28D14o37goCWhwOj5eXzqQ6rGkJ/r8zoBD0Nq
+	 uSXW4z5+roVmoiLs6BLwqfE9gTufeaO4bMK9LgUKyaTwkar07qjhvaL5QoLObzGiMXGtc
+	 Rde/eTpVKxVpPRmA/cclc7Oo/NVozg1clhmf00/HFCq7Y16+qdFH2qW4kY0ZHL/sURw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796552681;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rLpsG0mdZ19jQbxtoKlFdnT1x+KGeCJsRx1YMqmpJVA=;
-	b=dreWyXNwwgQ3CTy6YMqdbkOh6C10ZjPKM1LQ1vcCbpU01pWNK270ZMd9iUf6H17G3qek
-	 ic4SujSoJ8y/zaq8MGpsvjCJihLTj5PblIOFLm3Q7jr4EbDKOFhFfjIO5td2Mfwxxnl45
-	 wYHnZQIhi1ey7u+weXTPSkDgvYrf3J8Sj2GFlPVsqaunugf+p3BpO7qwaDHjSDW3dik1c
-	 T+U9sWUhiL5JOj91/LemxYC7ElvyjDYG0seOJ1vi4GZdknnso+BavGLCWQQJPJW3ThDW2
-	 5Rv/wg0Db4hGBWF4PJTUrGOz+G0qqsr15DwfvvZKoZZD3LC0xtn/BInONuEkmW1NXgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796552680;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=O7jrQ+46ogqrr5HqBpaVMT69ITAAB0U2r+qO0w0/Q58=;
+	b=wn4dfwTQ6R9mhB1IF9IZaNdDIUKhV+UiFSDB0F7pZH5/vGnW5/2aoXHpXXi8NtUPHTlj
+	 XTMa+PqrRyXog0DfpEZob1eudEac41GGuBV/dc5Lqy1ZdAxfXJ+JiB3sjRBCy6XoElSjs
+	 AAYt24tmeOZndXjykkNf2OdqO1jr4E2+IoiWp7vqf8PyfEXTclZqBAzp/gHWnXE7WDvup
+	 V6V8K270JeVkNgW0kAVatXvKr7ZpmlgrwmFWFAeCPa7Q7OrJklMB/COC9XOlrRAvzxe6E
+	 QGSCVMryo1EB/nDvY/z1NlCIIsIhTP2bB1KbZsBIUxEjSTZOjwFvhld4AmtV9i1qZww==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5qwqFEd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNeE58k3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF980606A332;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9904C606A31F;
 	Sun,  6 Dec 2026 10:24:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5qwqFEd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNeE58k3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796552680;
-	b=JWuhoDHKi4IFm4O3DSY2lbkghbKpCd7PE+Tr1bQMSsiLmcbcqcQfOGzZHjI4OabSK5Iq
-	 mDHwU65D9Sb2IRnj/m6sJtXQwwTH+6XlwnVRACwQL+p+d1oQV/MjdlbflQ6dWqm+AX1Li
-	 iP46PkDXUJxH1ixqlShmwSlV4iMbiBPU4IzMonFmKzTvc4GbJVDQLfYYbPAu/cnWB/Q/o
-	 6ehjLDGFthKkXR9DPsLdnWt3cqc8FtoRjD/Czk6PK59ex77/eyf0kyFZKWoGMeBPn9LfO
-	 YB7WYMDkLNvw2KePyPPF4uwjAvcClSdmIMTSPsMcVcMyhkNAMSdTHNfPEUEC+0cTKZw==
+	b=uGt9MEB3a6E1pN2640/Vn/8+vz14w607GwcyW0iBp20p9WqPG3xEa7u3Qn07VrmpQPJj
+	 DNGo9im79H7RBEhzoTKOABN/959GFAXX9XrWNP/x15Xei2WNLQcJfXFOT7Q/wBjISvkS0
+	 vVeUAqNtIC8bxxyj7CJ28mNGeCVQgHQNOgKjzfqp54v6yDir8yYGG6qhrj3xrObdc+R0Z
+	 yIXThEZdF73WvJnnAWf3WhQikmHFLd0fBnp1kvf6NRN+4l1SpOfz/TrVcpqywoaCsu++U
+	 wkZzW8ffuJBuj3roj3N047vHU03BvUGQKzSqqmoXU6tXUFlSt/92m3UUebVPl+6YMOg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796552680;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rLpsG0mdZ19jQbxtoKlFdnT1x+KGeCJsRx1YMqmpJVA=;
-	b=PVlw7AuhWBGi9s7zobmc3+qMxMSnxv0EvEFETaNRSkeC8gBdY/WOXrNkwK7vLNe0DFqg
-	 KuQTkiYy328AG1Kmu49CxLhQiXVZ6ltwIcccUoJdQe2UtQrEWH8X3PNdEx1oHpjnLU1gK
-	 1OFxcRj4ZD6Kc/KhHtkwCIcVmi3ebQAj40MkpCzOnbVNPC31/3G1I5ynYyfITdZjhgCPQ
-	 ROoexmHh1GLFYN4okFfo76Y2fc7LW1okF7EjWJx0GzsSD4Xa4j2HdWKlzKmZA0qMo2CXs
-	 8NQRm3/egj/Zy00nofWwiyoze2jV7IeRqpmuCjwSsS4xDSPkt7k/tPepYuDGUyI/txg==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=O7jrQ+46ogqrr5HqBpaVMT69ITAAB0U2r+qO0w0/Q58=;
+	b=BD9EESryS88J7zKbN0MVlJBu0iiMsdCgsy16vz6opcr8FoQskfMwDLA2Sy0zLaG0FTZi
+	 GFioSIlZ/4p3jM0Rrku/pyuhFL0BxwFCPko5J3mv4VLXbDfwf3tBhVkcr6l3NXuEpu35S
+	 ZrQxAnSWzabblrwKYkR1HAFjabCdXMBj4K0PcRucRefUb3gXqengTtpkYGQD6m4mVSE9B
+	 qSyYqCqKRJ0/6h132Efu7+pixgPGKJsIgT50X5fVPTZ9YsVsnYIF054JxehiFAOH14GNS
+	 Vf/IjZY0RJfYNL1lmK8f18YMhR6IW9w5jRL17HLMdB10Da3yJpfubuJYeYa4ZwbVjsA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 316BA1F00A10;
-	Sun,  6 Dec 2026 10:24:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B9A1F1F0093B;
+	Sun,  6 Dec 2026 10:24:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796552680;
-	bh=rLpsG0mdZ19jQbxtoKlFdnT1x+KGeCJsRx1YMqmpJVA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=g5qwqFEdOMC52aPkfRFKSlzxThsSGuvbvitXIBT/1r6o0tQrxWqcXcHrq+J/rwH7F
-	 P4DbTVh4f3394hu6qT1UaUlJtdbdF4uAD16NZkqGaSfzF2KPkgkamRws1f6ugzWYDD
-	 T1l+no/BfqBnru9MB9zvwqRU4ndMSfkoUo17A0Vebqieqe6Uog5gOGmR3Zdij7XBfQ
-	 QchFx9+1Dm0vNhD/3DVlbWb41Ag0nZNGij77ydN06mEFNyTMcvuDET/Lqup3wBmtDN
-	 1KlVTpV8pYLtaeTjBXSlomtUX8vg2xDbDtYLx1+dKS5EO3oPXz9vkp5N/E/jVdNGMw
-	 x6IWoOEps6oZA==
+	bh=O7jrQ+46ogqrr5HqBpaVMT69ITAAB0U2r+qO0w0/Q58=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ZNeE58k3St4kHlO+JTUqOtEVYQ+6Goe8Z5MW/EspZ/fYuHFGO7iMjFZGwMgAIkl9G
+	 2vOEWLmL4IfjFPPvx7LE0IDQjvqJI590TcbofaJsdos6cM0LLdSnyPBGT646YWwLyW
+	 5UaeTwBwMyk3DJXaaBD/TvhhfAoUj9GA0AUna9mu0wItXtkds26trIyqW8WJ2gevcf
+	 WRjzzb6Bteu5pDaPJcAoU3JBgecYaphvuRgog49Vbf1V94vi/0okPNVOcf3Stt9Ov/
+	 NFfQVqm7V64x2905G380vPY16ClGYDbQcQs/QrM16gdpqdN8W8qLgnF5DTtWVXbVJ5
+	 xS1xfv4JZQQxw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B1B1E506F8;
+	by lkml.kernel.org (Postfix) with ESMTP id 46015506EF;
 	Sun,  6 Dec 2026 10:24:39 +0000 (UTC)
 From: Ramses de Norre via B4 Relay <devnull+ramses.well-founded.dev@kernel.org>
-Date: Sun, 06 Dec 2026 12:24:38 +0200
-Subject: [PATCH net-next v3 2/2] selftests: bonding: test that the ARP
- monitor keeps UP slaves when it starts
+Subject: [PATCH net-next v3 0/2] bonding: reseed the ARP monitor when it
+ starts
+Date: Sun, 06 Dec 2026 12:24:36 +0200
+Message-Id: <20261206-bonding-arp-reseed-v3-0-fb916bc02d26@well-founded.dev>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -84,9 +85,12 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-bonding-arp-reseed-v3-2-fb916bc02d26@well-founded.dev>
-References: <20261206-bonding-arp-reseed-v3-0-fb916bc02d26@well-founded.dev>
-In-Reply-To: <20261206-bonding-arp-reseed-v3-0-fb916bc02d26@well-founded.dev>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NTQ6DIBAF4KsY1p1GwP7QVe/RdCEwKk0DBpTaG
+ O9epJsuTJcvM+97MwnoDQZyKWbiMZpgnE2B7wqiutq2CEanTFjJjpSVFKSz2tgWat+Dx4CoQbF
+ KneShEaLhJBV7j42ZMnojFgewOA3k/r2EUT5QDau5/nYmDM6/836kufFvKlIoQZwrXdVcCKrk9
+ YXPJzRutBr1XmPMO5H9SnxTYknSWAnFai4lxQ1pWZYPzZZwwSEBAAA=
+X-Change-ID: 20261201-bonding-arp-reseed-c24c7b5f99f3
 To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
  Paolo Abeni <pabeni@redhat.com>, Jiri Bohac <jbohac@suse.cz>, 
@@ -95,197 +99,62 @@ To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Nikolay Aleksandrov <razor@blackwall.org>, 
  Hangbin Liu <hangbin.liu@linux.dev>, Shuah Khan <shuah@kernel.org>, 
- Ramses de Norre <ramses@well-founded.dev>
+ Ramses de Norre <ramses@well-founded.dev>, 
+ Hangbin Liu <hangbin.liu@linux.dev>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796552678; l=4617;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796552678; l=1805;
  i=ramses@well-founded.dev; s=20260817; h=from:subject:message-id;
- bh=XuclwutymMjdNCg27ihb/lYHSL7IMusbb5sOc5Frb+8=;
- b=wXL+JIuHluLsf2sbRFU5IAXMpTfh/z0vci2RpfHQ1zy7UdlBBMTp+TrtnzFKEsmCvSsHix+SG
- BE9WFvm0x3ZC7LhQyEq3QsGfcs3GAD4QDjsXF4Nk7174Kh3i/xRs+KF
+ bh=nDjv/k08RF3M+3ou7tBmbHwgZcYKEGw6aCizjEvRHmM=;
+ b=m+MkArTkmHddj15fciEK6RTlsumYnAYl+HV18v3C6cMvJuUMlLE50sS84LhTESRmoKzrIMDMS
+ +0j0G9KxbGQAIK7k/rb9VgiQZwijbqIWw961DlbWcRmdHp4vIUQ082I
 X-Developer-Key: i=ramses@well-founded.dev; a=ed25519;
  pk=1vBXHBVeJBMaC+2Zuonl0QQhEgGIQHERyF5RZNnrCmw=
 X-Endpoint-Received: by B4 Relay for ramses@well-founded.dev/20260817 with
  auth_id=957
 X-Original-From: Ramses de Norre <ramses@well-founded.dev>
 Reply-To: ramses@well-founded.dev
-Content-Transfer-Encoding: 7bit
 
-From: Ramses de Norre <ramses@well-founded.dev>
+The ARP monitor timestamps are seeded at enslave time. When the monitor
+starts later, those seeds can be stale and the first monitor run takes
+the UP slaves down. This is the follow-up announced in the v5 cover
+letter of the last_rx series. It targets net-next because it builds on
+that series.
 
-Test both ways the ARP monitor can start after enslavement: bond up, and
-arp_interval replacing miimon. Both fail without the previous patch.
+Patch 1 reseeds the slaves when the monitor starts. Patch 2 adds a
+selftest that fails without it.
+
+Link: https://lore.kernel.org/netdev/20261030-bonding-last-rx-v5-0-0b9b653f2f94@well-founded.dev/
 
 Signed-off-by: Ramses de Norre <ramses@well-founded.dev>
 ---
+Changes in v3:
+- Patch 1: require netif_running() for a fresh seed (Sashiko).
+- Shorten comments and commit messages.
+- Link to v2: https://patch.msgid.link/20261203-bonding-arp-reseed-v2-0-de49c2a3bb1e@well-founded.dev
+
+Changes in v2:
+- Patch 1: only give a fresh seed to a slave that is UP and has
+  carrier, only move the others back (Sashiko).
+- Patch 2: use net/lib.sh (Hangbin).
+- Link to v1: https://patch.msgid.link/20261201-bonding-arp-reseed-v1-0-984d4a3991cb@well-founded.dev
+
+---
+Ramses de Norre (2):
+      bonding: reseed the ARP monitor when it starts
+      selftests: bonding: test that the ARP monitor keeps UP slaves when it starts
+
+ drivers/net/bonding/bond_main.c                    |  83 +++++++++---
+ drivers/net/bonding/bond_options.c                 |   6 +-
+ include/net/bonding.h                              |   1 +
  .../testing/selftests/drivers/net/bonding/Makefile |   1 +
  .../drivers/net/bonding/bond_arp_monitor_start.sh  | 145 +++++++++++++++++++++
- 2 files changed, 146 insertions(+)
+ 5 files changed, 214 insertions(+), 22 deletions(-)
+---
+base-commit: 02e8a63b4685a4321c60d562edabecc097f4a0d9
+change-id: 20261201-bonding-arp-reseed-c24c7b5f99f3
 
-diff --git a/tools/testing/selftests/drivers/net/bonding/Makefile b/tools/testing/selftests/drivers/net/bonding/Makefile
-index 46d9fede59185..12276c942506e 100644
---- a/tools/testing/selftests/drivers/net/bonding/Makefile
-+++ b/tools/testing/selftests/drivers/net/bonding/Makefile
-@@ -6,6 +6,7 @@ TEST_PROGS := \
- 	bond-break-lacpdu-tx.sh \
- 	bond-eth-type-change.sh \
- 	bond-lladdr-target.sh \
-+	bond_arp_monitor_start.sh \
- 	bond_ipsec_offload.sh \
- 	bond_lacp_independent_control.sh \
- 	bond_lacp_prio.sh \
-diff --git a/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh b/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh
-new file mode 100755
-index 0000000000000..0676a3ff189f9
---- /dev/null
-+++ b/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh
-@@ -0,0 +1,145 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Check that the ARP monitor keeps UP slaves up when it starts after they
-+# were enslaved: on bond up, and when arp_interval replaces miimon.
-+#
-+#  +------------------------+
-+#  |  bond0 192.0.2.1/24    |  h_ns
-+#  |  eth0          eth1    |
-+#  +---+-------------+------+
-+#      |             |
-+#  +---+-------------+------+
-+#  |  sw0           sw1     |  sw_ns
-+#  |  br0 192.0.2.254/24    |
-+#  +------------------------+
-+
-+# shellcheck disable=SC2034,SC2329
-+ALL_TESTS="
-+	arp_monitor_start_on_open
-+	arp_monitor_start_on_interval_set
-+"
-+lib_dir=$(dirname "$0")
-+# shellcheck disable=SC1091
-+source "$lib_dir"/../../../net/lib.sh
-+
-+require_command jq
-+
-+# Assigned by setup_ns.
-+h_ns=""
-+sw_ns=""
-+
-+ARP_INTERVAL=100
-+# Longer than arp_missed_max intervals, so the enslave seeds are stale.
-+ENSLAVE_WAIT=1
-+MONITOR_WAIT=1
-+
-+setup_prepare()
-+{
-+	setup_ns h_ns sw_ns
-+	defer cleanup_ns "$h_ns" "$sw_ns"
-+
-+	ip -n "$sw_ns" link add br0 type bridge
-+	ip -n "$sw_ns" link set br0 up
-+	ip -n "$sw_ns" addr add 192.0.2.254/24 dev br0
-+
-+	for i in 0 1; do
-+		ip -n "$h_ns" link add "eth$i" type veth \
-+			peer name "sw$i" netns "$sw_ns"
-+		ip -n "$sw_ns" link set "sw$i" master br0
-+		ip -n "$sw_ns" link set "sw$i" up
-+	done
-+}
-+
-+bond_create()
-+{
-+	ip -n "$h_ns" link add bond0 type bond mode active-backup \
-+		primary eth0 primary_reselect failure \
-+		arp_ip_target 192.0.2.254 "$@"
-+	defer ip -n "$h_ns" link del bond0
-+	ip -n "$h_ns" addr add 192.0.2.1/24 dev bond0
-+}
-+
-+bond_enslave()
-+{
-+	ip -n "$h_ns" link set eth0 master bond0
-+	ip -n "$h_ns" link set eth1 master bond0
-+}
-+
-+active_slave_get()
-+{
-+	ip -n "$h_ns" -d -j link show bond0 | \
-+		jq -r '.[].linkinfo.info_data.active_slave'
-+}
-+
-+link_failures_get()
-+{
-+	local dev=$1; shift
-+
-+	ip -n "$h_ns" -d -j link show "$dev" | \
-+		jq '.[].linkinfo.info_slave_data.link_failure_count'
-+}
-+
-+active_slave_is()
-+{
-+	[[ $(active_slave_get) == "$1" ]]
-+}
-+
-+slaves_check()
-+{
-+	local dev
-+
-+	slowwait 5 active_slave_is eth0
-+	check_err $? "eth0 did not become the active slave"
-+
-+	sleep "$MONITOR_WAIT"
-+
-+	active_slave_is eth0
-+	check_err $? "eth0 is no longer the active slave"
-+	for dev in eth0 eth1; do
-+		[[ $(link_failures_get "$dev") == 0 ]]
-+		check_err $? "$dev went down when the ARP monitor started"
-+	done
-+}
-+
-+arp_monitor_start_on_open()
-+{
-+	RET=0
-+
-+	bond_create arp_interval "$ARP_INTERVAL" arp_validate all
-+	bond_enslave
-+	sleep "$ENSLAVE_WAIT"
-+	ip -n "$h_ns" link set bond0 up
-+
-+	slaves_check
-+
-+	log_test "ARP monitor started by bringing the bond up"
-+}
-+
-+arp_monitor_start_on_interval_set()
-+{
-+	RET=0
-+
-+	bond_create miimon 100
-+	ip -n "$h_ns" link set bond0 up
-+	bond_enslave
-+	slowwait 5 active_slave_is eth0
-+	check_err $? "eth0 did not become the active slave with miimon"
-+	sleep "$ENSLAVE_WAIT"
-+	# arp_validate and miimon cannot be set in one request.
-+	ip -n "$h_ns" link set bond0 type bond arp_interval "$ARP_INTERVAL" \
-+		arp_validate all
-+	check_err $? "Failed to switch to the ARP monitor"
-+
-+	slaves_check
-+
-+	log_test "ARP monitor started by setting arp_interval"
-+}
-+
-+trap defer_scopes_cleanup EXIT
-+
-+setup_prepare
-+
-+tests_run
-+
-+exit "$EXIT_STATUS"
-
--- 
-2.56.1
+Best regards,
+--  
+Ramses de Norre <ramses@well-founded.dev>
 
 
