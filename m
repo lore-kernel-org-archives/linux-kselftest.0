@@ -1,75 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796678819;
-	b=I4uCQfalIK8tHem8xcpR6uRgl6czkmVN7041C3kom/L54vNyJrXLCuUccixsDct4GTBT
-	 EOeLpliBgt7DsAn0zn+mPrTRzJXrme9YOYpSL4AmBHbxv7HXx49JZ9GvA9oRcA47/7lrO
-	 WwisC+psjhmwaQTveTVAi8NoVgceRoX7zXuhAIaJt7LVpKPCIHUpEE+0Up4TunWsHEz4N
-	 iXsnuiD1i9STHFxdsxkYvcj2ORfU2DygjoENBgE/FIpjv8+Muqu2zguEjENM1KQNzKc6F
-	 vfPXMBExIumP2yK4i763PR74aiLT5rThcQvjFxumEjhZVHyczw5hCR6QJs6SlUGDeGQ==
+	t=1796679162;
+	b=tyrNFufPs/pbI3uizGhLBrJ5VhnteqmM7r2PkgU5adA2mUev2D5hAzcmM6sMCIscgndd
+	 8nOwzzUPKLYLWKAEnsoZ3ZE4XgxuqD8e94/DynafVFCh6PjCOZOM3XvzwAoTka+I7Zg3t
+	 /NRsUuBf8O4aWn4Arx7OSG67B7ISdblfixISDMQX/myjYfIWWO40MXU5CSLYCKP+Pjrea
+	 bYzSlQqovxFHAG+fPUO2qX+u6bS/0fE/E5xkt/HSm3iQW6TdmE93BN+19tvQI5mSzgkjz
+	 m8Iirgo/JzFAk5Z+wyyEncGeaHfCKhR4WdnIAGrJLrZNGy8Y/YRxP5y+DdBtkq+Dv4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796678819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679162;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=VWazz0tGGXjarvba8sqkC02qPkhvWBQU7f8zXzcNn+g=;
-	b=Yw83MrKC7J/pzXPE8nQSZW0rdngitreJyaUQITzeOAdBdRS5VvcnZn1HTyJy0+YjIG3q
-	 88mr8yHKgeV+p1CZCkYdElFUFmPf2EK548ifwQqRj65j6Fv01sJPtMDUSt4d/ChqB4+rK
-	 GPbDE4ujffCxyyOlmo5lOVxjjOfmHCMkcRsFtFFgB2Xku2xd8Sqc5mMx2vYomEd7vNz8g
-	 yI5LLrECu8fTI3Vv+VigDwnPjzVjGOb2Ot2sKV3VEO4jTypwshuuHGFQ3kI8kSOwLST4D
-	 q6U+zE9bF8hB0PcrdhV0+pBpZuz9HGCJ2H9PFl9w+3yPlQwSRm8rvGDqaXg8CJ4YRFQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=klKmX9oRhio4iC1irGzRG5IvZHtU7TBbDSUlK03tJzk=;
+	b=KPKbNmFDnd7eE9rYcfzOhWpKkfy+Oto3X358QPZSCBbA0wTCF3c3qFNN82uyKCWn5wQk
+	 O7JEQ/97b34PMaZISmTVWflriniSRgh1bl/uw4h6HhBVPgd3LWpyISdZuivv3AmMUQrA3
+	 5MW129qw7fHPKv6ZZY7fXzD7SYZOAFHAkgR/+HIAw0fJbR1h6V+M9AEwTtwt0/ExBjRYC
+	 Q7yO+zQIR2q5+lYFJfr1+E+AsrTuBqBKFlKk9D8mg/mPcf+TSgDz8j7GOAwuWzsryJjZl
+	 zyKKuqCIUQU9QammbKSxE/3lCb0e++bvPHpETJnLj3tRUfQc7Ap0QZzpEm1ac/FfuQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q8aqhiJM;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SRZ1D7U7;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F7A606A6B6
-	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 21:26:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2F7A606A6B6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCA4606A330
+	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 21:32:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACCA4606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q8aqhiJM
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-383ec96a7deso233121eec.1
-        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 13:26:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SRZ1D7U7
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38431138772so5373506eec.1
+        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 13:32:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796678818; x=1797283618; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VWazz0tGGXjarvba8sqkC02qPkhvWBQU7f8zXzcNn+g=;
-        b=Q8aqhiJMmhDvsU9OGDtq+SxW9oY85ZxfshKqz7ESshUIjndW2a+Njkv+kmBfgAaMGL
-         3rSrRQ5YqIGmqazMB6sL2fnwxgRhPbOCz2zkUqFc/dvSkUxSIt+jSpJVHn7g5xPCQ5GE
-         7O6UrPO9kyO9SjGLMfVnt7r74MufMi+p9XaRUYFgqjR4Hs2jDvSYWtSt5DFY1iHUvs7e
-         CXWfn0RQtkn+PaDU1cFWaNIjiTx1zIbijQ3t3v9KmQw85nSYgk9n8yibBZCDdhivLNjV
-         8dbO9y2fCNXH1yR1XxjxVfIZMgtcAJOsP0GJVBR556JOLl4JORlx6TwK1AVOUm+3nBSU
-         3TSQ==
+        d=kernel.dk; s=google; t=1796679161; x=1797283961; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=klKmX9oRhio4iC1irGzRG5IvZHtU7TBbDSUlK03tJzk=;
+        b=SRZ1D7U7eB700qg/8eWQyj5uMAxpqiLt7GjqS8Him9xc7HeUzAVKqcuhOxxqQXAQWh
+         H+91JtafhwbcGU3boxrPByD+lkVRJNt0aTkaLfaYODQHjlBGay04M19COBZ6gvLQPLsC
+         O5UBqLcrxjHcjcyFsBQzzYgMQjhUPxBx5Au1fdFr/JDNEbLCdfMIBx6gHuIGYzeBnILQ
+         eHTxoo/fgla/hqQgMJBKYZAo7zKgT6EmG80u4pH1V5Z8hkTtVm7mIqNMgp7TX+7NCbIs
+         tkn8K+MfUH8uxBkcGchXjuvlL1waXumTAWEvJYem70CaVtiushaEg2c1vPNOwnpRResb
+         NDCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796678818; x=1797283618;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VWazz0tGGXjarvba8sqkC02qPkhvWBQU7f8zXzcNn+g=;
-        b=umfANPboEbdSkeyzmiMMvfLb7HBoWOOb1XmMKb1ME4/A8jQYhOA+NQWqFybcCh1lqM
-         8UlLuRtcUEBGB1bVzVSRKVRXVf8dwpNPjqK7l3gAx3doauccS0hMD/DYMrGzbg0MzzbV
-         TZhfzuw87jEqE+3mPxfuTjIx4/SXbXnZ0RVHdINLL47fpiLsMhe3fOWe/EuxiJpEBOuh
-         M/VreU3d1B8qxal9RhdpxhU5fITxhGuwQTYS2b+X62HPsB8EcdttZPzqmI4FeZCW9O+f
-         Qa0xHJQpeIGS0izMsIB5xiNdCakFyXyJFZCC6qbgsw27QlxEs5VYCYmefs1KdQ0/LKDB
-         mRVg==
-X-Forwarded-Encrypted: i=1; AL+hErHtQvB7AeQEzEvFk1ABR3Q8czQkwfmD/QuqEak2/5IDJfmgjbRFdUN+n+TGrYQjPg6wGPT07QJ4pD62EcaFrfQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8PCzyrGYxvuvSVkfSUzaUoaszpzHo8X+spaAYONAwUL7FxyPa5
-	mhQcO9k9EHyqtqmrYmLASTtCu+1pYqrYsEVn8qdEqArw3AkZPgU3X23Py3Zpp+u2U3yPN5HQIt7
-	XiXBDoyYJqw==
-X-Received: from dlgj7-n2.prod.google.com ([2002:a05:7023:e47:20b0:1b5:b49b:ce13])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:438d:b0:1b5:c1c7:6a48
- with SMTP id a92af1059eb24-1b5d72399b2mr18509327c88.26.1796678817601; Mon, 07
- Dec 2026 13:26:57 -0800 (PST)
-Date: Mon,  7 Dec 2026 13:26:25 -0800
-In-Reply-To: <20261207212625.1532012-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1796679161; x=1797283961;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=klKmX9oRhio4iC1irGzRG5IvZHtU7TBbDSUlK03tJzk=;
+        b=l5E3zLxhmT6mfwNq1xAoa1ZMzPKlL9IWvWJ+WzoGkYxMu1/cypfhQrvyxggxnCrlnX
+         BJghIQtNRPK1uHE7lkSmi05NTjS/Kq47ZRxa+zonGlqQ8b/7gtf68fb8bFxo0ycffthc
+         6MpTaUpnWXDMaAJ9dqV6HB/erjg4T43eacj3sxR7/Uds0QfiXPbshyKpUF/Y005R9q6q
+         brR+cT+qEQtCVGnfiEDj5o7fYcGuEPZpzskUoesiOXqNx3ozRsXQcMXKIvHeUsYRm4e/
+         Hn4FHj1FtceHN6xdOY8retrAK6VKwFpgtOBM3BWvOsETNdXuk5lCpQuSFj8+2oOM7knX
+         iHZA==
+X-Forwarded-Encrypted: i=1; AL+hErF6hBhRVIgQiO8QtXR1gzZ8mOY1lQFzg+brKwgZwd5cSzytwuXsyJd2Zo1jYfR0l7eNtNmZMuM47bT77om84T4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/6r4BDrRYswfZiNc7H7vj8JROK+jSfHJf6jGJedpbCzmlyoKH
+	ZDenT2873bTkjwJlMx5B9MGJaz7gRl/soY1sXz0IPvvl37MIIuTHBpnov3zUTn1Ctn0=
+X-Gm-Gg: AZFdTZc6LTfA7D5KRhvSE2BXa7LfkqAJ6FrNFFW1WpVZAepmSNO00X8WbZR3lXvF5mT
+	KkZOp8Z94ZpBRXLoXhI4GHsdp7pu086PWtht6HOhmN7Edva3ovothjYnrwOILY0MRbp6wK7c/4V
+	yYf2BCIHviJTiTr1fPVq79o4pB9HjX/QHe3h64K+LpnVwvvmpkeUQvDAR8oF79guzfUGovEk1f+
+	RZeKZwHa6bwxVN0Fo2IO9Syuw9b6eLMcceewmxP+4Bfp7UhkaTRCx8MD5oCp7W6DqZCGl+Ca9F/
+	NLznTTcbX6Q30reqnm2CqjekMCRHzceXX530XgPp2MzEPGgXvHvq7WZV0WwnquFOxfLrj12ZRF9
+	quJEuz3lD0X8i6A/32v5Nf4Tzef+WbNct0E15mfv2FrhU8tvdtO0LFIvrBdKtEqr1OXphMB6ob+
+	leh6HQlNQXC9Q43MlI16En3LcCf0Bxaq9vhNtLzOkFiYs7Kp8MamLtaLEBYDBJ2AVlcQn73Q4mc
+	k0CPandHPfdIEhe8P1NtSLMOcP0KUX7iI5nGgc+uadzMR1/IXgkGXxFenzYZF5wRP8WSEDGJZc8
+	nHxSWssbbxQ7nplTclPq284fnxsKzRHljM5uFAJrro2MMnkoIbr1iLsJsloHjQh9fnH/ovyadCY
+	HpQSpleV+Z0R4pLIiwLxkbDKtDS4BokFHDwYD2Yhk+KiIrXGB0g==
+X-Received: by 2002:a05:7300:d10a:b0:386:b896:319c with SMTP id 5a478bee46e88-387522101a7mr12443900eec.35.1796679160841;
+        Mon, 07 Dec 2026 13:32:40 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm46056721eec.5.2026.12.07.13.32.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 13:32:40 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+Subject: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
+Date: Mon, 07 Dec 2026 14:32:38 -0700
+Message-Id: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,68 +91,85 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207212625.1532012-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261207212625.1532012-9-irogers@google.com>
-Subject: [RFC PATCH v3 8/8] MAINTAINERS: Add Minimal DWARF CFI stack unwinding entry
-From: Ian Rogers <irogers@google.com>
-To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org, 
-	mingo@redhat.com, tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, 
-	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org, 
-	mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	linux-riscv@lists.infradead.org, shuah@kernel.org, 
-	linux-kselftest@vger.kernel.org, acme@kernel.org, namhyung@kernel.org, 
-	linux-perf-users@vger.kernel.org, jremus@linux.ibm.com, 
-	indu.bhagat@oracle.com, wnliu@google.com, dylanbhatch@google.com, 
-	Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMOw6AIBAA0auYrSUBCki8irEAXHUt0AD+Qry7q
+ OUrZjJEDIQRmipDwJ0iLb5A1BW4yfgRGfXFILlUQnLN/HIYSiyli9nBKW2V0MZxKMEacKDzm7X
+ d77jZGV16D3DfD7norsduAAAA
+X-Change-ID: 20261207-nowait-tty-bfc67b617ac0
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+ Daan De Meyer <daan@amutable.com>, Christian Brauner <brauner@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>, 
+ Willem de Bruijn <willemb@google.com>
+Cc: Jens Axboe <axboe@kernel.dk>, linux-bluetooth@vger.kernel.org, 
+ linux-input@vger.kernel.org, linux-ppp@vger.kernel.org, 
+ netdev@vger.kernel.org, linux-serial@vger.kernel.org, 
+ oe-linux-nfc@lists.linux.dev, linux-kselftest@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-Add a MAINTAINERS entry for Minimal DWARF CFI stack unwinding covering
-the core .eh_frame / .eh_frame_hdr bytecode interpreter and KUnit tests,
-the user-space PT_GNU_EH_FRAME VMA unwinder, and the deferred user-space
-CFI kselftest.
+Hi,
 
-Also add arch/*/include/asm/unwind_user*.h to USERSPACE STACK UNWINDING
-so architectural unwind_user headers on x86, arm64, riscv, and future
-ports are routed to the user-space unwinding maintainers.
+ttys have no way of being told that a single read or write shouldn't
+block. IOCB_NOWAIT is never looked at, and the files don't set
+FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
+io-wq or issues it inline once poll says the tty is ready, where it can
+then sleep in io_uring_enter().
 
-Signed-off-by: Ian Rogers <irogers@google.com>
+Patches 1-2 are prep. The line discipline read and write ops get the
+kiocb rather than the file, and the read op becomes an iov_iter based
+one, which gets rid of the 64 byte bounce loop and the cookie
+continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
+and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
+FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
+failing a nowait write with -EINTR because io_uring task work is
+pending, and patch 6 adds a selftest for the io_uring case.
+
+One behavior change to note from patch 2: with VMIN above 64, a
+non-canonical read no longer returns after the first 64 bytes.
+
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- MAINTAINERS | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Daan De Meyer (2):
+      tty: n_tty: don't fail IOCB_NOWAIT writes on signals
+      selftests/tty: test that io_uring doesn't sleep on a pty
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f49dfb82fa2..d127c53343fc 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9497,6 +9497,16 @@ Q:	http://patchwork.linuxtv.org/project/linux-media/list/
- F:	drivers/media/usb/dvb-usb-v2/dvb_usb*
- F:	drivers/media/usb/dvb-usb-v2/usb_urb.c
- 
-+DWARF CFI STACK UNWINDING
-+M:	Ian Rogers <irogers@google.com>
-+L:	linux-trace-kernel@vger.kernel.org
-+L:	linux-kernel@vger.kernel.org
-+S:	Maintained
-+F:	include/linux/unwind_dwarf_cfi.h
-+F:	kernel/unwind/dwarf_cfi*.c
-+F:	kernel/unwind/user_cfi.c
-+F:	tools/testing/selftests/perf_events/unwind_user_cfi.c
-+
- DYNAMIC DEBUG
- M:	Jason Baron <jbaron@akamai.com>
- M:	Jim Cromie <jim.cromie@gmail.com>
-@@ -29285,6 +29295,7 @@ USERSPACE STACK UNWINDING
- M:	Josh Poimboeuf <jpoimboe@kernel.org>
- M:	Steven Rostedt <rostedt@goodmis.org>
- S:	Maintained
-+F:	arch/*/include/asm/unwind_user*.h
- F:	include/linux/unwind*.h
- F:	kernel/unwind/
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
+Jens Axboe (4):
+      tty: pass the kiocb to the line discipline read and write ops
+      tty: turn the line discipline read op into a read_iter
+      tty: honor IOCB_NOWAIT like O_NONBLOCK on read and write
+      tty: set FMODE_NOWAIT on tty files
+
+ drivers/bluetooth/hci_ldisc.c                   |   7 +-
+ drivers/input/serio/serport.c                   |  10 +-
+ drivers/net/ppp/ppp_async.c                     |   6 +-
+ drivers/net/ppp/ppp_synctty.c                   |   5 +-
+ drivers/tty/n_gsm.c                             |  15 +-
+ drivers/tty/n_hdlc.c                            |  60 ++----
+ drivers/tty/n_null.c                            |   6 +-
+ drivers/tty/n_tty.c                             | 195 ++++++++++--------
+ drivers/tty/pty.c                               |   1 +
+ drivers/tty/tty_io.c                            | 112 ++++------
+ include/linux/tty.h                             |   8 +-
+ include/linux/tty_ldisc.h                       |  16 +-
+ net/nfc/nci/uart.c                              |   7 +-
+ tools/testing/selftests/tty/.gitignore          |   1 +
+ tools/testing/selftests/tty/Makefile            |   2 +-
+ tools/testing/selftests/tty/config              |   1 +
+ tools/testing/selftests/tty/tty_io_uring_test.c | 258 ++++++++++++++++++++++++
+ 17 files changed, 466 insertions(+), 244 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261207-nowait-tty-bfc67b617ac0
+
+Best regards,
+--  
+Jens Axboe
 
