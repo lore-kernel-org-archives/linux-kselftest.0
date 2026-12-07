@@ -1,89 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679171;
-	b=Q82tDIqsWIkDsOsoT/oFaZUhdsvuUBtrMv+4IxVRAIPWuoOk/t/dPejoKAtKYwQ8cQLs
-	 aXHqOBeWVLxBDJufVsu5yQwbe/fsT+fUYpZ+23tjFdRGEtuzuS0eRrbMAvp3Pl2VU4e5i
-	 hB+MnV6VdpIwA4dax5xBGx3oja5M5DSJ5FsfsDpr8XAKShm5vYPtlKLceAfREOTDVGhSA
-	 2VCKAWVHhk6jjIO2SOgNczm+DMEfhcH6Evm1MU2aRq4N8EFT5YzQybrADJ1RLw74eTzk8
-	 FN3Eks+q2O6ly9g7IS3vcT5sYRgGc284oAEtU7YX5WNgMzlRxJziaqTpq5/gsczBy0w==
+	t=1796679417;
+	b=JRnIpjIN9uiXrCC2r8kthhWy+g/MyudpQYOjOpl6JLMHEcPw0wQ/Jwtyd1PwZEGtUR3+
+	 jQoOLEMRwtQXjYHId5ib+Tlk0xSR1MlPLmQ4CvCzvMLX/R5aDG/zT8ADJ9OBbYEsgmdlY
+	 zfk8otSKQ4D3qf3q26Ss8sCNBZvPpS8AzgDwHfeVMQ9c8gZ0OSaC0O9PWYx5CNLrg7Wzf
+	 vT0q9c2BPbwXJiqoci2sarjiFjDOyPbmKVQ3h6q7CnQpf6pk147Ui4YF6RkGnx7tUuEma
+	 yBiwgzmytW79nJgOMW+fpCLJbRTmMZ7UR+umNgXEE4RW9e9dP0hWuA6Lsrx+xBC6NqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679417;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=1CS6YC8CwtzPt6hl7T/J5BNeAejbPCQwUuKGySb6Yk4=;
-	b=XZYD4rlm2EAlhy0I+MfuTwGTP/5BvHfGP5BG3Co5h+NXZWDy/VzOHx1RaR2U9EosgSba
-	 /tuqJ5X37RwyInHZceABGAITeElR4dJvFSsW1YszlPwkcjhHiqMQqDAJ7uvkzj1t4G3qv
-	 +hKeTXgQ7b/z4LA14vUCVZyHKbQDxivt/W1zvqLt38aslaMbhJ7aH3ymq5X5vf0oEpIHg
-	 FdYhZYa7ldDRiSJJIzO52WVz32GuMcY9AWDoBxsAFBSLTms1YGbVsmu+/VQhTAcz1gAI1
-	 Df16rIqJpqhh9iK6kgeD2PHZdJ7OpvwFkwPc0IGJvEtX9fTLeYm/Pr2ki86Oi++GWqg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2v/7wAEIt5sQCanKIwPlBh9Ni+LCwyHZDKVB2RCzvvk=;
+	b=dY/XX3c2houBYen8jQ6LwmA15F3V4shDojSlls9kfYxvJ9NKrdTxhi8U+mgg0sWhLOen
+	 nzA9ClXTwrsKo9ESMAof4H5H9kIV1IKvOw887ruB/enhwzuZ3nPfSrnfUBdki9eY49Dkx
+	 gs9Vrfom2sw6Dbd2xvwfGpbFrAUCTrfs4zhFOBsGgaknwrzECkaw2HNk++6zzzJ+zVmzN
+	 gd8YNxjxccJ7zKcNu1G8nIqrscFoyNpbJruILvchRj1wJQZWc2F+5FGjkkf30ZdFWcdGX
+	 u20acS293U6oFTm2CNLnoHq9tilniDC/ruWWYqclz2ixQMYysIX1q4n0qemYSPPnaag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Jz9h+bfO;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTVLbbwn;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CB8F606A32D
-	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 21:32:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CB8F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEEB6606A32D
+	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 21:36:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEEB6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Jz9h+bfO
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38190551625so5024270eec.1
-        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 13:32:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTVLbbwn
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb6756bb1cso2499395e9.2
+        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 13:36:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796679170; x=1797283970; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1CS6YC8CwtzPt6hl7T/J5BNeAejbPCQwUuKGySb6Yk4=;
-        b=Jz9h+bfOr123NlIFSVpLFv4Q5KpxSGoMB9mUrohppCxPR7wc51cvWCXQvFo0lSpBGQ
-         HhGlRYKjKf7Y099AQTkUMeBtDyWp0gH4DeSSF9JnEBBAia2PRxmILEczE2yNeYsjIiO3
-         jaPPvHGY3zeskHXl8KYk6r8xmE0QP6L/X14HbDknkPD/LUvZ1HYIjzjDaqPyPSbrowG9
-         cNOfWOawKlJ7sqHyK2HCcIq8br4cqlpugurBzRP1lY9ODrFhSmbhxsQTctGea+h7fk8V
-         w2ClJvYy/fVCv3mgZmvNStWqoMaZgP/TP4EM+kJYj4Pmh6uihSw/YlqcoDrEYZWyRntV
-         0RsA==
+        d=gmail.com; s=20260707; t=1796679415; x=1797284215; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2v/7wAEIt5sQCanKIwPlBh9Ni+LCwyHZDKVB2RCzvvk=;
+        b=OTVLbbwnztCLoXIWa9fzQcWjjRtaJ6TB+HNJvf49xmkWAZxV8WbxTfAX4WJUAe1QQV
+         24wI/fQ/poakuZOFUsKal8y6z5MUNkshu9P0sDiDLeajMl5vc2y4TQp+TmrBGdM5zkp3
+         gLjZgGmJyRbRu9U7ll4PxbE0sd+WsTWROyAsga7gXnZPQvb9gALBXdXJMwt2KNXX2sio
+         SJXJwHucFvU0lCoWr8xV1bVVV68nqzQBLckaSE2m4LQ2B0XEq1toeO2oEAo5J3NI4Xkd
+         TxJedFmuIPtsc6vtpTvvScOeF7JH49lA1LeNaCl6etb53gE0dR9QXqwI95TWxeakNo8s
+         UYhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679170; x=1797283970;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1CS6YC8CwtzPt6hl7T/J5BNeAejbPCQwUuKGySb6Yk4=;
-        b=fDUdMp7gw7V+t6lgF4UWWUww8ArqDZHSLSLnxBfHF25mI8E/ciTn0RnT5PrYwlcxOI
-         F4fysigddn7oNC1aj7S++BfIXRglNNNWg0aYdupzAW7EiPZpCuP/Hz2seqCJVZHb7Wqy
-         gaqbJesVOHOLRlIT/Sor3Wsz6f9cOSJA4nnntlkqEogHxIloch8lKm1WTZt0aNoplkZ4
-         2LiYH/ojb/69alz5PGMG5hTc+e9BcDEjgJd8PBppfVhcUys27LiMQIYFEqSo+j9EzR/R
-         lIjtbb4PuIS9Oxd/IT2YZGRpGQWPIfuFiPmsH428FUWZQihlYxjMBxXkWx9PcqBjHIOV
-         SdFw==
-X-Forwarded-Encrypted: i=1; AL+hErG/ddRLEoYDnmfA6VPNZBGV37S4oLtwOgUHOY6ZJZ+CokK1j78ssG0qn6VkC7vWP4Jhv5C4Dz0kFe0m2J94ps4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uET2+eas/gP4JEubqFFc638mUs9c8kT/mlckXI1RFs1/lpOShd0
-	9qXw8sEGIybROb8nxJBqDFGGg/DCQVT2Bf2lZnKZLN/xvU2XuUP2vmLusYmbXtOBEvQ=
-X-Gm-Gg: AZFdTZdp/2TYR3sq6GYr6KE+bNubFv2bBn3xrjxCVa7gaNMP77JxwRhfpE7WMD/TJt9
-	thugTyi2kJWbl8kqaNvY9NEaNwq5eBJJVLFnPDlQqp9OlvK18+Og6BpuV0S6nFYFi6FEaQ2lDjM
-	3v2NcEUeiKtI4NWS5BemvcL5gz/1IoNRLyHd2uBQgac2LzrHwwXIzkzEiqPO/6XzKLz9pW1q299
-	GxsINjYym5bweULCpyu0hDutNPHWky53N4TPXuiEe/RCerpB02/dhs5Teqt940NZFmiKPJniFtE
-	K7ho6te3qYDIjP9mVHtrBhkIqWmF2hJinGAjVZW+FADkYc42+UsEKf1OFx44sbmho6Xh1AGOsjd
-	p0IwQ24rQbOTwWR6O7BMl1Gr6NtbaSyz8EWSG1UvaOOzm+fE0zvQQh+5cqO0brRcshQOAcN7rUb
-	jjRRZ7GmUdaNA8n5mKNNblGgMBX1AubX1rHBgggTGe2h0IA2CDhojFG4dkEZguEksB9q0X2jFCF
-	JrictE6ESaQ5pNoexvlqh9XwwhvLxuumW74jivZJ4i0KxXh9gV+2Eam4CDoOpMtpWNtSgNsagls
-	PS3L/tjo2Rd3QM80aKvjjQERGrxT/qFFDHVE8rOlxgmMhv6kyzFWtTEY8iecW24Ar9yGurSfOGi
-	iiPD9j88HEBWkFX/yWHySs4HACd5HI4i464q0KEhmgW2v/I0f
-X-Received: by 2002:a05:7300:56a7:b0:374:ba43:ae2e with SMTP id 5a478bee46e88-38752162d3cmr12887337eec.14.1796679170083;
-        Mon, 07 Dec 2026 13:32:50 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm46056721eec.5.2026.12.07.13.32.49
+        d=1e100.net; s=20260707; t=1796679415; x=1797284215;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2v/7wAEIt5sQCanKIwPlBh9Ni+LCwyHZDKVB2RCzvvk=;
+        b=z3WS134D+1IW7Yd2r2koHVWjkDM3UHGbsOxMXh3hnalGS3pHGiHy5BpVH8+heIWbyr
+         0rl/XMJsSJLuadVICL7l6TuV99OmaJNgDf8RwLqeSXamkfRaQ8aKne3cYOkva3xi2E/O
+         RpYLDAsZLya37slEsF+H8gNDkhqgQVh34M+IL/sMenS0FBBuvC/eHU+lovXblWWC6IE4
+         GC4089mYBAPoptzcjXfqcRKqsGmuOWyAAhANuo77/MZvGgZ6K+q3tYqihPEXZgJHtVVT
+         piDqdbEWIGUrD4HeIlih6sAMdIeVwivOqV4C/4VtTfC642QqgWT8ykRNG7/f4zczpaYX
+         1tKw==
+X-Forwarded-Encrypted: i=1; AL+hErE6KeVrHBfL2rITQzEaOCfQv8rKFErqhGWamAAlp4n8eIXUcIFFrxQzkQuRILSmvaxlNrECfzX3LaVqRid2z88=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+/lwsfwNeVgQzx+XYrlzsl+6r/06BsS+J38A9H4shqTKg1I8m5
+	ZHfFAtC0zhfB35oJW2vel5Rc4blHq3cAN7RyAc3K+Q8Iwmh0oIo5gzwZ
+X-Gm-Gg: AZFdTZdyN3PGoviedoEYXy0HI1z2aabrhpRZddxK2J2Glm0uakfmQ8E5/suwVIdWwYC
+	E7hcKx2mABmnMc8zCtfGzBdIeSWOM9StS/pX7CblJFs4SNi3bRM8m5LEuFwpv4yWejzaavpDXZ4
+	Qw8LYvXHN0LQC5rUxGELDCK0IDBvBjMqA6uAEuALb+tFyo56u95L7KaoT9dQ310TbUBAd4qLDiQ
+	F+otU7K8DJXJI+xlggaCA4aagFytPEurl/HV76tiZxZELdUcip5r8IUv+dL/YPST+B2UtALVYCk
+	QM3Hrc/7watN+FmgN2uSeEwI6u2K4JA3qD637W+X2bCkvDqfTGK9SIMuOrBCD3DYyg8Ao08Ybpi
+	r2fCpABHnMVeCYyVnUqrwuKZO/3KVd/ImSDV71r5Sd+RS2QySgDpQPSZpNwyH06w1SLw8t5h1sB
+	BU9XFrXsSdZ7H4XdwKpCS6ayPeguZqjeecbgxrKL6msPBLMuQ+Hrym1cZ0FS6UDnv07vCOC2a2V
+	/0F1/G+HAX95cl00pNc2H2smu56A+kktQYMa3fweKpiDWfGqzgOPxkeg7hXSvK3+28w9sYeTMxk
+	ZFjftZCtAZa3VgPJw8AkNK7AZDAAcTRWSqT97Z8Q2nlCU1PvRzPMFGikxS1sxrgT+Z9LYo+cMMF
+	znL+TRmigTtRsczvX9O86XX+1B0lVn+3erNlXWsz8BEwzEobthUocHZRMv133
+X-Received: by 2002:a05:600c:502a:b0:4bb:bec2:33ee with SMTP id 5b1f17b1804b1-4bbf109d05amr194305395e9.1.1796679414391;
+        Mon, 07 Dec 2026 13:36:54 -0800 (PST)
+Received: from L-022584.energy.envision.com (dynamic-077-012-155-244.77.12.pool.telefonica.de. [77.12.155.244])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06b4de3asm17951305e9.0.2026.12.07.13.36.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:32:49 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-Date: Mon, 07 Dec 2026 14:32:44 -0700
-Subject: [PATCH 6/6] selftests/tty: test that io_uring doesn't sleep on a
- pty
+        Mon, 07 Dec 2026 13:36:53 -0800 (PST)
+From: Xin Xie <xiexinet@gmail.com>
+To: netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	andrew+netdev@lunn.ch,
+	willemb@google.com,
+	shuah@kernel.org,
+	kees@kernel.org,
+	petr.wozniak@gmail.com,
+	qingfang.deng@linux.dev,
+	fmaurer@redhat.com,
+	luka.gejak@linux.dev,
+	bigeasy@linutronix.de,
+	xiaoliang.yang_1@nxp.com,
+	skhawaja@google.com,
+	liuhangbin@gmail.com,
+	stable@vger.kernel.org,
+	sdf.kernel@gmail.com,
+	xiexinet@gmail.com,
+	lukma@denx.de,
+	fmancera@suse.de,
+	danishanwar@ti.com
+Subject: [PATCH net v11 0/3] net: hsr: fix super-packet forwarding
+Date: Mon,  7 Dec 2026 22:36:48 +0100
+Message-ID: <20261207213652.1989-1-xiexinet@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -93,345 +118,113 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-nowait-tty-v1-6-ecbf614149f9@kernel.dk>
-References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
-In-Reply-To: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>, 
- Daan De Meyer <daan@amutable.com>, Christian Brauner <brauner@kernel.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>, 
- Willem de Bruijn <willemb@google.com>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-serial@vger.kernel.org, 
- linux-kselftest@vger.kernel.org
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-From: Daan De Meyer <daan@amutable.com>
+HSR and PRP tag, number and de-duplicate each frame on the wire. GRO
+and GSO can hand them one skb holding several frames, which the lower
+device then drops or which goes out with a single tag or RCT and
+sequence number.
 
-io_uring issues a read or write to a blocking tty inline once poll
-reports the tty ready. Let's check that io_uring_enter() returns at once
-for a write larger than the room in a pty, for a write without any room,
-and for a non-canonical read with VMIN and VTIME set. Without IOCB_NOWAIT
-support in the tty layer, the first and the last test sleep in
-io_uring_enter() until a SIGALRM interrupts them.
+Patch 1 segments GSO skbs before per-frame processing, outside
+seqnr_lock. They come from GRO on a port, or from a container attached
+to a PRP RedBox interlink through veth:
 
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: linux-kselftest@vger.kernel.org
-Cc: Daan De Meyer <daan@amutable.com>
-Cc: Christian Brauner <brauner@kernel.org>
-Signed-off-by: Daan De Meyer <daan@amutable.com>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
----
- tools/testing/selftests/tty/.gitignore          |   1 +
- tools/testing/selftests/tty/Makefile            |   2 +-
- tools/testing/selftests/tty/config              |   1 +
- tools/testing/selftests/tty/tty_io_uring_test.c | 258 ++++++++++++++++++++++++
- 4 files changed, 261 insertions(+), 1 deletion(-)
+  container/netns                  host PRP RedBox
+  prp0-peer ---- veth ---- prp0-int (interlink RX)
+                                  |
+                           split GSO into frames
+                                  |
+                           sequence number + RCT
+                              /          \
+                           LAN A        LAN B
 
-diff --git a/tools/testing/selftests/tty/.gitignore b/tools/testing/selftests/tty/.gitignore
-index 2453685d2493..47ab63f51f07 100644
---- a/tools/testing/selftests/tty/.gitignore
-+++ b/tools/testing/selftests/tty/.gitignore
-@@ -1,3 +1,4 @@
- # SPDX-License-Identifier: GPL-2.0-only
-+tty_io_uring_test
- tty_tiocsti_test
- tty_tstamp_update
-diff --git a/tools/testing/selftests/tty/Makefile b/tools/testing/selftests/tty/Makefile
-index 7f6fbe5a0cd5..d7909204f0b7 100644
---- a/tools/testing/selftests/tty/Makefile
-+++ b/tools/testing/selftests/tty/Makefile
-@@ -1,6 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
- CFLAGS = -O2 -Wall
--TEST_GEN_PROGS := tty_tstamp_update tty_tiocsti_test
-+TEST_GEN_PROGS := tty_tstamp_update tty_tiocsti_test tty_io_uring_test
- LDLIBS += -lcap
- 
- include ../lib.mk
-diff --git a/tools/testing/selftests/tty/config b/tools/testing/selftests/tty/config
-index c6373aba6636..7e63e1cf3e8f 100644
---- a/tools/testing/selftests/tty/config
-+++ b/tools/testing/selftests/tty/config
-@@ -1 +1,2 @@
-+CONFIG_IO_URING=y
- CONFIG_LEGACY_TIOCSTI=y
-diff --git a/tools/testing/selftests/tty/tty_io_uring_test.c b/tools/testing/selftests/tty/tty_io_uring_test.c
-new file mode 100644
-index 000000000000..c816cafae8f6
---- /dev/null
-+++ b/tools/testing/selftests/tty/tty_io_uring_test.c
-@@ -0,0 +1,258 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * io_uring issues a read or write to a blocking tty inline once poll
-+ * reports the tty ready. The inline attempt must not sleep in
-+ * io_uring_enter(), even when the request can't complete at once.
-+ */
-+
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <linux/io_uring.h>
-+#include <signal.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/syscall.h>
-+#include <termios.h>
-+#include <time.h>
-+#include <unistd.h>
-+
-+#include "../kselftest_harness.h"
-+
-+#define WRITE_SIZE (64 * 1024)
-+
-+struct uring {
-+	int fd;
-+	unsigned int *sq_tail, *sq_mask, *sq_array;
-+	unsigned int *cq_head, *cq_tail, *cq_mask;
-+	struct io_uring_sqe *sqes;
-+	struct io_uring_cqe *cqes;
-+};
-+
-+static int uring_setup(struct uring *r)
-+{
-+	struct io_uring_params p = {};
-+	void *sq, *cq;
-+
-+	r->fd = syscall(__NR_io_uring_setup, 4, &p);
-+	if (r->fd < 0)
-+		return -errno;
-+
-+	sq = mmap(NULL, p.sq_off.array + p.sq_entries * sizeof(unsigned int),
-+		  PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE, r->fd,
-+		  IORING_OFF_SQ_RING);
-+	cq = mmap(NULL, p.cq_off.cqes + p.cq_entries * sizeof(struct io_uring_cqe),
-+		  PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE, r->fd,
-+		  IORING_OFF_CQ_RING);
-+	r->sqes = mmap(NULL, p.sq_entries * sizeof(struct io_uring_sqe),
-+		       PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE, r->fd,
-+		       IORING_OFF_SQES);
-+	if (sq == MAP_FAILED || cq == MAP_FAILED || r->sqes == MAP_FAILED)
-+		return -ENOMEM;
-+
-+	r->sq_tail = sq + p.sq_off.tail;
-+	r->sq_mask = sq + p.sq_off.ring_mask;
-+	r->sq_array = sq + p.sq_off.array;
-+	r->cq_head = cq + p.cq_off.head;
-+	r->cq_tail = cq + p.cq_off.tail;
-+	r->cq_mask = cq + p.cq_off.ring_mask;
-+	r->cqes = cq + p.cq_off.cqes;
-+	return 0;
-+}
-+
-+static void uring_queue(struct uring *r, int op, int fd, void *buf,
-+			unsigned int len)
-+{
-+	unsigned int tail = *r->sq_tail, idx = tail & *r->sq_mask;
-+	struct io_uring_sqe *sqe = &r->sqes[idx];
-+
-+	memset(sqe, 0, sizeof(*sqe));
-+	sqe->opcode = op;
-+	sqe->fd = fd;
-+	sqe->addr = (unsigned long)buf;
-+	sqe->len = len;
-+	sqe->off = -1;
-+	r->sq_array[idx] = idx;
-+	__atomic_store_n(r->sq_tail, tail + 1, __ATOMIC_RELEASE);
-+}
-+
-+static bool uring_reap(struct uring *r, int *res)
-+{
-+	unsigned int head = *r->cq_head;
-+
-+	if (head == __atomic_load_n(r->cq_tail, __ATOMIC_ACQUIRE))
-+		return false;
-+	*res = r->cqes[head & *r->cq_mask].res;
-+	__atomic_store_n(r->cq_head, head + 1, __ATOMIC_RELEASE);
-+	return true;
-+}
-+
-+static double now(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return ts.tv_sec + ts.tv_nsec / 1e9;
-+}
-+
-+static void on_alarm(int sig)
-+{
-+}
-+
-+/*
-+ * Submit the queued request without waiting for it. A kernel that sleeps
-+ * in the tty would block here forever, so a SIGALRM interrupts the sleep
-+ * after two seconds.
-+ */
-+static double uring_submit_timed(struct uring *r)
-+{
-+	struct sigaction sa = { .sa_handler = on_alarm };
-+	double start, elapsed;
-+	int ret;
-+
-+	sigaction(SIGALRM, &sa, NULL);
-+	alarm(2);
-+	start = now();
-+	ret = syscall(__NR_io_uring_enter, r->fd, 1, 0, 0, NULL, 0);
-+	elapsed = now() - start;
-+	alarm(0);
-+	return ret == 1 ? elapsed : -1;
-+}
-+
-+FIXTURE(pty) {
-+	int master;
-+	int slave;
-+	struct uring ring;
-+	char buf[WRITE_SIZE];
-+};
-+
-+FIXTURE_SETUP(pty)
-+{
-+	struct termios t;
-+	int ret;
-+
-+	self->master = posix_openpt(O_RDWR | O_NOCTTY);
-+	ASSERT_GE(self->master, 0);
-+	ASSERT_EQ(grantpt(self->master), 0);
-+	ASSERT_EQ(unlockpt(self->master), 0);
-+	self->slave = open(ptsname(self->master), O_RDWR | O_NOCTTY);
-+	ASSERT_GE(self->slave, 0);
-+
-+	ASSERT_EQ(tcgetattr(self->slave, &t), 0);
-+	cfmakeraw(&t);
-+	ASSERT_EQ(tcsetattr(self->slave, TCSANOW, &t), 0);
-+
-+	memset(self->buf, 'x', sizeof(self->buf));
-+
-+	ret = uring_setup(&self->ring);
-+	if (ret == -ENOSYS || ret == -EPERM)
-+		SKIP(return, "io_uring is not available");
-+	ASSERT_EQ(ret, 0);
-+}
-+
-+FIXTURE_TEARDOWN(pty)
-+{
-+	close(self->ring.fd);
-+	close(self->slave);
-+	close(self->master);
-+}
-+
-+/* Drain the master until the request completes, for up to five seconds. */
-+static bool drain_until_complete(int master, struct uring *r, int *res)
-+{
-+	static char sink[WRITE_SIZE];
-+	double start = now();
-+
-+	fcntl(master, F_SETFL, O_NONBLOCK);
-+	while (now() - start < 5) {
-+		if (read(master, sink, sizeof(sink)) < 0 && errno != EAGAIN)
-+			return false;
-+		syscall(__NR_io_uring_enter, r->fd, 0, 0, IORING_ENTER_GETEVENTS,
-+			NULL, 0);
-+		if (uring_reap(r, res))
-+			return true;
-+		usleep(10000);
-+	}
-+	return false;
-+}
-+
-+/* The write is larger than the room in the pty and the master isn't read. */
-+TEST_F(pty, write_larger_than_room)
-+{
-+	double elapsed;
-+	int res;
-+
-+	uring_queue(&self->ring, IORING_OP_WRITE, self->slave, self->buf,
-+		    WRITE_SIZE);
-+	elapsed = uring_submit_timed(&self->ring);
-+	ASSERT_GE(elapsed, 0);
-+	EXPECT_LT(elapsed, 1);
-+
-+	ASSERT_TRUE(drain_until_complete(self->master, &self->ring, &res));
-+	EXPECT_GT(res, 0);
-+	EXPECT_LE(res, WRITE_SIZE);
-+}
-+
-+/* Without room, the write waits for the master to be read. */
-+TEST_F(pty, write_without_room)
-+{
-+	double elapsed;
-+	int nb, res;
-+
-+	nb = open(ptsname(self->master), O_RDWR | O_NOCTTY | O_NONBLOCK);
-+	ASSERT_GE(nb, 0);
-+	/*
-+	 * The tty flip buffer work moves written data to the master after
-+	 * write() returns. That frees room in the pty a moment later, and the
-+	 * io_uring write below would then complete at once. Refill the pty
-+	 * after a pause until a 1 byte write fails with EAGAIN.
-+	 */
-+	do {
-+		while (write(nb, self->buf, sizeof(self->buf)) > 0)
-+			;
-+		ASSERT_EQ(errno, EAGAIN);
-+		usleep(100000);
-+	} while (write(nb, self->buf, 1) > 0);
-+	ASSERT_EQ(errno, EAGAIN);
-+	close(nb);
-+
-+	uring_queue(&self->ring, IORING_OP_WRITE, self->slave, self->buf, 16);
-+	elapsed = uring_submit_timed(&self->ring);
-+	ASSERT_GE(elapsed, 0);
-+	EXPECT_LT(elapsed, 1);
-+	EXPECT_FALSE(uring_reap(&self->ring, &res));
-+
-+	ASSERT_TRUE(drain_until_complete(self->master, &self->ring, &res));
-+	EXPECT_EQ(res, 16);
-+}
-+
-+/*
-+ * With VTIME set, poll reports input after one byte, while a blocking read
-+ * waits for VMIN bytes until the inter-byte timer expires.
-+ */
-+TEST_F(pty, read_with_vmin_and_vtime)
-+{
-+	struct termios t;
-+	double elapsed;
-+	int res;
-+
-+	ASSERT_EQ(tcgetattr(self->slave, &t), 0);
-+	t.c_cc[VMIN] = 4;
-+	t.c_cc[VTIME] = 20;
-+	ASSERT_EQ(tcsetattr(self->slave, TCSANOW, &t), 0);
-+	ASSERT_EQ(write(self->master, "a", 1), 1);
-+	usleep(100000);
-+
-+	uring_queue(&self->ring, IORING_OP_READ, self->slave, self->buf, 4);
-+	elapsed = uring_submit_timed(&self->ring);
-+	ASSERT_GE(elapsed, 0);
-+	EXPECT_LT(elapsed, 1);
-+
-+	ASSERT_EQ(write(self->master, "bcd", 3), 3);
-+	ASSERT_TRUE(drain_until_complete(self->master, &self->ring, &res));
-+	EXPECT_GT(res, 0);
-+	EXPECT_LE(res, 4);
-+}
-+
-+TEST_HARNESS_MAIN
+Some old Linux PRP senders put one RCT on a whole GSO skb; patch 1
+drops such aggregates when it can detect them. With GRO_HW off on
+virtio-net, the host may segment them first and the RCT arrives as
+payload; upgrade the sender or disable GSO and TSO on its master.
 
+Patch 2 adds the recursion check Paolo suggested [1]. Master TX,
+interlink input and the supervision senders hand frames to the ports
+with seqnr_lock held, so a port that leads back into an HSR/PRP device
+in the same call chain takes a seqnr_lock under it. syzbot's bridge
+topology gives a lockdep report; a tc redirect from a port to its own
+master deadlocks. The locked section is now marked, and a frame that
+reaches it again is dropped and counted. Unlike the sketch, the mark
+is kept in struct netdev_xmit (per task on PREEMPT_RT), set with BH
+off, and the report is a rate-limited message.
+
+The mark is shared by all HSR/PRP devices: inside a locked section, any
+frame that reaches an HSR/PRP master transmit or interlink input in
+the same call chain is dropped, also an unrelated one dequeued from a
+master's qdisc. Passing them needs seqnr_lock released before the port
+transmit, which is left to net-next [2].
+
+Patch 3 adds selftests.
+
+Tested on a lockdep kernel: the new and existing hsr selftests pass,
+and the syzbot reproducer no longer reports recursive locking.
+PREEMPT_RT is compile-tested only; GSO skbs with unreadable fragments
+are untested. No new W=1 warnings.
+
+No stable backport is requested.
+
+Based on net 6902a2bb708c; also applies to net-next. Patches 1 and 2
+conflict with Sebastian's pending net-next series [3]; their notes give
+the resolution.
+
+Changes since v10:
+- Dropped the GRO patch (v10 patch 1), as Paolo asked [4], with its
+  tests.
+- The port type refusal (v10 patch 2) is replaced by the recursion
+  check [1], which also fixes the redirect deadlock from the AI review
+  of v10 [5]. Unlike announced in that thread, the refusal is gone:
+  the check covers the syzbot report alone.
+- Patch 1 (was 3): GSO skbs with unreadable fragments (for example
+  device memory) are left whole, as before this series; dropping them
+  broke their local delivery. Reviewed-by dropped with the code change.
+- Patch 3 (was 4): GRO policy and port refusal cases removed, cases
+  for GRO on the interlink port and the redirect added. Single-producer
+  cases now send from one CPU (raised in [5]). Reviewed-by dropped.
+
+[1] https://lore.kernel.org/netdev/923664db-2b04-4440-8b07-2965c1e97aa0@redhat.com/
+[2] https://lore.kernel.org/netdev/20260805-hsr_deadlock-v1-1-d8a6f06fc5a8@kylinos.cn/
+[3] https://lore.kernel.org/netdev/20261203-hsr_ptp-v14-0-1511ffd4c362@linutronix.de/
+[4] https://lore.kernel.org/netdev/6aae7800-5306-4839-a4c8-56265a0fae45@redhat.com/
+[5] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261117141922.20-1-xiexinet@gmail.com
+
+v10: https://lore.kernel.org/netdev/20261117141922.20-1-xiexinet@gmail.com/
+v9: https://lore.kernel.org/netdev/20261112153333.20-1-xiexinet@gmail.com/
+v8: https://lore.kernel.org/netdev/20261107220544.20-1-xiexinet@gmail.com/
+v7: https://lore.kernel.org/netdev/20261009201324.17-1-xiexinet@gmail.com/
+v6: https://lore.kernel.org/netdev/20260809121455.1745-1-xiexinet@gmail.com/
+v5: https://lore.kernel.org/netdev/20260807140751.1351-1-xiexinet@gmail.com/
+v4: https://lore.kernel.org/netdev/20260803222211.877-1-xiexinet@gmail.com/
+v3: https://lore.kernel.org/netdev/20260731090224.18-1-xiexinet@gmail.com/
+v2: https://lore.kernel.org/netdev/20260724161253.79-1-xiexinet@gmail.com/
+v1: https://lore.kernel.org/netdev/20260722171836.196-1-xiexinet@gmail.com/
+
+Xin Xie (3):
+  net: hsr: segment GSO before per-frame forwarding
+  net: hsr: detect transmit recursion
+  selftests: net: hsr: verify segmentation and ordered forwarding
+
+ include/linux/netdevice_xmit.h                |    3 +
+ net/hsr/hsr_device.c                          |   24 +-
+ net/hsr/hsr_forward.c                         |  215 +++
+ net/hsr/hsr_forward.h                         |    4 +
+ net/hsr/hsr_slave.c                           |   12 +-
+ tools/testing/selftests/net/hsr/Makefile      |    7 +-
+ tools/testing/selftests/net/hsr/config        |    6 +
+ .../selftests/net/hsr/hsr_gro_superpacket.py  | 1199 +++++++++++++++++
+ .../selftests/net/hsr/hsr_gro_superpacket.sh  |    9 +
+ .../net/hsr/hsr_ordered_forwarding.sh         |    9 +
+ 10 files changed, 1469 insertions(+), 19 deletions(-)
+ create mode 100755 tools/testing/selftests/net/hsr/hsr_gro_superpacket.py
+ create mode 100755 tools/testing/selftests/net/hsr/hsr_gro_superpacket.sh
+ create mode 100755 tools/testing/selftests/net/hsr/hsr_ordered_forwarding.sh
+
+
+base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
 -- 
-2.55.0
+2.53.0
 
