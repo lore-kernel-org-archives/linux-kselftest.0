@@ -1,124 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.32
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796675919;
-	b=Yo+z82yAIXVN9Wy5SC7n59RiMMwxSfXy15kqvcYlQtPViSfp9RyfrRL9IZdgxoHzApKZ
-	 3gEIuuzLsgrYRzTkxgx+aHvVcuao4NYZyTmGSUQI4UJybGjlcftpFH6OpoF5yFjgSNA0s
-	 5uZqo2V91W6FiT9AjwjAF1TuX58RAQKsF1w/V/Lkr4okDx+O36t7AUQhIVH2Qo/7QiOu+
-	 o5SOeoEGu2LMf8pvIEm7s5gr4T5GsICWNgnq+w63awy3kCc3/JJkw2LO9tNDNhGLr+Xzq
-	 7/PYAfeSx4EX9ZH4daCn4lnBHXPW2si2xpeOJGDKNVy3gqZbbgkhG0iHuxEho6eG4SQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675919;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-NV-OnPremToCloud:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=dbkOU3vE4DYtgM64aAlknMVA95ryKnjBIgBtr1dum0Y=;
-	b=YpCdOdmEVPg4havLwJEgh6YsYPSPzwZS+mNv8b1ttibsDqjgGT0dwIq8TQuJutzfh5b3
-	 O4LIWM+DjWAD9u0RAt1PDK0IczENwidO5oSKi3m0BP8xaro/U5aWm/ST1He4+DGUBolSV
-	 6q/lmIBcdLeaY09zKQGorL8Y8cm0VkN+zL9PzuXolzNQ5fM1KsnB9WU0Y3dZBLRbjMmi2
-	 r2M6R387AP+KSc53Ecc78uD/XCqBHMEtaIMICxQFVpgXDZ9Hbbu9sGyUoEu8U50Z4RF/8
-	 BpFryubARkuUMRV4GwgOwDzlicdOCEmMXw4DxsA8RqAKT8tQGJN0076eaFKwMjs9r3w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Vwa8fFDu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.32
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013032.outbound.protection.outlook.com [40.93.196.32])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796678572;
+	b=fOCMezAIcqevtDyXcaVt0VqEK8bXhixvbN1nH4FCq8icfcZCGduIuO+4ycXg/tlHnaDs
+	 OhCNEWgz40yI7JhY2/2S3b/wYKs370nUjrylu9irzr4d/THlXeq6eVtkobnQDIqB9rJmx
+	 YR0LFOVGE/t6m8ACzdfBGUicAHkCHSr3k6FRDW3Q4ifInVj+kZ6c+U0szSWgYSUbpltM5
+	 bvMboyigjoHPOQpx/lKRc9qSnN7b8xhPdbgtyJ0Bb2WsFPfjb0/tGrCyphGCK3Gbd3Iw/
+	 ROgFmP08xMK0kXOaKFxNqGTVXBkSURTJkbkVfr/bcFk/s/7Gj2qLaa4RcuwaN6d3tYQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678572;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8qGF0KNOWvq7GS3Suaequ8evSKPRV/AeEpu+tsVLNfI=;
+	b=PCpBMTeumJiJBBRsso9bsWmVoxGh+qGZgZeKtGYehRIqX6Wdsysgi6hz93nvKJzmXubg
+	 VYmnRRG73Un6UEahR3a5HhpmFneLushH/g4kRoofzP/3hyqjVf3jXtOES++8gsDkq5ZDk
+	 vRwCqAALRSntB+BfOGU9A2SZhfbbBBrnCMRr6oIq7AKHN4LNX5ySZX5tEmzx2t4zrMtsN
+	 Tm5PfUdWWAKJrkMi7RvaQkQdXcHtvpwEOkeSSmLMxFlxfy08kLN7auzzwMG0RJlCvc0lN
+	 6b3adfQ++NUU9gCIb13h7Munh+SIMfpa8jtuB2cEFWe3lM69+2VO/qc9KN9UfCLWXpw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YQ5qA8X5;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B00C606A6B2;
-	Mon,  7 Dec 2026 20:38:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B00C606A6B2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C7F5606A31D
+	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 21:22:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C7F5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Vwa8fFDu
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=s3TtJpqd3aE/bIynkcRJHM78ZO7dIAV7ocmu+PHlAHKU1AqVb2aftUUBVPXq2l5+o8wacGvIibQSKqRB88cww87wXYUbOToFXPXWmQJ47bxELwKOrizWqnMBj4Zcs3J+9Hm4g7jj6q7dxMNYkO+7g2S912Go+ScUxC/VfBejOUPskSfQnR+UD6TAneALMrgtu9v1UL/uLL2lFhvmGpMkWpvf0ci7jgo10Oe7OWfFVlE4htM6tEpFq5GU+x25niFma2IzNW+w7cJ8CwLTrYQHSsGaTQRayUETP7cR00oYXP97bHUvhrC33Z9axsqkJ+huJITGeYDLOpP0ud4xdvzmIQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dbkOU3vE4DYtgM64aAlknMVA95ryKnjBIgBtr1dum0Y=;
- b=MvqEYEP/Me3FWfuPn2St+XEUSSsdUMx1d81+yVGIDgzieIdD7r1uVfZOnYFCnl80gHwPCVMSv1f8AsLn/lRy4SWCOKQAjI3c8SqI1RugdpVCmt0Zz2YTYUdTcaqbWKcHZXrc/PG37sgCjbq2LaJAtSamJTMZgdk71r1VksGRFdtPq7n33G49fd8oLMAeeJRtgPEze2khJRv/YtKUnBB1gP+S4gp+nceeoYIScgzd69rEIs6FDkc/eNkwDND429dpF5x3SFLsd9tejE0kPeCKnaSe5B/4d+/uQLgz15JTgwoAaza7WBhIDLB9BFCX9a3LyS6ld8RxRF9G+/x5rEj3mQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.118.232) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dbkOU3vE4DYtgM64aAlknMVA95ryKnjBIgBtr1dum0Y=;
- b=Vwa8fFDuMgChWwczA48dyLWHc0vGYnW4/1G5pte2RnHY1065cS+RjrtzIXJxgfK/6e9U/hBKHamNO0fgRi1EpzMuVh14yRVdShR86XY4TcInhM74TLnTe6RNwbnQ5c9uSMWIw96EmpvYmAqR7bJ+H40gbvnnzlgqJ3yqK64/aIS6uiHdMkWqFpzWdNbF0Zbum5RZg0VCdPQsa8eYNG9iFk7881VqEDY2j435Dwr80uEMcZNpPf1FDZku51zIXxjRQgqwpgMq7uqnbBS0vbg1yKKqgrrRTJZN1qfosLyR3pAR55f4yn8PUPqd3dZdH2Bn18JJuOOQwCXNE58tXLwvmg==
-Received: from CH5P221CA0017.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:1f2::17)
- by PH7PR12MB6881.namprd12.prod.outlook.com (2603:10b6:510:1b7::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 20:38:08 +0000
-Received: from CH01EPF000BE943.namprd02.prod.outlook.com
- (2603:10b6:610:1f2:cafe::69) by CH5P221CA0017.outlook.office365.com
- (2603:10b6:610:1f2::17) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 20:38:07 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.118.232) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.118.232 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.118.232; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.118.232) by
- CH01EPF000BE943.mail.protection.outlook.com (10.167.244.135) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 20:38:07 +0000
-Received: from drhqmail202.nvidia.com (10.126.190.181) by mail.nvidia.com
- (10.127.129.5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 12:37:38 -0800
-Received: from drhqmail202.nvidia.com (10.126.190.181) by
- drhqmail202.nvidia.com (10.126.190.181) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 12:37:37 -0800
-Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com
- (10.126.190.181) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 7 Dec 2026 12:37:30 -0800
-From: Tariq Toukan <tariqt@nvidia.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, <netdev@vger.kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-CC: Aleksandr Loktionov <aleksandr.loktionov@intel.com>, Alexei Lazar
-	<alazar@nvidia.com>, =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Boris Pismenny <borisp@nvidia.com>, Carolina Jubran <cjubran@nvidia.com>,
-	Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
-	Dragos Tatulea <dtatulea@nvidia.com>, Gal Pressman <gal@nvidia.com>, "Leon
- Romanovsky" <leon@kernel.org>, open list <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <linux-rdma@vger.kernel.org>, "Maciej
- Fijalkowski" <maciej.fijalkowski@intel.com>, Mark Bloch <mbloch@nvidia.com>,
-	Narcisa Vasile <narcisav.kernel@gmail.com>, Petr Machata <petrm@nvidia.com>,
-	Saeed Mahameed <saeedm@nvidia.com>, Shuah Khan <shuah@kernel.org>, Shuah Khan
-	<skhan@linuxfoundation.org>, Simon Horman <horms@kernel.org>, "Stanislav
- Fomichev" <sdf.kernel@gmail.com>, Tariq Toukan <tariqt@nvidia.com>, "Willem
- de Bruijn" <willemdebruijn.kernel@gmail.com>, William Tu <witu@nvidia.com>
-Subject: [PATCH net-next V5 7/7] selftests: drv-net: Add PSP HW GRO conformance tests
-Date: Mon, 7 Dec 2026 22:36:14 +0200
-Message-ID: <20261207203614.1309090-8-tariqt@nvidia.com>
-X-Mailer: git-send-email 2.44.0
-In-Reply-To: <20261207203614.1309090-1-tariqt@nvidia.com>
-References: <20261207203614.1309090-1-tariqt@nvidia.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YQ5qA8X5
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so1682750a12.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 13:22:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796678571; x=1797283371; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8qGF0KNOWvq7GS3Suaequ8evSKPRV/AeEpu+tsVLNfI=;
+        b=YQ5qA8X520ArhcPK1vTppCfcobSzfz1WtHSp8AxqSG/wmJwCfs+7hgG9KBciPYMrLT
+         /jf9JXwOCAztyyFvHVUDJK844e2w4uvLcw2fy9Os17ib6DZ5y5dsMnX1N/IwfcNMwbZ+
+         RkGk0chCXZGItmk22ppp7Gkp7PHjQwfdGM19Ah3zJR0cxuZTbFNHto/UqcH03LH68Zn3
+         0+Vrvc7G3RWUCS8TtjPPT+1yqGvrd7blnl0X5Cj0oGyr72qgwZKc8webY8uNpcHyHEyR
+         2rtYVFG99mXS6nYxwNixEa1n1uYpQ55vzSm6U0cxiN7C3cyl3XmulaaA5+d6Wb+HTrAF
+         YiKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796678571; x=1797283371;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8qGF0KNOWvq7GS3Suaequ8evSKPRV/AeEpu+tsVLNfI=;
+        b=NqHiFR3O6lmJwuM458+fzWSY8pL29O/GqHo8HbQ3dhmqHyP838YXEt3mRpiefiTh/n
+         1H59gL2snxN1RpysSyppEjCPbWAv7mYQMoiX4HPYlflpxm1FkzzPNbNcAC1AUDxRuak5
+         03OWNeefNikQ8sjA3z6quf0oPXmCrujhds1DQwZzWzs0KrWYdzeY+h62gA0MiZWuaWNS
+         KUSntreTjwUp3qQdYGJgzBAg3NJUo16q7+q8rMmHRWYoNspkzHLGcJ6A4a2AbbvMKYtf
+         ZPv++cDsM5lno26lFvXCeluQrE/E04W0yapRfe3EsZZFBeyz9YjX2QXhhGCeL2a0ph11
+         3bDA==
+X-Forwarded-Encrypted: i=1; AL+hErFqGJpZ9AH+VQ3GUSp3iahnAbR2dQHR04G+cxyAlihStGeyYGDE/D1ERUN3Ap8WXeT2jYm7BdOtgtw371e+wf4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8YXXmSv0dG2f/tyRhn6khCFuO1KgLss2bxftT3I6lZkGGC9g2z
+	4phntN65RPZ3+jdVk+jkr6gJoFlkEiZrScYZdshRmH69IP4VqmkLXCe+H7Aa8AlR
+X-Gm-Gg: AZFdTZdx412g8l7xrCJoYsSbQ4/5shXGaIELFSeBcWju2ehWYsYbByOD2cjz/Lwalo8
+	4Qgsk+PVJqD8aBnU/fNoqBfJWxh/fTxBMGrX+IPyhsPdZG6nsSRHQZl/gn3LeoRhF2GyLbxukHh
+	+vvSheDILwgzwwOqe31ZykQCXpRpdL4EJsR09Ywvcev2oG1BI297mHzqkQQARzlpoDHWHLiU4J8
+	h86FyTbWDfrlbIwggdWHDnV+cx6Pw/zpRV+L8o47NtWDp0rsL3F+g8KOg3hbvKq5T0XirXYXxFP
+	2DJ2uqR4Q7hGPz9IXJRou1MRHl4NJ9FM/iTXUScd/VUC6xj8OYMBj3cPGltR+CPNc1WbD/E/OPY
+	xjmrvtTUnfNxJH4H3ppwJB9uPLWGOZWGaT2fAPHc/kFQtp/6pAOboDSZopubZyVeR1hWncW4bT6
+	T/TsbwfKqAbjBQf5dGSTn/M0GFDNPNAr85mXgHKDyxWkGKb7js4kXqjyLzN9jrOnKAdY9MacHAl
+	TsVtkz1Asr4ZyjYtQMl5oMCIwmaPrlZcvWrya0Hny/0bm7Jt67K2TAJyEGD3aA1bpFnwy8Situx
+	7FAE04bs6l3ftOQg6MizUkm4zPFTAdCbbOjmVYIn0y7U4zS+xGv2MmNNY4mQHXXNfwV3tBwpDAQ
+	ofF8FHV2Nd9mkFnN2i/jwR1SJ40oA2lIf3hiaJdmlf+Uj0+2MEE8zD/ZvmYJ7AsU=
+X-Received: by 2002:a05:6300:67c2:b0:400:476a:77f5 with SMTP id adf61e73a8af0-4155ef10b9amr12924873637.7.1796678571456;
+        Mon, 07 Dec 2026 13:22:51 -0800 (PST)
+Received: from EECS-EME049-L01.netbird.selfhosted (w185031.wireless.fsr.net. [64.126.185.31])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1235ac4d5sm5423195a12.15.2026.12.07.13.22.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 13:22:50 -0800 (PST)
+From: Swarn Priya <priya13swarn@gmail.com>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	john.fastabend@gmail.com,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Swarn Priya <priya13swarn@gmail.com>
+Subject: [RFC PATCH bpf-next 0/4] bpf: Track 4-byte spills into the half of a slot closer to FP
+Date: Mon,  7 Dec 2026 13:22:23 -0800
+Message-ID: <20261207212227.1207691-1-priya13swarn@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -129,276 +109,134 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH01EPF000BE943:EE_|PH7PR12MB6881:EE_
-X-MS-Office365-Filtering-Correlation-Id: b8b992ed-993f-4d31-9118-08df54a20032
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|36860700016|82310400026|376014|7416014|23010399003|18002099003|22082099003|10067099003|261028144727099003|56012099006|261026121527099003|261102123227099003|261021123027099003|261026140227099003|261021135927099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	e27bGHHNuBeHCYtf4dHPfzDLlG+eSPHljvM9NJ1AtZ640jcDjX9QJZlCfm6fUVbQAaZI5IVRFhKNV7jYkp4UQ8MCVaGzvtGc3c3mwPTrwprfo231R1zYiEh2DPwLNLfDMIoLUCgEFqlSBfVs+Mnl8zpModfhHonhTBkxPBF2G8NDaPSeQBTbYYTcIeB2+3bspvBaBQmV4eTMUieWDHky9jhpK9XO+SpNaeqPs0JERBASQ6hwMQ2/ZZ0203DFgAfpyuAYcvE4292uLiowCULc2LrOsC5Uv9uetWv7Mn7cYFhkYCt/4WcqAiaCQFVYtt+yIMPSIAoyTraH9RKlGexkUbG3qJG7NIzn9ySBVRzLbh51DmGzCwLA0uUxUxGAtS+JAjKNa2ihz+9YpL/0AXXZfnOxkZs84slRVo/m2dhMD6ynNwWf+AB9D7MDBXxOJK1JEv7rQicjaKMec3GevjylMDBFX4WVhXyRggXpFhLcyqKhHnp9HQCSn3vi76dI1iZaqVAPHPAj2Vf669sMvGcLMROGbqoZLrED5SH60r4FULkvAMlEp7mLVo731oXtNT+fmkEMBldvGjLJ6eHXBXF/TrfahqPBaJizkx5ltFVU5qjBPmxoyCI0DgDI5TpAajY5kN2pDLCDqxu1RyoNgovZTca/lAITpHTPFCrqdXxL8aO1o4bMn2osv3OWzBfbbHya4wEqUwTn4keaUoF6M8iYoQ==
-X-Forefront-Antispam-Report:
-	CIP:216.228.118.232;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge1.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(82310400026)(376014)(7416014)(23010399003)(18002099003)(22082099003)(10067099003)(261028144727099003)(56012099006)(261026121527099003)(261102123227099003)(261021123027099003)(261026140227099003)(261021135927099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	ZvkbMSQqpbnIY1iGZj+q1QdZLa1PSW7zOk9I5wJx1N4DhXbKpHU3aZUNXUtRJBy4xk9E8Z04jcO2CnQnW/E1cuo78oTpNEhU1mE+RnY91qlxJqn6QwdVuzMLaCicG/8E06BY4DOOGPM9ZbpHh+WTzUCv/RYzhJG9MIBJrWMZUo7eHdlcboQWu0r+CmfEJoXEfrddGsw6r19VLxUsy5aqrV2r7DbCWaraqd3E1NeUUV2qrNfqPlzG+RlAdV3k7zfhml2ZVf60wTiuHKibMfv/XqUgAhu2rV998oCTkdup+ci6/cFs63hNWOOBByZ9VST/s9gQB9wInTG7bCdDacCCs02qFoM83YSQfOvl7Id6AYmfmwjEThG/l7piOBkuwrI5v/vnRXq76c84zRzYBog1+CzlFTtIkZbBjoDPp0XhV30ukNrgv+j2gfm6g5iZwqtb
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 20:38:07.3065
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b8b992ed-993f-4d31-9118-08df54a20032
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.232];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH01EPF000BE943.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6881
 
-From: Cosmin Ratiu <cratiu@nvidia.com>
+The verifier tracks a spill only at the start of an 8-byte stack slot.
+A 4-byte store into the other half, closer to FP, makes that half
+STACK_MISC, so the stored value is unknown when it is loaded back.
 
-Add PSP conformance tests using the same gro helper binary as other gro
-tests, but in psp mode. SPIs are procured by psp_gro.py from a real
-PSP device and handed off to the gro sender & receiver via the
---psp-assoc arg. The sender crafts and encrypts packets in software, the
-receiver relies fully on the HW to decrypt, decapsulate and do HW GRO.
+Compilers put two 32-bit variables in one slot: clang and gcc do so at
+-O0 for plain C locals, and at -O2 for volatile ones. We
+found the case with programs generated by our own compiler. A minimal
+socket filter, which uses the reloaded value as the bound of an index:
 
-Because the NIC decrypts and decapsulates before the frames reach the
-receiver AF_PACKET tap, the gro receiver sees the plain frames and the
-assertions remain exactly the same as other gro tests.
+  r6 = 0
+  *(u64 *)(r10 - 16) = r6
+  *(u64 *)(r10 - 24) = r6
+  *(u64 *)(r10 - 8) = r6
+  call bpf_get_prandom_u32
+  w1 = 3
+  *(u32 *)(r10 - 4) = r1    ; accepted with r10 - 8 here
+  w2 = *(u32 *)(r10 - 4)    ; and here
+  w0 &= 255
+  if w0 > w2 goto out
+  r0 <<= 2
+  r3 = r10
+  r3 += -24
+  r3 += r0
+  r0 = *(u32 *)(r3 + 0)
+out:
+  r0 = 0
+  exit
 
-So these tests verify, at length, that the device does PSP HW-GRO the
-same way as plain TCP.
+is rejected today (log of this program on bpf-next):
 
-Additional PSP-specific tests are defined to check that GRO doesn't
-merge packets across PSP versions, SPIs, encryption-status, etc.
+  invalid variable-offset read from stack R3 var_off=(0x0; 0xfffffffffffffffc) off=0 size=4
 
-The IPv6 extension header gro tests are not included because they don't
-work with PSP due to header ordering (IPv6|PSP|IPv6ext|...).
+On little endian, the half of a slot closer to FP holds the high 32
+bits of the slot:
+- patch 1 gives a 4-byte fill of that half, from an 8-byte scalar
+  spill, the high 32 bits of the spill;
+- patch 2 makes a 4-byte scalar store into that half, when the other
+  half holds the low 32 bits of a scalar spill, an 8-byte scalar spill
+  of both halves;
+- patch 3 keeps the high 32 bits of an 8-byte spill at a checkpoint
+  where only that half is alive (today the spill becomes STACK_MISC);
+- patch 4 adds tests.
+Big endian is unchanged.
 
-Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
-Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
----
- tools/testing/selftests/drivers/net/Makefile  |   1 +
- .../testing/selftests/drivers/net/gro_lib.py  |  19 ++-
- .../testing/selftests/drivers/net/psp_gro.py  | 127 ++++++++++++++++++
- 3 files changed, 141 insertions(+), 6 deletions(-)
- create mode 100755 tools/testing/selftests/drivers/net/psp_gro.py
+This is an RFC for two questions:
 
-diff --git a/tools/testing/selftests/drivers/net/Makefile b/tools/testing/selftests/drivers/net/Makefile
-index 0e5f99a98477..7e167ac4570e 100644
---- a/tools/testing/selftests/drivers/net/Makefile
-+++ b/tools/testing/selftests/drivers/net/Makefile
-@@ -23,6 +23,7 @@ TEST_PROGS := \
- 	ping.py \
- 	pppoe_gro.py \
- 	psp.py \
-+	psp_gro.py \
- 	queues.py \
- 	ring_reconfig.py \
- 	rss_key.py \
-diff --git a/tools/testing/selftests/drivers/net/gro_lib.py b/tools/testing/selftests/drivers/net/gro_lib.py
-index 875a715b2ae1..7af52c78a929 100644
---- a/tools/testing/selftests/drivers/net/gro_lib.py
-+++ b/tools/testing/selftests/drivers/net/gro_lib.py
-@@ -187,7 +187,8 @@ def _setup_queue_count(cfg, num_queues):
- 
- 
- def _run_gro_bin(cfg, test_name, protocol=None, num_flows=None,
--                 order_check=False, verbose=False, fail=False):
-+                 order_check=False, verbose=False, fail=False,
-+                 common_args=None):
-     """Run gro binary with given test and return the process result."""
-     if not hasattr(cfg, "bin_remote"):
-         cfg.bin_local = cfg.net_lib_dir / "gro"
-@@ -215,6 +216,8 @@ def _run_gro_bin(cfg, test_name, protocol=None, num_flows=None,
-         base_args.append("--order-check")
-     if verbose:
-         base_args.append("--verbose")
-+    if common_args:
-+        base_args += common_args
- 
-     args = " ".join(base_args)
- 
-@@ -307,7 +310,7 @@ def _setup(cfg, mode, test_name):
-         _set_gro_size_restore(cfg, BIG_TCP_GRO_MAX_SIZE)
- 
- 
--def _gro_variants():
-+def gro_variants():
-     """Generator that yields all combinations of protocol and test types."""
- 
-     # Tests that work for all protocols
-@@ -356,8 +359,11 @@ def _gro_variants():
-                 yield protocol, test_name
- 
- 
--def run_test(cfg, mode, protocol, test_name):
--    """Run a single GRO test with retries."""
-+def run_test(cfg, mode, protocol, test_name, common_args=None):
-+    """Run a single GRO test with retries.
-+
-+    common_args are extra arguments passed to both gro sender and receiver.
-+    """
- 
-     ipver = "6" if protocol[-1] == "6" else "4"
-     cfg.require_ipver(ipver)
-@@ -371,7 +377,8 @@ def run_test(cfg, mode, protocol, test_name):
-     for attempt in range(max_retries):
-         fail_now = attempt >= max_retries - 1
-         rx_proc = _run_gro_bin(cfg, test_name, protocol=protocol,
--                               verbose=True, fail=fail_now)
-+                               verbose=True, fail=fail_now,
-+                               common_args=common_args)
- 
-         if rx_proc.ret == 0:
-             return
-@@ -392,7 +399,7 @@ def run_test(cfg, mode, protocol, test_name):
-         ksft_pr(f"Attempt {attempt + 1}/{max_retries} failed, retrying...")
- 
- 
--@ksft_variants(_gro_variants())
-+@ksft_variants(gro_variants())
- def test(cfg, mode, protocol, test_name):
-     """Run a single GRO test case."""
-     run_test(cfg, mode, protocol, test_name)
-diff --git a/tools/testing/selftests/drivers/net/psp_gro.py b/tools/testing/selftests/drivers/net/psp_gro.py
-new file mode 100755
-index 000000000000..0f82fd0102ea
---- /dev/null
-+++ b/tools/testing/selftests/drivers/net/psp_gro.py
-@@ -0,0 +1,127 @@
-+#!/usr/bin/env python3
-+# SPDX-License-Identifier: GPL-2.0
-+
-+"""
-+PSP HW GRO conformance tests.
-+
-+This reuses the gro binary in PSP mode:
-+The sender crafts encapsulated & SW-encrypted PSP packets with receiver's PSP
-+rx-assoc, and the receiver's device decrypts and decapsulates the packets
-+before an AF_PACKET tap gets to analyze them.
-+
-+All GRO conformance tests which could run with PSP are included.
-+"""
-+
-+from gro_lib import gro_variants, run_test
-+from psp_lib import init_psp_dev, make_lo_conn, require_version
-+
-+from lib.py import ksft_run, ksft_exit
-+from lib.py import ksft_variants, KsftNamedVariant
-+from lib.py import NetDrvEpEnv, PSPFamily
-+from lib.py import defer
-+
-+
-+def _psp_variants():
-+    for ver in range(4):
-+        for proto, test_name in gro_variants():
-+            if proto not in ("ipv4", "ipv6"):
-+                continue
-+            # PSP doesn't support IPv6 extension headers.
-+            if test_name in ("ip_v6ext_same", "ip_v6ext_diff"):
-+                continue
-+            yield KsftNamedVariant(f"v{ver}_{proto}_{test_name}",
-+                                   ver, proto, test_name)
-+
-+
-+def _ip_variants():
-+    """IPv4/IPv6."""
-+    for proto in ("ipv4", "ipv6"):
-+        yield KsftNamedVariant(proto, proto)
-+
-+
-+def _psp_assoc(cfg, version=0):
-+    # Loopback conn receives no traffic, exists solely to own the rx assoc.
-+    # rx-assoc requires an established socket.
-+    conn = make_lo_conn()
-+    s = conn.__enter__()
-+    defer(conn.__exit__, None, None, None)
-+    return cfg.pspnl.rx_assoc({"version": version, "dev-id": cfg.psp_dev_id,
-+                               "sock-fd": s.fileno()})['rx-key']
-+
-+
-+def _setup(cfg, version):
-+    """Enables PSP on the device under test."""
-+    cfg.require_nsim(nsim_test=False)
-+    init_psp_dev(cfg)
-+    require_version(cfg, version)
-+
-+
-+def _psp_args(cfg, versions):
-+    """Produces PSP associations as gro binary --psp-assoc arguments."""
-+    keys = [_psp_assoc(cfg, ver) for ver in versions]
-+    return [f"--psp-assoc {ver},{key['spi']:x},{key['key'].hex()}"
-+            for ver, key in zip(versions, keys)]
-+
-+
-+def _run(cfg, test_name, protocol, versions):
-+    """Sets up, associates and runs one gro test case under PSP + HW GRO."""
-+    _setup(cfg, max(versions))
-+
-+    run_test(cfg, "hw", protocol, test_name,
-+             common_args=_psp_args(cfg, versions))
-+
-+
-+@ksft_variants(_psp_variants())
-+def test_psp_gro(cfg, version, protocol, test_name):
-+    """Runs one gro conformance case with PSP encapsulation."""
-+    _run(cfg, test_name, protocol, [version])
-+
-+
-+# PSP-specific GRO tests
-+
-+@ksft_variants(_ip_variants())
-+def test_psp_spi_diff(cfg, protocol):
-+    """Frames from two different SPIs must not coalesce."""
-+    _run(cfg, "psp_spi_diff", protocol, [0, 0])
-+
-+
-+@ksft_variants(_ip_variants())
-+def test_psp_ver_diff(cfg, protocol):
-+    """Frames from two different PSP versions are decapped and not coalesced."""
-+    _run(cfg, "psp_ver_diff", protocol, [0, 1])
-+
-+
-+@ksft_variants(_ip_variants())
-+def test_psp_mixed(cfg, protocol):
-+    """A PSP frame must not coalesce with a clear text one."""
-+    _run(cfg, "psp_mixed", protocol, [0])
-+
-+
-+@ksft_variants(_ip_variants())
-+def test_psp_after_reconfig(cfg, protocol):
-+    """Verifies that decap still works after PSP off + on."""
-+    _setup(cfg, 0)
-+
-+    cap = cfg.psp_info['psp-versions-cap']
-+    defer(cfg.pspnl.dev_set, {'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
-+    cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': []})
-+    cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
-+
-+    run_test(cfg, "hw", protocol, "data_same",
-+             common_args=_psp_args(cfg, [0]))
-+
-+
-+def main() -> None:
-+    """ Ksft boiler plate main """
-+
-+    with NetDrvEpEnv(__file__) as cfg:
-+        cfg.pspnl = PSPFamily()
-+
-+        ksft_run(cases=[test_psp_gro, test_psp_spi_diff, test_psp_ver_diff,
-+                        test_psp_mixed, test_psp_after_reconfig],
-+                 args=(cfg, ))
-+    ksft_exit()
-+
-+
-+if __name__ == "__main__":
-+    main()
+1. Is the verification cost acceptable? veristat over the selftests
+   (8049 programs), without (A) and with (B) the series:
+
+   File / program                      Insns A  Insns B  States A  States B
+   bpf_qdisc_fq bpf_fq_enqueue             408      484       136       163
+   bpf_qdisc_fq bpf_fq_init                167      243        47        74
+   bpf_qdisc_fq bpf_fq_reset               297      553        98       195
+   plain_c_bpf_qdisc_fq (same three as bpf_qdisc_fq)
+   test_tcp_custom_syncookie             12913    21093      4671      8647
+   profiler1 ..._sys_enter_kill           3628     3635       573       580
+   profiler2 ..._sys_enter_kill            833      849       231       239
+   verifier_trip_count
+     clamp_nested_unrolled_loop_...         13       15         9        10
+   for_each_hash_map_elem test_pkt_access  123      119        44        42
+   xdp_lb_bench                           4276     4276       806       811
+   mmap_inner_array add_to_list_...         33       33         9        10
+   test_sockhash_kern bpf_prog2             35       35         8         9
+
+   Four programs go from failure to success, all in the changed or new
+   selftests: addr_offset_to_skb_data, imprecise_scalar_spill_half_dead,
+   spill32_into_high_half and spill32_into_high_half_checkpoint. No
+   other program changes its verdict, instruction or state count.
+
+   The increases come from loops that store a 32-bit value into the
+   half closer to FP. Without the series the slot is STACK_MISC at
+   once; with it, the slot is a scalar that widening takes several
+   iterations to make unknown. In bpf_fq_init, fp-16 is 1, then
+   {1, 0x100000001}, then [1, 2^63-1], then unknown. In
+   tcp_custom_syncookie, the store to r10 - 60 makes the loop at insn
+   239 widen 48 times, against none without the series. Patch 3 adds
+   no cost of its own: without it, the numbers above are the same.
+   One way to reduce the cost would be to merge only when the slot is
+   not written inside a loop, or to widen such a slot to STACK_MISC at
+   once; we would like your view before trying.
+
+2. Should the other half be tracked as well? A 4-byte store into the
+   half farther from FP still keeps a 4-byte spill, and the half closer
+   to FP is lost. Keeping both there would make the slot differ from
+   the stored register, so its equation would have to be forgotten; an
+   earlier version that did so made verifier_trip_count tests much
+   slower to verify. Is an equation over the low 32 bits of a slot
+   something you would want? Likewise, a store into the half closer to
+   FP when the other half holds STACK_MISC could make a spill whose low
+   32 bits are unknown; we left it out, as we have no program that
+   needs it.
+
+Testing, on x86_64 with the selftests config, the same build with and
+without the series:
+- test_progs, test_progs-no_alu32 and test_progs-cpuv4 -t verifier:
+  with the series, all pass except 7 groups (below). Without it, the
+  same 7 groups fail, plus the 7 tests that need the series: the 3
+  changed expectations and the 4 new tests that check the tracking.
+- test_progs (all tests): no test fails with the series that passes
+  without it. Without the series, livepatch_trampoline and
+  stacktrace_build_id also failed once.
+- veristat over 168 programs from our compiler: no verdict changes, 10
+  instruction count changes, 9 of them downwards.
+- Not run: big endian, where the series changes nothing; the changed
+  expectations are selected by __BYTE_ORDER__.
+
+The 7 verifier groups that fail on this machine (verifier_ctx,
+default_trusted_ptr, kfunc_uninit, kfunc_uninit_multi, private_stack,
+tailcall_jit, zext) need bpf_testmod, which does not load here
+(register_btf_kfunc_id_set returns -EINVAL with pahole v1.31). They
+fail the same way without the series.
+
+Swarn Priya (4):
+  bpf: Fill the high half of an 8-byte scalar spill
+  bpf: Track 4-byte spills into the half of a slot closer to FP
+  bpf: Keep the high 32 bits of a spill whose other half is dead
+  selftests/bpf: Test 4-byte spills into the half of a slot closer to FP
+
+ include/linux/bpf_verifier.h                  |   1 +
+ kernel/bpf/states.c                           |  17 +-
+ kernel/bpf/verifier.c                         | 116 ++++++++
+ .../selftests/bpf/progs/verifier_equations.c  |  14 +
+ .../selftests/bpf/progs/verifier_spill_fill.c | 263 +++++++++++++++++-
+ 5 files changed, 402 insertions(+), 9 deletions(-)
+
+
+base-commit: a1cee05b9e57ac871fbc20ff7dfc093b22b9923f
 -- 
-2.44.0
+2.53.0
 
