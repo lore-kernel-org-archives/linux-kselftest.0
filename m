@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.80
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796652115;
-	b=vBQ8j0APK/1y83RSIfzVjoiJkLCzI/Gcs72xJ/5WjgtOKE8+lBU6dhc5wr9DtV90NceL
-	 x4KWGKltZzcTUFoHK/jqZ4EEswr4xBRllzJusCcVExuYhhaLqWRogjU5CUdpQBYWxz3vw
-	 wTpLnBzZltQE0d0LQpnRdEOn/lKhvTD016sRsOMD7qHcIUrWkv6yY3fOmcOHtBreHHFI+
-	 t6m9ywnIP+B6VPboDcdkTI4GsdKeeZd9PH78yct9uxXBg/OpSX4bZgikRrWN38cos4hsa
-	 mzZ8ZYf2ouixs5pufp8XGJejPE8UMAPGCLjqEUJiNZnYD7j5T5lO9vWWwF2z3bVo5cg==
+	t=1796652704;
+	b=LLRkFv0Z1heF7wHsMsAr4npJBA3xUxnnA64nS03ppuGyfn3plgCBblCk2deiJahd7D5o
+	 iBAlvjr5Ox4b5StHrbSPA/XWQFlNXdwHWUnmMZZWdGgH+7r6UWzWM9iA/wYywHiTT305l
+	 ZD9nRWxIdHooyDaLpNk3ZqTFt4bulciM7IxKVEMy0EkMebTzrM9bWWR/k4mVTw4ofRe//
+	 SekznuyBcRzxPnIGdTvPlky+AOAjRAcJFv54F2vtotPCro8hRNGlIcxC1YvhhatVewKx2
+	 eVKJQhMKdqCgWGINUnCJgouYGA8tPQ1FW3P5AtBdlOJQ6KGRzI9HXXnABhXLxcfPMfA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652115;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=s9UYQJ6bOZj4xGloA4i4CLmQ06hpNeshUTZyK1YFEeo=;
-	b=VrP3NIjwVshGfEigIWQwx4U5WQtEhoV/9vj5YuIF5BRafWDPBniYR2Qh+2n5eqBny1IS
-	 /ECFRBkgwyN6kI9KY/JouIj3gvoyXEmMW/MtN3RUiiAng/IAqoQaMYM+BBnmgChduLIND
-	 mD8NCj3QhyOra6pRa7IFZaSFST4IHWUlP2u8yVKmaXs+HWwNn8YicNn9RfY7MoYoSin4A
-	 f77uuMELR6klw/LPec7EWvu1KCkLeJ8ATrXWUC3CzLIS7jRICq6lls1UhStHLP0mBcBG/
-	 NpX7O4/dfFVohiii+z9/LvNyce6EGbBotKQ0wyzNuXvQF7VaKDMCx31Q1ikJYTBpSgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652704;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=UeZGkVLCH4CLJCvpXHXY9aqvBWG4b+bL8ttDHcKbVhc=;
+	b=KCo17UW5UO4psuIpah/00v9kh3gv4GqYnzMQN61uBrxvOHfEttJwrJXzoXbuiDtz8OBr
+	 r0ozxa9N0/dvtX4swsN9Epp8jsf3nIakqDrYW3OWwXI4dGZhFF0r9yQwl/cQ/vP2+vAXV
+	 kMQtuHcVET+sR2wFWVpTMmW2F7UaCFcLLbYM7ZVJHWJf+cK0l+N7H7CMXpL+Tk8nVISKU
+	 yo4Zx1v/PfSUmYjrwBPdTIYCzM8YaW2Uu1UOBp+CiUUuzqBwhyND8a9pGKOWUvwMSYr/p
+	 LMQV/H/XoSUEWU3avMPBIwaU6yJJg5JjvxBexIpZDO1kYWTIRX0swif1haLFu1hegeA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KpTFW/mU";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b="EftyzIR/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.80
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazolkn19013080.outbound.protection.outlook.com [52.103.43.80])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 590A9606A321
-	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 14:01:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 590A9606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F2D606A333;
+	Mon,  7 Dec 2026 14:11:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05F2D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KpTFW/mU
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f052ae3c86so20740465ad.1
-        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 06:01:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796652113; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XrrQL719IgK924iX70dTLsEr4oLh92KOVCGua7Mx3Tx2YEinJqGt7jtYHi+3mCtGm9
-         mHSUfmYxDTQVJmZmFboznTj69zAxRdmCSQeKd1xXj6LBjSr+fk7FLztM+qQqgBmN4C/g
-         q7bsF3yEh6OiztahZa6Zb/ZAVr1q/WrVp33HQ49D0cJH0E/wbw07M5b5i1FD/x/0eYhm
-         TiZ35bZo/cGqw7gZ0N6By79pgdYP+dc+TH2Pj4zF8Z368ujlKGVAHG9Ny1orxtQaCJ+i
-         I+d8SSNQLvC1tW+KZq5nJfLOa85BNC89IcfjiJ10mTToL+PrtZGuaFupNHnP0xAcivMa
-         EMDQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=s9UYQJ6bOZj4xGloA4i4CLmQ06hpNeshUTZyK1YFEeo=;
-        fh=pqarDPyLIrUoP0dGrn5OrNfJD2Wi70EbHa952CcamEk=;
-        b=QerSyQ2wgzaZUO23p6XusT+bKrl3PZ2fU2EL9MBS+fOGUIZOjVbEVYhPqhUOyUlluf
-         TcoS008KkWfz4PjIjVZUseqySxVAA+NJBlY4IRu2CylF51tS9zHc6kK5ZbdAiSCtOav/
-         9lagKjNlMhhPEVIOouTxa5BDQGktXnRfhTTu7JbaRCr9gLydb+Mh7bwLy+LeUS+GFW/p
-         exwaTnv/fz9PaKJqRxD26aC6tVkSG0VtCE+x9S2OZ3gwDtmmacnwSysiADdS77k6UvqX
-         +p+vDeIFt+OtVdAFPYTU9ExexkhE34Vq9C7WDgq1fn/eU9B8oio/6BAYGH0zTz4wkaA2
-         ScuA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796652113; x=1797256913; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=s9UYQJ6bOZj4xGloA4i4CLmQ06hpNeshUTZyK1YFEeo=;
-        b=KpTFW/mUx0n8Ng6RwtZYWXlPVHde948e+Ll1Ml1YM/u9ClKQ4FeXFrV8AvdCBTSBnV
-         AjvfFEHeyn5w5C5Od3BG/1fdN+ca1BQXpunanWdIkRj6aIxatSL0w4WYxSWTA0lE3mH1
-         KfKvjfUbTdIM/+rEJfyvwMsZSS9Fq4aJ+8VhoUurjtFfW3Gg4jWBgqKfvJIb+li7Mtwr
-         wAVTgjekoU+drAoDHKKmb0sSszpsRwhthDrRqL9DhnjeJnGcrliaPMAjehqpUfy3pJKV
-         VLW/37Na1s8g2auZwmeV2HEeWMI5gVYqdl2PnzbTBlquECcl5ouJijDyJgk0M4/KPAKY
-         I0Lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796652113; x=1797256913;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=s9UYQJ6bOZj4xGloA4i4CLmQ06hpNeshUTZyK1YFEeo=;
-        b=H6eMYynlsK2/FpEVy2Wy6bGuHIggwMD5cKksyDNvMm93oer/skdr1G1bvpVwjgWSFk
-         Wc8AfJ2oUOk7oIcI7EnOchuVp4NvSaA02C5RVPrTff/x+wmo3fqjJ4EUMVVNZU0Dg3Cz
-         Pi9PG98LvMTA5BRxzuDj8qiYjyT6QNz+2K8AcrNVGLNXAmmjmpsjRsgusJ5u1PgNUQWC
-         95eiLOL0q99eJtukKveiYfxeXYx6NaqBr+hRcrEm+ifWi1HQ7t88Iu80DXxTP0kiuOX/
-         BJ0UYfKSRwJDouS3OYVSaGiGvsG1HHuj5E74xtEDHMoKpCK1Sr7tOKkawcLGa6St2D3S
-         IGMw==
-X-Forwarded-Encrypted: i=1; AL+hErEF/yPyWkN/zmzK9sBN81sewO6o6d1oqKfVtIxENeBI3VX8qpxUMO2YaztAThG41f0F4+1erSTYDq0tnzl9Bm4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwWRck8ZpVV2kgdD/bPB3T8Z/xbXHI10lJ/osJwOfKe1bpLo42
-	DlWRAoCzJGHpeIL0PUVZcK9lWVb16zFVNdfWKVtL3OvWCdVWuM0In83v/zG/JndJOKG8L6uKZUW
-	QnDIBVB4WCrGEQhuCcliMyuoSncNCEHY=
-X-Gm-Gg: AZFdTZcyC51PIUj9Q+0cZ92XDt0H3aZ81wghjwKZRyYX2ddHZinjI5qexnqoCX9cH/0
-	X8s/Ly+WufLsLZAqGu/FwUPtSra5NZFPcUHL82TLf7JZJhhESeAt+JuD9kfC2i+5g5b7yhl3/2E
-	+FnEa4uk3HpztZQaHg3Kd0/BlqTB2jwFd+3Nb2FGAjAk4gFedEpox3kGl1PphxfOkM2O/rus2Ze
-	M9QnDNf+QdT26wcJ+3s9K79DEXws2xip5amzFISCv0UAaMz3UqOmU670enxf2KbT2ZdySTJW+c+
-	MEqtocTYMGCsj09BgKfXpUOylZumF+6j6+pxkYD9KbWdOdzcmn3Fpfcgsq7q51VuDH4WygsVkOc
-	RO0Bj0F+XF0UDOU+M1GBWTFiHEWSC4j/0NarjIlmnS7pYDbD4tUtwFiubQf4T
-X-Received: by 2002:a17:902:e849:b0:2e4:a360:fcc6 with SMTP id
- d9443c01a7336-2f1ba1a329cmr112542425ad.35.1796652112742; Mon, 07 Dec 2026
- 06:01:52 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=EftyzIR/
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=rKrqFgz0W5y4vnfiLZB26KPW4C4z4KhafeIgsqV2XsHl9CQdeImQGM/en08zYVCv/2HVLTvdhiEI2TQ3Y5uc5YdrxZu8wQtFp/f5SFImUUuKStu84uUqQ2ix+bOEc0PhzjvXBGmSaSTw1BMJadabbGE+Vrkq47aRiYFW1lw8mSrOTEV/0vHlr1InAOz8I4zX93uUTG0REkrMMLCeD80cvzbZ8ygguk1QAdMGSN+BPJgzhQJYgdIxJxO1Wp+FCVPhYLCPrFr5i7pVcfGcoSFpSjpOiGp8ECzPNrTvi0AJzDDKqoJVd9fA9WdI6xbtzJMGKMeJqjRuDft8lBFQASnACw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=UeZGkVLCH4CLJCvpXHXY9aqvBWG4b+bL8ttDHcKbVhc=;
+ b=JSEOSIrLbbRVKOBcdWMQxKKYl98Aod+9BGCnYkFT5rSgNAb3WBNlU+m7/a+m70i61R/TUCnXGdVE4TO8mAALtgKCQazmWyCcYNJlLxY0bTPWsjzqKUVdQi3X2lWQaUb/Y+2p/JjPgF8xnWDjI77XOKDroTh6OFGuxEJFdpB/56Hba0c2ghDAAlpemO4zGyVyLTULVItSFcb9nM25UIwlhckBSR/PfjxB2LmoiHJsS/woM46F0gH2cAxIpK1bWxzWiir3YewOL6eDbwfsgqQjzBBsvcCeQPR6EFZ0n36XEhm6RV0r634kur96a7codKRit953Ghh9DyljaHJqSmF/WQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=UeZGkVLCH4CLJCvpXHXY9aqvBWG4b+bL8ttDHcKbVhc=;
+ b=EftyzIR/iCDhVChIkzadrBWQvQSuYJd+BiiAIRQ3ETevKtS9L/3ur5tbvB/1uKHBAXCvLOBZo6Ob2Y+xW1OkIwgrrlRskvqB28tkBKaN324r1zm6fyxqP8cSGlbV1g1cVyoJ4yU9LihHD13ycX6L2fN+AEqOjjbvKVuslg7ytyqf3klYSRENnH3N0M5q2s0VK5u92rZ5W1izi1PKTQxpRCWgv+SeX68zPl2I03Xtt1gR1PUzeCJJphd190LXUh8Z234KKBd9XeX4YQ1E3lwdBEUrGP91aIU/VfoQwFussXIuT6dPyGvzSrHhgMaj3F48i2U85yS/YXziKHXe5YQnaQ==
+Received: from OSNPR01MB7388.apcprd01.prod.exchangelabs.com
+ (2603:1096:604:31c::7) by PUZPR01MB5228.apcprd01.prod.exchangelabs.com with
+ HTTP via P2P; Mon, 7 Dec 2026 14:11:34 +0000
+Received: from OSNPR01MB7388.apcprd01.prod.exchangelabs.com
+ ([fe80::eff:b90b:51bc:7345]) by OSNPR01MB7388.apcprd01.prod.exchangelabs.com
+ ([fe80::eff:b90b:51bc:7345%5]) with mapi id 15.21.0688.011; Mon, 7 Dec 2026
+ 14:11:34 +0000
+From: slack up <yxcnew@outlook.com>
+To: Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	kvm-riscv@lists.infradead.org,
+	linux-riscv@lists.infradead.org
+Cc: Paul Walmsley <pjw@kernel.org>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Xiaochun Yu <yxcnew@outlook.com>
+Subject: [RFC PATCH v2 2/3] RISC-V: KVM: Preserve guest Vector state across vCPU put/load
+Date: Mon, 7 Dec 2026 13:22:06 +0000
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <OSNPR01MB7388F697464229D40B6E1127C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com>
+References: <OSNPR01MB7388F697464229D40B6E1127C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SE2P216CA0172.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:2ca::17) To OSNPR01MB7388.apcprd01.prod.exchangelabs.com
+ (2603:1096:604:31c::7)
+Message-ID:
+ <OSNPR01MB73885ECAF5E97ED5015CE565C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,523 +104,848 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204162723.755897-1-bjorn@kernel.org> <20261204162723.755897-8-bjorn@kernel.org>
-In-Reply-To: <20261204162723.755897-8-bjorn@kernel.org>
-From: Magnus Karlsson <magnus.karlsson@gmail.com>
-Date: Mon, 7 Dec 2026 15:01:39 +0100
-X-Gm-Features: Aa3M54qPsxjF82gW_UYVCbqD3bJoxJUn0xlHRD_7S9hkep8gJsFLU8QPQVGxun4
-Message-ID: <CAJ8uoz1PrNomaVevscobj_0TiK473JiQR0eL14bvyhQy9fODTQ@mail.gmail.com>
-Subject: Re: [PATCH net-next v2 07/15] xsk: Receive with explicit chunk return
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Magnus Karlsson <magnus.karlsson@intel.com>, 
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>, 
-	Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed <saeedm@nvidia.com>, 
-	Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, 
-	Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org, 
-	bpf@vger.kernel.org, Simon Horman <horms@kernel.org>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Wei <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>, 
-	linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: OSNPR01MB7388:EE_|PUZPR01MB5228:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: b9fb6b93-ab8e-4843-b9ff-2ed2d4ffc59f
+request-id: e4917c03-9ec1-42fb-8955-08df546bff54
+X-MS-Office365-Filtering-Correlation-Id: e4917c03-9ec1-42fb-8955-08df546bff54
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|19110799012|41001999006|12121999013|5072599009|8060799015|260925184616899003|15080799012|23021999003|24021099003|25010399006|51005399006|3412199025|440099028|12091999003|40105399003|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?MyQWHLkf2fjzuFruabStUlzmE//GpiPOImlapVzgla6NmZ3inbe5E3Ao53aj?=
+ =?us-ascii?Q?9ZsZh/FjOBvIVRjJAc6pZHHQ+yvvq9lZl+RJmDjThcjwSbhrjhYF+kOAsvM4?=
+ =?us-ascii?Q?iLtkfIj35u4hf2PsgRQ15rqlWgNuumv3OIelzakhzYofKMuUdxUkXliBTZ6K?=
+ =?us-ascii?Q?fHo1szs7wdnLAsPT0IqiEFGmxGga40Ei0ATlaBrkrrLfSdxi9akb0rvh+dTJ?=
+ =?us-ascii?Q?ciUbZWlYN5ZRIG9LQsD6tVgaJa6hh1ZxVvLQT/eTVfWUEIPXNaSQ0wc9l/2V?=
+ =?us-ascii?Q?xVELrQdJVq6Wcy5TTa4Pw73Ref7mSEVPZUncAqVLzBS61pXUy4weCnRT8sf0?=
+ =?us-ascii?Q?vYh1hXprFbP597k8ku7XIDpZsks3AbJsVo4+krpRglrjmjNGymNcfVj/KTKA?=
+ =?us-ascii?Q?R2DmfO76A+c6IirIaIQVecpT9tZ7EVCp5DA9RCdaqD4y88Ngfy/OcE1SDw/g?=
+ =?us-ascii?Q?6fpNOSFwG1iUrN/AvuVs5b2SmO0oVi6wM5TBJkDJ30b5JSa1gboMZWXfoNUW?=
+ =?us-ascii?Q?Q00d5tfIA90VNkS5/2TaxaDmeJcnJoCano2gjw+dr9+6HY3IYZhWMYq91RE2?=
+ =?us-ascii?Q?hNcf+0TboDN97ZnCT02k2O2J3SaaAbscfTsE3iFoZVLf3JBtLenev/1nzl43?=
+ =?us-ascii?Q?+B9sGdukFLg54EHhE/xEtoADluboMZuk/9d7+UztcSVljGFQbgIaSkFZL6th?=
+ =?us-ascii?Q?tC+jS9Aun78JZwY+ZyPIlicjkuYhsA4yw2i6ILKNS9wOGs56V7mWjsAB4xCM?=
+ =?us-ascii?Q?MBPbGOjYYRA4pG6RFV7dsfFL2zzWmbUXu2VKlJNP0xVrPajm9krLS8IUtrwC?=
+ =?us-ascii?Q?c7B79rycdU+22AQl47jJ2Bm4XNcibhVDWCD5frmKMHdvW6+DSF+UBZRFXkL5?=
+ =?us-ascii?Q?F/9nGLm8GJPD3yzZsEQecFXyPqrgTRTBH2juCWznkHlWSKlsS1LuS6wtdhha?=
+ =?us-ascii?Q?adJZEqToiTgu61qe6A5soBv1ObJpOjwVb5H/4ly7xZSYnUoKSpiGZ0xUPbnE?=
+ =?us-ascii?Q?1t/XYk3G5IDcghd81v/VrgndA2Xvxftqo4sbYbI820e34V7zNH0RewjGVOV0?=
+ =?us-ascii?Q?bG/GvWV7?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Fntg/nE0lGydncyfPSKQp672nxaJB3V3VQpXCmK92uIn3nLDq4oW7fN+Mk4J?=
+ =?us-ascii?Q?NCy5+Hq6T97N05BCYJWkomPnueYlvPVHdLF4oaJkqjlHP3SuJM2xOcNImYtj?=
+ =?us-ascii?Q?PsGprTdiUX7gJniyvRiZRoz0Rzerx5vvR0RvCU+qx5NLoBVBvzEKSHSQNHxB?=
+ =?us-ascii?Q?yjeXkNRHJBZFE3NsrsfwSv9AtYMajFvKCRHwsqC23o14vDoyyn8hPtjI2/W0?=
+ =?us-ascii?Q?YDNbi9O763f6PE42xBW5H0WNE8BPK4Op0no9A5bJnSv5Ww0xrqeY3lH2Q0mZ?=
+ =?us-ascii?Q?0QzIEQU3BTLoV0e1NByqxDgnjwXjPgKKgLv9V7+JPaGQuMXoRjeKSzlXfpc3?=
+ =?us-ascii?Q?LC39r4T6bzo8R2bvYIHIvJLFnqu5zyCYqhq/dV566HisgAeAGt0L98yXYasw?=
+ =?us-ascii?Q?21ZxaF6ZJoCw+rp29lF+DHWxuPrJJU2twwd4oiH0x4N7GHA5h0MCtQ73a6bq?=
+ =?us-ascii?Q?jtyH5wTeRc4m6zn4WHiMWkKu1ouD/3Y7hncqiOV4+2o8Z5t2sjpPbt8PsRhm?=
+ =?us-ascii?Q?F9nv+Vz/NKU0DQRoBTbU0Xkubnjozi++S2wsZStwxjo45e3QJsywta1f6+on?=
+ =?us-ascii?Q?TtmAZSmwLHHGFdqFKEArU8l71WfFvniEjO8Eqx4hck4ml65/eZKwQtCde7/N?=
+ =?us-ascii?Q?XNzB0Wj+UgZDpmgYi/A3yOghd/WDZfuSl/ySHL6l9hjMqecCKC/DT7mAoA8Y?=
+ =?us-ascii?Q?JbIsZLBsBsufVUxl7hsBaCmgpTj/mcvxXrdhX1BViUygtVW5NobOq8FbSV2E?=
+ =?us-ascii?Q?e+KwL86zNT6FMaH3+Hz+Tx+efElk7g+CaXbZYOaTWPh08MoEhU3cMHpqO7d3?=
+ =?us-ascii?Q?paMdf7srlHhWAgXooTd4GXgpnlIGs1weK2zoM0UZbgCAR68iLz7o/Q9O6B2n?=
+ =?us-ascii?Q?L1+ty2Vrd5CK7ykabpq1PvQ2ytjsJm+PSHltuw6IV7kxd654iWduwRY6NHXw?=
+ =?us-ascii?Q?FLQx2fl0JgEjZFkxDNX1hkOJQr2a4Wemtyl7+U3rcnzMsUU59vM5FUEGTbMl?=
+ =?us-ascii?Q?znrUVKAZA3IBsMSroWyEa1ryFUQToil8FaEHP1rwDxAvpG86NdEqLJMpQLhV?=
+ =?us-ascii?Q?jiQtb4gdb7UQ6JWUbxkcT+odxMcmB9Mz4RNVE7d29rD+sUEvsXLxiwLgYTpG?=
+ =?us-ascii?Q?+hh1EWr6LLTwkjN9qzzX4TzDXvTCE0uQAFTX6PD8aMk4ActVJw1pgYAYGLf2?=
+ =?us-ascii?Q?rfdySh4WTF4LS6GNBX9buo4cCm68OlPsoqQi54OWWLFOPbP4k45/E01+WBk2?=
+ =?us-ascii?Q?QgZMiW75OCAQn1TFPlatp/XKS8OyHSmBo8v2Ca3l4vydtMFfpFrcXzjGLP3M?=
+ =?us-ascii?Q?apMVBv8y+yTIIxejXSuEU60zNHQ3Oi6q4aB1LlcyJ10KfLfqRyn8+9AXQ8PV?=
+ =?us-ascii?Q?hmNHNe8dZIX7UJPN5sXXLRZHVgXr?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e4917c03-9ec1-42fb-8955-08df546bff54
+X-MS-Exchange-CrossTenant-AuthSource: OSNPR01MB7388.apcprd01.prod.exchangelabs.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:11:33.7933
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PUZPR01MB5228
 
-On Fri, 4 Dec 2026 at 17:30, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wrote=
-:
->
-> UMEM registration still refuses XDP_UMEM_EXPLICIT_RETURN.
->
-> Accept it with aligned page-sized chunks and no headroom, and install
-> the provider when a socket with such a UMEM binds. A bind that cannot
-> install it fails rather than fall back.
->
-> Only the first socket with an RX ring receives, and later ones get
-> -EBUSY until the provider goes, so the NAPI never sees the receiver
-> replaced. Sockets sharing the UMEM may transmit, in copy mode.
->
-> The provider goes with the queue's last socket, from the freezable
-> buffer pool teardown, so unbind never restarts the queue of a
-> suspended device. Until then, a queue without a receiver drops what it
-> redirects.
->
-> Returns need no wakeup, so recvmsg and poll wake the NAPI only for an
-> empty FILL ring. A wakeup fails with -ENETDOWN once the provider or
-> NAPI is gone.
->
-> Once its fd is closed and its rings unmapped, the receiving socket
-> waits out the NAPI polls and hand-offs that may write to its RX ring.
-> Later hand-offs return chunks without descriptors.
->
-> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
-> ---
->
-> Notes (v2changes):
->     Changes in v2:
->     - Rename from "xsk: Receive in the device's buffer layout".
->     - Move the XDP_USE_NEED_WAKEUP requirement to patch 5 (Magnus).
->     - Let the provider go with the last socket of the queue, from the
->       deferred teardown of the buffer pool on a freezable workqueue, so
->       that unbind never restarts the queue of a suspended device. v1 let
->       it go with the receiving socket, but a queue that only TX-only
->       sockets used kept it until its pool went (Sashiko). A program detac=
-h
->       right after the last close may now fail with EBUSY for a short time=
-.
->     - Hand-offs and wakeups follow the single owner of a queue, see patch
->       6; need_wakeup reports only an empty FILL ring. Read the NAPI of th=
-e
->       queue under RCU, and mark its writes (Sashiko).
->     - Once the receiving socket closes, give the chunks that the kernel
->       owes it back to the application without descriptors, and drop what
->       the queue redirects until the provider goes (Sashiko).
->
->  include/net/netdev_rx_queue.h |  5 +++
->  net/core/dev.c                |  3 +-
->  net/xdp/xdp_umem.c            |  5 +++
->  net/xdp/xsk.c                 | 82 ++++++++++++++++++++++++++++-----
->  net/xdp/xsk_mp.c              | 85 ++++++++++++++++++++++++++++++++---
->  net/xdp/xsk_mp.h              |  4 +-
->  6 files changed, 163 insertions(+), 21 deletions(-)
->
-> diff --git a/include/net/netdev_rx_queue.h b/include/net/netdev_rx_queue.=
-h
-> index 9415a94d333d..c5cc9d10f0c2 100644
-> --- a/include/net/netdev_rx_queue.h
-> +++ b/include/net/netdev_rx_queue.h
-> @@ -28,6 +28,11 @@ struct netdev_rx_queue {
->  #ifdef CONFIG_XDP_SOCKETS
->         struct xsk_buff_pool            *pool;
->  #endif
-> +       /* Readers without the instance lock, such as AF_XDP wakeups, use
-> +        * READ_ONCE() under RCU. Drivers clear it before netif_napi_del(=
-),
-> +        * and wait for a grace period before they free the NAPI, as they
-> +        * already must for napi_by_id(), so the NAPI stays valid for the=
-m.
-> +        */
->         struct napi_struct              *napi;
->         struct netdev_queue_config      qcfg;
->         struct pp_memory_provider_params mp_params;
-> diff --git a/net/core/dev.c b/net/core/dev.c
-> index 12e852cc3855..42ed8e2514d2 100644
-> --- a/net/core/dev.c
-> +++ b/net/core/dev.c
-> @@ -7631,7 +7631,8 @@ void netif_queue_set_napi(struct net_device *dev, u=
-nsigned int queue_index,
->         switch (type) {
->         case NETDEV_QUEUE_TYPE_RX:
->                 rxq =3D __netif_get_rx_queue(dev, queue_index);
-> -               rxq->napi =3D napi;
-> +               /* See &netdev_rx_queue.napi */
-> +               WRITE_ONCE(rxq->napi, napi);
->                 return;
->         case NETDEV_QUEUE_TYPE_TX:
->                 txq =3D netdev_get_tx_queue(dev, queue_index);
-> diff --git a/net/xdp/xdp_umem.c b/net/xdp/xdp_umem.c
-> index de8a2747ac9f..84caa001ff6a 100644
-> --- a/net/xdp/xdp_umem.c
-> +++ b/net/xdp/xdp_umem.c
-> @@ -145,6 +145,7 @@ static int xdp_umem_account_pages(struct xdp_umem *um=
-em)
->                 XDP_UMEM_UNALIGNED_CHUNK_FLAG | \
->                 XDP_UMEM_TX_SW_CSUM | \
->                 XDP_UMEM_TX_METADATA_LEN | \
-> +               XDP_UMEM_EXPLICIT_RETURN | \
->         0)
->
->  static int xdp_umem_reg(struct xdp_umem *umem, struct xdp_umem_reg *mr)
-> @@ -198,6 +199,10 @@ static int xdp_umem_reg(struct xdp_umem *umem, struc=
-t xdp_umem_reg *mr)
->         if (headroom > chunk_size - XDP_PACKET_HEADROOM - 128)
->                 return -EINVAL;
->
-> +       if (mr->flags & XDP_UMEM_EXPLICIT_RETURN &&
-> +           (unaligned_chunks || chunk_size !=3D PAGE_SIZE || headroom))
-> +               return -EINVAL;
-> +
->         if (mr->flags & XDP_UMEM_TX_METADATA_LEN) {
->                 if (mr->tx_metadata_len >=3D 256 || mr->tx_metadata_len %=
- 8)
->                         return -EINVAL;
-> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-> index 482bb2cd94bf..33d4cbee658d 100644
-> --- a/net/xdp/xsk.c
-> +++ b/net/xdp/xsk.c
-> @@ -55,7 +55,8 @@ void xsk_set_rx_need_wakeup(struct xsk_buff_pool *pool)
->                 return;
->
->         pool->fq->ring->flags |=3D XDP_RING_NEED_WAKEUP;
-> -       pool->cached_need_wakeup |=3D XDP_WAKEUP_RX;
-> +       WRITE_ONCE(pool->cached_need_wakeup,
-> +                  pool->cached_need_wakeup | XDP_WAKEUP_RX);
->  }
->  EXPORT_SYMBOL(xsk_set_rx_need_wakeup);
->
-> @@ -72,7 +73,8 @@ void xsk_set_tx_need_wakeup(struct xsk_buff_pool *pool)
->         }
->         rcu_read_unlock();
->
-> -       pool->cached_need_wakeup |=3D XDP_WAKEUP_TX;
-> +       WRITE_ONCE(pool->cached_need_wakeup,
-> +                  pool->cached_need_wakeup | XDP_WAKEUP_TX);
->  }
->  EXPORT_SYMBOL(xsk_set_tx_need_wakeup);
->
-> @@ -82,7 +84,8 @@ void xsk_clear_rx_need_wakeup(struct xsk_buff_pool *poo=
-l)
->                 return;
->
->         pool->fq->ring->flags &=3D ~XDP_RING_NEED_WAKEUP;
-> -       pool->cached_need_wakeup &=3D ~XDP_WAKEUP_RX;
-> +       WRITE_ONCE(pool->cached_need_wakeup,
-> +                  pool->cached_need_wakeup & ~XDP_WAKEUP_RX);
->  }
->  EXPORT_SYMBOL(xsk_clear_rx_need_wakeup);
->
-> @@ -99,7 +102,8 @@ void xsk_clear_tx_need_wakeup(struct xsk_buff_pool *po=
-ol)
->         }
->         rcu_read_unlock();
->
-> -       pool->cached_need_wakeup &=3D ~XDP_WAKEUP_TX;
-> +       WRITE_ONCE(pool->cached_need_wakeup,
-> +                  pool->cached_need_wakeup & ~XDP_WAKEUP_TX);
->  }
->  EXPORT_SYMBOL(xsk_clear_tx_need_wakeup);
->
-> @@ -800,9 +804,16 @@ u32 xsk_tx_peek_release_desc_batch(struct xsk_buff_p=
-ool *pool, u32 nb_pkts)
->  }
->  EXPORT_SYMBOL(xsk_tx_peek_release_desc_batch);
->
-> +/* Context: RCU read side, see xsk_mp_unbind() for a provider */
->  static int xsk_wakeup(struct xdp_sock *xs, u8 flags)
->  {
->         struct net_device *dev =3D xs->dev;
-> +       struct xsk_mp *mp;
-> +
-> +       if (xsk_explicit_return(xs)) {
-> +               mp =3D READ_ONCE(xs->pool->mp);
-> +               return mp ? xsk_mp_wakeup(mp) : -ENETDOWN;
-> +       }
->
->         return dev->netdev_ops->ndo_xsk_wakeup(dev, xs->queue_id, flags);
->  }
-> @@ -1404,7 +1415,7 @@ static int __xsk_sendmsg(struct socket *sock, struc=
-t msghdr *m, size_t total_len
->                 return 0;
->
->         pool =3D xs->pool;
-> -       if (pool->cached_need_wakeup & XDP_WAKEUP_TX) {
-> +       if (READ_ONCE(pool->cached_need_wakeup) & XDP_WAKEUP_TX) {
->                 if (xs->zc)
->                         return xsk_wakeup(xs, XDP_WAKEUP_TX);
->                 return xsk_generic_xmit(sk);
-> @@ -1444,7 +1455,9 @@ static int __xsk_recvmsg(struct socket *sock, struc=
-t msghdr *m, size_t len, int
->         if (xsk_no_wakeup(sk))
->                 return 0;
->
-> -       if (xs->pool->cached_need_wakeup & XDP_WAKEUP_RX && xs->zc)
-> +       /* A socket with explicit return receives without driver zero cop=
-y */
-> +       if (READ_ONCE(xs->pool->cached_need_wakeup) & XDP_WAKEUP_RX &&
-> +           (xs->zc || xsk_explicit_return(xs)))
->                 return xsk_wakeup(xs, XDP_WAKEUP_RX);
->         return 0;
->  }
-> @@ -1467,6 +1480,7 @@ static __poll_t xsk_poll(struct file *file, struct =
-socket *sock,
->         struct sock *sk =3D sock->sk;
->         struct xdp_sock *xs =3D xdp_sk(sk);
->         struct xsk_buff_pool *pool;
-> +       u8 need_wakeup;
->
->         sock_poll_wait(file, sock, wait);
->
-> @@ -1475,13 +1489,20 @@ static __poll_t xsk_poll(struct file *file, struc=
-t socket *sock,
->                 goto out;
->
->         pool =3D xs->pool;
-> +       /* Drivers change it from their NAPI */
-> +       need_wakeup =3D READ_ONCE(pool->cached_need_wakeup);
->
-> -       if (pool->cached_need_wakeup) {
-> -               if (xs->zc)
-> -                       xsk_wakeup(xs, pool->cached_need_wakeup);
-> -               else if (xs->tx)
-> -                       /* Poll needs to drive Tx also in copy mode */
-> -                       xsk_generic_xmit(sk);
-> +       if (need_wakeup) {
-> +               if (xs->zc) {
-> +                       xsk_wakeup(xs, need_wakeup);
-> +               } else {
-> +                       if (xsk_explicit_return(xs) &&
-> +                           need_wakeup & XDP_WAKEUP_RX)
-> +                               xsk_wakeup(xs, XDP_WAKEUP_RX);
-> +                       if (xs->tx)
-> +                               /* Poll needs to drive Tx also in copy mo=
-de */
-> +                               xsk_generic_xmit(sk);
-> +               }
+From: Xiaochun Yu <yxcnew@outlook.com>
 
-Should this be a fix to net? Without the READ_ONCE in the beginning we
-could have been reading cached_need_wakeup twice in this routine.
+kvm_arch_vcpu_put() saves the guest Vector state and restores the host
+register file. A later load on the same hart saves the host again and
+requests a full guest restore, even when the host has not used Vector in
+between.
 
->         }
->
->         if (xs->rx && !xskq_prod_is_empty(xs->rx))
-> @@ -1571,6 +1592,28 @@ static void xsk_delete_from_maps(struct xdp_sock *=
-xs)
->         }
->  }
->
-> +/* The pool, and with it the provider, may outlive the socket, see
-> + * xp_put_pool()
-> + */
-> +static void xsk_mp_release(struct xdp_sock *xs)
-> +{
-> +       struct xsk_buff_pool *pool =3D READ_ONCE(xs->pool);
-> +       struct net_device *dev;
-> +
-> +       if (!pool || !READ_ONCE(pool->mp))
-> +               return;
-> +
-> +       rtnl_lock();
-> +       dev =3D pool->netdev;
-> +       if (dev) {
-> +               netdev_lock_ops(dev);
-> +               if (pool->mp)
-> +                       xsk_mp_del_sock(pool->mp, xs);
-> +               netdev_unlock_ops(dev);
-> +       }
-> +       rtnl_unlock();
-> +}
-> +
->  static int xsk_release(struct socket *sock)
->  {
->         struct sock *sk =3D sock->sk;
-> @@ -1592,6 +1635,7 @@ static int xsk_release(struct socket *sock)
->         sock_prot_inuse_add(net, sk->sk_prot, -1);
->
->         xsk_delete_from_maps(xs);
-> +       xsk_mp_release(xs);
->         mutex_lock(&xs->mutex);
->         xsk_unbind_dev(xs);
->         mutex_unlock(&xs->mutex);
-> @@ -1744,6 +1788,18 @@ static int xsk_bind(struct socket *sock, struct so=
-ckaddr_unsized *addr, int addr
->                                 goto out_unlock;
->                         }
->
-> +                       /* A queue with explicit return has one
-> +                        * receiving socket, and none once that one went
-> +                        */
-> +                       if (xs->rx &&
-> +                           umem_xs->umem->flags & XDP_UMEM_EXPLICIT_RETU=
-RN &&
-> +                           (!umem_xs->pool->mp ||
-> +                            xsk_mp_rx_taken(umem_xs->pool->mp))) {
+Track a per-hart owner with an opaque vCPU identity, an allocation cookie
+and a state generation. After saving a dirty guest to memory, leave its
+data registers resident when the host has no Vector restore obligation. A
+matching load restores only the Vector control CSRs. All mismatches and
+generic Vector users fall back to a full restore.
 
-Do you really need to test for !umem_xs->pool->mp here? Should it not
-always be true when you get here with the RTNL lock held?
+Keep guest memory authoritative by continuing to save at every dirty put.
+Advance the generation on saves, resets and SET_ONE_REG. Do so before
+copy_from_user() because a fault can leave a modified prefix in the
+destination even though the ioctl fails.
 
-> +                               err =3D -EBUSY;
-> +                               sockfd_put(sock);
-> +                               goto out_unlock;
-> +                       }
-> +
->                         xp_get_pool(umem_xs->pool);
->                         xs->pool =3D umem_xs->pool;
->
-> @@ -1796,6 +1852,8 @@ static int xsk_bind(struct socket *sock, struct soc=
-kaddr_unsized *addr, int addr
->         xs->sg =3D !!(xs->umem->flags & XDP_UMEM_SG_FLAG);
->         xs->queue_id =3D qid;
->         xp_add_xsk(xs->pool, xs);
-> +       if (xs->pool->mp)
-> +               xsk_mp_add_sock(xs->pool->mp, xs);
->
->         if (qid < dev->real_num_rx_queues) {
->                 struct netdev_rx_queue *rxq;
-> diff --git a/net/xdp/xsk_mp.c b/net/xdp/xsk_mp.c
-> index f7db0d6f788a..fa5e715233ad 100644
-> --- a/net/xdp/xsk_mp.c
-> +++ b/net/xdp/xsk_mp.c
-> @@ -93,8 +93,10 @@ struct xsk_mp {
->          * for, see xsk_mp_rcv()
->          */
->         u32 owed;
-> -       /* Set once: see xsk_mp_add_sock() */
-> +       /* The receiving socket, see xsk_mp_add_sock() */
->         struct xdp_sock *xs;
-> +       /* A socket received on the queue, so no other may */
-> +       u8 rx_taken;
+Register the generic invalidation hook only when the read-only
+vector_owner_fastpath module parameter is enabled. The parameter defaults
+to false so the existing full-restore behavior remains the default. Add
+tracepoints for restore mode, owner decisions and invalidation reasons,
+and document the module parameter.
 
-Nit: should be a bool.
+Development note: OpenAI Codex assisted with source analysis,
+implementation drafting, test orchestration and changelog preparation.
 
->         /* One node per chunk: chunks that page pools released, from any
->          * context
->          */
-> @@ -385,10 +387,27 @@ static bool xsk_mp_hand_off(struct page_pool *pp, n=
-etmem_ref netmem)
->         struct xdp_sock *xs;
->
->         niov->mp_hand_off =3D 0;
-> -       /* A buffer of the chunk reached the socket, which stays */
-> +       /* An owner outside the NAPI, as a queue restart or an RX error
-> +        * recovery, runs in process context. The read section keeps the
-> +        * socket and its RX ring until this is done, see xsk_mp_del_sock=
-().
-> +        */
-> +       rcu_read_lock();
->         xs =3D READ_ONCE(mp->xs);
-> +       if (!xs) {
-> +               /* Without a receiver the chunk is the application's agai=
-n,
-> +                * and counts against @pp no longer. @pp, and with it the
-> +                * provider, may go once it does, so touch neither after =
-that.
-> +                */
-> +               /* Pairs with xsk_mp_take_fill() */
-> +               smp_store_release(&niov->mp_state, XSK_MP_USER);
-> +               net_mp_release_page_pool(pp, 1);
-> +               rcu_read_unlock();
-> +               return true;
-> +       }
-> +
->         xsk_mp_return(mp, xs, niov);
->         xsk_mp_publish(mp, xs);
-> +       rcu_read_unlock();
->         return true;
->  }
->
-> @@ -410,7 +429,14 @@ static void xsk_mp_stop(struct xsk_mp *mp)
->
->         WRITE_ONCE(mp->rxq, NULL);
->         WRITE_ONCE(mp->fq, NULL);
-> -       /* Wait for wakeups that found the provider or the queue */
-> +       /* Later hand-offs return chunks without descriptors, also if the
-> +        * receiving socket closes after its device went away and finds n=
-o
-> +        * provider to leave, see xsk_mp_release()
-> +        */
-> +       WRITE_ONCE(mp->xs, NULL);
-> +       /* Wait for wakeups that found the provider or the queue, and for
-> +        * hand-offs that found the socket
-> +        */
->         synchronize_net();
->         if (fq)
->                 xp_dma_unmap(mp->pool, XSK_MP_DMA_ATTR);
-> @@ -586,18 +612,39 @@ int xsk_mp_bind(struct xsk_buff_pool *pool, struct =
-net_device *dev,
->   */
->  void xsk_mp_add_sock(struct xsk_mp *mp, struct xdp_sock *xs)
->  {
-> -       if (xs->rx && !mp->xs) {
-> +       if (xs->rx && !mp->rx_taken) {
-> +               mp->rx_taken =3D 1;
->                 /* The NAPI acquires the socket once it is set up */
->                 smp_store_release(&mp->xs, xs);
->         }
->  }
->
-> -/* The receiving socket, if any.
-> +/* Whether a socket received on the queue.
->   * Context: RTNL and the instance lock of the device
->   */
-> -struct xdp_sock *xsk_mp_sock(struct xsk_mp *mp)
-> +bool xsk_mp_rx_taken(struct xsk_mp *mp)
->  {
-> -       return mp->xs;
-> +       return mp->rx_taken;
-> +}
-> +
-> +/* The provider stays until the pool goes, see xp_release_deferred(), so
-> + * that the queue restarts from a freezable workqueue. A receiving socke=
-t
-> + * that goes before leaves the queue to drop what it redirects, and
-> + * xsk_unbind_dev() waits for the NAPI before its RX ring goes.
-> + *
-> + * Context: RTNL and the instance lock of the device
-> + */
-> +void xsk_mp_del_sock(struct xsk_mp *mp, struct xdp_sock *xs)
-> +{
-> +       if (mp->xs !=3D xs)
-> +               return;
-> +       WRITE_ONCE(mp->xs, NULL);
-> +       /* Waits for the NAPI polls and the hand-offs that may still writ=
-e to
-> +        * the RX ring of the socket. Later hand-offs give chunks back wi=
-thout
-> +        * a descriptor, so the kernel owes the socket nothing.
-> +        */
-> +       synchronize_net();
-> +       mp->owed =3D 0;
->  }
->
->  /* Context: RTNL and the instance lock of the device */
-> @@ -618,6 +665,30 @@ void xsk_mp_unbind(struct xsk_buff_pool *pool)
->         xsk_mp_detach(pool);
->  }
->
-> +/* Schedules the queue NAPI, which refills from FILL. If the NAPI runs,
-> + * NAPI_STATE_MISSED makes it poll again. Returned chunks need no wakeup=
-, as
-> + * their owner posts them as it lets go of them.
-> + *
-> + * Return: 0, or -ENETDOWN without a NAPI.
-> + */
-> +int xsk_mp_wakeup(struct xsk_mp *mp)
-> +{
-> +       struct netdev_rx_queue *rxq;
-> +       struct napi_struct *napi;
-> +
-> +       /* See &netdev_rx_queue.napi */
-> +       rcu_read_lock();
-> +       rxq =3D READ_ONCE(mp->rxq);
-> +       napi =3D rxq ? READ_ONCE(rxq->napi) : NULL;
-> +       if (napi) {
-> +               local_bh_disable();
-> +               napi_schedule(napi);
-> +               local_bh_enable();
-> +       }
-> +       rcu_read_unlock();
-> +       return napi ? 0 : -ENETDOWN;
-> +}
-> +
->  /* The net_iov of @netmem if it is one of ours; tells by its address */
->  static struct net_iov *xsk_mp_niov(struct xsk_mp *mp, netmem_ref netmem)
->  {
-> diff --git a/net/xdp/xsk_mp.h b/net/xdp/xsk_mp.h
-> index 46d73fdb40a1..b2e3909f282f 100644
-> --- a/net/xdp/xsk_mp.h
-> +++ b/net/xdp/xsk_mp.h
-> @@ -12,8 +12,10 @@ struct xsk_mp;
->  int xsk_mp_bind(struct xsk_buff_pool *pool, struct net_device *dev,
->                 u16 queue_id, u16 flags);
->  void xsk_mp_unbind(struct xsk_buff_pool *pool);
-> +int xsk_mp_wakeup(struct xsk_mp *mp);
->  void xsk_mp_flush(struct xsk_mp *mp);
->  void xsk_mp_add_sock(struct xsk_mp *mp, struct xdp_sock *xs);
-> -struct xdp_sock *xsk_mp_sock(struct xsk_mp *mp);
-> +void xsk_mp_del_sock(struct xsk_mp *mp, struct xdp_sock *xs);
-> +bool xsk_mp_rx_taken(struct xsk_mp *mp);
->
->  #endif /* XSK_MP_H_ */
-> --
-> 2.56.1
->
->
+Assisted-by: YuanSheng: deepseek-v4-pro
+Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
+Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
+Signed-off-by: Xiaochun Yu <yxcnew@outlook.com>
+---
+ .../admin-guide/kernel-parameters.txt         |   6 +
+ arch/riscv/include/asm/kvm_host.h             |   4 +
+ arch/riscv/include/asm/kvm_vcpu_vector.h      |  54 +++-
+ arch/riscv/include/asm/processor.h            |   1 +
+ arch/riscv/kvm/trace.h                        |  97 +++++++
+ arch/riscv/kvm/vcpu.c                         |  54 +++-
+ arch/riscv/kvm/vcpu_vector.c                  | 248 +++++++++++++++++-
+ 7 files changed, 440 insertions(+), 24 deletions(-)
+
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index dce9b8f3a..5985482f7 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -3147,6 +3147,12 @@ Kernel parameters
+ 			is that doing so may interfere with using out-of-tree
+ 			hypervisors that want to "own" virtualization hardware.
+ 
++	kvm.vector_owner_fastpath=[KVM,RISCV]
++			Enable the experimental RISC-V KVM Vector owner fast path.
++			When enabled, resident guest Vector register state can be
++			preserved across vCPU put/load instead of always being saved
++			and restored. Default is false (disabled).
++
+ 	kvm.enable_vmware_backdoor=[KVM] Support VMware backdoor PV interface.
+ 				   Default is false (don't support).
+ 
+diff --git a/arch/riscv/include/asm/kvm_host.h b/arch/riscv/include/asm/kvm_host.h
+index d705b5388..9ceb375d3 100644
+--- a/arch/riscv/include/asm/kvm_host.h
++++ b/arch/riscv/include/asm/kvm_host.h
+@@ -204,6 +204,10 @@ struct kvm_vcpu_arch {
+ 	/* CPU context of Guest VCPU */
+ 	struct kvm_cpu_context guest_context;
+ 
++	/* Identity and version used by Vector owner tracking. */
++	u64 vector_owner_cookie;
++	u64 vector_state_generation;
++
+ 	/* CPU CSR context of Guest VCPU */
+ 	struct kvm_vcpu_csr guest_csr;
+ 
+diff --git a/arch/riscv/include/asm/kvm_vcpu_vector.h b/arch/riscv/include/asm/kvm_vcpu_vector.h
+index 50d4789b9..2358d1ee9 100644
+--- a/arch/riscv/include/asm/kvm_vcpu_vector.h
++++ b/arch/riscv/include/asm/kvm_vcpu_vector.h
+@@ -26,29 +26,47 @@ static __always_inline void __kvm_riscv_vector_restore(struct kvm_cpu_context *c
+ 	__riscv_v_vstate_restore(&context->vector, context->vector.datap);
+ }
+ 
++static __always_inline void __kvm_riscv_vector_restore_csrs(struct kvm_cpu_context *context)
++{
++	riscv_v_enable();
++	__vstate_csr_restore(&context->vector);
++	riscv_v_disable();
++}
++
+ void kvm_riscv_vcpu_vector_reset(struct kvm_vcpu *vcpu);
+ void kvm_riscv_vcpu_guest_vector_save(struct kvm_cpu_context *cntx,
+ 				      unsigned long *isa);
+ void kvm_riscv_vcpu_guest_vector_restore(struct kvm_cpu_context *cntx,
+-					 unsigned long *isa);
++					 unsigned long *isa, bool csr_only);
+ void kvm_riscv_vcpu_host_vector_save(struct kvm_cpu_context *cntx);
+-void kvm_riscv_vcpu_host_vector_restore(struct kvm_cpu_context *cntx);
++void kvm_riscv_vcpu_host_vector_restore(struct kvm_cpu_context *cntx,
++					bool preserve_guest);
+ int kvm_riscv_vcpu_alloc_vector_context(struct kvm_vcpu *vcpu);
+ void kvm_riscv_vcpu_free_vector_context(struct kvm_vcpu *vcpu);
+ void kvm_riscv_register_vctx_callback(void (*func)(void));
+ void kvm_riscv_unregister_vctx_callback(void);
++bool kvm_riscv_vcpu_vector_owner_enabled(void);
++bool kvm_riscv_vcpu_vector_owner_load(struct kvm_vcpu *vcpu, int cpu);
++bool kvm_riscv_vcpu_vector_owner_put(struct kvm_vcpu *vcpu);
++void kvm_riscv_vcpu_vector_owner_invalidate(enum riscv_v_invalidate_reason reason);
+ void kvm_riscv_vcpu_flush_vector(void);
+ 
+ static inline void kvm_riscv_v_init(void)
+ {
+-	if (has_vector())
++	if (has_vector()) {
+ 		kvm_riscv_register_vctx_callback(&kvm_riscv_vcpu_flush_vector);
++		if (kvm_riscv_vcpu_vector_owner_enabled())
++			kvm_riscv_register_vctx_invalidate(&kvm_riscv_vcpu_vector_owner_invalidate);
++	}
+ }
+ 
+ static inline void kvm_riscv_v_exit(void)
+ {
+-	if (has_vector())
++	if (has_vector()) {
++		if (kvm_riscv_vcpu_vector_owner_enabled())
++			kvm_riscv_unregister_vctx_invalidate();
+ 		kvm_riscv_unregister_vctx_callback();
++	}
+ }
+ 
+ #else
+@@ -59,6 +77,10 @@ static __always_inline void __kvm_riscv_vector_restore(struct kvm_cpu_context *c
+ {
+ }
+ 
++static inline void __kvm_riscv_vector_restore_csrs(struct kvm_cpu_context *context)
++{
++}
++
+ static inline void kvm_riscv_vcpu_vector_reset(struct kvm_vcpu *vcpu)
+ {
+ }
+@@ -69,7 +91,7 @@ static inline void kvm_riscv_vcpu_guest_vector_save(struct kvm_cpu_context *cntx
+ }
+ 
+ static inline void kvm_riscv_vcpu_guest_vector_restore(struct kvm_cpu_context *cntx,
+-						       unsigned long *isa)
++					       unsigned long *isa, bool csr_only)
+ {
+ }
+ 
+@@ -77,7 +99,8 @@ static inline void kvm_riscv_vcpu_host_vector_save(struct kvm_cpu_context *cntx)
+ {
+ }
+ 
+-static inline void kvm_riscv_vcpu_host_vector_restore(struct kvm_cpu_context *cntx)
++static inline void
++kvm_riscv_vcpu_host_vector_restore(struct kvm_cpu_context *cntx, bool preserve_guest)
+ {
+ }
+ 
+@@ -90,6 +113,25 @@ static inline void kvm_riscv_vcpu_free_vector_context(struct kvm_vcpu *vcpu)
+ {
+ }
+ 
++static inline bool kvm_riscv_vcpu_vector_owner_enabled(void)
++{
++	return false;
++}
++
++static inline bool kvm_riscv_vcpu_vector_owner_load(struct kvm_vcpu *vcpu, int cpu)
++{
++	return false;
++}
++
++static inline bool kvm_riscv_vcpu_vector_owner_put(struct kvm_vcpu *vcpu)
++{
++	return false;
++}
++
++static inline void kvm_riscv_vcpu_vector_owner_invalidate(enum riscv_v_invalidate_reason reason)
++{
++}
++
+ static inline void kvm_riscv_v_init(void)
+ {
+ }
+diff --git a/arch/riscv/include/asm/processor.h b/arch/riscv/include/asm/processor.h
+index e9d339bcb..e5a880dfc 100644
+--- a/arch/riscv/include/asm/processor.h
++++ b/arch/riscv/include/asm/processor.h
+@@ -106,6 +106,7 @@ struct pt_regs;
+ #define RISCV_KERNEL_MODE_V		0x00000001
+ #define RISCV_V_VCPU_NEED_RESTORE	0x00000002
+ #define RISCV_V_VCPU_CTX		0x00000004
++#define RISCV_V_VCPU_CSR_RESTORE	0x00000008
+ #define RISCV_PREEMPT_V			0x00000100
+ #define RISCV_PREEMPT_V_DIRTY		0x80000000
+ #define RISCV_PREEMPT_V_NEED_RESTORE	0x40000000
+diff --git a/arch/riscv/kvm/trace.h b/arch/riscv/kvm/trace.h
+index 23a5fd1b6..dd38900b7 100644
+--- a/arch/riscv/kvm/trace.h
++++ b/arch/riscv/kvm/trace.h
+@@ -133,6 +133,103 @@ TRACE_EVENT(kvm_vcpu_irq,
+ 		  __entry->vcpu_id, __entry->irq, __entry->level)
+ );
+ 
++TRACE_EVENT(kvm_riscv_vector_restore_request,
++	TP_PROTO(unsigned long vcpu_id, int cpu, unsigned int source,
++		 unsigned long host_vs),
++	TP_ARGS(vcpu_id, cpu, source, host_vs),
++
++	TP_STRUCT__entry(
++		__field(unsigned long, vcpu_id)
++		__field(int, cpu)
++		__field(unsigned int, source)
++		__field(unsigned long, host_vs)
++	),
++
++	TP_fast_assign(
++		__entry->vcpu_id	= vcpu_id;
++		__entry->cpu		= cpu;
++		__entry->source		= source;
++		__entry->host_vs	= host_vs;
++	),
++
++	TP_printk("VCPU: %lu, CPU: %d, source: %s, host VS: 0x%lx",
++		  __entry->vcpu_id, __entry->cpu,
++		  __print_symbolic(__entry->source,
++				   { 0, "load" }, { 1, "kernel_vector" }),
++		  __entry->host_vs)
++);
++
++TRACE_EVENT(kvm_riscv_vector_restore,
++	TP_PROTO(unsigned long vcpu_id, int cpu, bool csr_only),
++	TP_ARGS(vcpu_id, cpu, csr_only),
++
++	TP_STRUCT__entry(
++		__field(unsigned long, vcpu_id)
++		__field(int, cpu)
++		__field(bool, csr_only)
++	),
++
++	TP_fast_assign(
++		__entry->vcpu_id	= vcpu_id;
++		__entry->cpu		= cpu;
++		__entry->csr_only	= csr_only;
++	),
++
++	TP_printk("VCPU: %lu, CPU: %d, mode: %s",
++		  __entry->vcpu_id, __entry->cpu,
++		  __entry->csr_only ? "csr" : "full")
++);
++
++TRACE_EVENT(kvm_riscv_vector_owner,
++	TP_PROTO(unsigned long vcpu_id, int cpu, unsigned int action,
++		 bool eligible, unsigned int reason, unsigned long host_vs,
++		 unsigned long guest_vs, u64 generation),
++	TP_ARGS(vcpu_id, cpu, action, eligible, reason, host_vs, guest_vs,
++		generation),
++
++	TP_STRUCT__entry(
++		__field(unsigned long, vcpu_id)
++		__field(int, cpu)
++		__field(unsigned int, action)
++		__field(bool, eligible)
++		__field(unsigned int, reason)
++		__field(unsigned long, host_vs)
++		__field(unsigned long, guest_vs)
++		__field(u64, generation)
++	),
++
++	TP_fast_assign(
++		__entry->vcpu_id	= vcpu_id;
++		__entry->cpu		= cpu;
++		__entry->action		= action;
++		__entry->eligible	= eligible;
++		__entry->reason		= reason;
++		__entry->host_vs	= host_vs;
++		__entry->guest_vs	= guest_vs;
++		__entry->generation	= generation;
++	),
++
++	TP_printk("VCPU: %lu, CPU: %d, action: %s, eligible: %d, reason: %s, host VS: 0x%lx, guest VS: 0x%lx, generation: %llu",
++		  __entry->vcpu_id, __entry->cpu,
++		  __print_symbolic(__entry->action,
++				   { 0, "load" }, { 1, "put" },
++				   { 2, "invalidate" }),
++		  __entry->eligible,
++		  __print_symbolic(__entry->reason,
++				   { 0, "hit" }, { 1, "empty" },
++				   { 2, "other_vcpu" }, { 3, "cookie" },
++				   { 4, "generation" }, { 5, "guest_off" },
++				   { 6, "host_on" }, { 7, "migration" },
++				   { 8, "put_candidate" },
++				   { 9, "task_save" },
++				   { 10, "task_restore" },
++				   { 11, "kernel_vector" },
++				   { 12, "cpu_state" },
++				   { 13, "not_resident" }),
++		  __entry->host_vs, __entry->guest_vs,
++		  __entry->generation)
++);
++
+ #endif /* _TRACE_KVM_H */
+ 
+ #undef TRACE_INCLUDE_PATH
+diff --git a/arch/riscv/kvm/vcpu.c b/arch/riscv/kvm/vcpu.c
+index 570b6864e..5064159e9 100644
+--- a/arch/riscv/kvm/vcpu.c
++++ b/arch/riscv/kvm/vcpu.c
+@@ -35,6 +35,7 @@ void kvm_riscv_clear_former_vcpu(void)
+ 	 * via the fast-path optimization.
+ 	 */
+ 	__this_cpu_write(kvm_former_vcpu, NULL);
++	kvm_riscv_vcpu_vector_owner_invalidate(RISCV_V_INVALIDATE_CPU_STATE);
+ }
+ 
+ const struct kvm_stats_desc kvm_vcpu_stats_desc[] = {
+@@ -587,6 +588,7 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
+ {
+ 	void *nsh;
+ 	struct kvm_vcpu_csr *csr = &vcpu->arch.guest_csr;
++	bool vector_owner_hit;
+ 
+ 	/*
+ 	 * If VCPU is being reloaded on the same physical CPU and no
+@@ -645,9 +647,11 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
+ 	kvm_riscv_vcpu_guest_fp_restore(&vcpu->arch.guest_context,
+ 					vcpu->arch.isa);
+ 	get_cpu_vector_context();
+-	kvm_riscv_vcpu_host_vector_save(&vcpu->arch.host_context);
++	vector_owner_hit = kvm_riscv_vcpu_vector_owner_load(vcpu, cpu);
++	if (!vector_owner_hit)
++		kvm_riscv_vcpu_host_vector_save(&vcpu->arch.host_context);
+ 	kvm_riscv_vcpu_guest_vector_restore(&vcpu->arch.guest_context,
+-					    vcpu->arch.isa);
++					    vcpu->arch.isa, vector_owner_hit);
+ 	put_cpu_vector_context();
+ 
+ 	kvm_make_request(KVM_REQ_STEAL_UPDATE, vcpu);
+@@ -659,6 +663,7 @@ void kvm_arch_vcpu_put(struct kvm_vcpu *vcpu)
+ {
+ 	void *nsh;
+ 	struct kvm_vcpu_csr *csr = &vcpu->arch.guest_csr;
++	bool preserve_guest;
+ 
+ 	vcpu->cpu = -1;
+ 
+@@ -672,7 +677,9 @@ void kvm_arch_vcpu_put(struct kvm_vcpu *vcpu)
+ 	get_cpu_vector_context();
+ 	kvm_riscv_vcpu_guest_vector_save(&vcpu->arch.guest_context,
+ 					 vcpu->arch.isa);
+-	kvm_riscv_vcpu_host_vector_restore(&vcpu->arch.host_context);
++	preserve_guest = kvm_riscv_vcpu_vector_owner_put(vcpu);
++	kvm_riscv_vcpu_host_vector_restore(&vcpu->arch.host_context,
++					   preserve_guest);
+ 	put_cpu_vector_context();
+ 
+ 	if (kvm_riscv_nacl_available()) {
+@@ -793,6 +800,12 @@ static __always_inline void kvm_riscv_vcpu_swap_in_host_state(struct kvm_vcpu *v
+ 		zicficsr->ssp = csr_swap(CSR_SSP, 0);
+ }
+ 
++enum kvm_riscv_vector_restore_type {
++	KVM_RISCV_VECTOR_RESTORE_NONE,
++	KVM_RISCV_VECTOR_RESTORE_FULL,
++	KVM_RISCV_VECTOR_RESTORE_CSR,
++};
++
+ /*
+  * Actually run the vCPU, entering an RCU extended quiescent state (EQS) while
+  * the vCPU is running.
+@@ -800,12 +813,14 @@ static __always_inline void kvm_riscv_vcpu_swap_in_host_state(struct kvm_vcpu *v
+  * This must be noinstr as instrumentation may make use of RCU, and this is not
+  * safe during the EQS.
+  */
+-static void noinstr kvm_riscv_vcpu_enter_exit(struct kvm_vcpu *vcpu,
+-					      struct kvm_cpu_trap *trap)
++static int noinstr kvm_riscv_vcpu_enter_exit(struct kvm_vcpu *vcpu,
++					     struct kvm_cpu_trap *trap)
+ {
+ 	void *nsh;
+ 	struct kvm_cpu_context *gcntx = &vcpu->arch.guest_context;
+ 	struct kvm_cpu_context *hcntx = &vcpu->arch.host_context;
++	int vector_restore = KVM_RISCV_VECTOR_RESTORE_NONE;
++	u32 vector_flags;
+ 
+ 	/*
+ 	 * We save trap CSRs (such as SEPC, SCAUSE, STVAL, HTVAL, and
+@@ -818,11 +833,21 @@ static void noinstr kvm_riscv_vcpu_enter_exit(struct kvm_vcpu *vcpu,
+ 	kvm_riscv_vcpu_swap_in_guest_state(vcpu);
+ 	guest_state_enter_irqoff();
+ 
+-	/* sstatus.VS != SR_VS_OFF is guaranteed when NEED_RESTORE is set */
+-	if (current->thread.riscv_v_flags & RISCV_V_VCPU_NEED_RESTORE) {
+-		current->thread.riscv_v_flags &= ~RISCV_V_VCPU_NEED_RESTORE;
++	vector_flags = current->thread.riscv_v_flags;
++	/* sstatus.VS != SR_VS_OFF is guaranteed for either restore request. */
++	if (vector_flags & (RISCV_V_VCPU_NEED_RESTORE |
++			    RISCV_V_VCPU_CSR_RESTORE)) {
++		current->thread.riscv_v_flags &=
++			~(RISCV_V_VCPU_NEED_RESTORE |
++			  RISCV_V_VCPU_CSR_RESTORE);
+ 		current->thread.riscv_v_flags |= RISCV_V_VCPU_CTX;
+-		__kvm_riscv_vector_restore(gcntx);
++		if (vector_flags & RISCV_V_VCPU_NEED_RESTORE) {
++			__kvm_riscv_vector_restore(gcntx);
++			vector_restore = KVM_RISCV_VECTOR_RESTORE_FULL;
++		} else {
++			__kvm_riscv_vector_restore_csrs(gcntx);
++			vector_restore = KVM_RISCV_VECTOR_RESTORE_CSR;
++		}
+ 		gcntx->sstatus = (gcntx->sstatus & ~SR_VS) | SR_VS_CLEAN;
+ 	}
+ 
+@@ -886,6 +911,8 @@ static void noinstr kvm_riscv_vcpu_enter_exit(struct kvm_vcpu *vcpu,
+ 	vcpu->arch.last_exit_cpu = vcpu->cpu;
+ 	guest_state_exit_irqoff();
+ 	kvm_riscv_vcpu_swap_in_host_state(vcpu);
++
++	return vector_restore;
+ }
+ 
+ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+@@ -893,6 +920,7 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+ 	int ret;
+ 	struct kvm_cpu_trap trap;
+ 	struct kvm_run *run = vcpu->run;
++	int vector_restore;
+ 
+ 	if (!vcpu->arch.ran_atleast_once)
+ 		kvm_riscv_vcpu_config_ran_once(vcpu);
+@@ -1001,7 +1029,7 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+ 
+ 		guest_timing_enter_irqoff();
+ 
+-		kvm_riscv_vcpu_enter_exit(vcpu, &trap);
++		vector_restore = kvm_riscv_vcpu_enter_exit(vcpu, &trap);
+ 
+ 		vcpu->mode = OUTSIDE_GUEST_MODE;
+ 		vcpu->stat.exits++;
+@@ -1026,6 +1054,12 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+ 
+ 		local_irq_enable();
+ 
++		if (vector_restore == KVM_RISCV_VECTOR_RESTORE_FULL)
++			trace_kvm_riscv_vector_restore(vcpu->vcpu_id,
++						       smp_processor_id(), false);
++		else if (vector_restore == KVM_RISCV_VECTOR_RESTORE_CSR)
++			trace_kvm_riscv_vector_restore(vcpu->vcpu_id,
++						       smp_processor_id(), true);
+ 		trace_kvm_exit(&trap);
+ 
+ 		preempt_enable();
+diff --git a/arch/riscv/kvm/vcpu_vector.c b/arch/riscv/kvm/vcpu_vector.c
+index fefc2857f..5072f70a4 100644
+--- a/arch/riscv/kvm/vcpu_vector.c
++++ b/arch/riscv/kvm/vcpu_vector.c
+@@ -7,9 +7,11 @@
+  *     Greentime Hu <greentime.hu@sifive.com>
+  */
+ 
++#include <linux/atomic.h>
+ #include <linux/errno.h>
+ #include <linux/err.h>
+ #include <linux/kvm_host.h>
++#include <linux/moduleparam.h>
+ #include <linux/nospec.h>
+ #include <linux/uaccess.h>
+ #include <asm/cpufeature.h>
+@@ -17,7 +19,49 @@
+ #include <asm/kvm_vcpu_vector.h>
+ #include <asm/vector.h>
+ 
++#include "trace.h"
++
+ #ifdef CONFIG_RISCV_ISA_V
++enum kvm_riscv_vector_owner_reason {
++	KVM_RISCV_VECTOR_OWNER_HIT,
++	KVM_RISCV_VECTOR_OWNER_EMPTY,
++	KVM_RISCV_VECTOR_OWNER_OTHER_VCPU,
++	KVM_RISCV_VECTOR_OWNER_COOKIE,
++	KVM_RISCV_VECTOR_OWNER_GENERATION,
++	KVM_RISCV_VECTOR_OWNER_GUEST_OFF,
++	KVM_RISCV_VECTOR_OWNER_HOST_ON,
++	KVM_RISCV_VECTOR_OWNER_MIGRATION,
++	KVM_RISCV_VECTOR_OWNER_PUT_CANDIDATE,
++	KVM_RISCV_VECTOR_OWNER_TASK_SAVE,
++	KVM_RISCV_VECTOR_OWNER_TASK_RESTORE,
++	KVM_RISCV_VECTOR_OWNER_KERNEL_VECTOR,
++	KVM_RISCV_VECTOR_OWNER_CPU_STATE,
++	KVM_RISCV_VECTOR_OWNER_NOT_RESIDENT,
++};
++
++struct kvm_riscv_vector_owner {
++	/* Opaque comparison token; cookie rejects address reuse after destroy. */
++	unsigned long identity;
++	u64 cookie;
++	u64 generation;
++	unsigned long vcpu_id;
++	unsigned long guest_vs;
++};
++
++static DEFINE_PER_CPU(struct kvm_riscv_vector_owner,
++			      kvm_riscv_vector_owner);
++static atomic64_t kvm_riscv_vector_owner_cookie = ATOMIC64_INIT(0);
++static bool kvm_riscv_vector_owner_fastpath;
++module_param_named(vector_owner_fastpath, kvm_riscv_vector_owner_fastpath,
++		   bool, 0444);
++MODULE_PARM_DESC(vector_owner_fastpath,
++		 "Preserve matched guest Vector registers across vCPU put/load");
++
++bool kvm_riscv_vcpu_vector_owner_enabled(void)
++{
++	return READ_ONCE(kvm_riscv_vector_owner_fastpath);
++}
++
+ void kvm_riscv_vcpu_vector_reset(struct kvm_vcpu *vcpu)
+ {
+ 	unsigned long *isa = vcpu->arch.isa;
+@@ -34,6 +78,8 @@ void kvm_riscv_vcpu_vector_reset(struct kvm_vcpu *vcpu)
+ 	} else {
+ 		cntx->sstatus |= SR_VS_OFF;
+ 	}
++
++	vcpu->arch.vector_state_generation++;
+ }
+ 
+ static void kvm_riscv_vcpu_vector_clean(struct kvm_cpu_context *cntx)
+@@ -46,18 +92,35 @@ void kvm_riscv_vcpu_guest_vector_save(struct kvm_cpu_context *cntx,
+ 				      unsigned long *isa)
+ {
+ 	if ((cntx->sstatus & SR_VS) == SR_VS_DIRTY) {
+-		if (riscv_isa_extension_available(isa, V))
++		if (riscv_isa_extension_available(isa, V)) {
++			struct kvm_vcpu *vcpu = container_of(cntx, struct kvm_vcpu,
++							  arch.guest_context);
++
+ 			__kvm_riscv_vector_save(cntx);
++			vcpu->arch.vector_state_generation++;
++		}
+ 		kvm_riscv_vcpu_vector_clean(cntx);
+ 	}
+ }
+ 
+ void kvm_riscv_vcpu_guest_vector_restore(struct kvm_cpu_context *cntx,
+-					 unsigned long *isa)
++					 unsigned long *isa, bool csr_only)
+ {
+ 	if ((cntx->sstatus & SR_VS) != SR_VS_OFF) {
+-		if (riscv_isa_extension_available(isa, V))
+-			riscv_v_flags_set(riscv_v_flags() | RISCV_V_VCPU_NEED_RESTORE);
++		if (riscv_isa_extension_available(isa, V)) {
++			struct kvm_vcpu *vcpu = container_of(cntx, struct kvm_vcpu,
++							  arch.guest_context);
++			unsigned long host_vs = task_pt_regs(current)->status & SR_VS;
++			u32 flags = riscv_v_flags();
++
++			flags &= ~(RISCV_V_VCPU_NEED_RESTORE |
++				   RISCV_V_VCPU_CSR_RESTORE);
++			flags |= csr_only ? RISCV_V_VCPU_CSR_RESTORE :
++					    RISCV_V_VCPU_NEED_RESTORE;
++			riscv_v_flags_set(flags);
++			trace_kvm_riscv_vector_restore_request(vcpu->vcpu_id,
++							       smp_processor_id(), 0, host_vs);
++		}
+ 	}
+ }
+ 
+@@ -68,11 +131,164 @@ void kvm_riscv_vcpu_host_vector_save(struct kvm_cpu_context *cntx)
+ 		__kvm_riscv_vector_save(cntx);
+ }
+ 
+-void kvm_riscv_vcpu_host_vector_restore(struct kvm_cpu_context *cntx)
++void kvm_riscv_vcpu_host_vector_restore(struct kvm_cpu_context *cntx,
++					bool preserve_guest)
+ {
+-	if (!kvm_riscv_isa_check_host(V))
++	if (!preserve_guest && !kvm_riscv_isa_check_host(V))
+ 		__kvm_riscv_vector_restore(cntx);
+-	riscv_v_flags_set(riscv_v_flags() & ~(RISCV_V_VCPU_CTX | RISCV_V_VCPU_NEED_RESTORE));
++	riscv_v_flags_set(riscv_v_flags() &
++			  ~(RISCV_V_VCPU_CTX | RISCV_V_VCPU_NEED_RESTORE |
++			    RISCV_V_VCPU_CSR_RESTORE));
++}
++
++bool kvm_riscv_vcpu_vector_owner_load(struct kvm_vcpu *vcpu, int cpu)
++{
++	struct kvm_riscv_vector_owner *owner;
++	unsigned long guest_vs = vcpu->arch.guest_context.sstatus & SR_VS;
++	unsigned long host_vs = task_pt_regs(current)->status & SR_VS;
++	enum kvm_riscv_vector_owner_reason reason;
++	bool eligible = false;
++
++	if (!kvm_riscv_vcpu_vector_owner_enabled())
++		return false;
++
++	owner = this_cpu_ptr(&kvm_riscv_vector_owner);
++	if (guest_vs == SR_VS_OFF) {
++		reason = KVM_RISCV_VECTOR_OWNER_GUEST_OFF;
++	} else if (host_vs != SR_VS_OFF) {
++		reason = KVM_RISCV_VECTOR_OWNER_HOST_ON;
++	} else if (!owner->identity) {
++		reason = vcpu->arch.last_exit_cpu == cpu ?
++			 KVM_RISCV_VECTOR_OWNER_EMPTY :
++			 KVM_RISCV_VECTOR_OWNER_MIGRATION;
++	} else if (owner->identity != (unsigned long)vcpu) {
++		reason = KVM_RISCV_VECTOR_OWNER_OTHER_VCPU;
++	} else if (owner->cookie != vcpu->arch.vector_owner_cookie) {
++		reason = KVM_RISCV_VECTOR_OWNER_COOKIE;
++	} else if (owner->generation != vcpu->arch.vector_state_generation) {
++		reason = KVM_RISCV_VECTOR_OWNER_GENERATION;
++	} else {
++		reason = KVM_RISCV_VECTOR_OWNER_HIT;
++		eligible = true;
++	}
++
++	trace_kvm_riscv_vector_owner(vcpu->vcpu_id, cpu, 0, eligible,
++				     reason, host_vs, guest_vs,
++				     vcpu->arch.vector_state_generation);
++
++	/* A load consumes the cached owner; the next put publishes it. */
++	owner->identity = 0;
++	owner->cookie = 0;
++	owner->generation = 0;
++	owner->vcpu_id = 0;
++	owner->guest_vs = 0;
++
++	return eligible;
++}
++
++bool kvm_riscv_vcpu_vector_owner_put(struct kvm_vcpu *vcpu)
++{
++	struct kvm_riscv_vector_owner *owner;
++	unsigned long guest_vs = vcpu->arch.guest_context.sstatus & SR_VS;
++	unsigned long host_vs = task_pt_regs(current)->status & SR_VS;
++	u32 flags = riscv_v_flags();
++	enum kvm_riscv_vector_owner_reason reason;
++	bool eligible;
++
++	if (!kvm_riscv_vcpu_vector_owner_enabled())
++		return false;
++
++	owner = this_cpu_ptr(&kvm_riscv_vector_owner);
++	eligible = guest_vs != SR_VS_OFF && host_vs == SR_VS_OFF &&
++		   (flags & RISCV_V_VCPU_CTX) &&
++		   !(flags & (RISCV_V_VCPU_NEED_RESTORE |
++			      RISCV_V_VCPU_CSR_RESTORE));
++	if (eligible) {
++		owner->identity = (unsigned long)vcpu;
++		owner->cookie = vcpu->arch.vector_owner_cookie;
++		owner->generation = vcpu->arch.vector_state_generation;
++		owner->vcpu_id = vcpu->vcpu_id;
++		owner->guest_vs = guest_vs;
++		reason = KVM_RISCV_VECTOR_OWNER_PUT_CANDIDATE;
++	} else {
++		owner->identity = 0;
++		owner->cookie = 0;
++		owner->generation = 0;
++		owner->vcpu_id = 0;
++		owner->guest_vs = 0;
++		if (guest_vs == SR_VS_OFF)
++			reason = KVM_RISCV_VECTOR_OWNER_GUEST_OFF;
++		else if (host_vs != SR_VS_OFF)
++			reason = KVM_RISCV_VECTOR_OWNER_HOST_ON;
++		else
++			reason = KVM_RISCV_VECTOR_OWNER_NOT_RESIDENT;
++	}
++
++	trace_kvm_riscv_vector_owner(vcpu->vcpu_id, smp_processor_id(), 1,
++				     eligible, reason, host_vs, guest_vs,
++				     vcpu->arch.vector_state_generation);
++
++	return eligible;
++}
++
++void kvm_riscv_vcpu_vector_owner_invalidate(enum riscv_v_invalidate_reason reason)
++{
++	struct kvm_riscv_vector_owner *owner;
++	struct kvm_vcpu *vcpu;
++	enum kvm_riscv_vector_owner_reason trace_reason;
++	unsigned long host_vs;
++	u32 flags;
++
++	switch (reason) {
++	case RISCV_V_INVALIDATE_TASK_SAVE:
++		trace_reason = KVM_RISCV_VECTOR_OWNER_TASK_SAVE;
++		break;
++	case RISCV_V_INVALIDATE_TASK_RESTORE:
++		trace_reason = KVM_RISCV_VECTOR_OWNER_TASK_RESTORE;
++		break;
++	case RISCV_V_INVALIDATE_KERNEL_VECTOR:
++		trace_reason = KVM_RISCV_VECTOR_OWNER_KERNEL_VECTOR;
++		break;
++	case RISCV_V_INVALIDATE_CPU_STATE:
++		trace_reason = KVM_RISCV_VECTOR_OWNER_CPU_STATE;
++		break;
++	default:
++		return;
++	}
++
++	preempt_disable();
++	flags = riscv_v_flags();
++	if (flags & RISCV_V_VCPU_CSR_RESTORE) {
++		vcpu = *this_cpu_ptr(kvm_get_running_vcpus());
++		if (!WARN_ON_ONCE(!vcpu)) {
++			flags &= ~RISCV_V_VCPU_CSR_RESTORE;
++			flags |= RISCV_V_VCPU_NEED_RESTORE;
++			riscv_v_flags_set(flags);
++			host_vs = task_pt_regs(current)->status & SR_VS;
++			trace_kvm_riscv_vector_owner(vcpu->vcpu_id,
++						     smp_processor_id(), 2, false,
++					     trace_reason, host_vs,
++					     vcpu->arch.guest_context.sstatus & SR_VS,
++					     vcpu->arch.vector_state_generation);
++		}
++	}
++
++	owner = this_cpu_ptr(&kvm_riscv_vector_owner);
++	if (!owner->identity)
++		goto out;
++
++	host_vs = task_pt_regs(current)->status & SR_VS;
++	trace_kvm_riscv_vector_owner(owner->vcpu_id, smp_processor_id(), 2,
++				     false, trace_reason, host_vs,
++				     owner->guest_vs, owner->generation);
++	owner->identity = 0;
++	owner->cookie = 0;
++	owner->generation = 0;
++	owner->vcpu_id = 0;
++	owner->guest_vs = 0;
++
++out:
++	preempt_enable();
+ }
+ 
+ int kvm_riscv_vcpu_alloc_vector_context(struct kvm_vcpu *vcpu)
+@@ -88,6 +304,10 @@ int kvm_riscv_vcpu_alloc_vector_context(struct kvm_vcpu *vcpu)
+ 		return -ENOMEM;
+ 	}
+ 
++	vcpu->arch.vector_owner_cookie =
++		atomic64_inc_return(&kvm_riscv_vector_owner_cookie);
++	vcpu->arch.vector_state_generation = 0;
++
+ 	return 0;
+ }
+ 
+@@ -110,8 +330,13 @@ void kvm_riscv_vcpu_flush_vector(void)
+ 
+ 	kvm_riscv_vcpu_guest_vector_save(&vcpu->arch.guest_context, vcpu->arch.isa);
+ 
+-	if ((vcpu->arch.guest_context.sstatus & SR_VS) != SR_VS_OFF)
++	if ((vcpu->arch.guest_context.sstatus & SR_VS) != SR_VS_OFF) {
++		unsigned long host_vs = task_pt_regs(current)->status & SR_VS;
++
+ 		riscv_v_flags_set(riscv_v_flags() | RISCV_V_VCPU_NEED_RESTORE);
++		trace_kvm_riscv_vector_restore_request(vcpu->vcpu_id,
++						       smp_processor_id(), 1, host_vs);
++	}
+ }
+ 
+ #endif
+@@ -229,6 +454,13 @@ int kvm_riscv_vcpu_set_reg_vector(struct kvm_vcpu *vcpu,
+ 	if (rc)
+ 		return rc;
+ 
++	/*
++	 * copy_from_user() can modify a prefix of the destination before it
++	 * reports a fault.  Invalidate any cached hardware copy first so a
++	 * failed SET_ONE_REG cannot leave newer memory hidden behind a stale
++	 * per-hart owner.
++	 */
++	vcpu->arch.vector_state_generation++;
+ 	if (copy_from_user(reg_addr, uaddr, reg_size))
+ 		return -EFAULT;
+ 
+-- 
+2.43.0
+
