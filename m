@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796645396;
-	b=ZdJOTChEDWJ4aLvU+JTOUyTI1BJgxgZC1d335HV5J07WU02bl7D06JVH0qdtEBIqoIas
-	 CeyCGOWHuIGvkf5Ie5lZwws/47i/lGzDQ0dFMtLYOgiGblBzKk16NKlqSKnIA6/lhbZOZ
-	 7JPLzl7ipTXgkI0BAoecTA+02k9Q6A6DNJEUju61tkG1W6agJlAQ9qa+f7ro9Btn5tIcm
-	 ZWTIlMV3fEOLIZlnw1XgcPksyueHAmHnj28CLNi+DZ+OY4u69FvSjFSMFCwJRILjylHFA
-	 N1WDoJ48i7jYMPRjYplaZRav+U0mfJuQ2ZzlLN0dNV5+GBE+N+eE+8J21L6N+pSPZqg==
+	t=1796645399;
+	b=b/Oe5qXhlVNFxfb6QcOb9/KthBowQHA1PUYm5UjPnpgh/03pE6/c/YRXzZw6J7vv073Q
+	 VgawLviFya1xX9VBk35Wvo8XAD8MDxR6J8eLH1Ka6DS3Ai/hCYrtk5Y8sC167GO1anCSm
+	 tNi1o6arEifmMiWKuHzuV8wtDl1FHjl7Q+QPvfJPA8Pwng2eZbHiR1nB9xohKqHjbPsR6
+	 tzhSi924g1s7Qkf3Oey+uYFnp8Ul9XV1p9nWTeHkJ6UM9KrbsYTbqxa1do+NBKQgy9e7W
+	 tfLSCybf+OQ5o+9LXQgnJDJi2FINwHZcLVs8k7TA1vcs9VFVJQnP+7XP/su/tkDp1ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796645396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645399;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=2lA/duUql0f6AStirhQg33mJaX0dQQGCFOEDCR9ABTc=;
-	b=3MhAHX6fMLS4xrMMc5bBeIfNwJm5IZRur03PkFwihF1wzHhdsNReCFEiqyFS92gPCiZr
-	 0Bo2FOJubsanpqZhXSY2/AoPJmBPmzxNkaKkilp1Q6d7dL0AILyHTax5KiVSuUlkAO4Qh
-	 bik3QUQuMORmuoSfuARITBdjO4aVJSbfKyqRpBCsj8VHMPrtLu2yXZtD002iiEcfyEFCd
-	 LFstxSRz4uzO8NLQzRofWUIjZ6HnMhJVh/6xjUcOUtjzen0yD4ElLpoNg+rNG8lrT+WN9
-	 8P5QvDomscfYpRNGbQhyj5V1KUk3Vjriqq2y5dR2pMjCkzpNfdTeFeO37gD2yLH1wXA==
+	bh=zZsNdjXDMEktwvIujYXOrwISxu81/0QWPW4SecekgzE=;
+	b=R7thyXzoAT9F9iUHXxv0l4CitbglxEWQ/lUiPgj5pUc8TURb/vL1jIr1cyOXcn0ee/ms
+	 vdN8xErQNY8zaWAIc6NMI8GZRb2tfydsIYd2BGeFNz8bUztPht9nZWp0F69IKQ6lzr6yz
+	 Zv/x1GbTuHtU/ptcDjw3qFIl4mKH66RVtfuOeOknTzdS34c6lkE/hmtuXKY7a6qLQXmbV
+	 VTncPcAkvrqQWFKeYk8iLbT38zAoGbntiLg6ikRYWBxGnRRzMJXtGn95wJjnhBQ/fdER2
+	 tP2EpzIYRpcjoRZN4hbcYFlqUkLVOWW6zgK5oX05nomG5crl0CyriSO5ZUXOECwVlhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="gnbvVIt/";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=S2KLmKF1;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D289606A31F
-	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 12:09:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D289606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 950D6606A330
+	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 12:09:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 950D6606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gnbvVIt/
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=S2KLmKF1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796645396;
+	s=mimecast20190719; t=1796645398;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=2lA/duUql0f6AStirhQg33mJaX0dQQGCFOEDCR9ABTc=;
-	b=gnbvVIt/m+y8oSsw3x6KaYnQk3Cac7+RomfAv55TmRC0iFNGvbB//VKxeNy5o4AuZ0Xni9
-	filuVtCLr4RCFNeJy3e7gqK60ZjqcBqYAstZtfjgamDtWFywl0qkOjSN4iFh6qdIKe0wB7
-	ShJM/OY+kc9ygxgu0H98QwjeAf5uSNw=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=zZsNdjXDMEktwvIujYXOrwISxu81/0QWPW4SecekgzE=;
+	b=S2KLmKF1A0C36Bi3X0FAzwf9eTVPGqqrsDkt5Bq1N92I0cCMOJxxZH6xvjrtYnDCYt2L1a
+	RFTBiA3RItad3VrBdV2lu4EfALsj3MovxCMflZC1Sch3AR0QUTHKactCddiH/8XLHlsT7v
+	GkfWAWNDXN8es1Gkzf7IXttsk9YLBLs=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-664-MRqoekT2M4aRwVnrDhZsbQ-1; Mon,
- 7 Dec 2026 12:09:50 +0000
-X-MC-Unique: MRqoekT2M4aRwVnrDhZsbQ-1
-X-Mimecast-MFC-AGG-ID: MRqoekT2M4aRwVnrDhZsbQ_1796645388
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-620-XxTCf850PhSzHzTaMhyixQ-1; Mon,
+ 7 Dec 2026 12:09:55 +0000
+X-MC-Unique: XxTCf850PhSzHzTaMhyixQ-1
+X-Mimecast-MFC-AGG-ID: XxTCf850PhSzHzTaMhyixQ_1796645393
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 814B6180288A;
-	Mon,  7 Dec 2026 12:09:48 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 129F71944AB0;
+	Mon,  7 Dec 2026 12:09:53 +0000 (UTC)
 Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 17F4519560AF;
-	Mon,  7 Dec 2026 12:09:43 +0000 (UTC)
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id E8B7719560AF;
+	Mon,  7 Dec 2026 12:09:48 +0000 (UTC)
 From: Petr Oros <poros@redhat.com>
 To: netdev@vger.kernel.org
 Cc: Petr Oros <poros@redhat.com>,
@@ -79,9 +79,9 @@ Cc: Petr Oros <poros@redhat.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v7 11/14] dpll: dpllsim: Add support to adjust phase
-Date: Mon,  7 Dec 2026 13:08:46 +0100
-Message-ID: <20261207120849.1074905-12-poros@redhat.com>
+Subject: [PATCH net-next v7 12/14] selftests: dpll: add pin phase adjust test
+Date: Mon,  7 Dec 2026 13:08:47 +0100
+Message-ID: <20261207120849.1074905-13-poros@redhat.com>
 In-Reply-To: <20261207120849.1074905-1-poros@redhat.com>
 References: <20261207120849.1074905-1-poros@redhat.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -96,17 +96,37 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-Add support to get and set the phase adjustment of input and output
-pins. The pins advertise a granularity of 100 ps and a symmetric range
-whose ends are the largest multiples of the granularity that fit a
-32-bit signed value, so that the advertised ends themselves are
-settable, the core validates the requested value against both and the
-driver stores it. The adjustment is reset to zero every time the device
-goes live, so that repeated deploy cycles start from a known state. It
-becomes the baseline of the simulated phase offset measurements once
-those exist. The documentation of the simulator describes the range, the
-granularity and the reset, and says that a pin state set over netlink is
-not kept across a live transition either.
+Add a test that reads the phase adjustment range and granularity a pin
+advertises, picks another value, sets it, reads it back and restores the
+original value. On the device the script created that is the largest and
+the smallest multiple of the granularity inside the range. On a device
+provided by the user it is the value one granularity step away from the
+current one, the end of the range can be a large phase step there, 2.1
+ms on zl3073x. The test skips when the dpll tool lacks the phase-adjust
+keyword of pin set, and a negative value is passed behind the separator,
+the tool would take it for an option of its own. A pin that reports no
+phase adjustment, no range or a range too narrow to pick a different
+value is a skip on a device provided by the user and a failure on the
+device the script created, whose pins report a wide range.
+
+The core refuses a value outside the advertised range and one that is
+not a multiple of the granularity a driver reports, the current value
+included, so a pin that sits at such a value could not be put back. The
+test bails out on either before it touches the pin. It then writes the
+current value back, which changes nothing and which the core refuses
+with EOPNOTSUPP for a driver without a setter, and defers the restore
+once that went through, so that an interrupted run restores the value
+too.
+
+The granularity is only reported by drivers that have the core enforce
+one. A missing one on the device the script created is a failure there,
+its simulator reports one, and without it the step on hardware is 1 ns.
+A driver may refuse a value for a granularity of its own or for any
+other constraint the interface does not advertise. A refused set is
+therefore a skip on a device provided by the user, with the reason the
+tool reported, and a failure on the device the script created, whose
+simulator accepts every value its range and granularity allow. The test
+ends there, a value that was not set has nothing to read back.
 
 Signed-off-by: Petr Oros <poros@redhat.com>
 ---
@@ -114,155 +134,282 @@ v7:
 - no changes
 
 v6:
-- drop the Reviewed-by and the Acked-by, the documentation and the
-  comments changed since they were given
+- check both ends of the phase adjust range on the device the script
+  created, the negative one included, keep the deferred restore armed
+  across them, a refused target must not disarm what the other one
+  changed, and leave an end that does not fit out instead of ending
+  the test there
+- report a missing phase adjust granularity on the created device as a
+  failure, its simulator reports one
+- pass the separator to the dpll tool before a negative phase adjust,
+  it would take the value for an option of its own
+- correct the comment on the rounding of the bounds, the truncation
+  already rounds the usual bounds inward, the explicit steps cover a
+  positive minimum and a negative maximum
+- drop the Reviewed-by and the Acked-by, the test changed since they
+  were given
 
 v5:
-- describe the phase adjust range, its granularity and its reset in
-  the documentation, and that a pin state set over netlink is not
-  kept across a live transition either
-- give the phase adjust its own comment in the pin structure, it
-  starts from 0 and has no configured value
-- split the documentation sentence on values set over netlink, only an
-  input pin takes a state and neither the state nor a phase adjust has
-  a configfs attribute
+- on a device provided by the user step from the current phase adjust
+  by the granularity or by 1 ns, the end of the range is a phase step
+  of 2.1 ms on zl3073x
+- check that the pin is still spare before the test
+- write the current phase adjust back before the restore is deferred,
+  like the priority and the frequency tests do
+- name the reason the tool reported when the restore fails
+- report a value that cannot be read back as such, not as a wrong one
+- fail on the created device when the range is too narrow to pick
+  another value, a skip there would hide a regression of the simulator
+- skip the deferred restore once the test restored the phase adjust
+  itself, a refused repeat would fail the run
+- leave the deferred restore out when nothing was changed, and take a
+  refused restore of the test like the state test does, a skip when
+  nothing failed before it, the deferred one tries again
+- count the pin as changed from before the set of the new value, see
+  patch 6
+- the 2.1 ms of zl3073x in the description is S32_MAX ps, the end of
+  the phase adjust range the driver advertises
 
-v6: https://lore.kernel.org/all/20261202153223.2725780-12-poros@redhat.com/
-v5: https://lore.kernel.org/all/20261125090522.3777494-12-poros@redhat.com/
-v4: https://lore.kernel.org/all/20261112130359.840795-12-poros@redhat.com/
-v3: https://lore.kernel.org/all/20261109093523.931201-12-poros@redhat.com/
-v2: https://lore.kernel.org/all/20261105151852.1844305-12-poros@redhat.com/
-v1: https://lore.kernel.org/all/20261103093910.596225-12-poros@redhat.com/
+v4:
+- bail out when the current value lies outside the advertised range,
+  it could not be restored
+- tell a failed query from a pin without a phase adjust or a range and
+  log a deferred restore that fails
+
+v3:
+- follow the move of the selftests to
+  tools/testing/selftests/drivers/dpll
+
+v6: https://lore.kernel.org/all/20261202153223.2725780-13-poros@redhat.com/
+v5: https://lore.kernel.org/all/20261125090522.3777494-13-poros@redhat.com/
+v4: https://lore.kernel.org/all/20261112130359.840795-13-poros@redhat.com/
+v3: https://lore.kernel.org/all/20261109093523.931201-13-poros@redhat.com/
+v2: https://lore.kernel.org/all/20261105151852.1844305-13-poros@redhat.com/
+v1: https://lore.kernel.org/all/20261103093910.596225-13-poros@redhat.com/
 ---
- Documentation/driver-api/dpllsim.rst | 13 ++++++---
- drivers/dpll/dpllsim/dpll.c          | 40 ++++++++++++++++++++++++++++
- drivers/dpll/dpllsim/dpllsim.h       |  2 ++
- 3 files changed, 51 insertions(+), 4 deletions(-)
+ .../selftests/drivers/dpll/dpll_features.sh   | 167 ++++++++++++++++++
+ .../selftests/drivers/dpll/dpll_lib.sh        |  16 ++
+ 2 files changed, 183 insertions(+)
 
-diff --git a/Documentation/driver-api/dpllsim.rst b/Documentation/driver-api/dpllsim.rst
-index fd38f4c2ea19f1..df67b7c49bf1aa 100644
---- a/Documentation/driver-api/dpllsim.rst
-+++ b/Documentation/driver-api/dpllsim.rst
-@@ -68,11 +68,16 @@ priority other than the default, and with ``ENOENT`` when a pin
- directory is being created or removed at the same time. An ``EINVAL``
- does not name the pin, the attributes of the pins show which one it is.
+diff --git a/tools/testing/selftests/drivers/dpll/dpll_features.sh b/tools/testing/selftests/drivers/dpll/dpll_features.sh
+index c2d6b5e9428d70..af30ebd7363b67 100755
+--- a/tools/testing/selftests/drivers/dpll/dpll_features.sh
++++ b/tools/testing/selftests/drivers/dpll/dpll_features.sh
+@@ -37,6 +37,7 @@ ALL_TESTS="
+ 	test_pin_state_transitions
+ 	test_pin_priority_get_set
+ 	test_pin_frequency_set_get
++	test_pin_phase_adjust_set_get
+ "
  
--Every live transition starts from the configured values. A frequency or
--a priority set over netlink while the instance is live is reported back
-+Every live transition starts from the configured values, and every pin
-+starts disconnected and with a phase adjust of 0. A frequency or a
-+priority set over netlink while the instance is live is reported back
- over netlink, it is not written to the ``frequency`` or ``prio``
--attribute and is gone once the instance is taken down. The driver
--stores the priority, it does not select a reference by it.
-+attribute and is gone once the instance is taken down. The same holds
-+for the state of an input pin and for a phase adjust set over netlink,
-+neither has an attribute. The driver stores the priority, it does not
-+select a reference by it.
-+Input and output pins accept a phase adjust in steps of 100 ps between
-+-2147483600 and 2147483600 ps.
- 
- Example
- =======
-diff --git a/drivers/dpll/dpllsim/dpll.c b/drivers/dpll/dpllsim/dpll.c
-index 8900f2042f5539..d960b4a1cbab1a 100644
---- a/drivers/dpll/dpllsim/dpll.c
-+++ b/drivers/dpll/dpllsim/dpll.c
-@@ -12,6 +12,11 @@
- 
- #include "dpllsim.h"
- 
-+#define DPLLSIM_PHASE_ADJUST_GRAN		100	/* ps */
-+/* Largest multiple of the granularity, so the range ends are settable */
-+#define DPLLSIM_PHASE_ADJUST_MAX \
-+	(S32_MAX - S32_MAX % DPLLSIM_PHASE_ADJUST_GRAN)
-+
- static struct dpll_pin_frequency dpllsim_freq_1pps[] = {
- 	DPLL_PIN_FREQUENCY_RANGE(1, 1),
- };
-@@ -187,6 +192,33 @@ static int dpllsim_pin_prio_set(const struct dpll_pin *pin, void *pin_priv,
- 	return 0;
+ ##############################################################################
+@@ -571,6 +572,172 @@ test_pin_state_transitions()
+ 	log_test "DPLL pin state transitions"
  }
  
-+static int dpllsim_pin_phase_adjust_get(const struct dpll_pin *pin,
-+					void *pin_priv,
-+					const struct dpll_device *dpll,
-+					void *dpll_priv, s32 *phase_adjust,
-+					struct netlink_ext_ack *extack)
++test_pin_phase_adjust_set_get()
 +{
-+	struct dpllsim_pin *sim_pin = pin_priv;
++	local before target after json min max gran step reason msg changed
++	local -a targets
 +
-+	guard(mutex)(&sim_pin->dev->lock);
-+	*phase_adjust = sim_pin->phase_adjust;
-+	return 0;
++	RET=0
++
++	if [ -z "$PIN_TUNE_ID" ]; then
++		dpll_log_test_skip_or_fail "DPLL pin phase-adjust set/get" \
++		    "no spare input pin"
++		return
++	fi
++	if ! dpll_pin_set_supports phase-adjust; then
++		log_test_skip "DPLL pin phase-adjust set/get" \
++		    "dpll tool lacks pin set phase-adjust"
++		return
++	fi
++	pin_tune_spare "DPLL pin phase-adjust set/get" || return
++
++	# A query that failed is not a pin without a phase adjust.
++	if ! before=$(dpll_pin_get_phase_adjust "$PIN_TUNE_ID") ||
++	   ! json=$(dpll_pin_json "$PIN_TUNE_ID"); then
++		check_err 1 "pin $PIN_TUNE_ID query failed"
++		log_test "DPLL pin phase-adjust set/get"
++		return
++	fi
++	if [ -z "$before" ]; then
++		dpll_log_test_skip_or_fail "DPLL pin phase-adjust set/get" \
++		    "phase adjust not reported"
++		return
++	fi
++	if ! [[ "$before" =~ ^-?[0-9]+$ ]]; then
++		check_err 1 "phase adjust '$before' is not a number"
++		log_test "DPLL pin phase-adjust set/get"
++		return
++	fi
++
++	# Pick a target inside the advertised range different from the
++	# current value and a multiple of the granularity.
++	min=$(jq -r '.["phase-adjust-min"] // empty' <<< "$json")
++	max=$(jq -r '.["phase-adjust-max"] // empty' <<< "$json")
++	gran=$(jq -r '.["phase-adjust-gran"] // empty' <<< "$json")
++	if [ -z "$min" ] || [ -z "$max" ]; then
++		dpll_log_test_skip_or_fail "DPLL pin phase-adjust set/get" \
++		    "no adjust range"
++		return
++	fi
++	# The core refuses a value outside the range or off the
++	# granularity, the current one included. A pin that sits at such a
++	# value could not be put back, so bail out before the restore is
++	# scheduled.
++	if [ "$before" -lt "$min" ] || [ "$before" -gt "$max" ]; then
++		dpll_log_test_skip_or_fail "DPLL pin phase-adjust set/get" \
++		    "current phase adjust outside the adjust range"
++		return
++	fi
++	if [ -n "$gran" ] && [ $((before % gran)) -ne 0 ]; then
++		dpll_log_test_skip_or_fail "DPLL pin phase-adjust set/get" \
++		    "current phase adjust not a granularity multiple"
++		return
++	fi
++	# For a driver without a phase adjust setter the core refuses the
++	# current value as well, writing it changes nothing otherwise. The
++	# restore is deferred once that went through.
++	if ! dpll_pin_set_phase_adjust "$PIN_TUNE_ID" "$before"; then
++		reason=${DPLL_LAST_ERR%%$'\n'*}
++		dpll_log_test_skip_or_fail "DPLL pin phase-adjust set/get" \
++		    "cannot write the phase adjust back${reason:+, $reason}"
++		return
++	fi
++	TUNE_CHANGED=0
++	defer tune_restore dpll_pin_set_phase_adjust "$PIN_TUNE_ID" "$before"
++
++	if [ -n "$DPLL_CREATED_DEVICE" ]; then
++		# The simulator is checked at both ends of its range, the
++		# negative one included. A missing granularity on it is
++		# broken tooling, its driver reports one. Shell division
++		# truncates towards zero, which already rounds a negative
++		# bound up and a positive one down, towards the inside of
++		# the range. The explicit steps below cover the opposite
++		# case, a positive minimum or a negative maximum. An end
++		# that still does not fit, or that is the current value, is
++		# left out and the other one is checked on its own.
++		if [ -z "$gran" ]; then
++			dpll_log_test_skip_or_fail \
++			    "DPLL pin phase-adjust set/get" \
++			    "no phase-adjust granularity"
++			return
++		fi
++		targets=()
++		target=$((max / gran * gran))
++		[ "$target" -gt "$max" ] && target=$((target - gran))
++		[ "$target" != "$before" ] && [ "$target" -ge "$min" ] &&
++			[ "$target" -le "$max" ] && targets+=("$target")
++		target=$((min / gran * gran))
++		[ "$target" -lt "$min" ] && target=$((target + gran))
++		[ "$target" != "$before" ] && [ "$target" -ge "$min" ] &&
++			[ "$target" -le "$max" ] && targets+=("$target")
++	else
++		# On hardware the end of the range can be a large phase step,
++		# 2.1 ms on zl3073x, which the outputs see once the pin becomes
++		# the reference. Step by the granularity, or by 1 ns when the
++		# driver reports none, towards the inside of the range.
++		step=${gran:-1000}
++		targets=()
++		target=$((before + step))
++		[ "$target" -gt "$max" ] && target=$((before - step))
++		[ "$target" != "$before" ] && [ "$target" -ge "$min" ] &&
++			[ "$target" -le "$max" ] && targets+=("$target")
++	fi
++	if [ "${#targets[@]}" -eq 0 ]; then
++		dpll_log_test_skip_or_fail "DPLL pin phase-adjust set/get" \
++		    "range too narrow"
++		return
++	fi
++	for target in "${targets[@]}"; do
++		# A driver may enforce a granularity it does not report or
++		# another constraint, a skip on a device the user provided,
++		# the simulator accepts every value its range and granularity
++		# allow. A refused set puts the changed flag back instead of
++		# clearing it, an end checked before it may have left the pin
++		# changed and the deferred restore has to stay armed for it.
++		changed=$TUNE_CHANGED
++		TUNE_CHANGED=1
++		if ! dpll_pin_set_phase_adjust "$PIN_TUNE_ID" "$target"; then
++			TUNE_CHANGED=$changed
++			reason=${DPLL_LAST_ERR%%$'\n'*}
++			msg="cannot set phase-adjust=$target"
++			[ -n "$reason" ] && msg="$msg, $reason"
++			dpll_log_test_skip_or_fail \
++			    "DPLL pin phase-adjust set/get" "$msg"
++			return
++		fi
++		after=$(dpll_pin_get_phase_adjust "$PIN_TUNE_ID")
++		if [ -z "$after" ]; then
++			check_err 1 "cannot read the phase adjust back"
++		elif [ "$after" != "$target" ]; then
++			check_err 1 "expected $target, got '$after'"
++		fi
++
++		# A refused restore is taken like in the state test, the
++		# deferred one tries again.
++		if ! dpll_pin_set_phase_adjust "$PIN_TUNE_ID" "$before"; then
++			reason=${DPLL_LAST_ERR%%$'\n'*}
++			reason=${reason:+, $reason}
++			if [ "$RET" -eq 0 ]; then
++				dpll_log_test_skip_or_fail \
++				    "DPLL pin phase-adjust set/get" \
++				    "cannot restore phase-adjust$reason"
++				return
++			fi
++			check_err 1 "cannot restore phase-adjust$reason"
++		else
++			TUNE_CHANGED=0
++		fi
++		after=$(dpll_pin_get_phase_adjust "$PIN_TUNE_ID")
++		if [ -z "$after" ]; then
++			check_err 1 "cannot read the restored phase adjust back"
++		elif [ "$after" != "$before" ]; then
++			check_err 1 "phase-adjust not restored, got '$after'"
++		fi
++	done
++
++	log_test "DPLL pin phase-adjust set/get"
 +}
 +
-+static int dpllsim_pin_phase_adjust_set(const struct dpll_pin *pin,
-+					void *pin_priv,
-+					const struct dpll_device *dpll,
-+					void *dpll_priv,
-+					const s32 phase_adjust,
-+					struct netlink_ext_ack *extack)
-+{
-+	struct dpllsim_pin *sim_pin = pin_priv;
-+
-+	guard(mutex)(&sim_pin->dev->lock);
-+	sim_pin->phase_adjust = phase_adjust;
-+	return 0;
-+}
-+
- static const struct dpll_pin_ops dpllsim_input_pin_ops = {
- 	.frequency_get = dpllsim_pin_frequency_get,
- 	.frequency_set = dpllsim_pin_frequency_set,
-@@ -195,6 +227,8 @@ static const struct dpll_pin_ops dpllsim_input_pin_ops = {
- 	.state_on_dpll_set = dpllsim_pin_state_set,
- 	.prio_get = dpllsim_pin_prio_get,
- 	.prio_set = dpllsim_pin_prio_set,
-+	.phase_adjust_get = dpllsim_pin_phase_adjust_get,
-+	.phase_adjust_set = dpllsim_pin_phase_adjust_set,
- };
- 
- static const struct dpll_pin_ops dpllsim_output_pin_ops = {
-@@ -202,6 +236,8 @@ static const struct dpll_pin_ops dpllsim_output_pin_ops = {
- 	.frequency_set = dpllsim_pin_frequency_set,
- 	.direction_get = dpllsim_pin_direction_get,
- 	.state_on_dpll_get = dpllsim_pin_state_get,
-+	.phase_adjust_get = dpllsim_pin_phase_adjust_get,
-+	.phase_adjust_set = dpllsim_pin_phase_adjust_set,
- };
- 
- static const struct dpll_pin_ops *
-@@ -217,6 +253,9 @@ static void dpllsim_pin_props(struct dpllsim_pin *pin,
+ test_pin_frequency_set_get()
  {
- 	prop->type = pin->type;
- 	prop->board_label = config_item_name(&pin->item);
-+	prop->phase_range.min = -DPLLSIM_PHASE_ADJUST_MAX;
-+	prop->phase_range.max = DPLLSIM_PHASE_ADJUST_MAX;
-+	prop->phase_gran = DPLLSIM_PHASE_ADJUST_GRAN;
- 
- 	switch (pin->type) {
- 	case DPLL_PIN_TYPE_GNSS:
-@@ -280,6 +319,7 @@ static void dpllsim_pin_reset(struct dpllsim_pin *pin)
- 	pin->state = DPLL_PIN_STATE_DISCONNECTED;
- 	pin->frequency = pin->cfg_frequency;
- 	pin->prio = pin->cfg_prio;
-+	pin->phase_adjust = 0;
+ 	local before target after reason json near=true
+diff --git a/tools/testing/selftests/drivers/dpll/dpll_lib.sh b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
+index 8b113413cb894c..257a50193431b9 100644
+--- a/tools/testing/selftests/drivers/dpll/dpll_lib.sh
++++ b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
+@@ -501,6 +501,11 @@ dpll_pin_get_prio()
+ 	__dpll_pin_dev_field "$1" "$2" '.prio'
  }
  
- /* Build sim->pins in registration order, the order the pins were created */
-diff --git a/drivers/dpll/dpllsim/dpllsim.h b/drivers/dpll/dpllsim/dpllsim.h
-index d72affd947397e..4511c5f39d5024 100644
---- a/drivers/dpll/dpllsim/dpllsim.h
-+++ b/drivers/dpll/dpllsim/dpllsim.h
-@@ -49,6 +49,8 @@ struct dpllsim_pin {
- 	 */
- 	u64 frequency;
- 	u32 prio;
-+	/* Starts from 0 at live=1, changed by the netlink setter */
-+	s32 phase_adjust;
- };
++dpll_pin_get_phase_adjust()
++{
++	__dpll_pin_field "$1" '.["phase-adjust"]'
++}
++
+ ##############################################################################
+ # Pin setters
+ #
+@@ -560,6 +565,17 @@ dpll_pin_set_frequency()
+ 			     2>&1 >/dev/null)
+ }
  
- struct dpllsim_dev {
++# $2: phase adjust in ps. The separator keeps the tool from taking a
++# negative value for an option of its own.
++dpll_pin_set_phase_adjust()
++{
++	local pin_id=$1
++	local phase_adjust=$2
++
++	DPLL_LAST_ERR=$(dpll pin set id "$pin_id" phase-adjust -- \
++			     "$phase_adjust" 2>&1 >/dev/null)
++}
++
+ ##############################################################################
+ # dpllsim configfs interface
+ #
 -- 
 2.56.1
 
