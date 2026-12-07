@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.188
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796606749;
-	b=SOz5CLGodPTC9KOkGpRVGw5wmSVtz/RyOOlnEWEWyDdRWKK86n+csUo5APKldjoILpB0
-	 hnYT1Z7j7SY1FB7VgLfGu3kv4LHU/LAJpJy+OKhQ0m0BJCsYxV7m9JOBpHWJ3mK3GJ2cI
-	 WsUurnIG/DnEr6SbmH6eIhcdtX9WLBnrCW34sB7/p77zkMKu+R06tcmzo9Bui4UrOYztG
-	 29QO62Jh22wImXryqtbW6SUn6zG1WYUwmSV8PUT/MQVo88jkH3/KddFJzjo0QHeDVsm4l
-	 MdYzivFDdrGHA/z8zwUXwJ0nms+w0njSYYBe6EczjvoAokt3lRN0yXrbsbV3uJ+t1yQ==
+	t=1796606757;
+	b=evZXXPK0pP22IuzKWwi/En2NZXh5kHd+2AiC3TXihM8rc1t2jTUcSRD2rHcqZbmJUb51
+	 q2CxH96DIYiw8MLhXAwHSIAhOlHp0CD8nHozcxzi+pIMJl81zkTly4RJxoSZDPjkZKQ/y
+	 WNSZ4xnCXqd9pxsbQ297dUXEMtVHGjUagbd8xskuYRkFyHK2Dt5sxchYe87eqQ7tv1jz8
+	 RJr5ECFTuh2PSVyEdAccmWb/Gpxm1t9hAXGfxv+4PyWTNCLG4azzxR0MHjuqLPLfBuxEU
+	 KQInbqVH0wrWIgGY+dfPmoDzA4BnOft+WuvYlp6CV1MHktxvSYA6TbLU2l98vv2Cpgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796606749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796606757;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=rh3e0KtP3H9unXzhtwNtdQKV9Qlf/WU4/9Hdcf+h+T0=;
-	b=IS4IFFt2HQfPfHO0s9/7kMkk+oYX/xq9tLRRO+tVwctlJ67rZ/+MPv5oFOskEzi24Po4
-	 wbQsv4Mh+HHgksGGFDo2+WhiFEqRwsLP0RIAL8An32gajVuqATWX8AvHJ7v0pVTIB/n8C
-	 fIKx2YNbCARhDNRqsQZ9J06q5Y1UN+C9LBv558Sbt2NYNGm5v7gQf6hKVfZFuZtem4KaL
-	 PNdcvd4DcrEjmw0Z+mB15HVQntbM3qen/nOujvqkWTe6GSUpYs2QcF3EYMfwFclxsKimm
-	 DGYSg7dhgkTwxg7lJkYc463O7OTi/ZaKBQdj1XCdb12DFcnDEoUrQok/8m9Epfck02g==
+	bh=e7oIQg+kWM9UQzaCdaMhlwChhiazlAXTRZEXlSxWY7M=;
+	b=CsxaQUNeWNXamM+DDZiZKkF3ESuuvALAR/p48hJi0MVT5V7HnIXA/KEZxhkBdgmuknHk
+	 K3cwZgH0DMInTy+GL1xBZoPgeHeriyfTrd9VHkURI98LcfAvmQdINbsxC+RTznB22TJHv
+	 CCHAmvAgkWVTDWoW4+b5sftbSoNxuNviBIU3U5MvaLRDrxZWqh/yvEwJgwL5dC66SAox+
+	 tFdiZoYPuoX1DZpPLAZgRxFjUrhg7Gee+70JlW21jenB6HfiIjaG/U0QGnEzZQsMPcCdi
+	 NlNzhtmRHtrZqdbVOpAc3Bx8/K3Zc9ZbigBFC9O39F+V6p3j9x0tyCZSOifModIheGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UMVrfXp4;
-	arc=none smtp.remote-ip=95.215.58.188
-Received: from mta1.migadu.com (out-188.mta1.migadu.com [95.215.58.188])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="l/b+Um4N";
+	arc=none smtp.remote-ip=91.218.175.141
+Received: from mta0.migadu.com (out-141.mta0.migadu.com [91.218.175.141])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 213BC606A330
-	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 01:25:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 213BC606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89FB3606A322
+	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 01:25:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89FB3606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UMVrfXp4
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l/b+Um4N
 X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Juc6Kp9ev7GsCm3OYrCyIwuMUBzsmNDOuxJudQuAGh4=;
+DKIM-Signature: a=rsa-sha256; bh=i8d8xx+aMMeoowiqHLbweqt6z8xclwMHvdXVyYEu5Fg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796606747; v=1; x=1797211547;
- b=UMVrfXp4Juw6OsDS7n7NGTSKZPoNxgequI/TmKvO5jRgBPiGg9epBOdROcrGzLuYJHwB1CJ2
- YkxXAt0nwDuUpAPzspMe0Ai2wTGAvE8dBcVWcNilaKJvaDbFl7qNlCXHop6DSEDpmP9dvZUm1fi
- pygKklK0l7PCWidAZDr13tEU=
+ t=1796606754; v=1; x=1797211554;
+ b=l/b+Um4NXpCXU9wbaYIKHHQNXe24LThwubpf3NZ178Y+Cux3krhaxFUgJv39f5A5g03ohGHK
+ Y9o62tDXxzCk5bkV3cpKN5VpF85LUyqaPWNlLro5A0rtva9OUKnnGPYS7n6so0Zt42PPOkHOB7m
+ 119vXW8hb6iSdTVsgQ95EqCs=
 X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id d5834fbef1d1591f;
-	Mon, 07 Dec 2026 01:25:47 +0000
-X-Mizu-Trace-ID: d5834fbef1d1591f
+Received: by mta11.migadu.com with ESMTPS id 6c131b4d5c740af7;
+	Mon, 07 Dec 2026 01:25:54 +0000
+X-Mizu-Trace-ID: 6c131b4d5c740af7
 X-Migadu-Flow: FLOW_OUT
 From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Mon, 07 Dec 2026 09:25:12 +0800
-Subject: [PATCH net-next v7 2/6] seg6: add RFC8986 flavor support for End.X
+Date: Mon, 07 Dec 2026 09:25:13 +0800
+Subject: [PATCH net-next v7 3/6] selftests: seg6: move SRv6 End PSP setup
+ into its own helper
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -61,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-srv6_flavors_endx-v7-2-915f36aaaa35@kylinos.cn>
+Message-Id: <20261207-srv6_flavors_endx-v7-3-915f36aaaa35@kylinos.cn>
 References: <20261207-srv6_flavors_endx-v7-0-915f36aaaa35@kylinos.cn>
 In-Reply-To: <20261207-srv6_flavors_endx-v7-0-915f36aaaa35@kylinos.cn>
 To: Andrea Mayer <andrea.mayer@uniroma2.it>, 
@@ -76,68 +77,90 @@ X-Mailer: b4 0.16.0
 
 From: Hangbin Liu <liuhangbin@kylinos.cn>
 
-The End.X behavior only advertises NEXT-C-SID and falls back to plain
-input_action_end_x_core() for anything else, so "End.X flavors psp" is
-rejected at present. RFC 8986 defines PSP for End.X as well, and
-end_flv8986_core() already implements the flavor dispatch used by End.
+setup() installs both the base topology and the End PSP policies. That
+couples general test setup with one specific flavor scenario and makes
+it hard to add further flavor cases cleanly.
 
-Add SEG6_LOCAL_FLV8986_SUPP_OPS to SEG6_LOCAL_END_X_FLV_SUPP_OPS and
-process flavors in input_action_end_x() the same way input_action_end()
-does. With no flavor configured the behavior is unchanged.
+Extract the End PSP policy setup into setup_end_flv_psp() so flavor
+tests can set up and later tear down independently (the matching
+cleanup arrives in a following patch).
+
+Run the block under set -e so a setup failure is treated as an error
+instead of falling through into the connectivity checks. When deciding
+to report the run as skipped, keep any failure already recorded by a
+test, so a real failure is not converted into a skip.
 
 Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
 Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
 ---
- net/ipv6/seg6_local.c | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ .../testing/selftests/net/srv6_end_flavors_test.sh | 33 ++++++++++++++++------
+ 1 file changed, 25 insertions(+), 8 deletions(-)
 
-diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-index fc651a83e4b7..6830f7d5e066 100644
---- a/net/ipv6/seg6_local.c
-+++ b/net/ipv6/seg6_local.c
-@@ -122,7 +122,8 @@ struct bpf_lwt_prog {
+diff --git a/tools/testing/selftests/net/srv6_end_flavors_test.sh b/tools/testing/selftests/net/srv6_end_flavors_test.sh
+index 157baa8ecb0b..35ac88a1e6cb 100755
+--- a/tools/testing/selftests/net/srv6_end_flavors_test.sh
++++ b/tools/testing/selftests/net/srv6_end_flavors_test.sh
+@@ -488,10 +488,15 @@ cleanup()
  
- #define SEG6_LOCAL_END_FLV_SUPP_OPS	(SEG6_F_LOCAL_FLV_NEXT_CSID | \
- 					 SEG6_LOCAL_FLV8986_SUPP_OPS)
--#define SEG6_LOCAL_END_X_FLV_SUPP_OPS	SEG6_F_LOCAL_FLV_NEXT_CSID
-+#define SEG6_LOCAL_END_X_FLV_SUPP_OPS	(SEG6_F_LOCAL_FLV_NEXT_CSID | \
-+					 SEG6_LOCAL_FLV8986_SUPP_OPS)
- 
- struct seg6_flavors_info {
- 	/* Flavor operations */
-@@ -939,7 +940,7 @@ static struct ipv6_sr_hdr *seg6_flv8986_get_srh(struct sk_buff *skb)
- }
- 
- /* process the packet on the basis of the RFC8986 flavors set for the given
-- * SRv6 End behavior instance.
-+ * SRv6 End, End.X behavior instance.
-  *
-  * Returns with skb freed on failure. On success, the caller must complete
-  * final processing and forward the packet.
-@@ -1041,12 +1042,20 @@ static int input_action_end_x(struct sk_buff *skb, struct seg6_local_lwt *slwt)
- {
- 	const struct seg6_flavors_info *finfo = &slwt->flv_info;
- 	__u32 fops = finfo->flv_ops;
-+	int ret;
+ 	# check whether the setup phase was completed successfully or not. In
+ 	# case of an error during the setup phase of the testing environment,
+-	# the selftest is considered as "skipped".
++	# the selftest is considered as "skipped", unless a test has already
++	# recorded a failure.
+ 	if [ "${SETUP_ERR}" -ne 0 ]; then
+-		echo "SKIP: Setting up the testing environment failed"
+-		exit "${ksft_skip}"
++		if [ "${ret}" -ne "${ksft_fail}" ]; then
++			echo "SKIP: Setting up the testing environment failed"
++			exit "${ksft_skip}"
++		fi
 +
-+	if (!fops)
-+		return input_action_end_x_core(skb, slwt);
++		echo "FAIL: Setting up the testing environment failed"
+ 	fi
  
--	/* check for the presence of NEXT-C-SID since it applies first */
--	if (seg6_next_csid_enabled(fops))
-+	/* NEXT-C-SID is evaluated first, when configured */
-+	if (seg6_use_next_csid(skb, finfo))
- 		return end_x_next_csid_core(skb, slwt);
+ 	exit "${ret}"
+@@ -962,17 +967,25 @@ setup()
+ 	setup_hs 1 1
+ 	setup_hs 2 2
  
--	return input_action_end_x_core(skb, slwt);
-+	ret = end_flv8986_core(skb, slwt);
-+	if (ret)
-+		return ret;
+-	# set up the loopback addresses of the hosts used by the Policies (i.c)
+-	# and (i.d).
+-	setup_hs_lo_addr 1 1 "${END_CSID_PSP_FUNC}"
+-	setup_hs_lo_addr 2 2 "${END_CSID_PSP_FUNC}"
+-
+ 	# set up default SRv6 Endpoints (i.e. SRv6 End behavior)
+ 	setup_rt_local_sids 1 "2 3 4"
+ 	setup_rt_local_sids 2 "1 3 4"
+ 	setup_rt_local_sids 3 "1 2 4"
+ 	setup_rt_local_sids 4 "1 2 3"
+ 
++	# testing environment was set up successfully
++	SETUP_ERR=0
++}
 +
-+	return input_action_end_x_finish(skb, slwt);
- }
++setup_end_flv_psp()
++{
++	SETUP_ERR=1
++
++	# set up the loopback addresses of the hosts used by the Policies (i.c)
++	# and (i.d).
++	setup_hs_lo_addr 1 1 "${END_CSID_PSP_FUNC}"
++	setup_hs_lo_addr 2 2 "${END_CSID_PSP_FUNC}"
++
+ 	# set up SRv6 policies
+ 	# create a connection between hosts hs-1 and hs-2.
+ 	# The path between hs-1 and hs-2 traverses SRv6 aware routers.
+@@ -1429,6 +1442,10 @@ set +e
  
- static int input_action_end_t(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ router_tests
+ host2gateway_tests
++
++set -e
++setup_end_flv_psp
++set +e
+ host_srv6_end_flv_psp_tests
+ host_srv6_end_flv_next_csid_psp_tests
+ host_srv6_end_flv_consumed_srh_tests
 
 -- 
 2.56.0
