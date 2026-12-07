@@ -1,114 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633012;
-	b=WhgZBCpcuukhy7m8Xr3CpmeuFk2KncXCZz5EgS6donLFht8YrtV1DcQHjRwu9los6Q2i
-	 jAVKd9bj/W8qdDrXPyP3B0uAAx0e+MVEHeIB723Jgmp+gmyUuClJq0oHRtAat9UncpY3d
-	 3wYBs4Pg+aZ0N/+PfZEYRl6azAcPBQ7bmrlW3kq9Kzklq0hFrGYAYjyqe8GeEl4TAG1XC
-	 tvuYBSGpYW1QYjK2N8mG9eSl977lCUL5+zvRydiP3UYKue63cmXB+dRNbe63Zhim08Gr8
-	 wOkOvfmwHBlHPZHN1THIZ2NpQlVxfde0MMHPz2liUTiQ3EXXmFlNFSGwLt703evoyAg==
+	t=1796633131;
+	b=mu6MmyDfrk18xP5mrIugXVF8yOeBlULAiIgsEzsf172b+rrRN/ynn+5YKJGBIH3vITNL
+	 AnwWsjzfHeAxQgj5FrPgkuc+KzxYOn+nbhELyz+M2JxtVjNSS5LUQUNS+RoDSlJrTJeJf
+	 6KiLDziwuF5uKU4ZS73X2bstM9ftzDETmxqwA0HYMNGE5LfbKmgWqYg11q2Dub4E7nCqj
+	 C5qk0j2AosBTaBGC3d5kJp93kLZhl/k6W/wup1eBKm9FV5+3I95En044LfL++KH1cFTgH
+	 flhDdfL4volVpf/tDhKYa8HQoLNMmrhvZJfvUrx+gfXalThstNgImTB4yZLnH1VhF7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633012;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633131;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dZfRzhpxoIyuQ9og46uwh0ldHM9hpKtsF+QOfzWNORo=;
-	b=xnQLTeG792HWgOyilcB+aIs+JZXO9jvi8uz4fDv0Ya7gvUSw2LYCDvtR+yeAmB7GtXzX
-	 SBBRWNYVhhtFpELtg2zKdLm/N+94iuwtZdO4VRlAucb149HtqyVyBScq7E6iuPvLYvbjk
-	 +j2AaquYJQlURsN7r4sMdCylFsiRD0aWkM6G9ErwQSPn67ax3oLlNE1bK3xlmRHt0EAaL
-	 5suu+y7TUn/GIwmwoEa0+B9Q3Gu5pSzQ9lrW2TgNGu93zG/OCjvuqejaFjhtwMUw1FM0n
-	 Gf1ALe21wqva7eqHznmaPszY8rYy8L+FrxbuNADiq6Mn9Nvqr60GBzLOzYAzQHDo1WQ==
+	bh=wN8nHfQx1tvor92w/wKFnpWY3CZGpTs0HFb9sRuwRJY=;
+	b=F3riouCAhJzflw8r/rXfYzgWP3uUGUQiPfaX9spIsnaZsVfAFNXp8614rPmMbp+Omzko
+	 G4ebLPkbo4xC+/wUPPdCdOJom49eONyx6BOwCYdYgu2MkEj9vlE7dCcMp/3vcDImFcZd8
+	 DV8aB+lJZ6pedQbz1oyHnEW4hVP/CESYXSE7O8FYeBmieHEOwWRlcuXFX2G2BCD5fL5qw
+	 3exBsc7gRLpteSBTux4Xe0n9i8fpVYSTZzPx7UIPSqgTVzVy0R9yveamf8K9qtcIefruZ
+	 Zu5GwHTAgQto1Z1zQk0u3+j3aQngZwSncSMKJ1e4jXhx/Ph2qZ6hbyjm6gQWU0c9VuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SONVVEHz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CqJe+u9G;
+	arc=none smtp.remote-ip=91.218.175.150
+Received: from mta0.migadu.com (out-150.mta0.migadu.com [91.218.175.150])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CDB12606A31D;
-	Mon,  7 Dec 2026 08:43:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D68D1606A326
+	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 08:45:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D68D1606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SONVVEHz
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C26911F00936;
-	Mon,  7 Dec 2026 08:43:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796633012;
-	bh=dZfRzhpxoIyuQ9og46uwh0ldHM9hpKtsF+QOfzWNORo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SONVVEHzJPQZXLP9bgqKYDZRDSG7r7vdtbQtx+rybPDKQqq+zlnaJOE1EYsyFeZyo
-	 HB+6CWjWQn4rQJvg1VWYsYpV0OpIlr+FHdKwrFYCkO9wqbSbujZxnvbk1oeSYOeiPL
-	 ZYtCzdAvx4ZELG3wxaSyyaA93ZTX9KLmwwDQ0y4jjmupZL9Ys+1Na1924ANClq/uHf
-	 k/xds2BaxuixRNXlkKcs6TeNMvM28GPq23gPDACoRoCEElFTmmflACXpDnygyQRYD8
-	 jljMp0q8qCBuqNuhl2HYvlttmyp0rI5e80hH4tV8iZ8fnVdoQP2XqUwvuvuG/iSpXV
-	 HOL1G7Yv4YblQ==
-Date: Mon, 7 Dec 2026 10:43:28 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 18/29] runfd: Add RUNFD_SHARE_NSFD ioctl
-Message-ID: <axZxsP5AGHZ1QCS8@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-19-jarkko@kernel.org>
- <axZu2A0VqplFTLdZ@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CqJe+u9G
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=U4e40SKd0DZfDRi49mJfFDL7qyU2QLQm0iUhjCGYVKI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796633128; v=1; x=1797237928;
+ b=CqJe+u9GYdnBlse7NX1dzlftDy4FInrbyuA4xKlRwERZ0wog4uxGplSENeQUHTtzoutR+2dU
+ 0lHXB0s+ngBS4GcWpT5ok8jh8AI1LG+tSEW63k+x8qUQu7TPoVO3Lm2xgfz1JVGAiQLApGUD3wV
+ f4fSVY2aiv3478LXP2nYS+eA=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 6cb5baf9202e15d6;
+	Mon, 07 Dec 2026 08:45:26 +0000
+X-Mizu-Trace-ID: 6cb5baf9202e15d6
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 7 Dec 2026 16:45:16 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Tim Menninger <tmenninger@everpuredata.com>
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, horms@kernel.org, shuah@kernel.org,
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] selftests: fib_nexthops: Reset rc before the no
+ valid neighbor tests
+Message-ID: <axZyHMpvjvy_9WuA@fedora>
+References: <20261206154325.791727-1-tmenninger@everpuredata.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -120,45 +68,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axZu2A0VqplFTLdZ@kernel.org>
+In-Reply-To: <20261206154325.791727-1-tmenninger@everpuredata.com>
 
-On Mon, Dec 07, 2026 at 10:31:25AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 07, 2026 at 06:40:31AM +0200, Jarkko Sakkinen wrote:
-> > runfd() isolates every namespace by default rather than relying
-> > on unshare() deny-listing, which prevents workloads such as
-> > host-networked sandboxes or sidecars sharing a network or IPC namespace
-> > from opting into specific existing namespaces.
-> > 
-> > Add the build-phase RUNFD_SHARE_NSFD ioctl to replace the run's
-> > cgroup, IPC, UTS, network, or time namespace with a supplied nsfs file
-> > descriptor in-place under run->lock while the run is still in
-> > RUNFD_NEW, rejecting calls with -EBUSY once CLONE_INTO_RUNFD
-> > begins. Require CAP_SYS_ADMIN in the run's user namespace, and
-> > require CAP_SYS_ADMIN in the target namespace's owning user namespace
-> > when the caller is not already a member of that namespace, and call
-> > security_namespace_use() on it.
-> > 
-> > Add runfd_get_nsproxy() to hand the run's namespace set to other
-> > subsystems, and fail RUNFD_SHARE_NSFD with -EBUSY while the set is
-> > held so its members stay fixed for the holder.
-> > 
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Hi Tim,
+On Sun, Dec 06, 2026 at 03:43:25PM +0000, Tim Menninger wrote:
+> The "Multipath selection with no valid neighbor" tests in
+> ipv4_mpath_select() and ipv6_mpath_select() don't set rc themselves,
+> so they report the result of the test before them. Reset rc first.
 > 
-> It's a Process... It's a Thread...
+> Fixes: c7e95bbda822 ("selftests: net: Add test cases for nexthop groups with invalid neighbors")
+> Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
+> ---
+>  tools/testing/selftests/net/fib_nexthops.sh | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
-> The thing is that a process *is a* container; invisible at first sight
-> because unshare semantics do not make it apparent.
+> diff --git a/tools/testing/selftests/net/fib_nexthops.sh b/tools/testing/selftests/net/fib_nexthops.sh
+> index adbec51917eb..264ac202d188 100755
+> --- a/tools/testing/selftests/net/fib_nexthops.sh
+> +++ b/tools/testing/selftests/net/fib_nexthops.sh
+> @@ -814,6 +814,7 @@ ipv4_mpath_select()
+>  	done
+>  	log_test $rc 0 "Use valid neighbor during multipath selection"
+>  
+> +	rc=0
+>  	run_cmd "$IP neigh add 172.16.1.2 dev veth1 nud incomplete"
+>  	run_cmd "$IP neigh add 172.16.2.2 dev veth3 nud incomplete"
+>  	run_cmd "$IP route get 172.16.101.1"
+> @@ -867,6 +868,7 @@ ipv6_mpath_select()
+>  	done
+>  	log_test $rc 0 "Use valid neighbor during multipath selection"
+>  
+> +	rc=0
+>  	run_cmd "$IP neigh add 2001:db8:91::2 dev veth1 nud incomplete"
+>  	run_cmd "$IP neigh add 2001:db8:92::2 dev veth3 nud incomplete"
+>  	run_cmd "$IP route get 2001:db8:101::1"
+> -- 
+> 2.53.0
 > 
-> By turning unshare semantics around into share semantics, previously
-> invisible containers turn into Holy Containers, managed by run.
-> 
-> This follows the same philosophy why we don't have e.g., special data
-> type for thread, and retains all three entities as transmutated
-> versions of the same entity.
 
-I'd compare runfd() as a distantly similar way to solve the container
-problem as seccomp() is for syscalls, and it is similar reasons nice and
-ergonomic to use in order to address these daunting issues in user
-space.
+Each run_cmd will reset "rc". The later checking only make sure the
+system works good.
 
-Br, Jarkko
+        run_cmd "$IP route get 172.16.101.1"
+        # if we did not crash, success
+        log_test $rc 0 "Multipath selection with no valid neighbor"
+
+Thanks
+Hangbin
