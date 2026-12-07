@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796675713;
-	b=rEF8CIpYZLLiLIxReyA3u+Iso/1SCZsL1KWIiVi7YG4d8keF3BAKf16+NwbTw5N+6q/Y
-	 pV/+HQuII7HVUtvh5Ed+2linqnwBVgFmZvbPCEDxcGm6uCUDvrOzoTfPmQh/12mmLqWpq
-	 mcn5m1gwnIJdKdcAM6Xu409wPoOwSPhSTt8ThjkG65GRvhnANKLUmWG6P+y1BAAmgvhvE
-	 xHFquB7GOrcAvOjc60RfCIa4kH1Pvb1RmzCpKBV9tXDStrRNvafh47JwtzyU8335kx31X
-	 mer7LKzmySFDIWybL7sAWjNzXr1/z3ACBaZaD/x7XlnAt5Pb1aTt16w1BewpmUomiaw==
+	t=1796675714;
+	b=uTA22umnDg/XEzME1w8XIhfzeocq5kE6CmKunPjiru/8ck/NnpWf0QY9++lSIFsjsgvx
+	 Tsh5vfW2wMfy20FOlD8DUK5l+AtbiP1ppYqmu5dEwYfBRFhYLHK6GxAwgV9He3YjC6qNp
+	 qjhl+065FgcCDDSt3/H0oY/87J44b2yWPmLGl2cHonl9dhxBFDoBEIjC0XqLznpVET2RR
+	 J5yKYYNMcM1xnEZ2ZXrAJxfGb6PLsX77kv+/fY6zABnzawZE9s71p5N9L74KPuZzMH4zq
+	 0vUORHyGJ5jjthKXDeJ6qmo2cUoesHPkanP8lVA0ULLJmp3YoJVHX2YVVo3I5ABGkNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675713;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675714;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Pq4trUgrAIf2NNzWRgMuZJQzgs2hVbKWRKYsvEvxdrQ=;
-	b=lZ7oS9zM1AekEmoY1i0zNlPL24bWTwEhGommK907y45AYuNmWrSVG3KIXbicQ1lPeIm1
-	 /+nbDvToYxqYJXGkxUGtY8o/lObeOTE4TqAqCHEkKVESqf9FBzQFNIVrvnh6Yo0+wQAvI
-	 p4LNH2m8yv+OXKudoVaY4LEC5pIAtZqbQ7PJJ/KwPIgO0MzDTWAeoAyTN7kvO51BEoO8b
-	 1cgIt0fMprFSySK+xTMtV+B3cdWjTWdxccXDXJlI+6OX5MSnsGCb04NxzYx1TkJ0HiAck
-	 8jVxDr1IliP5e5J4ZIYF2ScZ4pOe7bmZs+WrWwNww66hKginhLr2bAr25GaAn/BaYMA==
+	bh=QRj9M0iWftM5uXabSUni2wrOwflwZweV+BHuFzyrYao=;
+	b=XbtUfOOKWgkuBvB2oeBg92PbgOHGSfCdaGx/nY6OD12ESE/JsYrtMEc3D6Yy7X/3NMcz
+	 jHEyq6AFWw2m8t3BQMBLvz8bKTNbdF27Vb04Po+T7YSORMngHts/yxDUsP5Rk1NkVpDQt
+	 yWu56u/+F6mQYu+IA2Ere6RYituJAfNzNhiZPxANq6vD5JrgfGA+57YuFbedZ+YOxtXUG
+	 SSKq9bFAZ+m61uitUSjSMzscsKO3vE9XnEvtZNSkO3fCPVm/JDU2ALZXT2+bqp3ZAEz/x
+	 vX3wOA4a+DGbI9HZ9/BCI4R3pe4edQ/CKQgONMbnozIZuiy3S1kp6i7KmQccN8w+wrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uNSiLrHh;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wM4ZpoBV;
 	arc=none smtp.remote-ip=209.85.128.43
 Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7215606A68A
-	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 20:35:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7215606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D94606A695
+	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 20:35:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26D94606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uNSiLrHh
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so31936925e9.2
-        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 12:35:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wM4ZpoBV
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so2580145e9.1
+        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 12:35:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796675711; x=1797280511; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796675712; x=1797280512; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Pq4trUgrAIf2NNzWRgMuZJQzgs2hVbKWRKYsvEvxdrQ=;
-        b=uNSiLrHhl20mSkAB0mMx/y0lY1DwFolvc1ux+KfW9zqqtEI34lyA5mHPx9MTZojd9T
-         1VzpbTXEin4hh0bHMfEYm3cY4ICK0EHtbb//0KVx2cfxLmCfU0WQNlHs/mbpTxp4Z4im
-         MV9DQrqjjsZ62o5kD4x3B/R9CXdhtf+H2ePVB7TSqojnhk3nzKOfGDcj1ZawLLlES2em
-         O/woVK7VeTjP6/piab/QJq27cq0Ntl66LBZ72xhIl/ojpGTpIyKP78wxsROXcko3XE/X
-         WIIPchg/WlvFOIxnq6aLU3fapz1z22YesMVqWRq2uqJkRBlQHQTCs78IUx4bXVZ6z0+n
-         Vj7Q==
+        bh=QRj9M0iWftM5uXabSUni2wrOwflwZweV+BHuFzyrYao=;
+        b=wM4ZpoBVpNxK363GT2rsp1vMoIQTmqecfMfnaGcFgCLgifJJOP9RDc7zFjnIUHMi3q
+         BYImDIcAnt2znLeMgQPbU3bwZLJhNxeot+g+kDet+W0+SRefT1BuDOsoFQmoEK6RES6w
+         EWmHHnUaw5A8oT2TVwbIYsqvCUC7VAtexYmmQUOA6KaTPvZLnK8+r1HwA/OqbxDaN8FV
+         iAitjR7svrJznCLjOorIbkHix1uAcEjCz6UepHQ8Z3vK9yN6dQ5EO+Gya5rRIORlfAs7
+         k0xMBnUqZz/SEZCuNT1DE8elcku7bXzQwbGPLzaNSCnMbZr9I+dEjg7YkHR2YenRabzI
+         nXwg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796675711; x=1797280511;
+        d=1e100.net; s=20260707; t=1796675712; x=1797280512;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Pq4trUgrAIf2NNzWRgMuZJQzgs2hVbKWRKYsvEvxdrQ=;
-        b=BkqtFFJh7/bp7e5FQNvD1DdTryRFsNJdEAxJh2Ss8CYHHfm+j1gzNW9vKI4Yh6jmM+
-         +y8JFK4myEj5MLjEIKnoCFUEpuwvPZgTmooqg9CTbP4FL+XGe6jCdQ9MRkF1sWzMUCYa
-         Zl7gaw4GlIJ5DXsWN17aXNqRJa4oH+XNzydWUfBM9ma1n5WHf5OrrDQPOeYQBcrjLndW
-         j8WLdWLjaPJQqgaGIFIIKvu55W4jCi3AoFu+BkcdOuT3WNTTfxzh6sdi2dptaZ8qwXJd
-         XVV2d0TLIYIvGtYFrZBs/2RmT4PuzZk3ZxQlmfieidDwMvghluBrTxIT/CMMGYIpEmed
-         zxfw==
-X-Forwarded-Encrypted: i=1; AL+hErHEA828edl5qwaWY1FQnB0uEKWEv9/aQEU7K0/ZT65Vl4xjBbSsraL8vQDt9k1pDo4UJMUPwcT+OGbQ8Hyxahs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Q+W5lSVNcHnxPwOKxkTRtWIsSfwmMBGc0U5FotHdjAB2qBNV2
-	wEn0qjC7Zvjl5hxgunuwGK0U89NXaWenG0TaYJEGrKshrgFVQpIDNhP5
-X-Gm-Gg: AZFdTZdSvuMmmFYyRTEBxSyMxBzjzkQ09UvHLdCJ0Y9gr8EKWUt/R1z/PWDSBwvAkbV
-	Xh2mTOBW7RBAXf8PWVqqFxgEYs1dfd2vedbL/dmaKp4lyOJUO1w5Y2qLCThSAuzuRycTcPYy7bI
-	LrKuek1fNC704Z5jH0TiLob4WepKaBb0GD7YOHFeY/wzMP8iaAiXVfejrF2u4NxBp8qN598bFI8
-	COGObtovxdMHWtQWB0707HlFcVpLdPFLAal5vtJV4s3Pld65zvQ6hFCkjLrDTMMETfR3qdxzWIp
-	r4JkjhLa8LMrC5aTuBNq2oKh1O05uBCEizZtLI+jBNhOnQsjjOzleAuFa3Ti53LrtHtJK5A0fId
-	+PzMFbgzR6VHcKc35CKy8c+rZrW3q7XejoLB0axCaTfAyPTxiI+AE7FnMABnR8xnQfQwUc46b4i
-	w8k4gGXAA+EVqP7k9kSDvYUZ7vaWgRuoPtGm3CJyI1eCiGk8YBgxQW0ZFnG4NHF5EFRCGLT+rHZ
-	N9Kl0hucoSEAy8U4O2JG3bnUeDi3QzY/mtxm35Gh2YdOW3jwg0RTYPyg0bQIfRdgyTskYGzDUs0
-	3XVFJhdfKQujrG6oSDdBw6tGegVARLmKSrpVHgyHbgwP50w=
-X-Received: by 2002:a05:600c:354f:b0:4a1:f377:5c68 with SMTP id 5b1f17b1804b1-4bbeb8d0d7fmr230166505e9.34.1796675711081;
-        Mon, 07 Dec 2026 12:35:11 -0800 (PST)
+        bh=QRj9M0iWftM5uXabSUni2wrOwflwZweV+BHuFzyrYao=;
+        b=2g4PV9mQVv04znSJbi8LT043NkJIZ8tz6razWWqCprPpedUTdO4R2GNUYrqjhQHrjB
+         cJe+q+UzlmdN0BlZ4LMwCE85CY50ugp1nLq7PMxsBQMbjLhh3FyGPKbAu4m13QShkX8D
+         4ArHPZ6W8lNc9AH14i5EWTwwzwD+d2UIBIffz8IGx+VHfiQCxHVC8WTyGT66m72n0Wh3
+         4kwKcUjc3kqvPGFCKRq2rJ6EyHDedNFg5bRpBXxaS2rCkF7XRARaCFt/ZRT7kd/8efpW
+         3MKKLz2TUWSnUACdXsKATy7GRMwsO4dL4rC+czx3KZhQCP+UmtPoij55nMdDwrk4Y+bQ
+         6Jlg==
+X-Forwarded-Encrypted: i=1; AL+hErGIPEClGsiAi/l2Fth9pTda9vnT95jygO/rlPCqwYNE5Ni5JviN5CRChUvICLqoAYEnw7GMFZt8AHOpg7K4Kpk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+BVjFWhiCFc+0h1WgL4a7bc12UgAzcn5QAhv13G27Pi6jfGE0L
+	sPrv/Dk2ym8AYc8Sjb4y+aoKpk3lDqwgsAtlfHVMYEPibyTb6M1PjNO0
+X-Gm-Gg: AZFdTZeAHqWmcpXgJsSXhSO26njFC2gIdhQgj7ikRRoQEaFXy1vWxZfMNYRvYLz4XTV
+	wYwHSfezK5JccsucV8xu03dVitO9du7n33tznNtNUuS1Rd9U2ylbDpSrLklqUhUopE9TtUTgeA9
+	EGcT+Vhq4ost3kbGRM1b1Zu5UmWLGOoH5ezgKFkedH/p3bLNBIMN6lyeTvopgNoy7PUjbXwBaB/
+	fNIhaHq3TvQwKIVXcG9vdDp4qA0SoAOLwsS9RfHYtC0HayLXlwXkgJdRmKLijbt6fp4tR5QA53r
+	ew6Mf5QrhF1hZ11b0cTpVFqXYhpkV92b5GetlBcIpX23F5vMJL+5jQaIRdMzLstyVFo33AfDWlR
+	DbV63xGWfctJuytTtQnXqB4fATXRe7tvgHu6isHCdgS7S8mt9VTS+6aMaCGAememW9a1VuaC02+
+	bZlv0E0ZaECDyTEKGSDcK3nVSlSOHnPO0biQR7WFI/jVlX1i2CBdrbJFVmQXnb9Q8QKTtZEvMf+
+	8N+hYSQinnhgUkA1gPTnt7LgmgvVx8ST/owo3QmNKuOyYjHxxlbNmo81nDtdlrJCSwlsMuJBk6D
+	GitbnXJoV3Ys9zJkUvgMCJrXqBxafuaOOwqKNrW4KipCKQc=
+X-Received: by 2002:a05:600c:524d:b0:4bc:541:3765 with SMTP id 5b1f17b1804b1-4bc06bd562amr14866035e9.14.1796675712509;
+        Mon, 07 Dec 2026 12:35:12 -0800 (PST)
 Received: from nixos.tail416d29.ts.net ([46.56.66.94])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07e63626sm1678625e9.3.2026.12.07.12.35.09
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07e63626sm1678625e9.3.2026.12.07.12.35.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 12:35:10 -0800 (PST)
+        Mon, 07 Dec 2026 12:35:12 -0800 (PST)
 From: Mathew Kastrama <mathewkastrama@gmail.com>
 To: netdev@vger.kernel.org
 Cc: David Ahern <dsahern@kernel.org>,
@@ -98,9 +98,9 @@ Cc: David Ahern <dsahern@kernel.org>,
 	bpf@vger.kernel.org,
 	Leonard Lausen <leonard@lausen.nl>,
 	Mathew Kastrama <mathewkastrama@gmail.com>
-Subject: [PATCH net 1/2] ipv6: Honor throw routes in fib6_lookup()
-Date: Mon,  7 Dec 2026 22:34:37 +0200
-Message-ID: <20261207203438.433842-2-mathewkastrama@gmail.com>
+Subject: [PATCH net 2/2] selftests: netfilter: cover IPv6 FIB throw routes
+Date: Mon,  7 Dec 2026 22:34:38 +0200
+Message-ID: <20261207203438.433842-3-mathewkastrama@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207203438.433842-1-mathewkastrama@gmail.com>
 References: <20261207203438.433842-1-mathewkastrama@gmail.com>
@@ -115,62 +115,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When custom FIB rules are configured, fib6_lookup() performs the lookup
-via fib6_rule_action_alt(), which takes any result of
-fib6_table_lookup() other than fib6_null_entry as final. A throw route
-is returned like other reject routes, with RTF_REJECT set and fib6_type
-RTN_THROW, so the rule walk stops at the table holding the throw route
-and the caller sees a reject result.
+Extend the IPv6 policy rule checks in nft_fib.sh with a throw route for
+the probe prefix in table 128. The rule lookup must skip it and resolve
+the source through table 129, like "ip -6 route get" does.
 
-ip6_route_output() and IPv4 continue with the next rule instead: there
-the throw route yields -EAGAIN (fib6_prop[] and fib_props[] for
-RTN_THROW), which fib_rules_lookup() treats as "try the next rule".
+Without the fix, the FIB expression stops at the throw route, the
+counter for the expected output device stays at zero and the check
+fails.
 
-Since commit 1c32b24c234b ("netfilter: nft_fib_ipv6: switch to
-fib6_lookup") the nftables FIB expression uses fib6_lookup(), so a
-reverse path filter such as
+The test was drafted with an AI coding assistant (Claude, Anthropic).
 
-  fib saddr . mark . iif oif exists accept
-
-drops IPv6 packets whose source address is covered by a throw route in
-a table consulted by an earlier rule, while "ip -6 route get" and the
-IPv4 equivalent resolve it through the next rule. Tailscale with an
-exit node installs exactly this: a default route via tailscale0 plus
-throw routes for local prefixes in table 52, looked up by rule 5270.
-Replies from a local TUN or container subnet are then dropped by the
-NixOS firewall, which uses the rule above.
-
-Return -EAGAIN for throw routes, as for fib6_null_entry, so the lookup
-continues with the next rule.
-
-bpf_fib_lookup() calls fib6_lookup() too and, by code inspection,
-returns BPF_FIB_LKUP_RET_NOT_FWDED for such destinations; this was
-not tested.
-
-The bug was analysed and the patch drafted with an AI coding assistant
-(Claude, Anthropic); the submitter reviewed it.
-
-Fixes: 1c32b24c234b ("netfilter: nft_fib_ipv6: switch to fib6_lookup")
-Link: https://github.com/projectcalico/calico/issues/14122
 Signed-off-by: Mathew Kastrama <mathewkastrama@gmail.com>
 ---
- net/ipv6/fib6_rules.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ tools/testing/selftests/net/netfilter/nft_fib.sh | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/net/ipv6/fib6_rules.c b/net/ipv6/fib6_rules.c
-index 7efb0515b..8055a9535 100644
---- a/net/ipv6/fib6_rules.c
-+++ b/net/ipv6/fib6_rules.c
-@@ -191,7 +191,8 @@ static int fib6_rule_action_alt(struct fib_rule *rule, struct flowi *flp,
+diff --git a/tools/testing/selftests/net/netfilter/nft_fib.sh b/tools/testing/selftests/net/netfilter/nft_fib.sh
+index 25e13197f..a29596652 100755
+--- a/tools/testing/selftests/net/netfilter/nft_fib.sh
++++ b/tools/testing/selftests/net/netfilter/nft_fib.sh
+@@ -926,6 +926,11 @@ if ip -net "$nsrouter" -6 rule add pref 100 to dead:1::99 table 128 \
+ 		ip -net "$nsrouter" -6 route del table 128 default
+ 	fi
  
- 	oif = (int *)arg->lookup_data;
- 	err = fib6_table_lookup(net, table, *oif, flp6, res, flags);
--	if (!err && res->f6i != net->ipv6.fib6_null_entry)
-+	if (!err && res->f6i != net->ipv6.fib6_null_entry &&
-+	    res->fib6_type != RTN_THROW)
- 		err = fib6_rule_saddr(net, rule, flags, flp6,
- 				      res->nh->fib_nh_dev);
- 	else
++	ip -net "$nsrouter" -6 route add throw dead:1::/64 \
++		table 128 || exit 1
++	test_fib_suppress "continue after throw route" veth0 || ret=1
++	ip -net "$nsrouter" -6 route del throw dead:1::/64 table 128
++
+ 	ip -net "$nsrouter" -6 rule del pref 100
+ 	ip -net "$nsrouter" -6 rule del pref 101
+ 	ip -net "$nsrouter" -6 route flush table 129
 -- 
 2.56.1
 
