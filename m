@@ -1,87 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670308;
-	b=nbsfTrnq0/vkwu7CDGCR9LEyx+vuRA+MhOcmdu5EjvJbnTZlY8lR07jzwP1ESyhZGIKr
-	 LMD+z8GZ0XQ4ZXB5Zi1nFgzwGcjRNY+ObYJqQAANMFMpzX20PYLbQjmSRv+AFld90boN4
-	 t4s5uPePV+RuXr0kl4gF9oqwQmqxEVAbUOYXqZZxstamyU+jrdimyFxIw1t5ZEiZLeZes
-	 Z9cfRwiVCkmJAmUSySuezUBMpMHtreb4G3vRSsX8UJXilUGTc4uSGrIuaAs+BXJHonadw
-	 FvgdK53iZ7BPs3KqKCEOzRLYeClPE/HLZwuGcDwbGbVvEQJ2Lm+57exY1ndhDbkJcXA==
+	t=1796670310;
+	b=bc1s6AVlwd+eodg6GMDhaaj9HgwFOGB62x9jz7IgZF8BoU+0Q5sJfNRtko0aUI87eHu6
+	 fNgOB/QQh+XHpf0WK8aTyWv/tzgnm/UlBqx3FUjB6qsNJifFbEJG1g7/naAIj13i/gYWh
+	 pvsubBEPI6BUrLi2k2W8feS3t/ACxFl7IEiLkOSmF4YcWBAi0CkhGrYEF3P/eXfrdzWCx
+	 aEsqxgvxYxfBg/J6W+8ZjMjeGkhQK3CekaZQlHbMgJH60769Qf3D1O6+PleS38atSM7J+
+	 yHWSYKn7cleueFUUSXB+ApO1Drix7vveodkqakVCEdGFTcXjaJ457jIMqePEQ3ykvJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670310;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=lbDix3o+Kf2cF7BH5C8F7+ywZuw6U3bQnKkoAI8+Wjw=;
-	b=UGedg/iqIF4JWEe0srjzTbgwRpmonsmBASGoussGLJZeaUka5FxpnilDh/cZUZbeSfxa
-	 tznTNnEWUugxXE/5d7au7o5kjtG1WA9jaUB5fmZfSL5/GDBmSsMnR4rdA+8R0wnPKFa2L
-	 h2haHmhO7RD803X+AQgv2gN1UWUCpSp6dMn87AMPVMZbbTkdrbHoEYDV5K1A/pZI01iCn
-	 kp3Wdr3mUmDYbkZFlIlZ8WCfrUI1BF86kvtemwKtbeRT1NPXkAFJsyF9i5Qu+X5tPE7d5
-	 1jPOCOCtBuVyqpz/FQWs2mG2fLcLS5beLot8m4tfzyr/Nqg58bbjlqTbV4N1EOxa+HA==
+	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=gh+dabmQZkv2Vcl9XciIXaskXZ6nC7lSOhqZaUJq5sY=;
+	b=28UbjsHWeUB7XfZehL8Xo0EvYpRtjc4lRa6XHAdKabglpV4+K16E22BXaC9992qPdfbV
+	 I0joH30Nxz50Psm+AH2TslROqx7omEJyqjm7XrhwkOu8GwXA1XpgmRNdZnKRt1D+cFZPZ
+	 7CxJje4O7D4rnB6QKE0imjY0C7dcZakduV/+mCRLOip05bu2fLPCJ56ElIu/Sjpuys7yS
+	 7nJlgiZm1e7tY8arlR0mDLGMGeQ9vYqWvfKToTW5t6I/sLa4YpBVG4iTCXnyWy2M+bDHB
+	 V7NxmM9pls5skWo82AXDtH0YaIqahjc4l8M9cBDGc1aUHtU4dwfuqTe5MoBv0ygw0PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=VvWd0inM;
-	arc=none smtp.remote-ip=74.125.224.130
-Received: from mail-yx2-f2.google.com (mail-yx2-f2.google.com [74.125.224.130])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=G2MmUOQd;
+	arc=none smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC83606A33B
-	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 19:05:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AC83606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5DA4606A689
+	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 19:05:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5DA4606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=VvWd0inM
-Received: by mail-yx2-f2.google.com with SMTP id 00721157ae682-8b3559d2968so28247b3.0
-        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 11:05:07 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=G2MmUOQd
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b0dba37a7fso27143507b3.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 11:05:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796670307; x=1797275107; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1796670309; x=1797275109; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=lbDix3o+Kf2cF7BH5C8F7+ywZuw6U3bQnKkoAI8+Wjw=;
-        b=VvWd0inMcvgMY/q9v4dvj33bwMWYAm5tQFGeIA2hWOh9PZTtl26plWu3LcKfR52ecp
-         mWTnCtBkyGCm+V9DkEzFn0IvZtXXogzv4pMrXC2/bjtoqw21C7wDR5zW2Qw43oco/Kh9
-         ywnOvc9Crd3avsw1nQmJL1C0wDYyg33AFw1hY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796670307; x=1797275107;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=lbDix3o+Kf2cF7BH5C8F7+ywZuw6U3bQnKkoAI8+Wjw=;
-        b=UPWt8VQym+yiMh5Ep7mrxMRc3cK8NKLHRosFrqqWZQxGArmpGbirOLoto9rsHeW3Ur
-         gaIn2pH23ZJJ52PYiNjLr1RG0QynfpzDlMEq+jIuk9CoW3RoTLUTJ3JIrr4/C1yOooDR
-         nBB5X6LZqzgqHPAZd5PVOAMNPC52kzTcIBgYBOK+EdtuUle7wNhfXXkEExf0BO3lJls6
-         xisAYnPWo8/+tDfIRA2ejMIDiz33/cbex2TDyQWBmVF375ui7sq5tDGAuj4Tc+XkziMK
-         BRdRrpKflYZWaosU0tBSLpfR5NkA6KvyFnJJ/3Lv7c4sBUOkDQ0sYhJET/ej49VpATDA
-         0NIg==
-X-Forwarded-Encrypted: i=1; AL+hErFkAAFMS3dfGne5oHLXwm7lSAC3yxPe+sa3B6s+CtDLJBIGp+AYywMDh1zQjsGpwTVxxVnReCfQ8L5k6f16Q5A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEIY1xG/iVVr3KHeS1ulrYS1XZJwocumuAXcmbTjUV0H9ieu7Xd
-	/g9sJupZHiL5v8Wbbyb0J2Px4K7E8JZLopgiprVZN8SpQDuGBV6b+S3bAOzE8my8lVM=
-X-Gm-Gg: AZFdTZcRRt2ErZNDI1PIaA6fD6KBR6rRn1+5294LCGyoGDftAYrQcpJIiwehJj6/oyM
-	DwFpQ2yJdwP1fOG1s4NriKGghFwaURQOsVyJNn7BC8swAhU+6aoSJoW2QmABxjX54Oh48l/SuO6
-	Yp93omdmkjl0Gvf5FJ49ThuxtEdVZH2s57Mvw/jXU7SKU4hJYe8C+Vf8IISzjopxcBOx5QX1/YT
-	OZzzEOOWSlmaaDagOSWugnZTVfSSTXV146qgwaXMJ+EXJz5uraVpa5694ATnz8tkwNDJ4y+9kXq
-	pT+yad1rBpZh2F1cUbz8Bj8wISlcEoT1YFka9moV+tN7hbOqqfcF68AlarkgiQg5XoqTKBSYd14
-	7deTm0oA6b4dO/qeaH3S5eRBKy1dHcscEpJNW+a22TBneJQaVO3lKFKeGabxXA5MSAdY6e8RNAr
-	0fRa77I4i8JzwWAUN7xemap3tVUZ/mitQTX4p0StK/mjwZ1y47B1o/UHdQkEGb4lN2rtJ4Z+ppY
-	NvkeHq3fzdqQTCXp5kP5Ae09PlVKLtEZoTr4IGEF2dnpr9+iM67ac7nohA3TlZlm2ip6jKTGOK6
-	mj79QYs/AtNM1HZmH9byozVW6VfORSyyo8IK9euxtO78y9guArIiIF25TQN69FtruD4grsambCE
-	/VcDZN3a1GzmRGy/iNB0/FJ6GSxl1xk0qNBmoYeYv+EPqAVh4I6McxoH7XW3DyPSPHqOgxHbLjb
-	/v5mMP6Sf0u+G5fWQj1402R2pAbmYXLrnPo6DjvKlelVZak5nLlOMs43F9CJZtdR/FnO7aRmr8i
-	+CjuKAh/OrIlaQSji9RLb+otH0TkBwNu0VNJrkQBF7M
-X-Received: by 2002:a05:690c:a95:b0:8b3:4122:f464 with SMTP id 00721157ae682-8b660df1232mr55095847b3.55.1796670307027;
-        Mon, 07 Dec 2026 11:05:07 -0800 (PST)
+        bh=gh+dabmQZkv2Vcl9XciIXaskXZ6nC7lSOhqZaUJq5sY=;
+        b=G2MmUOQdn2Y7VYN4UiFN3VPBVeG/GwSbvhlVa5alFaD1w4oZ1CojHdgt/cUlfSyZl2
+         Fm2lIQeZmsrUNHM5qjDQ6FckIPSq9HzYg1NV0xKMXjZxjp5PrKX/fXYOyq9lW+0gTNAy
+         j7nYh9qxtNZsQI1Yxy608QWflJkI3KwVk/LmE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796670309; x=1797275109;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gh+dabmQZkv2Vcl9XciIXaskXZ6nC7lSOhqZaUJq5sY=;
+        b=qFWqGdGskV5ZEYk7MCeKc64892XFy7JiRmzIPthtv53uf39IVmM/QnorBJvOsnp1Eu
+         sObgzYIw5r73Cig4dmMfbcAwL4WAx3YeBWJLbvyOoizyXcqk6OhVssuEAtUPbmjA/Qwu
+         PNSyToO7msbkRPsPXPad/I9gohTXNKlRarM0oF+JVEUZKAM2VFS0iaodxqqc6rCnkGbR
+         GX9B1HE8/+tcmBM9pfL0BcVFTdFYvpt9GMSav0i9t40ExLQX4oJ6znbkifcBTyvLLNx2
+         aa5N/23VfCjxSNFCmsPt5clqayV7VEVdWj7WZFC598WQLtgWVVtYD65tnYnGM8W3vXZy
+         /anQ==
+X-Forwarded-Encrypted: i=1; AL+hErG5jaPqxPKSYFPzPQ27t/+3ZLjjHqaFsjCKkKIzwU0FTfkAqAGSuxIStwScSO/9Q/YdAdmXoV7fQMg6qOYwlQw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEv43xlON3DZOM8hJX7wvPufnuOB5v+OtK2aw0hPYD+8AI5Pqlc
+	Y/Ev938BQe8Blty3IFGi2SkDr9z46evjaaE/+bQvW+cAh51LGW2sALrWywQvDi5Fsy8=
+X-Gm-Gg: AZFdTZfOGHV78WnKulcszDPannvdlHSn62/A0RoV6TXv5vMJ7Morjfkoqy2nNH0E+i9
+	ikzMZnT0MihMiDerxc743SUKdDRROZZagny7IqKQbO8E7Qse0L0h/z4kw5bqi39arhu/fiUtNF8
+	b+LIvf6eNLrtAL4t99QcAM4lKjN35X43BYQKnfaGSSX3IeB37+qawuuQiREtN4g+I0zUhtNJEKo
+	5aqoKNyBeBz9XvlyoQGxd1PgESqcSJwVMeUk/wBDjWH8xmyLB1JPNrn1dFaW7gJOeYg0IVlJocE
+	SwfE3ks6rfmuZP5Fics3IWOlGZIKacnuW/7KkNqLzwmVfKn79yqc+Tt+FrI09urh5HhT5RIu8EY
+	GyWXgoxp97ctyWrwY9VZ2XknskE9c8bzfOxB7Dj+WTXoDTPYsbVmU1dF/a1ew2DxnRliVwxTAz4
+	nFzewLO6pk5IqRW0oMKK+EJLMZ+bzxS09XLDb0m1Bp52//8EWpB7RduswoMyzZvfND1fsPhgeW6
+	VVV7h8nlGX8qCj1VtGwhM/pojtvzJCfoCR+JGd29lx6CqWEAxtcPK2K+yvbCLWXuktFa9/HET80
+	KonoMnJFOH3nqk4BIok3zY32Yqz8u8dz4a3kTVwH4H9XsgaxwMmiQLUVsxI3mrtvg20sxCTO35U
+	dD8MXA/KCOcg6cCcJU39EQJmneryYUxwn48KNwujiI6Rzqw29K5EwE8rW4KYkYZP/AjviIPqhpU
+	Jm0NJbajHx6yDVe3pmQ9tUs1BWhbzjD/1f6Sz31RLrMCW5wpbxkmBTWLkQLGl/m5dGguXggnT7V
+	xBtTjCpv+Vvj9NRBJwrqA0=
+X-Received: by 2002:a05:690c:6813:b0:8b4:fae5:191 with SMTP id 00721157ae682-8b660d9e0c5mr37692047b3.56.1796670308616;
+        Mon, 07 Dec 2026 11:05:08 -0800 (PST)
 Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd1e19asm4773433d50.18.2026.12.07.11.05.06
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b66086858dsm49855357b3.7.2026.12.07.11.05.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:05:06 -0800 (PST)
-Date: Mon, 07 Dec 2026 11:05:04 -0800
-Message-ID: <cover.1796670031.git.chris@chrisdown.name>
+        Mon, 07 Dec 2026 11:05:07 -0800 (PST)
+Date: Mon, 07 Dec 2026 11:05:06 -0800
+Message-ID: <aae18b9d1db0033d109b0290386c8d36f18a7e68.1796670031.git.chris@chrisdown.name>
+In-Reply-To: <cover.1796670031.git.chris@chrisdown.name>
+References: <cover.1796670031.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH 0/4] memcg: speed up memcg_kmem_charge_page() and friends
+Subject: [PATCH 1/4] selftests/cgroup: wait for removed cgroups in
+ test_kmem_memcg_deletion
 To: Johannes Weiner <hannes@cmpxchg.org>,
     Michal Hocko <mhocko@kernel.org>,
     Roman Gushchin <roman.gushchin@linux.dev>,
@@ -113,69 +117,99 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-I have been thinking about adding charging to copy_splice_read() path and
-found it's quite expensive, perhaps prohibitively so right now. For
-example, in a cgroup four levels deep, allocating a page with
-GFP_KERNEL_ACCOUNT and freeing it again takes around 112 ns, but one
-without accounting takes 60 ns. Tasks that share a cgroup also contend on
-its page counters whenever they free pipe buffers or other kmem pages with
-put_page().
+test_kmem_memcg_deletion removes 100 child cgroups and then expects
+memory.current of their parent to be within 64 pages per CPU of what
+memory.stat adds up to. That allows for the charge that each CPU caches
+for one cgroup. But rmdir() doesn't wait for a cgroup to go offline,
+which is when the charge cached for it is given back, and the last
+children go offline after the test has looked. In a guest with 2 CPUs I
+saw this leave more than 128 pages in multiple runs:
 
-One issue is that a kmem folio that is freed with put_page() is uncharged
-straight from the page counters, without going through either per-CPU
-stock. The other kmem page charges and uncharges go to the memcg for every
-page, because the objcg stock can't hold a whole page. And the objcg stock
-hands back anything over a page, so a kmalloc() and kfree() pair that
-straddles a page boundary charges and uncharges a page every time.
+    not ok 2 test_kmem_memcg_deletion
 
-Patch 2 uncharges kmem folios with __memcg_kmem_uncharge_page() like any
-other kmem page. Patch 3 lets each slot of the objcg stock hold up to 32
-whole pages. Patch 4 then charges and uncharges kmem pages through the
-objcg stock, so that a page that is freed leaves its charge there for
-the next one that is allocated. Patch 1 is for test_kmem, which looks at
-memory.current before the cgroups it removed have gone offline. It
-already fails now and then because of that, and would fail more often
-with the other patches.
+With the rest of this series kmem pages no longer use up the charge that
+the charge stock holds for a cgroup, so even more of it is still there
+when the cgroup is removed. Then it failed quite regularly.
 
-So what's the catch? There is a small one, in that up to 32 pages in each
-of a CPU's 5 slots stay charged and counted as kernel memory after they are
-freed, the slot is reused, or the stocks are drained. Patch 2 also changes
-what cgroup v1 sees when these pages are uncharged in a minor way.
+To fix this let's look again for up to 3 seconds before failing.
 
-With gcc 16.2.1 on an i9-14900HX with 4 levels of cgroups I measured the
-following pipe throughput in MiB/s for each task:
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+ tools/testing/selftests/cgroup/test_kmem.c | 44 +++++++++++++---------
+ 1 file changed, 27 insertions(+), 17 deletions(-)
 
-                                        before   after  not charged
-    alloc_pages() and __free_pages()    112 ns   78 ns        60 ns
-    64K pipe, 1 task                      8800   10583        11011
-    64K pipe, 4 tasks                     5999   10381
-    1M pipe, 1 task                       7052    7832         8527
-    1M pipe, 4 tasks                      4822    7511
-
-With a test patch on top that makes copy_splice_read() allocate its pages
-with __GFP_ACCOUNT, splicing /dev/zero through a 64K pipe goes from 15018
-to 23086 MiB/s (for comparison, the root cgroup does 25268 MiB/s), and from
-7198 to 22261 MiB/s for each of 4 simultaneous tasks.
-
-Joshua's page_counter stock series [0] changes
-obj_cgroup_uncharge_pages() and drain_all_stock() as well. It still
-applies on top of this one with git am -3 and the two build together,
-but I haven't measured them together.
-
-[0]: https://lore.kernel.org/r/20261113220539.2275715-1-joshua.hahnjy@gmail.com
-
-Chris Down (4):
-  selftests/cgroup: wait for removed cgroups in test_kmem_memcg_deletion
-  memcg: uncharge kmem folios with __memcg_kmem_uncharge_page()
-  memcg: cache whole pages in the per-CPU objcg stock
-  memcg: charge kmem pages through the objcg stock
-
- mm/memcontrol.c                            | 134 +++++++++++----------
- tools/testing/selftests/cgroup/test_kmem.c |  44 ++++---
- 2 files changed, 100 insertions(+), 78 deletions(-)
-
-
-base-commit: 7591a647c7f31081a71c7092c2529b0dd36cd016
+diff --git a/tools/testing/selftests/cgroup/test_kmem.c b/tools/testing/selftests/cgroup/test_kmem.c
+index 30af47ad6979..52ffc617a5a1 100644
+--- a/tools/testing/selftests/cgroup/test_kmem.c
++++ b/tools/testing/selftests/cgroup/test_kmem.c
+@@ -26,6 +26,8 @@
+  */
+ #define MAX_VMSTAT_ERROR (sysconf(_SC_PAGESIZE) * MEMCG_CHARGE_BATCH * get_nprocs())
+ 
++#define OFFLINE_WAIT_RETRIES 30
++
+ #define KMEM_DEAD_WAIT_RETRIES        80
+ 
+ static int alloc_dcache(const char *cgroup, void *arg)
+@@ -170,6 +172,7 @@ static int test_kmem_memcg_deletion(const char *root)
+ 	long current, anon, file, kernel, sock, sum;
+ 	int ret = KSFT_FAIL;
+ 	char *parent;
++	int i;
+ 
+ 	parent = cg_name(root, "kmem_memcg_deletion_test");
+ 	if (!parent)
+@@ -184,26 +187,33 @@ static int test_kmem_memcg_deletion(const char *root)
+ 	if (cg_run_in_subcgroups(parent, alloc_kmem_smp, NULL, 100))
+ 		goto cleanup;
+ 
+-	current = cg_read_long(parent, "memory.current");
+-	anon = cg_read_key_long(parent, "memory.stat", "anon ");
+-	file = cg_read_key_long(parent, "memory.stat", "file ");
+-	kernel = cg_read_key_long(parent, "memory.stat", "kernel ");
+-	sock = cg_read_key_long(parent, "memory.stat", "sock ");
+-	if (current < 0 || anon < 0 || file < 0 || kernel < 0 || sock < 0)
+-		goto cleanup;
++	/* rmdir() doesn't immediately put it offline, so retry a bit */
++	for (i = 0; i < OFFLINE_WAIT_RETRIES; i++) {
++		current = cg_read_long(parent, "memory.current");
++		anon = cg_read_key_long(parent, "memory.stat", "anon ");
++		file = cg_read_key_long(parent, "memory.stat", "file ");
++		kernel = cg_read_key_long(parent, "memory.stat", "kernel ");
++		sock = cg_read_key_long(parent, "memory.stat", "sock ");
++		if (current < 0 || anon < 0 || file < 0 || kernel < 0 ||
++		    sock < 0)
++			goto cleanup;
++
++		sum = anon + file + kernel + sock;
++		if (labs(sum - current) < MAX_VMSTAT_ERROR) {
++			ret = KSFT_PASS;
++			goto cleanup;
++		}
+ 
+-	sum = anon + file + kernel + sock;
+-	if (labs(sum - current) < MAX_VMSTAT_ERROR) {
+-		ret = KSFT_PASS;
+-	} else {
+-		printf("memory.current = %ld\n", current);
+-		printf("anon + file + kernel + sock = %ld\n", sum);
+-		printf("anon = %ld\n", anon);
+-		printf("file = %ld\n", file);
+-		printf("kernel = %ld\n", kernel);
+-		printf("sock = %ld\n", sock);
++		usleep(DEFAULT_WAIT_INTERVAL_US);
+ 	}
+ 
++	printf("memory.current = %ld\n", current);
++	printf("anon + file + kernel + sock = %ld\n", sum);
++	printf("anon = %ld\n", anon);
++	printf("file = %ld\n", file);
++	printf("kernel = %ld\n", kernel);
++	printf("sock = %ld\n", sock);
++
+ cleanup:
+ 	cg_destroy(parent);
+ 	free(parent);
 -- 
 2.56.1
 
