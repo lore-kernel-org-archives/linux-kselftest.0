@@ -1,112 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796619471;
-	b=yqA7pE8q+85MmZtzgm+97MagHek+z2fs9ayigOZKNm6jD4jFtZCBxIUYhV11wTlXlWax
-	 VkcV8LA3SQMZZ7xeGTS2kcJYYe8wrb4W+HOaCR45YBUeHxI5NDHdBTT+GsgWqFuq8yAV1
-	 GdXmZ8Wcu60huiAPbo64u7CF0UiuOWrTtXSikYDze5wrGcJrMuvoqhIwH0KW3Quzw029Y
-	 6wjFmJfaftJXJa0ea4TNySYsNaNrweDNuzCwzE0NRiSz7qxhBJK81RYUOVf5PeQBWxmkM
-	 CFUGOi5gxFL5VZLUh9PjnBAkk8wFoF5GdNZYwt9SDdfYkMfGmEqURPvumQILLkS/lTQ==
+	t=1796619833;
+	b=xgKrHwIHZulFXmP4ss2vi+s6oRseKWa6glCoI3oyHSU3+JyZuNyk3K0L5S7xho7s89wb
+	 ZMN75t7GmP6VgZDPADXT/c3A5oKkGiTyCEnj5iia3YoyZcpXlj4An0oz+wZTlEwwqhCO4
+	 6UTAlQAG2ORW+HLO2Ne2SEwcyY6hiY/2wliN0RRj9/asCwwr+JkdVMOqLXvWliUziehp5
+	 F/78k4brnhqg+drNAcDt5MczSCQxR32cxrp8U5zxZgKXH3IPeGktPW8UTw5j8jGLyxmbH
+	 rJpYlNFt8yAW1atvUQORn/5j7bNf3kzVBW3T2BpBC8xtTngXO/gysWxy1Xje1czM/9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796619471;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=x2P9+Cx12hDzqB+LR8ANY9/f4d7/J/BL/Ti4Rpc8tIo=;
-	b=ohgstXYPT2SGD4StiPcyTRlJh4OV3ApWGPfxF8+NZAkce3DcSSJ2IX6+kmXwPlXQg9Ze
-	 +kMGISTVlShZwa/geawrPiZ3o65B+sCpwB17zweisKHmKNLUKMU/g4i1tQ/4+gDy65Axi
-	 EVtFhGlJvejFg2Ouhe1G06AlAvurhZBAIvRt+iOXDwq4CIHkUidOwffzt2IXB5d8lza5d
-	 SEMwnioLTB5je8xjqZMRVc9FwRPl/eLMEFVfVupSs6eNjlrHMg1bIzwicfiPhu5s38g63
-	 7SR03yOOyuLWoLOL2+JUQpvtPuQNl1Znle8P9ILchJs+jvdDxqkB2vI282ZQO8oqTLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796619833;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
+	b=BvQlgSz1WodIE9AvuQrjK5QT3RKuoKdDg/txX8k7oqIV4YgBScNDJlO0SpVF0q1S7E0O
+	 dMYsoEPzO6rGhOK5XVP9plqO8GmWBBTcEBkTtxfNIGPnh8WmibgoTP/j3ODikmcMpJ3uL
+	 3Um5p4csxSz1E/3oN37ZxjzDakXXWdCwVe1r+P2XF85gH4qLPZczUUW9QYuX5B3fmzbZm
+	 VSbfrTGWAn9vF7r0PX9CgglzCz+fXi6Wf5GFysMRaga0i9vUlfey5s7I3VH3NzhASfVPh
+	 Dmzwx348LkBE0pjdFfSsBZ5Jmc8t+o2XsEg6fCKiDAJagjM2zMXvinFRqhz1gEDZD/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=famTqs1I;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sPn4n4Yy;
+	arc=none smtp.remote-ip=74.125.227.132
+Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2B9F1606A31D;
-	Mon,  7 Dec 2026 04:57:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7796606A330
+	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 05:03:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7796606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=famTqs1I
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 511B71F00936;
-	Mon,  7 Dec 2026 04:57:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796619471;
-	bh=x2P9+Cx12hDzqB+LR8ANY9/f4d7/J/BL/Ti4Rpc8tIo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=famTqs1IO8YTvAExaKEOJo+7Q2GwWvMkSrYRi4zgJBLJAizZK3xytmzdKKmTQojBb
-	 YQXH6Na563OtteIEvgRqfsdxPSXBxADg5k+qXfTNYuW8TyIhxw9qL9UVeBO8ft7itB
-	 Xrfu6NmC6q30X+C5uYe6CYkDaBz6hrpRvnPAMuYufD72AsetHFQMOfFp5qsp6BBIcn
-	 Algdu/4Q24yY904FaNfSDIDe2xL7wL2aPHnfJmhVtL/dEu5JuTG8s7FFKhSNR8QCxv
-	 6zomWbL6JiNK0wGl8t6eWQhB8Ivv0oLd9wr367lDF3HAvTnHawMBDNnTE8HQjenhD0
-	 u927dUOn+TwfA==
-Date: Mon, 7 Dec 2026 06:57:46 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 00/29] runfd: Staged namespace execution
-Message-ID: <axY8ysMsQHZkDbep@kernel.org>
-References: <20261207044042.3902629-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sPn4n4Yy
+Received: by mail-pj2-f4.google.com with SMTP id 98e67ed59e1d1-3b497279c25so1181150a91.0
+        for <linux-kselftest@vger.kernel.org>; Sun, 06 Dec 2026 21:03:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796619832; x=1797224632; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
+        b=sPn4n4YyDWuggzXDEhf8Tw5k832cKCxZH8e3d3zQoho9uTxlOAShcOWP1jGIMM99lQ
+         WAzEQ4RTSqyFQk5ZNXHf/eRmgjlfuKAY3OhasZ7ylO93wsLLItPbf4LlEGOv2f29eaUo
+         HQULTY6tSVQ6Eetp77B9DWwH7n8oAZINgADEwc0QX1QuHUEmErLkNj/AfuXx97rt3S5z
+         T594o2XilVvdgTuTRZ4hCEVVvBPcTxoqP8QuJ/M0mTBnGCMGtz8sVTY13OBmmlKN7+wB
+         iWwMk0uGeMrJzpyMd1UnABpUMKUfa2m2y9gltujtygcoAWNNtWuEexBUPiMa1wXGexh3
+         u3hw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796619832; x=1797224632;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pyI0XcPOHch/T8X6t1NBrckqZOapY5zcC3JDEzL1Cy8=;
+        b=OWJB3LfoKBvfyykTURUlhhqb/GFy92sQxQPsbEGqcw9gnuPtn181u88MdUeOxvykLi
+         LT8as/SyUEMw5q+1KzWvEX0aP4tWEu77uDYfqH2KUS/qeH9rjMeW2gBe05+17/DjA1rX
+         P9B5lNUTH3pk9Ey4joKJQQYS3egq/wY+WT6Eh5edmzqBYCaxS4uZ6c6udM3or+t4CV+y
+         wRNHatPPFvtO+IH3s+ohGSp5k/JCeP/pja6XMITe8TRHiNiCN+wMWCJGpLuhu4+v3e9L
+         6q6YtHQ8ABLjRM+RNnWn/oJQxiYXRrTdLSIphkaBYvy6zzP81fp09Mv7Ofsb7K5uL/Vk
+         365Q==
+X-Forwarded-Encrypted: i=1; AL+hErEz3gTDs+k7xjnWcct2/r2U+vN+LXV0QMRMeu5G7YtzP3/E5+An7oaFJCIUUOzyse/5NSlX4dPKtpHPUCNdFzk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqdzlPDk55yvy4ocFpqwZib1n22fnLYkYaMJyKcQ3IBwzB5DPc
+	dCRSbW1M7+owfQ7qGH4N/GYx4Vxb2vLobvnBNZMZ7JKxQ5MDkBLZfqRC
+X-Gm-Gg: AZFdTZeTlMFxE3UzHeieCfwSkaG2S1kDdXALAZYQfUv51erLabEEMzCGeczKmZPJ3nZ
+	MpKfLlVJkIYVARw8Ldv9cjMX36Je6zlFV0+gxFJRJKzdkwwNXOQIm/HzEwQjCxPj/aDIDAul8nH
+	zDBvMdrQbo/HfIe4YNnEdA0Fbi9a+x0q90A9nudUN5x0oU9a5cvjroC3OAkNEeNocQp3fWw53fK
+	uoka0oWrCmp6BH8u0E7pR7zwuvDB6xUpkIaDK/9niTo7HzGFqQ0bdyViEqbdkcQVg3x2LDsVtho
+	X9NSfte1AwrJ3wMVdZy6LNTrgmnsL4xqnyP/XC2mfBLqgIXFVk5cSM5gXiEK0f/PMvACCR1DFgy
+	/KfFcHOfmHTT8ExPUpwwkej1FPLWBwiaqKQs+XYduFabmrNwUB92Y3MXvJsBhmfhyAyXJTN+/+d
+	L3FiWZqZihnnATOJy7WVGOVJys1vX+UKirWS1SaFeF55iGcrCVVRgojvc9wHhugXQJDN+9r+7uT
+	gXdPmuVHy3pVknmEjBPypdjDfT0AfudinpH+iQuHOnAI2UNcj3MxzbgoG2hCmtnauBo7Yigm+Y+
+	3Jwvy6Cv4PBPtWkJU7JGw1X4vShv7g3VX3peI4etu54u33G1W5MW0z5hpUmsPQ3pT2kmiuMDMm/
+	gBJoxMmh+jOz+C/kwYU9fMn40FLngmU213lBcL3KNFzhJl+/EL+3mPcxVKtIfoiRiaLITDCpcp8
+	euLlYc62cXxXSy2fiLhds76XduPQD/fXA=
+X-Received: by 2002:a17:90b:580b:b0:3b4:1934:721a with SMTP id 98e67ed59e1d1-3b5e069afa9mr8908694a91.60.1796619832180;
+        Sun, 06 Dec 2026 21:03:52 -0800 (PST)
+Received: from [192.168.1.16] (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d5e934sm20456871a91.10.2026.12.06.21.03.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 21:03:51 -0800 (PST)
+Message-ID: <2247acb7-8f74-4e1f-83e9-ad5707808011@gmail.com>
+Date: Sun, 6 Dec 2026 21:03:46 -0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -116,29 +94,123 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC net-next] ppp: remove BSD-Compress support
+To: Qingfang Deng <qingfang.deng@linux.dev>,
+ Russell King <linux@armlinux.org.uk>, Aaro Koskinen <aaro.koskinen@iki.fi>,
+ Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>,
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>,
+ Roger Quadros <rogerq@kernel.org>, Huacai Chen <chenhuacai@kernel.org>,
+ WANG Xuerui <kernel@xen0n.name>, Geert Uytterhoeven <geert@linux-m68k.org>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ Helge Deller <deller@gmx.de>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
+ <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ "David S. Miller" <davem@davemloft.net>,
+ Andreas Larsson <andreas@gaisler.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Nicolas Ferre <nicolas.ferre@microchip.com>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "Borislav Petkov (AMD)" <bp@alien8.de>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Ryota Sakamoto <sakamo.ryota@gmail.com>,
+ Fernando Fernandez Mancera <fmancera@suse.de>,
+ Paolo Pisati <p.pisati@gmail.com>, Kir Chou <note351@hotmail.com>,
+ Jan Kara <jack@suse.cz>, "Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
+ Catalin Iacob <iacobcatalin@gmail.com>,
+ Stephen Hemminger <stephen@networkplumber.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jes Sorensen <jes@trained-monkey.org>,
+ Mingyu Wang <25181214217@stu.xidian.edu.cn>,
+ Carlos Bilbao <carlos.bilbao@kernel.org>,
+ David Christensen <drc@linux.ibm.com>, Ard Biesheuvel <ardb@kernel.org>,
+ Niklas Schnelle <schnelle@linux.ibm.com>, Mete Durlu <meted@linux.ibm.com>,
+ Halil Pasic <pasic@linux.ibm.com>, Sabrina Dubroca <sd@queasysnail.net>,
+ Julian Braha <julianbraha@gmail.com>, Breno Leitao <leitao@debian.org>,
+ Taegu Ha <hataegu0826@gmail.com>, Norbert Szetei <norbert@doyensec.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-omap@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-m68k@lists.linux-m68k.org, linux-mips@vger.kernel.org,
+ linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-s390@vger.kernel.org, linux-sh@vger.kernel.org,
+ sparclinux@vger.kernel.org, netdev@vger.kernel.org,
+ linux-ppp@vger.kernel.org, linux-kselftest@vger.kernel.org
+Cc: Paul Mackerras <paulus@ozlabs.org>,
+ Julius Bairaktaris <julius@bairaktaris.de>, Roman Smirnov
+ <r.smirnov@omp.ru>, Sergey Shtylyov <s.shtylyov@omp.ru>,
+ Linux Verification Center <lvc-project@linuxtesting.org>
+References: <20261028063452.25812-1-qingfang.deng@linux.dev>
+Content-Language: en-US
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+In-Reply-To: <20261028063452.25812-1-qingfang.deng@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 06:40:13AM +0200, Jarkko Sakkinen wrote:
-> On runfd, bubblewrap assembled the mount tree from the outside with
-> fsopen(), FSCONFIG_SET_RUNFD, fsmount() and MOVE_MOUNT_T_MNTNS. The trace
-> shows no uid_map, setgroups or gid_map opens and no namespace setup child:
-> one clone3(CLONE_INTO_RUNFD) creates bubblewrap's PID 1, then one fork
-> runs the payload. This port still holds PID 1 behind a socket until the
-> remaining mount operations finish. On stock, the runfd probe returned
-> ENOSYS; one namespace setup child opened uid_map, setgroups and gid_map,
-> issued legacy mount calls and pivoted twice, then forked the payload. The
-> total child count was the same for this workload; what changed was where
-> setup ran. This is a setup-path comparison, not a latency claim.
+On 10/27/26 23:33, Qingfang Deng wrote:
+> The BSD-Compress decoder assumes that accm is 32 bits, but declares it
+> as unsigned long. On 64-bit systems, consumed code bits survive the
+> left shift and corrupt the next code. An x86-64 PPP-over-PTY loopback
+> test reproduces a fatal bad-code error on the first compressed packet.
+> 
+> pppd normally requests Deflate in preference to BSD-Compress when both
+> methods can be negotiated. If BSD-Compress is selected and encounters
+> this fatal error, pppd disables compression and logs:
+> 
+>    Lost compression sync: disabling compression
+> 
+> The link remains up and traffic can continue uncompressed.
+> 
+> The core compression routine has remained unchanged since Linux 2.1.67
+> (1997), and the decompression routine since its introduction in Linux
+> 1.3.33 (1995). Later changes have updated module integration and
+> lifetime handling, kernel APIs, allocation hardening, metadata and code
+> organization, without correcting the decoder's accumulator width.
+> 
+> A related problem was reported in 2024, when review suggested using
+> unsigned int. The decoder still uses unsigned long. The PPP protocol
+> drivers and compressors are orphaned.
+> 
+> Retire the optional and unmaintained BSD-Compress codec and remove its
+> Kconfig and Kbuild entries and defconfig/selftest selections. Remove the
+> unused internal DO_BSD_COMPRESS definition. Preserve the UAPI protocol
+> definitions and generic compressor interface. Deflate and MPPE support
+> are unchanged.
+> 
+> With the optional BSD codec absent, PPPIOCSCOMPRESS returns -EINVAL.
+> pppd already probes kernel support and disables BSD-Compress negotiation
+> when the probe fails.
+> 
+> OpenAI Codex assisted with the commit message, cleanup, and PTY testing.
+> 
+> Link: https://lore.kernel.org/netdev/20240812084312.14127-1-r.smirnov@omp.ru/
+> Signed-off-by: Qingfang Deng <qingfang.deng@linux.dev>
+Hi, Qingfang,
 
-Generally speaking I've not considered anything related to latency or
-performance overall (just saying for completeness). It's not even a
-setup-path comparison really just pointing out the differences.
+Thanks for this cleanup. I wonder if this is a record for the longest 
+broken feature that went unnoticed by users...
 
-It'd be actually better to provide syscall traces of the both
-Bubblewrap runs instead; or snippets of the runs. I think I'll
-do that next time then this material is comparable instead of
-compared.
+There is a remaining reference to BSD-Compress in documentation:
+Documentation/networking/ppp_generic.rst:(Deflate or BSD-Compress 
+compression), as appropriate.  After this
 
-Br, Jarkko
+If you fix that (just replace it with "Deflate compression or MPPE 
+encryption"):
+Reviewed-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+
+Ethan
