@@ -1,74 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654533;
-	b=Kbm99ESSH31mPtrxNq56dO8Jft2pKl7Gr1968sVkOcB3Xab/Zez7giqhaFXX9BAYMrzo
-	 4O5H/cHmyaQo5Kj9OHvzRZ8mzt/TLbcddl+v15mgw5Oy4kIV7wmVGyteTO9lEWpdIX1xM
-	 TtCj3WLsbOrkDJ7bC6QRVTVo2Hrj3IW6HbT93L2t1G1+pCcfneuYKHksbuYfX+VR2Oda6
-	 9nEx7TNHwIEZECSAf3c/eM9WV35zztDsrELqOOo3rtZmmrP7QFn2N+8fVpUo79uvhb0vd
-	 n0lSbiRO8RD5HaIC2DyiB6ea8NnwHKnk5YvutxJhj5H8iipB4eO8L3Oi/SSuDjlEC2w==
+	t=1796654811;
+	b=xklOLQ4YxcncH5/S0oYfwojAEfs8Kz2Fzp1MTDy7//UeftggTwtTLiPbyYBRaqRaEGmx
+	 Ht7sge24MmvdizWd/4rrKdWeLMoM7tSQMcjFgWp/ZctPaDl3eiwp7DK3K1otVQgmdqfNz
+	 HGl2x63p2R0JiWRZqppANIsfJJC+X7I7mUltGe66xpAFY0PSsrb00yLlohJv1vD/O9Npp
+	 +5ZDPTt/UyfYniarx59Hv0tw1Wc+uo10rSHrJLuNPnn2JCDW1x1eZiyBnEVMyIT+HrfuQ
+	 wFkpk1ZQfTq6S17LruBqrdWV7Td657sOxbvEOpI4cQzsKfqlkZtBpe9aCDpFi7X586g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654533;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=M/bMGAsfpLcNQkHS62jscySwp/nKPZYke9n4iXYG6GY=;
-	b=lZb0xoaQ5DjaeN6O01cJ8vchpgAyMPAxgEvDywjPK/CC4tfkl9pEp0VtOzFT2VJCM8t9
-	 ClS+RFtQU7QCwERN7kx1lR4mbhBbrMkcHRuCIgje8WheMC5MLT3lU5TLp+YnceaRjQLCM
-	 EAWuIkKW5+zxECG937YTjeUMER6EKjCAm3e69biyBKKtVHe/7nBb7uKn3miEWEGwwdk0t
-	 3afxIACOaS8GVa43/ZJN/URQUB2ILSFcERsj9PT6QlGin6Hjfm/Jb2HiLqi6fYYgdF4oR
-	 i0NnKGvdT0iy0zcTS4e8TeuDYVbeOO7Jx5z9qoUVojk+8lY4g/i2nROLnwavz4wMB7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654811;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=sO1QDBXHWYLyvc5LVeZatPn2MhyELNsI+VQ93SSYvVU=;
+	b=LceBlTQ9+LK4JqQ5lk4gvbwABDOCMh28UcW8ZZvp/4RAGIco3LlXUrdZmNpQsJdFsiAW
+	 LxDZirrxnqoW5LbUtDbEUF5FneJ2krUsGmRTkNwh9x8b7JUuQcGAONnaZ81alulOLPvZk
+	 0SXsDkgqgsL5geHTSZLP8xBxJoJNWrEbbIpPKhhYzkDzS5sfm9H6RR/pzRIWbkWs21Fqs
+	 GJKYnm3A+EwJEc9WH7I47FLM+kUhEKVMyGMdrPuvWRI3YRPfUHMIu/CXGLlK7hVohqMnP
+	 c9qxz5NwHOFeQDdrYBn1J3SdcnVwFvmgbyQeNrE8n36riswrAl9IzuJ65uaP6mHRfKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JlmZtVAk;
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dR7tmZrj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E78606A322
-	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 14:42:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37E78606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F144606A31D;
+	Mon,  7 Dec 2026 14:46:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JlmZtVAk
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f17b9759d2so45424275ad.3
-        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 06:42:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796654532; x=1797259332; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M/bMGAsfpLcNQkHS62jscySwp/nKPZYke9n4iXYG6GY=;
-        b=JlmZtVAkKJyo9Vy2AhhHhS2oby9D4GB77IL9N6qaNHBAdvusBNQyoWyk8Qn3fqR/Vg
-         U3eE29RgUJuzY4YBF01SwqWRtrFXlEgEucpbFOVVbZ6ZyXvCTJfOkWtEzrQDv7MYm2qH
-         Op3dzELUkmBl5jpzOUz4Ldh+GPH1g8OQ+k9TOBRfYPB8f5vIeLAizYOSE64d0imr7fMu
-         wz78JjfpZAz7aKT//Jg7J5mfewzaAx0dkVfTIyGE4q2EMHp6sTLZxIKSJhqNJddFaFcM
-         Co9txNTafqS93q02A2Xs65ntEn95TF0AsoReXAsD8RjX+WkTPgimTaRuRQjE1+qOQx0v
-         BsJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796654532; x=1797259332;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=M/bMGAsfpLcNQkHS62jscySwp/nKPZYke9n4iXYG6GY=;
-        b=iXExCTz4GGU94oQj6G0JElK7fnLinW/7dBnG0DDCdZK1WtVohP/b+LSaxvRESJPyG7
-         33L6A6CJwkJLoq0CtT9C4dejZhv/IDxBnXZG2n29WPuAI/nbxtioFou9PubuOmdw/nWO
-         42XobM5Vt9zv9vfdnpAmYz0n7JxR0R2y7qfGFCmNzlViW1BjWCVpaPGWqXu0pUG7vhAi
-         k37H7lq454mAhkqp1qYJWmUd2eBnPgvV/8/p7Ur3tby7gyDfTkv9F74Ln/u/44Lpx0od
-         NI3STU+2oYmruZBux1RyWcHoq3vr6OA/NrHjCN9okvBsIdEs93NtnW61GhgRiAcJzihy
-         zuGw==
-X-Forwarded-Encrypted: i=1; AL+hErGPxcQOmY1R90HvBq1fRvMeAcE+WoSTFJS2zSOgeBa3wjva8aw7qbDldIO/DEWoLME64USBxpExXnWuTLMjrEA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGeHFXf/tsg3Jw99MbSsbfP7sUASU21ht0x6aCnIdg1SeadvDPM
-	pseSKTaBC1RXSIMj8B8YXdNzmXv+Kpc0Y15NJstmN3U4yt8ejAq0ku5L2a5nPpWeApvwmvUzQPh
-	aaHv7eA==
-X-Received: from plblo5.prod.google.com ([2002:a17:903:4345:b0:2e8:bfd5:b889])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:3c68:b0:2ef:e25e:e13c
- with SMTP id d9443c01a7336-2f1b9e789e2mr106013065ad.5.1796654531886; Mon, 07
- Dec 2026 06:42:11 -0800 (PST)
-Date: Mon, 7 Dec 2026 23:42:11 +0900
-In-Reply-To: <20261204054107.96092-2-tavip@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dR7tmZrj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1313F1F00A14;
+	Mon,  7 Dec 2026 14:46:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796654810;
+	bh=sO1QDBXHWYLyvc5LVeZatPn2MhyELNsI+VQ93SSYvVU=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=dR7tmZrjdhtwBoVnwiBidJOjCxNuXqtT6Amzkw7wO++gkUwvvUEXtIi5Jg4aSMd9x
+	 tEV2Lo0CMk4ytmcxxj2h1R6WEAwq3wKMnqtmDdO8uHhMPZYHaIhyvp1uKK0ARs+Po1
+	 MzBoj8fZ3VF7XuPXr3RPYuXAxJQ0vCN6RPkV7actZdB6/Lph1D0pDhE4/ZmVaUaqBu
+	 sQYV0z2G29TG93CPX/EgE3HIkzQM6bSB2or9oUf2n22HG+voc0Yf0FAuWWC9D3igD6
+	 dqWAdrTtIcEE/2JLJlGCdU8RKHqCgaAv9eq1mJNGKcy30OzqvB+RBtodpyHYRVKS+w
+	 kZV5qoC4a/OWg==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Magnus Karlsson <magnus.karlsson@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Alexei
+ Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
+ <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, Eduard
+ Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
+ <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
+ <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
+ <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman
+ <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
+ <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei
+ <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, "Mike Marciniszyn
+ (Meta)" <mike.marciniszyn@gmail.com>, linux-rdma@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next v2 07/15] xsk: Receive with explicit chunk return
+In-Reply-To: <CAJ8uoz1PrNomaVevscobj_0TiK473JiQR0eL14bvyhQy9fODTQ@mail.gmail.com>
+References: <20261204162723.755897-1-bjorn@kernel.org>
+ <20261204162723.755897-8-bjorn@kernel.org>
+ <CAJ8uoz1PrNomaVevscobj_0TiK473JiQR0eL14bvyhQy9fODTQ@mail.gmail.com>
+Date: Mon, 07 Dec 2026 15:46:47 +0100
+Message-ID: <87wlplw3l4.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -77,50 +81,98 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261204054107.96092-1-tavip@google.com> <20261204054107.96092-2-tavip@google.com>
-Message-ID: <axbDfJb__Kxu53M9@google.com>
-Subject: Re: [PATCH net 1/3] tcp: avoid spurious leftover copy in tcp_zerocopy_receive()
-From: Kuniyuki Iwashima <kuniyu@google.com>
-To: Octavian Purdila <tavip@google.com>
-Cc: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Neal Cardwell <ncardwell@google.com>, 
-	Simon Horman <horms@kernel.org>, Arjun Roy <arjunroy@google.com>, 
-	Soheil Hassas Yeganeh <soheil@google.com>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 04 Dec 2026 05:41:05 +0000, Octavian Purdila wrote:
-> In tcp_zerocopy_receive(), zc->recv_skip_hint tracks the remaining unread
-> bytes in the current skb while mapping pages into the user VMA. When the
-> mapping loop finishes because length reached zc->length while at least
-> PAGE_SIZE bytes remain in the current skb, zc->recv_skip_hint still holds
-> those remaining bytes rather than an unmappable skip length.
-> 
-> Because tcp_zc_handle_leftover() runs before zc->recv_skip_hint is
-> cleared for length == zc->length, a caller that supplies a copybuf gets
-> copybuf_len bytes copied out of the next mappable page. That advances
-> copied_seq into the middle of a page frag, forcing subsequent
-> TCP_ZEROCOPY_RECEIVE calls on the same skb to fall back to copying. This
-> commonly triggers when GRO, coalescing, or BIG TCP produces skbs larger
-> than the user's receive mapping buffer.
-> 
-> Skip tcp_zc_handle_leftover() when the requested mapping length was
-> filled and at least PAGE_SIZE bytes remain in the skb, while preserving
-> sub-page tail straggler copying when fewer than PAGE_SIZE bytes remain.
-> 
-> Observed while investigating low TCP receive zerocopy rates in
-> throughput benchmarks with BIG TCP and copybuf enabled, and confirmed
-> via code inspection. Reproduced on an unmodified kernel with a BIG TCP
-> loopback reproducer and the new tcp_zerocopy_receive selftest added in
-> this series, and tested against both as well as tcp_mmap.
-> 
-> Fixes: 18fb76ed5386 ("net-zerocopy: Copy straggler unaligned data for TCP Rx. zerocopy.")
-> Assisted-by: LLM
+Magnus Karlsson <magnus.karlsson@gmail.com> writes:
 
-nit: this tag is obsolete.
+> On Fri, 4 Dec 2026 at 17:30, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wro=
+te:
 
-> Signed-off-by: Octavian Purdila <tavip@google.com>
+>> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+>> index 482bb2cd94bf..33d4cbee658d 100644
+>> --- a/net/xdp/xsk.c
+>> +++ b/net/xdp/xsk.c
+>> @@ -1475,13 +1489,20 @@ static __poll_t xsk_poll(struct file *file, stru=
+ct socket *sock,
+>>                 goto out;
+>>
+>>         pool =3D xs->pool;
+>> +       /* Drivers change it from their NAPI */
+>> +       need_wakeup =3D READ_ONCE(pool->cached_need_wakeup);
+>>
+>> -       if (pool->cached_need_wakeup) {
+>> -               if (xs->zc)
+>> -                       xsk_wakeup(xs, pool->cached_need_wakeup);
+>> -               else if (xs->tx)
+>> -                       /* Poll needs to drive Tx also in copy mode */
+>> -                       xsk_generic_xmit(sk);
+>> +       if (need_wakeup) {
+>> +               if (xs->zc) {
+>> +                       xsk_wakeup(xs, need_wakeup);
+>> +               } else {
+>> +                       if (xsk_explicit_return(xs) &&
+>> +                           need_wakeup & XDP_WAKEUP_RX)
+>> +                               xsk_wakeup(xs, XDP_WAKEUP_RX);
+>> +                       if (xs->tx)
+>> +                               /* Poll needs to drive Tx also in copy m=
+ode */
+>> +                               xsk_generic_xmit(sk);
+>> +               }
+>
+> Should this be a fix to net? Without the READ_ONCE in the beginning we
+> could have been reading cached_need_wakeup twice in this routine.
 
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+It's a data race today, yes. The second read can only differ if the
+driver changed the flags from its NAPI in between, and if it cleared
+them, the NAPI is running anyway. So I don't think it can lose a
+wakeup...
+
+I'll split the annotations out of this patch, and send them to net if
+KCSAN complains, or else put them first in this series.
+
+[...]
+
+>> @@ -1744,6 +1788,18 @@ static int xsk_bind(struct socket *sock, struct s=
+ockaddr_unsized *addr, int addr
+>>                                 goto out_unlock;
+>>                         }
+>>
+>> +                       /* A queue with explicit return has one
+>> +                        * receiving socket, and none once that one went
+>> +                        */
+>> +                       if (xs->rx &&
+>> +                           umem_xs->umem->flags & XDP_UMEM_EXPLICIT_RET=
+URN &&
+>> +                           (!umem_xs->pool->mp ||
+>> +                            xsk_mp_rx_taken(umem_xs->pool->mp))) {
+>
+> Do you really need to test for !umem_xs->pool->mp here? Should it not
+> always be true when you get here with the RTNL lock held?
+
+You're right. Dead code -- I'll drop the test!
+
+[...]
+
+>> diff --git a/net/xdp/xsk_mp.c b/net/xdp/xsk_mp.c
+>> index f7db0d6f788a..fa5e715233ad 100644
+>> --- a/net/xdp/xsk_mp.c
+>> +++ b/net/xdp/xsk_mp.c
+>> @@ -93,8 +93,10 @@ struct xsk_mp {
+>>          * for, see xsk_mp_rcv()
+>>          */
+>>         u32 owed;
+>> -       /* Set once: see xsk_mp_add_sock() */
+>> +       /* The receiving socket, see xsk_mp_add_sock() */
+>>         struct xdp_sock *xs;
+>> +       /* A socket received on the queue, so no other may */
+>> +       u8 rx_taken;
+>
+> Nit: should be a bool.
+
+I'd rather keep the u8. coding-style.rst asks for a fixed width type
+over bool in structs, as the size of bool varies by arch.
+
+
+Bj=C3=B6rn
