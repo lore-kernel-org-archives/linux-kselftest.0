@@ -1,63 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796623758;
-	b=nJ0EArAWVcAyn+cjMhueMRGwUfD02cDv8HWey6J2GLlBhWUmBmrJ6ML2jzeNlrgYHZuH
-	 PxS6P+DGFZf4+A5vfeLImtR2ONBKAIZ5kL1BRjGZkXkraWkoYSfSKSFrVgQeoCENNlfug
-	 6fYAX3CWqCPCSuYIPDOMK5tKaan05gWkxwCxWmyINyC29Yn1gmMJPwvOKmNZz5lGresxd
-	 JbWsCWhbg772ZIRe3EP0VHmUNH2gh+8mmYAjrySHLuV4WD/UXfZbb092gr5yg9u8ben7/
-	 4taHGdiTEW6QTTX8M0A0j5ddS8z7eiHZMyiOayDlvj+Hw7Gn5WHwpkKuJCo0PkiAB7A==
+	t=1796625839;
+	b=lG3/qz2DPImWi9FYeLHus2l9rLmOAMbJu3lPJLMe//6DGT+go8U+fMBXK/KB3YpkgspU
+	 d4JzjuNQ3yCwg30YjaL0Xpi1egepNv9M88LPFFjFM5IMFu8xETtK2vxlrxpIof55HlN7c
+	 AbjHlec7nBDEODAyHmL228HNo7vVo3L27+OVr849/Vx1TtYHBJ2K5SA/ifNCsr3YSC/Ot
+	 kLJ4r0afpqQXLky/00vfEvGmdcuXQWSccJ6ztg8a33saNb4dSaQp+OnI6Dqn94dpeIc9+
+	 WnzuLkcAsA9V87MBFgf0Mzbq1Rn3Bz1otZOCb4tTPNINm4bdjz7dL/R/jcnBUVQs1og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796623758;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=isjCclbyVLrgPV2SukhN4Oq+io/R63wuyJjZt0Ofo0E=;
-	b=P8lB4JnOxytt6Hzlf4gAlh4zGiBgCyRYRd54OhUtxTHNpGiXtXAvR8c9NghzWqdQZaXE
-	 R/zCGZyEulVYPE8s8XAHxmx/8Cw4Hs29Vy7OyB48i1Yw2+XHYw4KucSAVKc2m7s5iOYUZ
-	 vbPP8wGpyfURP1qrfux/Mt+aA5R7FdzLLdvKpSqNfDUfd+sw+uA3m15LfhGAjiOrJ9bRE
-	 gqd7RILhIwNvHZjXRYiQpqU/KrrcFdxcYjkUZUx1xWBBMfDQvywiHgLu4SI0Y1bmkn7ti
-	 vwC7903zUaTiBIZbkdzRohaYygP88NmJ6y5e5pUDI0bdGTBL8wlwgo+nMGPcMetNPgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796625839;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TVc/vko3SvhUSEx6KeVclZjY4NiPxN/utpYT25FfE28=;
+	b=qvhe0Ewc4i57nvnmWd+vwAN2IEk1LQny44wTknEtlGb74MsqOt4p15HBKVetsRO7MSy2
+	 V871jWNKrIEngTynwzJjfZJphPQOVuRQ9J7KLG8OcEqL5q6n1uZi2GLE1FLKqY6xHvV/k
+	 iiMblx9QgcS8Nf1nxxk4yPStfPWSKxjWgbpN5Pe0Z/r/Rvpj5zSMSPUccW0ci1Nu4fkVa
+	 uw1Dtk6BMK6C57mVHh1+5pRFiRn1zaQYDjBvnLuxriPGBn3H1/olB3yiV7FKb4ZvztXXj
+	 EwnArevkybxGH+bYF3cutO1vGcSCXaHzB6AULeFDGV2va3bWPwXMbjQIbVUbA6N+uqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OWIz+8hb;
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3fZP9xu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DA54606A337;
-	Mon,  7 Dec 2026 06:09:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DA54606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 19B93606A31D;
+	Mon,  7 Dec 2026 06:43:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OWIz+8hb
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796623748; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=isjCclbyVLrgPV2SukhN4Oq+io/R63wuyJjZt0Ofo0E=;
-	b=OWIz+8hbDXLlP4k80UzNVe0LU7HMfV1Opk1g5j+RCsPA+R3WXbEbkqcfIEoByMKfwGZFpFpjFsXI/m2WbYVYbWMHTC0qc4VQetCP2wFALSPHam7pACFMoTK2KR4z7RMU5ELKvzsqp7vguZ2u9u7+V3qJTG+5UkDQINZnCaAYnUA=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R921e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=weichen.chen@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XGOCzJr_1796623747;
-Received: from localhost.localdomain(mailfrom:weichen.chen@linux.alibaba.com fp:SMTPD_---0XGOCzJr_1796623747 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 14:09:08 +0800
-From: Weichen Chen <weichen.chen@linux.alibaba.com>
-To: kvm@vger.kernel.org,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>
-Cc: Weichen Chen <weichen.chen@linux.alibaba.com>,
-	Shuah Khan <shuah@kernel.org>,
-	x86@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	srutherford@google.com
-Subject: [PATCH v3 2/2] KVM: selftests: Cover descriptor table accesses to MMIO
-Date: Mon,  7 Dec 2026 14:08:51 +0800
-Message-ID: <20261207060851.53832-3-weichen.chen@linux.alibaba.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261207060851.53832-1-weichen.chen@linux.alibaba.com>
-References: <20261207060851.53832-1-weichen.chen@linux.alibaba.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3fZP9xu
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 014ED1F00936;
+	Mon,  7 Dec 2026 06:43:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796625838;
+	bh=TVc/vko3SvhUSEx6KeVclZjY4NiPxN/utpYT25FfE28=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Q3fZP9xub1KcONYQnv1ttGD27I5rxONcqTpOzDnOZNiia5L/TO7ISZxXFWCRUSmom
+	 1bYwWH7o/EoJsqnLyKVkRtPTTc42wwy1ZY6tFlxb0ha1+Rfmzgxa/Tx4loHAsAyKRl
+	 5JiIfdZVGvjcD8efAbkKRMOPRVaZz6MqSP8Kc9blghzPNjN8XlEhlwXFFM00u2qUKT
+	 V1NdSGC7uE0qvR0zONt/JkAV+cme9UozgYA3lbn3U3h2dsvE6ymYOSsSOKEbvA8aD8
+	 lZZECdwKyTFbCB7YdcDYQ0FcmOoJIcPEeyba2WcW1BU97xYKlvd0lQ3xs6UXowLMai
+	 f2Tjg0zEjtXsg==
+Date: Mon, 7 Dec 2026 08:43:54 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v11 00/29] runfd: Staged namespace execution
+Message-ID: <axZVqmI4W_TRE9_j@kernel.org>
+References: <20261207044042.3902629-1-jarkko@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -67,246 +116,36 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 
-Exercise LIDT, SIDT, LGDT, and SGDT on an operand mapped by guest page
-tables to a GPA without a memslot, and repeat with the LIDT base split
-between RAM and MMIO.
+On Mon, Dec 07, 2026 at 06:40:13AM +0200, Jarkko Sakkinen wrote:
+> RESOURCES
+> =========
+> 
+> [1] https://lwn.net/Articles/780364/
+> [2] https://github.com/jarkkojs/systemd/tree/main
+> [3] https://github.com/jarkkojs/bubblewrap/tree/main
+> [4] https://github.com/jarkkojs/podman/tree/main
+> [5] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/ucells.git/
+> [6] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/
+> [7] https://lore.kernel.org/all/20190217001152.GR2217@ZenIV.linux.org.uk/
+> [8] https://lore.kernel.org/all/20190217001440.GS2217@ZenIV.linux.org.uk/
+> [9] https://lore.kernel.org/all/20261105-b4-cells-v3-0-bc9095937a84@toxicpanda.com/
+> [10] https://lore.kernel.org/all/axYge9SX8wyIr1Bn@kernel.org/
 
-Load aliases of the original tables in opposite canonical halves so
-that both the base and limit are checked, including the last two bytes
-of a ten-byte store.  Verify MMIO direction, range, and non-overlapping
-byte coverage without requiring a specific fragmentation pattern.
+Bubblewrap, Podman, and SystemD are a bit too correlated targets to
+derive any conclusions. Getting any of them right gets two other in the
+ballpark right.
 
-In 32-bit compatibility mode, place only the limit field within the DS
-limit and verify that LIDT raises #GP(0) at the instruction before
-issuing any userspace MMIO, both natively and via forced emulation.
+Next, I will patch Chromium's sandbox [1] and try to get that working
+inside a Debian VM. Getting Chromium right gets most of the Linux
+desktops right; at least in the ballpark.
 
-Signed-off-by: Weichen Chen <weichen.chen@linux.alibaba.com>
----
- .../selftests/kvm/set_memory_region_test.c    | 195 ++++++++++++++++++
- 1 file changed, 195 insertions(+)
+If the Chromium trial is successful (to be seen), the combined evidence
+will have full end-to-end operating system coverage.
 
-diff --git a/tools/testing/selftests/kvm/set_memory_region_test.c b/tools/testing/selftests/kvm/set_memory_region_test.c
-index 048522f986e0..43c93b4ac38b 100644
---- a/tools/testing/selftests/kvm/set_memory_region_test.c
-+++ b/tools/testing/selftests/kvm/set_memory_region_test.c
-@@ -8,6 +8,7 @@
- #include <stdlib.h>
- #include <string.h>
- #include <sys/ioctl.h>
-+#include <unistd.h>
- 
- #include <linux/compiler.h>
- 
-@@ -618,6 +619,195 @@ static void test_mmio_during_vectoring(void)
- 
- 	kvm_vm_free(vm);
- }
-+
-+enum mmio_desc_op {
-+	MMIO_DESC_LIDT,
-+	MMIO_DESC_SIDT,
-+	MMIO_DESC_LGDT,
-+	MMIO_DESC_SGDT,
-+	MMIO_DESC_NR,
-+};
-+
-+#define MMIO_DESC_STRIDE	0x10
-+#define MMIO_DESC_PTR(base, op)	((struct desc_ptr *)((base) + (op) * MMIO_DESC_STRIDE))
-+#define IDT_ALIAS_GVA		0xffff812345678000ULL
-+#define GDT_ALIAS_GVA		0x123456000ULL
-+
-+static void guest_code_descriptor_table_mmio(gva_t base)
-+{
-+	set_idt(MMIO_DESC_PTR(base, MMIO_DESC_LIDT));
-+	asm volatile("sidt %0" : "=m" (*MMIO_DESC_PTR(base, MMIO_DESC_SIDT)));
-+	asm volatile("lgdt %0" :: "m" (*MMIO_DESC_PTR(base, MMIO_DESC_LGDT)));
-+	asm volatile("sgdt %0" : "=m" (*MMIO_DESC_PTR(base, MMIO_DESC_SGDT)));
-+	GUEST_DONE();
-+}
-+
-+static void test_descriptor_table_mmio(bool cross_page)
-+{
-+	/* Split the LIDT base field itself, after its first four bytes. */
-+	const unsigned int ram_bytes = cross_page ? 2 + 4 : 0;
-+	const gva_t base = MEM_REGION_GPA - ram_bytes;
-+	const u16 full_coverage = (1U << sizeof(struct desc_ptr)) - 1;
-+	struct desc_ptr expected[MMIO_DESC_NR] = {};
-+	struct desc_ptr actual[MMIO_DESC_NR] = {};
-+	u16 coverage[MMIO_DESC_NR] = {};
-+	unsigned int exits = 0;
-+	struct kvm_sregs sregs;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_run *run;
-+	struct kvm_vm *vm;
-+	int i;
-+
-+	pr_info("Testing descriptor table accesses to MMIO%s\n",
-+		cross_page ? " with a cross-page LIDT operand" : "");
-+
-+	vm = vm_create_with_one_vcpu(&vcpu, guest_code_descriptor_table_mmio);
-+	virt_map(vm, MEM_REGION_GPA, MEM_REGION_GPA, 1);
-+	vcpu_args_set(vcpu, 1, base);
-+	run = vcpu->run;
-+
-+	vcpu_sregs_get(vcpu, &sregs);
-+	/* Give the two 10-byte stores different values in their final two bytes. */
-+	expected[MMIO_DESC_LIDT].address = IDT_ALIAS_GVA;
-+	expected[MMIO_DESC_LIDT].size = sregs.idt.limit + 0x100;
-+	expected[MMIO_DESC_SIDT] = expected[MMIO_DESC_LIDT];
-+	expected[MMIO_DESC_LGDT].address = GDT_ALIAS_GVA;
-+	expected[MMIO_DESC_LGDT].size = sregs.gdt.limit + 0x100;
-+	expected[MMIO_DESC_SGDT] = expected[MMIO_DESC_LGDT];
-+	virt_map(vm, expected[MMIO_DESC_LIDT].address,
-+		 addr_gva2gpa(vm, sregs.idt.base), 1);
-+	virt_map(vm, expected[MMIO_DESC_LGDT].address,
-+		 addr_gva2gpa(vm, sregs.gdt.base), 1);
-+
-+	if (cross_page) {
-+		gva_t ram = vm_alloc_page(vm);
-+
-+		virt_map(vm, MEM_REGION_GPA - vm->page_size,
-+			 addr_gva2gpa(vm, ram), 1);
-+		memcpy(addr_gva2hva(vm, base), &expected[MMIO_DESC_LIDT], ram_bytes);
-+	}
-+
-+	alarm(10);
-+	while (1) {
-+		struct ucall uc;
-+		unsigned int op, len;
-+		u64 offset, cmd;
-+		u16 mask;
-+
-+		vcpu_run(vcpu);
-+		if (run->exit_reason == KVM_EXIT_IO) {
-+			cmd = get_ucall(vcpu, &uc);
-+			if (cmd == UCALL_ABORT)
-+				REPORT_GUEST_ASSERT(uc);
-+			TEST_ASSERT(cmd == UCALL_DONE, "Unexpected ucall = %llu",
-+				    (unsigned long long)cmd);
-+			break;
-+		}
-+
-+		TEST_ASSERT(run->exit_reason == KVM_EXIT_MMIO,
-+			    "Unexpected exit reason = %u", run->exit_reason);
-+		TEST_ASSERT(++exits <= 64, "Excessive MMIO exits");
-+		len = run->mmio.len;
-+		TEST_ASSERT(len && len <= 8, "Unexpected MMIO length = %u", len);
-+		TEST_ASSERT(run->mmio.phys_addr >= MEM_REGION_GPA &&
-+			    run->mmio.phys_addr < base + MMIO_DESC_NR * MMIO_DESC_STRIDE,
-+			    "Unexpected MMIO GPA = 0x%llx", run->mmio.phys_addr);
-+
-+		offset = run->mmio.phys_addr - base;
-+		op = offset / MMIO_DESC_STRIDE;
-+		offset %= MMIO_DESC_STRIDE;
-+		TEST_ASSERT(offset + len <= sizeof(struct desc_ptr),
-+			    "Out-of-bounds MMIO at op %u offset %llu len %u",
-+			    op, (unsigned long long)offset, len);
-+		TEST_ASSERT(run->mmio.is_write == (op & 1),
-+			    "Unexpected MMIO direction for op %u", op);
-+
-+		mask = ((1U << len) - 1) << offset;
-+		TEST_ASSERT(!(coverage[op] & mask),
-+			    "Overlapping MMIO fragment for op %u at offset %llu",
-+			    op, (unsigned long long)offset);
-+		coverage[op] |= mask;
-+		if (run->mmio.is_write)
-+			memcpy((u8 *)&actual[op] + offset, run->mmio.data, len);
-+		else
-+			memcpy(run->mmio.data, (u8 *)&expected[op] + offset, len);
-+	}
-+	alarm(0);
-+
-+	for (i = 0; i < MMIO_DESC_NR; i++) {
-+		u16 expected_coverage = full_coverage;
-+
-+		if (i == MMIO_DESC_LIDT)
-+			expected_coverage &= ~((1U << ram_bytes) - 1);
-+		TEST_ASSERT(coverage[i] == expected_coverage,
-+			    "MMIO coverage for op %d = 0x%x, expected 0x%x",
-+			    i, coverage[i], expected_coverage);
-+		if (i & 1)
-+			TEST_ASSERT(!memcmp(&actual[i], &expected[i], sizeof(expected[i])),
-+				    "Descriptor data mismatch for op %d", i);
-+	}
-+
-+	vcpu_sregs_get(vcpu, &sregs);
-+	TEST_ASSERT(sregs.idt.base == expected[MMIO_DESC_LIDT].address &&
-+		    sregs.idt.limit == expected[MMIO_DESC_LIDT].size,
-+		    "IDTR does not match the LIDT operand");
-+	TEST_ASSERT(sregs.gdt.base == expected[MMIO_DESC_LGDT].address &&
-+		    sregs.gdt.limit == expected[MMIO_DESC_LGDT].size,
-+		    "GDTR does not match the LGDT operand");
-+
-+	kvm_vm_free(vm);
-+}
-+
-+static __naked void guest_lidt32(bool fep)
-+{
-+	/* EDI selects FEP, EAX carries the expected fault IP into the handler. */
-+	asm(".code32\n\t"
-+	    "mov $1f, %eax\n\t"
-+	    "test %edi, %edi\n\t"
-+	    "jz 1f\n\t"
-+	    KVM_FEP
-+	    "1: lidtl 0\n\t"
-+	    "ud2\n\t"
-+	    ".code64");
-+}
-+
-+static void guest_lidt32_gp_handler(struct ex_regs *regs)
-+{
-+	GUEST_ASSERT_EQ(regs->rip, regs->rax);
-+	GUEST_ASSERT_EQ(regs->error_code, 0);
-+	GUEST_DONE();
-+}
-+
-+static void test_descriptor_table_limit(bool fep)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_sregs sregs;
-+	struct kvm_vm *vm;
-+	struct ucall uc;
-+	u64 cmd;
-+
-+	pr_info("Testing LIDT segment limit%s\n", fep ? " with forced emulation" : "");
-+	vm = vm_create_with_one_vcpu(&vcpu, guest_lidt32);
-+	vcpu_args_set(vcpu, 1, (u64)fep);
-+	vm_install_exception_handler(vm, GP_VECTOR, guest_lidt32_gp_handler);
-+	virt_map(vm, MEM_REGION_GPA, MEM_REGION_GPA, 1);
-+	vcpu_sregs_get(vcpu, &sregs);
-+	sregs.cs.l = 0;
-+	sregs.cs.db = 1;
-+	/* Only the first two bytes of the six-byte operand fit in DS. */
-+	sregs.ds.base = MEM_REGION_GPA;
-+	sregs.ds.g = 0;
-+	sregs.ds.limit = 1;
-+	vcpu_sregs_set(vcpu, &sregs);
-+
-+	vcpu_run(vcpu);
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
-+	cmd = get_ucall(vcpu, &uc);
-+	if (cmd == UCALL_ABORT)
-+		REPORT_GUEST_ASSERT(uc);
-+	TEST_ASSERT_EQ(cmd, UCALL_DONE);
-+	kvm_vm_free(vm);
-+}
- #endif
- 
- int main(int argc, char *argv[])
-@@ -634,6 +824,11 @@ int main(int argc, char *argv[])
- 	 */
- 	test_zero_memory_regions();
- 	test_mmio_during_vectoring();
-+	test_descriptor_table_mmio(false);
-+	test_descriptor_table_mmio(true);
-+	test_descriptor_table_limit(false);
-+	if (is_forced_emulation_enabled)
-+		test_descriptor_table_limit(true);
- #endif
- 
- 	test_invalid_memory_region_flags();
--- 
-2.53.0
+[1] https://chromium.googlesource.com/chromium/src.git/+/master/sandbox/linux/
 
+Br, Jarkko
