@@ -1,63 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685343;
-	b=NT8gPV3uNx+uRCNmDzjKzCENcvMBQloNkXQLRXKee6+B0/7Akqwrvi7OtNGmILE2PEQd
-	 nlaZhdsWOe+KYRH4DDabAodozUhXDAGXSZyY9cOFkyaTPkfwhBgWOg/p+EETyD1/dgVfx
-	 lnRAyXGxRM8nXT5/gFB4jCFFruUb3dAuK+YTsBT6mcvnxTHAHUlae8j2l9vfZDRV+RfXN
-	 JI2UiHeWXOWNCJdxGteNtKAd5OiSZBmzkjgrsmbDgVDPGN+YmdtEUwSSjtx81kpA61/Bb
-	 jOYT/uIhwhY3B+P0Xuo64W6yyR0558qYWmcMlL3/GJLfxN1LDL0C7KWt+oYCVgPwSYQ==
+	t=1796686209;
+	b=0dwxyQZSv1ic340DtoWj+byjy2gPox/MCfMQKjPBBJ4k4cjLnS3iUMSLNjZ3X2apqTW0
+	 z8rT36LP0E9oi58zdQMulXBbvLhgUHceNrWzspC3YEiRV7NJhrswHh3ti5v2+6Jemv82m
+	 w2esGBNkPILn5myK0DrLYW/y1DdwRIxkWyRjjq+75emRW1FWnKehbEuPCvISe+aEalml5
+	 uuQTESDJzfb1tL5RT+fIjD+HAszkCaJZ9k3JhWFjiLlQ/2swk6CqaKKFJ8dWzwLFKeYQ9
+	 uMWv6SzPfiSsfQLVUrPc8VJFlvAFvcKfoJrsfOLfBmxa9fWm5keZgqw4J2UU8PnrYmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685343;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=NoeeyWYZ2O3bl9N5QMuv3aSyr/W7xZ/BAFLB2QcyWi8=;
-	b=Ol28PtPHt/PwnNfsyTll1Jc/LgHd6EYqwe1Rxn3NG2ErQxx+qiEQWntcglvmJOq///5L
-	 7oXvXI9butoNibmA0lhuIxKmqtl4pEfVptad1wuuB4ybXmYnOLauYl44CnW80jMz2jw/5
-	 +o2E/ANR8DwsJxyQXni+zO0HOnVWjTwEv2m5OmywLnl3n8ngrHYeOPamzK8lj2vrfaBBy
-	 LIYXyaLouZEgKncNULJHfhOrjYz7OnGpfjQOXpekmdzJ9xro2/HhtfY4gMM54tiBpWJUo
-	 hWrgCrVJF/l76ftInyXOzw8hBHq1aUDzylgkDB7dyFnNmuQBHKACA2vW4b/AhuZW8Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686209;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=diwZKsYLI7QGMMXRtv+J5ECKeXMCu4PpMnw0Utm2whY=;
+	b=FffScsOIbpYXlVcapP7Fre/jVPuQnl3v8EQFhIRkS4ldpNURASlb1hSNWeIcVXOZ47KD
+	 PtSYNAMVyqM1cvwQe1Ie9JWbBdmaydQovs3GEZ3a1KdhJjq0ArrTuNZaJXLRBq09i4/yX
+	 xjAnhXgvqku89dBExn5gaJkL8Its3xqOtzIrw8IyhTSgqjpehdEKOIPoZgF3jaGgpqhuS
+	 G+YK1+pDWImXiMzclP8JCChQuTSzRRHXt+tJBzwhFGXM+CVbl48pyCHNzAxi14kO/xAB1
+	 MAA3idm+dvE4lxhJ6ZpfSg2FaHEzlJ4xlaERkr/LmLFpTTTcXPtVFOexQG2jtS7koRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m0OkK3Ys;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nL8nzvDR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33578606A31D;
-	Mon,  7 Dec 2026 23:15:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650AA606A330;
+	Mon,  7 Dec 2026 23:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m0OkK3Ys
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D59211F00936;
-	Mon,  7 Dec 2026 23:15:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nL8nzvDR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261FF1F00936;
+	Mon,  7 Dec 2026 23:30:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685342;
-	bh=NoeeyWYZ2O3bl9N5QMuv3aSyr/W7xZ/BAFLB2QcyWi8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=m0OkK3YsLe8To0m9902MBA5e9Q64gms0UIZMOisIT/Hmx49AKMJRD38gJoYojOLKD
-	 D+/7lgjbNFZG32aDfXWj5tToxRhnRNixQs0ZJlJ+IOkMOUM0ADbpsUpGx0tUjS8twI
-	 uTU6v+8KKPAwMLWxg6HCF1My/IvTn33sks4zb9u+bNN+L1zAhz7q6Hgz4D6+/rAfZS
-	 ZBICwVdkkXJAYpqUE9VnWJJA8EaqdZEdZdoUye6w3xW8Qw3dp/6Z7PjO8sJUUhOprD
-	 aw2FALQhsoabjIsWnlYjhcqUkF/dBKxVgpTqjM8REZ37QnC4XytcMdcgmkgr/IqOW2
-	 VjhG0MZEbO6HA==
-Subject:
- Re: [PATCH v2 1/2] netconsole: give the console of each target a unique name
-From: netdev-bot+sashiko@kernel.org
-To: chris@chrisdown.name
-Cc: leitao@debian.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- skhan@linuxfoundation.org, gustavold@gmail.com,
- linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, pmladek@suse.com, john.ogness@linutronix.de,
- printk@lists.linux.dev, kernel-team@meta.com, andriy.shevchenko@intel.com,
- sashiko-bot@kernel.org
-Date: Mon, 07 Dec 2026 23:15:41 +0000
-Message-ID: <179668534141.3148.14317893941174293446@kernel.org>
-In-Reply-To: <01b287b3d295e2589cd47fb59c814fa3dd870866.1796594604.git.chris@chrisdown.name>
-References: <01b287b3d295e2589cd47fb59c814fa3dd870866.1796594604.git.chris@chrisdown.name>
-X-sashiko-severity: Medium
+	s=k20260515; t=1796686209;
+	bh=diwZKsYLI7QGMMXRtv+J5ECKeXMCu4PpMnw0Utm2whY=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=nL8nzvDRacIqIjq7jxvHysDdFjQ8VxHaofHTWJ7eSH0vbT4MO16mH0+cImSMEailQ
+	 WRpjmZWnwlCgrB8KVTqiaMEnrxPAvnt/zMxdH+z9kvl6lj5sn0WdKXGBzKFqKyBWQ6
+	 6SYAWoZxie3oYwhXT5pFyQtNiigUxNBWCIqRYcbrLgaobepQ8O6Mu5oGCl/Xwnrk2w
+	 Jp0j6eXAoaYe6fQ1fA+5KDdPVYX0Z8nZkz/1wdxs+UmbTm5tfH0Iq9zHz4waQqqBLp
+	 84IGUtPLd37WZafEqocX2VKhu+GNSFed7DjmJiBGNsVHsmCEZ5mFOGyHfkY305PFnl
+	 bC/ewJQJvBnOw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA3E3800455;
+	Mon,  7 Dec 2026 23:30:09 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -67,96 +53,67 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v7 0/9] psp,
+ tls: don't send offloaded contents in cleartext
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179668620791.338576.11891146013429988185.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 23:30:07 +0000
+References: <20261124010601.3995693-1-toddfreed@meta.com>
+In-Reply-To: <20261124010601.3995693-1-toddfreed@meta.com>
+To: Todd Bert Freed <toddfreed@meta.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch,
+ bjorn@kernel.org, borisp@nvidia.com, cratiu@nvidia.com,
+ daniel.zahka@gmail.com, dsahern@kernel.org, dtatulea@nvidia.com,
+ edumazet@kernel.org, idosch@nvidia.com, kuba@kernel.org,
+ john.fastabend@gmail.com, leon@kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
+ mbloch@nvidia.com, pabeni@redhat.com, raeds@nvidia.com,
+ rrameshbabu@nvidia.com, sd@queasysnail.net, saeedm@nvidia.com,
+ shuah@kernel.org, horms@kernel.org, tariqt@nvidia.com, weiwan@google.com,
+ willemdebruijn.kernel@gmail.com
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hello:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+This series was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On Mon, 23 Nov 2026 17:05:52 -0800 you wrote:
+> While working on adding support for socket-less PSP associations, I
+> noticed the case of IPv6 extension headers was not being handled
+> properly for PSP packets. It will be relevant with that series, because
+> it adds UDP support, for which the inner packet needs to be inspected
+> to set the PSP nexthdr.
+> 
+> That led me to various other ways the encryption offload path could
+> transmit packets unencrypted.
+> 
+> [...]
 
-- [Medium] netconsole: target_list_lock held across O(N) scan in
-  make_netconsole_target()
+Here is the summary with links:
+  - [net,v7,1/9] net/mlx5e: ring the tx doorbell when an accel offload drops a packet
+    https://git.kernel.org/netdev/net/c/bfc41dd2f61c
+  - [net,v7,2/9] psp: don't encapsulate ipv6 packets with extension headers
+    https://git.kernel.org/netdev/net/c/ad1ce01d218a
+  - [net,v7,3/9] net: don't fragment decrypted skbs
+    https://git.kernel.org/netdev/net/c/7a4b2f431908
+  - [net,v7,4/9] ipv4: icmp: don't quote decrypted payload in icmp errors
+    https://git.kernel.org/netdev/net/c/098c4ae912cd
+  - [net,v7,5/9] ipv6: icmpv6: don't quote decrypted payload in icmpv6 errors
+    https://git.kernel.org/netdev/net/c/b9fe7a5d3164
+  - [net,v7,6/9] ipv6: don't send redirects for decrypted skbs
+    https://git.kernel.org/netdev/net/c/2cca0ee2bc1f
+  - [net,v7,7/9] selftests: drv-net: psp: test ipv6 tcp socket with extension headers
+    https://git.kernel.org/netdev/net/c/4eafd2d7241b
+  - [net,v7,8/9] selftests: drv-net: psp: test that ipv4 psp packets aren't fragmented
+    https://git.kernel.org/netdev/net/c/63cf85c4aa0b
+  - [net,v7,9/9] net/mlx5e: psp: tso: replace only the length in checksum seed
+    https://git.kernel.org/netdev/net/c/2e45e2a99a7e
 
---
-
-> diff --git a/drivers/net/netconsole.c b/drivers/net/netconsole.c
-> --- a/drivers/net/netconsole.c
-> +++ b/drivers/net/netconsole.c
-> @@ -1877,16 +1919,35 @@ static struct config_group *make_netconsole_target(struct config_group *group,
->  	if (!nt)
->  		return ERR_PTR(-ENOMEM);
->  
-> +	in_use = bitmap_zalloc(MAX_CONSOLE_INDEXES, GFP_KERNEL);
-> +	if (!in_use) {
-> +		kfree(nt);
-> +		return ERR_PTR(-ENOMEM);
-> +	}
-> +
->  	/* Initialize the config_group member */
->  	init_target_config_group(nt, name);
-> -	/* The index stays 0, printk shows the console as netcons_<name>0 */
->  	snprintf(nt->console.name, sizeof(nt->console.name), "netcons_%s",
->  		 name);
->  
->  	/* Adding, but it is disabled */
-> +	dynamic_netconsole_mutex_lock();
-> +	mutex_lock(&target_cleanup_list_lock);
->  	spin_lock_irqsave(&target_list_lock, flags);
-> -	list_add(&nt->list, &target_list);
-> +	index = netconsole_free_console_index(nt->console.name, in_use);
-> +	if (index >= 0) {
-> +		nt->console.index = index;
-> +		list_add(&nt->list, &target_list);
-> +	}
->  	spin_unlock_irqrestore(&target_list_lock, flags);
-> +	mutex_unlock(&target_cleanup_list_lock);
-> +	dynamic_netconsole_mutex_unlock();
-> +	bitmap_free(in_use);
-> +
-> +	if (index < 0) {
-> +		config_group_put(&nt->group);
-> +		return ERR_PTR(index);
-> +	}
->  
->  	return &nt->group;
->  }
-
-[Severity: Medium]
-This keeps target_list_lock held, with interrupts off, for the whole
-walk of target_list and target_cleanup_list in
-console_indexes_in_use(). It also covers the find_first_zero_bit()
-over the 4 KB in_use bitmap. Before this patch the lock only covered
-the list_add().
-
-target_list_lock is also what netconsole_device_lock() takes, so it is
-the nbcon device_lock that nbcon_emit_one() grabs for every threaded
-write. With many targets, every mkdir in configfs now does two things:
-
- - It keeps IRQs off for an O(N) strcmp() walk over large
-   netconsole_target structs.
- - It stalls every netconsole printer thread for that long.
-
-Creating N targets also becomes O(N^2). The commit message tests up to
-32768 targets sharing a name, so this is not only theoretical.
-
-As far as I can tell, every place that adds to or removes from either
-list also holds dynamic_netconsole_mutex or target_cleanup_list_lock.
-console.name and console.index don't change once a target is on a
-list. If that is right, could netconsole_free_console_index() run
-under just the two mutexes, with target_list_lock taken only around
-the list_add()? The lockdep_assert_held(&target_list_lock) and the
-comment above the function would need to change to match. Or is there
-a writer I'm missing that only holds target_list_lock?
-
-Separately, a name shorter than seven characters gives an untruncated
-console name that no other target can share, so the index is always 0.
-Is it worth skipping the bitmap_zalloc(), the two mutexes and the scan
-in that case?
-
+You are awesome, thank you!
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796594604.git.chris%40chrisdown.name
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
