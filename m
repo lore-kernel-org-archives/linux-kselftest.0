@@ -1,79 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653742;
-	b=mpUu/cYxt2Xp+Z0mpDOCKghKrn1sQaIetTpdF8FuiqoIto4jjuLGcDjULJiq6ozG7JZv
-	 y4+Mvb1FjDw72i5XYmpo3c0x1DmFdhioDjv5A0ZREcrk75avJGJZ1RtQ/skxlkXe9Qx3z
-	 TX9g1qqB58lTodY/DsCiDqKiXfRH1LjHsbP7B6HkmieIz7TgDscAUxZuAU3a12cvtxav/
-	 pv9asHHAV6nUXENJX8YdxjNH4ieAuHv6ouWlQbkC0/1i7yCrGTOyQj9uF5H3ZiZo0XZak
-	 3sr4OSdke7hiYO7NH9EXXfA7WjbzawJqMpJmXOYiyYZEpeU5GS5HR6CXHebDbC6iEwQ==
+	t=1796653750;
+	b=TAnu+JsVnqeO/aZLvAcjgj+Din9xPK6FdgIxACgfwmhwQJeT49j1X1A/fFSd8I2yzyMe
+	 xk6mB+jfXsRXMK+ghnbE6opaDXRWUgM0AXay6g7PRXfTS/3pOtlrzFOvNmuEc+IzdOwP7
+	 j044KqxHTtGy5YEndcnb2JECLSWPfjtisuFcgOdCWq7OvfiP4aTMYDZ1+5BkaVyU6ETX0
+	 oGV/dzOde+ddCAigAj1Um+qh+a7C2fbgk/8a3u+yk9+RVH9BFDp/6fDfsyXass9e4hbGH
+	 M2t9+/Y9kcakFv4jw7wNCiqPW0MAA4x+Rph0NHrvgOo6HSCUQTZfkX1JjzJGKc16FsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653742;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=kkVDRxg6qOGUqxiR1yFHYHfMsTyFr19Jgj/+ZuC65oc=;
-	b=Fk9JQ7xJTv0WHBdzcRfjwic1OBT9HeK5quRhAK84jPH/q3SII9sxQR0oeX4F+g3KOB57
-	 iadYYAyVe0BhTxeDX3/Vu7E2S1XL463RxExJuIBGTNa8y9nG0cKAFxkbNrEW6qMe+eNgs
-	 HzxMDl7uXHRHrnSiaFRPyWnCFaFInTWAjQVdhSlT5Dsd/FWHo7dfRzA5z8gzBf/U0UdwD
-	 YaM80DCvhV8yRUVM5yk/kHIDPTN+ff4/lQnJEbGwqYabys/zmbVy4qraDefqI9uc4z34L
-	 oWc12J2IgwgHKkFskIyjPlNwO4HLETZ+F+NozOzrxF6EwoP85rTQPTsv2Z1b3TGIMFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653750;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=o3nd8AGoGCU3YEg8XuSa7zzeQonzSkBa30P9tEaLmJ0=;
+	b=BF2GSjLzMuwPFkqGL4j2RW80xL1+zK/7Z0kypvBhd5nCSE4ZjTybmaUy2v/RTPZ/ZG88
+	 W6+VstX/u3Hot5hWhMNagoA2z2whxg9abkVDM9v6pmbQh4Ti/3ptDA5OW4gVJhq7V2nHY
+	 DGOkO2O54x3YwVMI5ITYUsX8/1ANwZdsEPlRra8uCbmOC0TtvCXJfJ6Qs34AtqC+MVEU0
+	 Iaaf4m1dZz7WKMKvAWzQeWq8bdClTNUBubm+TbG3nvdyh8EnVQAQmUiELZZ2o07AUsG4b
+	 FKcXGUfZ6gl4hvth6oy5J6IqI1HUQhJnt0Axr10EFk0esKtTfnyDL2MIKnT2cFzYDFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDb53DkP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C09E606A31D;
-	Mon,  7 Dec 2026 14:29:02 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=k3oGS23J;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D48C1606A321;
+	Mon,  7 Dec 2026 14:29:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D48C1606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDb53DkP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58C461F00A13;
-	Mon,  7 Dec 2026 14:29:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796653742;
-	bh=kkVDRxg6qOGUqxiR1yFHYHfMsTyFr19Jgj/+ZuC65oc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=EDb53DkPGdOifSi2Xb5R2y4rG0NeZCBNQzaASqdrc6Wb1U/7x6pH81+hmoyFZK00x
-	 oyOr5Lv/x/fduqlbslqNhBHWibEOPoQi+C810BzXemgfoX7S7sMfpmpTW+jO807ILo
-	 D1RN0r7+j/6Gnk+imlUS9i9GkHdvtGYpzvnZJSlPom0ZT8K6Ov2hA2UpPaVGOLjeFN
-	 xdiI0gqyeJeFxIDvP6rjh5UO3N92CLG+CnQT+DKx2mBEJBTrNcHQxZ8QH4T4OBisrB
-	 8PXmKl9SXT5c3HM6tN/Bu/bpLE0jdSZOB7BPLJdD4XXN5Fm5RNKgpWM6JX0OvGmO1Z
-	 qjCZhssItpwQw==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Magnus Karlsson <magnus.karlsson@gmail.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Alexei
- Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
- <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, Eduard
- Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
- <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
- Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
- <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
- <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
- <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman
- <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
- <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
- <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei
- <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>,
- linux-kernel@vger.kernel.org, kernel-team@meta.com, "Mike Marciniszyn
- (Meta)" <mike.marciniszyn@gmail.com>, linux-rdma@vger.kernel.org,
- linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next v2 06/15] xsk: Deliver packets and return
- chunks explicitly
-In-Reply-To: <CAJ8uoz3V+yzr9yGPmMc_g2zABnWzoRsb0bk2L-_b0n0Z41+8XQ@mail.gmail.com>
-References: <20261204162723.755897-1-bjorn@kernel.org>
- <20261204162723.755897-7-bjorn@kernel.org>
- <CAJ8uoz3V+yzr9yGPmMc_g2zABnWzoRsb0bk2L-_b0n0Z41+8XQ@mail.gmail.com>
-Date: Mon, 07 Dec 2026 15:28:58 +0100
-Message-ID: <878q21xiz9.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=k3oGS23J
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EF2751476;
+	Mon,  7 Dec 2026 06:29:05 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id B4F183F7B4;
+	Mon,  7 Dec 2026 06:29:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796653748; bh=YEQ/I4a01q0X3Ad+CqrbAOTf7CS2h2dlO+up+vHZ4vw=;
+	h=From:To:Cc:Subject:Date:From;
+	b=k3oGS23JS7b6ADEhutbPJoJtS4jqmDlzgW7h5k788xSzl9NeB6q9yMrT+vYKXrd/A
+	 Wl3q0lE/Hqgd7gzNaVQiZQXVsNBH9e9SxQDWZu88/4donFldoPAVzgCMRm5a+22AvA
+	 jvpCjrjPHVMcv99dVZcv7CiE9Fkwkap/F4LqVqnM=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Dan Carpenter <dan@pereq.eu>,
+	Yao Yuan <yaoyuan@linux.alibaba.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v4 0/3] KVM: arm64: Initialise vCPU state before vcpu_load() in pre-fault and set-events
+Date: Mon,  7 Dec 2026 14:28:48 +0000
+Message-Id: <20261207142851.3709151-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,96 +80,83 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Magnus Karlsson <magnus.karlsson@gmail.com> writes:
+KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS call vcpu_load() before
+the first KVM_RUN, while arm64 only initialises sysreg_masks, traps,
+vncr_tlb and nested vGIC state on the first KVM_RUN. On NV, this lets
+userspace trigger a NULL vncr_tlb dereference in kvm_map_l1_vncr() and
+evaluate KVM_SET_VCPU_EVENTS routing against unfinalised sysreg masks.
 
-> On Fri, 4 Dec 2026 at 17:30, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wro=
-te:
+Following the v3 discussion with Marc and Wei-Lin, v4 replaces the
+partial-loading approach with early one-time vCPU initialisation
+(kvm_vcpu_first_run_init(), tracked by VCPU_HAS_RUN_ONCE instead of
+vcpu->pid) before vcpu_load(). The kernel fix is split into patch 1
+(KVM_SET_VCPU_EVENTS, Cc: stable for 5651590be08a) and patch 2
+(KVM_PRE_FAULT_MEMORY, new in 7.4). Patch 3 updates
+nv_pre_fault_memory_test.
 
->> diff --git a/include/uapi/linux/if_xdp.h b/include/uapi/linux/if_xdp.h
->> index 60f01759a1d4..a319e8d83a97 100644
->> --- a/include/uapi/linux/if_xdp.h
->> +++ b/include/uapi/linux/if_xdp.h
->> @@ -182,12 +185,20 @@ struct xdp_desc {
->>
->>  /* Flag indicating that the packet continues with the buffer pointed ou=
-t by the
->>   * next frame in the ring. The end of the packet is signalled by settin=
-g this
->> - * bit to zero. For single buffer packets, every descriptor has 'option=
-s' set
->> - * to 0 and this maintains backward compatibility.
->> + * bit to zero. Single buffer packets never set it, and this maintains
->> + * backward compatibility.
->>   */
->>  #define XDP_PKT_CONTD (1 << 0)
->>
->>  /* TX packet carries valid metadata. */
->>  #define XDP_TX_METADATA (1 << 1)
->>
->> +/* Flag on an RX descriptor of an XDP_UMEM_EXPLICIT_RETURN UMEM: the
->> + * kernel is done with the UMEM chunk of the descriptor, and puts nothi=
-ng
->> + * more in it. The chunk is userspace's again. An empty descriptor at t=
-he
->> + * chunk carries only this flag, when the device let go of the chunk af=
-ter
->> + * its last buffer.
->> + */
->> +#define XDP_RX_CHUNK_RETURNED (1 << 2)
->
-> I like the names here now. Much clearer.
->
-> One nit here is that I do not think we need to mention driver specific
-> stuff in this file. It is fine to just say "An empty descriptor can
-> carry only this flag", "It is possible to get a descriptor back
-> without a packet (len =3D=3D 0) but with this flag set", or something like
-> that. The reason why is not important to the user.
+A few points for review:
+- KVM_SET_VCPU_EVENTS only runs early init (and vcpu_load()/vcpu_put())
+  for NV vCPUs with a pending exception. Non-NV injection does not need
+  loaded hardware state, and for protected VMs early init would call
+  pkvm_create_hyp_vcpu() and make subsequent SET/GET_ONE_REG and
+  KVM_ARM_VCPU_INIT return -EPERM. All-zero calls remain a no-op.
+- Calling either ioctl before vGIC configuration is complete will fail
+  in kvm_vgic_map_resources() and mark the VM dead (-EIO on subsequent
+  ioctls), matching the first KVM_RUN. Please let me know if you prefer
+  dropping Cc: stable on patch 1 because of this setup-order change for
+  NV KVM_SET_VCPU_EVENTS.
+- For KVM_PRE_FAULT_MEMORY, early init runs before faulting pages, so
+  VM/vCPU configuration may already be finalised even if the ioctl
+  later returns -ENOENT or -EINTR.
 
-Good point! I'll fix that.
+Tested on a Neoverse-N2 host (4 KiB pages, lockdep enabled) and on a
+64 KiB kernel for selftest alignment:
+- nv_pre_fault_memory_test passes 5/5 (EL1 and EL2) on 4 KiB and passes
+  EL1 cases on 64 KiB; pre_fault_memory_test passes across all modes.
+- Neither ioctl triggers the NULL vncr_tlb oops (10 runs each), and
+  pre-first-run SEA with RAS hidden and raw HCR_EL2.TEA=1 routes to EL1.
+- No new kernel warnings or lockdep splats.
 
-[...]
+Based on kvmarm/fixes (kvmarm-fixes-7.4-3), for commit 5651590be08a.
 
->> diff --git a/net/xdp/xsk_mp.c b/net/xdp/xsk_mp.c
->> index 0e33fd4d9fd5..f7db0d6f788a 100644
->> --- a/net/xdp/xsk_mp.c
->> +++ b/net/xdp/xsk_mp.c
+Changes since v3:
+- Switch from partial loading to early kvm_vcpu_first_run_init(), split
+  into patches 1 and 2, and update api.rst (Marc, Wei-Lin).
+- Patch 3: adapt SVE test to expect -EPERM before finalisation, add
+  pre-first-run KVM_SET_VCPU_EVENTS coverage, and drop the staged-ctxt
+  test that assumed vcpu_load() was skipped.
 
->> @@ -39,9 +64,11 @@
->>  /* Chunks a refill tops up to with released ones */
->>  #define XSK_MP_RESERVE 32
->>
->> -/* &net_iov.mp_state: whether userspace or the kernel has the chunk */
->> +/* &net_iov.mp_state */
->>  enum {
->> +       /* Userspace has the chunk */
->>         XSK_MP_USER,
->> +       /* The kernel has it */
->>         XSK_MP_LENT,
->>  };
->
-> I think it would be much clearer with XSK_MP_KERNEL instead of LENT.
-> What do you think?
+Changes since v2:
+- Guard kvm_pmu_nested_transition() and use getpagesize() in selftest
+  (sashiko-bot).
 
-Indeed!
+Changes since v1:
+- Rebased on kvmarm/fixes, covered KVM_SET_VCPU_EVENTS, dropped v1
+  patch 2 and vgic_maintenance_handler() hunk (Marc, Lorenzo, Yao Yuan).
 
-> A nit is that the comments could go into the patch that introduces
-> this enum, patch 5 I believe.
+v3: https://lore.kernel.org/r/20261206031105.497206-1-justin.he@arm.com
+v2: https://lore.kernel.org/r/20261204090914.459990-1-justin.he@arm.com
+v1: https://lore.kernel.org/r/20261123150917.2679600-1-justin.he@arm.com
 
-ACK, will fix!
+Jia He (3):
+  KVM: arm64: Initialise vCPU state before vcpu_load() in
+    KVM_SET_VCPU_EVENTS
+  KVM: arm64: Initialise vCPU state before KVM_PRE_FAULT_MEMORY
+  KVM: selftests: arm64: Test pre-first-run KVM_PRE_FAULT_MEMORY and
+    KVM_SET_VCPU_EVENTS
 
->> @@ -182,6 +221,104 @@ static u32 xsk_mp_take_released(struct xsk_mp *mp,=
- struct page_pool *pp,
->>         return n;
->>  }
->
-> Really nice that you managed to get rid of the locking. Just cross my
-> fingers that it will survive Sashiko :-).
-
-Magnus, don't jinx it!!!
+ Documentation/virt/kvm/api.rst                |  13 +-
+ arch/arm64/include/asm/kvm_host.h             |   6 +-
+ arch/arm64/kvm/arm.c                          |  21 +-
+ arch/arm64/kvm/guest.c                        |  43 +-
+ arch/arm64/kvm/mmu.c                          |   4 +-
+ .../kvm/arm64/nv_pre_fault_memory_test.c      | 416 ++++++++++++++++--
+ 6 files changed, 439 insertions(+), 64 deletions(-)
 
 
-Thanks for taking a look!
-Bj=C3=B6rn
+base-commit: 012e4bc01e339a65dc7c59181b5efb33b171d12c
+-- 
+2.34.1
+
