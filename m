@@ -1,81 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.199.235.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653043;
-	b=ipmMqTO4Zoy5PrK5VlrRdyCzxFNGLLRDXSy+HHVeiyvzWL30Jn61F+X6splY/N8j7S3o
-	 qLupE9zYEYM3GYeM5AMA/JV/ybufNCn/4+2j6aGYA9sFKpJdjmbSQxnqjSI1PBxdI/Tzw
-	 V/EUSfFIJmwHMA+8Wl3qI9MuYGh5LVeuucYt9hIas/N6NweYCHzPn28CL1Bzt9I4vwENF
-	 IQ7XFmR1SQAydnmXmwYfYxmroQwubunQcn/rNZnjbceY0Y/L76JkBvp9yN433zsTaXty1
-	 cnCJqmTp4kJszCh8EFN5Zqi1y4sVFd26BMF5dJGdaCozwRDunbErsjblVKyv7dRFf8Q==
+	t=1796653133;
+	b=NZupComno2SfMb+5OMtmmMKRU0fc4Eq4cBsbhuUJxMPb27232zYgSfu/kQQ9nq3bR1aR
+	 HJNwlfvR048XhY9uLgfUpIQTVDwE1vUTVNbypYdrs2r7LV7ut/xQYKGRZxQbRvyInoupK
+	 LqZQcjlT03nPzvGBKXZo2fmGuB5sT/Q92OkxmPKSBFQvdIvMjqjzdmWf1qqqfNRcMiMUB
+	 0S3HGE8dpOlA9aiKjIRc0er0xq0/Fpac0aqr2tqvyfActYGxA7dcksr2V0T/XEhsDmtoZ
+	 ow/aaqn6nY/9r16nJYX1ejmCHmyDyBfP38W+HRPdW3vuZJfKsUg96j/I0w+g7wjeQmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653043;
-	h=DMARC-Filter:Received:Received:DKIM-Filter:DKIM-Signature:
-	 X-Virus-Scanned:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=As3Qg6hor23UO/N5O2YdG4z2VBG22rp64MeHdsD2on4=;
-	b=XQ07EKA5ytvvq19CL7DzuvjEH5qTH9VowNrnjVjFdLtoV1QZJtitNCM5MNOGoKLWej9M
-	 I9V+Z+SQcMCoScYZl++oniPoMETfnRpl9x/tss3VIl+ojGl69ZR41CEvIgojwYoZP7kat
-	 9Go9SFnG4dkIq+DdFdaOeQ/w4qlbfGkZkuSLq5YjVHB+oo0WBMhWTiJKuNLvSgWg4B2ra
-	 IFjEDEo7Ph7q/aTztAnQqfx214ijqMM8Z/cuxQhErW4UKrBNjTACoXmWC+AJghmzNK3nf
-	 R7FgFgN2BWduifaj5jmysLUOw7hswgKa9ZWVuLq2Zt+ynjFyUubWfB+M2h6iVUHFH9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653133;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=I9w7sGs7C3PPgUlxZNUsUWcHp6F9A1Eys55k+baiDPE=;
+	b=3tMqaphaTta1PF4CQBdvyJxGnqdIqttHEAOMf9E+Gks/O3F5zenTLj20URvEJiH8VE2I
+	 mO+rICQUf7TWHwJ1BSTH2E43zEEqrydl5Gyt+61593wQOQN3/ifDbQLHF9ZUXoBBlm198
+	 wJkK3E2HL8qv64NFQrGQJWlRsPLSevGoYjLMXrfntMp9TVW+SjbGB8TCKUIuMX+9XbE8x
+	 ICryACmiQ07icgOVqmAPZv/60xEG4uZDoTBqMRcwQ+ZdVGMmIHO3onnvO+VZX0+DHLHGd
+	 3rMPhs+JlAF4cq42Krbj/59gPh9C1FLrlUPdkbyDmKgFa7HVusOifSnjcrht43lK3ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cirad.fr;
-	spf=pass smtp.mailfrom=cirad.fr;
-	dkim=pass header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=mCTjwCg0;
-	arc=none smtp.remote-ip=194.199.235.221
-Received: from retz.cirad.fr (retz.cirad.fr [194.199.235.221])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVGbdyc1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD96606A6BB;
-	Mon,  7 Dec 2026 14:17:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AD96606A6BB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cirad.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cirad.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E964C606A31D;
+	Mon,  7 Dec 2026 14:18:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=mCTjwCg0
-Received: from retz.cirad.fr (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTPS id 5FE3520D7CD5;
-	Mon,  7 Dec 2026 15:17:20 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTP id 439F120D7CD6;
-	Mon,  7 Dec 2026 15:17:20 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr 439F120D7CD6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
-	s=573E3878-7916-11F1-BF4B-F68474317960; t=1796653040;
-	bh=As3Qg6hor23UO/N5O2YdG4z2VBG22rp64MeHdsD2on4=;
-	h=From:To:Date:Message-ID:MIME-Version;
-	b=mCTjwCg0GbIsKsZYl1nAyFFsr6s+lSd9N0oD6bjFn9Yz7lN/abfhrsMzTq9+K5zgZ
-	 ZBbsRD5zRVry7I1vhDncKcAJygPLKQN1kXSkrm/oFfH9mLOg6LjenXxuhZ6NjzBb72
-	 lvzTk+DDeRqr0i4utkTVM8YS2qY6p8A+nGzsNvc/ylvL4TO4/gVtorMnKotwDotTX+
-	 VtqpDtWSc30SjR3vGRMDcuUw+RsnzZf99j5ez4TcJnIR3lV0B+ZAgpqFeF1ZBZFTJ6
-	 9DdWzqMyn9WknKPIXGJig6djUjVezz3hjpxzJXxLQKfZIyxzdYfV1adljSFqp2BnCT
-	 +L8vL3g+l5G+g==
-X-Virus-Scanned: amavis at retz.cirad.fr
-Received: from retz.cirad.fr ([127.0.0.1])
- by localhost (retz.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
- id 1gEFq-a2G_Pr; Mon,  7 Dec 2026 15:17:20 +0100 (CET)
-Received: from localhost.localdomain (78-196-243-100.subs.proxad.net [78.196.243.100])
-	by retz.cirad.fr (Postfix) with ESMTPSA id 935D620D7CCF;
-	Mon,  7 Dec 2026 15:17:19 +0100 (CET)
-From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>
-To: Ze Huang <ze.huang@oss.qualcomm.com>
-Cc: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
-	Shuah Khan <shuah@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Sergey Matyukevich <geomatsi@gmail.com>,
-	linux-kselftest@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/3] selftests: riscv: expand vector ptrace coverage
-Date: Mon,  7 Dec 2026 15:17:04 +0100
-Message-ID: <20261207141706.415962-1-frederic.mahe@cirad.fr>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261206-wip-riscv-v-ptrace-expansion-v1-0-51d0c099d4ac@oss.qualcomm.com>
-References: <20261206-wip-riscv-v-ptrace-expansion-v1-0-51d0c099d4ac@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVGbdyc1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7C7F1F0093B;
+	Mon,  7 Dec 2026 14:18:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796653132;
+	bh=I9w7sGs7C3PPgUlxZNUsUWcHp6F9A1Eys55k+baiDPE=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=AVGbdyc1t7q47t5gqwJzirE/pPY3h24XbexF6iaVhN/29ke/SOt58eeF1nnD4eUwU
+	 eSmCh0TqAgrL9GkIR29r289fg+j3FakdPbzhF8K5ScB/SaJkB2kXJXn8eBumR3BzJX
+	 RgP8TRwEGdyeIp9UVHkIi1Z239BJWH7KJtKdq6DnbVuN7PPhf9tDpq3jnQzmEO188N
+	 JO6lrrZUvP1Y6XFYzaB+igXbLUCyVmyzv+UjHmWv9UmdVsUDm04vxPe0omexlBNBxa
+	 TEilGrO3TmWp+majKVG7nF49GSsF0YQyjTV7x3qISUgD1Jq9RYNOt9B2G0Bi+peuRz
+	 NFXSbN2z1/JDA==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Magnus Karlsson <magnus.karlsson@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Alexei
+ Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
+ <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, Eduard
+ Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
+ <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
+ <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
+ <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman
+ <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
+ <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei
+ <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, "Mike Marciniszyn
+ (Meta)" <mike.marciniszyn@gmail.com>, linux-rdma@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next v2 05/15] xsk: Back a queue's page pools with
+ UMEM chunks
+In-Reply-To: <CAJ8uoz2-DN_O1pX8ANmf=Rjpvi3e_s6WdDexeqynPxAxbpsGZQ@mail.gmail.com>
+References: <20261204162723.755897-1-bjorn@kernel.org>
+ <20261204162723.755897-6-bjorn@kernel.org>
+ <CAJ8uoz2-DN_O1pX8ANmf=Rjpvi3e_s6WdDexeqynPxAxbpsGZQ@mail.gmail.com>
+Date: Mon, 07 Dec 2026 15:18:49 +0100
+Message-ID: <87o6axxjg6.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -85,15 +83,42 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi Ze,
+Magnus Karlsson <magnus.karlsson@gmail.com> writes:
 
-Tested on a Banana Pi BPI-F3 (SpacemiT K1, VLEN 256), v7.4-rc6:
-validate_v_ptrace pass 14, skip 6, fail 0.
-Testing done with the help of Claude (AI assistant).
+> On Fri, 4 Dec 2026 at 17:29, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wro=
+te:
+>> diff --git a/net/xdp/Makefile b/net/xdp/Makefile
+>> index 30cdc4315f42..add6c7a7dec4 100644
+>> --- a/net/xdp/Makefile
+>> +++ b/net/xdp/Makefile
+>> @@ -189,6 +193,12 @@ int xp_assign_dev(struct xsk_buff_pool *pool,
+>>         if (force_zc && force_copy)
+>>                 return -EINVAL;
+>>
+>> +       /* Explicit return lets the kernel place the packets, which is
+>> +        * neither of the classic modes
+>> +        */
+>> +       if (umem_flags & XDP_UMEM_EXPLICIT_RETURN && (force_zc || force_=
+copy))
+>> +               return -EOPNOTSUPP;
+>
+> Just some food for thought and not something to address for this patch
+> set: would it make sense to have an "emulated" copy mode for your new
+> mode at some point in time, or could we just defer any copy use-case
+> to the legacy mode that exists today? Is there a use case for it
+> except "nice to have the exactly the same programming model for both
+> modes"? We do not want to add pointless code. The complexity seems to
+> be significant, but I have not looked into this at all.
 
-Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI-F3
+Looking back, copy mode was mostly introduced because implementing full
+XSK zero-copy support in drivers was so much work. Since ER already
+reduces that driver effort to a minimum, a copy mode for it feels
+redundant. It would essentially just be reinventing AF_PACKET. It could
+theoretically be added later if a strong use case emerges, but we'd need
+to think it through carefully, and definitely not now.
 
-Fr=C3=A9d=C3=A9ric
+
+Bj=C3=B6rn
