@@ -1,75 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681928;
-	b=PWzFd1h2Hi88VsGMsOJmWaQjm/4UUPFHc96ktbs3w2Ym9j9J471CbwIRG+sF+5qvo0pz
-	 uCayiQMvsH3ERoCw4s5KecisJAYUhFcBw9dqA/iJMDT09nGHq5N2ewVehFeBD5UjW2mTv
-	 AicNLh72AhrqjdUlszpuKxod4YYNweIcKWnzzJL+TRzDUT+Hre0OUhwQOKCpJeHM55qMu
-	 sOMScUA10dCiXagRuVZ5UUWpbLiRITlqfCaoqc+cb/y9uCj5+X3Q7A3cXNNlTbgAPkEqD
-	 cMJaFJYivG4CC5qGg3C5aZDURkJ5tK5HvRcezdPd9XpiZ37F06vrySV+lkDbmHQUezw==
+	t=1796682407;
+	b=3YO2RQ6tKab/5Ey6uwYslNp8197Q6+Xfob7YYJC7F1Pe/ieOI4dLCsCMOhnGIrBwcPhL
+	 KIEpF3vb+q2wlZ6T0X/WUGtCpp7VZ+G+Q3lx4GCtYYuGdJA9EdLXOWJ0dtGHm7DIilFCQ
+	 gJAHIGNa9tGOHiKsJZ00a+41OsfhYUc5NhrilAVv8X7Y75ex2RwcHP+Cr5ZQrvLcYHNwg
+	 dJL1k6BFjcDO7fLJk3uqKHRFRH+BC3T95/dMpK4b0bwodnIUWpReMAO46z/cb4GOIc8PG
+	 AdjTTol2VrFOFVVZsaeBcUoV4g0S0bxkFh2oyhhsgwpf+QYSmqTfJFd23kjrPvDg7HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681928;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=5v+DMrxjut9A+CxDf0FWvIIRj2jhXt4t2haW7xAqk9g=;
-	b=iFIP09Hs40pVGexY3HRzufyorextjO5mkEehMgNHnY64gH3ff31qYzWheaD1DrecetDk
-	 fUyUX1sVs2tNNNBGiRJY5s8xpUUMoq9nYoYoJZ5kSrMzzgFhpzyK/Dr0STto20JHdyYrT
-	 /bcik223Pw85IOcqiLDcFHvXQeyQLdPPmVYeUCgEPyu7IBgx++++0Ik0SL/HQ9pd+XOPw
-	 /sR2/Do4DDLJ94s7NJrXce/y7W9S8YUIfZOtyrgENfHXDm5tJWM9rwD0Wny7oCstAGS+O
-	 fd87nRmchvuJ7niFtLr0QBmXVouDx24W7se5y3oUKiraV6flRFR+ILqNndVmzKAmS0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682407;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=YOFZj2mXsTseo/SzHOXexr2D05pp4axkQYlsHZjmnVI=;
+	b=bL/X9MaQWujQ6Lwr9Oij2eR8fkS7egNNauepa7BBGvcKMb1QH59zG+cdfquLoaWrdgrF
+	 lKX/sYvbYXov8KrKzUG8Pmhwvh2wFqDQcg1jcYLdf2xco6dQZcFCuOl73NY6Xnm5I3Ya4
+	 2a1w5BAxefJ+kMZ3Aiy62gvC3TpeyLdxhKFKhpjPJcxC+07SJ6Njfqnnco1Y1Ruvy6jNX
+	 8kQ5wgzXzvfIko5nNvdo0y5CHQolS0Z+dfKrGN4KJt9+PvkRS9+ibuy5OIE67AtAJ1j8a
+	 8iMAuUojMT4yn6sXN7fg2qiEH8gRSvSMKcboBa6BpB0NQn51gTnRdF8dNvr75reC3FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XFqUcm4L;
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B2A606A334
-	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 22:18:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00B2A606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fBmR0jE4;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DD261606A68B;
+	Mon,  7 Dec 2026 22:26:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD261606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XFqUcm4L
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b40b011aa4so5458089a91.0
-        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 14:18:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796681927; x=1797286727; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5v+DMrxjut9A+CxDf0FWvIIRj2jhXt4t2haW7xAqk9g=;
-        b=XFqUcm4LBLz9A9cIEuMxymNi8wDt3PC3vp2S8qgzPlVAYZKuHuKRQewfHm08dbIzs4
-         DTem9nlFI1pWgEbvqiW5OqA7VmCMK2Z8J/wDgcjBUYjO0V2//iyE60VTByLSbstgFoYK
-         VW8LTb/vMDzwgseK1ONYCvX3Qj+4D/VNO9ySxk/PzcieQz/xzqqVZx/E4GrOR9bsTHN0
-         Ajn0R2OzNhZCPmrmMUljsq0FGuyfDUGugCUb2oTiRysg6DEH7PBT3Hxf8//JX/BfnUl7
-         nniNKvtjQErSPyj/SV3FDB7jXI5fOnrq2y3hnjZb00V59MCHkSSAjwMNzXn5FlgNokTY
-         cJAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681927; x=1797286727;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5v+DMrxjut9A+CxDf0FWvIIRj2jhXt4t2haW7xAqk9g=;
-        b=J/ACjafR6YGN/ayzog8dUHdJdjxN+PVwUjgOGoS/VpRykrLPIIIVOuX2L0jbm7oWrv
-         HUoTELk2fhVo2EBitjGw/fR05wnozbEof7Eflofqik7iKeh0XHhKYt51YkHJ0nWFXHL5
-         j0k5wz2w4VSUhAgvitf2AXCKjJQp5vi2vlFqBTTvfeRyHN2oKZSiUDDjUs0gbvLV4nsq
-         lESlrd2xwoBxjqwVmpRd3uKfz1U6l1+SFR2a5WI8H4N8lA2h1QsQlSQpxFClKB85Hb4u
-         WIRT5ElO+lRBP2MVOYh78bHtEJK7y8qbmQ3A2e8h9kOi60iiwjO3n3wLVzYp+lj9yT53
-         +E5Q==
-X-Forwarded-Encrypted: i=1; AL+hErEpmdYsbWZT+RY4XO+dllXP0HWICiox0cN1vas51Ft8egj50S94cA2Vq5gB6Wz5xVd53FEFHeo4fQd4cBXNjsc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGYPtqUfWWWYjugNaF9unTRXno1/M9zEFV0ghfWKeKnhToUTbGU
-	2q41QQad9BgWWlQrIC6lE3UT8J5SdWra2aoX1SciF/tOfyB9djLhCrUocdi06/2uI59T0XaL/QV
-	4R0Xa3w==
-X-Received: from pgba18-n1.prod.google.com ([2002:a05:6a02:6452:10b0:ce1:59a0:99af])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3bcb:b0:3b3:ab74:74f7
- with SMTP id 98e67ed59e1d1-3b5e0680035mr10941433a91.39.1796681926789; Mon, 07
- Dec 2026 14:18:46 -0800 (PST)
-Date: Mon,  7 Dec 2026 14:11:39 -0800
-In-Reply-To: <20261120-gmem-selftests-fix-v3-0-d94ffe17ead6@amd.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fBmR0jE4
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 068B71476;
+	Mon,  7 Dec 2026 14:26:42 -0800 (PST)
+Received: from thinkpad-e142931.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 73F343F86F;
+	Mon,  7 Dec 2026 14:26:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796682404; bh=fhxmc4qQUZ3hY4IFspHPFGI+rnc4+H/aNG2UmHkfBfI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=fBmR0jE4m71xO3fTec/CDpd2iZ/6jR1CR7JrFj1IxO+iPxPtxMRnPi9NjUp1klqjw
+	 akykb10PoIOJ5UIgF0zG3XkXpcEcLZ4kDtO9ocbM2rthsL2UHmhs2geLT39jir8auc
+	 3XxCLjY2QjGBUheUrIAz1GuN39c/7U6nxa8b8o6U=
+Date: Mon, 7 Dec 2026 22:26:25 +0000
+From: Wei-Lin Chang <weilin.chang@arm.com>
+To: Jia He <justin.he@arm.com>, Marc Zyngier <maz@kernel.org>, 
+	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>
+Cc: nd@arm.com, Joey Gouly <joey.gouly@arm.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, 
+	Shuah Khan <shuah@kernel.org>, Sascha Bischoff <Sascha.Bischoff@arm.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Dan Carpenter <dan@pereq.eu>, 
+	Yao Yuan <yaoyuan@linux.alibaba.com>, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v4 1/3] KVM: arm64: Initialise vCPU state before
+ vcpu_load() in KVM_SET_VCPU_EVENTS
+Message-ID: <afsrpuxcn2s2q3to4dlrrp54ecq5tcn43qdidrpovwsd4lvbvp@6z7gtrerpnpf>
+References: <20261207142851.3709151-1-justin.he@arm.com>
+ <20261207142851.3709151-2-justin.he@arm.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,45 +69,67 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261120-gmem-selftests-fix-v3-0-d94ffe17ead6@amd.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <179668140213.60118.17453340561292247208.b4-ty@b4>
-Subject: Re: [PATCH RESEND v3 0/4] KVM: guest_memfd: fix NUMA selftests
-From: Sean Christopherson <seanjc@google.com>
-To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	David Hildenbrand <david@kernel.org>, Shuah Khan <shuah@kernel.org>, Jim Mattson <jmattson@google.com>, 
-	Peter Shier <pshier@google.com>, Ricardo Koller <ricarkol@google.com>, 
-	Ackerley Tng <ackerleytng@google.com>, Fuad Tabba <fuad.tabba@linux.dev>, 
-	Steven Price <steven.price@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Shivank Garg <shivankg@amd.com>
-Cc: kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207142851.3709151-2-justin.he@arm.com>
 
-On Fri, 20 Nov 2026 11:28:38 +0000, Shivank Garg wrote:
-> NUMA selftests in guest_memfd_test assumes that node 0 and 1 exist and
-> have memory. However, nodes can be sparse or memoryless which would
-> break this selftest.  Select the nodes from MPOL_F_MEMS_ALLOWED instead.
+On Mon, Dec 07, 2026 at 02:28:49PM +0000, Jia He wrote:
+> KVM_SET_VCPU_EVENTS calls vcpu_load() before the first KVM_RUN, whereas
+> arm64 only initialises sysreg_masks, trap configuration, vncr_tlb,
+> nested vGIC state, timers and PMU on the first KVM_RUN in
+> kvm_arch_vcpu_run_pid_change().
 > 
-> Based on kvm-x86/next.
+> Running vcpu_load() before then reads unsanitised guest sysregs and
+> touches uninitialised nested state. For instance, if userspace clears
+> ID_AA64MMFR4_EL1.NV_frac to 0 (so vncr_tlb is never allocated), sets
+> HCR_EL2.NV=1 at EL1 and calls KVM_SET_VCPU_EVENTS,
+> kvm_vcpu_load_hw_mmu() queues KVM_REQ_MAP_L1_VNCR_EL2. The first
+> KVM_RUN then dereferences a NULL vncr_tlb in kvm_map_l1_vncr() with
+> preemption disabled and kvm->mmu_lock held for read:
 > 
-> Tested on bare metal and in QEMU. Without this series, the test fails
-> with EINVAL when node 0 or node 1 is not an allowed memory node. With it,
-> the test passes for any set of allowed NUMA nodes.
+>   [   73.636014] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000078
+>   [   73.801972] pc : kvm_map_l1_vncr+0x48/0x2d0
+>   [   73.884820] Call trace:
+>   [   73.887253]  kvm_map_l1_vncr+0x48/0x2d0 (P)
+>   [   73.891422]  check_nested_vcpu_requests+0xb8/0x168
+>   [   73.896200]  check_vcpu_requests+0x2a0/0x428
+>   [   73.900458]  kvm_arch_vcpu_ioctl_run+0x2d8/0x6d8
+>   [   73.905062]  kvm_vcpu_ioctl+0x388/0xaf0
 > 
-> [...]
+> In addition, for nested vCPUs, KVM_SET_VCPU_EVENTS evaluates exception
+> routing against unfinalised sysreg masks if called before the first run.
+> 
+> Extract the one-time initialisation from kvm_arch_vcpu_run_pid_change()
+> into kvm_vcpu_first_run_init(), tracked by a dedicated VCPU_HAS_RUN_ONCE
+> flag rather than vcpu->pid (which is only set by KVM_RUN). All existing
+> vcpu_has_run_once() users check whether this one-time initialisation has
+> completed rather than relying on vcpu->pid.
+> 
+> In __kvm_arm_vcpu_set_events(), return 0 early when no exception is
+> pending, validate the input before running the one-time init, and only
+> run kvm_vcpu_first_run_init() and vcpu_load()/vcpu_put() for NV vCPUs.
+> Non-NV event injection does not switch EL1/EL2 contexts or need loaded
+> hardware state; for protected VMs, running kvm_vcpu_first_run_init()
+> early would call pkvm_create_hyp_vcpu() and make pkvm_filter_vcpu_ioctl()
+> reject subsequent KVM_SET_ONE_REG/KVM_GET_ONE_REG/KVM_ARM_VCPU_INIT
+> calls with -EPERM.
 
-Applied to kvm-x86 selftests, thanks!
+Given that injecting an event is not something that makes much sense
+without having the state configured, how about we do the first run init
+and load/put both unconditionally? I'd say do it outside of
+__kvm_arm_vcpu_set_events().
 
-[1/4] KVM: selftests: Prepare guest_memfd_test for arbitrary NUMA nodes
-      https://github.com/kvm-x86/linux/commit/c62152a5fd8c
-[2/4] KVM: selftests: Use an allowed memory node in test_mbind()
-      https://github.com/kvm-x86/linux/commit/1abe8c261b2a
-[3/4] KVM: selftests: Use allowed memory nodes in test_numa_allocation()
-      https://github.com/kvm-x86/linux/commit/68dde8b33934
-[4/4] KVM: selftests: Drop unused sysfs NUMA helpers
-      https://github.com/kvm-x86/linux/commit/0812ed85f541
+This avoids all of the changes in __kvm_arm_vcpu_set_events() and makes
+the change simpler.
 
---
-https://github.com/kvm-x86/linux/tree/next
+Thanks,
+Wei-Lin Chang
+
+> 
+> Fixes: 5651590be08a ("KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+
+[...]
