@@ -1,74 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.199.235.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652960;
-	b=UkEIPKwe/L0mHjyx8WvrStXXYUJLhXljcOyf1D/8pGDiNfxgdiKg1dx8xPnvBvHgY0nu
-	 a2HzPlcHEdgwWlnoAPCU15oLcst5VLHhrq6Y3Z3jHL8DJSNYdXFFx7dHoU+xxHl6KFzK0
-	 UU3GyLbEijffpCf/hJ1SbS4O4xq19oWA1fDi4O1PV40MtMbym4cwnqDaGXNenqHiCqjay
-	 v+oOddfGJaf7gnGkRj75TkXEPYUxL5ekmkXuJNDwtGYuYUAtK/t8BXJ37SxiQE+zVYine
-	 hzOW7QqyX2Bju+YDMxes8PPF8DUBu7lvnqPTt+I/Dws5E3rx3n2ow9sW9N0T+iifXAw==
+	t=1796653043;
+	b=ipmMqTO4Zoy5PrK5VlrRdyCzxFNGLLRDXSy+HHVeiyvzWL30Jn61F+X6splY/N8j7S3o
+	 qLupE9zYEYM3GYeM5AMA/JV/ybufNCn/4+2j6aGYA9sFKpJdjmbSQxnqjSI1PBxdI/Tzw
+	 V/EUSfFIJmwHMA+8Wl3qI9MuYGh5LVeuucYt9hIas/N6NweYCHzPn28CL1Bzt9I4vwENF
+	 IQ7XFmR1SQAydnmXmwYfYxmroQwubunQcn/rNZnjbceY0Y/L76JkBvp9yN433zsTaXty1
+	 cnCJqmTp4kJszCh8EFN5Zqi1y4sVFd26BMF5dJGdaCozwRDunbErsjblVKyv7dRFf8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652960;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=BaLk9c2L5cnupZ2nWE7muKaL/26P4y6NZGpXT9YY7+E=;
-	b=5l2zLwD3RcNBkbSW6fOklhUkdmS8S876Esv+Dx9iKpuRNLg5V0HNNDYoIDOwXhDcuZzF
-	 cB+okE7lW5PtbxO9HemwcPQVbUb/mZLSAxZaIWtuqd7T02fbavQ7KE1RiTMkoG+2MTEfJ
-	 bxz35o2UmxJOZW9Kl/kQk+DgUhzaLf3u3F8BIMVoJ24HgDmzZGRLN3y5iMcE9F90xQfcz
-	 LAXV74oyqqRueNLb76auqxS6Hnr6XU1dkvqJv+KhwkadeVxF2oPOownD6NxW2Brz+bUXQ
-	 8sJPJLz1Bve3YxAMpQ2CxS14WhQ6gTCE5i69jZxRXI4SvS0nwpdyS8O4DMTtSU0sWOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653043;
+	h=DMARC-Filter:Received:Received:DKIM-Filter:DKIM-Signature:
+	 X-Virus-Scanned:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=As3Qg6hor23UO/N5O2YdG4z2VBG22rp64MeHdsD2on4=;
+	b=XQ07EKA5ytvvq19CL7DzuvjEH5qTH9VowNrnjVjFdLtoV1QZJtitNCM5MNOGoKLWej9M
+	 I9V+Z+SQcMCoScYZl++oniPoMETfnRpl9x/tss3VIl+ojGl69ZR41CEvIgojwYoZP7kat
+	 9Go9SFnG4dkIq+DdFdaOeQ/w4qlbfGkZkuSLq5YjVHB+oo0WBMhWTiJKuNLvSgWg4B2ra
+	 IFjEDEo7Ph7q/aTztAnQqfx214ijqMM8Z/cuxQhErW4UKrBNjTACoXmWC+AJghmzNK3nf
+	 R7FgFgN2BWduifaj5jmysLUOw7hswgKa9ZWVuLq2Zt+ynjFyUubWfB+M2h6iVUHFH9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jMZcJoLi;
-	arc=none smtp.remote-ip=209.85.216.72
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=cirad.fr;
+	spf=pass smtp.mailfrom=cirad.fr;
+	dkim=pass header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=mCTjwCg0;
+	arc=none smtp.remote-ip=194.199.235.221
+Received: from retz.cirad.fr (retz.cirad.fr [194.199.235.221])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF02606A33C
-	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 14:15:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DF02606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD96606A6BB;
+	Mon,  7 Dec 2026 14:17:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AD96606A6BB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cirad.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cirad.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jMZcJoLi
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3aed37745bcso3720980a91.1
-        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 06:15:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796652958; x=1797257758; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BaLk9c2L5cnupZ2nWE7muKaL/26P4y6NZGpXT9YY7+E=;
-        b=jMZcJoLihJqwUWNPN7bPVBUqAL1cvHjmLjDf5QUavjkidI/c2AYyEXTzYVyu0RC81S
-         Qw6WK0gO02AC/QgtCYFqobHmRzV0CdC0aPsaa/crN9NBh2m9O91dmVBhnbnfykkJdyqm
-         /x29QvVOS0hlVcgwf79Zkfw3x33xdy02fr3MhePuqoStHtJsAnrdZ7XfcUhCYsnHky2/
-         QDPgedeoUUx3obrkk0h8H17oNJa9xyseiByu/dQnI2eaSG/kmWWGx8eIMQqiF81fwG+o
-         yEe4NuruBXQpc74BlFt8TOoVdTA1r9WY2mdNjodGJjKapYdQdxJVMtEquNYBSb8K3ugB
-         XwIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796652958; x=1797257758;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BaLk9c2L5cnupZ2nWE7muKaL/26P4y6NZGpXT9YY7+E=;
-        b=eB10D5qukm/6CMy07TOCpGxPoMUgG3D5w9hNbreRQM1VJrv4bGF8gpsHVA4nLKD32h
-         qmPwyzvXQM9+xKCqqJJD0MKYRPXVK26Re5tkhPrKaBsXwqa4ekVvtZRu5XoVKaXg0o8b
-         3HUqaRlNiotmHTyuyUKbiTV/YikXGxYf3+ocgXYqW607jqICJ5VF6c2aZjFlq2nNM3Dm
-         vWWGygeR8q7x7GoLnvQieEUGajKSSlCxj9VLm5xO+kmzIlEWgIgzTh8MbxVIEu5sw/I7
-         K2xolwFXVi0x7z36/y4PAey/j5EOrDH5bGaP5bDfVSpMHAUSnTH77V8la4N7o6HbpXpq
-         n2ww==
-X-Forwarded-Encrypted: i=1; AL+hErH3WnEXVjfiQ+mig1y1zeebQ3LQXQ/8OEQNRV18T6duzPk+LBDmJAkb/JLbtohKNm3rrKRrsVDC0RZdded3QM8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0IUWbsziEKHdYFVQQeuWbD63M87RYmZTPCeTUjU/lnzWdaHxZ
-	42B/zULSl10GH/hLEPdj6DWQ+tRGKsdvMtrPqIV5uu1QtuERp30wQQtjAirqEr1u3AdWZWbx56L
-	Tj/0dvg==
-X-Received: from pjez9.prod.google.com ([2002:a17:90a:149:b0:3b4:c0b:389d])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4d0d:b0:3a8:337d:228a
- with SMTP id 98e67ed59e1d1-3b5e05491d0mr6136748a91.6.1796652958296; Mon, 07
- Dec 2026 06:15:58 -0800 (PST)
-Date: Mon, 7 Dec 2026 06:15:56 -0800
-In-Reply-To: <20261207060851.53832-1-weichen.chen@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=mCTjwCg0
+Received: from retz.cirad.fr (localhost [127.0.0.1])
+	by retz.cirad.fr (Postfix) with ESMTPS id 5FE3520D7CD5;
+	Mon,  7 Dec 2026 15:17:20 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+	by retz.cirad.fr (Postfix) with ESMTP id 439F120D7CD6;
+	Mon,  7 Dec 2026 15:17:20 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr 439F120D7CD6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
+	s=573E3878-7916-11F1-BF4B-F68474317960; t=1796653040;
+	bh=As3Qg6hor23UO/N5O2YdG4z2VBG22rp64MeHdsD2on4=;
+	h=From:To:Date:Message-ID:MIME-Version;
+	b=mCTjwCg0GbIsKsZYl1nAyFFsr6s+lSd9N0oD6bjFn9Yz7lN/abfhrsMzTq9+K5zgZ
+	 ZBbsRD5zRVry7I1vhDncKcAJygPLKQN1kXSkrm/oFfH9mLOg6LjenXxuhZ6NjzBb72
+	 lvzTk+DDeRqr0i4utkTVM8YS2qY6p8A+nGzsNvc/ylvL4TO4/gVtorMnKotwDotTX+
+	 VtqpDtWSc30SjR3vGRMDcuUw+RsnzZf99j5ez4TcJnIR3lV0B+ZAgpqFeF1ZBZFTJ6
+	 9DdWzqMyn9WknKPIXGJig6djUjVezz3hjpxzJXxLQKfZIyxzdYfV1adljSFqp2BnCT
+	 +L8vL3g+l5G+g==
+X-Virus-Scanned: amavis at retz.cirad.fr
+Received: from retz.cirad.fr ([127.0.0.1])
+ by localhost (retz.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
+ id 1gEFq-a2G_Pr; Mon,  7 Dec 2026 15:17:20 +0100 (CET)
+Received: from localhost.localdomain (78-196-243-100.subs.proxad.net [78.196.243.100])
+	by retz.cirad.fr (Postfix) with ESMTPSA id 935D620D7CCF;
+	Mon,  7 Dec 2026 15:17:19 +0100 (CET)
+From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>
+To: Ze Huang <ze.huang@oss.qualcomm.com>
+Cc: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
+	Shuah Khan <shuah@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Sergey Matyukevich <geomatsi@gmail.com>,
+	linux-kselftest@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/3] selftests: riscv: expand vector ptrace coverage
+Date: Mon,  7 Dec 2026 15:17:04 +0100
+Message-ID: <20261207141706.415962-1-frederic.mahe@cirad.fr>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261206-wip-riscv-v-ptrace-expansion-v1-0-51d0c099d4ac@oss.qualcomm.com>
+References: <20261206-wip-riscv-v-ptrace-expansion-v1-0-51d0c099d4ac@oss.qualcomm.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -77,20 +84,16 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207060851.53832-1-weichen.chen@linux.alibaba.com>
-Message-ID: <axa_nCiyy2RwQGs_@seanjc-mac.roam.internal>
-Subject: Re: [PATCH v3 0/2] KVM: x86: Fix stalled descriptor table accesses to MMIO
-From: Sean Christopherson <seanjc@google.com>
-To: Weichen Chen <weichen.chen@linux.alibaba.com>
-Cc: kvm@vger.kernel.org, Paolo Bonzini <pbonzini@redhat.com>, Shuah Khan <shuah@kernel.org>, 
-	x86@kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	srutherford@google.com
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 07, 2026, Weichen Chen wrote:
-> Fix stalled LGDT, LIDT, SGDT, and SIDT accesses when their explicit memory
-> operand maps to MMIO without a backing memslot
+Hi Ze,
 
-Why?  What is the motiviation for touching code that is technically broken, but
-is almost never used in practice and has been "fine" for years and years.
+Tested on a Banana Pi BPI-F3 (SpacemiT K1, VLEN 256), v7.4-rc6:
+validate_v_ptrace pass 14, skip 6, fail 0.
+Testing done with the help of Claude (AI assistant).
+
+Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI-F3
+
+Fr=C3=A9d=C3=A9ric
