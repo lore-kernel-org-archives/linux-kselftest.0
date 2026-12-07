@@ -1,104 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621167;
-	b=hko7Wo4vaSwMWuU4QbYbN20UemTCYV3QvlWseg0SUbvdywPLKGaEBJ0/I/G8uEljpH4y
-	 nU5KTiDu9Vmdq6re39XYV9bcUbC5WKLlb37IcjHeJvvQ2lfUz0d2OApOPkcyxc3KG63Se
-	 vf89OptXUy4+b3sqqpm20AunskNlrg9EsSe/NBNGRGCShDgAZn87GA1E2Xv01dHxeKmeh
-	 o+MGKU1Y31lSwId0NUQzSp/F/b29ATtyxmDulvHY3hPawqyD7i+zTnebAr32JL5FQ8x+G
-	 Wf8SxRBqhFKOZbnWspVWJDz0vdnhNJZpneuDlMwJJDw4DiW8Ow5p8CSCYqRUd0u8Mqg==
+	t=1796621323;
+	b=tduVCvXYpSeIcMUzeVtohh+5ZjQE9smLCKzd5e7gw/xBXyzPZ53RhSCDQaHklO6SN0u3
+	 3DqUkyfbS7UqWfacVJFjlTKD2LomBtZyRnS4ev6IP57eluPJ4aIoMDI7tGVdXZZQ6Rt++
+	 WEdrSJn3bCmzAzIoumdGdWO75xnLePFHIS7yhVBJt8cFkLA3mBI8DCQ4caXvoXXNgWc8P
+	 oqXXIzU78Y/Gg4/af0wRZmj9fYsRhNPldu6/Ol1ltggD08vcvm6iI+O8bZE9zXpR6bMdu
+	 q25p70c6vaShgVTiQPXEGeTGpApdsZmnLdT8tVbQPTyykMr6mtcfieZlrZVxoU36Z0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621167;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=dJQJhtp64KB4u0AtKoyFDNwzB5rvWHGT3+EYp374nNg=;
-	b=xHYIcF8hk860zWoKFuXwJY4ukjckAFFNN63hO48rYZb/6cSFjvRUdUyldrM8Os963/wp
-	 TFo9dSZJ3gPvtbnXZo6kF0ViKhBkD+GS2HX6lrGhe0nyV/Tyij7kOO8F6E6FdMFegPz+y
-	 q/43RbFLOXnmTVEJCbSu/EMae/AE7Q4qK1ezjs526t7AfnW2vED00DWC0Q8XjIEdhdiNA
-	 YRTYj/ImJ7iG68fM8G5CPOvR/9Pp5lkXzpTqpgPAftyX56/MG5MXy6SxTsrzfkIfhmXn7
-	 /iJoweQqBOZXutOgIsrz73Tq588j5yvP9tixO6aqcTxG48PZWtl1CO4nQtH5JEHF9cQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621323;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=PBvZWE7MSOpIFH61kGdAmiRLPd2g6sQjw7aP6O5p7EM=;
+	b=vDw4K5hYz7MVR0JgsOvfu023knQtrRqKpxJPAz6I15OHx7KwikWwqVAYJSbgOPQyeaHr
+	 iyVKtM3TxVB/XDeHCFbKQfQEM51M9qXXVHmi9IbxZNtilg9KFOKvvh51J7LT2A6Fjw0fg
+	 Grs+0JWnBAyiMpnAueY33T1Z01hTMqHjutPf0W9kaAKBKWWDWK05mQdHXmwZqvwVH7Zfb
+	 1puf9eXpER5i1k/QiE8GrgHLkBeWaDvzBcRQ4e6Xk1vI1Q0xpR9NWtj2Q6NnjDjiV7oyK
+	 VRHVhe2OVzuMhuW25/ZfVVsbj+CyCq+Y9j3bYQBP9HL+lZX/o5QBWau6X+4/lvIroLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MD0US5Ip;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gti6E/ge";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11945606A31D
-	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 05:26:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11945606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C16A606A31D;
+	Mon,  7 Dec 2026 05:28:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MD0US5Ip
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f02f04a426so22683195ad.1
-        for <linux-kselftest@vger.kernel.org>; Sun, 06 Dec 2026 21:26:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796621166; x=1797225966; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dJQJhtp64KB4u0AtKoyFDNwzB5rvWHGT3+EYp374nNg=;
-        b=MD0US5Ip95RRUmzp3ZU4EBun27yawGez+p6Pcu+eGu3tWwGNEH4oD9KNDLBiQgZJ4o
-         Gw/3G3q8+Y41hZFWS7vhy4cHAbV844XlO0NXlOAG7/Xh7yGqo55AemB+ywGt2P8kJn+o
-         c+2KHsx0Mp6CLyxWVCfAb1rXgiGRJlT3hx5egNmRE/ZI4vjiAt6qx3ZhzzT/EGMOagmU
-         m0UdjDVf6tYE9foTTfUGlfRYA5V1ojtSr2FufALAffnSaaaIr26KEe4+xlsEhirnoDWm
-         t4Wy8vq7s6gK3k4ozqFpkqjWMuTYwyutyIWKkVy5aBJnredA2c2Tq3zridNI6ptdNakW
-         u3WA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796621166; x=1797225966;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dJQJhtp64KB4u0AtKoyFDNwzB5rvWHGT3+EYp374nNg=;
-        b=ImDWd0i3+BVBrwlIzPHHpEzVepB27BAl0zc+S0ununYk0u91cA8A0ubNxFGzRIX2js
-         0icopihRiTD76T69IV1uo/6vXxWSttDDF1FcbMlAEhhUinOVNf8A78BA/ISguJD9PlGH
-         N7f+Osl2OYGjQwoW/mtZui+6JdSPxk0BuDtMeBVP4TO/ff9S4JRoa1IyPWfOizbbnjMu
-         1evn1ibGRDb2T7jJhP2iGwym8ilqDM17j3tBXkkw3+D7Z0s9XfbTRptWJlElXq6wH+sO
-         06Yse7HJlX1+oKu0HjxOHRE2sgH732sl+GmwXPspyjKf5wjJKYJ0HSkiy+4Lk3cPzN5t
-         SFFg==
-X-Forwarded-Encrypted: i=1; AL+hErFXvk0XsPGT1XmfZEXIvFlyAVIb2UD0VrYLKMbmLg2Jk/odx8UIksWUHomktYD1WBAtvWQHCjujzovgHLIymv8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+eehFkLxngqZWLjw2CccjOM4MenTN0rNwh59x8blO+ISmFy+I
-	KG1vN87IgacVhX7k08N+QdcP8Eixza2tSQjGgf3VtA0U8ZV+dhISYI0R
-X-Gm-Gg: AZFdTZe7H0K5dE+KECLlFmPPtDprZyXvVGL3S2HusLjLfw1WlQuTaUcTCIQ85qGtbNH
-	3SX6wu5VOMkvwIrxCA7qsntqe3/U/G3HNcGmkZh4njxRg59EdtIo+L5+AkcOJv45gqzECRMkgS1
-	qx7rf9eg38vhsBEcqLMzMDs/WH61V20KB+Lyn7HOct4vptTQNa+NE+Ce/38vBhx6q1kpTtSYQGO
-	oi9aP5idqnX6tX6qynXSayohO8FqIal0JmaumeJPQla6SxPJbGEkP1lSgyVUAaIAtMC2/iJ5fZl
-	hj/RqVGEJ2kNvt7hbsdnjvr2a9PXC5KUPEZu+DVlI1LBGaJE/SD4JNcLnKTBBiGUk8XIjLPc+DH
-	9XRNDK6d2BZZKKSi2WKl+bS2E/jUr3wmNKFOnTMX4fHwzsdK1jHvfIsUGExS87BpT82WanGDYn0
-	G0K4rWUkeJkRj4oBMVg3L+sdjZP4nxGmmiVBVCrDv3FTBZY7/5XStvuVWZJYy7SxWyQvW/foV7P
-	E0wpAn7eANkvWpEMfu98hQdmhLb0C5Zl+S3MihqVgb/A1iWM7lm2VSyEr+cJibri51hCyLzLTkT
-	7c7HehpcBqzpl7d2IbCtVFW+K+svPpW1kzxMou12iz727r79I8qTEbT0aELNFMz4x463CDef9u4
-	4cuyav/IS6v3i1PeOMYiQUNVzTplHc/puJA==
-X-Received: by 2002:a17:902:d50b:b0:2e4:b112:14d with SMTP id d9443c01a7336-2f1ba225b6cmr93334555ad.54.1796621165970;
-        Sun, 06 Dec 2026 21:26:05 -0800 (PST)
-Received: from localhost ([153.61.198.251])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c609sm42468695ad.34.2026.12.06.21.26.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 21:26:05 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 05:26:05 +0000
-Message-Id: <DNE91T23H6MF.38J1IOZR57FV0@gmail.com>
-Cc: "Andrii Nakryiko" <andrii@kernel.org>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu"
- <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa"
- <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Samuel Wu"
- <wusamuel@google.com>, "Shuah Khan" <shuah@kernel.org>,
- <linux-kselftest@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH bpf-next 2/3] libbpf: Load objects with weak typed ksyms
- on kernels without BTF
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: <gg@condado.dev>, =?utf-8?q?Geyslan_Greg=C3=B3rio_via_B4_Relay?=
- <devnull+gg.condado.dev@kernel.org>, <bpf@vger.kernel.org>
-In-Reply-To: <20261205-libbpf-weak-typed-ksyms-no-vmlinux-btf-v1-2-77cc642f7d4b@condado.dev>
-References: <20261205-libbpf-weak-typed-ksyms-no-vmlinux-btf-v1-0-77cc642f7d4b@condado.dev> <20261205-libbpf-weak-typed-ksyms-no-vmlinux-btf-v1-2-77cc642f7d4b@condado.dev>
-Content-Transfer-Encoding: 8bit
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gti6E/ge
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA9731F0093B;
+	Mon,  7 Dec 2026 05:28:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796621323;
+	bh=PBvZWE7MSOpIFH61kGdAmiRLPd2g6sQjw7aP6O5p7EM=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=gti6E/ge2X1yAfhpbNe+2mA0vUJ5J6chgt03YPUN5eEY5q+4mY91M/KPefEWx7xQC
+	 ZiP+PNQU1V1KB7/q+30onLgisOhlrzeuBGwt7bcRuV3iHbB0H/VjZofNK22cv9tTaf
+	 6nMwprX5J4WpvNvZihW0ABp0v+1jFipb4nlLURiAbdY7vNLAiqZ+eZuSsRqCKDukZ3
+	 DqQtbxU2dMuHzFN6+se5ylX4ufrB6TSyQRq6eU0GMhanR8eXB17dbc5F1p0czhHn/u
+	 EPZDIdhqLafqqSzVy7/4NYM58bXZLgeVFCoMOWnZMVm+fbFRPpxFe+GxeHHuAnlQwh
+	 j6suSeLeXMIzQ==
+Content-Type: multipart/mixed; boundary="===============2141725060935679485=="
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -108,65 +49,79 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Message-Id: <c1d63fa94ef4dce1fd56e8d0dacd860b023aded5c04292b4c98556d77e4ca515@mail.kernel.org>
+In-Reply-To: <20261207044042.3902629-6-jarkko@kernel.org>
+References: <20261207044042.3902629-6-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v11 05/29] mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
+From: bot+bpf-ci@kernel.org
+To: jarkko@kernel.org,fsdevel@vger.kernel.org
+Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
+ a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Mon,  7 Dec 2026 05:28:36 +0000 (UTC)
 
-On Sat, Dec 05, 2026 at 01:28 PM Geyslan Gregório via B4 Relay <devnull+gg.condado.dev@kernel.org> wrote:
-> Have obj_needs_vmlinux_btf() tell whether vmlinux BTF is required, or
-> optional because weak typed ksyms are its only users. When it is
-> optional and libbpf finds no usable kernel BTF, go on without it.
-> bpf_object__resolve_externs() then skips the typed ksym lookup, and the
-> ksyms stay unresolved.
+--===============2141725060935679485==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-No need for the enum.
-bpf_object__resolve_externs() already rejects unresolved strong ksyms.
-So the ksym lookup can load vmlinux BTF itself and ignore -ESRCH.
+> mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
 
--ESRCH is also the error when the kernel has the kfuncs, but the process
-doesn't see /sys/kernel/btf. So keep the pr_warn().
+TL;DR: The "root can be installed only once" claim for MOVE_MOUNT_T_MNTNS "/"
+may not hold: a task in the namespace can umount the root with MNT_DETACH,
+letting a second root be installed. Fix the docs or add real one-shot state?
 
-Reduce the selftest in patch 3 to bare minimum.
-Use proper kernel style comments.
+> diff --git a/fs/namespace.c b/fs/namespace.c
+> --- a/fs/namespace.c
+> +++ b/fs/namespace.c
 
-The diff on top of patch 1:
+[ ... ]
 
-diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-index 2b188e6..595a865 100644
---- a/tools/lib/bpf/libbpf.c
-+++ b/tools/lib/bpf/libbpf.c
-@@ -3740,7 +3740,6 @@ static bool obj_needs_vmlinux_btf(const struct bpf_object *obj)
- {
- 	struct bpf_program *prog;
- 	struct bpf_map *map;
--	int i;
- 
- 	/* CO-RE relocations need kernel BTF, only when btf_custom_path
- 	 * is not specified
-@@ -3748,15 +3747,6 @@ static bool obj_needs_vmlinux_btf(const struct bpf_object *obj)
- 	if (obj->btf_ext && obj->btf_ext->core_relo_info.len && !obj->btf_custom_path)
- 		return true;
- 
--	/* Support for typed ksyms needs kernel BTF */
--	for (i = 0; i < obj->nr_extern; i++) {
--		const struct extern_desc *ext;
--
--		ext = &obj->externs[i];
--		if (ext->type == EXT_KSYM && ext->ksym.type_id)
--			return true;
--	}
--
- 	bpf_object__for_each_program(prog, obj) {
- 		if (prog->load_strategy == BPF_PROG_LOAD_STRATEGY_DISABLED)
- 			continue;
-@@ -9968,6 +9958,11 @@ static int bpf_object__resolve_ksyms_btf_id(struct bpf_object *obj)
- 	struct extern_desc *ext;
- 	int i, err;
- 
-+	/* no kernel BTF: typed ksyms stay unresolved, the caller rejects strong ones */
-+	err = bpf_object__load_vmlinux_btf(obj, true);
-+	if (err)
-+		return err == -ESRCH ? 0 : err;
-+
- 	for (i = 0; i < obj->nr_extern; i++) {
- 		ext = &obj->externs[i];
- 		if (ext->type != EXT_KSYM || !ext->ksym.type_id)
+> +/**
+> + * move_mount_mntns - move a mount tree into a target mount namespace
+[ ... ]
+> + * Attach a detached anonymous mount tree to the mount namespace referred to
+> + * by @to_dfd. If @to_pathname is "/", the tree becomes the initial root mount
+> + * on top of the nullfs root of an empty mount namespace, which can happen only
+> + * once. Otherwise @to_pathname must be relative and is resolved beneath the
+> + * live root of the target mount namespace.
 
-pw-bot: cr
+The kernel-doc says installing "/" "can happen only once", and the commit
+message says the root is attached "at most once".  Is that enforced?
+
+The only check is in do_move_mount():
+
+>  		if (flags & MNT_TREE_MNTNS_INIT) {
+>  			if (mp.parent != target_mnt_ns->root)
+>  				return -EBUSY;
+
+This only tests whether the nullfs root is covered right now.  Nothing
+records that a root was installed before, and nothing prevents the installed
+root from being removed.
+
+Consider this sequence.  A manager installs tree R on an empty namespace T
+with move_mount(..., T_fd, "/", MOVE_MOUNT_T_MNTNS).  When the source user
+namespace is inside T's owning user namespace, attach_recursive_mnt() leaves
+R unlocked, since child_user_ns == user_ns and cross_child_src is false.
+
+A task in T with CAP_SYS_ADMIN over T->user_ns can then call
+umount2("/", MNT_DETACH).  can_umount() and do_umount() accept this:
+check_mnt() passes, MNT_LOCKED is not set, mnt_has_parent(R) is true because
+the parent is nullfs, and MNT_DETACH skips the do_umount_root() special case.
+
+The nullfs root of T is now uncovered, so a second MOVE_MOUNT_T_MNTNS "/"
+call passes the mp.parent == target_mnt_ns->root test and installs another
+root.
+
+Should the comment and the commit message say that the root can be installed
+only while nothing covers the nullfs root?  Otherwise, does the code need
+real one-shot state?  The follow-up commit 1042982e4602 ("mount: Support
+MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS") keeps the same wording, so the
+series does not address this.
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47752458542
+--===============2141725060935679485==--
