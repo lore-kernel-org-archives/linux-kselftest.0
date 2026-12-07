@@ -1,162 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679560;
-	b=BbVhb/xajgKnmiOy9tTVbOsgpxzphheV1c+7QFAAGhArAfkxnIhShPGoJTdf3lWGDUko
-	 LYJxjbrtIKiLYOxBWkJciaU76P/LrZU5fVukDhdwmrlaX0MHbaLXH1ZF4HIP9VCoHxPPi
-	 waQ3GPRPbFmscl8zngZfeqLkozWezRJ6o0f5HYyQS9BvD7GixcqepiXPBfNc20jEAZhDP
-	 iW4goLV5eR8JDT5wQbENkjjrdMAX0lYv+eWBjliCWnXyMvYSaQ4DOLC6xEFxfPyt+MU+j
-	 FyG35qeieL0GMxilVQp9zyaIetqYHNCkJzdxjlP9+uwftAG8zxw/9y4Gz+vbqkkBruw==
+	t=1796679788;
+	b=dp+YKti5m0Y0bP9c4gMAVcPNF3M3h1ELV+INcbK4LQyGVwfZXdTPUvEMicw7n1ZUowv7
+	 boajXUQ0wy8XBpF5oy3UZguK5A12yMET/Z9hugXmlWMPKOXaNyOVbWVp1fwA6ug3QEXg+
+	 KBGi+PCY5vMzFPKM9xb5PGwoeAgmEYHK1u8rom5bizMUnasRCUdB053UQVSJ0Xc7hm1OA
+	 BOSeUQ8Any61/AiknjTwQEDQM9r7ImUgPvMjA2+DSUx0hWJ5djVSyFWSeriyQVA+JFlO5
+	 LwISnK5Ml2mx8kprVzuR1W//3Bbhri247vmP/GeoDzk8sBp+JqzF5YQO8iGe65CKocg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679560;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/F4voRpFwkC+coBnZlz5oi+kt/GuD+xMi8+V2SCxre0=;
-	b=2jnBFGDUSljVupNq6pVIcrZr/Vj5nkKZtb8rEYQRjYxirv0/7mYvbi0d/R/WHsHP4tPU
-	 m2uU1DuthTwd4kUF9L/BsolisnymEbXQ8j8qFGKqHknwNL5HFRMOZCWI5/Tm6RI+w70//
-	 /wkDlxlfV5uQ2L+BxVrjCriSyzUgfDkCQmMz085f6p7cuVeO6vOiEx93KC2PSThyXrGBX
-	 /d2yLbX8d8JbY1TKNfvXXsQWR1jLi32nJrAc5RrO0BbztHr9m1vPOQQvuuhHQ6FSmi5TD
-	 kapmBy967FT/M0qWm+k4eKJHOoBUj/t/eP0EG7O0sRvcXJibnoJZRLzyXFEbUqvu7GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679788;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=Z12dhtYGn4SoKvGRIudwPJQYvdKAviUZmte3tifcr14TFwZHUQLYfV6icGg1KSKPyGTp
+	 6sfzVvAjwDTotL4Vp1MI5tVAlUXh4JMv+AyDeG32CriJCBRr5F/+hNL+iBeSmg7TyKCvG
+	 yKxL5PU9+iDtrdUWRee0LCP3UHXgLsnGlkcAoMlDMSTh1Ak+l/2Vawvxf6kXzNGGiGkV/
+	 TkDvchte+9bsfwFLWLNxmoxyMzeOpWH4/hnIoW0PieRC8NoaYQCOGwPIn+I52YSmRLDAG
+	 mN2CyET6P6NUnXFBs0C7nDFJqL+hOX0akDjH4LU5IV7TUs4BTJnzd1E0cEVgxz3uXEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudflare.com;
-	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=HxvGdIpb;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfw3YYdS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C9F606A330
-	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 21:39:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82C9F606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ADA7606A335;
+	Mon,  7 Dec 2026 21:43:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=HxvGdIpb
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-49d05d51553so26274225e9.2
-        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 13:39:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796679558; x=1797284358; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/F4voRpFwkC+coBnZlz5oi+kt/GuD+xMi8+V2SCxre0=;
-        b=HxvGdIpb/Tse+FMF6n9gJ1Jf8CaD0D9x9Mxybm/6N5NxUmJmv92Wr9XsyjO/odCven
-         XuiY3mAt/jqAgJxAYqOGI/fNPzAGZE/Onbk1LZyzRIzyhPtJ9KRIXDwt+fHGbCzgckpx
-         mBBrX6rwpBX6J34cPksTJTvzCXWChCInfDRFw5VbJcSsA0mv91fZzesbk1UOOLn56Mq3
-         C4OjjrNM3vaVk3HEWKV7gDlFY9RwwCNUC2LgC1yNHEs48oLVQOYg2iiYKGcIyLUKoSI4
-         Q5ig4hJKdjaKX25L814oflF8N6wNuqvS/VO5mAMJoW9BuXOhQ155xDqMblDXFQI6aC1r
-         SEWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679558; x=1797284358;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/F4voRpFwkC+coBnZlz5oi+kt/GuD+xMi8+V2SCxre0=;
-        b=dsoNVrFfGGSKE63KqZZ1STJS17uJW/5FEnXK/dI6l/ltzuzWNVGiDf23YJE7XLN0aL
-         6cT+abIJlAk547sGtJ3yIOI7/4gcQ4amALGegTrEQk3IfH+Ft3q+WpHICB06Iul2GmKp
-         uiSaDb/3/yBQMLn97quVmqAj5w5hLn7EUFJkoxHzoUW6VfbX+G+CNdlk2rfmyQYND1A2
-         788sOCRISzzF6SntiSmKpuOZZPzTSN7GsQuTn647MZQbnn3KqaXo/ooO3VR/bAZY7Tn0
-         2YM8LllD3NCVvAuZ0i2g8xS6I4eLdLJcoS04vCIbRTwz/aEMPqqiJ8LNKaGPMcltR3tQ
-         gqqw==
-X-Forwarded-Encrypted: i=1; AL+hErF5d/gb/h+iFihRf+buZp70gCreyKm4A4CMcECFu1gv8WfdrwCLthSbKXvL77fj0FQB+Fc7TwsqsREPbKSumvw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8KBibsFWmRnlUG7ers/SVdCIyIahBnPbWO1LGTUd+i569glEJn
-	bVhsbkv3g/KqZnt2wcGJAjbo1jAp0zlYw0aQw+z5V+vhcJM+LZ7o+ZvRY4lXn1+l28Q=
-X-Gm-Gg: AZFdTZeLc146D+1h5daDyUXr7ouji5l52xDnPPIweZUCxsIosjmZ1hd6gSCSdY5iqn8
-	Q/NLaqtWEnhlqSg2VxurBi8mtDBIodQ87soWND+6nGwa9L5Dek57h0x48sYxv0HQ0ebaVOBCWt1
-	WpytEIGmN7Q+4GMSFqdKUmg+dP1tIpOily+rSUtJbRDjcc86qNQdGkoqgu2byssSL15pbL9QNFG
-	zNNz2xyrUq8XY1Cab95XlK+PGEQ9gwY8d5eZLv+BldacWEGuWASOrkMvajxHJSdaIaPDRdo8fbJ
-	s8k4m989QM8XoFcY0HTphovzcncolW62sgVsbjvg8Vvao0GBhCdknLyxL+NHvdZFhHoVDfYYLCw
-	cyAfN54ty6PDrlMq3eTvAsuOw2QIVkFZ5O3fTfJkM9ek+paWLt2PIXRhq6/9TM4O2mT5PMbH1L1
-	nrANSkRv2VDUGMBg1a31c8Y4DpAKdRYmIU4RNo+zGjHhVJ8v6wdWqYt3OnusICFZ8at5rzo9iuK
-	KlklaQM+cFq3k8+FVQHMXeHDih9UN1LUKzWQyZKCtOREgPiDf+peLdbMJIEUTs/IJkq/f1xHcJI
-	ErMgkYp4UxdeImCQEfD2KgLFVAVayFMnFIrHHsoOloFS+VaOLwkHUW4WGcN9ib6l/2RZcIjJru4
-	j4ic=
-X-Received: by 2002:a05:600c:8b67:b0:4bb:e1f0:1fd6 with SMTP id 5b1f17b1804b1-4bbeb6fbfa9mr256704225e9.4.1796679557937;
-        Mon, 07 Dec 2026 13:39:17 -0800 (PST)
-Received: from L9JK9NPFH9 ([104.28.20.63])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c01020sm15462415e9.15.2026.12.07.13.39.08
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 07 Dec 2026 13:39:16 -0800 (PST)
-From: Tianyi Gao <tianyi@cloudflare.com>
-To: Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Simon Horman <horms@kernel.org>,
-	David Keogh <dkeogh@amazon.com>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Nimrod Oren <noren@nvidia.com>,
-	Alasdair McWilliam <alasdair@mcwilliam.dev>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Breno Leitao <leitao@debian.org>,
-	=?UTF-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
-	Danielle Ratson <danieller@nvidia.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	bpf@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	kernel-team@cloudflare.com,
-	nh-open-source@amazon.com,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	"Remy D. Farley" <one-d-wide@protonmail.com>,
-	Amery Hung <ameryhung@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Roulin <aroulin@nvidia.com>,
-	Anil Kaushik <anilkaushikwireless@gmail.com>,
-	Demos Ra <demosthenes.ra@gmail.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Hangbin Liu <hangbin.liu@linux.dev>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Joe Damato <joe@dama.to>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Li RongQing <lirongqing@baidu.com>,
-	Louis Scalbert <louis.scalbert@6wind.com>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Martin Karsten <mkarsten@uwaterloo.ca>,
-	Matt Bobrowski <mattbobrowski@google.com>,
-	Michael Bommarito <michael.bommarito@gmail.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Song Liu <song@kernel.org>,
-	Thorsten Leemhuis <linux@leemhuis.info>,
-	Wang Zhan <wang.zhan@smartx.com>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zhou Qiuyue <n0ps1edzz@gmail.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jeff Layton <jlayton@kernel.org>,
-	Tianyi Gao <tianyi.gao@linux.dev>
-Subject: Re: [PATCH net-next v3 09/11] veth: add VETH_INFO_TX_EXTRA_HEADROOM
-Date: Mon,  7 Dec 2026 21:39:05 +0000
-Message-ID: <20261207213905.78690-1-tianyi@cloudflare.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <CA+FuTSc4e4eVR6My20uUynjMQ8sPPLoj4iT1oJ4BAF3RJuSMJw@mail.gmail.com>
-References: <20261124175824.60470-1-tianyi@cloudflare.com> <20261124175824.60470-10-tianyi@cloudflare.com> <CA+FuTSc4e4eVR6My20uUynjMQ8sPPLoj4iT1oJ4BAF3RJuSMJw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfw3YYdS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62DDF1F00936;
+	Mon,  7 Dec 2026 21:43:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796679787;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hfw3YYdSMKyrpfCBiqmZgr6oLLeDYL+bUJjKRaxLgVGarD4HqQdsdEyGGsIpBXn6D
+	 fGd1exxt38n5nvenKHSePjmmPn980B2tbbYsSAK3yLF2i85tbe/TqbaLfc/FNnKmV8
+	 fT45RQYJKh6flPPU966gYH5gh6SfhFvKiGgRaK4cLEml8FyyhtYN4HUz2Ix9RuPq4u
+	 gUaYk7q/0IpKTok2FxB5rGFA881Bl67wpjNFh9+IA9sXG/gfcveeDNqlpdiZ+aex7k
+	 3x2PX0tjSKKnwmqKAkP+zkOXG8s1IafKgN7yR9rGrd2O7xeD7Ccu5kWKdu6w4tK6oL
+	 c/epzd9AkRRgA==
+From: netdev-bot+sinfo@kernel.org
+To: Xin Xie <xiexinet@gmail.com>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
+ willemb@google.com, shuah@kernel.org, kees@kernel.org, petr.wozniak@gmail.com,
+ qingfang.deng@linux.dev, fmaurer@redhat.com, luka.gejak@linux.dev,
+ bigeasy@linutronix.de, xiaoliang.yang_1@nxp.com, skhawaja@google.com,
+ liuhangbin@gmail.com, stable@vger.kernel.org, sdf.kernel@gmail.com,
+ lukma@denx.de, fmancera@suse.de, danishanwar@ti.com
+Subject: Re: [PATCH net v11 0/3] net: hsr: fix super-packet forwarding
+Date: Mon, 07 Dec 2026 21:43:05 +0000
+Message-ID: <179667978591.3307.1766115082988706789@kernel.org>
+In-Reply-To: <20261207213652.1989-1-xiexinet@gmail.com>
+References: <20261207213652.1989-1-xiexinet@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -166,113 +67,22 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
 
-Hi Willem,
+Hi!
 
-Thanks for the review.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-On Thu, 3 Dec 2026 03:17:37 +0000, Willem de Bruijn wrote:
-> On Tue, Nov 24, 2026 at 12:59 PM Tianyi Gao <tianyi@cloudflare.com> wrote:
-> > ---
-> >  Documentation/networking/netdevices.rst |  5 +++
-> >  drivers/net/veth.c                      | 44 +++++++++++++++++++++++++
-> >  include/linux/netdevice.h               |  5 +++
->
-> veth and core networking code should be split.
->
-> a callback just for this is unfortunate.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-I will remove the callback in v4. This also removes the core code
-from 9/11, so it changes only veth.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-> >         unsigned int            requested_headroom;
-> > +       unsigned int            tx_extra_headroom;
->
-> u16 to be consistent with tx_extra_headroom in net_device?
->
-> consider reducing both even to 8b to minimize overhead (even if it
-> fits in holes today, that is opportunity cost).
-
-See below.
-
-> > +static unsigned int veth_get_tx_extra_headroom(const struct net_device *dev)
-> > +{
-> > +       const struct veth_priv *priv = netdev_priv(dev);
-> > +
-> > +       return priv->tx_extra_headroom;
-> > +}
->
-> Let's avoid this complexity with the added callback.
->
-> If all sources just add their length, then they can also subtract it
-> unconditionally.
->
-> Downside is some overallocation, e.g., in the case of XDP. Is that
-> problematic, does it cause a fall-over to a next bigger buddy
-> allocator order?
-
-Yes, if needed_headroom is not 0. For example, a bridge with a vxlan
-port sets needed_headroom to 64. A fixed 256 on top of that gives 320
-bytes of headroom, against 256 in v3. Then an IPv4 UDP packet needs
-kmalloc-4096 instead of kmalloc-2048 from a payload of 1350 bytes. In
-v3 this starts at 1414 bytes. For IPv6 the two limits are 1337 and
-1401 bytes.
-
-Jesper suggested 192 instead of 256 for generic XDP and veth [1]. With
-192 in total, every payload up to 1472 bytes stays in kmalloc-2048,
-with or without the bridge. That is a separate change, so I will keep
-XDP_PACKET_HEADROOM in v4.
-
-> If the issue is that needed_headroom can change between XDP adding and
-> removing with it, then perhaps keep an extra net_device field just for
-> xdp_headroom instead. Easier done if both can be u8 (words, for
-> instance).
-
-Yes, openvswitch changes it in ovs_update_headroom() under ovs_mutex
-only. So needed_headroom can change at any time.
-
-I will take this approach in v4. The XDP part moves out of
-tx_extra_headroom into a new xdp_headroom field next to
-needed_headroom. tx_extra_headroom, xdp_headroom and the copy in
-veth_priv are all a u8 in units of 4 bytes.
-
-> Then the arithmetic between needed_headroom, tx_extra_headroom and
-> xdp_headroom has to be done on every allocation, but they're all
-> adjacent and two adds are not expensive.
-
-An XDP attach on the peer sets xdp_headroom to 256 bytes, and a
-detach sets it to 0. Each allocation reserves, in bytes:
-
-    min(max(needed_headroom, xdp_headroom) + tx_extra_headroom,
-        needed_headroom + 512)
-
-needed_headroom is read at each allocation, so a later change takes
-effect at once.
-
-The extra headroom, XDP part included, is at most 512 bytes, as in
-v3. Any number of tcx programs can still be attached.
-tx_extra_headroom is the veth attribute plus their tags, capped at 512
-bytes.
-
-veth writes its attribute to tx_extra_headroom once, when it creates
-the pair. tcx keeps the capped value it added in struct tcx_entry, so
-a detach subtracts exactly what it added. For example, a veth
-attribute of 128 and two tcx tags of 256 give 512, and a detach of
-both gives 128 again. Therefore the core no longer needs the callback.
-
-The maximum of 512 bytes is 128 units. veth rounds up an attribute
-that is not a multiple of 4, and reports the rounded value. tcx
-rounds up the sum of the tags.
-
-I will also convert xdp_helper to getopt (4/11) as suggested, and keep
-the BPF maintainers in Cc.
-
-Let me know if you have any questions on the plan. I plan to post v4
-later this week.
-
-[1] https://lore.kernel.org/all/afe441ca-d616-4132-ae68-95d3ae5e111f@kernel.org/
-
-Thanks,
-Tianyi
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
