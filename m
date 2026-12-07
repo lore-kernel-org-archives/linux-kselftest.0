@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621590;
-	b=2RqULZwJMQagPCuuwslNx41Ofe2+41fIEW6K1Cobb/sqMAWwgsBzBiGcZ1enSaXgfc2B
-	 2ZKvuvGhNL1RQSqdXx1Ydll85MXCcubU2rT9jCmRfZhEl6f+P2PCMWNhmVSutpcuH/ceq
-	 51TuJL8TyG3GfFDIvbjDbMtoB2hSJeco6qbivoykciQj8A8lS2Y1PWAQ1j5G2t5lNp2GX
-	 9NAgq4tMQ99nSbTz8Ow3dauXYgP+K+W7L/UHeLI1nicd7096GocaFF9RMlYxtgFr9G4On
-	 LlMAZYPISlPiQxtZBWmTfCd/3V1exfTYixJ4bpvpaDeNz3LyMVmansWplZNhC/eiTqw==
+	t=1796621591;
+	b=EtjV25twhyAXzqNgz1fBU9SPN16bhANqkXzj0SkAvm/zRnmpgmu9yVRx9H+Ji5n0O3vq
+	 1uWw7DL75DWWR+0jPSCTZldxEQRt3hEW6Tiq/pKrZCdmG/S8560OmjhHy4aGoYBB75WzQ
+	 KvEAScaQ0/AnvCUehl0FPaQkyX4ADtsyzK/GAjUOzrkWJPsYmxHiNnQd4qc/B7Ucm+t+u
+	 5vzNFd6/Ze/SSl8kqXX7HSVC7gq2evnBMqR9TnKu3X/2rFvdBEKKygdjsaOdki4QyGTlp
+	 9k8e+8hDYUNsGEYqEmAFbWCvobJjxlUOBrdH9xNTfv7cNYAARsc5dsent7BOMC6DYNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621591;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HOC56KAC45YHMW57R3rMzc/c+PdLeXd8Ofg2i3Dq9TM=;
-	b=XCCdkpPRsUyN2ORUOemDGgKldFlOZXJOvX80cAkm5pSak48+qQ55kRbOfKYX7zVK8wrH
-	 4pVxeGiTAzlXne3MPonSTWZQmpzdwUxA+dgyYEiT331cwwRa9HlkFn+EGQCuBwldGW1A9
-	 sJLhowRM89CNrS+5TatoFlEhJODFRC+WxIr8EP74MQyxxFo6IRTxawL9ArqUEHVQLlFkw
-	 pdHkfMV0KoZTXamHVGHY6ga5MavxtbZC1ipO9DMQ7rO9tqrr8N4Q6KlyeJ9KkI9gzbkxV
-	 86dH39rKYQnYGOelPqfglsa4nrC+JXU5sKz7baYZMACMqxlbgKgYftGRNcX4N9pG+4w==
+	bh=dy89z4JJ3aSIduAZHWQGrbv4J81LxFuN3K/zmVh52c8=;
+	b=gVj2h4X1iUDup9HUARJoOHIjSZn9fUo9Y8MAUm87iqWrivIMIsDe8C1jkrKK/zRYmGXS
+	 W0qUAncNlOwjE+n/VTZ27UqkcOc/Zz71py1KvRC7xf3oJaYdU5rfiFGMtlXT6CPMhLpwA
+	 xUl+WVTPL+yp8a5p5pOE+DLJtfzfZRJVOUwmnMuEx+doe3pq+TJt2ysVwM19poKd5NM7u
+	 y+fhUPQDhfCi990LLvGXye2ovNk5q9gZhtoX6WhEjcUCqiBWZzCZfIrjbmJyN7npHUI2N
+	 aMWQKxeKaBkazNyrcjAfL0LU1NWYtpjtpVzfpBF/rEPAz3G/DAZJzbjZ/QIg4yI7Feg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lKH57ZeR;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZLNHeA0;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B4D606A339
-	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 05:33:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66B4D606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F22FD606A68B
+	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 05:33:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F22FD606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lKH57ZeR
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso27165965e9.1
-        for <linux-kselftest@vger.kernel.org>; Sun, 06 Dec 2026 21:33:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZLNHeA0
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-498f5fa5103so1855252f8f.2
+        for <linux-kselftest@vger.kernel.org>; Sun, 06 Dec 2026 21:33:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796621588; x=1797226388; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796621589; x=1797226389; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HOC56KAC45YHMW57R3rMzc/c+PdLeXd8Ofg2i3Dq9TM=;
-        b=lKH57ZeR9L7wbuic5Skez5wosBfTlb59UmcmWp1r1NMU7/WqTk6ev9vVWt/yxNaQ9Q
-         loGyX4WOJYzBhrZ5/BdVOgNox96VtDVWPPejdGT1OGJp1RHn58iVHQSPfiV2RGG+fmQY
-         f1V5u0nNgfn/DaiaSnG2Y8QiLl5rkzhbU66PU1D2FqAmKveGwyHsepQAKIVEzJ1rWpbq
-         t5WB+Uq0rVAmxEneqU9WgR3XCdx0TViJl+C9F4DmAd33oYblHHl9yqRoXDNDVNj0mlzu
-         xDtUybRN/fkBAtGxVf0CuBcpk88bFxGJ/v2NdYKn8oMRWcRWwbNyiDG/s8F3vSb7r+ui
-         8nUQ==
+        bh=dy89z4JJ3aSIduAZHWQGrbv4J81LxFuN3K/zmVh52c8=;
+        b=sZLNHeA0kes4IIyDXRKrN3Zhpr9oao9TUYJi1K9mjjzV0UNzQBqQvA3LDgxjGZ0p9H
+         YLHsMRk74VJ2w0CNMt+sH9ggSip3hTpFZrH6/VFIMB46P436TTOQ/mbE8A90E03xvjWs
+         BIshVY9cMNq5lY903dKCZkKK4XhWBT0gS9sXDMKJwf1IyUwICMGQ39giFupSfOapFDdH
+         LclLBXrUMbm1/GBLIh7pxzUE74rA6uhIm1HUBkhcR5Irfv/Wlv5grfkiSHWWEJds+Q/N
+         q0mqkJI3i0OUIfDtaBQxtvjQhQUItNg2tT3fareLihiXxdbByUCZVbnR0b6x4kIVNlvi
+         8evg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796621588; x=1797226388;
+        d=1e100.net; s=20260707; t=1796621589; x=1797226389;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HOC56KAC45YHMW57R3rMzc/c+PdLeXd8Ofg2i3Dq9TM=;
-        b=p+mKeBNbeGFL3px0ZXi+sCwT6HprC1uFclDP6SX3FJh7/IEXGzXHVQ+xvVrADWoxsB
-         OvvYoKlEQNr3gC5Fthdk+r2qle0g4j9XUEDQdzAwo0ktT0sVFi/yresldp8vlJojxmMk
-         hQze6fjBGtEu+7ZFGmBbZIhcoO9OJb8MzWS4WLMMWG6Q5wHfp04QjjKIjszGmAjJxe/R
-         bOXz0JRTt+uj2El88BAftkG6jI84Q38BT3knrn9bKRguLaX/feM88T5j/cGEQ+CaKer8
-         jGgXNeE0hDzQwZkUUXyke0IPUOQ1Cmu2SZFb7+L27sevE7jyCZVoerXBjUWXcKbyxFZo
-         8aXg==
-X-Forwarded-Encrypted: i=1; AL+hErG8KuFl5BtL7si+2ItfyaqhOq3QK4LE9GZZf7WV8fOOfkA685W6L9SMx43LIKWFRlx2ZWBC+KpFdtZ71A4uCpU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/raA6bHBSMd5fSBzVNwNbZIUafBvm2K8g3aMsRu7vYn3o0muYl
-	UXYu9GVJIyEaF5CYm1DoVik7lEX+HGHMuujfx9zj8UZVIsaP5oqjpOtb
-X-Gm-Gg: AZFdTZcpTZghoqNCQFBDnt0PacSIPIhW8DxegZvrx27mEMWYjadpCjhGFEXphcmSlXf
-	wCHsAUypwUYNpLKvYtDyXsoBWpkeWJ0TmgYp1v5XnIx/DqxP+Y6DCntlCFBhJ3ByaiREXp0DViF
-	/4YmBGDrMo4ALd2NG+E3wOgzDpr/EfeKlJRDJ+y6xEPVnqwnrJ+fCTCZeYr5mnbYnDJzRSqAFOn
-	8Pf8d9v18l+jWwwP9g5gqDsl7sCeBFqP7dervMTyUQVwTy4bolkxeK9NxScU1vCctt5tyEAjBLl
-	0r/akExylDdTfrGOesVHixqELXGviIkY9cnN+FwEAwM6ZV+gM4eT4fFiAXmzcp1xcSEwId86w4p
-	EE4O8XsBCVQ7AdNhBipui3F6QJpy2pTefKHaV4N+ycdfkZ8sjFm69Sht4w1bdYyc130mSOIwR3e
-	Hmasn9VQnUrgRey6Yx1SN8f5UdAtDAw27yYZFMUBIO0pHDo9AUHzTvBDE5oNmS9OxAqlrPo2Rxg
-	Q8FMIDoQPlWz9BbyDbV1TaFE+vvz2lbEmLglGUo2JWCIy2uZ6bWbBpjB1S706fGnbAWui1C81kl
-	pGCECMsbgZqygF6Lg3w326LdQxyDbuS0c4qDJnIMOaBwUli4
-X-Received: by 2002:a05:600d:13:b0:4a1:f8cb:7d70 with SMTP id 5b1f17b1804b1-4bbeb8e297amr138421445e9.24.1796621587822;
-        Sun, 06 Dec 2026 21:33:07 -0800 (PST)
-Received: from localhost ([2a03:2880:31ff:5c::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea285924sm279793535e9.6.2026.12.06.21.33.07
+        bh=dy89z4JJ3aSIduAZHWQGrbv4J81LxFuN3K/zmVh52c8=;
+        b=SAM9FcHogP30Xbp0GqBdTiXJ1Pj8U35q7JCOq2FqoEeV8E6wtluPO4FViHwFYS8BUO
+         zvDi1A/IpUdwolkvbzcceJ124U8hq7BiQvivikI++MVdwoAj71fK9dPDRA+nf812VvkO
+         AK3ITqKn3nOr3cUQG6AyCLWnXXmH6wGLCUEL9QM2vkXyIIOeH/1vUl1ebptqTBmvGOPu
+         wQgY8FcOILk1IVG8S5vk+Vc4MNdAeOvv9lTNj0yv72R45TCleLXRYapu+DA9Sx1o2H/u
+         o9zAAa11ml32StW3UAo5cOb2Xr5zExh4U5Dk8KEaJReiHtIg3HHEfEy7k2eWW4YYVO46
+         MfXw==
+X-Forwarded-Encrypted: i=1; AL+hErFlXVAuy4WXAUzBA9HlG05XeUpHo1+lwWB/9TM4bFaWTeQr7klKncsPwEoC9yXRB98n86OkTR7GRfF4apAK0+M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/UtRG1fNXnh0doqRDwRLnPvHt9LzpJO5WpXCx1LykoOwzHEQp5
+	rJhc/WfB0VNnwhJdgJRuSkBM2wibjPh3Hlzt6/nI92KwfgSX3VznpMUu
+X-Gm-Gg: AZFdTZcjRx1eIrvVJ38C4NL5JbzmUo5LF7B3KHdERac+y6KWFCllsKF22oHgLgumC7P
+	wbAYj7OqsIfSyXLaSwvmb+r36VslFNmPVJfphYbGB0+yMMjEufOWOCurkvxQc6A3JpXjuOZnaq/
+	1r1qMpRrmgO7OXXwjMdDB9kc06N+l9cYRSMw0JFXP/4fJ+pNLOf1+s8IcQCwAICQhyPH+05GA3h
+	6y9X/mH+y+fqh3iYyCST1YdR98acapUwHX/IZEvSIo5xtuQ3wLP5+aH/2c5sHjf2Rw1nDFi1nyx
+	P0gxM4A2NRSoUd9w7nhV5qhK/QKhcZIBEZbA4J0S0yYe7uVt6s9EyVCS1HyS7wx+por3O45vid1
+	ki3QNFnn2DJFP/17Ya+KPtBR72V6VpGw6IHcw7J/N4E+DfLXa28i0L9/BzLAxw6gaoPGczTWaiN
+	40z1r5GUGLGMneOSc8o+LfhFklHdzQrdm7AElJ+qBUpt+iv20Sgmcb7jKjt0jcs6DHjEGxiefxh
+	r4VyVcj89PHl77OnCDSAKeaP/U9vzfRrEZmAlmgrtw7PblIi+IlxICbbklZkh3+dXwIM9vgj2uc
+	excIEPsC6nQPIxtWap2VT0bS9Nc=
+X-Received: by 2002:a05:600d:82e4:b0:4a7:76fa:87e9 with SMTP id 5b1f17b1804b1-4bbeb8eb938mr193183675e9.21.1796621589213;
+        Sun, 06 Dec 2026 21:33:09 -0800 (PST)
+Received: from localhost ([2a03:2880:31ff:c::])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe008d0c8sm385876185e9.6.2026.12.06.21.33.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 21:33:07 -0800 (PST)
+        Sun, 06 Dec 2026 21:33:08 -0800 (PST)
 From: Mohsin Bashir <mohsin.bashr@gmail.com>
 To: netdev@vger.kernel.org
 Cc: andrew+netdev@lunn.ch,
@@ -88,9 +88,9 @@ Cc: andrew+netdev@lunn.ch,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v2 01/11] selftests: drv-net: Iperf3Runner: Support UDP and server side results
-Date: Sun,  6 Dec 2026 21:32:55 -0800
-Message-ID: <20261207053305.1619757-2-mohsin.bashr@gmail.com>
+Subject: [PATCH net-next v2 02/11] selftests: drv-net: Add tc-flower police offload test
+Date: Sun,  6 Dec 2026 21:32:56 -0800
+Message-ID: <20261207053305.1619757-3-mohsin.bashr@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261207053305.1619757-1-mohsin.bashr@gmail.com>
 References: <20261207053305.1619757-1-mohsin.bashr@gmail.com>
@@ -107,117 +107,181 @@ Content-Transfer-Encoding: 8bit
 
 From: Mohsin Bashir <hmohsin@meta.com>
 
-Iperf3Runner only runs TCP and reports results on the client. Tests that
-rate limit traffic on the receive side need to send UDP at a given rate and
-read the per-interval results on the server. Add a json option to
-start_server() and udp_mbit, length and omit options to start_client().
+Add tc_flower_police.py to test tc flower police offload, starting with the
+offload flags. A skip_sw rule must be reported as in_hw and a skip_hw rule
+must not.
 
-The defaults keep the current command lines, so existing users are not
-affected. start_server() now also stops the server if it does not start
-listening in time.
+The rules match on the destination IPv6 address, so the test needs
+LOCAL_PREFIX_V6. Tests skip if the device does not offload the rule and
+report XFAIL if hw-tc-offload cannot be turned on.
 
 Signed-off-by: Mohsin Bashir <hmohsin@meta.com>
 ---
- .../selftests/drivers/net/lib/py/load.py      | 49 ++++++++++++++-----
- 1 file changed, 36 insertions(+), 13 deletions(-)
+ .../testing/selftests/drivers/net/hw/Makefile |   1 +
+ tools/testing/selftests/drivers/net/hw/config |   2 +
+ .../drivers/net/hw/lib/py/__init__.py         |   4 +-
+ .../drivers/net/hw/tc_flower_police.py        | 103 ++++++++++++++++++
+ 4 files changed, 108 insertions(+), 2 deletions(-)
+ create mode 100755 tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 
-diff --git a/tools/testing/selftests/drivers/net/lib/py/load.py b/tools/testing/selftests/drivers/net/lib/py/load.py
-index f337b576c4b4..97d91f55e11f 100644
---- a/tools/testing/selftests/drivers/net/lib/py/load.py
-+++ b/tools/testing/selftests/drivers/net/lib/py/load.py
-@@ -2,7 +2,7 @@
- 
- import re
- import time
--import json
-+import json as _json
- from dataclasses import dataclass
- 
- from lib.py import ksft_pr, cmd, ip, rand_port, wait_port_listen
-@@ -26,39 +26,62 @@ class Iperf3Runner:
-         self.server_ip = server_ip
-         self.client_ip = client_ip
- 
--    def _build_server(self):
-+    def _build_server(self, json):
-         cmdline = f"iperf3 -s -1 -p {self.port}"
-         if self.server_ip:
-             cmdline += f" -B {self.server_ip}"
-+        if json:
-+            cmdline += " -J"
-         return cmdline
- 
--    def _build_client(self, streams, duration, reverse):
-+    def _build_client(self, streams, duration, reverse, udp_mbit, length,
-+                      omit):
-         host = self.env.addr if self.server_ip is None else self.server_ip
-         cmdline = f"iperf3 -c {host} -p {self.port} -P {streams} -t {duration} -J"
-         if self.client_ip:
-             cmdline += f" -B {self.client_ip}"
-         if reverse:
-             cmdline += " --reverse"
-+        if udp_mbit is not None:
-+            cmdline += f" -u -b {udp_mbit}M"
-+        if length is not None:
-+            cmdline += f" -l {length}"
-+        if omit:
-+            cmdline += f" -O {omit}"
-         return cmdline
- 
--    def start_server(self):
-+    def start_server(self, json=None):
-         """
--        Starts an iperf3 server with optional bind IP.
-+        Starts an iperf3 server with optional bind IP. With @json the
-+        server prints its results as JSON when the client is done,
-+        including the bytes it received in each interval, or sent if the
-+        client runs with @reverse.
-         """
--        cmdline = self._build_server()
-+        cmdline = self._build_server(json)
-         proc = cmd(cmdline, background=True)
--        wait_port_listen(self.port)
-+        try:
-+            wait_port_listen(self.port)
-+        except Exception:
-+            # Do not leave a server behind that waits for a client
-+            proc.process(terminate=True, fail=False)
-+            raise
-         time.sleep(0.1)
-         return proc
- 
--    def start_client(self, background=False, streams=1, duration=10, reverse=False):
-+    def start_client(self, background=False, streams=1, duration=10, reverse=False,
-+                     udp_mbit=None, length=None, omit=0):
-         """
--        Starts the iperf3 client with the configured options.
-+        Starts the iperf3 client with the configured options. TCP is used
-+        unless @udp_mbit gives the UDP rate to send at, in Mbit/s. The
-+        rate applies to each of the @streams. @length is the read/write
-+        buffer size (the UDP payload size) and @omit the number of seconds
-+        to run before measuring.
-         """
--        cmdline = self._build_client(streams, duration, reverse)
-+        cmdline = self._build_client(streams, duration, reverse, udp_mbit,
-+                                     length, omit)
-         kwargs = {"background": background, "host": self.env.remote}
-         if not background:
--            kwargs["timeout"] = duration + 5
-+            kwargs["timeout"] = duration + omit + 5
-         return cmd(cmdline, **kwargs)
- 
-     def measure(self, reverse=False):
-@@ -73,8 +96,8 @@ class Iperf3Runner:
-         if result.ret != 0:
-             raise RuntimeError("iperf3 failed to run successfully")
-         try:
--            out = json.loads(result.stdout)
--        except json.JSONDecodeError as exc:
-+            out = _json.loads(result.stdout)
-+        except _json.JSONDecodeError as exc:
-             raise ValueError("Failed to parse iperf3 JSON output") from exc
- 
-         intervals = out.get("intervals", [])
+diff --git a/tools/testing/selftests/drivers/net/hw/Makefile b/tools/testing/selftests/drivers/net/hw/Makefile
+index 429cb545a4f0..809d84358d95 100644
+--- a/tools/testing/selftests/drivers/net/hw/Makefile
++++ b/tools/testing/selftests/drivers/net/hw/Makefile
+@@ -47,6 +47,7 @@ TEST_PROGS = \
+ 	rss_drv.py \
+ 	rss_flow_label.py \
+ 	rss_input_xfrm.py \
++	tc_flower_police.py \
+ 	tls_hw_offload.py \
+ 	toeplitz.py \
+ 	tso.py \
+diff --git a/tools/testing/selftests/drivers/net/hw/config b/tools/testing/selftests/drivers/net/hw/config
+index 081155bf7847..f16d22215f09 100644
+--- a/tools/testing/selftests/drivers/net/hw/config
++++ b/tools/testing/selftests/drivers/net/hw/config
+@@ -13,8 +13,10 @@ CONFIG_IPV6=y
+ CONFIG_IPV6_GRE=y
+ CONFIG_IPV6_SIT=y
+ CONFIG_IPV6_TUNNEL=y
++CONFIG_NET_ACT_POLICE=y
+ CONFIG_NET_CLS_ACT=y
+ CONFIG_NET_CLS_BPF=y
++CONFIG_NET_CLS_FLOWER=y
+ CONFIG_NET_DEVMEM=y
+ CONFIG_NET_IPGRE=y
+ CONFIG_NET_IPGRE_DEMUX=y
+diff --git a/tools/testing/selftests/drivers/net/hw/lib/py/__init__.py b/tools/testing/selftests/drivers/net/hw/lib/py/__init__.py
+index 4077f5f1a1be..96f2f5659c23 100644
+--- a/tools/testing/selftests/drivers/net/hw/lib/py/__init__.py
++++ b/tools/testing/selftests/drivers/net/hw/lib/py/__init__.py
+@@ -23,7 +23,7 @@ try:
+         NlError, RtnlFamily, DevlinkFamily, PSPFamily, Netlink
+     from net.lib.py import CmdExitFailure
+     from net.lib.py import bkg, cmd, bpftool, bpftrace, defer, ethtool, \
+-        fd_read_timeout, ip, rand_port, rand_ports, wait_port_listen, \
++        fd_read_timeout, ip, rand_port, rand_ports, tc, wait_port_listen, \
+         wait_file, ctl_file_write, tool
+     from net.lib.py import bpf_map_set, bpf_map_dump, bpf_prog_map_ids
+     from net.lib.py import KsftSkipEx, KsftFailEx, KsftXfailEx
+@@ -40,7 +40,7 @@ try:
+                "NlError", "RtnlFamily", "DevlinkFamily", "PSPFamily", "Netlink",
+                "CmdExitFailure",
+                "bkg", "cmd", "bpftool", "bpftrace", "defer", "ethtool",
+-               "fd_read_timeout", "ip", "rand_port", "rand_ports",
++               "fd_read_timeout", "ip", "rand_port", "rand_ports", "tc",
+                "wait_port_listen", "wait_file", "ctl_file_write", "tool",
+                "bpf_map_set", "bpf_map_dump", "bpf_prog_map_ids",
+                "KsftSkipEx", "KsftFailEx", "KsftXfailEx",
+diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+new file mode 100755
+index 000000000000..a87db0324b71
+--- /dev/null
++++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+@@ -0,0 +1,103 @@
++#!/usr/bin/env python3
++# SPDX-License-Identifier: GPL-2.0
++"""Test HW offload of tc-flower rules with a police action on ingress."""
++
++import ipaddress
++from lib.py import ksft_run, ksft_exit
++from lib.py import ksft_eq
++from lib.py import CmdExitFailure, KsftSkipEx, KsftXfailEx, KsftFailEx
++from lib.py import NetDrvEpEnv
++from lib.py import set_ethtool_feat
++from lib.py import cmd, defer, ethtool, tc
++
++
++def _setup_clsact(cfg):
++    feats = ethtool(f"-k {cfg.ifname}", json=True)[0]
++    try:
++        set_ethtool_feat(cfg.ifname, feats, {"hw-tc-offload": True})
++    except CmdExitFailure as ex:
++        raise KsftXfailEx("Cannot turn hw-tc-offload on") from ex
++    res = cmd(f"tc qdisc add dev {cfg.ifname} clsact", fail=False)
++    if res.ret:
++        raise KsftSkipEx(f"Cannot add clsact qdisc: {res.stderr.strip()}")
++    defer(tc, f"qdisc del dev {cfg.ifname} clsact")
++
++
++def _local_prefix(cfg):
++    cfg.require_ipver("6")
++    prefix = cfg.env.get("LOCAL_PREFIX_V6")
++    if not prefix:
++        raise KsftSkipEx("LOCAL_PREFIX_V6 required")
++    net = ipaddress.IPv6Network(prefix, strict=False)
++    if ipaddress.ip_address(cfg.addr_v["6"]) in net:
++        raise KsftSkipEx("LOCAL_V6 must not fall within LOCAL_PREFIX_V6")
++    return net
++
++
++def _police(rate_mbit):
++    return (f"action police rate {rate_mbit}mbit burst 1m "
++            "conform-exceed drop/ok")
++
++
++def _try_filter(cfg, rule, action, pref):
++    res = cmd(f"tc filter add dev {cfg.ifname} ingress pref {pref} handle 1 "
++              f"{rule} skip_sw {action}", fail=False)
++    if res.ret == 0:
++        defer(cmd, f"tc filter del dev {cfg.ifname} ingress pref {pref}",
++              fail=False)
++    return res.ret == 0, res.stderr.strip()
++
++
++def _add_filter(cfg, rule, action, pref):
++    added, err = _try_filter(cfg, rule, action, pref)
++    if not added:
++        raise KsftSkipEx(f"Rule not offloaded: {err}")
++
++
++def _filter_info(cfg, pref):
++    data = tc(f"filter show dev {cfg.ifname} ingress pref {pref}", json=True)
++    for entry in data:
++        if "options" in entry:
++            return entry["options"]
++    return None
++
++
++def _check_in_hw(cfg, pref, expect=True):
++    info = _filter_info(cfg, pref)
++    if info is None:
++        raise KsftFailEx(f"No filter at pref {pref}")
++    ksft_eq(bool(info.get("in_hw")), expect, f"in_hw for pref {pref}: {info}")
++
++
++def _ctrl_rule(cfg, i=0):
++    # The rule sees no traffic, so its address is not added
++    net = _local_prefix(cfg)
++    if i + 1 >= net.num_addresses:
++        raise KsftSkipEx("LOCAL_PREFIX_V6 too small for the control rules")
++    return f"protocol ipv6 flower dst_ip {net[i + 1]}"
++
++
++def offload_flags(cfg):
++    """
++    Check that a skip_sw police rule is offloaded and reported in_hw, and
++    that a skip_hw rule is not.
++    """
++    _setup_clsact(cfg)
++    _add_filter(cfg, _ctrl_rule(cfg, 0), _police(100), pref=10)
++    _check_in_hw(cfg, 10)
++    # A software-only rule only needs flower and act_police
++    tc(f"filter add dev {cfg.ifname} ingress pref 11 {_ctrl_rule(cfg, 1)} "
++       f"skip_hw {_police(100)}")
++    _check_in_hw(cfg, 11, expect=False)
++
++
++def main() -> None:
++    """Ksft boilerplate main."""
++    with NetDrvEpEnv(__file__, sw_test=False) as cfg:
++        ksft_run([offload_flags],
++                 args=(cfg,))
++    ksft_exit()
++
++
++if __name__ == "__main__":
++    main()
 -- 
 2.53.1-Meta
 
