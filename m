@@ -1,85 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796645345;
-	b=xChrw1mD9kCT3BMO38HUlJ5Nbig1JayuS4ihzEHyH3olCIDUbIT6Pb7siF2ii1OReQfM
-	 KJZFUZARcfFJnATdxejE8ztdUF7qvfjQbVLQ2rLs3bOninvdKSbcFpfRo1NzQzrAmR9kt
-	 TKCZ57SIKbAYeNbno3SBRa/MEHuX+4NSfwY7nlGQzx69nb9ibiNSvG4Yq2K5U07feEqF2
-	 jFth1WpSFxLujXW2WfXB9BPHcfMliHZ72TYoz56gW55tWnbEMiucOYCxhn2wzSi0glnvx
-	 kqtJ1tmFwCO9jot9k5eMAXuAc96OdYuKoJ6hhjEb+tMNDAMKHqE5DZK8Np9soZJhALQ==
+	b=KugjYjCGlvMbPb+Naf9/ex4fKa3vA4nev5la1Dl2xPuK8cVnOGBlxWWC0nyLDCWoHLyf
+	 BH6vMSrQAKD5xhyMZqAMfYRuoIZBdlmFW1Eh0VYesgO3fA88E3cjtAuTjkfwQEpnCyafP
+	 lSmHK0Pr6iBrFP9g3YVmKHIa5Juj/6+VZltqKfNGd3TO1eYs8+nAjChYPKa2ueQheKKvd
+	 F72kCgkR0NXzEfd/3OBNfIqyhnrzz2walD7/fD/TinrQj+Ga7nsi/rKLiJMhq2sfDnQ6Q
+	 rGB5xxzXdzhLVCUbdpk2L6W4xNR+/Rqplmt0YtfzSQuHj8NMhUvzmz6NfuEjYM+CbUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796645345;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=gfGRn7hmIyjSlI89oIBBJLM1J2WRE7Yja83PrXdxLOA=;
-	b=wFH4JxtkUoucgMMtxTWa+a6h/8h8XiVOwNnd1X2aQxetJFupWW+S7FblVgDDBUIr/VMn
-	 9xbDiX7HIMb1ZWjWHJaHCeOsq8F8FO6dvOqiyH3j+TCIQqQjqIJUcz9zo+EC9jAVvajWC
-	 zCRtNWsbL4vtKBaIOY/xcqFTqXKE5aJOxcB6xk84HoWLSucbyKl6mjMigRc5q8eoHso6X
-	 w16bTvaXNZiHeMoT9u39Nw9s/OCywPuIbeup1jh/mUWRBMDhU1Rksm3hrJOdxhhQBuEMq
-	 DZUYi2UAQr3rkNB6dW6KCo7iOWQ6x7z3OIoed7LsdyQaEOIP+SwgyL7gpz28Jq3MCVQ==
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=w1iW8xexc0yHslr51SVlcigJUyNiUwdeOEE5clO0q0g=;
+	b=PXu3wlPgtE5L33/QYQJeP5zClGiFs59rFwZLYgTFS3f2/Ul5uHEqeq8efLTwBjw6x3XE
+	 +/zftWqHvSFkDoKMA1+ilATSAEjz7eGTYlGjxjnh0+RThqcd89nX1+PBpsH9xQlTXwIOv
+	 TJqxvpkdxVKWDLXKGAZWtc4J2e0+8Pw4UgKRO6OVrmr04xcTbGOwWFJYeC1s4MUUD7gwQ
+	 gcoSceKhalMId2MT6O44tbZ8TQvhDt8Q3hJg0USYv6GsmuYR08cL+OVGzORCSIB00FPk1
+	 R+LToQ7M2Uf2/Cg1D12Y1SnYEOAyvMFgJpg1iz/A4s3+m/YG8hfGp9jFQgLRYj2IlGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YpzfvinZ;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DipEd9hI;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 432F3606A322
-	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 12:09:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 432F3606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DC7D606A31F
+	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 12:09:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DC7D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YpzfvinZ
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DipEd9hI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
 	s=mimecast20190719; t=1796645344;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=gfGRn7hmIyjSlI89oIBBJLM1J2WRE7Yja83PrXdxLOA=;
-	b=YpzfvinZ/2zu9Rzrl45QZSc1Ik48lkIzYwMJOASyOQPat/eYP30omrFj8lxUCsmtLHrJl4
-	WywfL874R8SnqnKdIR1WVDVasvdAi/2mEhPULS6KSLuapkaVSrAUGsJtm4U0HsOJuIzZzX
-	c76fZOSZ7Jl+DEiD7/MnRZtZ94z5X30=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=w1iW8xexc0yHslr51SVlcigJUyNiUwdeOEE5clO0q0g=;
+	b=DipEd9hIDu8PLqE2NES2UYDvkl5HhvEcn5wAk7PgmmUl1P51uW63NKhD2OsuljLKAazHWa
+	25VySCICvVDz0NhHvx+kq2KEoWBDkkrakWHYtUo79PnMpZk99hRwY9x28Lkmi+3bBP6jTl
+	zN8I09XqiK+jhOrlQo2kyikHS5yPsL4=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-691-HuWgWe2OOXmbnV7VceBm-g-1; Mon,
- 7 Dec 2026 12:08:59 +0000
-X-MC-Unique: HuWgWe2OOXmbnV7VceBm-g-1
-X-Mimecast-MFC-AGG-ID: HuWgWe2OOXmbnV7VceBm-g_1796645337
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-662-V1ujho78Ofah6zCJR063dw-1; Mon,
+ 7 Dec 2026 12:08:56 +0000
+X-MC-Unique: V1ujho78Ofah6zCJR063dw-1
+X-Mimecast-MFC-AGG-ID: V1ujho78Ofah6zCJR063dw_1796645334
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8E97D195FCDD;
-	Mon,  7 Dec 2026 12:08:56 +0000 (UTC)
-Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 06CD819560AF;
-	Mon,  7 Dec 2026 12:08:51 +0000 (UTC)
-From: Petr Oros <poros@redhat.com>
-To: netdev@vger.kernel.org
-Cc: Petr Oros <poros@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Jani Nikula <jani.nikula@intel.com>,
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
-	Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Ivan Vecera <ivecera@redhat.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v7 00/14] dpll: add a simulated DPLL device driver
-Date: Mon,  7 Dec 2026 13:08:35 +0100
-Message-ID: <20261207120849.1074905-1-poros@redhat.com>
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 59C931944D08;
+	Mon,  7 Dec 2026 12:08:54 +0000 (UTC)
+Received: from pabeni-thinkpadp1gen8.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 69C791955D9B;
+	Mon,  7 Dec 2026 12:08:50 +0000 (UTC)
+From: Paolo Abeni <pabeni@redhat.com>
+To: dickson.wu@certik.com
+Cc: netdev@vger.kernel.org,
+	john.fastabend@gmail.com,
+	kuba@kernel.org,
+	sd@queasysnail.net,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	vakul.garg@nxp.com,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	security@kernel.org
+Subject: Re: [PATCH net v2] tls: charge decrypted records held on rx_list to the socket
+Date: Mon,  7 Dec 2026 13:08:45 +0100
+Message-ID: <20261207120845.50000-1-pabeni@redhat.com>
+In-Reply-To: <20261128-ktls-peek-v2c-v2-1-93d0d386a693@certik.com>
+References: <20261128-ktls-peek-v2c-v2-1-93d0d386a693@certik.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -90,310 +92,195 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-The DPLL subsystem has no in-tree driver that can run without real
-hardware, so core changes and userspace tooling are hard to exercise in
-CI, and the pin-on-pin and reference sync paths see almost no coverage
-outside the vendors' labs. This series adds dpllsim, a simulated DPLL
-device driver, together with selftests that run against it.
-
-The driver is controlled through configfs, following gpio-sim. Writing a
-clock ID into a device directory and setting "live" to 1 registers a
-DPLL device with the core. Pins are directories under pins/ with their
-type, frequency, direction and priority as attributes, and all of them
-are registered when the device goes live. The split between creating
-the configuration and going live keeps the register and unregister
-paths reachable from userspace, so they can be exercised repeatedly
-without reloading the module.
-
-The patches follow the shape of the zl3073x introduction. The
-driver starts with the device alone, then gains pins and the static pin
-operations one at a time (state, priority, frequency, phase adjustment),
-and every feature patch is followed by the selftest that covers it. The
-last two patches add concurrency stress tests and reference tracker
-leak tests for the lifecycle paths.
-
-The simulation loop (lock state machine, phase and frequency
-measurements, monitoring features), the topology features (MUX pin
-hierarchies, reference sync, media failure injection), netdevsim
-integration and device mode setting follow in two further series once
-this one is in, to stay within the 15 patch limit.
-
-The driver and the selftests were developed with an LLM coding
-assistant (Claude Code) working under my direction. I chose the
-configfs design, the split into one feature per patch and the test
-scenarios, and I reviewed every line. The assistant wrote most of the
-code and the first drafts of the changelogs, and it found and fixed
-bugs by running the suite on the lab host. The series then went
-through several rounds of an LLM based patch reviewer whose findings
-were fixed, and through a mutation test in which deliberately broken
-driver and core code was caught by the tests.
-
-The selftests live in tools/testing/selftests/drivers/dpll and run
-with "make -C tools/testing/selftests TARGETS=drivers/dpll run_tests".
-The feature, stress and reference leak scripts create dpllsim devices.
-The basic script, which only reads, takes the first hardware DPLL device
-when there is one and creates a dpllsim device otherwise. With
-DPLL_DEV_ID=<id> the basic and feature scripts run against an existing
-device, so the same suite exercises real hardware, and
-DPLL_DRIVER=<module name> picks the first device of that driver, dpllsim
-for a simulated one. The whole suite was run through the kselftest
-runner in a KVM guest with CONFIG_KASAN, CONFIG_PROVE_LOCKING and
-CONFIG_DPLL_REFCNT_TRACKER enabled, and the basic and feature scripts
-were run with DPLL_DRIVER=ice against the DPLL of an ice E810 host,
-where the pin state and priorities of the hardware are left as they
-were. All pass with no warnings in dmesg, on ice the priority test skips
-on the EEC device, whose spare pin sits at the lowest priority already,
-and the frequency test skips there too, the device is unlocked and its
-spare pin could take the reference.
-
-The contest check of the netdev CI failed on v4, v5 and v6 for a reason
-outside of the series, and will most likely fail on this version too.
-The pending SiTime sit9531x driver and this series each add a line next
-to the zl3073x entry of drivers/dpll/Kconfig and drivers/dpll/Makefile,
-so the series does not apply to the CI testing branch, which carries
-both. The clash is textual only, whichever of the two lands second needs
-a trivial rebase.
-
+This is an AI-generated review of your patch. The human sending this
+email has considered the AI review valid, or at least plausible.
+Full review at: https://netdev-ai.bots.linux.dev/sashiko/
 ---
-v7:
-- address the findings of the netdev AI review of v6
-- selftests: drop the name of a deleted device from the record the
-  cleanup handlers act on, refuse a run directory that is a symlink or
-  of another owner, and keep the skips for a missing reference tracker
-  out of the exit status of a full run of the stress script
-- selftests: compare the other pins of the device around the state
-  test, a pin that shares its input with another one changes that one
-  too, check the configured priority on the created device, and leave
-  the pins of zl3073x and of a built in driver alone in the frequency
-  test, zl3073x cannot put back every frequency it lists
-- correct the comment on the lock of the simulated pin state and the
-  header of the stress script
-- patches 1, 5, 11 and 12 are unchanged, patches 7 and 9 differ only in
-  the context of one hunk
+--- Patch [1]: [PATCH net v2] tls: charge decrypted records held on rx_list to the socket ---
+commit 436780cdbcbb452ef7c743a391b67b0a94ecb244
+Author: Dickson Wu <dickson.wu@certik.com>
 
-v6:
-- address the findings of the netdev AI review of v5
-- dpllsim: reword the comments on the registered flag, the live helper
-  and the pins array
-- selftests: record a device name only once its directory exists, dump
-  the pins before the devices in the spare check, read the operational
-  state in the re-checks of the state and priority tests, take the pin
-  of the frequency test on a device provided by the user only when it
-  ranks below the reference, check both ends of the phase adjust range
-  on the created device, report a missing granularity there as a
-  failure and rewrite a changed snapshot entry without sed -i
-- the tags sit on patches 5, 7 and 9 only, whose content did not change
-  since they were given, the other patches changed and ask for a new
-  look
+tls: charge decrypted records held on rx_list to the socket
 
-v5:
-- address the findings of the netdev AI review of v4 and the ones of
-  v3 that v4 left open
-- dpllsim: document the phase adjust range, its granularity and its
-  reset, that a pin state set over netlink is not kept across a live
-  transition either and the errors of a live write for the clock ID;
-  the Kconfig help no longer promises pin topologies
-- selftests: skip when dpllsim is built in, check before every test
-  that the pin is still spare and do not let a second signal cut the
-  teardown short, in the stress workers neither
-- selftests: take a pin only when every device it is registered on
-  shows which input it uses or reports unlocked, and leave the NCO
-  input, which iproute2 prints as a pin of unknown type so far, and
-  both pins of a connected reference sync pair alone
-- selftests: leave manual mode out of the state test until the
-  simulator can change its mode, and run the deferred restores only
-  when the test ends early
-- selftests: raise the priority of the test pin only when the
-  selection does not consider it, so that it cannot take over from the
-  reference, and try no priority above 255, which ice truncates to 8
-  bits
-- selftests: offer a disconnected pin to the selection of a device
-  provided by the user only when it ranks below the reference on every
-  device it is registered on, and step the phase adjust and the
-  frequency by small amounts instead of going to the ends of the range
-- selftests: write the current phase adjust back before the test, like
-  the priority and the frequency
-- selftests: fail when a device does not report its mode or a pin its
-  state, both are mandatory
-- selftests: do not hand a stress worker a clock-id range in which a
-  leftover device sits, and fail the test when the devices of a worker
-  cannot be removed
-- selftests: report live objects without a tracked reference as leaks,
-  move the ref_tracker probe test to the library, drop the final check
-  of dpll_reftrack.sh, which repeated the one before it, and skip the
-  leak check when a device was left behind
-- selftests: keep the standard pin layout and the removal of what the
-  ref_tracker probe leaves behind in the library, name the reason of a
-  refused restore and skip a state flood of no changes
-- MAINTAINERS: list the selftests under the DPLL subsystem as well
-- dpllsim: say in the documentation that a failed live write does not
-  name the pin
-- selftests: the basic test goes without the lock for a run against a
-  given device, a failed pin dump of the stress tests is one failure
-  and a too narrow phase adjust range fails on the created device
-- dpllsim: drop the initial reference of the pins group with the device
-- selftests: make the run directory private, skip a stress test whose
-  count is not a positive number and keep the deferred state restore
-  armed when a restore is refused
-- selftests: pass over the clock-ids of devices left behind by an
-  earlier run, require mountpoint and fail a leak check whose tracker
-  dir is gone
-- selftests: skip on a failed device dump only when the kernel has no
-  DPLL netlink family, and look a device the user named up in the dump
-- selftests: report a value that cannot be read back as such, pass over
-  clock-ids other simulated devices hold and return the status of a
-  failed restore
-- selftests: run the cleanup from the INT and TERM handlers, a signal
-  that came while a script exited ended the exit trap before it, and
-  track a device that fails half way and cannot be removed
-- selftests: skip the state test when the selection took the pin since
-  the spare check, and take a device that was there before the run for
-  none of the run in the cleanup and in the leak check of the stress
-  script
-- dpllsim: say on deploy and undeploy that the callers hold the
-  subsystem mutex
-- selftests: fail the run when a deferred restore fails, a refused
-  restore could leave a pin changed behind a skip
-- dpllsim: say why the lock status error is NONE and split the
-  documentation sentence on values set over netlink
-- selftests: say why a failed exec redirection in the lock and the
-  waits of the deploy cycle are safe
-- selftests: skip the deferred restore of the priority, frequency and
-  phase adjust tests once they restored the pin themselves
-- selftests: run a deferred restore only while the pin is changed, take
-  a refused restore of the priority, frequency and phase adjust tests
-  like the state test does, and give the clock-id check a public name
-- selftests: count the tuned pin as changed from before the set, so
-  that a signal during the set restores it too, and track the device of
-  the deploy cycle that fails half way
-- selftests: say why the prereq check passes on a kernel without DPLL
-  and why the priority test tries 1 and 7
-- selftests: skip the priority test when the selection took the pin
-  since the spare check, as the state test does, and move the range of
-  a stress worker past every taken one
-- correct comments and changelogs that did not match the code or the
-  iproute2 dpll tool
-- drop the tags of patches 6 and 8, whose tests were reworked, the
-  other patches keep theirs
+This patch charges decrypted TLS records kept on ctx->rx_list to the
+socket through a new tls_rx_list_add() helper. The helper uses
+skb_set_owner_r() and falls back to sk_forced_mem_schedule() when
+sk_rmem_schedule() fails, and tls_sw_recvmsg() then stops decrypting
+for that call. It also exports sk_forced_mem_schedule() and adds a
+splice selftest.
 
-v4:
-- address the findings of the netdev AI review of v3
-- dpllsim: keep the priority and the frequency set over netlink apart
-  from the configured values, so that every live transition starts from
-  what configfs holds and the attributes keep showing it
-- dpllsim: document the pin limit, the frequencies per pin type, the
-  errors of the live write and what happens to values set over netlink;
-  correct the comments on what the subsystem mutex covers
-- selftests: tell a failed device or pin dump from a system without
-  devices or pins, and fail instead of skipping when the simulated
-  device cannot be created
-- selftests: pick the spare input pin by all its parent devices, bail
-  out before touching a pin whose current priority, frequency or phase
-  adjust could not be written back, restore the reference after the
-  test pin in manual mode, do not let a refusal hide an earlier failure
-- selftests: signal only workers that are still children of the script,
-  never delete a device named by the environment or one that existed
-  before, record the mounts before mounting
-- selftests: keep the files of freed objects out of the reference
-  tracker snapshot, fail when the tracker is built in but records
-  nothing, skip the final leak check when a device was left behind
-- selftests: log deferred restores that fail, tell failed pin queries
-  from missing attributes in the remaining places, fail a stress worker
-  that a signal interrupted, enable CONFIG_IKCONFIG_PROC for the
-  tracker probe
-- drop the claim that configfs implies no stable ABI
-- add the Reviewed-by given to patches 2, 5, 6 and 14 of v3 (Ivan
-  Vecera) and keep the other tags, except on patches 7 and 9, where
-  the behaviour of the driver changed and which ask for a new look
+> diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+> index 226e0f176fdc8..3b8ab2106c429 100644
+> --- a/net/tls/tls_sw.c
+> +++ b/net/tls/tls_sw.c
+> @@ -1826,6 +1826,25 @@ static void tls_rx_reader_unlock(struct sock *sk, struct tls_sw_context_rx *ctx)
+>  	release_sock(sk);
+>  }
+>  
+> +static bool tls_rx_list_add(struct sock *sk, struct sk_buff_head *list,
+> +			    struct sk_buff *skb, bool head)
+> +{
+> +	bool forced = false;
+> +
+> +	if (!skb->sk) {
+> +		forced = !sk_rmem_schedule(sk, skb, skb->truesize);
+> +		if (forced)
+> +			sk_forced_mem_schedule(sk, skb->truesize);
 
-v3:
-- move the selftests from tools/testing/selftests/drivers/net/dpll to
-  tools/testing/selftests/drivers/dpll, with the shared library as a
-  TEST_FILES entry of that directory, so that the tests sit where the
-  drivers do
-- let dpllsim refuse pin states that are not valid in the device mode:
-  connected is refused in automatic mode, which the simulator runs in,
-  as Documentation/driver-api/dpll.rst allows it there only for pins
-  with the connected override capability (Ivan Vecera)
-- make the pin state test follow the mode of the device under test and
-  check on the simulator that connected is refused in automatic mode;
-  cycle the stress tests through the states of automatic mode only
-- add DPLL_DRIVER to pick the device of a given driver, or the simulator
-  with DPLL_DRIVER=dpllsim, on a system that has hardware DPLL devices
-- describe what the leak check waits for instead of a concurrent dump
-  holding references, which nothing does (Ivan Vecera)
-- carry the Reviewed-by and the set Acked-by of v2 over to the patches
-  whose code did not change or only moved; patches 2, 5 and 6 changed
-  and ask for a new look
+[Severity: Medium]
+[Finding: main-2-2]
+[Sources: opus-5-5]
 
-v2:
-- sort tools/testing/selftests/drivers/net/dpll/config alphabetically
-  and make the scripts clean under the shellcheck run of the netdev CI
-  (quoted exit and return values, shellcheck directives for the globals
-  shared between the library and the scripts and for the optional
-  argument of dpllsim_setup_standard_device())
+The comment above sk_forced_mem_schedule() in net/ipv4/tcp.c says:
 
-v6: https://lore.kernel.org/all/20261202153223.2725780-1-poros@redhat.com/
-v5: https://lore.kernel.org/all/20261125090522.3777494-1-poros@redhat.com/
-v4: https://lore.kernel.org/all/20261112130359.840795-1-poros@redhat.com/
-v3: https://lore.kernel.org/all/20261109093523.931201-1-poros@redhat.com/
-v2: https://lore.kernel.org/all/20261105151852.1844305-1-poros@redhat.com/
-v1: https://lore.kernel.org/all/20261103093910.596225-1-poros@redhat.com/
----
+ * In general, we want to allow one skb per socket to avoid hangs
+ * with edge trigger epoll()
 
-Petr Oros (14):
-  dpll: dpllsim: Add simulated DPLL device driver
-  selftests: dpll: add test library and device lifecycle tests
-  dpll: dpllsim: Add configurable pins
-  selftests: dpll: add pin enumeration and property tests
-  dpll: dpllsim: Add support to set input pin state
-  selftests: dpll: add pin state tests
-  dpll: dpllsim: Add support to get/set priority on input pins
-  selftests: dpll: add pin priority test
-  dpll: dpllsim: Add support to set frequency on pins
-  selftests: dpll: add pin frequency test
-  dpll: dpllsim: Add support to adjust phase
-  selftests: dpll: add pin phase adjust test
-  selftests: dpll: add concurrency stress tests
-  selftests: dpll: add reference leak tests
+TCP's own receive-side caller forces only when the receive queue is
+empty:
 
- Documentation/driver-api/dpllsim.rst          |  107 ++
- Documentation/driver-api/index.rst            |    1 +
- MAINTAINERS                                   |    9 +
- drivers/dpll/Kconfig                          |    1 +
- drivers/dpll/Makefile                         |    1 +
- drivers/dpll/dpllsim/Kconfig                  |   16 +
- drivers/dpll/dpllsim/Makefile                 |    4 +
- drivers/dpll/dpllsim/core.c                   |  488 +++++++
- drivers/dpll/dpllsim/dpll.c                   |  507 +++++++
- drivers/dpll/dpllsim/dpllsim.h                |  111 ++
- tools/testing/selftests/Makefile              |    1 +
- tools/testing/selftests/drivers/dpll/Makefile |   17 +
- tools/testing/selftests/drivers/dpll/config   |    8 +
- .../selftests/drivers/dpll/dpll_basic.sh      |  256 ++++
- .../selftests/drivers/dpll/dpll_features.sh   | 1069 ++++++++++++++
- .../selftests/drivers/dpll/dpll_lib.sh        | 1285 +++++++++++++++++
- .../selftests/drivers/dpll/dpll_reftrack.sh   |  111 ++
- .../selftests/drivers/dpll/dpll_stress.sh     |  647 +++++++++
- tools/testing/selftests/drivers/dpll/settings |    1 +
- 19 files changed, 4640 insertions(+)
- create mode 100644 Documentation/driver-api/dpllsim.rst
- create mode 100644 drivers/dpll/dpllsim/Kconfig
- create mode 100644 drivers/dpll/dpllsim/Makefile
- create mode 100644 drivers/dpll/dpllsim/core.c
- create mode 100644 drivers/dpll/dpllsim/dpll.c
- create mode 100644 drivers/dpll/dpllsim/dpllsim.h
- create mode 100644 tools/testing/selftests/drivers/dpll/Makefile
- create mode 100644 tools/testing/selftests/drivers/dpll/config
- create mode 100755 tools/testing/selftests/drivers/dpll/dpll_basic.sh
- create mode 100755 tools/testing/selftests/drivers/dpll/dpll_features.sh
- create mode 100644 tools/testing/selftests/drivers/dpll/dpll_lib.sh
- create mode 100755 tools/testing/selftests/drivers/dpll/dpll_reftrack.sh
- create mode 100755 tools/testing/selftests/drivers/dpll/dpll_stress.sh
- create mode 100644 tools/testing/selftests/drivers/dpll/settings
+net/ipv4/tcp_input.c:tcp_data_queue() {
+    ...
+			if (skb_queue_len(&sk->sk_receive_queue) && skb->len) {
+				reason = SKB_DROP_REASON_PROTO_MEM;
+				NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPRCVQDROP);
+				goto drop;
+			}
+			sk_forced_mem_schedule(sk, skb->truesize);
+    ...
+}
 
+tls_rx_list_add() forces whenever sk_rmem_schedule() fails. It does not
+check whether ctx->rx_list already holds records. tls_sw_recvmsg()
+stops after a forced add, but only for the current call.
+
+What stops a MSG_PEEK reader from simply calling again?
+
+On the next call, process_rx_list() peeks without consuming and the
+loop decrypts the next ready record. sk_rmem_schedule() fails again,
+and another record is charged with gfp_memcg_charge() | __GFP_NOFAIL
+past memory.max or tcp_mem[2].
+
+If that repeats, the overshoot per socket looks bounded only by the
+window closing once sk_rmem_alloc reaches roughly sk_rcvbuf. sk_rcvbuf
+can autotune up to tcp_rmem[2]. That is about sk_rcvbuf per socket
+rather than one skb, and it grows with the number of sockets.
+
+The patch is meant to keep this memory within the reader's memcg and
+the TCP limits. Should the forced path apply only when rx_list is
+empty?
+
+> +		skb_set_owner_r(skb, sk);
+
+[Severity: Medium]
+[Finding: main-1-0]
+[Sources: opus-5-5]
+
+Can rx_list now close the TCP receive window with nothing to reopen it?
+
+skb_set_owner_r() adds the record's truesize to sk->sk_rmem_alloc.
+tcp_space() subtracts that from sk_rcvbuf when it computes the
+advertised window.
+
+When rx_list is drained in process_rx_list(), tls_sw_splice_read() or
+tls_sw_read_sock(), the memory comes back through consume_skb() ->
+sock_rfree(). That only decrements sk_rmem_alloc and uncharges. It does
+not send a window update.
+
+In net/tls, tcp_cleanup_rbuf() is reached only through tcp_read_done()
+and tcp_read_sock() from tls_strp.c, for example:
+
+tls_strp_msg_consume()
+    tcp_read_done(strp->sk, strp->stm.full_len)
+        tcp_cleanup_rbuf(sk, len - left)
+
+Those paths run only when the strparser consumes data from the TCP
+queue.
+
+Suppose a large MSG_PEEK pins enough records on rx_list for
+__tcp_select_window() to compute a zero window, and a normal recv
+follows:
+
+tls_sw_recvmsg()
+    process_rx_list()
+        consume_skb()      /* sock_rfree(), no ACK sent */
+    tls_rx_rec_wait()      /* sk_receive_queue empty, sleeps */
+
+Wouldn't the reader then wait until the sender's persist timer sends a
+zero-window probe? That takes at least one RTO and can back off
+towards TCP_RTO_MAX.
+
+Before this patch, rx_list memory did not affect the TCP window. The
+commit message covers socket, tcp_mem and memcg accounting, but it
+does not mention the receive window or a window update.
+
+Does something need to send a window update when charged rx_list
+memory is released?
+
+> +	}
+> +	if (head)
+> +		__skb_queue_head(list, skb);
+> +	else
+> +		__skb_queue_tail(list, skb);
+> +
+> +	return forced;
+> +}
+
+[ ... ]
+
+> @@ -1953,7 +1972,8 @@ int tls_sw_recvmsg(struct sock *sk,
+>  put_on_rx_list:
+>  				decrypted += chunk;
+>  				len -= chunk;
+> -				__skb_queue_tail(&ctx->rx_list, skb);
+> +				if (tls_rx_list_add(sk, &ctx->rx_list, skb, false))
+> +					goto recv_end;
+
+[Severity: Medium]
+[Finding: main-1-1]
+[Sources: opus-5-5]
+
+Does this early exit also affect non-peek readers that use async
+crypto?
+
+Once async is set, every non-empty record takes the
+"if (async && chunk)" branch and ends up at put_on_rx_list. If
+sk_rmem_schedule() fails, tls_rx_list_add() returns true and the loop
+jumps to recv_end.
+
+For !is_peek, recv_end drains those records straight away:
+
+		else
+			err = process_rx_list(ctx, msg, &control, 0,
+					      async_copy_bytes, is_peek, NULL);
+
+So the record does not stay on rx_list, but decryption still stops.
+
+Under memcg or tcp_mem pressure, a blocking recvmsg(MSG_WAITALL) on an
+async-capable TLS 1.2 socket would then return short after one record.
+There is no signal, error, EOF or change of record type to explain the
+short read. Is that intended?
+
+The same path also forces a __GFP_NOFAIL memcg / tcp_mem charge past
+the limit, for a record that is freed before the call returns.
+
+The commit message says:
+
+    With async crypto, a record can be queued and charged
+    briefly before the same call drains it.
+
+It does not mention the short return.
+
+Could the forced/stop logic be limited to records that actually stay on
+rx_list, i.e. is_peek or partially consumed?
+
+>  				if (unlikely(control != TLS_RECORD_TYPE_DATA))
+>  					break;
+>  				continue;
+
+[ ... ]
 -- 
-2.56.1
+This is an AI-generated review.
 
