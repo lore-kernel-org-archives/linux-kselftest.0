@@ -1,45 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796620707;
-	b=ukUrnui7DR3ekV8LOEktRU/YGxJtryF1Kqg2BS1eFttpLO3Wco/0qry4LHFgAhq62fPZ
-	 +zPv2oH8EcHXE1FHs8pKZGUh5q3WeFygD+rudTQxwcwBAyk+uqO/YlhnvylUR2Pd4NyVx
-	 ACVAUYkyOe0sGxGeLnwXu1nj2+w0iHDSnGL/cOn0e37RmABG4izy/yAmmtVEQU6jLB7XC
-	 0Py+k2jO5aBjMKSQHI1b3DK8fUxM9erz5Re168Vet0/ZCoELF9j9FgdFAMi+EuyZ6f1Ak
-	 m0mHgd2pjXEV94lebXRhn+3xQH2NtcWxLk9zZrtt5htWZNneZ3w/NkEl2CVFiIitqhg==
+	t=1796620990;
+	b=rE2zc5zdP1GYyO3FwAzIdCqdKsDvAuHgM5Qm2u3rM+WTc7f3gKjAvnNYatmLglwbNWtN
+	 d/cTqaDzQPkIRQQEd17aMmh7ShN6ISCEFEa3o/Sg1Zq6U000kh8yv7veI5yp+NuJauE19
+	 BZJtwCZJsGxckGov6pX+9cO7FXAweN10omiWT4Lv4y43NJT/LjTVaPBuAyRA33MC2Lmw2
+	 VP8HsVv/huCRGGolvf2peSy2p3BtrXEN/tQ8GRR+rDzVhZ2FiSrzKHdmyIymp8fh2V5iJ
+	 KbEUvAO7lOakswDIit9KDpkhhMhe96lgSpQRfz2JVgopuKpQnXrqEXDLAhcTxvkte9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796620707;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=+mL0fc9++hsZDTW1NsIlPMUKshpI8Ae3Vdy80SXP8sY=;
-	b=fwlGoTXaTJRGGoHjUI82AGJ0ZcY2Pihl+JZCRoavo4qKWC/jQdnr9EcMk9bXYZ5/jD16
-	 6x2IfAaKDsG32ZFiuxv9eiXEky3FbeMRkXFGEE+7+JGnBNzjSuFgf0FjfgTXb+2Kjcom+
-	 veZCSOlkzB3patJ+BuEzpPQoGgJoWafoTQj1FUq2K0nBkguAMcmWkBXi3CntbpOo/XiR+
-	 UDojl/nyejTakuwgMjPzZTP4x4RhmMU1VG3dMOsz6YQwujt8aWedzgXdjjTAtnKxf27ff
-	 a67SUQtJ0UgsvQW0coc8klPY16BDMcxvlGCYZpm/Sv97j88wy3IwqC8dfa5A6ERLCZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796620990;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=9Z86GH2A0j/kER9bZOgvh4a8vgGb0OK1tONKbA54KAw=;
+	b=CkD7K5anqQj+PBEplewNZf3Lg5LvT7KRSklsNmYra8FU2YFUlFZ4hiZbe9PG3l9mez0d
+	 eu4hqqrObWTq+STsqpWsrJxDr+5fDqAtIQIhYFjt8wB6vFrEiOMMJpx1ocdAv46wox16Z
+	 6PEcKObo2c9jxBrLiPfDYu8yKl/JAFBQksDKeVjH3XNp0jJFMyJtHN9Kw3vbnbJYaiCWG
+	 PTeSuUkRuwVhx2pKLPV2T3DgFhB+5k1aJzACtVMTn7+y9bMygwybU23BE8lk0RG3pwU+0
+	 py7uUWprptIKlo+XLd8nNkT3ofUz9nKGRfdUZ1YLFWETSB3klb7OsPNgR6xRvfjTJNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gS+ieDjI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ML/qvpYq";
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B30B9606A69F;
-	Mon,  7 Dec 2026 05:18:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FB3606A31F
+	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 05:23:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01FB3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gS+ieDjI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3AE41F0093B;
-	Mon,  7 Dec 2026 05:18:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796620707;
-	bh=+mL0fc9++hsZDTW1NsIlPMUKshpI8Ae3Vdy80SXP8sY=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=gS+ieDjIzUJfjMfFKp29YGTF1qY1lZPDqDPvqqtZhtCbX1xtFekves9Lajs3zKLtE
-	 F6/AXrzTmk13wFM8cmaN32u0LQMRmeZbEzU+6IXQ98Sl5F57QHxLn0AabH1dKd0Ml+
-	 jJQCIQOo9cwWU6o1diOwDPee7Nh2vcvw0CrRFU9sU57aKbkmHqRVT0kCJq1/IhUy+d
-	 kMw/eCrdBFdTZ/Yb2jgu95tt8dQIzkirWTh3jx27ao61FMmQ9CeQeuYI4LW+v19c09
-	 QY5Av4iFSWDhmMc3lIsUiVft2xEBkFw5Rzs4W/DkT6LSiwOHz8ZnhP3GUSGqhDrXNe
-	 LW3k2SHjnEIjA==
-Content-Type: multipart/mixed; boundary="===============1525949941336557372=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ML/qvpYq
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b43d6c3485so405052a91.1
+        for <linux-kselftest@vger.kernel.org>; Sun, 06 Dec 2026 21:23:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796620989; x=1797225789; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9Z86GH2A0j/kER9bZOgvh4a8vgGb0OK1tONKbA54KAw=;
+        b=ML/qvpYqv7AMVp+qSx5+7J9JY+a3hJ+nwwEW1PVxhCd951+DJyYgmjPUv1O+5cEHxp
+         xR3Z0hHKbMKdALl/nN4hIYKFpr5oyT7J7NEAHD6d/TZw1ZWuY7pIqZaoNjCO08p3nNgM
+         W4dUwQaLVL1B3AxC9RWRayiMRbs3sdedOXB3b6DgbIFhlHW3epyckckzYONafjrpZWnr
+         MuY98OXRt24lC8XU5OQwWhOTIUSboLW4MoXIA20nUCQTzXYtNRkYPj4iobxyVXbGKd08
+         LJttXBoKx4p934ydAWQmtKSJybfGfbQGCErQVh0QIqN9w//DDuimdOm+mSvH+BQkMgpv
+         qEUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796620989; x=1797225789;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=9Z86GH2A0j/kER9bZOgvh4a8vgGb0OK1tONKbA54KAw=;
+        b=1CVhHNOiCWaOnoukaiFxWI42H9c0WG5ZcQ6UWM+yxLSTAwQ3+JQFuZNRlHoYt2n+ME
+         AwckT3KtxjO2LNp4UtjqJOYex6Iu1HjXl8n6EtrOwYni1aQ7l1rZD/kSqur4zA9MqUbp
+         PlYbp3ZLwLDS5PSLqxWNSY/slqGRJbpRvbV75Z11na3t/XkNqeYUKP4No9vAT0n6EuWk
+         1j9wBNXLWJGD1NfgqscoQP2ukcM28x4nxmj0tPb5rm+7lrUx/enabmMc+2zvkhcCDwvL
+         NtulE9oLGD+V7fSJFckpQpHTFOaki3CEUfpHOcefxIcJAv7QGwuPk8xBL5RdklIUG4PP
+         v54w==
+X-Forwarded-Encrypted: i=1; AL+hErEbA+VYtU7QAB5AopxDnPeSBF678TDXJW6sY3IjPvkex/eb7vZynl/5bNJuBlV+0E/lQHYk4GfKuKa5ErBN16w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0NUnOOa5mTNIiC//HsF+OpddTbS7U+K9T7ksOh2PbLz2GRmu0
+	CyJyfuUDMoQ6EJpFpbEkoMiOOFJ6m+aDp91VmnlSh1wYhNnTbSlECNEa
+X-Gm-Gg: AZFdTZfU+P9ZIe2BpovPY7+rxz2EorE9V7rODDwag2VEdiWZn+fztH1l8pka/7HDFhh
+	yG/+bma89104V+3kVhfsl4TMVsFN0gObuxBhU6OqKD8nzlo4CaAKJ9KAbmXd+70A26u8tJBJloG
+	yiLQT//+pkN7gFOZS8dWTOjiNFo9oRGYSGNU3enK1AhD294L55SpN18EekdIfYkTZo9/Nfj7BzQ
+	csL6ScV7y7SSJE4c/SjNmIPZAhN5fBInOVtHWbvjN15vM3FCv5zlZGMEkmYtOb/0FM/hwKzev3v
+	WPugXIkHIfBvw8eki1UxyT10S3hIfbOA+F1hUKV6HP6wMujmkQyMdWnvFzH8WhYYK7jCFXGCY3s
+	vNrFmphjAufP1qdy7s+Idue2xuhUq1AJKGfMKUMRaH+RjjNVI+Fcj2QR9wHoARtrU0Dnsbwi5Il
+	BF7b851BNubKapUSPBxNxF3cZXkO/rAQyQJ6lduepwSr47LmhQLoQZATC3fQbYCQYr8Uw7Nn+RH
+	QVUoJxiS74f36+A0Dq5CnedeAj6yR7mN3uIQRbBdua5BZiN6UOL3SmOXwbK+WpnaMl53PdHFCFE
+	IY2FSgnx4GxxQ/exIaMdeHSpOFF86oxsFRf2
+X-Received: by 2002:a17:90b:2b8c:b0:3b7:e55c:187a with SMTP id 98e67ed59e1d1-3b7e55c1ba0mr5958693a91.2.1796620989138;
+        Sun, 06 Dec 2026 21:23:09 -0800 (PST)
+Received: from [192.168.20.112] ([2400:4050:d860:9700:75bf:9e2e:8ac9:3001])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc37998sm15140302a91.10.2026.12.06.21.23.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 21:23:08 -0800 (PST)
+From: Masaharu Noguchi <nogunix@gmail.com>
+Date: Mon, 07 Dec 2026 14:21:18 +0900
+Subject: [PATCH v3] lib/tests: extend KUnit test for bitops with bitrev
+ APIs
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -49,72 +92,312 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <f4746fbc8e41bb192989feb3894e8037edba92d6c91697c4b3a0cbebfd42f581@mail.kernel.org>
-In-Reply-To: <20261207044042.3902629-22-jarkko@kernel.org>
-References: <20261207044042.3902629-22-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
-From: bot+bpf-ci@kernel.org
-To: jarkko@kernel.org,fsdevel@vger.kernel.org
-Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
- a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 05:18:20 +0000 (UTC)
-
---===============1525949941336557372==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-bitrev-kunit-v3-1-d4e4794dc8b9@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XMTQ6CMBBA4as0s2ZMO9jys/IexkWBAhMFTIuNh
+ nB3Ays1cfuS9y0QnGcXoBQLeBc58DRCKdJEQN3bsXPIDZQCSJJRJDVWPHsX8foYeUZprSabuSa
+ vCBIBd+9afu7c+ZII6DnMk3/telRb/QNFhQrbvMoUmUI5eTx1g+XboZ4G2KBIn7P5mQkVFo1uT
+ VpryrKveV3XNysbFpvlAAAA
+X-Change-ID: 20261205-bitrev-kunit-0aa52a7ed8b2
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ Yury Norov <yury.norov@gmail.com>, 
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>
+Cc: Yury Norov <ynorov@nvidia.com>, kunit-dev@googlegroups.com, 
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Masaharu Noguchi <nogunix@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796620987; l=8161;
+ i=nogunix@gmail.com; s=20261202; h=from:subject:message-id;
+ bh=gG2rdiPZiRkXE8A8xnkTDQURheHesbWREc+zGvnvccE=;
+ b=nHjBnDK98GJvk6o7icthuc5DMdvqF+62sbjLZTURc2w2PFP96VXsK6V3xTyMEI0VThJAKf2v6
+ c6adrgVL+JSA4UF1vrEYHlz0hZev/tXnxkIz9F8EicDhsR0lwodyc+O
+X-Developer-Key: i=nogunix@gmail.com; a=ed25519;
+ pk=NgtNsZ+zeVmdqlocewi1nv2/pD3VYxk5S++pnPHKDf8=
 
-> fork: Support CLONE_INTO_RUNFD in clone3()
+Extend the bitops KUnit test suite (lib/tests/bitops_kunit.c) to cover
+the bit reversal APIs in include/linux/bitrev.h, and have BITOPS_KUNIT
+select BITREVERSE:
 
-TL;DR: In runfd_finish_fork(), the -EINVAL to -EBUSY reclassification runs
-after runfd_abort(), so it may race with a woken waiter and wrongly return
--EBUSY on a failed clone3(CLONE_INTO_RUNFD).
+ - bitrev8() (exhaustive over all 256 u8 values plus involution check)
+ - bitrev16(), bitrev32(), and bitrev8x4() (boundary patterns,
+   involution checks, and single-bit / inverted single-bit sweeps)
+ - compile-time constant evaluation via BUILD_BUG_ON()
 
-> diff --git a/kernel/runfd.c b/kernel/runfd.c
-> --- a/kernel/runfd.c
-> +++ b/kernel/runfd.c
+Runtime tests use OPTIMIZER_HIDE_VAR() to ensure the runtime
+architecture/generic table implementation is exercised rather than
+folded into the compile-time constant path.
 
-[ ... ]
+Tested under ARCH=um with:
+  ./tools/testing/kunit/kunit.py run \
+    --kconfig_add CONFIG_BITOPS_KUNIT=y 'bitops'
 
-> +int runfd_finish_fork(struct kernel_clone_args *args,
-> +		      struct task_struct *p)
-> +{
+Sample KUnit output:
 
-[ ... ]
+    [PASSED] test_bitrev8
+    [PASSED] test_bitrev16
+    [PASSED] test_bitrev32
+    [PASSED] test_bitrev8x4
+    [PASSED] test_bitrev_const
+    ===================== [PASSED] bitops ======================
+    Testing complete. Ran 39 tests: passed: 39
 
-> +	ret = PTR_ERR(p);
-> +	if (args->run_bootstrapping) {
-> +		runfd_abort(run);
-> +		if (ret == -EINVAL && !args->set_tid_size &&
-> +		    (READ_ONCE(pid_ns->child_reaper) ||
-> +		     (READ_ONCE(pid_ns->pid_allocated) & ~PIDNS_ADDING)))
-> +			ret = -EBUSY;
-> +	}
+Also verified W=1 compilation of lib/tests/bitops_kunit.o with no
+warnings.
 
-Can the -EBUSY reclassification here race with another caller?
+Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
+---
+Note: An LLM (Gemini) was used to help draft the initial test cases and
+commit message; all changes were reviewed, verified, and signed off by 
+the submitter.
+---
+Changes in v3:
+- Add inverted single-bit sweep to test_bitrev8x4() to match the commit
+  message (missed in v2; reported by Yury Norov).
+- Drop redundant KUNIT_EXPECT_EQ() calls in test_bitrev_const() that
+  repeated the preceding BUILD_BUG_ON() checks (suggested by Yury Norov).
+- Link to v2: https://lore.kernel.org/r/20261206-bitrev-kunit-v2-1-9d5f63c52774@gmail.com
 
-runfd_abort() puts the run back to RUNFD_NEW and calls wake_up_all() on
-run->waitq before pid_ns->child_reaper and pid_ns->pid_allocated are read.
-Until then the failing caller holds RUNFD_STARTING exclusively, so the
-check can only see a PID namespace that was entered outside runfd.
+Changes in v2:
+- Merge the bitrev tests into lib/tests/bitops_kunit.c and have
+  BITOPS_KUNIT select BITREVERSE instead of adding a separate
+  bitrev_kunit.c module (suggested by Yury Norov).
+- Link to v1: https://lore.kernel.org/r/20261205-bitrev-kunit-v1-1-f8b712691e04@gmail.com
+---
+ lib/Kconfig.debug        |   1 +
+ lib/tests/bitops_kunit.c | 187 +++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 188 insertions(+)
 
-Once runfd_abort() has run, a woken waiter in runfd_prepare_fork() can move
-the run to RUNFD_STARTING again and get through alloc_pid() in
-copy_process().  That raises pid_allocated, and the failing caller then
-turns its -EINVAL into -EBUSY.
-
-For example, clone3(CLONE_INTO_RUNFD | CLONE_PIDFD | CLONE_PIDFD_AUTOKILL)
-without CLONE_AUTOREAP fails in copy_process() with -EINVAL.  If a second
-thread was blocked in wait_event_killable() at that point, the first
-caller can return -EBUSY, which otherwise means the run already has PID 1.
-
-Would it be better to do the reclassification before runfd_abort(), while
-the run is still in RUNFD_STARTING?
-
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index 2d22638ec13a..d9888fb8852c 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -2726,6 +2726,7 @@ config TEST_SYSCTL
+ config BITOPS_KUNIT
+ 	tristate "KUnit test for bitops" if !KUNIT_ALL_TESTS
+ 	depends on KUNIT
++	select BITREVERSE
+ 	default KUNIT_ALL_TESTS
+ 	help
+ 	  This option enables the KUnit test for the bitops library
+diff --git a/lib/tests/bitops_kunit.c b/lib/tests/bitops_kunit.c
+index 7fd9d697f131..0f118218c9f5 100644
+--- a/lib/tests/bitops_kunit.c
++++ b/lib/tests/bitops_kunit.c
+@@ -5,6 +5,9 @@
+  */
+ 
+ #include <linux/bitops.h>
++#include <linux/bitrev.h>
++#include <linux/build_bug.h>
++#include <linux/limits.h>
+ #include <linux/module.h>
+ #include <kunit/test.h>
+ 
+@@ -179,6 +182,185 @@ static void test_get_count_order_long(struct kunit *test)
+ }
+ #endif
+ 
++static u32 reference_bitrev(u32 val, unsigned int bits)
++{
++	u32 res = 0;
++	unsigned int i;
++
++	for (i = 0; i < bits; i++) {
++		res = (res << 1) | (val & 1U);
++		val >>= 1;
++	}
++
++	return res;
++}
++
++static void test_bitrev8(struct kunit *test)
++{
++	unsigned int i;
++
++	for (i = 0; i <= U8_MAX; i++) {
++		u8 val = i;
++		u8 rev;
++
++		OPTIMIZER_HIDE_VAR(val);
++		rev = bitrev8(val);
++		KUNIT_EXPECT_EQ(test, rev, (u8)reference_bitrev(i, 8));
++
++		OPTIMIZER_HIDE_VAR(rev);
++		KUNIT_EXPECT_EQ(test, bitrev8(rev), (u8)i);
++	}
++}
++
++static void test_bitrev16(struct kunit *test)
++{
++	static const struct {
++		u16 val;
++		u16 expected;
++	} cases[] = {
++		{ 0x0000, 0x0000 },
++		{ 0x0001, 0x8000 },
++		{ 0x8000, 0x0001 },
++		{ 0x00ff, 0xff00 },
++		{ 0xff00, 0x00ff },
++		{ 0x5555, 0xaaaa },
++		{ 0xaaaa, 0x5555 },
++		{ 0x0f0f, 0xf0f0 },
++		{ 0x1234, 0x2c48 },
++		{ U16_MAX, U16_MAX },
++	};
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(cases); i++) {
++		u16 val = cases[i].val;
++		u16 rev;
++
++		OPTIMIZER_HIDE_VAR(val);
++		rev = bitrev16(val);
++		KUNIT_EXPECT_EQ(test, rev, cases[i].expected);
++
++		OPTIMIZER_HIDE_VAR(rev);
++		KUNIT_EXPECT_EQ(test, bitrev16(rev), cases[i].val);
++	}
++
++	for (i = 0; i < 16; i++) {
++		u16 single = BIT(i);
++		u16 expected = BIT(15 - i);
++		u16 inverted = ~single;
++
++		OPTIMIZER_HIDE_VAR(single);
++		OPTIMIZER_HIDE_VAR(inverted);
++		KUNIT_EXPECT_EQ(test, bitrev16(single), expected);
++		KUNIT_EXPECT_EQ(test, bitrev16(inverted), (u16)~expected);
++	}
++}
++
++static void test_bitrev32(struct kunit *test)
++{
++	static const struct {
++		u32 val;
++		u32 expected;
++	} cases[] = {
++		{ 0x00000000U, 0x00000000U },
++		{ 0x00000001U, 0x80000000U },
++		{ 0x80000000U, 0x00000001U },
++		{ 0x0000ffffU, 0xffff0000U },
++		{ 0xffff0000U, 0x0000ffffU },
++		{ 0x55555555U, 0xaaaaaaaaU },
++		{ 0xaaaaaaaaU, 0x55555555U },
++		{ 0x12345678U, 0x1e6a2c48U },
++		{ U32_MAX, U32_MAX },
++	};
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(cases); i++) {
++		u32 val = cases[i].val;
++		u32 rev;
++
++		OPTIMIZER_HIDE_VAR(val);
++		rev = bitrev32(val);
++		KUNIT_EXPECT_EQ(test, rev, cases[i].expected);
++
++		OPTIMIZER_HIDE_VAR(rev);
++		KUNIT_EXPECT_EQ(test, bitrev32(rev), cases[i].val);
++	}
++
++	for (i = 0; i < 32; i++) {
++		u32 single = BIT(i);
++		u32 expected = BIT(31 - i);
++		u32 inverted = ~single;
++
++		OPTIMIZER_HIDE_VAR(single);
++		OPTIMIZER_HIDE_VAR(inverted);
++		KUNIT_EXPECT_EQ(test, bitrev32(single), expected);
++		KUNIT_EXPECT_EQ(test, bitrev32(inverted), ~expected);
++	}
++}
++
++static void test_bitrev8x4(struct kunit *test)
++{
++	static const struct {
++		u32 val;
++		u32 expected;
++	} cases[] = {
++		{ 0x00000000U, 0x00000000U },
++		{ 0x01020408U, 0x80402010U },
++		{ 0x80402010U, 0x01020408U },
++		{ 0x55555555U, 0xaaaaaaaaU },
++		{ 0xaaaaaaaaU, 0x55555555U },
++		{ 0x0f0f0f0fU, 0xf0f0f0f0U },
++		{ 0x12345678U, 0x482c6a1eU },
++		{ U32_MAX, U32_MAX },
++	};
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(cases); i++) {
++		u32 val = cases[i].val;
++		u32 rev;
++
++		OPTIMIZER_HIDE_VAR(val);
++		rev = bitrev8x4(val);
++		KUNIT_EXPECT_EQ(test, rev, cases[i].expected);
++
++		OPTIMIZER_HIDE_VAR(rev);
++		KUNIT_EXPECT_EQ(test, bitrev8x4(rev), cases[i].val);
++	}
++
++	for (i = 0; i < 32; i++) {
++		unsigned int byte_shift = (i / 8) * 8;
++		unsigned int bit_in_byte = i % 8;
++		u32 single = BIT(i);
++		u32 expected = BIT(byte_shift + (7 - bit_in_byte));
++		u32 inverted = ~single;
++
++		OPTIMIZER_HIDE_VAR(single);
++		OPTIMIZER_HIDE_VAR(inverted);
++		KUNIT_EXPECT_EQ(test, bitrev8x4(single), expected);
++		KUNIT_EXPECT_EQ(test, bitrev8x4(inverted), ~expected);
++	}
++}
++
++static void test_bitrev_const(struct kunit *test)
++{
++	BUILD_BUG_ON(bitrev8(0x00) != 0x00);
++	BUILD_BUG_ON(bitrev8(0x01) != 0x80);
++	BUILD_BUG_ON(bitrev8(0xa5) != 0xa5);
++	BUILD_BUG_ON(bitrev8(0x12) != 0x48);
++	BUILD_BUG_ON(bitrev8(0xff) != 0xff);
++
++	BUILD_BUG_ON(bitrev16(0x0000) != 0x0000);
++	BUILD_BUG_ON(bitrev16(0x1234) != 0x2c48);
++	BUILD_BUG_ON(bitrev16(0xffff) != 0xffff);
++
++	BUILD_BUG_ON(bitrev32(0x00000000U) != 0x00000000U);
++	BUILD_BUG_ON(bitrev32(0x12345678U) != 0x1e6a2c48U);
++	BUILD_BUG_ON(bitrev32(0xffffffffU) != 0xffffffffU);
++
++	BUILD_BUG_ON(bitrev8x4(0x00000000U) != 0x00000000U);
++	BUILD_BUG_ON(bitrev8x4(0x12345678U) != 0x482c6a1eU);
++	BUILD_BUG_ON(bitrev8x4(0xffffffffU) != 0xffffffffU);
++}
++
+ static struct kunit_case bitops_test_cases[] = {
+ 	KUNIT_CASE_PARAM(test_set_bit_clear_bit, bitops_gen_params),
+ 	KUNIT_CASE_PARAM(test_change_bit, bitops_gen_params),
+@@ -188,6 +370,11 @@ static struct kunit_case bitops_test_cases[] = {
+ #ifdef CONFIG_64BIT
+ 	KUNIT_CASE_PARAM(test_get_count_order_long, order_long_gen_params),
+ #endif
++	KUNIT_CASE(test_bitrev8),
++	KUNIT_CASE(test_bitrev16),
++	KUNIT_CASE(test_bitrev32),
++	KUNIT_CASE(test_bitrev8x4),
++	KUNIT_CASE(test_bitrev_const),
+ 	{},
+ };
+ 
 
 ---
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+base-commit: 0810bd27d7bbccb4f579f1fbb1afc98687c4c7c3
+change-id: 20261205-bitrev-kunit-0aa52a7ed8b2
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47752458542
---===============1525949941336557372==--
+Best regards,
+-- 
+Masaharu Noguchi <nogunix@gmail.com>
+
