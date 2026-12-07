@@ -1,66 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682407;
-	b=3YO2RQ6tKab/5Ey6uwYslNp8197Q6+Xfob7YYJC7F1Pe/ieOI4dLCsCMOhnGIrBwcPhL
-	 KIEpF3vb+q2wlZ6T0X/WUGtCpp7VZ+G+Q3lx4GCtYYuGdJA9EdLXOWJ0dtGHm7DIilFCQ
-	 gJAHIGNa9tGOHiKsJZ00a+41OsfhYUc5NhrilAVv8X7Y75ex2RwcHP+Cr5ZQrvLcYHNwg
-	 dJL1k6BFjcDO7fLJk3uqKHRFRH+BC3T95/dMpK4b0bwodnIUWpReMAO46z/cb4GOIc8PG
-	 AdjTTol2VrFOFVVZsaeBcUoV4g0S0bxkFh2oyhhsgwpf+QYSmqTfJFd23kjrPvDg7HA==
+	t=1796683211;
+	b=Me5GvGrmQ0WIvYSNVJJZgx1cXJcYLzUtuojuZ7QcSGVSBHiNrbfWuoxCnq3b4umYDj1D
+	 fLDqBh/hFVHiOilwqodB5uJZKuFjjmqOPRKAbgXsHqTy699LPXZgbgKKQrlhSM04k7KaJ
+	 NnF6ps+3u70iHJU4mQdE1muj1mwBuDV8+rQPZrj1sjenKujaa7Rr5YQ6BYvOmD4GYQhgD
+	 SANJsIfiy8r5GsMcyP1ODVCRCKEtpoJwqD4LIN0JLHlZmjeZVa8nc35wOro163x5PykEA
+	 ZCQXLu+ZW1uThRzmhXeZvrmFroM+t3sZfKVt8pzvguTIQWYEPKrT6Oe8UKOGmNyW2WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682407;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=YOFZj2mXsTseo/SzHOXexr2D05pp4axkQYlsHZjmnVI=;
-	b=bL/X9MaQWujQ6Lwr9Oij2eR8fkS7egNNauepa7BBGvcKMb1QH59zG+cdfquLoaWrdgrF
-	 lKX/sYvbYXov8KrKzUG8Pmhwvh2wFqDQcg1jcYLdf2xco6dQZcFCuOl73NY6Xnm5I3Ya4
-	 2a1w5BAxefJ+kMZ3Aiy62gvC3TpeyLdxhKFKhpjPJcxC+07SJ6Njfqnnco1Y1Ruvy6jNX
-	 8kQ5wgzXzvfIko5nNvdo0y5CHQolS0Z+dfKrGN4KJt9+PvkRS9+ibuy5OIE67AtAJ1j8a
-	 8iMAuUojMT4yn6sXN7fg2qiEH8gRSvSMKcboBa6BpB0NQn51gTnRdF8dNvr75reC3FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683211;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=YGUsYnI6lbqCnN81y4GEmgME+9IRoXneYIHSkMJj0XY=;
+	b=d7kBWB+bkVQGw4sr9N4B3GDl/kfW2GhYBhKd/OXFHvQVj+qUkc4eqcJax3QYHDXzPaxD
+	 eV7mLXY8Ihugsy2n8hqwiS1dt6yO90PHTisrYUp3UlETZqPWRjPP7YfQMRRtDmr/HnMBb
+	 qDb4KsKe5ajpn4V2egyzZ0sW+9l8uPqimdRvSRWKHO3Xn54T+/GV9s19k25E+urnaN+Jq
+	 I2AALNGk/1tDZgOZtkr+8FGRX8tg/wzsEcWGHIbxpv/QF3mso1aztgWeFbRhHn7kdZrYl
+	 ckIaorb090/GmZo8LSQu+NTYTNUhHTkVkyHL9aonFZ3GsZy/wvnZbH6IoUfAx4DtnNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fBmR0jE4;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DD261606A68B;
-	Mon,  7 Dec 2026 22:26:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD261606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="E/YEec3s";
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 212FE606A32D
+	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 22:40:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 212FE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fBmR0jE4
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 068B71476;
-	Mon,  7 Dec 2026 14:26:42 -0800 (PST)
-Received: from thinkpad-e142931.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 73F343F86F;
-	Mon,  7 Dec 2026 14:26:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796682404; bh=fhxmc4qQUZ3hY4IFspHPFGI+rnc4+H/aNG2UmHkfBfI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=fBmR0jE4m71xO3fTec/CDpd2iZ/6jR1CR7JrFj1IxO+iPxPtxMRnPi9NjUp1klqjw
-	 akykb10PoIOJ5UIgF0zG3XkXpcEcLZ4kDtO9ocbM2rthsL2UHmhs2geLT39jir8auc
-	 3XxCLjY2QjGBUheUrIAz1GuN39c/7U6nxa8b8o6U=
-Date: Mon, 7 Dec 2026 22:26:25 +0000
-From: Wei-Lin Chang <weilin.chang@arm.com>
-To: Jia He <justin.he@arm.com>, Marc Zyngier <maz@kernel.org>, 
-	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>
-Cc: nd@arm.com, Joey Gouly <joey.gouly@arm.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, 
-	Shuah Khan <shuah@kernel.org>, Sascha Bischoff <Sascha.Bischoff@arm.com>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Dan Carpenter <dan@pereq.eu>, 
-	Yao Yuan <yaoyuan@linux.alibaba.com>, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH v4 1/3] KVM: arm64: Initialise vCPU state before
- vcpu_load() in KVM_SET_VCPU_EVENTS
-Message-ID: <afsrpuxcn2s2q3to4dlrrp54ecq5tcn43qdidrpovwsd4lvbvp@6z7gtrerpnpf>
-References: <20261207142851.3709151-1-justin.he@arm.com>
- <20261207142851.3709151-2-justin.he@arm.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E/YEec3s
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b84b20cb30so311004a91.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 14:40:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796683210; x=1797288010; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YGUsYnI6lbqCnN81y4GEmgME+9IRoXneYIHSkMJj0XY=;
+        b=E/YEec3szkpjUiNaCrVoxBh7J1eFqi2wHyaXgB8KQIvS+58knbaadortLJ40UAP8w5
+         yIV5TqlkfjlkdjG9X4NPI4OjPUv6aU8hverywQkkgpXeaTTfYudPYh93TxFz13Dk5j5N
+         HDHZmJhrdJ5BTg2khBNmLAHkpmZf0vIj9ZOoIcwoPKNRtf3HQcKzTlfCK5hyxgu9z4nt
+         tKs2/W5ggaJ1GeLb3bipERiBRYll6Y7cGTKiBrTJcUzZ5xt/5X935y18K6GY/2UFWCvB
+         +z+5Z84HdLZj+rnyY5/sYndDBJAwk//ROWJM19eKcCqg3pexkSKc0gI5M19erC3TGk8D
+         R5+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796683210; x=1797288010;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YGUsYnI6lbqCnN81y4GEmgME+9IRoXneYIHSkMJj0XY=;
+        b=ZXIiIzyi2zacHbJ6dtLbGPHmgv0zDFDQPU+jwZrc7KB4carzMMXaLnlp5R/mgpghhW
+         A7ZT0WMIn7Epy6c5MD5tWa7ZZs1RuN4QeaSUa6VrkAEXKCVfPJv2ILsrV/cyQoJLjUyO
+         cFDJ47Kz+FJlOr+7U5GtlP5QYMhkiL+2RFPUaoyC0i3+DpW1kXB9pACcoKBUg1NenNm1
+         aRcnr/9N6LMCeZGqVpWTcS6GG2w4gNcg8Wl+UT20oavTkFNFw5PVN2FX8U4okq06SSjd
+         AV6cFeghVhsL2HBO8gmTD/5jvuu5Mvuq+ZynpBLpE6jv7setCjOcZum5Q2GgGdQW23oM
+         ngXg==
+X-Forwarded-Encrypted: i=1; AL+hErGHAU98eWvru31RVlYUFMbiJ4uWqpMY+ijVx4Ai8cPEEiNuV3lUCuqQFdLaNuteX+kV5aHi8lzRDu5+hRjfKyQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0D6FJ4kk/NIA9jaKr8O0TCxf1qstf8uWP7q+8mI6/pmg4f0dA
+	vR+2rpf0TIeuvlv/fBEn3/kzWW/zqSH4lZwheC1C+inUKk5gggF9WW2i8tibQSt2nPurICiUpuN
+	ANSzacA==
+X-Received: from pllq24.prod.google.com ([2002:a17:902:7898:b0:2ee:2d4e:e83b])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:f688:b0:2ef:e5a3:e5c2
+ with SMTP id d9443c01a7336-2f1b9d1b135mr116257135ad.0.1796683210367; Mon, 07
+ Dec 2026 14:40:10 -0800 (PST)
+Date: Mon, 7 Dec 2026 14:40:09 -0800
+In-Reply-To: <20261113181053.81779-1-dwmw2@infradead.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -69,67 +77,52 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207142851.3709151-2-justin.he@arm.com>
+Mime-Version: 1.0
+References: <sashiko-outbox-209724@kernel.org> <20261113181053.81779-1-dwmw2@infradead.org>
+Message-ID: <axc1ydWTcYwCSDKn@seanjc-mac.roam.internal>
+Subject: Re: [PATCH] KVM: selftests: Make the x86 SSE register helpers volatile
+From: Sean Christopherson <seanjc@google.com>
+To: David Woodhouse <dwmw2@infradead.org>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-hyperv@vger.kernel.org, 
+	Paolo Bonzini <pbonzini@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
+	Sashiko <sashiko-bot@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
 
-On Mon, Dec 07, 2026 at 02:28:49PM +0000, Jia He wrote:
-> KVM_SET_VCPU_EVENTS calls vcpu_load() before the first KVM_RUN, whereas
-> arm64 only initialises sysreg_masks, trap configuration, vncr_tlb,
-> nested vGIC state, timers and PMU on the first KVM_RUN in
-> kvm_arch_vcpu_run_pid_change().
+On Fri, Nov 13, 2026, David Woodhouse wrote:
+> From: David Woodhouse <dwmw@amazon.co.uk>
 > 
-> Running vcpu_load() before then reads unsanitised guest sysregs and
-> touches uninitialised nested state. For instance, if userspace clears
-> ID_AA64MMFR4_EL1.NV_frac to 0 (so vncr_tlb is never allocated), sets
-> HCR_EL2.NV=1 at EL1 and calls KVM_SET_VCPU_EVENTS,
-> kvm_vcpu_load_hw_mmu() queues KVM_REQ_MAP_L1_VNCR_EL2. The first
-> KVM_RUN then dereferences a NULL vncr_tlb in kvm_map_l1_vncr() with
-> preemption disabled and kvm->mmu_lock held for read:
+> read_sse_reg() and write_sse_reg() were borrowed from KVM's
+> _kvm_read_sse_reg() and _kvm_write_sse_reg(). The kernel is built
+> without SSE, so the compiler never uses the XMM registers itself and a
+> plain asm() is enough there. Selftest guest code is built with SSE, and
+> there the asm statements have to tell the compiler what they do.
 > 
->   [   73.636014] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000078
->   [   73.801972] pc : kvm_map_l1_vncr+0x48/0x2d0
->   [   73.884820] Call trace:
->   [   73.887253]  kvm_map_l1_vncr+0x48/0x2d0 (P)
->   [   73.891422]  check_nested_vcpu_requests+0xb8/0x168
->   [   73.896200]  check_vcpu_requests+0x2a0/0x428
->   [   73.900458]  kvm_arch_vcpu_ioctl_run+0x2d8/0x6d8
->   [   73.905062]  kvm_vcpu_ioctl+0x388/0xaf0
+> read_sse_reg() has an output and is not volatile, so the compiler may
+> treat it as a pure computation and move it, for example ahead of the
+> hypercall whose XMM output it is meant to read. write_sse_reg() has no
+> outputs and is therefore implicitly volatile, but it doesn't declare the
+> register it overwrites, so a value the compiler was keeping there does
+> not survive.
 > 
-> In addition, for nested vCPUs, KVM_SET_VCPU_EVENTS evaluates exception
-> routing against unfinalised sysreg masks if called before the first run.
+> Mark both volatile, and declare the register each write_sse_reg() case
+> writes as clobbered. A read_sse_reg() after __hyperv_hypercall() now
+> stays after it.
 > 
-> Extract the one-time initialisation from kvm_arch_vcpu_run_pid_change()
-> into kvm_vcpu_first_run_init(), tracked by a dedicated VCPU_HAS_RUN_ONCE
-> flag rather than vcpu->pid (which is only set by KVM_RUN). All existing
-> vcpu_has_run_once() users check whether this one-time initialisation has
-> completed rather than relying on vcpu->pid.
+> That still leaves the compiler free to use an XMM register for its own
+> code between a write_sse_reg() and the asm which consumes it.
+> hyperv_write_xmm_input() in the hyperv_ipi and hyperv_tlb_flush tests
+> relies on that not happening; GCC 11.5 at -O2 emits nothing there.
+> Closing that window entirely would mean passing the XMM values as
+> operands of the hypercall asm itself.
 > 
-> In __kvm_arm_vcpu_set_events(), return 0 early when no exception is
-> pending, validate the input before running the one-time init, and only
-> run kvm_vcpu_first_run_init() and vcpu_load()/vcpu_put() for NV vCPUs.
-> Non-NV event injection does not switch EL1/EL2 contexts or need loaded
-> hardware state; for protected VMs, running kvm_vcpu_first_run_init()
-> early would call pkvm_create_hyp_vcpu() and make pkvm_filter_vcpu_ioctl()
-> reject subsequent KVM_SET_ONE_REG/KVM_GET_ONE_REG/KVM_ARM_VCPU_INIT
-> calls with -EPERM.
-
-Given that injecting an event is not something that makes much sense
-without having the state configured, how about we do the first run init
-and load/put both unconditionally? I'd say do it outside of
-__kvm_arm_vcpu_set_events().
-
-This avoids all of the changes in __kvm_arm_vcpu_set_events() and makes
-the change simpler.
-
-Thanks,
-Wei-Lin Chang
-
-> 
-> Fixes: 5651590be08a ("KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jia He <justin.he@arm.com>
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-209724@kernel.org/
+> Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 > ---
 
-[...]
+Applied to kvm-x86 selftests.  In the future, please don't post "new"
+patches/series In-Reply-To, it confuses the heck out of b4.
+
+[1/1] KVM: selftests: Make the x86 SSE register helpers volatile
+      https://github.com/kvm-x86/linux/commit/245825009940
