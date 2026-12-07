@@ -1,132 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796683688;
-	b=SCyxORFgjshgQOLG12++7rFaRjiRdO8U7Bj6tvO16gupSJx679hG5SBXqGE0aBSrP92u
-	 kEYfrY1PJBddTxTQjHs4smOsN6mD0hmjGBJ2X7Pdl58hFm8pzM3NlLMf0AqYHox40+4tR
-	 zR/Klw9PLwMe43LYTLP9NpxXUdgN0f1x4YqMq4RmgoWKk0xNG+0uxzzXVpfwJX0CDFTtA
-	 UhSrX5BphHwxy8DjUF3D+UFwFO43z+otC+GP/cm7qso+C1dwVWIt75aP1C+UG7rk/MTp0
-	 pG1CecXh1MQZYGXw0+Li1N9WzNx4T/0Cef3G1fWj7ZTPKMSn4AHqNKaSWknhKRhNZLQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683688;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=Srt6ZDF/TZsYDqRiy8Pk3nm0L/G0LWX/WQjKsAaXrKw=;
-	b=qC8oFVukV2jY/NFJ7oCxryO5N+9i2qh4ZKt0WKG8DhJFkvl6egCtxtEw3JGbPhGIsEep
-	 eODFljV8ZXBc1K4QVED8OXocwFBDwY5GVl99bdXVsdpCbNlDekB95K7yrJ/HcdjxhYQBM
-	 P8yJdVmJtu3wuSbTZFaUcV+rW5md0d9UVrsqqdAa5pDQ0rN6W4FLgXUIz8bP83W3pXvHP
-	 +27qWiWjtz55oYdPxMmgcwSLxl7q9ZyF9ajQlFFlTESea2mXL9nLH71gMr9MgP5kowKlT
-	 w+s0hImSzHHDWJzIR/AuAAuCSGaTF1gmUVcxf6A0lE2zEqgE2+w8Ua30ZyxIJ/qOpew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=EHRoJ3Ai;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796684072;
+	b=0EjW7FbllMK+yeL3ei3LuLIIhFsx9+BifVzxINuSN0sb8y0F/PQhMsBGh9pcpj9a8VrX
+	 IoV87sgbbW8UkYblzpFUDW+Q1tvoFnQtkHPxdcC8ccsHJWYV6MSkaJ3ZmhKe5mkrcvUfk
+	 ik0wHrAk4KmqqbuVxhP3XCiynQGEBiewflHa47I1v2hsXEXPgCP4dxr2QlQlK3RPWFk1E
+	 Vv9mzL7jQO6axh0L6J0AbxrKm5AwSVQPJ89DBsJM7wFUjdUDhXdNydkJhL1vWdv48Icfj
+	 aw/4FughgvxH/ktrAu9Exy8MtyUIryUrVEO9kaFy0alHacVYKdEGukGyi4ylPrmOuFg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796684072;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=StnEajOayiEvPrGlO+IUXIheJwi7kfs4o+/oCZREBKc=;
+	b=xN2b5LPprymTR9Odn0jQKRYBvHMwr0/zma1CsrULy2eBOQmQMcKYDY/A/K4RN0dQpWdM
+	 QHNoF7q8wX0c4+CgZEhkIlFYz397lzNLAnhNlzktPFyR5+/b3jCThoGf3yUKkdO4zxP8z
+	 AAxP+ldWhs8gDrqm6INlfrrucXTegsY+xMOodUmP65LwFF2DKQ2mxHXtSkcEkTW/yQkmp
+	 b0ODZSDvl9Bzd2MexAbn01r8lkw7MYxSe2idvIyE2D5TizuQ8obxZffeYUh0XFaohT5gs
+	 FsSFUdD4RplbrIXsgejw2P4O0OPxaVSEAjLDHuX2yEveO17ifGjVNWuGyOcKB7amHbQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="SPkk/OeV";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.170
+Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A4D60A2637;
-	Mon,  7 Dec 2026 22:48:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75A4D60A2637
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E53A5606A32D
+	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 22:54:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E53A5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=EHRoJ3Ai
-Received: from pps.filterd (m0528005.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JVoSM4179330;
-	Mon, 7 Dec 2026 14:48:06 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=Srt6ZDF/TZsYDqRiy8Pk3nm0L/G0LWX/WQjKs
-	AaXrKw=; b=EHRoJ3AiIzfRyTkF7yXvZf2jviBDBOhH2xEGohfAsFxRTOMS5pfS1
-	SGEyfW3ELmE/7shXWrDE/6yUPJg4KAvj48VBCcyju7MHn+ouBiCY9XUk/rl0Rwmt
-	PMLa7IQh44h0lrZaHxGIK8mztd7/mKMc05jPvpBA8oHplOK4pbe80zrQbXGcORll
-	yxriH7Ddp3iEC9waYZefTcOQcXDFkstZOefijEY2IIjz6ry7Jp7x9rsIKfxfxesC
-	7q6SXi8QTTiLnmV4Io+gYKKCldNtcI0v01rg6SxmMRiaPqkpo0Zegma/dK4U1cfx
-	Wg303h2xoDhH/Wik+/nFm/DHlNbmblwRg==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jd52nsuwq-3
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 07 Dec 2026 14:48:06 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
- (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Mon, 7 Dec
- 2026 22:48:04 +0000
-From: Todd Freed <toddfreed@meta.com>
-To: <netdev@vger.kernel.org>
-CC: "David S. Miller" <davem@davemloft.net>,
-        Andrew Lunn
-	<andrew+netdev@lunn.ch>,
-        =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?=
-	<bjorn@kernel.org>,
-        Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu
-	<cratiu@nvidia.com>,
-        Daniel Zahka <daniel.zahka@gmail.com>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Dragos Tatulea <dtatulea@nvidia.com>,
-        Eric Dumazet
-	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Jamal Hadi Salim
-	<jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
-        Leon Romanovsky
-	<leon@kernel.org>, <linux-doc@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <linux-rdma@vger.kernel.org>, Mark Bloch <mbloch@nvidia.com>,
-        Paolo Abeni
-	<pabeni@redhat.com>,
-        Pedro Tammela <pctammela@mojatatu.com>,
-        Saeed Mahameed
-	<saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
-        Tariq Toukan
-	<tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
-        Willem de Bruijn
-	<willemdebruijn.kernel@gmail.com>,
-        Kuniyuki Iwashima <kuniyu@google.com>, <bpf@vger.kernel.org>,
-        =?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?=
-	<ast@fiberby.net>,
-        Qingfang Deng <qingfang.deng@linux.dev>,
-        =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan
-	<skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Matthieu
- Baerts <matttbe@kernel.org>,
-        David Ahern <dsahern@kernel.org>,
-        =?UTF-8?q?Jonas=20K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
-        Hangbin Liu
-	<hangbin.liu@linux.dev>,
-        Alexei Starovoitov <ast@kernel.org>,
-        Daniel Borkmann
-	<daniel@iogearbox.net>,
-        Andrii Nakryiko <andrii@kernel.org>,
-        Eduard Zingerman
-	<eddyz87@gmail.com>,
-        Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-        Martin KaFai
- Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-        Yonghong Song
-	<yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
-        Emil Tsalapatis
-	<emil@etsalapatis.com>,
-        Ihor Solodrai <ihor.solodrai@linux.dev>,
-        John
- Fastabend <john.fastabend@gmail.com>,
-        Stanislav Fomichev <sdf@fomichev.me>,
-        Alexandre Cassen <acassen@corp.free.fr>
-Subject: [PATCH net-next v4 12/13] selftests: tc-testing: add tests for the psp action
-Date: Mon, 7 Dec 2026 14:47:25 -0800
-Message-ID: <20261207224731.1740952-13-toddfreed@meta.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261207224731.1740952-1-toddfreed@meta.com>
-References: <20261207224731.1740952-1-toddfreed@meta.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SPkk/OeV
+Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-53ec2cc397aso2285736b6e.1
+        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 14:54:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796684071; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KbaS/Z/Q+luAxw0rMee2ijjPp+5Z7Hyxs5a+/fvVqFi4R42Dgju1qHJ+htJc6NRqDk
+         9AnShlPE2zJVDgAbKCoiTSoJyrZLcLn1V3QR8pQKuYYmCgJDLjyuCP87DKon3PRUTlZM
+         CT7RSzWAyfZaif+JVuTTrXD6N1VHgbIYBHjwgGuYADSwVCw2QuYV+V0pbPmOrG3wd+Dk
+         mpU4mKnY5L6yeDcZb9RwdaflC7ol4y2eql+KylDdKsifB4jhcvMb2DVXPaHA5ii/gK+a
+         E6O0lPZv6qC7TzLGb3pbTY5Lf8U/DgTD0ENZGUfYuKS1qWF8Q9FzQst/qtQ/7zEbtIKm
+         sWkQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=StnEajOayiEvPrGlO+IUXIheJwi7kfs4o+/oCZREBKc=;
+        fh=mUCA8qjRkGE5az+xh/m7s/7bV9R/+qO2tY43IFWnExg=;
+        b=nP34K4sqnRK0DDUOSOd7ACqOPz/NNuu9+evoAi1cpdLLClIyrECCUzhdD4qbAM/O4U
+         04+qU13NPjVEVoH9CGroOCFZNNSJmArSMe0n/s5xgUsTskMobYEa0g8t5gkYof92RvCC
+         BQ346m0Qs+MmapInu9yP4hyW+Ht9cAfROqzX1yFyFdd0dCew3jvL058yfdP5YMm56GHj
+         ihZIEO03jUuYcFpqPnHh/6yGTe10AlpDyfXjicqxUJram7ZUVEhS1PeRpzWg2cQQPrbF
+         ibgaPr7Nl4COVzNDEqaMK5gUnFsjrrRkMXkaflBexyiqPNLC5aosGiLINwdi/+Y+YoPM
+         KSSA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796684071; x=1797288871; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=StnEajOayiEvPrGlO+IUXIheJwi7kfs4o+/oCZREBKc=;
+        b=SPkk/OeVrCI9OTa4QVCPPW0wDzBGyRNFSlvqlI2nEMmX1iPNc7kxx2fM5IcWnLy2Zt
+         +B2oVdphzS1wqCJqdAdsr7PPy0HApQiipktg5EUyPhoeJn0TpAFyqN3UXjaPPjiEuNNf
+         h4Nbz9T/UXCxFHaakdVI1HBH4/WJHZiBEbfZbDCvApnjIorA087zsCTaAVzv4mvytz2/
+         CMMViL2ApVmz0UoKiPgqtPBq2LAD6NSZc14gQSUG6teM+xCriG/Rvf3xq39Hc0753R3r
+         Cdk/npYponkXZAzcuuGZ1yzBKgKrJc4RoKckUAdW7Je5Achxkf/liHe6SPsSdro8BRML
+         q6AQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796684071; x=1797288871;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=StnEajOayiEvPrGlO+IUXIheJwi7kfs4o+/oCZREBKc=;
+        b=ftX47hXxOSJMQSn1SNpdzlwogx0oZAtjMfiDsuyCV3vcbwxzvLx4SBDTZyZQ3jmXiW
+         hdQ0ETPnlq8ngBOJG81IU3IVh1lISDdAYOiB15//3xmh+vyTxLZbysEkoR4eUifT655r
+         2cXBa0JrVs3xfbs1rggsFGe5yoCK9NZ7ypDGyd6BcqMP3Gz5mgQ4Y7z2o9t34HH9j97D
+         54cxF6QY5gC2zio+GYh33RdiHtV5Eg6KyXEtXQVQejzC4vCZAOWEqiezeKSAWQ5jhl6B
+         /dDDSXePal4meRWKSB+lM3JJ6tvICuGnDBSQfeYOYsBbeM4LtzzFHlZ+zc7/wezRjcuG
+         dcgw==
+X-Forwarded-Encrypted: i=1; AL+hErFlZjWqEDib8ZekvIUmjROP4PSCW2W6YPZMySLSX1iNLJBUCo6FZhGBMgdBKzo7xn2FuWlubG++6aWTlYBS31k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+EmPra2XKxF9KxKn51wc96l72hC2xJ2Zt/5WVpcwTKbeE6sWSN
+	+a+reDvj4445rjupWnGvKNdTqkD2zAi81dz2UoSP5Qwh8ihRYXSNaB4aH1M2lsCvKnbNQHFcTcd
+	mGolsd+9EgbFB51OafxU97IQt50oh+kA=
+X-Gm-Gg: AZFdTZfg0yDQ3vXzXPzWvrVG6PkD6GI1qfcqm6ym5RpW0JtXiD7ezq5jQ+QoCzCeWaZ
+	Aw2FdclxNeEKCmXIl9M2ZMczio51BlEwPVJak+fAvMo9LhkQBj7TeuENehUACMrBUFXq900hUum
+	4edTFKxPqhcBV9195RrmdmYbF2tM8qg1Lv8DEhJAksuvWtlTlQRmxCdSY2+wiEQnCPLxh30mWyF
+	NiV/BspNVmN6KtBtG24v5Tvb2ObqY2+GkOvUkFQsZpHyaMwkiPlCBHRmQ7k6o08vhTAYNYQPg5o
+	HaFW2rgR36G5j77FM4/5ie9ahV+tlIGkx5CrAl1RuhGw5lWBEYwrVQrKg9EocQCnTebPDs6Q1oG
+	9cUFIioeLKuXBs0vlKttC+AjceNUVUIHNInGCwGL/q1jWS0q6HYPm1sh5LIWZE5cbmhPT
+X-Received: by 2002:a05:6808:320d:b0:53a:9d3c:caad with SMTP id
+ 5614622812f47-57f207bc00cmr11383882b6e.25.1796684070836; Mon, 07 Dec 2026
+ 14:54:30 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -136,512 +103,62 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-Proofpoint-GUID: 0DMOt_3t1kGB_wru6Y_IrqAPmojDbBV6
-X-Proofpoint-ORIG-GUID: 0DMOt_3t1kGB_wru6Y_IrqAPmojDbBV6
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfX5e2kKmI7Dmri
- 1WLHyhqDXmdM3YX/JntsfKP1NTqmhP+0Lyu1a3MJ9msvsQRS9qDSlnQ7UoUREeo6OdBYBUuBMNc
- GmfMW39577ZCurfeTUNtS4UNyIThRgs=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA4MCBTYWx0ZWRfXx0M3S2SpStPj
- FiZiLmqeLh9Bsr5ZnxwDDf5dwqg/fUF5zX/BQ29M5dThWzLKh02GOQjPGHX0fsb9DjrhdkZ2xS2
- 55zXZ+7mfebZzjLvO7Kwf6WjfPry7kgcH9R25dBx86K0LhaeRhn0Zy+X1zC7obi4EMSCrGTDitJ
- qCYEw4mwgys49jx8XOnc5NKJDWD7z8KD/u8sFmMkjnjxkcTIUFNoZZJr5fizC6e8Vga+EZPi5P9
- V+YBzlv50ILvnGCyCX75HNDNQ/0c2AtXRa8w8Y97NHsnvMk4QIc1exWBWoA4s3NuCiKt26p1oSk
- t4MT3KW5xR55i0pCp5XmKGdmy+n5SXAXyyoUyV86cdDH4TRvJDIebcftsY4TUTP9SDlkg2KBXDV
- AP5X/u6l9T98GFckWSQ+JgjX9hU9VVEliVnN81p/cw5S5MMmrs76OozvoqxeszUnXlin6PY4N8m
- FJ33i9hp2AD5/KJYzRQ==
-X-Authority-Analysis: v=2.4 cv=S7hMU4sP c=1 sm=1 tr=0 ts=6b1737a6 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=jCddH8ec0KUNCymVuxII:22 a=VabnemYjAAAA:8 a=9j4IQkXZfjSUHsAYhOIA:9
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+References: <20261207212227.1207691-3-priya13swarn@gmail.com> <7d9d9c4cdaa2a43d5762908fb31f508a34ab91e4f5aa6e7c64a1989b240b05ae@mail.kernel.org>
+In-Reply-To: <7d9d9c4cdaa2a43d5762908fb31f508a34ab91e4f5aa6e7c64a1989b240b05ae@mail.kernel.org>
+From: Swarn Priya <priya13swarn@gmail.com>
+Date: Mon, 7 Dec 2026 14:54:18 -0800
+X-Gm-Features: Aa3M54ogtoBoRxMii0ra7GNTLc0i3WcKrhj9kcGBnN8O5sPYhMV9cvF9lX-vGzE
+Message-ID: <CALwH25TAC0T-rkOJT=hgQQ6Vpds0qGTSe8dFx+-y5nZ78AG1Rw@mail.gmail.com>
+Subject: Re: [RFC PATCH bpf-next 2/4] bpf: Track 4-byte spills into the half
+ of a slot closer to FP
+To: bot+bpf-ci@kernel.org
+Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net, 
+	andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, martin.lau@linux.dev, 
+	song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org, 
+	emil@etsalapatis.com, ihor.solodrai@linux.dev, john.fastabend@gmail.com, 
+	shuah@kernel.org, linux-kselftest@vger.kernel.org, martin.lau@kernel.org, 
+	mason@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Add / replace / delete / flush psp decap actions, check that
-associations which don't exist are rejected, and add flower filters
-matching on psp_spi, psp_ver and psp_dev, out of range psp_ver and
-psp_dev rejected.
+> TL;DR:
+> - Turning the slot into an 8-byte spill may break get_max_map_key(), so array
+>   map lookups without NULL check could be rejected
+> - Narrow-fill zero detection and the other half's equation are also lost,
+>   possibly rejecting previously loading programs
 
-The tests of rejected actions match the kernel's extack message, so
-that they don't pass on tc's own argument checks. tc itself refuses
-decap with an association, and encap without one, so those kernel
-checks aren't covered here.
+Thanks for both reviews. They are right on all six points. I checked
+each one against the code and none of them is a safety issue, but
+several
+reject programs that load today:
 
-Creating associations takes the PSP netlink family and a PSP device;
-the drv-net psp.py test covers actions using them.
+- get_max_map_key() no longer elides the NULL check for a 4-byte array
+key in either half of the slot;
+- 1- and 2-byte reads of a zero high half are no longer 0;
+- the equation of the half farther from FP is lost;
+- a helper or subprog writing the half closer to FP scrubs the other half;
+- a join or a widening of the slot, or a dead high half, loses the
+  bounds of the low half.
 
-The tests need a tc with the psp action and the flower psp_* keys; they
-skip without it (dependsOn).
+They have a common cause: patch 2 packs two independent 32-bit
+variables into one 64-bit spilled_ptr. Joins, widening, equations, map
+keys and
+helper writes all treat a spill as one value, so each of them would
+need half-aware code, and widening the counter in one half would still
+wipe the other half.
 
-Signed-off-by: Todd Freed <toddfreed@meta.com>
----
- tools/testing/selftests/tc-testing/config     |   2 +
- .../tc-testing/tc-tests/actions/psp.json      | 427 ++++++++++++++++++
- tools/testing/selftests/tc-testing/tdc.sh     |   1 +
- 3 files changed, 430 insertions(+)
- create mode 100644 tools/testing/selftests/tc-testing/tc-tests/actions/psp.json
+Before a v2, I would like to ask about the design. A slot that holds
+two 4-byte spills, each with its own bpf_reg_state (or a second scalar
+for the half closer to FP), would keep each half's bounds, zeroes and
+equation, and joins and widening would apply to each half. Would such
+a
+change to the stack state be acceptable, or would you rather not track
+this layout at all?
 
-diff --git a/tools/testing/selftests/tc-testing/config b/tools/testing/selftests/tc-testing/config
-index 0e5618be0335..7828161cc3c8 100644
---- a/tools/testing/selftests/tc-testing/config
-+++ b/tools/testing/selftests/tc-testing/config
-@@ -101,6 +101,8 @@ CONFIG_NET_ACT_TUNNEL_KEY=m
- CONFIG_NET_ACT_CT=m
- CONFIG_NET_ACT_MPLS=m
- CONFIG_NET_ACT_GATE=m
-+CONFIG_INET_PSP=y
-+CONFIG_NET_ACT_PSP=m
- CONFIG_NET_IFE_SKBMARK=m
- CONFIG_NET_IFE_SKBPRIO=m
- CONFIG_NET_IFE_SKBTCINDEX=m
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/actions/psp.json b/tools/testing/selftests/tc-testing/tc-tests/actions/psp.json
-new file mode 100644
-index 000000000000..f503aa280709
---- /dev/null
-+++ b/tools/testing/selftests/tc-testing/tc-tests/actions/psp.json
-@@ -0,0 +1,427 @@
-+[
-+    {
-+        "id": "8357",
-+        "name": "Add psp decap action",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ]
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp decap index 1",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions get action psp index 1",
-+        "matchPattern": "action order [0-9]+: psp decap pipe.*index 1 ref",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "7676",
-+        "name": "Add psp decap action with drop control",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ]
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp decap drop index 2",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions get action psp index 2",
-+        "matchPattern": "action order [0-9]+: psp decap drop.*index 2 ref",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "9a26",
-+        "name": "Add psp decap action without index",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ]
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp decap",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions list action psp",
-+        "matchPattern": "action order [0-9]+: psp decap pipe",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "156e",
-+        "name": "Replace psp decap action",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ],
-+            "$TC actions add action psp decap index 3"
-+        ],
-+        "cmdUnderTest": "$TC actions replace action psp decap pass index 3",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions get action psp index 3",
-+        "matchPattern": "action order [0-9]+: psp decap pass.*index 3 ref",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "006b",
-+        "name": "Add psp action with an existing index",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ],
-+            "$TC actions add action psp decap index 4"
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp decap pass index 4 2>&1 | grep -q 'PSP action already exists'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions get action psp index 4",
-+        "matchPattern": "action order [0-9]+: psp decap pipe.*index 4 ref",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "3f41",
-+        "name": "Delete psp action",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ],
-+            "$TC actions add action psp decap index 5"
-+        ],
-+        "cmdUnderTest": "$TC actions del action psp index 5",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions list action psp",
-+        "matchPattern": "action order [0-9]+: psp",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "2b21",
-+        "name": "Flush psp actions",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ],
-+            "$TC actions add action psp decap index 6",
-+            "$TC actions add action psp decap drop index 7"
-+        ],
-+        "cmdUnderTest": "$TC actions flush action psp",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions list action psp",
-+        "matchPattern": "action order [0-9]+: psp",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "2d50",
-+        "name": "Add psp action without encap or decap",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ]
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp index 12 2>&1 | grep -q 'Missing PSP action, encap or decap'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions list action psp",
-+        "matchPattern": "action order [0-9]+: psp",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "3203",
-+        "name": "Add psp encap action with an unknown assoc",
-+        "category": [
-+            "actions",
-+            "psp"
-+        ],
-+        "dependsOn": "$TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            [
-+                "$TC actions flush action psp",
-+                0,
-+                1,
-+                255
-+            ]
-+        ],
-+        "cmdUnderTest": "$TC actions add action psp encap assoc 4294967295 index 9 2>&1 | grep -q 'PSP association not found'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC actions list action psp",
-+        "matchPattern": "action order [0-9]+: psp",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC actions flush action psp"
-+        ]
-+    },
-+    {
-+        "id": "a744",
-+        "name": "Add flower psp_spi filter with psp decap",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi && $TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_spi 0x1234 action psp decap",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_spi 0x1234.*psp decap pipe",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "be4e",
-+        "name": "Add flower psp_spi filter with mask",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ipv6 pref 1 flower psp_spi 0x80001234/0x8000ffff action drop",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_spi 0x80001234/0x8000ffff",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "4e1f",
-+        "name": "Add flower psp_spi, psp_ver and psp_dev filter with psp decap",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi && $TC actions add action psp help 2>&1 | grep -q decap",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_spi 0x1234 psp_ver 1 psp_dev 7 action psp decap",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_spi 0x1234.*psp_ver 1.*psp_dev 7.*psp decap pipe",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "7c3a",
-+        "name": "Add flower psp_ver 0 filter",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ipv6 pref 1 flower psp_ver 0 action drop",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_ver 0",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "b58d",
-+        "name": "Add flower psp_ver filter with an invalid version",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_ver 4 action drop",
-+        "expExitCode": "2",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_ver",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "2f96",
-+        "name": "Add flower psp_dev filter with an invalid device",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_dev 65536 action drop",
-+        "expExitCode": "2",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_dev",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    },
-+    {
-+        "id": "d0fe",
-+        "name": "Add flower psp_dev filter with device 0",
-+        "category": [
-+            "actions",
-+            "psp",
-+            "filter"
-+        ],
-+        "dependsOn": "$TC filter add flower help 2>&1 | grep -q psp_spi",
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 ingress"
-+        ],
-+        "cmdUnderTest": "$TC filter add dev $DEV1 ingress protocol ip pref 1 flower psp_dev 0 action drop",
-+        "expExitCode": "2",
-+        "verifyCmd": "$TC filter show dev $DEV1 ingress",
-+        "matchPattern": "psp_dev",
-+        "matchCount": "0",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 ingress"
-+        ]
-+    }
-+]
-diff --git a/tools/testing/selftests/tc-testing/tdc.sh b/tools/testing/selftests/tc-testing/tdc.sh
-index 25cdc256287d..433af92364ac 100755
---- a/tools/testing/selftests/tc-testing/tdc.sh
-+++ b/tools/testing/selftests/tc-testing/tdc.sh
-@@ -24,6 +24,7 @@ try_modprobe act_mpls
- try_modprobe act_nat
- try_modprobe act_pedit
- try_modprobe act_police
-+try_modprobe act_psp
- try_modprobe act_sample
- try_modprobe act_simple
- try_modprobe act_skbedit
--- 
-2.53.1-Meta
+Patch 1 (a 4-byte fill of the high half of an 8-byte scalar spill)
+does not depend on the rest and is not affected by these findings. I
+can send it on its own if it is useful.
 
+Please drop patches 2-4 for now.
+
+Thanks,
+Swarn
