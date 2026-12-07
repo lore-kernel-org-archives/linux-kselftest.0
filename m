@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796623757;
-	b=vho2DmYElibKZVjL84gCIQrOCO00hxK0I+rlndvul1SwpGdh4/txHcApFS3oKbMwo6E1
-	 VBjO6BGAv2IiPefD4uVGXSoxqvrPVIx7TCuJQLBEDoyi7+ASHmQ3sUeb5gjVviKisxRx0
-	 DuZt2NjCGyT9qNV1Icwr/4Hg6iyi40WIQqC4ue9EYomETn4PmyXSMJaZQ3A8tjsgv+Omf
-	 6Yqwnvp6k6BebHatfB9mURirnYdrcTc5M4YWUIPwcGPmqpupRNgNup4R3ephiFgJsktg0
-	 FBJkPxHcNn29rcphkgRzkoYgaqVj/I01F04BVW8x5keJ66kr/LRtBbquqNOZPEEd6GQ==
+	t=1796623753;
+	b=ogYjpPNwvKxFGlNRt2jZETDOaBsOJZ/JtTqKHVUqtVo4B6kYFdEF8gxJOHZqXQVp78Ci
+	 evX8U+0mpXPdI8/f4ELBSA7hGcS2x3yoyjMnXuZ4XgRFQzdRlisd1SA1TUeBqoZDg8amY
+	 p3F7zB80Ri3VQ48CqD2z7A7MF0RZVO7S9b1F+oJcH4dtZqTyLfdR8SOxNnRhrRiCUSnYz
+	 0FW9oMyCpjaAWLVzkuI6oCrOqF+OYJRBl3av+XT5Qo+TrxSUOOKklk4Ewms6wnRHR/EZD
+	 GrhAygWhJ3GGBzvBfF+ZdqgUe1kiP+Snifs0tfZgRrICbmbk1lLnWfwdDbpq6zeE/uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796623757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796623753;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dlcF4Qyzg05DfARZWi1mVpCLXLlBWUqpMnngAOjVTus=;
-	b=A3fhaLAW/lE59mVCMJeOFZcsrQq7dN/9tSmvk1AS7nvMs+sm6gDKaeyFX5OPwiQU+z5k
-	 AExrArv3O31hBwV9rq0eA2lTT7rZ2KWvQ6NbFxikS8V2SWfJGTWQBfpdhxczfyTGbqPnr
-	 xT4JNcAciAw0knycAg5udnyXBHKOWWRsEhy9bsEjSC0iMCUUUijksJxswojFx3L+HR7YT
-	 YOnf2Zs2CwtBDYMj1ZvVh/VDjVJRVMKqnfZyMh4F1chE9b2xEZwlGDSwosK7Myn0MdQ8c
-	 ND+69lM0lp2rNBc87fM4bvf1xs3StZX4OoKZgouVZzFSy5UZmnDW5VowLqQnzcjmqZg==
+	bh=UEgL1659vr2gMNDIx93A/Fq8LeeJ++N7xQGldzf5cdw=;
+	b=Y4P1fTt73CHI3AlCn5hQI7UwSEKkm36yMrih7aWZSEmHKC0h9E0qCD8Rfe0/kJYpwfFY
+	 xoA0r8ATDyTWHYZgmytdy2o9LtatPkw0/EOHvfD9eOXY5slJCbm2kaodIAdS5JmgaQf9F
+	 26xERM5LSYgLafcjNb7XIlk0nFklFlH6V8XEvgTT21pFo0ZBm4g1tWggBchrQ5wbtVLHg
+	 aAcJcOaLBfNUfjVpmNG2acmvxQXoX3mGM2d0aUVfMTBCToousDAPsEidJF4uO+SNcUzIN
+	 K1L9OluhDbNy8c/2OKZvfYHqKbTfhdL6I681argBm44ZOsFOPApyxi8Mx/Vfo/4ykIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qWIv3y7u;
-	arc=none smtp.remote-ip=115.124.30.100
-Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=D3NbqVeT;
+	arc=none smtp.remote-ip=115.124.30.118
+Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A762606A6A8;
-	Mon,  7 Dec 2026 06:09:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A762606A6A8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B00AA606A31D;
+	Mon,  7 Dec 2026 06:09:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B00AA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qWIv3y7u
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=D3NbqVeT
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796623748; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=dlcF4Qyzg05DfARZWi1mVpCLXLlBWUqpMnngAOjVTus=;
-	b=qWIv3y7uRBUxftAyu+xHvSg5gUbAO3yAxfb3yEo7wV1hellYUmcDWtQjTxGRcRSG1fhSsYQYF+Mwc8i2JCmi5p/617mBvmmPxfbXxkPQA6/nuigID+qR93V5QflCaUbdMM0WMaVjBGODwhVqCfzmFda3dyTBkW5CdazXqFPX9to=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=weichen.chen@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XGOCzJW_1796623746;
-Received: from localhost.localdomain(mailfrom:weichen.chen@linux.alibaba.com fp:SMTPD_---0XGOCzJW_1796623746 cluster:ay36)
+	t=1796623746; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=UEgL1659vr2gMNDIx93A/Fq8LeeJ++N7xQGldzf5cdw=;
+	b=D3NbqVeTS7EoZtmWzK/xXbYxI5s/3Xlp9NVWB2nPd3n1SxZyfO57oM9oQqdxBL8kxY9AVmTOCBNPyFDWiUOp6+6CShvSE/cjSy+KmljxqqjTjBMcUQF5dGDtu150wDsLKGG+bcXJdQppuwxakcBkCmdRq8461kBofpWlkmUakrM=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R241e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=weichen.chen@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XGOCzIx_1796623744;
+Received: from localhost.localdomain(mailfrom:weichen.chen@linux.alibaba.com fp:SMTPD_---0XGOCzIx_1796623744 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 14:09:07 +0800
+          Mon, 07 Dec 2026 14:09:06 +0800
 From: Weichen Chen <weichen.chen@linux.alibaba.com>
 To: kvm@vger.kernel.org,
 	Sean Christopherson <seanjc@google.com>,
@@ -52,12 +52,10 @@ Cc: Weichen Chen <weichen.chen@linux.alibaba.com>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	srutherford@google.com
-Subject: [PATCH v3 1/2] KVM: x86: Fix stalled descriptor table accesses to MMIO
-Date: Mon,  7 Dec 2026 14:08:50 +0800
-Message-ID: <20261207060851.53832-2-weichen.chen@linux.alibaba.com>
+Subject: [PATCH v3 0/2] KVM: x86: Fix stalled descriptor table accesses to MMIO
+Date: Mon,  7 Dec 2026 14:08:49 +0800
+Message-ID: <20261207060851.53832-1-weichen.chen@linux.alibaba.com>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261207060851.53832-1-weichen.chen@linux.alibaba.com>
-References: <20261207060851.53832-1-weichen.chen@linux.alibaba.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -69,104 +67,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use the emulated memory accessors for the explicit operands of LGDT,
-LIDT, SGDT, and SIDT.  When the operand has no backing memslot, the
-standard accessors return X86EMUL_IO_NEEDED without queuing an MMIO
-fragment, causing LIDT to repeat the generic operand read at the same
-RIP and SIDT to re-enter emulation without exiting to userspace.
+Fix stalled LGDT, LIDT, SGDT, and SIDT accesses when their explicit memory
+operand maps to MMIO without a backing memslot, and add KVM selftest
+coverage for descriptor table MMIO and segment-limit faults.
 
-Set NoAccess on LGDT and LIDT to skip the redundant generic source read,
-and read the entire descriptor in em_lgdt_lidt() via segmented_read().
-Reading the whole descriptor in one emulated access checks the full
-segment limit upfront, reuses the faulting GPA for same-page operands,
-translates both pages of a split operand before exiting to userspace,
-and resumes from the emulator's read cache after MMIO.
+Currently, LGDT and LIDT read the descriptor via segmented_read_std(), and
+SGDT and SIDT write via segmented_write_std().  When the operand has no
+backing memslot, the standard accessors return X86EMUL_IO_NEEDED without
+queuing an MMIO fragment, stalling guest execution at the faulting RIP.
+Switch LGDT and LIDT to a single segmented_read() with NoAccess set, and
+stage SGDT and SIDT in ctxt->dst.valptr for common writeback().
 
-Stage the descriptor in ctxt->dst.valptr and use common writeback() for
-SGDT and SIDT instead of segmented_write_std().  Using ctxt->dst keeps
-the entire descriptor available across a ten-byte MMIO write without
-passing an on-stack buffer to segmented_write().
+Patch 2 extends set_memory_region_test to cover same-page MMIO for all four
+instructions, a cross-page RAM/MMIO LIDT operand, and a 32-bit compatibility
+mode LIDT segment-limit #GP(0) prior to any userspace MMIO exit (natively
+and with forced emulation).
 
-Fixes: c3cd7ffaf57a ("KVM: x86 emulator: x86_emulate_insn() return -1 only in case of emulation failure")
-Fixes: 129a72a0d3c8 ("KVM: x86: Introduce segmented_write_std")
-Signed-off-by: Weichen Chen <weichen.chen@linux.alibaba.com>
----
- arch/x86/kvm/emulate.c | 37 ++++++++++---------------------------
- 1 file changed, 10 insertions(+), 27 deletions(-)
+Changes in v3:
+- Rebase onto current kvm-x86/next (c1b9315f601c).
+- Replace the open-coded linearize() calls and read_emulated() in
+  em_lgdt_lidt() with a single segmented_read(), dropping the unused
+  base_addr variable and preserving 32-bit wraparound when the segment
+  limit is 0xffffffff (Sashiko).
+- Include the KVM selftest regression test as patch 2/2.
+- v2: https://lore.kernel.org/kvm/20261119055747.23819-1-weichen.chen@linux.alibaba.com/
 
-diff --git a/arch/x86/kvm/emulate.c b/arch/x86/kvm/emulate.c
-index e071b1de1dac..cf4bea3dea94 100644
---- a/arch/x86/kvm/emulate.c
-+++ b/arch/x86/kvm/emulate.c
-@@ -936,23 +936,6 @@ static void *decode_register(struct x86_emulate_ctxt *ctxt, u8 modrm_reg,
- 	return p;
- }
- 
--static int read_descriptor(struct x86_emulate_ctxt *ctxt,
--			   struct segmented_address addr,
--			   u16 *size, unsigned long *address, int op_bytes)
--{
--	int rc;
--
--	if (op_bytes == 2)
--		op_bytes = 3;
--	*address = 0;
--	rc = segmented_read_std(ctxt, addr, size, 2);
--	if (rc != X86EMUL_CONTINUE)
--		return rc;
--	addr.ea += 2;
--	rc = segmented_read_std(ctxt, addr, address, op_bytes);
--	return rc;
--}
--
- EM_ASM_2(add);
- EM_ASM_2(or);
- EM_ASM_2(adc);
-@@ -3465,10 +3448,9 @@ static int emulate_store_desc_ptr(struct x86_emulate_ctxt *ctxt,
- 		ctxt->op_bytes = 4;
- 		desc_ptr.address &= 0x00ffffff;
- 	}
--	/* Disable writeback. */
--	ctxt->dst.type = OP_NONE;
--	return segmented_write_std(ctxt, ctxt->dst.addr.mem,
--				   &desc_ptr, 2 + ctxt->op_bytes);
-+	ctxt->dst.bytes = 2 + ctxt->op_bytes;
-+	memcpy(ctxt->dst.valptr, &desc_ptr, ctxt->dst.bytes);
-+	return X86EMUL_CONTINUE;
- }
- 
- static int em_sgdt(struct x86_emulate_ctxt *ctxt)
-@@ -3483,14 +3465,15 @@ static int em_sidt(struct x86_emulate_ctxt *ctxt)
- 
- static int em_lgdt_lidt(struct x86_emulate_ctxt *ctxt, bool lgdt)
- {
--	struct desc_ptr desc_ptr;
-+	struct desc_ptr desc_ptr = {};
-+	unsigned int base_bytes;
- 	int rc;
- 
- 	if (ctxt->mode == X86EMUL_MODE_PROT64)
- 		ctxt->op_bytes = 8;
--	rc = read_descriptor(ctxt, ctxt->src.addr.mem,
--			     &desc_ptr.size, &desc_ptr.address,
--			     ctxt->op_bytes);
-+	base_bytes = ctxt->op_bytes == 2 ? 3 : ctxt->op_bytes;
-+	rc = segmented_read(ctxt, ctxt->src.addr.mem, &desc_ptr,
-+			    sizeof(desc_ptr.size) + base_bytes);
- 	if (rc != X86EMUL_CONTINUE)
- 		return rc;
- 	if (ctxt->mode == X86EMUL_MODE_PROT64 &&
-@@ -4092,8 +4075,8 @@ static const struct opcode group6[] = {
- static const struct group_dual group7 = { {
- 	II(Mov | DstMem,			em_sgdt, sgdt),
- 	II(Mov | DstMem,			em_sidt, sidt),
--	II(SrcMem | Priv,			em_lgdt, lgdt),
--	II(SrcMem | Priv,			em_lidt, lidt),
-+	II(SrcMem | Priv | NoAccess,		em_lgdt, lgdt),
-+	II(SrcMem | Priv | NoAccess,		em_lidt, lidt),
- 	II(SrcNone | DstMem | Mov,		em_smsw, smsw), N,
- 	II(SrcMem16 | Mov | Priv,		em_lmsw, lmsw),
- 	II(SrcMem | ByteOp | Priv | NoAccess,	em_invlpg, invlpg),
+Changes in v2:
+- Read the whole LGDT/LIDT operand in one emulated read instead of
+  splitting same-page limit and base reads, avoiding a second GVA
+  translation after userspace handles the first MMIO fragment (Sashiko).
+- v1: https://lore.kernel.org/kvm/20261119032912.94364-1-weichen.chen@linux.alibaba.com/
+
+Testing:
+- On Intel VMX/EPT (LA48 and LA57), 64-bit LIDT and SIDT probes reached
+  the following HLT with the expected data for RAM and MMIO operands.
+- Isolated emulator tests on the rebased checkout verified one saved-GPA
+  lookup and zero software GVA walks for same-page MMIO loads, 32-bit
+  wraparound at 0xfffffffe/0xffffffff when lim == 0xffffffff, and
+  #PF/#GP(0) delivery before any userspace MMIO exit.
+- Six KVM selftests passed (including the updated set_memory_region_test),
+  and eight kvm-unit-tests suites at a2891d9528ef reported 445 passes,
+  five skips, and no failures.
+- Both KVM_INTEL and KVM_AMD built cleanly with CONFIG_KVM_WERROR=y;
+  runtime testing used Intel.
+
+Codex and Antigravity assisted with the emulator changes, selftest,
+review, and regression testing.
+
+Weichen Chen (2):
+  KVM: x86: Fix stalled descriptor table accesses to MMIO
+  KVM: selftests: Cover descriptor table accesses to MMIO
+
+ arch/x86/kvm/emulate.c                        |  37 +---
+ .../selftests/kvm/set_memory_region_test.c    | 195 ++++++++++++++++++
+ 2 files changed, 205 insertions(+), 27 deletions(-)
+
+
+base-commit: c1b9315f601c33327f94f1bd104b88265432421d
 -- 
 2.53.0
 
