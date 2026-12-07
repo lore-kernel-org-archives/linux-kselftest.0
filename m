@@ -1,86 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640835;
-	b=gqVG8eq6pvLWz0wXbULvk/nuygjY8nVimBFP7Ybay0tt7lAEgPxARhNIpfdYXBd1M8us
-	 JYjYKQCP2j77c6ZCrk0EIESvnTs352ODn69/QcsdvODR28HTeAIBkroG9K0twa/SSriBe
-	 /pUNF3nzP+iT06rUNKqGNbrsqCN4hjTvcNMynbDfhgUGePw0mBS9W1ecMMET+iTYlq5zt
-	 gkEMfwi6PaN2bDYAoUUEPmDYARKtLzedoM9NDdes2jtT9js+/+Dk6nZwk/rxDjBhmLlWH
-	 uDSHV/xV/hbyzxn7w+5cImRRAftwqynQuEz+KBA6lBnZzi2LPH9LjQ2ia1umfVBFeeQ==
+	t=1796642027;
+	b=vwTIeijEXd6SUs3XOb1pYRscE90oep4SmfxFYa0cQNH7F0vPyfiXMAP/UKudI9NMSvWK
+	 hPYdsHNsio0P/D7f5i1p3g8vt/qwloZ2al9o+fNGxLwgTvUV0n7q64b/nYJMuT7G24ncU
+	 flx8Zxv56xMwd/IIDfAbQnbUjF9ksU0rZJXDJq8XVhCEeMZzcVnIlhtj5Dd/iKN64nVtu
+	 74MIzveD2ce0wf2vpUAAyo2q3Bq1eFMjE8C8AYj7IBdIjez/ABV0AL3WnBuPHAU9VXJLO
+	 2gu/cxFUDjJOZnl918fcCGyB3NCPLBgyOTYglALEcoOkeCgl5eDGDXujuoNZDFdl+Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640835;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Lb38nMxOfAlLbtezAc3dRCaDpF4QbPhXFYzRnbMlPHM=;
-	b=AHcLZCvOspFM4T/zPL7s2TjcJlS4bZUx/HVJmMOD54XblG2jPw45afNEPa1HWqOoeCbu
-	 2kNNBPGo1j9FfzqSqUx0Ghj3ymMXUCdilC1lryVvf02yc9NtpEGF/fK8FoV+J6p/lJgrh
-	 Kp77SFfBneDhp2i9cqefurAaYmOI5fGu9JTmoK+Wy1pBTBujrMFdLQqVHBhRwdGZjVVMV
-	 U7/ONYH9o4v1egglVcg85ivFiQORgY6RNGgCNaUcxTFp/kVOXaAVScMQ5yJBka2gtsrTY
-	 GFe5/cS58I2RNlG7eNiY99V2qnpUPKb604KjNy1JXTB5QtRNeML8PKEizepm+by0IYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642027;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
+	bh=ePCbcHrKMDbhikupkCU9JWWU9K26ZSekXmMeC9jd2jc=;
+	b=OKFO7tRcxWqOQmpOBtDf8YccUm5s9RwqqUyd9QReIOK+/TeDLratMgnd2QM9P/Is7Swd
+	 uxnplzHSht5mUqdjtUMrlav3mIr9XTQ/kWlqe8mBOhm5FiYI3wuRFCQsoOtc4LXfK4PPK
+	 C9lgCv6QpG70fdBQ2CFsQ/yZp3rj51KX68EZkVmL+P/Tzhe6VhcDoMgfQwhto/iZm+xnB
+	 Ux09iQ1Oien7+XBxeDYDmyBVPvyA1lgAGfK8B+2YOuMCMfcEym+GvpfRWyhZS49ZAdCGR
+	 tBrh2DsNzzNLDdxHb3i6xeUI+YZtYm+E+pASaQcPql/ZVzbRkZlUgyFVc/CtQ0ZRTrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FKZ15oLN;
-	arc=none smtp.remote-ip=95.215.58.156
-Received: from mta1.migadu.com (out-156.mta1.migadu.com [95.215.58.156])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=VhAMQvvt;
+	arc=none smtp.remote-ip=113.46.200.227
+Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8BB8606A326
-	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 10:53:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8BB8606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7898606A31D;
+	Mon,  7 Dec 2026 11:13:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7898606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FKZ15oLN
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=JwIXtkgmQnvWYqCsXOrCGYCDMk1uEahCPH3Tnd+gNFQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796640831; v=1; x=1797245631;
- b=FKZ15oLNAgFAU19bI6BW6i5qhIhKNLEGMZAQSSRT8br1OanJNadSB4fygarlxeQL6f+yCYYo
- iUFDqPl+SofebJNZN4aS2hBMr5+UXhJope1sH5TtKXOYwf2l1BvhCaQ/Af04+zjPqCvhiyPr1iK
- OjmlVfPMjhhF9MUQ8bc5F4Cw=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id dd73ae44f87320ff;
-	Mon, 07 Dec 2026 10:53:51 +0000
-X-Mizu-Trace-ID: dd73ae44f87320ff
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Shuah Khan <shuah@kernel.org>,
-	Fernando Fernandez Mancera <fmancera@suse.de>,
-	Leon Hwang <leon.hwang@linux.dev>,
-	Junseo Lim <zirajs7@gmail.com>,
-	Yuqiang Sun <izaiahsun@gmail.com>,
-	Peter Oskolkov <posk@google.com>,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf v2 2/2] selftests/bpf: test lwt_xmit reroute of an IPv4-in-IPv6 encap
-Date: Mon,  7 Dec 2026 18:52:43 +0800
-Message-ID: <20261207105311.172384-2-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207105311.172384-1-jiayuan.chen@linux.dev>
-References: <20261207105311.172384-1-jiayuan.chen@linux.dev>
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=VhAMQvvt
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=ePCbcHrKMDbhikupkCU9JWWU9K26ZSekXmMeC9jd2jc=;
+	b=VhAMQvvtLcoAbGNTzdztVNwJDwlPGZJlp2XWAVJ9CYa+d38CEMUcYuMCMkDN1g9iNMbUuNW+A
+	RPd87JiRl6BuJTGVULdr2U+fZYEJ1lyQU89HlLdD+Y2NxnEQb3uS6p1oq7oVG6sjpeNC9beT3Cl
+	2puk7XMK/HxWgMbjFwjCmb8=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jjfbJ3rj7znTZ4;
+	Mon,  7 Dec 2026 19:13:00 +0800 (CST)
+Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
+	by mail.maildlp.com (Postfix) with ESMTPS id 848664057A;
+	Mon,  7 Dec 2026 19:13:42 +0800 (CST)
+Received: from octopus.huawei.com (10.67.174.191) by
+ whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 7 Dec 2026 19:13:41 +0800
+From: Cai Xinchen <caixinchen1@huawei.com>
+To: <nicolas.bouchinet@oss.cyber.gouv.fr>, <xiujianfeng@huawei.com>,
+	<paul@paul-moore.com>, <jmorris@namei.org>, <serge@hallyn.com>,
+	<shuah@kernel.org>, <kalevi@kolttonen.fi>, <maguicai@kylinos.cn>,
+	<caixinchen1@huawei.com>
+CC: <linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <bpf@vger.kernel.org>,
+	<lujialin4@huawei.com>
+Subject: [PATCH v5 2/8] lockdown: remove useless decrement operation
+Date: Mon, 7 Dec 2026 19:44:27 +0800
+Message-ID: <20261207114433.2340643-3-caixinchen1@huawei.com>
+X-Mailer: git-send-email 2.18.0.huawei.25
+In-Reply-To: <20261207114433.2340643-1-caixinchen1@huawei.com>
+References: <20261207114433.2340643-1-caixinchen1@huawei.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -90,110 +73,41 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
+ whupemk100010.china.huawei.com (7.152.184.41)
 
-Add a test where an lwt_xmit prog pushes an IPv6 header with a ::
-source on an IPv4 packet and reroutes. On an unfixed kernel this
-dereferences inet6_sk() of the IPv4 socket and crashes; here reaching
-the end is the pass.
+From: Kalevi Kolttonen <kalevi@kolttonen.fi>
 
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+The length of the written state is only used to strip the trailing
+newline; it is never read afterwards, so decrementing it while
+stripping the newline serves no purpose.  Drop the decrement, and with
+it the braces around the now single-statement if.
+
+No functional change.
+
+Reviewed-by: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
+Signed-off-by: Kalevi Kolttonen <kalevi@kolttonen.fi>
 ---
- .../selftests/bpf/prog_tests/lwt_reroute.c    | 20 ++++++++++++++--
- .../selftests/bpf/progs/test_lwt_reroute.c    | 24 +++++++++++++++++++
- 2 files changed, 42 insertions(+), 2 deletions(-)
+ security/lockdown/lockdown.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/lwt_reroute.c b/tools/testing/selftests/bpf/prog_tests/lwt_reroute.c
-index 6c50c0f63f43..01387c0f1b19 100644
---- a/tools/testing/selftests/bpf/prog_tests/lwt_reroute.c
-+++ b/tools/testing/selftests/bpf/prog_tests/lwt_reroute.c
-@@ -18,8 +18,8 @@
-  *
-  *    ip route add 10.0.0.0/24 encap bpf xmit <obj> sec "<section_N>" dev link_err
-  *
-- *  Here <obj> is statically defined to test_lwt_reroute.bpf.o, and it contains
-- *  a single test program entry. This program sets packet mark by last byte of
-+ *  Here <obj> is statically defined to test_lwt_reroute.bpf.o.
-+ *  The lwt_xmit program sets packet mark by last byte of
-  *  the IPv4 daddr. For example, a packet going to 1.2.3.4 will receive a skb
-  *  mark 4. A packet will only be marked once, and IP x.x.x.0 will be skipped
-  *  to avoid route loop. We didn't use generated BPF skeleton since the
-@@ -42,6 +42,7 @@
-  * --------------------------------
-  *  1. Reroute to a running tun device
-  *  2. Reroute to a device where qdisc drop
-+ *  3. Reroute an IPv4 packet with a pushed IPv6 header
-  *
-  *  For case 1, ping packets should be received by the tun device.
-  *
-@@ -241,11 +242,26 @@ static void test_lwt_reroute_qdisc_dropped(void)
- 		close(tun_fd);
- }
+diff --git a/security/lockdown/lockdown.c b/security/lockdown/lockdown.c
+index 263dcc80d839..8648508d49b2 100644
+--- a/security/lockdown/lockdown.c
++++ b/security/lockdown/lockdown.c
+@@ -130,10 +130,8 @@ static ssize_t lockdown_write(struct file *file, const char __user *buf,
+ 		return PTR_ERR(state);
  
-+static void test_lwt_reroute_push6(void)
-+{
-+	SYS(out, "ip link add link_err type dummy");
-+	SYS(out, "ip link set lo up");
-+	SYS(out, "ip addr add dev lo " LOCAL_SRC "/32");
-+	SYS(out, "ip link set link_err up");
-+	SYS(out, "ip route add %s dev link_err encap bpf xmit obj %s sec push6_zerosrc",
-+	    TEST_CIDR, BPF_OBJECT);
-+
-+	ping_once("10.0.0.2");
-+out:
-+	return;
-+}
-+
- static void *test_lwt_reroute_run(void *arg)
- {
- 	netns_delete();
- 	RUN_TEST(lwt_reroute_normal_xmit);
- 	RUN_TEST(lwt_reroute_qdisc_dropped);
-+	RUN_TEST(lwt_reroute_push6);
- 	return NULL;
- }
+ 	len = strlen(state);
+-	if (len && state[len-1] == '\n') {
++	if (len && state[len-1] == '\n')
+ 		state[len-1] = '\0';
+-		len--;
+-	}
  
-diff --git a/tools/testing/selftests/bpf/progs/test_lwt_reroute.c b/tools/testing/selftests/bpf/progs/test_lwt_reroute.c
-index 1dc64351929c..c969962926e6 100644
---- a/tools/testing/selftests/bpf/progs/test_lwt_reroute.c
-+++ b/tools/testing/selftests/bpf/progs/test_lwt_reroute.c
-@@ -4,7 +4,9 @@
- #include <bpf/bpf_endian.h>
- #include <bpf/bpf_helpers.h>
- #include <linux/if_ether.h>
-+#include <linux/in.h>
- #include <linux/ip.h>
-+#include <linux/ipv6.h>
- 
- /* This function extracts the last byte of the daddr, and uses it
-  * as output dev index.
-@@ -33,4 +35,26 @@ int test_lwt_reroute(struct __sk_buff *skb)
- 	return BPF_LWT_REROUTE;
- }
- 
-+SEC("push6_zerosrc")
-+int test_lwt_reroute_push6(struct __sk_buff *skb)
-+{
-+	struct ipv6hdr h = {};
-+
-+	h.version = 6;
-+	h.payload_len = bpf_htons(skb->len);
-+	h.nexthdr = IPPROTO_IPIP;
-+	h.hop_limit = 64;
-+	/* 2001:db8::3, a fake address */
-+	h.daddr.s6_addr[0] = 0x20;
-+	h.daddr.s6_addr[1] = 0x01;
-+	h.daddr.s6_addr[2] = 0x0d;
-+	h.daddr.s6_addr[3] = 0xb8;
-+	h.daddr.s6_addr[15] = 0x03;
-+
-+	if (bpf_lwt_push_encap(skb, BPF_LWT_ENCAP_IP, &h, sizeof(h)))
-+		return BPF_DROP;
-+
-+	return BPF_LWT_REROUTE;
-+}
-+
- char _license[] SEC("license") = "GPL";
+ 	for (i = 0; i < ARRAY_SIZE(lockdown_levels); i++) {
+ 		enum lockdown_reason level = lockdown_levels[i];
 -- 
-2.43.0
+2.18.0.huawei.25
 
