@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670312;
-	b=2zQ19j7no4MBTS91wpQpTy+anB6hvbojDgXCa7396OzFPe4vOdcQ5s5vRxiJ01o1Xhcc
-	 7doVmksPClgNFnkEZEeXtMmf2AmOHfCa7i5lOOPL9nDF6+v9swzFJKgSHVUl6N53mujEo
-	 LVud/pM3CPAjIko2f65vpdnUqnujc0x5D+TC+1/cNIIW8c+XilIKoMF5yHxdYYt68wGlL
-	 yA+1Oh2UaIDgWWgGIAaB/uepvOj6O/arLIXswVSN9Nbz4CBWJdIL0QzdVMxp/4MfJBH5Z
-	 BsyzNxRTL9nz9kMiYmVPF+1za55b8tdGkT+jdUZ3ZMh/fsXQsJdOI04A+cvwrQ/Lk8Q==
+	t=1796670314;
+	b=Dz2KXOF9cjCwKbl3IXQk8uS0eFa+EBLh7eVX7eHcav0VSmyLE2NvJwzkjUCDP48uTT1J
+	 eX+6wFzXOoe3PQiPsPbxRnUN4jsjJRFGK2hyf7Zb3h8OowPqS7sbxBq9bT09M7t9RHNiw
+	 ruG0yO8dTf4GRDFAUYpJYnMqF6dde/5XSm7t1lD4PmWSuNAqid1Hw9CR2sFsQPhsckQJC
+	 qvrIIDFcWXL7LTQaZ0rB9ZMxK90432cifJNAFBuULWqnhwUSyo4GT0EQI8yFV74VP5b1Z
+	 zONFKv0kf06oA0ubK3geQ/SCJ7mm7lO7QU2yfg2yOjr4Tl/TjLiwbprWvmzxKY8/yaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670314;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=fHGobBwkpsmxJNM5hidRZT0nloV2TlwezucNFqXPno4=;
-	b=LI6BDG0G7dukyToXb4aWlXDFdjG6Gc/MR3KQHFuTFTzZ88FR2GMNxnr/zqpqN3dXFEki
-	 dC9I6kdjxb9J5Hr6ynLPd2l/D/cOiakqkytHBhz+M/BqmMmSM5vdn8z/WXgUJtguJ3zf2
-	 Nk2WwcpcoWnFhXhbdrmWskNsmVIzdDS0VPTb5L/OwYdzOz4FpxMUiapAZWXAjrcSKvhaR
-	 6RYtYNhgLAHxlqGzqqNzprkmuAH6RPM3aQOBXMPB3yhnC/rey0mlThxLXyjOVBZ22F+xH
-	 6Vrcc357QB7vKXxnu9/aHCEz29GPRfkkQoK6pxwyil1Abq+9f1qdDlFiYkaqA8fQJcA==
+	bh=nG0L/zGaBXLpRvYTfU0ENbMkZxDS4ZZq9CcYhxzjfXI=;
+	b=OoNtA0A3NwQr3n22sSMFpxuOepZLb12WjNfip9dbpLcLsF3Km4rgCustAsNV8ZHnlPNU
+	 7ZaDSlUPHp0I8Ap4HF8u+g/uO9UyYqKVRttmvVdXE+Fo4B5delIXIbmTiX3Fv2JdlRTd8
+	 6vDhfsh0Ae1yHU9sUckceiAwJqRKwarWsV+ja0yzll1FTmwLP9ERY+a7CM/w2gLp318c5
+	 /96pptu9ihIyJ0/bnYYmj7TBFLKlaR7pWL+5dkWTg1FuDmf8484bMRi1QUd5g7k7HMgDz
+	 Kk3BVW8N+PHicw4bryvsYu7bpit+r4B+l7eoGqqhujb348ljrOEx/wh7WJ5TnveqyNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=POSYUtTi;
-	arc=none smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rLo9gQWY;
+	arc=none smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FDB7606A692
-	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 19:05:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FDB7606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16028606A6A1
+	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 19:05:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16028606A6A1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=POSYUtTi
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b5981c4834so33108187b3.2
-        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 11:05:11 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rLo9gQWY
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-6767d92cde6so3449326d50.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 11:05:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796670310; x=1797275110; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1796670312; x=1797275112; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=fHGobBwkpsmxJNM5hidRZT0nloV2TlwezucNFqXPno4=;
-        b=POSYUtTi02YeaXHZPe/H2Oh3qBu0svIHWw0XAT9LrHPw495eD5bF4yXOWjCOzOFZvh
-         JgAeMEqZS6rctZOjocKtsXPLZbp6gVqSWalQpoTLRhB2zQGVVQ6Xc5//QCTiQd0ntRxy
-         9t9VwwU/QZsKoINvrzdAPxdEZF9fH/N3i6/pM=
+        bh=nG0L/zGaBXLpRvYTfU0ENbMkZxDS4ZZq9CcYhxzjfXI=;
+        b=rLo9gQWYth3Q49gMqx6N4oRZZqr/q9j0X1cLj4/z/uAuRMARyETyL/BITfRub1acxc
+         wMqRb74jGsdc3jfzjVxn4e4fvjls6I2gmbwhfkDo+mNM9D/AIz4in60CJHD8neiPRXbP
+         fzyiSDP0B1VkzzDSZghfViTqYuqGqCvBJur2w=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796670310; x=1797275110;
+        d=1e100.net; s=20260707; t=1796670312; x=1797275112;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fHGobBwkpsmxJNM5hidRZT0nloV2TlwezucNFqXPno4=;
-        b=acPj5UNEFu7FJz5BaIDhTrkP8Kh2F8w8mb7ZnQqB+rFrd7v5M6gTiIhMY4ZqQXuGdO
-         1CgGEVPI2OROZiz35UXmXlP9YixFLeDHGwRhQ5dhIDkn8OP4gKyd5lUBJif4JQeDfs0h
-         yIJF19R0qWdFsSmFBl/9+Bzc5mGwgBkzj+BiEpJ17DvCBsAp0bEq0/eNs+fAtpBcIzmT
-         mTDXe01RBJD1IiDZOTbWKiYFZcMW9P6cArYn5gVu1tMgG+nBnx2X7NDIVsMu7CYu6hZa
-         wpnPZ0EHkK309CEefXQ5anJhrh3iULVkVBXqVwqUigs/5caoautC1XzlFY/BvXIQZ/Cj
-         Dezw==
-X-Forwarded-Encrypted: i=1; AL+hErFXFhakpg4rChLrXy/8JHL1xxWQMTXCYjas64R8BMDDrylijC3YXg/geLHHkykV0mS10iSzmtuaox0pQoxUsL8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLyUOaePPWFRGoNsUBGPEszrWxLjK2tskK1tgI69zJlpCQEXih
-	SKaZUtpAX/MIjz9bPurR9FuPQedU/4ztyYh3fqsAztx68RcudXn5dExZzwFyKJO0DwM=
-X-Gm-Gg: AZFdTZeyRbIYIsv+tx29hQT1Znq8NhbAoQikLpJusYstmRXgcL3N0q68r1NPnyHdMBY
-	q1HDTKIaOjYLfI3kyno3X+pUNYN3kPRJvGatoj1EUBy3PvXkdvozyVY4OI2+8Fey091L4fSemmF
-	U2jSRyMttTTGVJm7JaYLjDD1KSZNELaBraHXCQrly5lWuLhKE1/+ER7Q26Su4rAHheJ9YmRNNRf
-	YdOx1kjfKCTW6f3WNC6Kk0cGOeOOg5AQxBLiXc8uZwHHKzYDRPU2ZlFdIXncYJ4R57qbhPA+YdW
-	24Y5XxbDM7Dw3nQ7ILq7KfodSx57+qB8Hxq2uo69egMd4ienot8FsbRlbZtAMo1ZyrqXRfyduTD
-	mrPVHrU08TZ2/r2J13uGcpS6JENkrG7fdHpKtWHuAxn5LyHYNr8vxflSpBzlX5G3I3KHzJqc0Hm
-	ur/4Sn9WkevELOwCVhgvKsjrOXVlp5WxPC6SNg1+HZFBWJ3sIDkGPtiPwzb1Sq28JD7g1y0Sf1w
-	ICoAkkzsxwqQAAvSZQstl2+wpSk+w2DzVbFn7T+WRMJ3Fcnw7OXFv34qH58s3sSnNhctgUkUFEO
-	olDobsTA3MOHhjDfQXQkCbS6AcrIotPFaQ1pfOG6ozFm3ceXxhZU9cpavEQrPiMFBy8WWf87pV2
-	rCjEh4lhoLwLqv2a6UswpgLdRQzBN7Jjw4g8hS0mm3c7a0+5q2X5iSuPYHCCVnFi509Wb/88NR8
-	m4jHSmkHwqeMaQZWEhjb4t2bPGf/vGjHjoLTjccebQiEst5xtTyeUHQ1v2w5UQVzAhloPULwn3I
-	dVp4fY7kTNHtI+cjgUlOP1Q4OYnf4VxiNrntv89XBAN
-X-Received: by 2002:a05:690c:686:b0:8b5:ce8a:286b with SMTP id 00721157ae682-8b66063458cmr55060927b3.11.1796670310423;
-        Mon, 07 Dec 2026 11:05:10 -0800 (PST)
+        bh=nG0L/zGaBXLpRvYTfU0ENbMkZxDS4ZZq9CcYhxzjfXI=;
+        b=eOeynKjAdB73dmgAVPK5nShVUNL+LqDalyrNTqXAbKsBmCI1HihxnhyWeLVbWJMdlA
+         EUsHZLSwrS9UbYmBmu4hHGC1tVZox5P78scf0yd427GJctye3iIythyCb5jFPLld6ORP
+         O3MZcUhlziGDrMmK1RR32y5ktP297BkfbcrDExgZZY8fgftifix+K6vNTJBRP018hrbm
+         HB22ibjJipKgf+yw9hpRVegAlWeZ185/tUWKdZiyxYVFouZPq0j3N/k+wiMSdkGm8Ywk
+         OYp1Vrk+S2FUQS8Q1gUqL/TZO7IMyouw7PFJzjnhunOlZHJHtwvzOUnJoP5MP7QgsGG5
+         J8rA==
+X-Forwarded-Encrypted: i=1; AL+hErEFf/gBkD8vgtuNypOC1qVALJpDyO3nq2Crj6f8+0VsFOn/5CQy3rLGtg1SqBZ755o2E0T/OoAKq0zjSqDdAkY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIFI8VcXl+6NxF9HRkXJeUeL1Se9x0MyWtNaZU74q+blR0tmOc
+	Ns6ZCjfuUfExS9UFypqfsZJFVBeWKZhgI48EOibLIIpjIv+0qZb3csM2Y949Bm+O3A4=
+X-Gm-Gg: AZFdTZe8xoW5qK5J5jrHqZ6j5fGOA2KwiBwqY3afmjf6G+X/JvZ+4kVwrv2vPX9wquG
+	JF2+DOSMAXKJXb8i8Z0ilYCWRZqSurpRIHzRgNGNk9zDNskCRa3lLB7d5hkpLM1bnQVFFeaIb9Z
+	hcDPFyw9Dx9qofuvAx9czMoQl61kBPTwC58MOipyJjoewh9B33zo18YTBQe+kiF4zkktqU0Fseh
+	mZecX0xL3mgP8YjBujyGEnNnlmBervy3bFldhKFqkGxX8+/C4AviIQNYcTJ0t9jVSHTT0ZPlwvG
+	WSjvRTx6tbNK/iTorYC0ptoP4YvvuEtisjeJ/coS18Ua8JyVyM7phgLRvNIwBTkLLv+2VbPwaO3
+	EhuFnBR7rp4qh21EVOtfEpW3bKYFTqR+RUPIRwSn7Y5F3OfmVOIJtv2dZorOJMwJ2ZfrrB1PINu
+	E5XitUncvjPKvqyC7ukHmNAHVdHbmv0EJ//goJI4Ee+WdCPSibi9pSP7DrH21ZiBZnpmgTS9pPy
+	zIUktBLKkBIb33WRQFZGFqynbnSbMwOdxHcbpvznx4wbbDCwvzWNDyhZe4S2EyHxsVNoBfFGrQQ
+	7tMA/rsMa5kpYhs0Ht+Wf3MoalBueI5XHgFTahS6OIcLFlkHk0rp2T3zF4tHfaXx//lSAu9X78T
+	l783BKfD7vhX53HimaLvNQNlg92V4K+YBhc73mjHqze113hpZQPQN/fiSLrO3VJlPIojPPgSvdi
+	izdTul5eneIXAeFRZjLVwB0b71f2yB8ZQNKJrK/rP+2gqtZk8y2TwwiIj6R4jU9xboRdkrzjhOX
+	I5A8pyNXHR0RUAiy3wIySE=
+X-Received: by 2002:a05:690e:440d:b0:67e:a0b4:eff0 with SMTP id 956f58d0204a3-67f7248135bmr3526430d50.108.1796670311870;
+        Mon, 07 Dec 2026 11:05:11 -0800 (PST)
 Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b66042fb79sm49269497b3.4.2026.12.07.11.05.09
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd0779asm4650989d50.13.2026.12.07.11.05.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:05:09 -0800 (PST)
-Date: Mon, 07 Dec 2026 11:05:08 -0800
-Message-ID: <0e52b84e08a4691c9512e09cc0cede1b06484731.1796670031.git.chris@chrisdown.name>
+        Mon, 07 Dec 2026 11:05:11 -0800 (PST)
+Date: Mon, 07 Dec 2026 11:05:09 -0800
+Message-ID: <3cc982520a64babca03cbeb8588bb6eb32ef9336.1796670031.git.chris@chrisdown.name>
 In-Reply-To: <cover.1796670031.git.chris@chrisdown.name>
 References: <cover.1796670031.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH 2/4] memcg: uncharge kmem folios with
- __memcg_kmem_uncharge_page()
+Subject: [PATCH 3/4] memcg: cache whole pages in the per-CPU objcg stock
 To: Johannes Weiner <hannes@cmpxchg.org>,
     Michal Hocko <mhocko@kernel.org>,
     Roman Gushchin <roman.gushchin@linux.dev>,
@@ -117,111 +116,271 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-A kmem page that is freed with put_page(), such as a pipe buffer, is
-uncharged by mem_cgroup_uncharge() in __folio_put().
+The per-CPU objcg stock holds less than a page of charge per slot. When
+a slot is short, kmalloc() charges a page and leaves the unused charge
+in the slot, and kfree() can then push it over the limit and uncharge
+the page again. A loop can therefore unfortunately hit both slow paths
+on every iteration. The same limit also unfortunately makes whole kmem
+page charges bypass the stock.
 
-uncharge_folio() has a branch of its own for such pages, and
-uncharge_batch() then uncharges the page counters directly from the
-current point to the root of the hierarchy, whereas other kmem pages are
-uncharged through the (much more efficient) per-CPU charge stock. By
-comparison in our case put_page() uncharges one folio at a time (so
-there's nothing to batch), and tasks in the same cgroup unhelpfully
-contend counters on each page being freed.
+To improve this, let's let slots keep whole pages and drop
+allow_uncharge, and trim to 16 pages when a slot goes over 32. That
+would constitute half the charge stock's per-slot limit, and be enough
+to cycle all 16 pages of a default pipe through one slot once the next
+patch uses the stock for kmem pages. Cached pages then stay charged and
+count towards MEMCG_KMEM.
 
-Let's improve this by handing kmem folios to
-__memcg_kmem_uncharge_page() instead, as free_pages_prepare() does.
+Offlining a memcg reparents its objcgs before draining the stocks.
+__refill_obj_stock() checks percpu_ref_is_dying() under the stock lock
+and uncharges whole pages for dying objcgs. Otherwise a refill after the
+drain could leave those pages charged to the parent.
 
-A couple of things worth noting:
+The drain scan also runs without the stock lock. If a refill sees the
+objcg as live before offlining kills its percpu ref, the scan can then
+pass that CPU before the refill updates nr_pages[]. This can leave up to
+32 pages per slot charged to the parent, so to avoid this let's have the
+drain scan also look for whole pages on dying objcgs so a later drain
+can pick them up after reparenting.
 
-1. These pages no longer count as cgroup v1 page events or call
-   memcg1_oom_recover() when they are uncharged. But that said, no other
-   kmem or slab uncharge does that anyway, so...
-2. The root's counters are also no longer uncharged for a page whose
-   objcg was reparented to the root, which is how every other kmem
-   uncharge behaved previously anyway.
+In the same setup as in the previous patch, kmalloc() and kfree() pairs
+take the following times in ns:
 
-Here are numbers with gcc 16.2.1 on an i9-14900HX. In my tests I fill a
-pipe with write() and emptying it with read() in a four level deep
-cgroup (numbers in MiB/s):
-
-                              before  after  root cgroup
-    64K pipe, 1 task            8800   9526        11011
-    1M pipe, 1 task             7052   7758         8527
-    64K pipe, 4 tasks           5999   9597
-    1M pipe, 4 tasks            4822   7426
+                                             before   after
+    2048 bytes, straddling a page             82-98   40-44
+    2048 bytes, other runs                    40-47   40-44
+    256 bytes, not straddling                  40.8    40.9
 
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- mm/memcontrol.c | 26 +++++++++++---------------
- 1 file changed, 11 insertions(+), 15 deletions(-)
+ mm/memcontrol.c | 99 +++++++++++++++++++++++++++++--------------------
+ 1 file changed, 58 insertions(+), 41 deletions(-)
 
 diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index 3d040fea074a..b2bbc1c0fef8 100644
+index b2bbc1c0fef8..fb766ef066e4 100644
 --- a/mm/memcontrol.c
 +++ b/mm/memcontrol.c
-@@ -5529,7 +5529,6 @@ struct uncharge_gather {
- 	struct obj_cgroup *objcg;
- 	unsigned long nr_memory;
- 	unsigned long pgpgout;
--	unsigned long nr_kmem;
- };
+@@ -2125,15 +2125,19 @@ static DEFINE_PER_CPU_ALIGNED(struct memcg_stock_pcp, memcg_stock) = {
  
- static inline void uncharge_gather_clear(struct uncharge_gather *ug)
-@@ -5545,10 +5544,6 @@ static void uncharge_batch(const struct uncharge_gather *ug)
- 	memcg = obj_cgroup_memcg(ug->objcg);
- 	if (ug->nr_memory) {
- 		memcg_uncharge(memcg, ug->nr_memory);
--		if (ug->nr_kmem) {
--			mod_memcg_state(memcg, MEMCG_KMEM, -ug->nr_kmem);
--			memcg1_account_kmem(memcg, -ug->nr_kmem);
--		}
- 		memcg1_oom_recover(memcg);
+ /*
+  * NR_OBJ_STOCK is sized so the entire hot path of obj_stock_pcp
+- * (lock, accounting metadata, nr_bytes[] and cached[]) fits within a
+- * single 64-byte cache line on non-debug 64-bit builds. With 5 slots:
++ * (lock, accounting metadata, nr_bytes[], nr_pages[] and cached[]) fits
++ * within a single 64-byte cache line on non-debug 64-bit builds. With 5
++ * slots:
+  *   lock(1) + index(1) + node_id(2) + slab stats(4) + nr_bytes(10)
+- *   + pad(6) + cached(40) == 64 bytes.
++ *   + nr_pages(5) + pad(1) + cached(40) == 64 bytes.
+  * A CPU can thus consume/refill/account against five different objcgs
+  * (typically per-node variants of the same memcg) while incurring at
+  * most one cache miss on the stock.
+  */
+ #define NR_OBJ_STOCK 5
++
++#define OBJ_STOCK_PAGES_LOW	(MEMCG_CHARGE_BATCH / 4)
++#define OBJ_STOCK_PAGES_HIGH	(MEMCG_CHARGE_BATCH / 2)
+ struct obj_stock_pcp {
+ 	local_trylock_t lock;
+ 	int8_t index;
+@@ -2150,6 +2154,7 @@ struct obj_stock_pcp {
+ #else
+ 	uint16_t nr_bytes[NR_OBJ_STOCK];
+ #endif
++	uint8_t nr_pages[NR_OBJ_STOCK];
+ 	struct obj_cgroup *cached[NR_OBJ_STOCK];
+ 
+ 	struct work_struct work;
+@@ -3462,6 +3467,7 @@ static bool __consume_obj_stock(struct obj_cgroup *objcg,
+ 				struct obj_stock_pcp *stock,
+ 				unsigned int nr_bytes)
+ {
++	unsigned int nr_pages;
+ 	int i;
+ 
+ 	for (i = 0; i < NR_OBJ_STOCK; ++i) {
+@@ -3471,7 +3477,15 @@ static bool __consume_obj_stock(struct obj_cgroup *objcg,
+ 			stock->nr_bytes[i] -= nr_bytes;
+ 			return true;
+ 		}
+-		return false;
++
++		nr_pages = DIV_ROUND_UP(nr_bytes - stock->nr_bytes[i], PAGE_SIZE);
++		if (stock->nr_pages[i] < nr_pages)
++			return false;
++
++		WRITE_ONCE(stock->nr_pages[i], stock->nr_pages[i] - nr_pages);
++		stock->nr_bytes[i] = stock->nr_bytes[i] +
++				     (nr_pages << PAGE_SHIFT) - nr_bytes;
++		return true;
  	}
  
-@@ -5575,6 +5570,11 @@ static void uncharge_folio(struct folio *folio, struct uncharge_gather *ug)
- 	if (!objcg)
+ 	return false;
+@@ -3525,20 +3539,18 @@ static void drain_obj_stock_slot(struct obj_stock_pcp *stock, int i)
+ 	if (!old)
  		return;
  
-+	if (folio_memcg_kmem(folio)) {
-+		__memcg_kmem_uncharge_page(&folio->page, folio_order(folio));
-+		return;
+-	if (stock->nr_bytes[i]) {
+-		unsigned int nr_pages = stock->nr_bytes[i] >> PAGE_SHIFT;
+-		unsigned int nr_bytes = stock->nr_bytes[i] & (PAGE_SIZE - 1);
+-
+-		if (nr_pages) {
+-			struct mem_cgroup *memcg;
++	if (stock->nr_pages[i]) {
++		struct mem_cgroup *memcg;
+ 
+-			memcg = get_mem_cgroup_from_objcg(old);
++		memcg = get_mem_cgroup_from_objcg(old);
+ 
+-			memcg_uncharge_kmem(memcg, nr_pages);
++		memcg_uncharge_kmem(memcg, stock->nr_pages[i]);
+ 
+-			css_put(&memcg->css);
+-		}
++		css_put(&memcg->css);
++		WRITE_ONCE(stock->nr_pages[i], 0);
 +	}
+ 
++	if (stock->nr_bytes[i]) {
+ 		/*
+ 		 * The leftover is flushed to the centralized per-memcg value.
+ 		 * On the next attempt to refill obj stock it will be moved
+@@ -3549,7 +3561,7 @@ static void drain_obj_stock_slot(struct obj_stock_pcp *stock, int i)
+ 		 * limit enforcement accuracy and potential CPU contention,
+ 		 * so it might be changed in the future.
+ 		 */
+-		atomic_add(nr_bytes, &old->nr_charged_bytes);
++		atomic_add(stock->nr_bytes[i], &old->nr_charged_bytes);
+ 		stock->nr_bytes[i] = 0;
+ 	}
+ 
+@@ -3582,6 +3594,12 @@ static bool obj_stock_flush_required(struct obj_stock_pcp *stock,
+ 		objcg = READ_ONCE(stock->cached[i]);
+ 		if (!objcg)
+ 			continue;
++		/* a refill racing with offline drain can leave pages */
++		if (READ_ONCE(stock->nr_pages[i]) &&
++		    percpu_ref_is_dying(&objcg->refcnt)) {
++			flush = true;
++			break;
++		}
+ 		memcg = obj_cgroup_memcg(objcg);
+ 		if (memcg && mem_cgroup_is_descendant(memcg, root_memcg)) {
+ 			flush = true;
+@@ -3595,8 +3613,7 @@ static bool obj_stock_flush_required(struct obj_stock_pcp *stock,
+ 
+ static void __refill_obj_stock(struct obj_cgroup *objcg,
+ 			       struct obj_stock_pcp *stock,
+-			       unsigned int nr_bytes,
+-			       bool allow_uncharge)
++			       unsigned int nr_bytes)
+ {
+ 	unsigned int nr_pages = 0;
+ 	unsigned int stock_nr_bytes;
+@@ -3635,26 +3652,34 @@ static void __refill_obj_stock(struct obj_cgroup *objcg,
+ 		}
+ 		obj_cgroup_get(objcg);
+ 		/*
+-		 * Keep the xchg result in the unsigned int local; storing
+-		 * it directly into stock->nr_bytes[slot] (uint16_t) would
+-		 * silently truncate values >= U16_MAX and bypass the flush
+-		 * guard below, leaking page-counter charges.
++		 * Keep the xchg result in the unsigned int local, since
++		 * stock->nr_bytes[slot] only has room for what is left of it
++		 * once the whole pages are taken out below.
+ 		 */
+ 		stock_nr_bytes = atomic_read(&objcg->nr_charged_bytes)
+ 				? atomic_xchg(&objcg->nr_charged_bytes, 0) : 0;
+ 		WRITE_ONCE(stock->cached[slot], objcg);
+-
+-		allow_uncharge = true;	/* Allow uncharge when objcg changes */
+ 	} else {
+ 		stock_nr_bytes = stock->nr_bytes[slot];
+ 	}
+ 
+ 	stock_nr_bytes += nr_bytes;
+ 
+-	if ((allow_uncharge && (stock_nr_bytes > PAGE_SIZE)) ||
+-	    stock_nr_bytes > U16_MAX) {
+-		nr_pages = stock_nr_bytes >> PAGE_SHIFT;
++	if (stock_nr_bytes >= PAGE_SIZE) {
++		unsigned int stock_nr_pages = stock->nr_pages[slot] +
++					      (stock_nr_bytes >> PAGE_SHIFT);
 +
- 	if (ug->objcg != objcg) {
- 		if (ug->objcg) {
- 			uncharge_batch(ug);
-@@ -5588,17 +5588,12 @@ static void uncharge_folio(struct folio *folio, struct uncharge_gather *ug)
++		BUILD_BUG_ON(OBJ_STOCK_PAGES_HIGH > U8_MAX);
++
+ 		stock_nr_bytes &= (PAGE_SIZE - 1);
++		if (unlikely(percpu_ref_is_dying(&objcg->refcnt))) {
++			nr_pages = stock_nr_pages;
++			stock_nr_pages = 0;
++		} else if (unlikely(stock_nr_pages > OBJ_STOCK_PAGES_HIGH)) {
++			nr_pages = stock_nr_pages - OBJ_STOCK_PAGES_LOW;
++			stock_nr_pages = OBJ_STOCK_PAGES_LOW;
++		}
++		WRITE_ONCE(stock->nr_pages[slot], stock_nr_pages);
+ 	}
+ 	stock->nr_bytes[slot] = stock_nr_bytes;
  
- 	nr_pages = folio_nr_pages(folio);
- 
--	if (folio_memcg_kmem(folio)) {
-+	/* LRU pages aren't accounted at the root level */
-+	if (!obj_cgroup_is_root(objcg))
- 		ug->nr_memory += nr_pages;
--		ug->nr_kmem += nr_pages;
--	} else {
--		/* LRU pages aren't accounted at the root level */
--		if (!obj_cgroup_is_root(objcg))
--			ug->nr_memory += nr_pages;
--		ug->pgpgout++;
-+	ug->pgpgout++;
- 
--		WARN_ON_ONCE(folio_unqueue_deferred_split(folio));
--	}
-+	WARN_ON_ONCE(folio_unqueue_deferred_split(folio));
- 
- 	folio->memcg_data = 0;
- 	obj_cgroup_put(objcg);
-@@ -5614,7 +5609,8 @@ void __mem_cgroup_uncharge(struct folio *folio)
- 
- 	uncharge_gather_clear(&ug);
- 	uncharge_folio(folio, &ug);
--	uncharge_batch(&ug);
-+	if (ug.objcg)
-+		uncharge_batch(&ug);
+@@ -3663,12 +3688,10 @@ out:
+ 		obj_cgroup_uncharge_pages(objcg, nr_pages);
  }
  
- void __mem_cgroup_uncharge_folios(struct folio_batch *folios)
+-static void refill_obj_stock(struct obj_cgroup *objcg,
+-			     unsigned int nr_bytes,
+-			     bool allow_uncharge)
++static void refill_obj_stock(struct obj_cgroup *objcg, unsigned int nr_bytes)
+ {
+ 	struct obj_stock_pcp *stock = trylock_stock();
+-	__refill_obj_stock(objcg, stock, nr_bytes, allow_uncharge);
++	__refill_obj_stock(objcg, stock, nr_bytes);
+ 	unlock_stock(stock);
+ }
+ 
+@@ -3709,24 +3732,18 @@ int obj_cgroup_charge(struct obj_cgroup *objcg, gfp_t gfp, size_t size)
+ 	 * to allow one less page from being charged, but we can't rely
+ 	 * on the pre-charged bytes not being changed outside of
+ 	 * consume_obj_stock() or refill_obj_stock(). So ignore those
+-	 * pre-charged bytes as well when charging pages. To avoid a
+-	 * page uncharge right after a page charge, we set the
+-	 * allow_uncharge flag to false when calling refill_obj_stock()
+-	 * to temporarily allow the pre-charged bytes to exceed the page
+-	 * size limit. The maximum reachable value of the pre-charged
+-	 * bytes is (sizeof(object) + PAGE_SIZE - 2) if there is no data
+-	 * race.
++	 * pre-charged bytes as well when charging pages.
+ 	 */
+ 	ret = __obj_cgroup_charge(objcg, gfp, size, &remainder);
+ 	if (!ret && remainder)
+-		refill_obj_stock(objcg, remainder, false);
++		refill_obj_stock(objcg, remainder);
+ 
+ 	return ret;
+ }
+ 
+ void obj_cgroup_uncharge(struct obj_cgroup *objcg, size_t size)
+ {
+-	refill_obj_stock(objcg, size, true);
++	refill_obj_stock(objcg, size);
+ }
+ 
+ static inline size_t obj_full_size(struct kmem_cache *s)
+@@ -3813,7 +3830,7 @@ bool __memcg_slab_post_alloc_hook(struct kmem_cache *s, struct list_lru *lru,
+ 				return false;
+ 			stock = trylock_stock();
+ 			if (remainder)
+-				__refill_obj_stock(objcg, stock, remainder, false);
++				__refill_obj_stock(objcg, stock, remainder);
+ 		}
+ 		__account_obj_stock(objcg, stock, obj_size,
+ 				    slab_pgdat(slab), cache_vmstat_idx(s));
+@@ -3850,7 +3867,7 @@ void __memcg_slab_free_hook(struct kmem_cache *s, struct slab *slab,
+ 		slab_obj_ext_set_objcg(slab, obj_ext, NULL);
+ 
+ 		stock = trylock_stock();
+-		__refill_obj_stock(objcg, stock, obj_size, true);
++		__refill_obj_stock(objcg, stock, obj_size);
+ 		__account_obj_stock(objcg, stock, -obj_size,
+ 				    slab_pgdat(slab), cache_vmstat_idx(s));
+ 		unlock_stock(stock);
 -- 
 2.56.1
 
