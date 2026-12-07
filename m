@@ -1,45 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681751;
-	b=pu8tOp7BaMb0dCqpJKVexWIF5uR31aq12E9JfP0PCM+ngWR/ZaUH7N8ZAPN1m/z6GJxL
-	 jQZmUtOBBXOzKmaNnNiAewTU8YcTzRfdlFeigvj7y5Fk+mKSVYYOHDngI4Icodph7J9Qh
-	 +bxJHcEjr7VQavGoBmxdPw3a9kusuOQoV6iY5ZEYjoCl3FK0zQ2R+zMPzn2buxJcx0jKJ
-	 GxwI+QX0d/onQ0rLYOdzUsXr7DNXDDwMfIfctj+DB3XTcC1/HkxCYrZ5t0TGeZPP0EaHB
-	 oAxHFqogAOgzuWdCeM4a/MASPAKGJvP7n3sDYP27yCnSm9K4JHt81rMuZapHd9sFfZA==
+	t=1796681816;
+	b=cL0f4yZ5CdikCBBfQHe+d+wk6jMID4xvRNfZzZiP7VOupnsOvyjCFyPeGKnVWidhJwbi
+	 05WnXbrPXZE4IZ/+GWH49h738Qo88l7Mj+ZBOnO9Vwwy4L2Ed00TLVaIqnCzDaVSr06X9
+	 ZTxnkdETefuZPgispDWyCFJd7PjlgIVhrxw1PxRsgKDDng+iDsNEehpdF16phVuNQtJCv
+	 T90R+uuhZtW1xJ1cbWm4UiRIkDigfGL4gnFM0JF+kU4cmNwoo3v1lbCCoRhbPPohFz8nH
+	 agazctQ1Af3ZHXxDMVCzh1Mqrd2FitaujKMc65CEk0qC36F4BxfEAQGuKw26fmKbemA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681751;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=C/v3PM+u1scMAttd32DyXtcGHdmyxdKcBzjdfVHynRA=;
-	b=n1q9Fx/f+9HZPTCLGXzpg/npMDKC29GiICVK9wGBAgIpekIhC8xiI+f2csl27pYi6+w+
-	 GoIwfbLmf4T27TZ2FukA79OH60SPsQJaJia1quD+oZHBb/26yI+q64ym1HU48DvLO6QE8
-	 9pZw+CcMNWLLeQSDWclbdD/doE5jm3asnDQ5XFUO0Hin9IxYqQsH9fJhb31jNzAeF/i27
-	 Hebk9hplsHMFIg2kbMCzLvp31Zt8c8qEw6BaOz+Sqv8oiIX1YSoFZqa3xxB4tcroGKYYU
-	 MxdcA4xnasoT48mnHl1RN7SlnVd9rRKCjEo4ZiC2OhH9a4YL4y5kReiLskjKL8udVeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681816;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=ommXUU1ysG7LFkLYofRyhjGSsvnh87LrV/AWcm1L7P8=;
+	b=XY+9qBOdw4WNT1ONQNYoBYD1OU738KoFZUrR/2W7tdmuXg62v2Fj8W27c65qdBMN1miO
+	 j30JV66JnI3ly5kEHpmEzV2aQcC0GdOdQ0qpAbXd6VHt9OHnukkgCLMZq86K/PNEiP+4g
+	 2U/DCTVZhPV1iS1+h84z7EUgU/OVPppbNWXjrMG+8I/gBtCY+apLFw82M+6GUIpn6fqJw
+	 axCcXTo805wV26k9EL4CmJ68YxOPa+WuBafqKg5yeI8RKRQ52Ygkrb5g9niTgtRsGnHrU
+	 dMKAzFdVqpbg02239ugQfaZO0q/N2XKUD3LeE0odcDZFXap0MMeEX4XmtTDBPmWtZyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQIovFOi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fxRbx8r7;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAAF4606A31D;
-	Mon,  7 Dec 2026 22:15:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC77E606A33A
+	for <linux-kselftest@vger.kernel.org>; Mon,  7 Dec 2026 22:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC77E606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQIovFOi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED9F1F00936;
-	Mon,  7 Dec 2026 22:15:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796681751;
-	bh=C/v3PM+u1scMAttd32DyXtcGHdmyxdKcBzjdfVHynRA=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=YQIovFOibcmviOFG2wleZLU3AJp9UfcnrRs+0cOv85iul89ynGzS/g5TZK2VfLYnh
-	 KUVyDE8JvWDC6WKWhSn3t8GcdHVUzWYYVGipWwh6DDbUTVT1i8Mpd6EH+NLwA9md+p
-	 tKkpM1ytG+SMhMM0aArvsAAFpcGnWfEeT/L8eEEeKrnyuy8WzlUkk3JcBxTiRoyhkC
-	 VmxfvDTA9nRWYQKkOwGOpIhMHLGeZ+9DdlfypmHvQvVth959VmqjLztj/abo3GnX1d
-	 cZ9HFBBbERtdNmR59ac3pkf3kTSxABgA3SbF8vWOFqHR+ez+mSRR/ybEK7AMpdwVRs
-	 opZMHhEN9540A==
-Content-Type: multipart/mixed; boundary="===============0300524950092610611=="
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fxRbx8r7
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f04004edf1so26409515ad.3
+        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 14:16:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796681815; x=1797286615; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ommXUU1ysG7LFkLYofRyhjGSsvnh87LrV/AWcm1L7P8=;
+        b=fxRbx8r7tqgzymjLxJyRn79aUxJmYPfQ0X3tGmIEI6x/uw3fcNDy5I4T29grEUWm9g
+         oCZQmPwqGlOjrVd377AGvHuBjbf2GnEyjyLdm06BuHzvBu9DDl/oCDM2YdGqLqK3fZTH
+         jQRF4HgnIfIc9Kjmj3Q/04eHhef26Atq08MDHZgk5SCyX1jMBogevxD+bbwDzm/+5nA2
+         QC6mB5nOWmqcZdUFDbqug/yxwiKlsLp/ZgIS91PxhXfOGfgTlMofYchRKfNsQHloNq6X
+         +7ZLbbfSNwVpeJRdhiA0K8xYMKkHGj3+M2K251/E4o8J/SmyWP9N5biIT674traWh4if
+         QVBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796681815; x=1797286615;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ommXUU1ysG7LFkLYofRyhjGSsvnh87LrV/AWcm1L7P8=;
+        b=NRrRTf8JqfiRWySIAoGHWARWgdhR0iBbbbkx/Mwr4ooh3XEqmv37e7e5euh2VXo6XZ
+         B5zbl6o4BTlojsGAyJ7U2A76rai8Y7zn5ujmc1XA4nQZl++0Kxe92bthk53di/tGrgzJ
+         4r/TqaopnRJ36k6YDzbCwgYzSUvqky817qtof59Fd3oaFDR+/TL8arBLuyEHGhCxK/Ce
+         0/I0A3t0Fx8KBqPM5GcRo+NO7Eb80HcjhoxVHgDfdH5Rq3IIfG7A4ZlItU3ZEempbnwh
+         7T0f/s3AareNPc/o/zPcoFBMG8jmeSVRk3jjFvOQrw/j7M0jwhUyPEWL/Nd9GJ/gE6D4
+         YYmQ==
+X-Forwarded-Encrypted: i=1; AL+hErGz8D4AwyLWZQ6DghlnfbC97/d+uUwI3w9Ab76dQ7KyjaGKA1XeD0TZRa9LnJkxUe2T0Van0siP4VnR4k9mbYE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEaPypofG0Wmf/Vf6mLeoZeEdybvMcSrI5vZHHqbsk/dCWSdSwZ
+	S3TACpFs0z5Y622uMDnWn8kPPpQh1UAwrkaJsOJu2FamVPVrLpWsDnVYnKI8h2W8NHwU/P1x3zs
+	gIq8hRg==
+X-Received: from pllj7.prod.google.com ([2002:a17:902:7587:b0:2ed:5073:70bd])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:cece:b0:2ed:379:1592
+ with SMTP id d9443c01a7336-2f1ba1a1933mr124129225ad.26.1796681814912; Mon, 07
+ Dec 2026 14:16:54 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:11:22 -0800
+In-Reply-To: <20261015201940.1655956-1-sohil.mehta@intel.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -48,154 +78,55 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-Id: <7d9d9c4cdaa2a43d5762908fb31f508a34ab91e4f5aa6e7c64a1989b240b05ae@mail.kernel.org>
-In-Reply-To: <20261207212227.1207691-3-priya13swarn@gmail.com>
-References: <20261207212227.1207691-3-priya13swarn@gmail.com>
-Subject: Re: [RFC PATCH bpf-next 2/4] bpf: Track 4-byte spills into the half of a slot closer to FP
-From: bot+bpf-ci@kernel.org
-To: priya13swarn@gmail.com,bpf@vger.kernel.org
-Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,shuah@kernel.org,linux-kselftest@vger.kernel.org,priya13swarn@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Mon,  7 Dec 2026 22:15:49 +0000 (UTC)
+Mime-Version: 1.0
+References: <20261015201940.1655956-1-sohil.mehta@intel.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <179668142252.60286.15571359851341338255.b4-ty@b4>
+Subject: Re: [PATCH v5 0/6] KVM: x86: Add LASS virtualization support
+From: Sean Christopherson <seanjc@google.com>
+To: Sean Christopherson <seanjc@google.com>, kvm@vger.kernel.org, x86@kernel.org, 
+	Sohil Mehta <sohil.mehta@intel.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	"H . Peter Anvin" <hpa@zytor.com>, Shuah Khan <shuah@kernel.org>, Binbin Wu <binbin.wu@linux.intel.com>, 
+	Peter Zijlstra <peterz@infradead.org>, "Chang S . Bae" <chang.seok.bae@intel.com>, 
+	Kai Huang <kai.huang@intel.com>, Fuad Tabba <fuad.tabba@linux.dev>, 
+	Chao Gao <chao.gao@intel.com>, Yosry Ahmed <yosry@kernel.org>, 
+	Claudio Imbrenda <imbrenda@linux.ibm.com>, David Matlack <dmatlack@google.com>, 
+	Bala-Vignesh-Reddy <reddybalavignesh9979@gmail.com>, Kishen Maloor <kishen.maloor@intel.com>, 
+	Rick Edgecombe <rick.p.edgecombe@intel.com>, Farrah Chen <farrah.chen@intel.com>, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
---===============0300524950092610611==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Thu, 15 Oct 2026 13:19:34 -0700, Sohil Mehta wrote:
+> Linear Address Space Separation (LASS) is a security feature that blocks
+> accesses across the user/kernel boundary based on bit 63 of the linear
+> address alone, before any page walk is performed. Host support for LASS
+> has been merged [1][2]. This series adds the KVM virtualization support.
+> 
+> Patches
+> -------
+> I am posting a refreshed version because kvm-x86/next has advanced and some
+> patches needed to be rebased. v5 contains only a couple of minor changes.
+> Overall, the series is ready for maintainer review (and potential inclusion
+> in the next cycle).
+> 
+> [...]
 
-> bpf: Track 4-byte spills into the half of a slot closer to FP
+Applied to kvm-x86 misc, thanks!
 
-TL;DR:
-- Turning the slot into an 8-byte spill may break get_max_map_key(), so array
-  map lookups without NULL check could be rejected
-- Narrow-fill zero detection and the other half's equation are also lost,
-  possibly rejecting previously loading programs
+[1/6] KVM: x86: Add an emulator flag to differentiate branch targets from fetches
+      https://github.com/kvm-x86/linux/commit/1baef42d4cfd
+[2/6] KVM: x86: Use linear_read_system() to read the TSS I/O bitmap
+      https://github.com/kvm-x86/linux/commit/da9607dbb194
+[3/6] KVM: x86: Add LASS violation checks during instruction emulation
+      https://github.com/kvm-x86/linux/commit/a183dc1b29e0
+[4/6] KVM: VMX: Implement LASS violation check
+      https://github.com/kvm-x86/linux/commit/dfb113cda3fb
+[5/6] KVM: x86: Virtualize LASS and advertise support to userspace
+      https://github.com/kvm-x86/linux/commit/ec1d9da39d95
+[6/6] KVM: selftests: Extend set_sregs_test to cover LASS
+      https://github.com/kvm-x86/linux/commit/90df48ba78b6
 
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
-
-[ ... ]
-
-> +static bool stack_write_high_half32(struct bpf_verifier_env *env,
-> +				    struct bpf_func_state *state, int off, int spi,
-> +				    struct bpf_reg_state *reg, struct bpf_insn *insn)
-> +{
-
-[ ... ]
-
-> +	scalar_of(tmp_reg)->from_unproven = (reg && scalar_of(reg)->from_unproven) ||
-> +					    scalar_of(&ss->spilled_ptr)->from_unproven;
-> +	save_register_state(env, state, spi, tmp_reg, BPF_REG_SIZE);
-> +	bpf_equations_forget_xreg(env, env->cur_state,
-> +				  bpf_xreg(state->frameno, bpf_spi_to_xreg(spi)));
-> +	return true;
-> +}
-
-Can this turn the slot into an 8-byte spill and break get_max_map_key()?
-Programs that used to load without a NULL check on an array map lookup
-look like they would now be rejected.
-
-Before this patch, a 4-byte scalar store into the half closer to FP of a
-slot whose other half holds a 4 or 8-byte scalar spill went to the final
-else branch of check_stack_write_fixed_off().  That branch kept the farther
-half as a 4-byte spill and marked the written bytes STACK_MISC, or
-STACK_ZERO when the stored value is 0.
-
-Now the slot becomes [STACK_SPILL x 8] with a combined value, while
-get_max_map_key() depends on the old layout:
-
-    for (i = off; i >= 0 && stype[i] == STACK_ZERO; i--)
-            zero_size++;
-    ...
-    for (i = off; i >= 0 && stype[i] == STACK_SPILL; i--)
-            spill_size++;
-    if (spill_size != key_size)
-            return -EOPNOTSUPP;
-
-Case (a), zero key in the half closer to FP:
-
-    call bpf_get_prandom_u32
-    *(u32 *)(r10 - 8) = r0      ; 4-byte spill, half farther from FP
-    r1 = 0
-    *(u32 *)(r10 - 4) = r1      ; was STACK_ZERO, now part of an 8-byte spill
-    r2 = r10
-    r2 += -4
-    r1 = map_array ll           ; BPF_MAP_TYPE_ARRAY
-    call bpf_map_lookup_elem
-    r0 = *(u32 *)(r0 + 0)       ; no NULL check
-
-Before, zero_size == 4, so *value = 0 and PTR_MAYBE_NULL was cleared in
-check_helper_call().  After, there is no STACK_ZERO.  The spill path finds
-spill_size == 4, but reg_umax() of the combined value is
-(0 << 32 | U32_MAX), which is >= max_entries.  The result stays
-map_value_or_null and the load fails with "invalid mem access
-'map_value_or_null'".
-
-Case (b), key spilled into the half farther from FP, then another u32
-stored next to it:
-
-    r1 = 0
-    *(u32 *)(r10 - 8) = r1      ; key
-    r1 = 1
-    *(u32 *)(r10 - 4) = r1      ; other u32 in the same slot
-    r2 = r10
-    r2 += -8
-    ... bpf_map_lookup_elem, dereference without NULL check
-
-Before, spill_size == 4 == key_size and reg_umax == 0, so the NULL check
-was elided.  After, spill_size == 8 != key_size, so get_max_map_key()
-returns -EOPNOTSUPP and the program is rejected.
-
-Narrow loads lose the known zero in the same way.  With case (a),
-r3 = *(u8 *)(r10 - 1) used to give 0 through zero_cnt in
-check_stack_read_fixed_off().  It is now unknown unless the whole 64-bit
-value is 0.
-
-The commit message says compilers put two 32-bit variables in one slot,
-which is exactly the layout of these programs.  It lists only two changed
-selftest expectations, and the later commits in the series (d3bfc5dd42c1,
-0d87f798c1e3) do not touch get_max_map_key() or STACK_ZERO handling.
-
-Should get_max_map_key() and the narrow-fill zero detection handle a 4-byte
-half of an 8-byte scalar spill, or should this path be skipped when the
-written bytes would have become STACK_ZERO or are next to a 4-byte key
-spill?
-
-Separately, the bpf_equations_forget_xreg() call also drops the equation of
-the spill in the half farther from FP.  Before this patch the else branch
-kept the 4-byte spill and made no equation call, so the slot kept the
-equation from bpf_equations_spill().  A later 4-byte fill went through
-bpf_equations_fill() and bpf_equations_after_insn(), where assign_sym() ->
-bpf_xreg_expr() returned that sym and expr_low_bits()/take_expr_if_fits()
-took its refined bounds.
-
-This program, a variant of write_next_to_spill in verifier_equations.c with
-the check on r6 instead of a fill, loaded before and looks like it is
-rejected now:
-
-    call bpf_ktime_get_ns
-    r6 = r0
-    *(u32 *)(r10 - 128) = r6    ; slot = sym(r6)
-    *(u32 *)(r10 - 124) = 1     ; now: slot equation forgotten
-    if r6 > 7 goto 9f           ; refines sym(r6) only
-    r7 = *(u32 *)(r10 - 128)    ; before: [0, 7]; after: [0, U32_MAX]
-    r1 = r10
-    r1 += -8
-    r1 += r7
-    *(u8 *)(r1 + 0) = 0
-
-The forget is needed for soundness, because an 8-byte fill would otherwise
-claim slot == r6.  Is the loss of the existing equation of the other half
-intended?  The commit message says the other case is left alone because
-"its equation would have to be forgotten", but does not say that this case
-also loses the equation of the half farther from FP, and no later commit in
-the series restores it.
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47925814636
---===============0300524950092610611==--
+--
+https://github.com/kvm-x86/linux/tree/next
