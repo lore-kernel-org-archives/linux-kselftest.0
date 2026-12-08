@@ -1,100 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796759124;
-	b=TQNQt7nglhudi5Su+7HwL0GUfDWN8Tw84j4J8dN55Bx9BoKOqceUh6gXQz/NbRecQROY
-	 BHCTt+TUunmL8j3Pft4+/QLbS/Ew/zpp7QqtzprzKCs/HGLaqww2g6r1YhNv71yad5uDy
-	 P/Gggom4x/LY3A1e/w0dbRlB4jTmiSKrYdugsXrl9eV5GAGaSYvGb3wTdEFEpS9W9Qvzv
-	 /68XOG6TtIzbN6or75vEgLB0PHrIhDYJIP3eXkx3in2RoWqUo6YfkHCJ4cUW0nWf99yq7
-	 XnAc/zXEkCLyj195dE7Q1BneEUcWgqcAs/xHqAyp0u8F9h4FICUj++lvQ7yJgYmODgQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759124;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=ZnTKfTKb9uXOzv7jvTfH7BS8RHaIBIv7wXBRdiqddDI=;
-	b=tvViegvEEf7Xi0ptWoVxYmJAvfXDrh+rWZ92bvUG3yhvsKdhBS5IqRDVKPTEZaOlCTX3
-	 sXIVUGLpiNPu/ddff5YzJKFIkhHiFBAxhkdVXneB6z1vWJRyAU5ypKrM99vyv0kn7f+5V
-	 +WCQPvaLkvIl1HCVw3WTrcQGsclS0NeFKsuUx7WTWgNxhw4p1SRFFYa4usk/kheEXW16A
-	 2moAxRpD9NjlDJwGAEBOcDmQNz1HNRnbkckvlTDvRAUUg6HAs/R/xY0zkhdrYcQnTa4PQ
-	 Hv2pybYVdPrtDq8RJ5Kdy9xQoCJdwKnMgIghHI1QdjXlLArLSzhqHMdnuA1pjXLLPSA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=easxmOxP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796762086;
+	b=asQ8b9OTs4Ghk1owLsR+Df2hrfp6cwLuVoLILbOZnai1lNehZKsAKA49XZV67Np+JoZ8
+	 pES+46VYKz7I5T8PH8RkWcrSO79wE3JVjnE65V/acBu93XEzGzqXT6DH/tPOwJ0dXNpGd
+	 ZbAxaO+FtAmH6H5BNt0uIMM7+2NHFK8KJlLxdps/CXMv/PtCV7wsWqg9GAPnl7CbhX20v
+	 ZqHoMvEHqd6//dcHxfMDZuvT1+2dPosYSPop2SKgayVTPNIuUZyiPdOMUtjLK6non9IBL
+	 sJHgs9+kzEOtt0YYJKr+3q0orNpIVMM7BYXWT1w8cDKpPUyMhhhCSd/rvv/+eSf+CzQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762086;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=PS7XHok3a/0/skz5BkTGFmvo9HdeLqd2hkER9TiXoiQ=;
+	b=Tq5MDsUqCdv97EWSirCvrAXgdD1MbXO5+UONgpfncbtbYxzFHoXLCDAI8PIDflvqdswR
+	 T29Gjl0o0LHNGXGs71Vu988nCqck/eUqmMNffFmPzUEVjJVDXaaaVjOu4yn3dLvJ0g1Ye
+	 SLXMXH2ewEL40dlk+i3e7d9MHdBlv5Hb37SJ0g+0VqFNBEsS5we+sPhuqRDqX/Lxz+Psx
+	 Z0NCfv+6vDO6TbdO02/+3NYe7Y8axAIM9W6tWsV36NTLU57DZ/rKLZT+plHXtaKemCflb
+	 jWVCDzvAIydt7GB6ASzI4dbS57SaDxlGFxnl7AeLxH737q/mQFNRlYR8ZQTQHMddcDQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHfC1nho;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B996606A32D
-	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 19:45:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B996606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2365D606A339;
+	Tue,  8 Dec 2026 20:34:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=easxmOxP
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-71ac798b8bbso64124eaf.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 11:45:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796759123; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DKls9d5UROLqUYHjp+TjBdO/Q4K6RaQ/YjY83OoZWaQ8QVZyKXMmKqmmgcnkGPjt24
-         VFbxFdzHVumow+/JQcXF7RCmmOkqa+0X+ZB7hGkixjrgdf4DRLPbaJeaWXCzj+qWqvLc
-         2jWbiVUozN+DuJeZ6cXesePrF1FAbLdYeRk0OEWFhvIb2/lRpeiLjZVz74fgDBYfYEVB
-         Hu6N5nwpk3hbN7OnaRF+jVj52F4GbGDHu5Te93rnSP1sULTu8rABGXh4YvMpIX498NfL
-         XcUDKkCzjLBciNP9r8XxIhDm/zlx1HmAAa+YHqdSnU6rokrQNmaz7V6u7OKkjnq/2RUA
-         jGvA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=ZnTKfTKb9uXOzv7jvTfH7BS8RHaIBIv7wXBRdiqddDI=;
-        fh=Kgg6kw3sqLVYKkXcDWiOI0yJ18zWOXAO8FFLBkYRtWA=;
-        b=YoafFheoNMTdvnAyNGNrKDhaUSo5uWzDJ4Tk61omXFYU6D3tI7yLx4nzMZ8Lr50B9H
-         W50oQY1xd5fkbJxx9XSPYBhtrY8/ydktNHeHd7J5joJ6MkSH/2CBhY/NEakEqL42IwkK
-         DbSR9s6JdvyCfNPLKl6If3esyEq1rv00yLz7hgyJhwL4K9OKjkeQsqi5EnZvV3irZXzs
-         Q/WGyqYrsmfD5OIqKkOi48oz5H/VbueSJGFy5fbwfC3Ofz2dp/BezZOtfRaDSFZhUVGR
-         XxeLGHbE9/h62+YzIxcAxELX/uHgJaEo1JGBD+Tn2RShwGpSM1WxmrlRUKk05BZxObqz
-         4lLg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796759123; x=1797363923; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZnTKfTKb9uXOzv7jvTfH7BS8RHaIBIv7wXBRdiqddDI=;
-        b=easxmOxPDp5oPyn25QywUAFBCPswzhlvH9lFtfwRVIQKx0h2B4cR1poUJfyQAJkKRI
-         Se9c08titGSc4MnhB9AT2pJqsfrhOXPTMeiqVgPcdHvgiC3ZjgSEEtZqRqOk1BNy81rX
-         VfdnQXwtXXF4wv5chY6D/iTDYy1Gvh0gorq5AjfcgAOsg0EWMQe/KBYAUFOGjRuBhsIJ
-         jzcX/CWRU6JZVnlhd3tE6/KyORNc86JUsYSjjsHDdHAfmKkBiAT1MeVsSPjJQEkV7HV+
-         4qMuOciT18pJdoUw/ZjU8/BZfWFRZQJQEahStTMiEt75u145RZQwYWbJQ6kSrVAMkOVb
-         6T+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796759123; x=1797363923;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ZnTKfTKb9uXOzv7jvTfH7BS8RHaIBIv7wXBRdiqddDI=;
-        b=ePz+jV2fG9FOXIoJbIMe7rGnJ2BRwmy9UvsNdovcRBnZzHgpUPgr1MnzfKilS25Q1+
-         19TB1oqNBl5z/ejR0/n5qawJsMrGV0vf/KjWjSM0qtNQ+q1kKL6A6w6jPoNzKxKnIz9n
-         +Gs541/04Oj9i9V7GPbE1N/SNzNXROaIIudlvORpXgHtrkoOSciUsX0tYA/OZjcozB9Y
-         H4FagALj7vbZ3Nq4nLfp00kojNB9w9uRqLmAgqX96rUH+FOamumznSLlciek9ZGAZakG
-         o7/jsSNGL+YYo0d9UAfqwkV3ihvdnXqd/K8FSNJyf3ZJvXRUu07PiU3YlvO1RuweJzYu
-         z5xg==
-X-Forwarded-Encrypted: i=1; AL+hErFvR5zW89yP4a0h0ecp+OWqG+ohqqgcRVSj1w97u89mvjs7OaR0yax0uioWWKK52pQRBb0wxx5ENnjsiUf4ol0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/y8jeAQrUOUDB4MfXRthoS9DiUwdUQeTsanW3J2tD2t483o9lP
-	FxxLT04YFFcd/PbcBmLK6qV60mO28N2DETgxQ1Vvxn/nDxylGvrxIuK9i1mrhhsu5KvfYyLgEHs
-	cP4GG+t9+Yh92W2L9AyN/TLC4Xt0SGZM=
-X-Gm-Gg: AZFdTZdY8qqh7hSeymz8BWtkVJQPf+dE241xoRhSq1STo00Ry+xnCjEqKeuaJ7+h0ef
-	r250xF06cCL/tlCuuGf1gOUPX57DBrieqRuIrgDlYsTKxjbLsYL7H/hHK5V6yaTefnYiDVMQ6pH
-	eWXe0FGvMk2MeRxbkmbbGELVzic/22J7aUM/rJ5BMTyKRHZpsypgsJzfSoccidgy3p9o8esmwSD
-	6EXh7gAofS8zVFjHnNjc8QXYZailnmfpNSs87LRE5asBnRlONVWAIbCkR7NjgZRdxALQj9S0Alt
-	0S2fycyYePB+zuwbTCzSCPHqGAPEj0bXNwThmN1rQYq/vYLKkyN18v3FfkXnQqrtaosMzCEfVI/
-	0Dy6aPpIpLuiVCq1jlDGnX9lAqbmDOUzzGHwtnjcIWrlQVIHuhbpMnS/KiQI4sN5NpR9udrCFiL
-	99DkKS3yKlyoOZSik=
-X-Received: by 2002:a05:6820:1c89:b0:71b:123b:9ac8 with SMTP id
- 006d021491bc7-71c29c977fcmr452038eaf.84.1796759123469; Tue, 08 Dec 2026
- 11:45:23 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 8 Dec 2026 11:45:23 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHfC1nho
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6360B1F00A04;
+	Tue,  8 Dec 2026 20:34:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796762086;
+	bh=PS7XHok3a/0/skz5BkTGFmvo9HdeLqd2hkER9TiXoiQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gHfC1nhonMEUN4Ik+YBlwzI3W8hArx4wKf7z+KHNtPuTEuqfjQa9U6bZCwiMRSrwo
+	 dreQBWZLfEBYw4CLxuY0zH+w522pXYv1GuKQMKjxGfxSXGH/xEWSw1PWQ6MpzjcINj
+	 pfAOnTTsTwBzNz0VsOLvRS17HfQGQJcXYWe/Q198R0RwCLvLnTnnyulFldH5fuDj3Z
+	 b+Zbvz078ZO3saMQy1OECalO4T3R85cZi6SrgHzIW8oCgLsVpVLCpHy/qknEP0pKN6
+	 NH+gxMLKqCQiC0MF/s+ElAgqGySZb73T4fPiOH4bnYMYMM5fD+mDUxixMtsCLiwElC
+	 X3doDp9IrsINA==
+Subject: Re: [PATCH net-next v2 03/11] selftests: drv-net: tc_flower_police:
+ Test that rules do not leak
+From: netdev-bot+sashiko@kernel.org
+To: mohsin.bashr@gmail.com
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 08 Dec 2026 20:34:44 +0000
+Message-ID: <179676208488.3148.9980920961744635436@kernel.org>
+In-Reply-To: <20261207053305.1619757-4-mohsin.bashr@gmail.com>
+References: <20261207053305.1619757-4-mohsin.bashr@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,49 +63,200 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Christian Sagstetter <christian.sagstetter@gmail.com>
-Date: Tue, 8 Dec 2026 11:45:23 -0800
-X-Gm-Features: Aa3M54obobvlu_SbGWvaM6X10LrAnpC7cP_K-GbPMw4VjBla6s_B3EPOlMvpcyU
-Message-ID: <CAFsHQ-ZDK_kK7WFdNdSHO+FqM9LnfejKNHJ70rmV2JGodkGVhw@mail.gmail.com>
-Subject: Re: [PATCH 5/7] selftests/riscv: keep building and installing after a
- subdirectory fails
-To: Sasha Levin <sashal@kernel.org>
-Cc: Shuah Khan <shuah@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, linux-riscv@lists.infradead.org, 
-	Mark Brown <broonie@kernel.org>, =?UTF-8?Q?Ricardo_B=2E_Marli=C3=A8re?= <rbm@suse.com>, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-Hi Sasha,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Codex tested this patch on v7.4-rc5 (fe6ff8d5d675) with riscv64 GCC
-14.3.0 and GNU Make 4.4.1. With a deliberate #error in hwprobe.c and
-fresh output directories, the patched default build and install kept
-mm in both subdirectory orders. With FORCE_TARGETS=1, both targets
-returned 2 in either order. The clean controls built and installed both
-suites.
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
-One detail showed up in the default partial install. With
-RISCV_SUBTARGETS="hwprobe mm", the install directory contained
-run_mmap.sh, mmap_default and mmap_bottomup. kselftest-list.txt also
-listed riscv:hwprobe, riscv:cbo and riscv:which-cpus. Selecting
-`./run_kselftest.sh -t riscv:hwprobe` reported "file hwprobe is
-missing!" and exited 1. The unpatched tree already listed the missing
-binaries when hwprobe came first.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-With the patch, KSFT_BUILD_REPORT recorded both of these rows, in order
-(tab-separated in the file):
+- [Medium] _scale_fill() runs `tc [-force] -batch <file>` through cmd()
+  without a timeout argument.
+- [Medium] selftests: drv-net: police_no_leak() refill with force=True
+  masks leaks
+- [Low] The commit message says the test targets two driver bugs: a
+  missing release on rule removal, and a missing release on a failed…
 
-    install  riscv/hwprobe  2
-    install  riscv/hwprobe  0
+--
 
-The second row comes from emit_tests, which successfully prints the
-names even though the binaries are absent. Could emit_tests limit the
-list to installed tests and keep that step's status distinct from the
-install result?
+selftests: drv-net: tc_flower_police: Test that rules do not leak
 
-Thanks,
-Christian
+This adds a police_no_leak test to tc_flower_police.py. The test fills the
+device with skip_sw flower rules that carry a police action until the
+device refuses one. It then flushes the rules and checks that the device
+accepts the same number again.
 
-Link: https://lore.kernel.org/r/20261014200115.1363363-6-sashal@kernel.org
+> diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+> index a87db0324b710..1a283e8d00870 100755
+> --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+> +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+
+[ ... ]
+
+> +def _scale_fill(cfg, count, force=False):
+> +    with tempfile.NamedTemporaryFile("w") as tmp:
+> +        for i in range(count):
+> +            tmp.write(f"filter add dev {cfg.ifname} ingress pref 100 "
+> +                      f"handle {i + 1} {_ctrl_rule(cfg, i)} skip_sw "
+> +                      f"{_police(100)}\n")
+> +        tmp.flush()
+> +        res = cmd(f"tc {'-force ' if force else ''}-batch {tmp.name}",
+> +                  fail=False)
+
+[Severity: Medium]
+
+Can this tc -batch run take longer than the default cmd() timeout?
+
+No timeout is passed here, so cmd() uses the default from
+tools/testing/selftests/net/lib/py/utils.py:
+
+    background=False, host=None, timeout=20, ksft_ready=None,
+
+The batch has up to 1025 skip_sw flower filters with a police action, and
+each one needs a synchronous driver offload. A device that takes more than
+about 19.5 ms per offload would run past 20 seconds.
+
+When that happens, cmd._process_terminate() does:
+
+    stdout, stderr = self.proc.communicate(timeout=timeout)
+
+This raises subprocess.TimeoutExpired, but it does not kill the tc child.
+The test then fails with a traceback, and tc -batch keeps adding rules in
+the background while the deferred tc filter del and clsact qdisc cleanup
+run.
+
+Later in the series, police_no_leak is followed by other tests such as
+link_baseline and police_rate. Could a leftover tc -force -batch add
+filters into the clsact qdisc that the next test sets up?
+
+The bulk flush and the deferred cleanup in police_no_leak() also use the
+default timeout, and they remove up to 1024 offloaded filters:
+
+    cmd(f"tc filter del dev {cfg.ifname} ingress")
+    defer(cmd, f"tc filter del dev {cfg.ifname} ingress", fail=False)
+
+Would a timeout scaled to the rule count work here? Other drv-net tests
+already pass a larger timeout for long-running commands. This code is
+still the same at the end of the series.
+
+> +    if res.ret and "Command failed" not in res.stderr:
+> +        raise KsftFailEx(f"tc -batch failed: {res.stderr.strip()}")
+> +    return _count_filters(cfg)
+
+[ ... ]
+
+> +def police_no_leak(cfg):
+> +    """
+> +    Fill the device with police rules, flush them, and check that it then
+> +    takes exactly as many rules again.
+> +    """
+> +    _setup_clsact(cfg)
+> +
+> +    limit = 1025
+> +    # Each rule uses its own address, starting with the second one
+> +    if _local_prefix(cfg).num_addresses <= limit:
+> +        raise KsftSkipEx(f"LOCAL_PREFIX_V6 too small, need {limit + 1} "
+> +                         "addresses")
+> +    defer(cmd, f"tc filter del dev {cfg.ifname} ingress", fail=False)
+> +    if not _wait_police_freed():
+> +        raise KsftSkipEx("Police actions present before the test")
+> +    full = _scale_fill(cfg, limit)
+
+[Severity: Low]
+
+Does this test cover the failed install case that the commit message
+describes?
+
+The commit message says:
+
+  Drivers often reserve a policer or a classifier entry before they know
+  whether a rule can be installed. Missing the release on rule removal or on
+  a failed install leaks the entry, and the device eventually rejects valid
+  rules.
+
+This first fill runs without -force, so tc -batch stops at the first error.
+The only failed install is therefore rule full+1, and it fails because the
+limiting resource has run out. That means the driver cannot have reserved
+and then leaked a unit of the limiting resource.
+
+Suppose the driver reserved a unit of some other resource and did not
+release it when the install failed on the bottleneck. That resource held
+at least full+1 units at that point. After the flush it still has at least
+full units free, so the refill takes full rules again and this check
+passes:
+
+    ksft_eq(refill, full, "Rules taken after the flush")
+
+The refill's own failure at rule full+1 happens after the last measurement,
+so it is never observed either.
+
+The caveat "it only catches a leak in the bottleneck resource" does not
+say that failed install leaks are never exercised. Could the commit message
+say this, or could the test take a measurement after a failed install?
+
+This code is still the same at the end of the series.
+
+> +    if not full:
+> +        raise KsftSkipEx("Rule not offloaded")
+> +    if full == limit:
+> +        raise KsftSkipEx(f"Device accepted all {limit} rules, cannot fill it")
+> +    ksft_pr(f"Device full after {full} rules")
+> +
+> +    cmd(f"tc filter del dev {cfg.ifname} ingress")
+> +    left = _count_filters(cfg)
+> +    if left:
+> +        raise KsftFailEx(f"{left} rules left after the flush")
+> +    if not _wait_police_freed():
+> +        raise KsftFailEx("Police actions still present after 5 s")
+> +    refill = _scale_fill(cfg, full + 1, force=True)
+> +    ksft_eq(refill, full, "Rules taken after the flush")
+
+[Severity: Medium]
+Does -force on the refill hide some of the leaks this test is meant to
+catch?
+
+The refill batch holds full + 1 rules, so -force only changes the
+outcome when one of the first full rules fails. If rules 0 .. full - 1
+all go in, tc -batch reaches the last rule in either mode, and refill
+comes out as full or full + 1 whether or not the flag is set.
+
+When an earlier rule fails, -force lets tc carry on. The extra rule at
+index full can then take the bottleneck slot that the failed rule left
+free.
+
+Take a driver that uses the action index as the policer slot, where
+classifier entries are the bottleneck. Assume the flush leaked the
+policer behind action index 1:
+
+- On the refill, rule 0 is rejected, and fl_change() drops the new
+  filter through __fl_put().
+- __fl_put() only releases the police action later, from
+  fl_destroy_filter_work().
+- The remaining rules therefore get action indices 2 .. full + 1, so
+  rules 1 .. full install full filters.
+- _count_filters() returns full and the ksft_eq() check passes.
+
+The same happens if the driver leaks the match entry for rule 0's
+destination address while policers are the bottleneck. Rule 0 fails on
+the stale key, and the extra rule fills the gap with an address the
+first fill never used.
+
+Without -force the batch stops at the first error. refill then comes
+out below full and the leak is reported. A device that still accepts
+rule full + 1 is caught either way.
+
+Is -force needed here, for example to ride over transient failures on
+some device? If not, could the refill run without it? Or could the test
+check that the accepted rules are exactly handles 1 .. full?
+
+This code is still the same at the end of the series.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207053305.1619757-1-mohsin.bashr%40gmail.com
