@@ -1,84 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738456;
-	b=OJxzk4DmCE3jvLRJ+Akw9jhry35kekzQABhuuQNKzbtpp+hkPG/2/W+jBygqnF+hPalZ
-	 g+KujSGAQ+pvtRcLo5xLQa8ckZcvejmdB67gu+csgcQfNRZ/iVl6wk1oCxdRczMG9hL3a
-	 3EJGucl5SehR/TQmx+ilnEl9zymK1c/NO+nuVEXVu3hDdZPv3AbqujP0q28BBpQ2B3OYI
-	 VRb5Og/nTaauQiSdfUeXlp53YcANNQ6ay9fD+1SF0IzCOS5vF3CcCLwukgo9WLbVGNJo1
-	 OUNpNWJ3lUXQYjjQSTdr3gIrxRkhnSXzbiFpOzhwuXn7fb8NWU0rl4AMAaXrHMfSJKw==
+	t=1796738561;
+	b=iYir5W/ZkrsJMLQG/GYjjI6Hb1RB+1fbqP8+GAsxlCv2RTq0J/+UfNNTlH4WmelPhrhO
+	 NUXkg2w0ecVSVpCu12NBq5SRSmKeTyRwWgqU0Tm4rRFJ4xVPx3qkZ16saqri51hXMg+ni
+	 bzGln0AZSG1Xdq0halH4ufDatqZEFJWs3GNhcB64keTLdcmyrG0zym4rFnSjEWQaCbhEF
+	 LH8o/fAUuK9w7LyCMJXR3T6oNI7DuCszL9n2L6AGjqHcMfBa7oxQ5xHyHGH0YSVji2ssQ
+	 svNLTGK6FAvKmZ1GawhohXLNPkNHzFWnOrtf33uX8cCP2pTchrPCGeqmRP8/wciQu4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738456;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=YFMCzw3phQcZtgJJb3TrQ2e/YcZGJP35o6DjWhOLfOY=;
-	b=G76cPDq8pZSnt7Kyg5hQR6qfGNHKYbXuMX2t718HTZ54+U+p3cg+yjdhf/dY0uonIAxe
-	 j1aUhaBX0IUFm6VV5BYpWpiD+Ho7a1P+ySbIwR9WFrEW6+SMxnA9wAHn1Tb8m1x/mrvFE
-	 8icw+xBcEOrIv6sGxS80TLQV/BBXML/lWE6jHn/3K//xYpYFWSv62cgdAlXB+cWD5k6Ta
-	 foNvuQJ49MEfcMHjjs8nBxa5JvWLUdrmct1V9Hl8c4C6WgLMQeQc6cNAk/CboomSCf4TQ
-	 gw2jzyIfA0p97Ltd9JtKHXSndM6rxnRFvSHzHzssM8r6pWkrnWilps5/yD0DIahp1xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738561;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=ImMVecBOBwh55IEaEvJ+6deAl5WMu7uUTbkcFh97X3I=;
+	b=tlLo3fO/+wUDD/gc+cC9qoEG8eaKXAlvqe0+VRjhYIEpbTtiWa9qiKe8UxPoKiITqiNz
+	 MqWhgjxt2wUBdVaUT/BevcyEZe1EppR/WpieWQcKGPG2nQ/0rBdra/kE2sPg7dDkRAeVe
+	 CnHeRVuBZJjZOku/XnAvdkClvUC+NVcU2j6rwi6wgJ4YKcbCupRVCiRq/yaObB5E5JYwA
+	 PLlUN+dZJlhdAJgXLPq/O3eY36/JT0XSijbWqp0g2ED/ie0AZRdWN/9pnEL6pKZw0neo3
+	 TVeTJFaE7chKeA9kHkCn/zS2u2KnDMfEHzYTCwYkh7IFUAoP7PWf2eD39HOwF+61ZGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uRkZNqEh;
-	arc=none smtp.remote-ip=209.85.167.180
-Received: from mail-oi1-f180.google.com (mail-oi1-f180.google.com [209.85.167.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZwk0HZu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8EB6606A32D
-	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 14:00:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8EB6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE7B606A686;
+	Tue,  8 Dec 2026 14:02:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uRkZNqEh
-Received: by mail-oi1-f180.google.com with SMTP id 5614622812f47-55650fe1f0dso2458133b6e.2
-        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 06:00:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796738455; x=1797343255; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=YFMCzw3phQcZtgJJb3TrQ2e/YcZGJP35o6DjWhOLfOY=;
-        b=uRkZNqEhVRo/pOau9zGeEBmiMTTVCD72vjQ0P6pKMa2fqs1+IEZ8NbeHwK7XX7VGUS
-         GPYxbL5e380VslIOpWdeI/BLudVOtw/3Knl2HoNYDHeM9Os62ltdlj9/pUpF2I53r1Iq
-         UP6iVG4phDnrI5JiYM3S+tMWFVPO5gURDwjkA0cMVzLntsG1WpHpzXCCnXbSB+ubxTvQ
-         EbtCt5bWLD+VbFS5dZWVM2PdcgxuprSDGkMTFKlrBIDkq0X2ScNMQzqkIqQ7fHaCr5od
-         zsBT+Un6oOz6Ih2PWQlW82FMfKkauwm89RVrp3cQnaJs3I0Cx77IoG99lxAZZr4gwHvN
-         RMHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796738455; x=1797343255;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YFMCzw3phQcZtgJJb3TrQ2e/YcZGJP35o6DjWhOLfOY=;
-        b=yi50Hk9cnWYWyoVu1GakM+V1fEA1se/iRKN9+jtyltsdoB31MHwMiDZIjaDCGDBZVL
-         rT/2nIvOLRkfAP5X2MZSbZCxl/2WGfX7N/urSWUgxiTXo2Bz0AUYSn6EAkQCz+rpHlhz
-         KUks1zRqoO/f20LY3NlkHRHwTt2aM4qU+afuCS7Td2+n4eu7YKoxaGy9tGu86ahFPJwf
-         rokV8Y0esfCqAjpxglBPdhiPA5W+MYj8ZqSQbgNJSYUeYNtBCjEd2Q1jpziLwVwu0rJj
-         46g98xkeJgjWpj5mGNwJR6hyOzMdg8v7zIDD8I+h/u4MekwK5e5HimTgjgDAk4zRRGA6
-         /4Pg==
-X-Forwarded-Encrypted: i=1; AL+hErGRjGQK8FiQ+PR6GWMcJh99SnJAafHQxO1mwi1rnaYrbcX2BviT09xbJ7fUn5A2SA1cfQrGZsePqX8wiAIGKxk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8imsQjaU6Pdmgyt3sDnanapMnCHNGKnpBNfBsxFy8t8AhhG5AB
-	rruY/WKJN63XycRpTcP5aRj4SqJg6zYRQs16EmUISqXuzTtZiq1Eb/d2
-X-Gm-Gg: AZFdTZcUg5mOIN1SfvZPHzTUTAYoTa5P3HzVxHCflv+TkueBhEdSTpTtYMcSjyFn1jT
-	DmTF9vF9acRx0bHlB1khtXFqQRvDuillwMYZpu9hRzGrYME8k/mI12FuQSj+nR32ZgOncpmfOxL
-	iyT6jvxDmK6Vn3O+QTYe0hMWvYu7TbKx3i5UHZNTa98AMPg+NqYF0jpK/5JsKyb7QfPIZmLf6WM
-	8oMy9GQpJrwkfL1bjUC6kiH09qsn3+fuVH1sHP+3bzUZIftIvsIAdVVRIX+6ER9IbgRTGfWA891
-	m7WKY8MP9rT5RJm6q0OFWNpPNQRzHIXBvlhyWw4VmhkHHQoH08On/MKfsQI9gDzFkMKPmb53yoU
-	PMGfxyDAxBCMwP5fQmKHcL6PpZoSXKRY8zfK3Y4VLVspfT/Bo04Z5gWj/Z7Wx3sOmOosiUGvFih
-	lLuRtYZNLrm6k8ywt0z3zob8uWGa4sJNFCsinRAzP1qvDONfczPvyOHn6IZ98zEb5qjTKvZ5C4Z
-	pDlYELMsc//A6FruG5bG91s3SZ7gtABh4zDMeHWF0xjJP2hpT0Sa0Ij5AONAji2NHV+J3iJ/WZJ
-	UaNNsKzDwh7u6vwC1GkY9FTKgtxvx6Yhrg==
-X-Received: by 2002:a05:6808:198d:b0:55c:844:98ff with SMTP id 5614622812f47-57f207f54b0mr14375942b6e.34.1796738454321;
-        Tue, 08 Dec 2026 06:00:54 -0800 (PST)
-Received: from localhost ([2600:4040:9399:4000:e553:72e5:7d37:c7ef])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f6a74e8sm9077427b6e.7.2026.12.08.06.00.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 06:00:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZwk0HZu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1F721F0092B;
+	Tue,  8 Dec 2026 14:02:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796738561;
+	bh=ImMVecBOBwh55IEaEvJ+6deAl5WMu7uUTbkcFh97X3I=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=oZwk0HZuf2L+NM3HeCXV3hyDoA3Q8JBUoagiv045L6krgECwfaMmgvpGyeP+och77
+	 1iOKFvUzY/9E4L3uMhBM8pqWPiqcOMgOq4ghvSz6Klf7Rt2/XOE9Al53gmvgnZqhpt
+	 PnWIoHyYiyEJjc2kya2kcZ6gAo6KUjUC1sTKOre0kvu0RiZbQnIbVGOXPmCjktQgU/
+	 HuIapM8MGfFUsWrRyxwgeXP+BSDOeESzors35K+hiFjHcTlQszF9SbMWtsO9wme5Qn
+	 vG3nW7gclx7mp+F/MtqouQmfAWhTKriCwEfkpNUa+mzElfg924ZeKmaIYaSHFbIebE
+	 CjbOcoLXGLMjg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xavmA-00000008fDS-23cF;
+	Tue, 08 Dec 2026 14:02:38 +0000
+Date: Tue, 08 Dec 2026 14:02:37 +0000
+Message-ID: <868q1zx43m.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: xuheng@cs.columbia.edu
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] KVM: arm64: selftests: Test non-default binary points in vgic_irq
+In-Reply-To: <20261206-vgic-v3-active-priority-v2-2-5319af0896d2@cs.columbia.edu>
+References: <20261206-vgic-v3-active-priority-v2-0-5319af0896d2@cs.columbia.edu>
+	<20261206-vgic-v3-active-priority-v2-2-5319af0896d2@cs.columbia.edu>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -87,84 +83,191 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 09:00:50 -0500
-Message-Id: <DNFEMH96QA20.K1JGIG413420@gmail.com>
-Cc: <netdev@vger.kernel.org>, <davem@davemloft.net>,
- <andrew+netdev@lunn.ch>, <bjorn@kernel.org>, <borisp@nvidia.com>,
- <cratiu@nvidia.com>, <daniel.zahka@gmail.com>, <dsahern@kernel.org>,
- <dtatulea@nvidia.com>, <edumazet@kernel.org>, <idosch@nvidia.com>,
- <kuba@kernel.org>, <john.fastabend@gmail.com>, <leon@kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
- <linux-rdma@vger.kernel.org>, <mbloch@nvidia.com>, <pabeni@redhat.com>,
- <raeds@nvidia.com>, <rrameshbabu@nvidia.com>, <sd@queasysnail.net>,
- <saeedm@nvidia.com>, <shuah@kernel.org>, <horms@kernel.org>,
- <tariqt@nvidia.com>, <weiwan@google.com>, <willemdebruijn.kernel@gmail.com>
-Subject: Re: [PATCH net v7 0/9] psp, tls: don't send offloaded contents in
- cleartext
-From: "Daniel Zahka" <daniel.zahka@gmail.com>
-To: <patchwork-bot+netdevbpf@kernel.org>, "Todd Bert Freed"
- <toddfreed@meta.com>
-X-Mailer: aerc 0.21.0-threadmapfix
-References: <20261124010601.3995693-1-toddfreed@meta.com>
- <179668620791.338576.11891146013429988185.git-patchwork-notify@kernel.org>
-In-Reply-To: <179668620791.338576.11891146013429988185.git-patchwork-notify@kernel.org>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: xuheng@cs.columbia.edu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, eric.auger@redhat.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Mon Dec 7, 2026 at 6:30 PM EST, patchwork-bot+netdevbpf wrote:
-> Hello:
->
-> This series was applied to netdev/net.git (main)
-> by Willem de Bruijn <willemb@google.com>:
->
-> On Mon, 23 Nov 2026 17:05:52 -0800 you wrote:
->> While working on adding support for socket-less PSP associations, I
->> noticed the case of IPv6 extension headers was not being handled
->> properly for PSP packets. It will be relevant with that series, because
->> it adds UDP support, for which the inner packet needs to be inspected
->> to set the PSP nexthdr.
->>=20
+On Sun, 06 Dec 2026 21:23:51 +0000,
+Xuheng Li via B4 Relay <devnull+xuheng.cs.columbia.edu@kernel.org> wrote:
+> 
+> From: Xuheng Li <xuheng@cs.columbia.edu>
+> 
+> vgic_irq only runs with the guest's BPR at its reset value.
+> 
+> Add a test that takes three SGIs at priorities 0x78, 0x70 and 0x40,
+> first with ICC_BPR1_EL1 = 7, where none of them can preempt another,
+> then with ICC_BPR1_EL1 = 4, where only 0x40 can preempt the other two.
+> After each acknowledge and EOI, check ICC_AP1R0_EL1, ICC_RPR_EL1 and the
+> active state.
+> 
+> This mostly matters when KVM emulates the GIC CPU interface (on
+> ThunderX, on Apple M1/M2, or with kvm-arm.vgic_v3_group1_trap=1), where
+> the previous patch fixes these values. QEMU's GICv3 model has the same
+> bug (since v2.9, still in v10.2), so under QEMU the test also fails
+> without the trap.
 
-I fell behind on keeping up with later revisions of this series. How did
-we end up with ip6 extension headers should be dropped at the sender for
-all transport mode traffic?
+Has this been reported? Given that QEMU is a rather important part of
+the ecosystem, it'd be good to make sure it gets fixed...
 
-The commit message says that psp_dev_encapsulate() doesn't correctly
-walk the header chain, but says nothing about whether or not these
-headers would make sense on the wire or with the rest of the protocol
-implementation.=20
+> 
+> Signed-off-by: Xuheng Li <xuheng@cs.columbia.edu>
+> ---
+>  tools/testing/selftests/kvm/arm64/vgic_irq.c | 89 ++++++++++++++++++++++++++++
+>  1 file changed, 89 insertions(+)
+> 
+> diff --git a/tools/testing/selftests/kvm/arm64/vgic_irq.c b/tools/testing/selftests/kvm/arm64/vgic_irq.c
+> index 3cb85932ee85..2bcb7b5c2164 100644
+> --- a/tools/testing/selftests/kvm/arm64/vgic_irq.c
+> +++ b/tools/testing/selftests/kvm/arm64/vgic_irq.c
+> @@ -488,6 +488,93 @@ static void test_restore_active(struct test_args *args, struct kvm_inject_desc *
+>  		guest_restore_active(args, MIN_SPI, 31, f->cmd);
+>  }
+>  
+> +static u64 gic_read_rpr(void)
+> +{
+> +	return read_sysreg_s(SYS_ICC_RPR_EL1);
+> +}
+> +
+> +static void gic_write_bpr1(u64 val)
+> +{
+> +	write_sysreg_s(val, SYS_ICC_BPR1_EL1);
+> +	isb();
+> +}
+> +
+> +static void bpr_ack(u32 intid, u64 ap1r0, u64 rpr)
+> +{
+> +	GUEST_ASSERT_EQ(wait_for_and_activate_irq(), intid);
+> +	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
 
->> That led me to various other ways the encryption offload path could
->> transmit packets unencrypted.
->>=20
->> [...]
->
-> Here is the summary with links:
->   - [net,v7,1/9] net/mlx5e: ring the tx doorbell when an accel offload dr=
-ops a packet
->     https://git.kernel.org/netdev/net/c/bfc41dd2f61c
->   - [net,v7,2/9] psp: don't encapsulate ipv6 packets with extension heade=
-rs
->     https://git.kernel.org/netdev/net/c/ad1ce01d218a
->   - [net,v7,3/9] net: don't fragment decrypted skbs
->     https://git.kernel.org/netdev/net/c/7a4b2f431908
->   - [net,v7,4/9] ipv4: icmp: don't quote decrypted payload in icmp errors
->     https://git.kernel.org/netdev/net/c/098c4ae912cd
->   - [net,v7,5/9] ipv6: icmpv6: don't quote decrypted payload in icmpv6 er=
-rors
->     https://git.kernel.org/netdev/net/c/b9fe7a5d3164
->   - [net,v7,6/9] ipv6: don't send redirects for decrypted skbs
->     https://git.kernel.org/netdev/net/c/2cca0ee2bc1f
->   - [net,v7,7/9] selftests: drv-net: psp: test ipv6 tcp socket with exten=
-sion headers
->     https://git.kernel.org/netdev/net/c/4eafd2d7241b
->   - [net,v7,8/9] selftests: drv-net: psp: test that ipv4 psp packets aren=
-'t fragmented
->     https://git.kernel.org/netdev/net/c/63cf85c4aa0b
->   - [net,v7,9/9] net/mlx5e: psp: tso: replace only the length in checksum=
- seed
->     https://git.kernel.org/netdev/net/c/2e45e2a99a7e
->
-> You are awesome, thank you!
+Yes, but no:
 
+Random seed: 0x7750383e
+nr-irqs=64 level-sensitive=0 eoi-split=0
+
+==== Test Assertion Failure ====
+  arm64/vgic_irq.c:505: gic_read_ap1r0() == ap1r0
+  pid=24964 tid=24964 errno=4 - Interrupted system call
+     1	0x00000000004047af: test_vgic at vgic_irq.c:885
+     2	0x00000000004024eb: main at vgic_irq.c:1162
+     3	0x0000ff0de004225b: ?? ??:0
+     4	0x0000ff0de004233b: ?? ??:0
+     5	0x00000000004026ef: _start at ??:?
+  0x0 != 0x100 (gic_read_ap1r0() != ap1r0)
+
+You're missing a rather fundamental trick about reads from registers
+modified by an indirect write. They require a CSE to guarantee that
+the indirect write coming from the activation is effective. Otherwise,
+the read can be freely speculated, or not be visible. This is what
+happens on this test box.
+
+This does the trick:
+
+diff --git a/tools/testing/selftests/kvm/arm64/vgic_irq.c b/tools/testing/selftests/kvm/arm64/vgic_irq.c
+index 2bcb7b5c21640..c5cb59a70d729 100644
+--- a/tools/testing/selftests/kvm/arm64/vgic_irq.c
++++ b/tools/testing/selftests/kvm/arm64/vgic_irq.c
+@@ -502,6 +502,7 @@ static void gic_write_bpr1(u64 val)
+ static void bpr_ack(u32 intid, u64 ap1r0, u64 rpr)
+ {
+ 	GUEST_ASSERT_EQ(wait_for_and_activate_irq(), intid);
++	isb();
+ 	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
+ 	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
+ }
+
+
+> +	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
+> +}
+> +
+> +static void bpr_eoi(struct test_args *args, u32 intid, u64 ap1r0, u64 rpr)
+> +{
+> +	gic_set_eoi(intid);
+> +	if (args->eoi_split)
+> +		gic_set_dir(intid);
+> +
+> +	GUEST_ASSERT(!gic_irq_get_active(intid));
+> +	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
+> +	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
+
+This one is fine as both EOI and DIR have an ISB.
+
+> +}
+> +
+> +/*
+> + * Test acknowledge, EOI and preemption with non-default binary points.
+> + * Acknowledging an interrupt of priority p always sets bit (p >> n) of the
+> + * active priority registers, where n is the minimal BPR1, whatever the
+> + * current BPR. The BPR only decides which interrupts can preempt.
+> + */
+> +static void test_bpr(struct test_args *args)
+> +{
+> +	const u32 low = 1, mid = 2, high = 3;	/* SGIs */
+> +	const u64 idle = 0xff;			/* RPR with nothing active */
+> +	u64 bpr1 = read_sysreg_s(SYS_ICC_BPR1_EL1);
+> +	u64 n;
+> +
+> +	/* Writing 0 sets BPR1 to its minimum. */
+> +	gic_write_bpr1(0);
+
+But you're not setting BPR0, so the notion of minimum is pretty
+relative (it is at least BPR0+1).
+
+> +	n = read_sysreg_s(SYS_ICC_BPR1_EL1);
+> +	if (n < 2) {
+> +		/* 0x78 >> n would be outside ICC_AP1R0_EL1. */
+> +		gic_write_bpr1(bpr1);
+> +		return;
+
+I'm not sure what this checks for. In any case, abandoning the test
+with no indication of what is happening feels odd.
+
+> +	}
+> +
+> +	gic_set_priority(low, 0x78);
+> +	gic_set_priority(mid, 0x70);
+> +	gic_set_priority(high, 0x40);
+> +
+> +	local_irq_disable();
+> +
+> +	/* BPR1 = 7: all three have group priority 0x00, none preempts. */
+> +	gic_write_bpr1(7);
+> +	gic_irq_set_pending(low);
+> +	bpr_ack(low, BIT(0x78 >> n), 0x78);
+> +	gic_irq_set_pending(high);
+> +	GUEST_ASSERT_IAR_EMPTY();
+> +	bpr_eoi(args, low, 0, idle);
+> +	bpr_ack(high, BIT(0x40 >> n), 0x40);
+> +	bpr_eoi(args, high, 0, idle);
+> +
+> +	/* BPR1 = 4: group priorities 0x70, 0x70 and 0x40, only high preempts. */
+> +	gic_write_bpr1(4);
+> +	gic_irq_set_pending(low);
+> +	bpr_ack(low, BIT(0x78 >> n), 0x78);
+> +	gic_irq_set_pending(mid);
+> +	GUEST_ASSERT_IAR_EMPTY();
+> +	gic_irq_set_pending(high);
+> +	bpr_ack(high, BIT(0x78 >> n) | BIT(0x40 >> n), 0x40);
+> +	bpr_eoi(args, high, BIT(0x78 >> n), 0x78);
+> +	GUEST_ASSERT_IAR_EMPTY();
+> +	bpr_eoi(args, low, 0, idle);
+> +	bpr_ack(mid, BIT(0x70 >> n), 0x70);
+> +	bpr_eoi(args, mid, 0, idle);
+> +
+> +	gic_write_bpr1(bpr1);
+> +	local_irq_enable();
+> +
+> +	reset_priorities(args);
+
+The elephant in the room is what happens for potential implementation
+that have more than 5 bits of priority (which I think is what sashiko
+is moaning about).
+
+Thanks,
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
