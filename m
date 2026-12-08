@@ -1,59 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796762092;
-	b=YvvMtcBKGYZIBZoLHrdpwAWJaJthNblNyXAxGnl0uNgST/8SwRVhefbuV2OeCVpuz4iU
-	 ivgD+Ju9PVAMzgc6L2s+JPraxlDwIR3GtNO6rWazLaOzZ4rU3M4y8lVfBBuR81Xe+IY3K
-	 qJEgPkRoOR+deXTVnYrTgsZsBKhziScUB26vjX6rFEU9v02C0zJYPAegLWerEOjr28h19
-	 zalo4l7+AIlpoR3BQpVWd8bhEcDp2Di/InkCUTUzPwOanQ7kdzBBHbcwqCfrrCxyR0sf1
-	 OSL0wT6NyoDLN/z8WLykAvYSjQ+r8hHdfDJZhQrLkspN1gfAQfPtZ0MYI02S3yJPXuA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762092;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=hj8uptVu2Gfm/AgE+rIdKg5p/N0ba+fYxgy5Kng09mc=;
-	b=SeQjZt1g2VnSKPjSA8KbgZ4ptY3NM/LMJPC3wmBZkhca3rNuQh7f0MUZ7lbjP04TqR0A
-	 aGVmfoLu9W8wpSoJUfj6FhTrS5xwj1MtArgLZ4bAwP46i7vR+HE1CELWAtTWKXNX0J9g3
-	 WKyk05qzx6HetZSrLXkAnssOMjOl+qK7KO/IcCCwLbyLbRJinK7/9aPe5CJXSKg0d/NN4
-	 s1Rf+6iFqJDd/V97LAUfvrGzv+M1nP98+NXLQlfwMn3hSIHCD+evWyK3m9eTcLu1Sir5L
-	 L18fpCSyqr9VxTUyfIULFKLzkHtmNyTH9ccuLNLcFlYoTBc4TT1xI64lQKM+SNn7MPQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVG2j9oa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796765091;
+	b=DooR+mOJa5lbz271g2WF9NZuSZ++pme1pjdHqKv9Q1uUwUIn1a3bwv8eZoSsxZwYqrDQ
+	 QPS6U2z3p7p4C011XmnlbjgcdRqte5QkKfveJHOrq+U96b4ovua5BkknR33ytj4/rKdHO
+	 ePf0KCznny+Yacsmz/dMsusH/qQtDfaikV3IeTMm8EMD641BPYQAIY3I35Es3JP/HdDco
+	 zO+ZiY4rCaYMWY8pDHA0yihC1ipSpqoToU5NpNkThYZkzEjdo2LxU+TjVCqff3UKWBgmi
+	 lKVeW2B6QEfL/ZKMfgBMItXb6YLJ4rgkWzyT8HtB7MBLmhCQFkB/H0Z4wz9R3yrcj4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765091;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=FvupitPVbsRbUV1/33jAurX1gO8DLtxMa5O1xxY/r/w=;
+	b=dcYJzcaMx9A1LSms6Li04/gIr4qptXqr6fCUK7aloTgn8PK6JDqrRY89fp7Nk5mjptCB
+	 ld/iVIifRCyEeMMDHkCJocX89G4euEA4h5kVb5K0gjWOW1VpI0RI5Bb7XvonJCS1b241A
+	 FaNXlzK6JgwECup5RJ8jemZaPpzWJE8RmTIDXEi5miMvlKqour6eA4eAT5mV71709g4gE
+	 Et4eGDeTUSbHsET1futgq1UTuQoM0cbFOPVAkAr5ipMT5sraR0wUJUPpe5jYJXr6McvWy
+	 +VbAwP7qwU2RBdqznQQEdAK9QLnC6IPYGy4Ne3FYnirUIy5srzYg8nnZHzdaLrKO+Hg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="mV/58O4n";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B13D60A2604;
-	Tue,  8 Dec 2026 20:34:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45438606A32F
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 21:24:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45438606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVG2j9oa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F2A71F00A3F;
-	Tue,  8 Dec 2026 20:34:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796762091;
-	bh=hj8uptVu2Gfm/AgE+rIdKg5p/N0ba+fYxgy5Kng09mc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VVG2j9oa1t196cmPOnklgt05/KtI6SFHU6AXD9j5DOmN4oJ1Sfvu2t6aTlDIXc7Jf
-	 5NmePT316A/ZvGj7Y6bvL0CpuePBt2zjjlXzD3MScu2rvgQeFz37x1qYAClsldtZma
-	 XO5/ZnvrxJWPySH15H/YQjA7owrV2BC8YxcC/1rstLzsjm1isb0SDaIxjgqPqBRO49
-	 zB2Nzewx3TWh+ZWJAlsgePEQGzmA4vCqTJwaYc+zIBu2PmadSMsr41O1nY9sWHFpvT
-	 QYUEHvnLISHqzZKIKJooN0T6vs/3tQv2Keed41pQEgqnFl2q2XsJABrZVKIVfclzk3
-	 oSK8OGmsY/xGw==
-Subject: Re: [PATCH net-next v2 11/11] selftests: drv-net: tc_flower_police:
- Test policing with RSS contexts
-From: netdev-bot+sashiko@kernel.org
-To: mohsin.bashr@gmail.com
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 08 Dec 2026 20:34:50 +0000
-Message-ID: <179676209078.3148.9261946087657635658@kernel.org>
-In-Reply-To: <20261207053305.1619757-12-mohsin.bashr@gmail.com>
-References: <20261207053305.1619757-12-mohsin.bashr@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mV/58O4n
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c54f99933e8so29496966b.0
+        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 13:24:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796765090; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bgu6ks8jJ4YfHksqjvJiBw9tV6KYgEkADcbZ6eL9I9CO6HhaQWaTnGuhsF0yrb+1fe
+         Xc8w+pbh+vlD+dtDhnya3QBnD2ZNlsIcRxgETBV1rPCGyjVW+M9OiNyvcj9xsxNIXhp9
+         QYBC9zimKMR67q4Zknwo16PMw93pRK/LTV9T1yYZFs4WJ3negqYRZMXPcpTNTtc4XpBc
+         uiCRpco5cSn4it6266jLEgpHTnqr1zSrcFgNmXNMuZyLtthThSUMg5XAwoZ1YHHclf+O
+         kxF0bCeEfaELiKXORinWFdSwjII307MOxEVWNUcOuTifvFFjh48JyhYq7Y/MY4fzhEH0
+         yZLw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FvupitPVbsRbUV1/33jAurX1gO8DLtxMa5O1xxY/r/w=;
+        fh=wKoBlv2ksvWL+Q/px+90x+2QhY5da0KlTRgBL9kV7EU=;
+        b=gWZ0qlHhSs4D21ZfEDHBnB7BmB4iL196h9eAa1bpaPsktG2l3WrCh75QFcXlVEUesU
+         SvNw2DzXpifKw356EECQezJVwgNutTzsIq5E/YG4y4cTT7Al9nSVTnWuX4/uMZB6OMVt
+         uOi3s1kVSD4NAdgQTdDAnJ/e866LR+A4NdEiLiFyj1H3N4qvanMiJu5Biws3caq8XDhf
+         49xXFjAT7tP0XK/dmncKIfUExSUE0vKIg//Rel9rkmPUVqv+c5GB0VWJdjq0F8QRNXO8
+         fMvXkLlPPxwqF02LAymTa4jCXuYrh9fAiiVSVgoJ6uBzswQWSfORHnnZ8p/EDcMFeM/P
+         YUrw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796765090; x=1797369890; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FvupitPVbsRbUV1/33jAurX1gO8DLtxMa5O1xxY/r/w=;
+        b=mV/58O4npZvxv1CXqrqOT/Yuc2Px6nZfCjCxZIdbVvasfkK+s1FvKnoGJ0oMRkvA9p
+         /jdb9oklvcIf/yHoYQEhnldVpUbUnRDqnliaEZq0GpHuzZZM76rz7eT2IRt+JoPs+/ty
+         /DsJC0L280VijmwajRvN5nUm9ccE0pTOdTnG3VvhxpGP7YHWTfrkLPWo8I8Cz6LgPbnb
+         N3ol6CBZEAChMjJV8ahQVSRlZ/VcQqgRAC2wMZJiE6Mz2myWNviaUeJ6qu3R632jLTJW
+         Van/JNYJudemcMVfJ2qrQ9YkBCjE1qJEU7czrUGbeaNO82O1ycdjHS/ZTWKTrEJ/7mG2
+         yKdQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796765090; x=1797369890;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FvupitPVbsRbUV1/33jAurX1gO8DLtxMa5O1xxY/r/w=;
+        b=X3Q6W/vsosmMJuNpjmDI+vR3kJfW0qwK7UYMUUUwCIZSHKgywwn7rshJc6jrP09S50
+         PDS2JGMskrIx9iV3yaqt09lBzABYGnEA0pIUPtRiZ0njxAdeVTc3Cv64FFjwJswme0yD
+         m0aAppekemaUTDwjb0mWViylYz9L5ZDFT8wwmx195bzhN53n79lFr5mHKKYX3Km48QRg
+         QosUbEFil84nq4yEQ1K4lu3Q0AtiTDKZo0LY/YsXCKiu0I7ejqOnEZ4+R4BAmhfK728E
+         2LsgdnTJgt6NQPGTwa1EuwhysrFa6cfNcZhnbP9ppodTs9VGOEa5HcbmcrEO1Z9ZacnH
+         T3Yw==
+X-Forwarded-Encrypted: i=1; AL+hErGGspY4TUC9+DFuqUAXDhaYQ0fod8TEVkInGJQclo4xwMleYaEy4onsROIVoRRQSehs5NedUkC09JEiDfMeQwQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9yYJNGBOZbSYVNhKIbknbqoEAGK0mVf7g62lOjr9cdGcZx3NsH
+	DDngsSuUZoiu3hcFqsgiP9ANsIJapZPpXzLJ3mumChvVjtfWlmYYjb8HiqRsv2VA20N65/lMGsT
+	Dtvnmb41lw2yeCV5gMIkxkRYgOHXdb8u4Meb9R1wu
+X-Gm-Gg: AZFdTZfy+bppZgQTUxKoQpC/aMO3kRvzVOxQYvK58fPWMsqEgAP7dzJ4ING8C+MSdmy
+	wxxVQnYqCwESFTPnFGYmHsj/Ce9QckuVzaA/LEjzn9NYxfJyqPeyi6IqlRnu2IDA5X+FEb8JMG3
+	fSPy7u3qNoRBRAmuLavpvpoGWikpsO0HzGcUeM1LAzX6SpCuimdJhH/QdiJ+49qE5IfLt4Uo4O8
+	IMNHJF+n4VvX+bYTzissBwGhxj9OXQQ7Mim4AfRD+Mv1w4spij7z8Jhxv27pSuQ8KRSykChqwB0
+	xOzRi40e9S44omFoiILmuLeRMbkE+vi5qyjBwCUdz4EivP6f2gGWFW+kWBvqzvv0Pm4deb1L/XX
+	8ZUkCuTb9regHWPH+YsH35LiHundXnioZzwx6BjlwSXeNLNpCKWbQiR8v0AhPYQI3xUmOJQBbAg
+	Er2zvFBUCb6v3xbCLfc7mMv/zzTUwl2LBn6vnOUejt+6jmCIAy+gLk5GSoNP6LMQyFkcfZNXGhi
+	PdqtXBaAHyMQntqu7kthYre8oqVOnA267mjXlHwWXUcv3W7YiP/LfE=
+X-Received: by 2002:a17:906:f209:b0:c51:268c:a129 with SMTP id
+ a640c23a62f3a-c55961bc2c9mr50171666b.25.1796765089320; Tue, 08 Dec 2026
+ 13:24:49 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -63,209 +106,80 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261102230445.3993629-1-almasrymina@google.com> <20261102230445.3993629-2-almasrymina@google.com>
+In-Reply-To: <20261102230445.3993629-2-almasrymina@google.com>
+From: James Houghton <jthoughton@google.com>
+Date: Tue, 8 Dec 2026 16:24:11 -0500
+X-Gm-Features: Aa3M54p5E0hOfDb-HDMW5r35CiLfuLIF-ueHHfhRHXL6o7GTysS-0Nzt6DwWulA
+Message-ID: <CADrL8HV6QRTzGfQTC-CPU1z5690mcLSaV2Fz0Rhgbk0ODW9uyw@mail.gmail.com>
+Subject: Re: [PATCH v3 1/3] vfio/pci: pass FAULT_FLAG_WRITE to vmf_insert_pfn_pmd/pud()
+To: Mina Almasry <almasrymina@google.com>
+Cc: Peter Xu <peterx@redhat.com>, Alex Williamson <alex@shazbot.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	David Matlack <dmatlack@google.com>, Shuah Khan <shuah@kernel.org>, 
+	Kevin Tian <kevin.tian@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Raghavendra Rao Ananta <rananta@google.com>, Vipin Sharma <vipinsh@google.com>, Alex Mastro <amastro@fb.com>, 
+	stable@vger.kernel.org, Ankit Agrawal <ankita@nvidia.com>, 
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
-
-Low priority / nit picks for your consideration:
-
-- [Low] police_rss_ctx() in
-  tools/testing/selftests/drivers/net/hw/tc_flower_police.py never sends…
-- [Low] The police_rss_ctx() docstring says each flow 'stays on the
-  queues of its context', but the queue checks do not verify this.
-- [Low] selftests: drv-net: police_rss_ctx() queues defer() before
-  channels_set()
-
---
-
-selftests: drv-net: tc_flower_police: Test policing with RSS contexts
-
-This adds police_rss_ctx to tc_flower_police.py. It creates two RSS
-contexts, uses ntuple rules to steer a secondary address to each one,
-attaches a flower policer with a different rate to each flow, and checks
-the rate and the queue placement of each flow.
-
-> diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> index 77da58d6989c5..d58e194ac0e86 100755
-> --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> @@ -678,6 +678,70 @@ def police_with_ntuple(cfg, ntuple_first):
->      ksft_eq(idle, 0, f"Traffic on queues other than 0 and {queue}: {delta}")
+On Mon, Nov 2, 2026 at 6:05=E2=80=AFPM Mina Almasry <almasrymina@google.com=
+> wrote:
 >
+> vfio_pci_vmf_insert_pfn() is the only caller of vmf_insert_pfn_pmd() and
+> vmf_insert_pfn_pud() in the kernel that hardcodes write=3Dfalse instead o=
+f
+> passing vmf->flags & FAULT_FLAG_WRITE (unlike drm, panthor, and mshv).
 >
-> +def police_rss_ctx(cfg):
-> +    """
-> +    Check policing of flows steered to RSS contexts: each flow is limited
-> +    to its own rate and stays on the queues of its context.
-> +    """
+> On x86_64, normal MAP_SHARED | PROT_WRITE VFIO BAR mappings usually mask
+> this bug because vma->vm_page_prot already has _PAGE_RW set. However,
+> when vma->vm_page_prot starts read-only, insert_pmd() and insert_pud()
+> with write=3Dfalse install a read-only huge entry without calling
+> pmd_mkdirty()/maybe_pmd_mkwrite() (and similarly for PUD). Subsequent
+> write-protection faults enter wp_huge_pmd() or wp_huge_pud(), which call
+> vma->vm_ops->huge_fault() to upgrade the entry in place. Because
+> vfio_pci_vmf_insert_pfn() passes write=3Dfalse, insert_pmd() and
+> insert_pud() see !pmd_none(*pmd) with !write, do nothing, and return
+> VM_FAULT_NOPAGE, causing an unrecoverable infinite write page-fault loop
+> and host CPU soft lockup on the next userspace or KVM guest MMIO store.
+>
+> In practice, vma->vm_page_prot is read-only on a writable MAP_SHARED BAR
+> mapping in two situations:
+>
+> 1. Userspace soft-dirty tracking (CONFIG_MEM_SOFT_DIRTY) when a process
+>    such as CRIU (during pre-dump/checkpoint), a VMM live-migration loop,
+>    a memory profiler, or an unprivileged process holding a VFIO device
+>    fd writes "4" (CLEAR_REFS_SOFT_DIRTY) to /proc/<pid>/clear_refs. That
+>    clears VM_SOFTDIRTY on all VMAs (including VM_PFNMAP) and calls
+>    vma_set_page_prot(), stripping _PAGE_RW from vma->vm_page_prot for
+>    subsequent huge faults.
+>
+> 2. Architectures where shared writable mappings start read-only for
+>    software dirty tracking, such as arm64 without hardware DBM
+>    (CONFIG_ARM64_HW_AFDBM off or FEAT_HAFDBS absent), where _PAGE_SHARED
+>    sets PTE_RDONLY | PTE_WRITE and pgprot_noncached() preserves
+>    PTE_RDONLY on MT_DEVICE_nGnRnE mappings until pmd_mkdirty() clears
+>    it on a write fault.
+>
+> This bug was found by code inspection while auditing huge_fault handlers
+> and reproduced with a VFIO PCI selftest on a 2 MiB-aligned BAR mapping
+> after writing "4" to /proc/self/clear_refs.
+>
+> Pass vmf->flags & FAULT_FLAG_WRITE to vmf_insert_pfn_pmd() and
+> vmf_insert_pfn_pud() so write faults properly mark huge PFNMAP entries
+> dirty and writable.
+>
+> Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
+> Cc: stable@vger.kernel.org
+> Cc: Ankit Agrawal <ankita@nvidia.com>
+> Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+> Cc: David Matlack <dmatlack@google.com>
+> Signed-off-by: Mina Almasry <almasrymina@google.com>
 
-[ ... ]
+Hey Mina, looking forward to a respin of this series. :)
 
-> +    _check_baseline_rate(cfg)
-> +    for i, (rule, _, limit, _) in enumerate(flows):
-> +        _add_filter(cfg, rule, _police(limit), pref=10 + i)
-> +
-> +    for i, (_, dst, limit, queues) in enumerate(flows):
-> +        other = flows[1 - i][3]
-> +        before = _rx_queue_pkts(cfg)
-> +        got = _iperf3(cfg, dst, OFFERED_MBIT)
+Feel free to add:
 
-[Severity: Low]
-Should the two context flows run at the same time here?
-
-The loop measures flow 0 (50 Mbit/s policer, queues [2, 3]) and then
-flow 1 (100 Mbit/s policer, queues [4, 5]). The other context is idle
-during each run.
-
-The commit message describes containers that each have their own RSS
-context, and says the test checks that "the policers of two such
-containers limit their own traffic at their own rate". Those containers
-would normally carry traffic at the same time.
-
-police_independent() in the same file checks a similar "two rules, each
-at its own rate" property, and it loads both flows at once:
-
-    got1, got2 = _iperf3_flows(cfg, [dst1, dst2], OFFERED_MBIT // 2)
-
-Because the two rates differ, the sequential runs here would still catch
-a shared or swapped policer. They would not catch a driver that only
-misbehaves when both context policers carry load at the same time. Would
-using _iperf3_flows() for the two context destinations match the
-described scenario more closely?
-
-> +        after = _rx_queue_pkts(cfg)
-> +        delta = {q: after[q] - before.get(q, 0) for q in after}
-> +        expected = _expected_pkts(got)
-> +        _check_rate(got, limit, f"context {i}")
-> +        ksft_ge(sum(delta.get(q, 0) for q in queues), expected * 0.9,
-> +                f"Context {i} traffic not on queues {queues}: {delta}")
-> +        ksft_eq(sum(delta.get(q, 0) for q in other), 0,
-> +                f"Context {i} traffic on the other context: {delta}")
-
-[Severity: Low]
-Do these checks prove the docstring's claim that each flow "stays on the
-queues of its context"?
-
-They assert only two things: the flow's own context queues get at least
-90% of the expected packets, and the other context's queues get none.
-Nothing checks queues 0/1 or any queue at 6 and above.
-
-If the device already has more than 6 combined channels, the test keeps
-that count. Queues 6 and above then exist, and with the default
-indirection table set to [0, 1] they should see no traffic. Any part of
-the flow that lands there, or on queues 0/1, would not be flagged unless
-the own-context count falls more than 10% short.
-
-police_with_ntuple(), just above, uses a stricter check:
-
-    idle = sum(delta.values()) - delta.get(0, 0) - delta.get(queue, 0)
-    ksft_eq(idle, 0, f"Traffic on queues other than 0 and {queue}: {delta}")
-
-Could police_rss_ctx() use a similar check, so that traffic on any queue
-outside the flow's own context is treated as a failure?
-
-[ ... ]
-
-> @@ -678,6 +678,70 @@ def police_with_ntuple(cfg, ntuple_first):
->      ksft_eq(idle, 0, f"Traffic on queues other than 0 and {queue}: {delta}")
->  
->  
-> +def police_rss_ctx(cfg):
-> +    """
-> +    Check policing of flows steered to RSS contexts: each flow is limited
-> +    to its own rate and stays on the queues of its context.
-> +    """
-> +    _setup_clsact(cfg)
-> +    _require_ntuple(cfg)
-> +    _rx_queue_pkts(cfg)
-> +
-> +    ehdr = {"header": {"dev-index": cfg.ifindex}}
-> +    try:
-> +        channels = cfg.ethnl.channels_get(ehdr)
-> +    except NlError as ex:
-> +        raise KsftSkipEx("channel-get not supported by device") from ex
-> +    cnt = channels.get("combined-count", 0)
-> +    if cnt < 6:
-> +        if channels.get("combined-max", 0) < 6:
-> +            raise KsftSkipEx("Need 6 combined channels")
-> +        defer(wait_file, f"/sys/class/net/{cfg.ifname}/carrier",
-> +              lambda x: x.strip() == "1", deadline=30)
-> +        defer(cfg.ethnl.channels_set, ehdr | {"combined-count": cnt})
-> +        try:
-> +            cfg.ethnl.channels_set(ehdr | {"combined-count": 6})
-> +        except NlError as ex:
-> +            raise KsftSkipEx("Cannot set 6 combined channels") from ex
-> +        wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
-> +                  lambda x: x.strip() == "1", deadline=30)
-> +
-> +    # Steer all other traffic to the default queues 0 and 1
-> +    _set_rss_indir(cfg, ehdr, [0, 1])
-> +    flows = []
-> +    for i in range(2):
-> +        queues = [2 + 2 * i, 3 + 2 * i]
-> +        try:
-> +            ctx = cfg.ethnl.rss_create_act(ehdr | {"indir": queues})["context"]
-> +        except NlError as ex:
-> +            raise KsftSkipEx("RSS context not created") from ex
-> +        defer(cfg.ethnl.rss_delete_act, ehdr | {"context": ctx})
-> +
-> +        dst = _add_secondary_addr(cfg)
-> +        _add_ntuple(cfg, f"flow-type ip6 dst-ip {dst} context {ctx}")
-> +
-> +        rule = f"protocol ipv6 flower dst_ip {dst}"
-> +        limit = RATE_MBIT // 2 * (i + 1)
-> +        flows.append((rule, dst, limit, queues))
-> +
-> +    _check_baseline_rate(cfg)
-> +    for i, (rule, _, limit, _) in enumerate(flows):
-> +        _add_filter(cfg, rule, _police(limit), pref=10 + i)
-> +
-> +    for i, (_, dst, limit, queues) in enumerate(flows):
-> +        other = flows[1 - i][3]
-> +        before = _rx_queue_pkts(cfg)
-> +        got = _iperf3(cfg, dst, OFFERED_MBIT)
-> +        after = _rx_queue_pkts(cfg)
-> +        delta = {q: after[q] - before.get(q, 0) for q in after}
-> +        expected = _expected_pkts(got)
-> +        _check_rate(got, limit, f"context {i}")
-> +        ksft_ge(sum(delta.get(q, 0) for q in queues), expected * 0.9,
-> +                f"Context {i} traffic not on queues {queues}: {delta}")
-> +        ksft_eq(sum(delta.get(q, 0) for q in other), 0,
-> +                f"Context {i} traffic on the other context: {delta}")
-> +
-> +
->  def _link_down(cfg):
->      ctl_file_write("/proc/sys/net/ipv6/conf/all/keep_addr_on_down", 1)
->      ip(f"link set dev {cfg.ifname} down")
-
-[Severity: Low]
-Should these two defer() calls be registered only after the switch to 6
-combined channels has succeeded?
-
-Right now both cleanups are queued before cfg.ethnl.channels_set() is
-tried. If that call fails with NlError, police_rss_ctx() raises
-KsftSkipEx. The queued cleanup still runs from ksft_flush_defer().
-
-The deferred restore to cnt channels is not a guaranteed no-op in that
-case. ethnl_default_set_doit() calls set_validate(),
-netdev_reconfig_start() and ethnl_ops_begin() before it reaches the
-!mod early return in ethnl_set_channels(). Whatever made the first
-request fail can therefore make the restore fail too. The deferred
-wait_file() on the carrier file can also time out after 30 seconds if
-the link is down.
-
-Any exception from a deferred callback makes ksft_flush_defer() print
-a traceback and set KSFT_RESULT to False. ksft_run() then reports the
-case as "not ok" with a SKIP comment, and ksft_exit() returns 1. So a
-skip turns into a failure. Even when the restore works, it undoes a
-change that never happened.
-
-Other code in this file only calls defer() after the change has been
-applied. Examples are _set_rss_indir() and the rss_create_act() loop
-below, and toeplitz.py does the same. Could both defer() calls move
-below the successful channels_set()? Keeping wait_file() queued first
-would still make it run after the channel count is restored.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207053305.1619757-1-mohsin.bashr%40gmail.com
+Reviewed-by: James Houghton <jthoughton@google.com>
