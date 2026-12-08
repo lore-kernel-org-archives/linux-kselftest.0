@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796762086;
-	b=asQ8b9OTs4Ghk1owLsR+Df2hrfp6cwLuVoLILbOZnai1lNehZKsAKA49XZV67Np+JoZ8
-	 pES+46VYKz7I5T8PH8RkWcrSO79wE3JVjnE65V/acBu93XEzGzqXT6DH/tPOwJ0dXNpGd
-	 ZbAxaO+FtAmH6H5BNt0uIMM7+2NHFK8KJlLxdps/CXMv/PtCV7wsWqg9GAPnl7CbhX20v
-	 ZqHoMvEHqd6//dcHxfMDZuvT1+2dPosYSPop2SKgayVTPNIuUZyiPdOMUtjLK6non9IBL
-	 sJHgs9+kzEOtt0YYJKr+3q0orNpIVMM7BYXWT1w8cDKpPUyMhhhCSd/rvv/+eSf+CzQ==
+	t=1796762087;
+	b=uQudH/e8Wwk04Gzt+347kGSKtDuoQHBF4Y5lXQswnUrhlXc4jk77U1Z/hSMQ0nOjSzL4
+	 sahnOYWHElcGVnB/A35O3WrBkFNXr1rKmn5FsKTIBDVC2Ji53XeHuKHiE56wXOpQvaJ2n
+	 ZRqb8Pmfcysr9szwHTvHuKWRKK7YnSNVhLy9+hRStZGYL+UfVSRZd86XACN/OraUc/oo4
+	 O8IUMhAOYj5kJyMhjwfSelgkIHspMNo58289ldWGhsVugFAEJY+eUT0aWgT3bWtVSJttL
+	 v90VDf57HXeBh60rN+OVbivEUV/ghYESwVstmQT1Iv1Y9pgLkzILC5CZ3PCZ9rGO1Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762087;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=PS7XHok3a/0/skz5BkTGFmvo9HdeLqd2hkER9TiXoiQ=;
-	b=Tq5MDsUqCdv97EWSirCvrAXgdD1MbXO5+UONgpfncbtbYxzFHoXLCDAI8PIDflvqdswR
-	 T29Gjl0o0LHNGXGs71Vu988nCqck/eUqmMNffFmPzUEVjJVDXaaaVjOu4yn3dLvJ0g1Ye
-	 SLXMXH2ewEL40dlk+i3e7d9MHdBlv5Hb37SJ0g+0VqFNBEsS5we+sPhuqRDqX/Lxz+Psx
-	 Z0NCfv+6vDO6TbdO02/+3NYe7Y8axAIM9W6tWsV36NTLU57DZ/rKLZT+plHXtaKemCflb
-	 jWVCDzvAIydt7GB6ASzI4dbS57SaDxlGFxnl7AeLxH737q/mQFNRlYR8ZQTQHMddcDQ==
+	bh=JYChFZxcO+foRxiEjUDx+ioCwfFMX1XgtbF5m0jhfMY=;
+	b=pGsrGIgQ7UE+H/HOGKBYlYC6Ri+ufupzWtyokuTeK20dsBefA4c5jczRKN8J5r36gkQm
+	 dUwJVsTCLlg3NFrU/qoJFPNmdLPCi3mGHerR7lwq3Qu3FEJs01FxRe/nn/LeHqsvyJsjZ
+	 Jla2+qcqOBKo6FAlmY7GetzIyZFKj4kwV3nXLLW8Djj5YxJ3dGaIC4J7/UYngSINCf+el
+	 BJ09W7PQhYIuTx93g5j25f6s5vvpElyezNyLEEqt3sYJMzXvxyHCHC7n3l/BFZA8dRE73
+	 1pEWJp1FZXz8S7b2u3JMf6cyE5/JvOfhE9akAx/duCmDMVUt0ic0aBQMRsl9ZBuubkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHfC1nho;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZimGIQ/4";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2365D606A339;
-	Tue,  8 Dec 2026 20:34:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39B05606A691;
+	Tue,  8 Dec 2026 20:34:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHfC1nho
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6360B1F00A04;
-	Tue,  8 Dec 2026 20:34:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZimGIQ/4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 920AD1F00A17;
+	Tue,  8 Dec 2026 20:34:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796762086;
-	bh=PS7XHok3a/0/skz5BkTGFmvo9HdeLqd2hkER9TiXoiQ=;
+	s=k20260515; t=1796762087;
+	bh=JYChFZxcO+foRxiEjUDx+ioCwfFMX1XgtbF5m0jhfMY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gHfC1nhonMEUN4Ik+YBlwzI3W8hArx4wKf7z+KHNtPuTEuqfjQa9U6bZCwiMRSrwo
-	 dreQBWZLfEBYw4CLxuY0zH+w522pXYv1GuKQMKjxGfxSXGH/xEWSw1PWQ6MpzjcINj
-	 pfAOnTTsTwBzNz0VsOLvRS17HfQGQJcXYWe/Q198R0RwCLvLnTnnyulFldH5fuDj3Z
-	 b+Zbvz078ZO3saMQy1OECalO4T3R85cZi6SrgHzIW8oCgLsVpVLCpHy/qknEP0pKN6
-	 NH+gxMLKqCQiC0MF/s+ElAgqGySZb73T4fPiOH4bnYMYMM5fD+mDUxixMtsCLiwElC
-	 X3doDp9IrsINA==
-Subject: Re: [PATCH net-next v2 03/11] selftests: drv-net: tc_flower_police:
- Test that rules do not leak
+	b=ZimGIQ/46auQ+6gqzIqc9ThclU086/pntXT2g7SN3kZwuatINlJaYA6tqMurig+MI
+	 Qnr+WdViwe0osLpY6sLjf4GC46FkbpDeZ64I7fSwIqvVFyJ+6vtUZe+gxAXJETnyHs
+	 WtseBdtcQxiaooMETWNI10wXTt0GU3wffzXSlSqwa9g+gGxZqEbK1FI0bUsjNy4N9P
+	 d8plpbDRCtWtHGRFEBkjKUOGwaVyzENIt0dhMf1A7Mk5GpIDWw/gYUyE+rN/Gyyhj/
+	 jeTJDJUhgdKZ5JdkaoRvrEccaTpuS26iQZvmQjFg2PHoql4p0wfY0vE9lJlb/hEUio
+	 BgqX3qg+3SJ4Q==
+Subject: Re: [PATCH net-next v2 04/11] selftests: drv-net: tc_flower_police:
+ Test the policed rate and its scope
 From: netdev-bot+sashiko@kernel.org
 To: mohsin.bashr@gmail.com
 Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 08 Dec 2026 20:34:44 +0000
-Message-ID: <179676208488.3148.9980920961744635436@kernel.org>
-In-Reply-To: <20261207053305.1619757-4-mohsin.bashr@gmail.com>
-References: <20261207053305.1619757-4-mohsin.bashr@gmail.com>
-X-sashiko-severity: Medium
+Date: Tue, 08 Dec 2026 20:34:46 +0000
+Message-ID: <179676208617.3148.9779387726913904323@kernel.org>
+In-Reply-To: <20261207053305.1619757-5-mohsin.bashr@gmail.com>
+References: <20261207053305.1619757-5-mohsin.bashr@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -64,197 +64,110 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] _scale_fill() runs `tc [-force] -batch <file>` through cmd()
-  without a timeout argument.
-- [Medium] selftests: drv-net: police_no_leak() refill with force=True
-  masks leaks
-- [Low] The commit message says the test targets two driver bugs: a
-  missing release on rule removal, and a missing release on a failed…
+- [Low] In tools/testing/selftests/drivers/net/hw/tc_flower_police.py,
+  _iperf3() gets the iperf3 port from rand_port().
+- [Low] In tools/testing/selftests/drivers/net/hw/tc_flower_police.py,
+  the finally block of _iperf3() calls server.process(terminate=not…
 
 --
 
-selftests: drv-net: tc_flower_police: Test that rules do not leak
+selftests: drv-net: tc_flower_police: Test the policed rate and its scope
 
-This adds a police_no_leak test to tc_flower_police.py. The test fills the
-device with skip_sw flower rules that carry a police action until the
-device refuses one. It then flushes the rules and checks that the device
-accepts the same number again.
+This patch adds three tests. link_baseline measures the unpoliced UDP
+rate. police_rate checks that UDP sent at twice the police rate arrives
+at the police rate. police_isolation checks that traffic to another
+address of the device is not limited.
 
 > diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> index a87db0324b710..1a283e8d00870 100755
+> index 1a283e8d00870..fa88014399dd8 100755
 > --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 > +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 
 [ ... ]
 
-> +def _scale_fill(cfg, count, force=False):
-> +    with tempfile.NamedTemporaryFile("w") as tmp:
-> +        for i in range(count):
-> +            tmp.write(f"filter add dev {cfg.ifname} ingress pref 100 "
-> +                      f"handle {i + 1} {_ctrl_rule(cfg, i)} skip_sw "
-> +                      f"{_police(100)}\n")
-> +        tmp.flush()
-> +        res = cmd(f"tc {'-force ' if force else ''}-batch {tmp.name}",
-> +                  fail=False)
-
-[Severity: Medium]
-
-Can this tc -batch run take longer than the default cmd() timeout?
-
-No timeout is passed here, so cmd() uses the default from
-tools/testing/selftests/net/lib/py/utils.py:
-
-    background=False, host=None, timeout=20, ksft_ready=None,
-
-The batch has up to 1025 skip_sw flower filters with a police action, and
-each one needs a synchronous driver offload. A device that takes more than
-about 19.5 ms per offload would run past 20 seconds.
-
-When that happens, cmd._process_terminate() does:
-
-    stdout, stderr = self.proc.communicate(timeout=timeout)
-
-This raises subprocess.TimeoutExpired, but it does not kill the tc child.
-The test then fails with a traceback, and tc -batch keeps adding rules in
-the background while the deferred tc filter del and clsact qdisc cleanup
-run.
-
-Later in the series, police_no_leak is followed by other tests such as
-link_baseline and police_rate. Could a leftover tc -force -batch add
-filters into the clsact qdisc that the next test sets up?
-
-The bulk flush and the deferred cleanup in police_no_leak() also use the
-default timeout, and they remove up to 1024 offloaded filters:
-
-    cmd(f"tc filter del dev {cfg.ifname} ingress")
-    defer(cmd, f"tc filter del dev {cfg.ifname} ingress", fail=False)
-
-Would a timeout scaled to the rule count work here? Other drv-net tests
-already pass a larger timeout for long-running commands. This code is
-still the same at the end of the series.
-
-> +    if res.ret and "Command failed" not in res.stderr:
-> +        raise KsftFailEx(f"tc -batch failed: {res.stderr.strip()}")
-> +    return _count_filters(cfg)
-
-[ ... ]
-
-> +def police_no_leak(cfg):
-> +    """
-> +    Fill the device with police rules, flush them, and check that it then
-> +    takes exactly as many rules again.
-> +    """
-> +    _setup_clsact(cfg)
-> +
-> +    limit = 1025
-> +    # Each rule uses its own address, starting with the second one
-> +    if _local_prefix(cfg).num_addresses <= limit:
-> +        raise KsftSkipEx(f"LOCAL_PREFIX_V6 too small, need {limit + 1} "
-> +                         "addresses")
-> +    defer(cmd, f"tc filter del dev {cfg.ifname} ingress", fail=False)
-> +    if not _wait_police_freed():
-> +        raise KsftSkipEx("Police actions present before the test")
-> +    full = _scale_fill(cfg, limit)
+> +def _iperf3(cfg, dst_addr, bw_mbit):
+> +    runner = Iperf3Runner(cfg, port=rand_port(), server_ip=dst_addr)
 
 [Severity: Low]
+Is the port from rand_port() guaranteed to be free for UDP here?
 
-Does this test cover the failed install case that the commit message
-describes?
+rand_port() defaults to stype=socket.SOCK_STREAM. That means
+rand_ports() only binds an AF_INET6 TCP socket to check the port:
 
-The commit message says:
+tools/testing/selftests/net/lib/py/utils.py:
+def rand_port(stype=socket.SOCK_STREAM):
+    return rand_ports(1, stype)[0]
 
-  Drivers often reserve a policer or a classifier entry before they know
-  whether a rule can be installed. Missing the release on rule removal or on
-  a failed install leaks the entry, and the device eventually rejects valid
-  rules.
+Every _iperf3() call passes udp_mbit, so Iperf3Runner adds "-u -b ...M".
+The server uses TCP on this port for the control connection. It also
+binds a UDP socket on the same port number for the data stream.
 
-This first fill runs without -force, so tc -batch stops at the first error.
-The only failed install is therefore rule full+1, and it fails because the
-limiting resource has run out. That means the driver cannot have reserved
-and then leaked a unit of the limiting resource.
+If an unrelated local UDP socket already holds that port, the server's
+UDP bind fails with EADDRINUSE. The test then reports
+KsftFailEx("iperf3 failed: ...") or "iperf3 server: <error>" from
+_rx_ivals(), and that failure has nothing to do with the policer. This
+affects link_baseline, police_rate and police_isolation.
 
-Suppose the driver reserved a unit of some other resource and did not
-release it when the install failed on the bottleneck. That resource held
-at least full+1 units at that point. After the flush it still has at least
-full units free, so the refill takes full rules again and this check
-passes:
+Other UDP users of this helper in the same directory pass
+socket.SOCK_DGRAM (rss_flow_label.py, rss_input_xfrm.py, toeplitz.py,
+uso.py, xsk.py). Here, though, iperf3 needs the port free for both TCP
+and UDP, so switching to SOCK_DGRAM alone would not be enough.
 
-    ksft_eq(refill, full, "Rules taken after the flush")
+The later commit "selftests: drv-net: tc_flower_police: Test multiple
+policers" adds _iperf3_flows(). It calls rand_ports(len(dsts)) with the
+same TCP-only default, and _iperf3() is unchanged at the end of the
+series.
 
-The refill's own failure at rule full+1 happens after the last measurement,
-so it is never observed either.
+> +    server = runner.start_server(json=True)
+> +    done = False
+> +    try:
+> +        runner.start_client(duration=MEASURE_SEC, omit=1,
+> +                            udp_mbit=_payload_mbit(bw_mbit),
+> +                            length=UDP_PAYLOAD)
+> +        done = True
+> +    except CmdExitFailure as ex:
+> +        out = f"{ex.cmd.stderr} {ex.cmd.stdout}"
+> +        raise KsftFailEx(f"iperf3 failed: {out}") from ex
+> +    finally:
+> +        server.process(terminate=not done, fail=False, timeout=5)
 
-The caveat "it only catches a leak in the bottleneck resource" does not
-say that failed install leaks are never exercised. Could the commit message
-say this, or could the test take a measurement after a failed install?
+[Severity: Low]
+What happens to the iperf3 server if it has not exited within 5 seconds
+of the client succeeding?
 
-This code is still the same at the end of the series.
+When start_client() succeeds, done is True, so terminate=False.
+_process_terminate() then skips terminate() and goes straight to
+communicate():
 
-> +    if not full:
-> +        raise KsftSkipEx("Rule not offloaded")
-> +    if full == limit:
-> +        raise KsftSkipEx(f"Device accepted all {limit} rules, cannot fill it")
-> +    ksft_pr(f"Device full after {full} rules")
-> +
-> +    cmd(f"tc filter del dev {cfg.ifname} ingress")
-> +    left = _count_filters(cfg)
-> +    if left:
-> +        raise KsftFailEx(f"{left} rules left after the flush")
-> +    if not _wait_police_freed():
-> +        raise KsftFailEx("Police actions still present after 5 s")
-> +    refill = _scale_fill(cfg, full + 1, force=True)
-> +    ksft_eq(refill, full, "Rules taken after the flush")
+tools/testing/selftests/net/lib/py/utils.py:_process_terminate() {
+        if terminate:
+            self.proc.terminate()
+        stdout, stderr = self.proc.communicate(timeout=timeout)
+        ...
+}
 
-[Severity: Medium]
-Does -force on the refill hide some of the leaks this test is meant to
-catch?
+On timeout, communicate() raises subprocess.TimeoutExpired without
+killing the child. The pipes are left open and returncode is not set.
 
-The refill batch holds full + 1 rules, so -force only changes the
-outcome when one of the first full rules fails. If rules 0 .. full - 1
-all go in, tc -batch reaches the last rule in either mode, and refill
-comes out as full or full + 1 whether or not the flag is set.
+Nothing in _iperf3() catches this exception or falls back to a terminate
+or kill. The "iperf3 -s -1 ... -J" server would stay running after the
+test, and the deferred "ip -6 addr del" would remove the address it is
+bound to. The test would show a TimeoutExpired traceback instead of a
+clear failure.
 
-When an earlier rule fails, -force lets tc carry on. The extra rule at
-index full can then take the bottleneck slot that the failed rule left
-free.
+The later commit "selftests: drv-net: tc_flower_police: Test multiple
+policers" uses a different pattern in _iperf3_flows(). Its finally block
+calls proc.process(terminate=True, ...) for any proc whose ret is still
+None. Should _iperf3() do the same? It is still unchanged at the end of
+the series.
 
-Take a driver that uses the action index as the policer slot, where
-classifier entries are the bottleneck. Assume the flush leaked the
-policer behind action index 1:
-
-- On the refill, rule 0 is rejected, and fl_change() drops the new
-  filter through __fl_put().
-- __fl_put() only releases the police action later, from
-  fl_destroy_filter_work().
-- The remaining rules therefore get action indices 2 .. full + 1, so
-  rules 1 .. full install full filters.
-- _count_filters() returns full and the ksft_eq() check passes.
-
-The same happens if the driver leaks the match entry for rule 0's
-destination address while policers are the bottleneck. Rule 0 fails on
-the stale key, and the extra rule fills the gap with an address the
-first fill never used.
-
-Without -force the batch stops at the first error. refill then comes
-out below full and the leak is reported. A device that still accepts
-rule full + 1 is caught either way.
-
-Is -force needed here, for example to ride over transient failures on
-some device? If not, could the refill run without it? Or could the test
-check that the accepted rules are exactly handles 1 .. full?
-
-This code is still the same at the end of the series.
+> +    return _rx_mbit(server.stdout)
 
 [ ... ]
 
