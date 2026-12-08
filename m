@@ -1,74 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758079;
-	b=h+1Nzrg7KeGsx6/1+P4zElYW8Gaq1uqA0I8wT9hYfr7/HoXOJ+5U8Fo3jZ8ObRYbNIHC
-	 4jPzJOTbv5Qbdgd63n6rvq+yhhLFShQzqUxDYd2UJjmi9sun19+o+RXJ8ZsINLW/AD3Ix
-	 QxgxyKqIfWh29Jop8ZOPHGzGEjKi7Sr5JLLLlAhxDtQ9LbQo8HRQlCLF78k91VyBcT87x
-	 mOM5f/7FHsQoByvFE36BVCVlWU9Y25SEAzFct/hVOU/jPKvEb+bChJfVnPDHngRhSvfsq
-	 LJ6JPSqAGaXGUDvn0K4dFqAcPE9VcUZctsdV2YwF6pO5enyKptHtsFgN7boFpynEScg==
+	t=1796758127;
+	b=aMIVqVNcszKWsPcH04AUq3vPnm2/ltbjP7lSIrEs3oBWNCjpeBbGE2jRAmFtCivtsMh2
+	 qpB/ImtxpA/6VI6aDWy+hqrLEBjpDkWOsQte2y5g+/DK6sXgGxPNhT+qbxdJOxAkX7JCS
+	 ztGxUsn7IYKO8947XrdEIdhMMEthC+WXzwJjMhZDV/8jTJvMHr5xrwSM9WlYeDhT4YIsu
+	 KrwZaNoQ4zl2/iAI+FCMaIiMCw1M/j8OvOwwwdfY2b6C3+QYYTxroI5wZMH5tZ3NMRuN1
+	 pu2HqWgQilkXyD5SDuKH9T+hIq6Pj7kgSTv5Y48vlvL2J5MGsCXzQqeCPfzbbUbVQyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758127;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=+XWawrtxRxwgv05+LXBjtmkwgftHOKjWTA7+2fww0Mo=;
-	b=GXQMSDInex0qJPolBEpHX3xndYAtxUzhKoTspjR5Q3GE/LVdevzrFKole4CDNIaQbIef
-	 Pz6E4MjCMnzC7gMPdNT6lrKb5MkGqXRAayjERb6VOXef4ODtPchI16sDdFShQj4NrWn0h
-	 HhzxS1ORBd2Nx6pZQ4a4h0if/PO16oO/ghx2tbJ2hsbGapyD0OK+ApklI/44DBJ/l1tfk
-	 rdk6stGAfNKE6SMn3I+DYo4u+oy75P4iN4D9ii3yQ87lJj9u4JcKU0zLfHbtbvS4aaF4Z
-	 CFWILb6oak6pjdcM37TOdCtnLiJobK0GYA9rYkl0BUJoTmsSkhS1G1695IbcbncqaYw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PGXEvIO/4ob00Uh4sd2Prf6ElR2oy2uU6INTZ8V9CTM=;
+	b=Pxy+xSEdf8wCiQ+At7tkqowzmo5xXTtw4Q2G7QEbuJ4Qa4wgV/0dMmzlwRkg3WUJRBWx
+	 B+TEx+SMQpFsG/uFn9gko3tTBg26vWS3tnQQ1becYMW5bx9kip34TN8TRZRxSI14UIwGN
+	 SJ7JgxPCXxhBLSKPAD98JmSrOCuxlyI4S3lmnJHmlFMUkJvx5px864t38Qe+sOJOOiaXn
+	 Hn0KSDiqbgkGk81TZ77BFyUe+5GajqMMQIn7ObHQxRSpSoJ/QgQ1HEKtqG+YrcSWMbNuZ
+	 8M6vdsK9loPthAc1RHL+LVY+bpXXaXme/wQ2cGQQ50BfCaXZMydlNcDwM7B+kOWUd8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="k1G+d1/M";
-	arc=none smtp.remote-ip=209.85.160.198
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	dmarc=none header.from=dama.to;
+	spf=none smtp.mailfrom=dama.to;
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LihWs0yB;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A351E606A31D
-	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 19:27:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A351E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1238A606A31D
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 19:28:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1238A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k1G+d1/M
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55e6eed6e76so2927341cf.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 11:27:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LihWs0yB
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f11330e550so1481505ad.0
+        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 11:28:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796758078; x=1797362878; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+XWawrtxRxwgv05+LXBjtmkwgftHOKjWTA7+2fww0Mo=;
-        b=k1G+d1/MkBAKiNdQRECVeJxZX571DUZmRTGCMAF3LA4QU70VQ+Ptln6iaEBk3i5UyM
-         MhA1apF/dJF/HtNTwwP9YCkDn5/c/bhmMVyYNuHobALZFILyTI3Rc/DMazf+j+liAjel
-         HJ30ZPeKRFbmJXzN0jRz1gvGOu4vmolaHn1oXYntgmNvNjdOzHdQPuRudEYG7lXT8dXw
-         SYZDjqUk4MW+2ZEGUlIvtwS/L0fI9HYBtYR9n9bWQtDQ6JvRL2N9a2Oj4HJ79b3qg7nE
-         aGO/yQEN4lGgdC5LMt9f9ryKs8NWMt4L/YOf/KRmpwJS6C8XrF0HqmrOrs23mTH6xeAm
-         VpWA==
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796758125; x=1797362925; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PGXEvIO/4ob00Uh4sd2Prf6ElR2oy2uU6INTZ8V9CTM=;
+        b=LihWs0yBUP7/yOooK8IUjZrFYmWuJ0f5SGd3xAY7k4cZVBEZCSdbNt2FnFKFxKe42B
+         Qrc6N9X5ElyVCAdeQPwH3gBHS1PVtvvbH06AR5Wvh4TyZVIG2M5dRNWmM0WuxpNrmG5g
+         DBEZanvummjZ5Its0jpzOI+Iwi7V/6/LkkuvqLX07MP/DBb/NlkAN8LOjamrhp14BHc6
+         UyiWlh5GWz+Mp5BqEsrqL2FSMBmHppgKj/h/DQizmK5vyJyZldEUA92M6eq4WoGSErMd
+         a1Mw3gfYlwlccs3zEmdaxICjpWRw6OQgFBo5CHVt7DQ+bvgfCxnYypNdavYxf/R7JR1i
+         AOEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796758078; x=1797362878;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796758125; x=1797362925;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+XWawrtxRxwgv05+LXBjtmkwgftHOKjWTA7+2fww0Mo=;
-        b=ospy2y3xf5CStmvH8CX8Ux234sXISA0HziGaHlQb/RaUpyP0ejckhJcuwM/NUUCwr8
-         dxW89ErmCDaRXjrEyt+eix7CXNPTuwts2WmTo7yoZnlGSbTsCGQ1CTvRnJ3WZAHe6ms8
-         Z/tehjBXfzz258fXc5mpwW270TsX4ysjxFQVwDwGhrjW+kpD6dcnXF2GbDxKID/hI/Mt
-         Pu6RgVck8YQG+ToguW2NNxNyOWfGe3KWmXIiOxuuVzJUBf4FOPwhBsXPoPhXGE9558Xr
-         Gn5eQ5WwAnXXfZRkWqgE635HqXbp/ZN/nThhc4FtmRVO+NUTHUyF32wb7EGuq3MCWUeb
-         xBgA==
-X-Forwarded-Encrypted: i=1; AL+hErHWqIlO7HmWZ/1vmEfT25eG0L5ahNyPcSIHqHCvm2S7TFLfPv7QuBbApTJrZAgznIi3X8ZfFiPt6H/KVF1XStc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8t5fEScTmllbW5vsymQA8zeH19+oVNUIjCIGOZs0bgDy4ayBOS
-	+DPg/lpDBE2HKlV2GKCAxBaNlulE9SqGGsTZSBI3V9kSR4QC9k4k8aIvDdCGU6kyPBrDdd4H8OJ
-	Gj+oGx4jHzw==
-X-Received: from qtbl1-n1.prod.google.com ([2002:a05:622b:81:10b0:53c:eb57:5678])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:114f:b0:535:a5f7:d588
- with SMTP id d75a77b69052e-55e7da918eemr735601cf.66.1796758077446; Tue, 08
- Dec 2026 11:27:57 -0800 (PST)
-Date: Tue, 08 Dec 2026 14:27:56 -0500
-In-Reply-To: <20261208151932.2667279-1-tmenninger@everpuredata.com>
+        bh=PGXEvIO/4ob00Uh4sd2Prf6ElR2oy2uU6INTZ8V9CTM=;
+        b=N83XvHfHDIMGb5CFnAuKevmZEXdpyW7x0gzJ7rzAQL8B73/Ztlha/a4AQgC17LJFtt
+         XXF7t8qVFQAe3yGXUsAAKLVQPa4DLj44lwtjBn7T3NmdmM5ArVpIWMiZ19HzcxnTjXdr
+         KnhQ6kcxCS3ZItCMd69PDDxIee7F6CwjBJXoQ8rjfDF/bCQwLLEqnG34iLjJ9ZRO3HIS
+         vG8sw316+6VCKYmg00GrZGjFLaW4xgtibM32R+xI76Ql8m7FYTyqrOTYgSISs6VXpSs9
+         EsP4Kx/GEhNS+yqEP1SBlb9+QJBDprriRl+RoOANLS5ieBRhrgKRexPB3frXQEUHFrVL
+         UIZA==
+X-Forwarded-Encrypted: i=1; AL+hErEaA4CCWUVwvnGzstvqDGHY6Lr/K8qGKyz+Q86aURqWCt4re6635kraASiIIE0yJHQiy6It8H8y7pzgGJeZo8A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFf/5tU8xsr/KWieBkGtYybQeR62eejFinLJZ0i11mo4VpmRq/Z
+	zdHOOjARa1wmdFME52r3wMahpAxzlt3qUWrlQOAV2em/8FexiyhGs1zOO6KLLEo4W0s=
+X-Gm-Gg: AZFdTZfEiBZKwpxihzcwUVM3/wN6Acbmoi+TJAPh06as0jHraDnjEn+zfE9cPVPH8/d
+	UxBukr63cdMq9nou82EYR1mQSPYfZ9PpiTUfXcbla1U8ycw864OPmbuNRaY9cpmYGdJVCjuQpYQ
+	X7eOkgKOCCGatVtf0QagXk+mINLCmhSq41WZwX3s+sYJQFhdMCimfn9h0qCARdZp963PP/leC+U
+	DsgGEF2OlKaLcMVsGaIYcdQRcOqbYyIz5ig1jlgrGE//TFxskSxyFwtEDe0WjFXAMGKnJ7blS6Z
+	C9Ufik5VUGA1dJq1igHyqn0OFqNF7HVeldZzbHQH3YzmNZtTwXBG/4IbI/+l+Y9lRrPEyBDSpSt
+	Wcl459Z/lszG4tR+Vwx9yJ1UopL0ZeNrxDFa0K3ENFpOMh53WzcwjkDiyrpQ4hnQ2R2fnnwT9O+
+	ldTqNSIDE76R8G9oE3bwIXs9t1cZv3i9/9fTy9vf8KUPFUSp0z0/rkcLy54WzESwDYDgX0UnvMf
+	ihAz1yqzZOg3WK5KR3GigxQ6USDL+Uz3kGxEVmEvR8afNDRhuHMue6zysLGPj5lZoZYQoNCUnmj
+	e5qLtn6KgqDFRF+++EKpHjfeivT0eSFlkr01JxIc465qI/Nc89CnSl0ozagANsk=
+X-Received: by 2002:a17:903:4687:b0:2f0:458a:5de6 with SMTP id d9443c01a7336-2f42c55f503mr1994675ad.48.1796758125392;
+        Tue, 08 Dec 2026 11:28:45 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff:6::])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b5c31sm1026645ad.16.2026.12.08.11.28.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 11:28:44 -0800 (PST)
+From: Joe Damato <joe@dama.to>
+To: netdev@vger.kernel.org
+Cc: Breno Leitao <leitao@debian.org>,
+	Matthieu Baerts <matttbe@kernel.org>,
+	Joe Damato <joe@dama.to>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	Paolo Abeni <pabeni@redhat.com>,
+	Shuah Khan <shuah@kernel.org>
+Subject: [PATCH net-next 0/2] selftests: drv-net: netpoll_basic: check the device after netpoll
+Date: Tue,  8 Dec 2026 11:28:36 -0800
+Message-ID: <20261208192840.2808568-1-joe@dama.to>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -77,30 +101,41 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208144734.GA1087364@shredder> <20261208151932.2667279-1-tmenninger@everpuredata.com>
-Message-ID: <willemb.22d3f02dc0ed1@google.com>
-Subject: Re: [PATCH v2 1/3] ipv6: Use the selected nexthop for source address selection
-From: Willem de Bruijn <willemb@google.com>
-To: Tim Menninger <tmenninger@everpuredata.com>, idosch@nvidia.com
-Cc: leon@kernel.org, jgg@ziepe.ca, bharat@chelsio.com, dsahern@kernel.org, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	horms@kernel.org, shuah@kernel.org, slingappa@everpuredata.com, 
-	rpatil@everpuredata.com, linux-rdma@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Tim Menninger wrote:
-> Hi Ido,
-> 
-> > I have a patchset that solves related problems with nexthop objects and
-> > it can solve this problem as a follow-up. My preference would be for you
-> > to send the RDMA patch to the RDMA tree - unless the RDMA maintainers
-> > prefer to wait - while I solve these problems in net-next (these aren't
-> > regressions, always broken).
-> 
-> That sounds good. I'll drop this patch and the selftest, and send v3
-> with only the RDMA patch, pointing at this message for the IPv6 part.
-> The selftest in 2/3 is yours to take if it's useful for the follow-up.
+Extend netpoll_basic.py to check that the device still receives traffic and
+does not have a TX queue time out.
 
-And please clearly include the target tree on that series
+The current test drives the netpoll poll path, but only checks that
+netpoll_poll_dev was called.
+
+After a recent discussion about a netpoll issue related to a series of bnxt
+patches [1][2], I thought it might be a good idea to try to extend the netpoll
+test a bit.
+
+The issue addressed in bnxt seems quite hard to trigger, but I imagine there
+might be other drivers that mask the IRQ when budget=0 and then never re-arm
+it and extending this test should help detect these cases.
+
+Tested on a Broadcom BCM57504 (FW 238.1.138.6) and the test passes.
+
+Thanks,
+Joe
+
+[1] https://lore.kernel.org/netdev/20261207223627.1713589-1-joe@dama.to/
+[2] https://lore.kernel.org/netdev/CACKFLi=kCau+yvw9aSoEwyCYbbDG9bgCKSWRnJPSEAujg-ZxHA@mail.gmail.com/
+
+Joe Damato (2):
+  selftests: drv-net: netpoll_basic: report the number of polls
+  selftests: drv-net: netpoll_basic: check traffic still flows after
+    netpoll
+
+ .../selftests/drivers/net/netpoll_basic.py    | 41 ++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 1 deletion(-)
+
+
+base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
+-- 
+2.53.1-Meta
+
