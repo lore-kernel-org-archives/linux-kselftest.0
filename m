@@ -1,56 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697389;
-	b=YLJkpp5N3K0ZkeyNhzp7PA2JJ7fWzc98lKpO/YJHXwfyJ6nzOId0XasTvG/3AjYhg5RC
-	 Ig4LBjwtt6E5jITZw+BczIV1BnqYz7UG5IZnN2JXjzL7K+/C9ynZZWryR1JHSkak+p3iC
-	 gJ1ZxmyPexGG40Lk29jrBJM2halN9N25LFytY2WZCnw7lXD2oOsjiwPadojjgkbtNRqNL
-	 wz7sSHOOtjxDpUzXK2KdQYfTUKCI9ykkZ7HRCF5/LtcQimvrqNdGuxdd3jGlF8ogR0+Wb
-	 8+Mpoi+KxrnqulYJasZrjw9qFtwFK1Jhivv2B51Zc2LcVYUsq5kpAVnF9yvUsEvwl+Q==
+	t=1796697985;
+	b=oDJq0wzgzwjTMplcwpXplk56qD+UdvcfHDLNNWPAwK33SOfhrrVDU1ZVP6ChTN+ioRI9
+	 arfOEMV6SjxGLAyhoLw2ksN1R17lRAMHX/YspbQ06LYH0Xuw9WyyAZHFz9D8yqr109Qr4
+	 LVsTNX6wqeiLBB2Gcin76RqLqDvgyGgc4Yf3o0e5jH414gHZXYQrXXkD3iBJEJMXTdAWw
+	 zaPnWuSCuy2K7vhJbkzDKFWtwMO4II+6EDnITqgCs3hijOKLkml2kK6FDuLLGCGCbet8V
+	 JG1KAW9boghIMsoNSESV0iPAoEtPPsT4dyZA9i6bCThkGvtusl4zlnn+8pMPYF130ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697985;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=af+PYif8rCzLP75t8dmgfPNe6Q/UzNQms2lXbxie7Nw=;
-	b=yyEoiXr/inFj8QgLX6ddQ7ELEksk4SzbyQXeHXWv3QJ535haTuBfmNaiWfOZFo8wUokT
-	 pBckEc1j85HOYRUpSrPmwQvBf3/vlZVhOLOqqAwggR83vx3qHnZD34rFPPkCxwac8wSlE
-	 EvZOEJENfhmfNQfKB72A5oM+r4a/2wQWOw9JgQnTkszAT4/k8Sp/u6HnJ7HmGr0YYn9m4
-	 V+EdLXE2HEbP/SehFkFuRIdI4RTwDaZOE47hl+gh4HtIC63mBNTETZEJDtGQI3hNeil+e
-	 L6sAqEK8IfqGI7swadkfspSLZfBHmhcwRFIakh7xXOcUw/i272aSjiFBPsxEX2hjwrA==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=x72Dahqc+ysFhPTJz3CW3Q184zRjh6GzuJDV/W2J1jI=;
+	b=tBTfKRiJrSjcmpJJt21Ssuc/UUsMdR6u5vs8IUFHqr5AhKCjFwaNNusDUDJ/OTyuW74X
+	 A0DhkbAW97uzno7hT7UwuSaUiX2eCu/Ksw3lF0chrWag2n+F/+vD/C8HZNTJ7tAIn3br1
+	 Ff5FhcrdAe4vsy5T0/Qdva/vXoL7nT3HXK4rmvjF1o5FwDOhZAl0aoLAbHpzN0ZRPzcK8
+	 oyQTBNNDXPmBRA8TxRwjLl2TSX/6ZrhIljVlsJ00r6kEsromEsUq1Hyd71JmQMdj+jVAt
+	 i3LTyPgbIBwfPlmCQOS6rMgBWPMyOOtY9PHDQQTi42vrXl3TQ9I50cteylui2JlfOug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jDQfvErg;
-	arc=none smtp.remote-ip=95.215.58.199
-Received: from mta1.migadu.com (out-199.mta1.migadu.com [95.215.58.199])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w5EQeDyF;
+	arc=none smtp.remote-ip=95.215.58.21
+Received: from mta1.migadu.com (out-21.mta1.migadu.com [95.215.58.21])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 614CD606A32F
-	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 02:36:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 614CD606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70C84606A32D
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 02:46:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70C84606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jDQfvErg
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w5EQeDyF
 X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=FjHdwhlnKaEZnYMau2h7Xy65/v3580ZEGNJGpfwAwXY=;
+DKIM-Signature: a=rsa-sha256; bh=LreibbROvPHcH4NQv8j7lQkRTI5qvOfeqwO1nhTViAg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796697386; v=1; x=1797302186;
- b=jDQfvErg+RqFgUcNt07XyNPG5TNhXwA1rEl86a36ILGWtZXD38AAWixKOeVw5psg4r6+nMaf
- lp1f1r0Mck/aMtjN4leL6wQMPrCK4zIzN62v+rHKPAEXL9uVEkrl04ZLATutjI0vmfs2Y8w8JfK
- s6CFVH6EP0+sZpM5ZElI5S8c=
+ t=1796697982; v=1; x=1797302782;
+ b=w5EQeDyFBpzZiJiSX+Jzow48cQ2oha6dNxjdeFGsAW0tM7+sD+6/I8UC7Z0RteA1aiJk5n+9
+ d7PCh96o9IHtpBZDDJ7kI7LfsZN0upCtBTsoE5OQ74083p9SuEYXvBOLa8On/hdhSTxNPIsVA7h
+ PLifAFybmWiiSQ3OIVLajZZ4=
 X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 62396d4743527cb4;
-	Tue, 08 Dec 2026 02:36:26 +0000
-X-Mizu-Trace-ID: 62396d4743527cb4
+Received: by mta10.migadu.com with ESMTPS id ce6726680af13a6c;
+	Tue, 08 Dec 2026 02:46:22 +0000
+X-Mizu-Trace-ID: ce6726680af13a6c
 X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Mon, 07 Dec 2026 21:36:18 -0500
-Subject: [PATCH v2] selftests/mm: allocate the charge_reserved_hugetlb pool
- on node 0
+Date: Tue, 8 Dec 2026 10:46:09 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: ramses@well-founded.dev
+Cc: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Jiri Bohac <jbohac@suse.cz>, Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Shuah Khan <shuah@kernel.org>
+Subject: Re: [PATCH net-next v3 2/2] selftests: bonding: test that the ARP
+ monitor keeps UP slaves when it starts
+Message-ID: <axdvcfhi-Bj7EG4S@fedora>
+References: <20261206-bonding-arp-reseed-v3-0-fb916bc02d26@well-founded.dev>
+ <20261206-bonding-arp-reseed-v3-2-fb916bc02d26@well-founded.dev>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -60,112 +72,189 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-fix-selftests-mm-hugetlb-rsvd-node0-v2-1-5f7f9fd2c12a@linux.dev>
-X-B4-Tracking: v=1; b=H4sIACFtF2sC/5WNQQ6CMBBFr0K6dkxnAoiuvIdhAXSAJlBMpzQYw
- t2t3MDl+8l/b1fC3rKoR7Yrz9GKXVwCumSqGxs3MFiTWJGmEkmX0NsNhKc+sASBeYZxHThMLXi
- JBtxiWAPe8zavOn0rCFUyvT2n21l51YlHK2HxnzMa8bf+548ICH1BTdtwxRXSc7Ju3a6Go6qP4
- /gCx3DKLdYAAAA=
-To: Andrew Morton <akpm@linux-foundation.org>, 
- Shuah Khan <shuah@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>, 
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Kurt Lin <lylin1023@gmail.com>, Mina Almasry <almasrymina@google.com>, 
- linux-mm@kvack.org, linux-kselftest@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206-bonding-arp-reseed-v3-2-fb916bc02d26@well-founded.dev>
 
-setup_cgroup() restricts each test cgroup to CPU 0 and memory node 0
-when the cpuset controller is enabled in the parent cgroup, while
-run_test() and run_multiple_cgroup_test() size the pool through
-/proc/sys/vm/nr_hugepages.
+On Sun, Dec 06, 2026 at 12:24:38PM +0200, Ramses de Norre via B4 Relay wrote:
+> From: Ramses de Norre <ramses@well-founded.dev>
+> 
+> Test both ways the ARP monitor can start after enslavement: bond up, and
+> arp_interval replacing miimon. Both fail without the previous patch.
+> 
+> Signed-off-by: Ramses de Norre <ramses@well-founded.dev>
+> ---
+>  .../testing/selftests/drivers/net/bonding/Makefile |   1 +
+>  .../drivers/net/bonding/bond_arp_monitor_start.sh  | 145 +++++++++++++++++++++
+>  2 files changed, 146 insertions(+)
+> 
+> diff --git a/tools/testing/selftests/drivers/net/bonding/Makefile b/tools/testing/selftests/drivers/net/bonding/Makefile
+> index 46d9fede59185..12276c942506e 100644
+> --- a/tools/testing/selftests/drivers/net/bonding/Makefile
+> +++ b/tools/testing/selftests/drivers/net/bonding/Makefile
+> @@ -6,6 +6,7 @@ TEST_PROGS := \
+>  	bond-break-lacpdu-tx.sh \
+>  	bond-eth-type-change.sh \
+>  	bond-lladdr-target.sh \
+> +	bond_arp_monitor_start.sh \
+>  	bond_ipsec_offload.sh \
+>  	bond_lacp_independent_control.sh \
+>  	bond_lacp_prio.sh \
+> diff --git a/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh b/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh
+> new file mode 100755
+> index 0000000000000..0676a3ff189f9
+> --- /dev/null
+> +++ b/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh
+> @@ -0,0 +1,145 @@
+> +#!/bin/bash
+> +# SPDX-License-Identifier: GPL-2.0
+> +#
+> +# Check that the ARP monitor keeps UP slaves up when it starts after they
+> +# were enslaved: on bond up, and when arp_interval replaces miimon.
+> +#
+> +#  +------------------------+
+> +#  |  bond0 192.0.2.1/24    |  h_ns
+> +#  |  eth0          eth1    |
+> +#  +---+-------------+------+
+> +#      |             |
+> +#  +---+-------------+------+
+> +#  |  sw0           sw1     |  sw_ns
+> +#  |  br0 192.0.2.254/24    |
+> +#  +------------------------+
+> +
+> +# shellcheck disable=SC2034,SC2329
+> +ALL_TESTS="
+> +	arp_monitor_start_on_open
+> +	arp_monitor_start_on_interval_set
+> +"
+> +lib_dir=$(dirname "$0")
+> +# shellcheck disable=SC1091
+> +source "$lib_dir"/../../../net/lib.sh
+> +
+> +require_command jq
+> +
+> +# Assigned by setup_ns.
+> +h_ns=""
+> +sw_ns=""
+> +
+> +ARP_INTERVAL=100
+> +# Longer than arp_missed_max intervals, so the enslave seeds are stale.
+> +ENSLAVE_WAIT=1
+> +MONITOR_WAIT=1
+> +
+> +setup_prepare()
+> +{
+> +	setup_ns h_ns sw_ns
+> +	defer cleanup_ns "$h_ns" "$sw_ns"
+> +
+> +	ip -n "$sw_ns" link add br0 type bridge
+> +	ip -n "$sw_ns" link set br0 up
+> +	ip -n "$sw_ns" addr add 192.0.2.254/24 dev br0
+> +
+> +	for i in 0 1; do
+> +		ip -n "$h_ns" link add "eth$i" type veth \
+> +			peer name "sw$i" netns "$sw_ns"
+> +		ip -n "$sw_ns" link set "sw$i" master br0
+> +		ip -n "$sw_ns" link set "sw$i" up
+> +	done
+> +}
+> +
+> +bond_create()
+> +{
+> +	ip -n "$h_ns" link add bond0 type bond mode active-backup \
+> +		primary eth0 primary_reselect failure \
+> +		arp_ip_target 192.0.2.254 "$@"
+> +	defer ip -n "$h_ns" link del bond0
+> +	ip -n "$h_ns" addr add 192.0.2.1/24 dev bond0
+> +}
+> +
+> +bond_enslave()
+> +{
+> +	ip -n "$h_ns" link set eth0 master bond0
+> +	ip -n "$h_ns" link set eth1 master bond0
+> +}
+> +
+> +active_slave_get()
+> +{
+> +	ip -n "$h_ns" -d -j link show bond0 | \
+> +		jq -r '.[].linkinfo.info_data.active_slave'
+> +}
+> +
+> +link_failures_get()
+> +{
+> +	local dev=$1; shift
+> +
+> +	ip -n "$h_ns" -d -j link show "$dev" | \
+> +		jq '.[].linkinfo.info_slave_data.link_failure_count'
+> +}
+> +
+> +active_slave_is()
+> +{
+> +	[[ $(active_slave_get) == "$1" ]]
+> +}
+> +
+> +slaves_check()
+> +{
+> +	local dev
+> +
+> +	slowwait 5 active_slave_is eth0
+> +	check_err $? "eth0 did not become the active slave"
+> +
+> +	sleep "$MONITOR_WAIT"
+> +
+> +	active_slave_is eth0
+> +	check_err $? "eth0 is no longer the active slave"
+> +	for dev in eth0 eth1; do
+> +		[[ $(link_failures_get "$dev") == 0 ]]
+> +		check_err $? "$dev went down when the ARP monitor started"
+> +	done
+> +}
+> +
+> +arp_monitor_start_on_open()
+> +{
+> +	RET=0
+> +
+> +	bond_create arp_interval "$ARP_INTERVAL" arp_validate all
+> +	bond_enslave
+> +	sleep "$ENSLAVE_WAIT"
+> +	ip -n "$h_ns" link set bond0 up
+> +
+> +	slaves_check
+> +
+> +	log_test "ARP monitor started by bringing the bond up"
+> +}
+> +
+> +arp_monitor_start_on_interval_set()
+> +{
+> +	RET=0
+> +
+> +	bond_create miimon 100
+> +	ip -n "$h_ns" link set bond0 up
+> +	bond_enslave
+> +	slowwait 5 active_slave_is eth0
+> +	check_err $? "eth0 did not become the active slave with miimon"
+> +	sleep "$ENSLAVE_WAIT"
+> +	# arp_validate and miimon cannot be set in one request.
+> +	ip -n "$h_ns" link set bond0 type bond arp_interval "$ARP_INTERVAL" \
+> +		arp_validate all
+> +	check_err $? "Failed to switch to the ARP monitor"
+> +
+> +	slaves_check
+> +
+> +	log_test "ARP monitor started by setting arp_interval"
+> +}
+> +
+> +trap defer_scopes_cleanup EXIT
+> +
+> +setup_prepare
+> +
+> +tests_run
+> +
+> +exit "$EXIT_STATUS"
+> 
+> -- 
+> 2.56.1
+> 
+> 
 
-The global count spreads the pages over all nodes, and a reservation
-made from a task confined to node 0 can only count the free pages there.
-With 8 nodes, the 10 pages of the first case end up 1 or 2 per node, so
-the 5 page reservation fails and the test stops:
-
-  # write_to_hugetlbfs: Error mapping the file: Cannot allocate memory
-  # ERROR: timeout waiting for /sys/fs/cgroup/hugetlb_cgroup_test/hugetlb.2MB.rsvd.current to become '10485760'
-  # expected (10485760) != actual (0): Reserved memory not charged to reservation usage.
-  not ok 9 charge_reserved_hugetlb.sh -cgroup-v2 # exit=1
-
-Size the pool through the node 0 sysfs file when the test cgroups get a
-cpuset, and save and restore that same file on exit so the pages on the
-other nodes stay as they were.
-
-Fixes: 29750f71a9b4 ("hugetlb_cgroup: add hugetlb_cgroup reservation tests")
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
-V1 -> V2:
-- Use node 0 only when the test cgroups get a cpuset (Sashiko review)
-- Save and restore the pool through the file that sizes it (Sashiko review)
-
-v1: https://lore.kernel.org/r/20261206-fix-selftests-mm-hugetlb-rsvd-node0-v1-1-f52abae8e812@linux.dev
----
- .../testing/selftests/mm/charge_reserved_hugetlb.sh | 21 ++++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
-
-diff --git a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-index 65065b1377b24..546f97193e53f 100755
---- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-+++ b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-@@ -16,9 +16,6 @@ if ! command -v killall >/dev/null 2>&1; then
-   exit $ksft_skip
- fi
- 
--nr_hugepgs=$(cat /proc/sys/vm/nr_hugepages)
--trap 'echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages' EXIT INT TERM
--
- fault_limit_file=limit_in_bytes
- reservation_limit_file=rsvd.limit_in_bytes
- fault_usage_file=usage_in_bytes
-@@ -112,6 +109,20 @@ else
-         MB_DISPLAY=$MB
- fi
- 
-+# setup_cgroup() confines the test cgroups to node 0 when they have cpuset,
-+# so size the pool there: the global count spreads it over all nodes.
-+nr_hugepages_file=/proc/sys/vm/nr_hugepages
-+node0_file=/sys/devices/system/node/node0/hugepages
-+node0_file+=/hugepages-$((MB * 1024))kB/nr_hugepages
-+if [[ -w $node0_file ]] &&
-+   { grep -qsw cpuset $cgroup_path/cgroup.subtree_control ||
-+     [[ -e $cgroup_path/cpuset.mems ]]; }; then
-+  nr_hugepages_file=$node0_file
-+fi
-+
-+nr_hugepgs=$(cat $nr_hugepages_file)
-+trap 'echo "$nr_hugepgs" > $nr_hugepages_file' EXIT INT TERM
-+
- function setup_cgroup() {
-   local name="$1"
-   local cgroup_limit="$2"
-@@ -317,7 +328,7 @@ function run_test() {
-   oom_killed=0
- 
-   echo nr hugepages = "$nr_hugepages"
--  echo "$nr_hugepages" >/proc/sys/vm/nr_hugepages
-+  echo "$nr_hugepages" >$nr_hugepages_file
- 
-   setup_cgroup "hugetlb_cgroup_test" "$cgroup_limit" "$reservation_limit"
- 
-@@ -372,7 +383,7 @@ function run_multiple_cgroup_test() {
-   oom_killed2=0
- 
-   echo nr hugepages = "$nr_hugepages"
--  echo "$nr_hugepages" >/proc/sys/vm/nr_hugepages
-+  echo "$nr_hugepages" >$nr_hugepages_file
- 
-   setup_cgroup "hugetlb_cgroup_test1" "$cgroup_limit1" "$reservation_limit1"
-   setup_cgroup "hugetlb_cgroup_test2" "$cgroup_limit2" "$reservation_limit2"
-
----
-base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
-change-id: 20261206-fix-selftests-mm-hugetlb-rsvd-node0-194b48c07521
-
-Best regards,
--- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
-
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
