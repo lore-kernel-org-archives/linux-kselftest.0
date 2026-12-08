@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796691901;
-	b=yjS7valvly+ij4tH9raQX2CYu0+rGfAzBIvJrfIKIzufEG2B8ZsIi90NQhLuNwX74ied
-	 btjc5Lo9+iBE0A/vk59nd4HgR0qjvfVFfmFIFmXsHtV+xbhWhkDWOP2qzPAn+G0SBCu+w
-	 YTY5q9nTZ+YgYburMJJJ1ohEorhynXYEzRj/s346/1NHYnBmCO6jC+zhDsa5W9+dj2E87
-	 V69RWHsgRUJ6svIOau/rhLbi7p62iFZqFUfKTMiToYhu6hkmFhBNjM0BX7/NShdzPsYue
-	 60g/12tQyQJAqhJbyR622dw5m3A3tY3Zbu4XYS2MbaIqkio4xZnXXnwqlkXBOlOeqMA==
+	t=1796691897;
+	b=q/T6a7QmBrJT1khVFZojdCUYYrFK7limNfLxwb0/8898+2YwurrbHUpN0Et0xuFG57sJ
+	 0RoFDusdzuHtWtSmywal+4I4PR4hXW8i1MIC+2frQyiGJrb2zlzN8F7Htb4xllTH7AuSr
+	 hlRp87OHJdWmK+08bFP6Jwg3omn8qudpO/TSwe0fISs8AeXdOZ01Sxb6i6n32jn1MvI5v
+	 u2R7GO38wk9EdIuHVqXQYMq5F/9UeyknnbOb7IIEJI2EbTprmA+MuHPAQn4ihUO45uzEP
+	 oCutQjQ04mf7QZ2dG39WeNu0XE0nAt5potES9RaNCRgweBs4aisuG8Vhx5CVaQJWuiw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691897;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
@@ -30,80 +30,80 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
 	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc;
-	bh=oWX1npZnDNkuXxrNEfiMu05EBw/o+COO0nrtycIF9ck=;
-	b=yxVBmV29tsvj+W2P2AcobnGA+lA4bvM2mHCMlAkOkqSkuqnRj+2IxLFdTme/1oNappHX
-	 HeGRmRSzG6nXP00A7HdsfJ9PktcNVzIXXKmhuDuIZQy9BuKmjtFvZiDo5Hf+mg6WSq0ZT
-	 B4IfP52QlN1NCS0i0ifG68BrUYabxq/07Qfy7Tt7wDF18QRPoe5eYNyY1bzf0S3b42sbK
-	 G9f8ujyMx605IRy3m5MhNra0GMgcmMwXmdsdLFS3Cm0Bqq+HVboRlVwF3N6PLLpqlH5FY
-	 YAEwoTqoLMtt5ZMsBnwDCCmDbb5UhsRNLDlNli7AU6aa5N55IQQf4FxxzV6gYFhGLDA==
+	bh=7DyuMMmJqLrV7Bry3i+cI0WERvINPKMrjlpj1inw5WM=;
+	b=TvIuHQIuKC/7EBNCOqblBc80f1enbGNpC5X6+IS3Jxvb3YW95D+/W50ITmwF1eVP13kR
+	 w+2M6uX3jfZkNBYXFpGbSCkPJIFQCqzP9ig3JXZr8O0R03YeceeW9Te2Mq77JwJ9r52xs
+	 RKBPoSrwD4pytPslL1I/8g6xFt9qXSpTd1r2/MQchwbZ6e0zjVJJ2XoTpAs4WNCBRi7mf
+	 08h+iDCNMYtx1THdLsJTZ2kqhOjJEqMO9JeD+noMzd9rqcAgetn6GlEoUKyykMrLLEOhZ
+	 lUnf6hHwMft6rS5gdQF2SI/RQEUlGG3SvGj2YuLMPgzY051lLUOdGPCov9RaArIHJFQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oracle.com;
 	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=W0S9DB70;
-	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=Fc6Vh9j7;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=o71Br3oF;
+	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=iVpILJBa;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
 Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76C3B60A263C;
-	Tue,  8 Dec 2026 01:05:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76C3B60A263C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1CA7606A699;
+	Tue,  8 Dec 2026 01:04:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1CA7606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=W0S9DB70;
-	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=Fc6Vh9j7
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=o71Br3oF;
+	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=iVpILJBa
 Received: from pps.filterd (m0246631.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JpdsN2802749;
-	Tue, 8 Dec 2026 01:04:27 GMT
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JZ0vY2802676;
+	Tue, 8 Dec 2026 01:04:24 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	corp-2026-11-19; bh=oWX1npZnDNkuXxrNEfiMu05EBw/o+COO0nrtycIF9ck=; b=
-	W0S9DB70XG2DqxxREfvtd11goHqtResmKZNjFV11aBA12wAkXRSigMSoOzJ3A16I
-	wg8kDMIkkN1Pc31GZY1ZWSVNmcfdO7hr+ghtZHPtDtlwiGsH4gzHqkhoWq40XDzK
-	JHUryKF/B5t/wKxA2AuPm+Gumev1EZ9hvRt1bgz1n4O98ba41kbLKdxHjjbk4i+a
-	j0RL8/iqx0u/SofwB4rjiu6hf276F8x233oQchSo6Fal3xJs7LHkndxRm26AdEaq
-	3Jg5MWsTvY8PJpVv/9abmZDJ9bMgfUDjmfAN5/Z+m46ns6SdHodlyc0g8p036rbz
-	P3J1xqHBxCMrE+xOXJX0oQ==
+	corp-2026-11-19; bh=7DyuMMmJqLrV7Bry3i+cI0WERvINPKMrjlpj1inw5WM=; b=
+	o71Br3oFP01HQvfkIkYBNlAMiBZ09/2pExszLQ9BDWf7JWaa/CGnVVnXHqbKILNS
+	AIoQQfYD3o86XE0vTzmi3ZzMH4IWb2tbS6Z4sylXuHhCjUJcgGC/sz1zUZrqpozr
+	+9+PdYZn/wI+TYYHnXAwGZGeuT2ew97XYUUaowKpJZfucAiWFO6UqF6DZ5w5jIcR
+	KPqrND+31au6c1z4ONn//fZ8N3EnUG8krhiwPIYGK3MuutkE1C++fv+1f6DKFtnf
+	zVwpqDOYMxhy0UPsJhHWh/pGG9q1YsLFr/pSjdn+m5qHVYM1r7M6pbcjOmi6jbIO
+	7WZCUgf4cmPLXsotny94LA==
 Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta03.appoci.oracle.com [138.1.37.129])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jc9d0ku53-1
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jc9d0ku4y-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
-	Tue, 08 Dec 2026 01:04:27 +0000 (GMT)
+	Tue, 08 Dec 2026 01:04:24 +0000 (GMT)
 Received: from pps.filterd (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
-	by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7MsdjN2656435;
-	Tue, 8 Dec 2026 01:04:26 GMT
-Received: from cy3pr05cu001.outbound.protection.outlook.com (mail-westcentralusazon11013012.outbound.protection.outlook.com [40.93.201.12])
-	by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id 4je3r5q572-1
+	by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7MgCHg2657002;
+	Tue, 8 Dec 2026 01:04:22 GMT
+Received: from ph7pr06cu001.outbound.protection.outlook.com (mail-westus3azon11010071.outbound.protection.outlook.com [52.101.201.71])
+	by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id 4je3r5q55k-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
-	Tue, 08 Dec 2026 01:04:26 +0000 (GMT)
+	Tue, 08 Dec 2026 01:04:22 +0000 (GMT)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EVBvwJrw6vbP1ntRaMtYAY563CtF3AWiaZKfVYJQSUBQrZHTlimcFKYqUb0WicI4f/FGJ2bY0qZG8TiiTuMFzqO1E5HllGyTQGOBz6fNkd/TEel5jbcvpiQxwpcp4vYU6P4LF/F3a66HCsOnlNfAsbCF8CkiQVA0ctTrUU66M3HvfVjgLg4rSI975cRoEhyqPLqv1y6NS4rZ5LmN/uR8y4Hxq7M5G3GwYA4qz3IjjzVRwdXKRW5DVb10v2AwtTcliA6HRCMXJqR8S143AHIyyfG3mjFrawmSjxfyzf572WI0YRwGDvrsEZRjUzpin5ju6DMM/sCwzKnYaBj1YEEXfg==
+ b=L6Yi9T4tLbFH0vFsFHmfdTzGnzPjzxKhGv5lC8aHwD2Cfb2YYbRpez7yrXyIB2/SfkZ61bHydAcVMVcR8Dw3X/d9qvY6rLZP0+KxnScxJEp5FUmFMB59JmUPAq2S0sOL5wEej5bXyQOCmMI9TSTN/XktptiBsNl0xam1IDVmxLgnuFX6vy7xHK17QpD1L3WFIOy/+M2ilEzORgns7hH04U/Kc9p8e5TZZUVcbQ5x7jS61VgHPh4h4+eIpjqnS2r/rzDmEaND+4ZrIJphLCac/MqKkiHDIo2hCZE5tj2I01xIBBLsS93TA9ekuK+vtsDGT05fPXGFb2C9FJbAltwkxg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=oWX1npZnDNkuXxrNEfiMu05EBw/o+COO0nrtycIF9ck=;
- b=uihJRmFxv86jGbzmzmqvZZQzxud1NSkjs84XPbfbYWz85ESl1BJeQuC8J3GMoxQtPaCbAsWO1vbZHmcSZ+B4jDF4PvYueQHrh1p+CDN6J9UziDk+52VDt/NATMkw/Q8uu6vFQpP8huptRQRMbbTHxkUdN7RTKGJN+lXZi38Th+Ii0WbptWKFeaQYP5yVaFdUm6q+ugf3JG+sP9d4UYLeutYbCadzIW7zXVNvhQpxLQRZupl4Dr9ZAKzCyInqysfm+nhcTk1tjP/HxHniMSynvqg56pSs53QEb4GMNBMvPG+aV7BZNvuOB4CIB+aSO+F6SC3KFczjx//ibRnzwC07Kg==
+ bh=7DyuMMmJqLrV7Bry3i+cI0WERvINPKMrjlpj1inw5WM=;
+ b=RCIteyrqk+mmWVe/4Rm4ovbVAhjLkih+3UaDtmCzif2rGfgYu0/r7fVJRYb2WJ34NUwHyALh16tm1p2U3fYy4GSDhg5i3PeWoeoj8p6WbIc3d4E6Ej5PcL0Qq3rb52PAm1zU2ILlC4j+THNvWiSAH+4Y6/y4PaSzkfSKr91Vh2xpnmwbALGc3ua9UjvgxVsMCRbeFmK6vlj6YKEwlfa3TwLdayUwP6C9/hlkuk6GT1GlFLbtg1kTZm+sAZa/4V3/+TcpWXLP2DAFeUpsRR+b/v9M1KsSej5rXJsWePzVtKQ0i7xo7OA5vtjrt6ka+KLCJrBalNRNezj+HWHVsBXNvA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=oWX1npZnDNkuXxrNEfiMu05EBw/o+COO0nrtycIF9ck=;
- b=Fc6Vh9j7vC8yk8X0/3RvQeRoZPWgWrgIVTX8SMVtwr+Vspbk2qDwDC1g9q0+Ia2lUAPNxsW5slEQue3zTwK84808XZS7nleZ0+f6/VLZzDjJ8nacqS/hUyvKj8Y8L7jWMhCUFp3/iYxkuzYFd/xl3ZwHWSFJiFYW+kwpah6NeYE=
+ bh=7DyuMMmJqLrV7Bry3i+cI0WERvINPKMrjlpj1inw5WM=;
+ b=iVpILJBaSc7bU0imVcV6JLJ/EKm+QRGJaE77rjT8GD+P1y6k2M8kc2/JrImPFCA0an+sBrOV4ccS1msOyA5yp37brbeC2Y8JwygY+8fMawIPHElSTrFJ1xPeWXu4g1hd28QvaNTX9+MGc6RNsNlCiNAc//tXVKGFRkfEcNfK2hw=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oracle.com;
 Received: from SN6PR10MB2557.namprd10.prod.outlook.com (2603:10b6:805:3f::22)
  by DM4PR10MB6743.namprd10.prod.outlook.com (2603:10b6:8:10d::6) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 8 Dec
- 2026 01:04:19 +0000
+ 2026 01:04:16 +0000
 Received: from SN6PR10MB2557.namprd10.prod.outlook.com
  ([fe80::fbe3:8d9e:af79:5c73]) by SN6PR10MB2557.namprd10.prod.outlook.com
  ([fe80::fbe3:8d9e:af79:5c73%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 01:04:19 +0000
+ 01:04:16 +0000
 From: Stephen Brennan <stephen.s.brennan@oracle.com>
 To: bpf@vger.kernel.org, linux-arch@vger.kernel.org,
         linux-debuggers@vger.kernel.org, linux-doc@vger.kernel.org,
@@ -127,16 +127,16 @@ Cc: Aaron Tomlin <atomlin@atomlin.com>, Alexei Starovoitov <ast@kernel.org>,
         Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
         Stephen Brennan <stephen.s.brennan@oracle.com>,
         Yonghong Song <yonghong.song@linux.dev>
-Subject: [PATCH bpf-next 5/6] kallsyms: Place generated rodata after other read-only variables
-Date: Mon,  7 Dec 2026 17:03:43 -0800
-Message-ID: <20261208010400.2462647-6-stephen.s.brennan@oracle.com>
+Subject: [PATCH bpf-next 4/6] resolve_btfids: Split global variables into a separate BTF file
+Date: Mon,  7 Dec 2026 17:03:42 -0800
+Message-ID: <20261208010400.2462647-5-stephen.s.brennan@oracle.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
 References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: PH8P220CA0043.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:2d9::13) To SN6PR10MB2557.namprd10.prod.outlook.com
+X-ClientProxiedBy: PH7P222CA0017.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:510:33a::20) To SN6PR10MB2557.namprd10.prod.outlook.com
  (2603:10b6:805:3f::22)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -149,62 +149,62 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SN6PR10MB2557:EE_|DM4PR10MB6743:EE_
-X-MS-Office365-Filtering-Correlation-Id: 098040cd-8868-4a72-24db-08df54c72ff8
+X-MS-Office365-Filtering-Correlation-Id: 1587dae0-961a-49f1-8f29-08df54c72e28
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|7416014|376014|1800799024|23010399003|10067099003|261021123027099003|56012099006|261102123227099003|261021121427099003|261009223027099003|261009221227099003|261022075727099003|18002099003|22082099003|6133799003|3023799007;
+	BCL:0;ARA:13230040|366016|7416014|376014|1800799024|23010399003|10067099003|261026140227099003|261021123027099003|56012099006|261102123227099003|261021121427099003|261009223027099003|261102124527099003|261022075727099003|261028144727099003|261022105027099003|261026121527099003|18002099003|22082099003|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	XXqrQVn4PmPYhzXNu3qLmIBbsnjD/aKrKS9O3kwGkXSbEBTP7aGaeYMt0XjMdySp2GXeFpq04ubjwIvEOfvAb1/lszfoPF1A5EETZ8sehllhmUts23tLqS0N7XtiFpxe1vPjNw5Ev5MlV+WUGdNmtFgRxy+T1ZnT1bEC6UdVkaLexH/Wl/6WZ73jvp9oiDKkVFP5/SRn4MUXOlLevUlUcpWYALwF6EVV+gN2kHNgL5ZosQUPVa4T2Jl28Zp3bGmJcNY6SuqRGxAYN9nDV1F+HPmtoQHg/xcGeyJUOM8/6bE3d9gPlwnZMGechhrS4K43rRLPltDQuXEIlpGYjqSLxnzE8Lqypyi7HVYKcTP6pmTUU5eSTz7J5V/gZgCKi5/Qt3n72tR8gjBFf379ALyERER1QVDVzLQK621TbafuDBID6whgKT3BGHfNaBN3nQjb4VvPh1JrBJnzau4KRxSzx4tQn2mK4dUrQcomSsTM5EgQEBLmcIUaQ6G1nyOkq7B/khNsWrOYt89J6PAxZXIgYDUcOJfrAtopIgqGOVsOzzEE5V6TE50pe74n2z1TujOrbIJLADOj5+cyQxDk9kfMaIXVtMcaKPgCbUpSRapKJqI5wnV+3kM96Z+Kox0WnQy3iq4FI0nYD6AIedWLl3NFoRj54HVc+oS5Pz0Le+X/BPY=
+	nVqShB91/LgPqUF98+qWWUUFXP4bsW8sW/GIUg09RafHcgpl/fhYbbmZ4bslImVAKKl9+5M4sMpBa4swVdmIyKmNZc16YVdu32R7ojp3iq1ZBxrBmdSMQJSBYAtK6q5IS5wgvsueLNr0UykRkqBR4IEyI5SgCjYQpVzyeqXgOAJGYnjyAufGNqiT83OQaxHymtD2+QhR2cKrIFiDXEedNb3HiJIPaBvFQ3XhmyLsDc5hmFX8hi5klRdOYB7GNHZFXUnv1dE6PpWj1PZ9vR9pPzAZqZHqUi4UAqnK5t78gfcTzwnkCFSoJ8uRFpEA5UzyFQG8qb4WQhekDgLBsrxNLb5MgFF5bcuMjiz8hZvL2Xq1BPBWqwi7olIg7V8lrICHFwMipRL89PnCplvdU3edn9cbPYHMY0m8wi3ytgVJObpLAuWO0ArZBTyKo6AJvYBRG2YewzmAD9bXpou86hkx5JIKLSOolDyhQFM5iWnz1ZDW9sHKgdwc83PH2ctkFTmeKJxcpmgWmHszTCRBp1QNTpyTacdAbDQtfghN85vkcLLo6enVpc5DsECgu/M4vE1TgnwVP/4bv8wSzdzb8wPPL0AoTRx4DkX9AU/sKFEqUBAj32XEGmFrkJbMmuz4AQhOrzCq5nVQI79JHcMdJ7YH4D1FR2ib65bmGUctik9x15Y=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR10MB2557.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(1800799024)(23010399003)(10067099003)(261021123027099003)(56012099006)(261102123227099003)(261021121427099003)(261009223027099003)(261009221227099003)(261022075727099003)(18002099003)(22082099003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR10MB2557.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(1800799024)(23010399003)(10067099003)(261026140227099003)(261021123027099003)(56012099006)(261102123227099003)(261021121427099003)(261009223027099003)(261102124527099003)(261022075727099003)(261028144727099003)(261022105027099003)(261026121527099003)(18002099003)(22082099003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?KafA0E4YT1Q3JFUKCmbYIFfF1ore843t9kucV5x1jmHqBpF8//ob/sOSTiPZ?=
- =?us-ascii?Q?DS3OSglcMfmii6j49p48qseWb4AlOyB9iCGnc0oTF98sQIe67xE6XJTBxty+?=
- =?us-ascii?Q?kfIXeYqOCo1ATh9DtszJBMQe5xdAOuDYcjCNOhJosk0OcE8NaZzPWjBrwB30?=
- =?us-ascii?Q?LGsZabUEVUyMTFFsirrR/cRJE8Kcv1na65eLbJmdaeIiCekx/bmEcF+iH2nq?=
- =?us-ascii?Q?X0252c8AAEbCLMp2o7C5risB0fetrSOLe07dBazNaDYkFcFTbAUll6b57wQf?=
- =?us-ascii?Q?tf8K/WDhDwQ1kjt+LadLA/lyQlHKUjmVKUqOL/m6snEOEFK+eGheAXv/TiLd?=
- =?us-ascii?Q?XOexlzv6l4puZV4Kacm+8L5XOlWO1OfH97UTd0cs0tRR7Tq+YMT0I/hsdqhc?=
- =?us-ascii?Q?e6eledlS4Hd4++ueLdsD5MzsXlLe+EBLN0xnIK7CQOsM+AaWGLZ0/mXprCtk?=
- =?us-ascii?Q?NocC7Nh8CRb+4h2uqqurq2XobUCEajvfhx5hEsgIcvBkxwnZ8BNUh7TjlKRM?=
- =?us-ascii?Q?Mpl58iuKM8J6jhtOs/Mf0NFUcdVIICs6g77PRjIM+LYYHVKQoTjsuHxJhCdY?=
- =?us-ascii?Q?INd0yxpobfnVxe0OwQ1tTYZB3xRkkVGcMTGEKNG6MTpx7vkXE2mbF32ctU8L?=
- =?us-ascii?Q?miJRMrXRLGK/2dfZ/njNQBOL7Mw8TkImSXC0odoW8COHHNfj3TMTods39Bnm?=
- =?us-ascii?Q?Kt02yuNgp7iqU9QHFgKsU9KeXtrE60sUgM+ZelOsSn9BX31ewrGQFHPleS4a?=
- =?us-ascii?Q?josHpdbEWrxc3l8WDugIISqO5RXwQRAl4yOJmJ4AMULLT4KBJLobLUY7doOY?=
- =?us-ascii?Q?yclhKVxNn4y0TcPy8Z8nVK7pb3z4mP2Hzk1jYY23R9QhSctArX4/97SKKeKw?=
- =?us-ascii?Q?hu27kXlhxFvo59N1uOQN/5L3OTAfAl6sOdLjaLskx0NUkIDf9Tu2e7rdKaMi?=
- =?us-ascii?Q?aZDrrARasc8/PmbRjjYhLi9D+irsPo3zzdw7LHoFJbYHLL29gOuobbroMte5?=
- =?us-ascii?Q?Qv2l46yQBVd8Vv00vDycQY3SdKQsIWljSjDA1HQOKAUwgp6ME1KgWeEH8Mdn?=
- =?us-ascii?Q?W5Gpg/fR1WGT3nBTYssqUJC0RfeqgDbeT99nVXaA1aT7tp2VxsLg1/miAf0D?=
- =?us-ascii?Q?NOTOKDavRgOI3sddgxtAkuFesYOm1sTJxAnO5GzrtT4b7cGAhLv3BWa/we4H?=
- =?us-ascii?Q?LRYoS6Mjqy+8RrR9WSzgZX6lpmGngiw/iKq75TWsiI6Ra0MB2yPBOCfduDBC?=
- =?us-ascii?Q?LPFQYVsMLxjXlZwzJUt++Tz7NnX1IhD5a/qmsHuSl1ZKuiRstSkG/PJAT+Lo?=
- =?us-ascii?Q?3zyGvGRa70T/NJxFYirCc8kZDfGzPmpR0qCy/B7Oj1d4aU0VgZXS5HxJiQ3i?=
- =?us-ascii?Q?uwGpg8xypqFJElu9QzYp/nEcIg7D6etZBj1SaHVDrmYZrqNCHoY2kZMRrEop?=
- =?us-ascii?Q?PTjZl9CUJLImjK/P4u7JIwa4SMX8OWdfwoIhM50riSC/aG4tLfE6PmQYyhHo?=
- =?us-ascii?Q?Ln562HZRvTGchyT6eCJtyDgut4plF/DzHbE6B2ND1spVN7kYlErSWtX2nftG?=
- =?us-ascii?Q?DqD5tXe9pu619yLKEi1h+nvjSz2IiOcBftELYLRLnU5Ua3tYjXJOVuqX0z7Q?=
- =?us-ascii?Q?Zw5htMq4vW/vI9VB4Boom7qCyCH4qFgtZ6fYGWUKkWVExF5+2iD4/BXqgAtf?=
- =?us-ascii?Q?Hy4df1lyBPCFM0gtE2z/FNhZxmDOyEszIbjLmEgTBgvvHunYkPLP4k7Dszj3?=
- =?us-ascii?Q?0ONXYRqiIw8b9ZngqS7OO14HHjFkfZk=3D?=
+	=?us-ascii?Q?LbYIPxoHrGzYyGStoyDuaPkhuwbXHZBdDbOqpYjrt7w7As7QxoDjVd8zXB6N?=
+ =?us-ascii?Q?jZplhaz4X0vwXaPSF20FSOxeghla9j+hetbQ4QYkXyuw53Pn5lov4U9kSlRB?=
+ =?us-ascii?Q?5SwGx/HHx+9pj+pNOr3YN7UdT5sskurOVBvdfCku0D/Kq7bUBHJCErTCeWX0?=
+ =?us-ascii?Q?1cpLWXRBa0Q3pjB9YecfXHT6fWRX52M0Xo5sjwiDLuxZTIbv46slwYHpADWr?=
+ =?us-ascii?Q?Qfy1P4Epdvo+0KkkCH3PZmpGC5jRykumt+b+0PPspSYOSrpnFL0WMGh49nY5?=
+ =?us-ascii?Q?F+w4sFJxtPlKELIU+FUi9Kd4JpDrY75Bp7ME/72lE2/dBLLCUhWaH+V8KFRc?=
+ =?us-ascii?Q?9RYdwqrR8ZErum/6ZyiDVRiAumbXfplbuhkdxXIf+IgvNu4CSV0H+2CqJtQu?=
+ =?us-ascii?Q?6tI+2dMYGsKMrTDeti3jnj4fonAOLIlr2mzvs59HM3sSsYRUX11e+qdF3Uag?=
+ =?us-ascii?Q?EdwdQ8Ph7PtAFr/TlR/YkM40wWe8WJK29R80e2Lo8ODY4xa0d/xuVTvuLRDU?=
+ =?us-ascii?Q?VZsIom5kFWTH32GEQHKwk51qJsgv6REG9KqqSM+jcecRTKoDlbFCWxhz0ezr?=
+ =?us-ascii?Q?UKNPELdsqf3v0yUmgNetS/XW1F1Vu6kETvIACAFu4STXReTcBQLSg1000GXH?=
+ =?us-ascii?Q?cHfQJYXMxRgVTboVy5WJxLdORCbOVbzzNyzExjurRhh9HEOFDnSLquovzJjl?=
+ =?us-ascii?Q?v4RUWJKJnd3i9h3v/iToqE7e4GSBolTsp70iFTEqUMHzeV3V2+WWagVaDKMw?=
+ =?us-ascii?Q?FwbfXmm1L9uZwBkSN/fxT9eN+3c2Kgdq3AzM823vg2o1aw8pe6lujAuoZXQr?=
+ =?us-ascii?Q?iPf8Ky6yMcXqU6xPKnV1sGY8GjJBG8dw4ThF7s2vZZr0kP96ahK+ue81DOC0?=
+ =?us-ascii?Q?Ebo46RIjkH5fvghk7A+2t7IdzKErIyreDGkFR6pbzcdDOE7u0F7whh+afR63?=
+ =?us-ascii?Q?oWeoYxazaZbvkeJbMwRGBJZ/9t3zxoTVFTKGZyW0MnDL9me8H7O43qxrT9/K?=
+ =?us-ascii?Q?t2Euo54CiLl8ClaETsdrAB+9UucjFNgM4nmh2rN6nE4+hWgOY9AM/SK7XM7G?=
+ =?us-ascii?Q?Lb91S8ze/jzMAf8Llr1pV6Fg9pB4Pf7m+sJhjkNLHMMDIpuzmxz+NkpcCbzb?=
+ =?us-ascii?Q?Tp0j0p+3Qh3djLrzblKIhrl7Aqs199G4sVUiU5wHAqdoi9faCVUu0T7wmjay?=
+ =?us-ascii?Q?XnVrD+4kOfQJZx4BfuyZkJbpnebY/HBLe0wcsvxnZ7LIU8En+6Pwyx85X8VV?=
+ =?us-ascii?Q?aQEO4rvbqYZl7A9zy1vAn8K1BZelm+fryp4LI7i7GFZFgufuL9aDHhMq0CDA?=
+ =?us-ascii?Q?6XtYjWigdQT1z1pU5UcOatYKSAVmVHfu9teVeeCuKYMibutJCc9JaK458mHD?=
+ =?us-ascii?Q?lazfE6pfZPkxywa4Lh5R6y77XweyVgw0yol5ZZ4N8VB7p3RGw6/f1FNHpFpr?=
+ =?us-ascii?Q?96+dFgpqkHj0YDuQ035RiZk5Fg2K/hBWmff9KElVwl0LeCO+ERwQO/pGVaHZ?=
+ =?us-ascii?Q?suOYDLpVXFnd3/yogdkk3obJRsoz6T3o8q456oVhV4qrrdwR3ndcQMJ1/pmU?=
+ =?us-ascii?Q?NeTAjSmcybOzk7l6RV8h7FXJYApfkF75zT6pE7m5yytvc4rYted6DSnc/Rak?=
+ =?us-ascii?Q?4m1GFGGFVWPoKQ68kndbKLiGnj3b2fOPKhJIZ9YAVRvGUuyYqSbxriyu4S4x?=
+ =?us-ascii?Q?7y58Lr3lGnWGsJVVnZbSWV8fGmstClAgdj7p+Q3Blb97nRFplvcFa/9AKBCS?=
+ =?us-ascii?Q?FKN0slX2H/ElhRl/r5FHLopypj5dYn8=3D?=
 X-Exchange-RoutingPolicyChecked:
-	nloZQ/AWdNyb7VlhU6QUYH6KEmKasPdoqsriRtVpAd41J0WVXC9lOFS910xL10sEnOIxI145bstpmC7+yF7S+TvYDpb/2zFbavSMYwPvdDcxKh74/cQN1CtSzHulu0hPKkQg71pXiS+ugRbtPss8ZLlg35RpzpRuoUM5o91vkEmdbVRiUQcC7qvYMQcGgX6XniQ7iCs6x4OWJCcwDcqpRooeTBi/fAwGX7lz07k/6V0LI1KMNjBO6pgJVbWyQLvRNNkDFNt0ltd2u+8iqjrKWu+xREzVXuzE72I12sqw3WY/YbV3mFgzH3sqXLjy0EWi04c0+ELmM8WLuFsXQLEFlQ==
+	b/QRzNPhGSDlxtAo/GENYmjIVDMmc3ChYKOQVlggrm2xkOq+qmnQLrqvy98ZH3k3aoNiySduRXn4Ab51FiRfbbicjXO/8zJaKVSCMLi5VOh/13Am+vtNmedD94vlXeNKniqorYQ+vUCFDYZD7HnBkuLZmYi2yeG70Aaj9b9XfeULAt9/hvBF/PM3AuZVc/t8ETaQasbhgbTJW20PyJ7NUR7pCD1Y9zIPlfoAoI3wRG2t7guHN34A2CTXGIr9m8mNAsrWhJ9PqWelorzJR+WmXcpCqrP3V2J/nvOdKItBmdzYU9gsB4W/UEaqijGqsiBVFp4YFKaiAmufW+43B9VNaw==
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	N6erE2r0KMgGojQabw16Ng+5373qK8EivCyG2glI7V6aix/d/YsXovaq3ANXhWJso96YailMCeCUAyYMJv+BQdkUcVRP7IHOZn9V+D5+T/A0KDQrgKeUbVWBjyn2hqYTGcCdGlCp0IEbDLsQ9Bvbawk0J9ClBVFhJ5VyoMQLDAkTbLHJDfLlZRWUvXnD7RdvuTc0XhnEfVVLcU+fhV0mXx7kaDBEijSF7xRhECKMwAokEXipMlBXIJvXOprnFvP4lde4mKrXM4Al8K21/T143DRwX9tnEmsemo0rogoI7PFG61haPeSVFTVMpS5SUI4lykiOF5fSmjzQuBc3d+HjJDXXwdKLmbsdXwwYcXnCkt2xONrDn9qvUQMOgwGM+cEZxw7UlkFfrYs2fwXciJpobaFPqxoD3sDhACmTPw9NRago58oLsm7TorUD407KL+K1+WWOA9fGJQ1TdxUPkoKXeSCKQ6GM45Ka8i/whRL0DO++hbkGwRQ4WpAzdefL/oxl53zVziNLgksemMgLHzQnr8cPBwG71jBOf58hTEGp/rTKxfFfdaNN2+H/tFq0p6yfweCTVbz8xkkqJAKpQQ8mryqqgDhcQFK0UICGl7R0TEA=
+	7XrAD53bLas1eZUDJwN4bkS4RBxOrlyp4sHlh9fOszx+XCcUXkoMDK4srpAJwHoOrrrzLgZGUTiHTufZw47cwpCm1ICYo/p+11M2/fWmYKvvJKvJ5y9hb/8isWot3ByfmpKEZOpq8dN2Wi5mQe5Nzu4vfrtsZAASmuMtMztuKmzG4rDvFwLm/zfbd6R+ZTbWwdHM0xz0jV5ErvPvYvuJjTe7ZhVRhsIRFzZhoX7Cg41okluRwEJKE/S3DQr6EGF5aThUJSxZc6PYxof18DtqLv9736WP1axOLCMg3ZtU9qnZrLJBDnge0vg1rAIbl11x6+rxtsFjZfTNKfWAlHOK8zapKi/EVdLOX93RL+BYO0b3BNBfOU4ssMdW/fDmorHFQ8BRD9fxYSqrooumvuKDN4Ob7qenDg8PIOyit45X9kHFlf9/JhzIumXsA2ZLgm4Sh5gBn6CWFp54XGmAFTcUvDF+xiSE9XR8bOspKV5Wu/jpc/As9UlFCwpxqMqu2iTBWeBDIZpYT7VhAyu1ExWV14xNTKVP2gvr84q/3A8MZUlhvVLDoLaKHpJj6JG5/+emS2lXsuemk/g5C0fpf9qylyGLwa/ae79jj/JDjVtcDRI=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 098040cd-8868-4a72-24db-08df54c72ff8
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1587dae0-961a-49f1-8f29-08df54c72e28
 X-MS-Exchange-CrossTenant-AuthSource: SN6PR10MB2557.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 01:04:19.2248
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 01:04:16.0448
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: sduZ9L+CaFlE8aUGovCalKzxniipIywMIb3u7ydRFDuBiu0eOYv3mAxudHcAmPevCyw/pTH6Utz7z+ryfJV0D2aoMnIdH49dAY+THtzyKEg=
+X-MS-Exchange-CrossTenant-UserPrincipalName: ALlom0xmW4gxYU05qIsmSA0oh6Y2nr5txAKnN2JI9ZmDz755VCEGShZLCOgU+5zN8aJCCqP6LgJgur/V+0OJJUO43WOd9yf8chAeyx1UA64=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR10MB6743
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
@@ -213,68 +213,292 @@ X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
  spamscore=0 adultscore=0 suspectscore=0 mlxscore=0 malwarescore=0
  lowpriorityscore=0 bulkscore=0 mlxlogscore=999 classifier=spam adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080004
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAwMyBTYWx0ZWRfXyQrJzZ7t58hj
- ojCeu8WfwB9le8TnwqBL4zO6LXwWWDVWrj13qpJv/h+oVEfzO2jLxfk0mRHKs1MsF6l80magyc4
- PSDur17L+tz7C3jUr9i7cOp/eqmp/TyMtDt0OLOHMEYMNQ75ACQB
-X-Authority-Analysis: v=2.4 cv=LP/z05W9 c=1 sm=1 tr=0 ts=6b17579b b=1 cx=c_pps
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAwMyBTYWx0ZWRfX3Ux4+sDZSyY4
+ raNuGe/Et5LdXZUdGnaVW8AfkNb/uRLtFnB2JI0SpqMSC6gSlxVFiwmzbp2+HVW+U3rs+vh9yaI
+ OB/mVvJVQLjWvBkEUHNYlmjJzbY1sggX+J+lXI5CsZ5BUWis+BYa
+X-Authority-Analysis: v=2.4 cv=LP/z05W9 c=1 sm=1 tr=0 ts=6b175798 b=1 cx=c_pps
  a=WeWmnZmh0fydH62SvGsd2A==:117 a=WeWmnZmh0fydH62SvGsd2A==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
  a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
  a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
- a=o5oIOnhZENCTenyL_yNV:22 a=yPCof4ZbAAAA:8 a=KdvQrUVXbUPMZC5vbCwA:9
+ a=o5oIOnhZENCTenyL_yNV:22 a=yPCof4ZbAAAA:8 a=IMduq9IABdDanU3bb0sA:9
  a=WmVTiCyuxqgg3mnwYu6p:22
-X-Proofpoint-GUID: 1m37eRI6W1SCA_qFwdDiy6IfFCCxwSE9
-X-Proofpoint-ORIG-GUID: 1m37eRI6W1SCA_qFwdDiy6IfFCCxwSE9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAwMyBTYWx0ZWRfX/QCDabpgw9Im
- iK+IL+xYCzravGUfV4jS6GUMb4Gnco6/p+0P03G7pZeFFD8M7/QGwsPfu7qSmqzROnEAsHwwOhf
- qSle+lzBOZ5s9p+8FVlAxMp0AwP+CAFfaaJOOr05DnY0wphp4wMH887wxf15wzC0Ad0NipFJ07R
- hdq19eV2L7IhR1UJKrzDT8H5bFROHElcmxN85maT+ZkF34iO+Hf2NGd+3ePadSNaFy2hyK0Uhc1
- T5vDq5LMf1iHfHX8nWZNha3mnK/V6fK+Ov5Kp1p3IRw6X/cdRkSyypb0XFrCEKgqTEfMxDtoHhI
- QqEL/50njYETSfLCJtxz4Y+onqJBiBAKY+xs43f2FoGdMK0wEoDMGZKITAAlfiTgl9MZJcG5q8z
- yN5sk4rDPaDpn+4f3Gg7kBNK/ee1xc1W0kAFVGazMwO2kL7Fm6xyyiTmrLYwGsOZQoRu7B4+VwP
- MbAMZNUQddUTYdpH7/w==
+X-Proofpoint-GUID: PF2-khFlEayqofWV5sLduqFqd-2rBEif
+X-Proofpoint-ORIG-GUID: PF2-khFlEayqofWV5sLduqFqd-2rBEif
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAwMyBTYWx0ZWRfX3ntOlJHjzWYH
+ 6c12DbwR9F3L86TnAXGcl4w7PH1UTgZ1XnCZWHxuiGVNf4Az2lpx5mx8YSeNLSGiDaZAQI5aprH
+ CrmOeI7mq7AM6tyVut6DomY7Onns37qMT9z7U/nPuoJRGbX8edEW/1UUO14AawI6hMUqdktp7p4
+ I1wu4qJVXM9NHJy0BQLA+I4EGHhvxlXqV4V/G3jA4LEEpGpa9jmIVL/LLNzCy3AP0EI0V9tIF19
+ 06F6rR6g/I7fQ0gu1PgMmZWLP8ARVhVgU4MtX5wN6y5uCumgoQXrlkvlyCPv5B/E3GjANY9UWd0
+ PBPDy7Uei7wv/kqZ48odbK4Ec4ZHAx0kjRqIjavyz4cpxrH7Kng6tRmPEVQtw22iZTEjUubC1xi
+ WrMxT/FyupvBAkbIxwOeuVseVDIE6XT8Qy7VsqjkQCHWUdIupICqjC8n/rZ/k66i2a2959vzafr
+ +ex98ei1alPxVa16G6w==
 
-The kallsyms tables grow between the initial link used to generate BTF
-and the final vmlinux link. Their .rodata input section currently
-precedes the scheduler classes and read-only-after-init data in the
-output .rodata section. Growing the tables changes these variables'
-offsets within the section after pahole has recorded them.
+Global variable BTF can be useful to debuggers without being needed by
+the BPF verifier. Add --global to move non-percpu VAR and DATASEC
+records, together with their declaration tags, into a .BTF.global file.
+Keep the supporting types and per-CPU variables in the main BTF, which
+is the status quo. Enabling global variables via pahole does not add new
+supporting types to the base BTF: it only adds VAR, DATASEC, and
+DECL_TAG entries pointing to the new VARs.
 
-Emit the tables in .kallsyms_rodata and place that input section at the
-end of .rodata, after the other variables. This keeps their recorded BTF
-offsets valid across the kallsyms link passes.
+To do this, reuse the existing coloring logic in order to produce a
+.BTF.global extension which depends on .BTF, and is a sibling of
+.BTF.inline. Unlike the inline case, we do not need to do any generic
+color propagation: we're directly marking only the entries that should
+go into the .BTF.global extension section.
 
 Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
 ---
- include/asm-generic/vmlinux.lds.h | 1 +
- scripts/kallsyms.c                | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ tools/bpf/resolve_btfids/btf_colors.c | 30 ++++++++--
+ tools/bpf/resolve_btfids/btf_colors.h |  4 +-
+ tools/bpf/resolve_btfids/main.c       | 83 ++++++++++++++++++++++++---
+ 3 files changed, 101 insertions(+), 16 deletions(-)
 
-diff --git a/include/asm-generic/vmlinux.lds.h b/include/asm-generic/vmlinux.lds.h
-index 3eb732942d699..41a57914838d6 100644
---- a/include/asm-generic/vmlinux.lds.h
-+++ b/include/asm-generic/vmlinux.lds.h
-@@ -485,6 +485,7 @@
- 		. = ALIGN(8);						\
- 		BOUNDED_SECTION_BY(__tracepoints_ptrs, ___tracepoints_ptrs) \
- 		*(__tracepoints_strings)/* Tracepoints: strings */	\
-+		*(.kallsyms_rodata)					\
- 	}								\
- 									\
- 	.rodata1          : AT(ADDR(.rodata1) - LOAD_OFFSET) {		\
-diff --git a/scripts/kallsyms.c b/scripts/kallsyms.c
-index ecb444078c1ca..2de372b7e7980 100644
---- a/scripts/kallsyms.c
-+++ b/scripts/kallsyms.c
-@@ -400,7 +400,7 @@ static void write_src(FILE *out_bin_file, const char *out_bin_name)
- 	long bin_start;
- 	char buf[KSYM_NAME_LEN];
+diff --git a/tools/bpf/resolve_btfids/btf_colors.c b/tools/bpf/resolve_btfids/btf_colors.c
+index 5d307d70e7f22..2ba456cf43d73 100644
+--- a/tools/bpf/resolve_btfids/btf_colors.c
++++ b/tools/bpf/resolve_btfids/btf_colors.c
+@@ -79,18 +79,19 @@ static void remap(struct btf *btf, const __u32 *id_map, __u32 src_start_id)
+ }
  
--	printf("\t.section .rodata, \"a\"\n");
-+	printf("\t.section .kallsyms_rodata, \"a\"\n");
+ /*
+- * Split the `src` into `main_out` base and `inline_out`,
+- * according to `colors` array. Relative ordering remains
+- * the same as in `src`.
++ * Split src into a main BTF and sibling inline and global extensions,
++ * according to colors. Preserve relative ordering within each output.
++ * Both extensions refer to the final main BTF, never to each other.
+  */
+ int btf_split_by_color(struct btf *src, const __u8 *colors,
+-		       struct btf **main_out, struct btf **inline_out)
++		       struct btf **main_out, struct btf **inline_out,
++		       struct btf **global_out)
+ {
+ 	LIBBPF_OPTS(btf_new_opts, opts,
+ 		    .base_btf = (struct btf *)btf__base_btf(src),
+ 		    .add_layout = btf_header(src)->layout_len != 0,
+ 	);
+-	struct btf *main_btf, *inline_btf = NULL;
++	struct btf *main_btf, *inline_btf = NULL, *global_btf = NULL;
+ 	__u32 start_id = opts.base_btf ? btf__type_cnt(opts.base_btf) : 1;
+ 	__u32 type_cnt = btf__type_cnt(src);
+ 	__u32 *id_map, i;
+@@ -98,6 +99,7 @@ int btf_split_by_color(struct btf *src, const __u8 *colors,
  
- 	output_label("kallsyms_num_syms");
- 	printf("\t.long\t%u\n", table_cnt);
+ 	*main_out = NULL;
+ 	*inline_out = NULL;
++	*global_out = NULL;
+ 	id_map = malloc((type_cnt - start_id ?: 1) * sizeof(*id_map));
+ 	if (!id_map)
+ 		return -ENOMEM;
+@@ -107,7 +109,7 @@ int btf_split_by_color(struct btf *src, const __u8 *colors,
+ 	btf__set_endianness(main_btf, btf__endianness(src));
+ 	/* Copy MAIN and SHARED marked types to `main_out`. */
+ 	for (i = start_id; i < type_cnt; i++) {
+-		if (colors[i] == BTF_COLOR_LOC)
++		if (colors[i] == BTF_COLOR_LOC || colors[i] == BTF_COLOR_GLOBAL)
+ 			continue;
+ 		err = btf__add_type(main_btf, src, btf__type_by_id(src, i));
+ 		if (err < 0)
+@@ -131,13 +133,29 @@ int btf_split_by_color(struct btf *src, const __u8 *colors,
+ 			goto out;
+ 		id_map[i - start_id] = err;
+ 	}
++	global_btf = btf__new_empty_split(main_btf);
++	if (!global_btf) {
++		err = -ENOMEM;
++		goto out;
++	}
++	for (i = start_id; i < type_cnt; i++) {
++		if (colors[i] != BTF_COLOR_GLOBAL)
++			continue;
++		err = btf__add_type(global_btf, src, btf__type_by_id(src, i));
++		if (err < 0)
++			goto out;
++		id_map[i - start_id] = err;
++	}
+ 	remap(main_btf, id_map, start_id);
+ 	remap(inline_btf, id_map, start_id);
++	remap(global_btf, id_map, start_id);
+ 	*main_out = main_btf;
+ 	*inline_out = inline_btf;
++	*global_out = global_btf;
+ 	free(id_map);
+ 	return 0;
+ out:
++	btf__free(global_btf);
+ 	btf__free(inline_btf);
+ 	btf__free(main_btf);
+ 	free(id_map);
+diff --git a/tools/bpf/resolve_btfids/btf_colors.h b/tools/bpf/resolve_btfids/btf_colors.h
+index 56a85a242d6bd..ae0daf6ac7fba 100644
+--- a/tools/bpf/resolve_btfids/btf_colors.h
++++ b/tools/bpf/resolve_btfids/btf_colors.h
+@@ -9,6 +9,7 @@ enum btf_color {
+ 	BTF_COLOR_MAIN = 1,
+ 	BTF_COLOR_LOC = 2,
+ 	BTF_COLOR_SHARED = BTF_COLOR_MAIN | BTF_COLOR_LOC,
++	BTF_COLOR_GLOBAL = 4,
+ };
+ 
+ #define BTF_SHA256_DIGEST_LENGTH	32
+@@ -19,6 +20,7 @@ void btf_mark_reachable(struct btf *btf, __u32 root, enum btf_color color,
+ 			__u8 *colors, __u32 *worklist);
+ 
+ int btf_split_by_color(struct btf *src, const __u8 *colors,
+-		       struct btf **main_out, struct btf **inline_out);
++		       struct btf **main_out, struct btf **inline_out,
++		       struct btf **global_out);
+ 
+ #endif
+diff --git a/tools/bpf/resolve_btfids/main.c b/tools/bpf/resolve_btfids/main.c
+index 919b301e88f3e..709e77b3460a0 100644
+--- a/tools/bpf/resolve_btfids/main.c
++++ b/tools/bpf/resolve_btfids/main.c
+@@ -150,9 +150,11 @@ struct object {
+ 	struct btf *btf;
+ 	struct btf *base_btf;
+ 	struct btf *inline_btf;
++	struct btf *global_btf;
+ 	struct btf *orig_btf;
+ 	bool distill_base;
+ 	bool extract_inline;
++	bool extract_global;
+ 
+ 	struct {
+ 		int		 fd;
+@@ -1829,23 +1831,77 @@ static int color_btf(struct object *obj, __u8 *colors)
+ 	return 0;
+ }
+ 
+-static int extract_inline_btf(struct object *obj)
++static void color_global_btf(struct btf *btf, __u8 *colors)
+ {
+-	struct btf *btf = obj->btf, *main_btf, *inline_btf;
++	const struct btf *base = btf__base_btf(btf);
++	u32 start_id = base ? btf__type_cnt(base) : 1;
++	u32 type_cnt = btf__type_cnt(btf), i, j;
++
++	/*
++	 * BTF has always contained all data structure types, regardless of
++	 * whether they are referenced by a VAR. Enabling global variable BTF
++	 * does not introduce new types other than VAR or DATASEC. As a result,
++	 * there's no need to propagate colors from the VARs down to referenced
++	 * types. Mark the percpu data as MAIN and all other VAR / DATASEC to be
++	 * included in the global output. Since the same VAR could be referenced
++	 * by multiple DATASEC entries, be sure to avoid overwriting a MAIN color
++	 * with GLOBAL, as that could break a percpu DATASEC reference.
++	 */
++	for (i = start_id; i < type_cnt; i++)
++		if (btf_is_var(btf__type_by_id(btf, i)))
++			colors[i] = BTF_COLOR_GLOBAL;
++	for (i = start_id; i < type_cnt; i++) {
++		const struct btf_type *t = btf__type_by_id(btf, i);
++		const struct btf_var_secinfo *vsi;
++		u8 color;
++
++		if (!btf_is_datasec(t))
++			continue;
++		color = !strcmp(btf__name_by_offset(btf, t->name_off), ".data..percpu") ?
++			BTF_COLOR_MAIN : BTF_COLOR_GLOBAL;
++		colors[i] = color;
++		vsi = btf_var_secinfos(t);
++		for (j = 0; j < btf_vlen(t); j++)
++			if (vsi[j].type >= start_id &&
++			    colors[vsi[j].type] != BTF_COLOR_MAIN)
++				colors[vsi[j].type] = color;
++	}
++	/* Mark DECL_TAGs the same as the VAR they modify */
++	for (i = start_id; i < type_cnt; i++) {
++		const struct btf_type *t = btf__type_by_id(btf, i);
++
++		if (btf_is_decl_tag(t) && t->type >= start_id &&
++		    colors[t->type] == BTF_COLOR_GLOBAL)
++			colors[i] = BTF_COLOR_GLOBAL;
++	}
++}
++
++static int split_btf(struct object *obj)
++{
++	struct btf *btf = obj->btf, *main_btf, *inline_btf, *global_btf;
+ 	__u8 *colors;
+ 	int err;
+ 
+ 	colors = calloc(btf__type_cnt(btf), sizeof(*colors));
+ 	if (!colors)
+ 		return -ENOMEM;
+-	err = color_btf(obj, colors);
++	err = obj->extract_inline ? color_btf(obj, colors) : 0;
+ 	if (err)
+ 		goto out;
+-	err = btf_split_by_color(btf, colors, &main_btf, &inline_btf);
++	if (obj->extract_global)
++		color_global_btf(btf, colors);
++	err = btf_split_by_color(btf, colors, &main_btf, &inline_btf, &global_btf);
+ 	if (!err) {
+ 		obj->orig_btf = btf;
+ 		obj->btf = main_btf;
+-		obj->inline_btf = inline_btf;
++		if (obj->extract_inline)
++			obj->inline_btf = inline_btf;
++		else
++			btf__free(inline_btf);
++		if (obj->extract_global)
++			obj->global_btf = global_btf;
++		else
++			btf__free(global_btf);
+ 	}
+ out:
+ 	free(colors);
+@@ -1947,10 +2003,10 @@ static int finalize_btf(struct object *obj)
+ 		return err;
+ 	}
+ 
+-	if (obj->extract_inline) {
+-		err = extract_inline_btf(obj);
++	if (obj->extract_inline || obj->extract_global) {
++		err = split_btf(obj);
+ 		if (err) {
+-			pr_err("FAILED to extract inline BTF: %s\n", strerror(-err));
++			pr_err("FAILED to split BTF: %s\n", strerror(-err));
+ 			return err;
+ 		}
+ 	}
+@@ -2120,6 +2176,8 @@ int main(int argc, const char **argv)
+ 			    "distill --btf_base and emit .BTF.base section data"),
+ 		OPT_BOOLEAN(0, "inline", &obj.extract_inline,
+ 			    "extract location BTF into a .BTF.inline file"),
++		OPT_BOOLEAN(0, "global", &obj.extract_global,
++			    "extract non-per-CPU variables into a .BTF.global file"),
+ 		OPT_BOOLEAN(0, "fmodret_scan", &fmodret_scan,
+ 			    "tag the functions which return errors as fmod_ret targets"),
+ 		OPT_STRING(0, "fmodret_deny", &fmodret_deny, "file",
+@@ -2223,16 +2281,23 @@ int main(int argc, const char **argv)
+ 		if (err)
+ 			goto out;
+ 	}
++	if (obj.global_btf) {
++		err = make_out_path(out_path, sizeof(out_path), obj.path, BTF_ELF_SEC ".global");
++		err = err ?: dump_raw_btf(obj.global_btf, out_path);
++		if (err)
++			goto out;
++	}
+ 
+ 	err = fatal_warnings && warnings ? -1 : 0;
+ out:
+ 	free_btf_links(&btf_links);
+ 	/*
+-	 * Free BTFs in reverse dependency order.  inline_btf borrows obj.btf;
++	 * Free BTFs in reverse dependency order. global/inline borrow obj.btf;
+ 	 * obj.btf can borrow a base owned by orig_btf or obj.base_btf, and
+ 	 * orig_btf can also borrow obj.base_btf.
+ 	 */
+ 	btf__free(obj.inline_btf);
++	btf__free(obj.global_btf);
+ 	btf__free(obj.btf);
+ 	btf__free(obj.orig_btf);
+ 	btf__free(obj.base_btf);
 -- 
 2.52.0
 
