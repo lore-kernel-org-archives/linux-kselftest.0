@@ -1,110 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.8
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796751477;
-	b=JYBJvWsYbro6EZtBB/Tpna3ohlHrS3YfbjDxi9lSD1MPzTkC2dFwBBVInuYNIZz/nl6P
-	 8lH9ns7F0oABguoXehZBcmI0FGBwt2M9velEAQmq7X+TOO/uLTCo5xwBT8axFWOmwAs4S
-	 b3D0c69Ooyjiz9X29SLZCrrsVwczb11aLkm5+09lgi0oVCjy9UVc3RrtagFs8Xjv7/Qpl
-	 saKrqTnpR+IDDb/4hwNSbv+9ILBpq6/JkGmPLH0BT1r39cCG9KXjP+UliGuvozwnh/MXC
-	 X3yOx4b7yCd1azk9Hx/W3o3C8S0LRHY2wKBq8GPoiSSPOklsLALClnHrc90oOvWkeFg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751477;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7RodN+NH66FrB19VWt1XXYBrd+U2f/l7vVRpwfapPms=;
-	b=ZIuiOLkuhXay0jZxnP6oY2YA4J0DOTHgHghQf7MdSSt1exwDUbWDIRLNrpUdemnfMkVq
-	 JZlIILqcSAIMhC3lQZ5hcQ1kkWpmjSdh49i/DYBL1LR2yVREE2YtA7aObZoThlmRC9P9c
-	 jrAWL4SJYrDrU5Lolrz2DLxNGTc51rR/a2VlDFaQYo2J5MPAiLyfKdaFGZhvq4S/KEvgK
-	 a9B67itUSR2pecD3fo4DPMZZWPPGunnEYAr6RRe1rQf/bIapdRFn/Vd6B4WMelGi1WdLi
-	 IVijjwqVncFL+9xrvErD3YbTfwWW2BHJaQe5t+vanhhzGSwTrkm2yWW17QQoH1EbHng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UfB23nYc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.8
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012008.outbound.protection.outlook.com [40.107.200.8])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796751600;
+	b=biC4n+F1gHyZDUmkxNyAGGFo6xpBRsGLvn7Sn/IbvtdnFMMJEdZ+Muc8X5fQqOKfU1du
+	 VrCFBuU6YEbavPLYSE7HgKl7AFrYyFnIAGmVuwbSVU9U6aiXQxZsBW/Nj1GJ2kEIM3tXx
+	 amJPrM0+CHGTmQDnKS6qGBryk/q2CYvpOdFVgO07lCBXO5sdBF+OmESnyJ2IkK5TuHxl5
+	 wELkkftLTnr6c2ewxRmARZp2w5hf0QS2Kbp/U+tX1FyXzAbdS8ua+VABrmzS4XRGXr/l7
+	 PZ/1rZb7WSetuZpHI4hrks/TqYG0O99mVmIJ6CHjoNB/q4p7rdUzaGHWPWGKl/+Lzvg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751600;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LgeJym42kV79/ZxDCm1kZDuxjJ+LbT6rz1BHGkaHlIc=;
+	b=vc59HCTrLINwBcRgXowU2N1utEWt64jlCByko0xmFUBhiM697qWr8XA8OELfP5jHuqeC
+	 agosRs50BfILxfIPcYI2JWGyO9SZQVhzsVdGIoEh+UndTPmi8exAGqheu1slPlwdXDEWt
+	 HKW6hhlSEzWsO1RBfaYpwaA10+0IG44/0y4+0zxAeUAM4dj2Bf0JUbtjGKrd9qUOiYWGX
+	 ePclybuVYJ4U76LoM+isocG7CHjCL/vublhXsr/LvDrooKzxZhl/NcISAOmUSCqko0vyv
+	 yOdwSUn2nC0rH13iYBPsqM0gOd5oafv9FYKEDu5jUVGLEO64NPU2Wa+OfXHcc9bSsqw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XZj7A8tg;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE02606A31D;
-	Tue,  8 Dec 2026 17:37:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AE02606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFDF6606A31D
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 17:39:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFDF6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UfB23nYc
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AbhA5DIP7tvKykX9WO6oIrnDCIfitnP/LFfStpg2hHWHWG+GjpEHhY9Xazn1LEFBzLZzmFLAsXcEmIunImheaZmC5FA7o8N2AbYluRjPGT/bxV7sGZzl4UF66FsHPdmMWh7ujxZTekhePEdnOJyC1wZap5iVg3BWb/t2XLwO3Jr+06q0EN3aj0eAxW8IZh1QRE58aj33/4eG1KEuiFzipC7PIPgfOQH1b16Hpti4dNid3JcNlYsspaJYYCuFX6My+binXLS8CvxDg5/svUrmMp9MD33A0eEpTDoexgwPakxyZ8sr4mcEBuuY16nnp6t+Uqsn3kNJONeBAy5YEhK4Hw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7RodN+NH66FrB19VWt1XXYBrd+U2f/l7vVRpwfapPms=;
- b=iW5cjfIPn2lU6bH/KkpLKtPFgFxs35/U+bpOruHdPo5VupNHUTGVNTuBRGmzX9zw90hYwrKACGjR8IWdP56Ps4M3YvfQOEo6joeAwo+UBFtmhLeMBCqwwWcj4J/Yy1XE3pbLyfyXpI7flkBZRCrTlosHwPxAYwh8eTT/uOtYEF2lSELryRiCfaHvTIuph/ku/44gVGRVuifbBjMuCCSWr64FhWo6sMEnFeOLnC8C0nDp1O1hmTcNxbsQatoN7GqKgsGf4obznt9dM/fvMHdWBnwF114qy+zWoZf2PAX1Rh7vH8eoQUSbgGFhAYhip2nE1Nb9R5vsz8kuLjcbDb2+xw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7RodN+NH66FrB19VWt1XXYBrd+U2f/l7vVRpwfapPms=;
- b=UfB23nYc5NORMkvNoU/QEpF8tXkx11HMNf0SmzBPxZ2ACIbzNR4SaiKTIruGnuQD5c0DogjM4/HCvWjOc3V+IuLdCsKmXWD/ejsIGcA+cG5yzRyrUt2z5HUNoOs1C2+8BK/Y+2ox0RrhodGk4YSVEllp31f+/yp3LJ7eXHSb0k7+Cv7Lwb9LNHyt/XprjKOj0/pQS/TRtv3yigkAqxqUAqFjNyptJDoGBm3EgcmvRs4dWxEa85YqZYeQf00y1t+5nezPl18O/6uKEHVM+5aUErQAbRuZ1IXoddliaVW4ajRRFGE/sGNjVAvvUR2oNEdKAV0s4Sua1VlkQ25HHFcx1g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by MW4PR12MB6777.namprd12.prod.outlook.com
- (2603:10b6:303:1e9::17) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 17:37:51 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 17:37:51 +0000
-Date: Tue, 8 Dec 2026 13:37:50 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Tom Lendacky <thomas.lendacky@amd.com>
-Cc: Borislav Petkov <bp@alien8.de>, Michael Roth <michael.roth@amd.com>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
-	kvm@vger.kernel.org, linux-coco@lists.linux.dev,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	Lukas Wunner <lukas@wunner.de>, Ingo Molnar <mingo@redhat.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XZj7A8tg
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso10358185e9.0
+        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 09:39:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796751598; x=1797356398; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LgeJym42kV79/ZxDCm1kZDuxjJ+LbT6rz1BHGkaHlIc=;
+        b=XZj7A8tgSTnQrzw4ymsJ+O7jWpmEA+qcoep1EletDGeuxCl5cI5uwO1ibsv4QqEL+D
+         PRRgFcPzPCpA64S4nWC1atknJGpyzTRwkoEdp0I9oCkj7VbewCF469bkVFAxxoKZwZZh
+         QOgHfAytnwWAAoLBYOsqxNf9pEQ7qekNyvqTmF7EvsbpMUEvRLZgHOSS6S55+ZYmCgXg
+         pav+3GA8sd8uCooXIjnQEXhy9FfS79nhxL/Tzu3yMK3JYBFuZz5LFfrltBHx3NzLaWcX
+         OD6sjzhGkNkdhSA/6TKdBxAjJUAat8tyHL/sbddmAFjrMmCDkkjKfxhaDITnJPBNIg2L
+         AejQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796751598; x=1797356398;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LgeJym42kV79/ZxDCm1kZDuxjJ+LbT6rz1BHGkaHlIc=;
+        b=wkaBfXzELLaVdIdFrovGXUCUkgayjDr7MaJ9PbSmVxGrMhKUhcALQ5L2YLUdlUI3r6
+         VFzt8pBsLUca2rzJVuB76o1M9hGXg/z07beECRnkmVAvtfYSodQ/O3QrSCtvK0djUwSo
+         JcuJG8tpQEaTIr/87fMGb8PflU2BnJcZLx1H+jdXgszsiuMsZhvtxaXQiO0/6zdExlzT
+         hekxJAX4SSGPjE1fZd6EAq/vVttc1DB8DgBa1U66XnTt8xyOBDCHbaSNcdBzeVc4ljqj
+         sAz0tpkGripMAbw2LaRcZWlL9rrHVLQBaNyOW2JxgCijY3rTpPLPFw9nBmFl5iMXlN2y
+         OxlQ==
+X-Forwarded-Encrypted: i=1; AL+hErEgVntMFruS/+EeiM5UxG7kvYOhuYT6gif4yNTSkDJFt+mIybrX/P03xkWguk7ajONHQ0YVyosD20pfFkj0Yks=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8r2MkvkwLKuJDmy74zOsPCQ0d4RlfieM1iGhaZ49o2CtjzxwdR
+	URPiIrIoSK7twnO6ahQHUEWYYMd12AijqX5dbmGkhYfOJsKuvB8chR95M/btOxe1
+X-Gm-Gg: AZFdTZfCDj5oUWohdtfNWcqgkMD9H4hX+MHaFSbnBvNoO8dNK5OA4mArb07JcB26NY/
+	J84fJA7muDh5y1pRq8/tUZr0qeiAfukqj7ea6qYpo/5aFq5RMDIFHtgl3qwliHbfzJsuHB2ue/+
+	vKSRgE4vH55bsGRwty8BGVxH2G6y9g+cFwX+3igwHph/B8Hf0HF5YAIPdKH59/uso88B5UbtHje
+	vdZ1rAQT9I44RsgLuV6uGRXkg9cakS1gkKCh2+Vn6kzmNq3fLU1Az10Mc2E9e13TZIAZx1zSjAd
+	SWdE2YegFq2KJvVtlr6ko6X2Y9SQacjF6IsovAhcBRemNIXHBjmpRwRSha82+ju2S9ieBTKuxVx
+	xmfA2qlX7HrO8V7+nUExJT2qiGvLaeaPkxCbmjtZokj8z8npfBVHQ8FFfLCXBIgGsrvRGYlAc5n
+	V10YK92Yvs6AxkLdgJ1wyi+ILs3x5iBBRIT0aBYjpNn2mxmC93eihC70JROfL0zVLghDSoVJvut
+	w24NpT5ghHCw/8BYvF81nEKQiDTZAkE93yCTT6Ck10z1uK2M5fyxH0YppU3qUKygA4zHVC1k5OB
+	oD3JzQdPfGcPL3hDW4u0+x2wFChrBxjkrvi2whJ6dRjWU8JtJ7+WLSkpOMtcAwATOOsQZuFH0Ln
+	/Jg==
+X-Received: by 2002:a05:600c:354c:b0:4bb:ab2c:67f7 with SMTP id 5b1f17b1804b1-4bc0ed1c1d4mr1187855e9.8.1796751598180;
+        Tue, 08 Dec 2026 09:39:58 -0800 (PST)
+Received: from barros-lenovo-ideapadloq ([2001:818:ea89:7900:b672:72b5:959d:7309])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0295c5036sm407993f8f.43.2026.12.08.09.39.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 09:39:57 -0800 (PST)
+From: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	David Hildenbrand <david@kernel.org>,
+	liam@infradead.org,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
 	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
-	Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
-	Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: Re: [PATCH tsm 4/4] attestation: Move AMD SEV Guest tsm_report driver
-Message-ID: <20261208173750.GE139675@nvidia.com>
-References: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
- <4-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
- <20261201030553.GIaw45kbbzhKzVJ1gr@fat_crate.local>
- <20261201130704.GE114472@nvidia.com>
- <20261208155029.GA945960@nvidia.com>
- <007400f5-e6fe-4bee-9b12-269d63eb2e13@amd.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <007400f5-e6fe-4bee-9b12-269d63eb2e13@amd.com>
-X-ClientProxiedBy: YT4PR01CA0426.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:10b::10) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+Subject: [PATCH] selftests/mm: don't hardcode /mnt/huge in hugetlb cgroup tests
+Date: Tue,  8 Dec 2026 17:39:52 +0000
+Message-ID: <20261208173952.565813-1-bxrrosbusiness@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -114,96 +104,158 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|MW4PR12MB6777:EE_
-X-MS-Office365-Filtering-Correlation-Id: ed25ea8c-3d4a-469c-a105-08df5551fbe0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|4143699003|11063799006|261009223027099003|3023799007|18002099003|22082099003|261022075727099003|10067099003|261028144727099003|56012099006|261021135927099003|261026140227099003|261026121527099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	AzIppdUCLLmUoBZyeIJxPsOg+HuLGPU8nTSmoIwkdq1ccgaKJoVxRI8YCb73IMN9VTJIkjuEBPxKaKI0AScF3eRqWvG2CoD2/LfvR6CH+q3Z0ExbBjqGptELYa3f6atTlhbVn65Md9lJ5bwmKNYSBH5f2aztbFzRI+fVArn4tx5R/mPei4ZLdSWtog/E2bzoKWOfPEdFLgFw6SDoANqSloCj0A/Xf64uABC1mfpno02lRS3qLDJ1hWP1/GmZf2aPKHbwooI6jJIhZ8UjBO3AWzmnVJYGAmLH3PzibkvGsYQPzWHraB9EK5odiTuUz2DZ2bix7lkfy8JIahqtrZUgv/pLuIFqa3gkWbikWxfhHelV83X9/oCM9G4AQlWY/VPm6BbBwybzviW3ZgVhqAT/+Hi1nwywcHw99lo4z8WO2/syZHCnDuCclaCTyYoMfpk9Etp0CsAxGUxrZZtnk3aq9/P8DBN19hl0vffgpK9p0bCXmVanop2SS+Si0aDu7/kOektnsO+goZJSWyn6/8Xr85IQFT3q0/IzAj2JjP0NGGzv/LoO2Llzgt1n6H8ACDbhTD9qtQSoTY47FeT7sdsNkD3mfQyHVGZlVqtsRNGGARA499BMWrI8vK0WEz46E9VAsF2eTflbnHz8scDw6sTip9ynTP7btZSJFvodUKVwwTk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(261009223027099003)(3023799007)(18002099003)(22082099003)(261022075727099003)(10067099003)(261028144727099003)(56012099006)(261021135927099003)(261026140227099003)(261026121527099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?q8JEyJu+MWcwK4or8QTWf4ZZWhopXc8AeV0Q/RriodtyqjI6XbMSx1uMWeyK?=
- =?us-ascii?Q?6OMIv7FTe+yHUO7bLAG/4ZU54xSFJMdTKVePsQA+RaDq7rFQg/DfK/8uCQiN?=
- =?us-ascii?Q?knGo7hpzcS6SMtbT0CVqo6THIq3zGVN90omKnUWvjUCnsxxh7jqRNitLindN?=
- =?us-ascii?Q?HD1gKP4pbjts3UyzDnkclV3XgmO1CvsfAmSLNp85SKONsMvbpzF8inrxEM9c?=
- =?us-ascii?Q?wkqie5uUjbaqHj/SgZNdQk7WspruZWVLbepP4uodD2+QyVhIlpRdBi5FNgvg?=
- =?us-ascii?Q?QPMboISvKv3puU3QzdeDAo3BSc0QRypUCzlFD9P9U+VyA1vN9N6xs7lDz/b6?=
- =?us-ascii?Q?Wi0t6c2VRTQAcYz8DqkoLMyfbTduAAE8oKGQqNXsj1YVKc7kGN6mitGpUZCa?=
- =?us-ascii?Q?Q0UAwygWewBssaskpZ1WUhQIhaqUZ8nTgK+VKvRnmLR8L4xeVHFW+FJwIbKf?=
- =?us-ascii?Q?KwtNQNwvx021thkJObQigScXsNXRIRwTCfRq1AeM8R7uEoG4ckdRfqiahqIU?=
- =?us-ascii?Q?eI3NdLWf0t64yElva5pZ6Q1hr8m0T7EXbILHO1XPatuxucRjiqzhrEZj2E9/?=
- =?us-ascii?Q?BnetlajKvqmcFGnZuUj+CXl1R0BTqlgkCSps5sx06mKabQiZiXcVT6XhSRuP?=
- =?us-ascii?Q?BjQW7xs9vM7B5MOq9/eTDnk1kW0J9PLVEw4Hgd5qifbDwil1OKmnOQe0+hVu?=
- =?us-ascii?Q?JEkZLnUQNvnSTfUU0KzDvfzEyBKCe1/FV5Sb9hbI8/n+Op/sDx1MbKKpnPDw?=
- =?us-ascii?Q?TJ9dhUhSTrNHSEVtU08/nUIT4iJ2W1fI2QRlHfqajyVLJ5gUWxOgRki2AqZt?=
- =?us-ascii?Q?asWShuOoaG5ajMAJ0aH7pNhzvp78b01tVG8JN8S2dVKnh3DVDfOGt12kHi0K?=
- =?us-ascii?Q?VjWzB6fpgDjMLliKN4r9U3n2eZkhy8umFw/wtV89D5GyTLxqIxB+9YVCkYoR?=
- =?us-ascii?Q?RrQasxBwGD5wV0j2W//qHfK7mvgqmtu7uwEqK/BxFYGfARYWH/Bpkpdu9U2t?=
- =?us-ascii?Q?j8NuCY0zDzF7gnjJLiSSwTd5YdTfsb9bzzuqSzn6nl4CJYXuQ7/J8OPEx0FK?=
- =?us-ascii?Q?bD9bkkkLETsL9KGYwR7vIL1pQzD88deHyYBzlZwt9hi3QwLy0H0NhSsePHel?=
- =?us-ascii?Q?btMfUpQgVhLZDGqutDzIyVWqV/bGLwNhCsetybzKIFg8RZh6o7Yt8pjbFnfp?=
- =?us-ascii?Q?orynhn7vH+T00f01QIVWNMkDtIeaIkq9PTWZjr9nmlGTaR/0k6JRIZshQrQV?=
- =?us-ascii?Q?csaGwmbCHJnhXJBb43t5oiTZWAmq6xWImmJZtX9l3tIAA9m6i8jhyS+dE65B?=
- =?us-ascii?Q?9tnwkdokTByIM0TdMPLqB7cM0kgeTbtK6i8Q29UnGo9TuM7RGEVD1RcOvPoL?=
- =?us-ascii?Q?TH3QoAcG3DcLL5FtET7VFRLNFnkN95WgPKtvncocggXMB6T5KaQFd3ey4U5T?=
- =?us-ascii?Q?pO9elgRIiKf4tNqlxApBDdljC9LiwpTbr7s03KB8bOUkMZe9a2dZtzeqTqxG?=
- =?us-ascii?Q?l3qMRzn2sxn9MlBSmVFepdJWxk72yLcV7A3B9eeoTEJ4ribMdErCIQVZIxaC?=
- =?us-ascii?Q?k/TFWfHI6ZgUynP2EkpGXkBDD3hwLa+P2nLH1TT4ruXa39yhLFuAiGqQwhmB?=
- =?us-ascii?Q?5Zrm1/mKjuoVZNVBv8H4tfDN4bijdzVpXNG844ioSBXnea5NJhTn6cFrnY3H?=
- =?us-ascii?Q?8ykfp+WWZexV/06iTG78uDaDHN+ZO626MDp3c/EzsmWN174R?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ed25ea8c-3d4a-469c-a105-08df5551fbe0
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 17:37:51.7317
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xuATv1y4B9gQVMxRP5owq7rUAeW3SPuzjVE97Zmbx5o0WpH5seP+GX7bxxjgU63J
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB6777
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 11:33:16AM -0600, Tom Lendacky wrote:
-> On 12/8/26 09:50, Jason Gunthorpe wrote:
-> > On Tue, Dec 01, 2026 at 09:07:04AM -0400, Jason Gunthorpe wrote:
-> >> On Mon, Nov 30, 2026 at 07:05:53PM -0800, Borislav Petkov wrote:
-> >>> On Mon, Nov 30, 2026 at 08:52:24PM -0400, Jason Gunthorpe wrote:
-> >>>> sev-guest.c is the driver for the Root of Trust inside the PSP accessed
-> >>>> by confidential VMs.
-> >>>
-> >>> "The driver provides userspace interface to communicate with the PSP to
-> >>> request the attestation report and more."
-> >>>
-> >>> So "and more" is no more?
-> >>
-> >> What do you mean? The weird misc device is still there, but other than
-> >> the symmetric key derivation it is already all absorbed into
-> >> tsm_report and should be obsoleted.
-> >>
-> >> Is there some other "and more" I missed?
-> > 
-> > Are we good on this now, I'd like to pick up this series.
-> 
-> Sashiko has some good points [1]
-> 
-> The Kconfig option name changes from CONFIG_SEV_GUEST to
-> CONFIG_ATTESTATION_AMD_SEV_GUEST (which is a pain for distros) as well as
-> the default for that option.
+charge_reserved_hugetlb.sh and hugetlb_reparenting_test.sh mount
+hugetlbfs on /mnt/huge, which they create first. When / is read-only,
+as in a virtme-ng guest, mkdir fails and the tests fail:
 
-kconfigs are not ABI we can change them. Distros will follow along.
+  mkdir: cannot create directory '/mnt/huge': Read-only file system
+
+Use a directory created with mktemp -d instead, as both scripts already
+do for the cgroup mount point, and remove it on exit from the existing
+trap, now moved into a function. Its commands can fail when nothing is
+mounted, so ignore their errors, as charge_reserved_hugetlb.sh has
+set -e enabled by then. Also use the variable in the one place of
+hugetlb_reparenting_test.sh that still had /mnt/huge written out.
+
+In charge_reserved_hugetlb.sh, only unmount when the directory is a
+mount point, since it now exists before the first mount.
+
+Signed-off-by: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+---
+Tested in a virtme-ng guest on next-20261208 with CONFIG_MEMCG=y:
+both tests pass with -cgroup-v2 and failed before. I only tested
+cgroup v2.
+
+ .../selftests/mm/charge_reserved_hugetlb.sh   | 38 +++++++++++--------
+ .../selftests/mm/hugetlb_reparenting_test.sh  | 11 ++++--
+ 2 files changed, 30 insertions(+), 19 deletions(-)
+
+diff --git a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+index 65065b1377b2..812a7ba0d970 100755
+--- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
++++ b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+@@ -17,7 +17,13 @@ if ! command -v killall >/dev/null 2>&1; then
+ fi
  
-> And the module name changes from sev-guest to attestation_amd_sev_guest.
+ nr_hugepgs=$(cat /proc/sys/vm/nr_hugepages)
+-trap 'echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages' EXIT INT TERM
++huge_mnt=$(mktemp -d) || exit 1
++function exit_cleanup() {
++  umount "$huge_mnt" 2>/dev/null  || true
++  rmdir "$huge_mnt" 2>/dev/null || true
++  echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages
++}
++trap exit_cleanup EXIT INT TERM
+ 
+ fault_limit_file=limit_in_bytes
+ reservation_limit_file=rsvd.limit_in_bytes
+@@ -65,10 +71,10 @@ function cleanup() {
+     echo $$ >$cgroup_path/tasks
+   fi
+ 
+-  if [[ -e /mnt/huge ]]; then
+-    rm -rf /mnt/huge/*
+-    umount /mnt/huge || echo error
+-    rmdir /mnt/huge
++  if mountpoint -q "$huge_mnt"; then
++    rm -rf "${huge_mnt:?}"/*
++    umount $huge_mnt || echo error
++    rmdir $huge_mnt
+   fi
+   if [[ -e $cgroup_path/hugetlb_cgroup_test ]]; then
+     rmdir $cgroup_path/hugetlb_cgroup_test
+@@ -291,10 +297,10 @@ function cleanup_hugetlb_memory() {
+   fi
+   set -e
+ 
+-  if [[ -e /mnt/huge ]]; then
+-    rm -rf /mnt/huge/*
+-    umount /mnt/huge
+-    rmdir /mnt/huge
++  if mountpoint -q "$huge_mnt"; then
++    rm -rf "${huge_mnt:?}"/*
++    umount $huge_mnt
++    rmdir $huge_mnt
+   fi
+ }
+ 
+@@ -321,11 +327,11 @@ function run_test() {
+ 
+   setup_cgroup "hugetlb_cgroup_test" "$cgroup_limit" "$reservation_limit"
+ 
+-  mkdir -p /mnt/huge
+-  mount -t hugetlbfs -o pagesize=${MB}M none /mnt/huge
++  mkdir -p $huge_mnt
++  mount -t hugetlbfs -o pagesize=${MB}M none $huge_mnt
+ 
+   write_hugetlbfs_and_get_usage "hugetlb_cgroup_test" "$size" "$populate" \
+-    "$write" "/mnt/huge/test" "$method" "$private" "$expect_failure" \
++    "$write" "$huge_mnt/test" "$method" "$private" "$expect_failure" \
+     "$reserve"
+ 
+   cleanup_hugetlb_memory "hugetlb_cgroup_test"
+@@ -377,11 +383,11 @@ function run_multiple_cgroup_test() {
+   setup_cgroup "hugetlb_cgroup_test1" "$cgroup_limit1" "$reservation_limit1"
+   setup_cgroup "hugetlb_cgroup_test2" "$cgroup_limit2" "$reservation_limit2"
+ 
+-  mkdir -p /mnt/huge
+-  mount -t hugetlbfs -o pagesize=${MB}M none /mnt/huge
++  mkdir -p $huge_mnt
++  mount -t hugetlbfs -o pagesize=${MB}M none $huge_mnt
+ 
+   write_hugetlbfs_and_get_usage "hugetlb_cgroup_test1" "$size1" \
+-    "$populate1" "$write1" "/mnt/huge/test1" "$method" "$private" \
++    "$populate1" "$write1" "$huge_mnt/test1" "$method" "$private" \
+     "$expect_failure" "$reserve"
+ 
+   hugetlb_difference1=$hugetlb_difference
+@@ -402,7 +408,7 @@ function run_multiple_cgroup_test() {
+   local reservation_usage_before_second_write=$(cat $cgroup1_reservation_usage)
+ 
+   write_hugetlbfs_and_get_usage "hugetlb_cgroup_test2" "$size2" \
+-    "$populate2" "$write2" "/mnt/huge/test2" "$method" "$private" \
++    "$populate2" "$write2" "$huge_mnt/test2" "$method" "$private" \
+     "$expect_failure" "$reserve"
+ 
+   hugetlb_difference2=$hugetlb_difference
+diff --git a/tools/testing/selftests/mm/hugetlb_reparenting_test.sh b/tools/testing/selftests/mm/hugetlb_reparenting_test.sh
+index 811912ae7d97..39891e17b9d4 100755
+--- a/tools/testing/selftests/mm/hugetlb_reparenting_test.sh
++++ b/tools/testing/selftests/mm/hugetlb_reparenting_test.sh
+@@ -12,7 +12,12 @@ if [[ $(id -u) -ne 0 ]]; then
+ fi
+ 
+ nr_hugepgs=$(cat /proc/sys/vm/nr_hugepages)
+-trap 'echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages' EXIT INT TERM
++function exit_cleanup() {
++  umount "$MNT" 2>/dev/null || true
++  rmdir "$MNT" 2>/dev/null || true
++  echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages
++}
++trap exit_cleanup EXIT INT TERM
+ 
+ usage_file=usage_in_bytes
+ 
+@@ -48,7 +53,7 @@ else
+     do_umount=1
+   fi
+ fi
+-MNT='/mnt/huge'
++MNT=$(mktemp -d) || exit 1
+ 
+ function get_machine_hugepage_size() {
+   hpz=$(grep -i hugepagesize /proc/meminfo)
+@@ -193,7 +198,7 @@ rmdir $CGROUP_ROOT/test1
+ mkdir $CGROUP_ROOT/test1
+ 
+ echo uncharge
+-rm -rf /mnt/huge/*
++rm -rf "$MNT"/*
+ 
+ cleanup
+ 
+-- 
+2.56.1
 
-module names get to be ABI if someone cares.
-
-AMD should have never created modules parameters for something dynamic
-like this for exactly this reason, BTW.
-
-Do you care? It is easy to preserve the name.
-
-Jason
