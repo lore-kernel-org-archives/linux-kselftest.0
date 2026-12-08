@@ -1,103 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701951;
-	b=vAlIs3HuXIgv+SIZK7RzcSW1V3HLtemhIyStSTi9HWSax0UfYbPGyhXvSyOhuE35dO10
-	 hywzuP+Wstg5Iiysbt7W+g5YZqZYc6YNcKtXgUNnU9Xzw0/DymgaZneYXxbT5XYdRrXDg
-	 gFR9fDbPApMVs/Vp7i0eqorbkLnGc8jByJyMihtJ6yDx+EioOan9PVO4qh3J8BH6jkM8n
-	 B/sAMcmv8sBVVov1g6TJl5K5scDpfDpQV/RfjpIOK1G/sLcWP8aBal2zHFLOmR1VyO1y9
-	 p4noe0WOpGnGJRORNdjChy4ghiZ7W1HPzrtErzTmIJo6p3Y6sy+lJvkts4ln/dWgREw==
+	t=1796703471;
+	b=iIgaeuD7l/PPysZMm48iuz975mJ9ExmWsDcvcKH6asQqV0pRfHJlDC64LdVAwkoEDPPa
+	 zJ62ULut1HIGdQhBIxtLll7tQ0cdmYiaIbniy2dnpArGK69XfOTqh6Szg9RcfkOaJEymk
+	 mC8gzNP+YE78n56Fd/wLCe2ltdAXYKNXfgEX1AFtsG3lT8bRNy0KJyXzOVCm2wWohHsMQ
+	 ur28aAWW4bP3DNgV2d9kNBZGjB90kgNu7ulia+fnAqGXujdT9oGRUEsMaF3T/p4kFHXeE
+	 h19D3J3m7CU3OhK3jkrufr6xkXWd6BVK05XXPCAzLf5Xnia7iic6r3nV3pxEMJbHOzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796703471;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=04divSDB7OH1GZs0oFOd3YVnmIv2hMNmLrtzvcF9vos=;
-	b=icD1anonVW47OsS5407tFFkTyVGXGCpDGbE8AJroMT8dHWe4nZOGPk6H1poK8DkA+1XV
-	 GqKZIszkIbLFx8Pu81hEvIXShtHnDqQ3ajfsbGaZmwO4IkDUAZzcw6sYjDMGUNIS4+MmV
-	 8bVmjPlJ6bnMWmzHybX6+qj8YiaJjB1UPI22v7VEbQMZajCLSkKJWmNgcKl6bmvWmuhl/
-	 gEj3SyiVRFX5SZoz/6pTAFIqoyLyVtHrboJFASViHcxBwphpGphLFzo7Ed8R5ouEc1cv+
-	 5vKHFGm9TmSbFK3lxe+H4dydOghKX9ktYgPUua24CqNx7+DJU+4cMBK4hBF5u+8Kfjw==
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=VcylO7H+t4X3Ihs3I5paKTflitzr0P03Nj6ScyjgpDQ=;
+	b=IFUNV0hhq3xxK6bFfLDkNy1bmc87cDYFcbiaeHqJOlwAIZukVGJNr1rSIC1ty7uYNTDr
+	 SSvKFz+dWjWZ0FvFe/opIvViu+bZSuhA+VvPLOSgy264/xTUO6Wqj8AzsMu2Y6Ubb3O4q
+	 5/E/HrA9UZV07rheE92CvMhxd3g3XcYODt/WPEFxgjKgPyasrNjdyk0sUG7wLKd9OEoj/
+	 yMD0VpGHfLY1Rl59gQ/FLv6G2ox5L6gMClSe0cLqBD3jIHWVCLBA+3g/nVQ0qRlALfjbF
+	 EUnHALR6e2mUFj+Dh+HZZaylQ4KesvYe/3FVX2NTJmAjQoIH4+ENCil1PAxuQ86HAkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=INWKmNnb;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r90Kchaa;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4269606A333
-	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 03:52:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4269606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932F8606A31D
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 04:17:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 932F8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=INWKmNnb
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f04ad2c46dso1983785ad.2
-        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 19:52:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r90Kchaa
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso1226581b3a.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 20:17:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796701950; x=1797306750; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=04divSDB7OH1GZs0oFOd3YVnmIv2hMNmLrtzvcF9vos=;
-        b=INWKmNnbOw9zlAnk+bVbU72vcTUBSfQa4wLHtF7va3HdwFrwx0LKCerv9EEAgn37f/
-         6SBmABy9hPBLL49WA0J2/90M92LL6rbhG+UiUyCwnf73WQMydyKb36Q3qXB1SalgFv2y
-         VUbqhHlB+y7PL5vg9SNV2O+SeEirhXx+TkMiJ4cdDL6WCbpWtTsfkG5CB8cdxLiSKGEy
-         FFelr5J+ZEyA+JbQqh4eVJ7jtbIYxDY3Gki2g9/+aO34bmI1eJSQXULwM5MxmPlUkJPO
-         +x7gUP9rIOOuMJ6RqKDiTpCbbHXE24h6nR0FN1WwTUSgYvFWdlZ6uEPZ72PT4f/PCcc9
-         y1Bw==
+        d=gmail.com; s=20260707; t=1796703470; x=1797308270; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VcylO7H+t4X3Ihs3I5paKTflitzr0P03Nj6ScyjgpDQ=;
+        b=r90Kchaa6ZoiH2DQnR6ePd0UfxQcvruKAHdB0ddctPWKHaVtLOy5PFb+oMlOBPTGEN
+         xoxIRlr5Aqq5eULMT33do8ch8Dl2gojjYn0O8ctBwamRjSnnlDZXWW8GBL26dQGMcyqA
+         wr/D6x6hjJVx5gGVpgYospyxInHW1vl6doVawdRokHGAHjR+cRK1uw+yBFLMZpw+UDrl
+         fQfQg1nnm1eNsHgJiHVE5IR6oK3F+zlsiyJl4xkJim8ekmk0r2GH35w438XB66tv0T5B
+         05YATOXCmQhh5nBEynN1JN3r1pQalkWaJn/rkz43QMMxGOxzK6qKcyTrS2q5gnIaoYsI
+         nG3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701950; x=1797306750;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=04divSDB7OH1GZs0oFOd3YVnmIv2hMNmLrtzvcF9vos=;
-        b=s2ZbVounLAZqQDewFwFWGxtJDLoiJJXxLCqK3KgjVwoSFt+t15sKPmvc7VnLIMfT51
-         LYlL2AJq2jPzKtWDxputcl01A0eNXY/pjEuKZxrM9AAbWwDM1f0ytJiyZ9rF8DiUWU1E
-         7l98cpy9kStlMHd8E2VX8z6kX68NRBf7/CIuxLFicO95J9+PQJIGM9lGWAa3aQXRV1+N
-         2yN63iSllffCZG3dbpF+WUL5La3mCazGNu/DFpF1aH2ZVrTlU4fVdY5iiuUSJLcWhETD
-         WWdzIN+aTBH8OAJ0LBA2PCDh+v4xtuhhD4BJmvdDlHzMU3xVzrvkrtd8FkgvsTtigg3d
-         yZ4A==
-X-Forwarded-Encrypted: i=1; AL+hErFJ8Sz2eU/TlE/PAje8rAaIin+TJzWgM7k0jy1Cb7mad526bPECuAVuG4Q4/Q46LcHOvxeJqZfC8rt2/L0aJRw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmaKPtEa/Egf4SSDb8oMyWp/Y1f+aYSwalKIGqCk5kZ72TxfH5
-	8CNIGsmiouin+vVM43u1A7h0IACWtJgBKJN+oS+qw8nf+FuG7UeA3Tek
-X-Gm-Gg: AZFdTZf7RuPvVphnta4I3WiGWMY1QM3byCFo1hNo2ym6sUXbH8ZjU1VV8xSCsKPE0gV
-	IitnKhnLx7TMbFM0516XdoIqEC6S0BNo5xvIbY5mQShDym4lBaGZP78vE2HXXbN6i0qByecwz5q
-	ifmPdwg2oPldIN2Z6zoggBSfd1lodYan6cVEiZlVgfkr4id80xZ9bMUhCodgZ6Q5ccwHhcvXm+A
-	e+DtO2Dyp1Jh6b7OxrRnErWWNxxojVByjp/1Q/dK+rEsmAAhJGfclM039k1m+J1K6VsWXCFdRbW
-	FwY/QDbqdebJAmmYqMOmOYcV7pWyJau3p8thOSbOYN1YwYXHcQzCoM9Lo0BDIfCjugbiQZ7uU64
-	/CwWV18XbXtXu+MzEDC3h6/mx6k13dc37HI0/kMK2GA+v82Z3HBJDVt6eNaHAPu7Ri5+7vShn6l
-	lPx8qdxAsmQ54aQ0Ti2K5PvwwvW9gDKyUz+iM6XkqP9Ssqkm8kjif4c/zASkTn2UAxejjJGI5xq
-	IpCQzFnxh9KkRhhr/hpulQpbvg7vv/wJ0VWQQLwjYwvop75Yt3btN78aOP9TWjAnI2UplNuDoEx
-	zzKKOzec/0FmuGBKN9oiJVcRBBZLZW1cIqglVquh728gSBiQVZND1UCm1HJcCXJki1X/9+M=
-X-Received: by 2002:a17:902:e80d:b0:2f1:639d:99d1 with SMTP id d9443c01a7336-2f1ba22a2f2mr127322195ad.57.1796701949885;
-        Mon, 07 Dec 2026 19:52:29 -0800 (PST)
-Received: from lipengfei28-ThinkStation-P368.mioffice.cn ([2408:8607:1b00:8:9507:148b:5e4e:9e0c])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e065sm59246215ad.7.2026.12.07.19.52.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:52:29 -0800 (PST)
-From: Li Pengfei <ljdlns1987@gmail.com>
-X-Google-Original-From: Li Pengfei <lipengfei28@xiaomi.com>
-To: rostedt@goodmis.org,
-	mhiramat@kernel.org
-Cc: mathieu.desnoyers@efficios.com,
-	mark.rutland@arm.com,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	zhangbo56@xiaomi.com,
-	Pengfei Li <lipengfei28@xiaomi.com>
-Subject: [PATCH v9 5/5] selftests/ftrace: Add a stackmap basic functionality test
-Date: Tue,  8 Dec 2026 11:51:13 +0800
-Message-Id: <20261208035113.853398-6-lipengfei28@xiaomi.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208035113.853398-1-lipengfei28@xiaomi.com>
-References: <20261208035113.853398-1-lipengfei28@xiaomi.com>
+        d=1e100.net; s=20260707; t=1796703470; x=1797308270;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VcylO7H+t4X3Ihs3I5paKTflitzr0P03Nj6ScyjgpDQ=;
+        b=J/mkx51coygQmp/aDigh1tTzJnDD/xlDJ9t638oJ0Nxi0jW00m3Ja05jm+oUKHbwhU
+         hIp/gsXyacZiDoHp8YSeJbG7iRlwX+EXQtWQnbquC3+a/ylt9nOkppiaxtCBEwkD3pA0
+         hZwRj9N2U7BOze6TmdCWEl2L6Z0eOUmZj0qs4saFiYwq8USJ6dauCs6PYnmC1ktMZyZt
+         PzIJNZNQrr27vM1Pb1uqRSzo0RoIo16REdpaZEJeZkmNr8V6qb9Ox+C5fckELp1xJ3Ce
+         ZfOkQJHaXrAMtcR65RjUfTcSLh7eSIcz8Ha7W5d6VM8pBtds0qlqbx+ggMi9Swjt3bZ4
+         pwNw==
+X-Forwarded-Encrypted: i=1; AL+hErFZi78U2lW5/lyjlUmFPoQzjbpjqGKzpq5yLx2au2w5VKmLZzVtOTtNYQm9JDloe2G+w1om0yqk+6rw0uzULYU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z85OfbdR1rIdJvtyVXXncTaaJblbktLQDXgNMBBMtRg7TevO0Nx
+	H0f4BMGyg+pS4YGLEJ4eSAQq7sZtY8n1b6SyP2itEuPYGTp8KMQHeSeDdN7ghg==
+X-Gm-Gg: AZFdTZdA1RrKMPe6p0UoIRyRXX8Ia+pP0LIv8CLEH/UFFoHp13esReWsM370csZMNcJ
+	+jqUMi86Ylb6skD9NdgDlaC2+j+uhSRmCY4s+rJBQHOQwPkVe0Si4mRjG8I1TAedpgY8w28Irm7
+	YGWtxnog0EtH3wV+1I4iZ2s18VnOOLOA+1l/VDxRrus+oXiVmBL2WM3rZGPtmDe2uRqQajCmTjy
+	eg6pNzOcdoMQg2JBgOfTBhMieu1lwJVlPtwiuyfH2o0tO3a+eFdEL7qUqjoQhVq31J0Q0io8/jt
+	9M7tNh2+A8HWT17QzS8c7p1m8rMSsYA2NNvyIyy8oaRLEN/PUJtqqBbIiwuI0CKXRxofhgvuMRB
+	+5HjcwFGeP+f3IF3IxrRw/wY+B3o9Mu3KRV+LO8RyjcqtrBXADVmJHfiRCffCO1ufsTH6wAo2iZ
+	8TkkrbU3wVSwpBxMs8OVMBSWlcOHA+Gk+Hzv26qgep2MYcdmqsekGzgTkTt7SoW7BGH+OC/egRR
+	d7YPkRKvAnRXqMqf98oFbaipIet9bsDFsKa68GveeCpfLtJqjuK3ITC84HdGzGxpP1NB+AEAClr
+	3I1EDNbeWccETfJDu4rIEF+OpWk7qy8J6JC1+CA97Is19AbyzT68rW1V12xFIXBkOBPhfSd56PR
+	P9DElduWNKaLNL3gqh2TMbHldK9Bum9AskRQ=
+X-Received: by 2002:a05:6a00:2d87:b0:8e2:80ca:5330 with SMTP id d2e1a72fcca58-8e280ca5516mr3811675b3a.5.1796703469809;
+        Mon, 07 Dec 2026 20:17:49 -0800 (PST)
+Received: from localhost ([153.61.198.244])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1c8744120sm2672773b3a.28.2026.12.07.20.17.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 20:17:49 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 04:17:48 +0000
+Message-Id: <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com>
+Cc: "Aaron Tomlin" <atomlin@atomlin.com>, "Andrew Morton"
+ <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Arnd
+ Bergmann" <arnd@arndb.de>, "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Daniel Gomez" <da.gomez@kernel.org>, "Eduard Zingerman"
+ <eddyz87@gmail.com>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Jonathan Corbet" <corbet@lwn.net>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>, "Luis Chamberlain" <mcgrof@kernel.org>, "Martin KaFai
+ Lau" <martin.lau@linux.dev>, "Nathan Chancellor" <nathan@kernel.org>,
+ "Nicolas Schier" <nsc@kernel.org>, "Petr Pavlu" <petr.pavlu@suse.com>,
+ "Randy Dunlap" <rdunlap@infradead.org>, "Sami Tolvanen"
+ <samitolvanen@google.com>, "Shuah Khan" <shuah@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>
+Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux &
+ module BTF
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Stephen Brennan" <stephen.s.brennan@oracle.com>, <bpf@vger.kernel.org>,
+ <linux-arch@vger.kernel.org>, <linux-debuggers@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-kbuild@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+ <linux-modules@vger.kernel.org>
+In-Reply-To: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
+References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -107,249 +117,110 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Pengfei Li <lipengfei28@xiaomi.com>
+On Mon, Dec 07, 2026 at 05:03 PM Stephen Brennan <stephen.s.brennan@oracle.com> wrote:
+> Since this extra BTF data is not expected to be frequently used, we need
+> a way to have it enabled without costing much system memory. We use the
+> same tristate approach as was introduced for BTF inline call site info:
+> a new "vmlinux.global" sysfs file is created. The data itself can be
+> built-in, or built as a module which is loaded on demand.
 
-Check that stacks are deduplicated, that a reset succeeds while tracing
-runs and clears the map but not the ring buffer, that the statistics
-match the map, and that free waits for open readers and the next map
-continues the generation.
+Let's put the VARs into .BTF.inline instead.
+vmlinux.inline is loaded on demand already.
+Then no need for the 2nd tristate, ko, ELF section and sysfs file.
+The kernel code doesn't change, and the next kind of debug info can go
+there too.
 
-Assisted-by: LLM
-Signed-off-by: Pengfei Li <lipengfei28@xiaomi.com>
----
- .../ftrace/test.d/ftrace/stackmap-basic.tc    | 221 ++++++++++++++++++
- 1 file changed, 221 insertions(+)
- create mode 100644 tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.tc
+Also drop DATASECs. kallsyms has the addresses.
+Without the offsets there is nothing to dedup, nothing overlaps, and
+kallsyms can stay where it is.
 
-diff --git a/tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.tc b/tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.tc
-new file mode 100644
-index 000000000000..6ec7824e5022
---- /dev/null
-+++ b/tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.tc
-@@ -0,0 +1,221 @@
-+#!/bin/sh
-+# SPDX-License-Identifier: GPL-2.0
-+# description: ftrace - stackmap basic functionality
-+# requires: stack_map stack_map_stat options/stackmap options/stacktrace events/sched/sched_switch/enable
-+
-+# Check deduplication, that reset clears the map but not the ring buffer,
-+# that the statistics match the map, and the free and generation rules.
-+
-+fail() {
-+    echo "FAIL: $1"
-+    exit_fail
-+}
-+
-+records() { awk '/^stack_id / { n++ } END { print n + 0 }' stack_map; }
-+hits() { awk '/^stack_id / { s += $6 } END { print s + 0 }' stack_map; }
-+max_ref() { awk '/^stack_id / { if ($6 > m) m = $6 } END { print m + 0 }' stack_map; }
-+first_gen() { awk '/^stack_id / { print $4; exit }' stack_map; }
-+stat_val() { awk -v k="$1:" '$1 == k { print $2 }' stack_map_stat; }
-+
-+wait_for_worker_stopped() {
-+    tries=0
-+    while [ "$tries" -lt 100 ]; do
-+        state=
-+        if state=$(awk '/^State:/ { print $2 }' "/proc/$worker/status" \
-+                2>/dev/null); then
-+            case "$state" in
-+            T|t)
-+                return 0
-+                ;;
-+            esac
-+        else
-+            return 1
-+        fi
-+        sleep 0.01
-+        tries=$((tries + 1))
-+    done
-+    return 1
-+}
-+
-+worker=
-+free_pid=
-+
-+cleanup() {
-+    exec 3<&- 2>/dev/null || :
-+    [ -z "$free_pid" ] || wait "$free_pid" 2>/dev/null || :
-+    disable_tracing 2>/dev/null || :
-+    if [ -n "$worker" ]; then
-+        kill -CONT "$worker" 2>/dev/null || :
-+        kill "$worker" 2>/dev/null || :
-+        wait "$worker" 2>/dev/null || :
-+    fi
-+    echo 0 > events/sched/sched_switch/filter 2>/dev/null || :
-+    echo 0 > events/sched/sched_switch/enable 2>/dev/null || :
-+    echo 0 > options/stackmap 2>/dev/null || :
-+    echo 0 > options/stacktrace 2>/dev/null || :
-+    echo free > stack_map 2>/dev/null || :
-+}
-+trap cleanup EXIT
-+
-+disable_tracing
-+clear_trace
-+echo 0 > stack_map || fail "initial stackmap reset failed"
-+
-+echo 1 > options/stackmap
-+echo 1 > options/stacktrace
-+echo 1 > events/sched/sched_switch/enable
-+
-+# A sleeping loop: a busy loop on an idle CPU is rarely switched out.
-+(while :; do sleep 0.01; done) &
-+worker=$!
-+echo "prev_pid == $worker || next_pid == $worker" > \
-+    events/sched/sched_switch/filter || fail "could not filter sched_switch workload"
-+
-+enable_tracing
-+sleep 1
-+
-+# While the writer runs, reset only has to succeed. With it stopped and
-+# tracing off, reset must leave the map empty.
-+i=0
-+while [ "$i" -lt 5 ]; do
-+    tries=0
-+    pre_hits=0
-+    while [ "$tries" -lt 1000 ]; do
-+        pre_hits=$(hits)
-+        [ "$pre_hits" -ge 8 ] && break
-+        sleep 0.01
-+        tries=$((tries + 1))
-+    done
-+    [ "$pre_hits" -ge 8 ] ||
-+        fail "active writer did not reach 8 hits before reset (got $pre_hits)"
-+
-+    echo 0 > stack_map || fail "stackmap reset failed with active writer"
-+
-+    kill -STOP "$worker" || fail "could not stop reset workload"
-+    wait_for_worker_stopped ||
-+        fail "reset workload did not enter the stopped state"
-+    disable_tracing
-+
-+    echo 0 > stack_map || fail "stopped-writer verification reset failed"
-+    n=$(records)
-+    [ "$n" -eq 0 ] || fail "stopped-writer reset left $n records"
-+    n=$(stat_val entries)
-+    [ "$n" -eq 0 ] || fail "stopped-writer reset left stat entries $n"
-+    # Reset leaves old cookies in the buffer; drop them.
-+    clear_trace
-+
-+    kill -CONT "$worker" || fail "could not resume reset workload"
-+    enable_tracing
-+    i=$((i + 1))
-+done
-+
-+# Wait until some record is hit twice, i.e. reused.
-+i=0
-+while [ "$i" -lt 100 ]; do
-+    [ "$(max_ref)" -ge 2 ] && break
-+    sleep 0.1
-+    i=$((i + 1))
-+done
-+
-+kill -STOP "$worker" || fail "could not stop final reset workload"
-+wait_for_worker_stopped ||
-+    fail "final reset workload did not enter the stopped state"
-+disable_tracing
-+
-+entries=$(records)
-+[ "$entries" -gt 0 ] || fail "stackmap did not refill after active-writer reset"
-+ref=$(max_ref)
-+[ "$ref" -ge 2 ] || fail "no record reused after reset ($entries records, max ref $ref)"
-+
-+# Nothing records now, so every stored stack and every hit is counted.
-+n=$(stat_val entries)
-+[ "$n" -eq "$entries" ] || fail "stat entries $n, stack_map has $entries records"
-+n=$(stat_val successes)
-+[ "$n" -eq "$(hits)" ] || fail "stat successes $n, stack_map has $(hits) hits"
-+n=$(stat_val generation)
-+[ "$n" -eq "$(first_gen)" ] || fail "stat generation $n, stack_map has $(first_gen)"
-+
-+kill -CONT "$worker" 2>/dev/null || :
-+kill "$worker" 2>/dev/null || :
-+wait "$worker" 2>/dev/null || :
-+worker=
-+# Without the filter, this shell's own sleeps produce the switches below.
-+echo 0 > events/sched/sched_switch/filter
-+
-+# Stop the event before inspecting the fixed buffer and map contents.
-+echo 0 > events/sched/sched_switch/enable
-+trace_pairs=$(sed -n \
-+    's/.*<stack_id \([0-9][0-9]*\) gen \([0-9][0-9]*\)>.*/\1:\2/p' \
-+    trace | sort -u)
-+[ -n "$trace_pairs" ] ||
-+    fail "trace has no <stack_id N gen G> events after active-writer reset"
-+
-+# Every cookie left in the trace must match a current stack_map record.
-+for pair in $trace_pairs; do
-+    id=${pair%%:*}
-+    gen=${pair##*:}
-+    grep -q "^stack_id $id gen $gen " stack_map ||
-+        fail "trace cookie id $id gen $gen has no current stack_map record"
-+done
-+
-+# Reset clears the map only; the cookies in the ring buffer stay.
-+gen=$(first_gen)
-+before_records=$(grep "<stack_id" trace || true)
-+echo 0 > stack_map || fail "stopped reset failed"
-+[ "$(records)" -eq 0 ] || fail "reset did not clear the map"
-+after_records=$(grep "<stack_id" trace || true)
-+[ "$after_records" = "$before_records" ] || fail "reset changed the trace buffer records"
-+gen=$((gen + 1))
-+
-+# Trace until the map holds a record, for up to 10 s.
-+refill() {
-+    echo 1 > events/sched/sched_switch/enable
-+    enable_tracing
-+    i=0
-+    while [ "$(records)" -eq 0 ] && [ "$i" -lt 100 ]; do
-+        sleep 0.1
-+        i=$((i + 1))
-+    done
-+    disable_tracing
-+    echo 0 > events/sched/sched_switch/enable
-+}
-+
-+# free is refused while the option is enabled.
-+if echo free > stack_map 2>/dev/null; then
-+    fail "free accepted while options/stackmap is enabled"
-+fi
-+
-+# Disabling keeps the map, so the trace can still be resolved.
-+refill
-+echo 0 > options/stackmap
-+[ "$(records)" -gt 0 ] || fail "map released by disabling the option"
-+[ "$(first_gen)" -eq "$gen" ] || fail "generation is $(first_gen) after reset (expected $gen)"
-+
-+# free waits for a reader that opened the map, which still reads it.
-+exec 3< stack_map
-+(exec 3<&-; echo free > stack_map) &
-+free_pid=$!
-+# The waiting writer sleeps killable (D); an exited one is a zombie (Z).
-+i=0
-+st=
-+while [ "$i" -lt 100 ]; do
-+    st=$(awk '/^State:/ { print $2 }' "/proc/$free_pid/status" 2>/dev/null)
-+    [ "$st" = D ] && break
-+    sleep 0.1
-+    i=$((i + 1))
-+done
-+[ "$st" = D ] || fail "free is not blocked on the open reader (state '$st')"
-+[ "$(records)" -eq 0 ] || fail "a new reader still sees the map during free"
-+grep -q '^stack_id ' <&3 || fail "the open reader lost the map"
-+exec 3<&-
-+wait "$free_pid" || fail "free failed after the reader closed"
-+free_pid=
-+[ "$(records)" -eq 0 ] || fail "stack_map still has records after free"
-+[ -z "$(cat stack_map_stat)" ] || fail "stack_map_stat not empty after free"
-+
-+# Re-enabling allocates a map that continues the generation.
-+echo 1 > options/stackmap
-+refill
-+[ "$(records)" -gt 0 ] || fail "new map has no records"
-+[ "$(first_gen)" -eq $((gen + 1)) ] ||
-+    fail "generation after free is $(first_gen) (expected $((gen + 1)))"
--- 
-2.34.1
+The cost: a debugger that needs only the VARs loads 11.6 MiB more.
+The name .inline doesn't fit then. It's new in 7.4, so it can still be
+renamed. The diff doesn't do that.
 
+It replaces the whole series:
+
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index 1d35a99..caad9e7 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -430,7 +430,7 @@ config DEBUG_INFO_BTF_MODULES
+ 	  Generate compact split BTF type information for kernel modules.
+ 
+ config DEBUG_INFO_BTF_INLINE
+-	tristate "Provide information about inline sites in BTF"
++	tristate "Provide information about inline sites and variables in BTF"
+ 	default n
+ 	depends on DEBUG_INFO_BTF && PAHOLE_HAS_INLINE && SYSFS
+ 	select DEBUG_INFO_BTF_MODULES if MODULES
+@@ -439,7 +439,7 @@ config DEBUG_INFO_BTF_INLINE
+ 	  These sections contain split BTF relative to the kernel or module BTF
+ 	  and are made available in /sys/kernel/btf with a ".inline" suffix.
+ 	  The information describes inline locations and how to retrieve their
+-	  associated parameters.
++	  associated parameters. It also has the types of global variables.
+ 
+ config MODULE_ALLOW_BTF_MISMATCH
+ 	bool "Allow loading modules with non-matching BTF type info"
+diff --git a/scripts/Makefile.btf b/scripts/Makefile.btf
+index 8cd8c88..7c2513a 100644
+--- a/scripts/Makefile.btf
++++ b/scripts/Makefile.btf
+@@ -24,7 +24,7 @@ pahole-flags-y						+= --lang_exclude=rust
+ 
+ btf-inline := $(CONFIG_DEBUG_INFO_BTF_INLINE)
+ ifneq ($(btf-inline),)
+-btf-inline-feat := inline
++btf-inline-feat := inline,global_var
+ pahole-flags-$(call test-ge, $(pahole-ver), 132) += --btf_features=$(btf-inline-feat)
+ endif
+ 
+diff --git a/tools/bpf/resolve_btfids/btf_colors.c b/tools/bpf/resolve_btfids/btf_colors.c
+index 5d307d7..5f61d27 100644
+--- a/tools/bpf/resolve_btfids/btf_colors.c
++++ b/tools/bpf/resolve_btfids/btf_colors.c
+@@ -126,6 +126,9 @@ int btf_split_by_color(struct btf *src, const __u8 *colors,
+ 	for (i = start_id; i < type_cnt; i++) {
+ 		if (colors[i] != BTF_COLOR_LOC)
+ 			continue;
++		/* VARs are enough, kallsyms has the addresses */
++		if (btf_is_datasec(btf__type_by_id(src, i)))
++			continue;
+ 		err = btf__add_type(inline_btf, src, btf__type_by_id(src, i));
+ 		if (err < 0)
+ 			goto out;
+diff --git a/tools/bpf/resolve_btfids/main.c b/tools/bpf/resolve_btfids/main.c
+index 919b301..1ea5671 100644
+--- a/tools/bpf/resolve_btfids/main.c
++++ b/tools/bpf/resolve_btfids/main.c
+@@ -1787,7 +1787,12 @@ static bool keep_in_base_btf(struct object *obj, const struct btf_type *t)
+ 	case BTF_KIND_LOC_PARAM:
+ 	case BTF_KIND_LOC_PROTO:
+ 	case BTF_KIND_LOCSEC:
++	case BTF_KIND_VAR:
+ 		return false;
++	case BTF_KIND_DATASEC:
++		/* The verifier needs percpu variables only */
++		name = btf__name_by_offset(obj->btf, t->name_off);
++		return !strcmp(name, ".data..percpu");
+ 	default:
+ 		/*
+ 		 * Ordinary types stay in base btf even if only inline records use them.
+@@ -1809,11 +1814,12 @@ static int color_btf(struct object *obj, __u8 *colors)
+ 	worklist = malloc((type_cnt - start_id ?: 1) * sizeof(*worklist));
+ 	if (!worklist)
+ 		return -ENOMEM;
+-	/* First, mark all types reachable from LOC BTF entries. */
++	/* First, mark all types reachable from LOC BTF entries and variables. */
+ 	for (i = start_id; i < type_cnt; i++) {
+ 		const struct btf_type *t = btf__type_by_id(btf, i);
+ 
+-		if (!btf_is_locsec(t) && !btf_is_loc_proto(t) && !btf_is_loc_param(t))
++		if (!btf_is_locsec(t) && !btf_is_loc_proto(t) && !btf_is_loc_param(t) &&
++		    !btf_is_var(t) && !btf_is_datasec(t))
+ 			continue;
+ 		btf_mark_reachable(btf, i, BTF_COLOR_LOC, colors, worklist);
+ 	}
+
+pw-bot: cr
