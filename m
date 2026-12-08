@@ -1,98 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737376;
-	b=dphDNqavbXPySlsv174Uf1zH2ffcL0TzxqTZ8CaVeckoRp2XXhtPJPkGFZ0dCRjIUpnt
-	 YFoLH9iUsAtATXMpP2Ew44hdKdBig+F9UsBNHbHrMfI/n3ZmSTXwa8jReyhW2FryMdckW
-	 AEqice2onjD/nbHcboRV88LnKxtrQQ0EYrOlKwD3/zP/JpkRy9IgJjxZuHHutaCCoLP0L
-	 Pt80ycBmYbAf974CBi2SqKLHyv8knYLg5kTs6y1iPzQs2HCt+bCTrNeMauCRYsPXYIyg1
-	 9DwdUCjF3rYLh5lDyJCHW1QTyMV+hve/6i7J/C9wn1WgsSjzdKp4Bag381AxMndvGNw==
+	t=1796738456;
+	b=OJxzk4DmCE3jvLRJ+Akw9jhry35kekzQABhuuQNKzbtpp+hkPG/2/W+jBygqnF+hPalZ
+	 g+KujSGAQ+pvtRcLo5xLQa8ckZcvejmdB67gu+csgcQfNRZ/iVl6wk1oCxdRczMG9hL3a
+	 3EJGucl5SehR/TQmx+ilnEl9zymK1c/NO+nuVEXVu3hDdZPv3AbqujP0q28BBpQ2B3OYI
+	 VRb5Og/nTaauQiSdfUeXlp53YcANNQ6ay9fD+1SF0IzCOS5vF3CcCLwukgo9WLbVGNJo1
+	 OUNpNWJ3lUXQYjjQSTdr3gIrxRkhnSXzbiFpOzhwuXn7fb8NWU0rl4AMAaXrHMfSJKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738456;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6G+pO+u2U2yVUbQcNjntcrhvL0BIfEZU44rV1//kpdY=;
-	b=1llWvmYSaAGn01pIozrAy38T1D0Xaew5i6fZVyxVHNCwvzRKkJU3hlw7J2+NoMN7Tu5P
-	 WsGS1H6e2XSsu9uqm499nFtKlqNMYvXWs7JS485RFj0C9fgUyr/yWKQ49RfXcVq59pvxj
-	 olMj+g3ctz8EhqtSNCnIcJqLIRHUsQ4U50NxkRItbJxAgSg2P943vbX6eKg9zqRhH+TxZ
-	 fD82RJntMNa5uxyf7tx1/ooPAP3ge9b4dB64LY5rwIiSZL6ZM/Ku8DJNhGpHkfovTvlXU
-	 YxoukG5NL6amzvQo8wiutQFjB7Jblhuicvz3xxa1bQfdyectq/dyXBbs9s8wCrARXtw==
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=YFMCzw3phQcZtgJJb3TrQ2e/YcZGJP35o6DjWhOLfOY=;
+	b=G76cPDq8pZSnt7Kyg5hQR6qfGNHKYbXuMX2t718HTZ54+U+p3cg+yjdhf/dY0uonIAxe
+	 j1aUhaBX0IUFm6VV5BYpWpiD+Ho7a1P+ySbIwR9WFrEW6+SMxnA9wAHn1Tb8m1x/mrvFE
+	 8icw+xBcEOrIv6sGxS80TLQV/BBXML/lWE6jHn/3K//xYpYFWSv62cgdAlXB+cWD5k6Ta
+	 foNvuQJ49MEfcMHjjs8nBxa5JvWLUdrmct1V9Hl8c4C6WgLMQeQc6cNAk/CboomSCf4TQ
+	 gw2jzyIfA0p97Ltd9JtKHXSndM6rxnRFvSHzHzssM8r6pWkrnWilps5/yD0DIahp1xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mocxromD;
-	arc=none smtp.remote-ip=74.125.225.73
-Received: from mail-wr2-f9.google.com (mail-wr2-f9.google.com [74.125.225.73])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uRkZNqEh;
+	arc=none smtp.remote-ip=209.85.167.180
+Received: from mail-oi1-f180.google.com (mail-oi1-f180.google.com [209.85.167.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C481606A333
-	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 13:42:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C481606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8EB6606A32D
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 14:00:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8EB6606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mocxromD
-Received: by mail-wr2-f9.google.com with SMTP id ffacd0b85a97d-4ae2ab86bd1so1042938f8f.0
-        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 05:42:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uRkZNqEh
+Received: by mail-oi1-f180.google.com with SMTP id 5614622812f47-55650fe1f0dso2458133b6e.2
+        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 06:00:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796737374; x=1797342174; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6G+pO+u2U2yVUbQcNjntcrhvL0BIfEZU44rV1//kpdY=;
-        b=mocxromDSXsxbHf5DEMSw+qLTGqDQgohtSUGXmY1JlNG40zglOzVwK39WjMj/XBdtm
-         briQOJnOPmN73dCNFw/32soJK1232MK2lvChOcLcH2KjWqw+C5hYx13q694ymOopsBTG
-         4AIcIgLhPb+2Km4e9J9LN8eTHJ/p/nsoXYA7wKlbycZZ4quZBJQx78FabaTun8kS9F1O
-         CaAPEekgwdGvjop7bAGSeyfuFEbFEyib1j7JO58r751SSPGeTtcC5lf9DQYAXrkKEYWL
-         yvy+npV+N/wyjDHa4pzJEfWv9GU8Q+hR34QfXMWrXj0GUrSBDEgCIDbTPhrK0uRp7iOL
-         1tlw==
+        d=gmail.com; s=20260707; t=1796738455; x=1797343255; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=YFMCzw3phQcZtgJJb3TrQ2e/YcZGJP35o6DjWhOLfOY=;
+        b=uRkZNqEhVRo/pOau9zGeEBmiMTTVCD72vjQ0P6pKMa2fqs1+IEZ8NbeHwK7XX7VGUS
+         GPYxbL5e380VslIOpWdeI/BLudVOtw/3Knl2HoNYDHeM9Os62ltdlj9/pUpF2I53r1Iq
+         UP6iVG4phDnrI5JiYM3S+tMWFVPO5gURDwjkA0cMVzLntsG1WpHpzXCCnXbSB+ubxTvQ
+         EbtCt5bWLD+VbFS5dZWVM2PdcgxuprSDGkMTFKlrBIDkq0X2ScNMQzqkIqQ7fHaCr5od
+         zsBT+Un6oOz6Ih2PWQlW82FMfKkauwm89RVrp3cQnaJs3I0Cx77IoG99lxAZZr4gwHvN
+         RMHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796737374; x=1797342174;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6G+pO+u2U2yVUbQcNjntcrhvL0BIfEZU44rV1//kpdY=;
-        b=iPnHaXkC71sVe8xpXPVbBVSXkkkWlYOq+9dwbbsxtJEGyUNOXejxmA6EQUysfCmpDZ
-         8oav7PGh2XAxMzaJWlbliZFf+hdHS5VHNyzOq9/L1pf5JH5FkHbm8lGKGOf4ESZjWx75
-         l8yhFh+gFHJ0Q8wmSmfY2UOKBTiItChs675uxXy+6p2B7h4rTrAT0hJE4OOi3WxtpoFU
-         Sdjr9VecahHPj0i2ZCF7H13fycRfyRneiLHGVxHYSLMjO8zkqnmoBYEjndR6tfDbU9L0
-         FyFRQJGX6RVSUurm3wEip4sR0Lo4/mJ74HY8f7bDrc/6yXFIwvN84Iqx5pEfHVSufWFW
-         VdNg==
-X-Forwarded-Encrypted: i=1; AL+hErEs5YDm/vtk9sooYaqkIuM3D/hBFBa9Vuq5uPQ4T76gRRH+uQnXOAVFSrrIzf1lG+OynOBj2X0B3P2LacAbuNY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqtS/Q3NDvTF2As4H1E7y4sq0oWIdiZZ5CPmLES7jriPR/1U0+
-	GiIjYXDekX7lUBZshv7uUA49gKFE+Yc5Lg+6LXP+5DbpkmN43soHZUpO
-X-Gm-Gg: AZFdTZd7PEt5vOgik57G3+2kIKhKUIdY5qEI/wEAk3dXynG2JU2GSrxO7zXr0pMEl3x
-	q4Ab9qDAQGgl3F1bQopC5fsqKV0BDe7ZjtV2NqDydVcyTpaK0uXVSV++5adKW7zoq0JwWCzWSyG
-	BUTXstV5x5fmvpCvxzxtPfWaOm7etNJ798V0N47NWwC+2j3XaYGBkdtCuI9lEY5Xa5VhMv5+FIY
-	7Lr+J0woRGu4tG24LXaunPLzn3lArGqiV1EiVHzhu/Spa2Ibml64LgOUTppi5PET05CYS7dfDUN
-	SGmIReYqWsjnS6EHFRwgTjF1YKvp46iv+9wgf6Ef4ZtMrD39oobJ1VswHVQ8k+QYTX47w6E8YE9
-	4iriqM+fJihBYT3rMZP6mBfiV8mepSuD7WyJc2IFFRzMqHcHZkQNceTH/aHBf57VToCPUjolGj8
-	aIzyUhYp+oqsaWUkfdlb54BPzMTAnDE7/rs8nIq+gB0B8wv4lUeM89My37wWE6l2ZXFD72rFaM5
-	HzdFFdLPwT4UNQVrsAEZr7U/pmdiih/yZ/my5WEA6HVQ8bWN7e/v9GWQ7yD2XvEfm2ZY1tESeFI
-	nK1lUYPqhTG8r0GFFl/5lRn4TscvlURwPyMOzTx0AOK8CeyNxclyOnSw
-X-Received: by 2002:a5d:5f8e:0:b0:4a4:14db:233b with SMTP id ffacd0b85a97d-4d1e7b83b1cmr29110311f8f.12.1796737373844;
-        Tue, 08 Dec 2026 05:42:53 -0800 (PST)
-Received: from barros-lenovo-ideapadloq ([2001:818:ea89:7900:b672:72b5:959d:7309])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm32133011f8f.35.2026.12.08.05.42.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:42:53 -0800 (PST)
-From: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Shuah Khan <shuah@kernel.org>,
-	Chris Down <chris@chrisdown.name>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	linux-unionfs@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
-Subject: [PATCH] selftests/filesystems: expect EIO for missing overlayfs lowerdata
-Date: Tue,  8 Dec 2026 13:41:31 +0000
-Message-ID: <20261208134131.381639-1-bxrrosbusiness@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1796738455; x=1797343255;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YFMCzw3phQcZtgJJb3TrQ2e/YcZGJP35o6DjWhOLfOY=;
+        b=yi50Hk9cnWYWyoVu1GakM+V1fEA1se/iRKN9+jtyltsdoB31MHwMiDZIjaDCGDBZVL
+         rT/2nIvOLRkfAP5X2MZSbZCxl/2WGfX7N/urSWUgxiTXo2Bz0AUYSn6EAkQCz+rpHlhz
+         KUks1zRqoO/f20LY3NlkHRHwTt2aM4qU+afuCS7Td2+n4eu7YKoxaGy9tGu86ahFPJwf
+         rokV8Y0esfCqAjpxglBPdhiPA5W+MYj8ZqSQbgNJSYUeYNtBCjEd2Q1jpziLwVwu0rJj
+         46g98xkeJgjWpj5mGNwJR6hyOzMdg8v7zIDD8I+h/u4MekwK5e5HimTgjgDAk4zRRGA6
+         /4Pg==
+X-Forwarded-Encrypted: i=1; AL+hErGRjGQK8FiQ+PR6GWMcJh99SnJAafHQxO1mwi1rnaYrbcX2BviT09xbJ7fUn5A2SA1cfQrGZsePqX8wiAIGKxk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8imsQjaU6Pdmgyt3sDnanapMnCHNGKnpBNfBsxFy8t8AhhG5AB
+	rruY/WKJN63XycRpTcP5aRj4SqJg6zYRQs16EmUISqXuzTtZiq1Eb/d2
+X-Gm-Gg: AZFdTZcUg5mOIN1SfvZPHzTUTAYoTa5P3HzVxHCflv+TkueBhEdSTpTtYMcSjyFn1jT
+	DmTF9vF9acRx0bHlB1khtXFqQRvDuillwMYZpu9hRzGrYME8k/mI12FuQSj+nR32ZgOncpmfOxL
+	iyT6jvxDmK6Vn3O+QTYe0hMWvYu7TbKx3i5UHZNTa98AMPg+NqYF0jpK/5JsKyb7QfPIZmLf6WM
+	8oMy9GQpJrwkfL1bjUC6kiH09qsn3+fuVH1sHP+3bzUZIftIvsIAdVVRIX+6ER9IbgRTGfWA891
+	m7WKY8MP9rT5RJm6q0OFWNpPNQRzHIXBvlhyWw4VmhkHHQoH08On/MKfsQI9gDzFkMKPmb53yoU
+	PMGfxyDAxBCMwP5fQmKHcL6PpZoSXKRY8zfK3Y4VLVspfT/Bo04Z5gWj/Z7Wx3sOmOosiUGvFih
+	lLuRtYZNLrm6k8ywt0z3zob8uWGa4sJNFCsinRAzP1qvDONfczPvyOHn6IZ98zEb5qjTKvZ5C4Z
+	pDlYELMsc//A6FruG5bG91s3SZ7gtABh4zDMeHWF0xjJP2hpT0Sa0Ij5AONAji2NHV+J3iJ/WZJ
+	UaNNsKzDwh7u6vwC1GkY9FTKgtxvx6Yhrg==
+X-Received: by 2002:a05:6808:198d:b0:55c:844:98ff with SMTP id 5614622812f47-57f207f54b0mr14375942b6e.34.1796738454321;
+        Tue, 08 Dec 2026 06:00:54 -0800 (PST)
+Received: from localhost ([2600:4040:9399:4000:e553:72e5:7d37:c7ef])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f6a74e8sm9077427b6e.7.2026.12.08.06.00.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 06:00:53 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -101,52 +87,84 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 09:00:50 -0500
+Message-Id: <DNFEMH96QA20.K1JGIG413420@gmail.com>
+Cc: <netdev@vger.kernel.org>, <davem@davemloft.net>,
+ <andrew+netdev@lunn.ch>, <bjorn@kernel.org>, <borisp@nvidia.com>,
+ <cratiu@nvidia.com>, <daniel.zahka@gmail.com>, <dsahern@kernel.org>,
+ <dtatulea@nvidia.com>, <edumazet@kernel.org>, <idosch@nvidia.com>,
+ <kuba@kernel.org>, <john.fastabend@gmail.com>, <leon@kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+ <linux-rdma@vger.kernel.org>, <mbloch@nvidia.com>, <pabeni@redhat.com>,
+ <raeds@nvidia.com>, <rrameshbabu@nvidia.com>, <sd@queasysnail.net>,
+ <saeedm@nvidia.com>, <shuah@kernel.org>, <horms@kernel.org>,
+ <tariqt@nvidia.com>, <weiwan@google.com>, <willemdebruijn.kernel@gmail.com>
+Subject: Re: [PATCH net v7 0/9] psp, tls: don't send offloaded contents in
+ cleartext
+From: "Daniel Zahka" <daniel.zahka@gmail.com>
+To: <patchwork-bot+netdevbpf@kernel.org>, "Todd Bert Freed"
+ <toddfreed@meta.com>
+X-Mailer: aerc 0.21.0-threadmapfix
+References: <20261124010601.3995693-1-toddfreed@meta.com>
+ <179668620791.338576.11891146013429988185.git-patchwork-notify@kernel.org>
+In-Reply-To: <179668620791.338576.11891146013429988185.git-patchwork-notify@kernel.org>
 
-fuse_passthrough_overlayfs_metacopy_file sets up an overlayfs metacopy
-file whose data in the data-only layer is missing, and expects the
-lookup of the data to fail with ENOENT.
+On Mon Dec 7, 2026 at 6:30 PM EST, patchwork-bot+netdevbpf wrote:
+> Hello:
+>
+> This series was applied to netdev/net.git (main)
+> by Willem de Bruijn <willemb@google.com>:
+>
+> On Mon, 23 Nov 2026 17:05:52 -0800 you wrote:
+>> While working on adding support for socket-less PSP associations, I
+>> noticed the case of IPv6 extension headers was not being handled
+>> properly for PSP packets. It will be relevant with that series, because
+>> it adds UDP support, for which the inner packet needs to be inspected
+>> to set the PSP nexthdr.
+>>=20
 
-Since commit 0d5e729c515f ("ovl: return EIO if the lowerdata is
-missing"), overlayfs returns EIO in this case, so that the file does
-not look like it does not exist. Both fuse_backing_path() and open()
-now fail with EIO, and the test fails on next-20261207:
+I fell behind on keeping up with later revisions of this series. How did
+we end up with ip6 extension headers should be dropped at the sender for
+all transport mode traffic?
 
-  pseudo_backing_test.c:714:...:Expected fuse_backing_path(fuse_fd, "/tmp/merged/file", O_PATH) (-5) == -ENOENT (-2)
-  pseudo_backing_test.c:717:...:Expected errno (5) == ENOENT (2)
+The commit message says that psp_dev_encapsulate() doesn't correctly
+walk the header chain, but says nothing about whether or not these
+headers would make sense on the wire or with the rest of the protocol
+implementation.=20
 
-Expect EIO instead.
-
-Fixes: 8fe55494e59a ("selftests/filesystems: add backing file tests for pseudo files")
-Signed-off-by: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
----
-The two commits come from different trees (0d5e729c515f via overlayfs,
-8fe55494e59a via vfs), so the test only fails where both are merged,
-as in linux-next. I'm not sure which tree should take this.
-
-Tested with virtme-ng on next-20261207: pseudo_backing_test passes
-17/17 (6 skipped).
-
- tools/testing/selftests/filesystems/pseudo_backing_test.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/tools/testing/selftests/filesystems/pseudo_backing_test.c b/tools/testing/selftests/filesystems/pseudo_backing_test.c
-index f45bb014a374..5e1ee773e5f5 100644
---- a/tools/testing/selftests/filesystems/pseudo_backing_test.c
-+++ b/tools/testing/selftests/filesystems/pseudo_backing_test.c
-@@ -712,9 +712,9 @@ TEST(fuse_passthrough_overlayfs_metacopy_file)
- 
- 	/* Nothing opened the O_PATH file so the data is looked up now. */
- 	EXPECT_EQ(fuse_backing_path(fuse_fd, "/tmp/merged/file", O_PATH),
--		  -ENOENT);
-+		  -EIO);
- 	EXPECT_EQ(open("/tmp/merged/file", O_RDONLY | O_CLOEXEC), -1);
--	EXPECT_EQ(errno, ENOENT);
-+	EXPECT_EQ(errno, EIO);
- 	EXPECT_EQ(close(fuse_fd), 0);
- }
- 
--- 
-2.56.1
+>> That led me to various other ways the encryption offload path could
+>> transmit packets unencrypted.
+>>=20
+>> [...]
+>
+> Here is the summary with links:
+>   - [net,v7,1/9] net/mlx5e: ring the tx doorbell when an accel offload dr=
+ops a packet
+>     https://git.kernel.org/netdev/net/c/bfc41dd2f61c
+>   - [net,v7,2/9] psp: don't encapsulate ipv6 packets with extension heade=
+rs
+>     https://git.kernel.org/netdev/net/c/ad1ce01d218a
+>   - [net,v7,3/9] net: don't fragment decrypted skbs
+>     https://git.kernel.org/netdev/net/c/7a4b2f431908
+>   - [net,v7,4/9] ipv4: icmp: don't quote decrypted payload in icmp errors
+>     https://git.kernel.org/netdev/net/c/098c4ae912cd
+>   - [net,v7,5/9] ipv6: icmpv6: don't quote decrypted payload in icmpv6 er=
+rors
+>     https://git.kernel.org/netdev/net/c/b9fe7a5d3164
+>   - [net,v7,6/9] ipv6: don't send redirects for decrypted skbs
+>     https://git.kernel.org/netdev/net/c/2cca0ee2bc1f
+>   - [net,v7,7/9] selftests: drv-net: psp: test ipv6 tcp socket with exten=
+sion headers
+>     https://git.kernel.org/netdev/net/c/4eafd2d7241b
+>   - [net,v7,8/9] selftests: drv-net: psp: test that ipv4 psp packets aren=
+'t fragmented
+>     https://git.kernel.org/netdev/net/c/63cf85c4aa0b
+>   - [net,v7,9/9] net/mlx5e: psp: tso: replace only the length in checksum=
+ seed
+>     https://git.kernel.org/netdev/net/c/2e45e2a99a7e
+>
+> You are awesome, thank you!
 
