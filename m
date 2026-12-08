@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796689614;
-	b=YsL3gGA4TwjHVibFfpZHbl1xGkjwkeHucuLhv6axGkoNFPhtDMMojEE9EyHOok1N5RmZ
-	 9k1U/aykF3HccNWtxZrL+e/VuT4uz5QjJTxNDD/xoPIuBx/cQhXnXdJqCuYMQNjTBLTPa
-	 IEWqccE++vrdWQwQ2N4ZeNNQm8JWm3bxSLwyUMhlBW7GDiFQ6ToNVb1pNVmDnE3mHSi/J
-	 nDvLojEj5H+qwCY/JFT5h/gRuU1nN3fuKE5z6XGRqoWw2sNiQbikne8QXuZmoq2ZgNwY2
-	 djUiUQ3xfV3hnyHsemasxxVkJ5DkJt9p1lr43kvkJFP858LLSHPz1wC4Lkj4HoZjH+Q==
+	t=1796689615;
+	b=I8W+I/YeIE9CccmKSQdVwgwDEgeNlkLbparTUNKnpBJs24R7WmXAaHRDH6KxA++1Sq+c
+	 Qf+s5tQG9r3xdVb6Rn9Hxn77k1lZ+g1sRvjydYN5u7mOE3/FawbBUCnffizmI4AOYBh1j
+	 fMo+net2xr/vtS294Q/ASDWrS+RmzP2WyCl7ghxnrBPoorWKxeimSsMsa81VlmbauZ+17
+	 +YP+CQCFWtZZ4juncrkWSkUCc+ue9dHnSu9sKN9X1czql3M8THU5bVEQJRHCCSc9L5UZA
+	 MbFOWIhp95et5CVUH2cZVlgsG1wK8YQaiDZNxSIvU8bKzxhmiLjy92nDiVysIVM0btQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689615;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=QcldOFWkSYjrKtGFN7c8dXqFcFV6drMjj/Kr4Hop1rQ=;
-	b=2RTvFiEmYQMVcwOCoNzTynZRaeroPQx6Ekfh19Vxr+oBBt7yrqil5fCBusucC8/pcgfM
-	 qucNzoYdieSHavW9bcKbupa3CKrIhcpADgOEa7CbPPv5lQU+hm0E8rQ42n5uuexEeZAWQ
-	 XepButandZtMoAEnvkF7vlPQ2SWcIdDuy74PI0tstHrsqh+zcAS1sorid/z61DvL/q7Rr
-	 sbIaX4iwvwaUekKIv0Skm02+iMJAZrCTFxht27vj4tcsnDk+RXcOzjtxpSiydvVe1XgeJ
-	 bAK1Gq8K7DNmXa/aRhApNRjmIWdRgnHHKktE+qi7kwyB7wcOmSe4zffLVCREYc8mpbA==
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gXn4kdmBquCer7JY+YoLuoZO4iMwcyNAdUY2kZhrxvc=;
+	b=Q3oy4pflixyUbyrip3qw4Ul9D5h6bOSZk5dGby659q8LKFi06P0bu4koGIzDWOtGPcfe
+	 wTyKvenBl8XcGlkfvzjqj5QHlX6SIeARVuB4CegrN/HvJUiIzKZCv2NX7S2y1AK8D5PLw
+	 WgxTwBW8rLMzXDlJUa+bvgX7b3bhCuhThZvt8HxO/zzZdLSIAEVq0hmmNWIEFqLqfd1+y
+	 uQRoVpxndr7RT74tl8JgCC8IAwrygON+W2TrpMjaqbvjEZc8itE1JRs33sEPl9GLcnqoG
+	 lQFWRdpRjOjmkPNzpRR47W74ZbUkPWIssP4YAn3IglFIgA935dXUqjQui0cevEHR7TQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9h3i1A4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUWcojjO;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78D2C606A33F;
-	Tue,  8 Dec 2026 00:26:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A632606A330;
+	Tue,  8 Dec 2026 00:26:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9h3i1A4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUWcojjO
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796689614;
-	b=MsoYPnJ3p7qwhSlHjS4WnyPHAEPY4l/Ar4b1sTi1Lk0mlRRRx+kNIyofw9V0FtHB2Ek/
-	 ArAYw6VhgPrnP5Hd0K9BcPZvOYhGO2rnpGJWE0IvvhIL3+MjmOxnCHGQIvuVvSeF0L9sm
-	 NyV9Bnh0Pq/cqkGc2Wol0hXyVNiq6cnhumwrmHs22vSI2TpzPGn8RxObIqAkRGSPKf0Ln
-	 vSWHeAuW0IgzTCwxQqMIXC0NeoB2S13zdR8src4VbrN8qXAqTBLJ5ILjgyA9Wg6gCYmBg
-	 5Ig5ZhMBbYZZINvpg1fiFOFuHvpJ09VBQHS4zXPHtGq4yLicCZgZeF0Ky+PcotJAo+w==
+	b=dTzHJixVIZeZ2X+HOwZI4PhFBviBJbcze4ERMNVXMXcz+mJcH1SRPcellfwf/rZtsUSK
+	 Ejty+0AJtkkcHLv+w3HEMF/qUUPxC/RTzQF2ycS5gAS/+2faVVcqU2oqSdfFqaMMCwHuc
+	 xRv9AKp4Du/WPAA0k7QN8li1p4QOMWpKrRQTobgZ1Mhb5baBDi1ri76gVpxNTr8Y+eIA+
+	 4nyk/BZsrsVklVERM7YMqYsNJk7z9oNFjjKvuc3bLFR/U6cOd3NyIZPJlCRnGgvYZEH5V
+	 T1y9C9S/mpB6tQTZDJkaTxSAja+hQPGq76JpEi8e24iqg9kenzSSelsTVbiCOoRAyFg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796689614;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=QcldOFWkSYjrKtGFN7c8dXqFcFV6drMjj/Kr4Hop1rQ=;
-	b=QDYjfSi45hP88vPyYPSJRTxeAnUOgs/QIPx7BHHw0f46AB2HqC+G4BWwXddAFELehmQq
-	 58gAM0iXBNgWXh8jn+y426igiGYFlRSIfsl3H607A80Y2Eh8hy/erqZCxuvMWWolagV2t
-	 Qs6pKxVLUI0zLQmYfGZBUYlQ84CeG/IeZ2iH8o4DvB1ctH69WQV/3ax9iwt7mNsUwrfhT
-	 81JInLk4zutBOHKkQG7C86MniNKH1jG+Em7TR+3rDi2ElEVB3/lOUdMWGQz1ar3+GniyP
-	 OCrOMIJLAKCGokKaE+Wv9z54C9FhTUaRjofW0cocz0aKGWmPwYVDvaEpofG1yvilwew==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gXn4kdmBquCer7JY+YoLuoZO4iMwcyNAdUY2kZhrxvc=;
+	b=n0E/V28vOS1eIQGvE5hhdO8Zdmdf/UgaotcBEontQ4UQ4IhAMWZ7OLqX/ymRsrp+HtHp
+	 StW8YWjI6TbvAekyWvVvoA0gXyzmV2fjtzeykDOGRiOZT8HDKODywnVvgmJA8tcGBKsIu
+	 JFYG6YbFsQrhaAR0k1xneT6I4rgtLodMyxe/Np6VJrbWkH2GwgqmX6e+72WzmdfmBOHDG
+	 BiLrql3t9oKNHFZF+/7E1kqk8HZsaNX8PUBe8eppfiReL8mrag/8u7bz60zfJm0ZdNm2l
+	 P2tM+A1aPI1amDh5RbaH6CD6QgACoyxOG1Tss1VQV9gyNjLUIvJFopkEu2+TfOrEZxw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 457391F00A10;
+	by smtp.kernel.org (Postfix) with ESMTPS id 693431F00A13;
 	Tue,  8 Dec 2026 00:26:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796689614;
-	bh=QcldOFWkSYjrKtGFN7c8dXqFcFV6drMjj/Kr4Hop1rQ=;
+	bh=gXn4kdmBquCer7JY+YoLuoZO4iMwcyNAdUY2kZhrxvc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=O9h3i1A4HpaTRQC0qcsjQFYjkv/9TpgZEV8pJGHu+UGbtM1J+oEx0Vx0o6aP7Hthp
-	 /B5VrHvab1Clzzl82D9Y30DgIGhLL8fmD9AUMLEmPEbDB6zMXDUDESIo21+MRBPbSZ
-	 VE1wrhWeGoZCf3u4420sn5LnkD6M/TXEulvBDKdbYV9D0M523s9UL8IY4qchgz8efn
-	 70V8AmUoYTBpWg+e6zvWrEuXYDHIrTYVLRtyi96JBh3Up6yMGrA3FKQMo38AsHUmKM
-	 DIIkahaafV3I1SzJz86KlmRReGFirGUwYSxVJ1sJDRvPdZ/gMd6QY5fJ7TcqAbsyoX
-	 f255giB38mA5g==
+	b=gUWcojjOARwsgP8y3g14U8ALVegDPmMODa+3ZVbXqX4+CCA3WbcjK8iLLOe9vjZvJ
+	 sNkoSkvcBxu8kOVpA2HJMbozwwHJerzPtn4biO1FKLc/aoX7EuVLDS1q8GdF2iCue2
+	 SETclReMGtbreF77TlWrAIBVyr3nyL13zDllFjl682AWJRp9IXeRk4hrLDtiTrYEBm
+	 NpASxDbOOTuDgbxnvQnI1gDUdGvEUWDDf+CYX4ef4NTYEiMDlTMc88CvndzEyo7UD9
+	 YDD7O+0YPHiiEeKe3aPxzMz3C9+Cp/NB0IEfnwiJQhQcSIH20a5QZHfy4YyW6HKgc5
+	 G1Plfqx02Xoiw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AB6FF50FEA;
+	by lkml.kernel.org (Postfix) with ESMTP id D579F50FEE;
 	Tue,  8 Dec 2026 00:26:52 +0000 (UTC)
 From: Bernd Schubert via B4 Relay <devnull+bernd.bsbernd.com@kernel.org>
-Date: Tue, 08 Dec 2026 01:26:37 +0100
-Subject: [PATCH 6/9] fuse: reject cross-ring commits for zero-copy queues
+Date: Tue, 08 Dec 2026 01:26:38 +0100
+Subject: [PATCH 7/9] selftests/fuse: test a zero-copy commit from another
+ ring
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,8 +84,7 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-fuse-fixes-for-7-5-v1-6-eb4f38af7c76@bsbernd.com>
+Message-Id: <20261208-fuse-fixes-for-7-5-v1-7-eb4f38af7c76@bsbernd.com>
 References: <20261208-fuse-fixes-for-7-5-v1-0-eb4f38af7c76@bsbernd.com>
 In-Reply-To: <20261208-fuse-fixes-for-7-5-v1-0-eb4f38af7c76@bsbernd.com>
 To: fuse-devel@lists.linux.dev, Miklos Szeredi <miklos@szeredi.hu>, 
@@ -93,130 +93,254 @@ To: fuse-devel@lists.linux.dev, Miklos Szeredi <miklos@szeredi.hu>,
 Cc: Miklos Szeredi <mszeredi@redhat.com>, 
  Joanne Koong <joannelkoong@gmail.com>, 
  Pavel Begunkov <asml.silence@gmail.com>, linux-kselftest@vger.kernel.org, 
- Bernd Schubert <bernd@bsbernd.com>, minki Jung <minki@luxferre.cc>
+ Bernd Schubert <bernd@bsbernd.com>
 X-Mailer: b4 0.17-dev-f0275
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3791; i=bernd@bsbernd.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7802; i=bernd@bsbernd.com;
  h=from:subject:message-id;
- bh=ZIxBUsLi9841uiQOugvUOulL8EU6VgB8J5VdNIJKI50=;
- b=owGbwMvMwCFm9Dnz3fRepz+Mp9WSGLLF/U52NXg0tj3fVPHrx4fCdh73psnZn1cEf/65j/NMb
- uR+Bi67jlIWBjEOBlkxRZYuiT22U/7xyap9XX8dZg4rE8gQBi5OAZjIsRSG/4GvC9Y5Vj223bqs
- xryv+cDrU/LGyxecjRdbv0NVJjdseRLD/4J3p1s7F019E7Y4srds9nUHs5XzPhX+clOuOXvR48n
- uajYA
+ bh=4zOe+3FPobzMrT4jWp2GDRHRaZBbDaOVJGiCoL71vF8=;
+ b=owGbwMvMwCFm9Dnz3fRepz+Mp9WSGLLF/U6+NS7nP7hsf/p2pify8+RvbUoKuCzMsslLcRl/Q
+ FvHmiNzO0pZGMQ4GGTFFFm6JPbYTvnHJ6v2df11mDmsTCBDGLg4BWAiTV4M/wPCrCQEnXUZ0mZf
+ urI5vGHjUjHjRAd1MeWT+qqT64S99zD8T3lSKL7s4OG4defXZJ2edLbz2Cce8eNWzkU3VwQuP2T
+ ixQQA
 X-Developer-Key: i=bernd@bsbernd.com; a=openpgp;
  fpr=8A18BC3D94FE0E1D26F5AFD732F369EE978D42FC
 X-Endpoint-Received: by B4 Relay for bernd@bsbernd.com/default with
  auth_id=772
 X-Original-From: Bernd Schubert <bernd@bsbernd.com>
 Reply-To: bernd@bsbernd.com
+Content-Transfer-Encoding: 7bit
 
-From: minki Jung <minki@luxferre.cc>
+From: Bernd Schubert <bernd@bsbernd.com>
 
-FUSE zero-copy request pages are registered as a fixed buffer in the
-io_uring context that fetches the request. The fetch command completes
-before userspace submits COMMIT_AND_FETCH, which sets ent->cmd to the
-new command. A commit from another context then unregisters the wrong
-buffer table, leaving the original registration accessible after the
-client request completes.
+Add zero_copy_cross_ring for "fuse: reject cross-ring commits for
+zero-copy requests", and zero-copy queues to the test server.
 
-Bind a zero-copy queue to the io_uring context that adds it. Reject
-REGISTER and COMMIT_AND_FETCH from another context with -EXDEV.
+The test fetches a zero-copy READ on the server ring and commits it
+from another ring. The commit must fail with -EXDEV. Without the fix
+it succeeds and unregisters the buffer of the other ring.
 
-[Bernd:
- - check the io_uring context per queue, not per request, as suggested
-   by Joanne Koong
- - compare io_uring_cmd_ctx_handle() and drop the new io_uring instance
-   ID
- - also reject REGISTER from another context, as its entries could
-   never commit
-]
-
-Fixes: 43f8343858eb ("fuse: add zero-copy over io-uring")
-Signed-off-by: minki Jung <minki@luxferre.cc>
 Signed-off-by: Bernd Schubert <bernd@bsbernd.com>
 ---
- fs/fuse/dev_uring.c   | 22 ++++++++++++++++++----
- fs/fuse/dev_uring_i.h |  3 +++
- 2 files changed, 21 insertions(+), 4 deletions(-)
+ .../selftests/filesystems/fuse/fuse_uring_common.c | 65 +++++++++++++++++++++-
+ .../selftests/filesystems/fuse/fuse_uring_common.h |  6 +-
+ .../selftests/filesystems/fuse/fuse_uring_test.c   | 34 ++++++++++-
+ 3 files changed, 99 insertions(+), 6 deletions(-)
 
-diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
-index 70ba0096fd0a..54f9fc92306d 100644
---- a/fs/fuse/dev_uring.c
-+++ b/fs/fuse/dev_uring.c
-@@ -382,7 +382,7 @@ void fuse_uring_conn_init(struct fuse_chan *fch)
+diff --git a/tools/testing/selftests/filesystems/fuse/fuse_uring_common.c b/tools/testing/selftests/filesystems/fuse/fuse_uring_common.c
+index cca6f093bdc1..8eae2535b33a 100644
+--- a/tools/testing/selftests/filesystems/fuse/fuse_uring_common.c
++++ b/tools/testing/selftests/filesystems/fuse/fuse_uring_common.c
+@@ -93,17 +93,62 @@ static struct io_uring_sqe *get_cmd_sqe(struct io_uring *ring, int dev_fd,
+ 	return sqe;
  }
  
- static struct fuse_ring_queue *fuse_uring_create_queue(struct fuse_ring *ring,
--						       int qid, bool zero_copy,
-+						       int qid, void *zero_copy_ctx,
- 						       bool fail_if_exists)
++/* For commands that complete at submission: ADD_QUEUE, ADD_BUFPOOL */
++static int submit_cmd_and_wait(struct fuse_uring_server *srv, uint32_t cmd_op,
++			       const struct fuse_uring_cmd_req *req)
++{
++	struct fuse_uring_cmd_req *cmd_req;
++	struct io_uring_cqe *cqe;
++	int ret;
++
++	if (!get_cmd_sqe(&srv->ring, srv->dev_fd, cmd_op, &cmd_req))
++		return -EBUSY;
++	*cmd_req = *req;
++
++	ret = io_uring_submit_and_wait(&srv->ring, 1);
++	if (ret < 0)
++		return ret;
++	ret = io_uring_peek_cqe(&srv->ring, &cqe);
++	if (ret)
++		return ret;
++	ret = cqe->res;
++	io_uring_cqe_seen(&srv->ring, cqe);
++	return ret;
++}
++
+ static int register_ent(struct fuse_uring_server *srv,
+-			struct fuse_uring_ent *ent)
++			struct fuse_uring_ent *ent, unsigned int ent_idx)
  {
- 	struct fuse_chan *fch = ring->chan;
-@@ -401,7 +401,8 @@ static struct fuse_ring_queue *fuse_uring_create_queue(struct fuse_ring *ring,
- 	queue->qid = qid;
- 	queue->ring = ring;
- 	spin_lock_init(&queue->lock);
--	queue->zero_copy = zero_copy;
-+	queue->zero_copy = zero_copy_ctx != NULL;
-+	queue->zero_copy_ctx = zero_copy_ctx;
+ 	struct iovec iov[] = {
+ 		{ &ent->header, sizeof(ent->header) },
+ 		{ ent->payload, srv->payload_size },
+ 	};
++	struct fuse_uring_cmd_req req = { .qid = ent->qid };
+ 	struct fuse_uring_cmd_req *cmd_req;
+ 	struct io_uring_sqe *sqe;
+ 	int ret;
  
- 	INIT_LIST_HEAD(&queue->ent_avail_queue);
- 	INIT_LIST_HEAD(&queue->ent_commit_queue);
-@@ -1308,6 +1309,12 @@ static int fuse_uring_commit_fetch(struct io_uring_cmd *cmd, int issue_flags,
- 	queue = READ_ONCE(ring->queues[qid]);
- 	if (!queue)
- 		return err;
++	if (srv->zero_copy) {
++		/* zero-copy needs a bufpool, entries then carry no payload */
++		iov[1].iov_base = NULL;
++		iov[1].iov_len = 0;
 +
-+	/* Another ring would unregister the wrong buffer table. */
-+	if (queue->zero_copy &&
-+	    queue->zero_copy_ctx != io_uring_cmd_ctx_handle(cmd))
-+		return -EXDEV;
++		/* ADD_QUEUE fails for a queue that exists */
++		if (ent_idx % srv->nr_ents == 0) {
++			req.flags = FUSE_URING_ZERO_COPY;
++			ret = submit_cmd_and_wait(srv, FUSE_IO_URING_CMD_ADD_QUEUE, &req);
++			if (ret)
++				return ret;
++		}
 +
- 	fpq = &queue->fpq;
++		req.flags = 0;
++		req.bufpool.uaddr = (uintptr_t)ent->payload;
++		req.bufpool.len = srv->payload_size;
++		ret = submit_cmd_and_wait(srv, FUSE_IO_URING_CMD_ADD_BUFPOOL, &req);
++		if (ret)
++			return ret;
++	}
++
+ 	sqe = get_cmd_sqe(&srv->ring, srv->dev_fd, FUSE_IO_URING_CMD_REGISTER,
+ 			  &cmd_req);
+ 	if (!sqe)
+@@ -113,13 +158,17 @@ static int register_ent(struct fuse_uring_server *srv,
+ 	sqe->addr = (uintptr_t)iov;
+ 	sqe->len = 2;
+ 	cmd_req->qid = ent->qid;
++
++	/* slot of the server's buffer table that gets the request pages */
++	if (srv->zero_copy)
++		cmd_req->ent_zero_copy_buf_index = ent_idx;
+ 	io_uring_sqe_set_data(sqe, ent);
  
- 	if (!READ_ONCE(fch->connected))
-@@ -1570,11 +1577,16 @@ static int fuse_uring_register(struct io_uring_cmd *cmd,
+ 	ret = io_uring_submit(&srv->ring);
+ 	return ret == 1 ? 0 : ret;
+ }
  
- 	queue = READ_ONCE(ring->queues[qid]);
- 	if (!queue) {
--		queue = fuse_uring_create_queue(ring, qid, false, false);
-+		queue = fuse_uring_create_queue(ring, qid, NULL, false);
- 		if (IS_ERR(queue))
- 			return PTR_ERR(queue);
+-int fuse_uring_server_start(struct fuse_uring_server *srv)
++int fuse_uring_server_start(struct fuse_uring_server *srv, bool zero_copy)
+ {
+ 	const char *tmpdir = getenv("TMPDIR");
+ 	char opts[128];
+@@ -130,6 +179,7 @@ int fuse_uring_server_start(struct fuse_uring_server *srv)
+ 	int ret;
+ 
+ 	memset(srv, 0, sizeof(*srv));
++	srv->zero_copy = zero_copy;
+ 	srv->payload_size = FUSE_URING_MAX_PAGES * getpagesize();
+ 
+ 	srv->nr_queues = get_nprocs_conf();
+@@ -187,6 +237,13 @@ int fuse_uring_server_start(struct fuse_uring_server *srv)
+ 	if (ret)
+ 		return ret;
+ 
++	if (zero_copy) {
++		ret = io_uring_register_buffers_sparse(&srv->ring,
++						       srv->nr_queues * srv->nr_ents);
++		if (ret)
++			return ret;
++	}
++
+ 	srv->ents = calloc(srv->nr_queues * srv->nr_ents, sizeof(*srv->ents));
+ 	if (!srv->ents)
+ 		return -ENOMEM;
+@@ -199,7 +256,7 @@ int fuse_uring_server_start(struct fuse_uring_server *srv)
+ 		ent->payload = malloc(srv->payload_size);
+ 		if (!ent->payload)
+ 			return -ENOMEM;
+-		ret = register_ent(srv, ent);
++		ret = register_ent(srv, ent, ent_idx);
+ 		if (ret)
+ 			return ret;
  	}
+@@ -279,6 +336,8 @@ static uint64_t fuse_uring_reply(struct fuse_uring_server *srv,
+ 			.open_flags = FOPEN_DIRECT_IO,
+ 		};
  
-+	/* A commit from another ring would be rejected with -EXDEV. */
-+	if (queue->zero_copy &&
-+	    queue->zero_copy_ctx != io_uring_cmd_ctx_handle(cmd))
-+		return -EXDEV;
-+
- 	/*
- 	 * The created queue above does not need to be destructed in
- 	 * case of entry errors below, will be done at ring destruction time.
-@@ -1611,7 +1623,9 @@ static int fuse_uring_add_queue(struct io_uring_cmd *cmd, struct fuse_chan *fch)
- 	if (zero_copy && !capable(CAP_SYS_ADMIN))
- 		return -EPERM;
++		if (srv->zero_copy)
++			open_out.open_flags |= FOPEN_IO_URING_ZERO_COPY;
+ 		payload_sz = sizeof(open_out);
+ 		memcpy(payload, &open_out, payload_sz);
+ 		break;
+diff --git a/tools/testing/selftests/filesystems/fuse/fuse_uring_common.h b/tools/testing/selftests/filesystems/fuse/fuse_uring_common.h
+index 5c44c318bdec..4071de517bbd 100644
+--- a/tools/testing/selftests/filesystems/fuse/fuse_uring_common.h
++++ b/tools/testing/selftests/filesystems/fuse/fuse_uring_common.h
+@@ -5,6 +5,7 @@
  
--	queue = fuse_uring_create_queue(ring, qid, zero_copy, true);
-+	queue = fuse_uring_create_queue(ring, qid,
-+					zero_copy ? io_uring_cmd_ctx_handle(cmd) : NULL,
-+					true);
- 	if (IS_ERR(queue))
- 		return PTR_ERR(queue);
+ #define _GNU_SOURCE
+ #include <limits.h>
++#include <stdbool.h>
+ #include <stdint.h>
+ #include <sys/types.h>
+ #include <liburing.h>
+@@ -13,7 +14,7 @@
+ struct fuse_uring_ent {
+ 	struct fuse_uring_req_header header;
  
-diff --git a/fs/fuse/dev_uring_i.h b/fs/fuse/dev_uring_i.h
-index 8ea0cb7e30c5..ae42315639e3 100644
---- a/fs/fuse/dev_uring_i.h
-+++ b/fs/fuse/dev_uring_i.h
-@@ -157,6 +157,9 @@ struct fuse_ring_queue {
- 	struct fuse_bufpool *bufpool;
- 
- 	bool zero_copy;
-+
-+	/* the io_uring context holding the zero-copy buffer tables */
-+	void *zero_copy_ctx;
+-	/* per entry payload buffer */
++	/* per entry payload buffer, or the bufpool of a zero-copy queue */
+ 	void *payload;
+ 	unsigned int qid;
  };
+@@ -25,6 +26,7 @@ struct fuse_uring_server {
+ 	/* directory name in /sys/fs/fuse/connections */
+ 	unsigned int conn;
+ 	int dev_fd;
++	bool zero_copy;
+ 	size_t payload_size;
+ 	unsigned int nr_queues;
  
- /*
+@@ -36,7 +38,7 @@ struct fuse_uring_server {
+ 
+ int fuse_uring_ring_init(struct io_uring *ring, unsigned int nr_queues,
+ 			 unsigned int flags);
+-int fuse_uring_server_start(struct fuse_uring_server *srv);
++int fuse_uring_server_start(struct fuse_uring_server *srv, bool zero_copy);
+ void fuse_uring_server_stop(struct fuse_uring_server *srv);
+ int fuse_uring_abort(struct fuse_uring_server *srv);
+ 
+diff --git a/tools/testing/selftests/filesystems/fuse/fuse_uring_test.c b/tools/testing/selftests/filesystems/fuse/fuse_uring_test.c
+index d9f28cad689e..b25ef6b5f19f 100644
+--- a/tools/testing/selftests/filesystems/fuse/fuse_uring_test.c
++++ b/tools/testing/selftests/filesystems/fuse/fuse_uring_test.c
+@@ -53,7 +53,7 @@ TEST_F(fuse_uring, abort_pending_send)
+ 	struct pollfd pfd;
+ 	pid_t app;
+ 
+-	ASSERT_EQ(0, fuse_uring_server_start(&srv));
++	ASSERT_EQ(0, fuse_uring_server_start(&srv, false));
+ 	app = fuse_uring_start_reader(srv.mnt);
+ 	ASSERT_LT(0, app);
+ 
+@@ -73,4 +73,36 @@ TEST_F(fuse_uring, abort_pending_send)
+ 	fuse_uring_server_stop(&srv);
+ }
+ 
++/* The zero-copy buffer of a request is registered in the ring that fetched it */
++TEST_F(fuse_uring, zero_copy_cross_ring)
++{
++	struct fuse_uring_server srv;
++	struct fuse_uring_ent *ent;
++	struct io_uring other_ring;
++	struct io_uring_cqe *cqe;
++	pid_t app;
++
++	ASSERT_EQ(0, fuse_uring_server_start(&srv, true));
++
++	/* other_ring sends the commit of one queue */
++	ASSERT_EQ(0, fuse_uring_ring_init(&other_ring, 1, 0));
++	app = fuse_uring_start_reader(srv.mnt);
++	ASSERT_LT(0, app);
++
++	ent = fuse_uring_serve_until(&srv, FUSE_READ);
++	ASSERT_NE(NULL, ent);
++	ASSERT_TRUE(ent->header.ring_ent_in_out.flags & FUSE_URING_ENT_ZERO_COPY);
++
++	/* a rejected commit completes at submission, an accepted one stays as fetch */
++	ASSERT_EQ(0, fuse_uring_commit(&srv, &other_ring, ent));
++	ASSERT_EQ(0, io_uring_peek_cqe(&other_ring, &cqe));
++	EXPECT_EQ(-EXDEV, cqe->res);
++	io_uring_cqe_seen(&other_ring, cqe);
++
++	ASSERT_EQ(0, fuse_uring_abort(&srv));
++	io_uring_queue_exit(&other_ring);
++	fuse_uring_server_stop(&srv);
++	fuse_uring_join_reader(app);
++}
++
+ TEST_HARNESS_MAIN
 
 -- 
 2.55.0
