@@ -1,85 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747242;
-	b=Ehvob10J7Z7C8OIigpujec32YW4mymE3yG6+2TVdWeoY2b4GDyEN9IHwWlppwng75j3g
-	 0ZWNmXx4Yq/ikEqXgld75SJPIx5b5eWRDm36+JVOlmc0m/I/ddn/TbxndQVtVmlQK0kmw
-	 ClRWG4iRy6IQKmSc+ye5kwIFR33NHBeIgH18vwisqSfloqD+ZO9HYJKULUeQ21O71w9FE
-	 BleEDhL9BP7UBLkwMvLre3DvC3GCPlbBm7oBz/jLwTNduX4YY3tO7o9N/IoZDrUbwaQqm
-	 oa7jc1NfMzUJKBtlRuYIgyKpHsUdJdOri89CWvjX508tPtotH07S+S0ZmtzPK33sxVA==
+	t=1796750664;
+	b=rEaOBUwSTdIfsdaMq49L81mLg/52W7ZOt2V2GceXX7SMTeeRk+lUKw9wBT9nJLPTx2e1
+	 va0FX6xScgx6faltfWiWCrg32W4ofFoMqQEWwwU+lgLr+O80zAY1dtxf8dBpiLFKH//aQ
+	 WjFW8EcrQlClhg80nQRByayKMl0bChQ6MBNbypo0qGiFYQuSlgCsJtkwXReHuAu0bkMRR
+	 YxLt8UD7X7u+r+A2kiMjHVJwwEdo88LhixLZde1AEEtP4pzLPlk3BiGAAvNkGnAkUGYAa
+	 97/edoWkrSU3aH5LRFbs7FA0Z9R5S2/yRRzuwkoBrDNxKo1IgYbdtE8AxBGKZR5KNEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747242;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=dAK4E2W+nmhFMygf4Wo0l0H7Pcwmhl43e6lT7+HvPJE=;
-	b=4zthE3BUCBtJrfXJy4c7/bbmsHAfx2GiwxhHLU3+G32wZ3Bwo47fwgzKoK79yMRgPxnY
-	 qlpsf4FEAMqEuXnT3RxdfRkxucnCtYgRlBSlvOV5S7QYu0HCz3etEPXG1gVYXM0koF5n6
-	 qlYcj3i3HtwTEJW2HrDbX78zMmwmTxKyWPucRXXf44siAd8bfpuvsJx0jX9IH2WwWDuK7
-	 5yTYPAWkftHVuYq3WpDYaR0GJSEUEyJYuVI6XSkeYPsASA6k3A46/2IscAphb5zxr+uY0
-	 UliTvIFkbmaF4zki3wXGxODiaP5qXRGCZsNMSjs+5TPOGuuU/KeH2Lt/BmytTuyCiDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796750664;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Scanned-By;
+	bh=Mn1jHUb1Qy21Xpl88DgdcECPkR0sv75Yzr7/L7sh5cU=;
+	b=TU2jhZ8H9TZx2fJQUWWonigq73uFH7xnjldwv+sEvEGsMoSvIRxM4JSIH3P1kYOnIvVu
+	 4vTzWQ6BFnYBUKodGMGqTie7/pVeXmsrUYRY+vGT4OHn1HqLEB4reYsNb4p1QqfB461bJ
+	 aWuXsE0x0eFLxTZL4U3RDW0MgE0bX8kAheTwEoV5tv3ZbOtK3rfPzEBGmFWyz2yqS7JL4
+	 OHflcgq1Ll/IEJKPqSo3Sr803Vp964RiohLURp8sajMkyLebCiYKoWe0XRVXPSYOfQUBV
+	 Hd0p4WDqTP+xypbDhABhZExGfEA+L2/jZdymSmv5zkHuXea4Fe8eA9e8EDxTxpq5hvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DTYyHbpp;
-	arc=none smtp.remote-ip=209.85.221.179
-Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mbryv8Vu;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B29E606A32F
-	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 16:27:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B29E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91615606A32F
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 17:24:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91615606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DTYyHbpp
-Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5f0339ec561so10466e0c.3
-        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 08:27:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796747241; x=1797352041; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=dAK4E2W+nmhFMygf4Wo0l0H7Pcwmhl43e6lT7+HvPJE=;
-        b=DTYyHbppuypozEzpz/JSJ/EtoZJmqSBPTtcIWPlsaAhfN+aL69LvqVt9wCGLTMfIBs
-         aLD6UlRhYd5ASLe5VRhqC5Zpv399WCDc+IfsxpKq5RlRGg+voHM4sycCoTjHRlgpYIVU
-         wNn60E3Dys1qMRpMDcILNkC0AiXZ1FyPvM/JGZtCmLjFqeIQUoVAWDa++T8iNQdj+tZ9
-         J+hBlSIB/UGAsmQ3zY6sBXt1UhYFRbqheRQ9u75qCfrIKkdyXJTfJAPB2WmgYN3JdFUp
-         Pm6N0n47UZHDKPOBi5snMRY1W7vh2Q7JLOaCT0XuAvc6uyPr3+hMYlPy3GJ0qO9LudG1
-         inMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747241; x=1797352041;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dAK4E2W+nmhFMygf4Wo0l0H7Pcwmhl43e6lT7+HvPJE=;
-        b=baT2Z8LjDjW4bmyQMSUPWtTE4TRwSnKDbXV7WvnB1oQqZAp+bEV8ftgzeRd8UL4jBO
-         F46P20eXgPu7w4fDs8zZd6oGjZmxlqbwqqkwft+OcotqAjGNyVRZ9qpv3NUmTOCqDoNz
-         VLwhT0uI/utw1yrUPM5aRdGT0xXOrjEHuJWHZt64w57iS+BMdOJtKrZkSRxsVYIv65Un
-         NT7bGN8DlwGEbUY1f6ACHIaGO6Qvp6tdbrqYiQ3O53ip471noQSTd9oLiS+LWE9SDePp
-         8Y67Us70UnXy1cR8q1kT17AO15IU/VlF3R4cu18SUvikWc7CYwH9TCQPloufaWQhKaBz
-         pxmw==
-X-Forwarded-Encrypted: i=1; AL+hErGSnkCoqysQ1XgM6VVwk9mKDIxOTKBtlZCc9k0qoJxgVfdlNTHHEEcBMl46uPRquX9TaGI0/p0KNrnXHZxO8Lw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjYDWCVNEojLABmcvZs96hhbM+qs4biu/BRmxLGWTFi0tfPjiJ
-	2aVH0MDPDbJfpfzwYGHA/QSRQF2k8HxJit/jw0YBq8ma2DQmn/6c97MG
-X-Gm-Gg: AZFdTZfZD0WQba/n0PCppC/1LrMtMP8WuqHpGSEQogYFPBBUqxnNr6RBzEkz/3cV3Ng
-	XxsgcfbXOEMjsZ/ALNlKid9iKTXg6uPebs/WVROmBNm8QpN9AC8QVtfg+nuclwHL3HpCNgA62EX
-	L11jocukzA5fCtPxyvIxSkbFCknTaeqqJJGi5uq5j3EAQ7J+lhu8SL2S1G1bCPTSOR9J5lBacWj
-	0+efGJw1kXrwqjk2mp+bPOx+OFvmSHUxp+m6L6MRvh6pr3gE0wr7Fl+tRUxiqvfdSoSLpWJ4RpU
-	RbIxTA5T9uVuY3edsKX9A34ahmwgh1TWEAxtA8Q54TGKLf0Zr4hcT5TMWWg2aSP9mmlOsUqrKI9
-	a9tDc2VQVgjqgIoxQRni1uRFORYdSU/V1pEQypxuU5vsRajG5N/zwlLNK5WY9LHK3Z/BOTC9huM
-	DbcRSsR3RiM8ZEe3ueCllohXqeRrvDJ5ybOpBpPSG3rVALG3YJmkJBfOvdPBdYPjq1d8nwG+S/R
-	fhUfb2LgNc8la/gbAoMlHaAEPoI4gqSN8LOX4rNNBa8xExkpg5w+xSy8ETtuwaumExKAevFxaWF
-	3a/lK6aCva/Bz0n7AvLfTuUO0fx3LdUV3Pkah7RknKbdZnBwIyXGB5JmzBam33+ku7ahkq5uNdw
-	1S3lmG/2rByAoOclTaHALjPSumh3W/jh0GDE/9d/ubFSo26iFoww6ZY+PuA==
-X-Received: by 2002:a05:6122:6b08:b0:5f0:3994:62e9 with SMTP id 71dfb90a1353d-5f03994665bmr6469933e0c.11.1796747240863;
-        Tue, 08 Dec 2026 08:27:20 -0800 (PST)
-Received: from [127.0.0.1] (251.204.73.34.bc.googleusercontent.com. [34.73.204.251])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99f22dbbf48sm6655979241.8.2026.12.08.08.27.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 08:27:20 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mbryv8Vu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796750663;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=Mn1jHUb1Qy21Xpl88DgdcECPkR0sv75Yzr7/L7sh5cU=;
+	b=Mbryv8VueEZwfKnwZRp2N8b8jys7yiSnIo1ZxqZPd9dQQboAzjznKEoZiNSXK1YD3fR3z4
+	qvII3tip9uEwy2I4N0cfnArKQhuYeJW1CBDCsFjbra7SkUIV/yTB189Mp1hI0vGyRNyR3p
+	UqfA0thLCY8pAofH+IXiLyDdbxGvIjA=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-638-9Vx6oniuOtOOdDjUE42Evg-1; Tue,
+ 8 Dec 2026 17:24:18 +0000
+X-MC-Unique: 9Vx6oniuOtOOdDjUE42Evg-1
+X-Mimecast-MFC-AGG-ID: 9Vx6oniuOtOOdDjUE42Evg_1796750656
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 884C91920A51;
+	Tue,  8 Dec 2026 17:24:15 +0000 (UTC)
+Received: from thuth-p1g4.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9B7B31956054;
+	Tue,  8 Dec 2026 17:24:12 +0000 (UTC)
+From: Thomas Huth <thuth@redhat.com>
+To: linux-kselftest@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Shuah Khan <shuah@kernel.org>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Subject: [PATCH v2] selftests/powerpc: Fix set-but-not-used errors with GCC v16.2 in ebb.c
+Date: Tue,  8 Dec 2026 18:24:11 +0100
+Message-ID: <20261208172411.894886-1-thuth@redhat.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -88,93 +80,57 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 08:27:18 -0800
-Message-Id: <DNFHQMBR5QZY.SLQ8NNJ50PN5@gmail.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>, "Jarkko Sakkinen"
- <jarkko@kernel.org>, <fsdevel@vger.kernel.org>
-Cc: <bpf@vger.kernel.org>, <containers@lists.linux.dev>,
- <linux-api@vger.kernel.org>, <linux-arch@vger.kernel.org>,
- <linux-doc@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <linux-integrity@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>, <linux-mm@kvack.org>,
- <linux-security-module@vger.kernel.org>, "Aleksa Sarai"
- <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov"
- <ast@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Andrii
- Nakryiko" <andrii@kernel.org>, "Andy Lutomirski" <luto@amacapital.net>,
- "Arnd Bergmann" <arnd@arndb.de>, "Baolin Wang"
- <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>,
- "Christian Brauner" <brauner@kernel.org>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "David Howells" <dhowells@redhat.com>, "David
- Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>,
- "Dietmar Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Eric
- Biggers" <ebiggers@kernel.org>, "Georgia Garcia"
- <georgia.garcia@canonical.com>, "Giuseppe Scrivano"
- <giuseppe@scrivano.org>, =?utf-8?q?G=C3=BCnther_Noack?=
- <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James Morris"
- <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe"
- <jgg@nvidia.com>, "Jeff Layton" <jlayton@kernel.org>, "Jiri Olsa"
- <jolsa@kernel.org>, "John Johansen" <john.johansen@canonical.com>,
- "Jonathan Corbet" <corbet@lwn.net>, "Josef Bacik" <josef@toxicpanda.com>,
- "Juri Lelli" <juri.lelli@redhat.com>, "Kees Cook" <kees@kernel.org>, "K
- Prateek Nayak" <kprateek.nayak@amd.com>, "KP Singh" <kpsingh@kernel.org>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart Poettering"
- <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
- Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau"
- <martin.lau@linux.dev>, "Matt Bobrowski" <matt@bobrowski.net>, "Mel Gorman"
- <mgorman@suse.de>, "Michal Hocko" <mhocko@suse.com>,
- =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, "Mike Rapoport"
- <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov"
- <oleg@redhat.com>, "Paul Moore" <paul@paul-moore.com>, "Pavel Tikhomirov"
- <ptikhomirov@virtuozzo.com>, "Peter Zijlstra" <peterz@infradead.org>,
- "Randy Dunlap" <rdunlap@infradead.org>, "Serge E. Hallyn"
- <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
- Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt"
- <rostedt@goodmis.org>, "Valentin Schneider" <vschneid@redhat.com>, "Vincent
- Guittot" <vincent.guittot@linaro.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Zygmunt Krynicki"
- <zygmunt.krynicki@canonical.com>
-X-Mailer: aerc 0.22.0
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
-In-Reply-To: <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-On Tue Dec 8, 2026 at 6:57 AM PST, David Hildenbrand (Arm) wrote:
-> On 12/8/26 15:44, Jarkko Sakkinen wrote:
->> This is an outcome of my own analysis, which I'm quite happy about after
->> all this, as I could understand the role of Cells finaly, and harmonize
->> the architecture accordingly. My personal take is that the sum is better
->> than its parts.
->>=20
->> This is a pretty good ending for this season. I think, despite the mayhe=
-m,
->> it was good that I took this to the end up to this point. I would never
->> have been able to understand Cells as well as I do now, and get is
->> value, if I had not gone through the rabbit hole. I'll just leave it
->> there.
->>=20
->> Hope this provides some insight, regardless of standing point on this
->> matter. The definition of Cells can be freely corrected as I just wrote
->> down my informal understanding of it.
->>=20
->> Thank you.
->
-> I think you now sent 5 revisions since a human last replied.
->
-> Please stop sending new revisions until you received some proper feedback=
- on the
-> approach from relevant maintainers.
+When compiling the powerpc selftests with GCC v16.2, the compilation
+fails with:
 
-+1
+ ebb.c: In function ‘ebb_child’:
+ ebb.c:352:18: error: variable ‘val’ set but not used [-Werror=unused-but-set-variable=]
+   352 |         uint64_t val;
+       |                  ^~~
+ cc1: all warnings being treated as errors
 
-Jarkko,
-pls stop cc-ing me or bpf mailing list for all future reposts.
-None of it is relevant to bpf.
+mfspr() is already an 'asm volatile' so it will be executed even if
+the result is not used, thus let's simply remove the variable here.
+
+Suggested-by: Christophe Leroy <chleroy@kernel.org>
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+---
+ Split from the earlier patch here with the suggestion from Christophe:
+ https://lore.kernel.org/lkml/b2abcfcd-2d89-44a3-ac03-7354c3be2436@kernel.org/
+
+ tools/testing/selftests/powerpc/pmu/ebb/ebb.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/tools/testing/selftests/powerpc/pmu/ebb/ebb.c b/tools/testing/selftests/powerpc/pmu/ebb/ebb.c
+index 21537d6eb6b7d..764c6b2a97e9f 100644
+--- a/tools/testing/selftests/powerpc/pmu/ebb/ebb.c
++++ b/tools/testing/selftests/powerpc/pmu/ebb/ebb.c
+@@ -349,7 +349,6 @@ void event_leader_ebb_init(struct event *e)
+ int ebb_child(union pipe read_pipe, union pipe write_pipe)
+ {
+ 	struct event event;
+-	uint64_t val;
+ 
+ 	FAIL_IF(wait_for_parent(read_pipe));
+ 
+@@ -388,9 +387,9 @@ int ebb_child(union pipe read_pipe, union pipe write_pipe)
+ 		FAIL_IF(core_busy_loop());
+ 
+ 		/* To try and hit SIGILL case */
+-		val  = mfspr(SPRN_MMCRA);
+-		val |= mfspr(SPRN_MMCR2);
+-		val |= mfspr(SPRN_MMCR0);
++		mfspr(SPRN_MMCRA);
++		mfspr(SPRN_MMCR2);
++		mfspr(SPRN_MMCR0);
+ 	}
+ 
+ 	ebb_global_disable();
+-- 
+2.56.1
+
