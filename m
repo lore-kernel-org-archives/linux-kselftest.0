@@ -1,79 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796689613;
-	b=tN6ysI3lE7fkE+Go/T2Qb/IHMMtNH9Gk5g/ih5GgSXQfY8L/gIv7yqXOd2BjxZmEL9Ge
-	 NTBDNHs1MUMJGyAj4GEX02CZjs3e2RaOGZNLyideHGARxwRX/d0TmsGjpW2Hg+O3/eixs
-	 Z9ZF+3SBlKp+8ZA5R/3PKFyXmBNOUvDh6kH+B9dykfAI8d1Uv1VzhMsQhmUeP3Zwu8HEq
-	 C+APyj0m9D1BmavWApnwjFRGQQjXHeFT9EZE3oVMepdiwtkax3vv2ofO+XLg6YCmcp+DG
-	 DFjgR069DGMunb8+KyK3Q/7kOVD8Jlcc1UxRmBX0KIxTxrV948Gx7cqsCmZc4mxtkJw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689613;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=f7/cWT9cyqLQN4j4lrFDc6w475qtzogrIrrwReyPuXs=;
-	b=a1Sf6i6AZPHG0ABzrxW54vQBdTyfv8d344BL2mvSVOiFIT8k+VnluPhaM9nh3ftNArVU
-	 DJbhZADmRmBiMAo4xHMx655X4LIxTDCBaa3AZQjdLrZIzBQGp9EngbickOeXPTrRtHDcG
-	 qf2wEK77EGmUPG2iOy5/7EOhIbKPCuCuT+lmCwKQmmLyQIdALLdWQhUWrg8Mivp1yIdzY
-	 OG+wuhpZi3emQS5jZOEeVTpz2EqNpobE3JjLXNtwsr60bIEjaacwgL4O9yjteRj8Ef1/3
-	 rknJooKBbjG2xZTksIsMMHcwxmf5xpzfdVcil/XZF7y0kZpRusMnu8MvIZt51hYlsog==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5FX1RaV;
-	arc=fail smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E8DA606A32D;
-	Tue,  8 Dec 2026 00:26:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5FX1RaV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796689612;
-	b=BmTOdBihtPUrnyHsxJq3TjEEuC504ZMf9vGTqFZ6YtuWb6bYRrrCwzcVmKYQa8mb/dQu
-	 vo4qQZ3Ic7knAc4L6/T4qUfN5sOSA9eVTjGccgrhlQxDp5mx9PPIh8HV/+t99i3Sce//e
-	 XmYWsxteNEs8TU0b6KlkWISCwy2YkDDrh7IUBoz4sxric+p4VHuSPFd02b1TEBdRX1STU
-	 yCY3RkPJpJoKqgmydXTgI0DDOFXKI9aMZzRH4S+pbdCdzPVd7SsS8T4JJj9FYXFFwQsJj
-	 SbftptnyoiwqR0nvSashF3QONtb3OzaJ4rywOMcNeTe4MhtrZGNkzQ6UaEFHck9sc4Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796689612;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=f7/cWT9cyqLQN4j4lrFDc6w475qtzogrIrrwReyPuXs=;
-	b=yIc60EvB6R0XmCubJpuiP3sgcE3UIT0nGwWwQNbJA0Y65ZCHaBKh96LSlqCEHWJKKYu8
-	 yUvKbXo7FcUBzmpvQT4Gt1R3y1z7YKjZjrVtIXFoLtBiSCrMIS+1rLI4xhgQPwqK/fxXm
-	 TJ0rpdmDuu1y1NlWWmFx6NlDlwoB8uew6i6F48LqcvU4H3VRjEaJJ4k3+bpV7jwqfhdGb
-	 +IcNuupAuAL8bfu1/oIAoi9BtnBPzxDdjLaHuECkKoJ67Tyd1rTwcOAbFocnF33ybysVm
-	 7HNfKn9yG7J0D06YeT4krMMJkUKFK7thaNagf/VGOLZvFViOWzopICWEnKMloaRkTHQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796691098;
+	b=APq2AVvSmiYP/gH7MMyNzrfy2AyWYT0qYmTy6a8FIvLAH/wEHhrPqxiWDfVBPeekmRyC
+	 jjoLkj7iUfDBsy4Cyc0+0zjgfn+1FY5NKE8Nah2hij6lCXIelZ+cjJ0QnH2KoPOL01sbN
+	 GT0+WNFEnIH61TG9QPLVIHDZTTfG1BcrUTGnodIyUKI18RjTrAjLfrBRMG8kyfEHBlzwf
+	 rkjfACUBIVvxH7E51qy755TvH0OCT1UTRJFimzE2ZQ2Eg/QSlniOt06RLHWdh7/YrI7+3
+	 za4YrUC8xEQh5RnpRyj34Y4d6e6awraLRdAO46G4ZeekO5lFdiUjDS8Noxlf87Iy92Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691098;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ZnMhCxZXwM8MQR24/9w09eoGfloMXvwU5GSiP5fLBOA=;
+	b=qj0DQtZcuC7+eIA6hd4g7NctrNs42ACCsOwuZnl7MXXfoEOk/HVacJopF5iSHzA8ObcY
+	 Saxml0NR71sU5KKVnl0n1wozz/dEHirO/cItWjt2MOZ04GhVblSLEp+jmfVEQNswmhQKG
+	 GGI1YMili+Xl4ywDmfwwSvMk2rSmdyJrNego64tLyHkfLeaFWiq++PRgk67IyK8jYiTqM
+	 oMO3Z7uQas0qdUK2uNuQpxjGYcX4wKGI+RGIl3OBJK6BwhzX8E3dp8GodeGEAcSX6EI86
+	 5ZPPQvJt/WOpiODc/ksraddwcYictHCZgOpJEKyKe9REvaYXEDj7bT7hMEy2POVwldA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kYfPvaeV;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 471B21F00936;
-	Tue,  8 Dec 2026 00:26:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796689612;
-	bh=f7/cWT9cyqLQN4j4lrFDc6w475qtzogrIrrwReyPuXs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=N5FX1RaVUACsvRTyt7XhlTxoGmIaar2eAz6LMHYiR+msnqBRndIKsgwYGQUTk9IxK
-	 UQ0VL2B9jSPcAw0OI29puBOt8pb1z0cRxtnYigicFIqUVEs/lUqIQpRcOiN1/6xbds
-	 SnGLUOmLV7HRFfjDflQKGTvutxCQjHUeTVNcAE0bmsnxUKn7irIkMHQL2zVEJn31oj
-	 jTbT013ZgVfRdGYr9AVk7WunLuCg8NBi1/ZkaP6meXf5LMz7yNOK6GSEa80dK7CETU
-	 N/qdNrS8Ze4lSH4WytQyrpk2bZff3ie07LLkdJU9LMp9uw7CCz+KVN3GoXFJ3yeh3K
-	 BHhnj9/nOZ6bw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C995B50FC8;
-	Tue,  8 Dec 2026 00:26:51 +0000 (UTC)
-From: Bernd Schubert via B4 Relay <devnull+bernd.bsbernd.com@kernel.org>
-Date: Tue, 08 Dec 2026 01:26:32 +0100
-Subject: [PATCH 1/9] fuse: ignore max_background updates on an aborted
- connection
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB2D606A32D
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 00:51:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FB2D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kYfPvaeV
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94960131b4eso48977185a.3
+        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 16:51:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796691097; x=1797295897; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZnMhCxZXwM8MQR24/9w09eoGfloMXvwU5GSiP5fLBOA=;
+        b=kYfPvaeVHKYj6uIkdlDnxN1OV9XISJC2K7I2kLJlV0yee7CASa7r5FU6U2lWT6liI5
+         nSAcCREuEFjOjXUXkFb79bS6I74g/2awWvbaC6lZy2ecTcJ9sKVwsbr59Gb9kEwnIJ1A
+         WQdUYc67z/MePlb01VNN1BEsgk5PfrkHZXyf4G5kXISNhxHv4YxohTSxqQg6xvlBUWgL
+         O36kQczEHA5gg08oi4QXUyacYG5QTge1XW1MfAgitcutNymUU085xqy4UcDQ+QOLmGlD
+         y3SBvpLMJQVLQRO9ZXx93FaiyLZ5ArwkNWUIbsexlJp0/5CEhjvaCG4v/nlPZiVnUoQw
+         TTyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796691097; x=1797295897;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZnMhCxZXwM8MQR24/9w09eoGfloMXvwU5GSiP5fLBOA=;
+        b=NmuQjXMBw0stm7AUcxLA5worLa1zAyPdhCLBbxvaM23GYkGwfeYokwYj9637C2eATp
+         dAIcszHxxo/WKvmsihsgfjze/c1gT73qvGwLg1cG4YsR6JAT/QIJ/WDty97IiagJP6GI
+         oN5Z54V9aulq9KVeeOqJaEP+DaiDwGj3XsU7myAaZopJxZSDGNB5epbbTy7c1FVlbYMu
+         lyJGSOZvxP9edZIlVHob9S4f4anOJ0eUfWEJHXPxDFfzhMMmILA+v8uHM0960y3kdRrH
+         QajJBf1yYa5N1FUc8ezOgeMQYbSYaN+Ca43emPhd779nVsqQcjJbt7G7HyHyzgd78Jly
+         d6ig==
+X-Forwarded-Encrypted: i=1; AL+hErEtI3Gqe6kMoGX7SpdCnVLLRzpctOD7KFoYJAh+Yck1vLILIxaoc5DxHdxwDiI0L1xrGz3gCGd8PKbJ6x09GR4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/d5MRQeqZgna08hPvMihQ1BMe0WBb7Oi7iZ5Fh1FvTBndgNilp
+	EYXa2BG195j/HBlfmHeHgp+ES+f7O3C+M0Gb57E6+4KDAsynFEBCnaSxXiaK0s1On58jNMGTCMK
+	MEU4Fe/wPNw==
+X-Received: from qkkc14.prod.google.com ([2002:a05:620a:11ae:b0:945:c201:990f])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2913:b0:949:57b4:387a
+ with SMTP id af79cd13be357-94a827e28fdmr1867038285a.36.1796691097123; Mon, 07
+ Dec 2026 16:51:37 -0800 (PST)
+Date: Mon, 07 Dec 2026 19:51:36 -0500
+In-Reply-To: <20261129144319.1489366-1-julius@bairaktaris.de>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -82,100 +77,76 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261129144319.1489366-1-julius@bairaktaris.de>
+Message-ID: <willemb.2165ee791c178@google.com>
+Subject: Re: [PATCH net-next 0/3] ppp: transmit data frames without the unit
+ and channel locks
+From: Willem de Bruijn <willemb@google.com>
+To: Julius Bairaktaris <julius@bairaktaris.de>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	Qingfang Deng <qingfang.deng@linux.dev>, Guillaume Nault <gnault@redhat.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Haoli Zhang <26031212468@stu.xidian.edu.cn>, 
+	linux-ppp@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-fuse-fixes-for-7-5-v1-1-eb4f38af7c76@bsbernd.com>
-References: <20261208-fuse-fixes-for-7-5-v1-0-eb4f38af7c76@bsbernd.com>
-In-Reply-To: <20261208-fuse-fixes-for-7-5-v1-0-eb4f38af7c76@bsbernd.com>
-To: fuse-devel@lists.linux.dev, Miklos Szeredi <miklos@szeredi.hu>, 
- Bernd Schubert <bschubert@ddn.com>, Luis Henriques <luis@igalia.com>, 
- Shuah Khan <shuah@kernel.org>, Christian Brauner <brauner@kernel.org>
-Cc: Miklos Szeredi <mszeredi@redhat.com>, 
- Joanne Koong <joannelkoong@gmail.com>, 
- Pavel Begunkov <asml.silence@gmail.com>, linux-kselftest@vger.kernel.org, 
- Bernd Schubert <bernd@bsbernd.com>, Lee Seong Hyeon <ihopenre@gmail.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.17-dev-f0275
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2303; i=bernd@bsbernd.com;
- h=from:subject:message-id;
- bh=oumduAGgE4njGDFbGqzgtYDHhau0Sz8Ic75xjegpBCA=;
- b=kA0DAAgWMvNp7peNQvwByyZiAGsXTsegdbyvjSfqF7z5W+qCs5DWiLuzNtShjhO2hJLoSVdf2
- oh1BAAWCAAdFiEEihi8PZT+Dh0m9a/XMvNp7peNQvwFAmsXTscACgkQMvNp7peNQvxPPQD/bPlE
- GmTJXWbV5F30uPMLKmk7+FstmlowOf8WO+shIh4A/03ZvZ4S2ECplNyFal/nb47toP3aaQbeu55
- 0ZczknjoK
-X-Developer-Key: i=bernd@bsbernd.com; a=openpgp;
- fpr=8A18BC3D94FE0E1D26F5AFD732F369EE978D42FC
-X-Endpoint-Received: by B4 Relay for bernd@bsbernd.com/default with
- auth_id=772
-X-Original-From: Bernd Schubert <bernd@bsbernd.com>
-Reply-To: bernd@bsbernd.com
 
-From: Lee Seong Hyeon <ihopenre@gmail.com>
+Julius Bairaktaris wrote:
+> Every data frame sent on a PPP unit takes ppp->wlock in
+> ppp_xmit_process() and the channel's downl in ppp_push(), so CPUs that
+> send on one unit at the same time go through the channel and the lower
+> device one frame at a time. On a router that shapes its upload with
+> cake_mq on an ifb in front of a PPPoE device, the CAKE instance of each
+> CPU dequeues into that one ppp device.
+> 
+> Patch 1 sends a data frame straight to the channel when none of the work
+> done under those locks applies, for a channel that opts in with a new
+> lockless_xmit flag. Patch 2 sets the flag for PPPoE. Patch 3 adds a
+> selftest that sends from every CPU at once and compares the PPP and
+> Ethernet counters.
+> 
+> Measured on the bench: on a Xiaomi AX3600 (IPQ8074, four Cortex-A53)
+> uploading over PPPoE with 8 TCP streams, shaped to 160 Mbit/s by cake_mq
+> on ifb4pppoe-wan, the router's CPU time fell from 24.2 % to 21.0 % of
+> 400 % with patches 1 and 2 on its 6.18 kernel (three interleaved pairs
+> of 60 s runs, 23.8-24.8 % against 18.9-22.6 %), at the same goodput of
+> 149.6 to 150.0 Mbit/s and the same latency under load.
+> 
+> Patch 1 relies on ppp_unregister_channel() clearing pch->chan only after
+> ppp_disconnect_channel() has removed the channel from ppp->channels and
+> waited for a grace period. A PPPIOCDISCONN running at the same time lets
+> the unregister skip that wait today; "ppp: serialize channel operations
+> with unregister" closes that window:
+> https://lore.kernel.org/netdev/20261119084333.371234-1-26031212468@stu.xidian.edu.cn/
+> 
+> In a 4-CPU KVM guest, pppoe.sh and ppp_async.sh pass in five runs on a
+> KASAN and lockdep kernel with the series, and two rounds of stopping the
+> client pppd while one TCP and one UDP sender per CPU transmit, then
+> reconnecting, end without a report.
+> 
+> I used Claude (Anthropic) to help write these patches.
+> 
+> Julius Bairaktaris (3):
+>   ppp: transmit data frames without the unit and channel locks
+>   pppoe: transmit without the PPP channel lock
+>   selftests: net: ppp: send on PPPoE from every CPU at once
+> 
+>  drivers/net/ppp/ppp_generic.c            | 85 ++++++++++++++++++++++--
+>  drivers/net/ppp/pppoe.c                  |  7 +-
+>  include/linux/ppp_channel.h              |  1 +
+>  tools/testing/selftests/net/ppp/config   |  4 ++
+>  tools/testing/selftests/net/ppp/pppoe.sh | 83 +++++++++++++++++++++++
+>  5 files changed, 170 insertions(+), 10 deletions(-)
+> 
+> 
+> base-commit: f89726ffabef1b08c52e6163b7ab94b0d5f15503
+> -- 
+> 2.53.0
+> 
 
-fuse_chan_abort() raises fch->max_background to UINT_MAX under bg_lock so
-that every queued background request gets flushed and ended. With
-fuse-over-io-uring the per-queue background lists are flushed later, from
-fuse_uring_abort_end_requests(), after bg_lock has been dropped.
+Please address or respond to the sashiko reviews
 
-A write to the fusectl max_background file in between lowers the limit
-again. fuse_uring_flush_bg() then stops early, and the requests that stay
-on queue->fuse_req_bg_queue are never ended:
-
-  WARNING: fs/fuse/dev_uring.c:208 at fuse_uring_abort_end_requests+0x32d/0x450
-   fuse_chan_abort+0x9d7/0xdc0
-   fuse_conn_abort_write+0x11e/0x180
-   vfs_write+0x1d3/0xd10
-
-They keep fch->num_waiting above zero, so unmount blocks forever in
-fuse_chan_wait_aborted() with s_umount held, and sync() blocks behind it:
-
-  task:init state:D
-   fuse_chan_wait_aborted+0x1f6/0x3a0
-   fuse_conn_destroy+0xbc/0x250
-   fuse_kill_sb_anon+0x1e8/0x320
-   deactivate_locked_super+0x9f/0x120
-   cleanup_mnt+0x9a/0x130
-
-  task:init state:D
-   super_lock+0x1d4/0x270
-   __iterate_supers+0x2c9/0x370
-   ksys_sync+0x82/0xf0
-
-The abort clears fch->connected under bg_lock before it lifts the limit.
-Check it in fuse_chan_max_background_set() and leave the limit alone once
-the connection is gone.
-
-Fixes: 857b0263f30e ("fuse: Allow to queue bg requests through io-uring")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
-Reviewed-by: Bernd Schubert <bernd@bsbernd.com>
----
- fs/fuse/dev.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
-index b198cc729cba..f12945782e4f 100644
---- a/fs/fuse/dev.c
-+++ b/fs/fuse/dev.c
-@@ -411,6 +411,15 @@ unsigned int fuse_chan_max_background(struct fuse_chan *fch)
- void fuse_chan_max_background_set(struct fuse_chan *fch, unsigned int val)
- {
- 	spin_lock(&fch->bg_lock);
-+	/*
-+	 * fuse_chan_abort() lifted the limit so that all background requests
-+	 * get flushed and ended.  Do not put it back: the io-uring queues are
-+	 * flushed outside of the lock that covered that update.
-+	 */
-+	if (!fch->connected) {
-+		spin_unlock(&fch->bg_lock);
-+		return;
-+	}
- 	fch->max_background = val;
- 	fch->blocked = fch->num_background >= fch->max_background;
- 	if (!fch->blocked)
-
--- 
-2.55.0
-
+pw-bot: cr
 
