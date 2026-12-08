@@ -1,89 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736516;
-	b=OPilON17EL8m1iVaoRYgRwq4q4tdpvL45g78pvN4V3o63nR7z2fbY7a+zqGiyJsiP+pe
-	 WgaXqZ9A19ZPdXM+TiC6q2hWK4xo6tpxFffCGX0BigtXOjT5OCk2n14e/7n1QRA65Qi++
-	 ghxdy+f84cNz89BIEwS5eo9RH7g8CdHHrPeuY/0YSau5nOg892cRjF32PBptstMd+9QJ2
-	 JRYDpEFIZF/dd2KY7iiac78vsopoQbP0KolcT6kT5b9gTkodiJF1UDsMtVqhKrVt01Pym
-	 +1wTtHK0nz6Yt6QfQ1WSnzODG0kcycs7Q/MVwQlKJtqzqkz9V7702pcOavQf8Cg6aMw==
+	t=1796736911;
+	b=l/V7IMspnCNv8uliR1bI3gpNezg5Zw6Lp7ZoDcAAIC76pEFqlbvY5rrCFLCMk/eRaKJM
+	 YO8gmM58IA1vq7T/wVSGhsq1bYDaD0+U2spesv22BaeqMrSoLnEjON3zNuP+oKk7xvOtf
+	 W5YCt/NFAiad3wvxaLpayJmrfQuY5aOWMV8e7um3g5H4XtwwApdvE2swAh7HclNf+dj1z
+	 b89C7ID7WGzUIJQ9Bc5gTm1FvHXLzpa6wNFYFqdlqijJBls308SgZfJ9mSebD3TF7qIrV
+	 cgixZQTXT7fAylW09D9Ao/7pHh9/kOyPrX6pxXK/Bu7p8/SdDYyN4FQoe23A3ekJ+Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736516;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OA5Inh4a6/jO/ok1aU1FDbM7MNfm1FVgd4dVkw/V1EU=;
-	b=1DmJzcOqLBBrq6+nVlOEudWe88xCHJEaBRKS3GzoL7LHGircXC2SGhHhgas6naQeRMJY
-	 2+vBGMyAU5dcj5smG/pwQ+3z0w0hzXpBkdxT7htPnwgJcm6tRGDs4Uhe1kvFi9sNJJlcv
-	 2EKDy//Kk47h5yvhup9rGvGCloRTec9W+QYQUSyRlSvP6fzcWM0p4Z2fRJajlyvC6KQ+x
-	 zMLFm6ZHflsD95yAjB0yvoMpiX7TF7dLSAsZhTvWFjDosj5VkXJDf26vfY1goxRzKhY6H
-	 G+vvcbS8ELjzLYkLAeXKPeQZ59Sebi4GpwEwEKUN9IZ4ZmLrMQGILPhiTEPkF0DpzDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736911;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 DKIM-Signature:Mime-Version:Content-Transfer-Encoding:Content-Type:
+	 Date:Message-Id:Cc:To:From:Subject:X-Mailer:References:In-Reply-To:
+	 X-Last-TLS-Session-Version;
+	bh=yV99h9XnNzrm2qJ7QtIgMeJR9IJtzD9lLNuKMAKvayM=;
+	b=anv8oGFV2Ij/asRsEggcR88yqzypUMmEw2MiIkJY4w4ahpRLw9H17+gOFRcPvLANHqfN
+	 AFUM7GobIkmwL71wwClKvUSXF8YzEzMGlpnPHIRBnjMLl5ZI63tyMtIAWKm1Wx3w7NPT2
+	 IL1uoa7puQcHd0FR/Uk1ANKO2Dp7IVd/BKitzGJBbAvKCkeEeeOkgSj6G7Mkf9sjEa3ZF
+	 5QFUG/Z2Awm1hsMhMvrtyt1N48qO9KATP6U7i3N1Xn87BwFN7dBkmbiqOJwO2zJjo6CPZ
+	 vC2+DXWBk/SIdM9XxYNss02ywIoumprM3BRKOBA18vJQWYdT83wt1h+BiMVMvOuSm2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=pvTcxQrB;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dmarc=pass header.from=marliere.net;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=P2B6U1Va;
+	arc=none smtp.remote-ip=209.85.161.51
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5AD9606A32D
-	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 13:28:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5AD9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B83A606A31D
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 13:35:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B83A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=marliere.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=pvTcxQrB
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-389abda70cbso1187009eec.0
-        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 05:28:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796736515; x=1797341315; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OA5Inh4a6/jO/ok1aU1FDbM7MNfm1FVgd4dVkw/V1EU=;
-        b=pvTcxQrBjQMUkETGQ0LZygLH5XjK9zjspGJrid5aAncclCoNfgpT7mP8y6Ej13fsV+
-         FwNftsGBv+Ih8XmeNNQrQGFGDxVXTQoKeUcwOtr6PQjKR7fiE1UUnDbOEZaalbP2eFej
-         g7R4ZqrHowSxYmfQmSP0wZFXOSppuRP8tvj/iMJuV8prI8L1lclhdMw5cqOscag48VUz
-         8ZLWH8VioO9HEJfbS6695S2V/0ZVIDeWW7YqHPKdAzwNwiz7x1yLa05EJR77XNztLcpC
-         d+DoE8T1SHhPd8vDX3Ohk2bSh+M3AtoQWyO9WltuRvDSTqz8LdQ7O9Z2wDfiFNLdL4iS
-         QYXg==
+	dkim=pass (2048-bit key, unprotected) header.d=marliere.net header.i=@marliere.net header.a=rsa-sha256 header.s=dkim header.b=P2B6U1Va
+Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-71bb0f27587so2766026eaf.0
+        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 05:35:10 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796736515; x=1797341315;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OA5Inh4a6/jO/ok1aU1FDbM7MNfm1FVgd4dVkw/V1EU=;
-        b=ClYk83ffdOEyGLYafeFdt3WuDgFHvVJ8w+z+fvEUO7V+3r4NpWfE0LdwEtMoRVdrP/
-         9QgVYM4rJo44D07H9S1TnSbG1pjVzbi4OzrGoKkRPXuXqYO0bw9y/wAfCwPIbFAqBQaT
-         CiiO8skk3LNvwKqGlyljSOHloqDkxwKGz8fkh71lOHVAhOsO37EaF1hA+pKA8WVfNVV3
-         30ZCBCazlm5lNC0ZqzQovZ9RuaEaJni5pgEq12g3lJTwbc5qz3hWDescmHc7jlkgthy4
-         f/ZJY4b85mbcE8CilXH/gskAODDAVU18fpnwsWhVnYjmbXTMImWUdpLTBUUCNoXeKjBX
-         uznA==
-X-Forwarded-Encrypted: i=1; AL+hErEfAfymQ7cNTCppW/5piIONGQiE/qKcFAo7+JeH0PCjLWmQ99eoWa38RkPSky42a+sfhxpyTum+QIU4UZpzo80=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwgqVCEXi0kLD9BdOW2GSQTbHRkxvSPhfx+npqIaKEs1677jlg
-	HoFBcKAkIio80sOkUhrL1lXwkUFRNLM07S4x87RzM43hwWw9HiofPoJTWvl7regC3hc=
-X-Gm-Gg: AZFdTZcKzS9NxWXlsqw5sHkxxmCOUFkJhcNsJceshByrNx5UBqWs+GI/XGqrVKxKmKy
-	ffPq5rMzeSFb/SykItU88UfYpOnwFSTrjzK0AN8Ii0GidwJ3SpF51yFNk7QwbvIUJiRx7qIwOcN
-	H9f+QmpL4I5PtFoPy56yXPJwBTSHjSiC/Emc5tUC7G/bBLNx/OYJoz7DOlWaodOsW/QWCo0yBuP
-	RXUTvxlG3TWGvlrvmc5wA5S2qn7uHS6oYWNcOUKxZUV+59jkhQgDO+A6yEcAolOs6DZ5o7K9iP7
-	S+3O/QbI4XI6PCT/l59AmtJv+umaMaOnS/4lYZJt37grQSwbz19lCm35r2bnA+31lBkiE/MBFCp
-	rIpZkXLLcleGvs+Z8rBfWt5LxSWwVCTDf7vkdj/oPNMq395Iw/v3s/FJ44k+5DxIrqgNcowldsp
-	PI9fEEa0kYz3jtdAfuxtkehWJqCXuYuecTxJwt+On9YTh0uU6YiO8dVRozg870s9uYIyuvsmmxV
-	4Ezq+BYo7pY6gtFUzlflQG9anJE9vL9IPlXPy+QttVQ35k2JVOb8FXLiKoIXsr1NY4hzGIt3Cr2
-	W54cByU2o8ECfhiXeMIugSgEMYWPQgTUYxoslbKWs/MdhMJ8gWfx88cvuirfkDwYLHrI/70Xfq2
-	/lSofZShGjm7j/RvGLJQdlvXWFBpwnSASWktN8UMPyDxRjPc=
-X-Received: by 2002:a05:7301:a0b:b0:387:5b34:9388 with SMTP id 5a478bee46e88-3875b34bf16mr13598985eec.40.1796736514616;
-        Tue, 08 Dec 2026 05:28:34 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm53667657eec.27.2026.12.08.05.28.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 05:28:34 -0800 (PST)
-Message-ID: <fa3f5de7-e13a-4b49-ad0f-c3fc0bdcd645@kernel.dk>
-Date: Tue, 8 Dec 2026 06:28:32 -0700
+        d=1e100.net; s=20260707; t=1796736910; x=1797341710;
+        h=in-reply-to:references:subject:from:to:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:dkim-signature
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=yV99h9XnNzrm2qJ7QtIgMeJR9IJtzD9lLNuKMAKvayM=;
+        b=u/hizAifWOU/mlYmQycAkmZwaW2jdvt1CQNyqXg0cEAPy3BEW2UcwBPMpK1wXH/Vzg
+         aJJ6fM0dw1ftKTKNnt65Xzf56EhMfRV4X5qxVp2DpDryE4k3sM+VTQmPE8LBlpP5r1MO
+         5bhqt/f+IXO57AdbThYhMtC3tL1z/UdGUdLXYIGBSjcrqXu9/k/EHoMp3W2SmwucUSwq
+         dFGOPZYg16EhNkW90IlD1MO4O2uU/sjwOyTg5bwDgBz4UzekxpO0rHan0Al/7vp6b+bC
+         kJHnGIbJ3ZVF7hSCZxP4h4nuqnliVOgmZfwrqRHs3jU4+qyO48zt3f0IDeoO02itIgAN
+         mVCw==
+X-Forwarded-Encrypted: i=1; AL+hErFFgmHtecyNdbn2+CVfq7N3lxS25ijRo0LD0DKmAiHyFoTUHub11JtAw7XekTbVMpQZDklLRWpoNNsbFXEdJkc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9AycRhxEr7kUjR2g8pUB7Ty//JGmhe5/NHnCz6dMjLWTRI28aJ
+	lfSlAwmjuk0QhlvPucdi8bnSyYJjjWERgDqeqjj+m1CscaTYwr93Ahwq9fdYKP4rlBw=
+X-Gm-Gg: AZFdTZflijyyyY8OZ+ez+ujyrzgzfhaOBhF3dPBdTIv7R+iFXPFlM5IOvWit58ujvdq
+	JU1QRTj1L9Tmhl4EymXSdlhdadBFIpfsnjZWpHgsvc6LdrDo90umi2bKoWU87Fp05gMOAGz5J+Z
+	vRkUMrt7y8lEQ03f/VX1Zow7Fgrg9a7ul4no8i6jFEBqYnl6NEHPlJI8uo03ukYLoeWt2I4+HaV
+	KM9MyBSjT/ocfPVSujRRhbBTNt+Du5wfWQED1QQh4PMJUuRY92kJ/6/vrxW29wiXI1QEZ5fjGob
+	ZO1fQtMTWc4NW5qxPH33tcQ1JJ4jYtlXxdR2TxVZohf5pwA5Qu7qXzycVa9sIHLOBMGpaJcEOJI
+	iIYtfSE33hIxFWkpzVjR6uSyrZXWvSrjOAIW30enluMeXBLfSud+B+ML8YEhTJ494+pxyT/CNgl
+	G5ufgWKiBZZJaAHKHqnpNwQ8Ed3OpswxAwy92YMDh1JPtA+e64rbJaTjZW8sBhgJuI0KaAQ1fx+
+	L1fmb/GHwGZYx41UIzXldZuC/cfVrysLVXYVIZzeFMn5bAJ3oC2lWFE3wm/bCoyBB0pGyu5OW6W
+	bAH/NRygJrlLMhDgO/T+Yj7X92b9aBZl1z/0tdcC0Le0TR+gkdBbeYp3+4n+bmoVkByVdW4I1Hz
+	CfcJ5RkLU4kyN3H+L8Ow/2fQ1lRIP7yI=
+X-Received: by 2002:a05:6820:a70e:10b0:71b:657:e436 with SMTP id 006d021491bc7-71bf22ce449mr7340347eaf.81.1796736910061;
+        Tue, 08 Dec 2026 05:35:10 -0800 (PST)
+Received: from mail.marliere.net (137.65.66.34.bc.googleusercontent.com. [34.66.65.137])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81fc6d4sm13465578a34.11.2026.12.08.05.35.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 05:35:09 -0800 (PST)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2FF40616FA;
+	Tue, 08 Dec 2026 13:35:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marliere.net;
+	s=dkim; t=1796736908;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=yV99h9XnNzrm2qJ7QtIgMeJR9IJtzD9lLNuKMAKvayM=;
+	b=P2B6U1VayntwfCMxwb8Q9LzWRtYeXMrjr/hP3Aw2YSFAOeBUfdlWETnzlsGIfztNJxrfTl
+	nlUSuHffIN9s9atYm9Jlx3BuOOehF7mJwEqqDoXOySea0Qi8U5HoyUpwDBT8qtvAkJDi+g
+	nDLXPE6NZp8OeZGGmzpUGosTCZSTGinwOmKnANZQIGgCvC8CGIz9aQutKrpVIn8BBLCPa2
+	1phhkpttVVGaESFOf019jc6hBXXoPUd3YgZf2LbKvVakgndws7seCMYlomusSlGOLCZC9q
+	XfA7zi+TJfvOJn2O4NXb4kFnsuUYJqg6a7FxH0WH13RGwfF9shF4oeuFVaRZeg==
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -92,79 +89,60 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>,
- Daan De Meyer <daan@amutable.com>, Christian Brauner <brauner@kernel.org>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>,
- Willem de Bruijn <willemb@google.com>, linux-bluetooth@vger.kernel.org,
- linux-input@vger.kernel.org, linux-ppp@vger.kernel.org,
- netdev@vger.kernel.org, linux-serial@vger.kernel.org,
- oe-linux-nfc@lists.linux.dev, linux-kselftest@vger.kernel.org
-References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
- <2026120809-stubble-disloyal-f8c7@gregkh>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <2026120809-stubble-disloyal-f8c7@gregkh>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 10:35:02 -0300
+Message-Id: <DNFE2Q9R156I.12TZTP6LO7FPA@marliere.net>
+Cc: <broonie@kernel.org>, <david@kernel.org>, <thehajime@gmail.com>,
+ <rbm@suse.com>, <hangbin.liu@linux.dev>, <davem@davemloft.net>,
+ <dsahern@kernel.org>, <linux-kselftest@vger.kernel.org>
+To: "Wang Yan" <wangyan01@kylinos.cn>, <shuah@kernel.org>
+From: =?utf-8?b?UmljYXJkbyBCLiBNYXJsacOocmUgKFNVU0Up?=
+ <ricardo@marliere.net>
+Subject: Re: [PATCH] selftests: kselftest/runner.sh: fix netns mode for
+ non-bash shells
+X-Mailer: aerc 0.22.0-54-g53c95c98ab7f
+References: <20261208131638.374679-1-wangyan01@kylinos.cn>
+In-Reply-To: <20261208131638.374679-1-wangyan01@kylinos.cn>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/7/26 11:12 PM, Greg Kroah-Hartman wrote:
-> On Mon, Dec 07, 2026 at 02:32:38PM -0700, Jens Axboe wrote:
->> Hi,
->>
->> ttys have no way of being told that a single read or write shouldn't
->> block. IOCB_NOWAIT is never looked at, and the files don't set
->> FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
->> io-wq or issues it inline once poll says the tty is ready, where it can
->> then sleep in io_uring_enter().
->>
->> Patches 1-2 are prep. The line discipline read and write ops get the
->> kiocb rather than the file, and the read op becomes an iov_iter based
->> one, which gets rid of the 64 byte bounce loop and the cookie
->> continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
->> and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
->> FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
->> failing a nowait write with -EINTR because io_uring task work is
->> pending, and patch 6 adds a selftest for the io_uring case.
->>
->> One behavior change to note from patch 2: with VMIN above 64, a
->> non-canonical read no longer returns after the first 64 bytes.
-> 
-> So the goal here is to use io_uring for tty connections?  While that is
-> cool, who actually needs this?  Are people doing lots of tty connections
-> that they care about the overhead of a normal read/write?
-> 
-> Ok, as I write this, I guess cell modems would care as that's how cpus
-> are tied to them for network data, but even then, the overall speeds
-> seem quite low to require io_uring.
+On Tue Dec 8, 2026 at 10:16 AM -03, Wang Yan wrote:
+> Commit 9d0b4ad82d61 ("kselftest/runner.sh: add netns support") used the
+> bash-only '&>' redirection in run_in_netns().  runner.sh is sourced by
+> run_kselftest.sh, which runs under /bin/sh and is typically dash on
+> Debian/Ubuntu.  There 'cmd &> file' means 'cmd &' plus a null command,
+> so every test is reported as PASS, its output leaks to stdout instead of
+> the log, and the namespace is deleted while the test still runs.
+>
+> Use the POSIX equivalent instead.
+>
+> Fixes: 9d0b4ad82d61 ("kselftest/runner.sh: add netns support")
+> Signed-off-by: Wang Yan <wangyan01@kylinos.cn>
+> ---
+>  tools/testing/selftests/kselftest/runner.sh | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/tools/testing/selftests/kselftest/runner.sh b/tools/testing/=
+selftests/kselftest/runner.sh
+> index 45fb8ec38493..91b05b0d6e15 100644
+> --- a/tools/testing/selftests/kselftest/runner.sh
+> +++ b/tools/testing/selftests/kselftest/runner.sh
+> @@ -186,10 +186,10 @@ run_in_netns()
+>  	fi
+>  	ip -n $netns link set lo up
+> =20
+> -	in_netns $netns &> $tmplog
+> +	in_netns $netns > "$tmplog" 2>&1
+>  	rc=3D$?
+> =20
+> -	ip netns del $netns &> /dev/null
+> +	ip netns del $netns > /dev/null 2>&1
 
-The goal is not specifically to use io_uring for tty connections, it's
-to ensure that the kernel drivers are sane and predictable and allow the
-use of proper nonblocking IO for any device type, really. We have a long
-history of shitty and unreliable nonblock semantics, and let's not get
-into the historical mistake that is O_NONBLOCK!
+Reviewed-by: Ricardo B. Marli=C3=A8re (SUSE) <ricardo@marliere.net>
 
-And while tty and model speeds are obviously low, there's no need to
-equate io_uring usage with only being for the fastest and lowest of
-lateancies. While it does do that, it's also just a generic async
-interface that you should be able to use across any file type,
-predictably.
+>  	# Cat the log at once to avoid parallel netns logs.
+>  	cat $tmplog
+>  	rm -f $tmplog
 
-I sent out 11 short series for this, with the hopes of closing all of
-these gaps once and for all.
 
-> Anyway, sashiko turned up a few issues, if you want to address them?
-
-For sure, I'll take a look at them.
-
--- 
-Jens Axboe
