@@ -1,99 +1,152 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796765200;
-	b=Tc/zRCof1wEFygrJhiWgxyM4/sJrZwiPIPFm/AvjXOwaDL58KOhcCB36fHxgJf69pBIF
-	 pl9y9yPuXT89lCEfywGz/41WqdiGSWroN0x+5YXpqjzIxTCSr99zFDnflThd4q022+zXu
-	 E8zbxlKNtA+3go3bCdhrYj1WYEoy0LbQNEJekJOxJN1hMyekxYmjJJPbBAKzUkbdRDq6u
-	 iUaslIXSR/QFUf6DI5lhc3k+a++n7NhcOG6iDJwUAIIC+tclaAtCi6u0eo6i644PkWSMu
-	 fVe3sUo60b0pznYQYeQlRtIEAaIZT2TyVYdMlQIttbz/XyWh61/LRtBnq+jfoe4RgfQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765200;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HDnd0XFKPqJt8WVm/+GpOqzKrYnNm4n6u+3Wf1GxoDA=;
-	b=TysfUUAXsKv24+91/95r/pTedP+LzCLOJ/vcdOImgQXkmki11IYU7ZV2YPdTNZixwk9K
-	 NQPsmd8gdaDUWoVdaohDJoZacnoMRzazgcxNzHI5vNpWz5/RB4u8euj9tqV0/Yx+AjWwO
-	 oAAWB/zscdtdl1+k9UbCqcbQbmJ0x7f+Cg/Hu7zVkU9DT6Ml5/nQzNiEU2GYonmsL6yS4
-	 2oXLaXNmZnUe6We+MR+8iaAzngHyFKCfiqbtju7N8YrWzN8zLfAsnizR8Q/uY9aF39gdJ
-	 jUpgHdz4JVr+mOXB/eOG8PFzDt2MArsPxgleNhhYz1v9TRnCtuib9R+2kugvoZQvuDQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="e6j/3Tby";
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.5
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796765374;
+	b=4Tl5K+P0Lmr7QFRZNH9nJcOamWopTMyix6vj+EUlm8Vs8CSsDlMMZW8ig5Jo2fFiYAah
+	 bMttANEft2WFtjfB4qkvX5c3efIrsY7dfxlr9ejMsZpW8trv7W/Z0gp0fnkt41xP7AhRi
+	 UjwDE7IahoN62PhrDRLru3BF70l7zp9b7jEBfyh91W0GpRrtp76LggoesMXNGAbDUYEZR
+	 4hKHG1FBUHavNvcW2yO9wSJPXGsNS17FHeuEYqHT327GDgxF1y0CM5aPccf79bI+705hh
+	 QQX2ajvW2/QBUg7F4/Q231ac3REyDWzIY89euWMexXGCYxKyGtaYbhi88a7k1s19sbA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765374;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=7zFLYhQCZJGNrfUxVZ7bFWk1WGEtrhHiHjaaUot4jSo=;
+	b=OXqJhOzdJFkbdkQtDcJu5mCW6mz23LaxJYmxJZRWaJJIT3ftUMnquhgFTSX6jUiYXrbQ
+	 DRpIsKWDxHfLuF/uQUpTbe48nblL8qavTz3OlIr9ai3I9Bik2ZK3mf8kgVPltO3Q2N26F
+	 jw8WV3r/nmKVy8I/Acn/0WlJb+JIvzJ6fhHd86TCE20m0aSURvC4gUuGp6py8mFbUJJf/
+	 Hy9IywhW0hJ7MI78Thjk+70fzpK5pfV2pj+vyukHhmLxcEaWOFLnjECVJ4CNgaGPCfH8W
+	 +SstPSVHrpidXlldVNIjMgry+QIcUlnL7SSUmu+Pr+HGWO9W/8llziEdkZxYM5zmbTg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=3jOztAbw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.5
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010005.outbound.protection.outlook.com [52.101.56.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC6E2606A334;
-	Tue,  8 Dec 2026 21:26:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC6E2606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32F55606A32D;
+	Tue,  8 Dec 2026 21:29:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32F55606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e6j/3Tby
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796765200; x=1828301200;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=pCxlytogc0TKDz8EaVmVOTmOYiQ5jVfkVDXjBsg/7zI=;
-  b=e6j/3TbyecWS/4YGekJga23ZcPoCes5YcwC6qQe6HcjpS04gv+KXtPv7
-   BFYnLrLRmnUgC9/xCugAulaOUFZsHXxKM1Dm4QTvl2uoMMnCieienUVli
-   b+tHvroUAjHboCFVG255/aC2oE1OedN5QUpOpAzkAKDQt9DYc3laI7zEg
-   t9RnnbsiYBASJ4M5hUKT6GxOAoqQnkRQVGhdysiKA5TZMyG5Eh7kNR1lJ
-   FNUR/9KE5bfNUF3SCHvv/U376RyzCOfijDanc3e4CYAZN565LJDJG5FSN
-   FS986LQYp2XpNhZO8Frf4U7SmorsS/TFZj5e7WvqteIfdQH23RAGr80AZ
-   A==;
-X-CSE-ConnectionGUID: fkHnBBkOTWahWx1DOZ4ynw==
-X-CSE-MsgGUID: 0yjaBE62Q9iSNuwwhVHmKA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="70056"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="70056"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 13:26:39 -0800
-X-CSE-ConnectionGUID: nFyHrdQtQpqiHOimwSzWEA==
-X-CSE-MsgGUID: uYgtVOM5QreqjZhsBSUwfg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15227068"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa009.fm.intel.com with ESMTP; 08 Dec 2026 13:26:32 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xb2hh-000000001Dj-09EX;
-	Tue, 08 Dec 2026 21:26:29 +0000
-Date: Wed, 9 Dec 2026 05:25:56 +0800
-From: kernel test robot <lkp@intel.com>
-To: Todd Freed <toddfreed@meta.com>, netdev@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, Andrew Lunn <andrew+netdev@lunn.ch>,
-	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>,
-	Boris Pismenny <borisp@nvidia.com>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Daniel Zahka <daniel.zahka@gmail.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
-	Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Pedro Tammela <pctammela@mojatatu.com>,
-	Saeed Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
-	=?iso-8859-1?Q?Asbj=F8rn_Sloth_T=F8nnesen?= <ast@fiberby.net>,
-	Qingfang Deng <qingfang.deng@linux.dev>,
-	Toke =?iso-8859-1?Q?H=F8iland-J=F8rgensen?= <toke@redhat.com>
-Subject: Re: [PATCH net-next v4 06/13] net/sched: add act_psp for psp
- transport mode
-Message-ID: <20261209051914.2Wv6LeFY-lkp@intel.com>
-References: <20261207224731.1740952-7-toddfreed@meta.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=3jOztAbw
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=c5KV8xl6X5DHAtYoxOiwq14QWscAvxPEDFe5kul2mxE5E0AQCfM+/t2zb8lXYC3fI/GKx6FNZdMQRPPaV6WTX6uVbh3cYolQWt2O5H1qT6+Sd7KQ6mlwPkim+PkSKm3YXrZzxpSkb7BSoPqE39I1vJiFymnpuhXibqWbp9OySMa1dXUyw1TE2B1O4ROArIR3qAUI/0RmeOSt3Xch/T3GLJrvxCpDGxSFAdr39hmaiXDBjHY+7mE1C9my5q6j/kq+V1cY8NPNGkyNrhCLRoiIu76hS6B8b5eoFhW06r98JjaCnrxltpaIaS5D44NrvfWFUzQKbKqyemB/sso9xqH9uw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7zFLYhQCZJGNrfUxVZ7bFWk1WGEtrhHiHjaaUot4jSo=;
+ b=bKDIlvMj8E0HLABmNrTrRx65gm6h6aGH8AshfJkJq+X+kFl+UmfOCniucoHIGd4WMs1Mk+w6z6VHqS1Ijj4reAZGTfFB46XybS5xiH9knRXIzM4GVkwRlghXQbQw74TrkuTHKDfZc1KA0Zoqho2cYYROiaaGIaL2IQfDR+YU6Y2yK5XSYx/jD7+lzSRkAzCnYjc2/2shAslHCbc0mUMUwN6tKG1NTl5bAipZvQPfTe8MmVtOYU8prRIxkSS75Tc4GRHtjAnQ1oSqrJz5VHAZ+Sx9HG9wfDMrK/CE9oeYlGF5ikF02x32pbyrNbf/Sdv3JiTKXPSE8LmoUn+M2GFIzg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7zFLYhQCZJGNrfUxVZ7bFWk1WGEtrhHiHjaaUot4jSo=;
+ b=3jOztAbwGNK/9CVnvsvkczDGzNBb+GaU6bBcnzyBZ0oGwdsgUTcgYZpJJdDMwrk+X0nrmxwFm1kgEhR+B1E8Pbe0hMpgTIVV5kuo+zl3k+bT8OoRUaPdvjapYiA2ixSBqslTcVgOKD/7klF6BSxXPf8K784QJG0GZZ9aHhOQA/U=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SN7PR12MB8131.namprd12.prod.outlook.com (2603:10b6:806:32d::12)
+ by SA1PR12MB6824.namprd12.prod.outlook.com (2603:10b6:806:25f::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Tue, 8 Dec
+ 2026 21:29:30 +0000
+Received: from SN7PR12MB8131.namprd12.prod.outlook.com
+ ([fe80::c2dd:62c5:67fe:aa46]) by SN7PR12MB8131.namprd12.prod.outlook.com
+ ([fe80::c2dd:62c5:67fe:aa46%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 21:29:29 +0000
+Message-ID: <5d595820-7d78-4dec-92b0-d48bdec875c0@amd.com>
+Date: Tue, 8 Dec 2026 15:29:26 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH tsm 4/4] attestation: Move AMD SEV Guest tsm_report driver
+To: Jason Gunthorpe <jgg@nvidia.com>, Borislav Petkov <bp@alien8.de>
+Cc: Michael Roth <michael.roth@amd.com>, Alexey Kardashevskiy <aik@amd.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Dave Hansen <dave.hansen@linux.intel.com>,
+ "H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
+ kvm@vger.kernel.org, linux-coco@lists.linux.dev, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, Lukas Wunner <lukas@wunner.de>,
+ Ingo Molnar <mingo@redhat.com>, Randy Dunlap <rdunlap@infradead.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>, Shuah Khan <shuah@kernel.org>,
+ Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>,
+ x86@kernel.org, Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
+ Yeoreum Yun <yeoreum.yun@arm.com>
+References: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+ <4-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+ <20261201030553.GIaw45kbbzhKzVJ1gr@fat_crate.local>
+ <20261201130704.GE114472@nvidia.com> <20261208155029.GA945960@nvidia.com>
+ <007400f5-e6fe-4bee-9b12-269d63eb2e13@amd.com>
+ <20261208173750.GE139675@nvidia.com>
+ <9102896A-A288-484A-9246-9762526C01AD@alien8.de>
+ <20261208184414.GF139675@nvidia.com>
+From: Tom Lendacky <thomas.lendacky@amd.com>
+Content-Language: en-US
+Autocrypt: addr=thomas.lendacky@amd.com; keydata=
+ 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
+ WiyqywZI5g==
+In-Reply-To: <20261208184414.GF139675@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: CH2PR10CA0030.namprd10.prod.outlook.com
+ (2603:10b6:610:4c::40) To SN7PR12MB8131.namprd12.prod.outlook.com
+ (2603:10b6:806:32d::12)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -103,117 +156,120 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207224731.1740952-7-toddfreed@meta.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN7PR12MB8131:EE_|SA1PR12MB6824:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9de935af-c075-4c91-904b-08df557257b2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|1800799024|376014|23010399003|366016|261026121527099003|56012099006|261028144727099003|261021121427099003|261102123227099003|261022075727099003|261026140227099003|10067099003|261021135927099003|261022105027099003|18002099003|22082099003|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	gBTKAVFJ+zAsyoV8rqg2zPjy/fkWA/iI0ZJztqhQShGxyuWGhDTehPE0fdy2odkuEQwIGc3FS5YljHXS9uqe6TVe/8uSEU368dZUmpWsjAbpSC85DpXEfpqshL6uKcw//zfG9ZxVfd3uOnqhjdSPXTsN58WnA/RScrwduHymCnwkXvLAd/psP7fa+YxPzs7FV+WvAarESubXIBsHsbnVVMF/DMU4Equntvu5nUmxsRBPw6OIUSSGmIYJt4gvrz7I4gVbUHM7QVQxin5VgQW9jIzEojeI8kRjRD/cHI6cNbqnpWCL/2+IeiehqSu2c59DVL93rV/ygiqq4xLZwJQccG8xKowju542qjIIxUL4W8aC72BkhNdBFbDbeZqX6SYjpLQUMDmieQAqA9Mx11Q3JH8NxBEqGUUQinG2LN/ttSeZpRsPGi4kef7A+8CmYk3qjMepn7uaoIq2n9wl9GQxqF/vn0NMBz0Wq+EG9+qw5MdZOfCznu4SfDOQYFwhQIPaE3QT+RND7qk88fgVr+TZ3vUzJEerlZ5ZnAecx6aiFOh69lzU1uxB4ZsM122SDWF8lk4bDnK8Fq58L99J+XXbgIvG9ugM2Rnyvdfzeg4B9XkbLoQN2FxgD+E4b7J5fb/3iQxXfaYoplIP3seff88Wvvc2PCoBtC9tCypjXe0gfRA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN7PR12MB8131.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(376014)(23010399003)(366016)(261026121527099003)(56012099006)(261028144727099003)(261021121427099003)(261102123227099003)(261022075727099003)(261026140227099003)(10067099003)(261021135927099003)(261022105027099003)(18002099003)(22082099003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?emVMSzZCL2FuQkhNTWlrdGpvTkVBM2l3cFcrZFY5YTNQV2JVbUlNRjJOYW45?=
+ =?utf-8?B?QXdMMENFRnpLREJlK0cxSFFNOXdJOEZZWXE5RmlORExVQXkrZ1k0VldJSm5w?=
+ =?utf-8?B?bTJZeDhOdzdET0pEd2FwWVBxR2R1bmNCWkJGeUdmYkxKR0x2WDlBQ0ZEcFZy?=
+ =?utf-8?B?RWpQS3h3VVZ0Mzg0QjBBOUZjc0dVMmFwZEw0c25zU0I2THJZVVVIQzBRUytR?=
+ =?utf-8?B?YTE3V3N1MWZqWkJ1bEVpcVY3NGN6VlZPNGlXOWpmSUZxSWJRVW1FRjg4TURK?=
+ =?utf-8?B?bmFzUGZ3QkRaTHhoMEN2TVdpM1pRS2JNTldmdkpLMmFHTnh5RWV0NmloZEMv?=
+ =?utf-8?B?NTNWdEcrZGpFQjdRUk0zZDZVSHVsUWxBdlhycGlrcEdieDExaVFZVzNJb0ZX?=
+ =?utf-8?B?Vm9VL3V5VDJLa1kwMm5KUEFTdTMvb04xL2RsQWk1VC83bUZhdnZiRktudmU1?=
+ =?utf-8?B?b1M5dXdXQktGejU3S3ovV2Fka01kcnJlT0FJMzJ5S3NRcTdXZTRrejZBejZ6?=
+ =?utf-8?B?ZjJhRGNyTkJRVnArMHlkZm1TSVlYWWs1T3crV2FVNlg1MkNYVG0zSk9uREpL?=
+ =?utf-8?B?NUlRcUQ1QkhZY3o1ZWVWVy84QmM1NllZaUtubzNSbmZPaFgydzJFRnRIdlhk?=
+ =?utf-8?B?THZ1TVNBdURkbHdsZFc4RGRJdC9BdmRnNEdZUSthZERxNTRvMDJ5K0IxNlJI?=
+ =?utf-8?B?N1lRRngvNHhkbEFrV05vNXFBdXdCRWtWR21IaVRnYmtTcHFwNTFHTjY4ZVNM?=
+ =?utf-8?B?ekxwd2FsVXBzRCt2aDlxTlZQK29uaHFibHB1NEp1QmlEMStxS2ptQ2w0YjNo?=
+ =?utf-8?B?MVhUbVhnRVplbG1LR3pnajJFaG02UmYyRnFBb1NlSlh5NGk4Z29WcWQ2ODVt?=
+ =?utf-8?B?TjFiZ20xVlNBSTdVcHJTMmh0RE5qRDNiYXZ0TUhaMkoxRVltZ0VFbDhqZzNF?=
+ =?utf-8?B?c2ZyNzZ2RXZpeGE0UDFWcW5LaWZMK0p0bHRXUjRqMzA0M0pnUk94RlNwUmZu?=
+ =?utf-8?B?Y1dYUWlvVW5xM0xLdURyWllwM1I1bGNVMjlXRG8yZmhZNEgzRVA3V1o2Qnl1?=
+ =?utf-8?B?eFk4ZVlXOUh4NlhOQnB6aTZ4bm1zY1pIZUV3OU5EZldyK2hNa0dheUo0OE5F?=
+ =?utf-8?B?R0ZjOUo3ZFVaWDdFU1I2ZVM0VHpJYTdReXRFUFNJNitsYjdFQU1MRmkvbmNn?=
+ =?utf-8?B?Yk1XZkRGSXhqNzBmNnVwVEM4eVFtcWRERHhJdlFaMU8rdjEvZ1Z0RUV5VWsw?=
+ =?utf-8?B?ZHRwdDlZYTVlenBYbDdHZTlBUW5XY2p5RnZEaFlpTzExNUwwbW1MaG5WZWFT?=
+ =?utf-8?B?SGdMZ3E3Y29SOFJUOGc5azdJd0FsNHpZbFlkYkl1aTh0aUFnWlpOYlBKWHY0?=
+ =?utf-8?B?bWRnSHZuTmNwbzdvVGVKUEJJV2NabFE5V2kyK0h5UFE4ZTBzekpmYXlONXZL?=
+ =?utf-8?B?TEg3WENyWFNIYTRLNHVrNFFjSU5kQ2dpeXJXR01XdTUvQ203dWVTNXp4ZWJF?=
+ =?utf-8?B?enVIZFpGeHlVYi9CdEI5OTlVYTVLdVo0UWZyODl4MlJrUXYyZVdDdm84blcz?=
+ =?utf-8?B?MHMyRkxJMkRxU0syOTVsa3d0dWJDNTI2UzZ0TVcyWGhTNXVPOHIvaDNmaStD?=
+ =?utf-8?B?SERHeDM2N25PVXZacS9Ud1dsa2MzT1d0bWpMWC9veTZ1VWJIS2hVcGtGYW5R?=
+ =?utf-8?B?QWhkRHZIWDFYblNRcXZoSkpkc0lRc0llK0ltVHBMSy9iMGVPQVlqUkNqajhu?=
+ =?utf-8?B?OHlycWJpMzgrQjg3VXpXQjQ4LzVQK2RuMUJkalJyKzdEYTNqejgrakZaWWJN?=
+ =?utf-8?B?ajFoVzFiNU5hUzBNanhmWklOY1RwL0NjTGFza1VnTlk5UkJiWkE4U2pzQjdu?=
+ =?utf-8?B?MGN3djQ0ZDBVeW53bDVhc2hxKzdoZFhSQ3N6V3RVc3BhV3dQb0tQOE1WRVBl?=
+ =?utf-8?B?QVZVdHdnQUNNOWtsRVUzYW0yZXpnd2p5TjR0ak1ucUt4YnpydWhzRjZGWEIx?=
+ =?utf-8?B?OEVNUnl3NkhKQzZ6bm1Td0NxUkxyTThrV2xqaEprUFJFU0VHVDJ3eTlmdDl1?=
+ =?utf-8?B?UzZXblFKbWFTbTZKaVNiMlhsZFUyM0J5b1BaSitRdXdzT3RkZjlEaW4xKzFL?=
+ =?utf-8?B?c1B3SVQyZlNIWnNFbWh3R0hmV2dzakdmaXk2aVZRdnJURkY3K3BOemFrSVVW?=
+ =?utf-8?B?UWNsRThyLytTMEJ3SnBFbjJvNzEzOHJJeXczUEpVK1ArdVJiNTlmVnZQY3Bs?=
+ =?utf-8?B?NU5DRUNud0pmVmIzcEFsTERpU2pYNEwwN2Z4ak9ja3NOSlhkaFpkTWFPbkdT?=
+ =?utf-8?Q?s0RlxIEy1wz2xn7KfU?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9de935af-c075-4c91-904b-08df557257b2
+X-MS-Exchange-CrossTenant-AuthSource: SN7PR12MB8131.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 21:29:29.7656
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1NMjiBspPPF6Rz1okDSoO8FQxFIItAF1c2OkosBvFijfcrRyrScyIIa6YeMf/r4oSN7MWuLqwMT8wO6zJYxghQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB6824
 
-Hi Todd,
+On 12/8/26 12:44, Jason Gunthorpe wrote:
+> On Tue, Dec 08, 2026 at 05:56:51PM +0000, Borislav Petkov wrote:
+> 
+>>> AMD should have never created modules parameters for something dynamic
+>>> like this for exactly this reason, BTW.
+>>
+>> No, AMD should've used its crystal ball to figure out that Jason
+>> will want to move that driver at some point and then code for the
+>> future.
+> 
+> AMD shouldn't have done this:
+> 
+>  +Communication between an SEV guest and the SEV firmware in the AMD Secure
+>  +Processor (ASP, aka PSP) is protected by a VM Platform Communication Key
+>  +(VMPCK). By default, the sev-guest driver uses the VMPCK associated with the
+>  +VM Privilege Level (VMPL) at which the guest is running. Should this key be
+>  +wiped by the sev-guest driver (see the driver for reasons why a VMPCK can be
+>  +wiped), a different key can be used by reloading the sev-guest driver and
+>                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  +specifying the desired key using the vmpck_id module parameter.
+> 
+> It is obviously insane to make a uAPI that says 'if the kernel had an
+> error reload the module and increment this secret module parameter by
+> one, but you only get to do it a few times!'
+> 
+> This is so completely unusable, I have a strong feeling this is just a
+> debugging aide and we shouldn't be pretending it is stable uAPI.
 
-kernel test robot noticed the following build warnings:
+It is not a debugging aid, it is protection against the hypervisor. If the
+hypervisor, for whatever reason, returns an error back to the guest
+instead of invoking the SEV firmware, then the message sequence number is
+never updated.
 
-[auto build test WARNING on d61ae230f2f0abf745283676f206950e8e545bf8]
+The message sequence number is used for the IV, and to prevent IV reuse
+with the AES-GCM algorithm, the VMPCK (corresponding to vmpck_id) must be
+wiped so it is not reused with an old IV. The module parameter allows for
+use of a different key.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Todd-Freed/psp-get-netns-from-net_device-instead-of-sock/20261207-144714
-base:   d61ae230f2f0abf745283676f206950e8e545bf8
-patch link:    https://lore.kernel.org/r/20261207224731.1740952-7-toddfreed%40meta.com
-patch subject: [PATCH net-next v4 06/13] net/sched: add act_psp for psp transport mode
-config: i386-allyesconfig (https://download.01.org/0day-ci/archive/20261209/20261209051914.2Wv6LeFY-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209051914.2Wv6LeFY-lkp@intel.com/reproduce)
+The discussion at the time deemed the module parameter as better than the
+driver just automatically moving to the next key and possibly exhausting
+the keys before the user knew what was happening. The other choice was to
+automatically detect an available key and just use it, but that was
+dropped IIRC. An SNP user familiar with guest requests and attestation
+reports will be knowledgeable about VMPCKs.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261209051914.2Wv6LeFY-lkp@intel.com/
+Thanks,
+Tom
 
-All warnings (new ones prefixed by >>):
+> 
+> Hence the question.
+> 
+> Jason
 
-   net/sched/act_psp.c: In function 'tcf_psp_md_create':
-   net/sched/act_psp.c:218:24: error: return from pointer to non-enclosed address space
-     218 |                 return ERR_PTR(-ENOENT);
-         |                        ^~~~~~~~~~~~~~~~
-   net/sched/act_psp.c:218:24: note: expected 'struct metadata_dst * __seg_fs*' but pointer is of type 'void *'
-   net/sched/act_psp.c:240:16: error: return from pointer to non-enclosed address space
-     240 |         return ERR_PTR(-ENOMEM);
-         |                ^~~~~~~~~~~~~~~~
-   net/sched/act_psp.c:240:16: note: expected 'struct metadata_dst * __seg_fs*' but pointer is of type 'void *'
-   net/sched/act_psp.c: In function 'tcf_psp_init':
-   net/sched/act_psp.c:299:28: error: passing argument 1 of 'IS_ERR' from pointer to non-enclosed address space
-     299 |                 if (IS_ERR(md)) {
-         |                            ^~
-   In file included from include/linux/cleanup.h:6,
-                    from include/linux/jump_label.h:78,
-                    from include/linux/dynamic_debug.h:6,
-                    from include/linux/printk.h:620,
-                    from include/asm-generic/bug.h:31,
-                    from arch/x86/include/asm/bug.h:195,
-                    from arch/x86/include/asm/alternative.h:9,
-                    from arch/x86/include/asm/barrier.h:5,
-                    from include/asm-generic/bitops/generic-non-atomic.h:7,
-                    from include/linux/bitops.h:28,
-                    from include/linux/kernel.h:23,
-                    from include/linux/skbuff.h:13,
-                    from include/linux/ip.h:16,
-                    from net/sched/act_psp.c:14:
-   include/linux/err.h:76:69: note: expected 'const void *' but argument is of type 'struct metadata_dst * __seg_fs*'
-      76 | static __always_inline bool __must_check IS_ERR(__force const void *ptr)
-         |                                                         ~~~~~~~~~~~~^~~
-   net/sched/act_psp.c:300:39: error: passing argument 1 of 'PTR_ERR' from pointer to non-enclosed address space
-     300 |                         ret = PTR_ERR(md);
-         |                                       ^~
-   include/linux/err.h:63:70: note: expected 'const void *' but argument is of type 'struct metadata_dst * __seg_fs*'
-      63 | static __always_inline long __must_check PTR_ERR(__force const void *ptr)
-         |                                                          ~~~~~~~~~~~~^~~
-   net/sched/act_psp.c: In function 'tcf_psp_md_create':
->> net/sched/act_psp.c:241:1: warning: control reaches end of non-void function [-Wreturn-type]
-     241 | }
-         | ^
-
-
-vim +241 net/sched/act_psp.c
-
-   202	
-   203	/* One dst per CPU: the CPUs encapsulating with the action don't share the
-   204	 * dst's refcount
-   205	 */
-   206	static struct metadata_dst * __percpu *
-   207	tcf_psp_md_create(struct net *net, struct nlattr *id_attr,
-   208			  struct netlink_ext_ack *extack)
-   209	{
-   210		struct metadata_dst * __percpu *md;
-   211		struct psp_assoc *pas;
-   212		int cpu;
-   213	
-   214		pas = psp_assoc_get_by_id(net, nla_get_u32(id_attr));
-   215		if (!pas) {
-   216			NL_SET_ERR_MSG_ATTR(extack, id_attr,
-   217					    "PSP association not found");
-   218			return ERR_PTR(-ENOENT);
-   219		}
-   220	
-   221		md = alloc_percpu(struct metadata_dst *);
-   222		if (!md)
-   223			goto err;
-   224		for_each_possible_cpu(cpu) {
-   225			struct metadata_dst *md_cpu = psp_md_alloc(pas);
-   226	
-   227			if (!md_cpu) {
-   228				tcf_psp_md_free(md);
-   229				goto err;
-   230			}
-   231			*per_cpu_ptr(md, cpu) = md_cpu;
-   232		}
-   233		/* the dsts hold their own references on the association */
-   234		psp_assoc_put(pas);
-   235	
-   236		return md;
-   237	
-   238	err:
-   239		psp_assoc_put(pas);
-   240		return ERR_PTR(-ENOMEM);
- > 241	}
-   242	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
