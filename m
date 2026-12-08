@@ -1,67 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796693851;
-	b=iK29muTbFp6m/aFkyZ08t3ckPkAUNvL7f14GnI3OJ2qJAkHxxsqmq0rc+YDaIKjfcRBE
-	 j+dnT93xo7dB9gbt9SymIXYJAnCTB9lC+Tlf4CzcC9JjRDZIX9ovgBdZzTjnmiyCifZqd
-	 SyDQvmbkCUWUYz6RczTh+bPHjghnj9wuA0upslnWelSNVTbqafhad2sqthfItK01baS0s
-	 PKZZCeoLK+wGIC21AxOoE3tRiS7HRTCHfK2MiGT2tvPRKeBrlWltI2gXpstY427ffOlif
-	 Iw0mkvwJtLqsJeMn6uwRF5aEbDHcYNj3wwD/Aul5YrZjaT7h38GmkAQ38POL71aDWVg==
+	t=1796694568;
+	b=j71EQO0eryGkRZNG/LtsIbiTZiA4/mXZ4xiaJpQDRoy/wVDtRtvD8HDLqsTXW/SNNokn
+	 /UyzJfDHa8GDAJZ2I0BAcYMxwU5Ha2exiH1NgNuGhHxTp8aywOTZmVjUBWCdnmZj5Jpdb
+	 pN2aNhUmK568UQNnyvYBJvuy0zeKReS2+w5P5U2oYo+SetM6Ck0TLzI0phiWBxtO884/d
+	 KWRXQ9A4BoBquDrx0nLNRPBsaQNFkXQZJ7K6oFC0raOv/9Y6jM4QDMnNTye9i7+S6MZKc
+	 n0JNOF/87/AAkEctHsarebk7XPouwB9IFGYVsk5TQ7bZuy8/qFOEJO2HZbb+VaaaAZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796693851;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=q0lyNSBZRc3UXkPyBSPnGBk1v6vPuM5DvCthac8O+vo=;
-	b=OFfYbw1YVZbm7S7cP3X0iEXcjYerx0fQomip6bDwvScMqSNCZnnvAqTg5t5Bkm0+5SN4
-	 Cr7xPtvIvsLIskNhrmcaa8XR6qAPiILWnOC1vX4ZOzVk3QsbvmoVVVcDlia6VndQhZtjF
-	 lFUtzSyBWnT1UdpvYbRSm8iEK8Ayu9riAeIZDMBD6cUnKNvfYrIxtl8kDW/dPiXaKAOzD
-	 xwAoNRl1wQ7UkW1kxWi2XxW0hpiXfgsp6feYHgef9RJCcTRP4kr7ioI9RWbS1O3Bpqojl
-	 pLk6kWOoe21XspPU80Ty6Ezyu2KYay+nibaOO8NdN/cTQNBfYB+L+hwnN5sWeE1t7gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796694568;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=WsXokDkeRrItwCUGNs3hiJ0PJ6qT78R3dP95B8xCtnQ=;
+	b=iSg29OMoZx2pb+puZyy9mey2suipD69/0Xuv8PQ4K3Xg3rZQI4u+jR+TqU4W2d10kf+x
+	 qkwdOCvIcubWP1c2B88SVMrdA8Suoz2kRI7wgZVHP4HCZVe0OiQ6KDs1w0vZfJto6nUKQ
+	 4YNxZ0933M2VfKVIT6L7MU8ZpQ+sY6tTnU0FHqycc+tdQ/qDBs1+tkBkn+lkpKRdEOjD8
+	 Lnjz/FMnOlePsfPL7hCco8Pg5V32dUC49nJhN1x7ZmOanNWbMy64v/6b0/ACUELUAU/GN
+	 OMFNJD0OQuktp/k9HoUshzzkir4I2RJ59YoXstF4CvY4ci9q0xcOGacTjDxJ1O8LXGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TglyTvft;
-	arc=none smtp.remote-ip=95.215.58.76
-Received: from mta1.migadu.com (out-76.mta1.migadu.com [95.215.58.76])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkSHxfFS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA4EF606A32D
-	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 01:37:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA4EF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AADA2606A31D;
+	Tue,  8 Dec 2026 01:49:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TglyTvft
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=x/0XueIbo7YLIWqLz2mgB4dMHgY17VdTT5Oi9yuM/WE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796693848; v=1; x=1797298648;
- b=TglyTvftvdhwBClYry12PturgO9TIEbd5qij1qufcl4sjqNn9ADSsIayaxEQAAIgPw5VyMK/
- yvykDI3RugRvgoGrkuCWuwoEKqU5FCLSJNeDPsCKgjZ7+3GVtlq0fiHNhUQtGQAI7L6Cvas9UZS
- dKvdrE/inHojdKS0vxrFMH+E=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 9412b28a1208dbab;
-	Tue, 08 Dec 2026 01:37:28 +0000
-X-Mizu-Trace-ID: 9412b28a1208dbab
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 8 Dec 2026 09:37:17 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Willem de Bruijn <willemb@google.com>
-Cc: netdev-bot+sashiko@kernel.org, jv@jvosburgh.net, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, tonghao@bamaicloud.com, razor@blackwall.org,
-	shuah@kernel.org, jiangjiehua1@huawei.com, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net v2 2/3] bonding: update slave array on link change
- for broadcast mode
-Message-ID: <axdfTcwMVkUB6kMz@fedora>
-References: <20261201-bond_broadcast_updelay-v2-2-969e1844f2c4@kylinos.cn>
- <179627939278.3146.9699110701797983880@kernel.org>
- <axEqwoKBn16RFXBz@fedora>
- <willemb.39b81eba20335@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkSHxfFS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 339801F0092B;
+	Tue,  8 Dec 2026 01:49:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796694568;
+	bh=WsXokDkeRrItwCUGNs3hiJ0PJ6qT78R3dP95B8xCtnQ=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=fkSHxfFSprt+0Gv+6Yy1qQFtT1bBZ3e1MYs96JBWAzSxIpS/qIZP7EFXVk0E7HOmL
+	 1rPw3DrQi6MggquIwmRrvD++IzKygCVSa4sPojbdXbBB35nZyK+V/ZNd3QIMUK+MZi
+	 4V+i0ATxwwp2KMEYsfhzgZAN4iNoaJ2NyB6mOOCt7forWdREU63YFH8BdpaoJbwPI/
+	 rhJhgYT2CeZcLdRZ9fkhOX8+0qXLpUWZ5uRmEiW+ytn37yP82dkG678M8GLmE8Y33P
+	 IFr4TQaG+sWniejHev06vM5QAJnIiX6Fn+5+Xc46DismMUrt+vHuTL/okCdlwkqc9J
+	 Ht51DMRsxXBlA==
+Content-Type: multipart/mixed; boundary="===============7534714861185836303=="
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -71,51 +49,111 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <willemb.39b81eba20335@google.com>
+Message-Id: <9b1c4bca38daf1234599e12225a5575502aaa57bbc83e3348e038918d3ccbbb9@mail.kernel.org>
+In-Reply-To: <20261208010400.2462647-2-stephen.s.brennan@oracle.com>
+References: <20261208010400.2462647-2-stephen.s.brennan@oracle.com>
+Subject: Re: [PATCH bpf-next 1/6] libbpf: Deduplicate VARs, respecting DECL_TAG
+From: bot+bpf-ci@kernel.org
+To: stephen.s.brennan@oracle.com,bpf@vger.kernel.org,linux-arch@vger.kernel.org,linux-debuggers@vger.kernel.org,linux-doc@vger.kernel.org,linux-kbuild@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-modules@vger.kernel.org
+Cc: atomlin@atomlin.com,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,arnd@arndb.de,daniel@iogearbox.net,da.gomez@kernel.org,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,jolsa@kernel.org,corbet@lwn.net,memxor@gmail.com,mcgrof@kernel.org,martin.lau@linux.dev,nathan@kernel.org,nsc@kernel.org,petr.pavlu@suse.com,rdunlap@infradead.org,samitolvanen@google.com,shuah@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.s.brennan@oracle.com,yonghong.song@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Tue,  8 Dec 2026 01:49:25 +0000 (UTC)
 
-On Mon, Dec 07, 2026 at 08:00:41PM -0500, Willem de Bruijn wrote:
-> Hangbin Liu wrote:
-> > On Thu, Dec 03, 2026 at 06:29:52AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> > > Thank you for your contribution! Sashiko AI review found 2 potential
-> > > issue(s) to consider.
-> > > 
-> > > Critical: 0 · High: 0 · Medium: 2 (2) · Low: 0 (2)
-> > > 
-> > > If you believe none of the issues are legitimate, please reply to each
-> > > issue of Medium severity or higher and explain why the AI is wrong.
-> > > If any of them are legitimate and you plan to respin, please let patchwork
-> > > know by including "pw-bot: cr" as a separate line at the end of your reply
-> > > (one such reply per series is enough).
-> > > 
-> > > - [Medium] In balance-rr, updelay is ignored for good after the bond has
-> > >   been switched from broadcast mode.
-> > 
-> > This issue has been noted in the commit description.
-> > 
-> > > - [Medium] bonding: stale usable_slaves in bond_change_active_slave() on
-> > >   LINK_BACK promotion
-> > 
-> > This is a valid concern. I'm think maybe we should remove usable arrays
-> > for broadcast other than all these followup patches.
-> 
-> Is that sufficient. Notably, no need for the contentious revert patch 1?
-> 
-> Just keeping usable_slaves unused for broadcast and checking
-> curr_active_slave in bond_miimon_inspect()
+--===============7534714861185836303==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Yes, the new version I plan to post is drop the revert and just checking
-curr_active_slave for broadcast and balance-rr in bond_miimon_inspect().
-I'm working to update the selftest at present.
+> libbpf: Deduplicate VARs, respecting DECL_TAG
 
-For broadcast mode, I'm also thinking remove the all_slaves for broadcast
-mode, as the all_slaves is actually used by 802.3ad mode in ce7a381697cb
-("net: bonding: add broadcast_neighbor option for 802.3ad"). This update
-could be done later.
+TL;DR: btf_dedup_vars() may merge a split-BTF VAR into a base VAR, which
+btf__distill_base() rejects with -EINVAL, so resolve_btfids could fail
+out-of-tree module builds.
 
-Thanks
-Hangbin
+> diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
+> --- a/tools/lib/bpf/btf.c
+> +++ b/tools/lib/bpf/btf.c
+
+[ ... ]
+
+> +static int btf_dedup_vars(struct btf_dedup *d)
+> +{
+
+[ ... ]
+
+> +		d->map[id] = id;
+> +		if (id >= d->btf->start_id) {
+> +			for_each_dedup_cand(d, entry, h) {
+> +				cand_id = entry->value;
+> +				cand = btf_type_by_id(d->btf, cand_id);
+> +				if (!btf_is_var(cand) || !btf_equal_common(t, cand) ||
+> +				    btf_var(t)->linkage != btf_var(cand)->linkage ||
+> +				    count != starts[cand_id + 1] - starts[cand_id])
+> +					continue;
+> +				for (i = 0; i < count; i++) {
+> +					struct btf_var_tag *a = &tags[starts[id] + i];
+> +					struct btf_var_tag *b = &tags[starts[cand_id] + i];
+> +
+> +					if (a->name != b->name || a->kflag != b->kflag)
+> +						break;
+> +				}
+> +				if (i == count) {
+> +					d->map[id] = cand_id;
+> +					break;
+> +				}
+> +			}
+> +		}
+
+Can a split VAR now be merged into a base VAR here, since cand_id is not
+restricted to cand_id >= start_id?
+
+Before this patch VARs were self-canonical, so a split DATASEC only ever
+referenced split VARs.  After remap, a split DATASEC entry can point at a
+base VAR id.
+
+btf__distill_base() does not handle that.  btf_add_distilled_type_ids()
+rejects any reference from a split type to a base type whose kind is not
+on its list, and BTF_KIND_VAR is not on it:
+
+		default:
+			pr_warn("unexpected reference to base type[%u] of kind [%u] when creating distilled base BTF.\n",
+				*id, btf_kind(base_t));
+			return -EINVAL;
+
+btf_add_distilled_types() has no VAR case either.
+
+This sequence exists in-tree.  scripts/Makefile.btf adds --distill_base
+to RESOLVE_BTFIDS_FLAGS for KBUILD_EXTMOD builds, and scripts/gen-btf.sh
+runs pahole with --btf_base vmlinux (with the 'var' feature, so per-CPU
+variables are encoded) and then resolve_btfids.  In resolve_btfids,
+finalize_btf() calls btf__dedup(obj->btf, NULL) followed by
+btf__distill_base().
+
+For example, an out-of-tree module with a static DEFINE_PER_CPU(int, x)
+whose name, type and linkage match a vmlinux per-CPU variable would have
+its VAR merged into the vmlinux VAR.  The module's .data..percpu DATASEC
+then references a base VAR, distillation fails with -EINVAL, and
+resolve_btfids aborts with "FAILED to distill base BTF", failing the
+module build.  Any other caller of btf__dedup() followed by
+btf__distill_base() on split BTF would hit the same thing.
+
+The commit message does not mention that split VARs can be merged into
+base VARs.  Later commits in the series make this more likely:
+5b88780736e3 ("kbuild, btf: Add global variable BTF as a tristate")
+enables pahole global_var, so common names such as 'static int debug' get
+BTF, and 8d41401d58da ("resolve_btfids: Split global variables into a
+separate BTF file") allows DATASEC entries pointing at base VARs
+(vsi[j].type >= start_id).  No commit in the range updates
+btf_add_distilled_type_ids() or btf_add_distilled_types(), and
+finalize_btf() still runs btf__distill_base() before the split.
+
+Should split VARs only be matched against candidates with
+cand_id >= start_id, or should the distill code be taught to carry
+referenced base VARs into the new split BTF?
+
+
 ---
-pw-bot: cr
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47961478421
+--===============7534714861185836303==--
