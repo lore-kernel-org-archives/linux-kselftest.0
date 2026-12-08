@@ -1,80 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738561;
-	b=iYir5W/ZkrsJMLQG/GYjjI6Hb1RB+1fbqP8+GAsxlCv2RTq0J/+UfNNTlH4WmelPhrhO
-	 NUXkg2w0ecVSVpCu12NBq5SRSmKeTyRwWgqU0Tm4rRFJ4xVPx3qkZ16saqri51hXMg+ni
-	 bzGln0AZSG1Xdq0halH4ufDatqZEFJWs3GNhcB64keTLdcmyrG0zym4rFnSjEWQaCbhEF
-	 LH8o/fAUuK9w7LyCMJXR3T6oNI7DuCszL9n2L6AGjqHcMfBa7oxQ5xHyHGH0YSVji2ssQ
-	 svNLTGK6FAvKmZ1GawhohXLNPkNHzFWnOrtf33uX8cCP2pTchrPCGeqmRP8/wciQu4A==
+	t=1796738677;
+	b=dWu8H44UJyFzllObZYSYPw1uClNxFqetwOLGXJNseFLW1qvLzMSLPO24adXYnAoxvzTs
+	 gwNGsGxM5m+OY0+qdmcMX/DKdh2Bqa5Vj4ewtEhD65oyNN54WC7dq1tWmVNos0vza1N7R
+	 9C8FN+SctIA+fNzMGxT7YMAAB4Nk+2x/RxiNP4x/OvbKemsp1MT4D4nlslP8nM0CSDJFA
+	 46OnJ/3o7mJqD4+pPJ9CEDbLtPXm76RXLGNwZmUSu+TRevWIDP3pjvYBplaJIKBx9Hj+a
+	 /V67VqjaOQVQj7e/iSEZkcOG/JhTRBaW7V/fadAGpVWSmZyuV1tub7zKDetyVZf9tUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738561;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=ImMVecBOBwh55IEaEvJ+6deAl5WMu7uUTbkcFh97X3I=;
-	b=tlLo3fO/+wUDD/gc+cC9qoEG8eaKXAlvqe0+VRjhYIEpbTtiWa9qiKe8UxPoKiITqiNz
-	 MqWhgjxt2wUBdVaUT/BevcyEZe1EppR/WpieWQcKGPG2nQ/0rBdra/kE2sPg7dDkRAeVe
-	 CnHeRVuBZJjZOku/XnAvdkClvUC+NVcU2j6rwi6wgJ4YKcbCupRVCiRq/yaObB5E5JYwA
-	 PLlUN+dZJlhdAJgXLPq/O3eY36/JT0XSijbWqp0g2ED/ie0AZRdWN/9pnEL6pKZw0neo3
-	 TVeTJFaE7chKeA9kHkCn/zS2u2KnDMfEHzYTCwYkh7IFUAoP7PWf2eD39HOwF+61ZGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738677;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=wvdfNpcQZa8Tbah4divghF/LgY79w/uHEPWOobiI+7k=;
+	b=CLrQoEof5MhmCblKJh/flzEtV5KEZQ5Xj4jlKFbJd2BONyUrAQI3qr6ud5gHUhYp5UiS
+	 wgvjBwqQGYA7EaAGaQsZq4sSixIPcIrFgzO5z0ttm5j1A3MZQPWkS+njPdTeLwCOKgPTV
+	 eu/iF6v2+45b6YYsND1AVhAcglKPw7CykfD+G5ley77s0qNHfU4N3NEEJP4MNx+XeoH0b
+	 Pnlbk+sMWaT3noL0IwXlnZazlMY0shEMX8lQMHXRZd3KSgIvvfW2oeN0rdbrpKjUXMcvj
+	 hmhESZxdahmSOqpiM3CBFt9lwSVxOe9yiQqIsG7CosS5HkR1XVHDJnSkzBowlC3k6pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZwk0HZu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=8bytes.org;
+	spf=pass smtp.mailfrom=8bytes.org;
+	arc=none smtp.remote-ip=85.214.250.239
+Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8F9E606A333;
+	Tue,  8 Dec 2026 14:04:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8F9E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
+Received: from io.home.8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE7B606A686;
-	Tue,  8 Dec 2026 14:02:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZwk0HZu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1F721F0092B;
-	Tue,  8 Dec 2026 14:02:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796738561;
-	bh=ImMVecBOBwh55IEaEvJ+6deAl5WMu7uUTbkcFh97X3I=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=oZwk0HZuf2L+NM3HeCXV3hyDoA3Q8JBUoagiv045L6krgECwfaMmgvpGyeP+och77
-	 1iOKFvUzY/9E4L3uMhBM8pqWPiqcOMgOq4ghvSz6Klf7Rt2/XOE9Al53gmvgnZqhpt
-	 PnWIoHyYiyEJjc2kya2kcZ6gAo6KUjUC1sTKOre0kvu0RiZbQnIbVGOXPmCjktQgU/
-	 HuIapM8MGfFUsWrRyxwgeXP+BSDOeESzors35K+hiFjHcTlQszF9SbMWtsO9wme5Qn
-	 vG3nW7gclx7mp+F/MtqouQmfAWhTKriCwEfkpNUa+mzElfg924ZeKmaIYaSHFbIebE
-	 CjbOcoLXGLMjg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xavmA-00000008fDS-23cF;
-	Tue, 08 Dec 2026 14:02:38 +0000
-Date: Tue, 08 Dec 2026 14:02:37 +0000
-Message-ID: <868q1zx43m.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: xuheng@cs.columbia.edu
-Cc: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Eric Auger <eric.auger@redhat.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
+	by mail.8bytes.org (Postfix) with ESMTPSA id DF31024633E;
+	Tue,  8 Dec 2026 15:04:28 +0100 (CET)
+From: =?UTF-8?q?J=C3=B6rg=20R=C3=B6del?= <joro@8bytes.org>
+To: Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>
+Cc: Michael Roth <michael.roth@amd.com>,
+	Liam Merwick <liam.merwick@oracle.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	Ninad Naik <ninadnaik07@gmail.com>,
+	Joerg Roedel <joerg.roedel@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
 	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] KVM: arm64: selftests: Test non-default binary points in vgic_irq
-In-Reply-To: <20261206-vgic-v3-active-priority-v2-2-5319af0896d2@cs.columbia.edu>
-References: <20261206-vgic-v3-active-priority-v2-0-5319af0896d2@cs.columbia.edu>
-	<20261206-vgic-v3-active-priority-v2-2-5319af0896d2@cs.columbia.edu>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	coconut-svsm@lists.linux.dev,
+	joro@8bytes.org
+Subject: [PATCH v5 1/7] KVM: SEV: Document SNP direct VMSA userspace ABI
+Date: Tue,  8 Dec 2026 15:04:14 +0100
+Message-ID: <20261208140420.2517613-2-joro@8bytes.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208140420.2517613-1-joro@8bytes.org>
+References: <20261208140420.2517613-1-joro@8bytes.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,191 +62,184 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: xuheng@cs.columbia.edu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, eric.auger@redhat.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sun, 06 Dec 2026 21:23:51 +0000,
-Xuheng Li via B4 Relay <devnull+xuheng.cs.columbia.edu@kernel.org> wrote:
-> 
-> From: Xuheng Li <xuheng@cs.columbia.edu>
-> 
-> vgic_irq only runs with the guest's BPR at its reset value.
-> 
-> Add a test that takes three SGIs at priorities 0x78, 0x70 and 0x40,
-> first with ICC_BPR1_EL1 = 7, where none of them can preempt another,
-> then with ICC_BPR1_EL1 = 4, where only 0x40 can preempt the other two.
-> After each acknowledge and EOI, check ICC_AP1R0_EL1, ICC_RPR_EL1 and the
-> active state.
-> 
-> This mostly matters when KVM emulates the GIC CPU interface (on
-> ThunderX, on Apple M1/M2, or with kvm-arm.vgic_v3_group1_trap=1), where
-> the previous patch fixes these values. QEMU's GICv3 model has the same
-> bug (since v2.9, still in v10.2), so under QEMU the test also fails
-> without the trap.
+From: Joerg Roedel <joerg.roedel@amd.com>
 
-Has this been reported? Given that QEMU is a rather important part of
-the ecosystem, it'd be good to make sure it gets fixed...
+Describe how to enable direct VMSAs and the guest APIC ID list, then
+measure VMSA pages before launch finish and associate them with protected
+vCPUs after launch finish succeeds.
 
-> 
-> Signed-off-by: Xuheng Li <xuheng@cs.columbia.edu>
-> ---
->  tools/testing/selftests/kvm/arm64/vgic_irq.c | 89 ++++++++++++++++++++++++++++
->  1 file changed, 89 insertions(+)
-> 
-> diff --git a/tools/testing/selftests/kvm/arm64/vgic_irq.c b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-> index 3cb85932ee85..2bcb7b5c2164 100644
-> --- a/tools/testing/selftests/kvm/arm64/vgic_irq.c
-> +++ b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-> @@ -488,6 +488,93 @@ static void test_restore_active(struct test_args *args, struct kvm_inject_desc *
->  		guest_restore_active(args, MIN_SPI, 31, f->cmd);
->  }
->  
-> +static u64 gic_read_rpr(void)
-> +{
-> +	return read_sysreg_s(SYS_ICC_RPR_EL1);
-> +}
-> +
-> +static void gic_write_bpr1(u64 val)
-> +{
-> +	write_sysreg_s(val, SYS_ICC_BPR1_EL1);
-> +	isb();
-> +}
-> +
-> +static void bpr_ack(u32 intid, u64 ap1r0, u64 rpr)
-> +{
-> +	GUEST_ASSERT_EQ(wait_for_and_activate_irq(), intid);
-> +	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
+Document the SNP vCPU state commands, their GPA and GHCB registration
+rules, and how guest_memfd lookup and guest entry validate VMSA backing.
 
-Yes, but no:
+Codex assisted with comparing the ABI documentation against the preceding
+patches and verified the updates with the KVM documentation build and
+checkpatch.
 
-Random seed: 0x7750383e
-nr-irqs=64 level-sensitive=0 eoi-split=0
+Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
+---
+ .../virt/kvm/x86/amd-memory-encryption.rst    | 113 ++++++++++++++++--
+ 1 file changed, 102 insertions(+), 11 deletions(-)
 
-==== Test Assertion Failure ====
-  arm64/vgic_irq.c:505: gic_read_ap1r0() == ap1r0
-  pid=24964 tid=24964 errno=4 - Interrupted system call
-     1	0x00000000004047af: test_vgic at vgic_irq.c:885
-     2	0x00000000004024eb: main at vgic_irq.c:1162
-     3	0x0000ff0de004225b: ?? ??:0
-     4	0x0000ff0de004233b: ?? ??:0
-     5	0x00000000004026ef: _start at ??:?
-  0x0 != 0x100 (gic_read_ap1r0() != ap1r0)
-
-You're missing a rather fundamental trick about reads from registers
-modified by an indirect write. They require a CSE to guarantee that
-the indirect write coming from the activation is effective. Otherwise,
-the read can be freely speculated, or not be visible. This is what
-happens on this test box.
-
-This does the trick:
-
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_irq.c b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-index 2bcb7b5c21640..c5cb59a70d729 100644
---- a/tools/testing/selftests/kvm/arm64/vgic_irq.c
-+++ b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-@@ -502,6 +502,7 @@ static void gic_write_bpr1(u64 val)
- static void bpr_ack(u32 intid, u64 ap1r0, u64 rpr)
- {
- 	GUEST_ASSERT_EQ(wait_for_and_activate_irq(), intid);
-+	isb();
- 	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
- 	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
- }
-
-
-> +	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
-> +}
-> +
-> +static void bpr_eoi(struct test_args *args, u32 intid, u64 ap1r0, u64 rpr)
-> +{
-> +	gic_set_eoi(intid);
-> +	if (args->eoi_split)
-> +		gic_set_dir(intid);
-> +
-> +	GUEST_ASSERT(!gic_irq_get_active(intid));
-> +	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
-> +	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
-
-This one is fine as both EOI and DIR have an ISB.
-
-> +}
-> +
-> +/*
-> + * Test acknowledge, EOI and preemption with non-default binary points.
-> + * Acknowledging an interrupt of priority p always sets bit (p >> n) of the
-> + * active priority registers, where n is the minimal BPR1, whatever the
-> + * current BPR. The BPR only decides which interrupts can preempt.
-> + */
-> +static void test_bpr(struct test_args *args)
-> +{
-> +	const u32 low = 1, mid = 2, high = 3;	/* SGIs */
-> +	const u64 idle = 0xff;			/* RPR with nothing active */
-> +	u64 bpr1 = read_sysreg_s(SYS_ICC_BPR1_EL1);
-> +	u64 n;
-> +
-> +	/* Writing 0 sets BPR1 to its minimum. */
-> +	gic_write_bpr1(0);
-
-But you're not setting BPR0, so the notion of minimum is pretty
-relative (it is at least BPR0+1).
-
-> +	n = read_sysreg_s(SYS_ICC_BPR1_EL1);
-> +	if (n < 2) {
-> +		/* 0x78 >> n would be outside ICC_AP1R0_EL1. */
-> +		gic_write_bpr1(bpr1);
-> +		return;
-
-I'm not sure what this checks for. In any case, abandoning the test
-with no indication of what is happening feels odd.
-
-> +	}
-> +
-> +	gic_set_priority(low, 0x78);
-> +	gic_set_priority(mid, 0x70);
-> +	gic_set_priority(high, 0x40);
-> +
-> +	local_irq_disable();
-> +
-> +	/* BPR1 = 7: all three have group priority 0x00, none preempts. */
-> +	gic_write_bpr1(7);
-> +	gic_irq_set_pending(low);
-> +	bpr_ack(low, BIT(0x78 >> n), 0x78);
-> +	gic_irq_set_pending(high);
-> +	GUEST_ASSERT_IAR_EMPTY();
-> +	bpr_eoi(args, low, 0, idle);
-> +	bpr_ack(high, BIT(0x40 >> n), 0x40);
-> +	bpr_eoi(args, high, 0, idle);
-> +
-> +	/* BPR1 = 4: group priorities 0x70, 0x70 and 0x40, only high preempts. */
-> +	gic_write_bpr1(4);
-> +	gic_irq_set_pending(low);
-> +	bpr_ack(low, BIT(0x78 >> n), 0x78);
-> +	gic_irq_set_pending(mid);
-> +	GUEST_ASSERT_IAR_EMPTY();
-> +	gic_irq_set_pending(high);
-> +	bpr_ack(high, BIT(0x78 >> n) | BIT(0x40 >> n), 0x40);
-> +	bpr_eoi(args, high, BIT(0x78 >> n), 0x78);
-> +	GUEST_ASSERT_IAR_EMPTY();
-> +	bpr_eoi(args, low, 0, idle);
-> +	bpr_ack(mid, BIT(0x70 >> n), 0x70);
-> +	bpr_eoi(args, mid, 0, idle);
-> +
-> +	gic_write_bpr1(bpr1);
-> +	local_irq_enable();
-> +
-> +	reset_priorities(args);
-
-The elephant in the room is what happens for potential implementation
-that have more than 5 bits of priority (which I think is what sashiko
-is moaning about).
-
-Thanks,
-
-	M.
-
+diff --git a/Documentation/virt/kvm/x86/amd-memory-encryption.rst b/Documentation/virt/kvm/x86/amd-memory-encryption.rst
+index eeb0812cb10a..a38f5694de44 100644
+--- a/Documentation/virt/kvm/x86/amd-memory-encryption.rst
++++ b/Documentation/virt/kvm/x86/amd-memory-encryption.rst
+@@ -49,13 +49,14 @@ defined in the CPUID 0x8000001f[ecx] field.
+ The KVM_MEMORY_ENCRYPT_OP ioctl
+ ===============================
+ 
+-The main ioctl to access SEV is KVM_MEMORY_ENCRYPT_OP, which operates on
+-the VM file descriptor.  If the argument to KVM_MEMORY_ENCRYPT_OP is NULL,
+-the ioctl returns 0 if SEV is enabled and ``ENOTTY`` if it is disabled
+-(on some older versions of Linux, the ioctl tries to run normally even
+-with a NULL argument, and therefore will likely return ``EFAULT`` instead
+-of zero if SEV is enabled).  If non-NULL, the argument to
+-KVM_MEMORY_ENCRYPT_OP must be a struct kvm_sev_cmd::
++The main ioctl to access SEV is KVM_MEMORY_ENCRYPT_OP.  Most SEV commands
++operate on the VM file descriptor.  The SNP vCPU state commands operate on
++a vCPU file descriptor.  If the argument to KVM_MEMORY_ENCRYPT_OP on the
++VM file descriptor is NULL, the ioctl returns 0 if SEV is enabled and
++``ENOTTY`` if it is disabled (on some older versions of Linux, the ioctl
++tries to run normally even with a NULL argument, and therefore will likely
++return ``EFAULT`` instead of zero if SEV is enabled).  If non-NULL, the
++argument to KVM_MEMORY_ENCRYPT_OP must be a struct kvm_sev_cmd::
+ 
+        struct kvm_sev_cmd {
+                __u32 id;
+@@ -70,8 +71,8 @@ another struct containing arguments specific to command.  The ``sev_fd``
+ should point to a file descriptor that is opened on the ``/dev/sev``
+ device, if needed (see individual commands).
+ 
+-On output, ``error`` is zero on success, or an error code.  Error codes
+-are defined in ``<linux/psp-dev.h>``.
++For commands that report firmware status, ``error`` is zero on success or
++contains an error code defined in ``<linux/psp-dev.h>``.
+ 
+ KVM implements the following commands to support common lifecycle events of SEV
+ guests, such as launching, running, snapshotting, migrating and decommissioning.
+@@ -542,6 +543,7 @@ Returns: 0 on success, < 0 on error, -EAGAIN if caller should retry
+ where the allowed values for page_type are #define'd as::
+ 
+         KVM_SEV_SNP_PAGE_TYPE_NORMAL
++        KVM_SEV_SNP_PAGE_TYPE_VMSA
+         KVM_SEV_SNP_PAGE_TYPE_ZERO
+         KVM_SEV_SNP_PAGE_TYPE_UNMEASURED
+         KVM_SEV_SNP_PAGE_TYPE_SECRETS
+@@ -550,12 +552,101 @@ where the allowed values for page_type are #define'd as::
+ See the SEV-SNP spec [snp-fw-abi]_ for further details on how each page type is
+ used/measured.
+ 
+-20. KVM_SEV_SNP_LAUNCH_FINISH
++``KVM_SEV_SNP_PAGE_TYPE_VMSA`` creates VMSA pages as part of the measured
++initial image and requires ``KVM_CAP_SNP_DIRECT_VMSA`` to be enabled.  Each
++request must contain exactly one 4 KiB VMSA page.  KVM requires VMPL 0 and a
++``sev_features`` value that matches the VM's configured VMSA features.
++Userspace can issue multiple requests before ``KVM_SEV_SNP_LAUNCH_FINISH``.
++After launch finish succeeds, use ``KVM_SEV_SNP_SET_VCPU_STATE`` on the
++intended vCPU file descriptor to associate a measured VMSA with that vCPU.
++
++20. KVM_SEV_SNP_GET_VCPU_STATE / KVM_SEV_SNP_SET_VCPU_STATE
++------------------------------------------------------------
++
++Issue ``KVM_MEMORY_ENCRYPT_OP`` on the target vCPU file descriptor and set
++``kvm_sev_cmd.data`` to point to the state structure.  Both commands are
++specific to SNP and require successful ``KVM_SEV_SNP_LAUNCH_FINISH``.  The
++``sev_fd`` and ``error`` fields of ``kvm_sev_cmd`` are unused.  Support for
++these commands is reported by ``KVM_CHECK_EXTENSION`` with
++``KVM_CAP_SNP_VCPU_STATE``.
++
++Parameters: struct kvm_sev_snp_vcpu_state (out for GET, in for SET)
++
++Returns: 0 on success, -negative on error
++
++::
++
++        #define KVM_SEV_SNP_VCPU_STATE_VMSA_VALID        _BITULL(0)
++        #define KVM_SEV_SNP_VCPU_STATE_GHCB_VALID        _BITULL(1)
++
++        struct kvm_sev_snp_vcpu_state {
++                __u64 valid_fields;
++                __u64 vmsa_gpa;
++                __u64 ghcb_gpa;
++                __u64 pad[5];           /* Must be zero */
++        };
++
++``KVM_SEV_SNP_GET_VCPU_STATE`` returns the tracked guest-owned VMSA GPA and
++the registered GHCB GPA, setting the corresponding bit in ``valid_fields``
++for each valid address.  An absent address and the reserved fields are
++returned as zero.  GET works in both direct and legacy VMSA modes.  It reports
++the tracked VMSA GPA even while its host mapping is pending reload.  SNP AP
++creation and destruction are reflected once KVM applies the request.
++
++``KVM_SEV_SNP_SET_VCPU_STATE`` sets addresses whose validity bits are set and
++clears the VMSA association or GHCB registration whose bit is clear.  SET
++requires ``KVM_CAP_SNP_DIRECT_VMSA`` to be enabled and the target vCPU to
++have been protected by launch finish.  Create the target vCPU before launch
++finish.  Reserved fields must be zero, and ``valid_fields`` may contain only
++the defined bits.
++
++A VMSA GPA must fit in the vCPU's guest physical address space, be 4 KiB
++aligned, and not be 2 MiB aligned.  SET resolves the GPA through a
++guest_memfd-backed memslot.  The lookup can fault in a backing page and
++assign it as ordinary private memory in the Reverse Map Table (RMP).  SET
++can return ``-EAGAIN`` if the backing is invalidated during the lookup.
++KVM re-resolves the tracked GPA before guest entry if the backing is later
++invalidated.
++
++To supply an initial VMSA, prepare the private page with
++``KVM_SEV_SNP_PAGE_TYPE_VMSA`` before launch finish.  Firmware marks launch
++VMSAs in the RMP, and the guest can mark runtime VMSAs with ``RMPADJUST``.
++The processor checks that the page is marked as a VMSA at guest entry.
++A successful SET can be followed by a guest-entry failure if the page is
++still ordinary data.
++
++The GHCB GPA represents the GHCB registration.  SET installs or clears the
++registration independently of the GHCB MSR, which carries reset and protocol
++values.  For the GHCB field, SET checks only that the GPA is nonzero, is
++4 KiB aligned, and fits in the vCPU's guest physical address space.
++
++``KVM_CAP_SNP_DIRECT_VMSA`` is a VM-scoped capability that selects direct-VMSA
++mode.  Userspace enables it with ``KVM_ENABLE_CAP`` on a ``KVM_X86_SNP_VM``
++before creating any vCPUs.  ``flags`` and all elements of ``args`` must be
++zero.  Enabling it also exposes the GHCB APIC ID List feature and enables
++the corresponding ``GET_AP_APIC_IDS`` event.  The list contains the IDs
++passed to ``KVM_CREATE_VCPU``, including for vCPUs without an installed VMSA.
++
++KVM creates direct-mode vCPUs without a VMSA.  Userspace supplies the initial
++VMSA pages and controls their contents, GPAs, and measurement order
++independently of the number of vCPUs created.  Only launch updates contribute
++VMSAs to the measurement in this mode.  A measured VMSA is part of the launch
++measurement regardless of whether it is later associated with a vCPU.
++
++21. KVM_SEV_SNP_LAUNCH_FINISH
+ -----------------------------
+ 
+ After completion of the SNP guest launch flow, the KVM_SEV_SNP_LAUNCH_FINISH
+ command can be issued to make the guest ready for execution.
+ 
++In direct-VMSA mode, launch finish validates all existing vCPUs before
++protecting them and enabling LBR virtualization.  It requires unprotected
++vCPUs, with guest debugging disabled and only the fixed-one bit permitted
++in DR7.  Before a direct-VMSA vCPU can enter the guest, it needs a VMSA
++installed by userspace with ``KVM_SEV_SNP_SET_VCPU_STATE`` after successful
++launch finish or by the guest through SNP AP creation.  In legacy VMSA mode,
++launch finish generates and measures a KVM-owned VMSA for each existing vCPU.
++
+ Parameters (in): struct kvm_sev_snp_launch_finish
+ 
+ Returns: 0 on success, -negative on error
+@@ -578,7 +669,7 @@ Returns: 0 on success, -negative on error
+ See SNP_LAUNCH_FINISH in the SEV-SNP specification [snp-fw-abi]_ for further
+ details on the input parameters in ``struct kvm_sev_snp_launch_finish``.
+ 
+-21. KVM_SEV_SNP_ENABLE_REQ_CERTS
++22. KVM_SEV_SNP_ENABLE_REQ_CERTS
+ --------------------------------
+ 
+ The KVM_SEV_SNP_ENABLE_REQ_CERTS command will configure KVM to exit to
 -- 
-Without deviation from the norm, progress is not possible.
+2.53.0
+
