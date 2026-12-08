@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701941;
-	b=dcQakzbXmtdAcRC2gL+y24Y2mpyDdhkh+vTKPUVGQ3n39dmQMA7GbfpdiZStpgeOnM9O
-	 0xJVXM1pgn56zjwnhuikX1vI0ICrDkBrcj2ciOOOvtlPlovL46VnZ8/i7vgBY1Ela8hem
-	 L0kuFt7LSWqmNDHsq0w1pJ6coj541ohnmHzRXYVF/FAVrAUtS8YW5OylVw3cRdNcrJCEY
-	 0flK1mcFwqwB0s9YkTbm1mkKKHlG2XPJhmi1/6aOkY6I2bItr2o6zALbbNdyFQ9oq3tn0
-	 veiYgt8WQs/OHA2/2EwbtiG0/dfKdJ4yAVKujYA/Cdrmv1kgH1gVjQ23rV9oF+WaDJQ==
+	t=1796701951;
+	b=vAlIs3HuXIgv+SIZK7RzcSW1V3HLtemhIyStSTi9HWSax0UfYbPGyhXvSyOhuE35dO10
+	 hywzuP+Wstg5Iiysbt7W+g5YZqZYc6YNcKtXgUNnU9Xzw0/DymgaZneYXxbT5XYdRrXDg
+	 gFR9fDbPApMVs/Vp7i0eqorbkLnGc8jByJyMihtJ6yDx+EioOan9PVO4qh3J8BH6jkM8n
+	 B/sAMcmv8sBVVov1g6TJl5K5scDpfDpQV/RfjpIOK1G/sLcWP8aBal2zHFLOmR1VyO1y9
+	 p4noe0WOpGnGJRORNdjChy4ghiZ7W1HPzrtErzTmIJo6p3Y6sy+lJvkts4ln/dWgREw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701951;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XYWJeLslk+BblL3brMpiEQYkxe1pA3dGH4JblnlOGEY=;
-	b=QxiT8k+Comz+ET/984Wvxsw4lXyFT/o7Ljkz9xyDjZ86HQS+PRU6/HAl+y80UWdNrFHq
-	 Hd93JKO0vCjuPOSIk970ascJH524+S+1Y71DUOPernQBWu2Z49/u2g56c5QGuDu8/HZk2
-	 mJtyrhGGmx+a5eWhPZe11RxfeITZj1wrWjGrISIaF6Aj62l72wTHvZf/EXteuelEKZSDy
-	 AIaNnnVRhVN5k2ojlLf9hWgX0nlhAH74dhH5H1zmV8cQzqXruVe7qtdEOiTzR9VgNtJs8
-	 puGIKNkmy2Lvk/l0awnFAfEO8Vx2XrxSvJky5yiVBwmi+FKgo5sI/1OBZjQMWUzXVjQ==
+	bh=04divSDB7OH1GZs0oFOd3YVnmIv2hMNmLrtzvcF9vos=;
+	b=icD1anonVW47OsS5407tFFkTyVGXGCpDGbE8AJroMT8dHWe4nZOGPk6H1poK8DkA+1XV
+	 GqKZIszkIbLFx8Pu81hEvIXShtHnDqQ3ajfsbGaZmwO4IkDUAZzcw6sYjDMGUNIS4+MmV
+	 8bVmjPlJ6bnMWmzHybX6+qj8YiaJjB1UPI22v7VEbQMZajCLSkKJWmNgcKl6bmvWmuhl/
+	 gEj3SyiVRFX5SZoz/6pTAFIqoyLyVtHrboJFASViHcxBwphpGphLFzo7Ed8R5ouEc1cv+
+	 5vKHFGm9TmSbFK3lxe+H4dydOghKX9ktYgPUua24CqNx7+DJU+4cMBK4hBF5u+8Kfjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hW29trVx;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=INWKmNnb;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DE23606A6AC
-	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 03:52:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DE23606A6AC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4269606A333
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 03:52:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4269606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hW29trVx
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f04b676219so25688095ad.0
-        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 19:52:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=INWKmNnb
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f04ad2c46dso1983785ad.2
+        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 19:52:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796701941; x=1797306741; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796701950; x=1797306750; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XYWJeLslk+BblL3brMpiEQYkxe1pA3dGH4JblnlOGEY=;
-        b=hW29trVxHkAxGQga8LRoif1+YxJ1SfdnWrEPXYLZDBg4mTpmnCo+hekRxVECIkTIaB
-         ACsaCwZyRXotlmIW07zfX1pJ6G5rno0KSu5208K7tNFD/AmMbRopYQPbMLW2/MlAAMNw
-         8GR7ggPzMStRLOgLJktg4/YIEr98tFH+4n2vL1fmdFHopd8eJa5K5BnQmlBHDd1FaVdu
-         hqOYSMrYNJ7Ga0fO4SGkUa1N5GnPqk4SQQVTiu9s9JgGSE4Lj1AR+klmWSN4BRBmgWYa
-         lpq7fzlkIrUitstG8xw8F+zvX55U7a7j1qZJCODvGs0P4XEexLUe/WqXOazyBAGNv57l
-         HM5Q==
+        bh=04divSDB7OH1GZs0oFOd3YVnmIv2hMNmLrtzvcF9vos=;
+        b=INWKmNnbOw9zlAnk+bVbU72vcTUBSfQa4wLHtF7va3HdwFrwx0LKCerv9EEAgn37f/
+         6SBmABy9hPBLL49WA0J2/90M92LL6rbhG+UiUyCwnf73WQMydyKb36Q3qXB1SalgFv2y
+         VUbqhHlB+y7PL5vg9SNV2O+SeEirhXx+TkMiJ4cdDL6WCbpWtTsfkG5CB8cdxLiSKGEy
+         FFelr5J+ZEyA+JbQqh4eVJ7jtbIYxDY3Gki2g9/+aO34bmI1eJSQXULwM5MxmPlUkJPO
+         +x7gUP9rIOOuMJ6RqKDiTpCbbHXE24h6nR0FN1WwTUSgYvFWdlZ6uEPZ72PT4f/PCcc9
+         y1Bw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701941; x=1797306741;
+        d=1e100.net; s=20260707; t=1796701950; x=1797306750;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XYWJeLslk+BblL3brMpiEQYkxe1pA3dGH4JblnlOGEY=;
-        b=TxC5UeKANuKyg08OeB0Z7R1AP9xwJaKW1qlPW/JLT2BTeADXZWgRHxZaE84mw16JPA
-         07XJqVo+IjyP8G89pDK6A7IbxkEhZE0Wqwsso/wUz35hjTfdQ1gqof4yX9l+PsT1FroF
-         3CZzeR9sF6VLOzUTxYVDHKBQ0mw2qaZJ8UMt4KBvH/85Yk0RqTS9Pr5MSoA8V5tTYiFP
-         vng1xwxjY6Dg2xrdDcsP8UBpQrsjyRg69z/BxDsu9DE6fz1T1MsMnc2uu0ZLUqSzgLll
-         p4BNa1YRhOLFoalJ5LOXoZPrgnYK/34/oL8zfRDcfZZWrhZZFfvkaPaBgnamRL/uf1YX
-         muvg==
-X-Forwarded-Encrypted: i=1; AL+hErFZD7gWycUcWTygZMndlzEytynvtWMsavGEVhO8YHJS7RTtbpu5r0uvkmRtO8WCqfTbyMMe5AEHfly7Gz03PMs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFEIbJ52w0MK91/WK/kWwSFVQHVfBnFz+tt4G0IeozLQo5XLkjx
-	FB1ikBLeeZHto99wh26tMySXy5lYasy9uXzhIUMadnsL6+lpldx0KQaA
-X-Gm-Gg: AZFdTZcLnO+RfuZDN81OOqd/KByTeqrKGfBh0w1vCDQqEzjq7NVMpHfhttThREegkc7
-	8aXhVt9ofISJXA/Mmt7OQ7atqTkq4JCk/tz4wmTTVeOhnIHjYsHP0+NuAiXjcEUSmjSHdW9na8x
-	DlskMCZRCYRGlTMj9J6J8JwqdAEDZl3fVMGwkKgGPQ1cL1+rPF+ywTe4C5/V+cT14+wrnMwuncv
-	vkUd1emyLAUwWV4L6gaJjnp69B4LlEKgp1JOJmFRmXy5XijSAByod4gDxab7TRWZwrTPBUNgqAr
-	NVgeonnGWqQ5Vsj2qONiHojD5xYjSKaxgIlM1tLEwVtZvOyqM4FbcRjx4KGJ649u73bDZhiRWFw
-	l6OpJZXIql9Fn3gFo1qJ5UogoSa60fnyHJC6RAgkcOeLnoo2EF7SxZgJOXqqEEv0vDowQaWhtOZ
-	ALBRP5e8jS8CMGWow3qe5jdnszJVoW4MEPn/ALQ4cZn2A/k+ORCaJxPBZQRpKfBnE03yeFwAj0L
-	QhK238EeTeaZJqFnpCoFn7zylfodBVnn8x3s2nja6eDLjff6QMDoT6iqWQgJQOma+HlxsrCzQlE
-	BQMyu9Hn1BSzZjG9DGuzRm8NVONqqLVpKAis0kAn4N350+0BpQT96rSuT55NSs6Yehfaw3I=
-X-Received: by 2002:a17:903:19f0:b0:2e9:6352:6c61 with SMTP id d9443c01a7336-2f1ba12ccefmr137304485ad.19.1796701940472;
-        Mon, 07 Dec 2026 19:52:20 -0800 (PST)
+        bh=04divSDB7OH1GZs0oFOd3YVnmIv2hMNmLrtzvcF9vos=;
+        b=s2ZbVounLAZqQDewFwFWGxtJDLoiJJXxLCqK3KgjVwoSFt+t15sKPmvc7VnLIMfT51
+         LYlL2AJq2jPzKtWDxputcl01A0eNXY/pjEuKZxrM9AAbWwDM1f0ytJiyZ9rF8DiUWU1E
+         7l98cpy9kStlMHd8E2VX8z6kX68NRBf7/CIuxLFicO95J9+PQJIGM9lGWAa3aQXRV1+N
+         2yN63iSllffCZG3dbpF+WUL5La3mCazGNu/DFpF1aH2ZVrTlU4fVdY5iiuUSJLcWhETD
+         WWdzIN+aTBH8OAJ0LBA2PCDh+v4xtuhhD4BJmvdDlHzMU3xVzrvkrtd8FkgvsTtigg3d
+         yZ4A==
+X-Forwarded-Encrypted: i=1; AL+hErFJ8Sz2eU/TlE/PAje8rAaIin+TJzWgM7k0jy1Cb7mad526bPECuAVuG4Q4/Q46LcHOvxeJqZfC8rt2/L0aJRw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmaKPtEa/Egf4SSDb8oMyWp/Y1f+aYSwalKIGqCk5kZ72TxfH5
+	8CNIGsmiouin+vVM43u1A7h0IACWtJgBKJN+oS+qw8nf+FuG7UeA3Tek
+X-Gm-Gg: AZFdTZf7RuPvVphnta4I3WiGWMY1QM3byCFo1hNo2ym6sUXbH8ZjU1VV8xSCsKPE0gV
+	IitnKhnLx7TMbFM0516XdoIqEC6S0BNo5xvIbY5mQShDym4lBaGZP78vE2HXXbN6i0qByecwz5q
+	ifmPdwg2oPldIN2Z6zoggBSfd1lodYan6cVEiZlVgfkr4id80xZ9bMUhCodgZ6Q5ccwHhcvXm+A
+	e+DtO2Dyp1Jh6b7OxrRnErWWNxxojVByjp/1Q/dK+rEsmAAhJGfclM039k1m+J1K6VsWXCFdRbW
+	FwY/QDbqdebJAmmYqMOmOYcV7pWyJau3p8thOSbOYN1YwYXHcQzCoM9Lo0BDIfCjugbiQZ7uU64
+	/CwWV18XbXtXu+MzEDC3h6/mx6k13dc37HI0/kMK2GA+v82Z3HBJDVt6eNaHAPu7Ri5+7vShn6l
+	lPx8qdxAsmQ54aQ0Ti2K5PvwwvW9gDKyUz+iM6XkqP9Ssqkm8kjif4c/zASkTn2UAxejjJGI5xq
+	IpCQzFnxh9KkRhhr/hpulQpbvg7vv/wJ0VWQQLwjYwvop75Yt3btN78aOP9TWjAnI2UplNuDoEx
+	zzKKOzec/0FmuGBKN9oiJVcRBBZLZW1cIqglVquh728gSBiQVZND1UCm1HJcCXJki1X/9+M=
+X-Received: by 2002:a17:902:e80d:b0:2f1:639d:99d1 with SMTP id d9443c01a7336-2f1ba22a2f2mr127322195ad.57.1796701949885;
+        Mon, 07 Dec 2026 19:52:29 -0800 (PST)
 Received: from lipengfei28-ThinkStation-P368.mioffice.cn ([2408:8607:1b00:8:9507:148b:5e4e:9e0c])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e065sm59246215ad.7.2026.12.07.19.52.12
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e065sm59246215ad.7.2026.12.07.19.52.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:52:20 -0800 (PST)
+        Mon, 07 Dec 2026 19:52:29 -0800 (PST)
 From: Li Pengfei <ljdlns1987@gmail.com>
 X-Google-Original-From: Li Pengfei <lipengfei28@xiaomi.com>
 To: rostedt@goodmis.org,
@@ -92,9 +92,9 @@ Cc: mathieu.desnoyers@efficios.com,
 	linux-kselftest@vger.kernel.org,
 	zhangbo56@xiaomi.com,
 	Pengfei Li <lipengfei28@xiaomi.com>
-Subject: [PATCH v9 4/5] Documentation: tracing: Document the ftrace stackmap
-Date: Tue,  8 Dec 2026 11:51:12 +0800
-Message-Id: <20261208035113.853398-5-lipengfei28@xiaomi.com>
+Subject: [PATCH v9 5/5] selftests/ftrace: Add a stackmap basic functionality test
+Date: Tue,  8 Dec 2026 11:51:13 +0800
+Message-Id: <20261208035113.853398-6-lipengfei28@xiaomi.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261208035113.853398-1-lipengfei28@xiaomi.com>
 References: <20261208035113.853398-1-lipengfei28@xiaomi.com>
@@ -111,245 +111,245 @@ Content-Transfer-Encoding: 8bit
 
 From: Pengfei Li <lipengfei28@xiaomi.com>
 
-Describe how to use the stackmap, how reset and free behave, and how to
-resolve a trace that spans resets. List the option in ftrace.rst.
+Check that stacks are deduplicated, that a reset succeeds while tracing
+runs and clears the map but not the ring buffer, that the statistics
+match the map, and that free waits for open readers and the next map
+continues the generation.
 
 Assisted-by: LLM
 Signed-off-by: Pengfei Li <lipengfei28@xiaomi.com>
 ---
- Documentation/trace/ftrace-stackmap.rst | 192 ++++++++++++++++++++++++
- Documentation/trace/ftrace.rst          |   6 +
- Documentation/trace/index.rst           |   1 +
- 3 files changed, 199 insertions(+)
- create mode 100644 Documentation/trace/ftrace-stackmap.rst
+ .../ftrace/test.d/ftrace/stackmap-basic.tc    | 221 ++++++++++++++++++
+ 1 file changed, 221 insertions(+)
+ create mode 100644 tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.tc
 
-diff --git a/Documentation/trace/ftrace-stackmap.rst b/Documentation/trace/ftrace-stackmap.rst
+diff --git a/tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.tc b/tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.tc
 new file mode 100644
-index 000000000000..58af7c564b10
+index 000000000000..6ec7824e5022
 --- /dev/null
-+++ b/Documentation/trace/ftrace-stackmap.rst
-@@ -0,0 +1,192 @@
-+.. SPDX-License-Identifier: GPL-2.0
++++ b/tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.tc
+@@ -0,0 +1,221 @@
++#!/bin/sh
++# SPDX-License-Identifier: GPL-2.0
++# description: ftrace - stackmap basic functionality
++# requires: stack_map stack_map_stat options/stackmap options/stacktrace events/sched/sched_switch/enable
 +
-+======================
-+Ftrace Stack Map
-+======================
++# Check deduplication, that reset clears the map but not the ring buffer,
++# that the statistics match the map, and the free and generation rules.
 +
-+:Author: Pengfei Li <lipengfei28@xiaomi.com>
++fail() {
++    echo "FAIL: $1"
++    exit_fail
++}
 +
-+Overview
-+========
++records() { awk '/^stack_id / { n++ } END { print n + 0 }' stack_map; }
++hits() { awk '/^stack_id / { s += $6 } END { print s + 0 }' stack_map; }
++max_ref() { awk '/^stack_id / { if ($6 > m) m = $6 } END { print m + 0 }' stack_map; }
++first_gen() { awk '/^stack_id / { print $4; exit }' stack_map; }
++stat_val() { awk -v k="$1:" '$1 == k { print $2 }' stack_map_stat; }
 +
-+The ftrace stack map provides stack trace deduplication for the ftrace
-+ring buffer. When enabled, instead of a full kernel stack trace event
-+(typically 80-160 bytes) for each stack the map can store, ftrace writes a
-+fixed-size event of 20-24 bytes, depending on the architecture, that holds
-+a 64-bit cookie: the map generation in the high 32 bits and the slot index
-+in the low 32. The full stacks are kept once in a separate hash table and
-+exported via tracefs for userspace to resolve.
++wait_for_worker_stopped() {
++    tries=0
++    while [ "$tries" -lt 100 ]; do
++        state=
++        if state=$(awk '/^State:/ { print $2 }' "/proc/$worker/status" \
++                2>/dev/null); then
++            case "$state" in
++            T|t)
++                return 0
++                ;;
++            esac
++        else
++            return 1
++        fi
++        sleep 0.01
++        tries=$((tries + 1))
++    done
++    return 1
++}
 +
-+It is similar to eBPF's ``BPF_MAP_TYPE_STACK_TRACE``.
++worker=
++free_pid=
 +
-+Configuration
-+=============
++cleanup() {
++    exec 3<&- 2>/dev/null || :
++    [ -z "$free_pid" ] || wait "$free_pid" 2>/dev/null || :
++    disable_tracing 2>/dev/null || :
++    if [ -n "$worker" ]; then
++        kill -CONT "$worker" 2>/dev/null || :
++        kill "$worker" 2>/dev/null || :
++        wait "$worker" 2>/dev/null || :
++    fi
++    echo 0 > events/sched/sched_switch/filter 2>/dev/null || :
++    echo 0 > events/sched/sched_switch/enable 2>/dev/null || :
++    echo 0 > options/stackmap 2>/dev/null || :
++    echo 0 > options/stacktrace 2>/dev/null || :
++    echo free > stack_map 2>/dev/null || :
++}
++trap cleanup EXIT
 +
-+Enable ``CONFIG_FTRACE_STACKMAP=y`` in the kernel config.
++disable_tracing
++clear_trace
++echo 0 > stack_map || fail "initial stackmap reset failed"
 +
-+The map holds up to 16384 distinct stacks. It is allocated when the
-+``stackmap`` option is first enabled; if the allocation fails, enabling
-+the option fails with ``-ENOMEM``. The map stays allocated while the
-+option is turned off, so a trace can still be resolved, until ``free``
-+is written to ``stack_map``. On a 64-bit kernel the map takes about
-+8.6 MiB.
++echo 1 > options/stackmap
++echo 1 > options/stacktrace
++echo 1 > events/sched/sched_switch/enable
 +
-+Usage
-+=====
++# A sleeping loop: a busy loop on an idle CPU is rarely switched out.
++(while :; do sleep 0.01; done) &
++worker=$!
++echo "prev_pid == $worker || next_pid == $worker" > \
++    events/sched/sched_switch/filter || fail "could not filter sched_switch workload"
 +
-+Enable stack deduplication for event stacks::
++enable_tracing
++sleep 1
 +
-+    echo 1 > /sys/kernel/tracing/options/stackmap
-+    echo 1 > /sys/kernel/tracing/options/stacktrace
-+    echo 1 > /sys/kernel/tracing/events/sched/sched_switch/enable
++# While the writer runs, reset only has to succeed. With it stopped and
++# tracing off, reset must leave the map empty.
++i=0
++while [ "$i" -lt 5 ]; do
++    tries=0
++    pre_hits=0
++    while [ "$tries" -lt 1000 ]; do
++        pre_hits=$(hits)
++        [ "$pre_hits" -ge 8 ] && break
++        sleep 0.01
++        tries=$((tries + 1))
++    done
++    [ "$pre_hits" -ge 8 ] ||
++        fail "active writer did not reach 8 hits before reset (got $pre_hits)"
 +
-+The function tracer records stacks through its own option instead of
-+``stacktrace``::
++    echo 0 > stack_map || fail "stackmap reset failed with active writer"
 +
-+    echo vfs_read > /sys/kernel/tracing/set_ftrace_filter
-+    echo function > /sys/kernel/tracing/current_tracer
-+    echo 1 > /sys/kernel/tracing/options/func_stack_trace
++    kill -STOP "$worker" || fail "could not stop reset workload"
++    wait_for_worker_stopped ||
++        fail "reset workload did not enter the stopped state"
++    disable_tracing
 +
-+The trace output will show ``<stack_id N gen G>`` instead of full stack
-+traces, where N is the slot and G the map generation::
++    echo 0 > stack_map || fail "stopped-writer verification reset failed"
++    n=$(records)
++    [ "$n" -eq 0 ] || fail "stopped-writer reset left $n records"
++    n=$(stat_val entries)
++    [ "$n" -eq 0 ] || fail "stopped-writer reset left stat entries $n"
++    # Reset leaves old cookies in the buffer; drop them.
++    clear_trace
 +
-+    sh-1234 [006] d.h.. 123.456789: <stack_id 42 gen 1>
++    kill -CONT "$worker" || fail "could not resume reset workload"
++    enable_tracing
++    i=$((i + 1))
++done
 +
-+Stacks are not always replaced. A stack deeper than 64 frames, a stack
-+recorded before the map is allocated or during a reset, a stack that
-+another context is inserting at the same moment, and a stack the map
-+cannot store (element pool exhausted, probe limit, or ring buffer
-+reservation failure) are recorded in full. A trace can therefore contain
-+both ``<stack_id N gen G>`` records and full ``<stack trace>`` records.
-+With the option enabled, a stack recorded where RCU is not watching is
-+discarded.
++# Wait until some record is hit twice, i.e. reused.
++i=0
++while [ "$i" -lt 100 ]; do
++    [ "$(max_ref)" -ge 2 ] && break
++    sleep 0.1
++    i=$((i + 1))
++done
 +
-+To view the actual stacks::
++kill -STOP "$worker" || fail "could not stop final reset workload"
++wait_for_worker_stopped ||
++    fail "final reset workload did not enter the stopped state"
++disable_tracing
 +
-+    cat /sys/kernel/tracing/stack_map
++entries=$(records)
++[ "$entries" -gt 0 ] || fail "stackmap did not refill after active-writer reset"
++ref=$(max_ref)
++[ "$ref" -ge 2 ] || fail "no record reused after reset ($entries records, max ref $ref)"
 +
-+Output format::
++# Nothing records now, so every stored stack and every hit is counted.
++n=$(stat_val entries)
++[ "$n" -eq "$entries" ] || fail "stat entries $n, stack_map has $entries records"
++n=$(stat_val successes)
++[ "$n" -eq "$(hits)" ] || fail "stat successes $n, stack_map has $(hits) hits"
++n=$(stat_val generation)
++[ "$n" -eq "$(first_gen)" ] || fail "stat generation $n, stack_map has $(first_gen)"
 +
-+    stack_id 42 gen 1 ref 1337 depth 8
-+     => schedule+0x48/0xc0
-+     => schedule_timeout+0x1c/0x30
-+     ...
++kill -CONT "$worker" 2>/dev/null || :
++kill "$worker" 2>/dev/null || :
++wait "$worker" 2>/dev/null || :
++worker=
++# Without the filter, this shell's own sleeps produce the switches below.
++echo 0 > events/sched/sched_switch/filter
 +
-+``ref`` is the number of times the stack was recorded as a cookie since
-+the last reset. It is not decremented when events leave the ring buffer,
-+and it saturates at ``INT_MAX``.
++# Stop the event before inspecting the fixed buffer and map contents.
++echo 0 > events/sched/sched_switch/enable
++trace_pairs=$(sed -n \
++    's/.*<stack_id \([0-9][0-9]*\) gen \([0-9][0-9]*\)>.*/\1:\2/p' \
++    trace | sort -u)
++[ -n "$trace_pairs" ] ||
++    fail "trace has no <stack_id N gen G> events after active-writer reset"
 +
-+To view statistics::
++# Every cookie left in the trace must match a current stack_map record.
++for pair in $trace_pairs; do
++    id=${pair%%:*}
++    gen=${pair##*:}
++    grep -q "^stack_id $id gen $gen " stack_map ||
++        fail "trace cookie id $id gen $gen has no current stack_map record"
++done
 +
-+    cat /sys/kernel/tracing/stack_map_stat
++# Reset clears the map only; the cookies in the ring buffer stay.
++gen=$(first_gen)
++before_records=$(grep "<stack_id" trace || true)
++echo 0 > stack_map || fail "stopped reset failed"
++[ "$(records)" -eq 0 ] || fail "reset did not clear the map"
++after_records=$(grep "<stack_id" trace || true)
++[ "$after_records" = "$before_records" ] || fail "reset changed the trace buffer records"
++gen=$((gen + 1))
 +
-+Output::
++# Trace until the map holds a record, for up to 10 s.
++refill() {
++    echo 1 > events/sched/sched_switch/enable
++    enable_tracing
++    i=0
++    while [ "$(records)" -eq 0 ] && [ "$i" -lt 100 ]; do
++        sleep 0.1
++        i=$((i + 1))
++    done
++    disable_tracing
++    echo 0 > events/sched/sched_switch/enable
++}
 +
-+    generation: 1
-+    entries: 2500
-+    capacity: 16384
-+    successes: 148923
-+    fallbacks: 0
++# free is refused while the option is enabled.
++if echo free > stack_map 2>/dev/null; then
++    fail "free accepted while options/stackmap is enabled"
++fi
 +
-+``entries`` is the number of map elements reserved since the last reset;
-+an insertion in progress can make it briefly exceed the number of records
-+in ``stack_map``. ``successes`` is the number of stacks recorded as a
-+cookie. ``fallbacks`` is the number of stacks the map could not store
-+because the element pool was exhausted or the probe limit was reached;
-+those are recorded in full instead. The other cases above are not
-+counted. A growing
-+``fallbacks`` count means the map is too small or too crowded; a reset
-+makes room again. The file is empty while no map is allocated.
++# Disabling keeps the map, so the trace can still be resolved.
++refill
++echo 0 > options/stackmap
++[ "$(records)" -gt 0 ] || fail "map released by disabling the option"
++[ "$(first_gen)" -eq "$gen" ] || fail "generation is $(first_gen) after reset (expected $gen)"
 +
-+To reset the stack map::
++# free waits for a reader that opened the map, which still reads it.
++exec 3< stack_map
++(exec 3<&-; echo free > stack_map) &
++free_pid=$!
++# The waiting writer sleeps killable (D); an exited one is a zombie (Z).
++i=0
++st=
++while [ "$i" -lt 100 ]; do
++    st=$(awk '/^State:/ { print $2 }' "/proc/$free_pid/status" 2>/dev/null)
++    [ "$st" = D ] && break
++    sleep 0.1
++    i=$((i + 1))
++done
++[ "$st" = D ] || fail "free is not blocked on the open reader (state '$st')"
++[ "$(records)" -eq 0 ] || fail "a new reader still sees the map during free"
++grep -q '^stack_id ' <&3 || fail "the open reader lost the map"
++exec 3<&-
++wait "$free_pid" || fail "free failed after the reader closed"
++free_pid=
++[ "$(records)" -eq 0 ] || fail "stack_map still has records after free"
++[ -z "$(cat stack_map_stat)" ] || fail "stack_map_stat not empty after free"
 +
-+    echo 0 > /sys/kernel/tracing/stack_map
-+
-+To release the map once the option is off::
-+
-+    echo 0 > /sys/kernel/tracing/options/stackmap
-+    echo free > /sys/kernel/tracing/stack_map
-+
-+``free`` fails with ``-EBUSY`` while the option is enabled. A ``stack_map``
-+file opened for reading before ``free`` keeps the old map. ``free`` blocks
-+until all such files are closed, then releases the memory, so a process
-+that has one open must close it first. If ``free`` is written through a
-+file that is also open for reading, that file is not waited for: ``free``
-+returns and the memory is released when that file is closed. If the writer
-+is killed while it waits, the map has already been removed, and its memory
-+is released when the last such file is closed.
-+
-+Reset clears the map without touching the trace buffer, and tracing does
-+not have to be stopped. Reset and ``free`` both leave cookies in the trace
-+buffer; the generation changes, so those cookies no longer match the map.
-+A cookie only resolves against ``stack_map`` records of the same
-+generation. The generation in a cookie is 32 bits. It only has to tell
-+resets apart, and wraps after 2^32 resets and frees.
-+
-+To resolve a trace that spans resets, save ``stack_map`` before each
-+reset. ``stack_map`` is not a snapshot of concurrent insertions: a read
-+can include stacks inserted while it is in progress and can miss stacks
-+inserted into slots it has already passed. A reader that spans a reset
-+can get records of two generations across separate ``read()`` calls; the
-+``gen`` field shows this. Stop tracing across the copy and the reset if
-+every record must resolve.
-+
-+Boot-time activation
-+====================
-+
-+The stackmap option can be enabled from the kernel command line::
-+
-+    trace_options=stackmap,stacktrace
-+
-+The map is then allocated when tracefs initializes. Stacks recorded before
-+that are recorded in full. If the allocation fails, the option is turned
-+off and a warning is printed.
-+
-+The stack_map files
-+===================
-+
-+``stack_map`` (mode 0640) and ``stack_map_stat`` (mode 0440) exist when
-+``CONFIG_FTRACE_STACKMAP`` is enabled, also before the map is allocated.
-+While no map is allocated, both are empty. Writing ``0`` to ``stack_map``
-+resets the map; writing ``free`` releases it.
-+
-+Design
-+======
-+
-+The stack map is modeled after ``tracing_map.c`` (used by hist triggers):
-+
-+- **Lookup/Insert**: Lock-free via ``cmpxchg``, safe in NMI and IRQ context
-+  where RCU is watching
-+- **Memory**: Pre-allocated element pool, no allocation on the hot path
-+- **Collision**: Linear probing with a 2x over-provisioned table; probe
-+  length is bounded so worst-case insert/lookup is O(1)
-+- **Scope**: Top level trace array only
-+- **Hash**: 32-bit jhash with a per-map random seed; full ``memcmp``
-+  confirms matches
-+
-+The map holds at most one copy of a stack per generation. When a lookup
-+reaches a slot with the same hash whose element is not yet published,
-+another context is inserting that stack, or another stack with the same
-+hash. The lookup does not wait, because in NMI context it may have
-+interrupted that insert, and it does not add a second copy; that one stack
-+is recorded in full instead. A context that loses the ``cmpxchg`` for a
-+free slot re-reads the slot for the same reason.
-+
-+Differences from ``tracing_map``
-+--------------------------------
-+
-+The table, the element pool and the probing follow ``tracing_map``. The
-+stack map differs where its callers differ:
-+
-+- ``tracing_map_clear()`` requires its caller to keep inserts out. The
-+  stack map does this itself: new callers are kept out and admitted ones
-+  are drained with RCU before the map is cleared, so a reset can be
-+  written to ``stack_map`` while tracing is active.
-+- An insert that meets an unpublished element of the same hash records
-+  the stack in full, which loses nothing. ``tracing_map`` spins instead,
-+  since a lost insert there is a lost histogram update.
-+- Probing stops after 64 slots, so a slot claimed without an element can
-+  stay claimed. ``tracing_map`` has no probe limit and releases such a
-+  slot, so that its loop always reaches a free slot.
-+- The cookie is the slot index, so it stays valid while the map is not
-+  reset; ``tracing_map`` hands out element pointers.
-diff --git a/Documentation/trace/ftrace.rst b/Documentation/trace/ftrace.rst
-index 9423722848c6..c4aee2b706f8 100644
---- a/Documentation/trace/ftrace.rst
-+++ b/Documentation/trace/ftrace.rst
-@@ -1396,6 +1396,12 @@ Here are the available options:
- 	When set, a stack trace is recorded after any trace event
- 	is recorded.
- 
-+  stackmap
-+	When set, a recorded stack trace is replaced by a cookie that
-+	refers to a single copy of the stack in the stack_map file.
-+	Only for the top level trace array. See
-+	Documentation/trace/ftrace-stackmap.rst.
-+
-   branch
- 	Enable branch tracing with the tracer. This enables branch
- 	tracer along with the currently set tracer. Enabling this
-diff --git a/Documentation/trace/index.rst b/Documentation/trace/index.rst
-index f4058e8e92e3..84f497e8d37c 100644
---- a/Documentation/trace/index.rst
-+++ b/Documentation/trace/index.rst
-@@ -33,6 +33,7 @@ the Linux kernel.
-    ftrace
-    ftrace-design
-    ftrace-uses
-+   ftrace-stackmap
-    kprobes
-    kprobetrace
-    fprobetrace
++# Re-enabling allocates a map that continues the generation.
++echo 1 > options/stackmap
++refill
++[ "$(records)" -gt 0 ] || fail "new map has no records"
++[ "$(first_gen)" -eq $((gen + 1)) ] ||
++    fail "generation after free is $(first_gen) (expected $((gen + 1)))"
 -- 
 2.34.1
 
