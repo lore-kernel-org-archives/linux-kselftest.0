@@ -1,95 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.15
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796720021;
-	b=vfQe4Az4CXYmc6/kLvctKpNageBAVVl0CxnLRa/VRhLkDINKCuc1vYWoI1od5D0ONZym
-	 kiQ/FIYdhJkg0XJQAcIeaTgYUIgADUkduJqz7JaaSktdgnllkVVVsiPneG/KKUvFvA+De
-	 vGn+Ptz89BkbmxSFSk5VgDjOvXmlMvMlnsffCzm1/fF4NrTuM+AenxsfEOCVGViSYe1j7
-	 +T60PFnwqVjmBak1ve13SOJYrhF8M8gdIn2RN0w/1Jt4iBe8QEp7hGlwa8UFrVuaq77wt
-	 1Q4XaB05cyhQ+1XxQi6FMiDH0Xom/hbRW0JJXnt783oxUdzpRQCFdmyDUnTy+Kq+79Q==
+	t=1796720719;
+	b=n3WuJqguIW2steQ5pzJFiJDylm79gUGkBJpeiB6nLOtCoWXRsgpw7f6d8EMI/t9Fhb3e
+	 nguiYrLRJW9g39426E+nGr4synFR8XJWhcmcQ4cG7lfQwlXb5/JrId42ZerBtFrqN3XCG
+	 0sE1MAsYiE1eZ0zLvoc61gNbwpEyk7SXhiQC6IZEg/ipYZzT8csoW1VMwSqIhHUIaIulA
+	 AgzPmC6MTfLi998TAWLr11ZxgH4NsNYjAHtgnmI6KI/jE6jiZyiv0EEyOJWBhSCJnol3w
+	 rvnWDNL/3576rOjiHhPOvMw5c/Y18l1HSiUfJks1LrZoghkKZA3NkqildC/zgC8w8bQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720021;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=y5Ae7Hnvuk3jaDrLCwxLES9CoyA3KnKphaqhtEQYgcA=;
-	b=aC1K6L7L1YkFexsd5yPViRNISsluREDDkwc36MiN8p4P+fYwZnHnmdHo+b+bYgdCoVZK
-	 z7VNyLhJAQzC3SAFu3BFkN1dZTZaT8daLTqbqXYN+gQfRIVMKyCsT6m7qkCHOy/ILYWec
-	 j8NzQfhk9I3TldV0OHdI9Jeg/eh2xVEZT8rlIziALxl+kSXzdnwxLtcX7uyfRvrnDO7Wj
-	 0vmEYgtW4jWIBz9RuZKQpLKFRkwfW6AZ8TZCyDo00NV3/yJXJIEcCTffZMemBK9vCkQlI
-	 SOY1IwyuKGOFse0xbdpc/gN7s/QxmTMzaodKgUsnnfEnZWewqoBdO/ZOvuL/Z1soLWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720719;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NYxIPWu9FNjWXq9+lxEzFtZPwjT4Yjvxi061vnmeILE=;
+	b=E+HhdXoHRVwqg6Yk8/tB7FzAYloD/bV/BjP+Q6CawqIvTugfabAGUizM4RqYX6nxrlG/
+	 j1I0bYbacUXbR/0WKFO16xowJhiac9086W8iKIauCQRpHE841/fJ/YaGr/QU/BCxfL4ox
+	 8Zl8/IySOBNpbteyzJft1blBtQ4XngjNEmfn1BQGZp4gh6y6DQT+UEyyibI64noP7pSre
+	 phi55pki+NHfyFxZhgyNBblwsgt+RAlJfNsJDAixO439vNbd6Tb6GPOwdlny2YIUUI72I
+	 KUWOcksKhK5tXyZH1PCt/8VocIQq7dtTYqXc4faOMfgT3WKT4fET/3zzKFIhWoMtWeQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jlLz2qmW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.15
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013015.outbound.protection.outlook.com [40.107.201.15])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUxaEEOf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 154D3606A32F;
-	Tue,  8 Dec 2026 08:53:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 154D3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCBE7606A68D;
+	Tue,  8 Dec 2026 09:05:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jlLz2qmW
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CJz+8UghaU9PhwOEj9HEK6FF69b5r9FAu5wSqkskH9zUXsGNg46xZ2MYNOegjyt4ByphXUyPPEDVymem4pmajYesxnNON4+hYGeieABcxgix+b7W+8V8gSCHWw8v8H5UjaVOUzAUVzHUqyx6JlEyIKy3BFqJBePnepTsGIrfJXgLzbfIXrenK6z39QuYTh+gHmUBArunSsZxPahCuIluMsua10mq487urxxZ3zwE0xspwCaYQAazarC6uAVgFb3jeOOPn3O/eiYkP6TdPLarQmOsfkQhmOWiDakYqRTDg44bjiVdF+7QpoD1vTzE0wqzkIZHVT7C0cm50/+Jrb3/Rw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=y5Ae7Hnvuk3jaDrLCwxLES9CoyA3KnKphaqhtEQYgcA=;
- b=sYkkG5Khs2cRh+VN+GKdzqeVawKlFCV3K8/4jMUMwh1tjwmcqcjSpuLaj8FrR+B3GesovoC7rWR90g5451u25iBDcJ8+643N5E7M3EmP990kHpSRjP3M9MIle88UX95pZdsxJBUecXQgVZqSk/evFUIzvR0f7+ggwA0LyrdSix6gaIK1WRwFyaOl36vwq8y/vZ3wXGheI41z+hiy5FzOCZyvBWM+iTbZnFqM74J7lsNMeVQ5pNUhZQ71bh978Hs4GD1tXbMPEny109mDtEjTNUqNI3qLJywRgkYIQl0Qxk1fu2OMw1eoPiifo5TTfL7XTAUhc8lqQpo2Gktl8NKXCw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=y5Ae7Hnvuk3jaDrLCwxLES9CoyA3KnKphaqhtEQYgcA=;
- b=jlLz2qmWuOIt4xR5rG+igEcrCsxoNw0PrWSnZU/F7A+453LM+seMF5Xlkb8AYTkyI8Nkl4scuDslk0DYCZjYULrsyaGViR/rd8ntC6VN+lFHRZh9+13mjv50wBqKUjAjuaOnBad383cN9uELLzorvS304bgbDJFQW8oBuVWm8svvFL7FDHdZ4hVmVFxE3VjtIIzRGL7MN8LUfpm0sIZVfIpjwhX2Y+FTRwer5xH7e9q8VYBzBjdZBvbWFjPAIaSYzHrASSuhM3Y7+hwcM51TcMMpCljcj0MSkbzhsJ0D9k/hzmxut4s/pCJfW2gxaJyrefEpElLhoEu+AcCH69z3mQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by PH7PR12MB5655.namprd12.prod.outlook.com (2603:10b6:510:138::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 08:53:36 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 08:53:36 +0000
-Date: Tue, 8 Dec 2026 10:53:27 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: deliran@verdict.gg, dsahern@kernel.org, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	willemb@google.com, horms@kernel.org, shuah@kernel.org,
-	netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v5 1/2] ipv6: Cache pmtu for all paths of a
- multipath route
-Message-ID: <20261208085327.GB858879@shredder>
-References: <20261202182545.19656-2-deliran@verdict.gg>
- <179632450109.3146.11168142309643609135@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179632450109.3146.11168142309643609135@kernel.org>
-X-ClientProxiedBy: TL2P290CA0017.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:3::7)
- To LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUxaEEOf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796720719;
+	b=1JL6+QA0SKA3CnMuckLQ0E+C3Rdvcw/ZGQb9Zol7KXGYhSa1C+C+kgja2P5Dk3zTGnZg
+	 UCDGL+hYZJXUSwxk76Fwj98JhVcmWVMlK1tYajtU8pEQ1ByNus+a4wOtjqfKOb8B/ZLNi
+	 /0dLoIfHZwpEzKaxRebkPI3+ntLz82ZxvbyH7Dk77MEEkhowH+0WmUh3ue5iQrjGaqbz+
+	 tViPKWtI6aMepBeCnJw6Bf3UHA54WCce8dLECIkClBqAgBzXYbggU6UPjLj59aZZxjr08
+	 1RJJGbiURMJZDVkNRaH+7fDM1xbqgKEDHmrg8igeds125nrUoyL36vhVMjPX6zaaCCg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796720719;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NYxIPWu9FNjWXq9+lxEzFtZPwjT4Yjvxi061vnmeILE=;
+	b=hTsFGbDc/VTHPYmSmFNwUHaDErSupvn2OiWBwOeJvYUC8TbTP5op2wHonSu16Mz8R8ch
+	 N4xI/dtAp+wIXIH/znajs0za4tp+iXPpfJJXAwxwsd3sUsjh2WPTgbySKfzPoS2ysTVJn
+	 SsvOxndGA0TVcgGNdxBWw/C1Y38fAGcEyEKvuD8LNH23Gyv7s6VlUdndaC4s8GtoXtVjR
+	 06P3pS8WbHkgSK2pj893nlq8MQyLSiUZlQuJAFciRQY3xhz+VCT3lok6BOUtkCBHvICDu
+	 f5aJ03eqKHokVARuR/O5m/PmRltN46Tbv8Zz6CQy+maqg9ySHVfAtAbBvYPLQRXL2Wg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4C2DC1F00A06;
+	Tue,  8 Dec 2026 09:05:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796720719;
+	bh=NYxIPWu9FNjWXq9+lxEzFtZPwjT4Yjvxi061vnmeILE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=mUxaEEOf2eq8fojMEWHLCU3WeahxOJMt+6UU1JAS3kbmMzqtxBybAmw+Yv9P1Ic6o
+	 Kyg5yy0/tw4gtuD0w3kiHfzcX9o/7tUB6Q1kSCkbDmCKhvKVqxardh7/d0RmVkBynF
+	 Bs5rasMhNoVZyrpt+c51fnDQa2tJ5e1RFGCWj8/dZzpfUWOM64Iupd9cONQDiFR3wY
+	 EIC7EiLcaNIeMROjGIwXQVx83XT+4ateFyzl1muBmjtlB/wg33QavO8qKC/2RDnMO5
+	 TUqHofnzaxewYeIJXndB1j2mj6A5gfOWIK6q3v2FybCYW7VaU+qJZHhffm1vKcml8D
+	 lYtWRWyMGstGw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C95795123B;
+	Tue,  8 Dec 2026 09:05:17 +0000 (UTC)
+From: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
+Date: Tue, 08 Dec 2026 17:06:03 +0800
+Subject: [PATCH v2 3/3] kunit: add tests for the test attribute API
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -99,134 +82,596 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|PH7PR12MB5655:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6f27b01e-7937-42e0-9b6e-08df5508becf
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|56012099006|10067099003|261022105027099003|261009223027099003|261028144727099003|261026121527099003|261026140227099003|22082099003|18002099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	68iuPxy0MPNQE9RTDS7MuvbBqQ7gozeV2PGJjb1T6x6kYzz+IAJGIKrbwDqgHoAX+wr8Qk2Gau54fkRbhtj0qHYaTdCYvavwlBWUK357iNhR50UdwCFbBU4ZQPmGXvCDpkDKzq3ZRDEYBDVJFRUbwfBj90aOjes6Kx+pU7JCoGA1mBZGHXMXMd8BhTMN+jorKgClAj5tggzX56M9YAxYTza/aSl3ry0BkDA9dHGYl5ihwJ8bxwaxnPQ9C8xoo5Ju/d1MeLGhbivWC8R8GRsa4fR7eJMNvC1A9Sm2t5sPAmk4DSJ0h/1jjisf1CyHMpMgDwhmhCX/mqPszgX+UWbOn8GXeAaMSlmvDX06Loct2E76RMWLv4tOC4DifgBYMel2UUEVeOdMTShEIb8ShFBLW7bN0ncvddOrMSRybGnkCVZ1MFV19W3knDHQR4EUvJYhCY4J4R1mTN9SGz2QYAu9fEWqt8L0ZdLxIRiluBV5r9kvcLUF3ov/yP+3nQJvjxsEhA30DkXF4rfEQttZeAgynAA2TBvRzZXxYxsd8M0w2Q4mpbeBJoTxw9UrUtiNNJ+y+7eYC0YvjOY7i08Xc4hqNdTQkeC4Qfbi6ooDtcE5TWctrFnZu55PTUpw9G8RFzVxInHETT8a2XwZdodXSsftZRFhfzvpjMIPJP7FArZyCOo=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(56012099006)(10067099003)(261022105027099003)(261009223027099003)(261028144727099003)(261026121527099003)(261026140227099003)(22082099003)(18002099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UGtRNTlmZ3lHTCtwdGVES2doNXJxc2NXNlIrR28zb0RhazVWWmw3VnZKUHpo?=
- =?utf-8?B?bXk5elEyd3NCdE5FSW5TTlBSTm83K3hZYjBZdzJXaEtmS290WlJ3RUhDTTdl?=
- =?utf-8?B?YzRud2Z5VGZ5OWRIdXpuN1JBV0RQc3I0TzFxZjdQak8wOG5TSkszWEVCMnRj?=
- =?utf-8?B?MWw4QmJRNFlYZnhhOWZsWUtuUktqZGlLNlVITDJlK0hzVGdZcTJtNitCYVhr?=
- =?utf-8?B?QkNGcE1Sa202aVpEMlZ3YVY3SmdIcWl6UExudmdneW00S0VyeFpPbmlMVm12?=
- =?utf-8?B?d1U1cVJjRFlFdTFGcW95a2tvMXV1TENGK3V2Qld0NXcyTCtwNnFGNWNuVUtW?=
- =?utf-8?B?eTA2MnRnckJDYS9HQkU2UnVnTkg2ejhmRmtOb3gzRGlEUStDL0duWk1Pd2t3?=
- =?utf-8?B?Z2hDTnFWbk9PYlg2SWQ2alB5R0dZbFJGRDRmSExUY2padEJlMUlyRkh0Ykw3?=
- =?utf-8?B?OVFVWEFGZDA3WlZrbGI3b21jU0hORG92dDB3Zk1wbWw1Z1JTVjdoSmdFa0R6?=
- =?utf-8?B?Y3NoeVluemoya2l6U2VqVlA3Nmhya0kwRStEV3ErN3JhYkdFMGxaSlN1Vk5N?=
- =?utf-8?B?blFUUmszeWF0ZGpTTC9wU3UvQmU0MGhkNUg3RXEyaGh2UmlPVXNoaUQzSEVK?=
- =?utf-8?B?ZW5GYUx0N2dYV1lNaU41L3g5VXpXWFFTWUtaV0x1eU1VOWFtekh2UURSZnhZ?=
- =?utf-8?B?S3djak1RMTJ4aDJsRkxpbG5yenMvVUd5T1cwM1hnMjZCdjlEZlh5b0tiNll1?=
- =?utf-8?B?TnRFZzQ2K2MrNU50ZnUyc0NKQ2k0MVB1U250RzgyN1JvRmQxeHJFREY3ZGh2?=
- =?utf-8?B?a29TMGNpTDR1THFVRCsxV1h4bEphRFFWMDY4MVJFZnM1RUVwTzBvRnptM0Qr?=
- =?utf-8?B?N2xhRm1hc1gyQkNJTkZoUXUxcGEyMGZTSVVhay9WdWlDOHZJRVVCdDd4WHBV?=
- =?utf-8?B?VDdaNk0yTXhFVjJqMnowei9FTWQrWXM5bkhIQURiVitOVWw2V0NVek93eExr?=
- =?utf-8?B?dGZmQ3dJRjJiTVFSd1NNMXFLemN0Uld0UEY3UDlqSFV5TlZ4eWdDdmhLc2lP?=
- =?utf-8?B?SXJTUGUrTEMyam1qY0ZjRjBaTS90MW9PRC9Vd2pES2xoc2ZIOGdORFJYUW5D?=
- =?utf-8?B?ZEEwT1hsZnUxaXFSWGNzUVBsTVlTYXZ3aTArTy9WVjRDbVpSeERMbFBhSWU2?=
- =?utf-8?B?SGFZS1Z5ZlFZOU1jenBXdlE3cHZmWXM3ZGtQbVAyZzNGSUo1bUZZUGVFcEJX?=
- =?utf-8?B?ZjZGWFdXTE54ZHhHTGlOMGJMb0duL0VnVjNES01rVFBnd2lUTm9wb2YxSlNE?=
- =?utf-8?B?NHJhQ05WWm9MV0owN1V2aHFjbnpGWXliN005cHV4QWJZcnNac1VBaVpKZGFk?=
- =?utf-8?B?VFBkcWcyclgvRkZUd2RReUFBNlN2bzBBZjZuNHYzN2kwcjhkS3hUcjJNa0hQ?=
- =?utf-8?B?Tmh1UTBNdzhJZlcxaW82L3lNTjByc2pZUWprT3YvMGZWclhTTzkzTlJWVVhZ?=
- =?utf-8?B?bjZYUEk5NTUxcU8rT05EQ0F2TEhySUtwQXZ6dDE3YjlvbHMvdlZFYW1obTZp?=
- =?utf-8?B?VUlaVytocnpIa0YySjdxNitzSXNUcitIVGMvK2E5OFMzdklWSURTUzExTzdK?=
- =?utf-8?B?cTRQU2FnZTBVMUFqclJQYW54Q2NSdmp3M0hkS2wxdjJTMmlBNHQ3TnJoOFRh?=
- =?utf-8?B?ZmgzckFwNVNraEw2cnhFNEZXVFBONWZuUzNxc2pOK0dackJjYURkTUJ5Y0ta?=
- =?utf-8?B?ZnV1dzJZa28rK1ByQmEvaTRzZUpxSE1DQXlySktKRFhJT0ovdkVEOVBJV0tC?=
- =?utf-8?B?S09xLzBmeGpFdlVaWU9ESFBRc2FVSWxjT3pFU3pnM2NrNzJSWDkvT1lUVWoz?=
- =?utf-8?B?Qlh2U3JiZGYrY1IxMmpsOVd2Tzk0VTNsdkxUSTFjd3c4YXB6ZStOZmRpamhr?=
- =?utf-8?B?MTE1TGE5VEp2UisxSk1vWTBjSjhBMWRDLzMzWDNKV1dOYkx5bGdFNmUrRGQ3?=
- =?utf-8?B?L3c4Ym84Tjk0dUdqZi9UaWdCb0pIOC9mRTdmbmpab0lNZ0FIV010djh4K3dT?=
- =?utf-8?B?ZWJSK0hjT1RlU0ltTkpuSG1ZKzFqOGp4RUFpcUpMUlROYzNEb3VjUXBrZjlv?=
- =?utf-8?B?cnZXWkxBSXVCQklLWndTWVFtQnp5TGk3Q1BJSVN6MktPVGsvL2VVcVpNWEhI?=
- =?utf-8?B?b25Na0diOVp3Y2h0TWoweGl4RGFhUzZ2UE4wajMxdnVtbkZFdVpCa2pVWE1J?=
- =?utf-8?B?S05oVWYzakx4TFVyWFZ6Mjg1WW9Cc1FTLytlbjdabTZQdURqd1F5Z3hlTTc0?=
- =?utf-8?Q?faVrYpEZF7dg3Q7d+y?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6f27b01e-7937-42e0-9b6e-08df5508becf
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 08:53:36.0417
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 95/ysmMmtxcGYOlur3hBhXMEGkpA2Kt0lt2Ryz6kRda0iMoQ5FFZmdf7Pbxgdj/3fNuzkeHJooBEhdFhZg9ppg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB5655
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-kunit-attr-v2-v2-3-f40884465e4c@qq.com>
+References: <20261208-kunit-attr-v2-v2-0-f40884465e4c@qq.com>
+In-Reply-To: <20261208-kunit-attr-v2-v2-0-f40884465e4c@qq.com>
+To: David Gow <david@davidgow.net>, 
+ Brendan Higgins <brendan.higgins@linux.dev>
+Cc: linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>, 
+ kunit-dev@googlegroups.com, Aveline Noir <jm5905938@gmail.com>, 
+ Rae Moar <raemoar63@gmail.com>, linux-kernel@vger.kernel.org, 
+ Miao Tianzhong <3514767322@qq.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796720760; l=17419;
+ i=3514767322@qq.com; s=default; h=from:subject:message-id;
+ bh=utgSkGCpKa5A0zPyg9TZkEB6erUt4kRq+cOeS++r1Dk=;
+ b=836JUVzCSmizwYUDOaLj8k1ylhFE8s/7R6o/7EIqGc1eRiHybtXnuMgz1xdF/0VQBzuAN1zSz
+ TO8IQqqtM/2BdMDxya8+og9lXFdlSHBi85I/e65S0DqWDkOgcqiR91i
+X-Developer-Key: i=3514767322@qq.com; a=ed25519;
+ pk=VaXiL+9MRiErF9XrJB+1t1IDrfFIVne11twJP7ImNgY=
+X-Endpoint-Received: by B4 Relay for 3514767322@qq.com/default with
+ auth_id=1791
+X-Original-From: Miao Tianzhong <3514767322@qq.com>
+Reply-To: 3514767322@qq.com
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03, 2026 at 07:01:41PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 1 · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [High] The new walk over every path of a multipath route in
->   __ip6_rt_update_pmtu() (net/ipv6/route.c) still sits behind the…
-> - [Medium] rt6_nh_update_pmtu() adds a check-then-write on exception
->   routes that holds no lock.
+From: Miao Tianzhong <3514767322@qq.com>
 
-It's up to the author to reply to AI review (just like any other
-review).
+Add parameterized unit tests for lib/kunit/attributes.c.  They cover
+filter parsing, including the error paths and the trailing comma case,
+and the speed, module and is_init attributes, including the fallback
+from the test case to the suite to the default value.
 
-> 
-> --
-> 
-> ipv6: Cache pmtu for all paths of a multipath route
-> 
-> When a Packet Too Big is received, __ip6_rt_update_pmtu() now walks
-> every path of a multipath route. This covers both legacy siblings and
-> nexthop objects. On each path it updates an existing exception in place,
-> or creates one if the reported MTU is lower than that path's MTU,
-> following what IPv4 does since commit 7d3f3b4367f3.
-> 
-> Link: https://lore.kernel.org/netdev/ad29493c-9e48-4a94-b327-e47af3a9d137@kernel.org/
-> 
-> > diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> > index df843178e5ecc..cd3672287afed 100644
-> > --- a/net/ipv6/route.c
-> > +++ b/net/ipv6/route.c
-> > @@ -2917,12 +2917,63 @@ static bool rt6_cache_allowed_for_pmtu(const struct rt6_info *rt)
-> 
-> [ ... ]
-> 
-> > +static int rt6_nh_update_pmtu(struct fib6_nh *nh, void *_arg)
-> > +{
-> > +	struct rt6_pmtu_arg *arg = _arg;
-> > +	struct fib6_result *res = &arg->res;
-> > +	struct rt6_info *rt;
-> > +
-> > +	res->nh = nh;
-> > +	rt = rt6_find_cached_rt(res, arg->daddr, arg->saddr);
-> > +	if (rt) {
-> > +		/* Keep any gateway learned from a redirect. */
-> > +		if (arg->mtu < dst6_mtu(&rt->dst)) {
-> > +			rt6_do_update_pmtu(rt, arg->mtu);
-> 
-> [Severity: Medium]
-> Can this in-place update race with a device MTU decrease?
+The tests also cover the two bugs fixed by the previous patches: a
+trailing comma in the filter list, and filtering on the module attribute
+when a test case has no module name.  The new regression test in
+executor_test.c checks that a malformed filter list is rejected instead
+of passing a NULL cursor to kunit_next_attr_filter().
 
-Yes. It's unlikely, pre-existing and consistent with IPv4.
+The executor tests in executor_test.c already cover the integration path
+through kunit_filter_suites(); these tests add the missing unit level
+coverage.
 
-[...]
+Signed-off-by: Miao Tianzhong <3514767322@qq.com>
+---
+ lib/kunit/Makefile          |   1 +
+ lib/kunit/attributes_test.c | 449 ++++++++++++++++++++++++++++++++++++++++++++
+ lib/kunit/executor_test.c   |  55 ++++++
+ 3 files changed, 505 insertions(+)
 
-> [Severity: High]
-> Does this early return still block the per-path walk in the case the
-> commit message describes?
+diff --git a/lib/kunit/Makefile b/lib/kunit/Makefile
+index 204e02b10eba..90fb2305772a 100644
+--- a/lib/kunit/Makefile
++++ b/lib/kunit/Makefile
+@@ -29,6 +29,7 @@ obj-$(CONFIG_KUNIT_TEST) +=		backtrace-suppression-test.o
+ ifeq ($(CONFIG_KUNIT_TEST),y)
+ obj-$(CONFIG_KUNIT_TEST) +=		string-stream-test.o
+ obj-$(CONFIG_KUNIT_TEST) +=		assert_test.o
++obj-$(CONFIG_KUNIT_TEST) +=		attributes_test.o
+ endif
+ 
+ obj-$(CONFIG_KUNIT_EXAMPLE_TEST) +=	kunit-example-test.o
+diff --git a/lib/kunit/attributes_test.c b/lib/kunit/attributes_test.c
+new file mode 100644
+index 000000000000..5fbb5c2cb1b3
+--- /dev/null
++++ b/lib/kunit/attributes_test.c
+@@ -0,0 +1,449 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * KUnit tests for the test attribute API.
++ */
++
++#include <kunit/test.h>
++#include <kunit/attributes.h>
++#include <linux/bitops.h>
++#include <linux/string.h>
++
++#define ATTR_BUF_SIZE 64
++
++static void dummy_test(struct kunit *test)
++{
++}
++
++/* Attribute filtering never runs the test cases, only their attributes. */
++static struct kunit_case plain_cases[] = {
++	{ .name = "plain", .run_case = dummy_test },
++	{}
++};
++
++static int parse_filter(char *input, struct kunit_attr_filter *filter)
++{
++	char *cursor = input;
++	int err = 0;
++
++	*filter = kunit_next_attr_filter(&cursor, &err);
++	return err;
++}
++
++static void free_filtered_suite(struct kunit_suite *suite)
++{
++	if (!suite || IS_ERR(suite))
++		return;
++
++	kfree(suite->test_cases);
++	kfree(suite);
++}
++
++struct count_case {
++	const char *input;
++	int expected;
++};
++
++static const struct count_case count_cases[] = {
++	{ "speed=slow", 1 },
++	{ "speed>slow,module=foo", 2 },
++	{ "speed>slow, module=foo,is_init=true", 3 },
++	{ "", 0 },
++	{ "speed=slow,", 1 },
++	{ "speed=slow,module=foo,", 2 },
++	{ ",", 0 },
++	{ "speed=slow,\t", 1 },
++	{ "speed=slow,\t,", 1 },
++};
++
++static void count_desc(const struct count_case *param, char *desc)
++{
++	snprintf(desc, KUNIT_PARAM_DESC_SIZE, "%s -> %d", param->input, param->expected);
++}
++
++KUNIT_ARRAY_PARAM(count, count_cases, count_desc);
++
++static void filter_count_test(struct kunit *test)
++{
++	const struct count_case *param = test->param_value;
++	char buf[ATTR_BUF_SIZE];
++
++	KUNIT_ASSERT_NOT_NULL(test, param);
++	strscpy(buf, param->input, sizeof(buf));
++	KUNIT_EXPECT_EQ(test, kunit_get_filter_count(buf), param->expected);
++}
++
++struct parse_case {
++	const char *input;
++	const char *name;
++	const char *value;
++};
++
++static const struct parse_case parse_cases[] = {
++	{ "speed>slow", "speed", ">slow" },
++	{ "module!=dummy", "module", "!=dummy" },
++	{ "is_init=true", "is_init", "=true" },
++	{ "speed=slow, module=foo", "speed", "=slow" },
++};
++
++static void parse_desc(const struct parse_case *param, char *desc)
++{
++	snprintf(desc, KUNIT_PARAM_DESC_SIZE, "%s", param->input);
++}
++
++KUNIT_ARRAY_PARAM(parse, parse_cases, parse_desc);
++
++static void parse_filter_test(struct kunit *test)
++{
++	const struct parse_case *param = test->param_value;
++	struct kunit_attr_filter filter;
++	char buf[ATTR_BUF_SIZE];
++
++	KUNIT_ASSERT_NOT_NULL(test, param);
++	strscpy(buf, param->input, sizeof(buf));
++
++	KUNIT_ASSERT_EQ(test, parse_filter(buf, &filter), 0);
++	KUNIT_EXPECT_STREQ(test, kunit_attr_filter_name(filter), param->name);
++	KUNIT_EXPECT_STREQ(test, filter.input, param->value);
++}
++
++struct iterate_case {
++	const char *input;
++	int count;
++	const char *names[3];
++};
++
++static const struct iterate_case iterate_cases[] = {
++	{ "speed=slow,module=foo", 2, { "speed", "module" } },
++	{ "speed=slow,", 1, { "speed" } },
++	{ "speed=slow, module=foo,is_init=true", 3, { "speed", "module", "is_init" } },
++};
++
++static void iterate_desc(const struct iterate_case *param, char *desc)
++{
++	snprintf(desc, KUNIT_PARAM_DESC_SIZE, "%s", param->input);
++}
++
++KUNIT_ARRAY_PARAM(iterate, iterate_cases, iterate_desc);
++
++static void parse_multiple_test(struct kunit *test)
++{
++	const struct iterate_case *param = test->param_value;
++	struct kunit_attr_filter filter;
++	char buf[ATTR_BUF_SIZE];
++	char *cursor = buf;
++	int i;
++	int err = 0;
++
++	KUNIT_ASSERT_NOT_NULL(test, param);
++	strscpy(buf, param->input, sizeof(buf));
++
++	for (i = 0; i < param->count; i++) {
++		filter = kunit_next_attr_filter(&cursor, &err);
++		KUNIT_ASSERT_EQ_MSG(test, err, 0, "filter %d of %s", i, param->input);
++		KUNIT_ASSERT_NOT_NULL(test, filter.attr);
++		KUNIT_EXPECT_STREQ(test, kunit_attr_filter_name(filter), param->names[i]);
++	}
++
++	KUNIT_EXPECT_NULL(test, cursor);
++}
++
++struct error_case {
++	const char *input;
++};
++
++static const struct error_case parse_error_cases[] = {
++	{ "speed" },
++	{ "=slow" },
++	{ "foobar=1" },
++	{ "," },
++};
++
++static void error_desc(const struct error_case *param, char *desc)
++{
++	snprintf(desc, KUNIT_PARAM_DESC_SIZE, "%s", param->input);
++}
++
++KUNIT_ARRAY_PARAM(parse_error, parse_error_cases, error_desc);
++
++static void parse_error_test(struct kunit *test)
++{
++	const struct error_case *param = test->param_value;
++	struct kunit_attr_filter filter;
++	char buf[ATTR_BUF_SIZE];
++
++	KUNIT_ASSERT_NOT_NULL(test, param);
++	strscpy(buf, param->input, sizeof(buf));
++
++	KUNIT_EXPECT_EQ(test, parse_filter(buf, &filter), -EINVAL);
++	KUNIT_EXPECT_NULL(test, filter.attr);
++}
++
++struct speed_case {
++	const char *filter;
++	enum kunit_speed case_speed[2];
++	enum kunit_speed suite_speed;
++	int expected;
++};
++
++static const struct speed_case speed_cases[] = {
++	{ "speed=slow", { KUNIT_SPEED_SLOW, KUNIT_SPEED_NORMAL }, KUNIT_SPEED_UNSET, 0x1 },
++	{ "speed>slow", { KUNIT_SPEED_SLOW, KUNIT_SPEED_NORMAL }, KUNIT_SPEED_UNSET, 0x2 },
++	{ "speed<=slow", { KUNIT_SPEED_SLOW, KUNIT_SPEED_NORMAL }, KUNIT_SPEED_UNSET, 0x1 },
++	/* Fallback to the attribute default value. */
++	{ "speed=normal", { KUNIT_SPEED_UNSET, KUNIT_SPEED_UNSET }, KUNIT_SPEED_UNSET, 0x3 },
++	/* Fallback to the suite value. */
++	{ "speed=slow", { KUNIT_SPEED_UNSET, KUNIT_SPEED_UNSET }, KUNIT_SPEED_SLOW, 0x3 },
++	/* The test case value overrides the suite value. */
++	{ "speed=normal", { KUNIT_SPEED_SLOW, KUNIT_SPEED_NORMAL }, KUNIT_SPEED_SLOW, 0x2 },
++	{ "speed=very_slow", { KUNIT_SPEED_SLOW, KUNIT_SPEED_NORMAL }, KUNIT_SPEED_UNSET, 0x0 },
++};
++
++static void speed_desc(const struct speed_case *param, char *desc)
++{
++	snprintf(desc, KUNIT_PARAM_DESC_SIZE, "%s (case %d/%d, suite %d)",
++		 param->filter, param->case_speed[0], param->case_speed[1],
++		 param->suite_speed);
++}
++
++KUNIT_ARRAY_PARAM(speed, speed_cases, speed_desc);
++
++static void filter_speed_test(struct kunit *test)
++{
++	const struct speed_case *param = test->param_value;
++	struct kunit_case cases[] = {
++		{ .name = "case0", .run_case = dummy_test, .attr.speed = param->case_speed[0] },
++		{ .name = "case1", .run_case = dummy_test, .attr.speed = param->case_speed[1] },
++		{}
++	};
++	struct kunit_suite suite = {
++		.name = "fake",
++		.test_cases = cases,
++		.attr.speed = param->suite_speed,
++	};
++	struct kunit_attr_filter filter;
++	struct kunit_suite *result;
++	char buf[ATTR_BUF_SIZE];
++	int i;
++	int kept = 0;
++	int err = 0;
++
++	KUNIT_ASSERT_NOT_NULL(test, param);
++	strscpy(buf, param->filter, sizeof(buf));
++	KUNIT_ASSERT_EQ(test, parse_filter(buf, &filter), 0);
++
++	result = kunit_filter_attr_tests(&suite, filter, NULL, &err);
++	KUNIT_ASSERT_EQ(test, err, 0);
++
++	if (!param->expected) {
++		KUNIT_EXPECT_NULL(test, result);
++		return;
++	}
++
++	KUNIT_ASSERT_NOT_NULL(test, result);
++	KUNIT_EXPECT_EQ(test, kunit_suite_num_test_cases(result),
++			(size_t)hweight32(param->expected));
++
++	for (i = 0; i < 2; i++) {
++		if (!(param->expected & (1 << i)))
++			continue;
++		KUNIT_EXPECT_STREQ(test, result->test_cases[kept++].name, cases[i].name);
++	}
++
++	free_filtered_suite(result);
++}
++
++struct module_case {
++	const char *filter;
++	const char *case_module[2];
++	int expected;
++	const char *desc;
++};
++
++static const struct module_case module_cases[] = {
++	{ "module=foo", { "foo", "foo" }, 2, "both cases match" },
++	{ "module=bar", { "foo", "foo" }, 0, "no case matches" },
++	{ "module=foo", { "foo", "bar" }, 1, "one case matches" },
++	{ "module=foo", { "foo", NULL }, 2, "suite value fallback" },
++	{ "module=foo", { NULL, NULL }, 0, "default value fallback" },
++};
++
++static void module_desc(const struct module_case *param, char *desc)
++{
++	snprintf(desc, KUNIT_PARAM_DESC_SIZE, "%s", param->desc);
++}
++
++KUNIT_ARRAY_PARAM(module, module_cases, module_desc);
++
++static void filter_module_test(struct kunit *test)
++{
++	const struct module_case *param = test->param_value;
++	struct kunit_case cases[] = {
++		{ .name = "case0", .run_case = dummy_test,
++		  .module_name = (char *)param->case_module[0] },
++		{ .name = "case1", .run_case = dummy_test,
++		  .module_name = (char *)param->case_module[1] },
++		{}
++	};
++	struct kunit_suite suite = { .name = "fake", .test_cases = cases };
++	struct kunit_attr_filter filter;
++	struct kunit_suite *result;
++	char buf[ATTR_BUF_SIZE];
++	int err = 0;
++
++	KUNIT_ASSERT_NOT_NULL(test, param);
++	strscpy(buf, param->filter, sizeof(buf));
++	KUNIT_ASSERT_EQ(test, parse_filter(buf, &filter), 0);
++
++	result = kunit_filter_attr_tests(&suite, filter, NULL, &err);
++	KUNIT_ASSERT_EQ(test, err, 0);
++
++	if (!param->expected) {
++		KUNIT_EXPECT_NULL(test, result);
++		return;
++	}
++
++	KUNIT_ASSERT_NOT_NULL(test, result);
++	KUNIT_EXPECT_EQ(test, kunit_suite_num_test_cases(result),
++			(size_t)param->expected);
++
++	free_filtered_suite(result);
++}
++
++struct is_init_case {
++	const char *filter;
++	bool is_init;
++	int expected;
++};
++
++static const struct is_init_case is_init_cases[] = {
++	{ "is_init=true", true, 1 },
++	{ "is_init=true", false, 0 },
++	{ "is_init=false", false, 1 },
++};
++
++static void is_init_desc(const struct is_init_case *param, char *desc)
++{
++	snprintf(desc, KUNIT_PARAM_DESC_SIZE, "%s (is_init=%s)",
++		 param->filter, param->is_init ? "true" : "false");
++}
++
++KUNIT_ARRAY_PARAM(is_init, is_init_cases, is_init_desc);
++
++static void filter_is_init_test(struct kunit *test)
++{
++	const struct is_init_case *param = test->param_value;
++	struct kunit_suite suite = {
++		.name = "fake",
++		.test_cases = plain_cases,
++		.is_init = param->is_init,
++	};
++	struct kunit_attr_filter filter;
++	struct kunit_suite *result;
++	char buf[ATTR_BUF_SIZE];
++	int err = 0;
++
++	KUNIT_ASSERT_NOT_NULL(test, param);
++	strscpy(buf, param->filter, sizeof(buf));
++	KUNIT_ASSERT_EQ(test, parse_filter(buf, &filter), 0);
++
++	result = kunit_filter_attr_tests(&suite, filter, NULL, &err);
++	KUNIT_ASSERT_EQ(test, err, 0);
++
++	if (!param->expected) {
++		KUNIT_EXPECT_NULL(test, result);
++		return;
++	}
++
++	KUNIT_ASSERT_NOT_NULL(test, result);
++	KUNIT_EXPECT_EQ(test, kunit_suite_num_test_cases(result), (size_t)1);
++
++	free_filtered_suite(result);
++}
++
++struct invalid_case {
++	const char *filter;
++};
++
++static const struct invalid_case invalid_cases[] = {
++	{ "speed=foobar" },
++	{ "module<foo" },
++	{ "is_init!true" },
++};
++
++static void invalid_desc(const struct invalid_case *param, char *desc)
++{
++	snprintf(desc, KUNIT_PARAM_DESC_SIZE, "%s", param->filter);
++}
++
++KUNIT_ARRAY_PARAM(invalid, invalid_cases, invalid_desc);
++
++static void filter_invalid_test(struct kunit *test)
++{
++	const struct invalid_case *param = test->param_value;
++	struct kunit_suite suite = { .name = "fake", .test_cases = plain_cases };
++	struct kunit_attr_filter filter;
++	struct kunit_suite *result;
++	char buf[ATTR_BUF_SIZE];
++	int err = 0;
++
++	KUNIT_ASSERT_NOT_NULL(test, param);
++	strscpy(buf, param->filter, sizeof(buf));
++	KUNIT_ASSERT_EQ(test, parse_filter(buf, &filter), 0);
++
++	result = kunit_filter_attr_tests(&suite, filter, NULL, &err);
++	KUNIT_EXPECT_EQ(test, err, -EINVAL);
++	KUNIT_EXPECT_NULL(test, result);
++}
++
++static void filter_action_skip_test(struct kunit *test)
++{
++	struct kunit_case cases[] = {
++		{ .name = "slow", .run_case = dummy_test, .attr.speed = KUNIT_SPEED_SLOW },
++		{ .name = "normal", .run_case = dummy_test, .attr.speed = KUNIT_SPEED_NORMAL },
++		{}
++	};
++	struct kunit_suite suite = { .name = "fake", .test_cases = cases };
++	struct kunit_attr_filter filter;
++	struct kunit_suite *result;
++	char buf[ATTR_BUF_SIZE];
++	int err = 0;
++
++	strscpy(buf, "speed=slow", sizeof(buf));
++	KUNIT_ASSERT_EQ(test, parse_filter(buf, &filter), 0);
++
++	result = kunit_filter_attr_tests(&suite, filter, "skip", &err);
++	KUNIT_ASSERT_EQ(test, err, 0);
++	KUNIT_ASSERT_NOT_NULL(test, result);
++
++	KUNIT_EXPECT_EQ(test, kunit_suite_num_test_cases(result), (size_t)2);
++	KUNIT_EXPECT_STREQ(test, result->test_cases[0].name, "slow");
++	KUNIT_EXPECT_EQ(test, result->test_cases[0].status, KUNIT_SUCCESS);
++	KUNIT_EXPECT_STREQ(test, result->test_cases[1].name, "normal");
++	KUNIT_EXPECT_EQ(test, result->test_cases[1].status, KUNIT_SKIPPED);
++	KUNIT_EXPECT_EQ(test, cases[1].status, KUNIT_SKIPPED);
++
++	free_filtered_suite(result);
++}
++
++static struct kunit_case attr_test_cases[] = {
++	KUNIT_CASE_PARAM(filter_count_test, count_gen_params),
++	KUNIT_CASE_PARAM(parse_filter_test, parse_gen_params),
++	KUNIT_CASE_PARAM(parse_multiple_test, iterate_gen_params),
++	KUNIT_CASE_PARAM(parse_error_test, parse_error_gen_params),
++	KUNIT_CASE_PARAM(filter_speed_test, speed_gen_params),
++	KUNIT_CASE_PARAM(filter_module_test, module_gen_params),
++	KUNIT_CASE_PARAM(filter_is_init_test, is_init_gen_params),
++	KUNIT_CASE_PARAM(filter_invalid_test, invalid_gen_params),
++	KUNIT_CASE(filter_action_skip_test),
++	{}
++};
++
++static struct kunit_suite attr_test_suite = {
++	.name = "kunit-attributes",
++	.test_cases = attr_test_cases,
++};
++
++kunit_test_suite(attr_test_suite);
++
++MODULE_DESCRIPTION("KUnit tests for the test attribute API");
++MODULE_LICENSE("GPL");
+diff --git a/lib/kunit/executor_test.c b/lib/kunit/executor_test.c
+index 4cb119ad8f64..742cf9edabac 100644
+--- a/lib/kunit/executor_test.c
++++ b/lib/kunit/executor_test.c
+@@ -235,6 +235,58 @@ static void filter_attr_skip_test(struct kunit *test)
+ 	KUNIT_EXPECT_FALSE(test, got.start[0]->test_cases[1].status);
+ }
+ 
++static void filter_attr_invalid_list_test(struct kunit *test)
++{
++	struct kunit_suite *subsuite[2] = {NULL};
++	struct kunit_suite_set suite_set = {
++		.start = subsuite, .end = &subsuite[1],
++	};
++	struct kunit_suite_set got;
++	char filter[] = "speed,=";
++	int err = 0;
++
++	subsuite[0] = alloc_fake_suite(test, "suite", dummy_attr_test_cases);
++
++	got = kunit_filter_suites(&suite_set, NULL, filter, NULL, &err);
++	KUNIT_EXPECT_EQ(test, err, -EINVAL);
++	KUNIT_EXPECT_PTR_EQ(test, got.start, got.end);
++}
++
++static void filter_attr_extra_separator_test(struct kunit *test)
++{
++	struct kunit_suite *subsuite[2] = {NULL};
++	struct kunit_suite_set suite_set = {
++		.start = subsuite, .end = &subsuite[1],
++	};
++	struct kunit_suite_set got;
++	char filter[] = "speed=slow,,";
++	int err = 0;
++
++	subsuite[0] = alloc_fake_suite(test, "suite", dummy_attr_test_cases);
++
++	got = kunit_filter_suites(&suite_set, NULL, filter, NULL, &err);
++	KUNIT_EXPECT_EQ(test, err, -EINVAL);
++	KUNIT_EXPECT_PTR_EQ(test, got.start, got.end);
++}
++
++static void filter_attr_trailing_tab_test(struct kunit *test)
++{
++	struct kunit_suite *subsuite[2] = {NULL};
++	struct kunit_suite_set suite_set = {
++		.start = subsuite, .end = &subsuite[1],
++	};
++	struct kunit_suite_set got;
++	char filter[] = "speed=slow,\t";
++	int err = 0;
++
++	subsuite[0] = alloc_fake_suite(test, "suite", dummy_attr_test_cases);
++
++	got = kunit_filter_suites(&suite_set, NULL, filter, NULL, &err);
++	KUNIT_EXPECT_EQ(test, err, 0);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, got.start);
++	free_suite_set_at_end(test, &got);
++}
++
+ static struct kunit_case executor_test_cases[] = {
+ 	KUNIT_CASE(parse_filter_test),
+ 	KUNIT_CASE(filter_suites_test),
+@@ -244,6 +296,9 @@ static struct kunit_case executor_test_cases[] = {
+ 	KUNIT_CASE(filter_attr_test),
+ 	KUNIT_CASE(filter_attr_empty_test),
+ 	KUNIT_CASE(filter_attr_skip_test),
++	KUNIT_CASE(filter_attr_invalid_list_test),
++	KUNIT_CASE(filter_attr_extra_separator_test),
++	KUNIT_CASE(filter_attr_trailing_tab_test),
+ 	{}
+ };
+ 
 
-Yes. Addressed in my feedback. It should be stated explicitly in the
-commit message.
+-- 
+2.56.1
+
+
