@@ -1,54 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.229
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.3.242.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796709122;
-	b=GrdKlqWOv+mk8k/rPxD6gesrnhm4zQ0B0j19lXVDEraNwjrQ8DmBcQ+7TfirPu+bGJx2
-	 eNpAz2WhRkxwhDvZKEWgcEZ/rVyLN3p/rhl+1q+CM8XZ2VBwZNwDdFU/w5YbKJf/JiRqy
-	 FDRVTCdBkcxrlqNbZSEvbLMWFs61pwThi4IfZzrho3PArXzAVb7B68Cm/w70S8RjcHKZd
-	 r9XNvaNE4ti6AQpAKXpW69LSwFyNnuVGVboBZG5OrkmBET9qbQC3VTFZrLCO3Sw4sUDQ8
-	 euJD4kGdJtLsX4cHiJP4FgAM8tS00gpJt/P4r/GnQlV9mYs/18/vs0+nAPkrPK6Qbtw==
+	t=1796709846;
+	b=BlX4w7xX7Yn2HsbeD6BgIyVLPZqZUx50sM23yOAXF1UW8mUKeyrEGaDyAXiZFqOEGIKT
+	 /8G7o8r6QOWOH6biwLFvvBfD7ob7AI+6FA2XEPehP9ovB6AaVnWq71WdM4DonwcyS1kRi
+	 XhH22gsDXNAaADx1+/ciuZC58a7Hy9OeMJE8lxQYtimtqh09ggf4cuYQCw6EZL7NRHncG
+	 /BILxFH0JbaeL2Cw17w78XhkQ8kz14XhCHtTbLvcw4Kp+9/pTTHbj8s5lkdHEaBML7P7d
+	 2nuBJoR7XErzgOLMds6YKpoaK4pdttXO7XxNQobR1dOj9fhkgMGsWyaMEjgOgzvrGxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796709122;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Nlf8jpjPzK1THB+zLupdvrWqmlARBi6m831q7SabIV0=;
-	b=05r+T+EJ9TYR90z4u5Ol03RbNU5A7BJAsLJXV3Y4pyAeNiuy3+OGKDTjnqGLA0eq0E0L
-	 n/kMj1yCaPqsuSrss5/S0j5TokTAZNDCIfYS4Ga3N4iu1HMGxaWlHqmHlR/X47sCvYGfp
-	 kkiH4XfkhzmmCFUdXd1hfgGV8gRB1ms8Nihf+tvk0vgs99fBH8PxkI3Ms1qAISH/Va04z
-	 XNk1FNm7eEOqU8NlM2JHobxIRAbSwFQAS7Yl5n4BbLS7BRqDfS41aWKCI3G32QnKTw1bx
-	 xKJVbW7QUBpOEno3wjuhlOgREmeMjPGakDuFyV3/fGmo0srEmJUSRsng7VTO4siXyrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796709846;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CO-INDEX;
+	bh=ibPRVgKuYY5S/HTy3W/nvi0G0S3bnj0HYdbZYanASNk=;
+	b=tW2NgwQZIUQtZ2DaU9GkOR7u0jwqditPiv0rk/ocACybSSrG20bIeN53R8ui8CZIQuOc
+	 DRskflFuBl5V0zBjTbt3WMczZkdfrBUwYMI1D5xDvXwJp8OtyMPeXl+hwWLW4vWKfyQqh
+	 yVfyZYK5/yjW3NlkKtjliszbk0LgSMB5TKYHUmcInIRt7tWta3OeCnXMk4WJGJn8T5t5G
+	 kit1PEv+7mZSewzqpCoEtP0xwmO4gCjDOH3iUt/9D6CHObbqH+8eG3DF+q5MUjH1hcBBV
+	 cYWMDZ5N1tjB/zqzT/jys/bZwIMFLovdNTpuryLF3XMaodtTFMpSQA6PVZIAaLEgbmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="LopO6r/7";
-	arc=none smtp.remote-ip=95.215.58.229
-Received: from mta1.migadu.com (out-229.mta1.migadu.com [95.215.58.229])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailfence.com;
+	spf=pass smtp.mailfrom=mailfence.com;
+	dkim=pass header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=qDlOieZ8;
+	arc=none smtp.remote-ip=212.3.242.97
+Received: from mailout-l3b-97.contactoffice.com (mailout-l3b-97.contactoffice.com [212.3.242.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E0E606A32D
-	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 05:51:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45E0E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B593606A31D;
+	Tue,  8 Dec 2026 06:04:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B593606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailfence.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailfence.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LopO6r/7
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=kYv+BSpuJ4/UuqqMzev6wC3t1gQ+Rj/MZgts5F6cY8E=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796709116; v=1; x=1797313916;
- b=LopO6r/7vcYE9IWkRuEfdhm0rbUOTqlUfg0CqbMisHxGF6xRZhGFQloHBDObg03+oH+1VdPB
- GtRV7LJwuG+hOXV0Aqliroif/bvenLKEwGdKPgeCqEkQa/FpeIvJFeU7LLBY3Ob+0UZxZAO0bF/
- wE6fSenXnjJV6nUOzv48Wz+Q=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 861fa03cb16468df;
-	Tue, 08 Dec 2026 05:51:56 +0000
-X-Mizu-Trace-ID: 861fa03cb16468df
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <33332ce9-4ad0-4bb6-b0c1-d30f5cb4fd66@linux.dev>
-Date: Tue, 8 Dec 2026 13:51:47 +0800
+	dkim=pass (2048-bit key) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=qDlOieZ8
+Received: from smtpauth2.co-bxl (smtpauth2.co-bxl [10.2.0.24])
+	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id 33E4D638;
+	Tue,  8 Dec 2026 07:04:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796709840;
+	s=20240605-akrp; d=mailfence.com; i=brianwitte@mailfence.com;
+	h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From;
+	bh=ibPRVgKuYY5S/HTy3W/nvi0G0S3bnj0HYdbZYanASNk=;
+	b=qDlOieZ8Lwsllz7/Z2JHa/NPyXEq5WRh8nNLdNYmLEjihL+KK0ysOa3gD2pEu2HD
+	51SxLKQ87cRea36YSTVPtC35ZkovPN5+2iuswVhEAhcof6ziRo4SUFTIFQJWdDs4LAb
+	bBri8k7ZM5tLZJIa+ZP4e1/IQk/nAWWdkvxOCoErqz7nPgZTdtNHSovwGnLnFjwfjm0
+	NRvrbWQ9X1pF+D3J3P7bkrF38KHdEYgtUrm3OaguVGASKxHqCwAKs4pv2ONsx9TiYDj
+	tDdGXNpW9nPp/tyusmoAr6eg/2BkeRcj6A4/Vg+7CtDsKNXCWan1qOt7U6oZxlJG24Q
+	slje7Xn4uQ==
+Received: by smtp.mailfence.com with ESMTPSA ; Tue, 8 Dec 2026 07:03:58 +0100 (CET)
+From: Brian Witte <brianwitte@mailfence.com>
+To: Kees Cook <kees@kernel.org>
+Cc: Rik van Riel <riel@surriel.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Jann Horn <jannh@google.com>,
+	Helge Deller <deller@gmx.de>,
+	Justin Stitt <justinstitt@google.com>,
+	Daniel Micay <danielmicay@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/3] exec: randomize the argument block's in-page offset
+Date: Tue, 8 Dec 2026 07:04:00 +0100 (CET)
+Message-ID: <20261208060257.644536-1-brianwitte@mailfence.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -58,61 +77,75 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 2/4] bpf: Add log support for kprobe_multi
- link_create
-To: bot+bpf-ci@kernel.org, bpf@vger.kernel.org
-Cc: ast@kernel.org, daniel@iogearbox.net, john.fastabend@gmail.com,
- andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
- martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
- jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- kpsingh@kernel.org, matt@bobrowski.net, rostedt@goodmis.org,
- mhiramat@kernel.org, mathieu.desnoyers@efficios.com, shuah@kernel.org,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, martin.lau@kernel.org, mason@kernel.org
-References: <20261207143634.40150-3-leon.hwang@linux.dev>
- <284da99424288e5dcf33a50343ad21bfbed312dc3dd535f14ca33cf3fac45527@mail.kernel.org>
-Content-Language: en-US
-From: Leon Hwang <leon.hwang@linux.dev>
-In-Reply-To: <284da99424288e5dcf33a50343ad21bfbed312dc3dd535f14ca33cf3fac45527@mail.kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CO-INDEX: AxRWCo1vQvaW6peSwW/Kx5cepYuOjJQefLi6pQP4vkI=
 
-On 7/12/26 23:13, bot+bpf-ci@kernel.org wrote:
->> bpf: Add log support for kprobe_multi link_create
-> 
-> TL;DR: Nit-level question: the !cnt check in bpf_kprobe_multi_link_attach()
-> still returns a bare -EINVAL with no log message, though the commit message
-> claims failed checks are identified. Add a log or narrow the claim?
-> 
->> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
->> --- a/kernel/trace/bpf_trace.c
->> +++ b/kernel/trace/bpf_trace.c
-> 
-> [ ... ]
-> 
->>  	cnt = attr->link_create.kprobe_multi.cnt;
->>  	if (!cnt)
->>  		return -EINVAL;
->> -	if (cnt > MAX_KPROBE_MULTI_CNT)
->> +	if (cnt > MAX_KPROBE_MULTI_CNT) {
->> +		bpf_log(log, "kprobe_multi.cnt %u is larger than limit %u.\n",
->> +			cnt, MAX_KPROBE_MULTI_CNT);
->>  		return -E2BIG;
->> +	}
-> 
-> The commit message says the patch will "Identify the failed check", and
-> every other -EINVAL return in bpf_kprobe_multi_link_attach() now logs a
-> reason.  The !cnt branch still returns a bare -EINVAL with an empty log,
-> while the upper-bound check right after it gets a message.
-> 
-> Should the !cnt branch also log, for example "kprobe_multi.cnt must be
-> non-zero.\n"?  Otherwise, could the commit message be narrowed so it does
-> not claim every failed check is identified?
+Patch 2 randomizes where the argv, envp and execfn strings sit within
+their stack page, as KSPP issue 283 asks; today their low address bits
+never change.
 
-No need to add a log for '!cnt', because it is really obvious to user to
-identify the failure.
+As Rik suggested, v2 replaces the argument-block selftest with a general
+address randomization test. Patch 1 adds it: on each exec, the
+executable, ld.so, the heap and the argument block's page must move, and
+stay fixed under ADDR_NO_RANDOMIZE unless the exec is set-id. Patch 3
+adds the argument block's in-page offset to it.
 
-Thanks,
-Leon
+Changes since v1:
+ - New patch 1, the general test. It counts distinct placements over 64
+   execs, skips what randomize_va_space or the architecture does not
+   randomize, clears an inherited ADDR_NO_RANDOMIZE, and runs the nosuid
+   case as root on a private tmpfs.
+ - Patch 2: the code is unchanged apart from a comment on why setgid
+   only counts with group-exec. The changelog now notes set-id scripts.
+   Rik's Reviewed-by is kept.
+ - Patch 3 replaces v1's patch 2.
+ - Rebased onto v7.4-rc6.
+
+Tested in QEMU on x86_64 (KVM) and arm64 (TCG), Debian 13 userspace:
+ - Patch 1's test passes (24/24) on the kernel at patch 1 and at
+   patch 2 on x86_64.
+ - Patch 3's test fails argv_offset.random_by_default and
+   argv_offset.setid_ignores_addr_no_randomize at patch 1 and passes
+   (30/30) with the series, on x86_64, arm64 with 4K and with 64K
+   pages, and for AArch32 binaries on arm64 with 4K pages.
+ - With the series, the test passes as root at randomize_va_space 0, 1
+   and 2 (the cases that expect randomization skip where it is off),
+   unprivileged, under setarch -R, and from a nosuid directory, on
+   x86_64 and arm64 with 64K pages; AArch32 at 1 and 2, unprivileged
+   and under setarch -R.
+ - All 20 exec selftests pass on x86_64 and arm64, and on an x86_64
+   KASAN, UBSAN, PROVE_LOCKING and DEBUG_VM build with no reports in
+   the kernel log.
+ - Three runs of 10000 execs give 3733-3741 distinct in-page offsets
+   with 4K pages (x86_64) and 9226-9272 with 64K (arm64); a uniform
+   draw predicts 3734 and 9274.
+ - fs/exec.c builds without W=1 warnings with GCC 14 on x86_64 and
+   arm64.
+
+Not rerun for v2: ia32 on x86_64, parisc, clang W=1, the page-fault
+cost measurement, the exec and chmod race test, LTP execve and
+execveat, CRIU, and programs that rewrite argv[0]. v1 ran them on
+864c07de0c7d with the same patch 2 code; the only exec change between
+the two bases, adc7fb9955e2, is in an error path.
+
+v1: https://lore.kernel.org/linux-hardening/20261023015345.1594514-1-brianwitte@mailfence.com/
+
+Brian Witte (3):
+  selftests/exec: add an address randomization test
+  exec: randomize the argument block's offset within its page
+  selftests/exec: test the argument block's in-page offset
+
+ fs/exec.c                                  |  36 +++
+ tools/testing/selftests/exec/.gitignore    |   3 +
+ tools/testing/selftests/exec/Makefile      |   7 +
+ tools/testing/selftests/exec/aslr-report.c |  27 ++
+ tools/testing/selftests/exec/aslr.c        | 336 +++++++++++++++++++++
+ 5 files changed, 409 insertions(+)
+ create mode 100644 tools/testing/selftests/exec/aslr-report.c
+ create mode 100644 tools/testing/selftests/exec/aslr.c
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.47.3
 
