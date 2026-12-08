@@ -1,79 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796720718;
-	b=Kf032VNKL6K28Vv05HH06XPFeoggga6QYgRTTyPz9h26WGf+QPTnAY79H7a+nwqXAevN
-	 REa4GuB7DTTMTiqVDYNynpZkI1MVvQLj0mqtCPmiyUx01BJTMBAAa/nd1aC1hEdtxc3vV
-	 ItgcBcGbGQNZvecIKGnHh4K4YcSXeaxP2sB/0oBqIjyUZCT6taAUmPGgqIfPthhrJSina
-	 lDnzbYzZDhNgluCif1YEzI/u52kj3I57dtB2X6ryRlWbwNdWmT7SdM9PdiPIWjrhkegNu
-	 RfmT1PIU8U/4pLAVPlFCpFDGxFwEjETgb9aYOuBRHe++KJ2dlAzWe1Xg0in4zLfowIA==
+	t=1796723228;
+	b=E1dHLya71KTCWcTt72otEARVkYxxXti4n4vDoFahwc1POAtayqZlUVPzphS2AJ43zt6R
+	 U24srr1oFyTQzfUqfycTsONalFFcoHjKRyV+vlGBdIktd+5N/hGO7c5YNc1Nq/SYsCiY8
+	 q0GtzXY0SYkQEXoaYkgsNOutYiZOBA4ujMt6NeaoNOPxBqDhfOFdrJzIhpzeMvxSwTnB/
+	 k5DpuhTQzFd6/buN4S5OQlo19IabcIqAqbUuHzHwbaHCNIhI7QLF2kR5wdJ/oxNv/Bklg
+	 R6Fb4AK04M1SwzcPJ+Xkm/nNyXMjNhLa3S6zM6yStut0em65S9F2VGeUJiiq6SmrAjA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720718;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Wdr8pAeeFFpLv0z/aJyJBrP6RCVY1f6JCGZvU0tPGvU=;
-	b=GQeG0GykEB+Is4kdMU2CVway66IrV9nfCgTTe4+5NCtbmgo6q7KGVPTf1ypKvPZ0clIs
-	 469kfh3vJO+1bxOX9OlXLWVrdhxVdAT4VRh2WmGAk7o2QIQrgOrKZU9+cdNqFJOpfcP1t
-	 D9W8VnUNPmDPeRoOQQwM/5T64j9qBQfgej4SjKOxkMP1lksAQ2dEe7B30uhBgASZyPqMB
-	 7jnw2llgKkPVm7JLFM8zlY6wshm0sccbZH9GU204WgGRtCUnQ4dplm+0ymqxYDJNJ+qvO
-	 zccff0Od6aMfP2J8wLJPXtNQawibm+iZMbRyKTkaznj7zpCK8I0sV9YZTeFv3gOY78Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723228;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=syr+eDI6UPeR8zsLzKtReTh50izhKk9j7d0071v7Wbk=;
+	b=dnpuCu3dFG2m0K3GPjIZkYh7FL8BYp6LGAhAJ0eez7knAzepTJ1KLYuvfN7nHYJjKHdI
+	 v2/R4nGJUqdS8QKA/yjbnxIgqq3TIP2/Rv1QtOt9TToRe1zQw4iN9+KPeNasieFoSaM0J
+	 Elny1+QRHZ9gH+mLE0GdJsEoVhgQLugR3fddv5r9z8yWzR0JdVtO0kW85oFAzGEEyLEbh
+	 Xn6hk/jK1231XpQyDKh4eNjsr7M0Vx2cmQl50pAChxKPh8X1DAL2g2S/zEZKFDJH9jpS2
+	 Ngwu60AvOxCVZQ90ywG29QJFd6GBnayRedRJckcjQUnD5AFyZcvtCb7Fw6Egems4EaQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=agYWycmE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3BA8606A334;
-	Tue,  8 Dec 2026 09:05:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=agYWycmE
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796720718;
-	b=0+z482uxU9jX/JnpVoGjTB+OG4B3Ihj2s/1VMJ8ty327r/zlY7W1yTSBDmipSIvKciwE
-	 g3ivBOYYJduDWHxt6o9oTiLi3ZYiv9G6K0uChJUGXv9XdgCIb8RdPG1vzYtPPSPSTfOwf
-	 +tZu+gxa3pLSDfnG0SNeBKKqfjFbBivfoKOP4EMX5pbl68xGzmL+O9mBb6SNkTqkn7c96
-	 YspdWb0eU5oPKX+gianpbnnntV5wkNPy7vKtUutlb+2ig3W9r46G4BSLVmAc8JXdo4Qqu
-	 l2L2+WrBjFQHrLxGHpgS1r1FcYT6p4kuioOFFLU2wIIA592KvUeZc9boZJoETTmyFTQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796720718;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Wdr8pAeeFFpLv0z/aJyJBrP6RCVY1f6JCGZvU0tPGvU=;
-	b=gobZ5cjjIJi2flZkryHD8Jspv4VONRxIuA8LiRhzAzRYtUJ1S19lvQgTfqJH4//2Txef
-	 gXHA1H4/1macu8ZGbgnQB5l0kU1XavHwvD0NE4wobVTveJyr1BQIBt02BZZdUHFHXlSq+
-	 bk7aHPPoa6yllKE73SVBCfQGg55RC04CgZhlF3aQtGBkCXODHgWlYqXLs96mn2QHnEInp
-	 GuaPzQ7hFSlEtwgwb8SxOJrklKIBw3ofro1wbmI6DI/D0JyxRyBJwqCvFeIgDc6nCYdFR
-	 ot6Tz9KGL4HmxDdiFRbmkzmHDhRNlYUncdrqSrs6klri9hjaHAF4eUYQlkZEHp5nuVw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GTdhuqAW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 20C7F1F00A04;
-	Tue,  8 Dec 2026 09:05:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796720718;
-	bh=Wdr8pAeeFFpLv0z/aJyJBrP6RCVY1f6JCGZvU0tPGvU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=agYWycmEdeu9PwoJSAiAUDl/FbWuLvCw9ol1mNKewYDQcKiIX2HafmPJiknt96zM3
-	 nLRKKzrOeP0Edbe1CveEFbE5kl2NHKxq0UMerXbM1glO8h9MJGZTsqU+rsn14TKrxC
-	 4gWuT1tqzDAL3oKEur+K4yUyUMac3M+CGpjF6cuzqMIzWTWLO57JobUlAqjfKPLP6k
-	 V/XeWXrfvbUflU2/woJOr/UOmTEjls36IILB7ylfD/mgIO/f1y9X2B4RUpnUsiu8K6
-	 6IlH1suzo2JddcXHLtTV5WPWChZNRZfXkjTlco9CBdw263XZiw7aVrsVNKvVyqQ6pe
-	 ywgj/YXaVBclw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9E18951237;
-	Tue,  8 Dec 2026 09:05:17 +0000 (UTC)
-From: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
-Date: Tue, 08 Dec 2026 17:06:02 +0800
-Subject: [PATCH v2 2/3] kunit: fix NULL pointer dereference when filtering
- on module
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F054D606A32F;
+	Tue,  8 Dec 2026 09:47:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F054D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GTdhuqAW
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9272A205BD6;
+	Tue, 08 Dec 2026 10:47:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796723224;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=syr+eDI6UPeR8zsLzKtReTh50izhKk9j7d0071v7Wbk=;
+	b=GTdhuqAWnDsjkZFwXrMWHaDDeo47kKDouYmgd+zCQYGmRsp2kgp4bzAPvGtzpXqEeVPARW
+	/bd9SvtZDrtypemSkyA3Ithz655xzvMRcbMRL7K6wjdkX76/+8O5dy4wfHlqXVy7Fr+MUY
+	Y+lJLzxIiu5ofsjt3BaaZDldNmimrQSV3i9zk8T3qqQjHiy1BtuM+1fPbftSQGXQmeNpNJ
+	O3TBCRb0pkzvOm3F/XSqvk5Hns7MpXALQ7a/JoJosF0rRWEeCxbPCis4fb/jZtWRzI0fnJ
+	VN8yZ+IkzkgF7thQHCWDcXPOugUg0oZJOOH5Db/rKYmHBB1JBaw/z5/O0b9jVQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796723224;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=syr+eDI6UPeR8zsLzKtReTh50izhKk9j7d0071v7Wbk=;
+	b=f8axdeTLjJE1FDnPGz8KU0U4kS+0PjNJEAzmdbaPtiHojVDD5K0IbZtKY3lM8UFFZcpUxO
+	jmXRZC5cpajFs1vWaqFO2oCzJhvzqH0puebr3Y+ZbCklNepf0GQhq49IVHsgzJ4otM3qdP
+	fKmEyp5G5m6gCVxEXtV8snxXrMh2s0CCZSMxKpXUq6WSzzCJG0R/uMTGIqQxbXK03+/bQd
+	sNcwJ5yYbpBJiH76eY+Opb4TCQnolCQ3skLKNk+nhiaX0lXGZLp/yKk/RO0co6KUEykYW/
+	flhpWOLqKr1yBRhB9Ez8uER2+josIoCbxcwaAcKDIK0nd49TlqcJBRyuv0I2rg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796723224; a=rsa-sha256;
+	cv=none;
+	b=CgvWj3CWPgaVw7OwxS4/axmEBqrNrIDsAS7mc10CR6XPFBpdMYAdSfIGYhqy/JeAxZrsUa
+	2oCsRWnF9rJFw7S/pVLTXbl1xq5J6WkJWmPnopaXGouRgOIg4CZU9Umqkjs/Mhw6Vp9yWO
+	VscyprcT1GIEus+/viFRmWoHyFmeBFnOVWFUNYQlhK9noLxRPTUnclclB9PJngFNVKKezR
+	qJ0OC/Bk2trkSz8L0SLeJItYIAMf91QPM7TCgDTzf+wwbPwv1n5J/KfKoD29zU0MTq7Wa4
+	PpATOAUyZqywh1tUlRrxGdgbHuyFVT/rtgWX5aviCKE4oa9c18UTMleBGvNOfw==
+Date: Tue, 8 Dec 2026 10:47:04 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
+	linux-can@vger.kernel.org, mailhol@kernel.org, kernel@pengutronix.de, 
+	linux-kselftest@vger.kernel.org, fmaurer@redhat.com
+Subject: Re: [PATCH net-next 0/9] pull-request: can-next 2026-12-07
+Message-ID: <20261208-courageous-wandering-armadillo-e0cec1-mkl@pengutronix.de>
+References: <20261207190408.3269333-1-mkl@pengutronix.de>
+ <31c314c2-2bf4-40be-961a-107a45475220@redhat.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,70 +88,60 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-kunit-attr-v2-v2-2-f40884465e4c@qq.com>
-References: <20261208-kunit-attr-v2-v2-0-f40884465e4c@qq.com>
-In-Reply-To: <20261208-kunit-attr-v2-v2-0-f40884465e4c@qq.com>
-To: David Gow <david@davidgow.net>, 
- Brendan Higgins <brendan.higgins@linux.dev>
-Cc: linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>, 
- kunit-dev@googlegroups.com, Aveline Noir <jm5905938@gmail.com>, 
- Rae Moar <raemoar63@gmail.com>, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Miao Tianzhong <3514767322@qq.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796720760; l=1335;
- i=3514767322@qq.com; s=default; h=from:subject:message-id;
- bh=3A4HSo8hElU+PTfSrxlrstQPbYWIyO8dWM6yB40HxA0=;
- b=Ik76drPhecEIpRiXSdhwEns8EERSis14AbhjFcefoYRjT2hp9+YMLBGD0xq1/EXVOjl63P11q
- Ek4cObF42bGBCu+0meR0sIofwo1RkRdSVu7DcbkUSQMkyFqv9TPSMQk
-X-Developer-Key: i=3514767322@qq.com; a=ed25519;
- pk=VaXiL+9MRiErF9XrJB+1t1IDrfFIVne11twJP7ImNgY=
-X-Endpoint-Received: by B4 Relay for 3514767322@qq.com/default with
- auth_id=1791
-X-Original-From: Miao Tianzhong <3514767322@qq.com>
-Reply-To: 3514767322@qq.com
-Content-Transfer-Encoding: 7bit
-
-From: Miao Tianzhong <3514767322@qq.com>
-
-kunit_filter_attr_tests() looks at the attribute of the test, the suite
-and the default value.  A test case without a module_name (or a suite
-whose first test case has none) gives a NULL value, and
-attr_string_filter() passes it to strcmp(), which dereferences NULL and
-panics.
-
-The handshake tests and the Rust KUnit tests in the tree leave
-module_name unset, so a kernel with those tests built in panics when it
-is booted with kunit.filter=module=<name>.
-
-Treat a NULL string attribute as an empty string, which is the default
-used for the module attribute.
-
-Fixes: 529534e8cba3 ("kunit: Add ability to filter attributes")
-Cc: stable@vger.kernel.org
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
-Tested-by: Aveline Noir <jm5905938@gmail.com>
-Signed-off-by: Miao Tianzhong <3514767322@qq.com>
----
- lib/kunit/attributes.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/lib/kunit/attributes.c b/lib/kunit/attributes.c
-index d430fa198bb0..0e823ba32acd 100644
---- a/lib/kunit/attributes.c
-+++ b/lib/kunit/attributes.c
-@@ -159,6 +159,9 @@ static int attr_string_filter(void *attr, const char *input, int *err)
- {
- 	char *str = attr;
- 
-+	if (!str)
-+		str = "";
-+
- 	if (!strncmp(input, "<", 1)) {
- 		*err = -EINVAL;
- 		pr_err("kunit executor: invalid filter input: %s\n", input);
-
--- 
-2.56.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ljfsd2lv6rwc6pbe"
+Content-Disposition: inline
+In-Reply-To: <31c314c2-2bf4-40be-961a-107a45475220@redhat.com>
 
 
+--ljfsd2lv6rwc6pbe
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH net-next 0/9] pull-request: can-next 2026-12-07
+MIME-Version: 1.0
+
+On 08.12.2026 09:15:14, Paolo Abeni wrote:
+> On 12/7/26 20:02, Marc Kleine-Budde wrote:
+> > this is a pull request of 9 patches for net-next/main.
+> >
+> > This pull request consists of 9 patches by Oleksij Rempel that add
+> > self tests for the CAN J1939 protocol.
+> To be sure I'm not misreading this one - keeping up with the
+> incoming flow is hard.
+
+Same here. :/
+
+> This obsoletes can-next 2026-12-06 that in turn obsoletes
+> can-next 2026-12-03, am I correct?
+
+yes - I've used the "pw-bot: cr" to mark them as obsolete.
+
+> Note that you don't need to
+> resolved any sashiko reported issue: when/where it makes sense
+> solution could be deferred to follow-up (especially for net-next)
+
+Ok - however this one is broken, too. I'll send yet another PR after the
+24h period this evening.
+
+regards,
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--ljfsd2lv6rwc6pbe
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxfSFgAKCRDMOmT6rpmt
+0p66AP9sxGnF/R6+YICb2jTi41YvmJBK1G3bqR8GQ/1ko2j6fgEA6GqQx/AczuBE
+2yBCWMdqcINQ617yR0Dk2M2bhZaL5ws=
+=ZCgH
+-----END PGP SIGNATURE-----
+
+--ljfsd2lv6rwc6pbe--
