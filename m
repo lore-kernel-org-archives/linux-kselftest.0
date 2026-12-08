@@ -1,101 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796735520;
-	b=j34PbVSoQcq2YVTgQWbO0ryk9WzxysWD+lPNdKGtEhGTn5NiMWdzuCgnJO7piIUV5WFr
-	 Xg2ERMWoQA2Dg+YCF7heUidvNTTJV+BuYPTrj3Fq7EYugBR3XgOJs3AS5higpkKEqi0XR
-	 LKFrBsvwZeMn+bfuPPDz32GJ5HTVw051CZnap0qPqF3OwVENj+6gGxth5yIPjfFQ4iNRl
-	 Jf6LsvSDnV3lYEf1LdTuVgrJOvebQgLCbTg2pM/D/+3FY9jc3++Iln/0YJbmEbak/20cZ
-	 +vmDZCrR8Tbc6O7iKoT7xHpSOMn3IiD9ROfDRFRh/6C9vCI2fBMG8yGjbsqaAOZ5hVQ==
+	t=1796735813;
+	b=4bJXLudEXog6CB5e1LqKcb7vdpIy21smwjTphk9aTkR1ta1WXpnCZt0OhATzR5WPXZKu
+	 SGqhKQgJISwoY9XsUzGXK7/iQyashn0rYxBNF5jjx2/ndwWJFNU4ooMkenmuPmhHzZBV2
+	 MAfnw/un3fJZpyHk96HUB/2XlHXP6uX4cfSb7KFraHyUInBgeiTSctz0w6UY6TKcjDx0w
+	 sdenOqxjNdydsLbxMwKVa+OGNFRF1DAUg0o470V1Y9OGDtwILr+7ibp3PB39VDr/hsXMq
+	 +oTW9xt2T0o82YLDS9iN8XqoWm7VZBHyd6AGK6Ysd2MHrkp1HP0W8I2jmnfWgUMjyMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796735520;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=rnVq55QmWppCTbtqO2pKYU6CBU1/Iwj+EW98jcNcM+o=;
-	b=BEq1QNExddEIMgpXkZlWF8ViSI24GLgqD6Vyqx2IFmFERfgb+slVH1pW6CGMNEmjm3vZ
-	 u7nGkVPtA+9lNy4eM9Tkstq0d/uMjmn/t2IAPw8E7VxBypvR5j2q2yB6kjfRipEPZfC9d
-	 IFS9Fz2N3EtlImaTfmx7EfL6iBDlSyXR8MYzVROf5vcC7MC/ivVy817LZJiZR6h+ofw9Z
-	 ZFs9iNkDab19p/cSc09q/3j08bvPVikH8izhdnoSrHfe9yEYADVxCG0//bbiuYWFnOM1n
-	 moshba3k1j4gcVDeuyHrY6r+g4MAVXlzIDvZjO5LyOicgE/M/Lm7zbsr1ORrbsBr56w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735813;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tITjrHavcTOgj6U8YHn4JChjzcjG4qdDf6HcCLOumBU=;
+	b=VM1Y9Qr1JLkOUVk/c+3cEHWuc+jiysJCHZApdJzQxAmp/W2jqYKvrpCBeU1bW6HghTj7
+	 YfI+brH2++Z1lIVsMkffSIez44aVauT3LapznhUV7ThR22ruWifTTfYxOMtA+wlIu3jQh
+	 3GMZvuoVasomAgT0zQr8F8bjKo4kHuMHZ9kAlL7yZnp5f6SAoJppdUneKbnQihEG/xsWO
+	 OCxpmJvVrgxgqvWVbmKvEeiS4+UcK+mAqLE+gkQ8Zlo/bMFK8ssIPPEWNxOUSKpvEbfBf
+	 rIKHmKvzQrSBIMjePVmaq6UZR2F86mgLv8URrfqE40AZlR3Vrk3EEeKiv9kqax1M+cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YyRSXjn3;
-	arc=none smtp.remote-ip=209.85.161.43
-Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A12FD606A339
-	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 13:11:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A12FD606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YyRSXjn3
-Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-716b58a4365so2285147eaf.3
-        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 05:11:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796735518; x=1797340318; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rnVq55QmWppCTbtqO2pKYU6CBU1/Iwj+EW98jcNcM+o=;
-        b=YyRSXjn3P/A0o71LLYNbUklLveXWKHbNbu0bIuOenPEghnyrMLLg+kbJdbTK+D4dlb
-         zTu4I9210ttH8uD6242nmia8IlgtXmcOM4Lc9dYeURpwJY1PF1+WL2DhvRbtjw5nFhzW
-         yWwIA81IP1yKRXAOcvg4GkbuxwTGniKqOHfPHzXfWO7DrFL7uHycNzFLS2Eud3lKK/wq
-         3AwtQjjgI6DIcHMAiuRBkpxYUu+ZP+DClz3J00buAMekDU2r44oSJdqTX5gljSuWL3re
-         dAl1mmsfnyR23AJCV+CrUG07cRja6Ide1NUkXDiLBGIjN7mnpdO7uZx3uIoIM0h4ZYZj
-         KUbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796735518; x=1797340318;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rnVq55QmWppCTbtqO2pKYU6CBU1/Iwj+EW98jcNcM+o=;
-        b=PxpwdFT7jlqWj1EUVH53juHwmHQVJoUZhRRLXQvQ59wkeybSNCMOXGWvckU3CbxutG
-         SwgxII9zrAa/rbMTmXJaC0SbHJ+awAPew85vB0Hbp70iY6PuQElp8l0ehOtdFS8PDGY6
-         N6UzxoCQdyVPLrvvGbkYcYOuvc1V+tQkhNQLsjlV7qksnhZ+X2ao4+bCtqsMUJwri4QO
-         XKYYMDX0NOWrV0yEOY/HduesI2RiXDxyXKTSVu/0fav3Hu5b/D3Und+7Fl6ZvGFygQM5
-         MVpr9/zCw2Pz4W0S86du5N95E9bfyUgzzXiAz023UQRA4T9MNlDip68SdzzU0jyiO6om
-         f0Ow==
-X-Forwarded-Encrypted: i=1; AL+hErFd6CyJkNz1Nnc8LBNTnzvZD6Ap/2xrEM1qj/4aCv1awGScLDuODgLrhe0CSEMR5ad6vyIGumRgwLCM5lYqQHY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9t68duT1sQybt2kv7kBVlJV+uHHVmIB233OyO1bMxv/nnnbaeD
-	lzqFuFZBIGzVu5Lh54cMR16pVb4NIY/2GxKFTXJ6LUGev0KuOajVvvnq
-X-Gm-Gg: AZFdTZd0mvNIm1N4f4R6hjYr54OMhCKHtyrLihLQdk/TWi/fEn4eRXDDT6CwOBO3iG2
-	By/dptUoQe2IuQqotOpU0FAF1EG0tabxul8kpyf9TLDCNAd+lVpul6/CevNTdIBaEHj69MpMjuT
-	rUAwTc1kRRtWbam72LtTPq+PAfW3cvgYSGYGclSPC8DqZqb2BpnwLPCifRadmMCzyNbFjmTLplo
-	iWreMh/Xk5rSui+zov4MqkuP5r+IURVKT5agjRgywIh7K/MtzDlWbCSN2+WnmXzyxBL9lFbQvp3
-	IUND59OIJrUXkv7cWo1aRnW4Exzfn7exNefvJqvmSkg4bfjv7NHwPSxIPdYG5foIljQVU4KeLt3
-	6xPcv4kkNPXXF29pc1lqcD/eS6ZKP82iPxLyeiXKGI+ghSHtLhvVReHDDYDCCeryx/tndGuJLt9
-	3rU03wCPGIx37C4/qnUxbfJ+MasghMgix/ybW5HIro1zRBOfXk5Q/ggHG+5r4+zA70HspdD6mDU
-	R695sYO32nhI2+OkgrmnB5C6wNB+kw/Jau1W+2ZLwfvD6YxrVgEo4sS2XLAXqc9ro9A54ckhZKp
-	cIKDwbg0Itow1dUm7OCAjAbc21Xig95CTXosifeR5tupKJn4eo2P8SxWzn2jenQ4hWxFge9WKtL
-	prR6U
-X-Received: by 2002:a05:6820:7098:20b0:71a:e798:d31a with SMTP id 006d021491bc7-71bf2071c40mr7475401eaf.18.1796735518528;
-        Tue, 08 Dec 2026 05:11:58 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:2c::])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3a6e3dff4sm9627020fac.2.2026.12.08.05.11.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:11:58 -0800 (PST)
-Date: Tue, 8 Dec 2026 05:11:57 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, Tejun Heo <tj@kernel.org>, 
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, Muchun Song <muchun.song@linux.dev>, 
-	Harry Yoo <harry@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Vlastimil Babka <vbabka@kernel.org>, kernel-team@meta.com
-Subject: Re: [PATCH 2/4] memcg: uncharge kmem folios with
- __memcg_kmem_uncharge_page()
-Message-ID: <20261208125840.3155944-5-joshua.hahnjy@gmail.com>
-References: <cover.1796670031.git.chris@chrisdown.name>
- <0e52b84e08a4691c9512e09cc0cede1b06484731.1796670031.git.chris@chrisdown.name>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 472DD606A31D
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 13:16:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 472DD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 9c54f4c0f30911f19a56ed5b684f684d-20261208
+X-CTIC-Tags:
+	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NO_NAME, HR_CTE_8B, HR_CTT_MISS
+	HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_DIGIT_LEN, HR_FROM_NAME
+	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
+	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NO_NAME
+	IP_UNTRUSTED, SRC_UNTRUSTED, IP_UNFAMILIAR, SRC_UNFAMILIAR, SA_TRUSTED
+	SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS
+	DMARC_NOPASS, CIE_BAD, CIE_GOOD_SPF, CIE_UNKNOWN, GTI_FG_BS
+	GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:04d0c729-ce17-4f52-bfbd-f92db8e13d1d,IP:10,
+	URL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:35
+X-CID-INFO: VERSION:1.3.19,REQID:04d0c729-ce17-4f52-bfbd-f92db8e13d1d,IP:10,UR
+	L:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:35
+X-CID-META: VersionHash:7db8b62,CLOUDID:f568829cc5c2bb445a774a2680894017,BulkI
+	D:2612082116469GUYXVJ7,BulkQuantity:0,SF:17|19|66|78|102|127|153|850|865|8
+	98,TC:nil,Content:0|15|50|99,EDM:5,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil,QS
+	:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,A
+	RC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 9c54f4c0f30911f19a56ed5b684f684d-20261208
+X-User: wangyan01@kylinos.cn
+Received: from localhost.localdomain [(223.104.134.159)] by mailgw.kylinos.cn
+	(envelope-from <wangyan01@kylinos.cn>)
+	(Generic MTA)
+	with ESMTP id 1601110227; Tue, 08 Dec 2026 21:16:42 +0800
+From: Wang Yan <wangyan01@kylinos.cn>
+To: shuah@kernel.org
+Cc: broonie@kernel.org,
+	wangyan01@kylinos.cn,
+	david@kernel.org,
+	thehajime@gmail.com,
+	rbm@suse.com,
+	hangbin.liu@linux.dev,
+	davem@davemloft.net,
+	dsahern@kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH] selftests: kselftest/runner.sh: fix netns mode for non-bash shells
+Date: Tue,  8 Dec 2026 21:16:38 +0800
+Message-Id: <20261208131638.374679-1-wangyan01@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,87 +87,40 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0e52b84e08a4691c9512e09cc0cede1b06484731.1796670031.git.chris@chrisdown.name>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 11:05:08AM -0800, Chris Down wrote:
-> A kmem page that is freed with put_page(), such as a pipe buffer, is
-> uncharged by mem_cgroup_uncharge() in __folio_put().
-> 
-> uncharge_folio() has a branch of its own for such pages, and
-> uncharge_batch() then uncharges the page counters directly from the
-> current point to the root of the hierarchy, whereas other kmem pages are
-> uncharged through the (much more efficient) per-CPU charge stock. By
-> comparison in our case put_page() uncharges one folio at a time (so
-> there's nothing to batch), and tasks in the same cgroup unhelpfully
-> contend counters on each page being freed.
-> 
-> Let's improve this by handing kmem folios to
-> __memcg_kmem_uncharge_page() instead, as free_pages_prepare() does.
+Commit 9d0b4ad82d61 ("kselftest/runner.sh: add netns support") used the
+bash-only '&>' redirection in run_in_netns().  runner.sh is sourced by
+run_kselftest.sh, which runs under /bin/sh and is typically dash on
+Debian/Ubuntu.  There 'cmd &> file' means 'cmd &' plus a null command,
+so every test is reported as PASS, its output leaks to stdout instead of
+the log, and the namespace is deleted while the test still runs.
 
-Hi Chris,
+Use the POSIX equivalent instead.
 
-I hope you are doing well, really cool series! I spent a lot of time in
-the past few months looking at this path, and it never crossed my mind
-that there were two ways to do the kmem uncharge. While I was reading
-through the cover letter, I was thinking to myself "wouldn't this all
-get batched with the gather struct anyways?" and then realized that they
-would all just be batches of size 1 if going through the put_page()
-path :p
+Fixes: 9d0b4ad82d61 ("kselftest/runner.sh: add netns support")
+Signed-off-by: Wang Yan <wangyan01@kylinos.cn>
+---
+ tools/testing/selftests/kselftest/runner.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I also took a look at the history to see why we even had nr_kmem in the
-first place then. It seems like it comes from 5e8d35f849b1 ("mm:
-memcontrol: teach uncharge_list to deal with kmem pages"), and at that
-point page tables were batch-freed throgh release_pages() and could be
-batch uncharged.
+diff --git a/tools/testing/selftests/kselftest/runner.sh b/tools/testing/selftests/kselftest/runner.sh
+index 45fb8ec38493..91b05b0d6e15 100644
+--- a/tools/testing/selftests/kselftest/runner.sh
++++ b/tools/testing/selftests/kselftest/runner.sh
+@@ -186,10 +186,10 @@ run_in_netns()
+ 	fi
+ 	ip -n $netns link set lo up
+ 
+-	in_netns $netns &> $tmplog
++	in_netns $netns > "$tmplog" 2>&1
+ 	rc=$?
+ 
+-	ip netns del $netns &> /dev/null
++	ip netns del $netns > /dev/null 2>&1
+ 	# Cat the log at once to avoid parallel netns logs.
+ 	cat $tmplog
+ 	rm -f $tmplog
+-- 
+2.25.1
 
-Page table freeing doesn't go thorugh release_pages() now, so I don't
-think we're losing much here.
-
-> A couple of things worth noting:
-> 
-> 1. These pages no longer count as cgroup v1 page events or call
->    memcg1_oom_recover() when they are uncharged. But that said, no other
->    kmem or slab uncharge does that anyway, so...
-
-I guess this is user-visible, but I think the change is not so big and
-seems to make it consistent with the other kmem / slab uncharges. IMHO
-this is fine.
-
-> 2. The root's counters are also no longer uncharged for a page whose
->    objcg was reparented to the root, which is how every other kmem
->    uncharge behaved previously anyway.
-
-I left a comment on the Sashiko review, I think this is fine too.
-
-> Here are numbers with gcc 16.2.1 on an i9-14900HX. In my tests I fill a
-> pipe with write() and emptying it with read() in a four level deep
-> cgroup (numbers in MiB/s):
-> 
->                               before  after  root cgroup
->     64K pipe, 1 task            8800   9526        11011
->     1M pipe, 1 task             7052   7758         8527
->     64K pipe, 4 tasks           5999   9597
->     1M pipe, 4 tasks            4822   7426
-> 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-
-Thanks for the patch!! Have a great day Chris, feel free to add:
-Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
-
-> ---
->  mm/memcontrol.c | 26 +++++++++++---------------
->  1 file changed, 11 insertions(+), 15 deletions(-)
-> 
-> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> index 3d040fea074a..b2bbc1c0fef8 100644
-> --- a/mm/memcontrol.c
-> +++ b/mm/memcontrol.c
-> @@ -5529,7 +5529,6 @@ struct uncharge_gather {
->  	struct obj_cgroup *objcg;
->  	unsigned long nr_memory;
->  	unsigned long pgpgout;
-> -	unsigned long nr_kmem;
-
-So awesome
