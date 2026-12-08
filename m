@@ -1,68 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796712432;
-	b=Cx3dZLhEvQsaJI0QdC50ztG0gnlhweOjFIjL96YOtpawC0NKaj2iX7LsacKFL51eejgL
-	 kEFFPDokbH8FEGCeLLbLbSxaexyOB7ZTaSuWAcwIK2rcWPLO4vcAnVexlilEro3Ts3TsN
-	 8gxgwnOAYkYKJBpQUnXc/nqWVVqxRemRZiy6oit2Xy/vWJvYNsdwCsXzpx/i+q44+OxNK
-	 UfYm+GgVcABb6Q/1xsCEfQXr5ZGKVAtGYDR9HaNADBJz1bx4qaYi/75gxZykYKXj3VaHI
-	 iyMvPkNaoWSd0/cCXdTKyQSdQWBYZb9sOc9jvP4J1FKvQUbj6Z7A+lEZxuv0SlsBPZg==
+	t=1796712478;
+	b=X6hQDjJ9b2CnWuOtL03hcumBT+yIwzg93tsmEakDubUHgV/+HHg1C5p5zOdiltn90aM3
+	 5ApUAzSLKavDqNfCHV9lta17xiBONTnsv8u9pqiLKull0EovJ5jVGs77KOAJhTsSMJAKV
+	 PTKMYQ6QonH34p+wUVnpmA8ECjtb6d3hpYb7HXc8ZjewojHgUk9FMqoHwqCOM2wgrGxB0
+	 F5m/5oshf61dVwaIQcMYfh4Hh2Y8EftUjzASYVRltYwRBP7sqlapx4qPYuvFShNTrSd+q
+	 66cCU3hatzkEYahVQWer0JyVB3C4NvzaqvnR/EBiLCnna1OChE9U4OaqpzXfhIIC0tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712478;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=pq6ek7aHMXjuPUc9UGVIy8/+7frgurKWi3ZFgSQ2Kvc=;
-	b=YVYUioAdyVtjS7UIddps9oY7wn0qFxiWxT4dlmw6fwO2dKIVHuyh9QVwZWlfGpfU+ke5
-	 ubTNkA1ZvSVz8vw1Tu2fy3aLo8TYJ1DDL+xXYFnWpZ8xE8+wwT/ecuxFGuKR5R1+wf9Aw
-	 Al+F79ReTrKB/o2o6Gib3KTTphbPWTbfJ+g7CJOQLONBadElRbTUOfsnZGnUXYIPWU851
-	 Iwk3l5LI0pH6fIgSsHvj9dEQFuGyv8ZvS6FyKPuyx8EOnllV8AFnTWkmVRMUf5lGarM8o
-	 XaCaQ43EKYZHyOQwfgG8ErWjC2fvTDsZ0UV7P94l3irqSfVFQi3rz2zWlPdRRGTRqsA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vDSo7IGIZVtzWhDY25t8tFn3UIB71F6KzmezhNP2FBs=;
+	b=I2gPADkyYXzR5LnPZPQ2fZkIidZd+Zi85/nzpYLi5sgUQ1z78wxbUiViWcDGla+p8OH4
+	 7XZgSXeP/PzvLJJSfvBPvCXRyYWUHbDVQQv1ZWaXzQCVyPsHcb30CDwslEWTe5Bq/AOJB
+	 XDm4+v3m8J2Xv3jsSwlLKEk3TGMdl635KlWtI0d17/7Mt8IWRL8Nx5v2YAtsa212n54RV
+	 7a/y7Ew9ywvjn72TSrLosfj/TICHXKmfZ9e9lknbRQ0ZAQEzpA1czjQFA1b5nSljZcYen
+	 d4Kw/bsVKYTAb7JV7f+0aQEeKgH6gG5lsZgAcDgVlxWFh+do3dxd5EeoRNQDfcHsK7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gmx0FpfR;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Jwq/Eb6K";
 	arc=none smtp.remote-ip=192.198.163.12
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78B35606A31D;
-	Tue,  8 Dec 2026 06:47:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78B35606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7040F606A33A;
+	Tue,  8 Dec 2026 06:47:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7040F606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gmx0FpfR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jwq/Eb6K
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796712431; x=1828248431;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=pq6ek7aHMXjuPUc9UGVIy8/+7frgurKWi3ZFgSQ2Kvc=;
-  b=gmx0FpfRtD/nEkzLljmtfqhOUA8/QJT3IsjB2OoDEh1wy/2Ed83JXk6Q
-   aGnyhw6e+bc8Ks7BSxWa8SJslXyZt69OzPsEJ02ikq8vFTR4du1ZxGKbG
-   E0h0JusHGP/HK0hXT1kV4Yeq71N81Z+KINQxyDGKz++MksxTRHYYp0TvR
-   AN8r8Y3XDKyBu2I8Cc1nErY+lWLLkNAIO0tLj5WBYTCb0LJ8kTbBZQpIl
-   WEXwwL4RZVX6xJO8GBmW5MI4zMMAsp/IxHjtzrHy/bQUWWiW+4hawBs7q
-   y0I8uW/gDzQex0PCJ3muECx8ZgJ+0l/8KXmhrnZLVQTMN8mF6BDRvYjF5
-   Q==;
-X-CSE-ConnectionGUID: No+s2299T9qEM1cpE+rF6g==
-X-CSE-MsgGUID: tSACLRfCRsuuXD5UeR7ZDg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5543158"
+  t=1796712478; x=1828248478;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=vDSo7IGIZVtzWhDY25t8tFn3UIB71F6KzmezhNP2FBs=;
+  b=Jwq/Eb6KoQ5tHkD4y2ZCVHANuBtcMRiCztS1mHED+leoeHx4M5++jqeD
+   Yio6AKdVsZvZRG+3gIYj4XnXgq9qtdI+l7Ew9PEFKK8QH4CvvuFvGrNkz
+   SdibvseWVl8edN0fr1fNhfbLeqnAmMLh/1eQibCKHN/COzyjEU51BcQVb
+   fo9rH1K2CWAxszHmqvDOgC39Xezvc1WXHNJP3o6FpNVPH4vyUZI08TVSY
+   SZDI10aSS8li4B9qKtA7Sa1ui2RGa5ojnMK5TjHOB43n/PBOc5RHoPdVd
+   Dd/fq+IfPA+3n4jHqjTYE3wxYPguxNxBSSt5u/mpbzn5kaeLmeewYUuzh
+   A==;
+X-CSE-ConnectionGUID: /r5euWneRSm6Pxsv47GRHg==
+X-CSE-MsgGUID: RJYXyrWxRVSIpyDOmlyKdg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5543290"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5543158"
+   d="scan'208";a="5543290"
 Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 22:47:09 -0800
-X-CSE-ConnectionGUID: p660HeO/RbWApXW0fojSPw==
-X-CSE-MsgGUID: N+YPE9w5Tsmq7A9yNkIEFA==
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 22:47:52 -0800
+X-CSE-ConnectionGUID: qQ8Knj5eRQSljYMOtorsKw==
+X-CSE-MsgGUID: 6k2SfLo0RIy0joHBsTvDCg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15194086"
+   d="scan'208";a="15194234"
 Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
-  by fmviesa002.fm.intel.com with ESMTP; 07 Dec 2026 22:47:03 -0800
+  by fmviesa002.fm.intel.com with ESMTP; 07 Dec 2026 22:47:48 -0800
 From: Kris Pan <kris.pan@intel.com>
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>,
+To: Thomas Gleixner <tglx@kernel.org>,
+	Shuah Khan <shuah@kernel.org>
+Cc: Kris Pan <kris.pan@intel.com>,
+	Ingo Molnar <mingo@redhat.com>,
 	Borislav Petkov <bp@alien8.de>,
 	Dave Hansen <dave.hansen@linux.intel.com>,
 	"H. Peter Anvin" <hpa@zytor.com>,
@@ -75,21 +78,14 @@ Cc: Ingo Molnar <mingo@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	cgroups@vger.kernel.org,
 	netdev@vger.kernel.org,
-	Jakub Kicinski <kuba@kernel.org>,
-	Joerg Roedel <joro@8bytes.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Shuah Khan <shuah@kernel.org>,
-	David Gow <david@davidgow.net>,
-	Marc Zyngier <maz@kernel.org>,
 	Radu Rendec <radu@rendec.net>,
-	Valentin Schneider <vschneid@redhat.com>,
-	iommu@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	Kris Pan <kris.pan@intel.com>
-Subject: [RFC PATCH 0/8] genirq/cpuset: Respect runtime-isolated CPUs for unmanaged IRQ placement
-Date: Tue,  8 Dec 2026 14:44:05 +0800
-Message-ID: <20261208064413.1613273-1-kris.pan@intel.com>
+	linux-kselftest@vger.kernel.org
+Subject: [RFC PATCH 8/8] selftests/irq: Add the runtime IRQ isolation placement test
+Date: Tue,  8 Dec 2026 14:44:13 +0800
+Message-ID: <20261208064413.1613273-9-kris.pan@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261208064413.1613273-1-kris.pan@intel.com>
+References: <20261208064413.1613273-1-kris.pan@intel.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -101,206 +97,444 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-cpuset.cpus.partition=isolated removes CPUs from scheduler load
-balancing and from HK_TYPE_DOMAIN housekeeping at runtime, but genirq
-does not consume that state.  An unmanaged interrupt placed after the
-partition exists can still land on an isolated CPU: a late
-request_irq() in another container, ndo_open() with
-pci_alloc_irq_vectors(), a ring reset, an SR-IOV VF, the initial x86
-APIC vector or a CPU-hotplug fallback.
+Create an isolated cpuset partition and verify the placement boundary:
+an explicit wide mask is programmed with the housekeeping subset while
+the request keeps the isolated CPU, a single-CPU write to the isolated
+CPU is honored, and removing the partition does not rewrite the request
+or move the interrupt.
 
-This RFC covers those windows and only those windows.  Userspace owns
-the partition transition: when a partition is created it migrates the
-pre-existing unmanaged interrupts, and when it is removed it decides
-whether to re-spread them.  These are control-plane operations with no
-hard deadline, and the kernel cannot know which IRQs belong to the
-workload.  genirq owns placement: while a partition exists, a default
-placement, a driver hint, an initial vector, a multi-CPU affinity mask
-and the CPU-hotplug fallbacks are kept off the runtime-isolated CPUs.
-The kernel therefore does not evict an interrupt which was placed
-before the partition was created, and managed interrupts keep their own
-housekeeping set and their upstream behaviour.
+The test moves one interrupt to the victim CPU before the partition is
+created, checks that the creation does not evict it, and then relies on
+the sticky vector assignment: the current target stays while it is in
+the new mask, and the victim is the lower CPU, so an unfiltered kernel
+keeps or picks the victim and cannot pass the wide-mask step.
+Automatic default and hint placements need a driver request and are
+outside this userspace test.
 
-Placement avoidance is best-effort, not a hard contract.  genirq steers
-a new unmanaged placement and the CPU-hotplug fallback off the
-runtime-isolated CPUs whenever an online housekeeping CPU is available.
-An explicit request which names only isolated CPUs, an exhausted vector
-space (the -ENOSPC last resort) and the activation path's unfiltered
-last resort can still deliver there.  The partition is not kept empty.
-
-Runtime-isolated CPUs are detected as HK_TYPE_DOMAIN_BOOT -
-HK_TYPE_DOMAIN.  A CPU booted with isolcpus=domain is outside that set
-and keeps its historical IRQ semantics.  A mask which still has an
-online target after the subtraction keeps its boot-time isolcpus=domain
-CPUs, whether it was placed automatically or explicitly.  Only when no
-online target remains may an automatic placement fall back to online
-HK_TYPE_DOMAIN CPUs; it prefers the device node and then the other
-nodes the request covers, so a queue hinted onto another socket is not
-pulled back.
-
-The placement provenance decides what is recorded.  An automatic
-placement (the default mask, a driver hint, a core-managed NAPI
-restore) records the mask handed to the chip: it can still name several
-CPUs, and the chip may report a narrower effective affinity.  The
-request was a hint, and the affinity notifier, the reverse map and the
-drivers which compare the recorded affinity with smp_processor_id()
-then see where the interrupt goes without a second placement mask.  A
-chip which defers the move stores the request as the pending mask, so
-the notification queued at request time names the request; once the
-deferred move has been programmed the notifier runs again with the
-recorded placement, and /proc/irq/N/smp_affinity reports the placed
-mask.  The emergency paths which keep the current placement or retry
-the request itself record the request instead.  An explicit request (a
-/proc write, or a bare irq_set_affinity()) keeps the request: the
-filter programs the non-isolated subset while another online target
-remains, but never widens or rewrites it.  irq_force_affinity() bypasses
-the filter and is recorded as passed.
-
-A filtered mask can exhaust the vector space of its targets, and
-isolation is a soft-avoid policy, not a reason to break a working
-configuration: an automatic placement widens to the online
-HK_TYPE_DOMAIN CPUs, honouring irq_default_affinity first and the full
-housekeeping set second, and never uses a boot-time isolcpus=domain CPU
-as an emergency target.  An explicit request is never widened and only
-loses the filter, as before.
-
-Filtering is opt-in: the walk starts at the descriptor's irq_data,
-follows parent_data to the IRQCHIP_AFFINITY_FILTERABLE level which owns
-the delivery target, and every forwarding level on that path which
-implements .irq_set_affinity must be IRQCHIP_AFFINITY_PASSTHROUGH or
-use the generic irq_chip_set_affinity_parent() forwarder.  An unmarked
-level on the path keeps filtering off for the whole chain, so a new or
-unaudited stack does not silently receive a filtered mask.  On x86 the
-APIC vector chip is the delivery level; the IO-APIC, PCI-MSI,
-DMAR/AMDVI, HPET, INTEL-IR, AMD-IR and UV forwarders take the mark.
-GICv3/ITS is not opted in by this RFC.
-
-The x86 initial vector needs its own treatment:
-x86_vector_activate() and MSI_FLAG_ACTIVATE_EARLY assign the vector
-before irq_setup_affinity() runs, so the activation path evaluates the
-same policy from the descriptor's irq_data and keeps the upstream
-fallback order, subtracting only the runtime-isolated set.  An explicit
-request whose filtered mask has no vector left is retried with the full
-request before any CPU outside it.
-
-CPU offline funnels migrate_one_irq() through the filtered
-irq_do_set_affinity(), so the emergency cpu_online_mask fallback avoids
-spilling into the partition.  The kernel replaced the request there, so
-the rewritten mask is recorded as an automatic placement; a second
-offline event then relocates it instead of treating it as an explicit
-request.  A CPU coming online leaves unmanaged interrupts alone, as
-upstream does: the kernel does not rebind an explicit request which
-lost its online targets to runtime isolation, and such a request
-converges on the next placement event.
-
-One window remains: an offline CPU which belongs to an isolated
-partition is still reported as housekeeping when it comes online,
-because cpuset defers the housekeeping update to a work item.  A
-placement made before that work runs is not evicted by it.  There is no
-completion notification, so userspace has to re-assert the affinity
-after the CPU has come online and verify that the interrupt has left the
-CPU.
-
-Not in this RFC, deliberately:
-
-  - eviction of pre-existing IRQs on a partition write and the
-    de-isolation re-spread;
-  - the suspend/wakeup deferral of a pending eviction;
-  - the GICv3/ITS opt-in, the dedicated HK_TYPE_IRQ or cgroup opt-in,
-    and a redesign of how housekeeping receives the isolated set.
-
-The RFC is built as a Phase 1 of a larger feature.  A complete
-eviction and de-isolation implementation exists and can follow once
-the placement contract is agreed.
-
-Testing: KUnit exercises the selection, fallback, widening and
-provenance cores; a kselftest drives the cpuset trigger and checks the
-wide-mask subset, the explicit authority and the de-isolation
-readback; an out-of-tree QEMU/KVM test covers the late request, the
-hint redirection, the open/reopen path, the mixed boot/runtime-isolated
-mask, the -ENOSPC keep branch and the threaded broad mask on a boot
-isolcpus=domain kernel.  The series is built for x86_64 SMP and !SMP
-and for arm64 with W=1, and every commit builds alone.
-
-Points for maintainer feedback:
-
-  1. Trigger mask.  The filter follows the runtime cpuset partitions
-     (HK_TYPE_DOMAIN_BOOT - HK_TYPE_DOMAIN) today.  Should it follow
-     all of ~HK_TYPE_DOMAIN, which would also filter boot-time
-     isolcpus=domain CPUs, or wait for an explicit cgroup opt-in or a
-     dedicated HK_TYPE_IRQ?  The helpers are one entry point, so the
-     backing mask can change without touching the policy.
-  2. Hierarchy contract.  Is a per-level FILTERABLE/PASSTHROUGH
-     declaration the right shape, or should filtering be default-on
-     with an opt-out for chips which cannot handle a subset?  A new
-     chip must not silently receive a mask it cannot program.
-  3. Automatic readback.  An automatic placement records the
-     programmed mask, so /proc/irq/N/smp_affinity and the affinity
-     notifier follow the placement instead of the hint.  Without it,
-     drivers such as i40e and iavf see smp_processor_id() outside the
-     notified affinity_mask while polling, abort napi_poll early and
-     force a writeback interrupt, which under load turns into a
-     hard-interrupt loop on the housekeeping CPU; with it, a NAPI reset
-     restores the narrowed mask rather than the original hint.  Is
-     recording the placed mask acceptable, or should the request stay
-     authoritative while consumers query a separate programmed mask?
-
-Kris Pan (8):
-  sched/isolation: Add runtime isolation helpers
-  genirq: Track automatic vs. explicit affinity provenance
-  genirq: Filter unmanaged IRQ affinity against runtime isolation
-  x86/apic: Support runtime IRQ isolation
-  net: Keep core-managed IRQ affinity automatic
-  sched/isolation, docs: Enable runtime IRQ isolation
-  genirq: Add KUnit tests for runtime IRQ isolation
-  selftests/irq: Add the runtime IRQ isolation placement test
-
- Documentation/admin-guide/cgroup-v2.rst      |  11 +-
- Documentation/admin-guide/cpu-isolation.rst  | 133 +++++
- Documentation/core-api/housekeeping.rst      |  14 +-
- Documentation/core-api/irq/irq-affinity.rst  |  14 +
+Signed-off-by: Kris Pan <kris.pan@intel.com>
+---
  MAINTAINERS                                  |   1 +
- arch/x86/kernel/apic/io_apic.c               |   6 +-
- arch/x86/kernel/apic/msi.c                   |  17 +-
- arch/x86/kernel/apic/vector.c                | 216 +++++++-
- arch/x86/kernel/hpet.c                       |   3 +-
- arch/x86/platform/uv/uv_irq.c                |   1 +
- drivers/iommu/amd/init.c                     |   3 +-
- drivers/iommu/amd/iommu.c                    |   1 +
- drivers/iommu/hyperv/hv-irq-remap-x86.c      |   1 +
- drivers/iommu/intel/irq_remapping.c          |   2 +
- drivers/irqchip/irq-msi-lib.c                |   5 +-
- include/linux/interrupt.h                    |   8 +
- include/linux/irq.h                          |  70 +++
- include/linux/sched/isolation.h              |  36 ++
- kernel/irq/Kconfig                           |  23 +
- kernel/irq/Makefile                          |   2 +
- kernel/irq/cpuhotplug.c                      |  27 +
- kernel/irq/debugfs.c                         |  13 +
- kernel/irq/internals.h                       |  59 +++
- kernel/irq/irqdesc.c                         |   9 +
- kernel/irq/isolation.c                       | 396 +++++++++++++++
- kernel/irq/isolation_test.c                  | 490 +++++++++++++++++++
- kernel/irq/manage.c                          | 290 ++++++++---
- kernel/irq/migration.c                       |  15 +
- kernel/irq/msi.c                             |  11 +-
- kernel/sched/isolation.c                     |  40 ++
- net/core/dev.c                               |   2 +-
  tools/testing/selftests/Makefile             |   1 +
  tools/testing/selftests/irq/Makefile         |   4 +
  tools/testing/selftests/irq/config           |   7 +
- tools/testing/selftests/irq/irq_isolation.sh | 350 +++++++++++++
+ tools/testing/selftests/irq/irq_isolation.sh | 350 +++++++++++++++++++
  tools/testing/selftests/irq/settings         |   1 +
- 36 files changed, 2202 insertions(+), 80 deletions(-)
- create mode 100644 kernel/irq/isolation.c
- create mode 100644 kernel/irq/isolation_test.c
+ 6 files changed, 364 insertions(+)
  create mode 100644 tools/testing/selftests/irq/Makefile
  create mode 100644 tools/testing/selftests/irq/config
  create mode 100755 tools/testing/selftests/irq/irq_isolation.sh
  create mode 100644 tools/testing/selftests/irq/settings
 
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb82fa26..365e631f8be2a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -14152,6 +14152,7 @@ F:	include/linux/irqnr.h
+ F:	include/linux/irqreturn.h
+ F:	kernel/irq/
+ F:	lib/group_cpus.c
++F:	tools/testing/selftests/irq/
+ 
+ IRQCHIP DRIVERS
+ M:	Thomas Gleixner <tglx@kernel.org>
+diff --git a/tools/testing/selftests/Makefile b/tools/testing/selftests/Makefile
+index 07c3719f8b04b..d9f7708c5c19b 100644
+--- a/tools/testing/selftests/Makefile
++++ b/tools/testing/selftests/Makefile
+@@ -66,6 +66,7 @@ TARGETS += intel_pstate
+ TARGETS += iommu
+ TARGETS += ipc
+ TARGETS += ir
++TARGETS += irq
+ TARGETS += kcmp
+ TARGETS += kexec
+ TARGETS += kselftest_harness
+diff --git a/tools/testing/selftests/irq/Makefile b/tools/testing/selftests/irq/Makefile
+new file mode 100644
+index 0000000000000..8ffe5dba3c6e0
+--- /dev/null
++++ b/tools/testing/selftests/irq/Makefile
+@@ -0,0 +1,4 @@
++# SPDX-License-Identifier: GPL-2.0
++TEST_PROGS := irq_isolation.sh
++
++include ../lib.mk
+diff --git a/tools/testing/selftests/irq/config b/tools/testing/selftests/irq/config
+new file mode 100644
+index 0000000000000..6e8291d419084
+--- /dev/null
++++ b/tools/testing/selftests/irq/config
+@@ -0,0 +1,7 @@
++CONFIG_SMP=y
++CONFIG_CGROUPS=y
++CONFIG_CGROUP_SCHED=y
++CONFIG_CPUSETS=y
++CONFIG_CPU_ISOLATION=y
++CONFIG_DEBUG_FS=y
++CONFIG_GENERIC_IRQ_DEBUGFS=y
+diff --git a/tools/testing/selftests/irq/irq_isolation.sh b/tools/testing/selftests/irq/irq_isolation.sh
+new file mode 100755
+index 0000000000000..2396aa7be70da
+--- /dev/null
++++ b/tools/testing/selftests/irq/irq_isolation.sh
+@@ -0,0 +1,350 @@
++#!/bin/sh
++# SPDX-License-Identifier: GPL-2.0
++#
++# Runtime IRQ isolation: placement-boundary test.
++#
++# Create a cpuset isolated partition and check the placement contract:
++#
++#   - an explicit mask which spans the isolated CPU and a housekeeping CPU
++#     is programmed with the housekeeping subset while
++#     /proc/irq/N/smp_affinity keeps the requested mask;
++#   - a single-CPU explicit write to the isolated CPU is authoritative;
++#   - removing the partition does not rewrite the request or move the
++#     interrupt.
++#
++# Automatic (default and hint) placements need a driver request and are
++# outside this userspace test.  The interrupt is moved to the victim
++# before the partition is created: the kernel does not evict it when the
++# partition is created, and the sticky vector assignment makes the
++# wide-mask step fail on a kernel without the filter.
++#
++# The test is root-only and skips (exit 4) when cgroup2, the cpuset
++# partition feature, debugfs or a suitable interrupt is unavailable.
++# The interrupt has to move in process context: a chain which defers the
++# move (IRQCHIP_MOVE_DEFERRED, e.g. x86 without interrupt remapping)
++# completes it on the device's next interrupt and is not a candidate.
++# It changes the affinity of one interrupt; the original request is
++# restored on exit.
++#
++# The explicit writes clear IRQS_AFFINITY_AUTO for that interrupt
++# permanently, so the exit trap restores the request, not the provenance.
++
++set -u
++
++DEBUGFS=/sys/kernel/debug
++IRQDIR=$DEBUGFS/irq/irqs
++CGROOT=/sys/fs/cgroup
++CGTEST=$CGROOT/irq_isolation_test.$$
++
++KSFT_PASS=0
++KSFT_FAIL=1
++KSFT_SKIP=4
++
++irq=""
++orig_affinity=""
++changed=0
++cg_created=0
++cg_added=0
++
++say() { echo "irq_isolation: $*"; }
++skip() { say "SKIP: $*"; exit $KSFT_SKIP; }
++fail() { say "FAIL: $*"; exit $KSFT_FAIL; }
++pass() { say "PASS: $*"; exit $KSFT_PASS; }
++
++# shellcheck disable=SC2317  # called through the trap below
++cleanup()
++{
++	# De-isolate first: while the partition exists the restore write
++	# goes through the filter and would leave the placement on the
++	# housekeeping subset.
++	if [ "$cg_created" = 1 ] && [ -d "$CGTEST" ]; then
++		echo member > "$CGTEST/cpuset.cpus.partition" 2>/dev/null
++	fi
++	if [ -n "$irq" ] && [ -n "$orig_affinity" ] && [ "$changed" = 1 ]; then
++		echo "$orig_affinity" > "/proc/irq/$irq/smp_affinity_list" 2>/dev/null
++	fi
++	if [ "$cg_created" = 1 ] && [ -d "$CGTEST" ]; then
++		rmdir "$CGTEST" 2>/dev/null
++	fi
++	if [ "$cg_added" = 1 ]; then
++		echo "-cpuset" > "$CGROOT/cgroup.subtree_control" 2>/dev/null
++	fi
++}
++trap cleanup EXIT
++trap 'exit 130' INT TERM
++
++# Read a "key: value" line from a per-IRQ debugfs file.  The effective
++# affinity line is spelled "effectiv" by the kernel interface.
++irq_field()
++{
++	awk -v key="$2" '$1 == key ":" { sub(/^[^:]*:[ \t]*/, ""); print; exit }' "$1"
++}
++
++# Is the CPU $1 part of the cpulist $2?
++cpu_in_list()
++{
++	echo "$2" | tr ',' '\n' | while read -r range; do
++		case $range in
++		*-*)
++			if [ "$1" -ge "${range%-*}" ] && [ "$1" -le "${range#*-}" ]; then
++				echo yes
++			fi
++			;;
++		*)
++			[ "$1" = "$range" ] && echo yes
++			;;
++		esac
++	done | grep -q yes
++}
++
++# Number of CPUs in the cpulist $1.
++cpu_list_count()
++{
++	echo "$1" | tr ',' '\n' | while read -r range; do
++		[ -n "$range" ] || continue
++		case $range in
++		*-*) echo $(( ${range#*-} - ${range%-*} + 1 )) ;;
++		*)   echo 1 ;;
++		esac
++	done | awk '{ sum += $1 } END { print sum + 0 }'
++}
++
++[ "$(id -u)" = 0 ] || skip "must be run as root"
++if command -v pgrep >/dev/null 2>&1 && pgrep -x irqbalance >/dev/null 2>&1
++then
++	skip "irqbalance is running and would race the affinity writes"
++fi
++[ -d "$CGROOT" ] || skip "cgroup2 is not mounted on $CGROOT"
++[ -f "$CGROOT/cgroup.controllers" ] || skip "not a cgroup2 hierarchy"
++[ -d "$IRQDIR" ] || skip "no IRQ debugfs (CONFIG_GENERIC_IRQ_DEBUGFS)"
++
++online=$(cat /sys/devices/system/cpu/online)
++ncpu=$(cpu_list_count "$online")
++[ "$ncpu" -ge 2 ] || skip "needs at least 2 online CPUs"
++
++# A CPU which was isolated at boot keeps its interrupts: the runtime
++# filter deliberately preserves boot-time isolcpus=domain targets.  Such a
++# CPU cannot be the victim.  A CPU which is already in a runtime isolated
++# partition cannot be the victim or the housekeeping target either.
++boot_isolated=$(cat /sys/devices/system/cpu/isolated 2>/dev/null)
++runtime_isolated=$(cat "$CGROOT/cpuset.cpus.isolated" 2>/dev/null)
++
++grep -qw cpuset "$CGROOT/cgroup.controllers" ||
++	skip "the cpuset controller is not available"
++if ! grep -qw cpuset "$CGROOT/cgroup.subtree_control" 2>/dev/null; then
++	echo "+cpuset" > "$CGROOT/cgroup.subtree_control" 2>/dev/null ||
++		skip "cannot enable the cpuset controller"
++	cg_added=1
++fi
++
++# Pick two online CPUs which were not isolated at boot: the lower one
++# becomes the runtime-isolated victim, the other the housekeeping target.
++# An unfiltered placement prefers the lower CPU, so the test fails
++# without the filter.  CPU 0 is left alone when at least three CPUs are
++# eligible; the victim has to stay the lower CPU of the pair.
++victim=""
++hk=""
++eligible=""
++neligible=0
++for cpu in $(echo "$online" | tr ',' '\n' | while read -r r; do
++		case $r in
++		*-*) c=${r%-*}; while [ "$c" -le "${r#*-}" ]; do echo "$c"; c=$((c+1)); done ;;
++		*) echo "$r" ;;
++		esac
++	done | sort -n); do
++	if [ -n "$boot_isolated" ] && cpu_in_list "$cpu" "$boot_isolated"; then
++		continue
++	fi
++	if [ -n "$runtime_isolated" ] &&
++	   cpu_in_list "$cpu" "$runtime_isolated"; then
++		continue
++	fi
++	eligible="$eligible $cpu"
++	neligible=$((neligible + 1))
++done
++
++for cpu in $eligible; do
++	if [ "$cpu" = 0 ] && [ "$neligible" -gt 2 ]; then
++		continue
++	fi
++	if [ -z "$victim" ]; then
++		victim=$cpu
++	elif [ -z "$hk" ]; then
++		hk=$cpu
++		break
++	fi
++done
++[ -n "$victim" ] && [ -n "$hk" ] ||
++	skip "needs two online CPUs which are not isolated or in a partition"
++say "victim CPU $victim, housekeeping CPU $hk"
++
++# Find an unmanaged, filterable interrupt which can move in process
++# context.  A managed, per-CPU, no-balancing or already moving interrupt
++# is not a valid candidate, and a chip which defers the move would only
++# complete it on the device's next interrupt.  An interrupt which is
++# already on the victim is preferred only once its previous move has
++# settled.
++cand=""
++cand_victim=""
++seen=0
++for f in "$IRQDIR"/*; do
++	[ -f "$f" ] || continue
++	grep -q '^isolation: filterable$' "$f" || continue
++	grep -q IRQD_AFFINITY_MANAGED "$f" && continue
++	grep -q IRQD_NO_BALANCING "$f" && continue
++	grep -q IRQD_PER_CPU "$f" && continue
++	grep -q IRQD_SETAFFINITY_PENDING "$f" && continue
++	grep -q IRQD_IRQ_STARTED "$f" || continue
++	grep -q IRQCHIP_MOVE_DEFERRED "$f" && continue
++	# The kernel creates smp_affinity mode 0444 when the chip has no
++	# user-settable affinity (MSI_FLAG_NO_AFFINITY, e.g. VMD).
++	perm=$(ls -l "/proc/irq/${f##*/}/smp_affinity" 2>/dev/null) || continue
++	case $perm in
++	??w*) ;;
++	*) continue ;;
++	esac
++	req=$(irq_field "$f" affinity)
++	eff=$(irq_field "$f" effectiv)
++	[ -n "$req" ] && [ -n "$eff" ] || continue
++	[ -n "$cand" ] || cand=${f##*/}
++	if [ "$eff" = "$victim" ] &&
++	   [ "$(irq_field "$f" move_in_progress)" != 1 ] &&
++	   [ "$(irq_field "$f" cleanup_pending)" != 1 ]; then
++		cand_victim=${f##*/}
++		break
++	fi
++	seen=$((seen + 1))
++	[ "$seen" -lt 32 ] || break
++done
++[ -n "$cand$cand_victim" ] ||
++	skip "no unmanaged filterable IRQ which moves in process context"
++
++if [ -n "$cand_victim" ]; then
++	irq=$cand_victim
++else
++	irq=$cand
++fi
++f=$IRQDIR/$irq
++orig_affinity=$(irq_field "$f" affinity)
++say "irq $irq: request=$orig_affinity effective=$(irq_field "$f" effectiv)"
++
++# Move the interrupt to the victim before the partition exists, unless
++# the vector assignment already keeps it there and no move is still in
++# flight.  The assignment is sticky, so a kernel without the filter
++# keeps the victim when step 2 writes {hk,victim} and fails the check
++# below.
++moved=0
++if [ "$(irq_field "$f" effectiv)" = "$victim" ] &&
++   [ "$(irq_field "$f" move_in_progress)" != 1 ] &&
++   [ "$(irq_field "$f" cleanup_pending)" != 1 ]; then
++	say "IRQ $irq is already on CPU $victim before the partition"
++else
++	say "moving IRQ $irq to CPU $victim before the partition"
++	echo "$victim" > "/proc/irq/$irq/smp_affinity_list" 2>/dev/null ||
++		skip "cannot write the affinity of IRQ $irq (the chip rejected the mask)"
++	changed=1
++	moved=1
++fi
++
++if [ "$moved" = 1 ]; then
++	i=0
++	while [ "$i" -lt 5 ]; do
++		if [ "$(irq_field "$f" effectiv)" = "$victim" ] &&
++		   [ "$(irq_field "$f" move_in_progress)" != 1 ] &&
++		   [ "$(irq_field "$f" cleanup_pending)" != 1 ]; then
++			break
++		fi
++		sleep 1
++		i=$((i + 1))
++	done
++	[ "$(irq_field "$f" effectiv)" = "$victim" ] ||
++		skip "IRQ $irq did not move to CPU $victim before the partition"
++	if [ "$(irq_field "$f" move_in_progress)" = 1 ] ||
++	   [ "$(irq_field "$f" cleanup_pending)" = 1 ]; then
++		skip "IRQ $irq did not complete its move to CPU $victim (no interrupt yet)"
++	fi
++fi
++
++# Step 1: create the isolated partition on the victim.
++mkdir "$CGTEST" || skip "cannot create $CGTEST"
++cg_created=1
++[ -f "$CGTEST/cpuset.cpus.partition" ] ||
++	skip "the kernel has no cpuset partition support"
++echo "$victim" > "$CGTEST/cpuset.cpus.exclusive" 2>/dev/null || true
++echo "$victim" > "$CGTEST/cpuset.cpus" || skip "cannot set cpuset.cpus"
++echo isolated > "$CGTEST/cpuset.cpus.partition" 2>/dev/null ||
++	skip "cannot create an isolated cpuset partition"
++[ "$(cat "$CGTEST/cpuset.cpus.partition")" = isolated ] ||
++	skip "the cpuset partition is not isolated"
++
++# Creating the partition must not evict the interrupt which is already
++# placed on the victim.
++[ "$(irq_field "$f" effectiv)" = "$victim" ] ||
++	fail "creating the partition evicted IRQ $irq (effective $(irq_field "$f" effectiv))"
++
++# Step 2: an explicit mask which spans the isolated CPU and the
++# housekeeping CPU keeps its request but programs the housekeeping
++# subset.  This is the wide-mask filter, not an eviction: the interrupt
++# is moved because the administrator asked for the new mask.  The
++# interrupt starts on the victim and the vector assignment is sticky, so
++# a kernel without the filter keeps it there and fails the check below.
++echo "$hk,$victim" > "/proc/irq/$irq/smp_affinity_list" 2>/dev/null ||
++	skip "cannot write the affinity of IRQ $irq (the chip rejected the mask)"
++changed=1
++
++i=0
++while [ "$i" -lt 5 ]; do
++	[ "$(irq_field "$f" effectiv)" = "$hk" ] && break
++	sleep 1
++	i=$((i + 1))
++done
++if [ "$(irq_field "$f" effectiv)" != "$hk" ]; then
++	# A previous cleanup can still convert the wide write into a
++	# pending move; it completes on the device's next interrupt.
++	# That is a correct kernel, so skip instead of failing.
++	grep -q IRQD_SETAFFINITY_PENDING "$f" &&
++		cpu_in_list "$hk" "$(irq_field "$f" pending)" &&
++		skip "the wide move to CPU $hk is queued and completes on the next interrupt"
++	fail "IRQ $irq is not on housekeeping CPU $hk (effective $(irq_field "$f" effectiv))"
++fi
++say "filtered: request $(irq_field "$f" affinity), effective $(irq_field "$f" effectiv)"
++req_now=$(irq_field "$f" affinity)
++cpu_in_list "$victim" "$req_now" ||
++	fail "the request of IRQ $irq lost the isolated CPU"
++cpu_in_list "$hk" "$req_now" ||
++	fail "the request of IRQ $irq lost the housekeeping CPU"
++[ "$(cpu_list_count "$req_now")" -eq 2 ] ||
++	fail "the request of IRQ $irq is not {$victim,$hk}"
++
++# Step 3: a single-CPU explicit write to the isolated CPU is authoritative.
++echo "$victim" > "/proc/irq/$irq/smp_affinity_list" ||
++	fail "cannot write the affinity of IRQ $irq"
++
++i=0
++while [ "$i" -lt 5 ]; do
++	[ "$(irq_field "$f" effectiv)" = "$victim" ] && break
++	sleep 1
++	i=$((i + 1))
++done
++if [ "$(irq_field "$f" effectiv)" != "$victim" ]; then
++	grep -q IRQD_SETAFFINITY_PENDING "$f" ||
++		fail "the explicit affinity did not move IRQ $irq to CPU $victim"
++	[ "$(irq_field "$f" pending)" = "$victim" ] ||
++		fail "the queued explicit affinity is not CPU $victim"
++	skip "the explicit move to CPU $victim is queued and completes on the next interrupt"
++fi
++[ "$(irq_field "$f" affinity)" = "$victim" ] ||
++	fail "the request of IRQ $irq is not CPU $victim"
++
++# Step 4: removing the partition does not rewrite the request or move
++# the interrupt.
++echo member > "$CGTEST/cpuset.cpus.partition" ||
++	fail "cannot remove the isolated partition"
++[ "$(cat "$CGTEST/cpuset.cpus.partition")" = member ] ||
++	fail "the cpuset is not a member again"
++[ "$(irq_field "$f" affinity)" = "$victim" ] ||
++	fail "the request of IRQ $irq changed on de-isolation"
++[ "$(irq_field "$f" effectiv)" = "$victim" ] ||
++	fail "IRQ $irq moved on de-isolation (effective $(irq_field "$f" effectiv))"
++
++pass "IRQ $irq: wide request kept, placement on CPU $hk, explicit write authoritative"
+diff --git a/tools/testing/selftests/irq/settings b/tools/testing/selftests/irq/settings
+new file mode 100644
+index 0000000000000..6091b45d226ba
+--- /dev/null
++++ b/tools/testing/selftests/irq/settings
+@@ -0,0 +1 @@
++timeout=120
 -- 
 2.43.0
 
