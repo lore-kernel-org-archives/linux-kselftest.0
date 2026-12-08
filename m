@@ -1,65 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796692777;
-	b=VgOYmnTSDFAJRE/oGFmH9+/sBsH+mCIG8TWNTIA8QtehK3Xb/Sw6dWYLoHRAN6/U66LY
-	 iPTucXNA9OX+Y5+NOcKoqEKBivhXkeWkvSj28VIjRKsGhCY2V5/g0PNf19RnrmDP5jkxJ
-	 QYXNgW/Z/3NqK/ULkSY8NNq2Dw0D3dq4bB4rNmGIPqkFn8DF4zzimIoTxPHoNUbGKjiIy
-	 VDBJXUbriQyYBitOkJawrHUwWlxmc1VNIPkT9r4vH9IOu26nJnZbnk0btD3pRt5k9G/i7
-	 mZHiu4xU7gEulUeGCz/O1EzfiDhyKggeagGOInzlu995Z5SWavB2AYCHGOJGbb4Y9TA==
+	t=1796692778;
+	b=MYDiUVfAFQ0Xi5iWhAMQ4xnk4DpTQqgK3Yix8jCUnqfpxYDVpuj3hRSw//eXNS4fMw7F
+	 rEgdiyx8pav9b532UtPkgM34b6Eief4gBM5h04Mbm2vq18FYaUAC7WLVEFmqLO310SJs7
+	 xNIi9HFVrwbWmffefV+ECORkTLh+43vbvM2DGtltqN1/GTuipfzpkT5U2kL2esx90ECkI
+	 EMufrfKvkIO6p35ZahUViJK10FT3RHhU0o8bgDPliktR8pa2kbEz4/dKCeAqn5Lcl4OnG
+	 A+q6zLoaNzgaYSk/YQP8FfVFY6TodzolFl7e6Ohyoh50vkfZ1gl4TtdxaNBxhvvOJeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796692777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796692778;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=C9u3HLq6KOKYvVF5g9CaZyqTZ6e5pMzDuVxsQpc2tls=;
-	b=B3FK59qTskuFUHmfxL5miVid2orSKib2CvvA0/aWRgqDeaFDxCoQ0cdkfoZuDieUwFYV
-	 pdMboVrerTDZT4AKmF+siaD5bS0QRkM7fKW1vcg6Y8h3iE5ywy/qciEBKgKoWwGWxn4UB
-	 5MCFGcSCy9Vnm0GZce1qcjpZSJRd7rwGcjmRJo4MkNUNQCMS0o579jfPQRcpHEAEzV8az
-	 C6jNL4GVlhK4dqAJKukP0wptSmJG6zVzimtOIF3Qpqxj8EOz+yjnYrbS1Vw0VBN1Zu86p
-	 DWPzJnaJoKe4ErOc7hsTUmSjqbXJQ4ndAtryNvxfLuVvwp4hkUQa2OLG8YDkTPGmo4g==
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version;
+	bh=lvBPc7bXd8DVYV/LVACLsKwRpqR1fuVRR4Yp2X8hILw=;
+	b=E+UrY7hNALkVTosi8uN0GL1PNX93hSDk8W/qTHLYm5lxWE245Zhy8ER7w43ZpAjmtjUn
+	 ZzqyjubLBTG/MQOTRfNoHWXgQGy9GzwZefLxfA3jAXjrKZEqJsDhKZO9hOdMwdFN3bYzd
+	 j3lxr7foCFYYXBSV+utrm4hFhbEdNKyo+7DN1pFAjA1mlIXbcD+UChfY4jxqDDK3GmD5q
+	 BTVhsdZ/Kmlb1dJ+t8Bm7Jm62qfqmlXfjynmKIuRnI+c7llMcNdqEu/o1i9lzIXyUeRWE
+	 +yFXJzp+lN0PrWSCDRJTyospZeu7WZhmBBuGhIpNMPMoIHG9oxnnPyDQ1m8Epju+rVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Dpe9G3ux;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FgHShdDV;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF3C606A334;
-	Tue,  8 Dec 2026 01:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CF3C606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63899606A68B;
+	Tue,  8 Dec 2026 01:19:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63899606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Dpe9G3ux
-Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JWKs01637492;
-	Mon, 7 Dec 2026 17:19:29 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FgHShdDV
+Received: from pps.filterd (m0528004.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JVmf1892603;
+	Mon, 7 Dec 2026 17:19:31 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=C9u3HLq6KOKYvVF5g9CaZyqTZ6e5pMzDuVxsQ
-	pc2tls=; b=Dpe9G3uxkW/Pz3+KXaDYQHI4iFGAX9KEpeXP8hE1uVF7yhuXCuMEv
-	nzN/laDyB3bT8MgVw+9NytU27EErDLuW0yfk/VdUh4+jlYzApbaPR9DFfWfKsGdd
-	zsbXEslFgJHKtWtkVQDNeSJ+8mADWyQJHkSXCqpxdVZqqCLX9Mg/so+xGY2yWZ7f
-	sV42WWa5IONL35VDIeGu6spI5AFAR4PWLZFydH6+lioCLw0cJH5y1H7s6xKUILYM
-	sqvyhFCkQuipowD4SbE5PIcbKX6upiGxSw9dyGsqFAgSceGk+m6dB7RVB/BTmIQc
-	Ct2Grli2lkR5vhnKGydAPg62XKFctadQg==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jch61whay-2
+	pps82601-s2048-2026-q3; bh=lvBPc7bXd8DVYV/LVACLsKwRpqR1fuVRR4Yp2
+	X8hILw=; b=FgHShdDVv6y0Ysfxp6EsuKPCK7mbl0GgMgfgK3sQybZGXGRBhXFJc
+	IcQEiCMTUhRe7sPe5Jt/4yZFIBAEfaLgZBM9Le6BSoIN1B/UlrhSEx4Hmx1HYBoZ
+	DlJkwUUwENnnTn1Wg/TlFql+SRk5k40vzmhnhnoB3MWoHvyQiUj2bl8m1/RAkeLV
+	KSFJn2UMDdOXGTKXsjn3d84sq4q2uZHnzB9BWgkuijQ3mt9asCSi+VcWveIt4m/w
+	3rKpV05ayKkkkakKs3gkGciF9+PLJCi+TllIQaxIbcRnGMmXLOoqMfEaeFsxW6Ec
+	RR0vwu+BfjAm9TKFZXr9Q1v3oXazGSHyg==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jd54hjnt7-2
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 07 Dec 2026 17:19:29 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
- (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+	Mon, 07 Dec 2026 17:19:31 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::2d) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Tue, 8 Dec
- 2026 01:19:28 +0000
+ 2026 01:19:30 +0000
 From: Bobby Eshleman <bobbyeshleman@meta.com>
-Date: Mon, 7 Dec 2026 17:19:13 -0800
-Subject: [PATCH net-next 1/3] selftests/vsock: add vng_version() helper
+Date: Mon, 7 Dec 2026 17:19:15 -0800
+Subject: [PATCH net-next 3/3] selftests/vsock: use virtme-ng's ssh client
+ on virtme-ng >= 1.41
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -71,7 +72,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261207-vsock-vmtest-vng-v1-1-8eea9c753c97@meta.com>
+Message-ID: <20261207-vsock-vmtest-vng-v1-3-8eea9c753c97@meta.com>
 References: <20261207-vsock-vmtest-vng-v1-0-8eea9c753c97@meta.com>
 In-Reply-To: <20261207-vsock-vmtest-vng-v1-0-8eea9c753c97@meta.com>
 To: Stefano Garzarella <sgarzare@redhat.com>, Shuah Khan <shuah@kernel.org>
@@ -85,66 +86,95 @@ CC: <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
         "Bobby
  Eshleman" <bobbyeshleman@meta.com>
 X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAwNCBTYWx0ZWRfX4nJWfZ1lJttR
- PRsZCadcVgtJ/KziRcFpKOHuXwb9mEExswQzLw/r+2Nn1kLFC4WOc/35pCnRcLA/49bcN0Ekb3m
- ggL2C6qO0Moe2bZJ7moUPQdnCq4CEyY+DwCLuOdOxeh6k0Hd0pHQFWriJW6wDQCG/IwnVHLxUD5
- 02DunWDLEUD0cj1HvZ3//GLdozOyv0tdyZuzQQy/xxgAtM1QNclYaZjA82TIpnMEp5QHPlJzO4b
- XJhcutuz8gNslXaeF28uxo94ka1y4y5vyfrS66skOQ0zaeFUzCL1pUGOGXWDH9o3cr28QOoE5BE
- b3CaGpNDyrm3vlYA5nmzCWto0Psia9Q/zk2qtdJly21k1kkwpYD8pl857HaqpRrnWZRzOb/tD3V
- j+5iuTq4Go6Q1RzQX6hzL4Blw871ME6D3V2xbqHok50wHpyp2OD+GWJhqWEWL74jK04JSvmW6q/
- s5/9fVc+Uce9TNHkIgw==
-X-Proofpoint-ORIG-GUID: U1qeXPbE5ZsZj5eu9aSX20Q3UqJvIC1f
-X-Authority-Analysis: v=2.4 cv=aoQnmiZV c=1 sm=1 tr=0 ts=6b175b21 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAwNCBTYWx0ZWRfX+54qhaIIijWr
+ Sjbk4Z8zV/N4jfo/yLMh/McrY6pApJ7MwNvqthWbXxVIR4nM6RMG+TSfXfIjQCn7GymTeB6Iwpr
+ dF0tITczlfbcwla9xMc+pQ7rChoT/ik=
+X-Authority-Analysis: v=2.4 cv=b/YncdGx c=1 sm=1 tr=0 ts=6b175b23 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=PAz_-FQ8hEVmOPYdF0yf:22 a=NEAV23lmAAAA:8
- a=VabnemYjAAAA:8 a=Y32PhdF_S_0MhZi1DSIA:9 a=QEXdDO2ut3YA:10
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAwNCBTYWx0ZWRfX53N7S4w93Ks+
- bixHJEDmICaUmD8qUvNTUk4D0wDta0VfaxVVwh/reH1nKBYrjnkXta9fVAUAcDm+JJlq6omC2Wf
- cthckmva6fk0+gXzi0U9EIzm87F5JtU=
-X-Proofpoint-GUID: U1qeXPbE5ZsZj5eu9aSX20Q3UqJvIC1f
+ a=7x6HtfJdh03M6CCDgxCd:22 a=GbPsI2Ihf5RTnMjR_gZv:22 a=VabnemYjAAAA:8
+ a=d4jWVjSo-UBUKuMQrAoA:9 a=QEXdDO2ut3YA:10 a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAwNCBTYWx0ZWRfX0TOhu3x2sV3M
+ AXtAE8iinyf+3fbDa0t5qOqyblOXNc7nr6/pvab7IJMS4IwCLnN+J8L/MVGYXU7SNL7Yqxqaui0
+ Ohhjq1t96LPvv15PUb6g/zFKKyMzz/aOAvY6S/8eqe/0kDt1ZTS7EmLVD+6fL+WBH65iZS8AI0W
+ GJwUpySrZcN48kpvgmTSpEsZH8DQeO7tjKHCTLRo939NeNJZGr6NXSvssS4HpfNJ7V5B+Igcp25
+ 4mOj9L3YFXKo9h6wKegUcED9zC+5vNyVdupuPL9OSZcJu80oKt+pckigqcGLUFRhCK2q8NEZd2c
+ m1YFEpjseyVDfqP317O6AGAfaPFLVmM3/0nhQ4HOfySjphCUCS0lw8sgdZVZfZHUCFjnAfoaNkk
+ eA1rX+UDxqAVk0nVLMWBW/tmoR/FnTLu6CU0VfrmW5n2GI0lEAIX55luGjDubosDTExVjfWvYCs
+ RGNEJncmQtt75gBIZ1w==
+X-Proofpoint-ORIG-GUID: iZ7GkzfeRoJr5eG-EOhRK8bdjC63irND
+X-Proofpoint-GUID: iZ7GkzfeRoJr5eG-EOhRK8bdjC63irND
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 
-vmtest.sh parses "vng --version" in two places, and the next patch adds
-a third.  Factor it out into vng_version().
+vm_ssh() uses its own key, which only works because virtme-init happens
+to install ${HOME}/.ssh/id_*.pub in the guest.  On virtme-ng >= 1.41,
+use "vng --ssh-client" instead so vmtest.sh does not depend on that.
+
+vng --ssh-client runs commands with --remote-cmd, which does not read
+stdin, so vm_ssh() call sites that pass a script on stdin need to pass
+it as an argument instead.  vm_wait_for_listener() is the only one.
 
 Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
 ---
- tools/testing/selftests/vsock/vmtest.sh | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ tools/testing/selftests/vsock/vmtest.sh | 29 +++++++++++++++++++++++------
+ 1 file changed, 23 insertions(+), 6 deletions(-)
 
 diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-index 310dfc2a39ad..46232c883f43 100755
+index ecc120660861..e92a5a81539a 100755
 --- a/tools/testing/selftests/vsock/vmtest.sh
 +++ b/tools/testing/selftests/vsock/vmtest.sh
-@@ -346,10 +346,14 @@ version_lt() {
- 	return 1
+@@ -255,6 +255,22 @@ vm_ssh() {
+ 
+ 	shift
+ 
++	if use_vng_ssh; then
++		# ssh(1) consumes "--", but --remote-cmd would pass it to the
++		# shell, so drop it.  --cwd overrides the implied --pwd.
++		if [[ "${1}" == "--" ]]; then
++			shift
++		fi
++
++		HOME="${TEST_HOME}" ${ns_exec} vng \
++			--ssh-client "${SSH_HOST_PORT}" \
++			--ssh-tcp \
++			--cwd /root \
++			--remote-cmd "$*"
++
++		return $?
++	fi
++
+ 	${ns_exec} ssh -q \
+ 		-i "${SSH_KEY_PATH}" \
+ 		-o UserKnownHostsFile=/dev/null \
+@@ -406,8 +422,11 @@ handle_build() {
  }
  
-+vng_version() {
-+	vng --version | awk '{print $2}'
-+}
+ setup_home() {
+-	mkdir -p "$(dirname "${SSH_KEY_PATH}")"
+-	ssh-keygen -t ed25519 -f "${SSH_KEY_PATH}" -N "" -q
++	if ! use_vng_ssh; then
++		mkdir -p "$(dirname "${SSH_KEY_PATH}")"
++		ssh-keygen -t ed25519 -f "${SSH_KEY_PATH}" -N "" -q
++	fi
 +
- check_vng() {
- 	local version
+ 	cp "${VSOCK_TEST}" "${TEST_HOME}"/vsock_test
+ }
  
--	version="$(vng --version | awk '{print $2}')"
-+	version="$(vng_version)"
+@@ -601,10 +620,8 @@ vm_wait_for_listener() {
+ 	local port=$2
+ 	local protocol=$3
  
- 	# Supported: 1.33, or any version >= 1.36. 1.34 and 1.35 are untested.
- 	if [[ "${version}" == "1.33" ]] || ! version_lt "${version}" "1.36"; then
-@@ -448,7 +452,7 @@ vng_dry_run() {
- 	#
- 	# Fixed in 1.41 (https://github.com/arighi/virtme-ng/pull/453).
+-	vm_ssh "${ns}" <<EOF
+-$(declare -f wait_for_listener)
+-wait_for_listener ${port} ${WAIT_PERIOD} ${WAIT_PERIOD_MAX} ${protocol}
+-EOF
++	vm_ssh "${ns}" -- "$(declare -f wait_for_listener)
++wait_for_listener ${port} ${WAIT_PERIOD} ${WAIT_PERIOD_MAX} ${protocol}"
+ }
  
--	if version_lt "$(vng --version | awk '{print $2}')" "1.41"; then
-+	if version_lt "$(vng_version)" "1.41"; then
- 		setsid -w vng --run "$@" --dry-run &>/dev/null
- 	else
- 		vng --run "$@" --dry-run &>/dev/null
+ host_wait_for_listener() {
 
 -- 
 2.53.1-Meta
