@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701243;
-	b=oYIiGuZb/Eq5+7JMhyYcTg/hCGy8lgjADtD7s48OwRO326ZoKkL2MqoH8vIySrfKJ9gj
-	 6Nsx5PCJdUhccp6+Bqb74CUgSXIs+ioIiZ1MHZ2h0fl7mHdDAIZNNNdM0K53FJPElCXmE
-	 ENHiKuLQK4UQouYi5fmgS3Mw0Huzrp68X8ZuCwJFLAwHr8TE+Noekg8VCVWLnQutYYkvF
-	 U0oHtlQVkhjChTqiig0AaPcjIHHkCbrRSXdo0sF9S8sGPjQoIwzJNMkQYOTu4U3X8TRxk
-	 a70gWwtgrB1sZ9ehjqfXKsqMcRm6Ya76u99bGxe8OouFpMYXio35ccDq9lE5VsXgmYA==
+	t=1796701248;
+	b=MBbhwceW5vV3ERK3xudbpCzbDgfZKc11TK0ryzxi0YIefvY6SUcdMvabmnbfnOiSzcJ4
+	 57JedxVLz/QCY2Boh0+1FuIklfM6fD3y6DZ4hrvRE5Yg3owemZWuRlkt3ng7ng8cyyvkr
+	 BgB1hQbiB7Ly0wWE1/wTzKne4qx7pL3C0azd5UzUgih//8qmelhmcGIMxA2pWOxaLZqZ7
+	 YAXwpKMV4aJXnkbPTtrAUI1LsyCPeVMZzmseJpuiNxJ/I0ofVj2wIObWsG3xUBWB77bBE
+	 7j4nge4stR/brMUlTbpndx+xH3cUHcJMccBucZV59MGaDmcEd96/7J+w4M+DJvo9ZZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701248;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=YmSLW2+iSbYfjPcb34TGCDZc5DlzCGJaugQKB/iyjMU=;
-	b=Q5PwIoOvJpiDiwRLpds5iwUqLWi3/n643mb1pirRo4Ttv3tS7YBNloWK5n/pvCuGAm/2
-	 SOUWXq0DHSjLSC2EG+262uwPkHFO3/KVEprkJ438TQsJdJrFJuy4rKUDwY4n/90rNMv6H
-	 omxXTvxzkHlPHJGUFc1orz1nK2o6Z4ldUSykP4lBbb5RcbMeULDhziQ9gASf0zdsdpS+3
-	 qAb7TxG03Z0zHdCVjnzMlVPl1HDxH9I6mxQ1TNjLE6eD3VDXqRfnpUGlxXk+OoE+AzIOn
-	 I74wfhezgnzJJnitG4n2SDZV9hLwmU2/8soFB2iWNOP1DzX9dQrEN2R9KveXKTeBjRQ==
+	bh=wY7S9+MhH9XVij9gjowgXWarjAoXw/hACnnTyp/o0+M=;
+	b=rI7KW9Q60s42EpGkfWcRwmKKE0YvHSEB4wu5acTA5zI/VmrqlS43L0/rA8iYW3B1RCie
+	 npOdUWyhduqu/fkHPLs0yn32TihV3JGfODRvOiCUOmlcsSBjKMOT9sucYs0IbNEfz0UUA
+	 90BPgVdAbtm9wTvnYxoU8tjebjq9m+vkRaaxtTmAAW2pM/rXkhX8gKMecbnxEkxWNIEr+
+	 HFN01ri8I0RC2T7EYt6fx+5nK87TaXXFR+pyRk6RAxGkosjTTUrpY84BwJpVswJ4f3Lfe
+	 vF71jl1RRS912LtgyBJ5J7fDysBsqJz0rw4MRCaXPZfgeGjgL70KrrnOLOydhzW3t0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TTneUBxA;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=plRCHjoC;
+	arc=none smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9047606A31D
-	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 03:40:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9047606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CFF0606A335
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 03:40:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CFF0606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TTneUBxA
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b8a1f59d5eso5077122a12.3
-        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 19:40:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=plRCHjoC
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b8786bb305so5057562a12.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 19:40:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796701241; x=1797306041; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796701247; x=1797306047; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:content-type:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=YmSLW2+iSbYfjPcb34TGCDZc5DlzCGJaugQKB/iyjMU=;
-        b=TTneUBxAVfUpHfNDgstW473FLiE84ZjzHn8Bew4noJxzw659PQ0siaa6rNQWZy9yAj
-         LMh3M95EKsEcK4mbC0y90XDbbipMD5f5J8mlKA8sQWL5aGxX+s5bPffXJqOJPwbj96gQ
-         IcTjaw3nNEXp5v/gQfgLHbZPJq1tjmHuwO+GMbeF8v9zQFoF8vLiVd60ccg2Pwp+5hk/
-         ZIkCLrYyxnUtbMXUWdTHU8jwdSZl5pmZAWa6f3rnKjPIlYSVMPYd2dE7CWCvatboe9wQ
-         mrARXbBbq/vf2RKYlFn0XniD12brzdkOK0MxmtHybI7wKxlq7QQJfHl26ZEdV8mmWsxY
-         BRcA==
+        bh=wY7S9+MhH9XVij9gjowgXWarjAoXw/hACnnTyp/o0+M=;
+        b=plRCHjoCcV+mr2UvDNYVwdsyIRrzxRQ67PDeL6JovQiL98N1tp9tAAQj2yOo3BTuUY
+         PN5YFSgSOTs9EtZkuCB+x2EJITtG/EaTaFsdNlPD4YxKGyi2oLr+40FsEZvSepE9YQx/
+         pBcHm3PNnr6cUonM1qaoeLPPp8RCZ1DWzWd9IQ5c/pGLE4OzOwLHCbtzcWvndPBy/HtO
+         COAFFEEtZpFIiIijiLQABMaJYs1xaog+2+A8ZJkBdqWFkVDJ/0ID2flAAcrtRTF1pRSO
+         uprIye2m0XH1BlqU01PHWtIEhcI3WBY1JahBk1kbetgmghPMtQNLSI5m94w83f9Ecx+V
+         95Vg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701241; x=1797306041;
+        d=1e100.net; s=20260707; t=1796701247; x=1797306047;
         h=content-transfer-encoding:mime-version:content-type:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YmSLW2+iSbYfjPcb34TGCDZc5DlzCGJaugQKB/iyjMU=;
-        b=zk4dxGTJwjNuTbi9ck9fqdyr3oNQXHpGhXUmbLzDUb4FfDn1iDlFZchfV9f+A5plKC
-         2OFTsM3w3n77ThjPi4pIL13QSbMcmJBApbS4s2iGaktOaM9dymH/loQTvtA+Cc/SVRaE
-         r6Zbka68yyuLOZhkTOXXdamB6F+zlj0dn05Z1W8NW1kNRARl23KxdaEMCwAnxgYK2/UY
-         KTnjZDCi6QlrDPQDy0A3CmcMAUKrWoT/TK0/ckimuz6xBK+b5F7nWJdm4Ge+kKqJm5hr
-         tmNoN982E/+FxtzmmIpK+etCzw3nBBNNMgEMuyX5Sf4NHkbjsg/h1Uk1ciMXQevQzEkD
-         UjOw==
-X-Forwarded-Encrypted: i=1; AL+hErEoudierR26SKjxdCXo67Grium8aF1mtSunt6qa5C6RsiF4d0PiaCdBvVKLCuPeEdFwR0WZ9JWxTLjfZcv+Npo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFE1zDsiSHU5LSfjAE7OtkKcUzOJmSsEp95K0Gg3sWvPlwz21vx
-	Rf+uHYkGLD4/FYn9Xek7YLEYM1kHm+bcG159CcEXbtHrvHzuwSj7SH1j
-X-Gm-Gg: AZFdTZftv9du3q7IBpHWpRDtd/CcLJiwRW/PtotMZJFamBraoZL3mx1PJFbWfxnYZP0
-	ZHYPR2WSfuScHEAPxMYVk/MWDotGZGY49KcQx3gklBa6pbXO+CCfDwDxH8If818NRyBUw8OEm2h
-	jQhsmb3GjQNI1t3AXscR3ul5MVcUCk75J5pEkBL41W/BPtQoX/mwvb1T+2d+fz8OxWTRtDYAi7L
-	HsGM4l/iDUeH7C5ByWltiuNWm3Tn3UKd6csg3iVgZafW+VfK2yr5IZxQBBczEGwfZ+zTr5+GRe1
-	Jb2Q676/cfgkxh3xhCOKHj2zu/WkN9txrtcc4VwXq8KeeXXM843QmNMfOqmRfRWAXJQjXa/bFra
-	vFbeRcE3azbwoA/93Qc2an0pguko8TFGsm1+qJpK5wG1Xy6wGVeoVJF3pKYlPIAX2Llino+DZHF
-	1XCbu69D2RXJuH/bMu3X0NB8r4rw/AN1oLuBPiaiHELNqJbCI0LxSBcsEQoRMamWLp4FH5o4vQI
-	I8l9ScV4gfCjEV5u5H81M1nF61MgwiC1iwzoY9kBi+3FHC6GldivP9iw5qREW06jKmLLCSEFTWs
-	e0ZkuBxI/pwQ1QNDlAZvisn/aZbUtJpQer5kl8Pv9oXLGddePOKoUy+CZnn09QcHerGtsLXBUg=
+        bh=wY7S9+MhH9XVij9gjowgXWarjAoXw/hACnnTyp/o0+M=;
+        b=JLOl6y9InLV/pnuThtgEG8nvExlB/NCBkZmn2SMNWMvjqoO7ume1/YZGzTytUH6NKm
+         AYjk+8uPzH4nEjSomVnWzhCMcQOZ6jmso3Zb1fcSJ25+N4sYfhfTrjjXfpzSZEeP/R+c
+         aWuk1W/K/puKKzlCHMRQTpvGpEZ8FnlKVwFAvX2lRCGQJm4DMk05agN0QC1yIN3Y3Xw7
+         UhyoibExdmRZijrIzs2Gp19+qVs29Xlzx5/F+GfHvD1fxR3rVgnuf/HTDoxraVPMLYlJ
+         pEsLZQTGBGgBYBtX+fG374iPKJBjWwHq/MS6v+XF6g3rcgh0e8oJTqaaQWPM6FaUlzAP
+         OQ7Q==
+X-Forwarded-Encrypted: i=1; AL+hErHltTzf9xtCPxfEYaFXZK8JqECifaBdDu/VElQu6pvOL1A7GfCkI+4MiRUcKn/BKyZizAs1cuCEVePWvjT5CDI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKGd+d/Awi43Y64KrbIKs98Tge/zUbWe3e0IVK+4X4taha+1ew
+	G2KO5xIHJn48jQCKK0TTrLtgjUQDXNOrFDjA039Oka7Y0Nq/OnVGF5CG
+X-Gm-Gg: AZFdTZdNHU8HFU6kLWq9gj4sCe3CSZqx3lT8N7mdYpIjkumwNbZpbg4KDXTqaadERMh
+	QPRLjXFcUtpFF7SYh9k3cuZNfClgCzHcehWqhibeF6MdYEWcHMPBOBAhEOr2y20gzIitARe87wv
+	FL1dqqQYQF7V2hjTGrAoqZCDCaGY3x+ytI6Tq785P/WjztfAFfvFtcUEJCQa45yjMxJc4/8D3Y3
+	vQ2s3WLM7/r08y7VtEAVCH17V4yiX708BsryeTXv1c/LnkNFuTqdWcm0ytSkpAVNH64Yp9GihU8
+	Zvm1BbSsJXXKWXPjCpMmVIFaRaWwVTEklgWHL+q165pfMK17/AOryv63fk3BACxNdseLxqN4wn4
+	OZdDaaMlH6KeKvSmncGVNJZfr9UdO8MV2PqLp2gX+DUPISqmWPETl4ZXuh60ATQK8dqU2hWP+x1
+	F9v3gxrU2DdwVE5Rxd9s/Yn4tTz8nXIdf4l3+82rjjNkyH/zDtjBnw8FhiTQGDZgtwjL5rTQ2gg
+	oyZBVhr08lp8LKvd+tfsq6P7pRy8dWbZqGenTSxcnpujW8rtfDVgbSB8jxmBU/gW1zErVyX+yjE
+	joK4b659QGusFglzvSRIU8/Y7IHA+DyEY6+8y4aJrEYLhlXz0C/hTMCaL/Rwvbv5JOWC+Gue8ds
 	=
-X-Received: by 2002:a05:6402:c9e3:b0:6ba:1347:5cd with SMTP id 4fb4d7f45d1cf-6bcc04e445dmr6442875a12.2.1796701241194;
-        Mon, 07 Dec 2026 19:40:41 -0800 (PST)
+X-Received: by 2002:a05:6402:5410:b0:6bc:a8dc:54d9 with SMTP id 4fb4d7f45d1cf-6bcc192c276mr6957053a12.22.1796701246664;
+        Mon, 07 Dec 2026 19:40:46 -0800 (PST)
 Received: from dau-home-pc.. ([95.139.238.191])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bd749898e2sm45452a12.8.2026.12.07.19.40.37
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bd749898e2sm45452a12.8.2026.12.07.19.40.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:40:39 -0800 (PST)
+        Mon, 07 Dec 2026 19:40:44 -0800 (PST)
 From: Anton Danilov <littlesmilingcloud@gmail.com>
 To: netdev-bot+sashiko@kernel.org
 Cc: netdev@vger.kernel.org,
@@ -99,12 +99,12 @@ Cc: netdev@vger.kernel.org,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v8 3/5] ip6_gre: classify the inner packet once on transmit
-Date: Tue,  8 Dec 2026 06:40:08 +0300
-Message-ID: <20261208034018.216108-3-littlesmilingcloud@gmail.com>
+Subject: Re: [PATCH net-next v8 4/5] ip6_gre: go by the inner protocol behind VLAN tags in ip6erspan
+Date: Tue,  8 Dec 2026 06:40:09 +0300
+Message-ID: <20261208034018.216108-4-littlesmilingcloud@gmail.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <179630154116.3146.4207161011188835860@kernel.org>
-References: <20261202123613.1708463-4-littlesmilingcloud@gmail.com> <179630154116.3146.4207161011188835860@kernel.org>
+In-Reply-To: <179630154270.3146.6100860750270294903@kernel.org>
+References: <20261202123613.1708463-5-littlesmilingcloud@gmail.com> <179630154270.3146.6100860750270294903@kernel.org>
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -117,15 +117,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-I kept the patches separate in v9. Patch 3 fixes the length check
-and passes the inner protocol to ip6_tnl_xmit(), which then inherits
-the hop limit without walking VLAN tags after encapsulation.
+I confirmed the PMTU issue on the v8 base (3a3cf3118f1f) and
+repeated the delivery-boundary check on updated net-next d61ae230f2f0
+with and without the full v9 series. With native ip6erspan v1,
+underlay MTU 1400 and encaplimit none, the limits were identical for
+inner IPv4 (DF set) and IPv6 on both fresh kernels. These are full
+inner IP packet sizes in bytes.
 
-You're right about the intermediate state: patch 3 still leaves the
-native ip6erspan dispatch, truncation checks, ICMP error family, and
-the shared MTU floor based on skb->protocol. Patch 4 switches those
-decisions to payload_protocol. I narrowed the helper comment to its
-header guarantees and explained this split in the v9 commit messages.
+                       Largest delivered   First dropped
+  Untagged                          1330            1331
+  One 802.1Q tag                    1326            1327
+
+The advertised MTU remained 1338 on the fresh base and v9. The earlier
+v8 test also showed a difference in feedback for tagged IPv4: the
+base sent no ICMPv4 Frag Needed, while v8 sent one advertising 1338.
+Retrying at exactly 1338 bytes produced another Frag Needed with the
+same MTU. The v9 cover and patch 4 message disclose this remaining
+PMTU issue; the series does not claim to fix that advertised value.
 
 Thanks,
 Anton
