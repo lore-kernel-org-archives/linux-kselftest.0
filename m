@@ -1,82 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746980;
-	b=G0jVNAWKPQqj+TK5IJATWb3G+UDXJ1y3uo/aN/rjOyXgooHOhdl5qbuQVNuTbb7RxICg
-	 8JwZGHMNjf+TY+HLU6hLSDQNRnFnlKUius/CWozRzTSiBl3OYOB2WZtSpz2JqkNvko6NP
-	 ocBKzntVf9xmm1puVjxjOzOsazO7G+PtyvnnMXU51vhweT4RjPYDOXUQx+M18zpmgaaKZ
-	 duW+iTHffSyuqks1h2uSu4R7l2iPdoc9bRJiyWUnw900BtubjI3UvJPCbvHywu00ODqzJ
-	 flA/Rx3Zf60sodJAaz+sHmoVD3uvO8chc3eLs3Whr0S97OngKA5vXah3fEmTcWPdPJQ==
+	t=1796747242;
+	b=Ehvob10J7Z7C8OIigpujec32YW4mymE3yG6+2TVdWeoY2b4GDyEN9IHwWlppwng75j3g
+	 0ZWNmXx4Yq/ikEqXgld75SJPIx5b5eWRDm36+JVOlmc0m/I/ddn/TbxndQVtVmlQK0kmw
+	 ClRWG4iRy6IQKmSc+ye5kwIFR33NHBeIgH18vwisqSfloqD+ZO9HYJKULUeQ21O71w9FE
+	 BleEDhL9BP7UBLkwMvLre3DvC3GCPlbBm7oBz/jLwTNduX4YY3tO7o9N/IoZDrUbwaQqm
+	 oa7jc1NfMzUJKBtlRuYIgyKpHsUdJdOri89CWvjX508tPtotH07S+S0ZmtzPK33sxVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746980;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ms+mD5dLgQTwPGNqFkOGOjDc8LT76vQPOo54DnAT9BI=;
-	b=oaIsKn4qc/2PVuBctI5xqf2L0tdsiCaJqTDu/kGP0j1XW+6JpCjzgOtM2qZOBVJK+onm
-	 tYl7xtuFutf25QqxXLuAQ2OjI1XddTslaqjxO+Xs7XJPViuzBvHlIfBQidNfTunZpt7M2
-	 N/vf9ZLRQRn23QvPR+bcmkdUz1cjALVa+urTLLwU+sEgsOdb4k36mRMtRTTOOCjTizqZu
-	 Y+YCmwc/ujiJKmYCDGohbC51pP2C3y/ABxvlvYSDOREFaFyNvg5rjeFkVx1aRZhWc40nb
-	 1YfJAR0xZ+XFBOeCnaGSl8PWQiI0CozSkFhVdU+jIGv69m7/Rf/ms3go/RRUijMSR3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747242;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
+	bh=dAK4E2W+nmhFMygf4Wo0l0H7Pcwmhl43e6lT7+HvPJE=;
+	b=4zthE3BUCBtJrfXJy4c7/bbmsHAfx2GiwxhHLU3+G32wZ3Bwo47fwgzKoK79yMRgPxnY
+	 qlpsf4FEAMqEuXnT3RxdfRkxucnCtYgRlBSlvOV5S7QYu0HCz3etEPXG1gVYXM0koF5n6
+	 qlYcj3i3HtwTEJW2HrDbX78zMmwmTxKyWPucRXXf44siAd8bfpuvsJx0jX9IH2WwWDuK7
+	 5yTYPAWkftHVuYq3WpDYaR0GJSEUEyJYuVI6XSkeYPsASA6k3A46/2IscAphb5zxr+uY0
+	 UliTvIFkbmaF4zki3wXGxODiaP5qXRGCZsNMSjs+5TPOGuuU/KeH2Lt/BmytTuyCiDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rbAm6Wv0;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DTYyHbpp;
+	arc=none smtp.remote-ip=209.85.221.179
+Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BEDD606A333;
-	Tue,  8 Dec 2026 16:22:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BEDD606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B29E606A32F
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 16:27:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B29E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rbAm6Wv0
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8F0HXA1144305;
-	Tue, 8 Dec 2026 16:22:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=ms+mD5
-	dLgQTwPGNqFkOGOjDc8LT76vQPOo54DnAT9BI=; b=rbAm6Wv02ml2spqm6lLRsX
-	ts1RGg8csQY5M0BeF7t9rDs6fsVzPBp+SgJ9z5Y36RAL+xxd1jKCtHfK4g5FK03o
-	dr30BGwO+bESLa/RtP+BtFRyNCqqqAGQXNxGglBxa7F7a4Zb5fSaFFjl88Yr4RtO
-	Cpfon56GtPHfk7LqKz3ZBz0kyJoJlf91JsA460H/bjr5PYGBzkvOUhhwrNY4s4zk
-	jGMWBdH90sAUfV7mJHpmr8YeiEijTuAwkkb7hmWUgTVZK8z1uWHr+vRTbtttSbFZ
-	TfPfh276pBNN2woC4SgWhaUGuyuFBiPJ/yxhUPPTRB4g50gNLivdAQtAx9enJCIw
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qbmnw-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 16:22:23 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8EnLmE113429;
-	Tue, 8 Dec 2026 16:22:22 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6h0k9-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 16:22:22 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8GMLmQ22872618
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 16:22:22 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id BF5D758058;
-	Tue,  8 Dec 2026 16:22:21 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9B57758062;
-	Tue,  8 Dec 2026 16:22:17 +0000 (GMT)
-Received: from [9.68.10.25] (unknown [9.68.10.25])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 16:22:17 +0000 (GMT)
-Message-ID: <35aeb125-3a01-4422-b0e0-52b2d3769a05@linux.ibm.com>
-Date: Tue, 8 Dec 2026 17:22:17 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DTYyHbpp
+Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5f0339ec561so10466e0c.3
+        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 08:27:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796747241; x=1797352041; darn=vger.kernel.org;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=dAK4E2W+nmhFMygf4Wo0l0H7Pcwmhl43e6lT7+HvPJE=;
+        b=DTYyHbppuypozEzpz/JSJ/EtoZJmqSBPTtcIWPlsaAhfN+aL69LvqVt9wCGLTMfIBs
+         aLD6UlRhYd5ASLe5VRhqC5Zpv399WCDc+IfsxpKq5RlRGg+voHM4sycCoTjHRlgpYIVU
+         wNn60E3Dys1qMRpMDcILNkC0AiXZ1FyPvM/JGZtCmLjFqeIQUoVAWDa++T8iNQdj+tZ9
+         J+hBlSIB/UGAsmQ3zY6sBXt1UhYFRbqheRQ9u75qCfrIKkdyXJTfJAPB2WmgYN3JdFUp
+         Pm6N0n47UZHDKPOBi5snMRY1W7vh2Q7JLOaCT0XuAvc6uyPr3+hMYlPy3GJ0qO9LudG1
+         inMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796747241; x=1797352041;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dAK4E2W+nmhFMygf4Wo0l0H7Pcwmhl43e6lT7+HvPJE=;
+        b=baT2Z8LjDjW4bmyQMSUPWtTE4TRwSnKDbXV7WvnB1oQqZAp+bEV8ftgzeRd8UL4jBO
+         F46P20eXgPu7w4fDs8zZd6oGjZmxlqbwqqkwft+OcotqAjGNyVRZ9qpv3NUmTOCqDoNz
+         VLwhT0uI/utw1yrUPM5aRdGT0xXOrjEHuJWHZt64w57iS+BMdOJtKrZkSRxsVYIv65Un
+         NT7bGN8DlwGEbUY1f6ACHIaGO6Qvp6tdbrqYiQ3O53ip471noQSTd9oLiS+LWE9SDePp
+         8Y67Us70UnXy1cR8q1kT17AO15IU/VlF3R4cu18SUvikWc7CYwH9TCQPloufaWQhKaBz
+         pxmw==
+X-Forwarded-Encrypted: i=1; AL+hErGSnkCoqysQ1XgM6VVwk9mKDIxOTKBtlZCc9k0qoJxgVfdlNTHHEEcBMl46uPRquX9TaGI0/p0KNrnXHZxO8Lw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEjYDWCVNEojLABmcvZs96hhbM+qs4biu/BRmxLGWTFi0tfPjiJ
+	2aVH0MDPDbJfpfzwYGHA/QSRQF2k8HxJit/jw0YBq8ma2DQmn/6c97MG
+X-Gm-Gg: AZFdTZfZD0WQba/n0PCppC/1LrMtMP8WuqHpGSEQogYFPBBUqxnNr6RBzEkz/3cV3Ng
+	XxsgcfbXOEMjsZ/ALNlKid9iKTXg6uPebs/WVROmBNm8QpN9AC8QVtfg+nuclwHL3HpCNgA62EX
+	L11jocukzA5fCtPxyvIxSkbFCknTaeqqJJGi5uq5j3EAQ7J+lhu8SL2S1G1bCPTSOR9J5lBacWj
+	0+efGJw1kXrwqjk2mp+bPOx+OFvmSHUxp+m6L6MRvh6pr3gE0wr7Fl+tRUxiqvfdSoSLpWJ4RpU
+	RbIxTA5T9uVuY3edsKX9A34ahmwgh1TWEAxtA8Q54TGKLf0Zr4hcT5TMWWg2aSP9mmlOsUqrKI9
+	a9tDc2VQVgjqgIoxQRni1uRFORYdSU/V1pEQypxuU5vsRajG5N/zwlLNK5WY9LHK3Z/BOTC9huM
+	DbcRSsR3RiM8ZEe3ueCllohXqeRrvDJ5ybOpBpPSG3rVALG3YJmkJBfOvdPBdYPjq1d8nwG+S/R
+	fhUfb2LgNc8la/gbAoMlHaAEPoI4gqSN8LOX4rNNBa8xExkpg5w+xSy8ETtuwaumExKAevFxaWF
+	3a/lK6aCva/Bz0n7AvLfTuUO0fx3LdUV3Pkah7RknKbdZnBwIyXGB5JmzBam33+ku7ahkq5uNdw
+	1S3lmG/2rByAoOclTaHALjPSumh3W/jh0GDE/9d/ubFSo26iFoww6ZY+PuA==
+X-Received: by 2002:a05:6122:6b08:b0:5f0:3994:62e9 with SMTP id 71dfb90a1353d-5f03994665bmr6469933e0c.11.1796747240863;
+        Tue, 08 Dec 2026 08:27:20 -0800 (PST)
+Received: from [127.0.0.1] (251.204.73.34.bc.googleusercontent.com. [34.73.204.251])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99f22dbbf48sm6655979241.8.2026.12.08.08.27.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 08:27:20 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -85,145 +88,93 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v3 0/8] unwind_user: Minimal DWARF CFI user-space
- unwinding
-To: Ian Rogers <irogers@google.com>, linux-kernel@vger.kernel.org,
-        linux-trace-kernel@vger.kernel.org
-Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org,
-        mingo@redhat.com, tglx@kernel.org, bp@alien8.de,
-        dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
-        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-        linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
-        palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-        linux-riscv@lists.infradead.org, shuah@kernel.org,
-        linux-kselftest@vger.kernel.org, acme@kernel.org, namhyung@kernel.org,
-        linux-perf-users@vger.kernel.org, indu.bhagat@oracle.com,
-        wnliu@google.com, dylanbhatch@google.com, Fangrui Song <i@maskray.me>
-References: <20261207212625.1532012-1-irogers@google.com>
-Content-Language: en-US
-From: Jens Remus <jremus@linux.ibm.com>
-Organization: IBM Deutschland Research & Development GmbH
-In-Reply-To: <20261207212625.1532012-1-irogers@google.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: kK_hBBhGgvD0TK0wRxV1MHhUK3OkPK1j
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1NiBTYWx0ZWRfX4Z1t3sZBPuY8
- I2g6HQlC1Cxu0DAIN1uu6lxFuI1M6sznMCa5LP2GLrdAQREa2hcMnvgjYBh4RuGyIc2Nvvc0kr7
- uux/2mfoq73epc5Ghm262PdE45VaX4MzYI+o+1Dm3qfjfUde9K6fb6immBwZSNreNg/OyN4BzNu
- mi5UECiFli8Mi/GbrWtd22asFyyAeHgqYxL2cwpm2J4XwlzYaq/ZpqXFdHG73wC48unHOvIpiOr
- CGoGb3ucVW+R120GN/JkJo/P3I1HKPI8gZeipcbFEvM2ZIXaq+7FbvwSLvoPM8Sddmyntl4G+/m
- mRGEXs5xQKNSLGBwv2nO0dYxLhzFkkVMtrkw0g9SiNO8cxMaB+XzdzxA2So2S2AIfAKxOSlG7xj
- cuO1Q95yDYWkch3WJr/EwhWspPl+70eksbZDPS8a5UzuSeg4rgJ1/RoLnU8wfUwiFdHVnSxiKfv
- j3Oj+xDR5/bGqsZtV9A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1NiBTYWx0ZWRfXz39ktCnphrnC
- db9HrlaDZRmMaNTzoETfApBTd5vLCrM+4JU2vw/RMVKzOE6fHpTh0S/AFNuk2fwhvys7wIxOO+y
- Z3EM8mCTdAfsptl2K0v287DMs2sEEME=
-X-Proofpoint-GUID: VqJ4jTGga0yP4yDz7DKx1wqNwFTEoodM
-X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b182ec0 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=TOY_8snQAAAA:8
- a=QegZ8fZzAAAA:8 a=VnNF1IyMAAAA:8 a=6ELsBCV_t0xjkEj8AcAA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=1-V9h6BHp-r8_tbamw7_:22 a=_Z14B2EILkUCX44yj2ln:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 clxscore=1011 suspectscore=0 spamscore=0
- impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612080056
+Date: Tue, 08 Dec 2026 08:27:18 -0800
+Message-Id: <DNFHQMBR5QZY.SLQ8NNJ50PN5@gmail.com>
+Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, "Jarkko Sakkinen"
+ <jarkko@kernel.org>, <fsdevel@vger.kernel.org>
+Cc: <bpf@vger.kernel.org>, <containers@lists.linux.dev>,
+ <linux-api@vger.kernel.org>, <linux-arch@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <linux-integrity@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-kselftest@vger.kernel.org>, <linux-mm@kvack.org>,
+ <linux-security-module@vger.kernel.org>, "Aleksa Sarai"
+ <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov"
+ <ast@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Andrii
+ Nakryiko" <andrii@kernel.org>, "Andy Lutomirski" <luto@amacapital.net>,
+ "Arnd Bergmann" <arnd@arndb.de>, "Baolin Wang"
+ <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>,
+ "Christian Brauner" <brauner@kernel.org>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "David Howells" <dhowells@redhat.com>, "David
+ Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>,
+ "Dietmar Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman"
+ <eddyz87@gmail.com>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Eric
+ Biggers" <ebiggers@kernel.org>, "Georgia Garcia"
+ <georgia.garcia@canonical.com>, "Giuseppe Scrivano"
+ <giuseppe@scrivano.org>, =?utf-8?q?G=C3=BCnther_Noack?=
+ <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James Morris"
+ <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe"
+ <jgg@nvidia.com>, "Jeff Layton" <jlayton@kernel.org>, "Jiri Olsa"
+ <jolsa@kernel.org>, "John Johansen" <john.johansen@canonical.com>,
+ "Jonathan Corbet" <corbet@lwn.net>, "Josef Bacik" <josef@toxicpanda.com>,
+ "Juri Lelli" <juri.lelli@redhat.com>, "Kees Cook" <kees@kernel.org>, "K
+ Prateek Nayak" <kprateek.nayak@amd.com>, "KP Singh" <kpsingh@kernel.org>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart Poettering"
+ <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
+ Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau"
+ <martin.lau@linux.dev>, "Matt Bobrowski" <matt@bobrowski.net>, "Mel Gorman"
+ <mgorman@suse.de>, "Michal Hocko" <mhocko@suse.com>,
+ =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, "Mike Rapoport"
+ <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov"
+ <oleg@redhat.com>, "Paul Moore" <paul@paul-moore.com>, "Pavel Tikhomirov"
+ <ptikhomirov@virtuozzo.com>, "Peter Zijlstra" <peterz@infradead.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>, "Serge E. Hallyn"
+ <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
+ Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt"
+ <rostedt@goodmis.org>, "Valentin Schneider" <vschneid@redhat.com>, "Vincent
+ Guittot" <vincent.guittot@linaro.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Zygmunt Krynicki"
+ <zygmunt.krynicki@canonical.com>
+X-Mailer: aerc 0.22.0
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
+In-Reply-To: <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
 
-On 12/7/2026 10:26 PM, Ian Rogers wrote:
-> Overview
-> ========
-> 
-> This RFC v3 series introduces Minimal DWARF Call Frame Information (CFI)
-> user-space stack unwinding (UNWIND_USER_TYPE_CFI) in the Linux kernel
-> for deferred user callchains (unwind_user /
-> PERF_RECORD_CALLCHAIN_DEFERRED) across x86 (64-bit and 32-bit compat),
-> ARM64 (AArch64 and AArch32 compat), and RISC-V (RV64 and RV32 compat).
-> 
-> It enables reliable user-space stack unwinding across unmodified
-> binaries and shared libraries compiled with or without frame pointers
-> (-fomit-frame-pointer), using existing PT_GNU_EH_FRAME (.eh_frame_hdr /
-> .eh_frame) tables without introducing duplicate .sframe sections or
-> requiring new compiler, assembler, or dynamic-loader support.
-> 
-> Following feedback on RFC v2, this series has been narrowed strictly to
-> the core Minimal DWARF CFI interpreter, KUnit tests, user-space
-> unwind_user support, deferred perf_events kselftest, and MAINTAINERS.
-> All kernel-space unwinders, x86/arch .cfi_* assembly annotations, build
-> system changes, and build-time minification have been deferred from this
-> series. The optional standalone host verifier (renamed to verify_unwind
-> and extended with standalone x86-64 ORC verification) is split into a
-> separate companion RFC series.
-> Motivation
-> ==========
-> 
-> 1. Limitations of Frame-Pointer-Only Unwinding
-> ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-> Many Linux distributions, language toolchains, and prebuilt shared
-> libraries compile with -fomit-frame-pointer by default, and even with
-> -fno-omit-frame-pointer, frame-pointer walks miss callers inside leaf
-> functions, prologues/epilogues, and hand-written assembly routines.
+On Tue Dec 8, 2026 at 6:57 AM PST, David Hildenbrand (Arm) wrote:
+> On 12/8/26 15:44, Jarkko Sakkinen wrote:
+>> This is an outcome of my own analysis, which I'm quite happy about after
+>> all this, as I could understand the role of Cells finaly, and harmonize
+>> the architecture accordingly. My personal take is that the sum is better
+>> than its parts.
+>>=20
+>> This is a pretty good ending for this season. I think, despite the mayhe=
+m,
+>> it was good that I took this to the end up to this point. I would never
+>> have been able to understand Cells as well as I do now, and get is
+>> value, if I had not gone through the rabbit hole. I'll just leave it
+>> there.
+>>=20
+>> Hope this provides some insight, regardless of standing point on this
+>> matter. The definition of Cells can be freely corrected as I just wrote
+>> down my informal understanding of it.
+>>=20
+>> Thank you.
+>
+> I think you now sent 5 revisions since a human last replied.
+>
+> Please stop sending new revisions until you received some proper feedback=
+ on the
+> approach from relevant maintainers.
 
-This would be a real benefit for s390, which does not support frame-
-pointer-based unwinding at all and s390-back-chain-based unwinding
-is unreliable and not available in most major distributions:
++1
 
-https://conf.gnu-tools-cauldron.org/opo25/talk/Y3CVHY/
-
-I'll send my s390 support on top of your series soon.
-
-> 3. Core Insight of Minimal DWARF CFI
-> ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-> With upstream deferred user-space unwinding
-> (PERF_RECORD_CALLCHAIN_DEFERRED / task_work) solving the faultability
-> barrier, an in-kernel .eh_frame_hdr / .eh_frame interpreter can match
-> SFrame's safety model by restricting its state machine to CFA, SP, FP,
-> and RA rules (plus AArch64 PAC-RET signing, a 4-entry remember_state
-> stack, and fixed 3-byte pattern matching for DRAP/sigreturn frames)
-> while decoding and ignoring callee-saved GPR spill opcodes:
-> 
->  - O(1) stack memory, zero dynamic allocations, zero locks in the core
->    interpreter, and bounded single-pass forward execution (CIE <= 128 B,
->    FDE <= 4096 B, LEB128 <= 5 B, state stack <= 4) with Spectre v1/v1.1
->    nospec hardening and KMSAN output unpoisoning.
->  - Zero new UAPI and zero libc/ld.so changes: kernel/unwind/user_cfi.c
->    resolves PT_GNU_EH_FRAME on demand from mapped ELF VMAs (vm_pgoff ==
->    0) with a 4-slot per-walk VMA cache and drops mmap_read_lock() before
->    issuing faultable copy_from_user() reads.
->  - Full signal-frame unwinding (including SA_ONSTACK and interrupted
->    leaf functions), 32-bit compat support (IA-32, AArch32, RV32), and
->    per-frame fallback (CFI -> FP -> CFI) across anonymous/JIT VMAs.
-
-I noticed that, unlike GNU linker (ld), the LLVM linker (ld.lld) does
-not generate DWARF CFI for the PLT.  See Fangrui Song's (MaskRay) blog
-entries for the reasons (search for --no-ld-generated-unwind-info):
-
-https://maskray.me/blog/all-about-procedure-linkage-table
-https://maskray.me/blog/stack-unwinding
-https://maskray.me/blog/explain-gnu-linker-options
-
-Can we come up with an architecture hook, that tests whether the IP is
-in the .plt or .plt.got section if there is no DWARF FDE and handle that
-architecture specific?  Although only very few callchains in my testing
-are incomplete, because they terminate in the .plt of a ld.lld-linked
-executable or shared library.
-
-Thanks and regards,
-Jens
--- 
-Jens Remus
-Linux on Z Development (D3303)
-jremus@de.ibm.com / jremus@linux.ibm.com
-
-IBM Deutschland Research & Development GmbH; Vorsitzender des Aufsichtsrats: Wolfgang Wendt; Geschäftsführung: David Faller; Sitz der Gesellschaft: Ehningen; Registergericht: Amtsgericht Stuttgart, HRB 243294
-IBM Data Privacy Statement: https://www.ibm.com/privacy/
-
+Jarkko,
+pls stop cc-ing me or bpf mailing list for all future reposts.
+None of it is relevant to bpf.
