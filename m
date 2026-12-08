@@ -1,63 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796710379;
-	b=hz+c0nYs6M5RoitLLNEr76iGz/fBOxwDPQkrcqLSys2DhMvh/3C1TH+ItY0QIx9yilgy
-	 DgH3VfuXh8/a72nqGP+U7HB2H+V3qVirB49N0wFuSM4kjBgTDrVMaLS3EcBpq7a24/qeR
-	 CwM1B9XXvHVhd8d3Jwd5pEACiAHSV8qCwzno7pTIKDQilVB1C2Mz4B4wQaNQUWR/wttHL
-	 XQEY9XU87FdfZ7SyxI0tnhYH7+lQGcKMPeMaK9dm+pFveOiZ5EIrS3ZSNGFd60mT9jQyd
-	 XLnpzeltU5PNeQpltb/O+ae0WkEq6OpH2BPHUSIfUxlalAGBuPWyVJfl2CfRsldnkkQ==
+	t=1796710511;
+	b=WZgIrrX/HCPJm+ahtocVTKwmGQdNCA0IPhiibADtJLtAfAStxIC+jA3V20IAtTQ3Vbe5
+	 e8RjA3U6y7X5OKCjLrdSz65hGN5X7QBPigOVYViE4nce39Max//qM1ITqS05vMBkOoQpz
+	 DkzAMUIe6OeW/UgGke35D9Q+HnuspSWR8jHm0/O40YW5EnRLFouqGrJNUqPAlNsf7ghpx
+	 Scs9k/I8Rx/nnt/LE73N28/wszgvHa7ljpACyddKl1kpW61yPvkYT0MyFOA5osBW6TPHZ
+	 um2BmlzdVO/ynNDvw//Nby619rLsES1jeUaw3tV90bao1LJr0h5AS/5I3bn3VC0roZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796710379;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PfVlKXsIBkXmuBFbMBsBtdOCZ/C4mY8trExO1ILsRuk=;
-	b=26n45sWjF17fmAGd5OqlZgC7HCYcrUlvUP1VFb4qJzL5Yq4Z1eM7jXgyjss3mTOHNMBe
-	 bQudfavWqqWcw+byc1JQejOAELchWwxz6Gcd/3ruDj2zoYkaSisCFDRzg34/pGnON1O9M
-	 TboyQGtxBjxqYyXXFfkQtAmXKzYHbkugMaa/JonPncxlboLYlvD/zwvLHzsYxv/AK2+hA
-	 Jm92GlWMQ7GZomu4S402kKB50M7YnZyfqrA0/aUEKHC72CK1Fy07wuLdw/ykajB+WPBqh
-	 Sq7FtnfOwyf4/RfdZIayoO/DLqjfEHXYzLVOLLOgt10zsh8ma4TUBjoZMUHmEOxzB/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710511;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=OcGe0dU/10zdprTI3VJ/bOdYRAirZj7H32J5doU+ScU=;
+	b=CsmPG1qsLq+Oq9P6kr3RzaSAOFdABmFryBkE+xY5I7dPxWtrJE5Nj8T4TtxouB1AKFcJ
+	 RrNtsjfIeDlMUqeXaBNIThBD1SnJNu/UFXJlHZnDhiyEbaaDTcnsMaZy4qWGryAuqihbW
+	 iI7FNjjBXlToi5+DP2yvQBwKpHntNzl9U3mkm9zlQqlh0j2k5iti/q4MQxW71uhIcHBGZ
+	 mA3K7e1r7gZvQ78BnVNoIGrN1SJJ/9pOxsKSVPMSU5oeUMBBXPJmDk/drSlRf6S2Pr2aK
+	 oj75p1G3EEEsIG+sulK8iECPtxXV2nIE9Skiq4Ut4PF0D/2TSrpJKuZf/KnkgqI04Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bGuNbgSa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=ugreen.com;
+	spf=pass smtp.mailfrom=ugreen.com;
+	dkim=pass header.d=ugreen.com header.i=@ugreen.com header.a=rsa-sha256 header.s=pkvm2402 header.b=MAUXJNwN;
+	arc=none smtp.remote-ip=54.243.244.52
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33AA0606A32D;
-	Tue,  8 Dec 2026 06:12:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63238606A32F
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 06:15:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63238606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ugreen.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ugreen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bGuNbgSa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EFD81F0092B;
-	Tue,  8 Dec 2026 06:12:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796710378;
-	bh=PfVlKXsIBkXmuBFbMBsBtdOCZ/C4mY8trExO1ILsRuk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bGuNbgSaD+rV96a1Ty1rtUf3T2bPrX7/lNq6HYBM29H0vT+hLZsvio/NfIIM/mBm2
-	 /I+0iQ5LGOdep6LcyRQVc04D/SB16u4UInY7QDJA2kF438D1OvCjh3NQBMAFK4Jah7
-	 DzCNGMwJQCkt2Qe3M8XSZMOyH06D8zoe4xKhcGDc=
-Date: Tue, 8 Dec 2026 15:12:53 +0900
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Daan De Meyer <daan@amutable.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-bluetooth@vger.kernel.org, linux-input@vger.kernel.org,
-	linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
-	linux-serial@vger.kernel.org, oe-linux-nfc@lists.linux.dev,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
-Message-ID: <2026120809-stubble-disloyal-f8c7@gregkh>
-References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
+	dkim=pass (1024-bit key) header.d=ugreen.com header.i=@ugreen.com header.a=rsa-sha256 header.s=pkvm2402 header.b=MAUXJNwN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ugreen.com;
+	s=pkvm2402; t=1796710431;
+	bh=OcGe0dU/10zdprTI3VJ/bOdYRAirZj7H32J5doU+ScU=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=MAUXJNwN53XhsXSZOW+QPEGmg41viIm68CeriqFRk1/TeuaArZ6I9p8eTNstQKpkA
+	 mPWHMW68U6zDHKihx1dMciRGLwpzm35XA9CKkNMBsFhPnbq+/hhhdyHDpMRs3XTgfD
+	 l5IcUyv1IGnOHWKAKY8X0qNusNto/6ImsFeYEa30=
+X-QQ-mid: zesmtpsz3t1796710430te8b94b6d
+X-QQ-Originating-IP: fKOe6JFwLNHICWCRqYWdx8w2X5LuenQcWqCNAUuTUVE=
+Received: from ubuntu404.ugreendc.com ( [113.90.157.158])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Tue, 08 Dec 2026 14:13:42 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 17433501307040869211
+EX-QQ-RecipientCnt: 10
+From: Warren Xiong <warren.xiong@ugreen.com>
+To: akpm@linux-foundation.org,
+	david@kernel.org
+Cc: liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	mhocko@suse.com,
+	shuah@kernel.org,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	Warren Xiong <warren.xiong@ugreen.com>
+Subject: [PATCH] selftests/mm: check mprotect return values in soft-dirty test
+Date: Tue,  8 Dec 2026 14:13:40 +0800
+Message-ID: <28A603EA0DDD56D6+20261208061340.3146-1-warren.xiong@ugreen.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -67,41 +74,72 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:ugreen.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: M9U6erWNshaGc3iUGaBvTNm3pkXuxXQAcYA0tviP0kOJCTuG7iNKR0w/
+	6Uu2DFMF3dEDaMAFSFYNBpZOpCAx5RRjQHqDXYREWPxRvwVmmB+oY5TbGak1q4QvY027R7X
+	52vLTDeN7kHGDkX+UUDBaWeouo/3GrDAlq9fZ6bLKppsKfwX2js+UXF7mIoVK9+4UxWKiGs
+	uXFbulk3ifPioDzK4wnZLK1aNgegH+B+iM+5FafFy7yutYkdOgdDPesx2qbpzfkb1Ws6BFg
+	OLa0plywqevndc/fOjcbuf+BA7w/0yA3zLOsHlgKQWD4HB3VfokpQxuUH+aNBqbAYAM5SXu
+	voDJ4FDuBHwTV/27TOY3WGl+pZVXceHniPumxsjd5reKw4KjK1FZpCkZmKy7t/UpB3sFxwm
+	XRQy+Kqgzh+duRKvm1rlkxwRw+rbJstcWJOZXmb+DLk77s4w01Q5UaeYxCUseY2s46qrerc
+	sGB+lomewGSG0JtV3jVj7MyzblFp5PEP7z9hNC9ksnRjRmfM9VPyV7NjsH0Z6r7/ToRbYtU
+	pm+u30s3brbSGQ2i2dsJ1te4DgV3Q9dVRVWIcv0pnMHTFh/6XWFImH4Qtu9Hz9SR7paSlEW
+	QTToWc0qmeHTU19pN3nTJX5N1QMEO4qZ1S1o0b+xPy5WqqNhbaJQoQa+p6xzve1J1ywDJXe
+	mfKeQBkWWniAXlhirMLEaWGF/1+INVlebCdr9jnKYCTWfS2k4ev/YOvPwYD88YVQvsJ+SOK
+	Jyw/6ZJeNwFdAJsUNGPGSZ5Xw+eWGLJHxNRFRZWPwXcoURScWQhwsuIKinEVaqHaC1b7sOL
+	4h4ZKjJ3VYYj4gu4hg8/dGSow8FLHquuYjw4eq5zzTAVgCHbnfYFPqqlqk3DkG0e7ul8YLl
+	SCrVgzmA4a0JMd4sT15oOqFIsqm5p9ef2b5IRjs7b6jXkKPG9FcBz6P0XS2yGWe+oKpv7hH
+	Cy6jvMlkD28FO1YsgWXUPBMHghEUQIakaCHJcoIz3JaK5CEefCSDX6pkRhJA3oUvopdA7RM
+	37l6gLcM9FRSbqR+hpIfVo/QgcKeQcxSh6MTcv51tYTW/vmksn
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-RECHKSPAM: 0
 
-On Mon, Dec 07, 2026 at 02:32:38PM -0700, Jens Axboe wrote:
-> Hi,
-> 
-> ttys have no way of being told that a single read or write shouldn't
-> block. IOCB_NOWAIT is never looked at, and the files don't set
-> FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
-> io-wq or issues it inline once poll says the tty is ready, where it can
-> then sleep in io_uring_enter().
-> 
-> Patches 1-2 are prep. The line discipline read and write ops get the
-> kiocb rather than the file, and the read op becomes an iov_iter based
-> one, which gets rid of the 64 byte bounce loop and the cookie
-> continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
-> and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
-> FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
-> failing a nowait write with -EINTR because io_uring task work is
-> pending, and patch 6 adds a selftest for the io_uring case.
-> 
-> One behavior change to note from patch 2: with VMIN above 64, a
-> non-canonical read no longer returns after the first 64 bytes.
+test_mprotect() does not check the return values of mprotect()
+when changing a mapping to read-only and back to read-write.
 
-So the goal here is to use io_uring for tty connections?  While that is
-cool, who actually needs this?  Are people doing lots of tty connections
-that they care about the overhead of a normal read/write?
+If the first mprotect() fails, the mapping remains writable
+and the subsequent soft-dirty checks can still pass without
+exercising the intended protection change.
 
-Ok, as I write this, I guess cell modems would care as that's how cpus
-are tied to them for network data, but even then, the overall speeds
-seem quite low to require io_uring.
+Check both return values and abort the test if either call fails,
+matching the existing error handling in test_merge().
 
-Anyway, sashiko turned up a few issues, if you want to address them?
+Tested on x86-64 with Linux 7.0.0-44-generic. All 19 tests pass.
+Temporarily passing an unaligned address to the first mprotect()
+call makes the original test pass while the updated test exits
+with failure.
 
-thanks,
+ChatGPT was used to identify the unchecked return values, draft
+the fix and changelog, and design the fault injection test.
+The submitter reviewed, built and tested the patch.
 
-greg k-h
+Signed-off-by: Warren Xiong <warren.xiong@ugreen.com>
+---
+ tools/testing/selftests/mm/soft-dirty.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/tools/testing/selftests/mm/soft-dirty.c b/tools/testing/selftests/mm/soft-dirty.c
+index e6fe4259b..f9fdf0298 100644
+--- a/tools/testing/selftests/mm/soft-dirty.c
++++ b/tools/testing/selftests/mm/soft-dirty.c
+@@ -167,11 +167,13 @@ static void test_mprotect(int pagemap_fd, int pagesize, bool anon)
+ 	ksft_test_result(pagemap_is_softdirty(pagemap_fd, map) == 0,
+ 			 "Test %s-%s soft-dirty clear after clear_refs\n",
+ 			 __func__, type[anon]);
+-	mprotect(map, pagesize, PROT_READ);
++	if (mprotect(map, pagesize, PROT_READ))
++		ksft_exit_fail_msg("mprotect RO failed\n");
+ 	ksft_test_result(pagemap_is_softdirty(pagemap_fd, map) == 0,
+ 			 "Test %s-%s soft-dirty clear after marking RO\n",
+ 			 __func__, type[anon]);
+-	mprotect(map, pagesize, PROT_READ|PROT_WRITE);
++	if (mprotect(map, pagesize, PROT_READ|PROT_WRITE))
++		ksft_exit_fail_msg("mprotect RW failed\n");
+ 	ksft_test_result(pagemap_is_softdirty(pagemap_fd, map) == 0,
+ 			 "Test %s-%s soft-dirty clear after marking RW\n",
+ 			 __func__, type[anon]);
+-- 
+2.43.0
+
