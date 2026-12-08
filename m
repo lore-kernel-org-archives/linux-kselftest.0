@@ -1,45 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694568;
-	b=j71EQO0eryGkRZNG/LtsIbiTZiA4/mXZ4xiaJpQDRoy/wVDtRtvD8HDLqsTXW/SNNokn
-	 /UyzJfDHa8GDAJZ2I0BAcYMxwU5Ha2exiH1NgNuGhHxTp8aywOTZmVjUBWCdnmZj5Jpdb
-	 pN2aNhUmK568UQNnyvYBJvuy0zeKReS2+w5P5U2oYo+SetM6Ck0TLzI0phiWBxtO884/d
-	 KWRXQ9A4BoBquDrx0nLNRPBsaQNFkXQZJ7K6oFC0raOv/9Y6jM4QDMnNTye9i7+S6MZKc
-	 n0JNOF/87/AAkEctHsarebk7XPouwB9IFGYVsk5TQ7bZuy8/qFOEJO2HZbb+VaaaAZw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694568;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=WsXokDkeRrItwCUGNs3hiJ0PJ6qT78R3dP95B8xCtnQ=;
-	b=iSg29OMoZx2pb+puZyy9mey2suipD69/0Xuv8PQ4K3Xg3rZQI4u+jR+TqU4W2d10kf+x
-	 qkwdOCvIcubWP1c2B88SVMrdA8Suoz2kRI7wgZVHP4HCZVe0OiQ6KDs1w0vZfJto6nUKQ
-	 4YNxZ0933M2VfKVIT6L7MU8ZpQ+sY6tTnU0FHqycc+tdQ/qDBs1+tkBkn+lkpKRdEOjD8
-	 Lnjz/FMnOlePsfPL7hCco8Pg5V32dUC49nJhN1x7ZmOanNWbMy64v/6b0/ACUELUAU/GN
-	 OMFNJD0OQuktp/k9HoUshzzkir4I2RJ59YoXstF4CvY4ci9q0xcOGacTjDxJ1O8LXGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkSHxfFS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796696926;
+	b=tsRaLkJVY46wkfji9Gp85PFYv+B3yf/b/hIoN+KTvbmHmUXy28OfzJbCwWf3HR/iPYTu
+	 mpVduV42AbSR55ult5UeTWLxZ+yVIpsPziDfGB/n7vH0ebeJeQ5ghMs632R5Elqa2IbUq
+	 wk1Vx5j72C7XK1lwxFj/dycvo5WZoSn5w5zUVk1NiHJhsrUybtZ0veLpDWUfaSQYezgqP
+	 +360AcLS0G7HUp5+YWVs2Ob85HYL0Q/FvssEL1e6S+P/cu4CDjo6dtHph1N+OuDukySBL
+	 lYPHOLlLlOb7824/jjoEDlCodtSv/3vfby3ozin6u3gKN0NqzE08jGbzEA/6yf9LD+g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796696926;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=TScjcN5j+YTHdEf1lLH1hs4G1uwahNEWNW47oikrq+A=;
+	b=OyZ3cqhvaffgSQpI3+DEw6UI6hu3NCdJbZUpZqLrkHjYyzhccybsyh6RNHaEFLT/sNMD
+	 +6FYFNZm97EHkxPlf1XdaQFcB5US8bK9uiDzm5C33aV8PMb3N6MnNp8kQTABNeCmBgEvy
+	 lg0Aglslp6DxGFcyO3nWJF/cNbPdKoU5vBKK7+egNid7KiswaIZT6L5Bm8y35yJkmlveq
+	 6BM/4ApjjuS3Np7EWCYpQJqa4bsbTQhu/cJDnRdfsNGLRR5gocAv62PtUFbt4Y6kPVHLv
+	 6bF1fL/YUM0kCRVPkTMRlViPO6pIHK8VrEb0kGEKzbMbzG8t4QHnh1fkPfunXUGO8LQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S+MvO5zB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AADA2606A31D;
-	Tue,  8 Dec 2026 01:49:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F1B0606A31D
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 02:28:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F1B0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkSHxfFS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 339801F0092B;
-	Tue,  8 Dec 2026 01:49:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796694568;
-	bh=WsXokDkeRrItwCUGNs3hiJ0PJ6qT78R3dP95B8xCtnQ=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=fkSHxfFSprt+0Gv+6Yy1qQFtT1bBZ3e1MYs96JBWAzSxIpS/qIZP7EFXVk0E7HOmL
-	 1rPw3DrQi6MggquIwmRrvD++IzKygCVSa4sPojbdXbBB35nZyK+V/ZNd3QIMUK+MZi
-	 4V+i0ATxwwp2KMEYsfhzgZAN4iNoaJ2NyB6mOOCt7forWdREU63YFH8BdpaoJbwPI/
-	 rhJhgYT2CeZcLdRZ9fkhOX8+0qXLpUWZ5uRmEiW+ytn37yP82dkG678M8GLmE8Y33P
-	 IFr4TQaG+sWniejHev06vM5QAJnIiX6Fn+5+Xc46DismMUrt+vHuTL/okCdlwkqc9J
-	 Ht51DMRsxXBlA==
-Content-Type: multipart/mixed; boundary="===============7534714861185836303=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S+MvO5zB
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a42b34e930so3288125f8f.2
+        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 18:28:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796696924; cv=none;
+        d=google.com; s=arc-20260327;
+        b=X7xWGzU1tJhvgUWbx2Mp+e0txK3a26cmTupTS/xmpy7dM1iWIKQJoepc5qH/aqphgQ
+         1Ytx8IPsjw0l6vf4BBC88CCfJdq3ACtfYUxH77yOZrvtxUzZYAiGQxF+vPGxtZOOov21
+         70l/E4UoOjP81Og6Gxps+XdJ5wcT+M3SI+TbDSf49IEHT6ggFqfhggejHFqViOv/+DQ8
+         SQtcaHYDwWbSPnxMi0j70nKfJbiC8ADVC9LcBZn/5YcYwhpYvv8924kX7dbeWg7mpG5z
+         1BJmyyimnk++N5DmatShkpLZh6XhIKLP1Vh66Va0eyyKQSnszDHfFG7Vbhhl/BDLjS8v
+         AM4A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=TScjcN5j+YTHdEf1lLH1hs4G1uwahNEWNW47oikrq+A=;
+        fh=by4OWOQi1is5LA2VCz3Oe9Z7appPPjXCsMMjrJ3eeAc=;
+        b=Glc4XRbLnAcaZwSw5pEy2VJpbpoDpEHvbZAHZOCWPr4juiH2121zuX8YoJDVgK4NAK
+         70To9n6k+PUVGHJmcjfziMTMzQFExAmQBJ8XeaVT5U1s+6sQuhXyXCmnZJn5wP0hXRr6
+         kBoCrG/IFQ0uzb9C9tVmGckqE282Vh5HRJFLz2gpAtdzFNdDWXlzWCSzA8AARFXyOQG9
+         TJOYubLvcNTjdg6un5Vsw4dheyPvJnhgBKcrlnH2uExMbSGLW9HWpqwYWMNhxwdU0IkO
+         v2JlVEBd06xLwhVWW4RxKJuBmq70Bbdk+VvDeLWIU9HOcBxP8pKrtG7orYd2i/z/hJmy
+         SZOg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796696924; x=1797301724; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TScjcN5j+YTHdEf1lLH1hs4G1uwahNEWNW47oikrq+A=;
+        b=S+MvO5zBBQnhqgu0wCK9rhIhqyW+dg9Nk629aPAW5TNHSQfbKECurrBfKWXcpEduBD
+         5wUa2kzxBwzSrWnusS/L9CMTTKzoohEDolol8pO8C+J+PQyA3M9cX0oZ4kbumYTNmM0k
+         k/KMi+sCrbj3ptorfftmZUSSxkTNwQZCBDSF43QcUOlsT89ThWWWxNT6W6DI7RU3iyn1
+         29ZWYvsOKBXeXP8swTOF7w5CagbujW/OrAx3pu/At66FnrdmSDoQciSjiq+f6gJnY1pX
+         DWMFlOjsJada215F/bvOza4QhB8A/QZfkVFKmNKwUkP1yal26ZxeWk860zY7aI7owi3R
+         TJZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796696924; x=1797301724;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TScjcN5j+YTHdEf1lLH1hs4G1uwahNEWNW47oikrq+A=;
+        b=xfLTyrfopQOD86qgC/NkUDDW7PxXl3xT7GZ99Pkc/U6SrjfJPgNl/o+dqNWob62Vnk
+         arRWd2A2jFXwluq1/Lq7FzicN8lHfizvuzzLGelXCdC73JeiXEnK8sYHYoYDiIiO93AD
+         eKDNY08Bmc7zETs1XAmOW790vJEWUuKUQt3esIRsvj5L3RPLa+V8a6zSqfol7axFqAty
+         +/5T1O1K+qRX+OkQG7tIi/rgaeqp5ImvNjyVxxJ/r049RHHcnROA4mhtEyQxKQEIe9Uv
+         IIY7iYdIA9639+/7ONzkadlkXiOjQC2UCyqgn06WmTqsz4v+hQ8NXi6/DWha/f+rB+QX
+         k8uA==
+X-Forwarded-Encrypted: i=1; AL+hErGip8GNvSz/MLP4vhYa70XND6iSoz4gC2GC0aYrPHwPLQoU0RjO5U9OmyMVcTpY4+iUjfkRLM+ihX4RwjkFBgg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z87CdKmghaEIgxzzRP2diSG8T4zpIaCOaHjOpORsOUbj0ScS/kj
+	w7ld5mGq6TdxaQLz4cXx3jNkipyy9y+llHLi9ODZIlH+j2YGOyMsLTj1RMhtaLrsHpQDLwcShxT
+	U2vURPcZQlPyl6X4jvT4YsqkPj9pd3M4=
+X-Gm-Gg: AZFdTZcgVDzIQb/GUnEJco14SYoPq70HfeY5uYDihUgY5jh5sTM+WUrIEe6/rtYPZks
+	6Rxh/FqOoyHTXN1KVy0oTSkn4Gcf293+R+T9GY2HKD7+eBG4LKwbUZKPqWkw2kFIz/g+eaDpmph
+	dejVef1nPYPzcoLnSGzftN2+nHGKeIJh3Anh5688kDylxHgB1sHrPkD3+lmw4IcoOr/bXLOXN50
+	B8DrKCalIts4iyvnvva10JqfvWBQlDSlUO8ZOrpY+HFpgHLta7YS53yj5+Mf5OM00UD3vIXY8rk
+	koRqJ1/6ocWSMPmfwkTtII9NeQk/PlmimvpieByj37IwTSTt9oDZ7Rx/JYrmgP+yVCu+AD1fJjn
+	xnrNagYHuR4uzlZJbEw8Thg/4Rr/sj14aXWUAQhj3/U3r0plNEoU6P8op0Xn2uKLaBG2wEB0f9a
+	KYFNHWpMElPx2FTEMrCA==
+X-Received: by 2002:a05:600c:848d:b0:4bb:694e:496c with SMTP id
+ 5b1f17b1804b1-4bbeb8ae760mr224904245e9.22.1796696923367; Mon, 07 Dec 2026
+ 18:28:43 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -49,111 +105,152 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <9b1c4bca38daf1234599e12225a5575502aaa57bbc83e3348e038918d3ccbbb9@mail.kernel.org>
-In-Reply-To: <20261208010400.2462647-2-stephen.s.brennan@oracle.com>
-References: <20261208010400.2462647-2-stephen.s.brennan@oracle.com>
-Subject: Re: [PATCH bpf-next 1/6] libbpf: Deduplicate VARs, respecting DECL_TAG
-From: bot+bpf-ci@kernel.org
-To: stephen.s.brennan@oracle.com,bpf@vger.kernel.org,linux-arch@vger.kernel.org,linux-debuggers@vger.kernel.org,linux-doc@vger.kernel.org,linux-kbuild@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-modules@vger.kernel.org
-Cc: atomlin@atomlin.com,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,arnd@arndb.de,daniel@iogearbox.net,da.gomez@kernel.org,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,jolsa@kernel.org,corbet@lwn.net,memxor@gmail.com,mcgrof@kernel.org,martin.lau@linux.dev,nathan@kernel.org,nsc@kernel.org,petr.pavlu@suse.com,rdunlap@infradead.org,samitolvanen@google.com,shuah@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.s.brennan@oracle.com,yonghong.song@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  8 Dec 2026 01:49:25 +0000 (UTC)
+References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
+ <20261201161815.1637481-6-kunwu.chan@gmail.com> <4bf8cc09-20a9-42af-a04d-b640b785a32d@paulmck-laptop>
+In-Reply-To: <4bf8cc09-20a9-42af-a04d-b640b785a32d@paulmck-laptop>
+From: KunWu Chan <kunwu.chan@gmail.com>
+Date: Tue, 8 Dec 2026 10:28:31 +0800
+X-Gm-Features: Aa3M54oSN_uGoSpq0eRnpdw5Pa9Xym5MIsqJQgqmqXX4UL_cmf6asFFeZ86xvGw
+Message-ID: <CAN_Opa-P3Gv3z4OWpQ-8Duzx3oyZORoAsXYQLwWqLKfScaYauA@mail.gmail.com>
+Subject: Re: [PATCH 05/17] rcutorture: Add selftests for console writer progress
+To: paulmck@kernel.org
+Cc: rcu@vger.kernel.org, dwmw2@infradead.org, jiangshanlai@gmail.com, 
+	josh@joshtriplett.org, work@onurozkan.dev, rostedt@goodmis.org, 
+	mathieu.desnoyers@efficios.com, dave@stgolabs.net, jfern@kernel.org, 
+	frederic@kernel.org, neeraj.upadhyay@kernel.org, boqun@kernel.org, 
+	urezki@gmail.com, qiang.zhang@linux.dev, puranjay@kernel.org, 
+	shuah@kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
---===============7534714861185836303==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Tue, Dec 8, 2026 at 2:46=E2=80=AFAM Paul E. McKenney <paulmck@kernel.org=
+> wrote:
+>
+> On Wed, Dec 02, 2026 at 12:18:03AM +0800, Kunwu Chan wrote:
+> > Cover legacy writer-progress detection in parse-console.sh before
+> > changing how it compares or interprets counters.
+> >
+> > Require each parser invocation to exit successfully, then check the
+> > diagnostic generated for that case.  Clear any previous diagnostic so a
+> > reused result directory cannot supply a stale expected failure.
+> >
+> > Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+> > ---
+> >  .../bin/parse-console-progress-test.sh        | 72 +++++++++++++++++++
+> >  1 file changed, 72 insertions(+)
+> >  create mode 100755 tools/testing/selftests/rcutorture/bin/parse-consol=
+e-progress-test.sh
+> >
+> > diff --git a/tools/testing/selftests/rcutorture/bin/parse-console-progr=
+ess-test.sh b/tools/testing/selftests/rcutorture/bin/parse-console-progress=
+-test.sh
+> > new file mode 100755
+> > index 000000000000..bc51b598291c
+> > --- /dev/null
+> > +++ b/tools/testing/selftests/rcutorture/bin/parse-console-progress-tes=
+t.sh
+> > @@ -0,0 +1,72 @@
+> > +#!/bin/bash
+> > +# SPDX-License-Identifier: GPL-2.0-only
+> > +#
+> > +# Check writer progress through parse-console.sh and its diagnostic fi=
+les.
+> > +# Usage: parse-console-progress-test.sh [parse-console.sh [result-dire=
+ctory]]
+> > +#
+> > +# Author: Kunwu Chan <kunwu.chan@gmail.com>
+> > +
+> > +set -u
+> > +
+> > +bindir=3D"$(cd -- "$(dirname -- "$0")" && pwd)"
+> > +parser=3D"${1:-$bindir/parse-console.sh}"
+> > +if test "$#" -gt 1
+> > +then
+> > +     t=3D"$2"
+> > +     mkdir -p "$t"
+> > +else
+> > +     t=3D"$(mktemp -d "${TMPDIR-/tmp}/parse-console-progress-test.XXXX=
+XX")" || exit 1
+> > +     trap 'rm -rf "$t"' EXIT
+> > +fi
+> > +mkdir -p "$t/tmp"
+> > +t=3D"$(cd -- "$t" && pwd)"
+> > +nchecks=3D0
+> > +nfailed=3D0
+> > +
+> > +stats () {
+> > +     printf '[   %s] srcud-torture: rtc: ffff888012345678 ver: %s tfle=
+: 0 %s\n' \
+> > +             "${3:-5.000000}" "$1" "$2"
+>
+> The point of this is to generate fake console.log data to test the
+> torture-tests' console-progress checks?
+>
 
-> libbpf: Deduplicate VARs, respecting DECL_TAG
+Yes. Each call to stats() generates one writer-stat line for a synthetic
+console.log. For example, legacy-stall gives parse-console.sh two samples
+with "ver: 106" followed by the SUCCESS line, then checks for "GP HANG"
+in console.log.diags.
 
-TL;DR: btf_dedup_vars() may merge a split-BTF VAR into a base VAR, which
-btf__distill_base() rejects with -EINVAL, so resolve_btfids could fail
-out-of-tree module builds.
+Thanks,
+Kunwu
 
-> diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
-> --- a/tools/lib/bpf/btf.c
-> +++ b/tools/lib/bpf/btf.c
-
-[ ... ]
-
-> +static int btf_dedup_vars(struct btf_dedup *d)
-> +{
-
-[ ... ]
-
-> +		d->map[id] = id;
-> +		if (id >= d->btf->start_id) {
-> +			for_each_dedup_cand(d, entry, h) {
-> +				cand_id = entry->value;
-> +				cand = btf_type_by_id(d->btf, cand_id);
-> +				if (!btf_is_var(cand) || !btf_equal_common(t, cand) ||
-> +				    btf_var(t)->linkage != btf_var(cand)->linkage ||
-> +				    count != starts[cand_id + 1] - starts[cand_id])
-> +					continue;
-> +				for (i = 0; i < count; i++) {
-> +					struct btf_var_tag *a = &tags[starts[id] + i];
-> +					struct btf_var_tag *b = &tags[starts[cand_id] + i];
-> +
-> +					if (a->name != b->name || a->kflag != b->kflag)
-> +						break;
-> +				}
-> +				if (i == count) {
-> +					d->map[id] = cand_id;
-> +					break;
-> +				}
-> +			}
-> +		}
-
-Can a split VAR now be merged into a base VAR here, since cand_id is not
-restricted to cand_id >= start_id?
-
-Before this patch VARs were self-canonical, so a split DATASEC only ever
-referenced split VARs.  After remap, a split DATASEC entry can point at a
-base VAR id.
-
-btf__distill_base() does not handle that.  btf_add_distilled_type_ids()
-rejects any reference from a split type to a base type whose kind is not
-on its list, and BTF_KIND_VAR is not on it:
-
-		default:
-			pr_warn("unexpected reference to base type[%u] of kind [%u] when creating distilled base BTF.\n",
-				*id, btf_kind(base_t));
-			return -EINVAL;
-
-btf_add_distilled_types() has no VAR case either.
-
-This sequence exists in-tree.  scripts/Makefile.btf adds --distill_base
-to RESOLVE_BTFIDS_FLAGS for KBUILD_EXTMOD builds, and scripts/gen-btf.sh
-runs pahole with --btf_base vmlinux (with the 'var' feature, so per-CPU
-variables are encoded) and then resolve_btfids.  In resolve_btfids,
-finalize_btf() calls btf__dedup(obj->btf, NULL) followed by
-btf__distill_base().
-
-For example, an out-of-tree module with a static DEFINE_PER_CPU(int, x)
-whose name, type and linkage match a vmlinux per-CPU variable would have
-its VAR merged into the vmlinux VAR.  The module's .data..percpu DATASEC
-then references a base VAR, distillation fails with -EINVAL, and
-resolve_btfids aborts with "FAILED to distill base BTF", failing the
-module build.  Any other caller of btf__dedup() followed by
-btf__distill_base() on split BTF would hit the same thing.
-
-The commit message does not mention that split VARs can be merged into
-base VARs.  Later commits in the series make this more likely:
-5b88780736e3 ("kbuild, btf: Add global variable BTF as a tristate")
-enables pahole global_var, so common names such as 'static int debug' get
-BTF, and 8d41401d58da ("resolve_btfids: Split global variables into a
-separate BTF file") allows DATASEC entries pointing at base VARs
-(vsi[j].type >= start_id).  No commit in the range updates
-btf_add_distilled_type_ids() or btf_add_distilled_types(), and
-finalize_btf() still runs btf__distill_base() before the split.
-
-Should split VARs only be matched against candidates with
-cand_id >= start_id, or should the distill code be taught to carry
-referenced base VARs into the new split BTF?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47961478421
---===============7534714861185836303==--
+>                                                         Thanx, Paul
+>
+> > +}
+> > +
+> > +check () {
+> > +     local name=3D"$1" expected=3D"$2" pattern=3D"${3:-.}" actual stat=
+us
+> > +     local dir=3D"$t/$name"
+> > +
+> > +     mkdir -p "$dir"
+> > +     cat > "$dir/console.log"
+> > +     printf 'srcud-torture: End of test: SUCCESS\n' >> "$dir/console.l=
+og"
+> > +     rm -f -- "$dir/console.log.diags" || exit 1
+> > +     # The parser reports these console failures through its diagnosti=
+cs.
+> > +     TORTURE_SUITE=3Drcu LC_ALL=3DC TMPDIR=3D"$t/tmp" PATH=3D"$bindir:=
+$PATH" \
+> > +             bash "$parser" "$dir/console.log" "$name" > "$dir/output"=
+ 2>&1
+> > +     status=3D$?
+> > +     printf '%s\n' "$status" > "$dir/exit-status"
+> > +     actual=3Dpass
+> > +     if test -s "$dir/console.log.diags"
+> > +     then
+> > +             actual=3Dfail
+> > +     fi
+> > +     nchecks=3D$((nchecks + 1))
+> > +     if test "$status" -eq 0 && test "$actual" =3D "$expected" &&
+> > +        { test "$expected" =3D pass || grep -Eq "$pattern" "$dir/conso=
+le.log.diags"; }
+> > +     then
+> > +             echo "ok $nchecks - $name"
+> > +     else
+> > +             echo "not ok $nchecks - $name (parser exit $status, $actu=
+al, expected $expected)"
+> > +             cat "$dir/output"
+> > +             if test -f "$dir/console.log.diags"
+> > +             then
+> > +                     cat "$dir/console.log.diags"
+> > +             fi
+> > +             nfailed=3D$((nfailed + 1))
+> > +     fi
+> > +}
+> > +
+> > +check legacy-progress pass < <(stats 106 ''; stats 107 '')
+> > +check legacy-stall fail 'GP HANG' < <(stats 106 ''; stats 106 '')
+> > +check legacy-regression fail 'BAD SEQ' < <(stats 107 ''; stats 106 '')
+> > +check legacy-nonnumeric fail 'BAD SEQ' < <(stats 106 ''; stats broken =
+'')
+> > +check legacy-initial-zero fail 'BAD SEQ|GP HANG' < <(stats 0 ''; stats=
+ 1 '')
+> > +
+> > +echo "1..$nchecks"
+> > +test "$nfailed" -eq 0
+> > --
+> > 2.43.0
+> >
