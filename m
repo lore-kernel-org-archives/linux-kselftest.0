@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796762088;
-	b=POH041J6va5Lj+iceyHdUGmgPxJczucHyJ3uU/te284BpE5AfHpLAEJtO1BQP2XVaJbg
-	 TbXrEfe6dwwPH2fo6ZXe7oYrKEKHiKFbPPMVnV59hNSdH9JLjewFCuGh5T7qA+UtevKM/
-	 Te/IZpg4GV5PvddfKPokHSbAAldOUclo3ouyLH6KnpqFMjKTxvopeGCDUQuXjrtFVcgDW
-	 RZmNLsquQL9pZNi8bSat6xIyFIUor4IMCGGMny3kiaKwrGD2Iva/Ntqx60LKghZ5iEUzx
-	 pUCQvXiIRreTKDs1BltPHnTvfHPdkiY2ezYVDv2TBf19t54OZolCVSfv/upSvx93e0Q==
+	t=1796762089;
+	b=KIQZUhw+f07+P5eQQ4zYJsWhi+0fWeG9bqhCPX/ccUYOGZHMIO7ttDkVs4qmei5wyvL0
+	 u0zx3AudbbnaS9zXUAttFO536R3UViYJl9mJQQkGTdeSyHCeEVQ2tpl3WsR+UzyIi7Zb4
+	 F024shwuvfTvF6FcuugbdPFgltVA/RwQQ5zS/zwHcRpkJj0U6VUKdPQE9Cd1Ta1Rh6yL/
+	 BHA49aEHUGCl7ExdW2Gh7EA0J5tgh9XUCQIKhhe5a7lixa/bavcDQGK6iWx2+vnyh1NZC
+	 JvlUviGrx/DWv8K8gs18QyBpP8CQYrX/iycsQhBRyfN53OFKBDkVBkefHS34xE9udzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762088;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762089;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=RRQI6RQb8SGQyGSkTrODIf7PRAc98Jtj2E1T7b74uGg=;
-	b=CGfKMy5ML1rgy/GCmTWhELX4NdWTWv6rBRRJc8v8DqOYWpPqbAAgdxVqhe9E4XhRmkQG
-	 89ivtkNSsiFj6xPhzg2nu58C7qFnIJfrF3svFkEB2VM6HsN8R2c21X90eP78K2KU/8BvL
-	 2CUbV7TlvwKNW76ABAxlSmrpHqvZTBpAq0/iuxrEAWTmi/ZSDKu9mbTlcrEm9RO60U6iW
-	 AxL7M/vj0d/mjxOGL/G5M/jALfQcs/WI7Gbn9d3TvEOC6Vty7M29t1QVz9zGstl0+sSP7
-	 YLc+W1BAJ7auuV8T6j8N9ONOV0ifPkAYB7qi4zMoBLtkaVAnJQAktbmbCz3F7qcMsug==
+	bh=NewqDagI7E1V7tTJqmN5GHCIos6dnvanaktEFszdruE=;
+	b=TaVXmNmZE/5gmDRsQDye/AviqNSj3C1PNI1urgkIMrqv+kV9XXA6hED7Y+mPHGCM2KB+
+	 +FwOYisr+4btaqc1t77vRnEr3ji+trhpn1DHZXaq9M8JA4mp2Jik8Y+X3mwdOaPlzPpU6
+	 0YQf/7PtKGJKDhyBmhIXygcUrvHnGtk74v+LLOGgR816AzUdocqUe3hxXPwdnUsQtfTpU
+	 zRFB3Jq32r0KKN361dgyOkU/HU2Yh4LKR1+j47v3BZxn1bWULDK0a/mDITtZL9L9XmjCY
+	 KCBL5IsWRDoEx21oT8UBIURCxsJpKg5l8aMaP1V+zYlvq9grpQp82JVf6nAeT76YvzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BdqeC8s8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6fe7BIW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE8F0606A696;
-	Tue,  8 Dec 2026 20:34:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B73CF606A69C;
+	Tue,  8 Dec 2026 20:34:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BdqeC8s8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B11C31F00A18;
-	Tue,  8 Dec 2026 20:34:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6fe7BIW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCB621F00936;
+	Tue,  8 Dec 2026 20:34:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796762088;
-	bh=RRQI6RQb8SGQyGSkTrODIf7PRAc98Jtj2E1T7b74uGg=;
+	s=k20260515; t=1796762089;
+	bh=NewqDagI7E1V7tTJqmN5GHCIos6dnvanaktEFszdruE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BdqeC8s8NlFh3byzxjsBa1c26muipD5lJuiFR69wjS1q0WOkQmb9jI8CnTa+mPZC6
-	 7NMsFjk9pL2hrMzlBVJh8vlqOfsxK52Ehl7/+BeuYfdzSxG1tGilnnaMKlMyu7+I8L
-	 EZsrWOsXOiMdVK9YybP4Vaa55CxXyICJs/x5AwNq0YadPWVSY57mcOXl6HtV3JADSs
-	 t0na09mS8EF71+P2y8+chxIDi8gTuZmisqCbCALgRiUESdp9rzYHktZThtMvPNanH6
-	 mm63s5L3mz2FGDk9IYvWIKITtxDpuaGgh2z5mrbIJ9k64F2jN8uci8XaVNC5P9je4O
-	 2s1XxPqbk2Gdg==
-Subject: Re: [PATCH net-next v2 06/11] selftests: drv-net: tc_flower_police:
- Test police parameters
+	b=K6fe7BIWR4XjHmBg5SNlueGpa+fwCzlC5kWWXrWGJvD4g8Czm14FJPUpRwa0pqBos
+	 li088OV4IDGQET2Gaut7qA+73gSwiac/E/8EA7fV8fxVu+Y7f6urAK7+X4IhRPRF4B
+	 l384zvqiOihxDEAcfIkc/IcEFkQ4wne29u9dgAhlE+hqXhEOebWpc17JzgSnEl7LMK
+	 3m49OuTDV/QgR2FVlGSc6Z4WQ1QYXZ4oo3xryo++t/6fIJsUyK7DYzjzHk+qeQeMCr
+	 WlQEclgseHcszGPZVN2HVEKNSgPUiqoroi3M0hESxCZlHcsdNSTtRsVC5TtPEPyIR2
+	 30ej5aAOIU2aw==
+Subject: Re: [PATCH net-next v2 09/11] selftests: drv-net: tc_flower_police:
+ Test policing across reconfiguration
 From: netdev-bot+sashiko@kernel.org
 To: mohsin.bashr@gmail.com
 Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 08 Dec 2026 20:34:47 +0000
-Message-ID: <179676208725.3148.2889622465715637499@kernel.org>
-In-Reply-To: <20261207053305.1619757-7-mohsin.bashr@gmail.com>
-References: <20261207053305.1619757-7-mohsin.bashr@gmail.com>
-X-sashiko-severity: Low
+Date: Tue, 08 Dec 2026 20:34:48 +0000
+Message-ID: <179676208845.3148.3665003690291604874@kernel.org>
+In-Reply-To: <20261207053305.1619757-10-mohsin.bashr@gmail.com>
+References: <20261207053305.1619757-10-mohsin.bashr@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -64,179 +64,144 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-- [Low] In police_params()
-  (tools/testing/selftests/drivers/net/hw/tc_flower_police.py, lines…
-- [Low] The peakrate variant of police_params (tc_flower_police.py, lines
-  339-342) sets rate = OFFERED_MBIT*2 = 400mbit and peakrate = RATE_MBIT…
-- [Low] The commit message says 'A rejected rule must not be left
-  behind'.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] police_ring_size() in
+  tools/testing/selftests/drivers/net/hw/tc_flower_police.py computes…
+- [Medium] selftests: drv-net: premature defer() in
+  police_channels()/police_ring_size()
 
 --
 
-selftests: drv-net: tc_flower_police: Test police parameters
+selftests: drv-net: tc_flower_police: Test policing across reconfiguration
 
-This adds a police_params test to tc_flower_police.py. Its variants cover
-the pipe exceed action, peakrate, overhead and packet rate. If the device
-offloads the rule, the measured rate is checked against the expected value.
-If the device rejects it, the test checks that no filter was left behind and
-then skips.
+This commit adds four tests to tc_flower_police.py. They check that a
+policing rule keeps limiting traffic after the channel count changes,
+after the RX ring size changes, and after a link flap. A fourth test
+checks that a rule added while the link is down takes effect once the
+link comes back up.
 
 > diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-> index 6d99fe036ae6b..c1ec94af638c5 100755
+> index ee58885579f65..f6e966f998d45 100755
 > --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 > +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 
 [ ... ]
 
-> @@ -330,6 +331,44 @@ def police_dst_prefix(cfg):
->          ksft_pr("LOCAL_PREFIX_V6 is a /120, shorter masks not checked")
->  
->  
-> +@ksft_variants([
-> +    KsftNamedVariant("exceed_pipe",
-> +                     f"{_police(RATE_MBIT, exceed='pipe')} "
-> +                     f"{_police(RATE_MBIT // 2)}",
-> +                     RATE_MBIT + RATE_MBIT // 2),
-> +    KsftNamedVariant("peakrate",
-> +                     _police(OFFERED_MBIT * 2,
-> +                             extra=f"peakrate {RATE_MBIT}mbit mtu 65535"),
-> +                     RATE_MBIT),
-
-[Severity: Low]
-Can this variant tell correct tc peakrate semantics apart from a trTCM
-style meter?
-
-Here rate is OFFERED_MBIT * 2 (400mbit) and peakrate is RATE_MBIT
-(100mbit), and 200 Mbit/s is offered. In tcf_police_act(), a packet
-conforms only if every bucket is non-negative:
-
-net/sched/act_police.c:tcf_police_act() {
-    ...
-	if ((toks | ptoks | ppstoks) >= 0) {
-    ...
-}
-
-So the expected result is about min(rate, peakrate), which is 100 Mbit/s.
-
-A color-blind RFC 2698 meter with CIR=400 and PIR=100 that forwards
-yellow packets also passes about 100 Mbit/s here. Traffic above PIR is red
-and the rest is green.
-
-In the more common rate < peakrate < offered setup, the two
-implementations would give clearly different rates. That setup is not
-tested.
-
-RFC 2698 also requires PIR >= CIR. Hardware that enforces this would
-reject the rule, and the case would skip instead of measuring peakrate.
-
-Today every in-tree driver that inspects act->police.peakrate_bytes_ps
-rejects it (mlx5, mlxsw, nfp, otx2, ocelot, sparx5, lan966x, enetc,
-sja1105, cxgb4, airoha, motorcomm, cpsw, am65-cpsw). So the variant
-always skips for now, and this only matters for future drivers.
-
-Would setting rate below peakrate, and peakrate below the offered load,
-cover this better?
-
-> +    KsftNamedVariant("overhead",
-> +                     _police(RATE_MBIT, extra=f"overhead {UDP_PAYLOAD}"),
-> +                     RATE_MBIT * IP6_PKT_LEN / (IP6_PKT_LEN + UDP_PAYLOAD)),
-> +    KsftNamedVariant("pkts_rate",
-> +                     "action police pkts_rate 1000 pkts_burst 100 "
-> +                     "conform-exceed drop/ok", 1000 * IP6_PKT_LEN * 8 / 1e6),
-> +])
-> +def police_params(cfg, action, expect):
+> +def police_ring_size(cfg):
 > +    """
-> +    Check police parameters beyond the rate and burst. A device that
-> +    offloads the rule must limit the traffic as configured. A device may
-> +    reject it, and the case is then skipped.
+> +    Check that a police rule keeps working after the RX ring size changes.
 > +    """
 > +    _setup_clsact(cfg)
+> +    ehdr = {"header": {"dev-index": cfg.ifindex}}
+> +    try:
+> +        rings = cfg.ethnl.rings_get(ehdr)
+> +    except NlError as ex:
+> +        raise KsftSkipEx("ring-get not supported by device") from ex
+> +    if "rx" not in rings or "rx-max" not in rings:
+> +        raise KsftSkipEx("Device does not report its RX ring size")
+> +    cur = rings["rx"]
+> +    new = cur * 2 if cur * 2 <= rings["rx-max"] else cur // 2
+> +    if not new:
+> +        raise KsftSkipEx("Cannot change the RX ring size")
+> +
 > +    rule, dst = _dst_ip_rule(cfg)
-> +
 > +    _check_baseline_rate(cfg)
-> +    added, err = _try_filter(cfg, rule, action, pref=10)
-> +    if added:
-> +        got = _iperf3(cfg, dst, OFFERED_MBIT)
-> +        _check_rate(got, expect, "policed flow")
-> +        return
-> +
-> +    if _filter_info(cfg, 10) is not None:
-> +        raise KsftFailEx(f"Rejected filter left behind: {err}")
+> +    _add_filter(cfg, rule, _police(RATE_MBIT), pref=10, dst=dst)
+> +    defer(wait_file, f"/sys/class/net/{cfg.ifname}/carrier",
+> +          lambda x: x.strip() == "1", deadline=30)
+> +    defer(cfg.ethnl.rings_set, ehdr | {"rx": cur})
+> +    try:
+> +        cfg.ethnl.rings_set(ehdr | {"rx": new})
+> +    except NlError as ex:
+> +        raise KsftSkipEx(f"Cannot change the RX ring size to {new}: "
+> +                         f"{ex}") from ex
+> +    wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
+> +              lambda x: x.strip() == "1", deadline=30)
+> +    ksft_eq(cfg.ethnl.rings_get(ehdr)["rx"], new, "RX ring size")
 
-[Severity: Low]
-The commit message says:
+[Severity: Medium]
+Can the restore queued here turn an intended skip into a failure?
 
-  A rejected rule must not be left behind.
+Both defer() calls are registered before channels_set(new) is known to
+have succeeded. Take a device whose driver implements get_channels but
+not set_channels. channels_get() succeeds, channels_set(new) fails with
+-EOPNOTSUPP, and the except NlError path raises KsftSkipEx as intended.
 
-Can this check fail because of anything the driver does?
+ksft_run() then calls ksft_flush_defer(), which runs the queued
+channels_set(ehdr | {"combined-count": cnt}). Even though cnt is the
+unchanged value, this is not a no-op. ethnl_default_set_doit() calls
+ops->set_validate() before ops->set(), and ethnl_set_channels_validate()
+returns -EOPNOTSUPP whenever set_channels is NULL, so the restore fails
+the same way.
 
-_filter_info() reads tc's software filter list. With skip_sw, a failed
-offload never gets into that list:
+ksft_flush_defer() catches that NlError, prints a Defer Exception
+traceback and sets KSFT_RESULT = False. The test then shows up as
+"not ok ... # SKIP" and ksft_exit() returns 1, although the commit
+message says a device that refuses the change is skipped.
 
-net/sched/cls_flower.c:fl_change() {
+police_ring_size() has the same ordering with rings_set() and
+ethnl_set_rings_validate(). enetc is one example: it provides
+get_ringparam without set_ringparam and supports police offload, so
+this would trigger on every default run, since police_ring_size() is
+not marked @ksft_disruptive.
+
+Could both defer() calls move below the try/except, so the restore and
+the carrier wait are only queued once the new value has actually been
+applied?
+
+       ^^^^
+
+[Severity: Medium]
+Does this produce a false failure on NICs that round the ring size up to
+a descriptor multiple?
+
+The target is computed as cur * 2 or cur // 2 with no regard for the
+device's required multiple. Some drivers don't reject a misaligned
+rx_pending. They round it up, apply it and return success, so the
+NlError skip path never runs:
+
+drivers/net/ethernet/intel/i40e/i40e_ethtool.c:i40e_set_ringparam() {
     ...
-	if (!tc_skip_hw(fnew->flags)) {
-		err = fl_hw_replace_filter(tp, fnew, rtnl_held, extack);
-		if (err)
-			goto errout_ht;
-	}
+	new_rx_count = ALIGN(ring->rx_pending, I40E_REQ_DESCRIPTOR_MULTIPLE);
     ...
 }
 
-fl_hw_replace_filter() also calls fl_hw_destroy_filter() when
-tc_setup_cb_add() fails. It returns -EINVAL when skip_sw is set and the
-filter is not in hardware.
+drivers/net/ethernet/intel/ice/ice_ethtool.c:ice_set_ringparam() {
+    ...
+	new_rx_cnt = ALIGN(ring->rx_pending, ICE_REQ_DESC_MULTIPLE);
+    ...
+}
 
-So it looks like the "Rejected filter left behind" branch can only fire on
-a tc core regression.
+For example, XL710 (i40e) and E810 (ice) report rx-max = 8160 and need
+a multiple of 32. With the ring at its maximum, cur = 8160 gives
+new = 4080. The driver programs ALIGN(4080, 32) = 4096 and reports 4096
+back, so ksft_eq(4096, 4080) fails.
 
-A driver might program part of the device before rejecting the rule, and
-then not release it on FLOW_CLS_DESTROY. For example, in exceed_pipe it
-could allocate a meter for the first police action and then reject the
-second. That leftover state would not be detected.
+E830 reports rx-max = 8096. There cur = 8096 gives new = 4048, and the
+device ends up at 4064.
 
-police_no_leak only covers single-police rules that were accepted, so no
-test in the file catches this case.
+In general, any aligned cur above rx-max / 2 where cur / 32 is odd hits
+this. police_ring_size() is not marked @ksft_disruptive, so it runs by
+default on this hardware. When the ksft_eq() fails, the
+_check_rate(got, RATE_MBIT, "after ring resize") check, which the test
+exists for, is never reached.
 
-> +    reason = err.partition("\n")[0]
-> +    raise KsftSkipEx(f"Not offloaded: {reason}")
+Could the test accept a readback that differs from the request, for
+example by checking only that it differs from cur? Another option is to
+pick the new size so that it stays aligned to the current one.
 
-[Severity: Low]
-Should every _try_filter() failure count as a device skip here? The
-docstring says the device may reject the rule. This path is also taken
-when the tc core or iproute2 rejects the action.
-
-tcf_police_init() in net/sched/act_police.c returns -EINVAL before any
-driver is called, with messages such as:
-
-  "Both or neither packet-per-second burst and rate must be provided"
-  "packet-per-second and byte-per-second rate limits not allowed in same action"
-
-A qdisc_get_rtab() failure for the peakrate table and the police_policy
-netlink limits also fail early.
-
-tc_setup_offload_action() can fail in the core before the driver callback
-runs. An iproute2 too old to parse pkts_rate or overhead also exits
-non-zero.
-
-All of these are reported as "Not offloaded: ...". A broken core or tc for
-pipe, peakrate, overhead or pkts_rate would then look like a driver
-limitation instead of a failure.
-
-offload_flags() in the same file already checks the software path on its
-own by adding a skip_hw rule:
-
-    tc(f"filter add dev {cfg.ifname} ingress pref 11 {_ctrl_rule(cfg, 1)} "
-       f"skip_hw {_police(100)}")
-
-Could police_params() first add the same action with skip_hw, and only
-treat a later skip_sw failure as a device rejection?
+> +    got = _iperf3(cfg, dst, OFFERED_MBIT)
+> +    _check_rate(got, RATE_MBIT, "after ring resize")
 
 [ ... ]
 
