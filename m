@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796689615;
-	b=nEvsQG8kBBJysywn0kh5jLUHbCXgdu7pNmThfGMWZE+3Hp3i3Lhvf6OFwSOoQHD7hEmS
-	 m1yLfPSeh1+LX6zZQfN87me7cZIiCEorcYYHHJykRUglc1Nc9G13TRRHB8/YSmT4me1VI
-	 AlHRUE1dfZxNrT3sl12qLCRFWNVsTccJHAJ2nadUXP1Pr+llBhBD0b55+ET8iRszkFJxp
-	 yxCzbextdR07h16RT3OL0Yq+TbU+vakZqbX1MrSX/SpvsujMAjgX1nNE3BqfEfM2LNGfq
-	 tJfuK2lPd1v1zMpjdQTvl9OpWwAeMibClIzLaw7QuRRryPMQrNLVnF9cweef6JvT4Gw==
+	b=Fpbp4OXbYLmY33LIWtkDdLbtt5FM4j9kboLneNgs0ZRqa2KTxgb5XCKRzOmEVGJJkvpB
+	 PVpMgf3yN+4z7r2JLOa8Rs7pO3M25+rTk9YHyHAXWEJlfpDDRRd9MAPd6TKIocI9PoJu5
+	 4iUo0t3j5dCH1Dojm/ZIl9BmCyi3OJ8STsyrIOoKoAhBCbvuMefizHxGAnXk8jKebxOCt
+	 Rt4gCKN2ersoFdg3mlbWr3x3j8tp+qrP6+WQw/HLGurB6o2zu8QGuex1k8AL3OWRFWr4z
+	 aQfaSx74N7PAsKbVFcF+g8Ft9rT3CMrMZZ0tR0d91P4OILmxVKDwerPWXLfKWIdMPHQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796689615;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9BwQbG1J8JLLg3eF6Hi7tcR0zmMXJv387zZsmiSEUEE=;
-	b=IOjLQMon98/XGA4laA8NKWXCmye1XLnLodYiOL8G+bne3yS3+SMMbrMth7oeoqgPzPr8
-	 bXPGBUEWzDB7ifV2F1+PUFmXki1dtFx550oLQksSX3IGglJ1ej6lMaAbJJ3w1/vPhXFr6
-	 XYwqavQ0hvcHBbiW5QlHwmlmoDD666OdkGVDPjrLKcdjkQD5ejyQOr0CWMUIGYCzCq01w
-	 uYI12xQ7bV8cpLb3Y5G7nt2fIKOwrsxHF8miIXNIlMA4x6eqi4q1K1ljuEHqf+WBiacWK
-	 A5j3jnDFHMO/Go5crP8TMOAlc52M8gfzzMaf5DfanlfEzsz6Yn3OBq8SaROAawJoCUQ==
+	bh=EAo9U6pJszY9JPfQLhLPdFcI9CVcfKtZuyrYKXMdQOA=;
+	b=NyfhA9WusdmpVC1m2uIpS7YB6sgXTOMCVscDHrPTht+w8fwxt2wJ/DvHPqBWkApcxZzJ
+	 lEOusuN6l9fr3kIrdoX1wFwdc5lwWSKDxQfq4ae7lBKz/HeDgYRRunXs40LaGXSsKK25o
+	 Rq+ZMQbtGcbhtv1uFhgvWejcHisqvHs0B5DUbo+lq1E/Ih4xnSKRVlvCgPsfib9Xn7okr
+	 qxwitkzx7nbsnz6XwMwrDmbOFyPULcPO+c6MCw3XJ72psz1wHTxI7xq0hAZhcUo2wKGP7
+	 ZgL7kSA6e4lPMB6SEdJ5ygL6YFIFa7IYn67guWiue/phsVW4mcbWfD8jscpidzozotQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9G7u3Ah;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTJ6kNZK;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49DF5606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E671606A335;
 	Tue,  8 Dec 2026 00:26:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9G7u3Ah
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTJ6kNZK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796689615;
-	b=jaDgrQlUE/KHD5tZhHIdb7xXX53HLhwYldJRvLZbHoE1ffwQkuuia73PRH4jr6tfxTKJ
-	 F/UD0C75RofTKD/UJiiQAauPwXoZg2+7x4po6E+Nw+g0yfomnA+VVo9mRP4Q5HCz5dRTj
-	 GgSSBVlgywmEmZ8AeTkRom7P1mQ5+TcXwAthULst6ugktrhSxzJHUJR5y4N92+jxb1pFz
-	 1rVBwfjoXmPBEB1nXqZbeiyLodItS8z1r+AR10epVKNz3jTXGUHc/VNcRQgGwXE/KeQL4
-	 eCn+R2erl71QjAiG3vby6xBAKfg7ZtULrLdzbo3fu6bG3t6zhYyyv50a5h4zDyUT5Lg==
+	b=DqjtBz/BPfJzAC3yTo/0YWqUCW2/rh9ckrjkT8jHbjdc5BEAkY5ekPLHT5fRxRUpf5NC
+	 Ly2/ImDwNvmt3VMWQBOZipN/9qZLKY2w9bkV1CZS7hOjTdHilrHl4vSnIPPV+oaSXR/2o
+	 Oku4UCBf6Y7sMPwU2SCkoUrPKZdZWz3Tz0tGhkeRZc17aBjjxNLP5d+nxmmxI45Noq/g+
+	 7Kk3ZP0foJOfIxNS5nvy/r7oZdmEB+26xrNGapJ1JOE0OFiZT/PIxwSu42qt7kBEI53VL
+	 CizbwYbJVx63lb3Jtiq4CZSrTqcMTixCOWXDHksQDnakikT3UL70ZR55JwCTnq37LGA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796689615;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9BwQbG1J8JLLg3eF6Hi7tcR0zmMXJv387zZsmiSEUEE=;
-	b=DPI/KLnwRrQLEu9WBAYvkiy41IhGF2Ls91jJeCrB/Tj85u33D5h8pES7q8V+FhkabKoT
-	 HVYNKBSKYn+ayW135IepZlVWmnYGTz9GE+jx8DjzMNNPbkbpd9q+KDf6hOaoRB23qZQXt
-	 EnCul2gIgDrJSy0syoAgoTjyw88KQbZ1n/hMV2fXA/fwMAPmusrAJFq+lH6uJVSaDg7O1
-	 2+HngrbmDqahRhgTFQop3exHCnt7yO/DA5hK5QiiHfB++z2193xvrmi5T0S8uyKaS/UEn
-	 pDn3+OQuiwGntPM+3/zb81FWGOLCt5XC9sbnk4VrMENaOebX0HpzPIxwBCk9HWunfuA==
+	bh=EAo9U6pJszY9JPfQLhLPdFcI9CVcfKtZuyrYKXMdQOA=;
+	b=wYwXQDqWLkcKIkMxL/jDtoJeXgpV+KUvl5MTa9bHydNKiw37BSV8hGgQy1vaegY4IDXr
+	 WmMgN1vzJDQbE5iFGXR97ZkPWXh3tk7l5x60sjCMHQbfjM1zHGE89N2Nj+nmMK/NfDQtV
+	 dYOtDABSloL+GwDPuhzh4qHojcoxp1DtYMq1EimTPLBVtu5co1L7WBCb0zCpYe+qG5Fus
+	 XSJVLzZ/RFdkWWujSQzHI/W6ehLORNybosF/QzatoOWxGx+1MANh4vMWVq1RoGZvAJhxm
+	 ZhFA04k7C21X2PlQudQBZg2F5aVW3+kpcAYjXNIBt1fncBE+EJe2MDwz3gHEaDzYZug==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 440501F00A07;
+	by smtp.kernel.org (Postfix) with ESMTPS id 7D7671F00A14;
 	Tue,  8 Dec 2026 00:26:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796689615;
-	bh=9BwQbG1J8JLLg3eF6Hi7tcR0zmMXJv387zZsmiSEUEE=;
+	bh=EAo9U6pJszY9JPfQLhLPdFcI9CVcfKtZuyrYKXMdQOA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=a9G7u3AhwoX0Nfzx8QiSE52NDFoHe846xBteqMi26kBGHbTIi3VLkCueYRkd4Q1a1
-	 u97GTZj5fRawRSs7UBixOXFFY1W6LRIxxOSqvxIHks/Q5oVVzufT0+G28KrfGF+8z0
-	 0MRlIxo8+ikPDNAEB1H+b0YKeEu7yPSCOyTeb5Nb4I7ptGpf71NsQ9/3P96q6ucGJG
-	 9Fd2gLU+yx0cs1Pcl39YoO99h44OHOoWH3lPQjNJ80q6/dpEYde32HyLYXhfzZBUEm
-	 ot0yrT/cBsfy8zBGXAwmAycKqxZ8KEaRFkCTphYivGpCMZlncjfjTqwrNC0CfyQNAX
-	 UNonEPU3TAYMw==
+	b=hTJ6kNZKi9xBq+k+jv8wxhdb7gGXXM2o3P8HcDxROT5edsjtaYeR3zOnnDprOyYb6
+	 lQlwAP1CSSysTrtGE6Wtv0FlS/g+3oBBzxaPQ16s8yqfZjzlwoNBpz9zwAqtE90JLx
+	 IuOIZ23RqhZ4P/jCoNgEBhPQ75KJ0XVfaecv/COMa2fZ2f3DebIhQb7fx62639SkQD
+	 JuR2d8JrtsTSBM1lJtA5UUCK8ijzuc3OFiugl7HYsTrMWV2D5QjWidUiZxzmNWfNkv
+	 lCaLz/aYW0/tV8umg3c/QG7ExwIZVfAz6gczcGqcnucjIf7nfRlm61ZukOxjqFICvT
+	 5dgqkOamombxw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7F49950FE6;
-	Tue,  8 Dec 2026 00:26:52 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0A6A950FF1;
+	Tue,  8 Dec 2026 00:26:53 +0000 (UTC)
 From: Bernd Schubert via B4 Relay <devnull+bernd.bsbernd.com@kernel.org>
-Date: Tue, 08 Dec 2026 01:26:36 +0100
-Subject: [PATCH 5/9] selftests/fuse: test an abort while a request send is
- queued
+Date: Tue, 08 Dec 2026 01:26:39 +0100
+Subject: [PATCH 8/9] fuse: {io-uring} End zero-copy requests on buffer
+ release
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-fuse-fixes-for-7-5-v1-5-eb4f38af7c76@bsbernd.com>
+Message-Id: <20261208-fuse-fixes-for-7-5-v1-8-eb4f38af7c76@bsbernd.com>
 References: <20261208-fuse-fixes-for-7-5-v1-0-eb4f38af7c76@bsbernd.com>
 In-Reply-To: <20261208-fuse-fixes-for-7-5-v1-0-eb4f38af7c76@bsbernd.com>
 To: fuse-devel@lists.linux.dev, Miklos Szeredi <miklos@szeredi.hu>, 
@@ -95,13 +95,13 @@ Cc: Miklos Szeredi <mszeredi@redhat.com>,
  Pavel Begunkov <asml.silence@gmail.com>, linux-kselftest@vger.kernel.org, 
  Bernd Schubert <bernd@bsbernd.com>
 X-Mailer: b4 0.17-dev-f0275
-X-Developer-Signature: v=1; a=openpgp-sha256; l=17377; i=bernd@bsbernd.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6235; i=bernd@bsbernd.com;
  h=from:subject:message-id;
- bh=H9mGIo1ggyjWZPv0c+OQMNcpbo9c1j+wzYdzD56tqoc=;
- b=owGbwMvMwCFm9Dnz3fRepz+Mp9WSGLLF/U6UdZ7YWH+lVOJd/fTE/9bxMQ5CIjN8jPVKy9i+J
- K8zkcvoKGVhEONgkBVTZOmS2GM75R+frNrX9ddh5rAygQxh4OIUgIkkSzD8jyzx8WVX4Cu/8Oun
- x9pURzlx5kttkU8VeIRlNoW5265QYmS4ejT61sRMIbk9rmXenCytW7eLVWzgfSmvmn+JMT+rs4g
- DAA==
+ bh=xLhJh4D7SV1AxtpD22AJUcMXHZK0uExvh1Z3ca79kCo=;
+ b=owGbwMvMwCFm9Dnz3fRepz+Mp9WSGLLF/U4uf617YVI014NZjMH/Dey+/JObu1CY5ebWwi4mn
+ +yfvya5dpSyMIhxMMiKKbJ0SeyxnfKPT1bt6/rrMHNYmUCGMHBxCsBERIwZ/ld9Oyqvvp4v+V2V
+ X9iKy4vO/ZxWt31TUkupz+n8bzs3vWhm+MO3bXatZLdrjTTn26+vgnlDn+62O7fcnNfmwqKlyvc
+ 4DzABAA==
 X-Developer-Key: i=bernd@bsbernd.com; a=openpgp;
  fpr=8A18BC3D94FE0E1D26F5AFD732F369EE978D42FC
 X-Endpoint-Received: by B4 Relay for bernd@bsbernd.com/default with
@@ -112,581 +112,190 @@ Content-Transfer-Encoding: 7bit
 
 From: Bernd Schubert <bernd@bsbernd.com>
 
-Add fuse_uring_test, with a raw fuse-over-io-uring server in the test
-process, and a test for the fix that ends the requests of entries whose
-send is still queued as task work.
+Prevent a silent data corruption when the fuse server accesses a
+zero-copy buffer after the application's read()/write() call has
+returned to the application.
 
-The server ring uses IORING_SETUP_DEFER_TASKRUN, and the server does
-not enter it after the READ is dispatched. The send of the READ stays
-queued as task work, and the test aborts the connection. Without the
-fix the application's read() hangs. With it read() gets -ECONNABORTED.
+A zero-copy FUSE_READ or FUSE_WRITE registers the application's pages
+as a fixed buffer in the fuse server's io_uring. The fuse server fills
+them with READ_FIXED from its backing store, or stores them with
+WRITE_FIXED. With direct IO the pages are the application's buffer,
+else page cache pages.
+
+- connection abort while reads/writes are in flight
+- read() returns -ECONNABORTED to the application. The application
+  handles the error, but does not abort and puts other data into
+  these buffers.
+- Fuse abort does not stop the fuse server or its io_uring immediately.
+  {READ,WRITE}_FIXED still accesses the registered buffer, either
+  overwriting the new data or storing it in the backing store. No
+  error is reported.
+
+Solution is to add an io-uring ref counter into struct fuse_req, that
+has a reference for the ring-entry and the io-uring buffer.
+
+The selftest zero_copy_release checks that read() does not return
+while the fuse server still holds the registered pages.
 
 Signed-off-by: Bernd Schubert <bernd@bsbernd.com>
 ---
- .../testing/selftests/filesystems/fuse/.gitignore  |   1 +
- tools/testing/selftests/filesystems/fuse/Makefile  |   3 +
- .../selftests/filesystems/fuse/fuse_uring_common.c | 379 +++++++++++++++++++++
- .../selftests/filesystems/fuse/fuse_uring_common.h |  55 +++
- .../selftests/filesystems/fuse/fuse_uring_test.c   |  76 +++++
- 5 files changed, 514 insertions(+)
+ fs/fuse/dev_uring.c                                | 25 ++++++++++++++--
+ fs/fuse/fuse_dev_i.h                               |  6 ++++
+ .../selftests/filesystems/fuse/fuse_uring_test.c   | 34 ++++++++++++++++++++++
+ 3 files changed, 63 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/filesystems/fuse/.gitignore b/tools/testing/selftests/filesystems/fuse/.gitignore
-index 7c787313e69b..a2078268ddcc 100644
---- a/tools/testing/selftests/filesystems/fuse/.gitignore
-+++ b/tools/testing/selftests/filesystems/fuse/.gitignore
-@@ -6,3 +6,4 @@ write_extend_eof_test
- fuse_acl_cache_test
- fuse_symlink_cache_test
- fuse_readdir_cache_test
-+fuse_uring_test
-diff --git a/tools/testing/selftests/filesystems/fuse/Makefile b/tools/testing/selftests/filesystems/fuse/Makefile
-index e3ae3acff113..d1cb8154a82f 100644
---- a/tools/testing/selftests/filesystems/fuse/Makefile
-+++ b/tools/testing/selftests/filesystems/fuse/Makefile
-@@ -7,6 +7,7 @@ TEST_GEN_PROGS += write_extend_eof_test
- TEST_GEN_PROGS += fuse_acl_cache_test
- TEST_GEN_PROGS += fuse_symlink_cache_test
- TEST_GEN_PROGS += fuse_readdir_cache_test
-+TEST_GEN_PROGS += fuse_uring_test
- TEST_GEN_FILES := fuse_mnt
+diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
+index 54f9fc92306d..d6d99f9ba303 100644
+--- a/fs/fuse/dev_uring.c
++++ b/fs/fuse/dev_uring.c
+@@ -36,6 +36,7 @@ struct fuse_uring_pdu {
+ };
  
- include ../../lib.mk
-@@ -32,5 +33,7 @@ $(OUTPUT)/fuse_mnt: LDLIBS += $(VAR_LDLIBS)
- $(OUTPUT)/fuse_acl_cache_test: fuse_common.c fuse_acl_cache_test.c
- $(OUTPUT)/fuse_symlink_cache_test: fuse_common.c fuse_symlink_cache_test.c
- $(OUTPUT)/fuse_readdir_cache_test: fuse_common.c fuse_readdir_cache_test.c
-+$(OUTPUT)/fuse_uring_test: fuse_uring_common.c fuse_uring_test.c
-+$(OUTPUT)/fuse_uring_test: LDLIBS := -luring -lpthread
+ struct fuse_zero_copy_bvs {
++	struct fuse_req *req;
+ 	unsigned int nr_bvs;
+ 	struct bio_vec bvs[];
+ };
+@@ -166,6 +167,18 @@ static void zero_copy_unregister(struct io_uring_cmd *cmd,
+ 	}
+ }
  
- EXTRA_CLEAN := fuse_common.o
-diff --git a/tools/testing/selftests/filesystems/fuse/fuse_uring_common.c b/tools/testing/selftests/filesystems/fuse/fuse_uring_common.c
-new file mode 100644
-index 000000000000..cca6f093bdc1
---- /dev/null
-+++ b/tools/testing/selftests/filesystems/fuse/fuse_uring_common.c
-@@ -0,0 +1,379 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Minimal fuse-over-io-uring server without libfuse */
-+
-+#include "fuse_uring_common.h"
-+
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <signal.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <sys/ioctl.h>
-+#include <sys/mount.h>
-+#include <sys/stat.h>
-+#include <sys/sysinfo.h>
-+#include <sys/wait.h>
-+
 +/*
-+ * FUSE_DEFAULT_MAX_PAGES_PER_REQ of the kernel: without FUSE_MAX_PAGES in the
-+ * INIT reply it sizes the ring payload, and REGISTER rejects smaller buffers.
++ * Drop one hold on the end of the request, the last one ends it.
++ * The server can still reach the request pages through a zero-copy buffer
++ * until io_uring releases it, so the client must not get the request back
++ * before.
 + */
-+#define FUSE_URING_MAX_PAGES 32
-+
-+/* non-empty, so that read() sends a FUSE_READ */
-+#define FUSE_URING_FILE_SIZE 4096
-+
-+/* the one read() of an application process */
-+#define FUSE_URING_APP_READ_SIZE 4096
-+
-+/* entries per fuse queue */
-+#define FUSE_URING_RING_ENTRIES 1
-+
-+static int reply_init(int dev_fd)
++static void fuse_uring_req_put_end(struct fuse_req *req)
 +{
-+	char buf[FUSE_MIN_READ_BUFFER];
-+	struct fuse_in_header *in = (struct fuse_in_header *)buf;
-+	struct fuse_init_in *init_in = (struct fuse_init_in *)(in + 1);
-+	struct {
-+		struct fuse_out_header out;
-+		struct fuse_init_out init;
-+	} reply = {};
-+
-+	if (read(dev_fd, buf, sizeof(buf)) < 0)
-+		return -errno;
-+
-+	reply.out.len = sizeof(reply);
-+	reply.out.unique = in->unique;
-+	reply.init.major = FUSE_KERNEL_VERSION;
-+	reply.init.minor = FUSE_KERNEL_MINOR_VERSION;
-+	reply.init.max_readahead = init_in->max_readahead;
-+	reply.init.flags = FUSE_INIT_EXT;
-+	reply.init.flags2 = FUSE_OVER_IO_URING >> 32;
-+	reply.init.time_gran = 1;
-+
-+	if (write(dev_fd, &reply, sizeof(reply)) != sizeof(reply))
-+		return -errno;
-+	return 0;
++	if (refcount_dec_and_test(&req->uring_end_cnt))
++		fuse_request_end(req);
 +}
 +
-+int fuse_uring_ring_init(struct io_uring *ring, unsigned int nr_queues,
-+			 unsigned int flags)
-+{
-+	/* one thread and one io_uring serve all fuse queues, one SQE per queue */
-+	unsigned int nr_sqes = nr_queues;
-+	int ret;
+ static void fuse_uring_req_end(struct fuse_ring_ent *ent, struct fuse_req *req,
+ 			       int error, unsigned int issue_flags)
+ {
+@@ -193,7 +206,7 @@ static void fuse_uring_req_end(struct fuse_ring_ent *ent, struct fuse_req *req,
+ 		req->out.h.error = error;
+ 
+ 	clear_bit(FR_SENT, &req->flags);
+-	fuse_request_end(req);
++	fuse_uring_req_put_end(req);
+ }
+ 
+ /* Abort all list queued request on the given ring queue */
+@@ -440,7 +453,7 @@ static void fuse_uring_stop_fuse_req_end(struct fuse_req *req)
+ {
+ 	clear_bit(FR_SENT, &req->flags);
+ 	req->out.h.error = -ECONNABORTED;
+-	fuse_request_end(req);
++	fuse_uring_req_put_end(req);
+ }
+ 
+ /*
+@@ -840,6 +853,7 @@ static void fuse_zero_copy_release(void *priv)
+ 	for (i = 0; i < zc_bvs->nr_bvs; i++)
+ 		folio_put(page_folio(zc_bvs->bvs[i].bv_page));
+ 
++	fuse_uring_req_put_end(zc_bvs->req);
+ 	kvfree(zc_bvs);
+ }
+ 
+@@ -865,6 +879,7 @@ static int fuse_uring_set_up_zero_copy(struct fuse_ring_ent *ent,
+ 	if (!zc_bvs)
+ 		return -ENOMEM;
+ 
++	zc_bvs->req = req;
+ 	zc_bvs->nr_bvs = ap->num_folios;
+ 	bvs = zc_bvs->bvs;
+ 	for (i = 0; i < ap->num_folios; i++) {
+@@ -874,6 +889,11 @@ static int fuse_uring_set_up_zero_copy(struct fuse_ring_ent *ent,
+ 		folio_get(ap->folios[i]);
+ 	}
+ 
++	/*
++	 * Without this ref count the application might re-use the buffer
++	 * while fuse-server/io-uring still access it
++	 */
++	refcount_inc(&req->uring_end_cnt);
+ 	err = io_buffer_register_bvec(ent->cmd, bvs, ap->num_folios,
+ 				      fuse_zero_copy_release, zc_bvs,
+ 				      ddir, ent->zero_copy_index,
+@@ -1173,6 +1193,7 @@ static void fuse_uring_add_req_to_ring_ent(struct fuse_ring_ent *ent,
+ 	list_del_init(&req->list);
+ 
+ 	ent->fuse_req = req;
++	refcount_set(&req->uring_end_cnt, 1);
+ 	ent->state = FRRS_FUSE_REQ;
+ 	list_move_tail(&ent->list, &queue->ent_w_req_queue);
+ }
+diff --git a/fs/fuse/fuse_dev_i.h b/fs/fuse/fuse_dev_i.h
+index a8eba46a3e51..256e9ea50d90 100644
+--- a/fs/fuse/fuse_dev_i.h
++++ b/fs/fuse/fuse_dev_i.h
+@@ -81,6 +81,12 @@ struct fuse_req {
+ 	/** @count: refcount */
+ 	refcount_t count;
+ 
++	/**
++	 * @uring_end_cnt: fuse-io-uring holders that must drop it before the
++	 * request ends
++	 */
++	refcount_t uring_end_cnt;
 +
-+	/* fuse rejects commands without the 80 byte command area of SQE128 */
-+	ret = io_uring_queue_init(nr_sqes, ring, IORING_SETUP_SQE128 | flags);
-+	if (ret)
-+		return ret;
-+
-+	/* ring mappings in an application child would keep the ring alive */
-+	return io_uring_ring_dontfork(ring);
-+}
-+
-+static struct io_uring_sqe *get_cmd_sqe(struct io_uring *ring, int dev_fd,
-+					uint32_t cmd_op,
-+					struct fuse_uring_cmd_req **cmd_req)
-+{
-+	struct io_uring_sqe *sqe = io_uring_get_sqe(ring);
-+	struct fuse_uring_cmd_req *req;
-+
-+	if (!sqe)
-+		return NULL;
-+
-+	io_uring_prep_uring_cmd(sqe, cmd_op, dev_fd);
-+	req = (struct fuse_uring_cmd_req *)sqe->cmd;
-+
-+	/* the 80 byte command area of SQE128 is not zeroed */
-+	memset(req, 0, sizeof(*req));
-+	*cmd_req = req;
-+	return sqe;
-+}
-+
-+static int register_ent(struct fuse_uring_server *srv,
-+			struct fuse_uring_ent *ent)
-+{
-+	struct iovec iov[] = {
-+		{ &ent->header, sizeof(ent->header) },
-+		{ ent->payload, srv->payload_size },
-+	};
-+	struct fuse_uring_cmd_req *cmd_req;
-+	struct io_uring_sqe *sqe;
-+	int ret;
-+
-+	sqe = get_cmd_sqe(&srv->ring, srv->dev_fd, FUSE_IO_URING_CMD_REGISTER,
-+			  &cmd_req);
-+	if (!sqe)
-+		return -EBUSY;
-+
-+	/* REGISTER copies iov at submission */
-+	sqe->addr = (uintptr_t)iov;
-+	sqe->len = 2;
-+	cmd_req->qid = ent->qid;
-+	io_uring_sqe_set_data(sqe, ent);
-+
-+	ret = io_uring_submit(&srv->ring);
-+	return ret == 1 ? 0 : ret;
-+}
-+
-+int fuse_uring_server_start(struct fuse_uring_server *srv)
-+{
-+	const char *tmpdir = getenv("TMPDIR");
-+	char opts[128];
-+	struct statx stx;
-+	unsigned int ent_idx;
-+	pid_t init_pid;
-+	int status;
-+	int ret;
-+
-+	memset(srv, 0, sizeof(*srv));
-+	srv->payload_size = FUSE_URING_MAX_PAGES * getpagesize();
-+
-+	srv->nr_queues = get_nprocs_conf();
-+	srv->nr_ents = FUSE_URING_RING_ENTRIES;
-+
-+	srv->dev_fd = open("/dev/fuse", O_RDWR | O_CLOEXEC);
-+	if (srv->dev_fd < 0)
-+		return -errno;
-+
-+	/* mount(2) needs a regular file as mount point for rootmode=100000 */
-+	if (!tmpdir)
-+		tmpdir = "/tmp";
-+	snprintf(srv->mnt, sizeof(srv->mnt), "%s/fuse_uring_XXXXXX", tmpdir);
-+	ret = mkstemp(srv->mnt);
-+	if (ret < 0)
-+		return -errno;
-+	close(ret);
-+
-+	/* mount() returns after the FUSE_INIT reply, which a child sends */
-+	if (ioctl(srv->dev_fd, FUSE_DEV_IOC_SYNC_INIT))
-+		return -errno;
-+	init_pid = fork();
-+	if (init_pid < 0)
-+		return -errno;
-+	if (init_pid == 0)
-+		_exit(-reply_init(srv->dev_fd));
-+
-+	snprintf(opts, sizeof(opts),
-+		 "fd=%d,rootmode=100000,user_id=0,group_id=0", srv->dev_fd);
-+	ret = mount("fuse_uring_test", srv->mnt, "fuse", MS_NOSUID | MS_NODEV,
-+		    opts);
-+	if (ret) {
-+		ret = -errno;
-+
-+		/* the child waits in read() for a mount that never comes */
-+		kill(init_pid, SIGKILL);
-+	}
-+	waitpid(init_pid, &status, 0);
-+	if (ret)
-+		return ret;
-+	if (!WIFEXITED(status) || WEXITSTATUS(status))
-+		return -EPROTO;
-+
-+	/* stat() would send FUSE_GETATTR, which waits for the ring */
-+	if (statx(AT_FDCWD, srv->mnt, AT_STATX_DONT_SYNC, 0, &stx))
-+		return -errno;
-+
-+	/* kernel dev_t encoding, the connection directory name */
-+	srv->conn = stx.stx_dev_major << 20 | stx.stx_dev_minor;
-+
-+	/* DEFER_TASKRUN: request sends run only when the server enters */
-+	ret = fuse_uring_ring_init(&srv->ring, srv->nr_queues,
-+				   IORING_SETUP_DEFER_TASKRUN |
-+				   IORING_SETUP_SINGLE_ISSUER);
-+	if (ret)
-+		return ret;
-+
-+	srv->ents = calloc(srv->nr_queues * srv->nr_ents, sizeof(*srv->ents));
-+	if (!srv->ents)
-+		return -ENOMEM;
-+
-+	/* requests wait until every queue has an entry */
-+	for (ent_idx = 0; ent_idx < srv->nr_queues * srv->nr_ents; ent_idx++) {
-+		struct fuse_uring_ent *ent = &srv->ents[ent_idx];
-+
-+		ent->qid = ent_idx / srv->nr_ents;
-+		ent->payload = malloc(srv->payload_size);
-+		if (!ent->payload)
-+			return -ENOMEM;
-+		ret = register_ent(srv, ent);
-+		if (ret)
-+			return ret;
-+	}
-+	return 0;
-+}
-+
-+void fuse_uring_server_stop(struct fuse_uring_server *srv)
-+{
-+	unsigned int ent_idx;
-+
-+	io_uring_queue_exit(&srv->ring);
-+	fuse_uring_abort(srv);
-+	umount2(srv->mnt, MNT_DETACH);
-+	unlink(srv->mnt);
-+	close(srv->dev_fd);
-+	for (ent_idx = 0; ent_idx < srv->nr_queues * srv->nr_ents; ent_idx++)
-+		free(srv->ents[ent_idx].payload);
-+	free(srv->ents);
-+}
-+
-+static int open_conn_file(struct fuse_uring_server *srv, const char *name,
-+			  int flags)
-+{
-+	char path[128];
-+
-+	snprintf(path, sizeof(path), "/sys/fs/fuse/connections/%u/%s",
-+		 srv->conn, name);
-+	return open(path, flags);
-+}
-+
-+int fuse_uring_abort(struct fuse_uring_server *srv)
-+{
-+	int fd = open_conn_file(srv, "abort", O_WRONLY);
-+	int ret = 0;
-+
-+	if (fd < 0)
-+		return -errno;
-+	if (write(fd, "1", 1) != 1)
-+		ret = -errno;
-+	close(fd);
-+	return ret;
-+}
-+
-+static struct fuse_in_header *fuse_uring_in_header(struct fuse_uring_ent *ent)
-+{
-+	return (struct fuse_in_header *)ent->header.in_out;
-+}
-+
-+/* Writes the answer to the request of ent into its buffers, returns the commit id */
-+static uint64_t fuse_uring_reply(struct fuse_uring_server *srv,
-+			  struct fuse_uring_ent *ent)
-+{
-+	struct fuse_in_header *in = fuse_uring_in_header(ent);
-+	struct fuse_out_header *out = (struct fuse_out_header *)ent->header.in_out;
-+	char *payload = (char *)ent->payload + ent->header.ring_ent_in_out.offset;
-+	uint32_t opcode = in->opcode;
-+	uint64_t unique = in->unique;
-+	uint32_t payload_sz = 0;
-+	int error = 0;
-+
-+	switch (opcode) {
-+	case FUSE_GETATTR: {
-+		struct fuse_attr_out attr_out = {};
-+
-+		attr_out.attr.ino = FUSE_ROOT_ID;
-+		attr_out.attr.mode = S_IFREG | 0644;
-+		attr_out.attr.nlink = 1;
-+		attr_out.attr.size = FUSE_URING_FILE_SIZE;
-+		payload_sz = sizeof(attr_out);
-+		memcpy(payload, &attr_out, payload_sz);
-+		break;
-+	}
-+	case FUSE_OPEN: {
-+		/* direct IO: read() returns the error of its FUSE_READ */
-+		struct fuse_open_out open_out = {
-+			.fh = 1,
-+			.open_flags = FOPEN_DIRECT_IO,
-+		};
-+
-+		payload_sz = sizeof(open_out);
-+		memcpy(payload, &open_out, payload_sz);
-+		break;
-+	}
-+	case FUSE_READ:
-+	case FUSE_FLUSH:
-+	case FUSE_RELEASE:
-+		break;
-+	default:
-+		error = -ENOSYS;
-+	}
-+
-+	ent->header.ring_ent_in_out.payload_sz = payload_sz;
-+	out->len = sizeof(*out) + payload_sz;
-+	out->error = error;
-+	out->unique = unique;
-+	return unique;
-+}
-+
-+/* Answers the request of ent and fetches the next one through ring */
-+int fuse_uring_commit(struct fuse_uring_server *srv, struct io_uring *ring,
-+		      struct fuse_uring_ent *ent)
-+{
-+	struct fuse_uring_cmd_req *cmd_req;
-+	struct io_uring_sqe *sqe;
-+
-+	sqe = get_cmd_sqe(ring, srv->dev_fd, FUSE_IO_URING_CMD_COMMIT_AND_FETCH,
-+			  &cmd_req);
-+	if (!sqe)
-+		return -EBUSY;
-+	cmd_req->qid = ent->qid;
-+	cmd_req->commit_id = fuse_uring_reply(srv, ent);
-+	io_uring_sqe_set_data(sqe, ent);
-+	return io_uring_submit(ring) == 1 ? 0 : -EIO;
-+}
-+
-+/* Answers every request until one with opcode arrives, returns its entry */
-+struct fuse_uring_ent *fuse_uring_serve_until(struct fuse_uring_server *srv,
-+					      uint32_t opcode)
-+{
-+	for (;;) {
-+		struct fuse_uring_ent *ent;
-+		struct io_uring_cqe *cqe;
-+		int res;
-+
-+		if (io_uring_wait_cqe(&srv->ring, &cqe))
-+			return NULL;
-+		ent = io_uring_cqe_get_data(cqe);
-+		res = cqe->res;
-+		io_uring_cqe_seen(&srv->ring, cqe);
-+		if (res) {
-+			fprintf(stderr, "fetch on qid %u failed: %s\n",
-+				ent->qid, strerror(-res));
-+			return NULL;
-+		}
-+
-+		if (fuse_uring_in_header(ent)->opcode == opcode)
-+			return ent;
-+
-+		if (fuse_uring_commit(srv, &srv->ring, ent))
-+			return NULL;
-+	}
-+}
-+
-+/* Reports the errno of one read() of path as exit status, 0 on success */
-+static void read_file_and_exit(const char *path)
-+{
-+	char buf[FUSE_URING_APP_READ_SIZE];
-+	int fd;
-+
-+	/* a /dev/fuse or ring fd kept here would keep the connection alive */
-+	close_range(3, ~0U, 0);
-+
-+	fd = open(path, O_RDONLY);
-+	if (fd < 0 || read(fd, buf, sizeof(buf)) < 0)
-+		_exit(errno);
-+	_exit(0);
-+}
-+
-+/* Forks a process that opens path and reads it once, returns its pid */
-+pid_t fuse_uring_start_reader(const char *path)
-+{
-+	pid_t pid = fork();
-+
-+	if (pid == 0)
-+		read_file_and_exit(path);
-+	return pid;
-+}
-+
-+/* Waits for the process of fuse_uring_start_reader(), returns its read() errno */
-+int fuse_uring_join_reader(pid_t pid)
-+{
-+	int status;
-+
-+	if (waitpid(pid, &status, 0) != pid || !WIFEXITED(status))
-+		return -1;
-+	return WEXITSTATUS(status);
-+}
-diff --git a/tools/testing/selftests/filesystems/fuse/fuse_uring_common.h b/tools/testing/selftests/filesystems/fuse/fuse_uring_common.h
-new file mode 100644
-index 000000000000..5c44c318bdec
---- /dev/null
-+++ b/tools/testing/selftests/filesystems/fuse/fuse_uring_common.h
-@@ -0,0 +1,55 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+
-+#ifndef __SELFTEST_FUSE_URING_COMMON_H__
-+#define __SELFTEST_FUSE_URING_COMMON_H__
-+
-+#define _GNU_SOURCE
-+#include <limits.h>
-+#include <stdint.h>
-+#include <sys/types.h>
-+#include <liburing.h>
-+#include <linux/fuse.h>
-+
-+struct fuse_uring_ent {
-+	struct fuse_uring_req_header header;
-+
-+	/* per entry payload buffer */
-+	void *payload;
-+	unsigned int qid;
-+};
-+
-+/* Raw fuse server: the test thread serves all queues through one ring */
-+struct fuse_uring_server {
-+	char mnt[PATH_MAX];
-+
-+	/* directory name in /sys/fs/fuse/connections */
-+	unsigned int conn;
-+	int dev_fd;
-+	size_t payload_size;
-+	unsigned int nr_queues;
-+
-+	/* entries per fuse queue */
-+	unsigned int nr_ents;
-+	struct io_uring ring;
-+	struct fuse_uring_ent *ents;
-+};
-+
-+int fuse_uring_ring_init(struct io_uring *ring, unsigned int nr_queues,
-+			 unsigned int flags);
-+int fuse_uring_server_start(struct fuse_uring_server *srv);
-+void fuse_uring_server_stop(struct fuse_uring_server *srv);
-+int fuse_uring_abort(struct fuse_uring_server *srv);
-+
-+struct fuse_uring_ent *fuse_uring_serve_until(struct fuse_uring_server *srv,
-+					      uint32_t opcode);
-+int fuse_uring_commit(struct fuse_uring_server *srv, struct io_uring *ring,
-+		      struct fuse_uring_ent *ent);
-+
-+/*
-+ * Reader: a process, so that a failed test exits, which aborts the
-+ * connection and ends the read().
-+ */
-+pid_t fuse_uring_start_reader(const char *path);
-+int fuse_uring_join_reader(pid_t pid);
-+
-+#endif /* __SELFTEST_FUSE_URING_COMMON_H__ */
+ 	/** @flags: Request flags, updated with test/set/clear_bit() */
+ 	unsigned long flags;
+ 
 diff --git a/tools/testing/selftests/filesystems/fuse/fuse_uring_test.c b/tools/testing/selftests/filesystems/fuse/fuse_uring_test.c
-new file mode 100644
-index 000000000000..d9f28cad689e
---- /dev/null
+index b25ef6b5f19f..2008ec5d5834 100644
+--- a/tools/testing/selftests/filesystems/fuse/fuse_uring_test.c
 +++ b/tools/testing/selftests/filesystems/fuse/fuse_uring_test.c
-@@ -0,0 +1,76 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Tests for fuse-over-io-uring fixes, with a raw server in the test process */
-+
-+#include "fuse_uring_common.h"
-+
-+#include <errno.h>
-+#include <poll.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <sys/mount.h>
-+#include <unistd.h>
-+
-+#include "kselftest_harness.h"
-+
-+FIXTURE(fuse_uring) {};
-+
-+FIXTURE_SETUP(fuse_uring)
-+{
-+	char enabled = 'N';
-+	FILE *file;
-+
-+	file = fopen("/sys/module/fuse/parameters/enable_uring", "r");
-+	if (file) {
-+		enabled = fgetc(file);
-+		fclose(file);
-+	}
-+	if (enabled != 'Y')
-+		SKIP(return, "fuse module parameter enable_uring is not Y");
-+	if (access("/sys/fs/fuse/connections", F_OK))
-+		SKIP(return, "fuse control filesystem not mounted");
-+
-+	/* a failed test leaves no mount behind */
-+	ASSERT_EQ(0, unshare(CLONE_NEWNS));
-+	ASSERT_EQ(0, mount("", "/", NULL, MS_REC | MS_PRIVATE, NULL));
-+}
-+
-+FIXTURE_TEARDOWN(fuse_uring)
-+{
-+}
-+
-+/*
-+ * A fuse server with a DEFER_TASKRUN ring gets a request only when it enters
-+ * the ring. Until then the request waits in io_uring task work.
-+ *
-+ * The test application calls read(). The server does not enter its ring, so
-+ * the READ waits in task work. The test then aborts the connection and checks
-+ * that read() fails with ECONNABORTED.
-+ */
-+TEST_F(fuse_uring, abort_pending_send)
+@@ -8,6 +8,7 @@
+ #include <stdio.h>
+ #include <string.h>
+ #include <sys/mount.h>
++#include <sys/pidfd.h>
+ #include <unistd.h>
+ 
+ #include "kselftest_harness.h"
+@@ -105,4 +106,37 @@ TEST_F(fuse_uring, zero_copy_cross_ring)
+ 	fuse_uring_join_reader(app);
+ }
+ 
++/* The server can write the pages of a zero-copy READ until it releases them */
++TEST_F(fuse_uring, zero_copy_release)
 +{
 +	struct fuse_uring_server srv;
 +	struct fuse_uring_ent *ent;
 +	struct pollfd pfd;
 +	pid_t app;
 +
-+	ASSERT_EQ(0, fuse_uring_server_start(&srv));
++	ASSERT_EQ(0, fuse_uring_server_start(&srv, true));
 +	app = fuse_uring_start_reader(srv.mnt);
 +	ASSERT_LT(0, app);
 +
-+	ent = fuse_uring_serve_until(&srv, FUSE_OPEN);
++	ent = fuse_uring_serve_until(&srv, FUSE_READ);
 +	ASSERT_NE(NULL, ent);
-+	ASSERT_EQ(0, fuse_uring_commit(&srv, &srv.ring, ent));
-+
-+	/* the ring fd polls readable once the send task work is queued */
-+	pfd.fd = srv.ring.ring_fd;
-+	pfd.events = POLLIN;
-+	ASSERT_EQ(1, poll(&pfd, 1, -1));
-+	ASSERT_EQ(0, io_uring_cq_ready(&srv.ring));
++	ASSERT_TRUE(ent->header.ring_ent_in_out.flags & FUSE_URING_ENT_ZERO_COPY);
 +
 +	ASSERT_EQ(0, fuse_uring_abort(&srv));
++
++	/* the pidfd polls readable once the app exits after its read() */
++	pfd.fd = pidfd_open(app, 0);
++	pfd.events = POLLIN;
++	ASSERT_LE(0, pfd.fd);
++	EXPECT_EQ(0, poll(&pfd, 1, 1000)) {
++		TH_LOG("read() returned while the server still had its pages");
++	}
++	close(pfd.fd);
++
++	ASSERT_EQ(0, io_uring_unregister_buffers(&srv.ring));
 +	EXPECT_EQ(ECONNABORTED, fuse_uring_join_reader(app));
 +
 +	fuse_uring_server_stop(&srv);
 +}
 +
-+TEST_HARNESS_MAIN
+ TEST_HARNESS_MAIN
 
 -- 
 2.55.0
