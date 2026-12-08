@@ -1,45 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796767852;
-	b=L+jDf8ptmCKEHSSSZfAgOTaJNE3g7rgamBvfil5UO87J33wa04dWWu1lvGm9hXPWuQk0
-	 6YQKUOJTf+OAxwgGmemnCsJ2NZxxvXxBn8r+f2vC+5P+BWqfRodNuvWtfYtyS17uC86O7
-	 NrvXFkAbTyCu2sDiqrwRPNSXz4950U1LawmFVlCSCog+qsq/YrVlvMBw5ZhU8Z59UtPTB
-	 pRsp08b5fKULAkRodS+WtUTcwSEkl/8G/bMS3SaG6O98j2+i578fikp43JRbwN2S5Pwfq
-	 f/zDpiDBYBR0R0oUN0IL4SfJ1AwxEXNuIOkuh/Xo25j6xGZ+tiB0vHMP+n+jXg1+dPA==
+	t=1796769033;
+	b=143SXAY4lOYyfYgOi7vwDShyrSnv9mHMMYRTmko0iW/jjCqvjyxhEpd+dUp2Y65FxSuP
+	 dMqOKAU9PBR9Meyq37eigxuOMapsth16kkXyxY1XjJN5TffHa7CbmvPs5mmnWA+wI6KeZ
+	 ybTHwKsk0N+PRQMjMiqeNw2pynf4H875BSgoY/rrkF2MVY1yWk7r6XsXmHTMUtDoYq+Pn
+	 ijcCI5anNlmzvUwJSvPhTS3nXAfH+h56HmrliWo4rWJBd4Oxt5T06tVZ5lW3+YhVy3Tm6
+	 VkkUunv2kfLgqnaf7hrlHtm/ueF6NrpOLQyDP3QsljQdYCQVbpYZZgzHAyv1pkLlMIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796767852;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=+6lZ4P+SppzCpKx7GVg7JyediY4+DGNyOEhL/JEiks4=;
-	b=j+Z9GzB7NOCcTLoIAtcVKDLT/rCddL+CUQhCKbOT7FhnnBpZGsoTf5r1EeAS7DV2zykL
-	 jNknsLUTWXNFc2zTaCbQL61TeKsukGcPWulTFOKcHaa5Kyu836bmZXxkzYtS3iYjf17Fs
-	 CUxcpATEOUB34DYP8ZP1yUduhvuL7j0S2b+kOLH/T98bzSVfL/ATteBB74gcL6Ro70rIF
-	 BrQCXjeEItl/QW2xHwkFlDrr4zSeAY4vZ/qlWdJwgk0srCwZccgQRKymHTzyjztgvLlWx
-	 eGzoiATBkdkabGf/SzK86VTh5uzKoh+Z8lQRZj/Rza1pq1JcfHczqbK4b1HQ9yMb3ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796769033;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Ho2vO5BCd7zNGQnrcROdNVSY3XcoYcRiHoVSd+vBMxY=;
+	b=qSQdLGaYJ84ggFwfBhPhVXNhm2FpmWTKPUHN72ulBWHoVcCUGe2OSD5c4za1B5cSmHA4
+	 aIAgw9sR8b9dHdQT+TPitl+vVidJbDKp9MWFOYgFW8bG8vk04xoQcUQEb+m3WUjL0O/5b
+	 o9VkOaMtBcFpaAaCz0Pbh5sV1+0DpJx7EpWbd4mytdKmnUELLsebkmN5ombcFYZHr6NjM
+	 yCC1P0DhggftwxwfTkO2dyB3b95uHzSSDkcYP40O+mnC0U9uBa+bX3/KCjpZFfkKTxUcz
+	 4O6b3Olp1kbXMea7gf23YFwIxJZlEjsmmUcAhhCf8NK/4SgIfjpKSKw0DWSKFqNbOyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B5G/HAwf";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOejBpq3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDE3606A31D;
-	Tue,  8 Dec 2026 22:10:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D94E3606A31D;
+	Tue,  8 Dec 2026 22:30:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5G/HAwf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18FFA1F00A12;
-	Tue,  8 Dec 2026 22:10:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOejBpq3
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AB9BE1F0092B;
+	Tue,  8 Dec 2026 22:30:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796767852;
-	bh=+6lZ4P+SppzCpKx7GVg7JyediY4+DGNyOEhL/JEiks4=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=B5G/HAwfP15fpmruxrjYc2iNZ14TDY58kmGAbz0llHivt3DfLdoqQ4BSaJNQV4WaN
-	 awCljjeOdCvqDw27aEuKIJITXR+ygYMhY9fpBIG3HRAxj69HrmUpwFnLNpHPFetpNa
-	 iokWXvRcA5kinIfsTwOlISzfaV2amPsRa/h9ROQBlRl9bnkvkfHnRr95pCUiC9GfyG
-	 cGbbd0FryaFlEd/ifzcaz/Az1yECZyNV5dOAK27w5fXccepyLDGc0biZ1qYmkRK5xh
-	 MBlgUUa5BucVleZqNm/IPES+PVtyuxStB3vu4F3fkDllYJGKK1B9uYmZFO0+G98TBB
-	 uupJW4Mq2Pblw==
-Content-Type: multipart/mixed; boundary="===============5591920491707235219=="
+	s=k20260515; t=1796769033;
+	bh=Ho2vO5BCd7zNGQnrcROdNVSY3XcoYcRiHoVSd+vBMxY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oOejBpq3REsSx8Xv8aTSHq1Xv8m528K71vLZSTH3/aVeAvSphntnMsuiy2DNJsNIh
+	 RVMHy8ltn3Y405hCDOrtXmVM1c9lcm/dCqZSm67ADL+G0rWGFKzIIMmtToLo+qAvNc
+	 kw0tvo4YQOA4aPdO/AQ7/XjXnzH+JkbKm2li1ZCAexaNUUyHIKynhXvd5zlHRRkMMw
+	 lUqptvClx32qES4yMJZ+K26del1QMrFD5fl/AiB+MhORCDJ6OLa4m/FzFmF0TKqZRe
+	 nteJlL9DiCodHGo5/fOYPs2ozcKgHTEqgMPfnCmbFiWkyXONgpuGcqsboINPSbMbPJ
+	 LXO61Si9Lw2QA==
+Date: Wed, 9 Dec 2026 00:30:29 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
+	containers@lists.linux.dev, linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
+Message-ID: <axiFBSrKLr-Waw6X@kernel.org>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -49,87 +116,57 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <421dd61287aae10c0d538f0fea47eb9e099a2a5542b7670e0cdd47a4ab5dbdce@mail.kernel.org>
-In-Reply-To: <20261208213000.2441599-4-deparker@redhat.com>
-References: <20261208213000.2441599-4-deparker@redhat.com>
-Subject: Re: [RFC PATCH bpf-next 3/5] bpf: Add kfunc to read current user SIMD registers
-From: bot+bpf-ci@kernel.org
-To: deparker@redhat.com,bpf@vger.kernel.org
-Cc: ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,tglx@kernel.org,mingo@redhat.com,bp@alien8.de,dave.hansen@linux.intel.com,x86@kernel.org,mhiramat@kernel.org,oleg@redhat.com,peterz@infradead.org,rostedt@goodmis.org,linux-trace-kernel@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  8 Dec 2026 22:10:52 +0000 (UTC)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
 
---===============5591920491707235219==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Tue, Dec 08, 2026 at 03:57:13PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/8/26 15:44, Jarkko Sakkinen wrote:
+> > This is an outcome of my own analysis, which I'm quite happy about after
+> > all this, as I could understand the role of Cells finaly, and harmonize
+> > the architecture accordingly. My personal take is that the sum is better
+> > than its parts.
+> > 
+> > This is a pretty good ending for this season. I think, despite the mayhem,
+> > it was good that I took this to the end up to this point. I would never
+> > have been able to understand Cells as well as I do now, and get is
+> > value, if I had not gone through the rabbit hole. I'll just leave it
+> > there.
+> > 
+> > Hope this provides some insight, regardless of standing point on this
+> > matter. The definition of Cells can be freely corrected as I just wrote
+> > down my informal understanding of it.
+> > 
+> > Thank you.
+> 
+> I think you now sent 5 revisions since a human last replied.
+> 
+> Please stop sending new revisions until you received some proper feedback on the
+> approach from relevant maintainers.
 
-> bpf: Add kfunc to read current user SIMD registers
+This is something I conceptualized already early this year, time has
+gone, and there's still no suitable tool to patch these issues. When I
+saw Cells LWN article I realized that container management comes first,
+and let's see a few years more... I got fed up to the situation, and
+thought that if no one bothers to fix the toilet, then I'll have to fix
+it
 
-TL;DR: Nits only: the commit message doesn't say why the
-in_task()/irqs_disabled() and KF_PERFMON checks are still needed beside the
-frame check, and the is_user_task() test in bpf_get_user_simd_reg() may be
-redundant.
+I think with the current AI madness giving 8 moths of window to have
+others their own solutions is a lot in such an urgent issue.
 
->     bpf: Add kfunc to read current user SIMD registers
->
->     A floating-point parameter passed in a register may never reach the
->     stack. Add bpf_get_user_simd_reg() so a uprobe can read it. Use dst__sz
->     to bound the write and select the register width.
->     Legacy perf-event uprobes and kprobes both load as KPROBE programs.
->     Record the BPF frame while dispatching a uprobe program. Check that the
->     current frame matches before reading the register. A kernel probe on the
->     same task can have uprobe task state, but it runs in a different frame.
->     The same check covers multi and session uprobes without casting between
->     run-context layouts. Keep the task and interrupt checks and KF_PERFMON.
->     Keep register numbering and FPU handling in architecture code, as
->     requested in the earlier discussions below. Document the x86 widths
->     and the weak kfunc declaration for use on older kernels.
->     Link: https://lore.kernel.org/bpf/20220512074321.2090073-1-davemarchevsky@fb.com/
->     Link: https://lore.kernel.org/bpf/CAO658oXvAN12PFQhAQR2UXs78K-1vF3tAefd6-ToEzzQucNM=Q@mail.gmail.com/
->     Signed-off-by: Derek Parker <deparker@redhat.com>
+What we absolutely cannot do is to handcuff the management goal and
+security goals. We need a faster path for legacy patching.
 
-This isn't a bug, but the sentence "Keep the task and interrupt checks and
-KF_PERFMON." reads as a note relative to an earlier revision.  Someone
-reading git log will not know what the checks are kept relative to, or why
-they are still needed next to the frame check.
+The code surface of runfd() has no formally any obvious top subsystem
+maintainer. And since I based this a lot on SGX experiences and this
+was never taken this far in 2019, I have very few others than David
+than myself from who to ask. I think it was better that I did this
+semi-offensive mode just to spark some fresh thinking.
 
-Could the changelog say why in_task()/irqs_disabled() and KF_PERFMON are
-still needed alongside the frame check?  For example, irqs_disabled()
-rejects a call made inside a bpf_local_irq_save() region.
+For the independent NS features e.g., NS_SET_IDMAP they are of course
+have a maintainer but they I still decoupled from runns().  It moves
+the arrows in the sequence diagram fully to the left lane in every
+IRL softwware package I tried to patch so a practical LLM sec
+problem provably attenuated.
 
-> diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-
-[ ... ]
-
-> +__bpf_kfunc int bpf_get_user_simd_reg(void *dst__uninit, u32 dst__sz, u32 regno)
-> +{
-> +	if (!in_task() || irqs_disabled() || !bpf_running_uprobe())
-> +		return -EAGAIN;
-> +
-> +	/* Only user tasks have user SIMD state; the architecture checks too. */
-> +	if (!is_user_task(current))
-> +		return -EAGAIN;
-> +
-> +	return arch_read_user_simd_reg(regno, dst__uninit, dst__sz);
-> +}
-
-This isn't a bug, but can is_user_task(current) be false here once
-bpf_running_uprobe() has returned true?
-
-A uprobe program only runs on behalf of a task that hit a user breakpoint
-or return probe, so a kthread or PF_USER_WORKER should not get this far.
-The x86 arch_read_user_simd_reg() also repeats the check:
-
-	if (current->flags & (PF_KTHREAD | PF_USER_WORKER))
-		return -EAGAIN;
-
-If it cannot be false, could this test and its comment go, leaving the
-frame check and the architecture check?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48169198490
---===============5591920491707235219==--
+Br, Jarkko
