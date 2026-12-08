@@ -1,113 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.188
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719264;
-	b=JyQdKljaTWS96tnmzRWy4zZXZL5dDFkHUOwDjNP/I6N1CENmS2fpDEGDRm5R5Ex+liOU
-	 shZGuY1uktDBnzCeGCFiKigfkGo6tUhLEzFyex7Vs9dpJLb200LQHO15VXqLBBVHNfo0V
-	 HTc05PSbmbNIOu3klwX2BD2bffT8lxHdqVl8KBFMRnyjDwpRufoubxMf+kp79gWF9X1X9
-	 yvMkPlB4cKP6LVQv7Q2YjQjwVNTx0UwhB85h/oPV8dOJKVHcf+ux9xNc1CHy9WyyBHmiK
-	 smzdKeJ9qXmeR6EPxHQJmPftP3zSSiBQrYepfEAiI1Qg3TzWrvXhrE9QRmahRp/XDfQ==
+	t=1796719992;
+	b=V7vSa9c50RlGAkaDjNQpDoQRP2Kj5GW3Dr/itEPB6W4f6/e5jDXW5JY77aTNJuhqBT1b
+	 1BhrvtVyAFp4ojHUeCr3OGZs+ykqV2pxUwvM50qCUXjse8PmxbedSNJnPRBwdbVYIzdWa
+	 zl8kZjSsHLw1tIfIgpR6uppUIHSzXxcJg3Wu8sXQm6IhihfSBk5lXb6m/2XcLrPk8dBPv
+	 tZ8ag498vwsoaZ2hqTf8cDsn5OHK379YGq3bCgZxjbQhJaZtsu0lH96DbF7wVZz86d1UL
+	 fCm3TE4pd785h4UGkr0kcpem/RopQCgnRyQTa5YjKwlF4Vld66Tpd54qiqV/s0Z/xtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719264;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=o3bP4cxFqrL9063+mmT62JmidaPN2q1qmNTLzRjQtsQ=;
-	b=usqC8aRuA3i9SxLZL+9RIBJwSyGRqGs44M1GfurswgxEKnmzpsTwmmJYYNO1T2t50dAA
-	 VuVWgFHsAgdVqP6buFM2hdW8/9lvO8XG+f+71X308JKAsX1DLaMWNeGXa/tU6IdnW37ur
-	 cXxMY/tq0JOPN9fZ3dPzssEySboiU6u6PfYf0XeJdKHDoKOvtYFMU4ulD4keH4RQvnkzk
-	 ZkircoBFpvgoSXE40oshDMzgU1uw78tZ0BA20ob2iXTavGxLPSP2xIprf83eUC4YCGb0L
-	 zEeOxfyrdFn70XcCLvKUnK9X8d31qD/LToGsWV23OOY4tgAm5oBqh2f6xAdMX/c3qHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796719992;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=qJ1FMmeVBefHOKN2Q3aHy7B7DttFkwE5plk93J2ZEqk=;
+	b=ugc7lPE76SqRr+arilYqCAt8Xi9Pv1Lgk5JCwLG8JPxftZS/vvDFSYJXdmwFx+/AZqkf
+	 4lQfPHCJ7p2k6jvyMsViEX9NVVgXEtwXrK+Vg4+sqGVuwfJ0pFm9JN97FKNl+YbgsKTwH
+	 656pUVTjJHRHGtRxwE8lxkqipTkoi2A6dlUghYOFzM+DRiShWWrYUG2n+WS7IuAh0smpM
+	 c/Co5RIKrGtAwV+w9q3s6j9R9rL3epHtk8NqvwZ26ixlMBjrwMsKjyROjBwgMHxYaJfCU
+	 XoTqrz65PmN5U3N8ZISN8/Mdsf/acn2W+/0eSI4zpASwFccuw0Qe51ZhMFNZYb09x8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rughgwCq;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C+mFpY0I;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rughgwCq;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C+mFpY0I;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kwKUjyhH;
+	arc=none smtp.remote-ip=95.215.58.188
+Received: from mta1.migadu.com (out-188.mta1.migadu.com [95.215.58.188])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 507E3606A687;
-	Tue,  8 Dec 2026 08:41:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 507E3606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B92B606A330
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 08:53:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B92B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rughgwCq;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C+mFpY0I;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rughgwCq;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C+mFpY0I
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 90EF5336D6;
-	Tue,  8 Dec 2026 08:41:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796719262; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=o3bP4cxFqrL9063+mmT62JmidaPN2q1qmNTLzRjQtsQ=;
-	b=rughgwCq09jzEQ+h2tjNuu1rHegpiIp8ZobsKAJ/Dm8sFEwHB5ERLBrl7NQIGOzMEHke7m
-	YWU8icBoc5JX00BUSbLm3BIRR7y1MjKSmR4LenpbRF10uqW7HkR0SRipD/tlfn7f3YPRol
-	LkYs2/+omfBEiO1K1FsnYMt0EmQ5JDU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796719262;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=o3bP4cxFqrL9063+mmT62JmidaPN2q1qmNTLzRjQtsQ=;
-	b=C+mFpY0IOPuBQpgzrPuCQ0DLxLd3NOmDu53DxaWYrTfN7JuOe6VDWYKHXABPNkX4yurrpT
-	sNyVUt3I9LPLt7AA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796719262; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=o3bP4cxFqrL9063+mmT62JmidaPN2q1qmNTLzRjQtsQ=;
-	b=rughgwCq09jzEQ+h2tjNuu1rHegpiIp8ZobsKAJ/Dm8sFEwHB5ERLBrl7NQIGOzMEHke7m
-	YWU8icBoc5JX00BUSbLm3BIRR7y1MjKSmR4LenpbRF10uqW7HkR0SRipD/tlfn7f3YPRol
-	LkYs2/+omfBEiO1K1FsnYMt0EmQ5JDU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796719262;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=o3bP4cxFqrL9063+mmT62JmidaPN2q1qmNTLzRjQtsQ=;
-	b=C+mFpY0IOPuBQpgzrPuCQ0DLxLd3NOmDu53DxaWYrTfN7JuOe6VDWYKHXABPNkX4yurrpT
-	sNyVUt3I9LPLt7AA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2260F134C6;
-	Tue,  8 Dec 2026 08:41:02 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id MEPWOp3CF2uzMQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 08 Dec 2026 08:41:02 +0000
-Date: Tue, 08 Dec 2026 09:41:01 +0100
-Message-ID: <87cxrcp3ky.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: HyeongJun An <sammiee5311@gmail.com>
-Cc: tiwai@suse.com,
-	broonie@kernel.org,
-	perex@perex.cz,
-	shuah@kernel.org,
-	ivan.orlov0322@gmail.com,
-	ben.copeland@linaro.org,
-	linux-sound@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kwKUjyhH
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=0i8IjqUYyq3tOsOZHFzhfZ10yMuYA2LwH53i94iqLvI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796719989; v=1; x=1797324789;
+ b=kwKUjyhHWsRGuapfSk1PbhzoEMA1TyAu190C8/wcLL+JmJYDgMr/ExqxH1OekJ1qymGZqSS7
+ EYrA/E9an5HYsXa/3KTM3SCalqVMuHbYze6ySlXcIiTpfgHskrXV8ailThhoKXeUVhF9fKk/9dN
+ BDC3oCI16wABugq27a/RC/uo=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 6baa15f8a66d18ce;
+	Tue, 08 Dec 2026 08:53:09 +0000
+X-Mizu-Trace-ID: 6baa15f8a66d18ce
+X-Migadu-Flow: FLOW_OUT
+From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+To: netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] selftests/alsa: Let the pcmtest test run on kselftest kernels
-In-Reply-To: <20261208000712.1300358-1-sammiee5311@gmail.com>
-References: <20261128065228.3628550-1-sammiee5311@gmail.com>
-	<20261208000712.1300358-1-sammiee5311@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	linux-kernel@vger.kernel.org,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Sashiko <sashiko-bot@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH net v1 1/2] tcp: do not queue post-FIN segments in tcp_rcv_state_process()
+Date: Tue,  8 Dec 2026 17:52:41 +0900
+Message-ID: <20261208085242.826100-1-xuanqiang.luo@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -116,46 +73,90 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-10.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_ALL(0.00)[];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCPT_COUNT_SEVEN(0.00)[10];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[suse.com,kernel.org,perex.cz,gmail.com,linaro.org,vger.kernel.org];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -10.80
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue, 08 Dec 2026 01:07:12 +0100,
-HyeongJun An wrote:
-> 
-> Hi Takashi,
-> 
-> Gentle ping on this series. It has Mark's Reviewed-by. With it, CI
-> kernels also build CONFIG_SND_SEQ_UMP, so seq-ump-test stops skipping
-> there.
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-Now applied to for-next branch.  Thanks.
+In TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK, a FIN has already been
+received in order, so RCV_SHUTDOWN is set and tp->rcv_nxt has advanced
+past it.
 
+tcp_rcv_state_process() currently only ignores segments with
+!before(seq, tp->rcv_nxt) in these states and falls through to the
+TCP_FIN_WAIT1/TCP_FIN_WAIT2 check:
 
-Takashi
+  after(end_seq - th->fin, tp->rcv_nxt)
+
+An overlapping segment with seq < tp->rcv_nxt whose payload ends at
+tp->rcv_nxt and carries FIN (e.g. seq == tp->rcv_nxt - 1, 1 byte of
+payload and FIN, so end_seq == tp->rcv_nxt + 1) bypasses both checks.
+tcp_data_queue() then treats it as a partial overlap, queues it after
+the FIN on sk->sk_receive_queue, and advances tp->rcv_nxt.
+
+Repeated segments keep queueing post-FIN skbs, leaving SIOCINQ/tcp_inq()
+non-zero after EOF and causing __tcp_close() to see unread data and send
+an RST (LINUX_MIB_TCPABORTONCLOSE).
+
+Per RFC 9293 section 3.10.7.4, also ignore segments with
+after(end_seq, tp->rcv_nxt) in these states. Call tcp_data_queue()
+directly when seq < tp->rcv_nxt && end_seq <= tp->rcv_nxt so pure
+retransmissions (such as retransmitted FINs) still trigger D-SACK and an
+immediate ACK, without falling through to TCP_FIN_WAIT1/TCP_FIN_WAIT2
+(where subtracting th->fin is still needed for the peer's initial FIN).
+
+Note that overlapping segments carrying new payload past tp->rcv_nxt in
+these three states previously fell through to the TCP_FIN_WAIT1/2 reset
+path (LINUX_MIB_TCPABORTONDATA + RST), and are now ignored just like
+seq >= tp->rcv_nxt segments.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-233462@kernel.org/
+Closes: https://sashiko.dev/#/bug/linux-ddef83cf-eb5a-48d6-b4ef-687a557a5260
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+---
+This issue was flagged by Sashiko as a pre-existing bug when reviewing
+an earlier posting ("tcp: avoid a stack canary in tcp_rcv_established()"):
+https://lore.kernel.org/netdev/20261124130631.1886963-6-xuanqiang.luo@linux.dev/
+
+Reproduced on an unmodified kernel and verified fixed with the packetdrill
+selftest in patch 2.
+
+ net/ipv4/tcp_input.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index 50c0da17923e..5215d99a5e54 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -7485,7 +7485,11 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
+ 	case TCP_CLOSE_WAIT:
+ 	case TCP_CLOSING:
+ 	case TCP_LAST_ACK:
+-		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt)) {
++		/* A FIN has already been received; ignore segments at or
++		 * extending past tp->rcv_nxt.
++		 */
++		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt) ||
++		    after(TCP_SKB_CB(skb)->end_seq, tp->rcv_nxt)) {
+ 			/* If a subflow has been reset, the packet should not
+ 			 * continue to be processed, drop the packet.
+ 			 */
+@@ -7493,7 +7497,9 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
+ 				goto discard;
+ 			break;
+ 		}
+-		fallthrough;
++		tcp_data_queue(sk, skb);
++		queued = 1;
++		break;
+ 	case TCP_FIN_WAIT1:
+ 	case TCP_FIN_WAIT2:
+ 		/* RFC 793 says to queue data in these states,
+
+base-commit: 39920e20d7e3adea0ae70955bd7984d7f54c9c16
+-- 
+2.43.0
+
