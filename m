@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796733636;
-	b=rwZi7TFb/txXTbKUMrBnbAWRtB2wqf6onVXavxaRduH9CUDtuUtct3ipB/3mRMKiIo0k
-	 Sz79ea42H8eGuC90zINtsjKzXaDwZCC8htX97bLga8xF2zq8NZYWD17pMsT2qkYYKyS/7
-	 TEX99sOXdcZrBn1d2/Gs//9vvGVTvJ46Bi1ovl8ijF78gJea1gO6cFlBhHKczrRSCp/Dg
-	 88R8PB536mRFrgLy7Pxma19i2TEjJgkq5cOH3NzBtEoSp0tosiG17JJENwzhhqQ/SGmI3
-	 RD0Ba30RhQWD2K2QYeEcbJ78QWIZePaNkWD0iDcGiW8gp6RvYvkTSINstaixxiQZn6w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733636;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796735520;
+	b=j34PbVSoQcq2YVTgQWbO0ryk9WzxysWD+lPNdKGtEhGTn5NiMWdzuCgnJO7piIUV5WFr
+	 Xg2ERMWoQA2Dg+YCF7heUidvNTTJV+BuYPTrj3Fq7EYugBR3XgOJs3AS5higpkKEqi0XR
+	 LKFrBsvwZeMn+bfuPPDz32GJ5HTVw051CZnap0qPqF3OwVENj+6gGxth5yIPjfFQ4iNRl
+	 Jf6LsvSDnV3lYEf1LdTuVgrJOvebQgLCbTg2pM/D/+3FY9jc3++Iln/0YJbmEbak/20cZ
+	 +vmDZCrR8Tbc6O7iKoT7xHpSOMn3IiD9ROfDRFRh/6C9vCI2fBMG8yGjbsqaAOZ5hVQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735520;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/fK2W2e9FfWVRzCqHkEqw6sgBvWUtzBvwxNU7fFQfUI=;
-	b=hdcOsUeNihxR3fiPGzcYAAgBEErVW/MkEnieutYiZ2YUsOcwBsA4CVxFu4VY44+t2dSX
-	 mGwFdP6VskLtVG9l62Zv/OKTtXBl86IbJektObLag6Bvd28KdVjWa4FKxdQeB7TauBC/Y
-	 m+gpSpQqZet/F5zn4iiKdl3FbGCYvz7aOblz1+2Tq3OtkQpT2sP70uhqiS0SyRmrqVMDq
-	 mNlJBa7qeclgtt/k9bfm7ztf8J8L0ZJPVLqmsOMKhPoK67DQwsq/dculb3WuPmSKCAzUz
-	 p7oU11di2X8a8eCLFyOTjQp12/hzAmbYi2Ji1+v9H9D8ZYL3N22jx6a7m1itksGLWFA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=rnVq55QmWppCTbtqO2pKYU6CBU1/Iwj+EW98jcNcM+o=;
+	b=BEq1QNExddEIMgpXkZlWF8ViSI24GLgqD6Vyqx2IFmFERfgb+slVH1pW6CGMNEmjm3vZ
+	 u7nGkVPtA+9lNy4eM9Tkstq0d/uMjmn/t2IAPw8E7VxBypvR5j2q2yB6kjfRipEPZfC9d
+	 IFS9Fz2N3EtlImaTfmx7EfL6iBDlSyXR8MYzVROf5vcC7MC/ivVy817LZJiZR6h+ofw9Z
+	 ZFs9iNkDab19p/cSc09q/3j08bvPVikH8izhdnoSrHfe9yEYADVxCG0//bbiuYWFnOM1n
+	 moshba3k1j4gcVDeuyHrY6r+g4MAVXlzIDvZjO5LyOicgE/M/Lm7zbsr1ORrbsBr56w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJgVDSeU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YyRSXjn3;
+	arc=none smtp.remote-ip=209.85.161.43
+Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBAA9606A333
-	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 12:40:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBAA9606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A12FD606A339
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 13:11:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A12FD606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJgVDSeU
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ccca948203aso2176551a12.3
-        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 04:40:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796733634; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hiqsX1QQHQ0dfMvUgCjJLDXGFtIGfOlz9Y9cOR0DiLzDE6XstyBhwSSSSV6vqildsh
-         bNWkecC1Rq0jbPvZXwLr2nS6lab6kx2+Pxg+cM0unUFJZl1WU1cqi1EWJOuFT/28NwPf
-         SGzNidS+w1OPCI1mE0XBBgmg0sL+TNil1GeZmOTUkLuFlmhFNEy3N7QzAQNFaqN9QqS1
-         kdQWl/eBjOwTawUpxtBnPRS8HdOWI48vCjNaN4UmxTC7gP6bMa6JCGoTGf93dFoONoNQ
-         5XU257Qb5JlzGMCMmx4T2/MK2MIc4ggdjPiusttYJI+Q1pltpg9j5KpoM5FYPvlvVYxG
-         2dZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/fK2W2e9FfWVRzCqHkEqw6sgBvWUtzBvwxNU7fFQfUI=;
-        fh=NfM2oNl0lv2G07WqyxUUIWG+mGTQ7EPzZAvMLIZOfYQ=;
-        b=d4Rc4O1tyBn9CQaXPUutxf1iSZAxp77h7Wxe9PZFcB7l52PKoTtPwvEBXJzUjHnr0G
-         zX8a/R4ptXRGX+xj8ObYuWxbEa2CNm4d21WUK6GX9Lv8fZ06US54WxrZ0V5195MzwxjX
-         cVJivrRHbqWcn/Fo5A2e031m4A5SyZMm6O/BlJvq4BkugVW/jURPYt0G59TNxJailtnK
-         4C7kkQwBX0vS2fCmB0UiH8wxWTah6TboVdvgRJq12WVPeCgxIbvGfTSegGHG3STwk4Ra
-         52MTxi7l0vsNSG+N9yRoBYUKbACj+5wReQYpgtuJJNBRjuJX8P/6akWLT1B3KMX8t3VZ
-         2RdQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YyRSXjn3
+Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-716b58a4365so2285147eaf.3
+        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 05:11:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796733634; x=1797338434; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796735518; x=1797340318; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=/fK2W2e9FfWVRzCqHkEqw6sgBvWUtzBvwxNU7fFQfUI=;
-        b=CJgVDSeUMPmL4Wvw9DdMrxvd+ZwiNVYZXye3nPmhXMsIkx3LCdkrLKtGTCT5eELFxf
-         V5B9mIp7khrV9pkv9Gz/8bAPiXA3/1Gkl34C/rbJVKNUrOBVJPaOqBREGoZW0uC619WI
-         iw2y1PHpFHVU1EZb6ftnqc9lQOyN3eFal7iLF051/bVX9GDpctFZC3A8OjrrO0UtGeud
-         EO9o8mZ7Ll5xFF93dSYOxEie5Zy7cXALSoMwIl1MJVckG7J6FwdLkvwk8kuXZ6CLt/io
-         fxsC67RMUXOTCxlBNZFZg4NOFH4UOniflGlKQeobeQk1ogMMdDbUnBhZmCUEr1gL1kBF
-         pIVQ==
+        bh=rnVq55QmWppCTbtqO2pKYU6CBU1/Iwj+EW98jcNcM+o=;
+        b=YyRSXjn3P/A0o71LLYNbUklLveXWKHbNbu0bIuOenPEghnyrMLLg+kbJdbTK+D4dlb
+         zTu4I9210ttH8uD6242nmia8IlgtXmcOM4Lc9dYeURpwJY1PF1+WL2DhvRbtjw5nFhzW
+         yWwIA81IP1yKRXAOcvg4GkbuxwTGniKqOHfPHzXfWO7DrFL7uHycNzFLS2Eud3lKK/wq
+         3AwtQjjgI6DIcHMAiuRBkpxYUu+ZP+DClz3J00buAMekDU2r44oSJdqTX5gljSuWL3re
+         dAl1mmsfnyR23AJCV+CrUG07cRja6Ide1NUkXDiLBGIjN7mnpdO7uZx3uIoIM0h4ZYZj
+         KUbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796733634; x=1797338434;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796735518; x=1797340318;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/fK2W2e9FfWVRzCqHkEqw6sgBvWUtzBvwxNU7fFQfUI=;
-        b=ZRV1/pGlbVi74+EXn9mbnDpRojIE7kr+DelGTv3X8my1UldFoU5sStiaIZwvHws8qs
-         K6ScreB+vHM67W8gbMkFptMSfFY8XZKpWg9pPBi9CDTc7TMbDdXoQiq0BTBv75wOa4fi
-         fyD4jIfqntp4NablXABAkU0MaCSk832YI/T0uPu+TcH3YZSeWCEGzPxyoJfypDorYZNB
-         B4sTRJEP36Edy6YGxn4fAXBQaVm9FBqT6yCN+3xwD6m4HnhG73xeQmb0ANEsGA51DJm1
-         6qJ25D2xmPXGuPbuwpi7+9L+0lAX3aCPGXzyZg3ppm+n1UodrYlldTVZ8VbZuBim8KoY
-         vKhA==
-X-Forwarded-Encrypted: i=1; AL+hErG9Sq/hi/lGRI+L2+xFOhBD66BHOPiKAR/MTaQgZ1utXfKebSuEl2Q5p1OfzwUbamNpix80uwL9XdEpzRVQtvw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTTEabWWrL6wzixrcY3YI52quxSvC/AB1GkmJcrXUX+DSOmjvR
-	g2cb54jbOUGrKfbgTKdQmgog0ypRHDdcH6J+N1xZ7EYJfrjX4hSdCG9U+LJ+Upcd9Efcl6e41KX
-	UOsfAjk3nOq6jdrNuo+5heFpfQ2DxrtU=
-X-Gm-Gg: AZFdTZddjdmZ4DaGYwwExnW0fGfiCBGakiNvWFUiWvQCLzQBjDmWesT9T7YeY3y/OT0
-	A5CNTpHeuFiGiGQ25BgJ//4qKJgnG9HZbsSjYlJDJgqaN8qIzlFgy/yQemZXBMPupVqpJCUPYbw
-	MoNkiY0QwYT2TJcxOSWWbFxywdhWMZ5Y7gsemo6U4SnqjNIrIHM8CHkJXDXUdK9HCxFNvJdc4e7
-	53JbBrofG+1FeWOZG0Vz7Nd7f2AypcIqVfW9Z0TkO4LAy+KwOnmcIJoBI7kHe6FA3dkjvTmpuYv
-	Fwno04C+9oPpGa9csn/MByukQ8TIMouPUzxDDQ1fXI+ac6tpBTQgqMioe50KZLKR37t2n6D9oUI
-	Ilti0Muoz42iMEqwe+MemP5OWjDwkLrr7Ge3C
-X-Received: by 2002:a17:90b:250f:b0:3b7:e55b:c4cc with SMTP id
- 98e67ed59e1d1-3b7e55bd0femr4627332a91.3.1796733633782; Tue, 08 Dec 2026
- 04:40:33 -0800 (PST)
+        bh=rnVq55QmWppCTbtqO2pKYU6CBU1/Iwj+EW98jcNcM+o=;
+        b=PxpwdFT7jlqWj1EUVH53juHwmHQVJoUZhRRLXQvQ59wkeybSNCMOXGWvckU3CbxutG
+         SwgxII9zrAa/rbMTmXJaC0SbHJ+awAPew85vB0Hbp70iY6PuQElp8l0ehOtdFS8PDGY6
+         N6UzxoCQdyVPLrvvGbkYcYOuvc1V+tQkhNQLsjlV7qksnhZ+X2ao4+bCtqsMUJwri4QO
+         XKYYMDX0NOWrV0yEOY/HduesI2RiXDxyXKTSVu/0fav3Hu5b/D3Und+7Fl6ZvGFygQM5
+         MVpr9/zCw2Pz4W0S86du5N95E9bfyUgzzXiAz023UQRA4T9MNlDip68SdzzU0jyiO6om
+         f0Ow==
+X-Forwarded-Encrypted: i=1; AL+hErFd6CyJkNz1Nnc8LBNTnzvZD6Ap/2xrEM1qj/4aCv1awGScLDuODgLrhe0CSEMR5ad6vyIGumRgwLCM5lYqQHY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9t68duT1sQybt2kv7kBVlJV+uHHVmIB233OyO1bMxv/nnnbaeD
+	lzqFuFZBIGzVu5Lh54cMR16pVb4NIY/2GxKFTXJ6LUGev0KuOajVvvnq
+X-Gm-Gg: AZFdTZd0mvNIm1N4f4R6hjYr54OMhCKHtyrLihLQdk/TWi/fEn4eRXDDT6CwOBO3iG2
+	By/dptUoQe2IuQqotOpU0FAF1EG0tabxul8kpyf9TLDCNAd+lVpul6/CevNTdIBaEHj69MpMjuT
+	rUAwTc1kRRtWbam72LtTPq+PAfW3cvgYSGYGclSPC8DqZqb2BpnwLPCifRadmMCzyNbFjmTLplo
+	iWreMh/Xk5rSui+zov4MqkuP5r+IURVKT5agjRgywIh7K/MtzDlWbCSN2+WnmXzyxBL9lFbQvp3
+	IUND59OIJrUXkv7cWo1aRnW4Exzfn7exNefvJqvmSkg4bfjv7NHwPSxIPdYG5foIljQVU4KeLt3
+	6xPcv4kkNPXXF29pc1lqcD/eS6ZKP82iPxLyeiXKGI+ghSHtLhvVReHDDYDCCeryx/tndGuJLt9
+	3rU03wCPGIx37C4/qnUxbfJ+MasghMgix/ybW5HIro1zRBOfXk5Q/ggHG+5r4+zA70HspdD6mDU
+	R695sYO32nhI2+OkgrmnB5C6wNB+kw/Jau1W+2ZLwfvD6YxrVgEo4sS2XLAXqc9ro9A54ckhZKp
+	cIKDwbg0Itow1dUm7OCAjAbc21Xig95CTXosifeR5tupKJn4eo2P8SxWzn2jenQ4hWxFge9WKtL
+	prR6U
+X-Received: by 2002:a05:6820:7098:20b0:71a:e798:d31a with SMTP id 006d021491bc7-71bf2071c40mr7475401eaf.18.1796735518528;
+        Tue, 08 Dec 2026 05:11:58 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:2c::])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3a6e3dff4sm9627020fac.2.2026.12.08.05.11.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 05:11:58 -0800 (PST)
+Date: Tue, 8 Dec 2026 05:11:57 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, Tejun Heo <tj@kernel.org>, 
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, Muchun Song <muchun.song@linux.dev>, 
+	Harry Yoo <harry@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Vlastimil Babka <vbabka@kernel.org>, kernel-team@meta.com
+Subject: Re: [PATCH 2/4] memcg: uncharge kmem folios with
+ __memcg_kmem_uncharge_page()
+Message-ID: <20261208125840.3155944-5-joshua.hahnjy@gmail.com>
+References: <cover.1796670031.git.chris@chrisdown.name>
+ <0e52b84e08a4691c9512e09cc0cede1b06484731.1796670031.git.chris@chrisdown.name>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,314 +105,87 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204162723.755897-1-bjorn@kernel.org> <20261204162723.755897-9-bjorn@kernel.org>
-In-Reply-To: <20261204162723.755897-9-bjorn@kernel.org>
-From: Magnus Karlsson <magnus.karlsson@gmail.com>
-Date: Tue, 8 Dec 2026 13:40:22 +0100
-X-Gm-Features: Aa3M54q3gmP3kwhHZW8jmU8h21o0aICnCNpTKdvSR5hkJHXwfbDiulpTR9P624U
-Message-ID: <CAJ8uoz0BcDqjgSC6aHsMmJuMO51u1iRnOPNBLey_2Jwma_NSZw@mail.gmail.com>
-Subject: Re: [PATCH net-next v2 08/15] xsk: Drop references of a run of
- buffers at once
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
-	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Magnus Karlsson <magnus.karlsson@intel.com>, 
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>, 
-	Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed <saeedm@nvidia.com>, 
-	Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, 
-	Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org, 
-	bpf@vger.kernel.org, Simon Horman <horms@kernel.org>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Wei <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>, 
-	linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0e52b84e08a4691c9512e09cc0cede1b06484731.1796670031.git.chris@chrisdown.name>
 
-On Fri, 4 Dec 2026 at 17:32, Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org> wrote=
-:
->
-> Currently, the AF_XDP provider drops the page pool reference of a
-> buffer inside the redirect, before the driver drops its own. A driver
-> that lets go of a page after its last buffer still holds the chunk
-> then, so the chunk returns later, on an extra empty descriptor. A
-> return in the middle of a poll also shows the RX ring and wakes the
-> reader.
->
-> Drop the references of a run of buffers from one chunk together, when
-> a buffer comes from another chunk or at the NAPI flush. A chunk that
-> this frees returns on the descriptor of the last buffer of the run. A
-> return while a run is pending ends the run first. Returns wait for the
-> flush of a poll that delivered to the socket, and go out at once
-> otherwise.
->
-> Only the queue NAPI delivers, so a run needs no lock and never
-> outlives its poll. A receiver that goes during the poll still gets its
-> run dropped before its RX ring goes.
->
-> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+On Mon, Dec 07, 2026 at 11:05:08AM -0800, Chris Down wrote:
+> A kmem page that is freed with put_page(), such as a pipe buffer, is
+> uncharged by mem_cgroup_uncharge() in __folio_put().
+> 
+> uncharge_folio() has a branch of its own for such pages, and
+> uncharge_batch() then uncharges the page counters directly from the
+> current point to the root of the hierarchy, whereas other kmem pages are
+> uncharged through the (much more efficient) per-CPU charge stock. By
+> comparison in our case put_page() uncharges one folio at a time (so
+> there's nothing to batch), and tasks in the same cgroup unhelpfully
+> contend counters on each page being freed.
+> 
+> Let's improve this by handing kmem folios to
+> __memcg_kmem_uncharge_page() instead, as free_pages_prepare() does.
+
+Hi Chris,
+
+I hope you are doing well, really cool series! I spent a lot of time in
+the past few months looking at this path, and it never crossed my mind
+that there were two ways to do the kmem uncharge. While I was reading
+through the cover letter, I was thinking to myself "wouldn't this all
+get batched with the gather struct anyways?" and then realized that they
+would all just be batches of size 1 if going through the put_page()
+path :p
+
+I also took a look at the history to see why we even had nr_kmem in the
+first place then. It seems like it comes from 5e8d35f849b1 ("mm:
+memcontrol: teach uncharge_list to deal with kmem pages"), and at that
+point page tables were batch-freed throgh release_pages() and could be
+batch uncharged.
+
+Page table freeing doesn't go thorugh release_pages() now, so I don't
+think we're losing much here.
+
+> A couple of things worth noting:
+> 
+> 1. These pages no longer count as cgroup v1 page events or call
+>    memcg1_oom_recover() when they are uncharged. But that said, no other
+>    kmem or slab uncharge does that anyway, so...
+
+I guess this is user-visible, but I think the change is not so big and
+seems to make it consistent with the other kmem / slab uncharges. IMHO
+this is fine.
+
+> 2. The root's counters are also no longer uncharged for a page whose
+>    objcg was reparented to the root, which is how every other kmem
+>    uncharge behaved previously anyway.
+
+I left a comment on the Sashiko review, I think this is fine too.
+
+> Here are numbers with gcc 16.2.1 on an i9-14900HX. In my tests I fill a
+> pipe with write() and emptying it with read() in a four level deep
+> cgroup (numbers in MiB/s):
+> 
+>                               before  after  root cgroup
+>     64K pipe, 1 task            8800   9526        11011
+>     1M pipe, 1 task             7052   7758         8527
+>     64K pipe, 4 tasks           5999   9597
+>     1M pipe, 4 tasks            4822   7426
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+
+Thanks for the patch!! Have a great day Chris, feel free to add:
+Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+
 > ---
+>  mm/memcontrol.c | 26 +++++++++++---------------
+>  1 file changed, 11 insertions(+), 15 deletions(-)
+> 
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index 3d040fea074a..b2bbc1c0fef8 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -5529,7 +5529,6 @@ struct uncharge_gather {
+>  	struct obj_cgroup *objcg;
+>  	unsigned long nr_memory;
+>  	unsigned long pgpgout;
+> -	unsigned long nr_kmem;
 
-Acked-by: Magnus Karlsson <magnus.karlsson@intel.com>
-
-> Notes (v2changes):
->     Changes in v2:
->     - New in v2, reworked from "xsk: Drop the references of a run of
->       buffers at once" of the v1 full series. The socket dropped its
->       reference to a buffer inside the redirect, before the driver was
->       done with the page, so a chunk that the driver lets go of after its
->       last buffer still came back on an extra empty descriptor. A return
->       while a run is pending ends the run first, so the run's last
->       descriptor is the last one reserved, and returns of a poll that
->       delivered to the socket wait for its flush.
->
->  net/xdp/xsk.c    |  2 +-
->  net/xdp/xsk_mp.c | 81 +++++++++++++++++++++++++++++++++++++-----------
->  net/xdp/xsk_mp.h |  2 +-
->  3 files changed, 65 insertions(+), 20 deletions(-)
->
-> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-> index 33d4cbee658d..2e37f3b2f82f 100644
-> --- a/net/xdp/xsk.c
-> +++ b/net/xdp/xsk.c
-> @@ -468,7 +468,7 @@ static void xsk_flush(struct xdp_sock *xs)
->         struct xsk_mp *mp =3D xs->pool->mp;
->
->         if (mp)
-> -               xsk_mp_flush(mp);
-> +               xsk_mp_flush(mp, xs);
->         xskq_prod_submit(xs->rx);
->         /* The provider releases FILL as it takes it, see xsk_mp_take_fil=
-l() */
->         if (!mp)
-> diff --git a/net/xdp/xsk_mp.c b/net/xdp/xsk_mp.c
-> index fa5e715233ad..4cf205fbe2e6 100644
-> --- a/net/xdp/xsk_mp.c
-> +++ b/net/xdp/xsk_mp.c
-> @@ -8,9 +8,11 @@
->   * span chunks. Each buffer of a packet that XDP redirects to the socket
->   * becomes one RX descriptor, at the address the device chose.
->   *
-> - * The socket drops the page pool reference of each buffer it takes. A c=
-hunk
-> - * goes back to userspace once nothing in the kernel uses it, if a buffe=
-r of
-> - * it reached the socket: the descriptor of the buffer that freed it car=
-ries
-> + * The socket drops the page pool references of the buffers it takes, th=
-ose
-> + * of a run of buffers of one chunk together, once a buffer of another c=
-hunk
-> + * comes or the NAPI poll ends. A chunk goes back to userspace once noth=
-ing
-> + * in the kernel uses it, if a buffer of it reached the socket: the last
-> + * descriptor of the run that freed it carries
->   * XDP_RX_CHUNK_RETURNED, or, when the device lets go of the chunk later=
-, an
->   * empty descriptor at the chunk does:
->   *
-> @@ -84,6 +86,13 @@ struct xsk_mp {
->          * file.
->          */
->         struct xsk_queue *fq;
-> +       /* Chunk of the last buffers the socket took in this NAPI poll, a=
-nd
-> +        * their number. Their references are dropped together, see
-> +        * xsk_mp_drop_pend(). Set only from the socket taking a buffer u=
-ntil
-> +        * the flush of that poll, or a return in between.
-> +        */
-> +       struct net_iov *pend;
-> +       u32 pend_nr;
->         /* Page pool of the chunks that went back to userspace and still =
-count
->          * against it, and their number, see xsk_mp_returned()
->          */
-> @@ -282,19 +291,24 @@ static void xsk_mp_publish(struct xsk_mp *mp, struc=
-t xdp_sock *xs)
->         xs->sk.sk_data_ready(&xs->sk);
->  }
->
-> -/* Drops the reference of the buffer of @niov that the socket took at th=
-e
-> - * last RX descriptor. Only the owner of the queue changes the count of =
-a
-> - * chunk that delivers to the socket, so this needs no atomic.
-> +/* Drops the references of the buffers the socket took from one chunk. O=
-nly
-> + * the owner of the queue changes the count of a chunk that delivers to =
-the
-> + * socket, so this needs no atomic.
->   */
-> -static void xsk_mp_drop_buf(struct xsk_mp *mp, struct xdp_sock *xs,
-> -                           struct net_iov *niov)
-> +static void xsk_mp_drop_pend(struct xsk_mp *mp, struct xdp_sock *xs)
->  {
-> +       struct net_iov *niov =3D mp->pend;
->         struct xdp_rxtx_ring *ring;
->         atomic_long_t *count;
->         long left;
->
-> +       if (!niov)
-> +               return;
-> +
-> +       mp->pend =3D NULL;
->         count =3D netmem_get_pp_ref_count_ref(net_iov_to_netmem(niov));
-> -       left =3D atomic_long_read(count) - 1;
-> +       left =3D atomic_long_read(count) - mp->pend_nr;
-> +       mp->pend_nr =3D 0;
->         if (left > 0) {
->                 /* The device still uses it: its last put hands it off, o=
-nto
->                  * a descriptor that the RX ring keeps room for
-> @@ -307,8 +321,9 @@ static void xsk_mp_drop_buf(struct xsk_mp *mp, struct=
- xdp_sock *xs,
->                 return;
->         }
->
-> -       /* Free: back to userspace with this descriptor, with the count o=
-f a
-> -        * free netmem
-> +       /* Free: back to userspace with the last descriptor of the run, w=
-ith
-> +        * the count of a free netmem. No return comes between a run and =
-its
-> +        * end, see xsk_mp_hand_off(), so that is the last one reserved.
->          */
->         atomic_long_set(count, 1);
->         mp->owed -=3D niov->mp_hand_off;
-> @@ -321,6 +336,17 @@ static void xsk_mp_drop_buf(struct xsk_mp *mp, struc=
-t xdp_sock *xs,
->                 XDP_RX_CHUNK_RETURNED;
->  }
->
-> +/* The socket takes a buffer of @niov at the next RX descriptor */
-> +static void xsk_mp_take_buf(struct xsk_mp *mp, struct xdp_sock *xs,
-> +                           struct net_iov *niov)
-> +{
-> +       if (mp->pend !=3D niov) {
-> +               xsk_mp_drop_pend(mp, xs);
-> +               mp->pend =3D niov;
-> +       }
-> +       mp->pend_nr++;
-> +}
-> +
->  static netmem_ref xsk_mp_alloc_netmems(struct page_pool *pp, gfp_t gfp)
->  {
->         struct xsk_mp *mp =3D pp->mp_priv;
-> @@ -384,6 +410,7 @@ static bool xsk_mp_hand_off(struct page_pool *pp, net=
-mem_ref netmem)
->  {
->         struct net_iov *niov =3D netmem_to_net_iov(netmem);
->         struct xsk_mp *mp =3D pp->mp_priv;
-> +       struct net_iov *pending;
->         struct xdp_sock *xs;
->
->         niov->mp_hand_off =3D 0;
-> @@ -405,8 +432,19 @@ static bool xsk_mp_hand_off(struct page_pool *pp, ne=
-tmem_ref netmem)
->                 return true;
->         }
->
-> +       /* A NAPI poll that delivered to the socket shows the descriptor =
-with
-> +        * its flush, as when fbnic cleans its rings after its packets or=
- a
-> +        * program drops a packet. A pending run ends first, so that its =
-last
-> +        * descriptor stays the last of the run. A NAPI after its flush, =
-as
-> +        * mlx5 when it reposts, shows the descriptor at once, and so doe=
-s an
-> +        * owner outside the NAPI, which runs only while the NAPI cannot.
-> +        * Only the NAPI of the queue puts the socket on its flush list.
-> +        */
-> +       pending =3D mp->pend;
-> +       xsk_mp_drop_pend(mp, xs);
->         xsk_mp_return(mp, xs, niov);
-> -       xsk_mp_publish(mp, xs);
-> +       if (!pending && !xs->flush_node.prev)
-> +               xsk_mp_publish(mp, xs);
->         rcu_read_unlock();
->         return true;
->  }
-> @@ -760,10 +798,11 @@ static int xsk_mp_rcv(struct xsk_mp *mp, struct xdp=
-_sock *xs,
->                         goto drop;
->
->         /* Room for the packet, and for a return of every chunk that the
-> -        * kernel owes after it, so returns never wait: those it owes, an=
-d one
-> -        * per buffer, as the device may keep the chunk of each
-> +        * kernel owes after it, so returns never wait: those it owes, th=
-e
-> +        * pending one, and one per buffer, as each may start a run whose
-> +        * chunk the device keeps
->          */
-> -       k =3D 2 * n + mp->owed;
-> +       k =3D 2 * n + 1 + mp->owed;
->         if (xskq_prod_nb_free(xs->rx, k) < k) {
->                 xs->rx_queue_full++;
->                 return -ENOBUFS;
-> @@ -782,9 +821,9 @@ static int xsk_mp_rcv(struct xsk_mp *mp, struct xdp_s=
-ock *xs,
->                                skb_frag_off(frag);
->                         len =3D skb_frag_size(frag);
->                 }
-> +               xsk_mp_take_buf(mp, xs, niov);
->                 __xskq_prod_reserve_desc(xs->rx, addr, len,
->                                          i + 1 < n ? XDP_PKT_CONTD : 0);
-> -               xsk_mp_drop_buf(mp, xs, niov);
->         }
->
->         if (!head_desc) {
-> @@ -800,13 +839,19 @@ static int xsk_mp_rcv(struct xsk_mp *mp, struct xdp=
-_sock *xs,
->
->  /**
->   * xsk_mp_flush - give back chunks at the end of a NAPI poll
-> - * @mp: provider of a socket that received in this poll
-> + * @mp: provider of @xs
-> + * @xs: socket that received in this poll
-> + *
-> + * @xs comes from the flush list, as the provider may have dropped it as
-> + * its receiving socket during the poll, see xsk_mp_del_sock(). Its RX
-> + * ring stays until the poll ends.
->   *
->   * Context: the queue NAPI, from xdp_do_flush(), before the RX ring is
->   * submitted.
->   */
-> -void xsk_mp_flush(struct xsk_mp *mp)
-> +void xsk_mp_flush(struct xsk_mp *mp, struct xdp_sock *xs)
->  {
-> +       xsk_mp_drop_pend(mp, xs);
->         xsk_mp_flush_returned(mp);
->  }
->
-> diff --git a/net/xdp/xsk_mp.h b/net/xdp/xsk_mp.h
-> index b2e3909f282f..3a83b615396b 100644
-> --- a/net/xdp/xsk_mp.h
-> +++ b/net/xdp/xsk_mp.h
-> @@ -13,7 +13,7 @@ int xsk_mp_bind(struct xsk_buff_pool *pool, struct net_=
-device *dev,
->                 u16 queue_id, u16 flags);
->  void xsk_mp_unbind(struct xsk_buff_pool *pool);
->  int xsk_mp_wakeup(struct xsk_mp *mp);
-> -void xsk_mp_flush(struct xsk_mp *mp);
-> +void xsk_mp_flush(struct xsk_mp *mp, struct xdp_sock *xs);
->  void xsk_mp_add_sock(struct xsk_mp *mp, struct xdp_sock *xs);
->  void xsk_mp_del_sock(struct xsk_mp *mp, struct xdp_sock *xs);
->  bool xsk_mp_rx_taken(struct xsk_mp *mp);
-> --
-> 2.56.1
->
->
+So awesome
