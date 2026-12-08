@@ -1,106 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796753876;
-	b=jDFuc9bu2Mnhlp5gKe2IVYLgFzHEk+885S8Cefk+lMaeN5BFcbTtGWf6+YXugUIyCA7X
-	 09t0s3npDLFl2yX4D9jttXDGFswLIh7W+sL7xhRSW3BMbuw8tEzjWuwisBc5ldGOrVNzd
-	 b2o1mKFdqu/McEgieOi6F7DI6Sz2LsTZJW6iShmEzSnA8kSjlJjbKuEvTq640Zw09m079
-	 IeRp9gZ3whsSEJjzoyMsY2F1Y4EXzt9wrmnyyDDwBNQLiOwhdrE7RsyLTzLLFXfoThICX
-	 DO7VP2G27tNv5miFVBmT+zGFfL4otPQjs/SjcvEYhMlbvqYhB4vUF3YEZF2uA/ytWQA==
+	t=1796754302;
+	b=kKCT98pS8JVPPK+PF78Gy7l418F2kk+oNnPVuXhIYf0RozifUu2orJ6Xv/FyTt1dB2cd
+	 HEBKAiuk4zLO6zFSj1ojcX1M/eUui4ikhvDya3+yg4EI2FnL7RFLfriUl8gRVTXktwPAZ
+	 KvDx5QE1cC5FrUOx1XNrnvxQNxCBoZ37CYYzyvXsHwZyICJkpRfNhwVIjWSPdVVBrbI2L
+	 x+MmmepnIoybgEuIruW8psUpZ31Bq7UvF7DBNFW+MrqeqOH6/YyFpeg6XbO/odVbIwTKn
+	 cl7EnhczKSlf4Y/PqVZRUjZ0tCYvg+30KwOss7jTYPHSabwkQ70c32qfikazeA7grvg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753876;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=/QkTXMPiXn/AUKJtLzTR3eho09bdwkjNLJGbVwA6JeE=;
-	b=yCSO7VVjJa/YfPWPt5tdh0ylPK4BHRw1+uNAIY7iwu4g6L4mGyk3Rtv+Nz9N6zoQtEu/
-	 QfN7bc5VpPZsd+NckuGiFDFteR1ywYqZMIUeykFFeq6fWaTGjwIgFIwJBvc+eBNgvFid/
-	 wfMObqJOXMMPMmuYB0bgspWbnAUMubU5UINbSl/D8v/KrcrN3J2fyir9WPFdO01let4kC
-	 fY5Ee2wu53JvOerQoonjBkteNCBhyJT79j0OMD7QjixK9fHAsEFYIO80Mgxe+0NBjFPn4
-	 tKQiSTTsnRFK2TzURC5hIAZhNnpOOi7kOmm0Wk0roUbfynTxchg20+/mAAHROcdrxrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754302;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ovVaXSeQ6qwN2D/suekOp5CmFljM9HGp0p8KxaKR6eM=;
+	b=AN/rY6yazLulnffWOPTlhermIWxZCVBUPF9xvaN3gwnTF7KChNlYIoenDDJUDqIz/1Ed
+	 Hm++fgxIhPvwQxFAUNPBjkwn92jqh2dSihkazP5iqkIituhQNw0Vj7cOetuCQiijKShVx
+	 FMn2GGbjyMjTWyNLvDFGzpDDBJN64dRW7bEKtEsUemvqDtnVCu7bQQMBsX5hkWKstoBWm
+	 fnB6fHh3uAlFXS70EZI1/bJYlBlyQBq7lKZKQVX6vd4TXlk6zKzjhpEVdOqcwKIoQVArA
+	 JoAG5z6+ttQiophowk9HwncpG2/RyN+6WYjrOrGI5BY8H98Rci0yZAZvNHaZR07AA6g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=YbxuW7lh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DsPM514Q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 997BF606A335
-	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 18:17:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 997BF606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45431606A682
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 18:24:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45431606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=YbxuW7lh
-Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8I6Mnd966632
-	for <linux-kselftest@vger.kernel.org>; Tue, 8 Dec 2026 10:17:55 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=/QkTXMPiXn/
-	AUKJtLzTR3eho09bdwkjNLJGbVwA6JeE=; b=YbxuW7lhbHEdoX/DMaDjlMn+5DX
-	60bYmtW1vqtyVTS9YwdjhjzkUfqalaXG7BRO4bgXlf1O/KSqtOyHSeVgllJ31hM8
-	ngvyNHPWfw2garbLUpnTA5UWzwQ7yFHOt2/xnBsymPU4Wad3glM/uLIB/86r5B10
-	Y64EuJg0YvjUQNU/C76KSk9nq3/bAmCvLkqb2hJVJHtpenz+oopfEVZN4bQrOsrk
-	PJU4MHNuF3MQJ0+y0ZUOsmA9rNArFE/y/P4vrNpkttxjMOo3C2O6d8KJddyCdPmP
-	Rv78nSae8/xQqAIzBNbM3K0bcFNYE0XvV+MCjMiKoGREtzrHIhrI1o6NGqg==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jej982avm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 10:17:54 -0800 (PST)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2efe8f2bdc0so1025335ad.0
-        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 10:17:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796753874; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DsPM514Q
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6ba2bd43dd8so404a12.1
+        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 10:24:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796754296; cv=none;
         d=google.com; s=arc-20260327;
-        b=nS+TX8DjDJ/CPjZTX8lhJ/pnIg2cBGw9Z5BkCQkF0QufnM98dNePrm6EVY6o0J+gjN
-         XI+6sHmez25FWfPaFFshSc1AvFjVQrOx4TbEUpRyIndB7WXKwIseFzG2s7LEMJqXVExu
-         AjJb2t5N5hVUt5ZbK2jptGTXUDvOWZ89Hlb4HaquZw1z84IkpZEzBNQ4P+SxYeB4ahiS
-         dBXZgmnLcIzu1veiy9nQ8gfnZfZ+u1D3omaxYEWnUCTqFQVgOxGZuSJU+MPTUpYQzs1H
-         WUJy1271v0z8CBCPtW9MfJ+vQQX3ZtlqdNghzlWzRPG3+fWJSkDWTlyRTsYM2dc8q2aD
-         894g==
+        b=iVIfmyLeFLsIB0Bc6aFjchCBA5hPkiyX48oTS/ci2MVdvbeQhTSP1S8qd3XWUKBzfc
+         lVCCWWO2S3i1/ZuxRy3SXq+2DcmBYHvN3oINlS/f5op5Ny1eQ+yRPHjgQep96BEb/XgB
+         80Nt08OW02FWAIWEShxvXkJPywJcR/gOyC01Sr23Drlka/2kHpQDAz+kZsoNkr+WvDvy
+         yDQJHXcqLO/zzMa9vxPIkNcX+SYSsHeN/iSvWd7ePYI5kEB7Gt+SkCrn4yHBluvQSbrD
+         UbQ+tXpgcZqOyWdnUL1MaQrM67Q6k9Jvzalf05HyZ8wCdRPHtZV4t/znS1lQD1kgFoRF
+         Dsog==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version;
-        bh=/QkTXMPiXn/AUKJtLzTR3eho09bdwkjNLJGbVwA6JeE=;
-        fh=G6WSeII8kHaBmEIjbozv0lTQLt+MUbRPH73RQmROW9I=;
-        b=mSpeDrtyeoRmNXVMikvL/WO9mhqcK9CySkDLEqTbVRnIxxUc1gc5yEO8sje1MhxUX4
-         G38AggiiMzCsEpaTK2+R1Ts0OojiJYKEm8npUnGpF1RluLCqINchKA6haLQPgkqKNcgm
-         CJ+Ql5yg+IlXwq0KcP7HYco4eHgASsoLOX94RiccVfJdZ6ZuEJ28sZoeV2OINsmhOikP
-         pYrXijWON+4Bhe/olWOVPbtEllJVCYM162aczEfffFoCNiB6mK4hdUXGhWADfGw8RHkn
-         vc6yFj9MCSRCZ4FMrcHl0o8p6/qqi8CGQea4EfHUoUhW/VQ/pEEu3i75C0API3eMyG5Y
-         VHpw==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ovVaXSeQ6qwN2D/suekOp5CmFljM9HGp0p8KxaKR6eM=;
+        fh=S4IoiKMfoTRVtcpw0bO+5N5f3QAKrAjVIyiQtQOhMs4=;
+        b=b5O9XyCxmMrRHvEjxmU5Ftj1Oe8MXJJyHjIVu5QoyTkZA4BcSpt7t3epzX0HlAwFV4
+         p+GPj3lWmH78JQu01+doZcnUAWJS0tTe2LmTA43Cf4V9UJv6XJxBr9S3l5Q5l6hoS/EC
+         luqDwLT0q+AZWTr+z4QH7vl0Xf91ubv5AnFw0q++m0Y6t+9zTLhXSSgFA3LnpETiLGmU
+         z5nx3s4T1j5IqaQLa6gxX6g4+i1LVEi94HqkmGVbsRC256y7UrmA20volryVk3M3F0m/
+         ue2pqNDb4M7Cj5m/Uog8kE2mG6fh1vJ/nwkrb9N1UrBtaO9W0h6H1HZObvi7nTEisWzu
+         h1TQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796754296; x=1797359096; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ovVaXSeQ6qwN2D/suekOp5CmFljM9HGp0p8KxaKR6eM=;
+        b=DsPM514QdZhR+/ateWit3fY4YDj9IgN9H14jI/vQ5Mk/GD3EyTEIQHcrFtDpRrfLIE
+         kZjKqFGKySqsm5hS/QWQW3Z5pbqS7u61XW9Iy0ozP2MHuTtY5PUUKWewQTVBCLHjA4CI
+         dLCSY4TkCVbS2Bqjv7FhYKnJwTWC3z4uMBPg4M11AXFRD1qmaEsyM2Qb7q6fHEyNasLl
+         XTReI7T8fJz4cTxIlQL8eZQnWqgzTWoTqSQJ47T59+XtctaoO/4BYxfM+SEUikCLdTMU
+         BNKzz+lDApHKZRbA8eSEy4+22E4s8iBscSjr0hZXBYNofRz086uyUBSiUJn+kaEirKMo
+         SZhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796753874; x=1797358674;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/QkTXMPiXn/AUKJtLzTR3eho09bdwkjNLJGbVwA6JeE=;
-        b=02lNvU1KJ7d8ihkTl7iEZkjo9nJUZtQIrRoquXJw33sg5gIABeItMnI7IcihHbK755
-         0fECrxYH0yYCCZVma69afUVBvOWeR1RQEDzDIKAU1WFkcaTQy/IYjZT+YCl7gSoV80pj
-         aImxjQVCyHJierPU9O4haxIBn7bsuMxXxO/BYH3tBBGQim5Z/zhdq3VvMUITdmYPi03B
-         2VXV1VkvGgTY3EsrU74D2RRq1B99pfWNm/jvu0towNyCM7wTwqzklIHip2of/tjLzPNg
-         ZC36zPJXFmEiSoD68TUcvELES/Pk+Q4I/oiS9VZXx7iV67SoDHCUV691gtn4okfrX5ir
-         Pbsg==
-X-Gm-Message-State: AB4q+uFaj+LzjzDTDAQKqe3Ru8RAZ/QkVkTX2iUV8PGpCintVo3XzDO8
-	wFlwPEauDYwBAzNdY/A8xsd7s2A27/MiTMQabWbwjuR8E2wV9mzbs0kC36l9DDhH4fVCe1d+tYD
-	LawRYsfnWc163+jaV3zNWk43jbqZWrbu9/1oYKp+5DACdRS3y1cYz9z6KxRA5fLJ5dcf7MFTTYU
-	cYCAO66vlLHqkt93ao6ZUZn0OhpAL1Vc6TbJe0j+Qr3hU=
-X-Gm-Gg: AZFdTZdhw/RrYDmFLl6aWVQyktf/qqElgHeZwjc4zigls6n+xm4q9qC6e5zdjZ7JkiZ
-	Ca7akblyU/JCLqZq0Ck/nlGfoQDWW53wy9uoLS4aFtAwjcQHFFSeiZM9pPTqXv5/gpFo0oVFs3I
-	i/BP6XEXvEETwU/PD7PM/dM7sZ76yKIrAen6e+D6+sYnij2NnilkxvT/OCqS7F2cy0H7HkD0Q7x
-	hN0qk4fNi1cTMQ=
-X-Received: by 2002:a17:902:da4d:b0:2ef:de2a:3bae with SMTP id d9443c01a7336-2f42c572479mr98055ad.30.1796753872807;
-        Tue, 08 Dec 2026 10:17:52 -0800 (PST)
-X-Received: by 2002:a17:902:da4d:b0:2ef:de2a:3bae with SMTP id
- d9443c01a7336-2f42c572479mr97715ad.30.1796753872335; Tue, 08 Dec 2026
- 10:17:52 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796754296; x=1797359096;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ovVaXSeQ6qwN2D/suekOp5CmFljM9HGp0p8KxaKR6eM=;
+        b=p8DygeRg/EbkO4O5Y6guO/6qdVZqJ/x7GTSRQgcb6g0ReihJAvSQDGQ8D9V0gwwCQr
+         MfEW3h/ww5aghYi7gJvCe3KULCczgDpqWHEQLJe3Cqu2K9kXZUUkIQ+MCQhbQxEJQRQv
+         QTCXAZ4Z8Qg46wv2PmQ/wCtu1IMGoSaEqSoohU7gpikGZ8z0rwM3wvwO66DDlIcNp3Ws
+         qU5EyWhXVxTNZhZD8lmqkoEa/gG5M33v6r6E1BVSYreBdrNjwn6h4ekyXFM8SyKrlMia
+         5Tz2hbkRvDSpRDkmtIVGdRgRY+mNP8NPwH+XKiKoHZbmY/LY+3+LZNc17Pj8aVixb9yb
+         +zCA==
+X-Forwarded-Encrypted: i=1; AL+hErHC2u0VjiB9TXFQxRqu87QNUZyO7AsOGlTXqFzfD7QST5fvBn4pzG6iHUZSvUX28305BKAQJHR+JF+rJKkEeUQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRGuN6SqiKy8WX0tCJndhD6YiImAns+n7n3ZBT9AthqBFkOqxx
+	qzWxoUi0F/q0VLh2AMcQ/COBIdg/HuDqClKtJSxA/BXCNXl6o/OZb6btVvXRTKzXPg9NgbDTC3L
+	8PS7EZZsLa2WZHIq5sPCvVGgZNZIKjfX1/fY/IENN
+X-Gm-Gg: AZFdTZdm780pEBKKS5XOw5g7e+E7RDhCZGWFQj1AGWXJBa/08JKNB0IC0lr7dvByRCw
+	/lUbSoZsGAUJURFdYE6Zk95V9lPgsVhxjFW/xYRiVtgZIfm6HsFG6V4tC7Q629ZoT6vjsnh73Wb
+	plzFnp81PT3VBIMj+0NjqKtrrV0yFkjHJXQwRv+2RaoZuq7leRKt1BNZNDECIy+//+hS6lcAlde
+	JJpomHQv2aY5i97ekUTOIKRI6PurwQD3X5R+90dt6WrKVZHYupCvdTUgISq2FrfrmTezkx78Z5g
+	V88GWPilfx3WpW08cGU/oHeqLCBbf6deyNOg0T53p8vL1VNfttXFT7ck9BmVq/cg8C10YsKY1ND
+	iTct424hJmanSK8EWmOETC+rOALk3TfcVZzaEV+5yo7ONSwi4e/hOJG6gfg2gkeEv7eiIrAEndX
+	6RrygVs5HojwPq99DqkxUJvyXtYrmcd0jaoiouUw==
+X-Received: by 2002:a05:6402:4f:b0:6bc:c262:57d7 with SMTP id
+ 4fb4d7f45d1cf-6bd6e13a8ebmr57469a12.29.1796754295212; Tue, 08 Dec 2026
+ 10:24:55 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -110,46 +105,84 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261103001143.246081-1-toddfreed@meta.com>
-In-Reply-To: <20261103001143.246081-1-toddfreed@meta.com>
-From: Todd Bert Freed <toddfreed@meta.com>
-Date: Tue, 8 Dec 2026 10:17:41 -0800
-X-Gm-Features: Aa3M54rzYmkeAdmHqbaeZwz1p9dD_varkeRzeN4RCiaJ2HHSLRcEXKMOAUcEEnE
-Message-ID: <CADh2yMyCE98jM_wyM7yEkun3hxV2-r4+QgbWbcjwNORmj_-xtQ@mail.gmail.com>
-Subject: Re: [PATCH net v4 0/7] psp, tls: don't send offloaded contents in cleartext
-To: netdev@vger.kernel.org, toddfreed@meta.com
-Cc: linux-kselftest@vger.kernel.org
+References: <20261204231030.3815575-6-almasrymina@google.com> <179651566429.3148.3695287259978976134@kernel.org>
+In-Reply-To: <179651566429.3148.3695287259978976134@kernel.org>
+From: Mina Almasry <almasrymina@google.com>
+Date: Tue, 8 Dec 2026 10:24:43 -0800
+X-Gm-Features: Aa3M54pQX50uC3lTlu3rjGn1NAfsr8uFQ77NMx1sRrD-yDOkhEhJTdyWXTGCmS4
+Message-ID: <CAHS8izNbRCtE4-maJPamEM7oKYxHy6QzOddaBtaU6+AMEJCNhg@mail.gmail.com>
+Subject: Re: [PATCH net-next v5 5/6] net: propagate busy status on memory
+ provider uninstall
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	shuah@kernel.org, linux-kselftest@vger.kernel.org, sdf.kernel@gmail.com, 
+	bobbyeshleman@meta.com, razor@blackwall.org, daniel@iogearbox.net, 
+	dw@davidwei.uk, asml.silence@gmail.com, axboe@kernel.dk, bestswngs@gmail.com, 
+	io-uring@vger.kernel.org, hawk@kernel.org, ilias.apalodimas@linaro.org
 Content-Type: text/plain; charset="UTF-8"
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2NCBTYWx0ZWRfX/d001E3c+9PB
- 7oF5mvW9QRZLKFT/Xl8P1XFEKLXwaFn08BqI9OtyJTidnoYxh7zFLPM00EEStSVs+a96+FLEnrs
- ylUVukeVXzu0EJZAI0kRL5bMkXLZDE4=
-X-Proofpoint-ORIG-GUID: 3BdBAONXqNcr7vczk-kTZhFP2N91kRgZ
-X-Proofpoint-GUID: 3BdBAONXqNcr7vczk-kTZhFP2N91kRgZ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2NCBTYWx0ZWRfX/0i3Pw0HaGQO
- qolodzz7FFrtAlGmZLk7G6GDLFCpfSkcGmjPEaPgB+Tra4PVEs7WFMexcfPVVFnZWgOY3F5iVwt
- f003DQQqPUFUy4ExOckd4F/6f+4oRhaW2VznkUzQ2Xt/HfWjO+kpnEh2klU00tSUjVmZKixnryi
- tUPU9fq5c3hd0zO0+YbdqRdYkWTlKBZePQ53xuWpVkqz1kbl3ZUaSoWVUh3KcY6jcVX3i409s94
- xvJr4ZlkesplzweHxE10F2PmuJcdKFwhnpfm2vGobgIzNyN1Y8mIGy4lNB/d+RGHBpT4xjYG6Gx
- WPQUifV88laktoX68ug2WBPthfydV7HrdVlOw+K26AGSYeYWrNT6MheswNNxPSGyJwoEDHgYBqW
- ptfUDY6D/2HhPIrNswNv7XMT8Qy7Kth4dTwcqYXcrbWoOwEMitXOoSIic2KJWJLVNHsVrSYKxY3
- lZzvc7KyA2uvobxUAJA==
-X-Authority-Analysis: v=2.4 cv=fZo4WEQF c=1 sm=1 tr=0 ts=6b1849d2 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=crHB47gyY4rKiduisYu9:22
- a=VwQbUJbxAAAA:8 a=Kl1t6K5uzBFtH4BB5mwA:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_03,2026-12-08_03,2025-10-01_01
+Content-Transfer-Encoding: quoted-printable
 
-I see the build errors on CI with patch 6. Looks like these errors
-happen only with
-gcc 13 or newer. In any case, I've reproduced it now and will fix in
-v5, along with
-any review comments.
+On Sat, Dec 5, 2026 at 4:07=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
+e:
+> > diff --git a/include/net/page_pool/memory_provider.h b/include/net/page=
+_pool/memory_provider.h
+> > index bceb5f7740e2f..82eac3feefc94 100644
+> > --- a/include/net/page_pool/memory_provider.h
+> > +++ b/include/net/page_pool/memory_provider.h
+> > @@ -26,7 +26,12 @@ struct memory_provider_ops {
+> >       void (*destroy)(struct page_pool *pool);
+> >       int (*nl_fill)(void *mp_priv, struct sk_buff *rsp,
+> >                      struct netdev_rx_queue *rxq);
+> > -     void (*uninstall)(void *mp_priv, struct netdev_rx_queue *rxq);
+> > +     /* Called under netdev_lock(rxq->dev) on device unregister or que=
+ue
+> > +      * unlease. If @busy is true, closing @rxq failed and hardware ma=
+y
+> > +      * still be using the page pool.
+> > +      */
+> > +     void (*uninstall)(void *mp_priv, struct netdev_rx_queue *rxq,
+> > +                       bool busy);
+> >  };
+> >
+> >  bool net_mp_niov_set_dma_addr(struct net_iov *niov, dma_addr_t addr);
+> > diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
+> > index 20597bfa146d6..ed44835a783b5 100644
+> > --- a/io_uring/zcrx.c
+> > +++ b/io_uring/zcrx.c
+> > @@ -1457,7 +1457,8 @@ static int io_pp_nl_fill(void *mp_priv, struct sk=
+_buff *rsp,
+> >       return 0;
+> >  }
+> >
+> > -static void io_pp_uninstall(void *mp_priv, struct netdev_rx_queue *rxq=
+)
+> > +static void io_pp_uninstall(void *mp_priv, struct netdev_rx_queue *rxq=
+,
+> > +                         bool busy)
+> >  {
+> >       struct io_zcrx_ifq *ifq =3D mp_priv;
+> >
+>
+> [Severity: High]
+> The new comment above says that when busy is true, hardware may still be
+> using the page pool. io_pp_uninstall() never reads busy, though, and
+> still unmaps every time:
+>
 
-https://patchwork.kernel.org/series/1235064/
+This is pre-existing in io_uring/zcrx, not introduced or changed by this
+series.
 
-pw-bot: cr
+Before this series, netif_rxq_cleanup_unlease() already ignored the
+return value of __netif_mp_close_rxq() and unconditionally called
+__netif_mp_uninstall_rxq() -> io_pp_uninstall(), which always calls
+io_zcrx_unmap_areas() and io_zcrx_drop_netdev().
 
--Todd
+Fixing this properly for both io_pp_uninstall() and io_close_queue()
+needs deferred-unmap / unregister tracking on the io_uring/zcrx side, so
+it should be handled in a separate net patch rather than bundled into
+this net-next devmem lease series.
+
+--=20
+Thanks,
+Mina
