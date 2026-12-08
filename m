@@ -1,147 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701577;
-	b=NpuubjgRhMOh6vrr0vdRbzBH0PRhwkemhqkuOipkfY2UXDhSLZJ4RR+UTWs7MX+5T0d+
-	 oGQKy68UCdtcibZqbGuQkaYUkL0LrS3RKhscGw1kkJjofXASe6WIcfry06Tm6bmh0uY/r
-	 wIVc8C0GX+CgNcZlOlWcQ+urOTXyCRhxwXD6KPcVXZXupOSmZxz3nejPyTHM0gEYAm6XC
-	 gZaRwCD3VnO0PcoxwcWm8xs4fouv014zDPtqoZ7stoeJMDp54wsDWj5kdA+xo7hr6p22F
-	 x77IZIkHSQEXDNMP1ZyZCIcD1wNQAfLrnnoz4YxzHJ0s5iVo4cDIjzivwyE+V+rGQhw==
+	t=1796701907;
+	b=wvSwN/NhZwQ5nXHIgKYNV54kTAaD746sjyVzavfGcqOfzhGDMv8AggF7lwgMnH+3DPVt
+	 98Gywlu/pVgvBgIJAJKSIDxWyxwo5S/WaLa2L7SwJ0F8eAE4jObUmEoKQiRLYun/slVcT
+	 fr8DOSDNx3eBOCkX4BjxC0Z/qA98Rq9huw1Nc8qBudd8c+O3jpFo2XEe7arSvbDfb04su
+	 gs1cVJJrZHTt/dwcnL4n0UVkDz0ITt10K+BTP2m+E3ZW0wNJs7RmADuPUAKYxXlhHyN0m
+	 V1pNErlp9ZLSymqA2QOvNJ5lzaQNbomEuY2Reaq6kOw2Q2bDjO2ZnxoxXcso5ZeCsdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701907;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=Gga4/HsdR2/u/ii9kAQD0+xRANM8Uz+ZNUJk1j7DAX8=;
-	b=4XGshsDyI+R4EgJ9K1EmgFgx+EtDi30COQFOoGe+/k9gCpCOhCZ+I362xvc7AQ6XaXnF
-	 7TCj22ogkl5r8KXnTh0VPAeRV7tM+JwduLhvzjZm59UjdD4K8+zTb5kC5WNTdUpf37F2G
-	 H6DUwOpD44ZE4sKSh+N/L0mNxycdo+HuLgJjLiUzXgcMv6P3KTM7dj5NmEKe2XKhW14Ta
-	 qZvVPmMeoFM7xEFCuEt3Y3GUCNvSuxp+eTOM10T4/c6ne8W98jUwlaVMQpqztD3s4n7m/
-	 GEK5V6iax+968wtDlmxaw0bklEENk/sEyrAXac4yphoaihwIaqJFAR5H8s9opgjho7w==
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=TD0rWMKthOsdB5jmJRf2Bs78Ltoq5OfJTJV1X9jU+U8=;
+	b=ivBbDZqVxC+/0dTqDFe1vgzGYOMJv7H+9oMgI44+6AdmJRAApsneYbfGyUJhPoQbcdPA
+	 nnPXEaje0oFQzySvx9t4fm18NyWAgOLmGFan9atPNcyWNGKld/k55QzMNQoD/jhvZYLhy
+	 zaDpdh+beXzMhuSQ1hASrLiOzL5SRzHhOL1+wROAFHrXLk9wNjRxhVTOfmXdZbv967Pn6
+	 P+JUG6dTvbOwGzJ3z7NJT25KG+deOIX9szzgolYgQJqqewDNwcjrUp1RydT1XfzgqjJc/
+	 xZu50rM7JoJ6bQb0eJ+CDBRKpPuDJZZhLgw+DeOyGRB1RGNuhFTwK2ZaUW4Wai2rDbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZUgLuuoE;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1q1GZKC;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 195E1606A338
-	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 03:46:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 195E1606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CE8B606A32F
+	for <linux-kselftest@vger.kernel.org>; Tue,  8 Dec 2026 03:51:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CE8B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZUgLuuoE
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1727066f8f.2
-        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 19:46:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y1q1GZKC
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f041f88577so1988765ad.1
+        for <linux-kselftest@vger.kernel.org>; Mon, 07 Dec 2026 19:51:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796701575; x=1797306375; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Gga4/HsdR2/u/ii9kAQD0+xRANM8Uz+ZNUJk1j7DAX8=;
-        b=ZUgLuuoEi73lIcAred1mS4SzrWxWUJM72TdZA5lOl926Kjsy0VenSIrTa6UvJVysLT
-         NpivbxgAW6+rDX/URWb4X+YPIyqR+qYZO0UnVFnAi4+j7aooHF4T1Yr5+0nrUrik/1Ig
-         5LwUmsG88JenczX4txVc8lcxNxIYe9l32Aa5I=
+        d=gmail.com; s=20260707; t=1796701906; x=1797306706; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TD0rWMKthOsdB5jmJRf2Bs78Ltoq5OfJTJV1X9jU+U8=;
+        b=Y1q1GZKC74wHPlyIAm7FAs4+OwHx/7ZGFIt4mH5ghgStVhM/rDLXDQ001lRk4T+fqg
+         yiRHWjv/vnxL6lDFAebz2Fl67TwgugK1v1fs0bsdyff3YxiUauOR/t8sYwFq3QYjqIyS
+         bZa6/Gs3MwwSTcQlGhVvO/GH1hxA1WWPeow/tlU6dDQLggatUTinV5ZHhDq2M5NzLAd4
+         dtD4d9CbVrrJe8ArqSzFheJKRMvwQl37y3p29IkCC7eKu7vCR2CmLmysutHZlqbS4Ktb
+         n6zwLvUc+IhlIbHkGorKPE9e3CgkE1xh7pK2UsgiwSwJFoC9Ui/KHt0yZMPdzd4eelON
+         ATqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701575; x=1797306375;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gga4/HsdR2/u/ii9kAQD0+xRANM8Uz+ZNUJk1j7DAX8=;
-        b=wZm2zY3KS3PBYp5O7UtpKoHgueJOWO5h+DqXvov02L2sgJ9OR9LufRUUk0I4LzKzR/
-         bK3+JLPYxzJngdSB/45+QGRiLfwm9R//IUWNQiCVl8gsEVeribY1LDWLkNXTlAQzplfV
-         clK6meeWnGoyiNt91aa5TEPooTZzJmajgpR0j/9wX8iwVeMxsjtStF/jNEwZNQriuy6s
-         3cIvIIWIDpPSfkkYCIjv05dOw8ffN9fn1pHs5XqPBm/LNzYiwYhOz/vDURvycVZ2Kg8B
-         MJBWBOpdtzDGxGrRlOEe7BlQ8/M7ALGgu90ZuzZPwOXAUbabp9sLn0BAdcVEAae1xPwI
-         LTnA==
-X-Forwarded-Encrypted: i=1; AL+hErGREWPB94Fd99dnWL9acxcPn96uwPFwTQDYddfDU88HcOOHQBYKKodOvuqLWiDKZ1RK+WkMjk/pzmEfcUoZuV0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4VA5MP974hp98z148PrQN2LD9PZv/H7vUG30lrA4/zgSFubd2
-	yn/Mca5s6pjoN39TYbkpH7WW9ymaIWeVjWfft7xLsY94zDrLP9NAmIffPaeexPCTaMA=
-X-Gm-Gg: AZFdTZf/Th5dJhUHO2z3Yt7vzjtmMb0c98od/HZNC4Gw+OVMld9mCqwghf4Xqxr5sQq
-	+aoZnDpPRGAHDZy6v/XXX2e1u38qc5d7fJDkdxl0Q4hXzJKryhT/Fq56o3H6wE6IMX5+W8Tnfah
-	ID9S6PG9euSnmScpdevUMgf/Q4gxGH2SFg4NZmxhtu+4AKryuI1/NhWeQJnC9wYVeju/kMDHkLe
-	W6E+N1C2fAoZeelw7QQjNsUdggyBS8PhYDuX+ksG0qcKtM3DMpRl5VNQwtdBWk+is4Cp2PhH/DW
-	v+V9t0K8VuloLLt/6PZPIPvDAfGopcd5sid8o5MpFSoIfSFYywE2I+PNc8hybCPR3UYY8F42pM5
-	JcI7ATwTDqAjnnqrgNY/5tUk5hIZ2FAK0M/7evcdZxoIkB+IUhlKHo3Of5Vx2hwtekmHWLQYgjs
-	lZFvXqURbKyKd3HOWvdiaqIq4Z6yfOZmEZrH3/BXtmebZA+sAxY3dVIJWemSncW4wYjiWf1lA0V
-	TRvrAtfEZTbR4RXE031JPMC1P9FSlDh/sSBHi9hf8cMzXiXcTZ5doLdq5tW+eGmNXUw0FoqjS/W
-	n4kBvH1fKdhcWuQkwJAIjyDTzVv8/R3QbFutjWE2fqHKeX/TOUnWmIhSnZST8b42bAoPLfXnuar
-	1P0BI+frv0xbgBFxoAulTwi5hdn+kjpm13mbEKn9GzcyHEiR18qWjG0aruyGKst0SXL3JbYBS9h
-	70LRiNXgeD508XVxKqJP8QU1pVPFLD4d442HRIxjLnyRpcrcgCoHBN3OspUsQ7
-X-Received: by 2002:a5d:5888:0:b0:4cd:ce7d:f3c with SMTP id ffacd0b85a97d-4d1e8dbcc7bmr24127695f8f.9.1796701575279;
-        Mon, 07 Dec 2026 19:46:15 -0800 (PST)
-Received: from [172.18.0.2] ([37.120.207.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc422sm4900297f8f.37.2026.12.07.19.46.04
+        d=1e100.net; s=20260707; t=1796701906; x=1797306706;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TD0rWMKthOsdB5jmJRf2Bs78Ltoq5OfJTJV1X9jU+U8=;
+        b=aBZWBgdNQLqJbNARR0EAvL0/CocyfjZg/yq3QZ3jEVVxqPgcnLIDuZe8UWXmTH1/Nz
+         BzncwFMUU1eJJoIe3PrDSkLFoA7YVpGfb4rjRGc/cu6m2+KrKBkjrDGBcUAAq4HaBaH7
+         dWRzX7RlEAKElkrqf6xzNCiKIl6XftACBWmewkUah5d2iApziGrLTBJ/NZEU0RHrI8qO
+         G97bSPVQgiULNzMEuAO202L/N6kP3u33kVKJblJiKDhzPLMv1TCu6Y7+U1J7VBql8I5k
+         wHEYOV+4lrk6dXwusPcCiOVJ2XDAIZX2G+JdgOIJwGR1qKvm7OAOgbh2P2VSJqR8/9Yv
+         Pjzw==
+X-Forwarded-Encrypted: i=1; AL+hErHeKLlcGO3GUU14Jh/fsSEce1wyMfxMhlo9iOMRfe5PTf1nMFWILXAkRmYWrUXJCXnUQ8S7QlXNu5DOZFfP/Ro=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEtWVXhuxJUZYm+D29C3FubsaGH5AnIReGVzM5ZM63O5iZGFXx
+	29nFVKIeaxmfcDqne/rkviPauxX6kg8FFuLKclGKZJX47dpaa5qFjAMj
+X-Gm-Gg: AZFdTZff0bYlcJ5EWb6PvnjZlsRA+ycOhAC+hha9bK3y5njbKD1H1tUjTGWfe0DfCdN
+	2pEZiQC7BSs4mlVyEznUk6wnexMyR0y4bEks6nyiXCtPJL6zs5YOzslUTDSs1QvufRhKx2bsMPu
+	0GEQxAZm4uQ27qwjFgXMwdzXAzj0TY0g1WnQIuDRuuvnH8L78k1esDuKsIEY1WNsdnat8RNzANX
+	rCaLVH9DGKIt1ujcL7sEV7spTgZo5ECq3YR52Od/R59ZscGVNE9xHV0IPRYAfC2j5NYIZ8Yu8dK
+	bRJJtXE6i+YvgajG7iKya+2R7KpqCBvWN4LVOpZ89+2vagvHmaDHTeDtLgDl8JjZlCc7Pzo2yN5
+	8hl1sqdTX3Dy0GK/hp9Cf2DlZF/CqFlJYTvrqfsH+10Bto4BKvXWZI/S0hxk2Bh3AxSjokBFbFf
+	GRjVbFVyiawsk7e7jhDw1Zt0BS1Rwb32oUDB2oztP6zYULLMrKTQweF/Io8FujEQzCzhHP9EVw4
+	PwUHEiz9wRNVK2t6nrVaj1+4TkCkVSvo9f5ylVmf+25d5quwfNp96ga1WriJM2C2woEOojR3zn1
+	HXEPwA6Krvs0MYKJy5oD/QD5a4XFM1fDAKuezpOgjBwTaiNYbMGUqyyhI22+0+eoRc37sqQ=
+X-Received: by 2002:a17:902:ec92:b0:2f1:8f60:3b88 with SMTP id d9443c01a7336-2f1ba224ce7mr135785045ad.53.1796701906281;
+        Mon, 07 Dec 2026 19:51:46 -0800 (PST)
+Received: from lipengfei28-ThinkStation-P368.mioffice.cn ([2408:8607:1b00:8:9507:148b:5e4e:9e0c])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e065sm59246215ad.7.2026.12.07.19.51.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:46:13 -0800 (PST)
-Date: Mon, 07 Dec 2026 19:46:02 -0800
-Message-ID: <fc20abc860f63154161465bcb7b0185ec90e1f59.1796692823.git.chris@chrisdown.name>
-In-Reply-To: <cover.1796692823.git.chris@chrisdown.name>
-References: <cover.1796692823.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v3 4/4] mm/mseal: add no_mseal_sys_mappings boot parameter
-To: Andrew Morton <akpm@linux-foundation.org>,
-    "Liam R. Howlett" <liam@infradead.org>,
-    Lorenzo Stoakes <ljs@kernel.org>
-Cc: Jeff Xu <jeffxu@google.com>,
-    David Hildenbrand <david@kernel.org>,
-    Vlastimil Babka <vbabka@kernel.org>,
-    Jann Horn <jannh@google.com>,
-    Pedro Falcato <pfalcato@suse.de>,
-    Mike Rapoport <rppt@kernel.org>,
-    Suren Baghdasaryan <surenb@google.com>,
-    Michal Hocko <mhocko@suse.com>,
-    Kees Cook <kees@kernel.org>,
-    Andrey Vagin <avagin@gmail.com>,
-    Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-    Shuah Khan <shuah@kernel.org>,
-    Oleg Nesterov <oleg@redhat.com>,
-    Masami Hiramatsu <mhiramat@kernel.org>,
-    Peter Zijlstra <peterz@infradead.org>,
-    Jiri Olsa <jolsa@kernel.org>,
-    Thomas Gleixner <tglx@kernel.org>,
-    Ingo Molnar <mingo@redhat.com>,
-    Borislav Petkov <bp@alien8.de>,
-    Dave Hansen <dave.hansen@linux.intel.com>,
-    "H. Peter Anvin" <hpa@zytor.com>,
-    Andy Lutomirski <luto@kernel.org>,
-    Catalin Marinas <catalin.marinas@arm.com>,
-    Will Deacon <will@kernel.org>,
-    Mark Rutland <mark.rutland@arm.com>,
-    Huacai Chen <chenhuacai@kernel.org>,
-    WANG Xuerui <kernel@xen0n.name>,
-    Paul Walmsley <pjw@kernel.org>,
-    Palmer Dabbelt <palmer@dabbelt.com>,
-    Albert Ou <aou@eecs.berkeley.edu>,
-    Alexandre Ghiti <alex@ghiti.fr>,
-    Heiko Carstens <hca@linux.ibm.com>,
-    Vasily Gorbik <gor@linux.ibm.com>,
-    Alexander Gordeev <agordeev@linux.ibm.com>,
-    Christian Borntraeger <borntraeger@linux.ibm.com>,
-    Sven Schnelle <svens@linux.ibm.com>,
-    Vincenzo Frascino <vincenzo.frascino@arm.com>,
-    Paul Moore <paul@paul-moore.com>,
-    James Morris <jmorris@namei.org>,
-    "Serge E. Hallyn" <serge@hallyn.com>,
-    Jonathan Corbet <corbet@lwn.net>,
-    Randy Dunlap <rdunlap@infradead.org>,
-    linux-mm@kvack.org,
-    linux-hardening@vger.kernel.org,
-    linux-kselftest@vger.kernel.org,
-    linux-doc@vger.kernel.org,
-    linux-security-module@vger.kernel.org,
-    linux-trace-kernel@vger.kernel.org,
-    x86@kernel.org,
-    linux-arm-kernel@lists.infradead.org,
-    loongarch@lists.linux.dev,
-    linux-riscv@lists.infradead.org,
-    linux-s390@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    kernel-team@meta.com
+        Mon, 07 Dec 2026 19:51:45 -0800 (PST)
+From: Li Pengfei <ljdlns1987@gmail.com>
+X-Google-Original-From: Li Pengfei <lipengfei28@xiaomi.com>
+To: rostedt@goodmis.org,
+	mhiramat@kernel.org
+Cc: mathieu.desnoyers@efficios.com,
+	mark.rutland@arm.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	zhangbo56@xiaomi.com,
+	Pengfei Li <lipengfei28@xiaomi.com>
+Subject: [PATCH v9 0/5] tracing: Add stack trace deduplication for the ring buffer
+Date: Tue,  8 Dec 2026 11:51:08 +0800
+Message-Id: <20261208035113.853398-1-lipengfei28@xiaomi.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -151,175 +104,138 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 8bit
 
-CONFIG_MSEAL_SYSTEM_MAPPINGS seals each process' system mappings, such
-as the vDSO, when they are created. These are read-only or execute-only
-mappings which every process trusts, so sealing them means that a memory
-corruption bug which can pass a bad pointer to mprotect(), mremap() or
-munmap() can't be used to make them writable, or to move or replace
-them.
+From: Pengfei Li <lipengfei28@xiaomi.com>
 
-However, sealing can only be chosen at build time, and it breaks
-software which moves or modifies these mappings. This is not ideal,
-since hosts which want sealing and hosts which run such software then
-can't share a kernel.
+Hi Steven, Masami,
 
-For example, at Meta, we build sealing into the kernel for our VM hosts,
-and we'd like it on as much of the rest of the fleet as possible. The
-problem is that the rest of the fleet also runs things which it breaks.
-As one example among many, Reverie (which our deterministic execution
-tool, Hermit, is built on) patches the vDSO of the processes it traces
-by injecting an mprotect() [0]. So right now the hosts which want
-sealing need their own kernel image, and this option is one of the
-things which forces that.
+With options/stackmap set, ftrace records a 64-bit cookie (map
+generation << 32 | slot) instead of a full stack. A stack stored in the
+map is kept once per generation and exported as text in stack_map, with
+counters in stack_map_stat. A stack the map cannot store is recorded in
+full as before; a stack recorded while RCU is not watching is discarded.
+A cookie only resolves against stack_map records of the same generation.
 
-So, to improve this, let's add no_mseal_sys_mappings. That way one
-kernel can be built with CONFIG_MSEAL_SYSTEM_MAPPINGS=y, keep sealing on
-by default, and turn it off only on the hosts which need it. Kernels
-built without the option are unchanged.
+Use case: long tracing on phones, e.g. slab allocations with stacks from
+early boot on, where the ring buffer and the storage are small and the
+buffer fills with the same stacks over and over. With
+trace_options=stackmap, stacks are deduplicated from tracefs
+initialization on.
 
-Since sealing can now be turned off at boot, MSEAL_SYSTEM_MAPPINGS also
-no longer needs to depend on !CHECKPOINT_RESTORE. The option is off by
-default and already documents that it breaks CRIU, so let's drop the
-dependency. For the same reason, the documentation no longer needs to
-say that it can't be enabled universally.
+Measured with v8 on QEMU arm64 (4 CPUs, buffer_size_kb=512 per CPU),
+kmem_cache_alloc with options/stacktrace, the same fixed workload in
+both runs (100 rounds of 500 open()/close() of /proc/self/stat). v9
+does not change the recording path.
 
-Link: https://docs.rs/reverie-core/latest/reverie/vdso/index.html # [0]
-Reviewed-by: Jeff Xu <jeffxu@google.com>
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- Documentation/admin-guide/kernel-parameters.txt |  7 +++++++
- Documentation/userspace-api/mseal.rst           |  9 +++++----
- mm/mseal.c                                      | 12 ++++++++++++
- mm/vma.h                                        |  5 ++++-
- security/Kconfig                                | 12 ++++++++----
- 5 files changed, 36 insertions(+), 9 deletions(-)
+                  events retained   retained bytes/event
+  stackmap off           4,867             107.4
+  stackmap on           10,552              49.8
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index dce9b8f3ae98..3d01876de9d9 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -4606,6 +4606,13 @@ Kernel parameters
- 
- 	nomodule	Disable module load
- 
-+	no_mseal_sys_mappings
-+			[KNL,EARLY] With CONFIG_MSEAL_SYSTEM_MAPPINGS, don't
-+			seal system mappings such as the vDSO. Sealing them
-+			breaks software which moves, unmaps or modifies them,
-+			such as CHECKPOINT_RESTORE (CRIU), UML, gVisor and rr.
-+			See Documentation/userspace-api/mseal.rst.
-+
- 	nonmi_ipi	[X86] Disable using NMI IPIs during panic/reboot to
- 			shutdown the other cpus.  Instead use the REBOOT_VECTOR
- 			irq.
-diff --git a/Documentation/userspace-api/mseal.rst b/Documentation/userspace-api/mseal.rst
-index 060c9829306b..0efdc5469085 100644
---- a/Documentation/userspace-api/mseal.rst
-+++ b/Documentation/userspace-api/mseal.rst
-@@ -143,12 +143,13 @@ Use cases
- 
-   If supported by an architecture (CONFIG_ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS),
-   the CONFIG_MSEAL_SYSTEM_MAPPINGS seals all system mappings of this
--  architecture.
-+  architecture. The ``no_mseal_sys_mappings`` kernel command line parameter
-+  turns this off.
- 
-   WARNING: This feature breaks programs which rely on relocating
--  or unmapping system mappings. Known broken software at the time
--  of writing includes CHECKPOINT_RESTORE, UML, gVisor, rr. Therefore
--  this config can't be enabled universally.
-+  or unmapping system mappings. Software known to break with it
-+  at the time of writing includes CHECKPOINT_RESTORE, UML, gVisor
-+  and rr.
- 
- When not to use mseal
- =====================
-diff --git a/mm/mseal.c b/mm/mseal.c
-index 7a8ac66dc215..271b44e628c5 100644
---- a/mm/mseal.c
-+++ b/mm/mseal.c
-@@ -7,6 +7,7 @@
-  *  Author: Jeff Xu <jeffxu@chromium.org>
-  */
- 
-+#include <linux/init.h>
- #include <linux/mempolicy.h>
- #include <linux/minmax.h>
- #include <linux/mman.h>
-@@ -16,6 +17,17 @@
- #include <linux/sched.h>
- #include "internal.h"
- 
-+#ifdef CONFIG_MSEAL_SYSTEM_MAPPINGS
-+bool mseal_system_mappings_disabled __ro_after_init;
-+
-+static int __init early_no_mseal_sys_mappings(char *buf)
-+{
-+	mseal_system_mappings_disabled = true;
-+	return 0;
-+}
-+early_param("no_mseal_sys_mappings", early_no_mseal_sys_mappings);
-+#endif
-+
- static bool range_contains_unmapped(unsigned long start, unsigned long end)
- {
- 	VMA_ITERATOR(vmi, current->mm, start);
-diff --git a/mm/vma.h b/mm/vma.h
-index f519d13e119b..82245fbdf250 100644
---- a/mm/vma.h
-+++ b/mm/vma.h
-@@ -799,9 +799,12 @@ static inline bool vma_is_sealed(struct vm_area_struct *vma)
- }
- #endif
- 
-+extern bool mseal_system_mappings_disabled;
-+
- static inline bool mseal_system_mappings(void)
- {
--	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS);
-+	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS) &&
-+	       !mseal_system_mappings_disabled;
- }
- 
- #if defined(CONFIG_STACK_GROWSUP)
-diff --git a/security/Kconfig b/security/Kconfig
-index a773985726a3..3af1b94665fb 100644
---- a/security/Kconfig
-+++ b/security/Kconfig
-@@ -53,7 +53,6 @@ config MSEAL_SYSTEM_MAPPINGS
- 	bool "mseal system mappings"
- 	depends on 64BIT
- 	depends on ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS
--	depends on !CHECKPOINT_RESTORE
- 	help
- 	  Apply mseal on system mappings.
- 	  The system mappings includes vdso, vvar, vvar_vclock,
-@@ -64,13 +63,18 @@ config MSEAL_SYSTEM_MAPPINGS
- 	  No specific hardware features from the CPU are needed.
- 
- 	  WARNING: This feature breaks programs which rely on relocating
--	  or unmapping system mappings. Known broken software at the time
--	  of writing includes CHECKPOINT_RESTORE, UML, gVisor, rr. Therefore
--	  this config can't be enabled universally.
-+	  or unmapping system mappings. Software known to break with it
-+	  at the time of writing includes CHECKPOINT_RESTORE, UML, gVisor
-+	  and rr.
-+
-+	  With this configuration option set, the feature can be disabled
-+	  with the no_mseal_sys_mappings boot parameter.
- 
- 	  For complete descriptions of memory sealing, please see
- 	  Documentation/userspace-api/mseal.rst
- 
-+	  If unsure, say N.
-+
- config SECURITY
- 	bool "Enable different security models"
- 	depends on SYSFS
+Bytes/event is the ring buffer data kept divided by the events kept, not
+the size of one event. The gain depends on how often stacks repeat. This
+measures retention only, not the CPU cost of the hash lookup; I only have
+QEMU here, where timing numbers would not mean much.
+
+This series is the core, the recording path, the statistics, the
+documentation and a selftest. The binary export from v7, its parser and
+the capacity boot parameter will follow as a separate series once the
+core and the cookie format settle.
+
+I used an LLM for a lot of this, the code and tests as well as the
+comments and changelogs. The design is mine, and I went over every
+change and the test results myself. The patches keep the Assisted-by
+tag.
+
+Design notes
+============
+
+- The hash table is modeled on tracing_map, the map behind hist
+  triggers. The documentation lists where it differs: the slot index is
+  the cookie, an insert that meets an unpublished element records the
+  stack in full instead of spinning, and the map can be reset while
+  tracing runs.
+- The lookup hashes the stack and probes a shared table on every
+  recorded stack. That cost is only paid with options/stackmap set.
+- Reset and free wait for an RCU grace period under trace_types_lock.
+  Both are control paths written from tracefs, not the recording path.
+- Only the top level trace array is supported. A map per instance would
+  multiply the memory, and boot-mapped instances could not resolve
+  cookies against the running kernel's map.
+- The capacity is fixed at 16384 stacks; stack_map_stat shows when that
+  is too small. A boot parameter for the size comes with the follow-up.
+- Turning the option off keeps the map, so the trace already in the
+  buffer can still be resolved; writing "free" releases it. free waits
+  until the stack_map files opened on the old map are closed, so a reader
+  that started before it reads a complete map.
+- The trace output prints the cookie, not the stack, including in
+  ftrace_dump_on_oops.
+- Elements have a fixed size, so an insert only takes one atomic index
+  increment; a variable-size pool would need an allocator usable from
+  NMI.
+
+Changes since v8
+================
+
+- Fix the build with GCC < 10: trace.c used rcu_dereference_sched() on
+  tr->stackmap, whose type is only complete in trace_stackmap.c.
+  ftrace_stackmap_get_cookie() now takes the trace_array and reads the
+  map itself (kernel test robot).
+- Count a fallback when a stack meets a slot that was claimed but got no
+  element because the pool ran out (sashiko).
+- selftest: clear the trace while the writer is stopped and tracing is
+  off, so the last reset round cannot drop the cookies the later checks
+  look for (sashiko).
+- Rebased onto current mainline.
+
+v8: https://lore.kernel.org/linux-trace-kernel/20261107055139.3138633-1-lipengfei28@xiaomi.com/
+
+Known limitations
+=================
+
+- Top level trace array only.
+- Fixed capacity of 16384 stacks, about 8.6 MiB on 64-bit while allocated.
+- Kernel stacks only.
+
+Testing
+=======
+
+- Each patch builds on x86_64, and on arm32 with and without
+  CONFIG_FTRACE_STACKMAP. The series builds with GCC 8.5, 10.5 and 11.4.
+- QEMU arm64, with and without KASAN and lockdep: the selftest in patch
+  5, boot with trace_options=stackmap,stacktrace, and a 60 s stress run
+  of tracing with resets, stack_map and stack_map_stat readers, and free
+  with and without an open reader. No warnings.
+
+Pengfei Li (5):
+  tracing: Add lock-free stackmap for stack trace deduplication
+  tracing: Use the stackmap from the ftrace stack recording path
+  tracing: Add stackmap statistics interface
+  Documentation: tracing: Document the ftrace stackmap
+  selftests/ftrace: Add a stackmap basic functionality test
+
+ Documentation/trace/ftrace-stackmap.rst       | 192 +++++++
+ Documentation/trace/ftrace.rst                |   6 +
+ Documentation/trace/index.rst                 |   1 +
+ kernel/trace/Kconfig                          |  13 +
+ kernel/trace/Makefile                         |   1 +
+ kernel/trace/trace.c                          | 127 ++++-
+ kernel/trace/trace.h                          |  15 +
+ kernel/trace/trace_entries.h                  |  16 +
+ kernel/trace/trace_functions_graph.c          |   1 +
+ kernel/trace/trace_output.c                   |  24 +
+ kernel/trace/trace_selftest.c                 |   1 +
+ kernel/trace/trace_stackmap.c                 | 503 ++++++++++++++++++
+ kernel/trace/trace_stackmap.h                 |  23 +
+ .../ftrace/test.d/ftrace/stackmap-basic.tc    | 221 ++++++++
+ 14 files changed, 1141 insertions(+), 3 deletions(-)
+ create mode 100644 Documentation/trace/ftrace-stackmap.rst
+ create mode 100644 kernel/trace/trace_stackmap.c
+ create mode 100644 kernel/trace/trace_stackmap.h
+ create mode 100644 tools/testing/selftests/ftrace/test.d/ftrace/stackmap-basic.tc
+
+
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
 -- 
-2.56.1
+2.34.1
 
