@@ -1,113 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796769804;
-	b=VqatlPKbPIUiBurgxbkVS0umqzYHuMLujwvZj+rbkcXF659ZoiTTVlXV6sYJJdt+0+UH
-	 VP/7NTQ5JR7thALmNREBuzKKY0jTKVh3fKhvLH6K1VbMmo5xyaYF7IcwBUjUybPMsADJO
-	 i2lgETFbVBd5YlArTaxXdEWlDdC5fXtZhSvrGdsizfLG4iYgSAcfm+Tk26JRfeCXYNj3c
-	 dcziA4ouLoIwhTX9VuOK9qk6fPd7tmIP36ptOSZe6kD00fkQnqsGOrPSVbViy38CXj1I8
-	 aGbkmldYq+yQFzR2vX67ULynZoz/bjU6tF6ph39ZYYtPV1D7DCRd+FoUX3eCCFkuBJA==
+	t=1796770248;
+	b=tsFNxYHlr2VZ9gMKgmoVQRnf6TmSHF8HT4Xz2ycVanyXF16aEyfiF80fdzXkhVhPQOMw
+	 KM2yGmBi/4ABZQQkqptY7l3xWUZ1pN9eIP8y8/6c8uvvxnEey0gaVchIpNRm4XTT3fH07
+	 zqviLwWFgmM8mKPKUFhMa+lz1kQ4TgKmFkxr8lZJuQMI9od5Lgf2YY0PRO2Ws+sl5J86R
+	 R36/27DB4NrqhpnYaegl07WcuEMDE5zT6UGiUz+8KSj/vEVJMYOAMJgj4V5CXzTNT3MlY
+	 Dn/Qxyzi485wzJjH+NE0u5bIIn2Qkmzxj/RRq7BuioeonhUYV7zoluQ9T4zhA7Kd6Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796769804;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2BICrgxWT08oeicLETBk12MOmpDNxmpShP2EJ5hDak8=;
-	b=ADzlAeHEXAatNzE6LgBiU+yT1kHG5W7Smgka5DyYE35qXWULXuWwWrVCbBOtQvPbcjM3
-	 tAJgtHI5/6aQZlhlOOPyG9HgWvcGgBUZWUOCNbGUMZSeSMO60Yj5mkMTQ29/qyC6vg9WA
-	 HGU01q7jaU0vZoyzDzzBjxIqZx18gqek1T6eUorRZqGyl5FF4u0r31JRm6SBTY+J8XE/f
-	 rP2teTxsV7LdXE52KunMHEM2ifdzc1VHu0uvq7xdI8F+GngO+jK8vyy4vHwBxSlV12FFH
-	 3eNHU6BXqwzfCKw+xSgMkWEecDgbxJ5Z5KJnBMTL4CzVl+CkejJiMTMlJuSoJ6zaVFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796770248;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version;
+	bh=+cGitJzU5hQnZVfIL/z23SLCp6bMiXCBMwPF8HZyBgg=;
+	b=WZhJ8FlEt8ee4AAQgyNEqd6Kvo2Hdn6pSm3aeScIYjI4zZm0pERVGJqIr6B8l0BayCjJ
+	 Gts6eMcDODgfGoqR6RAQn4pDJQ/ZZOUOVgGP34yPbssjkTadH/WyGCA5P5kMgOQwPJhtU
+	 mApUhF+6NXfAPuEY64Slon3hlQ/i89TYCrO/JUnbqrqBhJKwo353ooUBy2IzKGLLJv7TI
+	 Oy/TDP6ZyZq9EuufXnwQasac16z8Ux6LCAYg1aIpNfUuRQuSPl+RPVsellz9G5l128ZHO
+	 pE2nVf+CSUg8+MtLW0aRhs4C1Y442gMw5wUj7Fg5HqF4koR3+PJ0g9yuY+PoD0rN9yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M09Vnh26;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Np8du9hD;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9AF2C606A31D;
-	Tue,  8 Dec 2026 22:43:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E07606A31D;
+	Tue,  8 Dec 2026 22:50:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78E07606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M09Vnh26
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 97B421F0092B;
-	Tue,  8 Dec 2026 22:43:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796769804;
-	bh=2BICrgxWT08oeicLETBk12MOmpDNxmpShP2EJ5hDak8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M09Vnh26M/Q9ckrXCMic9giJ7TjWpQ2tPvH+FYOC+V7lPEL7amOhI1SACe/oOgjY/
-	 VrLE9NU5Ekr0jcZKiITPn+FqtwWQJy5mtf5nbtJOdVFF5LsN+biwvq4Tu3ofGNFxfP
-	 b0VBIkGyDTxWCZh3hbBqd3+01E75eW7xesSzV77YU+VWLlYscdd0EGm680tuDasb1E
-	 +2/h5G7Fe1ZqXObOZNEz5366GRR0PUdH+KcJxdW90kDZ/SkuhYUUeN4T07nSax88Qf
-	 x7aSXsVSa2/2ypn4Fo1XENw2UpdgCk75PSvQXBqq/P0ALIvv/kQMr50pLAwAlhV88Q
-	 mKALSvA9uNPUw==
-Date: Wed, 9 Dec 2026 00:43:20 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
-	containers@lists.linux.dev, linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axiICL3p1qPeGI8r@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
- <axiFBSrKLr-Waw6X@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Np8du9hD
+Received: from pps.filterd (m0148461.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8MldgP847385;
+	Tue, 8 Dec 2026 14:50:34 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=+cGitJzU5hQ
+	nZVfIL/z23SLCp6bMiXCBMwPF8HZyBgg=; b=Np8du9hDi5P5FPC2bLZF0FFEOzg
+	wWQaRxxtuf1OixR3fEng62EUkSSJfCR62vLbSyjPp4QDK1wcJ1PUtKbmtOqlrntH
+	umMEQabC3G/jK5wMP/zMKJrHDuDNywPjF4vSawTApsZET6p7MtwqhowgKCxiOQES
+	Vav4RglhCsRe6v92MDPlBr4wxFijlQdrGz2yXVCYvU6nEVtAyuv+72MgRNGhZu2U
+	riiV5RU2fy+xeppLEoDd7QmhZPuodnDGrGcUrcF+FlId26cVKDvMyQICqYryZwJ0
+	td+wEvizF40Otx7eeBGRRo5kucHBYZE1Y1zo+z9Asp1ESlAeF0mP6KZ3fkw==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jeehgnm0v-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Tue, 08 Dec 2026 14:50:33 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::150d) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Tue, 8 Dec
+ 2026 22:50:20 +0000
+Date: Tue, 8 Dec 2026 14:50:20 -0800
+From: Todd Freed <toddfreed@meta.com>
+To: Daniel Zahka <daniel.zahka@gmail.com>
+CC: <patchwork-bot+netdevbpf@kernel.org>, <netdev@vger.kernel.org>,
+        <davem@davemloft.net>, <andrew+netdev@lunn.ch>, <bjorn@kernel.org>,
+        <borisp@nvidia.com>, <cratiu@nvidia.com>, <dsahern@kernel.org>,
+        <dtatulea@nvidia.com>, <edumazet@kernel.org>, <idosch@nvidia.com>,
+        <kuba@kernel.org>, <john.fastabend@gmail.com>, <leon@kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <linux-rdma@vger.kernel.org>, <mbloch@nvidia.com>, <pabeni@redhat.com>,
+        <raeds@nvidia.com>, <rrameshbabu@nvidia.com>, <sd@queasysnail.net>,
+        <saeedm@nvidia.com>, <shuah@kernel.org>, <horms@kernel.org>,
+        <tariqt@nvidia.com>, <weiwan@google.com>,
+        <willemdebruijn.kernel@gmail.com>
+Subject: Re: [PATCH net v7 0/9] psp, tls: don't send offloaded contents in
+ cleartext
+Message-ID: <axiJrI6liK5j3erj@devvm71050.cco0.facebook.com>
+References: <20261124010601.3995693-1-toddfreed@meta.com>
+ <179668620791.338576.11891146013429988185.git-patchwork-notify@kernel.org>
+ <DNFEMH96QA20.K1JGIG413420@gmail.com>
+ <CADh2yMwgZwed8FCHKJJyf-w=zpu-JYbXkvUtD+gu=Damh1t0kQ@mail.gmail.com>
+ <DNFKWNVUALC1.3EI4SK8S4ODWK@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -117,76 +87,45 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <axiFBSrKLr-Waw6X@kernel.org>
+In-Reply-To: <DNFKWNVUALC1.3EI4SK8S4ODWK@gmail.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA4MyBTYWx0ZWRfX9dqZiYySUCMz
+ IRfqAgHx+xRNYDUGb/hHE/dKvJ3MsHk80iCRL9GcIysqI08RREo5g1cLqOsyXIOIHQcOAkyQxKN
+ lLrCIQQrMyR0wa64w1cXr3U98efis6c=
+X-Authority-Analysis: v=2.4 cv=Vapir1p9 c=1 sm=1 tr=0 ts=6b1889b9 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=03ozwUkBphtHgyqjj1sw:22 a=eCL691sO_mA3zyWXniIA:9
+ a=CjuIK1q_8ugA:10 a=zZCYzV9kfG8A:10
+X-Proofpoint-GUID: -PbKaRfc_5-nD9idhHGrRTaSyZoO8CNU
+X-Proofpoint-ORIG-GUID: -PbKaRfc_5-nD9idhHGrRTaSyZoO8CNU
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA4MyBTYWx0ZWRfX2JLn+RK305wJ
+ pxLg+15wHOJeiB9B5sezFkJjCQEqs5MOZqK1Kt492JdBh5DeejCaxv/hn/99nKH1Kvz5AP543pX
+ Uervgtd37SZF9WwTkQX44RF9Ui6n+49rqklVmucoSeqM0DNzB8e6NF4a7lXPM2XRxT1r2x9jtyR
+ caqJoKye0ZOTvx8lnkNN75imvdKvHYlssC4AyAKmfQklCAKnK9TJchOagF17ElgdSxEBBZ0Pzgc
+ bM3A1rNwHoNa1l57FivCo6LfwC0m+G/kd0a9tSh6/WKAljRTxQqQYVZcHmAw4A03zwi4DrB+U0p
+ QdSIip8H7u22vR0yISPoNFfFtDki8lG2YyqtDrHzdWhlAl//DegDv6V3ss97q6l1nzbHnRAdMYb
+ PViKfJKT90hCXueSl1Dpo+X2pZ2Wtxm75U+7pjMeBAsNRgOtFbcBJEH31nbLEM++UuQMc6Wfaxy
+ jg0I3Ohn1mKFUG5VpqA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
 
-On Wed, Dec 09, 2026 at 12:30:33AM +0200, Jarkko Sakkinen wrote:
-> On Tue, Dec 08, 2026 at 03:57:13PM +0100, David Hildenbrand (Arm) wrote:
-> > On 12/8/26 15:44, Jarkko Sakkinen wrote:
-> > > This is an outcome of my own analysis, which I'm quite happy about after
-> > > all this, as I could understand the role of Cells finaly, and harmonize
-> > > the architecture accordingly. My personal take is that the sum is better
-> > > than its parts.
-> > > 
-> > > This is a pretty good ending for this season. I think, despite the mayhem,
-> > > it was good that I took this to the end up to this point. I would never
-> > > have been able to understand Cells as well as I do now, and get is
-> > > value, if I had not gone through the rabbit hole. I'll just leave it
-> > > there.
-> > > 
-> > > Hope this provides some insight, regardless of standing point on this
-> > > matter. The definition of Cells can be freely corrected as I just wrote
-> > > down my informal understanding of it.
-> > > 
-> > > Thank you.
-> > 
-> > I think you now sent 5 revisions since a human last replied.
-> > 
-> > Please stop sending new revisions until you received some proper feedback on the
-> > approach from relevant maintainers.
+On Tue, Dec 08, 2026 at 13:56, Daniel Zahka wrote:
+> > The drop isn't intended as uAPI. ip6 extension headers support can
 > 
-> This is something I conceptualized already early this year, time has
-> gone, and there's still no suitable tool to patch these issues. When I
-> saw Cells LWN article I realized that container management comes first,
-> and let's see a few years more... I got fed up to the situation, and
-> thought that if no one bothers to fix the toilet, then I'll have to fix
-> it
+> My interpretation of the selftest patch is that it is asserting this as
+> part of the uapi now.
 > 
-> I think with the current AI madness giving 8 moths of window to have
-> others their own solutions is a lot in such an urgent issue.
-> 
-> What we absolutely cannot do is to handcuff the management goal and
-> security goals. We need a faster path for legacy patching.
-> 
-> The code surface of runfd() has no formally any obvious top subsystem
-> maintainer. And since I based this a lot on SGX experiences and this
-> was never taken this far in 2019, I have very few others than David
-> than myself from who to ask. I think it was better that I did this
-> semi-offensive mode just to spark some fresh thinking.
-> 
-> For the independent NS features e.g., NS_SET_IDMAP they are of course
-> have a maintainer but they I still decoupled from runns().  It moves
-> the arrows in the sequence diagram fully to the left lane in every
-> IRL softwware package I tried to patch so a practical LLM sec
-> problem provably attenuated.
+> > still be added in net-next. The selftest(s) would be changed to check
+> > sent-encrypted instead of not-sent.
 
-I mean as a security associated in Linux maintainer this is what I
-*have* to do at extreme. It was a legit secop. If that looses my
-professional brand, likability or whatever, it is a non-concern. I aim
-to perform and address the threats when I have necessary knowledge to do
-so.  And I give time, bunch of it (8 months this time). If I had known
-earlier that nothing's gonna happen I would not have fast-forwarded
-12 iterations in 2-3 weeks.
+hmm. Is there some change I should make?
 
-Further, to clear the air a bit I offer to help making Cells great as a
-reviewer, as I've dissected it from reading the source, writing ucells
-emulator etc. I learned that I was wrong that it is bad. I have clear
-idea what I think is good in it and what I think where it surpasses
-its boundaries. It is not getting whole a lot attention and as a
-reviewer I think it is kind of cool topic.
+To my way of thinking, the tests exist to verify that actual behavior
+matches expected behavior. That would be accurate in this case. It's
+natural that a future behavior change would entail changing selftests,
+no?
 
-This is also because it feels stupid to learn fully an implementation
-and have no use for the information after.
-
-Br, Jarkko
+-Todd
