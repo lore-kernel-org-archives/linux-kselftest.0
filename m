@@ -1,67 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796845606;
-	b=af7wvbYkAaBVZNfJ/y6bRjzgdyVWerjfBNHaWi9aCWnFZxwaIuKh0UZ4pZnBGMLdxwOy
-	 Te97RUHIncyQF+0EDkMyLlyiT4cL7jhSfPiCNVcuhK+68r/VKt7nzTzdQu/BKmUD1J3G1
-	 AIYZ/vxndTTLXpeNONl1SklrYxLSd0ItjOSirs8tmiYP2JyEHKzum7VSgp3MZYRJDFRbE
-	 0s1YoCjUrUiQYhVqEqNyO4iqm5yF+Sb2uqo8PiWIzk9Rf6qfCH/BCrDPPbCBaVN5Xwf8g
-	 Klsf5jTTVA9Lt9+HyxuNgLLUIT1z/L2qF2sWZdd9ZCFhRcoNKjlTQuich/95MUycOFg==
+	t=1796846246;
+	b=McmMXqstS27HaE3lPPyc4Uq6/1gHr47AJy2+Xo0lRYoNGkrU8+G2dK9cEdELzLRT/TKw
+	 QY87YoPkVwv3ZKNWiXj8pKUAQ0yorVA2qaJ4PbTijutQEyUiV1/ZuMXtkhHBILackczb0
+	 Sp98TBhQxxrHd0kRsFRCYCc1RG0g7PZ0zJaVPwvgugvh4gjsQLV+x4IfYljDfK8niYukW
+	 a9L1coDzahHXeqg9OjwQ5NdtTTYxnn/7Rviffcp1TlIrCGiAKZjGRrxS7Ht3JfNx0hZzM
+	 r74ioqO9N3kgtvz6sDOfiZt8Q+UAWchiU4zpZkcsoaLjlqqpRXxW25szR+m9YLZpLng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845606;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cKR5imV69Cg1klhj91lWQgaUByV3nmYNS6/Qu7mMlNY=;
-	b=gMJ4FZ11aohRoWEny8s47Dh8vot9hDqHwBxYBfXqdCXEdTfEsLbwBTXFVSPJE/mN37/n
-	 kSKer5eGoYvj3V1NLCAM1edrVdsbhXcDAB3Ysk6XiPpFilAm/VXoPL7vzJ5yTz/InxRMN
-	 +Q1T1p9abK/LNekVSu5KMxHckQq1qIwezlAO0i8mLFdEhWp0Y7JRZDaEHve6xK1BGccMs
-	 wDq7EBBoSGcAg32S3gywRj+FFNbrKUDQDAi1jNNtpl/8j5qMvKkyOhDbCoarnnKVkgCeL
-	 7bsi1Kx1V6eEPRwiQoL700JcE+f0L2dLkIXhfcycMEtUXv16+MHc775IwXt2QLClDyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796846246;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=D/IrIaC/BoXzTU5k5L0HybthAkC6DYVzDw5PUo9iJKw=;
+	b=TMRQEyUp1PvTYrChb6EZc6OnF/QDIqStk8uUShypHHd0QLl++CfrOV0ejFoknBX/oWgr
+	 vMCNa1wIp+/JMah8RFBroILabBB7RjkMHscAYFdP2Sb0kqFw0Bn4Wok436WjnWWXifu1o
+	 QIWz2NispO9NQp6MwI9oOd+bJB1u4vcyOJ7sGzPFn/219QofhqRkZdlPJCO2GNuqj4oWS
+	 n/h+nuGEDbgSCq3muDrhLJpBwW6ZaFo3YSfOSP80ppQ84Xs6I400J9VBMe6sEfXpgCBLL
+	 bxM2yZMq66vjOh1reE7rKa+9OZ8N6f/zdsEegtDNux6kUVkZ1GN/NosAil+py/Wu8tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FZkmZgAe;
-	arc=none smtp.remote-ip=91.218.175.98
-Received: from mta0.migadu.com (out-98.mta0.migadu.com [91.218.175.98])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT2sfj5I;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2294606A323
-	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 19:46:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2294606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06422606A325;
+	Wed,  9 Dec 2026 19:57:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FZkmZgAe
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=5VtXS6I5Pnd/eAxPXa3snsEX+EUcTzK7HZP9twJP36g=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796845603; v=1; x=1797450403;
- b=FZkmZgAeW9AOvBFy0KZoxXzauyzduBiknsGNE0Zfv6ZvzGWzTgEU+kbxKrbPCcaRoSNH7yUb
- 3GWdEjw1nV2AqBIZ6OcaMdf3mU6FarsgUNjgIWoYlVFWAJxJGzhODDtJUReyfXQMbog0o11swLS
- QyTi+GTUD2Rzua99BZ66SIPo=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1de6d014ffe7a236;
-	Wed, 09 Dec 2026 19:46:43 +0000
-X-Mizu-Trace-ID: 1de6d014ffe7a236
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 9 Dec 2026 11:46:42 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Chris Down <chris@chrisdown.name>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	Tejun Heo <tj@kernel.org>, Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, 
-	Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Vlastimil Babka <vbabka@kernel.org>, kernel-team@meta.com, 
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/4] selftests/cgroup: wait for removed cgroups in
- test_kmem_memcg_deletion
-Message-ID: <axmwDW83KU1bYhbz@linux.dev>
-References: <cover.1796765403.git.chris@chrisdown.name>
- <1472e6e838629cf2cb1241095d895e772c01fe54.1796765403.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT2sfj5I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D9EE1F0092B;
+	Wed,  9 Dec 2026 19:57:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796846245;
+	bh=D/IrIaC/BoXzTU5k5L0HybthAkC6DYVzDw5PUo9iJKw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=OT2sfj5IQKSqtxVBkm3HBkkFURxb5TAwAZnOCof8cTojExkv8e0hwwPbHWuagnC8e
+	 pLMkN1iy6gwc8B4I/S/c11oW+wxAiuoBzYgJcwxahV2EW1JW/1YyuEJNKyijzldRDg
+	 3zjgOuQ3WVtejqUAbevQOp65c5lZhb8BWwXDzW3zDqDoCpWzqHggVhaqYOhHnaXmmr
+	 RJTST4RhzWr16xcj1iHZ2KjptUSGP6uFx8jO76Hl7SwCSmtSVIronT8retoB61hdii
+	 +5p7etAMB5vJK3c8bugaW7zOfL254jxe4hjhLTEtHiOkKCysO7I3SLo6HTIKw4c+Wg
+	 8rRpJ75p2fZlw==
+Message-ID: <615eb1aa-5ee9-4c80-b4d1-0ce5a2b1c856@kernel.org>
+Date: Wed, 9 Dec 2026 20:57:13 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -71,27 +51,123 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1472e6e838629cf2cb1241095d895e772c01fe54.1796765403.git.chris@chrisdown.name>
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v4 0/6] tc flower: tunnel key partitioning for RX
+ queue steering
+Content-Language: fr
+To: Alexandre Cassen <acassen@corp.free.fr>
+Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
+ Jianbo Liu <jianbol@nvidia.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>
+References: <20261209160921.274900-1-acassen@corp.free.fr>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261209160921.274900-1-acassen@corp.free.fr>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 08:10:04PM -0500, Chris Down wrote:
-> test_kmem_memcg_deletion removes 100 child cgroups and then expects
-> memory.current of their parent to be within 64 pages per CPU of what
-> memory.stat adds up to. That allows for the charge that each CPU caches
-> for one cgroup. But rmdir() doesn't wait for a cgroup to go offline,
-> which is when the charge cached for it is given back, and the last
-> children go offline after the test has looked. In a guest with 2 CPUs I
-> saw this leave more than 128 pages in multiple runs:
-> 
->     not ok 2 test_kmem_memcg_deletion
-> 
-> With the rest of this series kmem pages no longer use up the charge that
-> the charge stock holds for a cgroup, so even more of it is still there
-> when the cgroup is removed. Then it failed quite regularly.
-> 
-> To fix this let's look again for up to 3 seconds before failing.
-> 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+Hi Alex,
 
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+On 09/12/2026 17:09, Alexandre Cassen wrote:
+> RSS cant spread GTP-U traffic between a few endpoints. The outer headers
+> barely vary and mlx5 does not hash the TEID. One flower rule per TEID does
+> not scale.
+> 
+> Add a flower key for the GTP-U TEID with a mask and offload it on mlx5e
+> NIC flows with skbedit queue_mapping. One rule then steers a block of
+> TEIDs to an RX queue. This "TEID partitioning" supports fine-grained
+> session placement. In a 5G mobile network, the UPF can place a session on
+> a CPU by allocating its TEID from the right block [1]. Any scheduling
+> algorithm can then pick that block.
+> 
+>   tc filter add dev eth0 ingress protocol ip flower skip_sw \
+>       ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
+>       action skbedit queue_mapping 1 skip_sw
+> 
+> The TEID key reads the packet as received, and software matches it
+> too. enc_key_id keeps its meaning, the key of a decapsulated tunnel. A
+> later series will add the same kind of key for the VXLAN and GENEVE VNI
+> and for the GRE key. This series builds on an earlier GTP-U work [2].
+> 
+> Patch 1 adds queue mapping to mlx5e NIC flows. Patches 2 to 4 add the
+> TEID key to the flow dissector and flower, with its test. Patch 5 offloads
+> it on mlx5e NIC flows. Patch 6 documents the result.
+> 
+> Tested on ConnectX-7 with firmware 28.48.1000 in NIC mode. GTP-U needs
+> flex parser profile 3. The selftest passes under QEMU and skips on a
+> kernel or a tc without the TEID key.
+> 
+> Multiple AI tools were used to test this feature.
+> 
+> The iproute2 support is posted separately as v2.
+
+Just applied on the CI side. But in between, the CI validated this
+series with a non-patched IPRoute2 version and drop it, so:
+
+pw-bot: new
+
+(Please next time, in such situation, share a link to these patches, and
+ping us first so someone can update IPRoute2 before the CI tries to
+validate something broken on the kernel side. And ideally share a link
+to a repo where your patches are on top of Todd's ones not for us to
+resolve all conflicts ;) )
+
+Cheers,
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
+
