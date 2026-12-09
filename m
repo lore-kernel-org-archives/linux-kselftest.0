@@ -1,88 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796856115;
-	b=K8mvUVmNt/XBsb9d+bwFISanA4Ag2jDdD06nDKTOJnPz+4AtengdFObnOy1573UTBRda
-	 ff7j+0G7fTkftibcVWT6I6VJ4Nk8/z/TbucJfRAGACN9UogueqlJMxU2G+1UqQww8R+Sj
-	 IYfPzx/GrXqE9rcREpeBv3bs8ftma6SCcn9Th/qsn6+ekZe4icC10hZ5m3RjNoY37kfKA
-	 hIY7kexAM/R6Kj4CRcqcqmy9j/X2iHrEJRbHZfWQKGQ8NLMQJ+yMYTsuJcpGVXvEf4Zmk
-	 jjETzFSJemAfLyNwnkYfYZ2l1D9syFYkv3MA2C4y8nunXPosJUxf+pxQJbhsoaD4YFg==
+	t=1796856642;
+	b=kLSHwvETtviCLltt1+4Gyx1u7YZUOp2bsoKvxChxX8hatHgL6cx4ZA4WnbYqXd3L107j
+	 474umqbT8P/a92T7mwQyeKla4ur1i8YzHnEoywucr7CX7zQjKuq49YFz7jG7iaxLB/4wZ
+	 oSKyWTXNGCbWH2yI8G2aQXZh27OgfCaU/ZGg00g/5JMIQEeFRFrm00JDth5Oc2ME4JM3u
+	 FKI2TcJRSBDhQ+HaKs3hfy5C/pzSw5vu74J41mZA8DY65PriQbvg/rlE8nCZqyVaHX1JA
+	 W9F3yDy+gQSu6JIdlVcjsowFskX6HLOvPY1lNG9oqPsIrGuqMsRPODinBHm7Vrthytg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796856115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796856642;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=/fsWBObHNFEiTMHa9fDxLk6xNPwbBmaHvSxxiWhaGUk=;
-	b=jqFmJ3aD/tVSY8NB7MrRwSurPsKS8xXnROjYd6EGJ3xhIoADLjy8TAg65AzQK77m3ZcJ
-	 7GasvxSBWZDWAMP6kI9EloQKyCEBSVDVBrMRN9EQ+uMmFzDi5dcZfivlmSOyIdzgFy1z6
-	 JpK7JZUDWLleWkmcFgnpCQoOtsQ7JjhvlUwGYj53jemJG3a0T8uFP1mjhSchfd3Xr1yEk
-	 0wFf9owhXLON7NIXtpxMcZ2Ik4BOhacXBVtyCjl3o2CrMRQIfcclE4hXylBVp9/7eHdmH
-	 qYXJYEVA91MnV207Ty0kA6ZrvqRc5m+tn3VlXsJNomqPMabg99fslZDGfqvw10e53jQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oWfGA/aUI2IsXTQD7k6/qlp1SA6IzC6LyrQURqQz350=;
+	b=YWAc2Lu1ViiPrvDUMkczf7bwq8WLDBbw9ErbCOwDCto6nCSFSBvBJLqauLnG7CIy3vkC
+	 f0J66sE3w7hRPLNOddtqcWPhNskHCVSoJiTWkjbCLQ7D56NqViqt3GMvTqcW+sUHrkD+r
+	 UVjoMJuZzIZ3ynIlXujKk/7mds4gR6rCD8SJIWhR43CwdEgwBBFRmb8rkhxZyLpmta/rF
+	 oF8q24jlfD2pfiuhSg4+ufpzAfuSKeLyMnvOHAjxDtJG18/ozzfeqL+TO/nd66KWLIKwq
+	 Y58Mo9FfAH+SI16SeWDF1Jr8arsndVJwan656R3gAlzRHJj8eAFIjz1WSZXH3E9L8CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UInISA+u;
-	arc=none smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jY79SxrD;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5AB8606A31A
-	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 22:41:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5AB8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A66606A31A
+	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 22:50:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80A66606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UInISA+u
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b595601695so13424697b3.3
-        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 14:41:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jY79SxrD
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3869f03af6aso428787eec.1
+        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 14:50:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796856114; x=1797460914; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796856641; x=1797461441; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/fsWBObHNFEiTMHa9fDxLk6xNPwbBmaHvSxxiWhaGUk=;
-        b=UInISA+ugzfocI6H9zdC2H0rz/S2/InUzqMJGQtxkAmp/IymDuMedPmPB7Cgps6gOk
-         mqXdqrx5jowfgTYue/9prwi+LPoiBhytlZTSGaNPSmShBLgqiprrrKgA304BgAJviCw8
-         8BgHT/OO+LEY5UCfuG98JOEvPtC1c5e1mgQON0fvY3dHtc9Nqt6LyuJojEm/phsQ6D5s
-         vcCYk++4dw9QhIX5XtcQKtRjNvJH/YD0cKXwlxx34YaIU7iQhg9sxNaaehHbETkFAuvp
-         9+nWr9Wk5pAqckMT5+BVqc0hJz7PcygNnOpkP0YEgMsqcfRBCc06Gv7OjAoId1rHyATH
-         Y0FA==
+        bh=oWfGA/aUI2IsXTQD7k6/qlp1SA6IzC6LyrQURqQz350=;
+        b=jY79SxrDdslvKU1l+3LlGaWXh+GLiaIg5h5wZK/rKTz2u4q6uGK13eLPK83EgXOgU6
+         CcQ0IZT+MOQ+1qzA/8zRORiAz3+AgNVWMEiZqekfewmvBk8N785Cqk2k7Cwmkb8d8Wqk
+         XXdC/DtnkZEsCiBhZm0ZACXEGc5AwvKG7KuD+rFc5MORH9DNKrcV5hMGs4XTSuYBC8kf
+         /sy++0yrq38qmk9OI5aU9jzZhvcLH//NwoNZAUyXG59Kcn39It8TRH3DeTvXRI3X3gvt
+         MVLduaDy2A/E9Jxuw6hdmazvWh4cc7kw8x9PgUG79Ay9BpcZM51p17itkv7VAF5vzywB
+         xBHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796856114; x=1797460914;
+        d=1e100.net; s=20260707; t=1796856641; x=1797461441;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/fsWBObHNFEiTMHa9fDxLk6xNPwbBmaHvSxxiWhaGUk=;
-        b=xESD1ho+inHdT7x/t5/5gBbo8ChNbh+A1YC+hEPbt+uXfGNldt/GDeDUI4SI4RX06/
-         WLfPdowDMnbg5VxslmKz0RQkHNleMpJYHt8UJ9D64/671/xtcamVKywJHCi1VgFsGaHF
-         hxhCYlKaNkzne0VyiEIXRB4SP0CqTO3o8WsY/ERLzzcroC7BwLqGn71uvZdPeHAio35q
-         +hQSCP+B1pgxkmmTMs5fYLlrY6tfuq0VEthIA8sQM7p1cPccZ8URGeSpjgsPDJIcBIdj
-         8MxFn0XMJEtmtnNp9GUmq9Xcc4lstRrw2MyEXX23NQlelyIYNbuLX34GQfcW8QWWjJUm
-         cU3Q==
-X-Gm-Message-State: APuU4Z8g4FmQ0djDYYLTwfuS1FLEBzqkjnHPbIigAGV6Nd8H5qEXijeW
-	+3U9dg3gW46hfQz7IWE3We/7+J1l3HEVCheZ/n+CK1WCINejle9YomZd
-X-Gm-Gg: AZFdTZf4x8a27gI8z2CN5l78D4M6kzFPX/6c3mAAKee0Dzo5P6PdBrh49/uQipokr5A
-	As3tJUrxMLlBR0P5+Fn7Gtb2udUVeunisRgjrRRNY6+/dmrHQ9bsWcbbrvxF5TJOXGpdIZ9gCCz
-	RiVlNB9qNEsx1ESCQNg+PODLhscMGqDow/zdF0bKXu63NwKYhOe1d7jy3pVRQQdZcsnqvMr4sTI
-	2jcdr3heEVp/IH0SFmIafDnGTx3jmLTjkwuMGPN7xWNlLzGWuzjcvMFjZizw1tGXuBR5TuHuKJ+
-	TVlBMiGI13BcLz/jNaBGzBWjqXz3a8nAs9mQk5z6H+3RXxpYhtrigKIEX+wW8ivxe/8D7oV7eKs
-	oZtJtuZDg6WKvWb+YsfwIuC2jzAIB9FNgsf+NZzTjrdukDN8ZbvTEAnfswKjwRs819SaZ/LNCaa
-	dThgaI3cVtc1gwOJ+tuEn0F+u2cchHKpKI7tCskStNLLGaszqcYeozbcFrnyaQDZhpPXayfWBr7
-	mMZQ8QO3rYPoWpDH3p7PfSbiL41sz6WIYcdkaYEEqaN5TNA6QlPN9gqpfpVLn8HLaROmm6Uom1W
-	ytz2DvuLlhkO+8YweK5HtFMGTeoRuzJdPA==
-X-Received: by 2002:a05:690c:b8b:b0:8b5:5e99:b04f with SMTP id 00721157ae682-8b735a997d8mr17400117b3.37.1796856113608;
-        Wed, 09 Dec 2026 14:41:53 -0800 (PST)
-Received: from localhost ([2600:1700:9630:9b0::47])
-        by smtp.gmail.com with UTF8SMTPSA id 00721157ae682-8b7366c0bf8sm16397657b3.28.2026.12.09.14.41.52
+        bh=oWfGA/aUI2IsXTQD7k6/qlp1SA6IzC6LyrQURqQz350=;
+        b=uQz31LaCCwGziD4TaiArRK8uoBBRuVL0V+cn/GQhGyaRg9huWIk+knWCGrpDaversY
+         VDW/rR10ST2kmsj4eLx/nPRz42TB3VzQ1xuLjgaWSOMyqp9uy1UK5r9xNSbGx1Jmg59X
+         TVnfVOzcUpom8YHbLu6E/6kiaecyKNplW7daubhiJO8/IPFszcdJKzMaVxlakgNBvYoa
+         ZSvxmkzhimkkdC/QDoUpcLf60CXwNv6PwjR9hVepmTxBa0USExwZrOxWzsHT5HaGEtJd
+         55hzytL576jlAjzUaiFk+2ZiRBnSBmMDiiuaA90yDQEkfuSBZ6ibe+jF/gSppEmyBuCu
+         wQDw==
+X-Forwarded-Encrypted: i=1; AL+hErG8T4e7ZhFrGnYYaAmNaAhjPKcFF3Z7swEOEfN+5xo3rn4Ri+wBVhxUaXIDQezpx5OmOrbGEDwD3mF8xV8AcwQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEFYbkOWr6WgzK36FRiOF1neUedTBr2N5C+YZXL0PSvmuucVwWs
+	3g3m+h+DDsvdHXTm+WIlDAW/u2ZPDhXYD4Kqhm3YQbb2nYSNozL0OVVI
+X-Gm-Gg: AZFdTZegunpk0D4KDwmBWa5oClUR94H5ZhJ4wVZTl5JhUAcMXssOniX7N6WtZxBzbhv
+	4QGcda9n5AtWfPm2NFEb/0UxWpwk3urlQp1m1KlJkkbNEbfrIPb4LxMVXVgIJfn0hFzj6tzQcAs
+	COCtaGxglCSUf0UYuBmqvV6LTQjrwU469/Nu589unp7y/38uFGPNvkmVAJfPagJtlrh4JcGZedg
+	nuBcpR2CVXxC6oLHMBxVxBiVIWYUelRpQKWzQYDO3eIKRIa/5skCroHlGegf0r6wZZ7IMAfj2Rq
+	jGjt0/owC+vRnm150NfeSHls7huK8gcUlMbQLTwQh+btxVRNLr5eK6dA/SH4rBpW24KGz425F0E
+	fngkB/VfTNJgHTu0HYQohqkjqgu4FkdRYbQGDmzRQdJ54W5jtIPc+r4sDs/2S880IoZIqTX65QC
+	r6EVOYHDIwqJz6gNmIPx+zLAHDjxVV3EcTCcoW7HwmfSOnnvM6g2Qk1JrCL2SxbRorQXCMp4gmx
+	/7WpAoWItlXE4CChVwe0eJ/pSwTPLIPyQbH9T0jrLBfUDZjGUzfpLTaNgmUwR107TWlz+t6UeOp
+	eCfQ7ldumDknFVQ7AceXux+3WDVWy18WPpi2me+BrzST
+X-Received: by 2002:a05:7300:dc0d:b0:36c:dd3b:a3e4 with SMTP id 5a478bee46e88-389ccaae631mr1171988eec.3.1796856641345;
+        Wed, 09 Dec 2026 14:50:41 -0800 (PST)
+Received: from jin-INTEL.cs.utah.edu ([155.98.68.8])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc33a0sm11062141eec.23.2026.12.09.14.50.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:41:53 -0800 (PST)
-From: Amy Yau <ilovecashyau@gmail.com>
-To: Shuah Khan <shuah@kernel.org>
-Cc: linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] kselftest: devices: probe: Add PCIe link and reset stress checks
-Date: Wed,  9 Dec 2026 17:41:49 -0500
-Message-ID: <20261209224149.1745-1-ilovecashyau@gmail.com>
-X-Mailer: git-send-email 2.47.3
+        Wed, 09 Dec 2026 14:50:40 -0800 (PST)
+From: codingjin <studyjinhuang@gmail.com>
+To: Tejun Heo <tj@kernel.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Shuah Khan <shuah@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	Mike Rapoport <rppt@kernel.org>,
+	Konstantin Khorenko <khorenko@virtuozzo.com>,
+	Waiman Long <longman@redhat.com>,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	Jin Huang <studyjinhuang@gmail.com>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH] selftests: cgroup: fix unreaped tcp_server child in test_memcg_sock()
+Date: Wed,  9 Dec 2026 15:50:26 -0700
+Message-ID: <20261209225026.714127-1-studyjinhuang@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -94,221 +109,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add an optional --stress-pci flag to test_discoverable_devices.py to
-verify PCIe link speed/width retention and config space IDs, and check
-device recovery and AER error counters after triggering a sysfs reset.
+From: Jin Huang <studyjinhuang@gmail.com>
 
-Signed-off-by: Amy Yau <ilovecashyau@gmail.com>
+test_memcg_sock() starts a tcp_server child with cg_run_nowait() but
+reaps it only when bind() fails with EADDRINUSE and after tcp_client()
+succeeds. The other exits taken after the child has started jump
+straight to cleanup: a short read from the ctl pipe, the EAFNOSUPPORT
+skip, any other socket() or bind() error, and a tcp_client() failure,
+where the server may still be blocked in accept().
+
+cg_destroy() kills what is left in the cgroup and removes it, so the
+cgroup itself is not leaked, but the child stays a zombie until
+test_memcontrol exits and keeps the removed memcg around as a dying
+cgroup until then.
+
+Kill and reap the child in the cleanup path if it has not been reaped
+yet. Reset pid after the existing waitpid() calls so that cleanup never
+signals a pid that has already been reaped and may have been reused.
+
+Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for socket accounting")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-68cf6348-7dde-41db-a48a-cef654f8cd98
+Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
 ---
- .../probe/test_discoverable_devices.py        | 141 ++++++++++++++++--
- 1 file changed, 126 insertions(+), 15 deletions(-)
- mode change 100755 => 100644 tools/testing/selftests/devices/probe/test_discoverable_devices.py
 
-diff --git a/tools/testing/selftests/devices/probe/test_discoverable_devices.py b/tools/testing/selftests/devices/probe/test_discoverable_devices.py
-old mode 100755
-new mode 100644
-index d7a2bb91c807..7025703994e4
---- a/tools/testing/selftests/devices/probe/test_discoverable_devices.py
-+++ b/tools/testing/selftests/devices/probe/test_discoverable_devices.py
-@@ -18,7 +18,9 @@ import argparse
- import glob
- import os
- import re
-+import struct
- import sys
-+import time
- import yaml
+Tested on x86_64 with a 7.0.0-43-generic kernel by forcing each exit of
+test_memcg_sock() with an LD_PRELOAD fault injector (tcp_client() connect()
+failure; tcp_server socket() EAFNOSUPPORT, bind() EACCES/EADDRINUSE and
+listen() failures; an EADDRINUSE retry followed by a pipe() failure):
+
+- before: the ctl read, EAFNOSUPPORT, bind error and tcp_client() paths each
+  leave the server behind as a zombie (the cgroup is still removed);
+- after: no path leaves a child behind, kill() is only sent to a child that
+  has not been reaped yet, and every path reports the same PASS/FAIL/SKIP
+  as before.
+
+test_memcontrol tests 1-14 pass with the patch (the inotify tests after them
+block on this host kernel independently of this change and were not run).
+
+The patch applies to mainline; on the cgroup for-next branch the first hunk
+needs "git am -3" because of 79922ba71c83 ("selftests/cgroup: convert
+cg_read_*long*() helpers to s64") changing a context line.
+
+Tool use: the analysis of the report, the fix, this changelog and the
+tests above were done with an AI coding assistant (Claude Opus 5.5 in
+Claude Code).
+
+ tools/testing/selftests/cgroup/test_memcontrol.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
+index bb673012dcf0..471f081d1c55 100644
+--- a/tools/testing/selftests/cgroup/test_memcontrol.c
++++ b/tools/testing/selftests/cgroup/test_memcontrol.c
+@@ -1419,7 +1419,7 @@ static bool memcg_sockets_disabled(void)
+  */
+ static int test_memcg_sock(const char *root)
+ {
+-	int bind_retries = 5, ret = KSFT_FAIL, pid, err;
++	int bind_retries = 5, ret = KSFT_FAIL, pid = -1, err;
+ 	unsigned short port;
+ 	char *memcg;
+ 	long sock_post = -1;
+@@ -1464,6 +1464,7 @@ static int test_memcg_sock(const char *root)
+ 			goto cleanup;
  
- # Allow ksft module to be imported from different directory
-@@ -242,7 +244,7 @@ def fill_meta_keys(child, parent=None):
-     child["meta"]["pathname"] = pathname
+ 		waitpid(pid, NULL, 0);
++		pid = -1;
+ 	}
  
+ 	if (err == EADDRINUSE) {
+@@ -1475,6 +1476,7 @@ static int test_memcg_sock(const char *root)
+ 		goto cleanup;
  
--def parse_device_tree_node(current_node, parent_sysfs=None):
-+def parse_device_tree_node(current_node, parent_sysfs=None, stress_pci=False):
-     if not parent_sysfs:
-         fill_meta_keys(current_node)
+ 	waitpid(pid, &err, 0);
++	pid = -1;
+ 	if (WEXITSTATUS(err))
+ 		goto cleanup;
  
-@@ -264,26 +266,30 @@ def parse_device_tree_node(current_node, parent_sysfs=None):
-             os.path.exists(sysfs_dir), current_node["meta"]["pathname"] + ".device"
-         )
-         check_driver_presence(sysfs_dir, current_node)
-+        if stress_pci and current_node["meta"].get("type") == "pci-device":
-+            stress_pci_device(sysfs_dir, current_node)
-     else:
-         for child_device in current_node["devices"]:
-             fill_meta_keys(child_device, current_node)
--            parse_device_tree_node(child_device, sysfs_dir)
-+            parse_device_tree_node(child_device, sysfs_dir, stress_pci=stress_pci)
+@@ -1496,6 +1498,10 @@ static int test_memcg_sock(const char *root)
+ 	ret = KSFT_PASS;
  
+ cleanup:
++	if (pid > 0) {
++		kill(pid, SIGKILL);
++		waitpid(pid, NULL, 0);
++	}
+ 	cg_destroy(memcg);
+ 	free(memcg);
  
--def count_tests(device_trees):
-+def count_tests(device_trees, stress_pci=False):
-     test_count = 0
- 
--    def parse_node(device):
-+    def parse_node(device, parent=None):
-         nonlocal test_count
-+        if parent:
-+            dev_type = parent["type"].replace("controller", "device")
-+            if dev_type == "usb-device":
-+                test_count += len(device.get("interfaces", [])) * 2
-+            else:
-+                test_count += 2
-+                if stress_pci and dev_type == "pci-device":
-+                    test_count += 2
-         if device.get("devices"):
-             for child in device["devices"]:
--                parse_node(child)
--        else:
--            if device.get("interfaces"):
--                test_count += len(device["interfaces"])
--            else:
--                test_count += 1
--            test_count += 1
-+                parse_node(child, device)
- 
-     for device_tree in device_trees:
-         parse_node(device_tree)
-@@ -314,22 +320,127 @@ def get_board_filenames():
-     return filenames
- 
- 
--def run_test(yaml_file):
-+def read_sysfs_strip(path):
-+    try:
-+        with open(path) as f:
-+            return f.read().strip()
-+    except OSError:
-+        return None
-+
-+
-+def read_pci_config_ids(sysfs_dir):
-+    config_path = os.path.join(sysfs_dir, "config")
-+    try:
-+        with open(config_path, "rb") as f:
-+            data = f.read(4)
-+        if len(data) < 4:
-+            return None, None
-+        vendor_id, device_id = struct.unpack("<HH", data)
-+        return vendor_id, device_id
-+    except OSError:
-+        return None, None
-+
-+
-+def read_aer_totals(sysfs_dir):
-+    totals = {}
-+    for attr in ("aer_dev_correctable", "aer_dev_nonfatal", "aer_dev_fatal"):
-+        path = os.path.join(sysfs_dir, attr)
-+        if not os.path.exists(path):
-+            continue
-+        content = read_sysfs_strip(path)
-+        if not content:
-+            continue
-+        for line in content.splitlines():
-+            parts = line.split()
-+            if len(parts) >= 2 and parts[0].startswith("TOTAL_ERR_"):
-+                try:
-+                    totals[parts[0]] = int(parts[-1])
-+                except ValueError:
-+                    pass
-+    return totals
-+
-+
-+def stress_pci_device(sysfs_dir, current_node):
-+    base_name = current_node["meta"]["pathname"]
-+    speed_path = os.path.join(sysfs_dir, "current_link_speed")
-+    width_path = os.path.join(sysfs_dir, "current_link_width")
-+    reset_path = os.path.join(sysfs_dir, "reset")
-+
-+    if not (os.path.exists(speed_path) and os.path.exists(width_path)):
-+        ksft.test_result_skip(f"{base_name}.pci_link_retention")
-+        ksft.test_result_skip(f"{base_name}.pci_reset_recovery")
-+        return
-+
-+    pre_speed = read_sysfs_strip(speed_path)
-+    pre_width = read_sysfs_strip(width_path)
-+    pre_vid, pre_did = read_pci_config_ids(sysfs_dir)
-+    pre_aer = read_aer_totals(sysfs_dir)
-+
-+    link_ok = bool(
-+        pre_speed
-+        and pre_width
-+        and pre_vid not in (None, 0xFFFF)
-+        and pre_did not in (None, 0xFFFF)
-+    )
-+    ksft.test_result(link_ok, f"{base_name}.pci_link_retention")
-+
-+    if not os.path.exists(reset_path):
-+        ksft.test_result_skip(f"{base_name}.pci_reset_recovery")
-+        return
-+
-+    try:
-+        with open(reset_path, "w") as f:
-+            f.write("1")
-+    except OSError as err:
-+        ksft.print_msg(f"{base_name}: reset write failed: {err}")
-+        ksft.test_result_fail(f"{base_name}.pci_reset_recovery")
-+        return
-+
-+    time.sleep(0.5)
-+
-+    post_speed = read_sysfs_strip(speed_path)
-+    post_width = read_sysfs_strip(width_path)
-+    post_vid, post_did = read_pci_config_ids(sysfs_dir)
-+    post_aer = read_aer_totals(sysfs_dir)
-+    driver_ok = os.path.isdir(os.path.join(sysfs_dir, "driver"))
-+
-+    aer_ok = all(
-+        post_aer.get(k, 0) <= pre_aer.get(k, 0)
-+        for k in set(pre_aer) | set(post_aer)
-+    )
-+
-+    reset_ok = (
-+        driver_ok
-+        and post_speed == pre_speed
-+        and post_width == pre_width
-+        and post_vid not in (None, 0xFFFF)
-+        and post_did not in (None, 0xFFFF)
-+        and aer_ok
-+    )
-+    ksft.test_result(reset_ok, f"{base_name}.pci_reset_recovery")
-+
-+
-+def run_test(yaml_file, stress_pci=False):
-     ksft.print_msg(f"Using board file: {yaml_file}")
- 
-     with open(yaml_file) as f:
-         device_trees = yaml.safe_load(f)
- 
--    ksft.set_plan(count_tests(device_trees))
-+    ksft.set_plan(count_tests(device_trees, stress_pci=stress_pci))
- 
-     for device_tree in device_trees:
--        parse_device_tree_node(device_tree)
-+        parse_device_tree_node(device_tree, stress_pci=stress_pci)
- 
- 
- parser = argparse.ArgumentParser()
- parser.add_argument(
-     "--boards-dir", default="boards", help="Directory containing the board YAML files"
- )
-+parser.add_argument(
-+    "--stress-pci",
-+    action="store_true",
-+    help="Run PCIe link speed/width retention and reset recovery checks",
-+)
- args = parser.parse_args()
- 
- find_pci_controller_dirs()
-@@ -353,6 +464,6 @@ if not board_file:
-     ksft.print_msg("No matching board file found")
-     ksft.exit_fail()
- 
--run_test(board_file)
-+run_test(board_file, stress_pci=args.stress_pci)
- 
- ksft.finished()
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
-2.47.3
+2.43.0
 
