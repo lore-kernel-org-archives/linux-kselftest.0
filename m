@@ -1,108 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808832;
-	b=2+IWFdOgH+u28JbFvwLNtv+3y70f/RAzLL2BpxlC+a1GZ3/pVTslCeZm2L2uruYmNiC6
-	 CaiBUqzDylqa3CKP5AHj9Q09RfqU6veGWzNhNWnJBi/KB03SgXEY40wmSUhb9bradYLHv
-	 oQqtVFewrQYyz0GtRCsmarHbCrtAqRGbpmMHQ9anO2J2GiaPT1Sauf9Jcxfea9tMR+3GJ
-	 wAWnjbKUvqIxs1BjwyH8l9hSltjaZ6zMZzX0h9L4DpInhLaiMX0r+A8HEw2McNYnIifZM
-	 bW7W0B0mGS51Aj/SwIAvP5syicbIRRXYvQHDluNpzMKRQ9SjvtM6VyVPiwCvcmHK/wA==
+	t=1796808998;
+	b=VfwO9WQvlODsT9M5YJJJJirKo7GNY5xyHg48j7D6vYjJPL2exVxqxaRqlWAJjOw5/Xim
+	 HAzMry4GznREZTUj45VzSaftDhEX3THEASXOAZsnEabLw1RcA5kzJFRJcEIqz0ZaUYugh
+	 SI8YKVYgZDqkkuAIMl3p9t1YmupIybVwi62DevD0+z9TYbk16zKEEdFx5HO7ndQumX0W2
+	 nm7xtGzn1XwfevbrJ2LHiSJAG3cfQE3LwQgnlOihr7unMjN6wl0LeY4tmCY/vSSQ7FfHw
+	 iZ5VYT6Z9dQnPe9s7LDwhrGg2oyiGm/zwKbWU1d9Jzc03XwQ8NRXhk98UWf7tQiDo9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808998;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
 	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=76W/NY7WWIUCnt9ZBRp8RXokIuPo7RDfiU9dT7QAhfE=;
-	b=eBFKzVsZOPhb1C4ev7P8YRdqEQtwf8dm+BT175xkVIUnFw09z0fDEEXepNpBVrNZFCHk
-	 iwmU3ugqo/+oAyuN5lnj9oZ+Nc9M7lUIgRY0jiUel6nKcTN7TaiNmmA8XKEf69+nvoCCq
-	 0uKQ0c4AH0lsmDo3+dXCmYRWEFNs+9DTvFU4ofzhoA46yNSDBfGme/X7/ToBMOVPII09O
-	 Zzv3nRVaeigRbhhzvi0wN+POj7OTAJL4RcS4VLhT7hEC5RiqqsFisQhTGFjbvsMXRjP0x
-	 wmLCjWEz6w7zXfADvUlFdziSzBuABDCQJpklsRO2IZ6hCr1llA8bDl5eghqLpv/H/2g==
+	bh=Beds2/pC3rNSr7evwZHSl6Fhziv/Fd6V0xERRkOYCqI=;
+	b=ZRX4lzKqdsPqQw1mWZ/jhfAzjKYJHK6l+IO0KtMiexYaVGQ0TVypcl9D5hTrZVxi4VyB
+	 Ma4gvgOtPF923ajYHGh9WVF/qEla1IVTuUU+o1rsNbluAkCoqA6OHTQHD1DUnVHf6583D
+	 PLKeZkHBaR9nJJiUBaWfEN01cEnZCtyBr2Uz4wHnDAnaipfPgTr7lM4k6/Pcfm4r+UCmm
+	 GuGWMnYoPvCaoe9giOXO6POZ6iSGTYnWcMl4VpbCmhdoT2oTdXToaf34VyN1Zz2VkDqJ2
+	 e8x1d5uNaEuNPa15ACDfcbcqWs7K3zcebcp3sBH+MXmcWm4pBMOBh7Zw0PPx+K1QmAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ch3W3JIW;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LWxehwtO;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=icJZgCUr;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=GRhV7pap;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D3A606A32F
-	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 09:33:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93D3A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EDD6606A334
+	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 09:36:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EDD6606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ch3W3JIW;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LWxehwtO
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=icJZgCUr;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=GRhV7pap
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796808830;
+	s=mimecast20190719; t=1796808997;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=76W/NY7WWIUCnt9ZBRp8RXokIuPo7RDfiU9dT7QAhfE=;
-	b=ch3W3JIWqAFfCmfswRNqHyuO8Gjsj3FUhKJB3fqlrh7zR0DjeL0itairJDS2ma8nnJKl93
-	JSVppXOPWVXuUlZVSTDi6ObWGcQwKAo/mANDvHFpSdq/xJTFtdinCmvtMnUWUqRNlT4d+Q
-	eISqX0ZZruUCxdNSvREvDmIK8Ic8s+k=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=Beds2/pC3rNSr7evwZHSl6Fhziv/Fd6V0xERRkOYCqI=;
+	b=icJZgCUr9/48wdadT9zNYNPJAcMALUEBwkZrDxFmr+67+SCpYeXJYqChbcqpk942jHoppf
+	RVoOwpin+/N5FgNNP8awBeTmS6IROh99JLGPGy4htmtjHY1ijKSQ/zGGPmF7Nh3UWa8KgW
+	QH0dWzou/24NxJvIGOXSWtU5g4yE0NU=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-379-ZbbcLWmyOtKD9Bef9CfATA-1; Wed, 9 Dec 2026 09:33:49 +0000
-X-MC-Unique: ZbbcLWmyOtKD9Bef9CfATA-1
-X-Mimecast-MFC-AGG-ID: ZbbcLWmyOtKD9Bef9CfATA_1796808828
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bb818d8dcfso3744985e9.3
-        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 01:33:48 -0800 (PST)
+ us-mta-438-CaBewNhTPa-oMzpgUeo3HQ-1; Wed, 9 Dec 2026 09:36:35 +0000
+X-MC-Unique: CaBewNhTPa-oMzpgUeo3HQ-1
+X-Mimecast-MFC-AGG-ID: CaBewNhTPa-oMzpgUeo3HQ_1796808994
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4b9fde3044dso3437835e9.0
+        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 01:36:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796808828; x=1797413628; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1796808994; x=1797413794; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=76W/NY7WWIUCnt9ZBRp8RXokIuPo7RDfiU9dT7QAhfE=;
-        b=LWxehwtOUvsd1qX5HlPgTpy0z+dwWalUeadpGOTBoWzJ5aZHmuyVmch0sMjDa/WOL0
-         BorJVzm8OCsPPCZjzUvses5mKaR0uOVeP1pSqHObIW+aS5nlucICUemwJLDhTr+nbKUr
-         G5nDCTdzyqIkGuMLU1ekncVg1F+Faog2kZ1bo0BHqOPWOdt/cQCZdmJKkgLZbngJINpc
-         lexh0TB+wJ6YjMHqPu7PUrO+mT00qRidqzjqjaAudYLIcBnnSUdg50DE06D0uXhTcl0c
-         y/4TufxhxDyC2WSBYTVZ95gIV6hrp5pT4Ja1qp9iWl2UV54tPpxki38JwiiwWtjaR46Y
-         oCgw==
+        bh=Beds2/pC3rNSr7evwZHSl6Fhziv/Fd6V0xERRkOYCqI=;
+        b=GRhV7papdbw8aPxIGaZ6zwy3H2YQxMzYHeeKpe8HihTsK/j0fv0cCSE1UUWkkuknj9
+         vRSlytgerbhYACHGTiRPwHgBkH2eesK0nAZYWmv6SyvX+hMwkQpAkpmrI0qSFNDTTrB0
+         tL4wezS0ZvVBo9tnmmWC6/jkg1TV2oxq3Isy7Qf2vR8fos9xdAZl5uZ4xq1mI0GIyQSm
+         qoee6YtUhtBhmlUQoNnpFgxv1Fq3Pgnmdw7uOu/xg1QoQBBhWCxYW8dYegv4pXCJecxb
+         IPX18qvmmY031pW9PjT40ACwHtjavW71EDo4L6P0Xtvll+aFkQlsY/Sgs5kJjHXD/fgQ
+         dJOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796808828; x=1797413628;
+        d=1e100.net; s=20260707; t=1796808994; x=1797413794;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=76W/NY7WWIUCnt9ZBRp8RXokIuPo7RDfiU9dT7QAhfE=;
-        b=KCUWA9N+4ycRsruJ4pLPrmm1AO52hfxi8zMsiKwNj7KpJUfCw5MibU0w57Uk7pbBA3
-         9+iCEvRWEFpCJpljblXB7Es7YvzvRmsqjox8564lJm6WFq73JrBFSf4xWgtgJDZdsyUw
-         jF01zpK3maMA5TqeuJK0mVKWDMeD7U3SB901fvSocR+DHopPg8j+WQV6TMipt4h9/oc7
-         2Nzr29O6aNpHHtMu6vD+b6N3w/xRFAFLHsV479xla6o/AhUKALt0hqGeywE3c59SEVej
-         bwzHrWhAlPz2Lh2NApIKBhflUs3UVsHOCnIDlAHox7cMFxHhrS56MQAr37L/7GS+f7/G
-         /sJA==
-X-Forwarded-Encrypted: i=1; AL+hErFQmc1PBzmP6IOL8bqm6uOa9/v+mOTGc3pftpJ24aRtqqhFunfkAAOteUj10gSywrZF8U5xuGAhrknEQb8CtaY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91iCJc4z/bQyXK3QI/vOsjbYFbYxNI+h/EyP90+EfWzQuMhPES
-	j5HcohphVAP4c83pU4dtRPHnYQAJLogT7e5/lfInQJl8UejNG5qcbztZoxpYSDtjhfe+BHT7JlW
-	rmUBWISN5E+QZwxe9zk3aAPIymMg7DDsEGSxStf9TrZdQUaBFc/uH+QOZHhvAg0JBRY9Wzg==
-X-Gm-Gg: AZFdTZe0X9y+JfrZ+pdmfdfR4Y1fLfWGQsdLaCjgP2hsQFmyzwI39XfORziW/HhcSnB
-	96bejuETczLVVYMfF0DwsjgogOF3slUBRCY6VgjH1rHVYBlimZDa3q4KYdd2MJYl/A89Gv4Dl7H
-	PmdSKXY7TrL+8pR8/9thausIb8IGK8Z6rqqT5sabOb9os/Vfj/BmgWJcKRnIxUbo4bl6uOs49r1
-	kEaPqbGbsG+rtaYlz5fpxtEIpugkXqYdF8gTukqnaD4r/3IqJA7yUkRCYJuS+DFcPcz33CDYBPF
-	JZ0JGcjiwlzxUE6MkhHKPTv9LoPvG7NlkpLaUzaOTxM/fP5k9NIvxc76Fio5KK9htTvUbISsdT9
-	8cpRPNJ9t8dWQ8FI2TmDQe5gyWjPxFICxDzPTo8XqZyPPNL4G7+uMx+KqIvfD5qBuSJ8CUIRVRe
-	sQGYv/E+opIoCUxazfgz4me1aTglbwKgsfQJWUhxS6pXw=
-X-Received: by 2002:a05:600c:3e0f:b0:4bb:abcd:4233 with SMTP id 5b1f17b1804b1-4bc0ed48ab5mr37425595e9.19.1796808827740;
-        Wed, 09 Dec 2026 01:33:47 -0800 (PST)
-X-Received: by 2002:a05:600c:3e0f:b0:4bb:abcd:4233 with SMTP id 5b1f17b1804b1-4bc0ed48ab5mr37425185e9.19.1796808827316;
-        Wed, 09 Dec 2026 01:33:47 -0800 (PST)
+        bh=Beds2/pC3rNSr7evwZHSl6Fhziv/Fd6V0xERRkOYCqI=;
+        b=YgHHf8X0KVbPzYPNKgh/HzB3RbAGbaCyP3/ps7lEyuJ6GDJLDd/xntt9621hFSsZrg
+         W28b/kp+Sh5K0w1rWqzqU6Z3i/8YewvK+RcLDz8qrtHT4HP2viXtxS8KcZt1anAjd4tc
+         Ij7f7YQSWt9VOpio7UvwVSF+kgJc/Q63FqbNREL0t3ebDKatrZx2KfVkcpXUOmh+Qrm+
+         D3mUEQ8Ow78jscjc/c+4vpLKhxX6Yf8hnBD3/u+3QfJdYK82if3EGVIaodhr9e6Jttgp
+         gbnwVqbZyF7zioDdo6gkLYlnRyiPbw8+79Lw1kcBYl1h46txuE8rwuKxL6m2fgyWtAhG
+         RD7A==
+X-Forwarded-Encrypted: i=1; AL+hErEU8pLYg9/0N6O4niiTSVHZ1rfjs+LAwFaE7p7NAtpsnZ7m58CMj7BgWArBWwMpFRPzk/RWV/yOjTNVotimHes=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8jiVCa39bG+VvNbeEydoi9wj9UnYEYMOUN2Zt2X5SeZeWWMz8a
+	g2CywY51r5N8ev9m0RncusrApJgss3VwJxlWdwskWQWiYezng8+9cxkWsTIEw3w+wtLRrQ3cw5s
+	tKkpQ3mIaMVyDtof2lOthX5r82eYrtWe7NawShRB5C6aXeT6uHhq01GixzmtJIh3rDKscIA==
+X-Gm-Gg: AZFdTZdAy4Ebx9p1IBDicd7zOk1TjjVCeso2r3MW5dPVYu/F9V/LBg6fnWCYD2LeSv5
+	6S9AXW2VTgJNk9fkLWLNVaqnpjyWprnZZM4lmcVY1MZ5O1gcls+5kiz4MSzflSY3+CLMBNJ96Sj
+	1P6GSvIuVp3Q+ZmadUju4eyID+MQhKDTwbxhwPezh0hm7XZv8VqGCXeXavoI1MA915prLCUb36U
+	lWYI6JbjaaHEdM6fPRbWhylCAgHJZ4wsxnGV0iF0RvOLmq0XJovLd0h20L/P4PNWR38E6aS1GNx
+	vbRgv8N4FhEEqufBuU226z05FLSyke+vGeCHe2K3eNGqlQzRvRlBABv5xC7RYyNeUPlLDeDM0MS
+	tVg9uBtPTm6dy0wzw1Z6AlcCT8LfGF4sVdhkLr8ceaJJwdLFbSNvwoVveMabNm9um0Iw1z3f8R0
+	pG+WGL3VECHYoVgdqr/ogNe5oFM7SsB5hqXx6f8hG/mCk=
+X-Received: by 2002:a05:600c:8b6b:b0:4bc:aa2:3088 with SMTP id 5b1f17b1804b1-4bc0ecc4d49mr43628935e9.3.1796808994310;
+        Wed, 09 Dec 2026 01:36:34 -0800 (PST)
+X-Received: by 2002:a05:600c:8b6b:b0:4bc:aa2:3088 with SMTP id 5b1f17b1804b1-4bc0ecc4d49mr43628405e9.3.1796808993808;
+        Wed, 09 Dec 2026 01:36:33 -0800 (PST)
 Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d3ee92sm23710835e9.1.2026.12.09.01.33.45
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f1e9e8bsm28812815e9.4.2026.12.09.01.36.32
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 01:33:46 -0800 (PST)
-Message-ID: <45bbcc6d-98ea-4e07-a229-da7231160865@redhat.com>
-Date: Wed, 9 Dec 2026 10:33:45 +0100
+        Wed, 09 Dec 2026 01:36:33 -0800 (PST)
+Message-ID: <65633436-fadc-460b-aaac-eeda7b8e653e@redhat.com>
+Date: Wed, 9 Dec 2026 10:36:32 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -135,102 +135,20 @@ Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 12/2/26 15:16, Vincent Jardin wrote:
-> +static int lisp_udp_encap_recv(struct sock *sk, struct sk_buff *skb)
-> +{
-> +	unsigned short family = AF_INET6;
-> +	struct metadata_dst *tun_dst;
-> +	const struct lisphdr *lh;
-> +	struct lisp_sock *ls;
-> +	struct lisp_dev *lisp;
-> +	unsigned int len;
-> +	__be16 proto;
-> +	u32 iid = 0;
-> +	u8 tos, ttl;
-> +	int err;
+> +struct lisp_dev;
 > +
-> +	ls = rcu_dereference_sk_user_data(sk);
-> +	if (!ls)
-> +		goto drop;
-> +
-> +	if (!pskb_may_pull(skb, LISP_BASE_HLEN + 1))
+> +/* The UDP sockets of an l3mdev, shared by the devices that use it. */
+> +struct lisp_sock {
+> +	struct sock		*sk4;
+> +	struct sock		*sk6;
+> +	struct lisp_dev __rcu	*md_dev;
+> +	struct list_head	list;
+> +	struct rcu_head		rcu;
+> +	int			refcnt;
+> +	struct hlist_head	iid_list[LISP_IID_HASH_SIZE];
 
-Why + 1 above? Either LISP_BASE_HLEN value is incorrect, or `+ 1` is not needed.
-
-> +static int lisp_newlink(struct net_device *dev,
-> +			struct rtnl_newlink_params *params,
-> +			struct netlink_ext_ack *extack)
-> +{
-> +	struct net *link_net = rtnl_newlink_link_net(params);
-> +	struct lisp_net *ln = net_generic(link_net, lisp_net_id);
-> +	struct lisp_dev *lisp = netdev_priv(dev);
-> +	struct nlattr **data = params->data;
-> +	struct nlattr **tb = params->tb;
-> +	const struct lisp_dev *tmp;
-> +	int ifindex;
-> +	int err;
-> +
-> +	if (!data ||
-> +	    !data[IFLA_LISP_ID] == !data[IFLA_LISP_COLLECT_METADATA]) {
-> +		NL_SET_ERR_MSG(extack,
-> +			       "Either an instance ID or the collection of metadata is required");
-> +		return -EINVAL;
-> +	}
-> +
-> +	lisp->net = link_net;
-> +	lisp->dev = dev;
-> +	INIT_LIST_HEAD(&lisp->next);
-> +	lisp->rcu_state = get_completed_synchronize_rcu();
-> +
-> +	lisp->collect_md = nla_get_flag(data[IFLA_LISP_COLLECT_METADATA]);
-> +	lisp->iid = nla_get_u32_default(data[IFLA_LISP_ID], 0);
-> +	lisp->local = nla_get_in_addr_default(data[IFLA_LISP_LOCAL], 0);
-> +	if (data[IFLA_LISP_LOCAL6])
-> +		lisp->local6 = nla_get_in6_addr(data[IFLA_LISP_LOCAL6]);
-> +
-> +	if (tb[IFLA_LINK]) {
-> +		lisp->link = nla_get_u32(tb[IFLA_LINK]);
-> +		if (!__dev_get_by_index(link_net, lisp->link)) {
-> +			NL_SET_BAD_ATTR(extack, tb[IFLA_LINK]);
-> +			return -ENODEV;
-> +		}
-> +	}
-> +
-> +	ifindex = lisp_l3mdev(lisp);
-> +	mutex_lock(&ln->lock);
-> +	list_for_each_entry(tmp, &ln->dev_list, next) {
-> +		if (lisp_l3mdev(tmp) != ifindex ||
-> +		    tmp->collect_md != lisp->collect_md)
-> +			continue;
-> +
-> +		if (lisp->collect_md) {
-> +			mutex_unlock(&ln->lock);
-> +			NL_SET_ERR_MSG(extack,
-> +				       "A LISP device already collects the metadata of these RLOCs");
-> +			return -EEXIST;
-> +		}
-> +		if (tmp->iid == lisp->iid) {
-> +			mutex_unlock(&ln->lock);
-> +			NL_SET_ERR_MSG(extack,
-> +				       "A LISP device already has this instance ID for these RLOCs");
-> +			return -EEXIST;
-> +		}
-> +	}
-> +	mutex_unlock(&ln->lock);
-> +
-> +	err = register_netdevice(dev);
-> +	if (err)
-> +		return err;
-> +
-> +	mutex_lock(&ln->lock);
-> +	list_add(&lisp->next, &ln->dev_list);
-> +	mutex_unlock(&ln->lock);
-
-This double lock scheme is quite not nice. Can the lookup be
-postponed after registration, to acquire the lock only
-once?
-
-Side note: I *think* that if you move the gennl related code
-in a separate file, you could leverage ynl to generared some
-/most of it.
+I forgot to mention: 1024 buckets will yield to a quite significant
+default size and could still be quite little for large deployments
+Have you considered using rhash tables?
 
 /P
