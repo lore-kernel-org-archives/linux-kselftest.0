@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796832570;
-	b=g6c8ejsba8yWNPbv7kp41I9Rvz1tSHGjXvcjpo04hpvoDYGOxaekYqrynHAR/RqedGJ9
-	 c+fp0FzxjWPt27XhZ2GeDa2v0W6safn4X9oU45xxANM7wqt+6DNvZbCuDdu0T8hv4Syzr
-	 XrpRYm0bgIQNSo1eE/xwN941qbevG/Zgn3SR4hol13PWE7keVjcKS+D5OXYL0Dnp+pWy9
-	 PRh/xPxuujxmddi2nCw0l2RIqkJumctxx98iYIcPLmk/TTRy+1jHZmxhfD8hfrgb8ObbW
-	 OIk43fGUa9BY7W8uAG77B9cHZSt0Jq763hreP75tV1ToiY/fSM4oduqRTg98LNTVrOA==
+	t=1796832571;
+	b=vB81TUAl1a2fZsdDCchkYi+dL77eiOp2YyMLBQHo1qsvaK+qdfSx0+KjhEj+eWB/yoSV
+	 dZXZ7kVzam9G85us5lvjaaVBmLYn+Grf+6k1QDfwFhii9qONe0evJTBHX7oCzdCIu0y8c
+	 m3m27UQeRVGKJ9EmsqlL1BHLGpVuJPJ0CeW7N/cI0swE5coqM8/O/SFGcx9HKca1Ek4KT
+	 0Q8o/QSIoWwWPqx6q7/9rduyywERG9jXveze7+y7Y4OR9zaKh9zl+a071lMVBR+BFwGdn
+	 Fa1bZrouU4KYtEn3eaE7b9vOrbqMNEhFgymREYRqKVYvJY8zKqhiINrgWYzqGNXtPsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832571;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=b/2FeiUjvO1UIkMfO/ocnmlYoE1R7uM5SpVL/ytTxHw=;
-	b=N+o2V3ire/Z6YIpTMDeRRCVqjgLFCe9VfF1s3OH1jL5N3iO/VjxoYF0hXrs3133zgRbY
-	 Z/G2Ht8WBCZY/tl/gsyV+WT9fg6cVfiuGab1achk9h17dwdUCpFi1ocQnqsvnmFeNT9Hw
-	 k2MDXCyxbKoHNCsT/+LRDyy+KDu4ySijtp8yIENeolv4bzPEHW+HqzI/+CS0E9q3uhzfQ
-	 m1Py0/TyI3p5eCtFg1P0QWGhL3UeOPRAwNpik+aCw+tG9qKOfAwJJ5NtHA4wM8A0RkS7Z
-	 ScPImDKjr6Fppw/zNT+jB8GWl7ptPShV0keUDlnWzP00izK1iOWs2NnYbfRrRiClayg==
+	bh=TOEu2ePIzkDGkn30GAaY+Vocm+rjiyYBAG4fhZu99R0=;
+	b=FKV3cW+wMG9m1c4isQRmQdPkgJdXoY50VMG57BsmDmUxpfHhCwaSAbyGFDdB6YHz6LgV
+	 60OSWW/RhptfflRsrMur+34TGBDwRxCA86OF9cYvl1zu2NKhgKqdq7OhCh0rvoKGXhvFk
+	 KWD0hEhrWS7Rq3Ce0MEXcRS/UCQ+q7/Hj8W/M3e9N4oNcsWib3Tx1/kTodRtrs0DHMfK/
+	 WwLwItWjs/LCsZ0LqQcgO2QywYF9Wg55enVXsnXtnB5WhlLnh3ecJ5sR8A5MGIYgz6nPx
+	 AEhnNxuMi6PLrOpgp4BFDFaaDCm83NkmYrKT8YYZB3K+TZPDfAf3pW9Zj506GNsSz8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=corp.free.fr;
 	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=HugpXywo;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=K+1weqbi;
 	arc=none smtp.remote-ip=212.27.60.169
 Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5901606A334;
-	Wed,  9 Dec 2026 16:09:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5901606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77961606A685;
+	Wed,  9 Dec 2026 16:09:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77961606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=HugpXywo
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=K+1weqbi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796832568; bh=bBLn9YamEl+ZnNTWvNJzcBffbzcvIfFmG5KWh0XTp7c=;
+	t=1796832568; bh=tzwFBGSTr1kQbWDpEToeOMjb0IopW9BJK2mTB9mcO/A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=HugpXywovUgUFMMT9liPZ/o4H9YcysMiGMZn6Bu2Ge2JRNGN78WqbYN/pCk64+Azz
-	 rACn2at6oDmzc2ZjIzEg+C6hpbvhLVlVQ/rQKi+u9GRu11gfAnV/e2YDkv6g9Wgi+c
-	 Kx4BoC9rFq8+N5ftVJtpaNk/wGPl+yn/QFYBmRfaFGKWtlQ/mvVbIG9+amZbYSLeR3
-	 Mr4rxByEtKWLeQdTIKLUZPhgN+FBUzik8mRCJkRlGZHb47OCxQtFKK38Z25jVp+pOg
-	 5lq2T1L1nJXDDxPDuudmmo1xqkIMVbkkM1EFTbAL7pFd8dfg36/t7tIE02JGWui5Js
-	 KkcnXBlRCsXDA==
+	b=K+1weqbiYT+LSpOBmdIjw79GYttOA3rcx40SOFFSDx/JFdZ/PdpSJ/N3Ev7hzpjvv
+	 a3hYzWlS2Sj/V2m05YmiieQYS+cTTPIzCxLi0I0O3PCT3BGpD52Jmg885x9cd14Rdm
+	 c97IRJwsdnTQRoMISRRswuqN3C3gcoLsD9yz8Zsjcx5gzeod/S+SgoSiSTUdwdPXlu
+	 NZzPqzsDzQME3DkZLaSJh1I3BcshH9F0/9rfEWliR1U7SxFgRcb9Bfkex1vqJUDJlC
+	 AzbJ39Lmzt9Q3Gc9u6uWGagAIwEDWkVLByE5Qo4ItX8XO3NmcXw7DFTmRQ34M3f8bG
+	 D7S+/9VyQtanQ==
 Received: from lnxos-dev.home (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 0406A44C0081;
+	by rcs.proxad.net (Postfix) with ESMTPSA id 7478B44C00D4;
 	Wed,  9 Dec 2026 17:09:28 +0100 (CET)
 From: Alexandre Cassen <acassen@corp.free.fr>
 To: Saeed Mahameed <saeedm@nvidia.com>,
@@ -70,10 +70,11 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	netdev@vger.kernel.org,
 	linux-rdma@vger.kernel.org,
 	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v4 2/6] net: flow_dissector: add a GTP-U TEID key
-Date: Wed,  9 Dec 2026 17:09:15 +0100
-Message-ID: <20261209160921.274900-3-acassen@corp.free.fr>
+	linux-kselftest@vger.kernel.org,
+	=?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?= <ast@fiberby.net>
+Subject: [PATCH net-next v4 3/6] net/sched: cls_flower: match the GTP-U TEID
+Date: Wed,  9 Dec 2026 17:09:16 +0100
+Message-ID: <20261209160921.274900-4-acassen@corp.free.fr>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261209160921.274900-1-acassen@corp.free.fr>
 References: <20261209160921.274900-1-acassen@corp.free.fr>
@@ -88,147 +89,140 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-GTP-U tunnels carry the user traffic of a mobile network. The TEID names
-the session, and the outer headers barely vary between two endpoints.
-Add a dissector key for the TEID. A classifier can then match it.
+RSS can't spread GTP-U traffic between a few endpoints. The outer headers
+barely vary. One flower rule per TEID does not scale either. Add a key for
+the GTP-U TEID with an optional mask. One rule then matches a block of
+TEIDs:
 
-The key reads the GTP-U header after UDP destination port 2152. 3GPP
-assigns this port to GTP-U. Like the L2TPv3 and IPsec keys, it is only
-read when a dissector uses it. Also add the match helper for drivers.
+  tc filter add dev <dev> ingress protocol ip flower \
+      ip_proto udp dst_port 2152 gtpu_teid <teid>/<mask> action ...
+
+enc_key_id is the key of a decapsulated tunnel. This key reads the GTP-U
+header of the packet as received, and software matches it too. It
+requires UDP destination port 2152, as spi requires ESP or AH. Any other
+packet reads a TEID of zero and would match a block holding zero.
 
 Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
 ---
- include/net/flow_dissector.h |  9 +++++++++
- include/net/flow_offload.h   |  6 ++++++
- net/core/flow_dissector.c    | 31 +++++++++++++++++++++++++++++++
- net/core/flow_offload.c      |  7 +++++++
- 4 files changed, 53 insertions(+)
+ Documentation/netlink/specs/tc.yaml |  8 +++++++
+ include/uapi/linux/pkt_cls.h        |  3 +++
+ net/sched/cls_flower.c              | 35 +++++++++++++++++++++++++++++
+ 3 files changed, 46 insertions(+)
 
-diff --git a/include/net/flow_dissector.h b/include/net/flow_dissector.h
-index ced79dc8e856..8e5ec30e204d 100644
---- a/include/net/flow_dissector.h
-+++ b/include/net/flow_dissector.h
-@@ -322,6 +322,14 @@ struct flow_dissector_key_ipsec {
- 	__be32 spi;
- };
+diff --git a/Documentation/netlink/specs/tc.yaml b/Documentation/netlink/specs/tc.yaml
+index b6ccc645b0e3..c902699cc691 100644
+--- a/Documentation/netlink/specs/tc.yaml
++++ b/Documentation/netlink/specs/tc.yaml
+@@ -2908,6 +2908,14 @@ attribute-sets:
+         byte-order: big-endian
+         enum: flower-key-ctrl-flags
+         enum-as-flags: true
++      -
++        name: key-gtpu-teid
++        type: u32
++        byte-order: big-endian
++      -
++        name: key-gtpu-teid-mask
++        type: u32
++        byte-order: big-endian
+   -
+     name: flower-key-enc-opts-attrs
+     name-prefix: tca-flower-key-enc-opts-
+diff --git a/include/uapi/linux/pkt_cls.h b/include/uapi/linux/pkt_cls.h
+index 28d94b11d1aa..3e2094ba87d2 100644
+--- a/include/uapi/linux/pkt_cls.h
++++ b/include/uapi/linux/pkt_cls.h
+@@ -560,6 +560,9 @@ enum {
+ 	TCA_FLOWER_KEY_ENC_FLAGS,	/* be32 */
+ 	TCA_FLOWER_KEY_ENC_FLAGS_MASK,	/* be32 */
  
-+/**
-+ * struct flow_dissector_key_gtpu - GTP-U header key
-+ * @teid: tunnel endpoint identifier of a GTP-U packet
-+ */
-+struct flow_dissector_key_gtpu {
-+	__be32 teid;
-+};
++	TCA_FLOWER_KEY_GTPU_TEID,	/* be32 */
++	TCA_FLOWER_KEY_GTPU_TEID_MASK,	/* be32 */
 +
- /**
-  * struct flow_dissector_key_cfm
-  * @mdl_ver: maintenance domain level (mdl) and cfm protocol version
-@@ -376,6 +384,7 @@ enum flow_dissector_key_id {
- 	FLOW_DISSECTOR_KEY_L2TPV3, /* struct flow_dissector_key_l2tpv3 */
- 	FLOW_DISSECTOR_KEY_CFM, /* struct flow_dissector_key_cfm */
- 	FLOW_DISSECTOR_KEY_IPSEC, /* struct flow_dissector_key_ipsec */
-+	FLOW_DISSECTOR_KEY_GTPU, /* struct flow_dissector_key_gtpu */
- 
- 	FLOW_DISSECTOR_KEY_MAX,
- };
-diff --git a/include/net/flow_offload.h b/include/net/flow_offload.h
-index 70a02ee14308..1d213232a3ff 100644
---- a/include/net/flow_offload.h
-+++ b/include/net/flow_offload.h
-@@ -92,6 +92,10 @@ struct flow_match_l2tpv3 {
- 	struct flow_dissector_key_l2tpv3 *key, *mask;
+ 	__TCA_FLOWER_MAX,
  };
  
-+struct flow_match_gtpu {
-+	struct flow_dissector_key_gtpu *key, *mask;
-+};
-+
- struct flow_rule;
+diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
+index 23eba4a00a94..e2cc4d624f74 100644
+--- a/net/sched/cls_flower.c
++++ b/net/sched/cls_flower.c
+@@ -80,6 +80,7 @@ struct fl_flow_key {
+ 	struct flow_dissector_key_pppoe pppoe;
+ 	struct flow_dissector_key_l2tpv3 l2tpv3;
+ 	struct flow_dissector_key_ipsec ipsec;
++	struct flow_dissector_key_gtpu gtpu;
+ 	struct flow_dissector_key_cfm cfm;
+ } __aligned(BITS_PER_LONG / 8); /* Ensure that we can do comparisons as longs. */
  
- void flow_rule_match_meta(const struct flow_rule *rule,
-@@ -146,6 +150,8 @@ void flow_rule_match_pppoe(const struct flow_rule *rule,
- 			   struct flow_match_pppoe *out);
- void flow_rule_match_l2tpv3(const struct flow_rule *rule,
- 			    struct flow_match_l2tpv3 *out);
-+void flow_rule_match_gtpu(const struct flow_rule *rule,
-+			  struct flow_match_gtpu *out);
+@@ -750,6 +751,8 @@ static const struct nla_policy fl_policy[TCA_FLOWER_MAX + 1] = {
+ 							  TCA_FLOWER_KEY_ENC_FLAGS_POLICY_MASK),
+ 	[TCA_FLOWER_KEY_ENC_FLAGS_MASK]	= NLA_POLICY_MASK(NLA_BE32,
+ 							  TCA_FLOWER_KEY_ENC_FLAGS_POLICY_MASK),
++	[TCA_FLOWER_KEY_GTPU_TEID]	= { .type = NLA_U32 },
++	[TCA_FLOWER_KEY_GTPU_TEID_MASK]	= { .type = NLA_U32 },
+ };
  
- enum flow_action_id {
- 	FLOW_ACTION_ACCEPT		= 0,
-diff --git a/net/core/flow_dissector.c b/net/core/flow_dissector.c
-index 1be6c739e3c7..f6233524865a 100644
---- a/net/core/flow_dissector.c
-+++ b/net/core/flow_dissector.c
-@@ -11,6 +11,7 @@
- #include <net/ip.h>
- #include <net/ipv6.h>
- #include <net/gre.h>
-+#include <net/gtp.h>
- #include <net/pptp.h>
- #include <net/tipc.h>
- #include <linux/igmp.h>
-@@ -273,6 +274,31 @@ static void __skb_flow_dissect_l2tpv3(const struct sk_buff *skb,
- 	key_l2tpv3->session_id = hdr->session_id;
+ static const struct nla_policy
+@@ -843,6 +846,25 @@ static int fl_set_key_spi(struct nlattr **tb, struct fl_flow_key *key,
+ 	return 0;
  }
  
-+static void __skb_flow_dissect_gtpu(const struct sk_buff *skb,
-+				    struct flow_dissector *flow_dissector,
-+				    void *target_container, const void *data,
-+				    int nhoff, int hlen)
++static int fl_set_key_gtpu(struct nlattr **tb, struct fl_flow_key *key,
++			   struct fl_flow_key *mask,
++			   struct netlink_ext_ack *extack)
 +{
-+	struct flow_dissector_key_gtpu *key_gtpu;
-+	struct {
-+		struct udphdr udp;
-+		struct gtp1_header gtp;
-+	} *hdr, _hdr;
++	/* Any other packet reads a TEID of zero */
++	if (key->basic.ip_proto != IPPROTO_UDP ||
++	    key->tp.dst != htons(GTP1U_PORT) ||
++	    mask->tp.dst != htons(U16_MAX)) {
++		NL_SET_ERR_MSG(extack,
++			       "GTP-U TEID requires UDP destination port 2152");
++		return -EINVAL;
++	}
 +
-+	if (!dissector_uses_key(flow_dissector, FLOW_DISSECTOR_KEY_GTPU))
-+		return;
-+
-+	hdr = __skb_header_pointer(skb, nhoff, sizeof(_hdr), data, hlen, &_hdr);
-+	if (!hdr || hdr->udp.dest != htons(GTP1U_PORT))
-+		return;
-+
-+	key_gtpu = skb_flow_dissector_target(flow_dissector,
-+					     FLOW_DISSECTOR_KEY_GTPU,
-+					     target_container);
-+
-+	key_gtpu->teid = hdr->gtp.tid;
++	fl_set_key_val(tb, &key->gtpu.teid, TCA_FLOWER_KEY_GTPU_TEID,
++		       &mask->gtpu.teid, TCA_FLOWER_KEY_GTPU_TEID_MASK,
++		       sizeof(key->gtpu.teid));
++	return 0;
 +}
 +
- void skb_flow_dissect_meta(const struct sk_buff *skb,
- 			   struct flow_dissector *flow_dissector,
- 			   void *target_container)
-@@ -1648,6 +1674,11 @@ bool __skb_flow_dissect(const struct net *net,
- 				       data, nhoff, hlen);
- 		break;
+ static int fl_set_key_port_range(struct nlattr **tb, struct fl_flow_key *key,
+ 				 struct fl_flow_key *mask,
+ 				 struct netlink_ext_ack *extack)
+@@ -2077,6 +2099,12 @@ static int fl_set_key(struct net *net, struct nlattr *tca_opts,
+ 			return ret;
+ 	}
  
-+	case IPPROTO_UDP:
-+		__skb_flow_dissect_gtpu(skb, flow_dissector, target_container,
-+					data, nhoff, hlen);
-+		break;
++	if (tb[TCA_FLOWER_KEY_GTPU_TEID]) {
++		ret = fl_set_key_gtpu(tb, key, mask, extack);
++		if (ret)
++			return ret;
++	}
 +
- 	case IPPROTO_ICMP:
- 	case IPPROTO_ICMPV6:
- 		__skb_flow_dissect_icmp(skb, flow_dissector, target_container,
-diff --git a/net/core/flow_offload.c b/net/core/flow_offload.c
-index 5071d7fe6ce2..0cd500da0117 100644
---- a/net/core/flow_offload.c
-+++ b/net/core/flow_offload.c
-@@ -256,6 +256,13 @@ void flow_rule_match_l2tpv3(const struct flow_rule *rule,
- }
- EXPORT_SYMBOL(flow_rule_match_l2tpv3);
+ 	if (tb[TCA_FLOWER_KEY_ENC_IPV4_SRC] ||
+ 	    tb[TCA_FLOWER_KEY_ENC_IPV4_DST]) {
+ 		key->enc_control.addr_type = FLOW_DISSECTOR_KEY_IPV4_ADDRS;
+@@ -2261,6 +2289,8 @@ static void fl_init_dissector(struct flow_dissector *dissector,
+ 			     FLOW_DISSECTOR_KEY_L2TPV3, l2tpv3);
+ 	FL_KEY_SET_IF_MASKED(mask, keys, cnt,
+ 			     FLOW_DISSECTOR_KEY_IPSEC, ipsec);
++	FL_KEY_SET_IF_MASKED(mask, keys, cnt,
++			     FLOW_DISSECTOR_KEY_GTPU, gtpu);
+ 	FL_KEY_SET_IF_MASKED(mask, keys, cnt,
+ 			     FLOW_DISSECTOR_KEY_CFM, cfm);
  
-+void flow_rule_match_gtpu(const struct flow_rule *rule,
-+			  struct flow_match_gtpu *out)
-+{
-+	FLOW_DISSECTOR_MATCH(rule, FLOW_DISSECTOR_KEY_GTPU, out);
-+}
-+EXPORT_SYMBOL(flow_rule_match_gtpu);
+@@ -3651,6 +3681,11 @@ static int fl_dump_key(struct sk_buff *skb, struct net *net,
+ 			    sizeof(key->ipsec.spi)))
+ 		goto nla_put_failure;
+ 
++	if (fl_dump_key_val(skb, &key->gtpu.teid, TCA_FLOWER_KEY_GTPU_TEID,
++			    &mask->gtpu.teid, TCA_FLOWER_KEY_GTPU_TEID_MASK,
++			    sizeof(key->gtpu.teid)))
++		goto nla_put_failure;
 +
- struct flow_block_cb *flow_block_cb_alloc(flow_setup_cb_t *cb,
- 					  void *cb_ident, void *cb_priv,
- 					  void (*release)(void *cb_priv))
+ 	if ((key->basic.ip_proto == IPPROTO_TCP ||
+ 	     key->basic.ip_proto == IPPROTO_UDP ||
+ 	     key->basic.ip_proto == IPPROTO_SCTP) &&
 -- 
 2.43.0
 
