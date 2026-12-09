@@ -1,80 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796834581;
-	b=yR4deYzI6WF/5Og9fzXrMN+knpvhE10kYu+CoiPO32hq3soVc1cU+/kDjtAOhZgB5Fbo
-	 GqkifX3ZJMqLF5dchyAxIdyqoqbXCrzHGu559OIX0z3r2iVHi+ECh36xJNyP6xyePWm9m
-	 zE9QOJwGkaQYK64rdnOpjxDFyxDzFYcnhh+1N8jY3+NrBd9nKaayhSGMA72ELh8jTNcJv
-	 UnlvOZh6exOwYQRYBYjHNfb2mSo87n5H8taZ2LKfIE+TLUbVb6OP4qcxgEK6YJirA3IQo
-	 zFZMBk/5HBTNFCF7ZW2HBVug/CJtnbAkt9xbpGyt5XDEX0enu1sigRbos/wj2dd0Heg==
+	t=1796834582;
+	b=sQRVtNQNX9P4i3cJsvce8TEJX0WSWRibO2RHA/NyrAOiwBohmOgrWVr0CrP87pOvU8/e
+	 E15UmRizenAVviVCHXP+ah4A8chcBPdaYplLpKzwZXApr95z9HZQ4/oPjVzC1vIcUirox
+	 NIcRkExaBqHoA9/nryGP4NNSOuCdjOjFw/Q4X4yCR14QLsoIVf2CKXZZm6DfpPTQ38MF8
+	 5yb3T9QtGxc1H08mFicjh/EYmweALIuHu2M4blS/NSHPvneP3KceKw7MbL9OzvcYpw6+U
+	 3Cn694UUJ+AulWwC46SFXiDL0i1uutjEbahgVdfzb/4MXSd0oiKAzGnrct29/6VIGCw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834581;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Z8trUbdsMNKG2WlK/yUVtkxcM2aHA2ShUHwuBaoUBDs=;
-	b=BNln6JoH997jXClLk4M6fblGKRMkMsyjbuwAYb6SVUM2RoKtxWq8yDpCo5r+LD/qlZAW
-	 K6UfijJNv4oZUP4KHmpM639rDRkKnac+dXgaQdmCyse6Ov0SnnkhFLW8b0NU80g3KIraD
-	 hr4txzY/dZiYAXJuDNdGNw3vULJ0wPxgWgsqoaka2CqcwsvmAv9ICPxGH18g2nqKyQAXs
-	 GC8KiWiOWce0djCHvYYD+oMInXd5PtOCKfECxh5t63o9IzOEu9GQ9jT2j/gQ6eSJcELrF
-	 U7IRkD9DPrwjZ7z2GcEsm5Rr/fJ4BdgRGikQrdWR/VKhk1iI8F8cSl1c1G7qnHKB8rA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834582;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BmmKYf0A9jX4DKpaw8BEQrw1zfbB9KhEMaLmjALYZAM=;
+	b=s6dRwgNLbTa/NN0rnSVSOG6WaH1kjo5L1AnLp8rOpaS6RU+Kh8smphhJWoef6so9tvy8
+	 mZLoPMT9S0zV6COs4/dAOuPE4aD3R8sFb7nV6/kEu3VbjYMvkhIOegu7iq6osCZjAtgzc
+	 EL5xnVxO6d6h2Rri5Qee8s5rv2N3Eupl1P34PHdYnnOUujNqdRHHW6evE3vBp7yJmIg3O
+	 YWQ1Rpoc95EgwkhSGA8urBzeT8MEwX2j7+y34rAY5Tc9HPq4jpPr6TyUi4ItkF/JLt6HP
+	 aTQWBJmsqCLlAd3xFOG3KVe5xpVp+BEsapSaZRuJR+1ob+GvR0WrEmdzvuQWNE40QXQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+tmknm8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0JDxkk+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CFE3606A330;
-	Wed,  9 Dec 2026 16:43:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69F57606A681;
+	Wed,  9 Dec 2026 16:43:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+tmknm8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0JDxkk+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796834581;
-	b=CpXl3OsHqbwX/g+PK9i8h3Nnp5hFcixEGUIppasSJ0S2bllSYBbgNxsiYno9M4reYh16
-	 hcTPgHquKUo05c/tqZzLRqQK1GTaYXQvNoIsCWCcV7639+R4sqpqtY0hG/LSv4et3fzXQ
-	 3gLSScnBHkcj4ehXe3gg0h4teHBkS0aTnzAHNnWpAdN16J5pihTi4CD5O43roi23vwtge
-	 s9hFeyU4z+eQDb78fXgusG5tRzupnpfeX2MACbIjyrdNGLqEauwyJDNlCr0Wb3cq+gFyA
-	 BxdnWYj6WjCNabAtCVuTLmYQM0zy33BIBS4IiYdyiujI+9T2GsVPfxA+fyQOAWf5fdg==
+	t=1796834582;
+	b=RK6I23kLTZB5LfDhTUy+Ps/YoWpvSA4RHTeAJ453jtYXbK+ibUobnx333sIBOJmSAVjs
+	 8IzspKQmdGscTfRiKf2gwNZgzKyB9uHqqlFg9OP6/r4JJvD9XBPiU6SIa2Tw2S+H58DQm
+	 f08/vFJNKWUWV7+jfc3/IpZf2O9zRvuv4Swp8AZxk4wVacUtvlYnVHeYs2sRw6n7F0b/W
+	 miHIiKpnPa+tlOA/xVASdACKw9EXLzTAug1sARcU9lhd3nLGE7QYVmKJRLc76fm/8ZgJ2
+	 xmFEe1eB+oOYdbz1CUSg0f1aA7hpBJE3vw2/Ilx+ID+RelVVP47hY8Oqx48Lm2Ji6cw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796834581;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Z8trUbdsMNKG2WlK/yUVtkxcM2aHA2ShUHwuBaoUBDs=;
-	b=mkjym/LRC0foiRp8nAMOzAYVp0u8H2kfJGMBGC5xAStKm3zSXabgFuOgdCI+BUIX02Tp
-	 GRoU1RMtbjXEp0LMK4e+04e/tQT4KmfoYXOZtBOjku73Fzw/4QvaZ8Kwqq6Xd+uqXurGw
-	 M9tuGwIOwFspEqIpbOxTujhbMlhLOJzLDhan2/S5QRE6YknE2wkw6cu+HoGH7EIoMw30P
-	 gswUAPJzVpKY8eNQxmTqPf/Vwn5fHrz6ZIDNWzOb9arMQ13irsXCQ7q7Ev2wxx7BdNs6K
-	 YXOs0EFQ/IvxvI76Cuouhd4DOtwSM8G9qK2+TRxyC5d8YKjvHzsecOcZhMDjPNdcYTg==
+	c=relaxed/relaxed; t=1796834582;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BmmKYf0A9jX4DKpaw8BEQrw1zfbB9KhEMaLmjALYZAM=;
+	b=jQiAS2cn0zOR2OLoVV+cWW80Z83uf+W6tT8a9nL1Mzt3w9SRH/34AWIqO8TgvSamX+g3
+	 j27qygaVvOCV30gxfPG99nNEcyf/iZz4qnbEQuyOLFHSB9Go3p+DA96MotHt9GsUFjS25
+	 gizUWV8+NmO3LOXaap7sberojEArmw81/l0JPSgXr/AQNbUmRa9wej2oVzf0dtVlTrxjU
+	 lophsRro7qp1qWb9dAoUfULibzU+wtCw5IbFfX3WSG8mWW5KaQbUQezwj2fDEpRZ6E1rA
+	 iLUabkG5U1cdfdr7kYbm/umIR+ly6wFAqOoAbTHP/+ii4MHV2kFtD2vrbg7IQBSrr+g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 227A71F0092B;
-	Wed,  9 Dec 2026 16:42:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D59F41F00A11;
+	Wed,  9 Dec 2026 16:43:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796834580;
-	bh=Z8trUbdsMNKG2WlK/yUVtkxcM2aHA2ShUHwuBaoUBDs=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=T+tmknm87mt+4iTLfWUhL54wQvo/UyoeqDyEfht4pZQ4JkAdAbb1oFIEly+TWaEx0
-	 WldHhF96v2vGENVGn2cg8DxwFvFGkK4UueRIuIT4hYzpAw1mteCknFChQ5HeZ6NzN5
-	 Xu30GZ/zVl/kQhTt7KqBNRW5nCOhP1+QboCNLnJN4p9uIp4qx2mruJcPF9X2JdWuTH
-	 MkMYmLV/hOB9Q21DNhXQB66da9OvzjYLjKjwI3i8VZiNN+wFOgGk4pv1V2OMKjXoiU
-	 EP+J7u6B0B347CCq6mXjKxi+W8qa+xY2VX7PSQGYtp3qZdrgbbwoMxbn/hXj4+dRFf
-	 MifImFi7KPZ0A==
+	s=k20260515; t=1796834582;
+	bh=BmmKYf0A9jX4DKpaw8BEQrw1zfbB9KhEMaLmjALYZAM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=N0JDxkk+sOAcqrT8Gkjoh/gfsfUxwcgYQOvB/xPixtTyNkZxutEDPmzCKnuzYtuJf
+	 eNTr8FbR4rglcHpuyQH9nIYJMT/w3YFTFnAETWxQF2WlPRJrvLK2Yll7eVYh3qEHF7
+	 vUa5BuSRKT8/IVQfb/PRbLtXwsaJ6sK79bZtih036nlIgLvLxNqpfrQzHiCHJgHPPp
+	 XLyrw9u1D4wuklI9hg0sDkBkjD59RtsGKY2LLRlhK6CnxbP/N2zTD8jKDQXx8cQlLf
+	 7PQ0GPGeEdO6/TAtwuIPXWZYSOJbJ6qe2P4wAzIxSECgx9dxIYK5UHxLAXTIw/zCdK
+	 MRmtqoJkcrESg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7854B51A53;
-	Wed,  9 Dec 2026 16:42:58 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6132151A69;
+	Wed,  9 Dec 2026 16:42:59 +0000 (UTC)
 From: Ackerley Tng via B4 Relay <devnull+ackerleytng.google.com@kernel.org>
-Subject: [PATCH v2 0/9] selftests: harness: Provide global metadata pointer
- to allow clean teardown from selftest libraries
-Date: Wed, 09 Dec 2026 08:38:40 -0800
-Message-Id: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
+Date: Wed, 09 Dec 2026 08:38:44 -0800
+Subject: [PATCH v2 4/9] selftests: harness: Add test_harness_exit() helper
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -85,11 +83,9 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIABCEGWsC/yXNQQrCMBBA0auUWTuQRAitVxEXMZ3YEU1kJrVK6
- d2Nunyb/1dQEiaFQ7eC0JOVS25wuw7iFPKFkMdmcMZ568yASrdUSStWCjKWJWOScseQ38tEQpj
- CEE3v997aHlrlIZT49TscT3/rfL5SrN8sbNsHWEYjFYMAAAA=
-X-Change-ID: 20261209-selftest-teardown-from-anywhere-fa9c08636118
+Message-Id: <20261209-selftest-teardown-from-anywhere-v2-4-fa01689bdf1a@google.com>
+References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
+In-Reply-To: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
 To: Shuah Khan <shuah@kernel.org>, Kees Cook <kees@kernel.org>, 
  Andy Lutomirski <luto@amacapital.net>, Will Drewry <wad@chromium.org>, 
  Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
@@ -112,105 +108,185 @@ Cc: linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
  =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
  Ackerley Tng <ackerleytng@google.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796834577; l=4440;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796834577; l=6313;
  i=ackerleytng@google.com; s=20260225; h=from:subject:message-id;
- bh=8UruHmAMyFRZ+s6yDWO+6tK3MVR1agcg46AWouCSy3U=;
- b=97L0qzEa6QgGeeAmAj9y1pMO4yBkCNn+ZjJ0nujVkjA9XuPuwK/YW5+te90sheirK/8fMMrqU
- QAsdtYYAZqPDjgS3sPr22NUSjnbgwH/0/ma5qn9vXuipUSEFy1xWcC6
+ bh=0s2ctJzj1Okdh9onVHewnoLtoCF3afpVifXbzyRZme4=;
+ b=3yl9zCoSqqVfXKFqVjK2qyYdRHD4gFgpM0rwg/iPAoRJud5z5A23hX4eMmUUMw45osZaukxdy
+ /iP/nOtF1Q/DnCFck/mLEjZwM2Zj0TNqiv4EXfy2pftRWfYESyuQdaB
 X-Developer-Key: i=ackerleytng@google.com; a=ed25519;
  pk=sAZDYXdm6Iz8FHitpHeFlCMXwabodTm7p8/3/8xUxuU=
 X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
  auth_id=649
 X-Original-From: Ackerley Tng <ackerleytng@google.com>
 Reply-To: ackerleytng@google.com
+Content-Transfer-Encoding: 7bit
 
-Hi,
+From: Ackerley Tng <ackerleytng@google.com>
 
-In an earlier RFC [1], I proposed having the kselftest harness expose a
-global pointer to the current test's _metadata so KVM selftests could run
-fixture teardown when an assertion fails inside shared library code.
+In-child fixture teardown currently runs only when a test returns
+normally or fails a harness assertion. Tests or shared helper libraries
+that terminate early via exit() skip fixture teardown.
 
-In that discussion, Kees welcomed tracking _metadata globally to avoid
-having to pass it down into deep helper functions [2].
+Introduce an exit helper in the base kselftest header backed by a weak
+function pointer. When a test runs under the selftest harness, the
+harness registers its exit callback so that calling the helper runs the
+active fixture teardown before exiting. When a test does not use the
+harness, the callback remains unset and the helper falls back directly
+to exit().
 
-Since the kselftest harness runs each test sequentially in its own forked
-process, there is at most one active _metadata per process. Tracking it in
-a weak process-global pointer allows ASSERT_*(), EXPECT_*(), TH_LOG(), and
-SKIP() to work from any helper function or thread without needing _metadata
-in scope.
-
-To allow clean fixture teardown on early exits from anywhere, this series
-also adds test_harness_exit() in kselftest.h, backed by a weak hook
-registered by kselftest_harness.h while a test is running. Tests that do
-not use the harness leave the hook unset and fall back directly to exit().
-Because forked children should not tear down the parent test's fixture, the
-harness also records the owning PID after fixture setup completes.
-
-In v2, I removed some earlier refactoring that was orthogonal. In v2,
-test_harness_exit() is provided so callers don't have to know about test
-metadata at all. The struct __test_metadata details stay within
-kselftest_harness.h.
-
-In the RFC, Sean was opposed to special-casing KVM selftests in the common
-harness [3]. This version does more cleanup to seal in the global-ness of
-test metadata. :)
-
-The cleanups in futex and binderfs selftests are kind of necessary to
-remove a warning on -Wall about a now-unused symbol, and act as an
-illustration of further cleanups that are possible.
-
-Existing test and helper signatures remain unchanged for backwards
-compatibility.
-
-If people like this, I could (get AI to) do more cleanup across other
-selftests.
-
-[1] https://lore.kernel.org/all/20260414-selftest-global-metadata-v1-0-fd223922bc57@google.com/
-[2] https://lore.kernel.org/all/202605121800.46695B565@keescook/
-[3] https://lore.kernel.org/all/ag3LYxmbqD3EWfrJ@google.com/
+Add harness selftest cases verifying that exiting via the helper runs
+fixture teardown in the test process and does not run it from a forked
+child.
 
 Signed-off-by: Ackerley Tng <ackerleytng@google.com>
 ---
-Ackerley Tng (9):
-      selftests: harness: Track current test metadata globally
-      selftests: binderfs: Drop test metadata plumbing
-      selftests: futex: Drop test metadata plumbing
-      selftests: harness: Add test_harness_exit() helper
-      selftests: kselftest: Run harness teardown on ksft_exit_*()
-      selftests: KVM: Run harness teardown on assertion failure
-      selftests: vfio: Run harness teardown on assertion failure
-      selftests: net: af_unix: Run fixture teardown on early XFAIL exit
-      selftests: nfsd: Run fixture teardown on fatal helper exit
+ tools/testing/selftests/kselftest.h                | 21 +++++++++++++++++
+ tools/testing/selftests/kselftest_harness.h        |  8 +++++++
+ .../selftests/kselftest_harness/harness-selftest.c | 18 +++++++++++++++
+ .../kselftest_harness/harness-selftest.expected    | 26 +++++++++++++++++-----
+ 4 files changed, 67 insertions(+), 6 deletions(-)
 
- .../selftests/filesystems/binderfs/binderfs_test.c | 27 ++++-----
- .../selftests/futex/functional/futex_numa_mpol.c   | 26 ++++-----
- .../selftests/futex/functional/futex_priv_hash.c   | 50 ++++++++--------
- .../selftests/futex/functional/futex_requeue.c     | 12 ++--
- .../selftests/futex/functional/futex_requeue_pi.c  | 18 ++----
- .../functional/futex_requeue_pi_mismatched_ops.c   |  4 +-
- .../functional/futex_requeue_pi_signal_restart.c   |  5 +-
- .../selftests/futex/functional/futex_wait.c        |  5 --
- .../functional/futex_wait_private_mapped_file.c    |  3 +-
- .../futex/functional/futex_wait_timeout.c          |  3 +-
- .../functional/futex_wait_uninitialized_heap.c     |  3 +-
- .../selftests/futex/functional/futex_waitv.c       |  5 +-
- .../selftests/futex/functional/robust_list.c       | 68 +++++-----------------
- .../testing/selftests/futex/include/futex_thread.h |  7 +--
- tools/testing/selftests/kselftest.h                | 37 ++++++++++--
- tools/testing/selftests/kselftest_harness.h        | 54 ++++++++++++-----
- .../selftests/kselftest_harness/harness-selftest.c | 24 +++++++-
- .../kselftest_harness/harness-selftest.expected    | 26 +++++++--
- tools/testing/selftests/kvm/lib/assert.c           |  4 +-
- .../testing/selftests/net/af_unix/unix_connreset.c |  2 +-
- .../testing/selftests/nfsd/nfsd_netlink_listener.c |  2 +-
- .../selftests/vfio/lib/include/libvfio/assert.h    |  2 +-
- 22 files changed, 201 insertions(+), 186 deletions(-)
----
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
-change-id: 20261209-selftest-teardown-from-anywhere-fa9c08636118
+diff --git a/tools/testing/selftests/kselftest.h b/tools/testing/selftests/kselftest.h
+index 09f799605001f..093f6c2648f4e 100644
+--- a/tools/testing/selftests/kselftest.h
++++ b/tools/testing/selftests/kselftest.h
+@@ -373,6 +373,27 @@ void ksft_test_result_code(int exit_code, const char *test_name,
+ 		break;						\
+ 	} } while (0)
+ 
++/*
++ * Set by kselftest_harness.h while a test is running so test_harness_exit()
++ * can invoke active fixture teardown before calling exit().
++ */
++void (*__test_harness_exit_fn)(int exit_code) __weak;
++
++/**
++ * test_harness_exit() - Exit a test, running harness teardown if harness active
++ * @exit_code: exit status to pass to exit()
++ *
++ * Use this function instead of plain exit() if your test or test library
++ * function may be used by a test that uses the kselftest harness to allow
++ * proper teardown of test fixtures.
++ */
++static inline __noreturn void test_harness_exit(int exit_code)
++{
++	if (__test_harness_exit_fn)
++		__test_harness_exit_fn(exit_code);
++	exit(exit_code);
++}
++
+ static inline __noreturn void ksft_exit_pass(void)
+ {
+ 	ksft_print_cnts();
+diff --git a/tools/testing/selftests/kselftest_harness.h b/tools/testing/selftests/kselftest_harness.h
+index b7351c0cd6bdb..6a94b13e8a816 100644
+--- a/tools/testing/selftests/kselftest_harness.h
++++ b/tools/testing/selftests/kselftest_harness.h
+@@ -948,6 +948,12 @@ static inline void __kselftest_teardown(void)
+ 		t->teardown_fn(false, t, t->self, t->variant);
+ }
+ 
++static void __noreturn __test_harness_exit(int exit_code)
++{
++	__kselftest_teardown();
++	exit(exit_code);
++}
++
+ static inline bool __test_passed(struct __test_metadata *metadata)
+ {
+ 	return metadata->exit_code != KSFT_FAIL &&
+@@ -1245,7 +1251,9 @@ static void __run_test(struct __fixture_metadata *f,
+ 		ksft_reset_state();
+ 
+ 		__kselftest_current_metadata = t;
++		__test_harness_exit_fn = __test_harness_exit;
+ 		t->fn(t, variant);
++		__test_harness_exit_fn = NULL;
+ 		__kselftest_current_metadata = NULL;
+ 
+ 		if (__test_passed(t) && (ksft_get_fail_cnt() || ksft_get_error_cnt())) {
+diff --git a/tools/testing/selftests/kselftest_harness/harness-selftest.c b/tools/testing/selftests/kselftest_harness/harness-selftest.c
+index 6b6f70cb1bc7f..c51484c8dd9b1 100644
+--- a/tools/testing/selftests/kselftest_harness/harness-selftest.c
++++ b/tools/testing/selftests/kselftest_harness/harness-selftest.c
+@@ -158,6 +158,24 @@ TEST(test_result_skip) {
+ 	ksft_test_result_skip("");
+ }
+ 
++TEST_F(fixture, exit_fail) {
++	TH_LOG("before");
++	test_harness_exit(KSFT_FAIL);
++}
++
++TEST_F(fixture, child_exit) {
++	pid_t child;
++
++	TH_LOG("before");
++	fflush(stdout);
++	child = fork();
++	if (child == 0)
++		test_harness_exit(0);
++	ASSERT_GT(child, 0);
++	ASSERT_EQ(child, waitpid(child, NULL, 0));
++	TH_LOG("after");
++}
++
+ int main(int argc, char **argv)
+ {
+ 	/*
+diff --git a/tools/testing/selftests/kselftest_harness/harness-selftest.expected b/tools/testing/selftests/kselftest_harness/harness-selftest.expected
+index c0a68ec124f8f..3aa330ec01e30 100644
+--- a/tools/testing/selftests/kselftest_harness/harness-selftest.expected
++++ b/tools/testing/selftests/kselftest_harness/harness-selftest.expected
+@@ -1,6 +1,6 @@
+ TAP version 13
+-1..19
+-# Starting 19 tests from 4 test cases.
++1..21
++# Starting 21 tests from 4 test cases.
+ #  RUN           global.standalone_pass ...
+ # harness-selftest.c:19:standalone_pass:before
+ # harness-selftest.c:23:standalone_pass:after
+@@ -80,19 +80,33 @@ not ok 16 fixture.fail
+ # timeout: Test terminated by timeout
+ #          FAIL  fixture.timeout
+ not ok 17 fixture.timeout
++#  RUN           fixture.exit_fail ...
++# harness-selftest.c:53:exit_fail:setup
++# harness-selftest.c:162:exit_fail:before
++# harness-selftest.c:58:exit_fail:teardown same-process=1
++# exit_fail: Test failed
++#          FAIL  fixture.exit_fail
++not ok 18 fixture.exit_fail
++#  RUN           fixture.child_exit ...
++# harness-selftest.c:53:child_exit:setup
++# harness-selftest.c:169:child_exit:before
++# harness-selftest.c:176:child_exit:after
++# harness-selftest.c:58:child_exit:teardown same-process=1
++#            OK  fixture.child_exit
++ok 19 fixture.child_exit
+ #  RUN           fixture_parent.pass ...
+ # harness-selftest.c:87:pass:setup
+ # harness-selftest.c:96:pass:before
+ # harness-selftest.c:98:pass:after
+ # harness-selftest.c:92:pass:teardown same-process=0
+ #            OK  fixture_parent.pass
+-ok 18 fixture_parent.pass
++ok 20 fixture_parent.pass
+ #  RUN           fixture_setup_failure.pass ...
+ # harness-selftest.c:106:pass:setup
+ # harness-selftest.c:108:pass:Expected 0 (0) == 1 (1)
+ # pass: Test terminated by assertion
+ #          FAIL  fixture_setup_failure.pass
+-not ok 19 fixture_setup_failure.pass
+-# FAILED: 12 / 19 tests passed.
++not ok 21 fixture_setup_failure.pass
++# FAILED: 13 / 21 tests passed.
+ # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
+-# Totals: pass:9 fail:7 xfail:1 xpass:1 skip:1 error:0
++# Totals: pass:10 fail:8 xfail:1 xpass:1 skip:1 error:0
 
-Best regards,
---  
-Ackerley Tng <ackerleytng@google.com>
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
 
