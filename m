@@ -1,100 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810967;
-	b=2kJDkxakhOuwzRN2dJ2TyvlBL9Apoogi10ztRa3APeec1cecnyv9qXV6aHtHww1NKKQq
-	 /5CM+0lEsC8ex4z6z/zcpm6q5NB53bvYZeBasnHGxRBFF+n25skwv4qz8HgJo9HiIJkdO
-	 cfikjIdMaZdTj+sKpag2g+C2e1S5OXmT1PNixyz/AmCM47cAYOnU/JKZQRjXTBTdttgNd
-	 bdNaRjV9T/goultBUSAK8Tnbu93rr3xIy3Avyhaz+AWPU6VIYsylEgPjQOCns/JlATtTj
-	 TrnMxSF8s1sUwMGmdzlRjb1ZHod2IvcjxIYO75fSRoLq7Yhg7UUxARr2EfTJYJhu1NA==
+	t=1796812138;
+	b=M0NCgid6WibqsEa2R/XdJ/FzfHEKEyksGBZvYQrSuTZ77VW/Hy/4vVm3otQsDYkNh+bW
+	 n01WJwRXRpM54Nw92SwwPfALcj7WMoQT9/sBOilrRoerifhOHeW2+TsguE5nHmhPNAsKc
+	 rFWY3yl6kgiNTgK0MCRadj8OAp4Z6WQBAR2Ufi7mzaehqrc2LG33TlxUuJb/cZTsjV8Ji
+	 fKRoMZuNzRjjqqqg40Q9LoHPTMOxTnNhYRPP4jRrI9uwSHFLt0an0cxQeFeWiM4CDRPF1
+	 HLFqLPEs3gPyGVxIk39x19BSJipHJnLHzvL9tEmAxjxRQ65vV48NFTPXg1DsjAqUJLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810967;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=rni092F1AZnhctCKmPLGk+ZVwURPXVdgXRoY73GKtwg=;
-	b=3qLrAEvrIm6qUBMI2ryZb8m9W3G0tKd2wfqCOzxb4P/hC5ElFNFDD3cg1hx09ko37YeB
-	 17IlMmZAoMiAuvXgsh8EiDO6B3GROtKQq0meCq63sGUyQ+vQjQaCzoxmgxSXQ7FU1h6fH
-	 wtf14IvPh0V1c58TIOVH4WBkmsOmNymhEqI+YUDnUFF8u+OT1XZCkFicQWHHtQB3nOvlc
-	 PGDX5THoodI/rmJGBo3nbbLyTR0m3CZ8geiRKhrgYHQTwCzMavDULXnwZtOvbrpml1dVe
-	 wlJdxSiLGK+67NHfn3biR/8nzucCiAD5nu72IUKnsS4DvD4fARr1CMVPKK7Fa1UwXJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812138;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=JRBkQmWBn60cJOZrEdVwMv2LreU1VemoC1xCSM+hUs8=;
+	b=k1EbxmvagrzUJ03IcUCos9eIlVBN5UzjndE4WmpYsOvw/s6Xmct5AIO6TLl/VgW5bL2k
+	 fFKCiViHKFdYvr58dT2qWgmWHpNm6tQMl9a7VcF5xGIRQHwmGAVQr8Eajl19eGnebdMia
+	 vNNchAZJBansSPHDRvapFdokOncknl0vLMITKjBXIreThXMPgpXlm1IzRgZLXV+6yXy7H
+	 A2czSq7h8keaTHVNowzdXeYO9IJ14nKapUfi4WWA47wKTvcOC5KXGcoEOzcXRgwTlR3xC
+	 aGRiaYy8Ac+039wH5qF1D1bkG+LEh0dUe2Vx8P4kGAj32e9B6ZxYqEJOi2Lpu9/FQtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=av+bcvwl;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=em7E7Lii;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD121606A33B
-	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 10:09:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD121606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451C8606A31D;
+	Wed,  9 Dec 2026 10:28:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=av+bcvwl
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so520288f8f.3
-        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 02:09:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796810965; x=1797415765; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rni092F1AZnhctCKmPLGk+ZVwURPXVdgXRoY73GKtwg=;
-        b=av+bcvwlQ2hyZwwWlkfq+CZvx2LMqh0/NcIc9CCpIxtyWktl5emQOWEsUiTMccyDcR
-         Bdadx6FjkfKUqBUbc2VuKrLkzMKA9xCL/gSvhQE168z823im6tnNX/yRWbnh75APEv3i
-         jq5CDbdgSLLdxL0myGQ31e5TgpBAx/c3aT+os6JIJ+Z2GyIYZVO80UgUYEXrG5q+W7mm
-         BEh77XC2QkW+49z7hz67AuVgVeUukF1QWQeI+YeLPoUOham7Q2ICSacocakxSdU71K5V
-         Nn/BOc4n2pIV6CdlzUQNd6f0ErigK1ay0MQUfDzhMy8xkGyzjWSc3xu87T3CHnUU+3V/
-         rBiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796810965; x=1797415765;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rni092F1AZnhctCKmPLGk+ZVwURPXVdgXRoY73GKtwg=;
-        b=U5CBdjkY3txCdCmFmfUhdnSyVOpEDquPY13m/PBPhpsGVlC1sqyPquQNh5pBa5bhOC
-         wAH1NcjGg2omQ2h38YadzLdyGYgrE4HdxQRzKEnMz5CV5mqHM/rSNgZeiE7oXju+v8c5
-         xGkSnJsbl6q7dDRXEU1k70q0Cnt7zGCGKjwKKopFuTu74SwPQvAmRhASD+RNKMWoWQXV
-         46+9tL840u6krRT/7CrLux2Hl1niJD2rL3EnuV5fBh+LzScb9fkfp8KqhrX3fENkqSFl
-         KyqCKXe8X6qsoPVkHzhK0LOvBINBa5zEoSosWRsf48Q49BGNyxvwpsk6wZiQqYz24NeB
-         1fKg==
-X-Forwarded-Encrypted: i=1; AL+hErG6bXfOkqJS6/ZU3Kat0AwbgJxuLNItm9dcJ/Y8VwixS8unu27e9mSn8Btc7G/kJGj27dP9ThiafHtJaasf70U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8uaGoUEyx3xngfge2aGa/9BSnGQq0vR1+xP6xSa5iCOiImWvNd
-	ekZnHa+qxi/NAkLt9zKK8JTvGb2k+7JZ3sXfo1FmO87HVUmm498P/D2YAd+fv4GqkXo=
-X-Gm-Gg: AZFdTZfaHOH/A4vQAvchA6cPm+wj2J1sHIukGtu+h7bHYVv7m6I6Fq65kWz4XTsajOr
-	RsPbP2AueY3+YFPYY4uwLZae25PZ/5Tc7zn1DTVw/Ke8MIgEwSPRjVPZrMeH/UkxhROetKbHlnU
-	6wIYKSliBAfyHfDw7G/JJ0xz8Fz9mvLUF9ivhkwSpUkwEyblwXxWZ85w+MMJOKZTA8nre52j+iu
-	bHkUDVf9EQoSqOlXzXaNAOpfjH/orTaeOpDgk6EqMaEBon7ZIya2tVoA2cfsd1IS9NBYteOzomS
-	QkHuRp+jFSIXxj0zqtoRtuUK2QKo5cp0pO6PvTAAg/UeyuBmVMSTZ66ZGMdXw0KHS/2b0bX/w+t
-	2php0YcJwxh9ro8s8eJKh1ZfiZHC9Q8Vh1vcYR3HsTLBc5NP+8d1q1ceQO09c0FZgp+XGCwdjAo
-	g1tHPPnJqjVXNhQLr/ehzlWjG/qimwKNjsaovdWxwA3uBou6RDMGxYg7DDsY7Ifty9/8HL4hl5n
-	7Jzw7aj4qHYKEXUqmObZZc8rIsvIk/PlzZPgk0LKUSJXXOlnkCiFz73TfZYi1jU4SjZCmdOB6gz
-	g//O/RXCZoXZSUJmhayH
-X-Received: by 2002:a05:600c:3b04:b0:4bc:7c4:2348 with SMTP id 5b1f17b1804b1-4bc0ed410f9mr42454135e9.15.1796810964906;
-        Wed, 09 Dec 2026 02:09:24 -0800 (PST)
-Received: from pathway ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6bedsm5684853f8f.1.2026.12.09.02.09.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 02:09:24 -0800 (PST)
-Date: Wed, 9 Dec 2026 11:09:22 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Joel Granados <joel.granados@kernel.org>
-Cc: Kees Cook <kees@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Jianlin Shi <shijianlin11@foxmail.com>, akpm@linux-foundation.org,
-	vbabka@kernel.org, hannes@cmpxchg.org, surenb@google.com,
-	mhocko@suse.com, jackmanb@google.com, ziy@nvidia.com,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	Xuanqiang Luo <xuanqiang.luo@linux.dev>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: Re: [PATCH v2 3/4] sysctl: Disallow partial updates for erroneous
- sysctl vectors
-Message-ID: <axko0hhhbIgjnLfa@pathway>
-References: <20260814-lklm-partial_ctlvec-v2-0-9df50d26e477@kernel.org>
- <20260814-lklm-partial_ctlvec-v2-3-9df50d26e477@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=em7E7Lii
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 887061F0092B;
+	Wed,  9 Dec 2026 10:28:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796812138;
+	bh=JRBkQmWBn60cJOZrEdVwMv2LreU1VemoC1xCSM+hUs8=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=em7E7LiiI1COYb2ZcD1e1qXZ3Hp+cHAt5q6Gwt9YnQNMLXU95BEJVPu441JA/DE8h
+	 a8GHQEv25g15P/EyGXThNbAF/uTJPWw19b37uiDhtCgjdvxbIQDzDBXLb2RoLiC3+S
+	 7hZgbBpmMEUhyK6hR3OQU6YTx/MhZsi6KLa0Hx97ZfxvUt3t/BA4N31p65ZX+Dg1OS
+	 rSpiSLExH0hPIPUPfWvu+SlhCZcqE0Q5yzpd6JcSSRXbHfVlfUw1Z2FitxsLlCcQ4A
+	 bZgwwqrhIFNnV8UWlrXfZ2aMyPsMn6q5YmLw1x0RsYcjTPgu64BIPPOzKgAZxv23aQ
+	 zutMerdrbtSDg==
+Content-Type: multipart/mixed; boundary="===============2406233966518071368=="
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,111 +49,107 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260814-lklm-partial_ctlvec-v2-3-9df50d26e477@kernel.org>
+Message-Id: <ca1add41a24cfc38e56d466c9cc31887a306727bfe80607325976ca07eb56a89@mail.kernel.org>
+In-Reply-To: <20261209094532.72177-1-jiayuan.chen@linux.dev>
+References: <20261209094532.72177-1-jiayuan.chen@linux.dev>
+Subject: Re: [PATCH bpf v2] bpf, sockmap: Disable the stream parser
+From: bot+bpf-ci@kernel.org
+To: jiayuan.chen@linux.dev,bpf@vger.kernel.org
+Cc: jiayuan.chen@linux.dev,davem@davemloft.net,edumazet@kernel.org,kuba@kernel.org,pabeni@redhat.com,willemb@google.com,horms@kernel.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,shuah@kernel.org,jakub@cloudflare.com,rhkrqnwk98@gmail.com,mhal@rbox.co,mattia.meleleo@coralogix.com,kuniyu@google.com,linux-kernel@vger.kernel.org,netdev@vger.kernel.org,linux-kselftest@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed,  9 Dec 2026 10:28:57 +0000 (UTC)
 
-On Fri 2026-08-14 12:41:14, Joel Granados wrote:
-> When updating the kernel sysctl vectors there is a chance that not all
-> vector elements are updated due to erroneous input. Use a staging
-> variable that holds a copy of the vector and commits to the actual
-> table->data only when all input is successfully updated.
-> 
-> The staging is only for vectors; cases where table->data points to a
-> variable should not be staged as they will not be updated on input
-> error. PROC_VEC_UINT is not included because UINT arrays are not
-> allowed.
-> 
-> Replace first with nr_conv, incremented where first was cleared. first
-> is exactly nr_conv == 0, and the counter doubles as the number of
-> elements to publish.
-> 
-> Example of behavior that is being prevented:
-> 
->   # echo "4 4 1 7" > /proc/sys/kernel/printk
->   # echo "1 x" > /proc/sys/kernel/printk
->   -bash: echo: write error: Invalid argument
->   # cat /proc/sys/kernel/printk
->   1 4 1 7 <- incorrect
-> 
-> It should be unchanged ("4 4 1 7") on error.
-> 
-> --- a/kernel/sysctl.c
-> +++ b/kernel/sysctl.c
-> @@ -663,22 +683,31 @@ static int apply_conv_on_vec(const union proc_vec_conv conv,
->  			     const size_t buf_nbyte, void *buf,
->  			     size_t *buf_left_final)
+--===============2406233966518071368==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+> bpf, sockmap: Disable the stream parser
+
+TL;DR: Nits only: after removing the stream parser tests, leftover dead
+selftest code remains (strp parameter, prog_stream_parser/parser_map,
+skb_use_parser, txmsg_omit_skb_parser). Could it be dropped too?
+
+> diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
+> --- a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
+
+[ ... ]
+
+> @@ -1432,8 +1430,6 @@ void test_sockmap_basic(void)
+>  		test_sockmap_zc();
+>  	if (test__start_subtest("sockmap recover"))
+>  		test_sockmap_copied_seq(false);
+> -	if (test__start_subtest("sockmap recover with strp"))
+> -		test_sockmap_copied_seq(true);
+
+This isn't a bug, but now that the "sockmap recover with strp" subtest is
+gone, test_sockmap_copied_seq() is only called with strp set to false.
+
+Could the strp parameter and the 'if (strp)' block that attaches
+prog_skb_verdict_ingress_strp as BPF_SK_SKB_STREAM_PARSER be dropped as
+well, or are they meant to stay until the bpf-next removal?
+
+>  	if (test__start_subtest("sockmap tcp multi channels"))
+>  		test_sockmap_multi_channels(SOCK_STREAM);
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c b/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c
+> --- a/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c
+> +++ b/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c
+
+[ ... ]
+
+> @@ -727,24 +727,18 @@ static void test_skb_redir_to_connected(struct test_sockmap_listen *skel,
+>  					int sotype)
 >  {
-> -	int vec_left, first = 1, err = 0;
-> -	size_t buf_left;
-> -	char *data, *p;
-> +	int vec_left, err = 0;
-> +	size_t buf_left, nr_conv = 0;
-> +	char *data, *data_stage = NULL, *p;
->  	bool is_unsigned = data_type == PROC_VEC_UINT || data_type == PROC_VEC_ULONG;
+>  	int verdict = bpf_program__fd(skel->progs.prog_stream_verdict);
+> -	int parser = bpf_program__fd(skel->progs.prog_stream_parser);
+>  	int verdict_map = bpf_map__fd(skel->maps.verdict_map);
+
+This isn't a bug, but this removes the last users of
+skel->progs.prog_stream_parser and skel->maps.parser_map in
+prog_tests/sockmap_listen.c.
+
+Are prog_stream_parser and parser_map in progs/test_sockmap_listen.c still
+needed, or could they be removed along with their last users?
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/bpf/test_sockmap.c b/tools/testing/selftests/bpf/test_sockmap.c
+> --- a/tools/testing/selftests/bpf/test_sockmap.c
+> +++ b/tools/testing/selftests/bpf/test_sockmap.c
+> @@ -950,16 +950,6 @@ static int run_options(struct sockmap_options *options, int cg_fd,  int test)
+>  		goto run;
 >  
-> -	data = table->data;
-> -	vec_left = table->maxlen / data_size;
->  	buf_left = buf_nbyte;
->  
-> +	data = table->data;
->  	if (SYSCTL_USER_TO_KERN(conv_dir)) {
->  		if (buf_left > PAGE_SIZE - 1)
->  			buf_left = PAGE_SIZE - 1;
->  		p = buf;
-> +
-> +		if (table->maxlen > data_size) {
-> +			data_stage = kmemdup(table->data, table->maxlen, GFP_KERNEL);
+>  	/* Attach programs to sockmap */
+> -	if (!txmsg_omit_skb_parser) {
+> -		links[0] = bpf_program__attach_sockmap(progs[0], map_fd[0]);
+> -		if (!links[0]) {
+> -			fprintf(stderr,
+> -				"ERROR: bpf_program__attach_sockmap (sockmap %i->%i): (%s)\n",
+> -				bpf_program__fd(progs[0]), map_fd[0], strerror(errno));
+> -			return -1;
+> -		}
+> -	}
+> -
 
-This prevents serializing the update by a spin_lock.
-Have you checked all callers, please?
+This isn't a bug, but txmsg_omit_skb_parser is now never read, and its
+--txmsg_omit_skb_parser option is still accepted and does nothing.
 
-Honestly, I think that it is a ticking bomb even when all current
-callers are safe.
+Similarly, test_txmsg_ingress_parser() and test_txmsg_ingress_parser2() were
+the only writers of skb_use_parser and opt->check_recved_len, so the
+'if (skb_use_parser)' block in run_options() and the check_recved_len
+branches in msg_loop() can no longer execute.
 
-
-Background:
-
-I am reviewing a patch which wanted to call this code under a mutex,
-see https://lore.kernel.org/r/20261127071548.333115-1-xuanqiang.luo@linux.dev
-
-I was curious why a sleeping lock (mutex) was used to serialize update
-of two integers, e.g.
-
-		mutex_lock(&console_loglevel_lock);
-		if (saved_console_loglevel == LOGLEVEL_DEFAULT)
-			saved_console_loglevel = console_loglevel;
-		console_loglevel = minimum_console_loglevel;
-		mutex_unlock(&console_loglevel_lock);
-
-Xuanqiang Luo explained that it used the lock also when updating
-console_loglevel via sysctl and that it might use "kmemdup()".
-
-It suprised me because I was not aware of allocations in the sysctl
-interface. IMHO, they are not a good idea.
-
-The sysctl interface is asynchronous by default. I believe that it
-creates several problems here and there. And adding a synchronization
-is an obvious solution. And limiting the synchronization to a sleeping
-lock does not look like a good idea.
-
-Alternative:
-
-An alternative solution might be to process the input in two stages.
-1st just try to process the input without updating the give buffer.
-2nd process the input once again and update the kernel buffer.
+Could skb_use_parser, txmsg_omit_skb_parser (and its option),
+check_recved_len and those blocks be dropped along with the parser cases,
+or are they intentionally kept until the bpf-next removal?
 
 
-That said:
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-1. /proc/sys/kernel/printk is used as a motivation for this patch.
-   It is a horrible interface. We are going to get rid of it, see
-   https://lore.kernel.org/r/7ab03b2dd9ea37d81c47502b64bbd59c4b6a9eba.1796617059.git.chris@chrisdown.name
-
-2. We will likely remove "saved_console_loglevel" and won't need
-   a synchronization for the /proc/sys/kernel/printk interface
-   in the end, see
-   https://lore.kernel.org/r/axhNCyVB6UzOxJe9@pathway.suse.cz
-
-Best Regards,
-Petr
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48277357836
+--===============2406233966518071368==--
