@@ -1,107 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796781585;
-	b=En9iDAqUwYkLnT09WMXWQcgAU8Tc60khtANFWCKbRIypeMxI1BrHzspj3L7kMuVAScH6
-	 TnfadM94nNTOTYDDpK8qv0jVuoLUPf+2iOhDRbxIwXT4AGYB/NOR9zklXTp058bpIL0/2
-	 dy9oEppAAINL0O158aanHTUrnZXyx33JmyngiBnXBUuapUf5nERQOcRj32a2FlA994X45
-	 1YkWGIsaKXCSwm8n77YrcAXiUq1MSBjoVMkyicHgk0tTKw1PCIQxmw4ass/NgFFfrqM9+
-	 0UvMTk3OllgL1yXL0lHgl9to3UiY/BcKMz7FF7vuPwsqbTYRNIim6Xr04el5Ex3VMxg==
+	t=1796782654;
+	b=Mie/VG22WtEzLkPoST4cJ9ruBxvkenxzEZ6IBe1VxSaovmgRZI9F7nE1BU34A7RNmf7U
+	 sIbN3uCVPWQ1jUZhrCYEmp/jHLSkbsK6fVK9xE4hy3B3f4enegegQvAuaGBIDMZNG4oi6
+	 0hHtzwOAaGQVp2l3gffMt2Crtrvtm1uLKxFLyjyH34FGsePBSy1j8rvfZ2qOp3n1AtY/y
+	 MTDHuqLlXRJuiEQBzi+rXCN1a9p/CFXKHfIkDG4kAXZoPdPdBxOVQTg2Xyt9w2ttdte/L
+	 H0x1eS3JOqTW/Klyyb18Hc82eIccfYNoxvA72ExRB5vlLWMqcuK+D8YbuRAVPPui8pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796781585;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=oykhmLmbIPGADS3Zn50GP243306699vfJDQlk8xShW4=;
-	b=EwYPd9nC3/Ht0kabc+buX0jskmx/K2CoNf/NwMp24xtoN7Q7egqUi5aSlMmtt824WWYx
-	 1K7phjRygKHEJ69PW9MvkKtl+8QY+cdrN4KTUXBzsFP9kdJ4oz4C5E0xSC/GIh6RJex2c
-	 gwL5GN1tJVkw+Zvo0/JTelyc+pehwE+Fl3bAkB3WM1/pKRYSxMVNsw68lkPSt8DrWVOtX
-	 v7ruEY0Yz6oay8e8dz6PQj/lOi3riqFfq9nZf9bTGEnSHrpI9UEBunrue6fYZ4WIWFhmy
-	 yk40irYSW7BODW0VTPdga0S0IkEfb5i3X9djGUQa7l8q69SbzsuB1Q/BPAml7SimvNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782654;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
+	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=J0yd9GMvxKAFAf2+0QWZ3eHdvNp2globyEGyafuj6LI=;
+	b=P6hxUSAnMSANgyn/Pq4GSXLw3OpCpY1MSOIuDF1eUNxgfNkzOH5UWXDv0jQ/JDz3xfef
+	 J1BEBKtynEm3ekJvs2HpCXiQEDzp5tJ9/ERi6Ptz1RXcwhiZaM1sdOxNmdxyhgequu3Zn
+	 vFQQtbicj3XR9wuuax5hFeFhLlrhvAN2uQayrJ885T4dwUdTuXPs8qWgQxGGA9qdhpIsL
+	 INKfRlijyiBBRr0w8NuYopVS+tvn83UpVIJgQNZTCUwqdxq/FjO2x5JW2Jx4/wyST76RN
+	 QCDRWGyRsoqzk+DZi0GrDUK/RnWkJ3v4uODz+0lh4DshqQ48V07I57JirTvq4AadLUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gTVAsdz4;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=k2lOtc2b;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEECC606A6A5
-	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 01:59:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEECC606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	dmarc=pass header.from=uniroma2.it;
+	spf=pass smtp.mailfrom=uniroma2.it;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=TtNYHmcY;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b="k/D4oeTS";
+	arc=none smtp.remote-ip=160.80.4.32
+Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6326606A31D;
+	Wed,  9 Dec 2026 02:17:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6326606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gTVAsdz4;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=k2lOtc2b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796781583;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=TtNYHmcY;
+	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=k/D4oeTS
+Received: from smtpauth-2019-1.uniroma2.it (smtpauth.uniroma2.it [160.80.5.46])
+	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6B92GxOA009596;
+	Wed, 9 Dec 2026 03:17:04 +0100
+Received: from lubuntu-18.04 (unknown [160.80.103.126])
+	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 6BF2B1202CA;
+	Wed,  9 Dec 2026 03:16:54 +0100 (CET)
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
+	s=ed201904; t=1796782614; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=oykhmLmbIPGADS3Zn50GP243306699vfJDQlk8xShW4=;
-	b=gTVAsdz4BwOw3sZeucPbviaFdw/tZk3lymKKMnM7XX0BSbht0EGqmC1hdpAKJ/eZ05a2fS
-	tgCuc3uZuGRyMv0MTNGH9bDD4LCJoNC7UhWLXAOTEpU0n3Xy8+ZuqPhcmqgMfwdJCjwAt7
-	J8mLgIoEe+lzL6o4PggAIhgICpdA+m4=
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
- [74.125.82.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-663-EaCdQtX1N0-z8-q_8nLGiA-1; Wed, 9 Dec 2026 01:59:42 +0000
-X-MC-Unique: EaCdQtX1N0-z8-q_8nLGiA-1
-X-Mimecast-MFC-AGG-ID: EaCdQtX1N0-z8-q_8nLGiA_1796781581
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38751f8cc15so1155258eec.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 17:59:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796781581; x=1797386381; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=oykhmLmbIPGADS3Zn50GP243306699vfJDQlk8xShW4=;
-        b=k2lOtc2bpRiXivBEIbgXSj8xQpOAFikIHKkWaLO2eVUcf3RSxJIa69S4XMdo095qo/
-         sM2E8SX5+fN4tdRTMJ4gtSnJCJqNpVDE1eC3FNrYgf3OT7b8WLMg8F0ttM0PmPl5HpI6
-         W/HtK91mnqM5FA+5dsxT03BoVK/IOFTREBTdJdTOyFxE2KOwylpg8wSw+LulHWNWb6uw
-         /6XrFQjOD8Kd/I0zKme792Y+N3HLTdJjaZfs8wK3UthMg0ls5O7kXXnGVRIu3G9Ixjpd
-         yanyU/Keo0oxhajRQP6V/9vZSj+lYWDL7SgD5pqHLSiHeL3m0o/B7WbiSJ2/vs2UOduo
-         GP6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796781581; x=1797386381;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oykhmLmbIPGADS3Zn50GP243306699vfJDQlk8xShW4=;
-        b=Nusri+YKuQEfduIe3rh7RXqGmRujwpav1nuTuHA/baB08s9LncLLD/B+QoUf52X/rZ
-         /gg/k+JdQ0Q/4zBK63rMogGQi+m+zIBoIEWHQC36NPqq3nKj0rXkunG055ivF++g0PWl
-         8XDj+wMDd8JkHlCHes8ygt2j1cL0akKk5P4l8XsKVkZZtb9liyhIZimQO8jDGQdNXNfF
-         M7N99nqprit9UW3gl84tCiqRGbgvR+p+jrzFKumERLWfKpqMWfr1PZUg4PxCzGx1xYzO
-         YwFv8cHsgHt84KO0bh5CLszMIV4xFmq7rsGszwVveSEhhlsO06fU8hBg7iFhKDkSCQrE
-         BO1w==
-X-Forwarded-Encrypted: i=1; AL+hErEur1AwTc+FKiYRPWziOJf1K6k+q3hjXo9x/x885FzSJJs0VVsOkTP+/SG3DYTP8JJlINvtnx2G9nHrJeU4SOA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvZ8jTehRbyACHvoYechtUiVLG1gZ3vCg56QDa/pHC7VxUblyH
-	EztPG64CpzTheKkYQZV69xMvRuzE9rIbuwqJ3QxRDr/pcKv1m8Jmh9NXdNJXypMvfu3f5v/Hx1x
-	RQeob8zi6RFXewd+4UhcVyjqPDvwV4D5ezCW06PFUiZ7PX1CS5hC5C6uMDcb6pT4gXW4jlA==
-X-Gm-Gg: AZFdTZfFpN1HX3J0qTVK02pVrxHbd+PfF6T9iJGY90xSldL7cNWo4bSKMJXvwwqCz+y
-	oXIJ4csuO8P1z4hdoGAfId5Qxo4tDoCiM/1CWQQWGG+FSy8FbdGCZ13acwNYV8ruAdSO5lL1yak
-	ucyJ4LsxhPYNmBQRdDD2oVYyR7us+TbxP2LZVEfY95erGsWt5MBOx0p1geVk+L/j/sWQaTlXYQL
-	0mK7t+I5Y8z2N5RG6papL4wS0AFOVLZOF1faC4bEO4BlKlx8Y1X06ca/haZgJzsHX1aiEw1M7sb
-	zuW0ddgUU5nPvqXFrLUoJqCxwssH1LfFMtsgcH6slj6slAra0DOhHVN6Z0sHbp7fTIjNPDvrdTi
-	70p1cWF0X+sGT0CE/DRfntI2neK9VM82ZnYP/bwW5fjHx2qJ0ot4gqsv60uKbFqSKrINSxl116w
-	4ZltqeJA==
-X-Received: by 2002:a05:693c:2204:20b0:387:4a26:f4d1 with SMTP id 5a478bee46e88-389bc5929aamr1257068eec.41.1796781580961;
-        Tue, 08 Dec 2026 17:59:40 -0800 (PST)
-X-Received: by 2002:a05:693c:2204:20b0:387:4a26:f4d1 with SMTP id 5a478bee46e88-389bc5929aamr1257030eec.41.1796781580275;
-        Tue, 08 Dec 2026 17:59:40 -0800 (PST)
-Received: from smtpclient.apple ([2600:1010:b06f:aa92:a556:6ff2:2517:6f38])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befa229dsm2482235eec.17.2026.12.08.17.59.38
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 08 Dec 2026 17:59:39 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+	bh=J0yd9GMvxKAFAf2+0QWZ3eHdvNp2globyEGyafuj6LI=;
+	b=TtNYHmcYPK74l/8xEPSXbRce6lNTo3DnBZswttssgJAoZVbGUzhdfW8oMgkumXMPnCboC7
+	umq+KssWbNFFuIBA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
+	t=1796782614; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=J0yd9GMvxKAFAf2+0QWZ3eHdvNp2globyEGyafuj6LI=;
+	b=k/D4oeTSged17tsBVDE8GXyyGRgnH7JbDOMxXIewHQ3KNEH+phjkt89OOPDPoR9baQJqs9
+	h0SYwPr/01hWW377ts/awYHxTIq/8Q/oWR3waoXnK4JaMvWAL8BBvDZPgj1R1ByJbEXVJ4
+	kPFnx49Z2NMFp8dVQHT96KYQUT2sV1/Bb0DBNL+S/vZ0QwuA+UnTI4DqIMK4I+1nB40y/O
+	x42fjeSAlAxdsBwhiJQHZD5DmyKa+wYvsVU1s6+rtCWBSsy+54VDn2kZU9jwIUsrIGGNj5
+	KKQI9Zo3wBt0dcP0M9Cf3dPd3bjWYKAokc2wkdwxSS4AsTMJx00cjDNzVv4lTg==
+Date: Wed, 9 Dec 2026 03:16:54 +0100
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        Shuah Khan
+ <shuah@kernel.org>, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        Hangbin Liu <liuhangbin@kylinos.cn>,
+        Stefano Salsano <stefano.salsano@uniroma2.it>,
+        Andrea Mayer
+ <andrea@common-net.org>,
+        Andrea Mayer <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH net-next v7 6/6] selftests: seg6: add PSP flavor testing
+ for SRv6 End.X
+Message-Id: <20261209031654.8eeacd3feecab0870f9401f7@uniroma2.it>
+In-Reply-To: <20261207-srv6_flavors_endx-v7-6-915f36aaaa35@kylinos.cn>
+References: <20261207-srv6_flavors_endx-v7-0-915f36aaaa35@kylinos.cn>
+ <20261207-srv6_flavors_endx-v7-6-915f36aaaa35@kylinos.cn>
+X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -110,164 +91,47 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.100.1.1.12\))
-Subject: Re: [RFC PATCH bpf-next 2/5] x86/fpu: Implement user SIMD register
- access
-From: Derek Parker <deparker@redhat.com>
-In-Reply-To: <976d3d02-f650-48e3-ac15-79f15cb8bb8c@intel.com>
-Date: Tue, 8 Dec 2026 17:59:26 -0800
-Cc: bpf@vger.kernel.org,
- ast@kernel.org,
- daniel@iogearbox.net,
- andrii@kernel.org,
- eddyz87@gmail.com,
- memxor@gmail.com,
- tglx@kernel.org,
- mingo@redhat.com,
- bp@alien8.de,
- dave.hansen@linux.intel.com,
- x86@kernel.org,
- mhiramat@kernel.org,
- oleg@redhat.com,
- peterz@infradead.org,
- rostedt@goodmis.org,
- linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <0C0F079D-5C75-4817-930C-FFB061A35426@redhat.com>
-References: <20261208213000.2441599-1-deparker@redhat.com>
- <20261208213000.2441599-3-deparker@redhat.com>
- <976d3d02-f650-48e3-ac15-79f15cb8bb8c@intel.com>
-To: Dave Hansen <dave.hansen@intel.com>
-X-Mailer: Apple Mail (2.3901.100.1.1.12)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
+X-Virus-Status: Clean
 
+On Mon, 07 Dec 2026 09:25:16 +0800
+Hangbin Liu <hangbin.liu@linux.dev> wrote:
 
-> On Dec 8, 2026, at 3:24=E2=80=AFPM, Dave Hansen =
-<dave.hansen@intel.com> wrote:
->=20
-> On 12/8/26 13:29, Derek Parker wrote:
->> On x86-64, register numbers 0-15 select XMM0-XMM15. Copy the low 8 or
->> 16 bytes even if the task uses AVX or AVX-512. The upper YMM/ZMM bits
->> are not returned. Return -EINVAL for register numbers outside 0-15 or
->> any other length, including 32 and 64 bytes.
->>=20
->> Read from the task's fpstate. Save live registers first, without =
-setting
->> TIF_NEED_FPU_LOAD. Sampling should not force a restore on return to
->> user space. Return zeroes for an SSE component in XSAVE init state.
->>=20
->> Check for an active fpregs_lock() section before taking the lock. On
->> KVM guest exit the fpstate pointer can already refer to the task =
-while
->> the hardware still holds guest registers. Checking ownership under =
-the
->> lock alone would miss that case. Once locked, reject kernel FPU use
->> and guest fpstate before copying the register.
-> XSAVE and the FPU code is ... not nice. We're going to need
-> substantially more motivation than that to justify something poking =
-this
-> deeply into its core.
->=20
->> +static bool fpregs_lock_active(void)
->> +{
->> +	if (IS_ENABLED(CONFIG_PREEMPT_RT))
->> +		return preempt_count() & PREEMPT_MASK;
->> +	return softirq_count();
->> +}
->=20
-> This just seems like pure voodoo. I don't even know what to say. This
-> might actually _work_ implementation wise, but it seems like the most
-> fragile of fragile hacks.
->=20
->> +/*
->> + * Read 8 or 16 bytes of one of the current task's user XMM =
-registers.
->> + *
->> + * Save live user registers to fpstate as fpu_sync_fpstate() does, =
-without
->> + * changing TIF_NEED_FPU_LOAD or forcing a restore on return to user =
-space.
->> + *
->> + * A kprobe can run in the middle of an FPU state change. For =
-example, on
->> + * guest exit fpu_swap_kvm_fpstate() switches the fpstate pointer =
-back to
->> + * the task before restoring its registers. Reject nested =
-fpregs_lock()
->> + * sections before taking a snapshot. Under the lock, =
-kernel_fpu_allowed
->> + * and is_guest tell us whether the kernel or a guest owns the =
-registers.
->> + */
->> +int arch_read_user_simd_reg(u32 regno, void *dst, u32 len)
->> +{
->> +	struct fpstate *fps;
->> +	struct fpu *fpu;
->> +	void *xmm;
->> +	int ret =3D len;
->> +
->> +	if (regno >=3D 16 || (len !=3D 8 && len !=3D 16))
->> +		return -EINVAL;
->> +
->> +	if (current->flags & (PF_KTHREAD | PF_USER_WORKER))
->> +		return -EAGAIN;
->> +
->> +	if (fpregs_lock_active())
->> +		return -EAGAIN;
->> +
->> +	fpu =3D x86_task_fpu(current);
->> +
->> +	fpregs_lock();
->> +
->> +	fps =3D fpu->fpstate;
->> +	if (!this_cpu_read(kernel_fpu_allowed) || fps->is_guest) {
->> +		ret =3D -EAGAIN;
->> +		goto out_unlock;
->> +	}
->> +
->> +	if (!test_thread_flag(TIF_NEED_FPU_LOAD))
->> +		save_fpregs_to_fpstate(fpu);
->> +
->> +	if (use_xsave()) {
->> +		/* An absent init-state SSE component represents all =
-zeroes. */
->> +		xmm =3D get_xsave_addr(&fps->regs.xsave, XFEATURE_SSE);
->> +		if (!xmm) {
->> +			memset(dst, 0, len);
->> +			goto out_unlock;
->> +		}
->> +	} else {
->> +		xmm =3D &fps->regs.fxsave.xmm_space[0];
->> +	}
->> +
->> +	memcpy(dst, xmm + regno * 16, len);
->> +
->> +out_unlock:
->> +	fpregs_unlock();
->> +	return ret;
->> +}
->> +#endif /* CONFIG_HAVE_USER_SIMD_REG_ACCESS */
->=20
-> Could you talk a little bit about the decisions you made to implement
-> this with so many low-level pieces of the FPU infrastructure? Are =
-there
-> no other similar users? Was there no code to refactor that can has a
-> similar role but can be reused for this task?
->=20
-> Can we make this feature XSAVE-only?
->=20
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
+>
+> Add an End.X flavor scenario to srv6_end_flavors_test.sh that applies
+> the same PSP policies as the End scenario, alone and combined with
+> NEXT-C-SID, with every node bound through its adjacency (e.g. 4>2 for
+> rt-4 towards rt-2, 2>h towards the host).
+>
+> Extend policy elements to <nodeid:op:act>, with <op> specifying the
+> flavors and <act> selecting the action. Encode the adjacency in End.X
+> SIDs, for example fcff:3::400a and fcbb:0:34a9:: for rt-3 toward rt-4.
+>
+> Add consumed-SRH coverage for End.X. Insert the extra SRH at ingress
+> because End.X forwards through its configured adjacency.
+>
+> Install unreachable routes in table 90 on rt-3 and rt-4 for the hs-1
+> to hs-2 policies (i.a) and (i.c). These routes make the next SID
+> lookup fail if End.X falls back to End, while forwarding via nh6
+> still succeeds. The route on rt-4 in (i.c) covers the NEXT-C-SID
+> shift.
+>
+> Probe kernel support for End.X PSP and skip the End.X tests if the
+> probe fails. Document the packet paths to each test section so the
+> route taken by the traffic is clear.
+>
+> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> [snip]
 
-Hi Dave,
+Many thanks for fixing the $2 comment of setup_rt_unreachable(), and
+for taking in all the review comments across the versions of this
+series.
 
-Apologies, this series shouldn't have seen the light of day as-is. I
-have a significantly cleaner (and saner) implementation that uses
-regset_get() instead of all of these FPU changes, which turn out to be
-unnecessary. Since this series is already out, I'll send the corrected
-one as v2.
+Ciao,
+Andrea
 
-Sorry for the mistake, and huge thanks for the quick review, which let
-me catch and correct this.
-
-Derek
-
+Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
