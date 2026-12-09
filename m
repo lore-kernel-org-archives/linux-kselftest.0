@@ -1,84 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796783408;
-	b=hYDgoudAJFPMzgeORMsc4QOxnkRZEb3OFKb8s68L4VqlQvELFwUpBGRiVoOnjg/iPo0U
-	 CT2ARKCD3IvjDTLOUqqPDpEmryzcyEKnARrNqn9uiOr2pM9KotOFuVhRmaDJalWhzIb3h
-	 Qdllkwf1l2mMgSppz3rnNM2fzRMT78hMe6xwo35YJijuM8ycHRW4GUL8ujDD53Lzz8zpT
-	 vwST6o3ucetfUr6ksTWj9vgO5IBgBs8AtUDKdt1W4Zo0FWnY+Qu/ZUCFwSx3ApKH2r6VJ
-	 aNME0xVsfEAaxdVde3uFooibJSPSUEoeF5UgG368YrXZ1Y9tjwf7Pu2/HZuOxmtgaYA==
+	t=1796784581;
+	b=DUhWXi5/4CTIDt0eFvzzSJl6N9Tt/1EF4kQdel2s8dwKTQ734TfxYe6MG7t7K6mnJZ94
+	 Bjua3zatE26mFsiydy6OASjfGqEZ4fyxrbmls3RkPoegS6zhRDhKzyHgsfxR52XEJcvz8
+	 aVci0EYmF3tW1cdXJnr4oozN5n+9tM/9lsDx8/ly64NdfPPvvKmL+EmigDiygns0W+WBr
+	 1+5XeCKSg6XiPwvNOSE2x4eVAJfUhEccA8mupp4urAgcKK1kEqjtImE1rHYnDOaW/q2Jw
+	 pNAi8c1XKwHZ2z9OItIrWX3l0lsssvxTUf7u2Bi7SSdqedhs5dDH32Q1E2AFoz2fBsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796783408;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/RpHGwZK3wEUwUEFW+KPR1qF7Oyuik1gp0zFhbChyTo=;
-	b=uWriqKdd1+Lb2h6Yfg3R9Z6JekEPAOFDF+ueTNxWbeNAiu54atdHB9kzVT0YZGAvuR0W
-	 2v0J/omXIE0OcrSnlemkFlCsx0b+aQvBtaZNFtIh/r3xW5HlfbUKeM+5tfzkkhyU/2kyM
-	 TLzVCwF8AIp5p3m9CE/67fJIUeL2K/H7jNGMYCf4V7TBuz8Vfx9l/jvaLA15q967ORMvj
-	 MwtAGoZYxlnzqAGiLn9Un4di2WOxqGVXCNq+dmAiMVN8EFqAZbPD922uPoir5MDAMV9Xm
-	 xVUYFj0S5ttd4QoQ0FU3sRRLkdItlxqUZ1bBUdd3g9t4kavmwaWX6h/mx47Qx4BCg+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784581;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bjolXAFPicVLyLEAdoEJmzAJg0oS46eCnduV6CNLeZ0=;
+	b=ehooxiqZ0Ih6hCN/+DsDn6+CsnDHFi8FwAa+JubdZNKkO+cOAD3tFCetBV6uxt2EMR+7
+	 Ku3WZwpDmNXKpnd2rZTeMidMCT+rMJu8Z0itZu1OAZBpnf5EP5iLOI98J1bUMdJHH4dnv
+	 RroNFNclAUI4J/Un9eFcuxNPKa3QIRGWXIt1F9R1cNq3cFFMbK1Fbh+pdDU/uvEW4nE+3
+	 RG4aGePkHbT/WEn5LyIISUJ2JdBEF3OKP6H9SOsb8n5mOqT3E1RUspF7w7wNCINNTiQsc
+	 XKwVDFTX4HfmOEuAENaEStncN/G0cZ/MxfbF/TYay0GjWnCWTgXcQpD2achh8vFNQ1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7Hg1eyZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74DA7606A31D
-	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 02:30:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74DA7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 6ac7cdc8f37811f19a56ed5b684f684d-20261209
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NO_NAME, HR_CTE_8B, HR_CTT_MISS
-	HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_DIGIT_LEN, HR_FROM_NAME
-	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
-	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NO_NAME
-	IP_UNTRUSTED, SRC_UNTRUSTED, IP_UNFAMILIAR, SRC_UNFAMILIAR, SA_TRUSTED
-	SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS
-	DMARC_NOPASS, CIE_BAD, CIE_GOOD, CIE_GOOD_SPF, GTI_FG_BS
-	GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:7b5388f7-50b5-4d10-9e05-0cb8e8d60e3a,IP:10,
-	URL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:35
-X-CID-INFO: VERSION:1.3.19,REQID:7b5388f7-50b5-4d10-9e05-0cb8e8d60e3a,IP:10,UR
-	L:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:35
-X-CID-META: VersionHash:7db8b62,CLOUDID:4a737c29c1c28707b4c7af44bcad08ea,BulkI
-	D:261209102958VAF7XTR4,BulkQuantity:0,SF:17|19|66|78|102|127|153|850|865|8
-	98,TC:nil,Content:0|15|50|99,EDM:5,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil,QS
-	:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,A
-	RC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_FSD,TF_CID_SPAM_SNR,TF_CID_SPAM_FAS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 6ac7cdc8f37811f19a56ed5b684f684d-20261209
-X-User: wangyan01@kylinos.cn
-Received: from localhost.localdomain [(223.104.134.159)] by mailgw.kylinos.cn
-	(envelope-from <wangyan01@kylinos.cn>)
-	(Generic MTA)
-	with ESMTP id 313240403; Wed, 09 Dec 2026 10:29:53 +0800
-From: Wang Yan <wangyan01@kylinos.cn>
-To: shuah@kernel.org
-Cc: broonie@kernel.org,
-	akpm@linux-foundation.org,
-	david@kernel.org,
-	wangyan01@kylinos.cn,
-	thehajime@gmail.com,
-	rbm@suse.com,
-	hangbin.liu@linux.dev,
-	davem@davemloft.net,
-	dsahern@kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH] selftests: kselftest/runner.sh: return early when netns creation fails
-Date: Wed,  9 Dec 2026 10:29:49 +0800
-Message-Id: <20261209022949.45494-1-wangyan01@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F8C606A31D;
+	Wed,  9 Dec 2026 02:49:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7Hg1eyZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E8F51F0092B;
+	Wed,  9 Dec 2026 02:49:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796784580;
+	bh=bjolXAFPicVLyLEAdoEJmzAJg0oS46eCnduV6CNLeZ0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=T7Hg1eyZcFtuk5SiMl4VokjquLtBBxsxVCQdXcmaVEKVmRkZ0tXsOj4T/eS8osh6e
+	 PyA000jNm45Q3Bx2DVrfZkMQilHSVuxS4Q+f3BCPcDQ19gk/4sWYVCyc5Hmeii5uah
+	 t8bFuE1s1a10InmGPhB0Wu6qBIpED+BBQZrxglz0OmjLlkb21Z2qBHwOzSjKs9JFBZ
+	 W7wz4wewZ7sDo32Kukhh5UodalYysESuQk5kmjjoT/+JviOOA1GAa07XmgPla/X5v7
+	 Ei1t9ps7dbdGhknU2hX91OimyYZoYtsCfta7WzIr/nxbZlbCee4XwPT54sjQfjQmr2
+	 LZ1uiR/6lrX+Q==
+Date: Tue, 8 Dec 2026 18:49:37 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+	samitolvanen@google.com, atomlin@atomlin.com,
+	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
+	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
+	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
+	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 09/20] digest_cache: Allow registration of digest list
+ parsers
+Message-ID: <20261209024937.GA2380@sol>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-1-roberto.sassu@huaweicloud.com>
+ <20261207145329.405000-7-roberto.sassu@huaweicloud.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -88,33 +76,26 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207145329.405000-7-roberto.sassu@huaweicloud.com>
 
-run_in_netns() calls ktap_test_fail() when 'ip netns add' fails, but
-does not return, so execution continues into in_netns() and the
-trailing 'return $rc' reports success. run_many() then counts the
-failed test as PASS, leaving a 'not ok' line in the output but a
-pass=1 fail=0 summary. Add 'return $KSFT_FAIL' right after the
-ktap_test_fail() call so the failure propagates.
+On Mon, Dec 07, 2026 at 03:53:11PM +0100, Roberto Sassu wrote:
+> +/**
+> + * load_parser - Load kernel module containing a parser
+> + * @name: Name of the parser to load
+> + * @name_len: Length of @name
+> + *
+> + * This function opens a kernel module file in
+> + * /lib/modules/<kernel release>/kernel/fs/digest_cache/parsers (tries both
+> + * with the compress suffix and without), and executes ksys_finit_module() to
+> + * load the kernel module. After kernel module initialization, the parser
+> + * should be found in the linked list of parsers.
+> + *
+> + * Return: Zero if kernel module is loaded, a negative value otherwise.
+> + */
+> +static int load_parser(const char *name, size_t name_len)
 
-Fixes: 9d0b4ad82d61 ("kselftest/runner.sh: add netns support")
-Signed-off-by: Wang Yan <wangyan01@kylinos.cn>
----
- tools/testing/selftests/kselftest/runner.sh | 1 +
- 1 file changed, 1 insertion(+)
+Why does the kernel have any business loading a module this way?
 
-diff --git a/tools/testing/selftests/kselftest/runner.sh b/tools/testing/selftests/kselftest/runner.sh
-index 45fb8ec38493..fe2e768ff7ba 100644
---- a/tools/testing/selftests/kselftest/runner.sh
-+++ b/tools/testing/selftests/kselftest/runner.sh
-@@ -183,6 +183,7 @@ run_in_netns()
- 	if [ $? -ne 0 ]; then
- 		ktap_print_msg "Warning: Create namespace failed for $BASENAME_TEST"
- 		ktap_test_fail "selftests: $DIR: $BASENAME_TEST # Create NS failed"
-+		return $KSFT_FAIL
- 	fi
- 	ip -n $netns link set lo up
- 
--- 
-2.25.1
-
+- Eric
