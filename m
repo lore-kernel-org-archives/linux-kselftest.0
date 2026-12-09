@@ -1,62 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796813117;
-	b=kdrpaORUVQ+KAp/K9I62hoVQMftGD85Imp+f2yHTAFReiAwoqG3SKsp8Mq+WrZg6EdZZ
-	 5vy0GRkm8vJbgHjUJPBrWDMuZ59kIatuWVPW+xiAhPmPf2Gk9ZvmRQ7UlABC1cHIDoMjv
-	 Ksoc1Kn1b43JpmiZk7s49DLon39/EAmAVonCwfSnlgt/Vm14fiOLZqXKLQA6u47OkukVA
-	 dsnA0rB33tOeizBDpbDkM3I6obFZrqgPrlHqlfo6XnFKu9Bzh4v4vv/N4trQ7cjOY+Nmb
-	 QenbOhWlhmqpObpUM/ALKjuvVRJj+UzUmlep+mBo8qMqdE78tw7pX5K8gCpIZRljjvQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796813117;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=4wgiHdcYiNg5C0zWp7hkdzdHghB0aPHQS37JngtRbiU=;
-	b=4mO6SXg2mEcS4uBPYKfvZ9c4CEdeOu2HhUqOOLXa1/Ay2xCNyTtvUL0O3IYy4g1d19kw
-	 15mUC8Lsi62JSr6mI0WUPobsVfDvduoznmyb4OJ6AAXKax+x1TVu5E7k9LuojDZKP0SDr
-	 0qnpkk1lgTUXTmvdpEKuK+lmkUMDzau49mEIKd2seJL+2hTo4ek4fTAFeb8JbKWwgMsJv
-	 jSlBGvmaowYGJycKBE1MpmtDjxZXfYditT2T7gMSbpfFQXs4UW1w3GMB5Tn5z9xInnkkV
-	 TiKw2rzNK2kWHQ2B5ozaQJaek8teYMdjwHM08ogtEeB8Q9yMjaNIkp6uHdNtZrID1AQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.beauty;
-	spf=pass smtp.mailfrom=linux.beauty;
-	dkim=pass header.d=linux.beauty header.i=@linux.beauty header.a=rsa-sha256 header.s=zmail header.b=aKaYOnNO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796813923;
+	b=bm1lqRptURO+WRpKTN7EbMJVECj3vea1XwbJMdiGjvMwXR1OslVlnvLEDW4yKzNvk+6I
+	 3g5ETsX8avbYrlN1BoRMBFYG9Nb7cX8ByM+K25LqpeRgElXe0bakNtHYEDEjAG3eCI0Xf
+	 Oi75a7Lkpc6F953Lqat5CUdRQyCoyEsemCrkT1L4GHfcqbCMZzUq0KEt1EeAb5kwnOBu9
+	 iduBHEbYkszrOk9uX3rgpc+DjyDW0gBNUK/dlUNSTP+kjiI0lVb2h3UFTeTJHbbJ5g8Li
+	 AsxK9g7/z4CpKcPQ/aFhYBGCd8p++7+fYcOAtylsBtUGtQdruEKoKTU0/zaNk5gn5oQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796813923;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Wxu1S5CmW3pUG5xgIrE8i1Yr1OmrYZ/oAxWlMdu1mI0=;
+	b=JQsJMxkB9+6lcib8vUZt4uLZAVkiriTlBI2MtalLNCAt97frIYAfabZrII6KfrNSn5oN
+	 PfceDON/PMl/uEPHjYJPptJvBeZVeJnLpLU+/RARkKu8xLhms6hignmVAMRLx/XgE8Eh4
+	 UwsfSP+dc59HaCCwfGENYJeALJSynapI4D2ROEmDYxZCb+a4wEi58YcXabXNbLg6Ponv/
+	 yPqe2g2TJuhuACm09Rxd1MLHgC5+zP+QR8I9r6VltdztHD3H4c3+ecoQw8G3oXhUWyhuS
+	 SFmW3BfPUC9MldK2iCwTraTlSrHyt2IviQ4TXCDherTOG21nbU9PsurUuwMUBvMqSiA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DK369jLV;
+	arc=none smtp.remote-ip=209.85.161.53
+Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4348C606A336;
-	Wed,  9 Dec 2026 10:45:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4348C606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.beauty
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.beauty
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C958606A32F
+	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 10:58:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C958606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.beauty header.i=@linux.beauty header.a=rsa-sha256 header.s=zmail header.b=aKaYOnNO
-ARC-Seal: i=1; a=rsa-sha256; t=1796813113; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=B5bViVESJYVzXnHAcAj/IPEWPpCtAEnJDQSlO3CbaDNhOMHR8PsyoYxM5ChM/66vdvOSV457SWqzmC6TAMCMLca50l/8smmajh5rHhLcZzoz1NQ5B2BJzX05bAOEt0MzxqrXR9GrR2NIHjk6pE41FOmIcYc9uPOQ1vVmAZ+kOso=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796813113; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=4wgiHdcYiNg5C0zWp7hkdzdHghB0aPHQS37JngtRbiU=; 
-	b=EwJ8+ECvm/Bfxky00DFGlPfMhq/MyFM1FNty95zwAcNbY3UXbWcbUB/Ft5d1HgIIUD3tiMXeEZQxvgpTER04kMIE82b99zxFGJSOepB0mZSmSjOFXtuTpLebjqSg/rehR9dzmZbw371b/XD4jfofj7CRWKTSAdMLCOtB7/5FaPM=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=linux.beauty;
-	spf=pass  smtp.mailfrom=me@linux.beauty;
-	dmarc=pass header.from=<me@linux.beauty>
-DKIM-Signature: a=rsa-sha256; b=aKaYOnNOcbnFZ88kmwlhrJ2JB/Z5xX7Ip0Borg4f2ko6i+F8PuBZ2Ao/2zE5PfrJtdSS3zfgR/sgoYUt8XEoPBi+HYaYwt/ltFlIWmPzsuZr6CCZv7UMDDsQxfzNN1IX7FCiEkApEasWpj+GiPaFcq0alFN/Z42xv6bZIX3YlEQ=; c=relaxed/relaxed; s=zmail; d=linux.beauty; v=1; bh=4wgiHdcYiNg5C0zWp7hkdzdHghB0aPHQS37JngtRbiU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796813110558345.6927900247639;
-	Wed, 9 Dec 2026 02:45:10 -0800 (PST)
-From: Li Chen <me@linux.beauty>
-To: Christian Brauner <brauner@kernel.org>,
-	Shuah Khan <shuah@kernel.org>
-Cc: Emanuele Rocca <emanuele.rocca@arm.com>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] selftests/pidfd: match pidfd_info padding to the UAPI
-Date: Wed,  9 Dec 2026 18:44:51 +0800
-Message-ID: <20261209104456.3286155-1-me@linux.beauty>
-X-Mailer: git-send-email 2.52.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DK369jLV
+Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-71b945cc4a6so481050eaf.2
+        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 02:58:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796813922; x=1797418722; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Wxu1S5CmW3pUG5xgIrE8i1Yr1OmrYZ/oAxWlMdu1mI0=;
+        b=DK369jLVJNDYOscbi/nqFDohBaZklF6CJqfYFl44WUPlem4SeySzJM1e+SUX63r6Ic
+         opLZWu0JAiC9OVpyJ8HgwIWiTO5EIMgxFbPxJMScAkVpeEj6Dg9iAbsEfowIZI0OnuUy
+         iCY2TU8D6oDUB2P0cAija92i9Dd0jiC9WGQEkhmre1TjaRls2Z6r241Y0WPOdeI65awL
+         rVCXuLjWBN4/GCr6m3UhgAFp3SH1CkKFahlLZiruI7WivauOLkvGsCEFerMkS2KcSc+d
+         LzuDjEKPtc97oaxu0NWAtip6phY9ddVdNOs1WQzKpsPpwhzpoJYzScUfqAhse7/ifxmw
+         29Zg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796813922; x=1797418722;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Wxu1S5CmW3pUG5xgIrE8i1Yr1OmrYZ/oAxWlMdu1mI0=;
+        b=bFoF6Z5QVmxcSN1rTyYDFVTV6QP0m6l8WCBYyJsR+7bDWVA6TOPeZs/ebKBIyQHX7o
+         b2hbz/rx/uBiffagr8f7UhC/PyFuZt5BdMgvgwo7U7goZwudnxurh134KKH33O39SNEI
+         N8FvC9a5Bf1DCC6X48r/rjdjFyn3zDBy4bE7w4jJtT1MYa1QrHnIL/O0aPliwYH+xo+C
+         AvB+cNlCb2kOBj7O+sh1yfG2T12a0sCIbZogYVkBGb0xzHmIMOAu2kN1NOeoGF8agHt8
+         WXtSIymxganFCxaEPpQbrL2XPEGWdHeD6uDJbl/aH77/0GHdfcdQCGqckZX0GEWUPnqp
+         kZYQ==
+X-Forwarded-Encrypted: i=1; AL+hErElZJzHfolFo0Rg8YAPoSPI7NxsVoNDg7bl8zrXPyL0oNyzUmb1o8+pe91p1WUebW/Fbz5GA5ECkym7pgumzsY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+aeeycbsO5u9/BeEvC6COK5FxPyP2tEl5N7XyYI6d9wU9hIKti
+	VkRvLCbYbpUTM1osb4Xn17LpwzSyntdkoFjm+jbMvB99vEIRdFPprJyj
+X-Gm-Gg: AZFdTZc67MHSF8sMCxH8jfYrc5mMVSD2gGNkSVMY+FndsaxEWn5WtByewqkLODZFUoN
+	kS8LxpZgl2M9dnIYdKVAQAEnOOQEmZxoNZaxPKZiEBAwh19gRvggFoiFUts4iz+2bU8IxRe8U/u
+	keyPyeH5tz9rmq0y8IIC8FLjviPn6a+MXeLtMEt3ME13dvpHjq2aePPOB9EnIKn4wMfR0yfr9yu
+	EZ8oiYGM9BWNcscRN+OnXY3t2TjEfK+nntDrQSapVqSt01YJhShe9tP3pqrvYXc+qE1R7Y4+AXS
+	PdW8BQK++ALBGqwArsV9zm11TotvrZbQ4YyR2Gi7TtdI3OuEQW0rSvTOJvURThERZKczh++4y2U
+	FYcA/tkSeS+gQqEQ1PjmP8K52m5O3/LTJLYBPkGplNW/OAHqqJ/Sb8qq7qS9gEmQpMSHGPb7CSK
+	Ws8wJnUoX0O5opbwu+NmcemnozF2IJelSRllBfOyiO5BS37+jdMC2W3h9Reu90QlIVdBX5EEh2b
+	x8yHssbhdcAhqRVyHKNzhAt9adhNWCE1ttqt9BccVZfnQQVSXFvNhLZo9sPH9G63elfJW8lBTrB
+	pjttf9+EkE/jmVncRltKGflr9UM1Z0fmMD75iXLKLAK15l+9HWoI7o0jUC0=
+X-Received: by 2002:a05:6820:83d1:10b0:71a:f35e:584c with SMTP id 006d021491bc7-71c29b8b99bmr1104017eaf.43.1796813922008;
+        Wed, 09 Dec 2026 02:58:42 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:45::])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ab4649fsm2062797eaf.2.2026.12.09.02.58.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 02:58:41 -0800 (PST)
+Date: Wed, 9 Dec 2026 02:58:40 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, Tejun Heo <tj@kernel.org>, 
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, Muchun Song <muchun.song@linux.dev>, 
+	Harry Yoo <harry@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Vlastimil Babka <vbabka@kernel.org>, kernel-team@meta.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/4] selftests/cgroup: wait for removed cgroups in
+ test_kmem_memcg_deletion
+Message-ID: <20261209105519.3155944-6-joshua.hahnjy@gmail.com>
+References: <cover.1796765403.git.chris@chrisdown.name>
+ <1472e6e838629cf2cb1241095d895e772c01fe54.1796765403.git.chris@chrisdown.name>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,38 +104,39 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1472e6e838629cf2cb1241095d895e772c01fe54.1796765403.git.chris@chrisdown.name>
 
-On i386, the selftest copy of struct pidfd_info places supported_mask
-at offset 76 and is 84 bytes long. PIDFD_GET_INFO encodes that size in
-the ioctl command. The kernel needs 88 bytes to return supported_mask,
-so it clears PIDFD_INFO_SUPPORTED_MASK and both supported_mask tests
-fail.
+On Tue, Dec 08, 2026 at 08:10:04PM -0500, Chris Down wrote:
+> test_kmem_memcg_deletion removes 100 child cgroups and then expects
+> memory.current of their parent to be within 64 pages per CPU of what
+> memory.stat adds up to. That allows for the charge that each CPU caches
+> for one cgroup. But rmdir() doesn't wait for a cgroup to go offline,
+> which is when the charge cached for it is given back, and the last
+> children go offline after the test has looked. In a guest with 2 CPUs I
+> saw this leave more than 128 pages in multiple runs:
+> 
+>     not ok 2 test_kmem_memcg_deletion
+ 
+It's always difficult to think of a good amount of time to wait in
+userspace to monitor for kernel changes.
 
-Add coredump_pad after coredump_code as in the UAPI definition. This
-puts supported_mask at offset 80 even when __u64 has 4-byte alignment.
+> With the rest of this series kmem pages no longer use up the charge that
+> the charge stock holds for a cgroup, so even more of it is still there
+> when the cgroup is removed. Then it failed quite regularly.
+> 
+> To fix this let's look again for up to 3 seconds before failing.
 
-Fixes: 7aaa4915cb69 ("selftests: check pidfd_info->coredump_code correctness")
-Signed-off-by: Li Chen <me@linux.beauty>
----
-Codex helped draft the commit message and run the two supported_mask
-tests with -m32 and -m64 on x86-64. Both tests passed in each build.
+But 3 seconds sound good enough for me : -)
+You probably already did test for this, but I was wondering if you still
+saw any failures at all with this fix, but also with the remainder of
+the series (I guess they are kind of competing forces?)
 
- tools/testing/selftests/pidfd/pidfd.h | 1 +
- 1 file changed, 1 insertion(+)
+And also no Fixes: maybe makes sense since the problem doesn't seem too
+frequent until the remainder of the patches in this series. 
 
-diff --git a/tools/testing/selftests/pidfd/pidfd.h b/tools/testing/selftests/pidfd/pidfd.h
-index cf146d3273348..0352439b71f07 100644
---- a/tools/testing/selftests/pidfd/pidfd.h
-+++ b/tools/testing/selftests/pidfd/pidfd.h
-@@ -215,6 +215,7 @@ struct pidfd_info {
- 		__u32 coredump_mask;
- 		__u32 coredump_signal;
- 		__u32 coredump_code;
-+		__u32 coredump_pad;
- 	};
- 	__u64 supported_mask;
- };
+LGTM! Thanks for fixing up the selftests too. Have a great day, Chris!
+Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
 
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+> Signed-off-by: Chris Down <chris@chrisdown.name>
