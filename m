@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835410;
-	b=FByxcs1MVQk8cfUX0ThupvJG/nDHTj60Qwa3IngmoSE7kITEzDRO/CC/g03+1/1Ci2vT
-	 0Qy9cdgBNEztSb+J4KOgDjZ1nGsMbEhF8xiEqB0lanuiURmSL92w1QH1AYOGJ8Kon0q5D
-	 LZR3+8oNkqCFeUn/clb6q3iih2sYzMHmhvmauMNQZ0sbpmu/5NWseh6mZbrf1Wg0j3wTO
-	 VvOge/dxcqqcfObyq/r33jKIatVPp/tPwd7owmAd3YaNvSJIMS07bJ3XIfpF+n4Z3nReB
-	 rAiW27RtTEQBPXWKFc1O2lqp66SFiMBOzkQ7Q/cdBHsnyng1BbkeSuNh8Yi8iQWw3Sg==
+	t=1796835411;
+	b=L1QnQeYGNM5gM2R5OmkAMCCDXoGCsRnyrs0dBsaks5e16cqO4IbQonrWP1sacpYUomoj
+	 d4ngpLVy7Kc/bIL9DuPv7fq1PjWKyKa3rN2GmOcAJI5sSmy2jvtLBUh4H8IyvePCyk0qJ
+	 ZbFzKYLwsfdK1i1Cbt1xUwQ/AYXtD9RqeE7F07+HlrpL7yYcwXwsEHAeXqdIpWM9yNeE/
+	 0QvwOGGsmICahgJftqH9a2EgQwrWHZWZA/RRrMaX9AEtI36YTkpOSeZdr4k+fdObIwFBd
+	 0RZ/WRaNIBnnVavukMgMeQfx8ulvmUdYXZv4c68P/0xl1kN8AamHyblKr96Psg7/XKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835411;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Q49yGJyFyG8PkqxZZShNOSkm5Gp5Q6QT0faIrntKIyM=;
-	b=5Nso5YdqOR2tiib1mGihSzsdcMQYFBxUJS+hjkMaApfVqdto74U7Re/CwAC3VJeL0wkb
-	 efLVszBO5micndf2lSFfLYokhwpD9cR3f+4fOKoxQkt18N47F9M9ri+7TIQmkZgOR6zee
-	 LVl3MW7OWA0IUkU7i1vX1UM1kSiRCmOOoaT/i5MHG0pItK8kVkqkk+UgpClZ4yC8BBHRf
-	 5VqfK7aUT6qXT8s63IHaqZ6UE0FG9w7LbDXeX/S0YpGZkl8m0260UGIOMHe/v7hiKGDa6
-	 Na5FTm+isbvNeN/qeZKtdMnMDACIAhb6xTORJ91jDV1pW4MGn8qjCL9IuVLxxCoPF3g==
+	bh=jSY1gOGUi5amRashc9k0yyx6R6NJUw5VgxXi3IV+iIo=;
+	b=O2gDA8V1XyyQMM191xQ1bWt1EtdeeDy98C8jbNt00tTzXzzfreWrjXH5vdjp2sN55zeO
+	 iD/73u/ZyrwmkVh1/sKYTHozF/3TcDJbV537UEHcSw5zSXdlg1B737o4npkT4eQC0aXxm
+	 Uw4527bdBnSufLI7aao6MfCJ7zoz2H1u1T0BRATnYOQkmWg7ZrH3WzSmj9aMBbQaqbo2m
+	 E5rXg8GtbS4sbSgafWPl/dTayOUFrP9ile/NFNvuQ0ZPSa7YLcDeOHcn6vJxdbUGJBA1j
+	 zfx+jww7QK9YSJY6Qw7TKjpzyOoBf2z2ZQoIOnYPjOJ+KVuak5ws7Agpu50Q1d2H/CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=NryaBkaK;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=JMnbWwam;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 776FF606A334;
-	Wed,  9 Dec 2026 16:56:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 776FF606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E69606A6A6;
+	Wed,  9 Dec 2026 16:56:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32E69606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=NryaBkaK
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=JMnbWwam
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1796835402;
-	bh=Q49yGJyFyG8PkqxZZShNOSkm5Gp5Q6QT0faIrntKIyM=;
+	bh=jSY1gOGUi5amRashc9k0yyx6R6NJUw5VgxXi3IV+iIo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=NryaBkaKmVyCnmVWp4w60mCMuGzc7ARuDOFr2uREw2kHOege74fWgG7cyFAnAyaM1
-	 j9OSPDFiuyF0xFE6f88aQ+hnc32ocKDZm7kM//okALif0+ZSkuFVACfyXskbW5gioN
-	 aEBLyrN/z/2OWzUu2kGGTacDmYKBAKqiWtC0+dtDWd2j1sVTHaqi+KL8xDY631V7nb
-	 lykjOn5g5EjRQ2Q5+h4RUkMhrK7uTt5XPlvf27xBsTMI003qVZCz9bAjA6ds0ROd+k
-	 t3LLD7toY4uvKKyBvcnV/5W/811DM3UX5j6RcN/qH90O2SsIvxCT5IKzhqN4cZ3/EW
-	 60wbTErL+8amA==
+	b=JMnbWwamvy2Kn6wf5h6M9/7TCe8f2Y3ndLpU+jimRu38P5u+glGUBYJFJMqb/ZlI8
+	 evJBdzKELJ6jkGzIFxtU/xyIQH5XG9xEYQRZumUYHCWz183fo/C6Yvu0/OCcMgys3Z
+	 JnnjYC7yO4Eq+mfLEO8YALbY22cVpHP1Q94+N64VrrVizVUlPF/m259/uPBoBwlTmP
+	 28wYX3T9nsQiPZDrsn1ydtKiYOhUYvuCUBM0WE44XWWiKOdQ3Cv+jeu6rWj2FDdvts
+	 1C2wl/4MjhZuPjcGqSIVZUz76GO0HxjDz1YQ5cuIJ22tnV16zW7DVu9N8rrajL0U1X
+	 PKocZzpYIr+6g==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jl26x6s8CzbpG;
-	Wed, 09 Dec 2026 11:56:41 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jl26y5pFyzd1w;
+	Wed, 09 Dec 2026 11:56:42 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: peterz@infradead.org,
 	tglx@kernel.org,
@@ -64,11 +64,10 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	juri.lelli@redhat.com,
 	linux-kernel@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/8] locking/rtmutex: Initialize the ww_mutex context of a waiter
-Date: Wed,  9 Dec 2026 11:56:31 -0500
-Message-ID: <20261209165638.570115-3-mathieu.desnoyers@efficios.com>
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v3 8/8] selftests/futex: Test a chain walk past a moved top waiter
+Date: Wed,  9 Dec 2026 11:56:37 -0500
+Message-ID: <20261209165638.570115-9-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
 References: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
@@ -83,56 +82,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rt_mutex_init_waiter() does not set rt_mutex_waiter::ww_ctx. Only
-__rt_mutex_slowlock_locked() sets it. So the waiters of PI futexes
-and rtlocks keep the 0x11 poison of CONFIG_DEBUG_RT_MUTEXES, or
-random garbage without that option.
+Add the case top_waiter_moves to futex_lock_pi_inherit. It uses a
+chain of two owners: the first owner waits on a lock that the second
+owner holds. Another thread sets the top waiter of the first owner to
+SCHED_OTHER. A waiter on another lock of the first owner is then its
+top waiter. Both owners must then run at the priority of that waiter.
+The comment above the case gives the scenario.
 
-The futex code for FUTEX_LOCK_PI performs a RT_MUTEX_FULL_CHAINWALK
-during locking:
+The case needs "locking/rtmutex: Do not stop the chain walk at an
+owner whose top waiter changed". Without it, the case fails in 4 VMs
+of 4, 2 with PREEMPT_RT and 2 without. The second owner then stays at
+SCHED_FIFO 50. With it, the case passes in 8 VMs of 8, 4 with
+PREEMPT_RT and 4 without.
 
-  futex_lock_pi()
-    rt_mutex_init_waiter()
-    __rt_mutex_start_proxy_lock()
-      task_blocks_on_rt_mutex()
-        rt_mutex_adjust_prio_chain()
-
-With PREEMPT_RT, rt_mutex_adjust_prio_chain() then wrongly assumes
-that it is a ww_mutex, due to the garbage in rt_mutex_waiter::ww_ctx.
-It does not report a deadlock, but expects the caller to handle it.
-Two threads that each block on a PI futex the other holds then sleep
-forever. Without PREEMPT_RT, the second one gets EDEADLK.
-FUTEX_LOCK_PI also blocks on a chain deeper than max_lock_depth,
-instead of returning EDEADLK.
-
-Fix this by clearing rt_mutex_waiter::ww_ctx in
-rt_mutex_init_waiter().
-
-With this patch, FUTEX_LOCK_PI returns EDEADLK in both cases. The
-futex_lock_pi_inherit selftest added later in this series found
-this, with PREEMPT_RT and CONFIG_DEBUG_RT_MUTEXES. Its deadlock and
-max_lock_depth cases cover it.
-
-Fixes: 6467822b8cc9 ("locking/rtmutex: Prevent spurious EDEADLK return caused by ww_mutexes")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: stable@vger.kernel.org
 ---
- kernel/locking/rtmutex_common.h | 1 +
- 1 file changed, 1 insertion(+)
+ .../futex/functional/futex_lock_pi_inherit.c  | 49 ++++++++++++++++++-
+ 1 file changed, 47 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/locking/rtmutex_common.h b/kernel/locking/rtmutex_common.h
-index c38b7bdea7b3..1f56d40c3e66 100644
---- a/kernel/locking/rtmutex_common.h
-+++ b/kernel/locking/rtmutex_common.h
-@@ -218,6 +218,7 @@ static inline void rt_mutex_init_waiter(struct rt_mutex_waiter *waiter)
- 	RB_CLEAR_NODE(&waiter->tree.entry);
- 	waiter->wake_state = TASK_NORMAL;
- 	waiter->task = NULL;
-+	waiter->ww_ctx = NULL;
+diff --git a/tools/testing/selftests/futex/functional/futex_lock_pi_inherit.c b/tools/testing/selftests/futex/functional/futex_lock_pi_inherit.c
+index a604674af442..b02861787518 100644
+--- a/tools/testing/selftests/futex/functional/futex_lock_pi_inherit.c
++++ b/tools/testing/selftests/futex/functional/futex_lock_pi_inherit.c
+@@ -7,8 +7,11 @@
+  *
+  * - The priority each owner runs at. A waiter blocks, times out, gets a
+  *   signal or changes its priority. The owner's priority must follow.
+- *   This is also checked along a chain of owners, and when a waiter
+- *   becomes the top waiter of its lock.
++ *   This is also checked:
++ *   - along a chain of owners;
++ *   - when a waiter becomes the top waiter of its lock;
++ *   - when the top waiter of an owner changes to a waiter on another
++ *     lock that the owner holds.
+  * - FUTEX_LOCK_PI refuses a lock cycle, and a chain deeper than
+  *   max_lock_depth, with EDEADLK.
+  * - A timeout or a signal still ends a wait in time when the owner keeps
+@@ -380,6 +383,48 @@ TEST(promoted_waiter)
+ 	EXPECT_EQ(join(&w3), 0);
  }
  
- static inline void rt_mutex_init_rtlock_waiter(struct rt_mutex_waiter *waiter)
++/*
++ * A chain walk must go on past an owner whose top waiter changes to a
++ * waiter on another lock that the owner holds.
++ *
++ * O is a SCHED_OTHER thread that holds L2. M is a SCHED_OTHER thread
++ * that holds L1 and L1' (l1b), and waits on L2. W (SCHED_FIFO 50) waits
++ * on L1', and Z (SCHED_FIFO 20) on L1. W is the top waiter of M, so M
++ * and O run at 50. The main thread sets W to SCHED_OTHER. The chain walk
++ * of sched_setscheduler() requeues W on L1'. Z is then the top waiter of
++ * M, and M runs at 20. The walk must go on to O, which must then run at
++ * 20 too.
++ */
++TEST(top_waiter_moves)
++{
++	futex_t l1 = FUTEX_INITIALIZER, l1b = FUTEX_INITIALIZER;
++	futex_t l2 = FUTEX_INITIALIZER;
++	struct pi_thread o, m, w, z;
++
++	if (!can_fifo())
++		SKIP(return, "SCHED_FIFO not permitted: %s", strerror(errno));
++	release_word = 0;
++	pi_thread_init(&o, &l2, NULL, NULL, 0, 0);
++	ASSERT_TRUE(start_pi_thread(&o));
++	pi_thread_init(&m, &l1, &l1b, &l2, 0, 0);
++	ASSERT_TRUE(start_pi_thread(&m));
++	pi_thread_init(&w, NULL, NULL, &l1b, 50, 0);
++	ASSERT_TRUE(start_pi_thread(&w));
++	EXPECT_EQ(wait_prio(o.tid, PRIO_FIFO(50)), PRIO_FIFO(50));
++	pi_thread_init(&z, NULL, NULL, &l1, 20, 0);
++	ASSERT_TRUE(start_pi_thread(&z));
++	ASSERT_EQ(set_fifo(w.tid, 0), 0);
++	EXPECT_EQ(wait_prio(m.tid, PRIO_FIFO(20)), PRIO_FIFO(20));
++	EXPECT_EQ(wait_prio(o.tid, PRIO_FIFO(20)), PRIO_FIFO(20))
++		TH_LOG("the chain walk stopped at M");
++	release_all();
++	EXPECT_EQ(join(&o), 0);
++	EXPECT_EQ(join(&m), 0);
++	EXPECT_EQ(m.ret, 0);
++	EXPECT_EQ(join(&w), 0);
++	EXPECT_EQ(join(&z), 0);
++}
++
+ /*
+  * The signal handler of W reads the stat file of T1. It only calls open(),
+  * read() and close(), which are async-signal-safe.
 -- 
 2.47.3
 
