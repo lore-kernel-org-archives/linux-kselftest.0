@@ -1,59 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844605;
-	b=wiHNW+EbsPbdclL5hD2SJO5VqCxFKKNXNiwTCpZT22aBp3i6XpQeWTRGT/fhaV9Kh3rS
-	 XlTI57tpEG0mKvj03vF7pj3ddL6cC2Cu5ua3b0vLkRiWo3wCE6Ud+BOk1jXxQmZkZmn7s
-	 ZXs8qNYFl4SfHPw2vDryuqgJF2PjVNXPEW4XxQ2is8i01nnuqRvpa3NHpqEFrcmqwkieZ
-	 CQDGyI5ccJXCMzlOk6VcZ1XvKM9w/IGvVM+3K0P3nifv1MoU0T2MGuohwjemJrvsdHldb
-	 V/afNdqmCTb9D2jzOoPxiG+quisvzjj9hpPIwfvx/Je23JpFx6nLWj/3LN9ZKGQOaOA==
+	t=1796845606;
+	b=af7wvbYkAaBVZNfJ/y6bRjzgdyVWerjfBNHaWi9aCWnFZxwaIuKh0UZ4pZnBGMLdxwOy
+	 Te97RUHIncyQF+0EDkMyLlyiT4cL7jhSfPiCNVcuhK+68r/VKt7nzTzdQu/BKmUD1J3G1
+	 AIYZ/vxndTTLXpeNONl1SklrYxLSd0ItjOSirs8tmiYP2JyEHKzum7VSgp3MZYRJDFRbE
+	 0s1YoCjUrUiQYhVqEqNyO4iqm5yF+Sb2uqo8PiWIzk9Rf6qfCH/BCrDPPbCBaVN5Xwf8g
+	 Klsf5jTTVA9Lt9+HyxuNgLLUIT1z/L2qF2sWZdd9ZCFhRcoNKjlTQuich/95MUycOFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844605;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=tK/a05rTqE8ZL0PXXbMzuWXnF6CijCi32Bv9Qi3kXb8=;
-	b=48Op7W1Y2UsaAC4ve1BbqFQ6tR9WxaAIk7cifY+JH54GOXHaUyGrpX6EwJmEzCapWOL3
-	 4kFnMoiEYvvBFNaD/f3FT0T0u54G+Lq1OZq6oR2GSS9fkBHXbO9r/XRzbG4IbKRGYyZcM
-	 1UbMUNIk5d1iXjkp/+eTKesyh3e9GkMKpcxbc0/iBuS+DTmukwuUsjNWBCxiZ4XfkwzOo
-	 nhg6TTKqgnNFH7m/qku13mgfHFGu20+MXyW824niaQWr1PfkzHLquO3YOjFfdGkYbgOPR
-	 ayw1VqFEalBRnVZrPFZfd0DhtE1+7AdNEK6dbNyc+LPMt8gjrTVjEyavFH5LJ7wBdXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845606;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cKR5imV69Cg1klhj91lWQgaUByV3nmYNS6/Qu7mMlNY=;
+	b=gMJ4FZ11aohRoWEny8s47Dh8vot9hDqHwBxYBfXqdCXEdTfEsLbwBTXFVSPJE/mN37/n
+	 kSKer5eGoYvj3V1NLCAM1edrVdsbhXcDAB3Ysk6XiPpFilAm/VXoPL7vzJ5yTz/InxRMN
+	 +Q1T1p9abK/LNekVSu5KMxHckQq1qIwezlAO0i8mLFdEhWp0Y7JRZDaEHve6xK1BGccMs
+	 wDq7EBBoSGcAg32S3gywRj+FFNbrKUDQDAi1jNNtpl/8j5qMvKkyOhDbCoarnnKVkgCeL
+	 7bsi1Kx1V6eEPRwiQoL700JcE+f0L2dLkIXhfcycMEtUXv16+MHc775IwXt2QLClDyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laE7b8NW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FZkmZgAe;
+	arc=none smtp.remote-ip=91.218.175.98
+Received: from mta0.migadu.com (out-98.mta0.migadu.com [91.218.175.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDC1606A32D;
-	Wed,  9 Dec 2026 19:30:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2294606A323
+	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 19:46:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2294606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=laE7b8NW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE2761F00A04;
-	Wed,  9 Dec 2026 19:30:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796844605;
-	bh=tK/a05rTqE8ZL0PXXbMzuWXnF6CijCi32Bv9Qi3kXb8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=laE7b8NWsrxJfNXugfsUWz8O3yFlEuFCN3FhjxqBxgnVWWgrzCJaTx59yH+wG7fZO
-	 3E0QvhqYRwSPjOsSln2fAIvO24R5SusFn2ljTCX1L1haGBuqhGsQ/PLvAbTRCsOi9/
-	 Ik3je8t5t7o7YA4DXnLFcGTFAx8cNRX3qil1jmyRYKicF2NR2B2+tr3rGQvlRM/Iq2
-	 NiwDWiV+L+yVODe+41yKFUyjlUySQ0BpKvIZMCzhv3s7kkkWVhCn/QHb4eyacGDaLp
-	 HobF7+oa/LLEs1moKUGZ46VGuTpo3xTD0ICu2/DBLfaFYhrakm2c8xoemCuExI9EDc
-	 CEb+0TyA4FajQ==
-Subject: Re: [PATCH net-next 2/2] selftests: drv-net: netpoll_basic: check
- traffic still flows after netpoll
-From: netdev-bot+sashiko@kernel.org
-To: joe@dama.to
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- leitao@debian.org, matttbe@kernel.org, linux-kselftest@vger.kernel.org
-Date: Wed, 09 Dec 2026 19:30:04 +0000
-Message-ID: <179684460436.3148.7414116316120804613@kernel.org>
-In-Reply-To: <20261208192840.2808568-3-joe@dama.to>
-References: <20261208192840.2808568-3-joe@dama.to>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FZkmZgAe
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=5VtXS6I5Pnd/eAxPXa3snsEX+EUcTzK7HZP9twJP36g=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796845603; v=1; x=1797450403;
+ b=FZkmZgAeW9AOvBFy0KZoxXzauyzduBiknsGNE0Zfv6ZvzGWzTgEU+kbxKrbPCcaRoSNH7yUb
+ 3GWdEjw1nV2AqBIZ6OcaMdf3mU6FarsgUNjgIWoYlVFWAJxJGzhODDtJUReyfXQMbog0o11swLS
+ QyTi+GTUD2Rzua99BZ66SIPo=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1de6d014ffe7a236;
+	Wed, 09 Dec 2026 19:46:43 +0000
+X-Mizu-Trace-ID: 1de6d014ffe7a236
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 9 Dec 2026 11:46:42 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Chris Down <chris@chrisdown.name>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	Tejun Heo <tj@kernel.org>, Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, 
+	Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Vlastimil Babka <vbabka@kernel.org>, kernel-team@meta.com, 
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/4] selftests/cgroup: wait for removed cgroups in
+ test_kmem_memcg_deletion
+Message-ID: <axmwDW83KU1bYhbz@linux.dev>
+References: <cover.1796765403.git.chris@chrisdown.name>
+ <1472e6e838629cf2cb1241095d895e772c01fe54.1796765403.git.chris@chrisdown.name>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -63,180 +71,27 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1472e6e838629cf2cb1241095d895e772c01fe54.1796765403.git.chris@chrisdown.name>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On Tue, Dec 08, 2026 at 08:10:04PM -0500, Chris Down wrote:
+> test_kmem_memcg_deletion removes 100 child cgroups and then expects
+> memory.current of their parent to be within 64 pages per CPU of what
+> memory.stat adds up to. That allows for the charge that each CPU caches
+> for one cgroup. But rmdir() doesn't wait for a cgroup to go offline,
+> which is when the charge cached for it is given back, and the last
+> children go offline after the test has looked. In a guest with 2 CPUs I
+> saw this leave more than 128 pages in multiple runs:
+> 
+>     not ok 2 test_kmem_memcg_deletion
+> 
+> With the rest of this series kmem pages no longer use up the charge that
+> the charge stock holds for a cgroup, so even more of it is still there
+> when the cgroup is removed. Then it failed quite regularly.
+> 
+> To fix this let's look again for up to 3 seconds before failing.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] check_traffic_flows() in
-  tools/testing/selftests/drivers/net/netpoll_basic.py (lines 359-364)…
-- [Low] The module docstring in
-  tools/testing/selftests/drivers/net/netpoll_basic.py (lines 14-16)…
-- [Low] The TX-timeout assertion in check_traffic_flows()
-  (netpoll_basic.py:365-366) is unlikely to catch a TX stall in this…
-
---
-
-selftests: drv-net: netpoll_basic: check traffic still flows after netpoll
-
-After the netconsole messages are sent, netpoll_basic.py now deletes the
-netconsole target and waits longer than the usual TX watchdog timeout. It
-then checks that the device still receives traffic and that no TX queue
-timed out. The target is drivers that leave their IRQ masked after a
-zero-budget netpoll NAPI poll.
-
-> diff --git a/tools/testing/selftests/drivers/net/netpoll_basic.py b/tools/testing/selftests/drivers/net/netpoll_basic.py
-> index 331cdf46edca6..cebd5fba10d3b 100755
-> --- a/tools/testing/selftests/drivers/net/netpoll_basic.py
-> +++ b/tools/testing/selftests/drivers/net/netpoll_basic.py
-
-[ ... ]
-
-> @@ -62,6 +64,10 @@ MAPS: dict[str, int] = {}
->  BPF_THREAD: Optional[threading.Thread] = None
->  # Time bpftrace will be running in parallel.
->  BPFTRACE_TIMEOUT: int = 10
-> +# Longer than the 5 s TX watchdog timeout most drivers use
-> +TX_WATCHDOG_WAIT: int = 6
-> +# Minimum packets received in 1 s once netpoll is idle
-> +MIN_RX_PKTS: int = 1000
-
-[ ... ]
-
-> +def check_traffic_flows(ifname: str, tx_timeouts: int) -> None:
-> +    """
-> +    netpoll polls NAPI with a budget of 0. A driver that leaves its IRQ
-> +    masked after such a poll stops receiving once netpoll is idle, and its
-> +    TX queue times out.
-> +    """
-> +    time.sleep(TX_WATCHDOG_WAIT)
-> +    start = rx_packet_count(ifname)
-> +    time.sleep(1)
-> +    rx_pkts = rx_packet_count(ifname) - start
-> +    if rx_pkts < MIN_RX_PKTS:
-> +        raise KsftFailEx(f"Received {rx_pkts} packets in 1 s after netpoll")
-
-[Severity: Medium]
-Can this fail on a healthy device whose rtnl RX counters only update about
-once per second?
-
-The pass/fail decision comes from one rx_packets delta over a window of
-about 1 s, and there is no retry.
-
-On bnx2x, netdev stats only change from the timer, which re-arms itself at
-current_interval = HZ:
-
-drivers/net/ethernet/broadcom/bnx2x/bnx2x_main.c:bnx2x_timer() {
-    ...
-	if (bp->state == BNX2X_STATE_OPEN)
-		bnx2x_stats_handle(bp, STATS_EVENT_UPDATE);
-    ...
-	mod_timer(&bp->timer, jiffies + bp->current_interval);
-}
-
-The timer re-arms after doing its work, and timer wheel granularity adds
-some slack. So the refresh period can be a little longer than the sample
-window, and the delta can come out as 0.
-
-On bnxt, firmware DMAs the ring counters every 1000 ms by default:
-
-drivers/net/ethernet/broadcom/bnxt/bnxt.c:bnxt_hwrm_stat_ctx_alloc() {
-    ...
-	req->update_period_ms = cpu_to_le32(bp->stats_coal_ticks / 1000);
-    ...
-}
-
-bnxt_get_stats64()->bnxt_sync_ring_stats() refreshes on read only when the
-stats are more than 200 ms old:
-
-	stale = usecs_to_jiffies(bp->stats_coal_ticks / 5);
-	if (time_after_eq(jiffies, bp->stats_updated_jiffies + stale)) {
-		bnxt_accumulate_ring_stats(bp);
-
-Suppose the periodic BNXT_PERIODIC_STATS_SP_EVENT accumulation in
-bnxt_sp_task(), or another stats reader, ran just before the second read.
-That read is then not refreshed, and the effective window becomes shorter
-than the DMA period.
-
-GenerateTraffic._wait_pkts() avoids this by retrying up to 50 short
-windows. Would a similar retry, or a longer sample window, make this check
-more reliable?
-
-> +    if tx_timeout_count(ifname) != tx_timeouts:
-> +        raise KsftFailEx("TX timeout after netpoll")
-
-[Severity: Low]
-How likely is this comparison to ever see a new TX timeout?
-
-dev_watchdog() only counts a queue that is stopped and whose trans_start is
-older than dev->watchdog_timeo:
-
-net/sched/sch_generic.c:dev_watchdog() {
-    ...
-				if (!netif_xmit_stopped(txq))
-					continue;
-    ...
-				if (time_after(jiffies, trans_start + dev->watchdog_timeo)) {
-					timedout_ms = jiffies_to_msecs(jiffies - trans_start);
-					atomic_long_inc(&txq->trans_timeout);
-    ...
-}
-
-TX_WATCHDOG_WAIT = 6 assumes a 5 s watchdog. mlx5e, mlx5 rep and mana use
-15 * HZ, and lantiq_etop uses 10 * HZ:
-
-drivers/net/ethernet/mellanox/mlx5/core/en_main.c:mlx5e_build_nic_netdev() {
-    ...
-	netdev->watchdog_timeo    = 15 * HZ;
-    ...
-}
-
-On those drivers, a stall that starts around the last netpoll poll cannot
-be counted in the roughly 7 s before tx_timeout_count() is read. The comment
-on the constant does say "most drivers", so this part may be intended.
-
-GenerateTraffic also runs the iperf3 client on the remote host without
-reverse mode, so the DUT is the receiver. Once the netconsole target is
-deleted, the DUT sends little beyond TCP ACKs. If a masked IRQ stalls
-completion processing, RX stops and no more ACKs are sent.
-
-Could the TX ring then never fill, so the queue is never stopped and the
-watchdog never counts it?
-
-The RX rate check above still catches the masked IRQ case, so this reduces
-coverage rather than giving a wrong result.
-
-[ ... ]
-
-> @@ -364,7 +400,10 @@ def test_netpoll(cfg: NetDrvEpEnv) -> None:
->  
->      try:
->          traffic = GenerateTraffic(cfg)
-> +        tx_timeouts = tx_timeout_count(ifname)
->          do_netpoll_flush_monitored(cfg, ifname, target_name)
-> +        netcons_delete_target(target_name)
-> +        check_traffic_flows(ifname, tx_timeouts)
-
-[Severity: Low]
-This isn't a bug, but should the module docstring be updated to match? It
-still says:
-
- In parallel, bpftrace is used to detect if netpoll_poll_dev() was called. If
- so, the test passes, otherwise it will be skipped.
-
-check_traffic_flows() now runs after a netpoll_poll_dev() hit. The test can
-therefore fail on the RX rate or TX timeout checks even when the poll was
-hit.
-
-The "skipped" wording was already inaccurate before this patch, because the
-miss path raises KsftXfailEx.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208192840.2808568-1-joe%40dama.to
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
