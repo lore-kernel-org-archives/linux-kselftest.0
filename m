@@ -1,69 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.63
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796785747;
-	b=pAP7sXIPLI0hFzl1RFQCnFloNZvePwSSstKQLs9RT7bbdRkzJpfX/2NiYHI4B5J9Qii4
-	 7FhTenChNHc2ZJKjHyebY1YodGJ0hd3qM2yN8F4PrfSbZsz9S2+0TmTZ9/kh3+elDDsGF
-	 Bmnwk+Pas7KkOa72GAetm5ydeDYRqWJryEXeAkdrwlvnDPIeA5VVGNdWHrScw3+CB6rAL
-	 vS7c3kJj+aumK9OnPcZ9mRKsVZC5fjUX0kmt5MgT3lEHL72p3sDj7KwkIBpGKXs3ksXk3
-	 DhP0s6EfB2N3duqdLHTbgvZCdBCK/eZvCvklsrzQ4FLCTS0E7ecY0BslVtKj2Fd0xQg==
+	t=1796785864;
+	b=IOw2Vd19aSRksaF+BtxO6jzp4GMfmnWI8ZK+6gXNVWzCqnf9ZLuCHK7AO7HCmIeARrDw
+	 d3tyn+o8M5fP93ohDkUuU/ZATI+nBu/dON94aTMHsKAB5/A+hczMGCVlvOSbXEVSbzrmT
+	 gadwpr1OZx1X34OuBtC/vVu7iK9ptdDWjdknr2BNU3d1y33vVtHzNohpRv4bq9+xU9Xdl
+	 NbwJNI72tkquVkU54zZ2THqP1rVCVzDdnzBTr87qpY0CWOsMJhNeJXUjZ6igyDXxZR53R
+	 liqh9Twpt+kQG4JqgPpiKARBLFn+CLyuFo0K7AG+PFf2O+d7cfYDzNaQfsiSfMjCrHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796785747;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796785864;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DaVGxmqCBUQp82fembTkxPH/AbpcpjC7BYi4anIck3Q=;
-	b=WOY51dUSn7cF/J6git6siJupXvZtvdQS0qRyelq1DChwMVmj+zmMGoifF7vX0w8iAq0G
-	 43h9mjkM4z8z9Q4eLoSGQQQ7skqYHzrU3drFauIsUEFkU2fxeU8Zto0Za86ZWiM448xWP
-	 vgg5D6NuoNPAdj4CHmkaHrPulisU48XzwjHcRiOgCQgiTGmSjsaszbpz5WurDgFmTcRHn
-	 8ZwWv+0A91g765asGUK4yTkQbbhRmHYqGfdD3yA4a/OVSg2giSNp3XR7TmnMtD24CIpdD
-	 6JtetIj/hXKd1JAs9uidToyMsRzWF5v1V6Md3nB7I6U8NUXyTPs88zpIHCq+qbN5odw==
+	bh=aqs42tjrX5FiMmbk2cyLV3UPz0DcwGI7tecEe/r57TQ=;
+	b=W7VAPShYVXqhlbjeEYjC/yDpKxd32FqA+tbWijK2LjJpl7S1JcUlc4Ot8dDaJiXOMQ0u
+	 irPq0Z6IJMqkIJqpnIy90tE7EJ0G/2ffnUDQlHDYeuTeSeFXBq4HAcmBO9VwiveiZ83n7
+	 WtcGHQBuezb0iDbUVtXQxk/ULdtAdPZOCWVY717Tkw55IvZrkmTTtfliqhwzUGq3HjNUN
+	 TLcw8MLkygU5NBkoeXcUDTrzHF4ZVgX6+JoCW/ZozN2iKK0rdyFryaAHDlVHnLlQ3/+eK
+	 7+fGVKd/8pOf1aaLjAgAV1IkNM3hY1FCs+UgDFREocBmNWw1RKUxXp1WDWsiQzNhxaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d06sqYK4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cZ7TuBYX;
+	arc=none smtp.remote-ip=91.218.175.63
+Received: from mta0.migadu.com (out-63.mta0.migadu.com [91.218.175.63])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DABFF606A31D;
-	Wed,  9 Dec 2026 03:09:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49399606A31D
+	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 03:11:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49399606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d06sqYK4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EE81F0092B;
-	Wed,  9 Dec 2026 03:09:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796785747;
-	bh=DaVGxmqCBUQp82fembTkxPH/AbpcpjC7BYi4anIck3Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d06sqYK4w/mIDCN8l8fZ+nR5PWbsCYS1VTs+Fl1hdRUC0wFs90ks4JkWlcdPhEFb4
-	 jZfb+8383X4lShfBKB2wnHeH0glwzJMkg/0NoXhn/zZLzh3bu8HhKRDxzkZFG3dsGJ
-	 lMCxn5326HdXQx5YwauOywqWQloCmLHbuYQFIM18/Y+TS8H2r1OJqB7YXlVUDxr3Et
-	 HQAgRE0cWl5JSnHTFjko55v1UmD3THtySVRdlCUdgAe5cZy8TyJIGz9nzuF8EAYwZL
-	 skggm+Ma+uS87NJFUXM0cB1d5RHMWZHrvncSvq558AT03+3OqjT2dk5pRkgyCABvOy
-	 UclyWkMMapAVw==
-Date: Tue, 8 Dec 2026 19:09:04 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Roberto Sassu <roberto.sassu@huaweicloud.com>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
-	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
-	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
-	samitolvanen@google.com, atomlin@atomlin.com,
-	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
-	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
-	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
-	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
-	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
-	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
-	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
-	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
-	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
-	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
-Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
-Message-ID: <20261209030904.GC2380@sol>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cZ7TuBYX
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=WuyNA1iwhEd5tIy1Wr5VVTs+ftvM+IImO4gGr0V4ST4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796785861; v=1; x=1797390661;
+ b=cZ7TuBYXPgWouITj78vyucJcka/AcLTXkoqYT4ZJLftuqrZQUfV0O6BZOHRi3sh4lFhHADmn
+ sK84ytWl5sSgTuOEXdosZl31tC1rSB34Vh2RgftMS5pPhfskxmp8iKoh7dg/eQq3hZM6/lcixnI
+ EpTuDLNwioyJWnyoGfSQlPXk=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 97c21cbddf0bdc3a;
+	Wed, 09 Dec 2026 03:11:00 +0000
+X-Mizu-Trace-ID: 97c21cbddf0bdc3a
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 9 Dec 2026 11:10:48 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Wang Yan <wangyan01@kylinos.cn>
+Cc: shuah@kernel.org, broonie@kernel.org, akpm@linux-foundation.org,
+	david@kernel.org, thehajime@gmail.com, rbm@suse.com,
+	davem@davemloft.net, dsahern@kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH] selftests: kselftest/runner.sh: return early when netns
+ creation fails
+Message-ID: <axjGuHJZpAIx_s6X@fedora>
+References: <20261209022949.45494-1-wangyan01@kylinos.cn>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -75,27 +68,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+In-Reply-To: <20261209022949.45494-1-wangyan01@kylinos.cn>
 
-On Mon, Dec 07, 2026 at 03:45:40PM +0100, Roberto Sassu wrote:
-> Digest lists are retrieved from the default path, a file or a
-> directory set at build time and changeable at run time through sysfs.
+On Wed, Dec 09, 2026 at 10:29:49AM +0800, Wang Yan wrote:
+> run_in_netns() calls ktap_test_fail() when 'ip netns add' fails, but
+> does not return, so execution continues into in_netns() and the
+> trailing 'return $rc' reports success. run_many() then counts the
+> failed test as PASS, leaving a 'not ok' line in the output but a
+> pass=1 fail=0 summary. Add 'return $KSFT_FAIL' right after the
+> ktap_test_fail() call so the failure propagates.
+> 
+> Fixes: 9d0b4ad82d61 ("kselftest/runner.sh: add netns support")
+> Signed-off-by: Wang Yan <wangyan01@kylinos.cn>
+> ---
+>  tools/testing/selftests/kselftest/runner.sh | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/tools/testing/selftests/kselftest/runner.sh b/tools/testing/selftests/kselftest/runner.sh
+> index 45fb8ec38493..fe2e768ff7ba 100644
+> --- a/tools/testing/selftests/kselftest/runner.sh
+> +++ b/tools/testing/selftests/kselftest/runner.sh
+> @@ -183,6 +183,7 @@ run_in_netns()
+>  	if [ $? -ne 0 ]; then
+>  		ktap_print_msg "Warning: Create namespace failed for $BASENAME_TEST"
+>  		ktap_test_fail "selftests: $DIR: $BASENAME_TEST # Create NS failed"
+> +		return $KSFT_FAIL
+>  	fi
+>  	ip -n $netns link set lo up
+>  
+> -- 
+> 2.25.1
+> 
 
-From what I understand from looking at the actual users of this API in
-your git repo (which were not sent out for some reason), this feature
-opens the file /etc/digest_lists at runtime through LSM hooks for file
-operations (e.g., bprm_check, file_mmap).
-
-This seems like a very bad design choice that will cause a huge number
-of problems.
-
-If this feature is really needed it should work via a "push" model
-instead, where userspace explicitly loads this data ahead of time via a
-UAPI for that purpose.  That's how everything else works.
-
-The concept of dynamically loading "parsers" via a custom in-kernel
-re-implementation of modprobe also seems broken.  If they are so
-critical that they are needed for the real modprobe to work, then they
-should just be built into the kernel.
-
-- Eric
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
