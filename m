@@ -1,103 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796856642;
-	b=kLSHwvETtviCLltt1+4Gyx1u7YZUOp2bsoKvxChxX8hatHgL6cx4ZA4WnbYqXd3L107j
-	 474umqbT8P/a92T7mwQyeKla4ur1i8YzHnEoywucr7CX7zQjKuq49YFz7jG7iaxLB/4wZ
-	 oSKyWTXNGCbWH2yI8G2aQXZh27OgfCaU/ZGg00g/5JMIQEeFRFrm00JDth5Oc2ME4JM3u
-	 FKI2TcJRSBDhQ+HaKs3hfy5C/pzSw5vu74J41mZA8DY65PriQbvg/rlE8nCZqyVaHX1JA
-	 W9F3yDy+gQSu6JIdlVcjsowFskX6HLOvPY1lNG9oqPsIrGuqMsRPODinBHm7Vrthytg==
+	t=1796857033;
+	b=bAJ4NtVj+3vf9utl+gKUqou9YpgX37MRPjzkC5vLEynwZGCn6CIdedcGM1P93sjNjvep
+	 HWM1//g2h3mQdapODUz+drIvI1OZy+D/jMo79gV25F+Sn9qP+HIeWnMEkXU26ibmJkX53
+	 Q/4rS27pGmcgWyD+57iclzkS7zGxkV8UMuDbEJ9RsOEIR4Dhw1U8FAUi70jbpN8sWOXsV
+	 IpsPJ9Pp/5rSvghMiCMKmJVS+Ro64eOlcT8L71X8uea6zdSxXXHLqe/5Td3iIajTckO4b
+	 vAiROwiCESCrpyo/aCTzQwNRwM7NOpiCmaNRYehH2Xd/oi3K/7rjouBxxlMTDx39+Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796856642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796857033;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oWfGA/aUI2IsXTQD7k6/qlp1SA6IzC6LyrQURqQz350=;
-	b=YWAc2Lu1ViiPrvDUMkczf7bwq8WLDBbw9ErbCOwDCto6nCSFSBvBJLqauLnG7CIy3vkC
-	 f0J66sE3w7hRPLNOddtqcWPhNskHCVSoJiTWkjbCLQ7D56NqViqt3GMvTqcW+sUHrkD+r
-	 UVjoMJuZzIZ3ynIlXujKk/7mds4gR6rCD8SJIWhR43CwdEgwBBFRmb8rkhxZyLpmta/rF
-	 oF8q24jlfD2pfiuhSg4+ufpzAfuSKeLyMnvOHAjxDtJG18/ozzfeqL+TO/nd66KWLIKwq
-	 Y58Mo9FfAH+SI16SeWDF1Jr8arsndVJwan656R3gAlzRHJj8eAFIjz1WSZXH3E9L8CA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=YFtnr1y/Q1irtIi7F3JBDJj2UyL1pbBiUjyADrNhRgo=;
+	b=lVo0LKdShx1bTJfY7Z4NjPEfXRFbBMbmNLs1gaQqqLaSt9NMBXvnhq/BI+wfj7r6Dv7h
+	 rasYgUXQ6tRhX1C4c83dF2tlK/MpY9t/m2p+jbUZ+P0XHpneaw63lUZTSF57xp0fpOH4K
+	 6QPK7MystvRvJhPPofYFmq25gQCURcJlbpsNQ6uuRdP8Knv4Kp6vQZAkmxyrHtNgxdli1
+	 l/Qu6dJDjc1pE72ffbpKMH/2FsF9e/dwNejic91GiwN5Yx8JEEdcxamAGNqJyrStO8oWA
+	 KIfoAeodoKHyd9WLb/P435ujd5vQ3msy/LzTOS2497MW+W7V7R8Or7zAGc7/scqeQLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jY79SxrD;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q7Xy54gV;
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A66606A31A
-	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 22:50:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80A66606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202D8606A32D
+	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 22:57:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 202D8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jY79SxrD
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3869f03af6aso428787eec.1
-        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 14:50:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q7Xy54gV
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94a7d3639e1so274405485a.2
+        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 14:57:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796856641; x=1797461441; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oWfGA/aUI2IsXTQD7k6/qlp1SA6IzC6LyrQURqQz350=;
-        b=jY79SxrDdslvKU1l+3LlGaWXh+GLiaIg5h5wZK/rKTz2u4q6uGK13eLPK83EgXOgU6
-         CcQ0IZT+MOQ+1qzA/8zRORiAz3+AgNVWMEiZqekfewmvBk8N785Cqk2k7Cwmkb8d8Wqk
-         XXdC/DtnkZEsCiBhZm0ZACXEGc5AwvKG7KuD+rFc5MORH9DNKrcV5hMGs4XTSuYBC8kf
-         /sy++0yrq38qmk9OI5aU9jzZhvcLH//NwoNZAUyXG59Kcn39It8TRH3DeTvXRI3X3gvt
-         MVLduaDy2A/E9Jxuw6hdmazvWh4cc7kw8x9PgUG79Ay9BpcZM51p17itkv7VAF5vzywB
-         xBHg==
+        d=google.com; s=20260707; t=1796857032; x=1797461832; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YFtnr1y/Q1irtIi7F3JBDJj2UyL1pbBiUjyADrNhRgo=;
+        b=Q7Xy54gVtTvWFTYwOiVzEmauKOihOnIM8hO8EQtw468jrnVmgbiybqCujpC0M7SZqO
+         SE8soJWHz0U6jIFgJVA9vy8EsS9ZSsumEwa0Ur3lyRuQvUTsaOA7AAVFtI0//CYaAiNr
+         d6fbdiQAQjLf4Z07DIetycHm6KUwf8ZQSI7DtT6MPErubB7h/jQed52s6aNhRmqUiRVF
+         pr/9Kp+2kmOMSVv2YD4mXfUhVvvtQidkjipZTMzUEdQRZJM3g4DeVUenkyCAsIgflaYq
+         XCLWn71G7BnRKzu4dLmBpCCEdVxsHbDnD8dUYAcc1kxTo4Kej0u0M6o6EPpuEpfhC2DH
+         PmzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796856641; x=1797461441;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796857032; x=1797461832;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oWfGA/aUI2IsXTQD7k6/qlp1SA6IzC6LyrQURqQz350=;
-        b=uQz31LaCCwGziD4TaiArRK8uoBBRuVL0V+cn/GQhGyaRg9huWIk+knWCGrpDaversY
-         VDW/rR10ST2kmsj4eLx/nPRz42TB3VzQ1xuLjgaWSOMyqp9uy1UK5r9xNSbGx1Jmg59X
-         TVnfVOzcUpom8YHbLu6E/6kiaecyKNplW7daubhiJO8/IPFszcdJKzMaVxlakgNBvYoa
-         ZSvxmkzhimkkdC/QDoUpcLf60CXwNv6PwjR9hVepmTxBa0USExwZrOxWzsHT5HaGEtJd
-         55hzytL576jlAjzUaiFk+2ZiRBnSBmMDiiuaA90yDQEkfuSBZ6ibe+jF/gSppEmyBuCu
-         wQDw==
-X-Forwarded-Encrypted: i=1; AL+hErG8T4e7ZhFrGnYYaAmNaAhjPKcFF3Z7swEOEfN+5xo3rn4Ri+wBVhxUaXIDQezpx5OmOrbGEDwD3mF8xV8AcwQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEFYbkOWr6WgzK36FRiOF1neUedTBr2N5C+YZXL0PSvmuucVwWs
-	3g3m+h+DDsvdHXTm+WIlDAW/u2ZPDhXYD4Kqhm3YQbb2nYSNozL0OVVI
-X-Gm-Gg: AZFdTZegunpk0D4KDwmBWa5oClUR94H5ZhJ4wVZTl5JhUAcMXssOniX7N6WtZxBzbhv
-	4QGcda9n5AtWfPm2NFEb/0UxWpwk3urlQp1m1KlJkkbNEbfrIPb4LxMVXVgIJfn0hFzj6tzQcAs
-	COCtaGxglCSUf0UYuBmqvV6LTQjrwU469/Nu589unp7y/38uFGPNvkmVAJfPagJtlrh4JcGZedg
-	nuBcpR2CVXxC6oLHMBxVxBiVIWYUelRpQKWzQYDO3eIKRIa/5skCroHlGegf0r6wZZ7IMAfj2Rq
-	jGjt0/owC+vRnm150NfeSHls7huK8gcUlMbQLTwQh+btxVRNLr5eK6dA/SH4rBpW24KGz425F0E
-	fngkB/VfTNJgHTu0HYQohqkjqgu4FkdRYbQGDmzRQdJ54W5jtIPc+r4sDs/2S880IoZIqTX65QC
-	r6EVOYHDIwqJz6gNmIPx+zLAHDjxVV3EcTCcoW7HwmfSOnnvM6g2Qk1JrCL2SxbRorQXCMp4gmx
-	/7WpAoWItlXE4CChVwe0eJ/pSwTPLIPyQbH9T0jrLBfUDZjGUzfpLTaNgmUwR107TWlz+t6UeOp
-	eCfQ7ldumDknFVQ7AceXux+3WDVWy18WPpi2me+BrzST
-X-Received: by 2002:a05:7300:dc0d:b0:36c:dd3b:a3e4 with SMTP id 5a478bee46e88-389ccaae631mr1171988eec.3.1796856641345;
-        Wed, 09 Dec 2026 14:50:41 -0800 (PST)
-Received: from jin-INTEL.cs.utah.edu ([155.98.68.8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc33a0sm11062141eec.23.2026.12.09.14.50.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:50:40 -0800 (PST)
-From: codingjin <studyjinhuang@gmail.com>
-To: Tejun Heo <tj@kernel.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Shuah Khan <shuah@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	Mike Rapoport <rppt@kernel.org>,
-	Konstantin Khorenko <khorenko@virtuozzo.com>,
-	Waiman Long <longman@redhat.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Jin Huang <studyjinhuang@gmail.com>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH] selftests: cgroup: fix unreaped tcp_server child in test_memcg_sock()
-Date: Wed,  9 Dec 2026 15:50:26 -0700
-Message-ID: <20261209225026.714127-1-studyjinhuang@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        bh=YFtnr1y/Q1irtIi7F3JBDJj2UyL1pbBiUjyADrNhRgo=;
+        b=NXH2qMP73ukhXZpWN2QkR5arzjuy8nFCNwUBJwdFISmU8WpFPfmARIXHTV/PbRaR8y
+         7/gmxlBgxbLJ2iZYqScG09ADP8YRYewIpfgczrCYCYvehFVuDaRj2OOFCnQv3ZqQhnqP
+         M+zpF9WnoPuLnXlbtYTL3onMIYFeWc3hwyCg9e3ZHbwZIU5gEcZzx77+N6hMMe0caDyL
+         HHrj1oj4STxGoDXh24YwWqF+dlkB7E8zsNn2zC3Qc50UPxJ0SAt6EihCKgNBO1FwOKGH
+         OkOmj3zZ0qem13WNHtghNjPtczCKl83BwWotjnSl88Q8V2LfZ+KRVd6A0ZEQOLfn4c9Z
+         +Gxw==
+X-Forwarded-Encrypted: i=1; AL+hErHW0+w/S1FQms4GVvbgvK5KZFDNaI8/+r0xECshvVT/bDjdcA2QSKYbiGRDhazcqUxUT6YqPFp9/OeYtYbbH1c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+nP56IC1dqEBgw3pGqt6OMArA7gBsDD6L3MDJI/nU+lsAsY7hH
+	/NoqrfJCVzz6il14WcjkFRIP7ospoTv6iXZJUSy3T0AOVhvtFlO1zo7UF2HVsJYdGf83JBfKVn2
+	8RfpmUqG02A==
+X-Received: from qkaq11.prod.google.com ([2002:a05:620a:aa0b:b0:93f:37b4:3bb3])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:40c9:b0:949:5db7:b328
+ with SMTP id af79cd13be357-94ac2f41c6cmr777353585a.32.1796857031818; Wed, 09
+ Dec 2026 14:57:11 -0800 (PST)
+Date: Wed, 09 Dec 2026 17:57:11 -0500
+In-Reply-To: <axmrkbkP/RFd83Xq@devvm71050.cco0.facebook.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -106,100 +77,97 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261207224731.1740952-1-toddfreed@meta.com> <willemb.1e312eb5c5e68@google.com>
+ <axmrkbkP/RFd83Xq@devvm71050.cco0.facebook.com>
+Message-ID: <willemb.1126864f9738b@google.com>
+Subject: Re: [PATCH net-next v4 00/13] psp: introduce socket-less associations
+From: Willem de Bruijn <willemb@google.com>
+To: Todd Freed <toddfreed@meta.com>, Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "=?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=" <bjorn@kernel.org>, 
+	Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>, 
+	Daniel Zahka <daniel.zahka@gmail.com>, Donald Hunter <donald.hunter@gmail.com>, 
+	Dragos Tatulea <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
+	Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org, 
+	Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>, 
+	Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>, 
+	Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>, 
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org, 
+	"=?UTF-8?B?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?=" <ast@fiberby.net>, Qingfang Deng <qingfang.deng@linux.dev>, 
+	"=?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?=" <toke@redhat.com>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>, 
+	"=?UTF-8?B?Sm9uYXMgS8O2cHBlbGVy?=" <j.koeppeler@tu-berlin.de>, Hangbin Liu <hangbin.liu@linux.dev>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Alexandre Cassen <acassen@corp.free.fr>
+Content-Type: text/plain; charset="utf-8"
 
-From: Jin Huang <studyjinhuang@gmail.com>
+Todd Freed wrote:
+> On Tue, Dec 08, 2026 at 19:50, Willem de Bruijn wrote:
+> > In general, tc offload mirrors a software path so software and hardware
+> > behave the same way (e.g., for exception packets and netdevsim testing).
+> > This series adds a fair bit of core stack support to handle egress
+> > transport mode in software, yet the planned switchdev modes (ingress
+> > encap and tunnel mode) would be offload-only. Is the sw path here
+> > expected to be actually exercised, or just for testing / tc rules.
+> 
+> The deployment I am building for is with switchdev mode, and tunnel mode
+> rules in hardware, with skip_sw encap rules on the representors. The
+> follow-up adds offload support only for that setup. So, the sw egress
+> path here would be for testing only.
+> 
+> > On ingress encap specifically: in switchdev, a VM's transmit arrives on
+> > its representor's ingress, so the tx rule is encap on ingress followed
+> > by mirred egress redirect to the uplink. Patch 6 notes that software
+> > drops encap on ingress because IP routing would overwrite the dst
+> > carrying the PSP association, but mirred redirect bypasses IP routing
+> > (similar to act_tunnel_key set + mirred redirect). Could software allow
+> > ingress encap for that redirected path, and only drop if a packet
+> > continues past tc ingress into the local stack, rather than making
+> > ingress encap offload-only? (which also breaks the sw/hw parity which
+> > questions the reason for implementing sw egress support).
+> 
+> Yes. I had blocked encap on ingress in sw to avoid packets marked
+> skb->decrypted reaching the local stack. With the tunnel device that
+> will be substantially easier, since skb->decrypted is not set until the
+> tunnel device transmits to the psp device.
+> 
+> > On tunnel mode: skipping a virtual netdev makes sense for transport mode
+> > only. Once tunnel mode is added, though, there may be outer headers,
+> > routing and neighbor lookups, fragmentation, and MTU to handle (unless
+> > always fully end-to-end). Other protocols (like vxlan or geneve) pair a
+> > tunnel netdev with tc for this rather than doing tunnel encap in an
+> > offload-only tc action. How do you see tunnel mode fitting into this tc
+> > action, and would it make sense to work that out before settling on the
+> > uAPI?
+> 
+> I had tunnel mode as offload only, with the routing and neighbor work done in
+> the driver when the rule was installed. I agree that the tunnel netdev
+> simplifies these areas.
+> 
+> Ok, given the above, I am thinking about restructuring as follows,
+> 
+>  * Drop act_psp transport mode. There will only be tunnel mode.
+>  * Add a PSP tunnel netdev (ip link add DEV type psp), collect_md like vxlan or
+>    geneve in external mode. It builds the outer header, and routes the
+>    packet. Decap rules go on its ingress.
+>  * The psp encap action becomes like tunnel_key set. It attaches the
+>    association and outer addresses, and packets are then redirected to
+>    the tunnel device.
+>  * This gives tunnel mode a software path, which the offload mirrors
+> 
+> This series would add socket-less associations, the tc psp action, and
+> the software path (including encap on ingress). The following series
+> would add mlx5 offload, as before.
 
-test_memcg_sock() starts a tcp_server child with cg_run_nowait() but
-reaps it only when bind() fails with EADDRINUSE and after tcp_client()
-succeeds. The other exits taken after the child has started jump
-straight to cleanup: a short read from the ctl pipe, the EAFNOSUPPORT
-skip, any other socket() or bind() error, and a tcp_client() failure,
-where the server may still be blocked in accept().
-
-cg_destroy() kills what is left in the cgroup and removes it, so the
-cgroup itself is not leaked, but the child stays a zombie until
-test_memcontrol exits and keeps the removed memcg around as a dying
-cgroup until then.
-
-Kill and reap the child in the cleanup path if it has not been reaped
-yet. Reset pid after the existing waitpid() calls so that cleanup never
-signals a pid that has already been reaped and may have been reused.
-
-Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for socket accounting")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-68cf6348-7dde-41db-a48a-cef654f8cd98
-Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
----
-
-Tested on x86_64 with a 7.0.0-43-generic kernel by forcing each exit of
-test_memcg_sock() with an LD_PRELOAD fault injector (tcp_client() connect()
-failure; tcp_server socket() EAFNOSUPPORT, bind() EACCES/EADDRINUSE and
-listen() failures; an EADDRINUSE retry followed by a pipe() failure):
-
-- before: the ctl read, EAFNOSUPPORT, bind error and tcp_client() paths each
-  leave the server behind as a zombie (the cgroup is still removed);
-- after: no path leaves a child behind, kill() is only sent to a child that
-  has not been reaped yet, and every path reports the same PASS/FAIL/SKIP
-  as before.
-
-test_memcontrol tests 1-14 pass with the patch (the inotify tests after them
-block on this host kernel independently of this change and were not run).
-
-The patch applies to mainline; on the cgroup for-next branch the first hunk
-needs "git am -3" because of 79922ba71c83 ("selftests/cgroup: convert
-cg_read_*long*() helpers to s64") changing a context line.
-
-Tool use: the analysis of the report, the fix, this changelog and the
-tests above were done with an AI coding assistant (Claude Opus 5.5 in
-Claude Code).
-
- tools/testing/selftests/cgroup/test_memcontrol.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
-index bb673012dcf0..471f081d1c55 100644
---- a/tools/testing/selftests/cgroup/test_memcontrol.c
-+++ b/tools/testing/selftests/cgroup/test_memcontrol.c
-@@ -1419,7 +1419,7 @@ static bool memcg_sockets_disabled(void)
-  */
- static int test_memcg_sock(const char *root)
- {
--	int bind_retries = 5, ret = KSFT_FAIL, pid, err;
-+	int bind_retries = 5, ret = KSFT_FAIL, pid = -1, err;
- 	unsigned short port;
- 	char *memcg;
- 	long sock_post = -1;
-@@ -1464,6 +1464,7 @@ static int test_memcg_sock(const char *root)
- 			goto cleanup;
- 
- 		waitpid(pid, NULL, 0);
-+		pid = -1;
- 	}
- 
- 	if (err == EADDRINUSE) {
-@@ -1475,6 +1476,7 @@ static int test_memcg_sock(const char *root)
- 		goto cleanup;
- 
- 	waitpid(pid, &err, 0);
-+	pid = -1;
- 	if (WEXITSTATUS(err))
- 		goto cleanup;
- 
-@@ -1496,6 +1498,10 @@ static int test_memcg_sock(const char *root)
- 	ret = KSFT_PASS;
- 
- cleanup:
-+	if (pid > 0) {
-+		kill(pid, SIGKILL);
-+		waitpid(pid, NULL, 0);
-+	}
- 	cg_destroy(memcg);
- 	free(memcg);
- 
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-2.43.0
-
+Great. Since PSP is hardware only, if software mode is never actually
+intended to be run, not sure it would be worth a lot of extra complexity
+in the kernel path.
