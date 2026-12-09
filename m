@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801286;
-	b=5RBrP46pvWqRq6JUV/H7RzoOZPoOxPk+fQGT4DNuKFFuAvQKPNVScTWbqAgjPIHSdr1O
-	 Fmp1pTxSR4t2w+YbeBWl+quBsDt/WwlIo+09LqH8fKkB9q5BIw+f8I+jmkLZKDm2yoJgo
-	 SZGDx92sj0zaDKBl2oSSnOiTWjrHORDnviZFLF66CUH0BPyLSe8i/NnW70NTNZQeIaBcr
-	 vdqpQLmDMvXV88RB2hA8ixGBz/aaZ+RBKmwYRVM0ln6SBCPoqnyuD9GKfLPam4anNrkII
-	 l1gG2TFETzA/fHiZakWTJR819kxj2Y93Ef6h6U7cDOTB6G5sLPbM2C8C20Xg2nbWG+A==
+	t=1796801291;
+	b=jFyEEgIC7/Lg82pWudkYTfcIOueHYFu6YcCgjFE0gYxch0ywz5le2dO4s8xzidmZeXLr
+	 hL/zNAblebGMF2o3Dr6j7vQcd3RPPs0cv7W4uK9CRc9vGbvSQSFIZZsruO3M7u/AOxXLx
+	 Puu+FAlKA8C6gReZ0Dy9KZRENKyWmVFConx1wzGmFzgD1sdgkQuX3pcSdm8HGxdQTQW+i
+	 ifVOUxlITyTohG7ihU4cGBCkCjLja8zKYN3khe9bT8UuZtCJ5ErAJ6ap8edCfyGwWCtyh
+	 2xIGfPV1BXBQ/IiZRsxyY74G7oB1x0oV7imqAWXKSfxIUflyyStDRRdZiHJzJgIB2ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801291;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=udNJ1rdhPTIXFYIOax5X34lmYHsfqu0OHBtRdxOLK2A=;
-	b=KefXM8d5+0vz0AjWzz/M3avLhpVHl19BwnogVUKc3wV8IrrxNHgnZm4VhBU7ylfCjJz9
-	 FyOf9x9kkNcE0WF9NwCiGcLHJCIHtHUIRgLnwhhufiRWsDsXxrfBUhpM3HCpRmNDj/Z4P
-	 LuZT05U66pgjUBEYk0lVYkinrS7mRzAJLF/zmdQhRsn0CBcI32S+t1bvUXni1YCR79a81
-	 ZbfnFZWkSboSCWOfZgok7/AlSgILtiaxJMh+bsLLbDNT5Uujvmko2zeFxomqqrBU5dvRV
-	 sOrMOFrfD2nl22+sQV+LcUnMyxCjfkOfsocXmy2hsDS5u0n/cG0zpPIwjnoYU/eb1Gw==
+	bh=WeFWbQCsy70U3RwEYltnlg2r6FYO3zNgU82V+W3zTPA=;
+	b=XNY5geqzL8y0xQ4ar3M47Wmm5h7r58k6NhwSPKV+VY3LU4yT6h0S+/0I/jE7aG8WoEbH
+	 BYhMGGiZt0za4m673Eq0CVtS03cdj6SKh3KrCrJKkHd8szMGmx0Zo2tvLvOWyxiQrHpAU
+	 SRp90rFcgkg/J2llxvkp/k1KILvJ4lWlTZAqSWd7QeCcc+vYaIB/AtYhZdQXlh6cyCTLf
+	 39c+6iY9qknRhH3E/Z1N/CyNF6roLOPib8Km9Uuf9xBLOVhYnUSjyETH0MPm0uwJIBYV5
+	 ClLnT/SAswctakhFy5FdWVVW0ZJskpxan4/OTMAHWTcWMkdQFPOSoU8RLGXgWbDJ+pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--yuyanghuang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Xi/EfBB0";
-	arc=none smtp.remote-ip=209.85.210.199
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HNgOM5Ou;
+	arc=none smtp.remote-ip=209.85.210.198
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 984FB606A682
-	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 07:28:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 984FB606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1782606A31D
+	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 07:28:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1782606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--yuyanghuang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Xi/EfBB0
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e0bd3dbdd1so466716b3a.3
-        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 23:28:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HNgOM5Ou
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e009724a28so557452b3a.0
+        for <linux-kselftest@vger.kernel.org>; Tue, 08 Dec 2026 23:28:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796801286; x=1797406086; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796801290; x=1797406090; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=udNJ1rdhPTIXFYIOax5X34lmYHsfqu0OHBtRdxOLK2A=;
-        b=Xi/EfBB0Yjm++p2iVmyLT3cKYaRClmqh77o8+Jnk/RsJL/o1gEXUI3kKLT1uFj5Zy8
-         eGLxW1/9IDH+oXytMAb9sP6UI9c+JoFuRptwiensdSF68lBSmOV93kyWOxWK71znMe70
-         1CIO7pcC7+EGHDOeyZhlVPz1Pr3fdrfEEpI9iRV69azjC0z15Nxv1TcAfyxGpp1OSmtx
-         Dh8kmeVlo5Dzl04CehXZp5fk3O/3LZ2NrezLAHS1F6ruaDSFAKhcwhbA9zZ544VaAsvS
-         DiuZZQqfJwjL9LfaAoPZ0R1ekxLHHVYRhazaqP5H8A6z4Tj41QAMWpZ6vhhJ6vycD7+X
-         s1aA==
+        bh=WeFWbQCsy70U3RwEYltnlg2r6FYO3zNgU82V+W3zTPA=;
+        b=HNgOM5Ou+aRB0X0hfUkdVhM0QLU5KDnq8P47AJLAgob0h85Dt19OGQYawBneYzcNF4
+         9jf15DLwELgFEvZAckSumMTsvbr3mf3ScdDs3xxsrv1v1wOwG2bKJvCarELDhE94ynCt
+         CxbzPRKKWCSNsjkt5mRpv1/EI52RsbXZ2MAbX1xjzEi0t/L7aJYjAl02sgiuDvPxFnAW
+         q0qLX8zu0K3Vay8YE2b3IEONcnOYub2A1pzcd3KQLQpBSHoAVDOKzrwPzXppmIzVwAqC
+         nLr0q/0VrvF2IlX9TaN+pqNnXGX3+1hs8obgBsvtphKNanJPNaTMMcxkqjVmlyUEy0CK
+         v7JA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796801286; x=1797406086;
+        d=1e100.net; s=20260707; t=1796801290; x=1797406090;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=udNJ1rdhPTIXFYIOax5X34lmYHsfqu0OHBtRdxOLK2A=;
-        b=b08Xh0U+GOZVWpGXXGL9hhDMO6GtMrKLo+4oY3Z0fg4HqOrOdpng2UwQk8jK2auEeC
-         Ol9Ylldje7Ej0QvP9zfJofZDrqGA6Rz+NXKzPLEvd8LsmhrF0iYUZVv4Ss2vdr6eViMz
-         SLUziYv7IEcIkhoEux+oVAo2fSLOza6HgRYIK4prGVZNPP7ccKyRpwTdKrCKipHdx+e2
-         5K+DYdM9lJzjoD5sdA1UPjTrET0lIyHbPhAhyO6pGP9F0vEabMIKg2utNABtOvDUDdmI
-         xGJAcN6iZJ27pCKjyLFsFx2W/pYL5s74mKMgKtwtetPMENtrWHYNDQE/VOZEfGmRgYcl
-         rRew==
-X-Forwarded-Encrypted: i=1; AL+hErH/7KVVxj7thim3ZbWT8niUjWYAMPSqBVPrAzT/gebHpFw7+0heWyDPrrp4xabYhfmhqHI3sHN8QhyYrxVZtSY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHbMl9ZvTpdSaJ1N/rHbkrz0ZonkCIUawUr4m4v1NPApNIiwz9W
-	9uOgoZgvNsKHusJEc5brsejCNHGLPQ+9PKJ6p5062AqLuAFDdmzRqMSZVS5JeYYE/Ni7tW1Glzq
-	6IJV1oq0nUq17AEDcHq2k2C7J8g==
-X-Received: from pfij24.prod.google.com ([2002:aa7:8018:0:b0:8a0:4085:d831])
+        bh=WeFWbQCsy70U3RwEYltnlg2r6FYO3zNgU82V+W3zTPA=;
+        b=DLM2vIGZdEvmCqD4cMclHRw9pq0sa/8dMoaE0VRbW87XZyNGnQo23qdAwHvB5SMq/G
+         7J9WQhaxyHoWqiqR0Bq8f0julLCnDT7Imy0nwsXpCunF8tN+5tCcrSMrFMbVrA6XRF9d
+         8X3f4RPqK6rEcwiTjsw4NGyT08pdN/wYtovD4/kouY0Bm8pXkElwqKfhyuVrLTgRyyl0
+         Ie9rfFdu8kiuGKUwM08m9aLLWTCZJuTRq4HPKvPhYvIvhhx1M/J5HlGpcWEbq7h1MWAf
+         ZbGs60u5Zqn3l/GrI/JEuoPnnhDBRvFDmsBOeqUkWqmeC8tOf9MVkoN8ocJTTLwEqXw+
+         Ppcg==
+X-Forwarded-Encrypted: i=1; AL+hErHzBiEClrHnHfMP1UWgDD13IhaWxw+drYZ5z79PLuKL7MPE0rlUhoYWcLVfji+qxip0c7ge2Ah1ly+d8DKrB8c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkFr46lshG4nvuFQdLWXMH2qKnE8OMH2m/2xdVpT/KxMoL6HhC
+	We5uLdZTZA6Sz6s1NI/HvlpVpELP6rcnjVWxYoO++BaWNX9/f29XbW0jpFE0pokZjZLHKhKBz7U
+	zdDKmAoraS4+rlbsnN4xqeGPk4g==
+X-Received: from pfbhu51.prod.google.com ([2002:a05:6a00:69b3:b0:8e2:54c:98a8])
  (user=yuyanghuang job=prod-delivery.src-stubby-dispatcher) by
- 2002:aa7:9063:0:b0:8dc:8857:49d5 with SMTP id d2e1a72fcca58-8e4fe91dc9bmr2304838b3a.14.1796801285718;
- Tue, 08 Dec 2026 23:28:05 -0800 (PST)
-Date: Wed,  9 Dec 2026 16:27:56 +0900
+ 2002:a05:6a00:27a0:b0:8e2:b392:2e30 with SMTP id d2e1a72fcca58-8e4ff0fb7d0mr2365975b3a.16.1796801289946;
+ Tue, 08 Dec 2026 23:28:09 -0800 (PST)
+Date: Wed,  9 Dec 2026 16:27:57 +0900
 In-Reply-To: <20261209072757.564319-1-yuyanghuang@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261209072757.564319-1-yuyanghuang@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209072757.564319-2-yuyanghuang@google.com>
-Subject: [PATCH net-next 1/2] net: do not skip addresses when the dumped
- device is gone
+Message-ID: <20261209072757.564319-3-yuyanghuang@google.com>
+Subject: [PATCH net-next 2/2] selftests: net: test address dumps when a device
+ goes away
 From: Yuyang Huang <yuyanghuang@google.com>
 To: Yuyang Huang <yuyanghuang@google.com>
 Cc: "David S. Miller" <davem@davemloft.net>, David Ahern <dsahern@kernel.org>, 
@@ -93,88 +93,133 @@ Cc: "David S. Miller" <davem@davemloft.net>, David Ahern <dsahern@kernel.org>,
 	netdev@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-inet_dump_addr() and inet6_dump_addr() resume multi-part dumps from
-ctx->ifindex and ctx->ip_idx, the entry index on that device. If a
-round ends mid-device and that device is unregistered before the next
-recvmsg(), for_each_netdev_dump() moves to the next device. Because
-ctx->ip_idx is kept, the dump skips the first ip_idx entries of that
-unrelated device. If that device has ip_idx entries or fewer, the dump
-skips all of them.
+Put 1000 addresses on dummy1 so an RTM_GETADDR dump takes more than
+two rounds. Delete dummy1 between two recv() calls on a raw netlink
+socket, while the dump is still in dummy1. Check that the address of
+dummy2 is still returned. Test both IPv4 and IPv6.
 
-This affects RTM_GETADDR and RTM_GETMULTICAST for IPv4 and IPv6, and
-IPv6 RTM_GETANYCAST. The dump is flagged with NLM_F_DUMP_INTR except
-for IPv6 RTM_GETMULTICAST and RTM_GETANYCAST, where the loss is silent.
-
-When the loop reaches a device other than the one the dump stopped at,
-reset ctx->ip_idx. This mirrors dev_mc_dump() in commit ebff14be20c3
-("net: add AF_PACKET multicast dumps").
-
-Sashiko AI review found this pattern in the AF_PACKET multicast dump.
-Code inspection then found it here. Reproduced in virtme-ng: device A
-had 2000 IPv4 addresses. Deleting A after the first round of an
-RTM_GETADDR dump made the next device return 0 of 3 addresses. With
-IPv6 RTM_GETMULTICAST, it returned 0 of 2 groups without
-NLM_F_DUMP_INTR. With this patch, all entries are returned.
-
-Link: https://lore.kernel.org/netdev/178901169340.219967.5720246601361596190@kernel.org/
 Signed-off-by: Yuyang Huang <yuyanghuang@google.com>
 ---
- net/ipv4/devinet.c  | 7 +++++++
- net/ipv6/addrconf.c | 7 +++++++
- 2 files changed, 14 insertions(+)
+ tools/testing/selftests/net/rtnetlink.py | 83 ++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
 
-diff --git a/net/ipv4/devinet.c b/net/ipv4/devinet.c
-index 1e9d988849c9..ab56ef5ee569 100644
---- a/net/ipv4/devinet.c
-+++ b/net/ipv4/devinet.c
-@@ -1933,6 +1933,7 @@ static int inet_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
- 		int ip_idx;
- 	} *ctx = (void *)cb->ctx;
- 	struct in_device *in_dev;
-+	unsigned long s_ifindex;
- 	struct net_device *dev;
- 	int err = 0;
+diff --git a/tools/testing/selftests/net/rtnetlink.py b/tools/testing/selftests/net/rtnetlink.py
+index 5534ade056a5..0228057bcbee 100755
+--- a/tools/testing/selftests/net/rtnetlink.py
++++ b/tools/testing/selftests/net/rtnetlink.py
+@@ -1,8 +1,10 @@
+ #!/usr/bin/env python3
+ # SPDX-License-Identifier: GPL-2.0
  
-@@ -1960,7 +1961,13 @@ static int inet_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
++import os
+ import socket
+ import struct
++import tempfile
+ import time
+ from lib.py import bkg, ip, ksft_exit, ksft_run, ksft_eq, ksft_ge, ksft_true, KsftSkipEx
+ from lib.py import ksft_in, ksft_not_in, ksft_not_none
+@@ -18,6 +20,12 @@ ETH_TEST_MULTICAST = bytes.fromhex(ETH_TEST_MULTICAST_STR.replace(':', ''))
+ ETH_PEER_MULTICAST_STR = '01:00:5e:02:02:02'
+ ETH_PEER_MULTICAST = bytes.fromhex(ETH_PEER_MULTICAST_STR.replace(':', ''))
  
- 	cb->seq = inet_base_seq(tgt_net);
++NLMSG_ERROR = 2
++NLMSG_DONE = 3
++RTM_GETADDR = 22
++NLM_F_REQUEST = 0x1
++NLM_F_DUMP = 0x300
++
  
-+	s_ifindex = ctx->ifindex;
- 	for_each_netdev_dump(tgt_net, dev, ctx->ifindex) {
-+		/* The device the dump stopped at is gone, do not
-+		 * skip entries of the next one.
-+		 */
-+		if (dev->ifindex != s_ifindex)
-+			ctx->ip_idx = 0;
- 		in_dev = __in_dev_get_rcu(dev);
- 		if (!in_dev)
- 			continue;
-diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
-index 0c4f0a0ad451..28870650f928 100644
---- a/net/ipv6/addrconf.c
-+++ b/net/ipv6/addrconf.c
-@@ -5500,6 +5500,7 @@ static int inet6_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
- 		unsigned long ifindex;
- 		int ip_idx;
- 	} *ctx = (void *)cb->ctx;
-+	unsigned long s_ifindex;
- 	struct net_device *dev;
- 	struct inet6_dev *idev;
- 	int err = 0;
-@@ -5528,7 +5529,13 @@ static int inet6_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
- 	}
+ def _users_for(rtnl: RtnlAddrFamily, family: int, grp: bytes, ifindex: int):
+     """Return mc-users for grp on ifindex, or 0 if absent."""
+@@ -173,6 +181,80 @@ def dump_mcaddr_l2_check() -> None:
+                     "target-netnsid did not dump the peer device")
  
- 	cb->seq = inet6_base_seq(tgt_net);
-+	s_ifindex = ctx->ifindex;
- 	for_each_netdev_dump(tgt_net, dev, ctx->ifindex) {
-+		/* The device the dump stopped at is gone, do not
-+		 * skip entries of the next one.
-+		 */
-+		if (dev->ifindex != s_ifindex)
-+			ctx->ip_idx = 0;
- 		idev = __in6_dev_get(dev);
- 		if (!idev)
- 			continue;
+ 
++def _dump_addr_ifindexes(family: int, after_round) -> list[int]:
++    """
++    RTM_GETADDR dump on a raw socket, so that after_round() runs between
++    two rounds. Return the ifindex of each address.
++    """
++
++    ifindexes = []
++    with socket.socket(socket.AF_NETLINK, socket.SOCK_RAW,
++                       socket.NETLINK_ROUTE) as sock:
++        sock.send(struct.pack("=LHHLLB3xI", 16 + 8, RTM_GETADDR,
++                              NLM_F_REQUEST | NLM_F_DUMP, 1, 0, family, 0))
++        while True:
++            buf = sock.recv(65536)
++            off = 0
++            while off < len(buf):
++                length, msg_type = struct.unpack_from("=LH", buf, off)
++                if msg_type in (NLMSG_DONE, NLMSG_ERROR):
++                    err = struct.unpack_from("=i", buf, off + 16)[0]
++                    if err < 0:
++                        raise OSError(-err, os.strerror(-err))
++                    return ifindexes
++                # ifa_index of the ifaddrmsg after the 16 byte nlmsghdr
++                ifindexes.append(struct.unpack_from("=I", buf, off + 20)[0])
++                off += (length + 3) & ~3
++            after_round(ifindexes[-1])
++
++
++def _addr_dump_unregister(family: int, addrs: list[str], addr2: str) -> None:
++    with NetNS() as ns, NetNSEnter(str(ns)):
++        ip("link add name dummy1 type dummy")
++        ip("link add name dummy2 type dummy")
++        idx1 = socket.if_nametoindex("dummy1")
++        idx2 = socket.if_nametoindex("dummy2")
++        with tempfile.NamedTemporaryFile("w", encoding="utf-8") as f:
++            f.writelines(f"addr add {addr} dev dummy1\n" for addr in addrs)
++            f.flush()
++            ip(f"-batch {f.name}")
++        ip(f"addr add {addr2} dev dummy2")
++
++        deleted = False
++
++        def del_dummy1(last_ifindex):
++            nonlocal deleted
++            # The next round is queued before recv() returns, so dummy1
++            # needs more addresses than the first two rounds can hold.
++            if last_ifindex == idx1 and not deleted:
++                ip("link del dummy1")
++                deleted = True
++
++        ifindexes = _dump_addr_ifindexes(family, del_dummy1)
++        ksft_true(deleted, "dump did not stop in dummy1")
++        ksft_eq(ifindexes.count(idx2), 1, "dump skipped the dummy2 address")
++
++
++def dump_addr_unregister_check() -> None:
++    """
++    Delete the device an IPv4 address dump stopped in. The dump must still
++    return the address of the next device.
++    """
++
++    addrs = [f"10.1.{i // 256}.{i % 256}/32" for i in range(1000)]
++    _addr_dump_unregister(socket.AF_INET, addrs, "10.2.0.1/24")
++
++
++def dump_addr6_unregister_check() -> None:
++    """
++    Delete the device an IPv6 address dump stopped in. The dump must still
++    return the address of the next device.
++    """
++
++    addrs = [f"2001:db8:1::{i:x}/128 nodad" for i in range(1000)]
++    _addr_dump_unregister(socket.AF_INET6, addrs, "2001:db8:2::1/64 nodad")
++
++
+ def ipv4_devconf_notify() -> None:
+     """
+     Configure an interface and set ipv4-devconf values through netlink
+@@ -493,6 +575,7 @@ def ipv6_verify_inter_scope_addr_order() -> None:
+ 
+ def main() -> None:
+     ksft_run([dump_mcaddr_check, dump_mcaddr6_check, dump_mcaddr_l2_check,
++              dump_addr_unregister_check, dump_addr6_unregister_check,
+               ipv4_devconf_notify,
+               ipv6_route_del_reason_expired,
+               ipv6_route_del_reason_ra_withdrawn,
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
