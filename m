@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841410;
-	b=DQlIf5+8ADb6tLz3UfxKALZo+UPUuKAq/r0yBP2f7I348o9/RjGWtSYB5kPcW0VouWwy
-	 CDRSZMuR74kRBvLfwpRSC/4yEfX3sXYQAK8bS9wOxl/2anhWaQO3eagdDZ297VLDagzIr
-	 BUM0sJoulb0eEE+ew7yLg9nYYMnLNviU3kfQNnTXTulEm57AQAWp2Rz9Dg+pMw5pDw/UZ
-	 H4KZKDhio7CwaRrwUYWy60DyY4UvZdXZr2k0/SjBtlxVkPJPLGx9VLA+0iU10hFbFDhAh
-	 WlfJfKI5RcVob1+aFC4e2rMGTdo6k5R3GI7pIE07m84ZN5BL3i9m1lVCH6n2NS3S06Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841410;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796841416;
+	b=ZTJj88rt5xpo83orXtFzhuYLB0eoBk8aDGjq4lOeU9ZgfkOtlQCv30LnUcQa+VxjvzCT
+	 Fj6JEuF5aXoPF2AdwFJlSwiVROzlfgplYdHMyPRvYZKdFzIOUzYMTJruDi9Xwer2tQ9iX
+	 Ge1EcfFYQBP0lzk52+9UapSXlNE4oIi8q4GTxT9dVRwVLTA6/a0xLvSVmNVtH0sJLlUfT
+	 72e8CNtFd+z1S6rI97guq4/Ssu9CCvGemjxHZlXVqZyLoHLLhQHJzVWAFU63F5XqoP4xW
+	 hYpKb2b+f49XRCR0zPqPtbCZTWwYXKBd3B239qIZDaZdy59O0OCZ6cGyipskzdhbPeg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841416;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1pjBsz8ZANK5/7z+l0bWzD6OnHsplqe1VdGmtxCLIZw=;
-	b=yAVYdV6LaXWY+JwPuL8bUjRcu/J/gzc4mmVnGvCI3+hjXyV5NQq8gJY/TzAvtw5XO6NG
-	 WORssn294IH4TBwS13hqm9TASNq5Skn+6hl/tDROnGvzTCuWqtsSHlVQqCv60lgI7NAM0
-	 xppb8uImIOXRqjaYLXZ/xc3IN88qZKgxC9u9R4PyEJnWNWo41RI28Pjk5FEQbBzsqykX7
-	 rA9iLKBgoixLIN5kplgTkdbc9BbB+y12NKbR/pQtfZrgEqGUBol7B5mo8fInpAJwO1z3x
-	 D8DcNHO7Dfr2TCU0jWgnb+DJabMx0nXxxiuIzIDFq3KUgCrBMT9+HXvnqmt/Ij3oksg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Rm9cXYkaCOU5Z1CGqm9R9EvWFLXaHmnwwXAnxNyN34A=;
+	b=0bagxaH301E02/Hvx7HFRSDywF0IppcrW6xNnw9oD7jPp0uGqoAl/8nP/+qSjKfDo6cj
+	 Mlh9MDNQSAFgujXS9nTcFuvVA5bKhm8PUKxFWWKvR+xT7/2HH5WmdvkJ+8WI94zFyu1Xn
+	 7BT04N6fk4EyVLt9BTgw8k3EBHb7/V6w4MIOnbsG0zMT6NvmBedDMdv4l1hOLgkQ3go4L
+	 +5xpLrq0gCtR5wzrVPAYrFChLhRQUOdAyeC94EzFP/6r6/1Ch8aiye2UHpQsLAXCB80RH
+	 vTQ6nLITkzbp4PyWigcAUe2UKMlW+fWcHoO5dErCcxPrTtr+hmmMvpEk/Y2aCUGbyVA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EHrfoFrN;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gyi/z1xa";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB207606A31A
-	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 18:36:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB207606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C094606A31D
+	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 18:36:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C094606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EHrfoFrN
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-170135e43c7so2190694c88.0
-        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 10:36:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gyi/z1xa
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so8902495e9.3
+        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 10:36:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796841415; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AdRr26X48jSUwOo+tJZ6NltLTLDxIH+/e2n3EdMCIAHVPqy8213WPcJu5L2cIAb+Bq
+         /wo+Gj79ei6crmSZRzcMXjYwHB4Gh5sj7xSAQNoj+JjzDp3599VTZSdkhtZ6Tmo+Apd5
+         pewt7A08aYtFp0LPmyz3tICgMJyMnxzxBV0eWYpdO42zHeJzjXaTxTqRnZomWbMRm6u9
+         HEKHrZOf13T+uj/TPNptMknR+/RciFKXQF0x/ft/y+5S3kQ1REoZ2FZCZCE2uHcMEFiX
+         vIAYpQ26X7t3cJqGeLkLlJX2XvfCzFD3M6SOCLi5UhZvxwgNbx4wva+mQwGiA2Dj3+Cw
+         OkVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Rm9cXYkaCOU5Z1CGqm9R9EvWFLXaHmnwwXAnxNyN34A=;
+        fh=nB1RIM6Ts0qXaFSWZwWcWYavrp/ACpESYnIQXytMvE0=;
+        b=ZIgxo1+9NTB/552mittCD/ryli3vQCus4Nc43ge8qcZYmnsI6LvJ7kghovVIeeliJ4
+         EeGM0LfKV7FxwxXnx2IUMDJZsnZqrP+YlxcPYlNgp35pxdCqd03v4OIUWVDyz7GZDApy
+         ljGPCNjN94s7W0Yj6kcxT0H77XF+GzM3G11v7zOMtnWrCUblX3cMH7IYfA/6FN0svB4V
+         40qCRrjEg9wod9ZQWhQSe6t4ehcOBayfcw4BmRLRLQxp04AHM0VElPEWeHTW8BLILx1e
+         fqUS3OgoVTUvEbJJtgk0yQtcvF5jFD5NKOVaMOthggW/P8oZ+7pvwVmcjQKhpiuh08yl
+         aB7w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796841409; x=1797446209; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1pjBsz8ZANK5/7z+l0bWzD6OnHsplqe1VdGmtxCLIZw=;
-        b=EHrfoFrN2PA39/dlUapdrA2y+KtFgvgzupeoZShJGICT1eBi5XM4ZvBaWqAr9eG18L
-         NVirgERoEZPkNHpDUvhMmvbeG7AiesPBj5r+vB4wK6D1b1ZsEjtStb33s0tRBZkyO2wh
-         PSg6/VL6VkmnKWzxXDi6AeOs6rET43/C/Ur2lubrXkS0uxAXAz2uhHxTdIgwU68M4IiR
-         Pgeovq0l4BAns2Rf3xYFdbwblpLFJHtrVzj5kiw+Yc3sR42xzqA7y87ssiJx0nSPUC3e
-         Gqj5z+TiAhPSI14ffzN6KrWU6vWWpf3ttSD5O67a8IAELiVZPBMlTyFngeiWQXbCm3Tp
-         S8RA==
+        d=gmail.com; s=20260707; t=1796841415; x=1797446215; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Rm9cXYkaCOU5Z1CGqm9R9EvWFLXaHmnwwXAnxNyN34A=;
+        b=gyi/z1xaRWaNWdlZuVsqaVnfv0ot1MyBeMleJg5B/5wpO/RJcL5pvwQ8aRJwZ1qkxH
+         ejDHi5C4B40zsYlgwrqjH2p4JBm7+qDeb2v9TOgRYAmlYflK09RYjRVBjmZdBhA7DIWc
+         OihiyYAd/bwMLQ+JG+vs9EhIIauDIa/Kf8NramO0FDaAvr2zeIoKNTd2ixLbg3VGX/15
+         R3TW56mciPmhGSEp2hbtMNcbZ4TtU2PbBuhONmqsHy7Cxdi0Vm3/I81IsLBP/kcFX+6C
+         1XVJjznmTq/ZJgR/ER0iE++3mtoc1/J2p+FDc5TO/stb/vo1qV6zFrcWD8IWEglhGJv6
+         96rA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841409; x=1797446209;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:sender:x-gm-gg
+        d=1e100.net; s=20260707; t=1796841415; x=1797446215;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1pjBsz8ZANK5/7z+l0bWzD6OnHsplqe1VdGmtxCLIZw=;
-        b=geJmVb/D6zKOCgNmkH73nFWmzvH8lKRjsuF6e37dJkPd1tPwANDS5EekagBGTslDNi
-         B3NQ42F9aZxoEtQEgEzF6WOaaJb+DQY1Kxc+Bt9IlmeAMlVL1ruqUQOBisI94c1QCBZp
-         i8G7qgDqmH3EVYXjd3Uv0EMZPBquf3usaMoyGjuRTbXHttFw0VnlXbHgk+OBM0CqK4cY
-         3p73V14mB4a7CEx5qzTE+vAiUX9GLUy4mhuP4TC6z8ZH9hwBo9BzT1fdXeImbc7vVlwz
-         2F7d/pe+N5Gs3Tww582XDjECA0OZO9PHc8EZQpiksOTvtnxuNbQkQ8A73Vc4sNVVRiae
-         +HgA==
-X-Gm-Message-State: APuU4Z8WrhsuDL0wjai3lqUSlWc/IWgbkUimd+yapOfxQjixy6bGd0DG
-	wMu3cwZbNRSMpvENjeo0kwe0NDSYFxm36hASBHxoQ9QwzZJIZQzgHY53
-X-Gm-Gg: AZFdTZe7f5djHfOKxKQv3NsAFcy/X7OhhwOPX+7+dVEypz3hm2Y2qr+GBSxCvVLv9j8
-	kdBjRmyMWN+bMBoaZjOXCUqBPVQaSh1oUM2Tlb9/z3cgKBX2vuzTUNer3hqeVSU/8NFCHGHPpqM
-	mbnwv2I8EEStOn9SyYQ1AZ/xzC5iGm5UZLR6pesjktjITs4XQhqz+UsZJorNuvPISytC9l2ztMa
-	Dgkb3nwWBMX8gUQHyYkPOWI68aY+If3YVxg5c0rkv10C2JorGMefDh10cDUCSz3dg9nDa9/+XfV
-	980OTnjJFZqTAPd7A0DaazxXMkjff7We1aEvTi2KqWKMXwAdqukDOz1GmsP2cFKuJrfdMKNyycI
-	zWYLP9YmQ0t2GwOImlKlkCAyg38HsbFAM7KJokJjsMEB48lyG3fTddcZEx5qvygapxlky5/QWPK
-	5lMK9vW//GB7TZ6kGi/KmhUdcvazljcoS+GLv5c8GYkxwIKj+7f++y/15AFjRf0C4p5rWxuRPDb
-	JuKMMiY438K+gGC4RYZxI/7U6jO0aYJszpiS2d27wNeo/2RWlxQlxKkN92TshYUWsSiEenbgwVj
-	yLU8NfXAC+NF0HW1MVX3HZhOTLEMySMNBASwyDgq5W6zGNf2mzr7xwIDLsefYzfmYwS92yi9zVZ
-	daqlEAMTmbg==
-X-Received: by 2002:a05:701a:ccc9:10b0:1b5:c1c7:6a41 with SMTP id a92af1059eb24-1b5fe85d29bmr2816944c88.23.1796841408793;
-        Wed, 09 Dec 2026 10:36:48 -0800 (PST)
-Received: from mariano-dell.taild6b28d.ts.net ([190.246.206.79])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe689c7esm12624064c88.10.2026.12.09.10.36.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:36:48 -0800 (PST)
-Sender: Mariano Baragiola <mariano.ignacio.baragiola@gmail.com>
-From: Mariano Baragiola <mbaragiola@linux.com>
-To: netdev@vger.kernel.org
-Cc: linux-kselftest@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	shuah@kernel.org
-Subject: [PATCH net v2] selftests: net: hsr: reject duplicate ping replies
-Date: Wed,  9 Dec 2026 15:36:44 -0300
-Message-ID: <20261209183644.2085488-1-mbaragiola@linux.com>
-X-Mailer: git-send-email 2.52.1
-In-Reply-To: <CAEEjyQDMPn9F5sWsGYWPaOkE42vZ7VhVVfUjquRRC4J9XZEE0Q@mail.gmail.com>
-References: <CAEEjyQDMPn9F5sWsGYWPaOkE42vZ7VhVVfUjquRRC4J9XZEE0Q@mail.gmail.com>
+        bh=Rm9cXYkaCOU5Z1CGqm9R9EvWFLXaHmnwwXAnxNyN34A=;
+        b=jXUCeid+vQPWnxGYNshHDXEusjfAZn1gKKXfw95Aoko7E3+0orDSHn1gHxQ2arsL3f
+         FS/b6o+wG8Uoluq7z4JCJfz2XwahGMkRTfoA5irb1zFHbSyrwz20FGuK7E0+IJ9dStdn
+         wnKAuroYjOfckC/a+rDZio4pPl0h2ZxssxD7D0S3O/foDuGs/5DQvtsPR/WJuWMK/57E
+         i8O/cCzOfIH/dxDSjSGHfixpXz9A/9be/gShlRzbf185POXs4KRobkXAIO1MfLdn/vB1
+         2lUqVsK0oztsMu2M4y7e+Fz99MJ9p4xWzKU36qMy2gkcw7/f51gxu/CZUsDev4uFlrjC
+         OEwg==
+X-Forwarded-Encrypted: i=1; AL+hErGWA5koZ+3kkzTbh45ruCmt17NU13L344KkSd24waabR/GaVlbEeyHKK85GgyIQK3T5SDlmEh0j9SwP5Sd9a8E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/wy9CufvYPDI9hJe0W8yWhX+Nmwd9KzBmvoPe+2Q4RlRwCw30S
+	aG2FYpZuSxgvknV7do4MqHIaocLPB8hvyJPFA1hVu4TXaccvtU9fKyL7K19XGCMEzCHizcxa8oi
+	+qT3dhD+rufiuzcUAfsDS/c3faAjUveQ=
+X-Gm-Gg: AZFdTZfpm65BEY/WuQsAKSnFiBilh0MEU0s6B0CrukVLX91d6Uby+tEcUGeN0FefOFk
+	+5bN0iyZ/QBb4FpPPua65hMIKWlXM5lEOmwqQagELi1h9m65q04Vbx4p3eQ4BTM19wLiOe6bmD8
+	3znK+8KghGSQ+03i04SJKbyLfseqxSQ+HAPAyE+aQfi2MyCqn+f17EevE7e1Q68T+JllN3DNbfw
+	pqV/vC3xpOOlTQCACLiHSJORoszqSmUEjYkT1u9quLxE+8RTQPX/uexa8SGxeVB6VReb2T4f/vB
+	PgSBNKPGWdsAUu7Otma98gV296v4J87CdgABowNLXKUt3dsMnSC5QBYSGBV1Tv4yGUr3y5uOh06
+	dBtWcWUZx/6sxITzCw1GIcBzNEixiFa9bCdplHIRuFmNXLjgUsjA7LxIkpqbp2JI3hOyB4cMbY5
+	XRv6eEPLu409i6uCkSyw==
+X-Received: by 2002:a05:600c:a309:b0:4bb:a9f7:681 with SMTP id
+ 5b1f17b1804b1-4bc0ecc7b29mr57204745e9.3.1796841414453; Wed, 09 Dec 2026
+ 10:36:54 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,65 +105,46 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261204065906.1256-1-denghaowen59@gmail.com> <20261204065906.1256-2-denghaowen59@gmail.com>
+ <CAEf4BzaYgGrBnLxRGnjeCK-gEUb7X1Tg8NpHpB4=9P+SrUSUrw@mail.gmail.com> <CAH8Ge91mRo-jSJ4LEg4vs_UwPiwVUX4vQWk2xhizSHpbt8pP+Q@mail.gmail.com>
+In-Reply-To: <CAH8Ge91mRo-jSJ4LEg4vs_UwPiwVUX4vQWk2xhizSHpbt8pP+Q@mail.gmail.com>
+From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Date: Wed, 9 Dec 2026 10:36:42 -0800
+X-Gm-Features: Aa3M54oEBluuhkVjrpsrJhzIvxjV2-6RoYyPXktXvNVLAGE2owtwT9jJgG8XcMk
+Message-ID: <CAEf4BzYqC6rbvtqn5HDsHM5mk-GAB+y2E75BKU6rxDeJhPSCUg@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v2 1/2] libbpf: Fix integer matching in CO-RE relocations
+To: emerard <denghaowen59@gmail.com>
+Cc: bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, ast@kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, 
+	martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev, 
+	jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev, 
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	deso@posteo.net
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The output normalizer in do_ping_long() discards ping's duplicate
-counter. A summary with ten replies, one or more duplicates, and no
-loss can therefore pass even though the test says that it rejects
-duplicates.
+On Sat, Dec 5, 2026 at 1:38=E2=80=AFAM emerard <denghaowen59@gmail.com> wro=
+te:
+>
+> On Fri, Dec 4, 2026, Andrii Nakryiko wrote:
+> > should we just special-case "char" or "* char" explicitly?
+>
+> I checked v2 with both BTF signedness values for plain char. It
+> matches signed char when plain char is encoded as signed, and
+> unsigned char when plain char is encoded as unsigned. So the match
+> can change with the compiler's plain-char setting.
+>
+> I'd move integer matching before the common name check. For the
+> exception, I'd special-case plain char only: if either BTF name is
+> "char", require both names to be "char" and the sizes to match,
+> regardless of signedness. Other integers would still match by size
+> and signedness. That keeps the bool/u8 and long/long long cases.
+>
 
-Gemini 4 Neon in Antigravity CLI found the bug during code review.
-Confirm it with a live veth pair and netem, without changing the kernel:
+I think it makes sense
 
-  ip netns add a; ip netns add b
-  trap 'ip netns del a; ip netns del b' EXIT
-  ip link add va netns a type veth peer name vb netns b
-  ip -n a addr add 192.0.2.1/24 dev va
-  ip -n b addr add 192.0.2.2/24 dev vb
-  ip -n a link set va up; ip -n b link set vb up
-  ip netns exec b tc qdisc add dev vb root netem duplicate 100%
-  cd tools/testing/selftests/net/hsr; source ./hsr_common.sh
-  do_ping_long a 192.0.2.2
-
-iputils reported 10 received replies and 9 duplicates. The unpatched
-helper returned success. Reject a positive duplicate counter separately
-for both iputils and BusyBox formats. Keep the existing normalizer for
-other ping summary differences, and include one more field so an
-explicit zero duplicate count remains valid.
-
-The same live reproducer failed as expected after the change. A clean
-veth run passed. Live BusyBox duplicate and clean cases behaved as
-expected. Eighteen format fixtures passed. hsr_ping.sh, prp_ping.sh, and
-hsr_redbox.sh passed against the host kernel; hsr_prp_redbox.sh skipped
-because that kernel lacks PRP RedBox interlink support.
-
-Fixes: 40b90bf60ce1 ("test: hsr: Extract version agnostic information from ping command output")
-Signed-off-by: Mariano Baragiola <mbaragiola@linux.com>
----
-Changes in v2:
-- Rebase onto the current net tree.
-- Resend without transport line wrapping; no code changes.
-
- tools/testing/selftests/net/hsr/hsr_common.sh | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/tools/testing/selftests/net/hsr/hsr_common.sh b/tools/testing/selftests/net/hsr/hsr_common.sh
-index 1dc882ac1c7..9c94597b0ac 100644
---- a/tools/testing/selftests/net/hsr/hsr_common.sh
-+++ b/tools/testing/selftests/net/hsr/hsr_common.sh
-@@ -50,9 +50,10 @@ do_ping_long()
- 		return 1
- 	fi
- 
--	VAL="$(echo $OUT | cut -d' ' -f1-8)"
-+	VAL="$(echo $OUT | cut -d' ' -f1-9)"
- 	SED_VAL="$(echo ${VAL} | sed -r -e 's/([0-9]{2}).*([0-9]{2}).*[[:space:]]([0-9]+%).*/\1 transmitted \2 received \3 loss/')"
--	if [ "${SED_VAL}" != "10 transmitted 10 received 0% loss" ]
-+	if [ "${SED_VAL}" != "10 transmitted 10 received 0% loss" ] ||
-+	   [[ "${OUT}" =~ [[:space:],][+]?0*[1-9][0-9]*[[:space:]]+duplicates?, ]]
- 	then
- 		echo "$netns -> $connect_addr ping TEST [ FAIL ]"
- 		echo "Expect to send and receive 10 packets and no duplicates."
--- 
-2.52.1
-
+> Does that match what you and Alexei had in mind? I can add tests
+> for the mixed char cases in v3.
+>
+> Thanks,
+> Haowen
