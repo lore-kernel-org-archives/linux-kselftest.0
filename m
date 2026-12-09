@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.33
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809032;
-	b=PGKBOa6HitpORYK+86BHohk9QLZnAmvzPpiX1K45VDXm4MIt0qbaIzDcrhSsHaUwp2MD
-	 r3qJX5MWcXNomH6wW1EnMYZ9xnkW6Iq4HTw6fBdQbKbhEYLxe6n2e+x6zAtWob55yswH5
-	 VqE2wGpL6iZHHog92FwzEE+55R6KspxwYO7Hp+FdEu5aR6hNcZzdK+hLgtFxkLmGli+ey
-	 XJS66y5WxuxgSysbHIlO1zbLJAtNLMMCGRYqP/tRIfOf5bZ2P//dh4C49QVRx28fEMmsP
-	 P66IWaXFRxTPWIKnB1v7c1CPU18roQ2wXAeaAA5+H+dP6mwN8YxcHgthc66FLQkQWsQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809032;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=NFhPx6NcxROktP+Ohwjk/hJCPjz9VLtKb9LnTtvHk3A=;
-	b=mFc6k1Xm1bHqAc/YecAl08edvHpBv+g8KNDNQTARwJ/cuHW28fGWMSW6ukQ024yWqttr
-	 T1Zo6WxEoI9g84mr4qtItahm8BkAuBGtsEvhk9Ue3Aui3D+hQdAZKdLt2XxsW5UvZuCnO
-	 LOQ8UM5UGm1ckdulK3wx9amD4JmqV1WGAMoLZxvUJzRSdoUL7TKMErRmEQw61aQG3S9Ch
-	 A72RHJPZQg2L2yuMD9W0WLQtWh/wKv3ULVp62PyQJB27Mb71R6XUym1OWBJ9v7xrRoT29
-	 Ee1ho+C3H431qCMVv2l8jxze6OtOAOOclCJthOOOhuLUGeoaNtYevaBH7l2C51+/xxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uCeIItK8;
-	arc=none smtp.remote-ip=95.215.58.33
-Received: from mta1.migadu.com (out-33.mta1.migadu.com [95.215.58.33])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796809156;
+	b=p67j+e8WdDn4gUSgnV3qChh86zlwVqEOitil6JC7+zPtRXw+K5/KO2z+XXXJUoGfJesG
+	 Yp8AQuvbjhtUxLgwPv2vYE1BADth804PEtaL/4AGR+TOdZbuWKvyzPf33GU2zP0uBLJiW
+	 sP+ichQkNHBV3kjoTMyE91gjTDyYiyqSmsgYTC8VaoyXUprngBCd9qKNwxxmRY+N2Toes
+	 cCiulMvl5evrji0/tIibbtO71m1nRKEv8w+N4So+sFAQiA8Kw0s8xUnuvmezojRFp/u5y
+	 usK+Z5LGDv9A/nvIAHEFteFohJb8fTHOwVHP69mfUxwNXNilD8flWOxA5PD6i/eQilA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809156;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=CGFo+RmexO/ZD7VkIirLSFhFCDymICVsMHYvzhNswfM=;
+	b=BxxL0/XeARcjiVNNBhT52pj4GognwrucUBe4m8g2LLx64Mu0dzlr6PP4vZxuTYQmb/uY
+	 Fg8hTzj4OLP3L8JqyHuoAs2n6jZKDhuMVdWNJgQEaqsaSQGysgH/YlZi701Lgmm4vCa8o
+	 qOtNniDxg2AECCCMni+W22xL4L21fvGmosDvw7+831AQPwbf9XVZhZ3h6mFrt88qmBYob
+	 bsxFWyd2z0fqibu6hm8fLDg+3BfQDQM7C9BHD5008UpiNqmPeNcR/A5BdNfYw+DbO5gpL
+	 F90hVjhhMwefaspqbZKha9lpCeyv1WGTVbOg3Y2Nufq0v8pd3uh2yRlC3VgkmCWEptQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dyBJquKu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A44606A330
-	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 09:37:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42A44606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C82606A31D
+	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 09:39:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9C82606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uCeIItK8
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=gqlUT9YVowbSbeBt9MaEjUNbNtN/bM44IaxzEUxaVY0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796809029; v=1; x=1797413829;
- b=uCeIItK8dU1fgjkrDvyCAWvU9iZv5ZKTUmH5F0Ic61PcIBagBaWaj1ouENxSCB6CJX7fOumh
- q7zRUVFStir8iaos94EqkDyVc8S315Orf6Zpu6emBEju6Atz3IkGMjnXc5Dj1EmU5zBbJ+5JYZo
- 4X4J8ggaxVUMeDOxf7WSKqks=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 96b97669029bc932;
-	Wed, 09 Dec 2026 09:37:09 +0000
-X-Mizu-Trace-ID: 96b97669029bc932
-X-Migadu-Flow: FLOW_OUT
-From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Wed, 09 Dec 2026 17:36:01 +0800
-Subject: [PATCH net-next RFC 2/2] selftests: net: add SRv6 OAM psample test
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dyBJquKu
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so2591455e9.1
+        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 01:39:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796809154; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mOJuj0SsNw3oxTjKR1xcsJwrZ4Gxr9ICFG+VZU4XYblxSUKGyATaa6PXmgUb6I25VD
+         LMP3MRMFeP7hw7+C6y7GQ9v1ZdHXLGD+2swzFGua1Xr0xM375MJhaw12qVPxBoey7nsG
+         1x3KjGb6MyR8XETY8axSw8DDApLJjqyclJ1OgJoiH0q4xwSDSKYquS+du2OdkRAZaMns
+         MxKFZdFhZtwt38E9AmwcYWDmbZLPt7QU/DSblZZa4OsJVNyhguTuT2vicJwvSkkFWcQN
+         ihWg//uccs6jCdeB8KqQp8Mb83D3W+ypq2uAFOXvFF/ewBhxlwVOSZgRDBfAWF+5gNP5
+         CFFA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=CGFo+RmexO/ZD7VkIirLSFhFCDymICVsMHYvzhNswfM=;
+        fh=XwBGIoLBYIe3kBUEjO+oWk8k1zdB7VhyDUIWLAg/hNk=;
+        b=HKaOdlyZRxFBoRVw94jTZKszNwjjJASEcFejJ8wBxndfkLM7wX/bKQ2yBtvOTA0rqx
+         2mfHZN/YKFzqf3rcvqv2uWQsx++Z34J2/IOA//eLCnJCT/j8nFLe3lA2xO0lNaPhxBam
+         mwg7fFMaUefgsTusoNP8yz1hCu0r3dRpvIZEZ97IA0OgupSzh9XPUtjB9sFdQ60XikbJ
+         Q3dfFQwT+UD82sL4vCQr6vHtzSar6u8RZ71C0ubPBDGRtTfH3LVJYBMcGi/fFLp4BVfS
+         Cwnw8WUTMCsyaiPVNbEAhxLuofDcA1SQ0GXiCGf9WgQoHQDJms6i7BSH2eOgKyQFtnIC
+         q9uQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796809154; x=1797413954; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CGFo+RmexO/ZD7VkIirLSFhFCDymICVsMHYvzhNswfM=;
+        b=dyBJquKuBDlCmLT4y6WSJMNMYdJKVmQt1DhSQLLAJapq9jAJOMvS7qpow/Dgj28CcE
+         umHGgwYBE2uEGg7uTYVFkr+fkl4LuYjfAOcqsB+FAinpc/oTD2xqoIDwMUm6ZAKwnra3
+         jOVuZKgn4swStdVzz5oxIwsL4H9zbqF2wv3pf4zxEqY3+V5pmIVVKmyshpO0Rat4iVgJ
+         ll5kwadSObNWLe6Ev9CQA0bOFwElL2YHhjErsW3pKRb6V4P8bKwG7PENTlGxMFaZuW1l
+         BkaRSD4DbaikUl8xvHdbzcxHacVg+YbkvD4RNl8pf0CJIkoU3ZN2LxbmTxLZKdL8qBbY
+         Quvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796809154; x=1797413954;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CGFo+RmexO/ZD7VkIirLSFhFCDymICVsMHYvzhNswfM=;
+        b=hkXa64ePf9h3NV3Z32fXWLMnGPD2zN8SdVsUSRi3ZVP/QxjnoHTL2lsF2EfcjKl08O
+         PNmzigMhMElKp/Lck4j6hKjrsAwh4OPEBzsqXUEPN/LHdlmSrj/irHTTKViX0SYViR9l
+         1jyq6twsLbJuj9VY8525n+uw7mKKzRZz69KLRGM140adJf0oz78kvquHoRqDw7R1H8FL
+         efqHH1pfO3WJlRye7Aofm0t3jI38SZhwoQ5RwFsdBB+QfhgZI5nlIdglZr8/Hppf6qrs
+         yiQ+IA8BhY3iWTP0uhorvEUM6ZrIaU8NTH8pIJnVpa5jdSya2z10mulXr6uHJY11YJzQ
+         bAWQ==
+X-Forwarded-Encrypted: i=1; AL+hErF6ZR24ZlIeMNC5d5t2zabQ+knz6canyZw3hODLqHG7WZJ/DyyfnppLwKnFYES3CRvL4rLIxhtWs+9f69Jouvo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+033ErjT/Pf4k0aCw1LTA++SxQBY5qmCH77NsrVLYik1b4Ow9Z
+	2vXALcN/15xLt5rmaLW1hvqpSS7L+C9UwMeYXni1et5sKTwOXym/Qkc0iuTAjgvQuxgDUMI9Fkv
+	UzBFsEaKbNqXViGend8Eww4hBEUm9r5s=
+X-Gm-Gg: AZFdTZeJeOHUdwTUXJg1SjlZWKaCYOGCmTd4p+JYm4PM0V8Y1QaEKVHxCppoMByT+B2
+	B/58iJGdEiqmPPTPj5Bql2PqUWjjQ4WGwgzWIkxNNHJjG5bEIWpxKOZivduD/LVqv59MNSo/3fg
+	H/XH5aT6sbmLtP21WWhYOfKLFULSx3D1E1MF4rpCZOdlL73Q5e5o4slVfSevNolpfnmUAxkjec+
+	OiE9yzd52qy6Nw6CX+b7UXO9YYvaBrCIuLxnExdDGgPTDPoFJr1c1eB30IOlgAYUoGZaryDPkzT
+	a6ER3JkhIWQgiUQxoTaZICfTrto8mMMwzNWElwgS91ZjRtkFYMkPYNVV1OB4Q4+4zSQaCQfyOfR
+	xmxPmFMKOGhOVD2wgbaDDekLZYvqI6yPbAr95CsUpjBaWjZ8iCzLex1CgzpdzJ8Qb/NSvb8Gb2O
+	Hc/+I2pKeWItmxxgARYlmLqy2MIFzs2VtcdOAJWlId4uJ4UekL/FWAGQ==
+X-Received: by 2002:a05:600c:8b10:b0:4a3:59c9:a754 with SMTP id
+ 5b1f17b1804b1-4bc0ed294d9mr41900095e9.22.1796809153328; Wed, 09 Dec 2026
+ 01:39:13 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -59,510 +105,204 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-seg6_oam-v1-2-90b99b311215@kylinos.cn>
-References: <20261209-seg6_oam-v1-0-90b99b311215@kylinos.cn>
-In-Reply-To: <20261209-seg6_oam-v1-0-90b99b311215@kylinos.cn>
-To: "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>, 
- Ido Schimmel <idosch@nvidia.com>, Andrea Mayer <andrea.mayer@uniroma2.it>, 
- Andrea Mayer <andrea@common-net.org>, Shuah Khan <shuah@kernel.org>
-Cc: Hangbin Liu <hangbin.liu@linux.dev>, netdev@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Hangbin Liu <hangbin.liu@linux.dev>
-X-Mailer: b4 0.16.0
+References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
+ <20261201161815.1637481-12-kunwu.chan@gmail.com> <74127970-f09f-4ec1-928c-299191ebc56a@paulmck-laptop>
+ <CAN_Opa9=PsAZ0Di5DtJKFsGZieD-H05FdPGwuNmWSqi40NsvkQ@mail.gmail.com> <9667be50-a523-486b-bc77-b053d8dd6d80@paulmck-laptop>
+In-Reply-To: <9667be50-a523-486b-bc77-b053d8dd6d80@paulmck-laptop>
+From: KunWu Chan <kunwu.chan@gmail.com>
+Date: Wed, 9 Dec 2026 17:39:00 +0800
+X-Gm-Features: Aa3M54p7ofLpX_xbHDVr9PY2HjNZ0ebBpL2n30D965mlQ6ax_rusjtfWvtjr89s
+Message-ID: <CAN_Opa-MesChhfoDQRXXodkoQf+aHgCZiAtjNPAPAgFBYfi3jg@mail.gmail.com>
+Subject: Re: [PATCH 11/17] rcutorture: Add consecutive expedited waits per
+ writer iteration
+To: paulmck@kernel.org
+Cc: rcu@vger.kernel.org, dwmw2@infradead.org, jiangshanlai@gmail.com, 
+	josh@joshtriplett.org, work@onurozkan.dev, rostedt@goodmis.org, 
+	mathieu.desnoyers@efficios.com, dave@stgolabs.net, jfern@kernel.org, 
+	frederic@kernel.org, neeraj.upadhyay@kernel.org, boqun@kernel.org, 
+	urezki@gmail.com, qiang.zhang@linux.dev, puranjay@kernel.org, 
+	shuah@kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
+On Wed, Dec 9, 2026 at 8:43=E2=80=AFAM Paul E. McKenney <paulmck@kernel.org=
+> wrote:
+>
+> On Tue, Dec 08, 2026 at 03:20:40PM +0800, KunWu Chan wrote:
+> > On Tue, Dec 8, 2026 at 2:55=E2=80=AFAM Paul E. McKenney <paulmck@kernel=
+.org> wrote:
+> > >
+> > > On Wed, Dec 02, 2026 at 12:18:09AM +0800, Kunwu Chan wrote:
+> > > > The writer normally delays and publishes a new object between
+> > > > expedited waits. Allow multiple waits per iteration, defaulting to
+> > > > one. Advance the retired-object pipeline after every wait.
+> > >
+> > > This looks like it does what it says, but the commit log doesn't tell
+> > > use *why* it is doing what it says.  My guess it that you are looking
+> > > to get better test coverage on your new SRCU fastpath, but the commit
+> > > log should explicitly state this.  Especially if my guess is wrong!  =
+;-)
+> > >
+> > > Even if my guess is correct, I am missing how this completely tests
+> > > the interactions between the grace periods and the readers, given tha=
+t
+> > > the readers get the benefit of more than one grace period, which make=
+s
+> > > it less likely that a too-short-grace-period bug in the new fastpath
+> > > would be detected.
+> > >
+> > > Or am I missing something subtle here?
+> > >
+> >
+> > I had the idle SRCU fastpath in mind. You're right about the extra
+> > waits. After the first wait returns, the writer advances the object it
+> > just retired, so a reader still holding it can see its pipe count reach
+> > 2. The extra waits don't retire another object.
+> >
+> > If we keep one object replacement per burst, I'd use the following
+> > commit log in v2.
+> >
+> >     Exercise the idle SRCU expedited fastpath with back-to-back waits
+> >     from the same torture writer. Add gp_exp_burst so the writer can
+> >     issue these waits without the usual delay and object replacement
+> >     between calls. Keep the default at one wait per iteration.
+> >
+> >     Advance the retired-object pipeline after each wait. The current
+> >     object's pipe count stays at zero throughout the burst. If an extra
+> >     wait returns too early for a reader already holding that object,
+> >     the reader can exit during a later wait without the pipe-count
+> >     check detecting the short GP.
+> >
+> > Would you prefer that I publish a new object before each wait in the
+> > burst and skip only the usual writer delays? That would give each wait
+> > a freshly retired object for readers to check.
+>
+> Or randomly choose the burst size, ranging from zero to the specified
+> size, which would permit one run to test both extremes.
 
-Send an IPv6 Echo Request through an inline SRv6 policy with two End
-SIDs and set the OAM flag on egress. Subscribe to psample in the
-router namespace and verify the ingress interface, timestamp, and
-SRH before each End action.
+I went with that for v2. The writer still does the first wait before
+adding the old object to the retirement pipeline. I kept gp_exp_burst
+as the cap on the total, so with gp_exp_burst=3D64 the writer randomly
+picks 0 to 63 extra waits.
 
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
----
- tools/testing/selftests/net/.gitignore          |   1 +
- tools/testing/selftests/net/Makefile            |   2 +
- tools/testing/selftests/net/config              |   2 +-
- tools/testing/selftests/net/srv6_oam_listener.c | 278 ++++++++++++++++++++++++
- tools/testing/selftests/net/srv6_oam_test.sh    | 134 ++++++++++++
- 5 files changed, 416 insertions(+), 1 deletion(-)
+In one SMALL KVM run with that setting, 133 iterations did just one
+wait and 140 did all 64.
 
-diff --git a/tools/testing/selftests/net/.gitignore b/tools/testing/selftests/net/.gitignore
-index 83d68e2dd4ac..d8543592a39f 100644
---- a/tools/testing/selftests/net/.gitignore
-+++ b/tools/testing/selftests/net/.gitignore
-@@ -45,6 +45,7 @@ so_incoming_cpu
- so_netns_cookie
- so_reserve_mem
- so_rcv_listener
-+srv6_oam_listener
- stress_reuseport_listen
- tap
- tcp_fastopen_backup_key
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 4409ecaf0b5f..c51e5fbf5ab8 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -108,6 +108,7 @@ TEST_PROGS := \
- 	srv6_hencap_red_l3vpn_test.sh \
- 	srv6_hl2encap_red_l2vpn_test.sh \
- 	srv6_iptunnel_cache.sh \
-+	srv6_oam_test.sh \
- 	stress_reuseport_listen.sh \
- 	tcp_ecmp_failover.sh \
- 	tcp_fastopen_backup_key.sh \
-@@ -173,6 +174,7 @@ TEST_GEN_FILES := \
- 	so_netns_cookie \
- 	so_rcv_listener \
- 	socket \
-+	srv6_oam_listener \
- 	stress_reuseport_listen \
- 	tcp_fastopen_backup_key \
- 	tcp_inq \
-diff --git a/tools/testing/selftests/net/config b/tools/testing/selftests/net/config
-index dab62cdfa27b..28e13c1a5760 100644
---- a/tools/testing/selftests/net/config
-+++ b/tools/testing/selftests/net/config
-@@ -127,7 +127,7 @@ CONFIG_NFT_NAT=m
- CONFIG_NUMA=y
- CONFIG_OPENVSWITCH=m
- CONFIG_PAGE_POOL_STATS=y
--CONFIG_PSAMPLE=m
-+CONFIG_PSAMPLE=y
- CONFIG_RPS=y
- CONFIG_SYNC_FILE=y
- CONFIG_SYN_COOKIES=y
-diff --git a/tools/testing/selftests/net/srv6_oam_listener.c b/tools/testing/selftests/net/srv6_oam_listener.c
-new file mode 100644
-index 000000000000..b972543e0858
---- /dev/null
-+++ b/tools/testing/selftests/net/srv6_oam_listener.c
-@@ -0,0 +1,278 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <arpa/inet.h>
-+#include <errno.h>
-+#include <inttypes.h>
-+#include <linux/genetlink.h>
-+#include <linux/psample.h>
-+#include <linux/seg6.h>
-+#include <net/if.h>
-+#include <netinet/icmp6.h>
-+#include <netinet/ip6.h>
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <sys/time.h>
-+#include <time.h>
-+#include <unistd.h>
-+
-+#include "../kselftest.h"
-+
-+#define NETLINK_BUFFER_SIZE 65536
-+#define NSEC_PER_MSEC 1000000
-+#define MSEC_PER_SEC 1000
-+
-+static void print_timestamp(uint64_t stamp)
-+{
-+	uint64_t millis = stamp / NSEC_PER_MSEC;
-+	time_t seconds = millis / MSEC_PER_SEC;
-+	char utc[sizeof("YYYY-MM-DDTHH:MM:SS")];
-+	struct tm tm;
-+
-+	printf("timestamp=%" PRIu64 " ms", millis);
-+	if ((uint64_t)seconds == millis / MSEC_PER_SEC &&
-+	    gmtime_r(&seconds, &tm) &&
-+	    strftime(utc, sizeof(utc), "%Y-%m-%dT%H:%M:%S", &tm))
-+		printf(" utc=%s.%03" PRIu64 "Z", utc, millis % MSEC_PER_SEC);
-+}
-+
-+static const void *attr_data(const struct nlattr *attr)
-+{
-+	return (const char *)attr + NLA_HDRLEN;
-+}
-+
-+static unsigned int attr_len(const struct nlattr *attr)
-+{
-+	return attr->nla_len - NLA_HDRLEN;
-+}
-+
-+static const struct nlattr *next_attr(const void **data, int *len)
-+{
-+	const struct nlattr *attr = *data;
-+	int step;
-+
-+	if (*len < NLA_HDRLEN || attr->nla_len < NLA_HDRLEN)
-+		return NULL;
-+	step = NLA_ALIGN(attr->nla_len);
-+	if (step > *len)
-+		return NULL;
-+	*data = (const char *)*data + step;
-+	*len -= step;
-+	return attr;
-+}
-+
-+static void parse_attrs(const void *data, int len,
-+			const struct nlattr **attrs, unsigned int max)
-+{
-+	const struct nlattr *attr;
-+
-+	while ((attr = next_attr(&data, &len))) {
-+		unsigned int type = attr->nla_type & NLA_TYPE_MASK;
-+
-+		if (type <= max)
-+			attrs[type] = attr;
-+	}
-+}
-+
-+static int subscribe(int fd, struct nlmsghdr *reply, size_t size)
-+{
-+	struct {
-+		struct nlmsghdr nlh;
-+		struct genlmsghdr genl;
-+		struct nlattr attr;
-+		char name[NLA_ALIGN(sizeof(PSAMPLE_GENL_NAME))];
-+	} request = {
-+		.nlh = {
-+			.nlmsg_len = sizeof(request),
-+			.nlmsg_type = GENL_ID_CTRL,
-+			.nlmsg_flags = NLM_F_REQUEST,
-+			.nlmsg_seq = 1,
-+		},
-+		.genl = { .cmd = CTRL_CMD_GETFAMILY, .version = 1 },
-+		.attr = {
-+			.nla_len = NLA_HDRLEN + sizeof(PSAMPLE_GENL_NAME),
-+			.nla_type = CTRL_ATTR_FAMILY_NAME,
-+		},
-+		.name = PSAMPLE_GENL_NAME,
-+	};
-+
-+	const struct sockaddr_nl kernel = { .nl_family = AF_NETLINK };
-+	const struct nlattr *attrs[CTRL_ATTR_MAX + 1] = {};
-+	const struct nlattr *group;
-+	const void *groups;
-+	uint16_t family;
-+	int len;
-+
-+	if (sendto(fd, &request, sizeof(request), 0,
-+		   (const struct sockaddr *)&kernel, sizeof(kernel)) < 0)
-+		return -errno;
-+
-+	len = recv(fd, reply, size, 0);
-+	if (len < 0)
-+		return -errno;
-+	if (!NLMSG_OK(reply, len))
-+		return -EPROTO;
-+
-+	if (reply->nlmsg_type == NLMSG_ERROR &&
-+	    reply->nlmsg_len >= NLMSG_LENGTH(sizeof(struct nlmsgerr))) {
-+		const struct nlmsgerr *err = NLMSG_DATA(reply);
-+
-+		return err->error ?: -EPROTO;
-+	}
-+
-+	if (reply->nlmsg_type != GENL_ID_CTRL ||
-+	    reply->nlmsg_len < NLMSG_HDRLEN + GENL_HDRLEN)
-+		return -EPROTO;
-+
-+	parse_attrs((char *)NLMSG_DATA(reply) + GENL_HDRLEN,
-+		    reply->nlmsg_len - NLMSG_HDRLEN - GENL_HDRLEN,
-+		    attrs, CTRL_ATTR_MAX);
-+
-+	if (!attrs[CTRL_ATTR_FAMILY_ID] || !attrs[CTRL_ATTR_MCAST_GROUPS])
-+		return -EPROTO;
-+
-+	memcpy(&family, attr_data(attrs[CTRL_ATTR_FAMILY_ID]), sizeof(family));
-+	groups = attr_data(attrs[CTRL_ATTR_MCAST_GROUPS]);
-+	len = attr_len(attrs[CTRL_ATTR_MCAST_GROUPS]);
-+
-+	while ((group = next_attr(&groups, &len))) {
-+		const struct nlattr *entry[CTRL_ATTR_MCAST_GRP_MAX + 1] = {};
-+		const struct nlattr *name, *id;
-+
-+		parse_attrs(attr_data(group), attr_len(group), entry,
-+			    CTRL_ATTR_MCAST_GRP_MAX);
-+
-+		name = entry[CTRL_ATTR_MCAST_GRP_NAME];
-+		id = entry[CTRL_ATTR_MCAST_GRP_ID];
-+
-+		if (!name || attr_len(name) != sizeof(PSAMPLE_NL_MCGRP_SAMPLE_NAME) ||
-+		    memcmp(attr_data(name), PSAMPLE_NL_MCGRP_SAMPLE_NAME,
-+			   sizeof(PSAMPLE_NL_MCGRP_SAMPLE_NAME)))
-+			continue;
-+
-+		if (!id || attr_len(id) != sizeof(uint32_t))
-+			return -EPROTO;
-+
-+		if (setsockopt(fd, SOL_NETLINK, NETLINK_ADD_MEMBERSHIP,
-+			       attr_data(id), attr_len(id)))
-+			return -errno;
-+
-+		return family;
-+	}
-+
-+	return -EPROTO;
-+}
-+
-+static bool check_sample(const struct nlmsghdr *nlh, unsigned int sample)
-+{
-+	const struct nlattr *attrs[PSAMPLE_ATTR_TIMESTAMP + 1] = {};
-+	char src[INET6_ADDRSTRLEN], dst[INET6_ADDRSTRLEN];
-+	static const char * const expected_sids[] = {
-+		"cafe::2", "fc00::2", "fc00::1",
-+	};
-+	const struct icmp6_hdr *icmp6;
-+	const struct ipv6_sr_hdr *srh;
-+	const struct nlattr *data;
-+	const struct ip6_hdr *ip6;
-+	unsigned int srh_len, i;
-+	uint16_t ingress;
-+	uint64_t stamp;
-+	bool ok;
-+
-+	parse_attrs((const char *)NLMSG_DATA(nlh) + GENL_HDRLEN,
-+		    nlh->nlmsg_len - NLMSG_HDRLEN - GENL_HDRLEN,
-+		    attrs, PSAMPLE_ATTR_TIMESTAMP);
-+
-+	data = attrs[PSAMPLE_ATTR_DATA];
-+	if (!attrs[PSAMPLE_ATTR_IIFINDEX] || !attrs[PSAMPLE_ATTR_TIMESTAMP] ||
-+	    !data || attr_len(data) < sizeof(*ip6) + sizeof(*srh))
-+		return false;
-+
-+	memcpy(&ingress, attr_data(attrs[PSAMPLE_ATTR_IIFINDEX]), sizeof(ingress));
-+	memcpy(&stamp, attr_data(attrs[PSAMPLE_ATTR_TIMESTAMP]), sizeof(stamp));
-+
-+	ip6 = attr_data(data);
-+	srh = (const void *)(ip6 + 1);
-+	srh_len = (srh->hdrlen + 1) * 8;
-+	if (ip6->ip6_vfc >> 4 != 6 || ip6->ip6_nxt != IPPROTO_ROUTING ||
-+	    srh->type != 4 || sizeof(*ip6) + srh_len + sizeof(*icmp6) > attr_len(data) ||
-+	    sizeof(*srh) + (srh->first_segment + 1) * sizeof(struct in6_addr) > srh_len)
-+		return false;
-+
-+	icmp6 = (const void *)((const char *)srh + srh_len);
-+	inet_ntop(AF_INET6, &ip6->ip6_src, src, sizeof(src));
-+	inet_ntop(AF_INET6, &ip6->ip6_dst, dst, sizeof(dst));
-+
-+	printf("in_ifindex=%u ", ingress);
-+	print_timestamp(stamp);
-+	printf(" src=%s dst=%s\n", src, dst);
-+
-+	printf("  SRH next_header=%u hdrlen=%u type=%u segments_left=%u last_entry=%u flags=0x%02x tag=%u\n",
-+	       srh->nexthdr, srh->hdrlen, srh->type, srh->segments_left,
-+	       srh->first_segment, srh->flags, ntohs(srh->tag));
-+
-+	ok = stamp && !strcmp(src, "fd00::1") &&
-+	     !strcmp(dst, expected_sids[sample]) &&
-+	     srh->nexthdr == IPPROTO_ICMPV6 &&
-+	     icmp6->icmp6_type == ICMP6_ECHO_REQUEST &&
-+	     srh->segments_left == sample && (srh->flags & SR6_FLAG1_OAM) &&
-+	     srh->first_segment == 2;
-+
-+	for (i = 0; i <= srh->first_segment; i++) {
-+		char sid[INET6_ADDRSTRLEN];
-+
-+		inet_ntop(AF_INET6, &srh->segments[i], sid, sizeof(sid));
-+		printf("    SID[%u]=%s\n", i, sid);
-+		if (i < 3 && strcmp(sid, expected_sids[i]))
-+			ok = false;
-+	}
-+
-+	return ok;
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	const struct timeval timeout = { .tv_sec = 5 };
-+	union {
-+		struct nlmsghdr nlh;
-+		char data[NETLINK_BUFFER_SIZE];
-+	} buf;
-+	unsigned int remaining = 2;
-+	int fd, family;
-+
-+	fd = socket(AF_NETLINK, SOCK_RAW, NETLINK_GENERIC);
-+	if (fd < 0 || setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO,
-+				 &timeout, sizeof(timeout)))
-+		ksft_exit_fail_msg("Cannot open psample socket: %s\n", strerror(errno));
-+
-+	family = subscribe(fd, &buf.nlh, sizeof(buf));
-+	if (family == -ENOENT)
-+		ksft_exit_skip("psample family unavailable\n");
-+	if (family < 0)
-+		ksft_exit_fail_msg("Cannot subscribe to psample: %s\n", strerror(-family));
-+
-+	printf("Ready\n");
-+	fflush(stdout);
-+	while (remaining) {
-+		const struct nlmsghdr *nlh = &buf.nlh;
-+		int len = recv(fd, buf.data, sizeof(buf), 0);
-+
-+		if (len < 0)
-+			ksft_exit_fail_msg("Receiving psample: %s\n", strerror(errno));
-+
-+		for (; remaining && NLMSG_OK(nlh, len); nlh = NLMSG_NEXT(nlh, len)) {
-+			const struct genlmsghdr *genl = NLMSG_DATA(nlh);
-+
-+			if (nlh->nlmsg_type != family ||
-+			    nlh->nlmsg_len < NLMSG_HDRLEN + GENL_HDRLEN ||
-+			    genl->cmd != PSAMPLE_CMD_SAMPLE)
-+				continue;
-+
-+			if (!check_sample(nlh, remaining))
-+				ksft_exit_fail_msg("Unexpected SRv6 OAM sample\n");
-+			remaining--;
-+		}
-+	}
-+
-+	close(fd);
-+	return KSFT_PASS;
-+}
-diff --git a/tools/testing/selftests/net/srv6_oam_test.sh b/tools/testing/selftests/net/srv6_oam_test.sh
-new file mode 100755
-index 000000000000..d7ddf3b6ff9c
---- /dev/null
-+++ b/tools/testing/selftests/net/srv6_oam_test.sh
-@@ -0,0 +1,134 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# This test checks that an SRv6 endpoint mirrors a packet with the OAM
-+# flag set to a psample listener before executing its local SID behavior.
-+#
-+# Network topology
-+# ================
-+#
-+# +------------------------+                 +------------------------+
-+# |           hs           |                 |           rt           |
-+# |                        |                 |                        |
-+# | veth-hs (fd00::1/64)   +-----------------+ veth-rt (fd00::2/64)  |
-+# | egress: set O-flag     |                 | seg6_oam=1 on veth-rt  |
-+# |                        |                 | psample listener       |
-+# +------------------------+                 +------------------------+
-+#
-+# Routes and OAM marking
-+# ======================
-+#
-+# hs sends one ICMPv6 Echo Request to cafe::2 using this inline policy:
-+#
-+#   cafe::2/128 encap seg6 oam mode inline segs fc00::1,fc00::2
-+#       via fd00::2 dev veth-hs
-+#
-+# Inline insertion makes the original destination the final SID. The
-+# O-flag is set via ip link command.
-+#
-+# rt installs two seg6local routes on veth-rt:
-+#
-+#   fc00::1/128 encap seg6local action End
-+#   fc00::2/128 encap seg6local action End
-+#
-+# Expected samples
-+# ================
-+#
-+# The listener subscribes to psample in rt before hs sends the request.
-+# It expects two samples, one before each End action:
-+#
-+#   Current destination   Segments Left
-+#   fc00::1               2
-+#   fc00::2               1
-+#
-+# Both samples must contain the Echo Request from fd00::1, the ingress
-+# ifindex of veth-rt, a timestamp, and the same SRH SID list. The listener
-+# prints the SIDs in wire order: cafe::2, fc00::2, fc00::1.
-+#
-+# The test checks sample delivery. cafe::2 is used only as the probe
-+# destination, so an Echo Reply is optional.
-+
-+test_dir=$(dirname "$(readlink -f "$0")")
-+source "$test_dir/lib.sh"
-+
-+for cmd in ip ping; do
-+	if ! command -v "$cmd" >/dev/null; then
-+		echo "SKIP: $cmd is required"
-+		exit "$ksft_skip"
-+	fi
-+done
-+
-+if ! ip route help 2>&1 | grep -qo " oam "; then
-+	echo "SKIP: iproute2 SRv6 OAM support is required"
-+	exit "$ksft_skip"
-+fi
-+
-+if [[ $EUID -ne 0 || ! -e /proc/sys/net/ipv6/conf/all/seg6_oam ]]; then
-+	echo "SKIP: root and SRv6 OAM support are required"
-+	exit "$ksft_skip"
-+fi
-+
-+LOG_FILE=$(mktemp /tmp/srv6_oam.XXXXXX)
-+listener=
-+
-+listener_ready()
-+{
-+	grep -qx Ready "$LOG_FILE" || ! kill -0 "$listener" 2>/dev/null
-+}
-+
-+cleanup()
-+{
-+	if [ -n "$listener" ]; then
-+		kill "$listener" 2>/dev/null || true
-+		wait "$listener" 2>/dev/null || true
-+	fi
-+	rm -f "$LOG_FILE"
-+	cleanup_all_ns
-+}
-+trap cleanup EXIT
-+
-+set -e
-+setup_ns hs rt
-+# shellcheck disable=SC2154 # variables assigned by setup_ns
-+ip -n "$hs" link add veth-hs type veth peer name veth-rt netns "$rt"
-+ip -n "$hs" link set veth-hs up
-+ip -n "$rt" link set veth-rt up
-+ip -n "$hs" -6 addr add fd00::1/64 dev veth-hs nodad
-+ip -n "$rt" -6 addr add fd00::2/64 dev veth-rt nodad
-+ip -n "$rt" -6 addr add cafe::2/64 dev lo nodad
-+
-+ip -n "$hs" -6 route add fc00::/64 via fd00::2 dev veth-hs
-+# Set the oam(O-flag) with inline insertion.
-+ip -n "$hs" -6 route add cafe::2/128 encap seg6 oam mode inline \
-+	segs fc00::1,fc00::2 via fd00::2 dev veth-hs
-+
-+ip netns exec "$rt" sysctl -qw net.ipv6.conf.all.forwarding=1
-+ip -n "$rt" -6 route add fc00::1/128 encap seg6local action End dev veth-rt
-+ip -n "$rt" -6 route add fc00::2/128 encap seg6local action End dev veth-rt
-+ip netns exec "$rt" sysctl -qw net.ipv6.conf.veth-rt.seg6_oam=1
-+
-+ip netns exec "$rt" "$test_dir/srv6_oam_listener" > "$LOG_FILE" &
-+listener=$!
-+
-+if ! slowwait 3 listener_ready; then
-+	echo "FAIL: psample listener did not become ready"
-+	exit "$ksft_fail"
-+fi
-+
-+# cafe::2 is only a destination for the probe. Ping exits with status 1
-+# when there is no echo reply. The listener determines the test result.
-+ip netns exec "$hs" ping -6 -n -c 1 -W 1 -I fd00::1 cafe::2 &> /dev/null || true
-+
-+wait "$listener"
-+listener=
-+
-+cat "$LOG_FILE"
-+
-+if grep -q "src=fd00::1 dst=fc00::1" "$LOG_FILE" &&
-+	grep -q "src=fd00::1 dst=fc00::2" "$LOG_FILE"; then
-+	echo "PASS: received psample messages for both End SIDs"
-+	exit "$ksft_pass"
-+else
-+	echo "FAIL: received psample messages for both End SIDs"
-+	exit "$ksft_fail"
-+fi
+Thanks,
+Kunwu
 
--- 
-2.56.0
-
+>
+>                                                         Thanx, Paul
+>
+> > Thanks,
+> > Kunwu
+> >
+> > >                                                         Thanx, Paul
+> > >
+> > > > Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+> > > > ---
+> > > >  Documentation/admin-guide/kernel-parameters.txt |  5 +++++
+> > > >  kernel/rcu/rcutorture.c                         | 14 ++++++++++---=
+-
+> > > >  2 files changed, 15 insertions(+), 4 deletions(-)
+> > > >
+> > > > diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Docu=
+mentation/admin-guide/kernel-parameters.txt
+> > > > index a49523c52c75..b30a473a35a6 100644
+> > > > --- a/Documentation/admin-guide/kernel-parameters.txt
+> > > > +++ b/Documentation/admin-guide/kernel-parameters.txt
+> > > > @@ -6148,6 +6148,11 @@ Kernel parameters
+> > > >       rcutorture.gp_exp=3D [KNL]
+> > > >                       Use expedited update-side primitives, if avai=
+lable.
+> > > >
+> > > > +     rcutorture.gp_exp_burst=3D [KNL]
+> > > > +                     Number of consecutive synchronous expedited w=
+aits
+> > > > +                     per writer iteration.  Defaults to one; value=
+s below
+> > > > +                     one also perform one update.
+> > > > +
+> > > >       rcutorture.gp_normal=3D [KNL]
+> > > >                       Use normal (non-expedited) asynchronous
+> > > >                       update-side primitives, if available.
+> > > > diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+> > > > index 3b01c2e5bb5a..8905abe8725e 100644
+> > > > --- a/kernel/rcu/rcutorture.c
+> > > > +++ b/kernel/rcu/rcutorture.c
+> > > > @@ -102,6 +102,7 @@ torture_param(int, gp_cond_wi, 16 * USEC_PER_SE=
+C / HZ,
+> > > >  torture_param(int, gp_cond_wi_exp, 128,
+> > > >                  "Wait interval for expedited conditional grace per=
+iods, us (default 128 us)");
+> > > >  torture_param(bool, gp_exp, false, "Use expedited GP wait primitiv=
+es");
+> > > > +torture_param(int, gp_exp_burst, 1, "Number of consecutive expedit=
+ed waits (minimum 1)");
+> > > >  torture_param(bool, gp_normal, false, "Use normal (non-expedited) =
+GP wait primitives");
+> > > >  torture_param(bool, gp_poll, false, "Use polling GP wait primitive=
+s");
+> > > >  torture_param(bool, gp_poll_exp, false, "Use polling expedited GP =
+wait primitives");
+> > > > @@ -1963,8 +1964,14 @@ rcu_torture_writer(void *arg)
+> > > >                               break;
+> > > >                       case RTWS_EXP_SYNC:
+> > > >                               rcu_torture_writer_state =3D RTWS_EXP=
+_SYNC;
+> > > > +                             /* Retire the old object even at shut=
+down. */
+> > > >                               do_rtws_sync(&rand, cur_ops->exp_sync=
+);
+> > > >                               rcu_torture_pipe_update(old_rp);
+> > > > +                             for (i =3D 1; i < gp_exp_burst && !to=
+rture_must_stop(); i++) {
+> > > > +                                     cond_resched();
+> > > > +                                     do_rtws_sync(&rand, cur_ops->=
+exp_sync);
+> > > > +                                     rcu_torture_pipe_update(NULL)=
+;
+> > > > +                             }
+> > > >                               break;
+> > > >                       case RTWS_COND_GET:
+> > > >                               rcu_torture_writer_state =3D RTWS_CON=
+D_GET;
+> > > > @@ -3531,8 +3538,7 @@ static void rcu_torture_mem_dump_obj(void)
+> > > >  static void
+> > > >  rcu_torture_print_module_parms(struct rcu_torture_ops *cur_ops, co=
+nst char *tag)
+> > > >  {
+> > > > -     pr_alert("%s" TORTURE_FLAG
+> > > > -              "--- %s: nreaders=3D%d nwriters=3D%d nfakewriters=3D=
+%d "
+> > > > +     pr_alert("%s%s--- %s: nreaders=3D%d nwriters=3D%d nfakewriter=
+s=3D%d gp_exp_burst=3D%d "
+> > > >                "stat_interval=3D%d verbose=3D%d test_no_idle_hz=3D%=
+d "
+> > > >                "shuffle_interval=3D%d stutter=3D%d irqreader=3D%d "
+> > > >                "fqs_duration=3D%d fqs_holdoff=3D%d fqs_stutter=3D%d=
+ "
+> > > > @@ -3547,8 +3553,8 @@ rcu_torture_print_module_parms(struct rcu_tor=
+ture_ops *cur_ops, const char *tag)
+> > > >                "nocbs_nthreads=3D%d nocbs_toggle=3D%d "
+> > > >                "test_nmis=3D%d nmi_calls=3D%d "
+> > > >                "preempt_duration=3D%d preempt_interval=3D%d n_up_do=
+wn=3D%d\n",
+> > > > -              torture_type, tag, nrealreaders, nwriters, nrealfake=
+writers,
+> > > > -              stat_interval, verbose, test_no_idle_hz, shuffle_int=
+erval,
+> > > > +              torture_type, TORTURE_FLAG, tag, nrealreaders, nwrit=
+ers, nrealfakewriters,
+> > > > +              gp_exp_burst, stat_interval, verbose, test_no_idle_h=
+z, shuffle_interval,
+> > > >                stutter, irqreader, fqs_duration, fqs_holdoff, fqs_s=
+tutter,
+> > > >                test_boost, cur_ops->can_boost,
+> > > >                test_boost_interval, test_boost_duration, test_boost=
+_holdoff, shutdown_secs,
+> > > > --
+> > > > 2.43.0
+> > > >
+> >
