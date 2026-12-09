@@ -1,79 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839062;
-	b=Ot+DFH8KPVFrWDFwGOlUIvI1HI56jK6q5Y5qSLbYMNpSK5l2LPHcqxRGLYAdfG83OWWZ
-	 6nnEDzOKnMhj1NwmZeo+2+92w8Nfo/5580C3eIEYT/8oJ4paZojiaTeUjV0pw1xkpsO/e
-	 K18tNMrIBpv3xhrGHNNoGrKgeOczHmfBI8RmE4stNs+bKnDLzpdKh2Yyq8qKpeUH0fEmF
-	 GcWrP/X2eAZuC3pD9l4Me65quFPUYRL1K10B55u1DvzUQc7jWd+axeKUBcdHn3QNrXy4d
-	 taVJf+kaXZkMv4P3LWUqfNlFHXFjpLPhzSCswtyRrDtOV7iKCJ0JR3650caZRP+OTeg==
+	t=1796840167;
+	b=TdIZOftHuGLQM7G5mTr3DZRCX6vstWisceBCGYeiy53/PVfTsvb+12TMgfzynsz2Qo/2
+	 6KtqeC23zvmBfLmAmpRXJ4TzZCv/e7rRteZqryD2b286JVpvHsGnDPXjtVwEnaRuant20
+	 eJVnO1fWnuZGDlxje0zHVhB+i8/hTNPoiRjnuvjTgL4/hGYSnXamn5Vagfx1Rsl6nFQEh
+	 VJRMnue9jErTFM9RoTWFTfWvujDo6LNY393IZ+4Np7IH8JlAu7tyPRj1qS3rrgBwdw5BQ
+	 UamcV7dENeZsGu6chEgmhysSCnIxvyyPP8JTPCIBwxcrc1YhhCaUO0Dic0K4DLXAkqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839062;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=MxYFM1W0NFaEc/9WI2GFR27beWvHqkLL0jVE9jOfK3I=;
-	b=kfEoTSa/tZa3v6r4GDP9x8tvtMJIjFDAbOIcajDF7wL5b9ByoKJcSWcYIrAQ1mDfOBfn
-	 I/YVylz0Lqf73HN9xWc43FPMJovxDD5z3B8kjqWwwefmOTOWytr0yi/fz4eipJF6PPJfm
-	 YirTEBPkDAidrwpNSoAAHWG7nFiCn1ZFJfibcuXdyxXsMhY2/GUKcftKZVfuyVUau9uey
-	 iWBTcw9JoalC32AJkKxsacnBu/C3YelAcil/9uWd+Yb54bPjkQfoVa2YbEd/D96vqVQUq
-	 /c6sGImq/NQEGgpXtv49b4E1NhQK4xMbU4Ez8puuxG34dk7lhTLHPJRpeGyJq6aTxOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840167;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=pgDUpGqTj27SjvFof4fWZcqrX32nHlvuzvbGy4KuhuE=;
+	b=vMsxsXjm/PSSTD74g7BPy4y7kpxPjb97XG5Bw3cLjtg2RC+CXw8B/P7mU5XPOCMfdaT9
+	 hfGwaWkeTFXjsFGTYtprQ84l+kw5gqBwanXEnDl0RaScmkStb/6AG5U9nluKcOueGiFQs
+	 /04REgazJzBAgWE7M5T6vVplj9JCra6/Q28Pm5+q5fGhuwwxD9wTuv3eRU7YEOkv4wZUz
+	 NeGdG/nZ0hXYTMdKZy5Ms09GzahV2nzqo68fSrn9JmJ/QR/qTgndK4JBmH5C+jgu6F5KE
+	 2abU0smNyzst2ToQcxRtmJTstNdM51LdjHEt/jhCdRyxW8J59hhaWAIkgc0ihMTQy5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNXO4yAw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=dama.to;
+	spf=none smtp.mailfrom=dama.to;
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TscKTeTb;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C69F2606A31A;
-	Wed,  9 Dec 2026 17:57:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 675A5606A325
+	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 18:16:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 675A5606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNXO4yAw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE7C11F0092B;
-	Wed,  9 Dec 2026 17:57:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796839062;
-	bh=MxYFM1W0NFaEc/9WI2GFR27beWvHqkLL0jVE9jOfK3I=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=lNXO4yAwpy4+xFNPEqoqi1GXNiG3qSSkTP4OR+mLJfbJnLTf5PT3OUiiBUgGeImWw
-	 rjKpJp6yJML4N6XQWV+dOL5i8bELQV5yhjGAmocEorG4VtZ4def191JEAh9NIgj1Qu
-	 nyuAFZTGD1kfXSI7+v8AsDi4yk1MTHTTvcavkp6jQtcTerD0T45kWjGnfFG/0PRPJt
-	 ryfYSThorzKqNlI7riw0UJEmC9NoNiiyJ8HhYjG7c7vHeAj0fgO05udz10E74HUKSt
-	 it8/zRqjFsaP0Bw+5f+8yYzQ/DOpMJw+panNBTnmI5wbdlaGVOdSt+OBop4iWMNj/X
-	 NMuj+cMmw8Fiw==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Dragos Tatulea <dtatulea@nvidia.com>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
- <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
- <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, John
- Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi
- <memxor@gmail.com>, Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
- <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
- Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
- <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
- <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
- <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- netdev@vger.kernel.org, bpf@vger.kernel.org
-Cc: Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai
- <ihor.solodrai@linux.dev>, David Wei <dw@davidwei.uk>, Tao Cui
- <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, kernel-team@meta.com,
- "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
- linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next v2 13/15] net/mlx5e: Test for XDP-only pages
- per RQ
-In-Reply-To: <e930eb81-f215-4ab4-ad3e-8ae1c67a66b2@nvidia.com>
-References: <20261204162723.755897-1-bjorn@kernel.org>
- <20261204162723.755897-14-bjorn@kernel.org>
- <e930eb81-f215-4ab4-ad3e-8ae1c67a66b2@nvidia.com>
-Date: Wed, 09 Dec 2026 18:57:39 +0100
-Message-ID: <87fqw6wd4c.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TscKTeTb
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f05bc71e01so7485485ad.0
+        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 10:16:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796840167; x=1797444967; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pgDUpGqTj27SjvFof4fWZcqrX32nHlvuzvbGy4KuhuE=;
+        b=TscKTeTbtezaJ0wnVJD5MuufinItLyjtLAfuOMUSob9l05tuqkWlDHt8DgAZjyPiFn
+         6CE73BWmxvtegtmKopACUcftUFMH0MOYuIfl87wRqJE9Pnq7eZqUz3YazwozK7PLFlXN
+         IK5UiitevZcszLet14CFvjP7Ohb2SgPUd9RzUVZyKyHJ66Oxcoo050OVwPOpSeQAmFwK
+         yYSyLxdOrmPDkZ5Dpj2H9dgi+vmyYJqX0QD4qLf2whI+ZoByLhokaB7hhlArv6DhNPin
+         tK2RRSHNvJA1bwJnJeV8hpKMEk7iaz84nKJrNyCiXvG+6ihk63RMR4eCGsT3tWJb2P1S
+         +7AA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796840167; x=1797444967;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=pgDUpGqTj27SjvFof4fWZcqrX32nHlvuzvbGy4KuhuE=;
+        b=yR4Eu1WB8LtwbhcLsTBtrPX46i59a6n7GBKacw55oPEey6JYhKIcjXep+fr5NCtaj2
+         hvFWwfeRK9DtXdy9LUG1R6YSBfAOQeTOK9Yqk0e7JdOtAxtdVHdBs5G0mDZ8RPsnNEZk
+         ucxVfZsDMhwGtMfZ6EcYLwJw1NyMNs4p9uuPVDrQDXUmkPxHLwzSpa1S/IbD/5tx56Br
+         OGgiG6ljaEA7f8rzycFsd5UkNc1/TfCAmYDzdffcMC9UUCbrHwJzK/deBZlmDXJHO0W5
+         Q/7nJhZlt1P5Ai37zUWWELLKNXgFF/ZDBDt8T+QLNlxGLoSBwBz2bKCyFFSIiWOWVhTR
+         +Pqw==
+X-Forwarded-Encrypted: i=1; AL+hErH8UWzr5wzIUHGHvT8KsxX66PlHubVrgtdhZWE8WDCo1rSj65KxfnXYZebgvgfmTsQ7Hu+xAXG4P87yz0EXQ7U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+ntXU4loN0PbMdOXTXMCYDWe8ZkemjTy2mvIYqVHBtqbN3e05
+	HSotd0/9muFayYLYOpGeaQ7xtF7c+h3MjQroQm8ZALnJHj5bGYlXOo/cOehpBnbZ+H4=
+X-Gm-Gg: AZFdTZeFnElDhd2D321h3fWriSIb+mk9CLXrioaY+teC6dRvxALDgv9EA1B34amEa5W
+	JtX2cVz6VCm9Zh1w77z5S8OJtF6rz3b7xh9Xr8xDSap2a3UeThukZYk0jGSmRYCs3bdY0RNVyDm
+	9o9f4JwwXOgMol8Gd4MzsGje/YVFDTj0vrmZMIc7oculC6DpTUUXk9x+b+carwVKCnpFVCb7k0k
+	w9KtB75AvVICiuBZPY2WtPVnrvAeDw3Tls/8yCkJhQc3eUTeKfE8pcuAx68BbFQaSM3Ymg0jK4Q
+	70bDTSB9IOKuilB8mzsaXaqjEaF0u4LcTDU/JbhmvgrSlGh6WYpnbcLmSU3WjErP3CLMilxs5DQ
+	/urNER775USUmPWvjVwSWsIQTWv5e2+hNm3eeriTzXSAPEbWvzUvVSbkfo+x1Ih0VRh8aq5eGm5
+	cTiKmCZOmRyO8ItLOaHe/96il4M2yrgiD21K975e4+RGPAV2EqR9kum7OyV9HSakTG5smNwlf6+
+	9UStvdR4hPs9tC/Vi2yKEXhua9nJv0nrJj3ja5+kaNC8z7Vs6xzA7blvgy3fD2+q2Ml1KZW0iN4
+	qV0CerrDrA2YgyV6drYc9pOMHMyM/b+2T8fIYLrTBByC/DkJwOM/FfIYH7c=
+X-Received: by 2002:a17:902:e745:b0:2ed:3db6:2eb0 with SMTP id d9443c01a7336-2f42c599921mr37327075ad.48.1796840166697;
+        Wed, 09 Dec 2026 10:16:06 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff::])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c555bsm22042745ad.28.2026.12.09.10.16.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 10:16:06 -0800 (PST)
+Date: Wed, 9 Dec 2026 10:16:04 -0800
+From: Joe Damato <joe@dama.to>
+To: Mohsin Bashir <mohsin.bashr@gmail.com>
+Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Shuah Khan <shuah@kernel.org>, Breno Leitao <leitao@debian.org>,
+	Matthieu Baerts <matttbe@kernel.org>,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next 1/2] selftests: drv-net: netpoll_basic: report
+ the number of polls
+Message-ID: <axma5HmK23XQMhqB@devvm20253.cco0.facebook.com>
+Mail-Followup-To: Joe Damato <joe@dama.to>,
+	Mohsin Bashir <mohsin.bashr@gmail.com>, netdev@vger.kernel.org,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Shuah Khan <shuah@kernel.org>, Breno Leitao <leitao@debian.org>,
+	Matthieu Baerts <matttbe@kernel.org>,
+	linux-kselftest@vger.kernel.org
+References: <20261208192840.2808568-1-joe@dama.to>
+ <20261208192840.2808568-2-joe@dama.to>
+ <8aacf729-15a5-4fca-9e53-e04ff6d178db@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,61 +113,19 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <8aacf729-15a5-4fca-9e53-e04ff6d178db@gmail.com>
 
-Dragos Tatulea <dtatulea@nvidia.com> writes:
+On Wed, Dec 09, 2026 at 07:27:18AM -0800, Mohsin Bashir wrote:
+> 
+> 
+> On 12/8/26 11:28 AM, Joe Damato wrote:
+> > Print how many times netpoll_poll_dev() was called, to show how much
+> > the test exercised the driver's netpoll path.
+> > 
+> 
+> So just to clarify, this would be the count across the entire system, not
+> just the DUT, right?
 
-> On 04.12.26 17:27, Bj=C3=B6rn T=C3=B6pel wrote:
->> Before this patch, the linear striding RQ handler tested every page
->> for a net_iov, to skip the prefetches of XDP-only pages and to release
->> them after their last stride. RQs of system pages never get a net_iov,
->> yet the test, and the values it keeps live across the program call,
->> cost native XDP 7 instructions per packet on every RQ.
->>=20
->> An RQ gets an XDP-only provider only through a queue restart, which
->> allocates new RQs, so whether an RQ receives into net_iovs is fixed
->> when its page pool is created. Make the choice once per RQ. Build the
->> linear handler in two variants and give an RQ the XDP-only one when
->> its pool has such a provider. RQs of system pages then run the code
->> they ran before XDP-only providers existed, and provider RQs skip the
->> test as well.
->>=20
->> Binding or unbinding a provider restarts the queue and so picks the
->> handler again. Swapping the program keeps the RQs, and a provider
->> needs a program throughout.
->>=20
->> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
->> ---
->> [...]
->>  static struct sk_buff *
->>  mlx5e_skb_from_cqe_shampo(struct mlx5e_rq *rq, struct mlx5e_mpw_info *w=
-i,
->>  			  struct mlx5_cqe64 *cqe, u16 header_index)
->> @@ -2398,10 +2437,11 @@ static void mlx5e_handle_rx_cqe_mpwrq(struct mlx=
-5e_rq *rq, struct mlx5_cqe64 *cq
->>=20=20
->>  	cqe_bcnt =3D mpwrq_get_cqe_byte_cnt(cqe);
->>=20=20
->> -	skb =3D INDIRECT_CALL_3(rq->mpwqe.skb_from_cqe_mpwrq,
->> +	skb =3D INDIRECT_CALL_4(rq->mpwqe.skb_from_cqe_mpwrq,
->>  			      mlx5e_skb_from_cqe_mpwrq_linear,
->>  			      mlx5e_skb_from_cqe_mpwrq_nonlinear,
->>  			      mlx5e_xsk_skb_from_cqe_mpwrq_linear,
->> +			      mlx5e_skb_from_cqe_mpwrq_linear_xo,
->>  			      rq, wi, cqe, cqe_bcnt, head_offset,
->>  			      page_idx);
->>  	if (!skb)
-> Is this really worth it? You are trading code size + retpoline overhead
-> for normal code paths for a small optimization.
->
-> If you really want the optimization, a helper with static_unlikely
-> would seem better...
-
-Yeah, agreed. The core already has a static key for XDP-only providers,
-xdp_only_mp_key. I'll drop this patch and gate the test with that key.
-Hosts without a provider then pay nothing, and with one bound, plain XDP
-RQs pay the net_iov test.
-
-
-Bj=C3=B6rn
+Yup, just like the original test did.
