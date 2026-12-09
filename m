@@ -1,75 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.100.38.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796838903;
-	b=RD0kHduBFT/yVYe/U0JZG53rHZ03MgelWKW6iMWBkLsVGgBj5ESqbjVx/klKV4u/RKKL
-	 s1zmgpK6QGYBszbVai6hmlwHWPDat0gj3ErH0vVrTJUYn7uGifk6Fi+869XaBCgDTLPup
-	 kn+7YTeGskRkLjiTGFZn7XFTkfOECZ3qaQjvw9Vcgie4k9AkSGl3cF3bE7tC8q7rsCBhW
-	 GtXnIFOA7fv4n56Ka8YmG2oER+rz9GpOY+u+x0WTntt6ehBHxCPYMMt1KHfQnpvd6D5ox
-	 i6U2f5ji8t3KNcNC62ie/cFJ2HXZ5N1zQB8vhZLFYqQsqCTcCjnVUij4+dI6l2sIYTA==
+	t=1796838970;
+	b=xm+zcH/VtsFTK+vaO4D343IIEwMF/JNhUGHgx5mNVwg6KiajyV7QDL4FD8gLgavvHQHa
+	 vnaT9XwCzX+oOJX1RZ4kbgPmDQ9lPpVtm4pjxp2Ri9PJ4bnEzYOKP7OolKw2COhBmq2bH
+	 inzaLxjBR1/S2ODGN/oGflmdciQlp0l85sFnT3ztccTM+tDEkWpOCwNriMTFMx5psyyIn
+	 eTJ+l7bnr0GRcNkZiF1QulNWIUZ+ahQGKlCeolBvc//U+VbksNiKeUJfnoxHGBX1Sd7xs
+	 8zzw+QEHRbFS8C6nTYsH5TAGzvoq0jF58XqbN9xDRjSpXJfnNvkZ9ZPPk3Kl18VzoWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838903;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Rspamd-UID:X-Rspamd-UID;
-	bh=Gg2QXvB48yUid6XFelB///EOrdgsHdfYreX6TT2c6bQ=;
-	b=jtipmg1JlhVIwxfu/xXd0K+ztBz0QnzpKYdz1bfA1poVwRH5MqKAOAytHJ2pLN1arvpM
-	 8vNuHpP07Xf8Hq5MQn2QiF4/2PYcrKQwL3PcrOGm5iaSkKsN+uJxGOriJ37XHcqkKrDWG
-	 5DuAJbIi8MDNdAJgdNbF1cbHEYnFBhX4oe3uojLHO9vcvS7KAiYAT9+e1AXWrSoAOkTDs
-	 wV+yCvZuinMqdk46ny5crysibveKrWkpT0PGmQOM71YLjufj13HDLGVBUqGBYXs9cm2UJ
-	 8CNC3gm9uC1bnnMwRlwODNM3C9Lblpe1iDWo7biP1gROsY29MjQb5IaIR7OdsU48iBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838970;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=sB4WAQYXsZfDqIhXIHacmQP61P4+XT3V/pREuwbfCHw=;
+	b=Vhg8LXI4vKP+9UVizc1w9IGIn5mvTxynX7uwdgPElvCmvytReeDay6VuZa5944FbQe0p
+	 m9XElln+W95JkdC6bqxXiYi+bXKdNCkbTXp7ur+UrEkE3Ui0cB/7JZsjmSVu8sNIa8lxE
+	 9/a08w67/637Y7+e5QwZalzsbzQfc2y61rp++2yXx8TYWkPZoAXGn0+eBSQo3dLJqDDvD
+	 cpYGO2vh07W+z5H/tgYSkv6B8ID9piirjwALQKWXnEyFDQx63IYjSjxn234LAy5I695q1
+	 BeS/97tYgdw3NGX5SaF7FU60pclzVBXzyjxtD/tm/z8WQcX32IJ7d/C0v1d8SitjLRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uni-hamburg.de;
-	spf=pass smtp.mailfrom=uni-hamburg.de;
-	dkim=pass header.d=uni-hamburg.de header.i=@uni-hamburg.de header.a=rsa-sha256 header.s=rrzs003 header.b=g1eRxUXw;
-	arc=none smtp.remote-ip=134.100.38.113
-Received: from mailout.rrz.uni-hamburg.de (mxchg03.rrz.uni-hamburg.de [134.100.38.113])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+MfiANV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9532606A33C;
-	Wed,  9 Dec 2026 17:55:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9532606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=uni-hamburg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uni-hamburg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868D2606A31D;
+	Wed,  9 Dec 2026 17:56:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=uni-hamburg.de header.i=@uni-hamburg.de header.a=rsa-sha256 header.s=rrzs003 header.b=g1eRxUXw
-Received: from mailout.rrz.uni-hamburg.de (mxchg03.rrz.uni-hamburg.de [134.100.38.113])
-	by mxchg03.rrz.uni-hamburg.de (Postfix) with ESMTPS id 4jl3Q36JwPz2xFb;
-	Wed,  9 Dec 2026 18:54:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uni-hamburg.de;
-	s=rrzs003; t=1796838891;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Gg2QXvB48yUid6XFelB///EOrdgsHdfYreX6TT2c6bQ=;
-	b=g1eRxUXw8mDDsrh1tT4VdUYhwpyf5LnOg51rJw3smy3pS2R9meVs79eNI+DlBiPOaCMIjH
-	YM5QBK1yjUV33sIiIgU35k+ZF6QFlaeZdGx5scEqET/oLU1OFGnDx5fB8gzLugV8RTT7Db
-	3Q40XUh7NN3WpFEZYcVDt4EjdqbWhwmSTQiWSJ1j2nRNG/p1pbEbkAMt7Mlg1sK3j7cVhJ
-	J7OIscEdQwOKg8GLDyDyyn0ZXjLOpaOyi3eFv6LPJhm0W8YvY17tKrpm+pML3j9wkVsW+B
-	ctDyUT/exYHPt1lNHUlHlp75Bh3oXvt13Nd94BXzwcNWOYOkrv/bO5185qoeHw==
-Received: from exchange.uni-hamburg.de (EX-S-MR06.uni-hamburg.de [134.100.84.89])
-	by mxchg03.rrz.uni-hamburg.de (Postfix) with ESMTPS id 4jl3Q33cTdz2xFY;
-	Wed,  9 Dec 2026 18:54:51 +0100 (CET)
-Received: from plasteblaster (134.100.32.91) by EX-S-MR06.uni-hamburg.de
- (134.100.84.89) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 9 Dec
- 2026 18:54:50 +0100
-Date: Wed, 9 Dec 2026 18:54:49 +0100
-From: "Dr. Thomas Orgis" <thomas.orgis@uni-hamburg.de>
-To: Bradley Morgan <bradley.morgan@linux.dev>
-CC: <akpm@linux-foundation.org>, <linux-kernel@vger.kernel.org>,
-	<linux-mm@kvack.org>, <linux-kselftest@vger.kernel.org>,
-	<balbirs@nvidia.com>, <bsingharora@gmail.com>, <oleg@redhat.com>,
-	<cyyzero16@gmail.com>, <shuah@kernel.org>
-Subject: Re: [RFC PATCH 0/3] taskstats: complete TGID accounting and a
- lifetime task counter, v18
-Message-ID: <20261209185449.40a36cf0@plasteblaster>
-In-Reply-To: <20261209162423.843454-1-bradley.morgan@linux.dev>
-References: <20261209162423.843454-1-bradley.morgan@linux.dev>
-Organization: =?UTF-8?B?VW5pdmVyc2l0w6R0?= Hamburg
-X-Mailer: Claws Mail 4.0.0 (GTK+ 3.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+MfiANV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 656471F0092B;
+	Wed,  9 Dec 2026 17:56:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796838970;
+	bh=sB4WAQYXsZfDqIhXIHacmQP61P4+XT3V/pREuwbfCHw=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=V+MfiANVcqdmRCMhnv/D9h1etxc3H3F79K28PgUlUIu74UrXehI9oDf9+cKaYx+I8
+	 MQQ0VdqAaABy8irlfbQABdEcpffCpEbnRsjBu2z0uFNkv0FvrpakVgrbXaAgJDEM/a
+	 qTdzOxfWk902VKCsUB3BvmPBSGGze/GtJfkbEbMs8ItuLIl1e2bkTCiHzGJYm+RglJ
+	 J1C4UMBaxuy2XW0dIG56gXtW5Mai5xyQTgPGGwXCj3iq+MkmSomL2CmSf5huxHBQjS
+	 bOsXs8NIMmOXPw8TocZVJcs3XWvpmTURdYNld4rzkyiIP/69LzQVvfwPb4ZgKE4zfO
+	 4vxyv9Ah+h/fw==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Dragos Tatulea <dtatulea@nvidia.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+ <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+ <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
+ <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, John
+ Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi
+ <memxor@gmail.com>, Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
+ <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
+ <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
+ <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org
+Cc: Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai
+ <ihor.solodrai@linux.dev>, David Wei <dw@davidwei.uk>, Tao Cui
+ <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, kernel-team@meta.com,
+ "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
+ linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, Shuah Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next v2 12/15] net/mlx5e: Release XDP-only pages
+ earlier
+In-Reply-To: <709aed45-9040-465c-9626-e3522038a385@nvidia.com>
+References: <20261204162723.755897-1-bjorn@kernel.org>
+ <20261204162723.755897-13-bjorn@kernel.org>
+ <709aed45-9040-465c-9626-e3522038a385@nvidia.com>
+Date: Wed, 09 Dec 2026 18:56:07 +0100
+Message-ID: <87mrqewd6w.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -79,130 +83,105 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: EX-S-MR07.uni-hamburg.de (134.100.84.90) To
- EX-S-MR06.uni-hamburg.de (134.100.84.89)
-X-Rspamd-UID: 7bec0c
-X-Rspamd-UID: 315579
 
-Am Wed,  9 Dec 2026 16:24:20 +0000
-schrieb Bradley Morgan <bradley.morgan@linux.dev>:
+Dragos Tatulea <dtatulea@nvidia.com> writes:
 
-> It picks up the March thread from Thomas Orgis and Yiyang Chen.
-> Thomas wants a counter for total tasks over the group lifetime,
-> plus the missing fields filled, so he can get per process CPU,
-> memory and IO from TGID exit datasets alone instead of counting
-> every thread himself.
-[=E2=80=A6]
+> On 04.12.26 17:27, Bj=C3=B6rn T=C3=B6pel wrote:
+>> Before this patch, a striding RQ released pages only when reposting
+>> their WQE, so a provider page returned its chunk late, on an extra
+>> empty descriptor. The chunks come back without this patch; it only
+>> saves that descriptor.
+>>=20
+>> On the linear path, release a provider page once XDP took the buffer
+>> in its last stride, and let the WQE skip it, also at close. The chunk
+>> then comes back on the packet's descriptor, as the socket drops its
+>> references last. The device writes nothing to a page after its last
+>> stride, so this cannot race with DMA.
+>>=20
+>> Also skip the head and xdp_frame prefetches of XDP-only pages. Only
+>> the program reads them, and after the early release each packet lands
+>> in an untouched page, where a prefetch may cost a page walk.
+>>=20
+> The prefetch optimization seems to belong in patch 13.
 
-Thanks for picking up this! I cannot promise to test the patches
-anytime soon, as I'm too busy just keeping the pace of building and
-distributing kernels to fix the most recent RCE CVE, among other
-pressing tasks:-/
+Agreed, it's a separate change. I'll measure it on its own and either
+give it its own patch or drop it.
 
-But once it is in a shape that ought to be good for the real world, I
-really hope to be able to give this a spin and compare numbers with a
-simplified process/task counter program that just uses tgid stats.
+>> On ConnectX-7, one core, 66-byte frames offered at 61 Mpps, a program
+>> that parses headers and an application that reads the payload, this
+>> and the batched reference drops took a 4 KiB-chunk queue from
+>> 12.40-12.66 to 15.65-15.92 Mpps.
+>>=20
+> Could you measure the benefit of each please?
 
-> The semantics, so you can shoot them down now. Counter counts
-> threads ever created in the group, not threads exited. That is
-> what Thomas asked for, and it is the number that lets him get
-> tasks per process from a TGID exit dataset alone.
+Will do! I'll measure the batched reference drops, the early release and
+the prefetch skip, each on its own, with the same setup.
 
-This sounds like something I want, right;-) The model is a simple
-multithreaded computational program that starts n threads that
-basically live the whole time until process end. But of course, modern
-applications like to start millions of little short-lived threads and
-it is good to see those easily in our batch job reports. Ideally,
-people should then stop doing that and use worker pools, etc. =E2=80=A6
+>> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/n=
+et/ethernet/mellanox/mlx5/core/en_rx.c
+>> index 43a382fcd3ad..a93eefa581c0 100644
+>> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+>> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+>> @@ -2121,18 +2122,36 @@ mlx5e_skb_from_cqe_mpwrq_linear(struct mlx5e_rq =
+*rq, struct mlx5e_mpw_info *wi,
+>>  	addr =3D page_pool_get_dma_addr_netmem(frag_page->netmem);
+>>  	dma_sync_single_range_for_cpu(rq->pdev, addr, head_offset,
+>>  				      frag_size, rq->buff.map_dir);
+>> -	net_prefetch(data);
+>> +	/* The kernel reads an XDP-only head only if the program does, and a
+>> +	 * prefetch may cost a page walk
+>> +	 */
+>> +	xdp_only =3D netmem_is_net_iov(frag_page->netmem);
+>> +	if (!xdp_only)
+>> +		net_prefetch(data);
+>>=20=20
+> The xdp_only seems to indicate that it is a generic XDP optimization,
+> when it is actually for XSK. In plain XDP it is quite useful to prefetch
+> the header for processing (except for plain XDP_DROP, which I consider
+> the exception).
 
-> max across the group, a sum would be nonsense here, and it
-> matches how the 2007 code treated it. Coremem, virtmem and the
-> IO stats are sums, same as the PID path does per task.
+It only covers net_iovs, and in this path only an XDP-only provider,
+i.e. AF_XDP, gives the RQ those. System pages never are, so plain XDP
+keeps both prefetches. The name says less than it should, and I'll
+rename it.
 
-Makes sense to me.
+Programs on provider memory parse headers too, though. So the skip has
+to show a gain on its own, with a program that reads the packet, as
+above.
 
-> Exe dev
-> and inode come from the group leader,
+> Also note this upcoming change:
+> https://lore.kernel.org/all/20261104195241.1883539-1-antonio@mandelbit.co=
+m/
 
-Yes.
+Thanks. If it lands first, I'll rebase on it and measure provider RQs
+with it. Prefetching a few strides ahead may make the skip moot.
 
-> Group walltime in
-> ac_tgetime is set from the group leader, not summed,
+>>  	prog =3D rcu_dereference(rq->xdp_prog);
+>>  	if (prog) {
+>>  		struct mlx5e_xdp_buff *mxbuf =3D &rq->mxbuf;
+>>=20=20
+>> -		net_prefetchw(va); /* xdp_frame data area */
+>> +		if (!xdp_only)
+>> +			net_prefetchw(va); /* xdp_frame data area */
+>>  		mlx5e_fill_mxbuf(rq, cqe, va, rx_headroom, rq->buff.frame0_sz,
+>>  				 cqe_bcnt, mxbuf);
+>>  		if (mlx5e_xdp_handle(rq, prog, mxbuf)) {
+>>  			if (__test_and_clear_bit(MLX5E_RQ_FLAG_XDP_XMIT, rq->flags))
+>>  				frag_page->frags++;
+>> +			/* The device is done with a provider page after its
+>> +			 * last stride. Letting go of it now, before the socket
+>> +			 * drops its references, gives the chunk back on the
+>> +			 * packet's descriptor rather than an empty one.
+>> +			 */
+>> +			if (xdp_only &&
+> I think this could apply also without xdp_only.
 
-Yes.
-
-
-> One thing I cant work out, and id rather ask than guess. The exe
-> and highwater reads use get_task_mm() and get_task_exe_file()
-> under the siglock in fill_tgid_exit() and under the sighand lock
-> in fill_stats_for_tgid(). The mm is still alive at both points,
-> taskstats runs before exit_mm() in do_exit(), and the exe file
-> ref is held by the mm, so neither put should be the last one.
-> But is that safe enough under those locks, or does the capture
-> need a different point? If it needs to move, say so and I will
-> move it.
-
-I am tuned for someone with better kernel knowledge answering that.
-
-> I left the identity fields out on purpose, so the series stays
-> small. ac_uid, ac_gid, ac_pid, ac_ppid, ac_comm, ac_btime and the
-> scaled delay max and min handling are not touched here. The delay
-> max and min assignment in delayacct_add_tsk() is already being
-> looked at separately. If you want any of the identity fields in
-> the TGID record too, tell me and I will add them.
-
-I have to revisit my own program =E2=80=A6 you can see the code here:
-
-https://gitlab-ce.rrz.uni-hamburg.de/admintools/taskcounter/
-
-(taskcounter.c and actlist.c, mainly)
-
-Right now it collects all tasks and sums / max-norms their stats
-according to the exe inode or comm string, resulting in a total task
-count and process count for the given exe/comm, along with the other
-accumulated metrics.
-
-The huge simplification in the work the taskcounter does would come
-when it would be able to only look for TASKSTATS_TYPE_AGGR_TGID and
-then get all fields, including the identity fields, in one stats struct
-produced at thread group exit, for single- or multithreaded processes.
-
-Basically, if I can fill the following
-
-struct procacct
-{
-	char key[KEYSIZE]; // either built from major+minor+inode or ac_comm
-	uint64_t tasks;
-	uint64_t procs;
-	uint64_t wall_us;
-	uint64_t cpu_us;
-	uint64_t read_bytes;
-	uint64_t write_bytes;
-	uint64_t maxrss;
-	uint64_t maxvirt;
-	uint64_t coremem;
-	uint64_t virtmem;
-};
-
-just from tgid exit stats without bothering with individual task
-exists, that would be nice. Strictly, this avoids using ac_uid and
-ac_gid, as I work in context where I either want to avoid collecting
-personal data on users or where the counting is only in a cgroup for a
-batch job where it is clear who is running tasks, anyway. But these
-fields should be present in the task group exit struct, IMHO, for users
-who would like to do general accounting also per uid/gid (and maybe
-aren't interested in exe or comm, for that matter).
-
-I personally do not use the delay stats, so cannot comment on them
-being necessary in tgid exit stats.
+It could. For system pages nothing waits for the page, so the gain would
+be fewer pages in flight, and it changes the path every XDP RQ takes.
+I'd rather keep it to provider pages here and look at the general case
+separately, with numbers.
 
 
-Alrighty then,
-
-Thomas
-
---=20
-Dr. Thomas Orgis
-HPC @ Universit=C3=A4t Hamburg
+Bj=C3=B6rn
