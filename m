@@ -1,73 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826681;
-	b=e0BEK2LF74gY85OHj9lySHsv/zY6bXIa0e7kofR0/whHOfs2hZOnaOF3HhhOge5796NQ
-	 GM1pbOtROWcHfPdJ9phvvck8ML0c9mtwmCkHeqn2Rde9MvoKi8Y0qCuF56MJrsvYXQZ24
-	 ZH4CYCUIxELYd8ry5goOyZekUHlm7+s9eiWfCsXlBUpxqqs7EnwXanfq3/kZPu/gBK6sa
-	 xZDoVAH9i6BE0wKJf0suPaOhGRQHaA+EvwMQHFlxqJ67NpksCyhr0CQMWeuGOVbuYQnk7
-	 p9YHrJ3FRU0yx4gjOxyeywBaZ/V3kUJw+K+lSxQfjVfe6s2ZXFYgMe9GfNONAOVT2bw==
+	t=1796827122;
+	b=MC4d6POsXXFUPlpPZVahT5pec7DnTDyFBmgNO6/kjLq76hhEr8JmhqoIQSSBHeiDwd7A
+	 08cpzF3WkIUBJUPhr521Ct0ix2sqAM+vtyZNctXdL2RStdTn7Jb1vlQZoThggdJbh7ui9
+	 R5vHtGmOaG6aOgOfDfiltxITt4uEbuQYzrsqiNNl2p+JtoSR56iQIZiBpKorBLoDFYFhY
+	 h3qkAEL3HHWIt/2+b3tz7tjEA9TlzOO3QLYIRe6CGVpMbDZk7ZfuTlbzDFSKnxWzgdEwO
+	 YRbqRgXv5mK1U7Lm94y8xFUw6HE3Wk8q8aLYEQ7PkACm0PU4KGGAq/GrXMJYtQ5XHcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826681;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=SCyEbIrb4EwY6TMYc5+Og88gxCqs4XqyUPyQpCRWmhs=;
-	b=5Nm4aaOmKijCzDjdp+YUgznUZuxbHepAAeILn2wsDSNF+wRvORRet/wEsLTD5IcFg4z3
-	 OhRMMfZWoLUYCCet6/N7JQ6LkK6DRrn9SalYUKLri7o81TmQ/51JZ61FSWf0OtUsQCg4l
-	 IR6GmxHexm1AMrViYcMi7I7PZYjpu82DaoF4xIYcwO8s4VAhe1e0MuNyxDEETkp3yMSV+
-	 io1DXvZdS3aJWn4VSdo8fvUzBw1iY9QVa/QXjncpugXx3j8XEGHcBDtH8jz3HnM8GZhvA
-	 9oezVW4BA++rOMO4hGo/930ypMV72gvMLbvHr0ZKuKF77oJK7xBIExyaCowF8cqAINw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827122;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=ScYLFO9D6rib3KH5IT+G9PhO0no98z/Xlw3WOr2V1rs=;
+	b=taB3rExzirorobLOobtmurHkJY+43Wh9OvTa5TsirFJJqKUMPkAW3Wi9SPWOwQLppJLb
+	 sKbwI3x7+v3sUJzph2p2/e5ff+eb2CddqUsYqHbpnT9zPtIWq/uL+7iZqEOdx41lnQcPz
+	 rHVjlU7Y/nJmM3rhmQa15gShJfEjZcbBLycnIiEOR9RvVkm6bUI3c2pNUU0Yiiu7uDV7m
+	 FaBvxsMtFdfbWWgn1yg6m/unS+vuKTeWmJk8foHkQo/7/pvxa9pMT2L3PNq5ne3RHJxcl
+	 3WPWopxm6VxutASigqV6p60XR3TsybURLwF1/21b4v2zNSJCkOtnUJC8q5imryjcmKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNPh0+aF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WfmnGGVQ;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ECF0606A334;
-	Wed,  9 Dec 2026 14:31:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7D3606A32D
+	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 14:38:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE7D3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNPh0+aF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C24271F00936;
-	Wed,  9 Dec 2026 14:31:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796826681;
-	bh=SCyEbIrb4EwY6TMYc5+Og88gxCqs4XqyUPyQpCRWmhs=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=PNPh0+aF/DAf5ftq2eQXKwHbL3vGbB1z+hMyqdFPS8BBKUzw+vXxUzcWS4GoTvCpM
-	 C/mUkRdGIjVVJR2WsQqFHDuMO1kFSbkdQXYfwX8fMZRY7TzLBqueuO1dePbIKV9lEj
-	 KTBXrMBTwQGx3FPCtyzGu50/zZ4zGZZafxPPbL11U7HRM79Ka/RWRSY0vHQmKKEfho
-	 y4wnWUZMRKaQe6xHSFVKGHfPa2LopDjcOUwb1psVAIDwB674rC/+0S+ApjwRpY3gqr
-	 E6RIq+AO1kjNZqyNWAszj0xxHZk4+tlQNy3tCnsAE/ZVFlybuWkfUy40BC+nAid0aA
-	 OjXFOgpQI6bjw==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 33D5278006B;
-	Wed,  9 Dec 2026 09:31:20 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 09:31:20 -0500
-X-ME-Sender: <xms:OGYZa2rOA-2slzg9jtTDKyz7dzkggsGvIazudwECVIULIUCKHtCOCA>
-    <xme:OGYZa_fyWGeJlAbYHGof-mZbV3mFpxFh7-sQIvFdS-JYKcy3de9nOUvFrxj5maKm4
-    pRqhEL1Zc6u-oVVQoslDjDAJMxZV6VUoL6RcDrBqjFpUxQV_CuhuHku>
-X-ME-Proxy-Cause: dmFkZTGmm0GzSz5/5njXvJUQ2iZVErq+BawYnmjPb/XbwB7LJa4q2yPAY+EXDURn65fdHZ
-    74RRq9UNuw3exUfVWhTIpcUHSTbLdMXIKIxqiTotOzP9q8EBJGcM64jXM1YmZze/yZfyKs
-    xR8oou2eF9/wzTYkO1CC9gri1JA6Rx6npdu1SLOKgXQeJhPPVv4o6AFUCsbE5y/9Ld6GnQ
-    wzHFHvfu3Pf+5ROdrmDpyogVVy5YqMNda3/K7ixrM81JJhVte77JPHFqdVGqqOUuhQfTDq
-    SfQ3S7wilJzGDY3BdvmB4L8ZP7iMWxR7t7kuhZYKSMN1wQVNuaPdybUQwX6ucx5dnNzcOw
-    f5dzAQQa3C5DM/LamY81SYFsyOe2N1S7tT6mF9JqlPMe6zndxbrcmwHNOce3isNhV7oIdq
-    CKILOaFiqXd9wzTpdKIA8s/t4Qf0PrbQ/2SvcF023twmCqhxmjiVRuyr9Ln9oDc/26VoqN
-    6kkmTgr3QJZ06xCy2Gusr4SQbm8WnKpNQJ328npyFqCXJPDFgR0/SmmbYNuTcQtYKucPAt
-    xkn8NMse5cx12INgl6anK3sC2gNa0rfPL0eaYnIKtBAHvOj6z9yn8Tjunph2+P6iZHO9FM
-    yA+BiA9mGfrcBLsiNNSXhME4TEqhS7q3gOOsA8KF0J2DO5AUT+skNznORaOw
-X-ME-Proxy: <xmx:OGYZaxQUgIncq-uK41sWVSbR4nobcuGu4Qbw6DuF7_rcedlC0nQ1Bg>
-    <xmx:OGYZaw6JMRPYOks1D16PZ3fS39MavtkPukJBWRWYLbcegJDSF_Zb9w>
-    <xmx:OGYZa8aW3dRDPvrjqmWSXLAVFJ8Dp8bPhxOCkLGvPcxek829HWMtEg>
-    <xmx:OGYZa8azfLAybEbLdG1VfmzcO7y6YdVPxJQ55xHEfbbwfupRPL6rjA>
-    <xmx:OGYZa302kbh9fvhW3ALiwb4GeW7Sy86hqPDFRMehf8hxsf9evW9JY4aK>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id E98ACF60088; Wed,  9 Dec 2026 09:31:19 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WfmnGGVQ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 4BA114E4192C;
+	Wed,  9 Dec 2026 14:38:40 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 16410601DE;
+	Wed,  9 Dec 2026 14:38:40 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A1DE011ED190D;
+	Wed, 09 Dec 2026 15:38:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796827118; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=ScYLFO9D6rib3KH5IT+G9PhO0no98z/Xlw3WOr2V1rs=;
+	b=WfmnGGVQy5VjDH2XTvY39cLFRHp4YpwJeNTrqRhNF6MlxPaJFU8YUv6C+bsURgZU75OG/V
+	9tzuRXfgqAyeG6UpRirJOC6jqLDTD6yppbiGGzEV0Ys/3ze2OWoyIwaeCEHSjbCbuGDuHm
+	HMoq9NHqHh51/H3rKp6ZAlUE/iHTNbp3cMSFhtzu0QdB8HE/j+NRkMqYEaNpYfTIqP7T+U
+	3LFsdKihZK6x77GKVBIpSTWfHaByzWTFFBCa6Enn/jCAPjFbg3sILTplBN7S8c66S0f+0w
+	dVGUGIAme6vWjMl4jeGQ9TsQoppJC3vkBSuoOskD67hkT3bpH+lr1unTuyAuOQ==
+Message-ID: <b8b7363f-31de-459b-9afb-8d0055996709@bootlin.com>
+Date: Wed, 9 Dec 2026 15:38:29 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -77,84 +62,73 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AYdJPS_l6_-o
-Date: Wed, 09 Dec 2026 09:30:59 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Rishikesh Jethwani" <rjethwani@purestorage.com>
-Cc: netdev@vger.kernel.org, "Jakub Kicinski" <kuba@kernel.org>,
- "Sabrina Dubroca" <sd@queasysnail.net>,
- "John Fastabend" <john.fastabend@gmail.com>,
- "David S. Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>,
- "Simon Horman" <horms@kernel.org>, "Andrew Lunn" <andrew+netdev@lunn.ch>,
- "Willem de Bruijn" <willemb@google.com>, "Tariq Toukan" <tariqt@nvidia.com>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Jonathan Corbet" <corbet@lwn.net>,
- "Stanislav Fomichev" <sdf@fomichev.me>, "Joe Damato" <joe@dama.to>,
- "Alice Mikityanska" <alice.kernel@fastmail.im>,
- "Randy Dunlap" <rdunlap@infradead.org>, linux-kselftest@vger.kernel.org,
- linux-doc@vger.kernel.org, stable@vger.kernel.org
-Message-Id: <1796814038.1.18709.0@kernel.org>
-In-Reply-To: <20261209030310.1207320-2-rjethwani@purestorage.com>
-References: <20261209030310.1207320-1-rjethwani@purestorage.com>
- <20261209030310.1207320-2-rjethwani@purestorage.com>
-Subject: Re: [PATCH net v4 1/7] tls: device: keep tls_sw_fallback() from encrypting its
- own output
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] selftests: drv-net: pause: ensure the link partner
+ sees the link when probed
+To: Andrew Lunn <andrew@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
+ davem@davemloft.net, Eric Dumazet <edumazet@kernel.org>,
+ Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Russell King <linux@armlinux.org.uk>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Bobby Eshleman <bobbyeshleman@meta.com>, Stanislav Fomichev
+ <sdf@fomichev.me>, Breno Leitao <leitao@debian.org>, matttbe@kernel.org
+Cc: thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, Dec 8, 2026, at 10:01 PM, Rishikesh Jethwani wrote:
-> Make tls_sw_fallback() pass unmarked skbs through unchanged, and clear
-> skb->decrypted on its output. Backport commit 7a4b2f431908 ("net: don't
-> fragment decrypted skbs") first: otherwise fragments of offload
-> plaintext can also arrive unmarked.
+Hi,
 
-Hi everyone,
+On 11/28/26 11:17, Maxime Chevallier (Netdev Foundation) wrote:
+> When probing for the kselftest remote in the Pause test, we try to
+> detect if it is directly connected to the DUT, or if it's reached
+> through switches.
+> 
+> For that, we trigger a renegotiation on the DUT, and check if the link
+> flaps on the remote end. The current implementation may hit a race
+> condition if the link flap happens so fast that we don't see it when
+> checking on the remote.
+> 
+> Let's rework the logic by measuring the number of link state changes on
+> the remote, then triggering the renegotiation, then re-checking on the
+> remote if the link change counter has changed, or changes within the
+> timeout window.
+> 
+> While at it, do a small refactor to store the "get the link change
+> counter" command into at dedicated variable that we re-use afterwards.
+> 
+> This has been found while running the stmmac kernel selftest suite
+> between an imx8mp + ksz9131 PHY and a Intel i350-T4 card, the
+> renegotiation happened too fast to reliably see it on the intel card
+> side.
+> 
+> Fixes: 8f897f26ef34 ("selftests: drv-net: pause: Validate the pause autonegotiation with a partner")
+> Signed-off-by: Maxime Chevallier (Netdev Foundation) <maxime.chevallier@bootlin.com>
 
-This intersected with some TLS fixes claude was making and it flagged
-the patch.   The bots claim they made a reproducer, but I'm not sure if
-the race they mention below is expected.
+It seems to me that this V2 doesn't trigger the problem that
+v1 did. Looking at the runner logs, the various runners that fail
+the pause tests do so because the driver doesn't behave according
+to our expectations:
 
-[ ... ]
+ice, i40e and apparently mlx5 have the same kind of issues I've
+seen with igb and ixgbe, they report the negotiated pause params
+instead of the configured ones, and they don't report supporting
+Asym while they actually do.
 
-> +	/* Pre-offload data or tls_sw_fallback() output */
-> +	if (!skb_is_decrypted(skb))
-> +		return skb;
+I haven't looked more deeply into the other failures though, but
+they pre-date this patch.
 
-It looks like TLS data can also be in an unmarked skb, and this lets it out in
-the clear.
+To me it seems this V2 is fine, but let me know if there's any
+more improvements I can do. In the meantime, I've setup the
+fiber runner as Andrew suggested, I'll add it in the remote when
+this patch lands,
 
-If one thread enables TLS while another one is still in send(), the data from
-that send() goes into a new, unmarked skb.  The next TLS record is then added
-to the same skb, because tcp_sendmsg_locked() doesn't look at the mark.
+Thanks,
 
-The bots tested this with a module that makes veth claim TLS offload.  With
-patches 1-3, the TLS data was readable on the wire.  Without them, these
-connections hang instead.
+Maxime
 
-The same race can also trigger the new warning in patch 3.
-
-With the change below on top, the peer gets all the data, and the TLS part is
-encrypted.
-
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 80de376a9d2ef..63b91b8403e4f 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -1253,8 +1253,14 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
- 
- 		trace_tcp_sendmsg_locked(sk, msg, skb, size_goal);
- 
-+		/* TLS offload data needs an skb of its own. PSP marks its skbs
-+		 * without the flag.
-+		 */
- 		if (copy <= 0 || !tcp_skb_can_collapse_to(skb) ||
--		    unlikely(skb_frags_readable(skb) != !binding)) {
-+		    unlikely(skb_frags_readable(skb) != !binding) ||
-+		    unlikely(skb_is_decrypted(skb) !=
-+			     !!(flags & MSG_SENDPAGE_DECRYPTED) &&
-+			     !psp_sk_assoc(sk))) {
- 			bool first_skb;
- 
- new_segment:
-
--chris
