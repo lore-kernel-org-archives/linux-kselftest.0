@@ -1,74 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810020;
-	b=ZmnvSu9fTJ+mu+hC7sHf0xjzqc3R7A05m6FAGketpDiGz8zpPkZZw+TgDyFMh1WVy0Z5
-	 iaXYuTG6JkwsM2JvWMXYTDuw6WZ04YJkAQUPz3ZYYla37y4JzANOOhle9a4PIwb5w/p9M
-	 6tFfg6gi4E74zHk0wMEu7vON1+Og84/KvepWoVikgYQalDWzqEhaoolAe6L6w+2pdnRH+
-	 /fGINfOtCGhAvxDIcSPtrQt+67fk1ZjDQmFzwplVV4/ovDGXIse/bCY8Cu09lJX4JaCx8
-	 KjjO2nO12w1Id1p/2lC2Gzhxyni1i5sntJftz2zxzHfxU2PKyZBp/krYftd/hXH5ahw==
+	t=1796810967;
+	b=2kJDkxakhOuwzRN2dJ2TyvlBL9Apoogi10ztRa3APeec1cecnyv9qXV6aHtHww1NKKQq
+	 /5CM+0lEsC8ex4z6z/zcpm6q5NB53bvYZeBasnHGxRBFF+n25skwv4qz8HgJo9HiIJkdO
+	 cfikjIdMaZdTj+sKpag2g+C2e1S5OXmT1PNixyz/AmCM47cAYOnU/JKZQRjXTBTdttgNd
+	 bdNaRjV9T/goultBUSAK8Tnbu93rr3xIy3Avyhaz+AWPU6VIYsylEgPjQOCns/JlATtTj
+	 TrnMxSF8s1sUwMGmdzlRjb1ZHod2IvcjxIYO75fSRoLq7Yhg7UUxARr2EfTJYJhu1NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810967;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=sNhbCkOxMhXH2VG0JSKwR94T8YPHSy3GFAa/MPepI3I=;
-	b=z1+fQgkw16H1UHIcsSCnffmjQQRsRW2nGDCfPJPRF5GFzYRX3yrsUOlMcA6fHQE0r2gJ
-	 Bz4ujS+VqIV/dhYd4cHVRkwTxX9GXoEhJ+FaUSfFwUI/VXmecpZvCrtWoMQ1pK+zUGcH4
-	 TpEwuY+rVTP63FK1LZd7I+RaBrNq9G4KA8oisH6y70ZVRUH0GlFvqYmKRto/09tcU8Hja
-	 1rIjsFpkKdgbHvPKCMHEJi+qEVJ4J33K6cjogzKk6vnxmq4Bftx6s3MNzIzdi6WmZXe6D
-	 wEsIw20tUvd2dqodv0Jt2O4UcC/vhE1QSVln97y76CGeN/0cB9wZ5/367s8sWzWPfzQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=rni092F1AZnhctCKmPLGk+ZVwURPXVdgXRoY73GKtwg=;
+	b=3qLrAEvrIm6qUBMI2ryZb8m9W3G0tKd2wfqCOzxb4P/hC5ElFNFDD3cg1hx09ko37YeB
+	 17IlMmZAoMiAuvXgsh8EiDO6B3GROtKQq0meCq63sGUyQ+vQjQaCzoxmgxSXQ7FU1h6fH
+	 wtf14IvPh0V1c58TIOVH4WBkmsOmNymhEqI+YUDnUFF8u+OT1XZCkFicQWHHtQB3nOvlc
+	 PGDX5THoodI/rmJGBo3nbbLyTR0m3CZ8geiRKhrgYHQTwCzMavDULXnwZtOvbrpml1dVe
+	 wlJdxSiLGK+67NHfn3biR/8nzucCiAD5nu72IUKnsS4DvD4fARr1CMVPKK7Fa1UwXJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EAqwKyXg;
-	arc=none smtp.remote-ip=209.85.128.72
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=av+bcvwl;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69055606A31D
-	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 09:53:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69055606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD121606A33B
+	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 10:09:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD121606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EAqwKyXg
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a80bd45e1cso2489395e9.3
-        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 01:53:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=av+bcvwl
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so520288f8f.3
+        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 02:09:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796810018; x=1797414818; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sNhbCkOxMhXH2VG0JSKwR94T8YPHSy3GFAa/MPepI3I=;
-        b=EAqwKyXgRiPJtmog70ZZ8LdggflZFZGmvZL8JkJcn5vlKMfLY3a5UKH0BDIGIXcTgR
-         7siO+xtOAWnqC6/rDaGVI7ue5N3lN+aTIN5GbYsnma3y2Ed4Uwl6PJnwPOnyPJfhMmED
-         F9u3jVqc8tyIOOuVXne/MGTv5L4R1ZW2ifsTb9XwQQ3JbcpMIxppNt1fNXQtt8BOrg9Q
-         U9/mXDHQY9KH/E5Z/EDB8SXxl7rrM5A8yE/U38AWsXYxnLovL4HT3s9VKS7QQwf+7Juf
-         TAiF+6FXHQB8/2ex+o7S7NZ9b0tg0dCFLCQtwh3cXQUXa8enWct44RaPhEHERgD18MGi
-         Ghkg==
+        d=suse.com; s=google; t=1796810965; x=1797415765; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rni092F1AZnhctCKmPLGk+ZVwURPXVdgXRoY73GKtwg=;
+        b=av+bcvwlQ2hyZwwWlkfq+CZvx2LMqh0/NcIc9CCpIxtyWktl5emQOWEsUiTMccyDcR
+         Bdadx6FjkfKUqBUbc2VuKrLkzMKA9xCL/gSvhQE168z823im6tnNX/yRWbnh75APEv3i
+         jq5CDbdgSLLdxL0myGQ31e5TgpBAx/c3aT+os6JIJ+Z2GyIYZVO80UgUYEXrG5q+W7mm
+         BEh77XC2QkW+49z7hz67AuVgVeUukF1QWQeI+YeLPoUOham7Q2ICSacocakxSdU71K5V
+         Nn/BOc4n2pIV6CdlzUQNd6f0ErigK1ay0MQUfDzhMy8xkGyzjWSc3xu87T3CHnUU+3V/
+         rBiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796810018; x=1797414818;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sNhbCkOxMhXH2VG0JSKwR94T8YPHSy3GFAa/MPepI3I=;
-        b=bvd/QuW//wd2luxcKzQ/neArbEAEN5xY9lH6YneM1hl2fvb7wJ4D4LPekljZzUTNe4
-         1jHbUp/t31GdpYwG15VtgZTMxQ4FmX+jnsfQh3Ibhq0qAvxqEhTZFiWdnT5tXSZHDXoA
-         043rEdmD5jFyP2P2xwBh8EX5piam8abyQRxUhwnJHcIBNOjYlMdn12AsFHpy7NJRNJ4Z
-         u6QNvBQ8+Uw952WuvXkqwheQTwchwKyuV6FBuSNywArs43bokK9y8mEidNKwr4VQ0lu2
-         3JOTiiBFj/uXJt0sNKCwbJRPr3MPE+bKlcofl42513CHEarBUI+oI3X9j0IJFIwEXXrb
-         DoIA==
-X-Forwarded-Encrypted: i=1; AL+hErHfY8CcTE98OGnBhWjH/GD7csA8gltQWVLwz1fZVzPxwsG5rEikNBoxTbRVPcIysS2aoKDWmrxVTV6M6gRjccc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/e0Jif+d7ydjD7/Iy1ccjnCFOaGUii8y9bjlaYbS7wL53UxfXk
-	o+f4ed21/BzijL+H3nuax44j7bDt4Vlj6sgKhVoWh7O+nezqY4GZJTxydJbWyYnzaZ1LJMCh0HH
-	c7Ktj04r6tERSibCRSQ==
-X-Received: from wmwb7-n1.prod.google.com ([2002:a05:600d:4447:10b0:4a1:d0e3:1e1c])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:8b6b:b0:4bc:aa2:3088 with SMTP id 5b1f17b1804b1-4bc0ecc4d49mr44469345e9.3.1796810017736;
- Wed, 09 Dec 2026 01:53:37 -0800 (PST)
-Date: Wed, 9 Dec 2026 09:53:36 +0000
-In-Reply-To: <20261204-rust-binder-thread-spindown-v1-2-8702c42d4437@google.com>
+        d=1e100.net; s=20260707; t=1796810965; x=1797415765;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rni092F1AZnhctCKmPLGk+ZVwURPXVdgXRoY73GKtwg=;
+        b=U5CBdjkY3txCdCmFmfUhdnSyVOpEDquPY13m/PBPhpsGVlC1sqyPquQNh5pBa5bhOC
+         wAH1NcjGg2omQ2h38YadzLdyGYgrE4HdxQRzKEnMz5CV5mqHM/rSNgZeiE7oXju+v8c5
+         xGkSnJsbl6q7dDRXEU1k70q0Cnt7zGCGKjwKKopFuTu74SwPQvAmRhASD+RNKMWoWQXV
+         46+9tL840u6krRT/7CrLux2Hl1niJD2rL3EnuV5fBh+LzScb9fkfp8KqhrX3fENkqSFl
+         KyqCKXe8X6qsoPVkHzhK0LOvBINBa5zEoSosWRsf48Q49BGNyxvwpsk6wZiQqYz24NeB
+         1fKg==
+X-Forwarded-Encrypted: i=1; AL+hErG6bXfOkqJS6/ZU3Kat0AwbgJxuLNItm9dcJ/Y8VwixS8unu27e9mSn8Btc7G/kJGj27dP9ThiafHtJaasf70U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8uaGoUEyx3xngfge2aGa/9BSnGQq0vR1+xP6xSa5iCOiImWvNd
+	ekZnHa+qxi/NAkLt9zKK8JTvGb2k+7JZ3sXfo1FmO87HVUmm498P/D2YAd+fv4GqkXo=
+X-Gm-Gg: AZFdTZfaHOH/A4vQAvchA6cPm+wj2J1sHIukGtu+h7bHYVv7m6I6Fq65kWz4XTsajOr
+	RsPbP2AueY3+YFPYY4uwLZae25PZ/5Tc7zn1DTVw/Ke8MIgEwSPRjVPZrMeH/UkxhROetKbHlnU
+	6wIYKSliBAfyHfDw7G/JJ0xz8Fz9mvLUF9ivhkwSpUkwEyblwXxWZ85w+MMJOKZTA8nre52j+iu
+	bHkUDVf9EQoSqOlXzXaNAOpfjH/orTaeOpDgk6EqMaEBon7ZIya2tVoA2cfsd1IS9NBYteOzomS
+	QkHuRp+jFSIXxj0zqtoRtuUK2QKo5cp0pO6PvTAAg/UeyuBmVMSTZ66ZGMdXw0KHS/2b0bX/w+t
+	2php0YcJwxh9ro8s8eJKh1ZfiZHC9Q8Vh1vcYR3HsTLBc5NP+8d1q1ceQO09c0FZgp+XGCwdjAo
+	g1tHPPnJqjVXNhQLr/ehzlWjG/qimwKNjsaovdWxwA3uBou6RDMGxYg7DDsY7Ifty9/8HL4hl5n
+	7Jzw7aj4qHYKEXUqmObZZc8rIsvIk/PlzZPgk0LKUSJXXOlnkCiFz73TfZYi1jU4SjZCmdOB6gz
+	g//O/RXCZoXZSUJmhayH
+X-Received: by 2002:a05:600c:3b04:b0:4bc:7c4:2348 with SMTP id 5b1f17b1804b1-4bc0ed410f9mr42454135e9.15.1796810964906;
+        Wed, 09 Dec 2026 02:09:24 -0800 (PST)
+Received: from pathway ([176.114.240.130])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6bedsm5684853f8f.1.2026.12.09.02.09.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 02:09:24 -0800 (PST)
+Date: Wed, 9 Dec 2026 11:09:22 +0100
+From: Petr Mladek <pmladek@suse.com>
+To: Joel Granados <joel.granados@kernel.org>
+Cc: Kees Cook <kees@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Jianlin Shi <shijianlin11@foxmail.com>, akpm@linux-foundation.org,
+	vbabka@kernel.org, hannes@cmpxchg.org, surenb@google.com,
+	mhocko@suse.com, jackmanb@google.com, ziy@nvidia.com,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	Xuanqiang Luo <xuanqiang.luo@linux.dev>,
+	John Ogness <john.ogness@linutronix.de>
+Subject: Re: [PATCH v2 3/4] sysctl: Disallow partial updates for erroneous
+ sysctl vectors
+Message-ID: <axko0hhhbIgjnLfa@pathway>
+References: <20260814-lklm-partial_ctlvec-v2-0-9df50d26e477@kernel.org>
+ <20260814-lklm-partial_ctlvec-v2-3-9df50d26e477@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -77,84 +103,112 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
- <20261204-rust-binder-thread-spindown-v1-2-8702c42d4437@google.com>
-Message-ID: <axklILy-7-_gYMGc@google.com>
-Subject: Re: [PATCH 2/4] rust_binder: add support for thread timeout
-From: Alice Ryhl <aliceryhl@google.com>
-To: Nicholas Giunta <grahalt@google.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Carlos Llamas <cmllamas@google.com>, 
-	"Arve =?utf-8?B?SGrDuG5uZXbDpWc=?=" <arve@android.com>, Todd Kjos <tkjos@android.com>, 
-	Christian Brauner <brauner@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	Miguel Ojeda <ojeda@kernel.org>, Shuah Khan <shuah@kernel.org>, Lyude Paul <lyude@redhat.com>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, 
-	"Onur =?utf-8?B?w5Z6a2Fu?=" <work@onurozkan.dev>, 
-	"=?utf-8?B?QmrDtnJu?= Roy Baron" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, linux-kernel@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-api@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260814-lklm-partial_ctlvec-v2-3-9df50d26e477@kernel.org>
 
-On Fri, Dec 04, 2026 at 12:32:47AM +0000, Nicholas Giunta wrote:
-> Allow idle registered binder looper threads to be terminated and have
-> their resources reclaimed using the existing BINDER_SET_IDLE_TIMEOUT
-> ioctl and BR_FINISHED return command, and document their semantics
-> (including runtime reconfiguration) in
-> include/uapi/linux/android/binder.h. Android's libbinder
-> (IPCThreadState::joinThreadPool()) already consumes BR_FINISHED by
-> breaking out of its looper loop and issuing BC_EXIT_LOOPER followed by
-> BINDER_THREAD_EXIT.
+On Fri 2026-08-14 12:41:14, Joel Granados wrote:
+> When updating the kernel sysctl vectors there is a chance that not all
+> vector elements are updated due to erroneous input. Use a staging
+> variable that holds a copy of the vector and commits to the actual
+> table->data only when all input is successfully updated.
 > 
-> Per-process idle timeout defaults to disabled (Delta::ZERO) and can be
-> configured in milliseconds via BINDER_SET_IDLE_TIMEOUT (rejecting
-> negative values with EINVAL). Only registered looper threads spawned via
-> BR_SPAWN_LOOPER are eligible to time out; main threads registered with
-> BC_ENTER_LOOPER and polling threads remain exempt.
+> The staging is only for vectors; cases where table->data points to a
+> variable should not be staged as they will not be updated on input
+> error. PROC_VEC_UINT is not included because UINT arrays are not
+> allowed.
 > 
-> When a thread's idle timeout expires while it is the sole thread in
-> ready_threads, retain it with a deferred timeout flag
-> (InnerThread::deferred_timeout / ProcessInner::has_deferred_timeout) so
-> at least one ready thread remains warm for incoming work; once a peer
-> joins ready_threads, notify the deferred thread to exit with BR_FINISHED
-> (or deliver incoming work if a transaction arrives first). Resetting
-> BINDER_SET_IDLE_TIMEOUT to 0 clears any active deferred timeout and
-> prevents waiting threads from spinning down.
+> Replace first with nr_conv, incremented where first was cleared. first
+> is exactly nr_conv == 0, and the counter doubles as the number of
+> elements to publish.
 > 
-> Also suppress BR_SPAWN_LOOPER on timeout returns, guard
-> BC_REGISTER_LOOPER's register_thread() with !inner.is_looper() under
-> Process::inner -> Thread::inner while recording LooperFlag::Started, and
-> decrement started_thread_count in Process::remove_thread() only for
-> started loopers so spun-down threads can be respawned without leaking or
-> double-counting under duplicate or mixed looper commands.
+> Example of behavior that is being prevented:
 > 
-> Assisted-by: Gemini
-> Signed-off-by: Nicholas Giunta <grahalt@google.com>
+>   # echo "4 4 1 7" > /proc/sys/kernel/printk
+>   # echo "1 x" > /proc/sys/kernel/printk
+>   -bash: echo: write error: Invalid argument
+>   # cat /proc/sys/kernel/printk
+>   1 4 1 7 <- incorrect
+> 
+> It should be unchanged ("4 4 1 7") on error.
+> 
+> --- a/kernel/sysctl.c
+> +++ b/kernel/sysctl.c
+> @@ -663,22 +683,31 @@ static int apply_conv_on_vec(const union proc_vec_conv conv,
+>  			     const size_t buf_nbyte, void *buf,
+>  			     size_t *buf_left_final)
+>  {
+> -	int vec_left, first = 1, err = 0;
+> -	size_t buf_left;
+> -	char *data, *p;
+> +	int vec_left, err = 0;
+> +	size_t buf_left, nr_conv = 0;
+> +	char *data, *data_stage = NULL, *p;
+>  	bool is_unsigned = data_type == PROC_VEC_UINT || data_type == PROC_VEC_ULONG;
+>  
+> -	data = table->data;
+> -	vec_left = table->maxlen / data_size;
+>  	buf_left = buf_nbyte;
+>  
+> +	data = table->data;
+>  	if (SYSCTL_USER_TO_KERN(conv_dir)) {
+>  		if (buf_left > PAGE_SIZE - 1)
+>  			buf_left = PAGE_SIZE - 1;
+>  		p = buf;
+> +
+> +		if (table->maxlen > data_size) {
+> +			data_stage = kmemdup(table->data, table->maxlen, GFP_KERNEL);
 
-Some general feedback on the behavior. First, I'm thinking that we
-should consider prioritization of BC_ENTER_LOOPER threads over
-BC_REGISTER_LOOPER threads. This way, we would always preferentially use
-the threads that can't time out. This should avoid a scenario where a
-BC_REGISTER_LOOPER thread stays alive due to incoming work, while
-another BC_ENTER_LOOPER thread is idle but unable to exit (because it's
-not a BC_REGISTER_LOOPER thread).
+This prevents serializing the update by a spin_lock.
+Have you checked all callers, please?
 
-We could do that by storing two lists of threads instead of just one.
+Honestly, I think that it is a ticking bomb even when all current
+callers are safe.
 
 
-It looks like the current logic always starts out by sleeping with a
-timeout when a thread is a BC_REGISTER_LOOPER thread. When it wakes up
-then it will use an unbounded sleep if it's the only thread. But I
-think we can go into unbounded sleep right away in that scenario,
-instead of having one round of wakeup.
+Background:
+
+I am reviewing a patch which wanted to call this code under a mutex,
+see https://lore.kernel.org/r/20261127071548.333115-1-xuanqiang.luo@linux.dev
+
+I was curious why a sleeping lock (mutex) was used to serialize update
+of two integers, e.g.
+
+		mutex_lock(&console_loglevel_lock);
+		if (saved_console_loglevel == LOGLEVEL_DEFAULT)
+			saved_console_loglevel = console_loglevel;
+		console_loglevel = minimum_console_loglevel;
+		mutex_unlock(&console_loglevel_lock);
+
+Xuanqiang Luo explained that it used the lock also when updating
+console_loglevel via sysctl and that it might use "kmemdup()".
+
+It suprised me because I was not aware of allocations in the sysctl
+interface. IMHO, they are not a good idea.
+
+The sysctl interface is asynchronous by default. I believe that it
+creates several problems here and there. And adding a synchronization
+is an obvious solution. And limiting the synchronization to a sleeping
+lock does not look like a good idea.
+
+Alternative:
+
+An alternative solution might be to process the input in two stages.
+1st just try to process the input without updating the give buffer.
+2nd process the input once again and update the kernel buffer.
 
 
-Also, if a thread in ready_threads has any pending work due to
-TF_DEFER_COMPLETE, then I think we always want to timeout so we avoid
-hanging on to deferred work indefinitely, even if the thread is the only
-registered thread, or if it's a BC_ENTER_LOOPER thread. (Mostly because
-it lets us clean up a bit of memory usage.)
+That said:
 
-Alice
+1. /proc/sys/kernel/printk is used as a motivation for this patch.
+   It is a horrible interface. We are going to get rid of it, see
+   https://lore.kernel.org/r/7ab03b2dd9ea37d81c47502b64bbd59c4b6a9eba.1796617059.git.chris@chrisdown.name
+
+2. We will likely remove "saved_console_loglevel" and won't need
+   a synchronization for the /proc/sys/kernel/printk interface
+   in the end, see
+   https://lore.kernel.org/r/axhNCyVB6UzOxJe9@pathway.suse.cz
+
+Best Regards,
+Petr
