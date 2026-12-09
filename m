@@ -1,58 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827122;
-	b=MC4d6POsXXFUPlpPZVahT5pec7DnTDyFBmgNO6/kjLq76hhEr8JmhqoIQSSBHeiDwd7A
-	 08cpzF3WkIUBJUPhr521Ct0ix2sqAM+vtyZNctXdL2RStdTn7Jb1vlQZoThggdJbh7ui9
-	 R5vHtGmOaG6aOgOfDfiltxITt4uEbuQYzrsqiNNl2p+JtoSR56iQIZiBpKorBLoDFYFhY
-	 h3qkAEL3HHWIt/2+b3tz7tjEA9TlzOO3QLYIRe6CGVpMbDZk7ZfuTlbzDFSKnxWzgdEwO
-	 YRbqRgXv5mK1U7Lm94y8xFUw6HE3Wk8q8aLYEQ7PkACm0PU4KGGAq/GrXMJYtQ5XHcg==
+	t=1796828002;
+	b=2zzpivCuR7pnMCNzlI/NJFovrR1a3l2WX9G37bYt2J4RZe5K738nVlFP96h5PC/XhVZ5
+	 DpXIT7BelSro/WpfpeK/Si/wy+AreqGYlFYmgc0kf/aNI4bpw2Rg30GgUqbleKtQuh8sl
+	 HGy9+0t1CLz2uqWBiUMf4g2EGck7YYEJs8U5YRsC8b8EMLrH/hX0/hrnejddw+W+sBVEX
+	 YQxloIgvQoYluHxW/0lcHoWlox8ycoJE7QsJWqg1TIk4HEt70jir7LrvimzL9axasgDfU
+	 xoX9Ha/RQKh1evZAJyK+3RoLS4qWY88TzryEOVMbSNUt9N84I2Ya/8BKVPslr1eWgvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827122;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=ScYLFO9D6rib3KH5IT+G9PhO0no98z/Xlw3WOr2V1rs=;
-	b=taB3rExzirorobLOobtmurHkJY+43Wh9OvTa5TsirFJJqKUMPkAW3Wi9SPWOwQLppJLb
-	 sKbwI3x7+v3sUJzph2p2/e5ff+eb2CddqUsYqHbpnT9zPtIWq/uL+7iZqEOdx41lnQcPz
-	 rHVjlU7Y/nJmM3rhmQa15gShJfEjZcbBLycnIiEOR9RvVkm6bUI3c2pNUU0Yiiu7uDV7m
-	 FaBvxsMtFdfbWWgn1yg6m/unS+vuKTeWmJk8foHkQo/7/pvxa9pMT2L3PNq5ne3RHJxcl
-	 3WPWopxm6VxutASigqV6p60XR3TsybURLwF1/21b4v2zNSJCkOtnUJC8q5imryjcmKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828002;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PkykBZSXXKnA9cvCw2WrCpTCRO0HX6rDFuPkc6J9a3c=;
+	b=QNsYT37zl6kidPJA5r0zSlrub+hXZMEGzMOcDnE25lAHJ4liU6lgkdbkKStxb6/xyAK6
+	 B6BlpOKebZdxDDm76DK2Us0TZNP496sNnowlq3MjftzBF1psuS09nxVunoTdcJVMwsNm9
+	 +5psKzJEpu5pqo//KBwTHBCaLFRDRunQjSRw39T4uAQFB/x+sCQf3esuiapT0FwunuWQl
+	 oy+/04HEo9JuFNKQEBMhWO1eBM7E1fSBXmP1qASUGy4zuhmWhMKHzhMdmkIhLqFShSA90
+	 Bdk26CIDFQmSHTHNpfxB6vMEgirDyyUpGczrhw/+u7p+7DyJYLanXmKRlw+qy6Tj5tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WfmnGGVQ;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="c/VzUgUj";
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7D3606A32D
-	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 14:38:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE7D3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 472DE60A261E
+	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 14:53:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 472DE60A261E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WfmnGGVQ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 4BA114E4192C;
-	Wed,  9 Dec 2026 14:38:40 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 16410601DE;
-	Wed,  9 Dec 2026 14:38:40 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A1DE011ED190D;
-	Wed, 09 Dec 2026 15:38:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796827118; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=ScYLFO9D6rib3KH5IT+G9PhO0no98z/Xlw3WOr2V1rs=;
-	b=WfmnGGVQy5VjDH2XTvY39cLFRHp4YpwJeNTrqRhNF6MlxPaJFU8YUv6C+bsURgZU75OG/V
-	9tzuRXfgqAyeG6UpRirJOC6jqLDTD6yppbiGGzEV0Ys/3ze2OWoyIwaeCEHSjbCbuGDuHm
-	HMoq9NHqHh51/H3rKp6ZAlUE/iHTNbp3cMSFhtzu0QdB8HE/j+NRkMqYEaNpYfTIqP7T+U
-	3LFsdKihZK6x77GKVBIpSTWfHaByzWTFFBCa6Enn/jCAPjFbg3sILTplBN7S8c66S0f+0w
-	dVGUGIAme6vWjMl4jeGQ9TsQoppJC3vkBSuoOskD67hkT3bpH+lr1unTuyAuOQ==
-Message-ID: <b8b7363f-31de-459b-9afb-8d0055996709@bootlin.com>
-Date: Wed, 9 Dec 2026 15:38:29 +0100
+	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=c/VzUgUj
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso1155973a12.3
+        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 06:53:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796828000; x=1797432800; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PkykBZSXXKnA9cvCw2WrCpTCRO0HX6rDFuPkc6J9a3c=;
+        b=c/VzUgUjo+N+fzaT34EdnMv9xLj+mAn92Gt7bKNgug8YlawypnnzgdhJfhIAfdY05A
+         eDhMYrC6mKXtMUslft8SOp8xNPkRmIFASCYFmPcupPf1Dp3/yD7LEuWJkE00uNblskBI
+         9PwM+zB2L5unn0TG8YZG6E9e9pPaGw5MJPj81tdamkmz5QD3Umfrq9XGLBJKjaPaPG/Y
+         dgMNeY0hIxDzzKxIs0oF7QwEHbWxaxLzSIKwk2sJF66Rsfp+IMzznLbs/5VDHTp+7o63
+         Ihu1Wm5Eznldb/7Sq1bE/fixT+gbtRGSDltVCGONTjO6PdgN1OHTGVTgfm7Pf2eX0C4j
+         vaww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796828000; x=1797432800;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PkykBZSXXKnA9cvCw2WrCpTCRO0HX6rDFuPkc6J9a3c=;
+        b=bKKrgyY+cpk2W+/5wXJxnAne8TkCwTOX2twe9chgXfnFOV3WKWLrXhsIKohPmn4kST
+         tqsB6Duj5MkySJeOHXHT2Tsn7JyCOED7dBaQjJ71gzMIHCs0TmFaZRfHs6VoX9/i1W0k
+         1vQ7+N0mzHPc84aFown4iWVjOZvvoH9FPbo1kLJq2Jtrt6x0+EZpT1UaOLpyDQyT2Lw/
+         4hp/qlFfZVkC1sjOCRDg1mQ/UBun5zMWRRso5QpoIZxlvZUH/Y3BcBG8rj6pWOoOkyUW
+         7kggcRyEuJMWouB2oNJCvhFUGkp4iYiwPqMgmXOztLNYCXhAssI6dIFklKDwQNUhFRCk
+         /7Jw==
+X-Forwarded-Encrypted: i=1; AL+hErHBeazbrPtUdqO+sak7hq95/07ptHxFwH/v4K3gVMOLorEUjbF7x7vzhWwRftt6gb5UUS78A2OQgsJlUw1xoZk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0uTk6h2zNRP9edVaW8XSJMYnkuDjQ3tFKJug6fQkRU1N3TJUX
+	y5Gsedc6vPt7A0guzvjZlSjHxLFLOMqXHDaVQmVFHbrIrriBoi/GAXELWE3xQEMLZR2F
+X-Gm-Gg: AZFdTZdZea4wNGJURbnS7ZO2E9QbNy0zbksE6CRqhCj/1gRzh4GFeMzUajRma0kmg8O
+	7O3NIFMCjb8ooFcOv+x+0BdYDf9385CTJplTziO/aCK+h/6vv8dhx2b//GyOwJrJOWmYW6+0qa/
+	373PKuGrG4lsWD3ZGxir0FpN/uP+r6c2ac3RrKAM0PNEh5uHvML5Zx/hDgYkNAPDEtvSRwNvX/k
+	BEYYyPI4bNvDR9nquTDQQS3/pYqz6W1EVlddAW3e2txzTeM40BPJBI8YoL9eIVkWO78UZ5N+uvn
+	xpiW9RdYElx5tUplMwKpRiDPUXAMcumIv9xgxHHIY91wufCa2mxwTN2Eju8d2pi81NejttTkNW8
+	zkqnfxnP0MdjFLrLicA8IGVuIkln05L9+u3TNbZykrTNbOtBDc8yfE6Im41c5MeZbOtnW+oPANS
+	T1iBQThdjqqxhFPt7ib3Cx7s0mU2kPMzSnIGAc7KxRqtsezMK1h6K6iBAmNFnV3Xq1qtltYGHi6
+	IX1LX270q+nrwZeht3h+MB7Cg4/qxkUcCjawQRCfRwV5CdAhHNZwYVIfMwOl8zbf/+4kmmsd7Yl
+	CPQjTZuE1CxE9qeMCXBv3cS9psZw6CX8jllxuy9lPcPI1y6sLOyb86COKXwca9nWOL2uSNWKd/E
+	WWdM=
+X-Received: by 2002:a05:6402:234c:b0:6b7:182c:5d4e with SMTP id 4fb4d7f45d1cf-6be5d678f62mr1841086a12.5.1796827999622;
+        Wed, 09 Dec 2026 06:53:19 -0800 (PST)
+Received: from alex-t14g7.localdomain (tmo-084-240.customers.d1-online.com. [80.187.84.240])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be65e25416sm780299a12.1.2026.12.09.06.53.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:53:18 -0800 (PST)
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: brauner@kernel.org
+Cc: josef@toxicpanda.com,
+	stgraber@stgraber.org,
+	linux-fsdevel@vger.kernel.org,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Seth Forshee <sforshee@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Shuah Khan <shuah@kernel.org>,
+	"Eric W. Biederman" <ebiederm@xmission.com>,
+	Serge Hallyn <serge@hallyn.com>,
+	Natasha Klaus <natalie.klaus@runtimeverification.com>,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH 0/3] A few user namespace/idmapping fixes
+Date: Wed,  9 Dec 2026 15:52:00 +0100
+Message-ID: <20261209145227.114323-1-alex@amutable.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -62,73 +107,42 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] selftests: drv-net: pause: ensure the link partner
- sees the link when probed
-To: Andrew Lunn <andrew@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
- davem@davemloft.net, Eric Dumazet <edumazet@kernel.org>,
- Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Russell King <linux@armlinux.org.uk>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Bobby Eshleman <bobbyeshleman@meta.com>, Stanislav Fomichev
- <sdf@fomichev.me>, Breno Leitao <leitao@debian.org>, matttbe@kernel.org
-Cc: thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Dear friends,
 
-On 11/28/26 11:17, Maxime Chevallier (Netdev Foundation) wrote:
-> When probing for the kselftest remote in the Pause test, we try to
-> detect if it is directly connected to the DUT, or if it's reached
-> through switches.
-> 
-> For that, we trigger a renegotiation on the DUT, and check if the link
-> flaps on the remote end. The current implementation may hit a race
-> condition if the link flap happens so fast that we don't see it when
-> checking on the remote.
-> 
-> Let's rework the logic by measuring the number of link state changes on
-> the remote, then triggering the renegotiation, then re-checking on the
-> remote if the link change counter has changed, or changes within the
-> timeout window.
-> 
-> While at it, do a small refactor to store the "get the link change
-> counter" command into at dedicated variable that we re-use afterwards.
-> 
-> This has been found while running the stmmac kernel selftest suite
-> between an imx8mp + ksz9131 PHY and a Intel i350-T4 card, the
-> renegotiation happened too fast to reliably see it on the intel card
-> side.
-> 
-> Fixes: 8f897f26ef34 ("selftests: drv-net: pause: Validate the pause autonegotiation with a partner")
-> Signed-off-by: Maxime Chevallier (Netdev Foundation) <maxime.chevallier@bootlin.com>
+In this small patchset I suggest 2 sanity fixes to make sure that we
+prevent objects belonging to the user namespace from being owned by
+foreign IDs (i.e UID/GID which are not mapped to the user namespace).
 
-It seems to me that this V2 doesn't trigger the problem that
-v1 did. Looking at the runner logs, the various runners that fail
-the pause tests do so because the driver doesn't behave according
-to our expectations:
+Examples of this principle include:
+- user namespaces themselves (when user namespace is created we do
+                              k{u,g}id_has_mapping() against ns->parent),
+- all filesystems (in generic VFS code we have sanity checks failing
+		   with EOVERFLOW if uid/gid is not representable in
+		   sb->s_user_ns).
 
-ice, i40e and apparently mlx5 have the same kind of issues I've
-seen with igb and ixgbe, they report the negotiated pause params
-instead of the configured ones, and they don't report supporting
-Asym while they actually do.
+Kind regards,
+Alex
 
-I haven't looked more deeply into the other failures though, but
-they pre-date this patch.
+Alexander Mikhalitsyn (3):
+  ipc: refuse ids unmapped in the IPC namespace's user namespace
+  fs: refuse IDs unmapped in the filesystem's user namespace on setattr
+  selftests/namespaces: add tests for IDs unmapped in the owning user
+    namespace
 
-To me it seems this V2 is fine, but let me know if there's any
-more improvements I can do. In the meantime, I've setup the
-fiber runner as Andrew suggested, I'll add it in the remote when
-this patch lands,
+ include/linux/mnt_idmapping.h                 |  16 +-
+ ipc/msg.c                                     |   2 +-
+ ipc/sem.c                                     |   2 +-
+ ipc/shm.c                                     |   2 +-
+ ipc/util.c                                    |  35 +-
+ ipc/util.h                                    |   3 +-
+ tools/testing/selftests/namespaces/.gitignore |   1 +
+ tools/testing/selftests/namespaces/Makefile   |   3 +-
+ .../selftests/namespaces/unmapped_ids_test.c  | 332 ++++++++++++++++++
+ 9 files changed, 382 insertions(+), 14 deletions(-)
+ create mode 100644 tools/testing/selftests/namespaces/unmapped_ids_test.c
 
-Thanks,
-
-Maxime
+-- 
+2.47.3
 
