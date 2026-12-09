@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.177
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796847565;
-	b=N4rF3MLcDbujoUKlK79rAGoINHghQxBbgv0YFGWs2v8Qa/rrpmr9tYnwN/KkkWhEINdf
-	 tfFEvBcmr6urY8T5CwtDTyUMJAv9Arl7Xp5PASue9PInTZ2gx8A/BdIhgABNbt5ab72Iw
-	 c9jUNEp2GCrB9wF34vUsxeLTfB5gETmIg/w8Olf+GuJtra4/v/49UL94sULTFbjNU3sfO
-	 2q27zc3/nlqK8ECtAhpdAU3M3mBdH1o5HY/ESsUwakC3xBo8dkHpV9j32SVOr6TWYkk0W
-	 umlcMjsUc24e8/+/IfbN/aVHQeshE7y6eui+GfrT7SWJkTx4sjNm/hefFqyNf8nXqQw==
+	t=1796847624;
+	b=072vEbVB2sHnu2wep25IAZNxhRv9fLcqKElPN4eiBq9Yt3I8dp/3XQWrypImTvztlT2/
+	 SdrzdxajUfAQr/mRIPXcUTCoYusCZekxLzLcqxIQv1wn2B64gPokHASvguv6l3c432BzK
+	 cA6E8XU7Z3FtT2Fv+Jia2jOr0LTMsmdUpR3cKcTXFbgCRs43ljB0I7B4lTv4YZmWnl7R+
+	 XKDVKvRdX6Sw0VkyMKnsUdhPwy3JdKWI/6nqzV4/h+kNs6ybdqUi0wNWx7mBLRfIQ0CY0
+	 hVdCOg4QK96rDpMS0FDB9H+ISousgkpWLOLd+3p8yb1MSKLPaVTZH2H5oBk2vGrDAWw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796847565;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847624;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=yCYhdprR4+LQyue7D1eM2va2AE7UDIhk86ewQ4WXPqA=;
-	b=rPTn8HRC8JdfrR1PAtU1W4X9FVUOjAhdFTipD7TowNcsTUX48yOl3rLAIM/HGdXAbiCV
-	 iumvGPxTDhkT5ryr/2vuQHQhWl6WyQKfjKJld9ypmrlBRw8Yicapb1t51ZoMVS6zjPjzb
-	 g7RPVBMIhR9XcI3gAH0N9EGiqMqxhWa+eN+NOM/1Nppejns2gKC71arzwC4pJ6NTPML/d
-	 HJ9gO5vZDigmd7ddQSLtnzoeBwnehnv6nq0gJ0ZLmkqwrDJHVgv5CmErhy+nJP1iMfYDK
-	 Ng8dFzhk1JM6VAVP4k5hZHrCszAB9kXA6LD1LLcEdq10PjGhRGQn+biqTKHTK370R8g==
+	bh=aJG/NKrsBJv4JmI1u930pSjgb1Ky2h18X+FyDxn4JPA=;
+	b=S4z6BeozssE03pepQ/y/ekH8b56SX3Gn04IeK0jEFmTZJtmc8BMjQSls9xQontAkX0QA
+	 cSv6YSio2nTq1BOqjwNdQLVJGLD++5Ag0W0F+9VpFtiUxdFCzzwVvfqfyjQnJAXZtAHzf
+	 W5Hfpq94C1leMQqMK3vnBfpjMnmZi3L6p9z6dWWZtbY8g/IaTSt++ZADiwVRp6wW5PN8X
+	 EXU/OayFxJDKA2Xriuifu6mE8hCmbxgBhH1uJVmJp15oMBanPBmnTpp5saIopE33LJcEt
+	 Bnu3SA0oDLaJHEvbPWPMoHCfmdlSUVeCt6BbVwdABRonkE6Cjk07Gke0jeTJIc1uq2Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=paul-moore.com;
 	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=c473jT5p;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=JFhdqVQY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D053D606A325
-	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 20:19:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D053D606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46FFC606A325
+	for <linux-kselftest@vger.kernel.org>; Wed,  9 Dec 2026 20:20:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46FFC606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=c473jT5p
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f03920c477so9443535ad.2
-        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 12:19:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796847564; cv=none;
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=JFhdqVQY
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f0621eec70so12310475ad.2
+        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 12:20:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796847624; cv=none;
         d=google.com; s=arc-20260327;
-        b=n5CrNAFTvbOVNfn2UBq5JZdWIFLrl8W6ls+6LrEKoGQOdcPXZUHENEhorQsTt7KzVy
-         keUtTUV+M8rzUF/C+AiSMDyx8ckv/s1axrcs8a26BEL+5Tij4xVRPLO6Dp1ETZb6JrEo
-         gUC5sqzfzmizLiUgoXmVZuOEfKkHpF3XGG4iPQ+eRL6FJ/s0ut+aUqeUpbT7CJiiPmKP
-         d+gruKkPc/pEeKMjwtOjFpcTz4JuRoQuMEvk4JSdsJZDuw0vvt1E5j0TVBXAhlooVdeF
-         toApB1LEdEVLMRW8ZY5TBZhwjBIUjd1t7DhmjEzA0OZ6s/ak2JFE+BjUN5X8xj3M952t
-         MDmg==
+        b=OtyldX2csvqE/ehTCzmGOB0YdcJRzH1AwZk67V6bwF917FfwVxYyXq91Kw4z+o5Bz0
+         CVcwN8CEBLOoI28sJ0KzVelhRrCD67i1CMPVitg7YtWx29/QSDNg9921OGkVFQQjmYAc
+         uIEwne2j2wT26HFl6e5jHHan70STpNmyRMUUyWkh9qGzSM6fTNf1jKHfrPYrYVLYD+lj
+         HeWZeyaxP/OxjqUbexa9gjVe2vk7QOPVMi5R+vm7GZYLHb8+CKsrfPFgsLBw606NN/ct
+         xU9YqrcmBkZ+l0FplWdEndknLeYjCLheJ/qv3GDVyMOGrwdW21Wn3QkLn7MkTAtGduRF
+         89fw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=yCYhdprR4+LQyue7D1eM2va2AE7UDIhk86ewQ4WXPqA=;
-        fh=4s6weI3hX4lM3icAT9A82N4EUxuPqiA6/SPHWbeiXLY=;
-        b=SdaMrBhMHlP5kwXiiRb8CXEo+m1Iheo+pr+AkAcLSWAJmKXsvnc2sUmsWv8HFtVMgH
-         TA8fWtiagOpW7FzDvtYAEBZxeh6b1Pu5ICYdus9TsQm6LTfmVki7FT2jdoPdfL69fp5n
-         cU25U7H9QjcIUPm104RULhd9fROaGnqhdr1uDvlODfYsOwIC3WlZ0aAcK5UM3ZLLz0t0
-         zwUdKxm1l5SKAVhjhZ+BwSCm/ARJMFd+Y99zuFYHt9BTxwS0ZYYKIY2yFwZmc9pvufRv
-         xD4sD67TS5BwiMLWy8wdA1ptK+jcfQsVkZ4xk+saI4sFczske3+dOv+/kECAKhuziUQH
-         /0bw==;
+        bh=aJG/NKrsBJv4JmI1u930pSjgb1Ky2h18X+FyDxn4JPA=;
+        fh=bu23sxOIvQbhKvfprhp9gFkmQXRFkAP6lk6SfWDTCVQ=;
+        b=MYx7x3+ZlDZebGW3iklSHQX+Pj2JD6h3GMZhE0xfh2EY4AP/Dk1h/A7DC8N8qo8hbu
+         /j2sHaXQ1MKan7CGHlbqbE61B3qUUXnd8QP+2keFJd+qfxQMjrnHDZh8PLDlYeS3mCua
+         MWZE9S+lkCFtQkGnEsO7YADghYg+l3aNiJ34YAzNyVCN54894HQ2+Jd2/hrENIliako0
+         vZn4WTR+SpRrtM1JFecX023Zc65xF9Rk1gXahHS+8R5pCZiPs6adkdlCMZixA67zjCfG
+         0rVYknwG7/qCVzY2oGRH4yyLlx3pRxzlNUuXOyZ8Jt+Vzg9DkoscXYarO2K8WIWTBQD2
+         AOfg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796847564; x=1797452364; darn=vger.kernel.org;
+        d=paul-moore.com; s=google; t=1796847624; x=1797452424; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=yCYhdprR4+LQyue7D1eM2va2AE7UDIhk86ewQ4WXPqA=;
-        b=c473jT5p2pZYiFYPOD6S2S8sPcjDgrk8cQ19LfkZYipTsYV/5OpiMg/bVK9ZwK6rHR
-         K+B5m5drkDv22bhW6y9UEeYAPGbeNpju7JeW7TQbcwotJuBfh9HCStaddfWD4bU3VZIa
-         yJQkmZaIYb2zYsUBIzg9+ZbbArWGy7qPvgDRAKlj8brT7RloAolxZuCEBjv7NwjzQwC3
-         ozNhGhJAiyyIdL8QCwevWRquCL8EuMLJzlrbRyY8zokLDjz9h7zcodd/N2OoNE5P/S1y
-         hMzRbJAMK8R0FiR2UfxiE4GEYfpgHtVct1eaX2QPOfMmYnJQQU6v9/4qYtwKY7MmsgBE
-         VZLA==
+        bh=aJG/NKrsBJv4JmI1u930pSjgb1Ky2h18X+FyDxn4JPA=;
+        b=JFhdqVQYmtVkA8lB0trpFjhNr2azYUrE4wH402YPt/PXWqi9yqy8TB1J0l8nR4ep5w
+         FG64RDkqjFIYVTnhSCFeLEX4bmDhtxzIvbxrsjJGyPVye2FIRcK/DxHzspG3wQGaQmPF
+         vhgwhQBrO69/YIh9AKdNl4Vq2BmqmhqKX3i/IWdaV4PlBquKiG1mIjSv2YXGqv9xeHTw
+         FfE1S5l+1V7rSnZeNEXM4yvd7Nj62I5WlUuHpUvHUgmyKWNjxlGA8FQ4f9qAuanJSQqX
+         AmChUVuYllqAXfO6EKyFVF4NoIKecgvr4WW0OT+eLdhoPcbPAQKIrX8loq1+HAw//gAD
+         Oj3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796847564; x=1797452364;
+        d=1e100.net; s=20260707; t=1796847624; x=1797452424;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yCYhdprR4+LQyue7D1eM2va2AE7UDIhk86ewQ4WXPqA=;
-        b=u+UnBUEH/9dOyv8XaCOWOd4JF77DodXjbG+Q4ksnDRuL1I0FfhntSl9yxVf6uLcjoe
-         cUX9dpacDR/6rrJ6LqJ8zcsKCIEm+RzbobXCT2ETHyqnGm6vUujUGPcqcUgH2f3IiC2w
-         KHwArB5zepXGNETLeLxexyxuxFF4klRpRjA5pcbjNdOo6nM1CMHrMC0EB09rpYRIrQX3
-         wsIvqne7usWOAkdYOR4R/T39+rrrZPXgm4BVUEEKA3djqpbpUcCgn1Q2orof7CS/YQ91
-         C7/WdtKnbFn8GQMUs+U9wyClCqvcwNLqn+x32yvKQRVDrzuwYHfk8S04qhDTKaT9si8D
-         h4eQ==
-X-Forwarded-Encrypted: i=1; AL+hErGnaU2lI8co0ikFLFp49+XFJfaPc3Z4tMHQ1KIia4lBwrw0YP7asFi3piSU760oUR+KC9HerZg61Lqw0+KVXew=@vger.kernel.org
-X-Gm-Message-State: AB4q+uET1uMVXYCh8mAK86TrnMTH2jb2cAV9iVoG0cKLYgHteQQRdP4u
-	c/6jfvgNiLJNSdlEfPANNWBAq0tt2m0XfO8l7zUmiLBUDLe7YgJuEjLCsxnJBkTXAOc8huDmMEN
-	pP3ieHovWucMH4HF+ApHwmVk3UIJXt8VEPS5G7QCGA1g9D5qowD0zCA==
-X-Gm-Gg: AZFdTZcDFhtSaGEl4LoIM19Kr3NLQrWrk9Nek3gfcgi+JBFL0OLxUEH1BpRTbemdEjq
-	1ACcYlJYp7v7zY68jPdvcG4r+S1+pFMJ7xHOBaDRTzzkVUIE3K4Xgqs7md3iC1ud5okV9xNVjcZ
-	AVmOp37S41WfiDNgIwwhcg5n8QheHYaGdBwcMNy6Lx5vB0Ifao0bJAhIYKBRhz1jEWpXnA6z5Se
-	vGIzi9NmwDyuYkUK8/bGezL7A+pRmaFfqwS2SeG3pKz9alXnsaTOUTXVvjrwwS6F2zlFg7RMGrW
-	CahfFNercShsj7SZvTRDsDPR7/kczQGMyDkYVytSn5Pq0QA8UbaW4XWQP1Cyx6Rjq+qyoqoEkO4
-	I53aCJnQhISlitelxindKm1JACpQhQZfpFH1ryLakBJCcq6hd3KJU/wHKpezWBGlrYfAg
-X-Received: by 2002:a17:902:f60b:b0:2f0:6576:2815 with SMTP id
- d9443c01a7336-2f42c34b922mr38269465ad.1.1796847564184; Wed, 09 Dec 2026
- 12:19:24 -0800 (PST)
+        bh=aJG/NKrsBJv4JmI1u930pSjgb1Ky2h18X+FyDxn4JPA=;
+        b=gt4X+jHSrXzDkvlYQMb00eeaPHl4clQJeFGRmy4UgAs0jQo4N3Ood0ruo2FSsIHsrY
+         Dtv7OY6Q8KD0WxQ82A2Sz5R3QivEh/gWYWsSi8LEwJbLHpFqklXoNDZtP5LrxTKPepdL
+         PtRe5dTL7WmG/+1du/S2fo+ZGxFFOR7bdzmoHbgYjNG/ddFoL4KcgWJ4MdOdWy1Ja11Z
+         kxxeVAgtLzeEUyQELjz2jvwWjZd+bA3y9yjnD4251d2OvcHXNplseKT2p3pb6b0XBA/F
+         kgAZOvpUVdAHL5N2r++3mkKYnx/kfSlb+hSgAltAAVPtEtMFQJC95/6IXVC4MOsMx+CM
+         tMDA==
+X-Forwarded-Encrypted: i=1; AL+hErE0Yx79CltgCDk6Ns+Y4TOw8tnCxRqFeginWxQD7zFm27UlUIM8iPRbJrNB6CCbvGEz2iJ03g4SM0M1hUbF2/c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEeqdotjGumbJprBAqtfkFrDDrFNDGBzQIkfHb1x6IYlO2KSSvV
+	GqIINriTBkXJ2yBg656cbqX27TWXCDlGCMPD27RAs/3/DC/Nk6o0iDbQKFKPYDBKvQ91uyGzM67
+	8KTVFUomE9BqtlZv0SD5BfooeC1YiTRj3oF1S9Dcs
+X-Gm-Gg: AZFdTZcI3XVjrKGDZMTEDbwPB6GTTQrNhUtlwn213ZXseGJsUcCsSHaJOj6MJie2sBd
+	NoOHCwFlJOduTZhBQztujY+8Nguj0PNPO949NK9wCD62YxRfySg78S9Nm0s+glkOIyaK2DlC1Ew
+	qG6sDOopa6+pKzIq58WYNxGFc7Xit92s+Igy64afOjHgChtdBdbHVFnHeKamTj2Pd9Z/hfdKUW5
+	Ue5wmIlkh+/cyH11clxbbIddzNMmTEYtNyEb7ssS38GQ84O4Cvq/dxcaHORwnqhkEACrtfKG43P
+	D7anvUABwqI7/4xa+/avcqOmZ/ZzqHg7/YUvgawOYtT2D6SXI2flMgmSXjsWzbR3znhYInI+8D3
+	mV/8fkOjOnWqgL1vRKISiecJ6hyi0zexsVVHLYqRIwb+D5W5V2CvlANdgCSSLb0JGSsAL
+X-Received: by 2002:a17:903:18b:b0:2ef:e8f2:ba28 with SMTP id
+ d9443c01a7336-2f42c556443mr41160565ad.36.1796847623729; Wed, 09 Dec 2026
+ 12:20:23 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,13 +104,13 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207114433.2340643-1-caixinchen1@huawei.com> <20261207114433.2340643-5-caixinchen1@huawei.com>
-In-Reply-To: <20261207114433.2340643-5-caixinchen1@huawei.com>
+References: <20261207114433.2340643-1-caixinchen1@huawei.com> <20261207114433.2340643-6-caixinchen1@huawei.com>
+In-Reply-To: <20261207114433.2340643-6-caixinchen1@huawei.com>
 From: Paul Moore <paul@paul-moore.com>
-Date: Wed, 9 Dec 2026 15:19:12 -0500
-X-Gm-Features: Aa3M54p2l8WDMy-AuAmfthS4_gazSOfs3anQSDo6sKOTBkN8pF5jp6qcJOFL_xQ
-Message-ID: <CAHC9VhQR3gkf5H7hc2uG+nGHCvJVoDg1vQyv6G2SDx1_usAVdg@mail.gmail.com>
-Subject: Re: [PATCH v5 4/8] lsm: remove unused lockdown audit data
+Date: Wed, 9 Dec 2026 15:20:11 -0500
+X-Gm-Features: Aa3M54owmuuIIyepniIMywp02yzFVEgISTaNeLHCMQ4McxfLNFCSXuWc4EL9DAk
+Message-ID: <CAHC9VhRF-8_nNWYGNobgMsXKXTDMwB63gugN25PTDNCgJWvr8A@mail.gmail.com>
+Subject: Re: [PATCH v5 5/8] lockdown: drop an unused include and move lockdown_reasons
 To: Cai Xinchen <caixinchen1@huawei.com>
 Cc: nicolas.bouchinet@oss.cyber.gouv.fr, xiujianfeng@huawei.com, 
 	jmorris@namei.org, serge@hallyn.com, shuah@kernel.org, kalevi@kolttonen.fi, 
@@ -123,22 +123,24 @@ Content-Transfer-Encoding: quoted-printable
 On Mon, Dec 7, 2026 at 6:13=E2=80=AFAM Cai Xinchen <caixinchen1@huawei.com>=
  wrote:
 >
-> Commit f5d0e5e9d72d ("selinux: remove the SELinux lockdown
-> implementation") removed the only producer of LSM_AUDIT_DATA_LOCKDOWN.
-> The type, the u.reason union member and the audit formatting case are now
-> dead, so drop them.
+> linux/export.h is not needed since the file has no EXPORT_SYMBOL() usage.
+>
+> lockdown_reasons[] is only used by the lockdown LSM after the audit data
+> was removed from lsm_audit.  Move it into security/lockdown/lockdown.c,
+> make it static, and drop the now stale extern declaration.  The existing
+> enum comment in include/linux/security.h already pointed at
+> security/lockdown/lockdown.c and becomes accurate now that the array has
+> moved there.
+>
+> No functional change.
 >
 > Reviewed-by: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
 > Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
 > ---
->  include/linux/lsm_audit.h | 2 --
->  security/lsm_audit.c      | 4 ----
->  2 files changed, 6 deletions(-)
-
-This looks fine to me, and we can probably merge this regardless of
-the other patches in the patchset, would you like me to take this via
-the LSM tree now, or would you prefer to take it via the Lockdown
-tree?
+>  include/linux/security.h     |  2 --
+>  security/lockdown/lockdown.c | 40 +++++++++++++++++++++++++++++++++++-
+>  security/security.c          | 40 ------------------------------------
+>  3 files changed, 39 insertions(+), 43 deletions(-)
 
 Acked-by: Paul Moore <paul@paul-moore.com>
 
