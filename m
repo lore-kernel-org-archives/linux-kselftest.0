@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795386;
-	b=VatcJUsRTA9meALL2KCF6TSIvDdwoQuNn7vExmNGTcbWG7kQXVmouGBc/ynL1PcPunly
-	 tRxDsiTy/DT/2qZHtJ95KDzZYooT8wM2ca6emEBNbshyFaru8+FTfCOcG+zEN+tPZ1Uqp
-	 g3sQwE/Pqwgy0wig/wF8VRrOp+6YZ7NLirkBD/oe4h9ZKBjM8XOTcorXXei9xcQbGELoD
-	 5olabg0iphgkq2IW1iok4I27mmDmjgcShIx5w4a/Gey8rRIdkD7GqHSlwKqS5ZAS67GJE
-	 UFEqvnqUyo4CTqWs1z0E4YCN7ZZJzMIzs9VkvYBs9Ak4O2ZGaQw6ghivhA6Z4YwJ+vQ==
+	t=1796795388;
+	b=SjyWvYkKxrvEiCqsa1t39aTk4FSuDDJihM5Rxa3MX6a56hl4Gl7xhjy8MfzflFTatb/s
+	 xBy/O+IvsmJZX3vkl4XxC8x+/nEsWrYgTsn/bawmpKXJW/nnMkSU5oLH2+jatFwSob2lA
+	 WR+6rzCydqrHIm5cGfesu4wifpCDDO00RBwHjfgXqbN0sISt951Guhpg/SEaUUvRUDOQI
+	 HOIM1RXwMK59Jp4C/CP1L9JhvwG7+MkMzDDXJ+MbhtkLhADPUfV+O0Ic+i0vYH8R/f4hk
+	 dthBifKpSYnfEef+cHI1fXs/2yBieGAUL0VHFcBCFhvr2B9v+wBRBUg8yAjR2TBsK5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795388;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=E7pgaX49MVZ4ygcu83+GAzj7PCndmah8zUL2utBlRHQ=;
-	b=gjxDKGMtmlFbvzUBFgYw+NAdaIw69n0wp9iTXGZEn0wZtbYgZeIkIrxdSnuPB0+HvoxA
-	 e3hPJMPtch1IvFdqiiApUdiHn+Y5on20DA8okL9A5Hnr4MlLdczrS58+3/JZdHtdQ6BhI
-	 ESGIAafX4mf/WcZPuxCWerAznIkov74qM1vwOcHqvq0HSHeFODT+idk3fAEvWzGp/ETcF
-	 nCsp9m4/XbLaluxPFHUanAQnzjyeD9YgbCoIv+YAO8TGKr6CU5JVdd+ecVHNPm72K3dYH
-	 tw0L9r7w0IAdom4ovir70dQ3ndaXrnB11j4HTUymYMP/ooAT6gGC7jP3B+XojlD6zTg==
+	bh=K3BycrueOXqscIEPkOlvCOzOuJTIf7VL7jaLCQTDQBM=;
+	b=ZqvE1ghDy5sP3kVOUm+nm6UfnDzbxpQIfr7fxMc8etixydXy/YNnEvOrJJ4mzpgVI6s4
+	 pT0NkG8rv9xWEMjdAukMIDo1qpKvIshbxGO/Eu+1QyHnGEO34t8CDGqfVlgFzdbEN9E9T
+	 t94KeGguUTC5GjiginzAd3x8lmmarYhLvUzNad/QSTZQcGcpACoIlDgu40i06fXcrgulc
+	 qvZayBID1adV1dH2ric6be80qftLDCHVBGiQjp0tBBT0Hwug430SjPw5FXFIE9QjDkkAV
+	 L+TnS6Khgybb0TxTRz1XTzytXqmOIueXUa50ohqDSYjwuCA5tsGnV0MJoxViujoWODA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=myTfcEpR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e76ZACwS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C799606A31D;
-	Wed,  9 Dec 2026 05:49:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A912606A334;
+	Wed,  9 Dec 2026 05:49:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=myTfcEpR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF5041F0092B;
-	Wed,  9 Dec 2026 05:49:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e76ZACwS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A710C1F0092B;
+	Wed,  9 Dec 2026 05:49:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796795386;
-	bh=E7pgaX49MVZ4ygcu83+GAzj7PCndmah8zUL2utBlRHQ=;
+	s=k20260515; t=1796795387;
+	bh=K3BycrueOXqscIEPkOlvCOzOuJTIf7VL7jaLCQTDQBM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=myTfcEpROgEfn3bDwGIg4e7bsrwNnO5aad4CgK9RQgs4A5H3oI63LpJ3dUUfMzuzT
-	 3sj43eOJLSnFY6G3x42MZUAIX0dLz5HZS8GGLUAc1IvXF1s5cdNqTBafRdPwk/waTF
-	 rFUMF+Gh09N8ikYQezBAuTDkEpcYY8GdyEV/rWXBuqnHIQRYJQJdVKI96LrvRouj34
-	 TAjkBRXBxGW7FN+BiCK/hq02iuE/qgFzPeGo5msrSnghvwM0KQxiGtVxabMHCihzSn
-	 Z0RvakLKxkPpY+TDhKiuObs7XWzmu4epPWG/hddI6LtyWCHuGIvEIHceErMcIZNaQ7
-	 v9oIBfzEeRSLQ==
-Subject: Re: [PATCH net-next v4 1/2] tcp: prefer a device-bound listener over
- an unbound SO_REUSEPORT one
+	b=e76ZACwSIOR6poUvygLBqhRPEutTc6aO2V6MsYVt2iCAkKDjrt+s4QinRtzfJatw+
+	 BWjcXLJDBxwAThsa21CLEeUkfMveODKoFS2toHQ2p6sZjCGUKmldQoG7gfaD6QAE6Z
+	 qehKLu3ckEW5fRjAm+wlujfXAphPMcopRL/Ch6UKDAXY5o3YOHHF54tXIQNHOluWAD
+	 3DHLNR164G+EHeDWbXC0R4WvzbPQ1IRmKsn70TmBBiVTUk3DBqaTyDz3mWvCSu2YNf
+	 9iLGKqqI/WLS6OLkUCDsdc0nrN6/4KKU1aLpKwZfyCHbOP487xC+vDkjbYUDKs4mP1
+	 mfi1FlVlzye2A==
+Subject:
+ Re: [PATCH net-next v4 2/2] selftests: net: add tcp_bound_dev_listener test
 From: netdev-bot+sashiko@kernel.org
 To: kalash@nexthop.ai
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
@@ -50,11 +50,11 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  idosch@nvidia.com, ncardwell@google.com, kuniyu@google.com, shuah@kernel.org,
  netdev@vger.kernel.org, linux-doc@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Wed, 09 Dec 2026 05:49:44 +0000
-Message-ID: <179679538438.3148.7858949740198402960@kernel.org>
-In-Reply-To: <20261204-tcp-l3mdev-exempt-ports-v4-1-b2d4465a937c@nexthop.ai>
-References: <20261204-tcp-l3mdev-exempt-ports-v4-1-b2d4465a937c@nexthop.ai>
-X-sashiko-severity: High
+Date: Wed, 09 Dec 2026 05:49:46 +0000
+Message-ID: <179679538619.3148.10152594232175462800@kernel.org>
+In-Reply-To: <20261204-tcp-l3mdev-exempt-ports-v4-2-b2d4465a937c@nexthop.ai>
+References: <20261204-tcp-l3mdev-exempt-ports-v4-2-b2d4465a937c@nexthop.ai>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -67,10 +67,10 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 3
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,164 +78,117 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] When a listener changes device after listen(), the patch keeps
-  it in a reuseport group whose other members have a different device…
-- [Medium] A cgroup BPF program can write sk_bound_dev_if directly and
-  bypass the new ilb2->bound accounting.
-- [Medium] tcp: bucket-wide ilb2->bound check defeats O(1) SO_REUSEPORT
-  lookup
-- [Low] When a bucket has any device-bound listener (ilb2->bound != 0),
-  inet_lhash2_lookup()/inet6_lhash2_lookup() still call…
-- [Low] The new lockless listener lookup reads sk->sk_bound_dev_if with a
-  plain load: `bool bound = sk->sk_bound_dev_if;`…
-- [Low] The commit fixes a user-visible listener-selection defect but has
-  no Fixes: tag and does not say which tree it targets.
+- [Medium] The commit message and the vrf_bound_after_listen() test in
+  tools/testing/selftests/net/tcp_bound_dev_listener.sh claim more…
+- [Low] The IPv6 run of vrf_bound_after_listen() in
+  tools/testing/selftests/net/tcp_bound_dev_listener.sh does not…
+- [Low] The new nettest usage text says '--bind-after-listen: bind the
+  server socket to the -I device after listen() instead of before…
 
 --
 
-tcp: prefer a device-bound listener over an unbound SO_REUSEPORT one
+selftests: net: add tcp_bound_dev_listener test
 
-With this commit, inet_lhash2_lookup() and inet6_lhash2_lookup() always
-prefer a matching device-bound listener over an unbound one, including
-when the unbound one is part of a SO_REUSEPORT group. To keep the fast
-reuseport return, each lhash2 bucket counts its device-bound listeners,
-and the lookup only keeps scanning past an unbound reuseport pick when
-that count is non-zero. Documentation/networking/vrf.rst is updated to
-describe the new selection.
+This adds a selftest that checks a TCP listener bound to a VRF, a VRF
+slave or an ingress device takes the connections ahead of an unbound
+SO_REUSEPORT listener on the same port, for IPv4 and IPv6. It also adds a
+--bind-after-listen option to nettest, which binds the listener to the
+device with SO_BINDTODEVICE after listen().
 
-> compute_score() scores a listener bound to a device higher than an
-> unbound one, but inet_lhash2_lookup() and inet6_lhash2_lookup() return
-> the SO_REUSEPORT pick of the first socket that beats the current best
-> score.
-
-[Severity: Low]
-
-This fixes a listener selection problem that users can see, and the
-commit message gives a TCP-MD5/VRF example. There is no Fixes: tag, and
-the message does not say which tree the patch is for. The plain
-SO_BINDTODEVICE + SO_REUSEPORT case never depended on the "unspecified"
-wording in vrf.rst.
-
-Could a Fixes: tag be added for the commit that introduced the early
-return of the reuseport pick in the lhash2 lookup? Or could the message
-say that this is meant as a net-next behaviour change? Either would let
-stable maintainers tell which trees need it.
+> diff --git a/tools/testing/selftests/net/nettest.c b/tools/testing/selftests/net/nettest.c
+> index 1f5227f3d64d6..a3145d0679990 100644
+> --- a/tools/testing/selftests/net/nettest.c
+> +++ b/tools/testing/selftests/net/nettest.c
 
 [ ... ]
 
-> diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
-> index 860145d810ed4..86c58dcc16ead 100644
-> --- a/net/ipv4/inet_hashtables.c
-> +++ b/net/ipv4/inet_hashtables.c
-> @@ -421,18 +421,33 @@ static struct sock *inet_lhash2_lookup(const struct net *net,
->  				const int dif, const int sdif)
->  {
->  	struct sock *sk, *result = NULL;
-> +	bool result_bound = false, unbound_reuse = false;
->  	struct hlist_nulls_node *node;
->  	int score, hiscore = 0;
+> @@ -1507,7 +1508,8 @@ static int lsock_init(struct sock_args *args)
+>  	if (args->server_dontroute && set_dontroute(sd) != 0)
+>  		goto err;
 >  
->  	sk_nulls_for_each_rcu(sk, node, &ilb2->nulls_head) {
-> +		bool bound = sk->sk_bound_dev_if;
+> -	if (args->dev && bind_to_device(sd, args->dev) != 0)
+> +	if (args->dev && !args->bind_after_listen &&
+> +	    bind_to_device(sd, args->dev) != 0)
+>  		goto err;
+>  	else if (args->use_setsockopt &&
+>  		 set_unicast_if(sd, args->ifindex, args->version))
+> @@ -1527,6 +1529,10 @@ static int lsock_init(struct sock_args *args)
+>  		goto err;
+>  	}
+>  
+> +	if (args->dev && args->bind_after_listen &&
+> +	    bind_to_device(sd, args->dev) != 0)
+> +		goto err;
+> +
 
 [Severity: Low]
+Does -b together with --bind-after-listen leave the socket with no device
+binding at all? lsock_init() now skips the SO_BINDTODEVICE before bind(),
+and the bind-test-only exit comes before this new call:
 
-Should this be a READ_ONCE()?
+	if (args->bind_test_only)
+		goto out;
 
-This is a plain load of sk->sk_bound_dev_if, done under rcu_read_lock()
-only. The patch expects the field to change on a hashed listener through
-sock_bindtoindex_locked(), which writes it like this:
+So "-b -I dev --bind-after-listen" ends up acting like "-b" without -I,
+and nettest gives no warning.
 
-	/* Paired with all READ_ONCE() done locklessly. */
-	WRITE_ONCE(sk->sk_bound_dev_if, ifindex);
+The new usage text says "bind the server socket to the -I device after
+listen() instead of before bind()". That is also not true for two other
+combinations.
 
-The local bound drives the skip check, the
-"score > 0 && bound && !result_bound" test, the early return and
-result_bound. compute_score() also reads the field again with its own
-plain loads.
+With -D, a datagram server never calls listen(), so this call simply runs
+after bind().
 
-Without READ_ONCE() the compiler may reload the field. A concurrent
-SO_BINDTODEVICE could then make one iteration treat the socket as bound
-in one check and unbound in another, and KCSAN would report the race.
+With -g, do_server() goes to msock_server() instead. msock_server() binds
+the device before bind() and never reads bind_after_listen:
 
-Would taking one READ_ONCE() snapshot and passing it into
-compute_score() keep these decisions consistent? inet6_lhash2_lookup()
-has the same read.
+	if (args->dev && bind_to_device(sd, args->dev) != 0)
+		goto out_err;
 
+None of the new tests use these combinations. Could nettest reject them,
+or could the help text say where the option applies?
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/net/tcp_bound_dev_listener.sh b/tools/testing/selftests/net/tcp_bound_dev_listener.sh
+> new file mode 100755
+> index 0000000000000..3d155109e3a97
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/tcp_bound_dev_listener.sh
+
+[ ... ]
+
+> +# A listener that is bound to the VRF only after listen() must be preferred
+> +# too. It is started first, and bound before the unbound listener starts,
+> +# so that the two are not in the same reuseport group.
+> +vrf_bound_after_listen()
+> +{
+> +	local ver pid_bound pid_unbound
 > +
-> +		/* A matching device-bound socket is always preferred over an
-> +		 * unbound one.
-> +		 */
-> +		if (!bound && (result_bound || unbound_reuse))
-> +			continue;
+> +	for ver in 4 6; do
+> +		RET=0
 > +
->  		score = compute_score(sk, net, hnum, daddr, dif, sdif);
-> -		if (score > hiscore) {
-> +		if (score > hiscore || (score > 0 && bound && !result_bound)) {
->  			result = inet_lookup_reuseport(net, sk, skb, doff,
->  						       saddr, sport, daddr, hnum, inet_ehashfn);
-> -			if (result)
-> +			/* Without device-bound listeners in the bucket, the
-> +			 * pick of the first matching reuseport group is final.
-> +			 */
-> +			if (result && (bound || !READ_ONCE(ilb2->bound)))
->  				return result;
+> +		pid_unbound=
+> +		start_server "$ver" "$VRF" --bind-after-listen
+> +		pid_bound=$!
+> +		if slowwait 2 listener_bound_to "$VRF"; then
+> +			start_server "$ver" unbound
+> +			pid_unbound=$!
+> +		fi
 
 [Severity: Medium]
-When ilb2->bound is non-zero and the first match belongs to an unbound
-reuseport group, the lookup no longer returns the reuseport pick. It
-sets unbound_reuse and walks the rest of ilb2->nulls_head. For every
-remaining socket it loads sk_bound_dev_if and the next pointer, and then
-skips the socket.
+The commit message says the test covers "both listener creation orders,
+for IPv4 and IPv6". It then says, with no qualification, that "a listener
+bound to the VRF with SO_BINDTODEVICE only after listen() also wins".
 
-TCP servers often run per-CPU SO_REUSEPORT groups of 64 to 256 sockets.
-With such a group, each SYN now walks the whole group instead of
-stopping at the first member. On 64-bit with CONFIG_IPV6,
-skc_bound_dev_if and skc_nulls_node are in different cachelines of
-struct sock_common. That is about two cacheline loads per skipped socket
-on the SYN path, which also matters under a SYN flood.
-inet6_lhash2_lookup() has the same gate.
+vrf_bound_after_listen() only tests one order: the late-bound listener
+starts first. The comment above explains that this keeps the two sockets
+out of the same reuseport group.
 
-The count is kept per lhash2 bucket, not per port or per reuseport
-group. tcp_init() sizes lhash2 at one slot per 2 MB of memory, capped at
-64K buckets. inet_pernet_hashinfo_alloc() only gives each namespace its
-own ehash, so lhash2 is shared by all namespaces.
-
-So a device-bound listener on an unrelated address or port, or in
-another namespace, only has to land in the same bucket. That turns off
-the fast return for an unbound group that has no device-bound peer at
-all. SO_BINDTODEVICE on an unbound socket does not need CAP_NET_RAW, so
-an unprivileged process in a container can create such a listener.
-
-The intended case is affected too: a single VRF-bound listener next to a
-large unbound group. Bound and unbound listeners share one nulls_head,
-so every default VRF SYN now scans all N unbound sockets.
-
-The commit message says the count keeps the fast reuseport return for
-everyone else, and compares this to commit acdcecc61285. That commit
-keeps has_conns in struct sock_reuseport, so only the affected group
-pays for the fallback.
-
-Could the state be scoped more narrowly here, for example to listeners
-with the same net, port and address? Alternatively, could device-bound
-listeners be placed so the lookup sees them before the unbound group,
-and the walk can stop at the first unbound pick? That would have to
-keep the AF_INET6 reuseport tail ordering intact. Were any numbers taken
-with a large reuseport group sharing a bucket with a device-bound
-listener?
-
-[Severity: High]
-
-Here bound describes the scanned socket sk, not the socket that
-reuseport_select_sock() returned. Can the two differ?
-
-The commit message says:
-
-  An unbound and a device-bound listener are never in the same
-  reuseport group
-
-That is true when a socket is hashed, because inet_reuseport_add_sock()
-compares the binding once, at that point:
+What happens in the other order? Say the unbound listener U is already
+listening. A second listener B then calls listen() while its
+sk_bound_dev_if is still 0, so inet_reuseport_add_sock() puts B in U's
+group:
 
 net/ipv4/inet_hashtables.c:inet_reuseport_add_sock() {
     ...
@@ -243,146 +196,86 @@ net/ipv4/inet_hashtables.c:inet_reuseport_add_sock() {
     ...
 }
 
-However, this patch supports changing the device of a hashed listener,
-and sock_bindtoindex_locked() only adjusts the counter:
+When B later calls SO_BINDTODEVICE, sock_bindtoindex_locked() only
+changes the bound count:
 
+net/core/sock.c:sock_bindtoindex_locked() {
+    ...
 	if (IS_ENABLED(CONFIG_INET) && sk_is_tcp(sk) &&
 	    !sk->sk_bound_dev_if != !ifindex)
 		inet_listen_bound_change(sk, ifindex ? 1 : -1);
-
-TCP has no ->rehash and sk_reuseport_cb is left unchanged, so the socket
-stays in its old group.
-
-For example, unbound SO_REUSEPORT listeners A and B share a group. A
-then calls SO_BINDTODEVICE(vrf). That needs no CAP_NET_RAW because A was
-unbound. With tcp_l3mdev_accept=1, a VRF connection reaches A with
-bound == true and score > 0:
-
-inet_lhash2_lookup()
-  inet_lookup_reuseport(A)
-    reuseport_select_sock()   <- can return the unbound B by hash
-  if (result && (bound || ...))
-    return result;            <- B is returned as final
-
-If B is scanned first, its pick is kept. A is scanned afterwards, and
-the pick from the same group can again be B.
-
-Doesn't this let the unbound listener accept VRF connections when the
-VRF has its own listener? That contradicts the new vrf.rst text:
-
-  the unbound socket only accepts connections from VRFs that have
-  no listening socket of their own.
-
-The reverse case looks possible too. For default VRF traffic, the pick
-from B's group can be the VRF-bound A. A is then returned even though
-compute_score(A) would be -1.
-
-The companion selftest ("selftests: net: add tcp_bound_dev_listener
-test") seems to avoid this case on purpose. Its listener is "bound
-before the unbound listener starts, so that the two are not in the same
-reuseport group".
-
-Should a device change move the socket to a new group? Or should the
-lookup check the binding of the picked socket, or the limitation be
-documented? inet6_lhash2_lookup() has the same check.
-
->  
-> -			result = sk;
-> +			unbound_reuse = !!result;
-
-[Severity: Low]
-
-When ilb2->bound is non-zero, inet_lookup_reuseport() has already run
-the unbound group's SK_REUSEPORT or classic BPF program through
-reuseport_select_sock(). Its result is now only kept for the moment, and
-a later matching device-bound listener replaces it.
-
-That includes an SK_DROP verdict, which bpf_run_sk_reuseport() returns
-as ERR_PTR(-ECONNREFUSED). Is it intended that a later device-bound
-listener silently overrides it?
-
-Whether the program runs at all for a connection it will not get also
-depends on bucket order. AF_INET listeners and non-reuseport AF_INET6
-listeners are added at the head, and AF_INET6 reuseport listeners at the
-tail. Programs with side effects, such as per-selection counters or map
-state used for load balancing, would then see selections that never
-take effect.
-
-The UDP connected-socket fallback from commit acdcecc61285 also discards
-reuseport picks after rescoring, so this has precedent. Could the commit
-message mention this behaviour change?
-
-> +			if (!result)
-> +				result = sk;
-> +			result_bound = bound;
->  			hiscore = score;
->  		}
->  	}
-
-[ ... ]
-
-> @@ -853,6 +870,8 @@ void inet_unhash(struct sock *sk)
->  			reuseport_stop_listen_sock(sk);
->  
->  		__sk_nulls_del_node_init_rcu(sk);
-> +		if (sk->sk_bound_dev_if)
-> +			WRITE_ONCE(ilb2->bound, ilb2->bound - 1);
-
-[Severity: Medium]
-
-This decrement uses the current sk_bound_dev_if, not whether the socket
-was counted in inet_hash(). Can sk_bound_dev_if change without going
-through sock_bindtoindex_locked()?
-
-__sock_filter_check_attach_type() gives BPF_CGROUP_INET_SOCK_RELEASE
-programs write access to bpf_sock->bound_dev_if:
-
-net/core/filter.c:__sock_filter_check_attach_type() {
-    ...
-	case offsetof(struct bpf_sock, bound_dev_if):
-	case offsetof(struct bpf_sock, mark):
-	case offsetof(struct bpf_sock, priority):
-		switch (attach_type) {
-		case BPF_CGROUP_INET_SOCK_CREATE:
-		case BPF_CGROUP_INET_SOCK_RELEASE:
-			goto full_access;
     ...
 }
 
-sock_filter_convert_ctx_access() turns that write into a direct store to
-sk->sk_bound_dev_if.
+B is never detached from the reuseport group, and TCP has no
+sk_prot->rehash. The lookup then returns the reuseport pick from the
+mixed {U, B} group:
 
-inet_release() runs the release program while the listener is still
-hashed:
+net/ipv4/inet_hashtables.c:inet_lhash2_lookup() {
+    ...
+			if (result && (bound || !READ_ONCE(ilb2->bound)))
+				return result;
+    ...
+}
 
-inet_release()
-  BPF_CGROUP_RUN_PROG_INET_SOCK_RELEASE(sk)   <- may rewrite
-                                                 sk_bound_dev_if
-  sk->sk_prot->close()
-    __tcp_close()
-      tcp_set_state(TCP_CLOSE)
-        sk_prot->unhash()
-          inet_unhash()   <- still TCP_LISTEN, uses the new value
+For a VRF connection, in either bucket order, U can get the connection.
 
-If the program changes the value from 0 to non-zero, ilb2->bound is
-decremented with no matching increment. It then either wraps to UINT_MAX
-or ends up one below the real number of bound listeners. If the program
-changes it from non-zero to 0, the count stays raised for good.
+For a default-VRF connection with the IPv4 bucket order [B, U], B scores
+-1 and U scores higher. U's reuseport pick over {U, B} can be B. Because
+ilb2->bound is non-zero the loop keeps scanning, finds nothing better and
+returns B. The VRF-bound socket then accepts a default-VRF connection.
 
-If the count is too low, a bucket that holds a real device-bound
-listener can read bound == 0. The lookup then takes the fast path and
-returns the unbound reuseport pick again.
+That would contradict "one bound to the VRF never does" in this commit
+message. It would also contradict the vrf.rst text added in this series,
+which says the VRF-bound socket is selected "also when the sockets use
+SO_REUSEPORT". The parent commit "tcp: prefer a device-bound listener over
+an unbound SO_REUSEPORT one" says "An unbound and a device-bound listener
+are never in the same reuseport group", and that does not hold once
+SO_BINDTODEVICE is used after listen().
 
-All namespaces share lhash2, because inet_pernet_hashinfo_alloc() only
-replaces ehash. Other namespaces that hash to the same bucket would be
-affected too.
+Could the commit message mention this ordering limit? Alternatively,
+should the kernel side handle a listener whose device binding changes
+while it is in a reuseport group?
 
-Does this break the "Number of listeners in nulls_head bound to a
-device" invariant documented on struct inet_listen_hashbucket?
+[Severity: Low]
+Is the IPv6 run of this subtest actually testing the bind-after-listen
+bound count update?
 
->  		sock_prot_inuse_add(sock_net(sk), sk->sk_prot, -1);
->  		spin_unlock(&ilb2->lock);
->  	} else {
+inet_hash() adds AF_INET6 reuseport listeners at the tail of the bucket:
+
+net/ipv4/inet_hashtables.c:inet_hash() {
+    ...
+	if (IS_ENABLED(CONFIG_IPV6) && sk->sk_reuseport &&
+		sk->sk_family == AF_INET6)
+		__sk_nulls_add_node_tail_rcu(sk, &ilb2->nulls_head);
+	else
+		__sk_nulls_add_node_rcu(sk, &ilb2->nulls_head);
+    ...
+}
+
+The --bind-after-listen listener B always starts first, so for ver=6 the
+bucket order is [B, U]. inet6_lhash2_lookup() visits B first. B is bound
+and matches through sdif. Its single-socket reuseport group returns B,
+and this check returns before ilb2->bound is ever read:
+
+	if (result && (bound || !READ_ONCE(ilb2->bound)))
+		return result;
+
+So the IPv6 subtest would still pass if inet_listen_bound_change() never
+updated the count. It would also pass on a kernel without the parent fix,
+because the old code returned the first matching group, which is B.
+
+Only the IPv4 run, with head insertion giving [U, B], checks that
+bookkeeping. Would it help to also run the IPv6 case with the unbound
+listener started first, or to change the subtest label for IPv6?
+
+> +		if [ -z "$pid_unbound" ] || ! wait_listeners 2; then
+> +			check_err 1 "listeners did not start"
+> +			stop_server "$pid_bound"
+> +			[ -n "$pid_unbound" ] && stop_server "$pid_unbound"
+> +			log_test "IPv$ver: VRF conn, $VRF bound after listen"
+> +			continue
+> +		fi
 
 [ ... ]
 
