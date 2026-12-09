@@ -1,68 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802705;
-	b=bfkh8YFvRgNmBuVMHg+lefryksQ8ZrCgktafq/0IEYgf25WumIRoFdOmBzlMbUzSMdgd
-	 ywLDa9/epIYUW+4e13ZdNI284bUsjBZgjrjy2/l5X0T9XUs/rn2dEJ5gH/APSdEe3Dn7W
-	 tOtX2ZuIrjlL42ZGCBNCMbs11WuQdgTHpV/NDz1WXJ8wjSubsK3wJQxXRWxhFFFrj6sME
-	 KFhomtHau9C8OdMnbwKesrT/crIXnfA7eUmgVV7YfjkN1fwcSCZDAP2U8MB4EKKQPUyCv
-	 brHhuvLx+ze7V9dz2ojTlysdOybb2vGi3xdAdmcRilNa+tQrdpvYuUMHvtml8HKhZnQ==
+	t=1796803175;
+	b=DpzM6Me3wi2E+7RucG7RK+lKl1MHAJStjR3Mn3P5SdvIePghFMSHUW9cNdxVzsD4TJE6
+	 dxB9R/8Q1gbsqLIdHa7UAMkw8ibVtu0PesmfzdBKYor9pTj2SmPU9xm+L1ah0ajVujMnn
+	 goJllH6xApilueqHcy1rj9B0mDmOiyBJJvaQ/0qSzu79zNYwC1tilawdlhc4PpFAcMwxA
+	 DnzZOxwGZsADOq+cPNlY1FZpxgMnHWRGqOjDjqr4fHslWrA9UwS7SbEfAPbebXVTBcHBZ
+	 c0LFe/GG29qSYl0v5+FsDcVyfByCC6DDcTPL8R6qStEt3LJVQcJ8eCGC1LxVM5Pd8Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802705;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UTPhAL2U3rHE4F4WahZc+u1y2TRb5NtLYJcmycIfw1U=;
-	b=kH12zKTOatEIfLG9xWWMH6z1SkC8BD8ZM/AiZlwGsR/MBivzoc4tpwQ/wZlIK2JMi1cR
-	 KZQ4KKdrNeNJ5HN9g3fYKIKCxZwzhJTYyTDyDJu6cT7vk0N7SIdhkAeREN+8xOeDnwZyy
-	 VHdkhz/118ioFcxU7KSQOpcrVXYNecfZaPGml2kJeN/KT+fuD4TGXdnPK1Uhgv1Qo/Pfd
-	 JyJQ1NdtzBIiw4ImwhErXlbxVEtSNGROoL7p+en39mpVXDpqPWmieEdnAZPTRYS3XoaDq
-	 g6q4WnlQQmdDa8ArGm5xnOTq+z3NeXk1PtTfYjvbWvSBAHZACzb4S++2tBqVZ67RVoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803175;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=hWSW7vyYItWPTv+VkDYS6N/gz1/0692Zas+npZYbF1E=;
+	b=ekJqsq/HsZO7vPDJQ4+Y0DLYGkJKYzTlCTv2pu7pHyHIbuWqtMDcyojGGA3E8FcoqrDw
+	 ArZqcpBVL6galzTI8CNLHsiUzMTivwZDiZJi5namAw6TfdkXt0d/EAsnQoNNPrvjVNj6o
+	 FvgXu5/7joiNA7/c/6gjwCUmg+ZJJ/T8uN8KEnDcomUNz2qZr2ORYGn/xnca21JnO87uS
+	 7WDs38SiCOnEtuckqxA4tM5KcDBEoXV7rkVKQraD6nlu/gSgAeX6Rn9EKmEFua9nOAbyz
+	 pGXewQy314QLpJLc95Yy4MVKiWONOK9UNQ6hi6oB6fSn4geB9AH7AgQYRFaBIsOQLlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=aqote7+0;
-	arc=none smtp.remote-ip=115.124.30.130
-Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=midu2HDT;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FAD2606A31D;
-	Wed,  9 Dec 2026 07:51:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FAD2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF68606A31D;
+	Wed,  9 Dec 2026 07:59:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF68606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=aqote7+0
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796802695; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=UTPhAL2U3rHE4F4WahZc+u1y2TRb5NtLYJcmycIfw1U=;
-	b=aqote7+0Ztd8aNi+YeomZ2ZUptUVQmq9XpLngfAus5OC3zbQpdzWuvU0UmRvW1tbUUiDhFThKUQkXl0xC/ej5sfHby1QrVmHG/0IrixjtS8hIbNY88XYckmnsALZU0mMOFOqGMOZRFsFqRFBJz6Qh2gt2Kk1L/OTPkTRc+oIfgA=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=xiangzao@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XGsDkJ6_1796802685;
-Received: from banye.tbsite.net(mailfrom:xiangzao@linux.alibaba.com fp:SMTPD_---0XGsDkJ6_1796802685 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 09 Dec 2026 15:51:34 +0800
-From: Yuanhe Shu <xiangzao@linux.alibaba.com>
-To: Matthieu Baerts <matttbe@kernel.org>,
-	Mat Martineau <martineau@kernel.org>,
-	Geliang Tang <geliang@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Florian Westphal <fw@strlen.de>
-Cc: netdev@vger.kernel.org,
-	mptcp@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	xiangzao@linux.alibaba.com
-Subject: [PATCH mptcp-next] selftests: mptcp: sockopt: mask ECN bits when comparing IP_TOS
-Date: Wed,  9 Dec 2026 15:51:24 +0800
-Message-ID: <20261209075124.1872326-1-xiangzao@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=midu2HDT
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=hWSW7vyYItWPTv+VkDYS6N/gz1/0692Zas+npZYbF1E=; b=midu2HDT2L5+d1iFAt/4go/RKx
+	oT3v9RgHJYLJ3LdMtKNtGc8z34si1OuNSm4ANFttdCEk3LJe3umU5sOMlH1m8QLnB/IJd8X5MfgF4
+	4cHhhT9U7agdpCfqNbBgsfA79EfwSnpRss1/HiT/G3/GSvq9Sem3m4dpT6+Wg+VAT43mKtuUR15pM
+	qvu73zYovHKdEtzBAr3/NQGkffkC5sypxYV1ZdXu5HviLuVCK+ZAx9WjZMhfjklImrKsJY22RQtD+
+	CkjSRITAML4z5kOrLZfKIDDaXYgoRhDW9x+lf9YJx8Rj4GZlhRGHOcUZusvokMr9cANJDKhHYHhKX
+	9tHMe7SQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbCaB-00000000UWY-3D1b;
+	Wed, 09 Dec 2026 07:59:25 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id D2C5D30033D; Wed, 09 Dec 2026 08:59:21 +0100 (CET)
+Date: Wed, 9 Dec 2026 08:59:21 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: Derek Parker <deparker@redhat.com>, bpf@vger.kernel.org, ast@kernel.org,
+	daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+	memxor@gmail.com, tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
+	dave.hansen@linux.intel.com, x86@kernel.org, mhiramat@kernel.org,
+	oleg@redhat.com, rostedt@goodmis.org,
+	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [RFC PATCH bpf-next 2/5] x86/fpu: Implement user SIMD register
+ access
+Message-ID: <20261209075921.GZ2668564@noisy.programming.kicks-ass.net>
+References: <20261208213000.2441599-1-deparker@redhat.com>
+ <20261208213000.2441599-3-deparker@redhat.com>
+ <976d3d02-f650-48e3-ac15-79f15cb8bb8c@intel.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -72,57 +74,15 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <976d3d02-f650-48e3-ac15-79f15cb8bb8c@intel.com>
 
-test_ip_tos_sockopt() sets a random DSCP value (rand() & 0xfc) with
-setsockopt(IP_TOS) and expects getsockopt(IP_TOS) to return the same
-byte. For SOCK_STREAM sockets __ip_sock_set_tos() preserves the ECN
-bits already held by the socket.
+On Tue, Dec 08, 2026 at 03:24:56PM -0800, Dave Hansen wrote:
 
-mptcp_init_sock() marks the meta socket ECT through mptcp_ca_reset()
--> tcp_assign_congestion_control() whenever the default congestion
-control sets TCP_CONG_NEEDS_ECN. That path does not consult
-net.ipv4.tcp_ecn. The returned TOS then carries ECN bits that were not
-part of the input, and the full-byte comparison fails:
+> Could you talk a little bit about the decisions you made to implement
+> this with so many low-level pieces of the FPU infrastructure? Are there
+> no other similar users? Was there no code to refactor that can has a
+> similar role but can be reused for this task?
 
-  tos 5c != 5e socklen_t 1
-
-Compare only the DSCP bits. Mask tos_out with 0xfc, the mask already
-applied to tos_in at generation time.
-
-Fixes: edb596e80cee ("selftests: mptcp: check IP_TOS in/out are the same")
-Signed-off-by: Yuanhe Shu <xiangzao@linux.alibaba.com>
----
-
-Reproduced on 7.4.0-rc6 with net.ipv4.tcp_ecn left at its default
-value of 2, by making DCTCP the default congestion control (needs
-CONFIG_MPTCP and CONFIG_TCP_CONG_DCTCP):
-
-  # sysctl -w net.ipv4.tcp_congestion_control=dctcp
-  # ./mptcp_sockopt.sh
-  ...
-  tos 5c != 5e socklen_t 1
-
-  03 SOL_MPTCP sockopt v4                              [FAIL]
-  not ok 3 - mptcp_sockopt: sockopt v4 # time=57ms
-
- tools/testing/selftests/net/mptcp/mptcp_sockopt.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-index b6e58d936ebe..2de3524a3dca 100644
---- a/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-+++ b/tools/testing/selftests/net/mptcp/mptcp_sockopt.c
-@@ -748,7 +748,8 @@ static void test_ip_tos_sockopt(int fd)
- 	if (r != 0)
- 		die_perror("getsockopt IP_TOS");
- 
--	if (tos_in != tos_out)
-+	/* Stream sockets preserve ECN bits; compare only the DSCP bits. */
-+	if (tos_in != (tos_out & 0xfc))
- 		xerror("tos %x != %x socklen_t %d\n", tos_in, tos_out, s);
- 
- 	if (s != 1)
--- 
-2.43.7
-
+Perf has something like this.
