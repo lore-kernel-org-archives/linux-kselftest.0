@@ -1,100 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796938913;
-	b=qqwd9KEh2+bM/bjVeeGA1cKuevCH6Dzb5kzOjDKuPipwgHfMgylbCgK9MY8qWurUtciA
-	 qriHT5gidfZOb6ZA/kvqHfcSnhc2IEZVSOu7f9ooweJsw9V41AiKvfC+5zQzRUVwbG7UD
-	 9Z6UuOKWuDaqLdCiquSUbX9Z8JJlc2ORb4RSVZs2NGqgamGB0TjFn1Ucm4WOKLFmWJHmj
-	 HLPzbwWepUwkjNZkqbW97dwm5ivWUNDnDwT22maWYUjuxe513CzYuaYvzQrX7LFa6XRHI
-	 AhAGvGO1KsE6+YMi5JppEWM186r6ms8+1r+Z7P43LxmqyjSUgl/sHDFsAsAwohogY5Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938913;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=zmtBkKfRMGhN6cqnV7fGB4S88XzQJL6g/EDzdaRKcUM=;
-	b=TzS0UsZdfHauxz/SGKS4AInvo64aPdF8CoW5OL88VWCwryYeo99unGYbVnAu0m9VdJyT
-	 03KhKvD/Azyw8NpK1eJ3+uCjPm6Uzadla5QawacCRakTWgw/TIdHH0Q9xX4QDeSbbhdqt
-	 ofM+4ZFBOe9bjOR9H8VI/SJUfEpfLfYUCH4WnTYS5cFJMZq0z0MDB9yFwlFkSPm7bT5hE
-	 IRiJBQSE3yxb3X4Das/cFfgxmDM/hz7qdSMEfHFgdkbyoRB/kY6EFu7Ga8sUGiQEAizs9
-	 Lpj1eliqYecmNtZXQSdwmZ3YTrCaXjZQyBavWihntyYPbrKPcsF/n3SZNouiw5c+uZg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZgygkWbR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796939019;
+	b=5ONGyAab+5wToCvecCsYig+QBAl0eBxqbGIp/jf+3ZctwGKCUsDkk5h25H9K5tqRIDpq
+	 dNOggfrhM2fKTNxpsti2lLnOoIWXqnaJ7D6lBFsAjzfh6Fhl72UQNUQyN02d6/GXcexpY
+	 4yXtH5yarAm7XTkcd9tivipH0l1mO93AG4+zXsBKkg3vghQLCeSd0M47X4h9QBnYsRf0U
+	 AqQh0l5TtzDAFoHRiN36CV9CPl00i0Wzgow7PEq0mYdX4HgBSuFgAT9hx3XQCEU7wcBrV
+	 TLmL24Hp7CMqUyER8Ga/Y5hp8SLJMTSLDYqYCjocLnFxN26CoH48blsCjLu4tVomH+A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939019;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mKj1gAF34DpgwXrgvl+GtxSaGP/+nzhIBE8AMtzHzE4=;
+	b=XYPfUCyHUvNqvO5flCFnqFktLhpwei6jqE2AiF/Xo0MrkUb+uZNHcNWqYTuNk5fCImsc
+	 fYhc9lek9CXKkBn3tCvlZ2D0S3y6+yg/RgOO/5jLNkFsLzSFnCyvMGvXN0m4dCeqdbplI
+	 9mADsA+BSC6GJSCWnGpV/o9cUThKfMt8SBkbAEToRwJz2j6Iqpwh4KMmmeh4/2fYEQXgC
+	 WjQR2N5XOPaFk8h2oPVK4dlLmfQbLvzBkwtrmduvwTL/Zy4Mmz6pxdmRm0QK6R0U0elLq
+	 m0yOzBwxntzjgn/TeToddYkZX6Qu+Gp3R9jkD1QU8PxRQbFlT6htmKq30xf5SJN/ECw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S54hHE6m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D45D8606A325
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 21:41:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D45D8606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98FA606A31D;
+	Thu, 10 Dec 2026 21:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZgygkWbR
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so1301a12.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 13:41:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796938911; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XZabZUjyc+SL1FAskSZ8MA4810FoL5KL1M6O8LqdiyL2IMuMbXx5BLnfc6y2VCQvtp
-         zJDxF3ExAWM8GSAUdhbd891A7++7BxQtbgyA/czewti2Ce+Dv8ko9y9cfPI2E9IR8O6M
-         8s3Tl6+A3vLdiMq/RtTmwhzabzGYNXvjuQlpDh+3Do68C/J8m/PNyHXNP40Vzl3LWPbh
-         LEdy2gDgy/k7Xb9d1Xz2pGPMmSMA0uSf5bPVPNdUcGVxNmYoFHSI+GhX5TKoPCD/Avlj
-         xyHNrJujQqifh8+bDZy7Iy3AasWU3YyWZls6Eld5sArr1hLI0n6ixBRdZD3E1OEWmD5M
-         oRRg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=zmtBkKfRMGhN6cqnV7fGB4S88XzQJL6g/EDzdaRKcUM=;
-        fh=AGYzvEH7cjn7YKap+etZYx+YS++W92qzY7vYvsijp3g=;
-        b=rc5JaTt2sFJ+CXUTaCYykYybA3bXTgFnM7nOwb3xBHwtlw3zy7l/oWk+yb7MDDygFO
-         sP+OX/LorkB9OPqoc/u90CvozBdKCmZvR6s2FGImGGBtObjKRjTSqkTU0OMbrl1r4PLi
-         n2W21i8j3XHd43DBtxfau4I1iJJYGP5SMudlZwD7xKmZNSFa8XiYk1bMKa8fHMKZoOaS
-         2xMHiYLSq5pwCW15SKFe0UckCm3j1VpqP8W/nRO07L3kEZaTp2xUKR8nle45buTYuaH/
-         opgN86WSAoLzOMCfWk3ub6ApJ6xdAuqRpooBI+iCaNvGj4Pds9YYba/2dY0ZKd+E5Fjy
-         s3FA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796938911; x=1797543711; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zmtBkKfRMGhN6cqnV7fGB4S88XzQJL6g/EDzdaRKcUM=;
-        b=ZgygkWbRBoqcP7U7V8zook+XOB7HFJEZvrXgXD8LDhfv815n5K6OflbVrhtc0u5eUL
-         13Vtn+tQEPAjP5wXPfUaweYhyPwdqDgE5C7G7QY71jZJzZGYGJM0+AJcJAQf6Rk/LKLS
-         E1l2Ol5lX3e7TNZ0aO1vdOV/c3u4W0wk9hxMiC83jmy8JyvsvcxWO69B2nD8nTaQcn7P
-         IB39F6AQUj7AtPBGYZdG3Qcbj9Akqu9c9fvTJcW9ILPcQtX0pktmfvD8PmpAdvLd+2f8
-         9YcZ2aeLXzQ/Pto3MVR1WVPNVZgk/jjDN+mjxahPEnhEaeBZvPhzxqsaaL81aJ9vGHeD
-         AYpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796938911; x=1797543711;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=zmtBkKfRMGhN6cqnV7fGB4S88XzQJL6g/EDzdaRKcUM=;
-        b=aHvoVMDKMtJ2HYdwTaDEkrfkigeFJRyih3cMv8tsCL2OupFvl/+eeOjFRIhlNxCP+y
-         aeLZis8Ynk8gP2u87G/KwY8CwMjHx8H5UUg8xdyL2OitZmmx3ZUgp1ws7Zkm/bZeMAjm
-         E1EWv/2vNu+tVBSFbD7OIkeH7xeAjRyT8OGlS4JmyL3Z9AMEKKMkc/cYWawc930yjxuS
-         OMc7WVjnmTjyVggWIcc5b+GtdfHKfM+BR9WxNUaqPEhEqlcukqLMslAi54xP95IVK2xx
-         JsOj9FNXtNnB2rUP+aSfAyVaQoB0vKrjWnhANif3Z/Gr7SnGCDm4SM69Wb/hs0/+gn+C
-         0knQ==
-X-Forwarded-Encrypted: i=1; AL+hErHjfOBNCGtVL2/liYDbfKYMuAXiFQXHi7kgf1hU/LZocROnzqj2K81B36s+TXwLAnHnQ6CMOIQ6hzzFBewnho0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEU6eleUs2msfALsqyCD1A5y+P8G5ZngpTOKYJayZsVEoQe8RQ8
-	iVamJclSgw7fCWkcXw2p3WJmn7wO6i5oYb0BuFJOsce9fsh7wFNMRU+ocVd6saOIUcu5Tt+Xq3s
-	1Dfrnv0iCxiLEvXUjQKVRWOlM2lI6jkcirfdwxRnf
-X-Gm-Gg: AZFdTZfSJpXR4PbbWrwbKqrhCSgAscLVCV4BryZxnZjVy3yr21j8ekXyOWpZ8SUlCtG
-	8ger3cmlPtFqCSLZGG2TgEUt24kHrCm6YxCMTIQ+OXsft7mkdixToRrhe+tulukWAY7OifKAq1+
-	cvGGYelTYcUCAfHnxlg/hFLhwrK0cnmuYMXQfx+vygQ21QmsYMnFAiax0AvtdTuopxPRJxGiNVT
-	eQiwNT65gICFmAjWV9WfcTsmxo0XbWCoZt1ZEzlgNJkSaOqhb70XhJLZvKzQD/ki7RNQNkG5RR4
-	AHMcKije++kvsKxUQDKzfTHy1Cl4IA2m9TBUUshMYuaH+WyeiJTUW5DVtQl1Q5j3T/p3LhmtauV
-	MPL4YYFlf1ne9aYOY9Slx75DQbzvmCsl2r6VcPVr1lvMrKp2dQQtK6yRl9Ws5Vh53liT82PPTEC
-	LoGVbHCBXTFrDD9Mbr0FYFkCfD0FzDAf/jd+9S3eAfykOM6cfPKDY0uGC2WYfKnq/Ux/Ifdg==
-X-Received: by 2002:a05:6402:2387:b0:6a6:7385:3eac with SMTP id
- 4fb4d7f45d1cf-6c17baaf704mr11391a12.11.1796938910576; Thu, 10 Dec 2026
- 13:41:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S54hHE6m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E2141F00A04;
+	Thu, 10 Dec 2026 21:43:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796939019;
+	bh=mKj1gAF34DpgwXrgvl+GtxSaGP/+nzhIBE8AMtzHzE4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=S54hHE6mR0iXXsJAmoDQFxj2KdVY8H/MMifSvWEQNjZmtpyq3foNh4jspMEYPy2c7
+	 Kk9Jc6GmohSQOGI+UcSmQpHTcCjRNhIm9sKZjj9W8Cifo9tx5+X+hhBU250ewVOqNC
+	 WZKrMyce219a8A5UsaHd5kflpOyJxf4O7tP+vS/SnEo/JIG5BYoHIknbuFPUmQZzCt
+	 4aecQwXiZnnXGFEGJGeiLidT1UD0fqOkl0KKWtY1+Xt2kCfr0f8uAexSH9W6anKrWo
+	 wxcVkunmbJi8tYOXVrdBALD0ZoYWsawV3dJ1NzTaiyZdY0lcbvGtXnfp7YUA5DvfQr
+	 u5IXByqa2oQ+g==
+Date: Thu, 10 Dec 2026 13:43:30 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Roberto Sassu <roberto.sassu@huaweicloud.com>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+	viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+	mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
+	samitolvanen@google.com, atomlin@atomlin.com,
+	akpm@linux-foundation.org, wufan@kernel.org, paul@paul-moore.com,
+	jmorris@namei.org, serge@hallyn.com, stephen.smalley.work@gmail.com,
+	omosnacek@gmail.com, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-api@vger.kernel.org, linux-modules@vger.kernel.org,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+	zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
+	pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de,
+	mjg59@srcf.ucam.org, pmatilai@redhat.com, jannh@google.com,
+	dhowells@redhat.com, jikos@kernel.org, mkoutny@suse.com,
+	petr.vorel@gmail.com, lennart@poettering.net, kgold@linux.ibm.com,
+	linux@weissschuh.net, Roberto Sassu <roberto.sassu@huawei.com>
+Subject: Re: [PATCH v7 00/20] fs: Introduce the Integrity Digest Cache
+Message-ID: <20261210214330.GA1983@quark>
+References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
+ <20261209030904.GC2380@sol>
+ <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,55 +75,135 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204231030.3815575-1-almasrymina@google.com>
- <20261204231030.3815575-4-almasrymina@google.com> <db7a3eec-eba4-4d51-9eb9-94433a27bc2e@nvidia.com>
-In-Reply-To: <db7a3eec-eba4-4d51-9eb9-94433a27bc2e@nvidia.com>
-From: Mina Almasry <almasrymina@google.com>
-Date: Thu, 10 Dec 2026 13:41:39 -0800
-X-Gm-Features: Aa3M54oabIsS9GgUQbXah7XcrdKCt-EBjBMzuDe0GxjRSInyhG95DeJOrdZgDoc
-Message-ID: <CAHS8izNkQVLAY5rvYJogdZJr=8sx5xC-69Br7ad09TVS-JT6iQ@mail.gmail.com>
-Subject: Re: [PATCH net-next v5 3/6] net: devmem: resolve leased RX queues to
- physical device on bind
-To: Dragos Tatulea <dtatulea@nvidia.com>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	linux-kselftest@vger.kernel.org, Stanislav Fomichev <sdf.kernel@gmail.com>, 
-	Bobby Eshleman <bobbyeshleman@meta.com>, Nikolay Aleksandrov <razor@blackwall.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, David Wei <dw@davidwei.uk>, 
-	Pavel Begunkov <asml.silence@gmail.com>, Jens Axboe <axboe@kernel.dk>, 
-	Weiming Shi <bestswngs@gmail.com>, io-uring@vger.kernel.org, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <56ae1089-c682-4ff8-be56-8296e85d0ae3@huaweicloud.com>
 
-On Wed, Dec 9, 2026 at 11:38 AM Dragos Tatulea <dtatulea@nvidia.com> wrote:
+On Thu, Dec 10, 2026 at 10:33:38AM +0100, Roberto Sassu wrote:
+> On 12/9/2026 4:09 AM, Eric Biggers wrote:
+> > On Mon, Dec 07, 2026 at 03:45:40PM +0100, Roberto Sassu wrote:
+> > > Digest lists are retrieved from the default path, a file or a
+> > > directory set at build time and changeable at run time through sysfs.
+> > 
+> >  From what I understand from looking at the actual users of this API in
+> > your git repo (which were not sent out for some reason)
+> 
+> I haven't sent out the use cases patch set, due to the already high number
+> of patches in this patch set, and so that people focus on the actual
+> mechanism before looking at the rest. I can post them together with the next
+> version, if you prefer.
+
+New kernel infrastructure needs to be submitted alongside its users,
+since otherwise it cannot be evaluated properly.
+
+> > this feature opens the file /etc/digest_lists at runtime through LSM
+> > hooks for file operations (e.g., bprm_check, file_mmap).
 >
-> Could this patch be split in smaller parts?
+> Yes, the Integrity Digest Cache internally reads a file or enumerates the
+> entries of a directory when its users query it from their LSM hooks (e.g.
+> bprm_check_security, mmap_file and file_post_open for IMA).
+> 
+> > This seems like a very bad design choice that will cause a huge number
+> > of problems.
+> 
+> Could you please be more specific?
 
-Sorry I don't see how to do it. Most of the patch is adding the 1
-helper and integrating it. I don't see how to split the helper and/or
-not hit the -Wunused-function warning. Do you have a concrete
-suggestion?
+There are a lot of re-entrancy and locking hazards, which your patches
+go through a lot of trouble to try to work around (not very effectively)
+using hacks like the fake digest_cache_cred, mutex_lock_nested(),
+offloading to a workqueue, and disabling the cache in hooks called with
+mmap_lock held.
 
-But I can slim down the diff here per your comments below.
+The fixed path also doesn't work well with namespaces.
 
-> > +                   net_devmem_dmabuf_binding_unmap(binding);
-> > +                   WRITE_ONCE(binding->dev, NULL);
-> > +           }
-> >     }
-> This is a big diff. If you'd use if (!READ_ONCE(...)) goto out it would slim things down.
+Opening files from the kernel is almost never a good idea.
 
-Good call, will switch to `if (!READ_ONCE(binding->dev)) goto out;` in v6.
+> > If this feature is really needed it should work via a "push" model
+> > instead, where userspace explicitly loads this data ahead of time via a
+> > UAPI for that purpose.  That's how everything else works.
+> 
+> That is how the old IMA Digest Lists/DIGLIM worked. Unfortunately, it is not
+> the most efficient design, because it forces you to load all the digest
+> lists in memory, since you don't know which ones will be used.
+> 
+> The Integrity Digest Cache solves this problem by loading the digest lists
+> on demand, and by making them evictable at any time together with the
+> inodes.
 
-> > +           *phys_bitmap_out = rxq_bitmap;
-> > +           return 0;
-> > +   }
-> > +
-> Could this loop be folded in the code below? It would yield simpler
-> code. Also in the caller (no need for a check when freeing phys_bitmap).
+Mutable files on a live filesystem should not be treated as an in-kernel
+security database.
 
-Folding the two loops is awkward because the non-leasee and leasee
-paths check opposite conditions on rxq->lease (non-leasee rejects any
-leased-out queue and returns without locking or allocating; leasee
-requires every queue to be leased to the same phys_dev, then acquires
-netdev_lock_if_alive(phys_dev) and builds the physical bitmap.
+Your Documentation/filesystems/digest_cache/performance.rst cites
+~124000 files across 1883 packages on a Fedora VM.  A flat array of
+SHA-256 digests would be under 4 MiB, which is not prohibitive.
+
+If it seemed like it would take more, that is because the current
+proposal wastes a lot of memory by not just using a flat array.
+
+If it needs to scale to many millions of files on low-RAM systems, then
+technically it could be optimized using Merkle tree proofs.  But really
+it seems there is no need to even go there vs. simply using a flat
+array.
+
+> > The concept of dynamically loading "parsers" via a custom in-kernel
+> > re-implementation of modprobe also seems broken.  If they are so
+> > critical that they are needed for the real modprobe to work, then they
+> > should just be built into the kernel.
+> 
+> It is not a re-implementation of modprobe. It is an alternative way to
+> call the finit_module system call, with arguments allocated by the
+> kernel rather than user space.
+
+load_parser() hardcodes
+/lib/modules/<UTS_RELEASE>/kernel/fs/digest_cache/parsers/, manually
+guesses compression suffixes based on Kconfig options, opens the .ko
+file directly from the kernel, and invokes ksys_finit_module().
+
+That is a partial in-kernel re-implementation of modprobe (and one that
+also depends on whether whichever task happened to trigger the LSM hook
+has CAP_SYS_MODULE).
+
+> At the very beginning of the boot, modprobe cannot be used, because
+> there are no digest lists yet to appraise it and its shared libraries.
+> Loading the parser module directly from the kernel solves this, since
+> the parser module is verified with its own module signature and does
+> not need a digest list.
+> 
+> It would have been great to build all the required parsers into the
+> kernel, but Linus objected to parsing RPM files in the kernel [1]. This is
+> why I left the rpm parser [2] out, and allowed it to be loaded from a
+> separate kernel module, so that Linux distributions can keep their existing
+> RPM headers.
+> 
+> In case there was a misunderstanding in the discussion, the RPM parser does
+> not unpack packages or verify signatures: it only reads the file digests and
+> their algorithm from the RPM header that user space stores as a digest list.
+> The parser is minimal (about 200 lines) and was formally verified with
+> Frama-C.
+> 
+> Beyond appraising a full Linux distribution with the rpm parser, the
+> Integrity Digest Cache enables a variety of use cases, as I explained in
+> Documentation/filesystems/digest_cache/use_cases.rst (patch 20). I hope to
+> settle on a good way to support external parsers, so that we can focus more
+> on the Integrity Digest Cache benefits.
+> 
+> [1] https://lore.kernel.org/all/CAHk-=wiU24MGO7LZ1ZZYpQJr1+CSFG9VnB0Nyy4xZSSc_Zu0rg@mail.gmail.com/
+> [2] https://github.com/linux-integrity/digest-cache-tools/blob/dev/kernel-parsers/rpm/rpm.c
+
+As Christoph noted, adding in-tree hooks (let alone a custom in-kernel
+module loader) to support an out-of-tree module is a non-starter.
+
+More fundamentally, package-manager formats like RPM headers do not
+belong in the kernel at all, whether in-tree or out-of-tree.  If this
+feature is added, the kernel should accept a single, simple, flat binary
+digest-list format whose parser is tiny and always built in.
+
+Converting distribution metadata into that format belongs in userspace /
+build tooling, not in the kernel.
+
+In any case, the huge positive diffstat for these patches + their users
+(including many thousands of lines of documentation, which apparently it
+needs because it's so complex) strongly indicates that it's
+substantially overengineered.
+
+- Eric
