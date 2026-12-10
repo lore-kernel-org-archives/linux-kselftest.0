@@ -1,102 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796889503;
-	b=QmpEI4WVDj/5+m9h+Bk0KUDdEZFV1quny4PZw/lFvSrQXggzUNeQNWkmzESqAilt+A4s
-	 PK9uMgwBvL5FJK/VNkkqgzukB0UN4fodzuiYCLtFL0aaJSfJZYLvLjfwB3YnnjsrGTwxU
-	 Ypfe34GqHiH7tNVRwHQ+0IEKdeHhHn6s67VRDwxqKTDge7H/LmLUTvj/ZLqE2MPfpWwCL
-	 42DWRJlvPZMIvcColIkMyWmyX2AwnHHk1pXG8OqPZsMRvIft7ux7X066atkp4RK4K2Hlx
-	 Xo50hr9Fyv07PSp3vvf5P2UEp3e5lMq2TiRhxFLAX/MyY/6xKPW/G5qMP64/bBylXYw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889503;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796890300;
+	b=Sa7iafOoP5wegh7LeX0s2PNvy1aLdmtaywwPWqz95hyetwEXhXWqAtly27IZiTQP85kV
+	 2XWjYj+z3q0ygO9Dn77wYJYdMz/+Xek1JUUs0+Fk10JLp9joHs4lJaAaR6+T8zNtSghSd
+	 xKVzoJEvDeb3OQsA/9Vn9TS9s9UguVCB0Ka9eORgITJaMh8H+v3YJe0xJnc9q9tnxJDOW
+	 H+fVEIIlDYMdl2/6kV1viW9QtLkf6Hg5llcxWwutzrH1O9j4K8UAlpvlFZe4dLktEqKxl
+	 AAGTgzW9QxSnBmvJrowhRkRyYHEo5OxL4dGpAgj9O4Fjs8umKPDd6yoWZwfagXFFNOQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890300;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=Iy0jdNwF4bfPzMAHoQxqv/AS92VPgGosTZJrZxRTUzo=;
-	b=pUEMX09bEfhVgPt7kQvL8STu561YkZOEpli1VOY/GAETV6eiTVfV7ApNrRkzqAmh7uZP
-	 tH3qcjcAEZY5btbzH4iMx90If+RYIHeEXH6qUqck2Ylp+jBVwmwvU0pWvZ7OEoKctqcH2
-	 yOu17F9/kaDLVsklp7BKlsmRV+1rRM6FX+3/7Q5AHobGDWmu5M0l2otja7ZmAJhQldHDg
-	 KvDqNzTd0W0M9yLquL4SQtgZifw9sRwfKhxRLSEday9TeKeGGXNBYS19U4qkn11rQWWIW
-	 ZBmbiX1ERu9M2KoZru2ZF1euVCqObvVUZD0m1aEohxVhnzOeEaoHDWwN3rcK4ELmERA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=certik.com;
-	spf=pass smtp.mailfrom=certik.com;
-	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=XwFVUj2V;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tSrjigK9KzpU209c8XLtsawwxYOpzmX3WEzKbWuBvMg=;
+	b=3vBJIK/G0aU9Z8uj07A408VcOcbufcZGu4cSyXEyB3j1xvP80xhZ4AxUhinlzaVt6MZP
+	 C7vMsUDGiQfgV+XyQ0P0JF2N7IFC15XcXD77qgIfA+pIw5gHObcBnm0/ae+D0mXAPHffA
+	 +zuTfXM0aF7o/CGtr39K2wSmKC27Kj/wKlJvhEv8YZbDzLH/VbuJ5ZdpRjhQKIRYMiUBR
+	 WsHbGOWkj3WAEb6wX0Hpaf0CJO44Fzt9KrVuHEMJU/u1lFSfkDNvXT/Vs4Be0csVQMEU1
+	 JjoZXEZwNdSvw4Z6nCYcmbuU+NYcYAwIq5tTdY2P4aErX1GkrvyfJ5VVu4r+rYPkj/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b="el/4CRZd";
+	arc=none smtp.remote-ip=209.85.221.173
+Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD89606A31D
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 07:58:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BD89606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8589D606A338
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 08:11:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8589D606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=XwFVUj2V
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b335eeb340so3646727b3.0
-        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 23:58:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796889502; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rFdKSnP4w/vrtWI0RI2iQFXXFBHE3BzEyLLSOcl65yQdTtGkws+4HMvsk6pGTUX3wM
-         CuvHQUiC0U06BiQeeK6v+FEnFIBSz9vIy1a5cKglgMjabeD/kbEuvP2bxgK9ZOghnlYS
-         kpepj5SBRjN9LPDoA9P04xkdQPWD9O7bJenXoqDDLaZdZRc0O4c+ECLfpYHv09CgXRqi
-         g0J9dQ6B+Mg0L7yvbygjkipw+OuxXRUKhXxnKLXUmCkABJlFlqiOM/O82jv2ws/UAWV3
-         ZSTDWEEaVYIoVog60+xoZPuZM/lahEdnan+X9Hmq10UXslhdBGZwi2V5rFER1abEGZnd
-         uS2A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=Iy0jdNwF4bfPzMAHoQxqv/AS92VPgGosTZJrZxRTUzo=;
-        fh=meAtCWCTdKL2dikNeAF4ezXI6qfrNvie5ZCgJ+ma3PU=;
-        b=jXVIcIXo0X7qKQPgriySvDP30JuWzhVQ2vi+7bu2fiite/l3rvetjZlu/gQiDbd+kS
-         NkmzdgxwaUuH5TIKx4VcyA1OKH4YuY+7vfajPLyzzcypf/yemWM/o8VCgtqEQVVzhVZx
-         TrZdWusq5UZfYRQDLxRARrbJnswFJ89dWBujAh9UVTHQpWw8lUpTKtJqj//uQ4amg1ES
-         ru/CCW9apZ/57C4nz8zFGBVoy+AfD02UaAbXiODrQnRTFInrFB+JJ+G77Uz2kwjLpVD3
-         8okGsP9buoNxkbV7k7vsuhxQBNFBrPOGATX28VInICIeibymrd+p9n+2s3vPA/KFnDo1
-         X68g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=el/4CRZd
+Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f01145a64bso549958e0c.2
+        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 00:11:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=certik.com; s=google; t=1796889502; x=1797494302; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Iy0jdNwF4bfPzMAHoQxqv/AS92VPgGosTZJrZxRTUzo=;
-        b=XwFVUj2VBWKKC5zyAbvdy220/tfRI3NRU2dFqD0EsP7Dk3LjQEFcJ72FrTTWYWwJrm
-         5fYeUvFgqo3Rb5a5tXCVMDlHDqZZXZy22PuQdCEFeyQGbz0EMXda+vSB1H9bN5zqmRme
-         L/LqArwubwWCHE7lT6EiiMLI/yoMDg5fRvZaE=
+        d=mojatatu.com; s=google; t=1796890299; x=1797495099; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tSrjigK9KzpU209c8XLtsawwxYOpzmX3WEzKbWuBvMg=;
+        b=el/4CRZdr7sfeQlGv8p8SwiuUcKH/T+PihziglOlfUi3wDlKUMZtNKMRgexob/CNOg
+         lfIfckwyGpb75oBmjnmQ4IeYHwqIlv6vJu4vvc4yyBqrTTIO4yGQ8hvNkw6vBD64Dv6r
+         3C2sSj1QlbpN7bORutZEvMa/fuY7chDw581MY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796889502; x=1797494302;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Iy0jdNwF4bfPzMAHoQxqv/AS92VPgGosTZJrZxRTUzo=;
-        b=SguqDQ2D29MgHFP11fMhF6Hz+geMlsmmanqd0rQVHHeH2J2dxCfPnem0wp//+g8llq
-         a1pORThpqIoak6xSblGdG64mb2Qj10NG+sQTr7SkdjxnHDxhltA4Sf9kzi9xuuc+QYaC
-         +iDyxS9qkD00+/H9Kv/N4r7nenCVgSqhKaLotbucUOhwehcbO0ZnF5oGXbAFwvdQPybR
-         OIGcNSMQvR9WHNlCl0FZx2DDlEFM73+w5p6YK74738rjdTLn5wG4cP6U2jfRMK7wBzOx
-         KcOPMl0qZiKgH3hSBNUFInax1PuWDm8gJj9dxhu2N+/11kXhebCwVJd++JgMGUwRtKkk
-         Zv9Q==
-X-Forwarded-Encrypted: i=1; AL+hErGpdeRO3+inQSQxbPCwPTQLi6tJWAEj/B7XwDByKe+X4mxR30wfS9lRcNCwp3k7E/tYBSU7igcDLhCgs3V+krs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Zi8OoxlOJZN7KTTodx4Fba0g4c3YnSjjtS4/D/7NaZGAnxNyp
-	eC8JBDjes7cQHKKG7iXGuo6q/+euj5NFs+eKHiw7zLjGLto3cgjEX65iN/GeEgfw/AiRce7OvaH
-	C25+78yFJGhA71BgTelK4VmIMkbQEsOYkmQTNJVVg2g==
-X-Gm-Gg: AZFdTZdTOZVRD05WqdeXWFd37bBeS8vpw9iD4m0X3W8jhPCHVGLAqCKOQY8yEpx1fIT
-	haw59j2nW/5l1JXFk9+uDGU/IxzxaPwokMyMfsHM+CIxq9K45RLT4YfZuYh4+grA19ZzPfbCTDn
-	q0XAjeYZKKskdlda157lwrjrmYZFJlu25iNlxn+qgpuW4/xyXWhcoc+qAg8bFGpTK1is1kAeDh6
-	ff5OjQhpKoDWoUvEsUZx7b7qUfmP3LdYm1JItdKAH7OuW1vkzRziEkX0jF3f0SyDTy2mNHQVSJu
-	cl/EpDSYvzjm91N3PmZExJFLOYCvF78Fp+y3+bwJaKOmioQQRCCqk4dIGO7PVUJBuqX9bKVVPv3
-	6QoM55wyaUVJ4gvazGDwprMh1nvaeQr9zrzistwTxBcDlu7SCG2zW/1byrlo5/wq6bnOWPvGQf6
-	buVEgmfbWVnnUuvxkoL+pKQt79MDiwMFlHMTR4B2x3HnM4JsB8Gx+tTyBycSUDtJdr432rxMItR
-	sZPYMAGX57fPAa16G+qCnMYsmau2PjJt0Qt
-X-Received: by 2002:a05:690c:e18e:20b0:8b3:2ea3:2fe0 with SMTP id
- 00721157ae682-8b735b2e13dmr13385857b3.71.1796889502223; Wed, 09 Dec 2026
- 23:58:22 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 9 Dec 2026 23:58:21 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 9 Dec 2026 23:58:10 -0800
+        d=1e100.net; s=20260707; t=1796890299; x=1797495099;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tSrjigK9KzpU209c8XLtsawwxYOpzmX3WEzKbWuBvMg=;
+        b=ExGlHAQ4vAwXV6uLxeb4Xn8cHtghSD9wkRYCb1O4jYDK42GNKRe59NqGQWV642KolZ
+         ksewUkwYnZmcuvlWtfNTj71ldTEB9SjnF5TAG9SyB2wn/Ex1wkpabyYHp+etyVrRocf9
+         FrmNMLzIPHnNe0V1YhZ22YnnXNIioqyvLsOBOOIDbsA8ZRdivhn7uO3gVKG5D2MvV641
+         CNYNreUNzDu2UUwRIkTE3MJDPPhj1qm8pQK6qKP0qj/yeAn3ZDUAA+6vT4/vszs6jKKz
+         RgjxGN2XuHcdFOfQybmfnws7ME2xMmEtEQaKJEaSlPr3U1IMX+DKpuMhrlKd4cF8euTU
+         x/uw==
+X-Forwarded-Encrypted: i=1; AL+hErEph8il4IlQSMK62q9tRSkYLuXqqTu338ITEh0gMwXplWYGMG/ZtnGgY17CkfXSZEMQTGd7l2E8DDS+tuvKr5Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGE8V0zsG01rKTlxyY3G/SotbQjkiG6vm0j2iUqnWyijiHI4Pkh
+	gqUyFxJfKn6KwrKVV0yaPf15FHAGz/FJr+GZJpj/pPFWJFFz3LYGxK8aAW+70AbS9w==
+X-Gm-Gg: AZFdTZfBUluG0YUeTpVU947l87yCWr9YQHUX6liLHX60N84iLwqFvh5sFuimwLWyG4G
+	1M0nnbWr44OmbPNdtSg1ZSfb9NRtJaHoXNeEiJ9YvU2/pduW540ZaWtDvkpKrdHsJutU9KV4aBO
+	CghD8jMs865dTdkL46o+BZU6LamdQAyXcX+jLs2fp+sGu7k2Z1/i83udFjflGiOup35KSse89la
+	A1HATKKVU0zNQiLblnvKflIs3+Fg4otjFa+fNJhZxxkcUZd5/2Q+N/oN5X3hxYxvmnP6+DJYyg1
+	y8onmS+RXo4YyAZ9vl7z6j3U5NBDZVmwcp/yyrYgqyM/vtKnh21PrPYadTYCQWT/DI7Rz5Eiy+G
+	DgdnglVyUkctIgqV2sqhLtGXNlHC0JzdmVvzpGML2WMr/6j6w3nurmS2y9PKZtJaMeym5F3WJdf
+	Dp8mgltok7VuQr49yqHI0uXoMpOnqOYJWA36ceeW/XebZY96kak/GOmaaA8/O7aOldZgYD6eGET
+	9RgqKVcqGF/Zw19HT4WHPLm2iv+cnr5xS8XdYuSBSp4TG7+cqCXDDJlA65TPnoDwBH3MdDc3erY
+	/h4/bw3mXtetrsO0iXD7UsP63578WCfNfgrmdqdar2Pn/bIpXs0fZHWz1G91XuxsKT4XS0ziB6t
+	h95WnTneReGyNUPR0EkLUjXNuZfD0vRzptQ2eMCIev07c4ROxpp3F0c2F/vRDxVOakk0fn1riul
+	gFQTq5NG/EapfW678cmwiyY6DgohPG8LRKLVlpy15kWBcx4V9jH4CgnQGQPICuyR4=
+X-Received: by 2002:a05:6123:132:b0:5f0:3894:f59d with SMTP id 71dfb90a1353d-5f0532f21e9mr2381185e0c.21.1796890299504;
+        Thu, 10 Dec 2026 00:11:39 -0800 (PST)
+Received: from tg.tail33bf8.ts.net (bras-base-kntaon1621w-grc-19-174-94-28-232.dsl.bell.ca. [174.94.28.232])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f05304addfsm1762188e0c.8.2026.12.10.00.11.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 00:11:38 -0800 (PST)
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+To: netdev@vger.kernel.org
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	jiri@resnulli.us,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	victor@mojatatu.com
+Subject: [PATCH net-next 8/8] selftests: tc-testing: cover failed changes that must not commit
+Date: Thu, 10 Dec 2026 03:11:03 -0500
+Message-ID: <SER-FAOP.v1.r0.20261209135118-8@mojatatu.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <SER-FAOP.v1.r0.20261209135118@mojatatu.com>
+References: <SER-FAOP.v1.r0.20261209135118@mojatatu.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -106,33 +99,147 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Wed, 9 Dec 2026 23:57:54 -0800
-In-Reply-To: <20261207120845.50000-1-pabeni@redhat.com>
-References: <20261128-ktls-peek-v2c-v2-1-93d0d386a693@certik.com> <20261207120845.50000-1-pabeni@redhat.com>
-From: Dickson Wu <dickson.wu@certik.com>
-Date: Wed, 9 Dec 2026 23:58:21 -0800
-X-Gm-Features: Aa3M54oA53c_zGQfjrPNaMNPP9tNnwMjuc8guJRoamnl7rTU7OQ0hE_2oeMC_RI
-Message-ID: <CAFaZ9eqBG-maB3kGXOduTJLYp3_wkeF1qnDLhdCr97zeimYwnQ@mail.gmail.com>
-Subject: Re: [PATCH net v2] tls: charge decrypted records held on rx_list to
- the socket
-To: pabeni@redhat.com
-Cc: netdev@vger.kernel.org, john.fastabend@gmail.com, kuba@kernel.org, 
-	sd@queasysnail.net, davem@davemloft.net, edumazet@kernel.org, 
-	willemb@google.com, horms@kernel.org, ncardwell@google.com, kuniyu@google.com, 
-	vakul.garg@nxp.com, shuah@kernel.org, linux-kselftest@vger.kernel.org, 
-	security@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Mon, 7 Dec 2026 13:08:45 +0100, Paolo Abeni wrote:
-> This is an AI-generated review of your patch. The human sending this
-> email has considered the AI review valid, or at least plausible.
+Add cases for the fq, fq-pie, htb and fw change paths. Each sends a
+request that the kernel must reject and asserts that the live state is
+unchanged: an out-of-range bucket log, an immutable flow count, a class
+delete that is still referenced by a filter, and a failed fw add that
+must not install its mask. They fail on an unpatched kernel and pass with
+the series' fixes.
 
-Thanks Paolo, all three were real. v3 bounds the forced charge across
-peeks, reopens the window when charged records are freed, and keeps
-async non-peek reads going once the transient records drain:
+The remaining members need a raw netlink request rather than a tc
+command (a malformed size table, a gred vq count that iproute2 rejects,
+and a frame-pre-emption max-sdu that older iproute2 does not expose), so
+they are covered by the series' reproducers.
 
-https://lore.kernel.org/r/20261207-ktls-peek-v3b-v3-1-f66fecf64a8d@certik.com
+Conditions to recreate the bug:
+Run the new cases against an unpatched kernel: 9c28 and 244e report the
+limit changed after the rejected request, 08bb reports the retry
+succeeding, and the fw case reports the mask installed. Each case needs
+CAP_NET_ADMIN in a network namespace (unshare -Urn is enough); no
+traffic is required.
 
-Thanks,
-Dickson
+Reviewed-by: Victor Nogueira <victor@mojatatu.com>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+---
+ .../tc-testing/tc-tests/filters/fw.json       | 23 +++++++++++++++++++
+ .../tc-testing/tc-tests/qdiscs/fq.json        | 15 ++++++++++++
+ .../tc-testing/tc-tests/qdiscs/fq_pie.json    | 15 ++++++++++++
+ .../tc-testing/tc-tests/qdiscs/htb.json       | 18 +++++++++++++++
+ 4 files changed, 71 insertions(+)
+
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json b/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
+index a9b071e1354b..f96ae95f9d72 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
+@@ -1392,5 +1392,28 @@
+         "teardown": [
+             "$TC qdisc del dev $DEV1 parent root drr"
+         ]
++    },
++    {
++        "id": "a1f7",
++        "name": "Failed fw add with a mask must not install the mask",
++        "category": [
++            "filter",
++            "fw"
++        ],
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$TC qdisc add dev $DEV1 handle 1: root prio",
++            "$TC filter add dev $DEV1 parent 1: protocol ip prio 1 fw"
++        ],
++        "cmdUnderTest": "sh -c '$TC filter add dev $DEV1 parent 1: protocol ip prio 1 handle 5/0xff fw indev nonexist0; $TC filter add dev $DEV1 parent 1: protocol ip prio 1 handle 6 fw classid 1:2'",
++        "expExitCode": "0",
++        "verifyCmd": "$TC filter show dev $DEV1 parent 1:",
++        "matchPattern": "handle 0x6 classid 1:2",
++        "matchCount": "1",
++        "teardown": [
++            "$TC qdisc del dev $DEV1 handle 1: root"
++        ]
+     }
+ ]
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
+index 24faf4e12dfa..9850915e8034 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
+@@ -399,5 +399,20 @@
+         "matchPattern": "qdisc fq 1: root refcnt [0-9]+ limit 1p",
+         "matchCount": "1",
+         "teardown": ["$TC qdisc del dev $DEV1 handle 1: root"]
++    },
++    {
++        "id": "9c28",
++        "name": "Change FQ with an invalid bucket log keeps the limits unchanged",
++        "category": ["qdisc", "fq"],
++        "plugins": {"requires": "nsPlugin"},
++        "setup": [
++            "$TC qdisc add dev $DUMMY handle 1: root fq limit 10000 flow_limit 100"
++        ],
++        "cmdUnderTest": "$TC qdisc change dev $DUMMY handle 1: root fq limit 5555 flow_limit 6666 buckets 1",
++        "expExitCode": "2",
++        "verifyCmd": "$TC qdisc show dev $DUMMY",
++        "matchPattern": "qdisc fq 1: root refcnt [0-9]+ limit 10000p",
++        "matchCount": "1",
++        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
+     }
+ ]
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
+index 229fe1bf4a90..74462ee71603 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
+@@ -40,5 +40,20 @@
+         "matchPattern": "qdisc fq_pie 1: root refcnt [0-9]+ limit 1p",
+         "matchCount": "1",
+         "teardown": ["$TC qdisc del dev $DEV1 handle 1: root"]
++    },
++    {
++        "id": "244e",
++        "name": "Change FQ-PIE with an invalid flow count keeps the limit unchanged",
++        "category": ["qdisc", "fq_pie"],
++        "plugins": {"requires": "nsPlugin"},
++        "setup": [
++            "$TC qdisc add dev $DUMMY handle 1: root fq_pie limit 10240 flows 1024"
++        ],
++        "cmdUnderTest": "$TC qdisc change dev $DUMMY handle 1: root fq_pie limit 123 flows 1",
++        "expExitCode": "2",
++        "verifyCmd": "$TC qdisc show dev $DUMMY",
++        "matchPattern": "qdisc fq_pie 1: root refcnt [0-9]+ limit 10240p",
++        "matchCount": "1",
++        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
+     }
+ ]
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
+index cab745f9a83c..aadbb1a00add 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
+@@ -257,5 +257,23 @@
+         "matchCount": "0",
+         "teardown": [
+         ]
++    },
++
++    {
++        "id": "08bb",
++        "name": "Failed deletion of a class referenced by a class-block filter keeps the class",
++        "category": ["qdisc", "htb"],
++        "plugins": {"requires": "nsPlugin"},
++        "setup": [
++            "$TC qdisc add dev $DUMMY handle 1: root htb",
++            "$TC class add dev $DUMMY parent 1: classid 1:1 htb rate 1mbit",
++            "$TC filter add dev $DUMMY parent 1:1 protocol ip basic classid 1:1"
++        ],
++        "cmdUnderTest": "sh -c '$TC class del dev $DUMMY classid 1:1; $TC class del dev $DUMMY classid 1:1'",
++        "expExitCode": "2",
++        "verifyCmd": "$TC class show dev $DUMMY",
++        "matchPattern": "class htb 1:1",
++        "matchCount": "1",
++        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
+     }
+ ]
+-- 
+2.43.0
+
