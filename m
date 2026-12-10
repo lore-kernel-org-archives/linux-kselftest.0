@@ -1,47 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893402;
-	b=ULy5BldR1xSKW+xUXW484+dkU5zeQ/phLVeJNmj+tRalTFpizntl/gXRMhJ6dS3EcWld
-	 uSiDIJHS+9PM7VJXMhashTxrWS8cU3DqzJxo0eIXnTJlz+7XkvJqULDEa3xuuTGqa2MsY
-	 d59xFy/7s7tvZiKeeGRmAQFhMzUehfLT3yDd+wFVgJ2bi9ss7FzP5+7l9V7/BMQgL1DWU
-	 lYIykKm42ZvgQxA5yZ170HcJ6bGjVIOVmxIy3bbHMF+NsxukQGvE/mEi3UTrnrqGW4Ovi
-	 2C939ULldDIlIlvcR7eoJb57a5AJLGcGi3GIcgVGlwldYF5+agDbb+nShvB6fd5M/Ww==
+	t=1796895053;
+	b=HlwNcDayc82Y+BnQUheNhWtmFvm2I99rg8/fdsgO018rjRQivEWdI40gngk0ep5SfsXz
+	 pu3scKhePc8WsBHuH/4BD7GTciqhyOoa+78EPEsKfAve4rLyrnGHhQTxDsIIrF0YYAtdK
+	 SYZMhpufhDeHvW1ZYM/q4jYAbN44FE/TTn5gonHB7WGA5Iq+G3VCt7rzDo2zyc6e/Tc+e
+	 C3Iz735GsU8BhWtuJPJ7qXhZTKm+YSVAr11KOqpGets5M+lJHtQDfIYpeBLhi7FaCovuP
+	 JvEOVqFdjd16k9a6E1yVWahwxqdGtcLFJ47nTwVDIbVuvxLDdnPUx0kzIGMSVVes9cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893402;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:From:To:Cc:References:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1Ng1s4jKM/Zof9UOGl5MA3THQfjnq5zOL34IsvABRBw=;
-	b=LPDif3QuNCJZi4DMWkJ65Gr4zDyYQwGWGVthY7Ju39UX3hDn87qo75rl41eMyv0r2E3c
-	 TkjVbu5s0G4CyWQUhSKVEFRo31Ncw7eYzD3m/R6mKcQfD/3qUX3UmTdorAinNtAh86T1s
-	 Tj7Zrlj7blJWRL2alE2f+pFTPPVevgdZfw8+BMiDX0Zyh56Mexq1DohgpH2CNHLe5z6kX
-	 rCqxyWadiMOARH8GW20rPyysPWyM0DdfRgmULpmAxlH7yYHPQHmRgFg4z2usJ57n6dodg
-	 A4WR58jTws0IWRSOA1x6R/ALL8fUVoT86h//x4X7Ddtvb/cdtveMeXERmG1iAi2z+rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895053;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=uMj0iCQxcAX6k+ieWllmKV3sWpeW/enuOTwcIzZ4aMM=;
+	b=Q7nTyP3kqdeEH1MbrytiXCrUL2On6LUTXOKZ7GjgbxkR7GFgCmcyHBJ2Oa3u6RDUaA03
+	 nIlpl7SL1Zw21SmjR0ADASWByUCTx7hVxl+ptYDGmJWGk5bs0wKYfLRtGU5oYVnMOaEo7
+	 NLNE8l811UXN/UQ2YET2GMtEHARwqWb/heazGYM7vNQ6DQAmjWhivEPjmMhgd+i8/SPvZ
+	 4hHFz9VPUuF7zPq7jIBSkTdvIYgAAh5KLWHLegP3y6fGB7G+W1ez11Fga7pnclNGx5pBf
+	 0xCbzy7gn9J5kA0NmRvvqPc+mFfpGSRUH9WjTm2uOCdhAFO/+PBnCnxi+5DXcfCbV4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X8uq5nY+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UG7v4xlu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC00D606A682;
-	Thu, 10 Dec 2026 09:03:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CCA9606A68A;
+	Thu, 10 Dec 2026 09:30:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X8uq5nY+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE23D1F00A12;
-	Thu, 10 Dec 2026 09:03:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UG7v4xlu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 430691F00936;
+	Thu, 10 Dec 2026 09:30:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796893401;
-	bh=1Ng1s4jKM/Zof9UOGl5MA3THQfjnq5zOL34IsvABRBw=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=X8uq5nY+UmT7oAwNwEYfI7Oty1t5xtJz96a7fs5ZgSJUm3F4MPDVkbyZohme//peM
-	 zxerolzOoLCE1S2hNOe+irN3twHyZD59wuKWVaIygPB1xPNYjq9I/iHsVQPu1DOw1F
-	 cQdDUAZLrXdTq9nlbDrcUbL86OCImn8Zob0x2WdId9gNhPdulxZgEUl/UB/Ib6KPUt
-	 AX9rFSCWhVv696seb9QR8eupt+GfnN17d7AWafvS8yDQK88qLa1rbP9n3TVNOqBL2K
-	 rozy5nfTeQ9uLOWQwPnpMKW1OZ078CpDhP6jIFOo/kZfbzcg3GF/XueJcqXe50QAJf
-	 3eJc5vFwOlRjg==
-Message-ID: <86427485-3b36-4a81-9e37-eac2253455e2@kernel.org>
-Date: Thu, 10 Dec 2026 10:03:10 +0100
+	s=k20260515; t=1796895053;
+	bh=uMj0iCQxcAX6k+ieWllmKV3sWpeW/enuOTwcIzZ4aMM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=UG7v4xlujFylbnyRFDKIuHCMAVqNjfz6jykikLE86S3o65ECbb7X8MDl71BHlW3Jp
+	 7StcHZcOcH7I0Qi/vo5QmzYJVWrOQVHHANtMbe/0l2zdEKOi/ytJmPCQubEYn1U65T
+	 9luC6HhjOWPgleuKeFbAkqqTQGm3B57gzHnIbcerhMe4foSISMM14qTTE+upWOtmv0
+	 3PKrNuneYIzfZ7nUHjqleHfYPjNADCcqk2I86sCexAWKuFEnPfb2U+CQYZJFPauy5i
+	 1MdgWq+0mjKqmWPEghox3KWN3HZ7QSSXZPTyCLtmSJkJZ2s36V59WhpRC4hcnKpB+M
+	 4Xk8HMn3STH7Q==
+Subject: Re: [PATCH net v3] tls: charge decrypted records held on rx_list to
+ the socket
+From: netdev-bot+sashiko@kernel.org
+To: dickson.wu@certik.com
+Cc: netdev@vger.kernel.org, john.fastabend@gmail.com, kuba@kernel.org,
+ sd@queasysnail.net, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, ncardwell@google.com,
+ kuniyu@google.com, vakul.garg@nxp.com, shuah@kernel.org,
+ linux-kselftest@vger.kernel.org, security@kernel.org
+Date: Thu, 10 Dec 2026 09:30:51 +0000
+Message-ID: <179689505182.3148.9257328936324322672@kernel.org>
+In-Reply-To: <20261207-ktls-peek-v3b-v3-1-f66fecf64a8d@certik.com>
+References: <20261207-ktls-peek-v3b-v3-1-f66fecf64a8d@certik.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,140 +65,340 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v4 0/6] tc flower: tunnel key partitioning for RX
- queue steering
-Content-Language: fr
-From: Matthieu Baerts <matttbe@kernel.org>
-To: Alexandre Cassen <acassen@corp.free.fr>
-Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
- Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Jianbo Liu <jianbol@nvidia.com>, Donald Hunter <donald.hunter@gmail.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>
-References: <20261209160921.274900-1-acassen@corp.free.fr>
- <615eb1aa-5ee9-4c80-b4d1-0ce5a2b1c856@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <615eb1aa-5ee9-4c80-b4d1-0ce5a2b1c856@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-Hi Alex,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-On 09/12/2026 20:57, Matthieu Baerts wrote:
-> Hi Alex,
-> 
-> On 09/12/2026 17:09, Alexandre Cassen wrote:
->> RSS cant spread GTP-U traffic between a few endpoints. The outer headers
->> barely vary and mlx5 does not hash the TEID. One flower rule per TEID does
->> not scale.
->>
->> Add a flower key for the GTP-U TEID with a mask and offload it on mlx5e
->> NIC flows with skbedit queue_mapping. One rule then steers a block of
->> TEIDs to an RX queue. This "TEID partitioning" supports fine-grained
->> session placement. In a 5G mobile network, the UPF can place a session on
->> a CPU by allocating its TEID from the right block [1]. Any scheduling
->> algorithm can then pick that block.
->>
->>   tc filter add dev eth0 ingress protocol ip flower skip_sw \
->>       ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
->>       action skbedit queue_mapping 1 skip_sw
->>
->> The TEID key reads the packet as received, and software matches it
->> too. enc_key_id keeps its meaning, the key of a decapsulated tunnel. A
->> later series will add the same kind of key for the VXLAN and GENEVE VNI
->> and for the GRE key. This series builds on an earlier GTP-U work [2].
->>
->> Patch 1 adds queue mapping to mlx5e NIC flows. Patches 2 to 4 add the
->> TEID key to the flow dissector and flower, with its test. Patch 5 offloads
->> it on mlx5e NIC flows. Patch 6 documents the result.
->>
->> Tested on ConnectX-7 with firmware 28.48.1000 in NIC mode. GTP-U needs
->> flex parser profile 3. The selftest passes under QEMU and skips on a
->> kernel or a tc without the TEID key.
->>
->> Multiple AI tools were used to test this feature.
->>
->> The iproute2 support is posted separately as v2.
-> 
-> Just applied on the CI side. But in between, the CI validated this
-> series with a non-patched IPRoute2 version and drop it, so:
-> 
-> pw-bot: new
+Critical: 0 · High: 1 · Medium: 3 · Low: 0
 
-Despite the new IPRoute2 version, the selftest is still failing:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-============================== 8< ==============================
-+ tc filter add dev veth1 ingress protocol ip pref 1 handle 101 flower skip_hw ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 action drop
-+ tc filter show dev veth1 ingress pref 1
-filter protocol ip flower chain 0
-filter protocol ip flower chain 0 handle 0x65
-  eth_type ipv4
-  ip_proto udp
-  dst_port 2152
-  skip_hw
-  not_in_hw
-        action order 1: gact action drop
-         random type none pass val 0
-         index 1 ref 1 bind 1
-============================== 8< ==============================
+- [High] tls: tls_rx_list_charge() omits sk_rcvbuf bound during MSG_PEEK
+- [Medium] In tls_sw_recvmsg() (net/tls/tls_sw.c), one failed receive
+  reservation now stops MSG_PEEK progress for as long as rx_list holds…
+- [Medium] In tls_sw_recvmsg() (net/tls/tls_sw.c), async non-peek, non-
+  zero-copy records are now charged to sk_rmem_alloc via…
+- [Medium] tls: async_retry in tls_sw_recvmsg() loses copied bytes on
+  later async error
 
-=> So the "tc filter show dev $h2 ingress pref 1" doesn't show anything
-matching "gtpu_teid 256/0xf00"
+--
 
-pw-bot: cr
+tls: charge decrypted records held on rx_list to the socket
 
-Cheers,
-Matt
+This patch charges decrypted cleartext skbs held on rx_list to the
+socket. If the normal receive reservation fails, it forces one
+reservation and stops further MSG_PEEK decryption until rx_list drains.
+It also charges records requeued by splice and read_sock, and sends a TCP
+window update when charged rx_list memory is freed.
+
+> diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+> index efff7a02aef2f..8730bca9c11c6 100644
+> --- a/net/tls/tls_sw.c
+> +++ b/net/tls/tls_sw.c
+
+[ ... ]
+
+> @@ -1873,14 +1932,18 @@ int tls_sw_recvmsg(struct sock *sk,
+>  		goto end;
+>  
+>  	/* Process pending decrypted records. It must be non-zero-copy */
+> -	err = process_rx_list(ctx, msg, &control, 0, len, is_peek, &rx_more);
+> +	err = process_rx_list(sk, ctx, msg, &control, 0, len, is_peek,
+> +			      &rx_more);
+>  	if (err < 0)
+>  		goto end;
+>  
+>  	/* process_rx_list() will set @control if it processed any records */
+>  	copied = err;
+> +	if (skb_queue_empty(&ctx->rx_list))
+> +		ctx->rx_list_forced = 0;
+>  	if (len <= copied || rx_more ||
+> -	    (control && control != TLS_RECORD_TYPE_DATA))
+> +	    (control && control != TLS_RECORD_TYPE_DATA) ||
+> +	    (is_peek && ctx->rx_list_forced))
+>  		goto end;
+>  
+>  	target = sock_rcvlowat(sk, flags & MSG_WAITALL, len);
+
+[Severity: Medium]
+Can a single failed reservation stall MSG_PEEK for as long as rx_list
+holds data?
+
+tls_rx_list_charge() sets ctx->rx_list_forced whenever
+sk_rmem_schedule() fails with retain set. That covers the peek path,
+non-async partial reads, and the splice and read_sock requeues. The flag
+is cleared only once rx_list becomes empty, and a peek never empties
+rx_list.
+
+While the flag is set, every MSG_PEEK takes this early exit. The exit
+runs before target is computed from sock_rcvlowat() and before the
+decrypt loop. Records that are ready in the strparser are never
+decrypted, even after the memcg or tcp_mem pressure behind the failure
+has gone. Nothing retries the reservation either.
+
+Wouldn't a blocking MSG_PEEK | MSG_WAITALL, or a peek with SO_RCVLOWAT
+set, now return short at once and keep doing so? Plain TCP, and TLS
+before this patch, would block or keep decrypting until the target was
+met.
+
+Take an application that peeks until a whole frame is available. It would
+never see more data than rx_list held when the reservation failed. With
+level-triggered epoll it would also spin, because poll still reports
+EPOLLIN whenever rx_list is non-empty:
+
+net/tls/tls_main.c:tls_sk_poll() {
+    ...
+	if (skb_queue_empty_lockless(&ctx->rx_list) &&
+	    (!tls_strp_msg_ready(ctx) ||
+	     READ_ONCE(ctx->key_update_pending)))
+		mask &= ~(EPOLLIN | EPOLLRDNORM);
+    ...
+}
+
+tls_sw_sock_is_readable() behaves the same way.
+
+The commit message describes the mechanism ("Keep that stop in effect
+across repeated peeks until rx_list drains") but not this change in
+MSG_PEEK / MSG_WAITALL behavior. The patch carries a Fixes: tag, so it
+may be picked up for stable. Is this behavior change intended?
+
+[ ... ]
+
+> @@ -1964,7 +2028,11 @@ int tls_sw_recvmsg(struct sock *sk,
+>  put_on_rx_list:
+>  				decrypted += chunk;
+>  				len -= chunk;
+> -				__skb_queue_tail(&ctx->rx_list, skb);
+> +				if (tls_rx_list_add(sk, ctx, skb, false,
+> +						    !async || is_peek)) {
+> +					async_retry = async && !is_peek;
+> +					goto recv_end;
+> +				}
+>  				if (unlikely(control != TLS_RECORD_TYPE_DATA))
+>  					break;
+>  				continue;
+
+[Severity: Medium]
+Could charging async non-peek records here leave a blocking reader stuck
+forever?
+
+With async set and is_peek clear, retain is false. When
+sk_rmem_schedule() succeeds, skb_set_owner_r() charges the skb,
+tls_rx_list_add() returns false, and the loop continues while
+decrypted + copied < target. These records are drained only by
+process_rx_list() at recv_end, after the loop exits.
+
+sk_rmem_schedule() checks only protocol and memcg limits, never
+sk_rcvbuf. The queued cleartext can therefore push sk_rmem_alloc past
+sk_rcvbuf. TCP then advertises a zero window, and tcp_data_queue() drops
+in-sequence data:
+
+net/ipv4/tcp_input.c:tcp_data_queue() {
+    ...
+			reason = SKB_DROP_REASON_TCP_ZEROWINDOW;
+			NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPZEROWINDOWDROP);
+			goto out_of_window;
+    ...
+}
+
+tcp_can_ingest() also refuses new data once rmem exceeds sk_rcvbuf.
+
+The reader then sleeps in tls_rx_rec_wait() until tls_strp_msg_ready()
+is true. That can't happen until rx_list drains, and rx_list drains only
+after the wait returns.
+
+The new async_retry drain-and-resume path doesn't seem to cover this.
+async_retry is set only when tls_rx_list_add() returns true, which means
+sk_rmem_schedule() failed. Exhausting the receive buffer never causes
+that failure.
+
+The preconditions are narrow:
+
+- TLS 1.2 with an async AEAD
+- an ITER_KVEC msg_iter, so zc_capable is false
+- a blocking socket
+- a target larger than the room left in the buffer (MSG_WAITALL or a
+  large SO_RCVLOWAT), with sk_rcvbuf locked or at tcp_rmem[2]
+
+No in-tree caller was found that clearly hits this.
+nvme_tcp_recv_icresp() reads only a 128-byte PDU, and sunrpc and nvmet
+use MSG_DONTWAIT.
+
+Before this patch the rx_list skbs had no owner. TCP memory was released
+as the strparser consumed records, so the read could finish. The patch
+notes say the async non-peek path was "reviewed from code but not
+exercised".
+
+Should the loop also stop and drain rx_list once the charged memory
+reaches sk_rcvbuf?
+
+> @@ -2018,19 +2086,31 @@ int tls_sw_recvmsg(struct sock *sk,
+>  
+>  		/* Drain records from the rx_list & copy if required */
+>  		if (is_peek)
+> -			err = process_rx_list(ctx, msg, &control, copied + peeked,
+> +			err = process_rx_list(sk, ctx, msg, &control,
+> +					      copied + peeked,
+>  					      decrypted - peeked, is_peek, NULL);
+>  		else
+> -			err = process_rx_list(ctx, msg, &control, 0,
+> +			err = process_rx_list(sk, ctx, msg, &control, 0,
+>  					      async_copy_bytes, is_peek, NULL);
+>  
+>  		/* we could have copied less than we wanted, and possibly nothing */
+>  		decrypted += max(err, 0) - async_copy_bytes;
+> +		if (async_retry && err >= 0 && len &&
+> +		    decrypted + copied < target &&
+> +		    skb_queue_empty(&ctx->rx_list)) {
+> +			async_retry = false;
+> +			async = false;
+> +			async_copy_bytes = 0;
+> +			goto recv_again;
+> +		}
+>  	}
+
+[Severity: Medium]
+Can the new async_retry path report fewer bytes than it actually
+copied to the user?
+
+On the first pass, process_rx_list() at recv_end copies
+async_copy_bytes into msg->msg_iter and frees those skbs from rx_list.
+That count is kept in decrypted, which is only folded into copied
+after the if (async) block. The retry then jumps back to recv_again
+with the count still sitting in decrypted.
+
+Now suppose the second pass submits more async records and
+tls_decrypt_async_wait() returns an error such as -EBADMSG. The code
+sets err and jumps straight to end, skipping copied += decrypted.
+return copied ? : err then drops every byte delivered by the first
+pass. If rx_list was empty on entry, the caller sees only the error.
+
+That plaintext has already been written to the user buffer and
+consumed from rx_list. The application loses it from the stream
+without being told. Before this patch, the bytes drained by
+process_rx_list() at recv_end were always counted, because nothing
+could fail after that point.
+
+A remote peer can cause the second failure with a corrupted record.
+The other preconditions keep this narrow:
+
+- TLS 1.2 with an async AEAD
+- a non-peek target larger than one record
+- a failed sk_rmem_schedule() to set async_retry in the first place
+
+Would it work to do copied += decrypted and decrypted = 0 before the
+goto recv_again? is_peek is always false here, so peeked is not
+involved. The decrypted + copied sums used by the loop condition,
+tls_rx_rec_wait() and tls_read_flush_backlog() would not change. The
+error would still be latched in ctx->async_wait.err for the next
+recvmsg().
+
+[ ... ]
+
+> @@ -1837,6 +1841,60 @@ static void tls_rx_reader_unlock(struct sock *sk, struct tls_sw_context_rx *ctx)
+>  	release_sock(sk);
+>  }
+>  
+> +static bool tls_rx_list_charge(struct sock *sk, struct tls_sw_context_rx *ctx,
+> +			       struct sk_buff *skb, bool retain)
+> +{
+> +	bool failed;
+> +
+> +	if (skb->sk)
+> +		return false;
+> +
+> +	failed = !sk_rmem_schedule(sk, skb, skb->truesize);
+> +	if (failed) {
+> +		if (retain) {
+> +			sk_forced_mem_schedule(sk, skb->truesize);
+> +			ctx->rx_list_forced = 1;
+> +		} else {
+> +			return true;
+> +		}
+> +	}
+> +	skb_set_owner_r(skb, sk);
+> +	return failed;
+> +}
+> +
+> +static bool tls_rx_list_add(struct sock *sk, struct tls_sw_context_rx *ctx,
+> +			    struct sk_buff *skb, bool head, bool retain)
+> +{
+> +	bool failed = tls_rx_list_charge(sk, ctx, skb, retain);
+> +
+> +	if (head)
+> +		__skb_queue_head(&ctx->rx_list, skb);
+> +	else
+> +		__skb_queue_tail(&ctx->rx_list, skb);
+> +
+> +	return failed;
+> +}
+> +
+> +static void tls_rx_list_charge_tail(struct sock *sk, struct tls_sw_context_rx *ctx)
+> +{
+> +	struct sk_buff *skb = skb_peek_tail(&ctx->rx_list);
+> +
+> +	if (skb && !skb->sk)
+> +		tls_rx_list_charge(sk, ctx, skb, true);
+> +}
+> +
+> +static void tls_rx_list_free(struct sock *sk, struct tls_sw_context_rx *ctx,
+> +			     struct sk_buff *skb)
+> +{
+> +	bool charged = !!skb->sk;
+> +
+> +	consume_skb(skb);
+> +	if (charged)
+> +		__tcp_cleanup_rbuf(sk, 1);
+> +	if (skb_queue_empty(&ctx->rx_list))
+> +		ctx->rx_list_forced = 0;
+> +}
+> +
+>  int tls_sw_recvmsg(struct sock *sk,
+>  		   struct msghdr *msg,
+>  		   size_t len,
+
+[Severity: High]
+Does this still let a single MSG_PEEK pin far more cleartext than
+sk_rcvbuf allows?
+
+tls_rx_list_charge() only asks sk_rmem_schedule() for the memory.
+__sk_mem_raise_allocated() checks the memcg and tcp_mem limits, but it
+never compares sk_rmem_alloc with sk_rcvbuf. The other receive paths
+that charge through sk_rmem_schedule() do that check themselves, for
+example tcp_can_ingest() before tcp_try_rmem_schedule(), and
+__sock_queue_rcv_skb().
+
+Charging rx_list does close the TCP window, but it doesn't stop the
+decrypt loop in tls_sw_recvmsg(). For a peek, target is usually 1, so
+the loop keeps going on tls_strp_msg_ready(ctx) alone.
+
+Suppose the peer sends many small records that TCP has coalesced into
+skbs already sitting on sk_receive_queue. tls_rx_rec_done() leaves the
+encrypted skb queued, because tcp_read_done() only unlinks it once it
+is fully consumed. tls_strp_check_rcv() then marks the next record
+ready straight away.
+
+Each of those records gets its own cleartext skb from
+tls_alloc_clrtxt_skb(). That uses alloc_skb_with_frags(), so it costs
+about a page of truesize, even for a 1-byte TLS 1.3 record that is 23
+bytes on the wire. That is roughly 200x more memory than sk_rcvbuf
+admitted for the encrypted data. With a 256 KiB receive buffer this
+comes to something like 27 MiB of charged cleartext from one peek, and
+much more with an autotuned buffer.
+
+Outside a tight memcg, the only remaining limit is tcp_mem, which every
+TCP socket on the host shares. One unprivileged reader could push the
+whole host into TCP memory pressure. That is close to the problem the
+commit message says this patch fixes.
+
+Should tls_rx_list_charge() also treat sk_rmem_alloc above sk_rcvbuf
+as a failed reservation? The peek path would then stop through the
+existing rx_list_forced logic. Or is there another bound on this loop
+that I'm missing?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-ktls-peek-v3b-v3-1-f66fecf64a8d%40certik.com
