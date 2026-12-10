@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861463;
-	b=LcbonVpqguj8v9zZnRicpkhH0FAV8n5RfVvPucll0CGrbypFRfAVk5Dvt9kHv3v3Jwts
-	 ta9vLNOMz463AjfXNyKegQ1wdzDeqgv/FaHk4+//fb6VWfDZoy45xYzobH2Wn8iTWKvbb
-	 QuH/FNYpqANoGvIMHLIlXUkacwBK0Yrh71c+t+IK8TjCCJKZX31w+gLRgvCk7Q0AyuJ8W
-	 4iItagXbEzR+OdYYqVhxrtefj8JIwxc+6/76g35TD49yFiv+SHesOuFOq+rIsWpzoZxPU
-	 Yire9TCIw0N7GS0RabEPHXC+41v2Wqo6FwzDmrhyWB2arZeWaRG9BnWVqBa4CbakFhQ==
+	t=1796861460;
+	b=S9irk3zrSRsBCpQDAWzqXBrxt9iGc/08H8ZzileqBI+txCerYdD51WwPWQN/G7OtcPnL
+	 qJ3zausxx7be5VjwKstMBXEF6jTS6LZdQecASXuYXDnLrdU8vCLRkRkYv8raPPxUZ9Ii/
+	 Si0XPP6/vCtUWOezYBCm5g07xPGH6Stl1t5lgnXtYYBe4Gc7JogNQFamBpenZ1TqQeiuW
+	 PAqfl4wK9dZs+RrIGDMX0+U1yu1QVKBeSqxxSkUYKnKXowQpK9NcOr6ZwxYCr+UFBwJxY
+	 qev7w0ipoZG+EzLVVNDgBiGqT/32jUeDtjCpocNBnuuM97VnZv0RzcIPCUKYp4ZM/xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861460;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=G4O7n5MS3VyIXAFPmbHC3E7EcuGcnP5GoiDq4tQoTd8=;
-	b=4FPIFCtP1C7Jfsn/HdPSTIFU4Qbrf9VplsL9fnkGUiJrYj0so38pdDP33PBkRX318Qm2
-	 pfpZY4LnQ/umaeOAulHhk8FWzQ8xvO0xApnk9D4tFBM+1je1lHBzlqnWWu9irtKKfWKfT
-	 EWqYOdFmkBV7Gy/wWLLdCHCS3K8q3zOzFUQ0BnckoiDSWzzc9BW/qxCd3SXgLVbCJkhlL
-	 0am5wHUERIHTa7VtefVFCBTgv8yXeU9ly8V/IsCTOfofNjO2vOIE6N0bmAjcBEWktVZVT
-	 SJh603JjHjdB09satL7XMZTdvCj8ljN+qlMjk7UZx/RFqSHnKyXuThQsdIr0hjrYmTg==
+	bh=4dk4Atw6keA0yDBK+W3+pUljhlriegFJqAINST5cBVc=;
+	b=SGUSxBNS+N72Tjpo5aTQ8+HJxAOVZkQAGFwv7MuU+yedL6f7LOt/8a9zs7DMAMd2mEuE
+	 5SkYKgm468TcBMfqmndo6bSNvanUq5N+NZqOM+/U02V4ZDlO+p0q4Mo/RzEZcD5GYbtci
+	 HGaAHQVnxv5tujrIqRcUKO9rVpR63nq8wg74G1X4Sfl40oN+N5f0gC3WAmh2MByHW0fAZ
+	 3dgOiZvfgo2Qd7OzvIQiknrxbZj5PwCXUUVfKwYJT8jtZql/Q+aEaZqj91QNUU1tS00L7
+	 D7pRByY+2EgNXVK/HQf4QiwUGHcjkGhfBiViC6Mdh788C00tDObJlOgKYY9nII8SV/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5aZ2UVk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcSF+K1L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF532606A334;
-	Thu, 10 Dec 2026 00:11:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2AC606A323;
+	Thu, 10 Dec 2026 00:11:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5aZ2UVk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 900401F00936;
-	Thu, 10 Dec 2026 00:11:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcSF+K1L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E1141F00936;
+	Thu, 10 Dec 2026 00:10:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796861463;
-	bh=G4O7n5MS3VyIXAFPmbHC3E7EcuGcnP5GoiDq4tQoTd8=;
+	s=k20260515; t=1796861460;
+	bh=4dk4Atw6keA0yDBK+W3+pUljhlriegFJqAINST5cBVc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Z5aZ2UVkdK6sTHTrVA/C+5btIWFUo4p2ggYnSJwtF8DLc4g321YxVp0VmkJtZ+Upf
-	 N6ZUgi8d7j+i8U/gWjRjGM72WaK7jexX3pYFIFw7AiFavdl9IfMI0ETEDAeg9Bmg0E
-	 qbhG9ZtS+4RcTjiemiZU5L28GUfhKhGgPMSgv5o9awGJ2+G88CiYrLrxvr4fAyWyb6
-	 fN6G+nEkrvcSIYbm6a+9C7XE6q4e/C5F1MwniKeRhndKFAql4IEgXLTco7B8zbbXTR
-	 s0ioZ3vac2L9Re3ytUoh5CQkpIm+YHd7Oh9LGyGUkqGBsRPMNFlrU5u/+kKeU9rEER
-	 ZUnVrenmAmPsg==
-Subject: Re: [PATCH net-next v7 10/14] selftests: dpll: add pin frequency test
+	b=EcSF+K1LjN3/VvQ4zZCewoSWs/EU7yNOPHATKxDeUxoMKnQLmzSw7DdmKr5V3y1DN
+	 8WxdPB2q1ZxYJrZ1R0LWDR0+FspibQt7tRhJJDFOPljTKKZArJI9lPAaV0FM7aP+s+
+	 BeZoeYWTlXhBoCcII+GUE0hFTxSZ6ubuVBph/tznK68dBu/rIaSOl1QRZYT57oao1W
+	 oftxViijjdNMcBbuXm5ifeiBig00Yb16VjHGnsq5+ZwKEB5MyWpg0a36FpwNxG1erf
+	 ZBpZNN6N23bZWpCWUj5xNAelu4fa8ovtv9qgAgr1j3qEBq58Vch6Rz7tOlCG1TbK42
+	 21yOxVsDrqS8w==
+Subject: Re: [PATCH net-next v7 06/14] selftests: dpll: add pin state tests
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
@@ -49,10 +49,10 @@ Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
  ivecera@redhat.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 10 Dec 2026 00:11:02 +0000
-Message-ID: <179686146207.3148.7786584475096319274@kernel.org>
-In-Reply-To: <20261207120849.1074905-11-poros@redhat.com>
-References: <20261207120849.1074905-11-poros@redhat.com>
+Date: Thu, 10 Dec 2026 00:10:58 +0000
+Message-ID: <179686145873.3148.6023661554619537306@kernel.org>
+In-Reply-To: <20261207120849.1074905-7-poros@redhat.com>
+References: <20261207120849.1074905-7-poros@redhat.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -72,149 +72,148 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] test_pin_frequency_set_get (dpll_features.sh:597-603) implements
-  the commit message's claim that 'the pins of zl3073x are left alone…
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but the zl3073x
-  driver reports a frequency set as successful when it programmed…
+- [Low] In tools/testing/selftests/drivers/dpll/dpll_lib.sh, the comment
+  above dpll_restore() says "The status of the setter is returned as…
+- [Low] pin_is_spare() and pin_ranks_below_refs() in dpll_features.sh end
+  their jq calls with `jq -e ... &> /dev/null || return 1`.
 
 --
 
-selftests: dpll: add pin frequency test
+selftests: dpll: add pin state tests
 
-This adds test_pin_frequency_set_get() to dpll_features.sh. The test picks
-a supported frequency other than the current one for a spare input pin,
-sets it, reads it back and restores the original value. It skips pins of
-zl3073x and of built-in drivers, and it adds a dpll_pin_set_frequency()
-helper to dpll_lib.sh.
+This adds dpll_features.sh. It picks a spare input pin, moves it between
+disconnected and selectable over netlink, checks the readback and then
+restores the original state. The stress script gains a pin state flooding
+test, and dpll_lib.sh gains a state setter, mode and operstate getters, a
+capability check and a helper for deferred restores.
 
 > diff --git a/tools/testing/selftests/drivers/dpll/dpll_features.sh b/tools/testing/selftests/drivers/dpll/dpll_features.sh
-> index bbfbd6305fdb9..c2d6b5e9428d7 100755
-> --- a/tools/testing/selftests/drivers/dpll/dpll_features.sh
+> new file mode 100755
+> index 0000000000000..29d520ad41225
+> --- /dev/null
 > +++ b/tools/testing/selftests/drivers/dpll/dpll_features.sh
 
 [ ... ]
 
-> @@ -570,6 +571,177 @@ test_pin_state_transitions()
->  	log_test "DPLL pin state transitions"
->  }
->  
-> +test_pin_frequency_set_get()
+> +# Return 0 when the pin ranks below the reference on every device it is
+> +# registered on, a lower value ranks higher, so that offering it to the
+> +# automatic selection cannot make any of them switch to it. A device
+> +# that shows no reference counts against the pin, an unlocked one would
+> +# lock to it. Return 1 otherwise and 2 when the pins could not be dumped.
+> +# $1: pin id
+> +pin_ranks_below_refs()
 > +{
+> +	local out
+> +
+> +	out=$(dpll pin show -j 2>/dev/null) || return 2
+> +	jq -e --argjson id "$1" '
 
 [ ... ]
 
-> +	# zl3073x lists the current frequency of a reference whether or not
-> +	# it can program it back, and reports the restore of one it cannot
-> +	# as done, the pin would be left at the target with no way back.
-> +	# Nothing in the dump tells such a pin beforehand, so the pins of
-> +	# that driver are left alone, and those of a driver that is built
-> +	# in, which reports the module name kernel and cannot be told from
-> +	# it.
-> +	case "$DPLL_MODULE_NAME" in
-> +	zl3073x|kernel)
-> +		log_test_skip "DPLL pin frequency set/get" \
-> +		    "the driver may not restore the frequency"
-> +		return
-> +		;;
-> +	esac
+> +			all($refs[]; type == "number" and . < $mine.prio))' \
+> +		<<< "$out" &> /dev/null || return 1
+> +}
 
 [Severity: Low]
-Does this check look at the right module? DPLL_MODULE_NAME holds the
-module of the DPLL device under test, which comes from
-dpll_device_get_module "$DPLL_DEV_ID". The frequency set is not sent to
-that device's driver, though. It goes to the ops of the pin's owner:
+Should this tell a jq error apart from a false result?
 
-dpll_pin_freq_set()
-    ref = dpll_pin_own_dpll_ref_first(pin);
+With jq -e, status 1 means the expression evaluated to false or null. jq
+also exits 2 when it cannot parse its input and 5 on a runtime error. The
+"|| return 1" turns all of these into "does not rank below the
+reference". pin_is_spare() further down ends its jq call the same way.
 
-drivers/dpll/dpll_core.c:dpll_pin_own_dpll_ref_first() {
-	xa_for_each(&pin->dpll_refs, i, ref) {
-		if (ref->dpll->module == pin->module &&
-		    ref->dpll->clock_id == pin->clock_id)
-			return ref;
-	}
-}
+If the dpll tool exits 0 but prints output that jq rejects, the callers
+read the result as a property of the hardware, not as a failed query:
 
-PIN_TUNE_ID can be any spare input listed under the tested device, and
-that includes pins owned by another driver. ice already does this. It gets
-the external DPLL's fwnode pins (zl3073x on E825) with
-fwnode_dpll_pin_find() and registers them on its TSPLL and TXC DPLLs.
+test_pin_state_transitions():
+		pin_ranks_below_refs "$PIN_TUNE_ID"
+		case $? in
+		...
+		1)
+			log_test_skip "DPLL pin state transitions" \
+			    "the spare input pin could be selected"
 
-With such an ice device under test, DPLL_MODULE_NAME is "ice" and the
-exclusion does not fire. The target and restore writes would then reach
-zl3073x_dpll_input_pin_frequency_set(). The "kernel" case has the same
-mismatch.
+pick_tune_pin():
+		pin_is_spare "$DPLL_DEV_ID" "$pin_id"
+		case $? in
+		...
+		1)
+			continue
 
-Right now an unrelated check hides this. ice_dpll_tspll_in_ops and
-ice_dpll_txclk_ops have no prio_get, so pin_ranks_below_refs() returns 1
-and the test skips before it writes anything. A cross-registered zl3073x
-or built-in pin that does report a prio on the foreign device would still
-be retuned.
+In that case pick_tune_pin() leaves PIN_TUNE_ID empty and the test logs
+"no spare input pin". pin_tune_spare() logs "the input pin is not spare
+any more". On a device given through DPLL_DEV_ID or DPLL_DRIVER, both of
+these are skips.
 
-The pin dump includes the pin's own module-name. Could the check use that
-value, so it matches the commit message's statement that "The pins of
-zl3073x are left alone altogether"?
+The commit message says "A pin that cannot be queried is a failure, not a
+pin that is in use or lacks a capability". dpll_pin_has_capability() in
+this same patch already maps any jq status other than 0 or 1 to 2:
 
-> +	pin_tune_spare "DPLL pin frequency set/get" || return
+	case $? in
+	0)
+		return 0
+		;;
+	1)
+		return 1
+		;;
+	*)
+		return 2
+		;;
+	esac
+
+Could pin_is_spare() and pin_ranks_below_refs() handle the jq status the
+same way?
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/drivers/dpll/dpll_lib.sh b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
+> index b6633e3a4af1c..8473499281baf 100644
+> --- a/tools/testing/selftests/drivers/dpll/dpll_lib.sh
+> +++ b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
 
 [ ... ]
 
-> +	# A refused restore is taken like in the state test, the deferred
-> +	# one tries again. A driver may also report a restore as done
-> +	# without doing it, as zl3073x does for a frequency it cannot
-> +	# factorize back into a base and a multiplier, see above. The pin
-> +	# is left at the target then, which the readback reports and the
-> +	# interface cannot undo.
+> +# Run a setter that puts a pin back and log when it fails. The scripts
+> +# defer their restores through this, defer reports nothing about what
+> +# it runs and a pin left changed would go unnoticed. A failed restore
+> +# fails the run, since the test that deferred it has logged its result
+> +# already and defer drops the status. The status of the setter is
+> +# returned as well, DEFER_PAUSE_ON_FAIL stops on a failed restore.
+> +# $1...: setter and its arguments
+> +dpll_restore()
+> +{
+> +	local reason
+> +
+> +	"$@" && return 0
+> +	reason=${DPLL_LAST_ERR%%$'\n'*}
+> +	log_info "restore failed: $*${reason:+, $reason}"
+> +	EXIT_STATUS=$(ksft_exit_status_merge "$EXIT_STATUS" "$ksft_fail")
+> +	return 1
+> +}
 
-[Severity: Medium]
-This isn't a bug introduced by this patch, but the zl3073x behaviour
-described here looks like a driver regression. Should it be fixed in the
-driver rather than worked around in the test?
-zl3073x_dpll_input_pin_frequency_set() in drivers/dpll/zl3073x/dpll.c
-drops the return value of zl3073x_ref_freq_set():
+[Severity: Low]
+This isn't a bug, but the comment says "The status of the setter is
+returned as well", and the commit message says dpll_restore "returns its
+status". On failure the function returns a fixed 1 instead.
 
-	/* Update frequency */
-	zl3073x_ref_freq_set(&ref, frequency);
+dpll_pin_set_state() returns the exit status of the dpll tool. If the
+tool exits with anything other than 1, __defer__run() in
+net/lib/sh/defer.sh prints the wrong value under DEFER_PAUSE_ON_FAIL=yes:
 
-	/* Commit reference state */
-	return zl3073x_ref_state_set(zldev, ref_id, &ref);
+	echo "... ended with an exit status of $ret"
 
-The kernel-doc of zl3073x_ref_freq_set() says "Return: 0 on success, <0
-when frequency cannot be factorized". On failure it returns before it
-touches freq_base and freq_mult. zl3073x_ref_state_set() then finds no
-change in the state and returns 0. As a result, dpll_pin_freq_set()
-reports success and sends a change notification for a frequency the
-hardware never got.
+The pause still happens, because __defer__run() only checks for a
+non-zero status.
 
-This path is reachable because zl3073x_pin_props_get() lists the
-probe-time current frequency without passing it through
-zl3073x_pin_check_freq():
+Would saving the status right after the setter fails match the comment?
+For example:
 
-	if (curr_freq) {
-		struct dpll_pin_frequency freq = DPLL_PIN_FREQUENCY(curr_freq);
+	"$@" && return 0
+	ret=$?
+	...
+	return $ret
 
-		ranges[j++] = freq;
-	}
-
-As a result, dpll_pin_is_freq_supported() accepts a current frequency X
-that cannot be factorized, for example one derived through an M/N ratio.
-If the pin is set to a fwnode frequency Y and then back to X, the call
-returns 0 but the pin stays at Y.
-
-Would propagating the rc from zl3073x_ref_freq_set() avoid the need for
-an unversioned skip that covers zl3073x and every built-in driver?
-
-Also, with the early module-name skip above, zl3073x can only reach this
-path through a pin cross-registered on another driver's device. Is the
-zl3073x example in this comment still accurate?
-
-> +	if ! dpll_pin_set_frequency "$PIN_TUNE_ID" "$before"; then
-> +		reason=${DPLL_LAST_ERR%%$'\n'*}
-> +		reason=${reason:+, $reason}
-
-[ ... ]
+Or the comment could be changed to say the function returns 1.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207120849.1074905-1-poros%40redhat.com
