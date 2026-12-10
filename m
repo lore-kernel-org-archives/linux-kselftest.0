@@ -1,67 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796867127;
-	b=H3JzVvkBxbZNsvAxhbjTKEgtmWqinuzgIDJ4uJ7E2NrlvMBWomV1yjFQKigebh5skuA9
-	 TN2pSN4QRDPVmhRLa3Yqv16nPPt7YiEnEETbsAMwMBNi1HbaSWjofYDzFbEiuuqt0+tvB
-	 zP/8z06olcCywHTVBVaRN52U10PGK3yGzMqsALigAMPe4bdevQhLPxir+FNrC/1BnDviE
-	 nIsYpobs8xIJ15XFUbivieDjcdTfVD09QWRwWRunQfmlPNbcqkB1mBhZEYT50mqUwrSh4
-	 9OY6bT0xDrHV7+sd7p/Ya5jX0lMrqzJB4MGopcrY3DAVME9Yz7UX1KhOgPnIhOFtcVA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867127;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DPJjx8Qrildz5yGICx8qN2lazc1a/xxiGJPMou3rexw=;
-	b=0Em8tFdMqO3gN7eK1bBOEdaLcsJuxCtXehLthsjzR4rSWBxzUcZoLlK4qPo+6MQgTIW9
-	 PXx03FZRrJueGkFb7KCe4ixsz8G94We+j7NnCrck9O4p3u6UDT8snAkI0C9ZU2jyDX0SL
-	 +yUm/fwttn/4WfE0YH0rO3PvR9pZQau+XpVQSjvZuzNKeDc2OSwcLbMdDjCYE2Fy1AIS0
-	 YPYvP9a/FBjKrt7SJ/yAWjSFGhAheFlYr8U4JTY8H/w3EzdJSOcoSJQp9ig60ofTROHfZ
-	 nF6wnexAMq8UslKyAYLmM8vF6a3fbzGdkdjkTd1aOz/RXCY4KbGLJyfkd5a3B08r4Rg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="QF7C/vFW";
-	arc=none smtp.remote-ip=91.218.175.4
-Received: from mta0.migadu.com (out-4.mta0.migadu.com [91.218.175.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796867222;
+	b=CjcQw6XuY4NUCOSRH6XUOoOfqVWJujj8l3AdGrMh4pIHZtzoAAuOM4T4PiGOyHwPH4ca
+	 cROGjlW3rO/KfN0QDrUQVLh9qfzAxCKbtmSlFUa2SYLwMoPwQP0iXii9Go32oR6uwdXAi
+	 MVeyflUn/sCpLHxjPnXDLNjNhFcyMU61HYa2zoDJK3GMtYG76Yss4kOkkKjnzftGyVQlA
+	 n0XkiLXtnAaBhhNnANFTt+tWecwPP3ZJVXc1cmP4FbUEkEfvCYckhdSgy2phRID3qVpwx
+	 VbC+RsTz206c99ow4WbtHjQwDHGLfTIwW/B/vyGiIRn6XgcIbzc5n0WrDySb8eiktlA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867222;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=l/75kLI1jHSMXZBbHp+Wb2+8MrD6Hu+hopj+n7dxBrI=;
+	b=aru+DvKO3j5AgADd4xn3t6KtY+QvZ17JoNpyDPc9EwioZK02nUTtC6s7Tf2glmOqRdtX
+	 E+UauxlabnyxA7IWzAPY3kSZlUpFTnm3+V726JPOy0tqK6vycJDGBHa4NanRkTTUqAmri
+	 rvehaco1QxCcinmT5Z2hKTzXRkB96VhWSo43f65fEicG+HIcYMorMITbrhL642XedBd8j
+	 3ReE4QS/6kt+4mxs6QPbAv02a1EZtVm1i3G4YjdNTmNN2lH3Ud9+eGFnLm1CRzkG0HSD3
+	 r4x2faJeSefkV0x3B3XEYi/t+b/lY4WUYUqj1AZRzJwbvSkbW/9Jj5vz35iiCSDKawQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b="Av9/q82K";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0369C606A31A
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 01:45:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0369C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4498B606A323
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 01:47:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4498B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QF7C/vFW
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=xmlnBL9Zwzu0VK2bsEJnOP5xxWGb0I0MYy0jCSoHOqE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796867124; v=1; x=1797471924;
- b=QF7C/vFWYL86d4M6zYF5NzmvnfhmU0LmH6HiL9EC2xj4YsSfV3BX0tNvBIqwZ1OO2PP8Lqn4
- sUxfocQuSg9rYwaViM5Jcm84S6dBVx1hqi1x3TPWLtst7eoY8LzEbVaILNcx2QOCvIq3QRC8ocl
- n7v7LkN7U/PhSzI9/PhZbF+U=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 6318354513ad4296;
-	Thu, 10 Dec 2026 01:45:22 +0000
-X-Mizu-Trace-ID: 6318354513ad4296
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 10 Dec 2026 09:45:09 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Yuyang Huang <yuyanghuang@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	David Ahern <dsahern@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Shuah Khan <shuah@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net-next 1/2] net: do not skip addresses when the dumped
- device is gone
-Message-ID: <axoEJdSqM3DQEAMe@fedora>
-References: <20261209072757.564319-1-yuyanghuang@google.com>
- <20261209072757.564319-2-yuyanghuang@google.com>
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=Av9/q82K
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce16b3e3f93so66183a12.2
+        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 17:47:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796867221; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TXcOwg1ONWbsvSbPDTWxeU6gv2tDKaTmDwpLtKk1/VejKcUUGF+ag1h2tH/iskNo70
+         mL3s3wIVJ3ZEgu4slNmO+7jD8ILYpIv5gvq2ZdZriyHJjNxj9CvF+SZLQFu+l9Vb9I6L
+         S6NxNzINa5sl+05db6xVp41+LeuOBjv+7WWlehZ2qfVZdmj3N1KmNzz7Zqvuh/mr53s0
+         MybrrzJ44RS/H70pS1pzN29mRXKSjWxGBIynewq6geh+FVVMNnRsIRHs2xJZaZkNUFgk
+         229nD8WlBPOo1iQssBO2ZMF4XCUKbyLjRTFbGD3y66LVFenNV7LTsAbjL2WKLzVsVgGz
+         p3Og==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=l/75kLI1jHSMXZBbHp+Wb2+8MrD6Hu+hopj+n7dxBrI=;
+        fh=n70wdB/x700dBeiBfEfmOKrUNQN8Pp+Xs6m7KVvVpUI=;
+        b=XTpMhOaLFv6buC44MKbedOAPOILynpXDpz/pweQw2C9j0ETRLgVvF10f9rObAO2+Jc
+         sjO1tD9La0pBZj7ThCo+nv9gqt8iQM7PISPVq34xfNPK2RBTKCWaqy6W1tMOSfoGDVEP
+         cEfbJrzngSunv+f9y3DTS2eJ5RZ11ah5/IKwY3EUQ/ncp0MzCpgHa7xUXMJg4K9GYvFi
+         IE3utoaeyFUE3HECDuma/vq+Rw1eAmMifat6B25pIrZfzDjhL1NOpHtcyzqhIqEQdM1s
+         CacoE5RdDfLmQFy0dQz0Rty0IBfgixG4thQttZw1VAAqk2YXEFyVjIKzISg0EADz5sSo
+         SveQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1796867221; x=1797472021; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=l/75kLI1jHSMXZBbHp+Wb2+8MrD6Hu+hopj+n7dxBrI=;
+        b=Av9/q82KaSpOiVMfR9CBKl9dWBSMyDxbco5irQ40VflrmAdsRI+CwWFe8pktp5vhoe
+         odVn3bLPde03RIzOgVNW5zmMMECAN7bZXM5XWH97lfaZ1exkKi0n6/gCNbfkAnWuvLMc
+         0+1sdntxPycBV5YW9T5iizV/0yNqBiJR1lN0guI8Q/Y7Muas2vUGQQBius7c2YUfhqoI
+         L6CVrq1AQu6dr7BFrEawK1uCHpm95KPKAu5Uf1dXkEOBjZwzbZLmQPyr41bM2PDx/2fM
+         JFTc+bQ6BYv4OwKIERdNrF2awhfC5Y/FjQsHp9if4tXxSxF4brPGhyfPzILVeLSWJ2XP
+         huoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796867221; x=1797472021;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=l/75kLI1jHSMXZBbHp+Wb2+8MrD6Hu+hopj+n7dxBrI=;
+        b=BVdaZPIWi7WqFf0Ezsh8SX/qD0PinXh3aGRodHDnqsqouE6CiRKtrkU/0va7zqQVcb
+         Z35LNBVjmh0XbIsJk581f+vgjx2Xd2VjV5k/h9so0+uahzZ3MHuv9SyGUKCpaYyy7A4x
+         WUbDMuXgWPjOT7bZC7Cb728NmQveD0adQSg/zQqftg1uGx972gz2enHrbVbGhDtjw01k
+         NMePK5dCbzGr/3lnVwwNQm1uHCjFjDmFrUno7ey7hSaLLnNAB9coqthhErfskVO7nwUi
+         DPTR8PFS68/WGrNXuq9USwRP6pX668wYnBp3ijlELyppMRtTXYWYAQpleYOpeAgIgUy7
+         iPzA==
+X-Forwarded-Encrypted: i=1; AL+hErEOq5f2Hbn4QB67oZLW7pSen4BVtEBfRDJv3rf8TwOKZBfb3e+vLfNjjG7V6rWPMkeKihRB8J+nzbtFxj73Ty0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9fcp3yIqzhMyaduFxyGBW1qLVMeZ5jaOgMsdu4sLlZDwoV/662
+	CVMBy+WvzB7IhQctlxkHTT0+cH4bvKlyQgNywhIk0PRQlq4I18tJ+R4O/yGgWviImzHZWJopkXb
+	Apo368cOUFWmeXgo/RvT6CE9RoexkJYwQ9wkFXETaXKuiCahCZWaiVw==
+X-Gm-Gg: AZFdTZcLvXq7C3fQ461fo/5hkbkAwYIyKR8WenRQfHvWe0CEC4Hzu+Drwxnl9ux4N1H
+	aB/hACRrAYCHqam/EbE9UZ6mpDuUUgPJx7hOrWEbH74a5lD5b4baFeh1uOy0PtfmYxwFre6fNhr
+	T1N34ArJy+m3bBb4W3mwaTveooiq/FPbwJvb7acs3inL7zworajm+/HqHQnDCkdBuGlhCNEmsXu
+	TA6cJdyVrDD75D4RfmG7NEUxGwJuOSEQaGCh6IMM4A2w6/vzwXEjHRsHCyxzeDbSqQof1MRsnZ4
+	gcxmGjBHLgiqEY09OR3rB8J0aIWS5iUhO8EfWTBzigfoz9dC1r4zFsBLdnBozOCb6ES+662uRnq
+	dI2LSZGAyrr9RyujMHVYdXM6YEpFZdr1XBzyWvd5u6MikrGmr9TCzI5WDmSzidhkKFSmD
+X-Received: by 2002:a05:6a21:468a:b0:3eb:3b69:77b1 with SMTP id
+ adf61e73a8af0-41c5bdd1f68mr4760777637.46.1796867221338; Wed, 09 Dec 2026
+ 17:47:01 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -71,95 +104,52 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209072757.564319-2-yuyanghuang@google.com>
+References: <20261207114433.2340643-1-caixinchen1@huawei.com>
+ <20261207114433.2340643-5-caixinchen1@huawei.com> <CAHC9VhQR3gkf5H7hc2uG+nGHCvJVoDg1vQyv6G2SDx1_usAVdg@mail.gmail.com>
+ <e00e996a-1372-44ec-849f-990f24a71727@huawei.com>
+In-Reply-To: <e00e996a-1372-44ec-849f-990f24a71727@huawei.com>
+From: Paul Moore <paul@paul-moore.com>
+Date: Wed, 9 Dec 2026 20:46:49 -0500
+X-Gm-Features: Aa3M54pimV-qnuzWW_jEPxJstX60aF5SK3PDvs2mpid57rKZCgYGvgicGfp1-BY
+Message-ID: <CAHC9VhSa+eK1GVRsm=AdJd_UbJyWgmakSo-wOONyGJJ8BEgHXQ@mail.gmail.com>
+Subject: Re: [PATCH v5 4/8] lsm: remove unused lockdown audit data
+To: Cai Xinchen <caixinchen1@huawei.com>
+Cc: nicolas.bouchinet@oss.cyber.gouv.fr, xiujianfeng@huawei.com, 
+	jmorris@namei.org, serge@hallyn.com, shuah@kernel.org, kalevi@kolttonen.fi, 
+	maguicai@kylinos.cn, linux-security-module@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	bpf@vger.kernel.org, lujialin4@huawei.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 04:27:56PM +0900, Yuyang Huang wrote:
-> inet_dump_addr() and inet6_dump_addr() resume multi-part dumps from
-> ctx->ifindex and ctx->ip_idx, the entry index on that device. If a
-> round ends mid-device and that device is unregistered before the next
-> recvmsg(), for_each_netdev_dump() moves to the next device. Because
-> ctx->ip_idx is kept, the dump skips the first ip_idx entries of that
-> unrelated device. If that device has ip_idx entries or fewer, the dump
-> skips all of them.
-> 
-> This affects RTM_GETADDR and RTM_GETMULTICAST for IPv4 and IPv6, and
-> IPv6 RTM_GETANYCAST. The dump is flagged with NLM_F_DUMP_INTR except
-> for IPv6 RTM_GETMULTICAST and RTM_GETANYCAST, where the loss is silent.
-> 
-> When the loop reaches a device other than the one the dump stopped at,
-> reset ctx->ip_idx. This mirrors dev_mc_dump() in commit ebff14be20c3
-> ("net: add AF_PACKET multicast dumps").
-> 
-> Sashiko AI review found this pattern in the AF_PACKET multicast dump.
-> Code inspection then found it here. Reproduced in virtme-ng: device A
-> had 2000 IPv4 addresses. Deleting A after the first round of an
-> RTM_GETADDR dump made the next device return 0 of 3 addresses. With
-> IPv6 RTM_GETMULTICAST, it returned 0 of 2 groups without
-> NLM_F_DUMP_INTR. With this patch, all entries are returned.
-> 
-> Link: https://lore.kernel.org/netdev/178901169340.219967.5720246601361596190@kernel.org/
-> Signed-off-by: Yuyang Huang <yuyanghuang@google.com>
-> ---
->  net/ipv4/devinet.c  | 7 +++++++
->  net/ipv6/addrconf.c | 7 +++++++
->  2 files changed, 14 insertions(+)
-> 
-> diff --git a/net/ipv4/devinet.c b/net/ipv4/devinet.c
-> index 1e9d988849c9..ab56ef5ee569 100644
-> --- a/net/ipv4/devinet.c
-> +++ b/net/ipv4/devinet.c
-> @@ -1933,6 +1933,7 @@ static int inet_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
->  		int ip_idx;
->  	} *ctx = (void *)cb->ctx;
->  	struct in_device *in_dev;
-> +	unsigned long s_ifindex;
->  	struct net_device *dev;
->  	int err = 0;
->  
-> @@ -1960,7 +1961,13 @@ static int inet_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
->  
->  	cb->seq = inet_base_seq(tgt_net);
->  
-> +	s_ifindex = ctx->ifindex;
->  	for_each_netdev_dump(tgt_net, dev, ctx->ifindex) {
-> +		/* The device the dump stopped at is gone, do not
-> +		 * skip entries of the next one.
-> +		 */
-> +		if (dev->ifindex != s_ifindex)
-> +			ctx->ip_idx = 0;
->  		in_dev = __in_dev_get_rcu(dev);
->  		if (!in_dev)
->  			continue;
-> diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
-> index 0c4f0a0ad451..28870650f928 100644
-> --- a/net/ipv6/addrconf.c
-> +++ b/net/ipv6/addrconf.c
-> @@ -5500,6 +5500,7 @@ static int inet6_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
->  		unsigned long ifindex;
->  		int ip_idx;
->  	} *ctx = (void *)cb->ctx;
-> +	unsigned long s_ifindex;
->  	struct net_device *dev;
->  	struct inet6_dev *idev;
->  	int err = 0;
-> @@ -5528,7 +5529,13 @@ static int inet6_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
->  	}
->  
->  	cb->seq = inet6_base_seq(tgt_net);
-> +	s_ifindex = ctx->ifindex;
->  	for_each_netdev_dump(tgt_net, dev, ctx->ifindex) {
-> +		/* The device the dump stopped at is gone, do not
-> +		 * skip entries of the next one.
-> +		 */
-> +		if (dev->ifindex != s_ifindex)
-> +			ctx->ip_idx = 0;
->  		idev = __in6_dev_get(dev);
->  		if (!idev)
->  			continue;
-> -- 
-> 2.56.1.987.g2ec0ab4260-goog
-> 
+On Wed, Dec 9, 2026 at 8:34=E2=80=AFPM Cai Xinchen <caixinchen1@huawei.com>=
+ wrote:
+>
+> Take this via the LSM tree, thanks you.
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Merged into lsm/dev, thanks!
+
+> On 12/10/2026 4:19 AM, Paul Moore wrote:
+> > On Mon, Dec 7, 2026 at 6:13=E2=80=AFAM Cai Xinchen <caixinchen1@huawei.=
+com> wrote:
+> >> Commit f5d0e5e9d72d ("selinux: remove the SELinux lockdown
+> >> implementation") removed the only producer of LSM_AUDIT_DATA_LOCKDOWN.
+> >> The type, the u.reason union member and the audit formatting case are =
+now
+> >> dead, so drop them.
+> >>
+> >> Reviewed-by: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
+> >> Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
+> >> ---
+> >>   include/linux/lsm_audit.h | 2 --
+> >>   security/lsm_audit.c      | 4 ----
+> >>   2 files changed, 6 deletions(-)
+> > This looks fine to me, and we can probably merge this regardless of
+> > the other patches in the patchset, would you like me to take this via
+> > the LSM tree now, or would you prefer to take it via the Lockdown
+> > tree?
+> >
+> > Acked-by: Paul Moore <paul@paul-moore.com>
+
+--=20
+paul-moore.com
