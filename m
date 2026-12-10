@@ -1,102 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796862952;
-	b=Us9CwTmF18G4drrX+yHGc4AxKwHXx02vujw3n2NpfyeleOGy9doM7c6xU8PKPS4oVfRv
-	 5FGd0NYmyP/ip/Sne0cZ5XkgUwFBvMibpf58uIZVZztKzIBdIxqmqzljmI/vGkVtwhQ2/
-	 pU6iKkf+i9yPCzf1MH/3f/ImTjpOTa/2kG55cyZc+L8w0FsXJ1jzU5YZT/7CUBOtChKfs
-	 +ZrAyiWs8j5ketM1KnOFKNdAnPhfaEWULF8tE6xDC2jQ3fv1TnJcFu8zVU45EAjtuJWSG
-	 FfOr/1v45N625ENkmwkiv9q03S7qNLuEQLkQcUEwyu7e3quTdxjlKA+/wTSwk/Qu6iQ==
+	t=1796863543;
+	b=mYyGNcNbwXCK5qFWvQD7wE3TZ/vub4yPmfdLOPpdaxCofGweyaOphHk2bk1cSMLJoBml
+	 a3PGYb9pLgn04b3eUi469is3jjn2cOvzBCO4LooN8JSe3ClbMeW7Jx0Qwvmeqr1Vr9JM+
+	 5PkrmrswCB8LzSj5tYki9L8kM5W2PclViU/eaS6A8BHpgecbMpRgkrHO3D2nZyY+gmBFX
+	 PsbmQ4L7tSHtLSRKs+BrdxbYjZPu3QShs5tzgi4kiViEBI78N+pLPKNxfrO76/6iE53wH
+	 LLyBz2zDacmBNtUUAHO6H7r5Wkxjoaqbeu5V1DDTCO1xtKLwsuX8oCVYvV/5QsneuWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862952;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=m7h8Nxln7PaEFp5ulyFB4dIUw2sHkVTSmt9ARyvUcis=;
-	b=2BI5RrIbrNHg4+IzMI7oXrc5iszpRf8ikyTIleZP3z/aWic5/Hlh6h6fnIyO3LWtMWOE
-	 PjWkJzA6Uq6lvMaaCfMEB4PjV2WT2xyqspgov7JsrvpRL4rwesyWxwhyLmLCnc+sIBm06
-	 7lkTPtm1IO6T4PEFbXfybR0bDrIpp0xZU6wnvqx4ZUxqem2sT1ERi5bpnTqEtToRku2Nb
-	 8wBI19c+mo+7Oz4ZrilSqttOKnwz3RNvWw3NjZ6/ErE1Sfrja6aN31DSe7BUsWf0phKNW
-	 9jEI8FrtTv2YG4kDuFaB6pLCDmIXuPVCc200/Zxxdt66eYv4ei84rLhzgITSlXnGwlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796863543;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=PQRwqi6diHuKjDeu4IK2KnnSKIPPQfE+ku1mWx04HZI=;
+	b=faUSH6pLp59B88mZ6M41XgKamf9QsJ4yQmiImYl7V76G5ciUiTYoKcI1ygxC3UwvCyr0
+	 SqzarZIHgFycxgY60/wHZAVR5b0EXpdqDdrnNYFCNk0JHGoxEofVQmZyGQTeSkEi3DERz
+	 nXCoIjbbjWBA2Wnq9rPt008gZqPhKQxPdh0UHcP6S8bIpLWpqIACoUo5986duZRmYh+Uf
+	 kFh5AQ7bAq8qvZaTNBC0P2cegDrQs740BXDCHCNBr7kalQOZ9WNAUI8EuIWZzqFLYo2MP
+	 +Fc60L5aAy5B3hfYP31quI55SXT7q/CmcGHTm1exyVXoWIWcpSVN53FMrWrndu2JCDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LgKk8nPd;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PbcaR2j2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15610606A330
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 00:35:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15610606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D26B606A31A;
+	Thu, 10 Dec 2026 00:45:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LgKk8nPd
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f0481b35c9so11339365ad.0
-        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 16:35:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796862951; x=1797467751; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m7h8Nxln7PaEFp5ulyFB4dIUw2sHkVTSmt9ARyvUcis=;
-        b=LgKk8nPdESMgQAzikAmWp8/vR0cqlq87jCLmPW8Q1IKQeZ+6oHCFUQTD3Qb2u2R+GF
-         OV+z+Enl1PaYnHoeiH3Aj3uU24OqPja2Px6Q1+LGjkXBPuvBc3tctXazi0sma5R/65zg
-         fnshGCNlSb1/QR7qQjyJj3R6dhk/6jK1VYvuUCfHCeunFGUcWybIuCrbm+p+40wNosj5
-         LfWv+dUSM6n0uYJ23MwuuSP3+PSh600mZ8+mGNq7ayh2IDA+HopAFCeBWQQxX9ZQyy+s
-         QO5iGYVuSFX1Y/aFDANmabm96/MKapvGKg42SiWZENY8dQM/k3lHZtttgGNqNkkZFQBY
-         v9fw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796862951; x=1797467751;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=m7h8Nxln7PaEFp5ulyFB4dIUw2sHkVTSmt9ARyvUcis=;
-        b=UaUUIQ1D+9xGpdAZWX+CJo6HmiLqPmb0asXoorqC/Le08Cmw6YZ474blRJ5hNCuBL7
-         H8U/xh+48KW3nCAtcR/cXkiQ34nPM0agOYL+xNip7L3Ix+SO8qRJ82Hn9mgSc5qOX9+q
-         PLmRsEeFcU+FXfbMUvx8LVBb7lYq6BbQt030PtyFM7uKG+Y5rPdkpvGWbLB2pormSP+b
-         hYK1Q1CvpIF7S/y4I4q4v/eUWVDpwWmPAML8iuGU1xvLuNAee2F62SFpKRgcgolrOyLo
-         Dpf5OIiFukE/zSi47lYTKbZnkLPVRtW9rhuyxu+FsJE/n8QNnX3MKt67M+u6FvLRjgQ4
-         UF/w==
-X-Forwarded-Encrypted: i=1; AL+hErEPvHoomVNVmo4VOdHMps/UJiMGIdaSyJXgCz+2zOrHgBEIC8TA6Xhjt9ebZceUdoDV1BN7nXYMlNnsM2lu5tg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHoPnhhMMqQywKFWBFWMaCN0hD+CzE7wAuGc2ByoD3uOgAHnpBa
-	Fs7tHG1f2h8KQccvQBCue8vuOaM9r9RGpFgTDeNOAJXpF7pJlbMU3VQTGBVyYihpTww=
-X-Gm-Gg: AZFdTZcomneZkeu3JIQM8vFln5cmxTtCxpRHoyOZo0FxDlQ37YwFHuCopmKwHCx2nr6
-	P88xQFpSLbgygSsuwjsMbaonlMCkBmRcElcVXD42xaxdMcgTCkJOulDG3slAtK+BaZiigVMKJpY
-	brNI/QWQNY6R+fnNgLmnNFCg7EUllPv53OumXJQuCsIV1n77toz3zRxtGDKyBqaFbvQtJ+LUQOw
-	SQWRG9goKOtuy4bv5624VsPawx1VLTWTdtDXMxwFatIyFk6V4HvxRmx9jkL2aPnJXDYbLha3Y4r
-	wZnVBGH93Wmlah9errCK6hz2qxkTS3sldiUQ99JvVF8u1sB2dNJwga8lxR5oaLPv6QYoBSH2o3C
-	O44r+xf/dV0ao1QxbIayIxjrAolLpKJQxPrpGVkEHNf4T+haVWr39guPFGj/jXGst10+qHYewEq
-	FN0Pcycp7DiVfiRNrAtWPPHTQzkcrXUlOUKlClmtauaBxPonWY2/7oZF8/D9mCx859Keu4D+w46
-	6yIGRF83R9fxIe0U3k08S2DT++OP2s4N+zRftrQ1C4+zqMGEHQ87zPNcVbwVzR69sJzju61LmiV
-	KKsraLtZMVZXKcZh1DGN5w6kQUzueCdmDRNMqR3YyrQ6
-X-Received: by 2002:a17:902:f543:b0:2ed:218:6043 with SMTP id d9443c01a7336-2f42c56b0afmr39831695ad.59.1796862951310;
-        Wed, 09 Dec 2026 16:35:51 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:71::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b5872sm26550495ad.25.2026.12.09.16.35.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:35:50 -0800 (PST)
-From: Joe Damato <joe@dama.to>
-To: netdev@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Shuah Khan <shuah@kernel.org>
-Cc: Breno Leitao <leitao@debian.org>,
-	Matthieu Baerts <matttbe@kernel.org>,
-	Mohsin Bashir <hmohsin@meta.com>,
-	linux-kselftest@vger.kernel.org,
-	Joe Damato <joe@dama.to>
-Subject: [PATCH net-next v2 2/2] selftests: drv-net: netpoll_basic: check traffic still flows after netpoll
-Date: Wed,  9 Dec 2026 16:35:37 -0800
-Message-ID: <20261210003539.3106602-3-joe@dama.to>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261210003539.3106602-1-joe@dama.to>
-References: <20261210003539.3106602-1-joe@dama.to>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PbcaR2j2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 302041F0092B;
+	Thu, 10 Dec 2026 00:45:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796863542;
+	bh=PQRwqi6diHuKjDeu4IK2KnnSKIPPQfE+ku1mWx04HZI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=PbcaR2j28lSmwdlNZM73cDVsliuuk9Ke0bXHVWXrzxAb733LtcYA9GWHgeRIrLaF4
+	 NEEYiLNWHdpEylVSLvWnLYUBn0oAQ0bi+qDda5gWMPY10S4M0mpEl2Yn4bC4bzcwY7
+	 6vcCZ5ouausy+Tfy7muDgKb8dTJVovm5C2d9VfRoiD62ETxNTsFbEzmNPNYr6RMj+I
+	 u16Qveiqp9++3ulgLcFrLSl2elw9NFRmiVuQyKmmxr/ay7owr16IggPqxJrQkitY7P
+	 q40/8js2bIT8RjNx0w79Ygs+y1bCQN77tZo/ebGLe+8xmr+XkNUw3CXEoMRQA3T6Sm
+	 uC34y0yFT3SiQ==
+Subject: Re: [PATCH net] selftests: fib_nexthops: Reset rc before the no valid
+ neighbor tests
+From: netdev-bot+sashiko@kernel.org
+To: tmenninger@everpuredata.com
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, shuah@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 10 Dec 2026 00:45:41 +0000
+Message-ID: <179686354167.3148.10421241615953483058@kernel.org>
+In-Reply-To: <20261206154325.791727-1-tmenninger@everpuredata.com>
+References: <20261206154325.791727-1-tmenninger@everpuredata.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -106,111 +64,96 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-netpoll polls NAPI with a budget of 0, and a driver can leave its IRQ
-masked after such a poll (see commit 73f21c653f93 ("bnxt_en: Fix TX
-timeout during netpoll.")). Nothing polls the NAPI once netpoll is idle,
-so the device stops receiving and its TX queue times out.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-After the netconsole messages are sent, delete the netconsole target,
-wait longer than the usual TX watchdog timeout, then check that the
-device still receives traffic and that no TX queue timed out.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Signed-off-by: Joe Damato <joe@dama.to>
----
- .../selftests/drivers/net/netpoll_basic.py    | 46 ++++++++++++++++++-
- 1 file changed, 44 insertions(+), 2 deletions(-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/tools/testing/selftests/drivers/net/netpoll_basic.py b/tools/testing/selftests/drivers/net/netpoll_basic.py
-index 331cdf46edca..f6bdb5453646 100755
---- a/tools/testing/selftests/drivers/net/netpoll_basic.py
-+++ b/tools/testing/selftests/drivers/net/netpoll_basic.py
-@@ -12,11 +12,14 @@
-  sending netpoll messages (via netconsole) to trigger the poll.
- 
-  In parallel, bpftrace is used to detect if netpoll_poll_dev() was called. If
-- so, the test passes, otherwise it will be skipped. This test is very dependent on
-- the driver and environment, given we are trying to trigger a tricky scenario.
-+ it was not, the test reports XFAIL. If it was, the test checks that the
-+ device still receives traffic and that no TX queue timed out once netpoll is
-+ idle. This test is very dependent on the driver and environment, given we are
-+ trying to trigger a tricky scenario.
- """
- 
- import errno
-+import glob
- import logging
- import os
- import random
-@@ -31,6 +34,7 @@ from lib.py import (
-     defer,
-     ethtool,
-     GenerateTraffic,
-+    ip,
-     ksft_exit,
-     ksft_pr,
-     ksft_run,
-@@ -62,6 +66,10 @@ MAPS: dict[str, int] = {}
- BPF_THREAD: Optional[threading.Thread] = None
- # Time bpftrace will be running in parallel.
- BPFTRACE_TIMEOUT: int = 10
-+# Longer than the 5 s TX watchdog timeout most drivers use
-+TX_WATCHDOG_WAIT: int = 6
-+# Minimum packets received once netpoll is idle
-+MIN_RX_PKTS: int = 1000
- 
- 
- def ethtool_get_ringsize(interface_name: str) -> tuple[int, int]:
-@@ -330,6 +338,37 @@ def do_netpoll_flush(cfg: NetDrvEpEnv, ifname: str, target_name: str) -> None:
-         time.sleep(0.4)
- 
- 
-+def tx_timeout_count(ifname: str) -> int:
-+    """Sum the TX timeout counters of all TX queues"""
-+    count = 0
-+    for path in glob.glob(f"/sys/class/net/{ifname}/queues/tx-*/tx_timeout"):
-+        with open(path, "r", encoding="utf-8") as file:
-+            count += int(file.read())
-+    return count
-+
-+
-+def rx_packet_count(ifname: str) -> int:
-+    """Read the RX packet counter of the interface"""
-+    return ip(f"-s link show dev {ifname}", json=True)[0]["stats64"]["rx"]["packets"]
-+
-+
-+def check_traffic_flows(cfg: NetDrvEpEnv, ifname: str, tx_timeouts: int) -> None:
-+    """
-+    netpoll polls NAPI with a budget of 0. A driver that leaves its IRQ
-+    masked after such a poll stops receiving once netpoll is idle, and its
-+    TX queue times out.
-+    """
-+    time.sleep(TX_WATCHDOG_WAIT)
-+    start = rx_packet_count(ifname)
-+    time.sleep(1)
-+    cfg.wait_hw_stats_settle()
-+    rx_pkts = rx_packet_count(ifname) - start
-+    if rx_pkts < MIN_RX_PKTS:
-+        raise KsftFailEx(f"Received {rx_pkts} packets after netpoll")
-+    if tx_timeout_count(ifname) != tx_timeouts:
-+        raise KsftFailEx("TX timeout after netpoll")
-+
-+
- def configure_network(ifname: str) -> None:
-     """Configure ring size and queue numbers"""
- 
-@@ -364,7 +403,10 @@ def test_netpoll(cfg: NetDrvEpEnv) -> None:
- 
-     try:
-         traffic = GenerateTraffic(cfg)
-+        tx_timeouts = tx_timeout_count(ifname)
-         do_netpoll_flush_monitored(cfg, ifname, target_name)
-+        netcons_delete_target(target_name)
-+        check_traffic_flows(cfg, ifname, tx_timeouts)
-     finally:
-         if traffic:
-             traffic.stop()
+- [Medium] The patch has no effect, and its commit message describes a
+  bug that does not exist.
+
+--
+
+selftests: fib_nexthops: Reset rc before the no valid neighbor tests
+
+The commit adds rc=0 before the "Multipath selection with no valid
+neighbor" sub-tests in ipv4_mpath_select() and ipv6_mpath_select(). The
+commit message says those sub-tests otherwise report the result of the
+"Use valid neighbor" sub-test that runs before them.
+
+> diff --git a/tools/testing/selftests/net/fib_nexthops.sh b/tools/testing/selftests/net/fib_nexthops.sh
+> index adbec51917eb8..264ac202d188a 100755
+> --- a/tools/testing/selftests/net/fib_nexthops.sh
+> +++ b/tools/testing/selftests/net/fib_nexthops.sh
+> @@ -814,6 +814,7 @@ ipv4_mpath_select()
+>  	done
+>  	log_test $rc 0 "Use valid neighbor during multipath selection"
+>  
+> +	rc=0
+>  	run_cmd "$IP neigh add 172.16.1.2 dev veth1 nud incomplete"
+>  	run_cmd "$IP neigh add 172.16.2.2 dev veth3 nud incomplete"
+>  	run_cmd "$IP route get 172.16.101.1"
+
+[Severity: Medium]
+Is the new rc=0 overwritten before log_test reads it?
+
+The commit message says:
+
+  The "Multipath selection with no valid neighbor" tests in
+  ipv4_mpath_select() and ipv6_mpath_select() don't set rc themselves,
+  so they report the result of the test before them.
+
+In this file, run_cmd() declares only cmd, out and stderr as local. It
+assigns rc without a local declaration:
+
+tools/testing/selftests/net/fib_nexthops.sh:run_cmd() {
+    ...
+	out=$(eval $cmd $stderr)
+	rc=$?
+    ...
+	return $rc
+}
+
+ipv4_mpath_select() and ipv6_mpath_select() both declare "local rc".
+Bash uses dynamic scoping, so every run_cmd() call writes the caller's
+rc.
+
+Here that means the two "ip neigh add" calls and the "ip route get" call
+each overwrite rc. When this runs:
+
+	log_test $rc 0 "Multipath selection with no valid neighbor"
+
+rc already holds the exit status of "ip route get", both with and
+without this patch.
+
+So the rc left by the "Use valid neighbor" sub-test, including the
+rc=1; break path, never seems to reach the second log_test. If that is
+right, the added rc=0 is a dead store, and the Fixes: tag on
+c7e95bbda822 points at a misreport that commit does not cause.
+
+There is also a side effect if run_cmd() is ever changed to use
+"local rc". The new rc=0 would then make this sub-test pass every time,
+even when "ip route get" fails.
+
+Was a wrong PASS/FAIL actually seen here? If so, could the cause be
+elsewhere?
+
+If the goal is to report the route lookup result explicitly, would
+something like this be clearer?
+
+	run_cmd "$IP route get 172.16.101.1"
+	log_test $? 0 "Multipath selection with no valid neighbor"
+
+The same applies to the rc=0 added in ipv6_mpath_select().
+
+[ ... ]
+
 -- 
-2.53.1-Meta
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206154325.791727-1-tmenninger%40everpuredata.com
