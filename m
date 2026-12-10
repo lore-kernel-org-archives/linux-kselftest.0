@@ -1,129 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796919755;
-	b=OUV82blEoJg7y+Rz4ZZjRELIF9zLN1H2ToeiN/lRPthFEXvJhNpZm/GMAfwefglV7xlB
-	 6mhOmxRcze2BtEWdFJ5MisAPRZ+4h5ZB5PvGgRylvnBPJ3PnH2BJ44eCaE+nGY9x/TzIQ
-	 +DcQUBJmBc8Wz1FZflmG449YoHQo/Azufo0y2TVHbZG/3AOiHEBnRM3om3GMygEu2Vepf
-	 SmB2CrY6fTiHtSHlXO7jK/db5o/oT/1dPuvtHkNhfXV+1K0vkV5zoUmH6z6MIHL/CbtFd
-	 +xkitgv7sRAAuMCLNNQt14750HjOiU6JD/f32Dmc5fXgleq5DzYKmMoqDTxkc5qWCLA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919755;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=SCa0gnlxPGEfXlHgP39VOe+D+s54oM+n83Z5uj4/3nE=;
-	b=pvuwEXM2WOMyYoLcwyhm/fnvEU3A/wziQ4x3d9cZ8K+IE2QJO5BxmSHUPqhjExtzwW9w
-	 2rLMoI0kUBv6I5qkILwE+WArPN/tldpxGN0hZWCrDLOSPSD+jPJ9QOD5+llNjDB+eVvCZ
-	 Dudli1S7MneJrXnN5BvC3WEmc+fy3wqz0JnRVpew3WSb9JpI++61YMzhRuEi909wkJdTu
-	 olHuXOHVovD2BEzkzrkqp9hfzGbsiY5bufdWniymqfKyecI6eoPfSy7ccgWJ/rWRTnI8q
-	 uR6Nb4PmR5LiVW5WWELSxWXHKlppnji09gbvrxwdjg7tS1mWLhrDfYzwOHUSeMvqmOg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m6sNiXWA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796920024;
+	b=cVmcRApFuu9BneYdN/ZYNRARW8ybTXrfOrMIiew1rLPT/Ps9QeZdUNdrMy6aEwDK/U1n
+	 torRCQB6aUmgsD45ihBkbh+va4AOW34FHGS/XSXffnxewhm5BM690okkQaMANGcsNFcED
+	 37unKIJcmzqHSml/tfu51bI4vha4z8yBwtsci8r71qfBLN9tU/sIYNlyeeiQ9L1RBzZE8
+	 yyHtOPRQs6WZgGbGX5RsU2bXlw/tQbpvn1hGu4sQJ1DIKodMVT+ng3isEVhRUzHWVrSff
+	 haJg5IbojMdD3z3/2W//N51KWGSM85fTWCxHrqZ+AKcJtvC/exY9l/Ui5MzGMfzeJ5Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920024;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version;
+	bh=jiUZxFnM8LEQPLktdlcrbdB/UnUcQ9skkHnwkTsfxVs=;
+	b=IWMGiS6nHQNDOpNb7RxnLX4SCXJsOwhEHsuun8Qty90JUrwjOKgM0U60LvOCFTbFMP18
+	 nv4G5sU3iwax1z8gq9uG2/c2rapRHnNooKz/1VXgd13VDb3zHUei8+hIxgI4lBPUrxQOv
+	 eCNGf2F3oEt5QdA1yFLTBtITrM/gzNn1mTTbaOZr2c2WufDgiTEifFTWuHwsuRf1bvJC9
+	 vph+JBder74Kj4ivAOxElkagzSjw2LkIJhyl6EgJsxwaQPauPN+Ap26XVCGN5Byv6v6uu
+	 mEVWtG/VSrk42P5YJXpiZ4+abvC8c2rGz9PNTZ/2E+rN24wPwK+d0sHgq/Ujb2KUweA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=XCxZJ6+2;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC652606A31A
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 16:22:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC652606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDCA606A335;
+	Thu, 10 Dec 2026 16:27:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEDCA606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m6sNiXWA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796919755; x=1828455755;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=SCa0gnlxPGEfXlHgP39VOe+D+s54oM+n83Z5uj4/3nE=;
-  b=m6sNiXWAGXXPXq7Z98R0NnEabWRf1vMuyL1oyAmeOaKTZGvONUuXAvWt
-   Ay5uy8GP/B/KrbsGXUXcv3gMwIaDMgKQH2QsE5182cdJrkPq8yKsHGP70
-   P+4t7YaDBBTqZJ0ZhklzPzF/Bq+Hz/ftqiVUQ1Pb0u1xoLdfUrEHjHQNm
-   hLj4Af1cAx9H+Od2PjsxNSarV17LzevFCQliT5881UStkAmztG/KKlnar
-   5T7CdFzCa3116Rj2fBqzEz/bp7qgP1e2SBeKn9+tujBNRBNMKFNQt47qf
-   uCvmUOMdRiL7k8ARn7LnkHTMuHO75gyzl1ztgBlX8Q6U/4WzmaJSpUk/R
-   g==;
-X-CSE-ConnectionGUID: yLh+YpBHSCuIw/Z+l7a6Dg==
-X-CSE-MsgGUID: QNiRwlCaQgSc0UG+qAYdTg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5923487"
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5923487"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 08:22:34 -0800
-X-CSE-ConnectionGUID: AsWPVs6LQamJ4pHZLmrY0A==
-X-CSE-MsgGUID: ZfT97AKVTXij9JdetYdx/Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="15421293"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 08:22:34 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 08:22:33 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 08:22:33 -0800
-Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.47) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 08:22:33 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YNTF04ze7CFhBxtSbUCzxtBzUlIeyeqvsMbuYeQ8cRg1xnuQO5pDk9Ev//Lb2IbjGLQgW5J3ck+KV7yTE1pgWJOwCXR8TC0wqVqmY3EZ9+mWOi1+P+Fu/xLzRtvYgnD7sVysqzHNcc1qHqBbCQcqF4EtkYZSkIWAtncOFCJMJcHpI9Ia31jC0aakYt8aQhmsh594nnYIasuHodjEP7rWM3IHhhYNmkvhBgz/vsX49VAnUPOgCaSLKIGaVIh5UQ2Gals6FFq+uoa5p1tPQLOvIme/qDGlkobxWJxiMkN7IobBoGtTJkS2iFfupdduNqatgtD8XqHtQRVQgaIh/5/zYA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SCa0gnlxPGEfXlHgP39VOe+D+s54oM+n83Z5uj4/3nE=;
- b=jv1BHnIEljOpJs1/HpHg4iQ++5NlSkNdlYJ6p2q2GFcTfOi+q745Sv9lLsl/iPacZshKyHyTUM2PptUh1ERDseCEYYIshqDetfi36nWyMRI6BgsYXzfLiucwvvOgb8mUAhm0Wfvi+qxgbuol8kP8unr8Kv2RkL2DRuYiIG8f6EBvhDzKr+qm2aeE6zUoBnoWd80iZHwNHQiIUVzi3nnjmkEKxrGPgNorv1uQUjqGPVBWsePYa4Wd000EYp2W4SsCydfH/q7d68TCJPrfU7+xNlDcsGxDjp2C+oGmIvy5Dht4qcAzstd2z+4HY5aDq65cbfO6oz4xbdDh9QLQbqTwug==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
- by DS0PR11MB9478.namprd11.prod.outlook.com (2603:10b6:8:28f::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 16:22:32 +0000
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 16:22:31 +0000
-Message-ID: <70097913-a658-446c-bbe5-51074a59e621@intel.com>
-Date: Thu, 10 Dec 2026 08:22:30 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: selftests: resctrl patch ready for inclusion
-To: Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>
-CC: "linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
-References: <3f13e654-d09f-4c96-ab6e-d602421db758@intel.com>
- <5ef1360b-3790-4c99-b516-b95eeec7f72c@linuxfoundation.org>
-Content-Language: en-US
-From: Reinette Chatre <reinette.chatre@intel.com>
-In-Reply-To: <5ef1360b-3790-4c99-b516-b95eeec7f72c@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MW4PR04CA0137.namprd04.prod.outlook.com
- (2603:10b6:303:84::22) To SJ2PR11MB8370.namprd11.prod.outlook.com
- (2603:10b6:a03:540::20)
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=XCxZJ6+2
+Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
+	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BA47KIo1029316;
+	Thu, 10 Dec 2026 08:26:38 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=jiUZxFnM8LE
+	QPLktdlcrbdB/UnUcQ9skkHnwkTsfxVs=; b=XCxZJ6+212RbI4aubWLPdEryevo
+	l/PlIdKkp5D7MqYa/d9PR+htnTDpeNXdgOeJMB4pscx/JZX+cxH1cirmktLkeEVW
+	Kv6jlLgNbAtnwQjb+fPB3WRphZDPOwyOedQDyn1ouC6ZZ2TFZCZSyrVc4RnNAfGQ
+	/pfQjCfK4seb6z182BNvt9TdKzR/wSCQQz5QZDx8fQ9mH0vVWxYhv79cGG2ghenv
+	KA65njs9wD7SR8CkKBJ15qNRUK8zja+7BsmLS/Lw7rU2TziA+JdSHfonqDDThz6T
+	rTPUM17+i8/+JmWSNOH+u4Cugaknx0AAoG8s16MtVqUN8RuCFEooTMNI9aw==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by m0001303.ppops.net (PPS) with ESMTPS id 4jfm25kske-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Thu, 10 Dec 2026 08:26:38 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 10 Dec
+ 2026 16:26:36 +0000
+Date: Thu, 10 Dec 2026 08:26:35 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Stefano Garzarella <sgarzare@redhat.com>
+CC: "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        "Jonathan
+ Corbet" <corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        "Stefan
+ Hajnoczi" <stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        "Jason Wang" <jasowangio@gmail.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        George Zhang
+	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+        Dmitry Torokhov
+	<dtor@vmware.com>,
+        Willem de Bruijn <willemb@google.com>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <sargun@sargun.me>, <jlinbox@meta.com>
+Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+Message-ID: <axrSu45rw7zXe2Ki@devvm29614.prn0.facebook.com>
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
+ <axrBxx5qezmgXHSH@sgarzare-redhat>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -133,81 +99,161 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|DS0PR11MB9478:EE_
-X-MS-Office365-Filtering-Correlation-Id: 25d1b1cb-7c62-4aad-23a7-08df56d9ca90
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|376014|1800799024|366016|10067099003|56012099006|261026121527099003|18002099003|22082099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: rXda1cvY3OPHqSQ9H3/3ZoOSxCEcUTbPcAeH8fYuvhDZ9IvM2WVDN90cPzC/XZ/KgneQUCnLzgVjn/4SyBOkyyCnEIlof3Et8XRsG13lWs5EiEcCHosNOZpTHAEBrhgdLqD7mjzdYGnEE4FpK2xQ25GDUJBo5vAJJrbUOo0+El3ybnDW4aze/G5GyHkShXMdrXpxuFAZx+ttdhgEpOzfUPvnAL6VaaCAoL/N7XNQ3ZBhQ/D8qoJFZTt1STyqcizkZHppUO0BTBPERT6G6PyIBIgeELdFkBxL2VnqB4hHtixWiGoqi6dOLUmXGS25COIOsqE1pnHscYmVwkoul1ozR8IzmUON/UGnaiKFmctCDKoU4cOwNTVAdgykbYtMOYuDXxbz6bbrSPRNzZZaW+RuvJFHGdmGLWSLwXCqmlJCwv6wS38HdlcJ1BIQ8fTzgxcBUUL8taSmHi71yvayEYZ3EAryvo7FPJXwaUqyy3Z85H22MrvT1hP+OMl3M5lnl5mhOiqWvI3voiP+5PfICjRcwvxJgJCYahxbLGrrGZUSO15Vfb5rXvHf71Nx/YiAeARrAqEGwpK+IV868iI20zkzeO5+3L0dNTD7K6YCRkM1S+8Kq8afj9Gjd5t6Bh4RqaS+
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(10067099003)(56012099006)(261026121527099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SExWMk1vd3BoMk1xWlhGcm9HQ3FscXNiV05sbkVRMTd1ZFdPS2phZjMxY1gz?=
- =?utf-8?B?d21USm1NRGx3ekZ0bVhHZXFhVW51U2swU0ppSEx5UzR3U1ZSZi9wYXdManpr?=
- =?utf-8?B?b3pWbVlSMWd0Qk8zZEs2WXd1WWVMQ0V5SEV0VGp0dlNtUnBhN1hDWjkwaVpi?=
- =?utf-8?B?S0ZJYTg4L2trTXd2SFlXc3RCQTRCcjBhREpVcnRka2tHaGppZ3J3VkRMZkpv?=
- =?utf-8?B?OC81VjdmVDgxK2JtMy9QUnVOZmF0NVdkOVpRc3gwYlRhS1puZlB4bmpHNWIy?=
- =?utf-8?B?M0lPMFQ1M3dVMjQ0WnBFL1BBR202ckdOVnVBU0dzT2VCZjR1Y2NPQkZLUHBv?=
- =?utf-8?B?dkFBYzQyNGtEemdZNjZJL2hUT1hib3JKWU8wYXl5UHNUZmROTkUzVUN3VHJZ?=
- =?utf-8?B?YStwU2cwZW9zVkNLWUhnSlk2cEZyRDhCSmNoekQxRzhuZ0VvanR5UG5QTnA1?=
- =?utf-8?B?VmpJNStLdFZNRUlxQkFFdGM3bzR4b1ZEZGF3UUhRRVBBSUpOSDVNNFVOSEZC?=
- =?utf-8?B?bEE4eVhoaEF4bmNwcytUUm5DSkNZcGl6UnExZWpiR0Q2TStxQ25NL0VZZ1VY?=
- =?utf-8?B?VjJnM3luOGRyTGZNUHBRb1RVZkFncGZ6UWtkNjNNOXBheFJyQ3pkSkgyL2lh?=
- =?utf-8?B?VzNWMDV0UGU2KzV0SW4yVHlEWVdNSXFJbDBHU1A4Y0c1TUpUNDNjYkVlWHlo?=
- =?utf-8?B?VDRQcFB3N0EvK2U2RWVjTEFHcG53Umlqck85QkpNUGpmYjNETTJtUGh0NXlY?=
- =?utf-8?B?UEhOeE5CMW43V0NmcEk0Sk01TzJ4RWgrZ2lvSkNGOG95Vm9CdmYzK09TZFlG?=
- =?utf-8?B?cmhTRjdGeTdWU2wzNzFvNUNORm9TbG5KeEd5SDdNVkNrMUo2RzE2eDNJUEdz?=
- =?utf-8?B?cVMrUFV3UVJuYy9sRGd0d2xhMUpRNGh2Qzd6dnlRT1dGRS93ajhMSnMwTWZF?=
- =?utf-8?B?SSs1cWpLQU9wSmFsMTA4ekdRaUV3cksvNk55L1dRaWlpR2Z2MHhxcHVrV0to?=
- =?utf-8?B?MldqUWpFbWlxNFBIZXdEQ2FTTmpYeVFoWkZIM256VERMbERFUDd5b3pUL3Jn?=
- =?utf-8?B?cCt1MXkrZHJoVi9LYm9RbzJRUEZacUpQbWVXOXFkYjdnNjJVREJidGg1VW9Z?=
- =?utf-8?B?eVVKY1FpZ1dNampnZjh2Y0VaSCtlTVlrSXQ2RU1jMTVTQk1taVU0MDFSeEc1?=
- =?utf-8?B?bld3Q090L3lPWWxkSUZpdE0vUEptMlo1L1lqZEw2a0xMai9OdTJPQ3F1blFP?=
- =?utf-8?B?L3F1NGtwVW1YUnh5aXhnZUxkZGFjMDRaNE1mZ1VUZ3Z1M0o1SE9WOExoa1FM?=
- =?utf-8?B?a1hKV2pMTnNRUHAzTHA2cHVzbDZWMmcrUzF4Qk5uRmQvN3IvKzJyd3d5OTNM?=
- =?utf-8?B?eTE4MU9ibitHNktWbGpIRHM1cmFIUFRuOGYwNVM4TXEzNkNqUE4zTU1zUmxp?=
- =?utf-8?B?VEZZMzB0NGdNeENCZmY0ZTE5NlNVaWJ5VXlsOFhYeHdadERTYmhPc0JIZDZG?=
- =?utf-8?B?NUVlZlBlbWtOUGVPTDlndUlUQW56V09XU0U2NCszR1N1UmhPaHAraSs3NWti?=
- =?utf-8?B?bGhVMUxmaEFZelhWU0o0WkpmK3J3Wk9zaEJWS3hSOVZkU3FET0p3WEhWUHpw?=
- =?utf-8?B?NkxvREk5b0lHQytZOE5jR3NmUDE5eEZxY2JXVWxMcDUvN0lGNWNZcUV4c2Qw?=
- =?utf-8?B?aG90bHBZVjV3WGVZbVUrMjlLRklnNXlhMXRGUExXbWZmVXlmRG82bFpVWnVt?=
- =?utf-8?B?NWFNMHpxa2hud0ZXTENZdEpVU3hhYUI2TzhLWjQ3ZU9KSzEyL0dMNDZZenNF?=
- =?utf-8?B?bW9LbVhWRmowWnZzRlpNeU5PYnRGejl4djViY2pQMHdIMmNldzlMU2E4TjAv?=
- =?utf-8?B?OEMxSCtJbEF5M3dEdVEwaWROYWlMcUVQNDY5Rlh5Kyt5dm5zRVgyOUoxWE5q?=
- =?utf-8?B?ekxBdXhPZyticElYOU1lSVZUTVM1Tkp1RWl4bGxrL00wc1hibkRjekMwb29n?=
- =?utf-8?B?Mm1pbGNJZEVaTjRkRnVSUExjYzBzOHJpbUJiZzVScGljL3pOVGVsaFFzemMx?=
- =?utf-8?B?V3dlOFZFRnZ1ZnVTcG9DV0RUM254NzNRRjlEeUd2bE1SeXFKdmROZE80d25J?=
- =?utf-8?B?L0pqaGY4UzJKYzQyRkNKUERNM3JIVGsyNGw4N3ZHZmNqWTJrVGM2SnM0b2VU?=
- =?utf-8?B?MTA5T1gyVnVBT0FlNnhWbjdUdUJZODFCNXN1SFBwU1lYUmpjdzQ5RmRNczBL?=
- =?utf-8?B?RmF1SnhaOEo2WURiN2ZDS1JPaEo5SkVZbnRCVm1hWjBXTHhBbXMzcldYZjdr?=
- =?utf-8?B?eER0T3ppbTVIWU9CUnhqWk5NWUNVSkdoTHVUcVp1T241eWdQZDlMN0hOaERj?=
- =?utf-8?Q?KmUdqn0wTtBTLNbI=3D?=
-X-Exchange-RoutingPolicyChecked: V1VMUR+p6qqf2Law7hrOSZU2jwidQkErCs0SYKv96WgU7NU2CsFooeen1Ij1DDkscso1j2m50eAld0BsXPIacAtN7HTHI/DKV9mOHMKEwiP1hZJlJpZoVIAAO+S1/hySCId1RZYkM0gQc8PRHPe7FjRyVNCu1S9A+ApA2I+3UkZaZumOQ+y8WICzomprtfB7oTmaxIiQvfuwR7zUsk0552cy7+9jmLGKzFYyBms3Zxo2bKyATZuPRwixlvsAauMCCK/0mPwnDZwzgUxO6gq+2JKyiKojVkSSnsko5mWoQmAUQglv3t8iUIT8wNYgRxfIAX1AbM/frmEs+dKaF6SN2w==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 25d1b1cb-7c62-4aad-23a7-08df56d9ca90
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:22:31.8389
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +NJGESA4Tf7J8V2BVhv4VkFmXRw/J5GxtlZdUfMwReYHRwTQH8Vw2tYhuZBMsunCFoYNzvK1AxhqRPj7qyy4MTtSrBWeU85TnrjhXbjGSWk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB9478
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <axrBxx5qezmgXHSH@sgarzare-redhat>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX+SPwHiJJfyCY
+ Ikl7WLu62DPWhcXvf9IdG7e7k9PSjcfH2mHOYJEA+m/XQOZzLuVtaBi96gEKSn0imqj3i8y/dri
+ P38aS+AfEj887kpadxyWUYLWfeRB6P9egglSL+nntuFilKAB1V6N7i6kJiRNNCotc6gzLbYDSYk
+ 4N73vfLjVMZsdTLGYQh6Gqoeat14Qi+GPbRvulOsRdoT3RFfYvXBDXjMnN25DwCYSDjFso8XzjW
+ y5zCqAmQ6T4Y9aceE5+MBRinvr5FKgf5qRXMwGGEaLT1/iidyh8/cEUQMDizXS92nvR3MUuAThV
+ tg7hd6L4X6RjLnkxOXBH0z5/tKqWeeH/WfO0o9e7T40Hj+jJCubd6W9WAbGB2RI+IPH9rFw2xG5
+ AxzTuvNIftMpJIPToPJ4v7Q5fK+aewQVwHv5tSc82ieHWwyVu1zEkWU2bCFjI0ohdXV5HqnLU7S
+ RI1Pb/D3apLaAA9v+WA==
+X-Proofpoint-ORIG-GUID: BDJSAuP7cxn4eDBpA01fuMXbHleBbmIn
+X-Authority-Analysis: v=2.4 cv=WN3qzXsR c=1 sm=1 tr=0 ts=6b1ad2be cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=_78whYxrdx1mplLwxq1U:22 a=VwQbUJbxAAAA:8
+ a=20KFwNOVAAAA:8 a=VabnemYjAAAA:8 a=obkYGYCa9eBnJMKJB6kA:9 a=CjuIK1q_8ugA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-GUID: BDJSAuP7cxn4eDBpA01fuMXbHleBbmIn
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfXy+Ppha6jUaUQ
+ vSQLSB2Hm9J7uL2On3rUmcFun1bLno4YXilrLTBtzNKhjr2GZOjmACIUZigfXVWOZBiOTDu6XjI
+ rINR7T6hSPlNlkZNe9zIW38Fx0F205E=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
+On Thu, Dec 10, 2026 at 04:21:49PM +0100, Stefano Garzarella wrote:
+> On Mon, Nov 30, 2026 at 05:06:52PM -0800, Bobby Eshleman wrote:
+> > Namespaces let a host isolate a VM's vsock traffic to a specific
+> > namespace, but in a guest vsock traffic cannot be isolated to a
+> > namespace. The vsock device is hardcoded to global mode and can't be
+> > moved into a local-mode namespace.
+> > 
+> > Introduce a vsock generic netlink family with VSOCK_CMD_DEV_NETNS_SET,
+> > which moves the device to the namespace given by the netns-fd or
+> > netns-pid attribute, as rtnetlink and devlink do, or to the namespace
+> > the request was sent from if neither is given.
+> > 
+> > VSOCK_CMD_DEV_NETNS_GET reads the assignment back, reporting the
+> > namespace as an nsid relative to the caller. VSOCK_CMD_DEV_NETNS_SET
+> > replies the same way for the namespace the device was moved to.
+> > 
+> > The command requires CAP_NET_ADMIN in the initial user namespace. A
+> > privileged user wishing to "unassign" the device can move it to the
+> > init_net, which is hardcoded to global mode (so no unassign call is
+> > necessary).
+> > 
+> > Connected sockets that can no longer reach the device after a move are
+> > reset with ECONNRESET, so as to prevent reachability from the previous
+> > and now disallowed namespace. They are reset the same way as when the
+> > device is removed (see virtio_vsock_reset_sock()), which keeps the
+> > semantics simple: the old namespace sees the move as an unplug.
+> > 
+> > Device netns assignment is rejected when it would cause a CID collision
+> > (e.g., moving a g2h device with CID 10 into a namespace with a nested
+> > H2G VM with CID 10). On namespace destruction, the netdev approach
+> > cannot be emulated. A netdev's IP addresses are removed before it
+> > returns to init_net, which makes an address collision impossible, but
+> > the vsock device keeps its CID. Instead, namespace destruction is
+> > deferred until the device has moved. Again, CAP_NET_ADMIN in the init
+> > user namespace is required for the assignment.
+> > 
+> > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
+> > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
+> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
 
+[...]
 
-On 12/10/26 8:21 AM, Shuah Khan wrote:
-> On 12/10/26 08:44, Reinette Chatre wrote:
->> Hi Shuah,
->>
->> If you are still accepting patches for the upcoming merge window, could you please
->> consider including one from resctrl:
->>     
->>     selftests/resctrl: Recognise aarch64 as a vendor for L3_NONCONT_CAT
->>     https://lore.kernel.org/lkml/20261115081245.8622-1-icheng@nvidia.com/
->>
-> Thanks. Applied to ksefltest next branch for  Linux 7.5-rc1
-Thank you very much Shuah.
+> > 
+> > static void __exit vsock_exit(void)
+> > {
+> > +	genl_unregister_family(&vsock_nl_family);
+> > 	misc_deregister(&vsock_device);
+> > 	sock_unregister(AF_VSOCK);
+> > 	proto_unregister(&vsock_proto);
+> > 	unregister_pernet_subsys(&vsock_pernet_ops);
+> > +
+> > +	put_net_track(rcu_dereference_protected(vsock_g2h_net, true),
+> > +		      &vsock_g2h_net_tracker);
+> > }
+> > 
+> > const struct vsock_transport *vsock_core_get_transport(struct vsock_sock *vsk)
+> > @@ -3247,13 +3657,18 @@ EXPORT_SYMBOL_GPL(vsock_core_register);
+> > 
+> > void vsock_core_unregister(const struct vsock_transport *t)
+> > {
+> > +	netns_tracker old_tracker;
+> > +	struct net *old = NULL;
+> > +
+> > 	mutex_lock(&vsock_register_mutex);
+> > 
+> > 	if (transport_h2g == t)
+> > 		transport_h2g = NULL;
+> > 
+> > -	if (transport_g2h == t)
+> > +	if (transport_g2h == t) {
+> > 		transport_g2h = NULL;
+> > +		old = vsock_g2h_net_swap(&init_net, &old_tracker);
+> 
+> IIUC here the device goes back to init_net without the has_remote_cid()
+> check that vsock_g2h_net_assign() does. If, while the device was in a local
+> netns, a vhost guest in a global netns took the device's CID
+> (vhost_vsock_set_cid() allows it, since the g2h CID is not visible from
+> there), after reloading the virtio transport we end up with the same
+> collision that assign refuses with EADDRINUSE. Is that acceptable as a
+> corner case (maybe worth a comment/doc note), or should we handle it
+> somehow?
 
-Reinette
+This can happen and unfortunately I think we just have to accept it. The
+same collision already exists if we do an unregister, start the
+vhost-vsock/VM with the colliding CID, and then register again, all
+without namespaces, and I'm not sure how to resolve it perfectly. Don't
+love the idea of blocking registration and yielding possibly unexpected
+privilege to /dev/vhost-vsock... though I guess if users already have
+the power to introduce CID collision bugs its maybe not any worse to let
+those users block g2h registration.
+
+I can definitely add a comment/doc note in the resend. And maybe worth
+exploring a fix for both scenarios in the future (if possible)?
+
+> 
+> > +	}
+> > 
+> > 	if (transport_dgram == t)
+> > 		transport_dgram = NULL;
+> > @@ -3262,6 +3677,10 @@ void vsock_core_unregister(const struct vsock_transport *t)
+> > 		transport_local = NULL;
+> > 
+> > 	mutex_unlock(&vsock_register_mutex);
+> > +
+> > +	/* The device is gone, so release the namespace it was holding. */
+> > +	if (old)
+> > +		vsock_g2h_net_release(old, &old_tracker);
+> > }
+> > EXPORT_SYMBOL_GPL(vsock_core_unregister);
+> > 
+> 
+> Note: the following nits were flagged by an LLM-based review, please
+> double check:
+> 
+> - After this patch vhost_vsock_set_cid() calls __vsock_find_cid(), so
+>   the only remaining user of vsock_find_cid() seems to be vsock_bind()
+>   in af_vsock.c. If so, the EXPORT_SYMBOL_GPL() and the declaration in
+>   include/net/af_vsock.h can be dropped and the function made static.
+> - #include <linux/mutex.h> is added to include/net/af_vsock.h, but
+>   nothing in the header seems to use a mutex (vsock_cid_lock()/unlock()
+>   are plain function declarations). Is it still needed, or a leftover
+>   from an earlier version?
+
+Both legit, will fix.
+
+> 
+> Thanks,
+> Stefano
+
+Thanks!
+
+-Bobby
