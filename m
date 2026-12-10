@@ -1,47 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897916;
-	b=UP6ZSUE6i3vQAuMX9MbQdwS8rhQPWyfAkD5LawPIa4z8eEXeIa8hYAjv5OZAP8f4t7sM
-	 uaXzStRKR5f1YtmrmXyxiaYU+6HHSmBCP8M6OAnhS0v1jyJ+uQwVUP7CjObtUG66jpD5L
-	 j7EgXOwp/97mLkhTgQNRP3100bofkXT5Jd7ALYqz9IFHi5mwJDroIsI9vQGOz4womXHUK
-	 qKg+HBqeM5dYKnygdX5sZZjrYV5da7wb0kh0t4myHen+txs0JR0APtVtYNgJC/4yBaaG+
-	 rJ123+YeDGWEwgukoYQZjvANR0nYHFAQrYwU4fWZZ21pCUc8s9KgWp/pmRZ2N+q8TOA==
+	t=1796898112;
+	b=hYx+ZUkL6MbEKgfSoNdrsPkOA28cC5hqzM3IULGKV7yNmtaL91Ny1DLw0vZ5yKaF8eg1
+	 mVtxtqChqInB3vaizoXqSWWX7rusYabxVRKii+vCk3vsRNyNQyg4PFIi1b0rfvfpZrbCM
+	 uecLxajrFikUlQ//C2NGTtE2EpC3ZN2EOyA9NKOoTKdnP6nhCi4cZnVWYglb2lSvTcsEz
+	 b2LcLFuLRpTqrKZrEOFVQV0p6LBnP4l/xuZwAJ0rtEOjzE7cUnTDbQayPTKsTRZDyRlbl
+	 8FpFktJYlI9Z1N1IJplDaaAQKkn8d0mT5UGOB81sP/ELRAf9w774zaMdmj654DgpgNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897916;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=EG4xXgWnhkDqdKVKLYTsLOGqXQv2u33/juzeeFU3qBk=;
-	b=35LA0LeGtMf6ZXi/MiZYzrQW/0UAA1n7QXP1edv/+IRPXMr4Czu+qHvO9h7iRlOA17Qo
-	 Y+gt5QIv5/uM/U+5a/FAcdOrQqVnOK2YFZ9BNDpETIqjFJkgnPGTozJ5UqxhKCTqd/7hy
-	 5F7OlyNXQGuYfSeABg2eHT+lK2g7BpJYrEjym2X8ETdcH49G5w2wPttIUPTYb9t8bmRFc
-	 3aWJL52qnCjcLtuPJQVJ/ycC8P3yTVrqt5MqeBF5f/az2RDP5dCNQMHy7xoUrg9JSRoDy
-	 W8pg5HmwdRlEDPHEXEz3ZurinJyRYRsfdEYIimQDXohPmYWSlv8CP7k78qIrnL/3UQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898112;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=+9ZOD34zzOVxuRelOo5ksXQZZNxcwWV2H5r8YVQgOso=;
+	b=QipRliqM0XUKY9Pdw33GbvBp+/0+cN7hrC2c6YjdK52rrRmP5gB7+/cYHlLtQLaLHZ0N
+	 BymEnshKxnpXw60eB+E3Mse+RIBYQFcntPO4VCfZxxs+wd/ADuzahppAFOy/OxWsh594U
+	 9SndfwfYE+pn7wsdvpAWb6xrpFN6qOSw9lhKwDTBC0+osqs0XGIyTsEew1LrjxdC9+m/X
+	 Mw9yAZdnNZBWsR4AjFWzfu/W/Ysw+FsTFL5d2cNH1v5qAJ9CLDxlXfezRe2JZRJE2frPT
+	 VjQUYprBcXdjNTL8dyRSbTHMUWwTk70VONVEPjaT0uk1kV0EYttJs+21kjhfz/m25dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUDZUfcp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JEN/Ub+8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0DB606A33E;
-	Thu, 10 Dec 2026 10:18:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BEF606A31A;
+	Thu, 10 Dec 2026 10:21:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUDZUfcp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B97F1F0092B;
-	Thu, 10 Dec 2026 10:18:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JEN/Ub+8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A27101F0092B;
+	Thu, 10 Dec 2026 10:21:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796897916;
-	bh=EG4xXgWnhkDqdKVKLYTsLOGqXQv2u33/juzeeFU3qBk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=WUDZUfcpG3GkIyFD+51xR8ZHcenuhdRjOAGsm0eBhuA93+Se8ATJk5h6OlI98kbGd
-	 /V2YyzxA3Hp9Yf8WfDmcJ8AXDmFkkytu0GXdEor0Z8hsE4qkjLkkje09qUfijJj23m
-	 A/aOjPoOWmBhUjGu/G6Jx5AGP13//kA+1nfC6wWFAl3ERF56FdGFAtAC1dNB63nlJE
-	 PLC1/GjcGCxfO75SMtf0s+QeaKoNhE5ReyZ/pcfzpZgIJehpLK637gc67/RvxO7Jk0
-	 5RRs5IGayDPMbFBUvXt17ySFSXE4fIbkJc9dd/e5UyXZdWiBXORKXQMtVJlpxLvybe
-	 nI0YkPnXwvFkg==
-Message-ID: <991b57d2-6d62-4bdf-b718-50bd049b0e37@kernel.org>
-Date: Thu, 10 Dec 2026 10:18:26 +0000
+	s=k20260515; t=1796898112;
+	bh=+9ZOD34zzOVxuRelOo5ksXQZZNxcwWV2H5r8YVQgOso=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=JEN/Ub+8WwdYct+Y3ck7dpZHva6BdY3wtpd2q6D3MzzcHARfimxM5oHkOHvf6sHH6
+	 0gISifYwD8asFcCw0HjaDXpCAZFKlPyL3e32oVzpW9sB5s7lsJkLLZrVXK5enLnelz
+	 Kz1WY76M+b2vbt43mhDguUrE05SL1Se66du13jFtdYVSeG4ATuLmq291mk+EVbmcVf
+	 22RCbmMuHUbrX0ccH7Q+xu0MC9GGWbJ/lXIAsclEj6rt1/BVzDXmXfKcY4B4IlfN3P
+	 1GNfgMOxgP6FsN1x5IY8mEwgJEyvR1JzMlOCJx+j4ciyCc9Sz0s6vygV6YqWEVnGuM
+	 CdfYl0rFNVpZQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96C2F381194E;
+	Thu, 10 Dec 2026 10:21:52 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,83 +53,55 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux & module
- BTF
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
- Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Cc: Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
- Jiri Olsa <jolsa@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
- <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
- Nicolas Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>,
- Randy Dunlap <rdunlap@infradead.org>, Sami Tolvanen
- <samitolvanen@google.com>, Shuah Khan <shuah@kernel.org>,
- Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>
-References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
- <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com>
- <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com>
- <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net 0/3] rtnetlink: build full rtnl_getlink() replies in
+ one
+ RTNL section again
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179689811127.2996849.13315708218810293199.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 10:21:51 +0000
+References: <20261129223628.2167924-1-kernel@cbannister.uk>
+In-Reply-To: <20261129223628.2167924-1-kernel@cbannister.uk>
+To: Chris Bannister <kernel@cbannister.uk>
+Cc: edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ davem@davemloft.net, netdev@vger.kernel.org, willemb@google.com,
+ horms@kernel.org, kuniyu@google.com, shuah@kernel.org,
+ linux-kselftest@vger.kernel.org, regressions@lists.linux.dev,
+ linux-kernel@vger.kernel.org
 
-On 12/10/26 2:23 AM, Alexei Starovoitov wrote:
-> On Wed, Dec 09, 2026 at 03:14 PM Andrii Nakryiko <andrii.nakryiko@gmail.com> wrote:
->>> Let's put the VARs into .BTF.inline instead.
->>
->> two different data sets for two different use cases, is it really a
->> good idea to lump them together? I'm trying to understand what's the
->> really disadvantage to separate vmlinux.global set of BTFs, and I
->> don't see much. why not?
-> 
-> In my mind BTF for inline and for globals is for user space debuggers
-> or in case of inline for libbpf re: Jiri's series.
-> 
-> The kernel doesn't use them.
-> So I don't buy size concern of combining two together.
-> 2Mbyte or 13Mbyte mmaped is the same thing for user space.
-> 
-> Also if we start forking such inline vs global now it won't scale.
-> resolve_btfid, sysfs, build system even packaing would need
-> to be aware of such things.
-> Then CI test matrix and kconfig multipliers
-> I'd rather rename vmlinux.inline to .extra of whatever name
-> and keep adding all future things to it.
-> 
+Hello:
 
-That works for me; probably best to do it soon before tooling
-starts to make use of it with current name. We'd need to do it
-for bpf tree not bpf-next to ensure hits 7.4 too I think?> 
->>> Also drop DATASECs. kallsyms has the addresses.
->>> Without the offsets there is nothing to dedup, nothing overlaps, and
->>> kallsyms can stay where it is.
->>
->> for static globals name is not unique, so having offset/address would
->> allow to disambiguate them, no?
-> 
-> idead of encoding file/CU in BTF makes sense to me.
-> 
-> I mainly didn't like datasec because of dedup special cases.
-> If you feel dedup concerns are overblown, then sure.
-> 
-> but vmlinux.global, vmlinux.macros (I'd love if we could store
-> #defines into BTF somehow), and all other future BTF extensions
-> for debugging and for userspace should go into one.
+This series was applied to netdev/net.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-macros would be great; especially great would be if we could
-convert numeric strings into numeric enum values and get CO-RE 
-support (as we have done manually in many cases).
+On Sun, 29 Nov 2026 22:36:25 +0000 you wrote:
+> Since commit e896e5c0734b ("rtnetlink: do not acquire RTNL in
+> rtnl_getlink() with RTEXT_FILTER_NAME_ONLY"), an RTM_GETLINK request
+> that still needs RTNL looks the device up before taking RTNL and sends
+> the reply after releasing it. Both gaps are reproduced on unmodified
+> kernels:
+> 
+> - A reply can be queued after a link notification built from newer
+>   state on the same socket. systemd-networkd applies such a reply as
+>   the current state, which is consistent with the VM boots where this
+>   was found: they lost carrier just after gaining it and got no DHCP
+>   lease. Reported in
+>   https://lore.kernel.org/all/20261129214529.4059732-1-kernel@cbannister.uk/.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net,1/3] rtnetlink: look the device up under RTNL in full rtnl_getlink() requests
+    https://git.kernel.org/netdev/net/c/6bdcf4b4e99d
+  - [net,2/3] rtnetlink: queue the rtnl_getlink() reply before releasing RTNL
+    https://git.kernel.org/netdev/net/c/7228acd58801
+  - [net,3/3] selftests: net: test that RTM_GETLINK answers from the target netns
+    (no matching commit)
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
