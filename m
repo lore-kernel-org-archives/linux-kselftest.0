@@ -1,101 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.21
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796869598;
-	b=5l+Z5FMurTnASJai+VM5BWxfcvU1zeYNkAQ6epAesNzSBJmxBtT5ou2LTU0kIZKhh7Da
-	 Cfms2cHyj56TovJGkKLe+PzwN3i9BpDwmP4CXWyHfeLJjNR7dG8FduFFs5xTlHrLxPYPU
-	 G4LcMnPwXUR8j/nmnhEAtwwMJSY6Jhq86D2Z2NzydlAyPzEtspRZR2avQL75DteR/0gab
-	 Pi6qCXzyWXmUyOw2teJdrlw9OtctGiOe/iimVxdmSMXO+ZSrzsWca7NbTb7l0mDenqDZs
-	 cNr14Dp3j94G9T7aeVQ6dl6PN9GvjNNSEjAfBoDscgnaj5gPW7rRvRVEQJy768ZD8kw==
+	t=1796870239;
+	b=gM01QdOXNXLKHV8FWQTg4w2JlDYgDe1SbQ6LzE67TF9dEk0KQcK5Jmz/k1nzegWDoLzo
+	 EFZoIfx99ACJ2GPDRK5vq+5NSvma4yMBQW8T5U4ZcfSm/vM3c+sq+4REBoagw7u6KXuGT
+	 WD3iKCq9AYrr1lgCxz0JW0lfWRpL+6rvYZKgTgug1PqV5Emk0PYtRuVG/GZBwmIFdpDD4
+	 Hj/H5hicRag8TWiCJiA248VrxQfxsSL0tyW7z5EzML2TxqRjlnJP1dqdjw1M79lIn8vmj
+	 C4jpQhlfWIKbjZJdifliKUPo6pSjmrmd7SDf56GsL3uDgQ9z3E7YUT42ohbh56CfSYg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869598;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=lXXC3hr4NTAAxIIygoojRpwq9RTXb2nxtg2v5WCkwXw=;
-	b=5PRkWJc4MgLfEPw3qlQE8IkfuF4be/ewgVmOZVI0ZIh4KZiKdltUgjuVyFvmftXwish/
-	 qUiVnlnCm5oAbtWuSheLkeO1Y3tPA7NvNwhmttpULok/Tzee7dwmgJWePG6hNccy+ZmqX
-	 BOAWcfyyWMMmP+AB8SpljeGWGs2zjbDhIfDqPOSsuLdMbKEV97WNw/UwHuVLLZDrPCrQO
-	 Mw2O1lzl95o446Zkx8VWcEHi4CAUQv6YbjJkM/XggZIc7L988njQl9CbpCJM8nO8w9F9v
-	 E6JtL+1pnRrueJYZiw670bgP/WXDJ7OkAgx+wtVIko8Ph1EbXlJHRNYIi0f54VqoHTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796870239;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Sie4JW4ZYjTc6laRd9V8MjEVhMTzvnCna1mMPdMbDaA=;
+	b=M+QLiVezxKoHnW/WXZx4jBA3GcuCQJEaDLKbMgSW+mOMQhiVzLdjCosEnOFcIjTknKbo
+	 Km3Os6BvtulMC6xIAADqaGsIbubqkugOhg5A9C+CQTwgdCLiTNSLPrkH0nQDs9LyYpmW0
+	 SMCjB+B2mTLaQ8Shg9pvaVAkHfhVqNkvJXiG6eZXKY88Z8sxNo1Fp5XJ1Wn6kRdunTgVo
+	 HP7iO80xTD2msrviEXTfEN2VqERflfWP1zrVrHutE1C8g72HbhXnkILmGjXAw8QJwTUqk
+	 yJJXasVO+EBHYyPO2kiJEh/iFdVAmjz4fFVQh/JeVLM/0Rxv4yVjpPA1JTnDUtR/+kA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H+x119F2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=L5u2SHRp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.21
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012021.outbound.protection.outlook.com [40.93.195.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C677606A323
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 02:26:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C677606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2DC8606A31D;
+	Thu, 10 Dec 2026 02:37:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2DC8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H+x119F2
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so11713215e9.0
-        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 18:26:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796869596; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rU43afQh00co1P6QArmaKJRqOLHf6NyyXQZdGvRa+tsDWjjrKe4aarqI4urAiRf1aL
-         Hv2wNV0lu0w8xlfMdUu+UfDF4njcnsNejemdGCMI9DxeFCFDQMWImC0QO/Vb1DcXKSGm
-         4JyW7Qq9xhrhKNiMNx0obfkAWw0E0wVteNf22AwvRFGbiaS4ZSOe7wivYBO+bRovu5ry
-         E6+TDBCzrIziQ3eaCAADlKOFwxIp6AB75+N1aicvx5XrbXhSoA4sKa0GTm/yswfMBzag
-         u3l3gp398Rfh0nEFVg2KFwD6YNDoyGgXnLNzZgl7xdlBpnUakRM4F6KwDE4LQiRqKK5D
-         goRA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=lXXC3hr4NTAAxIIygoojRpwq9RTXb2nxtg2v5WCkwXw=;
-        fh=Sq6IOxg7PfdZAOkUPCVhFhJ5y4xY624xKTB9QxFPths=;
-        b=mQXW3mMHRrfj9yr8gAkY5XBeqd33o0FRNgslv1gHs5tNZuPtOR9zG/FE+tlQk8uv0d
-         3fTuTfK+fl0CBznipLjyP9E+i6VipcDL73G03MWFonE3aJjsLPcO0HPc9P1nIXLLLA+F
-         XDbGAwVSvb1lSKmN2P1PPuYN288tPaYF+1dfDUSekxxALiCJjITffUxhfHGYlrtMe478
-         Gm29LdVouXsJr8ai+INIkibgJqBPRxs+bqm4SXSffWinUxIS9Cd251dfYAqZ5uL1Csf2
-         /x0IcUDx2wJu8MWzt3XWpwaNktiEMBheS3ol47aVFeitYG2p+sXckaH3iy+u/bBW8wCo
-         JB3w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796869596; x=1797474396; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lXXC3hr4NTAAxIIygoojRpwq9RTXb2nxtg2v5WCkwXw=;
-        b=H+x119F2J/F8uhn5L46Z+mKEBzB2wPAsX0zI/JdW8LIbt4T3ZutP1k3BDbouq2Oew7
-         RnKqAWA7hpdal/+suSGa9+EU2YT+NCE+CWxPEskX956YUYRsNUQ8xLDqPCTq6CNY/b+g
-         ErdprQd/n/P6qfacX20HMIu8jd4hA4koK8Qpqj5gPJyYHpnJKWiLv19FmnYD4c4nghnN
-         ZJTPsq6Q5dHvsEowXQ1fy5LgoqJkHBOIRTS9G3KM1gZXkgKgSdr3XGpNH4v+72ENLFPU
-         TNwkQpbZ9ryRZuiNA63cE1NwBAkrsYUXshE9ZpnIHbo782Zhb2M9pXxqyzyVEnVmvoAN
-         pt8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796869596; x=1797474396;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lXXC3hr4NTAAxIIygoojRpwq9RTXb2nxtg2v5WCkwXw=;
-        b=JR5uiWknDKvtMWw23YG7H8VLa29AZrRvmEEdpNJA8BQYphwXN/RunmnHXaYTEqxp5N
-         5SLS7EcFfxJrx3qM1I+JFQYD8lBWv0jjhgFn0ORjxHqywOoNiDfGwDZJY86S5lHQxS3L
-         QgkaepslFZ02c4kUY7pynMWYoh65jyaYHz2RQWKdTWWoFP1Qa8HcSrwKrU+DhQ8leD6B
-         GkcorunFTVaRp6up/lXwQA2V937Uqxnn78wpElFW5TmjCZgovkhCcwO/wi5iwonBAZCq
-         DF7TkU6gZUReXx33zMOx9DYOm18sexn3Tu4N4iNRYvIc6tkhX9V8szOiwKtoLolxNraa
-         D1sg==
-X-Forwarded-Encrypted: i=1; AL+hErESt8hHbgYTyOzdD5g2CQS2qJ9U6XB+eHpJGvxi/3IuZJqjSqAkwpBuwi09+4n8PRiKgVD9lLwGYebpMxaE7p0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8gW/XV2T7hDDDnVsQh8h9+u/TE++WLStCSqT5z8LN6aVRCwu7A
-	/sPm3ySI9Na6WwA5Lx3CmZkATnHavMneFYDza426P/Oy30vEXpKQWu0yTqaoVEfWEFyQO8tAWo9
-	Y1+ebQabr0imWHI6Kv+aiOaQDFPDA1fs=
-X-Gm-Gg: AZFdTZfFYFsY3UkwCQD8cMibVp1magKE0sv39JQGGUULpdt5WlXqWJYOCXGWZwze0Yh
-	5op6FgMv6yNfq1Qq+gcwoVZYn4EZsv0epvjJFue1ad5JVqxSr/EkDtRYyy/Xjuqzvpx8fTwD3tx
-	C9ZhKK8Wo7+2Lc4Fm9PA5Hcr5isPcREgljDD1pvgxDxUEcqmu4tv0FAWc2aa5jk/pwxOPMsM+g9
-	4HWnNuy4CdLk79wNmqYV0C+HM9raKIjnBxtni+d9dK40jxPkEC9boEO/m21ZtjQA/h2vp316ApO
-	rNjIz0wLC7q5VNlYcCxjXq08pU9z6TmwxccbJQ/agWdDyb9cZr7PxSCYFNfRkI2/KeZi/aiw9h8
-	Gaiv2sKzmf0uLuwWqKUycJJNi9YK0a3i4ykC2Sq+QN5nhGbMjzX4X6Ex00JymMO+i+vDdAFTY6y
-	Vw8fq+mFCM96Dy84afj3sB6y1yW/vnWlUf9irwmkCA4RE6nC8jAYg0RA==
-X-Received: by 2002:a05:600c:3553:b0:4b7:6b96:e431 with SMTP id
- 5b1f17b1804b1-4bc0ed2841dmr91648955e9.28.1796869596050; Wed, 09 Dec 2026
- 18:26:36 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=L5u2SHRp
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=b6jq4Y4uc/vUl3VppDu0QhFwQ9X9a1wGjOy39yE1UOpqwUIF8khXWu0Ijpvo9hkaGDEPWw42ywif7585lMfGD4j6MFXrDE0+SK8gzqlQCvDaIgtF8zI5X9nd5kVudJsj5v4SJk/yOihj/skScNGirH1w/kIdZjraxQ7/s28g9lN1TT35aCmiWDd7S7f3zz1Yk3qawUlOsWv054Dfpi1JtheL9O5KUSZQudCGjVJjPDtOuyy5m9bMlP66Bsoge9GhGb9u+m+Ncz+EUrdFzJe1BAi6qSmKvYoVMh1oz/5+UwT7J4Z2LrtTCMQsZOI7PslgOOHz+VVzIAJWeIbegkUgtg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Sie4JW4ZYjTc6laRd9V8MjEVhMTzvnCna1mMPdMbDaA=;
+ b=aOydCfZTogPgUti8gVC7Lgg+GcS9/Gd+zk0BoVte3sbR676G+pwNReKULHetAJl6jTNVdK4ydg/WMYn1VMMShkQk/J74lHqTWjmd/dkH/EXW5oGVea8UBACx+gLWMT98AVc2xNvEow9JK7itD0hNdRn9ye5CyL+TJscWOO7Kqv7cn3OsNXr8z6OoYMGtqK8tBR25TRLs7VSqjL3myNAbnyEwJ5Go6O+bbEBbdTgaCH3QFLGkCM91lF6y4Ygf5hCyuFxFV+x6EZEBmDHv3n8NtoV8hvq0Ra6wanXEITe34MO6Vs7Z0ZW6klTRTg9AQ6cqNJnNCIcvqlpFtLPQ2ahXLw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Sie4JW4ZYjTc6laRd9V8MjEVhMTzvnCna1mMPdMbDaA=;
+ b=L5u2SHRpfk1vkO67Ux5MKd6ihVEABfL4e41qfryPUJ490eC71lfPSI2YZiwcD+lyNGBosPmClPWQGgDGsqGlOg9MJW8d8aXsmd/NwuixRj7OazvuAfvBWyQuXRFzOJchHizlhfQa9IJLoTjXuFpx8QJ69vvdK9E0Unhj1d9kGAiKnFQYlRnOpCXv27572DDNMOu292QIvQiOIXbiY78GqOJXLtW1M7VdshwAiwqv5TKJD8RrLdM67iDbk6foDG939lPoEmWikH65RbkToDjfIqIcBDnInKotKmYs7UgCQX6AEyS9Q8CtZEtWFm4NWa/5YorBvl9LL9LBtyYBQ1ODDA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CH3PR12MB9730.namprd12.prod.outlook.com (2603:10b6:610:253::9)
+ by PH7PR12MB5807.namprd12.prod.outlook.com (2603:10b6:510:1d3::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 10 Dec
+ 2026 02:37:15 +0000
+Received: from CH3PR12MB9730.namprd12.prod.outlook.com
+ ([fe80::843d:c1f0:b2ed:4128]) by CH3PR12MB9730.namprd12.prod.outlook.com
+ ([fe80::843d:c1f0:b2ed:4128%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
+ 02:37:15 +0000
+Message-ID: <8214d1c2-7127-42fa-8c0b-4bb1a9e24b51@nvidia.com>
+Date: Thu, 10 Dec 2026 13:37:07 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 0/3] taskstats: complete TGID accounting and a
+ lifetime task counter, v18
+To: Bradley Morgan <bradley.morgan@linux.dev>, akpm@linux-foundation.org
+Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org, bsingharora@gmail.com, oleg@redhat.com,
+ cyyzero16@gmail.com, thomas.orgis@uni-hamburg.de, shuah@kernel.org
+References: <20261209162423.843454-1-bradley.morgan@linux.dev>
+Content-Language: en-US
+From: Balbir Singh <balbirs@nvidia.com>
+In-Reply-To: <20261209162423.843454-1-bradley.morgan@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: ME4P282CA0009.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:220:90::19) To CH3PR12MB9730.namprd12.prod.outlook.com
+ (2603:10b6:610:253::9)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,303 +99,157 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
- <20261201161815.1637481-4-kunwu.chan@gmail.com> <3586a02b-90b6-4327-a7a1-b570e4b9bf99@paulmck-laptop>
- <d672ccf1b72ce44a74cf689fc2db9f08166b55f8@linux.dev> <CAN_Opa-bg3qot4VjnxQ4uEO2qrUx7hYM+ABjZpyzCcZQ6k70MQ@mail.gmail.com>
- <7815886f-cc97-407d-bd57-e3a92fb254f2@paulmck-laptop>
-In-Reply-To: <7815886f-cc97-407d-bd57-e3a92fb254f2@paulmck-laptop>
-From: KunWu Chan <kunwu.chan@gmail.com>
-Date: Thu, 10 Dec 2026 10:26:23 +0800
-X-Gm-Features: Aa3M54qZTQx-p-cPOXbsigUJ3oLdTZ6CZb4dXJ48MqGXYmrW_lxuFrXnorAUjAI
-Message-ID: <CAN_Opa8LywVZof5WDMX5c75hnSff0iHJ0Qg5d9qvo9_MOwgmFw@mail.gmail.com>
-Subject: Re: [PATCH 03/17] srcu: Try idle expedited GPs in the caller
-To: paulmck@kernel.org
-Cc: Zqiang <qiang.zhang@linux.dev>, rcu@vger.kernel.org, dwmw2@infradead.org, 
-	jiangshanlai@gmail.com, josh@joshtriplett.org, work@onurozkan.dev, 
-	rostedt@goodmis.org, mathieu.desnoyers@efficios.com, dave@stgolabs.net, 
-	jfern@kernel.org, frederic@kernel.org, neeraj.upadhyay@kernel.org, 
-	boqun@kernel.org, urezki@gmail.com, puranjay@kernel.org, shuah@kernel.org, 
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR12MB9730:EE_|PH7PR12MB5807:EE_
+X-MS-Office365-Filtering-Correlation-Id: 76c9ec1a-82cc-49a2-87d5-08df5666806b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|11063799006|6133799003|18002099003|22082099003|261009223027099003|261022105027099003|261022075727099003|261028144727099003|10067099003|261026140227099003|56012099006|261026121527099003|261021121427099003|261102123227099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info:
+	8wE81E3v69sKox2QE801KkggnKqp1XfKB4NYRPQrFDcdsKSSu8vuzkDgPnh+POO0dSG1tfgwtMr69inE8zpNSOw5xNG++qKDRvuJQd7fylaGuKvTCX+mkgTxohEKTt2SdOh9bLWNraBmgCfl+XmHwBFUKUn5rzaL/qQHGmGUg0o8aQa/2924+VR4vQU3GYetv8Zq5LdEMv0dGBHvmvNdTXY1j+5h3KPEZgL1LBha+ddki59UHR5lqPUDlqfIJldYoy7N9wngpf+OA05eNBGOpwbZ+99AykZcoHd2rQjbC6/mNZNiHoAGU1kL4sBXKuSzwoRpDgfer3g1CCr7eOWEzw9CAZWMcrqciAfCNWRb0foHqV2jAPqgg/URbB4BkWtBI8I8n5Tba1rgxxiH7pnF1ARlR4SOe2NRlXqc6ht6/S4FlcZ/ySLQhrhbkVbOF8HRe1ZJBb5YN+M7ezvUaJlz5ULPU63AwDOpVBSyQQbDI+756jflUDvWI7f7VcQ05HE4A7QVX9XK3IkCRLfRp0lxqimQM7Xe5Z9NW9aIEiCMeWS7uaB0eCx2ZwGBPDOlkD3CNvSOQiSKQ2sxpVADmbMxzi3C2b7sTFabPQ7IoUz6s0H9wpujD4P/cXNBGz1UQU4k4zJBPXZo+rFCDvDw8PbjJ6slEJAkrMpSk6FH5y/PHoM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR12MB9730.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(11063799006)(6133799003)(18002099003)(22082099003)(261009223027099003)(261022105027099003)(261022075727099003)(261028144727099003)(10067099003)(261026140227099003)(56012099006)(261026121527099003)(261021121427099003)(261102123227099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?b0E3Ui9Zd3ZuN3VsSWFQQkpXc1JvTmhCbE4zZm1KTkxab0VIeUlBUSt2NUJz?=
+ =?utf-8?B?cmhaMWV2VXU1NVUzOUpocGZoY1B6RHNXMEhxdmpjM2hpdDAwdHVyeTkvWSts?=
+ =?utf-8?B?SEQ3bng2VVBFOG9HU09PaXZ2amVzTjBtNkIrWlVvSjVpME5VeCtNVkpCRklj?=
+ =?utf-8?B?OUZFeFBIWG1zcnJCNDk2RWtxNXkyMjdIQzdHS3B1bW5haTZublhCN3VKemtw?=
+ =?utf-8?B?MHNoK2ZWN0pIaE9HcjFwYkNrNC9oWVZnRU56ZUhHbTY2bVBLUHJ2Y0wwQkVN?=
+ =?utf-8?B?N1RpSWN6ckJwelgveG42QWFwK0kwMjJUR1AxaUNUSTJOZGZoNTJKZ1F3S2xC?=
+ =?utf-8?B?dW1kOG5uazhodUUzRmxlVTlBcWJYUG15akRiOUpzeXI0c2o2WjNwanBWRUMx?=
+ =?utf-8?B?NzhKM2FhTGprSnNsbHpmTHRVblIweFJXVlQ2RWJYSmpncWRnUW9oZm1xOWhr?=
+ =?utf-8?B?eWswelJMMFpucC9yTld3ME5LaTUvVSs5VTN3TzBGQzhBYzRtRlRrY1hRU3BK?=
+ =?utf-8?B?ZHRGaVJIL0JJdktTQnU5RnpFS1pqNXpXcTNNeUN0bXhQbjZ6bStVcGdVZ3do?=
+ =?utf-8?B?blR6OENTWHNiZUVpemc1dmJRUDJWYlRudjNldDc2RlRpbGc5VVVZNHpjNEdo?=
+ =?utf-8?B?OHNhSjZPb0hRMGM5UGszbks0aEhOeDhxNmdaNUtVR0ltUmtHU0xEcXQzUVNF?=
+ =?utf-8?B?OVFDYnZjSnR2QTVXazlQeVB4QjFudUNFWG0rZnRDSUpqV0xydG1ZRmdUdy9l?=
+ =?utf-8?B?Y2E3S3ljeXoxYnRvcjl6eDRKM2ptVnVGc2tPbHFxaWJUOUYrSGNWL0F1VzFS?=
+ =?utf-8?B?ZUdrSHlRNU9TZ3orSFZxMUdDUWtBa1kzT1RLV0VtRW96N2Q2azcwN0k1VnRI?=
+ =?utf-8?B?S3dKdk52R3JXSDdtY1RWOSs2blgwYkg5RW5WNk1nMndnSysxQzYvYlpIQnNZ?=
+ =?utf-8?B?UXUzUm85cDJQYXBsNEpsWXpja2JkSjBldERCdFY5MFFPN1REL0dYdXBUemRI?=
+ =?utf-8?B?R09nQTh3RzNMb1cwSTJhdWJpcEtibW51bUZmWUFneXFabjd2WmYrWko3Wktz?=
+ =?utf-8?B?bnhqVEhUV1MrN3FWMElXVVYxbGMraGJ2SnQ5Uzd1OU4xZE5wWUJHTUE5UXNk?=
+ =?utf-8?B?am92aGhVV1JuL3c1QUNqZTU1aGZMdSt4UkNRTVprVGRYeFlwNkI1VGZVclBp?=
+ =?utf-8?B?ejkwckNTa3NDY2JkaE0vRXhKTnMxaVBDNHZWOTNvSStFZ2pVaVB0VFFYQ1Rz?=
+ =?utf-8?B?M0FuRDhpeGZldllldWlVNXFRWWRuQkpTeGp0VEhaT3Y5eW9zeU1peDNUbGk4?=
+ =?utf-8?B?d3Y5dFpTVk1zN3Uxa0xBc1N6NWIrZElNa09HMmYvUkhoZ3Q2Z1BJODAwOWFF?=
+ =?utf-8?B?ZHVnTi9Pak95am91YWVMV2pLUmZKYlY3SFplRVdjcjVoSkJTOWgyZTYxWUtq?=
+ =?utf-8?B?MkVSZUlRN3IzeTZCa21WTFp5Y1dVNWtBRmdaTWtDaXlLbTdFSk1JaFV1Lytu?=
+ =?utf-8?B?STh2OEtmMG9YL3B5K2g3MlRFTHlaS1VSaGlaWldVR0R0dXJrYjNlRHpFOHdn?=
+ =?utf-8?B?Z1dzWmdiM01QYUpQOUNHcHVFdTIzYUEzdVRJOTBiMlVNQS8vMUxEL2hIeDFq?=
+ =?utf-8?B?cDZMQVlUQ2ZBNURMUXRObDhTYjBpZUU0bEhHcHBCMjFRTzdlUHc2U0dzR2ky?=
+ =?utf-8?B?Zm1CdXFOTXpFK2lSSkZXV2FDaUdrUENEVWJzYjgrTG14Z1N1dDd6ZjdwbUR3?=
+ =?utf-8?B?eVRPaERnVWFuMWJka2kxZDRDbjVyYWM3M1d6WW5waUdWdVBIcVB3VE5oRTVY?=
+ =?utf-8?B?Qnp5dUJjUUFBajZ0c1lvV0l4S3hmUnE4RFJIaTcyc3UwYlV4aENjSGwxMWZj?=
+ =?utf-8?B?cHZDaGErN2Vyay83ZEZkNlZFWERtOEJMMG5FNGVFM0tva3NWMGI4ZlFVQ2NJ?=
+ =?utf-8?B?WUpZYXBmeEV6bDFPUS9aUjZmMlV1ZW5wMmo3cDI1OTBqRTkya2VZT0MwTGx3?=
+ =?utf-8?B?dWdPUEdhQ1BESGMwTzJwOHFjakw1bHlURDdyVkFReWVra1RLYVhVSFJ1cllq?=
+ =?utf-8?B?cTlFb0p1ODc1M1NIWWpEbjhZT3JwMFdWSXl4U0pXeGNCeUc4QTlKbWZ5RmdH?=
+ =?utf-8?B?Y0QvbmV2bmlWS09Qak9RMDIyTEoxcnU2U29oUGtJdnVEeGFuc0IrQ1M5Qkxk?=
+ =?utf-8?B?VGJnZXBmUFlzc0lheDdUTzhnbDdkYjZpOXNpd1F3NWFCMDR6akZZdmMxZG5W?=
+ =?utf-8?B?SXA1N3VuWDZCUWVGbTVacERacWhKU1VtTjZ2ck5PdDZSRE1wVUxaZm0wUHZP?=
+ =?utf-8?B?cktsTkJHeXVlSDBISTdVWmJWS1FZR1lqMTBaRVJnRy8rdFRYYy81QT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 76c9ec1a-82cc-49a2-87d5-08df5666806b
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR12MB9730.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 02:37:15.1837
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: WS6pmb/X7/NrASJJ92b3mTaP3cMHTszxuDCUEtoG8Ndx2Ep8X2uc246YvyBalwdbVRtS33sjCpUpRoruJYzx9w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB5807
 
-On Wed, Dec 9, 2026 at 8:41=E2=80=AFAM Paul E. McKenney <paulmck@kernel.org=
-> wrote:
->
-> On Tue, Dec 08, 2026 at 05:50:31PM +0800, KunWu Chan wrote:
-> > On Tue, Dec 8, 2026 at 9:27=E2=80=AFAM Zqiang <qiang.zhang@linux.dev> w=
-rote:
-> > >
-> > > >
-> > > > On Wed, Dec 02, 2026 at 12:18:01AM +0800, Kunwu Chan wrote:
-> > > >
-> > > > >
-> > > > > Avoid the completion callback round trip for expedited GPs that c=
-an
-> > > > >  finish in the caller. If the cookie is already complete after ta=
-king
-> > > > >  the locks, return. When starting a GP, scan each retired rank on=
-ce
-> > > > >  and use normal GP completion. The fastpath preserves the guarant=
-ee
-> > > > >  that a cookie obtained before synchronize_srcu_expedited() polls
-> > > > >  complete after it returns.
-> > > > >
-> > > > >  Disable preemption before taking either mutex. On a scan miss, q=
-ueue
-> > > > >  irq_work before unlocking because the fallback callback may need=
- a
-> > > > >  later GP.
-> > > > >
-> > > > >  Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
-> > > > >
-> > > > This generally looks good, but could you please take a look at Sash=
-iko's
-> > > > feedback for this patch?
-> > > >
-> > > > https://sashiko.dev/#/patchset/20261201161815.1637481-1-kunwu.chan%=
-40gmail.com
-> > > >
-> >
-> > Hi Paul.
-> >
-> > Sashiko asked:
-> > > Does calling __srcu_gp_end() here still wake a kworker on the boot CP=
-U on
-> > > every fastpath grace period when ss_state is SRCU_SIZE_SMALL?
-> >
-> > When the caller starts and completes a SMALL GP, __srcu_gp_end() tries
-> > to queue callback work on the boot CPU even if the list is empty.
-> > With 16 spaced calls from a non-boot CPU, I observed 16 worker wakeups
-> > and 16 IPIs. In a separate case, I kept the boot worker busy so the
-> > work stayed pending after the first enqueue. Only one of 32 attempts
-> > queued the work, with no associated wakeups or IPIs.
-> >
-> > For v2, I plan to trylock the boot CPU's sdp->lock after publishing
-> > GP completion and skip queueing only if the callback count is zero
-> > under that lock. The prototype made no queueing attempts in three
-> > runs of 64 GPs each with no callbacks. In separate tests, callbacks
-> > submitted on either side of the check targeted a later GP and ran
-> > after it completed.
->
-> Sounds good, looking forward to seeing what you come up with.
+On 12/10/26 3:24 AM, Bradley Morgan wrote:
+> Hi all,
+> 
+> So this is a RFC, not a PATCH series yet. Dont apply it as is.
+> The semantics are the bit I need shooting down first, before
+> this becomes a real series.
+> 
+> It picks up the March thread from Thomas Orgis and Yiyang Chen.
+> Thomas wants a counter for total tasks over the group lifetime,
+> plus the missing fields filled, so he can get per process CPU,
+> memory and IO from TGID exit datasets alone instead of counting
+> every thread himself. Yiyang said in March that his retention
+> patch only covered ac_etime, ac_utime, ac_stime, nvcsw, nivcsw
+> and delay accounting, and adding the other fields makes sense as
+> a follow up, with a minor refactor to reuse the PID accounting
+> code.
+> 
+> Link: https://lkml.indiana.edu/2603.3/10973.html
+> Link: https://lkml.indiana.edu/2603.3/13249.html
+> 
+> You would be wondering why the TGID record is still thin. Right
+> now, in torvalds HEAD at b83b037f934ea2bca81cc159e11e6814bb435ac7,
+> tgid_stats_add_task() only accumulates delay accounting plus
+> ac_etime, ac_utime, ac_stime, nvcsw and nivcsw. The PID path fills
+> a lot more through bacct_add_tsk() and xacct_add_tsk() and
+> exe_add_tsk(), and none of that reaches the TGID record. So a TGID
+> query or exit notification still has zero in ac_minflt, ac_majflt,
+> coremem, virtmem, the highwater marks, the read and write stats,
+> and ac_exe_dev and ac_exe_inode. TASKSTATS_VERSION is 17, and
+> there is no lifetime counter field anywhere in struct taskstats.
+> Thats the gap, or something.
+> 
 
-Thanks. I've included the SMALL change in my v2 tree.
+We intended tgid to be accumulative for time/ctxsw stats. The core idea
+documented in taskstats documentation was
 
->
-> > > >  Thanx, Paul
-> > > >
-> > > > >
-> > > > > ---
-> > > > >  kernel/rcu/srcutree.c | 113 ++++++++++++++++++++++++++++++++++++=
-+++++-
-> > > > >  1 file changed, 112 insertions(+), 1 deletion(-)
-> > > > >
-> > > > >  diff --git a/kernel/rcu/srcutree.c b/kernel/rcu/srcutree.c
-> > > > >  index 16b1a6b677e1..d7773825e814 100644
-> > > > >  --- a/kernel/rcu/srcutree.c
-> > > > >  +++ b/kernel/rcu/srcutree.c
-> > > > >  @@ -588,6 +588,25 @@ static unsigned long srcu_readers_unlock_id=
-x(struct srcu_struct *ssp, int idx, u
-> > > > >  return sum;
-> > > > >  }
-> > > > >
-> > > > >  +/*
-> > > > >  + * Check the inactive rank once under srcu_gp_mutex. Retirement=
- limits
-> > > > >  + * late increments for the wrap bound in srcu_readers_active_id=
-x_check().
-> > > > >  + * Reject SLOWGP even without PROVE_RCU.
-> > > > >  + */
-> > > > >  +static bool srcu_readers_inactive_check(struct srcu_struct *ssp=
-)
-> > > > >  +{
-> > > > >  + int idx =3D !(ssp->srcu_ctrp - &ssp->sda->srcu_ctrs[0]);
-> > > > >  + unsigned long rdm;
-> > > > >  + unsigned long unlocks;
-> > > > >  +
-> > > > >  + lockdep_assert_held(&ssp->srcu_sup->srcu_gp_mutex);
-> > > > >  + unlocks =3D srcu_readers_unlock_idx(ssp, idx, &rdm);
-> > > > >  + if (rdm & SRCU_READ_FLAVOR_SLOWGP)
-> > > > >  + return false;
-> > > > >  + smp_mb(); /* A, pairs with the readers' B and C. */
-> > > > >  + return srcu_readers_lock_idx(ssp, idx, false, unlocks);
-> > > > >  +}
-> > > > >  +
-> > > > >  /*
-> > > > >  * Return true if the number of pre-existing readers is determine=
-d to
-> > > > >  * be zero.
-> > > > >  @@ -1693,8 +1712,96 @@ void call_srcu(struct srcu_struct *ssp, s=
-truct rcu_head *rhp,
-> > > > >  EXPORT_SYMBOL_GPL(call_srcu);
-> > > > >
-> > > > >  /*
-> > > > >  - * Helper function for synchronize_srcu() and synchronize_srcu_=
-expedited().
-> > > > >  + * Try one reader-free GP without waiting for mutexes or reader=
-s.
-> > > > >  + * Take both mutexes before GP start to exclude an older callba=
-ck tail.
-> > > > >  + * Disable preemption across both mutexes to keep the GP moving=
-.
-> > > > >  */
-> > > > >  +static bool srcu_expedited_fastpath(struct srcu_struct *ssp)
-> > > > >  +{
-> > > > >  + unsigned long cookie, flags;
-> > > > >  + int cpu;
-> > > > >  + int ss_state;
-> > > > >  + struct srcu_usage *sup =3D ssp->srcu_sup;
-> > > > >  +
-> > > > >  + if (!srcu_init_done || rcu_scheduler_active !=3D RCU_SCHEDULER=
-_RUNNING ||
-> > > > >  + (READ_ONCE(ssp->srcu_reader_flavor) & SRCU_READ_FLAVOR_SLOWGP)=
-)
-> > > > >  + return false;
-> > > > >  +
-> > > > >  + /* Pending callbacks are a hint to use the worker. */
-> > > > >  + for_each_possible_cpu(cpu)
-> > > > >  + if (rcu_segcblist_n_cbs(&per_cpu_ptr(ssp->sda, cpu)->srcu_cbli=
-st))
-> > > > >  + return false;
-> > > > >  +
-> > > > >  + /* Reader hint. Ordered scans follow GP start. */
-> > > > >  + if (srcu_readers_active(ssp))
-> > > > >  + return false;
-> > > > >  + cookie =3D get_state_synchronize_srcu(ssp);
-> > > > >  +
-> > > > >  + preempt_disable();
-> > > > >  + if (!mutex_trylock(&sup->srcu_gp_mutex))
-> > > > >  + goto out_preempt;
-> > > > >  + if (!mutex_trylock(&sup->srcu_cb_mutex))
-> > > > >  + goto out_gp;
-> > > > >  + raw_spin_lock_irqsave_rcu_node(sup, flags);
-> > > > >  + if (poll_state_synchronize_srcu(ssp, cookie)) {
-> > > > >  + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-> > > > >  + mutex_unlock(&sup->srcu_cb_mutex);
-> > > > >  + mutex_unlock(&sup->srcu_gp_mutex);
-> > > > >  + preempt_enable();
-> > > > >  + return true;
-> > > > >  + }
-> > > > >  +
-> > > > >  + ss_state =3D smp_load_acquire(&sup->srcu_size_state); /* See i=
-nit_srcu_struct_nodes(). */
-> > > > >  + /* Keep per-CPU sequence maintenance in the normal driver. */
-> > > > >  + if (rcu_seq_state(READ_ONCE(sup->srcu_gp_seq)) !=3D SRCU_STATE=
-_IDLE ||
-> > > > >  + ULONG_CMP_LT(sup->srcu_gp_seq, sup->srcu_gp_seq_needed) ||
-> > > > >  + !((sup->srcu_gp_seq + RCU_SEQ_GP) & counter_wrap_check) ||
-> > > > >  + (ss_state !=3D SRCU_SIZE_SMALL && ss_state !=3D SRCU_SIZE_BIG)=
-) {
-> > > > >  + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-> > > > >  + goto out_cb;
-> > > > >  + }
-> > > > >  +
-> > > > >  + smp_store_release(&sup->srcu_gp_seq_needed, cookie); /* See sr=
-cu_funnel_gp_start(). */
-> > > > >  + WRITE_ONCE(sup->srcu_gp_seq_needed_exp, cookie);
-> > > > >  + srcu_gp_start(ssp);
-> > > > >  + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-> > > > >  +
-> > > > >  + /* Match the scan and flip order in srcu_advance_state(). */
-> > > > >  + if (!srcu_readers_inactive_check(ssp))
-> > > > >  + goto out_reschedule;
-> > > > >  +
-> > > > >  + srcu_flip(ssp);
-> > > > >  + raw_spin_lock_irqsave_rcu_node(sup, flags);
-> > > > >  + rcu_seq_set_state(&sup->srcu_gp_seq, SRCU_STATE_SCAN2);
-> > > > >  + sup->srcu_n_exp_nodelay =3D 0;
-> > > > >  + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
-> > > > >  +
-> > > > >  + if (!srcu_readers_inactive_check(ssp))
-> > > > >  + goto out_reschedule;
-> > > > >  +
-> > > > >  + /*
-> > > > >  + * Contention can set ALLOC during a SMALL GP. Both states queu=
-e
-> > > > >  + * callbacks on the boot CPU. Leave allocation to the worker.
-> > > > >  + */
-> > > > >  + __srcu_gp_end(ssp, false, ss_state);
-> > > > >  + preempt_enable();
-> > > > >  + return poll_state_synchronize_srcu(ssp, cookie);
-> > > > >  +
-> > > > >  +out_reschedule:
-> > > > >  + /*
-> > > > >  + * Hand off this GP before unlocking. The caller's callback
-> > > > >  + * may need another GP.
-> > > > >  + */
-> > > > >  + irq_work_queue(&sup->irq_work);
-> > > > >  +out_cb:
-> > > > >  + mutex_unlock(&sup->srcu_cb_mutex);
-> > > > >  +out_gp:
-> > > > >  + mutex_unlock(&sup->srcu_gp_mutex);
-> > > > >  +out_preempt:
-> > > > >  + preempt_enable();
-> > > > >  + return false;
-> > > > >  +}
-> > >
-> > > If srcu_expedited_fastpath return false due to srcu_readers_inactive_=
-check()
-> > > return false, the synchronize_srcu() need wait for at least two SRCU =
-GP.
-> >
-> > Yes. By the time either scan fails, the caller has already started a
-> > GP. The worker takes over that GP, and the fallback queues
-> > wakeme_after_rcu and takes a fresh snapshot for it. The callback needs
-> > at least the next GP, so the call spans at least two GP completions.
-> >
-> > I plan to keep the fallback in v2 and document that cost. I tried
-> > polling the original cookie once after dropping the locks and
-> > re-enabling preemption. In both SCAN1 and SCAN2, this avoided the
-> > fallback callback if the worker had already completed the original
-> > GP. If it was still in progress, the fallback waited for the next GP.
-> >
-> > Zqiang, do you see a simple way for the caller to wait for the
-> > original cookie while that GP is still in progress?
->
-> One possible trick is to let ->srcu_gp_seq_needed and friends
-> communicate what is required.  Of course, some care would be required
-> in synchronization.
+"When a user queries to get per-tgid data, the sum of all other live threads in
+the group is added up and added to the accumulated total for previously exited
+threads of the same thread group."
 
-The fast path already records the expedited GP request before it
-starts the GP. On a scan miss, the caller now registers a completion
-under srcu_gp_mutex before queueing irq_work. The worker picks up
-the completion pointer under the same mutex and signals it after
-finishing that GP. The caller then checks its original cookie.
 
-I tested both orderings for SCAN1 and SCAN2, with the worker
-signaling before and after the caller started waiting. In all four
-cases the original cookie was complete when the caller returned,
-and no fallback callback was queued.
 
->
->                                                         Thanx, Paul
->
-> > Thanks,
-> > Kunwu
-> >
-> > >
-> > > Thanks
-> > > Zqiang
-> > >
-> > > > >  +
-> > > > >  static void __synchronize_srcu(struct srcu_struct *ssp, bool do_=
-norm)
-> > > > >  {
-> > > > >  struct rcu_synchronize rcu;
-> > > > >  @@ -1716,6 +1823,10 @@ static void __synchronize_srcu(struct src=
-u_struct *ssp, bool do_norm)
-> > > > >  }
-> > > > >  might_sleep();
-> > > > >  check_init_srcu_struct(ssp, false);
-> > > > >  +
-> > > > >  + if (!do_norm && srcu_expedited_fastpath(ssp))
-> > > > >  + return;
-> > > > >  +
-> > > > >  init_completion(&rcu.completion);
-> > > > >  init_rcu_head_on_stack(&rcu.head);
-> > > > >  __call_srcu(ssp, &rcu.head, wakeme_after_rcu, do_norm);
-> > > > >  --
-> > > > >  2.43.0
-> > > > >
-> > > >
+
+> Patch 1 adds __u64 ac_tgid_tasks at the end of struct taskstats
+> and bumps TASKSTATS_VERSION to 18, in include/uapi/linux/taskstats.h
+> and in the tools copy, which is identical to it. Patch 2 fills
+> the missing fields in tgid_stats_add_task(). Patch 3 extends the
+> selftest in tools/testing/selftests/acct/ to pin the new fields
+> down, version, counter, and group walltime, on top of the existing
+> CPU non regression check.
+> 
+> The semantics, so you can shoot them down now. Counter counts
+> threads ever created in the group, not threads exited. That is
+> what Thomas asked for, and it is the number that lets him get
+> tasks per process from a TGID exit dataset alone. Highwater is a
+> max across the group, a sum would be nonsense here, and it
+> matches how the 2007 code treated it. Coremem, virtmem and the
+> IO stats are sums, same as the PID path does per task. Exe dev
+> and inode come from the group leader, that is the process binary,
+> and it is the only exe a thread group has. Group walltime in
+> ac_tgetime is set from the group leader, not summed, every thread
+> in the group shares the same leader so the value is the same
+> whichever thread sets it.
+> 
+> One thing I cant work out, and id rather ask than guess. The exe
+> and highwater reads use get_task_mm() and get_task_exe_file()
+> under the siglock in fill_tgid_exit() and under the sighand lock
+> in fill_stats_for_tgid(). The mm is still alive at both points,
+> taskstats runs before exit_mm() in do_exit(), and the exe file
+> ref is held by the mm, so neither put should be the last one.
+> But is that safe enough under those locks, or does the capture
+> need a different point? If it needs to move, say so and I will
+> move it.
+> 
+> I left the identity fields out on purpose, so the series stays
+> small. ac_uid, ac_gid, ac_pid, ac_ppid, ac_comm, ac_btime and the
+> scaled delay max and min handling are not touched here. The delay
+> max and min assignment in delayacct_add_tsk() is already being
+> looked at separately. If you want any of the identity fields in
+> the TGID record too, tell me and I will add them.
+> 
+> If this shape is ok I will send it as a PATCH series with the
+> selftest first. If the counter should count something else, or
+> the highwater should work differently, say so now and I will
+> rework it before any code goes out as a PATCH.
+> 
+Let me review the patches, how do we account for threads that exited the group
+in the _tgid stats for the remaining bits?
+
+Balbir
