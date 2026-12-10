@@ -1,101 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796927314;
-	b=UwoRkG9PRs6C6x/33OrYXCaBuhWH7WQhf/SwRf145WzEv1wi3D48jAZcWf2lXJ0uisD/
-	 +/XR9dizmZ6klwh1D3Idw1uKjALKqQEYZL7Kmqnt+vU6vTuBBvO7mdEOpZbVfyTVMFRJY
-	 ZUhLLx9izVks97dejXpJ9X8fYHurl8GzWv5gJ4uwuFYIP3o9+M27BoQufVMVZS5M01Pwy
-	 IDa36EwZrLO43tkih3nDwqaAk9euzkEi9VmuHy5pQqlal/Dwh2X56bcnLxPEU9IQx42jI
-	 09Om63w5ZwQsHCeewk1Sd3M0hypiy6oNV+OFkfWsfpEkBQ2UE5bcdGs7hIvc6/Jk1Ig==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796927314;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=P738f+xO11zc8N8dp059MNnsVTreOoWDl2Fcrf6Aotc=;
-	b=InNrFaIUxaeMzpx+sQdEdPZvSzetl7A6Y6hFEJuUH1gUWVH1N+uJGDciOCYLSTT+d1Yh
-	 7aPWkotaGVvPIGqOcaxmaiKeJevtm+7+ruy+/DNe0fc6y2AS+lr9uuNlL2cWsSPQyJgfN
-	 84v31LIQRCRW2ec90zxLBFfzJ98+mr6VrsMCpF9g45Bo2fesEKXEY0iwQDqSYb8B7pmes
-	 1gjqAtlUzQzMxEXdlLB0lFkQLBHZ7ifsBV7Rc8R6FtQbaWx27U2SNgktyHK0u/wyQiV93
-	 6RIh3KWV8fMbO4XOumrvSUbpLMW309+RnXJZWj8WbXIVgB6r0FOBVtQf1M0NCCcCIKg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=blockcast.net;
-	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=hQTeL4BN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796927394;
+	b=2n+sqeYq60+vKdZbBynYGiHdjkMC5Ca6AefhPznl8bp+oyph0nHCXz70/zdly/2YnWE2
+	 zXEdUxXYmctQJqtd5YR4ZmbjcHas25K3EDowPu9hPyCQl1wnFqBURlw3p71OCeTTUp7eD
+	 w3B4kJB2U5DCr4aghnqhxEgiRP/lgC28SQDiBfm+4i+ZS4bUXkbHG0DB0SBbfptQE4vvJ
+	 ehPNrYf6hh4JQrGzzsk8vp6fpxnZHmaAl8SSzNS1vhAIRL3NRU2WwI5xR/2Q2EBZdQ3d5
+	 aSadSyqEgski+NuBSM8tHQabOtBZiMXUf+NTm+QHvNggTdhuKGkszvt0JkiVa4/2ICA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927394;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=kgMp61cg6lu0hVoopj8ESVCHXjpUpee2YFzee/LhNa0=;
+	b=BmWECGy2ieUTa3vkQw5rQWcmRKEoBZGzVkzsCKNdu/hukqhlsf6PYZ5fBE1G2UoauM6w
+	 nXk0L85tLqnBYDJo717+LYM85xrfnqUh1iLYIEtQpUOC88wD9WlEVt2BISo8blZPHZfiz
+	 2LXt0N5V/wgk1Tc/0s59TgXR5rxE00d2Fa0ZfiZ5gV3OpbIeKr5g202/W6AMlcN8pGUXE
+	 AYl1lWit/9GnEevvJqst8PDnx79KuxR5TvbOg4nq3yKawRGER0VQGil2qwqJG8jjvdU1U
+	 mvxAmCMyJyiCDehH+dEqwwnRQx9XBsUrM0t5FSofmG0KdALA3FCgQq6ETDXEE+gNDYA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=rtzTeYCz;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="s/S0fz5m";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 612FD606A325
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 18:28:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 612FD606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2294B606A31D;
+	Thu, 10 Dec 2026 18:29:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2294B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=hQTeL4BN
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b4e2fcc300so667997b3.2
-        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 10:28:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796927313; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kGb48YU3DnVBHrWeycFAnjW9WIFch+/axpwdWHMTxVawleZlQXY4mDWv4Vd2lTw1hh
-         wH2AVHAiBZvFsgd9gV5iiR6IPr409YhalN7XUzpxkgcntzNrRJkzVFAXz4qDNNyq4/N5
-         W1EVd5uiegMilzYxKWyAVWT4UY0Z8QwBrVX3kJ7jVoPrlQDmmnTrnwGM1HwzpjzB7o1S
-         eTsuqX6eNGrpsaIkO54mkFNnAicOMH4DUzGOiG7XB1hOKwT3cCJNFb9a+NYn5keVfASJ
-         DKjmPNNhwxbO39eNV2k4WCTL/3pmRLCz1bxMYs+Uf2ktbrGoqbGb67ZL1VOoLfrVfLHN
-         pmmQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=P738f+xO11zc8N8dp059MNnsVTreOoWDl2Fcrf6Aotc=;
-        fh=mdJs6/hn5DTOg1H+KOX5k4bUjoH5t2/sv9AWg4pyZJY=;
-        b=Qj67jB3kL/XxcLDwFGmYq719UWpE7SGW3iEbLL/Bjt3hk5mVzkfZCrIOkTkrizgbjA
-         erMxVpYDiQSk9PYpPDPRAo5+5Q31wheZKcdza2vcBTILiRFjH1M2tXRoZbXHzoBJtnIw
-         fSoy+QcV576msxtQqFWVOTo/aZcYwlcH6h4RLkVjRoefK0UJLUADo0XSAEVlYnCxp7k6
-         ybAXZtV0+ZBD60NAYcWbExkw+XuZU59jMFBkq7lrCBcmr9Ayc18UxW21zYT5cs1D7ZY/
-         JA/4xHtZk8RVkdt+j4UbX+bv2/qdfmfr1tvckNyqg/SW79bPmzCFW4HRTd2PxIP/3zT3
-         H9ZQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1796927313; x=1797532113; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=P738f+xO11zc8N8dp059MNnsVTreOoWDl2Fcrf6Aotc=;
-        b=hQTeL4BNWO4G0aHhy8NUOPGzG6Yulva+wYm6G/19QekBYxu0Xnh5TKa1oHYG8BxcXg
-         Y6HV+Lc8sSvAcLmzRaL0OM4lULBs9+ePzwUFE6vkp69z2QJFvg01M9MGgs6OuylcXVe4
-         8VPr0plJrXtheZMde/E00UPzvbO9vA6qrQhjMhs9F0p0pw1f8fF93Lx1mUkhlvSgldRo
-         NyGkLjVotyoDy0N0e2gt8FRQAxyr6xhz2ct1aN+c5aX8vzFmbaVg2Au1cPrul7v19prC
-         sX+qWAwPvYEMouyp/RD3cykKz7BrKQ1bC4XyypqhT7j0vGjnTWhTXKtxedMoPi5XPE3v
-         awxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796927313; x=1797532113;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=P738f+xO11zc8N8dp059MNnsVTreOoWDl2Fcrf6Aotc=;
-        b=R9KiEBEJejqhfz4v1RmXzOs4moXTOJB4up/PHIK0L4rTD0Si6PaWzds49UVc8uWTyy
-         85K4TG4QFQh3UHJif5LM7XWAVX7bp2g0VFZg/LDMzsQcJup07P4zacy3Qidt2dxZO0pD
-         HzmJ09FnoB5q2V65ID8ldi7r+rFM5l98eY3+Z0nViO+D2KKpIjF9GyQNiq4knrdn9Qq5
-         VaXuD95Ds1RrA0FTfd+wVq42tyunwnUe7VYjUXQwDqarht5Ah3Qr/q8YeaZins0huvuG
-         GPa9Wc0dMlPt/9qKeKnM5pxiQvEKJhSXxcUtWqePxJn43YJ04OWzy9URMtks7zU1/koq
-         aAcg==
-X-Forwarded-Encrypted: i=1; AL+hErFd72ud/CWhWz0EVKJA0cmdVpuJItIr3M7ZT8Ljezu9QrcIH3abM6sNW2xV+7tnPUOjpngBw4yxlYe9EegfO4M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+bLhe6mJVnL5E0e6JHV659m7H7LwqQWvhYyi9SddwEL0u5rIVd
-	hIUn5BGbZ2DismyiEjL+3x61Ob6nv17fFE6xhvPjqfYWtuy/9TrpsBkP5nhnX2LrN3myjTFGV8Q
-	gt6H8HbFPOlV0A1hfqpPteA+AUjBjXIO8Vau7VZiRGQ==
-X-Gm-Gg: AZFdTZd0PdKNL5OkbKF6rRTJZlJvn+jDA/+isVyb4FLMP2+gBwlrvubX8oxgqvMM5L8
-	defvd24T0WYGRhZXcWzmOzbMqHNQC+JkUVQGXYEKhzjGJfwmllbRS7e8bmqMIqyf44/6Mh/QJL8
-	/dOODyLxe7vxls2gl2i+quYu0sARJxFt0Fieww9XZa0TaLt+BVVmVme8gIFcdZA4uhE/CkjowEx
-	ueRQjQPBI1esVsE3mSVr/kpdUi5KRQZg3tYOy1ndIlNeWmcmpF3xDel6ZRKGAd68DJ6AfqXviMv
-	pcFUIpFvE/5bR+DuG/rH1a+wDFiq5IoI2hiYPZVoqkbdk3+C0mezt1vQ4qJQQF8zfVmzuTRSHoV
-	MfpgdfuFQQwe4edkRUzT19NnA15O1s8NAnf1PY3HIu5SxRWfTq/QxwaNR7eW7N63NzUI8uGcUTo
-	XexSgRcNqRnroYOHq8rj6zF7qpvkp0sns0vyh/moRoNNMSsgFCNRhB2XK77XY9Dx51yWOPO+aLP
-	HsnOPADd5vN3HvEvn4HGxWYJpQ6mg==
-X-Received: by 2002:a05:690c:7442:b0:8b5:9561:c874 with SMTP id
- 00721157ae682-8b735af1e1amr28078987b3.59.1796927313236; Thu, 10 Dec 2026
- 10:28:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=rtzTeYCz;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=s/S0fz5m
+Date: Thu, 10 Dec 2026 19:29:50 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796927392;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kgMp61cg6lu0hVoopj8ESVCHXjpUpee2YFzee/LhNa0=;
+	b=rtzTeYCzKFqhnTkCwrC7+mh9CMp5ayjaf7gPKlSFJCEm2bmcrBl+Bl+Lhbh31lmnMZC2k9
+	Ug0GItkZ+q2WIR8mWKBAIBjkfs7pmc5zLIm1PMp5NPSj4zAxk98l8xLSXzf0hSmbYzM8be
+	brG6wN/UImyHvW5CdB02SpwUHl1TFdY7Lk42+R/d5Z4y1BdIrgGzGLHcitnKHQVgj7172O
+	tPNJReDv53FEU4O4kdu4Y8brL+wf3Zi57x/LB4tjtRBin0D2Lb1o0jx9Un9AEQx68lHCam
+	mSElJ+KHYHWwI7ZPmtLbipqakdN5YmilGoNsTYWoacherg+FpKfVQaNn/XvZ6A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796927392;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kgMp61cg6lu0hVoopj8ESVCHXjpUpee2YFzee/LhNa0=;
+	b=s/S0fz5mzw8YqarExuxaChSgMvmumMeiir/aJ2CyrwH/hKWhMunzha06+8xjm6YDlXe7hl
+	jw1Pl9aj+ZBPIFDg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, tglx@kernel.org, mingo@redhat.com,
+	will@kernel.org, boqun@kernel.org, longman@redhat.com,
+	rostedt@goodmis.org, clrkwllms@kernel.org, dvhart@infradead.org,
+	dave@stgolabs.net, andrealmeid@igalia.com, shuah@kernel.org,
+	juri.lelli@redhat.com, linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v3 5/8] selftests/futex: Test priority inheritance on PI
+ futexes
+Message-ID: <20261210182950.2H4S6EtB@linutronix.de>
+References: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
+ <20261209165638.570115-6-mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,74 +79,87 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261107184437.2783174-1-omar@blockcast.net> <20261201003458.3731956-1-antonio@mandelbit.com>
-In-Reply-To: <20261201003458.3731956-1-antonio@mandelbit.com>
-From: Omar Ramadan <omar@blockcast.net>
-Date: Thu, 10 Dec 2026 10:28:21 -0800
-X-Gm-Features: Aa3M54pFwtAX26TbWqBnid-aVugqNx5dplBqrMUVqSTi3uytjptWxHKfQIgpxqk
-Message-ID: <CAEx2XGz_Us1PAX61ikuw74UYXh=5rG+mQYUy8yVN5d746zJbnw@mail.gmail.com>
-Subject: Re: [RFC PATCH net-next 0/9] amt: relay replication offload provider
- contract (RFC, not for merge, seeking a provider)
-To: Antonio Quartulli <antonio@mandelbit.com>
-Cc: Taehee Yoo <ap420073@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	michael.chan@broadcom.com, pavan.chebbi@broadcom.com, saeedm@nvidia.com, 
-	leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com, brett.creeley@amd.com, 
-	sgoutham@marvell.com, anthony.l.nguyen@intel.com, 
-	przemyslaw.kitszel@intel.com, intel-wired-lan@lists.osuosl.org, 
-	Ido Schimmel <idosch@nvidia.com>, Satish Kharat <satishkh@cisco.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-kselftest@vger.kernel.org, 
-	linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261209165638.570115-6-mathieu.desnoyers@efficios.com>
 
-On Tue, 01 Dec 2026 01:34:47 +0100, Antonio Quartulli wrote:
-> I'd shrink it to "member added/removed" notifications plus an
-> offloaded state, and leave retry and capacity decisions to the driver
+On 2026-12-09 11:56:34 [-0500], Mathieu Desnoyers wrote:
+=E2=80=A6
+> --- /dev/null
+> +++ b/tools/testing/selftests/futex/functional/futex_lock_pi_inherit.c
+> @@ -0,0 +1,781 @@
+=E2=80=A6
 
-Agreed, and thank you for building it. I checked your points against
-the branch: all held, in whole or in part.
+The nice thing is that you used the same "thread|task" names in your
+description of the patch and in your test. So I added
 
-v2 will be rebased on net-next once the amt series it depends on
-(limits and IPv6 respins, on the list) have applied, so that NIPA and
-Sashiko can review it. It will:
+> +static bool start_pi_thread(struct pi_thread *t)
+static bool start_pi_thread(struct pi_thread *t, const char *name)
+> +{
+> +	uint64_t end =3D now_ns() + 2 * NSEC_PER_SEC;
+> +	pthread_attr_t attr;
+> +	char state =3D 0;
+> +	int err;
+> +
+> +	/* max_lock_depth starts over a thousand threads: keep stacks small. */
+> +	pthread_attr_init(&attr);
+> +	pthread_attr_setstacksize(&attr, 64 * 1024);
+> +	err =3D pthread_create(&t->thread, &attr, pi_thread_fn, t);
+> +	pthread_attr_destroy(&attr);
+> +	if (err) {
+> +		t->thread =3D pthread_self();
+> +		t->err =3D err;
+> +		atomic_store(&t->done, 1);
+> +		ksft_print_msg("pthread_create: %s\n", strerror(err));
+> +		return false;
+> +	}
 
-- put an ops pointer in struct net_device, no registry: bind, unbind,
-  member_add, member_del and xmit (consumed or fallback);
-- drop epochs, generations, op_timeout_ms, the op budget, the ENOSPC
-  hysteresis, replay, ingress and the punt rule;
-- go netlink only: NLA_POLICY_MAX on the mode, read-only state, counters
-  in IFLA_STATS_LINK_XSTATS and OFFLOAD_XSTATS, health in the driver's
-  devlink, no sysfs or module parameters, with the rt-link.yaml entry
-  for amt as a separate first patch;
-- move the selftest to drivers/net/netdevsim with lib.sh and YNL, and
-  KUnit to its own file. The AMT=y, KUNIT=m link failure is only in v1,
-  not in the posted series.
+	pthread_setname_np(t->thread, name);
 
-One part is still more than you asked for. So that a joining gateway
-is not left without traffic, amt serves a group in software while a
-member change is queued, which needs a small relay-owned object per
-(family, group) and a bounded per-relay event queue. Is that too much
-for the core?
+> +	while (now_ns() < end) {
+> +		if (atomic_load_explicit(&t->done, memory_order_acquire)) {
+> +			ksft_print_msg("a thread failed before blocking: %s\n",
+> +				       strerror(t->err ? t->err : t->ret));
+> +			return false;
+> +		}
+> +		if (atomic_load_explicit(&t->blocking, memory_order_acquire) &&
+> +		    task_stat(atomic_load(&t->tid), 3, &state) !=3D -1000 && state =3D=
+=3D 'S')
+> +			return true;
+> +		usleep(1000);
+> +	}
+> +	ksft_print_msg("a thread did not block within 2s\n");
+> +	return false;
+> +}
+> +
+=E2=80=A6
+> +/* A SCHED_FIFO 50 waiter boosts the owner until the waiter times out. */
+> +TEST(boost_timeout)
+> +{
+> +	futex_t l =3D FUTEX_INITIALIZER;
+> +	struct pi_thread o, w;
+> +
+> +	if (!can_fifo())
+> +		SKIP(return, "SCHED_FIFO not permitted: %s", strerror(errno));
+> +	release_word =3D 0;
+> +	pi_thread_init(&o, &l, NULL, NULL, 0, 0);
+> +	ASSERT_TRUE(start_pi_thread(&o));
+   	ASSERT_TRUE(start_pi_thread(&o, "o"
 
-> Please explain in the cover letter why neither fits.
+> +	pi_thread_init(&w, NULL, NULL, &l, 50, NSEC_PER_SEC);
+> +	ASSERT_TRUE(start_pi_thread(&w));
+	ASSERT_TRUE(start_pi_thread(&w, "w"));
 
-I will. v1's claim that nothing models one-to-N replication was wrong:
-TC flower with N tunnel_key and mirred does it, and so does the VXLAN
-MDB for VXLAN. What they do not model is membership learned in-band from
-IGMPv3/MLDv2 inside authenticated Membership Updates and expiring on a
-timer. Only that is fundamental, and I will say what building on flower
-would cost.
+> +	EXPECT_EQ(wait_prio(o.tid, PRIO_FIFO(50)), PRIO_FIFO(50));
+> +	EXPECT_EQ(join(&w), 0);
+> +	EXPECT_EQ(w.ret, ETIMEDOUT);
+> +	EXPECT_EQ(wait_prio(o.tid, PRIO_OTHER), PRIO_OTHER);
+> +	release_all();
+> +	EXPECT_EQ(join(&o), 0);
+> +}
 
-Two questions, since there is no real driver yet:
+So that I better follow the threads while tracing them=E2=80=A6 This also
+matched with my drawing :)
 
-- amt has no changelink, so switching a relay to offload recreates it
-  and drops its tunnels. Acceptable for v1?
-- For a stream_dev that is a VLAN, bond or macvlan over the capable
-  port: forward the ops pointer, walk the lower devices, or no offload
-  in v1?
-
-
---
-Omar
+Sebastian
