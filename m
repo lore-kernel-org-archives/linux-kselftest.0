@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.79
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796865956;
-	b=09O2nYLhcgEsfEqZ6Cy9mPI5gAJLAUGLQoCkmW5t5sR8amupYX9t83HZssLhO/xYjJNW
-	 bLDz3nJJyXC+KzTH7EyDDcxWsCwJKfkt/FALFVNdCok2V4gb5y4pWfZ5G8txxUJK/ABzu
-	 m4dCecqqd41U5vT7H4+CCnnhjVzCNx9FJpFUwb0HC+De78NC2C/CPj92NLP9cqqL8rdrI
-	 mvyxPXFgGJjmrLGO5yb19u6E44mbqMWtv0rk2Vl59Wmhi+PPNn2xYvywW/nYvjhYS6VxA
-	 wEqr1DvyQ8WrHfuO8Al6E25+0au0jQw54+3dN3UuBiJsEASwK8kkjM4gkIvvzMs8MsQ==
+	t=1796865964;
+	b=hoAepDixhu+smlLSmVFPmRaxvjsaGELsAdlIXrR45BfMf8unUSevJIO3bVjwf48wxfrN
+	 2aTv15cr4Yh5qLKmOgghKar5sBBBFeHv1ankDnq5C1pY90U8Nx7agMt9KYZhXYS/hwHnR
+	 2hoN3r7DabSxiGrnLlh1orO6gQV51LhI29dhjb1bECSdn3pRbLUODPzike1Up8v4gwU2Z
+	 0RFzQSGXZMqeuGz52N8ygXPxa+10MLX5gEr+67WTRGN9yS9pm9c+mMHwS/yLum1XSefBL
+	 JWuJHz3Kmd2j69q6Ad1tSz4Z0BahRCquspni0BRoKYNxH+/M03v4mcHQB/Lv/8p9fRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796865956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796865964;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ZPN3mGg9gsVbD/k2kyFMEy1L1uT9tshayltfLeBER1E=;
-	b=pq4KRjfpbvJRycYrEpjGPScPZLEUhD6GCDrD3tiF00eO+59t6Tq/4WJ6MzLuOPle26ni
-	 SMX8ZBtRmynBVA8P4neHmMTV9ZdBRsTUPoPeoRpsD2mVZedD3TdVz1lHo2/hf/H8L6F1F
-	 GJvXCclkcE3ErJO0rpjI19LxBerrLxY6DDAW9FKujO19G6LPHXJ8oaDrHfIqzLTWy1LGd
-	 tS9xStIGsyrVpatQfuAHonw5PsLQRaCYqbaeLYAtfbv8yjO/ghBh2eGdt2HwURSqQOoJ4
-	 daU+kIUCh5JvzqFNd9lYu4Ueuh5x1oXLpCXsXmZgJhqwE7SBT/VUKfX6ls24RDPzQYQ==
+	bh=Zf05W2w5097Ad9/nonoe1XWmaQUJCcXykxZhBUZuuIo=;
+	b=pjxI5jaMygo8gIQsuYLEHzLtnLWO//X2zgv2ccLBAl5ztdEF9brBErRJjOSRqA7T4gKS
+	 F/v0CJSVlE18A3xuR+93N1O2NgDkyzofyAc5ej1+rbMSVHjYV4bFITxEelyE4v84WOHM4
+	 rSDKS4g6xT0ziPBMtd1Z6L7f2uTK8AxzMDFdTx4GbIvljjQbyvaMdt6sBP04+bILiYNtv
+	 oeXDsy2yYW7DUwfurBI1D6YIfCCrTu/wqgnA+9RsJhKpdlV3V+biIL5qRRfzDR4+htfQ0
+	 jjKwZoJ5fVOV+IyIvnj8YN0PhIF9oHg0xvV4F61qOclRMfb3uD2vtnVC1LUOev51z8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ePedanAP;
-	arc=none smtp.remote-ip=91.218.175.79
-Received: from mta0.migadu.com (out-79.mta0.migadu.com [91.218.175.79])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hoCX4Tu+;
+	arc=none smtp.remote-ip=95.215.58.14
+Received: from mta1.migadu.com (out-14.mta1.migadu.com [95.215.58.14])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48604606A31D
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 01:25:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48604606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 339F5606A31A
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 01:26:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 339F5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ePedanAP
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hoCX4Tu+
 X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=xBg93fNBUirQs2kxKzRr4ngS5PjlgchltR3yadN5o+U=;
+DKIM-Signature: a=rsa-sha256; bh=98Hd2Spt/UDZhTBeSplpzfWDSc81NfjNFOzt9o6kA4c=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796865954; v=1; x=1797470754;
- b=ePedanAPg0lOQt+ZNRXvmu1RscgpOOSw3inl54fbx6bKmqoygzvftDcrQICvDDWSILYFoEAm
- +7loqlzZXtlys1LIjCaDYDEC0zMWChSB0IsT3Owt2ItyE7s5mJ36BQMUq3pZI+QQNUozI6wIpNV
- 8q3+KIysTMHk/fFtYHDTRUtw=
+ t=1796865962; v=1; x=1797470762;
+ b=hoCX4Tu+SQXtWDBXxa+VJ7+VaNqdywp1nSx2Y5fSPvXXkri+i40PO1tZuPd9BnHmigvmAUo+
+ 2lSYmFY/UTySZRIagnS2IQEnPRclhljeD0guxy0PxN4lhx0O/HHbeFba2fNUD403Usu+mbFzHmX
+ AMGHHfWnXH9WmQNCOJzeqP64=
 X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0239bba9a1685259;
-	Thu, 10 Dec 2026 01:25:54 +0000
-X-Mizu-Trace-ID: 0239bba9a1685259
+Received: by smtp.migadu.com with ESMTPS id 4b78ecd814ec03ad;
+	Thu, 10 Dec 2026 01:26:02 +0000
+X-Mizu-Trace-ID: 4b78ecd814ec03ad
 X-Migadu-Flow: FLOW_OUT
 From: Hongfu Li <hongfu.li@linux.dev>
-Date: Thu, 10 Dec 2026 09:25:32 +0800
-Subject: [PATCH 1/4] selftests: cgroup: fix unsigned comparison in the 50M
- charge checks
+Date: Thu, 10 Dec 2026 09:25:33 +0800
+Subject: [PATCH 2/4] selftests: cgroup: stop sending uninitialized stack
+ memory in tcp_server()
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-for-selftests-cgroup-v1-1-b433dc24dcbe@kylinos.cn>
+Message-Id: <20261210-for-selftests-cgroup-v1-2-b433dc24dcbe@kylinos.cn>
 References: <20261210-for-selftests-cgroup-v1-0-b433dc24dcbe@kylinos.cn>
 In-Reply-To: <20261210-for-selftests-cgroup-v1-0-b433dc24dcbe@kylinos.cn>
 To: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
@@ -77,54 +77,44 @@ Cc: hongfu.li@linux.dev, cgroups@vger.kernel.org, linux-mm@kvack.org,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Hongfu Li <lihongfu@kylinos.cn>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796865939; l=1592;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796865939; l=1275;
  i=lihongfu@kylinos.cn; s=20260915; h=from:subject:message-id;
- bh=ZjlPVBrVNXG3y4syKeioQMWIuizKlvWzZ2IbGejBMXE=;
- b=uK+W6ozkh6/MMgK40o4O0HJxRIWaIMcAk1lJ5429pyCLWYoLMbX5IqNUojae+q/NUCV4kVfl1
- u4tZr5ao14qDf78iPHqEmKv/Yu/p1zJDukKbzK9DQEL+uWF52oLPNfD
+ bh=M4qmlBGyOsl35L0pLCwIk0B9lBz90Qd5SeI4LulParA=;
+ b=inIuUqBVPhkqA0KcG2tKL8P2GmzN3c12Cu9uwKUthzfyMsA00+RIJ+J0j4ImmGnsAvHE0e6an
+ u7Yb1hPlYmPA3lWfFl+cbVDXN1zduCL+MvQn7Q2cNNJggCkeEUm1cke
 X-Developer-Key: i=lihongfu@kylinos.cn; a=ed25519;
  pk=rUpDSpB3neoNZRlGG6dHlFb3RepiJakcev+ucyqaZzw=
 
 From: Hongfu Li <lihongfu@kylinos.cn>
 
-alloc_anon_50M_check() and alloc_pagecache_50M_check() compare the
-signed long value returned by cg_read_long() against size, which is a
-size_t. The usual arithmetic conversions turn the comparison into an
-unsigned one, so a failed read (cg_read_long() returns -1) is promoted
-to ULONG_MAX and the "current < size" check is bypassed. The test then
-compares the charge against an invalid value and fails for the wrong
-reason.
+tcp_server() declares a 1 MiB stack buffer inside its write loop and
+hands it to write() without initializing it. tcp_client() throws the
+received data away, but write() still copies the whole buffer to the
+socket, so whatever the process left on its stack is sent to the peer,
+and Valgrind reports the write() as using uninitialized memory.
 
-Keep the comparison signed so a read error takes the cleanup path.
+The payload is irrelevant; use a zero filled buffer instead, which also
+moves the 1 MiB buffer out of the function's stack frame.
 
-Fixes: 84092dbcf901 ("selftests: cgroup: add memory controller self-tests")
+Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for socket accounting")
 Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
 ---
- tools/testing/selftests/cgroup/test_memcontrol.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/testing/selftests/cgroup/test_memcontrol.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
-index bb673012dcf0..e91bd6f452a1 100644
+index e91bd6f452a1..d1619b25c116 100644
 --- a/tools/testing/selftests/cgroup/test_memcontrol.c
 +++ b/tools/testing/selftests/cgroup/test_memcontrol.c
-@@ -203,7 +203,7 @@ static int alloc_anon_50M_check(const char *cgroup, void *arg)
- 		return -1;
+@@ -1315,7 +1315,7 @@ static int tcp_server(const char *cgroup, void *arg)
  
- 	current = cg_read_long(cgroup, "memory.current");
--	if (current < size)
-+	if (current < (long)size)
- 		goto cleanup;
+ 	ret = -1;
+ 	for (;;) {
+-		uint8_t buf[0x100000];
++		static const uint8_t buf[0x100000];
  
- 	if (!values_close(size, current, 3))
-@@ -237,7 +237,7 @@ static int alloc_pagecache_50M_check(const char *cgroup, void *arg)
- 		goto cleanup;
- 
- 	current = cg_read_long(cgroup, "memory.current");
--	if (current < size)
-+	if (current < (long)size)
- 		goto cleanup;
- 
- 	file = cg_read_key_long(cgroup, "memory.stat", "file ");
+ 		if (write(client_sk, buf, sizeof(buf)) <= 0) {
+ 			if (errno == ECONNRESET)
 
 -- 
 2.54.0
