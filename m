@@ -1,95 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890300;
-	b=Sa7iafOoP5wegh7LeX0s2PNvy1aLdmtaywwPWqz95hyetwEXhXWqAtly27IZiTQP85kV
-	 2XWjYj+z3q0ygO9Dn77wYJYdMz/+Xek1JUUs0+Fk10JLp9joHs4lJaAaR6+T8zNtSghSd
-	 xKVzoJEvDeb3OQsA/9Vn9TS9s9UguVCB0Ka9eORgITJaMh8H+v3YJe0xJnc9q9tnxJDOW
-	 H+fVEIIlDYMdl2/6kV1viW9QtLkf6Hg5llcxWwutzrH1O9j4K8UAlpvlFZe4dLktEqKxl
-	 AAGTgzW9QxSnBmvJrowhRkRyYHEo5OxL4dGpAgj9O4Fjs8umKPDd6yoWZwfagXFFNOQ==
+	t=1796891724;
+	b=JvpGaVX0C7oG1U86qJ0frQRmi/fkpIxrxSVwPBB+PespOS2anWVC1sG8CCDbdfMuJJXq
+	 bQSJAichvl9TmtnWYeBoZwcTS7nx9FXODan/Sct96ljA522CXL157Mf3SHo9TB+1qbObx
+	 ggW1Mj6zd194WZUjGF3rV9CFYXX44V1MQ13EQhah9jBi5cUvW6jkISC3mPX1Lz9TLg61Y
+	 YcKWUy7JU0zXC92n1E9bgvmgjic3WYoSgPmI/VLI1WzUUNgxcs6WVSS3qYKohmIiMr1x0
+	 f1Sy8yRMersNf4RPpGfihi1tKnzOuCuWS56TtJ2pNKfF8cw3HT9V8i0lv6qOkWbzFiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890300;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tSrjigK9KzpU209c8XLtsawwxYOpzmX3WEzKbWuBvMg=;
-	b=3vBJIK/G0aU9Z8uj07A408VcOcbufcZGu4cSyXEyB3j1xvP80xhZ4AxUhinlzaVt6MZP
-	 C7vMsUDGiQfgV+XyQ0P0JF2N7IFC15XcXD77qgIfA+pIw5gHObcBnm0/ae+D0mXAPHffA
-	 +zuTfXM0aF7o/CGtr39K2wSmKC27Kj/wKlJvhEv8YZbDzLH/VbuJ5ZdpRjhQKIRYMiUBR
-	 WsHbGOWkj3WAEb6wX0Hpaf0CJO44Fzt9KrVuHEMJU/u1lFSfkDNvXT/Vs4Be0csVQMEU1
-	 JjoZXEZwNdSvw4Z6nCYcmbuU+NYcYAwIq5tTdY2P4aErX1GkrvyfJ5VVu4r+rYPkj/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891724;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=bmeArr1QhWThBL7QN9Y8ElBcgLXKUD+LhBBZyn7fKEc=;
+	b=n4yS8lqwXNStu+U9qlPZl/YnbMwj4iddH7ehpNMHGW+UC8DHnlq39pQrRecIwFEEQKqf
+	 aP5qFN2jb/a7ns8a1h2ZIslx3e6B/SSIl9tOY4N0mZYgk/gLc0NpCBdTfPNf+dkuj1Xrb
+	 9p3kcp8mQCwwsDtP4/Vo9xKk8EYFkESnSzrQAcH8DTlOJrPBPNGAi63vpH80JEuldXWgn
+	 19Xt1WD1kYjJjq6dqPbRFgi9YVufEFMtBBwieTMey6fLWIHaIT3ZnK4mUq87g+RJci0Fz
+	 J9PmDMfNpyLnutE1gBU4bBRz0odoMEVFhh9nsu1Bm7qSwOYRZA6sC6vR2QDgJ6/P8Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b="el/4CRZd";
-	arc=none smtp.remote-ip=209.85.221.173
-Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="u6/d2U+n";
+	arc=none smtp.remote-ip=91.218.175.130
+Received: from mta0.migadu.com (out-130.mta0.migadu.com [91.218.175.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8589D606A338
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 08:11:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8589D606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1A59606A32F
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 08:35:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1A59606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=el/4CRZd
-Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f01145a64bso549958e0c.2
-        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 00:11:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1796890299; x=1797495099; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tSrjigK9KzpU209c8XLtsawwxYOpzmX3WEzKbWuBvMg=;
-        b=el/4CRZdr7sfeQlGv8p8SwiuUcKH/T+PihziglOlfUi3wDlKUMZtNKMRgexob/CNOg
-         lfIfckwyGpb75oBmjnmQ4IeYHwqIlv6vJu4vvc4yyBqrTTIO4yGQ8hvNkw6vBD64Dv6r
-         3C2sSj1QlbpN7bORutZEvMa/fuY7chDw581MY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796890299; x=1797495099;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tSrjigK9KzpU209c8XLtsawwxYOpzmX3WEzKbWuBvMg=;
-        b=ExGlHAQ4vAwXV6uLxeb4Xn8cHtghSD9wkRYCb1O4jYDK42GNKRe59NqGQWV642KolZ
-         ksewUkwYnZmcuvlWtfNTj71ldTEB9SjnF5TAG9SyB2wn/Ex1wkpabyYHp+etyVrRocf9
-         FrmNMLzIPHnNe0V1YhZ22YnnXNIioqyvLsOBOOIDbsA8ZRdivhn7uO3gVKG5D2MvV641
-         CNYNreUNzDu2UUwRIkTE3MJDPPhj1qm8pQK6qKP0qj/yeAn3ZDUAA+6vT4/vszs6jKKz
-         RgjxGN2XuHcdFOfQybmfnws7ME2xMmEtEQaKJEaSlPr3U1IMX+DKpuMhrlKd4cF8euTU
-         x/uw==
-X-Forwarded-Encrypted: i=1; AL+hErEph8il4IlQSMK62q9tRSkYLuXqqTu338ITEh0gMwXplWYGMG/ZtnGgY17CkfXSZEMQTGd7l2E8DDS+tuvKr5Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGE8V0zsG01rKTlxyY3G/SotbQjkiG6vm0j2iUqnWyijiHI4Pkh
-	gqUyFxJfKn6KwrKVV0yaPf15FHAGz/FJr+GZJpj/pPFWJFFz3LYGxK8aAW+70AbS9w==
-X-Gm-Gg: AZFdTZfBUluG0YUeTpVU947l87yCWr9YQHUX6liLHX60N84iLwqFvh5sFuimwLWyG4G
-	1M0nnbWr44OmbPNdtSg1ZSfb9NRtJaHoXNeEiJ9YvU2/pduW540ZaWtDvkpKrdHsJutU9KV4aBO
-	CghD8jMs865dTdkL46o+BZU6LamdQAyXcX+jLs2fp+sGu7k2Z1/i83udFjflGiOup35KSse89la
-	A1HATKKVU0zNQiLblnvKflIs3+Fg4otjFa+fNJhZxxkcUZd5/2Q+N/oN5X3hxYxvmnP6+DJYyg1
-	y8onmS+RXo4YyAZ9vl7z6j3U5NBDZVmwcp/yyrYgqyM/vtKnh21PrPYadTYCQWT/DI7Rz5Eiy+G
-	DgdnglVyUkctIgqV2sqhLtGXNlHC0JzdmVvzpGML2WMr/6j6w3nurmS2y9PKZtJaMeym5F3WJdf
-	Dp8mgltok7VuQr49yqHI0uXoMpOnqOYJWA36ceeW/XebZY96kak/GOmaaA8/O7aOldZgYD6eGET
-	9RgqKVcqGF/Zw19HT4WHPLm2iv+cnr5xS8XdYuSBSp4TG7+cqCXDDJlA65TPnoDwBH3MdDc3erY
-	/h4/bw3mXtetrsO0iXD7UsP63578WCfNfgrmdqdar2Pn/bIpXs0fZHWz1G91XuxsKT4XS0ziB6t
-	h95WnTneReGyNUPR0EkLUjXNuZfD0vRzptQ2eMCIev07c4ROxpp3F0c2F/vRDxVOakk0fn1riul
-	gFQTq5NG/EapfW678cmwiyY6DgohPG8LRKLVlpy15kWBcx4V9jH4CgnQGQPICuyR4=
-X-Received: by 2002:a05:6123:132:b0:5f0:3894:f59d with SMTP id 71dfb90a1353d-5f0532f21e9mr2381185e0c.21.1796890299504;
-        Thu, 10 Dec 2026 00:11:39 -0800 (PST)
-Received: from tg.tail33bf8.ts.net (bras-base-kntaon1621w-grc-19-174-94-28-232.dsl.bell.ca. [174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f05304addfsm1762188e0c.8.2026.12.10.00.11.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:11:38 -0800 (PST)
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-To: netdev@vger.kernel.org
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	jiri@resnulli.us,
-	shuah@kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u6/d2U+n
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=bwr+vCZYyb12UIsKNW17hmyWbq3RF4Jmm3E+QAsbRnc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796891721; v=1; x=1797496521;
+ b=u6/d2U+n+5q5Qf0ERR4WM3rs22oGW8hsojLkjA/ct4ZlrfswjMMO1AiUxLLUzMUJT+4dqoDi
+ ofy6ZCM9sNeR5RV39SEMGbq4eTM3i9CgfzdfFqLcWRa+uVUCIZpXninBUB04mMYZGHskKBLTZdB
+ RXRMUdC6XhfWI9UUpYGZQL3Y=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id aceabb657a3f6c6d;
+	Thu, 10 Dec 2026 08:35:18 +0000
+X-Mizu-Trace-ID: aceabb657a3f6c6d
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: Will Deacon <will@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Quentin Perret <qperret@google.com>,
+	=?UTF-8?q?=C8=98tefania=20Ion?= <stefion@google.com>,
+	Mihai Moldovanu <mmol@google.com>,
+	Fuad Tabba <tabba@google.com>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
-	victor@mojatatu.com
-Subject: [PATCH net-next 8/8] selftests: tc-testing: cover failed changes that must not commit
-Date: Thu, 10 Dec 2026 03:11:03 -0500
-Message-ID: <SER-FAOP.v1.r0.20261209135118-8@mojatatu.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <SER-FAOP.v1.r0.20261209135118@mojatatu.com>
-References: <SER-FAOP.v1.r0.20261209135118@mojatatu.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 00/18] KVM: arm64: selftests: Tests for protected VMs
+Date: Thu, 10 Dec 2026 08:34:55 +0000
+Message-ID: <20261210083513.2257593-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -99,147 +80,107 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add cases for the fq, fq-pie, htb and fw change paths. Each sends a
-request that the kernel must reject and asserts that the live state is
-unchanged: an out-of-range bucket log, an immutable flow count, a class
-delete that is still referenced by a filter, and a failed fw add that
-must not install its mask. They fail on an unpatched kernel and pass with
-the series' fixes.
+Hi folks,
 
-The remaining members need a raw netlink request rather than a tc
-command (a malformed size table, a gred vq count that iproute2 rejects,
-and a frame-pre-emption max-sdu that older iproute2 does not expose), so
-they are covered by the series' reproducers.
+Changes since v2 [1]:
+  - Debug cases no longer skip, and SVE cases skip only on a host
+    without SVE, now that protected VMs support both [2].
+  - Various fixes.
+  - Collected Tested-by from Ștefania and Mihai. (thanks!)
 
-Conditions to recreate the bug:
-Run the new cases against an unpatched kernel: 9c28 and 244e report the
-limit changed after the rejected request, 08bb reports the retry
-succeeding, and the fw case reports the mask installed. Each case needs
-CAP_NET_ADMIN in a network namespace (unshare -Urn is enough); no
-traffic is required.
+This series adds selftests for protected VMs. A test skips on a host
+without pKVM, and a case skips where the host doesn't have the feature
+it tests, e.g., PtrAuth, SVE or hugetlb pages.
 
-Reviewed-by: Victor Nogueira <victor@mojatatu.com>
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
----
- .../tc-testing/tc-tests/filters/fw.json       | 23 +++++++++++++++++++
- .../tc-testing/tc-tests/qdiscs/fq.json        | 15 ++++++++++++
- .../tc-testing/tc-tests/qdiscs/fq_pie.json    | 15 ++++++++++++
- .../tc-testing/tc-tests/qdiscs/htb.json       | 18 +++++++++++++++
- 4 files changed, 71 insertions(+)
+Each group of related features gets its own test, rather than cases in
+existing tests such as psci_test, hypercalls or set_id_regs. A
+protected guest has its own boot path, has to share the ucall pool
+before its first ucall, and gets the opposite result for many of those
+tests' checks.
 
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json b/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
-index a9b071e1354b..f96ae95f9d72 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
-@@ -1392,5 +1392,28 @@
-         "teardown": [
-             "$TC qdisc del dev $DEV1 parent root drr"
-         ]
-+    },
-+    {
-+        "id": "a1f7",
-+        "name": "Failed fw add with a mask must not install the mask",
-+        "category": [
-+            "filter",
-+            "fw"
-+        ],
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$TC qdisc add dev $DEV1 handle 1: root prio",
-+            "$TC filter add dev $DEV1 parent 1: protocol ip prio 1 fw"
-+        ],
-+        "cmdUnderTest": "sh -c '$TC filter add dev $DEV1 parent 1: protocol ip prio 1 handle 5/0xff fw indev nonexist0; $TC filter add dev $DEV1 parent 1: protocol ip prio 1 handle 6 fw classid 1:2'",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC filter show dev $DEV1 parent 1:",
-+        "matchPattern": "handle 0x6 classid 1:2",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DEV1 handle 1: root"
-+        ]
-     }
- ]
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
-index 24faf4e12dfa..9850915e8034 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
-@@ -399,5 +399,20 @@
-         "matchPattern": "qdisc fq 1: root refcnt [0-9]+ limit 1p",
-         "matchCount": "1",
-         "teardown": ["$TC qdisc del dev $DEV1 handle 1: root"]
-+    },
-+    {
-+        "id": "9c28",
-+        "name": "Change FQ with an invalid bucket log keeps the limits unchanged",
-+        "category": ["qdisc", "fq"],
-+        "plugins": {"requires": "nsPlugin"},
-+        "setup": [
-+            "$TC qdisc add dev $DUMMY handle 1: root fq limit 10000 flow_limit 100"
-+        ],
-+        "cmdUnderTest": "$TC qdisc change dev $DUMMY handle 1: root fq limit 5555 flow_limit 6666 buckets 1",
-+        "expExitCode": "2",
-+        "verifyCmd": "$TC qdisc show dev $DUMMY",
-+        "matchPattern": "qdisc fq 1: root refcnt [0-9]+ limit 10000p",
-+        "matchCount": "1",
-+        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
-     }
- ]
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-index 229fe1bf4a90..74462ee71603 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-@@ -40,5 +40,20 @@
-         "matchPattern": "qdisc fq_pie 1: root refcnt [0-9]+ limit 1p",
-         "matchCount": "1",
-         "teardown": ["$TC qdisc del dev $DEV1 handle 1: root"]
-+    },
-+    {
-+        "id": "244e",
-+        "name": "Change FQ-PIE with an invalid flow count keeps the limit unchanged",
-+        "category": ["qdisc", "fq_pie"],
-+        "plugins": {"requires": "nsPlugin"},
-+        "setup": [
-+            "$TC qdisc add dev $DUMMY handle 1: root fq_pie limit 10240 flows 1024"
-+        ],
-+        "cmdUnderTest": "$TC qdisc change dev $DUMMY handle 1: root fq_pie limit 123 flows 1",
-+        "expExitCode": "2",
-+        "verifyCmd": "$TC qdisc show dev $DUMMY",
-+        "matchPattern": "qdisc fq_pie 1: root refcnt [0-9]+ limit 10240p",
-+        "matchCount": "1",
-+        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
-     }
- ]
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
-index cab745f9a83c..aadbb1a00add 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
-@@ -257,5 +257,23 @@
-         "matchCount": "0",
-         "teardown": [
-         ]
-+    },
-+
-+    {
-+        "id": "08bb",
-+        "name": "Failed deletion of a class referenced by a class-block filter keeps the class",
-+        "category": ["qdisc", "htb"],
-+        "plugins": {"requires": "nsPlugin"},
-+        "setup": [
-+            "$TC qdisc add dev $DUMMY handle 1: root htb",
-+            "$TC class add dev $DUMMY parent 1: classid 1:1 htb rate 1mbit",
-+            "$TC filter add dev $DUMMY parent 1:1 protocol ip basic classid 1:1"
-+        ],
-+        "cmdUnderTest": "sh -c '$TC class del dev $DUMMY classid 1:1; $TC class del dev $DUMMY classid 1:1'",
-+        "expExitCode": "2",
-+        "verifyCmd": "$TC class show dev $DUMMY",
-+        "matchPattern": "class htb 1:1",
-+        "matchCount": "1",
-+        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
-     }
- ]
+The series is structured as follows:
+
+  01:     external_aborts: an abort injected before a vCPU's first run.
+  02-04:  Generic selftest changes: creating a protected VM, the pKVM
+          function IDs and the ucall pool's address.
+  05-06:  Protected-VM library: boot trampoline and helpers.
+  07-17:  The tests.
+  18:     MOPS, PIE, POE and FPMR checks in pkvm_id_regs.
+
+Tested on QEMU in protected mode, under hVHE and nVHE.
+
+Based on kvmarm/next (2d3be14a28820), which has the debug and SVE
+support [2].
+
+Cheers,
+/fuad
+
+[1] https://lore.kernel.org/all/20261109084854.840576-1-fuad.tabba@linux.dev/
+[2] https://lore.kernel.org/all/20261125153911.106793-1-fuad.tabba@linux.dev/
+
+Fuad Tabba (17):
+  KVM: arm64: selftests: Inject an abort before a vCPU's first run
+  KVM: selftests: Allow arm64 tests to create protected VMs
+  tools: arm-smccc: Add the pKVM memory sharing function IDs
+  KVM: selftests: Record the ucall pool's guest physical address
+  KVM: arm64: selftests: Add protected-VM library helpers
+  KVM: arm64: selftests: Add pkvm_host_abi host-interface test
+  KVM: arm64: selftests: Add pkvm_psci multi-vCPU PSCI test
+  KVM: arm64: selftests: Add pkvm_mem_share hypercall test
+  KVM: arm64: selftests: Add pkvm_smccc hypercall test
+  KVM: arm64: selftests: Add pkvm_id_regs register and trap test
+  KVM: arm64: selftests: Add pkvm_vcpu_regs register-state test
+  KVM: arm64: selftests: Add pkvm_irq interrupt test
+  KVM: arm64: selftests: Add pkvm_isolation host-access test
+  KVM: arm64: selftests: Add pkvm_lifecycle teardown test
+  KVM: arm64: selftests: Add pkvm_exceptions debug and SError test
+  KVM: arm64: selftests: Add pkvm_sve vector-length test
+  KVM: arm64: selftests: Check MOPS, PIE, POE and FPMR in a protected VM
+
+Will Deacon (1):
+  KVM: arm64: selftests: Add protected-VM boot trampoline
+
+ tools/include/linux/arm-smccc.h               |  22 +
+ tools/testing/selftests/kvm/Makefile.kvm      |  13 +
+ .../selftests/kvm/arm64/external_aborts.c     |  21 +
+ .../selftests/kvm/arm64/pkvm_exceptions.c     | 227 +++++++
+ .../selftests/kvm/arm64/pkvm_host_abi.c       | 435 ++++++++++++
+ .../selftests/kvm/arm64/pkvm_id_regs.c        | 351 ++++++++++
+ tools/testing/selftests/kvm/arm64/pkvm_irq.c  | 257 +++++++
+ .../selftests/kvm/arm64/pkvm_isolation.c      | 224 +++++++
+ .../selftests/kvm/arm64/pkvm_lifecycle.c      | 107 +++
+ .../selftests/kvm/arm64/pkvm_mem_share.c      | 392 +++++++++++
+ tools/testing/selftests/kvm/arm64/pkvm_psci.c | 625 ++++++++++++++++++
+ .../testing/selftests/kvm/arm64/pkvm_smccc.c  | 116 ++++
+ tools/testing/selftests/kvm/arm64/pkvm_sve.c  | 325 +++++++++
+ .../selftests/kvm/arm64/pkvm_vcpu_regs.c      | 204 ++++++
+ .../selftests/kvm/include/arm64/pkvm.h        |  90 +++
+ .../testing/selftests/kvm/include/kvm_util.h  |   1 +
+ tools/testing/selftests/kvm/lib/arm64/pkvm.c  | 254 +++++++
+ .../selftests/kvm/lib/arm64/pvm-entry.S       |  56 ++
+ tools/testing/selftests/kvm/lib/kvm_util.c    |   5 +-
+ .../testing/selftests/kvm/lib/ucall_common.c  |   1 +
+ 20 files changed, 3724 insertions(+), 2 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_exceptions.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_host_abi.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_irq.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_isolation.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_mem_share.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_psci.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_smccc.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_sve.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_vcpu_regs.c
+ create mode 100644 tools/testing/selftests/kvm/include/arm64/pkvm.h
+ create mode 100644 tools/testing/selftests/kvm/lib/arm64/pkvm.c
+ create mode 100644 tools/testing/selftests/kvm/lib/arm64/pvm-entry.S
+
+
+base-commit: 2d3be14a288207e28386fccef2d5eae2dde8e082
 -- 
-2.43.0
+2.47.3
 
