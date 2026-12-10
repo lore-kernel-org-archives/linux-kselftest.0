@@ -1,100 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933819;
-	b=T4PQDNjt7d1ODh4zKOvLGRQb4kmEpAOt+OmYWFNGclrsfcC580CCuQGPrgRW0n/wQ7Je
-	 Tuf462HK6/cDupNBwUaV88RtPRlGJIirngqm4GeT4i6IjHInDRQCd2qOjP98AFQZ35Gju
-	 r/naSgCxXZ0QCLOXSMOTZHeaEcaEleOnasLuSLDTYCLWQLVAb+611kyIXGHnm8RKJXBUO
-	 HOGrYtnmh8V7fouyJo6cYNTDMxBTSCxsEwDtR01sM5EMUx1fWjGPdKnpR7RhDE8oONeyv
-	 JLKAvJCwpj0vpO3sBnZC3bdgD71BG/gKCkF1F9CxbYKdznu5OzI2eZ74sjzF2TmYADQ==
+	t=1796933822;
+	b=ku+X6WESkfovCoon0P5GBUdHz/E6iNZH7xyR8LVRbJ1ABg/azRY0ouzNSJ8XICygQoIU
+	 6byUGDmDfHpf4hHz2PuRNvMVn9kNAPXRMwJt6vyR87oCRAy6KVU2lqmbn3MCF57PXjVfS
+	 gOASIQXyzP7YVtvVlxKoCcsi51FdO6fySCeFunFVru/6HBreixnnHcqJ76Sd4g98bqy6t
+	 ulix8KpkTaYlLsY4G/rEn+13nDDX/+IVJyc413V9HnyJ2P/k+bO1UxGgJ0DDx80+6hbMZ
+	 IuDdvxy+QiBZRCjqdasAf0nrNXBttgCd3wrbZLeJ349tc9pDuiiZxZDdsAZImpKeXWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933819;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=DdU/tWz8Wn5liTaOSTVEdi0rmGuM8CTznORW3Aj3ik8=;
-	b=QYRfTThqNLd0hxAL+Wb3esYxriHTwzufV2POxsI4LsHYGtEdskcW2CF26JmLbHlgCK3d
-	 z9NtWPBZqOaYyzl06IJqEUnNVjnQlVTxTeWkkN+RGf2yyvCjyj50J2tgQCn3xJuAP5eyQ
-	 p7bYnFXqn/aEi5Es9wqsGS0gtC0B9UR2hbowE9aUNwBHmnJ5sPZmBEM1ztHDXZxkyK23o
-	 Vy2KjhTTmynH5W/mtGRE5+0r80mk8Oba+r0457Jrg/56mbafFXMMR30FjLEDGflbWZXrS
-	 A5oWtVNGtkGmFeBI8fsg3IVKjZa1qFpZ8rquW2QqHhFFvDCCr7BHKVDX70nXJZ9LPeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933822;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=m5n9sHS2TbREDQp2aqmduLEAQvNoIFzQBNmqTXLls3k=;
+	b=iE2PLW3Ck9Xbks38HUS0+Lto66G/x1CR+mJN9rRJXKqeltdhSzcWkkcbP+0Cqr7pFS10
+	 Yq3vkF5b0jcLPy8NrEhzCHgWGEb+vfEmdX8FAkZQC91q3yp5ZcFdXa/mJyOl0/c4ksMnC
+	 xV/1zJ/g2rUo69dGCShigKYaU/NamLrof09Bfkr5h1M6GVoC2KfZh+v7+PnNWQnkI6OKz
+	 14w6oz4jt+PPasA+6s6quvy0DfAqvybBgjar+IlqkPkfb5Ne0IQx/PluT92Q8wwYytCzJ
+	 QCbT18jk0oIxsADTHcgz3/5UIB++0XHqpPsZUFiWGjaCjqYrB3ZS3zrTQiGzsD0vERA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oN+VpfNm;
-	arc=none smtp.remote-ip=209.85.221.177
-Received: from mail-vk1-f177.google.com (mail-vk1-f177.google.com [209.85.221.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Llk7IFWR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9496C606A31A
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 20:16:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9496C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE73606A31A;
+	Thu, 10 Dec 2026 20:17:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oN+VpfNm
-Received: by mail-vk1-f177.google.com with SMTP id 71dfb90a1353d-5f02e836727so99874e0c.2
-        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 12:16:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796933817; x=1797538617; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DdU/tWz8Wn5liTaOSTVEdi0rmGuM8CTznORW3Aj3ik8=;
-        b=oN+VpfNmkpAe9FH6e8boEj6OYvIlC0xFmu+tJr0ICi/hVnpeZGB8AbO+nO1rGtxT38
-         1FyNDMqRF0cSvAS+BKF2ka6N2tVBafIGO0zN3jWrThYpomrDuiG9nXcm+sdPeT3dfYz5
-         9Xw2gy9zGCnerzQGkK5k1v4tA/df0CcheUMcXFSAzDpcaRtOajzH1YDYLEW/dYFimSgS
-         cq5TlZsCnSZzRWxK5YKVKwlHL+uHaUuT8Iqk66siPvbQjHpJHV1CrASXQ5ehPTp2fjF1
-         Edfr3HMH2WvY4jY3V/ZWIOn9jtGyEFVXiOveHLc/vQh8aCMig26Ffrw1XWHDBifW5lYH
-         pGFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796933817; x=1797538617;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DdU/tWz8Wn5liTaOSTVEdi0rmGuM8CTznORW3Aj3ik8=;
-        b=vvO+Bgb82Xk7nMYmD4YhxeISH2esXrrGITBp2YI7eziSNleXZoOSveOSE62XOLdqly
-         L/t5Oy6n1pcN00oixs9Ie2tE7oAg6VezDScHjWz8iRm8v/66FnhqPziVV0CJQh1HXlzU
-         9mWkOQ4Wb+L8762en65ZayUdHTYabIg0xxbi1SzGBVZHGy5k42sS9gwygGxFYwluQy7i
-         oNkFnjqOFYYFP9vl3FhdNzKLh8DKz+2I9NkcCG2LQabED82R/hCN/jqSgsiTipCaB4D/
-         Zx/b6vCV2JK8urCwEbyJhc4jIgCsKR0Z6UTsDa8LzzvZh57PMul+8PC3ew4osM07SOZv
-         LVIQ==
-X-Forwarded-Encrypted: i=1; AL+hErH02WYpJzu72xiC+jRsobZOenHSPocoawQa4Uw3sZZuc//mC/Zq+AvKZq8vEMGz4N+iV/xnx3hOKb1W3QMNkDw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwYy4VQPIcVPCjzoLroD5mOxsRnL/CT+BkTRu+0yjEblL0EDqc
-	WLZ+yQbs0sRzUPZsJKVckpswJQJyn+BhLLDnUJKRqZ4l/TH/+VTJdXLO
-X-Gm-Gg: AZFdTZf5tQC8AuB5w7f85PYIGiSuwAic7wyt1wP3vkSPa37PG0Ghj62QQRJRO6yV4aC
-	m6Yil3fOxl42HzrHnW1Skz3ME1tEXWHR13yoyuk5zqTaTs7/hHy4X6KrAa/5sRGJ+3p59UhzTvb
-	yTvBKFLourQLnCjmX1qdnj5ZZISQJEISlPpM34CU8Xzyex4pxOfeVW9M4/e8jE4KN7X0c5yXXJS
-	FSnP1ueg0J5SwJW8L4lWb8dSO7A9cpaNY/68Mtyk1YK5e2bx+aLcE08WXV4+J6lKfpl9CxidyAD
-	e9wAabGehmfxweN1I3jKPiQMBT+Mxwz71cQi0TgFOsr8vlAr4BCmfilBq+VsVfEhFyB2lHJA+XD
-	XSjVu5JY3knQwWSYCKDQhf3n8UQ5nfGlxDmSfkOtO0U6/jd7jr+uvudNb7a0zgPLRZCs91LEIGv
-	6Ae32lMKLpmRWFd7znqlXuRE9KJD0qgZ1pOnVsP9SL6VErDXlq/ZmX99EA/atbegbDNcrTAJQE1
-	cAh95gew4atMjJqVw//13JvNUfF2PsKaeL7QhsKW+ElJIZDSmm2uzfiHPAcicLXD1fM1eoolayB
-	dd7q6JPIAmBTbUf/daTrakxSudKQvFOHkpOuf7JHJm4WmzcsW2ok9tySvQxJfp9fnrAmXkzUQrt
-	wPzs8x11Zb8pZky8EJKtSAcAj4umb/sd35w==
-X-Received: by 2002:a05:6122:1799:b0:5f0:875:15fe with SMTP id 71dfb90a1353d-5f067612440mr540405e0c.18.1796933817416;
-        Thu, 10 Dec 2026 12:16:57 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f067877af3sm194431e0c.0.2026.12.10.12.16.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 12:16:56 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 12:16:55 -0800
-Message-Id: <DNHBVIV04HWH.1ITLH6Z5GSR89@gmail.com>
-Subject: Re: [RFC PATCH bpf-next 1/4] bpf: Fill the high half of an 8-byte
- scalar spill
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Swarn Priya" <priya13swarn@gmail.com>, <bpf@vger.kernel.org>
-Cc: <daniel@iogearbox.net>, <andrii@kernel.org>, <eddyz87@gmail.com>,
- <memxor@gmail.com>, <martin.lau@linux.dev>, <song@kernel.org>,
- <yonghong.song@linux.dev>, <jolsa@kernel.org>, <emil@etsalapatis.com>,
- <ihor.solodrai@linux.dev>, <john.fastabend@gmail.com>, <shuah@kernel.org>,
- <linux-kselftest@vger.kernel.org>
-In-Reply-To: <20261207212227.1207691-2-priya13swarn@gmail.com>
-References: <20261207212227.1207691-1-priya13swarn@gmail.com> <20261207212227.1207691-2-priya13swarn@gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Llk7IFWR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDF7F1F0092B;
+	Thu, 10 Dec 2026 20:17:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796933821;
+	bh=m5n9sHS2TbREDQp2aqmduLEAQvNoIFzQBNmqTXLls3k=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Llk7IFWR9AeqrW+3UFUuM+hFjGMzsJuEvgAMY/jaJTRgsDZ/XkXfNZGBPtzmwmVAp
+	 SWXjMppwO8fbII9rvluiPdQnM8deS9jG7SDytv9bZEFrLE2oxI/iBWMz7jmOnE1Ryw
+	 sK2kLsfIyeyyxyf1Ekh4KIVh8OzlwJ8ieAFFqQn7i3dC33ekVTkajAwqbRZttwTY/q
+	 eTg4+4yRDaOr6KYPBNNSCkY7td7J7XAMp4oI+M9/nJGKwhSOroNWDp8P0B/EKSlaQF
+	 n1ArVdy/oWLWOxs7Vaxr0WLgvSPBdfAny/CgNwh3Ppv+q00LZ3XjB+BTMD6TYcI3pk
+	 yM89BxAoALNqw==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Zxyan Zhu <zxyan0222@gmail.com>, Richard Cochran
+ <richardcochran@gmail.com>, John Stultz <jstultz@google.com>, Jonathan
+ Corbet <corbet@lwn.net>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S .
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Maxime
+ Chevallier <maxime.chevallier@bootlin.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, Shuah Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Stephen
+ Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, Maxime
+ Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+ <alexandre.torgue@foss.st.com>, Russell King <rmk+kernel@armlinux.org.uk>,
+ Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, Huacai Chen
+ <chenhuacai@kernel.org>, Zxyan Zhu <zxyan0222@gmail.com>
+Subject: Re: [RFC net-next 1/3] ptp: add shared-memory mmap for physical PHC
+In-Reply-To: <20261210123421.2340826-2-zxyan0222@gmail.com>
+References: <20261210123421.2340826-1-zxyan0222@gmail.com>
+ <20261210123421.2340826-2-zxyan0222@gmail.com>
+Date: Thu, 10 Dec 2026 21:16:58 +0100
+Message-ID: <87mrqchow5.ffs@fw13>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,191 +71,86 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain
 
-On Mon, Dec 07, 2026 at 01:22 PM Swarn Priya <priya13swarn@gmail.com> wrote:
-> Give such a fill the high 32 bits of the spill. The next patch needs
-> this to read back a 4-byte spill into that half.
+On Thu, Dec 10 2026 at 20:34, Zxyan Zhu wrote:
 
-It's useful without patch 2. clang -O2 emits:
+> Add a generic PTP-core facility that exposes a per-PHC read-only
+> miscdevice (/dev/ptp_mmapN) carrying a phc_mmap_abi page, refreshed
+> periodically via the clock's cross-timestamp callback.  Userspace maps
+> the page once and reads the PHC time without a system call,
+> interpolating the last refreshed counter/time pair via the system
+> counter (cntvct_el0 on arm64, TSC on x86).
 
-  struct { u32 off, len; } c = { 1, 3 };    r1 = 0x300000001 ll
-                                            *(u64 *)(r10 - 8) = r1
-  bpf_loop(4, cb, &c, 0);
-  cb: buf[c->len] = 0;                      w1 = *(u32 *)(r2 + 4)
+This explains WHAT the patch is doing but lacks an explanation for the WHY.
 
-Today w1 is unknown and the prog is rejected.
-c.off is dead, so it takes patch 3 too.
-Pls put this example in the commit log.
+>  drivers/ptp/Makefile             |   2 +-
+>  drivers/ptp/ptp_clock.c          |   9 +
+>  drivers/ptp/ptp_mmap.c           | 317 +++++++++++++++++++++++++++++++
+>  drivers/ptp/ptp_mmap.h           |  18 ++
+>  drivers/ptp/ptp_private.h        |   3 +
+>  include/linux/ptp_clock_kernel.h |   5 +
+>  include/linux/timekeeping.h      |  17 ++
+>  include/uapi/linux/phc_mmap.h    |  32 ++++
+>  kernel/time/timekeeping.c        |   2 +
 
-> +			} else if (spill_size == BPF_REG_SIZE && size == BPF_REG_SIZE / 2 &&
-> +				   (off & (BPF_REG_SIZE - 1)) == BPF_REG_SIZE / 2 &&
-> +				   !IS_ENABLED(CONFIG_CPU_BIG_ENDIAN)) {
+This is not how it works. If you need extensions in the timekeeping
+code then they want to be in a seperate patch with a proper explanation
+why they are required.
 
-No need for a special case. Any fill inside a spill is
+> diff --git a/include/linux/timekeeping.h b/include/linux/timekeeping.h
+> index efa9442aaeef..90c920c0ce77 100644
+> --- a/include/linux/timekeeping.h
+> +++ b/include/linux/timekeeping.h
+> @@ -288,6 +288,8 @@ static inline bool __must_check ktime_get_aux_ts64(clockid_t id, struct timespec
+>   * @cs_id:		Clocksource ID
+>   * @hw_csid:		Clocksource ID of the underlying hardware counter for derived
+>   *			clocksources which implement the read_snapshot() callback.
+> + * @mult:		Cycle to nanosecond multiplier of the monotonic clocksource
+> + * @shift:		Cycle to nanosecond divisor (power of two)
 
-  dst = spill >> (pos * 8)
+No. That's a kernel internal detail.
 
-and check_mem_access() already truncates dst.
+>   * @clock_was_set_seq:	The sequence number of clock-was-set events
+>   * @cs_was_changed_seq:	The sequence number of clocksource change events
+>   * @valid:		True if the snapshot is valid
+> @@ -303,6 +305,8 @@ struct system_time_snapshot {
+>  	ktime_t			monoraw;
+>  	enum clocksource_ids	cs_id;
+>  	enum clocksource_ids	hw_csid;
+> +	u32			mult;
+> +	u32			shift;
+>  	u32			clock_was_set_seq;
+>  	u8			cs_was_changed_seq;
+>  	u8			valid;
+> @@ -366,6 +370,19 @@ extern int get_device_system_crosststamp(
+>   */
+>  extern void ktime_get_snapshot_id(clockid_t clock_id, struct system_time_snapshot *systime_snapshot);
+>  
+> +/* Recover the frequency of the monotonic clocksource from its cycle-to-ns
 
-  fill from a non-zero spill           today    series   diff below
-  -----------------------------------  -------  -------  ----------
-  high u32, little endian              unknown  known    known
-  high u32, big endian                 unknown  unknown  known
-  u8 or u16 above the low bytes        unknown  unknown  known
-  high u32 of a const, low half dead   unknown  known    known
-  high u32 of a range, low half dead   unknown  known    unknown
+This is not networking code. Use proper comments and not this network
+abomination.
 
-Then no need for scalar_half32(), scalar_from_halves32() and
-bpf_scalar_forget_low32().
+> + * factors, as returned in struct system_time_snapshot.  Returns 0 if it
+> + * cannot be determined.
+> + */
+> +static inline u64 ktime_get_system_counter_freq_hz(u32 mult, u32 shift)
+> +{
+> +	if (!mult)
+> +		return 0;
+> +
+> +	/* ns = cycles * mult >> shift  =>  freq = NSEC_PER_SEC * 2^shift / mult */
+> +	return ((u64)NSEC_PER_SEC << shift) / mult;
 
-Pls use it instead of patches 1, 3 and 4
+That fails the link on 32bit machines.
 
-diff --git a/kernel/bpf/states.c b/kernel/bpf/states.c
-index 4a2dbe4..942824b 100644
---- a/kernel/bpf/states.c
-+++ b/kernel/bpf/states.c
-@@ -246,6 +246,9 @@ static void __clean_func_state(struct bpf_verifier_env *env,
- 					/* keep what is known about the low half */
- 					if (bpf_register_is_null(spill))
- 						continue;
-+					if (bpf_spill_size(slot) == BPF_REG_SIZE &&
-+					    tnum_is_const(spill->var_off))
-+						continue;
- 					for (j = 0; j < 4; j++) {
- 						u8 *t = &bpf_stack_slot(st, i)->slot_type[j];
- 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index e49382e..a3df84d 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -4318,6 +4318,14 @@ static void bpf_diag_stack_read_invalid(struct bpf_verifier_env *env, int off, i
- 	bpf_diag_memory(env, env->insn_idx, problem, reason, suggestion);
- }
- 
-+static void scalar_rsh_const(struct scalar *s, u32 bits)
-+{
-+	struct scalar cnt = {};
-+
-+	scalar_set_const(&cnt, bits);
-+	scalar_alu(s, &cnt, &BPF_ALU64_IMM(BPF_RSH, 0, bits));
-+}
-+
- /* Read the stack at 'off' and put the results into the register indicated by
-  * 'dst_regno'. It handles reg filling if the addressed stack slot is a
-  * spilled reg.
-@@ -4352,6 +4360,7 @@ static int check_stack_read_fixed_off(struct bpf_verifier_env *env,
- 
- 	if (bpf_is_spilled_reg(ss)) {
- 		u8 spill_size = bpf_spill_size(ss);
-+		int pos = off & (BPF_REG_SIZE - 1);
- 
- 		if (size != BPF_REG_SIZE || spill_size != BPF_REG_SIZE) {
- 			if (reg->type != SCALAR_VALUE) {
-@@ -4360,31 +4369,32 @@ static int check_stack_read_fixed_off(struct bpf_verifier_env *env,
- 				return -EACCES;
- 			}
- 
--			if (size <= spill_size &&
--			    bpf_stack_narrow_access_ok(off, size, spill_size)) {
-+			if (pos + size <= spill_size) {
- 				if (dst_regno < 0)
- 					return 0;
- 
- 				/* coerce_scalar_to_size will adjust the boundaries. */
- 				state->regs[dst_regno] = *reg;
--				bpf_equations_fill(env, reg_state, spi, size);
-+				if (IS_ENABLED(CONFIG_CPU_BIG_ENDIAN))
-+					pos = spill_size - size - pos;
-+				if (pos)
-+					scalar_rsh_const(scalar_of(&state->regs[dst_regno]),
-+							 pos * BITS_PER_BYTE);
-+				else
-+					bpf_equations_fill(env, reg_state, spi, size);
- 			} else {
- 				/* the low bytes are from the spill */
- 				bool fill_exceeds_spill =
- 					size > spill_size && !(off % BPF_REG_SIZE) &&
- 					!IS_ENABLED(CONFIG_CPU_BIG_ENDIAN);
--				int spill_cnt = 0, zero_cnt = 0;
-+				int zero_cnt = 0;
- 
- 				if (fill_exceeds_spill)
- 					bpf_equations_fill(env, reg_state, spi, spill_size);
- 
- 				for (i = 0; i < size; i++) {
- 					type = stype[(slot - i) % BPF_REG_SIZE];
--					if (type == STACK_SPILL) {
--						spill_cnt++;
--						continue;
--					}
--					if (type == STACK_MISC)
-+					if (type == STACK_SPILL || type == STACK_MISC)
- 						continue;
- 					if (type == STACK_ZERO) {
- 						zero_cnt++;
-@@ -4406,10 +4416,7 @@ static int check_stack_read_fixed_off(struct bpf_verifier_env *env,
- 				if (dst_regno < 0)
- 					return 0;
- 
--				if (spill_cnt == size &&
--				    tnum_is_const(reg->var_off) && reg->var_off.value == 0) {
--					__mark_reg_const_zero(&state->regs[dst_regno]);
--				} else if (zero_cnt == size) {
-+				if (zero_cnt == size) {
- 					/* similarly to mark_reg_stack_read(), preserve zeroes */
- 					__mark_reg_const_zero(&state->regs[dst_regno]);
- 				} else {
-diff --git a/tools/testing/selftests/bpf/progs/verifier_spill_fill.c b/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
-index 56a316d..a4bf0ed 100644
---- a/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_spill_fill.c
-@@ -1432,7 +1432,7 @@ __naked void imprecise_scalar_spill_half_dead(void)
- 	"goto 2f;"
- "1:"
- 	/* causes out of bounds access on a second path. */
--	"r6 = 100500;"
-+	"r6 = 0x1889400018894 ll;" /* 100500 in both halves */
- "2:"
- 	/* Force a checkpoint before the spill. */
- 	"goto +0;"
-@@ -1512,6 +1512,40 @@ __naked void fill_32_bits_spill_16_bits_bad(void)
- }
- #endif
- 
-+/* @body leaves an offset into two bytes in r7 */
-+#define FILL_INSIDE_SPILL(body)						\
-+	asm volatile (							\
-+	"call %[bpf_ktime_get_ns];"					\
-+	body								\
-+	"r1 = %[two_byte_buf] ll; r1 += r7; r0 = *(u8 *)(r1 + 0);"	\
-+	"r0 = 0; exit;"							\
-+	:: __imm(bpf_ktime_get_ns), __imm_addr(two_byte_buf) : __clobber_all)
-+
-+/* struct { u32 off, len; } c = { 7, 1 }; c.off is dead after the jump */
-+SEC("raw_tp")
-+__success
-+__naked void fill_2nd_u32_of_const(void)
-+{
-+	FILL_INSIDE_SPILL("r0 = 0x100000007 ll; r0 = le64 r0; *(u64 *)(r10 - 8) = r0;"
-+			  "goto +0; r7 = *(u32 *)(r10 - 4); r7 = le32 r7;");
-+}
-+
-+#define THIRD_BYTE "r0 = le64 r0; *(u64 *)(r10 - 8) = r0; r7 = *(u8 *)(r10 - 6);"
-+
-+SEC("raw_tp")
-+__success
-+__naked void fill_3rd_byte_of_range(void)
-+{
-+	FILL_INSIDE_SPILL("r0 &= 0x1ffff;" THIRD_BYTE);
-+}
-+
-+SEC("raw_tp")
-+__failure __msg("access may be outside object bounds")
-+__naked void fill_3rd_byte_of_range_bad(void)
-+{
-+	FILL_INSIDE_SPILL("r0 &= 0x2ffff;" THIRD_BYTE);
-+}
-+
- /* check valid spill/fill, ptr to tp buffer */
- SEC("raw_tracepoint.w")
- __success
+But that aside. Why do you need this approximation to begin with?
+
+A snapshot is consistent in itself and the only interesting piece of
+information is the ratio between the snapshotted clocks.
+
+Thanks,
+
+        tglx
+
