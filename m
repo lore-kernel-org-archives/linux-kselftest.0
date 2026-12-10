@@ -1,101 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796867808;
-	b=aQY+hfg8ISzokpCap0Skg7BenKqfIgP+cTiy9k2oM40AP+ncDjjEgWKqGmykaV5ZRudC
-	 cAJ0K+SaxhLDm68yX4H9EqFc2JWWiIYbJqc04ur3WTNE7RY2obqFkd4cDKC/8Iq/SMukm
-	 eSAfBlHVVtVLlGl983CAAoa9uIsuE9Rn9Cn9zNXrmq2wldQbIbsGzuB43+7ohi7ywbURV
-	 zfjRXnkC+0a7QaHQ6ctEY351OxPzO0lxulTKWFN+O6jKFtHlSiPM0151iuKvBYgCJIjum
-	 Rrr5gHspolYK6t6cSYQoqZQcUyF3n0DP6bKjD/RHbyCwxb/JDPspRzJ2adnfXoeAmtw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867808;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=LG/MvBLZx2NrgD7vGTYbR3g33dY6A9+p7A5FkO8hTZ0=;
-	b=VvwDDgIZc1yuRsU3zORf2Od0uyERxLFz6tSoJA8FB/1hx4i9lVPMNjM9WWK/6DT1ig1p
-	 ZvzRZpuUhKoiMWPxSFguW26eT9T6Fz9pXydUB1DDrAa8i7F/lKteS/nVgLW69asDhD7+o
-	 4COvpyIHITyYkeIQivT3H9Xh0HuLnQHbBU7oy+qHuVyEmVNg8pWSWAInE4ZkhLVSTYtQr
-	 UhLLYenUryVePQSS8r3UwL1XHNVXJ6ewl5ynWwGGxxKsKK6eQKFVHyr5fUu8u0QfifOlY
-	 tbtM02yLrw/CeencimJL2SJLbr3PwB4CrCVb9YLa2K98IvQ4qIm2wwZAQqctZGsITng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hfxHeNWE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796868031;
+	b=BX/I84VdCv3p+2Xg4vMgOlQoew0RxMb7D8BLBOGTyuUHkQlMSZ5DngU8l6cXc6t/colg
+	 THWRkH49sWX940xofYwTZGmh9mvRm5PlojaCLBv9GQBVEoa4PbIWy0pXQyXV4i5aSe7RV
+	 c8UHhN5LyR7ZXUbtsQOp6flFIUoUqdJmnU04QL9jj8+6/+Ia990mfAOvhSXy3tzLgytSP
+	 lXxFYAHvwH8+6dxNYiJI/QUbGqCJWtj580GK6geRt1IfZk/Ld0MYYixNTTc/Kf59wCuV8
+	 g+BxDQglxocSSRLU7kDAY+1PZtqcB14MJEo7YOJGpPqH1bTMN9RsXqiDxyno9dA4rLA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868031;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=fzvx4obztd4Mk+pHHLISwhuLNOZ4XxKZAbNWx4dJKA4=;
+	b=VoZjsDf7DHhfDvUyoXhjaSWTpEN3tCLd1x/iRE8XKc0fpZqt+6sZJZ6bi5+tFf/R1uqt
+	 7PJyj22gITP2csQi/QXHe7jevER60w83tSMgndv5nLtPlzj8MHvX6O4djYGDAWgQj8eoK
+	 iXO/4luoyxg520VRUtOVKT1UEPnVomMFqA1slHttFWMiO0jZwHhhkzA0oZgfuec46jBPO
+	 a9VBFWM9EyoA4QL8OJnxXyFQptEMW3xJFma6CE714meYwT0NDEZBBn8OhziGZWVMP+hCh
+	 iScVarM17q6Y3K9WiH8xbSQuMfVgC0zGuUoiYtwpe2ZihtolsL3NmN1kp8044PWt2tQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b="Omj/fguL";
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E30C606A32D
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 01:56:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E30C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D449606A31A;
+	Thu, 10 Dec 2026 02:00:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D449606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hfxHeNWE
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c521de65d01so245662366b.1
-        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 17:56:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796867807; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UBhdkYQnWPv7FC8dIrrzlfU6wPwQRuYxtch98wFOCO/vki7WrFvoG5bEkQv5y2JOEY
-         kX0YxCAhJlQ2fQpi6yqVle0O42hd6CJyQz9Hlmmc9lURLE8JB1EENqgH+9b5PYPCZjPT
-         0LVX4qR3b3xcJt6vdx8hDFS7vSYGZQGc6OYagYyKnHyj12J0zHHy4IscncA8E0VUuC0Y
-         B1aSXRQO49uSbgRdo0nTTlJq7QcMrotsewLJsMD45MhJxv7yA7Qfku1SI8/fAVAv4sin
-         d51BHMbI5+9wGQGyVUcpjxqzGqW5B2SzFGOXUqWLTqa3Y8dF5tQecUGxtZEkSfQBkxNE
-         +oow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=LG/MvBLZx2NrgD7vGTYbR3g33dY6A9+p7A5FkO8hTZ0=;
-        fh=8CkZxWxz6ygNZzlluOxjcDcuyoV2k1hOcDFQxY/bwA4=;
-        b=LD7gu49oK3YQkz88QRcLrsv3y4N5PzfFlYRwad4RvkWQ30zCYCyzrSHydmXlgFGd82
-         51cdvhcTiQOKaCBXtn+qWXNduzswcTwdwf4t4Ehlolmv6w6hUT/Hq2TjVTI9ikEeyipA
-         lEQEVIMk4/jwH966OpNEGIqJWtTsuol/8JLUyTFho11QjWrqE5/CJCeoifXbKY6GnRnU
-         OWQMtKApKEs/m0ItJtSJ9fELGaEXt4QLmSEQVStW22d9gQnwLG6jA+axS4RKobbC3Rua
-         h3kgCqJGSkDhcnaK354zAvq455pVlmKxaKbwcqUBcXMwvA3hc/3ppwpS8j0KXo3EyRDu
-         czlg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796867807; x=1797472607; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LG/MvBLZx2NrgD7vGTYbR3g33dY6A9+p7A5FkO8hTZ0=;
-        b=hfxHeNWExUs4PCfCEU2TuCarmRZ3R6efmFd1kvI5Szh4Y+xmd/IGwEgDF9/nJTYivN
-         D6QDsQjqk0Q21dzdj/XHDPQysBRbouvgtt2mqm2fGaQ8aZCVRRYFcf9VMlKRwiChriQI
-         sFrMYUmH/d5frPlM0huBSztkXdzY/RdbvYwgntKDb2stcCi/LuXYt6+pFdzerWWGKbyR
-         p87zBk6x+UcGWCeUaE8QpR7vIv2XHzbe1A1Ecea5b0fTZ0OpVZWCq4c/5bIQGY0K/V1J
-         TmswIp/e0PmWMbzuQaeHxJX2VLNyResO1Z0We5dCQtAbW3tYEugyedytk56EQC0Phrvx
-         aHnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796867807; x=1797472607;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LG/MvBLZx2NrgD7vGTYbR3g33dY6A9+p7A5FkO8hTZ0=;
-        b=qX2lE3TNHjoIgcG3WdT3XHmNS3+lzyg8XktumT0DYZf0oC70LSw4kKGk78xjK6lDSS
-         waALKeJJKCSs0czLt8lICJz5AN/EiWA3BRYu4+fhaJEPENXTeqIFtt1RiiPZifibuzhz
-         apTmY7Ns30GDrEkbdkAy7CNctth/GDj8GNL0FtHZBG77oV3RBLccTIHSqyPfK2nByDZm
-         UuLr4ZrXPRwI/nyexcLOgdZki51WQWqk1K3MwCYpbSVJmXHix41MBQTYGMT95qRwO8Bq
-         8Zu/2XnYrUEBpDSv0suZMJv5FsjgQnFA5eJGBAwvxDDKZ+buBf5Bbp9y5Du4gafOHYlU
-         zXKw==
-X-Forwarded-Encrypted: i=1; AL+hErF813uqb1XEj5kKoebduxNNCz/QqKpE8uwRGq2/QD+qObR3Er0dFpyKX/VttR7WI9SIzNLe22U+Y26XzhMLT4o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjV8hpebMiNKb/yUoS08jymqIAiYAsUd5jHskK/3VEbZBYBBkU
-	yZAzef9JF1MJA/OccCbhC21yXRbFHbx3Kpk4PHVcJEcX9Jg6adqitHhLbw1UCmdKSZkTguWZ/6r
-	6N/at31De2ajnqT9OpDhNzoYOST5xZtJmHMNIueEB
-X-Gm-Gg: AZFdTZdOvrKTP8bw31LC4zDJOU1WSgwW066VPiHhuwdsrJGXrGGrH8VCOFpkl4YM9rf
-	XjqdIgo4JmUTqsEXIBX61LzFlVp+FM+rW/O6rIRrqiEI/9cYlP/3Vff4Rsl+R7hWSLFyc5zmdsf
-	UBS91Fp2+9jrKp2UbUpbQSX7RltwXsQCWFmvB/34y4ycEHB1CIisr89Q+dE1SYLKNxRIICsv8Ng
-	Dafqi0mpw5azFeyhUSQ29Qn5EJofYz0+/q1Ss80T8io3kz1MZry2c61iddy7UCbKqUK9zTopFUw
-	ILv4zz48uRmvoS1T8CKCoU6kklHiScL1A9F+y4fLfZi5/lXrS9wTq8pNGuL5fKwNNTifrR+XEgL
-	oNqugoCTbcka3AhecOpYxtI3THbyF8C+Levb7XvFisUWJv/IYOcXob7uR+uEgSG7dhw5TVQEIwz
-	KMKQaKogwS0MVbl3Fz
-X-Received: by 2002:a17:907:7f88:b0:c55:8f9e:ad15 with SMTP id
- a640c23a62f3a-c5596609b62mr337813266b.43.1796867806625; Wed, 09 Dec 2026
- 17:56:46 -0800 (PST)
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=Omj/fguL
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 901AF40E0277;
+	Thu, 10 Dec 2026 02:00:28 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id 0juKjuGwRfWv; Thu, 10 Dec 2026 02:00:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796868025; bh=fzvx4obztd4Mk+pHHLISwhuLNOZ4XxKZAbNWx4dJKA4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Omj/fguL4g3HB7rfkEjLZ500yaH9oHhjMY7aEOinLdBFzxVa9wFYs5edWzztVZ37G
+	 75z2IbTLzCsw9jly2OZLAnLnah1P5lXGOnD4RnANrXI6Gz44dtRNSC7miijG/J8ZOz
+	 FAi4rUGmawIDK+J2SdjTKhAuTx1UKYZwQk7G+AFPKI9qMw/fKdzBw8Z1eLiQkrn/u5
+	 +15sH9CaMamP92Jl8AQG+WWJHErH1pSo8BlgzxQRIhkCzWDDSpmO0uyPxUrNBqwRtt
+	 r0mDIfi4OBwHxyc39xNWs+hcx9F6+pEyAONsyLggS+4uKUvh6DTwcIWt1UeZvdiicY
+	 TTIZWpUX2ANfp7PDtaghpRYEP+tSPGADZD0ifLMVeIJ3XXeL2BDPTIz0UhEF+wrM6a
+	 ANFf4chWGI6T4Yk2xD1dYhAe7qDPfjh+JZb+1vhPsIGGQUNwczUT1SBp0tTWmscf7h
+	 7TlYtPHy7uIAQiyVj+YEKfATuBUMqlU/O4VZyGN1+NYaksKx/XMHeGb3gS8xH+WF1Q
+	 4oGRR8Uvu9x5oQ/0VfPf1RPEGrouCV6iK2IqlAzN8F4i6UpJEiWUlySNSq4y6pwk1o
+	 ShzpsTzX66kshJqImIoTqhOowKGr4nwXuUJbXT+cesf4McjlRxS5k2aNnNCgeHtECr
+	 MzMRDA8x6OrRXdVqBZgcVlmI=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id AB51B40E026E;
+	Thu, 10 Dec 2026 01:59:23 +0000 (UTC)
+Date: Wed, 9 Dec 2026 17:59:21 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Chris Down <chris@chrisdown.name>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,72 +118,50 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202001344.2721429-12-wusamuel@google.com> <CAEf4BzZKN-dtQ1xzByrDY9HUwWzkcLTQ5MKk9kUAS9r3Y1WtfA@mail.gmail.com>
-In-Reply-To: <CAEf4BzZKN-dtQ1xzByrDY9HUwWzkcLTQ5MKk9kUAS9r3Y1WtfA@mail.gmail.com>
-From: Samuel Wu <wusamuel@google.com>
-Date: Wed, 9 Dec 2026 17:56:35 -0800
-X-Gm-Features: Aa3M54o03mR4tWuSfpG35gf3DM_U-cTnHbvEXzLuVekVhkqQiK8C0sYTxmyKBnI
-Message-ID: <CAG2Kctpx=dB6SvS812Ex+u20MhYqExMHu=jAb+0ix14L3=8HMw@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v4 00/10] kallsyms: Add KALLSYMS_QUERY_BY_NAME
- and KALLSYMS_QUERY_BY_ADDR ioctls
-To: Andrii Nakryiko <andrii.nakryiko@gmail.com>, Christian Brauner <brauner@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Aaron Tomlin <atomlin@atomlin.com>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, david.laight.linux@gmail.com, 
-	pmladek@suse.com, kernel-team@android.com, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-modules@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	llvm@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261209203133.6942f991@robin>
 
-On Wed, Dec 9, 2026 at 4:59=E2=80=AFPM Andrii Nakryiko
-<andrii.nakryiko@gmail.com> wrote:
->
-> On Tue, Dec 1, 2026 at 4:15=E2=80=AFPM Samuel Wu <wusamuel@google.com> wr=
-ote:
-> > 1. libbpf typeless ksym (8CPU Cuttlefish VM, BPF):
-> >    Metric                      Text parse  KALLSYMS_QUERY   Change
-> >    --------------------------  ----------  ---------------  -----------=
--
-> >    Resolve 11 typeless ksyms   152.6 ms    4.41 ms          ~35x
-> >
-> > 2. Perfetto symbolization (8CPU x86-64 VM, 175k-line):
-> >    Metric                      Text parse  KALLSYMS_QUERY   Change
-> >    --------------------------  ----------  ---------------  -------
-> >    Init                        131.0 ms    0.04 ms          ~3000x
-> >    50k symbolizations          28.6 ms     3.5 ms           ~8x
-> >    traced_probes VmRSS         15.0 MB     4.5 MB           -70%
-> >    traced_probes VmHWM         23.7 MB     4.5 MB           -81%
-> >
->
-> The series looks good to me and numbers are pretty great, looking
-> forward to be able to use this everywhere.
->
-> Not sure which tree this ought to go through, though?
->
-> Either way, for the series:
->
-> Acked-by: Andrii Nakryiko <andrii@kernel.org>
+On Wed, Dec 09, 2026 at 08:31:33PM -0500, Steven Rostedt wrote:
+> I swear with the age of AI and Sashiko reviews, the new policy is wait
+> for a minimum of one hour before resubmitting. But there's no more
+> "pinging reviewers" as you just need to wait a few minutes for the next
+> Sashiko review! After it comes in, you just submit the next series to
+> get the next update from Sashiko. :-p
+> 
+> When I was training for nationals in karate competition for doing kata,
+> my Sensei would make it a point to only correct 3 things in my
+> performance. After I fixed them, he would give me another 3 things to
+> fix.
 
-Thanks Andrii!
+That's because he didn't want to discourage you too much for you to give up
+too quickly. Your Sensei sounds like a wise teacher who knows how to work
+people just the right amount... not that you would give up, the way I know
+you. :-P
 
-Since patches 3, 7, 9, and 10 touch bpf, routing them through bpf-next
-seems natural.
+> I feel like Sashiko is doing exactly that. It gives you 3 things
+> to correct and after you fixed them, it will give you another 3 things
+> to correct, even though they could have been corrected from the first
+> version!
 
-Christian, Andrew: with Reviewed-by from Randy on patch 1 and Petr on
-patch 2, would you be okay with the remaining non-bpf patches (patches
-4-6, 8; fs.h, kallsyms.c, selftests/proc) going through bpf-next with
-your ack?
+People have gone nuts with that LLM gunk and trust it almost blindly. Yeah,
+yeah, it does find a lot of sh*t but sometimes it is just way off.
 
---Sam
+No matter what, the only thing that holds true is that a human needs to look
+over. So yeah, it sure does help with review but at the end, one needs to
+review the review. I am sorry but this is the experience I'm making in recent
+months.
+
+Because even if it says "all good", it still doesn't have the creative
+thinking to actually even question a patch and say: why are you even doing
+this?!? This is a totally stupid thing to do, you should do it this way
+instead, or, no, don't bother doing this at all, this is not going to happen.
+
+Unless we decide to relinquish control and we all can go shopping and let AI
+do everything. I pity the humans who would do that...
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
