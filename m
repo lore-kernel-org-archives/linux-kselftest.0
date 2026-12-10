@@ -1,102 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796864519;
-	b=cQAvxAzkyXAH4hmPVEndCTO4kxoTqXPJmZ0lAZF/81vYnuzI+LnJ5wshe172OsLr5vvD
-	 Q/mbg7rV32PEcoUbxWXiJpHR5NFrwud8E2wdPleFS0oQ8zY5N6TMPxU/FWWU1SroFHbh3
-	 lJh2jj2jOnu/ofV+PI2wbCNTyl0b5l7y8DH5zNTLGx0nDPwZ14kDxKksD9rSHOp2h+P+Q
-	 ghgYbEnGI7xqe/GdP6iOPS2+wJRLyjAknVVONyCqWs9pfkkWdTVnYVmgrr8yBLMou5rsR
-	 XI9pIL+Z3+Ot1rXXcPfslcOj+y9C1gR2fuBKEw0CZh6xEwfXGli1nwRTinQt4FGnz5w==
+	t=1796864809;
+	b=ALaaV39lcpdvPc0BnVma1dcYlEHOfLhlEUyTAdj8lyRqyhclmNvKtg+45J2bk7XkdB1J
+	 ZihKlvFmFhYq/ECWP08Z5F4Px672P9P8qyCO/z+RWRNw9jcWLsNty9vQAlwvyuDhU2Dy1
+	 YRzkmmpt4Q7DXPAVcj/gFX10ejgcxmzT+vtlnZbSyikLDU2q2CydC9ZLpeV3R7S6WvZdH
+	 AXSdC7WAXcJLvng0ZqHNxJFqCGPmxhjrVU1jACkAJ9mOEsLRFIfJVDrNFG0jVS5k7iVOD
+	 tZVKoFOQ5ysyrzgaRG310KuCsd8IVrBn2NqyBZHCtxgSEFnYGHQFd7X2yfMK62xy3Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796864519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864809;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6BlWQlrExd2OhH+F1qYk7ivALHZ6TpKhE79ha+QyKLY=;
-	b=kFGRW9jtXiq+aNAqP3AdCPkFL2lRh9Ej49qg1tZDxhudzyHv7+/owNipmTNpZ8QhJRp3
-	 5BeYS0fvQBn/8cHhIo0l+OKvOo2AQieZUrqjY6zi4wArSrCsF/c/h/YHT3CPtXVwYt0CW
-	 6jlSqeaP+QJdW/5tfAsYWbyVk310U4DhGORywCAE1DF+F9hVenF9bC6i2IIAcu3FX36O9
-	 AkMe6O4EH6xQ/VZ8ZtFn4Is4ElNIx+S+ZUo/DamLd9Z9+3ZBrT4B3GygRdyqImvGnvsH+
-	 A0DVF2OKehCjmsh3vtrkeLmUiDFJbsIwy+u7lUWceuJXRG4X3gEn9aPdZfASHfkPQrg==
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=5WC3qmtWrMBS1m3YSi9IUmEHY1VmaVh1zvVHECa1quk=;
+	b=iHI7nmgDBHRpYfWh4Y9l9iG4nRylDSJfrLogphSnMSaeEHD6sZFjXtbH5U+gq46SStrf
+	 ri8P/LuGm2ZVqvwDbua8ilIrxw0fUr9UdudN+bHbMj4ClBFTzzpGgypjT0XXFXBUi3GON
+	 Yc1MSICkIzgfO4v2m7wH2LICkSt5JwgF8nwPEYqyc6CDw40V2YjXKvNNbrixgxTHHMDRR
+	 TiLiltKRDJF2a9+5I28SAvhLJDQVPbL+2sLZVD+MAGXQV59It2JUnfdZll454hg5UGrJG
+	 lIdGs+OfAZV2yudIy1W2M20vIu9AtLQsRewdIiE2+ww9iPAoQIYvPMO1UrgxNqAbccQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IpEM8GBB;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=hf0tY6OY;
+	arc=none smtp.remote-ip=74.125.224.53
+Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 373DE606A31A
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 01:01:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 373DE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFD15606A327
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 01:06:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFD15606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IpEM8GBB
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3869f03af6aso512412eec.1
-        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 17:01:59 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=hf0tY6OY
+Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67db6d4054eso1570899d50.1
+        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 17:06:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796864518; x=1797469318; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6BlWQlrExd2OhH+F1qYk7ivALHZ6TpKhE79ha+QyKLY=;
-        b=IpEM8GBBIbphrkQKPJhf2nX/lUbuDFqxIsV7Abaj1/bXOHwGlWEpeqYCv9eQXDXZff
-         3XDMViRpPkpilx596PbTufr7yBzvzzDAJLqZcWNvoYhmfSvShaVpgH8l1pYHpjejPN/v
-         WxjIpw9XFA+BDOT69t6DjWWlq5e7sjrUQ/BzaYMQFGChVaQBczW1NZL9qlKcaciuV63T
-         ouFu/4MrDd7WRtceqoOjN1wZ2/sHemm1a44T8fSA4AQWq0EebMXyvCYAA+ZAbDf/VBBb
-         8T1oCyZsnKXi1pDUeY1oI4L7QsDCiz+jvhK1ofesXnZwCpsmTxOwUaF5LD62wwo8uwcb
-         wDPA==
+        d=chrisdown.name; s=google; t=1796864808; x=1797469608; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5WC3qmtWrMBS1m3YSi9IUmEHY1VmaVh1zvVHECa1quk=;
+        b=hf0tY6OY7P9od2Qi0C1L0DPtT0SQOcccBCNawD2CUhwqpON6W/uXJWy+qrLu3AdSsx
+         F2WubRSiu66liaqNNI+dccFMNl6NlqpEdLyKw/8LF7lEKST4z0KFcsUhR4U8vEeQFstq
+         Hs0njz29EhkgMcLpGPvE15TxxcW5rqW62wcu8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796864518; x=1797469318;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6BlWQlrExd2OhH+F1qYk7ivALHZ6TpKhE79ha+QyKLY=;
-        b=WONBRYyRel4nlZdQ1wQU5HCSwlzvkbPB8JTVxDsXonnWuJkEwMcogQU4S4QXFPshyE
-         nsLssWLwJEw7RetT/22NoQ73nbV/M7mmpgiv6InxyOgUuuuI8+Vhzlpgrx0upT3cGm9A
-         nNi0yAWgzKUT4bBleAMLac27hNsTh+YeCNfkjkeDXXB2dfiMmriUJL/1O5+WLUDnH0Hh
-         t2POieefBFAXWoUFHSKJEv/dM+FfVLqoKwJ2EzCxkngNFR+8TOF/p2oMRazbl0wLkSMg
-         wQ8zg/hjgpkx9Kt0puM1/Rtoa5o4XrTHhT6aBTZ2E8dts8tdx7hVm6ysB1YNI6YmrRIz
-         hHiQ==
-X-Forwarded-Encrypted: i=1; AL+hErGuvDP2g1gWkyUdwXWgbo+kDOP/iaCRvccjiZI/1Ex+sYDB3OqU8gdBeTkBEQ0sec8TZqYOHPeU4Em0T5DSxR4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHG+WAo38YZZ3HBCjqEHFyJniKfibqDc1IYL86/lRsEvxDxonVS
-	yXvZRXINBxGBxboDOgZbUF0t3zSHiCAN/CSGiuhqmX5tPncDKUg18p56
-X-Gm-Gg: AZFdTZev+FqJ+w2rZiRjVQXrtcK0A4iOtjbfhp0RsEWAdIyYSc7rOs4Ad+PdaXYR6aA
-	7SmdjzTNrfR0ga2I8DoimlVD1ucId+BsUfGo/V2hL5dvsG+PKCsbqhUMcVOEMHGrjDo3qAY3qlG
-	YcWb9tzA8BpG6mgQZRVJ7Ak+NpNYOGZCI5SM3YxrOxr/QWL8IeadrXxaTjy2gy9xG4BvqyYNuXv
-	J+EoC/LZBjnMRY+w1AY92MjfswGdqskB04EkRfTPG/fc9xxKVy7j1tdr51x4E9IegKDCeUihYul
-	f3R4PKHLOXqIOJFObOXSGglDpZCQQNCzYD/oPOBKBRy3cwyMEvPAkHCI7ml3KZIGmcK+jLkRPHZ
-	/92WLYODrvw20t5GPo+iFNIcX7tsqaSEa45wwdngHgkZHqruDqMiKnf4iQgKwswIpvdGVdvg4jO
-	JJvWtbrQkuwex8gAGB9O8d78hhMOkMLynNpD+XjfOZoQ6XDqg1kfLtfZwdLD2WcpjqUg9hBOpL0
-	Gk9KLkTVEtUUQyteG1u3nzkHkOXEMtO+w6l2xlONqic7r4szh3XZgQtuYc5ElTXTrJu39XKpJLc
-	yd7vmSLA5i6KJG47WuxVjLhGv6n5SFjq+dx91GP0fMzxZaV8poRaYQU3VoKyBC3oVsk=
-X-Received: by 2002:a05:7300:7fa6:b0:387:632e:ab64 with SMTP id 5a478bee46e88-389ccb3fcdbmr1825476eec.13.1796864518073;
-        Wed, 09 Dec 2026 17:01:58 -0800 (PST)
-Received: from jin-INTEL.cs.utah.edu ([155.98.68.8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becacae2sm26748796eec.3.2026.12.09.17.01.57
+        d=1e100.net; s=20260707; t=1796864808; x=1797469608;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5WC3qmtWrMBS1m3YSi9IUmEHY1VmaVh1zvVHECa1quk=;
+        b=AphgqUW0ZrNSwjeCF8V6bLe+LoyFz82NduUixseYcIdQYnRng0Zp8Z6xdJ91B2Y7Ds
+         ubhGPuYir9io8VBml7tVxF3JgPYxYzSrQshVK6cwoFW06fOfCVMW+y2WGtAk1507hW4W
+         hbFi7jlwK+0eDTaUzV3yPjM1qJi+47nbvJNExaxOaWhKB85U/knRIeTv5YLQKkSdW/jQ
+         GMCD0IEanLlQngmyo0nWAjH8bW+okw7LafB0gVDLGv1j1sLV0G+296X8DXgyjvs6hhyt
+         L49dzrIAr4RlKn4Mo+R8p6E9GD0ddKeMN8FgSJd8+Mn7CFmHDj7X/dd7lUtYafyfvHEl
+         Uw+g==
+X-Forwarded-Encrypted: i=1; AL+hErFU22x52QV6JQOq3X8t4GTVU7v15x7wu5ibhY5d1dVF49Peq+olGQs1g5V0uOQJFXAT0GxAd/GcA0eSb4o4ecE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/gnSB/Br92vuJ2F88r9M+txaOKEQpRehFhNcyPBIdPmZubqmGs
+	nZ6QEiu2Y8BxtpHahoC0Mrgy+95IQqmcYOmoJ+ns7NbtrWkmy8ZaXoBtpJSjQuUyPeQ=
+X-Gm-Gg: AZFdTZc/wXf1kA8ASJnQZIId+qBqPR8Bhzbg3OycDCzjCjg5gB81fOa/r46SOBqfx1t
+	qNvpMSmBEESLHTFjo5dCkmisZgegM6Iv5Q63UQKThRCbLD46cIVSzyQxHzdAnAbx7ecwxGLSqts
+	E9qzFyKgcFbYXIZdTiWgVhmf1CsMT1IRvDXtdYXabPSmdt4RiTB1nHkzznu6adsPjv5vIdeozmh
+	0Z6LwmlX806+yS/ltTWnS9cSqmvMGsyZJIUAHuH8rmgcduyqdpUy1tE+g8L0QLHb8yxWnG2s3QW
+	jzgAdE6uHhf5jiCgiqFvxNPRCirmkeu2yFUfsxpyKJAgnjXPm4hVc0E6+h5FJtH3Yad222l1C5l
+	Wwt6xWXsxuRgCBBWb9LK90JLjOhsAGrj8kcTYwNMoeWA6Y3uOoFapj/IvN+fSQerX1QTqxNybtZ
+	isKitISgA7mEMMohyen1cyNUY/TW+SC2ESTAjiHZiaHeIrgBYWIS/bVkvH7ZwSGtDYtaifntm9H
+	zlDoaan4r7UE8syzLju0exPkbnB/Px9r7TzHWqbTOjlbSwKC0UUBDp9Bal0VhxjXaMnrynasvgc
+	avX1FA0GPU5qUxK6Er9WS3MN1RS9GgtfyKZtyFWQHXAKjd9Jz+6/IDV9Afl+omCza2xcXUv3JJJ
+	Xf5B07jvY+zSEyRJd1zxNuGCF7syB9f6sZPcpMHmsnx9nwPtk3FeisaXPJFUpTeiTbg6IVt70s0
+	PWdbWZcDOcx3F9ChN4bmzVDzhlyETT0Jwx0Uprx1HhbiG7/VArINIcaO8v/IplC1zs2cq6wsVom
+	PnRuWyWKbv2w+YZ5wyt7OgXx3wxSM98aCUIegJb
+X-Received: by 2002:a05:690e:408b:b0:67d:d7ec:57f with SMTP id 956f58d0204a3-6802d926e7emr2251137d50.6.1796864807646;
+        Wed, 09 Dec 2026 17:06:47 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b736674a9dsm17392557b3.17.2026.12.09.17.06.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 17:01:57 -0800 (PST)
-From: Jin Huang <studyjinhuang@gmail.com>
-To: Tejun Heo <tj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Jin Huang <studyjinhuang@gmail.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] selftests: cgroup: fix pipe fd leak in test_memcg_sock()
-Date: Wed,  9 Dec 2026 18:01:25 -0700
-Message-ID: <20261210010125.723547-1-studyjinhuang@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Wed, 09 Dec 2026 17:06:46 -0800 (PST)
+Date: Wed, 09 Dec 2026 20:06:45 -0500
+From: Chris Down <chris@chrisdown.name>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+ Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>,
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+ Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+ Masami Hiramatsu <mhiramat@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ Andy Lutomirski <luto@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Vincenzo Frascino <vincenzo.frascino@arm.com>,
+ Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+ "Serge E. Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+ linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+ linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
+ Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+In-Reply-To: <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+Message-ID: <axn7JSK4riZF-vUz@chrisdown.name>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -106,81 +130,21 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-test_memcg_sock() creates a pipe for each tcp_server child it starts,
-through which the child reports whether it could set up its listening
-socket. Two error paths jump to cleanup without closing that pipe:
+Hi Boris,
 
-- if cg_run_nowait() fails, both ends of the pipe are leaked;
-- if the report cannot be read, e.g. because the child exited or was
-  killed before writing it, the read end is leaked.
+Borislav Petkov writes:
+>Please stop spamming!
 
-The leaked fds stay open until test_memcontrol exits.
+Fair enough, sorry about that. v4 only changed one line in patch 1 after
+Oleg's review, and I should have held it back until v3 had been out for
+a week instead of resending two days later.
 
-Close the remaining pipe ends on both error paths.
+I'll leave v4 alone now and won't send anything else for this series
+until it has had at least a week of review.
 
-Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for socket accounting")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-fe34da2e-65ed-4efa-8c39-30afefad3e4b
-Cc: stable@vger.kernel.org
-Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
----
-
-Tested on x86_64 (7.0.0-43-generic host kernel) by running
-test_memcg_sock() from the unmodified test_memcontrol.c with a non-root
-cgroup as its root and comparing /proc/self/fd before and after it:
-
-- with pids.max=0 on that cgroup, clone3() fails with EAGAIN: both ends
-  of the pipe were left open without this patch, none with it;
-- with a 512 KiB stack limit, tcp_server() segfaults on its 1 MiB stack
-  buffer before reporting: the read end was left open without this
-  patch, none with it.
-
-An LD_PRELOAD fault injector forcing every other exit of the bind()
-retry loop showed no leaked fds and unchanged PASS/FAIL/SKIP results,
-and test_memcontrol tests 1-14 pass (the inotify tests after them block
-on this host kernel independently of this change).
-
-This is independent of "selftests: cgroup: fix unreaped tcp_server
-child in test_memcg_sock()" [1], which touches the same function; the
-two patches apply in either order with the same result.
-
-[1] https://lore.kernel.org/20261209225026.714127-1-studyjinhuang@gmail.com
-
-Tool use: the analysis of the report, the fix, this changelog and the
-tests above were done with an AI coding assistant (Claude Opus 5.5 in
-Claude Code).
-
- tools/testing/selftests/cgroup/test_memcontrol.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
-index bb673012dcf0..c0dc41cb8cdf 100644
---- a/tools/testing/selftests/cgroup/test_memcontrol.c
-+++ b/tools/testing/selftests/cgroup/test_memcontrol.c
-@@ -1444,12 +1444,17 @@ static int test_memcg_sock(const char *root)
- 		port = args.port = 1000 + rand() % 60000;
- 
- 		pid = cg_run_nowait(memcg, tcp_server, &args);
--		if (pid < 0)
-+		if (pid < 0) {
-+			close(args.ctl[0]);
-+			close(args.ctl[1]);
- 			goto cleanup;
-+		}
- 
- 		close(args.ctl[1]);
--		if (read(args.ctl[0], &err, sizeof(err)) != sizeof(err))
-+		if (read(args.ctl[0], &err, sizeof(err)) != sizeof(err)) {
-+			close(args.ctl[0]);
- 			goto cleanup;
-+		}
- 		close(args.ctl[0]);
- 
- 		/* Skip if address family not supported by protocol */
-
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
--- 
-2.43.0
-
+Thanks,
+Chris
