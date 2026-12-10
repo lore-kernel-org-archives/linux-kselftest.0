@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891747;
-	b=d5owwBDGO86Zdg9GwKFT9WtPATpaVdXBIh0cOeV1KslTcyewTPZ8Wl1b0R5SsZf8cLza
-	 hKhFRZrdCfmPP8PXGpAAzKjaPPmDnCwpNRUsqF3i0MvHmz1ZGLXYPsk/3BZtfo6LjnwMj
-	 +cSfF5eDmyFP+6yzNGhLowWXdIVQqd774oLlG+ChXSPEKMAQQBKYbdJb2K+alk8Wptiyu
-	 1STJH0vzceamo7ffuoOfHrq79xapW4JxOqSY3zP/kKe/doTkoD5mS7Wn/h1SPJo1775i4
-	 50ITNlFHP5K73+M16kQJcMMvOsvPvJNjhBhuaMb/Q6T9sPDXo6Xy2foDuIRN4igdcqw==
+	t=1796891767;
+	b=1wXtwtEDdEJn8DkztlGaNZTkintL0G1WOvuSUj6xILZG3HZBHHBzSAOkPQUCbSC2iEWP
+	 EQF17zaL7RImNdkj5OfzObSWTnbdS8UlM0WK8lCpOPvev0VSSXaq1fLp8p79z9AmLQv9C
+	 JtWCrZ1fZhQK0UEcWhe6ssfZMCMrh/rCvOh1PPlbN4CjaUw+BKMlyye9eErZo1HLFdjNk
+	 mE1FymbdIdfd/cxgVFH506uhZgiLW4+dM8SRhUcqd3Fn2pRlqNGhpHgu6Cj3gWj8X40sM
+	 KqY1uvHp1Orga2mTUM9H7fycQfvEEbI3aANEVKqW7z5NJpWSMfY97/l+t6L5On82HkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891767;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=QZjSJ+966dupVIO1+E4wYoVYbioLoyuEIskJORyy7Ho=;
-	b=dUVbdq0XDEjCeflDn9nFnv+DFpAEOyUorNOU4kBJqVXuCtTyXl3IvQfwItzMgcxZ2Q/F
-	 Hkj4y1MRymeqeshEWr44DGpaBTq18kxIzJhFQR5phEjgkthqq7PbWSCXo9xdyQMrGYk1S
-	 s54DdB2mQUoV3MKl/+cpwGY06jN1K8xvr2ttZqfKpcc2oFWXv117aSGo2NIhQURL+NOxf
-	 i5X3e7KRZjaVvog37BpxpvAtvPvCaqluJZBiw1c2uFVtoDHUBwR4uZNRFJzO9BnLptcPE
-	 thrsk7FpyR5PAEJthMzfMtzpqvUqBRILHDuG1dsMO1F/FzyXXBFlDloWpVcxDHukpCQ==
+	bh=hV7BdXQRjb4eMzLATyiMBB1Rl96CIQrDUnjxiRk6XvU=;
+	b=LA/e5PoKtuXO4zX5vJYzIg8TaSw4DVD/Xpa9nzvHH5ppMEDz067hSrAmkkDyq6d0ffUG
+	 gU3q6aZHDbDNjk/xrXDz6EgQjB8iW7wrz+MEHBWIDZyew3KQdJO9XWmwkxtbJCTqtrDpE
+	 oSMHrKtaFXaXMlA/bXvSI9F4Mx+aeifGw8Dz49Ftr31EefajdwNSuMOkc3VJF+foXGYAU
+	 Add99ew436Myc4aL9N7aJC7bomonO+kIrgYs3Ps+q3lCFgdMMXZDviFGwnFRnMhyVBCaP
+	 eu06jRBX+Ze7SKIcDW3K/cu3d56aTw3K3CSyONTq2koVpqneFOBuZBT4/tyP6oMq0xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ITETZD14;
-	arc=none smtp.remote-ip=91.218.175.162
-Received: from mta0.migadu.com (out-162.mta0.migadu.com [91.218.175.162])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qXeFYH4r;
+	arc=none smtp.remote-ip=95.215.58.171
+Received: from mta1.migadu.com (out-171.mta1.migadu.com [95.215.58.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00CB7606A336
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 08:35:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00CB7606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D53CC606A323
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 08:36:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D53CC606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ITETZD14
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qXeFYH4r
 X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vnmO/jHt0nt8wDY5IwVRh66g+49PozLYNsAaZpgMYns=;
+DKIM-Signature: a=rsa-sha256; bh=0V5K6pqrzWB3wl7Fp+h5Yy49Ak6/VyIOq0GDEif5wwM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796891745; v=1; x=1797496545;
- b=ITETZD14tmBC3lWY8wpcyYMXFv6c+Xvp3Rug2S5SYBnijgOlQDHut4/EItoTYlMPFD0lQgkq
- hi/w4K5AsMUvGo+iT08YoZv5+/l1VnBsgYDTfJ0zhY9FDEjLw78w1+/X5bFMFy1VxNv1VVoCUHI
- XFp/lviAYPVCBu9er5pdkY1Y=
+ t=1796891765; v=1; x=1797496565;
+ b=qXeFYH4rpyrDQJjiDhZbvqj6yvDzimQqJLn7DImIxQ9G4iYgR+x5P6SKW5J3qLVJIydOsIBe
+ lsN2iv2l7bvXurTTXhilbC3A4B+v5ovgmHJT+sQY9DSQzypZkzubqWfcQSiDqA2Jw6G3LK2WXjr
+ biUUTt1JQykH6yJRjJHMvXW0=
 X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 838dd0f638f7e9e0;
-	Thu, 10 Dec 2026 08:35:44 +0000
-X-Mizu-Trace-ID: 838dd0f638f7e9e0
+Received: by smtp.migadu.com with ESMTPS id 43ae19903204b19a;
+	Thu, 10 Dec 2026 08:36:04 +0000
+X-Mizu-Trace-ID: 43ae19903204b19a
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -68,9 +68,9 @@ Cc: Will Deacon <will@kernel.org>,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 04/18] KVM: selftests: Record the ucall pool's guest physical address
-Date: Thu, 10 Dec 2026 08:34:59 +0000
-Message-ID: <20261210083513.2257593-5-fuad.tabba@linux.dev>
+Subject: [PATCH v3 05/18] KVM: arm64: selftests: Add protected-VM boot trampoline
+Date: Thu, 10 Dec 2026 08:35:00 +0000
+Message-ID: <20261210083513.2257593-6-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210083513.2257593-1-fuad.tabba@linux.dev>
 References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
@@ -86,45 +86,158 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A protected guest has to share the ucall pool with the host before its
-first ucall, and only the guest's copy of ucall_pool holds the pool's
-address.
+From: Will Deacon <will@kernel.org>
 
-Record the pool's guest physical address in struct kvm_vm, so that the
-host can pass it to the guest.
+EL2 resets a protected vCPU's registers before its first run, except
+the PC and X0 the host set, so the registers the selftest library sets
+up never reach the guest.
 
+Boot a protected guest through a trampoline that restores them from a
+block X0 points to, enables the MMU and branches to the guest's entry
+point.
+
+Signed-off-by: Will Deacon <will@kernel.org>
 Tested-by: Ștefania Ion <stefion@google.com>
 Tested-by: Mihai Moldovanu <mmol@google.com>
+Reviewed-by: Joey Gouly <joey.gouly@arm.com>
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
- tools/testing/selftests/kvm/include/kvm_util.h | 1 +
- tools/testing/selftests/kvm/lib/ucall_common.c | 1 +
- 2 files changed, 2 insertions(+)
+ tools/testing/selftests/kvm/Makefile.kvm      |  1 +
+ .../selftests/kvm/include/arm64/pkvm.h        | 49 ++++++++++++++++
+ .../selftests/kvm/lib/arm64/pvm-entry.S       | 56 +++++++++++++++++++
+ 3 files changed, 106 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/include/arm64/pkvm.h
+ create mode 100644 tools/testing/selftests/kvm/lib/arm64/pvm-entry.S
 
-diff --git a/tools/testing/selftests/kvm/include/kvm_util.h b/tools/testing/selftests/kvm/include/kvm_util.h
-index e2618877619e1..adeae7aebe48f 100644
---- a/tools/testing/selftests/kvm/include/kvm_util.h
-+++ b/tools/testing/selftests/kvm/include/kvm_util.h
-@@ -149,6 +149,7 @@ struct kvm_vm {
- 	struct sparsebit *vpages_mapped;
- 	bool has_irqchip;
- 	gpa_t ucall_mmio_addr;
-+	gpa_t ucall_pool_gpa;
- 	gva_t handlers;
- 	u32 dirty_ring_size;
- 	gpa_t gpa_tag_mask;
-diff --git a/tools/testing/selftests/kvm/lib/ucall_common.c b/tools/testing/selftests/kvm/lib/ucall_common.c
-index 029ce21f9f2fa..3b9df5735e087 100644
---- a/tools/testing/selftests/kvm/lib/ucall_common.c
-+++ b/tools/testing/selftests/kvm/lib/ucall_common.c
-@@ -43,6 +43,7 @@ void ucall_init(struct kvm_vm *vm, gpa_t mmio_gpa)
- 	}
- 
- 	write_guest_global(vm, ucall_pool, (struct ucall_header *)gva);
-+	vm->ucall_pool_gpa = addr_gva2gpa(vm, gva);
- 
- 	ucall_arch_init(vm, mmio_gpa);
- }
+diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+index 283c59d7649c6..fa6f4ed63b2c9 100644
+--- a/tools/testing/selftests/kvm/Makefile.kvm
++++ b/tools/testing/selftests/kvm/Makefile.kvm
+@@ -35,6 +35,7 @@ LIBKVM_arm64 += lib/arm64/gic_v3.c
+ LIBKVM_arm64 += lib/arm64/gic_v3_its.c
+ LIBKVM_arm64 += lib/arm64/handlers.S
+ LIBKVM_arm64 += lib/arm64/processor.c
++LIBKVM_arm64 += lib/arm64/pvm-entry.S
+ LIBKVM_arm64 += lib/arm64/spinlock.c
+ LIBKVM_arm64 += lib/arm64/ucall.c
+ LIBKVM_arm64 += lib/arm64/vgic.c
+diff --git a/tools/testing/selftests/kvm/include/arm64/pkvm.h b/tools/testing/selftests/kvm/include/arm64/pkvm.h
+new file mode 100644
+index 0000000000000..29600342eca13
+--- /dev/null
++++ b/tools/testing/selftests/kvm/include/arm64/pkvm.h
+@@ -0,0 +1,49 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2025 Google LLC
++ * Author: Will Deacon <will@kernel.org>
++ */
++
++#ifndef SELFTEST_KVM_ARM64_PKVM_H
++#define SELFTEST_KVM_ARM64_PKVM_H
++
++#ifndef __ASSEMBLER__
++/*
++ * Register state the boot trampoline (pvm-entry.S) restores. Only PC and X0
++ * survive to a protected guest's first run, so X0 points at this block.
++ */
++struct pvm_boot_args {
++	u64	jump_tgt;
++
++	u64	regs[8];
++	u64	cpacr_el1;
++	u64	sctlr_el1;
++	u64	tcr_el1;
++	u64	mair_el1;
++	u64	ttbr0_el1;
++	u64	vbar_el1;
++
++	u64	tpidr_el1;
++	u64	sp_el1;
++};
++#endif
++
++#define PVM_BOOT_ARGS_OFF_JUMP_TGT	0
++#define PVM_BOOT_ARGS_OFF_X0		(PVM_BOOT_ARGS_OFF_JUMP_TGT + 8)
++#define PVM_BOOT_ARGS_OFF_X1		(PVM_BOOT_ARGS_OFF_X0 + 8)
++#define PVM_BOOT_ARGS_OFF_X2		(PVM_BOOT_ARGS_OFF_X1 + 8)
++#define PVM_BOOT_ARGS_OFF_X3		(PVM_BOOT_ARGS_OFF_X2 + 8)
++#define PVM_BOOT_ARGS_OFF_X4		(PVM_BOOT_ARGS_OFF_X3 + 8)
++#define PVM_BOOT_ARGS_OFF_X5		(PVM_BOOT_ARGS_OFF_X4 + 8)
++#define PVM_BOOT_ARGS_OFF_X6		(PVM_BOOT_ARGS_OFF_X5 + 8)
++#define PVM_BOOT_ARGS_OFF_X7		(PVM_BOOT_ARGS_OFF_X6 + 8)
++#define PVM_BOOT_ARGS_OFF_CPACR_EL1	(PVM_BOOT_ARGS_OFF_X7 + 8)
++#define PVM_BOOT_ARGS_OFF_SCTLR_EL1	(PVM_BOOT_ARGS_OFF_CPACR_EL1 + 8)
++#define PVM_BOOT_ARGS_OFF_TCR_EL1	(PVM_BOOT_ARGS_OFF_SCTLR_EL1 + 8)
++#define PVM_BOOT_ARGS_OFF_MAIR_EL1	(PVM_BOOT_ARGS_OFF_TCR_EL1 + 8)
++#define PVM_BOOT_ARGS_OFF_TTBR0_EL1	(PVM_BOOT_ARGS_OFF_MAIR_EL1 + 8)
++#define PVM_BOOT_ARGS_OFF_VBAR_EL1	(PVM_BOOT_ARGS_OFF_TTBR0_EL1 + 8)
++#define PVM_BOOT_ARGS_OFF_TPIDR_EL1	(PVM_BOOT_ARGS_OFF_VBAR_EL1 + 8)
++#define PVM_BOOT_ARGS_OFF_SP_EL1	(PVM_BOOT_ARGS_OFF_TPIDR_EL1 + 8)
++
++#endif /* SELFTEST_KVM_ARM64_PKVM_H */
+diff --git a/tools/testing/selftests/kvm/lib/arm64/pvm-entry.S b/tools/testing/selftests/kvm/lib/arm64/pvm-entry.S
+new file mode 100644
+index 0000000000000..3785296fc0e4d
+--- /dev/null
++++ b/tools/testing/selftests/kvm/lib/arm64/pvm-entry.S
+@@ -0,0 +1,56 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2025 Google LLC
++ * Author: Will Deacon <will@kernel.org>
++ */
++
++#include "pkvm.h"
++
++	.text
++	.balign 16
++	.globl	pvm_entry_start
++pvm_entry_start:
++	mov	x30, x0
++
++	ldr	x0, [x30, #PVM_BOOT_ARGS_OFF_X0]
++	ldr	x1, [x30, #PVM_BOOT_ARGS_OFF_X1]
++	ldr	x2, [x30, #PVM_BOOT_ARGS_OFF_X2]
++	ldr	x3, [x30, #PVM_BOOT_ARGS_OFF_X3]
++	ldr	x4, [x30, #PVM_BOOT_ARGS_OFF_X4]
++	ldr	x5, [x30, #PVM_BOOT_ARGS_OFF_X5]
++	ldr	x6, [x30, #PVM_BOOT_ARGS_OFF_X6]
++	ldr	x7, [x30, #PVM_BOOT_ARGS_OFF_X7]
++
++	ldr	x8, [x30, #PVM_BOOT_ARGS_OFF_JUMP_TGT]
++
++	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_CPACR_EL1]
++	msr	cpacr_el1, x9
++
++	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_TCR_EL1]
++	msr	tcr_el1, x9
++
++	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_MAIR_EL1]
++	msr	mair_el1, x9
++
++	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_TTBR0_EL1]
++	msr	ttbr0_el1, x9
++
++	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_VBAR_EL1]
++	msr	vbar_el1, x9
++
++	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_TPIDR_EL1]
++	msr	tpidr_el1, x9
++
++	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_SP_EL1]
++	mov	sp, x9
++
++	tlbi	vmalle1
++	dsb	nsh
++	isb
++	ldr	x9, [x30, #PVM_BOOT_ARGS_OFF_SCTLR_EL1]
++	msr	sctlr_el1, x9
++	isb
++
++	br	x8
++	.globl	pvm_entry_end
++pvm_entry_end:
 -- 
 2.47.3
 
