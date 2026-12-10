@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796921676;
-	b=XJ1W3IDHTK9Z7p4fAcWgiBeyNI4d+NdHedUV6uhZwYBzNTVHL3A1EV5yNW3fURZcDjID
-	 F4rD/c++hgAdFhSSWrcG3HyEW/H5mFus+5yyZ75D8Ji79PY8lfX2vgiUELEszLiYVCFLm
-	 kUkkTNtrTj0VC9bgLVOi0z9UMsJcJGGbMvLCK8npN2eLOrrqkNYqmABV7PgyrvyaYCeAN
-	 B8qG/HkInnl7VPLJudSgH9SL8CgqkhIgLmj0BXKpLpiuJ3YejqRzFqO8a17AnAlcrYlhS
-	 nYpiybSPkPoFCARaQkQA42SzojwjBAjvem6XF/0pqanNPU761cNBnp/2Geih7aCm2wA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921676;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cBkWpQBp0hGNzwlxtf7AmfJfSU53dA9ObrUQLAc831w=;
-	b=y3VehksEyP/hL7Ijj/78MW/QajCawE5qL/08dH+9SqVHOuv2rjqjFpRG40l/SLzZATC3
-	 QdApvXcTmqQ6JUfKwXyzg/6B6zJUnIx0Nxs62B8V9jtJptkAlXUssXHSis1FoXKhQ+Swy
-	 9tc3uoWd/G3tKfkfvByJC1WILpayouxEHiKD1+VpaBjOgqXKpBDlD2P/Pj34AfOKvo4VN
-	 loY4tGZa7LBvCWjnZISG7vmtEBtf2OQIgquSUFPB5QZ+SsebSaLZIpCz7Bg5j9Q4gqRae
-	 n+Msx7g29K4IW6vu7BRaKNBlYHu4kR+J3pEWtfRoc+fyHDcDZzVqlzPYEVdpzZq9Ahw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FmFRJt3s;
-	arc=fail smtp.remote-ip=209.85.208.177
-Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796921698;
+	b=zKWwVuV7A2nVpmymrqG8l73cnc3uUcSZ3Y2hSaeUPjleMUT51Y4P8t2uTUH+GlHu2+D0
+	 E4IFTS88HiF3AlJccXtdw+I1hz5zWQYZ0KckFu9hP3hMp6FA4F6rsrZFdD4/5zgJ+T1T2
+	 RGMaeXxCJKk5pagWu3yCUiqGLOSwfS/JhOKYbaljx62GA4kEyHiQnwGTYHeC/rnLJ8TW9
+	 7D7QN4YsdpYHei/QUUMHuZ13txt7NjhPYY6Gs2mBukTrMnC62eZ2+Dd91En9qbD8lO5XA
+	 kY+xBvCDitCCncdRmDjYdAbBcC6bSXNTxwq1YQPFwE9R/XMpeETnBKrXDqGjQE3GXWg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921698;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=BRD2zR1OHMV7VEsJKyGSKwL9Eu1H3o0j6LYDbSpaUtw=;
+	b=o7/WS0S+VThjP3HSZSaPHITi1oJrsh1gjrEYbzwwKn9Hy9HAUkEM1/T3/U2czUlYKhx7
+	 FAx/fkrA+io8fJiisZLMerJaYW2dTq1vCyB9H4ltDMPEeb4cyH+sLL0tnc1vxVOFLlZSx
+	 mmJwvus0n/gnF2U4rc/t2/43n6kYfzhjNT1rTCBnKhs/wyBdHTUTpwWvJycCrkmTKNtqU
+	 5bxXhH3rtWIIuLpvrXDWst8OBFKIgThRCi8nFKCJ3JZ3fTCMdxAqRuBISMhCM345Dg2kH
+	 8pm9iPSFF1As3TMri8lgowxanuPh7Jk38sIji8rflfD0s28Yso046V0NogoBj9Gl24Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VUWJR+nU;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2643C606A32D
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 16:54:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2643C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282E9606A31D;
+	Thu, 10 Dec 2026 16:54:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 282E9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FmFRJt3s
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b0967fbe4eso197841fa.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 08:54:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796921674; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eXRXUlGCqcU6r7dxknDFCyOfXd3MRdjfdaXnH6ryI4sT9O0mvGgmSQxrDWCs58CbHQ
-         cIvWS7a+W/PQ17O3oo6bBRqkDFi3WUD+brl2RLE/xVa6f7hBqvTs6TikYDw1yZYFTSUx
-         xSDZ91C2ZSUY0JY7PwIHaHI8+fRz6TRCdXkZnu9KC93sprUdfZdw2OFVz05H6nl/GUgM
-         sCsBlE1/4x4Y8CbRzQtjjx6KL/f5ZIJvUbkEg2szL/Z2m1Dg5ZkNobIHj/BzZBLBbWux
-         EUD4lWPHDaXPXgL17idkwZLGUwY7HdQXx1WhivFLYOgUuOuhIto6dpubHZZm4gSccfv/
-         w9ZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=cBkWpQBp0hGNzwlxtf7AmfJfSU53dA9ObrUQLAc831w=;
-        fh=AipCEjbWX0nAbZhcJs0MyThjI868r7ShGuBiZQ9ewuc=;
-        b=TQCKaHj6+buXrA+TTk7LkD5yDfarwUcEqJqPyW/n2M4ojm95kOfJGmbWcHwv+gtXrD
-         CoxLnOXhbL4Ta0+AeakJgVD1UDT51Fl/bvmGCAF2dJqcOlLGgBevdBgdlVrqx3agIBHz
-         oYGJz3nPXn9iR/qiGsbyOpw2mfJwp/eJ8LpULkcL3InyqVNEJkuQ2MBRcAnRqNgjH08h
-         P9L1Sj1MPDHjCL1PeyDx/qgOLyFA1MkB7RZeqFtWMrDTGFXpy2FOhYm8HqoblKEoFSud
-         sS9UYDf3LD5LEKoLUMcCwC0TyBTm2ZtppBClLPND0c6tFrPdRuUqsrNqs8cjnWjiAjMj
-         cdQw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VUWJR+nU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1796921674; x=1797526474; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cBkWpQBp0hGNzwlxtf7AmfJfSU53dA9ObrUQLAc831w=;
-        b=FmFRJt3sySgtozFs0Xke2BDo9f4VXv8R6B+eAbvbCqazxkX3h8Ss9rVntYizB3J0zt
-         AF7iHzeQwegvMgv3juCDTxL/uzyyn2WybwigDzk8BojgfAwIsqPPuetA1INioE0xuILZ
-         sieYojQ970QuMZd0kgvl7N8lVI2PErUbCLZBZQ3Wu1P3b3wzK7d48oTlAdmPE9noJyL7
-         eWa1ldXvZp4GwkdtO7Jp61O33bM+BI7pvVIn1X/uC8f59WMCaab1im/nPIHhDRzxo6P9
-         6qr3nQJOgwtMtq5MSi/eDoRZx9A5dCCvGMcolcW9rY1nicigTUj82A1Zpa5wLropCO0f
-         5Oyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796921674; x=1797526474;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cBkWpQBp0hGNzwlxtf7AmfJfSU53dA9ObrUQLAc831w=;
-        b=xAkKK0RezxDopXwLfMXaWlAro209aWl4s3+H6uIAcRs5SIO3IEApypzG7ppquDA7Lg
-         Paa05gO9Wf3xPTch8nJ/n8S2Zipjp7bDxnOZktwgK3Vt+MVsf60lUpHrtPwnN2ceL8ia
-         zgGN/G0CMo5zayZjl4IUnnry4GJbvhWlT/HoeIOw6I3BP4wUwGDiZ46wjyG041QnNPKO
-         SV9sYbTBZHR5QboSb1aUtlEVxhlheSNCQ9BOCoyTTGU9q9hW6UGi427ltJ3lN3iKPTSq
-         xEDc3GwyLiY60+aD1srE+Srxc85kQqVC1YC98gRT2+GMLqYYKibET+1mfYwzTiypPfEe
-         xOpg==
-X-Forwarded-Encrypted: i=1; AL+hErH5Axbcn/ujqa9elKSNUCdwT4/NQ2yydVSEMV46emaPv/+sQl26HL63nD3GMHc68L1B/dyVD6QAsckUxGV9Z3I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENO/ZiskNTKlvieYfPojXF10KvTfQHQ/VEWr7UfWj+Cu9m8PRr
-	rIqE8Irgd3ChtQAqm1bqOWkI9CC33Xe/nLc6YFbnsUzgH/W5geOQfWqzxpTlzmewCXRYS6CGaUc
-	UrHPZ8xuzBkGK4WfdNQEwSPFUkpg7SwNYyDY7rXOo
-X-Gm-Gg: AZFdTZdZ9wR02KgVKOi078llL2l0V30n7vsenkpdtN5cj6D01kKlyNEEokgdIh0YIj7
-	1ZPX96+zOf67/kzRPyz32Qyq7D6BJ5LS83qmJ0pFcoIDM/kNxz08Dl8j5qnipgtuPsHZmQ5Z+Ki
-	ZynwBkEf20YSxYk3P5n2/IZ7fdAR4h28eToE7x4x5o8HuigUVgTRgq9mLXpzaeZ5y+jGu4UlNIg
-	z+9ZGn5tw7NtP5EP7mxPVUI/daMHTzJ/IooImSS52sggovgoupcYYqwCBKCWNqFO3q/UJNF7uo2
-	ITL0F5VNPxhL8Efs2pHs2+aXWA38YhB8jY2tldZt8AiwXxdz76IPxqMZvG3PAZ6CHkQiv3ZrF4b
-	EqEl2laKsNPXtL7JQoje318Sw1A8cynhtAwjjtI48f8GVZFf5XLkhl6U=
-X-Received: by 2002:a05:6512:39c1:b0:5c3:5382:e57d with SMTP id
- 2adb3069b0e04-5c3b4baba56mr1861780e87.60.1796921674191; Thu, 10 Dec 2026
- 08:54:34 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796921698; x=1828457698;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=BRD2zR1OHMV7VEsJKyGSKwL9Eu1H3o0j6LYDbSpaUtw=;
+  b=VUWJR+nU6mmb/j27VLe56ZV//4nF5hqNKf2v1e6wbhqjYy57y8SK0rbZ
+   1N3di5SsJ8qzJUxmRpdBGFVu9NuKlkEOSst+hJu7tM1DQu/6bhGGVL/6k
+   ZYegc/xiToKxgFp3jol5rdRBuK4oQgzakGWnwYR1nYpBJmv+HVBjRGm60
+   J0VEc76hqCzTnAKBwpfoo4JWYFZ2yNCHEnxCCIkrxrru3MvEAUZ/A10xc
+   Sayw8ssKAwkpbj5TlVWFUNncC1+xoY5ujTQQ9J3JbjHxgp+DTvjf5QBX6
+   L6Wr+JX+nDJXicWZhc1T8gN0j2fCyqiA5N8oGBU7qCIsvPMrcBbuvVgjD
+   A==;
+X-CSE-ConnectionGUID: 9/a9L9paQXi6lMd+v9HOyg==
+X-CSE-MsgGUID: RvWHGEYFRRyG0d1JZMdikA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5940662"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5940662"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 08:54:57 -0800
+X-CSE-ConnectionGUID: gnIy/5mfTf+90G7GeaMBHA==
+X-CSE-MsgGUID: 7qayl9FbTFGEXaFDkMSNGQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="15646339"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa007.jf.intel.com with ESMTP; 10 Dec 2026 08:54:51 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbhPs-000000006hH-0NxS;
+	Thu, 10 Dec 2026 16:54:48 +0000
+Date: Fri, 11 Dec 2026 00:53:52 +0800
+From: kernel test robot <lkp@intel.com>
+To: Todd Freed <toddfreed@meta.com>, netdev@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, Andrew Lunn <andrew+netdev@lunn.ch>,
+	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>,
+	Boris Pismenny <borisp@nvidia.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Daniel Zahka <daniel.zahka@gmail.com>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+	Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Pedro Tammela <pctammela@mojatatu.com>,
+	Saeed Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
+	Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
+	=?iso-8859-1?Q?Asbj=F8rn_Sloth_T=F8nnesen?= <ast@fiberby.net>,
+	Qingfang Deng <qingfang.deng@linux.dev>,
+	Toke =?iso-8859-1?Q?H=F8iland-J=F8rgensen?= <toke@redhat.com>
+Subject: Re: [PATCH net-next v4 06/13] net/sched: add act_psp for psp
+ transport mode
+Message-ID: <20261211003746.pSAFnSmZ-lkp@intel.com>
+References: <20261207224731.1740952-7-toddfreed@meta.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,103 +103,245 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CALCETrV=zSxb6sgA08DLiK2bQovdMEj9ycG=Cc71mLn2C5Pgeg@mail.gmail.com>
- <20261130-panisch-betreffen-gehasst-54fc826abec6@brauner> <CALCETrVWx-AmSSSqe8CBRHKaRXYSyiquboRgP_d+7KwNcNFRAA@mail.gmail.com>
- <20261210-badezimmer-wegbleiben-skaten-999eab1fea1c@brauner>
-In-Reply-To: <20261210-badezimmer-wegbleiben-skaten-999eab1fea1c@brauner>
-From: Andy Lutomirski <luto@amacapital.net>
-Date: Thu, 10 Dec 2026 08:54:22 -0800
-X-Gm-Features: Aa3M54qtDjlj5hSih-09BfoYjzGEPlAsx74bAoIYhEFO6y9h8U-5arXBrcNEZUQ
-Message-ID: <CALCETrV1q7_3cWhjcCVxXQYYn72NPytHrkxeL9-AnB92Ap=ayA@mail.gmail.com>
-Subject: Re: [PATCH v2 1/4] userns: introduce capability bounding set for user namespaces
-To: Christian Brauner <brauner@kernel.org>
-Cc: Andy Lutomirski <luto@kernel.org>, "Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
-	keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207224731.1740952-7-toddfreed@meta.com>
 
-> On Dec 10, 2026, at 6:19=E2=80=AFAM, Christian Brauner <brauner@kernel.or=
-g> wrote:
->
-> =EF=BB=BFOn Mon, Nov 30, 2026 at 10:59:47AM -0800, Andy Lutomirski wrote:
->> I don't think that, say, splitting CAP_MOUNT_PROC_NOTPIDONLY into a
->> new bit using the existing capability system is straightforward.  I
->> suppose we could say that CAP_SYS_ADMIN also grants it, but then we
->> have sort of the same issue as with NNP: there is lots of existing
->> code, including things that will live in containers, that wants
->> CAP_SYS_ADMIN and won't know how to handle having only a subset of
->> that subset does not involve having the literal CAP_SYS_ADMIN bit set.
->
-> Hm, it is what we did for CAP_BPF, CAP_PERFMON and CAP_CHECKPOINT_RESTORE
-> though. CAP_SYS_ADMIN keeps granting everything it grants today and the n=
-ew
-> capability grants only the subset.
->
-> This means nothing that runs with CAP_SYS_ADMIN now changes. And code tha=
-t
-> insists the CAP_SYS_ADMIN bit only breaks if someone hands it the new
-> capability instead of CAP_SYS_ADMIN. That's an opt-in by whoever sets up =
-the
-> container and it's on them to make sure their workload copes?
+Hi Todd,
 
-One issue is that some items in the list are things that currently
-work without capabilities.  Very notably on my list is unshare itself.
-But also ptrace and maybe clone_tree some day.  There is a whole lot
-of software that assumes that all capabilities cleared is an
-appropriate state for unprivileged software that should nonetheless be
-able to access most of the subset of hopefully-harmless things that
-Linux can do.
+kernel test robot noticed the following build errors:
 
->
-> And don't eprivs have the same problem, just worse? With eprivs a task
-> has CAP_SYS_ADMIN and the operation still fails because some EPRIV_* bit
-> is off. And since nothing looks at the capability sets yet can tell why.
-> So with a split capability the task at least sees that it doesn't have
-> CAP_SYS_ADMIN.
->
->> (Even people's fingers typing --cap-add=3DCAP_SYS_ADMIN will get
->> confused.  I even have a script that does that for reasons that I
->> consider to be utterly ludicrous.)
->
-> --cap-add=3DCAP_SYS_ADMIN keeps doing exactly what it does today though?
+[auto build test ERROR on d61ae230f2f0abf745283676f206950e8e545bf8]
 
-I see it as a recursion issue. Today, I can do --cap-add=3DCAP_SYS_ADMIN
-to do my one absurd Dockerfile line that needs it for nonsense
-reasons.  But if the caller is running in a container whose host has
-given it the split-off capabilities instead of full
---cap-add=3DCAP_SYS_ADMIN in whatever new bounding set we add, then the
-code in that container can't use --cap-add=3DCAP_SYS_ADMIN, even if what
-it's trying to do with it is something that would be allowed.
+url:    https://github.com/intel-lab-lkp/linux/commits/Todd-Freed/psp-get-netns-from-net_device-instead-of-sock/20261207-144714
+base:   d61ae230f2f0abf745283676f206950e8e545bf8
+patch link:    https://lore.kernel.org/r/20261207224731.1740952-7-toddfreed%40meta.com
+patch subject: [PATCH net-next v4 06/13] net/sched: add act_psp for psp transport mode
+config: i386-allyesconfig (https://download.01.org/0day-ci/archive/20261211/20261211003746.pSAFnSmZ-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261211/20261211003746.pSAFnSmZ-lkp@intel.com/reproduce)
 
-This is a little bit analogous to no_new_privs.  Right now a host can
-run itself with no_new_privs if all its software knows how to work
-correctly in that environment, but then no_new_privs leaks into all
-containers, which is a problem and is what my other patchset is trying
-to solve.  If we split CAP_SYS_ADMIN and fully disallow CAP_SYS_ADMIN
-itself in containers, then those containers are forcibly operated in
-an environment without the it they're familiar with set.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261211003746.pSAFnSmZ-lkp@intel.com/
 
-This isn't a fully fair analogy -- the host isn't trying to constrain
-the container by using no_new_privs on itself, whereas the host really
-is trying to constrain the container by removing, say, permission to
-mount proc non-pidonly.  But with eprov the restriction only affects
-container code that actually tries to do a non-pidonly mount but with
-a capability split the restriction also affects container code that
-uses pidonly but is unaware of the capability split.
+All errors (new ones prefixed by >>):
 
---Andy
+   net/sched/act_psp.c: In function 'tcf_psp_md_create':
+>> net/sched/act_psp.c:218:24: error: return from pointer to non-enclosed address space
+     218 |                 return ERR_PTR(-ENOENT);
+         |                        ^~~~~~~~~~~~~~~~
+   net/sched/act_psp.c:218:24: note: expected 'struct metadata_dst * __seg_fs*' but pointer is of type 'void *'
+   net/sched/act_psp.c:240:16: error: return from pointer to non-enclosed address space
+     240 |         return ERR_PTR(-ENOMEM);
+         |                ^~~~~~~~~~~~~~~~
+   net/sched/act_psp.c:240:16: note: expected 'struct metadata_dst * __seg_fs*' but pointer is of type 'void *'
+   net/sched/act_psp.c: In function 'tcf_psp_init':
+>> net/sched/act_psp.c:299:28: error: passing argument 1 of 'IS_ERR' from pointer to non-enclosed address space
+     299 |                 if (IS_ERR(md)) {
+         |                            ^~
+   In file included from include/linux/cleanup.h:6,
+                    from include/linux/jump_label.h:78,
+                    from include/linux/dynamic_debug.h:6,
+                    from include/linux/printk.h:620,
+                    from include/asm-generic/bug.h:31,
+                    from arch/x86/include/asm/bug.h:195,
+                    from arch/x86/include/asm/alternative.h:9,
+                    from arch/x86/include/asm/barrier.h:5,
+                    from include/asm-generic/bitops/generic-non-atomic.h:7,
+                    from include/linux/bitops.h:28,
+                    from include/linux/kernel.h:23,
+                    from include/linux/skbuff.h:13,
+                    from include/linux/ip.h:16,
+                    from net/sched/act_psp.c:14:
+   include/linux/err.h:76:69: note: expected 'const void *' but argument is of type 'struct metadata_dst * __seg_fs*'
+      76 | static __always_inline bool __must_check IS_ERR(__force const void *ptr)
+         |                                                         ~~~~~~~~~~~~^~~
+>> net/sched/act_psp.c:300:39: error: passing argument 1 of 'PTR_ERR' from pointer to non-enclosed address space
+     300 |                         ret = PTR_ERR(md);
+         |                                       ^~
+   include/linux/err.h:63:70: note: expected 'const void *' but argument is of type 'struct metadata_dst * __seg_fs*'
+      63 | static __always_inline long __must_check PTR_ERR(__force const void *ptr)
+         |                                                          ~~~~~~~~~~~~^~~
+   net/sched/act_psp.c: In function 'tcf_psp_md_create':
+   net/sched/act_psp.c:241:1: warning: control reaches end of non-void function [-Wreturn-type]
+     241 | }
+         | ^
 
->
-> --
+
+vim +218 net/sched/act_psp.c
+
+   202	
+   203	/* One dst per CPU: the CPUs encapsulating with the action don't share the
+   204	 * dst's refcount
+   205	 */
+   206	static struct metadata_dst * __percpu *
+   207	tcf_psp_md_create(struct net *net, struct nlattr *id_attr,
+   208			  struct netlink_ext_ack *extack)
+   209	{
+   210		struct metadata_dst * __percpu *md;
+   211		struct psp_assoc *pas;
+   212		int cpu;
+   213	
+   214		pas = psp_assoc_get_by_id(net, nla_get_u32(id_attr));
+   215		if (!pas) {
+   216			NL_SET_ERR_MSG_ATTR(extack, id_attr,
+   217					    "PSP association not found");
+ > 218			return ERR_PTR(-ENOENT);
+   219		}
+   220	
+   221		md = alloc_percpu(struct metadata_dst *);
+   222		if (!md)
+   223			goto err;
+   224		for_each_possible_cpu(cpu) {
+   225			struct metadata_dst *md_cpu = psp_md_alloc(pas);
+   226	
+   227			if (!md_cpu) {
+   228				tcf_psp_md_free(md);
+   229				goto err;
+   230			}
+   231			*per_cpu_ptr(md, cpu) = md_cpu;
+   232		}
+   233		/* the dsts hold their own references on the association */
+   234		psp_assoc_put(pas);
+   235	
+   236		return md;
+   237	
+   238	err:
+   239		psp_assoc_put(pas);
+   240		return ERR_PTR(-ENOMEM);
+   241	}
+   242	
+   243	static int tcf_psp_init(struct net *net, struct nlattr *nla,
+   244				struct nlattr *est, struct tc_action **a,
+   245				struct tcf_proto *tp, u32 flags,
+   246				struct netlink_ext_ack *extack)
+   247	{
+   248		struct tc_action_net *tn = net_generic(net, act_psp_ops.net_id);
+   249		bool bind = flags & TCA_ACT_FLAGS_BIND;
+   250		struct nlattr *tb[TCA_PSP_MAX + 1];
+   251		struct tcf_psp_params *params_new;
+   252		struct metadata_dst * __percpu *md = NULL;
+   253		struct tcf_chain *goto_ch = NULL;
+   254		struct tc_psp *parm;
+   255		bool exists = false;
+   256		int ret = 0, err;
+   257		struct tcf_psp *p;
+   258		u32 psp_action;
+   259		u32 index;
+   260	
+   261		if (!nla) {
+   262			NL_SET_ERR_MSG(extack, "PSP action requires attributes");
+   263			return -EINVAL;
+   264		}
+   265	
+   266		err = nla_parse_nested(tb, TCA_PSP_MAX, nla, psp_policy, extack);
+   267		if (err < 0)
+   268			return err;
+   269	
+   270		if (!tb[TCA_PSP_PARMS]) {
+   271			NL_SET_ERR_MSG(extack, "Missing PSP action parameters");
+   272			return -EINVAL;
+   273		}
+   274	
+   275		parm = nla_data(tb[TCA_PSP_PARMS]);
+   276		index = parm->index;
+   277		err = tcf_idr_check_alloc(tn, &index, a, bind);
+   278		if (err < 0)
+   279			return err;
+   280		exists = err;
+   281		if (exists && bind)
+   282			return ACT_P_BOUND;
+   283	
+   284		if (NL_REQ_ATTR_CHECK(extack, nla, tb, TCA_PSP_ACTION)) {
+   285			NL_SET_ERR_MSG(extack, "Missing PSP action, encap or decap");
+   286			ret = -EINVAL;
+   287			goto err_out;
+   288		}
+   289		psp_action = nla_get_u32(tb[TCA_PSP_ACTION]);
+   290	
+   291		switch (psp_action) {
+   292		case TCA_PSP_ACT_ENCAP:
+   293			if (NL_REQ_ATTR_CHECK(extack, nla, tb, TCA_PSP_ASSOC_ID)) {
+   294				NL_SET_ERR_MSG(extack, "Missing PSP association ID");
+   295				ret = -EINVAL;
+   296				goto err_out;
+   297			}
+   298			md = tcf_psp_md_create(net, tb[TCA_PSP_ASSOC_ID], extack);
+ > 299			if (IS_ERR(md)) {
+ > 300				ret = PTR_ERR(md);
+   301				md = NULL;
+   302				goto err_out;
+   303			}
+   304			break;
+   305		case TCA_PSP_ACT_DECAP:
+   306			if (tb[TCA_PSP_ASSOC_ID]) {
+   307				NL_SET_ERR_MSG_ATTR(extack, tb[TCA_PSP_ASSOC_ID],
+   308						    "decap takes no PSP association");
+   309				ret = -EINVAL;
+   310				goto err_out;
+   311			}
+   312			break;
+   313		}
+   314	
+   315		if (!exists) {
+   316			ret = tcf_idr_create(tn, index, est, a, &act_psp_ops, bind,
+   317					     flags);
+   318			if (ret)
+   319				goto release_md;
+   320	
+   321			ret = ACT_P_CREATED;
+   322		} else if (!(flags & TCA_ACT_FLAGS_REPLACE)) {
+   323			NL_SET_ERR_MSG(extack, "PSP action already exists");
+   324			ret = -EEXIST;
+   325			goto release_md;
+   326		}
+   327	
+   328		err = tcf_action_check_ctrlact(parm->action, tp, &goto_ch, extack);
+   329		if (err < 0) {
+   330			ret = err;
+   331			exists = true;
+   332			goto release_md;
+   333		}
+   334		p = to_psp(*a);
+   335	
+   336		params_new = kzalloc_obj(*params_new);
+   337		if (!params_new) {
+   338			ret = -ENOMEM;
+   339			exists = true;
+   340			goto put_chain;
+   341		}
+   342		params_new->action = parm->action;
+   343		params_new->psp_action = psp_action;
+   344		params_new->md = md;
+   345	
+   346		spin_lock_bh(&p->tcf_lock);
+   347		goto_ch = tcf_action_set_ctrlact(*a, parm->action, goto_ch);
+   348		params_new = rcu_replace_pointer(p->params, params_new,
+   349						 lockdep_is_held(&p->tcf_lock));
+   350		spin_unlock_bh(&p->tcf_lock);
+   351	
+   352		tcf_psp_release_params(params_new);
+   353		if (goto_ch)
+   354			tcf_chain_put_by_act(goto_ch);
+   355	
+   356		return ret;
+   357	
+   358	put_chain:
+   359		if (goto_ch)
+   360			tcf_chain_put_by_act(goto_ch);
+   361	release_md:
+   362		tcf_psp_md_free(md);
+   363	err_out:
+   364		if (exists)
+   365			tcf_idr_release(*a, bind);
+   366		else
+   367			tcf_idr_cleanup(tn, index);
+   368		return ret;
+   369	}
+   370	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
