@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861457;
-	b=aee0ATKq1ai9rTxDdyMsOMo/EpXsPlReIjFlk6uMq0yyoGYi7colpg+buWcWUWvygwdL
-	 8WYHuYp/pKz73b2NIGGu4kn3glzbwR7GSAAbbwqJ87P5VrBceOgZ7jV2qY+exBVwMGvqc
-	 4MH/cf0vIm7zjfPQH0cHDh+ic80sHOgtpvEWHLSOfVO2nBgbXVs0BjRW1KWSrbT67VazD
-	 Yv2CLQoAm1dwZoK/GuGwczID4RRgZBQ2yhYT8ixouXotd6aF6TB5Ju6Cz3xAJZotrh+og
-	 W+KwRAc270sr8IQKln1PTMFfFCgwiDLAfHTl3DMzUB/e5J8SZyzgNfgLDI8ttkartZA==
+	t=1796861463;
+	b=LcbonVpqguj8v9zZnRicpkhH0FAV8n5RfVvPucll0CGrbypFRfAVk5Dvt9kHv3v3Jwts
+	 ta9vLNOMz463AjfXNyKegQ1wdzDeqgv/FaHk4+//fb6VWfDZoy45xYzobH2Wn8iTWKvbb
+	 QuH/FNYpqANoGvIMHLIlXUkacwBK0Yrh71c+t+IK8TjCCJKZX31w+gLRgvCk7Q0AyuJ8W
+	 4iItagXbEzR+OdYYqVhxrtefj8JIwxc+6/76g35TD49yFiv+SHesOuFOq+rIsWpzoZxPU
+	 Yire9TCIw0N7GS0RabEPHXC+41v2Wqo6FwzDmrhyWB2arZeWaRG9BnWVqBa4CbakFhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861463;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=9weYhAs41Sasm9mE4/p1DFijJQDpoUZN9ncamvDfsr8=;
-	b=VwE9BN+MXUswLn3e6W2JPRNsKLg82sjIahOlY412Go5ZsPs37VCFgroYwsfSS4iMR0FO
-	 8mR2sm1Z6qAqrwlF/f9wDWdq4pZ0pr2aUcgSFVHR7AhmalbWhKh+Gq9vqhTb9bPI67/A7
-	 GqIk30On56UsjWhIjLTpSke/lTpQGZSyZCF4FbjULOlYjPaeSdj+XGJKc/1A5i0NxwQn6
-	 2FWbooWhGNQSl9qe9X1/91rQcPwQQacgYuSkBE8v80dvUEMwf8QRvgTnc+EwXma1R8k+G
-	 qOIKV680hSgWVH6m90iOhKokCm6UikvhfQw7hD8YxoS8yHKzKPoyjMfplTZiHqr7sWw==
+	bh=G4O7n5MS3VyIXAFPmbHC3E7EcuGcnP5GoiDq4tQoTd8=;
+	b=4FPIFCtP1C7Jfsn/HdPSTIFU4Qbrf9VplsL9fnkGUiJrYj0so38pdDP33PBkRX318Qm2
+	 pfpZY4LnQ/umaeOAulHhk8FWzQ8xvO0xApnk9D4tFBM+1je1lHBzlqnWWu9irtKKfWKfT
+	 EWqYOdFmkBV7Gy/wWLLdCHCS3K8q3zOzFUQ0BnckoiDSWzzc9BW/qxCd3SXgLVbCJkhlL
+	 0am5wHUERIHTa7VtefVFCBTgv8yXeU9ly8V/IsCTOfofNjO2vOIE6N0bmAjcBEWktVZVT
+	 SJh603JjHjdB09satL7XMZTdvCj8ljN+qlMjk7UZx/RFqSHnKyXuThQsdIr0hjrYmTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dw53QEWc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5aZ2UVk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A1F5606A31D;
-	Thu, 10 Dec 2026 00:10:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF532606A334;
+	Thu, 10 Dec 2026 00:11:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dw53QEWc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED74E1F00A06;
-	Thu, 10 Dec 2026 00:10:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5aZ2UVk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 900401F00936;
+	Thu, 10 Dec 2026 00:11:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796861456;
-	bh=9weYhAs41Sasm9mE4/p1DFijJQDpoUZN9ncamvDfsr8=;
+	s=k20260515; t=1796861463;
+	bh=G4O7n5MS3VyIXAFPmbHC3E7EcuGcnP5GoiDq4tQoTd8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dw53QEWcObJa5j0p1GnCWButQxVmrY/V3xsLfgCdYLw0gOO9OZnvOU8B2vm7OLHsU
-	 C1B6Taw4sDNZOIPZ9BBXvqAZDU5cHoXtksa5d4xMrLfWBerOFUHC2p79Y3m/5dRSlr
-	 7DMVs811BrKZQoHdtkmBr8Dr5GDHdXyhIDRxWyAHWcqWQXg9DqnYtgz9PV9XTe5xOk
-	 d+OzKbop3dP/mn+Rhiu2jhemxKzCAGN9x1FGBTZxMPXaNLk78XeSUIZ/2+adwlkLKK
-	 glkkgMzxdz8j3oeTdVRAN/vA44zEaK4aLe77uXg0+Qyzo399Tx7uA3cfdcsnG4NzFC
-	 OndgLQTR8qpoA==
-Subject:
- Re: [PATCH net-next v7 01/14] dpll: dpllsim: Add simulated DPLL device driver
+	b=Z5aZ2UVkdK6sTHTrVA/C+5btIWFUo4p2ggYnSJwtF8DLc4g321YxVp0VmkJtZ+Upf
+	 N6ZUgi8d7j+i8U/gWjRjGM72WaK7jexX3pYFIFw7AiFavdl9IfMI0ETEDAeg9Bmg0E
+	 qbhG9ZtS+4RcTjiemiZU5L28GUfhKhGgPMSgv5o9awGJ2+G88CiYrLrxvr4fAyWyb6
+	 fN6G+nEkrvcSIYbm6a+9C7XE6q4e/C5F1MwniKeRhndKFAql4IEgXLTco7B8zbbXTR
+	 s0ioZ3vac2L9Re3ytUoh5CQkpIm+YHd7Oh9LGyGUkqGBsRPMNFlrU5u/+kKeU9rEER
+	 ZUnVrenmAmPsg==
+Subject: Re: [PATCH net-next v7 10/14] selftests: dpll: add pin frequency test
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
@@ -50,11 +49,11 @@ Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
  ivecera@redhat.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 10 Dec 2026 00:10:55 +0000
-Message-ID: <179686145546.3148.2200595601047396201@kernel.org>
-In-Reply-To: <20261207120849.1074905-2-poros@redhat.com>
-References: <20261207120849.1074905-2-poros@redhat.com>
-X-sashiko-severity: High
+Date: Thu, 10 Dec 2026 00:11:02 +0000
+Message-ID: <179686146207.3148.7786584475096319274@kernel.org>
+In-Reply-To: <20261207120849.1074905-11-poros@redhat.com>
+References: <20261207120849.1074905-11-poros@redhat.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -67,162 +66,155 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- [Low] test_pin_frequency_set_get (dpll_features.sh:597-603) implements
+  the commit message's claim that 'the pins of zl3073x are left alone…
 
-- [High] dpll: dpllsim: built-in device collision in dpll_device_get()
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but the zl3073x
+  driver reports a frequency set as successful when it programmed…
 
 --
 
-> diff --git a/drivers/dpll/dpllsim/dpll.c b/drivers/dpll/dpllsim/dpll.c
-> --- /dev/null
-> +++ b/drivers/dpll/dpllsim/dpll.c
-> @@ -0,0 +1,89 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * DPLL simulator - DPLL subsystem interface
-> + * Copyright (c) 2026 Red Hat, Inc.
-> + */
-> +
-> +#include <linux/cleanup.h>
-> +#include <linux/dpll.h>
-> +#include <linux/module.h>
-> +
-> +#include "dpllsim.h"
-> +
-> +static int dpllsim_mode_get(const struct dpll_device *dpll, void *priv,
-> +			    enum dpll_mode *mode,
-> +			    struct netlink_ext_ack *extack)
+selftests: dpll: add pin frequency test
+
+This adds test_pin_frequency_set_get() to dpll_features.sh. The test picks
+a supported frequency other than the current one for a spare input pin,
+sets it, reads it back and restores the original value. It skips pins of
+zl3073x and of built-in drivers, and it adds a dpll_pin_set_frequency()
+helper to dpll_lib.sh.
+
+> diff --git a/tools/testing/selftests/drivers/dpll/dpll_features.sh b/tools/testing/selftests/drivers/dpll/dpll_features.sh
+> index bbfbd6305fdb9..c2d6b5e9428d7 100755
+> --- a/tools/testing/selftests/drivers/dpll/dpll_features.sh
+> +++ b/tools/testing/selftests/drivers/dpll/dpll_features.sh
+
+[ ... ]
+
+> @@ -570,6 +571,177 @@ test_pin_state_transitions()
+>  	log_test "DPLL pin state transitions"
+>  }
+>  
+> +test_pin_frequency_set_get()
 > +{
-> +	struct dpllsim_dev *sim = priv;
-> +
-> +	guard(mutex)(&sim->lock);
-> +	*mode = sim->mode;
-> +	return 0;
-> +}
-> +
-> +static int dpllsim_lock_status_get(const struct dpll_device *dpll, void *priv,
-> +				   enum dpll_lock_status *status,
-> +				   enum dpll_lock_status_error *status_error,
-> +				   struct netlink_ext_ack *extack)
-> +{
-> +	struct dpllsim_dev *sim = priv;
-> +
-> +	guard(mutex)(&sim->lock);
-> +	*status = sim->lock_status;
-> +	*status_error = sim->lock_status_error;
-> +	return 0;
-> +}
-> +
-> +static const struct dpll_device_ops dpllsim_dpll_ops = {
-> +	.mode_get = dpllsim_mode_get,
-> +	.lock_status_get = dpllsim_lock_status_get,
-> +};
-> +
-> +/*
-> + * The unwind of a failed deploy uses goto, which include/linux/cleanup.h
-> + * says not to mix with the scoped lock helpers, so the lock is taken by
-> + * hand here.
-> + */
-> +int dpllsim_dev_deploy(struct dpllsim_dev *sim)
-> +{
-> +	struct dpll_device *dpll;
-> +	int err;
-> +
-> +	dpll = dpll_device_get(sim->clock_id, 0, THIS_MODULE, &sim->tracker);
-> +	if (IS_ERR(dpll))
-> +		return PTR_ERR(dpll);
-> +
-> +	/* From here on the configuration is frozen */
-> +	mutex_lock(&sim->lock);
-> +	sim->dpll = dpll;
-> +	mutex_unlock(&sim->lock);
-> +
-> +	err = dpll_device_register(sim->dpll, DPLL_TYPE_PPS,
-> +				   &dpllsim_dpll_ops, sim);
-> +	if (err)
-> +		goto err_put_dpll;
-> +
-> +	mutex_lock(&sim->lock);
-> +	sim->registered = true;
-> +	mutex_unlock(&sim->lock);
-> +
-> +	return 0;
-> +
-> +err_put_dpll:
-> +	dpll_device_put(sim->dpll, &sim->tracker);
-> +	mutex_lock(&sim->lock);
-> +	sim->dpll = NULL;
-> +	mutex_unlock(&sim->lock);
-> +	return err;
-> +}
-> +
-> +void dpllsim_dev_undeploy(struct dpllsim_dev *sim)
-> +{
-> +	scoped_guard(mutex, &sim->lock)
-> +		sim->registered = false;
-> +
-> +	dpll_device_unregister(sim->dpll, &dpllsim_dpll_ops, sim);
-> +	dpll_device_put(sim->dpll, &sim->tracker);
-> +	scoped_guard(mutex, &sim->lock)
-> +		sim->dpll = NULL;
-> +}
 
-[Severity: High]
-With CONFIG_DPLLSIM=y, THIS_MODULE is NULL here. It is also NULL for
-any built-in hardware DPLL driver. zl3073x, ice, mlx5 and ptp_ocp all
-call dpll_device_get() with device_idx 0 and THIS_MODULE.
+[ ... ]
 
-dpll_device_get() deduplicates on clock_id, device_idx and module
-only. So if userspace writes the clock id of a built-in hardware DPLL
-into clock_id, dpllsim_dev_deploy() gets the hardware driver's struct
-dpll_device back instead of a new one. The documentation describes
-that setup as supported. dpllsim_clock_id_in_use() cannot catch it,
-because it only looks at the other dpllsim instances. Your own comment
-above that function describes the same aliasing, it just does not stop
-at the dpllsim instances when both drivers are built in.
+> +	# zl3073x lists the current frequency of a reference whether or not
+> +	# it can program it back, and reports the restore of one it cannot
+> +	# as done, the pin would be left at the target with no way back.
+> +	# Nothing in the dump tells such a pin beforehand, so the pins of
+> +	# that driver are left alone, and those of a driver that is built
+> +	# in, which reports the module name kernel and cannot be told from
+> +	# it.
+> +	case "$DPLL_MODULE_NAME" in
+> +	zl3073x|kernel)
+> +		log_test_skip "DPLL pin frequency set/get" \
+> +		    "the driver may not restore the frequency"
+> +		return
+> +		;;
+> +	esac
 
-dpll_device_register() then does two things to the hardware device:
+[Severity: Low]
+Does this check look at the right module? DPLL_MODULE_NAME holds the
+module of the DPLL device under test, which comes from
+dpll_device_get_module "$DPLL_DEV_ID". The frequency set is not sent to
+that device's driver, though. It goes to the ops of the pin's owner:
 
-- it overwrites dpll->type with DPLL_TYPE_PPS
-- it appends dpllsim_dpll_ops and sim to dpll->registration_list
+dpll_pin_freq_set()
+    ref = dpll_pin_own_dpll_ref_first(pin);
 
-dpllsim can end up first on that list, for example:
+drivers/dpll/dpll_core.c:dpll_pin_own_dpll_ref_first() {
+	xa_for_each(&pin->dpll_refs, i, ref) {
+		if (ref->dpll->module == pin->module &&
+		    ref->dpll->clock_id == pin->clock_id)
+			return ref;
+	}
+}
 
-- dpllsim goes live before the hardware driver probes (deferred probe,
-  rebind)
-- the hardware driver unregisters while dpllsim stays live
+PIN_TUNE_ID can be any spare input listed under the tested device, and
+that includes pins owned by another driver. ice already does this. It gets
+the external DPLL's fwnode pins (zl3073x on E825) with
+fwnode_dpll_pin_find() and registers them on its TSPLL and TXC DPLLs.
 
-Then dpll_device_ops() and dpll_priv() return the dpllsim entries.
-The hardware pin callbacks cast the struct dpllsim_dev to their own
-private struct. For example, zl3073x_dpll_nco_pin_operstate_on_dpll_get()
-treats it as a struct zl3073x_dpll and reads past the end of the
-allocation.
+With such an ice device under test, DPLL_MODULE_NAME is "ice" and the
+exclusion does not fire. The target and restore writes would then reach
+zl3073x_dpll_input_pin_frequency_set(). The "kernel" case has the same
+mismatch.
 
-dpllsim_dpll_ops also has no freq_monitor_get/set. Pins with
-measured_freq_get then hit the WARN_ON in dpll_pin_register(), or a
-NULL dereference in dpll_msg_add_measured_freq(). And
-dpll_device_unregister() from the hardware driver skips the delete
-notification while dpllsim is still registered.
+Right now an unrelated check hides this. ice_dpll_tspll_in_ops and
+ice_dpll_txclk_ops have no prio_get, so pin_ranks_below_refs() returns 1
+and the test skips before it writes anything. A cross-registered zl3073x
+or built-in pin that does report a prio on the foreign device would still
+be retuned.
 
-It needs root to trigger, but it silently corrupts a real device. The
-sentence in dpllsim.rst about a lookup by the clock id matching both
-devices is only true for a modular dpllsim.
+The pin dump includes the pin's own module-name. Could the check use that
+value, so it matches the commit message's statement that "The pins of
+zl3073x are left alone altogether"?
 
-How do you want to handle this? Restricting DPLLSIM to modular builds
-would keep the module pointer distinct. A check in the deploy path
-alone would not cover the case where dpllsim goes live first and the
-hardware driver probes afterwards, since the hardware driver would then
-get the dpllsim device. Is there another key you could pass to
-dpll_device_get() that cannot collide, or should the core help here?
+> +	pin_tune_spare "DPLL pin frequency set/get" || return
+
+[ ... ]
+
+> +	# A refused restore is taken like in the state test, the deferred
+> +	# one tries again. A driver may also report a restore as done
+> +	# without doing it, as zl3073x does for a frequency it cannot
+> +	# factorize back into a base and a multiplier, see above. The pin
+> +	# is left at the target then, which the readback reports and the
+> +	# interface cannot undo.
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but the zl3073x behaviour
+described here looks like a driver regression. Should it be fixed in the
+driver rather than worked around in the test?
+zl3073x_dpll_input_pin_frequency_set() in drivers/dpll/zl3073x/dpll.c
+drops the return value of zl3073x_ref_freq_set():
+
+	/* Update frequency */
+	zl3073x_ref_freq_set(&ref, frequency);
+
+	/* Commit reference state */
+	return zl3073x_ref_state_set(zldev, ref_id, &ref);
+
+The kernel-doc of zl3073x_ref_freq_set() says "Return: 0 on success, <0
+when frequency cannot be factorized". On failure it returns before it
+touches freq_base and freq_mult. zl3073x_ref_state_set() then finds no
+change in the state and returns 0. As a result, dpll_pin_freq_set()
+reports success and sends a change notification for a frequency the
+hardware never got.
+
+This path is reachable because zl3073x_pin_props_get() lists the
+probe-time current frequency without passing it through
+zl3073x_pin_check_freq():
+
+	if (curr_freq) {
+		struct dpll_pin_frequency freq = DPLL_PIN_FREQUENCY(curr_freq);
+
+		ranges[j++] = freq;
+	}
+
+As a result, dpll_pin_is_freq_supported() accepts a current frequency X
+that cannot be factorized, for example one derived through an M/N ratio.
+If the pin is set to a fwnode frequency Y and then back to X, the call
+returns 0 but the pin stays at Y.
+
+Would propagating the rc from zl3073x_ref_freq_set() avoid the need for
+an unversioned skip that covers zl3073x and every built-in driver?
+
+Also, with the early module-name skip above, zl3073x can only reach this
+path through a pin cross-registered on another driver's device. Is the
+zl3073x example in this comment still accurate?
+
+> +	if ! dpll_pin_set_frequency "$PIN_TUNE_ID" "$before"; then
+> +		reason=${DPLL_LAST_ERR%%$'\n'*}
+> +		reason=${reason:+, $reason}
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207120849.1074905-1-poros%40redhat.com
