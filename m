@@ -1,99 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796913636;
-	b=BNmp1UQ4nChbGEQmr+fFGAtVwJSgHcsL/I2n0LPaRtNcRBcADWPcmdwY2QSzs2IrO2Vk
-	 nAdBr7ELAF+SUIpc2gy1HFveA67MKyqSZXpZ0RFbSdnCQuPIZoJ9wvgWFBhjBS2Ys0IGc
-	 /vW4Q7+Vul3M8zfAtJm8DGJqDITBZaE0kqCkPz+pDdQ6yw59M6flMNG08Ny+XltURm4Jg
-	 DQ9QEoBtFnp+WevnyG/tOJmxmFa8I0wf8gDYlZOILG5poIiu6Z23L5LevRKQYGeLxMrnM
-	 Cwngtev6PKeNkigMIya5/sIajomm248f+bPpWPVETbYmOlA/fFpTF/kp1QwQV2p4nCw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913636;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=WdYmV86RtkpgE42wiUAeqL9xz0wWqQ0/SWbeWBCPZgQ=;
-	b=wPiT8cC4rPUJzFfvUrOXbyHAdWj0ZVPOMfI8FuPnEW/YiiGmByqS6Lzwko7PnmuYGCc+
-	 SIF4GAHbMdLh8aoPhfd2USMV7Bpy/2pBIkGn2n/HiXnenHXkCIwsdLLS69cKquFAVrP4c
-	 mdPaJt8RZm/ov1dnQiDWKO+z4UwIZ3NbxxE9ICYECHsVRMb0M5hWnfEVDRQw7n5KZUzuO
-	 71Dh/FE7XPQPuVZU/3HgxT/D49BzLuE3U6mKoj2E+Eyf+vnjCRVqKIOIbxAhqmwG2YsGT
-	 XI0U5j8yUXRWcmfsKeE0gzgIwnMP319FDo+MLUcN1ICpltesQ6DEXm5tONVvlfeFXkw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VS8iq2Fg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796913793;
+	b=zudwoMF9h0gGyrSakmmaN/wieNPa446T+HTip2u+d6HbzG6tch5VT3vUUWeKPz8GL2K3
+	 r9x/9izYbvoqahkE/TM+la1V0wYMqAIYNAcBRFsbI61jBrv0i7LdwaZOydK/W2RguE5Sd
+	 GQTH+UZehgXYECT8PwFZnCKG4e5q8xTu8CvyWbs3tWdP5cgKxTdN7YRofQWh/gpqSyZpJ
+	 idNwPkK1Bxb/c9yVzRNnwEpcEPU6oC8kjkdlLqR4JaeYdLBFECMzMkodqTwCTGhLOI2Q7
+	 C+vtbfGstP5yeJ4yl592mcraGoLVE7U2sTyYvx7cpaI6YbUa2CqynrYw4QOMkK+a66w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913793;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0G8VRy7bw8fH8KnY2kimN1ljnzZF2Txymj59P1cweBA=;
+	b=LZIbSCpTR8ALiZ7op1anLUCJOQzqXwWne+WyfvkAZxZRYha1N1ajiqdqobrWw0hpgwP9
+	 b/4Od62lYLzTuHzWmebefrdJcu4oMLaphuElPzHgGN6GVK6s1cDOWFIy6Wv9plFGEi4zW
+	 dH3YNy2KXlt0CReiwt0T+FRJGXBjbKwn933fGmjKtJv650j9Gvw9Hf7gQbbMBFLfRp8jl
+	 KIj2Sh86iZLZpf95SIGDo7GkcQ4JfqOFe4+vQLr3KcbPw9NI06aO/5Rb/EoMYOodQ61sI
+	 4R0f0HunvaTKUldTVukIBDHTXnVRem56InLp4cmlth1sN8P5Rr9Bpt5ZQnw7uxvMlxQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=cjzKUAAT;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B12F606A329
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 14:40:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B12F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4FB606A686;
+	Thu, 10 Dec 2026 14:43:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD4FB606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VS8iq2Fg
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so2942551a12.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 06:40:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796913635; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dltxlJsLTIhvpAJ9PJ+4RFJKrDR8juPD9lWcTZoJlnKm2GJyZCVkRPZaOMqIRlTKOd
-         xSFEHR99lf+eLpjVyQzTNz5Yuk7AbPB6YPxCDbULposJ1iJozzicIGsGtjdNCgz2hYvC
-         OCvLpmaoDH7unIirpOkOQ3YgPYeBx60TRDy74YN93X7/f/NmMeZveENU13QexIgOLhux
-         IHNWhzj2MjzGbXWnXHzdJmZpxulvSGxVAMrmaE6pKOEMwGG1sUWrfJ+2KfiZE2UD/yu5
-         +bHUKenXXncKeX8tBSy5lkfPF5aGXdBGyV9nfByn97vthez+3+z5sF/HiX4MxDR0BL6S
-         zi+w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=WdYmV86RtkpgE42wiUAeqL9xz0wWqQ0/SWbeWBCPZgQ=;
-        fh=3CPLz7nDBAtHJt/a4TCdymroHGsmmHe+ni2O+oxkevk=;
-        b=hjfTQRJp00/bx+/BPWMdayRLIK894ZAMizKC1VD1k1hTPsvL6IRaT9xd1WlKjHFzwo
-         mfzhCaZjFtCAvr/KsrJh4Xh36TyOyLL/M+E022qJatP87AVNiaT40gKlsfktXqbFnpZh
-         rv8K4cLPFXP9o5Vj/8syfUzHg45BX8fTvYmRq6ye+bpkyKyl8bEcbDAK9/jyMX8SF1aV
-         7VaBPYGhDU3viuHzSGe58fhOGc1hUzjdyZaiNt9k3tJUUE+db4ZtybvQHXbsq88hPfrb
-         dhToxAitD7BnuFJ7Hl44KRhDEo7zgpMXmqjAqC9jvCBJ67LwdSobEE7V/P7AC2M1Y9JS
-         s8DQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796913635; x=1797518435; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WdYmV86RtkpgE42wiUAeqL9xz0wWqQ0/SWbeWBCPZgQ=;
-        b=VS8iq2FgCa/f+H3h0pIwNejKG9KJfc3EbQ1oEO2qouilxWjwroU57lbETqJ9QyORqk
-         pKwiGJan/XsdFRKO85MflGcornjp4RgThjZ7xeo0R7paZ/UT6vGDCKjiLNUCPr4AjNi+
-         fGCvbDxU0KrzVfmxuKMdCGM7upOIcZM6qRY4WYUwQgGHxmJwMImKSourdzF5we+DJgqV
-         0J/UdsYExZKzO2mJwUXReAjVcacyjw8tHNo1IU4NDIZgHJqRESlViNrJf3I4Sn4hfkdi
-         vNIbBWxYukpFwcMbg4guvI7UNIX+B0JqkDqXEMlfbvPJUVinWLuUjMVBPW1Plolr6e26
-         YgzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796913635; x=1797518435;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=WdYmV86RtkpgE42wiUAeqL9xz0wWqQ0/SWbeWBCPZgQ=;
-        b=g4IMrqzS3wooBzsOauRQNpWUtJIkoHoA+IUxJM2tk4GmhlJbRFUdM7uoEmhV+trznV
-         djvUISpnVkH1/SZeUNHRFXsRgBVSkMAHZyHlc4mw6CRXtL4gANk5iPQYY1hf+ID7O9uf
-         z176IOrZTRkF3Bb8gvlusOsrIgiTJq22zXRbPnCIUTPm4AVi+NUYKFRO0eyvPR2o07E2
-         hyn54mGsyB0BYK6AuHXzeG8InwKohqihPDEZ/OlBJltmKPMCqz1OZcIhuM0+19mdJfGM
-         wBvn1+yQebEhzKwJJxM/pT+FhwgMewReZgP6q67vsytfUM6b2zdpHITZi/8mTsrbm7Lz
-         e16w==
-X-Forwarded-Encrypted: i=1; AL+hErHXKAguD6KUIsXLFKxoU7urctOxVqmp60ZopowNoOkFS8hb14oukf56vE1KNQ1IDU46kgY04zLFpZcZUqMiRms=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLBlfGD4bnKjcYdjdz50/et4dTSUnLW+tXMkcGX0Dt0XjQqFU6
-	A7+OZncA9HdotmHgYMc7Qj91qk9ymCWwVE/Aqh1z9yG80aRhfb+JOL7inIm6hq9WLoLblbMMX+7
-	154m279UjSZhlY7uhk+2ldwJ46fMxhrw=
-X-Gm-Gg: AZFdTZd37q0ZDu4EB6DhMobWAiumEoCGzGq+Sg50NMms9Hv/AJPZmYwcivpm+c+bdjj
-	6FVqCjO9eGgJuNI53gCXCUtp/7rost6LtdUdvyWW8+BY4CUxmYUpdcds34QRMdL7h+rRNXoAlKC
-	dNGfjNAD5d/YRBKf2TYZL9vbGSro5W3520OD4F8j28g9s466P3uRIXpI0TcBlCyb0g71YStk4/r
-	cT38cTh+u3r6HQxM4KoMgfhLqUUZAqrAVqSo1aOjq0+LvlqckJ8yeVg6JUG5I0dq1GW0hDhwMVF
-	nEU9DNUjgNOKKyBPR3tmQN18oQJrUm4FbUj8XeGwk/KoB/XYxfPADqPNNODMuaXIBtIMW+ZpkMb
-	ERntV76BjaX3VAfILiMWDghsQTQukUY1abl8=
-X-Received: by 2002:a05:6402:13cd:b0:6bc:3179:8ed4 with SMTP id
- 4fb4d7f45d1cf-6be65df9eaemr3857570a12.17.1796913634551; Thu, 10 Dec 2026
- 06:40:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=cjzKUAAT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1796913792;
+	bh=0G8VRy7bw8fH8KnY2kimN1ljnzZF2Txymj59P1cweBA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=cjzKUAATiJxXLmDNr5d8PBz1D+xy/b8LxS/3QFoI+sQIq5AoEZnwzLAltzrssYbgy
+	 g1CSLtXOHLvle82QvHgkwpvEeCD6ewq716zm/ARWbiKJigbBxRMh2XJIhZQj1TNU0Z
+	 0eMcqEj9rcTOGwWQFChr8vUCk+8MaERt5Sa1kVhImt3orNN/2XeG4bwlH0T+efOYY9
+	 YCCz3B4/Ndl4eQN/ZVREoq4wzmPs0VUgfsKCTYIO3RY4gATBXU8Ku6lSxkypIu8WW0
+	 cSeEd/iRSopPdvP4FeSJLVlQzKpuLxEzvQq5KCFthJcKE0UkzkhnjZdpc2KFu0GRr/
+	 vVps2uLL4DfQw==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jlb6R6rsyzdS0;
+	Thu, 10 Dec 2026 09:43:11 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Yafang Shao <laoar.shao@gmail.com>,
+	Dengjun Su <dengjun.su@mediatek.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 2/7] sched/rt,dl: Skip a wait with no start time in the schedstats
+Date: Thu, 10 Dec 2026 09:43:05 -0500
+Message-ID: <20261210144311.615876-3-mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261210144311.615876-1-mathieu.desnoyers@efficios.com>
+References: <20261210144311.615876-1-mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -103,62 +78,93 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260909073136.12863-2-akiyano@amazon.com> <178902908512.219967.2016362197342682155@kernel.org>
-In-Reply-To: <178902908512.219967.2016362197342682155@kernel.org>
-From: saeed bishara <saeed.bishara.os@gmail.com>
-Date: Thu, 10 Dec 2026 16:40:23 +0200
-X-Gm-Features: Aa3M54pntG-5ABZoq01mB_i5O5zg2fHZvCojZQcVD8GGlYef5FMqXza88MQM_ZU
-Message-ID: <CAHfVqdUTM91HKNgVPXbMR9SQ=4wUGTT+YdW9X-xJE_2_gXkk6A@mail.gmail.com>
-Subject: Re: [PATCH v7 net-next 1/7] ptp: Add ioctls for PHC timestamps with
- quality attributes
-To: netdev-bot+sashiko@kernel.org
-Cc: akiyano@amazon.com, davem@davemloft.net, kuba@kernel.org, 
-	richardcochran@gmail.com, netdev@vger.kernel.org, edumazet@google.com, 
-	pabeni@redhat.com, dwmw2@infradead.org, tglx@linutronix.de, 
-	mlichvar@redhat.com, maciek@machnikowski.net, andrew+netdev@lunn.ch, 
-	andrew@lunn.ch, cjubran@nvidia.com, guwen@linux.alibaba.com, 
-	xuanzhuo@linux.alibaba.com, dwmw@amazon.com, ysarna@amazon.com, 
-	zorik@amazon.com, matua@amazon.com, saeedb@amazon.com, msw@amazon.com, 
-	aliguori@amazon.com, nafea@amazon.com, evgenys@amazon.com, netanel@amazon.com, 
-	alisaidi@amazon.com, benh@amazon.com, ndagan@amazon.com, darinzon@amazon.com, 
-	evostrov@amazon.com, ofirt@amazon.com, amitbern@amazon.com, 
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, shuah@kernel.org, 
-	corbet@lwn.net, skhan@linuxfoundation.org, horms@kernel.org, 
-	bhelgaas@google.com, vadim.fedorenko@linux.dev, dwmw@amazon.co.uk
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-> > +     ts = ktime_to_timespec64(xtstamp.device);
-> > +     tstamp->systime.sys_time = ktime_to_ns(xtstamp.sys_systime);
-> > +     tstamp->systime.sys_rawtime = ktime_to_ns(xtstamp.sys_monoraw);
-> > +     ptp_fill_sys_counter(&tstamp->systime, xtstamp.sys_counter.cycles,
-> > +                          xtstamp.sys_counter.cs_id);
->
-> [Severity: Medium]
->
-> Should this path also look at xtstamp.sys_counter.use_nsecs? cycles is
-> only a cycle count when use_nsecs is false, and the timekeeping core skips
-> the conversion when the ids match:
->
-> kernel/time/timekeeping.c:convert_base_to_cs() {
->         ...
->         /* The timestamp was taken from the time keeper clock source */
->         if (cs->id == scv->cs_id)
->                 return true;
->         ...
-> }
->
-> mlx5 and idpf both report a nanosecond value with the timekeeper's id:
->
->         *sys_counterval = (struct system_counterval_t) {
->                         .cycles = host,
->                         .cs_id = IS_ENABLED(CONFIG_X86) ? CSID_X86_ART :
->                                                           CSID_ARM_ARCH_COUNTER,
->                         .use_nsecs = true,
->         };
->
-convert_base_to_cs() doesn't clear the use_nsecs, that made sashiko
-wrongly claim "cycles is only a cycle count when user_nsecs is fasle"
-btw, shouldn't convert_base_to_cs() set use_nsesc to false after
-conversion to system cycles?
+When a wait ends, __update_stats_wait_end() adds rq_clock - wait_start
+to wait_sum, and raises wait_max to it. A wait_start of 0 marks a wait
+with no start time. The wait then counts the whole runqueue clock.
 
--saeed
+A wait has no start time when:
+- Schedstats was enabled after it began.
+- sysrq-n cleared it. normalize_rt_tasks() sets wait_start to 0.
+- A write to /proc/<pid>/sched cleared it.
+- The task was picked to run, but a mutex owner runs in its place
+  (proxy execution). Its wait ended at the pick. The task is not
+  rq->curr. sched_setattr() or a deadline throttle can then end it
+  again.
+
+The fair class skips such a wait since commit b9c88f752268 ("sched/fair:
+Improve the accuracy of sched_stat_wait statistics"). The real-time
+and deadline helpers were copied from it without this check.
+
+Commit c0e1832ba6da ("sched: Fix incorrect schedstats for rt and dl
+thread") made the real-time and deadline dequeue helpers end the wait.
+sysrq-n dequeues a waiting real-time task, when it switches it to
+SCHED_NORMAL. This wait end finds a wait_start of 0. A deadline task is
+not hit this way, because dequeue_task_dl() does not update the
+schedstats. "sched/deadline: Update the schedstats when a deadline task
+is dequeued" changes that.
+
+In testing, wait_max and wait_sum in /proc/<pid>/sched grew by about
+the uptime:
+- for a SCHED_FIFO or SCHED_DEADLINE task, when schedstats was enabled
+  while it waited;
+- for a SCHED_FIFO task, when sysrq-n came while it waited.
+
+Fix this by skipping such a wait in update_stats_wait_end_rt() and
+update_stats_wait_end_dl(). The part of a wait before sysrq-n is then
+lost.
+
+Fixes: 57a5c2dafca8 ("sched/rt: Support schedstats for RT sched class")
+Fixes: b5eb4a5f6521 ("sched/dl: Support schedstats for deadline sched class")
+Fixes: c0e1832ba6da ("sched: Fix incorrect schedstats for rt and dl thread")
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: stable@vger.kernel.org
+---
+ kernel/sched/deadline.c | 9 ++++++++-
+ kernel/sched/rt.c       | 9 +++++++++
+ 2 files changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index 33fea0ce25dc..909bfc1cfa05 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -2438,7 +2438,14 @@ static inline void
+ update_stats_wait_end_dl(struct dl_rq *dl_rq, struct sched_dl_entity *dl_se)
+ {
+ 	struct sched_statistics *stats = __schedstats_from_dl_se(dl_se);
+-	if (stats)
++
++	/*
++	 * No start time: schedstats was disabled when the wait began, or a
++	 * write to /proc/<pid>/sched cleared it. With proxy execution, the
++	 * task picked to run has none either. Skip the wait, as
++	 * update_stats_wait_end_fair() does.
++	 */
++	if (stats && likely(schedstat_val(stats->wait_start)))
+ 		__update_stats_wait_end(rq_of_dl_rq(dl_rq), dl_task_of(dl_se), stats);
+ }
+ 
+diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
+index 81a71aa5f094..686b2bf74047 100644
+--- a/kernel/sched/rt.c
++++ b/kernel/sched/rt.c
+@@ -1301,6 +1301,15 @@ update_stats_wait_end_rt(struct rt_rq *rt_rq, struct sched_rt_entity *rt_se)
+ 	if (!stats)
+ 		return;
+ 
++	/*
++	 * No start time: the wait began while schedstats was disabled, or
++	 * sysrq-n or a write to /proc/<pid>/sched cleared it. With proxy
++	 * execution, the task picked to run has none either. Skip the wait,
++	 * as update_stats_wait_end_fair() does.
++	 */
++	if (unlikely(!schedstat_val(stats->wait_start)))
++		return;
++
+ 	__update_stats_wait_end(rq_of_rt_rq(rt_rq), p, stats);
+ }
+ 
+-- 
+2.47.3
+
