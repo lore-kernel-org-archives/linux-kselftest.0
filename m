@@ -1,115 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796935030;
-	b=DnzNyRA1+Aqtv9gSQ0a8MwJyCJiBX+4mqVn2NW+u+9sGL/pWGDysbeL2nKOt5JZ4vjrw
-	 my5mrGUHx+as61ZzMu/L9YSN0RGjJCgMj4RU9IJNCzD8SBH8ZJtVZxliOkzGqfKJg227x
-	 m755fE1/6cpG56pAkuvLLKdksxk4ff9M0UuwEnnTI5DDTJu1AnypFq9xhMaa8YXZqF9l9
-	 P4fiwYpA/Sdgb6YE0AYh/44qgRyWF435JU3Q/OYFJsBkdcAmYJ3u9vn/o9IG871BYTLEg
-	 Z0abUcbcTUw3AxQ0c3kQLdyp4jJTYNzcxG5hBQFHhAnbbfCAv6lh53xsYSnuZGPLJ/Q==
+	b=TmQ6vVzfn5gti2cCX7csLG+eUrbznFrtiU1od7g0y+63rBTFijz/O9VmCf6gsvJ9enda
+	 AOXPE4vlG8D5pvgzFq0caIstCwCxWBXYXC8Vnble7mAF0aPTJkUfz6THxv/VHvRvCeLmR
+	 Jn/rziiuaqGSTNrbKowe8+dXY/PM49L5dqUSuxYpyD6WKfpypR5t1vEMj1rPghxFwAFhL
+	 zbDweTDO+ON0Eum7T9EIluqTMZmc+cZtsgkfb6ryso+ZOZQ8LNrFR4vl12Sg9Rk6U0hcb
+	 C2ZjXvH7Yb2Vq+U8yh6Fs19zSdJcC78ZIDEK+HYSvWX3TvKDEKbxNc5u6z9zbJvdHbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796935030;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=J9kBmYqLaNIIn0omuBhlvpvMwngkxn+ePmtB35K6FSo=;
-	b=bGC8W3S6DZQGFoyvDQ8BlkdAjDXlG1XuuDFiWTjfFvWxdTmLQ45z51N6TqInSU4WPIWI
-	 ac1t3e1Vn4CYPxROikDtO+2zHiHBSdu27A2R/iYjMMO1r3a3MyemPzh00rNejDGN30L3d
-	 +kkbKdiVmp6BOQSwa8vXUNyETb+VqvP/hRWyad73fXgyouKraas8Dc/it/LUfOohKtzk/
-	 CW2iszZYSIT4d6Rj02l7CCEmOVoq0TMUPYeqhk855qkVGko5US/J0u2xqXKhEpUGjnp2E
-	 O+edQInxXiEw8mG45eq0N7FH9iC4YZgDwOPJPQ5wnqkbxo8UClQMsC/2xfe8TvCkLXg==
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=vIoo1gvfJn3zW2S/y6s4uFqFGqlFURRM7KU+6aNw3ZM=;
+	b=NPwh/tPfs8BE0ZxEPENZ1D/9t/cYzbojpMz6SBoTOsXFy44IPwlE04CG8s5lYAZjqdi/
+	 U5/397xbWHC4li2/KdReA3xXusbpFZLS1OXSt4Z5PZAwUBF6WmINpUch3xHhobK9kg6hA
+	 7EyAiPUD6/jIxEw1VVHLvFo+gGIFwwBfhbMKRx+PVGbHpcHLMJ+WNDIJG6miSn7Cta/aA
+	 XlxMuEtrnwaoHwsJQ7qbS3RRCpizWuIZbmT2jmYNKMa7XIbNqGoEJeSmInOU7XttFpBIB
+	 r3atfnD71Si2NKX+n3zfiwANxNT13Xh7IJBZu0U+Xuh3iGhnYeZrkn2w894S3M8y+NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL+n+zKi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l2/qmGIU";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 45C30606A31A;
-	Thu, 10 Dec 2026 20:37:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF30606A33C;
+	Thu, 10 Dec 2026 20:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL+n+zKi
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 087761F00936;
-	Thu, 10 Dec 2026 20:37:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2/qmGIU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBA751F0092B;
+	Thu, 10 Dec 2026 20:37:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935029;
-	bh=J9kBmYqLaNIIn0omuBhlvpvMwngkxn+ePmtB35K6FSo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AL+n+zKiiHOH2RDvhl4yHd1bl7lyqcbM/l2be7Pg2xSQyz2eC+DDp6PmlwTfOkQ3t
-	 1rGeWP/v0VKJcgr2gCnTyeZPN50AJx+qg4CKFAw0uAzJ5E1q292RpvmKkF4gjuMkiE
-	 ke3h9QqozLY1pCA3VpBHEhSD4PZ17UFFaMM0hk+z3vse8A9O0fhiw5w7LWGxfGzm2u
-	 aJTSSnf59sXlj1PVASXd+nn49K239lngyjwAN90lS72xvMFP8W+9ZXq4AQ5eF6uZi4
-	 Gqyh2vTQ+dEVlT12vFZrJJf4axfeW/XkTZKAjOvWeTSDdoNKD0ptiNjpUGcTM6wJkP
-	 aFtI5HdwiZbVQ==
-Date: Thu, 10 Dec 2026 22:37:05 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
-	containers@lists.linux.dev, linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axsNca3_e5hoHtJq@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <axirN3FwHMSZ1AYN@kernel.org>
- <axit_jH7TaDSkzkE@kernel.org>
- <axiyJGxQSObSNuj7@kernel.org>
- <c37788b4-952b-4fef-a196-3ede47e4fb4c@kernel.org>
+	s=k20260515; t=1796935030;
+	bh=vIoo1gvfJn3zW2S/y6s4uFqFGqlFURRM7KU+6aNw3ZM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=l2/qmGIUt1owaKE7+AacCmb/S09J3bAEdjF0BKlU8dBRPM8+re5c6Ut3hDmajbYgU
+	 m9RnPcDqPvGoj3feAjr+pKiGBf2h/f7P37oQu95I/eST/1WCfON0odjTlHCF11OUxg
+	 7/+BZIBEuUPFlpYSclwQBrpPFKZltmCOq9yuVJKr17AC4VmZVdUCLj6mg/H0MVpOXD
+	 c3Je9Lhx0Wt+3ihE5GzyHYoOr4sY8VVS9vN1WIkWQdyzl6sfFN0lxjE8Y35g2UBRQy
+	 rT2Q6uQPPm3LyW7T/A5u2Al2yu7S9+QRT0uBIue/DFfi+d5QW5ha7G1qR6JPisUcBA
+	 Xl4k9EaJJNdjw==
+Subject: Re: [PATCH net-next V5 2/7] net/mlx5e: psp: Handle HW-decapsulated RX
+ PSP packets
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, aleksandr.loktionov@intel.com, alazar@nvidia.com,
+ bjorn@kernel.org, borisp@nvidia.com, cjubran@nvidia.com, cratiu@nvidia.com,
+ daniel.zahka@gmail.com, dtatulea@nvidia.com, gal@nvidia.com, leon@kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-rdma@vger.kernel.org, maciej.fijalkowski@intel.com, mbloch@nvidia.com,
+ narcisav.kernel@gmail.com, petrm@nvidia.com, saeedm@nvidia.com,
+ shuah@kernel.org, skhan@linuxfoundation.org, horms@kernel.org,
+ sdf.kernel@gmail.com, willemdebruijn.kernel@gmail.com, witu@nvidia.com
+Date: Thu, 10 Dec 2026 20:37:08 +0000
+Message-ID: <179693502833.3148.10168524686462070675@kernel.org>
+In-Reply-To: <20261207203614.1309090-3-tariqt@nvidia.com>
+References: <20261207203614.1309090-3-tariqt@nvidia.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -119,94 +70,126 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <c37788b4-952b-4fef-a196-3ede47e4fb4c@kernel.org>
 
-On Thu, Dec 10, 2026 at 01:08:59PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/9/26 02:43, Jarkko Sakkinen wrote:
-> > On Wed, Dec 09, 2026 at 03:25:22AM +0200, Jarkko Sakkinen wrote:
-> >> On Wed, Dec 09, 2026 at 03:13:31AM +0200, Jarkko Sakkinen wrote:
-> >>>
-> >>> I can promise to provide 8 month window for as critical issues as this.
-> >>> This was the max wait-window.
-> >>>
-> >>> To have longer windows I would have to stop thinking or reading about
-> >>> anything. For me this was more like a frustrating itch than anything
-> >>> else.
-> >>>
-> >>> I would assume that it is very common sense to think kernel having two
-> >>> tracks for process containment:
-> >>>
-> >>> 1. A faster track to provide tools that are considered but do not
-> >>>    require anything massive for kernel that it already dos not have.
-> >>> 2. A slower track focused on making the management of containers better
-> >>>    and more secure. The faster track should aim not to cause any
-> >>>    bottelenecks over here.
-> >>>
-> >>> Just with vim, patching Chromium sandbox took me 15 minutes, and last
-> >>> time I've looked Chromium's source code was 2011. Trace derived
-> >>> sequence diagrams for anything I put this on hard to not get in
-> >>> balance. They look boringly same.
-> >>>
-> >>> This tells me that give it to bot and they can mass patch like hell.
-> >>
-> >> Try it with an agent harness. If you do use my tree over patch set for
-> >> up to date version, which is just bug fixes because uAPI is good.
-> > 
-> > Cells is neither enforced to use this. My Cells example was to
-> > only so what is imaginable rather than what I think it should
-> > be.
-> > 
-> > There are two possible futures here:
-> > 
-> > A. Cells would use runs.
-> > B. Calls would not use runs.
-> > 
-> > In the future B, it would be quite likely that Cells ought to be
-> > for more data center centric use cases and fbrun() at the other
-> > end. Nothing wrong in that.
-> > 
-> > Cells is not designed for what fbrun() is good at, and that goes
-> > in the both ways.
-> 
-> I suggest to stop talking to yourself on the mailing list.
-> 
-> It annoys people.
-> 
-> To the point that I will put you on my spamlist if this continues.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-I answered to Christian what I'll do with this but here's the
-summary because I can give you heads up how this will continue:
+Low priority / nit picks for your consideration:
 
-1. Improve the test. I'm developing concurrent artificial runs,
-   improving failing case recovery, as I want to simulate also
-   that instead of collapse on assertion.
-   
-   I also want to add Cells into this over time.
-2. I'll fix the bugs that come along. One fix was sent, due
-   investigation of succesful run tho but it's a start.
-3. That will as a side-effect likely mature this feature; or
-   alternatively drive into conclusion that it's a no-go.
-4. The main cornern is not good, enterprise use of namespaces.
-   It's the large mass of myriadic, i.e. not high standards,
-   use of namespaces, which is progressively cheaper to
-   exploit.
+- [Low] This patch adds a consumer for a new CQE contract in
+  mlx5e_psp_offload_handle_rx_skb() (psp_rxtx.c), helpers in psp_rxtx.h,…
 
-This is "v13" of the patch set series. which leads to some mainline
-bug fixes at worst at the other end of the spectrum, up to to subset of
-characteristics making sense for the mainline.
+Pre-existing issues:
+- [Medium] In mlx5e_handle_csum() (en_rx.c), a non-decapsulated PSP
+  packet (proto == MLX5E_ACCEL_FLOW_TAG_PROTO_PSP) is counted twice.
 
-It's good to maintain the branch, since feature is not huge, and do
-generally useful QA work around the topic, and also as it is based on
-non-conflicting choices with Cells, and can be compiled into same
-kernel (by tweaking only syscall numbers and cosmetic stuff).
-I.e., four test targets for edge cases.
+--
 
-Just heads up for the spamlist decision but this is how it will
-go in the foreseeable future. In the process I learned a lot abot
-Cell's implementation and I'd hope to see some integrations for
-it but that's not my treat but I'm looking forward to try it
-out.
+net/mlx5e: psp: Handle HW-decapsulated RX PSP packets
 
-Br, Jarkko
+This commit adds a new flow tag proto value for PSP packets that the
+hardware has decapsulated, along with helpers that read the PSP version
+from the flow tag and the SPI from cqe->ft_metadata.
+mlx5e_psp_offload_handle_rx_skb() builds the PSP skb extension from the
+CQE for decapsulated packets, and falls back to psp_dev_rcv() for all
+other packets. mlx5e_handle_csum() now lets decapsulated PSP packets use
+CHECKSUM_COMPLETE.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
+> index 348fd7a962615..58143f1c48620 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
+> @@ -118,12 +118,28 @@ bool mlx5e_psp_offload_handle_rx_skb(struct net_device *netdev, struct sk_buff *
+>  {
+>  	struct mlx5e_priv *priv = netdev_priv(netdev);
+>  	u16 dev_id = priv->psp->psd->id;
+> -	bool strip_icv = true;
+> -	u8 generation = 0;
+> +	struct psp_skb_ext *pse;
+> +
+> +	if (likely(mlx5e_psp_is_decap(cqe))) {
+
+[Severity: Low]
+Can mlx5e_psp_is_decap() return true at this point in the series?
+
+At this commit the only PSP flow tag producer is
+accel_psp_fs_rx_decrypt_ft_create() in psp.c, and it only emits the old
+proto value:
+
+    spec->flow_context.flow_tag = FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK, MLX5E_ACCEL_FLOW_TAG_PROTO_PSP);
+
+Nothing sets MLX5E_ACCEL_FLOW_TAG_PROTO_PSP_DECAP or the version bits yet,
+and nothing copies the SPI into reg_b/ft_metadata. Until then this branch
+is never taken, so the likely() hint is backwards. The relaxed check in
+mlx5e_handle_csum() also has no effect yet.
+
+It looks like the later commit "net/mlx5e: psp: Decapsulate RX PSP
+packets in HW" fills this gap. It adds the decap rules that set
+PROTO_PSP_DECAP with the version, attaches the
+MLX5_REFORMAT_TYPE_REMOVE_PSP_TRANSPORT reformat, and copies the SPI into
+METADATA_REG_B. So the new code stays unused until then rather than doing
+anything wrong.
+
+Would it help to say in the commit message that the producer side comes
+in a later patch?
+
+> +		/* UDP + PSP headers and PSP trailer were removed by HW.
+> +		 * Construct the PSP extension from CQE metadata.
+> +		 */
+> +		pse = skb_ext_add(skb, SKB_EXT_PSP);
+> +		if (unlikely(!pse))
+> +			goto drop;
+> +
+> +		pse->spi = mlx5e_psp_get_spi(cqe);
+> +		pse->version = mlx5e_psp_get_version(cqe);
+> +		pse->dev_id = dev_id;
+> +		pse->generation = 0;
+> +		goto success;
+> +	}
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> index 1586cb2404c01..6362a4e352232 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> @@ -1405,10 +1405,10 @@ static inline void mlx5e_handle_csum(struct net_device *netdev,
+>  		skb->ip_summed = CHECKSUM_COMPLETE;
+>  		skb->csum = csum_unfold((__force __sum16)cqe->check_sum);
+>  
+> -		if (unlikely(mlx5e_psp_is_rx_flow(cqe))) {
+> -			/* TBD: PSP csum complete corrections for now chose csum_unnecessary path */
+> +		/* PSP headers stripped in SW so CQE csum no longer applies. */
+> +		if (unlikely(mlx5e_psp_is_rx_flow(cqe) &&
+> +			     !mlx5e_psp_is_decap(cqe)))
+>  			goto csum_unnecessary;
+
+[Severity: Medium]
+This issue is pre-existing and was not introduced by this patch, but are
+non-decapsulated PSP packets counted twice in the per-RQ checksum stats?
+
+Just above this hunk, mlx5e_handle_csum() does:
+
+    stats->csum_complete++;
+    skb->ip_summed = CHECKSUM_COMPLETE;
+
+Then, for a packet tagged MLX5E_ACCEL_FLOW_TAG_PROTO_PSP, the goto lands
+in csum_unnecessary. That path increments csum_unnecessary or
+csum_unnecessary_inner, or falls through to csum_none. The packet ends up
+as CHECKSUM_UNNECESSARY or CHECKSUM_NONE but also stays counted in
+csum_complete.
+
+The baseline code had the same ordering. This patch narrows the condition,
+so decapsulated packets are no longer affected. Non-decapsulated PSP
+packets are still counted twice.
+
+Should the csum_complete increment move below this check, or be undone
+before the goto?
+
+>  
+>  		if (test_bit(MLX5E_RQ_STATE_CSUM_FULL, &rq->state))
+>  			return; /* CQE csum covers all received bytes */
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207203614.1309090-1-tariqt%40nvidia.com
