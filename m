@@ -1,108 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935040;
-	b=fmeTsEP7vQkDZrEu6Y9whzl4cBCKUidOhPOjr/Lw0ghD76iowbuOLr0WNjYo2n74FC4b
-	 T8YW+5Fz8yC0Ju3kNElXzVEjkXLKfE7ay4Hh2uMjOheY77t0Hw/tD9v2AjlWf8EwmByis
-	 XGQO7B/UtDITRqa4u0eHSl4whWn99hUOKRPxGECcRv5HogRvRPM3yDc4afXTQ05rS3KTy
-	 Afd3WTGzn02ocf/XLxPmUsaMAcIihwFH9DYDFc16t+CQKjcflbfSic9nzi8ZDU8QQyEsf
-	 aYIsnMdzamRlmGRaVjCZgSu9IOOLSkuBB9l37hkR6yNHqnZHNKmtHSvlsbIBKGcF1aQ==
+	t=1796935043;
+	b=3IsodUvwvVQnzPiDtc2kn5QNj6lDrAOrCx8Nq/qbUVpkknTOt8ZMtJEvquZOfA8MKmvd
+	 vXuF1nVHClcDacyjacwC+ttK/o8LqxHnNmnXts3c99B4lCK7X16g5ZkcwVQ/UGVnU69fr
+	 /p082rDG9eZox9J5+sJMyJMxXjxua9y79DUSgE7faCFiklkf9UtoHlDmDm1fVX8biiBzy
+	 VZr9zfoeFNvAh9d58MxqcElq6doouWVycnWV3bkCOVEi/NjY1dfQD0ZChipn2qnHGIDFm
+	 tkZ1qEmJRhy1+iq2XGJUQyu5v3lXQtxltGmugiq6tpTVyqTaCTTk0ew/s7cVtfRbRKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935040;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=FREmIyrZXipYIxDIHGFzrjs0MgkASuAyqWbsVu3UiKw=;
-	b=OcoRg603TIslqssptoRls+nBLW3/kR/j1XKvj6DW4uiA8o+4UjWqZNAQ1pWXnRaX9FzT
-	 4AKDg1TuV8N8gYqwVm3c7feVrNb9VD6KtNVZ4htWhGSUOsjyQBBhnn7P2LOXVSRVZynsE
-	 Sr+2mGJk5qGAVPoZFwNy7mOBIChS6bSO2/Lr1DEQgoHkU6ukpISAeNce3Chiq5K1/HqAz
-	 TA/0TBiCnf31CnxZmVScPELymK8nf/TJn7ZSmsZAeoq3UGDXbZRmTVpqRswrVAV7mvKiL
-	 zjZVStIRiQdZu5Xul1dMpuNOw+hFzuj0G62hlMex45dVy0FOB2rM+VxxLq2W1DqRkqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935043;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=9ihKhhB+3hxnxd9IKvys6lu3e6Y5ZubSV/LOlbfs1rw=;
+	b=S84/EPptp05VPZRWpeDSh2TMOOifBqXkg7i5CPq2idU2huGyoYvIhdpgyj7rV2+FwPTQ
+	 e9ReQ+5DiuOxDWbk672jszs6a3DhJanZfs58/Sz4lJDLkbjnCAwGE/TLxEkkI/1O3a72T
+	 faBrsC/NHguFdAZhPUY8C9eI6JsAwAg0uboVEswqzGg1bi91CuZKKVcGDqOM0xCVntQcz
+	 ta44c4Hwfv2cI4sQ5LZYWPI6ubNDwlYxpTGCJjkxHjLPERYVPkR/bgmTutHpK2J7fzBOZ
+	 O3RPUnv6FknVGSuLHTr47mgkNxbl/HDiQw/ycPgaVvCv0eHECcjtaZNeJw0sZ14wonQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XBDTDK+8;
-	arc=none smtp.remote-ip=209.85.221.174
-Received: from mail-vk1-f174.google.com (mail-vk1-f174.google.com [209.85.221.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8hEWY2O;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE1D606A329
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 20:37:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AE1D606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B75B60A2619;
+	Thu, 10 Dec 2026 20:37:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XBDTDK+8
-Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5f01145a64bso75439e0c.2
-        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 12:37:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796935039; x=1797539839; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FREmIyrZXipYIxDIHGFzrjs0MgkASuAyqWbsVu3UiKw=;
-        b=XBDTDK+8eyxHAGziMLpout3SgxDosJmmAqWna8ux4q06Ej3xxyVCMyzcyd8KnaDBep
-         ViJGaTwkjPn0P1inHMdNC8mu5ltlIz3+aDHPfiJOaSnK6ICfkqGC08pSVjJIRUudIgDj
-         tQlzEFy/X8VNTpdPe1pAroLCKJBIh9Fm0Az+ENSjyLtPXIgL2ao0t9Oyf8KWz/j3QBCZ
-         7Vz95SXsh5QlTVOJy2gMxBzBusLPR53RyRHVbkg45yE1sS2HmCD9369gmO69mJe+s/mr
-         MYwRVG3FoJBnHJA8wXyTDgL7YBX7N8mmxGeNJvyrae3SqDNo4RwMZ0AZfN4pbWwyhzW2
-         NCBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796935039; x=1797539839;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FREmIyrZXipYIxDIHGFzrjs0MgkASuAyqWbsVu3UiKw=;
-        b=MSeeOPXux1AenKMlw0oH82xyUj8oom1brXntl1yThIL+Uy1k4Ok19lnZUvc06zxSmL
-         Yz5bUylri7SmtvnJXZ8UKoxMHmSqs15ggcfVYrgRHjJ44sXonFKK1+SapvYMAEKBMZ88
-         L7n/SXcJORLT9YQgSvDW/ULO4HtuzipLFY9IeudXefofKQaikov3cgX6/X/HyY5vv6cF
-         KXPAbMWIZlzmPSFDYXlP1+1HXCcvaKFV18V/Zc1tur45eCvS3upqmemhKlNaVqATAbNa
-         ovYWSTae/P/VUaNkrtFJBNDiFBXJtrfC8RU3aB6qu3kgCi2ON4VTPPgsmQjA7UBUCiB1
-         OPcQ==
-X-Forwarded-Encrypted: i=1; AL+hErFHV/EGg1nDpJAfGLGCgKyTm5rD0oUb98NK21M2TruPLero9/KpNCsc/HeNYfGk5c68UA7ACOsFO5zKF5Ucmvs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWPD9aGJlbY64WbcUU9dapcwhbu83kYop4j5fjJKweKqGcoxMu
-	pu3F/KlINxg12nuHyNd06BYpeMFCD07b01G2OsVxncutY3tDPHJzZT8a
-X-Gm-Gg: AZFdTZdIqT+RdEQxdJkXVvBmyatdMiuzcuRBV//dsf/3Q7HuXuL9Qj9n5+HfdGMJJi4
-	bute/GRyE6HLEfWgvM69Gf15+ywtBWg8mw+wj1DOwS7NvhvwkVk7arT6MfW75Vtdp6ilz4OLqxy
-	78rKlEH0p29Wvl1zgnkYFAOGvnjSyU2vCCqzy0KzyXa7yzfWyO7HawjY4QETAWMrKULFVdvifXw
-	6qdO7l0I3CnvnBzGU6DF6EPA+HiyiNTfNRYhyDrPba7f7jVxADwHCYFGpaMclTNVe7YIczKVfUA
-	9x03HR5Q7cL+PNpIsPHs9pN0bzYQA1BjKFqWINRMXPryjZeH4pfPN0gB9MJfPdDAvtgsB2zrLW4
-	4+ImKCMIoEXIBfPxjVnIBwQ/mbyCdu3faRj6lADVfixv8sAcNagnCQzr78waQFcx1x7oteguoZ9
-	y7LC/72ZsfyZyFaTRnDJlwJz0vZcoS0NKPSa8hVXVoL8MN27vJtTPQQAPvbF6vRkh3TdyTvZcq9
-	axczeqqaPIdK40K716jswCZThv43HH/jcCK9/GwgphgUcx+ponKNAMcLNmwUj54+DAZ42LuyGYs
-	ddNvS4gc6XJOHhprvDwdgJBv7is7WWucvaIvusG6Zk0oUzGmq189gRnXdLM7rIRLw+j+aSt8mcm
-	QyMKiwPwegXJk8rVss8i3Vm5ama36kCAGWFug8QPilAKZSrdIYvBbbVQ=
-X-Received: by 2002:a05:6122:312a:b0:5f0:4b92:93ff with SMTP id 71dfb90a1353d-5f06766977cmr562965e0c.20.1796935039269;
-        Thu, 10 Dec 2026 12:37:19 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f067a5622csm207280e0c.4.2026.12.10.12.37.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 12:37:18 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 12:37:11 -0800
-Message-Id: <DNHCB1ELJQSW.A9T0VTSJJKCI@gmail.com>
-To: "Jiayuan Chen" <jiayuan.chen@linux.dev>, <bpf@vger.kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>, "Eric Dumazet"
- <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo Abeni"
- <pabeni@redhat.com>, "Willem de Bruijn" <willemb@google.com>, "Simon
- Horman" <horms@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Martin
- KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "Shuah Khan" <shuah@kernel.org>, "Jakub
- Sitnicki" <jakub@cloudflare.com>, "Sechang Lim" <rhkrqnwk98@gmail.com>,
- "Michal Luczaj" <mhal@rbox.co>, "Mattia Meleleo"
- <mattia.meleleo@coralogix.com>, "Kuniyuki Iwashima" <kuniyu@google.com>,
- <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH bpf v2] bpf, sockmap: Disable the stream parser
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-In-Reply-To: <20261209094532.72177-1-jiayuan.chen@linux.dev>
-References: <20261209094532.72177-1-jiayuan.chen@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8hEWY2O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80A21F00A06;
+	Thu, 10 Dec 2026 20:37:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796935042;
+	bh=9ihKhhB+3hxnxd9IKvys6lu3e6Y5ZubSV/LOlbfs1rw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=J8hEWY2OuBHDlHh4ak50pUpyUcXKguGEFtSFobDmQLzLCmJE87TRb0TYdbG/3Z0RV
+	 RKKdYXXt8OzJ47l07c+PejMMcdmCzSoE86mV141MIZoy8FngimmcOKfCDMOkb/wYe5
+	 BagQnLfgXTqfFEOhMbcLRbzWHNqlFmq/IskCMUneGsH7mDddIKy1kUNBfLOJOSJkTe
+	 k6Tt/7DkTC6lJUjhi93fg92DXYyymh1K4krw+gLjkWvfQhdsc9x6yzD7VVUtJiK1i2
+	 zg69/Vy0LTyYAgnxRXKG/FQ/ZHzziGKpE9sOo2g943aqgILzyyC4e5UZ2f2OZSi9Fi
+	 Sz/IQdsEDeUMw==
+Subject: Re: [PATCH net-next V5 7/7] selftests: drv-net: Add PSP HW GRO
+ conformance tests
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, aleksandr.loktionov@intel.com, alazar@nvidia.com,
+ bjorn@kernel.org, borisp@nvidia.com, cjubran@nvidia.com, cratiu@nvidia.com,
+ daniel.zahka@gmail.com, dtatulea@nvidia.com, gal@nvidia.com, leon@kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-rdma@vger.kernel.org, maciej.fijalkowski@intel.com, mbloch@nvidia.com,
+ narcisav.kernel@gmail.com, petrm@nvidia.com, saeedm@nvidia.com,
+ shuah@kernel.org, skhan@linuxfoundation.org, horms@kernel.org,
+ sdf.kernel@gmail.com, willemdebruijn.kernel@gmail.com, witu@nvidia.com
+Date: Thu, 10 Dec 2026 20:37:20 +0000
+Message-ID: <179693504047.3148.3084748591843334184@kernel.org>
+In-Reply-To: <20261207203614.1309090-8-tariqt@nvidia.com>
+References: <20261207203614.1309090-8-tariqt@nvidia.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -114,191 +71,294 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Wed, Dec 09, 2026 at 01:44 AM Jiayuan Chen <jiayuan.chen@linux.dev> wrote:
-> The stream parser of sockmap keeps producing bugs, and the fixes for
-> them keep uncovering new ones [1]. A verdict prog works without a parser.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-strparser is only one part of it.
-Let's disable both sockmap and strparser.
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
-The numbers are the patches of your series in [1]:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-  bug                                       this patch  diff below
-  ----------------------------------------  ----------  ----------
-  1: copied_seq passes rcv_nxt              gone        gone
-  1: recvmsg() moves copied_seq back        stays       gone
-  3: empty sk_msg blocks recvmsg()          stays       gone
-  4: UAF of psock->cork with two senders    stays       gone
-  5: old data after reconnect               stays       gone
-  6: redirect locks child before accept()   stays       gone
-  6: map free locks child before accept()   stays       stays
-  7: apply_bytes after a partial redirect   stays       gone
-  EPIPE on a bare FIN                       stays       gone
+- [Medium] psp_gro.py does not check whether the device under test
+  actually HW-decapsulates and HW-GROs PSP traffic.
+- [Medium] selftests: drv-net: psp_gro enables PSP before gro_lib
+  disables LRO
+- [Low] The comment in _psp_variants() (psp_gro.py) says "PSP doesn't
+  support IPv6 extension headers." and justifies skipping only…
 
-I think the maps have to stay. sk_lookup progs have no other way to pick
-a socket for bpf_sk_assign().
+--
 
-> Attaching a BPF_SK_SKB_STREAM_PARSER prog then fails with -EOPNOTSUPP,
+selftests: drv-net: Add PSP HW GRO conformance tests
 
-So users will drop the parser and hit the last bug in the table.
-The verdict prog in map_sockmap.rst does:
+This adds psp_gro.py, which runs the existing gro helper binary in PSP
+mode. SPIs come from a real PSP device and are passed to the sender and
+receiver via --psp-assoc. The receiver's NIC is expected to decrypt,
+decapsulate and HW-GRO the traffic. It also adds a few PSP-specific
+cases.
 
-  return bpf_sk_redirect_map(skb, &sock_map_rx, idx, 0);
+> diff --git a/tools/testing/selftests/drivers/net/psp_gro.py b/tools/testing/selftests/drivers/net/psp_gro.py
+> new file mode 100755
+> index 0000000000000..0f82fd0102ead
+> --- /dev/null
+> +++ b/tools/testing/selftests/drivers/net/psp_gro.py
 
-With a parser it never sees a bare FIN. Without a parser:
+[ ... ]
 
-  tcp_read_skb()               bare FIN, skb->len == 0
-    sk_psock_verdict_recv()    the prog redirects the skb
-  sk_psock_backlog()           on the target
-    ret = skb_send_sock()      0
-    if (ret <= 0)              EPIPE, clears SK_PSOCK_TX_ENABLED
+> +def _psp_variants():
+> +    for ver in range(4):
+> +        for proto, test_name in gro_variants():
+> +            if proto not in ("ipv4", "ipv6"):
+> +                continue
+> +            # PSP doesn't support IPv6 extension headers.
+> +            if test_name in ("ip_v6ext_same", "ip_v6ext_diff"):
+> +                continue
 
-After that the target drops every redirected skb. Eli reported it:
-https://lore.kernel.org/bpf/20261025-sockmap-bare-fin-v1-0-bb8feae7c4a7@eliskeggs.com/
+[Severity: Low]
+Is this comment accurate, given that ip_frag6 is still in the variant list?
 
-create_sample_sockmap() in the same doc fails at its first attach now.
-Pls say in the doc that these progs are disabled.
+The commit message says the ext header tests fail "due to header ordering
+(IPv6|PSP|IPv6ext|...)". ip_frag6 also sends an IPv6 extension header.
 
-> In selftests, remove sockmap_strp, which only tests the parser, and the
-> parser cases of sockmap_basic, sockmap_listen and test_sockmap. The
+tools/testing/selftests/net/lib/gro.c:send_fragment6() {
+    ...
+    ip6h->nexthdr = IPPROTO_FRAGMENT;
+    ip6h->payload_len = htons(ntohs(ip6h->payload_len) + extlen);
+    frag->ip6f_nxt = IPPROTO_TCP;
+    ...
+}
 
-DENYLIST is enough for the bpf tree.
-Delete the tests together with the code in bpf-next.
-Same for "bench sockmap". Its --rx-strp fails with this patch already.
+psp_encapsulate() in gro.c puts that Fragment header inside the PSP
+payload, which gives the same ordering. It even special-cases it to find
+the ports:
 
-> -CONFIG_BPF_STREAM_PARSER=y
+    /* Take the ports from the TCP header, after any fragment header. */
+    port_off = l4_off;
+    if (nexthdr == IPPROTO_FRAGMENT)
+        port_off += sizeof(struct ip6_frag);
 
-Three more files set it. Pls drop it there too:
+If the limitation is specific to HBH/DSTOPTS, or only to cases that expect
+ext header packets to coalesce, could the comment and commit message say
+that? If it isn't, should ip_frag6 be excluded as well?
 
-  tools/testing/selftests/hid/config
-  arch/loongarch/configs/loongson32_defconfig
-  arch/loongarch/configs/loongson64_defconfig
+[ ... ]
 
-Pls respin as [PATCH bpf v3] with all four attach types disabled.
+> +def _setup(cfg, version):
+> +    """Enables PSP on the device under test."""
+> +    cfg.require_nsim(nsim_test=False)
+> +    init_psp_dev(cfg)
+> +    require_version(cfg, version)
 
-The diff replaces your patch. The configs and the doc are missing.
-It compiles, netns_cookie.c with a stub skeleton. I didn't run it:
+[Severity: Medium]
+What happens on a device that has a PSP device and rx-gro-hw, but does not
+HW-decap and HW-GRO PSP flows?
 
-diff --git a/net/Kconfig b/net/Kconfig
-index 76ab44a..242b2d5 100644
---- a/net/Kconfig
-+++ b/net/Kconfig
-@@ -357,10 +357,15 @@ config BQL
- 	select DQL
- 	default y
- 
--config BPF_STREAM_PARSER
--	bool "enable BPF STREAM_PARSER"
-+config BPF_SOCKMAP_PROGS
-+	bool "enable sk_skb and sk_msg programs on sockmap"
- 	depends on INET
- 	depends on BPF_SYSCALL
-+	depends on BROKEN
-+
-+config BPF_STREAM_PARSER
-+	bool "enable BPF STREAM_PARSER"
-+	depends on BPF_SOCKMAP_PROGS
- 	depends on CGROUP_BPF
- 	select STREAM_PARSER
- 	select NET_SOCK_MSG
-diff --git a/net/core/sock_map.c b/net/core/sock_map.c
-index ac62174..f3cb280 100644
---- a/net/core/sock_map.c
-+++ b/net/core/sock_map.c
-@@ -1496,7 +1496,7 @@ static int sock_map_prog_link_lookup(struct bpf_map *map, struct bpf_prog ***ppr
- 	struct bpf_prog **cur_pprog;
- 	struct bpf_link **cur_plink;
- 
--	if (!progs)
-+	if (!IS_ENABLED(CONFIG_BPF_SOCKMAP_PROGS) || !progs)
- 		return -EOPNOTSUPP;
- 
- 	switch (which) {
-diff --git a/tools/testing/selftests/bpf/DENYLIST b/tools/testing/selftests/bpf/DENYLIST
-index f748f2c..3898c95 100644
---- a/tools/testing/selftests/bpf/DENYLIST
-+++ b/tools/testing/selftests/bpf/DENYLIST
-@@ -1,6 +1,18 @@
- # TEMPORARY
- # Alphabetical order
- get_stack_raw_tp    # spams with kernel warnings until next bpf -> bpf-next merge
-+mptcp/sockmap
-+ns_current_pid_tgid_sk_msg
-+sockmap_basic/*channels
-+sockmap_basic/*msg*
-+sockmap_basic/*query
-+sockmap_basic/*recover*
-+sockmap_basic/*skb_verdict*
-+sockmap_basic/*zc
-+sockmap_listen/*orphan_child
-+sockmap_listen/*redir*
-+sockmap_redir
-+sockmap_strp
- stacktrace_build_id
- stacktrace_build_id_nmi
- task_fd_query_rawtp
-diff --git a/tools/testing/selftests/bpf/prog_tests/netns_cookie.c b/tools/testing/selftests/bpf/prog_tests/netns_cookie.c
-index e00cd34..dcccfa0 100644
---- a/tools/testing/selftests/bpf/prog_tests/netns_cookie.c
-+++ b/tools/testing/selftests/bpf/prog_tests/netns_cookie.c
-@@ -17,7 +17,7 @@ void test_netns_cookie(void)
- 	LIBBPF_OPTS(bpf_prog_attach_opts, opta);
- 	LIBBPF_OPTS(bpf_prog_detach_opts, optd);
- 	int server_fd = -1, client_fd = -1, cgroup_fd = -1;
--	int err, val, ret, map, verdict, tc_fd;
-+	int err, val, ret, tc_fd;
- 	struct netns_cookie_prog *skel;
- 	uint64_t cookie_expected_value;
- 	socklen_t vallen = sizeof(cookie_expected_value);
-@@ -36,12 +36,6 @@ void test_netns_cookie(void)
- 	if (!ASSERT_OK_PTR(skel->links.get_netns_cookie_sockops, "prog_attach_sockops"))
- 		goto done;
- 
--	verdict = bpf_program__fd(skel->progs.get_netns_cookie_sk_msg);
--	map = bpf_map__fd(skel->maps.sock_map);
--	err = bpf_prog_attach(verdict, map, BPF_SK_MSG_VERDICT, 0);
--	if (!ASSERT_OK(err, "prog_attach_sk_msg"))
--		goto done;
--
- 	tc_fd = bpf_program__fd(skel->progs.get_netns_cookie_tcx);
- 	err = bpf_prog_attach_opts(tc_fd, loopback, BPF_TCX_INGRESS, &opta);
- 	if (!ASSERT_OK(err, "prog_attach_tcx"))
-@@ -75,13 +69,6 @@ void test_netns_cookie(void)
- 		goto cleanup_tc;
- 
- 	ASSERT_EQ(val, cookie_expected_value, "cookie_value_sockops");
--
--	err = bpf_map_lookup_elem(bpf_map__fd(skel->maps.sk_msg_netns_cookies),
--				  &client_fd, &val);
--	if (!ASSERT_OK(err, "map_lookup(sk_msg_netns_cookies)"))
--		goto cleanup_tc;
--
--	ASSERT_EQ(val, cookie_expected_value, "cookie_value_sk_msg");
- 	ASSERT_EQ(skel->bss->tcx_init_netns_cookie, cookie_expected_value, "cookie_value_init_tcx");
- 	ASSERT_EQ(skel->bss->tcx_netns_cookie, cookie_expected_value, "cookie_value_tcx");
- 	ASSERT_EQ(skel->bss->cgroup_skb_init_netns_cookie, cookie_expected_value, "cookie_value_init_cgroup_skb");
-diff --git a/tools/testing/selftests/bpf/test_maps.c b/tools/testing/selftests/bpf/test_maps.c
-index 6a2641e..6605372 100644
---- a/tools/testing/selftests/bpf/test_maps.c
-+++ b/tools/testing/selftests/bpf/test_maps.c
-@@ -907,6 +907,10 @@ static void test_sockmap(unsigned int tasks, void *data)
- 
- 	err = bpf_prog_attach(parse_prog, map_fd_rx,
- 		      BPF_SK_SKB_STREAM_PARSER, 0);
-+	if (err == -EOPNOTSUPP) {
-+		skips++;
-+		goto out_close;
-+	}
- 	if (err) {
- 		printf("Failed stream parser bpf prog attach\n");
- 		goto out_sockmap;
-@@ -1124,6 +1128,7 @@ static void test_sockmap(unsigned int tasks, void *data)
- 		goto out_sockmap;
- 	}
- 
-+out_close:
- 	/* Test map close sockets and empty maps */
- 	for (i = 0; i < 6; i++) {
- 		bpf_map_delete_elem(map_fd_tx, &i);
+This _setup() only checks three things: the device is not netdevsim, it
+has a PSP device, and it supports the version. After that,
+run_test(cfg, "hw", ...) calls gro_lib's _setup(), which turns off SW GRO:
 
-pw-bot: cr
+    elif mode == "hw":
+        set_ethtool_feat(cfg.ifname, cfg.feat,
+                         {"generic-receive-offload": False,
+                          "rx-gro-hw": True,
+                          "large-receive-offload": False},
+                          check=False)
+
+The only xfail path there is for rx-gro-hw being fixed off.
+
+The mlx5 commit in this series ("net/mlx5e: psp: Decapsulate RX PSP
+packets in HW") describes this kind of configuration: "Without FW support
+for PSP decap, the decap table isn't created and all PSP packets take the
+non-decapsulated (SW) path, as before" and "Non-decapped packets don't
+benefit from HW GRO."
+
+On such a device, would every case that expects coalescing (data_same,
+data_burst, flags_*, tcp_*, large_*, big_tcp_* and so on) fail instead of
+skipping, for every supported version?
+
+These failures are not over-coalescing (ret != 42), so run_test() retries
+each one max_retries = 6 times. _psp_variants() yields 4 x (33 + 24) = 228
+cases. gro_lib.py already notes that a full sweep "takes too long to fit
+in a single test's timeout", and drivers/net/settings uses timeout=900.
+Could this run past the timeout too?
+
+Would it make sense to probe for PSP HW decap/GRO support first, and skip
+or xfail when it is missing?
+
+[ ... ]
+
+> @@ -0,0 +1,127 @@
+> +#!/usr/bin/env python3
+> +# SPDX-License-Identifier: GPL-2.0
+> +
+> +"""
+> +PSP HW GRO conformance tests.
+> +
+> +This reuses the gro binary in PSP mode:
+> +The sender crafts encapsulated & SW-encrypted PSP packets with receiver's PSP
+> +rx-assoc, and the receiver's device decrypts and decapsulates the packets
+> +before an AF_PACKET tap gets to analyze them.
+> +
+> +All GRO conformance tests which could run with PSP are included.
+> +"""
+> +
+> +from gro_lib import gro_variants, run_test
+> +from psp_lib import init_psp_dev, make_lo_conn, require_version
+> +
+> +from lib.py import ksft_run, ksft_exit
+> +from lib.py import ksft_variants, KsftNamedVariant
+> +from lib.py import NetDrvEpEnv, PSPFamily
+> +from lib.py import defer
+> +
+> +
+> +def _psp_variants():
+> +    for ver in range(4):
+> +        for proto, test_name in gro_variants():
+> +            if proto not in ("ipv4", "ipv6"):
+> +                continue
+> +            # PSP doesn't support IPv6 extension headers.
+> +            if test_name in ("ip_v6ext_same", "ip_v6ext_diff"):
+> +                continue
+> +            yield KsftNamedVariant(f"v{ver}_{proto}_{test_name}",
+> +                                   ver, proto, test_name)
+> +
+> +
+> +def _ip_variants():
+> +    """IPv4/IPv6."""
+> +    for proto in ("ipv4", "ipv6"):
+> +        yield KsftNamedVariant(proto, proto)
+> +
+> +
+> +def _psp_assoc(cfg, version=0):
+> +    # Loopback conn receives no traffic, exists solely to own the rx assoc.
+> +    # rx-assoc requires an established socket.
+> +    conn = make_lo_conn()
+> +    s = conn.__enter__()
+> +    defer(conn.__exit__, None, None, None)
+> +    return cfg.pspnl.rx_assoc({"version": version, "dev-id": cfg.psp_dev_id,
+> +                               "sock-fd": s.fileno()})['rx-key']
+> +
+> +
+> +def _setup(cfg, version):
+> +    """Enables PSP on the device under test."""
+> +    cfg.require_nsim(nsim_test=False)
+> +    init_psp_dev(cfg)
+> +    require_version(cfg, version)
+> +
+> +
+> +def _psp_args(cfg, versions):
+> +    """Produces PSP associations as gro binary --psp-assoc arguments."""
+> +    keys = [_psp_assoc(cfg, ver) for ver in versions]
+> +    return [f"--psp-assoc {ver},{key['spi']:x},{key['key'].hex()}"
+> +            for ver, key in zip(versions, keys)]
+> +
+> +
+> +def _run(cfg, test_name, protocol, versions):
+> +    """Sets up, associates and runs one gro test case under PSP + HW GRO."""
+> +    _setup(cfg, max(versions))
+> +
+> +    run_test(cfg, "hw", protocol, test_name,
+> +             common_args=_psp_args(cfg, versions))
+> +
+> +
+> +@ksft_variants(_psp_variants())
+> +def test_psp_gro(cfg, version, protocol, test_name):
+> +    """Runs one gro conformance case with PSP encapsulation."""
+> +    _run(cfg, test_name, protocol, [version])
+> +
+> +
+> +# PSP-specific GRO tests
+> +
+> +@ksft_variants(_ip_variants())
+> +def test_psp_spi_diff(cfg, protocol):
+> +    """Frames from two different SPIs must not coalesce."""
+> +    _run(cfg, "psp_spi_diff", protocol, [0, 0])
+> +
+> +
+> +@ksft_variants(_ip_variants())
+> +def test_psp_ver_diff(cfg, protocol):
+> +    """Frames from two different PSP versions are decapped and not coalesced."""
+> +    _run(cfg, "psp_ver_diff", protocol, [0, 1])
+> +
+> +
+> +@ksft_variants(_ip_variants())
+> +def test_psp_mixed(cfg, protocol):
+> +    """A PSP frame must not coalesce with a clear text one."""
+> +    _run(cfg, "psp_mixed", protocol, [0])
+> +
+> +
+> +@ksft_variants(_ip_variants())
+> +def test_psp_after_reconfig(cfg, protocol):
+> +    """Verifies that decap still works after PSP off + on."""
+> +    _setup(cfg, 0)
+> +
+> +    cap = cfg.psp_info['psp-versions-cap']
+> +    defer(cfg.pspnl.dev_set, {'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
+> +    cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': []})
+> +    cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
+> +
+> +    run_test(cfg, "hw", protocol, "data_same",
+> +             common_args=_psp_args(cfg, [0]))
+> +
+> +
+> +def main() -> None:
+> +    """ Ksft boiler plate main """
+> +
+> +    with NetDrvEpEnv(__file__) as cfg:
+> +        cfg.pspnl = PSPFamily()
+> +
+> +        ksft_run(cases=[test_psp_gro, test_psp_spi_diff, test_psp_ver_diff,
+> +                        test_psp_mixed, test_psp_after_reconfig],
+> +                 args=(cfg, ))
+> +    ksft_exit()
+> +
+> +
+> +if __name__ == "__main__":
+> +    main()
+
+[Severity: Medium]
+Does this ordering work on a DUT that starts out with LRO enabled?
+
+_setup() calls init_psp_dev(). Unless PSP is already enabled with all
+supported versions, that calls dev_set() to enable PSP and defers the
+restore. LRO is only turned off later, when run_test(cfg, "hw", ...)
+reaches gro_lib's _setup() and calls set_ethtool_feat() with
+large-receive-offload set to False.
+
+The mlx5 PSP patch earlier in this series refuses to enable PSP in
+that state. In drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c:
+
+accel_psp_fs_create() {
+    ...
+    if (mlx5e_psp_rx_decap_supported(priv->mdev) &&
+        (priv->netdev->features & NETIF_F_LRO)) {
+        NL_SET_ERR_MSG(extack, "PSP is incompatible with LRO");
+        return -EBUSY;
+    }
+    ...
+}
+
+On mlx5 with LRO on, would every case fail with an NlError from
+dev_set() before any traffic is sent?
+
+The teardown order also looks inverted. ksft_flush_defer() runs
+deferred calls in LIFO order. The ethtool restore that re-enables LRO
+therefore runs while PSP RX decap is still active, and only then does
+the PSP restore from init_psp_dev() run. In that window
+mlx5e_fix_features() warns "LRO is incompatible with PSP" and clears
+NETIF_F_LRO, so the interface is not left in the state the test found
+it in.
+
+test_psp_after_reconfig() has the same problem. It calls _setup() and
+does the dev_set() off/on toggle before run_test(), so it hits the
+-EBUSY even when PSP was already enabled at the start.
+
+Could LRO be disabled, and its restore deferred, before
+init_psp_dev() runs? One option would be to let gro_lib's feature
+setup be called separately from run_test(). That should fix both the
+setup failure and the restore order at teardown.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207203614.1309090-1-tariqt%40nvidia.com
