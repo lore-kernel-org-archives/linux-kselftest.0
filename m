@@ -1,52 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922479;
-	b=ykEJQKYkyB2DlfmRz9TjrX0gDk9en7B8TdvRd+5OqX9sVPJR++Jf4MWXBrhqXpqj7iXr
-	 D4af9YON9r0jvp1dqxQVi0FBFRFc8qUeAKW/KDxx0w0oGC7pMcAB4Y0qWUoe/7qBJ3ZuY
-	 3ZMvKwZyeP8SICd6GcFk/YG8Eb8RvrknnhbcDcIcVGUOTpPHl5W1Tij/1cPtUHT3op4P7
-	 M/9g0hucl1ewudIYsR2CjMVQeQHVZwWnpItk3fRl6N1s9htPM6FoFl6vy6rudI9gnaz+R
-	 VaUxjm/aF/uRazWXjYNFRxSAKS7H+e7AlU7J9lSQSIW8XId7RCqWHab5w9hgfgoq0wg==
+	t=1796923099;
+	b=sg4qH64iZAzxb/4dY6ySfgXNKrOMXZdA7xkSpDELejPj4iDVV5Cisr5oGveoj+l0ZMdO
+	 PzvyW+tIXfPSHsAh0DrCJw24lSR7qx/juznPw400iXhmvGUMntEge6SAdzRPpbW1sBvoC
+	 zdtsWjoSAKWNGZJUnyp3emOT41vQfUwrtdsZTFbfp7o1GDNKSCPxIU62Cf5W32Dx85rc3
+	 rVkwDXPaZFnj2owLHuGtG+gZy8t4zW7/Po6Nrxc6eWJehTYQvGFcLbSGgVB55ZC8yiIXI
+	 LM2XP1sr1c0aygj2d8xwkLg2ymj+cgSyBgRD1xTq8cxtvLtPJM0qgTHeNmFs6G9Cb5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922479;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rRGsKlJvnoH4Zi7NlZ3uU8SVY7kUFXYtYzsQSMEhN/w=;
-	b=xsa9JXMbT7WwlX6vHnqIhTnxZ+zJowz+TXDhghwJ6MSsulyer+GdtnDRZ56Ws+Z2B5de
-	 N4L62FyVfsnPQUBHwglY49ELzwejise1eAgxw01QW7OVHO5D9XnDzBGkg+V3HtyAmYrIU
-	 dKPzSNM/tk4fachPBvLaJDhHjDEmlddwDh4Y3/s/NztjOJChbCs7SJsEY8MGY0Zx06KAP
-	 S1okh/50ykmGi1xt2bQV+HKD53cA3eethiAlnayAzweVuIwIz60VN3NCg9FaYUI587r48
-	 aJu0fbaMSeV4OzIgTZmZthVvt61NgVeINTYynHZGj33cm3ySRBUErf67ppKGlP/ZaKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923099;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=romdlR++4xonQIsvjASzGU0n9LDe5ksc7L8PLYv4hnQ=;
+	b=bsYYEpJHVfDCPNgrf9vy+ZmWiJap6QZD0oY7Qhp27zj5L4HRSgeY8gfCmsp3qUI1UQL5
+	 wIt/kCVHNRxSaq7c85gS3LCzkRX2ny2d49+r5Ys9KjvpUZCB+ygoiJ8lSDMGOtKr6cnHL
+	 2ZhZmEBKu/unOsenkMFFJDHmiosuNbQWe9vaXMSwvI5E+M1YexG91zEBJTdBPnJX4hrcS
+	 w7RxmbeZOAD8hbDOo/2kUCn0mPINy6rqpwZBTDck3yJaFRojCyNTNd5JzvYa7TBoUoppL
+	 lefGmVfjvWn7R92Fzz9WsfgkAshPVcB27zn4OzedgOkdK0o25EH4uhQ4fVHFMuEXS3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=jxhBKV2K;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZXbjWyY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 344D1606A31A;
-	Thu, 10 Dec 2026 17:07:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 344D1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6BB606A334;
+	Thu, 10 Dec 2026 17:18:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=jxhBKV2K
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796922475; bh=+Af80/AkjbQ7XexlE8cOEgYpFiDxkvQeUamOE+JyWSo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=jxhBKV2Kkx5mCdahNcP6uktXEDWG2ta9tGtoMcQQvEKZODWzgcPv9wcU1iVvSsHM5
-	 am3/hGeVPi0ZljxwY0TQ/ChGZ3Usr5i9FgEhCpQu7XHfdJyftwvp+wKa5OuCgTJq22
-	 8z362Ljk8UTqvoM1wjmucyjryH1hl+9hcqsdGoRfCU/mPsiW7E6cy9yu0A8enrZ6b/
-	 mwcSK8cfwfggP/rmrQ93tekWaLwFFKfZ2KUnNS0i4VY5baAMv0ftWArV0g6aE+dJaE
-	 A4VvuhmYIg2qoh34V1SRGKWDqx7Nz9+Em/hJjdVcn+1/b8GHpcPyqZ5duAH32q5RyW
-	 5/HHjJlCnpkzw==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id A9C8744C0E30;
-	Thu, 10 Dec 2026 18:07:53 +0100 (CET)
-Message-ID: <a7d503b6-4c54-48e2-b3f8-79da6341fa30@corp.free.fr>
-Date: Thu, 10 Dec 2026 18:07:53 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZXbjWyY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BD3B1F0092B;
+	Thu, 10 Dec 2026 17:18:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796923099;
+	bh=romdlR++4xonQIsvjASzGU0n9LDe5ksc7L8PLYv4hnQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=PZXbjWyYvcCrwCHxZorMrQdisBGrQ3l2QOlK95hVnRSKEJtPimsh/2BHTuHKXxbsP
+	 dILZWEhF3r7dlSupJuVQWU3Oklc+nvABcFduCAeRZAtz8W3c5e2DmzuuqwijWNSXpA
+	 UQrRlPV0zeeSw60lK3lovJ+SkfoJk6+OKTh/mrC+KwvibWZDtMD2Zh3fsYrtZtTa5g
+	 r8ZZoc5rd+2kbXqeyDqkcvvsiYd5BsW8rPC8qKJsZJYL+qcQKYjH+Ih09aRYUnWfI/
+	 Ez5SfYccJ0qOSKX3A/cuaaTloO6MLWjwTa7vr4yLNSP0YLiCrgm93Dp6+YNJXPWipM
+	 kOYkgzw9T4cgg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xbhmb-00000009kMf-0fCe;
+	Thu, 10 Dec 2026 17:18:17 +0000
+Date: Thu, 10 Dec 2026 17:18:16 +0000
+Message-ID: <86se05uk9z.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Jia He <justin.he@arm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	nd@arm.com,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Dan Carpenter <dan@pereq.eu>,
+	Yao Yuan <yaoyuan@linux.alibaba.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v4 2/3] KVM: arm64: Initialise vCPU state before KVM_PRE_FAULT_MEMORY
+In-Reply-To: <CA+EHjTwpve8Akoz_r-5w+pVxQaH4hd0x9HQMqT0eyHY_FT94VA@mail.gmail.com>
+References: <20261207142851.3709151-1-justin.he@arm.com>
+	<20261207142851.3709151-3-justin.he@arm.com>
+	<CA+EHjTwpve8Akoz_r-5w+pVxQaH4hd0x9HQMqT0eyHY_FT94VA@mail.gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -55,87 +90,55 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v4 0/6] tc flower: tunnel key partitioning for RX
- queue steering
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
- Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Jianbo Liu <jianbol@nvidia.com>, Donald Hunter <donald.hunter@gmail.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Todd Freed <toddfreed@meta.com>
-References: <20261209160921.274900-1-acassen@corp.free.fr>
- <615eb1aa-5ee9-4c80-b4d1-0ce5a2b1c856@kernel.org>
- <86427485-3b36-4a81-9e37-eac2253455e2@kernel.org>
- <58e2c6e0-570f-4e1e-97ce-0497f2c5c8a9@corp.free.fr>
- <d9e1bbaf-b6d3-4673-94b7-6069f72f1190@kernel.org>
-Content-Language: en-US
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <d9e1bbaf-b6d3-4673-94b7-6069f72f1190@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: fuad.tabba@linux.dev, justin.he@arm.com, oupton@kernel.org, nd@arm.com, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, Sascha.Bischoff@arm.com, ljs@kernel.org, dan@pereq.eu, yaoyuan@linux.alibaba.com, weilin.chang@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Matt,
+On Thu, 10 Dec 2026 12:54:43 +0000,
+Fuad Tabba <fuad.tabba@linux.dev> wrote:
+> 
+> Hi Jia,
+> 
+> On Mon, 07 Dec 2026 14:28:50 +0000, Jia He <justin.he@arm.com> wrote:
+> > KVM_PRE_FAULT_MEMORY calls vcpu_load() before the first KVM_RUN, while
+> > arm64 only initialises sysreg_masks, trap configuration, vncr_tlb,
+> > nested vGIC state, timers and PMU on the first KVM_RUN.
+> >
+> > Running vcpu_load() before then reads unsanitised guest sysregs and
+> > touches uninitialised nested state, allowing userspace with
+> > ID_AA64MMFR4_EL1.NV_frac=0 and HCR_EL2.NV=1 at EL1 to queue
+> > KVM_REQ_MAP_L1_VNCR_EL2 and trigger a NULL vncr_tlb dereference in
+> > kvm_map_l1_vncr() on the first KVM_RUN.
+> >
+> > Call kvm_vcpu_first_run_init() from kvm_arch_pre_fault_allowed() before
+> > vcpu_load(), matching KVM_RUN's init-before-load order. Keep the
+> > !kvm_vcpu_initialized() check ahead of an early signal_pending() check
+> > so that an immediate -EINTR does not finalise the VM, and document the
+> > behaviour in Documentation/virt/kvm/api.rst.
+> 
+> Could you reword the last sentence? What keeps an immediate -EINTR from
+> finalising the VM is the signal_pending() check being ahead of the init,
+> not the order of the two checks. IMO not worth a respin just for this,
+> but please fix if you do.
 
-FYI: I will submit a v5 on monday or tuesday since Sashiko is starting 
-hitting me...
+Most of that commit message is pointless (and probably AI generated).
+The enumeration of all the things that can go wrong means nothing to
+the reader, and it is enough to say that this ends up access state
+that is not yet initialised:
 
-+
-Alex
+    KVM_PRE_FAULT_MEMORY can call vcpu_load() before the first KVM_RUN, while
+    KVM only initialises most of the state on the first KVM_RUN.
+    
+    Call kvm_vcpu_first_run_init() from kvm_arch_pre_fault_allowed() before
+    vcpu_load(), matching KVM_RUN's init-before-load order, and check for
+    pending signals so that the init is not performed in that case.
 
+Thanks,
 
-On 12/10/26 17:58, Matthieu Baerts wrote:
-> Hi Alex,
-> 
-> +cc: Todd
-> 
-> On 10/12/2026 16:54, Alexandre Cassen wrote:
->> Hello Matt,
->>
->> On 12/10/26 10:03, Matthieu Baerts wrote:
->>> ============================== 8< ==============================
->>> + tc filter add dev veth1 ingress protocol ip pref 1 handle 101 flower
->>> skip_hw ip_proto udp dst_port 2152 gtpu_teid 256/0xf00 action drop
->>> + tc filter show dev veth1 ingress pref 1
->>> filter protocol ip flower chain 0
->>> filter protocol ip flower chain 0 handle 0x65
->>>     eth_type ipv4
->>>     ip_proto udp
->>>     dst_port 2152
->>>     skip_hw
->>>     not_in_hw
->>>           action order 1: gact action drop
->>>            random type none pass val 0
->>>            index 1 ref 1 bind 1
->>> ============================== 8< ==============================
->>>
->>> => So the "tc filter show dev $h2 ingress pref 1" doesn't show anything
->>> matching "gtpu_teid 256/0xf00"
->>
->> I think the test skips because the CI kernel does not have Todd's
->> patchset, while the CI tc has it. PSP v4 is in changes-requested, and
->> all the CI branches with my v4 were built without it, up to net-
->> next-2026-12-10--09-00.
-> 
-> Indeed, thank you for having checked! Probably best to have one
-> conflicting series at a time.
-> 
-> I just switched IPRoute2 to your version without Todd's one. Let's
-> re-add your patches to the test branches:
-> 
-> pw-bot: new
-> 
-> Cheers,
-> Matt
+	M.
 
+-- 
+Without deviation from the norm, progress is not possible.
