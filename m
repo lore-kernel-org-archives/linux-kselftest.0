@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861460;
-	b=S9irk3zrSRsBCpQDAWzqXBrxt9iGc/08H8ZzileqBI+txCerYdD51WwPWQN/G7OtcPnL
-	 qJ3zausxx7be5VjwKstMBXEF6jTS6LZdQecASXuYXDnLrdU8vCLRkRkYv8raPPxUZ9Ii/
-	 Si0XPP6/vCtUWOezYBCm5g07xPGH6Stl1t5lgnXtYYBe4Gc7JogNQFamBpenZ1TqQeiuW
-	 PAqfl4wK9dZs+RrIGDMX0+U1yu1QVKBeSqxxSkUYKnKXowQpK9NcOr6ZwxYCr+UFBwJxY
-	 qev7w0ipoZG+EzLVVNDgBiGqT/32jUeDtjCpocNBnuuM97VnZv0RzcIPCUKYp4ZM/xw==
+	t=1796861465;
+	b=UGgN17aJqgF7czs1971VNXAjy2sRHx4gvnKNVfqKF+bWkP5n2neKEuvPTyBcn+FSKE8s
+	 88wjvI4k8X/97sBGWzzZmDIPxK9II32aTzhH3JBODnU0uYnjTHLGjTMEKHFCb6KHbtQEe
+	 h9NgdvBhkBSd/pgOfI3ps2mU6QBICBsA9GfCLO2Ju0GWfFfxHZCaCckpESFlCAeS9tKTu
+	 V7K4O3dIHzBMq0S5q/REIr7bkGn6NdRufD+pPUzfapoLleuKtdKr6VmikGa+9nLA12Nlj
+	 Bb98QfTVKVuf6fHnvxgOrdsKBBI6nUDxThaAFuuND0RBRRwX45mggvqExBs5jNlTG0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861465;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=4dk4Atw6keA0yDBK+W3+pUljhlriegFJqAINST5cBVc=;
-	b=SGUSxBNS+N72Tjpo5aTQ8+HJxAOVZkQAGFwv7MuU+yedL6f7LOt/8a9zs7DMAMd2mEuE
-	 5SkYKgm468TcBMfqmndo6bSNvanUq5N+NZqOM+/U02V4ZDlO+p0q4Mo/RzEZcD5GYbtci
-	 HGaAHQVnxv5tujrIqRcUKO9rVpR63nq8wg74G1X4Sfl40oN+N5f0gC3WAmh2MByHW0fAZ
-	 3dgOiZvfgo2Qd7OzvIQiknrxbZj5PwCXUUVfKwYJT8jtZql/Q+aEaZqj91QNUU1tS00L7
-	 D7pRByY+2EgNXVK/HQf4QiwUGHcjkGhfBiViC6Mdh788C00tDObJlOgKYY9nII8SV/A==
+	bh=c+LmboYUqMlneIlp2wJTxY9vPEwldmSIfrpzt2Gxpdw=;
+	b=mzy1DsLmO4BC8V5OaasQYY/jVhPx9d1D9DZefB9YD5VTZh5pvSt90/EdvckReiWe4uXl
+	 GTPo+aY6QwkypNCJXK+A+dwPtBw/OPq43cXtmRY++exfYzq1Md3qJK0uxNcf/Vxe9iO10
+	 KAAV/ADTI2CZCN7x0m9iPTZpnm9uOw2n0ADl3h1DrdABqEWVYqAQY7MU3uyJeJFGPtfi5
+	 oF9Hxod7d5wOyHOQN1jAJCsRfJVTf8TpPJTrBUL3SZGbUt4x+FTg9I/xEiTF98QKreDTZ
+	 77dLgKmeovft55Mr73jp7TFQZellb+bwt8GoFKBjCxzUHaHSwdxXMRuGOKjA995Ir2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcSF+K1L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhmL2b+W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2AC606A323;
-	Thu, 10 Dec 2026 00:11:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 629FD606A33F;
+	Thu, 10 Dec 2026 00:11:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcSF+K1L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E1141F00936;
-	Thu, 10 Dec 2026 00:10:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhmL2b+W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43D6C1F00936;
+	Thu, 10 Dec 2026 00:11:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796861460;
-	bh=4dk4Atw6keA0yDBK+W3+pUljhlriegFJqAINST5cBVc=;
+	s=k20260515; t=1796861465;
+	bh=c+LmboYUqMlneIlp2wJTxY9vPEwldmSIfrpzt2Gxpdw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EcSF+K1LjN3/VvQ4zZCewoSWs/EU7yNOPHATKxDeUxoMKnQLmzSw7DdmKr5V3y1DN
-	 8WxdPB2q1ZxYJrZ1R0LWDR0+FspibQt7tRhJJDFOPljTKKZArJI9lPAaV0FM7aP+s+
-	 BeZoeYWTlXhBoCcII+GUE0hFTxSZ6ubuVBph/tznK68dBu/rIaSOl1QRZYT57oao1W
-	 oftxViijjdNMcBbuXm5ifeiBig00Yb16VjHGnsq5+ZwKEB5MyWpg0a36FpwNxG1erf
-	 ZBpZNN6N23bZWpCWUj5xNAelu4fa8ovtv9qgAgr1j3qEBq58Vch6Rz7tOlCG1TbK42
-	 21yOxVsDrqS8w==
-Subject: Re: [PATCH net-next v7 06/14] selftests: dpll: add pin state tests
+	b=NhmL2b+WqGy4BnNzUkUhNh0NRIMeTL0FlFj7HML1FGi/jYS6evZ8O64WoB2qJaet5
+	 PehbsEmmsDCwF59gIOBRI8LllDbB2U2DYSRQY9o1Varj/vKnou2Y5KR3aAX4VPBxe8
+	 RlCJf+rbnBnPZRutqGW+xC+Kcg8X6OKcpWERZ2STZnokS6iem7wJ3lTixv2H0C/dqh
+	 aMjiUW0tizZCjL0uDrfxm8Nb4CxbQLPa6Whnp4o4Kc/FEFUNr/n28n+2BEGbZIwLUA
+	 x5um7w91RDDYFtfMH9smzFZ5Tx23xQLnMY8V/kyIhxmILAar7b+r8dwSStiulmL+Q3
+	 eEBVybNsgTtgQ==
+Subject:
+ Re: [PATCH net-next v7 13/14] selftests: dpll: add concurrency stress tests
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
@@ -49,11 +50,11 @@ Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
  ivecera@redhat.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 10 Dec 2026 00:10:58 +0000
-Message-ID: <179686145873.3148.6023661554619537306@kernel.org>
-In-Reply-To: <20261207120849.1074905-7-poros@redhat.com>
-References: <20261207120849.1074905-7-poros@redhat.com>
-X-sashiko-severity: Low
+Date: Thu, 10 Dec 2026 00:11:03 +0000
+Message-ID: <179686146381.3148.4397975251465755465@kernel.org>
+In-Reply-To: <20261207120849.1074905-14-poros@redhat.com>
+References: <20261207120849.1074905-14-poros@redhat.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -66,154 +67,178 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] In tools/testing/selftests/drivers/dpll/dpll_lib.sh, the comment
-  above dpll_restore() says "The status of the setter is returned as…
-- [Low] pin_is_spare() and pin_ranks_below_refs() in dpll_features.sh end
-  their jq calls with `jq -e ... &> /dev/null || return 1`.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In tools/testing/selftests/drivers/dpll/dpll_stress.sh,
+  delete_worker_devices() removes every configfs directory named…
+- [Low] cleanup() in tools/testing/selftests/drivers/dpll/dpll_stress.sh
+  checks a pid with pid_running() and then signals it with a separate…
 
 --
 
-selftests: dpll: add pin state tests
+selftests: dpll: add concurrency stress tests
 
-This adds dpll_features.sh. It picks a spare input pin, moves it between
-disconnected and selectable over netlink, checks the readback and then
-restores the original state. The stress script gains a pin state flooding
-test, and dpll_lib.sh gains a state setter, mode and operstate getters, a
-capability check and a helper for deferred restores.
+This adds stress tests that create and delete dpllsim devices from several
+worker subshells at the same time. It also adds a test that keeps several
+devices with many pins live and checks that each one shows up on netlink
+with all its pins. The parent reserves a clock-id range for each worker and
+removes anything a worker left behind by name, both at the end of the test
+and from the cleanup handler.
 
-> diff --git a/tools/testing/selftests/drivers/dpll/dpll_features.sh b/tools/testing/selftests/drivers/dpll/dpll_features.sh
-> new file mode 100755
-> index 0000000000000..29d520ad41225
-> --- /dev/null
-> +++ b/tools/testing/selftests/drivers/dpll/dpll_features.sh
+> diff --git a/tools/testing/selftests/drivers/dpll/dpll_stress.sh b/tools/testing/selftests/drivers/dpll/dpll_stress.sh
+> index 46e6c3dc8f28b..cbbaf5dafea38 100755
+> --- a/tools/testing/selftests/drivers/dpll/dpll_stress.sh
+> +++ b/tools/testing/selftests/drivers/dpll/dpll_stress.sh
 
 [ ... ]
 
-> +# Return 0 when the pin ranks below the reference on every device it is
-> +# registered on, a lower value ranks higher, so that offering it to the
-> +# automatic selection cannot make any of them switch to it. A device
-> +# that shows no reference counts against the pin, an unlocked one would
-> +# lock to it. Return 1 otherwise and 2 when the pins could not be dumped.
-> +# $1: pin id
-> +pin_ranks_below_refs()
-> +{
-> +	local out
+> @@ -38,18 +51,130 @@ untrack_device()
+
+[ ... ]
+
+>  cleanup()
+>  {
+>  	# A second signal must not abort the teardown half way.
+>  	trap '' INT TERM
+>  
+> -	local dev
+> +	local pid dev base
+> +	local pids=() shell_jobs=()
 > +
-> +	out=$(dpll pin show -j 2>/dev/null) || return 2
-> +	jq -e --argjson id "$1" '
+> +	# A worker forked right before the signal arrived may not be
+> +	# recorded yet, so the jobs of the shell are taken as well.
+> +	mapfile -t shell_jobs < <(jobs -p)
+> +	mapfile -t pids < <(printf '%s\n' "${BACKGROUND_PIDS[@]}" \
+> +				   "${shell_jobs[@]}" | grep . | sort -u)
+> +	# Only a process that is still a running child of this shell is
+> +	# signalled, see pid_running, a recorded pid may have been reused
+> +	# since its worker finished.
+> +	for pid in "${pids[@]}"; do
+> +		pid_running "$pid" && kill "$pid" 2>/dev/null
+> +	done
 
 [ ... ]
 
-> +			all($refs[]; type == "number" and . < $mine.prio))' \
-> +		<<< "$out" &> /dev/null || return 1
-> +}
+> +	pids_gone "${pids[@]}"
+> +	for pid in "${pids[@]}"; do
+> +		pid_running "$pid" && kill -KILL "$pid" 2>/dev/null
+> +	done
 
 [Severity: Low]
-Should this tell a jq error apart from a false result?
+The comment above pid_running() says the check narrows the window but
+cannot close it. Can the check and the plain-pid kill still race here?
 
-With jq -e, status 1 means the expression evaluated to false or null. jq
-also exits 2 when it cannot parse its input and 5 on a runtime error. The
-"|| return 1" turns all of these into "does not rank below the
-reference". pin_is_spare() further down ends its jq call the same way.
+Suppose a worker finishes its exit trap after pid_running() has returned 0.
+bash then reaps it from its SIGCHLD handler. If the kernel hands the pid to
+a new process before kill runs, the SIGTERM or SIGKILL, sent as root, goes
+to an unrelated process.
 
-If the dpll tool exits 0 but prints output that jq rejects, the callers
-read the result as a property of the hardware, not as a failed query:
+The chance of this is very low, since reusing a pid that quickly requires
+the pid space to wrap.
 
-test_pin_state_transitions():
-		pin_ranks_below_refs "$PIN_TUNE_ID"
-		case $? in
-		...
-		1)
-			log_test_skip "DPLL pin state transitions" \
-			    "the spare input pin could be selected"
+The workers are jobs of this shell, and cleanup() already uses jobs -p.
+Would signalling them by jobspec (kill %N) close the window instead of
+narrowing it?
 
-pick_tune_pin():
-		pin_is_spare "$DPLL_DEV_ID" "$pin_id"
-		case $? in
-		...
-		1)
-			continue
-
-In that case pick_tune_pin() leaves PIN_TUNE_ID empty and the test logs
-"no spare input pin". pin_tune_spare() logs "the input pin is not spare
-any more". On a device given through DPLL_DEV_ID or DPLL_DRIVER, both of
-these are skips.
-
-The commit message says "A pin that cannot be queried is a failure, not a
-pin that is in use or lacks a capability". dpll_pin_has_capability() in
-this same patch already maps any jq status other than 0 or 1 to 2:
-
-	case $? in
-	0)
-		return 0
-		;;
-	1)
-		return 1
-		;;
-	*)
-		return 2
-		;;
-	esac
-
-Could pin_is_spare() and pin_ranks_below_refs() handle the jq status the
-same way?
+In that path, bash's kill_pid() blocks SIGCHLD around the job lookup and
+the kill. While it is blocked, a worker that has exited stays an unreaped
+zombie, so its pid cannot be reused. A job that is already gone fails with
+"no such job".
 
 [ ... ]
 
-> diff --git a/tools/testing/selftests/drivers/dpll/dpll_lib.sh b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-> index b6633e3a4af1c..8473499281baf 100644
-> --- a/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-> +++ b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-
-[ ... ]
-
-> +# Run a setter that puts a pin back and log when it fails. The scripts
-> +# defer their restores through this, defer reports nothing about what
-> +# it runs and a pin left changed would go unnoticed. A failed restore
-> +# fails the run, since the test that deferred it has logged its result
-> +# already and defer drops the status. The status of the setter is
-> +# returned as well, DEFER_PAUSE_ON_FAIL stops on a failed restore.
-> +# $1...: setter and its arguments
-> +dpll_restore()
+> +test_concurrent_workers()
 > +{
-> +	local reason
+
+[ ... ]
+
+> +	for _ in $(seq 1 "$STRESS_CONCURRENT_PROCS"); do
+> +		# Devices an earlier run left behind may hold clock-ids, the
+> +		# range moves past them as dpllsim_alloc_clock_id does for a
+> +		# single one. There are only so many, a free range comes.
+> +		while :; do
+> +			dpllsim_alloc_clock_id_range \
+> +				$((STRESS_WORKER_ITERATIONS + 1))
+> +			base=$DPLLSIM_CLOCK_ID
+> +			worker_names_free "$base" && break
+> +		done
+> +		WORKER_BASES+=("$base")
+> +		concurrent_worker "$base" &
+> +		BACKGROUND_PIDS+=($!)
+> +	done
 > +
-> +	"$@" && return 0
-> +	reason=${DPLL_LAST_ERR%%$'\n'*}
-> +	log_info "restore failed: $*${reason:+, $reason}"
-> +	EXIT_STATUS=$(ksft_exit_status_merge "$EXIT_STATUS" "$ksft_fail")
-> +	return 1
-> +}
+> +	for pid in "${BACKGROUND_PIDS[@]}"; do
+> +		wait "$pid" || failed=1
+> +	done
+> +	BACKGROUND_PIDS=()
+> +
+> +	check_err "$failed" "some concurrent workers failed"
+> +
+> +	# A worker whose devices could not all be removed stays recorded,
+> +	# so that the cleanup handler tries again.
+> +	for base in "${WORKER_BASES[@]}"; do
+> +		if ! delete_worker_devices "$base"; then
+> +			check_err 1 "cannot delete the devices of worker $base"
+> +			remaining+=("$base")
+> +		fi
+> +	done
+> +	WORKER_BASES=("${remaining[@]}")
 
-[Severity: Low]
-This isn't a bug, but the comment says "The status of the setter is
-returned as well", and the commit message says dpll_restore "returns its
-status". On failure the function returns a fixed 1 instead.
+[Severity: Medium]
+Could this sweep remove a dpllsim device that belongs to someone else?
 
-dpll_pin_set_state() returns the exit status of the dpll tool. If the
-tool exits with anything other than 1, __defer__run() in
-net/lib/sh/defer.sh prints the wrong value under DEFER_PAUSE_ON_FAIL=yes:
+delete_worker_devices() deletes every $STRESS_DEV_PREFIX<base + i>, for i
+in 1..STRESS_WORKER_ITERATIONS, by name alone. The only ownership check is
+worker_names_free(), and the parent runs it once, before the fork.
 
-	echo "... ended with an exit status of $ret"
+The sweep runs for every recorded base, even when all workers exited with
+status 0. In that case each worker has already created and removed every
+device in its range, so the sweep can only find a directory someone else
+created.
 
-The pause still happens, because __defer__run() only checks for a
-non-zero status.
+Suppose another root process creates st<base + i> after worker_names_free()
+has checked it. If the worker has not reached i yet, dpllsim_create_device()
+refuses the name:
 
-Would saving the status right after the setter fails match the comment?
-For example:
+tools/testing/selftests/drivers/dpll/dpll_lib.sh:dpllsim_create_device() {
+    ...
+	# A directory of that name was left behind by something else and
+	# must never be recorded as a device of this run.
+	[ -e "$dev_path" ] && return 1
+    ...
+}
 
-	"$@" && return 0
-	ret=$?
-	...
-	return $ret
+If the worker is already past i, nothing checks the name at all. In both
+cases delete_worker_devices() then calls dpllsim_delete_device() on that
+name. That undeploys the device, removes its pins and removes the
+directory.
 
-Or the comment could be changed to say the function returns 1.
+A base whose sweep fails stays in WORKER_BASES. cleanup() then sweeps it by
+name again at script exit, possibly much later.
+
+This seems to go against the ownership rule the library sets up in this
+series. dpllsim_create_device() records a name only after its own mkdir
+succeeds. dpllsim_delete_device() clears DPLLSIM_CREATED_NAME so that a
+later cleanup does not remove a directory someone else has since created
+under that name.
+
+The commit message also says such a device is not to be "removed with the
+devices of the worker".
+
+Would it work to sweep only the workers that failed or were killed? Another
+option is to have each worker report back the names it created and could
+not remove.
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207120849.1074905-1-poros%40redhat.com
