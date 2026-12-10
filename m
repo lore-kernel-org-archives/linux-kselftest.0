@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796913793;
-	b=zudwoMF9h0gGyrSakmmaN/wieNPa446T+HTip2u+d6HbzG6tch5VT3vUUWeKPz8GL2K3
-	 r9x/9izYbvoqahkE/TM+la1V0wYMqAIYNAcBRFsbI61jBrv0i7LdwaZOydK/W2RguE5Sd
-	 GQTH+UZehgXYECT8PwFZnCKG4e5q8xTu8CvyWbs3tWdP5cgKxTdN7YRofQWh/gpqSyZpJ
-	 idNwPkK1Bxb/c9yVzRNnwEpcEPU6oC8kjkdlLqR4JaeYdLBFECMzMkodqTwCTGhLOI2Q7
-	 C+vtbfGstP5yeJ4yl592mcraGoLVE7U2sTyYvx7cpaI6YbUa2CqynrYw4QOMkK+a66w==
+	b=g6Lld12yzZn2Dh5GsTeoRH9ddn+4Nlyn0fYRHN0y0XsNsTEQfHzukNMdMhQq76yySWRI
+	 XpVr33QilaVEaZY79j4SYfsG3vUPrxjvH33+Km+5PrSymOckpC5EffNnLeVoT5HZyotZ1
+	 TQMQErtUumu3YqrTABSKnWcspkGOB5nJBM3GbcJwDV6g3AZkjkzDCgBE1X1u7wfOPljAZ
+	 cEEPiDOht4D3rOLdYOdxY+YRObYhMm9661Ii3Ow6nxEhF3CTddT8LhI2zqoARIW281t0U
+	 FJmzBjxiDt9bZdP5nb6mQnafLgnyTe5yDwWL1NUNOdHiui7PUFnMygQmxLk5WyqBH5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796913793;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=0G8VRy7bw8fH8KnY2kimN1ljnzZF2Txymj59P1cweBA=;
-	b=LZIbSCpTR8ALiZ7op1anLUCJOQzqXwWne+WyfvkAZxZRYha1N1ajiqdqobrWw0hpgwP9
-	 b/4Od62lYLzTuHzWmebefrdJcu4oMLaphuElPzHgGN6GVK6s1cDOWFIy6Wv9plFGEi4zW
-	 dH3YNy2KXlt0CReiwt0T+FRJGXBjbKwn933fGmjKtJv650j9Gvw9Hf7gQbbMBFLfRp8jl
-	 KIj2Sh86iZLZpf95SIGDo7GkcQ4JfqOFe4+vQLr3KcbPw9NI06aO/5Rb/EoMYOodQ61sI
-	 4R0f0HunvaTKUldTVukIBDHTXnVRem56InLp4cmlth1sN8P5Rr9Bpt5ZQnw7uxvMlxQ==
+	bh=6UzFcHE+6rgPfxbwJUbDxxPvY5tLbk31VYcWQFK+6Ao=;
+	b=pngx0HhRbMfHVsWml+Zb1DSGrGeDB2AvlrF/aM0XldCyTdD25VF0r95YQdnzoWYGU2xW
+	 NIhz/D4h7ycBK1Z1C0KE03zidIrJxJ/i7fQ8zY9VpXZ/kLbJAMApHb3r6R1iU3J4ZkiAy
+	 SoMBsdMsVair7gsVki4JGabWLpFRpAWCqIAKJXRQ2OPHSrqKiYLtY9adpWVFn/puiM0UD
+	 w4E9/HKCipsF4ie35751Gc9GLKwyXDwUHJK6pR1Rx6I3ZSO2IND1WagL51PQ+o2uXKlJl
+	 xXwpAXtoAoZAVKexRcpLQ4fgT3EMes8NUM3vKWqgMWnYl68fp3aRkD1f4sP2bOjOgRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=cjzKUAAT;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=OoHtMcdI;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4FB606A686;
-	Thu, 10 Dec 2026 14:43:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD4FB606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34192606A68E;
+	Thu, 10 Dec 2026 14:43:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34192606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=cjzKUAAT
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=OoHtMcdI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1796913792;
-	bh=0G8VRy7bw8fH8KnY2kimN1ljnzZF2Txymj59P1cweBA=;
+	bh=6UzFcHE+6rgPfxbwJUbDxxPvY5tLbk31VYcWQFK+6Ao=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=cjzKUAATiJxXLmDNr5d8PBz1D+xy/b8LxS/3QFoI+sQIq5AoEZnwzLAltzrssYbgy
-	 g1CSLtXOHLvle82QvHgkwpvEeCD6ewq716zm/ARWbiKJigbBxRMh2XJIhZQj1TNU0Z
-	 0eMcqEj9rcTOGwWQFChr8vUCk+8MaERt5Sa1kVhImt3orNN/2XeG4bwlH0T+efOYY9
-	 YCCz3B4/Ndl4eQN/ZVREoq4wzmPs0VUgfsKCTYIO3RY4gATBXU8Ku6lSxkypIu8WW0
-	 cSeEd/iRSopPdvP4FeSJLVlQzKpuLxEzvQq5KCFthJcKE0UkzkhnjZdpc2KFu0GRr/
-	 vVps2uLL4DfQw==
+	b=OoHtMcdI38jG2cPw3oJ2GeRIX44DB3dx/2zEk/alJ65hXgzSe3q6FIS9s6qrnm5Dc
+	 xhu0iea4PA/T67/vjLdLAsxd3l3U+Jp5tB6X7yExcGijbjEynaDalsmR2BnbQWkd1v
+	 lfhq63yEPBhxPMO3xRxnsNn0iiHbx5R52NWL4qyy9ZwHyoToCjlnGyjTt7EHPsgSdI
+	 DmiwPTWnZIaL+M9vHOT+uz70pzereazgzGcBXxfU6OsX+1x9nJUcUtis2ZySIRkJ8i
+	 ekwr7qad5XFI5oy+O2B41jbL4ELdkVQMPzirtHYPS+vmEALzOLj5Li+d/86sZ8MbkZ
+	 hdbbLw4vvRAXw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jlb6R6rsyzdS0;
-	Thu, 10 Dec 2026 09:43:11 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jlb6S1vhPzdbJ;
+	Thu, 10 Dec 2026 09:43:12 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -63,9 +63,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/7] sched/rt,dl: Skip a wait with no start time in the schedstats
-Date: Thu, 10 Dec 2026 09:43:05 -0500
-Message-ID: <20261210144311.615876-3-mathieu.desnoyers@efficios.com>
+Subject: [PATCH 4/7] sched/deadline: Start a schedstats wait only for a waiting task
+Date: Thu, 10 Dec 2026 09:43:07 -0500
+Message-ID: <20261210144311.615876-5-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210144311.615876-1-mathieu.desnoyers@efficios.com>
 References: <20261210144311.615876-1-mathieu.desnoyers@efficios.com>
@@ -80,90 +80,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a wait ends, __update_stats_wait_end() adds rq_clock - wait_start
-to wait_sum, and raises wait_max to it. A wait_start of 0 marks a wait
-with no start time. The wait then counts the whole runqueue clock.
+With schedstats enabled, a task in the deadline class can get a
+wait_max close to the uptime in /proc/<pid>/sched.
 
-A wait has no start time when:
-- Schedstats was enabled after it began.
-- sysrq-n cleared it. normalize_rt_tasks() sets wait_start to 0.
-- A write to /proc/<pid>/sched cleared it.
-- The task was picked to run, but a mutex owner runs in its place
-  (proxy execution). Its wait ended at the pick. The task is not
-  rq->curr. sched_setattr() or a deadline throttle can then end it
-  again.
+Commit b5eb4a5f6521 ("sched/dl: Support schedstats for deadline sched
+class") modelled the deadline schedstats on the fair ones. The fair
+class starts a wait only for a task which is not running.
+enqueue_task_dl() starts one at every enqueue, even for a task which
+does not wait.
 
-The fair class skips such a wait since commit b9c88f752268 ("sched/fair:
-Improve the accuracy of sched_stat_wait statistics"). The real-time
-and deadline helpers were copied from it without this check.
+After a migration, wait_start holds the time already waited.
+__update_stats_wait_start() subtracts it from the clock. It cannot tell
+this value from the start time of a wait which never ended. So a second
+wait start stores the time since the first one. The wait end then
+counts almost the whole clock.
 
-Commit c0e1832ba6da ("sched: Fix incorrect schedstats for rt and dl
-thread") made the real-time and deadline dequeue helpers end the wait.
-sysrq-n dequeues a waiting real-time task, when it switches it to
-SCHED_NORMAL. This wait end finds a wait_start of 0. A deadline task is
-not hit this way, because dequeue_task_dl() does not update the
-schedstats. "sched/deadline: Update the schedstats when a deadline task
-is dequeued" changes that.
+Two cases hit this in testing:
+- update_curr_dl_se() enqueues a running task again when it uses up its
+  runtime while boosted. The task keeps running. A SCHED_OTHER task held
+  a PI mutex which a SCHED_DEADLINE task waited on. The boosted owner
+  got a wait_max close to the uptime.
+- A deadline task which wakes up throttled starts a wait, but stays off
+  the dl_rq. The replenishment timer enqueues it later. A constrained
+  task which woke between its deadline and its next period got a
+  wait_max close to the uptime.
 
-In testing, wait_max and wait_sum in /proc/<pid>/sched grew by about
-the uptime:
-- for a SCHED_FIFO or SCHED_DEADLINE task, when schedstats was enabled
-  while it waited;
-- for a SCHED_FIFO task, when sysrq-n came while it waited.
+Fix this by starting a wait only when the task is on the dl_rq and is
+not picked to run.
 
-Fix this by skipping such a wait in update_stats_wait_end_rt() and
-update_stats_wait_end_dl(). The part of a wait before sysrq-n is then
-lost.
+This relies on "sched/rt,dl: Skip a wait with no start time in the
+schedstats". After sched_setattr() on a running task, set_next_task_dl()
+now ends a wait which never started.
 
-Fixes: 57a5c2dafca8 ("sched/rt: Support schedstats for RT sched class")
 Fixes: b5eb4a5f6521 ("sched/dl: Support schedstats for deadline sched class")
-Fixes: c0e1832ba6da ("sched: Fix incorrect schedstats for rt and dl thread")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 9 ++++++++-
- kernel/sched/rt.c       | 9 +++++++++
- 2 files changed, 17 insertions(+), 1 deletion(-)
+ kernel/sched/deadline.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 33fea0ce25dc..909bfc1cfa05 100644
+index 26af3b4df8a9..04cc8b5fe812 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -2438,7 +2438,14 @@ static inline void
- update_stats_wait_end_dl(struct dl_rq *dl_rq, struct sched_dl_entity *dl_se)
- {
- 	struct sched_statistics *stats = __schedstats_from_dl_se(dl_se);
--	if (stats)
-+
-+	/*
-+	 * No start time: schedstats was disabled when the wait began, or a
-+	 * write to /proc/<pid>/sched cleared it. With proxy execution, the
-+	 * task picked to run has none either. Skip the wait, as
-+	 * update_stats_wait_end_fair() does.
-+	 */
-+	if (stats && likely(schedstat_val(stats->wait_start)))
+@@ -2441,10 +2441,9 @@ update_stats_wait_end_dl(struct dl_rq *dl_rq, struct sched_dl_entity *dl_se)
+ 
+ 	/*
+ 	 * No start time: sysrq-n or a write to /proc/<pid>/sched cleared it,
+-	 * or schedstats was disabled when the wait began. With proxy
+-	 * execution, the task picked to run has none either. A task throttled
+-	 * before put_prev_task_dl() starts no wait. Skip the wait, as
+-	 * update_stats_wait_end_fair() does.
++	 * or schedstats was disabled when the wait began. A task picked to
++	 * run, or throttled before put_prev_task_dl(), starts no wait either.
++	 * Skip the wait, as update_stats_wait_end_fair() does.
+ 	 */
+ 	if (stats && likely(schedstat_val(stats->wait_start)))
  		__update_stats_wait_end(rq_of_dl_rq(dl_rq), dl_task_of(dl_se), stats);
- }
+@@ -2671,13 +2670,19 @@ static void enqueue_task_dl(struct rq *rq, struct task_struct *p, int flags)
+ 	}
  
-diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
-index 81a71aa5f094..686b2bf74047 100644
---- a/kernel/sched/rt.c
-+++ b/kernel/sched/rt.c
-@@ -1301,6 +1301,15 @@ update_stats_wait_end_rt(struct rt_rq *rt_rq, struct sched_rt_entity *rt_se)
- 	if (!stats)
- 		return;
+ 	check_schedstat_required();
+-	update_stats_wait_start_dl(dl_rq, dl_se);
+ 
+ 	if (task_on_rq_migrating(p))
+ 		flags |= ENQUEUE_MIGRATING;
+ 
+ 	enqueue_dl_entity(dl_se, flags);
  
 +	/*
-+	 * No start time: the wait began while schedstats was disabled, or
-+	 * sysrq-n or a write to /proc/<pid>/sched cleared it. With proxy
-+	 * execution, the task picked to run has none either. Skip the wait,
-+	 * as update_stats_wait_end_fair() does.
++	 * The task picked to run (rq->donor) does not wait. A throttled task
++	 * does not wait either: enqueue_dl_entity() leaves it off the dl_rq.
 +	 */
-+	if (unlikely(!schedstat_val(stats->wait_start)))
-+		return;
++	if (on_dl_rq(dl_se) && !task_current_donor(rq, p))
++		update_stats_wait_start_dl(dl_rq, dl_se);
 +
- 	__update_stats_wait_end(rq_of_rt_rq(rt_rq), p, stats);
- }
+ 	if (dl_server(dl_se))
+ 		return;
  
 -- 
 2.47.3
