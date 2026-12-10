@@ -1,106 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796932920;
-	b=raWQRc8chnF8sb89pU8obKYC1I+6IFyb0vCOfQHuASNMKinDJBqzIHbu6KkPeT7mGh3g
-	 MEvSQUoT/rBecw4eTewZyO203X8m+DyMvCe/+5NkY6iubHX1tdD6YCk/r8/QEnDxtUiqL
-	 x3iInMR46W8bEjkOcl1k7n1pcksY+ULKs7rEiIGk7YFLHkJRfO59P9hmSxhoDEzu2qu3N
-	 nGgKpwDf4MPjEzWWiUwTRk/oOBJ4TM4bzEmi6AbBG39zUNI35vf0eFGtqVuWkk9Gfnk6S
-	 CGrvH/ADVd7HI1e/TQkFchDpgdA/c9eZQVsMvOAKvT+G8ukFgNM9VcgaeUoEwEIuBDQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932920;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796933454;
+	b=zxR/3vqLWO8Ki6H6f9UJiB8s0p76+OpIOlAm4QNcqkEyRb+BytajxVLogpr/2RFtUUN/
+	 Wzia+TDy/FmasBBj7GpgsuGM7R9/5XZMc6WjSeEWab9e6ym0T6ghtMP1L5V9DNUwcjs6Z
+	 UNgxIzo3LWbrEutZzrwbED9uqDIPXybElHkGep61CGSs40Qh2fUirw48PZulBxNUJ4J1Q
+	 topEjQk9euLC6760ZtIN+oxwRt0+/aNekAfIZKcmPwC0YE4EXLbqa+x0PeC8wTJnwDv1Z
+	 jH/I+hWbQtUONeySxsFebjMoUxA54Eef7L3whKliWCTh8T0MJ/+NnakemIyOADuz7MA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933454;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=hy2xXJPBcz8OK+OWlf7pkhuU0N2ppqi9PFiWIMFq3xA=;
-	b=QzbOk2mjWrRLeKdbH/dv2e75GJBqO5J+3PxtmRdXZOv8R6g0Jhs3HGqiSO9jQN8LkmRF
-	 PZkcyFlK3hg46n8Qs3q82LKFLtHAa5FcSwqe7gbQ7+8y+v4qpMQESfOxxyofT0+yJk69P
-	 OF3Gjw0qAAhemTTC7VojoIdKbfxwZNhfJrnPoai4VWJLFB3TBdzaV9n3EXZ6QIObdglzP
-	 3HjrI1OO3zVJLM0/6nTUilF6DHLNf1R6aweZh8J3h0zNrRTfo65WEGBlWc0tFavI5+X0w
-	 rfacUx8tiVJvcfgRS+C3/kv+oKH2NUIoswbTlydpiJqL1qMUB+XdwLW7J2WEbo9vw7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FZEBx6SI;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=F2ySw3Wl;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Gfcq/jDJhHo9aS7ujWQwfz83Abh/Of7JYnDfQGu5kMw=;
+	b=zWfTc5h1Pv8XfxjGhKhDB41dN7AYAyL9bqKvBv8+4ENpa5mvdkjKWiJhT178a3s2lk6Y
+	 JEOTx4u3hs5U87o5u7npTsTbHWTZYpo/Gnwl3nwwY/SIRWbW2d+I/sd5ps8WtvskNMjtM
+	 isLwwYt5AObqr+Tp4/PbfvyV2GyrWBLpZjdWlY2DLTawi7SfG43lEsiCju9eaG+eczMwt
+	 nQL4bqVYW2+n9bTM0YuXOZiSfl+4nBiVyjafrTP6uhvf0RlRr0EeXX9QrBuI1QfxRJGsD
+	 bU9KrzBQcbAqJ4RFOlTPgcUApBD/BXV7AqfRnDnM8U8I/f0fNvXUKo9g/lnACnCZO/A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z+dslCaR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C6A606A699
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 20:01:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78C6A606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C41D606A329
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 20:10:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C41D606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FZEBx6SI;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=F2ySw3Wl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796932918;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hy2xXJPBcz8OK+OWlf7pkhuU0N2ppqi9PFiWIMFq3xA=;
-	b=FZEBx6SILd+nkkGkeELikAoXEfXtWmK5UyJt4bYt3vG68ye4l4kkV0DioLMLzclFkr9S4e
-	HjDH1g4i4jaTqgtyPOXFs+XkzAhj9zouwqBnQ2NGyN0xzkiTiqqOgikJPHac/pbhLNtRbz
-	2xGQxTL91W4NVe6SVBfTw/oOqbAX9cg=
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
- [74.125.82.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-114-i000Q2GOMN2PDfQn0GfVew-1; Thu, 10 Dec 2026 20:01:56 +0000
-X-MC-Unique: i000Q2GOMN2PDfQn0GfVew-1
-X-Mimecast-MFC-AGG-ID: i000Q2GOMN2PDfQn0GfVew_1796932915
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-375bac6bd21so131668eec.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 12:01:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z+dslCaR
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so197a12.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 12:10:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796933453; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KOWwrfDvmT7m8NDHWAgLweSIjShGvqm1byjK0gwrsweXzPzOFRfnYzbXR6rzKxFM6V
+         ifseG3ncEdn2Je0s3Dy9QsWcF/qIhPZi3F8S5n15xcItuj06S/bBNBVE6uzR7JnL5URG
+         HhxKrJaSpPDFeXMrbYuBvPmmfQEIb/iHJ/PDeXgxmm+yfDmvxb2I+ufIzMijHLM7hRkb
+         qHVIu/1nMgwDgV756nCXGNM0yz3UT8piko+CAZrMrEEQp2sLZFF4qRf+Z9KgxeE2vKKQ
+         pczvTyZRIt4VVYltTwDACjNcMHsGIO0yCqngw5LcYSkvqd/V7XqksaceggZ4rd61aEpt
+         XJpQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Gfcq/jDJhHo9aS7ujWQwfz83Abh/Of7JYnDfQGu5kMw=;
+        fh=azGwy446KSAv6ixb6BsGQCNY1pcKITQmC0RuYZKRpHw=;
+        b=qB9/i/GmlJ9cbhc7pbia1M9KCXuGNoluWaG8f5Ze6mVo9UKhUhr1smZ7656wo1sOvJ
+         ktVQIvgBD2UkE9MuRoLioYKqEYJAfE5oCkkIvD1yehllI9cKuSM6ii3nBsWJU03diE9v
+         VyqarQV8sh90Ve7bEvJ8y9XUcLhNqTqUlDK6ah7zp0YIWBd3/h67SBebfvlKZ7cBBY+u
+         8giAv6aagIYPDkbepL1AUA7YP6udhcrE5jbPPzgiR2H5XSxd4tOYVwXbGenCoN0KjSuo
+         83BjEmN14HamppEr9BvYHWp6gQAXE2oT2YaDSCD4325+15hrchBLRxqwPMYQwTzHqh1B
+         obcQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796932915; x=1797537715; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=hy2xXJPBcz8OK+OWlf7pkhuU0N2ppqi9PFiWIMFq3xA=;
-        b=F2ySw3Wlzpb485n9kJE2rdCHi6ZtJC6WFG52XRFACxK/mMgbFNfO53MuMTxwIFga4V
-         GKGQFP2eiMqkEFQN93QNf2IcExi1Bn55WW9Y2ng+quwopVdI4VGcWOk/QboebCRXx4MP
-         1kYnt45aAoiW16ACkhyZ3lFUwiclupbkBQKDGJK46CefSR0z0Rk/i9/FFm4uTrFG/ht4
-         ejS0f1HnzE/mwK0X8i7PTcqtc2UjCuiD84228mdQwtKJXo7ZqU5aYFOnaB14RpWaAJR5
-         EvjCFXbYdai8tn6PWA1Loswx+mOfhrKpQ/UD8qvLMIF1nntxX5YnI/7FycMotX8/+zxq
-         yzpg==
+        d=google.com; s=20260707; t=1796933453; x=1797538253; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Gfcq/jDJhHo9aS7ujWQwfz83Abh/Of7JYnDfQGu5kMw=;
+        b=Z+dslCaRO+SnC4hBJPnWio8otwv5kdlHGyZ/PkIzKqBncGZIYHEM2obJqYMrMvzsz9
+         qsEh2ZqI/9kmd6juwcWD3JsCtb1DbcTjYlCrchJtUM94afd3/CHTPabhIU3jc/Bvb3uy
+         XMQbjdvDLdvM9TyM/3ih+FWQ0QHGOVIOADpB2Pw8E+e84vBvfEzheHjAKRWJh8vrt0yG
+         RWNv5VrNPjHPV4UTzFqq4eJWsdi+IOwaKbd28BhJYvGqe+Dtzy2bBrkmqDpz+x8ABhHv
+         hyS4LswH1eHYqYMHIyZc5HNbgSa+3GMPTPy6ACzZf74XtdjAvkfYcelp+twBjx4UP8b8
+         CRIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796932915; x=1797537715;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+        d=1e100.net; s=20260707; t=1796933453; x=1797538253;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hy2xXJPBcz8OK+OWlf7pkhuU0N2ppqi9PFiWIMFq3xA=;
-        b=XS3aANEw5MonTGxQYk7UeqE5SzHnEQuMpg7lzq0qLKjtyWwnaOUhtbkiCO48grhIpu
-         Zttf5NIcukuuknyreUFWpTeH8ff2kOqy9dM7yYqflVWYfY4AQWyQOr6tOpNvz+5aLrNG
-         m6EVJNSscZCt0REhFRb17etIu8NuDpgSpMblRGWewVzp3HqEzLRmRUEpva5rP5fSGQGO
-         aPRxI2zu3K/dbgzME/6bW3+Z+F6hdV316deZW4vEAl6vOyNMkne99vt8ehr+duRiYD52
-         CGCeBz8V4kED2TbXcV32FPpIGiNji6weyL91PMLhFNMhzn2wJJ6V9dU25jim4BPghQpz
-         4vhQ==
-X-Forwarded-Encrypted: i=1; AL+hErGelF7ms02eNhm3nhbZeSeLI8+/XNe7degGKi2BMUoG+0tuVpNJhU8wmgY405e0bnzmopxKRnWgg/gatJSWBU8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4GdQdLuCS8M1P2It0rGiUoaK+tbZpbj/IN3yoMulVR3k6ULVf
-	CKemPHuAVixMBi9S2gs9aVeQsCxP/du38+e3/HBIQiBGKcnQEd7x7BcNhZriahHJtn6E6ojjP4U
-	gEnS/1yUbtluSKZNdv4LkqJ5FDYrV3A+6RieFW1E2JVBrJI4lsVLjm02Tjdx7UTV59T4wcw==
-X-Gm-Gg: AZFdTZe7ItV/+EFGC68qI4l6zAS7DMivGvW7exriU0TPl00v6JuoXx1jlvH7UaGsjQI
-	Cno5gToxshlx1xOfzWTuBy6b1+8CMiuyGSd8F7EQT9CA8eQpp1lUSAvbsDYfr6WqP858lez2Ujv
-	gtAXMTbv1TmImYseCI3xHXbeBwMGJEPWZoMDKuClxo8+BB8jI+LsSslSGSW410P+D1d3lwxXSdl
-	+vQNHv1loA9m1LRct3f3UleW4t9/iX4lZVfnB/Y1kA97GDaiwok8xf07ksJ2imL6dD/xUrpJixn
-	VPp6/zlUtTmjYCgVxAu3mVg+AvfaF2fxGQ5addQaZ8wRV1/luvB4jh2ZZV7SamSZAHDiXr8abdx
-	wo0hT4zXiV2ny1w7d99KwS/mQWZ0mVbVi36uG2VY+jZz5+AzNhZne9t3gfb66kugSndxY
-X-Received: by 2002:a05:693c:880f:10b0:386:d466:51f1 with SMTP id 5a478bee46e88-389e39d633emr93344eec.4.1796932915078;
-        Thu, 10 Dec 2026 12:01:55 -0800 (PST)
-X-Received: by 2002:a05:693c:880f:10b0:386:d466:51f1 with SMTP id 5a478bee46e88-389e39d633emr93322eec.4.1796932914402;
-        Thu, 10 Dec 2026 12:01:54 -0800 (PST)
-Received: from smtpclient.apple ([24.5.221.194])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e3558c7dsm444075eec.11.2026.12.10.12.01.52
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 10 Dec 2026 12:01:53 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+        bh=Gfcq/jDJhHo9aS7ujWQwfz83Abh/Of7JYnDfQGu5kMw=;
+        b=VUixcfmtVhXHwNMDDacNMkcOTGjvhwqqLnONfGvKTsE/K3I1ctWYQnNdRtCQcS/bE6
+         Le7cqbXo+/CTkHKK38uZm7tQNL51DTrD2IvuZUb22iCSM1FPmwmCo0vhMkeLUiK2STPD
+         uaEbwu4bp4lm0kmRXQnwAL5o6rU1lX64yuojXwYcGlx/u+1rKxNkIU1awOWEbJ8YovgY
+         dUVKss3+ZjjF90+/VJe7OC++CtIoDc3JFp/AlEH04cF5WclffBqb05OHlEUkhVthAYS5
+         84/cegefbLl6NDta63AAMXqv9JhuZ1p4xmEMUKEnQFTDNEPXYQJEn5M2b6B4BhrY4cyL
+         53sQ==
+X-Forwarded-Encrypted: i=1; AL+hErFHPn4zOXhx4R2M8NxNE56GdPc5KpqVw9zp5Lyqn3uO+3xy3/jwQy4vNlLPoWWDHbCbjNSUNcfk/nFtCJEw4xs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0BeXfsxML3a/NTqj+oZlmK/wyP4fP7A4nL0wbvnvfGonF8TUK
+	rVxwozJVS4dGilrFyQKnBeFO+h2RT7ADsze9CCKPF/7THAdHhzZfd5dEE6tJs6YOyKp3rU9rGBs
+	X9AR36BAlqwMMa3RUh+3Iw3RnWKbJQvsNct2MEfeF
+X-Gm-Gg: AZFdTZcF4lPWu6eNrNzTeYocOE28e6XUfvALqBmC1rPDNocZk6TN9n9yV158tAMVB9b
+	guIn76arnYkn0b+eXQJ1bQLOAmJuddQ1OX6rdUrIXZslEmuy5t1+BrvBVipBs84J5+mfe4VnO0h
+	DRTe/bKKizB/fXwlP8gfP1rJSqOlGBCVm7/C8i6mfpwqbTAw/MkY/V5RjauX0XTAxcz1YZHYxE4
+	OZfLFCiRo6BvsJJ/YapHeNpKaJLYwP48FXB7o85yS8RsEK2g3OjpHkQSRnXHMM67m7LMmjs1/CQ
+	1PR48a5+WcftUPZq3m4aecKKsIcGpxxxOyjLg735N0KjgFUputzBFDmhY6jNH/6a2J/m352GNpH
+	W9MTx7vWIVD3Fh8TojxPDQRbLaFSoQDWvyZfLElkbaiO+o0zUXXL1xQeFuwb8yZDOxLtN/I2nzZ
+	tWvK1fVNh0nd9JqZv08by23y3WxF33Lrli50ZNkv0wSYtZPKMoyFabO9NuKNaezmcFghv6N9ZVH
+	5F0LaEByfOhNTJr2OI=
+X-Received: by 2002:a05:6402:2387:b0:6a6:7385:3eac with SMTP id
+ 4fb4d7f45d1cf-6c17baaf704mr6691a12.11.1796933452366; Thu, 10 Dec 2026
+ 12:10:52 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -109,95 +105,200 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.100.1.1.12\))
-Subject: Re: [RFC PATCH bpf-next 2/5] x86/fpu: Implement user SIMD register
- access
-From: Derek Parker <deparker@redhat.com>
-In-Reply-To: <3fd65f55-2656-4c9e-83bd-d0036ab57e13@intel.com>
-Date: Thu, 10 Dec 2026 12:01:42 -0800
-Cc: bpf@vger.kernel.org,
- ast@kernel.org,
- daniel@iogearbox.net,
- andrii@kernel.org,
- eddyz87@gmail.com,
- memxor@gmail.com,
- tglx@kernel.org,
- mingo@redhat.com,
- bp@alien8.de,
- dave.hansen@linux.intel.com,
- x86@kernel.org,
- mhiramat@kernel.org,
- oleg@redhat.com,
- peterz@infradead.org,
- rostedt@goodmis.org,
- linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org
+MIME-Version: 1.0
+References: <20261204162723.755897-1-bjorn@kernel.org> <20261204162723.755897-3-bjorn@kernel.org>
+In-Reply-To: <20261204162723.755897-3-bjorn@kernel.org>
+From: Mina Almasry <almasrymina@google.com>
+Date: Thu, 10 Dec 2026 12:10:40 -0800
+X-Gm-Features: Aa3M54qGn2FioqVew3S8HiwIFg6P946DxYptaOZDKeRwEBPwsmXih3j2Qd1KvYw
+Message-ID: <CAHS8izPM+tEHrky642cavk6bFVfTks65-rES=1+SBcBjoERZcA@mail.gmail.com>
+Subject: Re: [PATCH net-next v2 02/15] net: Add memory providers that only
+ feed XDP
+To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Magnus Karlsson <magnus.karlsson@intel.com>, 
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>, 
+	Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed <saeedm@nvidia.com>, 
+	Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, 
+	Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org, 
+	bpf@vger.kernel.org, Simon Horman <horms@kernel.org>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	David Wei <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, 
+	kernel-team@meta.com, "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>, 
+	linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <D84DC964-B60D-451F-B9B0-F60D2441632B@redhat.com>
-References: <20261208213000.2441599-1-deparker@redhat.com>
- <20261208213000.2441599-3-deparker@redhat.com>
- <976d3d02-f650-48e3-ac15-79f15cb8bb8c@intel.com>
- <0C0F079D-5C75-4817-930C-FFB061A35426@redhat.com>
- <3fd65f55-2656-4c9e-83bd-d0036ab57e13@intel.com>
-To: Dave Hansen <dave.hansen@intel.com>
-X-Mailer: Apple Mail (2.3901.100.1.1.12)
+
+On Fri, Dec 4, 2026 at 8:28=E2=80=AFAM Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.=
+org> wrote:
+>
+> So far, the core requires header split for memory providers and
+> refuses native XDP next to them, as they serve payload to the stack.
+> The AF_XDP provider later in this series feeds only XDP.
+>
+> Let a provider declare itself XDP-only with MP_XDP_ONLY, which lifts
+> both rules. Drivers opt in with PP_FLAG_ALLOW_XDP_ONLY_NETMEM, and the
+> install fails on others.
+>
+> The provider takes no lock. With the flag, the driver lets one context
+> at a time use the queue's buffers, its NAPI or an operation that runs
+> only while that NAPI cannot use the rings. It runs that NAPI once
+> after the queue starts, so that a queue that starts with FILL empty
+> asks for a wakeup, and passes the buffers only to the queue's AF_XDP
+> socket.
+>
+> Add netif_rxq_has_xdp_only_mp() for drivers that size a queue before
+> its page pools exist.
+>
+> Until now, classic zero copy could not bind next to any provider of
+> the device. Refuse it only next to providers that block native XDP.
+>
+> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+> ---
+>
+> Notes (v2changes):
+>     Changes in v2:
+>     - Fold in v1 patch 11, netif_rxq_has_xdp_only_mp(), which drivers
+>       call before the page pools of a queue exist.
+>     - Refuse classic zero copy, also through netkit, only next to
+>       providers that block native XDP, so that it binds next to an
+>       XDP-only provider on another queue of the device, in either order
+>       (Sashiko).
+>     - Say that the private data of such a provider starts with its
+>       net_iov area, and that a driver that sets the flag lets one context
+>       at a time use the buffers of the queue and runs its NAPI once after
+>       a start, as the provider takes no lock.
+>     - Say in a comment that the core counts an XDP-only provider as
+>       unreadable.
+>
+>  drivers/net/netkit.c                    |  2 +-
+>  include/linux/netdevice.h               |  1 +
+>  include/net/netdev_queues.h             |  1 +
+>  include/net/page_pool/helpers.h         |  4 +-
+>  include/net/page_pool/memory_provider.h | 19 +++++++++
+>  include/net/page_pool/types.h           | 23 ++++++++++-
+>  net/core/dev.c                          | 21 +++++++++-
+>  net/core/netdev_rx_queue.c              | 51 +++++++++++++++++++++----
+>  net/core/page_pool.c                    | 16 ++++++--
+>  net/ethtool/rings.c                     |  5 ++-
+>  net/xdp/xsk_buff_pool.c                 |  2 +-
+>  11 files changed, 126 insertions(+), 19 deletions(-)
+>
+> diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
+> index 82e608e733d9..b1f8e3b9292a 100644
+> --- a/drivers/net/netkit.c
+> +++ b/drivers/net/netkit.c
+> @@ -289,7 +289,7 @@ static int netkit_xsk(struct net_device *dev, struct =
+netdev_bpf *xdp)
+>                 ret =3D -EOPNOTSUPP;
+>                 goto out;
+>         }
+> -       if (!create || !dev_get_min_mp_channel_count(phys))
+> +       if (!create || !dev_mp_blocks_xdp(phys))
+>                 ret =3D phys->netdev_ops->ndo_bpf(phys, &xdp_lower);
+>  out:
+>         netdev_unlock(phys);
+> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+> index 694b6d29f680..9e542d793df7 100644
+> --- a/include/linux/netdevice.h
+> +++ b/include/linux/netdevice.h
+> @@ -4459,6 +4459,7 @@ u8 dev_xdp_sb_prog_count(struct net_device *dev);
+>  u32 dev_xdp_prog_id(struct net_device *dev, enum bpf_xdp_mode mode);
+>
+>  u32 dev_get_min_mp_channel_count(const struct net_device *dev);
+> +bool dev_mp_blocks_xdp(const struct net_device *dev);
+>
+>  int __dev_forward_skb(struct net_device *dev, struct sk_buff *skb);
+>  int dev_forward_skb(struct net_device *dev, struct sk_buff *skb);
+> diff --git a/include/net/netdev_queues.h b/include/net/netdev_queues.h
+> index c5335e935b7d..813388778797 100644
+> --- a/include/net/netdev_queues.h
+> +++ b/include/net/netdev_queues.h
+> @@ -235,6 +235,7 @@ void netdev_queue_config(struct net_device *dev, int =
+rxq,
+>                          struct netdev_queue_config *qcfg);
+>
+>  bool netif_rxq_has_unreadable_mp(struct net_device *dev, unsigned int rx=
+q_idx);
+> +bool netif_rxq_has_xdp_only_mp(struct net_device *dev, unsigned int rxq_=
+idx);
+>
+>  /**
+>   * DOC: Lockless queue stopping / waking helpers.
+> diff --git a/include/net/page_pool/helpers.h b/include/net/page_pool/help=
+ers.h
+> index 28635ce9454e..e3cca0a8efa1 100644
+> --- a/include/net/page_pool/helpers.h
+> +++ b/include/net/page_pool/helpers.h
+> @@ -513,7 +513,9 @@ static inline void page_pool_nid_changed(struct page_=
+pool *pool, int new_nid)
+>   * kernel. This will only be the case if user space bound a memory provi=
+der (mp)
+>   * which returns unreadable memory to the queue served by the page pool.
+>   * If %PP_FLAG_ALLOW_UNREADABLE_NETMEM was set but there is no mp bound
+> - * this helper will return false. See also netif_rxq_has_unreadable_mp()=
+.
+> + * this helper will return false. An XDP-only mp is unreadable here too,
+> + * though netif_rxq_has_unreadable_mp() leaves it out, as its queue need=
+s
+> + * no header split.
+>   *
+>   * Return: true if memory allocated by the page pool may be unreadable
+>   */
+> diff --git a/include/net/page_pool/memory_provider.h b/include/net/page_p=
+ool/memory_provider.h
+> index bceb5f7740e2..ae300f9504d0 100644
+> --- a/include/net/page_pool/memory_provider.h
+> +++ b/include/net/page_pool/memory_provider.h
+> @@ -19,6 +19,24 @@ struct sk_buff;
+>   * Per-provider custom logic must be delegated to memory_provider_ops ra=
+ther
+>   * than handled directly in page_pool core code.
+>   */
+> +
+> +/**
+> + * enum mp_flags - how a memory provider differs from the default
+> + * @MP_XDP_ONLY: Only XDP consumes the buffers: they never reach the sta=
+ck.
+> + *     They back the RX page pools of the queue that set
+> + *     %PP_FLAG_ALLOW_XDP_ONLY_NETMEM, so header split is not needed, an=
+d
+> + *     native XDP may run next to them.
+> + *     XDP may read them, but userspace may write them at any time,
+> + *     so the kernel must keep its own data out of them.
+> + *     The core finds the &net_iov_area of such a provider at the start
+> + *     of &page_pool.mp_priv, which must point to a struct that begins
+> + *     with one. The driver uses the buffers of the queue from one
+> + *     context at a time, see %PP_FLAG_ALLOW_XDP_ONLY_NETMEM.
+> + */
+> +enum mp_flags {
+> +       MP_XDP_ONLY             =3D BIT(0),
+> +};
+> +
+
+My gut feeling is that this is a bad violation of layering and
+separation of concerns. mp's are meant to be (and should be) dumb
+memory providers. Even the pp - a higher level allocator - never puts
+restrictions on where the mem allocated from it goes :(
+
+And what does 'they never reach the stack' concretely mean? Will these
+net-iovs never be part of an sk_buff? How are we going to make sure
+that never happens in posterity? Add checks to every callsite that
+adds a frag to an skb that it's one that can be added? Or is there an
+easily-maintainable way to do this I'm not aware of?
 
 
->=20
-> On Dec 10, 2026, at 10:04=E2=80=AFAM, Dave Hansen =
-<dave.hansen@intel.com> wrote:
->=20
-> On 12/8/26 17:59, Derek Parker wrote:
->> Sorry for the mistake, and huge thanks for the quick review, which =
-let
->> me catch and correct this.
->=20
-> I'm curious, though. How did this mistake happen?
->=20
-> For you, this might have been a one-off. But maintainers right now are
-> seeing a collectively large number of these kinds of "mistakes".
->=20
-> I'm wondering how we might help contributors so fewer of these occur
-> since each of them takes valuable maintainer and reviewer time.
->=20
 
-I had this original patch series around from utilizing an agent to
-quickly develop a proof of concept on the idea of reading floating
-point registers from an eBPF probe for tracing. At that point, I had
-a script which would send the series for a quick internal review and
-sanity check of the eBPF side direction. Once I eventually continued
-to develop past original POC, removing the obviously wrong FPU /
-other low-level code in favor of simply using existing higher level
-functionality already utilized by PTRACE_GETREGSET, for example,
-doing more refactoring and cleanup, I intended to send the newer
-series out for a more formal yet still internal review.
-
-I am a new kernel contributor so I was wary of formatting things
-correctly, signing off correctly, and essentially trying not to make
-any faux pas which I clearly ended up doing anyways. Due to an error
-running my script to send a newer patch series for private review,
-the wrong series was sent out for real. This is my first contribution,
-and as such I am building the muscle memory of sending out patches for
-review correctly, whereas typically any repo I am working in would
-have the flow of pushing to my own fork, deliberately opening a PR,
-etc... Not making any excuses, but I will be sure not to make such
-a mistake in the future.
-
-I appreciate that it takes time to review patches, and with more than
-ever coming in lately, there is more noise, and I'm sorry to have
-contributed to that. I should have caught this earlier and sent a
-reply to disregard as to try and prevent the wasted time in reviewing,
-as I would similarly have closed out an erroneously created PR/MR/CL
-to indicate it was abandoned.
-
-I have sent in the correct patch to the correct set of maintainers:
-
-=
-https://lore.kernel.org/bpf/20261209182601.2492487-1-deparker@redhat.com/
-
-I'm wary of filling people's inboxes with even more noise and replies to
-this thread, so I will end again with yet another apology for the noise.
-
-Derek
-
+--=20
+Thanks,
+Mina
