@@ -1,87 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923099;
-	b=sg4qH64iZAzxb/4dY6ySfgXNKrOMXZdA7xkSpDELejPj4iDVV5Cisr5oGveoj+l0ZMdO
-	 PzvyW+tIXfPSHsAh0DrCJw24lSR7qx/juznPw400iXhmvGUMntEge6SAdzRPpbW1sBvoC
-	 zdtsWjoSAKWNGZJUnyp3emOT41vQfUwrtdsZTFbfp7o1GDNKSCPxIU62Cf5W32Dx85rc3
-	 rVkwDXPaZFnj2owLHuGtG+gZy8t4zW7/Po6Nrxc6eWJehTYQvGFcLbSGgVB55ZC8yiIXI
-	 LM2XP1sr1c0aygj2d8xwkLg2ymj+cgSyBgRD1xTq8cxtvLtPJM0qgTHeNmFs6G9Cb5w==
+	t=1796924165;
+	b=Hwe9v3BUMPTQKv1+a8FAm7wjsb/i49zB5fh2Zp+rojbhNcerCDCF1zjrbmfGzKxCCqK1
+	 uryHk4p91nxzIR6Fp7cHmOitL7tMmAfKsQXrG1KRLSBSpjlgpdNuEKR+urlSSbANJvu1c
+	 DwZZOJvwYp9CKDN9Yoz6SowCwtKhJ8p47HSKjIVOojMTlZuOEVmRlzTGm3GIVFJs1emTQ
+	 ihp4XVpXVMFluYx/y6XOQpvUnLAKLjoIQAbiad8it+jRxX5Cgxo+6Qwbqs36lfYqQ2vz/
+	 PEet0dppxN2XpVys41fcvni4LmaIcxVoJP9UCf2X3qGyf+DySp7ZLBqGl01oRqiMymw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923099;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=romdlR++4xonQIsvjASzGU0n9LDe5ksc7L8PLYv4hnQ=;
-	b=bsYYEpJHVfDCPNgrf9vy+ZmWiJap6QZD0oY7Qhp27zj5L4HRSgeY8gfCmsp3qUI1UQL5
-	 wIt/kCVHNRxSaq7c85gS3LCzkRX2ny2d49+r5Ys9KjvpUZCB+ygoiJ8lSDMGOtKr6cnHL
-	 2ZhZmEBKu/unOsenkMFFJDHmiosuNbQWe9vaXMSwvI5E+M1YexG91zEBJTdBPnJX4hrcS
-	 w7RxmbeZOAD8hbDOo/2kUCn0mPINy6rqpwZBTDck3yJaFRojCyNTNd5JzvYa7TBoUoppL
-	 lefGmVfjvWn7R92Fzz9WsfgkAshPVcB27zn4OzedgOkdK0o25EH4uhQ4fVHFMuEXS3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924165;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=t+u2KE3AEnKcLCszGMFnXKhcaZdzcWZU8S/DT+uKd0A=;
+	b=m5wNNz96ev++JWp+8ClCRsMZJkmYhvSbFYGNwO+ZkMya3NRUH+Ur5lp+0qY8S/IoAc4f
+	 GrxjbkkjC7NcxkA6tV0YgSUbQyIj6TaT5gxne6JO+nHIk0N9hzbTlipp4iU95neqxAQO6
+	 4t1CzpC6O/V4r1kh8ofN44yu9A7D24WqbHg6xrStAlTDix+GpJr9/x1UERw1zy3BxYk4l
+	 ePDZOOoCg360crticqqEtaFnqDqLqVnlnwhpHzSXp4ga3RDt8J1Ez8HLkne1gQXtrA2h+
+	 1tQsxvZWU85p5R6LPb8v9BKOWWWbeDoX5KtzZHPJ1JLj2DfPfP+4FHLcQWLxcdUFKWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZXbjWyY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e96mk1pj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6BB606A334;
-	Thu, 10 Dec 2026 17:18:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A73606A31A;
+	Thu, 10 Dec 2026 17:36:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZXbjWyY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BD3B1F0092B;
-	Thu, 10 Dec 2026 17:18:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e96mk1pj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14A141F0092B;
+	Thu, 10 Dec 2026 17:35:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796923099;
-	bh=romdlR++4xonQIsvjASzGU0n9LDe5ksc7L8PLYv4hnQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=PZXbjWyYvcCrwCHxZorMrQdisBGrQ3l2QOlK95hVnRSKEJtPimsh/2BHTuHKXxbsP
-	 dILZWEhF3r7dlSupJuVQWU3Oklc+nvABcFduCAeRZAtz8W3c5e2DmzuuqwijWNSXpA
-	 UQrRlPV0zeeSw60lK3lovJ+SkfoJk6+OKTh/mrC+KwvibWZDtMD2Zh3fsYrtZtTa5g
-	 r8ZZoc5rd+2kbXqeyDqkcvvsiYd5BsW8rPC8qKJsZJYL+qcQKYjH+Ih09aRYUnWfI/
-	 Ez5SfYccJ0qOSKX3A/cuaaTloO6MLWjwTa7vr4yLNSP0YLiCrgm93Dp6+YNJXPWipM
-	 kOYkgzw9T4cgg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xbhmb-00000009kMf-0fCe;
-	Thu, 10 Dec 2026 17:18:17 +0000
-Date: Thu, 10 Dec 2026 17:18:16 +0000
-Message-ID: <86se05uk9z.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Jia He <justin.he@arm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	nd@arm.com,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Dan Carpenter <dan@pereq.eu>,
-	Yao Yuan <yaoyuan@linux.alibaba.com>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v4 2/3] KVM: arm64: Initialise vCPU state before KVM_PRE_FAULT_MEMORY
-In-Reply-To: <CA+EHjTwpve8Akoz_r-5w+pVxQaH4hd0x9HQMqT0eyHY_FT94VA@mail.gmail.com>
-References: <20261207142851.3709151-1-justin.he@arm.com>
-	<20261207142851.3709151-3-justin.he@arm.com>
-	<CA+EHjTwpve8Akoz_r-5w+pVxQaH4hd0x9HQMqT0eyHY_FT94VA@mail.gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1796924164;
+	bh=t+u2KE3AEnKcLCszGMFnXKhcaZdzcWZU8S/DT+uKd0A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=e96mk1pj4zt5W8v18nY88jX6z5N3QcMhiPf5TF/GSTZQIUudnkcsCuieyXacuEXox
+	 LeQNdZ4bExJMM8xQMv80Z6OXSUBcSzB6CML5Z/ayI+eKWBdfNEYieQN8KRt5oY2wIV
+	 xJXtRzpGVJYixZB2j4Z4J611I4FVphm3ccjkDg93pXJEIohFAAWdZ6pl/A+D/ZVfqN
+	 g9FBKXTCtFsYQvmKo0HFRneyZUaDmrDfx4yPjKNktmglG78XFuKz8cPFt1XzYlktuU
+	 kY5U4LI8+8z51M/oWSpaH31f6g+/iZuwzm3REMFmlMJNCuZRdjI5HjR/y+vJ6jyAE3
+	 vSyWAQgsS0e9g==
+Date: Thu, 10 Dec 2026 17:35:43 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, 
+	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+	Andy Lutomirski <luto@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 2/4] mm/mseal: seal system mappings in
+ __install_special_mapping()
+Message-ID: <axrVWOMUjMfyyoLi@gremlin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <3bcd461cc1ad7cf882aa639e601fa1aae878b154.1796862702.git.chris@chrisdown.name>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -90,55 +81,193 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: fuad.tabba@linux.dev, justin.he@arm.com, oupton@kernel.org, nd@arm.com, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, Sascha.Bischoff@arm.com, ljs@kernel.org, dan@pereq.eu, yaoyuan@linux.alibaba.com, weilin.chang@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <3bcd461cc1ad7cf882aa639e601fa1aae878b154.1796862702.git.chris@chrisdown.name>
 
-On Thu, 10 Dec 2026 12:54:43 +0000,
-Fuad Tabba <fuad.tabba@linux.dev> wrote:
-> 
-> Hi Jia,
-> 
-> On Mon, 07 Dec 2026 14:28:50 +0000, Jia He <justin.he@arm.com> wrote:
-> > KVM_PRE_FAULT_MEMORY calls vcpu_load() before the first KVM_RUN, while
-> > arm64 only initialises sysreg_masks, trap configuration, vncr_tlb,
-> > nested vGIC state, timers and PMU on the first KVM_RUN.
-> >
-> > Running vcpu_load() before then reads unsanitised guest sysregs and
-> > touches uninitialised nested state, allowing userspace with
-> > ID_AA64MMFR4_EL1.NV_frac=0 and HCR_EL2.NV=1 at EL1 to queue
-> > KVM_REQ_MAP_L1_VNCR_EL2 and trigger a NULL vncr_tlb dereference in
-> > kvm_map_l1_vncr() on the first KVM_RUN.
-> >
-> > Call kvm_vcpu_first_run_init() from kvm_arch_pre_fault_allowed() before
-> > vcpu_load(), matching KVM_RUN's init-before-load order. Keep the
-> > !kvm_vcpu_initialized() check ahead of an early signal_pending() check
-> > so that an immediate -EINTR does not finalise the VM, and document the
-> > behaviour in Documentation/virt/kvm/api.rst.
-> 
-> Could you reword the last sentence? What keeps an immediate -EINTR from
-> finalising the VM is the signal_pending() check being ahead of the init,
-> not the order of the two checks. IMO not worth a respin just for this,
-> but please fix if you do.
+On Wed, Dec 09, 2026 at 07:32:55PM -0500, Chris Down wrote:
+> VM_SEALED_SYSMAP isn't really a VMA flag, it's an alias for VM_SEALED or
+> VM_NONE depending on CONFIG_MSEAL_SYSTEM_MAPPINGS. Every caller of
+> _install_special_mapping() on an architecture which supports sealing
+> system mappings has to remember to pass it, and it keeps those callers
+> on the legacy vm_flags_t API.
 
-Most of that commit message is pointless (and probably AI generated).
-The enumeration of all the things that can go wrong means nothing to
-the reader, and it is enough to say that this ends up access state
-that is not yet initialised:
+Well, _install_special_mapping() always passes the vm_flags_t parameter,
+until I convert that this bit continues to be so.
 
-    KVM_PRE_FAULT_MEMORY can call vcpu_load() before the first KVM_RUN, while
-    KVM only initialises most of the state on the first KVM_RUN.
-    
-    Call kvm_vcpu_first_run_init() from kvm_arch_pre_fault_allowed() before
-    vcpu_load(), matching KVM_RUN's init-before-load order, and check for
-    pending signals so that the init is not performed in that case.
+Maybe worth saying instead that VM_SEALED_SYSMAP uses the legacy flags API
+and this patch avoid sthat?
 
-Thanks,
+>
+> Let's instead have __install_special_mapping() seal the mapping itself
+> when mseal_system_mappings() says so. The callers still pass
+> VM_SEALED_SYSMAP, which no longer changes anything, so the next patch
+> removes it.
+>
+> The only special mapping on these architectures which didn't already
+> pass VM_SEALED_SYSMAP is the x86 uprobe trampoline, which is now sealed
+> as well. The previous patch makes sure that's safe.
+>
+> Since this seals all special mappings, the architecture opt-in now
+> requires that none of them are moved or unmapped.
+>
+> Reviewed-by: Jeff Xu <jeffxu@google.com>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-	M.
+Much cleaner in general, but there are some structural problems with this, see below
 
--- 
-Without deviation from the norm, progress is not possible.
+> ---
+>  Documentation/userspace-api/mseal.rst | 3 ++-
+>  init/Kconfig                          | 5 ++---
+>  mm/vma.c                              | 2 ++
+>  mm/vma.h                              | 5 +++++
+>  security/Kconfig                      | 3 ++-
+
+As noted on the cover letter, let's please not keep this here.
+
+>  5 files changed, 13 insertions(+), 5 deletions(-)
+>
+> diff --git a/Documentation/userspace-api/mseal.rst b/Documentation/userspace-api/mseal.rst
+> index c039d782f9f5..060c9829306b 100644
+> --- a/Documentation/userspace-api/mseal.rst
+> +++ b/Documentation/userspace-api/mseal.rst
+> @@ -133,7 +133,8 @@ Use cases
+>
+>  - System mappings:
+>    The system mappings are created by the kernel and include vdso, vvar,
+> -  vvar_vclock, vectors (arm compat-mode), sigpage (arm compat-mode), uprobes.
+> +  vvar_vclock, vectors (arm compat-mode), sigpage (arm compat-mode), uprobes,
+> +  uprobe trampolines (x86).
+>
+>    Those system mappings are readonly only or execute only, memory sealing can
+>    protect them from ever changing to writable or unmapped/remapped as different
+> diff --git a/init/Kconfig b/init/Kconfig
+> index c8a7cfa60a6e..833b7f6c44ee 100644
+> --- a/init/Kconfig
+> +++ b/init/Kconfig
+> @@ -1956,9 +1956,8 @@ config ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS
+>  	  A 64-bit kernel is required for the memory sealing feature.
+>  	  No specific hardware features from the CPU are needed.
+>
+> -	  To enable this feature, the architecture needs to update their
+> -	  special mappings calls to include the sealing flag and confirm
+> -	  that it doesn't unmap/remap system mappings during the life
+> +	  To enable this feature, the architecture needs to confirm that it
+> +	  doesn't unmap/remap any of its special mappings during the life
+
+ This isn't true for x86 or s390. And already wasn't:
+
+arch/x86/entry/vdso/vma.c:
+
+static int map_vdso(const struct vdso_image *image, unsigned long addr)
+{
+	...
+	vma = vdso_install_vvar_mapping(mm, addr);
+	if (IS_ERR(vma)) {
+		ret = PTR_ERR(vma);
+		do_munmap(mm, text_start, image->size, NULL);
+		goto up_fail;
+	}
+
+	vma = _install_special_mapping(mm,
+				       VDSO_VCLOCK_PAGES_START(addr),
+				       VDSO_NR_VCLOCK_PAGES * PAGE_SIZE,
+				       VM_READ|VM_MAYREAD|VM_IO|VM_DONTDUMP|
+				       VM_PFNMAP|VM_SEALED_SYSMAP,
+				       &vvar_vclock_mapping);
+
+	if (IS_ERR(vma)) {
+		ret = PTR_ERR(vma);
+		do_munmap(mm, text_start, image->size, NULL);
+		do_munmap(mm, addr, VDSO_NR_PAGES * PAGE_SIZE, NULL);
+		goto up_fail;
+	}
+	...
+}
+
+s390:
+
+static int map_vdso(unsigned long addr, unsigned long vdso_mapping_len)
+{
+	...
+	vma = _install_special_mapping(mm, vdso_text_start, vdso_text_len,
+				       VM_READ|VM_EXEC|VM_SEALED_SYSMAP|
+				       VM_MAYREAD|VM_MAYWRITE|VM_MAYEXEC,
+				       &vdso_mapping);
+	if (IS_ERR(vma)) {
+		do_munmap(mm, vvar_start, PAGE_SIZE, NULL);
+		rc = PTR_ERR(vma);
+	} ...
+	...
+}
+
+All the unmaps silently fail.
+
+HOWEVER in practice, the load_elf_binary() -> map_vdso() code path will
+SIGSEGV the process right after doing this.
+
+For x86 though,your series changes things, it removes the
+!CONFIG_CHECKPOINT_RESTORE conditional, which then makes this reachable
+dynamically via map_vdso_once(), and then you do have a problem.
+
+So you need to figure something out for this or reinstate the
+!CHECKPOINT_RESTORE requirement.
+
+
+>  	  time of the process. The existence of this flag for an architecture
+>  	  implies that it does not require the remapping of the system
+>  	  mappings during process lifetime, so sealing these mappings is safe
+> diff --git a/mm/vma.c b/mm/vma.c
+> index da7f3b077007..c72567c5d087 100644
+> --- a/mm/vma.c
+> +++ b/mm/vma.c
+> @@ -3718,6 +3718,8 @@ struct vm_area_struct *__install_special_mapping(
+>
+>  	vma_flags_set_mask(&vma_flags, mm->def_vma_flags);
+>  	vma_flags_set(&vma_flags, VMA_DONTEXPAND_BIT);
+> +	if (mseal_system_mappings())
+> +		vma_flags_set(&vma_flags, VMA_SEALED_BIT);
+>  	if (pgtable_supports_soft_dirty())
+>  		vma_flags_set(&vma_flags, VMA_SOFTDIRTY_BIT);
+>  	vma_flags_clear_mask(&vma_flags, VMA_LOCKED_MASK);
+> diff --git a/mm/vma.h b/mm/vma.h
+> index 0dacecb7ba27..5107c29e92e8 100644
+> --- a/mm/vma.h
+> +++ b/mm/vma.h
+> @@ -799,6 +799,11 @@ static inline bool vma_is_sealed(struct vm_area_struct *vma)
+>  }
+>  #endif
+>
+> +static inline bool mseal_system_mappings(void)
+> +{
+> +	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS);
+> +}
+> +
+>  #if defined(CONFIG_STACK_GROWSUP)
+>  int expand_upwards(struct vm_area_struct *vma, unsigned long address);
+>  #endif
+> diff --git a/security/Kconfig b/security/Kconfig
+> index f7bf6cdc6229..a773985726a3 100644
+> --- a/security/Kconfig
+> +++ b/security/Kconfig
+> @@ -57,7 +57,8 @@ config MSEAL_SYSTEM_MAPPINGS
+>  	help
+>  	  Apply mseal on system mappings.
+>  	  The system mappings includes vdso, vvar, vvar_vclock,
+> -	  vectors (arm compat-mode), sigpage (arm compat-mode), uprobes.
+> +	  vectors (arm compat-mode), sigpage (arm compat-mode), uprobes,
+> +	  uprobe trampolines (x86).
+
+As per cover letter, can we just move this to mm/ as part of the series
+please?
+
+>
+>  	  A 64-bit kernel is required for the memory sealing feature.
+>  	  No specific hardware features from the CPU are needed.
+> --
+> 2.56.1
+>
+
+--
+Cheers, Lorenzo
