@@ -1,112 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796929909;
-	b=iLopawuWSd2qyZRh5PrlPDSl7R2JI5Jjr355kcaCYm4yjm2vmXnw6trNQr8JM2XmIXPO
-	 nqgrcmhM6/c1l4B0TwUSbWmd1LPzSEbRV+9OYQQVAKfHqUsajQafiPlLGbUgC7v0Y7Rv5
-	 4UsDe/L0B1xu7l5uiGaqs+om/rE6qNE5hAbgfSdTodKmkUDZIqkB9RVbTPKcq3W8S3A2d
-	 JyZWtP1t+ow3Bksp+aRty6EYr4TC7fjAl4nBhb7yoHXDASagSq7mvTKZaS6tqtLrpRApv
-	 Gr9WicuzLD/iZD3QsXl+PVVf0C6GrWwK0K7gfqokIxO5e8oaNOBgmnjfto/wwZ1HO2Q==
+	t=1796930313;
+	b=34tYomqKSTEP9ErNEFay3yCdCy5RiFEthDnNqbL/Zpkbc93DBRHacmt1O+3oGw7Ywv7D
+	 VnMUt/LP60Cx9eNTQJUrdGlnq1ixhBWDlTnnLQplzZ8/Wy+BVc/QG0IfeBM52tgb2PN2H
+	 mvM5bZszXlkB8fNBVnOnbJaZxfplyEvXTB6Zn1IBJdpucswz2R1dpVWVI5f/4woBSr2oR
+	 JrltrfyQ/UAVkzVGY14OvCYzVrBMTavRn4OKC8RLIECanlGy2Xhro0he9Qj5Y/7bMdF9U
+	 d2NssJHM5darhtXB8BfaxfelzPUekmXjyxeS7lknGtzeR5G8d5BcWIqsyeXEBuF+TgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929909;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=e83eectt2zxqw4bHGLkp9ryugDQ0Bp6TaBrlx+3g46Y=;
-	b=IcxvlHIDjuwYjlWuskxq7nYyGzs21ru4Jyg9SctH4p/zpdnS6TulJuNvkCc5WnN4RlZf
-	 k41tXOm9LCXVkXQfMlTFq/l9Xqr9NF/SaIu32t31ikeehO8jqmaFx2yfbZJh95GwAKURw
-	 D6lvp8NFeY1XUWweLDV/xBwAanSPbJKjv4I2Aa2iZBe9MxHMVARbKNfxzs8/ZyXoz7ilG
-	 uTpAkIiLvPVGQ8F8/M5omD658FSjmAsJCSNVUBCrgXRLGYV6xp+rHXzgIbm9XT1JsZI5Y
-	 mZcIqxrbM85khbIiCI3b6xvDoQbZqfpQRV5NISKttYyWwEQyETFp7bjXd1dXCn5N/Wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796930313;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=buuupCnWnsLz6jja8alYws49hluiPuXbnktmI1DmyrI=;
+	b=NUr5Emep4fOwlIWEHQOPMMVYtV/4tyagEDGiMFr1n+4ykZScCWpxzCCXvIswMrGDmsx4
+	 TsBaBvimQTXLYwzy9PmBr4QkPN2d7Vl6kgJy+mGkCqNZXe1VViNNCxm0GQqbdgPuwwMa3
+	 UbW0kob/04sKrAY9sFKO+sGKBRRZ0u77p6Pp1crPQ0IfpLPuLxr+KEJq3hDCbtEIvC8E3
+	 9qV4iD2e6RIiN3QenwAjEcscyMfEX2x8OynUT30j1VRDfuXKwmdbXV/Do08dsQD1JrG0X
+	 MAyAV0Rm8i4ToSOK7o9IUtojFrl9D8LCCuQ1BhJnmXf1/fNzKpPF7uuGGVkAu+vQnZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X6lQMdZy;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSW4pitH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26B8606A32E
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 19:11:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B26B8606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2D500606A31A;
+	Thu, 10 Dec 2026 19:18:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X6lQMdZy
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f048bc09d7so7705ad.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 11:11:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796929907; x=1797534707; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=e83eectt2zxqw4bHGLkp9ryugDQ0Bp6TaBrlx+3g46Y=;
-        b=X6lQMdZyhQioNqJ4UZ8JkZ2koVvjlLkSmhXSRB4xWjeTuDtmD5EmoRQQZDNN3YwXnX
-         8XgDAj9t/u1U+ioQkvZawb/8xZolw2NVKh7oaIHeXjCrnkTkVjIokOmh4/46e9Wje9uo
-         cLLPFQrVqphAEUpbK6o5YZoOGrTnVnh/LNLe9DJDskK2ELtqybnnUNqRvgJoKEKPOrS3
-         Nh4rRu7y4mjtzAToY5DoKSDXwnq+bAq57zYD5atT4lkjmr4rgxMVIDPzvwRJym0tvVC8
-         dClWEVXGQgQUnPzee8IOeceXgGTN4ywNRBifEBbRe8van+tFZygw97u2k5PuXvWhCT4A
-         O9aw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796929907; x=1797534707;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e83eectt2zxqw4bHGLkp9ryugDQ0Bp6TaBrlx+3g46Y=;
-        b=Pb3h9Gj5LPOHVP7j97Mu8AttK7eAp8iWTg2tsIyPVN3F2USzcVaXRONliYVKNhEniq
-         4FuvhVVnnu+z4BlgdWiI6d7/1z7t8xAI8qWrZSlQAvLUIf0tEHqx/uhkVltyNkIWlHpm
-         8XYo2h55tYDtVzK0FAZIraLurMfPSk6cJ2irykzQl1hLss8p4I0+vfboOSntoHYXvjcu
-         fsyJ6Rek+faJqutaAMWkCi0xwYLKcB57zccK21rLWbOW3VbRjysbn7wFoLCoik0+u4iD
-         wQDrbaUJP9eOiAaf2NIlrkqeUNYb2e3K3UFDTsOwNaBw5vAjO6zys4BylPlRY9lPZfxL
-         3TVA==
-X-Forwarded-Encrypted: i=1; AL+hErFQ1Qt48RwMMxsbc+D+9RUB8e7Bz3k9AFlH1YXuXpJX97K3svsoYFJcXagnTFTxoln8zwRnOVt4zJCuZXru7nc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2hXVB8J5qPMle2jLxAtC3RN+3UptZsB4FIuqq7acd3xzXdFRQ
-	ZrIMY3gVywGxJt3M1epnV8eh4Ump/NJi36DmjnOC9GLVOGgUCQ09gzoaLvler56aJQ==
-X-Gm-Gg: AZFdTZeh9r3GGZw0sv9vboCgizeWBSUa9uPjM6El6WN7CBGxDD3XnGLPE2HwvIWovJF
-	VoAsIsTyqXEJoxBYOA4PkCAWXi2KGZg7XsF+OfmgjgQEVrSrWrXi0dq19N3oFU6TH6ibnh87jPC
-	vBLAzGSjDn01okFq3NEN6ggZgQMDsqkHmgz//hqVP/wZIVK7V6YeNjrAmwQK73U9dRi7sQ77Tx1
-	AgazK+XI8clOZFUA4DhDlOjlwb2dsQxGzUiAeimXvfBLKjdwXej14ybHVbWaWMgtJ8qYL7bVDuw
-	xLu9DxtwFyck/d9yS27FtnX3KMmK6/vKjQgLjD+EVxwVx3JNhQ8CLNymI9xiCXEtsgNTjpNbGnI
-	6/92utIew9jq57dx8rwyFxX/UqMwyrOOPo+KvujrEUFW/UTRAxjw5UASc86NUPEBCXTiID1tbVy
-	j5O8EFfp8nkIUode0s5j9t2qRfvkbNiHtWz3NNQiiXeO2F8LtaY1y0H4DPu8b9Y4YXtsNK1FVlj
-	tHolM2IEyHvY4TOSIXIQw9zgEftiw0u4ExqMj4O0sEnoLMMF8L1dfgxSny1PJ5cOoIfVeUQWI+V
-	mSWAhszqrEo//wVhuc1X6OLzmVQnhyOud8N+BaFaJ2oWVylfQ+mPhW6Beei8bosYpV2kWP8IecF
-	QkEAr0dB8k09zp+JWs+AEMIDYvpWwGdbm4t6TBHkrC6PDUHZfXsr5qbGOIWhd16S32fVefEc9PF
-	J0jAqoNE9uanU9N8ztMt9lwLSK+7rSzoV7+R8BV0SXlw1fezrvsBbdM4weQfAP6K9fAeAEgV7kx
-	46SRzM6HEDxFoYvmA==
-X-Received: by 2002:a17:902:d552:b0:2f0:a102:c16e with SMTP id d9443c01a7336-2f47cf48bdfmr310405ad.18.1796929906492;
-        Thu, 10 Dec 2026 11:11:46 -0800 (PST)
-Received: from google.com (130.155.125.34.bc.googleusercontent.com. [34.125.155.130])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b957d7f4sm243016a91.14.2026.12.10.11.11.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:11:45 -0800 (PST)
-Date: Thu, 10 Dec 2026 19:11:40 +0000
-From: Carlos Llamas <cmllamas@google.com>
-To: Nicholas Giunta <grahalt@google.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	Miguel Ojeda <ojeda@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Lyude Paul <lyude@redhat.com>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-api@vger.kernel.org
-Subject: Re: [PATCH 0/4] rust_binder: add support for idle thread timeout
-Message-ID: <axr5bEyVO41Yl9Ne@google.com>
-References: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSW4pitH
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4BCC11F0092B;
+	Thu, 10 Dec 2026 19:18:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796930313;
+	bh=buuupCnWnsLz6jja8alYws49hluiPuXbnktmI1DmyrI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FSW4pitHs3vMqdwhBW+BPUTtC/v+g1WQrrdiQ+uo71W9n2PqkSos5R0OdHCkpA9im
+	 0lSDSS/xHzBN6fjBmMP0TQL63ZfrxMr6Yw7v9SiRef5u5c1C1ToH0FsQZvABb33Pbj
+	 p1H6twlSJD+I9dakaLJuUyGIdgbQApVHytParAG2Y8LBae8/hAaOGMvn0WJ2Sih02J
+	 tnhIuMMpxemkmT4lJb/RKq4Ek6qFn1M98MV6aQqyON7e/qffKbtGmGJRbATKcTJsx1
+	 5z6czMjRaW5j53EPJO2TgzE2IdK9sW0OIH8u3dSv9e1mujtGfDJIkFz7JWsAEasYvH
+	 zfeYnazdDgt5g==
+Date: Thu, 10 Dec 2026 21:18:29 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
+	containers@lists.linux.dev, linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
+Message-ID: <axr7BcCcQtp38e02@kernel.org>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner>
+ <axr0NyxXtY4UpjH1@kernel.org>
+ <axr1IIQ1PW3blocC@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -118,111 +120,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
+In-Reply-To: <axr1IIQ1PW3blocC@kernel.org>
 
-On Fri, Dec 04, 2026 at 12:32:45AM +0000, Nicholas Giunta wrote:
-> This series adds opt-in per-process idle thread timeout support to the
-> Rust Binder driver using the existing BINDER_SET_IDLE_TIMEOUT ioctl and
-> BR_FINISHED return command, along with kselftest coverage in
-> binderfs_test.
+On Thu, Dec 10, 2026 at 08:53:24PM +0200, Jarkko Sakkinen wrote:
+> On Thu, Dec 10, 2026 at 08:49:32PM +0200, Jarkko Sakkinen wrote:
+> > On Thu, Dec 10, 2026 at 01:50:55PM +0100, Christian Brauner wrote:
+> > > And stop brain-storming solutions on-list.
+> > 
+> > Thanks for the response. I'll go this through and improve the test that
+> > I've been developing for artificial concurrent runs so that the state
+> > graph has chance to end up some of the conditions. By doing that the
+> > feature will improve along the way, or shows that it is not feasible.
+> > 
+> > I'll make the test itself run with mainline, with runfd, and later on
+> > with cells.  I can test runfd and cells even  with the same running
+> > kernel, which gives fourth test target.
+> > 
+> > Some of the issues in this patch set that you mentioned have been fixed
+> > but it is not the main focal point anymore. It can passively improve
+> > in the process.
+> > 
+> > I have a few possible bugs written down that I need recheck outside of
+> > this feature (or actually source is yet to be confirmed). One of more
+> > obvious looking I posted already yesterday for vdso/timens, which popped
+> > up by reading call traces of test, not through failing test. Sent it
+> > just in case, not 100% sure but at least Sashiko confirmed it.
 > 
-> Today, extra binder looper threads spawned via BR_SPAWN_LOOPER remain
-> blocked waiting for work indefinitely even after bursts of IPC traffic
-> subside, preventing userspace from terminating idle threads and
-> reclaiming their resources. With Android's libbinder default of 15 max
-> threads, this can leave up to 15 extra threads per process parked in the
-> binder driver.
-> 
-> With this series, a process can opt into idle thread spin-down by
-> configuring a millisecond timeout via BINDER_SET_IDLE_TIMEOUT (defaulting
-> to disabled, Delta::ZERO). Only registered looper threads spawned via
-> BR_SPAWN_LOOPER are eligible to time out; main threads registered with
-> BC_ENTER_LOOPER and polling threads remain exempt. To keep at least one
-> ready thread warm for incoming work, a thread whose timeout expires while
-> it is the sole entry in ready_threads defers its timeout until either a
-> peer joins ready_threads (waking it via notify_if_deferred_timeout() so
-> it exits with BR_FINISHED, unless timeout was disabled at runtime) or
-> incoming work arrives (waking it via push_work_inner() to deliver the
-> transaction instead). On timeout returns, BR_SPAWN_LOOPER is suppressed,
-> and Process::remove_thread() decrements started_thread_count on
-> BINDER_THREAD_EXIT so threads can be respawned when demand returns.
-> 
-> Series overview:
->   1. rust: sync: condvar: add wait_interruptible_freezable_timeout()
->      Adds a freezable interruptible condvar wait with timeout so Rust
->      Binder threads can time out while still allowing process freeze.
->   2. rust_binder: add support for thread timeout
->      Implements BINDER_SET_IDLE_TIMEOUT, BR_FINISHED spin-down,
->      sole-ready-thread timeout deferral, started_thread_count accounting
->      on BC_REGISTER_LOOPER / BINDER_THREAD_EXIT, and UAPI docs in
->      include/uapi/linux/android/binder.h.
->   3. selftests/binderfs: extract shared namespace and mount helpers
->      Factors out duplicated userns, binderfs mount/unmount, and
->      binder-control device allocation helpers across existing tests.
->   4. selftests/binderfs: add idle timeout tests
->      Adds FIXTURE(binderfs_idle) tests covering default-disabled
->      behavior, ioctl validation and runtime reset, spin-down/respawn
->      cycles, BC_ENTER_LOOPER immunity, and sole-ready-thread retention
->      (with automatic SKIP on kernels without idle timeout support).
+> Or browsing source code while going to through call graph of successful
+> runs to be exact. Not a merit of the test since I just by chance found
+> it but good reference point for improving the concurrent version, like
+> are all the remarks you made.
 
-Please drop patches 3/4. selftests/binderfs is not the place to test
-this feature IMO. The amount of refactoring needed also proves this
-point. Can we please move these to internal libbinder tests?
+It would require more time to fully agree or disagree on everything, and
+when I do that I use testing route rather than this route. The only part
+that I disagree without proper investigation at first is that no effort
+was done but it is not relevant and I'm fine for you think to have an
+opposite opinion on that. However, I don't think this is 100% true
+fact, that's all.
 
-> 
-> Base and routing:
-> This series is based on char-misc-next, commit 86266f137b5c ("rust_binder:
-> fix process leak on proc file creation failure"). Patch 1 touches
-> rust/kernel/sync/condvar.rs and Patches 3-4 touch
-> tools/testing/selftests/filesystems/binderfs/binderfs_test.c; if
-> acceptable to the Rust sync and kselftest maintainers, Acked-by tags
-> would allow the full series to go through char-misc-next together.
-> 
-> Testing:
-> - scripts/checkpatch.pl --strict (clean except for the expected
->   Assisted-by: tag), make LLVM=1 rustfmtcheck, make LLVM=1 CLIPPY=1,
->   and make LLVM=1 rusttest (6 passed; 0 failed).
-> - x86_64 QEMU+KVM with CONFIG_USER_NS=y, lockdep, and KUnit enabled
->   (CONFIG_PROVE_LOCKING=y, CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_FREEZER=y,
->   CONFIG_KUNIT=y, CONFIG_RUST_KUNIT_TESTS=y):
->   - rust_kernel_time KUnit suite passed (2/2, covering
->     Delta::to_jiffies_timeout()).
->   - Full tools/testing/selftests/filesystems/binderfs/binderfs_test
->     (binderfs_stress, binderfs_test_privileged,
->     binderfs_test_unprivileged, and binderfs_idle.*): 3 consecutive root
->     runs (6/6 passed each) and 2 consecutive non-root runs (5/6 passed +
->     1 expected privileged skip each) with zero lockdep or atomic-sleep
->     warnings.
-> - Cuttlefish Android GKI runs and Android binder integration test suites
->   (default-disabled regression coverage).
-> 
-> Tooling disclosure (Documentation/process/generated-content.rst):
-> An AI coding assistant (Gemini) was used to help review concurrency edge
-> cases (including sole-ready-thread timeout deferral), refactor and write
-> the binderfs_test.c selftests, and draft commit messages and this cover
-> letter. All code and descriptions were reviewed, built, and verified by
-> the submitter.
-> 
-> Signed-off-by: Nicholas Giunta <grahalt@google.com>
-> ---
-> Nicholas Giunta (4):
->       rust: sync: condvar: add wait_interruptible_freezable_timeout()
->       rust_binder: add support for thread timeout
->       selftests/binderfs: extract shared namespace and mount helpers
->       selftests/binderfs: add idle timeout tests
-> 
->  drivers/android/binder/defs.rs                     |   1 +
->  drivers/android/binder/process.rs                  | 110 ++-
->  drivers/android/binder/thread.rs                   | 117 ++-
->  include/uapi/linux/android/binder.h                |  14 +-
->  rust/kernel/sync/condvar.rs                        |  47 +-
->  .../selftests/filesystems/binderfs/binderfs_test.c | 862 +++++++++++++++------
->  6 files changed, 881 insertions(+), 270 deletions(-)
-> ---
-> base-commit: 86266f137b5c18d477a2df8168149203852b037d
-> change-id: 20261028-rust-binder-thread-spindown-414875686392
-> 
-> Best regards,
-> -- 
-> Nicholas Giunta <grahalt@google.com>
-> 
+When trying out Chromium it was still nice to be able to easily reorder
+the initialization path so that the the end point for namespace
+configuration is clone3(). Something is definitely needed to make this
+possible. And it does not have to be runfd().
+
+Also the myriad ways people use namespaces improperly is a large mass as
+a whole, which cannot be ignored given low cost of exploitation. I'm
+more interested on this mass, not proper use of OCI runtimes, and
+hopefully we'll get there. I'm not living inside data center, and
+at home most "smart" gadgets is part of this myriad category.
+
+Br, Jarkko
