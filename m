@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861462;
-	b=01D7Bkdf98WxXrxbzu1Uw6kQbE7mTDjhkPhwA5LzEQHszHnZFCxKYKHmo5d3EnEX4yj0
-	 luqz1UV20PJFMTEVA+eG+onQPraJTjSF97PwK5CNn2uWnubhvk3iPW7qvsFjysnCz1TmB
-	 z1myLfRenxN49VrvHZDrcfAIzIBjVJyKCFEyAsDo/VhwkZKD1KLoHzaHhIZXBHQVc78Xc
-	 nsazK5fH91991xCffIZPUxFCf/xnL8hu7BKT5oR+mkgsHVifqsqac36tS1HcRXKV2IMZm
-	 3t59RZtclJ5/6EOcdDJAhXju6/44udZnyB8FYcLnt1mpWvgwg6AWthYts47TPyNCF9A==
+	t=1796861458;
+	b=Jdk+2X6+0OVfciEPTQUADl7Scv2Y4DJLWtTbDFSM1oi+/qDQRQmQaabLMlqFjazN1FW/
+	 7UJSRcnAY6CrTLt0XC6oDJlaj6XyHk11xtjybOkSaNxryq3UbkDXDyZu43/VpHwmH6Vc4
+	 mKADjd8VmdN3rIzVBw5Kg3BW5XXT+buvkDSZlVmPbin02JS9eH8M5YLeyFs5RKW4KwKD8
+	 AWuJRnAJ4RZ0h8Z0EKNjpWrkqdlepjshMnuGkOuWam0zrr7Hrkw8PNzJoUT+5kz0cxXP4
+	 bzep8dNW2wEehwTt3xNWc+elh0a8qgNJ3QHuFa9zY9hAinPz+cFVpHT1okb7gvHrw3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861458;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=+dgkd7/Djzu7ZuXEXZxdsRXHoPscxV+TVsR6hERoC3s=;
-	b=SOTFQy28sIv2At133bx+p/sRzQ9PXveS5I9lweCZe4dpx8B/Xg0IVHBWOJvUjWCF18nP
-	 nT04pY5H1cpGtQ/xSU7LlC0YrWnMc7Lj7DPdnj2sZG8cvKXl/DBgstDbbRBCYkvnNQgiu
-	 5qXaMx45Svdz8+Go+Rs2RqSypKeLfErn46iyEFi38S97ozPYP8JRMtYnIEdcBuZD9SRMI
-	 pdpPNCZeQ7rRu1OAxAREhQpmDJiG/JcJ4sg+FG5vwLGzWRKIfvYsh8zYtwD3o5gkECOiU
-	 t3VcG8eTk5Pq5gEEAgkO+G9lmp/3Jinknyyb4ujz0WKmHWblalTACN8xv7tLqQ0dBKA==
+	bh=4sTMQv6Q4GtkQfihyAqwq7TCa8/I7caawKSj+xToNGs=;
+	b=dW0MS0COb8xAC6yoiPsOLN0KmnSza1+iwnfBEU1mNRRU0ieULUJgeIOvnxjwU38meTaQ
+	 lLxwO7Tnyw5lZgwTqO9QrQTg+ROuldlDC4j0mX27DjPO859nozo0DcfHXzJrqKithnfvo
+	 M/IT8o3SdoNDRzh13geamkZJql1keq23Ngy5wz8y9JxD5YoWlz1hf2NxYg+QyD92xLnrG
+	 L+moDqcT7Q966v8KI2yY+qkmslrC60vHR9x7SDcf8CKTDo4hA0Y9ziZ8abhuSsmZgpwTZ
+	 eK2RGzxZX7wrl/HIEgxkjomjfttjJ8L4t29gYMefvaMPBiR8p9YM+Fhb54jvpZOAS8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Du11C1m8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TVg54IwS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58908606A32F;
-	Thu, 10 Dec 2026 00:11:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACF6C606A329;
+	Thu, 10 Dec 2026 00:10:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Du11C1m8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9D6C1F00936;
-	Thu, 10 Dec 2026 00:11:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TVg54IwS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90B561F00A11;
+	Thu, 10 Dec 2026 00:10:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796861461;
-	bh=+dgkd7/Djzu7ZuXEXZxdsRXHoPscxV+TVsR6hERoC3s=;
+	s=k20260515; t=1796861458;
+	bh=4sTMQv6Q4GtkQfihyAqwq7TCa8/I7caawKSj+xToNGs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Du11C1m8J2eDislt8bdhf8EUgGn0+/YZHhaulgvnJv5tzED4FqXH3yjH2WuL77k71
-	 N0+epdCaBIHU0WfhlKtoNDNK+GCaN/iOOHnXS85y0QzqFCqpWaxBR6o9a3IzandlDN
-	 q+XbERjAQdvnVRvfJC3jQNzWaKWdDWUm686IsM0FjAmyXeJu/ucVCSoPGVa5leBiQg
-	 VK+wIUry6NGgmJEm3C+nZ9TyhjqVcX2Cjc9m17MDKQ22BdQwB3rO8uocoJMMIk8yTS
-	 AJXh1TVjKYWiMjbjE8ncx1lzTkREba7UBMh67NnzKDHkJe078Q6zE71oQ78Wli+Bt7
-	 RaIIxYulM38/A==
-Subject: Re: [PATCH net-next v7 07/14] dpll: dpllsim: Add support to get/set
- priority on input pins
+	b=TVg54IwSFIOcQ9k/pwDZdv2AQDO9yp72F31O9j0LMDRehPgOzD8xbKreFRWpDXtFt
+	 XwGuGwcWPZYxX/EE0c/c9VkPLgUMtaMyjdfK1QmdOlbQQkPfPbTLiA18ibQkgY9LzR
+	 VI9hZDjO32b0gRgByzdRNZDCGtBmrxPBvrFBfNjqbUdfGQXxD2u++PgdJI5UnbQaMS
+	 PrJv7h7YBuURkO93AhkD5h8JTeh/zfpsnuLcitklX4RGV1yMy4bW0AmDcjfrP+Po/j
+	 ZI+/SBMNi4/VBu6KiTLhAi+AfOjBzqpf7+cwvkyb8SHuor3Tt5qiVwS5WUd++FK7LP
+	 88l2rDi+3SL6A==
+Subject: Re: [PATCH net-next v7 02/14] selftests: dpll: add test library and
+ device lifecycle tests
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
@@ -50,10 +50,10 @@ Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
  ivecera@redhat.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 10 Dec 2026 00:11:00 +0000
-Message-ID: <179686146032.3148.9507926800455684344@kernel.org>
-In-Reply-To: <20261207120849.1074905-8-poros@redhat.com>
-References: <20261207120849.1074905-8-poros@redhat.com>
+Date: Thu, 10 Dec 2026 00:10:57 +0000
+Message-ID: <179686145712.3148.13851967486718643287@kernel.org>
+In-Reply-To: <20261207120849.1074905-3-poros@redhat.com>
+References: <20261207120849.1074905-3-poros@redhat.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -78,97 +78,94 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] dpll: dpllsim built-in THIS_MODULE collision causes dpll_priv
-  type confusion
+- [Medium] A device name stays recorded for a short time after its
+  configfs directory has been removed.
 
 --
 
-> diff --git a/drivers/dpll/dpllsim/dpll.c b/drivers/dpll/dpllsim/dpll.c
-> --- a/drivers/dpll/dpllsim/dpll.c
-> +++ b/drivers/dpll/dpllsim/dpll.c
-> @@ -144,11 +144,43 @@ static int dpllsim_pin_state_set(const struct dpll_pin *pin, void *pin_priv,
->  	return 0;
->  }
->  
-> +static int dpllsim_pin_prio_get(const struct dpll_pin *pin, void *pin_priv,
-> +				const struct dpll_device *dpll,
-> +				void *dpll_priv, u32 *prio,
-> +				struct netlink_ext_ack *extack)
+selftests: dpll: add test library and device lifecycle tests
+
+This adds a shell library for DPLL selftests that wraps the iproute2 dpll
+tool and the dpllsim configfs interface. It also adds dpll_basic.sh, which
+checks the mandatory netlink attributes of a device, and dpll_stress.sh,
+which runs create/delete and deploy/undeploy loops against dpllsim.
+
+> diff --git a/tools/testing/selftests/drivers/dpll/dpll_lib.sh b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
+> new file mode 100644
+> index 0000000000000..4c1a2d33c9955
+> --- /dev/null
+> +++ b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
+> @@ -0,0 +1,464 @@
+
+[ ... ]
+
+> +# Take the device offline and remove it. Every step is attempted even
+> +# when an earlier one failed, the return value is non-zero when any did.
+> +# A device that does not exist counts as deleted.
+> +# A device this reports as deleted is dropped from DPLLSIM_CREATED_NAME,
+> +# a cleanup handler that found its name there later would remove a
+> +# directory someone else created under that name since.
+> +dpllsim_delete_device()
 > +{
-> +	struct dpllsim_pin *sim_pin = pin_priv;
+> +	local dev_path="$DPLLSIM_CFG/$1"
+> +	local ret=0
 > +
-> +	guard(mutex)(&sim_pin->dev->lock);
-> +	*prio = sim_pin->prio;
-> +	return 0;
-> +}
-> +
-> +static int dpllsim_pin_prio_set(const struct dpll_pin *pin, void *pin_priv,
-> +				const struct dpll_device *dpll,
-> +				void *dpll_priv, u32 prio,
-> +				struct netlink_ext_ack *extack)
-> +{
-> +	struct dpllsim_pin *sim_pin = pin_priv;
-> +
-> +	if (prio > DPLLSIM_PIN_PRIO_MAX) {
-> +		NL_SET_ERR_MSG_FMT(extack, "Pin priority must be in range 0-%u",
-> +				   DPLLSIM_PIN_PRIO_MAX);
-> +		return -EINVAL;
-> +	}
-> +
-> +	guard(mutex)(&sim_pin->dev->lock);
-> +	sim_pin->prio = prio;
-> +	return 0;
-> +}
-> +
->  static const struct dpll_pin_ops dpllsim_input_pin_ops = {
->  	.frequency_get = dpllsim_pin_frequency_get,
->  	.direction_get = dpllsim_pin_direction_get,
->  	.state_on_dpll_get = dpllsim_pin_state_get,
->  	.state_on_dpll_set = dpllsim_pin_state_set,
-> +	.prio_get = dpllsim_pin_prio_get,
-> +	.prio_set = dpllsim_pin_prio_set,
->  };
->  
->  static const struct dpll_pin_ops dpllsim_output_pin_ops = {
+> +	if [ -d "$dev_path" ]; then
+> +		dpllsim_undeploy "$1" || ret=1
+> +		rmdir "$dev_path" || ret=1
+> +	fi
+> +	if [ "$ret" -eq 0 ] && [ "$DPLLSIM_CREATED_NAME" = "$1" ]; then
+> +		DPLLSIM_CREATED_NAME=""
+> +	fi
 
 [Severity: Medium]
-This problem was not introduced here, but the new prio callbacks make
-it easier to reach, so I am raising it on this patch.
 
-dpllsim_dev_deploy() and dpllsim_get_pins() pass THIS_MODULE to
-dpll_device_get() and dpll_pin_get(). DPLLSIM is tristate, so with
-CONFIG_DPLLSIM=y THIS_MODULE is NULL. The same holds for any other
-built-in DPLL driver, such as zl3073x.
+Can the name still be recorded after its directory is gone?
 
-The dpll core matches existing objects on clock_id, index and module.
-If a dpllsim instance is configured with the clock_id of a built-in
-hardware DPLL, it is handed that driver's struct dpll_device and
-struct dpll_pin objects, or the hardware driver is handed dpllsim's.
-dpllsim_clock_id_in_use() only compares against other dpllsim
-instances, so it does not catch this.
+rmdir is an external command. Bash holds back a trapped INT or TERM that
+arrives while rmdir runs, and only runs the trap once rmdir returns. The
+trap can then run before this line:
 
-Suppose dpllsim goes live first and the hardware driver probes or
-rebinds afterwards. dpllsim's registration is then first on the list,
-so dpll_priv() returns the struct dpllsim_dev. The hardware pin
-callbacks receive it as their dpll_priv. For example,
-zl3073x_dpll_input_pin_prio_get() is called from
-dpll_msg_add_pin_prio() while the pin create notification is built.
-It casts that pointer to struct zl3073x_dpll and takes zldpll->lock
-on it. That is type confusion and can corrupt memory or oops.
+	DPLLSIM_CREATED_NAME=""
 
-In the opposite order, dpll_device_register() overwrites dpll->type
-with DPLL_TYPE_PPS on the hardware device. dpllsim then reuses the
-hardware pins and their properties, and the properties and
-capabilities it built in dpllsim_pin_props() are dropped.
+In that case cleanup() sees the name of a device that has already been
+removed.
 
-Triggering this needs root and a colliding clock_id. However, the
-clock_id is whatever gets written to configfs, so a test setup can
-hit it by mistake.
+In dpll_stress.sh the gap is wider. test_rapid_create_delete() and
+test_deploy_cycle() call untrack_device() only after
+dpllsim_delete_device() has returned:
 
-How do you want to handle this? One option is to restrict DPLLSIM to
-being a module, which gives it a unique module pointer. Another is to
-have live refuse a clock_id the dpll core already knows about. Would
-either of those work for you, or did you have something else in mind?
+		if ! dpllsim_delete_device "$name"; then
+			check_err 1 "failed to delete device (iteration $i)"
+			break
+		fi
+		untrack_device "$name"
+
+cleanup() then calls dpllsim_delete_device() on every entry in
+CREATED_DEVICES and on DPLLSIM_CREATED_NAME:
+
+	for dev in "${CREATED_DEVICES[@]}"; do
+		dpllsim_delete_device "$dev" ||
+
+Another dpllsim user might create a directory with the same name (std,
+st or cycle followed by the clock-id) in that gap. Wouldn't the cleanup
+then undeploy and rmdir that device?
+
+The commit message says:
+
+  A device name is recorded only once its directory exists and dropped
+  again once the device is deleted, so that the cleanup cannot remove a
+  directory another user created under that name.
+
+v6 reordered the create side to close a window of the same kind. The
+lock only keeps out other runs of these selftests, not other users of
+/sys/kernel/config/dpllsim.
+
+Could the delete side get a matching order? One option is to clear the
+record and untrack the name before the rmdir, and to restore both if the
+rmdir fails. The other is a comment saying that this window is accepted.
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207120849.1074905-1-poros%40redhat.com
