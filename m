@@ -1,62 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884829;
-	b=HmZuoyHlO0DhGnGuO5QM+I04O7fsTg3QMvuAKDpcZ54zgxAe0JStl2V9RNoNfm7FN6YN
-	 sNvBzl9EuZ5FjqkPf6sZdiFkPY8htN/VNoJEDe8EXqDFqpB/tJPRJfAqiLaOLZwk/8qBI
-	 eqKMu/VwFXkfvFatXQAK35HXTuQiO/hwnTbvaymEm2+E02X0sZgFMUIRN+sEWJHiCLtkW
-	 uNDGuCEeoB0nsb7DWHomkBgub9ZbRBbgVD9+XhGXhSDsOihUFw1R862i96sE3nQwhK7P9
-	 8Kojn+NgoAzUTzDPmVVysbcFyaCYV8WUQ26zGz5ygfAYJa1f8//OwtljyxNbxrpiWSg==
+	t=1796886794;
+	b=kyZ9YgaoumVF+Vjckk/sj5H7WAnGJwIMyRUnxufltHIMsUrFoVn4vwfZinGQQdEedCOI
+	 8JdwQ7lAlu2qmWKS+iBtR4XRfI5Dyc4MKxSxbU3rabzdICdAty+ut0q94mmV79dixF49F
+	 LFzURobtWlItF2iye91XnHvxOtGRdf1qLVZx/bsGGt9neUpBycZCXXUE3ng5T3xqp6Q+h
+	 asRTXuu6JzufH7wPvrQcR9OsPgOu+MxL8T+NnD3BpoSsDbg6l3TTSZh0ht0mzIDaorlSD
+	 qrCcLOhgb9ZT21Id4TyWlp1y3U7y720T8MnjbBXhyudFSSnXBlQ8+QC/pajBM9TasxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884829;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Acll7W4Pj5/FF6Gmy93ZRQKchduErGeVC1cW8OSKi7w=;
-	b=2oszNi1DumFjSURXsJi/kQ4rPXosyV/inEJw8z/NA0KmENP/lDeVH6SR1N8wNTIqMK9l
-	 rLK1wFLAp0kORQJp7zzYQDjgKrv+dm4e/Uedwg1O1djLABs6m1EjCms6UVnDcFbsoSMHr
-	 Mf3oeEiuXKFOPSiyUmEsFdU/4VriGDHnOnobTydS+t+ew9tJr4Mo5w/v3Mrt0olbZTrNA
-	 LYVycPTnIvjvTb+GFOxUV5CNOrPtr3NIEBarTZNL8lrlNu++b5s5qtSJIvsgYtLdTqsTS
-	 3zdgex5RjiCj3dI+NmZAgfUgeVpUqW0cIog/5mKPbIGdMuqPS962Q6PARNJi66Lu2Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796886794;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VM5UMf+EhAi3EENaXCKl1f94UBO77ECuHhLcx46ylME=;
+	b=tWMiBpjkQyISzVJCbPLbTpjfmwllB8SFUVGAdTNWvXv/XHSBDGm++Csd9F82XsWK+fS3
+	 WG1GF8We0tRnlk1v+kSMspvecSi5l0VJ197N41IxOpGuWhCd9LvXynNPqzxUGxRlHb50t
+	 fcwkGu7A8vMq0xHQnVLs0S65AaWit5td+RLvU/kBRcdBYK1nO7ZINNcoZxorwB24i3Wa8
+	 e7MiwLZrA83Roe9ZOxbE7nBVJgBNLZ67mwp1BoFd4Lgt6TJxtoscHMUfBlh7QeEidin87
+	 /AH0v774jICc2PuHYcEm+H5pFiHdCnhOUZpq4W9MVGpRIZL8zt031Z/2+CuUnVpJrMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AX37jkfM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YnJydehA;
+	arc=none smtp.remote-ip=91.218.175.137
+Received: from mta0.migadu.com (out-137.mta0.migadu.com [91.218.175.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF287606A338;
-	Thu, 10 Dec 2026 06:40:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 311B3606A325
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 07:13:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 311B3606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AX37jkfM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4DEE1F0092B;
-	Thu, 10 Dec 2026 06:40:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796884829;
-	bh=Acll7W4Pj5/FF6Gmy93ZRQKchduErGeVC1cW8OSKi7w=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AX37jkfMp+sKLCNfNaY6tV7nMn4NjzbXDiiKk96TTZJWMI/+Uti+E/sg0J1bLmUnl
-	 boM4W6NlvvLtyycq4PEnPrnvctxD/3tQ+pTsllp02rqy8sY7P3pxYX+8fTEL0zNT9d
-	 r1wz6IF06hMTBXrjmwvMtF7vjACulmCvzSIUs91AQuKv0JXarSAQICItagBVgAeHw5
-	 huk6SL1aUvpX77ylLuYSqTc0nVzJEk5BbtW4pOspvaDIYC11vd2uqdisgpdiSqSI7i
-	 cEi20oGh3ce3DvyWLCmj736uLrg3z4piQa7/ImH8j/p3LIxzci3NNolxd842r6OBfe
-	 d8yGwW8AFL7tA==
-Subject: Re: [PATCH net-next v9 5/5] selftests: net: extend l2_tos_ttl_inherit
- to cover ERSPAN and keyed ip6gretap
-From: netdev-bot+sashiko@kernel.org
-To: littlesmilingcloud@gmail.com
-Cc: netdev@vger.kernel.org, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, davem@davemloft.net, horms@kernel.org, dsahern@kernel.org,
- willemb@google.com, idosch@nvidia.com, fw@strlen.de, u9012063@gmail.com,
- mvohra@vmware.com, matthias.may@westermo.com, mazin@getstate.dev,
- shuah@kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 06:40:28 +0000
-Message-ID: <179688482825.3148.4206522565918019949@kernel.org>
-In-Reply-To: <20261208033824.215908-6-littlesmilingcloud@gmail.com>
-References: <20261208033824.215908-6-littlesmilingcloud@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YnJydehA
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=X6yfAcNn2vx/Fykl1J3Gd5sutJOJA/Jju8AHauRVXzk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796886786; v=1; x=1797491586;
+ b=YnJydehAFNovLw7Ao36UoA807kE4aqFezW6DOgE90LaPq9FzgECrDHIIIoESxmsp6oTkg8qB
+ qlFcawVHvSItamn9jDvIednZg6o8AwMc9IlJglQ4Iym8nHHoKt/rPxL09AipTZROD+xjYR1F4Jv
+ rv9AlqxEIvaRvOqdW+xm/TZg=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 004828d0b2695a51;
+	Thu, 10 Dec 2026 07:13:06 +0000
+X-Mizu-Trace-ID: 004828d0b2695a51
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 10 Dec 2026 07:13:03 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Balbir Singh <balbirs@nvidia.com>, akpm@linux-foundation.org
+CC: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org, bsingharora@gmail.com, oleg@redhat.com,
+ cyyzero16@gmail.com, thomas.orgis@uni-hamburg.de, shuah@kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BRFC_PATCH_0/3=5D_taskstats=3A_complete_TGID?=
+ =?US-ASCII?Q?_accounting_and_a_lifetime_task_counter=2C_v18?=
+In-Reply-To: <8214d1c2-7127-42fa-8c0b-4bb1a9e24b51@nvidia.com>
+References: <20261209162423.843454-1-bradley.morgan@linux.dev> <8214d1c2-7127-42fa-8c0b-4bb1a9e24b51@nvidia.com>
+Message-ID: <ABEB1750-2222-418C-B5C4-2F6ECA1774CC@linux.dev>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,240 +67,112 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On 10 December 2026 02:37:07 GMT, Balbir Singh <balbirs@nvidia.com> wrote:
+>On 12/10/26 3:24 AM, Bradley Morgan wrote:
+>> Hi all,
+>> 
+>> So this is a RFC, not a PATCH series yet. Dont apply it as is.
+>> The semantics are the bit I need shooting down first, before
+>> this becomes a real series.
+>> 
+>> It picks up the March thread from Thomas Orgis and Yiyang Chen.
+>> Thomas wants a counter for total tasks over the group lifetime,
+>> plus the missing fields filled, so he can get per process CPU,
+>> memory and IO from TGID exit datasets alone instead of counting
+>> every thread himself. Yiyang said in March that his retention
+>> patch only covered ac_etime, ac_utime, ac_stime, nvcsw, nivcsw
+>> and delay accounting, and adding the other fields makes sense as
+>> a follow up, with a minor refactor to reuse the PID accounting
+>> code.
+>> 
+>> Link: https://lkml.indiana.edu/2603.3/10973.html
+>> Link: https://lkml.indiana.edu/2603.3/13249.html
+>> 
+>> You would be wondering why the TGID record is still thin. Right
+>> now, in torvalds HEAD at b83b037f934ea2bca81cc159e11e6814bb435ac7,
+>> tgid_stats_add_task() only accumulates delay accounting plus
+>> ac_etime, ac_utime, ac_stime, nvcsw and nivcsw. The PID path fills
+>> a lot more through bacct_add_tsk() and xacct_add_tsk() and
+>> exe_add_tsk(), and none of that reaches the TGID record. So a TGID
+>> query or exit notification still has zero in ac_minflt, ac_majflt,
+>> coremem, virtmem, the highwater marks, the read and write stats,
+>> and ac_exe_dev and ac_exe_inode. TASKSTATS_VERSION is 17, and
+>> there is no lifetime counter field anywhere in struct taskstats.
+>> Thats the gap, or something.
+>> 
+>
+>We intended tgid to be accumulative for time/ctxsw stats. The core idea
+>documented in taskstats documentation was
+>
+>"When a user queries to get per-tgid data, the sum of all other live
+>threads in
+>the group is added up and added to the accumulated total for previously
+>exited
+>threads of the same thread group."
+>
+>
+>
+>
+>> Patch 1 adds __u64 ac_tgid_tasks at the end of struct taskstats
+>> and bumps TASKSTATS_VERSION to 18, in include/uapi/linux/taskstats.h
+>> and in the tools copy, which is identical to it. Patch 2 fills
+>> the missing fields in tgid_stats_add_task(). Patch 3 extends the
+>> selftest in tools/testing/selftests/acct/ to pin the new fields
+>> down, version, counter, and group walltime, on top of the existing
+>> CPU non regression check.
+>> 
+>> The semantics, so you can shoot them down now. Counter counts
+>> threads ever created in the group, not threads exited. That is
+>> what Thomas asked for, and it is the number that lets him get
+>> tasks per process from a TGID exit dataset alone. Highwater is a
+>> max across the group, a sum would be nonsense here, and it
+>> matches how the 2007 code treated it. Coremem, virtmem and the
+>> IO stats are sums, same as the PID path does per task. Exe dev
+>> and inode come from the group leader, that is the process binary,
+>> and it is the only exe a thread group has. Group walltime in
+>> ac_tgetime is set from the group leader, not summed, every thread
+>> in the group shares the same leader so the value is the same
+>> whichever thread sets it.
+>> 
+>> One thing I cant work out, and id rather ask than guess. The exe
+>> and highwater reads use get_task_mm() and get_task_exe_file()
+>> under the siglock in fill_tgid_exit() and under the sighand lock
+>> in fill_stats_for_tgid(). The mm is still alive at both points,
+>> taskstats runs before exit_mm() in do_exit(), and the exe file
+>> ref is held by the mm, so neither put should be the last one.
+>> But is that safe enough under those locks, or does the capture
+>> need a different point? If it needs to move, say so and I will
+>> move it.
+>> 
+>> I left the identity fields out on purpose, so the series stays
+>> small. ac_uid, ac_gid, ac_pid, ac_ppid, ac_comm, ac_btime and the
+>> scaled delay max and min handling are not touched here. The delay
+>> max and min assignment in delayacct_add_tsk() is already being
+>> looked at separately. If you want any of the identity fields in
+>> the TGID record too, tell me and I will add them.
+>> 
+>> If this shape is ok I will send it as a PATCH series with the
+>> selftest first. If the counter should count something else, or
+>> the highwater should work differently, say so now and I will
+>> rework it before any code goes out as a PATCH.
+>> 
+>Let me review the patches, how do we account for threads that exited the
+>group
+>in the _tgid stats for the remaining bits?
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
 
-- [Medium] This patch changes the selftest's exit-code contract, and the
-  commit message does not mention it.
-- [Low] The commit message body contains series-revision and review-round
-  material that will mean nothing in permanent git history: "passed on…
-- [Low] The IPv4 ERSPAN variant (tos_ttl=cos) configures the erspan
-  device with a fixed outer `tos 0x20 ttl 64` (setup(), lines 108-111).
-- [Low] check_cos() reads the capture with a plain command-substitution
-  assignment, `match=$(tcpdump -nr "$pcap" "${ip}[$offset] >> 5 = $cos"…
+ Same stuff as time and ctxsw. Dead threads are counted once at exit into
+ signal->stats, live threads are added on each query into a copy that is
+ never written back. Exe is leader only, highwater is a max..
 
---
 
-selftests: net: extend l2_tos_ttl_inherit to cover ERSPAN and keyed ip6gretap
+>
+>Balbir
+>
 
-This commit extends l2_tos_ttl_inherit.sh to cover keyed ip6gretap and
-ERSPAN v1/v2 over IPv4 and IPv6. It checks outer TOS/TTL inheritance and
-the ERSPAN COS. It also rewrites the capture logic to build tcpdump
-filters from the headers in each case, and saves the packet to a pcap
-file for inspection.
-
-Link: https://lore.kernel.org/netdev/10c07f01-a7dc-452b-be1c-025a8ba28936@westermo.com/
-
-> The existing 72 cases passed on the tested base (3a3cf3118f1f) and
-> with v8. On that base the new cases reported two inheritance failures
-> on keyed ip6gretap, four inheritance failures on ip6erspan, and four
-> COS failures for each outer family when the inner family differed. All
-> 28 new checks passed with v8. On net-next d61ae230f2f0, the
-> base passed 86/100 and the full v9 series passed 100/100.
-
-[Severity: Low]
-
-This isn't a bug, but the v8 and v9 references won't mean anything once
-this is in git history. Could the version-specific test results go below
-the --- line or into the cover letter?
-
-The changelog also doesn't say which kernel changes the new checks need
-in order to pass. These are the earlier patches in this series:
-
-  erspan: take the COS from the mirrored frame, not from the tunnel family
-  ip6_gre: classify the inner packet once on transmit
-  ip6_gre: use the inner protocol for ip6erspan xmit and the MTU floor
-
-Could those be named? Someone backporting only this selftest would then
-know why 14 of the 100 checks fail without them.
-
-> diff --git a/tools/testing/selftests/net/l2_tos_ttl_inherit.sh b/tools/testing/selftests/net/l2_tos_ttl_inherit.sh
-> index f11756e7df2f9..64afc91531153 100755
-> --- a/tools/testing/selftests/net/l2_tos_ttl_inherit.sh
-> +++ b/tools/testing/selftests/net/l2_tos_ttl_inherit.sh
-
-[ ... ]
-
-> @@ -104,6 +121,7 @@ setup() {
->  	# Create netns NS0 and NS1 and connect them with a veth pair
->  	ip netns add "${NS0}"
->  	ip netns add "${NS1}"
-> +	ERR=1
->  	ip link add name veth0 netns "${NS0}" type veth \
->  		peer name veth1 netns "${NS1}"
-
-[ ... ]
-
-> @@ -111,53 +129,57 @@ setup() {
-
-[ ... ]
-
-> +	if ! error=$(add_tunnel "$NS0" tep0 "$kind" "$addr1" "$addr2" "$@" 2>&1); then
-> +		case "$type" in
-> +		gre-key|erspan1|erspan2)
-> +			case "$error" in
-> +			*"not supported"*|*"Unknown device type"*|*"is unknown"*)
-> +				skip_variant=true
-> +				printf '   SKIP │ %s\n' "$error"
-> +				return
-> +				;;
-> +			esac
-> +			;;
-> +		esac
-> +		echo "$error" >&2
-> +		exit 1
->  	fi
-> +	add_tunnel "$NS1" tep1 "$kind" "$addr2" "$addr1" "$@"
-
-[Severity: Medium]
-
-Does this change the exit code when the environment lacks a needed
-driver?
-
-Before this patch, ERR=4 was set once at the top of the script and only
-overwritten after all the loops. A set -e abort in setup(), or a SIGINT
-through interrupted(), therefore exited with 4 (skip). setup() now sets
-ERR=1 right after ip netns add, so those same paths exit with 1 (fail).
-That includes Ctrl-C.
-
-The new skip handling after add_tunnel() only covers gre-key, erspan1
-and erspan2. For gre, vxlan and geneve, a "not supported" or "Unknown
-device type" error falls through to exit 1.
-
-The only module guard for the existing cases is in the main loop:
-
-	if ! modprobe "$type" 2>/dev/null; then
-
-For type=gre this loads gre.ko, the GRE demux (gre-y := gre_demux.o). It
-does not load ip_gre or ip6_gre.
-
-Take a kernel with CONFIG_NET_IPGRE_DEMUX but with CONFIG_NET_IPGRE=n or
-CONFIG_IPV6_GRE=n. Wouldn't gretap or ip6gretap creation fail here and
-exit 1, so that none of the later vxlan, geneve and ERSPAN cases run?
-
-The same seems to apply to a missing veth or 8021q driver, and to
-CONFIG_IPV6=n for the outer=6 address setup.
-tools/testing/selftests/net/config enables all of these, so standard
-netdev CI should not hit this. Partial-config kernels would.
-
-The final block also changes:
-
-	if $failed; then
-		ERR=1
-	elif $tested; then
-		ERR=0
-	else
-		ERR=4
-	fi
-
-A run where no case executed now reports skip instead of pass. That may
-be an improvement. Could the commit message mention these exit-code
-changes?
-
-[ ... ]
-
-> @@ -189,6 +211,91 @@ setup() {
-
-[ ... ]
-
-> +# Query the same captured request even when its COS differs from the expected one.
-> +check_cos()
-> +{
-> +	local outer=$1 ip=ip offset=30 cos match
-> +	if [ "$outer" = 6 ]; then
-> +		ip=ip6
-> +		offset=50
-> +	fi
-> +	# Outer IP (20 or 40), GRE with sequence (8), third ERSPAN byte.
-> +	# Try the expected value first; decode other values for the failure message.
-> +	for cos in 5 0 1 2 3 4 6 7; do
-> +		match=$(tcpdump -nr "$pcap" "${ip}[$offset] >> 5 = $cos" 2>/dev/null)
-
-[Severity: Low]
-
-Can a tcpdump read failure here abort the whole script?
-
-set -e is active, and check_cos() is called as a plain command. An
-assignment-only command takes the exit status of its command
-substitution. If tcpdump -r exits non-zero, the script exits with ERR=1
-from inside check_cos(). The table is left unfinished and the remaining
-cases don't run.
-
-The non-COS path in verify() reads the same capture through a pipeline:
-
-	out=$(tcpdump -n -v -r "$pcap" 2>/dev/null | head -n 1)
-
-There the exit status comes from head, so the same failure gives an
-empty result and a "FAIL" row. Should the two reads handle errors the
-same way, for example with match=$(...) || true?
-
-Whether this triggers depends on the environment. One case could be a
-confined tcpdump, such as an AppArmor profile that won't let it open the
-mktemp path. I could not confirm that from the tree.
-
-> +		if [ -n "$match" ]; then
-> +			if [ "$cos" = 5 ]; then
-
-[ ... ]
-
-> @@ -207,143 +314,34 @@ verify() {
-
-[ ... ]
-
-> +	if [ "$tos_ttl" = cos ]; then
-> +		check_cos "$outer"
-> +		return
-> +	fi
-
-[Severity: Low]
-
-setup() gives the IPv4 ERSPAN cos variant a fixed outer TOS. The aim is
-to tell an inner-derived COS apart from an outer-derived one:
-
-	if [ "$tos_ttl" = "cos" ]; then
-		# The COS must follow the inner DS field even with fixed outer TOS.
-		test_tos=0x20
-		test_ttl=64
-	fi
-
-This path returns right after check_cos(), so the captured outer header
-is never checked for TOS 0x20 and TTL 64. Suppose the fixed TOS were not
-applied and the outer TOS ended up as 0xb8. A COS taken from the outer
-header would then also be 5. Wouldn't check_cos() still print "COS 5 OK"?
-
-The new main loop also runs only one mode per outer family:
-
-		tos_ttl=inherit
-		[ "$outer" = 6 ] || tos_ttl=cos
-		skip_variant=false
-		for inner in 4 6; do
-
-As a result:
-
-  IPv4 ERSPAN outer TOS/TTL inheritance is never exercised.
-  IPv6 ERSPAN with a fixed tclass is never exercised.
-  In the IPv6 runs the outer TC equals the inner DS (0xb8), so the COS
-  check can't tell inner from outer there either.
-  None of the new types sends the ARP ('other') payload.
-
-This covers less than the header comment says. The comment has "Check
-outer TOS and TTL, and the COS in the ERSPAN header", and it keeps the
-existing lines about 'other'(ARP) payloads and forced outer fields.
-Could the cos variant also check the fixed outer fields, or could the
-header comment be narrowed?
-
-> +	out=$(tcpdump -n -v -r "$pcap" 2>/dev/null | head -n 1)
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208033824.215908-1-littlesmilingcloud%40gmail.com
+--- Thanks!
