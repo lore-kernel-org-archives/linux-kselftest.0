@@ -1,100 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796927689;
-	b=kSaqDjF347RikC0NyIeokeklH7D6Mlsc9ha8SPWYjjG8rFgvyqYaR3unklm0OSlILh6G
-	 btSDL1TqxY4E21flPBxMEkLpi2lISuBgP7rAy2wYHrIHgHMK3j04OJavWFL39yd9P6Z/Z
-	 5MA/jCEqYD+o3WJYq56+aRP3u0AtA7aBZpIB4unNkvi+GXviXDZoRaFHBsv20V5UA5Onc
-	 XQDZZgz8Yc5+umE/xRC8yGLzxVg8QDhJAJKKn8dvlzKRi2iYexh4af8tE3Y0ny5KihYDy
-	 mceeKWjrRj+VKvW4CSZNHn62cyk3HSA54Y+MrvNnDno5lCJo3/aQXlrX0QN/uzx4zFQ==
+	t=1796928009;
+	b=bM1tQbxVm+c44G45Y/TafA5RkHUtJo5Vr+DhrWzV0mJquZH0yDGZoV+2299+GlkGQiKt
+	 2UYtDbExSSwoyE+U+r/PeNG7aNNwujqUvph8mTTJs8om0/vv9ayTKbrQiv/3ybg6/xV8e
+	 cCgVwjdIPkkGz8wH/MTb+U5NgMNiWJgSBKA5GMlpIH9dmFSpCZpKd9Q/LwSjpUW7ndrX7
+	 Xiut/i2isv6dDr6bLW5XJUAgtWwu/v+1SgmzjQRWHkHZ3WEAjUk9o6YfMAARVboEg8S/G
+	 bNfPp8vX7R+H5BZ65/ujogj9Aqrre+l8AVIncVPFcI2cZkARWx9LzHJrLz54NdNIxAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796927689;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
-	bh=s1HnVeUrJsw2CQRDu83OQe2ixzPhytk+XhDeo/YPb5o=;
-	b=I/7DT72QOmQcCOTNTIoBc8jOQe7GLayhVf4VSDCONeOW6NLgNX/FnWhe9D9y2PhvsYzw
-	 cwC8a1ROQPaHO8bQK6lup5NUD7sJ/grUOMEG+oTSyG7vynCXaD1ilXQa/cgoMb1OIsHak
-	 tOCvMI3tkvwNKH5nioCnJWamh1mThMQ6M6WzzEJQc49QTnCV/CnKQ0vlkioyMDFHsf4z7
-	 g44n/2a5oiUo2BfM39RwLNwRMIRO7HKl7Wya8enEqvFKUSwFvYPQUUYDO5cTv3jDG4gDx
-	 eEFHZiOwW/7WI2PDmEfEHNsNcwybMHrnwz98c3jGOIEOTtWFaJ5A0TaPYdHF96i9n1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928009;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cVBp+9QY5TydhvyQsDSbPcnZ7QAcNc6Mka1JrFnEykk=;
+	b=QJdJe4Vpt/OMXia8NABjKAzKNzeitZHYLHwOKiqKRkTHHCiL3V45B7rFJA+kEEjhFZH3
+	 ecTXpiaJmPfsA11ss3ClD0lt9+YWi+K9FR+m4OHPbD+HjEvaVy4+CDNohAeYUP43TIV5w
+	 GhlNLHO9q8tY+lE2hSFFeyL7Cn94q8xa7Fafm8piG5ja+DPh4Pn744eU5SxaSX5w1/Stz
+	 +H9QkHe/w8bfdIIu3FwPPKiGMxulxOWuFRBi7rraeT6VlrkhU/1FaxJq8OQYW6ErUcmL0
+	 qvKAiwFm7Si2sdQD2km8ijRpvRQo/78nH8mgEpdDBhLCMT/IMBpzZLCIJZ8gLZ5L5RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=kTDHMZd2;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOv7nX3t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0A2606A31A;
-	Thu, 10 Dec 2026 18:34:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B0A2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01192606A31D;
+	Thu, 10 Dec 2026 18:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=kTDHMZd2
-Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAHo6O3312041;
-	Thu, 10 Dec 2026 10:34:24 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=s1HnVeUrJsw
-	2CQRDu83OQe2ixzPhytk+XhDeo/YPb5o=; b=kTDHMZd2BBcp8BdSaVpUT7MVK1b
-	+mQkupu27Ez3IPmYhLKx1qYvvEDViSu/mp2RY0cZJXKLUwzYrUz48mA2wEpwmeKb
-	vgdYKPi9/9WB/rEjx56QE87O6aPBOhqvq9mwArI/wshHWs6JR1s4eQIv8kLilSYv
-	KbSqdn2/+/HNfMU9Zd0mq7RGuCM5FCNtmhArD1SWcCoXzJm2AUvNAYTs1tLgjX/R
-	HR4BkdYcxGKekNOQGqj7Ba+Aue1HaRwBIjs6Ln862LExcW9bOYhde6AAliEFxN5Y
-	OgKZvI/CizvBTOB2kP9P/Mq7yGKDJXgVn12HCduBW5Gnn5zK2TWNDbpoErw==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jfsq53dmy-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Thu, 10 Dec 2026 10:34:24 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
- (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 10 Dec
- 2026 18:34:23 +0000
-Date: Thu, 10 Dec 2026 10:34:17 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>,
-        Simon Horman <horms@kernel.org>, Jonathan Corbet
-	<corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Stefan Hajnoczi
-	<stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang
-	<jasowangio@gmail.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        Eugenio
- =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>,
-        Willem de Bruijn <willemb@google.com>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v8 5/7] vsock/virtio: support guest device
- network namespace
-Message-ID: <axrwqczsNnEiEUuK@devvm29614.prn0.facebook.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
- <170b397a-0ccb-43d0-9405-a496f873309d@rbox.co>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOv7nX3t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09E6C1F0092B;
+	Thu, 10 Dec 2026 18:39:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796928008;
+	bh=cVBp+9QY5TydhvyQsDSbPcnZ7QAcNc6Mka1JrFnEykk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NOv7nX3tJhDgzR8BF5jPD0aMKoCRgrkRHRBC08bXtuujEr6xmhU5O3KoWwNhasJwc
+	 5JvdHI7DO0DysF0A8ja12ReodzYU6DprsU6PsKdHHyR2QjDxFoKNReTtosGAEMiTOu
+	 /+o/GLARgPWCUfH5GnCeWSfcML5340C3+EVmSKdEDPuh7bieEd+tOgNff5iGg1wisH
+	 Rkju6s7GL8koEy+25x2AAoPjoMDC7u7A7adojXZHlLTLYIDqz8n5ejUD7qDWDxSQ+j
+	 27YLdkH5eqk0/MzEFjhbhJKxAQv6sVsj1F7QU1tYVjch7c6YR9boYUbp376OQnhHN8
+	 Ju8j+hRgttR6A==
+Date: Thu, 10 Dec 2026 18:39:47 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, 
+	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+	Andy Lutomirski <luto@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 1/4] uprobes/x86: Don't warn if the new trampoline
+ can't be unmapped
+Message-ID: <axrwVvcMM0ROzTFG@gremlin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,76 +82,64 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <170b397a-0ccb-43d0-9405-a496f873309d@rbox.co>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3MyBTYWx0ZWRfX4/8qOO1iqZGX
- SK89SWBaNFXv4aJ0JQ7h4KnAyNxZTaZQw1CasHS1GjaWJNQyFYmdKzcZ8XiDVgodI0XNZqPwLhm
- wdAUpUplbdZkJ0EfYyW5Sl72vinYxMY=
-X-Proofpoint-GUID: KpdvhlVFzDkHsI9th0afYGZLbZlSCXaO
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3MyBTYWx0ZWRfXw0PWwHPYgfnt
- 3o+c7OI07RwGSI3sbgdNDX58Ip0uyxG9Y9VHlTrtFcC03mZPooJHdQhwC1ZaW1pNcNYYtNDBC53
- 2aNK5UjVjykKhFqTQVvyqdaG6FbyVFl24/bLEeBSKxXG8CnBF3KfyVszcuwB78JP5R5RqXpexEF
- JnjR30EycN1Fl2hwT33Fo5gP1fmZRU52bKrq2bSVjmpgynY6gI0C+xcaaQLYAbGTOdQfG5hH2Ea
- ar0bfTquZwFUazob4om5k2bBEBuz2hQ0qxDHVZi2QWLYD+seo3CO+fuQApWJxsc/Pb7Z7PcVnkv
- tS6eMc11Qq3kbBwP5rT/hs+uNBbxfyhYGIkeltNiXM4eblzxeo5ZJ/lbcfy5qfM9/VUGv72tuzh
- Wlial7FRvQuO3kJwP8/atb7dfx+oV7wwHd44gSudF9Hi/ICdG2u2ylOBc+lMGZICWGt72iWtpRl
- y4/myMpZsb6B3VChnLA==
-X-Authority-Analysis: v=2.4 cv=SZdi5fRu c=1 sm=1 tr=0 ts=6b1af0b0 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=kkcUborcUVj0H7zxAXTl:22 a=uzMnLfzFRQa8NtwA5-oA:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-ORIG-GUID: KpdvhlVFzDkHsI9th0afYGZLbZlSCXaO
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+In-Reply-To: <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
 
-On Fri, Dec 04, 2026 at 08:06:36PM +0100, Michal Luczaj wrote:
-> On 12/1/26 02:06, Bobby Eshleman wrote:
-> 
-> >  bool virtio_transport_stream_allow(struct vsock_sock *vsk, u32 cid, u32 port)
-> >  {
-> > -	return vsock_net_mode_global(vsk);
-> > +	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
-> >  }
-> 
-> > @@ -616,7 +619,7 @@ virtio_transport_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
-> >  	struct virtio_vsock *vsock;
-> >  	bool seqpacket_allow;
-> >  
-> > -	if (!vsock_net_mode_global(vsk))
-> > +	if (!vsock_g2h_net_reachable(sock_net(sk_vsock(vsk))))
-> >  		return false;
-> 
-> I was comparing this with other transports and noticed
-> 
-> static bool vsock_loopback_stream_allow(struct vsock_sock *vsk, u32 cid,
-> 					u32 port)
-> {
-> 	return true;
-> }
-> 
-> static bool
-> vsock_loopback_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
-> {
-> 	return vsock_net_mode_global(vsk);
-> }
-> 
-> If I'm not mistaken, local-mode same-ns loopback stream is allowed, but
-> seqpacket is not. Just checking, was this the intention?
-> 
-> thanks,
-> Michal
+On Wed, Dec 09, 2026 at 07:32:54PM -0500, Chris Down wrote:
+> If swbp_optimize() fails, __arch_uprobe_optimize() unmaps the
+> trampoline it has just created. The next patch seals all special
+> mappings when CONFIG_MSEAL_SYSTEM_MAPPINGS is enabled, which includes
+> uprobe trampolines, and then this do_munmap() would fail with -EPERM
+> and warn a second time.
+>
+> Nothing is really leaked if the trampoline stays mapped, since
 
-Hey Michal,
+Really? The commit that established the WARN_ON_ONCE() is commit 07c308eb2bcf
+("uprobes/x86: Do not leak trampoline vma mapping on optimization failure")
+whose whole raison d'etre was to eliminate a leak.
 
-Totally thought I responded here but appears I did not, sorry for the
-delay.
+And this seems contradictory to the documented requirement of mseal sysmap (even
+though it's already incorrect in practice) that you're not allowed to remap or
+unmap special mappings over their lifetime, but here you now are in fact doing
+that and just hiding the error?
 
-Yes this is not right... both should return true. This should be a fix
-for the original host/loopback ns series... would you like to submit it
-or would you prefer that I do?
+That seems broken?
 
-Best,
-Bobby
+> get_uprobe_trampoline() reuses any existing trampoline which is in
+> reach of the probe. The failed optimisation has already warned as
+> well, so let's just drop the warning on do_munmap().
+
+But the warning is now a direct product of this not being sealed?
+
+This feels like a lazy fix - honestly I think the series must actually establish
+the invariant that mseal sysmaps was supposed to have, i.e. figure out a way not
+to unmap if you really want something sealed, or if it's sensible to unmap, then
+don't seal.
+
+>
+> Reviewed-by: Jeff Xu <jeffxu@google.com>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  arch/x86/kernel/uprobes.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
+> index fc07bcd0f462..f3e99ec2c635 100644
+> --- a/arch/x86/kernel/uprobes.c
+> +++ b/arch/x86/kernel/uprobes.c
+> @@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
+>  		return PTR_ERR(tramp);
+>  	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
+>  	if (WARN_ON_ONCE(ret) && new_mapping)
+> -		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
+> +		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
+>  	return ret;
+>  }
+>
+> --
+> 2.56.1
+>
+
+--
+Cheers, Lorenzo
