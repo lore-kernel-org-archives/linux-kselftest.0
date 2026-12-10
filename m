@@ -1,113 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796865345;
-	b=w5KPdrG84ciR3soTTFbcvIMNW8KgNWkMWB53TqMLSkMjvrIK7Aq64IlUiZg80nTTXPY5
-	 bhAoP8AVt/5Vy20Unr7FXhhuN9uo2GVTvn+rRI7JRhwCBKo03aBFdEJL50zAEfcJDE5N3
-	 ZJA+1tO4EkKKqJ8ZQKdMOUeDzc09vjEi87zwXPmfzs9/LuilqFzzTyt0FUe2kPyPyv9JP
-	 8EzjmAci8SkvnjzGKETDgQ0M1xg+6/W0ATz2sX4CgvIEb2ZGH3Ry2rVPYdehtJUUfl6Ev
-	 1u7rXFdLyZQ/gl0jLCPJyOZ8MxOvsaQ0FXuQAcSwCb7EIYVPbe/7UTqFDFWoFiwmrjw==
+	t=1796865949;
+	b=MtJNNLn0OKG9cvrVAkOLca+T7FMeBC6Wg02gi/FQqH0ZMxwIXAzkrrrCSA7cSBrrjW4C
+	 1fTXMkE52wfMvtC7udDAkwzfy71PDQDXgRzUJU6cL2y53J+p0mezmz+a1w0n3pjPiid08
+	 rkZvU6ZRFI7YfTuWFcTLZ0qUG36+RKl6btX0Z+n1FZeXj0WM68P7L/rOQ7QAEU+IrzoPk
+	 y4a70XT7O2NWPO1wEBW1UFmZdCEvvUWs1rb0NPB/g/UfrJub3FEGtirbqIrkxrdBP2nox
+	 50xFaOsBhH3GXGC1Pd7Y4QcF7wIkoJYzXdne7GqzvtpKOtCMUu6E9dwBwvam51lsdvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796865345;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=rraA9oCv8vJlrBHchA9Y/7rYzrzNqY/mUzY15ohOy18=;
-	b=pB7+OvtRL5NxHw80ZInwENSjPdQSjFkMA+bcB80uU9bjbnNpRpNgSCuQxe6/PFDrbGTM
-	 u0YLJSG1soe8nRFn3pU2AgWB04BqcZNSn887r4WxvRVMjGLd1dBPL18kGqIO+1NUR1hdw
-	 /cbdOwaTpiDUiC+zHH6ruWgylqXL3InaEdXA4wa7efxwbqYR+1ePlvJ1AWtwN+isEtSb8
-	 ZeYIRWPKKxHYVe6PRzD+n5pVt9UwU3T9xfPSC8bTOJ1Bu7ol+EmOtd06fg59zhO+k0fHl
-	 5366cpPjGEvrKD+kIG4/LfqxQKtra8atY9B1I2WcvR+H4gBf35S/u7iLGHyWQtnVbRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796865949;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=uFgq2axWSLR1TgTyJabFJAYPV84rFLHBxvKP6hj9HbU=;
+	b=Vr0e8TrJM7v5upakcdPKTdY/4WG51GYpJEmy7SiAPVioemnhMOTaekDVftrAxd2LfuRO
+	 OX0X1vIocoSEjdtKaOu0+RAjY+Ra/6R2E1OvjVY/48BxoyAdz8O8uCat7Xn1hFm/tBsZ4
+	 jXCoEdhW8ITwQnj4KmW5soRSDmcf+urakoRCrGM1qRs/7igdeNI+blmSPQu9+MbRZr7vT
+	 NbQym69wrWKgMEIU5U1Sg2FtypYUNSD2LGvKapvVm2ZmOtxeorQtPKETtKAas1wvY9MTY
+	 CYdn7jhyZoQlwKQL6PqzzNTqxePqqzP5g4NQOBlqd8uJYOLHUOPRQ4UNTPkC4MZKRqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fgEAvc6K;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=g9iWs9+g;
+	arc=none smtp.remote-ip=95.215.58.1
+Received: from mta1.migadu.com (out-1.mta1.migadu.com [95.215.58.1])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77235606A31A;
-	Thu, 10 Dec 2026 01:15:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77235606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFD8606A31A
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 01:25:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCFD8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fgEAvc6K
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 2008F40E026E;
-	Thu, 10 Dec 2026 01:15:42 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id LAeMGzo0KwKI; Thu, 10 Dec 2026 01:15:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796865339; bh=rraA9oCv8vJlrBHchA9Y/7rYzrzNqY/mUzY15ohOy18=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=fgEAvc6K3z5DB9uKBYbit4M7IWIyt4SWYvOZU1ItpsNRj6LYvIFJbjjgw4DP5LXED
-	 VIdItMwpqenyX1QfE6NHd+Yp/p6HecaEMpbbdAYyQxTSORBfgLDFRWAVJR60RQUGmQ
-	 51PlqOZGwbsc+A4mxpUJTMI3W/T0Qbf6m6m1/f6DOJE7hyNBREsUNs1EMkQDAftGn2
-	 Yp8uT0dZuGxdG3Pr11XCX97hdDNyjdTNlkZ2WJFnVHHGpexZUCiUb189bhZgK0awaQ
-	 ED/kfA8icBTQIWsDCEHi7mAhwcRb001V3zR59vfG0XMecd347vzPTSifYlWADdnj3L
-	 jcdDrRNFjkC2cuWtdE2S4sWsIKqNzDLxqROhbSSLT3KvuFn7HGpuh3wHUTzK42+YWH
-	 8i4KpMA6YNc35+dv/91xy0m4Dy52MZ3u2oYorAB9xlTLje4YbMyxleTT3BLbgiU2Xq
-	 NWkHCKq3TLfzmcnbeurvYh++kg2IdkSH/933qH3aYINiA+xHvTKD6ugQIkk4kx1dHh
-	 daJuidm7cU05fPoMH4fPSGwLqjBbZ3dQLe1ipcm17y0F8oCOI098Q4ywVnlJTVe1C3
-	 oUBYLo4o/8m0kpP51uF7LLARyz2V7I7xv39hikrr6tKxzq5YeDC/z+AGaHkcrZqW8S
-	 70ed0xcOV2mVT6vsU6uYAbWs=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 89FE340E0222;
-	Thu, 10 Dec 2026 01:14:38 +0000 (UTC)
-Date: Wed, 9 Dec 2026 17:14:35 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261210011435.GEaxn8-_6tQQ_eWdIa@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <axn7JSK4riZF-vUz@chrisdown.name>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=g9iWs9+g
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=wQvPgksd9Fd7uKwaED8yznbn0LBF09VHdbDM6Zg/9H8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796865946; v=1; x=1797470746;
+ b=g9iWs9+gXBqXbJnljceQvX3gCW+aGWu3829EwqYc05ffNpF85L5VSNo4SxR1i3XLKfxfBX5a
+ 8dwWBm0hgypGGZtE3xwDioelYFc27lMsnBQfoP7I/tH2INYtlAo6oylRMxA7aoMM+PNPmKWSypE
+ 0e6A3pJh7VIViA6LCDOYCkDo=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1366833c910e53e4;
+	Thu, 10 Dec 2026 01:25:46 +0000
+X-Mizu-Trace-ID: 1366833c910e53e4
+X-Migadu-Flow: FLOW_OUT
+From: Hongfu Li <hongfu.li@linux.dev>
+Subject: [PATCH 0/4] selftests: cgroup: fix error handling in
+ test_memcontrol
+Date: Thu, 10 Dec 2026 09:25:31 +0800
+Message-Id: <20261210-for-selftests-cgroup-v1-0-b433dc24dcbe@kylinos.cn>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -117,27 +61,57 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <axn7JSK4riZF-vUz@chrisdown.name>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCQAxG4auUrA20g0jrVcSFxj81Ip2STEUov
+ bujLr/FeysF3BB0bFZyvCwsTxXdriG5X6YRbLdqSm06dKntWbNz4KkFUYJl9LzMDBkgstehV1B
+ NZ4fa+7c9nf+O5fqAlO+Ltu0DItLRe3gAAAA=
+X-Change-ID: 20261208-for-selftests-cgroup-ec9ecc4f98fe
+To: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+ Tejun Heo <tj@kernel.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Shuah Khan <shuah@kernel.org>, Mike Rapoport <rppt@linux.vnet.ibm.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Haifeng Xu <haifeng.xu@shopee.com>
+Cc: hongfu.li@linux.dev, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Hongfu Li <lihongfu@kylinos.cn>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796865939; l=1094;
+ i=lihongfu@kylinos.cn; s=20260915; h=from:subject:message-id;
+ bh=wQvPgksd9Fd7uKwaED8yznbn0LBF09VHdbDM6Zg/9H8=;
+ b=HKPeXOh3KoV4UqSUun/mrJZOEKPdUB0PIil5Afyjjse86v+Xd2p61k6pmxqlSMztvFjatHXKA
+ LN3mR0lp79uAa/q+mG4kO2zaAxlytLopdqnRNaBzVEVEUezICp9DCMX
+X-Developer-Key: i=lihongfu@kylinos.cn; a=ed25519;
+ pk=rUpDSpB3neoNZRlGG6dHlFb3RepiJakcev+ucyqaZzw=
 
-On Wed, Dec 09, 2026 at 08:06:45PM -0500, Chris Down wrote:
-> Hi Boris,
-> 
-> Borislav Petkov writes:
-> >Please stop spamming!
-> 
-> Fair enough, sorry about that. v4 only changed one line in patch 1 after
-> Oleg's review, and I should have held it back until v3 had been out for
-> a week instead of resending two days later.
-> 
-> I'll leave v4 alone now and won't send anything else for this series
-> until it has had at least a week of review.
+This series fixes error-handling bugs in test_memcontrol.c. When a
+read or a syscall fails, the error is lost and the test reports a
+pass, hangs instead of failing, or fails for the wrong reason. No
+test expectation is changed.
 
-Thanks!
+Patches:
+1/4 keep the 50M charge comparisons signed
+2/4 stop sending uninitialized stack memory from tcp_server()
+3/4 fail when the initial memory.current read fails
+4/4 report failure when socket() fails in tcp_client()
 
--- 
-Regards/Gruss,
-    Boris.
+---
+Hongfu Li (4):
+      selftests: cgroup: fix unsigned comparison in the 50M charge checks
+      selftests: cgroup: stop sending uninitialized stack memory in tcp_server()
+      selftests: cgroup: check the initial memory.current read in tcp_client()
+      selftests: cgroup: don't report success when socket() fails in tcp_client()
 
-https://people.kernel.org/tglx/notes-about-netiquette
+ tools/testing/selftests/cgroup/test_memcontrol.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+---
+base-commit: 6cce17ffe54a9fdcadbadfd59c00de7ac2cba25d
+change-id: 20261208-for-selftests-cgroup-ec9ecc4f98fe
+
+Best regards,
+--  
+Hongfu Li <lihongfu@kylinos.cn>
+
