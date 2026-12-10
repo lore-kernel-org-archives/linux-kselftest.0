@@ -1,97 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931563;
-	b=lwPEwOVBjxCDejdtZXyaRKTfJZV69pUykv4zKje3rZjQb+VF7DM3fxi7mK4UusP63UHy
-	 Akeita4d/HlfU2kHMj/xxPuooZcV8+EqyKZixBXCkVsubt1Pz7G+DtTQz4ztlf0i5Uklo
-	 fPF417kCxENy1fPGDJzbs+TGTB15PPP7DB6bwl01Bf64QDopev1/JmJhna3HT1ufyPQUS
-	 ynM1qVbGNJqgCgVygDJDe/4MmG25+zGQJUUXbetw+Nf9kSr9pSOUmNwzQQ6mqh+2NmpFt
-	 oWqWLOB+KrH5qEnWLyVJGKOVx152ZEtTffaGfb+kEkEPOZPULJsCkpa8gfizTZj1nYg==
+	t=1796931587;
+	b=fs0DIhOMLo1nkdmoQskYIGP/4osOXeUJxSrwG4BVnO0VSGix3EJ5S+y0YUlYeR059u5c
+	 W08Hzs/QfkisNZQ+vKJOgOJKEZtkD8aWgYLe/XQZ34ne9EfN4/WyN8sdA244SRafB0Oyh
+	 F5KbEF+xYDQqzxov5G+U/pUyJNKSzhmQhb1M+1IgWcsrWSSV1gqPt75NqIWVa78gLqZm1
+	 WF0NpQvlUppE8prLn7MLZ8XQKoxJCqq4dmZti2BT48vQJQR9lG9jdf+rixb4dPdmWoNd7
+	 j1bce2bLpVf60Nzeysy7hh1qi2u5jQ2B3FerJxZ7lZ+5BWdG009vCpKpBcqMRC+IYkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931563;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Yu7+ao+q89Hb0aNO9+BbJZYBbWYEQnYb/6ZYaEqJO/w=;
-	b=3cTIfJZRpX/qKeY+7QmrTJXqX9SROVC9cqXif3La0qvpXT2JH4nyf/zv3avCUSqNcdlq
-	 AU/IDxPxlfsViKK+vKJt/HM4Tw3zpQTPLXKPAgRXJ2p2A91vY9gSyxe1QvDX5eH5nwv+o
-	 BFRYWODP3TdYsNqKAWjVuwHVhf9pN/gIHevU+zSPZ7CrQ0gvpiMlBksdD/kDl87WzKWvW
-	 phczb9GkhLNrCyxDLotuLOg2wGFBcL7mihrb3xzsmPQ03Jrkpm+lT5eF9wWYCpg7Bbqwz
-	 xR/proq2jx5m4Xo5No9DVTrdaCPek3P6QZRsZbigQcTddUubBMT3UH56w1o3vnfCD9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931587;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=uQ+yLfMl3eI+hBHnbfLh6P9+H7aLQPl4ZxvUYrZYj5E=;
+	b=GUJ8Boo867dzOqpZkfiyAUE/DLwO7mfrW6PY3/RBkcZkxI632QNfZymJB7yQfQxmyDlK
+	 RQ5OoG0REWSN6BMqplM4pr4OAjqsj+NuthvXDFmXpcDp/6jG/6JWAM1Reh7hr8clK5wgv
+	 O9eM1NyrIu93EUk6N+VSmISmytNgTCNqVx1/I01tUHo1V5G727x59oUpxC1PPAljOx2yL
+	 8X9yz9scWuwOsy5j/Ce/nxeJAzKoBWaCjFszgk312kbI6YRgFzX32ZuTN7mvXUNsPDW2D
+	 JwQZQ/aMCx4bN3oR2WnAjj2ahcb3Vp8OKDvmdaAz/EjroGF7HiNcEYVJeE3o4NqwdpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IWF4TFRo;
-	arc=none smtp.remote-ip=74.125.227.138
-Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jBabeXxZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C99D606A31D
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 19:39:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C99D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C055E606A329;
+	Thu, 10 Dec 2026 19:39:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IWF4TFRo
-Received: by mail-pj2-f10.google.com with SMTP id d9443c01a7336-2effa00323fso280125ad.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 11:39:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796931562; x=1797536362; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Yu7+ao+q89Hb0aNO9+BbJZYBbWYEQnYb/6ZYaEqJO/w=;
-        b=IWF4TFRoQX10avw5PQHerrE/BdD4qhCS5icUJ8Moi2Ya5CHGWDg83w0Oo0fyioAtfD
-         e7+xzqbJ2rBpSS9NTFhdVLFKJAXm9/sAHG2kAuWjUZQOqSaRiXK+nq1EDV1cqNldeTUW
-         jy4WA+f/zAc6SZ8K52dkKfrapPPz2RVsSxUcDHFzfXpKtX09gAplr7asQW4DPbUOXYuy
-         GX18YSE5R/r8i+dKrcnGlj1F810YIJMxx1Va60pLYhh5y23C/y9Pcsyz/SN64ub2GYSo
-         K0qCE5bp14O28iT766WQOVF50K6bsIQDWbShL3dPTmP7RPVE1bSW3weP5hivXzflxIda
-         BNbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796931562; x=1797536362;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Yu7+ao+q89Hb0aNO9+BbJZYBbWYEQnYb/6ZYaEqJO/w=;
-        b=S8IDxyVLkEkXqlWlTv1iXhW7un7uZPTRq+jCfthxSYn4PAIvRhivXh2DNKth9xsaro
-         XUEWo2cnwiJ6IjCZlhHbs4nE1VAwlStbs1un5LtbLSk3iHbBfSS6EuGUGUnWMnujlNqJ
-         ojfFqkC4sYlavDO5aK7Xu5MUMMUnFP+BJ9mdoTJ+9tYpom0cFKxivcG2WQhEXoLd9VLN
-         ssvSiMVc4qag6qh+b2Hg4SbB3lh9AREIOJvWnJ2cEgd9DZAGAGX0iBk4TSt9X1/neCx9
-         MJbtvg5y/thoriLVmCs5sG5fPctJvCM0utnou6lSQkJ5Hll0s2Dokplr/iynhqXgddpW
-         YcWA==
-X-Forwarded-Encrypted: i=1; AL+hErFxRmxR74P6X9dwU5ubfGu2rFNjJmQqQNLEaVgAhMyy7ZD0m5gtGKlRqWyOfPwijy1Y9r8x6cx2PhFo5W0heDE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHkd9jpiBG4IBLrc24oFDZ5o6Nb1QGcOmsftlNdZyuy7YMvZLj7
-	mKdKBMIpjK3xT6PA5thno3Js3vm5Q3Xv3ChfNYxr+GTjseMGG0Z8RY2B
-X-Gm-Gg: AZFdTZcXBYITz0+j2biVY4EzskdYiymDiGUIkrl7GfvN1rTj/QYInAp3jyRTtC3eqCu
-	mkahabvMATUqG5Kc/L3IRRTSR3bayYPWexktS6z0F90dxesFfzzy9H2kysyQG414bCkBnYUx6Fi
-	Kao5QVGnOBCkvcMqjvUb2E9FgGa5PiP/4Ng00gntC+055vgRMRDkJxoGuKtYeNTcjpqC0+yyO06
-	4/zk4EVizAqOu+RHytP0m3HPbb0j9dGY6+5D+BYLSsrjBpCZDkFf3vogUnHJcqBCs6NhLwFMOuz
-	XXXQuKKb4Eo1ci6Fc1nSopJqq5DlWg/az1sctfuYrf2qI6w1hHJErRRn8sPlh5B7N7P478Nbop6
-	HDqTUp7pWkKnA026YcDYoZ9bhnIicPkH4irLCQJaktcen74kngS3xogm4kuHy5e7TIFFQJSgeZE
-	qQWcknJY0gE3wMZ5u7Ca8Z6agprWZND52RrOYweaLXBmvwKZD5sJS4gakWmpew38Cjkjx6dquR+
-	aDxfwHs5HmRXWlagfyLapSS4blG5ouCL+bcsaJko/zaUr6NLjoDJR0F+dIvuu+mHCOPmnFU8oWu
-	1RR3HDC31TLkJfUD1lhnH8SVSBJ/IpPQCxl7cL5tKqllgJvS/5/J1VPwTbs1VsEU
-X-Received: by 2002:a17:903:fa3:b0:2f0:a814:80a2 with SMTP id d9443c01a7336-2f47ba084d2mr4198585ad.47.1796931562513;
-        Thu, 10 Dec 2026 11:39:22 -0800 (PST)
-Received: from mac ([117.185.177.57])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9910f5sm184665ad.37.2026.12.10.11.39.18
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 11:39:21 -0800 (PST)
-From: mahuixin <enjoyyourlife615@gmail.com>
-To: tj@kernel.org,
-	hannes@cmpxchg.org,
-	mkoutny@suse.com
-Cc: shuah@kernel.org,
-	roman.gushchin@linux.dev,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH v3] selftests/cgroup: wait for fresh freezer migration events
-Date: Fri, 11 Dec 2026 03:39:07 +0800
-Message-ID: <20261210193907.15902-1-enjoyyourlife615@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261210185848.12611-1-enjoyyourlife615@gmail.com>
-References: <20261210185848.12611-1-enjoyyourlife615@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jBabeXxZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A44B1F0092B;
+	Thu, 10 Dec 2026 19:39:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796931587;
+	bh=uQ+yLfMl3eI+hBHnbfLh6P9+H7aLQPl4ZxvUYrZYj5E=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=jBabeXxZicc89oK61haxHB5F45JsGSO+PnY+e+PK51iLMMwv+f9ZBcKUlZZxOtxJN
+	 COTfDOCSz+ObyBnPvM4j66CwNSGJyWBKhnO4D+syxcgp9rvcOi5CweFd1hTvZwR95S
+	 X1Occ1nkxJk3+9UuoeD7M08uLiI95DpqYsH7sEnibCwD9/+Uk8CXAqGYHW2Dc8bPqz
+	 kp2PA/PFgFBkJ2R2AR7/vBdfxFa7urQegg06fDCeqJph0oIUKYowAwPGxX3v85KRJg
+	 772FGBdzLwIVpsP6KXbXZp/m9NqeJZjKxoVISFRu/t7fOC2OFDYj15w2JqIg1TehQl
+	 cIG36WsOp3JMA==
+Message-ID: <2a24af8d-70ec-47c5-b232-69fa1df12c9b@kernel.org>
+Date: Thu, 10 Dec 2026 20:39:33 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -101,215 +51,88 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v4 0/6] tc flower: tunnel key partitioning for RX
+ queue steering
+Content-Language: fr
+To: Alexandre Cassen <acassen@corp.free.fr>
+Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
+ Jianbo Liu <jianbol@nvidia.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Todd Freed <toddfreed@meta.com>
+References: <20261209160921.274900-1-acassen@corp.free.fr>
+ <615eb1aa-5ee9-4c80-b4d1-0ce5a2b1c856@kernel.org>
+ <86427485-3b36-4a81-9e37-eac2253455e2@kernel.org>
+ <58e2c6e0-570f-4e1e-97ce-0497f2c5c8a9@corp.free.fr>
+ <d9e1bbaf-b6d3-4673-94b7-6069f72f1190@kernel.org>
+ <a7d503b6-4c54-48e2-b3f8-79da6341fa30@corp.free.fr>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <a7d503b6-4c54-48e2-b3f8-79da6341fa30@corp.free.fr>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Moving a task into a frozen cgroup can change populated before the
-freezer reaches the requested state. cg_wait_for() only polls the
-inotify fd, so an unread notification can wake all ten iterations
-without any change to frozen. The migration selftest can then fail
-even though the task freezes successfully.
+On 10/12/2026 18:07, Alexandre Cassen wrote:
+> FYI: I will submit a v5 on monday or tuesday since Sashiko is starting
+> hitting me...
 
-A populated notification can also still be pending when migration
-finishes. If it wakes the following cg_freeze_wait() before the
-freezer reaches the new state, that wait can fail early.
+Then let's tell the network maintainers another version is expected :)
 
-Share a wait between migration and explicit freeze or thaw. Consume
-each notification before polling again and use one ten-second
-monotonic deadline. After migration, accept a destination that is
-already in the expected state. For explicit freeze or thaw, wait for
-a notification before checking the state, since cgroup.freeze can
-notify even when the cgroup is already in the requested state.
-Return -ETIMEDOUT directly if poll() times out, so a final state
-check cannot hide a missing notification. Retry an interrupted
-wait without reading the state until there is another event.
+pw-bot: cr
 
-On arm64 Linux 7.0.14, a focused cgroup v2 probe under CPU contention
-saw 12 false failures in 12 trials with the original waits and none
-with the new wait. The freezer selftest reported 17 passes and one
-skip because the cgroup v1 freezer could not be mounted. In a
-pipe-backed probe, the explicit wait handled a stale notification
-followed by the expected state and notification. It timed out when
-the expected state was reached without a notification, including
-when a stale notification and signals interrupted the wait.
-
-Codex helped identify the original issue, implement the change,
-draft the changelog, and run the comparison tests. Sashiko identified
-the missing notification coverage in v2.
-
-Fixes: 5313bfe425c8 ("kselftests: cgroup: add freezer controller self-tests")
-Signed-off-by: mahuixin <enjoyyourlife615@gmail.com>
----
-Changes in v3:
-- Require a notification for explicit freeze and thaw, even when the
-  cgroup is already in the expected state.
-- Return -ETIMEDOUT directly on poll timeout.
-- Retry interrupted waits without rechecking the state until the next
-  event has been read.
-- Verify missing notifications with a pipe-backed probe and re-run the
-  Linux freezer selftest and migration stress tests.
-
-v2 Sashiko review:
-https://sashiko.dev/#/patchset/20261210185848.12611-1-enjoyyourlife615@gmail.com?part=1
-
- tools/testing/selftests/cgroup/test_freezer.c | 110 ++++++++++++------
- 1 file changed, 77 insertions(+), 33 deletions(-)
-
-diff --git a/tools/testing/selftests/cgroup/test_freezer.c b/tools/testing/selftests/cgroup/test_freezer.c
-index 92dd743ca..be5881d6e 100644
---- a/tools/testing/selftests/cgroup/test_freezer.c
-+++ b/tools/testing/selftests/cgroup/test_freezer.c
-@@ -8,8 +8,10 @@
- #include <unistd.h>
- #include <stdio.h>
- #include <errno.h>
-+#include <poll.h>
- #include <stdlib.h>
- #include <string.h>
-+#include <time.h>
- #include <sys/wait.h>
- 
- #include "kselftest.h"
-@@ -54,63 +56,105 @@ static int cg_freeze_nowait(const char *cgroup, bool freeze)
- }
- 
- /*
-- * Attach a task to the given cgroup and wait for a cgroup frozen event.
-- * All transient events (e.g. populated) are ignored.
-+ * Wait for the expected frozen state after an operation. Consume
-+ * notifications so a change to populated cannot wake every poll.
-+ * Explicit freeze and thaw also expect a notification when the cgroup
-+ * is already in the requested state.
-  */
--static int cg_enter_and_wait_for_frozen(const char *cgroup, int pid,
--					bool frozen)
-+static int cg_wait_for_frozen(const char *cgroup, int fd, bool frozen,
-+			      bool require_event)
- {
--	int fd, ret = -1;
--	int attempts;
--
--	fd = cg_prepare_for_wait(cgroup);
--	if (fd < 0)
--		return fd;
--
--	ret = cg_enter(cgroup, pid);
-+	struct pollfd pfd = { .fd = fd, .events = POLLIN };
-+	struct timespec start, now;
-+	bool check_state = !require_event;
-+	char events[4096];
-+	long remaining;
-+	s64 state;
-+	int ret;
-+
-+	ret = clock_gettime(CLOCK_MONOTONIC, &start);
- 	if (ret)
--		goto out;
-+		return ret;
-+
-+	for (;;) {
-+		if (check_state) {
-+			state = cg_read_key_s64(cgroup, "cgroup.events", "frozen ");
-+			if (state < 0 || state == frozen) {
-+				ret = state < 0 ? state : 0;
-+				break;
-+			}
-+			check_state = false;
-+		}
- 
--	for (attempts = 0; attempts < 10; attempts++) {
--		ret = cg_wait_for(fd);
-+		ret = clock_gettime(CLOCK_MONOTONIC, &now);
- 		if (ret)
- 			break;
-+		remaining = 10000 - (now.tv_sec - start.tv_sec) * 1000 -
-+			    (now.tv_nsec - start.tv_nsec) / 1000000;
-+		if (remaining <= 0) {
-+			ret = -ETIMEDOUT;
-+			break;
-+		}
- 
--		ret = cg_check_frozen(cgroup, frozen);
--		if (ret)
-+		ret = poll(&pfd, 1, remaining);
-+		if (!ret) {
-+			ret = -ETIMEDOUT;
-+			break;
-+		}
-+		if (ret < 0 && errno == EINTR)
- 			continue;
-+		if (ret < 0)
-+			break;
-+		if (!(pfd.revents & POLLIN)) {
-+			ret = -EIO;
-+			break;
-+		}
-+		ret = read(pfd.fd, events, sizeof(events));
-+		if (ret < 0 && errno == EINTR)
-+			continue;
-+		if (ret <= 0) {
-+			ret = -EIO;
-+			break;
-+		}
-+
-+		check_state = true;
- 	}
- 
--out:
-+	return ret;
-+}
-+
-+/* Attach a task to the given cgroup and wait for the expected frozen state. */
-+static int cg_enter_and_wait_for_frozen(const char *cgroup, int pid, bool frozen)
-+{
-+	int fd, ret;
-+
-+	fd = cg_prepare_for_wait(cgroup);
-+	if (fd < 0)
-+		return fd;
-+
-+	ret = cg_enter(cgroup, pid);
-+	if (!ret)
-+		ret = cg_wait_for_frozen(cgroup, fd, frozen, false);
-+
- 	close(fd);
- 	return ret;
- }
- 
--/*
-- * Freeze the given cgroup and wait for the inotify signal.
-- * If there are no events in 10 seconds, treat this as an error.
-- * Then check that the cgroup is in the desired state.
-- */
-+/* Freeze or thaw the given cgroup and wait for the expected frozen state. */
- static int cg_freeze_wait(const char *cgroup, bool freeze)
- {
--	int fd, ret = -1;
-+	int fd, ret;
- 
- 	fd = cg_prepare_for_wait(cgroup);
- 	if (fd < 0)
- 		return fd;
- 
- 	ret = cg_freeze_nowait(cgroup, freeze);
--	if (ret) {
--		debug("Error: cg_freeze_nowait() failed\n");
--		goto out;
--	}
--
--	ret = cg_wait_for(fd);
- 	if (ret)
--		goto out;
-+		debug("Error: cg_freeze_nowait() failed\n");
-+	else
-+		ret = cg_wait_for_frozen(cgroup, fd, freeze, true);
- 
--	ret = cg_check_frozen(cgroup, freeze);
--out:
- 	close(fd);
- 	return ret;
- }
-
-base-commit: bdf68bbd018fd8d9ca507a412ab0a20508eace9a
--- 
-2.50.1 (Apple Git-155)
-
+Cheers,
+Matt
