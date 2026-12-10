@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919627;
-	b=J1IEeB7lHI/ATGr3v+pMNOrdMTgPlf8ki6ur4+3IgrzN7h1iW2P5LZshLUtDHCY7XldR
-	 nlm5Se2oB96msvVnZeuKNmmHXcAOKqHzmkRvp6xzRE9+DGurCTD6hJYmJ+cfoen42CYO9
-	 wdbi4BLvZq90qsTGCjFDmsO6bByhqzuUYWIiGUpSma64k3eEl2qCyJBv2rlQr/dt+HRHK
-	 tsebMQVQNJG+rHU/VRMesZtFpg+BX9X/9cQ/0pyPhBWo4PCqTGOqY79Td1QzcyfrA3vTM
-	 ojN25Bo3ur+NP38Cz/NL9TwPeG6rkWeWSEI6lZCi6+cTOQHqMlh2+usoWQs5nBpT2uw==
+	t=1796919675;
+	b=3AC1XtcoA/m7ySBTlqqsaHxSPKMUkNVEdLt2SGG8EMVXXkxeiZQLUtO2El9v1EcwL+Fn
+	 vOl1USmX5gV2+thVxXAmGJcXUADPiNR/CPOZ4mNnAvaefe7j7cwFAtJzXEsMHyFas41Lp
+	 5citRRzmQRpY+oglMYDhzAzCXZZqEoyPvC0I5BduTOiU/7mO9sOQrm2INymN9kPoE5Qwd
+	 iEHiMcWXgnFFC5iT+RvF4Avi5vOUyGNFF/orstjn6eDPsXh/OUAgZivXbfucGh8ZQxeVq
+	 vgrq12dkQXpOpSjTiN+8TUIWUju3yB8kvIfxQ/QD9MEtjb4nvzvXIsnNNokRK05kEtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919627;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=orD7vUe+CcY8bqoA00eD+KOx0t54pdzv2mYOVu8JHbc=;
-	b=TEHqMWtEnDwzVb4Lc7vOaSxLo13fP1ttR2thIyooJkAxNOlCY5UivmhFDOjph+9In6uq
-	 Ro0UiQllSgOtAZpEZfFfQCTX0miyr+whvtlJe/UXbZwKK3iRZXXbo748DIm1KG9eCqVSL
-	 FqwNOz9MtAPvM5rAHU5D/OmN6dgOCpRudn8c5HEgaIH5kwIp9hXbbLBtOJNE1NfoEajju
-	 OnaEaSmnWDX3SQazt3IZNyrEngvIIEhT9VaGkW8K1n5473OPlaTk/Z2Ub94n4msERh7TK
-	 c+wA33I00kNyd478aEcagtRdthd1NKgnToBPJsJJXNC3pxy7FKlKq+nQnzUps3f4AIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919675;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=4Z56jSKs4ML2YTBhjf8Yw57r27R9gPjGQ+rrl4ymosQ=;
+	b=Np6zxhT92wdMnKxhE7LdrPbCfRLKjW28PJ88Db5VvkwGz2UYlpZkCv2t4F3J562zOVSk
+	 LBaWyoYbOEI3OSGmybzuTZ13gNhXzrFfdff/F8kg/0MNW1G9A30uE8Rah1BfrA8ybEkq4
+	 jhgP8hW7vqB2zHJbg6C1FwClLKvLYLI7Zuh3Ezt5X0fhsb2oPMt4g1gNC6VsWPuy1TeV5
+	 r6mMI+X6ZhzvJF5XT5dWrgbnkAYWo7Vj/aOn15vpI5BJzllWxsP+UfGyvHQO1ID4iRCVX
+	 WbyawxPk10OtatJlimJjnnHT/Y6YBRlFdwSFK04/5K0O/QMe1rp49WwBKnwnPzWt7Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ovn.org;
-	spf=pass smtp.mailfrom=fe-bounces.ovn.org;
-	dkim=pass header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b="Gzj9Za/Y";
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=OJrrGdAo;
-	arc=none smtp.remote-ip=149.28.215.223
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=LJfYnhrS;
+	arc=none smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90817606A31A
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 16:20:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90817606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ovn.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ovn.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29FB5606A31A
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 16:21:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29FB5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=Gzj9Za/Y;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=OJrrGdAo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ovn.org;
- h=Content-Type: MIME-Version: Message-ID: Date: References: In-Reply-To:
- Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=fe-13eddc7e57; t=1796919625;
- bh=orD7vUe+CcY8bqoA00eD+KOx0t54pdzv2mYOVu8JHbc=;
- b=Gzj9Za/Y6HTQwMPlWZV2q6ToJGBaZ85tHR7DjcWoBjE1PA/TFQwOrXKLxEhOMbYTI3s/2gPGr
- /2Cxe3B8wt8dGkx+oBtgxDiP6vF898PBiCWtjM63TP1lBKauWIUIxjetbSq59QbT+JiDwyDrod0
- ozAgemnN8Fx9JnyOiWz5J3k=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Type: MIME-Version: Message-ID: Date: References: In-Reply-To:
- Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=default; t=1796919625; bh=orD7vUe+CcY8bqoA00eD+KOx0t54pdzv2mYOVu8JHbc=;
- b=OJrrGdAoHIimM/r/i38mLqT4hAAER0NE/CDddxsiIf/DUo5qA3Oen0gaEIdNJmoAD+MTxl1B4
- 0CECQZ7RlsWDKAdQQEqR2Mli8yQeWosL17zGrv95NOlONJUxGkS7cdYAN3VQev+Njo+YbOY/DT5
- TSXcsC381Rrilf6h11Adj3c=
-CFBL-Feedback-ID: 6b1ad146743f1561de569f0a:1f8462e2795bc1de838a1231684a93f9
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b1ad146743f1561de569f0a
-X-Forward-Email-Sender: rfc822; aconole@ovn.org, smtp.forwardemail.net,
- 149.28.215.223
-X-Forward-Email-Version: 2.19.50
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Aaron Conole <aconole@ovn.org>
-To: Minxi Hou via dev <ovs-dev@openvswitch.org>
-Cc: netdev@vger.kernel.org,  Minxi Hou <houminxi@gmail.com>,  Aaron Conole
- <aconole@redhat.com>,  Eelco Chaudron <echaudro@redhat.com>,  Ilya
- Maximets <i.maximets@ovn.org>,  "David S. Miller" <davem@davemloft.net>,
-  Eric Dumazet <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>,
-  Paolo Abeni <pabeni@redhat.com>,  Willem de Bruijn <willemb@google.com>,
-  Simon Horman <horms@kernel.org>,  Shuah Khan <shuah@kernel.org>,
-  dev@openvswitch.org,  linux-kselftest@vger.kernel.org,  Ilya Maximets
- <i.maximets@redhat.com>
-Subject: Re: [ovs-dev] [PATCH net-next v1 1/1] selftests/net/openvswitch:
- terminate namespace processes before deletion
-In-Reply-To: <20261206092927.2282478-1-houminxi@gmail.com> (Minxi Hou via
-	dev's message of "Sun, 6 Dec 2026 04:29:27 -0500")
-References: <20261206092927.2282478-1-houminxi@gmail.com>
-Date: Thu, 10 Dec 2026 11:20:18 -0500
-Message-ID: <87ld5x9kfx.fsf@bytheb.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=LJfYnhrS
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-862b090e3c3so27962a34.2
+        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 08:21:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1796919673; x=1797524473; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4Z56jSKs4ML2YTBhjf8Yw57r27R9gPjGQ+rrl4ymosQ=;
+        b=LJfYnhrSHn4CKqT5CyujUOzv44WZvl7u1ec3rv5tlGF4llYrH79gItJYTbnpDOD1n4
+         q3cJX/WM8sd/LMktkgMaMecEcfK2E61AHOz4rAVxo/qALdpE9Ehq8J9JgGcDGVVcFpys
+         cV/IGj8FXATwJMygbLUgWUROF2CWvvTjxrjzg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796919673; x=1797524473;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4Z56jSKs4ML2YTBhjf8Yw57r27R9gPjGQ+rrl4ymosQ=;
+        b=MsPWg1bqQgcPevdOgU9kvQZOmtF5TYxUqxyPRJkFcrCWvyCJL5TydMmS0B+ZBBlQgP
+         FhKTtjoy2fYWiRXU+IrLqqxE5xSPrismZh7UVaeO4EUIBDTwDONXIgtVaKdpVBST+hkm
+         gARKwQmDgG2xluY2MKLfEdwN0tzkOGNTibMQRbEgjNm717x35rBsVzqMjHmbBfvhhx2c
+         q0qvOYBpRj0dhLz4j9DORcFU4Tlwrtei+fObtoSC7haFZpGj2U8cxcrXbvG/NVbMNVpi
+         jZ4WgjnitApBkWQdNrxaqIzTV11R8mzVUkvqWLPzSEFYC01XrnrQH+PseNK5cdBeo/PZ
+         AxKA==
+X-Gm-Message-State: APuU4Z9ZqImBWn7VqZBKlATzW42MkRjN1q7NkOOGKZkumuckJAQk7OLU
+	jn6FrF6or2vOJahyUDn5/6T/lXUZhnNGOaK772tF6rTo8nv8+h1g2Loy9JXtIIjU95Zb9YhXjbE
+	ALW+lvN4=
+X-Gm-Gg: AZFdTZcTai6X5bf6A8+HTwOrrnKZltSClBg8h1s6y5PeA66zciIfM2CF2ibusw3Agd/
+	tzR0hCcbnpR3M2TFuZp/wKT9c/fMSqzHwOP6amnIUXcpwuL2/mMXLbyCAxe2guHxzRSh6S45JmJ
+	nzyO0eleoFQAalYlqPqO/eoAGlk+8MF0snCGyfGe2uovrKAMqtaHayEaJG+nDPDVp2Ry5b9e1mX
+	4/cB/yBWxlLhNqBZmRLj6TI1hfDAof9SrXE4iWBIaJ80ulfL7yUMym8/hwHQkWO8rfnRPML9mCG
+	AUJylt8Nvr2nL4oKgai8f9TrX6dvZ+dOqmRbcqSuJQqVtj/BwCsyWw7P/uhFHlkRE/UJezogM0n
+	ursIrmmiufEQdfWjqIGL3Y15JI/gjNlhBt+KcB1neDhGjs+Lvs66I44+TNgxbrWNm2HxwgZvGVz
+	3GkF1/Bg1woIvEeMLf8s2vXlOeNe8rZq/wLHE4w6GxJxesquE0iDwf3sXt8ZgOR0aFbxL3wwn/H
+	K3E13a4+tPRUaguMAec2XrwxfsJyudJWteBq1vfbt67Ni75uPUjfKIjGM/Q1g8WvfBA0i5K6oZW
+	FROuDxfiwD+xIgLeKloK8RNDxspprQIt+djMWnejuF6anWaOtqNzQbo0IYk=
+X-Received: by 2002:a05:6830:25d3:b0:806:d79a:c932 with SMTP id 46e09a7af769-8643c55b92amr5070530a34.20.1796919672978;
+        Thu, 10 Dec 2026 08:21:12 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d55d5b2sm6076477a34.1.2026.12.10.08.21.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 08:21:12 -0800 (PST)
+Message-ID: <5ef1360b-3790-4c99-b516-b95eeec7f72c@linuxfoundation.org>
+Date: Thu, 10 Dec 2026 09:21:10 -0700
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -89,95 +88,28 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: selftests: resctrl patch ready for inclusion
+To: Reinette Chatre <reinette.chatre@intel.com>, Shuah Khan <shuah@kernel.org>
+Cc: "linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>,
+ Shuah Khan <skhan@linuxfoundation.org>
+References: <3f13e654-d09f-4c96-ab6e-d602421db758@intel.com>
+Content-Language: en-US
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <3f13e654-d09f-4c96-ab6e-d602421db758@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Minxi Hou via dev <ovs-dev@openvswitch.org> writes:
+On 12/10/26 08:44, Reinette Chatre wrote:
+> Hi Shuah,
+> 
+> If you are still accepting patches for the upcoming merge window, could you please
+> consider including one from resctrl:
+> 	
+> 	selftests/resctrl: Recognise aarch64 as a vendor for L3_NONCONT_CAT
+> 	https://lore.kernel.org/lkml/20261115081245.8622-1-icheng@nvidia.com/
+> 
+Thanks. Applied to ksefltest next branch for  Linux 7.5-rc1
 
-> ovs_netns_spawn_daemon() records only the PID of the process it starts.
-> A daemon such as socat with the fork option can leave children behind
-> when cleanup terminates that PID. Deleting the namespace name does not
-> terminate the remaining processes, so a live child can keep the network
-> namespace alive after the test exits.
->
-> Send SIGTERM to the processes in each test namespace and use the existing
-> bounded wait before deleting its name. Keep the sweep before deletion,
-> while ip netns pids can still find the namespace's processes. Cleanup
-> remains best effort if a process does not exit within the timeout.
->
-> Fixes: 07a9e3975039 ("selftests/net/openvswitch: add SCTP flow key support and test")
-> Signed-off-by: Minxi Hou <houminxi@gmail.com>
->
-> ---
-
-Reviewed-by: Aaron Conole <aconole@ovn.org>
-
-> Testing: all 19 registered OVS selftest cases passed in a fresh guest
-> on a reused 7.4.0-rc4-virtme kernel and matching OVS module. The suite
-> completed in 155.074 seconds. No matching test processes remained
-> during the 10-second post-suite observation; datapaths and named
-> namespaces were empty, and the OVS module unloaded.
-> The userspace sources are from this base plus the patch; the kernel
-> was not rebuilt from this base.
->
-> A controlled real SCTP connection reproduced the cleanup defect:
-> with only the new cleanup registration withdrawn, a forked listener
-> child remained alive for 10 seconds. The fixed and restored copies
-> drained the namespace. Natural withdrawal runs did not reliably
-> reproduce the original intermittent leak.
->
-> AI assistance: Hermes assisted with diagnosis, the cleanup helper,
-> test execution and this message. The task was to clean up processes
-> left by the OVS selftests without changing their forwarding tests.
->
->  .../selftests/net/openvswitch/openvswitch.sh       | 22 +++++++++++++++++++++-
->  1 file changed, 21 insertions(+), 1 deletion(-)
->
-> diff --git a/tools/testing/selftests/net/openvswitch/openvswitch.sh b/tools/testing/selftests/net/openvswitch/openvswitch.sh
-> index 21444657a04049c293ad8b875f89602eeb9218aa..01f1f56608147caeecc3c40614fc4a156cff1e7c 100755
-> --- a/tools/testing/selftests/net/openvswitch/openvswitch.sh
-> +++ b/tools/testing/selftests/net/openvswitch/openvswitch.sh
-> @@ -68,6 +68,24 @@ ovs_wait() {
->  	return 1
->  }
->  
-> +# Called indirectly by ovs_wait during namespace cleanup.
-> +# shellcheck disable=SC2329
-> +ovs_netns_pids_gone() {
-> +	[ -z "$(ip netns pids "$1" 2>/dev/null)" ]
-> +}
-> +
-> +# Registered as a deferred command by ovs_add_netns_and_veths.
-> +# shellcheck disable=SC2329
-> +ovs_cleanup_netns() {
-> +	local netns=$1
-> +	local pid
-> +
-> +	for pid in $(ip netns pids "$netns" 2>/dev/null); do
-> +		kill -TERM "$pid" 2>/dev/null || true
-> +	done
-> +	ovs_wait ovs_netns_pids_gone "$netns" || true
-> +}
-> +
->  ovs_base=`pwd`
->  sbxs=
->  sbx_add () {
-> @@ -160,10 +178,12 @@ ovs_spawn_daemon() {
->  	ovs_netns_spawn_daemon $sbx "_default" $*
->  }
->  
-> +# Called by test functions dispatched indirectly by run_test.
-> +# shellcheck disable=SC2329
->  ovs_add_netns_and_veths () {
->  	info "Adding netns attached: sbx:$1 dp:$2 {$3, $4, $5}"
->  	ovs_sbx "$1" ip netns add "$3" || return 1
-> -	on_exit "ovs_sbx $1 ip netns del $3"
-> +	on_exit "ovs_sbx $1 ovs_cleanup_netns $3; ovs_sbx $1 ip netns del $3"
->  	ovs_sbx "$1" ip link add "$4" type veth peer name "$5" || return 1
->  	on_exit "ovs_sbx $1 ip link del $4 >/dev/null 2>&1"
->  	ovs_sbx "$1" ip link set "$4" up || return 1
->
-> base-commit: 76c4fde2458287eb92924f35fe7888e5fc427ed5
-> _______________________________________________
-> dev mailing list
-> dev@openvswitch.org
-> https://mail.openvswitch.org/mailman/listinfo/ovs-dev
+thanks,
+-- Shuah
