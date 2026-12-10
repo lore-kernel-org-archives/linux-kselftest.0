@@ -1,47 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931587;
-	b=fs0DIhOMLo1nkdmoQskYIGP/4osOXeUJxSrwG4BVnO0VSGix3EJ5S+y0YUlYeR059u5c
-	 W08Hzs/QfkisNZQ+vKJOgOJKEZtkD8aWgYLe/XQZ34ne9EfN4/WyN8sdA244SRafB0Oyh
-	 F5KbEF+xYDQqzxov5G+U/pUyJNKSzhmQhb1M+1IgWcsrWSSV1gqPt75NqIWVa78gLqZm1
-	 WF0NpQvlUppE8prLn7MLZ8XQKoxJCqq4dmZti2BT48vQJQR9lG9jdf+rixb4dPdmWoNd7
-	 j1bce2bLpVf60Nzeysy7hh1qi2u5jQ2B3FerJxZ7lZ+5BWdG009vCpKpBcqMRC+IYkQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931587;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=uQ+yLfMl3eI+hBHnbfLh6P9+H7aLQPl4ZxvUYrZYj5E=;
-	b=GUJ8Boo867dzOqpZkfiyAUE/DLwO7mfrW6PY3/RBkcZkxI632QNfZymJB7yQfQxmyDlK
-	 RQ5OoG0REWSN6BMqplM4pr4OAjqsj+NuthvXDFmXpcDp/6jG/6JWAM1Reh7hr8clK5wgv
-	 O9eM1NyrIu93EUk6N+VSmISmytNgTCNqVx1/I01tUHo1V5G727x59oUpxC1PPAljOx2yL
-	 8X9yz9scWuwOsy5j/Ce/nxeJAzKoBWaCjFszgk312kbI6YRgFzX32ZuTN7mvXUNsPDW2D
-	 JwQZQ/aMCx4bN3oR2WnAjj2ahcb3Vp8OKDvmdaAz/EjroGF7HiNcEYVJeE3o4NqwdpA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jBabeXxZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796932351;
+	b=SCRoi4QIl0RoROc6k9FH5w0oHBp2bUboSWDy72dEL0BTjn1VUJuziSsCDh7stQDPU2Fl
+	 pGE5Nhe+U5KE8aFcWlyVpJw+hxDBbV7ZCNudjsGqM9RlC46tzMf8J7tBKRmi+1arIGSn7
+	 O2ExD8vb6VU/EtHBFYgfV9OlI1gp0ouD1KjBoj+2Kp0y35SDZyHKwO6LAayoKI7ozgvTJ
+	 MG9FfSIpnWocXS0am+iwttJfiqtKYA0BTmW7EHnL8Gfp8Eql+ALqaMc9W+O0E/9T4zlQ/
+	 H9sFjYNUX6Adgl8GRLGc3lbVo73H409nA1Y8jOlNEWNB6ExPnWL0PJubeDOLKFKwaMw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932351;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=w9SbAOo8tngFancI4ZDoGvGVxNQsUkfDU+YVyMug8cI=;
+	b=iwUjbW+tJtaa4hTtYJP+09AWiSDW7Fb58mCg8JxJJDikWtRe9xmML6FxTrxABABvkB4T
+	 DBqgS0+ee7nW4qgdn63xZkfu/Lb2Nn9bX7kAaPwdd6glCLDgrFUMmTMEFTlU40Pyitowx
+	 eG8wOl1jJl7uwCTEbQza8gN7ZSa+pXJojsflgauy8seGTJAL21nX5tsg9SZYtTaW6RW6k
+	 KbEfMfQdERB4nRtZ9p+6F+OiRaJE3egMQxoDgczSMsHmnj1uJpljbQGp0m18HDYkIULwe
+	 2Qa/W6cegaaZbOwa7eK9Ci909B3ontwY8GEljt41EPTorjCuhQfVPNfZKTWmT8Wkjbg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dEYQUn6K;
+	arc=fail smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C055E606A329;
-	Thu, 10 Dec 2026 19:39:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E415606A325
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 19:52:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E415606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jBabeXxZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A44B1F0092B;
-	Thu, 10 Dec 2026 19:39:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796931587;
-	bh=uQ+yLfMl3eI+hBHnbfLh6P9+H7aLQPl4ZxvUYrZYj5E=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jBabeXxZicc89oK61haxHB5F45JsGSO+PnY+e+PK51iLMMwv+f9ZBcKUlZZxOtxJN
-	 COTfDOCSz+ObyBnPvM4j66CwNSGJyWBKhnO4D+syxcgp9rvcOi5CweFd1hTvZwR95S
-	 X1Occ1nkxJk3+9UuoeD7M08uLiI95DpqYsH7sEnibCwD9/+Uk8CXAqGYHW2Dc8bPqz
-	 kp2PA/PFgFBkJ2R2AR7/vBdfxFa7urQegg06fDCeqJph0oIUKYowAwPGxX3v85KRJg
-	 772FGBdzLwIVpsP6KXbXZp/m9NqeJZjKxoVISFRu/t7fOC2OFDYj15w2JqIg1TehQl
-	 cIG36WsOp3JMA==
-Message-ID: <2a24af8d-70ec-47c5-b232-69fa1df12c9b@kernel.org>
-Date: Thu, 10 Dec 2026 20:39:33 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dEYQUn6K
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b869ea8224so2304a12.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 11:52:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796932350; cv=none;
+        d=google.com; s=arc-20260327;
+        b=B7wEbDZU8I2q+6RN5zkBkJXTRK/3md5nNprhc5hiG4dOX82gHFTdyQpMhoHmn13WDj
+         u2CReLQ08m00jTvyVrSD0xSDDE7TLNECHdJnCubdlDkZftnjoYY1DyRCLn6faT5LSUx5
+         ZU3DwmdYjggViNMshzsFhyDAXL8F7WodQxru0P2Q6WT9iddCaFliBdKtbLqB/SrfCzwx
+         KtazybzCm4eK6LaDEI9QyN/nKQKJgcWEsXPHVBu4QXUooUeIm7BD6967INXSVNxHRsxe
+         sbILKRQzGmgqJbw79ty4rFX+AEs/qx5Q/Uh4I3Y1J8Z0biU0JPlFYAFryYMEaAuZH/v1
+         8amA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=w9SbAOo8tngFancI4ZDoGvGVxNQsUkfDU+YVyMug8cI=;
+        fh=8V9Rm5bQJboKKiuiyl0x9ATmubQ/FffxhoINPvFceLQ=;
+        b=Nr+T4bbZdAJy4ywS0gSC5k2WWH3EVwACHa1TWwS+zEhvpiJlN+PWdCaDe5+UlLS26b
+         5dg7bPEmtlu/GtJY4bkqeqhipKe4HVk645sqayRBpCA1lcki7VHORkTh5vJL9v6A67Ld
+         akVA6enqcRSeglH5s3pG7X+arzA5jnIrROvVYfPcSEiFQLDVLCZH9TdbyB8p8HGWsvxn
+         hb498YghdmmLNfOXQJ6OAOQ3L5tB3pgEXQmytAd2zwvlbRAnUCdf5RLyRflY2A0zq10G
+         1x8UujubjeI29uh+hkIuqrsIXV05McCYTO4KRs72Zg95UWKM1uGlxrYvTjUH7Q0tlULM
+         haqg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796932350; x=1797537150; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=w9SbAOo8tngFancI4ZDoGvGVxNQsUkfDU+YVyMug8cI=;
+        b=dEYQUn6K/p9qTw543/2dUj58bXRrLUsqt+aNHfMAX5lvwev+9oHz4rdnFsObA/H3hk
+         r/is+j/+IHWi3+7//uCpvnEuOAAadnKxN9yc6fbmTDM7WQ2nsJsFiBzcqbyNZ6+kKg2a
+         SOe7tTReqSOnZwwQCsZrwECjTwTcPms2i2cgcEhYxocDykM/a8zdftMF6I7EYu5epYBd
+         fm7Zpe4+eqvNNti7MEgYrlSeTBeq7YjxMHZMzLJaX05qH9agX6SigSxcQV2rD7ZGJJdP
+         8gNVHG6IbVCpTxiU2yF3ejJElcIRmUfBl3MdloXt6FSzaeQLk0McPeSjZDcXDMQ5oJ5v
+         /Q5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796932350; x=1797537150;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=w9SbAOo8tngFancI4ZDoGvGVxNQsUkfDU+YVyMug8cI=;
+        b=QtZQVmnV2mNa6VEyxG4RN/3N8pHcT5yTUJDuUldLxoskfp02Kk1FbcDV+zSOSPGRJf
+         mD8fjDsRUfPA2HFgY/2OqkHCbXdS0p9mxIW6ScvucQKDTa4o3lGKbPm8jTMj9jrSSMfY
+         ctUJ+m+/LQzelVHjdTcMO8xQEFBDHi+/tqrHdrJRwavQ0ntnZa4Z7QKekwbzfcKBiEjN
+         S+JFq5nuT0ZxrM9NBoeTZQ9E7vFLWOmbRg+pLj0gH8BWI3fwRbYqAcE0mxIwV2LFAgn/
+         K7AywTPgZbeNmVYY6be7uQR6o2eyNv7ByekaBECSBeM8ganNbInjBmBc/rM2bmWhiV4Q
+         9WrA==
+X-Forwarded-Encrypted: i=1; AL+hErHKg4YPPSfl682Vklt/LOqGQK0372F/5lGDWJaBf5F1LXD6LSk4fhyxkBxIy9AJgc269WyZHzEcZ6ZnomR/eKQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAJrtP+m4vkcho0jbsFTvvEfiXoF3td85nBZ9TXDiY5vPI+436
+	v8uXOBgdx2n7wwPpybgC13OC4GDPKvUenvPtCo2CaiJus/o5BNNNbIm0UTQb5Ebg7S1dk7Erw7B
+	2nxHrEvefcbtAmHtMy42vC+ClmTiK2wqhDhoh1WFF
+X-Gm-Gg: AZFdTZcZsVzZs4pSkPFKqFh3Ym89xiFSTKNcW846bvmSsgwOQpVDVHXDVose24dLB+u
+	MsTfv/LUi+Z2qPAZfuxhqfhi727Ol64Ac1dW9p/itl1DMrX3T9A+jaWS8igPBuGMQ3HsSu5RRFD
+	HeT3EBzMr1up0R6V84KxdMq7Io/95VENCjH8omDwn7Ucz5oi1BypWRebykZnJghXSY7sJFfTQfY
+	T0KkfkFKpI/KSNe0OPM3SXexREZ7u2n055VLFNsmWOCwyxKDHefSS1MIUnv99DdQllmKTuwejhF
+	lvVwHSFU333cvigNbjd5Nz2WORwmMcWI2KpBgIq/TmKIiP1EtJu/+N2wMtSblkdZSTlXKsOjU1l
+	mqQ69DN3wILAJ0vUMguYbGGl6HLCKE4XQam+eR9sYpyXyMkAfV87//PYUeGYqSZrAG1HeJ5fyia
+	SphMzY1Fn7Sf05TUYOk9z5yLBifLLsZHQpYp1thl7v3BY85owUezsu6JYwjJZDbnA7iKOkpw==
+X-Received: by 2002:a05:6402:c1c8:b0:6bc:c257:9e6c with SMTP id
+ 4fb4d7f45d1cf-6c013ad409amr69422a12.28.1796932349319; Thu, 10 Dec 2026
+ 11:52:29 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,88 +105,128 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v4 0/6] tc flower: tunnel key partitioning for RX
- queue steering
-Content-Language: fr
-To: Alexandre Cassen <acassen@corp.free.fr>
-Cc: Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
- Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Jianbo Liu <jianbol@nvidia.com>, Donald Hunter <donald.hunter@gmail.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Todd Freed <toddfreed@meta.com>
-References: <20261209160921.274900-1-acassen@corp.free.fr>
- <615eb1aa-5ee9-4c80-b4d1-0ce5a2b1c856@kernel.org>
- <86427485-3b36-4a81-9e37-eac2253455e2@kernel.org>
- <58e2c6e0-570f-4e1e-97ce-0497f2c5c8a9@corp.free.fr>
- <d9e1bbaf-b6d3-4673-94b7-6069f72f1190@kernel.org>
- <a7d503b6-4c54-48e2-b3f8-79da6341fa30@corp.free.fr>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <a7d503b6-4c54-48e2-b3f8-79da6341fa30@corp.free.fr>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261204162723.755897-1-bjorn@kernel.org> <20261204162723.755897-2-bjorn@kernel.org>
+In-Reply-To: <20261204162723.755897-2-bjorn@kernel.org>
+From: Mina Almasry <almasrymina@google.com>
+Date: Thu, 10 Dec 2026 11:52:17 -0800
+X-Gm-Features: Aa3M54rea_C6i3cHYuKKnd_4C2CXc82YjJCrss9HPopC5MqWrvqutBCQyuRF_Lo
+Message-ID: <CAHS8izMHSyiaxtvqz++x4QixJOuxz-nzmK34nq90=wXKQi59rA@mail.gmail.com>
+Subject: Re: [PATCH net-next v2 01/15] xdp: Let memory providers expose
+ net_iovs to XDP
+To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Magnus Karlsson <magnus.karlsson@intel.com>, 
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>, 
+	Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed <saeedm@nvidia.com>, 
+	Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, 
+	Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org, 
+	bpf@vger.kernel.org, Simon Horman <horms@kernel.org>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	David Wei <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, 
+	kernel-team@meta.com, "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>, 
+	linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 10/12/2026 18:07, Alexandre Cassen wrote:
-> FYI: I will submit a v5 on monday or tuesday since Sashiko is starting
-> hitting me...
+On Fri, Dec 4, 2026 at 8:27=E2=80=AFAM Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.=
+org> wrote:
+>
+> Currently, the address helpers give NULL for net_iovs, so XDP cannot
+> read them. The AF_XDP provider later in this series backs net_iovs
+> with UMEM chunks that XDP must read. As for io_uring zcrx, these are
+> user pages pinned with GUP, whose struct page fields mm owns, so they
+> cannot be page_pool pages.
+>
+> Let a net_iov area offer an XDP view, an address per net_iov that XDP
+> may read and write. Add xdp_netmem_address() and xdp_frag_address()
+> for drivers and the BPF helpers. They give NULL for a net_iov without
+> a view.
+>
+> The stack still treats every net_iov as unreadable, so other readers
+> get NULL and fail closed. Such buffers must never become skb frags or
+> xdp_frames.
+>
+> Providers still block native XDP and need header split until the next
+> patch adds MP_XDP_ONLY.
+>
+> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+> ---
+>
+> Notes (v2changes):
+>     Changes in v2:
+>     - Rename from "xdp: Let memory providers offer XDP a view of their
+>       net_iovs".
+>     - Name the provider by what it does, AF_XDP with explicit chunk
+>       return, and say that MP_XDP_ONLY comes with the next patch.
+>     - Bring the comment on unreadable XDP frags up to date, as XDP reads
+>       such frags through the view of their provider (Sashiko).
+>
+>  include/net/netmem.h |  8 ++++++++
+>  include/net/xdp.h    | 47 +++++++++++++++++++++++++++++++++++++++++---
+>  net/core/filter.c    |  8 ++++----
+>  3 files changed, 56 insertions(+), 7 deletions(-)
+>
+> diff --git a/include/net/netmem.h b/include/net/netmem.h
+> index fb693bc1702a..4cf4ee1cd55d 100644
+> --- a/include/net/netmem.h
+> +++ b/include/net/netmem.h
+> @@ -104,6 +104,14 @@ struct net_iov_area {
+>         /* Array of net_iovs for this area. */
+>         struct net_iov *niovs;
+>         size_t num_niovs;
+> +       /* XDP view, see xdp_netmem_address(): XDP may read and write net=
+_iov i
+> +        * at xdp_vaddr + (i << xdp_shift), xdp_vsize bytes in all. NULL =
+if the
+> +        * provider offers none. The core and the stack take every net_io=
+v as
+> +        * unreadable either way.
+> +        */
+> +       void *xdp_vaddr;
+> +       size_t xdp_vsize;
+> +       unsigned int xdp_shift;
+>  };
+>
 
-Then let's tell the network maintainers another version is expected :)
+I have to say I don't entirely like this, and I don't understand how
+this came to be in v2. In v1 jakub commented that readable net_iovs
+shouldn't exist. I responded that maybe they should, and he didn't
+respond. I'm not sure I convinced him.
 
-pw-bot: cr
+But then this patchset comes with the really weird concept of a
+net_iov that is only readable from xdp point of view. The rest of the
+stack thinks its unreadable. The cover letter alludes to the design
+being discussed offline. Was this discussed with Jakub and he's fine
+with __this__? If so, why? net_iov_address() returns NULL but
+xdp_net_iov_address() returns a readable address on the exact same
+net-iov? Seems like a mess to me. Either it's not readable and
+everywhere is not reading it, or it's readable and all the call sites
+read it except for the ones that chose not to read it.
 
-Cheers,
-Matt
+And net_iov_area s meant to be exactly a common struct between all mp
+agnostic net-iov data. Putting xdp specific data there is not great.
+
+If this was discussed off-list, it would be nice to do so on-list and
+include me. I'm curious why this direction. net-iovs maintainence is
+complicated enough, and I don't like the idea of these
+sometimes-readable netiovs.
+
+Also my naive understanding of XDP is that on XDP_PASS the frags will
+be passed to the stack. Are you doing a copy or net-iov to mem
+conversion? Or these become unreadable net-iovs on the stack and
+things like csum and loopbacking will not work on them?
+
+
+--=20
+Thanks,
+Mina
