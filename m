@@ -1,79 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891827;
-	b=GF1mJ8xbTJTeqCDdOIWBSVWJibw5HmiouvZB7T+zHgUtE/AqhlTDabfuajTcUI2pS4pc
-	 lkzW8JEmp23uqSx+6sLaEf0llWkoeLr9Ik+AiZMttMNXK3Fp6f2N/v4sqTwXaUYbd4m6N
-	 BuRYM/f5vy7eMAz8fsDelDhz/PNXZQg1h3tUmU40pMiqha+4HdsUwvsdbI70aCa3ICsY5
-	 n0qK+gPLPZaGKniYYzeqNHYGs3NGe1TR3GXtMQeqH4XLzo1vmB9c4xxDOeFai29y86Pgk
-	 XDJGI+8qyNUJrqNesTbelpY0JvFN+0MdvCZ3SpDiwASTvuHQLuJfBAbkBkhR425ZDWg==
+	t=1796891860;
+	b=W4EhUProl78mb/SaUDIe1EePt1G3SAl9t73CJs4VHCOjr5jIiZs/xHJkYaMrGLorewz4
+	 /eFqyv0FGQa6++Jmzhsww93Pr8LYwOxzkoyarT/EoIVLf1J0vc8cP08f1A85ERoj7ujoL
+	 jZ95/F+k6t3qJxBV1TCJ8VTy5UCNMW74ewfbY7n6wndLrUdILkIyUlpPf0HYHKR9mcc3+
+	 NxrtyYz9TUbHZIJPFTWVvBv4pYSmiO9u1KmWqu63b5FpjyOGZRxcJPmX7fbve7P5XwPkD
+	 8ZmxVF3UBC+KnToSM/TlVbes+IGvkdzsquPB8olC5NLIXJ+szZVwKW4iv8uyK1T3BmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891827;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891860;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+YBuQHILaIzxk0c53uVDdoMAacRDHZ6uF/7D07KLjjc=;
-	b=Dghk/Ctvx0dBCg1T+J7RX3VWrqVb+e5/Ox7VaL4MCbA3ZirovW0+c2D4w228U/9XAaZf
-	 pgs0UbzH3gcpNmjwQQ3rU3RfRau/hStXv2ceyPVQzhGKj70a+C7KzhX6g/gP3W76ZGLyG
-	 2VgoR/jXNSrX8K1sy31ORRmkn1Sitd/NbSS9g5ld6eNWMCtmqxScXh7EJi3M+mm5QELvJ
-	 zpHZj4NQEBjhTOce9iBucB/saYUiNfofdIrpzEgsLqrfQQlxEpKlUEDOhIchXjT8Rrs/A
-	 PwJhNGezp+Ysxvr5+Sqbo3VkfAlizuH6yA+nMT6Ya5pAqZZswAXyPKX7cskeb7+Lskw==
+	bh=ucx1aGg+oUQRdjtm/exIQ8LW5nxW8b6xLDIObbG4ufg=;
+	b=uC2qayuhFJfUg5wcdl29D0S4qQCKDIMJipU/xdu074cXz4DtVHhVFSz80y5svTVrs6jt
+	 tI1/PDySLTe3QX2qAVP7pdEZ068bvpbsb6x5Ix+Ddt+TRayzYIqbZRW+jHlPgvQpbdgPk
+	 sLKCM6ZMBy68w5VMcr0djmQwxAqPhzVjhuLW17yr6RncpguSrdoGhFX5cOdbyDETq2wJU
+	 HbP5f/SRnC72mvV+oEywHxy453vkPlO+RZoyQJ46ekUIhv3gHhQxaoK7ZSslM4zXuCnjI
+	 oMvETgq6xAZi6DHX1mdnOsGfRjTkAiaRS6WGWokmKdztgZCeTzjPq6ePVw3bHdV+Plg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=h4n8F6hI;
-	arc=none smtp.remote-ip=91.218.175.10
-Received: from mta0.migadu.com (out-10.mta0.migadu.com [91.218.175.10])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fJ+XEdiX;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BCD7606A698
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 08:37:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BCD7606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 117A5606A327
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 08:37:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 117A5606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=h4n8F6hI
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=5syyat97LlL3SAI7sMGDM+gG1bNiwGpnChMt3d/0jKM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796891824; v=1; x=1797496624;
- b=h4n8F6hIfAWnWRC2QyGs/zBe2GDApcuGOl8deTbdAotkGtP9TJoYUaBvL92WAuC4aFrUG00B
- 9+PlospDAlnld6UJZN/0fXmJHahcAgn0cM3bZ9nfTsGaOFYFQ/zO/9HuE9A9oLxn9XA5xspWxpI
- H0jWP2CKeiSjxMFvD2p8313k=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 035c0cf0c606a9dc;
-	Thu, 10 Dec 2026 08:37:04 +0000
-X-Mizu-Trace-ID: 035c0cf0c606a9dc
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Will Deacon <will@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Quentin Perret <qperret@google.com>,
-	=?UTF-8?q?=C8=98tefania=20Ion?= <stefion@google.com>,
-	Mihai Moldovanu <mmol@google.com>,
-	Fuad Tabba <tabba@google.com>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 18/18] KVM: arm64: selftests: Check MOPS, PIE, POE and FPMR in a protected VM
-Date: Thu, 10 Dec 2026 08:35:13 +0000
-Message-ID: <20261210083513.2257593-19-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210083513.2257593-1-fuad.tabba@linux.dev>
-References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fJ+XEdiX
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce170fb9dd4so1180849a12.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 00:37:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796891858; x=1797496658; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ucx1aGg+oUQRdjtm/exIQ8LW5nxW8b6xLDIObbG4ufg=;
+        b=fJ+XEdiXJVjzOihtL4/Zman4R1YA8zJqy/kxpgcLSPRqRFIqmQs59PorwRXF0D8ifY
+         PWdXbXe7j/36FLV/6r1ACF++ofsXro+4w/sTotm4VUSsOUxxe7ZxlowRQ5sFSeLUA/Vg
+         jdL3DuBF3O2LHQ9gLNLfIYseT/vBi3H159YC1cCjj+CSC21WKPQVckkclbcOT7jyT0E4
+         LgOcQXMVuH1RhFRkbXGJ3HC+tX8JfDcPELT0oIgdGhebabRww2Q8nPDkRZvEmwKlhcL3
+         rebLYkhPt9RtPSyfQNGsilKs+GzDHi7aPUyj1+4nrAPqYOYoRNJoNIDTD58qF0Lt0/n2
+         Z89g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796891858; x=1797496658;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ucx1aGg+oUQRdjtm/exIQ8LW5nxW8b6xLDIObbG4ufg=;
+        b=JavGvyqenvc9DzVs9bKrjB5kfUySVRSm1a2BeniT7OUJJAX4xMhS2vi1mbEAUnRpbM
+         nUpPlvnaqIvRgrj80osBjUwYG2helCz4CGZFqyP0u06Iw9pRjOCQtea4GoU25DWbGhMR
+         NYw+FMT1Vw4/RMG2/5qStO5C75RpNVSzYSs8HTM2TGPYYxKI/W6xAiITKVZIw7ny4jjq
+         /U+2VVMGC2GEsQgHcqk5o9j09il7UXqWP7r3YgXvMO56IJ3hLkXRG7bK9NeDZMF7JuWo
+         vogFo/HC6o0l876lhgSg0tKydCoO7ocNb5A5tPvyYN9PEzQwXreUtpar4/T4Scba5c1P
+         /3uw==
+X-Forwarded-Encrypted: i=1; AL+hErGQtm3MddVUMm52QYNES1w2R2rtnA3uxEdSCMlHFH+6pwtigqfcsiaRh5nu019CagxOlt+H4xwK35KIF0DOZbI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Waq1RV70gTyakvoTzs6dM2Fej71fRcrgGZvIzRP9pNi1I8hSf
+	XBON1IB56slJPjxQiUrApaqZCCDlbmSjkZirxo5LBtUWCa6gBUfrGjB/
+X-Gm-Gg: AZFdTZcELNVHbm9a+L/ekOQAiR/St8VluUYX1qD30A8mCT8d0rnxXg6RkoXoG+UDl0J
+	uNMU1psyUmkt/rSTOl5tXN23JShjYR0xo9IhyLxIxu3U7Lpm53uiPxE7n6cc1uoRlBxHl6qv30a
+	KI1i+lpOVaUXY7CVvzM1ipRUtct7LpQ4VGHl5DrCtSzZNtvNtXIRv30fC9POXpHFCAFT2DAD1Wl
+	v2wE/c3QDaqHp3GvXd3bLzZObrf3IDKImuyOMOcixjceI9d7fl+Zg70isYPhyoK23GVYGBqHW/C
+	1NcYKSDnxevdR8PqpAGOsgjHhV441Q84Tk6BEvKgd1XfivdKg8lf679NdXMCkbsLh/xzudkZntk
+	liz4rS/FSXD/sZcCBRpsssPUFJOG91Yr3VqIG5eVKTmoTlaE3KegLDxMpsaZ9RVnO11tIuzyOOM
+	+A+jNlH5TDYXrnjbg/KWZZznhoe80GzNps4vw93JmYbs4Mho6wjZkGASCD9LcPciMPIUGa5dcaK
+	HeKqt/t3QLJtlreYDy1PBKOgMkCvqmZQ7hU+KeOILMzl0Y6PMtQH4BKwu1qK26R7d3u0QEWHjz8
+	xTNiQPP2B57POdfL0lOQjcfWO0IPBYcQOA==
+X-Received: by 2002:a05:6a21:497:b0:3e1:549d:eedb with SMTP id adf61e73a8af0-41c536cd643mr5925361637.0.1796891858359;
+        Thu, 10 Dec 2026 00:37:38 -0800 (PST)
+Received: from dreamer-R7000P ([52.141.46.75])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17473f884sm3034572a12.20.2026.12.10.00.37.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 00:37:37 -0800 (PST)
+From: Haowen Deng <denghaowen59@gmail.com>
+To: bpf@vger.kernel.org
+Cc: ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf-next v3 0/2] libbpf: Fix CO-RE integer type matching
+Date: Thu, 10 Dec 2026 16:37:22 +0800
+Message-ID: <20261210083724.1489-1-denghaowen59@gmail.com>
+X-Mailer: git-send-email 2.56.0.windows.4
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,126 +108,46 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For each of MOPS, S1PIE, S1POE and FPMR that a protected VM's ID
-registers advertise, EL2 has to set up the HCRX_EL2 enables and the
-fine-grained traps to match.
+This series lets CO-RE match equal-sized integer types with the same
+signedness across compiler spelling differences. For plain char, whose
+signedness can vary with compiler flags, it requires equal sizes and
+plain char on both sides.
 
-Check from the guest that each feature works when its ID field is set,
-and UNDEFs when it's clear. Working means that its registers read back
-what the guest writes or, for MOPS, that a SETP/SETM/SETE fill
-completes. Also check that ID_AA64PFR2_EL1, ID_AA64ISAR3_EL1 and
-ID_AA64MMFR3_EL1 expose only what pKVM supports, and that WFxT and the
-128-bit System register features stay hidden.
+Changes since v2:
+- Handle integers before the general type name check, as Andrii
+  suggested.
+- Limit the signedness exception to plain char. Plain char matches
+  neither signed char nor unsigned char.
+- Extend the kernel CO-RE selftest to check both explicit char types
+  against task_struct::comm.
+- Rebase onto bpf-next.
 
-Tested-by: Ștefania Ion <stefion@google.com>
-Tested-by: Mihai Moldovanu <mmol@google.com>
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
----
- .../selftests/kvm/arm64/pkvm_id_regs.c        | 67 +++++++++++++++++++
- 1 file changed, 67 insertions(+)
+Tested in an x86-64 QEMU guest with Clang/LLVM 20:
 
-diff --git a/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c b/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
-index 57e0eca14de7b..0e6fa9d658ec2 100644
---- a/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
-+++ b/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
-@@ -33,6 +33,11 @@
- #define DBGBCR_VAL	((0xfUL << 5) | (1UL << 1))
- #define DBGWCR_VAL	((0xffUL << 5) | (3UL << 3) | (1UL << 1))
- 
-+/* The patterns set only allocated field values, since a reserved one reads back UNKNOWN. */
-+#define PIR_PATTERN	0xeca87653210eca87UL
-+#define POR_PATTERN	0x76543210UL
-+#define FPMR_PATTERN	0x2a5a55c000UL
-+
- extern unsigned char brk_insn;
- 
- static volatile bool undef_expected, undef_seen;
-@@ -124,6 +129,19 @@ static void assert_id_regs(void)
- 	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ISAR2_EL1) &
- 			(ID_AA64ISAR2_EL1_APA3_MASK | ID_AA64ISAR2_EL1_GPA3_MASK), 0);
- 
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ISAR2_EL1) &
-+			(ID_AA64ISAR2_EL1_WFxT_MASK | ID_AA64ISAR2_EL1_SYSREG_128_MASK |
-+			 ID_AA64ISAR2_EL1_SYSINSTR_128_MASK), 0);
-+
-+	/* Of these registers, only the fields of the features pKVM supports may be non-zero. */
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64PFR2_EL1) & ~ID_AA64PFR2_EL1_FPMR_MASK, 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ISAR3_EL1) &
-+			~(ID_AA64ISAR3_EL1_FPRCVT_MASK | ID_AA64ISAR3_EL1_LSFE_MASK |
-+			  ID_AA64ISAR3_EL1_FAMINMAX_MASK | ID_AA64ISAR3_EL1_LSUI_MASK), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64MMFR3_EL1) &
-+			~(ID_AA64MMFR3_EL1_TCRX_MASK | ID_AA64MMFR3_EL1_SCTLRX_MASK |
-+			  ID_AA64MMFR3_EL1_S1PIE_MASK | ID_AA64MMFR3_EL1_S1POE_MASK), 0);
-+
- 	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64DFR1_EL1), 0);
- 	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64AFR0_EL1), 0);
- 	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64AFR1_EL1), 0);
-@@ -179,6 +197,54 @@ static void assert_undef_regs(void)
- 	GUEST_ASSERT_UNDEF(asm volatile(".arch_extension sve\n rdvl x0, #1" : : : "x0"));
- }
- 
-+/* setp [x0]!, x1!, x2; setm; sete */
-+static void mops_set(void *dst, u64 len, u64 val)
-+{
-+	register void *d asm("x0") = dst;
-+	register u64 n asm("x1") = len;
-+	register u64 v asm("x2") = val;
-+
-+	asm volatile(".inst 0x19c20420\n\t.inst 0x19c24420\n\t.inst 0x19c28420"
-+		     : "+r"(d), "+r"(n) : "r"(v) : "cc", "memory");
-+}
-+
-+/* A feature's registers and instructions work when it's advertised and UNDEF when hidden. */
-+static void assert_feature_access(void)
-+{
-+	u64 mmfr3 = read_sysreg_s(SYS_ID_AA64MMFR3_EL1);
-+	u64 buf[4] = {};
-+	int i;
-+
-+	if (SYS_FIELD_GET(ID_AA64MMFR3_EL1, S1PIE, mmfr3)) {
-+		GUEST_ASSERT_RW(SYS_PIR_EL1, PIR_PATTERN);
-+		GUEST_ASSERT_RW(SYS_PIRE0_EL1, PIR_PATTERN);
-+	} else {
-+		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_PIR_EL1));
-+		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_PIRE0_EL1));
-+	}
-+
-+	if (SYS_FIELD_GET(ID_AA64MMFR3_EL1, S1POE, mmfr3)) {
-+		GUEST_ASSERT_RW(SYS_POR_EL1, POR_PATTERN);
-+		GUEST_ASSERT_RW(SYS_POR_EL0, POR_PATTERN);
-+	} else {
-+		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_POR_EL1));
-+		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_POR_EL0));
-+	}
-+
-+	if (SYS_FIELD_GET(ID_AA64PFR2_EL1, FPMR, read_sysreg_s(SYS_ID_AA64PFR2_EL1)))
-+		GUEST_ASSERT_RW(SYS_FPMR, FPMR_PATTERN);
-+	else
-+		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_FPMR));
-+
-+	if (SYS_FIELD_GET(ID_AA64ISAR2_EL1, MOPS, read_sysreg_s(SYS_ID_AA64ISAR2_EL1))) {
-+		mops_set(buf, sizeof(buf), 0x5a);
-+		for (i = 0; i < ARRAY_SIZE(buf); i++)
-+			GUEST_ASSERT_EQ(buf[i], 0x5a5a5a5a5a5a5a5aUL);
-+	} else {
-+		GUEST_ASSERT_UNDEF(mops_set(buf, sizeof(buf), 0x5a));
-+	}
-+}
-+
- static void assert_host_handled(void)
- {
- 	(void)read_sysreg_s(SYS_CTR_EL0);
-@@ -192,6 +258,7 @@ static void guest_baseline(void)
- 	assert_id_regs();
- 	assert_debug_regs();
- 	assert_undef_regs();
-+	assert_feature_access();
- 	assert_host_handled();
- 
- 	asm volatile("brk_insn: brk #0");
--- 
-2.47.3
+  ./test_progs -t core_reloc,core_reloc_btfgen
 
+With the v2 matcher and the v3 tests, core_reloc/kernel failed because
+unsigned char matched the kernel's plain char. With the v3 matcher,
+3 tests and 158 subtests passed, 16 were skipped, and none failed.
+
+Codex assisted with implementing the proposed matching rule, extending
+the kernel selftest, and running the regression checks.
+
+v2: https://lore.kernel.org/bpf/20261204065906.1256-1-denghaowen59@gmail.com/
+v2 discussion: https://lore.kernel.org/bpf/CAH8Ge91mRo-jSJ4LEg4vs_UwPiwVUX4vQWk2xhizSHpbt8pP%2BQ%40mail.gmail.com/
+
+Haowen Deng (2):
+  libbpf: Fix integer matching in CO-RE relocations
+  selftests/bpf: Cover CO-RE integer type differences
+
+ Documentation/bpf/llvm_reloc.rst              |  4 +-
+ tools/lib/bpf/relo_core.c                     | 42 ++++++++++++-------
+ .../selftests/bpf/prog_tests/core_reloc.c     |  2 +
+ .../selftests/bpf/progs/core_reloc_types.h    |  4 +-
+ .../bpf/progs/test_core_reloc_kernel.c        | 15 +++++++
+ 5 files changed, 49 insertions(+), 18 deletions(-)
+
+
+base-commit: a1cee05b9e57ac871fbc20ff7dfc093b22b9923f
