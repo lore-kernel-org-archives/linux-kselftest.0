@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903406;
-	b=SJ1VQP0nKZv+u2Oz0CDSTjq5T8gx8qoo0JyQ0eGM7sKF9DIFF8+5jQLB8hWbXvH6yOIB
-	 GFAmqPfoKC7yIjMeIj1NA2mrY8lzvfWUSFc5/Nubqu2IV7Nx5XzEUnn22xmnVo5TPtQax
-	 QETeZYwCxnbicw6ybJlTwkCzXNbhlnPBqi8s1fgSEWe7yjrooN0kAA6Scz/u2ygHbZBRw
-	 a49N12uKCSw+Zc1OyCMv4DtsvJXhqEWOdgMgrvaUA8MV6FSAR8clFHLo7IepQSI5srPoy
-	 VRi81ZVhM+u9vUMA8oggBHuIYXM66AR4ciElKjGq+0mU5vDTRHdLuQFTw9Bf5Xrnnow==
+	t=1796903894;
+	b=Gy3ZjhEMx0bqurvqzWw5ZVYA7oxhmmj8J/5HEe/9hSIsZTrvwNA1VN8NNycHDn73o9XV
+	 z0P8ell8CFzaVsCD0oHvv6krngOOqWYRUT7hZTT/LrQku9TP8q3GcxBa+5EoxosKC3D/R
+	 e/HFmNiTdPOvUPZAQFdZwrHlRFqoyK7uVGuCj+xlJaQp+zkv+Gd9nqdltF+7F5YHxalHN
+	 VUvnJQ1QjsoZHZP5hPkD+ESdMiWtVwtPw8Q/5Ii5244clnsJB2XpcZxztFfWvnvuk9ccG
+	 aFcYuqlD1XU68Y7u9V9PaYD+8Lw5HmFcOTC8AYCRGbLF6aXVfwh6wkykbopzcg3YJ6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903894;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=u/PsGcH0Cwtkh6H8meWVzV8LNg9gkD/DicRtuG6oLuw=;
-	b=hQoZTR9oN8ShkFrZtFHJ9nwrTYuvqZxwe7GX1nIy0gypfmjGO0OnDHg3TgOVp7flUFsT
-	 bjgRDB7JaM2R72My2tbtECFMloS+S+Zg+p7KhAwNfo5W8HNFyC/EJlHylfmuQjo4XinD4
-	 hwz+aYNdFo+P5/mXNFBlcjJxSlJC1EQnlpGkk7rWDoBB7KxE+e4XG6rgAY33RpqoLc7rl
-	 tYr1f24Zyf8mHEbhc0OLORffUsaFLZnUPzSoE7UC3+1FaS2cbcsTKV1YOuWKmw4a4eulX
-	 u3T03smea8sT31udejEVyQHA0snziswindB3JgRwNp4lDDWDCbQERGm4W1bBRK86p8w==
+	bh=MQBYLV4y2BBHSP5OULOoOvBxEvEZ/pFK5xZpicgbMkU=;
+	b=hYBYSzbpwpVO9zBHFCIKh/ZAe0230JcjunC2hk4ZmKLE16bABvsVRgfhwrMfFiTOsMw5
+	 U9vZV2citHk/L3hgDK0kxF+z0ElNmBbMPu3FPsGfnWS7yj0bOmuLYG2LC1p0Ydm6VGtgy
+	 tE5c0c4qRs9o2N1Uym6Fo++zRmZ00hsPKqOBwNH+qK2WUEjmrjDq3DN2sDQa9yPbXWj24
+	 zca9r38erRHImx4Af0Cuu+wyt7v2BlzWJwOMZb4ANEh6BtrhUT/5r9tVmpNg0F8ZjXcCN
+	 poJoUCjf7EgUWhH5Pf+ZGF+4KIhvVQs7Hzbdl9Ep1jTc3bcWAjuHB32srgklLOvfgGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njC9Dk8k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQNvDZbX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E980606A32E;
-	Thu, 10 Dec 2026 11:50:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD431606A685;
+	Thu, 10 Dec 2026 11:58:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njC9Dk8k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EB1A1F0092B;
-	Thu, 10 Dec 2026 11:49:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQNvDZbX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 834C71F00936;
+	Thu, 10 Dec 2026 11:58:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903405;
-	bh=u/PsGcH0Cwtkh6H8meWVzV8LNg9gkD/DicRtuG6oLuw=;
+	s=k20260515; t=1796903894;
+	bh=MQBYLV4y2BBHSP5OULOoOvBxEvEZ/pFK5xZpicgbMkU=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=njC9Dk8k8xW7oWMAB7M5yuyFNUJjcpC4cvmCdK3yqpSlVCdDf1CTkJB4WCcj049Fl
-	 mtPcroXgByeae9/5y6DQ04X+ub0c16qYDN7MJvzcr7xHBvmD6Cowpfk9MohEMfwrB4
-	 orRf01gC66h0lOkKvEzbvx8O2kuLVehXs1jUjW3kK7dKLtrpn34Gu0eoVGov2Tf/qA
-	 R9X9zej21gbV9yFRDEhQ0dQGAcIQbxrNS8JB1ddZ9ucArUYZOYG186eY0hL64OAyJN
-	 F+tzGIKy2tsDVBckEDOxhRpaoCtP/qiAbK5msF+5KMi/UZazrCgTiOcA6GVUqsGrRA
-	 4ubGi81VPxukQ==
-Message-ID: <a54444b6-e156-4ff4-947e-3eadd78dffe6@kernel.org>
-Date: Thu, 10 Dec 2026 12:49:45 +0100
+	b=FQNvDZbXHuyxUWWqGFq4IJUwu6z8FvuFQQt7wE3Tl0g9bxwYoyNSmgSfyfCw4yQJ5
+	 fR2/eahX3qx7tCXyVCmAF1bbbRXisEjQzyc0u6tZglBJdJa0LSX6vhwmQQ9mUkDhLL
+	 /VOXHvuj6eyp6VJoutj+mvgGeGNtoq27kvEeUd3Zc4nNTkkQ+NisMX6lOLiXUihJuj
+	 eYGp6lK1k29JK53PjwyD5Sm/IFYKOjc0tblfLVGyEMxsaGzdtOtTBI8N+3HU4UHjLJ
+	 7RW/Udh7x2/2hYyhlgeJnrKIMHW1jIY6Tuv0MwF6BxvzEaAWXyFBtlt7RNsWYWsBPa
+	 ZuLhvwdcYUKCQ==
+Message-ID: <07b84e1b-3895-4fad-b957-c2e35fc94c1e@kernel.org>
+Date: Thu, 10 Dec 2026 12:58:08 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -52,47 +52,16 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-To: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>
-Cc: Steven Rostedt <rostedt@goodmis.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Jeff Xu <jeffxu@google.com>, Vlastimil Babka <vbabka@kernel.org>,
- Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
- Andrey Vagin <avagin@gmail.com>,
- Alexander Mikhalitsyn <alexander@mihalicyn.com>,
- Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
- Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra
- <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
- Andy Lutomirski <luto@kernel.org>, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>,
- WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
- <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Vincenzo Frascino <vincenzo.frascino@arm.com>,
- Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
- "Serge E. Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>,
- Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
- linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, x86@kernel.org,
- linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
- Jiri Olsa <olsajiri@gmail.com>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin> <axoVBuk0ugHqkcgv@chrisdown.name>
- <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
+Subject: Re: [PATCH 1/3] selftests/mm: prevent VMA merge in
+ softdirty_supported()
+To: Andrei Vagin <avagin@google.com>, Shuah Khan <shuah@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org
+References: <20261208234322.886919-1-avagin@google.com>
+ <20261208234322.886919-2-avagin@google.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -139,34 +108,18 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
+In-Reply-To: <20261208234322.886919-2-avagin@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/10/26 04:06, Borislav Petkov wrote:
-> On Wed, Dec 09, 2026 at 09:57:10PM -0500, Chris Down wrote:
->> Anyway I think I've found my first kata, and it mostly involves sitting on
->> my hands for a week and staying away from the send button :-P
+On 12/9/26 00:43, Andrei Vagin wrote:
+> softdirty_supported() maps a test page and looks up its VmFlags in
+> /proc/self/smaps.
 > 
-> Oh, look, someone is sitting on his hands. How about you do some code review?
-> 
-> Just find a patchset on lkml - there's no shortage of them.
-> 
-> Good code review is the rarest thing to get in the community, the most valued
-> one by maintainers who are drowning in patches and the most unthankful and
-> most important work at the same time.
-> 
-> But maintainers appreciate it a lot and reviewers learn a lot while doing so.
-> 
-> I wonder why no one wants to do it but they all send patches and constantly
-> ping when the handful of drowning maintainers will review theirs.
-> 
-> Now imagine if all submitters would review too...
-> 
-> One can dream...
-> 
+> The test page can be merged with an adjacent compatible VMA.
+> get_smap_entry() only matches VMAs that start at the given address, so
 
-Amen
+Can we fix that instead please?
 
 -- 
 Cheers,
