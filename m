@@ -1,74 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796927156;
-	b=o65qDRJDNOjm7Yea18xZxLdtS+hZKLWoT/wGuVOrVPyi0vtzdFliXYVQLY6Gz4XktcZZ
-	 AWifP72PeqreDPq08U0xdx/ZguY5cgCduCMdlcUeRdvCaptiWGRJVH1l8WM21y9WGc7qF
-	 tmS6IM9Ee3o70rpe/mEjH0BCrmpe9HliOrnec/9ecbVa4qWImfSUDcYnu5KXOqf4/5VU3
-	 0KEupugBwKOOc3UcKwQrdQOXwDg5KVX/ZFzt/gbxsrgvZ9bRyFsol9tR+0A5yH4604mIg
-	 M5JvAU551RhOwdtXjKjJcU3mf62rzCcqJWRpqzGzt3zuTQxexJHOrW/mlwqvhVzQ1tw==
+	t=1796927190;
+	b=RXqM5jqZ1u+G763/ye7EJ46S4E36dZe8hUyg1rrj0Uqn07XBU3mqDdFKA04xN+QY9+hf
+	 bIc49yYIDuts+2KKOlffSfWm1v3XI9NBu4ZAW15XmbtB0bLhDyA2kafVNARvUjn7Jle9n
+	 Tyl850nhFtW6dLsdZ4ujq0iHY7JWEPDQpMA8YwL0D3FnyZXhoP+egdKThzUi/+bbh7oLr
+	 6c+ZNTdo8NmJR/3T/FuLYwjDYzpILoMEqzWxdIvGRWJCBgYKlQFYaSFd+rLH+83E9/B9G
+	 tPZGYC/JKJV/Qu0PZ5qf4m3R/0C5cBy7ZewiQlKvjmf3VCEpk8eCJV4EALXRiK0CuzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796927156;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=8FmVVjOIrb5RRU1rfbHvT7CWEHGCMWPYMBWTxbfWQk0=;
-	b=pQ7o6rztdb8SZUOIvG0LBezSCVHqfTzsEtIQYiq/3J41/QIOiAoPrMkGDDiWy7rJjjta
-	 l+chuUR6AD7EN/2/idkZP50EuxbKaCGyyiqmu9h1ag/KLB9ZjLZNOfSzCd0lHlEnZS7V5
-	 V7tfWrlpJxh2OgLeNJnFa2ZNZEGHKRkdPlIPyv66bbU0kdUj5sINFvsy3zUnY7xe7KCXW
-	 KW45vYLO7GpeYagRgMFTjwQVoG0RDY+hQzOlq9EpXVz3ITESFZK1ekSdFX5T08rts5nbV
-	 HSK4+jYwzgzjXhFoylgGo8p8zyoFHaRSGtqkc0NCd5hpiMW8RBZU3YYORmVDty5ikzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927190;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NQ5Ojt3aSbF4vzgZdQjkHklqEjRqRUx/A0KcvEmlPC4=;
+	b=EEl6c8jGAh/wRZg0ADB+Yi0PBSU3kNRBoYVB+m2OfE3AcoEz1BSn8p+AxHco3Oilrk6O
+	 6pmTTQnKeX9kKB/buLzmT6UdBgJnMOLDa+3SGkHqtEsNEWgfr+4D4gpbsSSvr4QldexMQ
+	 KpXJXTDzW/R/WlJBhoaB92JnoY/3nMMEr/3cxu2bomH/exPnkk6WibDAMSkDlojUofIdn
+	 ueydpVCpRAHJM20TBZXK6Awk91mI1Bctx0uj/8y8EoxF94Wmzf3CqthY2kQzozBIPbXVF
+	 WMCvM2LOIA7dcCmJJFGm3C5KbafZF7R8JlusbNoemuGmECCiTxmKovro34pZlYmEpEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3Nz4lF8+;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=fztp0IvS;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aM2i5U2U;
+	arc=none smtp.remote-ip=74.125.227.139
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FEE2606A31D;
-	Thu, 10 Dec 2026 18:25:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FEE2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58831606A31A
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 18:26:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58831606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3Nz4lF8+;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=fztp0IvS
-Date: Thu, 10 Dec 2026 19:25:50 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796927152;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8FmVVjOIrb5RRU1rfbHvT7CWEHGCMWPYMBWTxbfWQk0=;
-	b=3Nz4lF8+JyxLN4vixNVUBY7HlZnRW7o9qt4lIdTSuMiZODr6n9RZacE9k7+zeYIh4ri2cL
-	8sO0SidYkgjl5JoLQmGJx+7GZAzSFk/MsTvLYQO/HDnsKRhoVKm1Yi7uBwczsuMtBJ7YrA
-	u100OJrpp3ea1An+PwfyYCYwWe/H+rDi0LMeNEfoesUGewvZQbzarAuaagKBl8z1BAaJCM
-	A3icUlHWDeOli3KIYYIiiobMQ5dmcvJ/OQ79TdOqEafrotxAykRH2GvWbxC6qbWDr7kr4O
-	eMpaqe25UTansdv0retkhUoyDJnJTlqgCTXbLLR2tzMT2doOSbBLi/ZyxQb4BQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796927152;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8FmVVjOIrb5RRU1rfbHvT7CWEHGCMWPYMBWTxbfWQk0=;
-	b=fztp0IvS4O2FuOZEyzAU/hKE5tPmDfYW5sG9RnIZER/Wjf8F+egU1Plc4pMvi/+eu5PQ7a
-	4TQo8jyy6e9TIZCA==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, tglx@kernel.org, mingo@redhat.com,
-	will@kernel.org, boqun@kernel.org, longman@redhat.com,
-	rostedt@goodmis.org, clrkwllms@kernel.org, dvhart@infradead.org,
-	dave@stgolabs.net, andrealmeid@igalia.com, shuah@kernel.org,
-	juri.lelli@redhat.com, linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, linux-kselftest@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 4/8] locking/rtmutex: Do not stop the chain walk at an
- owner whose top waiter changed
-Message-ID: <20261210182550.HZ-V5c4C@linutronix.de>
-References: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
- <20261209165638.570115-5-mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aM2i5U2U
+Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f138cc0a18so7395ad.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 10:26:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796927190; x=1797531990; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NQ5Ojt3aSbF4vzgZdQjkHklqEjRqRUx/A0KcvEmlPC4=;
+        b=aM2i5U2UiTVGT7R2oAtx+nRFz/Mg2O5Zv6sr+VV2TNtJad+i24OlNSTSJveqp41fV7
+         NqG3c1CkdK5a+Rcvsp5JGOcjiyyA2/UcTlJcq4qv+diB6fIEQofmqvJKDBAfoKDEgIT6
+         AnI37gfSJoLVXHCqF+qNk/FYq/8dbJYJu6IOE7nCEF8E5rLX0AoDBSZrjmVTYJ10TEJP
+         6U3iuHYxRIYyW/z+QWPS3EV2fzlY69E42Y4pbx2/lSyfUsh9rnc1Ocd7s0lsXTyRL+aS
+         hIpJYEFKgRcbNxjdjnTH9LRr++Z4autP8byuCz6fb6OYbPtvcnALs4gygbV0X8qN6W8F
+         YrYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796927190; x=1797531990;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NQ5Ojt3aSbF4vzgZdQjkHklqEjRqRUx/A0KcvEmlPC4=;
+        b=ZecLvc7nsSnRJlcNvVivVgG8j0oLE+qSdjNKcFcQdzuEjUErPzmDKi0OyflSOXqQsr
+         G7lGCik5MKwVAt3kssluCmw6JoDBqgwOP8C7q7C2iU1HVYzcCV/JNTnfMcnyIKGEKFvw
+         xwz8mDQM9ixi0dJG0XgFRe222L63eUN6D/siZ7vA79HkJnkUzHSX5TGoqBYuBrpKyy2a
+         byDzLtwNvlqYBngdqy32rK6pQuwepflScXVFDLwHzW2rVmoLYeJVQkkdzlIWUaaAkdHC
+         pnSHO3dKa82XkQqoJCPP9QWjAizNI6idRpMuktSJJFtSD2sX8QwtMI6I7MhCMwcmRCtj
+         H87g==
+X-Forwarded-Encrypted: i=1; AL+hErEoLS98MCYE9s6Tpa4Ywq/ROHPJrZM6TTLI7ficAHAdTJJBCtTFiNzxlF1fuFX9lNwd4BMDTAIZ4T9dsVJqKvc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+9E73dlXmfQCfRyA7LZYmJ0Tl1v9resx9ZnLTW6pYNVrMLWOiB
+	C7t16BN4IPupTA3LvmaIhaMt9PANrs/AmXwOcKeHt5EwfXA3fZkI/nxG
+X-Gm-Gg: AZFdTZe1vDNUwlFpkbIWA/FTciUBYzIQ0VpQ89bKM9rdbcdD51Eylo88LOJekiLrQfz
+	cUTDb8FRr9GV2LQqdzkzzHNMf9dGf2M5qOTygYnjxZsLZ1YoaLkONwT5YIjOVy9jWFXkV0F0/VS
+	/AjbJ2Hh7zk7SsquvzpMrYrCVGdXC8Tsq8TGtTJZGrOaEECSh6bVJYaT04F/0tzVdzahFsnZkdq
+	nhyuoY7hOQhma8Qm/L7zNNNYdwtx3kEN51FtkanbT+oXqQByGdc8m3iWgq+ltqltBrFa41ocf5p
+	tuRlGj3u22/5Dhl4GMmb2y9qy1f6GjCw013O6LsWrLzZXQyFKldjBc4s6DayWgip0G0/LU3DM1L
+	eACvdkL19kL/OfVtmIr89S1vk4wd6+Nf62w7nRCHKliwzqLzL+82Wg6YOMvA7zx/9IbKU6J9tma
+	NUjEwi39cltJy5aDpnF/dvweOh7vd8Ou37IAlN7AQJlOc4PFTrpW60Eo6ALf3XtJXtoQbxjXGq3
+	ZaIkgAnYmXGWzdylcvI5HrQ2o/FeXnhxaT1Bxj5X8LvlVOt30OhTBlMX//m5pxWe5wxSyZub5db
+	q4HbIVDmFmQX6qSkj5OcmCoyj4OYyKSGVZOZj6U0F14=
+X-Received: by 2002:a05:6a21:4eaf:b0:3eb:a7ca:4d71 with SMTP id adf61e73a8af0-41f334c2897mr68080637.43.1796927189552;
+        Thu, 10 Dec 2026 10:26:29 -0800 (PST)
+Received: from mac ([117.185.177.57])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17475cfd8sm4054232a12.29.2026.12.10.10.26.27
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 10:26:29 -0800 (PST)
+From: mahuixin <enjoyyourlife615@gmail.com>
+To: tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com
+Cc: shuah@kernel.org,
+	roman.gushchin@linux.dev,
+	cgroups@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH] selftests/cgroup: wait for fresh freezer migration events
+Date: Fri, 11 Dec 2026 02:25:36 +0800
+Message-ID: <20261210182536.9044-1-enjoyyourlife615@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,79 +98,129 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261209165638.570115-5-mathieu.desnoyers@efficios.com>
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-09 11:56:33 [-0500], Mathieu Desnoyers wrote:
-> rt_mutex_adjust_prio_chain() stops the walk at an owner when the top
-> waiter of the lock just walked is not the top pi waiter of that owner.
-> It assumes that this lock does not set the owner's priority, so there
-> is nothing to pass on. But the step at that lock can lower the owner's
-> top pi waiter below a waiter on another lock. The owner's priority
-> then drops, and the walk does not pass it on.
-> 
-> For example, O and M are SCHED_OTHER tasks. W is a SCHED_FIFO 50 task,
-> and Z a SCHED_FIFO 20 one. At the start:
-> - O holds L2.
-> - M holds L1 and L1', and waits on L2.
+Moving a task into a frozen cgroup can change populated before
+the freezer reaches the requested state. cg_wait_for() only polls
+the inotify fd, so the first unread notification can wake all ten
+iterations without any change to frozen. This can make the
+migration selftest fail even though the task freezes successfully.
 
-Why is there L1'? Is this because it is the lock M already owns?
+Check the frozen state after migration and consume notifications
+before waiting again. Use a single ten-second deadline so unrelated
+notifications and interrupted polls do not extend the wait.
 
-> - W waits on L1', and Z waits on L1. M and O run at 50.
+On arm64 Linux 7.0.14, a focused cgroup v2 test under CPU contention
+saw 12 false failures in 12 trials with the old wait and none with
+the revised wait. The revised wait also returns -ETIMEDOUT when
+the expected state is never reached.
 
-W waits/blocks on L1', this boost O and M to SCHED_FIFO 50. Z waits on
-L1 at its initial priority 20.
+Codex helped identify the issue, draft the change, and implement
+and run the focused before-and-after test.
 
-> Then another task switches W to SCHED_OTHER. The walk from W gives M
+Fixes: 5313bfe425c8 ("kselftests: cgroup: add freezer controller self-tests")
+Signed-off-by: mahuixin <enjoyyourlife615@gmail.com>
+---
+ tools/testing/selftests/cgroup/test_freezer.c | 58 +++++++++++++++----
+ 1 file changed, 46 insertions(+), 12 deletions(-)
 
-"switches" as in sched_setscheduler(). We don't have the same problem if
-M stops blocking on the lock due to a timeout and removes itself from
-the queue. Right?
-The important part is that the priority of O and M should drop to 20.
+diff --git a/tools/testing/selftests/cgroup/test_freezer.c b/tools/testing/selftests/cgroup/test_freezer.c
+index 92dd743ca..7598c554c 100644
+--- a/tools/testing/selftests/cgroup/test_freezer.c
++++ b/tools/testing/selftests/cgroup/test_freezer.c
+@@ -8,8 +8,10 @@
+ #include <unistd.h>
+ #include <stdio.h>
+ #include <errno.h>
++#include <poll.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <time.h>
+ #include <sys/wait.h>
+ 
+ #include "kselftest.h"
+@@ -54,35 +56,67 @@ static int cg_freeze_nowait(const char *cgroup, bool freeze)
+ }
+ 
+ /*
+- * Attach a task to the given cgroup and wait for a cgroup frozen event.
+- * All transient events (e.g. populated) are ignored.
++ * Attach a task to the given cgroup and wait for the expected frozen state.
++ * Consume notifications so a change to populated cannot wake every poll.
+  */
+ static int cg_enter_and_wait_for_frozen(const char *cgroup, int pid,
+ 					bool frozen)
+ {
+-	int fd, ret = -1;
+-	int attempts;
++	struct pollfd pfd = { .events = POLLIN };
++	struct timespec start, now;
++	char events[4096];
++	long remaining;
++	s64 state;
++	int ret;
+ 
+-	fd = cg_prepare_for_wait(cgroup);
+-	if (fd < 0)
+-		return fd;
++	pfd.fd = cg_prepare_for_wait(cgroup);
++	if (pfd.fd < 0)
++		return pfd.fd;
+ 
+ 	ret = cg_enter(cgroup, pid);
++	if (ret)
++		goto out;
++	ret = clock_gettime(CLOCK_MONOTONIC, &start);
+ 	if (ret)
+ 		goto out;
+ 
+-	for (attempts = 0; attempts < 10; attempts++) {
+-		ret = cg_wait_for(fd);
+-		if (ret)
++	for (;;) {
++		state = cg_read_key_s64(cgroup, "cgroup.events", "frozen ");
++		if (state < 0 || state == frozen) {
++			ret = state < 0 ? state : 0;
+ 			break;
++		}
+ 
+-		ret = cg_check_frozen(cgroup, frozen);
++		ret = clock_gettime(CLOCK_MONOTONIC, &now);
+ 		if (ret)
++			break;
++		remaining = 10000 - (now.tv_sec - start.tv_sec) * 1000 -
++			    (now.tv_nsec - start.tv_nsec) / 1000000;
++		if (remaining <= 0) {
++			ret = -ETIMEDOUT;
++			break;
++		}
++
++		ret = poll(&pfd, 1, remaining);
++		if (!ret || (ret < 0 && errno == EINTR))
+ 			continue;
++		if (ret < 0)
++			break;
++		if (!(pfd.revents & POLLIN)) {
++			ret = -EIO;
++			break;
++		}
++		ret = read(pfd.fd, events, sizeof(events));
++		if (ret < 0 && errno == EINTR)
++			continue;
++		if (ret <= 0) {
++			ret = -EIO;
++			break;
++		}
+ 	}
+ 
+ out:
+-	close(fd);
++	close(pfd.fd);
+ 	return ret;
+ }
+ 
 
-> the priority of Z, 20, and stops at M. O keeps running at 50 until it
-> releases L2. 
+base-commit: bdf68bbd018fd8d9ca507a412ab0a20508eace9a
+-- 
+2.50.1 (Apple Git-155)
 
-So why does it stop at M?
-It stops because it is no longer the highest one in the chain and as
-such it makes no sense to traverse further as it would make no change
-_or_ did not make change which would have to be reverted now. Therefore
-it makes no sense to continue and this is considered an optimisation. In
-this case however the priority changed and therefore we are no longer
-highest one.
-Is this the only case that causes this? I'm wondering if adding and
-removing is not effected by this, couldn't we just make the whole walk
-in this priority-change case and on every boost?
-
->              It runs ahead of real-time tasks of priority 21 to 49
-> meanwhile.
-
-That last sentence is a bit odd and could be probably removed. It runs
-at priority 50 which means above everything <= 50. The scheduler will
-not switch to another task a priority 50 or 20. Not sure why this is
-explained in great detail and pointing out 21 to 49.
-
-> Fix this by removing that check. The next check still stops the walk
-> when the waiter of the owner on the next lock already has the owner's
-> priority. Then there is nothing to pass on.
-
-So the commit in Fixes: seems to have the same logic. That part  was
-reworked in commit 67792e2cabadb ("rtmutex: Avoid pointless requeueing
-in the deadlock detection chain walk") it points out it as an
-optimisation to not follow the whole lockchain if it makes no sense from
-priority point of view.
-
-> With deadlock detection on, the check only stopped the requeueing for
-> the rest of the walk. The walk now requeues there too.
-> 
-> The case top_waiter_moves of futex_lock_pi_inherit fails without this
-> patch and passes with it, with and without PREEMPT_RT.
->
-> The Sashiko AI review of a series on SCHED_DEADLINE found this bug.
-> 
-> Fixes: 23f78d4a03c5 ("[PATCH] pi-futex: rt mutex core")
-> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-> Cc: stable@vger.kernel.org
-
-Sebastian
