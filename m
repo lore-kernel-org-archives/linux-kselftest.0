@@ -1,89 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930462;
-	b=5r7pAAOhsPTICuf/S3ytTnQV4rNU7YKbubwaTSZEZ6s6jvlMTKUPrv4HqfSlLlpzsg/Y
-	 z+yFfW7QlOm/ybkUyYrkpa1TBZc6O16BgvuXOmk+Zpgmm4i6zETDQog2IBNtDIPa6qnIW
-	 ZJHKNc6nt5G6a2HQT9ywvHKY1G/ncB4qMk2pwt3SRPMyNrWY4zod4anIlYsR3CUwp9K1z
-	 SMQVBCOm4LKSgMJwegQOvBAa32PaWAIa1XFXUrZnaNeEht7fS2z6cOJPlIRYnzqwIq7YC
-	 CQYPZUsFm4r/YZHRG7IjnmCqNdhpt7qIYsLNfH74zXS+S+90U3+B72/haqdZYlkbVww==
+	t=1796930638;
+	b=F6Cg6jOi3bzq7bAnwIHRdb00Q0EpNHB8LFMBUCozw33h1NADDgFU1rRcO/0qRGcPSfvY
+	 ebStcQ7A4EOStXMcHzwFakp/2Hi+H8TtHcLinRORNDAR97IOD3XiGlvBsY4IZUGRLWuyh
+	 yuuUys1jm1tCP9STc9Y+bhD5GWfST+978vIaEsCaA956tsfSRgChWKtc6BaF+5jdczhvE
+	 3jh2AI20lWlbXLa/z/7bcZM8rev4MA5S3s9JkRQ5dHoFmtTiXVDH+zLpH8rAKZ8qbaSUz
+	 kMPUixZl7/DfM4fJNsEF+l4H4OS+xUQsbwiybV2+zB8LnQvxEdOvGSz0MT+iANX2GKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796930638;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=kgp89XWy6YwJ4NXPznw7Kd7QBVTof6OliqWzwAuWxfc=;
-	b=BMI/h4nMwWgSm641wGI5u06O8fs64ryiAAvYw+MiiDSihRjAk41fraONhc0Bh+kmCP+e
-	 WfDbFNgrDvGZKZZUUbfs5SarsH28X70ImMXOR1AB3x7XUAZyqxXB4kltgkZpL7ayEb232
-	 CIIh3Z3BkOfqX2o7Ix0lHtmwG3QVdOYyJUzUfhevAvx/ZAFr0N5+rERg++5ZZ588X52gw
-	 i/jko2YuHuURljyRcYFErSINunFaM2F/xifEBlYBnbRja6+bLYn4K2+4rUaNLVHTgZg9L
-	 F4Ab3egk1EYefqrOQFni5f5+iSAmIwMWNfPuJ8dhqgvS8J5h0tcORY+Kgl15C5nPicA==
+	bh=1xUNr3YA5kkxq8wBqH/E5+c3fNzLktFTeyGQdmPyvmg=;
+	b=qe7y2XTzNLOpP4fojpkavXSXPMLxRl7nC4LCCuzMIfjL5RqG+qzY65VUZdAMw40AAR8S
+	 DT5jhmvFANv8h1F6ieJKNkZIWq5ksmjiQOFDw+bUodq33UPHBH+H7B0xgRoEIUSKPoebj
+	 iZd2iVschMMId0nvHc68vd4i2xl798V8WvWyejNasm+Rm2G/SUmaMbcm1YNzLxYgejJXj
+	 ErKqthJypbG9Vx2m5CdCRA0Avgf60CfzkFXPPbCF25U4TPu4F3Sw3M0pwiHnZVDifLMxY
+	 PzsUggfErVIlnLW1Ka0e291wUvukJwlA1et97SREM/m7Cf/5LZ9dukg4xigO+GykExA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JQkrA3Ep;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HlxDcbfO;
 	arc=none smtp.remote-ip=209.85.214.172
 Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4075606A31A
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 19:21:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F4075606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7761606A31A
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 19:23:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7761606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JQkrA3Ep
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f146d5607aso7905ad.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 11:21:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HlxDcbfO
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so7625ad.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 11:23:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796930461; x=1797535261; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796930637; x=1797535437; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=kgp89XWy6YwJ4NXPznw7Kd7QBVTof6OliqWzwAuWxfc=;
-        b=JQkrA3Ep/bctCzeL+o7HxCOF41UMKRqmNym2gc3d0s4o2ZuTFIKVBRNq2JenN07+Qm
-         IZieYY+9zICkN6bQNGaG1zm+IgV+mx1P765ZE1QWNpMhC/S3A6BVm3Oop4PvxK3T2l6L
-         DF73x0EZuXMXgyu+mUYGF9BXu2DEvTJke96lbTXv+jzN7JL+W00BevwfhBlf6VUHh/zj
-         Zn+MdUsMg2DySd9rT0jedVCIbo00awTPgR2Tpef3NivFdoihqUhZUwFl+D81NbIb8ikE
-         oMwXw/Y8Wupf8vHIlymAfP3ehY5RM6srNGuR2e+3Te2ZCY8EonFhHD8rMyofXleRFiU5
-         7RJQ==
+        bh=1xUNr3YA5kkxq8wBqH/E5+c3fNzLktFTeyGQdmPyvmg=;
+        b=HlxDcbfOQIl03ETK8/AR3CulJTuYdNAhSvZqoiI6f7X+BD8lOy19ybfk2jlDg7Hn+p
+         ksPpv6jaOVDJjmxVbTrORU14caLLnpxnJ50kxlThBOPtG/ENilEp/hHUgnTV8d9QZNyy
+         yRXn/Zvx5pz1N2sr68zokA0hkhGF7raop2JRkd5v8b2+qrsg8AF834kUh0y6vmD2Tfke
+         cXU+Lmuzcqw8fFImigs8SQL9sh/Tnc6eHqWC+2Xb9Ym5SFbh+5lOgvuoQ6LpOcC5VGUZ
+         UcwUF3al9KpagiJ0y+CZ9eJ8RBlm9cVZwIiA7BJe250TDyMVN1baYs5AUi/qYF1VKT6E
+         g/7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796930461; x=1797535261;
+        d=1e100.net; s=20260707; t=1796930637; x=1797535437;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kgp89XWy6YwJ4NXPznw7Kd7QBVTof6OliqWzwAuWxfc=;
-        b=hw0Au4puKu9hWpfsguZI7WvYqtE4U8nxMuIC/8AIWYtUV2Yuo45ARBSfd06INw5W1J
-         y4i0osRMXvrnQOd3aaa49iSYoNyUyWoKm9huCcpc4HU2DSI587V8Fx0ToPXH9mTihgvS
-         V6a61XOmRez7xkhcKNSC8YJJHx2bSWvkt5LphOVyLpaYHgTrVTt022h+LMXNossgJBns
-         w5IUvV/UHGSwuBx8h7AvaHmeQwZ4dUdzQrr13vTPoJ7Rn7JM0uLQP6k7MSC1mvJkU5KB
-         YK04VAYj+Aq2rDEj6DIeCFg/ZGETzRCqps9s6DhB2H2oWrxAvY7w3uCJNXLxWbEneKvE
-         jwdQ==
-X-Forwarded-Encrypted: i=1; AL+hErGUgoAyA5uDLiqMEQSeUgWIPbvR9jJOp1mzFF/AzfSpZixwehAVTdzwMpZaa2QAHM7YGypk3iGvNYt77yVj6L8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGVH45ALDSCukn54VWFJ8fCbj2ZHkN2AjlrHzOfKH2+C8M/F4aN
-	v2l24onebVG34hHdq8q2dWnhkPdFRl+3NE0+BaF3z6flM38iJMMzTdDo6cfwuz3DG/7DWCPHaAO
-	2zMZLeI9z
-X-Gm-Gg: AZFdTZdpzSJ0V0Is5RJoYIJHq36V9Sp4IahlGOBHiN1zG9C3m2Hu2A0cNyvwK+lOWCv
-	mYGfATXDQBxvdOeYDsCKXK1GoCFh5MeLOFoHiCBzg7RszgLWpiZ340cfOcEQfik1xFrCumFMmYL
-	gsg4PLHJCNvkT3c9eFl1mxrZkee7hD1Z/sUixqzI42iWhjZmpgMQj7k8htLwScCSJl531C/gE2E
-	LBNJ4HyRVLJpqnPKiPiJoInuDEAExpW9iZ9ouJGKNGDKnB5B8rRxAPAZda4OST2DGCAbxgEQO63
-	snw54mHbVqQh5InZo4qqTjjyNSVEUAGpeHFZ1kdVIcmaAAUz911VZgWuiBnigJCvuum+71mn2B9
-	2RR9YIdy0RheRlTOr4VIhhrqjvBoF1kA2GlzSPMX74Y/mH33yN1G8O5DqJUrOID/y/Ju3sxpM+i
-	Y3kpm4WtFkVeDy9LqnQRJFrsILOMm6QfgJ5zGDrewvUMPpHEw88S/uIxgjRe7qdU/+mL6Kv9+GQ
-	W5iuoDLDxesWT0FQBjeDHzfN9ILpapKKxUeGYDMt3wRQzQQ8xKuQWxL6p5NC+s9dAPNBxQ5WByA
-	/k05lYKsVld6x9iYmDFCz2jyttwqvs3V9z8Rr+abyukBV0oISHBspuvA8XdsPvM7uIBe855VbnR
-	LeWyYGYXEHwUFtsugkHlHahK7ARdAfGTfE/AeNbs0YLwAUdquLUJfFK7Ba4gLMG+FRizmEVySzc
-	OuMcXhcEJrMhvWwltQLwrZ4pOOYyLG5CM0540IoWgxhnH9TjJJRuXhBG2+TDmKkh+LbNMChl7Yc
-	TRLKu0bL9hvZWX747z+ieuusTuHsEv5eSCewxI=
-X-Received: by 2002:a17:903:22cb:b0:2e6:12af:5b04 with SMTP id d9443c01a7336-2f47c4e7f37mr365285ad.0.1796930460487;
-        Thu, 10 Dec 2026 11:21:00 -0800 (PST)
+        bh=1xUNr3YA5kkxq8wBqH/E5+c3fNzLktFTeyGQdmPyvmg=;
+        b=IITL+2bqJzThEU+/nUEGnSvcArHT9ykMEXZiGqUYOAwzJ7+BkxZSit8txV2H6Gf5Ab
+         YJQVkUb8qOdOQcbDO9H7tIo1nPFkCGgvBa514lQCXOMQRq5dFYwH/uy0gVFuEZ76W91I
+         CGFf4lVo85w1+EmV4mvJ+x4RkNMsWWu+JGm1hHSmpHvRurvWswWbuX6PtdzEwns5vbB+
+         FGl2bf80Cix0n9PCPB09v+GIz4WY6H1ZUAff8TqjL5WnVje8h4spo/RGjkLV30zV/VpJ
+         DC1my6QF+8fgpVMt3CFepYddbW3a//vIwMz/OzOTyB9jZlxwhLwD5ribA7JXIyxYOtr+
+         MBmw==
+X-Forwarded-Encrypted: i=1; AL+hErHxNhpjGl+yYLKgG4e7iF189JxUZxXUWaggTNeT9zvYvUkgi778ZUGiXzHMqAngk7aJ8x6QpRpY9mRVVlsV9SA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZfrd4DAvgC1/uKCDarNZXXQfdacwlsIsD4DBYWXB2he8WefxL
+	I69ykhjmcKIK8zK9V4aqj5Pc1LvfF1aIiUI7aMGdOtqPehAIRT9CYTlqeU7ZVkKDgw==
+X-Gm-Gg: AZFdTZfNvtW4icNdPYPct9mkHp+9VuTISVNw5NVrXKpi4lOXzA6nc++csLHYOK1RDG6
+	LcZaH+STLAXGcNy/Kgw4D8raZHxwqCbZrjP1tK+ovxiya7uFkEHDc5KyGKQqCDEtp0qc+Uc8Dy3
+	YpTE5/VzzMFtqtlgS1iKiYLH0/wHjia5bXxHd46xR9UPZ1X8b2ER5kGywHoQlNKK1sI/nj6aVNc
+	VgL8bjocmvtp33ErAzgKZe7+EU3rs5FZ1Q9oMpH+yGsKxRB+2c1oEo4qEzIMmwqzECe5U2pJgIu
+	GSWEYTCZ1/OkuC2zCtn+T88dG213v7QLf7cp4y006JplzFgc7PM5TBYQNkf9zULDo9MgnBYrMhD
+	K44/HQkd8Pm5ueASg6JnG5lHQeLbLCkehGm5qn+xjc2al8OmR1KhG2K/EOsXgVIlzieMdV+G+lj
+	6G1spgGPQrdHjw8RdQkwfJQVaXzFMmo7lPRnmM/JZwA0mOXUbfPHvVwiKz6zWYp214fYNSDxy2R
+	2b+Z1LkiIFNRJz1dGCm/VZHmCmzxJ7cs1guq7fs4bq3beIXOpqGRXi5mPk9nM50/UDLxqC6aFS+
+	K7+2s6VH9BJZyF3+ye2RwfEGwXpGiQrId1Kt4trfhDc310ZrXzsRiusr8Tk/nZoAuG6X28zIwBU
+	McpPvrPsSle6diTdBRCAjzatTEW5LLROCOFqedAQXwvqgDWA+5cMYEIjShCWfWWbPtdXh4Zp+qe
+	LcemdaA53pTZnXDT6xtT7y3O5RII95JRkOItODYDFvQUQl7rOVg51cxUDHVTKDq6JFTHVW2GGeJ
+	NSscJSjJmQoC9XqXg==
+X-Received: by 2002:a17:903:2410:b0:2f1:b8a0:2238 with SMTP id d9443c01a7336-2f45bd0e838mr3426095ad.36.1796930636905;
+        Thu, 10 Dec 2026 11:23:56 -0800 (PST)
 Received: from google.com (130.155.125.34.bc.googleusercontent.com. [34.125.155.130])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f1b8d635sm34959b3a.18.2026.12.10.11.20.59
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b9382a6bsm338291a91.2.2026.12.10.11.23.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:20:59 -0800 (PST)
-Date: Thu, 10 Dec 2026 19:20:55 +0000
+        Thu, 10 Dec 2026 11:23:56 -0800 (PST)
+Date: Thu, 10 Dec 2026 19:23:51 +0000
 From: Carlos Llamas <cmllamas@google.com>
 To: Nicholas Giunta <grahalt@google.com>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -105,10 +104,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Alexandre Courbot <acourbot@nvidia.com>,
 	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
 	linux-kselftest@vger.kernel.org, linux-api@vger.kernel.org
-Subject: Re: [PATCH 2/4] rust_binder: add support for thread timeout
-Message-ID: <axr7l6InUwufr8o6@google.com>
+Subject: Re: [PATCH 0/4] rust_binder: add support for idle thread timeout
+Message-ID: <axr8R-G6JCn_eRkg@google.com>
 References: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
- <20261204-rust-binder-thread-spindown-v1-2-8702c42d4437@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -120,48 +118,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204-rust-binder-thread-spindown-v1-2-8702c42d4437@google.com>
+In-Reply-To: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
 
-On Fri, Dec 04, 2026 at 12:32:47AM +0000, Nicholas Giunta wrote:
-> +++ b/include/uapi/linux/android/binder.h
-> @@ -259,6 +259,14 @@ struct binder_extended_error {
->  
->  enum {
->  	BINDER_WRITE_READ		= _IOWR('b', 1, struct binder_write_read),
-> +	/*
-> +	 * Configure the per-process idle timeout in milliseconds for registered
-> +	 * looper threads (BC_REGISTER_LOOPER). A value of 0 disables spin-down
-> +	 * (default); negative values return -EINVAL. Very large values saturate
-> +	 * to the kernel's maximum timeout. Non-zero updates apply to subsequent
-> +	 * waits; resetting to 0 also cancels pending spin-down for waiting and
-> +	 * deferred threads.
-> +	 */
-
-nit: if you want to document this UAPI, could you please make it more
-consice and hide the implementation details? e.g. "deferred threads"
-concept.
-
->  	BINDER_SET_IDLE_TIMEOUT		= _IOW('b', 3, __s64),
->  	BINDER_SET_MAX_THREADS		= _IOW('b', 5, __u32),
->  	BINDER_SET_IDLE_PRIORITY	= _IOW('b', 6, __s32),
-> @@ -438,8 +446,10 @@ enum binder_driver_return_protocol {
->  
->  	BR_FINISHED = _IO('r', 14),
->  	/*
-> -	 * not currently supported
-> -	 * stop threadpool thread
-> +	 * No parameters.  The driver has determined that a registered looper
-> +	 * thread has been idle past the timeout configured via
-> +	 * BINDER_SET_IDLE_TIMEOUT and should exit its looper loop via
-> +	 * BC_EXIT_LOOPER and BINDER_THREAD_EXIT.
->  	 */
-
-ditto, please keep it consice. Look at the current explanation "stop
-threadpool thread".
-
->  
->  	BR_DEAD_BINDER = _IOR('r', 15, binder_uintptr_t),
+On Fri, Dec 04, 2026 at 12:32:45AM +0000, Nicholas Giunta wrote:
+> This series adds opt-in per-process idle thread timeout support to the
+> Rust Binder driver using the existing BINDER_SET_IDLE_TIMEOUT ioctl and
+> BR_FINISHED return command, along with kselftest coverage in
+> binderfs_test.
 > 
-> -- 
-> 2.56.1.915.g69d5ec7298-goog
+> Today, extra binder looper threads spawned via BR_SPAWN_LOOPER remain
+> blocked waiting for work indefinitely even after bursts of IPC traffic
+> subside, preventing userspace from terminating idle threads and
+> reclaiming their resources. With Android's libbinder default of 15 max
+> threads, this can leave up to 15 extra threads per process parked in the
+> binder driver.
 > 
+> With this series, a process can opt into idle thread spin-down by
+> configuring a millisecond timeout via BINDER_SET_IDLE_TIMEOUT (defaulting
+> to disabled, Delta::ZERO). Only registered looper threads spawned via
+> BR_SPAWN_LOOPER are eligible to time out; main threads registered with
+> BC_ENTER_LOOPER and polling threads remain exempt. To keep at least one
+> ready thread warm for incoming work, a thread whose timeout expires while
+> it is the sole entry in ready_threads defers its timeout until either a
+> peer joins ready_threads (waking it via notify_if_deferred_timeout() so
+> it exits with BR_FINISHED, unless timeout was disabled at runtime) or
+> incoming work arrives (waking it via push_work_inner() to deliver the
+> transaction instead). On timeout returns, BR_SPAWN_LOOPER is suppressed,
+> and Process::remove_thread() decrements started_thread_count on
+> BINDER_THREAD_EXIT so threads can be respawned when demand returns.
+> 
+> Series overview:
+>   1. rust: sync: condvar: add wait_interruptible_freezable_timeout()
+>      Adds a freezable interruptible condvar wait with timeout so Rust
+>      Binder threads can time out while still allowing process freeze.
+>   2. rust_binder: add support for thread timeout
+>      Implements BINDER_SET_IDLE_TIMEOUT, BR_FINISHED spin-down,
+>      sole-ready-thread timeout deferral, started_thread_count accounting
+>      on BC_REGISTER_LOOPER / BINDER_THREAD_EXIT, and UAPI docs in
+>      include/uapi/linux/android/binder.h.
+>   3. selftests/binderfs: extract shared namespace and mount helpers
+>      Factors out duplicated userns, binderfs mount/unmount, and
+>      binder-control device allocation helpers across existing tests.
+>   4. selftests/binderfs: add idle timeout tests
+>      Adds FIXTURE(binderfs_idle) tests covering default-disabled
+>      behavior, ioctl validation and runtime reset, spin-down/respawn
+>      cycles, BC_ENTER_LOOPER immunity, and sole-ready-thread retention
+>      (with automatic SKIP on kernels without idle timeout support).
+
+BTW, I'm not sure if this has been discussed but do we need an
+/dev/binderfs/features/idle_timeout entry for userspace to determine if
+the feature is present on the kernel? Or simply failing
+BINDER_SET_IDLE_TIMEOUT ioctl would be enough?
+
+--
+Carlos Llamas
