@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796927394;
-	b=2n+sqeYq60+vKdZbBynYGiHdjkMC5Ca6AefhPznl8bp+oyph0nHCXz70/zdly/2YnWE2
-	 zXEdUxXYmctQJqtd5YR4ZmbjcHas25K3EDowPu9hPyCQl1wnFqBURlw3p71OCeTTUp7eD
-	 w3B4kJB2U5DCr4aghnqhxEgiRP/lgC28SQDiBfm+4i+ZS4bUXkbHG0DB0SBbfptQE4vvJ
-	 ehPNrYf6hh4JQrGzzsk8vp6fpxnZHmaAl8SSzNS1vhAIRL3NRU2WwI5xR/2Q2EBZdQ3d5
-	 aSadSyqEgski+NuBSM8tHQabOtBZiMXUf+NTm+QHvNggTdhuKGkszvt0JkiVa4/2ICA==
+	t=1796927689;
+	b=kSaqDjF347RikC0NyIeokeklH7D6Mlsc9ha8SPWYjjG8rFgvyqYaR3unklm0OSlILh6G
+	 btSDL1TqxY4E21flPBxMEkLpi2lISuBgP7rAy2wYHrIHgHMK3j04OJavWFL39yd9P6Z/Z
+	 5MA/jCEqYD+o3WJYq56+aRP3u0AtA7aBZpIB4unNkvi+GXviXDZoRaFHBsv20V5UA5Onc
+	 XQDZZgz8Yc5+umE/xRC8yGLzxVg8QDhJAJKKn8dvlzKRi2iYexh4af8tE3Y0ny5KihYDy
+	 mceeKWjrRj+VKvW4CSZNHn62cyk3HSA54Y+MrvNnDno5lCJo3/aQXlrX0QN/uzx4zFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796927394;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=kgMp61cg6lu0hVoopj8ESVCHXjpUpee2YFzee/LhNa0=;
-	b=BmWECGy2ieUTa3vkQw5rQWcmRKEoBZGzVkzsCKNdu/hukqhlsf6PYZ5fBE1G2UoauM6w
-	 nXk0L85tLqnBYDJo717+LYM85xrfnqUh1iLYIEtQpUOC88wD9WlEVt2BISo8blZPHZfiz
-	 2LXt0N5V/wgk1Tc/0s59TgXR5rxE00d2Fa0ZfiZ5gV3OpbIeKr5g202/W6AMlcN8pGUXE
-	 AYl1lWit/9GnEevvJqst8PDnx79KuxR5TvbOg4nq3yKawRGER0VQGil2qwqJG8jjvdU1U
-	 mvxAmCMyJyiCDehH+dEqwwnRQx9XBsUrM0t5FSofmG0KdALA3FCgQq6ETDXEE+gNDYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927689;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
+	bh=s1HnVeUrJsw2CQRDu83OQe2ixzPhytk+XhDeo/YPb5o=;
+	b=I/7DT72QOmQcCOTNTIoBc8jOQe7GLayhVf4VSDCONeOW6NLgNX/FnWhe9D9y2PhvsYzw
+	 cwC8a1ROQPaHO8bQK6lup5NUD7sJ/grUOMEG+oTSyG7vynCXaD1ilXQa/cgoMb1OIsHak
+	 tOCvMI3tkvwNKH5nioCnJWamh1mThMQ6M6WzzEJQc49QTnCV/CnKQ0vlkioyMDFHsf4z7
+	 g44n/2a5oiUo2BfM39RwLNwRMIRO7HKl7Wya8enEqvFKUSwFvYPQUUYDO5cTv3jDG4gDx
+	 eEFHZiOwW/7WI2PDmEfEHNsNcwybMHrnwz98c3jGOIEOTtWFaJ5A0TaPYdHF96i9n1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=rtzTeYCz;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="s/S0fz5m";
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=kTDHMZd2;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2294B606A31D;
-	Thu, 10 Dec 2026 18:29:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2294B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0A2606A31A;
+	Thu, 10 Dec 2026 18:34:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B0A2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=rtzTeYCz;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=s/S0fz5m
-Date: Thu, 10 Dec 2026 19:29:50 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796927392;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=kgMp61cg6lu0hVoopj8ESVCHXjpUpee2YFzee/LhNa0=;
-	b=rtzTeYCzKFqhnTkCwrC7+mh9CMp5ayjaf7gPKlSFJCEm2bmcrBl+Bl+Lhbh31lmnMZC2k9
-	Ug0GItkZ+q2WIR8mWKBAIBjkfs7pmc5zLIm1PMp5NPSj4zAxk98l8xLSXzf0hSmbYzM8be
-	brG6wN/UImyHvW5CdB02SpwUHl1TFdY7Lk42+R/d5Z4y1BdIrgGzGLHcitnKHQVgj7172O
-	tPNJReDv53FEU4O4kdu4Y8brL+wf3Zi57x/LB4tjtRBin0D2Lb1o0jx9Un9AEQx68lHCam
-	mSElJ+KHYHWwI7ZPmtLbipqakdN5YmilGoNsTYWoacherg+FpKfVQaNn/XvZ6A==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796927392;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=kgMp61cg6lu0hVoopj8ESVCHXjpUpee2YFzee/LhNa0=;
-	b=s/S0fz5mzw8YqarExuxaChSgMvmumMeiir/aJ2CyrwH/hKWhMunzha06+8xjm6YDlXe7hl
-	jw1Pl9aj+ZBPIFDg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, tglx@kernel.org, mingo@redhat.com,
-	will@kernel.org, boqun@kernel.org, longman@redhat.com,
-	rostedt@goodmis.org, clrkwllms@kernel.org, dvhart@infradead.org,
-	dave@stgolabs.net, andrealmeid@igalia.com, shuah@kernel.org,
-	juri.lelli@redhat.com, linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 5/8] selftests/futex: Test priority inheritance on PI
- futexes
-Message-ID: <20261210182950.2H4S6EtB@linutronix.de>
-References: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
- <20261209165638.570115-6-mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=kTDHMZd2
+Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAHo6O3312041;
+	Thu, 10 Dec 2026 10:34:24 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=s1HnVeUrJsw
+	2CQRDu83OQe2ixzPhytk+XhDeo/YPb5o=; b=kTDHMZd2BBcp8BdSaVpUT7MVK1b
+	+mQkupu27Ez3IPmYhLKx1qYvvEDViSu/mp2RY0cZJXKLUwzYrUz48mA2wEpwmeKb
+	vgdYKPi9/9WB/rEjx56QE87O6aPBOhqvq9mwArI/wshHWs6JR1s4eQIv8kLilSYv
+	KbSqdn2/+/HNfMU9Zd0mq7RGuCM5FCNtmhArD1SWcCoXzJm2AUvNAYTs1tLgjX/R
+	HR4BkdYcxGKekNOQGqj7Ba+Aue1HaRwBIjs6Ln862LExcW9bOYhde6AAliEFxN5Y
+	OgKZvI/CizvBTOB2kP9P/Mq7yGKDJXgVn12HCduBW5Gnn5zK2TWNDbpoErw==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jfsq53dmy-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Thu, 10 Dec 2026 10:34:24 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 10 Dec
+ 2026 18:34:23 +0000
+Date: Thu, 10 Dec 2026 10:34:17 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Michal Luczaj <mhal@rbox.co>
+CC: Stefano Garzarella <sgarzare@redhat.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>, Jonathan Corbet
+	<corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Stefan Hajnoczi
+	<stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        Eugenio
+ =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        George Zhang
+	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+        Dmitry Torokhov
+	<dtor@vmware.com>,
+        Willem de Bruijn <willemb@google.com>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <sargun@sargun.me>, <jlinbox@meta.com>
+Subject: Re: [PATCH net-next v8 5/7] vsock/virtio: support guest device
+ network namespace
+Message-ID: <axrwqczsNnEiEUuK@devvm29614.prn0.facebook.com>
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
+ <170b397a-0ccb-43d0-9405-a496f873309d@rbox.co>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -79,87 +104,76 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261209165638.570115-6-mathieu.desnoyers@efficios.com>
+In-Reply-To: <170b397a-0ccb-43d0-9405-a496f873309d@rbox.co>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3MyBTYWx0ZWRfX4/8qOO1iqZGX
+ SK89SWBaNFXv4aJ0JQ7h4KnAyNxZTaZQw1CasHS1GjaWJNQyFYmdKzcZ8XiDVgodI0XNZqPwLhm
+ wdAUpUplbdZkJ0EfYyW5Sl72vinYxMY=
+X-Proofpoint-GUID: KpdvhlVFzDkHsI9th0afYGZLbZlSCXaO
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3MyBTYWx0ZWRfXw0PWwHPYgfnt
+ 3o+c7OI07RwGSI3sbgdNDX58Ip0uyxG9Y9VHlTrtFcC03mZPooJHdQhwC1ZaW1pNcNYYtNDBC53
+ 2aNK5UjVjykKhFqTQVvyqdaG6FbyVFl24/bLEeBSKxXG8CnBF3KfyVszcuwB78JP5R5RqXpexEF
+ JnjR30EycN1Fl2hwT33Fo5gP1fmZRU52bKrq2bSVjmpgynY6gI0C+xcaaQLYAbGTOdQfG5hH2Ea
+ ar0bfTquZwFUazob4om5k2bBEBuz2hQ0qxDHVZi2QWLYD+seo3CO+fuQApWJxsc/Pb7Z7PcVnkv
+ tS6eMc11Qq3kbBwP5rT/hs+uNBbxfyhYGIkeltNiXM4eblzxeo5ZJ/lbcfy5qfM9/VUGv72tuzh
+ Wlial7FRvQuO3kJwP8/atb7dfx+oV7wwHd44gSudF9Hi/ICdG2u2ylOBc+lMGZICWGt72iWtpRl
+ y4/myMpZsb6B3VChnLA==
+X-Authority-Analysis: v=2.4 cv=SZdi5fRu c=1 sm=1 tr=0 ts=6b1af0b0 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=kkcUborcUVj0H7zxAXTl:22 a=uzMnLfzFRQa8NtwA5-oA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: KpdvhlVFzDkHsI9th0afYGZLbZlSCXaO
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-On 2026-12-09 11:56:34 [-0500], Mathieu Desnoyers wrote:
-=E2=80=A6
-> --- /dev/null
-> +++ b/tools/testing/selftests/futex/functional/futex_lock_pi_inherit.c
-> @@ -0,0 +1,781 @@
-=E2=80=A6
+On Fri, Dec 04, 2026 at 08:06:36PM +0100, Michal Luczaj wrote:
+> On 12/1/26 02:06, Bobby Eshleman wrote:
+> 
+> >  bool virtio_transport_stream_allow(struct vsock_sock *vsk, u32 cid, u32 port)
+> >  {
+> > -	return vsock_net_mode_global(vsk);
+> > +	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
+> >  }
+> 
+> > @@ -616,7 +619,7 @@ virtio_transport_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
+> >  	struct virtio_vsock *vsock;
+> >  	bool seqpacket_allow;
+> >  
+> > -	if (!vsock_net_mode_global(vsk))
+> > +	if (!vsock_g2h_net_reachable(sock_net(sk_vsock(vsk))))
+> >  		return false;
+> 
+> I was comparing this with other transports and noticed
+> 
+> static bool vsock_loopback_stream_allow(struct vsock_sock *vsk, u32 cid,
+> 					u32 port)
+> {
+> 	return true;
+> }
+> 
+> static bool
+> vsock_loopback_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
+> {
+> 	return vsock_net_mode_global(vsk);
+> }
+> 
+> If I'm not mistaken, local-mode same-ns loopback stream is allowed, but
+> seqpacket is not. Just checking, was this the intention?
+> 
+> thanks,
+> Michal
 
-The nice thing is that you used the same "thread|task" names in your
-description of the patch and in your test. So I added
+Hey Michal,
 
-> +static bool start_pi_thread(struct pi_thread *t)
-static bool start_pi_thread(struct pi_thread *t, const char *name)
-> +{
-> +	uint64_t end =3D now_ns() + 2 * NSEC_PER_SEC;
-> +	pthread_attr_t attr;
-> +	char state =3D 0;
-> +	int err;
-> +
-> +	/* max_lock_depth starts over a thousand threads: keep stacks small. */
-> +	pthread_attr_init(&attr);
-> +	pthread_attr_setstacksize(&attr, 64 * 1024);
-> +	err =3D pthread_create(&t->thread, &attr, pi_thread_fn, t);
-> +	pthread_attr_destroy(&attr);
-> +	if (err) {
-> +		t->thread =3D pthread_self();
-> +		t->err =3D err;
-> +		atomic_store(&t->done, 1);
-> +		ksft_print_msg("pthread_create: %s\n", strerror(err));
-> +		return false;
-> +	}
+Totally thought I responded here but appears I did not, sorry for the
+delay.
 
-	pthread_setname_np(t->thread, name);
+Yes this is not right... both should return true. This should be a fix
+for the original host/loopback ns series... would you like to submit it
+or would you prefer that I do?
 
-> +	while (now_ns() < end) {
-> +		if (atomic_load_explicit(&t->done, memory_order_acquire)) {
-> +			ksft_print_msg("a thread failed before blocking: %s\n",
-> +				       strerror(t->err ? t->err : t->ret));
-> +			return false;
-> +		}
-> +		if (atomic_load_explicit(&t->blocking, memory_order_acquire) &&
-> +		    task_stat(atomic_load(&t->tid), 3, &state) !=3D -1000 && state =3D=
-=3D 'S')
-> +			return true;
-> +		usleep(1000);
-> +	}
-> +	ksft_print_msg("a thread did not block within 2s\n");
-> +	return false;
-> +}
-> +
-=E2=80=A6
-> +/* A SCHED_FIFO 50 waiter boosts the owner until the waiter times out. */
-> +TEST(boost_timeout)
-> +{
-> +	futex_t l =3D FUTEX_INITIALIZER;
-> +	struct pi_thread o, w;
-> +
-> +	if (!can_fifo())
-> +		SKIP(return, "SCHED_FIFO not permitted: %s", strerror(errno));
-> +	release_word =3D 0;
-> +	pi_thread_init(&o, &l, NULL, NULL, 0, 0);
-> +	ASSERT_TRUE(start_pi_thread(&o));
-   	ASSERT_TRUE(start_pi_thread(&o, "o"
-
-> +	pi_thread_init(&w, NULL, NULL, &l, 50, NSEC_PER_SEC);
-> +	ASSERT_TRUE(start_pi_thread(&w));
-	ASSERT_TRUE(start_pi_thread(&w, "w"));
-
-> +	EXPECT_EQ(wait_prio(o.tid, PRIO_FIFO(50)), PRIO_FIFO(50));
-> +	EXPECT_EQ(join(&w), 0);
-> +	EXPECT_EQ(w.ret, ETIMEDOUT);
-> +	EXPECT_EQ(wait_prio(o.tid, PRIO_OTHER), PRIO_OTHER);
-> +	release_all();
-> +	EXPECT_EQ(join(&o), 0);
-> +}
-
-So that I better follow the threads while tracing them=E2=80=A6 This also
-matched with my drawing :)
-
-Sebastian
+Best,
+Bobby
