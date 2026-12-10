@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888619;
-	b=s3hy3VtcENiesv9rIkk2/wTYBjjDjGTBSneKo5tDXvohu686xDhVU4KbIPITQoVKyXmC
-	 95NairQ8ME16+XXoI0eWhMT66IwPtU6sNzF+3nTwsCNTJ4XNe8F6FaIJdh8LtIsdtAstd
-	 rb8vIGPNeL24YOCaeZRoXRJJ08k4U/fQ1HYS9pMXO4mlZ+HGmKXaSYnQJwtBa7Rz0lIGW
-	 /Zy8+9ZAwsQpuq1qsLggkXUTFjzh5q6vQohE7rTTYABAdtxH0C2k8QW+JFutzDzNMlMps
-	 TzaYJ0wKw22Za1LNi274mEhXIgMqGySIsBCJw5QEZWOpYLnKbOOXSMBcOuHrRfK8fXw==
+	t=1796888628;
+	b=OBcCIyL1v7Xi1FkVqGQNszaxnwU9c+sGKIjdtkQwEtG+SxR9sLmYJ7kmPQTj0fCnaAry
+	 y6W+zCm4XDCTbJtsAE3JTI7o5iDcqRkE5IGvX446DtFaI+j7oLDwBI6CWcr5c/EmH2nkE
+	 ggTWOBCnwm8nK/qlyQP2WPBLuqtkcUycpAoD+I9ORFRrNGqFHNKSxf+z+Z8RuVc6IUK+K
+	 2mS2ee9Ndh33IKztsJmgQtW12FlpChvSKaOIl7YR1vRQbZXYlQUqJpeMM/sWM88iN/c4Z
+	 1UAd3220dWC1zGmBsz0WpxI7KL7u/jWv5U7q1Jj2do59okE+9kMKYg9GVv8l8qBYgHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888628;
 	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
 	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GsAB5U9Q3ymllrT0Sqy9uhzsYkY206vlQupA2JWSYAc=;
-	b=IjihOvntZtoHyR7wk3V5a2pTYol6GVmVt3Q6ogbYfKRMazOxf4Ywsgna7VtKCU14y8jc
-	 SV5oGuUajVkJmJthPD1IWZiMsRPPYogCXDXW7RwYahQ5ZYn/9md2RRAKza/G5SC9I4J6u
-	 a+cWH4cmgedGY/pLs0JDs/icfdE+4wZ3+vn1G/OBnQhHegUWEXGBr8L0tvE/hp4ulPsm/
-	 cxoITffnTTM6zG0D0Oouiqf83r1DqrV7ODWuk1FDB0j8sEdNyKRJgsSiaK9NO1MyeLpmM
-	 +JQqE/lFlR/jwUVEuHxjgZby7UQLMPskJNRuTj6wTF9bBPsy7GF6hFNmRnNWbuHJSZg==
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=E3Wkv/uTkffViWaH9SeP4Yk8ViCSBHNg2VHrqZxcsbM=;
+	b=DdDeSNs2O3EBwYmjnplYfybkvE8ByUq6aaEhrvmxxGRmIehrQG6spCNLoH8rjEJo/maq
+	 aJmnntq2ANe199HM2oLqX5Y7FG1SYgb6BA+3DUvjyCtjZDNJ7VO7LoSG6t5ztUQk7OMR2
+	 Awx7cuJn8Rx/Toc2AnDAkxec2XY9TZPW2+7d+ZhBDGuGFZDJOYWDQ6ILH/iWRKkEFfP7+
+	 su95Uu0k5iOqszy+WYBVgk3mLIdZRzYPRJn6AnU9kNcWxrOSfDpD49VwiTxF7hml0Yz5V
+	 76oktH+HeAeMijag7FkIxy/QhKXiK1a8Wb7QPu1+QIl+ih+jYSjKWkoIqFOgOl4PcHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cmss.chinamobile.com;
 	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=geLA3bqK;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 415F3606A334;
-	Thu, 10 Dec 2026 07:43:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 415F3606A334
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=q1hqOs1A;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 45418606A32E;
+	Thu, 10 Dec 2026 07:43:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45418606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=geLA3bqK
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=q1hqOs1A
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=cmss.chinamobile.com; s=default; l=0;
 	h=from:subject:message-id:to:cc:mime-version;
 	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=geLA3bqKBVhmra/YZ1hZ9SqgrI9Z5l0GOJ2MiorBGMhB+cgGeX42L9AO2YjZEeq4isionEDUmV1Dm
-	 R1J12lxiGZaLWhkqiYItzMNKs/PtgU2fb+v3XAnUBBWr2R9KXoGVMmQ7d91/NDHOrT+yxG3xq14E/b
-	 uNt1NhxCrz9UtPVU=
+	b=q1hqOs1AK/hrR+4FjW/tu4b+ZTlME/7Lul5poNYmPxrgs8naRcFcFVTqetQaGICQR1rbHcrm9r/Nn
+	 AQldNEV1A8RANh6byE7pmCSo/iAJwmTkHz/KYw8qcEH/buTcaxZUjTjAJwBBT/54xO0R2x5Put1p/9
+	 8/9OK/e0sXh5vaOY=
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b1a581f962-df0c2;
-	Thu, 10 Dec 2026 15:43:30 +0800 (CST)
-X-RM-TRANSID:2ee96b1a581f962-df0c2
+	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b1a582869b-15a38;
+	Thu, 10 Dec 2026 15:43:38 +0800 (CST)
+X-RM-TRANSID:2ee26b1a582869b-15a38
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[104.224.130.48])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b1a5805f7f-7a3c3;
-	Thu, 10 Dec 2026 15:43:29 +0800 (CST)
-X-RM-TRANSID:2ee96b1a5805f7f-7a3c3
+Received:from  (unknown[104.224.130.48])
+	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b1a5805f7f-7a41c;
+	Thu, 10 Dec 2026 15:43:38 +0800 (CST)
+X-RM-TRANSID:2ee96b1a5805f7f-7a41c
 From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 To: netdev@vger.kernel.org
 Cc: "David S. Miller" <davem@davemloft.net>,
@@ -62,10 +62,12 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Alice Mikityanska <alice.kernel@fastmail.im>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next 0/2] sit: use gro_cells on receive
-Date: Wed,  9 Dec 2026 23:42:58 -0800
-Message-ID: <20261210074300.10401-1-yanhaishuang@cmss.chinamobile.com>
+Subject: [PATCH net-next 2/2] selftests: net: big_tcp_tunnels: run sit with checksum offload off
+Date: Wed,  9 Dec 2026 23:43:00 -0800
+Message-ID: <20261210074300.10401-3-yanhaishuang@cmss.chinamobile.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261210074300.10401-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261210074300.10401-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -77,24 +79,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sit does not use gro_cells on receive, unlike ipip, gre and ip6_tunnel,
-so it passes up only MTU-sized packets when the underlay did no GRO.
+sit was skipped with checksum offload off because it did not use
+gro_cells on receive, so no packet larger than the MTU was seen there.
+Now that it does, run it like the other tunnels.
 
-Patch 1 makes it use them. Patch 2 drops the sit exception this allows
-in big_tcp_tunnels.sh; that case fails without patch 1.
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+---
+ tools/testing/selftests/net/big_tcp_tunnels.sh | 5 -----
+ 1 file changed, 5 deletions(-)
 
-This work was done with the help of an AI coding assistant.
-
-Haishuang Yan (2):
-  sit: use gro_cells on receive
-  selftests: net: big_tcp_tunnels: run sit with checksum offload off
-
- net/ipv6/sit.c                                 | 10 +++++++++-
- tools/testing/selftests/net/big_tcp_tunnels.sh |  5 -----
- 2 files changed, 9 insertions(+), 6 deletions(-)
-
-
-base-commit: 9bdf19a2c2479b79c9d11a5390d793f57287cd12
+diff --git a/tools/testing/selftests/net/big_tcp_tunnels.sh b/tools/testing/selftests/net/big_tcp_tunnels.sh
+index 1e8387fce993..d5347c95de19 100755
+--- a/tools/testing/selftests/net/big_tcp_tunnels.sh
++++ b/tools/testing/selftests/net/big_tcp_tunnels.sh
+@@ -341,11 +341,6 @@ run_ip_tunnel() {
+ 	local csum_offload
+ 
+ 	for csum_offload in on off; do
+-		# sit does not use gro_cells on receive, so with software GSO
+-		# on the sender there is nothing big to receive.
+-		if [ "$1" = sit ] && [ "$csum_offload" = off ]; then
+-			continue
+-		fi
+ 		setup_tunnel "$1" "$2" "$csum_offload" "$3" "$4" || exit "$?"
+ 		do_test "$2" "$3" "$csum_offload" || exit "$?"
+ 		cleanup_tunnel "$2" "$4"
 -- 
 2.43.0
 
