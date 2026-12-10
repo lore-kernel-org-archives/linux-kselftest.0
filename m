@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913793;
-	b=BUGNZm6NcdDw11Q8k7LNl5nFejirmBO4aMUwmViMhnHnJcTSbKZ7w5UtMuRxuQ16l/Vf
-	 lHWJlDBBhNS7qTZSwJApBrqJ4MjmGq+LjtyECI6IuKIm5c0igXx3Xu1YTbIaqz9NYiweo
-	 /i8HTM4zJ7Typ/VPPdp2h7L0MEc3LZpKR0DhYg/qGGJOLwTSFuzHomtoo/zmvl5utmiBZ
-	 YBRw4E3Pbql0cr3HVs+5hq/ZEbrf+tCO/p3a+0GWMnnNZjaQfeoQFUp/z6dzP00HjRljZ
-	 OfJOAArk7R2lZG/2MF0/Yxvj2EJQVFJd0JLYldbKs2jvC345JmVg6vPkCrmSySZ8FFg==
+	t=1796913794;
+	b=IZjBNDQLVQdG6S4szbFJP0y4WZJHo1qL/jsudTey2DlvTHbQyBrYeY3bHydQWW7VpE2h
+	 /CvWBwlYjOfkzKeroyx29X+bnMX5WR0iJ3kKWCUqYqbOWc/F9Op5x3YYxSl6bsRyQ5sHY
+	 jeSOleV4kKnFhTFqgXWaXJIlCOUHvirmuJuoHH/6uDkB05h1h18a7jbfO6Awz683mVrgY
+	 vMv0y2/sdcyXIZckkE8Wwetc9Othb3X0bl6cD12Bgepk/gKp2rMw6H0WOaZUIHNJy5JKG
+	 Glh0iRJPvGyT76izuif99/6drqsI0Wg4Kt4AyvxLqHHJnOBw0kNJz2TsKy1HsS5ypew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913794;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+q04tDQAqML/2kvRiudNw6AhReIriHw9Zw6P3L9917k=;
-	b=oj0EHTQ6KyPUO+IwAG1Wxtk7uQ37EhpwMTsu2+n1EUr62nNsSwW4CpFXGB7DPt9OMJnL
-	 XslsAVl2QaYbaR1S7Av+h33l1brPhewubiEv9Tv2hqSgeoeRlzKmtJPP8uKEpj9Y+OXMw
-	 KgzArYf+FgZypn91w/FY7lA/yseAhchHrRoXwPtyzTwz56MmzUy20PzeudDbuthbC1h3t
-	 H+BNeJSm9sigdO/yNSr3//hZGV81QYJJkCFEDiyftiN6gMHbfKuZKWt9sf7ul2nGalH9Y
-	 sRCf7/+ywCTJ02WTpo2iApBdSwGq6zPEqFvQnTnCUffOaMJyRoIPZ89JuPmO77AvohQ==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Ywwu/4WrdCFJW3f+jBl4j+GWxay5UeWwLKJcYbs6nio=;
+	b=roUbKZZzLXqDeoLuD6epworW/PMPTXaZeRxbTPou5TMvOMYlM5ICgD2weYfVxk0HuRR5
+	 d6Pd9rj2Om2+d5vo7R7GqKwi+C54PWqUbmcDmzQfcxBBeu0TbX0m0X3zDp+Nvj/CTufjv
+	 x/mvu2odi7Q7w+k4ZrDKvRPkgkUgjusYavBIMD3I1BfGm8MiXw2zL9NH2n3CCFG6tRlll
+	 he8xm8TiSXuVygcvCjZ8BV3JNibAUOBD6DR3WeTz3fEwKsMaYrCZ0tvZpWLAhHL+bBS5g
+	 nOCJkbADUwtL4JQ+iVwgTGCkezmuCMEWNScgP5PZRTVxPvHDz36LGV8a6ojKoUl9plg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=i3Blm4SY;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=eF1lOvbd;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E23F5606A689;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4C2606A331;
 	Thu, 10 Dec 2026 14:43:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E23F5606A689
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD4C2606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=i3Blm4SY
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=eF1lOvbd
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796913792;
-	bh=+q04tDQAqML/2kvRiudNw6AhReIriHw9Zw6P3L9917k=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=i3Blm4SYc2h5uGX4w6gozxIvmUAtmQvluAXa2hctTQ9o9jc+RqbluafieQPTVIRZn
-	 nG7Tmsk9L3pXr47eCkCgMnEkL1hQwN6y6UNw1S6lmfvXxSh4CrrpvrtGuJA2uGfXlY
-	 5FdRoXbb2WsG9E1AZV7ho9KNWJCOaVnTNsEReW30a0rXwBIb9fsz4hJUd92W+ZxO1u
-	 3D88hEXBn+Lopqludk8EkFHAoCNivLWiVezltKn0YWAdeOKj8l+cbq08geoVwvD1tD
-	 DWdFQ82VBsevtGvsIlSPnBpzvd+Fa4D5wEkrIKJp8mGr+oHTRyAZwwMyDcKxJjwBY+
-	 cFb3XxlqxWZJw==
+	s=smtpout1; t=1796913791;
+	bh=Ywwu/4WrdCFJW3f+jBl4j+GWxay5UeWwLKJcYbs6nio=;
+	h=From:To:Cc:Subject:Date:From;
+	b=eF1lOvbd/44G6nznxRh75HNqIWfFbDvN1rDkxs8oAdE9VS7gi+gR3J7bgsAJscK+i
+	 VjezJ6vVVs2ESWDuOQKaVrTbn4ilpUuyfSvRYQx7+x0EUBeXho2+1h6waJxqtn0h3A
+	 +VZ1dDqUiLONzbhY2jiIE/oULxhfrbyJ/IxgOYZGQOXnjE2QWeLJSb0hKS6J3QHE0U
+	 YM/DaFpFTUDhlOQfYNEcvJH1HxNMRqzBIGSYhDW30YQSqKAuNW/sX0d2+5olv9HZdj
+	 fUQuF8tTRO1sEFa1/SSjDRxsJ/Copv1ziEp5gfAVeNf1R2B8KWlTS2dgVqY1AiXAM4
+	 5ZXxJqtXMQReQ==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jlb6S0nKSzdbH;
-	Thu, 10 Dec 2026 09:43:12 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jlb6R4gFBzdRy;
+	Thu, 10 Dec 2026 09:43:11 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -63,12 +62,10 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/7] sched/deadline: Update the schedstats when a deadline task is dequeued
-Date: Thu, 10 Dec 2026 09:43:06 -0500
-Message-ID: <20261210144311.615876-4-mathieu.desnoyers@efficios.com>
+Subject: [PATCH 0/7] sched: Fix the sysrq-n resets and the rt/dl wait statistics
+Date: Thu, 10 Dec 2026 09:43:03 -0500
+Message-ID: <20261210144311.615876-1-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210144311.615876-1-mathieu.desnoyers@efficios.com>
-References: <20261210144311.615876-1-mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -80,73 +77,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With schedstats enabled, /proc/<pid>/sched shows wrong statistics for
-a deadline task:
-- Its sleeps and blocks are not counted. In testing, a deadline task
-  which slept 50ms at a time kept a sleep_max of 0.
-- A wait which a dequeue interrupts can count as long as the uptime.
-  In testing at 63s of uptime, a waiting deadline task got a wait_max
-  of 63s. The dequeue was a push migration, or sched_setattr() to
-  SCHED_OTHER.
+sysrq-n calls normalize_rt_tasks(). It sets exec_start and the
+schedstats start times of every user task to 0. It once also set the
+runqueue clock to 0, so these values matched the clock.
+Commit 3e51f33fcc7f ("sched: add optional support for
+CONFIG_HAVE_UNSTABLE_SCHED_CLOCK") removed only the clock reset. Two
+patches remove the other resets:
+- Patch 1 keeps exec_start. A running task is no longer charged as if
+  it ran since boot. Patch 7 tests it.
+- Patch 6 keeps the start times. A sleep or a wait across sysrq-n
+  counts from its real start.
 
-At dequeue, update_stats_dequeue_dl() records sleep_start or
-block_start for a task which sleeps or blocks. Commit 63ba8422f876
-("sched/deadline: Introduce deadline servers") removed
-__dequeue_task_dl(), which called it at every dequeue. Only the
-throttle path kept the call, for the running task.
+With schedstats enabled, /proc/<pid>/sched can show a real-time or
+deadline wait as long as the uptime. It also misses the sleeps of a
+deadline task. Four patches fix this:
+- Patch 2 skips a wait with no start time, as the fair class does.
+- Patch 3 restores the schedstats update at a deadline dequeue.
+- Patch 4 starts a deadline wait only for a task which waits on the
+  dl_rq.
+- Patch 5 starts the deadline wait after the runtime update. A task
+  which this update throttles then starts no wait.
 
-Commit c0e1832ba6da ("sched: Fix incorrect schedstats for rt and dl
-thread") made update_stats_dequeue_dl() also end the wait of a task
-which is not running. A task which migrates while it waits then keeps
-the time it waited. This does not reach a deadline task, because its
-dequeue no longer calls update_stats_dequeue_dl(). Its wait_start
-keeps the clock value at which the wait began. The next wait start
-takes it as the time already waited. So the next wait end adds about
-the uptime.
+Patch 2 comes first, because patches 3 and 4 make more waits end with
+no start time. Patch 6 relies on patch 3.
 
-Fix this by calling update_stats_dequeue_dl() from dequeue_task_dl()
-again.
+Patches 1-6 are for stable. Patch 6 needs v7.1 or later, for commit
+c0e1832ba6da ("sched: Fix incorrect schedstats for rt and dl thread").
+Before v7.2, some patches need context changes. Patch 4 also needs a
+code change there: enqueue_task_dl() has no dl_se and dl_rq variables
+before commit 96a6988fb595 ("sched: deadline: Add some helper variables
+to cleanup deadline logic"). Before v6.13, patch 4 needs one more:
+task_current_donor() came with commit af0c8b2bf67b ("sched: Split
+scheduler and execution contexts").
 
-This relies on "sched/rt,dl: Skip a wait with no start time in the
-schedstats". The new wait end can find no start time, for example:
-- sysrq-n cleared it.
-- A tick throttled the task, so it started no wait. Then it is
-  dequeued before its replenishment.
+The "In testing" cases ran in VMs after each patch, except the v7.0
+case of patch 6. No case failed again after its fix.
 
-Fixes: 63ba8422f876 ("sched/deadline: Introduce deadline servers")
-Fixes: c0e1832ba6da ("sched: Fix incorrect schedstats for rt and dl thread")
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
----
- kernel/sched/deadline.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Patch 4 touches lines which patch 22/39 of the v14 deadline bandwidth
+series changes. git am -3 merges it. Patch 7 conflicts with patch 39/39
+of that series. The note below its --- line gives the fixup.
 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 909bfc1cfa05..26af3b4df8a9 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -2440,9 +2440,10 @@ update_stats_wait_end_dl(struct dl_rq *dl_rq, struct sched_dl_entity *dl_se)
- 	struct sched_statistics *stats = __schedstats_from_dl_se(dl_se);
- 
- 	/*
--	 * No start time: schedstats was disabled when the wait began, or a
--	 * write to /proc/<pid>/sched cleared it. With proxy execution, the
--	 * task picked to run has none either. Skip the wait, as
-+	 * No start time: sysrq-n or a write to /proc/<pid>/sched cleared it,
-+	 * or schedstats was disabled when the wait began. With proxy
-+	 * execution, the task picked to run has none either. A task throttled
-+	 * before put_prev_task_dl() starts no wait. Skip the wait, as
- 	 * update_stats_wait_end_fair() does.
- 	 */
- 	if (stats && likely(schedstat_val(stats->wait_start)))
-@@ -2697,6 +2698,7 @@ static bool dequeue_task_dl(struct rq *rq, struct task_struct *p, int flags)
- 	if (task_on_rq_migrating(p))
- 		flags |= DEQUEUE_MIGRATING;
- 
-+	update_stats_dequeue_dl(&rq->dl, &p->dl, flags);
- 	dequeue_dl_entity(&p->dl, flags);
- 	if (!p->dl.dl_throttled && !dl_server(&p->dl))
- 		dequeue_pushable_dl_task(rq, p);
+Based on tip sched/core.
+
+This series was developed with assistance from an LLM.
+
+Mathieu Desnoyers (7):
+  sched: Keep the exec_start of a running task in normalize_rt_tasks()
+  sched/rt,dl: Skip a wait with no start time in the schedstats
+  sched/deadline: Update the schedstats when a deadline task is dequeued
+  sched/deadline: Start a schedstats wait only for a waiting task
+  sched/deadline: Start the schedstats wait after the runtime update
+  sched: Keep the schedstats start times in normalize_rt_tasks()
+  selftests/sched: Test sysrq-n on a running deadline task
+
+ kernel/sched/core.c                           |   5 -
+ kernel/sched/deadline.c                       |  23 +-
+ kernel/sched/rt.c                             |   9 +
+ .../sched/deadline/deadline_switch_test.c     | 223 +++++++++++++++++-
+ 4 files changed, 248 insertions(+), 12 deletions(-)
+
+
+base-commit: fb8afe0dd7039fbb9ce328a1ddbedbcfd90840af
 -- 
 2.47.3
 
