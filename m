@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928532;
-	b=z/0CiwIQFO7WexqzXtLGMYG6zbVeg8OCQheid/kJ4+rtX7kbEZkcTKp6gzMlz+QI3PX5
-	 RUspITMRiixH6cD5+tlMqZbCmSUEPzhSJickyoRDPqarcYcRugPhXXGkSpbgquzuW0QI1
-	 qjMWOaH7/VDVFWzAmj80qaaRpyy+fyNW320VjX9APzF/yO8NHEohuSlqLtdVR7uT9FTvQ
-	 nJzioGGTS91U6dadwU/KV+AOF16Pat0pjV58hqzJoD1qKzoLTigmvaGETtoEJLUrLREqT
-	 944wit9ePnTiOHZYvQZB0r5j6KR5XC4EErjT8b1aRwLq1ij9m8gQExWy0n8eZ+KwHiw==
+	t=1796928533;
+	b=0JJDKYCuiM+wMqMC3ZPEx2YoASx9rRai2758UgQgOMgoBSHow1K2E7/GiU6kyUUKQQbl
+	 N0723QzThFKQyfzntUflUV+37bcasOy0YK51sZoxHLjSUux1McIu1enuVoy5YETiYdCO0
+	 zZ4a9HssndLbJYRymjzmxp9AuGhsDX9NDWoWi5m8AJKpCbVVY3Fh0ODjaJNOEAdZCwBG3
+	 nmgun6kqsLQOV+eQ2X3FWiwx8qbINULorwrihWQqJXO0ImNzMdp9nwirXx+dLxdIduPKR
+	 HnqKex+daQ45Wd5HpexXyHxP/jB/ZAOaSJ+ZNUuZaYti2vJeEGR5bg+XzZaoGqs7G1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928533;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 X-Relaying-Domain:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ocQuuIFubTzHdx2mhkSoiFYjI4COlMkQkTc0zzYYRtg=;
-	b=rrY+rS3PabQUpTBcO3iYRIgG/By5r1+6WIcQxrAfAgQSF01YVjy9N3usw1aZRG1kKuqe
-	 Cf/+xyPLWUatT7Z8evMxzuTIsMivGcs7xuJ1mj+DjTcZMdPls9eXcxtukr6D8n4lRyu3X
-	 ifQQjTKNYolixBZQNTsjjebAhRi3UuhJ944EaFa1AfEdp44Nxa6n5okLMazWm/OCPopod
-	 TsW8pX/r8UHarf+V1w0/nKxxKz5dxnD5mLG2xhS7ZntV9ASrqzSfoP861NagZty/Vwviv
-	 UJ+zNBZ5sd2EkzKrDQLcaC2ZjFBOIzPan/G2X1IcXEO37lI10UJxdyYLodx+R1zFg6g==
+	bh=T4y+mMtdHW12iZssk5zOUrPb4MyfQjErG22zAadVANs=;
+	b=liPxWUaCtwJRDuflHgApT8h4cuF1gyGwTx2scQBH8ErQLWDLZdK0qXrW8jt/s7J9KN2N
+	 XL5mkxKm3FlpuHDN/ro16Y+moLZULWT52gPw6TpzCEABO027Qg5Zq6IPsFnFyFCEveLau
+	 SKRb8fIgMkvKqJdpibEliC4DvP7cA51gJrw97e/hc4eaHmiY5n8gJFg0sq2ERXF/SXIOM
+	 yje0DiK6XNax8oCH8yWfR0Xtku4jJ4OsCDKoY3NePzTsZoK1FOtoY8ZcwhSi18CUa1ttO
+	 VbGG/0GuKozdwke7PCigWewu+Xi/VhicNJZwVgqtmoOneb3s9McOWVqzwX0k3tSAQMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=purestorage.com;
 	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=OAfTYlNw;
-	arc=none smtp.remote-ip=209.85.215.227
-Received: from mail-pg1-f227.google.com (mail-pg1-f227.google.com [209.85.215.227])
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=fcZLptnh;
+	arc=none smtp.remote-ip=209.85.214.227
+Received: from mail-pl1-f227.google.com (mail-pl1-f227.google.com [209.85.214.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21AA8606A6A1
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 18:48:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21AA8606A6A1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F673606A68E
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 18:48:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F673606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=OAfTYlNw
-Received: by mail-pg1-f227.google.com with SMTP id 41be03b00d2f7-cde0daf3a2aso83661a12.3
-        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 10:48:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=fcZLptnh
+Received: by mail-pl1-f227.google.com with SMTP id d9443c01a7336-2efe591a1f6so70635ad.2
+        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 10:48:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1796928531; x=1797533331; darn=vger.kernel.org;
+        d=purestorage.com; s=google2022; t=1796928532; x=1797533332; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ocQuuIFubTzHdx2mhkSoiFYjI4COlMkQkTc0zzYYRtg=;
-        b=OAfTYlNwq99nMk6rqRW1sr2BcTRqIyC/POthJn43FSOP4PBTkKH/zfIaDJ1DdlNG36
-         JkHnJnIyoiqoEzxHAUbdSaSX1evBUYS9PnGY3edPFVfNEUUHdPxyI86PLyKfMkRA+xD3
-         gFeqTmX2yLLkl9FePsgXBSzIacjygjRSSBHEf0feZPI34XcJ+mJpJOfQk7DbfczWS1ud
-         keNDW43uJADTTxIDFAcR19kH+2Sl4bmIsXoC/VSw/JrirXCS2yVGZ+8f6uqrT0O0aXmV
-         89dZNUVepGMNIKX1oqOFPlN5qwgkvKT9hPiLvO2p/WQRr1LRF9g4TMwCvOQLT8GsWkZT
-         5ElQ==
+        bh=T4y+mMtdHW12iZssk5zOUrPb4MyfQjErG22zAadVANs=;
+        b=fcZLptnhgf8Pp56g1+arFI4IQ5zS5NgiY0s0JSvaT4OuP3xZRctJn5GEC7pfnTYbgQ
+         +U8RTvSOoNG70TgVWmo7WrngFTbUXlrHJMmaNnubQZL9ovI4FW2bIRV0Sy+B3HQ9EL53
+         ucI1r5805yrfpaVeYYuWAEDMfqtsNpo97VsNbATKEc2Kl9kjkO72igYFGJM/LjROAlLs
+         sqwh0mOpEmg7MRdmuEpQxTr9THWGY47ERAlB/bOA4mgMRFdTc1IWkcnK6bZIQG36roOu
+         gCgmVUdms9NpVoxie34gjtbQT9kKAI5cKDNofAMmCV8eX5ooWBXCBDDz2x8HwO5EBo20
+         xTXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796928531; x=1797533331;
+        d=1e100.net; s=20260707; t=1796928532; x=1797533332;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ocQuuIFubTzHdx2mhkSoiFYjI4COlMkQkTc0zzYYRtg=;
-        b=CJt3LvXWSmnWSIJQLHZW8Peh4TEqf4BXhlJVMckWJxnG4FsRIg7grinPSqXMgikLpI
-         yCuBvTvlg7Dwp8JJullyEFlORLecyNMSzUcwKOTV8Pfeqrurxsyp4RRlEeBLfzpA11Pc
-         jALLWRRbLc+z3rSLP8/Xoaipak2neAhiqqCuQZ7K29MeJOx5vA0OrACHouHFTFMBLRDp
-         rvTyYdiBfjEiVJw0jxkDC0keewM67shdmGQtinYjpv7qHtjghj5G7vVm1EKXOOlRGrSQ
-         Z1A+d1zjez25U3CdMr53iw7gD+3WO25+LeVJ857Tnw0s6XFxCj2BlKVpI7Khfns62F1/
-         tsDQ==
-X-Forwarded-Encrypted: i=1; AL+hErGDnA0+p8qHzx8vJ3q2p9Y6/fg15J0mmbaohB3CRKINN+LR6umWY24ygcKUFpjLBANpqOx1aLQ68KoVbO5eQ0U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/NnccWWeKIDB+ayVxzWCpYPcw8JJTKDnxOVqllVNz/DCa9coqB
-	x+pn0YrlKqNksfm0bUMS7vlJaFnTGTDdu5ecPvFHGv/CNi0zlsMh2qxiR6WWsoJcT2SzfonFIPh
-	VLxLhdtMgtAzF8kjTqVWtyUWGbOwsA7dXAsXn32rlYrZn/bGlU7Ed
-X-Gm-Gg: AZFdTZeQummV/78HnByzi+DZEysndzRz8J+inGBfE5tWo0dQI7z+7IMHnmuo4eEsZVf
-	cBIvciVV4CQbyv1LiYoSkqibC35H+HobvS4vGKp5u5+whbzFx3RMBrRG75VaLuSoZTXIKpm2JHg
-	UNxqfVjGJSKjU+ralhq4PFDQ2thXMaM63eospxxdUO3ee9r907CiVPtYl6XEA08VPaaKU3a5EOm
-	HKrm87Q1tItAMYi9Q8I4kLCwZfpjNFM4QB9AsJlR4pJQKB6yXcQjzF//P3PL068fBcOVDbsyE94
-	4EcgFxGw7hhyH5MYJ7DRdvwuTenat+DhnxEo2taPaPxHE31Ir7WimJzFC3Q1vf5+aCvgW3Hc2/k
-	zLsAN5+0HQiHcHia/h3Y=
-X-Received: by 2002:a05:6a20:6a20:b0:3f9:b4c0:d3cd with SMTP id adf61e73a8af0-41f31273e67mr122358637.20.1796928531260;
-        Thu, 10 Dec 2026 10:48:51 -0800 (PST)
+        bh=T4y+mMtdHW12iZssk5zOUrPb4MyfQjErG22zAadVANs=;
+        b=Rf8hVgkvhorZPeGh3l7RzCdyL4jZX3mrAy2yx+vHp9/0iQiHtUEaAyjkTBzj2hEiW4
+         2f9YbzF6/xX6Rnefh/+CkBXYJI+xXaBybsOHGP1NZxTSJow58B098BvYcHlZFmq6umpL
+         mQYWoQIvmM7koIpuVEDCyjzR3UWSkaAU0zF2+Xgf1ui3Edq4eAwYMiF+10hf6HE2WCUx
+         pTHZg1MIxKaiWH1cZUk/w8II2BNOMiLqhxwLyygxhC50Dqa92BvTp//33YCC88qQjxOY
+         Ii0mwSv05qbqWtYMnxshS456oWWWSY4fG6vxq9vqvwci+IBtyfbhiRQk25AS/s1WNQqr
+         ZD3w==
+X-Forwarded-Encrypted: i=1; AL+hErH4Fewiu6bZu18W8pQnP2ZmS0PluKQWtlz90XRtxBPdMsJUDV1c60RBf+eNU2oi781wQSIZ53BDAu/hMKo3wfQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKTYXRmGtAm561FH1M/CEL8++F1FQLu2b3kL0HKhAGfgw5d7/t
+	D7vmX5dJoOSy7hroL9YLY2AxUtgi5kuqLb0m+pUNbaxxAOPK3qgtoWhOVMWUaUx+QJjM6a128Kf
+	ZinJFv43BQoSAcN5iGPA5syf/CqKqqeeUkyeuZy84Ae1Cs5urOBFu
+X-Gm-Gg: AZFdTZc6i/bFUYDNs089EEzZmPip9nC8NSsaoZ4rJG7NlFXHiQcwL6lBrymUwO+e6de
+	UVk8nBXhc+6V0WDQAfnhQE3FfOzZRNAB9bUilPQyyRWEuIsdDZMJRbIeDv6Uie/QQQ0dhUhSqat
+	iEKBg5Mdm3Hd9w45Yo4nPQDpKPGHfcYtXdQq0Fo4LwYTREXSnsDiqJreOg4Tc+coeZTnnmRJh4p
+	MiVJ/LI8SSYleonCkZYBl0r03fb7VaCiDGvANHOYgOT6qjKIcGNmFVo14+PJiRwNcnPXYg3sQ5B
+	KKLtALSti7e7Ze/9+8tZ9pX5+DgcYaVkD8tdIrzElcVSFBXNe6c0lPql5WP9VSMUXBczXLTrXpL
+	d+aecoQ/Yg6mIHbRx3mQ=
+X-Received: by 2002:a17:90b:2d07:b0:3b0:a970:caad with SMTP id 98e67ed59e1d1-3b8ba6acd53mr523a91.28.1796928532367;
+        Thu, 10 Dec 2026 10:48:52 -0800 (PST)
 Received: from c7-smtp-2026.dev.purestorage.com ([2620:125:9017:12:36:3:6:0])
-        by smtp-relay.gmail.com with ESMTPS id 41be03b00d2f7-ce1746c0afbsm34267a12.11.2026.12.10.10.48.51
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8ba18383asm12975a91.1.2026.12.10.10.48.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 10:48:51 -0800 (PST)
+        Thu, 10 Dec 2026 10:48:52 -0800 (PST)
 X-Relaying-Domain: purestorage.com
 Received: from dev-rjethwani.dev.purestorage.com (dev-rjethwani.dev.purestorage.com [IPv6:2620:125:9025:23::2ea])
-	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id A0AC2400B7;
-	Thu, 10 Dec 2026 11:48:50 -0700 (MST)
+	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id AB88A400B7;
+	Thu, 10 Dec 2026 11:48:51 -0700 (MST)
 Received: by dev-rjethwani.dev.purestorage.com (Postfix, from userid 1557719937)
-	id 9C7DCDCE176; Thu, 10 Dec 2026 11:48:50 -0700 (MST)
+	id A8F81DCE176; Thu, 10 Dec 2026 11:48:51 -0700 (MST)
 From: Rishikesh Jethwani <rjethwani@purestorage.com>
 To: netdev@vger.kernel.org
 Cc: Jakub Kicinski <kuba@kernel.org>,
@@ -105,9 +105,9 @@ Cc: Jakub Kicinski <kuba@kernel.org>,
 	linux-doc@vger.kernel.org,
 	Rishikesh Jethwani <rjethwani@purestorage.com>,
 	Shuah Khan <shuah@kernel.org>
-Subject: [PATCH net v5 4/8] selftests: net: py: reap commands that fail to report ready
-Date: Thu, 10 Dec 2026 11:46:53 -0700
-Message-ID: <20261210184843.1791918-5-rjethwani@purestorage.com>
+Subject: [PATCH net v5 5/8] selftests: net: py: add a timeout argument to bkg()
+Date: Thu, 10 Dec 2026 11:46:54 -0700
+Message-ID: <20261210184843.1791918-6-rjethwani@purestorage.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261210184843.1791918-1-rjethwani@purestorage.com>
 References: <20261210184843.1791918-1-rjethwani@purestorage.com>
@@ -122,149 +122,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A TLS bond test left its helper running when it failed to report ready.
-A bkg() context can also leave a child behind if it times out on exit.
+Let callers override the 20-second context-exit timeout for
+long-running commands.
 
-Kill a command that times out before reporting ready. On ready-pipe
-EOF or an aborted context, send SIGTERM and escalate to SIGKILL if
-needed. If normal context exit times out, kill and reap the child
-before re-raising TimeoutExpired. Bound the wait for output because
-descendants can keep the pipes open.
-
-Do not resume a command being stopped. Reap it before closing the
-ksft_wait pipe, since EOF releases the waiter. If a command exits
-before resume, collect its status and output despite EPIPE. Use poll()
-for readiness so file descriptors at or above FD_SETSIZE work too.
-
-Tested normal exit with a sleeping child: the original timeout still
-propagates, but the child is now reaped and the wait FD closed.
-
-Fixes: 71477137994f ("selftests: drv-net: add a way to wait for a local process")
 Signed-off-by: Rishikesh Jethwani <rjethwani@purestorage.com>
 ---
- tools/testing/selftests/net/lib/py/utils.py | 78 +++++++++++++++++----
- 1 file changed, 63 insertions(+), 15 deletions(-)
+ tools/testing/selftests/net/lib/py/utils.py | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/tools/testing/selftests/net/lib/py/utils.py b/tools/testing/selftests/net/lib/py/utils.py
-index 1727bc418073..6863535c24f9 100644
+index 6863535c24f9..180d26f598c9 100644
 --- a/tools/testing/selftests/net/lib/py/utils.py
 +++ b/tools/testing/selftests/net/lib/py/utils.py
-@@ -28,8 +28,10 @@ class CmdExitZeroFailure(CmdExitFailure):
- 
- 
- def fd_read_timeout(fd, timeout):
--    rlist, _, _ = select.select([fd], [], [], timeout)
--    if rlist:
-+    # select() rejects FDs >= FD_SETSIZE.
-+    poller = select.poll()
-+    poller.register(fd, select.POLLIN)
-+    if poller.poll(None if timeout is None else timeout * 1000):
-         return os.read(fd, 1024)
-     raise TimeoutError("Timeout waiting for fd read")
- 
-@@ -91,20 +93,58 @@ class cmd:
-                 os.close(wait_fd)
-             if ksft_ready is not None:
-                 os.close(ready_fd)
--                msg = fd_read_timeout(rfd, ksft_wait)
--                os.close(rfd)
-+                timed_out = False
-+                try:
-+                    msg = fd_read_timeout(rfd, ksft_wait)
-+                except TimeoutError:
-+                    msg = None
-+                    timed_out = True
-+                finally:
-+                    os.close(rfd)
-                 if not msg:
--                    terminate = self.proc.poll() is None
--                    self._process_terminate(terminate=terminate, timeout=1)
-+                    self._reap(kill=timed_out, timeout=1)
-                     raise CmdInitFailure("Did not receive ready message", self)
-         if not background:
-             self.process(terminate=False, fail=fail, expect_fail=expect_fail,
-                          timeout=timeout)
- 
-+    def _reap(self, kill, timeout):
-+        """Reap without resuming the command or masking the original exception.
-+
-+        Descendants may hold the output pipes open after the command exits,
-+        so bound the wait for output, not the wait for the command.
-+        """
-+        if self.proc.poll() is None:
-+            if kill:
-+                self.proc.kill()
-+            else:
-+                self.proc.terminate()
-+        try:
-+            stdout, stderr = self.proc.communicate(timeout=timeout)
-+        except subprocess.TimeoutExpired:
-+            self.proc.kill()
-+            try:
-+                stdout, stderr = self.proc.communicate(timeout=1)
-+            except subprocess.TimeoutExpired as e:
-+                stdout, stderr = e.stdout or b"", e.stderr or b""
-+        self.stdout = stdout.decode("utf-8", "replace")
-+        self.stderr = stderr.decode("utf-8", "replace")
-+        self.proc.stdout.close()
-+        self.proc.stderr.close()
-+        self.ret = self.proc.wait()
-+        self._close_term_fd()
-+
-+    def _close_term_fd(self):
-+        """Call only after reaping: EOF resumes a helper in ksft_wait()."""
-+        if self.ksft_term_fd:
-+            os.close(self.ksft_term_fd)
-+            self.ksft_term_fd = None
-+
-     def _process_terminate(self, terminate, timeout):
-         if terminate:
-             self.proc.terminate()
-         stdout, stderr = self.proc.communicate(timeout=timeout)
-+        self._close_term_fd()
-         self.stdout = stdout.decode("utf-8")
-         self.stderr = stderr.decode("utf-8")
-         self.proc.stdout.close()
-@@ -117,8 +157,13 @@ class cmd:
-         if fail is None:
-             fail = not terminate
- 
--        if self.ksft_term_fd:
--            os.write(self.ksft_term_fd, b"1")
-+        # A resume byte could let the command run before SIGTERM arrives.
-+        if self.ksft_term_fd and not terminate:
-+            try:
-+                os.write(self.ksft_term_fd, b"1")
-+            except BrokenPipeError:
-+                # The command exited before resume; collect its status below.
-+                pass
- 
-         stdout, stderr = self._process_terminate(terminate=terminate,
-                                                  timeout=timeout)
-@@ -197,13 +242,16 @@ class bkg(cmd):
-         return self
- 
+@@ -224,11 +224,12 @@ class bkg(cmd):
+     """
+     def __init__(self, comm, shell=None, fail=None, expect_fail=None,
+                  ns=None, host=None, exit_wait=False, ksft_ready=None,
+-                 ksft_wait=None):
++                 ksft_wait=None, timeout=20):
+         super().__init__(comm, background=True,
+                          shell=shell, fail=fail, expect_fail=expect_fail,
+                          ns=ns, host=host, ksft_ready=ksft_ready,
+                          ksft_wait=ksft_wait)
++        self.timeout = timeout
+         self.terminate = not exit_wait and not ksft_wait
+         self._exit_wait = exit_wait
+         self.check_fail = fail
+@@ -244,11 +245,12 @@ class bkg(cmd):
      def __exit__(self, ex_type, ex_value, ex_tb):
--        terminate = self.terminate
--        # Force termination on exception, but only if bkg() didn't already exit
--        # since forcing termination silences failures with fail=None
--        if self.proc.poll() is None:
--            terminate = terminate or (self._exit_wait and ex_type is not None)
--        return self.process(terminate=terminate, fail=self.check_fail,
--                            expect_fail=self.expect_fail)
-+        # If the command already exited, process() still reports its failure.
-+        if ex_type is not None and self.proc.poll() is None:
-+            self._reap(kill=False, timeout=20)
-+            return
-+        try:
-+            return self.process(terminate=self.terminate, fail=self.check_fail,
-+                                expect_fail=self.expect_fail)
-+        except subprocess.TimeoutExpired:
-+            self._reap(kill=True, timeout=1)
-+            raise
- 
- 
- GLOBAL_DEFER_QUEUE = []
+         # If the command already exited, process() still reports its failure.
+         if ex_type is not None and self.proc.poll() is None:
+-            self._reap(kill=False, timeout=20)
++            self._reap(kill=False, timeout=self.timeout)
+             return
+         try:
+             return self.process(terminate=self.terminate, fail=self.check_fail,
+-                                expect_fail=self.expect_fail)
++                                expect_fail=self.expect_fail,
++                                timeout=self.timeout)
+         except subprocess.TimeoutExpired:
+             self._reap(kill=True, timeout=1)
+             raise
 -- 
 2.50.1
 
