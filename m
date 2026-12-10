@@ -1,110 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893165;
-	b=rRbc+tJq27tDo5Dw+UrPAJSqoSKnU4q8iI9G9e7aKTy2seWenpPxBePRycoTTtML6Dml
-	 ijVqFAjkynKPYuAYuoOrhaXk1wIrOJWO08h5QIC0WHyjujNdIcGzs9x3g2kYfkYcNchv9
-	 F3JMomUSmovlYl7rzQMkScAG0y/RrJPlWmZLgwr+bqvZZ8NMFcT98tTtqhEfeiYZvY38t
-	 Hw6uWoLkjlYGM8poSCC1AdcP5etVzqz1BN7Y9/Nzx6YiKl5ON0ugTlO/kEiIuXNIfwhlN
-	 pZxCxmRRsblMltL3xroHYvcxIKO3ntTHR1g0reqOAXTBRdjLgoqFtQgrdNCOjS4cHEQ==
+	t=1796893179;
+	b=A+9QBOENvxGs5gqzxAHnGIi0dT943tyAuFxcz36jiBlwC0z5IKqBLkIhUWCixnn262rp
+	 rvzHvpksLQ2bQPNKzqyrmgQAtrMllrd22iKprnQGZw7GDTpL2S6Peif9ApKKJCxdgQRYB
+	 2WgSBG499pRoI38Dn0eM71Ks3ZyFI63uegm0sLI1WiWrPznKl9gdGKdo0rY2U6obvw32m
+	 Q7tAKxFxlym3mvcOwh86Jh0feKXkcM21EhI4ABtQsJpmjMI1DagTBkobhHIJEqb9jVhON
+	 GyUdzLWCUypmvXkAseuuGed7ivInOVzNXSrzs+nNNpj2Phv30fgzxHTcwI4LVMvghkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893165;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893179;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4PfSfV5Hpw5eLSrJxaPsq3g2TwMKJWdiu60AMuv90nA=;
-	b=Mg82aGJBz8JFA4yFUdq9ldFvxYWWfqf14GOVhSl9+VjL2cu5Twpv1ymUxWB7tPKb9CxT
-	 QLOS8Q3myQ/ouaXU3rciqhQJTApxc6LuTHqdkAL+UCABrNdmU8sMdNdosH/JaR0uz/H/Z
-	 oWeWR3x6A8gO5iaLlAOrjCZHty1CwzEYYige8Zcp4DMe5ZiQAtTs/uTpwG8np++J0vBOu
-	 OLjHk2QAGZvX/he1Pt6d+NRHDHdISfBf3xxAO6Mayflhy1czqoXlj3z8VHYeh/ujW1UU5
-	 0bUFZ74oNuRgWYm/M4D3R/zM7errinDD97mFVlLFAZVOrjkZ7VneRINYE8fE1676qAw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tSrjigK9KzpU209c8XLtsawwxYOpzmX3WEzKbWuBvMg=;
+	b=W/nvJBR0s/Tb905NwSTVAGzGN7EYbLl5H7MpIJzEOFtDLE4rt5l7vBKTCb56WXcCI3UH
+	 WzQ9OIXjSLWQwjKrUL5BFh50LviRa/elz1s9r5QYRAfSo9NJmLOuyfuX33pRliuO5jmfs
+	 /PgFvoMxLImJCouwpsJ3E76V/Nplb0L7/KB7w7v933XTWhADljhQv+FZAJB5TMUzrRf34
+	 FUA8fmVmYXHR4L6y5EqkA7QDxNTPLpid7ZfuHzt/0D+8frISzd+FzlsRj8hiTXiHoJm6B
+	 ps4Ke4pSi/qEAs/y1uMYqfdIOU+JpoU6ZFquCoGRge8QTpYrAvBR8YvyTtHDIS77saA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mojatatu.com;
 	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b="Bg/9wN01";
-	arc=none smtp.remote-ip=209.85.221.172
-Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b="ja/BdmW2";
+	arc=none smtp.remote-ip=209.85.221.175
+Received: from mail-vk1-f175.google.com (mail-vk1-f175.google.com [209.85.221.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF7E606A33A
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 08:59:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DF7E606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7468D60A2607
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 08:59:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7468D60A2607
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=Bg/9wN01
-Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5f0390b0faeso1052036e0c.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 00:59:25 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=ja/BdmW2
+Received: by mail-vk1-f175.google.com with SMTP id 71dfb90a1353d-5f01145a64bso562664e0c.2
+        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 00:59:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1796893164; x=1797497964; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4PfSfV5Hpw5eLSrJxaPsq3g2TwMKJWdiu60AMuv90nA=;
-        b=Bg/9wN01Lp9ceAc1dldngw7f7OidrHLK0qu/2dwQU/wssWoJeeWwx8jkbMZVBm1cDP
-         pJwpK2MUv7Fsie63EkimOzp4YW/S0f3jDyuGNR00Tz5hzCt0TESb+QfRWVaAjfss7R3e
-         QqkKT04xBZiEvZXZHTTa5ELDQBX6NA0PR/lno=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796893164; x=1797497964;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=mojatatu.com; s=google; t=1796893178; x=1797497978; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4PfSfV5Hpw5eLSrJxaPsq3g2TwMKJWdiu60AMuv90nA=;
-        b=Cm+iCXWHtfD0DLlzJkSwWPWBSKrviWtBAyPacLKA8a/jZrpZCnoU/nHpRCMyImAQSg
-         vZDtVJ2yVSuWZ6gw96tPyr88iFsoTCNdeI8Gow9eYneJItYQck5+ujxFYQtvYPrZWAT2
-         60VL34IV8+AUlYiYDo5V19zP7m9R7hL7xlfjEDcoBr4h7ttyDkc2nAFGKaypV+4aCMc8
-         7G6+i87Ehm2Gcp5r4G9SNxdm2lBTK9hkidIfOC1y+aXb79oQ+SyEkdvi/ToXdfTaq4To
-         2vhuc5NZqO8y8NjYqlyqIXHRWPX0h6QbpHArssVaxoxNc+jduDWiC1I/0vTcn9SHC/WT
-         N1+g==
-X-Forwarded-Encrypted: i=1; AL+hErGmKr+EPF5qFxtK5QgIZaR3o0lqTFGrxjdOuRWoYjQw28HkTHtw0mK/hBCncIS1oHFSqpEP+cmb/vwh3e59pWY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGiVzYiKzy8a7V8gpxzRj73iDn3rQy1zxJp4PPwczQT3YC5nihT
-	Vgf4RJqWgrfOptyogvk89swneyL5JuGMV2xKEynAEa/LUXXgcuywtT8/Got+hU5LoA==
-X-Gm-Gg: AZFdTZchBsETszcuFxnYvb8HoO0Rs2VDlihGkLftvU6PBgjK89nNsNS6FLBOU2dbIQY
-	QpX35o2xfZjdc99f5MbEJjpaOmCk/lQZgehWo42OipAGMQaSXt8DMNPWpxNmmUHYvVDkgyC7vCZ
-	jZkoUMoT1p1BsimL0uUMb0UkGjPY30Nr5faXhfJ9KFwPOg9MCpHoOhsGqkpyRdI+V2E9+dqEu0I
-	W9qROrwvaBqAXjopLqR8Iu1HK6RCniOUtbgd7UdIpapxXPee9OHDUCdZxp0fwJaE3PVIxjkJS1U
-	AvQY7bOGRKbA3p7zEIwyuWe5IlLEk1j40i0LECKX3bA3rft8C0H7mi2cU4JDw8F3nSfR8F/U37k
-	OveYRhwf/gEWEdmn0lCeotVXkq58bm8nQ95+huGtwKmE9eFMPUEA7diMzYSlOwqnoD7wVBjv2th
-	HevZMDr2hj1dQTTwyOhbKy0bt2GEGijWFE3r16WN7Jw39NlllgoYtvSmvP+Sa9ek5nDmSLRcOCi
-	RSR6ooIHUsaRnyX8GLtZvgjXlq7ErJP2WvSISpbTvH9iAZRe6zep/HrRgU3ih65CrozuCGgy7dj
-	DDnBxBvnVQOXZep40mmC28Ftk3C7o3T4lZN2YdluEeZyaNvYaqV0yhd+oLikVQ0jiQrDd63jtoQ
-	k5qUl5oGX8mqoFDHQqo6KCJExG+NodSkUMDccvDVJNGbi/EfoVULUm77UXJ12ecjCajlxFWN6UB
-	UOhOMMAWXzDuWHUKmWNaBPpnWSMfHKyzwJAehTUGK9sYEhvKp7ljW1bG0hJbuO65U=
-X-Received: by 2002:a05:6122:3d0d:b0:5f0:18c7:6dff with SMTP id 71dfb90a1353d-5f0532d4696mr3035594e0c.13.1796893164463;
-        Thu, 10 Dec 2026 00:59:24 -0800 (PST)
+        bh=tSrjigK9KzpU209c8XLtsawwxYOpzmX3WEzKbWuBvMg=;
+        b=ja/BdmW2TFCNSpnJQEvqhu3urHLR6jq1IHe/4PZBQoGGlMuwqtfSNTfbfr72rkX2XD
+         5twvd0//8AUVhavIaWc5hu7mRKq3trCQTxDo4npLYVMm2QTm6Bd8qwrWd0WXhYH+2QTL
+         qJMTYkh+CoRaF1TML8JSemfns5r1K0TXPdP00=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796893178; x=1797497978;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tSrjigK9KzpU209c8XLtsawwxYOpzmX3WEzKbWuBvMg=;
+        b=Ar1aaEt3Or1leUv8XxuAqRSvlhpKdbJw8W4G4QEZOv52am9XV7/4shQpFsDExIA/DK
+         YirJ/u2YiId/18giVzmdVZqg+cKnHuUCQpFrKD9j0fxTT0Oicg+UkbbLJkTZqTS0HiPb
+         q81l409QdnqWuE/LaSE0DmhbOgYLeP0r/eehmekaeKieQqyH/MYG2/pYLTKljckw+bjH
+         c7p/T+q/AW1z9Dsi5i8q+AQ8V/DFlafoxI/fXO8nSQBmF5ttyRrdJNaVCkpI4jUbvi+D
+         6vXqpvAkoxV4/wckd2A+InwVkzBmZKCWUSd1waDbLkq24WmoqUNQQS2l6+mncm/DSdL/
+         d9DA==
+X-Forwarded-Encrypted: i=1; AL+hErGe8qlKYvn45uNKYV3Rv3rPKcwzghfwPD3+dcAMFeJroOzhd0ogwTJ+r6B1QAk/uhXiQ47knsFBJBLiQMT2TeQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHx9f3EUSSwT2XHqoch+zqQZWbexiGGrs4T8/pOFZSoBcwS2qBd
+	9OYIhv7+Wjb44XYGu7+/SlDMI4GyLt5MKYtDieUDR332yCMC8MggkR8JvPf+9MUcIg==
+X-Gm-Gg: AZFdTZdQTSyZSl9j+UJize84oULaN+ruozNwagL3QjukH8/MFxlYWai7XstEg0JKydZ
+	/EsLCr25158iQYug1O/rr5Ig6e0ph05N/6bcg/z9Kjq1l/emz+0n0xI+O+X+RptrYi+TvhVIjqK
+	ChgCgSAX97jk54sfjEBLCSIq9jOA1lTZJbQNeZ9zTIcx3xwXyrTdSjCJJAExwjyd9/7846nX3A8
+	3845nvn+OSISFJWD6ckPA1ap3VuYe0Rf4OfVpTAeaqsHra2XNPrykzT8qNQ9JempFCLqPoyMsMS
+	vcTUCAM6tIIXZFKlZzUGBqoQ+DbXeI8p9zMHYksoB9XKpCezRMqXowr1cOQFVRWwXxsEIZncwBI
+	7dLkw3cLPSwCyNcw7oSeDp65be+6W1jEuUur/KbAWGc24wLSvtfg7RSIJBpVV2rfhq5IfB3zFru
+	DVq8kF03tm9IjYfgn5hs1gyRW9dW664xOOrLDo7smngGvoYP5DF50YCaz6HaoQTdBDaM+vTisRW
+	gAHkcPdOeZ+cVB/OV84xTyXoVFHXM5/3c957UCFkACbO790cGLSb176yphz9qjac63a8fh9Nq62
+	ROmdpK3xqmN4Afl9rzSbVknFTIcmSOFZpxAVJQIfe0rZrV67WySC5Td+VZGmUYcYG3QiXU6zeIa
+	G/KQg8qlWC+dedZeW+zjzmsmqn4/YH9K+DHBI6GH5TjEKS4yUcWYiWmDgbzdK/hkBwX4X4uVVH6
+	nLs8qqAUHzzpnnqJxOKUImet5Enudzvivc635KRnaip4NoWDzPdQM5j2LDwfvj3gw=
+X-Received: by 2002:a05:6123:2eb:b0:5ec:2c33:f782 with SMTP id 71dfb90a1353d-5f0532f21demr2649096e0c.22.1796893178447;
+        Thu, 10 Dec 2026 00:59:38 -0800 (PST)
 Received: from tg.tail33bf8.ts.net (bras-base-kntaon1621w-grc-19-174-94-28-232.dsl.bell.ca. [174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f052e28b27sm1837441e0c.0.2026.12.10.00.59.22
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f052e28b27sm1837441e0c.0.2026.12.10.00.59.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:59:23 -0800 (PST)
+        Thu, 10 Dec 2026 00:59:38 -0800 (PST)
 From: Jamal Hadi Salim <jhs@mojatatu.com>
 To: netdev@vger.kernel.org
 Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
 	jiri@resnulli.us,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	shawnq1@163.com,
-	victor@mojatatu.com,
-	ycheng@google.com,
-	ncardwell@google.com,
-	mohitbhasi1998@gmail.com,
-	tahiliani@nitk.edu.in,
-	lesliemonis@gmail.com,
-	vsaicharan1998@gmail.com,
-	sdp.sachin@gmail.com,
-	gautamramk@gmail.com,
-	david.ward@ll.mit.edu,
-	vinicius.gomes@intel.com,
-	vladimir.oltean@nxp.com,
 	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next 0/8 repost1] net/sched: do not commit a change that fails
-Date: Thu, 10 Dec 2026 03:58:35 -0500
-Message-ID: <SER-FAOP.v1.r1.20261210035509@mojatatu.com>
+	linux-kselftest@vger.kernel.org,
+	victor@mojatatu.com
+Subject: [PATCH net-next 8/8 repost1] selftests: tc-testing: cover failed changes that must not commit
+Date: Thu, 10 Dec 2026 03:58:43 -0500
+Message-ID: <SER-FAOP.v1.r1.20261210035509-8@mojatatu.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <SER-FAOP.v1.r1.20261210035509@mojatatu.com>
+References: <SER-FAOP.v1.r1.20261210035509@mojatatu.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -116,56 +101,145 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A control-plane request that returns an error must not change live state.
-Each patch closes one verified instance of that rule. They are posted
-together so they can be read against the same invariant, not because they
-share a file.
+Add cases for the fq, fq-pie, htb and fw change paths. Each sends a
+request that the kernel must reject and asserts that the live state is
+unchanged: an out-of-range bucket log, an immutable flow count, a class
+delete that is still referenced by a filter, and a failed fw add that
+must not install its mask. They fail on an unpatched kernel and pass with
+the series' fixes.
 
- 1/8 net/sched: validate the size table before a qdisc change
- 2/8 net/sched: unbind class filters only after a successful delete
- 3/8 net/sched: cls_fw: publish the head only after the filter is added
- 4/8 net/sched: sch_fq: validate a change before committing it
- 5/8 net/sched: sch_fq_pie: validate a change before committing it
- 6/8 net/sched: sch_gred: validate a change before committing it
- 7/8 net/sched: taprio: commit per-TC max-sdu and fp only with the schedule
- 8/8 selftests: tc-testing: cover failed changes that must not commit
+The remaining members need a raw netlink request rather than a tc
+command (a malformed size table, a gred vq count that iproute2 rejects,
+and a frame-pre-emption max-sdu that older iproute2 does not expose), so
+they are covered by the series' reproducers.
 
-Every patch carries a reproducer that fails on the unpatched tree and
-passes with the patch applied. The fq, fq-pie, htb and fw change paths
-also have tc-testing cases (8/8) that fail on the unpatched kernel and
-pass with the fixes. The gred, taprio and size-table requests need a raw
-netlink message: iproute2 rejects the gred vq count, a malformed size
-table cannot be built from tc, and older iproute2 does not expose the
-frame-pre-emption max-sdu; their witnesses are the series' reproducers.
+Conditions to recreate the bug:
+Run the new cases against an unpatched kernel: 9c28 and 244e report the
+limit changed after the rejected request, 08bb reports the retry
+succeeding, and the fw case reports the mask installed. Each case needs
+CAP_NET_ADMIN in a network namespace (unshare -Urn is enough); no
+traffic is required.
 
-Two instances are known and not closed here. A change that carries both a
-size table and options still reports success when the estimator update
-fails after the change was committed, and a full-offload taprio change
-programs the device before the last two checks, so a rejection there
-leaves the device running the new schedule. Both are tracked separately.
-
-These are pre-existing error paths that never preserved state, so the
-series targets net-next: the behaviour has been wrong since the code was
-first added, and a backport would change control-plane semantics on stable
-kernels without a reported live failure.
-
-Reported by shaos <shawnq1@163.com> with reproducers, which were verified
-in our test environment.
-
+Reviewed-by: Victor Nogueira <victor@mojatatu.com>
 Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+---
+ .../tc-testing/tc-tests/filters/fw.json       | 23 +++++++++++++++++++
+ .../tc-testing/tc-tests/qdiscs/fq.json        | 15 ++++++++++++
+ .../tc-testing/tc-tests/qdiscs/fq_pie.json    | 15 ++++++++++++
+ .../tc-testing/tc-tests/qdiscs/htb.json       | 18 +++++++++++++++
+ 4 files changed, 71 insertions(+)
 
- net/sched/cls_fw.c                            |  24 +--
- net/sched/sch_api.c                           |  29 +++-
- net/sched/sch_fq.c                            | 138 +++++++++---------
- net/sched/sch_fq_pie.c                        |  18 ++-
- net/sched/sch_gred.c                          |   5 +-
- net/sched/sch_taprio.c                        |  49 ++++---
- .../tc-testing/tc-tests/filters/fw.json       |  23 +++
- .../tc-testing/tc-tests/qdiscs/fq.json        |  15 ++
- .../tc-testing/tc-tests/qdiscs/fq_pie.json    |  15 ++
- .../tc-testing/tc-tests/qdiscs/htb.json       |  18 +++
- 10 files changed, 216 insertions(+), 118 deletions(-)
-
-base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json b/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
+index a9b071e1354b..f96ae95f9d72 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/filters/fw.json
+@@ -1392,5 +1392,28 @@
+         "teardown": [
+             "$TC qdisc del dev $DEV1 parent root drr"
+         ]
++    },
++    {
++        "id": "a1f7",
++        "name": "Failed fw add with a mask must not install the mask",
++        "category": [
++            "filter",
++            "fw"
++        ],
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$TC qdisc add dev $DEV1 handle 1: root prio",
++            "$TC filter add dev $DEV1 parent 1: protocol ip prio 1 fw"
++        ],
++        "cmdUnderTest": "sh -c '$TC filter add dev $DEV1 parent 1: protocol ip prio 1 handle 5/0xff fw indev nonexist0; $TC filter add dev $DEV1 parent 1: protocol ip prio 1 handle 6 fw classid 1:2'",
++        "expExitCode": "0",
++        "verifyCmd": "$TC filter show dev $DEV1 parent 1:",
++        "matchPattern": "handle 0x6 classid 1:2",
++        "matchCount": "1",
++        "teardown": [
++            "$TC qdisc del dev $DEV1 handle 1: root"
++        ]
+     }
+ ]
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
+index 24faf4e12dfa..9850915e8034 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq.json
+@@ -399,5 +399,20 @@
+         "matchPattern": "qdisc fq 1: root refcnt [0-9]+ limit 1p",
+         "matchCount": "1",
+         "teardown": ["$TC qdisc del dev $DEV1 handle 1: root"]
++    },
++    {
++        "id": "9c28",
++        "name": "Change FQ with an invalid bucket log keeps the limits unchanged",
++        "category": ["qdisc", "fq"],
++        "plugins": {"requires": "nsPlugin"},
++        "setup": [
++            "$TC qdisc add dev $DUMMY handle 1: root fq limit 10000 flow_limit 100"
++        ],
++        "cmdUnderTest": "$TC qdisc change dev $DUMMY handle 1: root fq limit 5555 flow_limit 6666 buckets 1",
++        "expExitCode": "2",
++        "verifyCmd": "$TC qdisc show dev $DUMMY",
++        "matchPattern": "qdisc fq 1: root refcnt [0-9]+ limit 10000p",
++        "matchCount": "1",
++        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
+     }
+ ]
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
+index 229fe1bf4a90..74462ee71603 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
+@@ -40,5 +40,20 @@
+         "matchPattern": "qdisc fq_pie 1: root refcnt [0-9]+ limit 1p",
+         "matchCount": "1",
+         "teardown": ["$TC qdisc del dev $DEV1 handle 1: root"]
++    },
++    {
++        "id": "244e",
++        "name": "Change FQ-PIE with an invalid flow count keeps the limit unchanged",
++        "category": ["qdisc", "fq_pie"],
++        "plugins": {"requires": "nsPlugin"},
++        "setup": [
++            "$TC qdisc add dev $DUMMY handle 1: root fq_pie limit 10240 flows 1024"
++        ],
++        "cmdUnderTest": "$TC qdisc change dev $DUMMY handle 1: root fq_pie limit 123 flows 1",
++        "expExitCode": "2",
++        "verifyCmd": "$TC qdisc show dev $DUMMY",
++        "matchPattern": "qdisc fq_pie 1: root refcnt [0-9]+ limit 10240p",
++        "matchCount": "1",
++        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
+     }
+ ]
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
+index cab745f9a83c..aadbb1a00add 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/htb.json
+@@ -257,5 +257,23 @@
+         "matchCount": "0",
+         "teardown": [
+         ]
++    },
++
++    {
++        "id": "08bb",
++        "name": "Failed deletion of a class referenced by a class-block filter keeps the class",
++        "category": ["qdisc", "htb"],
++        "plugins": {"requires": "nsPlugin"},
++        "setup": [
++            "$TC qdisc add dev $DUMMY handle 1: root htb",
++            "$TC class add dev $DUMMY parent 1: classid 1:1 htb rate 1mbit",
++            "$TC filter add dev $DUMMY parent 1:1 protocol ip basic classid 1:1"
++        ],
++        "cmdUnderTest": "sh -c '$TC class del dev $DUMMY classid 1:1; $TC class del dev $DUMMY classid 1:1'",
++        "expExitCode": "2",
++        "verifyCmd": "$TC class show dev $DUMMY",
++        "matchPattern": "class htb 1:1",
++        "matchCount": "1",
++        "teardown": ["$TC qdisc del dev $DUMMY handle 1: root"]
+     }
+ ]
 -- 
 2.43.0
+
