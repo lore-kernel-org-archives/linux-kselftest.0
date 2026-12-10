@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.185
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796870611;
-	b=cd01JJB/Q9LjzI3t2VcSeipDLcYjDYj0y0bwiH1lrm7oRo3i0SWp31Nis/F4y0x/hjyH
-	 vZFu3SSUla2qvMhhvuR4JE9ZME+mXDFlrtvQmMh6VdOvGvQljZkMHXppSata84h74Hbcp
-	 rI5B9Cb1EAnvUcV2uha4nG0+KUxFaETldkdOmtLRC5yhN/M8DSqBsFDIBABf0/6ZPZ5oy
-	 LoRxL/nlPD96Ylyji9WnffrKo6kuzam6AuQbMZO6bU87HRIXXjF05awlgTl7ysoSc4AWd
-	 XkAt3JVaskza/vpJYxvsoHwuWkvjGqhSQrDjigaUu65NJfOgT+iKUgZvaB1oWWkgfvQ==
+	t=1796870718;
+	b=ZVtaMJEIc3xp7ri2SxdG3MuP5GUmLs/hzUl8IZYpEhB8JLJqHFx9bSb0NIWEf80Pw3fn
+	 +l1feb5IK5iBSe01iPDojqfXRnzdvQuk0OgVEGQ9QVyhc2PyPtEqRP6z/oOr9r4+wN0p/
+	 0rtqA/ogMJ/pc+fwOZSI+r8hIqnmFABKvzUwfstl+RSDK4wqCoM2ATQgOdkcyBWve4Ud7
+	 ktlYNgrS6ea54s5J7aWK2qZv4G06S2WHsHBtejZ4v7Izgxo48lNcSUIzLP9XCfPKez/wB
+	 kmjRblOutKNroDxJxV85WkNe6a7437aV7XbZkXAgezorICRIR1287lEUMEhFO2IFRHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796870611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796870718;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
 	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
 	 To:X-Mailer;
-	bh=L/6PJ5C3+mhyWBx2FWaQ3OEcoodmUjDbW0QKAOVRkKU=;
-	b=AVIIKYBILpFgaXVbJkPONYIL1VDdGcGVMJ/4/SCYIr6HoyryPp29AxUkNiz41BaDIs8T
-	 tU4+ojhovJaKv2CEJokgurrGms6ppjsPvxJGP6P9lnDkBZ9xyFO4UquAiAZi97A4wlQDq
-	 CdHGW5gjUIvxGdClJAV77SuESWkVgHbfs3CG8QJOfPc0Me73EKroo7FuJnfDXp5GtfIBt
-	 y120GJBajv05jUsVhlyJDlBFcvWtlk8e6MI91f1SlZ9RVfuKAwnrazXfwFs8wbKcipIw0
-	 cK4qz71EUsEBz82ozrT22njdQBDuSvKNMfUu4PKrFt9IEBxQlOoP3iyJ3lbQMonwN6g==
+	bh=WrdHzCFul+8nkqwq6P6ytvuIpfjNDFOsPN5zrLTYKpM=;
+	b=gfEfda9mS+hAz7wuydJw+JgtATdw4KY8Z+Ersn++14Dz2XWQux9sucehdSMVuQgC+xxt
+	 3fC5UxMKSelmzgiSE1OUUSVWMh5YGERBsC5bAq8Ss/R3TBDKUqdxv626Uj014liwGXril
+	 Wpieuow57WF+1ZMJBFgX6/VuYsYTo4vtJrmQL+VcC1EYHwsCXPncMod3gQW1gHuA8fHfn
+	 ssRwTuAKB6J0841TUAY/uFd4cEarlT3dweDNVzrKHJ4PlyldivYnsNap3pIHZ9mXpBjkC
+	 9kCemaaia0h/PDZrjInXfuz8+gWWd6vPSq3kBK4M3t1EOujPyv3BgFCZzSXtL21+1LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="PUGl5aZ/";
-	arc=none smtp.remote-ip=91.218.175.149
-Received: from mta0.migadu.com (out-149.mta0.migadu.com [91.218.175.149])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nzly20Xl;
+	arc=none smtp.remote-ip=91.218.175.185
+Received: from mta0.migadu.com (out-185.mta0.migadu.com [91.218.175.185])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B91606A31D
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 02:43:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85B91606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F9D2606A32D
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 02:45:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F9D2606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PUGl5aZ/
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nzly20Xl
 X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=yNeAxiO2UdQ6Znkoul6FpZJAIv2KRvJLRMhITgRMJQU=;
+DKIM-Signature: a=rsa-sha256; bh=WrdHzCFul+8nkqwq6P6ytvuIpfjNDFOsPN5zrLTYKpM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796870608; v=1; x=1797475408;
- b=PUGl5aZ/NyrJMICr8LLF5XSeT0Cqm4aA+kB6TJhiHbFUUKBiolv3GIL34ZzEA1ODfsn4PfSF
- wCrgRVa9jQiprtcwKfH+et6y26NDGH59z89Fp3M8mxbpOltdFzGETJZfrfXYl7f9AffCZ+raRPJ
- NuI/yCIZpSQcp/DtHPPkCDEM=
+ t=1796870716; v=1; x=1797475516;
+ b=nzly20Xl55p5zjD2Fx1i2nYJ7tbTkUaY2Sk8l33WNTm6LS/+zIwWxzLOYPn8rab3eQvDuhXw
+ csRkESBlndioa6g0yM6G04aXMHoPFDLdSD3AOELlPw1C/j+RBRL3Zz1HJ/HuXF5D5cpoR3H/R5V
+ AzNR71G/i+YKBdnGZzVrTqWU=
 X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f38101f2f8d447ff;
-	Thu, 10 Dec 2026 02:43:28 +0000
-X-Mizu-Trace-ID: f38101f2f8d447ff
+Received: by smtp.migadu.com with ESMTPS id f69b036b15901f32;
+	Thu, 10 Dec 2026 02:45:15 +0000
+X-Mizu-Trace-ID: f69b036b15901f32
 X-Migadu-Flow: FLOW_OUT
 Content-Type: text/plain;
 	charset=us-ascii
@@ -58,11 +58,11 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 1/4] selftests: cgroup: fix unsigned comparison in the 50M
- charge checks
+Subject: Re: [PATCH 3/4] selftests: cgroup: check the initial memory.current
+ read in tcp_client()
 From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261210-for-selftests-cgroup-v1-1-b433dc24dcbe@kylinos.cn>
-Date: Thu, 10 Dec 2026 10:43:08 +0800
+In-Reply-To: <20261210-for-selftests-cgroup-v1-3-b433dc24dcbe@kylinos.cn>
+Date: Thu, 10 Dec 2026 10:44:55 +0800
 Cc: Muchun Song <muchun.song@linux.dev>,
  Johannes Weiner <hannes@cmpxchg.org>,
  Michal Hocko <mhocko@kernel.org>,
@@ -79,33 +79,31 @@ Cc: Muchun Song <muchun.song@linux.dev>,
  linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org,
  Hongfu Li <lihongfu@kylinos.cn>
-Content-Transfer-Encoding: 7bit
-Message-Id: <3A5B0C30-DE3B-46A7-AE43-6574D31EC8F7@linux.dev>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <A280CF54-1B80-4947-AC56-43A1A63B9BC0@linux.dev>
 References: <20261210-for-selftests-cgroup-v1-0-b433dc24dcbe@kylinos.cn>
- <20261210-for-selftests-cgroup-v1-1-b433dc24dcbe@kylinos.cn>
+ <20261210-for-selftests-cgroup-v1-3-b433dc24dcbe@kylinos.cn>
 To: Hongfu Li <hongfu.li@linux.dev>
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
 
 
 > On Dec 10, 2026, at 09:25, Hongfu Li <hongfu.li@linux.dev> wrote:
-> 
+>=20
 > From: Hongfu Li <lihongfu@kylinos.cn>
-> 
-> alloc_anon_50M_check() and alloc_pagecache_50M_check() compare the
-> signed long value returned by cg_read_long() against size, which is a
-> size_t. The usual arithmetic conversions turn the comparison into an
-> unsigned one, so a failed read (cg_read_long() returns -1) is promoted
-> to ULONG_MAX and the "current < size" check is bypassed. The test then
-> compares the charge against an invalid value and fails for the wrong
-> reason.
-> 
-> Keep the comparison signed so a read error takes the cleanup path.
-> 
-> Fixes: 84092dbcf901 ("selftests: cgroup: add memory controller self-tests")
+>=20
+> tcp_client() stores the result of cg_read_long(cgroup,
+> "memory.current") in the local variable allocated without checking
+> it. cg_read_long() returns -1 on a failed read, and that value is
+> then used as the baseline in "current - allocated", which becomes
+> current + 1 and shifts the socket accounting comparison by one byte.
+>=20
+> Bail out with KSFT_FAIL if the baseline could not be read.
+>=20
+> Fixes: 3360cd30a4c5 ("selftests: cgroup: fix unexpected failure on =
+test_memcg_sock")
 > Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
 
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-Thanks.
-
+Thanks.=
