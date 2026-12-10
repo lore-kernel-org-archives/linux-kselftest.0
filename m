@@ -1,81 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916623;
-	b=KZbXMnMiez/dM440n2w43Tsj/jNH1Ta7H8y4VYunWr43Tzaxui/vCU+xeTyULUlakze0
-	 VYfwngjDoKwWhdtH53Bqp9g2iMpw39JqVVggLBmkOCn/s/uwGFPfUjmwjpwyQh2owpkTc
-	 mrhk5q+1sPu1CRc3B0qcOmpkVd05GHhhbik2Is6R/h9yVd9B7RfsD9ilhHtjO8gYV65tD
-	 3nNJK0cWEw/BMXILbc8u93X2d89hKlbbOE8IEJzOSYyFH+GK3Ee9sNB8wsUzdMKLX3v0T
-	 p3pE20HuXfcpcQObHCgk4QM7riZyTYxdecL3xCX9K5dxIRFS/erieYkl1zkeYQeZ1EA==
+	t=1796917097;
+	b=Rqgqr8pfOUBcV9yNPiARw0dpSVEvJx5rdfX39eGh6zkiTYhvDoaxbGpFms9wkUzYsDIa
+	 EvJInFM4nd5nTdQHEVkjgwkGNfzIz0Ldf7pWVEyA/2r5BMRv/4QbtvGxbJDp15A9A6JN3
+	 w/lsKs05TJpvqalN+NoSWGT+UXF40QdZaJ52jOnFMKbpv+c6w4okTPuBsJ6KZKDhzgJho
+	 EuNgn01W1zesGLy8SIYJbp2M8FvID8ZxJl4PPK4x7aHdgJ+6p6mYCbaUbL0PysQ5jOnOI
+	 QJJlJjxLWOsb0NY4areo4VeZY51rkE2VNY6XWSXdNrLxkiFAZ9XdiaLf/4ts1z3HctQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916623;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=q+Mblq6qTivnp7w87CoNNrcexsYauVD5wT42Ozm5EGo=;
-	b=dlN3N2bEAdD9sENo5yyYiWq8/97+8U5sUQ3h2sC0QBEEsYyvTCol0CDwy87BMMHIyL4s
-	 A0vaWJwoToNfMEqeSP0VzknJZPJTkO/HsnJBd0UC/VOoD6Wx0HNJyp8rN7BEAO8JbijG1
-	 pF62BXtrRcdz2sC9hcFLFRbI6y251R1kRazkPc1TIpp1wJ5qr7vsp4Jcv2eJnCfBf73Eq
-	 CfEURQfvVQQgyrtnGhbzunbNfFhIyxGVKQZSB8+BY6JadtZgq6ob+ryjjJmghdCFzukGZ
-	 QfyJJHBfJ2Bcr21Vpk0tV+BJJd5g2lle/824YH7oNdqQ2u/ahZ/lEdFEgDftlxyuXgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917097;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=ps2EKE9dr6anmWEvbvgLkatjIfKu5MZ98nF6+z/h6ds=;
+	b=zyFUIa9f6hEOl5mIZG9OdWjR8ikXnnDViXm5/8wH6mvacQUfvhIu7c5ss0sP3x1CMa+f
+	 bjU79n8dRypJdRv34gvsaABDraSSougN5uiHfg6nFXFiHgnz7SbhqbM81eyYxaabTxakA
+	 Omfp6zZ4ppmudcE+h50grBSbUplST2v6DhooSJA79exf3pz14RE86u+w+Xqm1Sz7dK7ZF
+	 0jL8OiJLqvwVhmkVcweQX0nGcaCrIoVH22vWoRRSxsOgMfT1aAxyD9NHqawSUt/clKPlv
+	 VJP/eG5TEm6HeoqlYYnnM7IwEeaUr87fxJpT8Me/sxwt1dzFlBJEcwvd6saCe6BM1Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC7ckYc0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PSMbCh+G;
+	arc=none smtp.remote-ip=91.218.175.199
+Received: from mta0.migadu.com (out-199.mta0.migadu.com [91.218.175.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F183606A32F;
-	Thu, 10 Dec 2026 15:30:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D81FE606A336
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 15:38:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D81FE606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC7ckYc0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9381F0092B;
-	Thu, 10 Dec 2026 15:30:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916623;
-	bh=q+Mblq6qTivnp7w87CoNNrcexsYauVD5wT42Ozm5EGo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jC7ckYc0+7qm5TqtnDP72V+S+V6J7r1cHLELziKXSTFKT6/Afj3MgbeKq2ncH2bwq
-	 4wiG1JFrj+bDxjE1NIfl3WAwZYBv94xd/4atmcpo5Ene+FIzMfI1XDeEvN6rYXVgV8
-	 zU8Lm6fh/Pj/9Vdovlgd7qw53yVdNyyff5Hn/JnDgibxpnCrBPQzb3SWbkFCQuX+ZG
-	 pJwsoa1Ymahpf4zePQnuJL+O+5sZJ3UzfRZZcQ2iwArNaKdEmCyE00nBBaPCQn5521
-	 7n4iZ2KZ+EfdT4xPy0jPB15I6fxnShgHOhPwDQZAJRczQQLEET8CGNwSJSD/co1lOI
-	 iW0MK8YJpvIhA==
-Date: Thu, 10 Dec 2026 15:30:00 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <axq_lF4hftlq50IK@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PSMbCh+G
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=lmxu63FWp3XPAHXwXGVodKkeBBNWXr3e8+BiSZ9o540=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796917094; v=1; x=1797521894;
+ b=PSMbCh+GPO3Pr1aGtt3HT9MajZzMoxgs8xY6xPp9dE8Gmd/86+V5La+ODQDzu7L+stWzZgjN
+ +NoHtVE3L/zusQr3Pgqub7DcnEnBGWvj63UQzwsGByxPU0ZmuBwupohZk3gMjx20jBMrNvapdfY
+ C/fIgAxXXvRIELcV+sU0W83w=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9b148fe5b7c844d9;
+	Thu, 10 Dec 2026 15:38:14 +0000
+X-Mizu-Trace-ID: 9b148fe5b7c844d9
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso8593e87.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 07:38:09 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFx4ewMo4tfLO2EM8CVyb6wISDJtRO24PDz7PaPAJ17jxCGO3oL/pPbgqdFhEe35eb6jZaqOwuyukna7mNduhk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGtU/Wt3F/qa6R5B95tED1b/eb8EqyiYBC5FhlzmOh9Mp60gjqR
+	yTkErhrXU2lfh9NKlWt+N+ckJFa+HFa+ca5ihvT3QQdiFyGclvh/VD8HLtmoL2EIOBLaXJyEuBx
+	MxNRbhdp3ZJg0BS6j25eK4BCg+b4UfS3+hJYHSi6B
+X-Received: by 2002:a05:6512:a8a:b0:5c3:858a:6fcc with SMTP id
+ 2adb3069b0e04-5c4e997f034mr95003e87.29.1796917088767; Thu, 10 Dec 2026
+ 07:38:08 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -85,139 +66,48 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210092313.78d1a4a0@gandalf.local.home>
+References: <20261207142851.3709151-1-justin.he@arm.com> <20261207142851.3709151-4-justin.he@arm.com>
+In-Reply-To: <20261207142851.3709151-4-justin.he@arm.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Thu, 10 Dec 2026 15:37:32 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTxV0WpkBaaTCQ1Smbhx=m31Eu=dhQ1pVJhCFY0vnXPRmg@mail.gmail.com>
+X-Gm-Features: Aa3M54peUTKjEVvCo3OOdci8NIObjUJo_GVUAUCRWpEjbfRLEKKRhyva5oWVVPk
+Message-ID: <CA+EHjTxV0WpkBaaTCQ1Smbhx=m31Eu=dhQ1pVJhCFY0vnXPRmg@mail.gmail.com>
+Subject: Re: [PATCH v4 3/3] KVM: selftests: arm64: Test pre-first-run
+ KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS
+To: Jia He <justin.he@arm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, nd@arm.com, 
+	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
+	Sascha Bischoff <Sascha.Bischoff@arm.com>, Lorenzo Stoakes <ljs@kernel.org>, Dan Carpenter <dan@pereq.eu>, 
+	Yao Yuan <yaoyuan@linux.alibaba.com>, Wei-Lin Chang <weilin.chang@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-TL;DR - (IMO...) Boris is right. Steven is confused.
+Hi Jia,
 
-On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
-> On Wed, 9 Dec 2026 17:59:21 -0800
-> Borislav Petkov <bp@alien8.de> wrote:
->
-> > People have gone nuts with that LLM gunk and trust it almost blindly. Yeah,
-> > yeah, it does find a lot of sh*t but sometimes it is just way off.
->
-> Yep. But it does help in the review workload for me. When I see sashiko
-> responses to new patches, I'll read them before reading the patch to make
-> sure that sashiko's reviews are not bogus, and let the author know if they
-> are. But if sashiko's reviews are fine, I just wait for another version
-> before even looking at the patches. I'll read the change log to see if the
-> work is useful or not, so the author doesn't do too much work fixing
-> sashiko issues when I'll nak it anyway ;-)
+On Mon, 07 Dec 2026 14:28:51 +0000, Jia He <justin.he@arm.com> wrote:
+[...]
+> 2. Pre-first-run KVM_SET_VCPU_EVENTS: all-zero events do not trigger
+>    early init, while SEA injection with NV_frac=0 and RAS hidden masks
+>    HCR_EL2.{NV,TEA} RES0, commits the SEA to EL1, and runs the EL1
+>    handler on the first KVM_RUN.
 
-Since we're chatting on a series I'm maintainer for, let me be clear - no
-to this concept :)
+With the change suggested for patch 1, could you also add a case that
+injects an SEA into a 32-bit EL1 vCPU before its first run?
 
-Based on my experience (and I'm getting exasperated trying to talk on AI threads
-based on actual experience to what feels like a brick wall) this isn't the case.
+Maybe you could also add a case that calls KVM_PRE_FAULT_MEMORY with a
+signal pending, for the -EINTR path from patch 2? pre_fault() retries on
+EINTR today.
 
-People send total crap we don't want. They get a sashiko report. They respin
-it. They respin it again. Sashiko gets stuff wrong. They respin it wrong. It
-gets stuff right, they respin it using a crap solution.
+Both could come as a follow-up...
 
-And that can go on FOREVER by the way. And don't get me started on the 'not this
-patch but' stuff.
+As mentioned, I tested this patch with that change, and it passes.
 
-Now you have 10x the amount of mail to get through/mark read/figure out,
-the code has expanded significantly and the whole thing is total nonsense
-anyway.
-
-Sashiko is a very useful tool as a BUG CATCHER. It doesn't do REVIEW.
-
->
-> >
-> > No matter what, the only thing that holds true is that a human needs to look
-> > over. So yeah, it sure does help with review but at the end, one needs to
-> > review the review. I am sorry but this is the experience I'm making in recent
-> > months.
->
-> Agreed, but I've been of the mind set that the human looks at the code
-> *after* AI has finished the review. A human should look at the AI comments
-> to make sure they are not bogus, but when the AI has comments, that patch
-> falls to the bottom of my priority list until those comments are addressed.
-
-I mean I'm glad that works for you, as above absolutely the complete opposite in
-my experience.
-
-You end up with MORE to review, MORE volume, and I find the people are more
-difficult to deal with because they just respan 7 times (or more likely
-their LLM did) for sashiko.
-
-My inbox is already a disaster and I dropped all my reviewerships over this
-AI flood (I simply don't have the bandwidth or sanity for that), and yet
-there is more and more.
-
->
-> >
-> > Because even if it says "all good", it still doesn't have the creative
-> > thinking to actually even question a patch and say: why are you even doing
-> > this?!? This is a totally stupid thing to do, you should do it this way
-> > instead, or, no, don't bother doing this at all, this is not going to happen.
->
-> Agreed. But I have stopped having to tell people to fix the stupid things,
-> which AI has been good at telling them about. But at the end, it is a human
-> that makes the final decision.
-
-Honestly, your recent posts sound like you just woke up yesterday and
-noticed the AI slop problem.
-
-I would suggest listening to those of us who've been dealing with this for
-months and months and are somewhat at the end of our tether with it.
-
-And again, I'm glad that somehow works for you, but all my experience of
-this is the complete, diametric opposite.
-
-Sashiko is good at finding the bugs people don't notice. It serves a
-purpose. But that comes AFTER we decide whether or not we want the thing.
-
-We explicitly have an embargo in mm because of this.
-
->
-> >
-> > Unless we decide to relinquish control and we all can go shopping and let AI
-> > do everything. I pity the humans who would do that...
->
-> One thing I've started noticing is the AI code tends to be harder to
-> maintain. One specific thing it loves to do is to duplicate code all over
-> the place. I guess it could be taught not to do that, but for AI, duplicate
-> code is not an issue. But for us humans, if we make a change, we need to
-> know where those duplicates are. Having helper functions is much better.
-
-It's so much more than it is duplicative, in general it _can't write kernel
-code to save its life_.
-
-Not unless it's _entirely_ mechanical.
-
-BTW I don't know why you write this in a tone like you're trying to save
-the LLM's feelings though? 'But for us humans'? What?
-
-Either kernel code is upstreamable or it's not, end of discussion.
-
->
-> That is just one example. I'm sure there's more where AI's code generation
-> is great for the current environment, but it may not be best for adapting
-> for later changes (unless a human tells it to).
-
-Absolutely ludicrous. Whose feelings are you trying to save here Steven,
-it's an algorithm??
-
-'It may not be best for adapting for later changes' IT ISN'T
-UPSTREAMABLE. It's crap.
-
-The human pass is critical, a human brain is critical.
-
-	AI + SKEPTICAL expert = force multiplier.
-	AI + anything else = complete f-ing disaster.
-
-I deal day-to-day with this crap, banging my head against the wall
-wondering why I'm having to put up with it.
-
-Then I try to give input to AI threads where I have to SHOUT to even be
-heard while people pontificate about AI this and AI that.
-
-And then I come to a thread on something I maintain here
-and... yeah. Really looking forward to some time off quite honestly.
-
---
-Cheers, Lorenzo
+Cheers,
+/fuad
