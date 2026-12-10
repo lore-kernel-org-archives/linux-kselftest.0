@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.237
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891805;
-	b=0ZumRpbbcCqfBK3EFxdz6qNMRisVP0vbIDZxxDr+RkIbIF+CLYExiLrPJ8zEpbvkvH5/
-	 7Q4fr3TsJ6fmgXQzSD3VEHEkJO7S54DgNJJupPd3e7waWCUuGf+NA0XW6EEmUoDUQTfN1
-	 xQaxRyjy1S7fo7VQ+h0fy625lBfye+1NNlVgw/Q5fgSft1PRj8VnXss9TSfBAJlY3PcGa
-	 ff0ibGqT59EGJQKxmVtGsaua6AE9kGPXugwt9/V2PmKQ1el2nfB7wZKjtCAUcPVX3zKOw
-	 wl6FVzPRIiENtjrtrGgkJiw6W31SgDb0eT0gUeb/YzZa1DkmUuti1M8eF/onStrWsUg==
+	t=1796891810;
+	b=2Zqupkarkqvfm24mXM2lRXKXM2WFw0v6OTerhbnMbe6pRpbNm2yHJUHbbQYP8aQm4bc3
+	 jtPCpxDgHZxXXHxVtRUEgnXMe8ElfR3FdcZHWdI6tl29d6B7egO4Rgjfj0b8VOjOhDOcY
+	 dpcnHzL+2qfpnFiJStSR3UUeyXcpIilq1CU0y8WCdM+bzLATgHTK3bDAld4uw1zTS0R9D
+	 bHb9ShW7cjfewWAmU0R3TV6o0JT+3tfzfVLLPqd+rPz7eNsy+47Tt1c0H3dPtIW/E49VD
+	 FK/4bpPExEMENhNU+YLk7pvm9uqZFgLQV0kCwIg0232aPZlgvw4rJmonAVVb3eD5L6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891805;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=iKlhxIsMqZbMj3IpKlsdOXIE5ayVEzkfPOkc8DO/OgM=;
-	b=vSTZrSSX8mCly2DqOMShKUcddjBl/iSHvipmhG73/4ZzDr+ge/7AuvbhaWDfrqlYOPW3
-	 FxlYMKiF6vjle3NO42rRYUvNmLlh6gdKBrHGoBINQn7XZK+69ZXD7YwGu6WN2EbFe+uEK
-	 EtFsSy7QIJMUpGlF4raTPvoMooViGInux/87ZFJIRPb4W5A3I0vSAUKOnr3L1a2tpEXMg
-	 JtaglWkoIygIKgCQ+FdzvsGQQpDMVyODeQwt54OFCvD/hpemvSMFSSyZdaeWK4GxTpsv7
-	 9cxiyNvXxviDuYSLLn/QCjjFSLHwRUHwNz9ZGsS4s6aJpQYFBVf+ERtKhVIVEpBq5Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891810;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=aukUU7J9DIi59w7MXQrAEC2vPP6itbEOvVDOQW9tJ/I=;
+	b=4CoCkupAHR3r5vvmz2c9h4XXzIG1G6GphADNVYAlfF81T89ycdkS3iSeogELjfScU11d
+	 DFC09Uo9F0VzCZbZksIytJSDmG1v0MsycG+oI1/RCAIs4z4U6AmLNxNVflGTVxSTJ6Wnq
+	 7WtLYXA1nwGbuAl/j6iEN0owDY3E9YqRy8uWvuN6R4Kg5g8vJx5Q2+JgH6p4r5JtGytKt
+	 GagW5SUW9tRbIln6XfUkBz4mYHsTPSHvU6qGkWVL9ZJ/hK4+VIxw8v1hk1PKRVxSdTBYj
+	 HkVjZ46z7+Cun9sBwCOy3YSgxIV27Wk10d9RzbvIKh7tNM4ZGtGviYDb7OYGu/fkbYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=loe5eqzH;
-	arc=none smtp.remote-ip=95.215.58.237
-Received: from mta1.migadu.com (out-237.mta1.migadu.com [95.215.58.237])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXPVGl++;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD5460A2602
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 08:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DD5460A2602
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C65BD606A687;
+	Thu, 10 Dec 2026 08:36:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=loe5eqzH
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=fSeyETCm8LeE3as8/S7npPy2fpeDKW+HwYugh6KfKcA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796891802; v=1; x=1797496602;
- b=loe5eqzHrDaUx6/EN4SpNGL67xXReGiDRL40eSmbMSiQFCyZno5ovzsWSIOa6cPtvam7B+5p
- 7GU+ViFqu8bzFNQZdQ7r4gEolXK83EY5VavxPtm8lnmxe+3EX361DuhHUseCUC/h9GS1vznv0s7
- kFnJYI9FuoGW5XKESt4ltOX8=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5284cbc96667ff3d;
-	Thu, 10 Dec 2026 08:36:41 +0000
-X-Mizu-Trace-ID: 5284cbc96667ff3d
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Will Deacon <will@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Quentin Perret <qperret@google.com>,
-	=?UTF-8?q?=C8=98tefania=20Ion?= <stefion@google.com>,
-	Mihai Moldovanu <mmol@google.com>,
-	Fuad Tabba <tabba@google.com>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 14/18] KVM: arm64: selftests: Add pkvm_isolation host-access test
-Date: Thu, 10 Dec 2026 08:35:09 +0000
-Message-ID: <20261210083513.2257593-15-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210083513.2257593-1-fuad.tabba@linux.dev>
-References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXPVGl++
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59B6E1F00AD9;
+	Thu, 10 Dec 2026 08:36:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796891810;
+	bh=aukUU7J9DIi59w7MXQrAEC2vPP6itbEOvVDOQW9tJ/I=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NXPVGl++/0yokmRBOApqVmH4IHI8MuuHno47TfcJGh5kCBSGD1bWAJXPT+Ubb1gkM
+	 prML2wXhvhk9rurzOWMhffMnjkKOYwQIEA8BGywAMqoR/IOqwTeGIyL+L0pGZZaoLS
+	 RJWhBOCdOp0wdjxjSyJ0TutVp/86oOdnSqhV1FQtlBci9WR4YM5crX1XeUiNZMp8yl
+	 vsrwY2/eqW1d+efKMY2ppYaqjOTa1f+pyvlF84srmcrYp46Dx0cSIJNG2lGWFVpwh3
+	 EnyZ840AH5Nb+SC1BiZ6YCnwyG/z7TnbdQne5hrSIHFXPpIds+Ttd1sqqSmwlQUgng
+	 zmHMsNmuznvmg==
+Subject: Re: [PATCH net 1/2] ipv6: Honor throw routes in fib6_lookup()
+From: netdev-bot+sashiko@kernel.org
+To: mathewkastrama@gmail.com
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, pablo@netfilter.org, fw@strlen.de,
+ phil@nwl.cc, shuah@kernel.org, netfilter-devel@vger.kernel.org,
+ coreteam@netfilter.org, linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+ leonard@lausen.nl
+Date: Thu, 10 Dec 2026 08:36:48 +0000
+Message-ID: <179689180888.3148.1913743122624832473@kernel.org>
+In-Reply-To: <20261207203438.433842-2-mathewkastrama@gmail.com>
+References: <20261207203438.433842-2-mathewkastrama@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,270 +65,165 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-The host keeps its userspace mapping of a protected guest's memory, but
-can't reach the data through it. The host kernel's copy_to_user() and
-copy_from_user() on the mapping fail. When the host kernel pins a page
-and accesses it through its own mapping, as process_vm_readv() does,
-EL2 zeroes and reclaims the page, and the guest loses it.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Test these, and that MADV_DONTNEED and munmap() leave the guest's pages
-pinned and accounted, and that a non-protected VM backed by the same
-memory can't fault them in.
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-Tested-by: Ștefania Ion <stefion@google.com>
-Tested-by: Mihai Moldovanu <mmol@google.com>
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
----
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/arm64/pkvm_isolation.c      | 224 ++++++++++++++++++
- 2 files changed, 225 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_isolation.c
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 2bd18282de15a..e607e7c5f22c3 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -193,6 +193,7 @@ TEST_GEN_PROGS_arm64 += arm64/page_fault_test
- TEST_GEN_PROGS_arm64 += arm64/pkvm_host_abi
- TEST_GEN_PROGS_arm64 += arm64/pkvm_id_regs
- TEST_GEN_PROGS_arm64 += arm64/pkvm_irq
-+TEST_GEN_PROGS_arm64 += arm64/pkvm_isolation
- TEST_GEN_PROGS_arm64 += arm64/pkvm_mem_share
- TEST_GEN_PROGS_arm64 += arm64/pkvm_psci
- TEST_GEN_PROGS_arm64 += arm64/pkvm_smccc
-diff --git a/tools/testing/selftests/kvm/arm64/pkvm_isolation.c b/tools/testing/selftests/kvm/arm64/pkvm_isolation.c
-new file mode 100644
-index 0000000000000..f4dcfa8bbc1b9
---- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/pkvm_isolation.c
-@@ -0,0 +1,224 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * pkvm_isolation - what the host can and can't do with a protected VM's memory.
-+ *
-+ * Copyright (C) 2026 Google LLC
-+ * Author: Fuad Tabba <fuad.tabba@linux.dev>
-+ */
-+
-+#include <errno.h>
-+#include <sys/mman.h>
-+#include <sys/uio.h>
-+#include <unistd.h>
-+
-+#include "kvm_util.h"
-+#include "pkvm.h"
-+#include "processor.h"
-+#include "test_util.h"
-+
-+#define DATA_MEMSLOT	(PKVM_IDMAP_MEMSLOT + 1)
-+#define DATA_GPA	BIT_ULL(30)
-+#define DATA_PAGES	16
-+#define DATA_SIZE	((size_t)DATA_PAGES * MIN_PAGE_SIZE)
-+
-+#define GUEST_VAL	0x0badf00ddeadbeefUL
-+#define HOST_VAL	0x0123456789abcdefUL
-+
-+static volatile u64 *page_va(int idx)
-+{
-+	return (volatile u64 *)(DATA_GPA + (u64)idx * MIN_PAGE_SIZE);
-+}
-+
-+/* The host acts on the guest's memory at the sync, then the guest checks it. */
-+static void guest_code(void)
-+{
-+	int i;
-+
-+	pkvm_guest_init();
-+
-+	for (i = 0; i < DATA_PAGES; i++)
-+		*page_va(i) = GUEST_VAL + i;
-+
-+	GUEST_SYNC(0);
-+
-+	for (i = 0; i < DATA_PAGES; i++)
-+		GUEST_ASSERT_EQ(*page_va(i), GUEST_VAL + i);
-+
-+	GUEST_DONE();
-+}
-+
-+static void guest_np_read(void)
-+{
-+	*page_va(0);
-+	GUEST_DONE();
-+}
-+
-+/* The host kernel's copy to or from private memory faults, and the uaccess fixup fails it. */
-+static void host_write_from_private(void *hva)
-+{
-+	ssize_t ret;
-+	int fds[2];
-+
-+	TEST_ASSERT(!pipe(fds), "pipe: errno %d", errno);
-+
-+	ret = write(fds[1], hva, MIN_PAGE_SIZE);
-+	TEST_ASSERT(ret == -1 && errno == EFAULT,
-+		    "write() from private memory: rc %zd errno %d", ret, errno);
-+
-+	close(fds[0]);
-+	close(fds[1]);
-+}
-+
-+static void host_read_into_private(void *hva)
-+{
-+	u64 val = HOST_VAL;
-+	ssize_t ret;
-+	int fds[2];
-+
-+	TEST_ASSERT(!pipe(fds), "pipe: errno %d", errno);
-+	TEST_ASSERT_EQ(write(fds[1], &val, sizeof(val)), sizeof(val));
-+
-+	ret = read(fds[0], hva, sizeof(val));
-+	TEST_ASSERT(ret == -1 && errno == EFAULT,
-+		    "read() into private memory: rc %zd errno %d", ret, errno);
-+
-+	close(fds[0]);
-+	close(fds[1]);
-+}
-+
-+/* The guest's pages stay pinned and accounted as locked across MADV_DONTNEED. */
-+static void host_dontneed(void *hva)
-+{
-+	size_t locked = pkvm_host_locked_vm();
-+
-+	kvm_madvise(hva, DATA_SIZE, MADV_DONTNEED);
-+	TEST_ASSERT_EQ(pkvm_host_locked_vm(), locked);
-+
-+	/* The host's mapping now has a new page, which the guest doesn't see. */
-+	TEST_ASSERT_EQ(*(u64 *)hva, 0);
-+	*(u64 *)hva = HOST_VAL;
-+}
-+
-+static void host_munmap(void *hva)
-+{
-+	size_t locked = pkvm_host_locked_vm();
-+
-+	kvm_munmap(hva, DATA_SIZE);
-+	TEST_ASSERT_EQ(pkvm_host_locked_vm(), locked);
-+}
-+
-+/* A non-protected VM's fault on private memory fails, and the protected guest keeps its data. */
-+static void host_np_vm_on_private(void *hva)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	int ret;
-+
-+	vm = vm_create_with_one_vcpu(&vcpu, guest_np_read);
-+	vm_set_user_memory_region(vm, DATA_MEMSLOT, 0, DATA_GPA, getpagesize(), hva);
-+	virt_map(vm, DATA_GPA, DATA_GPA, 1);
-+
-+	ret = _vcpu_run(vcpu);
-+	TEST_ASSERT(ret == -1 && errno == EPERM,
-+		    "non-protected VM's fault on private memory: rc %d errno %d", ret, errno);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+static void (*host_action)(void *hva);
-+
-+static void on_sync(struct kvm_vcpu *vcpu, struct ucall *uc)
-+{
-+	host_action(addr_gpa2hva(vcpu->vm, DATA_GPA));
-+}
-+
-+static struct kvm_vm *vm_create_with_data(struct kvm_vcpu **vcpu)
-+{
-+	struct kvm_vm *vm = pkvm_vm_create_with_one_vcpu(vcpu, guest_code);
-+
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, DATA_GPA, DATA_MEMSLOT,
-+				    DATA_PAGES, 0);
-+	virt_map(vm, DATA_GPA, DATA_GPA, DATA_PAGES);
-+	return vm;
-+}
-+
-+static void test_host_access(void (*action)(void *hva), const char *name)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	vm = vm_create_with_data(&vcpu);
-+
-+	host_action = action;
-+	pkvm_run_loop(vcpu, on_sync);
-+
-+	kvm_vm_free(vm);
-+	TEST_ASSERT_EQ(pkvm_host_locked_vm(), 0);
-+
-+	ksft_test_result_pass("%s\n", name);
-+}
-+
-+/*
-+ * process_vm_readv() of private memory reads zeros, and the guest's next access
-+ * to the page fails.
-+ */
-+static void test_process_vm_readv(void)
-+{
-+	u64 buf[2] = { HOST_VAL, HOST_VAL };
-+	struct iovec local = { .iov_base = buf, .iov_len = sizeof(buf) };
-+	struct kvm_vcpu *vcpu;
-+	struct iovec remote;
-+	struct kvm_vm *vm;
-+	struct ucall uc;
-+	ssize_t ret;
-+	int i;
-+
-+	vm = vm_create_with_data(&vcpu);
-+	vcpu_run(vcpu);
-+	TEST_ASSERT_EQ(get_ucall(vcpu, &uc), UCALL_SYNC);
-+
-+	remote = (struct iovec){ .iov_base = addr_gpa2hva(vm, DATA_GPA), .iov_len = sizeof(buf) };
-+	ret = process_vm_readv(getpid(), &local, 1, &remote, 1, 0);
-+	TEST_ASSERT_EQ(ret, sizeof(buf));
-+	for (i = 0; i < ARRAY_SIZE(buf); i++)
-+		TEST_ASSERT(!buf[i], "process_vm_readv() of private memory read 0x%lx", buf[i]);
-+
-+	ret = _vcpu_run(vcpu);
-+	TEST_ASSERT(ret == -1 && errno == EFAULT,
-+		    "guest access after process_vm_readv(): rc %zd errno %d", ret, errno);
-+
-+	kvm_vm_free(vm);
-+	TEST_ASSERT_EQ(pkvm_host_locked_vm(), 0);
-+
-+	ksft_test_result_pass("process_vm_readv() of private memory reads no guest data\n");
-+}
-+
-+static const struct {
-+	void (*action)(void *hva);
-+	const char *name;
-+} host_accesses[] = {
-+	{ host_write_from_private, "write() from private memory fails with EFAULT" },
-+	{ host_read_into_private, "read() into private memory fails with EFAULT" },
-+	{ host_dontneed, "MADV_DONTNEED of private memory leaves the guest's data" },
-+	{ host_munmap, "munmap() of private memory leaves the guest's data" },
-+};
-+
-+int main(void)
-+{
-+	const char *np_vm = "a non-protected VM's fault on private memory fails with EPERM";
-+	int i;
-+
-+	TEST_REQUIRE(pkvm_supported());
-+
-+	ksft_print_header();
-+	ksft_set_plan(ARRAY_SIZE(host_accesses) + 2);
-+
-+	for (i = 0; i < ARRAY_SIZE(host_accesses); i++)
-+		test_host_access(host_accesses[i].action, host_accesses[i].name);
-+
-+	test_process_vm_readv();
-+
-+	test_host_access(host_np_vm_on_private, np_vm);
-+
-+	ksft_finished();
-+}
+- [Medium] The fix only covers one of the two branches of fib6_lookup()
+  (net/ipv6/fib6_rules.c).
+- [Low] The commit message lists nft_fib_ipv6 and bpf_fib_lookup() as the
+  callers whose behaviour changes.
+- [Low] The new check in fib6_rule_action_alt() looks only at
+  `res->fib6_type != RTN_THROW`.
+
+--
+
+ipv6: Honor throw routes in fib6_lookup()
+
+With this patch, fib6_rule_action_alt() returns -EAGAIN for RTN_THROW
+results. When custom rules are configured, fib6_lookup() then moves on to
+the next FIB rule, as ip6_route_output() and IPv4 already do. The aim is
+to stop the nftables fib expression from dropping IPv6 packets covered by
+throw routes, for example with Tailscale exit nodes.
+
+Link: https://github.com/projectcalico/calico/issues/14122
+
+> bpf_fib_lookup() calls fib6_lookup() too and, by code inspection,
+> returns BPF_FIB_LKUP_RET_NOT_FWDED for such destinations; this was
+> not tested.
+
+[ ... ]
+
+> Fixes: 1c32b24c234b ("netfilter: nft_fib_ipv6: switch to fib6_lookup")
+
+[Severity: Low]
+Should the commit message also mention ip6_route_check_nh() in
+net/ipv6/route.c? It is a third in-tree caller of fib6_lookup(). It runs
+from ip6_validate_gw() when a route or nexthop with a gateway is added:
+
+net/ipv6/route.c:ip6_route_check_nh() {
+    ...
+		err = fib6_lookup(net, cfg->fc_ifindex, &fl6, &res, flags);
+		if (err || res.fib6_flags & RTF_REJECT ||
+		    res.nh->fib_nh_gw_family)
+			err = -EHOSTUNREACH;
+    ...
+}
+
+Take a gateway covered by a throw route in a table that an earlier custom
+rule consults. Before this patch the lookup got an RTF_REJECT result, so
+the route add failed with -EHOSTUNREACH. With this patch the rule walk
+continues, and the same "ip -6 route add ... via GW" can now succeed.
+
+That arguably matches ip6_route_output(), but users can see the change in
+the control plane.
+
+Is the Fixes: tag also too narrow? The condition changed in
+fib6_rule_action_alt() comes from 138118ec96cb ("net/ipv6: Add
+fib6_lookup") and effda4dd97e878. So bpf_fib_lookup() and gateway
+validation have behaved this way since those commits. With only
+1c32b24c234b listed, stable maintainers may not see that older trees are
+affected.
+
+> diff --git a/net/ipv6/fib6_rules.c b/net/ipv6/fib6_rules.c
+> index 7efb0515b5c8b..8055a95356e2f 100644
+> --- a/net/ipv6/fib6_rules.c
+> +++ b/net/ipv6/fib6_rules.c
+> @@ -191,7 +191,8 @@ static int fib6_rule_action_alt(struct fib_rule *rule, struct flowi *flp,
+>  
+>  	oif = (int *)arg->lookup_data;
+>  	err = fib6_table_lookup(net, table, *oif, flp6, res, flags);
+> -	if (!err && res->f6i != net->ipv6.fib6_null_entry)
+> +	if (!err && res->f6i != net->ipv6.fib6_null_entry &&
+> +	    res->fib6_type != RTN_THROW)
+
+[Severity: Medium]
+This covers only the custom rules branch of fib6_lookup(), because
+fib6_rule_action_alt() runs only when net->ipv6.fib6_has_custom_rules is
+set. What happens on the default branch?
+
+net/ipv6/fib6_rules.c:fib6_lookup() {
+    ...
+	} else {
+		err = fib6_table_lookup(net, net->ipv6.fib6_local_tbl, oif,
+					fl6, res, flags);
+		if (err || res->f6i == net->ipv6.fib6_null_entry)
+			err = fib6_table_lookup(net, net->ipv6.fib6_main_tbl,
+						oif, fl6, res, flags);
+	}
+    ...
+}
+
+Suppose there is a throw route in the local table, for example "ip -6
+route add throw P table local", and no ip -6 rule changes. Then f6i is
+the throw entry, main is never consulted, and fib6_lookup() returns 0
+with RTF_REJECT and RTN_THROW.
+
+In the same case, the output path in fib6_rule_lookup() does fall through
+to main:
+
+		if (rt != net->ipv6.ip6_null_entry && rt->dst.error != -EAGAIN)
+			return &rt->dst;
+
+So "ip -6 route get P" resolves through main. Meanwhile nft_fib6_eval()
+with "fib saddr . iif oif exists" sees RTF_REJECT and drops the packet,
+and bpf_ipv6_fib_lookup() returns BPF_FIB_LKUP_RET_NOT_FWDED.
+
+Isn't that the same failure the subject line says this patch fixes?
+
+The two branches now also disagree. When a throw exhausts the rule walk,
+the custom rules path returns -ESRCH, and __nft_fib6_eval_type() maps that
+to RTN_UNREACHABLE. A throw in main on the default branch still reaches
+this code in __nft_fib6_eval_type():
+
+	if (res.fib6_flags & RTF_REJECT)
+		return res.fib6_type;
+
+and returns RTN_THROW. Before 1c32b24c234b, both cases gave
+RTN_UNREACHABLE.
+
+Could "fib daddr type" now give different answers for the same
+destination, depending on whether custom rules exist?
+
+On the default branch, could an RTF_REJECT plus RTN_THROW result also be
+treated as "try the next table", with a null/unreachable result when main
+also throws? That would match fib6_rule_lookup() and IPv4's fib_lookup().
+
+[Severity: Low]
+Should this check also require RTF_REJECT? The output path applies throw
+semantics only when RTF_REJECT is set, in ip6_rt_init_dst():
+
+	if (res->fib6_flags & RTF_REJECT) {
+		ip6_rt_init_dst_reject(rt, res->fib6_type);
+		return;
+	}
+
+The two fields can get out of step through the legacy SIOCADDRT ioctl:
+
+- rtmsg_to_fib6_config() copies rtmsg_type into fc_type and rtmsg_flags
+  into fc_flags independently.
+- fib6_config_validate() only rejects fc_type > RTN_MAX.
+- ip6_route_info_create() stores rt->fib6_type = cfg->fc_type without
+  forcing RTF_REJECT.
+
+For a route with fib6_type == RTN_THROW and no RTF_REJECT,
+ip6_route_output() forwards normally. The patched fib6_rule_action_alt()
+treats the same route as a throw and moves to the next rule.
+
+Would testing (res->fib6_flags & RTF_REJECT) && res->fib6_type ==
+RTN_THROW keep nft fib results in line with the output path?
+
+>  		err = fib6_rule_saddr(net, rule, flags, flp6,
+>  				      res->nh->fib_nh_dev);
+>  	else
+
 -- 
-2.47.3
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207203438.433842-1-mathewkastrama%40gmail.com
