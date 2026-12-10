@@ -1,59 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901935;
-	b=SzPwlS9KN9eLHDD5Tvo1+qVgYt4jTd6yscpr9NSHvViuh3pQ/QjQboVVwHiyY6V4BPGG
-	 UeZKpaAa74DdorByCPwkscKQ77EvMhSlmwUfIClbZgd7CL3nUQCvnUqCRpHqeWWPVaola
-	 sspHMvf5yq6Sh9Ai+5boZw8dEwqeSxXvTaxUakyYxQ4X6FdRlZ6UVPb90D0yG4Jt64Mwz
-	 rjORN3oxGMcRxSgMJZTW2g2jrC6ZG7B42MxMAABQchUp0plYifR78tJVTE77VHIf1Bd+o
-	 to9uU5pK7gQGEOQpgAUa1Mgg4o+DQtiaiU9dcc893vmJANiF7XhBlaVSMMsHeWCMYtA==
+	t=1796902681;
+	b=rs2OrOv+3Jf0DsLnziCDOVy6ZE42VMr15f42zTwtUggLo4xLP3VQXMvsL+OMT9+u8XGX
+	 wPRkTCJYjf6kDGysUtnXproObU8L+PvdI32UHfjnTOxwE+v6zPrhDcHfP1n6nw1HSl3KY
+	 Y/3opYRQUxN9+ZrVeKb1nedhcza7x8zYMqBX2Sc5bHtF9gUoD4z8Ai2aqspGdMTyuImrc
+	 uYUWPNrTtEoyCgi2D2f8KKvqzS/GcoEe/yIVfH3hOTH2Z+b2dPJUtDp6lGVQWavj6kW5N
+	 jPAXHqETJ2nhuWua9lCoVmafY5U0rPp/G0tD9B67fsQrVbZ4xbWMbVd4Xm6iOI/6v0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901935;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=u1VUZ+dnd4FpRx6Usvg5C3PXPrrI3Sn4DWbaY7WLW14=;
-	b=GmM5FgqGIGxMJUewbiPw70x4iCLTkSnAvd0g52bz2H89m25K3YJQ9V1Vf6hWzzHy7OK+
-	 vumTIX8dIt38T0gyzKUEa+V38qBDprdrP675SwcXGrpFeS3BQ1ufkAVuG7SB343ld9f0n
-	 lIobOz9EKE99liUGJMZ8Fn56J+vowY3R7TAJW8/0Vm9g+Lnea3j2ZFoR3fUZ1MVF9eraQ
-	 bBQVjt7AvAPN8ZaGNbEfvB4SpVDQta4syvTMwjqaODNyU01qZHWnV6gr2DGZg4jxn01u5
-	 osT4d28wgOcBY3MmGmv+5/WjvTVzNXSW6OT8aMHzDtOrVDCAniK5AERflra62YuYdlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902681;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=HxVwvYOWZxOwoCAW/NcDl7phE2JsLIJdjdYZNlZ0pPU=;
+	b=v8LvhCGBLh+bjtLg9q4twoJJU8HsqGYHVNG+b8dUU+6kQD0rOwrVju+ITCqkhRW9OCLY
+	 6+esKcBuEn0G+kFJhmO3EDr72730bQYYkJkVWDkOVYfvDRWeP9cq3dO0UeBeMj4gvjvpX
+	 bn8asA0VhKBZjLHZPv7QhqcCT9T91XGdURU8jAL2OQK9UZA3igPJ1T01r2hOzO++db+ip
+	 gen/BY04anwYvGFo6hBuTcmz+pbWcPlWIHXmJ3Yr++LoZO3iwOjWHG1f+3s16epmTYP6Z
+	 zQ6Epgu3BqWuYC44WNjYWsnXxqUYPffNbOpGv2sjNA8DXhdhJ6p2dnGKkcdNPgIAATg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fk7Yeemx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ERDzdExQ;
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B59606A338;
-	Thu, 10 Dec 2026 11:25:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E7CD606A327
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 11:38:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E7CD606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fk7Yeemx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A160E1F0092B;
-	Thu, 10 Dec 2026 11:25:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796901935;
-	bh=u1VUZ+dnd4FpRx6Usvg5C3PXPrrI3Sn4DWbaY7WLW14=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fk7Yeemxs6QwCZlBGnCVMYl10WyOboVGd40USKJoT5hQ977Q3IGi1zD8Jr50dubBu
-	 Kg+yX+1O/XAlizk/St+0pcabmgaahxHr9Zkq69sq7BjK/q4UvyUOoOHLnjV4KzJ3jQ
-	 Q3Te8gsuLip6PQllnB1CZTWrvIJ8bXga5MVHu/05PHZWZNx8OSH2xIHG+i9IHzofco
-	 6ZWi5PJMUU5k6WuvLFiL3kkLtC57yQtpDEZYPtpGXioaSGNMrQvqmQ1u227PF9FiCv
-	 f53HzBRr8jpc0OjhrEgXW5uga0BjLfOb1sq1lCbSCwiUH3mutYTXDiEXv5FT00eAYZ
-	 5K2dSLGwLeDOA==
-Subject: Re: [PATCH net 2/2] selftests: net: add VLAN over macsec MTU test
-From: netdev-bot+sashiko@kernel.org
-To: xiaolinkui@126.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, shuah@kernel.org, sd@queasysnail.net,
- netdev@vger.kernel.org, horms@kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, xiaolinkui@kylinos.cn
-Date: Thu, 10 Dec 2026 11:25:34 +0000
-Message-ID: <179690193419.3148.11564663219429742321@kernel.org>
-In-Reply-To: <20261207082050.1768398-3-xiaolinkui@126.com>
-References: <20261207082050.1768398-3-xiaolinkui@126.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ERDzdExQ
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-389a8a5cb5bso347128eec.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 03:38:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796902680; x=1797507480; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HxVwvYOWZxOwoCAW/NcDl7phE2JsLIJdjdYZNlZ0pPU=;
+        b=ERDzdExQ7nAfwxqaAB4UpKIBAHLQ0k1U5UHE/lF2qSBw36ZNQHLk6S+2Ql2ji2fFt0
+         lnFDrwl1sd6FsbONcsSdFnkHPK1rGs7yucM7qLdIOEq3ZpO0iqyXa38QWfo8Si1VxNXK
+         wACF1/6j2c3pNEWAGK4gsZMMVtI048R6PS4e/yQoja0nVChJkGsug6d5wJaiqvhxcVaN
+         5icCCQN3D4LOnSQcuSoOd7JnlZDYsXWGZHaRDu4QBJv7/6YdrFWRye2cT5oCbw3ARZKH
+         7B14pElK7nOM2P6HIAxvv3JcTuu1yh+Fp1ugj2LaIzJggWX2hW3/vbrZq9jaSabpj6Gp
+         lUHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796902680; x=1797507480;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HxVwvYOWZxOwoCAW/NcDl7phE2JsLIJdjdYZNlZ0pPU=;
+        b=Pf4fArq8fw0Zp38AJdElwOt0nHtz7sJphfdn7wXwNFlRcQGqeEoDP3DbLZJcRBghQP
+         fZRVlyZkFU/QmZlm4Hx8WegT/gjIMreiIDnEF8qRIcMea9gEXdZQm5CwGl+O7JJxMoaK
+         UDEiet2yufE2/eEGqUuz0KMPjGkFYw3a3idcOXFVMW4PB+Q5pTa/e/WZ9Z9pY0wFQ3Md
+         PYnpv8I6IATYWjomzQaVNI0UxJF+w+OeNS/mgynSKXxYJaivZbl7I3A8ISEtgKJ09kk/
+         6sQqv47mHCLADb97r/1VsGdPtWffkPNX46ArISuWra81Qe4L+f0u+M3VXeV1AEPBF+GP
+         HWkQ==
+X-Forwarded-Encrypted: i=1; AL+hErFyPAlV2rauArtfibVAw398G0aq61q5VLF/jrW576WEBc3y89vsn9ReuZTx3eCo6ncV7fawatX82k0y8FrfKeQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFU5+neilTE9PrdhcVa5mLclTXsJLJNTNtIGKtXoGW6b1C2az7h
+	VBIXHTXC0GkqYkogsUIPJT7pV/ljJ2/v+pNQkQTIoo86Sw81xywPisE=
+X-Gm-Gg: AZFdTZcZmmWO5nNK/d4e2Fj7TJ0S84FQ9maEkhbQ4uCWCdqz7s5BxO2fyzzi1ePpDbG
+	6TK2g3VdJyjl+gJADBvjRXo77U9FI/mdO1OVT81sowMR86eL4bGsB7J92s3hgbvkB0xOxLLtPxP
+	Ai+AIqQ5L5AtN1HpoHMz87Y5gyY2XtUAxb365chEIh/0kmQkGCtX5L3ty4g3U7KgpnLKeEvPrgI
+	ehpVTjyckEI1IAjjgjiVZIX5x9LF+zMMWcD82P8UPwAP4lZjqLsLMowoUz32kktR2H5bVukmriU
+	XT8977jJTTmA0w6HN13r2VbGZUlnpfWYRKPwlU5VlWXLZrfXqYtUio4ocJ+XNBrUGshiHFaL2fl
+	HkuVxIIQyDFRob+qhbb8a4fWy644s8RaYKcRKPo497/gqurYzk7dfocfIuG4rJm4bk+HnBNDWIy
+	H+1MQVGBB1iRtys0T3TwGn4ZX04w9qPjGody0uiKw9QE3vn8Dfqq91J25oEYosCeSIh6mPBdz/6
+	AwV3Ep8irBOWvS7yK9SSK7laYJsPbyCQOIMLgokE1TH9mXIc6UoqyQ4L5J4XfyYCFuMuaUCWNri
+	onbikTbDG3hSSWd3EjOxqrQ=
+X-Received: by 2002:a05:7300:ce09:b0:387:4ec4:82ab with SMTP id 5a478bee46e88-389bc225995mr5140701eec.3.1796902680259;
+        Thu, 10 Dec 2026 03:38:00 -0800 (PST)
+Received: from localhost ([2a09:bac5:3faa:7eb::ca:1f3])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc17c7sm21888328eec.22.2026.12.10.03.37.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 03:37:59 -0800 (PST)
+From: Murali Krishna <muralikrishna2444b@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Murali Krishna <muralikrishna2444b@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Hangbin Liu <hangbin.liu@linux.dev>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v5] selftests: net: add tests for the QRTR socket family
+Date: Thu, 10 Dec 2026 17:07:26 +0530
+Message-ID: <20261210113730.31109-1-muralikrishna2444b@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179684187452.3148.12429880689347798825@kernel.org>
+References: <20261207034410.311191-1-muralikrishna2444b@gmail.com> <179684187452.3148.12429880689347798825@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -63,192 +110,26 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On Wed, Dec 09, 2026 at 06:44:34PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> - [Medium] On Qualcomm boards with an IPA modem, the new qrtr_endpoint
+>   selftest resets the IPA driver's modem QMI state on every run,…
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+Right. The bug is in ipa_server_bye(), which acts on a BYE from any
+node. The fix is on the list [1]: it ignores a BYE that arrives before
+the modem's QMI service is known, and any BYE from a node other than the
+modem's, so it covers the handshake window too. v6 will say this in the
+commit message instead of below the ---. I'd rather not detect IPA in
+the test itself.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> - [Low] The comment on bind_unprivileged_port in
+>   tools/testing/selftests/net/qrtr/qrtr_sock.c states a rule that is…
 
-- [Medium] The fix in this series ("vlan: fix MTU propagation over
-  macsec") saturates the VLAN-over-macsec limit at 0 'to avoid the…
-- [Medium] mtu_shrink_below_vlan_hlen() relies on a fixed `sleep 0.5`
-  (line 99) for the deferred VLAN MTU work to run before its negative…
-- [Low] The commit message gets the unpatched behaviour wrong for the
-  first test case.
-- [Low] Neither test case checks that its setup actually happened before
-  asserting the result, so either can pass without exercising its…
+Right, the port is compared as a signed int. v6 will limit the comment
+to ports up to 0x7fffffff.
 
---
+[1] https://lore.kernel.org/r/20261209095540.13069-1-muralikrishna2444b@gmail.com
 
-selftests: net: add VLAN over macsec MTU test
-
-This adds vlan_macsec_mtu.sh, a selftest for VLAN-over-macsec MTU
-propagation, and registers it in TEST_PROGS. The first case shrinks the
-dummy lower device MTU and expects the VLAN MTU to be clamped to
-macsec_mtu - 4. The second case shrinks the macsec MTU below VLAN_HLEN and
-expects the VLAN MTU to stay unchanged.
-
-> deferred work to run before checking the VLAN MTU is unchanged. Without
-> the fix the VLAN MTU is clamped to the macsec MTU, so both cases fail on
-> an unpatched kernel.
-
-[Severity: Low]
-Is this accurate for the mtu_shrink case? With lower0 at 1400, macsec0
-drops to 1368. The unpatched vlan_dev_work() then calls
-netif_set_mtu(vlandev, 1368), and vlan_dev_change_mtu() rejects it because
-max_mtu becomes 1368 - VLAN_HLEN = 1364:
-
-net/8021q/vlan_dev.c:vlan_dev_change_mtu() {
-	...
-	if (netif_reduces_vlan_mtu(real_dev))
-		max_mtu -= VLAN_HLEN;
-	if (max_mtu < new_mtu)
-		return -ERANGE;
-	...
-}
-
-That error was ignored, so vlan10 stays at 1464. It is not clamped to the
-macsec MTU. Only mtu_shrink_below_vlan_hlen ends with the VLAN MTU equal to
-the macsec MTU: 2 - 4 wraps as unsigned, the check passes, and vlan10
-becomes 2.
-
-The companion patch "vlan: fix MTU propagation over macsec" describes the
-first case as "macsec0 clamps to 1368, vlan10 stays at 1464 instead of
-1364", so the two commit messages disagree.
-
-Both cases do still fail on an unpatched kernel. Could the description of
-the first case be corrected?
-
-> diff --git a/tools/testing/selftests/net/vlan_macsec_mtu.sh b/tools/testing/selftests/net/vlan_macsec_mtu.sh
-> new file mode 100755
-> index 0000000000000..9c0b66454f5ea
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/vlan_macsec_mtu.sh
-> @@ -0,0 +1,113 @@
-
-[ ... ]
-
-> +mtu_shrink_below_vlan_hlen()
-> +{
-> +	local overhead vlan_mtu before
-> +
-> +	RET=0
-> +	create_stack
-> +
-> +	# Shrink the lower device until the macsec MTU is below VLAN_HLEN:
-> +	# no room is left for the VLAN header and there is no meaningful
-> +	# clamp target, so the VLAN MTU must be left alone. Without the fix
-> +	# the limit subtraction underflows and the VLAN MTU is clamped to
-> +	# the macsec MTU instead.
-
-[Severity: Medium]
-The companion fix saturates the limit at 0 in vlan_device_event() and
-vlan_dev_work():
-
-	max_mtu = max_mtu > VLAN_HLEN ? max_mtu - VLAN_HLEN : 0;
-
-The other two places that compute the same limit still subtract without
-saturating. One is vlan_dev_change_mtu(), quoted above, which wraps to
-0xfffffffe when the macsec MTU is below 4. The other is vlan_newlink():
-
-net/8021q/vlan_netlink.c:vlan_newlink() {
-	...
-	max_mtu = netif_reduces_vlan_mtu(real_dev) ? real_dev->mtu - VLAN_HLEN :
-						     real_dev->mtu;
-	if (!tb[IFLA_MTU])
-		dev->mtu = max_mtu;
-	else if (dev->mtu > max_mtu)
-		return -EINVAL;
-	...
-}
-
-With macsec0 at MTU 2, wouldn't "ip link set vlan10 mtu 65535" succeed?
-dev_validate_mtu() only checks against the VLAN's own max_mtu of
-ETH_MAX_MTU.
-
-Similarly, creating a new VLAN on macsec0 without IFLA_MTU would store
-0xfffffffe in dev->mtu, and register_netdevice() does not re-check it.
-With IFLA_MTU, the dev->mtu > max_mtu check can never reject.
-
-The fix's commit message says vlan_newlink() and vlan_dev_change_mtu()
-already enforce this limit, and that the new code mirrors
-vlan_dev_change_mtu(). That does not seem to hold when the macsec MTU is
-below VLAN_HLEN.
-
-This test only exercises the notifier and deferred work path. It passes
-while the same wrap is still reachable through ip link set and ip link add
-on top of macsec0. Should those two sites be saturated as well, and should
-the test cover them?
-
-> +	before=$(mtu_get vlan10)
-> +	overhead=$((1500 - $(mtu_get macsec0)))
-> +	ip -n "$NS" link set dev lower0 mtu $((overhead + 2))
-> +
-> +	# The clamp runs in deferred work. Wait for the macsec MTU to reach
-> +	# the sub-VLAN_HLEN target so the VLAN work has been scheduled, then
-> +	# give it a moment to run before checking the VLAN MTU was left alone.
-> +	busywait "$BUSYWAIT_TIMEOUT" mtu_is macsec0 2
-> +	sleep 0.5
-
-[Severity: Medium]
-Is sleep 0.5 enough to make this check reliable? The busywait on macsec0
-does not synchronize with the VLAN work.
-
-ip link set dev lower0 mtu runs under rtnl. macsec_notify() calls
-dev_set_mtu() on macsec0 synchronously, and vlan_device_event() only
-schedules the work:
-
-	netdev_work_sched(vlandev, VLAN_WORK_MTU);
-
-So macsec0 is already at 2 when ip returns, and the busywait succeeds on
-its first poll.
-
-The VLAN work then runs later from the single global netdev_work item
-queued by schedule_work(). netdev_work_proc() takes rtnl_lock through
-netdev_lock_ops_compat() before calling vlan_dev_work(). Under rtnl
-contention, such as net selftests running in parallel in CI, or with a
-busy system_wq on a debug kernel, this could take longer than 500 ms.
-
-The assertion is negative. An unpatched or regressed kernel whose work has
-not run yet would still read the old MTU and report OK.
-
-The commit message says the test "waits for the macsec MTU to settle and
-the deferred work to run", but nothing here waits for the deferred work.
-Can this case falsely pass on the kernel it is meant to catch?
-
-> +
-> +	vlan_mtu=$(mtu_get vlan10)
-> +
-> +	((vlan_mtu == before))
-> +	check_err $? "vlan10 mtu $vlan_mtu, expected unchanged $before"
-
-[Severity: Low]
-Can this pass without the sub-VLAN_HLEN state ever being reached? The exit
-status of ip -n "$NS" link set dev lower0 mtu $((overhead + 2)) is
-discarded, and so is the result of the busywait on macsec0.
-
-If macsec0 never reaches MTU 2, no clamp work runs and vlan10 keeps its
-MTU. After a busywait timeout, this would report OK even on an unpatched
-kernel.
-
-mtu_shrink() has a similar gap:
-
-	macsec_mtu=$(mtu_get macsec0)
-	expected=$((macsec_mtu - 4))
-
-If macsec0 did not shrink, expected is 1468 - 4 = 1464. That is vlan10's
-initial MTU, so the busywait succeeds immediately and the clamp is never
-tested.
-
-This does not trigger today: dummy and macsec both have a min_mtu of 0, and
-macsec_notify() updates macsec0 synchronously. Would it make sense to
-call check_err on these setup steps anyway?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207082050.1768398-1-xiaolinkui%40126.com
+pw-bot: cr
