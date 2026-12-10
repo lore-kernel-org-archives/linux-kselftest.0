@@ -1,62 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.129
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796870556;
-	b=ytpYgGdhQ/+5O19AJ9JXb2R86wQii4DYKhMhgI976pmivl88RMlgmhvMJzNzfvAwr3UK
-	 6cmGDDSnom/STCCxZZAixoT6Ox20w4++Sv2TvSMLnbqdG5v1sjfCIU7Q5/cjEnLQ/Jib3
-	 UGNnplDwErIt8bRlcwpSwO4lasNGI/TjL8mI0gz8kiQxf68ZwCDCyKQNOTyPRXDiIGGxr
-	 nCFvqSmbGmc3ZD4GcBB7vD5qEtXd9rExUwX2k4aQhjGQMVemBdymRFupGpRDtXIJCFjUI
-	 6DQ0qqqT76WT+uSM6cYlih8WczBVYmJwiA2ZL46vwOVyfgme0OXBGYM1J4ZW51+HwNQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796870556;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oqwZ2l81qL/om/hjN12DlpnzI4cI92vHdN4/ksjYdf4=;
-	b=v19vnpQ42HuCzRHWsShFUePJepKnPm4FGsjt+wisuWEIn/MXc5ECXC3w0eys10uzrpAA
-	 2YXKOjU0ULossv92L/9zKa9k2jhg5kXpNQ5Nzwz4mLGmUJJ9zdEDm5aoAGQWwP4reRPzE
-	 YPeY25isIeQGVYTanY6koxs6h72g808Bztk0WKtL4OKGTlkxL0CKo0ECuzQeIXZZh+XI3
-	 HYQfOAJV9O00sntqQrhMFOKyouos2tSIGEqvFHKac30w0mZZ8uptiqsne0xx0WppEgKsG
-	 ne+VMtvk0nbUB4XZQzs8FEZm7AB1PeJAM0pclEQF0tEDlNPSf+83P1+jyhsxhabsNKA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FItN3Yc7;
-	arc=none smtp.remote-ip=91.218.175.129
-Received: from mta0.migadu.com (out-129.mta0.migadu.com [91.218.175.129])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796870573;
+	b=1It136vc4Ax390uaxh6CU9ULS8BYn3WRAQGQ7SXtJjtWkyCX5jyCYEhhLv7OPuC8uLlR
+	 PxBbfBPnjugfldTIPoGgrw2dDV5KN7Y9fPHGMi6kIeXVxNtZjDMLzQZXT0JjO7AvUlDkE
+	 9Ty9TyVoIxm5BfUvKi79zMqsLwF6CGWc6cjgODhTCONerit2R1igEaT9E1rj5Ms3HW78s
+	 95Vm4XdVeEI2WmhK5vF5iHFNXOiSGAY4xHFYhcXGWBFC/ObnUtc0/PRHMNwQcpkobGfoH
+	 Me0n6Ci3IVUz1+uxoIXU6CyXQ/bEIJYZHQRU9rZec+DnsDCfcC08Xuk3UgtGdUYo2Og==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796870573;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=NrRCoyZ62HfRI0kxFUV23JBw7IxyY4vDWGY9csQaabI=;
+	b=LbTsmJNEsX1K4S7DAyJpdxn1neOYy1r3bZnnXkVoWI6BqeqmDPsecbKEG0zWwBBYn5r1
+	 VNF3DWgXFGp14kRw0oYyiR4W7VDRiVZUJedimgZYvnzuBIYTHulVizmJ9AA1JEDbnHEii
+	 z7psrnwlVbjv2OxgqgWpfUnibhtZD+mEq7v56LjsRjjWZBoONWDcBX4GYrswODmRIJ7ID
+	 dS4JT9agX7yBMdeZ3ITznwVE4TQpXVcsGmBkXt1fspNmFGv2LOW3EBGmWmfkDYOQNHpRK
+	 QU/5TdBdzYisjzLxlrlVEE/fWS8Qfm8lCx2/WJ8ms4qvk6dgbqvjCyymsIieuTGFlYQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZhvn8Aj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA063606A33C
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 02:42:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA063606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413ED606A31D
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 02:42:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 413ED606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FItN3Yc7
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=isJIGpKx+3CZENdYhZZnMRIdurg9R7T5x35GfQGLwVQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796870553; v=1; x=1797475353;
- b=FItN3Yc7AjeBbLWjU7fhjSW4ewTTSJceWXRjuW+FxRboHjeoYTON8BSPK5RFiNDOtKDWypW1
- 1/7B1kPQJye5+x3g2nfbDyg5nz1nL2w86oW6ZPrYZ4fYcOpX9Tf3oj/M6FHKSjkQ0Fv10nijtu6
- 591nTlG5CTyRrw6wXr/TDLQs=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id e6b7b78bce793ebc;
-	Thu, 10 Dec 2026 02:42:33 +0000
-X-Mizu-Trace-ID: e6b7b78bce793ebc
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 10 Dec 2026 10:42:24 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Mariano Baragiola <mbaragiola@linux.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
-	shuah@kernel.org
-Subject: Re: [PATCH net v2] selftests: net: hsr: reject duplicate ping replies
-Message-ID: <axoRkCuz5zOkg0X0@fedora>
-References: <CAEEjyQDMPn9F5sWsGYWPaOkE42vZ7VhVVfUjquRRC4J9XZEE0Q@mail.gmail.com>
- <20261209183644.2085488-1-mbaragiola@linux.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZhvn8Aj
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so2802275e9.1
+        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 18:42:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796870571; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CGpU3+ik/w+ek6/OmRaqEQCAkfrs9BUlSEsSVZ/D8G+l9Sf4cosd2WTH7+J/x76fPD
+         i/2+MDfQkLRAt10CwXjDBgWmFlLfCm1oREU5RoZoYHSKhxFUE6eDDpTCyExGp6//45cv
+         B96p32g5RhBqA30OCP1VtT81LMPHq1F21RU66n9r0XdcUrquTLU9BnPHHBrn7B08AD9z
+         zJXVbhV0zqIk6GkZJo9JbKW5iLpB+Zg4zZenGofEfc8HGPvkZ5u5VM98EcW8eIPQGx2z
+         pyt4lSnLHgfKL2TLGbZKCSEqni9uuk/V3uXH8RFvU55HW73Apydivky+VIWY02Fvgm/q
+         R7qQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=NrRCoyZ62HfRI0kxFUV23JBw7IxyY4vDWGY9csQaabI=;
+        fh=8NSkBnXA3vQjvb/iZaLLMzQiqJCInnqy+2gS0x6oX0s=;
+        b=dJROqxc+ddn62peI0YSdw2WTIDQgU/yQG/SuErpeeVji+KLlNnd343wdAiRjLJ5QR6
+         19LYvEEVpArPeztSghfCHXf3497kPYFEsRnjd0rfkw5KUeA2M1gLWdnosqwiy1iiL0cs
+         JOzYppA754fXMisdFItizf9dfeMDBax6iXGC1A7ltbRJDcCJHRwDIV810K9QkLPzwGvX
+         4N5WYCsENGFerYfZxpm+mcXQ6GEFbjbmA0hQyKQxKYXzp2/Z4wOYOoKzsLZd07S+vtpb
+         l+s6heKBVwXiEC7GiY+BP7TJ2nrYKHaAl5vneLBnoGnicMKzX3a1hUo0eaehXUlSFGPR
+         OylA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796870571; x=1797475371; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NrRCoyZ62HfRI0kxFUV23JBw7IxyY4vDWGY9csQaabI=;
+        b=DZhvn8AjjVKFNThbLHsBCxJAx9m83okey/e2rYg8wE79w/5AobTfybJG8wn+9+La7Z
+         0FBsJl9ZI6WEj8g365s2TSkzMFo+4BScSeYFdo0jFu2ugiKR2vD+j1MksmTNxSDTFtn4
+         QETEpjoI/RBq8GIU7Uoyu3U8+eWyFF1S8QLJXKujgNazxC8m+JvoVzQR1jay+rmuspPO
+         H5BY8DicgZhDGeZi2VXwLaupEtE1UPPvnDZx+befZvmMPgsXy3AEapjEuUAI9uAmOe0m
+         8s9/AZC2mVHB3LVZ//d2sR46egR4nhJLn2kkpPBQ5ik4iuj4mTaEekI8xCaa7KkaZtiH
+         Uxxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796870571; x=1797475371;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NrRCoyZ62HfRI0kxFUV23JBw7IxyY4vDWGY9csQaabI=;
+        b=JRedsbdU1vawECWCI/k2IE2znFZzIgZ06Re8K3COCnX++lX/26UQMUcyNtKuZ9rCWW
+         myAMc2Meke22oMxNpjIlLEcSgCfxP1gsKXJVAWLKXk3QOUHwr4CCDumGeIGMh0Uzfyk9
+         DUD4QAV1gfB/Cjn/qhhCvJt3NPQck+tsefQPIsGFVkzQDHAVM3XYPHjppWhUdmk9KcLi
+         tpUS9f4obJXrJgMsn4aB9feThnA4Piudx0Naba+GrPxrQW/lWdiWJFl2CXP18kCjOoLn
+         bqOdEDAtl3+2n6dd3/7Rrlg0+hd9YdBbR3DzZCh5eoB01Oifh2/hi9PqUpDW//4HM23n
+         Z7Yg==
+X-Forwarded-Encrypted: i=1; AL+hErEmuwJvradsv4KEQFkRCkhJNUUbe1YiWwhimOlUsBmJcpNmqbUjKNzN2fllPrhucbFfQYm7MdIvgWzcFXoC8Rw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pp5E1i1Dls6W2dkZ2BBGertkgfbdfQFYqreje1daHl9ZVOyZQ
+	Peb60opE+Tr4Ond4GeJiVmgFYZ9t/Ba8G1lwDEEWk5o9LKbI2NyKnW0HAbjxoXjNag1EUb3nwI3
+	/Wkn2dImdz/089svCO49fFMvPbxltbGo=
+X-Gm-Gg: AZFdTZeo8UT0rJZvTT1jEZFDpCHwKJWs283VMtnGYQ+wPVe4zK4GrxOsDQHzTOpW2RF
+	iLmX4M8k9aRNI7HU6ffyqqmfe3TN/eAGrPxchGuo0Lj96PXCUC5RWmiVlLjPei099TvlHrfAMQ0
+	Z3z8kARA67CKVwDqpekFUnOFHvN7FWN493IbeHpPk1eNs1MY0FhIN5UOImD1v56kEkkQw+vUtb0
+	32RNCXSU7AyFwwFCOW8BJ4YvNRuaqwZlOgVLKHf0KLPyzN4ig7KVNqrw/VvExS2PUE11v2U2KzV
+	wuqlMvILakhvljcjoi5q7Ba0w/B0bIMDAoeOCgwuJL3EyvJYh1xTg6YBxHSRH/BPX51HSQcQ8Z9
+	3IoASRnZSfIEqKQIoHg3fGPMbOZG9EhA0VPOV32sL6KIX8L9uoPsoI/5YqXKRPjbARmy0chS9s8
+	0vl/S9PAXbVy3QRFKHXO62q7n1wmJWM4z8K89KxvbJAMkCcjHuAT6KX8ZK3lGhijI7yR76oRo5m
+	/k=
+X-Received: by 2002:a05:600c:5493:b0:4a1:c27d:e1a8 with SMTP id
+ 5b1f17b1804b1-4bc19d6cd65mr19618575e9.10.1796870571431; Wed, 09 Dec 2026
+ 18:42:51 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,82 +106,112 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209183644.2085488-1-mbaragiola@linux.com>
+References: <20261201161815.1637481-1-kunwu.chan@gmail.com> <aa76878301c5feb8ea0cdd2c6d0a6c3d7bb9db56.camel@infradead.org>
+In-Reply-To: <aa76878301c5feb8ea0cdd2c6d0a6c3d7bb9db56.camel@infradead.org>
+From: KunWu Chan <kunwu.chan@gmail.com>
+Date: Thu, 10 Dec 2026 10:42:40 +0800
+X-Gm-Features: Aa3M54qGNy2XxYrcB4D0Oiwe6NUDJbdVxo_Pn5ae3EcmQlUxCzqz6wYjtY-eXjg
+Message-ID: <CAN_Opa9Go8x+e3X3ctV5ipkpwdFSfifcfjOtjd2-VCdT7SBbrw@mail.gmail.com>
+Subject: Re: [PATCH 00/17] srcu: Try idle expedited GPs in the caller
+To: David Woodhouse <dwmw2@infradead.org>
+Cc: paulmck@kernel.org, rcu@vger.kernel.org, 
+	Sean Christopherson <seanjc@google.com>, jiangshanlai@gmail.com, josh@joshtriplett.org, 
+	work@onurozkan.dev, rostedt@goodmis.org, mathieu.desnoyers@efficios.com, 
+	dave@stgolabs.net, jfern@kernel.org, frederic@kernel.org, 
+	neeraj.upadhyay@kernel.org, boqun@kernel.org, urezki@gmail.com, 
+	qiang.zhang@linux.dev, puranjay@kernel.org, shuah@kernel.org, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Mariano,
-On Wed, Dec 09, 2026 at 03:36:44PM -0300, Mariano Baragiola wrote:
-> The output normalizer in do_ping_long() discards ping's duplicate
-> counter. A summary with ten replies, one or more duplicates, and no
-> loss can therefore pass even though the test says that it rejects
-> duplicates.
-> 
-> Gemini 4 Neon in Antigravity CLI found the bug during code review.
-> Confirm it with a live veth pair and netem, without changing the kernel:
-> 
->   ip netns add a; ip netns add b
->   trap 'ip netns del a; ip netns del b' EXIT
->   ip link add va netns a type veth peer name vb netns b
->   ip -n a addr add 192.0.2.1/24 dev va
->   ip -n b addr add 192.0.2.2/24 dev vb
->   ip -n a link set va up; ip -n b link set vb up
->   ip netns exec b tc qdisc add dev vb root netem duplicate 100%
->   cd tools/testing/selftests/net/hsr; source ./hsr_common.sh
->   do_ping_long a 192.0.2.2
-> 
-> iputils reported 10 received replies and 9 duplicates. The unpatched
-> helper returned success. Reject a positive duplicate counter separately
-> for both iputils and BusyBox formats. Keep the existing normalizer for
-> other ping summary differences, and include one more field so an
-> explicit zero duplicate count remains valid.
-> 
-> The same live reproducer failed as expected after the change. A clean
-> veth run passed. Live BusyBox duplicate and clean cases behaved as
-> expected. Eighteen format fixtures passed. hsr_ping.sh, prp_ping.sh, and
-> hsr_redbox.sh passed against the host kernel; hsr_prp_redbox.sh skipped
-> because that kernel lacks PRP RedBox interlink support.
-> 
-> Fixes: 40b90bf60ce1 ("test: hsr: Extract version agnostic information from ping command output")
+On Wed, Dec 9, 2026 at 9:21=E2=80=AFAM David Woodhouse <dwmw2@infradead.org=
+> wrote:
+>
+> On Wed, 2026-12-02 at 00:17 +0800, Kunwu Chan wrote:
+> > David Woodhouse asked for the reader-free fastpath to also be used
+> > from synchronize_srcu_expedited(). On eligible idle Tree SRCU domains
+> > with full-barrier readers, this series tries to finish an expedited
+> > grace period in the caller: when both ordered reader scans pass, the
+> > caller avoids queueing its completion callback,
+> > sleeping and being woken by the worker.
+> >
+> > The attempt uses the normal grace-period completion path and
+> > preserves the guarantee that a cookie obtained before
+> > synchronize_srcu_expedited() polls complete after it
+> > returns.
+> >
+> > Preemption is disabled before either mutex is taken and held
+> > across both. If either scan misses after the grace period starts,
+> > irq_work is queued before the mutexes are released so the worker can
+> > continue that grace period while the caller falls back to the normal
+> > synchronous wait.
+> >
+> > In nested x86 KVM tests with the vCPU stopped and no bus
+> > registration, memslot move p50 fell from 8.95 to 5.15 and from 12.58
+> > to 4.77 us in two paired groups. Immediately after MMIO eventfd
+> > registration, the first wait always entered with a grace period
+> > already in flight and used the worker, so p50 stayed near 19.6 ms;
+> > the second wait completed in the caller in under a microsecond.
+> >
+> > With one sleep between calls, single-writer expedited API p50 fell
+> > from 17.2 to 3.0 us on four-vCPU x86 RT BIG and from 24.1 to 5.8 us on
+> > 32-vCPU arm64 RT BIG. With two arm64 writers, p50 stayed near 39 us,
+> > and the x86 RT SMALL two-writer p99 rose in two of three pairs and
+> > fell in the third.
+> >
+> > In an unbroken FIFO loop, the first sequence-maintenance fallback
+> > keeps later calls on the worker: the fallback callback wakes the
+> > writer before the worker drops the callback count, so the callback
+> > queue never looks empty. A sleep between calls drains the count and
+> > restores caller completion.
+> >
+> > Patches 1-4 prepare, implement and tune the caller path.
+> > Patches 5-11 add parser selftests, report completed writer waits
+> > and add optional expedited wait bursts.
+> > Patches 12-17 print one final NMI coverage record after the
+> > producers stop and callbacks drain, check it and document the workload.
+> >
+> > A successful run without the requested NMI activity reports SKIP,
+> > and a missing or invalid final record reports FAIL.
+> >
+> > Tested on x86-64 and arm64 KVM. The base and every patch built with
+> > W=3D1 in ordinary and PREEMPT_RT configurations (36 x86 builds, plus
+> > the arm64 base and tip).
+> >
+> > All 43 x86 KVM runs met their expected results:
+> > SMALL and BIG exercised NMI readers and callbacks, both
+> > PMU-off runs reported SKIP, and 60-second hotplug runs matched
+> > NMI callback counts.
+> >
+> > Directed trace runs covered caller completion and both forced scan
+> > misses, with the worker finishing the original
+> > grace period before the caller queued its fallback in both cases.
+> > Two arm64 RT runs converted SMALL to BIG at runtime. Eight LKMM litmus
+> > cases gave the expected results, and the writer-progress and NMI
+> > shell suites passed 33 and 31 cases under mawk, gawk and BusyBox awk.
+> > The documented x86 kvm.sh recipe needs the separate QEMU CPU-selection
+> > fix; the guest tests set the CPU option directly.
+>
+> Thanks for tackling this! If I recall correctly, this was intended to
+> help with the problem Sean was dealing with in
+> https://lore.kernel.org/all/20260309193059.2244645-1-seanjc@google.com/
+> although at this point I can't quite reconnect the dots to explain how.
+>
+> Or maybe I'm misremembering...
+>
+> I asked my friend but it said something about poll cookie guarantees
+> that I didn't understand so I'll ask it again in the morning when
+> there's coffee.
 
-This issue exists before 40b90bf60ce1, right?
+Hi David,
 
-Did you hit this issue during testing, or is it only theoretical?
-If it does not occur in practice, we could drop the Fixes tag and target it
-to net-next.
+Yep, you remembered right. You mentioned the fast path in the MMU
+notifier thread [1] and again in the Atomic SRCU thread [2].
 
-BTW, when you send the new version, please do not make it reply to the old
-thread.
+Thanks,
+Kunwu
 
-Thanks
-Hangbin
-
-> Signed-off-by: Mariano Baragiola <mbaragiola@linux.com>
-> ---
-> Changes in v2:
-> - Rebase onto the current net tree.
-> - Resend without transport line wrapping; no code changes.
-> 
->  tools/testing/selftests/net/hsr/hsr_common.sh | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/net/hsr/hsr_common.sh b/tools/testing/selftests/net/hsr/hsr_common.sh
-> index 1dc882ac1c7..9c94597b0ac 100644
-> --- a/tools/testing/selftests/net/hsr/hsr_common.sh
-> +++ b/tools/testing/selftests/net/hsr/hsr_common.sh
-> @@ -50,9 +50,10 @@ do_ping_long()
->  		return 1
->  	fi
->  
-> -	VAL="$(echo $OUT | cut -d' ' -f1-8)"
-> +	VAL="$(echo $OUT | cut -d' ' -f1-9)"
->  	SED_VAL="$(echo ${VAL} | sed -r -e 's/([0-9]{2}).*([0-9]{2}).*[[:space:]]([0-9]+%).*/\1 transmitted \2 received \3 loss/')"
-> -	if [ "${SED_VAL}" != "10 transmitted 10 received 0% loss" ]
-> +	if [ "${SED_VAL}" != "10 transmitted 10 received 0% loss" ] ||
-> +	   [[ "${OUT}" =~ [[:space:],][+]?0*[1-9][0-9]*[[:space:]]+duplicates?, ]]
->  	then
->  		echo "$netns -> $connect_addr ping TEST [ FAIL ]"
->  		echo "Expect to send and receive 10 packets and no duplicates."
-> -- 
-> 2.52.1
-> 
+[1] https://lore.kernel.org/all/8cd4aa65b1b499d4c614aa4cba445b6aeb89acf7.ca=
+mel@infradead.org/
+[2] https://lore.kernel.org/all/d622a6ed07845e5b7c5ab87446ff8b622b4b80eb.ca=
+mel@infradead.org/
