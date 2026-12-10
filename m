@@ -1,62 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861458;
-	b=Jdk+2X6+0OVfciEPTQUADl7Scv2Y4DJLWtTbDFSM1oi+/qDQRQmQaabLMlqFjazN1FW/
-	 7UJSRcnAY6CrTLt0XC6oDJlaj6XyHk11xtjybOkSaNxryq3UbkDXDyZu43/VpHwmH6Vc4
-	 mKADjd8VmdN3rIzVBw5Kg3BW5XXT+buvkDSZlVmPbin02JS9eH8M5YLeyFs5RKW4KwKD8
-	 AWuJRnAJ4RZ0h8Z0EKNjpWrkqdlepjshMnuGkOuWam0zrr7Hrkw8PNzJoUT+5kz0cxXP4
-	 bzep8dNW2wEehwTt3xNWc+elh0a8qgNJ3QHuFa9zY9hAinPz+cFVpHT1okb7gvHrw3A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861458;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=4sTMQv6Q4GtkQfihyAqwq7TCa8/I7caawKSj+xToNGs=;
-	b=dW0MS0COb8xAC6yoiPsOLN0KmnSza1+iwnfBEU1mNRRU0ieULUJgeIOvnxjwU38meTaQ
-	 lLxwO7Tnyw5lZgwTqO9QrQTg+ROuldlDC4j0mX27DjPO859nozo0DcfHXzJrqKithnfvo
-	 M/IT8o3SdoNDRzh13geamkZJql1keq23Ngy5wz8y9JxD5YoWlz1hf2NxYg+QyD92xLnrG
-	 L+moDqcT7Q966v8KI2yY+qkmslrC60vHR9x7SDcf8CKTDo4hA0Y9ziZ8abhuSsmZgpwTZ
-	 eK2RGzxZX7wrl/HIEgxkjomjfttjJ8L4t29gYMefvaMPBiR8p9YM+Fhb54jvpZOAS8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TVg54IwS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796862390;
+	b=Ck/kIa4TOTsk9nigU2mCa4FtXhIFcz1dmr3zMwPTRdsU5XjSx7HqMt174XKRwwsMAHu5
+	 vEmkl1+uFN/Kon4xdgcm5s3CmDQavG2Rn88WkED83kx0J+kL2BGFdcvWVVDIydFQOYm+L
+	 wYmuJ9P2jxuTlrgfh8o7bwLqaYNmmoljF+xOpM27VAv+YUWFuLT4/lV3DzYcGUn3+E7Q1
+	 XKB+LLQFU9c7b8UGlw3Hd82hrtvkFwP8p9comBfTa90oDBH0wp7tQLaTYj6TvC0DSZqwX
+	 AjvuhTf3d7aiWw6kkX7OyhuxpNBnDJstL+0dFzAJ/7Szgg4IoUHoZfIIiaoaNHrCJHw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862390;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=UQcWXgUblH31v/GCI2mbghLs2OKnaMmiSnDvg8Vy9XA=;
+	b=fPC1Rp9v9UCV+t0NaPRk2buJ8EaHmA2zRtLUV02gxOWAyeB2QXs231AcflPmMHRtayMG
+	 9Un4r+SAvqU4h7A6TVSRYbslMAdotV/hTxJA58+WbZZI4POIWi4jQLUWAxahlSzgmLulf
+	 S3+hlhA3sewtsIM2CLhGdiOruy7CXGwYiDIM4Fws3Zx5orXgTiCb07LwRWNupeUWZt0WS
+	 BN/DYDGNoJX6eVt5ZbFKE/wTT6luo0eLc4AonRAH5UY0LcnGOGmSZESzZDL2HTAPwy5Pr
+	 ko4mrR6WijGBLO0iYf/QHenAIyqd7/UhnTsgDRIvFjrlI0XRAnIEXhDGtwEPC4FFYJA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RnLjTwB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACF6C606A329;
-	Thu, 10 Dec 2026 00:10:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1497606A325
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 00:26:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1497606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TVg54IwS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90B561F00A11;
-	Thu, 10 Dec 2026 00:10:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796861458;
-	bh=4sTMQv6Q4GtkQfihyAqwq7TCa8/I7caawKSj+xToNGs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TVg54IwSFIOcQ9k/pwDZdv2AQDO9yp72F31O9j0LMDRehPgOzD8xbKreFRWpDXtFt
-	 XwGuGwcWPZYxX/EE0c/c9VkPLgUMtaMyjdfK1QmdOlbQQkPfPbTLiA18ibQkgY9LzR
-	 VI9hZDjO32b0gRgByzdRNZDCGtBmrxPBvrFBfNjqbUdfGQXxD2u++PgdJI5UnbQaMS
-	 PrJv7h7YBuURkO93AhkD5h8JTeh/zfpsnuLcitklX4RGV1yMy4bW0AmDcjfrP+Po/j
-	 ZI+/SBMNi4/VBu6KiTLhAi+AfOjBzqpf7+cwvkyb8SHuor3Tt5qiVwS5WUd++FK7LP
-	 88l2rDi+3SL6A==
-Subject: Re: [PATCH net-next v7 02/14] selftests: dpll: add test library and
- device lifecycle tests
-From: netdev-bot+sashiko@kernel.org
-To: poros@redhat.com
-Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
- shuah@kernel.org, rdunlap@infradead.org, jani.nikula@intel.com,
- vadim.fedorenko@linux.dev, arkadiusz.kubalewski@intel.com, jiri@resnulli.us,
- ivecera@redhat.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 10 Dec 2026 00:10:57 +0000
-Message-ID: <179686145712.3148.13851967486718643287@kernel.org>
-In-Reply-To: <20261207120849.1074905-3-poros@redhat.com>
-References: <20261207120849.1074905-3-poros@redhat.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RnLjTwB
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc0b273d2dso11412785e9.3
+        for <linux-kselftest@vger.kernel.org>; Wed, 09 Dec 2026 16:26:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796862388; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lDo4PH44BGVOD/fBXRBpuY4CZ2IGq5DBn/tHZOczH/V/dM184XoonksNFHlHPPrzbk
+         nxC4QRL0q17lN84OCBFrXRhaMPLe+WG5yyw3xhG07m4iQ5PNOei0MrZTW5NPaTKmWxD0
+         i6DdfvRgbtmt1pvDsj+QWbPcPKW8xwylGV0lhR+DzO+Kt305pgpdy6YyRB8N5fmBF+gn
+         PqChh5idV8DgyM20pYgBsIdEmzBjA0QRcQkYWCXvjjCbvfWXmXCWGwT/TEHCQvnOltzQ
+         iqfUIEAgo4TTumSyV/YTEVOWqki1816X5/n1AIJSfeAEzIhFFAMDYpl96PGQEpGm7qWy
+         wABA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=UQcWXgUblH31v/GCI2mbghLs2OKnaMmiSnDvg8Vy9XA=;
+        fh=VAmxGo9Z9qAUAEyGqG1W83rR4D4WWUNMLGxE99YCq4Y=;
+        b=iDBMdfytw5/V25y6opOKJz8ml1hxErzish2tH6j6R0pFRdgSrMltnUC1EEdlNpRUOV
+         BQUYpAKHyTUYNyfedwcpdMTZ4uFGw3+xleKmxD0wmC2tuPvJ1yBarR5QWehFIQPqnb5A
+         AqxQWj8moBL6y3K0DzXfpPZ1nuhX5qXCtITOcX7em05EvikRl0rIyHST+0LpxoBVG14M
+         sZQyI9drpMS0t+23oOb2+TbBlYweQ8YeENrnKKfJWxafZf5ECeUomA+f9WXLxW5ZW2Ts
+         f+FQrem7xMcsdWu1N2WUwGbuBW2QJolkD+H1k5OBDJihLz6YkbV1yi79kVxV4FefdRws
+         GyjA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796862388; x=1797467188; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UQcWXgUblH31v/GCI2mbghLs2OKnaMmiSnDvg8Vy9XA=;
+        b=0RnLjTwB7hK3NGOFJk8q+9ilF+q+vnssICTlTUWp5UPvBPhDlwW6y90mZWjMLux/qb
+         TepGpKrkHTNae02PxeXncsl/sI/As7/DYaK3BTYetJUfm0gn8w8rkN4NtEZvDu8VqSBY
+         w3NGrw2ZtiWn3s95ON4rOpAme3YxA3iMREJ5yWUJ52wwjFIoH0Zvpc33biqFc1oeCmIc
+         kBIQUJZPqMFedIAAQknBZG4DaT6ehdgSVNFuPMjiI+UOUK8OWAB02aVHDu23gz931kI0
+         pDWE1SSCsw+aULBUYVTUF9ynBs7yXpoCj3ow+8yPNTZ7tJ0mRxXxDrCYLwfa+1AZpIfe
+         nyWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796862388; x=1797467188;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UQcWXgUblH31v/GCI2mbghLs2OKnaMmiSnDvg8Vy9XA=;
+        b=vGbjJVwuYlrnlL15NHlFIXOk9mPXovS8P4bbHFFYgCy4/j4a77uwpSycaZgFIewkyM
+         /AxqL/RbW1jOyvKzVGsNTrDrDLquHTdtrxio3/fJcw3CJLXqP0e9r08dzWijnBceEE9b
+         SsYuspG8kD/zUlgWPnKXhseoSAa1+bJtzkqIRC2kPVa9VdAW15F79iilm/wfrf+sk3qE
+         /O045V22P9KXj9Fpgmalm7aZSvXDToNZjkSzNnR6OV5QOhonv/FxJ8bJkMCGv8kD+d28
+         t+IBmPaaqDgMqBAFL23lFnRk44GcD8l/b9uvWX6oiLcmoYZDJZbnhc3s5TlFOwwSkYqn
+         eQFw==
+X-Forwarded-Encrypted: i=1; AL+hErFSbuv+7cj6t12t9YE1h6gFAXuTd78rnOWe2TxE1I9ZO4+zk4zp8gtVs/qNqD+2ChkQ10AVopGaKC9ELXvQGCo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9bB6j0CA/r0y5dHbtzMGoDITosoOL0axwL2Jn0Q6FvdFfF9wjN
+	TSqfCb1Jjy5Tvej2+x+E4BsasfsQMHncH4+1S36aexsNA4ygcTqh+nBmHdRz/sHBkA/5T6ZnSwu
+	KP4q5SgS3mvUXy3V/L+h6uL2Q8YfEYcY=
+X-Gm-Gg: AZFdTZfYvE7TpnD46RfjNLGcVg0vj4LFyjb5jrI6l0IZvIPoovMqpeyiGPps/4QR91n
+	JRenryaBBBXCLARHIWHas3e+dStVUFaO5oXAfuak8ABi0tG9Q5puQSxj2vDo8GSxtq4TqNCuk5e
+	NUfMT4LA2souq5pPPIRaJwnffzQX4UHrLdaX9kbA5K6N+EAkjpn7gB47yzqfDtFHLgaWrc62H5k
+	SB7mxPw5rastY81NbXwwlEcijxHRgganSyld5/wjObIZqlbM01ncwQyNnJpeR4RfMXOKL5pz/Jx
+	v6iifJhZzmFXabMadL02v3T35VnLc6lpid1CW/Xiayf2KXn4aVH2P3Ednerh4h7/2m/kqOth98I
+	ZZEncqAuadfm6KAjfAJQw+uXLxQlhP317arEjW+I7q7znD0OJtiGv7L8yHLwGdr0AJF1TSu4jaw
+	aCPBwJM9CAa/BYpCtyRMr3HoSg9IvlleyFGG1KQUw=
+X-Received: by 2002:a05:600d:8:b0:4b0:a307:46f8 with SMTP id
+ 5b1f17b1804b1-4bc0ed408dfmr60160455e9.10.1796862387971; Wed, 09 Dec 2026
+ 16:26:27 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,106 +105,114 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
+ <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com> <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com>
+ <87jyli3tda.fsf@oracle.com>
+In-Reply-To: <87jyli3tda.fsf@oracle.com>
+From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Date: Wed, 9 Dec 2026 16:26:16 -0800
+X-Gm-Features: Aa3M54rAI8W6lsM1EYjBApgjRD6LHXAZ_t_hChrDmLj25oc9EDM1chcosSu6ZoQ
+Message-ID: <CAEf4BzbLi_0g=xPp9BkpzUkCxKiv4uFnz+T=YdV3K8R_v=ZQBQ@mail.gmail.com>
+Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux & module BTF
+To: Stephen Brennan <stephen.s.brennan@oracle.com>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org, 
+	linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Andrii Nakryiko <andrii@kernel.org>, 
+	Arnd Bergmann <arnd@arndb.de>, Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis <emil@etsalapatis.com>, 
+	Ihor Solodrai <ihor.solodrai@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Luis Chamberlain <mcgrof@kernel.org>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>, 
+	Nicolas Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+	Randy Dunlap <rdunlap@infradead.org>, Sami Tolvanen <samitolvanen@google.com>, 
+	Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Wed, Dec 9, 2026 at 3:51=E2=80=AFPM Stephen Brennan
+<stephen.s.brennan@oracle.com> wrote:
+>
+> Andrii Nakryiko <andrii.nakryiko@gmail.com> writes:
+> > On Mon, Dec 7, 2026 at 8:17=E2=80=AFPM Alexei Starovoitov
+> > <alexei.starovoitov@gmail.com> wrote:
+> >>
+> >> On Mon, Dec 07, 2026 at 05:03 PM Stephen Brennan <stephen.s.brennan@or=
+acle.com> wrote:
+> >> > Since this extra BTF data is not expected to be frequently used, we =
+need
+> >> > a way to have it enabled without costing much system memory. We use =
+the
+> >> > same tristate approach as was introduced for BTF inline call site in=
+fo:
+> >> > a new "vmlinux.global" sysfs file is created. The data itself can be
+> >> > built-in, or built as a module which is loaded on demand.
+> >>
+> >> Let's put the VARs into .BTF.inline instead.
+> >
+> > two different data sets for two different use cases, is it really a
+> > good idea to lump them together? I'm trying to understand what's the
+> > really disadvantage to separate vmlinux.global set of BTFs, and I
+> > don't see much. why not?
+>
+> I can't really speak to this. I'll let Alexei explain his reasoning.
+> I'm willing to go either way maintainers prefer. At this point I have
+> both approaches implemented and ready to share :)
+>
+> >> vmlinux.inline is loaded on demand already.
+> >> Then no need for the 2nd tristate, ko, ELF section and sysfs file.
+> >> The kernel code doesn't change, and the next kind of debug info can go
+> >> there too.
+> >>
+> >> Also drop DATASECs. kallsyms has the addresses.
+> >> Without the offsets there is nothing to dedup, nothing overlaps, and
+> >> kallsyms can stay where it is.
+> >>
+> >
+> > for static globals name is not unique, so having offset/address would
+> > allow to disambiguate them, no?
+>
+> Yes, though this isn't as helpful as you'd think. It does avoid type
+> mismatches. However, unless there is a way for a user to specify *which*
+> static global by that name they want, the user can't reliably look up
+> that variable anyway. Most of the time we lookup variables by name, not
+> memory address.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+user can at least enumerate all of them and have their type and
+address. you can imagine situations where what you got is address and
+you'd like to figure out which global variable it overlaps with (if
+any).
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+also, why can't we encode CU path in DATASEC name or something along
+those lines? or, you can have decl_tag attached to each VAR with
+file:line info, or something.
 
-- [Medium] A device name stays recorded for a short time after its
-  configfs directory has been removed.
+all this is super custom convention, which is why having it in
+separate vmlinux.globals would make it a bit more palatable, IMO
 
---
-
-selftests: dpll: add test library and device lifecycle tests
-
-This adds a shell library for DPLL selftests that wraps the iproute2 dpll
-tool and the dpllsim configfs interface. It also adds dpll_basic.sh, which
-checks the mandatory netlink attributes of a device, and dpll_stress.sh,
-which runs create/delete and deploy/undeploy loops against dpllsim.
-
-> diff --git a/tools/testing/selftests/drivers/dpll/dpll_lib.sh b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-> new file mode 100644
-> index 0000000000000..4c1a2d33c9955
-> --- /dev/null
-> +++ b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-> @@ -0,0 +1,464 @@
-
-[ ... ]
-
-> +# Take the device offline and remove it. Every step is attempted even
-> +# when an earlier one failed, the return value is non-zero when any did.
-> +# A device that does not exist counts as deleted.
-> +# A device this reports as deleted is dropped from DPLLSIM_CREATED_NAME,
-> +# a cleanup handler that found its name there later would remove a
-> +# directory someone else created under that name since.
-> +dpllsim_delete_device()
-> +{
-> +	local dev_path="$DPLLSIM_CFG/$1"
-> +	local ret=0
-> +
-> +	if [ -d "$dev_path" ]; then
-> +		dpllsim_undeploy "$1" || ret=1
-> +		rmdir "$dev_path" || ret=1
-> +	fi
-> +	if [ "$ret" -eq 0 ] && [ "$DPLLSIM_CREATED_NAME" = "$1" ]; then
-> +		DPLLSIM_CREATED_NAME=""
-> +	fi
-
-[Severity: Medium]
-
-Can the name still be recorded after its directory is gone?
-
-rmdir is an external command. Bash holds back a trapped INT or TERM that
-arrives while rmdir runs, and only runs the trap once rmdir returns. The
-trap can then run before this line:
-
-	DPLLSIM_CREATED_NAME=""
-
-In that case cleanup() sees the name of a device that has already been
-removed.
-
-In dpll_stress.sh the gap is wider. test_rapid_create_delete() and
-test_deploy_cycle() call untrack_device() only after
-dpllsim_delete_device() has returned:
-
-		if ! dpllsim_delete_device "$name"; then
-			check_err 1 "failed to delete device (iteration $i)"
-			break
-		fi
-		untrack_device "$name"
-
-cleanup() then calls dpllsim_delete_device() on every entry in
-CREATED_DEVICES and on DPLLSIM_CREATED_NAME:
-
-	for dev in "${CREATED_DEVICES[@]}"; do
-		dpllsim_delete_device "$dev" ||
-
-Another dpllsim user might create a directory with the same name (std,
-st or cycle followed by the clock-id) in that gap. Wouldn't the cleanup
-then undeploy and rmdir that device?
-
-The commit message says:
-
-  A device name is recorded only once its directory exists and dropped
-  again once the device is deleted, so that the cleanup cannot remove a
-  directory another user created under that name.
-
-v6 reordered the create side to close a window of the same kind. The
-lock only keeps out other runs of these selftests, not other users of
-/sys/kernel/config/dpllsim.
-
-Could the delete side get a matching order? One option is to clear the
-record and untrack the name before the rmdir, and to restore both if the
-rmdir fails. The other is a comment saying that this window is accepted.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207120849.1074905-1-poros%40redhat.com
+>
+> Drgn can disambiguate variables using the filename of the CU that
+> defines them[1]. This works for DWARF, but BTF doesn't have the
+> necessary info.  It would be interesting to add such information to the
+> BTF, if feasible. But I don't think it's necessary for this to be very
+> useful as-is. Oracle currently uses drgn with CTF, which doesn't have
+> the capability to disambiguate duplicate static globals either. It
+> hasn't posed a problem to us.
+>
+> [1]: https://drgn.readthedocs.io/en/latest/api_reference.html#drgn.Progra=
+m.variable
+>
+> Thanks,
+> Stephen
+>
+> >> The cost: a debugger that needs only the VARs loads 11.6 MiB more.
+> >> The name .inline doesn't fit then. It's new in 7.4, so it can still be
+> >> renamed. The diff doesn't do that.
+> >>
+> >> It replaces the whole series:
+> >>
+> >
+> > [...]
