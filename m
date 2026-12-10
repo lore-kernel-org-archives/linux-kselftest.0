@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796938744;
-	b=ubNVBT1iuoMhCrobWbR5OIEHabWG2lN4zjAk14yLyX0NqMWrmKe1HivvTCIh6l4Oieyt
-	 0L09YqJy8iQVlAKzn0WFS+DuevBCBM0q9WGpC8E+XrvgCVY7B9rEON1QRr1EpitmXfRVY
-	 K+23XLzz1zwAxOQG7MTzxrEnKUlMvDZ8kI1V2drGzuPjFX/IekOGbST29euALcJxRV7re
-	 OexB3O0etE3tIAJ7k1ksGEMvk0RcJcBYVfh8VGz8j79J6apvJluuVwRV6CtU1r+D4JMEi
-	 Rb2nk3JdmtdhZ2mFvpbXa0EZMjhuk1tDH/k9QKPeOrEzNZ9uMe4GAWfDa3Ecp1xOAhw==
+	t=1796938747;
+	b=DJ6TwpdR0T3GiJG9MxkQfeqeT0xHWF7FYvvj1wx6CCb9ausvm2VvRKnHZJgHGimXxl47
+	 zWsktfSXac1oKUBZEoBSiBKqFCztWdoUqiyzr+IKWqxWMcUbv/swiwdpHcPF9DmhvvByP
+	 mZowDKNWp5NcP5l9+eAsg0FdazwqJzFN+RdJh/UrPSIarMcDr1nkkaU1dwi+HnsTYkNrS
+	 qZ/E1N+yf6TidAQZGQlMmMnmCxRpNsKS2Uc/dlXIzxqOqQvkOvkbp3CqlmnjEqyedg0NF
+	 skTOtHt6pkeUZBST/3mWLbAFms98OU2f6bLoH4/gDzsS87BqeyJmWPkSzYsnECTdQeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938747;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ulRy1xStWweJ0a49XUJtBtMz5fN+8F+BcwrxKCatJTQ=;
-	b=C4FW4KzxTnTZXmuQ4RuN89c6klYUfNexT0tuX11VJ4O6DcNbdG51ZxZkJjJyI6EM0eGq
-	 6Ol2DQQLyjbWLNHoJJAaqw9N/UyEnAVetrLJgjmizO+ps0cPLiOnBXviNJ3pQjIcJKyPO
-	 sgylHGPkZxICselLvsLfUzQlWR3YT+BUbUX0ADjVSrsGmFWyJUqegYBkJr+xgnfUN+kR7
-	 2VKIeUK2yvMBwZlxV40B2uOp0dGjCEL93ghq+j8YX7WwX+wCjCRp6BarbnS6Ig/uvxlP7
-	 TUWsaKUC6Wg6IorjOUl+DSTEa+YxypvaBDdoiNHkofDQNfv010YAoLESC60D9xnWMLQ==
+	bh=1HxIRvIxMojgMNbEn/Eqcm9Og4X9HYWcbOo+K+oxr78=;
+	b=p8w/Vm8QK/BKb1Tlt2vDVoKuwr0AZICn/wQXuD9xtCny13De+C7j44fpTPKvyffEHYFq
+	 OXfuhoSIKO/pNnx87GJon+bCPlIJS3HVgzxt3eVpqtoUdx2qoPqd8MgdDmj1XqJDFYp2P
+	 ubv5Pga8vLIBXaRqYZZz4VncRjJd+scB2pTBDNZ5xNHdKHC9SzTZvhLKf5zwHIuZ5tSZs
+	 p86GK2RFCfv0QJr0Uj1X94/rqccl1zqNN2FITsqw3q5Y0XZwWBawjmHyQlt44BOsdeQ/d
+	 tfuuBsvBccyYB/yHnixx0LKUTI/wAaDQpvVwPy9IjwHJhfj0PdgUwlWoE8jXt7fNBbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbVHM+M2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tucc/RHt";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8891A606A31D;
-	Thu, 10 Dec 2026 21:39:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9030606A68C;
+	Thu, 10 Dec 2026 21:39:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbVHM+M2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F19A41F00A04;
-	Thu, 10 Dec 2026 21:39:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tucc/RHt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13EFC1F00A06;
+	Thu, 10 Dec 2026 21:39:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796938744;
-	bh=ulRy1xStWweJ0a49XUJtBtMz5fN+8F+BcwrxKCatJTQ=;
+	s=k20260515; t=1796938746;
+	bh=1HxIRvIxMojgMNbEn/Eqcm9Og4X9HYWcbOo+K+oxr78=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lbVHM+M23BLIChNk9+NdZ++RtwUflDwqFLV0+j6CuAm8P+bfhy6gQIB2ssfmnd6vb
-	 g/uTA0J1+m8cHVSwXjBMT+ztYH66mFPjojwZsodjg+YlH1ap71rRjDd8vYWYXsd7NM
-	 QOGEKaNd+RYSJc+2HSa+SH+7JCpQbfAhgiNsk07dOXb0QoTgw+FUqWCG6bbgh7p9e0
-	 FjgODxI5NiVQtbceUXTsZ5q7asy4woramL6KzQDSZCkSn0fRtGJGz1M46UbmGk/KJw
-	 3uuqj8S/naekUmkNfkNvlOKhTiKAMCn71pKJi+KgwfUBr1Rev8yeN+hiDtkkjszY7h
-	 N8Wp8I96avATw==
-Subject:
- Re: [PATCH net v11 1/3] net: hsr: segment GSO before per-frame forwarding
+	b=Tucc/RHtCNI2q5D0ScfZ1Ls4xPrfMf5HjBVg9HoDJ66DG5KwTT+hk6pt6/anDXBut
+	 g6bzCJnXzuPfhKtXG5akMxC4YYJf7omGjpRZ51vUIbWeOtC1q226fY087kYuwsp4xp
+	 ETNmAaDznc6kuqWx/y1oBTzO2qqrugWHvWY00v5rfqun3VrnVxWyR+5ELk1L+ZLQ/j
+	 2y2PyVD5TAAhiPeS1kEGZkfP1ywHJNZETSQCl/LHmVx3og8ODIbVJKu42VV4DXUody
+	 g5JIqHGqJ5/8eBh3uJmYL+Pv3pFpVkXwXdlgH3GseM/MgyVjY96cEXcxlHpe+VsMrS
+	 PgsLYmieECzJA==
+Subject: Re: [PATCH net v11 2/3] net: hsr: detect transmit recursion
 From: netdev-bot+sashiko@kernel.org
 To: xiexinet@gmail.com
 Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
@@ -52,11 +51,11 @@ Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
  bigeasy@linutronix.de, xiaoliang.yang_1@nxp.com, skhawaja@google.com,
  liuhangbin@gmail.com, stable@vger.kernel.org, sdf.kernel@gmail.com,
  lukma@denx.de, fmancera@suse.de, danishanwar@ti.com
-Date: Thu, 10 Dec 2026 21:39:02 +0000
-Message-ID: <179693874249.3148.8660209847134149057@kernel.org>
-In-Reply-To: <20261207213652.1989-2-xiexinet@gmail.com>
-References: <20261207213652.1989-2-xiexinet@gmail.com>
-X-sashiko-severity: Medium
+Date: Thu, 10 Dec 2026 21:39:04 +0000
+Message-ID: <179693874458.3148.13482043038921596155@kernel.org>
+In-Reply-To: <20261207213652.1989-3-xiexinet@gmail.com>
+References: <20261207213652.1989-3-xiexinet@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -69,149 +68,194 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- [Low] Concern: hsr_seqnr_lock() acquires seqnr_lock conditionally and
+  hsr_seqnr_unlock() releases it, with no __cond_acquires/__releases…
 
-- [Medium] hsr_forward_input() (net/hsr/hsr_forward.c:888-958) segments
-  every readable GSO skb from every port type.
-- [Low] Two drop sites now count drops of input from the same port
-  differently.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the new per-
+  CPU/per-task mark does not cover it: hsr->seqnr_lock is still held…
+- [Medium] This problem wasn't introduced by this patch, but: in
+  send_prp_supervision_frame() (net/hsr/hsr_device.c), *interval is…
 
 --
 
-net: hsr: segment GSO before per-frame forwarding
+net: hsr: detect transmit recursion
 
-This patch adds hsr_forward_input() as the single entry point for master
-TX and for frames received on any HSR/PRP port. It segments readable GSO
-skbs in software, and each segment then takes the per-frame forwarding
-path, with seqnr_lock now taken in hsr_forward_frame(). NETIF_F_GSO_MASK
-is also removed from the master's hw_features.
+This patch replaces the spin_lock_bh(&hsr->seqnr_lock) sections in master
+TX, interlink input and both supervision senders with hsr_seqnr_lock() and
+hsr_seqnr_unlock(). These helpers mark the locked section in a per-CPU byte
+in struct netdev_xmit (per task on PREEMPT_RT), and a frame that reaches
+such a section while the mark is set is dropped and counted on its entry
+device. This addresses the syzbot recursive locking report for an HSR
+device stacked through a bridge onto a second HSR master.
+
+Closes: https://syzkaller.appspot.com/bug?extid=fbf74291c3b7e753b481
+
+> diff --git a/net/hsr/hsr_device.c b/net/hsr/hsr_device.c
+> index 2521a72280aca..a3c53ef0fc7c1 100644
+> --- a/net/hsr/hsr_device.c
+> +++ b/net/hsr/hsr_device.c
+
+[ ... ]
+
+> @@ -396,7 +399,10 @@ static void send_prp_supervision_frame(struct hsr_port *master,
+>  	set_hsr_stag_HSR_ver(hsr_stag, (hsr->prot_version ? 1 : 0));
+>  
+>  	/* From HSRv1 on we have separate supervision sequence numbers. */
+> -	spin_lock_bh(&hsr->seqnr_lock);
+> +	if (!hsr_seqnr_lock(hsr)) {
+> +		hsr_drop_nested(skb, master);
+> +		return;
+> +	}
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can hsr_announce() arm the
+PRP announce timer with an uninitialized interval?
+
+In send_prp_supervision_frame(), *interval is only written after
+hsr_init_skb() succeeds:
+
+net/hsr/hsr_device.c:send_prp_supervision_frame() {
+    ...
+	skb = hsr_init_skb(master, extra);
+	if (!skb) {
+		netdev_warn_once(master->dev, "PRP: Could not send supervision frame\n");
+		return;
+	}
+
+	*interval = msecs_to_jiffies(HSR_LIFE_CHECK_INTERVAL);
+    ...
+}
+
+hsr_announce() then uses its local unconditionally:
+
+net/hsr/hsr_device.c:hsr_announce() {
+	unsigned long interval;
+    ...
+	hsr->proto_ops->send_sv_frame(master, &interval, master->dev->dev_addr);
+
+	if (is_admin_up(master->dev))
+		mod_timer(&hsr->announce_timer, jiffies + interval);
+    ...
+}
+
+If the GFP_ATOMIC allocation fails, the timer expiry comes from stack
+garbage, so supervision frames could go out at an arbitrary time or
+effectively stop. send_hsr_supervision_frame() sets *interval before the
+allocation and is not affected.
+
+The new early return after hsr_seqnr_lock() fails comes after *interval
+is assigned, so it doesn't add another case.
+
+[ ... ]
 
 > diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
-> index 44f6d9c83180a..de820b8e21005 100644
+> index de820b8e21005..2860fb7fcc2ec 100644
 > --- a/net/hsr/hsr_forward.c
 > +++ b/net/hsr/hsr_forward.c
+> @@ -798,6 +798,64 @@ void hsr_forward_skb(struct sk_buff *skb, struct hsr_port *port)
 
 [ ... ]
 
-> @@ -794,3 +797,162 @@ void hsr_forward_skb(struct sk_buff *skb, struct hsr_port *port)
->  	port->dev->stats.tx_dropped++;
->  	kfree_skb(skb);
->  }
-> +
-
-[ ... ]
-
-> +/* One count per rejected GSO input on its entry device. */
-> +static void hsr_gso_drop_stat(struct hsr_port *port)
+> +/* Returns false, without the lock, when called from inside the section. */
+> +bool hsr_seqnr_lock(struct hsr_priv *hsr)
 > +{
-> +	if (port->type == HSR_PT_MASTER)
-> +		dev_core_stats_tx_dropped_inc(port->dev);
-> +	else
-> +		dev_core_stats_rx_dropped_inc(port->dev);
+> +	u8 *busy;
+> +
+> +	local_bh_disable();
+> +	busy = hsr_xmit_busy();
+> +	if (unlikely(*busy)) {
+> +		local_bh_enable();
+> +		return false;
+> +	}
+> +	*busy = 1;
+> +	spin_lock(&hsr->seqnr_lock);
+> +	return true;
+> +}
+
+[Severity: High]
+This is a pre-existing issue, but does the per-CPU mark cover an ABBA
+between seqnr_lock and a port's qdisc root_lock across two CPUs?
+
+hsr->seqnr_lock is still held across dev_queue_xmit() to the ports, and
+the busy byte only reflects the local CPU (or the current task on
+PREEMPT_RT).
+
+Take hsr1 whose slave is a bridge br0, as in the syzbot report. br0 has
+ports Z and W, and Z has a classful qdisc (prio, for example) with a
+filter doing "mirred egress redirect dev hsr1":
+
+CPU0
+hsr_dev_xmit(hsr1)
+  hsr_forward_input()
+    hsr_forward_frame()
+      hsr_seqnr_lock()                <- takes hsr1->seqnr_lock
+      hsr_forward_skb()
+        dev_queue_xmit(br0)
+          br_dev_xmit()
+            dev_queue_xmit(Z)
+              __dev_xmit_skb()
+                spin_lock(root_lock)  <- waits for CPU1
+
+CPU1 (frame received on W and bridged to Z)
+__dev_xmit_skb()
+  spin_lock(root_lock)                <- held across dev_qdisc_enqueue()
+  dev_qdisc_enqueue()
+    classifier
+      tcf_mirred_forward()
+        tcf_dev_queue_xmit(skb, dev_queue_xmit)
+          hsr_dev_xmit(hsr1)
+            hsr_seqnr_lock()
+              spin_lock(&hsr->seqnr_lock)  <- waits for CPU0
+
+The busy byte on CPU1 is 0, so hsr_seqnr_lock() goes straight to
+spin_lock(). Would both CPUs then spin forever with BH disabled?
+
+A similar case seems possible on one CPU when the classful filter sits
+directly on an HSR slave and the sender is LAN B to LAN A ring
+forwarding, which takes neither the lock nor the mark. The redirected
+frame would reach the same slave qdisc again while its root_lock is still
+held.
+
+The baseline hsr_dev_xmit() also held spin_lock_bh(&hsr->seqnr_lock)
+across hsr_forward_skb(), so this predates the patch. However, the commit
+message says:
+
+  When the frame comes back into the same device, for example through a
+  tc redirect from a port's egress to the master, the same lock is taken
+  again and the CPU deadlocks.
+
+Is that example fixed only for clsact/tcx egress hooks, which run before
+the qdisc lock is taken, and not for a classful qdisc filter? There is no
+q->owner qdisc recursion guard in this tree, and act_mirred's loop
+detection only tracks mirred target devices.
+
+> +
+> +void hsr_seqnr_unlock(struct hsr_priv *hsr)
+> +{
+> +	spin_unlock(&hsr->seqnr_lock);
+> +	*hsr_xmit_busy() = 0;
+> +	local_bh_enable();
 > +}
 
 [Severity: Low]
-Should the two drop sites for input from the same port use the same
-counter?
+This isn't a bug, but hsr_seqnr_lock() takes seqnr_lock conditionally and
+hsr_seqnr_unlock() releases it, and neither has a lock context annotation.
 
-When a GSO aggregate on a slave or interlink port is rejected, this
-increments the core rx_dropped counter on port->dev. When a frame from the
-same port fails fill_frame_info(), it still goes through the existing
-out_drop path in hsr_forward_skb():
+The runtime locking looks balanced, including the skb_put_padto() failure
+paths. Nothing warns today either: sparse lock-context annotations expand
+to nothing in this tree, and net/hsr does not opt into Clang context
+analysis.
 
-out_drop:
-	rcu_read_unlock();
-	port->dev->stats.tx_dropped++;
-	kfree_skb(skb);
-
-That increments the legacy tx_dropped counter, even on slave ports. On a
-slave NIC that implements ndo_get_stats64, dev_get_stats() reports
-core_stats but not the legacy dev->stats counter.
-
-So whether an HSR ingress drop is visible, and in which direction it is
-counted, now depends on whether the skb was a GSO aggregate.
-
-The new rx_dropped accounting looks correct. It matches
-__netif_receive_skb_core() and the rx_dropped counting already done in
-hsr_forward_do(). Could the out_drop path in hsr_forward_skb() be changed
-to count the same way?
-
-[ ... ]
-
-> +	/* features = 0 requests full software segmentation into single
-> +	 * wire frames; tx_path is true only for locally generated
-> +	 * traffic on the master.
-> +	 */
-> +	segs = __skb_gso_segment(skb, 0, port->type == HSR_PT_MASTER, 0);
-
-[Severity: Medium]
-Does this lose GRO for aggregates that never need a software tag, an RCT
-or a local sequence number on any egress?
-
-hsr_handle_frame() now sends every readable GSO skb from a slave into
-this path. Here it is segmented with features = 0, and nothing checks
-first where the frame will go. Two cases never seem to get tagged in
-software.
-
-The first case is PRP SAN traffic received on LAN A or LAN B. PRP has no
-invalid_dan_ingress_frame hook, so untagged SAN frames reach
-hsr_forward_input(). prp_drop_frame() never forwards LAN A to LAN B:
-
-	if (prp_is_lan_dup(rx, port))
-		return true;
-
-handle_std_frame() only numbers HSR_PT_MASTER and HSR_PT_INTERLINK
-input. The remaining egresses are local delivery and the interlink, and
-both get the untagged frame via get_untagged_frame().
-
-The second case is HSR slaves with NETIF_F_HW_HSR_TAG_RM. In-tree these
-are icssg_prueth and xrs700x. Both also set NETIF_F_HW_HSR_FWD, so
-hsr_drop_frame() takes this branch:
-
-	if (port->dev->features & NETIF_F_HW_HSR_FWD)
-		return prp_is_lan_dup(frame->port_rcv->type, port);
-
-icssg also uses napi_gro_receive(). Its frames have the tag removed by
-the hardware, are GRO-merged, and are then only delivered locally or to
-the interlink.
-
-Inet GRO cannot merge PRP frames that carry an RCT, because it flushes
-when tot_len != gro_len. So these SAN or de-tagged aggregates are exactly
-what GRO produces on member ports.
-
-Before this patch they reached netif_rx() whole in hsr_deliver_master().
-With features = 0, skb_segment() runs with both sg and csum off. It
-copies the payload into linear segments with skb_copy_and_csum_bits() and
-computes the L4 checksums in software. Each segment then goes through
-netif_rx() separately:
-
-hsr_handle_frame()
-  hsr_forward_input()
-    __skb_gso_segment(skb, 0, false, 0)
-    hsr_forward_frame()   /* once per segment */
-      hsr_forward_skb()
-        hsr_forward_do()
-          hsr_deliver_master()
-            netif_rx()
-
-Is this RX cost for locally received TCP on these ports intended? The
-commit message mentions a performance cost only for the TX hw_features
-change, and the Fixes: tag means this would also go to stable.
-
-Could segmentation be limited to cases where at least one egress actually
-needs a per-frame tag, RCT or sequence number?
-
-> +	if (IS_ERR_OR_NULL(segs))
-> +		goto drop;
+Would it be worth adding __cond_acquires(true, &hsr->seqnr_lock) and
+__releases(&hsr->seqnr_lock) to these helpers, in case net/hsr opts in
+later?
 
 [ ... ]
 
