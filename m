@@ -1,101 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796938396;
-	b=q6lz6r86Jv7bL4f9OcefadRzCShwXLusQ8mLkV83PUm/pNG0EGZ2FlmlOC1ajrUB+nJy
-	 pd4emSQUKBqQj6EDzANC+uZIdPIgoV67aRP9LJQAa1+aiiYi3ym/JA+M2Pv3H3khAV+E/
-	 //OHX8r0g0NiC8CKUPtVw8dwbyV9IIEqu/ZlC7VASpHM5KRZNcTuqciQY5DDszEoOFmD2
-	 OEFGzHfKVNpgHK4e78iDK1onixJetVadqnP4HUhvNAmYSeO3GW9YP0N6lBOVP53CC8x1E
-	 RPogVT50yiirIv8hhXQqExxsAQUVSKydk4xn9Lks69l+7pcNXd6a069viAjjH+LhAcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938396;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nCzEkSR6WxRXv9NL0P+MXoTQ/sSN4R+9bmFpgiDDgF4=;
-	b=ysh9iFdosw5v7fiuihUZWXYHxmXfSfhjOjzJdnFsRBC8+LRQteSExcs9W3oWhQUaXqUr
-	 VDuUweu/qcBz0eB2bCmyYroG02DW2WbfQuL4g3bsFAMivgU+iSYitsyQx05OcSYOiVJ5N
-	 lyiT3ykWAWQLRjc9otXizVmAM4j8JUqWKI/2nG1vxdoJxeUmwOxKfYg7tx+hU+ivcs8p8
-	 7oSzK+MJ57pUS914rZpDVvQd10JDWtN5wqvw3jx0N+AtNW83Qnp/dFaYd5SqBGSrNdIpv
-	 MDweJBNefo+HNZJbM2J3IIVdOoW1j4W0DI7lkOBVQZoirJWnBbDlYK8Avsrz/rezBRg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="faECLY/5";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796938744;
+	b=ubNVBT1iuoMhCrobWbR5OIEHabWG2lN4zjAk14yLyX0NqMWrmKe1HivvTCIh6l4Oieyt
+	 0L09YqJy8iQVlAKzn0WFS+DuevBCBM0q9WGpC8E+XrvgCVY7B9rEON1QRr1EpitmXfRVY
+	 K+23XLzz1zwAxOQG7MTzxrEnKUlMvDZ8kI1V2drGzuPjFX/IekOGbST29euALcJxRV7re
+	 OexB3O0etE3tIAJ7k1ksGEMvk0RcJcBYVfh8VGz8j79J6apvJluuVwRV6CtU1r+D4JMEi
+	 Rb2nk3JdmtdhZ2mFvpbXa0EZMjhuk1tDH/k9QKPeOrEzNZ9uMe4GAWfDa3Ecp1xOAhw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938744;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ulRy1xStWweJ0a49XUJtBtMz5fN+8F+BcwrxKCatJTQ=;
+	b=C4FW4KzxTnTZXmuQ4RuN89c6klYUfNexT0tuX11VJ4O6DcNbdG51ZxZkJjJyI6EM0eGq
+	 6Ol2DQQLyjbWLNHoJJAaqw9N/UyEnAVetrLJgjmizO+ps0cPLiOnBXviNJ3pQjIcJKyPO
+	 sgylHGPkZxICselLvsLfUzQlWR3YT+BUbUX0ADjVSrsGmFWyJUqegYBkJr+xgnfUN+kR7
+	 2VKIeUK2yvMBwZlxV40B2uOp0dGjCEL93ghq+j8YX7WwX+wCjCRp6BarbnS6Ig/uvxlP7
+	 TUWsaKUC6Wg6IorjOUl+DSTEa+YxypvaBDdoiNHkofDQNfv010YAoLESC60D9xnWMLQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbVHM+M2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B201A606A327
-	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 21:33:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B201A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8891A606A31D;
+	Thu, 10 Dec 2026 21:39:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=faECLY/5
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6ba2a448540so3863a12.0
-        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 13:33:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796938394; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lat/KukGYt07eAnY74gSVdQle/SW4mJt4+MP6bEVjbHX+f/TrcMTAC7YqbqY5oKTzY
-         NPJnejbzSODRJ+NA/PjPtornEPghdbsdsjqcN8V9BtZFS+MHoNPOfdbDBLP9OzmK4bO5
-         MBYIlAkN/PH8mh8uSaJzfpnspZD0+Qech/FX/OBk1P1lHekV9lpuKXt7Z26EqZOkthQd
-         TJt/dXGrgjeQL9GPtkQmvsFi4W3oBP2SXEnJmPZUpR9MCbla/XUEeqpocUMTVxgZbS1I
-         C4kcx5CialQHaGay9Auu4PhcSLh2e67gyWeNk8NIjL6iEvGO47/jdNOUec5zNLSFAsIp
-         ue2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nCzEkSR6WxRXv9NL0P+MXoTQ/sSN4R+9bmFpgiDDgF4=;
-        fh=FTB+f7xqPLxbKoa7nFs/ZGB4MI1G/RMiLQzyfCOkmdY=;
-        b=CSRd2XX0K1orAk3jfwgiZCbg/ncs4+FflDJMG1kluojQmnA/k4BMWh7ZmkjC/62zxG
-         gDE7GEA4YoCuAMBK1LKqJra1LGVVgOnMGr7ZTVHBKKCZ9Q+DpQjdVz3dKESS4ZphdP+f
-         KeXuMbeR8PngpL+a+5W/EogSkScUY8Yor1cQb5re3CJuy7WhFRFQbhg+Xhv5R9ohLZq/
-         PB3/19n2DzGZ2BSbJ1IxwYoO88MQHvAjatsO3n3+vsXU+avA9kxqwHp50cQRbQeF5Nq3
-         0oVhDeyv6THDLjKy7VtdKaa4BsiFjzqIXrhpfnby53oSPDOy5AXGxafTKiwY323LH0bl
-         8gFg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796938394; x=1797543194; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nCzEkSR6WxRXv9NL0P+MXoTQ/sSN4R+9bmFpgiDDgF4=;
-        b=faECLY/58yoWa3x+5j10HsfCqDk6QTm3FYb0OpytdCz5z2wfVap/tx1mYrnCemYKlA
-         O6YQGKBWOYs9m6vXiMkZcYQgRbFBBkSyb+rajEGf40U7DBBNJj3AgI9cw7TaTipF9oUq
-         rBiq1NGScqvs/3QcBh7rSpU69RB6NNRvvebgwFaJUQueK4XBWMycVau7MESpPGbeVHTp
-         642HCLJH+tZn8wGaG/cG7++xBXYVkKxFZkIxyExf/np5LsXN3ANCSEfsKOENH9jit2tJ
-         +yfY4W5Iw8dWOv2fso3BNOeaRzPUy3IxeTbh4qoDNsK4G+b2j/I/llm3nZ1LiJXr21Ud
-         pjTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796938394; x=1797543194;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nCzEkSR6WxRXv9NL0P+MXoTQ/sSN4R+9bmFpgiDDgF4=;
-        b=bUQyWCgI7ca//HzavYy2mpeTcwk/jFfcd13FxrPEPvynM/s1QSD8mIKZe+zZwYfFNg
-         FRix3jp9W5yPpJiVTliY8UTYQwZewAbKXBIiFDyqdGLqqsbyTWXYVA6G4fxdhW9HDsqT
-         MeMpTVCN6GcKYolPdCp/sOCp19mVTfguazBIHd6JZJrR8ExDA6/3x9ae9mAAB3FgJchu
-         vMQa+PCw1gJZsBk+sZ/kRtF6bgmFVOOLgRUDzpq7m/IK1AvBaph5ABItBzhguPmj+es2
-         AkDZDi8QM/DOmDXU5ccfS2qiaysKHufGPTLcEmJg4kGiuvFy0g2ruAAI+M5VzSjKPB6d
-         UZcA==
-X-Forwarded-Encrypted: i=1; AL+hErEA7+N6V2vXXBDxZHKTHteVLfEQJ23JQ7Yc0xxuBiER/XcAV0BHiW3eKfLnvLX2sNR04K3bEcyuwC5KOfut0aA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEOB/UXt7xTfvoHexc/9+DDDre8zBGJXBl3j4n5MkV/vRsTXsuJ
-	9//aXCz3POVU4N5TigtDxn9gCf63KuG6mWVf25/wx9Do0vMzJFsrSFcr+EUeAczb7AllKVE1Rlf
-	yGn9jn/d9Jza3buKD5IzNBMaCRaUijrmE2CZb95QA
-X-Gm-Gg: AZFdTZdVGzi3GieHx5CbEtbF2948lsZR+wo8k0PqZaAsqzc0VwKPOLm+XuqZj1AsvOU
-	TcUDUtNune4aGYqFqs2wcgnBL62FQXnZdlgAwwRQi9W+ekrhV8du6iZZr8iXPiFcObyAMkpQE+q
-	JHXY36WK1VlYw1F7UhpAMC6I1ABfWEiRFDjwUp20G71/Ssv8Wu7mwd17bcnkbQ9OPWRSOLaTc7H
-	ULg5IWZ8begEt4qogNwj53n29tMn92w7M2U8OhUVJtYhQabM+8gLDlgz4/rrv3rtJsoqZsfGyZf
-	eOCtSs/6840vl/yNuS2t4bxJZfwNpMAWloOkdzHrsujcO4WDZ3gl9m454ZMB8+u6F/GvrraP5fE
-	PWHUAsbDb4Cb1ecM1zOWBfwlpw2c4Yu8TF7hy8IeJENzuqY6f3BhGS4MALbJam3ELpvvdMv8aC1
-	ikNCNhAC2DRSHrnfAXO9IBKZqaz8k5d8z5HCwYDUqv9jHVgj8Y1t3rWh2eylhrxqYiWzqEkw==
-X-Received: by 2002:aa7:d64a:0:b0:6bb:d5a2:730 with SMTP id
- 4fb4d7f45d1cf-6c1a3858df1mr3552a12.8.1796938393724; Thu, 10 Dec 2026 13:33:13
- -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbVHM+M2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F19A41F00A04;
+	Thu, 10 Dec 2026 21:39:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796938744;
+	bh=ulRy1xStWweJ0a49XUJtBtMz5fN+8F+BcwrxKCatJTQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=lbVHM+M23BLIChNk9+NdZ++RtwUflDwqFLV0+j6CuAm8P+bfhy6gQIB2ssfmnd6vb
+	 g/uTA0J1+m8cHVSwXjBMT+ztYH66mFPjojwZsodjg+YlH1ap71rRjDd8vYWYXsd7NM
+	 QOGEKaNd+RYSJc+2HSa+SH+7JCpQbfAhgiNsk07dOXb0QoTgw+FUqWCG6bbgh7p9e0
+	 FjgODxI5NiVQtbceUXTsZ5q7asy4woramL6KzQDSZCkSn0fRtGJGz1M46UbmGk/KJw
+	 3uuqj8S/naekUmkNfkNvlOKhTiKAMCn71pKJi+KgwfUBr1Rev8yeN+hiDtkkjszY7h
+	 N8Wp8I96avATw==
+Subject:
+ Re: [PATCH net v11 1/3] net: hsr: segment GSO before per-frame forwarding
+From: netdev-bot+sashiko@kernel.org
+To: xiexinet@gmail.com
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
+ willemb@google.com, shuah@kernel.org, kees@kernel.org, petr.wozniak@gmail.com,
+ qingfang.deng@linux.dev, fmaurer@redhat.com, luka.gejak@linux.dev,
+ bigeasy@linutronix.de, xiaoliang.yang_1@nxp.com, skhawaja@google.com,
+ liuhangbin@gmail.com, stable@vger.kernel.org, sdf.kernel@gmail.com,
+ lukma@denx.de, fmancera@suse.de, danishanwar@ti.com
+Date: Thu, 10 Dec 2026 21:39:02 +0000
+Message-ID: <179693874249.3148.8660209847134149057@kernel.org>
+In-Reply-To: <20261207213652.1989-2-xiexinet@gmail.com>
+References: <20261207213652.1989-2-xiexinet@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,56 +68,152 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204231030.3815575-1-almasrymina@google.com>
- <20261204231030.3815575-6-almasrymina@google.com> <713a87a8-7028-49a1-8aa9-010b6df35cf0@nvidia.com>
-In-Reply-To: <713a87a8-7028-49a1-8aa9-010b6df35cf0@nvidia.com>
-From: Mina Almasry <almasrymina@google.com>
-Date: Thu, 10 Dec 2026 13:33:02 -0800
-X-Gm-Features: Aa3M54rnhy591UZHpAn-DImC1uXE5qljWsYT1FIgifNw65GimGx8nuMWpat_quc
-Message-ID: <CAHS8izP-1t5aB+5Ztbph3=igU6PoZ3r9yHVrBu5MRH4PNWJQmw@mail.gmail.com>
-Subject: Re: [PATCH net-next v5 5/6] net: propagate busy status on memory
- provider uninstall
-To: Dragos Tatulea <dtatulea@nvidia.com>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	linux-kselftest@vger.kernel.org, Stanislav Fomichev <sdf.kernel@gmail.com>, 
-	Bobby Eshleman <bobbyeshleman@meta.com>, Nikolay Aleksandrov <razor@blackwall.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, David Wei <dw@davidwei.uk>, 
-	Pavel Begunkov <asml.silence@gmail.com>, Jens Axboe <axboe@kernel.dk>, 
-	Weiming Shi <bestswngs@gmail.com>, io-uring@vger.kernel.org, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 9, 2026 at 4:22=E2=80=AFAM Dragos Tatulea <dtatulea@nvidia.com>=
- wrote:
-> > diff --git a/include/net/page_pool/memory_provider.h b/include/net/page=
-_pool/memory_provider.h
-> > index bceb5f7740e2f..82eac3feefc94 100644
-> > --- a/include/net/page_pool/memory_provider.h
-> > +++ b/include/net/page_pool/memory_provider.h
-> > @@ -26,7 +26,12 @@ struct memory_provider_ops {
-> >       void (*destroy)(struct page_pool *pool);
-> >       int (*nl_fill)(void *mp_priv, struct sk_buff *rsp,
-> >                      struct netdev_rx_queue *rxq);
-> > -     void (*uninstall)(void *mp_priv, struct netdev_rx_queue *rxq);
-> > +     /* Called under netdev_lock(rxq->dev) on device unregister or que=
-ue
-> > +      * unlease. If @busy is true, closing @rxq failed and hardware ma=
-y
-> > +      * still be using the page pool.
-> > +      */
-> > +     void (*uninstall)(void *mp_priv, struct netdev_rx_queue *rxq,
-> > +                       bool busy);
-> Why not add a netdev_assert_locked() instead in __netif_mp_uninstall_rxq(=
-)?
->
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-You mean to remove the extra line in the comment "called under
-netdev_lock...". Sure, can do. But needs a tiny bit of a rework to
-make sure we only assert if p->mp_ops is actually valid. Thanks!
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
---=20
-Thanks,
-Mina
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] hsr_forward_input() (net/hsr/hsr_forward.c:888-958) segments
+  every readable GSO skb from every port type.
+- [Low] Two drop sites now count drops of input from the same port
+  differently.
+
+--
+
+net: hsr: segment GSO before per-frame forwarding
+
+This patch adds hsr_forward_input() as the single entry point for master
+TX and for frames received on any HSR/PRP port. It segments readable GSO
+skbs in software, and each segment then takes the per-frame forwarding
+path, with seqnr_lock now taken in hsr_forward_frame(). NETIF_F_GSO_MASK
+is also removed from the master's hw_features.
+
+> diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
+> index 44f6d9c83180a..de820b8e21005 100644
+> --- a/net/hsr/hsr_forward.c
+> +++ b/net/hsr/hsr_forward.c
+
+[ ... ]
+
+> @@ -794,3 +797,162 @@ void hsr_forward_skb(struct sk_buff *skb, struct hsr_port *port)
+>  	port->dev->stats.tx_dropped++;
+>  	kfree_skb(skb);
+>  }
+> +
+
+[ ... ]
+
+> +/* One count per rejected GSO input on its entry device. */
+> +static void hsr_gso_drop_stat(struct hsr_port *port)
+> +{
+> +	if (port->type == HSR_PT_MASTER)
+> +		dev_core_stats_tx_dropped_inc(port->dev);
+> +	else
+> +		dev_core_stats_rx_dropped_inc(port->dev);
+> +}
+
+[Severity: Low]
+Should the two drop sites for input from the same port use the same
+counter?
+
+When a GSO aggregate on a slave or interlink port is rejected, this
+increments the core rx_dropped counter on port->dev. When a frame from the
+same port fails fill_frame_info(), it still goes through the existing
+out_drop path in hsr_forward_skb():
+
+out_drop:
+	rcu_read_unlock();
+	port->dev->stats.tx_dropped++;
+	kfree_skb(skb);
+
+That increments the legacy tx_dropped counter, even on slave ports. On a
+slave NIC that implements ndo_get_stats64, dev_get_stats() reports
+core_stats but not the legacy dev->stats counter.
+
+So whether an HSR ingress drop is visible, and in which direction it is
+counted, now depends on whether the skb was a GSO aggregate.
+
+The new rx_dropped accounting looks correct. It matches
+__netif_receive_skb_core() and the rx_dropped counting already done in
+hsr_forward_do(). Could the out_drop path in hsr_forward_skb() be changed
+to count the same way?
+
+[ ... ]
+
+> +	/* features = 0 requests full software segmentation into single
+> +	 * wire frames; tx_path is true only for locally generated
+> +	 * traffic on the master.
+> +	 */
+> +	segs = __skb_gso_segment(skb, 0, port->type == HSR_PT_MASTER, 0);
+
+[Severity: Medium]
+Does this lose GRO for aggregates that never need a software tag, an RCT
+or a local sequence number on any egress?
+
+hsr_handle_frame() now sends every readable GSO skb from a slave into
+this path. Here it is segmented with features = 0, and nothing checks
+first where the frame will go. Two cases never seem to get tagged in
+software.
+
+The first case is PRP SAN traffic received on LAN A or LAN B. PRP has no
+invalid_dan_ingress_frame hook, so untagged SAN frames reach
+hsr_forward_input(). prp_drop_frame() never forwards LAN A to LAN B:
+
+	if (prp_is_lan_dup(rx, port))
+		return true;
+
+handle_std_frame() only numbers HSR_PT_MASTER and HSR_PT_INTERLINK
+input. The remaining egresses are local delivery and the interlink, and
+both get the untagged frame via get_untagged_frame().
+
+The second case is HSR slaves with NETIF_F_HW_HSR_TAG_RM. In-tree these
+are icssg_prueth and xrs700x. Both also set NETIF_F_HW_HSR_FWD, so
+hsr_drop_frame() takes this branch:
+
+	if (port->dev->features & NETIF_F_HW_HSR_FWD)
+		return prp_is_lan_dup(frame->port_rcv->type, port);
+
+icssg also uses napi_gro_receive(). Its frames have the tag removed by
+the hardware, are GRO-merged, and are then only delivered locally or to
+the interlink.
+
+Inet GRO cannot merge PRP frames that carry an RCT, because it flushes
+when tot_len != gro_len. So these SAN or de-tagged aggregates are exactly
+what GRO produces on member ports.
+
+Before this patch they reached netif_rx() whole in hsr_deliver_master().
+With features = 0, skb_segment() runs with both sg and csum off. It
+copies the payload into linear segments with skb_copy_and_csum_bits() and
+computes the L4 checksums in software. Each segment then goes through
+netif_rx() separately:
+
+hsr_handle_frame()
+  hsr_forward_input()
+    __skb_gso_segment(skb, 0, false, 0)
+    hsr_forward_frame()   /* once per segment */
+      hsr_forward_skb()
+        hsr_forward_do()
+          hsr_deliver_master()
+            netif_rx()
+
+Is this RX cost for locally received TCP on these ports intended? The
+commit message mentions a performance cost only for the TX hw_features
+change, and the Fixes: tag means this would also go to stable.
+
+Could segmentation be limited to cases where at least one egress actually
+needs a per-frame tag, RCT or sequence number?
+
+> +	if (IS_ERR_OR_NULL(segs))
+> +		goto drop;
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207213652.1989-1-xiexinet%40gmail.com
