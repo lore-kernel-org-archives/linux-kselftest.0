@@ -1,49 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796871609;
-	b=npfn6hokxtybATjtU7JwQ/8tnj/KlWwuILw3gakShdwzbo9F8aUhgddWOIo7a7KfNOY8
-	 Qr5CCemJaPIDAy5HNjUZphIMO/pjXwwpVS3W09V9LoqMqOXw7D7DgkOcnpjqce/cYf5xW
-	 NPIHOLrAiqwydR3OWjGDIUY5cKo/8Qf8+ef1Btii/UZ6nygFkdR/2xfmBTiMveZji1LT7
-	 RZLn0tp6MBoG/mWMuHOwG2OLFqOnVQpCrlPeCDsZVloYEyiBL2kn3zHJ3gQfV7cC028rO
-	 /s3sAF9Oy/LvDB3y3e1BwHPFt0jDI2UDiPyvh1uB9EZ3XaqKtKKmVXcCfnc5Xq03lIA==
+	t=1796872044;
+	b=SapcByn1elqrClreVmn669iYR1sVxZVH2mURPHHWjdQ/d6FuyJsRyJ/y/CE5CLtfrA5O
+	 ikRrwPZJldm2i8Ux6QgZqpM0yPRxigaHDDLNzLd71kZYFLMSwki6zgDT83odTrAjRGbE1
+	 eOOHWiCNOLQ8XKW/E06n+Ibkv0ADAlgYuF5HBOsxpO6Fb/AeMpogkKjFSSxDEK/JQLrhF
+	 aB2xBKWFV+gYwKwZhLG3V80lYLQrs/KUKTRdgc5srD8vX2RsAGYEnSosBidPvWV8AFUp4
+	 PlsWi+hWAzYpcQmpfcVmqYoaqbZHeuMt8Oj6Z/CcESKHcFgbU82Me3kzgdCNW6c1WHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796871609;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=CEKpgDO8m1FnXd2WR92KYc3OuZz++TG/+KNPF29uDSc=;
-	b=MX2dnfJePxzNaD2eIkgt0HQrA2VbSzq2NLnPUjhbr+A6DuOpaLlJQey5dAmb3B1NWwmo
-	 pm4HX2CwWzoKi52Iw4EsuKzbP1XDk1YiT6w8n9fMpq145Ap/C9upkHg/TQb/K0OP77PIL
-	 bgWmgl2WhrAZlQS19Vrtw9RConiLUtXgZi7QLTF2KKNzS09ODHZ84D2YeX4lkDmBkR6mP
-	 ZCTAh7dQobbGymKUUuHWNsNS8yUT9iPuQiYlPtBs/Xt6SCkGjS0XPe/z+VBUiBE4ioyGv
-	 JGjgsB59XQ1u7zFEpmTMCAod/wDDwqje7bHFL3xkE6UgCJPWbMRdMEEJH/nxQcQ/NYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872044;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=jmW8QclylOHNzPMe5j8igmxWcnorXxjGoC9uEoxgWxs=;
+	b=BwlVDl8caLxVguijU+6pmPVTO+ceA6Sjn59ymUDLx/75Y1wvqmHpipTApQ+cH72Y0a6n
+	 wb/lrfuoRm09F/ER6GcegJpcidzm5OlscTEj7zMYn50ELfWCk5YxwF5skCRKqL73P4CMq
+	 0iIPbqKzCRLlKJXrQh/PYRTY51183IZiupvrFL9sZeAv0xPIDer1iU2g0i6ItIPcyQcmv
+	 OQf+838ooMoqUf7BN+zpM7XQ5O/+fFvqnj0SagreorENwvAdh7h7+wb6PYx+4i5P7QmPD
+	 w/gLdxxjeXMXlk7sSIUkgbLTGHKnHGIYuYN489dfI4KxT5qXy0QnYhxQY3pt8m4b1Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ck/8vjcG";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fOcV+svE;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16740606A31A;
-	Thu, 10 Dec 2026 03:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C588B606A31A;
+	Thu, 10 Dec 2026 03:07:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C588B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ck/8vjcG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A288B1F0092B;
-	Thu, 10 Dec 2026 03:00:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796871608;
-	bh=CEKpgDO8m1FnXd2WR92KYc3OuZz++TG/+KNPF29uDSc=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Ck/8vjcGwwxfoUpQSApCgExE0E9ekIEWxo0BdX6OQj8cR0bn4M39jbWUMeaunJdWS
-	 32tzw7e19h5RlNGBj4KIa8hob3LfMSvgluyuv4boSwuw+76adlvjcx8tFdTZDG5nHf
-	 lutLneWnWJHKLlHvzuOwZmZl0357wthFaK++K9BxLTrxRa1U5eCwom8P1XwqzjCGM8
-	 pkQsoxK0RN0t8lfv18zo5TFFwK91hIYDkXiDpSbvEnT6geT8QsBS1H23EjTKKafft2
-	 MHcJPnxF5D7wbbITEcNCPewC44JxE6vGFg7bYECiAMuSUix1ZwZIFc0EsMVxNcnDov
-	 7ZbSn6WsxXtHQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96D52380AADC;
-	Thu, 10 Dec 2026 03:00:08 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fOcV+svE
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id BFA3840E0277;
+	Thu, 10 Dec 2026 03:07:21 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id c-TRkCzBCCOT; Thu, 10 Dec 2026 03:07:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796872039; bh=jmW8QclylOHNzPMe5j8igmxWcnorXxjGoC9uEoxgWxs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=fOcV+svE00JBF54my4t+jNSrl01Syb5nSUtdvdOW7mhWE+v2sPtGPRn+Hlb9N36ap
+	 uJit21QNZJWLxDfQI2GNAH09rZnXV2hvbMIyGZQUvGOdndyHaJA6Z9lbOX5vkgcL/4
+	 2oPyDuqu6SPhuYezm/+0Q2a737HgAfiOqzQe4AUrYFmdPFRz+G3wtIW4YG9uadAXUe
+	 kml+fQ5lffgChIpLL+rGM0Qr7EAPsojwZIudv5lzrNmFRaBRUiod7n4ageqdPkeHXq
+	 JEefoWGxKalmw7HpQD+0pexBGW4qo7LipxbliQZl3GXGuCTm+ZK/kDgO5VeUpTPZLU
+	 F3eJCjWNUVeN5vqxm3LAFdJXQKxR5CJIAyibdy4Skp9xuABoJf11BL9aw7cp6CY4kY
+	 BXqnUqL3cMmabr3RK/ZNvgNXnflqqbs/E/aMMg4vM99rTs+BwuAHqL0XGwu9ugfO/h
+	 hinWFXnFdY9S3rNoFChbgIAf/mrtQEG5TTbvJszAQ1mhgq4eTjoUb1xui2whX8ClEu
+	 sXQ0uoxMlvN+6itjyAemmw4Q3QZWNEU6mPPMVt6eZtKnpDHZFudeKpQ81AwpWJ+VnL
+	 fSJSimF+dHTPsRfNFyVNDnflgCrfkPEbkbTOf8tYbZgYcMkXrcLwBWbwzLCuTyT6qN
+	 BJ7Wge07TYxXNEeR5PA3nqPw=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id A9BE140E0222;
+	Thu, 10 Dec 2026 03:06:17 +0000 (UTC)
+Date: Wed, 9 Dec 2026 19:06:14 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Chris Down <chris@chrisdown.name>
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <axoVBuk0ugHqkcgv@chrisdown.name>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -53,55 +119,33 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v7 0/6] seg6: add End.X PSP flavor support and
- selftests
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179687160739.2786819.3925300199587570861.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 03:00:07 +0000
-References: <20261207-srv6_flavors_endx-v7-0-915f36aaaa35@kylinos.cn>
-In-Reply-To: <20261207-srv6_flavors_endx-v7-0-915f36aaaa35@kylinos.cn>
-To: Hangbin Liu <hangbin.liu@linux.dev>
-Cc: andrea.mayer@uniroma2.it, andrea@common-net.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- shuah@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <axoVBuk0ugHqkcgv@chrisdown.name>
 
-Hello:
+On Wed, Dec 09, 2026 at 09:57:10PM -0500, Chris Down wrote:
+> Anyway I think I've found my first kata, and it mostly involves sitting on
+> my hands for a week and staying away from the send button :-P
 
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+Oh, look, someone is sitting on his hands. How about you do some code review?
 
-On Mon, 07 Dec 2026 09:25:10 +0800 you wrote:
-> This series adds End.X PSP flavor handling in seg6local and extends the
-> SRv6 selftests to cover it.
-> 
-> Patch 1 splits the final forwarding step out of end_flv8986_core() so
-> RFC8986 flavor logic can be reused outside the End path.
-> 
-> Patch 2 uses that to add End.X PSP support through the same
-> end_flv8986_core() path.
-> 
-> [...]
+Just find a patchset on lkml - there's no shortage of them.
 
-Here is the summary with links:
-  - [net-next,v7,1/6] seg6: split final End process out of flavor processing
-    https://git.kernel.org/netdev/net-next/c/271cff32fdb8
-  - [net-next,v7,2/6] seg6: add RFC8986 flavor support for End.X
-    https://git.kernel.org/netdev/net-next/c/5bbf4a9ce3aa
-  - [net-next,v7,3/6] selftests: seg6: move SRv6 End PSP setup into its own helper
-    https://git.kernel.org/netdev/net-next/c/e5b8bdef4a42
-  - [net-next,v7,4/6] selftests: seg6: explicit cleanup for SRv6 End PSP test
-    https://git.kernel.org/netdev/net-next/c/530fefa0a0e2
-  - [net-next,v7,5/6] selftests: seg6: verify PSP flavor on the installed probe route
-    https://git.kernel.org/netdev/net-next/c/563f27592a8a
-  - [net-next,v7,6/6] selftests: seg6: add PSP flavor testing for SRv6 End.X
-    https://git.kernel.org/netdev/net-next/c/35865aa45ea4
+Good code review is the rarest thing to get in the community, the most valued
+one by maintainers who are drowning in patches and the most unthankful and
+most important work at the same time.
 
-You are awesome, thank you!
+But maintainers appreciate it a lot and reviewers learn a lot while doing so.
+
+I wonder why no one wants to do it but they all send patches and constantly
+ping when the handful of drowning maintainers will review theirs.
+
+Now imagine if all submitters would review too...
+
+One can dream...
+
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Regards/Gruss,
+    Boris.
 
-
+https://people.kernel.org/tglx/notes-about-netiquette
