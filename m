@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861467;
-	b=VvOvDWVElcV0iagJh0M8TnRrxsCIGzeRXsHb12ZxhKyRH7yqU44w11dANnNCgJ4ToTiN
-	 IRSBU0cjTrBDmzgqvr9dYmAQclO3i5socPeYarl2CC7xORfJpqnw3uA7oivKli3UzNK5j
-	 ya+IEww3FcrEzFJ/nWxTAAm5j/0k3GDNCd6ydtAsPJHKcBqINd5UdMx7naWxmmIzqrjRY
-	 ej5p7OfNBSzeu7T5oWLeEuF+/a7kI5T4fDZO2Ebn25kxBWwCJJlvvSx6SnKIU+QPuI+l8
-	 KsHublaAlxk2SC56aMp8V6I/lIa0nKQBUCcp4hhmjREXMWgJYa7B9ZLWaGaR6OATqXQ==
+	t=1796861462;
+	b=01D7Bkdf98WxXrxbzu1Uw6kQbE7mTDjhkPhwA5LzEQHszHnZFCxKYKHmo5d3EnEX4yj0
+	 luqz1UV20PJFMTEVA+eG+onQPraJTjSF97PwK5CNn2uWnubhvk3iPW7qvsFjysnCz1TmB
+	 z1myLfRenxN49VrvHZDrcfAIzIBjVJyKCFEyAsDo/VhwkZKD1KLoHzaHhIZXBHQVc78Xc
+	 nsazK5fH91991xCffIZPUxFCf/xnL8hu7BKT5oR+mkgsHVifqsqac36tS1HcRXKV2IMZm
+	 3t59RZtclJ5/6EOcdDJAhXju6/44udZnyB8FYcLnt1mpWvgwg6AWthYts47TPyNCF9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861462;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=FFpB/W3qqLNQVtnFH7BKmqmBJGmgeTOji+frumau6To=;
-	b=DPUlcd/rw8FAUM8Dr7RORtMBk0AzLLpc62C0XJ8hnvM3weYkESJKhItfQigorxN9Im3V
-	 zq4F098blfb6lW3ysbinWg8HRC/k3Gq/XuzfXjq072PTO1i7Keo8fMMoxPuufitLkf5Mo
-	 5m9I83zU+SwNziPShM2BotA+xN9Nx+7Tl6kAFjPsDA2pG9RgnoR6TKy/KhVjgjdxvbftl
-	 xN61d41vgWFvBLPuCaAPhHXTZzxsznL3CpTShVgaFmUFHi+GJP6HCcxOM4qJHfxIDKWrE
-	 FP+1NqJOpZVc5JXm2K+pFv9r64h3RiOfUrYJjCQiZA18bFpUaSW1sF9l9OaEmgO8Dpw==
+	bh=+dgkd7/Djzu7ZuXEXZxdsRXHoPscxV+TVsR6hERoC3s=;
+	b=SOTFQy28sIv2At133bx+p/sRzQ9PXveS5I9lweCZe4dpx8B/Xg0IVHBWOJvUjWCF18nP
+	 nT04pY5H1cpGtQ/xSU7LlC0YrWnMc7Lj7DPdnj2sZG8cvKXl/DBgstDbbRBCYkvnNQgiu
+	 5qXaMx45Svdz8+Go+Rs2RqSypKeLfErn46iyEFi38S97ozPYP8JRMtYnIEdcBuZD9SRMI
+	 pdpPNCZeQ7rRu1OAxAREhQpmDJiG/JcJ4sg+FG5vwLGzWRKIfvYsh8zYtwD3o5gkECOiU
+	 t3VcG8eTk5Pq5gEEAgkO+G9lmp/3Jinknyyb4ujz0WKmHWblalTACN8xv7tLqQ0dBKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fr2DIaYV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Du11C1m8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 588D9606A334;
-	Thu, 10 Dec 2026 00:11:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58908606A32F;
+	Thu, 10 Dec 2026 00:11:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fr2DIaYV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDD0D1F00A1C;
-	Thu, 10 Dec 2026 00:11:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Du11C1m8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9D6C1F00936;
+	Thu, 10 Dec 2026 00:11:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796861466;
-	bh=FFpB/W3qqLNQVtnFH7BKmqmBJGmgeTOji+frumau6To=;
+	s=k20260515; t=1796861461;
+	bh=+dgkd7/Djzu7ZuXEXZxdsRXHoPscxV+TVsR6hERoC3s=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Fr2DIaYVnR7D6ysbz2Yflg3Qy1PC/aSSD5S9sgc+KPSETGoEgGraT6nhSNqEMoVjK
-	 Ec8uPmJpzCMMLIcuukkfM4N8tEduqfJs6FXStqCGwzT17Ombf9gKXLaNCTy5lsdMB+
-	 XhnFwZIFR1urlSTiY5TKyX5PQTFUILZl8sAud6W+DVLDCfxKYsNU8lFYVE8L6KfP30
-	 EwTbjQtlktXnSsYzRQ4NObKh+8MoJLmFjfGRCekHomTwXLeUqADeqMAXLPaS5XGjfi
-	 U6OzqtJ1UbZVA6AxN9W1TBhUoSNOTf3ij/jc/nJX+NaDewfmFBuygB2L0Y1Zp6WEIl
-	 znhzJaA/WJT2A==
-Subject:
- Re: [PATCH net-next v7 14/14] selftests: dpll: add reference leak tests
+	b=Du11C1m8J2eDislt8bdhf8EUgGn0+/YZHhaulgvnJv5tzED4FqXH3yjH2WuL77k71
+	 N0+epdCaBIHU0WfhlKtoNDNK+GCaN/iOOHnXS85y0QzqFCqpWaxBR6o9a3IzandlDN
+	 q+XbERjAQdvnVRvfJC3jQNzWaKWdDWUm686IsM0FjAmyXeJu/ucVCSoPGVa5leBiQg
+	 VK+wIUry6NGgmJEm3C+nZ9TyhjqVcX2Cjc9m17MDKQ22BdQwB3rO8uocoJMMIk8yTS
+	 AJXh1TVjKYWiMjbjE8ncx1lzTkREba7UBMh67NnzKDHkJe078Q6zE71oQ78Wli+Bt7
+	 RaIIxYulM38/A==
+Subject: Re: [PATCH net-next v7 07/14] dpll: dpllsim: Add support to get/set
+ priority on input pins
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
@@ -50,11 +50,11 @@ Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
  ivecera@redhat.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Thu, 10 Dec 2026 00:11:05 +0000
-Message-ID: <179686146543.3148.3674650203658850519@kernel.org>
-In-Reply-To: <20261207120849.1074905-15-poros@redhat.com>
-References: <20261207120849.1074905-15-poros@redhat.com>
-X-sashiko-severity: Low
+Date: Thu, 10 Dec 2026 00:11:00 +0000
+Message-ID: <179686146032.3148.9507926800455684344@kernel.org>
+In-Reply-To: <20261207120849.1074905-8-poros@redhat.com>
+References: <20261207120849.1074905-8-poros@redhat.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -67,83 +67,108 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] __dpll_ref_tracker_note_changed() in dpll_lib.sh creates a per-
-  entry temporary file with mktemp…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] dpll: dpllsim built-in THIS_MODULE collision causes dpll_priv
+  type confusion
 
 --
 
-selftests: dpll: add reference leak tests
-
-This adds helpers to dpll_lib.sh that take a snapshot of the ref_tracker
-debugfs entries of DPLL devices and pins before a test runs. Afterwards
-they report any entry that is not in the snapshot and still holds
-references. A throwaway probe device checks that the tracker works, and
-the probe plus a leak check are added to dpll_stress.sh and to a new
-dpll_reftrack.sh.
-
-> diff --git a/tools/testing/selftests/drivers/dpll/dpll_lib.sh b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-> index 8ee89a3fa4298..0668bdd286dc0 100644
-> --- a/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-> +++ b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-
-[ ... ]
-
-> @@ -861,3 +879,407 @@ dpllsim_setup_standard_device()
-
-[ ... ]
-
-> +__dpll_ref_tracker_note_changed()
+> diff --git a/drivers/dpll/dpllsim/dpll.c b/drivers/dpll/dpllsim/dpll.c
+> --- a/drivers/dpll/dpllsim/dpll.c
+> +++ b/drivers/dpll/dpllsim/dpll.c
+> @@ -144,11 +144,43 @@ static int dpllsim_pin_state_set(const struct dpll_pin *pin, void *pin_priv,
+>  	return 0;
+>  }
+>  
+> +static int dpllsim_pin_prio_get(const struct dpll_pin *pin, void *pin_priv,
+> +				const struct dpll_device *dpll,
+> +				void *dpll_priv, u32 *prio,
+> +				struct netlink_ext_ack *extack)
 > +{
-> +	local file=$1
-> +	local entry name content hash tmp rest changed=""
+> +	struct dpllsim_pin *sim_pin = pin_priv;
+> +
+> +	guard(mutex)(&sim_pin->dev->lock);
+> +	*prio = sim_pin->prio;
+> +	return 0;
+> +}
+> +
+> +static int dpllsim_pin_prio_set(const struct dpll_pin *pin, void *pin_priv,
+> +				const struct dpll_device *dpll,
+> +				void *dpll_priv, u32 prio,
+> +				struct netlink_ext_ack *extack)
+> +{
+> +	struct dpllsim_pin *sim_pin = pin_priv;
+> +
+> +	if (prio > DPLLSIM_PIN_PRIO_MAX) {
+> +		NL_SET_ERR_MSG_FMT(extack, "Pin priority must be in range 0-%u",
+> +				   DPLLSIM_PIN_PRIO_MAX);
+> +		return -EINVAL;
+> +	}
+> +
+> +	guard(mutex)(&sim_pin->dev->lock);
+> +	sim_pin->prio = prio;
+> +	return 0;
+> +}
+> +
+>  static const struct dpll_pin_ops dpllsim_input_pin_ops = {
+>  	.frequency_get = dpllsim_pin_frequency_get,
+>  	.direction_get = dpllsim_pin_direction_get,
+>  	.state_on_dpll_get = dpllsim_pin_state_get,
+>  	.state_on_dpll_set = dpllsim_pin_state_set,
+> +	.prio_get = dpllsim_pin_prio_get,
+> +	.prio_set = dpllsim_pin_prio_set,
+>  };
+>  
+>  static const struct dpll_pin_ops dpllsim_output_pin_ops = {
 
-[ ... ]
+[Severity: Medium]
+This problem was not introduced here, but the new prio callbacks make
+it easier to reach, so I am raising it on this patch.
 
-> +		tmp=$(mktemp "$DPLL_REF_SNAPSHOT_PREFIX.$$.XXXXXXXX") ||
-> +			continue
-> +		if { [ -z "$rest" ] || printf '%s\n' "$rest"; } > "$tmp" &&
-> +		   echo "$name $hash" >> "$tmp" && mv "$tmp" "$file"; then
-> +			changed="$changed $name"
-> +		else
-> +			rm -f "$tmp"
-> +		fi
-> +	done
+dpllsim_dev_deploy() and dpllsim_get_pins() pass THIS_MODULE to
+dpll_device_get() and dpll_pin_get(). DPLLSIM is tristate, so with
+CONFIG_DPLLSIM=y THIS_MODULE is NULL. The same holds for any other
+built-in DPLL driver, such as zl3073x.
 
-[Severity: Low]
-Can a SIGINT or SIGTERM leave this temporary file behind in
-/run/dpll-selftest?
+The dpll core matches existing objects on clock_id, index and module.
+If a dpllsim instance is configured with the clock_id of a built-in
+hardware DPLL, it is handed that driver's struct dpll_device and
+struct dpll_pin objects, or the hardware driver is handed dpllsim's.
+dpllsim_clock_id_in_use() only compares against other dpllsim
+instances, so it does not catch this.
 
-Suppose the signal arrives after the mktemp and before the mv. Bash runs
-the INT/TERM trap of the script between commands, and that trap ends with
-exit 1. Neither the mv nor the rm -f here then runs.
+Suppose dpllsim goes live first and the hardware driver probes or
+rebinds afterwards. dpllsim's registration is then first on the list,
+so dpll_priv() returns the struct dpllsim_dev. The hardware pin
+callbacks receive it as their dpll_priv. For example,
+zl3073x_dpll_input_pin_prio_get() is called from
+dpll_msg_add_pin_prio() while the pin create notification is built.
+It casts that pointer to struct zl3073x_dpll and takes zldpll->lock
+on it. That is type confusion and can corrupt memory or oops.
 
-The cleanup the trap calls removes only the main snapshot file:
+In the opposite order, dpll_device_register() overwrites dpll->type
+with DPLL_TYPE_PPS on the hardware device. dpllsim then reuses the
+hardware pins and their properties, and the properties and
+capabilities it built in dpllsim_pin_props() are dropped.
 
-    dpll_ref_tracker_cleanup()
-    {
-        ...
-        if [ -n "$REF_SNAPSHOT" ]; then
-            rm -f "$REF_SNAPSHOT"
-        fi
-    }
+Triggering this needs root and a colliding clock_id. However, the
+clock_id is whatever gets written to configfs, so a test setup can
+hit it by mistake.
 
-The commit message says that "a later run removes whatever an interrupted
-rewrite left behind". The sweep in dpll_ref_tracker_snapshot_file() does
-match refsnap.<pid>.*. However, that sweep runs only from
-dpll_test_ref_tracker_probe(), and only once debugfs and the ref_tracker
-dir are available.
-
-Could dpll_ref_tracker_cleanup() also remove
-"$DPLL_REF_SNAPSHOT_PREFIX.$$."*, so that a run removes its own temporary
-files on exit?
-
-[ ... ]
+How do you want to handle this? One option is to restrict DPLLSIM to
+being a module, which gives it a unique module pointer. Another is to
+have live refuse a clock_id the dpll core already knows about. Would
+either of those work for you, or did you have something else in mind?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207120849.1074905-1-poros%40redhat.com
