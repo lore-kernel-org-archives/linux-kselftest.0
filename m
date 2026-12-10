@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922225;
-	b=PVm7b121K/W04clIlwDBoCje6KI6t4P6GkBahT7S7OQp6pNMdbFnYR6Y09xzsae3VOgg
-	 tsDIKltBOaLnt3Ye8slCRuULwXNqy+F6EyOBU5nEI76o4IMxbXXEmZHDfiZkgoEe0uLZL
-	 AhGGyrwnLcq9li5dQ1KMs6++L0KrMKSm3ZJ8Yi/PIO5jMoDsj0fHe53TvtNIESMgsVYKJ
-	 luNUm5+oPefblw2NMicavB2DmO0QYyOP/o6XprkaxsRuhCnbt0WyVOZx4LUgCTsg/g510
-	 2MDZhFds8QzUSmZIOlMoeLzClMfMISVtmrAkO8aoXVoNMBZWIT9DTm1RPqeqFH1tg7A==
+	t=1796922254;
+	b=ArD62CTTjYKvVoMlsyfvFsQHoSCRu974IUO+Cg8Xe7XEOI1BdwUbsXIgTunakXaMDDwq
+	 w4Py85Z4FI8NtG0jXd8xmITUay/E3iRXzD3WFmMAZY2luKBFUWtJVsThKwyGcJMnQt5ZN
+	 fI0WBUMgmmsLhTgMAafcWTKU4/PEJzxJa/vV/4kslbS3FR2UkN15sK6QLcB/yd3U5JmyQ
+	 ZDU2u5CXtd6J9hPlFBgiT8eg8Ic/Iq5O08L0AyDirGnQgJrgEpBnF6rXfpTRHYonh++Bv
+	 KCvfGQQF6V+otMrdbpV7Oaq8gh/oQfDnzB4496P5SeMcE2v9cJ72Zjo9PlDOS8t1NAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922225;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=XJY78+A7NYijawZtTmUDDJdQdK7Lcd1Ow5oPpvK0I4A=;
-	b=lwPwmmAzDn5TTGf296xU4iJ+MKk+crzVAwh7y4EUSGAap7qJ2SBnECRCOyUo6sP3vrVL
-	 NAhtRtKZ9OM8aelhirZ+gXBZufy0P2voOOGrrGv6T5Nxv1ViUAUmpfSAsdmM45FuZo3gX
-	 e9N/zn3AYAgyPJCH+inPOadLCXVJIYToak+wNt7UqMjZKOgFp5Dotl3drqpE0XKNqz+q2
-	 LFjG45DGH23q1ZT9hxRQODz7TD13GDABOCo8dycXz5dWnpMxTI/ipqyiyP3ZOLdWA7/aT
-	 hqSv0OPeIgZoMIX4W2tj678Nr5YdIvcodSu6AcF0QFVw3vJtSS0q2cr8qfPKgTUoZPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922254;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
+	 References:From:Content-Language:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5FK0PhShBreRel4cFJuCYMwhKtbchB3+z9ZKpMGYJWI=;
+	b=TZZTSw8NMQzzGVRusPgwnKF/+EAdvfDFhdsrUtE1W4XUWRKMHzl7VVrWK2YDVt0BSVJK
+	 scRnBzhGMOC8ZJamtXVr7Ild4onYEAQRQRFKhJoVCGw8ebw6VVuo+mkw32S1AoNtpv/la
+	 qE1awopKB6qX0rOE05FLqhetuHo+nEUzQn3rEJFcYTUUdCCHTfoQdQqv3YArm2yTtjYvV
+	 pBHO1eSskeT+VawAwALdhrjzL98KDpo+dezmPGzB1pQwy5WtMPXklo9azrZERiyxI8i26
+	 LdnONBDBKOdMmxhzakjO+TbIshCkbVMa7Ps3Ux2VYCp0+TvNzupcb1p4d2YKNJax02A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wl8ogZw5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=6wind.com;
+	spf=pass smtp.mailfrom=6wind.com;
+	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=hEtmbAAA;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F05606A31D;
-	Thu, 10 Dec 2026 17:03:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 298A0606A325
+	for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 17:04:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 298A0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wl8ogZw5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FACD1F0092B;
-	Thu, 10 Dec 2026 17:03:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796922225;
-	bh=XJY78+A7NYijawZtTmUDDJdQdK7Lcd1Ow5oPpvK0I4A=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Wl8ogZw5eH6qAvkX6u5sQ/cbLhxslk+zYbLwJ994grythRy3Y2pvSLAFM7kFpdEEZ
-	 nd2RxrPxOgE3BMoDasBcXBhtpxRRkq+csbKxWb3dq2jgV+Q+wQU3CoYz1uHnMEDrub
-	 ql9n2rPUxvff0bWdPL5oVJE7mBHmaOg3EF1dsJj2UsK2BvPtAEfvOooKX26pRnIi01
-	 5ZbqBnv03RDauRxcxrqvWRZGUvPz6xb3W8fdva/5rpl9RbKvnC9r4g9TDVZyKqh9X6
-	 q+UDgU7zthtsWE7XyNNH1ajuk373hkPP/hcRjArQ+sTiCRYGmwabWG+pkfMB6+nmXv
-	 H81uSkEmNtorA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xbhYU-00000009k4V-2taO;
-	Thu, 10 Dec 2026 17:03:42 +0000
-Date: Thu, 10 Dec 2026 17:03:42 +0000
-Message-ID: <86tskluky9.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Jia He <justin.he@arm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	nd@arm.com,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Dan Carpenter <dan@pereq.eu>,
-	Yao Yuan <yaoyuan@linux.alibaba.com>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Fuad Tabba <tabba@google.com>
-Subject: Re: [PATCH v4 1/3] KVM: arm64: Initialise vCPU state before vcpu_load() in KVM_SET_VCPU_EVENTS
-In-Reply-To: <20261210123934.3405409-1-fuad.tabba@linux.dev>
-References: <20261207142851.3709151-1-justin.he@arm.com>
-	<20261207142851.3709151-2-justin.he@arm.com>
-	<20261210123934.3405409-1-fuad.tabba@linux.dev>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=hEtmbAAA
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb5e3cbf45so34895e9.1
+        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 09:04:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=6wind.com; s=google; t=1796922251; x=1797527051; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=5FK0PhShBreRel4cFJuCYMwhKtbchB3+z9ZKpMGYJWI=;
+        b=hEtmbAAAFtN0VVAvrg/Jr90f34PtgJL/xoZxFxyAyeeXRjS4lGrfQyLa4EyC/goMzp
+         SfCZwnb/biLdVavKQUwBzzUadSP9tK0SvbqckqEOsTADs122HfZ3VeSCyAfW9R2+6StA
+         fnQKRCV6S/M4jJzLKgLEXX7ICEHg2F7gk1MuAEC2iGY9Q8J7LfZChSwrwew+eO5y8AUM
+         2hkPsM2JjI6C0XLbmgcjcNOZFeLWFwU3fQSdnmNQeyI6HtOjsf/uHSkcfRL6z5fYnYR+
+         Smv+f6GIxLtPRuR1ab/kARH3bv0GTZfkSw7UU5wBhrVJXTGRTKdTsmi6qGuunoHK2GWn
+         puvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796922251; x=1797527051;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5FK0PhShBreRel4cFJuCYMwhKtbchB3+z9ZKpMGYJWI=;
+        b=nX+WJHWQFzV+ofERdFUnjJp8wtN33LwAKmtb61AmkZ5GpQrzA3RaqMxDM9jf2izuHL
+         hxPXmaOnvnS3S2AWHPTBzmSVPaM6Bobqgw/L08xETGAfPovu8I0GdGYfGtZgC4yZ1zVF
+         4UdReC3Jr1JXZAIkUKdAMXuSO+KuACf9NNIRQXqTCCG2hdI5OyqaZmX0y/f9BsxYXRts
+         SKe2P+fc9CxtRrW5ed2LxoPePPnry1YxuKbuKxWbodKI6JGag154FGDlCjI7Dqmz4KXE
+         dA+aozIkX8a9zLrkAuW+N4PEQrKK42EwTk7sPZf0g2EUAHUG/iHrTAOw+1Lht0f6eSnS
+         tFMg==
+X-Forwarded-Encrypted: i=1; AL+hErFlsRYNxKtT5xiUQwAjIdZkVcv0jSTEdD9lYcY7VfZxyMfQlehh6rwiKynriHgmuhIBN3sl4x0XzrN8Rw61XL0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9HKJO8ccRL3+wHh/Z9zQRO8yTZwnAQaJ7nt8qCm6H02WPykZMp
+	OWlrgxdHYpmvdPmNXWlse/3NDXErZrtQyjcncXO9o6qjp7F0DbT9zpMipldFav2keWo=
+X-Gm-Gg: AZFdTZdmaUFPoRPOJY/3Rab3uDp7PGw6qrNp2keOLwSNwdEgEQIYX0wxQe+bIepOWrQ
+	QAL3y6UlIrlKKBPjSGewxOPKbX6711GhQ+j1JfUjSBUqs7kKtiVSNnFCGc8SiaU0QRxODQba+ua
+	lvNgqgWq8VB9a7IYv3XN9S+TEfXhOsAD9akB+cTBq91TutBSiIGAXd+FrU09n/4C0Nxmj3phkXi
+	ZfvJs0Xfc7lXk0L9Za089hW5KSSlPFzfVHe5Zz+XOWRwIXmAoFGU2rWgKmYTeC//Qg0XjTUrKpM
+	/iDp/lU9/516wxXv7CVleuIprBkihHBnEZvuloRMLawhE1BBrfdcPMs4sEcnyllzys73c1EwT4t
+	9DoLxRI8ExB85TZ9rYvR17YqE48xY+byVTtNcR61pepZZbf7ySzlLG1K6YlfRc6ny/hZ0oubP7z
+	mkEYXBse3fAqDHM0Zx+47Noo/6tEO4B/G1evoHZCs/8tNPUFQ6/8vgBFPIiCK9KFwciSkklnC0k
+	FgRQdzbJyNARDWcXBua9yCnQnzZkZ49xBXrZlmetbfG9sgvZhUAug2EDrzSgs67WdpD77oBJylS
+	FqpRtcY2Yjd3ao89mbxAaO46RaGjwL34u0UriKD+iipw4gr6+YAIkfQDWwaMoxdL5OFJcKCGnzA
+	zkEgN5DeGHvrNqC6nW0FeucZ5jcw=
+X-Received: by 2002:a05:600c:5909:b0:4bb:7ad8:99f2 with SMTP id 5b1f17b1804b1-4bc277f7bf1mr405975e9.0.1796922251492;
+        Thu, 10 Dec 2026 09:04:11 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc26e64346sm2973835e9.0.2026.12.10.09.04.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 09:04:11 -0800 (PST)
+Message-ID: <b1864d32-e2af-496f-9526-131547dbc554@6wind.com>
+Date: Thu, 10 Dec 2026 18:04:10 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -91,120 +92,53 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: fuad.tabba@linux.dev, justin.he@arm.com, oupton@kernel.org, nd@arm.com, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, Sascha.Bischoff@arm.com, ljs@kernel.org, dan@pereq.eu, yaoyuan@linux.alibaba.com, weilin.chang@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, tabba@google.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Reply-To: nicolas.dichtel@6wind.com
+Subject: Re: [PATCH net-next 1/2] selftests: fib_nexthops: Reduce torture
+ tests run time
+To: Ido Schimmel <idosch@nvidia.com>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ edumazet@kernel.org, willemb@google.com, dsahern@kernel.org,
+ horms@kernel.org, shuah@kernel.org, linux-kselftest@vger.kernel.org
+References: <20261210114219.2103883-1-idosch@nvidia.com>
+ <20261210114219.2103883-2-idosch@nvidia.com>
+From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+Content-Language: en-US
+Organization: 6WIND
+In-Reply-To: <20261210114219.2103883-2-idosch@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 12:39:34 +0000,
-Fuad Tabba <fuad.tabba@linux.dev> wrote:
+Le 10/12/2026 à 12:42, Ido Schimmel a écrit :> The four torture tests run for
+300 seconds each, yet they do not
+> reliably reproduce the bugs they were added for. The control path loops
+> spawn an 'ip' process per command, so they only perform a few dozen
+> operations per second, and since the loops run concurrently most group
+> replacements fail because nexthop 100 was just deleted.
 > 
-> Hi Jia,
+> Instead, use a single 'ip' process in batch mode that replaces the group
+> twice and then deletes and re-adds one of its members. The second
+> replacement is needed since IPv4 only performs multipath selection when
+> the replaced group has more than one member. This increases the rate of
+> these operations to thousands per second and allows reducing the run
+> time of each test to 5 seconds.
 > 
-> On Mon, 07 Dec 2026 14:28:49 +0000, Jia He <justin.he@arm.com> wrote:
-> [...]
-> > In __kvm_arm_vcpu_set_events(), return 0 early when no exception is
-> > pending, validate the input before running the one-time init, and only
-> > run kvm_vcpu_first_run_init() and vcpu_load()/vcpu_put() for NV vCPUs.
-> > Non-NV event injection does not switch EL1/EL2 contexts or need loaded
-> > hardware state; for protected VMs, running kvm_vcpu_first_run_init()
-> > early would call pkvm_create_hyp_vcpu() and make pkvm_filter_vcpu_ioctl()
-> > reject subsequent KVM_SET_ONE_REG/KVM_GET_ONE_REG/KVM_ARM_VCPU_INIT
-> > calls with -EPERM.
+> Tested in a VM with 4 vCPUs (as in the netdev CI) by reintroducing the
+> bugs fixed by the following commits and counting the runs that crashed
+> the kernel. Both fixes are in common code, so it is enough for one
+> address family to reliably reproduce each bug.
 > 
-> For a non-NV vCPU an SError is only made pending, but an SEA is
-> committed immediately, so it depends on the init and on the load/put
-> too. Without the init, HCR_EL2.RW hasn't been cleared yet for a 32-bit
-> EL1 vCPU before its first run, and the abort is dropped. Without the
-> load/put, a KVM_GUESTDBG_SINGLESTEP step exception is taken one
-> instruction late, since kvm_vcpu_put_debug() is when the step's
-> completion at the abort's entry is recorded (HOST_SS_ACTIVE_PENDING).
+> 1. commit 90f33bffa382 ("nexthops: don't modify published nexthop groups")
+> 2. commit 563f23b00253 ("nexthop: Fix division by zero while replacing a resilient group")
 > 
-> Could you run both for an SEA as well, and update the api.rst text and
-> the comment above the init to match? e.g.
+>   Bug  Test   Before (300s)   After (5s)
+>   1    IPv4   10/10           23/23
+>   1    IPv6   10/10           23/23
+>   2    IPv4    0/8            40/40
+>   2    IPv6    3/7            35/39
 > 
-> diff --git a/arch/arm64/kvm/guest.c b/arch/arm64/kvm/guest.c
-> index 693e29b51bc14..f16bf17124e7a 100644
-> --- a/arch/arm64/kvm/guest.c
-> +++ b/arch/arm64/kvm/guest.c
-> @@ -790,7 +790,7 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
->  	bool has_esr = events->exception.serror_has_esr;
->  	bool ext_dabt_pending = events->exception.ext_dabt_pending;
->  	u64 esr = events->exception.serror_esr;
-> -	bool need_load = vcpu_has_nv(vcpu);
-> +	bool need_load = vcpu_has_nv(vcpu) || ext_dabt_pending;
->  	int ret = 0;
->  
->  	if (!ext_dabt_pending && !serror_pending)
->
+> Signed-off-by: Ido Schimmel <idosch@nvidia.com>
 
-I'll massage this bit, and tone down the api.rst comment (it has way
-too much implementation specific stuff) as below.
-
-Thanks,
-
-	M.
-
-diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.rst
-index 7c8f32dabc7be..108e622446d1a 100644
---- a/Documentation/virt/kvm/api.rst
-+++ b/Documentation/virt/kvm/api.rst
-@@ -1331,11 +1331,11 @@ See KVM_GET_VCPU_EVENTS for the data structure.
- Calling this ioctl on a vCPU that hasn't been initialized will return
- -ENOEXEC.
- 
--For a nested virtualisation (EL2) vCPU, injecting a pending exception
--performs the one-time VM and vCPU initialisation normally done on the first
--KVM_RUN, so VM and vCPU configuration must be completed beforehand. It can
--return the same errors as the first KVM_RUN, including marking the VM dead
--(-EIO on subsequent ioctls) if vGIC resource mapping fails.
-+Injecting an exception may require the VM and VCPU configuration to be
-+finalised, and therefore can fail if the configuration is incomplete.
-+This includes marking the VM as dead if the error is not recoverable.
-+It is therefore strongly advised to fully perform the VM init before
-+calling this ioctl.
- 
- 4.33 KVM_GET_DEBUGREGS
- ----------------------
-diff --git a/arch/arm64/kvm/guest.c b/arch/arm64/kvm/guest.c
-index 693e29b51bc14..dcdd07dd723cc 100644
---- a/arch/arm64/kvm/guest.c
-+++ b/arch/arm64/kvm/guest.c
-@@ -790,7 +790,7 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 	bool has_esr = events->exception.serror_has_esr;
- 	bool ext_dabt_pending = events->exception.ext_dabt_pending;
- 	u64 esr = events->exception.serror_esr;
--	bool need_load = vcpu_has_nv(vcpu);
-+	bool needs_load;
- 	int ret = 0;
- 
- 	if (!ext_dabt_pending && !serror_pending)
-@@ -814,9 +814,12 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 	/*
- 	 * Nested exception injection switches between EL1 and EL2 contexts
- 	 * via kvm_arch_vcpu_{put,load}() and evaluates routing against the
--	 * finalised sysreg masks.
-+	 * finalised sysreg masks. Similarly, a pending external abort must
-+	 * observe the vcpu state. In both cases, this requires early init
-+	 * of the vcpu if it has never run before.
- 	 */
--	if (need_load) {
-+	needs_load = vcpu_has_nv(vcpu) || ext_dabt_pending;
-+	if (needs_load) {
- 		ret = kvm_vcpu_first_run_init(vcpu);
- 		if (ret)
- 			return ret;
-@@ -850,7 +853,7 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu *vcpu,
- 	commit_pending_events(vcpu);
- 
- out:
--	if (need_load)
-+	if (needs_load)
- 		vcpu_put(vcpu);
- 
- 	return (ret < 0) ? ret : 0;
-
--- 
-Without deviation from the norm, progress is not possible.
+(resend, CC are missing in the first mail ...)
+Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
