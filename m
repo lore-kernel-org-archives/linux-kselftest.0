@@ -1,100 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.25
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796902991;
-	b=3/jRmTrNqDpGp/CpAYr/4/p8cvADZ3T2oX9Zh3BENmy4g7ufEIUREmqHQIChRw7pG0Yy
-	 1hOw+p51YncGI+dNSiUaKntolHD2zpYXQ9ckubGCFsQeoGm39gu0DNnnGBifyYNejcjbo
-	 1sDoGvG8zKJICC8d1b1tcPfIORRQsmrHTXnQVT5ixrK4j0B16K2p5NxkyotC1CzXDl65T
-	 oSD3F9i8oh9iZj0rljKdJ6ErK/TQ3WkBF5WoVJb5VuljRtRvlu1ovpvv0OnOc4cMq5RGK
-	 8M8Hp213BBWOvAvervAJRScdsnNfH+SKE+iMGe/LFf5gWcLuRKanroJlGbsiYRMGROw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902991;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=rRM4Lv5Y/R8tQEZK68JJ9DiLsbaTLRcjPdS1MrEwCqk=;
-	b=cQGJ5uyPTRfpGU5LKKvk9ODy/7IcD/UIxZ/HcFcUweM88AxkubyjUEbsNQLAzsqrozBw
-	 DcDZZ76KrkYtYYB4c1OA7eGGbVgdesfEdfJqjOBbYHMcX9kbSAcZDK/VgNmDVdZB+c85i
-	 GjZ6fcAebF4gVPLEozdnksoMG+x5B2b9e+h+bUSPI8CrkESNof+MShjod9IzsdIzw0Kjx
-	 kF3bm/u/D7zdgCugwtBP4lq94OjzG+t8/MueU6tfRvJmArboHG6dNXfdO55rxUI61qDIo
-	 EFrmQ4S/zGV2oNOadlK/jGefUM+aImtCuHlzcxgBjKaflbQXLBrdq6jy1B2i3UtPaug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FE6Bds68;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.25
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010025.outbound.protection.outlook.com [52.101.46.25])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796903406;
+	b=SJ1VQP0nKZv+u2Oz0CDSTjq5T8gx8qoo0JyQ0eGM7sKF9DIFF8+5jQLB8hWbXvH6yOIB
+	 GFAmqPfoKC7yIjMeIj1NA2mrY8lzvfWUSFc5/Nubqu2IV7Nx5XzEUnn22xmnVo5TPtQax
+	 QETeZYwCxnbicw6ybJlTwkCzXNbhlnPBqi8s1fgSEWe7yjrooN0kAA6Scz/u2ygHbZBRw
+	 a49N12uKCSw+Zc1OyCMv4DtsvJXhqEWOdgMgrvaUA8MV6FSAR8clFHLo7IepQSI5srPoy
+	 VRi81ZVhM+u9vUMA8oggBHuIYXM66AR4ciElKjGq+0mU5vDTRHdLuQFTw9Bf5Xrnnow==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903406;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=u/PsGcH0Cwtkh6H8meWVzV8LNg9gkD/DicRtuG6oLuw=;
+	b=hQoZTR9oN8ShkFrZtFHJ9nwrTYuvqZxwe7GX1nIy0gypfmjGO0OnDHg3TgOVp7flUFsT
+	 bjgRDB7JaM2R72My2tbtECFMloS+S+Zg+p7KhAwNfo5W8HNFyC/EJlHylfmuQjo4XinD4
+	 hwz+aYNdFo+P5/mXNFBlcjJxSlJC1EQnlpGkk7rWDoBB7KxE+e4XG6rgAY33RpqoLc7rl
+	 tYr1f24Zyf8mHEbhc0OLORffUsaFLZnUPzSoE7UC3+1FaS2cbcsTKV1YOuWKmw4a4eulX
+	 u3T03smea8sT31udejEVyQHA0snziswindB3JgRwNp4lDDWDCbQERGm4W1bBRK86p8w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njC9Dk8k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA5C6606A31A;
-	Thu, 10 Dec 2026 11:43:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA5C6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E980606A32E;
+	Thu, 10 Dec 2026 11:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FE6Bds68
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fVo5a1mX27RcOpAkQjzOOyjWenZirT1Zl4uy/IE5bfjyZx5c+Qzf19fg3CfctJWt0RlNmgqonWfWofaQLvmi+lwT//s+d73xrTSejnfwgMsaFEFWKatrVfWDrx1d8yvjnbAbiOROjfot7i4rq3DUQMXvH9ZwU98ucnfsAk98J4pqYJnGxuBAoNBW6jQ7oYya+LWFp5mH4LZFiQYSO/AL8yDLqd4KFBER1JWaLHHvuXHNEkWaB4X4SxUs+h0y+8VQgyv9w4U1DyUwi5kGbgsBW+ea2jus4/lpy6NAVJqH06f0i60StklDas+AoEfuZi44M4dvCL8V47apMKNViA5qPg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rRM4Lv5Y/R8tQEZK68JJ9DiLsbaTLRcjPdS1MrEwCqk=;
- b=bMj4wJa1qNnM+zd2sAGvw+/l5/BRR5y2v11j+vkDe6Wpl5MQ3Cr66MH7MmNlvxtFcwsKVtl/wvbqLP8L3qVI1C0e38Ohdyf3v9MEETGEsNNkGq+Yh4VeFTfVCZxhA08WbPVKy6clCioqNY9/H6jJHGI6cam2vy82aMd2xBOmNcCL2OLshQnyXEtWsXW6wQrNs66jwOm6GeF9LcSOfHttsIarXzSpAEJdZQ8QKuI567fMDI6Xovi65/+3AQFuewqqdU07RK1bIa+9JzwPhFbQO788Q7pIXt7tC5+3Vmg2vu+DBBstn2ZzY2niPeXU7/w0jbJJCCmMyuE+d3P6etEp+g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rRM4Lv5Y/R8tQEZK68JJ9DiLsbaTLRcjPdS1MrEwCqk=;
- b=FE6Bds68l09klhezNzDm4IsAtgNQjja+v5DN2+RmgPcl4AxNBrA7xQHBYDJiXL/joWGdB8A1sD3vszt7gBKT2CwbYBq9T4PVKuyHDQ7+CdO6caxTBPLnz2RBe+X3FQ2NFXKpjNBlbp/MDV415kerhFUHmKbNKuoqAzCE5aFcdZB9y4dvMW3TZEEJ/m2abjPS7w4jrSeKBvDXjSjuYLFb19EsEj2Zbu4H2N+lk/zbOjmWkDS4oVnbtKj8tYLGcNJpGFRG32+7zqaa0GcgUBK+kJTHGfUUW/Yo1bf1KLgg7+7L9110MTHdPAJaT+ThIIdJ1OKht7WLx7J1DYiwTTBaAw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by DS7PR12MB5717.namprd12.prod.outlook.com (2603:10b6:8:70::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 11:43:07 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 11:43:07 +0000
-From: Ido Schimmel <idosch@nvidia.com>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	edumazet@kernel.org,
-	willemb@google.com,
-	dsahern@kernel.org,
-	horms@kernel.org,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Ido Schimmel <idosch@nvidia.com>
-Subject: [PATCH net-next 2/2] selftests: fib_nexthops: Reduce FDB ageing test run time
-Date: Thu, 10 Dec 2026 13:42:19 +0200
-Message-ID: <20261210114219.2103883-3-idosch@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210114219.2103883-1-idosch@nvidia.com>
-References: <20261210114219.2103883-1-idosch@nvidia.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TLZP290CA0009.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:9::18) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njC9Dk8k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EB1A1F0092B;
+	Thu, 10 Dec 2026 11:49:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796903405;
+	bh=u/PsGcH0Cwtkh6H8meWVzV8LNg9gkD/DicRtuG6oLuw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=njC9Dk8k8xW7oWMAB7M5yuyFNUJjcpC4cvmCdK3yqpSlVCdDf1CTkJB4WCcj049Fl
+	 mtPcroXgByeae9/5y6DQ04X+ub0c16qYDN7MJvzcr7xHBvmD6Cowpfk9MohEMfwrB4
+	 orRf01gC66h0lOkKvEzbvx8O2kuLVehXs1jUjW3kK7dKLtrpn34Gu0eoVGov2Tf/qA
+	 R9X9zej21gbV9yFRDEhQ0dQGAcIQbxrNS8JB1ddZ9ucArUYZOYG186eY0hL64OAyJN
+	 F+tzGIKy2tsDVBckEDOxhRpaoCtP/qiAbK5msF+5KMi/UZazrCgTiOcA6GVUqsGrRA
+	 4ubGi81VPxukQ==
+Message-ID: <a54444b6-e156-4ff4-947e-3eadd78dffe6@kernel.org>
+Date: Thu, 10 Dec 2026 12:49:45 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,122 +51,124 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|DS7PR12MB5717:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8f95525f-8a78-4af1-e605-08df56b2c1eb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|7416014|1800799024|376014|11063799006|6133799003|22082099003|18002099003|3023799007|10067099003|56012099006|261026140227099003|261102123227099003|261009223027099003|261021121427099003|261026121527099003|261022075727099003|261021123027099003|261022105027099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	V5SU+0LbcTRLQXozIWvexvi5fzzVpBZKeEjs7Daizd1Kb/v/snqQUxVorjp8goqQrVg6omxSjst+WnGNhzcQsDlymgzrVKTAcrpmVOOBLDfaNCInS2/WHk0QgcnGj42xAiXnmcDhOxI2GlYC7wtgI4tpPjyH9kWWlZUNBteriY5kkYSp9mVcHZK9KZFa0ikxFEfhVggE+cuKV/HdLfqvjljNoUD/5bwlQH9b0DAzKAIY+SBjfAIo+tJSb1pwF50dlZf+ViW/4jPLvdhZjWQhswM+5BrLwZLNlNRJzNySCYCQDX2X+9ERWdmnbRhkWMf2HY3oIj6Xbke7LK2gYVb+481uw9s4baF0Lq7ewROmqG0YD8kDXMDz6FY/q4YVK9REYbKwHkenTNw7ji1m2sFySy/WWnDHJlzAIs4n2rFq+L62kCdP8fO1JOhrW1F/a4z5hT7wiF34W0csN8/Owr+CchDAfSFHOZfI9kNsqE5BXg5lB266KupKlMZZlF03UXGX2NHflLIhY153qIca55s/+OCzfJTSVFMWfrrTNIK/QUpTOUcW2p8DhZ5a+TgngIVwIo2tFDtiAv/ZG8VXT8GO7R5Dnk5T0aXEhUJuV2roW1yy064M3XjxgYeQdEQEavHQmwmJkSn6hMta3sw0dfysqy6pjMywcIyx6j/GGKvzyWA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(1800799024)(376014)(11063799006)(6133799003)(22082099003)(18002099003)(3023799007)(10067099003)(56012099006)(261026140227099003)(261102123227099003)(261009223027099003)(261021121427099003)(261026121527099003)(261022075727099003)(261021123027099003)(261022105027099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?3LqEk1AJHONmgNeBqIx9osSeg5YfkCTZ6dgxwZIJs2/z/IejzWnX6BTrmtww?=
- =?us-ascii?Q?clspaz7Yl5flW4P8KENSNbqy9wY6/7Wnt/QR0cTuC7/7FbcKh6l/3viedKm8?=
- =?us-ascii?Q?vGB5JBhkkw1NiIiz05UlmDQp0Kce3oJ+HUZR5adebkWz7u4Xv4OHSMmFGzP8?=
- =?us-ascii?Q?M0cC5QSynwjVIJlL7O80rgLAaF06SpFKsgj5TwBh0JTTi8EHZ5FSBESfaIXG?=
- =?us-ascii?Q?l4i5Tz1F/uPLg7K/2yq6p3NumRwoCzIagk3RRwMeGcOhCOTkEv4ufzWPtsLA?=
- =?us-ascii?Q?e+bGIOOq9KVkPEHgWj3tTY4KAPOOTQq2D3OkvIza9DrCpqJn8il4fug84jer?=
- =?us-ascii?Q?rloNk+otKpDO4chrVXmOTLEIdIciKkMN9NZyXrV9101wIELjgNdwsi72qoCU?=
- =?us-ascii?Q?q8GlKfAD/gN3UuiVlIXRHDMNcySZdliGXohlzlxdmcPSCh94W+tzP6ihkaBf?=
- =?us-ascii?Q?laL30SMpFMeCrOhjykfzs1TBnJpG6KB/oVPxkoaB8pInzM8cJNAVVNRAPOwM?=
- =?us-ascii?Q?BNCFNKWZZYStqch6PZR/VQ4B1ehMaO51UpX2YNUHyS96ye6pkU4EsQQqzm4Z?=
- =?us-ascii?Q?3HrRq8OTAErN3m/pMpDq2GefS5hiYFkMhTdSDrfpWIfCf5LXfT7eLrDvfUgC?=
- =?us-ascii?Q?A8lLFV8EdWFt12LfogF5NY0GmZRecBkFxOVqNFcTDdrIRTTeAMkYCsKodete?=
- =?us-ascii?Q?jWhp8bvhacHCE1dl1ahtyetn23IZE5tXxlkMicvz30fm+YbTCmiCZFNXtLOm?=
- =?us-ascii?Q?Xa+Sv/SzjcGzK9BjzHCcdWYcc/bKt1XG3q8Mm733YghmVu1rGw/WHHxSYNMt?=
- =?us-ascii?Q?LcZPKnm+hStsL18/67cestZtDy5DKO0szUPWRE9Ym8kWYy11cP2u32/s98Zu?=
- =?us-ascii?Q?ouJ8uaoyXM9b0SN4d+97ntAKB9bbM5T9NOE6Db+qmySGiPtOZFvrklcpPtsU?=
- =?us-ascii?Q?/ksoBTf1KY1I3MBrgdwU0cPLwKw40/7CjYGHw4BwlOoeu6EHlosQVPjoUztS?=
- =?us-ascii?Q?RT4Wj+nG5WdN7gtu+kZIoYTvfFS+0JFZIb9rPJi3e1xVu+5IwSwej2fMBDA6?=
- =?us-ascii?Q?B9Df9NuuDL6YUH9Ogc7RkV3fr8lw2FRCvil2IvQnemb06Vuhg/wX25CUGoqR?=
- =?us-ascii?Q?ZTCK7kHaI/6nwCAE1/453YJraSLJvhYOYWlQ/bgy5xEcTvlfw8jQoVjSDvrH?=
- =?us-ascii?Q?+tuVOqls3CIm/dOYlVGa9iiSzw0F5tzgUG2JVHhm/Yl8tSIiK2qSmDcSK0Ms?=
- =?us-ascii?Q?gKrSx3bczGe8DTnCZ0wq7zuRNPKU+m6w0OyfX6qx1YZwj2KuRQ/+SqAHxY/9?=
- =?us-ascii?Q?wSutPyq3VH6wZ2gWOh9BbT0m6bl6wkxmTHetMs0/g9mk2CdK48PY4Py+cPfI?=
- =?us-ascii?Q?Xt79+5A3uDBfSemZWAsozDtjrHOKG4kbhlHZVMrFbhsWgs9JPBOkWxTihfCB?=
- =?us-ascii?Q?mEl4hOdrqoaIjKYofjSacTY1/a6Ss87ODDnj4W20hrVr59/GkGu8QdrUFhT5?=
- =?us-ascii?Q?bLj1oTbsfegWowRCi5L9b2+AtT7iBYlRooe1dBrciOF67V4sXIkdc8ILb6t6?=
- =?us-ascii?Q?q3IC3/fyvF8k+cfgmlbN2b19Qh2EpUvhAQNmqONjxiQ9GwnUsOXcsB/2qLDX?=
- =?us-ascii?Q?xP71H14UQ3l9ClP8OgUWkZs1jQ6hWzeaLOt/N7bJY4Gklw2fXw/FWv8QUxlg?=
- =?us-ascii?Q?eghB/h9inhYwf35IGpvLtHhlKP7+HyjHGZ4efJlEG5lqzJf5?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8f95525f-8a78-4af1-e605-08df56b2c1eb
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 11:43:06.9839
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: scWRpj/AiFEvmbJSSPFck0H1VY0EX08nnAL8wB0x40WZTwdUIDZnMRxc3yaBv0PZrFPXu8tZCOa3HpaL6j40eg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB5717
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+To: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Jeff Xu <jeffxu@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+ Andrey Vagin <avagin@gmail.com>,
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+ Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+ Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra
+ <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ Andy Lutomirski <luto@kernel.org>, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>,
+ WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
+ <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Vincenzo Frascino <vincenzo.frascino@arm.com>,
+ Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+ "Serge E. Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+ linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+ linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
+ Jiri Olsa <olsajiri@gmail.com>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin> <axoVBuk0ugHqkcgv@chrisdown.name>
+ <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The FDB ageing test cases bring the VXLAN device up and set its ageing
-time to 1 second using a single command. The ageing time is changed
-before the device is opened, so the ageing timer is only armed by
-vxlan_open() with a 10 seconds interval and each test case waits about
-10 seconds for the FDB entry to age out.
+On 12/10/26 04:06, Borislav Petkov wrote:
+> On Wed, Dec 09, 2026 at 09:57:10PM -0500, Chris Down wrote:
+>> Anyway I think I've found my first kata, and it mostly involves sitting on
+>> my hands for a week and staying away from the send button :-P
+> 
+> Oh, look, someone is sitting on his hands. How about you do some code review?
+> 
+> Just find a patchset on lkml - there's no shortage of them.
+> 
+> Good code review is the rarest thing to get in the community, the most valued
+> one by maintainers who are drowning in patches and the most unthankful and
+> most important work at the same time.
+> 
+> But maintainers appreciate it a lot and reviewers learn a lot while doing so.
+> 
+> I wonder why no one wants to do it but they all send patches and constantly
+> ping when the handful of drowning maintainers will review theirs.
+> 
+> Now imagine if all submitters would review too...
+> 
+> One can dream...
+> 
 
-Instead, set the ageing time after bringing the device up and adding the
-FDB entry. vxlan_changelink() then runs the ageing timer immediately and
-the timer is rearmed according to the expiration time of the FDB entry.
+Amen
 
-This reduces the run time of the two test cases from 21.5 seconds to 3.5
-seconds. Verified that they still fail with commit 7308ef8b4a67 ("vxlan:
-Stop rejecting dynamic FDB entries with a nexthop ID") reverted.
-
-Signed-off-by: Ido Schimmel <idosch@nvidia.com>
----
-
-Notes:
-    Sashiko:
-    
-    [Severity: Low]
-    vxlan_changelink() runs the ageing timer before publishing the new
-    configuration, so vxlan_cleanup() can see the old ageing time and rearm
-    the timer for 10 seconds, losing the speedup.
-    
-    Answer:
-    
-    Pre-existing and theoretically possible, but vxlan_cleanup() would need
-    to run in the few instructions between mod_timer() and
-    vxlan_config_apply(). I didn't hit it and the test would still pass,
-    just in about 10 seconds. If needed, it can be fixed separately by
-    moving the mod_timer() call after vxlan_config_apply().
-
- tools/testing/selftests/net/fib_nexthops.sh | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/tools/testing/selftests/net/fib_nexthops.sh b/tools/testing/selftests/net/fib_nexthops.sh
-index eddffddeaf45..e042d6b935d4 100755
---- a/tools/testing/selftests/net/fib_nexthops.sh
-+++ b/tools/testing/selftests/net/fib_nexthops.sh
-@@ -551,8 +551,9 @@ ipv6_fdb_grp_fcnal()
- 	run_cmd "$BRIDGE fdb add 02:02:00:00:00:17 dev vx10 nhid 102 self dynamic extern_learn"
- 	log_test $? 0 "Fdb mac add with nexthop group and extern_learn"
- 
--	run_cmd "$IP link set dev vx10 up type vxlan ageing 1"
-+	run_cmd "$IP link set dev vx10 up"
- 	run_cmd "$BRIDGE fdb add 02:02:00:00:00:18 dev vx10 dst 2001:db8:91::11 self dynamic"
-+	run_cmd "$IP link set dev vx10 type vxlan ageing 1"
- 	slowwait 20 fdb_entry_aged 02:02:00:00:00:18 vx10
- 	log_test $? 0 "Fdb mac without nexthop group aged out"
- 
-@@ -705,8 +706,9 @@ ipv4_fdb_grp_fcnal()
- 	run_cmd "$BRIDGE fdb add 02:02:00:00:00:17 dev vx10 nhid 102 self dynamic extern_learn"
- 	log_test $? 0 "Fdb mac add with nexthop group and extern_learn"
- 
--	run_cmd "$IP link set dev vx10 up type vxlan ageing 1"
-+	run_cmd "$IP link set dev vx10 up"
- 	run_cmd "$BRIDGE fdb add 02:02:00:00:00:18 dev vx10 dst 10.0.0.3 self dynamic"
-+	run_cmd "$IP link set dev vx10 type vxlan ageing 1"
- 	slowwait 20 fdb_entry_aged 02:02:00:00:00:18 vx10
- 	log_test $? 0 "Fdb mac without nexthop group aged out"
- 
 -- 
-2.56.1
+Cheers,
 
+David
