@@ -1,54 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.208
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962307;
-	b=0TtidFOmzYbMcE2Ur5KzuHDhS/U0ALX0SXwEZSKNsoNjXwd4vqViMbgv6q4tvFjPwUDp
-	 2+znZgKlh2i6ysE6sMJWjViUQ6rb1mKSLK7nCDeIsaBTMLj+j/bXh25aWwHJhHiyhIflJ
-	 zYxP02UFguzz0JUt5lOoG3XPx4UYh2iDHAym5QDmoqnQHcaCwhvz1/LYExAdM9RQp0YIJ
-	 S5tKLb74/wuSPtDIEK1J7UJZajxuwFtZDluksl5kXIf3ADD1rRzphtFfpsdOFY+U+HHH7
-	 Ru4r5A8YC5Ncd9zxb7cwYwCM+/2mzj2RbmjNE99a+cwosBDPL/fJ1dgZ4if+nQs87MA==
+	t=1796962689;
+	b=G3sxwrxFBFK7C61w8DC2VYTPhNKrKfXVp4Y9SzKgFxLFlzE+xb5U/NT6VhUVj+1+YzfC
+	 5mZeHPtXpw/FZZIw9kurMJDi00n9r3eeqt6Nt3uNTvrr6WFWh4beULQ1+BVaFCYCKrxrM
+	 tlyMOx+h87VCkAM6LpBiQBzsoxCS+QHtfAFDAcwf2N8LMI4gkNtA5JDkvPuhLx7RnUY9S
+	 OCBhncYPdk25zFbmBD+htyaRrAfu7w6JPAOTMLSXWcyPF74iZ29+/8/IJxVJBVpeMm383
+	 izVoLqnMuMzAObKvAjS+77SssOwD58Azo6hH0KJJedADx/iyDNAhvKNLgjx3pYIxWWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962307;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uf7snmMTe477x24Vvdi02sDJevlLf9pseMSKtfD3jTw=;
-	b=4Q5gDcYBb7ReGNsvqR/kbtoS63uMa7IMSJJQ5spOSBN6QNiEIGk0k4nLgEW2wn1Zuz0I
-	 fOo/627Ik9CGMlxk2PDgUnNna6rh/IUWe3uYDUefMzKD7c5XRFAGh0o515wucG/YLDIgg
-	 VN12F35funQRTFBe2j5KkCHa3PwEXQU0clzEf55AnAEYeMoXdWQ+euHfBsHH2tptzJiWE
-	 D5wQve+Ia3zLQ1GQWf1pUaOqCCn++ZIxo+aBwBivV7FSxdJeQR+Dzzn4ekkU1Ek833J52
-	 TUIB/fNzIEDSAee3VD5685Igvt0jw94sS0gfsusco0a+e1BdfiQ+qgyiZ92ZbglZzPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962689;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=duIPwc5EpkkHpss7Cwzm0fEH3lKsD7Gp31weqOw3X7Q=;
+	b=XcDLLrjieD5In/X9Th+C6elrrQtacReul31Z6Wfh9P3j804TxzmggwTBROHNUg+2WZn7
+	 wx7YkDUO6HqmJJMo75PcaMiPieYpiphGIycCMf8BpE+6fbpY+SMKTCqBbVJnkfBGSOM6O
+	 Cd1Z8NJ1k0DrASCPMeHkCaR/E4EW5JpL4O4YCuN/MKHSauU/7c8zOIKAFPiGOUwdmKRnQ
+	 vgMXEIxOq6bQQptGZ0XBXShglwxsgPwOtctoex5xQB/C5TmefpMGPshPu2RaFWq5ULmWA
+	 IMSzXaQowvjHA1/04iLl0/hp+aDpMzLL3oL0QS6O7jxZbp29niVThLWTkhwPOQgsluA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m4S5bFid;
-	arc=none smtp.remote-ip=95.215.58.208
-Received: from mta1.migadu.com (out-208.mta1.migadu.com [95.215.58.208])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=amiNVFrc;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D74606A31A
-	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 04:11:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1D74606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F918606A31A;
+	Fri, 11 Dec 2026 04:18:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F918606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m4S5bFid
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=bpIM53lhJK60bkD77wo6i8wKYERb1VFk5joKqC2gGdY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796962304; v=1; x=1797567104;
- b=m4S5bFidlQ1C8veT6a4QdNTdcOfMdTckkhFbPlHYORkxJCOHNHCdk9VpL4LQPRYLIxL4zVG4
- h3TYrFe8bQh3Y2VGr+lfePHHlsAetilWv+/tw7ROivvnxB9PFqfqI+YK1nJzXpr3P58so/Y7w+T
- 7qtA8D0DKuNqf3Egx4vOWg54=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d0d2503dd2ffc7dd;
-	Fri, 11 Dec 2026 04:11:43 +0000
-X-Mizu-Trace-ID: d0d2503dd2ffc7dd
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <dd5c1c7c-354b-42ce-9e71-25c76c044a75@linux.dev>
-Date: Fri, 11 Dec 2026 12:11:32 +0800
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=amiNVFrc
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8620340E00B8;
+	Fri, 11 Dec 2026 04:18:06 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id sRQZXi7qWja9; Fri, 11 Dec 2026 04:18:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796962684; bh=duIPwc5EpkkHpss7Cwzm0fEH3lKsD7Gp31weqOw3X7Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=amiNVFrcU4vOHNyuKyHDf7CJ4ZlLNYrhSQ56nVdn1JBdIqqNrkMUe2HqfnAGhPtL8
+	 OGRq0DEOtmpKPnH5MSnwS2jtbkNxNGKwynuqIw/Bi+gQ0H161yZcUeiHKQwzkytKrU
+	 EPS5LAhLglN+2fKhgIu24OdsGE7ezdgLZDYZ02jkXVw0AVCrEHTFN2IbdKjzcAkUga
+	 W8kF2TBAQxo5U4WrnQS3AR42+xJV8dl+q/TTj/RUVGIaBUq7zzm5NOQjamuaJKPgCP
+	 jcgqBdiS8eCxRbjq58uSLVLK16Ckcb40wW/2jUXn/lZFDhiGOYM6jOPyCcYlle+MwX
+	 4hlShW4LTdS9IHWIZpqF7OMzHkE20JFdtZd3A7goI+xiiA20A6Zhdjtrkk4p5ru1gg
+	 1qqmbBdLVbJhh0Xzfyke0PZXk+MgIc+U7hPB4QMwxL1o9sLcKMfrQVIMfw985gUL6l
+	 FKS7h9HJ95g1JIrCTkrlRm+U+vv3qSKpWJUabquVS+09F03G55beR34FIBgZPnQ30b
+	 BOPynvoBcUZVCh0cqnmTTDeo/mOqUaq9qsyt3IJsursbOi/mw50lPkwDYooXrk001v
+	 B3lfyC6upxfeE7Sn125EmAkG7rhhKR2u6+WK8iebbuO9RssDxLk4HnJyUuHTSYJB9D
+	 cisZDjkqn/4y2YRpsyWzWgSA=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 5BDF640E0219;
+	Fri, 11 Dec 2026 04:17:02 +0000 (UTC)
+Date: Thu, 10 Dec 2026 20:16:59 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Chris Down <chris@chrisdown.name>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+ <20261210092313.78d1a4a0@gandalf.local.home>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -58,227 +120,75 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf v2] bpf, sockmap: Disable the stream parser
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
- Jakub Sitnicki <jakub@cloudflare.com>, Sechang Lim <rhkrqnwk98@gmail.com>,
- Michal Luczaj <mhal@rbox.co>, Mattia Meleleo <mattia.meleleo@coralogix.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261209094532.72177-1-jiayuan.chen@linux.dev>
- <DNHCB1ELJQSW.A9T0VTSJJKCI@gmail.com>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <DNHCB1ELJQSW.A9T0VTSJJKCI@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210092313.78d1a4a0@gandalf.local.home>
 
+On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
+> Yep. But it does help in the review workload for me. When I see sashiko
+> responses to new patches, I'll read them before reading the patch to make
+> sure that sashiko's reviews are not bogus, and let the author know if they
+> are. But if sashiko's reviews are fine, I just wait for another version
+> before even looking at the patches. I'll read the change log to see if the
+> work is useful or not, so the author doesn't do too much work fixing
+> sashiko issues when I'll nak it anyway ;-)
 
+Yap, same here. I do like Sashiko's reviews, even if they're wrong. Because
+people need to explain why they're wrong. Either way, it asks good questions
+which hopefully makes the author reflect on their code.
 
-On 12/11/26 4:37 AM, Alexei Starovoitov wrote:
-> On Wed, Dec 09, 2026 at 01:44 AM Jiayuan Chen <jiayuan.chen@linux.dev> wrote:
->> The stream parser of sockmap keeps producing bugs, and the fixes for
->> them keep uncovering new ones [1]. A verdict prog works without a parser.
-> 
-> strparser is only one part of it.
-> Let's disable both sockmap and strparser.
-> 
-> The numbers are the patches of your series in [1]:
-> 
->   bug                                       this patch  diff below
->   ----------------------------------------  ----------  ----------
->   1: copied_seq passes rcv_nxt              gone        gone
->   1: recvmsg() moves copied_seq back        stays       gone
->   3: empty sk_msg blocks recvmsg()          stays       gone
->   4: UAF of psock->cork with two senders    stays       gone
->   5: old data after reconnect               stays       gone
->   6: redirect locks child before accept()   stays       gone
->   6: map free locks child before accept()   stays       stays
->   7: apply_bytes after a partial redirect   stays       gone
->   EPIPE on a bare FIN                       stays       gone
-> 
-> I think the maps have to stay. sk_lookup progs have no other way to pick
-> a socket for bpf_sk_assign().
-> 
->> Attaching a BPF_SK_SKB_STREAM_PARSER prog then fails with -EOPNOTSUPP,
-> 
-> So users will drop the parser and hit the last bug in the table.
-> The verdict prog in map_sockmap.rst does:
-> 
->   return bpf_sk_redirect_map(skb, &sock_map_rx, idx, 0);
-> 
-> With a parser it never sees a bare FIN. Without a parser:
-> 
->   tcp_read_skb()               bare FIN, skb->len == 0
->     sk_psock_verdict_recv()    the prog redirects the skb
->   sk_psock_backlog()           on the target
->     ret = skb_send_sock()      0
->     if (ret <= 0)              EPIPE, clears SK_PSOCK_TX_ENABLED
-> 
-> After that the target drops every redirected skb. Eli reported it:
-> https://lore.kernel.org/bpf/20261025-sockmap-bare-fin-v1-0-bb8feae7c4a7@eliskeggs.com/
-> 
-> create_sample_sockmap() in the same doc fails at its first attach now.
-> Pls say in the doc that these progs are disabled.
-> 
->> In selftests, remove sockmap_strp, which only tests the parser, and the
->> parser cases of sockmap_basic, sockmap_listen and test_sockmap. The
-> 
-> DENYLIST is enough for the bpf tree.
-> Delete the tests together with the code in bpf-next.
-> Same for "bench sockmap". Its --rx-strp fails with this patch already.
-> 
->> -CONFIG_BPF_STREAM_PARSER=y
-> 
-> Three more files set it. Pls drop it there too:
-> 
->   tools/testing/selftests/hid/config
->   arch/loongarch/configs/loongson32_defconfig
->   arch/loongarch/configs/loongson64_defconfig
-> 
-> Pls respin as [PATCH bpf v3] with all four attach types disabled.
-> 
-> The diff replaces your patch. The configs and the doc are missing.
-> It compiles, netns_cookie.c with a stub skeleton. I didn't run it:
-> 
-> diff --git a/net/Kconfig b/net/Kconfig
-> index 76ab44a..242b2d5 100644
-> --- a/net/Kconfig
-> +++ b/net/Kconfig
-> @@ -357,10 +357,15 @@ config BQL
->  	select DQL
->  	default y
->  
-> -config BPF_STREAM_PARSER
-> -	bool "enable BPF STREAM_PARSER"
-> +config BPF_SOCKMAP_PROGS
-> +	bool "enable sk_skb and sk_msg programs on sockmap"
->  	depends on INET
->  	depends on BPF_SYSCALL
-> +	depends on BROKEN
-> +
-> +config BPF_STREAM_PARSER
-> +	bool "enable BPF STREAM_PARSER"
-> +	depends on BPF_SOCKMAP_PROGS
->  	depends on CGROUP_BPF
->  	select STREAM_PARSER
->  	select NET_SOCK_MSG
-> diff --git a/net/core/sock_map.c b/net/core/sock_map.c
-> index ac62174..f3cb280 100644
-> --- a/net/core/sock_map.c
-> +++ b/net/core/sock_map.c
-> @@ -1496,7 +1496,7 @@ static int sock_map_prog_link_lookup(struct bpf_map *map, struct bpf_prog ***ppr
->  	struct bpf_prog **cur_pprog;
->  	struct bpf_link **cur_plink;
->  
-> -	if (!progs)
-> +	if (!IS_ENABLED(CONFIG_BPF_SOCKMAP_PROGS) || !progs)
->  		return -EOPNOTSUPP;
->  
->  	switch (which) {
-> diff --git a/tools/testing/selftests/bpf/DENYLIST b/tools/testing/selftests/bpf/DENYLIST
-> index f748f2c..3898c95 100644
-> --- a/tools/testing/selftests/bpf/DENYLIST
-> +++ b/tools/testing/selftests/bpf/DENYLIST
-> @@ -1,6 +1,18 @@
->  # TEMPORARY
->  # Alphabetical order
->  get_stack_raw_tp    # spams with kernel warnings until next bpf -> bpf-next merge
-> +mptcp/sockmap
-> +ns_current_pid_tgid_sk_msg
-> +sockmap_basic/*channels
-> +sockmap_basic/*msg*
-> +sockmap_basic/*query
-> +sockmap_basic/*recover*
-> +sockmap_basic/*skb_verdict*
-> +sockmap_basic/*zc
-> +sockmap_listen/*orphan_child
-> +sockmap_listen/*redir*
-> +sockmap_redir
-> +sockmap_strp
->  stacktrace_build_id
->  stacktrace_build_id_nmi
->  task_fd_query_rawtp
-> diff --git a/tools/testing/selftests/bpf/prog_tests/netns_cookie.c b/tools/testing/selftests/bpf/prog_tests/netns_cookie.c
-> index e00cd34..dcccfa0 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/netns_cookie.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/netns_cookie.c
-> @@ -17,7 +17,7 @@ void test_netns_cookie(void)
->  	LIBBPF_OPTS(bpf_prog_attach_opts, opta);
->  	LIBBPF_OPTS(bpf_prog_detach_opts, optd);
->  	int server_fd = -1, client_fd = -1, cgroup_fd = -1;
-> -	int err, val, ret, map, verdict, tc_fd;
-> +	int err, val, ret, tc_fd;
->  	struct netns_cookie_prog *skel;
->  	uint64_t cookie_expected_value;
->  	socklen_t vallen = sizeof(cookie_expected_value);
-> @@ -36,12 +36,6 @@ void test_netns_cookie(void)
->  	if (!ASSERT_OK_PTR(skel->links.get_netns_cookie_sockops, "prog_attach_sockops"))
->  		goto done;
->  
-> -	verdict = bpf_program__fd(skel->progs.get_netns_cookie_sk_msg);
-> -	map = bpf_map__fd(skel->maps.sock_map);
-> -	err = bpf_prog_attach(verdict, map, BPF_SK_MSG_VERDICT, 0);
-> -	if (!ASSERT_OK(err, "prog_attach_sk_msg"))
-> -		goto done;
-> -
->  	tc_fd = bpf_program__fd(skel->progs.get_netns_cookie_tcx);
->  	err = bpf_prog_attach_opts(tc_fd, loopback, BPF_TCX_INGRESS, &opta);
->  	if (!ASSERT_OK(err, "prog_attach_tcx"))
-> @@ -75,13 +69,6 @@ void test_netns_cookie(void)
->  		goto cleanup_tc;
->  
->  	ASSERT_EQ(val, cookie_expected_value, "cookie_value_sockops");
-> -
-> -	err = bpf_map_lookup_elem(bpf_map__fd(skel->maps.sk_msg_netns_cookies),
-> -				  &client_fd, &val);
-> -	if (!ASSERT_OK(err, "map_lookup(sk_msg_netns_cookies)"))
-> -		goto cleanup_tc;
-> -
-> -	ASSERT_EQ(val, cookie_expected_value, "cookie_value_sk_msg");
->  	ASSERT_EQ(skel->bss->tcx_init_netns_cookie, cookie_expected_value, "cookie_value_init_tcx");
->  	ASSERT_EQ(skel->bss->tcx_netns_cookie, cookie_expected_value, "cookie_value_tcx");
->  	ASSERT_EQ(skel->bss->cgroup_skb_init_netns_cookie, cookie_expected_value, "cookie_value_init_cgroup_skb");
-> diff --git a/tools/testing/selftests/bpf/test_maps.c b/tools/testing/selftests/bpf/test_maps.c
-> index 6a2641e..6605372 100644
-> --- a/tools/testing/selftests/bpf/test_maps.c
-> +++ b/tools/testing/selftests/bpf/test_maps.c
-> @@ -907,6 +907,10 @@ static void test_sockmap(unsigned int tasks, void *data)
->  
->  	err = bpf_prog_attach(parse_prog, map_fd_rx,
->  		      BPF_SK_SKB_STREAM_PARSER, 0);
-> +	if (err == -EOPNOTSUPP) {
-> +		skips++;
-> +		goto out_close;
-> +	}
->  	if (err) {
->  		printf("Failed stream parser bpf prog attach\n");
->  		goto out_sockmap;
-> @@ -1124,6 +1128,7 @@ static void test_sockmap(unsigned int tasks, void *data)
->  		goto out_sockmap;
->  	}
->  
-> +out_close:
->  	/* Test map close sockets and empty maps */
->  	for (i = 0; i < 6; i++) {
->  		bpf_map_delete_elem(map_fd_tx, &i);
-> 
-> pw-bot: cr
+We have an internal Sashiko instance which lets people talk to it and do
+a back'n'forth with it until the patches are ready for human review. I'd like
+to have that for LKML too so that we don't need to pay attention to early
+submissions, where the silly stuff still needs cleaning up.
 
+> Agreed, but I've been of the mind set that the human looks at the code
+> *after* AI has finished the review. A human should look at the AI comments
+> to make sure they are not bogus, but when the AI has comments, that patch
+> falls to the bottom of my priority list until those comments are addressed.
 
-sk_skb verdict and sk_msg have real users, so I'd rather not disable
-them. How about disabling only strparser here, and fixing the bare FIN
-case with Eli's patch? The rest of the table is not strparser related,
-I can resend those fixes without the strparser parts.
+Agreed. That's what I try to do too. I ask people to address the comments by
+either working them in if they agree or saying why they don't agree. And if
+you do that, you've pretty much taken care of review feedback.
 
+> Agreed. But I have stopped having to tell people to fix the stupid things,
+> which AI has been good at telling them about. But at the end, it is a human
+> that makes the final decision.
 
+Yap.
 
+> One thing I've started noticing is the AI code tends to be harder to
+> maintain. One specific thing it loves to do is to duplicate code all over
+> the place.
+
+Yah, that's the taste aspect lacking, I think.
+
+> I guess it could be taught not to do that, but for AI, duplicate code is not
+> an issue. But for us humans, if we make a change, we need to know where
+> those duplicates are. Having helper functions is much better.
+
+It probably will learn over time. And if you have your own AI session where
+you keep telling it what exactly needs to do, it'll learn some design
+approaches over time when you keep asking it to do it this way or that way.
+
+> That is just one example. I'm sure there's more where AI's code generation
+> is great for the current environment, but it may not be best for adapting
+> for later changes (unless a human tells it to).
+
+Yeah, same experience here.
+
+That's why I always say "pfff" to all those "coding is solved" chest-beaters.
+You do you if you think that, I will check everything AI does.
+
+In any case, AI does help in some cases but in others, it actually adds to the
+workload. And I certainly can't stomach all those submitters sending AI
+patches with a wall of bullsh*t text commit message which, after wading
+through, is fixing some stupid error handling corner case.
+
+Yeah, no.
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
