@@ -1,98 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797031868;
-	b=1GQsKdfjO42cfDN9aUH+rZGuj3xh3fwm9Kllog2hddpm4fi8J+qcDGr9wB8ATQ7iVHnU
-	 9H+cL7lkeHLmm5NQzoAjyzoeP/gT/Rp0U9ck42UZce6e78Dw4iyguVxj3jSoirWYP6N2P
-	 M3+vfEhf0HXeffl+y7d9TdoQIxC4tqFA/4HMgmoYLANXmv+++eqUHkO6007DrRmluXj6x
-	 rk/3wot26pr7BxqvKwDy11oysrAO4Eaz3GORhF00MivWL4//KRZx/VvMW/Fji+lulcVfM
-	 YM0fsxeHXBHdFUf06Y5cUwZ1NCU50ieCZcq4+MiNBl97q+DuXkkXnZScITc0IGxWXvg==
+	t=1797032180;
+	b=yI64g8auIVoGijKtiyFDoZ/nF+XYmPsIQXQfIW7NT4w7MemMrrdRSDasR4ZeO/XpGUyW
+	 xWJpPDaBnaaNLAQkDoFbsKbELYW6OuJQIeMcI71ajUJWE6fSD2hNGgZQ1WBI9ux+j0H2s
+	 SGn0srRtX4/OHZZdlPQ8ovmnHUjeJx59bBs0se1FJIYe6xEl74HAPCA0NkQ8Dwn6HRMG3
+	 PKElc8eBhQigPDQnbbgcAxeLrq4PgP1zuqDaum9VBI0cCiwRHt2r6mtAVxsXQ5XwK75t/
+	 Ib6DkVq1wHQrZHm1910HtcaGrJEqA5zm44hteR+kEq5Vi0uGOPhdTxSbprcaIAefd7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797031868;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=MF5VEBrtyys4dirljvZShaQ60fURSwsyGF5m6s+TD2A=;
-	b=roEwODr0cOMX4v20KH1L/P5j0KWEjQjahpL60Yep/EPTv3/FxZ9+UtJXhiN33qaQTVpS
-	 9HIqoSnaDgSqhHozdKgeAbMJGcNPnUNFIS/CaHtkuZI9mKi5niW4sQ7E4jt3xSVHDfKWU
-	 ROUSysJREgBiaWD5qnOh5KhUfd55iSz2Yj9/UrWnwGEoHT7Qaw09Ly5I/MVnnkZUEGtRX
-	 lvIvieJnscwLB3xs5hhU0eU8hRHweQI5OlfV1o5poegScwVoV+BSSlrQbu1SqcL3bcZEd
-	 U/+IXDXaKa6QOceIMF1findKXLAYZJt412+xTZWzhsbBA0AeefgfAHaJ4M4hTiF2ySw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032180;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=y4JYO9E1y5KSu1JEXbsGRsO6r99c5OfjDqoWXHUX5JA=;
+	b=Q/ugqsuTkScNdt46rgS3AjmXWfnEUs1UI4E7nMlk1QVBR2vpD7YK7oD9trm8QUy7w8c+
+	 l2n5QxHoY48qE5Ic4LlXRFWrt2+IZiqTzHdhVG1LLfM/kfshrYI550jOhfi85H9ubMrWX
+	 0+wmGy4EqjSOKuc3eIqgfTxevTNTomGAIlSIAA0xcbD5EkE7pMoUCkUAlqDYIdaVe/8ZY
+	 UWf2BRV4sb8Uh7RxIS5bNhkTKZxz9VM/fuUWvoK7Ugnp7MxUAh6lRi9AU5am/RZYi8Jmj
+	 jnwSnlJ5qLNlT8iWQgkhTHKweaewEbtl7+a+CBGawqFLnwM/EiYbsurQM7/RgrK+vOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ccyRaJCT;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2iRqXru;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2A45606A327
-	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 23:31:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2A45606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F25F8606A31A;
+	Fri, 11 Dec 2026 23:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ccyRaJCT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797031867;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MF5VEBrtyys4dirljvZShaQ60fURSwsyGF5m6s+TD2A=;
-	b=ccyRaJCTxtwqn0hmMiFTzRztqMHMIMAuL6Q+GTfppob7J9cq1bZokohcr3eyxGFduyaFa0
-	WwpHayyqqb8yn9seQuvWDJ5MMN7r4zGm8AMXbMCbcy0mK9j8zBXmS54MM2uxhPYxzaHBuY
-	TYP7w9rKbgEoF1z5QT3hVG1GiWiHXqU=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-435-rYLfTpOlObK-jAkeerRSiA-1; Fri,
- 11 Dec 2026 23:31:02 +0000
-X-MC-Unique: rYLfTpOlObK-jAkeerRSiA-1
-X-Mimecast-MFC-AGG-ID: rYLfTpOlObK-jAkeerRSiA_1797031859
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 50850180034F;
-	Fri, 11 Dec 2026 23:30:58 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 81AEF1800447;
-	Fri, 11 Dec 2026 23:30:50 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: David Woodhouse <dwmw2@infradead.org>
-Cc: kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	xen-devel@lists.xenproject.org,
-	x86@kernel.org,
-	Sean Christopherson <seanjc@google.com>,
-	Paul Durrant <paul@xen.org>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Juergen Gross <jgross@suse.com>,
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Jack Allister <jalliste@amazon.com>,
-	Dongli Zhang <dongli.zhang@oracle.com>,
-	joe.jin@oracle.com,
-	David Woodhouse <dwmw@amazon.co.uk>
-Subject: Re: [PATCH v13 00/26] KVM: x86: Cleaning up the KVM clock mess, part 2
-Date: Sat, 12 Dec 2026 00:30:46 +0100
-Message-ID: <20261211233048.1287415-1-pbonzini@redhat.com>
-In-Reply-To: <20261111180922.4177927-1-dwmw2@infradead.org>
-References: <20261111180922.4177927-1-dwmw2@infradead.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2iRqXru
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88E861F01563;
+	Fri, 11 Dec 2026 23:36:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797032179;
+	bh=y4JYO9E1y5KSu1JEXbsGRsO6r99c5OfjDqoWXHUX5JA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=e2iRqXruhbmFXjuudktsUUWITgc3W9LLr6b2UAq2ggLOyWASfvHPEYDgBMTsFLm4e
+	 1RkLUqJa6UNqFkvZ/5boeGiWFxLoJXQs6aZJj+AigkICojCZpY3TYxwJ11QsU0MJf9
+	 u3l6JkQT+56upbLDylqfueY0DdBCyTfB0PThhKvHZxw9TLV/wZ5wCuy/PMzd3eLgXL
+	 fy6vBJLYS6LmLj22B3xc+bFjn+m3x0Di9kurbiP8U8faX+DmUxikGFRhWlpAF/X2OU
+	 hKNvazqa3Pd0EhrrYdJlHwUr/jf78OsHWvmJUCy2rq2qzGIGUwVWTavR6EIkCWA7hy
+	 DL6Bp3gtXzM1g==
+Date: Fri, 11 Dec 2026 16:36:12 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Stephen Brennan <stephen.s.brennan@oracle.com>
+Cc: bpf@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-modules@vger.kernel.org,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Alan Maguire <almagui@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Nicolas Schier <nsc@kernel.org>,
+	Omar Sandoval <osandov@osandov.com>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Shuah Khan <shuah@kernel.org>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>
+Subject: Re: [PATCH] bpf: rename BTF ".inline" to ".extra"
+Message-ID: <20261211233612.GB2970819@ax162>
+References: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -102,225 +77,45 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
 
-On Wed, 11 Nov 2026 10:08:56 -0800, David Woodhouse wrote:
-> From: David Woodhouse <dwmw@amazon.co.uk>
->
-> This is the second half of the KVM clock series which has been churning
-> since about 2024. The first half¹ is upstream as of 7.4-rc1 (yay!).  This is
-> the remainder — the masterclock overhaul, and new API for fixing migration.
->
-> Sashiko is helping by finding lots of things which have been fairly hosed
-> in kvmclock since its inception, as well as things I've managed to screw
-> up for myself along the way.
->
-> As of v12, a guest can no longer force the KVM clock out of masterclock
-> mode at all. Even the old SYSTEM_TIME MSR (and that SUSE kernel from 2006)
-> is satisfied by updating the master clock when the MSR is rewritten.
->
-> Tree: https://git.infradead.org/users/dwmw2/linux.git/shortlog/refs/heads/kvmclock13
->
-> v13 follows one more on-list sashiko round, a second 0day report⁴, and
-> eleven rounds of review-and-fixup with sashiko locally. Two
-> pre-existing bugs the review flushed out are split out as standalone
-> fixes with Fixes: tags (new patches 7 and 9), so the series is now 26
-> patches. In detail:
+Hi Stephen,
 
-I would say Reviewed-by, but honestly the amount of asinine comments in
-the code is preventing me from doing that.
+On Fri, Dec 11, 2026 at 10:46:55AM -0800, Stephen Brennan wrote:
+> Note that the config name is changed without a transitional step to
+> migrate old configurations. Users who built a config on the old
+> BTF_INLINE name will need to update it.
 
-Tell a friend of your friend (translation: a model from a different vendor)
-to go through them with a fine-toothed comb, and make sure that they are useful
-and grammatical.  And if it really wants em dashes they must be old school
-TeX "---", not Unicode crap that doesn't even look like an em dash.
+Just as an FYI (since I understand that it would not be as necessary if
+this lands in 7.4), this would be quite easy with the transitional
+keyword in Kconfig, in case you were not aware.
 
-This is what I have:
-
-======
-Write comments in plain technical English. Avoid "fortune cookie" aphorisms and
-excessively decorated prose.  In particular:
-
-- Don't personify code or data. Say what the code does.
-- Prefer imperative in inline comments.
-- Don't use "what" clauses as subjects. Bad: "What stands between two executions...";
-  good: "the time interval in which the process is idle...".
-- Use precise verbs and standard terms. Bad: "lands in", "carries", "says";
-  good: "is stored in", "contains", "means".
-- Be prudent when using figurative verbs, but keep the point that they
-  make. Bad: "the vm exits of its own accord"; good: "the vmexit comes
-  from a hypercall, not from an intercept or an event on the host".
-- Prefer direct, positive statements over negations and indirection. Bad:
-  "slots that are not there"; good: "empty slots", "an empty vector" [of slots].
-- One idea per sentence. Avoid long chains of clauses, em-dashes, and using
-  avoid colons to separate ideas.  At most one semicolon per sentence,
-  and with moderation.
-- Doc comments start with what the item is or does, then why.
-- Whenever the codebase invents a term, define it in a doc comment in the
-  item that introduces the concept, or at the root of the file if particularly
-  important.
-======
-
-Paolo
-
-> KVM_SET_TSC_KHZ:
->  • The {guest TSC, host clock} tuple could be sampled just before a sibling
->    opened a newer generation, wrapping the elapsed time — and the first
->    fix, clamping it to zero, inflated the matching error from |F1-F2|·Δt
->    to F1·Δt, spuriously splitting the generation when two vCPUs raced
->    through the ioctl.
->  • The 1ms matching window for exact kernel-internal samples was
->    unreachable unless userspace had already written a TSC.
->  • preempt_disable() did not actually make the fallback {TSC, ns} read
->    pair coherent; interrupts could still land between the two reads.
->  • A creation-time frequency the hardware cannot scale to left the vCPU
->    with virtual_tsc_khz == 0 for its whole life.
->  • An internal preserved sample of exactly zero took the userspace
->    zero-write path and was snapped onto the generation line.
->  • A forced synchronization of an unrun vCPU racing a sibling through
->    the ioctl could wrap its extrapolated TSC below zero, which an
->    unstable-TSC host then re-anchored the guest TSC to at vcpu_load.
->  • The 1ms window computation needed libgcc's __udivdi3 on i386 (kernel
->    test robot⁴).
->  • The fix for stale always-catchup state is now its own patch with a
->    Fixes: tag, since the bug predates this series (new patch 9), as is
->    the fix for the Hyper-V TSC page latching stale parameters from a
->    superseded snapshot (new patch 7).
->
-> The master clock:
->  • A scaled protected guest TSC (TDX, SNP Secure TSC) left the master
->    clock computing with the host's unscaled frequency.
->  • The first protected-TSC synchronization cleared the frequency match
->    for the life of the VM, since such vCPUs never reach
->    kvm_track_tsc_matching() to re-latch it — and the re-latch then had to
->    raise the masterclock update itself, or a refresh racing a second
->    vCPU's creation latched the master clock off forever.
->  • An aborted vCPU creation could clear matched state which a racing
->    host-initiated TSC write on the already-live fd had made correct, and
->    for a protected-TSC first vCPU it skipped the snapshot refresh forever.
->  • KVM_GET_CLOCK's no-vCPU staleness check compared two reads nothing
->    kept coherent, so a reader preempted for a second mid-ioctl served the
->    flag-less fallback from a healthy snapshot.
->  • Deduplicated masterclock updates removed the accidental heal for a
->    Hyper-V TSC page rewritten from a stale snapshot: a vCPU preempted
->    between its pvclock read and the page write consumed the HOST_CHANGED
->    mark against the old snapshot and set HV_TSC_PAGE_SET, permanently.
->    kvm_hv_setup_tsc_page() now revalidates the pvclock seqcount under
->    its own lock, and the updater re-marks the page once the new snapshot
->    is published.
->  • The CLOCK_UPDATE broadcast sat inside the pvclock seqcount write
->    section, growing the interrupts-off window with the vCPU count.
->  • A CPU hotplug runs the backwards-TSC compensation while vCPU threads
->    are live, and the unlocked consume of tsc_offset_adjustment in
->    vcpu_load could discard a delta the generation reference kept.
->  • kvm_vm_ioctl_set_clock()'s epoch-wrap guard left the anchor off
->    master_kernel_ns, wrapping system_time for a near-zero clock instead.
->  • Patch 12's subject and opening described an earlier patch's work; it
->    is now "Keep the master clock trustworthy while the VM has no vCPUs".
->
-> KVM_[GS]ET_CLOCK_GUEST:
->  • GET after a host suspend with the VM paused combined the post-resume
->    offset with the pre-suspend snapshot — frequencies still matched, so
->    the destination accepted garbage. GET now services the vCPU's pending
->    masterclock update first, and fails with -ENODATA.
->
-> Elsewhere:
->  • The TSC migration documentation's step 7b multiplication wraps a
->    signed 64-bit value after ~51 minutes of pause at 3GHz; it now carries
->    the same 128-bit note as step 2d, and the exemplar selftest does the
->    arithmetic in 128 bits.
->  • Selftests reported a loaded host as a kernel regression instead of a
->    TAP skip, printed no TAP output at all, carried a fourth private copy
->    of the pvclock arithmetic, and the divergent-offset correction check
->    could not fail against a silently ignored KVM_SET_CLOCK_GUEST.
->  • The CPUID timing test's ratio cross-check skip keyed off the very
->    ratio it exists to verify, and the first-write test's
->    frequency-change arm could pass on a buggy kernel under adverse
->    scheduling.
->  • The clock library helpers now also convert the pre-existing
->    open-coded call sites.
->  • Various comments and commit messages overclaimed ("invisible to any
->    correct guest", "definitely identical", "the only synchronization a
->    protected vCPU ever performs") and have been made honest.
->
-> ¹ https://lore.kernel.org/all/20260826213303.914988-1-seanjc@google.com
-> ² https://lore.kernel.org/all/20261105154955.2525419-1-dwmw2@infradead.org
-> ³ https://lore.kernel.org/all/20261109012112.3415328-1-dwmw2@infradead.org
-> ⁴ https://lore.kernel.org/all/202611091411.tSxUx2Bj-lkp@intel.com
->
->
-> David Woodhouse (23):
->   KVM: x86: Improve synchronization in kvm_synchronize_tsc()
->   KVM: x86: Kill last_tsc_{nsec,write,offset} fields
->   KVM: x86: Replace nr_vcpus_matched_tsc count with all_vcpus_matched_tsc bool
->   KVM: x86: Allow KVM master clock mode when TSCs are offset from each other
->   KVM: x86: Factor out kvm_use_master_clock()
->   KVM: x86: Avoid gratuitous global clock updates
->   KVM: x86: Don't latch the Hyper-V TSC page from a superseded snapshot
->   KVM: x86: Avoid redundant masterclock updates from multiple vCPUs
->   KVM: x86: Stop TSC catchup when a frequency change no longer needs it
->   KVM: x86: Re-synchronize TSC after KVM_SET_TSC_KHZ
->   KVM: x86: Cache host vclock_mode for masterclock eligibility checks
->   KVM: x86: Remove pvclock_gtod_data and private timekeeping code
->   KVM: x86: Keep the master clock trustworthy while the VM has no vCPUs
->   KVM: selftests: Use UAPI pvclock-abi.h in xen_shinfo_test
->   KVM: selftests: Add library helpers for clock and TSC-offset ioctls
->   KVM: x86: Add KVM_VCPU_TSC_SCALE and fix the documentation on TSC migration
->   KVM: selftests: Add master clock offset test
->   KVM: selftests: Add Xen/generic CPUID timing leaf test
->   KVM: selftests: Add Xen runstate migration test
->   KVM: selftests: Test that the first user TSC write is honoured exactly
->   KVM: x86/xen: Drop open-coded fallback clock read in kvm_xen_start_timer()
->   KVM: x86: Use a single time snapshot in kvm_vm_ioctl_set_clock()
->   KVM: x86: Keep master clock for guests using legacy MSR_KVM_SYSTEM_TIME
->
-> Jack Allister (3):
->   UAPI: x86: Move pvclock-abi to UAPI for x86 platforms
->   KVM: x86: Add KVM_[GS]ET_CLOCK_GUEST for accurate KVM clock migration
->   KVM: selftests: Add KVM/PV clock selftest to prove timer correction
->
->  Documentation/virt/kvm/api.rst                |   64 +
->  Documentation/virt/kvm/devices/vcpu.rst       |  144 +-
->  Documentation/virt/kvm/locking.rst            |    3 +-
->  MAINTAINERS                                   |    4 +-
->  arch/x86/include/asm/kvm_host.h               |   21 +-
->  arch/x86/include/uapi/asm/kvm.h               |    7 +
->  arch/x86/include/{ => uapi}/asm/pvclock-abi.h |   27 +-
->  arch/x86/kvm/hyperv.c                         |   20 +-
->  arch/x86/kvm/hyperv.h                         |   10 +-
->  arch/x86/kvm/msrs.c                           |   30 +-
->  arch/x86/kvm/trace.h                          |   12 +-
->  arch/x86/kvm/x86.c                            | 1275 ++++++++++++++---
->  arch/x86/kvm/x86.h                            |    2 +-
->  arch/x86/kvm/xen.c                            |   50 +-
->  include/uapi/linux/kvm.h                      |    4 +
->  scripts/xen-hypercalls.sh                     |    2 +-
->  tools/arch/x86/include/asm/pvclock-abi.h      |   48 -
->  tools/arch/x86/include/uapi/asm/kvm.h         |    6 +
->  tools/testing/selftests/kvm/Makefile.kvm      |    6 +
->  .../selftests/kvm/include/x86/processor.h     |   50 +
->  .../kvm/system_counter_offset_test.c          |    3 +-
->  .../testing/selftests/kvm/x86/hyperv_clock.c  |    2 +-
->  .../selftests/kvm/x86/kvm_clock_test.c        |    6 +-
->  .../kvm/x86/masterclock_offset_test.c         |  249 ++++
->  .../kvm/x86/pvclock_migration_test.c          |  503 +++++++
->  .../testing/selftests/kvm/x86/pvclock_test.c  |  525 +++++++
->  .../selftests/kvm/x86/tsc_user_set_test.c     |  193 +++
->  .../selftests/kvm/x86/xen_cpuid_timing_test.c |  293 ++++
->  .../selftests/kvm/x86/xen_migration_test.c    |  227 +++
->  .../selftests/kvm/x86/xen_shinfo_test.c       |   35 +-
->  30 files changed, 3454 insertions(+), 367 deletions(-)
->  rename arch/x86/include/{ => uapi}/asm/pvclock-abi.h (82%)
->  delete mode 100644 tools/arch/x86/include/asm/pvclock-abi.h
->  create mode 100644 tools/testing/selftests/kvm/x86/masterclock_offset_test.c
->  create mode 100644 tools/testing/selftests/kvm/x86/pvclock_migration_test.c
->  create mode 100644 tools/testing/selftests/kvm/x86/pvclock_test.c
->  create mode 100644 tools/testing/selftests/kvm/x86/tsc_user_set_test.c
->  create mode 100644 tools/testing/selftests/kvm/x86/xen_cpuid_timing_test.c
->  create mode 100644 tools/testing/selftests/kvm/x86/xen_migration_test.c
->
-> -- 
-> 2.43.0
-
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index c17b521b7b62..47004133d8ae 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -322,6 +322,10 @@ config DEBUG_INFO_DWARF5
+ 
+ endchoice # "Debug information"
+ 
++config DEBUG_INFO_BTF_INLINE
++	tristate
++	transitional
++
+ if DEBUG_INFO
+ 
+ config DEBUG_INFO_REDUCED
+@@ -431,7 +435,7 @@ config DEBUG_INFO_BTF_MODULES
+ 
+ config DEBUG_INFO_BTF_EXTRA
+ 	tristate "Provide additional BTF data in .BTF.extra sections"
+-	default n
++	default DEBUG_INFO_BTF_INLINE
+ 	depends on DEBUG_INFO_BTF && PAHOLE_HAS_INLINE && SYSFS
+ 	select DEBUG_INFO_BTF_MODULES if MODULES
+ 	help
+-- 
+Cheers,
+Nathan
