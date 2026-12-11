@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013373;
-	b=QqlRI8e8HDKKK40mFSK9PVcE+tHLALTiMvtFZ8iNKXN9a+MPv0Ce8TaKeIOpKZz3+qSE
-	 oYQNeIFhGki5/Rork9MCk+JjwFyqy/ZpQyZKyPa31ENlRxXWkUnUmvLsHwOjcRTqRIFpO
-	 nsG2yZa6CPcDj/d98SiIdG6dtrP4pH/CYLE1P9vIux4/cuOIMjHZSqrminalrJheWHF7n
-	 OmysAU1VR0QjhbE2YZWpqHXsOmm6yhOMEUMnvCYCTSTOJGRHoB0nDLqgSPWjrmvTUsD3U
-	 RmWg9woZCsYNaqFVCHdLaL9Qy8nfUv/QUBPvd3bJO3yNyWcsOpMnaMy6LvRsztFW1NQ==
+	t=1797013375;
+	b=bq0OhRQzId+MjLNUfY/FYyYwPNdSXmFWiD8KWvjoquSHYU4YOB4zWBX11d6BhQBRt49n
+	 TtORV1MOnuV4aR/nM9f0KXfS0SWk9UikNaAsC/B+awtJH+1+/l6QY1KLTHfdtpYk07PC2
+	 bRzQ7lwVBrl50xLvKOBNlFE8TewZLRSJsId8xk9RDsOSkyQI/m4oVf9Lu8NmxxJkPrFrf
+	 uF41y06p8QGiSbcAAw7LgZy+pzyUS7LoSOyJ1sPwE1QRsYzF4ROuqJ/S3cUq1fLCDiTM9
+	 2ob1ePr/fpAl8mpQqfWWcKipGxJt4ZV1TXe+hCBYrAMa/L8XffrGTukalVR54Drv8TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013375;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=ejgl9wZ0Pi4pTQQYIQUtH96aY4bADG045jRYdvWrw58=;
-	b=mSv3JKbgkIhd63+4frtFVOhjizFbvmYX0bnAfOrwlQBltfAVtezTWT2twyOSOmWVDCcd
-	 g8vOQS9fRBiZ0WBhFfbpfUeCS/7r6swPwmUDPpSnbr/7RzwY7kRbUXSeIIHLc6xrIoxGO
-	 KA9VEC7jT8JPHPOudDDOpdu9gR0EmdfSWzOIh5ZvYub8CKV8f5Q5fLzRxVHWivdcRWa7V
-	 ryo28yd4xON05U420uqIpD60CJUazHp2d4y820IZqMZVsoDlYPyHB3hDFk/n/X5JHP6Ym
-	 fH8q0LlFu1Z6C/zv8jfyOpOVxgahKCyIYsbUTBS/a3TV1jDCZ4nB1Am9fdel114SLYg==
+	bh=fd46nsCjIYa2mj2iOz6hOElBp/n5ZYUECVq1Unar0Kc=;
+	b=rJhM6+mqF57posjEc3sUfrD0hP4TLegl8PZuKMeT4COpGW2NHKFe2E+Uiumf+nzDtQAg
+	 2JwV2C6GL3ZlARkHYJYE0fFFtOuRDlT1GF9hX30qNvja8k7QY+U1vA3NqksVMWMLlAIT7
+	 vr6NUpnX/aKjwI0QaRqkRLFpDlv6shljP2CymheVG2ZQN83c0w3BSb/JNTWe9n+1RXTSA
+	 hxkKAG9Fnp6J5d9tSpB0JWnnzSgAof8DPPhnf8VvO3WPkVjwVsApdzzjfNvzZra0rKEME
+	 RVGFDmSbm8xrN8mIA1ZBgy78LJfTkSj75ARdpRZ9lVXD/tj/0jdb4+moEYgVXTZ8nWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QOZgx46r;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FK9uYihC;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B330660A2611
-	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 18:22:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B330660A2611
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B726078826
+	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 18:22:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7B726078826
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QOZgx46r
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4fb73e868aaso1284688b6e.0
-        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 10:22:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FK9uYihC
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4dc57e2a3f2so1958526b6e.0
+        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 10:22:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797013372; x=1797618172; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797013373; x=1797618173; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ejgl9wZ0Pi4pTQQYIQUtH96aY4bADG045jRYdvWrw58=;
-        b=QOZgx46rceQY/4T3xdu1K8s8bYsBerHJ1OOssOIx6JwnIxrxJrAd9lYDHVFyC1TPfr
-         IFXv1ryaemEnfNU8uzMDZk/MeiQPdOxNHnNUf1NlqEP+Tz3d0EFV5obkX9hw3QGCdZx9
-         PBNdFNHuOExlglkDgRf88vQAKmMkFHKPx5BZ1kk6Uw+u/Qu9WfhkYsokqHf6VsIZHAHt
-         Gt6SC9t8Ys/s+cy4JYUKnCWRuWHfRUMmsCjgP4Z0WCsVirETtiFU7lNaUiqhAhovaqeB
-         C5gJnyUwCbv+XG0zm/z0QgO7WQy2f7ab+efDxbHZVfV199dkg2pGeDewyGVAlbrRI682
-         8Fog==
+        bh=fd46nsCjIYa2mj2iOz6hOElBp/n5ZYUECVq1Unar0Kc=;
+        b=FK9uYihCmGs0kZujDVgOXEg3PCl05y1wVammjd3OVD0dRdsMBufiwdt43Cyd4qz6n5
+         Q+2olFmmv8BREfSpMxfdhViTDle25iTvR+hHxeYaQnVBzstR6Ljbof229DvCstUcKgtS
+         HQd7cBvpnXYUqJ+4tGzcxR9mnWH9B8VYOJmdcuNtRxQDvcCtOECtFAbZ3QYL02Fc9xYt
+         SieCUXVwGQkuhxznP3VuZQXwyVnKTi9ZEUJxmeEmqygih33YqSHpAO1Q7DFskij8TL0s
+         J/IfUJAuZlecD+1NbZDBBrPUBOHA5FTshEjO0eXS0NmIk73OsvMcNPJOkVgUhC/i4FRr
+         n6sg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797013372; x=1797618172;
+        d=1e100.net; s=20260707; t=1797013373; x=1797618173;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ejgl9wZ0Pi4pTQQYIQUtH96aY4bADG045jRYdvWrw58=;
-        b=nRySnfvIWHU6Acf67y9DV/xBLc2rY/QLuxwLQVx2EqAeoO+I/xuuBKi4NLjZp9AuAA
-         0aZAEt2bfHr9+B8MeS2pp8fGexnxolocFVVapeReI0D4QIOhqJyhcmKygHHJrH9UrIe9
-         CPOCrcli3j2M9yJ+39xB49rg7ALFUj3uM6xPkD60Y7F72zjPpvorrhQZ2qlRPvkNSrG2
-         yJLJdkytMzyjx4zrZTNnbAAjyJwP9cQP6c9L+E+9CwAdQxq8FlG1sxYmwUX/qtONYHdj
-         FZOxwJUvLf8XEQiMogb4JHKxbf/QrXL3gtZKwnMeHVb8AodWGM7vJES9PaHOaiZFVP+R
-         p8rw==
-X-Forwarded-Encrypted: i=1; AL+hErGYnw4/iuLZ+8WENUFq//uFlkZa7BHwPgZ4DJwDFzVRnJ1x+3a4Dyv7e27u5tEVpXDA/0gvrwdHZQpm4sMrMUg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8zY6JTmsxK7w6dyBaE/LlC0H6MCgMpflC9Z3tsb50B2FCH1TfK
-	Vp5iWiqI+1o8xtllalPin2A+LX6FPdGEfq4RTgVvYA4x8YvsahBK05UM7a3fJ/QNAB0gfx4icKa
-	Vt9cKHWd6QbzfcrvpFbkwmKW7Ig==
-X-Received: from iong16.prod.google.com ([2002:a5d:8c90:0:b0:9b6:e72f:c47b])
+        bh=fd46nsCjIYa2mj2iOz6hOElBp/n5ZYUECVq1Unar0Kc=;
+        b=m7ARdiQnYnMp9VfxUwgC/82XIGPgncXThv+TLp0RT6mtusTiGE+GCIn9LqTpoSBz41
+         brwZNpAgTaH2T0evcs/r/Dr3jzcOrpigNenNkiVy/H8I8qvE6ga09yrWN7P9DEr7uT9w
+         LKBTBhcpb1gnvF/eEzQGjWdGUPNJfAxyhyCXVTOStQD9n/2i+mRQhFTRw8sLVXHfjSNS
+         6pR5E16zbN3l5UXRO4SbxvUg4rMxL0QhwLNNG6dI4Zfe/WTZF88T2o3YVrXOp1lLAyzb
+         O1VGPP3eA6XDW9Ijy42RRz6tsQqCm1G1gmI/D8AYlpuFWw2BCLj79IoxWKBoI0+y38Bk
+         jw9g==
+X-Forwarded-Encrypted: i=1; AL+hErE18oAkwS24cMBScFh+4PtUkg7QfDz0rp3DAGKdzJ2g1+NnE8N0rTgGZzAjfZluygD7mnT16p2h78xbJzVkUTc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+DhrpIvIziJOdZb+/wUIjiKrTVvOo4tofs4ttOXwHipzkWn14q
+	JUButURPyVO2xnA1w5DZR4eRL9BlNkxdO+sRWkGq4gudlYZXezXrVHTHmMohU4IA99ZVbAQ9d8q
+	tgGM3a7UcBUSBu9RIF8B3la312w==
+X-Received: from iog1-n1.prod.google.com ([2002:a05:6602:80c1:10b0:9c8:5799:e00e])
  (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:1583:b0:571:c073:74a1 with SMTP id 5614622812f47-57fc5e791b8mr3776390b6e.6.1797013371618;
- Fri, 11 Dec 2026 10:22:51 -0800 (PST)
-Date: Fri, 11 Dec 2026 18:22:19 +0000
+ 2002:a05:6808:508e:b0:4b9:e65b:8c2c with SMTP id 5614622812f47-57fc60ae4ffmr4448376b6e.26.1797013372403;
+ Fri, 11 Dec 2026 10:22:52 -0800 (PST)
+Date: Fri, 11 Dec 2026 18:22:20 +0000
 In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211182238.2460233-13-coltonlewis@google.com>
-Subject: [PATCH v11 12/31] KVM: arm64: Set up FGT for Partitioned PMU
+Message-ID: <20261211182238.2460233-14-coltonlewis@google.com>
+Subject: [PATCH v11 13/31] KVM: arm64: Add Partitioned PMU register trap handlers
 From: Colton Lewis <coltonlewis@google.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
 Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
@@ -100,155 +100,707 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
 	Colton Lewis <coltonlewis@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-In order to gain the best performance benefit from partitioning the
-PMU, utilize fine grain traps (FEAT_FGT and FEAT_FGT2) to avoid
-trapping common PMU register accesses by the guest to remove that
-overhead.
+Even when a VM uses a Partitioned PMU, PMU register accesses still trap
+to EL2 when the host lacks FEAT_FGT, when accessing registers that
+remain trapped via FGT (PMOVS, PMEVTYPER<n>_EL0, PMCCFILTR_EL0), or when
+MDCR_EL2.TPM / MDCR_EL2.TPMCR is active for a nested context.
 
-Untrapped:
-- PMCR_EL0
-- PMUSERENR_EL0 (outside nested hypervisor context)
-- PMSELR_EL0
-- PMCCNTR_EL0
-- PMCNTEN_EL0
-- PMINTEN_EL1
-- PMEVCNTRn_EL0
-
-These are safe to untrap because writing MDCR_EL2.HPMN as this series
-will do limits the effect of writes to any of these registers to the
-partition of counters 0..HPMN-1. Reads from these registers will not
-leak information from between guests as all these registers are
-context swapped by a later patch in this series. Reads from these
-registers also do not leak any information about the host's hardware
-beyond what is promised by PMUv3.
-
-Trapped:
-- PMOVS_EL0
-- PMEVTYPERn_EL0
-- PMCCFILTR_EL0
-- PMICNTR_EL0
-- PMICFILTR_EL0
-- PMCEIDn_EL0
-- PMMIR_EL1
-- PMUSERENR_EL0 (in nested hypervisor context: writes always, reads when
-  guest MDCR_EL2.TPM is set)
-
-PMOVS remains trapped so KVM can track overflow IRQs that will need to
-be injected into the guest.
-
-PMICNTR and PMICFILTR remain trapped because KVM is not handling them
-yet.
-
-PMEVTYPERn remains trapped so KVM can limit which events guests can
-count, such as disallowing counting at EL2. PMCCFILTR and PMICFILTR
-are special cases of the same.
-
-PMCEIDn and PMMIR remain trapped because they can leak information
-specific to the host hardware implementation.
-
-Under nested virtualization, a VHE L1 hypervisor executes both vEL2 and
-L1's userspace (EL0 with HCR_EL2.TGE=1) inside is_hyp_ctxt(vcpu) without
-exiting to L0 across ERET and SVC transitions. Trap PMUSERENR_EL0 writes
-via HDFGWTR_EL2 in is_hyp_ctxt() so L0 can recompute MDCR_EL2 traps
-whenever L1 enables or disables EL0 PMU access, and trap PMUSERENR_EL0
-reads via HDFGRTR_EL2 when guest MDCR_EL2.TPM is set so MRS PMUSERENR_EL0
-from L1's userspace is forwarded to L1.
+Add kvm_pmu_direct_reg_read() and kvm_pmu_direct_reg_write() in
+arch/arm64/kvm/pmu-direct.c under a single guard(preempt)() per call and
+dispatch partitioned accesses from pmu_reg_read() and pmu_reg_write() in
+arch/arm64/kvm/sys_regs.c:
+- Read and write live hardware registers when the partitioned PMU is
+  loaded on the local CPU (masking counter bitmaps to the guest
+  partition), and fall back to the shadow sys_regs[] array otherwise.
+- Add atomic64_t pmovs_pending to struct kvm_pmu so a subsequent patch
+  can latch guest overflow bits from IRQ/pseudo-NMI context without
+  modifying vcpu->arch.ctxt.sys_regs[PMOVSSET_EL0] in interrupt context.
+  Drain hardware guest overflows and pmovs_pending into shadow
+  PMOVSSET_EL0 on trapped PMOVS reads/writes, ordering PMOVSCLR_EL0
+  clears cleanly against hardware and pending overflows.
+- Record filtered guest PMEVTYPER<n>_EL0 and PMCCFILTR_EL0 values in
+  sys_regs[]; a subsequent patch enforces the KVM PMU event filter in
+  hardware.
+- Add kvm_pmu_get_pmselr() in arch/arm64/kvm/emulate-nested.c so
+  check_mdcr_hpmn() evaluates the live PMSELR_EL0 counter selector on
+  trapped PMXEVTYPER_EL0 and PMXEVCNTR_EL0 accesses.
 
 Tested-by: James Clark <james.clark@linaro.org>
 Signed-off-by: Colton Lewis <coltonlewis@google.com>
 ---
- arch/arm64/kvm/config.c | 58 ++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 55 insertions(+), 3 deletions(-)
+ arch/arm64/kvm/emulate-nested.c |  12 +-
+ arch/arm64/kvm/pmu-direct.c     | 271 ++++++++++++++++++++++++++++++++
+ arch/arm64/kvm/pmu-emul.c       |   1 +
+ arch/arm64/kvm/sys_regs.c       | 157 ++++++++++++------
+ include/kvm/arm_pmu.h           |  15 ++
+ 5 files changed, 405 insertions(+), 51 deletions(-)
 
-diff --git a/arch/arm64/kvm/config.c b/arch/arm64/kvm/config.c
-index 6f668148ccc11..53b753e81de85 100644
---- a/arch/arm64/kvm/config.c
-+++ b/arch/arm64/kvm/config.c
-@@ -1893,12 +1893,64 @@ static void __compute_hfgwtr(struct kvm_vcpu *vcpu)
- 		*vcpu_fgt(vcpu, HFGWTR_EL2) |= HFGWTR_EL2_TCR_EL1;
+diff --git a/arch/arm64/kvm/emulate-nested.c b/arch/arm64/kvm/emulate-nested.c
+index 39136a89d74bb..5fa2570db639b 100644
+--- a/arch/arm64/kvm/emulate-nested.c
++++ b/arch/arm64/kvm/emulate-nested.c
+@@ -562,12 +562,19 @@ static enum trap_behaviour check_cptr_tta(struct kvm_vcpu *vcpu)
+ 	return BEHAVE_HANDLE_LOCALLY;
  }
  
-+static void __compute_hdfgrtr(struct kvm_vcpu *vcpu)
++static u64 kvm_pmu_get_pmselr(struct kvm_vcpu *vcpu)
 +{
-+	__compute_fgt(vcpu, HDFGRTR_EL2);
++	if (kvm_pmu_is_partitioned(vcpu->kvm))
++		return kvm_pmu_direct_reg_read(vcpu, PMSELR_EL0);
 +
-+	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-+		u64 set = HDFGRTR_EL2_PMOVS |
-+			  HDFGRTR_EL2_PMCCFILTR_EL0 |
-+			  HDFGRTR_EL2_PMEVTYPERn_EL0 |
-+			  HDFGRTR_EL2_PMCEIDn_EL0 |
-+			  HDFGRTR_EL2_PMMIR_EL1;
-+
-+		if (is_hyp_ctxt(vcpu) &&
-+		    (__vcpu_sys_reg(vcpu, MDCR_EL2) & MDCR_EL2_TPM))
-+			set |= HDFGRTR_EL2_PMUSERENR_EL0;
-+
-+		*vcpu_fgt(vcpu, HDFGRTR_EL2) |= set;
-+	}
++	return __vcpu_sys_reg(vcpu, PMSELR_EL0);
 +}
 +
- static void __compute_hdfgwtr(struct kvm_vcpu *vcpu)
+ static enum trap_behaviour check_mdcr_hpmn(struct kvm_vcpu *vcpu)
  {
- 	__compute_fgt(vcpu, HDFGWTR_EL2);
+ 	u32 sysreg = esr_sys64_to_sysreg(kvm_vcpu_get_esr(vcpu));
+ 	unsigned int idx;
  
- 	if (is_hyp_ctxt(vcpu))
- 		*vcpu_fgt(vcpu, HDFGWTR_EL2) |= HDFGWTR_EL2_MDSCR_EL1;
-+
-+	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-+		u64 set = HDFGWTR_EL2_PMOVS |
-+			  HDFGWTR_EL2_PMCCFILTR_EL0 |
-+			  HDFGWTR_EL2_PMEVTYPERn_EL0;
-+
-+		if (is_hyp_ctxt(vcpu))
-+			set |= HDFGWTR_EL2_PMUSERENR_EL0;
-+
-+		*vcpu_fgt(vcpu, HDFGWTR_EL2) |= set;
-+	}
-+}
-+
-+static void __compute_hdfgrtr2(struct kvm_vcpu *vcpu)
-+{
-+	__compute_fgt(vcpu, HDFGRTR2_EL2);
-+
-+	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-+		*vcpu_fgt(vcpu, HDFGRTR2_EL2) &=
-+			~(HDFGRTR2_EL2_nPMICFILTR_EL0 |
-+			  HDFGRTR2_EL2_nPMICNTR_EL0);
-+	}
-+}
-+
-+static void __compute_hdfgwtr2(struct kvm_vcpu *vcpu)
-+{
-+	__compute_fgt(vcpu, HDFGWTR2_EL2);
-+
-+	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-+		*vcpu_fgt(vcpu, HDFGWTR2_EL2) &=
-+			~(HDFGWTR2_EL2_nPMICFILTR_EL0 |
-+			  HDFGWTR2_EL2_nPMICNTR_EL0);
-+	}
+-
+ 	switch (sysreg) {
+ 	case SYS_PMEVTYPERn_EL0(0) ... SYS_PMEVTYPERn_EL0(30):
+ 	case SYS_PMEVCNTRn_EL0(0) ... SYS_PMEVCNTRn_EL0(30):
+@@ -575,8 +582,7 @@ static enum trap_behaviour check_mdcr_hpmn(struct kvm_vcpu *vcpu)
+ 		break;
+ 	case SYS_PMXEVTYPER_EL0:
+ 	case SYS_PMXEVCNTR_EL0:
+-		idx = SYS_FIELD_GET(PMSELR_EL0, SEL,
+-				    __vcpu_sys_reg(vcpu, PMSELR_EL0));
++		idx = SYS_FIELD_GET(PMSELR_EL0, SEL, kvm_pmu_get_pmselr(vcpu));
+ 		break;
+ 	default:
+ 		/* Someone used this trap helper for something else... */
+diff --git a/arch/arm64/kvm/pmu-direct.c b/arch/arm64/kvm/pmu-direct.c
+index b1c180ae79d9d..2c747a750e2b8 100644
+--- a/arch/arm64/kvm/pmu-direct.c
++++ b/arch/arm64/kvm/pmu-direct.c
+@@ -4,7 +4,9 @@
+  * Author: Colton Lewis <coltonlewis@google.com>
+  */
+ 
++#include <linux/cleanup.h>
+ #include <linux/kvm_host.h>
++#include <linux/lockdep.h>
+ #include <linux/perf/arm_pmu.h>
+ #include <linux/perf/arm_pmuv3.h>
+ 
+@@ -64,6 +66,17 @@ bool kvm_pmu_is_partitioned(struct kvm *kvm)
+ 	return kvm && test_bit(KVM_ARCH_FLAG_PARTITION_PMU_ENABLED, &kvm->arch.flags);
  }
  
- static void __compute_ich_hfgrtr(struct kvm_vcpu *vcpu)
-@@ -1935,7 +1987,7 @@ void kvm_vcpu_load_fgt(struct kvm_vcpu *vcpu)
- 	__compute_fgt(vcpu, HFGRTR_EL2);
- 	__compute_hfgwtr(vcpu);
- 	__compute_fgt(vcpu, HFGITR_EL2);
--	__compute_fgt(vcpu, HDFGRTR_EL2);
-+	__compute_hdfgrtr(vcpu);
- 	__compute_hdfgwtr(vcpu);
- 	__compute_fgt(vcpu, HAFGRTR_EL2);
++static bool kvm_pmu_part_on_cpu(struct kvm_vcpu *vcpu)
++{
++	struct arm_pmu *pmu = vcpu->kvm->arch.arm_pmu;
++
++	lockdep_assert_preemption_disabled();
++
++	return kvm_pmu_is_partitioned(vcpu->kvm) &&
++	       vcpu == kvm_get_running_vcpu() && pmu &&
++	       cpumask_test_cpu(smp_processor_id(), &pmu->supported_cpus);
++}
++
+ static u64 kvm_vcpu_pmu_guest_counter_mask(struct kvm_vcpu *vcpu)
+ {
+ 	if (vcpu && kvm_pmu_is_partitioned(vcpu->kvm)) {
+@@ -79,6 +92,264 @@ static u64 kvm_vcpu_pmu_guest_counter_mask(struct kvm_vcpu *vcpu)
+ 	return 0;
+ }
  
-@@ -1943,8 +1995,8 @@ void kvm_vcpu_load_fgt(struct kvm_vcpu *vcpu)
- 		__compute_fgt(vcpu, HFGRTR2_EL2);
- 		__compute_fgt(vcpu, HFGWTR2_EL2);
- 		__compute_fgt(vcpu, HFGITR2_EL2);
--		__compute_fgt(vcpu, HDFGRTR2_EL2);
--		__compute_fgt(vcpu, HDFGWTR2_EL2);
-+		__compute_hdfgrtr2(vcpu);
-+		__compute_hdfgwtr2(vcpu);
++static void kvm_pmu_direct_pmcr_write(struct kvm_vcpu *vcpu, u64 val)
++{
++	bool reset_p = val & ARMV8_PMU_PMCR_P;
++	bool reset_c = val & ARMV8_PMU_PMCR_C;
++	unsigned long mask;
++	u64 pmcr_mask, new_pmcr;
++	int i;
++
++	lockdep_assert_preemption_disabled();
++
++	if (!kvm_has_feat(vcpu->kvm, ID_AA64DFR0_EL1, PMUVer, V3P5))
++		val &= ~ARMV8_PMU_PMCR_LP;
++
++	pmcr_mask = ARMV8_PMU_PMCR_MASK &
++		    ~(ARMV8_PMU_PMCR_P | ARMV8_PMU_PMCR_C);
++	new_pmcr = (__vcpu_sys_reg(vcpu, PMCR_EL0) & ~ARMV8_PMU_PMCR_MASK) |
++		   (val & pmcr_mask);
++	WRITE_ONCE(ctxt_sys_reg(&vcpu->arch.ctxt, PMCR_EL0), new_pmcr);
++
++	if (reset_c)
++		__vcpu_assign_sys_reg(vcpu, PMCCNTR_EL0, 0);
++
++	mask = kvm_pmu_accessible_counter_mask(vcpu) &
++	       ~BIT(ARMV8_PMU_CYCLE_IDX);
++	if (reset_p) {
++		for_each_set_bit(i, &mask, ARMV8_PMU_MAX_GENERAL_COUNTERS)
++			__vcpu_assign_sys_reg(vcpu, PMEVCNTR0_EL0 + i, 0);
++	}
++
++	if (!kvm_pmu_part_on_cpu(vcpu))
++		return;
++
++	if (reset_c)
++		write_pmccntr(0);
++
++	if (reset_p) {
++		for_each_set_bit(i, &mask, ARMV8_PMU_MAX_GENERAL_COUNTERS)
++			write_pmevcntrn(i, 0);
++	}
++
++	write_sysreg(val & pmcr_mask, pmcr_el0);
++}
++
++static u64 kvm_pmu_direct_pmcr_read(struct kvm_vcpu *vcpu)
++{
++	u64 n = vcpu->kvm->arch.nr_pmu_counters;
++	u64 pmcr;
++
++	lockdep_assert_preemption_disabled();
++
++	if (!kvm_pmu_part_on_cpu(vcpu))
++		return kvm_vcpu_read_pmcr(vcpu);
++
++	pmcr = read_sysreg(pmcr_el0);
++	if (!kvm_has_feat(vcpu->kvm, ID_AA64DFR0_EL1, PMUVer, V3P5))
++		pmcr &= ~ARMV8_PMU_PMCR_LP;
++
++	if (vcpu_has_nv(vcpu) && !vcpu_is_el2(vcpu))
++		n = FIELD_GET(MDCR_EL2_HPMN, __vcpu_sys_reg(vcpu, MDCR_EL2));
++
++	return u64_replace_bits(pmcr, n, ARMV8_PMU_PMCR_N);
++}
++
++static u64 kvm_pmu_direct_cntr_read(struct kvm_vcpu *vcpu, u8 idx)
++{
++	lockdep_assert_preemption_disabled();
++
++	if (!kvm_pmu_part_on_cpu(vcpu))
++		return __vcpu_sys_reg(vcpu, PMEVCNTR0_EL0 + idx);
++
++	if (idx == ARMV8_PMU_CYCLE_IDX)
++		return read_pmccntr();
++
++	return read_pmevcntrn(idx);
++}
++
++static void kvm_pmu_direct_cntr_write(struct kvm_vcpu *vcpu, u8 idx, u64 val)
++{
++	lockdep_assert_preemption_disabled();
++
++	__vcpu_assign_sys_reg(vcpu, PMEVCNTR0_EL0 + idx, val);
++	if (!kvm_pmu_part_on_cpu(vcpu))
++		return;
++
++	if (idx == ARMV8_PMU_CYCLE_IDX)
++		write_pmccntr(val);
++	else
++		write_pmevcntrn(idx, val);
++}
++
++/*
++ * Drain live hardware guest overflow flags and any IRQ/NMI-latched overflow
++ * bits into shadow PMOVSSET_EL0. Must be called outside interrupt context with
++ * preemption disabled.
++ */
++static void kvm_pmu_drain_pending_ovf(struct kvm_vcpu *vcpu)
++{
++	u64 ovf = 0, pending;
++
++	lockdep_assert_preemption_disabled();
++
++	if (kvm_pmu_part_on_cpu(vcpu)) {
++		ovf = read_sysreg(pmovsset_el0) &
++		      kvm_vcpu_pmu_guest_counter_mask(vcpu);
++		if (ovf) {
++			write_sysreg(ovf, pmovsclr_el0);
++			isb();
++		}
++	}
++
++	pending = atomic64_read(&vcpu->arch.pmu.pmovs_pending);
++	ovf |= pending;
++	if (ovf)
++		WRITE_ONCE(ctxt_sys_reg(&vcpu->arch.ctxt, PMOVSSET_EL0),
++			   __vcpu_sys_reg(vcpu, PMOVSSET_EL0) | ovf);
++	if (pending) {
++		/*
++		 * Order shadow PMOVSSET_EL0 update before clearing
++		 * pmovs_pending so lockless readers sampling pmovs_pending
++		 * then PMOVSSET_EL0 cannot observe both as zero.
++		 */
++		smp_wmb();
++		atomic64_andnot(pending, &vcpu->arch.pmu.pmovs_pending);
++	}
++}
++
++/**
++ * kvm_pmu_direct_reg_read() - Read a guest PMU register for Partitioned PMU
++ * @vcpu: Pointer to vcpu struct
++ * @reg: vCPU system register index
++ *
++ * Return: Register value read from hardware or shadow state
++ */
++u64 kvm_pmu_direct_reg_read(struct kvm_vcpu *vcpu, unsigned int reg)
++{
++	guard(preempt)();
++
++	switch (reg) {
++	case PMCR_EL0:
++		return kvm_pmu_direct_pmcr_read(vcpu);
++	case PMSELR_EL0:
++		if (kvm_pmu_part_on_cpu(vcpu) &&
++		    !(vcpu->arch.mdcr_el2 & MDCR_EL2_TPM))
++			return read_sysreg(pmselr_el0);
++		return __vcpu_sys_reg(vcpu, reg);
++	case PMEVCNTR0_EL0 ... PMCCNTR_EL0:
++		return kvm_pmu_direct_cntr_read(vcpu, reg - PMEVCNTR0_EL0);
++	case PMEVTYPER0_EL0 ... PMCCFILTR_EL0:
++		return __vcpu_sys_reg(vcpu, reg);
++	case PMCNTENSET_EL0:
++		if (kvm_pmu_part_on_cpu(vcpu))
++			return read_sysreg(pmcntenset_el0) &
++			       kvm_vcpu_pmu_guest_counter_mask(vcpu);
++		return __vcpu_sys_reg(vcpu, reg);
++	case PMINTENSET_EL1:
++		if (kvm_pmu_part_on_cpu(vcpu))
++			return read_sysreg(pmintenset_el1) &
++			       kvm_vcpu_pmu_guest_counter_mask(vcpu);
++		return __vcpu_sys_reg(vcpu, reg);
++	case PMOVSSET_EL0:
++		kvm_pmu_drain_pending_ovf(vcpu);
++		return __vcpu_sys_reg(vcpu, reg);
++	case PMUSERENR_EL0:
++		if (kvm_pmu_part_on_cpu(vcpu) &&
++		    !(vcpu->arch.mdcr_el2 & MDCR_EL2_TPM))
++			return read_sysreg(pmuserenr_el0);
++		return __vcpu_sys_reg(vcpu, reg);
++	default:
++		WARN_ON(1);
++		return 0;
++	}
++}
++
++/**
++ * kvm_pmu_direct_reg_write() - Write a guest PMU register for Partitioned PMU
++ * @vcpu: Pointer to vcpu struct
++ * @reg: vCPU system register index
++ * @val: Value to write
++ * @set: True when setting bits, false when clearing bits in mask registers
++ */
++void kvm_pmu_direct_reg_write(struct kvm_vcpu *vcpu, unsigned int reg,
++			      u64 val, bool set)
++{
++	u64 mask;
++	int idx;
++
++	guard(preempt)();
++
++	switch (reg) {
++	case PMCR_EL0:
++		kvm_pmu_direct_pmcr_write(vcpu, val);
++		break;
++	case PMSELR_EL0:
++		if (kvm_pmu_part_on_cpu(vcpu) &&
++		    !(vcpu->arch.mdcr_el2 & MDCR_EL2_TPM))
++			write_sysreg(val, pmselr_el0);
++		__vcpu_assign_sys_reg(vcpu, reg, val);
++		break;
++	case PMEVCNTR0_EL0 ... PMCCNTR_EL0:
++		idx = reg - PMEVCNTR0_EL0;
++		if (vcpu_mode_is_32bit(vcpu) && idx != ARMV8_PMU_CYCLE_IDX)
++			val = (kvm_pmu_direct_cntr_read(vcpu, idx) &
++			       GENMASK_ULL(63, 32)) |
++			      lower_32_bits(val);
++		kvm_pmu_direct_cntr_write(vcpu, idx, val);
++		break;
++	case PMEVTYPER0_EL0 ... PMCCFILTR_EL0:
++		mask = kvm_pmu_evtyper_mask(vcpu->kvm);
++		if (reg == PMCCFILTR_EL0)
++			mask &= ~kvm_pmu_event_mask(vcpu->kvm);
++		__vcpu_assign_sys_reg(vcpu, reg, val & mask);
++		break;
++	case PMCNTENSET_EL0:
++		val &= kvm_vcpu_pmu_guest_counter_mask(vcpu);
++		if (set) {
++			__vcpu_rmw_sys_reg(vcpu, PMCNTENSET_EL0, |=, val);
++			if (kvm_pmu_part_on_cpu(vcpu))
++				write_sysreg(val, pmcntenset_el0);
++		} else {
++			__vcpu_rmw_sys_reg(vcpu, PMCNTENSET_EL0, &=, ~val);
++			if (kvm_pmu_part_on_cpu(vcpu))
++				write_sysreg(val, pmcntenclr_el0);
++		}
++		break;
++	case PMINTENSET_EL1:
++		val &= kvm_vcpu_pmu_guest_counter_mask(vcpu);
++		if (set) {
++			__vcpu_rmw_sys_reg(vcpu, PMINTENSET_EL1, |=, val);
++			if (kvm_pmu_part_on_cpu(vcpu))
++				write_sysreg(val, pmintenset_el1);
++		} else {
++			__vcpu_rmw_sys_reg(vcpu, PMINTENSET_EL1, &=, ~val);
++			if (kvm_pmu_part_on_cpu(vcpu))
++				write_sysreg(val, pmintenclr_el1);
++		}
++		break;
++	case PMOVSSET_EL0:
++		kvm_pmu_drain_pending_ovf(vcpu);
++		if (set)
++			WRITE_ONCE(ctxt_sys_reg(&vcpu->arch.ctxt, PMOVSSET_EL0),
++				   __vcpu_sys_reg(vcpu, PMOVSSET_EL0) | val);
++		else
++			WRITE_ONCE(ctxt_sys_reg(&vcpu->arch.ctxt, PMOVSSET_EL0),
++				   __vcpu_sys_reg(vcpu, PMOVSSET_EL0) & ~val);
++		break;
++	case PMUSERENR_EL0:
++		val &= ARMV8_PMU_USERENR_MASK;
++		if (kvm_pmu_part_on_cpu(vcpu) &&
++		    !(vcpu->arch.mdcr_el2 & MDCR_EL2_TPM))
++			write_sysreg(val, pmuserenr_el0);
++		__vcpu_assign_sys_reg(vcpu, reg, val);
++		break;
++	default:
++		WARN_ON(1);
++		break;
++	}
++}
++
+ /**
+  * kvm_pmu_guest_counter_mask() - Compute bitmask of guest-reserved counters
+  *
+diff --git a/arch/arm64/kvm/pmu-emul.c b/arch/arm64/kvm/pmu-emul.c
+index 2dad35ec2917c..7429a826ae03a 100644
+--- a/arch/arm64/kvm/pmu-emul.c
++++ b/arch/arm64/kvm/pmu-emul.c
+@@ -192,6 +192,7 @@ void kvm_pmu_vcpu_init(struct kvm_vcpu *vcpu)
+ 
+ 	for (i = 0; i < KVM_ARMV8_PMU_MAX_COUNTERS; i++)
+ 		pmu->pmc[i].idx = i;
++	atomic64_set(&pmu->pmovs_pending, 0);
+ }
+ 
+ /**
+diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+index 6058641310715..6ac8a6b2c61be 100644
+--- a/arch/arm64/kvm/sys_regs.c
++++ b/arch/arm64/kvm/sys_regs.c
+@@ -1089,9 +1089,85 @@ static u64 reset_pmcr(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r)
+ 	return __vcpu_sys_reg(vcpu, r->reg);
+ }
+ 
++static u64 pmu_reg_read(struct kvm_vcpu *vcpu, enum vcpu_sysreg reg)
++{
++	if (kvm_pmu_is_partitioned(vcpu->kvm))
++		return kvm_pmu_direct_reg_read(vcpu, reg);
++
++	switch (reg) {
++	case PMCR_EL0:
++		return kvm_vcpu_read_pmcr(vcpu);
++	case PMEVCNTR0_EL0 ... PMCCNTR_EL0:
++		return kvm_pmu_get_counter_value(vcpu, reg - PMEVCNTR0_EL0);
++	case PMSELR_EL0:
++	case PMEVTYPER0_EL0 ... PMCCFILTR_EL0:
++	case PMCNTENSET_EL0:
++	case PMINTENSET_EL1:
++	case PMOVSSET_EL0:
++	case PMUSERENR_EL0:
++		return __vcpu_sys_reg(vcpu, reg);
++	default:
++		WARN_ON(1);
++		return 0;
++	}
++}
++
++static void pmu_reg_write(struct kvm_vcpu *vcpu, enum vcpu_sysreg reg, u64 val,
++			  bool set)
++{
++	int idx;
++
++	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
++		kvm_pmu_direct_reg_write(vcpu, reg, val, set);
++		return;
++	}
++
++	switch (reg) {
++	case PMCR_EL0:
++		kvm_pmu_handle_pmcr(vcpu, val);
++		break;
++	case PMSELR_EL0:
++		__vcpu_assign_sys_reg(vcpu, reg, val);
++		break;
++	case PMEVCNTR0_EL0 ... PMCCNTR_EL0:
++		kvm_pmu_set_counter_value(vcpu, reg - PMEVCNTR0_EL0, val);
++		break;
++	case PMEVTYPER0_EL0 ... PMCCFILTR_EL0:
++		idx = reg - PMEVTYPER0_EL0;
++		kvm_pmu_set_counter_event_type(vcpu, val, idx);
++		kvm_vcpu_pmu_restore_guest(vcpu);
++		break;
++	case PMCNTENSET_EL0:
++		if (set)
++			__vcpu_rmw_sys_reg(vcpu, PMCNTENSET_EL0, |=, val);
++		else
++			__vcpu_rmw_sys_reg(vcpu, PMCNTENSET_EL0, &=, ~val);
++		kvm_pmu_reprogram_counter_mask(vcpu, val);
++		break;
++	case PMINTENSET_EL1:
++		if (set)
++			__vcpu_rmw_sys_reg(vcpu, PMINTENSET_EL1, |=, val);
++		else
++			__vcpu_rmw_sys_reg(vcpu, PMINTENSET_EL1, &=, ~val);
++		break;
++	case PMOVSSET_EL0:
++		if (set)
++			__vcpu_rmw_sys_reg(vcpu, PMOVSSET_EL0, |=, val);
++		else
++			__vcpu_rmw_sys_reg(vcpu, PMOVSSET_EL0, &=, ~val);
++		break;
++	case PMUSERENR_EL0:
++		__vcpu_assign_sys_reg(vcpu, reg, val & ARMV8_PMU_USERENR_MASK);
++		break;
++	default:
++		WARN_ON(1);
++		break;
++	}
++}
++
+ static bool check_pmu_access_disabled(struct kvm_vcpu *vcpu, u64 flags)
+ {
+-	u64 reg = __vcpu_sys_reg(vcpu, PMUSERENR_EL0);
++	u64 reg = pmu_reg_read(vcpu, PMUSERENR_EL0);
+ 	bool enabled = (reg & flags) || vcpu_mode_priv(vcpu);
+ 
+ 	if (!enabled)
+@@ -1130,18 +1206,17 @@ static bool access_pmcr(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
+ 
+ 	if (p->is_write) {
+ 		/*
+-		 * Only update writeable bits of PMCR (continuing into
+-		 * kvm_pmu_handle_pmcr() as well)
++		 * Only update writeable bits of PMCR
+ 		 */
+-		val = kvm_vcpu_read_pmcr(vcpu);
++		val = pmu_reg_read(vcpu, PMCR_EL0);
+ 		val &= ~ARMV8_PMU_PMCR_MASK;
+ 		val |= p->regval & ARMV8_PMU_PMCR_MASK;
+ 		if (!kvm_supports_32bit_el0())
+ 			val |= ARMV8_PMU_PMCR_LC;
+-		kvm_pmu_handle_pmcr(vcpu, val);
++		pmu_reg_write(vcpu, PMCR_EL0, val, 0);
+ 	} else {
+ 		/* PMCR.P & PMCR.C are RAZ */
+-		val = kvm_vcpu_read_pmcr(vcpu)
++		val = pmu_reg_read(vcpu, PMCR_EL0)
+ 		      & ~(ARMV8_PMU_PMCR_P | ARMV8_PMU_PMCR_C);
+ 		p->regval = val;
+ 	}
+@@ -1156,10 +1231,10 @@ static bool access_pmselr(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
+ 		return false;
+ 
+ 	if (p->is_write)
+-		__vcpu_assign_sys_reg(vcpu, PMSELR_EL0, p->regval);
++		pmu_reg_write(vcpu, PMSELR_EL0, p->regval, 0);
+ 	else
+ 		/* return PMSELR.SEL field */
+-		p->regval = __vcpu_sys_reg(vcpu, PMSELR_EL0)
++		p->regval = pmu_reg_read(vcpu, PMSELR_EL0)
+ 			    & PMSELR_EL0_SEL_MASK;
+ 
+ 	return true;
+@@ -1236,6 +1311,7 @@ static bool access_pmu_evcntr(struct kvm_vcpu *vcpu,
+ 			      struct sys_reg_params *p,
+ 			      const struct sys_reg_desc *r)
+ {
++	enum vcpu_sysreg reg;
+ 	u64 idx = ~0UL;
+ 
+ 	if (r->CRn == 9 && r->CRm == 13) {
+@@ -1245,7 +1321,7 @@ static bool access_pmu_evcntr(struct kvm_vcpu *vcpu,
+ 				return false;
+ 
+ 			idx = SYS_FIELD_GET(PMSELR_EL0, SEL,
+-					    __vcpu_sys_reg(vcpu, PMSELR_EL0));
++					    pmu_reg_read(vcpu, PMSELR_EL0));
+ 		} else if (r->Op2 == 0) {
+ 			/* PMCCNTR_EL0 */
+ 			if (pmu_access_cycle_counter_el0_disabled(vcpu))
+@@ -1273,13 +1349,15 @@ static bool access_pmu_evcntr(struct kvm_vcpu *vcpu,
+ 	if (!pmu_counter_idx_valid(vcpu, idx))
+ 		return false;
+ 
++	reg = PMEVCNTR0_EL0 + idx;
++
+ 	if (p->is_write) {
+ 		if (pmu_access_el0_disabled(vcpu))
+ 			return false;
+ 
+-		kvm_pmu_set_counter_value(vcpu, idx, p->regval);
++		pmu_reg_write(vcpu, reg, p->regval, 0);
+ 	} else {
+-		p->regval = kvm_pmu_get_counter_value(vcpu, idx);
++		p->regval = pmu_reg_read(vcpu, reg);
  	}
  
- 	if (cpus_have_final_cap(ARM64_HAS_GICV5_CPUIF)) {
+ 	return true;
+@@ -1295,7 +1373,7 @@ static bool access_pmu_evtyper(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
+ 
+ 	if (r->CRn == 9 && r->CRm == 13 && r->Op2 == 1) {
+ 		/* PMXEVTYPER_EL0 */
+-		idx = SYS_FIELD_GET(PMSELR_EL0, SEL, __vcpu_sys_reg(vcpu, PMSELR_EL0));
++		idx = SYS_FIELD_GET(PMSELR_EL0, SEL, pmu_reg_read(vcpu, PMSELR_EL0));
+ 		reg = PMEVTYPER0_EL0 + idx;
+ 	} else if (r->CRn == 14 && (r->CRm & 12) == 12) {
+ 		idx = ((r->CRm & 3) << 3) | (r->Op2 & 7);
+@@ -1311,12 +1389,10 @@ static bool access_pmu_evtyper(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
+ 	if (!pmu_counter_idx_valid(vcpu, idx))
+ 		return false;
+ 
+-	if (p->is_write) {
+-		kvm_pmu_set_counter_event_type(vcpu, p->regval, idx);
+-		kvm_vcpu_pmu_restore_guest(vcpu);
+-	} else {
+-		p->regval = __vcpu_sys_reg(vcpu, reg);
+-	}
++	if (p->is_write)
++		pmu_reg_write(vcpu, reg, p->regval, 0);
++	else
++		p->regval = pmu_reg_read(vcpu, reg);
+ 
+ 	return true;
+ }
+@@ -1350,16 +1426,9 @@ static bool access_pmcnten(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
+ 	mask = kvm_pmu_accessible_counter_mask(vcpu);
+ 	if (p->is_write) {
+ 		val = p->regval & mask;
+-		if (r->Op2 & 0x1)
+-			/* accessing PMCNTENSET_EL0 */
+-			__vcpu_rmw_sys_reg(vcpu, PMCNTENSET_EL0, |=, val);
+-		else
+-			/* accessing PMCNTENCLR_EL0 */
+-			__vcpu_rmw_sys_reg(vcpu, PMCNTENSET_EL0, &=, ~val);
+-
+-		kvm_pmu_reprogram_counter_mask(vcpu, val);
++		pmu_reg_write(vcpu, PMCNTENSET_EL0, val, r->Op2 & 0x1);
+ 	} else {
+-		p->regval = __vcpu_sys_reg(vcpu, PMCNTENSET_EL0) & mask;
++		p->regval = pmu_reg_read(vcpu, PMCNTENSET_EL0) & mask;
+ 	}
+ 
+ 	return true;
+@@ -1368,22 +1437,17 @@ static bool access_pmcnten(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
+ static bool access_pminten(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
+ 			   const struct sys_reg_desc *r)
+ {
+-	u64 mask = kvm_pmu_accessible_counter_mask(vcpu);
++	u64 val, mask;
+ 
+ 	if (check_pmu_access_disabled(vcpu, 0))
+ 		return false;
+ 
++	mask = kvm_pmu_accessible_counter_mask(vcpu);
+ 	if (p->is_write) {
+-		u64 val = p->regval & mask;
+-
+-		if (r->Op2 & 0x1)
+-			/* accessing PMINTENSET_EL1 */
+-			__vcpu_rmw_sys_reg(vcpu, PMINTENSET_EL1, |=, val);
+-		else
+-			/* accessing PMINTENCLR_EL1 */
+-			__vcpu_rmw_sys_reg(vcpu, PMINTENSET_EL1, &=, ~val);
++		val = p->regval & mask;
++		pmu_reg_write(vcpu, PMINTENSET_EL1, val, r->Op2 & 0x1);
+ 	} else {
+-		p->regval = __vcpu_sys_reg(vcpu, PMINTENSET_EL1) & mask;
++		p->regval = pmu_reg_read(vcpu, PMINTENSET_EL1) & mask;
+ 	}
+ 
+ 	return true;
+@@ -1450,20 +1514,18 @@ static int set_pmmir(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r,
+ static bool access_pmovs(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
+ 			 const struct sys_reg_desc *r)
+ {
+-	u64 mask = kvm_pmu_accessible_counter_mask(vcpu);
++	u64 val, mask;
+ 
+ 	if (pmu_access_el0_disabled(vcpu))
+ 		return false;
+ 
++	mask = kvm_pmu_accessible_counter_mask(vcpu);
++
+ 	if (p->is_write) {
+-		if (r->CRm & 0x2)
+-			/* accessing PMOVSSET_EL0 */
+-			__vcpu_rmw_sys_reg(vcpu, PMOVSSET_EL0, |=, (p->regval & mask));
+-		else
+-			/* accessing PMOVSCLR_EL0 */
+-			__vcpu_rmw_sys_reg(vcpu, PMOVSSET_EL0, &=, ~(p->regval & mask));
++		val = p->regval & mask;
++		pmu_reg_write(vcpu, PMOVSSET_EL0, val, r->CRm & 0x2);
+ 	} else {
+-		p->regval = __vcpu_sys_reg(vcpu, PMOVSSET_EL0) & mask;
++		p->regval = pmu_reg_read(vcpu, PMOVSSET_EL0) & mask;
+ 	}
+ 
+ 	return true;
+@@ -1492,10 +1554,9 @@ static bool access_pmuserenr(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
+ 		if (!vcpu_mode_priv(vcpu))
+ 			return undef_access(vcpu, p, r);
+ 
+-		__vcpu_assign_sys_reg(vcpu, PMUSERENR_EL0,
+-				      (p->regval & ARMV8_PMU_USERENR_MASK));
++		pmu_reg_write(vcpu, PMUSERENR_EL0, p->regval & ARMV8_PMU_USERENR_MASK, 0);
+ 	} else {
+-		p->regval = __vcpu_sys_reg(vcpu, PMUSERENR_EL0)
++		p->regval = pmu_reg_read(vcpu, PMUSERENR_EL0)
+ 			    & ARMV8_PMU_USERENR_MASK;
+ 	}
+ 
+diff --git a/include/kvm/arm_pmu.h b/include/kvm/arm_pmu.h
+index 1ba15e682d068..3597accacaae3 100644
+--- a/include/kvm/arm_pmu.h
++++ b/include/kvm/arm_pmu.h
+@@ -7,6 +7,7 @@
+ #ifndef __ASM_ARM_KVM_PMU_H
+ #define __ASM_ARM_KVM_PMU_H
+ 
++#include <linux/atomic.h>
+ #include <linux/perf_event.h>
+ #include <linux/perf/arm_pmuv3.h>
+ #include <linux/perf/arm_pmu.h>
+@@ -41,6 +42,7 @@ struct kvm_pmu {
+ 	struct irq_work overflow_work;
+ 	struct kvm_pmu_events events;
+ 	struct kvm_pmc pmc[KVM_ARMV8_PMU_MAX_COUNTERS];
++	atomic64_t pmovs_pending;
+ 	int irq_num;
+ 	bool created;
+ };
+@@ -98,6 +100,9 @@ void kvm_vcpu_pmu_resync_el0(void);
+ bool has_kvm_pmu_partition_support(void);
+ void kvm_pmu_partition_enable(struct kvm *kvm, bool enable);
+ bool kvm_pmu_is_partitioned(struct kvm *kvm);
++u64 kvm_pmu_direct_reg_read(struct kvm_vcpu *vcpu, unsigned int reg);
++void kvm_pmu_direct_reg_write(struct kvm_vcpu *vcpu, unsigned int reg,
++			      u64 val, bool set);
+ u64 kvm_pmu_guest_counter_mask(void);
+ /*
+  * Updates the vcpu's view of the pmu events for this cpu.
+@@ -143,6 +148,16 @@ static inline bool kvm_pmu_is_partitioned(struct kvm *kvm)
+ {
+ 	return false;
+ }
++
++static inline u64 kvm_pmu_direct_reg_read(struct kvm_vcpu *vcpu,
++					  unsigned int reg)
++{
++	return 0;
++}
++
++static inline void kvm_pmu_direct_reg_write(struct kvm_vcpu *vcpu,
++					    unsigned int reg, u64 val,
++					    bool set) {}
+ static inline void kvm_pmu_set_counter_value(struct kvm_vcpu *vcpu,
+ 					     u64 select_idx, u64 val) {}
+ static inline void kvm_pmu_set_counter_value_user(struct kvm_vcpu *vcpu,
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
