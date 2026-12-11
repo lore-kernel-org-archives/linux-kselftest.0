@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007140;
-	b=gxzeTpyDDw6+zLQNdQ0dNPiHMUMsF5kMhwns4X0LvvTwfwMky1yqxCCqIKyEPaa6D1be
-	 62lPqbmq7sPTPIGzC1SuHPW2tOES5QUQEaWTqJKmP4TsekGandidAJhnSti4Ale20IH3q
-	 8OV5qumzusy2tZ492oSuG2TyVqkmTYUQ9uAc48UGAb4bqfjau4hxNtvX61mbWRU8rEB6W
-	 EEaUuqEmlPnXXSYsr/BthyCZnZhDX/sCQa+rzXHPCTUU5s9sMsLCmLPqf1xFe/At/jTT9
-	 ZVaCiEymwFLxN3nEame5zQ2R6w0VjtpyRQfjQaYMY2WM67L70sLPcXfTHOEsUAnd/TQ==
+	t=1797007141;
+	b=xjFsyMKA1nLtnv33jddVQCl+53rV9YkX+XDNZ0tvCc4Wv5I5+0F0vdWBP0gvDcRychAv
+	 HOyUCFCbDUKgW8P5oypAQ+7oNQIxWZ8FpYRvIcbr1Yn6ZTDwms9wUstLLZ8ZqAKJh/OVd
+	 jKRevMew6npkMiHdotp7aC7nq5/l7nps/VVsB7QYUIVfSGQgnX8TfSHQTUc3iC0kjAh+n
+	 3oouo9wtjsyxJ1HHUoKaANDNWjsBsmh5ZDqoTZx+shBkCK6WP53jzsKTW7kNfJbmEELK8
+	 fYoEDMvo4TtHRTJ1zxzKyAWeBos9f5hbujwmlQDfMyLp3UmUTAyMZtfHLoHi9VVPc8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007140;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007141;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=21+7cKFlK9zAEGeNpRHyej0HygN+y7IO059OfAedNos=;
-	b=Xbp3VfGo4n4N1KZHNnezx+usB/oJ/teaLWA+xFLsBXpqPdO1JWbCzbx4wIWV/UIGrPeE
-	 k0HGQQsGDOzN7rpQsWQW6bqeu+kI2Rew+SVkn4ccHRltpeZjPs3XiqQCItynS04c87pDb
-	 1Nlg3KVT3tWaWyS6ACs1KbIWmkixEO5ynGt747NwcLLmP8vcBZufkEQ9hISP+VRSrXIVJ
-	 Oo1Buc3p5LZMUNNm7EzU2SVFaeD2qTqcJvchMyF2uz3mf1LDGoZ4fmycwF1UPf76vJvZR
-	 +2PXJY1FrXl0ApWggIOSZ//z+ZDW1XVMsOFroIPZI8NIP7c3uzORiVrs0coAW4IU68w==
+	bh=Y36dHZ8oh+u2HCZyzR3BN4GCLbB+8kY+zKAHsm6aFzk=;
+	b=sq8Rsr12SfYN93rxmDd+cOeJGLWRdFpGsSTUAUZgVF3QXBxrSpDNxEiFTEmCoQR+HeFh
+	 AcIlOZwNyHXom78+3RiMXWdBx5fw+RaVlVQwuA2kZiGOaSn/31Wl0Ss5E+lOvJ4eAlnDF
+	 nGEcz8erdr/GV2ZImwEC+hVKdDiVNLDC2NQnhMwxBiunYrFazcmuvjNxUOwSDP876qxZg
+	 FoMIsL9lmtjdU7YSD9Fq2FqSv2vWR49G4GZNa3+Qs0fNNHG6BjcjsdQK0G14CFUFFHnb4
+	 U5WeLWSG1y2rqNUcXgQjuWYKykIdeIV4dPPLrjDdY7sEzXh68MHrI9mt2qaR7ZY5t9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=fklBNtHK;
-	arc=none smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=CawGvUQW;
+	arc=none smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8877606A686
-	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 16:38:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8877606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07215606A682
+	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 16:39:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07215606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=fklBNtHK
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-53644ab1f7bso7398211cf.3
-        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 08:38:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=CawGvUQW
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-5365f9a04c5so12616281cf.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 08:39:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797007139; x=1797611939; darn=vger.kernel.org;
+        d=gourry.net; s=google; t=1797007140; x=1797611940; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=21+7cKFlK9zAEGeNpRHyej0HygN+y7IO059OfAedNos=;
-        b=fklBNtHKe6XLIrwccXkG2yqXA0hTHWSSrGBvzFg1SOx6+59gttTLFEP4OCzmbK8/ms
-         ljU43LlRiFV46VB8qywhqRyf039wiSM46pHqloT9MtiSIHbm3zivw6Qv9fuLZSO06UC5
-         QR3XH6VACGF+BUKO2EnQQiw3LUS04/egw2fttXKaC5VW1tx8aZQ0CvGtMdzcXFeGA/sC
-         lG4xbtRYl84frxRNYCwHAcRgV8K4kxAPytv7/SIcijuy7FGq6LUx++MF3y/P1hS/Zscl
-         gaYVrat73vO/J5qiot5FUVCP4gA1O9RYG7/IqaYn76SnMPWNkMkzKiQiBf85F/mojNYL
-         I9vw==
+        bh=Y36dHZ8oh+u2HCZyzR3BN4GCLbB+8kY+zKAHsm6aFzk=;
+        b=CawGvUQWxFxCUx1CFEb1U7uLH0dvQ8cdhIZu6hGIWUzCh5CDxsUTDl2WvD4hoKZv+q
+         xtP9f/7nhzsIZ+nIlLipeGXVdjSQN49lEXjWzORqGmHscJ7nS9KC0ESkoVird1MKHExf
+         ikcDV9BpQxQhD0dYWIgw6KJyCtkABLSFDzXnNL5hyerd/uYN4YPc7Q/STIgppIlKFvUi
+         PvPfhh9hnkAC5/eZexcysbCMQ2PnsXWiSB9JvDiumWhOXS8ZawoGncn+7EQ5BFXMeRZp
+         hTqwxn7CIDU0lw7P1HAMcNwF7dqXOwYWsK9g0MHhRyn6A/DcQ+lyD28k0cfVk3G7nucn
+         s1og==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797007139; x=1797611939;
+        d=1e100.net; s=20260707; t=1797007140; x=1797611940;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=21+7cKFlK9zAEGeNpRHyej0HygN+y7IO059OfAedNos=;
-        b=DHvkeW+IeEKyykUqJlQ6H1xxmp5gkYb2V7rNI6BrNVK8PGKWO1eFrR7ErixPlqUAH7
-         xaexCUNRSLcOa1reEomPNPgQk6HAaqTYSLrKlg01IpYy5vWWZZcEe3vxVIS5xGBg+WH5
-         zgTbY82QTlPh/7V1sYFlDu7MXRoaUyL1vrdUOwhvmPnGUV4kP6ofBlDtKzy+jwRB2B19
-         mbZJUeSzqBjT1MoVw2OZmCoroOlvw7u91SREvT9af/syc2hcVvU7HufK5fbW4LUB/6Iq
-         Mj/hy6nbWzW4X+/6vD2vs24HE3KPF2JuN2FtaFpfqO44FtKkA6x4MTD3o4HBtysTxd48
-         xmZg==
-X-Forwarded-Encrypted: i=1; AL+hErGLyyyhI743DHL8TcD5W8B6rm7aVKt68V+A7Y9gs1flcpTUiKhLoChRBPJclnFb1E1cuRUyMnr31mBSLfahjUo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z88JqIqtRfrNNkkcxz/BZsRNCsS+KbTaMBJWk3idu1nsSe/Px4k
-	874p4HHIsq/wTpK+JhTouDAFUdJV3aSoplTunE8/+Ycu415rwAfCOKjNg62mhHWudR8=
-X-Gm-Gg: AZFdTZd79IKTihRN5U/5oEEwIlJf2QatbhR+9JZbNji5wqH/JN1OFBzVTuHR6TjTcQA
-	S1VAT4OzAZdOrzbSo6BvL1ZaNAmKu3SzvQ7f3Rqdw9SJQD4y/rUkSoa0ThdDeckyr3s25/1+/VP
-	VU5J7io2WimyTDl5kzP4J+d3/t0bfDPGMzPPMKUg2BX4n3P5le+A+zOPFcxbz9B/eu8pSYuZa74
-	xh9RiAEvW0WCZz2dWyAutOJ1+mKEbPskHrL1QEZWNsP2Ee4kIFCVNiTdVOo+MWnUtiIixlc9flV
-	FV2HrG3qkhi3CGn36YTBJ4rhI2s+9O40DJbJ+lopcNaLVu/DGh3NmD8V5Ck1JwYoUCpIGk+CQ4W
-	W56nAoiW1fZqu0AUIXbVwlZ7u/w7vajyFsOOqgddkDeG4nhbWCTK6C06cddS+haA6cYJMu64rz6
-	bOWUngL6ArGz+L1FcuLF8hntzKv0LolqSntR9+Gxy2tfL9iklYuumcmGT0eIA7rzpVl+mXEiKU2
-	fsOI8MVXxZvBUYab4CbqEkRtMU4T3Xj6EqKwB42xkoHljD/jKsUdIMBIKWENOiKKKp2Oo6UQBuB
-	oGFy/ghbx+QRCClts2vWFV5Gzem+E3xx6Gu1hYXPA/nIkjiwAnU0b1xgD8NeYRGxnwgpwDXETM2
-	7l9tV2CY=
-X-Received: by 2002:a05:622a:1a85:b0:534:d386:fa67 with SMTP id d75a77b69052e-55e991b9dd2mr54338301cf.40.1797007138818;
-        Fri, 11 Dec 2026 08:38:58 -0800 (PST)
+        bh=Y36dHZ8oh+u2HCZyzR3BN4GCLbB+8kY+zKAHsm6aFzk=;
+        b=sODc97czvHCOBza7SqVZ+8GDlQWHRJ+ZA7bFx3nz04IrtqUVNUf4Y237+3Fd4n+t+R
+         r5tc6hLAuxtNieldlQFxsFf7WxmWwSh3YywrRaWyzufGrlKNfEzkKPlGv/Y54FoncdMW
+         TacVH6B25ydiGLuxOII3d4BiW2PelIvx8XTRtBpg2rzcKXHY6miYKODsgt8iAT8u1ROl
+         6bQJm3BONg67kSrktj2HvefnVtnBERTn2BN83UAFPk1H9iXD0sRF5cqIa6x6UJbCrs54
+         g3bMxuxvbYXwgaF6cuQMlrcKz9kAXkzuKBbARXYag3AnZ+P9N4LG1Ie77MvjO78dB6IR
+         D2iw==
+X-Forwarded-Encrypted: i=1; AL+hErEcEWOoVPD6bMZdoiuwFDKfSL1uUfmdON/KjHxEEmoySKPkeNyxqbGkIlpXdQhFiG7j9vdyAG8BbNyb+5WWUiE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z84utAWWSFGar5jFy9cEBmTRFwGSq++zhfVlRHeqKuKAvgb9oRF
+	esS5GrHlkJmJmBVycU0D3LDynhnDJMegHSFlmPL52CsxMXc7khVNy4MJZxCnAJUUyFU=
+X-Gm-Gg: AZFdTZdoArUPcf6qsAN6Zm11or1cLVq5UYqQGWp8n9oFREXBbJ/UYPTt8nklE7Vsrjw
+	6o4gbVMN3BQmpfZpnVXYXG7ZIK0+yFSr7TIrt+ZujympDlDU/CawLxlG4KkXcemig0HHAr5/C+3
+	WsOOyTOiwDta7WkaKpK0AgZeIF+Nmqeyf7HVRz7I/7724OjHXjThEiZ50y3cGxPJ5RD1hIGiVgJ
+	sP4nmScIssNE7Enm0XdLa2jAo4f9mnydGwDwPx9RpIwJeWvpGkusAsSZw3E/rQR37i0j99yOeAl
+	AQtmuJHEit4RgmLRhgGQwq+TADLRSDkLNqZ6uEshM3+L+LHCpwkh4MnVhTM0KLiO/50GDBLfjmo
+	da6x34tqSranKVTzNeJjavuhGOjr1NAs00lGyNLG1Z9OX1OClJhDNoHJ9U9QjA7ABV+O4M0rZnV
+	NZfXXzZ9XY0ZWVdln68Nv213xDNNTa2CnWYgx+MjV0BVGivew3lpxyVthXQxQN2JwIm31ac2kvz
+	+JpUhVGRVBaG5JOkC0Nrq/QBS0NvZXXa9Qms6JY+cwJs9Otey1gLCFAMf2XOrioJZt3qFZl6KUD
+	Pqd10nkEpqkzopA7gGt0jWupaAPbn1cu+/JPecFtkY67FWLNMqHNPCvACRMlJvXYGiqrURqpqEc
+	DSERPGEQ=
+X-Received: by 2002:a05:622a:1391:b0:535:8519:6ebb with SMTP id d75a77b69052e-55e98fa98f2mr55838381cf.4.1797007139741;
+        Fri, 11 Dec 2026 08:38:59 -0800 (PST)
 Received: from [192.168.50.180] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f1819dsm25179756d6.42.2026.12.11.08.38.58
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f1819dsm25179756d6.42.2026.12.11.08.38.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:38:58 -0800 (PST)
+        Fri, 11 Dec 2026 08:38:59 -0800 (PST)
 From: "Gregory Price (Meta)" <gourry@gourry.net>
-Date: Fri, 11 Dec 2026 11:38:39 -0500
-Subject: [PATCH 3/6] mm/memory-tiers: set the node bit after creating its
- tier
+Date: Fri, 11 Dec 2026 11:38:40 -0500
+Subject: [PATCH 4/6] mm/mempolicy: check the output bitmap size before
+ rounding
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-mempolicy-fixes-v1-3-25d5529aa0d6@gourry.net>
+Message-Id: <20261211-mempolicy-fixes-v1-4-25d5529aa0d6@gourry.net>
 References: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
 In-Reply-To: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
 To: David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, 
@@ -120,54 +120,56 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-kselftest@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797007135; l=1501;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797007135; l=1595;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=eubpGiRdeJYIF2DPcyDXGGsPxl9Tf7f/5GXMw1DpwHg=;
- b=TVZXXe3JnqGp+7mR0jtKYQdItYvShZVEvuJ/teXvFhaVt//YyG1t7pl3EoXHTODzQ7CWPVweF
- USMxoM8pp96CjNQXByljr3iAMOFoMQn36ysb1Vgyql8kxXcBjCSDa9P
+ bh=zLYUhD5cc3Vidnfx6xRsFDaaLs9SlElkLFx48TqALtQ=;
+ b=UfJxYukXy7+In6lLdbACYwNk5FP3DqA9rmFtFKDaFpS2g9EozrbQHhberIYgA+FRxHG2KpzCv
+ bwD2NYYDYM4DERAcLHtVnh65OWaO52L8fPNoSmEYyf61OKCbUEV6ITx
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 
-If tier creation fails during memory hot-add and that node is offlined,
-a tier created for another node of the same memory type includes the
-failed node in its sysfs nodelist. It remains registered after its last
-online node is offlined.
+On a native 64-bit kernel, get_mempolicy() with a non-NULL nodemask and
+maxnode == ULONG_MAX returns success but leaves the mask untouched.
+Rounding maxnode - 1 overflows before the output-size check.
 
-This requires a new tier and an allocation or registration failure.
-
-Set the memory-type node bit only after tier creation succeeds, under
-memory_tier_lock and before publishing pgdat->memtier, so failure leaves
-no stale membership.
+Check the bit count before rounding to reject oversized masks with
+EINVAL and keep the copy within the existing one-page limit.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-c0ebdd0f-eb2d-480f-91e1-a7d5f1954223
-Fixes: 992bf77591cb ("mm/demotion: add support for explicit memory tiers")
+Closes: https://sashiko.dev/bug/linux-ac5645f6-43c8-4fdf-9a38-f894e69f9574
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/memory-tiers.c | 8 +++++---
+ mm/mempolicy.c | 8 +++++---
  1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/mm/memory-tiers.c b/mm/memory-tiers.c
-index 8eda313cf619..72a2e6841ff1 100644
---- a/mm/memory-tiers.c
-+++ b/mm/memory-tiers.c
-@@ -565,10 +565,12 @@ static struct memory_tier *set_node_memory_tier(int node)
- 	__init_node_memory_type(node, memtype);
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index a126c3292727..bc05562ddbbb 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -1721,16 +1721,18 @@ static int get_nodes(nodemask_t *nodes, const unsigned long __user *nmask,
+ static int copy_nodes_to_user(unsigned long __user *mask, unsigned long maxnode,
+ 			      nodemask_t *nodes)
+ {
+-	unsigned long copy = ALIGN(maxnode-1, 64) / 8;
++	unsigned long copy;
+ 	unsigned int nbytes = BITS_TO_LONGS(nr_node_ids) * sizeof(long);
+ 	bool compat = in_compat_syscall();
  
- 	memtype = node_memory_types[node].memtype;
--	node_set(node, memtype->nodes);
- 	memtier = find_create_memory_tier(memtype);
--	if (!IS_ERR(memtier))
--		rcu_assign_pointer(pgdat->memtier, memtier);
-+	if (IS_ERR(memtier))
-+		return memtier;
++	if (maxnode - 1 > PAGE_SIZE * BITS_PER_BYTE)
++		return -EINVAL;
++	copy = ALIGN(maxnode - 1, 64) / 8;
 +
-+	node_set(node, memtype->nodes);
-+	rcu_assign_pointer(pgdat->memtier, memtier);
- 	return memtier;
- }
+ 	if (compat)
+ 		nbytes = BITS_TO_COMPAT_LONGS(nr_node_ids) * sizeof(compat_long_t);
  
+ 	if (copy > nbytes) {
+-		if (copy > PAGE_SIZE)
+-			return -EINVAL;
+ 		if (clear_user((char __user *)mask + nbytes, copy - nbytes))
+ 			return -EFAULT;
+ 		copy = nbytes;
 
 -- 
 2.56.1
