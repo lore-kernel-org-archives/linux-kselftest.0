@@ -1,79 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972794;
-	b=NqNpXFjygtcUvwJKDvO6yvRbH/sbZDLeloyXTj+ACwq9E967yyEJfIuvvn16tXeio/iv
-	 Gb6kBGFNvF9Nbpd4/sGcc7gNUoS7BeQKZj9W+lAh+4SHu5+UDIeWR8RVVOmaI6QjkKyo6
-	 mu/k0INxmQ1JobVBZtOATRN9x30Kfmx0SeXgAmjDlQkzqnF4SiFcAG8TAoT573GWlSEsB
-	 2o+212iqES5V46LhLvrdwcMUWyjxk7n5tl3RiLxOXL1pSOLbBysbj4Pui62pjmShHXDE1
-	 Qjowf3kc7+Uk1QzC4YQYjhW6Ehf2rB0bshnCOQ7bXxZp2JO62/stGEeh4TapQODzLeA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972794;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cFN2TafXQJBDuuVCQ8s5xYewSR1ObLeN4JVGyxg4Umc=;
-	b=NUnbT8TE1cmRUXZ8HkPaE/9jDcDM6ZnyWlF+7NlT6Ef+TdUiA+AQtzH+UshGR/J8SgTG
-	 xUS7iVvTk7stMEp+y5CXrZY4tLq8HtVnrUy4dblaUE2DN8N5/9NusGoCRD3jsc5M5JfMQ
-	 Etb1Agm/MHTM9vBvZm8U/FYZviZBzl/Hm7bqtV6akmzBqC88f98O4bXnr7vpFv5W4Z7NU
-	 pXU93YJ4Nke0Li9e+f5BACDiM2cxCJF1okB1zQZNIGwKiyXfs7vw6vAu85X74VYYnrvVd
-	 Exg2b4lmzmcAy0SDnBnPz6XBON75xcWSgRMpedPPuE0zf0Ocswox3P3Ewa9dcvkWQsA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXE1rINj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 706CF6076689;
-	Fri, 11 Dec 2026 07:06:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXE1rINj
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972794;
-	b=gwZb7s0BKcHvNOjz2GbBac0kBd7IiqgzpG2E0aApukrZRoYoAp//MQA5RygCIc7DfOKC
-	 IIFGvIx7Pqlt3J0Y+tKF1MwQCswbMyNAxQqXhgWjRHb3IuOMj4YPgX638PuV6VFM5P0g5
-	 w7hCth70ViySD7IiGfKJ9zgCLNP1OAcwCbz9MnwkyQcghxL5NwrfcHyRKaLmOphz8VxU2
-	 YjMYJ+UCmD2fHWVbIHUMOo/GNpIUnX8rP6CpEisYny18AJ8NFe2yAFmsNf94I5PM+0fJM
-	 Aez6D+Ny3Q5/13kkWE1DyeV2hSlALgn9m3cIowuFYG7gKoqneqXgueOyedYSkwrt8Vw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972794;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cFN2TafXQJBDuuVCQ8s5xYewSR1ObLeN4JVGyxg4Umc=;
-	b=Na63Ru7eUIhK/ZqqMsVuRZ59ya5G3UsBZsyrpuqeQ5Q3cC0j/PunZ1Br6JiJ/cZ7Wu2G
-	 YyQcwGPl06pvF5QstjD6UBA8k0g34mOqG2P7nwU0h/nRjiqEQIpoDGeCWKV7b3RjV1pG1
-	 a9az7TqW2Me4yfY79URejJb3pRcEvps88kkHHVNWbqvzbcF28wFif7BR2sFWVuS6vP0Cj
-	 SCHaR6MmpRY5zlqOvDvcpn7euFjlY7dNingGzBXWD4P7x1QZB46uY1qS0SUIojhFLaeDW
-	 IWOU3qJBQYCuI8EkyVV8Eaiwcewe5c1GAhjKUvy0xesAbWRsp1+XQlkUA995EXl1boA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796974855;
+	b=HpArh0EgNeKROdP0MJyWhWcjMciODaVHwvPK2SOrqlBqFS6Iz9GuBhPB5Y82/1jqzFWW
+	 5GTbFA8wyMn9chJs/jzC3l7B8xUS28kHYgvBk1nxmk0Ne43vP2t3Qj8AK0sHC5Zv0jAA9
+	 C2RTW7ZkTnOiW2xMAKOjkK7QNFMsHM/h8/niIYM6Lz+nxySE93cN+womrDUJOO6NjqBJ1
+	 8T5c2CHl2dSl9LWwvsbZ9PiQahxp8/F1ngas1AmH0mIWeW/ys8JQy3EyUcQ5Sfm00jxA5
+	 MxI/OtZn1RfkX+Fl3EnpUkgLW0Q6n13ijD9AsT2cULc0X8TCyBq6Fd3DtqkPpzDlgvw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974855;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ZFiqQ0P2LqOSLTiQEC5JnZ+7fVejYwW1Cq+ONOy+SyI=;
+	b=GhG+OpH64IVoYKW+GhM+z03mDTXEB5GpKW+f2eT+DU0/w9Hg7+Oa/jYKDHeM5pQ0PWti
+	 HnTPByDdTEnVKwEWbA73GmkKh0ewyQ67o+4ATZEf7yVGXZW2wKEupBgYgngR0A4FmSRGz
+	 Oyhh+J0LJLZoXfYRu5o6rMjq0RYD69EHCKa6eupfJW7DVTWWkMqVS+1w+426EnGpnCLMr
+	 7fimz/xMTmFm93dYJVuZzRO7KugcBJ6rVnXh9fBC6vMqai+NWMAduKw9S/21yIbFH6eiD
+	 6/zamDJiwD6ck4GZGv8zA9lQnPqTQL2IQfUqzvV+18LlWpfvdOd7Cwtd4nM7DRUC6xg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GZRzYDti;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AD2D41F01559;
-	Fri, 11 Dec 2026 07:06:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972793;
-	bh=cFN2TafXQJBDuuVCQ8s5xYewSR1ObLeN4JVGyxg4Umc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hXE1rINjil37njKBdfxvv6BUR5YjjHKgekBgySsuM3AZ7Mmkzy7/lnBaIysQxdtRc
-	 J1FoFOAb1hsS+a2E6K684TtlnP9yW/PncS/PCk3C2OMTIiOjCnrChfhS1NgPskX9XS
-	 hx3IYJHjXGHkA85HKmvZm5ZMzrdMnAuC9rpqIfKdKTLoeTzBMReGhAhe9MuzRyanmy
-	 ruIlel+QVgC8fMInhOIQCyRlWeutjyxy+Xn5WpxQy12JkuoD240wYJMt5CYZn5qeLd
-	 5GM5Ajbz4pn83LxxrWPjVfi9Wu/GnYWsJENWVtWmxewK7ehhX8Fb9F9XcfBx+c4f8N
-	 TZsYQimxmz2UA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 24C92526C7;
-	Fri, 11 Dec 2026 07:05:34 +0000 (UTC)
-From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:48 -0500
-Subject: [PATCH v7 62/65] selftests/dax: test private kmem devices and
- services
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6CF8606A31D
+	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 07:40:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6CF8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GZRzYDti
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so442413f8f.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 23:40:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796974853; x=1797579653; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZFiqQ0P2LqOSLTiQEC5JnZ+7fVejYwW1Cq+ONOy+SyI=;
+        b=GZRzYDtiSpqWrdLMph6HMCmpd1RQldaIT9OgGF4+LUxVDsmnLwF0OZ96s8+3q2Apq3
+         Z8/5mNm90gbGo7b0zswhe/up+4R9eqsHaZT1X0183MNExZu8AX/WmDgpQMnajQxWOA+7
+         63rQFP1dsV9YbxogUmMLFS4gZjDfPI2eX3i5s/sTSIg4J5dFLTKAEVynd9KaUgudX94T
+         i5j/ZxVQgaq/xZwMfOgPVVaBm6LUM0VBLUgMr3xOAy8t3IM0vC+uFdbwVxcklV3vCQTQ
+         IORGdH7gtWa2B40X+6lA3mtyY/jSIhGcGnMJC6MaaBbDu02PIB9LrjmF0hSph0/rkBpS
+         rR6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796974853; x=1797579653;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZFiqQ0P2LqOSLTiQEC5JnZ+7fVejYwW1Cq+ONOy+SyI=;
+        b=XVamx0UDB+R+vWk/yWNotbuEfrwC22WtXbyxENb0tYZp+QdugBic+21SbpXhFbfiv+
+         i0GuLlJVJI+WRWE9hSyJkXQHZgOTUPjFb5jgjnw/eVekBLGJiHd22fy4v/KWksHNVxnp
+         h9q7LJEVU2ONSJN+JWYLyCpLxlzYzUFsW0Z0GZH+ZN4gwTzfn2iGEgm7XlRkBpzaE1CH
+         fD1n9uSkXYpk5zZMIVosg8wNvFDTDuw/52umfaWGvNnL7Q5/jIYx6T8ogkdg6bVWvPMH
+         4zseFxy0kWCX3Ms98nfB6eAXJHlGyVSi2tPR+4nTLZKlUqd5gCBw9x2HiVFNveMfhrzv
+         0hXA==
+X-Forwarded-Encrypted: i=1; AL+hErFDRP03ftSydfyiS/EP4wv9D1rFydlJ5PewkAtIJc2P+1hKzPy8B4RnQYqXcMr0kvaAFU/F0YcYzEzku5ImHLY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPgDSFaeycjokSWYuRQMisfmynKn7yuTNLMhepGhjk0eEPTeD2
+	fSEToD3HhWsL6zvuzP5mg6Kh85aMQDyiFINFaF+V5JtCYALBZ9a8alC3
+X-Gm-Gg: AZFdTZdVDV27+W/ZPdSbRBDN7SCAISy1xZuEKuAxW8OV/p6NqeKwEuitz5lUci5Xdca
+	dZN9qk5jvftyTeiL7KoBQIzskn7qT4Ca6vZChkiNd1vehABfZvQmyUBuLr+Q3OizB69zIf9Bjt/
+	U/3f9s2RbOaOeqJFJ7t1XnCRGjQ5K5QJzuCFDSDHNt3uGztuMmWdAppyaLy6lOgORcu83cmjNKI
+	bKNuxNDTibWZ/Pr5yXQbpVYx49XEPbigNoB9+k1kAd4knS4WpQae9jTTmZawW/w5AEQPIi7ETNb
+	pr96LIzBD5lCCSxvB4vhzR5x+innURiSgfgg3WUsxD+QBFCnIT1ddyUmiIxuU4TkIK31LD7nfqh
+	lXi8DX+f7z+lS9UbHX5uMPellNhoJm3FPboXEEU8ltEMMHrTqEIuVtakURCOc6j5qLXp3jBtHSO
+	pudFObblKFmuS0q/qyRR7lFMst3Ydj9lYhz/12z/Zt3UYcJl7oztwuFmUrGDVwQDr2Ucy9+nas/
+	9LnDfsMuVCi1ip2K9HAu3DlA0Dq3v7+dEaEqOUpuVbRKBxRJjrEwVopMyqsa6+wqh6xn7C80BJ1
+	E9ycZj/wG6W0UywBphC/jLfaBcTKY+kQYzqRur8MeCpCRxFlwuXTYdsPfg==
+X-Received: by 2002:adf:e19c:0:b0:48b:1296:52ec with SMTP id ffacd0b85a97d-4e33ddecda8mr2619887f8f.18.1796974852990;
+        Thu, 10 Dec 2026 23:40:52 -0800 (PST)
+Received: from PWS-DIONISIO-SW.powersoft.it ([151.40.37.34])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1d99sm3678172f8f.11.2026.12.10.23.40.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 23:40:52 -0800 (PST)
+From: Michele Dionisio <michele.dionisio@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Sowmini Varadhan <sowmini.varadhan@oracle.com>,
+	Michele Dionisio <michele.dionisio@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [RFC net-next 0/4] ipv4: broadcast ARP replies for link-local addresses (RFC 3927)
+Date: Fri, 11 Dec 2026 08:40:42 +0100
+Message-ID: <20261211074049.10123-1-michele.dionisio@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,707 +109,167 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-62-1be29f58c80f@gourry.net>
-References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
-In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
-To: Yury Norov <yury.norov@gmail.com>, 
- Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
- Harry Yoo <harry@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, Gregory Price <gourry@gourry.net>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
- Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Dietmar Eggemann <dietmar.eggemann@arm.com>, 
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
- K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
- Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, 
- Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- David Rientjes <rientjes@google.com>, Len Brown <lenb@kernel.org>, 
- Pavel Machek <pavel@kernel.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
- Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
- Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>, 
- Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
- Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
- Tejun Heo <tj@kernel.org>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
- Dave Chinner <david@fromorbit.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, 
- Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
- driver-core@lists.linux.dev, damon@lists.linux.dev, 
- linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
- linux-kselftest@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=20095;
- i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=ArfNvFi0oY7KXUkyVc39hmK1xWQuHrZALmC7DqaPPiQ=;
- b=mqTcPGyNBdGeuL0wt3uoPH4GFCtMkX8IPy6ZS+Ho0rfZtnwH9SjcBkNXMtDPFYnBSVXnlC6XT
- 5xZ5ixGjRQlD8pQCZYGS1r/77eEvvpvdrJju2RsCK5hLdwn9uHZy+//
-X-Developer-Key: i=gourry@gourry.net; a=ed25519;
- pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
-X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
- auth_id=1586
-X-Original-From: "Gregory Price (Meta)" <gourry@gourry.net>
-Reply-To: gourry@gourry.net
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: "Gregory Price (Meta)" <gourry@gourry.net>
+RFC 3927 section 2.5 requires that all ARP packets, replies as well as
+requests, that carry a link-local (169.254.0.0/16) sender address are
+sent using link-layer broadcast instead of link-layer unicast.  The
+purpose is that every host on the link sees the claim on the address, so
+that conflicts can be detected, including after two partitions of the
+link have been joined (RFC 3927 section 4).
 
-Test dax/kmem private mode on a device-dax instance:
-  - the private attribute across memory hotplug: private memory joins
-    has_private_memory, the mode changes only while unplugged, and
-    online common memory cannot become private. MemTotal grows when the
-    device's memory is onlined common, not when it is onlined private.
-  - services on the private node: kswapd and kcompactd run,
-    nodeN/reclaim and nodeN/compact are accepted, and HugeTLB pool
-    growth stays off the node. The per-node pool test first checks that
-    the same device grows the pool in common mode, and skips otherwise.
+A concrete case: hosts A and B end up with the same link-local address
+and never talk to each other.  Host C sends an ARP request for that
+address and both A and B answer.  With unicast replies only C sees the
+two answers, and neither A nor B learns about the conflict.  With
+broadcast replies, A sees B's reply carrying its own address as sender
+(and the other way around), so the IPv4LL daemon of each host can
+detect the conflict and defend or give up the address.
 
-The tests reconfigure a device, so they run only when DAX_KMEM_TEST_DEV
-names one (daxX.Y), or is "auto" to pick a device already bound to kmem
-whose memory is not online. Converting a device bound to another
-driver, whose contents are lost, must be asked for by name.
+Linux does not broadcast ARP replies: arp_process() answers to the
+requester with a unicast frame, whatever the address is.  This has been
+raised before without a change in the kernel:
 
-The device's original configuration is restored on exit, and every
-restore step is checked: if one fails, the record is kept so the exit
-handler retries, and the failure is reported.
+ - 2006, David Daney posted a patch to net/ipv4/arp.c that sent ARP
+   packets with a 169.254/16 sender as broadcast
+   https://lore.kernel.org/lkml/443690C9.5090500@avtrex.com/
+ - 2015, Sebastian Fett asked on netdev why link-local ARP replies are
+   not broadcast, as RFC 3927 requires; the answer from Sowmini
+   Varadhan was that broadcast replies are noisy and should be avoided
+   https://lore.kernel.org/netdev/55AE5958.3020009@gmx.de/
+   https://lore.kernel.org/netdev/55B72B43.9060400@gmx.de/
 
-Memory auto-onlining is turned off for the whole run, before kmem is
-loaded, and restored on exit. Otherwise a kmem probe can online the
-device's memory into a kernel zone as common memory, where unmovable
-allocations keep it from being unplugged to select private mode.
+Linux also has a problem as a receiver of such replies, which exists
+today with any implementation that follows RFC 3927: a reply received
+as link-layer broadcast never confirms reachability ("Broadcast replies
+and request packets do not assert neighbour reachability").  A Linux
+host talking to such a device keeps its neighbour entry out of
+REACHABLE: without confirmations from upper layers the entry goes
+STALE -> DELAY -> PROBE, the unicast probes get broadcast replies that
+are ignored in PROBE state, and the entry ends up FAILED and is resolved
+again.  We see the unicast probe 5 seconds after the resolution in a
+capture taken on a Linux 7.0 host pinging one of our devices.
 
-The tests skip without memory hot-remove, and assume exclusive use of
-the machine and of the device.
+The series:
 
-Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
----
- tools/testing/selftests/dax/Makefile               |   3 +
- tools/testing/selftests/dax/config                 |   2 +
- tools/testing/selftests/dax/kmem_private.sh        | 120 +++++++++
- .../testing/selftests/dax/kmem_private_services.sh | 133 ++++++++++
- tools/testing/selftests/dax/private_node_common.sh | 292 +++++++++++++++++++++
- 5 files changed, 550 insertions(+)
+ 1. Fixes the receive side: a broadcast reply whose target hardware
+    address is the address of the receiving device answers a request
+    sent from that device, so it confirms reachability as a unicast
+    reply does.  Broadcast replies to the requests of other hosts still
+    only set STALE.  The target protocol address is not checked, since
+    with the default arp_announce=0 the request can carry a sender
+    address configured on another interface.
+ 2. Adds the sysctl net.ipv4.conf.<iface>.arp_link_answer_broadcast,
+    default 0.  When it is 1, the ARP reply is sent to the link-layer
+    broadcast address if the address being answered for is configured
+    on the receiving interface with scope link.  IPv4LL daemons
+    (systemd-networkd, avahi-autoipd, ...) already configure 169.254/16
+    with scope link, so the extra traffic is limited to the link-local
+    addresses.  Addresses with any other scope, and proxy ARP replies,
+    are not affected.  The objection from 2015 is valid for networks
+    that do not use IPv4LL, which is why the default does not change.
+ 3. Adds a selftest for 1 and 2.
+ 4. Adds arp_link_answer_broadcast=2, only for the transition period
+    in which a link mixes hosts with and without patch 1: the reply is
+    sent both as broadcast and as unicast to the requester, so that
+    hosts without patch 1 (any Linux host today) still get a
+    confirmation of reachability.  Once the requesters have patch 1,
+    value 1 is all that is needed and value 2 only adds traffic.  The
+    unicast copy is not what RFC 3927 asks for, and it doubles the
+    replies, so it is a separate value and a separate patch that can be
+    dropped.
 
-diff --git a/tools/testing/selftests/dax/Makefile b/tools/testing/selftests/dax/Makefile
-index 25a4f3d73a5b..55d2ba0de8d9 100644
---- a/tools/testing/selftests/dax/Makefile
-+++ b/tools/testing/selftests/dax/Makefile
-@@ -2,5 +2,8 @@
- all:
- 
- TEST_PROGS := dax-kmem-hotplug.sh
-+TEST_PROGS += kmem_private.sh
-+TEST_PROGS += kmem_private_services.sh
-+TEST_FILES := private_node_common.sh
- 
- include ../lib.mk
-diff --git a/tools/testing/selftests/dax/config b/tools/testing/selftests/dax/config
-index 4c9aaeb6ceb4..42853ed9e99f 100644
---- a/tools/testing/selftests/dax/config
-+++ b/tools/testing/selftests/dax/config
-@@ -2,3 +2,5 @@ CONFIG_DEV_DAX=m
- CONFIG_DEV_DAX_KMEM=m
- CONFIG_MEMORY_HOTPLUG=y
- CONFIG_MEMORY_HOTREMOVE=y
-+CONFIG_NUMA=y
-+CONFIG_COMPACTION=y
-diff --git a/tools/testing/selftests/dax/kmem_private.sh b/tools/testing/selftests/dax/kmem_private.sh
-new file mode 100755
-index 000000000000..4917188a3e6a
---- /dev/null
-+++ b/tools/testing/selftests/dax/kmem_private.sh
-@@ -0,0 +1,120 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Exercise the kmem "private" attribute across memory hotplug: when it may
-+# change, and whether onlined memory joins has_private_memory or
-+# has_common_memory.
-+#
-+# Needs root and DAX_KMEM_TEST_DEV=<daxX.Y|auto>, see private_node_common.sh.
-+
-+# shellcheck disable=SC1091
-+DIR="$(dirname "$(readlink -f "$0")")"
-+. "$DIR"/../kselftest/ktap_helpers.sh
-+. "$DIR"/private_node_common.sh
-+
-+memtotal_kb()
-+{
-+	awk '/^MemTotal:/ { print $2 }' /proc/meminfo
-+}
-+
-+node_memtotal_kb()
-+{
-+	awk '/MemTotal:/ { print $4 }' "$NODE_BASE/node$1/meminfo"
-+}
-+
-+trap pn_cleanup EXIT
-+pn_setup
-+
-+if ! echo unplugged > "$D/state" 2>/dev/null ||
-+   pn_node_in "$PN" has_memory; then
-+	ktap_exit_fail_msg "private memory cannot be unplugged"
-+fi
-+
-+ktap_set_plan 9
-+
-+name="private mode can be selected while unplugged"
-+if echo 0 > "$D/private" 2>/dev/null && echo 1 > "$D/private" 2>/dev/null &&
-+   [ "$(cat "$D/private")" = 1 ]; then
-+	ktap_test_pass "$name"
-+else
-+	ktap_test_fail "$name"
-+fi
-+
-+name="invalid private setting is rejected"
-+if ! echo invalid > "$D/private" 2>/dev/null &&
-+   [ "$(cat "$D/private")" = 1 ]; then
-+	ktap_test_pass "$name"
-+else
-+	ktap_test_fail "$name"
-+fi
-+
-+mt_unplugged=$(memtotal_kb)
-+name="private online publishes private memory"
-+if echo online_movable > "$D/state" 2>/dev/null &&
-+   pn_node_is_private "$PN" && ! pn_node_in "$PN" has_common_memory; then
-+	ktap_test_pass "$name"
-+else
-+	ktap_test_fail "$name"
-+fi
-+mt_private=$(memtotal_kb)
-+pn_total=$(node_memtotal_kb "$PN")
-+
-+# Writing the current value again is accepted.
-+name="private mode cannot change while memory blocks exist"
-+if ! echo 0 > "$D/private" 2>/dev/null &&
-+   [ "$(cat "$D/private")" = 1 ] && echo 1 > "$D/private" 2>/dev/null; then
-+	ktap_test_pass "$name"
-+else
-+	ktap_test_fail "$name"
-+fi
-+
-+name="unplug removes the private node from memory lists"
-+if echo unplugged > "$D/state" 2>/dev/null &&
-+   ! pn_node_in "$PN" has_memory &&
-+   ! pn_node_in "$PN" has_private_memory; then
-+	ktap_test_pass "$name"
-+else
-+	ktap_test_fail "$name"
-+fi
-+
-+name="common mode preserves normal kmem behavior"
-+if echo 0 > "$D/private" 2>/dev/null &&
-+   echo online_movable > "$D/state" 2>/dev/null &&
-+   pn_node_in "$PN" has_common_memory; then
-+	ktap_test_pass "$name"
-+else
-+	ktap_test_fail "$name"
-+fi
-+
-+# The node's meminfo counts private memory; MemTotal grows only with common.
-+mt_common=$(memtotal_kb)
-+name="only common memory counts toward MemTotal"
-+if [ "${pn_total:-0}" -gt 0 ] &&
-+   [ $((mt_private - mt_unplugged)) -lt $((pn_total / 2)) ] &&
-+   [ $((mt_common - mt_unplugged)) -gt $((pn_total / 2)) ]; then
-+	ktap_test_pass "$name"
-+else
-+	ktap_print_msg "MemTotal unplugged/private/common: $mt_unplugged/$mt_private/$mt_common kB"
-+	ktap_print_msg "node $PN MemTotal $pn_total kB"
-+	ktap_test_fail "$name"
-+fi
-+
-+name="online common memory cannot be reclassified as private"
-+if ! echo 1 > "$D/private" 2>/dev/null &&
-+   [ "$(cat "$D/private")" = 0 ]; then
-+	ktap_test_pass "$name"
-+else
-+	ktap_test_fail "$name"
-+fi
-+
-+name="private mode can be restored through an unplug cycle"
-+if echo unplugged > "$D/state" 2>/dev/null &&
-+   echo 1 > "$D/private" 2>/dev/null &&
-+   echo online_movable > "$D/state" 2>/dev/null &&
-+   pn_node_is_private "$PN"; then
-+	ktap_test_pass "$name"
-+else
-+	ktap_test_fail "$name"
-+fi
-+
-+ktap_finished
-diff --git a/tools/testing/selftests/dax/kmem_private_services.sh b/tools/testing/selftests/dax/kmem_private_services.sh
-new file mode 100755
-index 000000000000..409963a2a98d
---- /dev/null
-+++ b/tools/testing/selftests/dax/kmem_private_services.sh
-@@ -0,0 +1,133 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Check which MM services a private kmem node gets: no HugeTLB pool pages,
-+# but kswapd, kcompactd and per-node compaction and reclaim.
-+#
-+# Needs root and DAX_KMEM_TEST_DEV=<daxX.Y|auto>, see private_node_common.sh.
-+
-+# shellcheck disable=SC1091
-+DIR="$(dirname "$(readlink -f "$0")")"
-+. "$DIR"/../kselftest/ktap_helpers.sh
-+. "$DIR"/private_node_common.sh
-+
-+# Pool sizes to restore on exit, recorded before a pool is resized.
-+pool_before=
-+global_before=
-+
-+cleanup()
-+{
-+	[ -z "$pool_before" ] || echo "$pool_before" > "$pool" 2>/dev/null
-+	[ -z "$global_before" ] || echo "$global_before" > "$global" 2>/dev/null
-+	pn_cleanup
-+}
-+
-+# Switch the device to private mode $1 and online it again.
-+set_private()
-+{
-+	echo unplugged > "$D/state" 2>/dev/null &&
-+		echo "$1" > "$D/private" 2>/dev/null &&
-+		echo online_movable > "$D/state" 2>/dev/null
-+}
-+
-+trap cleanup EXIT
-+pn_setup
-+
-+ktap_set_plan 5
-+
-+# Use the default size: a gigantic page may not fit the device at all.
-+hsize=$(awk '/^Hugepagesize:/ { print $2 }' /proc/meminfo)
-+pool="$NODE_BASE/node$PN/hugepages/hugepages-${hsize}kB/nr_hugepages"
-+global=/sys/kernel/mm/hugepages/hugepages-${hsize}kB/nr_hugepages
-+name_node="per-node HugeTLB pool growth skips private memory"
-+name_global="HugeTLB pool growth falls back to other nodes"
-+if [ -z "$hsize" ] || [ ! -w "$pool" ] || [ ! -w "$global" ]; then
-+	ktap_print_msg "HugeTLB pools unavailable"
-+	ktap_test_skip "$name_node"
-+	ktap_test_skip "$name_global"
-+else
-+	pool_before=$(cat "$pool")
-+	global_before=$(cat "$global")
-+
-+	# Positive control: the same memory in common mode grows the pool.
-+	control=
-+	if set_private 0 && pn_node_in "$PN" has_common_memory &&
-+	   echo $((pool_before + 8)) > "$pool" 2>/dev/null; then
-+		control=$(cat "$pool")
-+	fi
-+	if ! echo "$pool_before" > "$pool" 2>/dev/null ||
-+	   ! set_private 1 || ! pn_node_is_private "$PN"; then
-+		ktap_exit_fail_msg "cannot restore private mode"
-+	fi
-+
-+	if [ -z "$control" ] || [ "$control" -le "$pool_before" ]; then
-+		ktap_print_msg "the device cannot grow the pool in common mode"
-+		ktap_test_skip "$name_node"
-+	else
-+		echo $((pool_before + 8)) > "$pool" 2>/dev/null
-+		after=$(cat "$pool")
-+		echo "$pool_before" > "$pool" 2>/dev/null
-+		if [ "$after" = "$pool_before" ]; then
-+			ktap_test_pass "$name_node"
-+		else
-+			ktap_print_msg "private-node pool grew $pool_before->$after"
-+			ktap_test_fail "$name_node"
-+		fi
-+	fi
-+
-+	echo $((global_before + 64)) > "$global" 2>/dev/null
-+	gafter=$(cat "$global")
-+	after=$(cat "$pool")
-+	echo "$global_before" > "$global" 2>/dev/null
-+	if [ "$gafter" -le "$global_before" ]; then
-+		ktap_print_msg "HugeTLB pool could not grow on any node"
-+		ktap_test_skip "$name_global"
-+	elif [ "$after" = "$pool_before" ]; then
-+		ktap_test_pass "$name_global"
-+	else
-+		ktap_print_msg "private-node pool grew $pool_before->$after"
-+		ktap_test_fail "$name_global"
-+	fi
-+fi
-+
-+compact="$NODE_BASE/node$PN/compact"
-+name="kswapd and kcompactd run for the private node"
-+if ! pgrep -x "kswapd$PN" >/dev/null; then
-+	ktap_print_msg "kswapd$PN is not running"
-+	ktap_test_fail "$name"
-+elif [ ! -e "$compact" ]; then
-+	ktap_print_msg "kcompactd unavailable without compaction"
-+	ktap_test_skip "$name"
-+elif pgrep -x "kcompactd$PN" >/dev/null; then
-+	ktap_test_pass "$name"
-+else
-+	ktap_print_msg "kcompactd$PN is not running"
-+	ktap_test_fail "$name"
-+fi
-+
-+name="private-node compaction is accepted"
-+if [ ! -e "$compact" ]; then
-+	ktap_print_msg "per-node compaction unavailable"
-+	ktap_test_skip "$name"
-+elif echo 1 > "$compact" 2>/dev/null; then
-+	ktap_test_pass "$name"
-+else
-+	ktap_test_fail "$name"
-+fi
-+
-+reclaim="$NODE_BASE/node$PN/reclaim"
-+name="private-node reclaim is accepted"
-+if [ ! -e "$reclaim" ]; then
-+	ktap_print_msg "per-node reclaim unavailable"
-+	ktap_test_skip "$name"
-+elif err=$(export LC_ALL=C; echo 1M 2>&1 > "$reclaim"); then
-+	ktap_test_pass "$name"
-+elif [[ $err == *"Resource temporarily unavailable"* ]]; then
-+	# An idle node may have nothing to reclaim.
-+	ktap_test_pass "$name"
-+else
-+	ktap_print_msg "$err"
-+	ktap_test_fail "$name"
-+fi
-+
-+ktap_finished
-diff --git a/tools/testing/selftests/dax/private_node_common.sh b/tools/testing/selftests/dax/private_node_common.sh
-new file mode 100644
-index 000000000000..b30ad9684872
---- /dev/null
-+++ b/tools/testing/selftests/dax/private_node_common.sh
-@@ -0,0 +1,292 @@
-+# SPDX-License-Identifier: GPL-2.0
-+# shellcheck shell=bash disable=SC2034
-+# Helpers shared by the kmem_private*.sh selftests, sourced after
-+# ../kselftest/ktap_helpers.sh.
-+#
-+# DAX_KMEM_TEST_DEV=<daxX.Y|auto> opts into reconfiguring a device-dax
-+# instance as private kmem memory. "auto" only uses a device already bound
-+# to kmem whose memory is not online. A named device is used whatever its
-+# driver and state: a device bound to another driver, such as device_dax, is
-+# handed to the page allocator and its contents are lost. Either is restored
-+# on exit.
-+#
-+# The tests assume exclusive use of the machine and of the device: no other
-+# test instance, and no other user of the device or of the system-wide
-+# settings they change (memory auto-onlining, HugeTLB pools, cgroup
-+# controllers).
-+#
-+# pn_setup() sets D to the sysfs directory of that device and PN to its node.
-+# Scripts restore the system with pn_cleanup() on exit.
-+
-+DAX_BASE=/sys/bus/dax/devices
-+NODE_BASE=/sys/devices/system/node
-+MEM_BASE=/sys/devices/system/memory
-+
-+# Whether nodelist $1 (e.g. "0-2,4") contains node $2.
-+pn_nodelist_has()
-+{
-+	local nid=$2 token low high
-+
-+	for token in ${1//,/ }; do
-+		low=${token%-*}
-+		high=${token#*-}
-+		if [ "$nid" -ge "$low" ] 2>/dev/null &&
-+		   [ "$nid" -le "$high" ] 2>/dev/null; then
-+			return 0
-+		fi
-+	done
-+	return 1
-+}
-+
-+# Whether node $1 is in the node state list $2, e.g. has_memory.
-+pn_node_in()
-+{
-+	[ -r "$NODE_BASE/$2" ] &&
-+		pn_nodelist_has "$(cat "$NODE_BASE/$2")" "$1"
-+}
-+
-+pn_node_is_private()
-+{
-+	pn_node_in "$1" has_private_memory
-+}
-+
-+# Whether memory hot-remove is supported, which unplugging kmem memory needs.
-+pn_hotremove_supported()
-+{
-+	local f
-+
-+	for f in "$MEM_BASE"/memory*/removable; do
-+		[ "$(cat "$f" 2>/dev/null)" = 1 ]
-+		return
-+	done
-+	return 1
-+}
-+
-+# Turn memory auto-onlining off for the rest of the test, so that binding kmem
-+# adds memory offline. pn_cleanup() restores the recorded policy.
-+pn_auto_online_off()
-+{
-+	[ -z "${PN_AUTO_ONLINE:-}" ] || return 0
-+	PN_AUTO_ONLINE=$(cat "$MEM_BASE/auto_online_blocks" 2>/dev/null) ||
-+		return 1
-+	if ! echo offline > "$MEM_BASE/auto_online_blocks" 2>/dev/null; then
-+		PN_AUTO_ONLINE=
-+		return 1
-+	fi
-+}
-+
-+pn_auto_online_restore()
-+{
-+	[ -n "${PN_AUTO_ONLINE:-}" ] || return 0
-+	echo "$PN_AUTO_ONLINE" > "$MEM_BASE/auto_online_blocks" 2>/dev/null ||
-+		return 1
-+	PN_AUTO_ONLINE=
-+}
-+
-+# Record the original configuration of device $1, bound to driver $2, for
-+# pn_unbind_kmem_private().
-+pn_record_kmem()
-+{
-+	# Binding the recorded device again keeps its original configuration.
-+	[ "${PN_DEV:-}" != "$1" ] || return 0
-+	PN_DEV=$1
-+	PN_ORIG_DRIVER=$2
-+	PN_ORIG_STATE=$(cat "$1/state" 2>/dev/null)
-+	PN_ORIG_PRIVATE=$(cat "$1/private" 2>/dev/null)
-+	PN_NEW_ID=
-+}
-+
-+# Bind device $1 to kmem, adding an ID only if kmem does not match it yet.
-+# The probe adds the device's memory offline, as pn_setup() turned
-+# auto-onlining off: memory onlined as common may not unplug again to select
-+# private mode.
-+pn_kmem_bind()
-+{
-+	local name=$1
-+
-+	echo "$name" > /sys/bus/dax/drivers/kmem/bind 2>/dev/null && return 0
-+	echo "$name" > /sys/bus/dax/drivers/kmem/new_id || return 1
-+	PN_NEW_ID=1
-+}
-+
-+# Move device $1 from driver $2 to kmem and online it as private memory on
-+# node $3.
-+pn_online_private()
-+{
-+	local dev=$1 driver=$2 nid=$3 name
-+
-+	name=$(basename "$dev")
-+	if [ "$driver" = kmem ]; then
-+		echo unplugged > "$dev/state" || return 1
-+	elif [ -n "$driver" ]; then
-+		echo "$name" > "/sys/bus/dax/drivers/$driver/unbind" || return 1
-+	fi
-+	# A private node holds the memory of this device only.
-+	if pn_node_in "$nid" has_memory; then
-+		return 1
-+	fi
-+	if [ "$driver" != kmem ]; then
-+		pn_kmem_bind "$name" || return 1
-+	fi
-+	echo unplugged > "$dev/state" &&
-+		echo 1 > "$dev/private" &&
-+		echo online_movable > "$dev/state" &&
-+		pn_node_is_private "$nid"
-+}
-+
-+# Online device $1 as private kmem memory, or return 1 if it is unusable.
-+pn_bind_kmem_private()
-+{
-+	local dev=$1 name driver nid state
-+
-+	name=$(basename "$dev")
-+	nid=$(cat "$dev/target_node" 2>/dev/null) || return 1
-+	driver=$(basename "$(readlink "$dev/driver" 2>/dev/null)" 2>/dev/null)
-+	state=$(cat "$dev/state" 2>/dev/null)
-+	# Converting any other device to kmem must be asked for by name.
-+	if [ "$DAX_KMEM_TEST_DEV" = auto ] && [ "$driver" != kmem ]; then
-+		return 1
-+	fi
-+	if [ "$driver" = kmem ] && [ "$state" != unplugged ] &&
-+	   [ "$state" != offline ]; then
-+		# Leave online kmem memory alone unless it is ours or was named.
-+		if [ "$DAX_KMEM_TEST_DEV" = auto ] &&
-+		   [ "${PN_DEV:-}" != "$dev" ]; then
-+			return 1
-+		fi
-+		if [ "$(cat "$dev/private" 2>/dev/null)" = 1 ] &&
-+		   pn_node_is_private "$nid"; then
-+			pn_record_kmem "$dev" "$driver"
-+			return 0
-+		fi
-+	elif pn_node_in "$nid" has_memory; then
-+		return 1
-+	fi
-+
-+	pn_record_kmem "$dev" "$driver"
-+	if ! pn_online_private "$dev" "$driver" "$nid" 2>/dev/null; then
-+		pn_unbind_kmem_private || ktap_print_msg "cannot restore $name"
-+		return 1
-+	fi
-+}
-+
-+# Restore the device recorded by pn_bind_kmem_private(), if any. Every step
-+# must succeed before the record is dropped; otherwise keep it, so that a
-+# later call can retry, and fail.
-+pn_unbind_kmem_private()
-+{
-+	local dev=${PN_DEV:-} name driver
-+
-+	[ -n "$dev" ] || return 0
-+	name=$(basename "$dev")
-+	driver=$(basename "$(readlink "$dev/driver" 2>/dev/null)" 2>/dev/null)
-+	if [ "$driver" = kmem ]; then
-+		echo unplugged > "$dev/state" 2>/dev/null || return 1
-+		if [ -n "$PN_ORIG_PRIVATE" ] &&
-+		   [ "$(cat "$dev/private" 2>/dev/null)" != "$PN_ORIG_PRIVATE" ]; then
-+			echo "$PN_ORIG_PRIVATE" > "$dev/private" 2>/dev/null ||
-+				return 1
-+		fi
-+	fi
-+	if [ "$PN_ORIG_DRIVER" = kmem ]; then
-+		case "$PN_ORIG_STATE" in
-+		unplugged) ;;
-+		offline)
-+			# Probing with auto-onlining off adds the blocks offline.
-+			if [ "$driver" = kmem ]; then
-+				echo "$name" > /sys/bus/dax/drivers/kmem/unbind \
-+					2>/dev/null || return 1
-+			fi
-+			echo "$name" > /sys/bus/dax/drivers/kmem/bind \
-+				2>/dev/null || return 1
-+			;;
-+		*)
-+			echo "$PN_ORIG_STATE" > "$dev/state" 2>/dev/null ||
-+				return 1
-+			;;
-+		esac
-+		PN_DEV=
-+		return 0
-+	fi
-+	if [ "$driver" = kmem ]; then
-+		echo "$name" > /sys/bus/dax/drivers/kmem/unbind 2>/dev/null ||
-+			return 1
-+	fi
-+	if [ -n "$PN_NEW_ID" ]; then
-+		echo "$name" > /sys/bus/dax/drivers/kmem/remove_id 2>/dev/null ||
-+			return 1
-+		PN_NEW_ID=
-+	fi
-+	if [ -n "$PN_ORIG_DRIVER" ] && [ ! -e "$dev/driver" ]; then
-+		echo "$name" > "/sys/bus/dax/drivers/$PN_ORIG_DRIVER/bind" \
-+			2>/dev/null || return 1
-+	fi
-+	PN_DEV=
-+}
-+
-+# Restore the device and memory auto-onlining, for the EXIT trap.
-+pn_cleanup()
-+{
-+	local rc=0
-+
-+	if ! pn_unbind_kmem_private; then
-+		ktap_print_msg "cannot restore ${PN_DEV:-the device}"
-+		rc=1
-+	fi
-+	pn_auto_online_restore || rc=1
-+	return "$rc"
-+}
-+
-+pn_skip()
-+{
-+	ktap_skip_all "$1"
-+	exit "$KSFT_SKIP"
-+}
-+
-+# An explicitly selected device must provision, auto may find none.
-+pn_skip_or_fail()
-+{
-+	if [ "$DAX_KMEM_TEST_DEV" = auto ]; then
-+		pn_skip "$1"
-+	fi
-+	ktap_exit_fail_msg "$1"
-+}
-+
-+# Print the KTAP header, check the prerequisites and bind a private kmem
-+# device, setting D and PN.
-+pn_setup()
-+{
-+	local dev nid
-+
-+	ktap_print_header
-+	[ "$(id -u)" = 0 ] || pn_skip "must be run as root"
-+	[ -n "${DAX_KMEM_TEST_DEV:-}" ] ||
-+		pn_skip "set DAX_KMEM_TEST_DEV=<daxX.Y|auto> to select a test device"
-+	[ -e "$NODE_BASE/has_private_memory" ] ||
-+		pn_skip "kernel lacks private memory nodes"
-+	# kmem's private attribute needs memory hot-remove to change mode.
-+	pn_hotremove_supported || pn_skip "kernel lacks memory hot-remove"
-+	# Loading kmem probes matching devices: keep their memory offline.
-+	pn_auto_online_off || pn_skip "cannot turn memory auto-onlining off"
-+	modprobe -q kmem 2>/dev/null
-+	[ -d /sys/bus/dax/drivers/kmem ] || pn_skip "dax kmem driver unavailable"
-+
-+	for dev in "$DAX_BASE"/dax*; do
-+		if [ "$DAX_KMEM_TEST_DEV" != auto ] &&
-+		   [ "$(basename "$dev")" != "$DAX_KMEM_TEST_DEV" ]; then
-+			continue
-+		fi
-+		nid=$(cat "$dev/target_node" 2>/dev/null) || continue
-+		[ "$nid" -ge 0 ] 2>/dev/null || continue
-+		if ! pn_bind_kmem_private "$dev"; then
-+			# Only one device can be recorded for restoring.
-+			[ -z "${PN_DEV:-}" ] ||
-+				ktap_exit_fail_msg "cannot restore $(basename "$dev")"
-+			continue
-+		fi
-+		D=$dev
-+		PN=$nid
-+		return 0
-+	done
-+	pn_skip_or_fail "no private kmem device"
-+}
+I am sending this as an RFC because of the design choices and open
+questions below.
 
--- 
-2.56.1
+Notes on the design:
+
+ - The scope of the address is already used by arp_ignore=3 to decide
+   whether to answer, so there is a precedent in arp.c and no new
+   per-address state is needed.  No userspace tool has to change to use
+   it: it is enough to set the sysctl.
+ - I did not key the behaviour on the 169.254.0.0/16 prefix
+   (ipv4_is_linklocal_169(), as the 2006 patch did): the prefix alone
+   does not tell an address claimed by IPv4LL from a static address
+   that was configured in that range, for which RFC 3927 does not
+   apply.  The scope set by the IPv4LL daemon does.
+ - I considered a dedicated per-address IFA_F_* flag, which would
+   decouple the behaviour from the scope.  It would need support in
+   iproute2, systemd, avahi, NetworkManager, etc. before it is useful.
+   The limitation of the scope based approach is that a scope link
+   address cannot answer unicast while the sysctl is enabled on the
+   interface, unless its scope is changed (which also changes the source
+   address selection).  I would be happy to hear if this is considered
+   too limiting and if a flag is preferred.
+ - RFC 5227 discourages broadcast ARP replies in general and does not
+   update RFC 3927, which is why this is opt-in and restricted to scope
+   link.
+
+Open questions:
+
+ 1. Is patch 1 acceptable as is, or should the confirmation also
+    require a pending request (entry in INCOMPLETE or PROBE state)?  A
+    unicast reply does not require it today, so I did not add it.
+ 2. Is patch 4 worth having, given patch 1?  It is not needed once
+    patch 1 is everywhere, but devices that run IPv4LL will talk to
+    hosts without patch 1 for a long time.
+ 3. Not addressed here: with the default arp_ignore=0, Linux answers
+    ARP requests for a scope link address on any interface, not only on
+    the one the address is configured on.  Such a reply is sent unicast
+    even with the sysctl enabled, since the address is not configured
+    on the receiving interface.  It would probably make sense to always
+    handle scope link addresses as with arp_ignore=1; I left it out of
+    this series.
+ 4. Also not addressed, so the series does not follow RFC 3927 to the
+    letter: section 2.5 requires ARP requests with a link-local sender
+    address to be broadcast too.  Linux broadcasts the requests that
+    resolve a neighbour, but the probes that revalidate an entry
+    (ucast_probes) are unicast.  In my opinion broadcasting them would
+    cover a case that is already covered by the broadcast replies: a
+    conflict on the target address shows up in the broadcast reply to
+    the probe, and the address of the sender is published by its own
+    broadcast replies whenever a neighbour resolves or revalidates it.
+    Broadcasting the probes would instead add a broadcast per neighbour
+    every 15-45 seconds.  Who wants to follow the RFC to the letter can
+    already set net.ipv4.neigh.<iface>.ucast_solicit=0 and
+    mcast_resolicit=3, which makes the revalidation probes broadcast.
+    That has to be set when the link-local address is configured and
+    applies to all the neighbours of the interface, but it is a corner
+    case.
+
+The reason for the series: we ship embedded devices that use IPv4LL
+(configured by systemd-networkd) and rely on conflict detection, and
+we want them to follow RFC 3927 section 2.5 when answering ARP requests
+for their link-local address.
+
+Testing: the series was developed on v7.4-rc6 and rebased on net-next.
+Each patch was built for x86_64 with W=1, and the selftest was run on a
+UML kernel with the whole series: all 6 cases pass.  With the change of
+patch 1 reverted, the reachability case fails as expected (the entry is
+in DELAY).  The full series was also backported to a 5.4 kernel and
+tested on aarch64 embedded devices.
+
+Tool disclosure (Documentation/process/generated-content.rst): the code
+of the selftest and the commit messages were drafted with the help of an
+AI assistant (Claude, Anthropic; see the Assisted-by tags).  The patches
+themselves were also reviewed with AI, to look for corner cases such as
+the one described in open question 4.
+
+Michele Dionisio (4):
+  net: arp: let broadcast replies to our requests confirm reachability
+  net: arp: add sysctl to broadcast replies for link-local addresses
+  selftests: net: add test for arp_link_answer_broadcast
+  net: arp: add arp_link_answer_broadcast=2 to also reply unicast
+
+ Documentation/networking/ip-sysctl.rst        |  25 ++
+ include/linux/inetdevice.h                    |   2 +
+ include/uapi/linux/ip.h                       |   1 +
+ net/ipv4/arp.c                                |  82 +++++-
+ net/ipv4/devinet.c                            |   4 +
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../net/arp_link_answer_broadcast.sh          | 242 ++++++++++++++++++
+ 7 files changed, 348 insertions(+), 9 deletions(-)
+ create mode 100755 tools/testing/selftests/net/arp_link_answer_broadcast.sh
 
 
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
