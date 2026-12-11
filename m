@@ -1,107 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.70
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796989780;
-	b=nMgu+gePg5cRzi0781ZJBEo1dq4zY830M7DK8C51EUd5FFpfFva720T9AlkzJLb//bWY
-	 sVqHbmfHn/cpXN6C9994Iv4RCla0+D4EJCmQEIjAWvu0LtYy+4GsGdXSbnXXTg6fU7tCB
-	 OnQWflzZyEBwVCr0AfX1TmpAm1aOun6n0XcQtE665qD2DwxqlzvZ8mK27OUmUkYAXlgkC
-	 +JRL6T8HktgtVvIc7l+Hn8wsTOp55RLQN9GwO1MSxm1y1ikRM0YosyFhqbupz7b+bssh2
-	 j14Zb6VHHwoMcceKj5co4UtUOX168rCBNOUewhITdJvt5gJ/JwtxZMDbZVHyYpxNBXg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989780;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=YuZNk4DGeMwCQeBytOxvt7QIuIPQgnfFSc4WW2lT2as=;
-	b=kYd8t0RFSHVMVYnqTBEMpnU96/E1KNm8qpoU78qeahk+aMYKulrMQv51ru29bNSITlqQ
-	 Vev91p8uIluvBDofkXnLg6NJp0ydmYv8e7zkihc23aZ5kSTL1dRZryZa06as0tspbmVrR
-	 J0PtE9FH+9V+jiMrUQTT4hVbpz9EPKs7x06yxzbGQvML1PXh7w4zesgTEnmehTdz/e4xo
-	 b6FTwms02OVZ2ph3jervjCSGZKLqta44Wk5RBXbXaqMhiv+ozTyTp1ANkY6k27aoJ9Y5S
-	 l97T64TLLH7sfA3AIgsx3KsMggT1eaIFHZm6e18IBSmlfVaXY4uzkHAd0qxqa4wNLXA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NR6ftfuA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.70
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010070.outbound.protection.outlook.com [52.101.56.70])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796991101;
+	b=4K/SFRJVl3YqdgsyyXYO37V3yqN0GYk9VcY5T9+AvYOaFNs0TClW4Nwnbb2FMJ7bcrs8
+	 qWegRM/zoOHTbZfEmKq5tu1TtLg+3GhdgOlBhPvsgOa9efL0HqzaRflNXS/PiK0omF3/2
+	 JPeVTVyOOWpxJgv6WVtSl0PXEreAhoEclB/CgL/WpYcSLoEfOy1viFLCGZNYe/oHbvU6l
+	 uT6lEsVmQCERovZMXlUzhwbkzlMOpWqbpxoOtkl7Aj9wrckjJ26vp2J+OYVhbx2nQNbNy
+	 p9N9zkuUFDvshkToiZHQAFATo1+04JvtmdGzF3gLeA2smAUcZIr3JU4wqbsQgVC5brg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991101;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fmgqzfDG56rcFi/zIhaQVJOH/buSFKjPXK4LK1o78U8=;
+	b=ZAWTVX6CvEO0p7E32hkvDCdYuWUVfLjTR2BsiWOnh3scmNU9JjHefsFEAZI6e52r3I9Q
+	 gLU3I+s9vgN5g6sxgrgCes91b0ZzgyojtqCQzkPURjwkt7thhGjQxtDH1ewlTgDU6Izl+
+	 UKjicNDLGEWFbe+NQnQlehJbjfrz+XJM9NaHPzScERQ5JHPoGysMoIhgNeF0jiX1DEKRN
+	 U9xyQkDJo6rjwF+sJKRi2hy/9CDs5Hv91If2WjRCjgRu0sEKXhBG1gMlLoYBRf4PRZass
+	 pcGVlH5WvizoZPC1PHkgPI25NeRipYkwWuOO38LY1yARL4TcAj5ilGUAlw34gxM2Ilg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzDmqSnY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9120606A31A;
-	Fri, 11 Dec 2026 11:49:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9120606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 47165606A32F;
+	Fri, 11 Dec 2026 12:11:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NR6ftfuA
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UlLhC26XfQ0++JTO8+p3rTSWMOcnWnhaps5m9rCdzApN3aTPS54OotHlIup588tqQJIV5xaL1lKrMbN6OimnC3V88I+M5y36iPIxmRAQQDGBf/c0YeF6eSiH+swEHZ36yjGgpM9kONOHbKxbL8zXpp7wA4bKu06HE2OOnSC27q0hzzTALQ6ZBHolsidhNv7PKOxrt+cj/3z+9hvkBxnjQjl3KJwrwoP3Cg/dMxt0H+0K3AU93L8GBib2IC6bRJ7MNf7zg/bWZhBlhRoIrPpQaHwncfVJNfCRfXiUtg+ZkWcSDqH8Y3AXmPH79V56pLXDbL2bo9A0v8Bu0Wqc3A231w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YuZNk4DGeMwCQeBytOxvt7QIuIPQgnfFSc4WW2lT2as=;
- b=xMwOwzRNxD6TybVsx+60PpMqmtAZHN1SwA4p+Ce3eXTjHozBKAPc/unJ4DO5DkJeXtCIsTh6p41Yz6861vPILr4n96VTE6XIvI6hVXQrUkFE2d1EHAcjG8vX03gEwHK8f5JsYUflZolsrjNIitcNWoDu5nzBbNXxah8EANeXsM31PFPpk0IPjOCDZRgsqZDs/kxO2wPWX+tGXuEHATN6phh9V3BYYOKoL1/qnGkcSYzBiVgp6pNzLhFHAy29XW6vYEeEdleq+0aJ9o6gS++mYFM7zernmHcc1eX5l/FdkMm3abpGuw1xIt6v6UKfGw1EzvJ/YUOUXZXDZvItKQ6c/A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YuZNk4DGeMwCQeBytOxvt7QIuIPQgnfFSc4WW2lT2as=;
- b=NR6ftfuATGAlXQONn8Y1f9tMUbz3vKWZWRHRb2RTD8InR2nz6fqRjmm6JRp1Z95dzd7HdVVEwcUemD0Q7KoQ4ZS5n9jClV6ZHcyqY/NrRuklSWUJfpEAi3glVYP5tc2mwuFULt0ksRnFVEyDzLMA0aYMJu+VbVGrIDgvEIPY0jmnA8nZZU7sLKsynCHZKMllsw/Uae+zXM0AZ6JLWeKRxsOnSzCmRHPkVq/GXyG10ZwTpTt+6W8QMEK+sozik0hb11vc7jnR+CREihLYi2zXtvIdgDXgcX2q66h//xLJ2Ddfa147IavmivsxaYjW47Jesi5GS3YVJrWLOQXSxSuMwQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHAPR12MB999248.namprd12.prod.outlook.com
- (2603:10b6:610:2ff::22) by CHAPR12MB999224.namprd12.prod.outlook.com
- (2603:10b6:610:302::6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
- 2026 11:49:34 +0000
-Received: from CHAPR12MB999248.namprd12.prod.outlook.com
- ([fe80::4972:8062:d74e:b205]) by CHAPR12MB999248.namprd12.prod.outlook.com
- ([fe80::4972:8062:d74e:b205%5]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 11:49:34 +0000
-Message-ID: <59a6a567-025e-456c-80e2-813f477a44a0@nvidia.com>
-Date: Fri, 11 Dec 2026 12:49:28 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 3/6] net: devmem: resolve leased RX queues to
- physical device on bind
-To: Mina Almasry <almasrymina@google.com>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
- linux-kselftest@vger.kernel.org, Stanislav Fomichev <sdf.kernel@gmail.com>,
- Bobby Eshleman <bobbyeshleman@meta.com>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Daniel Borkmann <daniel@iogearbox.net>, David Wei <dw@davidwei.uk>,
- Pavel Begunkov <asml.silence@gmail.com>, Jens Axboe <axboe@kernel.dk>,
- Weiming Shi <bestswngs@gmail.com>, io-uring@vger.kernel.org,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>
-References: <20261204231030.3815575-1-almasrymina@google.com>
- <20261204231030.3815575-4-almasrymina@google.com>
- <db7a3eec-eba4-4d51-9eb9-94433a27bc2e@nvidia.com>
- <CAHS8izNkQVLAY5rvYJogdZJr=8sx5xC-69Br7ad09TVS-JT6iQ@mail.gmail.com>
-Content-Language: en-US
-From: Dragos Tatulea <dtatulea@nvidia.com>
-In-Reply-To: <CAHS8izNkQVLAY5rvYJogdZJr=8sx5xC-69Br7ad09TVS-JT6iQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR2P281CA0170.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:99::19) To CHAPR12MB999248.namprd12.prod.outlook.com
- (2603:10b6:610:2ff::22)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzDmqSnY
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 442A81F0092B;
+	Fri, 11 Dec 2026 12:11:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796991100;
+	bh=fmgqzfDG56rcFi/zIhaQVJOH/buSFKjPXK4LK1o78U8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hzDmqSnYmCSIhPafJXnRggmGVUWLoo3FySiGWqB51GZE7+eCbQkgCiVUGOAcn2FJY
+	 AktDZI8bdR5c5PPnA/EDz/qbyqRjlYeVXVWTif3U3V1v3mocpoDg3d3R64pojNaw0M
+	 +MYYa7S/BpqupMn51x8v9WTYRrSFxJcOY8s01/PqIYIl+oM1YbfiJbZbkb+fIK0NSP
+	 rInG3psdIBMYWqEfmVSbVt3+fAxcH1dx+Awi+4wL+7qjOyVGUANwGA59XLHh5bBATs
+	 JVHHtv35oNcZB8kG56+n8Hh/7pp0isELvPNgazPU8TVO5UGcy64LYNQytLJo+rKopq
+	 uopubRiwBBUcQ==
+Date: Fri, 11 Dec 2026 14:11:37 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
+	containers@lists.linux.dev, linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ben Segall <bsegall@google.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Hugh Dickins <hughd@google.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	KP Singh <kpsingh@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Lennart Poettering <lennart@poettering.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
+	Michal Hocko <mhocko@suse.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
+	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
+Message-ID: <axvoeawj1Ct2MGaF@kernel.org>
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner>
+ <axr0NyxXtY4UpjH1@kernel.org>
+ <axr1IIQ1PW3blocC@kernel.org>
+ <axr7BcCcQtp38e02@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -111,107 +119,56 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHAPR12MB999248:EE_|CHAPR12MB999224:EE_
-X-MS-Office365-Filtering-Correlation-Id: 59ef12e6-314c-4b01-5998-08df577cd34d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|7416014|376014|4143699003|11063799006|6133799003|18002099003|22082099003|261022105027099003|261102123227099003|56012099006|261022075727099003|261026121527099003|10067099003|261021121427099003|261028144727099003|261026140227099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	WiReBaVtbB4B61laIaMlKr8Ako+TpOUxu1tedPA2LQUiuP2GkP8wOSkm3o5XlF7isvEVD2vP5DsB3gDDbdIFBav1jawwE5Fve2jwqMZemxTAh5p74oye65XKcH2SxcUIvTRD5tPlW5ypYHO5ax7Vbw7vylL36alBsZFrB5tE4Y4Jf6RTqqr7kM6+YbR5zGmrJfKKegwt/kiMBvcpmjpVKzsYthTf3QBQ8GCJhqizJVorqVjYazyyhfpD/gHTFtG86RCvJbpMtVw/bVw/cKh5Jq9yVfDcBapUz00dnQ9fJ12HxF+6COrJ4q7v3GKBKwHGRAK5ijSxOK4eqzfzOaXL6lSj41ceJm1T+0GrUjOTr+qifGGYQXEDCYKDQ4WoNbf5KAD7/J9i8bOs/A8hRtvWsCZnsru9lav9KISpak1Tbx3By8mM9p8rRx2045AZpQZa/7r9nJvTU3N/0ucP4Q89y1nLovjwJg/8l/D4xcqVHr5Eva8o3RJUM3eqqgqSvWQgNEPyRvEbvLhoTfbWNXLj5vrwQ3cIuWILumRVFhgvbEvUh5Mb83PPrgm2NxiOdPRxgGQZwe3Z4UnGXlL96UKCrd/a3/DJIgVOO8lxbt1HLaNxiJDjVm7ZzAMWrRIwdoDQFZjUNxeVIPGl8XaU0/9Qko6IFi/yEFTH+kG/vODrb88=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999248.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(4143699003)(11063799006)(6133799003)(18002099003)(22082099003)(261022105027099003)(261102123227099003)(56012099006)(261022075727099003)(261026121527099003)(10067099003)(261021121427099003)(261028144727099003)(261026140227099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bmR6dExoc3BwRGF1Tk0rSzd3ZVhaZFFwd3RjZzMxZVJ5RlNmSkVtZ1lDWG4z?=
- =?utf-8?B?a0QvazVxYUdNL2kyTHF0dnYzQXk2bW9wdFhqM25VZWl2eXdSOHIzZ1dTakhL?=
- =?utf-8?B?aE1LVzBvZnV5VkpOdzZZMHhYYWNkcTFtakRjR05qQXh2dlFkaUpscldaN2ZK?=
- =?utf-8?B?T2JNUDV4cytFZ1FRQ3ljSnFMSDFlQXhLbXVrZ1U2SnR3V3VHR0t1MTUya3BU?=
- =?utf-8?B?dWdFZXZFS2JwQmVZci8walVFY2V5eXg5Tk5PN1JEV0RtYVBIT2pPSVpPb0tJ?=
- =?utf-8?B?bkcyaE9pTmtKT01iU3BGTWlnYm9iNnZDUlhydlNTTVJRQmpNRmgvS2hxRUNS?=
- =?utf-8?B?eDRQMU5ybUJ2Y0VqaklxR05HenJBWTBBVzhFZjAwMjloV2VlU1UyMUN4Y2wr?=
- =?utf-8?B?NmhYVms5aEs5cDlaUHBLci9aczFuV0ZWOWVFZ2lDYWNzU3JXaTI5eHFSZG4z?=
- =?utf-8?B?ZThMRVp6MjMrb2tVMWZLYTQ0eDQyOWpJdGxZTEg5WFFhSWM1Z1hvK0NxbnJN?=
- =?utf-8?B?cjVoOW9saGNCMG9ZcVZVSDVHaFFVdHRyUmMxNWxQamsvem01RUdjRVQzTTJK?=
- =?utf-8?B?UlU2V2NYd3lrdzlIWk5DSDQwZEZyaTZEOURmc0krT2wwYm1EajBEYzJwdjVp?=
- =?utf-8?B?eWRjeWVoNjFMdWhZZExMbW1CcGRNeHZRNmlTNWlPdDQ0eW9NMVRoVTJyVGdi?=
- =?utf-8?B?UGxOZkhCRVRnaVVKeDdZSFBTOVJXOEtpSCtQN0tKVWtjZ2ZQR3M0ZXRta0x4?=
- =?utf-8?B?dVE5VVRIZG96YzZJdG1VTFdmc1M3dUtNc2lPWXZvdXlZenVPaWZ5dnUrNXZE?=
- =?utf-8?B?cEFkZW9jQTVSSUlteW5jak00ZmFLRmt4VWQxZ2JXVGtOekcrQThNbVZQTXlM?=
- =?utf-8?B?c1RQZ1YzdGZSamdlR0pkSmdER0xCYVhTOTlsQnhhT3IxRjdqZjkweU9CWjhH?=
- =?utf-8?B?dUxQV1NSVHNrK2o5WjR2MlllRWJ2T005WW41eGZZQnhVMWlWMDlKeUJJUjdR?=
- =?utf-8?B?alpTcHNFQ0FMemF3ZFB0UVFjM005SjVZdnRjWFNwcFpsNTVoN2lKZ1NJVy9r?=
- =?utf-8?B?VVhIRjUvSnY4K3FXQ3phQTVZbXk3eFNjeGFZc0hjUDdWOStVaVRRdVIzNXJy?=
- =?utf-8?B?eHBkdTE3ZlZueXBvV1pqOTI5TWI1SVlHUVFQbUhnQm5rU3BUaDN1aGFISkd1?=
- =?utf-8?B?VkFBM21RWnovdWN6SHZGRmVWN3lwLzNPTFlNcUxEZXIxZmZkUXI1RVpudmFh?=
- =?utf-8?B?YSsrbEhyNGM1NnJzOUVISGJoZzNwT1FsZ0dOTzBsVFhTNmdLamRzWmowRmFX?=
- =?utf-8?B?b0NaYVNNKzZ4TUtFWmIrMExvcEVHWUViZTVBYk5RL2prUTNva1ZXOFNMNDNu?=
- =?utf-8?B?eTZxeE44UmxaRi9tUG1tbUVnWjRzaVJYczRHd05HbWt3cnV6ZXZOaGRyNk1x?=
- =?utf-8?B?MHJMTExCbk53eVVwRGJIbWl1K1B5VWtEcnNLMWtKNFo0Y3ZTZERPTndrUmU3?=
- =?utf-8?B?UUU4SkFyaDJDRndwT2J2RDNCcnlKRjJDcWh1QkRnd0gvbVNnTjF4ZW04dnlG?=
- =?utf-8?B?a0lZQTJXOTF3QnJ6MGFhTmRWSmR3aC9DbitmWTFMalRRSmhQdFlDT0xYYkZ1?=
- =?utf-8?B?VTR0bjZjZmk5d0NVNGE0RDQ1a2d3TkxSamJ3cTNtNUsrZDY0TWdpcGMxeG4x?=
- =?utf-8?B?RXhDRlNjVHlvTm9pN0E0UUJ3a09yQ3V3NjRrZ2gzVGdQczZvOE8yVnFMRG1k?=
- =?utf-8?B?cnErKzhOeHNMS3VHTTlWcnJzNUFhWEl5Z0FCcUF5NWxYSUFsdFVDa0VSaWN6?=
- =?utf-8?B?S3FxS2NKVHdTUmRtZTRCdi9nQzNnWkJ5ZDNqeFkwdDhMRmY4SjlHVnNPdGJj?=
- =?utf-8?B?T0NDU2VwV1FpTWpCUlhzaWZuR1hkSGl3b085bUc1OVNxZEVSU0JwZVcyb0JI?=
- =?utf-8?B?RUpxREdBTVl1TVFaWTExNnVXQXNYOUtCR1ArTi9FNHdWRXBPU09NYjBsZkxS?=
- =?utf-8?B?RXRzSCtMQng5eUM5MGdBZWJJSzFKUERhd1E5eWJ6cFdmdm4xVXZJdjA1NEdS?=
- =?utf-8?B?NlBkTldKWm1VSThLRm5xd1QzTDQ2T0x4a05OL3poeXZJMDRxRXZFTE1DVHNs?=
- =?utf-8?B?SnF0RVc0ZWhmdllvK3RES0tqY3JYeEtFRmJNUW9qbGxyUVA0bWhWdml1U2VM?=
- =?utf-8?B?cjNNNkt4Wk1sRnFsanNXYlVLenYwYnYrbkFMUUp5a3lWTTVybDN3TitKKzlQ?=
- =?utf-8?B?c3I4NnVDQUJSMW55YW5XV2Q0SUFzaTNRMW92SWxaNVgwVmdJVCs4TkFnK3dn?=
- =?utf-8?B?d3VTbXpNYjNVa0hucXp0THJpc1lSU0dxSWx5SnJXakI1YktNTnFJdz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 59ef12e6-314c-4b01-5998-08df577cd34d
-X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999248.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 11:49:34.3787
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vhgVK8FpTTFhm+MpYqkMUQ6j/JT22eLuOlESX7NjfcExqW5zMbNuNjZLLwmADWrkESgb//pCTjiH+wOoNDrQsA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CHAPR12MB999224
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axr7BcCcQtp38e02@kernel.org>
 
-On 10.12.26 22:41, Mina Almasry wrote:
-> On Wed, Dec 9, 2026 at 11:38 AM Dragos Tatulea <dtatulea@nvidia.com> wrote:
->>
->> Could this patch be split in smaller parts?
+On Thu, Dec 10, 2026 at 09:18:29PM +0200, Jarkko Sakkinen wrote:
+> > Or browsing source code while going to through call graph of successful
+> > runs to be exact. Not a merit of the test since I just by chance found
+> > it but good reference point for improving the concurrent version, like
+> > are all the remarks you made.
 > 
-> Sorry I don't see how to do it. Most of the patch is adding the 1
-> helper and integrating it. I don't see how to split the helper and/or
-> not hit the -Wunused-function warning. Do you have a concrete
-> suggestion?
-> 
-Nope. Tried to come up with one during the review and couldn't.
-I was naively hoping that you would come up with something if I prod
-more in this direction.
+> It would require more time to fully agree or disagree on everything, and
+> when I do that I use testing route rather than this route. The only part
+> that I disagree without proper investigation at first is that no effort
+> was done but it is not relevant and I'm fine for you think to have an
+> opposite opinion on that. However, I don't think this is 100% true
+> fact, that's all.
 
-> But I can slim down the diff here per your comments below.
-> 
->>> +                   net_devmem_dmabuf_binding_unmap(binding);
->>> +                   WRITE_ONCE(binding->dev, NULL);
->>> +           }
->>>     }
->> This is a big diff. If you'd use if (!READ_ONCE(...)) goto out it would slim things down.
-> 
-> Good call, will switch to `if (!READ_ONCE(binding->dev)) goto out;` in v6.
-> 
->>> +           *phys_bitmap_out = rxq_bitmap;
->>> +           return 0;
->>> +   }
->>> +
->> Could this loop be folded in the code below? It would yield simpler
->> code. Also in the caller (no need for a check when freeing phys_bitmap).
-> 
-> Folding the two loops is awkward because the non-leasee and leasee
-> paths check opposite conditions on rxq->lease (non-leasee rejects any
-> leased-out queue and returns without locking or allocating; leasee
-> requires every queue to be leased to the same phys_dev, then acquires
-> netdev_lock_if_alive(phys_dev) and builds the physical bitmap.
-Ack.
+I'll do something harmless to work as progress meter that can be checked
+or ignored that I'll retain in 'runfd' branch and update when there is
+need to add an entry, or fix an existing entry:
 
-Thanks,
-Dragos
+1. validate.c: this will have deterministic tests for review comments
+   starting from 2017 up to your response. It exposes couple of aspects:
+
+   1. If the test captures the review issue, then it is evidence
+      (note: not using the word 'proof') that review comment having
+      been addressed.
+   2. If the test does not capture the review issue, then it is
+      evidence that I've failed to capture the gist of an issue.
+
+   This way the effort is exposed and open for critique. It can be
+   always checked from tools/testing/selftests/runfd/validate.c at
+   'runfd' branch.
+2. stress.c: the stress test which I'll. I'm working on improving the
+   state graph model, and making it progressively more concurrent,
+   and doing more dynamic stuff like live mounts etc.
+
+   The approach is to try to do recovery on expected failure like it
+   was real software instead of unit test alike assert style. This
+   provides more interesting data from expected failures.
+
+   I'm right now uppgrading the test to have runfdless containers,
+   so that I can run it with a mainline or distribution kernel.
+
+This way I can occasionally revisit this branch, and if someone wants
+re-use or upgrade  e.g., NS_SET_IDMAP, then validation.c can be
+referenced to check its status.
+
+I'd believe these are for common good and fairplay goals that cannot
+cause any harm whatsoever. This is what I'll do and submit bug fixes
+if found during the process.
+
+Br, Jarkko
