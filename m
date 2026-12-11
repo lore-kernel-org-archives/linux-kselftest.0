@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.40
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017210;
-	b=JvXreF4iU8pKJitCED04DBG8qgnsUzIuEaz09gpKMkZLnMG/9tfKGR03vkwEPVerfIpA
-	 k5j9rAAW7/ZHANNr/pVHsVver4jqGh0PyonfPLSbRJ/WPo1tnHhFX1X1ZiPcwdF5AD5Oi
-	 lQJhVbmfFePWnoVNvJA91bIZ8bgUy4ahDqYmw5CioldsJLCKfKcpn8iZ85rM7WYC70JQw
-	 zcvcJBNS0wywujbRJhApNBQiQa++wsCofm+OwdeP55dd4eb0rcIXSGCiZGvMWld9mXBG4
-	 +tT+KwalkCmMDnvPE2/3p5tXplVKfvS1prJc8r1RvogkynL3WeyeAT2RA+QtARbL9Bg==
+	t=1797017213;
+	b=THMkB0rCn/fjSaWEjGNEbwjU0PU3LuwP+2ZBFyIIFY/b46mz05mx/Eyt2UkHcfDvhQTq
+	 rqVGtStbkcgiRHMjwxVvnb8bygGMhU3Idne4FT9kGsVLRfPDF8FId8Mf7gFJWm/dWKHSY
+	 7smFgsfMwS9C4WtegUrvXSNKX6YULBrfcbVLBuIKgL65Iz669QXdyL3TKEkyOI/7LnGFY
+	 HczFjRDHJY/ZwXRY52yObUTb/lZ8wDzDYoFxFYJktYLXztQsO/bpahkEyyKAJ69qvheEU
+	 J19bPp3jJaMkNrgPEeCpfw9a484LT84JdPl6uF1imfvmZEWnUVyJDDezv9LUSp6pyWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017213;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7KJHGgkUAz8ei0nJeV60xmuL1aURiZnwG6v31KFv1Ss=;
-	b=jhF2SHhfSDN1h85ZCboRlXpgyf/6qCSWH5Gcm3IXGEvYxYbFxnPeF6XMtqa+qswGG7t5
-	 EO5lkltF/mcRC8deQVfNPWDtoJtnXw1peSv9Q70qS6SQOkNoQlChUffI3/uuxNuxJlpAz
-	 Ok+zQqvEeJk1s8tsCsAE6gpnNshTn1dxnMNNVVVh5U+YXKsfhXZTGLd8g3NsNmQSJKqn7
-	 zFsG79o+qS6TBsesQ41bjxyw+I+wvulAP2FcLDa9xEP5ZO36ECmUUV14kPqhgHz6cmXhT
-	 6r0rsOZvZUS7cG1JrJqAQ5uL1+ShDvq8oM7hJCahMiFHdViPmHmlC9FW/I3uuRn+c1g==
+	bh=r4imw6RW+CF8hTCE1fU8ixuScS1T3C7PKCJ0HGELES8=;
+	b=sCix54D5WRsLrBjDP9WXWvYbD/LDCWn46PKv2B0pkyubEzDN+Tg4yGY9oa++4PZMhlC5
+	 9zcS1w8tQU088VaJmeJuZw6ue73yKqtsm/tR/XziVPbJdO6VzQjdHpiMJl+SmSpMoaUrP
+	 kkYYHI+NEPqQ7gf1Nyl3l591nsDT9Vk+8BJ1+rPW50QH7iXZgm98bObiAWdSkd15j8dqJ
+	 jZXaOEN/dFJRQANmCObAH1csgANVDjT/+GyT+lhU6654fOdjNhSuJoU6f21pjTQDogNL6
+	 03qrEH1fC17lOiL1e+l7UpoWdf7fLcTrQQkKl/qOHzq/9MvIJ51VNqcdL/41k8sabLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=abJCXN3G;
-	arc=none smtp.remote-ip=95.215.58.155
-Received: from mta1.migadu.com (out-155.mta1.migadu.com [95.215.58.155])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OEIK0uGg;
+	arc=none smtp.remote-ip=91.218.175.40
+Received: from mta0.migadu.com (out-40.mta0.migadu.com [91.218.175.40])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14F8606A325
-	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 19:26:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E14F8606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E7A7606A6A5
+	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 19:26:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E7A7606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=abJCXN3G
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OEIK0uGg
 X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ixVOgI0mLwbxy7EK7JTtdYurH7/RMV1tcLxVI/7ocxg=;
+DKIM-Signature: a=rsa-sha256; bh=W7NKiFeYR6Eo1naANL9L9vQSyOQePvbir3RFNj60+os=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797017208; v=1; x=1797622008;
- b=abJCXN3GGmVIWGeBODqjjw3dt4Z7Yowc9XVfT4zmabdqduBnMnbha+BMtrrfu99AsM0Bnzhx
- 7OxTeEi/JcFlD3qGb+pC3+I+Vt4PZOBy002BsU3a1w2pwlsVpvR/OVIwsZyeSEEqTGvXRDyh+hn
- B5hcC4bj8EYAC++lNcdrCgSA=
+ t=1797017210; v=1; x=1797622010;
+ b=OEIK0uGgVmQHJUH3rlJhtb+tT91jBTTM4nw81m3l4ruqQmcFlWWTAF2Zb/INhEMAAw3ONSfG
+ 1hAab5ctWaeP8za8Tk01xSqoRGYk20aZNhEZbuRIgkl4jYxsfxIxWhBPJOvHE72dRZUG4iRHINE
+ fPILFfKfbIqb2F0sA18OfWKg=
 X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id aac04a29cf3b5f46;
-	Fri, 11 Dec 2026 19:26:47 +0000
-X-Mizu-Trace-ID: aac04a29cf3b5f46
+Received: by mta11.migadu.com with ESMTPS id 589b4656915c46d7;
+	Fri, 11 Dec 2026 19:26:50 +0000
+X-Mizu-Trace-ID: 589b4656915c46d7
 X-Migadu-Flow: FLOW_OUT
 From: Bradley Morgan <bradley.morgan@linux.dev>
 To: Oleg Nesterov <oleg@redhat.com>,
@@ -54,9 +54,9 @@ Cc: linux-kernel@vger.kernel.org,
 	linux-api@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Bradley Morgan <bradley.morgan@linux.dev>
-Subject: [RFC PATCH 7/8] exit: implement waitid_batch() on every arch
-Date: Fri, 11 Dec 2026 19:26:20 +0000
-Message-ID: <20261211192621.1056520-8-bradley.morgan@linux.dev>
+Subject: [RFC PATCH 8/8] selftests: add a waitid_batch() selftest
+Date: Fri, 11 Dec 2026 19:26:21 +0000
+Message-ID: <20261211192621.1056520-9-bradley.morgan@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211192621.1056520-1-bradley.morgan@linux.dev>
 References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
@@ -71,222 +71,384 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Every arch table, mapped off fchroot, last syscall in,
-next number checked free in each table, not assumed.
+8 tests. Empty parent gets ECHILD, WNOHANG with a live
+child returns 0, a batch of 8 reaps all 8 with the right
+status and pids, a partial batch reaps 4 then 2, a
+stopped child then a continued child, WNOWAIT reports
+each zombie once per call and leaves them there to reap
+for real, a mixed batch of 2 exited and 1 stopped, and
+bad arguments are all rejected. Skips with
+ENOSYS on a kernel without the syscall.
 
-  arch                    number   compat
-  asm generic             473      riscv, loongarch, rest
-  x86 64 and 32           473      yes
-  powerpc                 473      yes
-  arm64 64 and 32         473      yes
-  arm                     473      native 32
-  alpha                   583      native 64
-  mips n64, n32, o32      473      yes
-  parisc, sparc           473      yes
-  s390                    473      no compat layer
-  m68k, microblaze        473      native 32
-  sh, xtensa              473      native 32
-
-Compat column where waitid has one, plain entry where
-it doesnt, s390 has no compat column in its table at
-all. Alpha is 583, fchroot is 582 there, everything
-else is 473. Tell me if I missed one, easy? right?
+The test builds against the tree headers, since the
+system headers do not know the new syscall yet.
 
 Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
 ---
- arch/alpha/kernel/syscalls/syscall.tbl      | 1 +
- arch/arm/tools/syscall.tbl                  | 1 +
- arch/arm64/tools/syscall_32.tbl             | 1 +
- arch/m68k/kernel/syscalls/syscall.tbl       | 1 +
- arch/microblaze/kernel/syscalls/syscall.tbl | 1 +
- arch/mips/kernel/syscalls/syscall_n32.tbl   | 1 +
- arch/mips/kernel/syscalls/syscall_n64.tbl   | 1 +
- arch/mips/kernel/syscalls/syscall_o32.tbl   | 1 +
- arch/parisc/kernel/syscalls/syscall.tbl     | 1 +
- arch/powerpc/kernel/syscalls/syscall.tbl    | 1 +
- arch/s390/kernel/syscalls/syscall.tbl       | 1 +
- arch/sh/kernel/syscalls/syscall.tbl         | 1 +
- arch/sparc/kernel/syscalls/syscall.tbl      | 1 +
- arch/x86/entry/syscalls/syscall_32.tbl      | 1 +
- arch/x86/entry/syscalls/syscall_64.tbl      | 1 +
- arch/xtensa/kernel/syscalls/syscall.tbl     | 1 +
- include/uapi/asm-generic/unistd.h           | 5 ++++-
- scripts/syscall.tbl                         | 1 +
- 18 files changed, 21 insertions(+), 1 deletion(-)
+ tools/testing/selftests/Makefile              |   1 +
+ tools/testing/selftests/wait_batch/Makefile   |   6 +
+ .../selftests/wait_batch/wait_batch_test.c    | 327 ++++++++++++++++++
+ 3 files changed, 334 insertions(+)
+ create mode 100644 tools/testing/selftests/wait_batch/Makefile
+ create mode 100644 tools/testing/selftests/wait_batch/wait_batch_test.c
 
-diff --git a/arch/alpha/kernel/syscalls/syscall.tbl b/arch/alpha/kernel/syscalls/syscall.tbl
-index 52e3538cc..54c707ce1 100644
---- a/arch/alpha/kernel/syscalls/syscall.tbl
-+++ b/arch/alpha/kernel/syscalls/syscall.tbl
-@@ -512,3 +512,4 @@
- 580	common	listns				sys_listns
- 581	common	rseq_slice_yield		sys_rseq_slice_yield
- 582	common	fchroot				sys_fchroot
-+583	common	waitid_batch			sys_waitid_batch
-diff --git a/arch/arm/tools/syscall.tbl b/arch/arm/tools/syscall.tbl
-index 55717ed32..54a93b338 100644
---- a/arch/arm/tools/syscall.tbl
-+++ b/arch/arm/tools/syscall.tbl
-@@ -487,3 +487,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	waitid_batch			sys_waitid_batch
-diff --git a/arch/arm64/tools/syscall_32.tbl b/arch/arm64/tools/syscall_32.tbl
-index df2d1d82f..de9c1da2d 100644
---- a/arch/arm64/tools/syscall_32.tbl
-+++ b/arch/arm64/tools/syscall_32.tbl
-@@ -484,3 +484,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	waitid_batch		sys_waitid_batch	compat_sys_waitid_batch
-diff --git a/arch/m68k/kernel/syscalls/syscall.tbl b/arch/m68k/kernel/syscalls/syscall.tbl
-index ba7a4d890..23eaecb18 100644
---- a/arch/m68k/kernel/syscalls/syscall.tbl
-+++ b/arch/m68k/kernel/syscalls/syscall.tbl
-@@ -472,3 +472,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	waitid_batch			sys_waitid_batch
-diff --git a/arch/microblaze/kernel/syscalls/syscall.tbl b/arch/microblaze/kernel/syscalls/syscall.tbl
-index 76d7cbe2a..6e825d037 100644
---- a/arch/microblaze/kernel/syscalls/syscall.tbl
-+++ b/arch/microblaze/kernel/syscalls/syscall.tbl
-@@ -478,3 +478,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	waitid_batch			sys_waitid_batch
-diff --git a/arch/mips/kernel/syscalls/syscall_n32.tbl b/arch/mips/kernel/syscalls/syscall_n32.tbl
-index 9ae88e4ea..9536acb74 100644
---- a/arch/mips/kernel/syscalls/syscall_n32.tbl
-+++ b/arch/mips/kernel/syscalls/syscall_n32.tbl
-@@ -411,3 +411,4 @@
- 470	n32	listns				sys_listns
- 471	n32	rseq_slice_yield		sys_rseq_slice_yield
- 472	n32	fchroot				sys_fchroot
-+473	n32	waitid_batch			compat_sys_waitid_batch
-diff --git a/arch/mips/kernel/syscalls/syscall_n64.tbl b/arch/mips/kernel/syscalls/syscall_n64.tbl
-index 83dc93a07..d715ae0a4 100644
---- a/arch/mips/kernel/syscalls/syscall_n64.tbl
-+++ b/arch/mips/kernel/syscalls/syscall_n64.tbl
-@@ -387,3 +387,4 @@
- 470	n64	listns				sys_listns
- 471	n64	rseq_slice_yield		sys_rseq_slice_yield
- 472	n64	fchroot				sys_fchroot
-+473	n64	waitid_batch			sys_waitid_batch
-diff --git a/arch/mips/kernel/syscalls/syscall_o32.tbl b/arch/mips/kernel/syscalls/syscall_o32.tbl
-index 9c62429c9..8f498c076 100644
---- a/arch/mips/kernel/syscalls/syscall_o32.tbl
-+++ b/arch/mips/kernel/syscalls/syscall_o32.tbl
-@@ -460,3 +460,4 @@
- 470	o32	listns				sys_listns
- 471	o32	rseq_slice_yield		sys_rseq_slice_yield
- 472	o32	fchroot				sys_fchroot
-+473	o32	waitid_batch			sys_waitid_batch		compat_sys_waitid_batch
-diff --git a/arch/parisc/kernel/syscalls/syscall.tbl b/arch/parisc/kernel/syscalls/syscall.tbl
-index 88adc4016..a2bf0244e 100644
---- a/arch/parisc/kernel/syscalls/syscall.tbl
-+++ b/arch/parisc/kernel/syscalls/syscall.tbl
-@@ -471,3 +471,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	waitid_batch		sys_waitid_batch		compat_sys_waitid_batch
-diff --git a/arch/powerpc/kernel/syscalls/syscall.tbl b/arch/powerpc/kernel/syscalls/syscall.tbl
-index cfbb70039..f464afbb4 100644
---- a/arch/powerpc/kernel/syscalls/syscall.tbl
-+++ b/arch/powerpc/kernel/syscalls/syscall.tbl
-@@ -563,3 +563,4 @@
- 470	common	listns				sys_listns
- 471	nospu	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	waitid_batch			sys_waitid_batch		compat_sys_waitid_batch
-diff --git a/arch/s390/kernel/syscalls/syscall.tbl b/arch/s390/kernel/syscalls/syscall.tbl
-index 1b45e68a2..3de58585a 100644
---- a/arch/s390/kernel/syscalls/syscall.tbl
-+++ b/arch/s390/kernel/syscalls/syscall.tbl
-@@ -399,3 +399,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	waitid_batch			sys_waitid_batch
-diff --git a/arch/sh/kernel/syscalls/syscall.tbl b/arch/sh/kernel/syscalls/syscall.tbl
-index ace068dff..ca3a0b7dd 100644
---- a/arch/sh/kernel/syscalls/syscall.tbl
-+++ b/arch/sh/kernel/syscalls/syscall.tbl
-@@ -476,3 +476,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	waitid_batch			sys_waitid_batch
-diff --git a/arch/sparc/kernel/syscalls/syscall.tbl b/arch/sparc/kernel/syscalls/syscall.tbl
-index 5b9fe0e81..d435f3a35 100644
---- a/arch/sparc/kernel/syscalls/syscall.tbl
-+++ b/arch/sparc/kernel/syscalls/syscall.tbl
-@@ -518,3 +518,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	waitid_batch		sys_waitid_batch		compat_sys_waitid_batch
-diff --git a/arch/x86/entry/syscalls/syscall_32.tbl b/arch/x86/entry/syscalls/syscall_32.tbl
-index 2c172ef48..95280e613 100644
---- a/arch/x86/entry/syscalls/syscall_32.tbl
-+++ b/arch/x86/entry/syscalls/syscall_32.tbl
-@@ -478,3 +478,4 @@
- 470	i386	listns			sys_listns
- 471	i386	rseq_slice_yield	sys_rseq_slice_yield
- 472	i386	fchroot			sys_fchroot
-+473	i386	waitid_batch		sys_waitid_batch		compat_sys_waitid_batch
-diff --git a/arch/x86/entry/syscalls/syscall_64.tbl b/arch/x86/entry/syscalls/syscall_64.tbl
-index d5b6045b0..ad74125d6 100644
---- a/arch/x86/entry/syscalls/syscall_64.tbl
-+++ b/arch/x86/entry/syscalls/syscall_64.tbl
-@@ -397,6 +397,7 @@
- 470	common	listns			sys_listns
- 471	common	rseq_slice_yield	sys_rseq_slice_yield
- 472	common	fchroot			sys_fchroot
-+473	common	waitid_batch		sys_waitid_batch		compat_sys_waitid_batch
- 
- #
- # Due to a historical design error, certain syscalls are numbered differently
-diff --git a/arch/xtensa/kernel/syscalls/syscall.tbl b/arch/xtensa/kernel/syscalls/syscall.tbl
-index d354bb231..ddca0e735 100644
---- a/arch/xtensa/kernel/syscalls/syscall.tbl
-+++ b/arch/xtensa/kernel/syscalls/syscall.tbl
-@@ -443,3 +443,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	waitid_batch			sys_waitid_batch
-diff --git a/include/uapi/asm-generic/unistd.h b/include/uapi/asm-generic/unistd.h
-index 5b7e77a7c..2060c8553 100644
---- a/include/uapi/asm-generic/unistd.h
-+++ b/include/uapi/asm-generic/unistd.h
-@@ -867,8 +867,11 @@ __SYSCALL(__NR_rseq_slice_yield, sys_rseq_slice_yield)
- #define __NR_fchroot 472
- __SYSCALL(__NR_fchroot, sys_fchroot)
- 
-+#define __NR_waitid_batch 473
-+__SYSCALL(__NR_waitid_batch, sys_waitid_batch)
+diff --git a/tools/testing/selftests/Makefile b/tools/testing/selftests/Makefile
+index 07c3719f8..bdf2e20a3 100644
+--- a/tools/testing/selftests/Makefile
++++ b/tools/testing/selftests/Makefile
+@@ -145,6 +145,7 @@ TARGETS += tty
+ TARGETS += ublk
+ TARGETS += uevent
+ TARGETS += user_events
++TARGETS += wait_batch
+ TARGETS += vDSO
+ TARGETS += mm
+ TARGETS += vfio
+diff --git a/tools/testing/selftests/wait_batch/Makefile b/tools/testing/selftests/wait_batch/Makefile
+new file mode 100644
+index 000000000..381377eb1
+--- /dev/null
++++ b/tools/testing/selftests/wait_batch/Makefile
+@@ -0,0 +1,6 @@
++# SPDX-License-Identifier: GPL-2.0
++CFLAGS += -g -std=gnu99 $(KHDR_INCLUDES)
 +
- #undef __NR_syscalls
--#define __NR_syscalls 473
-+#define __NR_syscalls 474
- 
- /*
-  * 32 bit systems traditionally used different
-diff --git a/scripts/syscall.tbl b/scripts/syscall.tbl
-index 0ab531605..048ceb5cf 100644
---- a/scripts/syscall.tbl
-+++ b/scripts/syscall.tbl
-@@ -413,3 +413,4 @@
- 470	common	listns				sys_listns
- 471	common	rseq_slice_yield		sys_rseq_slice_yield
- 472	common	fchroot				sys_fchroot
-+473	common	waitid_batch			sys_waitid_batch		compat_sys_waitid_batch
++TEST_GEN_PROGS := wait_batch_test
++
++include ../lib.mk
+diff --git a/tools/testing/selftests/wait_batch/wait_batch_test.c b/tools/testing/selftests/wait_batch/wait_batch_test.c
+new file mode 100644
+index 000000000..855681d6e
+--- /dev/null
++++ b/tools/testing/selftests/wait_batch/wait_batch_test.c
+@@ -0,0 +1,327 @@
++// SPDX-License-Identifier: GPL-2.0
++/* waitid_batch() selftest, reap a batch, status and rusage each. */
++#define _GNU_SOURCE
++#include <errno.h>
++#include <signal.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/syscall.h>
++#include <sys/types.h>
++#include <sys/wait.h>
++#include <unistd.h>
++
++/* sys/wait.h first, its P_ALL enum breaks if linux/wait.h comes first. */
++#include <linux/wait.h>
++
++#include "../kselftest.h"
++
++#ifndef __NR_waitid_batch
++#define __NR_waitid_batch 473
++#endif
++
++static long sys_waitid_batch(int which, pid_t upid,
++			     struct wait_batch_entry *entries,
++			     unsigned int max_entries, int options)
++{
++	return syscall(__NR_waitid_batch, which, upid, entries,
++		       max_entries, options);
++}
++
++static int spawn_exiter(int code)
++{
++	pid_t pid = fork();
++
++	if (pid < 0)
++		ksft_exit_fail_perror("fork");
++	if (pid == 0)
++		_exit(code);
++	return pid;
++}
++
++static int spawn_sleeper(void)
++{
++	pid_t pid = fork();
++
++	if (pid < 0)
++		ksft_exit_fail_perror("fork");
++	if (pid == 0) {
++		for (;;)
++			sleep(5);
++	}
++	return pid;
++}
++
++static int cmp_pid(const void *a, const void *b)
++{
++	pid_t x = *(const pid_t *)a, y = *(const pid_t *)b;
++
++	return (x > y) - (x < y);
++}
++
++static void test_echild_empty(void)
++{
++	struct wait_batch_entry entries[4];
++	long ret;
++
++	ret = sys_waitid_batch(P_ALL, 0, entries, 4, WEXITED | WNOHANG);
++	if (ret == -1 && errno == ENOSYS)
++		ksft_exit_skip("waitid_batch() not in this kernel\n");
++	if (ret == -1 && errno == ECHILD)
++		ksft_test_result_pass("empty parent gets ECHILD\n");
++	else
++		ksft_test_result_fail("empty parent, ret %ld errno %d\n",
++				      ret, errno);
++}
++
++static void test_wnohang_not_ready(void)
++{
++	struct wait_batch_entry entries[4];
++	pid_t pid;
++	long ret;
++	int status;
++
++	pid = fork();
++	if (pid < 0)
++		ksft_exit_fail_perror("fork");
++	if (pid == 0) {
++		sleep(5);
++		_exit(0);
++	}
++
++	ret = sys_waitid_batch(P_ALL, 0, entries, 4, WEXITED | WNOHANG);
++	if (ret == 0)
++		ksft_test_result_pass("WNOHANG with live child returns 0\n");
++	else
++		ksft_test_result_fail("WNOHANG with live child, ret %ld errno %d\n",
++				      ret, errno);
++
++	if (waitpid(pid, &status, 0) != pid)
++		ksft_exit_fail_perror("waitpid cleanup");
++}
++
++static void test_batch_reap(void)
++{
++	struct wait_batch_entry entries[8];
++	pid_t want[8], got[8];
++	int codes[8] = { 1, 2, 3, 4, 5, 6, 7, 8 };
++	long ret;
++	int i, seen[9] = { 0 };
++
++	for (i = 0; i < 8; i++)
++		want[i] = spawn_exiter(codes[i]);
++	/* Let them all turn into zombies first. */
++	usleep(500000);
++
++	ret = sys_waitid_batch(P_ALL, 0, entries, 8, WEXITED);
++	if (ret != 8) {
++		ksft_test_result_fail("batch of 8, ret %ld errno %d\n",
++				      ret, errno);
++		return;
++	}
++	for (i = 0; i < 8; i++) {
++		if (entries[i].cause != CLD_EXITED ||
++		    entries[i].status < 1 || entries[i].status > 8 ||
++		    seen[entries[i].status]) {
++			ksft_test_result_fail("batch entry %d bad, cause %d status %d\n",
++					      i, entries[i].cause,
++					      entries[i].status);
++			return;
++		}
++		seen[entries[i].status] = 1;
++		got[i] = entries[i].pid;
++	}
++	qsort(want, 8, sizeof(pid_t), cmp_pid);
++	qsort(got, 8, sizeof(pid_t), cmp_pid);
++	if (memcmp(want, got, sizeof(want))) {
++		ksft_test_result_fail("batch pids do not match spawned children\n");
++		return;
++	}
++	ksft_test_result_pass("batch of 8 reaped, status and pid all check out\n");
++}
++
++static void test_partial_batch(void)
++{
++	struct wait_batch_entry entries[4];
++	long ret;
++	int i;
++
++	for (i = 0; i < 6; i++)
++		spawn_exiter(40 + i);
++	/* Let them all turn into zombies first. */
++	usleep(500000);
++
++	ret = sys_waitid_batch(P_ALL, 0, entries, 4, WEXITED | WNOHANG);
++	if (ret != 4) {
++		ksft_test_result_fail("partial batch first call, ret %ld errno %d\n",
++				      ret, errno);
++		return;
++	}
++	ret = sys_waitid_batch(P_ALL, 0, entries, 4, WEXITED | WNOHANG);
++	if (ret != 2) {
++		ksft_test_result_fail("partial batch second call, ret %ld errno %d\n",
++				      ret, errno);
++		return;
++	}
++	ksft_test_result_pass("partial batch reaps 4 then 2\n");
++}
++
++static void test_stopped_continued(void)
++{
++	struct wait_batch_entry entries[4];
++	pid_t pid = spawn_sleeper();
++	long ret;
++	int status;
++
++	if (kill(pid, SIGSTOP))
++		ksft_exit_fail_perror("kill SIGSTOP");
++	ret = sys_waitid_batch(P_PID, pid, entries, 4, WSTOPPED);
++	if (ret != 1 || entries[0].pid != pid ||
++	    entries[0].cause != CLD_STOPPED ||
++	    entries[0].status != SIGSTOP) {
++		ksft_test_result_fail("stopped, ret %ld cause %d status %d\n",
++				      ret, entries[0].cause,
++				      entries[0].status);
++		goto cleanup;
++	}
++	if (kill(pid, SIGCONT))
++		ksft_exit_fail_perror("kill SIGCONT");
++	ret = sys_waitid_batch(P_PID, pid, entries, 4, WCONTINUED);
++	if (ret != 1 || entries[0].pid != pid ||
++	    entries[0].cause != CLD_CONTINUED ||
++	    entries[0].status != SIGCONT) {
++		ksft_test_result_fail("continued, ret %ld cause %d status %d\n",
++				      ret, entries[0].cause,
++				      entries[0].status);
++		goto cleanup;
++	}
++	ksft_test_result_pass("stopped then continued, one entry each\n");
++cleanup:
++	kill(pid, SIGKILL);
++	if (waitpid(pid, &status, 0) != pid)
++		ksft_exit_fail_perror("waitpid cleanup");
++}
++
++static void test_wnowait(void)
++{
++	struct wait_batch_entry entries[8];
++	pid_t want[4], got[4];
++	long ret;
++	int i, j, dup = 0;
++
++	for (i = 0; i < 4; i++)
++		want[i] = spawn_exiter(50 + i);
++	/* Let them all turn into zombies first. */
++	usleep(500000);
++
++	for (j = 0; j < 2; j++) {
++		ret = sys_waitid_batch(P_ALL, 0, entries, 8,
++				       WEXITED | WNOWAIT | WNOHANG);
++		if (ret != 4) {
++			ksft_test_result_fail("WNOWAIT call %d, ret %ld errno %d\n",
++					      j, ret, errno);
++			return;
++		}
++		for (i = 0; i < 4; i++)
++			got[i] = entries[i].pid;
++		qsort(want, 4, sizeof(pid_t), cmp_pid);
++		qsort(got, 4, sizeof(pid_t), cmp_pid);
++		if (memcmp(want, got, sizeof(want)))
++			dup++;
++	}
++	if (dup) {
++		ksft_test_result_fail("WNOWAIT pids wrong or duplicated\n");
++		return;
++	}
++	/* Still there to reap for real, thats the whole point. */
++	ret = sys_waitid_batch(P_ALL, 0, entries, 8, WEXITED | WNOHANG);
++	if (ret != 4) {
++		ksft_test_result_fail("reap after WNOWAIT, ret %ld errno %d\n",
++				      ret, errno);
++		return;
++	}
++	ksft_test_result_pass("WNOWAIT reports each zombie once, twice over\n");
++}
++
++static void test_mixed(void)
++{
++	struct wait_batch_entry entries[8];
++	pid_t pid = spawn_sleeper();
++	long ret;
++	int i, exited = 0, stopped = 0, status;
++
++	spawn_exiter(60);
++	spawn_exiter(61);
++	if (kill(pid, SIGSTOP))
++		ksft_exit_fail_perror("kill SIGSTOP");
++	/* Let the exits and the stop all land first. */
++	usleep(500000);
++
++	ret = sys_waitid_batch(P_ALL, 0, entries, 8,
++			       WEXITED | WSTOPPED | WNOHANG);
++	if (ret != 3) {
++		ksft_test_result_fail("mixed batch, ret %ld errno %d\n",
++				      ret, errno);
++		goto cleanup;
++	}
++	for (i = 0; i < ret; i++) {
++		if (entries[i].cause == CLD_EXITED)
++			exited++;
++		else if (entries[i].cause == CLD_STOPPED &&
++			 entries[i].pid == pid)
++			stopped++;
++	}
++	if (exited != 2 || stopped != 1)
++		ksft_test_result_fail("mixed batch, exited %d stopped %d\n",
++				      exited, stopped);
++	else
++		ksft_test_result_pass("mixed batch, 2 exited and 1 stopped\n");
++cleanup:
++	kill(pid, SIGCONT);
++	kill(pid, SIGKILL);
++	if (waitpid(pid, &status, 0) != pid)
++		ksft_exit_fail_perror("waitpid cleanup");
++}
++
++static void test_bad_args(void)
++{
++	struct wait_batch_entry entries[4];
++	long ret;
++	int bad = 0;
++
++	ret = sys_waitid_batch(P_ALL, 0, entries, 4, WNOHANG);
++	if (!(ret == -1 && errno == EINVAL))
++		bad++;
++	ret = sys_waitid_batch(P_ALL, 0, entries, 4, WEXITED | 0x10000000);
++	if (!(ret == -1 && errno == EINVAL))
++		bad++;
++	ret = sys_waitid_batch(P_ALL, 0, entries, 0, WEXITED);
++	if (!(ret == -1 && errno == EINVAL))
++		bad++;
++	ret = sys_waitid_batch(P_ALL, 0, entries, WAIT_BATCH_MAX + 1, WEXITED);
++	if (!(ret == -1 && errno == EINVAL))
++		bad++;
++	ret = sys_waitid_batch(P_ALL, 0, NULL, 4, WEXITED);
++	if (!(ret == -1 && errno == EFAULT))
++		bad++;
++	if (bad)
++		ksft_test_result_fail("%d bad argument cases not rejected\n", bad);
++	else
++		ksft_test_result_pass("bad arguments all rejected\n");
++}
++
++int main(void)
++{
++	ksft_set_plan(8);
++
++	test_echild_empty();
++	test_wnohang_not_ready();
++	test_batch_reap();
++	test_partial_batch();
++	test_stopped_continued();
++	test_wnowait();
++	test_mixed();
++	test_bad_args();
++
++	ksft_finished();
++}
 -- 
 2.43.0
 
