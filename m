@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980760;
-	b=KMdlMxom1z61eepKU0UugwLGpZS1/f+ftPcTT8WcfgvYS7gtONkgTjlvjVJztteDeSJ+
-	 4AICiavUrJ8GCsvjI225U6keUR0oWzDQkAdGWvTcfhCpyGwEECQC/63Vi74ecb71sTPaY
-	 I0Mn+9H/gmNnksukqi1d3PJfFNIxqBS8gMIYfuwZo2E8IkSJiuKSt3DqNiogXn0/i50k6
-	 Xle+CxwfGxzIIcXwmybTy5sptFEGpKPKD9skYbynrAv4NJZy8qmyK5wmEyPZBcA6x55CJ
-	 4qLpwyYMk+ZpDAirRikGvBVWtwPo7vR4lzekV3bvwti8kShLVenvCbV6QCr7vD2LyGA==
+	t=1796981448;
+	b=skmXE46+R5GqF6DmQLKDOa4YmMBLZN28DVizPJJbMHGKVfhS0e4LYvhVaSSt11BiCj4X
+	 ruHXkhAa5Srq4vghdQa7o+gMQhNsBw7g0BBjkn/TwoBLwCTrrKedN/GD+WNdglMUpo5K8
+	 GWhjpgC+InSe6EDXaHECCPcyj8opc9Vcht44D3UJIi/YXnwaBdc8wWeKD9MfIzq8ZsMlY
+	 714Rysu0BohKLBQyhvFvNwMIeXS0QqviDlliw47uYDOb7D7PX3yt5Gao2Wu5RmFGJ3RqJ
+	 YJ+a+WesEdwryeyoA4qzSHiv6XZESFklnhnf9iPAv5VnlK6zFTAgME6XzLhYopuZ5Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980760;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=eOLmWpen/6OMKJPh7tNnKxtszHY9Fn4h8gwBkRmTytM=;
-	b=KkmL7AD2NyVHLbFwzFp/O0mJXbkcHtMsVMXrSDFeeZOGTmx1CM1SIwLO7EV6C0QevwLb
-	 3g4pGZ7n+3J4DIbBuFFwjuuXV1fP+3hlMTjZbHfAso7kPlGwnpjwkOD3AT/zohliTrbqB
-	 59Kcu7LBkjdxMb8KGMnyZZ8gwpj0GQsqDZr3TcBJyfgPT3aSWL6bHRCzo4RwlyPatWvY6
-	 KzgdQvJq8BK+5doOH/keKiv+nulLPXcvn09B0UAqelZHdLUYC72bU6ULvf3oHkMD3YNTf
-	 jctkZQWtYiPU1wrx7bVU74GxKazeW/C5g4MWRuFR3ED4zYg1jArDpKbHv9aFkiBlRSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981448;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=rIwQdMWEszjTUbdFfdG9NTYEbNRZTKrOvmLMk4BWe7E=;
+	b=k+VTdOBJN6V8YfEtHP9eZhl4c2X5aYOOL1CKTFdbnRQaP9x9G8WNmWKfSXx5hg/sp6n9
+	 fUWBdHKoyiLgMwcgaWpyHMfhC0xleyikzoUjY65TGsqTAoATdl/PtRd07lbdp0zc7GEtS
+	 ffFC2nl+3MEwwsm8oJkmqdfW+keZefWGeUDQpXwidhhGnYi6oBFjmELxHPcbGCWrv5Ole
+	 3Gu7Atm/LWdwqbS9zPz89ijMo3cEq0p/q4/DB6Q7POJ77rJfJxrmlgC4YtGglxVNxR/r+
+	 BsyVnxEeUi6Y+H5PXPeQvJtkDlG/RHnpPopLg31iSN1TFEDptMNwozlfhTXRdRCnIow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fKk+uiHI;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/DdGKsG";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2BC606A6A5
-	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 09:19:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A2BC606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1C1606A325;
+	Fri, 11 Dec 2026 09:30:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fKk+uiHI
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c4d28f75d62so111791666b.0
-        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 01:19:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796980759; x=1797585559; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eOLmWpen/6OMKJPh7tNnKxtszHY9Fn4h8gwBkRmTytM=;
-        b=fKk+uiHIWslst3xqJttPraKcKRx2FQ6P9yrF0L41B7kl0F66fiUNne5K/WxxwF0w/s
-         Znk5lIFPlznrNza/Fj9Sgu4DTFaAs5FtWyTL6eLE3/UnyYeFEM4DUeYf1rSUS2abquvD
-         fy3oXNmxTM4Dgg2/bqM+LXvddB+uEeUA17XNLRlk4rwO9AHn9JfgKcVXAHCUflRpJ/kO
-         y3Ww3uE9RZsXElz/+/uxJW5KQ0sXIAS40FcaWBRSob9pE62VzyA3CuPnYXb0AZddZ/pd
-         OJzIZ7+8x9Ihrgq4k4Gq4W79vqhOPt69oALc2szH/4miJsBbKjG82dXrm43gAPumtzHk
-         4j5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796980759; x=1797585559;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eOLmWpen/6OMKJPh7tNnKxtszHY9Fn4h8gwBkRmTytM=;
-        b=q/fSM5ihWXg9/kXGisLMoSBx1XFT6TNzxVr9bkmw0O76GaFQFIqHTzkG+jMcg0IpIA
-         SqHuy4hxLGHqOOY+tG9Up02te0nuQaANVOx8u1LEIFCbKKokdi+xxT7hE0ZjJpfNQWi6
-         9li1jn4cSA5cgC+uoyvqS7tibnSnsDYpA3ARMaEOal2e73j+otmRg55+d9AoUGAf06x1
-         o1+wNJstiiE7o+0OVSDjd729/GfxJOXCFlcCfdkhfAeb6BEBaTajEnrhgBwIUIMDCCLS
-         0rrV4leFHgY3N6WJet7cgPoTUE6+2KNz0QpCR89eBvzYpSCih4jL7g7+R09xdq0mdf7H
-         DsLQ==
-X-Forwarded-Encrypted: i=1; AL+hErHNpmq3YwJ4k6foYUmP+uK6sckNcMWQ2fMBxDTfYjLwhch7QxSYbigvOLPnzHoKBM+2yqj/xvPl7KJWhLdaHwc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlCMgzE4j5Y9y62j/LWXHBshafV5LLBxh06lOwSdiXPULxEMf5
-	1EWwLgeMm0wFYJVlPNJkuDt+3EjOIjIKrClIWjZrPS9SPtPgULSasEyx
-X-Gm-Gg: AZFdTZd4+g1I0awwyBCiod1ocVhKfkSOjbKT1fF6e2dfJSmYeVuZw8Q/+kRZFgOjYqO
-	pAwhHON6lfN/zKcIIx1mrJoSKzOc2RuwHoV8nSjp2FhsRAHnsSZx3Zzkh6IF/hiT87F8UEB2Sdd
-	2CWh8sZul7g/emmc51TFLsvfuUEwIh0S5PXtASSftGO82jUUP3DBkF/OhPdKUld7Baze+Bo3ny8
-	zsWIu+M6sAoOmpZvDAkDyaXhnQOmBmYQ/3Ccih3ePDNuvqX7rkrPYsrF901fCGUu3tmf/hBQt4w
-	mM0muywdKyxmY9XNB5DdPdwtBvfYSwYN3iDi+WXlb46OlMrKy3Mvl0JSlF4+Vms3BbeAAvcgJ9b
-	i46yeu9hkU2ZbjAtJMCev4+on7B7p3JToktDp1Mu6hBHQKYlYF9xIyl2xYUJxHro0CT7nucPvOZ
-	HFvgnMOBh3CdqaFGeYWVfaAvrFIGLrR7AVtTHWIcpF90dRzjlPxBQNmvxpDxtQ3IQvwKi6CGRdn
-	VFfWMKJyfJbBiBoFrdL3hOa5W8pZBT7SKJSKDevfJp8jg49V4piPQCIAwIkTkRjWUBQcw+H8CfN
-	o2S7vYTgDIBZD7MmSwb0hJ8T4NQgjP19otbwt4IQhhrJSOy5
-X-Received: by 2002:a17:907:1609:b0:c55:8fff:b92b with SMTP id a640c23a62f3a-c55d1170919mr148339066b.37.1796980758602;
-        Fri, 11 Dec 2026 01:19:18 -0800 (PST)
-Received: from Air-pasichndev ([188.163.8.107])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0bc812dsm60074866b.77.2026.12.11.01.19.17
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 01:19:18 -0800 (PST)
-From: Andrii Pasichnyk <apasichnik9@gmail.com>
-To: "Jason A . Donenfeld" <Jason@zx2c4.com>
-Cc: wireguard@lists.zx2c4.com,
-	netdev@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v4 3/3] wireguard: selftests: remove a peer under load
-Date: Fri, 11 Dec 2026 11:19:14 +0200
-Message-ID: <20261211091914.20358-4-apasichnik9@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211091914.20358-1-apasichnik9@gmail.com>
-References: <20261211091914.20358-1-apasichnik9@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/DdGKsG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06B701F00A04;
+	Fri, 11 Dec 2026 09:30:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796981448;
+	bh=rIwQdMWEszjTUbdFfdG9NTYEbNRZTKrOvmLMk4BWe7E=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=A/DdGKsGolXR25DpP0+L5MpJ6ULtBd4NlLfnNPqSoYg3C5cK7AIdbGXc00Eu97nlf
+	 RxdSeRcebZC6DqBJvvYWFW88JlsqngsaLGcPcAt1d03bOcHSHD9LyqiHTpVdRGsgxh
+	 //VeJP8LDN+XPhMspC+MDJXqkI5kxycXZ1g27a6P0k2Ypj2bn1AQ3M27D2KjcUOV/E
+	 tOhdbvoT6zRd2efgVM9qtOislF5ObMKlNqpFx2hVdC7QNcziqRXeRmROavjbnkZnk0
+	 0HWTxuKY6pSB2YQU7k+qr1ctkyOFPlFIWy/fFHi6Vw2QkWEc4i6yXPTgBWh/Dq+CaC
+	 kmFhmjbjwr58A==
+Subject:
+ Re: [PATCH net-next v6 2/2] selftests: net: pmtu: Add IPv6 multipath tests
+From: netdev-bot+sashiko@kernel.org
+To: deliran@verdict.gg
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, shuah@kernel.org, netdev@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Date: Fri, 11 Dec 2026 09:30:47 +0000
+Message-ID: <179698144757.3148.14514848013828107684@kernel.org>
+In-Reply-To: <20261208182940.78609-3-deliran@verdict.gg>
+References: <20261208182940.78609-3-deliran@verdict.gg>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,76 +64,275 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Remove a peer while a UDP flood keeps its receive queue busy, re-add it,
-and repeat ten times. Packets left on the per-peer receive queue keep
-the peer and its keypair alive, which the created/destroyed object check
-at the end of netns.sh reports as "merely created".
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-The ping after the re-add makes the new peer handshake at once. Without
-it the other side keeps using the old keypair until its own timers start
-a handshake, nothing flows in the meantime, and only the first removal
-happens under load.
+Low priority / nit picks for your consideration:
 
-netns.sh sets message_cost to 0, so every removal under load logs up to
-1024 "Packet has unallowed src IP" lines, one per queued packet. Ten of
-them overflow the 256 KB kernel log buffer; the object check then reads
-an incomplete log, reports peers as "merely destroyed" and can miss real
-leaks. In the worst case the loop logs about 1 MB, so raise
-CONFIG_LOG_BUF_SHIFT to 21.
+- [Low] The IPv6 multipath PMTU tests (pmtu_ipv6_mp_exceptions and
+  pmtu_ipv6_mp_asym_exceptions) only detect a missing kernel fix if the…
+- [Low] selftests: net: pmtu: duplicated family setup across
+  setup_multipath*()
 
-The loop adds about 13 seconds to a run. Without the previous patch it
-fails in every run with NR_CPUS=1. With the default four CPUs the leak
-is hit much less often, so NR_CPUS=1 is the configuration that checks
-for it; the comment above the loop says so.
+--
 
-Signed-off-by: Andrii Pasichnyk <apasichnik9@gmail.com>
----
- tools/testing/selftests/wireguard/netns.sh       | 16 ++++++++++++++++
- .../selftests/wireguard/qemu/kernel.config       |  2 +-
- 2 files changed, 17 insertions(+), 1 deletion(-)
+selftests: net: pmtu: Add IPv6 multipath tests
 
-diff --git a/tools/testing/selftests/wireguard/netns.sh b/tools/testing/selftests/wireguard/netns.sh
-index a8f550aec..78b7c421d 100755
---- a/tools/testing/selftests/wireguard/netns.sh
-+++ b/tools/testing/selftests/wireguard/netns.sh
-@@ -207,6 +207,22 @@ n0 iptables -F INPUT
- ip1 link set wg0 mtu $orig_mtu
- ip2 link set wg0 mtu $orig_mtu
- 
-+# Remove a peer while a UDP flood keeps its receive queue busy, then re-add it;
-+# packets left on the per-peer receive queue would keep it from being destroyed,
-+# which the created/destroyed check at the end catches. The leak needs more
-+# than one NAPI budget of packets still queued at the removal, which is only
-+# reliably the case with one CPU: run with NR_CPUS=1 to check for it.
-+for ((i = 0; i < 10; ++i)); do
-+	n1 iperf3 -s -1 -B 192.168.241.1 &
-+	pids=( $! ); waitiperf $netns1 $!
-+	n2 iperf3 -Z -t 2 -b 0 -u -l 64 -P 4 -c 192.168.241.1 >/dev/null 2>&1 &
-+	pids+=( $! ); sleep 1
-+	n1 wg set wg0 peer "$pub2" remove
-+	kill "${pids[@]}" 2>/dev/null || true; wait "${pids[@]}" || true
-+	n1 wg set wg0 peer "$pub2" preshared-key <(echo "$psk") allowed-ips 192.168.241.2/32,fd00::2/128 endpoint 127.0.0.1:2
-+	n1 ping -c 1 -W 1 192.168.241.2
-+done
-+
- # Test using IPv4 that roaming works
- ip0 -4 addr del 127.0.0.1/8 dev lo
- ip0 -4 addr add 127.212.121.99/8 dev lo
-diff --git a/tools/testing/selftests/wireguard/qemu/kernel.config b/tools/testing/selftests/wireguard/qemu/kernel.config
-index 368fd9d60..1adf7cb6e 100644
---- a/tools/testing/selftests/wireguard/qemu/kernel.config
-+++ b/tools/testing/selftests/wireguard/qemu/kernel.config
-@@ -67,7 +67,7 @@ CONFIG_SYSCTL=y
- CONFIG_SYSFS=y
- CONFIG_TMPFS=y
- CONFIG_CONSOLE_LOGLEVEL_DEFAULT=15
--CONFIG_LOG_BUF_SHIFT=18
-+CONFIG_LOG_BUF_SHIFT=21
- CONFIG_PRINTK_TIME=y
- CONFIG_BLK_DEV_INITRD=y
- CONFIG_LEGACY_VSYSCALL_NONE=y
+This commit extends the IPv4 multipath PMTU selftests to IPv6. For the
+asymmetric case it uses IPv6 flow labels to steer one ping through each
+router. It also relies on ICMP datagram sockets, so that rawv6_err()
+does not process a Packet Too Big a second time.
+
+> diff --git a/tools/testing/selftests/net/pmtu.sh b/tools/testing/selftests/net/pmtu.sh
+> index a5d602a453c9b..8fcf426a93ffd 100755
+> --- a/tools/testing/selftests/net/pmtu.sh
+> +++ b/tools/testing/selftests/net/pmtu.sh
+
+[ ... ]
+
+> @@ -1003,49 +1014,119 @@ setup_ovs_bridge() {
+
+[ ... ]
+
+>  	# Set up routers with routes to dummies
+> -	run_cmd ${ns_r1} ip route add ${host4_a_addr} via ${prefix4}.${a_r1}.1
+> -	run_cmd ${ns_r2} ip route add ${host4_a_addr} via ${prefix4}.${a_r2}.1
+> -	run_cmd ${ns_r1} ip route add ${host4_b_addr} via ${prefix4}.${b_r1}.1
+> -	run_cmd ${ns_r2} ip route add ${host4_b_addr} via ${prefix4}.${b_r2}.1
+> +	run_cmd ${ns_r1} ip route add ${host_a_addr} via ${nh_r1_a}
+> +	run_cmd ${ns_r2} ip route add ${host_a_addr} via ${nh_r2_a}
+> +	run_cmd ${ns_r1} ip route add ${host_b_addr} via ${nh_r1_b}
+> +	run_cmd ${ns_r2} ip route add ${host_b_addr} via ${nh_r2_b}
+> +
+> +	# Allow ping sockets for both families so IPv6 handles each PTB once.
+> +	${ns_a} sysctl -q -w net.ipv4.ping_group_range="0 2147483647"
+
+[Severity: Low]
+Can pmtu_ipv6_mp_exceptions and pmtu_ipv6_mp_asym_exceptions pass on a
+kernel without the preceding fix, if ping ends up using a raw socket?
+
+This sysctl allows ping sockets, but nothing makes ping use them. It also
+runs outside run_cmd, and its result is never checked.
+
+The IPv6 tests use ${ping6}, which is chosen near the top of pmtu.sh:
+
+  which ping6 > /dev/null 2>&1 && ping6=$(which ping6) || ping6=$(which ping)
+
+A separate ping6 binary is preferred whenever one exists. A legacy
+raw-only ping6 would still open a SOCK_RAW ICMPv6 socket.
+
+With a raw socket, each Packet Too Big gets a second update besides the
+interface-bound one in icmpv6_err():
+
+  raw6_icmp_error()
+    rawv6_err()
+      ip6_sk_update_pmtu()
+        ip6_update_pmtu(skb, sock_net(sk), mtu, oif, ...)
+
+Here oif is sk->sk_bound_dev_if. That is 0, because -I binds an address
+and not a device.
+
+The flowi6 is built from the inner header and flowi6_proto is not set.
+The multipath hash can therefore pick the other sibling and create the
+exception there. As the commit message itself says, that can make the
+test pass without the fix.
+
+Would it make sense to verify that a datagram socket is actually in use?
+That could be done through /proc/net/icmp6, ss -w, or a small probe. The
+test could then skip or warn when one is not used, rather than relying on
+how the installed ping chooses its socket type.
+
+Modern iputils tries SOCK_DGRAM first, so the default setup seems to
+behave as intended. With the fix applied, I don't see a false-failure
+path.
+
+>  }
+>  
+> +setup_multipath4() {
+> +	setup_multipath 4
+> +}
+> +
+> +setup_multipath6() {
+> +	setup_multipath 6
+>  }
+
+[ ... ]
+
+> @@ -1003,49 +1014,119 @@ setup_ovs_bridge() {
+>  }
+>  
+>  setup_multipath_new() {
+> -	# Set up host A with multipath routes to host B host4_b_addr
+> -	run_cmd ${ns_a} ip addr add ${host4_a_addr} dev lo
+> -	run_cmd ${ns_a} ip nexthop add id 401 via ${prefix4}.${a_r1}.2 dev veth_A-R1
+> -	run_cmd ${ns_a} ip nexthop add id 402 via ${prefix4}.${a_r2}.2 dev veth_A-R2
+> -	run_cmd ${ns_a} ip nexthop add id 403 group 401/402
+> -	run_cmd ${ns_a} ip route add ${host4_b_addr} src ${host4_a_addr} nhid 403
+> +	family=${1}
+>  
+> -	# Set up host B with multipath routes to host A host4_a_addr
+> -	run_cmd ${ns_b} ip addr add ${host4_b_addr} dev lo
+> -	run_cmd ${ns_b} ip nexthop add id 401 via ${prefix4}.${b_r1}.2 dev veth_B-R1
+> -	run_cmd ${ns_b} ip nexthop add id 402 via ${prefix4}.${b_r2}.2 dev veth_B-R2
+> -	run_cmd ${ns_b} ip nexthop add id 403 group 401/402
+> -	run_cmd ${ns_b} ip route add ${host4_a_addr} src ${host4_b_addr} nhid 403
+> +	if [ ${family} -eq 4 ]; then
+> +		host_a_addr=${host4_a_addr}
+> +		host_b_addr=${host4_b_addr}
+> +		nodad=""
+> +		nh_a_r1=${prefix4}.${a_r1}.2
+> +		nh_a_r2=${prefix4}.${a_r2}.2
+> +		nh_b_r1=${prefix4}.${b_r1}.2
+> +		nh_b_r2=${prefix4}.${b_r2}.2
+> +	else
+> +		host_a_addr=${host6_a_addr}
+> +		host_b_addr=${host6_b_addr}
+> +		nodad="nodad"
+> +		nh_a_r1=${prefix6}:${a_r1}::2
+> +		nh_a_r2=${prefix6}:${a_r2}::2
+> +		nh_b_r1=${prefix6}:${b_r1}::2
+> +		nh_b_r2=${prefix6}:${b_r2}::2
+> +	fi
+> +
+> +	# Set up host A with multipath routes to host B host_b_addr
+> +	run_cmd ${ns_a} ip addr add ${host_a_addr} dev lo ${nodad}
+> +	run_cmd ${ns_a} ip nexthop add id ${family}01 via ${nh_a_r1} dev veth_A-R1
+> +	run_cmd ${ns_a} ip nexthop add id ${family}02 via ${nh_a_r2} dev veth_A-R2
+> +	run_cmd ${ns_a} ip nexthop add id ${family}03 group ${family}01/${family}02
+> +	run_cmd ${ns_a} ip route add ${host_b_addr} src ${host_a_addr} nhid ${family}03
+> +
+> +	# Set up host B with multipath routes to host A host_a_addr
+> +	run_cmd ${ns_b} ip addr add ${host_b_addr} dev lo ${nodad}
+> +	run_cmd ${ns_b} ip nexthop add id ${family}01 via ${nh_b_r1} dev veth_B-R1
+> +	run_cmd ${ns_b} ip nexthop add id ${family}02 via ${nh_b_r2} dev veth_B-R2
+> +	run_cmd ${ns_b} ip nexthop add id ${family}03 group ${family}01/${family}02
+> +	run_cmd ${ns_b} ip route add ${host_a_addr} src ${host_b_addr} nhid ${family}03
+>  }
+>  
+>  setup_multipath_old() {
+> -	# Set up host A with multipath routes to host B host4_b_addr
+> -	run_cmd ${ns_a} ip addr add ${host4_a_addr} dev lo
+> -	run_cmd ${ns_a} ip route add ${host4_b_addr} \
+> -			src ${host4_a_addr} \
+> -			nexthop via ${prefix4}.${a_r1}.2 weight 1 \
+> -			nexthop via ${prefix4}.${a_r2}.2 weight 1
+> +	family=${1}
+> +
+> +	if [ ${family} -eq 4 ]; then
+> +		host_a_addr=${host4_a_addr}
+> +		host_b_addr=${host4_b_addr}
+> +		nodad=""
+> +		nh_a_r1=${prefix4}.${a_r1}.2
+> +		nh_a_r2=${prefix4}.${a_r2}.2
+> +		nh_b_r1=${prefix4}.${b_r1}.2
+> +		nh_b_r2=${prefix4}.${b_r2}.2
+> +	else
+> +		host_a_addr=${host6_a_addr}
+> +		host_b_addr=${host6_b_addr}
+> +		nodad="nodad"
+> +		nh_a_r1=${prefix6}:${a_r1}::2
+> +		nh_a_r2=${prefix6}:${a_r2}::2
+> +		nh_b_r1=${prefix6}:${b_r1}::2
+> +		nh_b_r2=${prefix6}:${b_r2}::2
+> +	fi
+> +
+> +	# Set up host A with multipath routes to host B host_b_addr
+> +	run_cmd ${ns_a} ip addr add ${host_a_addr} dev lo ${nodad}
+> +	run_cmd ${ns_a} ip route add ${host_b_addr} \
+> +			src ${host_a_addr} \
+> +			nexthop via ${nh_a_r1} weight 1 \
+> +			nexthop via ${nh_a_r2} weight 1
+>  
+> -	# Set up host B with multipath routes to host A host4_a_addr
+> -	run_cmd ${ns_b} ip addr add ${host4_b_addr} dev lo
+> -	run_cmd ${ns_b} ip route add ${host4_a_addr} \
+> -			src ${host4_b_addr} \
+> -			nexthop via ${prefix4}.${b_r1}.2 weight 1 \
+> -			nexthop via ${prefix4}.${b_r2}.2 weight 1
+> +	# Set up host B with multipath routes to host A host_a_addr
+> +	run_cmd ${ns_b} ip addr add ${host_b_addr} dev lo ${nodad}
+> +	run_cmd ${ns_b} ip route add ${host_a_addr} \
+> +			src ${host_b_addr} \
+> +			nexthop via ${nh_b_r1} weight 1 \
+> +			nexthop via ${nh_b_r2} weight 1
+>  }
+>  
+> +
+>  setup_multipath() {
+> +	family="$1"
+> +
+> +	if [ ${family} -eq 4 ]; then
+> +		host_a_addr=${host4_a_addr}
+> +		host_b_addr=${host4_b_addr}
+> +		nh_r1_a=${prefix4}.${a_r1}.1
+> +		nh_r1_b=${prefix4}.${b_r1}.1
+> +		nh_r2_a=${prefix4}.${a_r2}.1
+> +		nh_r2_b=${prefix4}.${b_r2}.1
+> +	else
+> +		host_a_addr=${host6_a_addr}
+> +		host_b_addr=${host6_b_addr}
+> +		nh_r1_a=${prefix6}:${a_r1}::1
+> +		nh_r1_b=${prefix6}:${b_r1}::1
+> +		nh_r2_a=${prefix6}:${a_r2}::1
+> +		nh_r2_b=${prefix6}:${b_r2}::1
+> +	fi
+> +
+>  	if [ "$USE_NH" = "yes" ]; then
+> -		setup_multipath_new
+> +		setup_multipath_new ${family}
+>  	else
+> -		setup_multipath_old
+> +		setup_multipath_old ${family}
+>  	fi
+>  
+>  	# Set up routers with routes to dummies
+> -	run_cmd ${ns_r1} ip route add ${host4_a_addr} via ${prefix4}.${a_r1}.1
+> -	run_cmd ${ns_r2} ip route add ${host4_a_addr} via ${prefix4}.${a_r2}.1
+> -	run_cmd ${ns_r1} ip route add ${host4_b_addr} via ${prefix4}.${b_r1}.1
+> -	run_cmd ${ns_r2} ip route add ${host4_b_addr} via ${prefix4}.${b_r2}.1
+> +	run_cmd ${ns_r1} ip route add ${host_a_addr} via ${nh_r1_a}
+> +	run_cmd ${ns_r2} ip route add ${host_a_addr} via ${nh_r2_a}
+> +	run_cmd ${ns_r1} ip route add ${host_b_addr} via ${nh_r1_b}
+> +	run_cmd ${ns_r2} ip route add ${host_b_addr} via ${nh_r2_b}
+> +
+> +	# Allow ping sockets for both families so IPv6 handles each PTB once.
+> +	${ns_a} sysctl -q -w net.ipv4.ping_group_range="0 2147483647"
+> +}
+> +
+> +setup_multipath4() {
+> +	setup_multipath 4
+> +}
+> +
+> +setup_multipath6() {
+> +	setup_multipath 6
+>  }
+>  
+>  setup() {
+
+[Severity: Low]
+This is not a functional problem, but the same family conditional now
+appears three times in this patch.
+
+setup_multipath_new() and setup_multipath_old() each carry an identical
+block that sets host_a_addr, host_b_addr, nodad, nh_a_r1, nh_a_r2,
+nh_b_r1 and nh_b_r2. Both then add host_a_addr and host_b_addr to lo
+in ns_a and ns_b in exactly the same way.
+
+setup_multipath() is the only caller of either helper. It already
+branches on family here to set host_a_addr and host_b_addr a third
+time, along with the nh_r1_a, nh_r1_b, nh_r2_a and nh_r2_b router
+nexthops.
+
+Could all of the per-family variables be computed once in this block?
+The two loopback ip addr add commands could move here as well, before
+the USE_NH dispatch. setup_multipath_new() and setup_multipath_old()
+would then only install the multipath routes. They would still use
+family for the nexthop ids in the new variant.
+
+As it stands, any later change to the multipath addressing has to be
+made in two or three places and kept in sync by hand.
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208182940.78609-1-deliran%40verdict.gg
