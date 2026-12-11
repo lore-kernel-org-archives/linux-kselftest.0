@@ -1,54 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013212;
-	b=0mWGfcREcjMkucNpqq6eYWYo0ujupZYMnimnTZApdA50dhUVy04vFxZNazsLUv9VYjpB
-	 +ZU7Xoy2kXVW/1jbY+94XTJzWo0WNBy1T/qxNtptB6bOQl5z8aSHIpbNa4ajgxkUTUlVP
-	 5Dmbf1yx9UYuXDipGIfmjoMqFcGwz0o07W+blCNrvg2V2slL6SIyzMy57A6XApt3DUQ28
-	 AVI5YhyxeaCK7a7YYiizXMfX6fsE7AYC7mMVlGjdLvFlRFMyjW4Zn8oEztb8BLYQcGrX1
-	 Ywq8kZHTDU+T1ms0kmvxWcqZoqqpLy4tyEc0eg63e2qABzhwTFrdI1hcom/V40MJN/w==
+	t=1797013361;
+	b=EvG0ApjL/w4+/IHi7RFuMrJ9d+3mQOKbVY0hLnYtb9eeYNcJSbvcx3rnzs1jcPZexfAQ
+	 1942/zoiI0vLwsI/n9+ht9SfGaJgdqs6z64Dcdo1FNpyBYPGAt9tILhhH2hrPgG6NRx95
+	 C924wLWPEMCtrLOr3+pUrGeP2iEzcOJffg/bRFUmmNsa0GYFK+COQbrpmY0ySnFesKaWZ
+	 45YXXgvvsFrmZPxVv9tzWYkiKRt0UZugStfSjkDOD0U7LScQMZtuVbxcSKdG5snJxzFkT
+	 8QPK2ZQde9no3rY8KGcmcnG8OhuLPm1jpJXZLwTLmG2RuFd0mXHFlZENJQgjUnBLYYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013212;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=fp84XXaUdH/4Ocl5z/iwRv8/YXfKBIkCOoMTi8tforU=;
-	b=yW54fPbOimd8L71Jqg41lDo3VU5ynrI6zQJSf0BvmSHXvieXMVAH7FigpT+q2lOUB2um
-	 I02/Ke9z8Shuw8M60xrjGd+ZYH6KFsuA9LBi1AO/ATeudRwJwXtmrzkHNkV/m87776hSn
-	 XMhe7nRssfUehmL7nGyCm6+P2RPoIbHI33yYOv6gdcyXvC8pDsuVI0EYbO4aeH6HcxDek
-	 K+1oFgSa55USTAMpSJ/itHkkiGP9AQdGAdblnlJaDSu0iJhJOzu5nb2uUx9p5t2QeE0of
-	 97Msv7btAdCS5kWfgwXADunVof8sB6NG/5aScyG5a0qYEwZoNKe6k1sT/Zq6qVzxewg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013361;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ZENbOQJMLSRlrpO444p6HoYx2O5oMQKTPZDhpQqb52Q=;
+	b=IV1oBupYEvUIqvFokorA9NTMSgzl6SHrNqDKEDjov43SVuDzIzNe04iKOLuVbPQPy85j
+	 QGE5Ew2AIHzpnRKhFwrEHQ4YGPw7Laqo7q+zH0kgp47OtRRE/wMfCGPf+KorVrmNmRj/w
+	 ERxRQk7ZSLseYzgrcw4MIq5yjv4epvIeuGf9UVcVsEwfR+2WWNSrfEu2n8Zjr98e0lf76
+	 NUNqqkWYemgoYkk2OV7hZtolbZJ36mpHVvWrjPrfnSAjeIj1sF+BBhPWW1uxjdyu2nnam
+	 1gvcjWok3uEpqKp31RVWH9UyxB6dQZRhQlXxqEEbjygnKDwq0wNZr/axcYpegdlxusw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=AXAQm8zY;
-	arc=none smtp.remote-ip=130.117.225.111
-Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iJyaBwy5;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BBDB606A32D;
-	Fri, 11 Dec 2026 18:20:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BBDB606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14AE0606A31D
+	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 18:22:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14AE0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=AXAQm8zY
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=virtuozzo.com; s=relay; h=Message-Id:Content-Type:MIME-Version:Subject:Date
-	:From; bh=fp84XXaUdH/4Ocl5z/iwRv8/YXfKBIkCOoMTi8tforU=; b=AXAQm8zYZCBfLuhf7Ae
-	0Ww7PdHqT17AZQJe8Heu0eoGyOa1CODHUX05kDmcXZHcc7XyAIg6jrjduC55ouYXANAwDNJ9+66cH
-	opb9ifREMuHHUmm/6in7ewWcohUO0rrXKkP7+jOpoQxFrxoQrLij1x4lSF8aMJBu8RAqxa13c+KcP
-	75+0vPHcZoSWN/njGSr0hvmNN0Hc2Hi0/jiOibZmFmTsz28+Dz/U/tY4iRydCXfNEJ/zqOb+2abWq
-	2hIgqGLgTR4aY3r6BcW432vdi3NvYnKn9AfREavZgK15YqLyiGKIkWBt6jX6oKwPqBPJJEOUIFUBx
-	wdhKivVf57ADd1g==;
-Received: from ch-demo-asa.virtuozzo.com ([130.117.225.8] helo=f0.sw.ru)
-	by relay.virtuozzo.com with esmtp (Exim 4.96)
-	(envelope-from <khorenko@virtuozzo.com>)
-	id 1xc5DC-003BzS-22;
-	Fri, 11 Dec 2026 19:19:50 +0100
-From: Konstantin Khorenko <khorenko@virtuozzo.com>
-Date: Fri, 11 Dec 2026 19:19:51 +0100
-Subject: [PATCH] selftests/mm: test that fork copies PMD-mapped shmem THPs
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iJyaBwy5
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4c7f887ac6bso2408802b6e.3
+        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 10:22:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797013360; x=1797618160; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZENbOQJMLSRlrpO444p6HoYx2O5oMQKTPZDhpQqb52Q=;
+        b=iJyaBwy554eAYA0BoP1W/rCjEfGv0CNmmqetm+0uyB1CXFgvWLi+fxCq+ER9OoZq9N
+         xU89rJpoCocwCsZLun4pNYm+A/HZAU8+vygINo/Muiew5hgp+1BmtdzmthONM3KkFpLq
+         ZgUANizD/IE5Cwr4nlkSqT2w0n1/dY74HzSBLlICEUIHoOUcovOIM/JbnNaZMN74Fnfn
+         v+90V1FwgmasdXRKxWokdmChNFDkYKhT0tO0yT1zFwa3mrRi4DLRmgHwGsvkwqQcin4Y
+         hq00gSsFEW0CljJU4VzW+JB71Wk9pR1G+YbbBbYKHwznsLcPPQDRlWUoxVh5CxR/UY3n
+         oQHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797013360; x=1797618160;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZENbOQJMLSRlrpO444p6HoYx2O5oMQKTPZDhpQqb52Q=;
+        b=N0n6C7wPHSO/NbIrYtzU9IIdmkO5GjUPiNgvJflBAvpQlllZWGiHgaq2NL66SyysAG
+         9GXzA6mwuveqlMz1i8CQO3JOYbU8Pdm6BHfEYiu9609LOA9YZhTvk49TQTHY84rA1xrY
+         8Gc6K6c0ko0JeOTbixsIINCVGGuH5mIDvZiHAKRTHEZ9XhFVZgtagX0wRQmj4VSs00Yd
+         FNKIHVpSP9qIksTgfFCzx5kImJHkgbFhRo01++1BReGrXEqnliJWV89XQElh6NZF8AV9
+         5INIl60JKA+WRtquk5JO/AUakQeqSUoy+HDTGjHBw7PvdOiDfvPDCOGQLIZWdSTRJXfZ
+         8bcg==
+X-Forwarded-Encrypted: i=1; AL+hErHxAY4OeaLsb0AWoFS69Lkrexu1Pbb8PnrFpkw1ZkJmNWICYhbMWnISSdJluJCAuqEHp4TGdh/iqEDOgPZNpyM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9/nQC8eChGCQJeQCNOr2ZifTXoSM1NbbI7zMs/yDEaYa6vfY4i
+	6z5PqsikrISE83ZiS4A1+N9ErBjQz/GOF+QJKJCB27zy2VBz9Nwy5rlvx4u/SzsKedXP6duIGZH
+	7M9jtjsp8gy1IYkSilo7Jc1TAdg==
+X-Received: from ilki12.prod.google.com ([2002:a05:6e02:ecc:b0:53b:f4ad:c50b])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:1b94:b0:4f5:1cd4:d2be with SMTP id 5614622812f47-57fc5c97c65mr3949880b6e.0.1797013359826;
+ Fri, 11 Dec 2026 10:22:39 -0800 (PST)
+Date: Fri, 11 Dec 2026 18:22:07 +0000
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -57,208 +75,201 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-vstor-150143-fork_file_thp-selftest-v1-1-ece253732ea3@virtuozzo.com>
-X-B4-Tracking: v=1; b=H4sIAMY+HGsC/yXNTQ6CMBBA4auQWTtJp0CjXsUQws9URgklnUpMC
- He36vLbvLeDchRWuBY7RN5EJSwZdCpgmLrlzihjNlhjHVki3DSFiFQbqkr0IT5bLzO3aVpRefa
- JNSGdnR1N5+rSXCCX1she3r/LrflbX/2Dh/RNw3F8AMdxSbCHAAAA
-X-Change-ID: 20261211-vstor-150143-fork_file_thp-selftest-1862d0a65309
-To: Andrew Morton <akpm@linux-foundation.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Shuah Khan <shuah@kernel.org>, 
- linux-kselftest@vger.kernel.org, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, Konstantin Khorenko <khorenko@virtuozzo.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5717;
- i=khorenko@virtuozzo.com; h=from:subject:message-id;
- bh=vw7npj5kE7SADB2ZXmboTII/sa3iqUJ3NbE5cL8O3vY=;
- b=owEBbQKS/ZANAwAKAVGWCkf5YVwqAcsmYgBrHD7J0uGoG29OLFSBUyGuth0MAdM8EE25M3XE4
- 9Q/Lr7HLJmJAjMEAAEKAB0WIQRWD23IPcXT0GO9CCxRlgpH+WFcKgUCaxw+yQAKCRBRlgpH+WFc
- KqJJD/93k9ceHeudZ6x9sfbbz+ibThSDAHtAIPqmzjxNv3HRGLzc6gJCAtGGpLzmAAAih4hD+/G
- QbOr2CbAsIFTMH6fouz9Vrwrh7apQ9iIZ6D7rMD/l8Kc7Gt8voqwI9IMX584oXiCAWQeYRl0k6Q
- Rqz5X2p/rAE73y8VJ7IltCb9NP53B6CYdiir5VSLT2XGpZZ0D8fwE0V+nBgJOm81CJyBVXx7HS7
- AZYTQ3sk/EsOuEGTMZzVZcA83e8HzS35PxkOUAOqrJaUHdXDcJJPg0fdyKjDhs+pDSTRXGA9JC6
- w9xxbpjwm10DIn3Y81P+9c44I3rcu4KJ8eqqTKGG3SORC8L51EzFrldZV21Ru+n8SePLd91m5nI
- pg2kAOcPYIP+UPultfZvMyRGUPVa5Y3D4v4HVYwiSgjgLLYcTUwT3u+AnpOKvq22LfIZMNQttV5
- tAy8KqtkVvSL1YaZ8rpas5K3WZ7084ehKEuImpuvlMOB4jbUyyHOPL7CA02ATIureM+5X6i+Y9q
- LDsq45+KH/Agvh7P6k9os0rm6GPZC8TBbL5voqxdNjO/X/ONHCyVUJngNdEky17+HIy6XT6wE0h
- UxYCd1YAjfO1d4iMc8gcjYyi56t0bpo2ZQlMsxhwbwwmktKTTSnpHe5YOuuf68azB7EYFMLXKeo
- RlayujazDgAz64A==
-X-Developer-Key: i=khorenko@virtuozzo.com; a=openpgp;
- fpr=560F6DC83DC5D3D063BD082C51960A47F9615C2A
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211182238.2460233-1-coltonlewis@google.com>
+Subject: [PATCH v11 00/31] ARM64 PMU Partitioning
+From: Colton Lewis <coltonlewis@google.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Colton Lewis <coltonlewis@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-fork now copies a PMD that maps a file THP the way it copies a PTE,
-instead of leaving the child to fault it in again.
+This series creates a new PMU scheme on ARM, a partitioned PMU that
+allows reserving a subset of counters for more direct guest access,
+significantly reducing overhead. More details, including performance
+benchmarks, can be read in the v1 cover letter linked below.
 
-Map a shmem file privately from a tmpfs mounted with huge=always, and
-let the child check with check_huge_file() that it has the PMD. Before
-the fork the test writes to the last page of the mapping: the CoW gives
-the VMA an anon_vma, without which fork does not copy its page tables.
+PMU partitioning is controlled via the KVM API using
+`KVM_ARM_VCPU_PMU_V3_ENABLE_PARTITION` and
+`KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS` vCPU device attributes. When
+partitioning is enabled for a VM, userspace must explicitly configure a
+guest event counter count strictly less than the maximum general-purpose
+counters implemented by the PMU (leaving at least one general-purpose
+counter for the host) prior to calling `KVM_ARM_VCPU_PMU_V3_INIT`. The
+number of general-purpose counters implemented by each host PMU is
+exposed in sysfs at
+`/sys/bus/event_source/devices/<pmu>/caps/num_counters`. A QEMU patch
+demonstrating how to use the uAPI was sent separately alongside v10 [3].
 
-Reclaim or migration can take the PMD from both processes before the
-child looks. So a child without the PMD fails the test only when the
-parent still has its own.
+An overview of what this series accomplishes was presented at KVM
+Forum 2025. Slides [1] and video [2] are linked below.
 
-The tmpfs is mounted in a private mount namespace, so the test leaves
-the THP settings and the host's mounts alone.
+I recognize it may be a while before maintainers have time for this, so
+no rush and thanks for all your hard work.
 
-Signed-off-by: Konstantin Khorenko <khorenko@virtuozzo.com>
----
-This replaces patch 4/4 of v6, which was not taken; patches 1-3 are in
-mm/core thp-7.5.misc. The test is rewritten as David asked: the
-kselftest harness, check_huge_file() in the child, no accounting check
-of ShmemPmdMapped, no guard region and no boolean variants.
+v11:
 
-It is based on mm-new, which has pmd_psize(). It fails on mm-new until
-"mm/huge_memory: copy file THPs at fork like copy_present_ptes() does"
-from mm/core arrives there; with it the test passes.
+* Rebase on top of v7.4-rc5 (0810bd27d7bbc).
 
-Link to v6: https://patch.msgid.link/20261119-b4-prep-vstor-149847-copy_huge_pmd-recheck-special-pmd-v6-0-efa7817a2bb3@virtuozzo.com
----
- MAINTAINERS                                |  1 +
- tools/testing/selftests/mm/Makefile        |  1 +
- tools/testing/selftests/mm/fork_file_thp.c | 81 ++++++++++++++++++++++++++++++
- tools/testing/selftests/mm/run_vmtests.sh  |  2 +
- 4 files changed, 85 insertions(+)
+* Drop atomic __vcpu_rmw_sys_reg() (v10 13/33) and accumulate guest
+  overflow flags from IRQ/pseudo-NMI context in an atomic64_t on
+  struct kvm_pmu, draining them into PMOVSSET_EL0 outside interrupt
+  context (Oliver Upton).
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 87fd8c40cad4f..75aff6aa3475e 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17939,6 +17939,7 @@ F:	mm/huge_memory.c
- F:	mm/khugepaged.c
- F:	mm/mm_slot.h
- F:	tools/mm/thpmaps
-+F:	tools/testing/selftests/mm/fork_file_thp.c
- F:	tools/testing/selftests/mm/khugepaged.c
- F:	tools/testing/selftests/mm/split_huge_page_test.c
- F:	tools/testing/selftests/mm/transhuge-stress.c
-diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftests/mm/Makefile
-index 675ec57d47dec..9d720dde9bf57 100644
---- a/tools/testing/selftests/mm/Makefile
-+++ b/tools/testing/selftests/mm/Makefile
-@@ -109,6 +109,7 @@ TEST_GEN_FILES += folio_split_race_test
- TEST_GEN_FILES += folio_order_check
- TEST_GEN_FILES += khugepaged_sync_check
- TEST_GEN_FILES += khugepaged_race
-+TEST_GEN_FILES += fork_file_thp
- TEST_GEN_FILES += soft-dirty
- 
- ifeq ($(ARCH),x86_64)
-diff --git a/tools/testing/selftests/mm/fork_file_thp.c b/tools/testing/selftests/mm/fork_file_thp.c
-new file mode 100644
-index 0000000000000..3ea309c66ad1a
---- /dev/null
-+++ b/tools/testing/selftests/mm/fork_file_thp.c
-@@ -0,0 +1,81 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * fork() must copy the PMDs that map file THPs in a VMA whose page tables it
-+ * copies, so that the child finds them mapped without faulting.
-+ */
-+#define _GNU_SOURCE
-+#include <fcntl.h>
-+#include <sched.h>
-+#include <stdlib.h>
-+#include <unistd.h>
-+#include <sys/mman.h>
-+#include <sys/mount.h>
-+#include <sys/wait.h>
-+
-+#include "kselftest_harness.h"
-+#include "vm_util.h"
-+
-+FIXTURE(fork_file_thp)
-+{
-+	size_t pmdsize;
-+	size_t size;
-+	char *mem;
-+};
-+
-+FIXTURE_SETUP(fork_file_thp)
-+{
-+	int fd;
-+
-+	self->pmdsize = pmd_psize();
-+	if (!self->pmdsize)
-+		SKIP(return, "Transparent Hugepages not available\n");
-+	self->size = 2 * self->pmdsize;
-+
-+	/* A private tmpfs leaves the host's THP settings and mounts alone. */
-+	if (unshare(CLONE_NEWNS) ||
-+	    mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL) ||
-+	    mount("tmpfs", "/tmp", "tmpfs", 0, "huge=always"))
-+		SKIP(return, "Cannot mount tmpfs with huge=always\n");
-+
-+	fd = open("/tmp/fork_file_thp", O_RDWR | O_CREAT | O_EXCL, 0600);
-+	ASSERT_GE(fd, 0);
-+	ASSERT_EQ(ftruncate(fd, self->size), 0);
-+	self->mem = mmap(NULL, self->size, PROT_READ | PROT_WRITE, MAP_PRIVATE,
-+			 fd, 0);
-+	ASSERT_NE(self->mem, MAP_FAILED);
-+	close(fd);
-+
-+	FORCE_READ(self->mem[0]);
-+	/* The CoW gives the VMA an anon_vma, so fork copies its page tables. */
-+	self->mem[self->size - 1] = 1;
-+
-+	if (!check_huge_file(self->mem, self->pmdsize, 1, self->pmdsize))
-+		SKIP(return, "No PMD-mapped THP\n");
-+}
-+
-+FIXTURE_TEARDOWN(fork_file_thp)
-+{
-+	munmap(self->mem, self->size);
-+}
-+
-+TEST_F(fork_file_thp, child_has_pmd)
-+{
-+	int status;
-+	pid_t pid;
-+
-+	pid = fork();
-+	ASSERT_GE(pid, 0);
-+	if (!pid)
-+		_exit(!check_huge_file(self->mem, self->pmdsize, 1,
-+				       self->pmdsize));
-+
-+	ASSERT_EQ(waitpid(pid, &status, 0), pid);
-+	ASSERT_TRUE(WIFEXITED(status));
-+	/* Reclaim or migration may have taken the PMD from both processes. */
-+	if (WEXITSTATUS(status) &&
-+	    !check_huge_file(self->mem, self->pmdsize, 1, self->pmdsize))
-+		SKIP(return, "PMD lost while the test ran\n");
-+	ASSERT_EQ(WEXITSTATUS(status), 0);
-+}
-+
-+TEST_HARNESS_MAIN
-diff --git a/tools/testing/selftests/mm/run_vmtests.sh b/tools/testing/selftests/mm/run_vmtests.sh
-index 973cb715b3266..979d776aafed8 100755
---- a/tools/testing/selftests/mm/run_vmtests.sh
-+++ b/tools/testing/selftests/mm/run_vmtests.sh
-@@ -406,6 +406,8 @@ CATEGORY="thp" run_test ./khugepaged_sync_check
- 
- CATEGORY="thp" run_test ./khugepaged_race
- 
-+CATEGORY="thp" run_test ./fork_file_thp
-+
- CATEGORY="thp" run_test ./khugepaged
- 
- CATEGORY="thp" run_test ./khugepaged -s 2
+* Drop the local mdcr variable refactor in kvm_arm_setup_mdcr_el2()
+  (v10 15/33), as local_daif_save() already serializes updates to
+  vcpu->arch.mdcr_el2 (Oliver Upton).
 
----
-base-commit: 4c0a6ba4032362f1949e83fdf882d2d288379080
-change-id: 20261211-vstor-150143-fork_file_thp-selftest-1862d0a65309
+* Clean up kvm_arm_setup_mdcr_el2() and kvm_nested_setup_mdcr_el2():
+  replace the guest counter bound branch with KVM_BUG_ON(), publish
+  per-CPU host PMU enablement state from armv8pmu_start()/stop() into
+  KVM instead of decoding hardware MDCR_EL2/PMCR_EL0, cache HAS_PMUV3P5
+  in kvm_init_host_debug_data() to avoid per-load read_pmuver() traps
+  under nested virt, and add comments explaining nested HPMN and
+  hyp-context PMUSERENR_EL0 trapping (Oliver Upton).
 
-Best regards,
---  
-Konstantin Khorenko,
-Virtuozzo Linux Kernel Team
+* Clean up kvm_pmu_apply_single_event_filter(): turn the out-of-range
+  counter check into KVM_BUG_ON(), expose and reuse
+  kvm_pmc_counts_at_el{0,1,2}() (including MDCR_EL2_HCCD on the cycle
+  counter), and drop unlikely() on is_hyp_ctxt() (Oliver Upton).
+
+* Drop redundant hdfg{r,w}tr_masks.res0 and hdfg{r,w}tr2_masks.res1
+  masking in arch/arm64/kvm/config.c (Oliver Upton).
+
+* Replace vEL1/vEL0 with EL1/EL0 in commit messages (Oliver Upton).
+
+* Collect Tested-by from James Clark across the series.
+
+Tool-assisted development note (generated-content.rst):
+The v11 review revisions and cover letter text were drafted and verified
+with AI coding assistance (Gemini) and pre-reviewed with Sashiko AI
+Review. All patches were built (arm64, CONFIG_ARM_PMU=n, 32-bit arm) and
+tested across 3-level nested runs on bare-metal Neoverse V2 and
+AmpereOne hosts.
+
+v10:
+https://lore.kernel.org/kvmarm/20261119185215.632334-1-coltonlewis@google.com/
+
+v9:
+https://lore.kernel.org/kvmarm/20260924172928.2110956-1-coltonlewis@google.com/
+
+v8:
+https://lore.kernel.org/kvmarm/20260612192909.1153907-1-coltonlewis@google.com/
+
+v7:
+https://lore.kernel.org/kvmarm/20260504211813.1804997-1-coltonlewis@google.com/
+
+v6:
+https://lore.kernel.org/kvmarm/20260209221414.2169465-1-coltonlewis@google.com/
+
+v5:
+https://lore.kernel.org/kvmarm/20251209205121.1871534-1-coltonlewis@google.com/
+
+v4:
+https://lore.kernel.org/kvmarm/20250714225917.1396543-1-coltonlewis@google.com/
+
+v3:
+https://lore.kernel.org/kvm/20250626200459.1153955-1-coltonlewis@google.com/
+
+v2:
+https://lore.kernel.org/kvm/20250620221326.1261128-1-coltonlewis@google.com/
+
+v1:
+https://lore.kernel.org/kvm/20250602192702.2125115-1-coltonlewis@google.com/
+
+[1] https://gitlab.com/qemu-project/kvm-forum/-/raw/main/_attachments/2025/Optimizing__itvHkhc.pdf
+[2] https://www.youtube.com/watch?v=YRzZ8jMIA6M&list=PLW3ep1uCIRfxwmllXTOA2txfDWN6vUOHp&index=9
+[3] https://lore.kernel.org/kvmarm/20261119185251.638036-1-coltonlewis@google.com/
+
+Colton Lewis (30):
+  arm64: cpufeature: Add cpucap for HPMN0
+  KVM: arm64: Reorganize PMU functions
+  KVM: arm64: Use nr_pmu_counters in kvm_pmu_implemented_counter_mask()
+  KVM: arm64: Ignore HPMN for userspace PMU register access
+  perf: arm_pmuv3: Generalize counter bitmasks
+  perf: arm_pmuv3: Move counter allocation mask to per-CPU struct
+    pmu_hw_events
+  perf: arm_pmuv3: Check cntr_mask before using pmccntr
+  perf: arm_pmuv3: Allocate counter indices from high to low
+  perf: arm_pmuv3: Expose number of general-purpose counters in sysfs
+  KVM: arm64: Add initial scaffolding for Partitioned PMU
+  KVM: arm64: Set up FGT for Partitioned PMU
+  KVM: arm64: Add Partitioned PMU register trap handlers
+  KVM: arm64: Set up MDCR_EL2 to handle a Partitioned PMU
+  KVM: arm64: Context swap Partitioned PMU guest registers
+  KVM: arm64: Enforce PMU event filter at vcpu_load()
+  perf: Add perf_pmu_resched_update()
+  perf/core: Prioritize kernel-owned pinned events when scheduling
+    groups
+  KVM: arm64: Allow kvm_vcpu_pmu_resync_el0() to resync filters in
+    process context
+  KVM: arm64: Apply dynamic guest counter reservations
+  KVM: arm64: Implement lazy PMU context swaps
+  perf: arm_pmuv3: Handle IRQs for Partitioned PMU guest counters
+  KVM: arm64: Detect overflows for the Partitioned PMU
+  KVM: arm64: Multiplex PMCR_EL0.E and MDCR_EL2.HPME for sub-partitioned
+    L1
+  KVM: arm64: Emulate mismatched LP and HLP overflow widths for
+    sub-partitioned L1
+  KVM: arm64: Emulate trapped PMSWINC_EL0 writes for Partitioned PMU
+  KVM: arm64: Forward FGT traps for PMXEVTYPER_EL0 and PMXEVCNTR_EL0
+  KVM: arm64: Support zero event counters on Partitioned PMU without
+    HPMN0
+  KVM: arm64: Add vCPU device attr to partition the PMU
+  KVM: selftests: Add find_bit to KVM library
+  KVM: arm64: selftests: Add test case for Partitioned PMU
+
+Marc Zyngier (1):
+  KVM: arm64: Reorganize PMU includes
+
+ Documentation/virt/kvm/devices/vcpu.rst       |   57 +-
+ arch/arm/include/asm/arm_pmuv3.h              |   13 +
+ arch/arm64/include/asm/arm_pmuv3.h            |    7 +-
+ arch/arm64/include/asm/kvm_host.h             |   20 +-
+ arch/arm64/include/asm/kvm_types.h            |    6 +-
+ arch/arm64/include/uapi/asm/kvm.h             |    2 +
+ arch/arm64/kernel/cpufeature.c                |   11 +-
+ arch/arm64/kvm/Makefile                       |    2 +-
+ arch/arm64/kvm/arm.c                          |    4 +-
+ arch/arm64/kvm/config.c                       |   76 +-
+ arch/arm64/kvm/debug.c                        |   62 +-
+ arch/arm64/kvm/emulate-nested.c               |   25 +-
+ arch/arm64/kvm/nested.c                       |   57 +-
+ arch/arm64/kvm/pmu-direct.c                   | 1296 +++++++++++++++++
+ arch/arm64/kvm/pmu-emul.c                     |  827 +----------
+ arch/arm64/kvm/pmu.c                          |  883 ++++++++++-
+ arch/arm64/kvm/sys_regs.c                     |  202 ++-
+ arch/arm64/tools/cpucaps                      |    1 +
+ arch/arm64/tools/sysreg                       |    6 +-
+ drivers/perf/arm_pmu.c                        |   18 +-
+ drivers/perf/arm_pmuv3.c                      |  123 +-
+ include/kvm/arm_pmu.h                         |  131 ++
+ include/linux/perf/arm_pmu.h                  |    2 +
+ include/linux/perf/arm_pmuv3.h                |   14 +-
+ include/linux/perf_event.h                    |    3 +
+ kernel/events/core.c                          |   79 +-
+ tools/include/perf/arm_pmuv3.h                |   12 +-
+ tools/testing/selftests/kvm/Makefile.kvm      |    1 +
+ .../selftests/kvm/arm64/vpmu_counter_access.c |  217 ++-
+ tools/testing/selftests/kvm/lib/find_bit.c    |    2 +
+ 30 files changed, 3165 insertions(+), 994 deletions(-)
+ create mode 100644 arch/arm64/kvm/pmu-direct.c
+ create mode 100644 tools/testing/selftests/kvm/lib/find_bit.c
+
+
+base-commit: 0810bd27d7bbccb4f579f1fbb1afc98687c4c7c3
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
