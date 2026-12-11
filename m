@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983024;
-	b=qbL9vpjiu1XJ77C+2eYX6IDF3GLtWNaUrytxaMWo95WZZBW+iJ8L5eTJNs5XW+usoxJI
-	 DgIKFYQrEODLn/1P2brxl0nnDkKTnUCIWtvL/ozprtK+DrnYo3cTsKGJqVVgRxyrR5bCx
-	 Nwoa+xhRcoR7T1kgXJES5CdYA0mvpkUzknZwwcOVpixuBeqUcE5g5OPRVoi6BTm2SzuAn
-	 jNDGElVD4UrUzK3iPc/WC02N+1sdYym94HiNITUB27IEqYlBN+/BqqpGGEuUUPPMp4U2W
-	 IkTAFymVg0+PxCvTxpJp1kppMnWkKZDD6ZORUZofd5A6PL1/cgNAy3iMTsQ9jy1SVhw==
+	t=1796983126;
+	b=Rjn5PZMwjQENGPd0F90fT2N954Sgozjp0FRkJ+P2qytJGduXKrGh97NpwztvkDhQ76dk
+	 Hj3KNWUiiYQvOimBhyltAJxlFY8AqQyaiVveRD4Zd1d+ht7daKnxaxBQf7VMyxE/+UtXR
+	 cCWIVNMUbPH+F6aSRh9nAR6dNvlUJCm6JkXIh8myot/NIJsNvmmykQ0KCy0UafXbCMoM4
+	 ePiVJaQbBK8IeNZH1wZERSPkVztYRUL6+cu7YEozJsBoA/hRJFoEiOOHk49butAr1zLMP
+	 qDgITX8VtIeEiH4EYd9McBX42XeFzSMOkxY7iTbnMQRdXjKYpac+QFvvgnewwCNNSAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983024;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3eAet7oOS0pGr6dsH5Ydd4ZA2Fsz7eIdUm7u2fcyTEM=;
-	b=ZoQaxctL0q40ywsDgCIVBxCe4HCYz7XjO6S2BG4geNq2uL8hRGxOAAZPU5Uhp7GrfYJP
-	 U+7+m4MFY87LoP2DPtdGU/eIvJzvVSaIxoT0tJWGbiPFagDmY6xw9bqYInjvawnr+4ZUP
-	 iNlc4x9UMlNvbCrnnENyvfW2pxUPuS6q+Nhxz+rh8qClVV8AmUH10sPwWVKQU0lPX+1Y/
-	 1EznETboue6anzMKpXB1a8/CiEmRmNQy2f3lJuOaxAQMp6odM3yFkNUDNHD5KSNyBNeMt
-	 sA9DUJUeqRTkb9MDIR7sj+uzPH6F0Sz/g7eKZo8pKWhsg7qH9LKVbVRyx78MrwanM7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983126;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NgBFhXtNfHr+1t5Q1FI6KRtM5/Whytv2qyiXd50INps=;
+	b=s+lhBoewu6+uW2Rn29vrFADTjHz/ikYRvsz/1kzuwO4nVedx8pWh3t1gN1oCgH96f8dD
+	 77BxN2+PfFdvVL6n7Y2U18oXaMCf4ndlonoROFYTeyB+pOT/QkNTUCZsp6HodU78EqxGa
+	 3WgOLZyiLHvMT4RWHxOQiT+lYWIa7AVI6aQr03u+eZ1VHDnQxSfx3p1214w/d5C+0m+D9
+	 aprImV1Emig1KWn0yb7AmIQBwDAuFTXKVrPktNLoBrZVdbDePKbrJzln3DkdZ9yz8FgWY
+	 8P7aFxBTpzZfO+9GfN2tbULMcmzS1rWbSVyjopoeM23I8bFdWcsqksEWGVMfc+V/7JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bwk6F72s;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ovi1m8Rk;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B8D606A687;
-	Fri, 11 Dec 2026 09:57:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EC48606A682
+	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 09:58:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EC48606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bwk6F72s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F93D1F0092B;
-	Fri, 11 Dec 2026 09:57:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796983024;
-	bh=3eAet7oOS0pGr6dsH5Ydd4ZA2Fsz7eIdUm7u2fcyTEM=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Bwk6F72sAxcmmui/eCmXRMY62BVwA5yWsAWTo5vT4cL1ag/bUc0zUud3d3LSAfqXI
-	 aCI1OjIOlF7MvuGqcLEnDwRcOIaMneP3vwlK26dd0p5VKkkV6kqcXkKGYZoL+jr72+
-	 bpCww4nF5CGjPfFonMK6mkYNKCnoNoOqFy/dol82lVFW5CFz0EeqzRBpX4izNqd9f4
-	 AjOgPPb73eDvnmijYUus/Hm/dt2Jt94FLAIvEsnIOF9uHtSVteVzOogJJEnnLuUwYi
-	 1hcTSFg4tJtGHEXmQ6CKx+86NCbCZuniaRgxxM+HnOswPOg38ZyvAR/1Fa+MWsgF9A
-	 O6tFsfLou8R3w==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Dragos Tatulea <dtatulea@nvidia.com>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
- <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
- <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, John
- Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi
- <memxor@gmail.com>, Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
- <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
- Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
- <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
- <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
- <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- netdev@vger.kernel.org, bpf@vger.kernel.org
-Cc: Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai
- <ihor.solodrai@linux.dev>, David Wei <dw@davidwei.uk>, Tao Cui
- <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org, kernel-team@meta.com,
- "Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
- linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next v2 11/15] net/mlx5e: Receive into XDP-only
- memory providers
-In-Reply-To: <dac74101-03f4-4469-a84e-0c2320e624c4@nvidia.com>
-References: <20261204162723.755897-1-bjorn@kernel.org>
- <20261204162723.755897-12-bjorn@kernel.org>
- <dac74101-03f4-4469-a84e-0c2320e624c4@nvidia.com>
-Date: Fri, 11 Dec 2026 10:57:01 +0100
-Message-ID: <87bj6sp2c2.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ovi1m8Rk
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b612fd74e1so234178b3a.0
+        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 01:58:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796983123; x=1797587923; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NgBFhXtNfHr+1t5Q1FI6KRtM5/Whytv2qyiXd50INps=;
+        b=ovi1m8Rk02lfuMszO6gcy+bOS2/RIA53jgBiAQICsSIAdQO0ggnv+rqXzYQLgt0ZJv
+         6hz++1dJax6X/C/iAb/u7Ahti0WCphj3LYXH3U5ObSqp+JH1QjUCq227YkiSy4QFUsYy
+         /DymuFzuGhBTZrLGX4hZm5dW2iXHQkiFfXKGOKbwl5SdhHDHfQ9jriJ5b5B2pePCxG/A
+         e0R5+1vWE4B3JffoeWja04aLJQMmpl5l8ngL0HTOyMlwTn9Zh0KLTSFvHa5XUWLz3eJA
+         /HO7uhD5UxjMPE4CSr+zBbRN/2eMGQVPmGFzhw32KI9S8aPPVNgJe3nuOLDSKJtVmghl
+         BVEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796983123; x=1797587923;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NgBFhXtNfHr+1t5Q1FI6KRtM5/Whytv2qyiXd50INps=;
+        b=OW3rtCfMJFElYLPqgC0yxozMSeclm/gAD/Li9LhShQz7th76FhgNevQuMYqGbYsNSl
+         lFI4GKa1EfX6JrkXWc4bbzSPbYhhFtCC/lgDTHwMmnk49Wh6RyWBj694CfyGWSsXYH0C
+         V7G0R6rGKm75I0OdM2ZG+SDkaFcgYT0sIh3j7zhQplBl9s7LtMt6+PsiC84TLK+vcq10
+         wP2NrEmWKmQWQq4KVPgLUxm+6/EfvJb93c7jQSh5RslAWZINq46orUWEz0/g5jIPzd2q
+         6xnVXC0A5+ZL5D3I/3mP7ztJQu6BAXo59pTuV9CaYtNNINAFv5u9GLPFR3cFK22870BY
+         8vlg==
+X-Forwarded-Encrypted: i=1; AL+hErEVxv77wFVjlJnnyvDIKIbnIuF8bmly0Wp29/Gav0SzL2YeSRe2jl+0vCE5RLajm36Trzh3xB1GqTfGmvdj6uk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbGqPjx0HBaerPbrqHDAeB+i9mvXiHzWhLvx4HDCgsVK6eAjnk
+	X3wOtRSanCo18wkRPnZQizHd7p60eA+8eXpTb9+sxQtH0N9vH5TB30DM
+X-Gm-Gg: AZFdTZe9D6iUNeFYmMrnPxM/7IBWxDrZZv2cNOJYA+BVKXIg8M5d1vq1sK2k89J7QaS
+	kmVe7zgYRU6YKV76ZpeWygmx7Sy5Re18gXBT3yuCDxzKaCllNMScE81ho8DXsZWd17PZL4HF9P8
+	0O4MBH39sRcD0rnl5tfV9LjBU8mdXI7lsSuAr0tNW/y8clnPTixrb3rZ1xO15wjwyP9/KheG+rC
+	zMTtxWjNRZiYCIYZ8l/r7uj0Px3LBe5ndtKFaKv0yezQ669xq/MTfSBA2uQPJS0HRPY8G+WxEfN
+	rv4y06Fg+KdGE9MCRduqRAzwlzB6LOSEEJLuZwSXMKjBESqUDsiXGEyQphmAwhyZ9QkigmEnKRQ
+	7HNOwoDp4lsS4jCwUgiPHNGNf1Fu7Df1ppl3HlwpE/xzFXFO//iqKFB8b4LWt8How5qXmvmpRLv
+	eGGBSFamTqL/jJzekxsO0Sb9DmtBAqnH1fVKFLEwgkXjQkesWHM+YemLkTV+CgisrXBBK7SHH9C
+	Tjw7q0tzSoii6sNro0OTbpMCv6shrWXl8+wyTFjQ/kY9jRZj/6J2yGmV22MP2cJ1t1ghnjNKd7Y
+	8PGKdX8bA8YMiZbVydU67Yz4it8JbBuzsFL4bM5eGuCheNnjLmFFYBHM7+d2OfW1DbykTTXIsAU
+	T3bfc0EDnupQ9BJl9d+t0qCqW9rZUBYfCvLRmKnp7xtROSSbta7yo02Lqa5s+ZA==
+X-Received: by 2002:a17:90b:3910:b0:3a4:967c:6947 with SMTP id 98e67ed59e1d1-3b8ba7f30a0mr1464910a91.21.1796983122895;
+        Fri, 11 Dec 2026 01:58:42 -0800 (PST)
+Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bea50206sm2858669a91.0.2026.12.11.01.58.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 01:58:42 -0800 (PST)
+From: HyeongJun An <sammiee5311@gmail.com>
+To: tiwai@suse.com,
+	broonie@kernel.org
+Cc: perex@perex.cz,
+	shuah@kernel.org,
+	ivan.orlov0322@gmail.com,
+	linux-sound@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	HyeongJun An <sammiee5311@gmail.com>
+Subject: [PATCH] selftests: ALSA: Count utimer ticks without an async handler
+Date: Fri, 11 Dec 2026 18:58:36 +0900
+Message-ID: <20261211095836.3214937-1-sammiee5311@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,166 +101,95 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Dragos!
+The utimer test fails with alsa-lib 1.2.13 to 1.2.16.1:
 
-Dragos Tatulea <dtatulea@nvidia.com> writes:
+  global-timer: async.c:167: snd_async_del_handler: Assertion `0' failed.
 
-> On 04.12.26 17:27, Bj=C3=B6rn T=C3=B6pel wrote:
->> mlx5 still refuses queue restarts with an XDP program, and its page
->> pools take no provider next to XDP.
->>=20
->> Let striding RQs with a program take XDP-only providers, and accept
->> queue restarts with one, as other providers refuse XDP. Binds on the
->> cyclic RQ fail, as it would spin on a short FILL ring.
->>=20
->> While a queue has such a provider, refuse with -EBUSY:
->> - a switch to the cyclic RQ;
->> - PTP RX, TX port timestamps and HTB offload, as queue restarts clone
->>   no channel under them, so unbind would fail and binds fail with
->>   -EOPNOTSUPP;
->> - growing the RQs of a device that is down, which would fail the next
->>   open.
->>=20
->> A devlink eswitch mode change bypasses these checks, leaving the queue
->> on system pages that the socket drops.
->>=20
->> At MTU 1500, the linear RQ puts one packet per 4 KiB chunk. The
->> nonlinear RQ puts every byte in fragments, so its head reaches the
->> socket only with metadata. A bind or unbind pauses all channels
->> briefly.
->>=20
->> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
->> ---
->>=20
->> Notes (v2changes):
->>     Changes in v2:
->>     - Move the skip of the wait for posted WQEs to patch 10, and use the
->>       net/mlx5e prefix.
->>     - Let only striding RQs take XDP-only providers. The cyclic RQ posts
->>       whole bulks only, and would spin on a short FILL ring (Sashiko).
->>     - Refuse a switch from the striding RQ to the cyclic one, PTP RX, TX
->>       port timestamps and HTB offload while a queue has such a provider,
->>       and growing the RQs while the device is down (Sashiko).
->>     - The message covers the nonlinear RQ and its empty heads (Sashiko),
->>       and says what users see.
->>=20
->>  .../net/ethernet/mellanox/mlx5/core/en_main.c | 62 ++++++++++++++++++-
->>  .../net/ethernet/mellanox/mlx5/core/en_rx.c   | 10 +--
->>  2 files changed, 64 insertions(+), 8 deletions(-)
->>=20
->> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers=
-/net/ethernet/mellanox/mlx5/core/en_main.c
->> index a76ba297c9a9..74a2ae37a587 100644
->> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
->> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
->> @@ -1012,6 +1012,13 @@ static int mlx5e_alloc_rq(struct mlx5e_params *pa=
-rams,
->>=20=20
->>  		pp_params.order     =3D pool_order;
->>  		pp_params.flags     =3D PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV;
->> +		/* Trap and PTP RQs use queue 0 too, without a program. A
->> +		 * cyclic RQ posts whole bulks only, and would spin in NAPI
->> +		 * on a short FILL ring.
->> +		 */
->> +		if (params->xdp_prog &&
->> +		    rq->wq_type =3D=3D MLX5_WQ_TYPE_LINKED_LIST_STRIDING_RQ)
->> +			pp_params.flags |=3D PP_FLAG_ALLOW_XDP_ONLY_NETMEM;
->>  		pp_params.pool_size =3D pool_size;
->>  		pp_params.nid       =3D node;
->>  		pp_params.dev       =3D rq->pdev;
->> @@ -3609,6 +3616,46 @@ int mlx5e_safe_switch_params(struct mlx5e_priv *p=
-riv,
->>  	bool old_first;
->>  	int err;
->>=20=20
->> +	/* An XDP-only memory provider takes a striding RQ, and the socket
->> +	 * that installed it would lose its queue without a word, also when
->> +	 * the device opens later
->> +	 */
->> +	if (priv->channels.params.rq_wq_type =3D=3D
->> +	    MLX5_WQ_TYPE_LINKED_LIST_STRIDING_RQ &&
->> +	    params->rq_wq_type !=3D MLX5_WQ_TYPE_LINKED_LIST_STRIDING_RQ &&
->> +	    mlx5e_has_xdp_only_mp(priv, priv->netdev->real_num_rx_queues)) {
->> +		netdev_warn(priv->netdev,
->> +			    "Cannot leave the striding RQ while a queue has an XDP-only memo=
-ry provider\n");
->> +		return -EBUSY;
->> +	}
->> +
-> This belongs in set_pflag_rx_striding_rq(). It will also be simpler
-> there.
->
->> +	/* mlx5e_queue_mem_alloc() clones no channel while PTP is on, so the
->> +	 * provider of any queue could not go: its unbind restarts the queue
->> +	 */
->> +	if (((params->ptp_rx && !priv->channels.params.ptp_rx) ||
->> +	     (MLX5E_GET_PFLAG(params, MLX5E_PFLAG_TX_PORT_TS) &&
->> +	      !MLX5E_GET_PFLAG(&priv->channels.params,
->> +			       MLX5E_PFLAG_TX_PORT_TS))) &&
->> +	    mlx5e_has_xdp_only_mp(priv, priv->netdev->real_num_rx_queues)) {
->> +		netdev_warn(priv->netdev,
->> +			    "Cannot turn on PTP while a queue has an XDP-only memory provide=
-r\n");
->> +		return -EBUSY;
->> +	}
->> +
-> Do check in callers. Note that turning CQE compression on can also turn
-> on ptp_rx.
->
->
->> +	/* Closed channels open no RQ that would let the provider check a
->> +	 * larger page pool, so the device would fail to open later
->> +	 */
->> +	if (!test_bit(MLX5E_STATE_OPENED, &priv->state) &&
->> +	    params->rq_wq_type =3D=3D MLX5_WQ_TYPE_LINKED_LIST_STRIDING_RQ &&
->> +	    mlx5e_mpwqe_get_log_rq_size(priv->mdev, params, NULL) >
->> +	    mlx5e_mpwqe_get_log_rq_size(priv->mdev, &priv->channels.params,
->> +					NULL) &&
->> +	    mlx5e_has_xdp_only_mp(priv, priv->netdev->real_num_rx_queues)) {
->> +		netdev_warn(priv->netdev,
->> +			    "Cannot grow the RQs while the device is down and a queue has an=
- XDP-only memory provider\n");
->> +		return -EBUSY;
->> +	}
->> +
-> I'd just block ringparam changes mlx5e_ethtool_set_ringparam(). Could it
-> even be pushed to core?
->
->>  	reset &=3D test_bit(MLX5E_STATE_OPENED, &priv->state);
->>  	if (!reset)
->>  		return mlx5e_switch_priv_params(priv, params, preactivate, context);
->> @@ -4166,11 +4213,21 @@ static int mlx5e_setup_tc(struct net_device *dev=
-, enum tc_setup_type type,
->>  		err =3D mlx5e_setup_tc_mqprio(priv, type_data);
->>  		mutex_unlock(&priv->state_lock);
->>  		return err;
->> -	case TC_SETUP_QDISC_HTB:
->> +	case TC_SETUP_QDISC_HTB: {
->> +		struct tc_htb_qopt_offload *htb_qopt =3D type_data;
->> +
->> +		/* As for PTP, see mlx5e_safe_switch_params() */
->> +		if (htb_qopt->command =3D=3D TC_HTB_CREATE &&
->> +		    mlx5e_has_xdp_only_mp(priv, dev->real_num_rx_queues)) {
->> +			NL_SET_ERR_MSG_MOD(htb_qopt->extack,
->> +					   "Cannot offload HTB while a queue has an XDP-only memory provid=
-er");
->> +			return -EBUSY;
->> +		}
-> Should be in mlx5e_htb_setup_tc() in the case TC_HTB_CREATE. This way it
-> is also locked properly.
->
-> It would also be nice to have the `if (mlx5e_has_xdp_only_mp())
-> netdev_warn/NL_SET_ERR` wrapped in a function.
->
-> My LLM suggests to use dev_get_min_mp_channel_count() (not yet exported)
-> instead of mlx5e_has_xdp_only_mp() because this applies to all queues
-> with memory providers.
+The global-timer helper counts the ticks in an async handler. Since
+alsa-lib 1.2.13, snd_async_del_handler() reaches a switch that has no
+case for a timer handler, and it hits assert(0). The helper calls it
+through snd_timer_close(), so it aborts before it prints the tick count,
+and the test sees 0 ticks. The alsa-lib fix came from a report of this
+test failing on Ubuntu 26.04, which has 1.2.15.3. It is in alsa-lib git
+but not in any release yet.
 
-Thank you for all the input! I will try to address all of them in the
-next version!
+Read the ticks with poll() and snd_timer_read() instead. The helper then
+does not depend on the alsa-lib async code, and it no longer spins on
+the CPU while it waits.
 
+Link: https://github.com/alsa-project/alsa-lib/pull/525
+Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
+---
+Seen on arm64 Debian trixie kselftest runs since the selftest config
+enabled CONFIG_SND_UTIMER.
 
-Bj=C3=B6rn
+Tested in QEMU on x86_64 (sound/for-next, CONFIG_SND_UTIMER=y) with
+alsa-lib 1.2.11, 1.2.14 and 1.2.16.1. Before this patch, 1.2.11 passes
+and the other two fail as above. With it, all three pass, and 20 runs
+in a row pass on 1.2.14. A kernel that drops every other trigger still
+fails the test (5 of 10 ticks).
+
+Prepared with Claude Code (Claude Opus 5.5).
+
+ tools/testing/selftests/alsa/global-timer.c | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/tools/testing/selftests/alsa/global-timer.c b/tools/testing/selftests/alsa/global-timer.c
+index c15ec0ba851ac..6bd453ba905e7 100644
+--- a/tools/testing/selftests/alsa/global-timer.c
++++ b/tools/testing/selftests/alsa/global-timer.c
+@@ -9,20 +9,18 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <alsa/asoundlib.h>
++#include <poll.h>
+ #include <time.h>
+ 
+ static int ticked;
+-static void async_callback(snd_async_handler_t *ahandler)
+-{
+-	ticked++;
+-}
+ 
+ static char timer_name[64];
+ static void bind_to_timer(int device, int subdevice, int timeout)
+ {
+ 	snd_timer_t *handle;
+ 	snd_timer_params_t *params;
+-	snd_async_handler_t *ahandler;
++	snd_timer_read_t tr;
++	struct pollfd pfd;
+ 
+ 	time_t end;
+ 
+@@ -44,8 +42,8 @@ static void bind_to_timer(int device, int subdevice, int timeout)
+ 		exit(EXIT_FAILURE);
+ 	}
+ 
+-	if (snd_async_add_timer_handler(&ahandler, handle, async_callback, NULL) < 0) {
+-		perror("Can't create a handler");
++	if (snd_timer_poll_descriptors(handle, &pfd, 1) != 1) {
++		perror("Can't get the poll descriptor");
+ 		exit(EXIT_FAILURE);
+ 	}
+ 	end = time(NULL) + timeout;
+@@ -55,10 +53,10 @@ static void bind_to_timer(int device, int subdevice, int timeout)
+ 	}
+ 	printf("Timer has started\n");
+ 	while (time(NULL) <= end) {
+-		/*
+-		 * Waiting for the timeout to elapse. Can't use sleep here, as it gets
+-		 * constantly interrupted by the signal from the timer (SIGIO)
+-		 */
++		if (poll(&pfd, 1, 100) <= 0)
++			continue;
++		while (snd_timer_read(handle, &tr, sizeof(tr)) == sizeof(tr))
++			ticked += tr.ticks;
+ 	}
+ 	snd_timer_stop(handle);
+ 	snd_timer_close(handle);
+-- 
+2.43.0
+
