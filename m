@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797007142;
-	b=fzuSMYLNEVwVU2cNC1cdwVROeSqxa7at7cBcVtsU9dVTWIzyFBuD2NV8E4YipgBZb4yH
-	 6QU2GYwSASmA1xnHHpRLVdE49qfDNFgjHg6aRWy+S0ydO7OQYpa3q/gQ3lSdM1grK11zT
-	 Uman2j+KSqiXvW3STKMlI2acx9ppT3uu4N0TnBpYlXkj8lSv0eptOBVYKJUUFPmmJn/9f
-	 u0569TFVX+IaeldTGyJJmSf7ojvB4RJdTXR1S/PpAKZGbXBuk0K+eFnfsRTlQTTi0bQuL
-	 Cl4fEKLWqoCpN1LlyLIZqxnlkG9eijyOJuFsvaXjCSLFfnAhDP/rMcR3Jii5Lb/Tk6Q==
+	b=CJT7XuO4hXvuzS0A+RQqLGPjPrZuxL2D2oZr6GVhyie8/IeLCIr6ChQD40eG5ljcCJWA
+	 xL9gQra5KtB8U/8iFrrDoPiI6xGoqWHNxbKSX0HoASP7eR2DITWyr7KQ0GPiFcoKpmCJq
+	 680MiBdoZ7m0hqEpuqeciHVDXyeFQ8K/hA5V3N4nSr5A5sxWXO3C7MQj5T7ofSmBDNir6
+	 LB7la3SNg2POGuI6XTZtlJqH07PVBv5ZzPQdL/wFtrdoYilEGVZ2AgGJEfnXUiF4/x9B8
+	 qaybhOQjx4cx/pgtKt1oc8ySh0Kp4hP6ooY3Esv/R0lT5MT8J5MDtDvqEHQPPn8tY1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797007142;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
@@ -13,77 +13,77 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=dyFekv8r5MgUHnQQTMXFhpO9+9EmfCcKUBl/AtfwEaw=;
-	b=M8ASzGHh6pru03WbQ3UL4v7ZoZTFKnt7kLBTaxug0KSt5Gwp4pHrRJhsIdRNxWGHWUEX
-	 nlAHIsxRcwqAoh30lPsfv+zYP6gwpbi4mrRd/5/m9yJUmnKk8RGnUs26lqp0vQMEkQJ6p
-	 J0zGwwxE3Fz8xG1ICMbjjuWvYFFnWCOu3VHDNPlpZft0oNhausnBCX3WQ8JGJbTW3YWRu
-	 3eWqPyri6QO8U27KISitWR3bIntxqeZ7mrhCO9blJSm71NShIM+ISgwPN+7uqxNccSxzk
-	 jm1c4WZVj9KLamqC07LxRaePOxJkrEk64cuczvy/aTDKZAo/qf06m+G+UPtj68ZGLjg==
+	bh=lQCHQKJQSQuzxfvZCy8kUqJdWF5z9S6q8Mom8U0WPMg=;
+	b=EyiR9IQlVp2rv0yoecewk9HY4eJPnoz5YxAC1Q3TJ+F8No7G8oHK2aQUrTudmd6oSGvI
+	 Aqgerd3SQkSHn6IK+fcJtg5s1HnWJxlM08UyOHxbWIwls5O/L/BVWeglEPSVpRBT19oW0
+	 F6AasrD+HZd1Y+oSGOcScUckoqW27rvKf22K80IJI/vrvQ/TXm2tOgSQ+oWRT7FAW3OK8
+	 sKY991TMvUplO3VDal+xcDKYIW+Ir3LJD/3Z84ffyG96BP4iIha1Mif07LJcPbqBHFfDG
+	 G9yzrmd6Tp/BtPNmYei5gA9hdl4PaiMhdKbV5Dy4fvAqz4tYZHkbuRG05greK+BoOWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=KQMfGBjo;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=lhgqNBUV;
 	arc=none smtp.remote-ip=209.85.219.45
 Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB605606A330
-	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 16:39:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB605606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E25606A681
+	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 16:39:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76E25606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=KQMfGBjo
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-921d1820958so8148176d6.1
-        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 08:39:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=lhgqNBUV
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-921e822b7f1so11870736d6.3
+        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 08:39:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gourry.net; s=google; t=1797007141; x=1797611941; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dyFekv8r5MgUHnQQTMXFhpO9+9EmfCcKUBl/AtfwEaw=;
-        b=KQMfGBjoMG8xYrs2a1cEnPTeNdfxQXJgTf1rtHKhkJmlQkv+i54hU/9sbnAToeJtHz
-         latALja/md3EyLhf6TYO50qAEE+XUM6VcbDKsMa2jhgrigBdK20vLropHrYU2EFJZCC3
-         lMjuC0c/S7kMIsys/E4F7iOJwxKeF06eEU/Ic1vIwfNRraC1gGbmGtiiuq+022HYH2Ax
-         wm8AuGSec9TB4GnZx+bAFglvn3snJD2aTyM2Ft/0ORTbUxooWvjdm0eJyavI4r+g+jZy
-         mzpy9Tddtm/OEG103MADuRsdiK2D2C1PpGOIkc48PMwv7GBftnm3EcU35/7MZ579sORu
-         xDVQ==
+        bh=lQCHQKJQSQuzxfvZCy8kUqJdWF5z9S6q8Mom8U0WPMg=;
+        b=lhgqNBUVsTY7wgqxWSxWJBMwzqHu+InXUaiLjDNhZ/H4tx1tH7mk0H8H8A01ewlM3k
+         kvIO7V4HPjroipWdhD016cyABYH6aXFNaY4RAJbqtYghtZzFrpkdqbIKLxpZtcytUcvN
+         JG7vner1JODXMXC1cRDWk/K/5rwW4X+rdsBj0bx+S+VNvIz82yhZrAKt294XD/HBEbn8
+         O2x4zR1jlOngHD4c6rr8xJsrTDZmp+GVfFNa2TGfjXmz4/N3zDu2HcMnJR3ZXdnmFCzv
+         rALiSdNl3l32rwbJOzATcks/NcIIXrKwEAw08UE7ZLOYFlPEQa/VljGc/gzBVca9bSbV
+         aaVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797007141; x=1797611941;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dyFekv8r5MgUHnQQTMXFhpO9+9EmfCcKUBl/AtfwEaw=;
-        b=On+etRDbp98yWA0WkLq2LfmaUwH8RSJMGsQpMSuW/OeX2J85d3PjJojUmoi4P2E2eL
-         9LP7kQj4zkO2av3SDjEGtwhz6/7mlaLvDpX97IOQ5HYA3K700nU0pCtzDWuhQZfzhya4
-         9GxoFA43nXKcp6tPjEj9GBanjYHDuxZy8yaSZlFEtYrma5pWYgNzy8roVbD21kLCX6SQ
-         HT9UEpNQhyWxPBd+uVI1Vn9J3Q9Bjt0aE6BX1CWaYt6a/cauzuQBhI9pExvtjRcHVU3Y
-         bn3keIfYcDUTT68l4AfjgoAz0uDaZ/+1pFyhzCt7le4/pBeP5Gg6AYrm0s5PDqNolZTU
-         o/7A==
-X-Forwarded-Encrypted: i=1; AL+hErGcmcWvXxjvrE8dJGHhkJvIIW/oiaTqFECsjlKjGVhfv2X8iXQrYilqBlN/yjylWT5/xi1/2BEGegMQ6LgUvxw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGglUqq5sqR+ykscmsdUooGkLjDAsNkLisBMLqsqs0aMBcmkjtO
-	6JJbX+kzIZGyroGUJR75XKrC4vr0vfbEYkj/GsfK4Xz4GWi391GdZtT+vF3EDQxV16w=
-X-Gm-Gg: AZFdTZfXldTkzK9CPRTYcffsinxUbICpcLeo2PTt1NgW2eSrmXDdvV8gs+aLep9mVCO
-	GlLurlsSLO0+hsbs0PBIIOZ2s4vcWL9dLb7uuPLL0OMysnKSdZ0ixGiUADIeSnd6c6JciuWYdj4
-	xjjJdheH3oKp8dtOZnuCH0CKh+6V8FMtuxzsCgZ/qXeT2ZjrnOTOLPRWT6BrBZN2v/XJ7iIJMb4
-	UwW6Fd302L0ToLyqVOSpnPj7Nz1Hsgo0DUxMr4IPxyubHEpAmTA7khWuBlsgWrcbhDRwiXeVRSe
-	lvxEzX27oSlJquGpKbqXsCeO+kNx8X6Y1dY9kwHZWW9E6POxVD1SVcyoURZX2kzvJUqopDrMYtu
-	Oal7V+gCcygQbTsZLmGRx9lEtzMLGe5ITe0x0qU8YlWJOS2RGhvc3E7Qgn47qvlEaFgcPZunJvn
-	BQ1xm3pmSmivtRb/P02OqrxNcFTs/aSQ0bHCp3bQvAXunoCtHNGY5P+ULg8c+0oheqJ8aKJ9ISN
-	dndqgNRG9gdB8jyhvPba0m6akh9JLEtzg8xkraJqlkmaA0l6cSPD/VjvfbkWmzCN152t8BgKfxZ
-	/N9wcNw1i1VXjyjCkphfGp3eU6wzb/yMuzWv2W8pHwanixul/jFZJsnCpxjuZyhldp0YlnTyPsY
-	ovNz0vzQe0UzfdryTaEszbYGmmp4l
-X-Received: by 2002:a05:6214:cca:b0:921:7c35:dd2e with SMTP id 6a1803df08f44-923eb420f74mr25253886d6.17.1797007140654;
-        Fri, 11 Dec 2026 08:39:00 -0800 (PST)
+        bh=lQCHQKJQSQuzxfvZCy8kUqJdWF5z9S6q8Mom8U0WPMg=;
+        b=LhBaYYr9StXnT69VFejivhPmPyd8B8sYbbuiyy4xUZi896oUwfanTgWB05tzrrFHiP
+         LbU6mFVRXhWWr7ZI+aPCwEJxkUPGJqazxcuCPO137hUIMBnkIYwwGrr3TnUKjI603d7I
+         003SFhHZ8Pn8CmBKwa+wQOV3qz61HHbvq6pevonBSwIxC/QSm3ywa/53p/p+E7ZgPR1l
+         jJgjKfLsy1eLvSrVd2lWPNmWysZUTTM6scVqevFgzbrAIwZVYRxMrlGyc+JAPKrs7ieg
+         Vjw5RpcDZYV2D5ri/r1ecXyMCTvGbEiq/kOehwbZOzfJNLjYYPGWbzzZfrb5tjs1X2Su
+         6bmA==
+X-Forwarded-Encrypted: i=1; AL+hErEUjgWIDLC7ZfVGfBzQWbQX/asgr+BPj7I3AidaXggi6khjhyBTUihJ5Xk9Oa5v9fzRTzNyKukK9dNnSUj/0oE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEpkBhAU3sd3m/FoIWA4oQ6j7e6KKPrZSkD+K17Q0vYWVKAb9zE
+	GxvDzkh6IAVtZt8XZMVs8QwMh7Cd1zntQwkgnLjOlcpFk2CP/KFWCE0nJD098JmIZ94=
+X-Gm-Gg: AZFdTZcYmE623KDQBXz+BJi4EQdtmHgIGV0S2MjLXt5OSgbr4wQIekNTwchK2tD9RdR
+	y05B4jCfeDYB1oXxF7TK2uvMjbaSQIhr1NzZR992Nyz7HaHgfIiPYOeLsSQB1jpz+xF45o0uQrR
+	eALEvLG3uSv0W6IY+QVJgSKYV2eJ7EdphL/thu4l0oWN+pSx5F276xbUPdR/X+cnEnRJq4UZwt8
+	zEwZBKSlz8DbWkCJihIEXJm1EvOEbPrZNcNv8eI5Ca+v/iEYM7fZDtt10QZSw4glOvYSBTNevI1
+	HF+/3s7UjRHyWzeJs62pYzhNa276K7/sJt1puOYoDfxz9vGwzvtzFKFh5BKrnbtDg4zpFFs9SSQ
+	mLqZbgxGFEsxZD5+wtozLyVTzs/ZxcEmZR23jvsdM3qd8G28mgjuiTsgFvO1fAPM7WB7nTEjfBp
+	HFDwsaXehYPOKFZNwN+P/Y0kdvjtEslwFBKE6xiB3RtNXwtekCl2vsQkWBS5OcNC68uPBHuKBqT
+	n8P1cIPG9tRfopTZlcMGS0cQszsgfqOpo9oQoSnm9gVZ+CXjwNmUClehASVI1bG4o77pIgEKaCL
+	Q4wlpTW/WSaUEZXik0BC2n7CoggkrBneRWPyiobAF43TKTFWhnQYT74Ti1eirLDIQWkH7+kediL
+	FnZj8rd6XkiRBZT59uywggpkgcJi1
+X-Received: by 2002:a05:6214:320f:b0:921:e061:fe1f with SMTP id 6a1803df08f44-923e574ab80mr43247126d6.41.1797007141486;
+        Fri, 11 Dec 2026 08:39:01 -0800 (PST)
 Received: from [192.168.50.180] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f1819dsm25179756d6.42.2026.12.11.08.38.59
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f1819dsm25179756d6.42.2026.12.11.08.39.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:39:00 -0800 (PST)
+        Fri, 11 Dec 2026 08:39:01 -0800 (PST)
 From: "Gregory Price (Meta)" <gourry@gourry.net>
-Date: Fri, 11 Dec 2026 11:38:41 -0500
-Subject: [PATCH 5/6] mm/memory-tiers: mark the access-time mode read
+Date: Fri, 11 Dec 2026 11:38:42 -0500
+Subject: [PATCH 6/6] selftests/mm: cover mempolicy nodemask bounds
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-mempolicy-fixes-v1-5-25d5529aa0d6@gourry.net>
+Message-Id: <20261211-mempolicy-fixes-v1-6-25d5529aa0d6@gourry.net>
 References: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
 In-Reply-To: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
 To: David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, 
@@ -116,76 +116,200 @@ To: David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>,
  "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
  Mike Rapoport <rppt@kernel.org>, Shuah Khan <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+ linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797007135; l=2277;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797007135; l=6023;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=msqUFWC0JEJzrnBDRH957ddSC3pwz9Zd3Ca/QNQ1EB4=;
- b=KgiQMP0zOfk2sTefQV1PUTG5T2TDCVQiysofKjiib9xfG8iahct5mVk8Vky7LbgHAY+ZQYcMz
- m/qty+pL5QQBRDefF7Hxlnu0NB80gzq1KXelNFksHtGhzniJO4Wvdwy
+ bh=kINHdN5etzDspKFNPhPN7Y3mea7rDiKxW4Pg3EW6Fkw=;
+ b=fuMGW+1gVehMOrXIzRq1Sp8dfpYlusMjQQTBsCNHT2uHATA9mhd/UHf7FI35Fo+hTSrQ42jma
+ B7wTImn6VKnB20PHYn2St6qFQBy3ng7LFrWZ9vgIqRZEvJeQWfO9Y1V
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 
-Toggling kernel.numa_balancing while a task takes NUMA hint faults lets
-folio_use_access_time() race with the sysctl update:
+Exercise the variable-sized nodemask ABI with set_mempolicy() and
+get_mempolicy(). Check that input padding is ignored, significant bits
+are validated, and masks ending at a guard page are not overread. Check
+the largest permitted output buffer and oversized lengths that can
+wrap the output-size calculation.
 
-    CPU 1                           CPU 2
-    numa_migrate_check()            sysctl_numa_balancing()
-      folio_use_access_time()         write mode
-        read mode
+Run the same tests as a 32-bit binary on x86_64 when the existing
+multilib probe succeeds. The guard-page case then covers odd numbers
+of compat words without depending on the kernel's configured node
+limit.
 
-KCSAN reports:
-
-    BUG: KCSAN: data-race in folio_use_access_time+0x28/0x110
-
-     folio_use_access_time+0x28/0x110
-     numa_migrate_check+0x1a0/0x300
-     __handle_mm_fault+0x958/0x1ec0
-     handle_mm_fault+0x178/0x3f0
-     do_user_addr_fault+0x216/0x680
-     exc_page_fault+0x6c/0x150
-     asm_exc_page_fault+0x26/0x30
-
-    value changed: 0x00000003 -> 0x00000001
-
-Use READ_ONCE() for the mode test and WRITE_ONCE() for the sysctl store.
-The test needs a single mode value, not ordering against another field.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-1857714f-15f3-4df1-94d1-d4bc147052ca
-Fixes: 33024536bafd ("memory tiering: hot page selection with hint page fault latency")
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- kernel/sched/core.c | 2 +-
- mm/memory-tiers.c   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ tools/testing/selftests/mm/Makefile       |   7 ++
+ tools/testing/selftests/mm/mempolicy.c    | 113 ++++++++++++++++++++++++++++++
+ tools/testing/selftests/mm/run_vmtests.sh |   4 ++
+ 3 files changed, 124 insertions(+)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 514c4b529024..d263c35bac59 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -4762,7 +4762,7 @@ static int sysctl_numa_balancing(const struct ctl_table *table, int write,
- 		if (!(sysctl_numa_balancing_mode & NUMA_BALANCING_MEMORY_TIERING) &&
- 		    (state & NUMA_BALANCING_MEMORY_TIERING))
- 			reset_memory_tiering();
--		sysctl_numa_balancing_mode = state;
-+		WRITE_ONCE(sysctl_numa_balancing_mode, state);
- 		__set_numabalancing_state(state);
- 	}
- 	return err;
-diff --git a/mm/memory-tiers.c b/mm/memory-tiers.c
-index 72a2e6841ff1..227c5053e515 100644
---- a/mm/memory-tiers.c
-+++ b/mm/memory-tiers.c
-@@ -64,7 +64,7 @@ static const struct bus_type memory_tier_subsys = {
-  */
- bool folio_use_access_time(struct folio *folio)
- {
--	return (sysctl_numa_balancing_mode & NUMA_BALANCING_MEMORY_TIERING) &&
-+	return (READ_ONCE(sysctl_numa_balancing_mode) & NUMA_BALANCING_MEMORY_TIERING) &&
- 	       !node_is_toptier(folio_nid(folio));
- }
- #endif
+diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftests/mm/Makefile
+index 675ec57d47de..4617fd808076 100644
+--- a/tools/testing/selftests/mm/Makefile
++++ b/tools/testing/selftests/mm/Makefile
+@@ -76,6 +76,7 @@ ifneq (,$(filter $(ARCH),arm64 riscv riscv64 x86 x86_64 loongarch32 loongarch64)
+ TEST_GEN_FILES += memfd_secret
+ endif
+ TEST_GEN_FILES += memory-failure
++TEST_GEN_FILES += mempolicy
+ TEST_GEN_FILES += migration
+ TEST_GEN_FILES += mkdirty
+ TEST_GEN_FILES += mlock-random-test
+@@ -127,6 +128,7 @@ endif
+ 
+ ifeq ($(CAN_BUILD_I386),1)
+ TEST_GEN_FILES += $(BINARIES_32)
++TEST_GEN_FILES += mempolicy_32
+ endif
+ 
+ ifeq ($(CAN_BUILD_X86_64),1)
+@@ -201,6 +203,11 @@ $(OUTPUT)/uffd-wp-mremap: uffd-common.c
+ $(OUTPUT)/protection_keys: pkey_util.c
+ $(OUTPUT)/pkey_sighandler_tests: pkey_util.c
+ 
++$(OUTPUT)/mempolicy_32: CFLAGS += -m32
++$(OUTPUT)/mempolicy_32: mempolicy.c
++	$(call msg,CC,,$@)
++	$(Q)$(CC) $(CFLAGS) $^ $(LDLIBS) -o $@
++
+ ifeq ($(ARCH),x86_64)
+ BINARIES_32 := $(patsubst %,$(OUTPUT)/%,$(BINARIES_32))
+ BINARIES_64 := $(patsubst %,$(OUTPUT)/%,$(BINARIES_64))
+diff --git a/tools/testing/selftests/mm/mempolicy.c b/tools/testing/selftests/mm/mempolicy.c
+new file mode 100644
+index 000000000000..acf8ab090707
+--- /dev/null
++++ b/tools/testing/selftests/mm/mempolicy.c
+@@ -0,0 +1,113 @@
++// SPDX-License-Identifier: GPL-2.0
++#define _GNU_SOURCE
++#include <errno.h>
++#include <limits.h>
++#include <linux/mempolicy.h>
++#include <string.h>
++#include <sys/mman.h>
++#include <sys/syscall.h>
++#include <unistd.h>
++
++#include "../kselftest_harness.h"
++
++#define BITS_PER_LONG (sizeof(unsigned long) * CHAR_BIT)
++
++FIXTURE(mempolicy)
++{
++	unsigned long page_size;
++	unsigned long *mask;
++};
++
++FIXTURE_SETUP(mempolicy)
++{
++	int ret;
++
++	self->page_size = sysconf(_SC_PAGESIZE);
++	self->mask = mmap(NULL, self->page_size * 2, PROT_READ | PROT_WRITE,
++			  MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	ASSERT_NE(MAP_FAILED, self->mask);
++	ASSERT_EQ(0, mprotect((char *)self->mask + self->page_size,
++			      self->page_size, PROT_NONE));
++
++	ret = syscall(SYS_set_mempolicy, MPOL_LOCAL, self->mask, 2);
++	if (ret && (errno == ENOSYS || errno == EPERM))
++		SKIP(return, "NUMA policy syscalls unavailable");
++	ASSERT_EQ(0, ret);
++}
++
++FIXTURE_TEARDOWN(mempolicy)
++{
++	munmap(self->mask, self->page_size * 2);
++}
++
++TEST_F(mempolicy, input_padding)
++{
++	unsigned long bits, limit = self->page_size * CHAR_BIT;
++
++	/* The input ABI uses maxnode - 1 significant bits. */
++	for (bits = 1; bits < limit; bits++) {
++		self->mask[bits / BITS_PER_LONG] =
++			1UL << (bits % BITS_PER_LONG);
++		ASSERT_EQ(0, syscall(SYS_set_mempolicy, MPOL_LOCAL,
++				     self->mask, bits + 1)) {
++			TH_LOG("padding at bit %lu was not ignored", bits);
++		}
++		self->mask[bits / BITS_PER_LONG] = 0;
++	}
++}
++
++TEST_F(mempolicy, input_significant_bits)
++{
++	unsigned long bit, bits, limit = self->page_size * CHAR_BIT;
++
++	/* MPOL_LOCAL rejects every nonempty mask, supported nodes or not. */
++	for (bit = 0; bit < limit - 64; bit++) {
++		bits = (bit / 64 + 1) * 64 + 1;
++		self->mask[bit / BITS_PER_LONG] =
++			1UL << (bit % BITS_PER_LONG);
++		errno = 0;
++		ASSERT_EQ(-1, syscall(SYS_set_mempolicy, MPOL_LOCAL,
++				      self->mask, bits + 1)) {
++			TH_LOG("significant bit %lu was ignored", bit);
++		}
++		ASSERT_EQ(EINVAL, errno);
++		self->mask[bit / BITS_PER_LONG] = 0;
++	}
++}
++
++TEST_F(mempolicy, input_guard_page)
++{
++	unsigned long words, *mask;
++	char *end = (char *)self->mask + self->page_size;
++
++	/* Also exercise an odd number of compat words in a 32-bit build. */
++	for (words = 1; words <= self->page_size / sizeof(long); words += 2) {
++		mask = (unsigned long *)end - words;
++		ASSERT_EQ(0, syscall(SYS_set_mempolicy, MPOL_LOCAL, mask,
++				     words * BITS_PER_LONG + 1)) {
++			TH_LOG("read beyond %lu words", words);
++		}
++	}
++}
++
++TEST_F(mempolicy, output_bounds)
++{
++	unsigned long limit = self->page_size * CHAR_BIT;
++	unsigned long invalid[] = { limit + 2, ULONG_MAX - 61, ULONG_MAX };
++	unsigned int i;
++
++	memset(self->mask, 0xff, self->page_size);
++	ASSERT_EQ(0, syscall(SYS_get_mempolicy, NULL, self->mask,
++			     limit + 1, NULL, 0));
++	for (i = 0; i < self->page_size / sizeof(long); i++)
++		ASSERT_EQ(0UL, self->mask[i]);
++
++	for (i = 0; i < ARRAY_SIZE(invalid); i++) {
++		errno = 0;
++		ASSERT_EQ(-1, syscall(SYS_get_mempolicy, NULL, self->mask,
++				      invalid[i], NULL, 0));
++		ASSERT_EQ(EINVAL, errno);
++	}
++}
++
++TEST_HARNESS_MAIN
+diff --git a/tools/testing/selftests/mm/run_vmtests.sh b/tools/testing/selftests/mm/run_vmtests.sh
+index 973cb715b326..3e554bf806bd 100755
+--- a/tools/testing/selftests/mm/run_vmtests.sh
++++ b/tools/testing/selftests/mm/run_vmtests.sh
+@@ -453,6 +453,10 @@ CATEGORY="thp" run_test ./transhuge-stress -d 20
+ CATEGORY="thp" run_test ./folio_split_race_test
+ 
+ CATEGORY="migration" run_test ./migration
++CATEGORY="migration" run_test ./mempolicy
++if [ -x ./mempolicy_32 ]; then
++	CATEGORY="migration" run_test ./mempolicy_32
++fi
+ 
+ CATEGORY="mkdirty" run_test ./mkdirty
+ 
 
 -- 
 2.56.1
