@@ -1,45 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017006;
-	b=sBhdFHemqvIl+HKBN+j85EuE3oIUxcYHPO50FADluH9LfYWep6czKBJEh4D+Fe/RwpaY
-	 w67r0Kwztc3vEUsOPng01pw67wYruXtmtLGWc0uTHrhSlsOmiHd0XYFgcujOeGqbyj2oV
-	 NEuYFnqXe+w0tbL/Etevt0t0lMM4VIiEudUjke0U+sxju2ZnlPDD4wwCKiT/ajZp9z/qt
-	 44VjLApxOXnj0fdtghgs0Vsj0+NVYetTescaTgh2ZxLXkWAhaP4EFWnA7DIId0VJxqIBJ
-	 fLa05qmQA/udZgeRw81pBvftSqv9U4paNpaIVezANdTRsveAWD9kJkVY6J3/hZCBVCw==
+	t=1797017191;
+	b=T6s8uzCfPGA3zi56lobu92/sAsoqmia1x+EOFenyoRWzhp2qcl5SicgZRP6nFHPX1/Ac
+	 PzgP9fTLriwd6/FJ51lKh7NGUmlmmTflST9lfSvFu58jxY9WONPrZj1Jn2FNQQ/BbpY/P
+	 bfZ2XfelKTlugJMwicTSDlNyBawaA5EreH8j3Y/z++cPbxVMGwO2DmMJvGKx00JDtKCJE
+	 l4jgQq9B9/2lTaw/h8OJITdc7JOJ4NzIK1xyl+NqAWa2xdr2QVqhAc8PfIn70griSgBkl
+	 BTKBEicMQcYNfgA+M9n8kbL3W/oa44hOwnvOUZNyZzH6jZBpybid02CrHaKuxQzctAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017006;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=MYsjT2nt9MQpslBS1opyk2cTi139juy8mOa6ZbMAQRk=;
-	b=qdFnL6CaxUyhv2Mmh6m+zdMaC6QiPH4owSx74FyLJ4uAtzTQcB33E1TvWQIP0lLXhjdy
-	 a9soV1aghdPFWo8W2K/3wLPbFGUtHK/eRX5DJGCFmlgQtCl/HLSiBdd0xS5JFGh7e3bgo
-	 HHrCBjBjUFzzLOAy19MAna5qzDPoIFF4SPcnmuZuvo0IJFUg8BMCtuk8A3X2DomW6UV+4
-	 kHjevIvwIN3zJD4JXYeU7d8lgT4Bg04YnZWezflP+hdj8utczPuCP0Hy7ONWgi0GY6Fgv
-	 Pkb6hv/aFK7XaYT4J0Fcaja/ug3i3pBzgV9ubrBdFSVbd5lOzS4kX9pi0oS16MUC86A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017191;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=nNmZ4GbGF6roJ6dhLJK/8GGU4qG447jzZVHpj/XNeIw=;
+	b=syrqUIVLtuyWIFZXQ+uAjCrkj47+9X07U1ocHkyurqPo/4lxmChY+YlFL3M7aLYWkOwc
+	 Y1diakfXQ+Sqqp3uTDufI4FBXoTlT0DwLFuUpLW/B5uXm38GJZ4MlfWWCqHtH70TGv0wL
+	 frELaCR/KeGfLTicepjmzI1ebqUnFWt01EP5lAer/iMZIheGU3CIR2SpcVi5fYOUq7kSs
+	 dJKmCZUwiPknVoffduQvv46opqLpkOQOHPmH41t4li0ScUQTylzGQJwx/Srz6QfedN4My
+	 npcfCiUuiLic+o8dHY7jmZPGRWpYJP0PV/n2cU0WXf2rAOk3AW0yOhSwVkJsf5tb4bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtG3l9vK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PwN6dWy9;
+	arc=none smtp.remote-ip=91.218.175.19
+Received: from mta0.migadu.com (out-19.mta0.migadu.com [91.218.175.19])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 054EA606A31A;
-	Fri, 11 Dec 2026 19:23:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC18606A31D
+	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 19:26:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCC18606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtG3l9vK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F05001F01562;
-	Fri, 11 Dec 2026 19:23:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797017005;
-	bh=MYsjT2nt9MQpslBS1opyk2cTi139juy8mOa6ZbMAQRk=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=dtG3l9vK5PYWZ8kyuGWHSiTrOAOE3Ph7U9nJhvq7ZHU9fM8K3YGHrbMwOy9YxBT6H
-	 IxvwADwmznCIPk4kbnha9dKgrjrbyIq6XABv16U/PlaSfXgq0tS3AzJqMVDbn9wFAC
-	 88Q0FFXxHb06KRS/pWlPLu15ZLgjRuPaOHYI5XiCtqaii9DiIUyzpiOS/NkL9DBgQd
-	 r1/lu9Zia9Xvd56ApKr5uQ3vYhWr9uafRrSqrlMSw3uIz0MuHbclr25AFuDNtaWhlk
-	 ZMcnJh0DAZ7HxVpNso4xr1UEiSk3JNcGDiLy76J32uhS8n1kDaETiRPq3dCWmjkU4N
-	 XK09F7Frwagzw==
-Content-Type: multipart/mixed; boundary="===============8030594893520995838=="
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PwN6dWy9
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7bOVhcvdUORzAK8qYl31VcHDl/x56qV/vUlG0emsTPI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797017187; v=1; x=1797621987;
+ b=PwN6dWy9AdNWmi9UPzCptbZcofWzgSkscoWAONd+/eBPeriBwqLHnT2Kwl7ZpaP7SZFncCBX
+ AHaMTcBMYkiq86dPii53K4Dj1NJOqRcW2+HJQDKeGi/0WXa1ZCy8SOBM7PUhoPlEGouhEnEVyBd
+ HfpdgDu0vfGq7Hr0qCNfhnaU=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id db82484b9e6077f2;
+	Fri, 11 Dec 2026 19:26:27 +0000
+X-Mizu-Trace-ID: db82484b9e6077f2
+X-Migadu-Flow: FLOW_OUT
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Oleg Nesterov <oleg@redhat.com>,
+	Christian Brauner <brauner@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Bradley Morgan <bradley.morgan@linux.dev>
+Subject: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for Nested Activity
+Date: Fri, 11 Dec 2026 19:26:13 +0000
+Message-ID: <20261211192621.1056520-1-bradley.morgan@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -49,50 +66,208 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <22ffb79e72c71db55472768575773c9c72e4c50e324c63146514991e2072c15d@mail.kernel.org>
-In-Reply-To: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
-References: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
-Subject: Re: [PATCH] bpf: rename BTF ".inline" to ".extra"
-From: bot+bpf-ci@kernel.org
-To: stephen.s.brennan@oracle.com,bpf@vger.kernel.org,linux-arch@vger.kernel.org,linux-kbuild@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-modules@vger.kernel.org
-Cc: atomlin@atomlin.com,almagui@kernel.org,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,arnd@arndb.de,daniel@iogearbox.net,da.gomez@kernel.org,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,jolsa@kernel.org,memxor@gmail.com,mcgrof@kernel.org,martin.lau@linux.dev,nathan@kernel.org,nsc@kernel.org,osandov@osandov.com,petr.pavlu@suse.com,samitolvanen@google.com,shuah@kernel.org,song@kernel.org,stephen.s.brennan@oracle.com,yonghong.song@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Fri, 11 Dec 2026 19:23:21 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
 
---===============8030594893520995838==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Oleg, Christian,
 
-> bpf: rename BTF ".inline" to ".extra"
+waitid() is one child per call and thats just silly if
+you spawn thousands of the things. Say a build system,
+or an init, or a container runtime, you pay a syscall
+entry, a waitqueue round trip, and a scan of the
+children list from the head, every single child. The
+reaping is cheap, its the round trip that costs you.
 
-TL;DR: Nits only: in the BTF ".inline" to ".extra" rename, the selftests still
-use the BTF_INLINE_SUFFIX macro name and a stale "foo.inline" comment.
+So NANA, waitid_batch(), one call, up to 128 children
+back, pid, uid, status, cause, and that childs own
+rusage each. Same which and upid as waitid(), P_ALL,
+P_PID, P_PGID, P_PIDFD, all of it. Same options too,
+WEXITED, WSTOPPED, WCONTINUED, WNOWAIT, WNOHANG,
+__WALL, __WCLONE, __WNOTHREAD, nothing cut. No
+WNOHANG, it sleeps till at least one matching event
+is there, then drains whats already there. It does
+not wait till the batch is full, e.g. 3 dead children
+and a cap of 128, you would just sit there forever.
+WNOHANG and nothing ready, 0 back at once. Pidfd
+opened O_NONBLOCK and nothing ready, EAGAIN, same as
+waitid(). No children, ECHILD.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c b/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
-> index 3fde8598189f..76834fa31e18 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
-> @@ -11,7 +11,7 @@
->  #include <unistd.h>
->  
->  #define BTF_SYSFS_DIR		"/sys/kernel/btf"
-> -#define BTF_INLINE_SUFFIX	".inline"
-> +#define BTF_INLINE_SUFFIX	".extra"
+Like this, say 10,000 dead children waiting on you:
 
-This isn't a bug, but would it make sense to rename BTF_INLINE_SUFFIX to
-something like BTF_EXTRA_SUFFIX, now that its value is ".extra"?  The same
-macro in btf_inline.c has the same mismatch.
+  today, loop waitid(), one at a time:
 
-In test_btf_inline_sysfs_all(), the comment still refers to the old suffix:
+    +----------+    call    +----------+
+    |  parent  | ---------> | 1 child  |
+    |          | <--------- |          |
+    +----------+   status   +----------+
+         ^         rusage
+         |
+         +---- ... x 10,000 calls, scan from
+                   the head every single time
 
-	/* Skip ".", ".." and "foo.inline" */
+  NANA, waitid_batch(), bulk:
 
-Should that say "foo.extra" so it matches the new suffix?
+    +----------+  waitid_batch()  +-------------------+
+    |  parent  | ----------------> | kernel            |
+    |          |                   |  sleep till first |
+    |          |                   |  event is ready   |
+    |          |                   |  then claim up to |
+    |          |                   |  128 in one scan, |
+    |          |                   |  finish after,    |
+    |          |                   |  release in batch |
+    |          |  up to 128 back   |                   |
+    |          | <---------------- | [child][child]... |
+    +----------+  status, rusage   +-------------------+
+         ^        each, one entry
+         |
+         +---- ... x 79 calls, same 10,000
 
+WNOWAIT was the fiddly bit. It leaves the event where
+it found it, zombie stays, stopped code stays,
+continued flag stays, so a naive drain hands you the
+same child over and over. Batch claims in one scan
+under one tasklist_lock read hold, one entry per child
+per call, then finishes after the lock is dropped.
+Next call you get them again, thats WNOWAIT. Stopped
+and continued both pending on one child, one now,
+other next call.
+
+Claim and finish are shared with the single wait path,
+the zombie, stopped and continued helpers only claim,
+accounting, rusage and release happen in finish. Batch
+accounting goes to the parent under stats_lock once,
+thread group cputime is worked out once and rusage
+reuses it, dead children are released under one
+tasklist_lock write hold, pids freed under one
+pidmap_lock hold. Single path is a batch of one, no
+duplicated accounting logic anywhere.
+
+Compat is in there too, compat entry, compat rusage,
+built in the kernel and copied out once, x32 native
+copy like compat waitid. Series is split so the
+refactor is reviewable on its own, patches 1 to 5
+stand alone, patch 6 is NANA itself, arch tables
+patch 7, selftest patch 8. Mapped off
+fchroot, last syscall in, next number checked free in
+each table:
+
+  arch                    number   compat
+  asm generic             473      riscv, loongarch, rest
+  x86 64 and 32           473      yes
+  powerpc                 473      yes
+  arm64 64 and 32         473      yes
+  arm                     473      native 32
+  alpha                   583      native 64
+  mips n64, n32, o32      473      yes
+  parisc, sparc           473      yes
+  s390                    473      no compat layer
+  m68k, microblaze        473      native 32
+  sh, xtensa              473      native 32
+
+Tell me if I missed one, easy? right?
+
+You would be wondering why not just loop waitid(),
+thats what killed waitfd in 2009, fair. So numbers,
+not a paragraph. KVM guest on a Power10 box, one core
+SMT8, loop against batch on the same patched kernel,
+fork them all first, let them die, time reaping only:
+
+  children   loop       batch      change   calls
+  10,000     34.43 ms   27.05 ms   -21%     10000 -> 79
+  100,000    481.06 ms  342.25 ms  -29%     100000 -> 782
+
+128x fewer calls, wall time is about 20% or so at
+10,000, not 2x, wont pretend otherwise. Means of 10
+runs at 10,000 and 6 at 100,000, guest is noisy, I
+can share the raw runs. Profiled first btw, function
+profiler on reaping only, release_task was about 60
+percent of wait_consider_task time, thread group
+cputime got worked out twice per child, and every
+child took the tasklist, stats and pidmap locks on
+its own. Thats what the batching above is aimed at.
+Selftest passes 8 of 8 in the guest, twice per boot,
+two boots.
+
+Guest numbers btw, not bare metal, host never got
+rebooted. Stock guest looped about the same, loop
+didnt regress or anything. Numbers are exited
+children, stopped and continued go through the same
+drain, I dont have separate numbers for those.
+
+CLONE_AUTOREAP is not this, that throws the status
+away, fire and forget. This is if you need the status
+and rusage of every child, fast. Liveness only, you
+already have autoreap and PIDFD_GET_INFO.
+
+io_uring then, IORING_OP_WAITID is one wait per
+request, same as waitid just async. Batch op on top
+of that is the other shape, tell me if you would
+rather have that. systemd, crun, build systems, they
+arent setting up a ring just to reap children, so a
+plain syscall has a case. Or something.
+
+Entry is four plain fields, not a siginfo_t, no uapi
+header uses siginfo_t as a field type and those four
+are all waitid() actually reports anyway. Want
+siginfo_t per entry, I will change it.
+
+So.. syscall or io_uring op? Plain fields or
+siginfo_t? 128 the right cap? And holding
+tasklist_lock for writing across releasing up to 128
+dead children, is that too long a hold, or fine
+since each release is the same work the loop did
+under the lock one at a time anyway?
+
+Selftest in patch 8, 8 tests, exited, stopped,
+continued, WNOWAIT, mixed, bad arguments, the lot.
+
+Bradley Morgan (8):
+  pid: add free_pids_batch()
+  sys: add getrusage_cputime()
+  compat: split compat_rusage_convert() out of put_compat_rusage()
+  exit: split release_task() into pre, locked and post
+  exit: split wait helpers into claim and finish
+  exit: Add NANA - Notification Aggregator for Nested Activity
+  exit: implement waitid_batch() on every arch
+  selftests: add a waitid_batch() selftest
+
+ Documentation/userspace-api/index.rst         |   1 +
+ Documentation/userspace-api/waitid_batch.rst  | 112 +++
+ arch/alpha/kernel/syscalls/syscall.tbl        |   1 +
+ arch/arm/tools/syscall.tbl                    |   1 +
+ arch/arm64/tools/syscall_32.tbl               |   1 +
+ arch/m68k/kernel/syscalls/syscall.tbl         |   1 +
+ arch/microblaze/kernel/syscalls/syscall.tbl   |   1 +
+ arch/mips/kernel/syscalls/syscall_n32.tbl     |   1 +
+ arch/mips/kernel/syscalls/syscall_n64.tbl     |   1 +
+ arch/mips/kernel/syscalls/syscall_o32.tbl     |   1 +
+ arch/parisc/kernel/syscalls/syscall.tbl       |   1 +
+ arch/powerpc/kernel/syscalls/syscall.tbl      |   1 +
+ arch/s390/kernel/syscalls/syscall.tbl         |   1 +
+ arch/sh/kernel/syscalls/syscall.tbl           |   1 +
+ arch/sparc/kernel/syscalls/syscall.tbl        |   1 +
+ arch/x86/entry/syscalls/syscall_32.tbl        |   1 +
+ arch/x86/entry/syscalls/syscall_64.tbl        |   1 +
+ arch/xtensa/kernel/syscalls/syscall.tbl       |   1 +
+ include/linux/compat.h                        |  13 +
+ include/linux/pid.h                           |   1 +
+ include/linux/resource.h                      |   2 +
+ include/linux/syscalls.h                      |   3 +
+ include/uapi/asm-generic/unistd.h             |   5 +-
+ include/uapi/linux/wait.h                     |  15 +
+ kernel/compat.c                               |  45 +-
+ kernel/exit.c                                 | 770 +++++++++++++-----
+ kernel/exit.h                                 |   5 +
+ kernel/pid.c                                  |  49 +-
+ kernel/sys.c                                  |  19 +-
+ scripts/syscall.tbl                           |   1 +
+ tools/testing/selftests/Makefile              |   1 +
+ tools/testing/selftests/wait_batch/Makefile   |   6 +
+ .../selftests/wait_batch/wait_batch_test.c    | 327 ++++++++
+ 33 files changed, 1126 insertions(+), 265 deletions(-)
+ create mode 100644 Documentation/userspace-api/waitid_batch.rst
+ create mode 100644 tools/testing/selftests/wait_batch/Makefile
+ create mode 100644 tools/testing/selftests/wait_batch/wait_batch_test.c
 
 ---
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+Thanks!
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48853174598
---===============8030594893520995838==--
