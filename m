@@ -1,92 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797012702;
-	b=2ZpOZqVdbdusGcDvCVg2bBFdC6myxtDGK7MX3pM5yQx8o7j/5ftuTDuFL6ikGeThT0lZ
-	 nfNGrBgwtcr+/HxbzjFoVApv63/aL1rp2EGfBsf6S34fEp1YvRXQXQqyIoiu8VRMW1oXf
-	 p8m3Nl7JZYS5Og4+5HzEDWbOC4d5vST8fnzAg0lBupNP5+Tnm6KTSy3rhITnfsMKM+pgd
-	 k7Hlgl3JNljMpP0K374mZ3IFqF3zShIjs8s8Nh7AZCy3bEkGsDIPVVL5BdSZIRIJBpMYl
-	 XpAGmE3LvGS+zhnCud1k9ED7liqMApT68sB2PY8rB3P+vXn3z4XxbPOCfCeRspHDX0g==
+	t=1797012797;
+	b=YaaKpGkPQY1URrsRNF5DYPcQJh2b1ZMTjdpEXgLuE+gbLwJOJwzLbCzMXCjyn2tH/imn
+	 wTs4y5+QZN/wqGrC7v0x0qzBl5a2vjv6g3MIDoRDtNAPqUIGyBg775BG/huE+TV4kIEtR
+	 vIryzlZQG9hzWANLHi8n8fRnKIMxjXROkGNXtqqe15hK0xaMyqGxuEKxbSzHet35wQlc8
+	 ym2/gCsIAaMwqusheBZ9zm8F4B0mkzv0bmWwiuY37AnZJ6epwKeLlvSkLOS1F8dkmb+rP
+	 +G8BnvNYe8S8csNb/0z7b4r/Exilj627WUVG41yWOGACzIUUOrFSErZbTH/BXQX/69w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012702;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=FkD3lS4AZVo8CI9hkyQXHAy8biy5LLhJWlcJLYMwClQ=;
-	b=uRsoldAxS/1hiCF7e0GfPwjGrijLOx2I++s1p9imIDkFAZnUIq3+cgbwFjVLiOIOBFke
-	 qTQwoZS4E5uziBStDAHaKd31UbqbUaRFShpEWZBbSPceky8UsY4E+rYmA5pply7UH0iFK
-	 FR7VS3SZDx+OG/KtcauEuBDhx2rELIp9v5jE3HjOF7JO6ozGJ6zQtsgLLsH4Xq8dOSHS5
-	 nQYgVvpkRvn2OusJWaw1Wth42e45ciCv5eqLC2O2mCOmtXLEm14bUljBLw/ykjYHUQ7oa
-	 SpmQC1hRP5ufX3PoJ1RFdDkhAvMG30H/VMAwgtbj8oLJXxmXIw4dMi4ZYmckeTDw/FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797012797;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=MCOfG9ki+cMhpXmsZGj6AfW844sxz31EKmg/Taza5E0=;
+	b=H8RchRfCLBBsqZi/aHh0MF1cCXZkUugHW7gtVI0snwsY5TJkRAVZxwUAact07QkihmwA
+	 Uwqu49fbKeRGNFzpokLTQDXp0KmlxwBRhTAZWTXGsWeOdayJAp9RS7qeMjZnx1V7hb3/6
+	 r069xLr9YhUkcoaSyssGOz6v1SIL/Ri7Uyk7DjdOtesBFZuCJWOPf4GtTYyF/s9+mdMOC
+	 4fxapbZXvex4JCHqz5nEOhaFM9YJ/9yHWBAiBHiMREY1ti/6UHVuIPLDI6O/pQmjt/BhX
+	 YJFLLeLHNFFiY9UrsLWTT3DWFKyLPdCNtoM6a9LsMoEn3vYzU6VCDJW1sQO1hzlZv+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hJNe67Je;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Ex/17GSM";
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AAD3606A31A
-	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 18:11:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AAD3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 454CA606A31D
+	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 18:13:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 454CA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hJNe67Je
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797012701;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FkD3lS4AZVo8CI9hkyQXHAy8biy5LLhJWlcJLYMwClQ=;
-	b=hJNe67Je7Rk867qxL4nGcdMfE8qYUMIHnLWlEke/fWTAMQWWyWc4hPEWrJL68aYWpo72sY
-	qygFCMTFgVHdHTgnEJUF8hoMk+PdHTceievVe4WOHCvtqaz+PvsOYDcigGxHv+wtnZjZN9
-	I33QUxLtpWbshEMXp1QjbBZD1VVdvk4=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-187-_fVMzo62P3-ubBAXGKPh8Q-1; Fri,
- 11 Dec 2026 18:11:34 +0000
-X-MC-Unique: _fVMzo62P3-ubBAXGKPh8Q-1
-X-Mimecast-MFC-AGG-ID: _fVMzo62P3-ubBAXGKPh8Q_1797012691
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A30111955F73;
-	Fri, 11 Dec 2026 18:11:30 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 53D651956086;
-	Fri, 11 Dec 2026 18:11:23 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Cc: Sean Christopherson <seanjc@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Jon Kohler <jon@nutanix.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <shuah@kernel.org>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Chao Gao <chao.gao@intel.com>,
-	Maxim Levitsky <mlevitsk@redhat.com>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Panayotis Katsaloulis <panayotis@panayotis.com>
-Subject: Re: [PATCH 05/10] KVM: nVMX: Shadow supervisor shadow-stack control of nested EPT
-Date: Fri, 11 Dec 2026 19:11:18 +0100
-Message-ID: <20261211181122.1179653-1-pbonzini@redhat.com>
-In-Reply-To: <20261204-nested-sss-v1-5-57de06f58b2b@reusswig.codes>
-References: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes> <20261204-nested-sss-v1-5-57de06f58b2b@reusswig.codes>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ex/17GSM
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f47a869962so5204905ad.3
+        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 10:13:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797012796; x=1797617596; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=MCOfG9ki+cMhpXmsZGj6AfW844sxz31EKmg/Taza5E0=;
+        b=Ex/17GSM+zZvXqF60vo7R0yzEnOaQOvZ/nSUW53EVoc+wTkDxq1Ett1dWNxNnRD5yQ
+         g4B8LuTSJOSKmLIRYrSBFOGLxrIcGFPlbd/quUO+UM8Q+bkm94VyxW6NkjXivBZDt9X8
+         lzL0xpxfM59moMTce3ODsesrsVhBeJRn2432VTZ3Kj5zTtECooTLuD4ocTNYf4Oa1WgX
+         0OBblhNleDTcugaseYVpHc4qziH0A/x5mD2h9TFWymo2T1/bP8ZGhQc2fZ1bbHUE6BWi
+         V6X2gzpvkbHO/oC7bQS6LpO/hdzv6c0PmPU/JrBwYbT/eXZPmTdfzOzfL/+WkoMmPxzF
+         /REQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797012796; x=1797617596;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MCOfG9ki+cMhpXmsZGj6AfW844sxz31EKmg/Taza5E0=;
+        b=YacQO03u8U+MoKv0XLWkYXA1r8ntTWaICjlf4uEAM42A0BN0g/HgAN7OsdXTgrPDCp
+         ytppBJQ+m0FLxuzPwQ5UBknygFRGKJfpTfFbiYpFgkXwH0hjo3cbqSml1jbvPs0DDXWA
+         hDrV8LYBqTTFh+UzGA/vvk8YXml0kbWAvpRJYZW4+Eym5qOE83gedyTRzPvqXfk3eSps
+         nVDFpLfa0mCCJtuVQoYTBst4V2JpxAsZtUQGtQg+7p+YlxNUqqbgMAOX6rQHJwb3iqil
+         nnXukj3CcS4xirkHN3uwyvJjzoI1nlj4h6CT738v4+0UA5o173eq0LMvFSztQuXUmDzx
+         T4WA==
+X-Forwarded-Encrypted: i=1; AL+hErGVrk/1syXz4atRqXc+6gV2e4MuZTUKT5kP9vs/AJotWhDZojFfxhXuUoc5q0Uue/5CUp2PPK97bEV59aJZ5vE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGjF7zkHPvGFPx3V4lQSNEFhR1TvkwDDUe8rDoafB8Ylafz+3/
+	uY6l6DBJMfTYEhbBue/WL3E9/KCDS84YIQiUzUaFF9BB8xDt0PKfTG+WUoRnYRegBA==
+X-Gm-Gg: AZFdTZd7LrSjA8tAhZEx4DxQAe+fNasCCleMUliyil7AlnwY0krpy5V0CkdvBuipYKw
+	zW3VSBqSsmkqJbH9pLlV8sYyZh9OyBAx7E+m2ndCMcFIL/hImd+DXmEP97vWmYoQqJCOM70NRPz
+	8dZ0RumtpS3oLLVW8J7FvFG8P/UJYfkwhINS85x71aELRxb/PUvRsYC7is3e920Nwi3PHdttgr4
+	9zvK7UoEC51ifRu6RE1VL9ba0zOjY2kmoahoJGKyimGoACOC8/P1oUUqKNFXqP6IDgXnp0oYoBx
+	VIXdqMOaLLrjGThVtwB5qAuf7KcKG/t/kfWADxAt5LJjJTEpp/j4V3rdV2tZkZlfRSoKPo89o+f
+	wI3f7klhKLlFClzaIEn5olOW6tptqmo8BNFXy2P1p5KMUY2JrXdDLJG2/70kPbx/VKdS1fzIGAR
+	h/2Yw8/cvf5g5oP2lwpH13QT0hHltwexomnAXrnrAdQd9iW38BrBLERRp9ji30gE4Hy9kC0K1Bl
+	dAjnSMUpRlht1LQfZQdgAlhP9/sHNR8y5HGU7+6xjtR+SxevJfPO5XF18m4tILw6RMd7HeJG8B3
+	KsICxBBrvRyHwMbxZsDS5y4+q1luF5lbBsTT+VzMNMKeSAD3/MOKSqCee4YeN5s9pcOxwcRNCab
+	xdI9lSnfLnw==
+X-Received: by 2002:a17:903:2b0c:b0:2f0:4ebf:84e5 with SMTP id d9443c01a7336-2f47bc42876mr39937765ad.45.1797012796141;
+        Fri, 11 Dec 2026 10:13:16 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d8d0511sm23776465ad.5.2026.12.11.10.13.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 10:13:15 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -95,153 +88,67 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Date: Fri, 11 Dec 2026 10:13:14 -0800
+Message-Id: <DNI3VD8KKTYH.OUB0S41QAKTU@google.com>
+Cc: "David Matlack" <dmatlack@google.com>, <kexec@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+ <linux-pci@vger.kernel.org>, <linux-riscv@lists.infradead.org>, "Albert Ou"
+ <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, "Alex
+ Williamson" <alex@shazbot.org>, "Bjorn Helgaas" <bhelgaas@google.com>,
+ "Jacob Pan" <jacob.pan@linux.microsoft.com>, "Jason Gunthorpe"
+ <jgg@nvidia.com>, "Josh Hilke" <jrhilke@google.com>, "Lukas Wunner"
+ <lukas@wunner.de>, "Mike Rapoport" <rppt@kernel.org>, "Palmer Dabbelt"
+ <palmer@dabbelt.com>, "Parav Pandit" <parav@nvidia.com>, "Pasha Tatashin"
+ <pasha.tatashin@soleen.com>, "Paul Walmsley" <pjw@kernel.org>, "Pranjal
+ Shrivastava" <praan@google.com>, "Samiullah Khawaja" <skhawaja@google.com>,
+ "Shuah Khan" <shuah@kernel.org>, "Vipin Sharma" <vipinsh@google.com>,
+ "kexec" <kexec-bounces@lists.infradead.org>
+Subject: Re: [PATCH 01/18] liveupdate: Export symbols needed by modules
+From: "David Matlack" <dmatlack@google.com>
+To: "Christoph Hellwig" <hch@infradead.org>, "Pratyush Yadav"
+ <pratyush@kernel.org>
+X-Mailer: aerc 0.21.0
+References: <20261202003955.3607156-1-dmatlack@google.com>
+ <20261202003955.3607156-2-dmatlack@google.com>
+ <aw_GRSQ9qoLhShG4@infradead.org> <DNAF5ARP5PDX.U9IPGTUI5XB0@google.com>
+ <axEgAvVcYmO606II@infradead.org> <2vxzzeumtyul.fsf@kernel.org>
+ <axwgO_o0CmKt5Tiu@infradead.org>
+In-Reply-To: <axwgO_o0CmKt5Tiu@infradead.org>
 
-On Fri, 04 Dec 2026 00:49:18 +0100, Dennis Reußwig wrote:
-> +static inline bool FNAME(is_sss_access)(struct kvm_pagewalk *w, u64 access)
-> +{
-> +#if PTTYPE == PTTYPE_EPT
-> +	return is_ept_sss(w) && (access & PFERR_SS_MASK) &&
-> +	       !(access & (PFERR_USER_MASK | PFERR_GUEST_PAGE_MASK));
-> +#else
-> +	return false;
-> +#endif
-> +}
-> +
-> +/*
-> + * Return ACC_EPT_SSS_MASK if @gpte grants supervisor shadow-stack accesses.
-> + * @pt_access holds the ACC_* permissions of the non-leaf entries above it.
-> + * Bit 60 also allows shadow-stack writes, so it is withheld from leaves whose
-> + * Dirty flag is clear unless @dirty: the first shadow-stack access then
-> + * faults and the walker sets the Dirty flag, as for writes.
-> + */
+On Fri Dec 11, 2026 at 8:09 AM PST, Christoph Hellwig wrote:
+> On Thu, Dec 03, 2026 at 10:58:26AM +0000, Pratyush Yadav wrote:
+>> >> it, since that's how drivers like vfio-pci are expected to preserve
+>> >
+>> > The main concert is adding it without a real user, which is a complete
+>> > no-go.  But even with a user like vfio-pci (which should have been par=
+t
+>> > of the series) this looks dangerous enough to not be exported globally=
+.
+>>=20
+>> Why do you say it is dangerous? What's so bad with modules being able to
+>> register with live update?
+>
+> That you can now persist arbitrary state for every piece of loadable
+> code.  This includes every bit of malware.
 
-The dirty parameter is not needed if I understand correctly.  Here:
+For this series, I'll drop this patch in v2 and make the test driver
+built-in instead, as drivers/pci/liveupdate_test.c behind a new
+CONFIG_PCI_LIVEUPDATE_TEST option, so the selftests won't need any new
+exports.
 
-> +	if (!dirty_fault) {
->  		FNAME(protect_clean_gpte)(w, &walker->pte_access, pte);
-> -	else
-> +		walker->sss_access = FNAME(gpte_sss_access)(w,
-> +							    walker->pt_access[walker->level - 1],
-> +							    pte, false);
-> +	} else {
+This patch is also part of the VFIO [1] and IOMMU [2] Live Update
+series, where vfio-pci and iommufd need these exports. Is your
+preference to use EXPORT_SYMBOL_FOR_MODULES() there?
 
-walker->sss_access was already initialized and the only difference
-is dirty == false; so is this the same as
+On the concern itself, couldn't a malicious module that is already
+loaded corrupt the next kernel with or without Live Update, e.g. by
+modifying the kexec image in memory? And that is a broader attack
+surface since it affects normal kexec (withou Live Update) as well.
 
-	if (PT_HAVE_ACCESSED_DIRTY(w) && !(gpte & PT_GUEST_DIRTY_MASK))
-		walker->sss_access = 0;
-
-?  If so, perhaps you can start by simplifying protect_clean_gpte's gross
-bit manipulation and inlining it:
-
-diff --git a/arch/x86/kvm/mmu/paging_tmpl.h b/arch/x86/kvm/mmu/paging_tmpl.h
-index 05d7c6b681bc..43817e58c9a7 100644
---- a/arch/x86/kvm/mmu/paging_tmpl.h
-+++ b/arch/x86/kvm/mmu/paging_tmpl.h
-@@ -107,24 +107,6 @@ static gfn_t gpte_to_gfn_lvl(pt_element_t gpte, int lvl)
- 	return (gpte & PT_LVL_ADDR_MASK(lvl)) >> PAGE_SHIFT;
- }
- 
--static inline void FNAME(protect_clean_gpte)(struct kvm_pagewalk *w, unsigned *access,
--					     unsigned gpte)
--{
--	unsigned mask;
--
--	/* dirty bit is not supported, so no need to track it */
--	if (!PT_HAVE_ACCESSED_DIRTY(w))
--		return;
--
--	BUILD_BUG_ON(PT_WRITABLE_MASK != ACC_WRITE_MASK);
--
--	mask = (unsigned)~ACC_WRITE_MASK;
--	/* Allow write access to dirty gptes */
--	mask |= (gpte >> (PT_GUEST_DIRTY_SHIFT - PT_WRITABLE_SHIFT)) &
--		PT_WRITABLE_MASK;
--	*access &= mask;
--}
--
- static inline int FNAME(is_present_gpte)(struct kvm_pagewalk *w,
- 					 unsigned long pte)
- {
-@@ -491,9 +473,10 @@ static int FNAME(walk_addr_generic)(struct guest_walker *walker,
- 
- 	walker->gfn = real_gpa >> PAGE_SHIFT;
- 
--	if (!write_fault)
--		FNAME(protect_clean_gpte)(w, &walker->pte_access, pte);
--	else
-+	if (!write_fault) {
-+		if (PT_HAVE_ACCESSED_DIRTY(w) && !(gpte & PT_GUEST_DIRTY_MASK)) {
-+			*access &= (unsigned)~ACC_WRITE_MASK;
-+	} else
- 		/*
- 		 * On a write fault, fold the dirty bit into accessed_dirty.
- 		 * For modes without A/D bits support accessed_dirty will be
-
-(separate patch) and build from there.
-
-In general, it would be better if possible to drop walker->sss_access and
-gpte_sss_access().  The walker operates by mixing the ACC_* bits (allowed
-accesses) with the PFERR_* bits (access kind), so for example you'd have:
-
-  const bool ss_fault = access & PFERR_SS_MASK) && !(access & PFERR_GUEST_PAGE_MASK));
-
-and it would be __update_permission_bitmask() that adds VMX_EPT_READABLE and
-VMX_EPT_SSS_MASK to the mix.
-
-One problem is that then PFERR_SS_MASK is not contiguous to PFERR_FETCH_MASK.
-For this reason permission_fault() probably needs to have its "index" computation
-use a new bitmask like
-
-  #define KVM_PF_WRITE_MASK      BIT(0)
-  #define KVM_PF_USER_MASK       BIT(1)
-  #define KVM_PF_NOT_SMAP_MASK   BIT(2)
-  #define KVM_PF_FETCH_MASK      BIT(3)
-  #define KVM_PF_SS_MASK         BIT(4)
-
-instead of somewhat abusing page fault error code and PFERR_RSVD_MASK.  This
-new bitmask is shared with update_permission_bitmask().
-
-Then the bit manipulation code in __update_permission_bitmask() grows something
-like this to track SSS faults:
-
-  /* Faults from accesses to supervisor shadow stacks */
-  u32 sssf = 0;
-
-  if (ept) {
-     ...
-     /* Require bits 0 and 60 to be set for supervisor shadow stack accesses.  */
-     const u32 sss = ACC_BITS_MASK(ACC_SSS_MASK);
-     sssf = (ept_sss && (index & KVM_PF_SS_MASK) && !(index & KVM_PF_USER_MASK)) ? ~sss | ~r : 0;
-  }
-
-  ...
-  fmt->permissions[index] = ff | uf | wf | rf | smapf | sssf;
-
-corresponding to the permissions check
-
-	if (!is_ept_sss(w) || !(gpte & VMX_EPT_SSS_MASK) ||
-	    !(gpte & VMX_EPT_READABLE_MASK))
-		return 0;
-
-You need to increase the size of fmt->permissions to u32 (accomodating
-for ACC_EPT_SSS_MASK - which I'd rename to ACC_SSS_MASK as above) and
-the number of items in the array to 32 (accomodating KVM_PF_SS_MASK).
-
-In walk_addr_generic() I suspect gpte_sss_access(), once the dirty argument
-is dropped, can be merged with gpte_access():
-
-  /* Pass pt_access in order to set ACC_SS_MASK.  */
-  walker->pte_access = FNAME(gpte_access)(pte_access ^ walk_nx_mask,
-                                          walker->pt_access[walker->level - 1]);
-
-Out of curiosity, how much of the series was written with AI assistance
-and if so with what model?  If you used it, I would have hoped it to
-fare better... or perhaps the MMU permissions are the last bastion. :)
-
-Paolo
-
+[1] https://lore.kernel.org/kvm/20261102153656.1431701-1-vipinsh@google.com=
+/
+[2] https://lore.kernel.org/linux-iommu/20261123044949.3610702-1-skhawaja@g=
+oogle.com/
