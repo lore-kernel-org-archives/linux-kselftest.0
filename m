@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007138;
-	b=wfSnHeLJ/JdsS90XcM6zR5pmREAho4a/8i3p2X+1IyAtkViXsUYDLo9xR7PcS8POsfzt
-	 XBrFRV6weBJ09hvqNXd8GmfkbjNl2YKXJDgtG2NDbb2MpafxhwrNbEz+RD9/SXr4QcsK4
-	 1p3ccF0/0LUvIY/EQVu3ebUwTA46CgeHPq1Fx14uJ47ah6VAPxkhJGb7bM3mCmLoRnV6c
-	 vg7Y5kBPZQfqDVXs1pUQUPSQH6QaGwIWTch39/qzCCLQE/ga++jDZQdZPN509jO+ltl7u
-	 oWYC9lg4WF5aA8ydASzFpqP8XyehPnXXmAnXzmxDfyVuCqAqYC/AzTgEAfgtidiD4wQ==
+	t=1797007139;
+	b=U7yAUGDc0/9hWat7vhs4o7BRLWC63c9sxLk5i+G3sEfJGv87sxE6YLlB1sU/aqcHbopd
+	 2Pc7Vg5eZnbC2N2wPwEGnbHrTk2pbofse3X3LF95BhA2c+bnj4UgHNhGHNMYgNkRu2I5Z
+	 VfvyVTaXk1mIjbzeECCT3kKyXavhLP1STEQUXP3MFE29Fq4xe+Quq0AddsVmTLQU6SZXK
+	 2CDbIX82Tz/GiN61M1R75sH8c4Q8Daj4z0hzuLPyncfRCjJoKKXRXkrPUTsqucKm3+lDE
+	 34WfckfJwCeSnHkASPKJ0428IWW7IftTe5p1MaPb8dfeADLPGkM+DlIVulk3F9iAeKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007139;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=4UrVTGaoZmjBd+GPxCSZo1lCzOos90dqYteIX3y59eQ=;
-	b=rsJEtF97Q1QFahZmUSPAHAXwL/5hYPYzMDHQyccXaddoN3uj6QqbkuzMzFBh8oUUakWd
-	 0Z33dRw2eoCfM15m8kv2t4+ORdIfmJwz9EWhviNrRJClisQ5/RZquEVf23W6Aetg6d4rz
-	 Dv6BGrswlW8lanv0LWh5f4L+x+S3vWWLmBxdzDV7+YdNgll/+CEY4IkiMEYsjmOWs5ZXx
-	 ww17PLIoy+Tx2qZmtNTKaiyHYhCnBfaXH5WeyzOkciNiidAFocRYY+FvcXG59388Tt550
-	 XoXbwb6P1LNp7mY5+gjNbRrSW7VJzxE5VKo9KGeYpoSxDrm0F1jFtibMDNYh1ez3F/Q==
+	bh=QO/pw/IBjZ+7nTLyHr0S1xFR+UV3FcxAtEKiGlgsNYA=;
+	b=GbCJmuP2KC+4gB63JRisOBxbkpBHIPfnFkWWj62CJ5GOtctR/lkAa77C8t2fRzSg9MAe
+	 DYOspFDkAPUuMpmxW106BM9Y1X+J3jNGJcqjMrbgTa10JwCdkfxtTSTsnd/odfwJSV+Gh
+	 DAzOXuRGgRhgh8R3Kas9cDHj2KvBwaxzazDeUEMRYIhRSDXquf3TiPXqR6NAQTIWzpKAh
+	 vc7MB2XQ9at8qiNHwE2BQ4DqYCXmKFrT7FNxUSCf4TEOR0xu1cHkfQvFO9OIy04Y8O+ES
+	 jRw7KB6usLgD+yqwmnjH/owo2QFanxLYOWzQ3lxrz0yrN0XPsVhWGakbgHMh3377GuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=WoAi+evE;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=noJdSuCb;
+	arc=none smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CC4E606A335
-	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 16:38:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CC4E606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7A6606A33F
+	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 16:38:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE7A6606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=WoAi+evE
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55e5a699464so13262981cf.3
-        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 08:38:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=noJdSuCb
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-921d4d38913so10959936d6.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 08:38:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797007137; x=1797611937; darn=vger.kernel.org;
+        d=gourry.net; s=google; t=1797007138; x=1797611938; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4UrVTGaoZmjBd+GPxCSZo1lCzOos90dqYteIX3y59eQ=;
-        b=WoAi+evEKrmoLZlxannfMZy1qty7S6d7esaP3K6rAe1OUw/9rwZNKc/KH3f9lrUBjK
-         9gFyTdPkgqpYaIw8kJXsKjj5MRm8zkWjDGFhCLi0BL8080fpNrSm2qwCj++ChOAT2e+4
-         XHkeSejPKJ1h/V5CWc8qxrQpr/8bYxFgkL8uxa8ndUon01NcA5klxrl65KQrq8W+94p2
-         2J/xBSaCocTtCB4NNsyNu/pZUiwYwx+2We64Yi/ZqagmEWlRsuYlurayALbBfzD0mFn0
-         F/xWlm+33yxrZ6VJ+MkmuYXtQit0zTNlvOYnRYXYSlrOyTZaoptJGcPGsFQZfcz9qCQQ
-         iu8Q==
+        bh=QO/pw/IBjZ+7nTLyHr0S1xFR+UV3FcxAtEKiGlgsNYA=;
+        b=noJdSuCbdwObdvNKD5i+y3rP2gYPmPFyn2B/R3ab2cyXN/ndwEcR9d3b+QXC6NKuvx
+         5OTSoKOKkXxZP3nCtxxjyvDrhXhWLKAG4BZuDMxZjzsD+8m6HQyAT/f47WhFoB63/1gT
+         3z7H62daOXDI6wDE6a3dnTOMfXSQQeIh4jETHrl92XZP+k5bkVXBuZ1eJG0M98NCBCj2
+         xv9ZJ2nQaRTbwZYBNUa8vSQ4YYEgZlxRwaJJwFd3BBdh1rI5/2meU77SyplBmHKYohYG
+         7SEmHzZ6Oixm3ovhmE5iQe93QW9eei79zI0jZ/vfb6LaRWQtJ7BXnDw1xsvfiL+0xF1w
+         IKpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797007137; x=1797611937;
+        d=1e100.net; s=20260707; t=1797007138; x=1797611938;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4UrVTGaoZmjBd+GPxCSZo1lCzOos90dqYteIX3y59eQ=;
-        b=mzul5fGcN0q4tAl6O6Io4LTy5wrFdfB9CfPGH1b3orXHkpu/DL6OztIgIBjlVTTo2K
-         T3Fm+LaWXBEvirqpDG6ThB60LfGrI5j6qI9WUvL7c0LVN5HgH0lxBH9bOPiUl0XGOOe1
-         82JmV5L07slveq8u3+TnHZ6E3mliWL9YyPC91baALcRe+wiQAUkiNusz40cgWPS2bK0x
-         avP81QdCBtr8J02aHfN85OD7PA4b77AJXJwfUQ3WNwuzqJ4pW1egAP3yJYRyrUBIRRbZ
-         4slB6opWpbMxqhAl37i+oh65/qtfG/VjOQVIff64L6oaNadoDOWwp4KDil8QdP6p1lge
-         8cog==
-X-Forwarded-Encrypted: i=1; AL+hErHPJoYTZJ+RghMBfixW+s51QR0wLQzt48UAtff53tUX6doofvZhxASoEVJ8KgfqRWtx7ZHWw0XKI7iT0qrJt9s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z86pr1B4kyOPpMv38o3F/kxF17nDyn96Df8sJcITGKK1YLjIcwA
-	8eKdutQ/EfPPQ2lWxcnUBZaE4MO3UyeSrWKEIKhKO420q7NlWzQaOheJaRwLrjCDAWY=
-X-Gm-Gg: AZFdTZefs9hnh31f2Wqar96/OJBJJ75ogQ2LzWw9YgcLrvypdUEAhCd4nn4B3Mw9T5N
-	7+ANlaCYLjMeIkl8vaQO1l8eGT5Wbbu/HQFkw9JXKCQ4putSvPHDpwaPsde7JvkmhQ6Vd+yEOoV
-	aw93EFPMhqug2vOqLPIqXo3pHX82HGwWuiq/zS6E+R80M6xvk7Ka5IFSun7IaRXfic+tz6LYxnN
-	n91IMsf2Je1ZvTHApkOFr/QdnIa8oI2ORreVXqmxSnZiFsPH4XTAeRKb8aSuvCAziI0tehvlZAP
-	koFDyHOntH1jQmskJZkvAcJmt6xRy/wkZinRU7vZKCRk2yMivbVzpRi7xb6COj7ES+iFFaSDfxH
-	VACCHEXdBDoP4kwp0rQ149SQvIcrUPmxjbAdTYnIz3y1HGjY0MVBdtheGPq8o9yovVmhaoySic6
-	IFZ2tzvc4u0bQYCz0LK+l+JGL81RqQVR4dRnwypqN3KP6hMzWe3DYAGAAlFfuRb7W375zEo/0Vp
-	TAgTXew7Dz4fsQM+ANt8+zv19SE1nD6kRhrqEMNbvTGcrspGlfX0Gk8JPE3NKMkr+QpwOxiBJ5H
-	BCU7Uw6DAm2M2AsOH+TjTAzbGivQYdOybGz7Ue/P+fBPDbAlZzkraSRT8JwafhiqFdvPm7GJ1NW
-	GDOFusbw=
-X-Received: by 2002:a05:622a:a882:b0:536:e29:e774 with SMTP id d75a77b69052e-55e99175967mr55150951cf.77.1797007137075;
+        bh=QO/pw/IBjZ+7nTLyHr0S1xFR+UV3FcxAtEKiGlgsNYA=;
+        b=oPoaSQpwqlyXohkI8RB1hNa2o3y3ua9IPGnrZfShZKxxZw91DHq/LR/pS5YBrrkPB2
+         ZHtSew//iyAJogg7Nyyq+rP45pFuH6tnm836QfsAbg88jXszHAFCur5VLmKO0oVjYM89
+         ebINUdqfMjciHPeeGIX565IrD3vfAbcrIMDbAr6+17ouT4KtF21zN1/2d41vFEeNCP6D
+         Ud7WY13aZRgZA2BbvEYp9Vun88X7GajJ9ckpKJ7HKu5sL2eDRNsc8hiNiTXMtXybS+vz
+         A0togA9xC5KxFW7wCHnFCxC5Rh3Q+B7d00gWZJ3K764ZsnAOAYoyXKmD/82PekSPBzOj
+         OlZQ==
+X-Forwarded-Encrypted: i=1; AL+hErFk3LtS+ThBl4IdIFmc0MfAu2SSMBYdW8kIhkiJQ97fbjwIozTJehui6p84menoei6H6eXUk5s1Uu6jRxQLMVg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvwAiu6zEyAeij6aqJkSCnBFyRn+ueGzmTzOIHD53mrVjT0D8B
+	FQmluBni6+/yU0c2KkWiBP1kYEipzY20vmMTBPeOnwSaHoE5iw6bzRjW1xFdUCP3klc=
+X-Gm-Gg: AZFdTZeDviU15gzG61PH+d3ik/TQ7zCgM8MiEaqTaJkG34n9UuyYUMITbPu5QlQl8fR
+	Rbmh+0bMNK9G7uohDqpAWq0OdJGE5Ld0cICCc44zZOmYutPjq6+FVZi51Zio1sFIjci7qBsb4tB
+	Du5Z08N7/cq1+duYW2E6xHdmSNnuIkfHYXZrMX2Q0YhjKL3JP1/1KmJUbGLJfxyvK3A4t0Vtc6H
+	s+3XMwjr1ywSZZVISjDdKyWAaQ4yehEpPmQ1m/kCZlHh4OxWIjN2++71Fqb+OIQ+/EflHU7VfYh
+	OLkYqQoxM5iozw88KK2rv3vk6W8GC4LI3m3pinmxuI0QvUaRG26pjTYH2bsAGvBim6EUEoTdG+7
+	ZzSvbllzIzL0sQUtB2yYRlMxSbtf/2f0YaWKV6hN+BsD5UkodXx+7COhH8O+9u6lxGRyZH0E2O5
+	VSJ0eqGFlcDp2ryENj5vfsFScxIbkGoC7lS7kCnwHgB7QimHG0I2rIFoGfGSIr5NVeve+XQTbgt
+	LkEjsNNQgTuGzJOzl0AuqYNtL3hYLlmclA1X5/nxzUp7h5vYYSA4kmuhZLd1lK4B4rDD/xZ2oEY
+	nzS0BlYZ/gYrPdrz2qxNLAv2GZWkgPSs/IK9PKpgxYUoLU6zka7SO1uYoX7Krgzz27gQDs+mv2I
+	Cl2JvPNGyggQNPKfpRyC0+C2LlV8H
+X-Received: by 2002:ad4:4ee6:0:b0:923:c3d8:1862 with SMTP id 6a1803df08f44-923e58b4313mr43950156d6.40.1797007137894;
         Fri, 11 Dec 2026 08:38:57 -0800 (PST)
 Received: from [192.168.50.180] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f1819dsm25179756d6.42.2026.12.11.08.38.56
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f1819dsm25179756d6.42.2026.12.11.08.38.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:38:56 -0800 (PST)
+        Fri, 11 Dec 2026 08:38:57 -0800 (PST)
 From: "Gregory Price (Meta)" <gourry@gourry.net>
-Date: Fri, 11 Dec 2026 11:38:37 -0500
-Subject: [PATCH 1/6] mm/mempolicy: respect the size of the last input
- bitmap word
+Date: Fri, 11 Dec 2026 11:38:38 -0500
+Subject: [PATCH 2/6] mm/mempolicy: preserve the user mask when rebinding
+ preferred policies
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-mempolicy-fixes-v1-1-25d5529aa0d6@gourry.net>
+Message-Id: <20261211-mempolicy-fixes-v1-2-25d5529aa0d6@gourry.net>
 References: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
 In-Reply-To: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
 To: David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, 
@@ -120,45 +120,45 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-kselftest@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797007135; l=1305;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797007135; l=1262;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=mcNydDhZuY+bCw+R8gNBTWWl1rIbv10mit8NuoWPwoQ=;
- b=bheZuX/Dje4IsMPOeDplgmKHdQZfQb0hxqp4Ts0Rhd5L5zEBGzu8Wx4aqR4Jswv6VdheVq7Tc
- u/r5ZuS4XIFBo5xF41o0seFuimZqOOGLh04cY5jVyZu+Dl949rcv9fh
+ bh=6cc7NZrauLTUHQdt1xIx517jz+w0DSY+HIfr06BPMk8=;
+ b=+m9qPgNE5CPN7K0thHRuwI2F/jMGObtIqLwNztnnjUtkEdSv2uy85r2WZ4Z2ghWMoD49VRR6Y
+ 2nWWWybIQG1Cz9McnR3RjIo9VrEa0I2+TpPrfhVfzU7yjfrFTo8VMdJ
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 
-set_mempolicy() and mbind() can return EINVAL for nodemasks with nonzero
-padding beyond the requested size. On a 64-bit kernel, a compat call
-with a 1056-bit zero mask ending at a guard page returns EFAULT because
-it reads four bytes past the mask.
+After cpuset.mems changes, get_mempolicy() returns the cpuset mask
+instead of the application's saved mask for MPOL_PREFERRED and
+MPOL_PREFERRED_MANY with MPOL_F_STATIC_NODES or MPOL_F_RELATIVE_NODES.
+Rebinding overwrites the union containing that saved mask.
 
-Validate only the significant bits in the last word. Keep the backwards
-walk word-aligned so it also checks unsupported bits on small-node-limit
-configurations.
+Update the cpuset snapshot only for policies that store one, preserving
+the user mask and the existing preferred-placement hints.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-63f6e8fb-3a25-4aa5-94b3-1e1eaacf85f1
-Fixes: e130242dc351 ("mm: simplify compat numa syscalls")
+Closes: https://sashiko.dev/bug/linux-d2dfc928-c826-4137-bdde-085c94c24f79
+Fixes: 7858d7bca7fb ("mm/mempolicy: don't handle MPOL_LOCAL like a fake MPOL_PREFERRED policy")
 Cc: stable@vger.kernel.org
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/mempolicy.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/mempolicy.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index 03974f08d3ae..3e751ebe1337 100644
+index 3e751ebe1337..a126c3292727 100644
 --- a/mm/mempolicy.c
 +++ b/mm/mempolicy.c
-@@ -1697,7 +1697,7 @@ static int get_nodes(nodemask_t *nodes, const unsigned long __user *nmask,
- 	 * starting at the end.
- 	 */
- 	while (maxnode > MAX_NUMNODES) {
--		unsigned long bits = min_t(unsigned long, maxnode, BITS_PER_LONG);
-+		unsigned long bits = (maxnode - 1) % BITS_PER_LONG + 1;
- 		unsigned long t;
+@@ -549,7 +549,8 @@ static void mpol_rebind_nodemask(struct mempolicy *pol, const nodemask_t *nodes)
+ static void mpol_rebind_preferred(struct mempolicy *pol,
+ 						const nodemask_t *nodes)
+ {
+-	pol->w.cpuset_mems_allowed = *nodes;
++	if (!mpol_store_user_nodemask(pol))
++		pol->w.cpuset_mems_allowed = *nodes;
+ }
  
- 		if (get_bitmap(&t, &nmask[(maxnode - 1) / BITS_PER_LONG], bits))
+ /*
 
 -- 
 2.56.1
