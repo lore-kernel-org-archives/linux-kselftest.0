@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008636;
-	b=wmp228cKVeZ4gx72f3JrnLxSz3vK2WJ1Ba2Ji3ab4pjVzGhbPr13FDOrlHsFoVUXGIZ4
-	 pbI/9LWrEarhmtXBUApADNmJ1EZdZ4zdODiFuQoPo16otceirzu35Vb3taCfTrpEM9mDO
-	 14WSleiJ63V6gfHa6JAqRVZdIWc6IEJT36pAZXv9wXeZ/SxSftw4Yf+I8cyBgetp5Pqw1
-	 3PQbcFB341GmnSvBteIccDOUJIwbEkWtgNt/Woj1SyZLHKxwU3yEd3kMq/tJLYvhdvOyE
-	 CSXFUQNRowyhuvI7LpZek//5c/M27XUROOb89tZaIMWlIGWNZLFPzsr3feIvIndkrvw==
+	t=1797008638;
+	b=B1hqOHXa4vtWiqHH2abhUGlYS8wb+0q9IDUb3bi8w+DDBruSg3Bum40hyaMO0tZGi4Q5
+	 nNX0WcRWWkraAo/ctTxiS2xEHkSVOXlm77ro8Dz6o4ML6SiO5YcWXZt9PwR5rAFSsnc8Q
+	 IU+z+gCZ3o7ozh4w4WQG2vPzQFUnCTitnHwceIjngXSmoSGS+Jn/kXMvtUv2vZx6OO+bl
+	 0/UPjifFi+qUMYAqC096z76bRcRbYUG2LqMb52Y7dGtbPIrqLSg6NikA76wA7jSdvWxhZ
+	 LzP4nO4bjSn4uKytNkCimw2fXNfD975hIbjP6JwtGAXwgkTSBolOTGVdLIeTxFDeT+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008638;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=kzaGO/+zGAe9Wf89e6C3fSI3+gMBlNBihBhgF39ElUg=;
-	b=aLWrcRuXoqe3CMTXSbVma5c5+MxjtIqkwI+X8MNBW4ZzCHJziOGRmBTL0bBiEK0otmx3
-	 ti7kqm+rsFYboa2z1h9RkG7HyLm5xBi6On8gHTzRLErs2plsqWI4LDk9pOJg+UfkcIz35
-	 vq7+9ySSlQD3iqavh9BjbiQBvyJMr6OzqvwTEqqR/ujd8tF/2ESgcGbv8XQdAS9HKl9zG
-	 H7FwQWWcD9XOOqZQi0WUjT3Gz7Z9K6VzXki0Bmo8h+MJVGpRl1LXUAgzeSbO6B5daBgbs
-	 0FlXMXWTuQ9TYnquuQuN5XOFtjxg9EjBZgOUq+oSRTAkLmrH3bk5sO631kNYgoHW0Rw==
+	bh=O4mq2NTq/af+SrPrhMB7/PBVqdGyPhhT2mWUNrr3tms=;
+	b=PKqaULOWOqSChWXqlSpHyJWQr+1d43LQ19/TTWalt1SDXhJXinoi1lhSLDI2wIw8HCBW
+	 S5Z1xVXp1O+MPI0EVH3zi9G5Cwlz9xJL+KwluRCZUDcL9wW0ALGV+40jsz5IsUC4OedHT
+	 A3OI+yCqbm/jSimSuyJRFfC62DbknI86BfbbscaJd64PI1E2z8ppvKu/B1XtP8lDMmjfc
+	 Ndi7x/8qQcnxQNwliuXEBQE8bizck1iLNLz9TJWdNdSLZq7ZAEqURAYdqzxATJseqmMjA
+	 93pNUTeOyziIi+DrhJDchX4WdN6ZKbn6lRAPgbZ0nyup6ZT8Nsru48PWbjgIgqthoeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="NZaN/9Jf";
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=ba0CjL9j;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFFE5606E83A;
-	Fri, 11 Dec 2026 17:03:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFFE5606E83A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D02E60A3839;
+	Fri, 11 Dec 2026 17:03:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D02E60A3839
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=NZaN/9Jf
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=ba0CjL9j
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797008625;
-	bh=kzaGO/+zGAe9Wf89e6C3fSI3+gMBlNBihBhgF39ElUg=;
+	s=smtpout1; t=1797008626;
+	bh=O4mq2NTq/af+SrPrhMB7/PBVqdGyPhhT2mWUNrr3tms=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=NZaN/9JfoJtAt6jzh1F6Dgivr2+PNE/RpGNm8gOBu0+8Ss9IdKXDQmqOp7UJw2wAr
-	 QgKSVaUsR71I11mM/sBpesfXRFUZ2kxBVhpYkWAt4kIkJfr12LUTbYmCitPMy3nF5k
-	 PKIOvdE0RsAZJh3t3xWLrHue8NROJc/wwlVhy0z1S12pSEeMKRKomGrYHhqe+RJUpt
-	 7X1pUghmSIKH4yxTmSaDC0O2XU1aC0P6byDnLEjoSaydGddDWOdwuOvmzyJCMTSLL2
-	 JJiWob4lWYY4lA4yw8v1Cge8ytPspjM869JETf2h6McetOTvZKECDo8stQO1dRuRbm
-	 GGbyW6jv3jDNg==
+	b=ba0CjL9jYz0CeL5RrDebqY4mQgoY6rn3jP/Uo2V16KpVz1MCsvLe7IZR7Nqh1/OFU
+	 hBBLzFWNK1qxyDsP+YHVJ6ix5SDlMfI/PCwBn2+rK1OhKpqk65eGZv9vtjgfNRgWRR
+	 ekq5B6g5OTSq6Nb2pD83nlNgDtQvbyYlU8FzP+XBpvKyKoFAJj3867lch63ZSir2BF
+	 9PzbXUQEaFcFdOn1XBs+bh4sbkamDezObTHsgMVXVgHwR5MnTukBAhQY3T9j4paZ2p
+	 Juxs7aCeOrEelY4QZrPLORl74gGcpBkG9T7XJRCNO3sBMA9FLilNcxvQFHZ655S+A/
+	 NR71WiQV4fkdw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB92XWTzfLT;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jmGB96yDQzf0v;
 	Fri, 11 Dec 2026 12:03:45 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v15 47/58] sched/deadline: Check the new parameters of a task blocked on an rt_mutex
-Date: Fri, 11 Dec 2026 12:03:22 -0500
-Message-ID: <57eca61f4b4c796d105c2ffc0e7847d8aaa64520.1797008330.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v15 50/58] cgroup/cpuset: Add cpuset_cpus_allowed_rcu()
+Date: Fri, 11 Dec 2026 12:03:25 -0500
+Message-ID: <9fa9ee441612acb6392ce078592ab3b4fac093cf.1797008330.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797008330.git.mathieu.desnoyers@efficios.com>
@@ -101,146 +101,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-"sched/deadline: Add a flag to check the runtime at the next enqueue"
-adds dl_new_params. It marks a task after a change of parameters. Its
-next enqueue then checks its runtime left, as a wakeup does.
+Later in this series, "sched/deadline: Count a task that departs
+while a rebuild walks the tasks" makes dl_task_depart() pick a CPU as
+a rebuild does. When no CPU of the task's mask is active, it reads the
+CPUs of the task's cpuset. But dl_task_depart() holds the rq lock. So
+it can take neither cpuset_mutex nor callback_lock, which sleeps on
+PREEMPT_RT. Add cpuset_cpus_allowed_rcu() for such a caller. Nothing
+calls it yet: no functional change.
 
-A task blocked on an rt_mutex is not queued, so its next enqueue is its
-wakeup. Until then, its deadline sorts it among the waiters of the
-lock. sched_setattr() calls rt_mutex_adjust_pi(), which copies that
-deadline into the waiter. That deadline can come from the old
-parameters. The task could then get the lock before waiters that should
-go first. As the top waiter, it would also boost the owner with that
-deadline.
+The new function reads the cpusets under RCU alone. RCU keeps them
+from being freed. A change of the cpusets in progress can make the
+mask stale, and the caller must accept that. The comment of
+guarantee_active_cpus() now allows such a call.
 
-Add dl_check_blocked_params(). __setscheduler_dl_pi() calls it before
-that chain walk, to check a blocked task at once. It leaves the flag
-set on three kinds of task:
-- A boosted task runs on the reservation of its donor. Its first
-  enqueue after the deboost does the check.
-- A throttled task waits for its replenishment, which applies the new
-  parameters.
-- A task past its constrained deadline, but before its next period,
-  must wait for that period. A check now would start a new period at
-  once. Its wakeup throttles it instead.
-
-A deboost while the task stays blocked requeues its waiter with the
-unchecked deadline. This limit remains. Before this series, every
-blocked task kept an unchecked deadline until its wakeup.
-
-Nothing sets dl_new_params before "sched/deadline: Keep the debt of a
-task across a change of parameters": no functional change.
+During a rebuild, cpuset_mutex is held and no attach runs. So the mask
+matches the one the rebuild reads. By reading, two cases are left:
+- As on tip, a fork leaves the child in the top cpuset until
+  cgroup_post_fork(), which takes no cpuset_mutex. Another task can
+  make the child a deadline task in that window. If its mask then has
+  no active CPU, a rebuild reads the CPUs of the top cpuset, not those
+  of the child's cpuset. It can count the child in the wrong root
+  domain until its next move. This was not tried.
+- Outside a rebuild, the function can return a CPU of the old cpuset
+  of a task. Its bandwidth then stays in the wrong root domain until
+  the next move. Two later patches reach it there, through
+  dl_task_count_cpu(): "sched/deadline: Count again a departed task
+  that a boost brings back" and "sched/deadline: Keep a reaped
+  deadline task in a rebuild".
 
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 55 +++++++++++++++++++++++++++++++++++++++++
- kernel/sched/sched.h    |  2 ++
- kernel/sched/syscalls.c |  6 +++++
- 3 files changed, 63 insertions(+)
+ include/linux/cpuset.h |  7 +++++++
+ kernel/cgroup/cpuset.c | 20 +++++++++++++++++++-
+ 2 files changed, 26 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 83e2a8e8c2f3..6482aff8679a 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -1532,6 +1532,21 @@ static inline u64 dl_next_period(struct sched_dl_entity *dl_se)
- 	return dl_se->deadline - dl_se->dl_deadline + dl_se->dl_period;
+diff --git a/include/linux/cpuset.h b/include/linux/cpuset.h
+index 23bd676f74da..f61c8837dc86 100644
+--- a/include/linux/cpuset.h
++++ b/include/linux/cpuset.h
+@@ -79,6 +79,7 @@ extern void cpuset_unlock(void);
+ extern void lockdep_assert_cpuset_lock_held(void);
+ extern void cpuset_cpus_allowed_locked(struct task_struct *p, struct cpumask *mask);
+ extern void cpuset_cpus_allowed(struct task_struct *p, struct cpumask *mask);
++extern void cpuset_cpus_allowed_rcu(struct task_struct *p, struct cpumask *mask);
+ extern bool cpuset_cpus_allowed_fallback(struct task_struct *p);
+ extern bool cpuset_cpus_allowed_without(struct task_struct *p, int cpu,
+ 					struct cpumask *mask);
+@@ -213,6 +214,12 @@ static inline void cpuset_cpus_allowed(struct task_struct *p,
+ 	cpuset_cpus_allowed_locked(p, mask);
  }
  
-+/*
-+ * Return true if @dl_se is in its constrained gap. Its deadline is
-+ * constrained, it has started a period, and the rq clock is between its
-+ * deadline and its next period. dl_check_constrained_dl() then throttles
-+ * it at its enqueue, until that period.
-+ */
-+static inline bool dl_in_constrained_gap(struct sched_dl_entity *dl_se)
++static inline void cpuset_cpus_allowed_rcu(struct task_struct *p,
++					   struct cpumask *mask)
 +{
-+	u64 now = rq_clock(rq_of_dl_se(dl_se));
-+
-+	return dl_se->deadline && !dl_is_implicit(dl_se) &&
-+	       dl_time_before(dl_se->deadline, now) &&
-+	       dl_time_before(now, dl_next_period(dl_se));
++	cpuset_cpus_allowed_locked(p, mask);
 +}
 +
- /*
-  * If the entity depleted all its runtime, and if we want it to sleep
-  * while waiting for some new execution time to become available, we
-@@ -5170,6 +5185,46 @@ int sched_dl_overflow(struct task_struct *p, int policy,
- 	return err;
+ static inline bool cpuset_cpus_allowed_fallback(struct task_struct *p)
+ {
+ 	return false;
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 7cc857717995..315466725867 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -511,7 +511,8 @@ static inline bool partition_is_populated(struct cpuset *cs,
+  * One way or another, we guarantee to return some non-empty subset
+  * of cpu_active_mask.
+  *
+- * Call with callback_lock or cpuset_mutex held.
++ * Call with callback_lock or cpuset_mutex held. Or call it under RCU
++ * alone, and accept a stale mask, as cpuset_cpus_allowed_rcu() does.
+  */
+ static void guarantee_active_cpus(struct cpuset *cs, struct task_struct *tsk,
+ 				  struct cpumask *pmask)
+@@ -4861,6 +4862,23 @@ void cpuset_cpus_allowed(struct task_struct *tsk, struct cpumask *pmask)
+ 	spin_unlock_irqrestore(&callback_lock, flags);
  }
  
-+/* Return true if @p waits on an rt_mutex. The caller holds its pi_lock. */
-+static inline bool dl_task_pi_blocked(struct task_struct *p)
-+{
-+#ifdef CONFIG_RT_MUTEXES
-+	return p->pi_blocked_on;
-+#else
-+	return false;
-+#endif
-+}
-+
-+#ifdef CONFIG_RT_MUTEXES
-+/*
-+ * If @p waits on an rt_mutex and has dl_new_params set, check its
-+ * runtime left now, as a wakeup does. __sched_setscheduler() calls
-+ * rt_mutex_adjust_pi() next. It copies the deadline of @p into its
-+ * waiter.
++/**
++ * cpuset_cpus_allowed_rcu - return cpus_allowed mask from a task's cpuset.
++ * @tsk: pointer to task_struct from which to obtain cpuset->cpus_allowed.
++ * @pmask: pointer to struct cpumask variable to receive cpus_allowed set.
 + *
-+ * Leave the flag set for a task that is boosted, throttled, or in its
-+ * constrained gap. Its first enqueue after the deboost, its
-+ * replenishment, or its wakeup takes the new parameters into account.
-+ * A deboost while @p stays blocked does not call this: its waiter keeps
-+ * the unchecked deadline until the wakeup.
-+ *
-+ * The caller holds the rq lock and the pi_lock of @p, and has updated
-+ * the rq clock.
++ * Similar to cpuset_cpus_allowed(), but read the cpusets under RCU
++ * alone, so that a caller can hold a raw spinlock. RCU keeps the cpusets
++ * from being freed. Without cpuset_mutex or callback_lock, a change of
++ * the cpusets in progress can make the mask stale. The caller must
++ * accept a stale mask.
 + */
-+void dl_check_blocked_params(struct task_struct *p)
++void cpuset_cpus_allowed_rcu(struct task_struct *tsk, struct cpumask *pmask)
 +{
-+	struct sched_dl_entity *dl_se = &p->dl;
-+
-+	if (!dl_task(p) || task_on_rq_queued(p) || !dl_task_pi_blocked(p))
-+		return;
-+	if (dl_se->dl_new_params && !is_dl_boosted(dl_se) &&
-+	    !dl_se->dl_throttled && !dl_in_constrained_gap(dl_se)) {
-+		dl_se->dl_new_params = 0;
-+		update_dl_entity(dl_se);
-+	}
++	guard(rcu)();
++	__cpuset_cpus_allowed_locked(tsk, pmask);
 +}
-+#endif /* CONFIG_RT_MUTEXES */
 +
  /*
-  * This function initializes the sched_dl_entity of a newly becoming
-  * SCHED_DEADLINE task.
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index c06e937619dc..bccb04638891 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -437,6 +437,8 @@ static inline struct task_struct *dl_set_donor(struct sched_dl_entity *dl_se,
- 	return NULL;
- }
- 
-+extern void dl_check_blocked_params(struct task_struct *p);
-+
- /*
-  * Make @dl_se its own donor. The caller holds the rq lock of its task.
-  * Return the old donor to put, as dl_replace_donor() does.
-diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-index 00d7c0b1ec70..32747619ea53 100644
---- a/kernel/sched/syscalls.c
-+++ b/kernel/sched/syscalls.c
-@@ -300,6 +300,12 @@ static inline void __setscheduler_dl_pi(int newprio, int policy,
- 	 */
- 	if (!dl_prio(newprio))
- 		*old_donor = dl_clear_donor(&p->dl);
-+
-+	/*
-+	 * Check a blocked task before rt_mutex_adjust_pi() requeues its
-+	 * waiter.
-+	 */
-+	dl_check_blocked_params(p);
- }
- #else /* !CONFIG_RT_MUTEXES */
- static inline void __setscheduler_dl_pi(int newprio, int policy,
+  * Return true if @cs or one of its descendants holds a task. Skip the
+  * valid partition roots under @cs, with all their descendants. This is
 -- 
 2.47.3
 
