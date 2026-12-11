@@ -1,47 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984918;
-	b=Gpd5UrJGYxRWDJC6AFcWJlfRXWGSeQ22BJ3649IoDoKswcAPUT9iheCbGhfh9aIr11KB
-	 cOI30I9elusJATeM2KTpa895pcbLjz2Q+TB63emlUyEsV44yUHPf5US44AdjkZM4C2XK4
-	 2pAk5kY6BjOPTbWfqxfePGtG6IIL7nZgaydm/AWjWX45BG4X8LVqcowmmzzedxzDb6sbn
-	 aoBv+4afhgLnclv8KWMIGw2kaWv4bPmSyVgXE88B1B0LwKSIG/T069RdYlAmhKAZ/mq1r
-	 e6NkS0S9aY8eRYlvgrO9RdnJ7wvvtmMe5wtXZXdBzxRbCXVeaqy7f1UEY9aolK5UYLg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984918;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=xMZFORYAQSIVLRhn86Ac4LsJtHtHVUim9pxSbL8b0EA=;
-	b=1x4lrydnA1siDvv8w7w61Z01PYdYocWQvTUxeKYcwqd1w/OHujwj+3y0yA7VCcH329yK
-	 s6TvZd8kRMsTuTitJA0Wmdtzk4dH3UT34TrZx/CtYQgFqxzUxjB8paKYustmmMuL/I3sU
-	 fq2GXSWicz/s6mYgstekb8dt9oK1zmgIjthPJMzOHSFOeFeyVgxtoHe0I6ZxNBk1uWRxI
-	 l1wBoWkigbVbWMvNGJNcghHHOb6imHJhMRYQzfIiosusS8DqW1bo2yErSmtvv9T5BekDo
-	 aredaIkvtNe3WInSWV5v6GiZRrVpC/iCIerNfKkHa/OD6CTUEbgwqwRqPGU8o5XMSUg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYMK4Q2c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796985393;
+	b=hNBDzYhvMI5R4pzoLq6+nddgrPKgg+od6HmaHrCuYqmsGWginqAYoicPfJ0Xi97Y4aBD
+	 LjxqZCsgezD0zIqTFdz3VkmL859+SxlH2MJubrEkfZ9vTMoP7S/RixGDvheEhDdHqoHgQ
+	 X3da0ajASJBHiXiMWLXPQmm58U4BdtrYK7z26dBdyjZ483rEr0rTAxmRU/b08uNAz08/w
+	 x9DOgeDQdQ1+4EDnFzXSqffwz+OLRVw+3hWd6emhMB/nE/sjOGSJzJ0I4T1ixKLsWe1RJ
+	 Pvb2n42ARx0HLjNsAfSBLTkagc/GaZdaUhq9mYfVcJ83KttBvDW7mpivG2pudXrztIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985393;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=6RdwV4aJUsoifdtM4BlWzqPUf3h8fhy5TbQcgbtAZoY=;
+	b=SET63tzxEOFLZJEzWJ7OrDEbzuAkidhkMLPFzKLCLoNZKyUzO1TXryfFpHnwjJgrK86o
+	 om9uo9S6wt5X8pz3HHnrDdK0HS04dslZt0gC/AJCAY1zf13vzN0TjRx2qqKrR0wIIE8pO
+	 6igKx9UGQ0SKzq5nN4oyLf8OFRP35hn0krcKCvEgMoGXuEpeKeY+YXalUjzL/uq8t7zqz
+	 h/wgw5PasJJrLhNz4+Qyq/Pc9OwPP9TYRnAm+37HXsIMrniw6LG9B7FADmtKkXzlS/hrI
+	 MN2wY/76xkfb2h0q+EhySu8y+AOdVcAUjooT++nC9zgnPLG0nMfebUSYoTP4l3QpeDA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=an89HEV7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE14606A31D;
-	Fri, 11 Dec 2026 10:28:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B32B5606A327
+	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 10:36:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B32B5606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYMK4Q2c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05DB01F0092B;
-	Fri, 11 Dec 2026 10:28:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796984917;
-	bh=xMZFORYAQSIVLRhn86Ac4LsJtHtHVUim9pxSbL8b0EA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=JYMK4Q2cUg4t0lgm2uoJxJZiC7XFUZ7OaeRvsR6E9r9DHFF1Lf/HN6lmwYPbGvbzu
-	 retAlQAj0qWnNvKQsicvG7MiGxYtvCK5CJMWBOPUFN/hPL5jXaQIA8lmIeJAY7AKeH
-	 SgswbLNAMiIVIsEZQXEWI2X4xocLPntmCyqVQXvDSYQjFrsC7jk1GkOiiugUi51Ts3
-	 rr2NwYYJlHsCci/OseBJRiQPppxfcBMPiZENM7Tf/Qq5frakYmf9AVzW/7W5skeK3h
-	 t7B5GMshqJtPgh2Zzl8TWdlmI6iTUBqHsCLoAQpOHvvxU5S6UJIibYLJ4UfdGQ6TTe
-	 E9ImetD9dT1uw==
-Message-ID: <8254bbf3-0a2c-4eae-a47c-9032130ccc72@kernel.org>
-Date: Fri, 11 Dec 2026 11:28:21 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=an89HEV7
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so399820f8f.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 02:36:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796985391; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G0sI9dbsxs41z5R5h3Wg60G/b/TCN6VBBE0za+gubS5Z/hCmB4G51vfa9PK1Cfs4z0
+         JGEi1jm+vOUqo/ZOcatPGyHgJny9ZgXqWCURIxXa5W3LOBq6bLomsMSsjlcj2xvAG8jC
+         K+INBcSyCShCrls4pKDcDAv7H+ThBRAAab/wlark1wlbnLdVNCHOZwGGMnnNdSSxtLMh
+         7Y6fCichZtulQkvR7NnZyT8aP3n8Wt191RLod9j4x08ctzps217Is3DORQs/+J6DWnHK
+         zNfusxFQ8QHUAu9lfOlSMadQ4/Hjk0AqYQV1X4A33FbtJ2Q8BEXL+otH8SrgENA4966r
+         fWog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=6RdwV4aJUsoifdtM4BlWzqPUf3h8fhy5TbQcgbtAZoY=;
+        fh=I2ZNppbtA7By2zQOKTvb55grGkpQA+rm8grXSTde8fs=;
+        b=X/tJ+2AoT1fB8jCgYsLl1GZE/v5nnED0VXemVaBwfWt9fZpB9TEZz+GAehVOAgnKRh
+         d5OMfcor/PwHdNfHhhN/f2sLO8P2SF38an/m2JEd/V9At7j8HAlz5sL9iDVTn6//7qzR
+         YZ8zZ3iEvXGQ/7WKlOKg5InsJlPrZpwu3lAaM10T+XIzTZbspIVfBTtBXNle7L0SmhRf
+         mYxSV2rmkUrHX12Xk9wPuD/qn07NxxhwjQL/6TgMePbQF365MURO+ES8KpvsHsIeS3Y0
+         25XYIQvNuOOtSHIvXGPsejQjc6cg871+bhUrwCVmMbwhPrTVHSkizje+VaZiDswqF2Hc
+         EgKw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796985391; x=1797590191; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6RdwV4aJUsoifdtM4BlWzqPUf3h8fhy5TbQcgbtAZoY=;
+        b=an89HEV7bO1WpUANLLGQ+my1vPVHiO5MvJJrhZfnN/U8w/9lsLJ/85pBRQxtgXpqWJ
+         D+rejOiolt85i/nleLGWkl+UetUApR0SiXgR1fNRKclncUtQgzUymWwgraeu3UvV/ZKz
+         0NnnuuwjUNSJTSsKUKFbJ24KbVQzhaFuXEdlGmuqvSLyJzF3768WYh6UJ4e2C9zgCRu2
+         9HvpetC+2uBBl013UHpmCeY+/YShH55K4R7BWb9ayGQp84mUIhDLaeiOVGxGyw8BKlUh
+         7JW+LM9QzQ0QrUkmRmSGCfhLdxR2tm2INGf8rLIc2ebZn+m2A/ceHEK3g6a3zq7zKjDd
+         FT2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796985391; x=1797590191;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6RdwV4aJUsoifdtM4BlWzqPUf3h8fhy5TbQcgbtAZoY=;
+        b=r6Mz1As8AA9+e+x7kHyg2Dyk8VcDlrtlBKwhuXbodbe3p3FOqP+E+cdvDfcyvVQObf
+         XgauZdi7WEq+7VFc4csnQ5mY3Kd4a2yOGutNJcb4rOAkLHwB9TaP1Gbk9OqzZpEDrTfB
+         Ohhib5bB8hYfXoiUb+PZZWMAueFv2EaddpFqI8yeJjsxacX/XdIPIn50/D/OuE4Q4LPY
+         4HpSiJtDrhTKcMVOBOjny5+LYTudoq6E+HImLY6MkLfkImy1tKED/2gNCAqjUZqYXH3o
+         1BiDfYyps6TBgkWQh85ME/EfhhFtmEZ8XLS/e8vmYEOGBOkcBBohBhv87I5PhQUVtpdy
+         zssg==
+X-Forwarded-Encrypted: i=1; AL+hErEagg1XLHlKk9Ci0O73OyD4UVkt8iLUKtXjvM7WSLX/3etogmRT2H2gO6HfzrVCKI0Ehg2+osviBjxoN9/tO8g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH6kZ7Z80zofCGCcxt4D/jviaKOzRZYImXeEglGXDml9AwOduNL
+	G3wca0b51NGmVSDsLZ8DrJMA6nY7AosrgcuxUk8W8vDLxjeHL7E1qlcj0TxH7U9KHP72a/9MG3G
+	I0k/ueJXzCu1Dv2bcXr4rMI8ld+Y781g/LOoNnuVe
+X-Gm-Gg: AZFdTZf/eZ1GSW7Rd4EIclnO1uEXqDGixJYYRBhkA90C/yBx6yE5B29d/elCTW+5ObZ
+	onIcVm0khc6jm5dWWCTU+gutjiuVJKZa6Hb64uIrOzBz/Zrhse8GT77Du0IP8ZT/9nOiN7QG1jG
+	f4J4uPi7BTQZ7BIXqDEwJVnukAM1PQObriOiPVOYOz3GJz+SRpuDEt2jefHgOddNKZDjLN2UhQ8
+	FoA/UHm3/+7WdhtaoVOyfC9P8HRXhvfPtJoX5nT0lIA37NosxsgNbXj0OxlBo3hRps875dxUlf3
+	NyKO3nsybRErCfu9nNKwV/cZ137hMpU3vswPm2OHUfKwm0mFGsTDaCtsxELEsUkkehgm3/z3pQO
+	NC1GmkzSbJbMcTfWpVp7oY4F0nzWduxbIy1Ra5ZelBwLZCh+023A8Vm5uyEoXO2NMjCPjlKHQKE
+	G+2Dpd1LwR5j5sftmDE9mTqYXwO7BLFW1s/9hTb7cd6wXmq49BCKGMHNG1fKCrYmFXPA==
+X-Received: by 2002:a05:6000:2287:b0:4d3:3bd9:9b4c with SMTP id
+ ffacd0b85a97d-4e33fcb958emr3647911f8f.30.1796985390318; Fri, 11 Dec 2026
+ 02:36:30 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,109 +105,88 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next V6 RESEND 0/7] net/mlx5e: Add support for HW-GRO
- to PSP
-Content-Language: fr
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
- Alexei Lazar <alazar@nvidia.com>, bjorn@kernel.org,
- Boris Pismenny <borisp@nvidia.com>, Carolina Jubran <cjubran@nvidia.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
- Dragos Tatulea <dtatulea@nvidia.com>, Gal Pressman <gal@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, open list <linux-kernel@vger.kernel.org>,
- linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Mark Bloch <mbloch@nvidia.com>, Narcisa Vasile <narcisav.kernel@gmail.com>,
- Petr Machata <petrm@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
- Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
- Stanislav Fomichev <sdf.kernel@gmail.com>,
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
- William Tu <witu@nvidia.com>
-References: <20261210195717.2766996-1-tariqt@nvidia.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261210195717.2766996-1-tariqt@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261204-rust-binder-thread-spindown-v1-0-8702c42d4437@google.com>
+ <axr8R-G6JCn_eRkg@google.com>
+In-Reply-To: <axr8R-G6JCn_eRkg@google.com>
+From: Alice Ryhl <aliceryhl@google.com>
+Date: Fri, 11 Dec 2026 11:36:18 +0100
+X-Gm-Features: Aa3M54o6H_BGQlvMkXpugs2iAQ-0rS-F935GwFUtZK4EdCUsCcdvgFOeSGW5fJs
+Message-ID: <CAH5fLgjkO5s5-zXG-3M5RYg+C8+3ixtsOXno9TFwsZBhx=p4gQ@mail.gmail.com>
+Subject: Re: [PATCH 0/4] rust_binder: add support for idle thread timeout
+To: Carlos Llamas <cmllamas@google.com>
+Cc: Nicholas Giunta <grahalt@google.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	=?UTF-8?B?QXJ2ZSBIasO4bm5ldsOlZw==?= <arve@android.com>, 
+	Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, Miguel Ojeda <ojeda@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	Lyude Paul <lyude@redhat.com>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, linux-kernel@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-api@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Tariq,
+On Thu, Dec 10, 2026 at 8:23=E2=80=AFPM Carlos Llamas <cmllamas@google.com>=
+ wrote:
+>
+> On Fri, Dec 04, 2026 at 12:32:45AM +0000, Nicholas Giunta wrote:
+> > This series adds opt-in per-process idle thread timeout support to the
+> > Rust Binder driver using the existing BINDER_SET_IDLE_TIMEOUT ioctl and
+> > BR_FINISHED return command, along with kselftest coverage in
+> > binderfs_test.
+> >
+> > Today, extra binder looper threads spawned via BR_SPAWN_LOOPER remain
+> > blocked waiting for work indefinitely even after bursts of IPC traffic
+> > subside, preventing userspace from terminating idle threads and
+> > reclaiming their resources. With Android's libbinder default of 15 max
+> > threads, this can leave up to 15 extra threads per process parked in th=
+e
+> > binder driver.
+> >
+> > With this series, a process can opt into idle thread spin-down by
+> > configuring a millisecond timeout via BINDER_SET_IDLE_TIMEOUT (defaulti=
+ng
+> > to disabled, Delta::ZERO). Only registered looper threads spawned via
+> > BR_SPAWN_LOOPER are eligible to time out; main threads registered with
+> > BC_ENTER_LOOPER and polling threads remain exempt. To keep at least one
+> > ready thread warm for incoming work, a thread whose timeout expires whi=
+le
+> > it is the sole entry in ready_threads defers its timeout until either a
+> > peer joins ready_threads (waking it via notify_if_deferred_timeout() so
+> > it exits with BR_FINISHED, unless timeout was disabled at runtime) or
+> > incoming work arrives (waking it via push_work_inner() to deliver the
+> > transaction instead). On timeout returns, BR_SPAWN_LOOPER is suppressed=
+,
+> > and Process::remove_thread() decrements started_thread_count on
+> > BINDER_THREAD_EXIT so threads can be respawned when demand returns.
+> >
+> > Series overview:
+> >   1. rust: sync: condvar: add wait_interruptible_freezable_timeout()
+> >      Adds a freezable interruptible condvar wait with timeout so Rust
+> >      Binder threads can time out while still allowing process freeze.
+> >   2. rust_binder: add support for thread timeout
+> >      Implements BINDER_SET_IDLE_TIMEOUT, BR_FINISHED spin-down,
+> >      sole-ready-thread timeout deferral, started_thread_count accountin=
+g
+> >      on BC_REGISTER_LOOPER / BINDER_THREAD_EXIT, and UAPI docs in
+> >      include/uapi/linux/android/binder.h.
+> >   3. selftests/binderfs: extract shared namespace and mount helpers
+> >      Factors out duplicated userns, binderfs mount/unmount, and
+> >      binder-control device allocation helpers across existing tests.
+> >   4. selftests/binderfs: add idle timeout tests
+> >      Adds FIXTURE(binderfs_idle) tests covering default-disabled
+> >      behavior, ioctl validation and runtime reset, spin-down/respawn
+> >      cycles, BC_ENTER_LOOPER immunity, and sole-ready-thread retention
+> >      (with automatic SKIP on kernels without idle timeout support).
+>
+> BTW, I'm not sure if this has been discussed but do we need an
+> /dev/binderfs/features/idle_timeout entry for userspace to determine if
+> the feature is present on the kernel? Or simply failing
+> BINDER_SET_IDLE_TIMEOUT ioctl would be enough?
 
-On 10/12/2026 20:57, Tariq Toukan wrote:
-> Ingress PSP packets cannot be merged by the HW-GRO HW state machine
-> because they are not decapsulated and the current HW-GRO state machine
-> does not understand PSP.
-> 
-> This series decapsulates PSP packets in steering, which allows the
-> now-decapsulated PSP packets (== TCP) to go through HW-GRO and be
-> aggregated. The SPI and PSP version from the PSP header are handed off
-> to the driver in the CQE metadata fields. They are used to terminate the
-> HW-GRO session on mismatch, and are required to construct the skb
-> extension which is used higher up in the stack.
-FYI, this series seems to have caused issues with the psp.py selftests:
+I think we should add the file.
 
-# # Exception| Traceback (most recent call last):
-# # Exception|   File "/srv/vmksft/testing/wt-17/tools/testing/selftests/net/lib/py/ksft.py", line 440, in ksft_run
-# # Exception|     func(*args)
-# # Exception|     ~~~~^^^^^^^
-# # Exception|   File "/srv/vmksft/testing/wt-17/tools/testing/selftests/drivers/net/./psp.py", line 945, in data_send_ipv6_exthdr
-# # Exception|     _init_psp_dev(cfg)
-# # Exception|     ^^^^^^^^^^^^^
-# # Exception| NameError: name '_init_psp_dev' is not defined. Did you mean: 'init_psp_dev'?
-# # Exception| 
-# not ok 11 psp.data_send_ipv6_exthdr.dstopts
-
-https://netdev-ctrl.bots.linux.dev/logs/vmksft/net-drv/results/949129/2-psp-py/
-
-Can you have a look, please?
-
-Cheers,
-Matt
+Alice
