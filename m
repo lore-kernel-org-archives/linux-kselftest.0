@@ -1,175 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.69.57
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796952387;
-	b=N+YMU5tQmgHF9ThDbchX2KjE27I0S5vdvjqWGQIrDKrUKWxSzuHDpq4pr8GNbNfaKEIl
-	 eem+Ib0QH3uxen7wpoaRdtIzLzqkaFaaugx9tzcFYPEIfMk4ytk9qvxyiMlfr4jyg/1GZ
-	 LREJYihG+6cY1AQjwYdS7RxIQCbkvipMgExj+o4KxJUV5ZwXMvUvo72ES+SZAB1GvQBh2
-	 YIlSJ5zNgMLuxNW8IPrZZoCqQARZl6pCMhAIh9p0rf1LZRCkE10J+HusRlUaoIMubvo+0
-	 8TFLLUO9/Nz8KLQI34t0FBM2uyGH06CqVxObm40vpWzhtyprmxODnMNcKUZirNw+qHw==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796952387;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 Authentication-Results-Original:x-ms-traffictypediagnostic:
-	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 x-checkrecipientrouted:nodisclaimer:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
-	 X-Microsoft-Antispam-Message-Info-Original:
-	 X-Forefront-Antispam-Report-Untrusted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-EOPAttributedMessage:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
-	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zC8pFjoXtYxlofm6aSjQj1m0t8U9Vudi2MEWEH2lNpk=;
-	b=GYpb5RdKMfuHqls4As66pgeb9ySojKszvEKRWek6Q2WkTrzItOHMmezV1e0z4OtLjuqx
-	 lf+F7bZMC4fXHmEKBFT/EkQQmG1YQe0610Ab9kbGBUsNaGECWBLFhYfwPgr7J1KH60aH8
-	 AOZujKGc1SeJyCiFIPGw06IvOhs6Uoio9vpfEbkxB+F6BTxE6IXgxK5RfhlLbtG4fXn9b
-	 W81ST4qfxp5kSqCOnj9+RHm614ziBDN9F7R+SNJUfsLB0tR7s4GteT3COlfwTeBFViH7s
-	 PnMheEcN/qx0+DXu4yByayjRRMaO+QDKo4m9lzy2AkP5/gVXmMsy3O6bbow3eD3dE+w==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b="JjY3/NPV";
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b="JjY3/NPV";
-	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.69.57
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010057.outbound.protection.outlook.com [52.101.69.57])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796952601;
+	b=CskvudnRmjP4VyJJ2jf0iHL5kf4mM6+L/uibe48QMRZ8Boi76UdK7eIYLDL8GMZLRZxx
+	 NUxMEfNHdf33i0Dejh09/UdqoKNj07xktwyUxxfsTXtxP8gyDlb5o7cmFfDnyPovGZ3Hv
+	 iYZltFE/zXJ+MRSswiiS2aYSkbh5WD8kDxabSZtJXM8RsOtWoYRZMvAYFzkDDUt7Q5Cbk
+	 ZnObfW5S9ZCz4Rv20aPViF5ptSFzqzJZQavDae0U85PBbca7LwEe3slazQN/fbUKRDRsm
+	 3u0Pl1vxtojsK4Rdha+URioY3KTYBd4TKPnMCqc2Rvlq6P8TAJbejdf9X6IYTOG4mkw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952601;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=u4nKHKRBuw7n1pRCKjSOeGAzqGyxwDrbXOskY6mqGaE=;
+	b=IN9mXbTz4ROnH4QjJ0E64/lPDBpUIl+yzyiiTW4xlMX8hSwKuEDAEjmRPzbm/Cyc7tiv
+	 rUs++MLocq4NDaH4Zc+Wvi/wtBeNxSke4mewINdYNABjMmx8Nu27YzoStn1FV021b4aAY
+	 7WNr1mcbHFDFRHLMySPd6FQ+gJEAyAGtj5FWsUYUOivwwlsPjIReZjKrkyDleqBAisOWS
+	 6pe2HvMuum/9u7Hepj07+Bkk3lG0estoFdnJIaFiFNl/qF8jFUuvAeTAz3FyqW5P77erd
+	 SlI1a4Okl6d93rOwU/V1+WtUfMFS45I+D+wrIJmqK0HyUFEdottWAloOEcJV3mBu+ig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+NZ02eS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C7A606A31A;
-	Fri, 11 Dec 2026 01:26:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83C7A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5776F606A329;
+	Fri, 11 Dec 2026 01:30:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=JjY3/NPV;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=JjY3/NPV
-ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=ieS8T9vnFDxvnJ81fw2O2DMOAPUMvFwC6g19giVu6nGu9g+1uqejIlywhUJUzHmOaI/dmJTturOrNJfpK+MsugIAd+oZLeGqYzMnIgldABDgZeluLqkIdFFYAKNZrBztmpuGGEivDVWXAoe9ukbwhufrCNO/yLOmZfyAEoqmnuzruHViWRQW6E+el3NcvpAm/l7OUVS+v8iu9XdNy2Z7UA0xmYZdGjmYrM/jKRD4uaAW3R3N3wCT+8j0uwiOAWoNelpqwmg6PkJkYW2HTnRaeCeGOTm8j2IB/hrl/jOqHwTIgwGQ+56oPVo30s6lVDdA5vrj7Wff2xOvehGg9fqvQg==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zC8pFjoXtYxlofm6aSjQj1m0t8U9Vudi2MEWEH2lNpk=;
- b=tIVcVJWL8t9DPm/2V48V/IM1SpCwMekihGvMZ/aM2b+N6Gta9BYSMyyqK9+SKe/9K2r3/ppfVINB1sa9Zw0qYH6S8wjHOzuuYLNURya5ran6kJSHn3q+OM6ulKTq7EjQIDV8nLya6dpYlR3DekLXQGMSPnIOCG8kgnAJKgeHubotOksZrmNv+puBLkCoebIGInUOkIrHnyBnXnKXFUEf1nv2kk0J+kbGF6DxnowKrgnmK5NDj/gssfsJ/nU6I5uNPxI44Xb7b5T9h7puWS/EJyJw9ljqqYcDAyTuobuJCvvqg/4FZAk4cd88MncrHSMVyVohLHdOCt1x1LP8lkFKkA==
-ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
- 4.158.2.129) smtp.rcpttodomain=kernel.org smtp.mailfrom=arm.com; dmarc=pass
- (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
- (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
- dmarc=[1,1,header.from=arm.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zC8pFjoXtYxlofm6aSjQj1m0t8U9Vudi2MEWEH2lNpk=;
- b=JjY3/NPVt1h0KYkGKELsDmu/EkFg8R8y23IeUZJ8EtOYD+5oGEm2n9IyDBamPpZiIWvmjLIXPpZOJSfA1Gkr6QgrwNi/OorIyQnnAiajSSKcR5YwDeTT9lKVXGxr0B5Ic/iG45UTy7XC/7OAKCLvhhvv0Gds+4CgZWLZXyewTo4=
-Received: from BE1P281CA0096.DEUP281.PROD.OUTLOOK.COM (2603:10a6:b10:79::8) by
- AS8PR08MB9504.eurprd08.prod.outlook.com (2603:10a6:20b:61c::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
- 2026 01:26:18 +0000
-Received: from CPH1EPF0000051D.eurprd04.prod.outlook.com
- (2603:10a6:b10:79:cafe::54) by BE1P281CA0096.outlook.office365.com
- (2603:10a6:b10:79::8) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.3 via Frontend Transport; Fri, 11
- Dec 2026 01:26:18 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- CPH1EPF0000051D.mail.protection.outlook.com (10.167.241.232) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Fri, 11 Dec 2026 01:26:18 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OCihmNk1TLUFYzjSbPxXl9j/kj4V4LsJ6gwRuP+2rb13Q8QfoRfrBpl78dHSXXZnESoIu8WxLmipsBhus8nHvFGqQMrgEPz0Fx/XuWu0tvzZrr3bgAUmoidz0egRcXKhORf8wJwO0y0qlK8OX8HiUHVh+Wv0j6GbEW4qxDzxS/UGYrOdBs5Ryy1kQ1tc0hDNRsIriWIcuxMWkXVy1bLzjkyXxlETb4TqZIBJNGjpJ8s+ojwuwch2iGiA78o6kZekDXMOjSzWaLexoF9R5I/W478h9h/1eI1tkSNtpU4x6D8UjDhAryFFfe4rOTMC1W3VIvmiiW0Simhm8RTwCfSCmA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zC8pFjoXtYxlofm6aSjQj1m0t8U9Vudi2MEWEH2lNpk=;
- b=To4TyV/VD0J/96752auoxCa4BDsru44XN7d3yEcP5yD98wKI6WcJaHlhCppxJ5dNJo5jMM0EU5yPzrbmxljJbTPXUBzGY+DXTcjLu8bf7fBV194hfX3hMyRgx/qHzap0VSZC55gMiu1buP2fd7OjV5We3inB7JXEnVvWdlbmir4SOlj+kodrPh+gepsYVvyCxz0lrwoAOGt9/EY7aAsHykEH3WlWDBSpYud6rAoi2tfiXGgHT6XsuqG5Dfko9dauVrzXl8oCbni/3MVgvHHEqAJRqQfyKJ8mPNnzpZUBfMSNXS/MPBy5KorwMCfD6hieDKz4wjMfsoKm/kxWxB935g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zC8pFjoXtYxlofm6aSjQj1m0t8U9Vudi2MEWEH2lNpk=;
- b=JjY3/NPVt1h0KYkGKELsDmu/EkFg8R8y23IeUZJ8EtOYD+5oGEm2n9IyDBamPpZiIWvmjLIXPpZOJSfA1Gkr6QgrwNi/OorIyQnnAiajSSKcR5YwDeTT9lKVXGxr0B5Ic/iG45UTy7XC/7OAKCLvhhvv0Gds+4CgZWLZXyewTo4=
-Received: from AS2PR08MB9786.eurprd08.prod.outlook.com (2603:10a6:20b:605::22)
- by BR2PPFBC8E635A7.eurprd08.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 01:25:43 +0000
-Received: from AS2PR08MB9786.eurprd08.prod.outlook.com
- ([fe80::d721:dfdb:2f83:155]) by AS2PR08MB9786.eurprd08.prod.outlook.com
- ([fe80::d721:dfdb:2f83:155%6]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 01:25:43 +0000
-From: Justin He <Justin.He@arm.com>
-To: Marc Zyngier <maz@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>
-CC: Oliver Upton <oupton@kernel.org>, nd <nd@arm.com>, Joey Gouly
-	<Joey.Gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, Suzuki Poulose
-	<Suzuki.Poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas
-	<Catalin.Marinas@arm.com>, Will Deacon <will@kernel.org>, Mark Rutland
-	<Mark.Rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, Sean
- Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, Sascha
- Bischoff <Sascha.Bischoff@arm.com>, Lorenzo Stoakes <ljs@kernel.org>, Dan
- Carpenter <dan@pereq.eu>, Yao Yuan <yaoyuan@linux.alibaba.com>, Wei Lin Chang
-	<WeiLin.Chang@arm.com>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "kvmarm@lists.linux.dev"
-	<kvmarm@lists.linux.dev>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>, Fuad
- Tabba <tabba@google.com>
-Subject: RE: [PATCH v4 1/3] KVM: arm64: Initialise vCPU state before
- vcpu_load() in KVM_SET_VCPU_EVENTS
-Thread-Topic: [PATCH v4 1/3] KVM: arm64: Initialise vCPU state before
- vcpu_load() in KVM_SET_VCPU_EVENTS
-Thread-Index: AQHdhldb4xj4sfE8OEmhms/NjFbJTLdWOlYAgABJzACAAItmwA==
-Date: Fri, 11 Dec 2026 01:25:43 +0000
-Message-ID:
- <AS2PR08MB9786C9FFE067B048258704A7F7532@AS2PR08MB9786.eurprd08.prod.outlook.com>
-References: <20261207142851.3709151-1-justin.he@arm.com>
-	<20261207142851.3709151-2-justin.he@arm.com>
-	<20261210123934.3405409-1-fuad.tabba@linux.dev>
- <86tskluky9.wl-maz@kernel.org>
-In-Reply-To: <86tskluky9.wl-maz@kernel.org>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-x-ms-traffictypediagnostic:
-	AS2PR08MB9786:EE_|BR2PPFBC8E635A7:EE_|CPH1EPF0000051D:EE_|AS8PR08MB9504:EE_
-client-request-id: b1cbe587-8870-4be0-ad22-9c9c2a5fbbf8
-request-id: f149f4f2-64f7-4a66-84a4-08df5725ac97
-X-MS-Office365-Filtering-Correlation-Id: 04b81410-5078-4375-9bd7-08df5725c18e
-x-checkrecipientrouted: true
-nodisclaimer: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|376014|366016|1800799024|7416014|23010399003|18002099003|22082099003|6133799003|261026140227099003|261021121427099003|261022105027099003|261102123227099003|261022075727099003|261026121527099003|261028144727099003|56012099006|261102124527099003|10067099003|11063799006|261009223027099003|4143699003|38070700021;
-X-Microsoft-Antispam-Message-Info-Original:
- JF5l33xah6KEnP/HLO2joqg/hRT9xs5xYzj8PmFfj+4BDhJhLQ95DUFGqyxgFy1Xxd1ccuq03z3bNBaHl3Adhp7fRHwORjnUyfEcQz09uj1Z+7By5ONyaZe323eVHdGI/Q2JoOvfQTb8pTaj+qvVHf1ZfSc5RSwUVj1hXSOnaZ/eqKC3wwfOQ5xnSwxL1JT5IsdmMYi8v9nnG3GYNhA0+HVIbk9VtWYHzm4Gbg+f8jCYGXSxSgMCEhGt0G176Lg8GzxZHAWtHfuk9z7O8G19YAq84SUcWOZ7gjF+uabJuG7RznsMrLb+B5JJqJdxj/g0j8nI+YA+rVpToLZBA2YP6fVwPtRUdYqLaQTny3qXh2sZOW1uqIqUxOZloiwde8QPwzZZi1oFE3/RcUGx5b8p4yFh3+CwqHKu0LZvEk5VBNpdroC07LRYvmgpuI93udn8+fqBKZZ8oDH212YGA530Enx889/+WuKW4oys8jff1FHWEQ0150p+eVbnYqRO4OZna1Hly+RXQCX3hqP1PB3wC4zG/l9gMSs/pXpPr/e8qNMwEXdgoQrWLrvYpxg7BEYlgG8XE0su011xPZlSfP+NArP5bpXKmJF/wXc/lkrhjL0uml5Xl9/t8Dgjx4dfojMtkuDkW9+vU4SBJZEtN8Gpvbfru9XvkQqPFHFJUyDNzTxoiX0L6c9wvnLLo7oojsqL5BZ1VFq+YLBsyY8k8rmp9S5EDTSz0UYpoEUZRXdHkfc=
-X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(7416014)(23010399003)(18002099003)(22082099003)(6133799003)(261026140227099003)(261021121427099003)(261022105027099003)(261102123227099003)(261022075727099003)(261026121527099003)(261028144727099003)(56012099006)(261102124527099003)(10067099003)(11063799006)(261009223027099003)(4143699003)(38070700021);DIR:OUT;SFP:1101;
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+NZ02eS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01D5A1F0093B;
+	Fri, 11 Dec 2026 01:29:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796952601;
+	bh=u4nKHKRBuw7n1pRCKjSOeGAzqGyxwDrbXOskY6mqGaE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=C+NZ02eSf1C49w9+gE5Yol5Ak+BnRKMXTjFcy4ocM6gibFwVXE9npxKV6omomY8Dm
+	 eUC81Q5grNeFdMeDriXVp5yXP4C/5EF0dbYJSNTHB7Wr8gtFCo08MW72SEUjXdTeex
+	 1zFIj/S8jz7zgThALyLHOdqWNCpwtRk0MBSJWkUmvhTzTEviDvUYUP0c15gNxm8He4
+	 bdVPDSnCCTCg5/bThVNjCkO/AjqbAPcmKflNgrLMOItdvibsAN2vFviB0WRD4bvhTt
+	 XxPQbyvUu2sIoapZQbq9XgDeh7AGsLewUiFz9Ww7edC68rvpBwLeUnQiXSqPc8Jk14
+	 Ekwd8e8ADLflQ==
+Subject: Re: [PATCH net-next 1/2] net: do not skip addresses when the dumped
+ device is gone
+From: netdev-bot+sashiko@kernel.org
+To: yuyanghuang@google.com
+Cc: davem@davemloft.net, dsahern@kernel.org, edumazet@kernel.org,
+ idosch@nvidia.com, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ horms@kernel.org, willemb@google.com, linux-kselftest@vger.kernel.org,
+ netdev@vger.kernel.org
+Date: Fri, 11 Dec 2026 01:29:59 +0000
+Message-ID: <179695259953.3148.10266089508851948200@kernel.org>
+In-Reply-To: <20261209072757.564319-2-yuyanghuang@google.com>
+References: <20261209072757.564319-2-yuyanghuang@google.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -179,126 +64,139 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
- ABegNncjcNq2DzOcBBBSUHd1aLO1vkpJRavaOjp8OO+vypaexemKJ29Dwjqdr4sn17BaLTtHMMeHh/jWO6dU3RdF6+ZfO0dRCRluBa5V2FKRog73UiDkoI/Nnxy3FF2GbMs42IrXvne+TQ+3Ok9JFKnNXNOXiqPSSAdfRE2QAfj2EO/M8+gA07ZoYt24Bmsrjg6m4RpJmgL54Pd75Sg0iYXnzoQJy+tqwTaB+V5R53UoWlr8Rzfn5z1y2uUROWYgAaPwQS5BpN+VruUB8WuW2aw4dSlY6gCpy1M35eXmoeVVgJm/8HQGTJ/EanA4DFqoTGKf+FgqDONubeENYU6lCQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR2PPFBC8E635A7
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- CPH1EPF0000051D.eurprd04.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	f149f4f2-64f7-4a66-84a4-08df5725ac97
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|35042699022|23010399003|36860700016|376014|1800799024|14060799003|82310400026|261022105027099003|261026140227099003|10067099003|56012099006|261028144727099003|261102124527099003|261102123227099003|261009223027099003|261026121527099003|261021121427099003|261022075727099003|22082099003|18002099003|11063799006|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	VhYQWc1SDpnuAgvV90A4B39rEX+yzLCOoSA79QWJwrWpNWOVVNeIDKsacRR1A3mUI3WMyqigF+TjU8iZ2Juiw8EkHMaQbnGjBPqgpYxqEo2Ge6h4Z3NDVncvHchAMRIDM5LkhX9zlzy6qimOzflZ4necLoVSgHd13hbqbb3Rde2pBgCAoHKN+NctfXLU8/fnJzvEg5/+xEcMYsGaPvNROGhTv194EWYTwD0lPeWphvjF5jTc5n/KP71JBWpkXfvYa/5obScVy4zs/LGvg9H7SOTSLyNEs86PpQPmS6oD7zoiccQeeBicEzF/H5V4dA9hZK3uM0mWfQr60Nyjb1mlRyNivTioDwCfvWHEQvXvLLnBWC2tsUpJGCBhaBO5QcqtlHu2vJAP0CKjGSGU2m3HCHp+v6hYkm3IEl6nEruWQpmd5G+mGMDpE0Y2CH/PHA3tjRWGg1CxJmzAj0xRyigQST4Xvw5x62Mvn6E4Fz0Byv4TGW49Aw54C5ZF6BteV6gKzL6x0m54+ATvVVqmWjXD7kTOMoKcItTzxaJ01+34ESaOUC1wygB0OX0+FSHo2SayTc4XhvWurD+qHL3b1tUh0hc7FhNtxFyELfMDPxjSKeB+5xBBcrHd6OpfXSFDuK0id7Zr7PrXq3x6jM/9b6Bv+NYH2QSgrk9joEsDhNXhBj90q+AyOR2PwGvKgaTTbMp3MqASEazdITzhu2H0FgRZ2w==
-X-Forefront-Antispam-Report:
-	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(35042699022)(23010399003)(36860700016)(376014)(1800799024)(14060799003)(82310400026)(261022105027099003)(261026140227099003)(10067099003)(56012099006)(261028144727099003)(261102124527099003)(261102123227099003)(261009223027099003)(261026121527099003)(261021121427099003)(261022075727099003)(22082099003)(18002099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	Y52OVIs40ByNUtB5T2S3VnLFzn45In3OKm6cbS9aKopXD1b7hglaJGJapSaSaQlkjlJmo2VG/JF/6L6nutNKx+nGePw1C2nac0rk6c5TXLgZIylGLJwIVCA9gNDJiPzRldqijY6bOZQ9aUTAVfOaYqpByIv37cgG1JTXBiKJpmaIAu6wzSA+P1iBLBtwQVe6IhaBWglK9hpgIyPubG0DLvfFIGlJO+hYEsQP4RB+LCSewxpvlXpHI51Oqj4D8cXn1jzG3IfzL8TOfwbibYKCKccptV4Q+rM7pFH7pLU9lhhdZZ/5gehyCA7dHSOuEXvhaqXq712ZUW+fdbj2GymLYK+pxso+x/7XHVUxs5ANSeF8qUFZq7K8dkfwht2PzWlPb8I1t39GLYcrBapqJXA6YO5gjsZZbKV6NFKPyX7t/7E+8WX2XapS7LUlLSGymZlG
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 01:26:18.1217
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 04b81410-5078-4375-9bd7-08df5725c18e
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CPH1EPF0000051D.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR08MB9504
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-> -----Original Message-----
-[...]
-> >  	if (!ext_dabt_pending && !serror_pending)
-> >
->=20
-> I'll massage this bit, and tone down the api.rst comment (it has way
-> too much implementation specific stuff) as below.
->=20
-> Thanks,
->=20
-> 	M.
->=20
-> diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.=
-rst
-> index 7c8f32dabc7be..108e622446d1a 100644
-> --- a/Documentation/virt/kvm/api.rst
-> +++ b/Documentation/virt/kvm/api.rst
-> @@ -1331,11 +1331,11 @@ See KVM_GET_VCPU_EVENTS for the data
-> structure.
->  Calling this ioctl on a vCPU that hasn't been initialized will return
->  -ENOEXEC.
->=20
-> -For a nested virtualisation (EL2) vCPU, injecting a pending exception
-> -performs the one-time VM and vCPU initialisation normally done on the fi=
-rst
-> -KVM_RUN, so VM and vCPU configuration must be completed beforehand. It
-> can
-> -return the same errors as the first KVM_RUN, including marking the VM de=
-ad
-> -(-EIO on subsequent ioctls) if vGIC resource mapping fails.
-> +Injecting an exception may require the VM and VCPU configuration to be
-> +finalised, and therefore can fail if the configuration is incomplete.
-> +This includes marking the VM as dead if the error is not recoverable.
-> +It is therefore strongly advised to fully perform the VM init before
-> +calling this ioctl.
->=20
->  4.33 KVM_GET_DEBUGREGS
->  ----------------------
-> diff --git a/arch/arm64/kvm/guest.c b/arch/arm64/kvm/guest.c
-> index 693e29b51bc14..dcdd07dd723cc 100644
-> --- a/arch/arm64/kvm/guest.c
-> +++ b/arch/arm64/kvm/guest.c
-> @@ -790,7 +790,7 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu
-> *vcpu,
->  	bool has_esr =3D events->exception.serror_has_esr;
->  	bool ext_dabt_pending =3D events->exception.ext_dabt_pending;
->  	u64 esr =3D events->exception.serror_esr;
-> -	bool need_load =3D vcpu_has_nv(vcpu);
-> +	bool needs_load;
->  	int ret =3D 0;
->=20
->  	if (!ext_dabt_pending && !serror_pending)
-> @@ -814,9 +814,12 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu
-> *vcpu,
->  	/*
->  	 * Nested exception injection switches between EL1 and EL2 contexts
->  	 * via kvm_arch_vcpu_{put,load}() and evaluates routing against the
-> -	 * finalised sysreg masks.
-> +	 * finalised sysreg masks. Similarly, a pending external abort must
-> +	 * observe the vcpu state. In both cases, this requires early init
-> +	 * of the vcpu if it has never run before.
->  	 */
-> -	if (need_load) {
-> +	needs_load =3D vcpu_has_nv(vcpu) || ext_dabt_pending;
-> +	if (needs_load) {
->  		ret =3D kvm_vcpu_first_run_init(vcpu);
->  		if (ret)
->  			return ret;
-> @@ -850,7 +853,7 @@ int __kvm_arm_vcpu_set_events(struct kvm_vcpu
-> *vcpu,
->  	commit_pending_events(vcpu);
->=20
->  out:
-> -	if (need_load)
-> +	if (needs_load)
->  		vcpu_put(vcpu);
->=20
->  	return (ret < 0) ? ret : 0;
->=20
-> --
-> Without deviation from the norm, progress is not possible.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Thanks Marc, the changes look good to me.
-The updated condition covers SEA injection for non-NV vCPUs as well, while =
-the
-documentation now describes the init requirements more generally.
+- [Medium] The new reset in inet_dump_addr() and inet6_dump_addr()
+  decides whether the device has changed by comparing ifindex values…
+- [Low] The commit fixes a user-visible loss of entries in RTM_GETADDR
+  and RTM_GETMULTICAST dumps (IPv4 and IPv6) and in IPv6 RTM_GETANYCAST…
 
-___=A0
-Best Regards,
-Jia He (Justin)
+--
 
+net: do not skip addresses when the dumped device is gone
+
+inet_dump_addr() and inet6_dump_addr() resume dumps from ctx->ifindex and
+ctx->ip_idx. If the device the dump stopped at is unregistered, the
+leftover ip_idx used to be applied to the next device. This patch resets
+ctx->ip_idx when the loop reaches a device whose ifindex differs from the
+one saved at the start of the round.
+
+Link: https://lore.kernel.org/netdev/178901169340.219967.5720246601361596190@kernel.org/
+
+> Link: https://lore.kernel.org/netdev/178901169340.219967.5720246601361596190@kernel.org/
+> Signed-off-by: Yuyang Huang <yuyanghuang@google.com>
+
+[Severity: Low]
+This patch fixes entries that go missing from RTM_GETADDR,
+RTM_GETMULTICAST and RTM_GETANYCAST dumps, but it has no Fixes: tag.
+
+The per-device reset of the index was removed when these loops were
+converted to for_each_netdev_dump():
+
+  cdb2f80f1c10 ("inet: use xa_array iterator to implement inet_dump_ifaddr()")
+  9cc4cc329d30 ("ipv6: use xa_array iterator to implement inet6_dump_addr()")
+
+Both commits deleted this reset:
+
+	if (h > s_h || idx > s_idx)
+		s_ip_idx = 0;
+
+Could Fixes: tags for these two commits be added? Stable trees that carry
+them (v6.9 and later) would then pick up this fix.
+
+[ ... ]
+
+> diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
+> index 0c4f0a0ad4517..28870650f928d 100644
+> --- a/net/ipv6/addrconf.c
+> +++ b/net/ipv6/addrconf.c
+
+[ ... ]
+
+> @@ -5528,7 +5529,13 @@ static int inet6_dump_addr(struct sk_buff *skb, struct netlink_callback *cb,
+>  	}
+>  
+>  	cb->seq = inet6_base_seq(tgt_net);
+> +	s_ifindex = ctx->ifindex;
+>  	for_each_netdev_dump(tgt_net, dev, ctx->ifindex) {
+> +		/* The device the dump stopped at is gone, do not
+> +		 * skip entries of the next one.
+> +		 */
+> +		if (dev->ifindex != s_ifindex)
+> +			ctx->ip_idx = 0;
+
+[Severity: Medium]
+Does comparing only ifindex values catch every case where the device has
+changed? The commit message says:
+
+  When the loop reaches a device other than the one the dump stopped at,
+  reset ctx->ip_idx.
+
+Here is a sequence where a different device sits at the same index. A
+round ends partway through device A at ifindex K, with ctx->ip_idx = M.
+Before the next recvmsg(), A is unregistered, and unlist_netdevice()
+frees slot K right away:
+
+net/core/dev.c:unlist_netdevice() {
+    ...
+	xa_erase(&net->dev_by_index, dev->ifindex);
+    ...
+}
+
+A new device B can then take index K. One way is "ip link add ... index
+K", which goes through dev_index_reserve():
+
+	err = xa_insert(&net->dev_by_index, ifindex, NULL, GFP_KERNEL);
+
+Another way is moving a device that already has ifindex K into the netns.
+
+In the next round xa_find() returns B at K. Because dev->ifindex ==
+s_ifindex, ctx->ip_idx stays at M. in6_dump_addrs() then skips the first
+M entries of B, which is the same loss this patch fixes. The new check in
+inet_dump_addr() in net/ipv4/devinet.c behaves the same way.
+
+The IPv4 dumps and IPv6 RTM_GETADDR still get NLM_F_DUMP_INTR from the
+dev_base_seq change.
+
+IPv6 RTM_GETMULTICAST and RTM_GETANYCAST are different. The
+MULTICAST_ADDR and ANYCAST_ADDR loops in in6_dump_addrs() never call
+nl_dump_check_consistent():
+
+	case MULTICAST_ADDR:
+		...
+			if (ip_idx < *s_ip_idx)
+				continue;
+			err = inet6_fill_ifmcaddr(skb, ifmca, fillargs);
+			if (err < 0)
+				break;
+		}
+
+As a result, cb->prev_seq stays 0 and nothing sets NLM_F_DUMP_INTR. Is the
+silent loss described in the commit message still reachable this way,
+through ifindex reuse?
+
+dev_mc_dump(), which this patch says it mirrors, uses the same ifindex
+test. However, it calls nl_dump_check_consistent() at the end of every
+round, so the same case is at least flagged there.
+
+Would it make sense to also add nl_dump_check_consistent() calls to the
+IPv6 MULTICAST_ADDR and ANYCAST_ADDR loops, or an end-of-round check like
+the one in dev_mc_dump()? The reused-ifindex case would then set
+NLM_F_DUMP_INTR.
+
+>  		idev = __in6_dev_get(dev);
+>  		if (!idev)
+>  			continue;
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209072757.564319-1-yuyanghuang%40google.com
