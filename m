@@ -1,54 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959475;
-	b=jL+7fXxIPW3K75lulkxJHUtYGjv6GpysoVh53P1HU7hDpN76hButLFqZoJ7+fY1zAkj1
-	 tZ1GEZxlaCdxw5xFR608Wp/mfmlDosXX/EhZRayeP5h9t3bEc9JDPde0oIEe61urgRIN1
-	 8EUSIBalymlHoctTeU4fZHM/2O0/U13KHOJHY8Xu9tmBtJ+mhHlNbQOnw/LIIN5Ix4pvf
-	 gLph7sJNDhFLHpzUZ+Ps4pfGHt3CEE5HPpfdxpMJui8MWg0RXjLT0hBZYCt80dLCeIsUn
-	 7h2PBu1nJFO6pcsxef+bu/LK9nI9GBG5lHBQocxlOwqo+Eih5Tsnzx5ZTtUDo5LauGg==
+	t=1796961424;
+	b=yFudTjJPmKUZCT2n2kvt5Cq0k5KD1XwwfXtM2KvWgselGZRv/QI4o4PouVxLHD6kIWWR
+	 I2z56zVp6zfz20doEzF7sBMs/n9WzlpjZAtHVePCKOR3wnlIVCcl1ONzvFYOnyYI15J6t
+	 91PCmcS3Ky2pTetmmm31sspnPY0hYFtRlYO8fLMzE/BQ2RVNArBAzCRLICA2ki2pCSZ7R
+	 van1wtfLGzdJOvvVqJZY2oslmzm/AlwQrIM2hK+VJTo0e+u207WH/o4HN4LzsrlTUtCwI
+	 aBVDH7ZpQvW8daHmbGkSjaobsC6I4GzMbnLP0HB1mp1siaVz2xW66vcUrAOv+6TqIcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959475;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=J/v6wmn45LmTsVVjaaajvoIc0i34l3keUW4aqKQLf2A=;
-	b=aJ8RnpIu/xBkFegxI//g1b4d2qL9oorTUnjlk0ktErr9sPnuwUAcOZTuJsVlJ6w82tbN
-	 qWmaYD6rqc2fDPQXUkCpams+fL8U8FYaj/tCRZxb+P7vq3A0/aNkuIP1sMpBFrkqlJpiF
-	 Gwl/Jh09CV4Qg8YWRVT7qxkLWi8ceMR9vVEQ8ofcGyZas94jEPEu1HRkHfiRWvfbGV+OT
-	 DM1pZ+Km63+f1bcQ8mhpfavMPUrUAgMmbaIbBxamd6BTOeRcVPKBy5k3RCPE8kBMOB3AW
-	 V4GTsEWkawnDK1rLWTJTscUQzn4afN81JwkEC9sBdv5L6gmgVOjhwzDfmb5Z6fRIhWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961424;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=XM/20Wh8MfsqhCPPeBgChkh+W22z8qOQx7yeBZVPZ9Q=;
+	b=koUgkyM5yuu+f01U1X7+kj2RjVVf+W6+1UZJcmp3KMeQF2Jtua9DuEjm4Wa0LkknfcSq
+	 AlQB84KCFfzfpa5H/SsnT2NLlOIiQZBhXpc6JSQFj8dBgeAPIEnVBOPo4p8d42PyCpBYU
+	 /YnJ+NLjqoj+T/HMeuc6YH9+xojZNs9xpnA/KiK8Ut6D1aQEP/TVZokm8W7cmiM3qPT1p
+	 O4j8u28YrltCzFUadlxbxDqQlg+LECJI4ZVVSakVuSR8cydy2MwbFMW5k2kcDKFJXCBaN
+	 qMOOgUHS+R2np6bZSfmL5C1VZD6dAIo6Cg2dM1GzXgnKj/kVFoIWDYgM1cEdFM43V2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kmLRykcW;
-	arc=none smtp.remote-ip=95.215.58.151
-Received: from mta1.migadu.com (out-151.mta1.migadu.com [95.215.58.151])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yXaLQhV+;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 571B5606A32E
-	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 03:24:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 571B5606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 972C7606A335
+	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 03:57:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 972C7606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kmLRykcW
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=DMbxwl9P2rNAIkYtLzXfJzXgStA+SDRxzeSqCmektfM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796959471; v=1; x=1797564271;
- b=kmLRykcWxvCl9R83zujMyuKvTBOvWXfmF/NbD1sgg2GLNzUUQsa+x1ikwMxVI4B9CMCQckgF
- 4AKGodEcBYF2PpjFEK2ExvgL1qfyqawN/Qq/WSe4aCQVdAgRVGVlx4QH+sVZH3aFZWr1X7sjDaZ
- 66boEMKsEytvgcpHXTl7HNwM=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 178e9abf7c551ed7;
-	Fri, 11 Dec 2026 03:24:31 +0000
-X-Mizu-Trace-ID: 178e9abf7c551ed7
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <2efc76f8-ebd0-477a-a144-b8f4ed0013f8@linux.dev>
-Date: Fri, 11 Dec 2026 11:24:23 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yXaLQhV+
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso272465e87.0
+        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 19:57:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796961422; x=1797566222; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XM/20Wh8MfsqhCPPeBgChkh+W22z8qOQx7yeBZVPZ9Q=;
+        b=yXaLQhV+G2c4sw1TNZEcuAtY58AyR0StXQ5DPdjQIt1hxPTKMzmT9tRQx9oJ8rcpyJ
+         dnIw4FQXAsGibw30OLA1ukpJaZw4c1axr7ZC6aAFoJbE1JVksL4cKex4qSIryfj8OJb2
+         fWbgUBmZmygB6XO8QHNsqDf7BxNuwdqUAAw6LjEWQD4B/uRS8tYX7Kq8EhKBkyP06Eek
+         DN70nvCZhCjDZckSOuCZkoPwhrthtrH7Zg+OfOGFXvzN+mdUF11tCxpEr9pRelPMnBMG
+         fSGBMP6+Orm0OKChUSkk1xwt4EkS74rvE4CdeAG0/2NEm+bS1N/0JxFO2ohMhc3goeJO
+         lpzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796961422; x=1797566222;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XM/20Wh8MfsqhCPPeBgChkh+W22z8qOQx7yeBZVPZ9Q=;
+        b=lHWewrr/WzkCAF6oNLjl1Hl5qdWZYKRyqkyzdrIlnRV7ANSyLb39/fTvEkKyV4EVzl
+         kbj2aOQ5zu4AWIJKEXKp95paEx5Xs/huir9Ee10CC+bAEmoorLyxm+XnHT8F1W7lLaMr
+         tirdyZeehmkwGB/pPtDEa1++nJAIWCNjG34U3G1seayKdJTjxZyhBCUFOv5U5OkrcdVL
+         fo5i7IcFvXf6RJjN7K6GG32VeX9VBA9BrKIfanIdAj7i+GqkwPN8sodrB4Mo1AQ7drYD
+         kdKmm1292U6ZCPcWOUo9EznClk0pLs72jfETbXgs7D5vLrcmn76U6kr8c0hyEpFs6zi9
+         /BJA==
+X-Forwarded-Encrypted: i=1; AL+hErHoRGVT3p2wKpKKlsTV50ANQSRkFsGpJwkt5RTCPPjEBoJKwNxR3M7P3gP+31QoCkfWpzq5ZitxlnXCjhQ0XvU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGb3kWmh2iVdUvpCrLy131c5ESy2OcZmRf/UMUWJNxYu+/6HGzR
+	u6GFq+M9XnxM1UwWrpeDvsoM/HwGOhmws0vqXK6MpDPw/AKBKr8kd4so
+X-Gm-Gg: AZFdTZfRPKh+bpXJkFnz6SQz+A0DevGgM9AWdVRRgI6gjkY2rwZ1Eq7cTk8vB5wKktT
+	6ffUrK4rL6ekABC2KH1Am4q7EE1s/hcYWnwLiFx+EjYasZQGJBMkWt8D0/NobJ0+Nsg7nImSPTB
+	3w+Vt3T2SLcPzfPLZfe5RpS3ANmQEesnNr5OqVG4C4edtlhW+k0ajXO3US/c2a6URIHVdANXePd
+	rzUtKIZzg0Kq3kaUMcgvLKa1WYsClPPZK1OlsH/aVrkz3yiRSdz9wV/mr1vRRNjGXAwD7NC5AfF
+	qB6GbIqmoTInADw8ypCJC/Jrxc54t/wYfbp8dl2Fr5Ie6FK4EYbNLZxzX//b5MHQ/zF5vvsvfGs
+	CtpPZsqtEWgDATTZBj/E4P9dz4iB8mgjkV0B/gfRKOrM3d+vd78xtdwNDKJjtWBCK5uk7UL+00+
+	atnvVtZaea0WRqktOZOBCOHu3+V14eHXbrfSi2DFDSt+XmlKPlZKquxwPL0jChHK+tcSYWXImtu
+	83hlGumTAONHcqh/5gOxFaL3qlH64mgrXLoK8T4qFAALJEQrcV7wFngyaUJ7ZhxCkfE+A4H2oUh
+	AVV4ORNKrGQJzW0GRlIME01kwYeeCMtEi8s3KE3C6LsTOg2jRMDOdG167qeeMI+10jbFriNmbw=
+	=
+X-Received: by 2002:a05:6512:6d0:b0:5c3:a142:baac with SMTP id 2adb3069b0e04-5c505569c88mr270163e87.55.1796961421690;
+        Thu, 10 Dec 2026 19:57:01 -0800 (PST)
+Received: from dau-home-pc.. ([212.35.185.226])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504a66c9bsm266900e87.79.2026.12.10.19.56.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 19:56:59 -0800 (PST)
+From: Anton Danilov <littlesmilingcloud@gmail.com>
+To: Matthias May <matthias.may@westermo.com>
+Cc: netdev@vger.kernel.org,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	davem@davemloft.net,
+	horms@kernel.org,
+	dsahern@kernel.org,
+	willemb@google.com,
+	idosch@nvidia.com,
+	fw@strlen.de,
+	u9012063@gmail.com,
+	mazin@getstate.dev,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v9 5/5] selftests: net: extend l2_tos_ttl_inherit to cover ERSPAN and keyed ip6gretap
+Date: Fri, 11 Dec 2026 06:56:52 +0300
+Message-ID: <20261211035653.666630-1-littlesmilingcloud@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <3d4721de-96a1-4f61-b06c-192059f4009a@westermo.com>
+References: <20261208033824.215908-1-littlesmilingcloud@gmail.com> <20261208033824.215908-6-littlesmilingcloud@gmail.com> <3d4721de-96a1-4f61-b06c-192059f4009a@westermo.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -58,117 +113,48 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v1 1/2] tcp: do not queue post-FIN segments in
- tcp_rcv_state_process()
-To: Xuanqiang Luo <xuanqiang.luo@linux.dev>, netdev@vger.kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, "David S . Miller"
- <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-References: <20261208085242.826100-1-xuanqiang.luo@linux.dev>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261208085242.826100-1-xuanqiang.luo@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Hi Matthias,
 
+Thanks for the revised test and for pointing out the ARP case.
+I'll rework patch 5/5 using your version as the starting point,
+keeping the changes smaller and retaining the ERSPAN COS checks.
 
-On 12/8/26 4:52 PM, Xuanqiang Luo wrote:
-> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-> 
-> In TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK, a FIN has already been
-> received in order, so RCV_SHUTDOWN is set and tp->rcv_nxt has advanced
-> past it.
-> 
-> tcp_rcv_state_process() currently only ignores segments with
-> !before(seq, tp->rcv_nxt) in these states and falls through to the
-> TCP_FIN_WAIT1/TCP_FIN_WAIT2 check:
-> 
->   after(end_seq - th->fin, tp->rcv_nxt)
-> 
-> An overlapping segment with seq < tp->rcv_nxt whose payload ends at
-> tp->rcv_nxt and carries FIN (e.g. seq == tp->rcv_nxt - 1, 1 byte of
-> payload and FIN, so end_seq == tp->rcv_nxt + 1) bypasses both checks.
-> tcp_data_queue() then treats it as a partial overlap, queues it after
-> the FIN on sk->sk_receive_queue, and advances tp->rcv_nxt.
-> 
-> Repeated segments keep queueing post-FIN skbs, leaving SIOCINQ/tcp_inq()
-> non-zero after EOF and causing __tcp_close() to see unread data and send
-> an RST (LINUX_MIB_TCPABORTONCLOSE).
-> 
-> Per RFC 9293 section 3.10.7.4, also ignore segments with
-> after(end_seq, tp->rcv_nxt) in these states. Call tcp_data_queue()
-> directly when seq < tp->rcv_nxt && end_seq <= tp->rcv_nxt so pure
-> retransmissions (such as retransmitted FINs) still trigger D-SACK and an
-> immediate ACK, without falling through to TCP_FIN_WAIT1/TCP_FIN_WAIT2
-> (where subtracting th->fin is still needed for the peer's initial FIN).
-> 
-> Note that overlapping segments carrying new payload past tp->rcv_nxt in
-> these three states previously fell through to the TCP_FIN_WAIT1/2 reset
-> path (LINUX_MIB_TCPABORTONDATA + RST), and are now ignored just like
-> seq >= tp->rcv_nxt segments.
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/sashiko-outbox-233462@kernel.org/
-> Closes: https://sashiko.dev/#/bug/linux-ddef83cf-eb5a-48d6-b4ef-687a557a5260
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-> ---
-> This issue was flagged by Sashiko as a pre-existing bug when reviewing
-> an earlier posting ("tcp: avoid a stack canary in tcp_rcv_established()"):
-> https://lore.kernel.org/netdev/20261124130631.1886963-6-xuanqiang.luo@linux.dev/
-> 
-> Reproduced on an unmodified kernel and verified fixed with the packetdrill
-> selftest in patch 2.
-> 
->  net/ipv4/tcp_input.c | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
-> 
-> diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-> index 50c0da17923e..5215d99a5e54 100644
-> --- a/net/ipv4/tcp_input.c
-> +++ b/net/ipv4/tcp_input.c
-> @@ -7485,7 +7485,11 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
->  	case TCP_CLOSE_WAIT:
->  	case TCP_CLOSING:
->  	case TCP_LAST_ACK:
-> -		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt)) {
-> +		/* A FIN has already been received; ignore segments at or
-> +		 * extending past tp->rcv_nxt.
-> +		 */
-> +		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt) ||
-> +		    after(TCP_SKB_CB(skb)->end_seq, tp->rcv_nxt)) {
->  			/* If a subflow has been reset, the packet should not
->  			 * continue to be processed, drop the packet.
->  			 */
-> @@ -7493,7 +7497,9 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
->  				goto discard;
->  			break;
->  		}
-> -		fallthrough;
-> +		tcp_data_queue(sk, skb);
-> +		queued = 1;
-> +		break;
+> I did not expect a failure when sending "other" frames in IPv6 as outer
+> with fixed values.
 
-I think this hunk is redundant.
+I checked ARP through native ip6erspan in a VM on net-next
+d61ae230f2f0 and on the same base with the full v9 series. I configured
+a fixed traffic class of 0xb8 and hop limit of 37, leaving encaplimit
+at its default of 4.
 
-With the new condition, a segment that gets here must have
-seq < rcv_nxt && end_seq <= rcv_nxt, so in TCP_FIN_WAIT1/TCP_FIN_WAIT2
+Capturing on the receiving underlay veth gave the following outer
+IPv6 fields. Each pair is traffic class / hop limit.
 
-	  after(TCP_SKB_CB(skb)->end_seq - th->fin, tp->rcv_nxt)
+                              Base          With v9
+  ERSPAN v1, ARP              0x00 / 37     0x00 / 37
+  ERSPAN v1, ARP + VLAN       0x00 / 37     0x00 / 37
+  ERSPAN v2, ARP              0x00 / 37     0x00 / 37
+  ERSPAN v2, ARP + VLAN       0x00 / 37     0x00 / 37
 
-is always false, and it ends up in tcp_data_queue() anyway.
+The VLAN cases used a single 802.1Q tag with VID 100. Untagged IPv4
+Echo Requests through the same tunnels provided a control and had
+the configured 0xb8 / 37 on both kernels, for both ERSPAN versions.
+I verified the captured fields with tshark and directly from the
+outer IPv6 header bytes.
 
-So we can keep the fallthrough, right?
+So the fixed traffic class is already lost for ARP on the base
+kernel, while the fixed hop limit is honored. The v9 series
+preserves that behavior.
 
->  	case TCP_FIN_WAIT1:
->  	case TCP_FIN_WAIT2:
->  		/* RFC 793 says to queue data in these states,
-> 
-> base-commit: 39920e20d7e3adea0ae70955bd7984d7f54c9c16
+This agrees with the non-IP path in ip6erspan_tunnel_xmit():
+dsfield starts at zero, and the default branch only copies the
+flow template into fl6. ip6_tnl_xmit() then uses dsfield to build
+the outer IPv6 header.
 
+I already have this issue in my list of findings. I'll follow up
+with a separate fix in the future.
+
+Thanks,
+Anton Danilov
