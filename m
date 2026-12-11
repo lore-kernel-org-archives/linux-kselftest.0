@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796972780;
-	b=dC6LTFdZPHv/4T1C/S0V5qw/YcI705QII27+vmAhFlSA2L6iaCeFHtmsGgvNLLfjVDjm
-	 7dOLAYQJnLaz0rhJjGj+NKS310/2P0bnzWWkEJ0CxZDpuiIxzIfb1BCHphVtYzkAmi0+O
-	 3mtM3SToOxw90/dKDzzSrJ5EZLmjwZPu6p4flFGL6KCzfIKEsUJGIVveRSKuaJXI4vxj8
-	 jcbFzX2KiwdKaOMu5Bz901qyHJusc19Zz3DXSAKVlt730x09aobB3yY6pOVOAI6u+7BHs
-	 eEKJ5dDWABfX1piPpUdZdxbMfXv6yMc65sQoSq6TGJa6+xZ3haK/oROl0WSFAxMX9yg==
+	b=naMxJMZY27RpaYtpP67dw+Jl6c7kV6MkUh9GaJJxgwcgavgw4bGLSDOvD2pY0ZcaWYKq
+	 tou0o6tfMAVjDSizofne0nGvy9MOWL8gUFWQ8MqVzUpU+5IpyPwnq9/OvIXPXZLzS4EBW
+	 EqKoQTHYE/Rbb7h3dyqRH4jczgnoiw6VUUxxAevndDh00UmVFGKGjddvdGi2pDRZaz1eM
+	 sMoKYgpF/Abz6a2/ibvvF7Yo6d7SHUS2DQvrYChVe1HEXWxcvmJU7w5J9btlnUdq54iyG
+	 BaFSIZmPruwWkz077Sw9Ux/UFdCa8DoWHtKFO67+KsFfWbhzwutmQ4X9GVtnr9g6i1g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796972780;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qAXA1e2JKKR3+fiFX0wnF3NiakSBaWGUrUKYOlSsYUE=;
-	b=IH0kiRqS1hrcVGQVN07qFyW9Pa79UzZs+a8rGMQtEzbMvpwQNkT0vIrJwXVTZ2WLh5Pr
-	 gMqTqYq6VIiEbE38ULdjGvCVC1JHo0DtSTBqA9u8h9sallGVsogTAtMTkcTfNCZ2aBvXJ
-	 Ga+b3py1VB0THWUjC4eeAsrC8lH7jwuAyI+fKuconvQOHWp8ekMVECcWv3ASDdm+Tt6cX
-	 V+TZJa+RCQt9L4m5K9aNJtkv8TASLetZI22LFNhvxhqTqkCoztXSi+EwzXZIkvYzFtsFT
-	 QfRgvyushibIbvsvJwzoaVPCoULu4g03hNvwXHB4dame3/N+sba49NNDIo8D3pjY9Aw==
+	bh=5MMFglpYRIuOa67brpGZe/h3EsRA/qOVh2UqITfnNqc=;
+	b=jQdp+ULYbmFRRCB0tHAa2TBKt/NIjHRwAKk+N1iqIt2HQ0OzLEZ404ZZFSX0pvjh1hhC
+	 Q0SgbvCZ9QlBV029/a2zSETfJqWRXjHsP2jfy3M8VCjdGUco3JhCJzENCZkOf1j/Ti4gx
+	 YNX3UGlj8DqnHgBuWe8SYaCx/BZ1zM/ZZJjgucdMFqUoh2ROxbNNZiYTfw7w1Frkl9B0q
+	 aIdkUoo4apF8RR2LWJQUR907JB5xfJrfaP03d60qu1gd2YC5HMXG/hRcf9gonV3ls2I5Q
+	 sI20cZnEH4p27ff6CSmHFQkkab4zTFS5WRQ57KFU5duy4sFfi/yIA8Rxv6/c+f7gvgA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfcO9D5U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItHItkM+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E1660A262D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E4560A263A;
 	Fri, 11 Dec 2026 07:06:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfcO9D5U
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItHItkM+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972779;
-	b=qKmM5wkdN5nyu5knThqxeglYry+RSTv40nmsOc3X4LqDU1ZzExoX/IDx6YmL4YWtJT5H
-	 +4OF0t/UvyCmXtDFbimR8dh9zwx2GIZd9yW8eWi5ki9AOXPg5wr4OQnFtFwD0EvvMYorE
-	 sEpeBG+0M+s8PZ1Om+QYJjUhlyt6CWLks6jIusqMqWEwLSyGgoiS/4srgZNPPX7Efl8xg
-	 70E5dj6u88oM+SK2gEFtqtoQabJDl0QV6Voz2VGdSbSeIcQIBOnJr+0QvbQd/aHv+Vv3X
-	 IXxmA91IvWlRzPI/re1lZY0tCQY5tAjpliVTF7i1x32awqrrQvKz5COgKQI3+Aaomwg==
+	t=1796972780;
+	b=u2oUO4q5T0CirsgxapGRDC3ghHQtnyfCmA7HAF5rz41DtKqj4SECRtar4TOjDboVIj6i
+	 yxs2qlIKpbPevcKOssl1O0fVHyZK/oC7/HvHEHuvtZ0y7wPaZ60OGyiIj13uRsi2cxp07
+	 yipYlccRHTwZ9I9Gfe1bISir1TXiz8FMG5T4dQyU63LuwJPRED2olqsFD+oYOi0sk+5v6
+	 6E2HCTLuR+BsiC5Mgab8TraWlxFqarmaHUgJPTv8HELi+kvEVnBvv7kq6lK+AtrqZIvi0
+	 m3j59SeDXTuLQOehJvkY8tQLGO4/V8EDyuAfFPtjWb2zKntdtNnzuo9aU9OCKVmYZhQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972779;
+	c=relaxed/relaxed; t=1796972780;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qAXA1e2JKKR3+fiFX0wnF3NiakSBaWGUrUKYOlSsYUE=;
-	b=TIFDia43qzFXSSk0bY3t5lwnWT4u4HD2K5PGMA0hbqIx8V/mQisyF+mQEkeT87PAWQjC
-	 hGynEdcSsIUELQbBZf05fYab0xBxll8T4pUXA24o0kREc+fv7HOnPNa7flMptPxqiyy1m
-	 oL9TaKqH9r4To85/J9QUJoLjaHaV60hiSZfctl1uPgD2sT7YifTIYIR1JWYLfUC3lOWBY
-	 daKgIUa7dqmdRTb+Lf8zeD/qq7yyLLuCGd93pTCssPx/jpYzZuBVd2r9JTWO5bx4yfU+U
-	 KO74yrGjOb4gglWc+yVYBVAIQausP6WyxBmOIad1zS9+XqoH0g+zhxfeyGaSyAeGX4A==
+	bh=5MMFglpYRIuOa67brpGZe/h3EsRA/qOVh2UqITfnNqc=;
+	b=bitKG2hqjclH5vSfCaPsga6pStDK5WM0VFDBsS8GsI9fzpDZYoHP6PrFayflVx7tpmoR
+	 YKReSeesi3+dFLDHsVmrLZL8q3tlryxxLKwYWfbp3XN70RuiQwuBQYgTOqyloT8lVjmoB
+	 J9GCBReTKoCBo7iQIuzm0HkjJGmucJxJ0PaP2+OAD5Hw+y3HcGW/+YnFFHHRqJITXwXrf
+	 5IYT09a0IuiFLpqee0CmZnlDLi993WSAedQ9zNZxH+w+59IpbAaDdvjchhNOrrpPIxckq
+	 fuJnvTtOtqSPoJuTKw8NVQyO/TlsJOm2FB2QhOC3PO4D1V6Oo7AfPq17ZAKBDG+qbLw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9B27A1F00A13;
-	Fri, 11 Dec 2026 07:06:13 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D2D8B1F00A3F;
+	Fri, 11 Dec 2026 07:06:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972779;
-	bh=qAXA1e2JKKR3+fiFX0wnF3NiakSBaWGUrUKYOlSsYUE=;
+	s=k20260515; t=1796972780;
+	bh=5MMFglpYRIuOa67brpGZe/h3EsRA/qOVh2UqITfnNqc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jfcO9D5UryB6EdTuvrPg1HqHMc8f7Wfc88Hcf9qP+9xbScubxgDhjZiGfQ/0TLYO8
-	 hkcIkObzY8XoyZW5SV/s4chtEzBtlltno1fmQIz2RlCCZzaoX7LrBcsQVR5OA1DrBW
-	 IA8PULcE+w5EEd3bN51ZEMi/2N+rRI3Gcrrsscrf0OLzeofbeD3h+1EMf0DrVi1tPZ
-	 kRCALRuO8bUdBu49zeq/HeRiqvJg3B9nuJJZpP1D7njh1Tp9Lrl7OyIXHpJKhxIgOE
-	 KCW8f7lmAoXEn7jryY8oyYmQAb4h42NiudolIDMoiDEN7idvY5Wr6pV1kxr0e/uA4W
-	 u78H5XJBC9blw==
+	b=ItHItkM+m60AKyIOoJoIfo/wtWDK5E4SLM4QIjyGizJbPJH3Qh1jNtgkykdCdsfv8
+	 ++PEdjLAbtKGoMSDkmC0iLmTwz8oXGB8YtLZa7AFuJKdCCzMsYhxOFOYiR+e4D0CxJ
+	 /dtIubARKAzxb8XCiDmPiuREB168tQ+vPdij4FOKnnta1EM3UgXD3bmshlZJLh5CT9
+	 sJKsOcYHQBjvn67CqjXYaGKSxEEwVs4xGcxMBwi70boZQUkWWDR2RDylpEBFckr50k
+	 drLLsbTeDom2+PGcuDA+GIKf1s4SQey6MKamY4Mj6STQ4ooKeB6S/oxzBo8wRjMDAc
+	 Y9QRmv+/r0H/g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D6459526AF;
-	Fri, 11 Dec 2026 07:05:32 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 48B43526B7;
+	Fri, 11 Dec 2026 07:05:33 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:42 -0500
-Subject: [PATCH v7 56/65] mm: add N_MEMORY_MEMPOLICY node state
+Date: Fri, 11 Dec 2026 02:05:44 -0500
+Subject: [PATCH v7 58/65] mm/mempolicy: add MPOL_F_PRIVATE_NODES for
+ private node bindings
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-56-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-58-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -144,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=4477;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=12106;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=OuDd0bCXNTsLX5MUURrWcVRc+uXa8LF6JhfUbRICvos=;
- b=fRBsd9ZIdlu/0VClORwRxytKWRFHbEyPWJVB/MlaFSQafL3iIO8dLsLvdKjxwnhkjy56Isxs5
- 9l+7X4RBc5eD2Asw4gQ+XZKdM4h5P95dBhQ+epd33FGmGttG6nMUMMq
+ bh=5SLTW1B1sCAv6Ssankl2YSqIF1Cd6P62SiThg+iJJNE=;
+ b=rQOe6P8u1bli2nHkz2Ld1EuvEo7CpamkoUsDiWsggGN+aHqvftzO4wLkXjZvDzoTMI74RaeRT
+ KlgxWGQNQJDA3+T+DpmSrALeoSbTXk/8LELrqg7Re4VQ0+NO9sdDMTo
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -159,110 +160,312 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Add N_MEMORY_MEMPOLICY as an internal state for the nodes that memory
-policy interfaces and explicit migration may target, and
-NODE_MEMORY_FEAT_MEMPOLICY for memory providers to select it.
+Add support for MPOL_BIND on a single private memory node when
+mbind() is called with MPOL_F_PRIVATE_NODES.
 
-Userspace placement lets ordinary processes use the node like any other
-memory. That assumes the node is reclaimed and compacted, so the feature
-requires both.
+This carries a number of limitations:
+ - Singles nodes only because multi-node fallback is not possible
+   due to zonelist isolation
+
+ - No rebind on cpuset/hotplug can occur. MPOL_F_STATIC_NODES and
+   MPOL_F_RELATIVE_NODES cannot be selected with a private bind.
+
+ - cpuset suspending access to the bound node effectively suspends
+   the MPOL_BIND and the allocations will fall back to common memory.
+
+ - Bindings on private memory that exhausts the node results in
+   a SIGBUS instead of an OOM.
+
+ - MPOL_F_NUMA_BALANCING cannot be used with MPOL_F_PRIVATE_NODES
+   as numa balancing isn't support for private memory (yet).
+
+ - HugeTLB mappings are not supported (yet).
+
+ - set_mempolicy() (task policies) are not supported because kernel
+   allocations cannot target private nodes.
+
+ - home nodes also cannot be private nodes for similar reasons (this
+   will just always result in fallbacks to common anyway).
+
+MPOL_F_PRIVATE_NODES can be used to probe a private node for mempolicy
+support.
+
+proc/numa_maps now reports private bindings as "private".
+
+Document the flag in the admin guide.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- Documentation/mm/physical_memory.rst |  3 +++
- include/linux/nodemask.h             | 11 +++++++++--
- mm/page_alloc.c                      |  4 ++++
- 3 files changed, 16 insertions(+), 2 deletions(-)
+ .../admin-guide/mm/numa_memory_policy.rst          |  22 +++++
+ include/uapi/linux/mempolicy.h                     |   4 +-
+ mm/mempolicy.c                                     | 100 +++++++++++++++++++--
+ 3 files changed, 116 insertions(+), 10 deletions(-)
 
-diff --git a/Documentation/mm/physical_memory.rst b/Documentation/mm/physical_memory.rst
-index 1bafe8c085a3..75752c3a5694 100644
---- a/Documentation/mm/physical_memory.rst
-+++ b/Documentation/mm/physical_memory.rst
-@@ -190,6 +190,8 @@ The following states are internal and not exported through sysfs:
- ``N_MEMORY_RECLAIM``
-   The kernel reclaims the node on its own initiative (kswapd, memcg and
-   explicit reclaim).
-+``N_MEMORY_MEMPOLICY``
-+  Memory-policy interfaces and explicit migration may target the node.
+diff --git a/Documentation/admin-guide/mm/numa_memory_policy.rst b/Documentation/admin-guide/mm/numa_memory_policy.rst
+index 90ab26e805a9..f2dc59cd6acc 100644
+--- a/Documentation/admin-guide/mm/numa_memory_policy.rst
++++ b/Documentation/admin-guide/mm/numa_memory_policy.rst
+@@ -341,6 +341,28 @@ MPOL_F_RELATIVE_NODES
+ 	MPOL_PREFERRED policies that were created with an empty nodemask
+ 	(local allocation).
  
- For each node that has a property described above, the bit corresponding to the
- node ID in the ``node_states[<property>]`` bitmask is set.
-@@ -205,6 +207,7 @@ For example, for node 2 with normal memory and CPUs, bit 2 will be set in ::
-   node_states[N_CPU]
-   node_states[N_MEMORY_COMPACTION]
-   node_states[N_MEMORY_RECLAIM]
-+  node_states[N_MEMORY_MEMPOLICY]
++MPOL_F_PRIVATE_NODES
++	This flag binds a VMA to a single private memory node (see
++	Documentation/mm/numa_private_nodes.rst).  Without it, private
++	nodes in a policy's nodemask are ignored, as nodes outside the
++	task's cpuset are.
++
++	Only mbind() with MPOL_BIND accepts the flag, and its nodemask
++	must name exactly one private node that permits userspace
++	placement.
++	A private binding is never rebound when the task's allowed nodes
++	change.  While its node is ineligible (outside the task's cpuset,
++	or no longer private memory that permits userspace placement),
++	the binding is suspended and allocations use common memory.  It
++	resumes when the node becomes eligible again.  If the node returns
++	as common memory, the binding acts as an ordinary binding to that
++	node.
++	get_mempolicy() reports the original nodemask.
++
++	MPOL_F_PRIVATE_NODES cannot be combined with
++	MPOL_F_STATIC_NODES, MPOL_F_RELATIVE_NODES or
++	MPOL_F_NUMA_BALANCING, and cannot be used on HugeTLB mappings.
++
+ Memory Policy Reference Counting
+ ================================
  
- For various operations possible with nodemasks please refer to
- ``include/linux/nodemask.h``.
-diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
-index be5edbee2b22..c7a1800d9171 100644
---- a/include/linux/nodemask.h
-+++ b/include/linux/nodemask.h
-@@ -414,6 +414,7 @@ enum node_states {
- 	/* Internal states, not exported through sysfs */
- 	N_MEMORY_COMPACTION,	/* mm compaction may operate on the node */
- 	N_MEMORY_RECLAIM,	/* mm reclaim may operate on the node */
-+	N_MEMORY_MEMPOLICY,	/* memory policy may target the node */
- 	NR_NODE_STATES
- };
- 
-@@ -552,14 +553,17 @@ static __always_inline int node_random(const nodemask_t *maskp)
- #define NODE_MEMORY_FEAT_COMMON		BIT(0) /* add to fallback zonelist */
- #define NODE_MEMORY_FEAT_COMPACTION	BIT(1) /* mm compaction */
- #define NODE_MEMORY_FEAT_RECLAIM	BIT(2) /* mm reclaim */
-+#define NODE_MEMORY_FEAT_MEMPOLICY	BIT(3) /* userspace NUMA controls */
- #define NODE_MEMORY_FEAT_ALL		(NODE_MEMORY_FEAT_COMMON | \
- 					 NODE_MEMORY_FEAT_COMPACTION | \
--					 NODE_MEMORY_FEAT_RECLAIM)
-+					 NODE_MEMORY_FEAT_RECLAIM | \
-+					 NODE_MEMORY_FEAT_MEMPOLICY)
+diff --git a/include/uapi/linux/mempolicy.h b/include/uapi/linux/mempolicy.h
+index 7f6fc9599693..4dcdf8f68803 100644
+--- a/include/uapi/linux/mempolicy.h
++++ b/include/uapi/linux/mempolicy.h
+@@ -31,13 +31,15 @@ enum mempolicy_mode {
+ #define MPOL_F_STATIC_NODES	(1 << 15)
+ #define MPOL_F_RELATIVE_NODES	(1 << 14)
+ #define MPOL_F_NUMA_BALANCING	(1 << 13) /* Optimize with NUMA balancing if possible */
++#define MPOL_F_PRIVATE_NODES	(1 << 12) /* mbind() to a private memory node */
  
  /*
-  * Common memory carries every feature. Private memory needs NUMA: node 0
-  * holds all memory without it. Reclaim leaves high-order requests to
-- * compaction, so it requires compaction.
-+ * compaction, so it requires compaction. Userspace placement assumes the
-+ * node is reclaimed and compacted like any other memory.
+  * MPOL_MODE_FLAGS is the union of all possible optional mode flags passed to
+  * either set_mempolicy() or mbind().
   */
- static inline bool node_memory_features_valid(unsigned long features)
- {
-@@ -570,6 +574,9 @@ static inline bool node_memory_features_valid(unsigned long features)
- 	if ((features & NODE_MEMORY_FEAT_RECLAIM) &&
- 	    !(features & NODE_MEMORY_FEAT_COMPACTION))
- 		return false;
-+	if ((features & NODE_MEMORY_FEAT_MEMPOLICY) &&
-+	    !(features & NODE_MEMORY_FEAT_RECLAIM))
-+		return false;
- 	return IS_ENABLED(CONFIG_NUMA);
+ #define MPOL_MODE_FLAGS							\
+-	(MPOL_F_STATIC_NODES | MPOL_F_RELATIVE_NODES | MPOL_F_NUMA_BALANCING)
++	(MPOL_F_STATIC_NODES | MPOL_F_RELATIVE_NODES | MPOL_F_NUMA_BALANCING | \
++	 MPOL_F_PRIVATE_NODES)
+ 
+ /* Whether the nodemask is specified by users */
+ #define MPOL_USER_NODEMASK_FLAGS (MPOL_F_STATIC_NODES | MPOL_F_RELATIVE_NODES)
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index 42afffa0e740..36a86404c319 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -451,9 +451,13 @@ static int mpol_set_nodemask(struct mempolicy *pol,
+ 	if (!pol || pol->mode == MPOL_LOCAL)
+ 		return 0;
+ 
+-	/* Check N_MEMORY_COMMON */
+-	nodes_and(nsc->mask1,
+-		  cpuset_current_mems_allowed, node_states[N_MEMORY_COMMON]);
++	/* Private bindings name a private node; others use common memory. */
++	if (pol->flags & MPOL_F_PRIVATE_NODES)
++		nodes_and(nsc->mask1, node_states[N_MEMORY_MEMPOLICY],
++			  node_states[N_MEMORY_PRIVATE]);
++	else
++		nsc->mask1 = node_states[N_MEMORY_COMMON];
++	nodes_and(nsc->mask1, nsc->mask1, cpuset_current_mems_allowed);
+ 	/*
+ 	 * Memory hot-remove can leave the cpuset with no common node for a
+ 	 * moment. A relative mask cannot be folded onto an empty set.
+@@ -494,6 +498,13 @@ static struct mempolicy *mpol_new(unsigned short mode, unsigned short flags,
+ 	}
+ 	VM_BUG_ON(!nodes);
+ 
++	/*
++	 * The private zonelist covers a single node, so a private bind must name
++	 * exactly one node; a memoryless bit would later widen the binding.
++	 */
++	if ((flags & MPOL_F_PRIVATE_NODES) && nodes_weight(*nodes) != 1)
++		return ERR_PTR(-EINVAL);
++
+ 	/*
+ 	 * MPOL_PREFERRED cannot be used with MPOL_F_STATIC_NODES or
+ 	 * MPOL_F_RELATIVE_NODES if the nodemask is empty (local allocation).
+@@ -584,6 +595,9 @@ static void mpol_rebind_policy(struct mempolicy *pol, const nodemask_t *newmask)
+ 
+ 	if (!pol || pol->mode == MPOL_LOCAL)
+ 		return;
++	/* Allocation checks a private binding against the current cpuset. */
++	if (pol->flags & MPOL_F_PRIVATE_NODES)
++		return;
+ 	mpol_rebindable_mems(&mems, newmask);
+ 	if (!mpol_store_user_nodemask(pol) &&
+ 	    nodes_equal(pol->w.cpuset_mems_allowed, mems))
+@@ -1591,6 +1605,21 @@ static long do_mbind(unsigned long start, unsigned long len,
+ 	if (err)
+ 		goto mpol_out;
+ 
++	/* Private nodes cannot hold HugeTLB pages; this is unsupported. */
++	if (new && (new->flags & MPOL_F_PRIVATE_NODES)) {
++		vma_iter_init(&vmi, mm, start);
++		for_each_vma_range(vmi, vma, end) {
++			if (vma_is_hugetlb(vma)) {
++				err = -EINVAL;
++				break;
++			}
++		}
++		if (err) {
++			mmap_write_unlock(mm);
++			goto mpol_out;
++		}
++	}
++
+ 	/*
+ 	 * Lock the VMAs before scanning for pages to migrate,
+ 	 * to ensure we don't miss a concurrently inserted page.
+@@ -1775,6 +1804,11 @@ static inline int sanitize_mpol_flags(int *mode, unsigned short *flags)
+ 		return -EINVAL;
+ 	if ((*flags & MPOL_F_STATIC_NODES) && (*flags & MPOL_F_RELATIVE_NODES))
+ 		return -EINVAL;
++	/* A private binding is never rebound or balanced. */
++	if ((*flags & MPOL_F_PRIVATE_NODES) &&
++	    (*mode != MPOL_BIND ||
++	     (*flags & (MPOL_USER_NODEMASK_FLAGS | MPOL_F_NUMA_BALANCING))))
++		return -EINVAL;
+ 	if (*flags & MPOL_F_NUMA_BALANCING) {
+ 		if (*mode == MPOL_BIND || *mode == MPOL_PREFERRED_MANY)
+ 			*flags |= (MPOL_F_MOF | MPOL_F_MORON);
+@@ -1855,6 +1889,11 @@ SYSCALL_DEFINE4(set_mempolicy_home_node, unsigned long, start, unsigned long, le
+ 			err = -EOPNOTSUPP;
+ 			break;
+ 		}
++		if ((old->flags & MPOL_F_PRIVATE_NODES) &&
++		    !node_isset(home_node, old->nodes)) {
++			err = -EINVAL;
++			break;
++		}
+ 		new = mpol_dup(old);
+ 		if (IS_ERR(new)) {
+ 			err = PTR_ERR(new);
+@@ -1892,6 +1931,10 @@ static long kernel_set_mempolicy(int mode, const unsigned long __user *nmask,
+ 	if (err)
+ 		return err;
+ 
++	/* A task policy also steers the task's kernel allocations. */
++	if (mode_flags & MPOL_F_PRIVATE_NODES)
++		return -EINVAL;
++
+ 	err = get_nodes(&nodes, nmask, maxnode);
+ 	if (err)
+ 		return err;
+@@ -2128,7 +2171,8 @@ bool apply_policy_zone(struct mempolicy *policy, enum zone_type zone)
+ 	 * if policy->nodes has movable memory only,
+ 	 * we apply policy when gfp_zone(gfp) = ZONE_MOVABLE only.
+ 	 *
+-	 * policy->nodes is intersect with node_states[N_MEMORY_COMMON].
++	 * policy->nodes is intersect with node_states[N_MEMORY_COMMON], or with
++	 * the private N_MEMORY_MEMPOLICY nodes for MPOL_F_PRIVATE_NODES.
+ 	 * so if the following test fails, it implies
+ 	 * policy->nodes has movable memory only.
+ 	 */
+@@ -2486,6 +2530,35 @@ static struct page *alloc_pages_preferred_many(gfp_t gfp, unsigned int order,
+ 	return page;
  }
  
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 1db222367a41..010c08ed9caf 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -206,6 +206,7 @@ nodemask_t node_states[NR_NODE_STATES] __read_mostly = {
- 	[N_MEMORY_COMMON] = { { [0] = 1UL } },
- 	[N_MEMORY_COMPACTION] = { { [0] = 1UL } },
- 	[N_MEMORY_RECLAIM] = { { [0] = 1UL } },
-+	[N_MEMORY_MEMPOLICY] = { { [0] = 1UL } },
- 	[N_CPU] = { { [0] = 1UL } },
- #endif	/* NUMA */
- };
-@@ -224,10 +225,13 @@ void __meminit node_set_memory_state(int nid, unsigned long features)
- 		node_set_state(nid, N_MEMORY_COMPACTION);
- 	if (features & NODE_MEMORY_FEAT_RECLAIM)
- 		node_set_state(nid, N_MEMORY_RECLAIM);
-+	if (features & NODE_MEMORY_FEAT_MEMPOLICY)
-+		node_set_state(nid, N_MEMORY_MEMPOLICY);
- }
- 
- void __meminit node_clear_memory_state(int nid)
++/*
++ * Apply a private binding that policy_nodemask() resolved to @nodemask.
++ *
++ * While the bound node is private memory that permits memory policy, allocate
++ * from its private zonelist. While it is common memory, the binding acts like
++ * an ordinary one. Otherwise, or when policy_nodemask() ignored the binding,
++ * the binding is suspended: drop its nodemask and its home node, and allocate
++ * near @preferred_nid as if there were no policy.
++ */
++static nodemask_t *private_binding_nodemask(struct mempolicy *pol,
++		nodemask_t *nodemask, int preferred_nid, int *nid,
++		unsigned int *alloc_flags)
++{
++	int bound_nid = first_node(pol->nodes);
++
++	if (nodemask) {
++		if (node_state(bound_nid, N_MEMORY_MEMPOLICY) &&
++		    node_state(bound_nid, N_MEMORY_PRIVATE)) {
++			*nid = bound_nid;
++			*alloc_flags = ALLOC_ZONELIST_PRIVATE;
++			return nodemask;
++		}
++		if (node_state(bound_nid, N_MEMORY_COMMON))
++			return nodemask;
++	}
++	*nid = preferred_nid;
++	return NULL;
++}
++
+ /**
+  * alloc_pages_mpol - Allocate pages according to NUMA mempolicy.
+  * @gfp: GFP flags.
+@@ -2499,10 +2572,15 @@ static struct page *alloc_pages_preferred_many(gfp_t gfp, unsigned int order,
+ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
+ 		struct mempolicy *pol, pgoff_t ilx, int nid)
  {
-+	node_clear_state(nid, N_MEMORY_MEMPOLICY);
- 	node_clear_state(nid, N_MEMORY_RECLAIM);
- 	node_clear_state(nid, N_MEMORY_COMPACTION);
- 	node_clear_state(nid, N_MEMORY_PRIVATE);
++	unsigned int alloc_flags = ALLOC_DEFAULT;
++	int preferred_nid = nid;
+ 	nodemask_t *nodemask;
+ 	struct page *page;
+ 
+ 	nodemask = policy_nodemask(gfp, pol, ilx, &nid);
++	if (pol->flags & MPOL_F_PRIVATE_NODES)
++		nodemask = private_binding_nodemask(pol, nodemask, preferred_nid,
++						    &nid, &alloc_flags);
+ 
+ 	if (pol->mode == MPOL_PREFERRED_MANY)
+ 		return alloc_pages_preferred_many(gfp, order, nid, nodemask);
+@@ -2524,24 +2602,26 @@ static struct page *alloc_pages_mpol(gfp_t gfp, unsigned int order,
+ 		    pol->mode != MPOL_WEIGHTED_INTERLEAVE &&
+ 		    (!nodemask || node_isset(nid, *nodemask))) {
+ 			/*
+-			 * First, try to allocate THP only on local node, but
++			 * First, try to allocate THP only on the selected node, but
+ 			 * don't reclaim unnecessarily, just compact.
+ 			 */
+ 			page = __alloc_frozen_pages_noprof(
+ 				gfp | __GFP_THISNODE | __GFP_NORETRY, order,
+-				nid, NULL, ALLOC_DEFAULT);
++				nid, (alloc_flags & ALLOC_ZONELIST_PRIVATE) ?
++					 nodemask : NULL, alloc_flags);
+ 			if (page || !(gfp & __GFP_DIRECT_RECLAIM))
+ 				return page;
+ 			/*
+ 			 * If hugepage allocations are configured to always
+ 			 * synchronous compact or the vma has been madvised
+ 			 * to prefer hugepage backing, retry allowing remote
+-			 * memory with both reclaim and compact as well.
++			 * memory with both reclaim and compact as well. A
++			 * private binding stays on its local zonelist.
+ 			 */
+ 		}
+ 	}
+ 
+-	page = __alloc_frozen_pages_noprof(gfp, order, nid, nodemask, ALLOC_DEFAULT);
++	page = __alloc_frozen_pages_noprof(gfp, order, nid, nodemask, alloc_flags);
+ 
+ 	if (unlikely(pol->mode == MPOL_INTERLEAVE ||
+ 		     pol->mode == MPOL_WEIGHTED_INTERLEAVE) && page) {
+@@ -3658,12 +3738,14 @@ void mpol_to_str(char *buffer, int maxlen, struct mempolicy *pol)
+ 		p += snprintf(p, buffer + maxlen - p, "=");
+ 
+ 		/*
+-		 * Static and relative are mutually exclusive.
++		 * Static, relative and private are mutually exclusive.
+ 		 */
+ 		if (flags & MPOL_F_STATIC_NODES)
+ 			p += snprintf(p, buffer + maxlen - p, "static");
+ 		else if (flags & MPOL_F_RELATIVE_NODES)
+ 			p += snprintf(p, buffer + maxlen - p, "relative");
++		else if (flags & MPOL_F_PRIVATE_NODES)
++			p += snprintf(p, buffer + maxlen - p, "private");
+ 
+ 		if (flags & MPOL_F_NUMA_BALANCING) {
+ 			if (!is_power_of_2(flags & MPOL_MODE_FLAGS))
 
 -- 
 2.56.1
