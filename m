@@ -1,62 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.214
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017690;
-	b=lxWZsY109Ra085Brp/NjkxhM+14+8ubdrCXJ2WHM8Na92yjBWosqG0IkRy+fLvL3CQ/k
-	 FgT0CVn4lgVjDyo+SyxeYt8hPkOXR9sjie8pFkabajetww6WS1NMKmeTLMEbs/b/IIgig
-	 hq/adtjCJEfAyYYNY9jvjcakmm2W70lrPHy/oaKT1BqWP/CwCDmZVbA4tzsw4D9xVr8QC
-	 cKRMM1U87pvBLh9k37P3u0aYb30d+WRUWXQI5zS/NVPufWFpzfSqhOG2mRW1Ub6V2Oo+A
-	 KNbatLXFFwn+8hGjDToM3SMD4p1UmQRa0WnpWvUiTPq3IuL1rARJEwN81l6ZOc3k1uQ==
+	t=1797018962;
+	b=ElqFZZ9ux0nC6GAiEqG6UWj0E8aTbVOQnl8YYGdrXGVq65hXfuh0YxpnZJ3hXzbOmRHp
+	 3LFDrEIVrqERS0qpmYt26kUecfvB3sM6WHeY1/7nkBUTWsO/hZNS46trIqRDjtDANSadj
+	 9XUbHrhi55sW36qw7U+OxwB5Yl8hV0aGxjzfTgux+ZCLrz1oeHkFNA30V9hEc7Ag5gRYE
+	 0dwcGoQurj65T+/ypyxSCu6Yt4+gYaxpdId0mZIioj+mpmAYFC/RAZOzLslOjQWQoBBuD
+	 fOjbvRUyOpqMSPIJMfd/gEnN2h7ZLkr+xOhUU8OatTYbkv7amuWBNTPEnwF129pAqmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017690;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+aRUkvOPrE7NYJuirl7vYqgAOaZsXKJFJagRTsMlJJE=;
-	b=2FK5kjYwNDp+q0YNSuDzeKBlaEy8TQxYthnZsZfikHUt9/JWAFjosQShWNgODN5yQ5nK
-	 1P9D9Ous88+pCmdcUxgsDMKlo+nv1w386kotACcKjSGm76sU8dE3BNhSFniidwE5AyF29
-	 YlMWAJhaPkZr5Ros+1KLDRmDwFeNrdLfmGryvH3zWgsxmFSf2nZ61yPxq3hfykGn2/lpo
-	 Wo+aULMYeFEQLTU4PiX/2xG8OHbb42FTY63/ZvtWjKaZ4gRHbUjWuRppp6EmP/oFZkO8Q
-	 3OVo3eqCmLoxupbUHNrVqFlEfKvHqRd6af/WBFkUmYM0Mp5Ab0vNSxwJd9VXnIpAARg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018962;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:X-Mailer:References:In-Reply-To;
+	bh=Rm01j/HRCQOxlfmwqbfGWeBlcnxCtd3+jnVMUg7e140=;
+	b=GTNASB1Mhjtosv90uZLWMd3+/B/R+mCAul68Jiel4n1/5+vRaC1aTinZBsD2uN5npkrW
+	 wWNwfgnEMgDMJRCRom/dwE/43Y8RvP+AAYKea/D9pWgfY7mJfDO3lrzHqoAS4os9uP8br
+	 Uk1zkX01Zarns08bdzCfoWhBWkiQPsZJFo8wEZw5QUc9sqWsSn0aJmSrw9NJUv3w12GjT
+	 25jmER4B+RJE99ii+4DSprJXcD5A2hV+x8lay9GUMkUh01CwWsYkZB3Q/4L7q54FalzBo
+	 l7l47CV0puxAv/FtCVtMpycNKb86Ypb0ozKDykcI+vhW1E5RMMK3aodE8y9qvpbKfPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=weHYYnUM;
-	arc=none smtp.remote-ip=95.215.58.214
-Received: from mta1.migadu.com (out-214.mta1.migadu.com [95.215.58.214])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FWM35zyW;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8AA606A31A
-	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 19:34:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB8AA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D237606A327
+	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 19:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D237606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=weHYYnUM
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BelfAfVgOAV9bJqfb9vA1qUAGMsnNLjNbreR5pZcAzw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797017687; v=1; x=1797622487;
- b=weHYYnUM1H6qXGEkusYqgGOiCRnEnOOo/NHU2bPCg2t+3miUPXTChCcAScxDEC/rr/Ntzxde
- raiM2QhH8wVhg7c7H8svT4tLNxBNfdtxDfPa0nvFO25svFrS2llU1ax2cC9T4meOy+PzgBdSAj8
- PJDuDz52/hiWfK56vVF6NinU=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 51a97ca5bde267f4;
-	Fri, 11 Dec 2026 19:34:47 +0000
-X-Mizu-Trace-ID: 51a97ca5bde267f4
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 11 Dec 2026 19:34:47 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Oleg Nesterov <oleg@redhat.com>, Christian Brauner <brauner@kernel.org>
-CC: linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BRFC_PATCH_0/8=5D_exit=3A_Add_NANA_-_Not?=
- =?US-ASCII?Q?ification_Aggregator_for_Nested_Activity?=
-In-Reply-To: <20261211192621.1056520-1-bradley.morgan@linux.dev>
-References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
-Message-ID: <4ECD7C59-97FE-44B1-979E-97813249EACA@linux.dev>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FWM35zyW
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f47b6d9f93so9027545ad.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 11:56:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797018962; x=1797623762; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Rm01j/HRCQOxlfmwqbfGWeBlcnxCtd3+jnVMUg7e140=;
+        b=FWM35zyWCoYBLlRIKEGu9tSfg9L1spTKfwYHAG4xX/wpyjc0OJd/blo+wPMl/2yEe+
+         bD5SjCFhTRqlCQ30F5V3WQcKGfdQO8lcSEX9oaDLbncuKjIPzY4hht2GT4QNu7hEUWGj
+         a+SzOH6zK0c19rD5uqlwqkVbHK3oNDEcuTJIfZf85MNdEclLXtQDQspfgAMPcKV51jEU
+         zs3jHvaj9MBFMDdf2MpKFCgYRhYUVfMJJV4XNH21WbEfBCCOMMxK86NhSpGBqVEgZ3cb
+         ihpkCjQUC8i0KasikdfmoxXsGO+5i5wxGwdBy9rMTZzWvpvheBSityMCrT6Dz7BOZQ0n
+         GEiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797018962; x=1797623762;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Rm01j/HRCQOxlfmwqbfGWeBlcnxCtd3+jnVMUg7e140=;
+        b=Jc1Tb3TIwgZDr9XDxNaLeCYjynuetHJ4VMFtDw4yJTEijg3sQ0uIYM2CbETV5PXVG4
+         ZM3M2MvSwRP34uclYofXZ2K5rYA8NNqKXKEeBT4OgCl7R2tNe84h5My0yZd7F244EFbL
+         J1SgA60yulE39+e1gqWJy/7eCUK8z1KT76+jLxsbJoeqHgo/2Rik6WKwYOons7pQejq1
+         PPl4bYgaO3IU129W0gE2bYzFAHrfDxYtvXn0WTUlbYvTOt6NflEC5/07p5gCKyk2XoN3
+         l6BysppAsE3pbGJKHS81TzfcYT42Gv9DG5WhHrQVPuHc1qatrmKz4dDetsPCF1CC6b8z
+         H8Bg==
+X-Gm-Message-State: AB4q+uGtzBQFcblgmbCJQIKXNPHLLr5hrFdf4vMU82g5aaV4tPoW5Rgz
+	cenxeOikohTMkYEprTvniuzn2tjxZVe9lgWH/5sDEwWNa82nGgh8dLNkb7kBVZcivQ==
+X-Gm-Gg: AZFdTZeDFvMLNienPztuDHGbLh1+OYXvn9qDi9Q5TdK7QJzhsa5BGXdwiToSOr6/2qV
+	B2RVSuUHyUcZlkciJJnHl0I6NTiXQWRMje5DtqsWnGPmEpmEkKOt+tSPoZg39Dra7DRRLhiLCII
+	Isuk9uwZBZ3X7e09p294pufE6WS5/fL+0dmIs3svxCkXmz0iVDeIcluP7/5dUYGU1xIZk9DySE8
+	r6tp8HWulg5wKswmLr0koK/C+Nl5nr4bioyo8YQleIEDeUHyS2kEaAgRKexdY68aoSUsYHtYBGn
+	jQ/w7Cpi/gibJOFnWnChfe+ONlUI10+Y5vLZCSaVvVU3XV1QVee6EAzl4eFyHzaXzrz7B6kLgo8
+	k7omjucis6Dab5vnNuQq6l69AShw8FVyiw7iJEFVVNaRhi6JlswyCc4zw1YFMifnuyEuH4ANPrX
+	ZaZVpNViwn/gGydY0/tTXkrnQTEk2uM/Av9Vg172htpvr3aghU5aqWTc8hoGT12PNsXYEYeSc1B
+	ienCRETMg3qjlaFYV69oCWTCJX3JRZlZ/CsDMT/VVHwZmDquCBGM7AtglKLvFzP9hPPMXXJdD6I
+	hyP3ZIiSLwCCODevkLgeZM+rTmoZEFI4QOJl4So+QTYe+/AwNGAFUSqbO70eNTkgOqy7x5HjhRX
+	i2P8IL9gLUg==
+X-Received: by 2002:a17:903:3c2b:b0:2f0:45a7:5d10 with SMTP id d9443c01a7336-2f47b57c931mr38445285ad.8.1797018961223;
+        Fri, 11 Dec 2026 11:56:01 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9ab4casm24831825ad.60.2026.12.11.11.55.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 11:56:00 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -65,220 +87,100 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 11 Dec 2026 11:55:59 -0800
+Message-Id: <DNI6212UBFNK.1BMAD5VGSF2GP@google.com>
+From: "David Matlack" <dmatlack@google.com>
+To: <ackerleytng@google.com>, "Shuah Khan" <shuah@kernel.org>, "Kees Cook"
+ <kees@kernel.org>, "Andy Lutomirski" <luto@amacapital.net>, "Will Drewry"
+ <wad@chromium.org>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar"
+ <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Darren Hart"
+ <dvhart@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>,
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>, "Paolo Bonzini"
+ <pbonzini@redhat.com>, "Sean Christopherson" <seanjc@google.com>, "David
+ Matlack" <dmatlack@google.com>, "Alex Williamson" <alex@shazbot.org>,
+ "Kuniyuki Iwashima" <kuniyu@google.com>, "David S. Miller"
+ <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Willem de
+ Bruijn" <willemb@google.com>, "Simon Horman" <horms@kernel.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "NeilBrown"
+ <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>, "Dai Ngo"
+ <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>
+Cc: <linux-kselftest@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <kvm@vger.kernel.org>, <netdev@vger.kernel.org>,
+ <linux-nfs@vger.kernel.org>, =?utf-8?q?Thomas_Wei=C3=9Fschuh?=
+ <thomas.weissschuh@linutronix.de>, =?utf-8?q?Thomas_Wei=C3=9Fschuh?=
+ <linux@weissschuh.net>
+Subject: Re: [PATCH v2 0/9] selftests: harness: Provide global metadata
+ pointer to allow clean teardown from selftest libraries
+X-Mailer: aerc 0.21.0
+References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
+In-Reply-To: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
 
-On 11 December 2026 19:26:13 GMT, Bradley Morgan <bradley.morgan@linux.dev>
-wrote:
->Oleg, Christian,
+On Wed Dec 9, 2026 at 8:38 AM PST, Ackerley Tng via B4 Relay wrote:
+> Hi,
+>
+> In an earlier RFC [1], I proposed having the kselftest harness expose a
+> global pointer to the current test's _metadata so KVM selftests could run
+> fixture teardown when an assertion fails inside shared library code.
+>
+> In that discussion, Kees welcomed tracking _metadata globally to avoid
+> having to pass it down into deep helper functions [2].
+>
+> Since the kselftest harness runs each test sequentially in its own forked
+> process, there is at most one active _metadata per process. Tracking it i=
+n
+> a weak process-global pointer allows ASSERT_*(), EXPECT_*(), TH_LOG(), an=
+d
+> SKIP() to work from any helper function or thread without needing _metada=
+ta
+> in scope.
+>
+> To allow clean fixture teardown on early exits from anywhere, this series
+> also adds test_harness_exit() in kselftest.h, backed by a weak hook
+> registered by kselftest_harness.h while a test is running. Tests that do
+> not use the harness leave the hook unset and fall back directly to exit()=
+.
+> Because forked children should not tear down the parent test's fixture, t=
+he
+> harness also records the owning PID after fixture setup completes.
 
-ahh crap I forgot to CC the arch maintainers. Sorry.
+Could you clarify the motivating use-case for test_harness_exit()?
 
+Since each TEST_F() runs in its own forked child process:
 
->
->waitid() is one child per call and thats just silly if
->you spawn thousands of the things. Say a build system,
->or an init, or a container runtime, you pay a syscall
->entry, a waitqueue round trip, and a scan of the
->children list from the head, every single child. The
->reaping is cheap, its the round trip that costs you.
->
->So NANA, waitid_batch(), one call, up to 128 children
->back, pid, uid, status, cause, and that childs own
->rusage each. Same which and upid as waitid(), P_ALL,
->P_PID, P_PGID, P_PIDFD, all of it. Same options too,
->WEXITED, WSTOPPED, WCONTINUED, WNOWAIT, WNOHANG,
->__WALL, __WCLONE, __WNOTHREAD, nothing cut. No
->WNOHANG, it sleeps till at least one matching event
->is there, then drains whats already there. It does
->not wait till the batch is full, e.g. 3 dead children
->and a cap of 128, you would just sit there forever.
->WNOHANG and nothing ready, 0 back at once. Pidfd
->opened O_NONBLOCK and nothing ready, EAGAIN, same as
->waitid(). No children, ECHILD.
->
->Like this, say 10,000 dead children waiting on you:
->
->  today, loop waitid(), one at a time:
->
->    +----------+    call    +----------+
->    |  parent  | ---------> | 1 child  |
->    |          | <--------- |          |
->    +----------+   status   +----------+
->         ^         rusage
->         |
->         +---- ... x 10,000 calls, scan from
->                   the head every single time
->
->  NANA, waitid_batch(), bulk:
->
->    +----------+  waitid_batch()  +-------------------+
->    |  parent  | ----------------> | kernel            |
->    |          |                   |  sleep till first |
->    |          |                   |  event is ready   |
->    |          |                   |  then claim up to |
->    |          |                   |  128 in one scan, |
->    |          |                   |  finish after,    |
->    |          |                   |  release in batch |
->    |          |  up to 128 back   |                   |
->    |          | <---------------- | [child][child]... |
->    +----------+  status, rusage   +-------------------+
->         ^        each, one entry
->         |
->         +---- ... x 79 calls, same 10,000
->
->WNOWAIT was the fiddly bit. It leaves the event where
->it found it, zombie stays, stopped code stays,
->continued flag stays, so a naive drain hands you the
->same child over and over. Batch claims in one scan
->under one tasklist_lock read hold, one entry per child
->per call, then finishes after the lock is dropped.
->Next call you get them again, thats WNOWAIT. Stopped
->and continued both pending on one child, one now,
->other next call.
->
->Claim and finish are shared with the single wait path,
->the zombie, stopped and continued helpers only claim,
->accounting, rusage and release happen in finish. Batch
->accounting goes to the parent under stats_lock once,
->thread group cputime is worked out once and rusage
->reuses it, dead children are released under one
->tasklist_lock write hold, pids freed under one
->pidmap_lock hold. Single path is a batch of one, no
->duplicated accounting logic anywhere.
->
->Compat is in there too, compat entry, compat rusage,
->built in the kernel and copied out once, x32 native
->copy like compat waitid. Series is split so the
->refactor is reviewable on its own, patches 1 to 5
->stand alone, patch 6 is NANA itself, arch tables
->patch 7, selftest patch 8. Mapped off
->fchroot, last syscall in, next number checked free in
->each table:
->
->  arch                    number   compat
->  asm generic             473      riscv, loongarch, rest
->  x86 64 and 32           473      yes
->  powerpc                 473      yes
->  arm64 64 and 32         473      yes
->  arm                     473      native 32
->  alpha                   583      native 64
->  mips n64, n32, o32      473      yes
->  parisc, sparc           473      yes
->  s390                    473      no compat layer
->  m68k, microblaze        473      native 32
->  sh, xtensa              473      native 32
->
->Tell me if I missed one, easy? right?
->
->You would be wondering why not just loop waitid(),
->thats what killed waitfd in 2009, fair. So numbers,
->not a paragraph. KVM guest on a Power10 box, one core
->SMT8, loop against batch on the same patched kernel,
->fork them all first, let them die, time reaping only:
->
->  children   loop       batch      change   calls
->  10,000     34.43 ms   27.05 ms   -21%     10000 -> 79
->  100,000    481.06 ms  342.25 ms  -29%     100000 -> 782
->
->128x fewer calls, wall time is about 20% or so at
->10,000, not 2x, wont pretend otherwise. Means of 10
->runs at 10,000 and 6 at 100,000, guest is noisy, I
->can share the raw runs. Profiled first btw, function
->profiler on reaping only, release_task was about 60
->percent of wait_consider_task time, thread group
->cputime got worked out twice per child, and every
->child took the tasklist, stats and pidmap locks on
->its own. Thats what the batching above is aimed at.
->Selftest passes 8 of 8 in the guest, twice per boot,
->two boots.
->
->Guest numbers btw, not bare metal, host never got
->rebooted. Stock guest looped about the same, loop
->didnt regress or anything. Numbers are exited
->children, stopped and continued go through the same
->drain, I dont have separate numbers for those.
->
->CLONE_AUTOREAP is not this, that throws the status
->away, fire and forget. This is if you need the status
->and rusage of every child, fast. Liveness only, you
->already have autoreap and PIDFD_GET_INFO.
->
->io_uring then, IORING_OP_WAITID is one wait per
->request, same as waitid just async. Batch op on top
->of that is the other shape, tell me if you would
->rather have that. systemd, crun, build systems, they
->arent setting up a ring just to reap children, so a
->plain syscall has a case. Or something.
->
->Entry is four plain fields, not a siginfo_t, no uapi
->header uses siginfo_t as a field type and those four
->are all waitid() actually reports anyway. Want
->siginfo_t per entry, I will change it.
->
->So.. syscall or io_uring op? Plain fields or
->siginfo_t? 128 the right cap? And holding
->tasklist_lock for writing across releasing up to 128
->dead children, is that too long a hold, or fine
->since each release is the same work the loop did
->under the lock one at a time anyway?
->
->Selftest in patch 8, 8 tests, exited, stopped,
->continued, WNOWAIT, mixed, bad arguments, the lot.
->
->Bradley Morgan (8):
->  pid: add free_pids_batch()
->  sys: add getrusage_cputime()
->  compat: split compat_rusage_convert() out of put_compat_rusage()
->  exit: split release_task() into pre, locked and post
->  exit: split wait helpers into claim and finish
->  exit: Add NANA - Notification Aggregator for Nested Activity
->  exit: implement waitid_batch() on every arch
->  selftests: add a waitid_batch() selftest
->
-> Documentation/userspace-api/index.rst         |   1 +
-> Documentation/userspace-api/waitid_batch.rst  | 112 +++
-> arch/alpha/kernel/syscalls/syscall.tbl        |   1 +
-> arch/arm/tools/syscall.tbl                    |   1 +
-> arch/arm64/tools/syscall_32.tbl               |   1 +
-> arch/m68k/kernel/syscalls/syscall.tbl         |   1 +
-> arch/microblaze/kernel/syscalls/syscall.tbl   |   1 +
-> arch/mips/kernel/syscalls/syscall_n32.tbl     |   1 +
-> arch/mips/kernel/syscalls/syscall_n64.tbl     |   1 +
-> arch/mips/kernel/syscalls/syscall_o32.tbl     |   1 +
-> arch/parisc/kernel/syscalls/syscall.tbl       |   1 +
-> arch/powerpc/kernel/syscalls/syscall.tbl      |   1 +
-> arch/s390/kernel/syscalls/syscall.tbl         |   1 +
-> arch/sh/kernel/syscalls/syscall.tbl           |   1 +
-> arch/sparc/kernel/syscalls/syscall.tbl        |   1 +
-> arch/x86/entry/syscalls/syscall_32.tbl        |   1 +
-> arch/x86/entry/syscalls/syscall_64.tbl        |   1 +
-> arch/xtensa/kernel/syscalls/syscall.tbl       |   1 +
-> include/linux/compat.h                        |  13 +
-> include/linux/pid.h                           |   1 +
-> include/linux/resource.h                      |   2 +
-> include/linux/syscalls.h                      |   3 +
-> include/uapi/asm-generic/unistd.h             |   5 +-
-> include/uapi/linux/wait.h                     |  15 +
-> kernel/compat.c                               |  45 +-
-> kernel/exit.c                                 | 770 +++++++++++++-----
-> kernel/exit.h                                 |   5 +
-> kernel/pid.c                                  |  49 +-
-> kernel/sys.c                                  |  19 +-
-> scripts/syscall.tbl                           |   1 +
-> tools/testing/selftests/Makefile              |   1 +
-> tools/testing/selftests/wait_batch/Makefile   |   6 +
-> .../selftests/wait_batch/wait_batch_test.c    | 327 ++++++++
-> 33 files changed, 1126 insertions(+), 265 deletions(-)
-> create mode 100644 Documentation/userspace-api/waitid_batch.rst
-> create mode 100644 tools/testing/selftests/wait_batch/Makefile
-> create mode 100644 tools/testing/selftests/wait_batch/wait_batch_test.c
->
->---
->Thanks!
->
->
+ - Process-local resources (memory, mmaps, fds, including KVM VMs and
+   VFIO devices) are already cleaned up by the kernel on exit().
 
---- Thanks!
+ - For host-wide / persistent state that survives child exit (like
+   temporary files, netns/daemons, sysfs state, etc.),
+   FIXTURE_TEARDOWN_PARENT() exists and handles exit(), signals, and
+   timeouts.
+
+I also have two concerns with running FIXTURE_TEARDOWN() during library
+asserts (TEST_ASSERT() and VFIO_ASSERT()):
+
+ 1. Multi-threading: Running FIXTURE_TEARDOWN() in-child while other
+    threads are still active races with sibling threads accessing
+    fixture state.
+
+    For example, in vfio_pci_device_init_perf_test, worker pthreads
+    share the same PID as the main thread (getpid() =3D=3D t->teardown_pid)=
+,
+    so a VFIO_ASSERT_*() failure in one worker runs FIXTURE_TEARDOWN()
+    and frees self->iommu / self->thread_args out from under sibling
+    threads.
+
+ 2. Cascading failures: Library assertions often fire mid-operation
+    while state invariants are temporarily broken, so running
+    FIXTURE_TEARDOWN() can trigger confusing secondary failures.
+
+    For example, in vfio_pci_driver_test, if a VFIO_ASSERT_*() /
+    VFIO_FAIL() fires inside vfio_pci_driver_memcpy_wait() or
+    vfio_pci_driver_init(), FIXTURE_TEARDOWN() unconditionally calls
+    vfio_pci_driver_remove(), which immediately trips
+    VFIO_CHECK_DRIVER_OP() (driver->memcpy_in_progress is still true or
+    driver->initialized is false) and prints a spurious second assertion
+    failure instead of completing teardown.
