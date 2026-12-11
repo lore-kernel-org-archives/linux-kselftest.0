@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972745;
-	b=K6ctk0dLBTvQZKwt5oVHl1BSNnHbNI7ejBaLevAdxWGohlu8p+KKjk16aNxvTKxJQsh8
-	 7j0ABjmOV0kKQd3Vt5NAr5bCSxNcEmV8yEsF8V8vNP1JDaqArBzfFCM3TX9/QQPCGEHQJ
-	 HCeH+uZ69kGcZWh6vQKZ5eFG49UOgQZTDcv1Bdz2hja18l2Y6slDi6gAEKtpxioFBqQOJ
-	 F7Tf2rYLBPUFoNLV2g/Q7+p6UL4ZbjcUcbvtaxj45SUbIrcx5yzR0mD8aQ4U4PRwHKsPt
-	 O9ZKNX2b3baWQZIoT/JdTU2aqjLuAQZi/jroWBASeQxYIjcOohDCVEHsBeYWmd9ZZGQ==
+	t=1796972756;
+	b=cXGRYrOn1OkRbWqnKrXHz+5mtLzfZkRYj70qQMrqT/LaWMORreqDlpCICpugsXS1mEKx
+	 SXbzENejPODQ52+YjTKwbyI5IixF8QCsOsLboPhHq97Wl5i57ZZryYJYXEvB2GxYtNEYf
+	 wbigE8SArAjemaZTVGYnuMHpV5naZEc1E/DgKYu9PivkvmUbLOv4+TJGfmIbV0notuoO8
+	 8XAHlwM+G0TlPq+EEG33Uc51MoEZjtBif4V63r3YWvu03OOjCjIiopkUcsBmu20rAE0Le
+	 i27w15drocKbn/zq951+X21B/vxlUmhZqJS1BgbadvQdCNvYgxMSkIQp7/4781S2AKg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972756;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MF9hFjjF57VIaGk1y+IjKrJJAFvxym5PkoaGX9YooRg=;
-	b=K6tuzJms4xQNG5DirKAUqW0pJjuTGsffjC19WXaMAbjsox1JkHD5LIPES5hYHIu7hqS9
-	 QUSBlGrcbQ4oZoCto3HeXNVk1UXZHxmKNklLSkYUljjJQHMjYPYZ4TXZVJ4jw3/PJuKH3
-	 IbxVWJU5jt4wLcZANI8z8fH8pGHb33RSbXLQYMKEGF32JBui1dw8D6ZddNq4WAKQ/bLns
-	 sm16xkj3xissJ6T6PtakwxJ1dVoazB5AKyFUV3WnARP5m9PYJETLjU8nDLfrvfibY0wN2
-	 pz/hGjy2Wurl7vmgayJH1mTQ+tXN0xpb5xqIpwyg20mWt4sUTJ2uA7BaN+TqHDDGyGg==
+	bh=jr415IqmMXg/nIIpzvAU/Cjm2vq2DU47y6/zN10vkI4=;
+	b=e9UoAc+jeqlZj6Cn5lyQERzOk6KcjMeSS4CEHFUBXcHz8TS0gcCDsf+eGEfTXEw84dU9
+	 84hSWTV7lAYZs2Ew+GaSVuXVSv7a44JFXvr1+UDKfJlu/IFklQBKD7HSS4+5/g9H1CZnx
+	 wpGiQsXbU/dudZ1oZdwcpN8vSxzUtLIdGHKIp3Hayi/BTaC53ykX/MWx9GfJ+jO4JXw4Z
+	 Cl8ds4Jm93Zq3LSla1itu6rMCTnMnKVmbP/BJzIco4XfGbl2WVvleiXtk/GXruL2PrIJg
+	 JNNdfWJCQCS61NmfAQQkxLRTDuEBL+CBCiVfYjxSuodLJbwv0TnWWUMxr+wJCDMbmFQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuX5as2+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDzV4c2W;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 499DC606B410;
-	Fri, 11 Dec 2026 07:05:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10AAD606EF47;
+	Fri, 11 Dec 2026 07:05:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuX5as2+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDzV4c2W
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972744;
-	b=S7JN/zER9hkkJ4hcIfqN/oTRQt4krKrO8mkrtnwOye4tmcBIOSM9v7hu746LAI1V2Rp6
-	 RtkU3NwhOdk6xf0o1nT3O/wgJDa6ApZGxRHMV6CoUaHFS1d68uORi1FflClL+cVdPi+oQ
-	 Fr9lgl/uRQzz+uNm5ddVrJC+i4B/2OGRDDN37Ru6k/tLmbxmE1z4PokYv5Iz9saQx3YTu
-	 /4EbuOh7gI/EUKyI/gyJwQGciqIewm6sNlpXSU6ZPJgynsnAf3BbweApkDZfcYwkIU14U
-	 1CLbT19/IhMrXDW8OXqigOyoF6UvJv2D9WheNKxpi9U9iputE/nMphXEOGG6PNgiy1Q==
+	t=1796972755;
+	b=xG9AWnaV3pF6ZAUIdzUKMieI4NO7Aq/QsphL4/yuvYEQZmrpmUVKdTrV5dehWYZmuDbS
+	 Vq6J16TBY/KmOdEmmFVDLi2MWUMf29xAZXteJ8oZHnb76cvp8Y+UcBAVtp50DtGbv5C4F
+	 Ft7qQCzSpwL0780L4SEx3LbBwoHPlpyD6QB7pN/eskIN/clj5UXg4AqzrhuzYB9R5pPT3
+	 r89cTMSCzvYOfA8WSwr9+ODqMvs05eYSKALujC2h8B5+yDoVkxILCmNAyPPA7QKjlzdAR
+	 8ZKq1P4b6/8UQB5Cmgr7pK91BaPwT7asfF6kxFFBxvuFWsmU7G/gPwyBY1RbH/imOiA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972744;
+	c=relaxed/relaxed; t=1796972755;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MF9hFjjF57VIaGk1y+IjKrJJAFvxym5PkoaGX9YooRg=;
-	b=xkOiZR7gRKsfvZ2IKJc1MvKFtB5D5pAkYoM4JU66OncEIKieX4GbbZiz3DbqS1N3fdoF
-	 4HByj90yRbl0tW2ebnNI55oGfrzIPcCZbHT8WlJaDtYOnaNGLyctabVlSlMmeJjvrmV8t
-	 4o5ImHGJnt7O8KHALW2a3dSV+fnffIfL3sGtJAD3iVKkjhGW2DcObGqWAC7PUtvTerhhb
-	 hVI/np+y4Nt1UdhxjqjqSKT+n8T6UeXKsLhPuDwhTlWORNHCSlO8t9SVzooBjqrQZCShy
-	 ZiiSoyED2yZZA63bSfwR2n0ZE4UmhZHPW4NZQw7LHBPr2CuPd4AuQqTryTuv4WTHKYw==
+	bh=jr415IqmMXg/nIIpzvAU/Cjm2vq2DU47y6/zN10vkI4=;
+	b=NbaP3Fax/Mv/qEvvKN5ydYnuslFFbeGsk76kFXldRrrtn+6KvFmwJ97NyI1oh6LEwV7Z
+	 3aPRJPQX3BhVlvs7gd3EKzQk2cdnbS7onEDVIRf/iehdVQMS09vcnE2H8RL9nuezKgiCf
+	 O/oEZCmdOAS1D5+4lHFg/QBmxe6xo3OHlFDmwPaMsr8QqaEFf4IdVMrrkXU6AQMSnmb9G
+	 /PVDe7I3XBQxAFeVK/aRyTsziP6WXOK+Y8U2ClyIiXviuen1t3LMceSDdEN2Jud/5gUm5
+	 EOf7kNopz+MQXpF1heJTLxLyWh+CNLpZLFKboxZ9zFdnjMJhmR7BbO7bZ2HIF3zsPMg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B5E691F00A1F;
-	Fri, 11 Dec 2026 07:05:35 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5555E1F02825;
+	Fri, 11 Dec 2026 07:05:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972744;
-	bh=MF9hFjjF57VIaGk1y+IjKrJJAFvxym5PkoaGX9YooRg=;
+	s=k20260515; t=1796972755;
+	bh=jr415IqmMXg/nIIpzvAU/Cjm2vq2DU47y6/zN10vkI4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WuX5as2+Q27rvmOEEjLck4WmylLQSYJw+80x4EJR+60FnF+oT40dVIam/YPq4Orkp
-	 ayDNqFZqm2+X3Mr8fvRVO6lwcVEKrgqjkcyFNWy1+WHLjfvsNU/HRmMOHTbOF+ODOw
-	 9kev2iOlVy0jLNiCzb96nslgiXzsKwLy2jHI6JuBToP540LHLG14NW5qX00q11vInl
-	 v/X80ed0yQl06XVh/2lpHx+Obd4b1oT2f/lzCmVWqBN8c+H67EJn0w4g2nCe+4VmdY
-	 JiT5RJ+8b6f2AkRBFAZXQZzCbYVVVBEJsgvFdUOVy6mlubwt+INjhfkMRQaw5ZaCYN
-	 VIh6P8cwqT+gQ==
+	b=LDzV4c2Wcm/LnGusK/gpkfwsB6oOMLuE0QMNuqRdSHVk97lLRD4VpQDgCWHGhcVOM
+	 QPe1hkiZqMfOZVv/VI9sHuuSsn6p7FA44DkhBKX8UbLP4FFTkTjimUNSLzHhOvEUaW
+	 zUn6tQcDYdCUw7AIk3ouTbE7QqCwxUJBfl3r99QeCtaFkzGkU7cDI4qRyygKoDvvbr
+	 2ItSTLLzIhS0bivMiJq28lFt6YvxZdwOcKoYxhTGmSQKLr1jkw78gRYztZt5j5A+6B
+	 c8E3yyGrsLZz5gp93GX4T/J6fAi6ZAIR2KqAgi16Lrnpqmw28AyClr90RvT1B8FlWE
+	 uQ1QkD+TFGNmw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4005F52626;
-	Fri, 11 Dec 2026 07:05:25 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 971635264F;
+	Fri, 11 Dec 2026 07:05:27 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:06 -0500
-Subject: [PATCH v7 20/65] mm/ksm: restrict merging to common memory
+Date: Fri, 11 Dec 2026 02:05:17 -0500
+Subject: [PATCH v7 31/65] mm/memory_hotplug: keep private memory out of the
+ auto-movable ratio
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-20-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-31-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -144,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=1590;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=3627;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=JjIGjcOD8O2nHzxK0EVfWf7telfnHN1Dgb9OFCfz1Mc=;
- b=ge83tx4MTaz4EMRFLtQm14eCl4aGec+8T8/mT3u4+ywTkH/V7Ygg7XxGw5gLyT/HylI971ORS
- HH7cHY99zZaA+feH4YNKUOIAqoBfbBdpcZOOodCJqYXS0Ted/pRquei
+ bh=nBIG2xIy/gkdvh7ehrPm1ULRcmZpSUFymSKanSHPr6U=;
+ b=7x17S9DEX3VGNW3eOzkQAN0wcaOUi4VZJ77aD0grJ672nqdkO9UP5jelJidTf+tiCna1d7Y6N
+ Ixu2mrJxviKC/aHd1mugcMa4wvB2CiLJA9Vo3qzbRqYowZwrq9reSdV
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -159,51 +160,96 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-KSM is an opportunistic MM service and should leave memory outside
-the ordinary memory pool alone - as it already does for ZONE_DEVICE
-folios where its scan picks up candidate pages.
+The auto-movable online policy keeps ZONE_MOVABLE within
+auto_movable_ratio of the early kernel memory, since kernel memory
+holds the metadata movable memory needs. It counts all populated zones.
 
-Use folio_is_common_memory() at those same sites, which still rejects
-ZONE_DEVICE folios.
+Private memory in ZONE_NORMAL is counted as kernel memory, but ordinary
+kernel allocations cannot use it. The policy can then online more
+ZONE_MOVABLE than kernel memory can support.
+
+Leave zones and dynamic memory groups on private nodes out of the
+statistics the ratio is computed from, the same as ZONE_DEVICE.
+
+We have to decide based on the node's memory features because the
+first onlined block does this accounting prior to publishing the
+memory node states.
+
+With this change, prefer to online private memory MOVABLE under the
+auto-movable policy, unless the ratio is 0 or a kernel zone takes
+precedence for the group (or for the current unit of a dynamic group).
+
+A user can still request pinnable memory by explicitly asking for
+online_kernel.
+
+Document this under auto_movable_ratio in memory-hotplug.rst.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/ksm.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ Documentation/admin-guide/mm/memory-hotplug.rst | 11 +++++++++++
+ mm/memory_hotplug.c                             | 13 +++++++++++++
+ 2 files changed, 24 insertions(+)
 
-diff --git a/mm/ksm.c b/mm/ksm.c
-index c4556f6a81de..63a8461a8985 100644
---- a/mm/ksm.c
-+++ b/mm/ksm.c
-@@ -831,7 +831,7 @@ static struct page *get_mergeable_page(struct ksm_rmap_item *rmap_item)
+diff --git a/Documentation/admin-guide/mm/memory-hotplug.rst b/Documentation/admin-guide/mm/memory-hotplug.rst
+index 0207f8725142..e63bf67be93c 100644
+--- a/Documentation/admin-guide/mm/memory-hotplug.rst
++++ b/Documentation/admin-guide/mm/memory-hotplug.rst
+@@ -523,6 +523,17 @@ The following module parameters are currently defined:
+ 				 present, for example, because of some firmware
+ 				 allocations.
  
- 	folio = folio_walk_start(&fw, vma, addr, 0);
- 	if (folio) {
--		if (!folio_is_zone_device(folio) &&
-+		if (folio_is_common_memory(folio) &&
- 		    folio_test_anon(folio)) {
- 			folio_get(folio);
- 			page = fw.page;
-@@ -2571,7 +2571,8 @@ static int ksm_next_page_pmd_entry(pmd_t *pmdp, unsigned long addr, unsigned lon
- 				goto not_found_unlock;
- 			folio = page_folio(page);
++				 Memory on private memory nodes is not
++				 accounted, like ZONE_DEVICE memory: ordinary
++				 kernel allocations cannot use it, even in a
++				 kernel zone.
++				 The ``auto-movable`` policy onlines it to
++				 ZONE_MOVABLE, which keeps it offlinable, unless
++				 the ratio is 0 or its memory group already has
++				 memory in a kernel zone. Explicit
++				 ``online_kernel`` and ``online_movable`` are not
++				 affected.
++
+ 				 Note that ZONE_NORMAL memory provided by one
+ 				 memory device does not allow for more
+ 				 ZONE_MOVABLE memory for a different memory
+diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
+index b4d94021d46e..9c442ac0f457 100644
+--- a/mm/memory_hotplug.c
++++ b/mm/memory_hotplug.c
+@@ -782,6 +782,9 @@ struct auto_movable_stats {
+ static void auto_movable_stats_account_zone(struct auto_movable_stats *stats,
+ 					    struct zone *zone)
+ {
++	if (node_memory_is_private(zone_to_nid(zone)))
++		return;
++
+ 	if (zone_idx(zone) == ZONE_MOVABLE) {
+ 		stats->movable_pages += zone->present_pages;
+ 	} else {
+@@ -808,6 +811,9 @@ static int auto_movable_stats_account_group(struct memory_group *group,
+ 	struct auto_movable_group_stats *stats = arg;
+ 	long pages;
  
--			if (folio_is_zone_device(folio) || !folio_test_anon(folio))
-+			if (!folio_is_common_memory(folio) ||
-+			    !folio_test_anon(folio))
- 				goto not_found_unlock;
- 
- 			page += ((addr & (PMD_SIZE - 1)) >> PAGE_SHIFT);
-@@ -2595,7 +2596,8 @@ static int ksm_next_page_pmd_entry(pmd_t *pmdp, unsigned long addr, unsigned lon
- 			continue;
- 		folio = page_folio(page);
- 
--		if (folio_is_zone_device(folio) || !folio_test_anon(folio))
-+		if (!folio_is_common_memory(folio) ||
-+		    !folio_test_anon(folio))
- 			continue;
- 		goto found_unlock;
++	if (node_memory_is_private(group->nid))
++		return 0;
++
+ 	/*
+ 	 * We don't support modifying the config while the auto-movable online
+ 	 * policy is already enabled. Just avoid the division by zero below.
+@@ -990,6 +996,13 @@ static struct zone *auto_movable_zone_for_pfn(int nid,
+ 		}
  	}
+ 
++	/*
++	 * Private memory is outside the ratio, and a kernel zone on a private
++	 * node supplies no kernel memory. Online it MOVABLE.
++	 */
++	if (node_memory_is_private(nid))
++		return &NODE_DATA(nid)->node_zones[ZONE_MOVABLE];
++
+ 	/*
+ 	 * Online MOVABLE if we could *currently* online all remaining parts
+ 	 * MOVABLE. We expect to (add+) online them immediately next, so if
 
 -- 
 2.56.1
