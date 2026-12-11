@@ -1,77 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008965;
-	b=oX6k+Ji763vbogb73ZgnlJVxHGaIiKVtAaerJhf8Gs6iMyX7phwV0afE0k166fBGStJH
-	 S9MJnOrAC+Ip20U1rlXF8Uce2SZdyp+zBXo+RB2vwX1jMJbj7HHWgVD/6HpmJtIG8Bqe3
-	 pzRqCQfjX5TueFLHEkjAf/IqAfNEqFPcbRUXe4grV42blmcrAXme9XkATOQJOEv+8rU7y
-	 sE/KBLk6n2ZSnz831hXVb1U0qOnXUnunefsuMjwfpiFu/5MyBo97rvVgQY/UNCQxZ6FCU
-	 /Obr4bBldXHtcxYn4gHJM7l0jyyMmYLGo6x3ZLVf4bHGinsrk/YRurtblcPeGMq2M2g==
+	t=1797009188;
+	b=ITEK+FssYiILJwnnr/hlL2vqldUsMlAIoTO7krV+cpP0rFn9ZISOK+BREr5Jt9S+HoKe
+	 vCteToObQXq5mRYuBmh00ZWdWRZ3g7gvl5QH/7zIFhy5wqF0kOx45XSQ7Oise3xu4sz3p
+	 EBR4pEfyYl03QYQIML1FQ6at2mO+MgTFkw4AQ35b/kVRtZby/HulNEuBvOlGqaI5+yFF1
+	 4NdChiizp3oxv4WuQv7XmGgI8HQ53T1ApKovPAnqAyOFSlKSvlMfse5SRYSkqW5Gqh6jz
+	 sPFa2HCXbRgDU3ca9x4mWvRbUE+ZCbOHxKNdMh3gOy6AY0+61PKPMQMUFjHJeJ5cghQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008965;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=425f7ZU5yrykCgQBJ18T/D83EGyk2ko81rj0pMzWsYI=;
-	b=5jYZBdN1CPScHddPwR+504u1lcyou0qiQF8tyymMA6a18pv9NPYAdW4vCGQcsNm9A6OH
-	 iWCQ9Ww7tR5oIdVaqhRrgu2Lb2AGdw8EPZ3vGXxRs/uZANVwS3fChKsazWktiOwHJa9eo
-	 rjLRMEDEPOCNiSK0uO5NnKD2MCMsjMnvHLIdmwxHhzuCTSYhqAtBdmTsU1JEZ4PD1lKr9
-	 3qZAEqavfhZap8zQEv83m/1pa4NHpu36XzA+TxpgYa07qfuF31+vdbAKneVl0VJgc9BDc
-	 bUU56SxcLmXTtiwvOucUuzd4MAQIrkuyqZK26KuuxwDFDVBCzn0NxY9m/by8D4RffvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009188;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=+mS6KR5U+iPsazm2/ZRWIlURJ2UI8koYdnjqpv2RTcQ=;
+	b=OAmwTEd/YW1eiT+BHZMhNVUEVx+S5qfdbrRPj06GUG3/qf1xMRg0TiWZ6ecfgJV9VLMa
+	 rYlg4Q26zmrh/OIfJtlwy2ObnaDhocO1+SoUvy5GP8lHfljcuo4a5/jnpiV+IDl2o27Cd
+	 YWY2B7HszwUn4/J0BGIqTM7TMw6pMzQRh3oWhFzv89ajoSR/xERaP8LLqHPqg4qW4lOQt
+	 jbRYodR2cgwPc76OkjJRzveGlug9WBBiil893LRvcSjVq7q1+Q04KTrAbGDCiM3lJTe0o
+	 HLO7cqm0WZUbpgxi872Mp5Jcdl4zRjDOpOobFbeVCyCZ1BuzEfPmMPLR9IQl43PR5mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EWCJx7zL;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZfWw2RZq;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=l+bpKssy;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=X+bsfB7f;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qLpED+hM;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E88606A31A
-	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 17:09:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22E88606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35CA606A334;
+	Fri, 11 Dec 2026 17:13:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F35CA606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EWCJx7zL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797008964;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=425f7ZU5yrykCgQBJ18T/D83EGyk2ko81rj0pMzWsYI=;
-	b=EWCJx7zLpJZPVk/JzGT8nYPc+6suILVJj8e7J/dueUI/h9kZ5oqAFbEpQFfUaCZfascAwu
-	5u/hRv56nVdNGQ9kbCdeGARa08wotvAO+orR6qmjQ0ac8qzGm13/vg/Yxdy776OYOdnpev
-	VQ0xA3zVERh7P0ZaniNYAfWT05LRyvI=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-508-Y0Oc7nr6OQavDGo53OrcoA-1; Fri,
- 11 Dec 2026 17:09:13 +0000
-X-MC-Unique: Y0Oc7nr6OQavDGo53OrcoA-1
-X-Mimecast-MFC-AGG-ID: Y0Oc7nr6OQavDGo53OrcoA_1797008952
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZfWw2RZq;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=l+bpKssy;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=X+bsfB7f;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qLpED+hM
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 237E118004E2;
-	Fri, 11 Dec 2026 17:09:12 +0000 (UTC)
-Received: from sstamou-thinkpadp1gen8.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 607F930002D7;
-	Fri, 11 Dec 2026 17:09:09 +0000 (UTC)
-From: Stella Stamou <sstamou@redhat.com>
-To: netdev@vger.kernel.org
-Cc: linux-kselftest@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 1DACB21E0C;
+	Fri, 11 Dec 2026 17:13:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797009184; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+mS6KR5U+iPsazm2/ZRWIlURJ2UI8koYdnjqpv2RTcQ=;
+	b=ZfWw2RZqYvJWSKlw2se50risTEUnkdqn19jBDxQAoHcq0/weET47Ltpvu/8BezHvcKTWTu
+	qeaczaR2wfouHqSJbKU8lTUZPDKMYj6raFhAeHAHHwWPSfM/UuEKX3r2ZxhtXlpedLWHKW
+	ooWNX9zymGcQEJIc8dIdR6pPQy0QtfI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797009184;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+mS6KR5U+iPsazm2/ZRWIlURJ2UI8koYdnjqpv2RTcQ=;
+	b=l+bpKssyy5gzKrKh8FsDjAjZLFneDHOaIpWWsepTm8WZD58cQa4nhJz9RB7KT5AlfyD8+O
+	AWAvXI15CmKB4PCA==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797009183; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+mS6KR5U+iPsazm2/ZRWIlURJ2UI8koYdnjqpv2RTcQ=;
+	b=X+bsfB7fZl3W/kxr0kYFofb0ANHspotSh1Stv/nrFBB8/Y7yUBfRVQQlnp5Bg4vGQHezFY
+	81BUK/76Ic33YP6aDfhbTQf58juFFWIziP9C85nC5YYddtVak9geh/232sezs9xyeIi9Bq
+	eGQydIs9EWXTVabJ2mocFJPng/PMuxU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797009183;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+mS6KR5U+iPsazm2/ZRWIlURJ2UI8koYdnjqpv2RTcQ=;
+	b=qLpED+hMIB6LkQjz92XlKze2otuWmpr9J9hz26b3T1PKXq7Y/wWQOwO/eHRWgUPIITDzS7
+	otffOTycnbl8LkBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A644F13316;
+	Fri, 11 Dec 2026 17:13:02 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 5tECHh4vHGvIZgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Fri, 11 Dec 2026 17:13:02 +0000
+Date: Fri, 11 Dec 2026 18:13:02 +0100
+Message-ID: <878q1vyc4h.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: HyeongJun An <sammiee5311@gmail.com>
+Cc: tiwai@suse.com,
+	broonie@kernel.org,
+	perex@perex.cz,
 	shuah@kernel.org,
-	Stella Stamou <sstamou@redhat.com>
-Subject: [PATCH net-next] selftests: net: nat6to4.sh: clean up network namespace on exit
-Date: Fri, 11 Dec 2026 18:07:58 +0100
-Message-ID: <20261211170758.91995-1-sstamou@redhat.com>
+	ivan.orlov0322@gmail.com,
+	linux-sound@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] selftests: ALSA: Count utimer ticks without an async handler
+In-Reply-To: <20261211095836.3214937-1-sammiee5311@gmail.com>
+References: <20261211095836.3214937-1-sammiee5311@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -80,36 +114,59 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-10.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_TLS_ALL(0.00)[];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCPT_COUNT_SEVEN(0.00)[9];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[suse.com,kernel.org,perex.cz,gmail.com,vger.kernel.org];
+	FREEMAIL_TO(0.00)[gmail.com];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -10.80
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-tools/testing/selftests/net/nat6to4.sh does not clean up the
-created namespace on exit. This was verified by executing:
+On Fri, 11 Dec 2026 10:58:36 +0100,
+HyeongJun An wrote:
+> 
+> The utimer test fails with alsa-lib 1.2.13 to 1.2.16.1:
+> 
+>   global-timer: async.c:167: snd_async_del_handler: Assertion `0' failed.
+> 
+> The global-timer helper counts the ticks in an async handler. Since
+> alsa-lib 1.2.13, snd_async_del_handler() reaches a switch that has no
+> case for a timer handler, and it hits assert(0). The helper calls it
+> through snd_timer_close(), so it aborts before it prints the tick count,
+> and the test sees 0 ticks. The alsa-lib fix came from a report of this
+> test failing on Ubuntu 26.04, which has 1.2.15.3. It is in alsa-lib git
+> but not in any release yet.
+> 
+> Read the ticks with poll() and snd_timer_read() instead. The helper then
+> does not depend on the alsa-lib async code, and it no longer spins on
+> the CPU while it waits.
+> 
+> Link: https://github.com/alsa-project/alsa-lib/pull/525
+> Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
 
-ip netns list
-./nat6to4.sh
-ip netns list
+Applied to for-next branch.  Thanks.
 
-Fix this by adding:
-ip netns delete "${NS}"
-at the end of the script.
 
-Signed-off-by: Stella Stamou <sstamou@redhat.com>
----
- tools/testing/selftests/net/nat6to4.sh | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/tools/testing/selftests/net/nat6to4.sh b/tools/testing/selftests/net/nat6to4.sh
-index 0ee859b622a4..e0e10a8a7e42 100755
---- a/tools/testing/selftests/net/nat6to4.sh
-+++ b/tools/testing/selftests/net/nat6to4.sh
-@@ -13,3 +13,5 @@ tc -n "${NS}" filter add dev lo ingress prio 4 protocol ip \
- 
- ip netns exec "${NS}" \
-    bash -c 'echo 012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789abc | socat - UDP4-DATAGRAM:224.1.0.1:6666,ip-multicast-loop=1'
-+
-+ip netns delete "${NS}"
--- 
-2.56.1
-
+Takashi
