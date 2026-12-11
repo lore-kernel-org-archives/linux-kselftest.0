@@ -1,75 +1,174 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796952861;
-	b=LqKXA9UhVlk7sMrK+tKDnMyIfCucSLe0WE1YVLYlc7WESyn+yyiAOLETBwDtJFXcsG7q
-	 h0y7HiTZ/VZpEE5Ya3ILjeK4qlfJIT1wB0h459Lf18Un2OtSgr5P9IF9mbg52TgvY3QWD
-	 hgi1HmNb9WygRl3224Zrs8SWpjn+2/OqBpFmYAy4vrXQUD+YFhfGfa15AYegBWeCSQtdp
-	 RRnWMzeEemzfhW0qTyi8kWCk3DLZUuZCCc/p6ROFVOUQYKZYPDhzpeZrwZ4Z/93gD4Y/N
-	 Q8sXEokwIr7NvJ5Xolkny05x8CAE6sOwxKqDsMb2UTMHgvBfd8hfUm7GoTz+IA7CKeA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796952861;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=oE4bmRrGlQq9U13f03XVtZiiEtltdIW9wotqMgGSSq4=;
-	b=XDhixRIevzFxFuArGtSvQAamJcmqqeV6iD2UcnpKm7MFvd8+1jENspnmvEYsEEZ1PkDP
-	 OA3Up9BKPa4YaBiu0cM5M4UdU4zPYeNgpJ+9XyhO8YSHqAJy/9ojtB/sXlcaYfD6ABfNN
-	 7YRvY25EMUmA4gcu3S9ZhQ03wYt84iZ62mBSBKW+yOnwdby6UqYM8GIuZpMeYnEGIB4ns
-	 rXEgLbAtka1d6Fpn2NeSMacGiMVqIcxOMjRgzZ6Vscp8LcZglqkVMpxqBRxe5SLW1AR82
-	 NkoakqoIHGM0JkFQu+fPUZ0oYICCkZ20h/GUhxAxk87M3nPaOBisg8H6oWvNMbnwisQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FLnE7S5+;
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=40.107.130.29
+ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796953037;
+	b=oH96IXznAtSTky1u2He+qUuO7cLRZM54e+AaTbVidYXmbMiJwQU9He7jhsThwKOaGqi9
+	 ZtVi6KtN5DrK9MHYM9ByOetzhy/HLdLaEwiUMfcV2P3OV5m6JVG8rwfvOaT4F7g68VUHg
+	 3WG1bUfgRuT7TaZFFcecbGlJMr5VHkDm+O6oeHh2+COxCqcgkfVhsTZFn7UhizxfznMoj
+	 eknEJNAs0zL2YbcFoBvG58aJOIZ3HxVXOUIZnCwaljKtSL/GwpuhGD7pUqacXI/aCjMJe
+	 fHZ4A+uhAe6tYcE8jeR2Y/LOrdr93mCsAFqMlPcSPFN1PhxcXMsGK1zz4Rj393gzWvw==
+ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953037;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 Authentication-Results-Original:x-ms-traffictypediagnostic:
+	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 x-checkrecipientrouted:nodisclaimer:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
+	 X-Microsoft-Antispam-Message-Info-Original:
+	 X-Forefront-Antispam-Report-Untrusted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-EOPAttributedMessage:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=8dN4ck66Mb6nzwv5WkdjyUhbqd2N7pxzUxHSqVM0i6I=;
+	b=OuSY6DvXAYjXEZzVGo8YLwpSVtSk5aN3qhU2DQs2EuY4fIQGku5Vx+8QFiwbVrDsbkik
+	 YxWi+ji7c0mCQ8eHkCK1mtRiC0Up52MsG0pzWT3HPbYwFQvM2ac/YFjvgbr855V7QdtEG
+	 WQH4dxgyJ/zWOz1d6DObmZVEgVERTiz+hhDw5IdF4qo0cwDw3bpIUylONcq3rG+gjnV5a
+	 z4gzssFFFeXLsKva7XAgRaxHx5G3sWA/zEr8GtADzIYQQYt0n20otSBMVzyfzLk0522pV
+	 ROzs8pzC5udr/mimI5M3iK4YaxKttT5e2qdccmCW51I5cB2FiCb2s80zfaInpTOgARw==
+ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=DXWWpE60;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=DXWWpE60;
+	arc=pass header.oldest-pass=2 smtp.remote-ip=40.107.130.29
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011029.outbound.protection.outlook.com [40.107.130.29])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA72606A32F
-	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 01:34:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AA72606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A1E606A31D;
+	Fri, 11 Dec 2026 01:37:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23A1E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FLnE7S5+
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d6036854so957999c88.1
-        for <linux-kselftest@vger.kernel.org>; Thu, 10 Dec 2026 17:34:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796952861; x=1797557661; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oE4bmRrGlQq9U13f03XVtZiiEtltdIW9wotqMgGSSq4=;
-        b=FLnE7S5+cDTn2Ul2DMyR3MmXY7hGWkXjvosVHx0Fj0468EZysiQ5T55eMdivliy4nJ
-         KL3mJLY5w8TNm4LcEJ7+5P3hDMZmJ7oLiA1PVgHZ2pG+uuZmzVHBx6C/a41Cm8pZq2fI
-         OwIlijpCIimf07AHEujsAFRBETx4/IXUKFa5eqQizy4NbVZchOy1idQluO7LhRT501SL
-         CqI00A6274L3gCeFpFiu8HOvvzJe8k0YJYza8ZQ8kMsJaJw+bI4MFpPOrE/S2jkMgvwH
-         HXadzBNsg0PLzyQ4w7ztnT7TLQSqKiKaqv9utSBiboz/Iz9L8daa5hZGcN/SBLNKJb2+
-         uN6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796952861; x=1797557661;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oE4bmRrGlQq9U13f03XVtZiiEtltdIW9wotqMgGSSq4=;
-        b=Piboq+Cmwa45JhIsXvKM9hueQTtehBipkCSfABSheTiHz9btO+T5R683fuL80yI3Lp
-         HLxepTQw8v+HpscaaCk+PT76bdz0ir80LQwAj6ebS1NEkmx0/whit7kU7zwqHjVuNxAf
-         9585fHFFSttP1r661AOO11F6X5SbsBGFZt+hkxLHUCTxTAWwvmlUfni7I4WiAIZf3yaG
-         ZSmXKAj1ecMRv3NaQzcrD7rZmBqe/PiS2XtAEX5VWO3k9yrFOKOInK2msi2LhnwGoJWh
-         QT6CKI8OCOygzuOf3QbjaTyTr3YFNKHdtJ2GcY7ahqUSJ5W9JxbtisaQEr2h+3ZlRFZ9
-         WXhQ==
-X-Forwarded-Encrypted: i=1; AL+hErEh4iRKLjrL9UIXAFayluNFdvvsITArnxMBuA56kzKJV3q0k8b2uWVFU6SxfVT7lvFD/3c/9MTnZFCiTnz5V8c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8miGIjP9rBMKaz1OwdZFpWv93V2P2td2PEHJ704UEJ81DvtSxf
-	IwOawrfARhcYtMvq2kFisULX6HKz+ZJqei2WpTLN8wOg1awHVvoQJeiL6oqcBR7Xo0tQXI+b/9f
-	/kwGUZXQ1zG0AiA==
-X-Received: from dldyr14-n2.prod.google.com ([2002:a05:701b:450e:20b0:1b5:9bda:4c97])
- (user=wusamuel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:701a:cc55:10b0:1b6:15cc:b7ef with SMTP id a92af1059eb24-1b615ccbe27mr648547c88.25.1796952860308;
- Thu, 10 Dec 2026 17:34:20 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:32:20 -0800
-In-Reply-To: <20261211013215.2443888-10-wusamuel@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=DXWWpE60;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=DXWWpE60
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=r65MDUn9lFk66q2vEs4mYwj3IXY97IX/xPrFRt/eGArkVEFQKMXzwtGKnlQxN5Zzw8UrBp9hUnaBIW2KI4tCNKMPVa1pjTgkdlN5TWDtPYUtMGmNjVr2rYamqY676Eo+fBBoX5xH+vQtoXMduXBqK4v8Ds4Z64HM8MDjIzjeRaI3iG5L5btJ4vPhb2Q9tWQlHc7TMV2GCZWfa0HFAZCRH2MRoktLga8BpuPjSrKqJIT6P7FvwJUY2JZBp1/0JhJqvfsyu47jX7pZGhoIp8T74OOae7ivz3z5QCexVaPezqpUpxxTe1V1i71a3BFg2QpXG54+8KpJARZX4G0JQI68Yg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8dN4ck66Mb6nzwv5WkdjyUhbqd2N7pxzUxHSqVM0i6I=;
+ b=dm1Il2bG2oBOtOtRQqGHMc2c7aBaN7qzrpa5S+Oli+migQHZ2chkiA+VZzsb0zmSlwG9YVxJhoG3Mtgzx0tRusGmxYQvnGmQ6sAbbIcInLHcupFEsFR5OlmSro9eOlpO7AjP6ZOh1CgU6UExVZ2mJ7a4ZZBJG+OsPkwIIh3usUIkf0fC/hatINtz5biXRCZiAZdnf1j0Ua23Yo6H8rcr0o22zodRYieYDUX0lSo//mdw/KNNaWnsVy8pABJh81aaSoPce/bFtQyZ++JRtbhJQLhgCMmaZxTQmUti2nBCmlsClmuCiglHrF9iMbVxzcJWhGUv9IrMbQ8gVheg8Dhyhg==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
+ 4.158.2.129) smtp.rcpttodomain=kernel.org smtp.mailfrom=arm.com; dmarc=pass
+ (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
+ (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
+ dmarc=[1,1,header.from=arm.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=8dN4ck66Mb6nzwv5WkdjyUhbqd2N7pxzUxHSqVM0i6I=;
+ b=DXWWpE60Jobrg0N2AjCGrR8AZghiWSUvm4Oudoj8FST8F1M/bBEAN/yJYdm4x23K3YpK1wgZiVaJFSk6ABGD94AVa/veja9LovkFYjSrFBD6MOBHkdjPj/XRIeNIJ+oovfxCJxOwK0LmhuiMyC69tl/PoK12dB2oyfHk5Z+Xys0=
+Received: from VIYP296CA0012.AUTP296.PROD.OUTLOOK.COM (2603:10a6:800:29d::13)
+ by DU0PR08MB9252.eurprd08.prod.outlook.com (2603:10a6:10:41b::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 01:37:06 +0000
+Received: from ZR1PEPF0000E6BA.eurprd07.prod.outlook.com
+ (2603:10a6:800:29d:cafe::af) by VIYP296CA0012.outlook.office365.com
+ (2603:10a6:800:29d::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 11 Dec 2026 01:37:05 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
+ header.d=arm.com;dmarc=pass action=none header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
+ client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
+Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
+ ZR1PEPF0000E6BA.mail.protection.outlook.com (10.167.241.73) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Fri, 11 Dec 2026 01:37:05 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=V38Qbcaj6hvbGZ0g5I6f6jyV+cjNBPQbHhk4FdyZLmAi0GNB2L/lTE1ZyKWis+e+31TevO/L46gH4CjVA6kHi39GMxQnq4Ci8DLYqm2gttgMQu+ng0hcEJvDjIQK2HOqvlECS3XGlQwRxONGNi5si7V83e8OUeiA53TlTacpenF66qqr8bKS87ZRyiBZ2uSh0kbqbVOC8bdE0S7zbew62p5Iwi9iLsDvWJCPq3QbmZQBf+WaCv1YIjfQ+NMkbmZy4ZUFsjdPfGeOiH1k++9dIwh+uxJKgIGQXz8yHgr6Uf/3WS6ce2g4+Nnnb4CN+I/ecCKlubMwWkHl4NTSBG3Qlg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8dN4ck66Mb6nzwv5WkdjyUhbqd2N7pxzUxHSqVM0i6I=;
+ b=CVl1J4pT9JBIOpkTxJop18Ml9OcFkuCw5Qw1A/QWK0/8UTKosRrFznChoZZc88aAp+8Z7F7IW/5mz1L1uQjhBIujeOZP8y0zG0PpQ8uF2ZbkHKAvSZYsG4lx2J8I3jTM+B8XsZRCJwWYGTjKU+R6Nv7kMT08/mF4KRPd708agK7Y2xot1suBpGM6qb1YbaOqo9Sm8svRKcD5TbuvwnTsvOkAzAZRJAmOjim94Zl1pxPWXrcPFgweGZcEu4uVcL8yXApoDhpLfsURAOo1V9Rel069WGButK8DAKZKvYl0Iem4+ITjmSA0ry6oMqkpLY/L5HkmuiVLS0e9VGluJp2Duw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=8dN4ck66Mb6nzwv5WkdjyUhbqd2N7pxzUxHSqVM0i6I=;
+ b=DXWWpE60Jobrg0N2AjCGrR8AZghiWSUvm4Oudoj8FST8F1M/bBEAN/yJYdm4x23K3YpK1wgZiVaJFSk6ABGD94AVa/veja9LovkFYjSrFBD6MOBHkdjPj/XRIeNIJ+oovfxCJxOwK0LmhuiMyC69tl/PoK12dB2oyfHk5Z+Xys0=
+Received: from AS2PR08MB9786.eurprd08.prod.outlook.com (2603:10a6:20b:605::22)
+ by PA6PR08MB10695.eurprd08.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 01:36:31 +0000
+Received: from AS2PR08MB9786.eurprd08.prod.outlook.com
+ ([fe80::d721:dfdb:2f83:155]) by AS2PR08MB9786.eurprd08.prod.outlook.com
+ ([fe80::d721:dfdb:2f83:155%6]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 01:36:30 +0000
+From: Justin He <Justin.He@arm.com>
+To: Marc Zyngier <maz@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>
+CC: Oliver Upton <oupton@kernel.org>, nd <nd@arm.com>, Joey Gouly
+	<Joey.Gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, Suzuki Poulose
+	<Suzuki.Poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas
+	<Catalin.Marinas@arm.com>, Will Deacon <will@kernel.org>, Mark Rutland
+	<Mark.Rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, Sean
+ Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, Sascha
+ Bischoff <Sascha.Bischoff@arm.com>, Lorenzo Stoakes <ljs@kernel.org>, Dan
+ Carpenter <dan@pereq.eu>, Yao Yuan <yaoyuan@linux.alibaba.com>, Wei Lin Chang
+	<WeiLin.Chang@arm.com>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "kvmarm@lists.linux.dev"
+	<kvmarm@lists.linux.dev>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
+Subject: RE: [PATCH v4 2/3] KVM: arm64: Initialise vCPU state before
+ KVM_PRE_FAULT_MEMORY
+Thread-Topic: [PATCH v4 2/3] KVM: arm64: Initialise vCPU state before
+ KVM_PRE_FAULT_MEMORY
+Thread-Index: AQHdhlddTPM9DYcYPEm74QY59e/GCbdWPpGAgABJowCAAIm2cA==
+Date: Fri, 11 Dec 2026 01:36:30 +0000
+Message-ID:
+ <AS2PR08MB978633A6ED3D3D04141E835EF7532@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261207142851.3709151-1-justin.he@arm.com>
+	<20261207142851.3709151-3-justin.he@arm.com>
+	<CA+EHjTwpve8Akoz_r-5w+pVxQaH4hd0x9HQMqT0eyHY_FT94VA@mail.gmail.com>
+ <86se05uk9z.wl-maz@kernel.org>
+In-Reply-To: <86se05uk9z.wl-maz@kernel.org>
+Accept-Language: en-US, zh-CN
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=arm.com;
+x-ms-traffictypediagnostic:
+	AS2PR08MB9786:EE_|PA6PR08MB10695:EE_|ZR1PEPF0000E6BA:EE_|DU0PR08MB9252:EE_
+client-request-id: 0c2ce6e9-ea5b-419c-96db-73454907c09b
+request-id: e32d4166-ac7b-4135-b2bb-08df57272ebd
+X-MS-Office365-Filtering-Correlation-Id: 00fc76ab-285d-4af6-a15a-08df5727437c
+x-checkrecipientrouted: true
+nodisclaimer: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|22082099003|18002099003|38070700021|261022105027099003|261021121427099003|261026140227099003|261026121527099003|261102123227099003|261028144727099003|10067099003|261009223027099003|5023799004|4143699003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info-Original:
+ 3y3EQn8Y0op5nPb134wt7gBuJnewU4/IrQvslxqyfJ8jRAypKqez5OHC9WiKSA/ZzeaKDk083nkyGLsXQ+r9kiiaf1vh9B1QKfGqqPZSVWGWyAaM6pBwoGA/iF1PXbGwkvt7vf6SMlveYR+cDR7PaHsFF+J5v/Q21oPUSTA1CZe4CEWP3J9+XfBH+BUCgSu3rJ9xi96Y1M058RSwgXbYU3tPZ+Wotd4NTDTY3I13XHkKy6s904W8934c1fLkZt5hAVzhZUdsgzl1GJHTIdXp15zEnA4MFjIuf/hCCtdPNHqYVnYYzqIiW5VX/YzFk6+RATtdqWZcDXKTwc84N19I0fJx0K6N5z5g5DSA9fd+LdPdl+FHBJmstdk9ad2PAYncdAnSMEA1eOOqfxA52mfBatTwdC+afhDGFMVuoiU/qWweGb6Aeb145PmKwKWW1lLxDshw1Z7AD/2VhCE2s4C55t1LUbgJ5FUk6VmIlDlTGgGaw5cRZjSqpCCZ1nr3UREZAUIACAH8s9DjpfRkb8mwkTR49d4OEArm/F2nilzvnde1PDWIX/0aBU6QxhT88w7+ESGYh7z9dNwUFpfW5lBMMzXeqg0pJ0yY5w1OEExLYyAq/CTBnb6ZS8dP5RGV2p29SZEfpymUuMEtuP+3QnreAz6K1rPHJhtdYtaeScbqVUQQPAs/BplS7cokBpL0Pl54os3N4TyuYHwlAqiYse5V/56o23XpNpONRmaW5bEgyLQ=
+X-Forefront-Antispam-Report-Untrusted:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(22082099003)(18002099003)(38070700021)(261022105027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261102123227099003)(261028144727099003)(10067099003)(261009223027099003)(5023799004)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -78,322 +177,73 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261211013215.2443888-10-wusamuel@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211013215.2443888-18-wusamuel@google.com>
-Subject: [PATCH v5 8/8] selftests/proc: Add KALLSYMS_QUERY_* ioctl tests
-From: Samuel Wu <wusamuel@google.com>
-To: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Aaron Tomlin <atomlin@atomlin.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
-Cc: Samuel Wu <wusamuel@google.com>, kernel-team@android.com, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, bpf@vger.kernel.org, linux-modules@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked:
+ KJdLFV0cucnGrZfFraNnozV1KFCaygEy5fdx5AqiGiSRtFNOoMGEKj5XjlV/FpJhRAzFbL/w8bGPxOTShOEho4RXJNNA0Pg2BR8XIuJDXTk/FAW8ZMH9Ckf80Gsy1MUIrnbv7gMYnP4e+UPuXL7nHm2Bg/3J15bVimIMsAEw9pUXaFbXQzfKkmj761gqxJU+n8FxpoOY+wa4vL4yXoOJS6GRL2D4Znok88EZtWMvN1RpkFoei4hvJnfr/T5NnERPxWa+NBM4u7PKbN2wH50pOqKVVSvP6Y41J6Rok6RwsdpjEn0CVbcMsoOO2zLv7rdigkl4k/1ZjbaZ8WGcqHqcEA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA6PR08MB10695
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+ ZR1PEPF0000E6BA.eurprd07.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	e32d4166-ac7b-4135-b2bb-08df57272ebd
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|14060799003|36860700016|23010399003|7416014|1800799024|376014|35042699022|5023799004|56012099006|11063799006|4143699003|22082099003|18002099003|10067099003|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	1dP21LeIXETlszBKmuIzEAzqbEYLaqPLEEOfRijbkdCWTFsn8k86qz3uc/vCMIC2nLtjtKEJMC5XoTT06LXcgdadZolxksuWY5MrM7tTqOiQ1cJe7ymrQJdLkJGTJHUylt9fLQW5uK8d1S8i8mnf+kJ7Emc7BqyvQd1AWqTNsybZWhV5sbGRyD1J6cyUWSKTpVds/S7ZLMx10qemdZSIFFGBsrpPhRiAQ0JHcuRZ07Q9ocvFJjwKiC/bTwOjYSnKNd1jljU7lN612s9ZjDK4dujesaI8UD0vc7CjGDgAQnlWeHL4WbFVuxkOgSu0WNkDR9oeg4gCb0J7PVrNBkq6OqRhWtvIJRIgJnjMGs++bw+oN1q+BVIyOhOqcR0BRRpUGLfFsrj0IAdGuSYydsCw8v08wziYRlvHfwwj3fM0ZgM1AMJLnbhXPwjLIobmv/Pb9tVhtupbW84HE0Ic7lPyb4QCTWuiqHsWhjbrisjzWyQq/PVR0M5G4445tdeFG0W9ohg6/FmwerRUkz5o/rKiEnXZkfEvmQSVlt7z3S+k3U9q0iVyka0abKzihSdh91REfPuJVhYD+r7W1fvu3jqXQdNXrG57OudAXkwiFc1mCRbB/xZRzQtiuAidIBdz1ey2bEpKI71araF06z20v3kpPA3H4XJnDse4nFyaT5eDS+i1BCe5dhAw3ABJNpOpam8Z2STYZTJQerfxgTmrJ3ertw==
+X-Forefront-Antispam-Report:
+	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(14060799003)(36860700016)(23010399003)(7416014)(1800799024)(376014)(35042699022)(5023799004)(56012099006)(11063799006)(4143699003)(22082099003)(18002099003)(10067099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	RFyNMIP1+6f+J5AZANYBrOaGN1zTlaltkidl4AbKs6lmFqZXHWry6WQb23rbxOqXov1UxDMSY41shWLesyrIXE/8w8mOPFZ2jEeHZULQpZElsi6Lly4JRhC6UoQdbw56XXvWYRdrSdwniowGTGc6Z+42gT/Jrq5nT4s9yg7w5Ie/7lTZbRwjafzLUWIilDaZPrRlli/LdGyLuF2K03y3zHWPeF9CZm7Q7mte3hWNZ0hT6iNo+KAtQAOfbIZbC45X2aFHoC9yeYA4Si8ucubekuD3jTT5jVDR3lTomwUuyz+D/6jPJpwzDuxSy7ic1ScBX8r7Xm1MWfd+T0h5CyQLK9ylNAEJrhB96xHmYL8j4Ao2I9red7EyHas1DtLP2bMx7qV8CCN27yI7UICvAf37dmtvfABMDuGn9wXqKF8am94ILaBAfi2Gs5UDXCA2VmJ5
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 01:37:05.5945
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 00fc76ab-285d-4af6-a15a-08df5727437c
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	ZR1PEPF0000E6BA.eurprd07.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR08MB9252
 
-Test KALLSYMS_QUERY_BY_NAME and KALLSYMS_QUERY_BY_ADDR against the
-/proc/kallsyms text: exact and prefix names, iteration with pos and
-retry after -ENAMETOOLONG, query_module, vmlinux and module symbols,
-struct size extension, and invalid input. Skip if the ioctls are
-missing or addresses are hidden.
 
-Acked-by: Andrii Nakryiko <andrii@kernel.org>
-Signed-off-by: Samuel Wu <wusamuel@google.com>
----
- tools/testing/selftests/proc/.gitignore       |   1 +
- tools/testing/selftests/proc/Makefile         |   1 +
- .../selftests/proc/proc-kallsyms-query.c      | 248 ++++++++++++++++++
- 3 files changed, 250 insertions(+)
- create mode 100644 tools/testing/selftests/proc/proc-kallsyms-query.c
 
-diff --git a/tools/testing/selftests/proc/.gitignore b/tools/testing/selftests/proc/.gitignore
-index 0f0f025efcee..15407446073c 100644
---- a/tools/testing/selftests/proc/.gitignore
-+++ b/tools/testing/selftests/proc/.gitignore
-@@ -4,6 +4,7 @@
- /fd-003-kthread
- /proc-2-is-kthread
- /proc-fsconfig-hidepid
-+/proc-kallsyms-query
- /proc-loadavg-001
- /proc-maps-race
- /proc-multiple-procfs
-diff --git a/tools/testing/selftests/proc/Makefile b/tools/testing/selftests/proc/Makefile
-index baaf517e18b9..24f153ca0598 100644
---- a/tools/testing/selftests/proc/Makefile
-+++ b/tools/testing/selftests/proc/Makefile
-@@ -32,6 +32,7 @@ TEST_GEN_PROGS += proc-multiple-procfs
- TEST_GEN_PROGS += proc-fsconfig-hidepid
- TEST_GEN_PROGS += proc-remove-polled
- TEST_GEN_PROGS += proc-sysctl-readdir-churn
-+TEST_GEN_PROGS += proc-kallsyms-query
- TEST_GEN_PROGS += proc-pidns
- TEST_GEN_PROGS += proc-remove-slow-sysctl
- TEST_GEN_PROGS += proc-remove-slow-config-reader
-diff --git a/tools/testing/selftests/proc/proc-kallsyms-query.c b/tools/testing/selftests/proc/proc-kallsyms-query.c
-new file mode 100644
-index 000000000000..10c75a8ec457
---- /dev/null
-+++ b/tools/testing/selftests/proc/proc-kallsyms-query.c
-@@ -0,0 +1,248 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* Tests for the KALLSYMS_QUERY_* ioctls on /proc/kallsyms */
-+#undef NDEBUG
-+#include <assert.h>
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdbool.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <sys/ioctl.h>
-+#include <unistd.h>
-+#include <linux/fs.h>
-+
-+#include "kselftest.h"
-+
-+#define PTR(p) ((__u64)(uintptr_t)(p))
-+#define PREFIX "vfs_"
-+
-+static char name_buf[512];
-+static char mod_buf[64];
-+
-+/* Expected values, from the /proc/kallsyms text */
-+static struct {
-+	unsigned long long vfs_read_addr;
-+	bool vfs_read_found;
-+	unsigned int prefix_cnt;	/* vmlinux names with PREFIX */
-+	unsigned long long mod_addr;	/* module text symbol, or 0 */
-+	char mod[64];
-+} ref;
-+
-+static void scan_text(void)
-+{
-+	FILE *f = fopen("/proc/kallsyms", "r");
-+	unsigned long long addr;
-+	char line[1024];
-+	bool plain_name;
-+	char name[513];
-+	char mod[64];
-+	bool vmlinux;
-+	bool module;
-+	bool text;
-+	char type;
-+	int n;
-+
-+	assert(f);
-+	while (fgets(line, sizeof(line), f)) {
-+		/* 3 fields for vmlinux, 4 if the line ends with [module] */
-+		n = sscanf(line, "%llx %c %512s [%63[^]]]",
-+			   &addr, &type, name, mod);
-+		/* A longer name would be cut and parsed as vmlinux */
-+		assert(n >= 3 && strlen(name) < sizeof(name) - 1);
-+		vmlinux = n == 3;
-+		module = n == 4 && strcmp(mod, "bpf") &&
-+			 strncmp(mod, "__builtin__", strlen("__builtin__"));
-+		text = type == 't' || type == 'T';
-+		plain_name = name[0] != '.' && name[0] != '$';
-+
-+		if (vmlinux) {
-+			if (!strncmp(name, PREFIX, strlen(PREFIX)))
-+				ref.prefix_cnt++;
-+			if (!ref.vfs_read_found && !strcmp(name, "vfs_read")) {
-+				ref.vfs_read_addr = addr;
-+				ref.vfs_read_found = true;
-+			}
-+		} else if (module && text && plain_name && !ref.mod_addr) {
-+			ref.mod_addr = addr;
-+			strcpy(ref.mod, mod);
-+		}
-+	}
-+	fclose(f);
-+}
-+
-+static struct kallsyms_query_sym bufs(size_t name_len, size_t mod_len)
-+{
-+	return (struct kallsyms_query_sym){
-+		.sym_name = name_len ? PTR(name_buf) : 0,
-+		.sym_name_len = name_len,
-+		.sym_module = mod_len ? PTR(mod_buf) : 0,
-+		.sym_module_len = mod_len,
-+	};
-+}
-+
-+static struct kallsyms_query_by_name name_q(const char *name, const char *mod,
-+					    struct kallsyms_query_sym *sym)
-+{
-+	return (struct kallsyms_query_by_name){
-+		.size = sizeof(struct kallsyms_query_by_name),
-+		.query_name = PTR(name),
-+		.query_module = PTR(mod),
-+		.sym = PTR(sym),
-+		.sym_len = sizeof(*sym),
-+	};
-+}
-+
-+static struct kallsyms_query_by_addr addr_q(unsigned long long addr,
-+					    struct kallsyms_query_sym *sym)
-+{
-+	return (struct kallsyms_query_by_addr){
-+		.size = sizeof(struct kallsyms_query_by_addr),
-+		.query_addr = addr,
-+		.sym = PTR(sym),
-+		.sym_len = sizeof(*sym),
-+	};
-+}
-+
-+static int by_name(int fd, void *q)
-+{
-+	return ioctl(fd, KALLSYMS_QUERY_BY_NAME, q) ? -errno : 0;
-+}
-+
-+static int by_addr(int fd, void *q)
-+{
-+	return ioctl(fd, KALLSYMS_QUERY_BY_ADDR, q) ? -errno : 0;
-+}
-+
-+int main(void)
-+{
-+	struct {
-+		struct kallsyms_query_by_name q;
-+		__u64 extra;
-+	} qx = {};
-+	struct {
-+		struct kallsyms_query_sym s;
-+		__u64 extra;
-+	} sx = {};
-+	struct kallsyms_query_by_addr qa;
-+	struct kallsyms_query_by_name q;
-+	struct kallsyms_query_sym sym;
-+	unsigned int cnt = 0;
-+	__u64 first_pos = 0;
-+	char name[512];
-+	__u64 size;
-+	__u64 len;
-+	int err;
-+	int fd;
-+
-+	fd = open("/proc/kallsyms", O_RDONLY | O_CLOEXEC);
-+	if (fd < 0)
-+		ksft_exit_skip("open(/proc/kallsyms): %s\n", strerror(errno));
-+	scan_text();
-+	if (!ref.vfs_read_found)
-+		ksft_exit_skip("vfs_read is not in /proc/kallsyms\n");
-+
-+	/* Exact name in vmlinux, with name and module buffers */
-+	sym = bufs(sizeof(name_buf), sizeof(mod_buf));
-+	q = name_q("vfs_read", "vmlinux", &sym);
-+	err = by_name(fd, &q);
-+	if (err == -ENOTTY)
-+		ksft_exit_skip("KALLSYMS_QUERY_BY_NAME is not supported\n");
-+	if (!ref.vfs_read_addr) {
-+		qa = addr_q(0, &sym);
-+		assert(err == -EPERM && by_addr(fd, &qa) == -EPERM);
-+		ksft_exit_skip("kallsyms addresses are hidden\n");
-+	}
-+	assert(!err);
-+	assert(sym.sym_addr == ref.vfs_read_addr && sym.sym_size > 0);
-+	assert(!strcmp(name_buf, "vfs_read"));
-+	assert(sym.sym_name_len == sizeof("vfs_read"));
-+	assert(!mod_buf[0] && sym.sym_module_len == 1);
-+	size = sym.sym_size;
-+
-+	/* Prefix: one match per call with pos + 1, until -ENOENT */
-+	q = name_q(PREFIX, "vmlinux", &sym);
-+	q.query_flags = KALLSYMS_QUERY_NAME_PREFIX;
-+	sym = bufs(sizeof(name_buf), 0);
-+	while (!(err = by_name(fd, &q))) {
-+		assert(!strncmp(name_buf, PREFIX, strlen(PREFIX)));
-+		if (!cnt++)
-+			first_pos = q.pos;
-+		sym = bufs(sizeof(name_buf), 0);
-+		q.pos++;
-+	}
-+	assert(err == -ENOENT && cnt == ref.prefix_cnt);
-+
-+	/* -ENAMETOOLONG sets pos and both sizes; a retry succeeds */
-+	sym = bufs(1, 2);
-+	q.pos = 0;
-+	assert(by_name(fd, &q) == -ENAMETOOLONG && q.pos == first_pos);
-+	assert(sym.sym_module_len == 1);
-+	len = sym.sym_name_len;
-+	sym.sym_name_len = sizeof(name_buf);
-+	assert(by_name(fd, &q) == 0 && q.pos == first_pos);
-+	assert(sym.sym_name_len == len && strlen(name_buf) + 1 == len);
-+
-+	/* No match */
-+	sym = bufs(0, 0);
-+	q = name_q("__no_such_symbol__", NULL, &sym);
-+	assert(by_name(fd, &q) == -ENOENT);
-+
-+	/* BY_ADDR inside vfs_read */
-+	sym = bufs(sizeof(name_buf), 0);
-+	qa = addr_q(ref.vfs_read_addr + 1, &sym);
-+	assert(by_addr(fd, &qa) == 0 && !strcmp(name_buf, "vfs_read"));
-+	assert(sym.sym_addr == ref.vfs_read_addr && sym.sym_size == size);
-+
-+	sym = bufs(0, 0);
-+	qa = addr_q(~0ULL, &sym);
-+	assert(by_addr(fd, &qa) == -ENOENT);
-+
-+	/* Module symbol: BY_ADDR and BY_NAME with query_module agree */
-+	if (ref.mod_addr) {
-+		bool found = false;
-+
-+		sym = bufs(sizeof(name_buf), sizeof(mod_buf));
-+		qa = addr_q(ref.mod_addr, &sym);
-+		assert(by_addr(fd, &qa) == 0 && sym.sym_addr == ref.mod_addr);
-+		assert(!strcmp(mod_buf, ref.mod));
-+		strcpy(name, name_buf);
-+		size = sym.sym_size;
-+
-+		q = name_q(name, ref.mod, &sym);
-+		sym = bufs(0, sizeof(mod_buf));
-+		while (!(err = by_name(fd, &q))) {
-+			assert(!strcmp(mod_buf, ref.mod));
-+			if (sym.sym_addr == ref.mod_addr) {
-+				assert(sym.sym_size == size);
-+				found = true;
-+			}
-+			sym = bufs(0, sizeof(mod_buf));
-+			q.pos++;
-+		}
-+		assert(err == -ENOENT && found);
-+	}
-+
-+	/* Larger structs with a zero tail are accepted */
-+	qx.q = name_q("vfs_read", NULL, &sx.s);
-+	qx.q.size = sizeof(qx);
-+	qx.q.sym_len = sizeof(sx);
-+	assert(by_name(fd, &qx) == 0 && sx.s.sym_addr == ref.vfs_read_addr);
-+
-+	/* Unknown flags and mismatched buffer pointer/length */
-+	sym = bufs(0, 0);
-+	q = name_q("vfs_read", NULL, &sym);
-+	q.query_flags = 1ULL << 63;
-+	assert(by_name(fd, &q) == -EINVAL);
-+	qa = addr_q(ref.vfs_read_addr, &sym);
-+	qa.query_flags = 1;
-+	assert(by_addr(fd, &qa) == -EINVAL);
-+	sym = (struct kallsyms_query_sym){ .sym_name = PTR(name_buf) };
-+	q = name_q("vfs_read", NULL, &sym);
-+	assert(by_name(fd, &q) == -EINVAL);
-+	sym = (struct kallsyms_query_sym){ .sym_module_len = sizeof(mod_buf) };
-+	assert(by_name(fd, &q) == -EINVAL);
-+
-+	close(fd);
-+	return 0;
-+}
--- 
-2.56.1.987.g2ec0ab4260-goog
+> -----Original Message-----
+[...]
+> > Could you reword the last sentence? What keeps an immediate -EINTR from
+> > finalising the VM is the signal_pending() check being ahead of the init=
+,
+> > not the order of the two checks. IMO not worth a respin just for this,
+> > but please fix if you do.
+>=20
+> Most of that commit message is pointless (and probably AI generated).
+> The enumeration of all the things that can go wrong means nothing to
+> the reader, and it is enough to say that this ends up access state
+> that is not yet initialised:
+>=20
+>     KVM_PRE_FAULT_MEMORY can call vcpu_load() before the first KVM_RUN,
+> while
+>     KVM only initialises most of the state on the first KVM_RUN.
+>=20
+>     Call kvm_vcpu_first_run_init() from kvm_arch_pre_fault_allowed() befo=
+re
+>     vcpu_load(), matching KVM_RUN's init-before-load order, and check for
+>     pending signals so that the init is not performed in that case.
+>=20
+
+Thanks Marc, your changes to patch 1 and the shorter commit message for
+patch 2 both look good to me. Please feel free to apply them as-is (and
+let me know if you'd rather I send a v5).
+
+And yes, I used an AI assistant to help refine the patches and commit
+messages. Please let me know if any disclosure tags are needed. Otherwise,
+I'll follow the current community guidance.
+
+___=A0
+Best Regards,
+Jia He (Justin)
+
+
 
