@@ -1,83 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984650;
-	b=NTnQw0Hw0Y7O1p3/TEgC7GPIDk9F1oqDJux9FoSPic33mMzrsuH2/iyrRgVwLKBgLYPD
-	 /09Y1kQfi2xnECt3xCcxmIv2m/V1Ojpxtxpo9HACEM2bX+mZzPlh8h7O1zRkCGvzqeLhn
-	 OkNEC6l31NUAJQ8JzH2tL5+AQCkXEtpwHkS/oKoz5WU0i19g8WeqhADs+blp3gt0psNaT
-	 1+4CqQVdiGXQebI9lL2iO+VzcUlYOn9cD/ZS0EbfBqU3eIU5sjTDpyQh958Ff4vSDa/uu
-	 aXcJErgi/+DqaHrDQLnOg54+5jHApKelk1uDJ1yVnD2Ea2TXYa1UQQ1FfpqxQUMfdAQ==
+	t=1796984918;
+	b=Gpd5UrJGYxRWDJC6AFcWJlfRXWGSeQ22BJ3649IoDoKswcAPUT9iheCbGhfh9aIr11KB
+	 cOI30I9elusJATeM2KTpa895pcbLjz2Q+TB63emlUyEsV44yUHPf5US44AdjkZM4C2XK4
+	 2pAk5kY6BjOPTbWfqxfePGtG6IIL7nZgaydm/AWjWX45BG4X8LVqcowmmzzedxzDb6sbn
+	 aoBv+4afhgLnclv8KWMIGw2kaWv4bPmSyVgXE88B1B0LwKSIG/T069RdYlAmhKAZ/mq1r
+	 e6NkS0S9aY8eRYlvgrO9RdnJ7wvvtmMe5wtXZXdBzxRbCXVeaqy7f1UEY9aolK5UYLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984650;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
-	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=qw2r2996Iag51+7L0AUduEw3jyQYgJ5CdBRQstLReWU=;
-	b=ibQQ22YdFvo9RavSXst+9LevQCP9h1hdLIpFL4Z9IhtjeseBIphV78RBgoUvmsYBoMY1
-	 6X/6Udr/5mv7WZ8ewMn0xdvopuGVnBCNaZinb2qNRGfpDjvA6IEUJGlXi/rU4RXNnvpZm
-	 LXxSfdFNCT0Uysahy2nkdsG+luW7c3R3fMLeTAXIx8ro5ifx4zzIbPS2d/NYCVIiv05gz
-	 cMhMdmo8Ml8pKIQ05doiPBDeDPwUVN6WTSWMrpRL+wNevOhAZl0FBMHXW1wC1LIqJXPpN
-	 6feWtjqiIgqKMdzp7qm+JhRE8xw6V2IheiJyNo4u+sCjeT5yLS4TArOwsubFX/vtDNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984918;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=xMZFORYAQSIVLRhn86Ac4LsJtHtHVUim9pxSbL8b0EA=;
+	b=1x4lrydnA1siDvv8w7w61Z01PYdYocWQvTUxeKYcwqd1w/OHujwj+3y0yA7VCcH329yK
+	 s6TvZd8kRMsTuTitJA0Wmdtzk4dH3UT34TrZx/CtYQgFqxzUxjB8paKYustmmMuL/I3sU
+	 fq2GXSWicz/s6mYgstekb8dt9oK1zmgIjthPJMzOHSFOeFeyVgxtoHe0I6ZxNBk1uWRxI
+	 l1wBoWkigbVbWMvNGJNcghHHOb6imHJhMRYQzfIiosusS8DqW1bo2yErSmtvv9T5BekDo
+	 aredaIkvtNe3WInSWV5v6GiZRrVpC/iCIerNfKkHa/OD6CTUEbgwqwRqPGU8o5XMSUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EO5M4qOm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYMK4Q2c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F039606A32E;
-	Fri, 11 Dec 2026 10:24:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE14606A31D;
+	Fri, 11 Dec 2026 10:28:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EO5M4qOm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BB161F0092B;
-	Fri, 11 Dec 2026 10:24:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYMK4Q2c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05DB01F0092B;
+	Fri, 11 Dec 2026 10:28:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796984650;
-	bh=qw2r2996Iag51+7L0AUduEw3jyQYgJ5CdBRQstLReWU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EO5M4qOmTF4oYp8UXB9lMgxO0PH3jlx3h5V+23K8/rGDzEqKTOTrbxOiozedgT/mN
-	 gSjhN/QEBveAHKMZoua2JjUCzr5F4vkASwSXZvbc7K0VHHlY09vIuQthn3SbSzJ0Db
-	 dtCpR60JbTQtYoMd8VQMmLzQuILIB3MMqx4M1oDQKC7PhqpViPG4sbiUgjddMHIsLs
-	 V63YVb2eJ/JPDcTjZc+rgZ9+jnfETvBHvJjDF6axnLVC/uzKZ3BIIbIoPUytGOe9NT
-	 XqoAGnHWQc1+on49ya5vo1UNfO4bJxXM3RlIEqSqgGmBcn1l7xgR08sAZHKTT6OdFE
-	 kW1v5+tJZkrqQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xbxnM-0000000A3gj-0dbT;
-	Fri, 11 Dec 2026 10:24:08 +0000
-From: Marc Zyngier <maz@kernel.org>
-To: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Jia He <justin.he@arm.com>
-Cc: nd@arm.com,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Dan Carpenter <dan@pereq.eu>,
-	Yao Yuan <yaoyuan@linux.alibaba.com>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v4 0/3] KVM: arm64: Initialise vCPU state before vcpu_load() in pre-fault and set-events
-Date: Fri, 11 Dec 2026 10:23:58 +0000
-Message-ID: <179698462864.2285069.8664181641013969756.b4-ty@b4>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207142851.3709151-1-justin.he@arm.com>
-References: <20261207142851.3709151-1-justin.he@arm.com>
+	s=k20260515; t=1796984917;
+	bh=xMZFORYAQSIVLRhn86Ac4LsJtHtHVUim9pxSbL8b0EA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=JYMK4Q2cUg4t0lgm2uoJxJZiC7XFUZ7OaeRvsR6E9r9DHFF1Lf/HN6lmwYPbGvbzu
+	 retAlQAj0qWnNvKQsicvG7MiGxYtvCK5CJMWBOPUFN/hPL5jXaQIA8lmIeJAY7AKeH
+	 SgswbLNAMiIVIsEZQXEWI2X4xocLPntmCyqVQXvDSYQjFrsC7jk1GkOiiugUi51Ts3
+	 rr2NwYYJlHsCci/OseBJRiQPppxfcBMPiZENM7Tf/Qq5frakYmf9AVzW/7W5skeK3h
+	 t7B5GMshqJtPgh2Zzl8TWdlmI6iTUBqHsCLoAQpOHvvxU5S6UJIibYLJ4UfdGQ6TTe
+	 E9ImetD9dT1uw==
+Message-ID: <8254bbf3-0a2c-4eae-a47c-9032130ccc72@kernel.org>
+Date: Fri, 11 Dec 2026 11:28:21 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -87,43 +51,109 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: oupton@kernel.org, fuad.tabba@linux.dev, justin.he@arm.com, nd@arm.com, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, Sascha.Bischoff@arm.com, ljs@kernel.org, dan@pereq.eu, yaoyuan@linux.alibaba.com, weilin.chang@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next V6 RESEND 0/7] net/mlx5e: Add support for HW-GRO
+ to PSP
+Content-Language: fr
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+ Alexei Lazar <alazar@nvidia.com>, bjorn@kernel.org,
+ Boris Pismenny <borisp@nvidia.com>, Carolina Jubran <cjubran@nvidia.com>,
+ Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
+ Dragos Tatulea <dtatulea@nvidia.com>, Gal Pressman <gal@nvidia.com>,
+ Leon Romanovsky <leon@kernel.org>, open list <linux-kernel@vger.kernel.org>,
+ linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Mark Bloch <mbloch@nvidia.com>, Narcisa Vasile <narcisav.kernel@gmail.com>,
+ Petr Machata <petrm@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
+ Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
+ Stanislav Fomichev <sdf.kernel@gmail.com>,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ William Tu <witu@nvidia.com>
+References: <20261210195717.2766996-1-tariqt@nvidia.com>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261210195717.2766996-1-tariqt@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, 07 Dec 2026 14:28:48 +0000, Jia He wrote:
-> KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS call vcpu_load() before
-> the first KVM_RUN, while arm64 only initialises sysreg_masks, traps,
-> vncr_tlb and nested vGIC state on the first KVM_RUN. On NV, this lets
-> userspace trigger a NULL vncr_tlb dereference in kvm_map_l1_vncr() and
-> evaluate KVM_SET_VCPU_EVENTS routing against unfinalised sysreg masks.
+Hi Tariq,
+
+On 10/12/2026 20:57, Tariq Toukan wrote:
+> Ingress PSP packets cannot be merged by the HW-GRO HW state machine
+> because they are not decapsulated and the current HW-GRO state machine
+> does not understand PSP.
 > 
-> Following the v3 discussion with Marc and Wei-Lin, v4 replaces the
-> partial-loading approach with early one-time vCPU initialisation
-> (kvm_vcpu_first_run_init(), tracked by VCPU_HAS_RUN_ONCE instead of
-> vcpu->pid) before vcpu_load(). The kernel fix is split into patch 1
-> (KVM_SET_VCPU_EVENTS, Cc: stable for 5651590be08a) and patch 2
-> (KVM_PRE_FAULT_MEMORY, new in 7.4). Patch 3 updates
-> nv_pre_fault_memory_test.
-> 
-> [...]
+> This series decapsulates PSP packets in steering, which allows the
+> now-decapsulated PSP packets (== TCP) to go through HW-GRO and be
+> aggregated. The SPI and PSP version from the PSP header are handed off
+> to the driver in the CQE metadata fields. They are used to terminate the
+> HW-GRO session on mismatch, and are required to construct the skb
+> extension which is used higher up in the stack.
+FYI, this series seems to have caused issues with the psp.py selftests:
 
-Applied to fixes, thanks!
+# # Exception| Traceback (most recent call last):
+# # Exception|   File "/srv/vmksft/testing/wt-17/tools/testing/selftests/net/lib/py/ksft.py", line 440, in ksft_run
+# # Exception|     func(*args)
+# # Exception|     ~~~~^^^^^^^
+# # Exception|   File "/srv/vmksft/testing/wt-17/tools/testing/selftests/drivers/net/./psp.py", line 945, in data_send_ipv6_exthdr
+# # Exception|     _init_psp_dev(cfg)
+# # Exception|     ^^^^^^^^^^^^^
+# # Exception| NameError: name '_init_psp_dev' is not defined. Did you mean: 'init_psp_dev'?
+# # Exception| 
+# not ok 11 psp.data_send_ipv6_exthdr.dstopts
 
-[1/3] KVM: arm64: Initialise vCPU state before vcpu_load() in KVM_SET_VCPU_EVENTS
-      commit: 45b49b9ae9dc730b0903a5d7497e7fa7c1c64995
-[2/3] KVM: arm64: Initialise vCPU state before KVM_PRE_FAULT_MEMORY
-      commit: e0c6b1757f6684eb9fb10f83dc17d25768a64dbb
-[3/3] KVM: selftests: arm64: Test pre-first-run KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS
-      commit: f60bffcd0aecfaee169d708ec072eb8626780a49
+https://netdev-ctrl.bots.linux.dev/logs/vmksft/net-drv/results/949129/2-psp-py/
+
+Can you have a look, please?
 
 Cheers,
-
-	M.
--- 
-Without deviation from the norm, progress is not possible.
-
-
+Matt
