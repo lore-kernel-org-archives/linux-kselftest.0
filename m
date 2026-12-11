@@ -1,87 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014327;
-	b=CwCb5ezHOzd4dDLEWq+SIek2ZjlnWgsruZa1pIZtRqeo85VfcbbgPyys9oZ3touxy7OP
-	 zO8j3d6EgNjslZLVzFWw4urV2CZd1pruzDyJdqajnwi0V+nTD0RW8OM76hBZ+sDe6XI0q
-	 M7TxLBSFhH1wBG5jKP7Byl7gxaavyGyAM/2CDyQcZPqI43oe/jgvLGm+AuRCuzIFMRjgG
-	 2OGXSQJ6blQ1lWPlp0OWJ8Q7PDY1BCXOYa6J0y/frWZlnjUxBWmtW3fqB7YeLDCf2K49E
-	 WOksT1thrMwHvaolhBv8/gAPHGTGFLQPv7cYHL3dYF8qq8hpYCt5ojmtjaWCzMge52A==
+	t=1797014617;
+	b=zk1pWHE1JJfsCn++oOpar42ysYlXuT7/o2WXqDXZMaKFm2WgISBOLqr/LEDkv6i1vnSC
+	 MnZzeKmd8pfVPmqVkq9tgwaoUkYh0xjeqmU8dlwgUlhtPuCOUHK1qXaveO0TI+H0rNljy
+	 39wpryV6F72HvW+muG37q2nQenzcmP/VXA2zF8q/aRrqiEaGU0Gjdk9eQI3zJY7K0Mc8v
+	 tj82cr+HHbZASv3E7LVFXAAKkMp/2u2QDcPEBaz5NzkS7A0MB5ouTzmP6AZTWKUAJtgz0
+	 1C6R3bY95Id39B0Nb+JzBHfepP7kQgPsWKEHb9k7MU55Z/p1/rScuYaC6it36s5m/hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014617;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=;
-	b=V5/zcmfzO3hNro+YqeKCqf2AZ96G6KQpGOiviRrnCrF8rQKjQtIbO0+RHeCWjZ6z3jqq
-	 9bYN35cRbADwGkWodRHhsMvhPn8jbH4FqW5fuUy96XL//AvkogA4dAwhA0nYKnt6ayT6p
-	 pFk9LKvQ/4NOjfNCxD9UMgiS0PJ/Gohg+RbpMf3ZtTrAVxleidr73C/mvKcYaeVFxs15p
-	 adWTgwnSL7bwCda7tNy1DVqGuoshSgdXWRYtTp9YoTnkE0m8Q35T55CEsCjjuGThH58kV
-	 09faHYPfG02+de576A5vrMqj+jNhAUqmxBJC0HyITv3YOvfjX36F/vqmBxps7bbUqMA==
+	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=YCcht6UJLpCmh74cnxr9WyZITAmcHyPu+0/PPNTQyoc=;
+	b=ers5p+d0+Ys5lu0XL5QyPxpOL3S1S93wypRXgen4ZZVSPNYLgOzJjNArJ5n8jlpgUcW7
+	 rsgG1FMTW00k8/OlODmGmQ4oBF6XVVZnDxhPStDFHAKaAtyuiQkXBiUS9vrb+IHVw5w7n
+	 6857BtdP9BV8n9tGFMlvGuTpK3X3+g9+8txu6gjCZtp6XFFfLN6FIJCN9kc1exWrSoBFi
+	 NkCespubKJvYgHQA0Jikwjwa5sCsQT+cqCmmoRM8rWfN9dgVx1ZkvEai+li8EZ3KpAGEk
+	 39zIki29TVw627I/VGYRNINkTVOBFT7L0SnoWeuXA6V63/pC5pFTkChdi99lT82c67g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jP2MUx6l;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lqPm1e1d;
+	arc=none smtp.remote-ip=209.85.217.43
+Received: from mail-vs1-f43.google.com (mail-vs1-f43.google.com [209.85.217.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CB70606A31A
-	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 18:38:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CB70606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFFAC606A685
+	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 18:43:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFFAC606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jP2MUx6l
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f05b465cd1so7720045ad.3
-        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 10:38:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lqPm1e1d
+Received: by mail-vs1-f43.google.com with SMTP id ada2fe7eead31-7d2da166818so779738137.0
+        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 10:43:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797014327; x=1797619127; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=;
-        b=jP2MUx6lBh7TXW8uciuReV2Ot0RZYZv7XOI+76+fH1K0OM1V9Rq6E8TMZdFCXgwA4L
-         df6wY2YXGdK+yaEZUxoDYta81x7Tie4lZUV+Uytto4NpnFCDP/dTEDi72etXX9eluRmh
-         bCFWOFV7lb+b4aRf0VAJmfDLOkZsLZPedVOObvv6q25zIav3J+Fc8utbDc112ZGR4LtF
-         hFA3q2Ycuvfayj5kG4qoN3z/RGgogqHgeAPMz/uCgmK8Mt+1GoHdlxbXjHiHwt6BTuCp
-         jcXoH7h5oj4uxRXJP3p2QQHa0Dlc67bXhFRBs+MNWgvASI1gd1raCC465VAE9OXAIkCs
-         Zaag==
+        d=gmail.com; s=20260707; t=1797014616; x=1797619416; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YCcht6UJLpCmh74cnxr9WyZITAmcHyPu+0/PPNTQyoc=;
+        b=lqPm1e1dWYdAHT93V0CcvZjnTgS6J44qtp7ctZ+ZWGWrV65k3KqKLePiHXRSha/8uw
+         UZ6IsBbVeF1eI2Vs3vdchceSvCtwGjpWzgBHFjBIt+MVTF4BKdw7cb2jeRuDpC02/EsM
+         CuuROQyvtuZWGntZqyE7xdfhonqhLUegiSZKbtTlczgCBPblEjCbX9Xn3ULxK80mrQW5
+         Zmmi0QyFcWmcAezP2QyiT+P4LBRMsebTz3Vqfb1a9kTbNqWCgRW90IcnSQNfbfsYlKRj
+         7mszKz//ONBUO1dHHjKANb16v4pzzZfY+zXwGVLK6fRVH8hbDxHdZOhL6dzirCPDM3DD
+         In1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797014327; x=1797619127;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=;
-        b=O5qowsTN2CO8DPkQeHQpJXgfuzlOe/jAWyOupkWv5S0j4z+HY/+f2Pz8zJ4m9laFlV
-         5jKjNpOXZae8e+sUEGbuNyOVDObPqHydif6qPrTrcZopMnBEcxHJewq7oeb3ywny+ZGt
-         F0E3IuMBf4jbZ87dIZIb6Zf6IDuiu0UaUOV5syQby8T64ImGftJr6zDf/iykkQPME4gB
-         VufDoJY79ZxdPRh07LWqt495hMFVKVZI1xNPgbKTIsJi699vNBocCYkN4/8Vyt7rhXk7
-         VSWnyhxRN+nnijhWhyePC28qo1xP4F6da7fkpTqMTASaMFRLyGi69naBhXTaaw6qYkHP
-         jKiw==
-X-Forwarded-Encrypted: i=1; AL+hErEP/IQxwA7ARdwzQeNTCeVW7nCxqmqaz+41D3HaJUzZA3851LbNr/eKqZcTwyV/jzH0/m2Wc93dllexCSze9uI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEOr+v7Gaj8rwEfx+ziEFC0p51oRem20JOX+FPv5SX0xNBGesGX
-	MzrLD37UHRezEbNVISOAaKMi2bOAWv0ngieBa+jwdqMZtT+Zd4lXY7fsCTJ2vROFRJU=
-X-Gm-Gg: AZFdTZc6UhiM3V/+4DDE8/MYGqDjEfSqdSbmgFfrdG4YCee4uUgklyWqGUwLYzjU4/I
-	xFkMkR0Zc3jVoi7nsmnFWQ08pwtumfVJRhnMS/Ola8fsmQg9984e8HrXwLiNmnCAi+Gv+3mCfEs
-	+hzra5QMAOjCVCQohPicVdN/pulrYPu839IbRI2KT6fN0QMz2CvdjjaKoPM2CHWjwSgAhTvzmBt
-	EoRDLr4iuMzxT96CPH7P9SNxfcB9x0rTkOSRacvKCDpAl0SKzuVrHTxOpIT6r8cJFfcjv3XKup0
-	RrvWaCub8cVNCNBvo0UZl9rj7gZnvZZBcLJ2ALENNJmBHt9UgC/o1XiU+KabKUsk9YiO3RbnpHl
-	P6kpezgzWtmnhGjZKRY3OQmUt+oH7GF4VQbOPMcv09LcPkeFohjJby8dtumDxoZGysKnAvzMxq9
-	T9DINakwJCqPK1GL/F+46cVZiU/aj2HQl2iIErI1uL0RYKjsWYCoXyseQYEDwnVy1TkO0HKaBuA
-	eb7z97a4q1ddK1/nk4rx9LUNfJqSvt8dDy7lqbppQyLwh2JK1PM/XPf9VNftKyYgi0bS5IjMQEJ
-	dNs4oV30cAsDUYx+zDGVLPBJk4SHDWuV/WrEp1G+d/umyPWw8E8mZyudZThsZ8HXHcgHS233Mao
-	nRdaMYE4CLiSwuomx4T67gyr6ewI/OVewJ4jAx3pei6dMew69
-X-Received: by 2002:a17:902:c950:b0:2df:3b0c:a6a5 with SMTP id d9443c01a7336-2f47b58500dmr36872125ad.9.1797014326722;
-        Fri, 11 Dec 2026 10:38:46 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9b8413sm23549165ad.75.2026.12.11.10.38.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 10:38:46 -0800 (PST)
-Message-ID: <1d84211d-e593-4e2a-9c46-6241ae889c48@kernel.dk>
-Date: Fri, 11 Dec 2026 11:38:45 -0700
+        d=1e100.net; s=20260707; t=1797014616; x=1797619416;
+        h=mime-version:content-transfer-encoding:references:in-reply-to
+         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YCcht6UJLpCmh74cnxr9WyZITAmcHyPu+0/PPNTQyoc=;
+        b=vnRHm+ECnR2Vvk5h98rBZKMYfivzjzwiCeQ98SpIM6DFhjDM/9NfQ8fStATm4H0XCu
+         ROYV7XJSLW2YVLBuQQBM3LpdZA6/DBRk81/ZMIKvVZUmOq4rU3cSngjQawmDIivx4G5G
+         TwdYtcw7KZfOngVfWzRlanPPt3HMR1iDcmt6B1Bmojl21aWUOrSw1JQ6vBPgV/jQ6QEh
+         z23bfViU1u2+Hct2ia2ic9Th2v3bT6YgTNi2ILeSr0MZc6ytSqIzL+6Z7NJkCr+/RGox
+         suPG3L37N/9cMGuDgvhwZt0SjtzqvXEWx1vDV40qm/DypEFjfEMig6v2vrplLhgp9o5e
+         XFuw==
+X-Forwarded-Encrypted: i=1; AL+hErFOPc+xx6YEnutAsjAaorbgqKzNmYvI4AKxs5rGgAR222OemIVmaAX2daVlP5evqVzH3A4sS8Ggk8/QoDYXRDM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7O7zUGq3KaVGltw+bdpAbKhUhgtMtBbbd7DU90IO8Keq/WtZc
+	pwuQO7UWylDSwJWSscCKITmDGy73kKLcKEjUvmPcPca/+Vv/yix1zrU3
+X-Gm-Gg: AZFdTZenKG8Q70Tl+w2Kga6jVE5HX6svEDJugfIsGO/sOKA+9h5Ic1OFbiIlg8LWO1+
+	Dg0FIYO9HVr85nG5cTwUhF9klO4bCkApZHY7EjVJRRI3DSJ39bLF1C0NrE/SJbx5Ya3GIotjPCH
+	Dfoni2APDnGDxxLoj8gwtS+JMcAc9N80cLJzS+3CFC9+WhgfWG1v3k85aAAnDbh8ig2gZkaaIuF
+	9zxVjlzCFi0qC/z9WjQiiZHS6FQPBeZAj3DICbkKt+UbG9o9m49jRfTM5ahHuKaR/pcE45mMHxT
+	LDxvBdj7fbd/MlHWXVQ0p17o7hFru9ItGKjcbANBYwZKrgXK7ctToy1Ua95LOBcVHfdQ6KHsOsq
+	fBD4vhe1K1ttaPQuPKeZBOoxJg41O71ZgQI6Qg2AbApzseUIDIRdZNn1bsmVe0r1Ep31c2fu1+k
+	Uhph0hp0ZRp0E9xTQFTm8qnUSXhSkJmBTHBb6QjoSeoqjQf+yz+DK1I9dy95zIfaD0eD2k3faua
+	rIEAb7CW/Dv2Xr/xvL7c1S5oycySTGmcxLz3N601XVAlmjorDXwY8ZOY7ASr0YpI/oZaBxHjbXZ
+	HZEiNIQckiMAJQuPcFRcFQbPbQ5bSMWivhgqoAuW7EmeooC+bO1vhQX80dfn98Zhhq9O/9fVqgV
+	wtXS4lF3bl0RgfVBl2TzOM/4othoLzig3KA==
+X-Received: by 2002:a05:6102:4414:b0:7db:276f:bfe1 with SMTP id ada2fe7eead31-7db732960d6mr2983403137.26.1797014615386;
+        Fri, 11 Dec 2026 10:43:35 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a12d148762sm1314599241.1.2026.12.11.10.43.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 10:43:34 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 11 Dec 2026 10:43:33 -0800
+Message-Id: <DNI4IKK5OZBN.3V1KTSZM5TESU@gmail.com>
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Andrii Nakryiko" <andrii.nakryiko@gmail.com>
+Cc: "Stephen Brennan" <stephen.s.brennan@oracle.com>, <bpf@vger.kernel.org>,
+ <linux-arch@vger.kernel.org>, <linux-debuggers@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-kbuild@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+ <linux-modules@vger.kernel.org>, "Aaron Tomlin" <atomlin@atomlin.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko"
+ <andrii@kernel.org>, "Arnd Bergmann" <arnd@arndb.de>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Daniel Gomez" <da.gomez@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Emil Tsalapatis" <emil@etsalapatis.com>,
+ "Ihor Solodrai" <ihor.solodrai@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Jonathan Corbet" <corbet@lwn.net>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>, "Luis Chamberlain" <mcgrof@kernel.org>, "Martin KaFai
+ Lau" <martin.lau@linux.dev>, "Nathan Chancellor" <nathan@kernel.org>,
+ "Nicolas Schier" <nsc@kernel.org>, "Petr Pavlu" <petr.pavlu@suse.com>,
+ "Randy Dunlap" <rdunlap@infradead.org>, "Sami Tolvanen"
+ <samitolvanen@google.com>, "Shuah Khan" <shuah@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>
+Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux &
+ module BTF
+In-Reply-To: <CAEf4BzYnXyerYtm0E-8wy4k8c2VN-uzd5ErTrbOOPEBfXrC2RQ@mail.gmail.com>
+References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com> <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com> <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com> <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com> <CAEf4BzYnXyerYtm0E-8wy4k8c2VN-uzd5ErTrbOOPEBfXrC2RQ@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -91,81 +117,22 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Jens Axboe <axboe@kernel.dk>
-Subject: Re: [PATCH v2] vfio: selftests: Add NVMe driver
-To: David Matlack <dmatlack@google.com>
-Cc: Christoph Hellwig <hch@lst.de>, Alex Williamson <alex@shazbot.org>,
- Josh Hilke <jrhilke@google.com>, David Matlack <dmatlack@google.com>,
- Keith Busch <kbusch@kernel.org>, Sagi Grimberg <sagi@grimberg.me>,
- linux-nvme@lists.infradead.org, kvm@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261204015203.318020-1-jrhilke@google.com>
- <20261204082456.GA17602@lst.de> <20261204091115.6a24dd76@shazbot.org>
- <20261211161142.GA26447@lst.de> <DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com>
-Content-Language: en-US
-In-Reply-To: <DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 11:33?AM David Matlack <dmatlack@google.com> wrote:
->
-> On Fri Dec 11, 2026 at 8:11 AM PST, Christoph Hellwig wrote:
-> > On Fri, Dec 04, 2026 at 09:11:15AM -0700, Alex Williamson wrote:
-> >> This is a device specific selftest driver, not a general purpose
-> >> userspace NVMe driver.  We're implementing low-level tests around
-> >> DMA memory copies and interrupt generation.  NVMe is an interesting
-> >> device for this as it has the potential to support p2p DMA and
-> >> migration.  It's also ubiquitous.
-> >
-> > As have others using spdk.  I'm not going to force you to use
-> > any particular infrastructure, but please do not add a user level
-> > nvme driver to the kernel tree.
->
-> I'd prefer not to depend on SPDK for two reasons:
->
-> 1. SPDK is a heavy external dependency (pulling in DPDK, etc.) that
->    isn't generally available in distros, CI environments, or
->    cross-compilation sysroots. kselftests need to be self-contained in
->    the kernel tree so developers and CI can build and run them without
->    external dependencies, across multiple architectures.
->
-> 2. More fundamentally, SPDK owns the VFIO/IOMMU/DMA/IRQ layer itself --
->    which is the exact layer VFIO selftests are testing. Our tests open
->    and drive VFIO and IOMMUFD uAPIs directly (testing all IOMMU modes,
->    specific backing memory types, intentional DMA to unmapped IOVAs,
->    P2P dmabufs, wiring specific MSI-X eventfds into KVM guests, device
->    resets, etc.). We can't hand SPDK an arbitrary VFIO device fd and
->    IOMMUFD IOAS and ask it to kick off DMA to a chosen IOVA or fire a
->    specific MSI-X vector.
->
-> For context, tools/testing/selftests/vfio/lib/drivers/ already has
-> similar minimal test drivers for IGB NICs, Intel IOAT, Intel DSA, mlx5
-> NICs, and NV GPUs. None of them are general-purpose drivers; they just
-> implement the bare minimum needed to kick off DMA and fire an MSI from a
-> real PCI device so we can test VFIO, IOMMUFD, and KVM end-to-end. They
-> sit behind a common abstraction (struct vfio_pci_driver_ops) so the
-> tests themselves stay device-agnostic and can run on whatever supported
-> PCI device a developer or CI machine happens to have.
->
-> I asked Josh to Cc linux-nvme on v2 because this patch symlinks
-> include/linux/nvme.h and we wanted to make sure the NVMe maintainers
-> were aware of that dependency. If you have any concern that symlinking
-> include/linux/nvme.h creates a maintenance burden for NVMe, we can
-> easily drop the symlink and keep the small set of NVMe spec definitions
-> self-contained in tools/testing/selftests/vfio/lib/drivers/nvme/ (like
-> nv_falcon does), so there is no maintenance impact for NVMe.
->
-> If your objection is something else, could you elaborate on what harm
-> you see in having this under tools/testing/selftests/vfio/?
+On Fri, Dec 11, 2026 at 10:23 AM Andrii Nakryiko <andrii.nakryiko@gmail.com> wrote:
+> Seems like Omar and Stephen would really benefit from having ability
+> to have global variables embedded, while keeping much larger "tracing
+> extras" BTF separately, so that's just another vote for a separation.
 
-Going to agree with Christoph on this one, what's the point of this? I
-checked the commit message, that also doesn't explain WHY this is useful
-at all. That's where I'd expect to see it. Also puzzled why networking
-has added a bunch of those, but don't see that at all as a reason to
-proliferate that.
+I see. so the main use case is to keep global vars in vmcore memory.
+Fine, but then there is no need for separate .ko, ELF section
+and sysfs file.
+Just add them to base BTF under bool kconfig?
+bpf progs will be able to use them via typed __ksym.
+That would be a plus.
 
--- 
-Jens Axboe
+If we go with separate ko then it can still be one 12M ko
+with global and inlines and kdump service will load it
+at boot.
+I'd think for drgn run in kdump the inline func info will also
+be useful to stack traces at least.
 
