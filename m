@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991992;
-	b=XGH+o3cQOy6f1/nkRLrY0nTLutAiGZws6YmiaFAJS+Shou/gLBL6XE7FXJ7CuWjdaoQq
-	 bG17iAHe1OmCrG2o5GuYNikM/YA4HwaisJzqwWjOn237luWZjUDqpwrNUikWA3N3b90Kr
-	 PqMQYuE23YDyiS0WGvUBomYNv1QQ7LpGNQIUdWLkSqlVXVtKxaMdkeRITy0+R/9vyvMV3
-	 M+N6Cb/VreAM4QCmouiEL7zOdH5+eC5Qsudr300TreShZs0zeaZMoOSLDqU5zZLqoA9y9
-	 o5T2U3tMzES7nQ7MrX1Mk7PAAk1cgEbZc8Ihlt+VStTBFZAqKEjusg1bam2EUjf8l0A==
+	t=1796992075;
+	b=S9+4/DTXUsC+XMJ6JkMsDzwtk2JDMQpTllXx5/mCimxzDLqlymQf+VToSbbywoVSCBOl
+	 qfdkakGZGTlqACAUhBHrxz46SRu0cxHCFmtdkysHA31eHaUP542/sP6aS5qJYwZPhjWiy
+	 LvfcRDnG9G7vseGjCu70oT5Cw90ektmhk6L57jm89yBWsZDbkIrd3vcAmsDqGJ1I1SPNK
+	 RJmCvSweMgNEGlxB03W+ZW+0ACenkI+z0bt8qV+LkkrGpTYfP5K8FqEPNf5OjVLwHu97J
+	 nzHR0pdEJ4+0h2cjpUH1QxmfHXv2H0/T8nv8SnO8GoWSIbJ2x/LD4G0KVR8FO4RqpKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991992;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=QjB10m+NzEVje35VdLKGRbrEybiUPQmhJdoWshCqWpY=;
-	b=TZ/YHuunpiZvlS5mKeTavzSiS1xt8vth6w2rAOrDTzYq5Nt1IMMMpLAa1zcyeVu9w49Q
-	 Qj9CxvoebalZdk3v5cISzVteN7loQBZA00yFUaiOCi4dGKY2EtshD6/t2YdivlBwWTzf5
-	 p0NcoAOkqnWUvs+P5rrO1NbOI1FabQSgOCfitUrZTQ9O2FL5dgiFF0ePE4kUK4EZO0qN/
-	 euKnYDslPSibmE7mQk8qZ3T7T41GL4v67br2xRvg/MIOyeaUuoQJz6es3P0Bv/7f4t5xv
-	 x+gVqHuouzJ7Iw+cyhEUmuOeVq0c1bz5BdEhmGjLwDRV/HxwqqcGye4NhrpcyH9AWpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992075;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=zptM4bkD7/jRnh5Oo44NV4CQ3zT6FLQDuMPAkSDOGwk=;
+	b=i0Uzstquo0GgkmcwR8BLU1CfTh2xtM93QCPZxLv8m+ZA3t/Raq8BFPyMoQ7UM8P0BY+7
+	 k9zL1noTAcEpgF28u8Fr5umnbPdz3OjRdroYuqjPB3RZe5L8ur4sawbHiL1Ntw+2oB3zQ
+	 Zza+Mhe0CkaayJfarphkEIt0JRFI+GYx9+RRx1TfxL4u4o9C6lZhP4zBkTrlQkTzv5Lg8
+	 GT+9i3EicuDJQ2dSsAFipizicEXfK9W479Scln4FWMV0QX2SrpbdYkFXp4O6BQ1vf/wvt
+	 mkB4xqaeERcn4d6lAcdLcDxDpoKUmYJax7HfoZ473Ey3onxJIO7OSKpnqatxQKodarQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7IsLk8O;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=RY4SNnth;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6603B606A31D;
-	Fri, 11 Dec 2026 12:26:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A68606A31A;
+	Fri, 11 Dec 2026 12:27:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05A68606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7IsLk8O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80E121F0092B;
-	Fri, 11 Dec 2026 12:26:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796991992;
-	bh=QjB10m+NzEVje35VdLKGRbrEybiUPQmhJdoWshCqWpY=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=R7IsLk8OSo+23JTeaMTR/DdZFtZtn0yIbZUIKp7G+ZPolc2TFZMfqT3JJQG8hRxmN
-	 BQPk/TbCwoVBtKnxRKi1XoV3hQ3AdORap8gxX33cmNOwLsby8BvZ/wfXiJtXxz/+R0
-	 DERPvCOxxcFowUSfuPzzSmOLXI5zF5uQxVt/gybwEQxepnoah+e1duFyl9jS4pajnE
-	 95pU9j2WUO8NemjmNoxpmS6iJFENF9KsoAAjHVZny3SXdGoO2w0ZCsUtJEOQ2+0zey
-	 zg4qE7usmgc1+Bkb3LVBBGpHhBh1BPpK3nJeQ1JzIsJgRFconP/+eecCqwqLlc10rT
-	 UmY13GDc4crRQ==
-From: Christian Brauner <brauner@kernel.org>
-To: Shuah Khan <shuah@kernel.org>, Sasha Levin <sashal@kernel.org>
-Cc: linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Nathan Chancellor <nathan@kernel.org>, 
- llvm@lists.linux.dev
-In-Reply-To: <20261201180855.740952-4-sashal@kernel.org>
-References: <20261201180855.740952-4-sashal@kernel.org>
-Subject: Re: [PATCH] selftests/proc: avoid an ordered comparison of
- function pointers
-Message-Id: <20261211-sandige-fernsteuern-rausch-24e87635225c@brauner>
-Date: Fri, 11 Dec 2026 13:26:28 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=RY4SNnth
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Message-Id:Date:Subject:From:From:Reply-To;
+	bh=zptM4bkD7/jRnh5Oo44NV4CQ3zT6FLQDuMPAkSDOGwk=; t=1796992073; x=2112352073; 
+	b=RY4SNnth5I6U+LtI1smWbE9GHIvZjvQjqRoikRUisi4G9g9nMdyCE2oCh0bowad84g9vhuy3YEb
+	PW89RBQ3v9jlL99vzVfvWR8tSoqzgHbTXBQ0J6zZ8n35ciCEO3DGTMLxAM9DDUaiZK5xSyX1rz1+5
+	NYen5fZZvvoTJLixRtn0JzySG8dvykKsBJAoPARd3B3ZA64uuHdOSA9TGiduE6AIDXpNWg/bdxQOr
+	pOEybkJMLQUI8job3cvpnX0YqxgDyjTXwexJcyvtkjykcsOMQd9KCFq/ptNhl3LKWnIhiG1RnHa+G
+	oazV64hX+2qDjIQoD+w6Au02rvupNbrsnrKA==;
+Received: from [191.19.134.178] (helo=[192.168.15.100])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <andrealmeid@igalia.com>)
+	id 1xbzj3-00000004qwG-221H;
+	Fri, 11 Dec 2026 13:27:49 +0100
+From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+Subject: [PATCH v10 00/14] futex: Create {set,get}_robust_list2() syscalls
+Date: Fri, 11 Dec 2026 09:27:51 -0300
+Message-Id: <20261211-tonyk-robust_futex-v10-0-b67ace9ff926@igalia.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -61,34 +62,173 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23Q3WrDMAwF4Fcpvp6H/CPH3tXeY4zhxHJrtsYjS
+ UNLybvP6VjLiC/PQfoEurKRhkQje9ld2UBzGlPuSxDwtGPdwfd74imUgkmQCFIin3J/+eRDbk/
+ j9BFPE525AR+Igu+MQ1YWvweK6XxT395LPqRxysPldmTWa/vLoYQaN2sOXAipwClCF+g17f1X8
+ s9dPrLVm/FhGGmqBq5G44TToQ1k48Ywd6OcklXDFAMwkgdADzFsjObPMODqr5mbYgQBDp0TAmW
+ 3MezdEGWgathieB1JN0opL+3GcA9Dgq4arhiNVsHYoK1t8Z+xLMsP9DE9BgoCAAA=
+X-Change-ID: 20250225-tonyk-robust_futex-60adeedac695
+To: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Darren Hart <dvhart@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Arnd Bergmann <arnd@arndb.de>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Waiman Long <longman@redhat.com>, Ryan Houdek <Sonicadvance1@gmail.com>, 
+ Florian Weimer <fweimer@redhat.com>, Gabriel Ravier <gabravier@gmail.com>, 
+ Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ linux-api@vger.kernel.org, kernel-dev@igalia.com, 
+ libc-coord@lists.openwall.com, 
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
+X-Mailer: b4 0.15.2
 
-On Tue, 01 Dec 2026 13:08:52 -0500, Sasha Levin wrote:
-> ASSERT_NE() finds out whether its arguments are signed with a relational
-> comparison on their type, which clang flags for function pointers:
-> 
->   proc-remove-mapped.c:132:2: warning: ordered comparison of function pointers [-Wordered-compare-function-pointers]
-> 
-> Check the result of signal() with ASSERT_TRUE() instead.
-> 
-> [...]
+This patchset creates two new syscalls {set,get}_robust_list2(), that allows for
+setting multiple lists per task and using 32-bit lists on 64-bit kernels.
 
-Applied to the vfs-7.5.procfs branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.procfs branch should appear in linux-next soon.
+ * Use case
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+The use-case for the new syscalls is detailed in the last patch version:
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
+  https://lore.kernel.org/lkml/20250626-tonyk-robust_futex-v5-0-179194dbde8f@igalia.com
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
+ * The syscall interface
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.procfs
+Userspace have access to two sysctl to get the list limits:
+ - futex.robust_list2_list_limit: the number of robust_list heads per task
+ - futex.robust_list2_elements_per_list: for every list, how many elements can
+ it handle
 
-[1/1] selftests/proc: avoid an ordered comparison of function pointers
-      https://git.kernel.org/vfs/vfs/c/6eabf2c664be
+After that, userspace can set a robust list like:
+
+  idx = set_robust_list2(head, 0, FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY);
+
+On success, idx gives the index on the robust lists array that where head was
+set.
+
+Getting the list head for this index:
+
+  get_robust_list2(0, &head, idx, 0);
+
+To clean such index later, userspace can use:
+
+  set_robust_list2(NULL, idx, 0);
+
+The kernel guarantees that an index returned by NEW_ENTRY is an empty element.
+Userspace is the responsible for not messing up with the list.
+
+The commit message that introduces each syscall has the detailed information
+about the interface.
+
+ * Testing
+
+I expanded the current robust list selftest to use the new interface,
+and also ported the original syscall to use the new syscall internals,
+and everything survived the tests. Tested on both x86 and arm64.
+
+Also tested with glibc's tests nptl/tst-robust* and nptl/tst-mutex*.
+
+ * Changelog
+
+Changes from v9:
+- Use RCU to protect uintptr_t *robust_list from race conditions
+- Added READ_ONCE/WRITE_ONCE() to list index access
+- Fixed selftests issues, like out of bounds array usage
+- Added COND_SYSCALL() stubs 
+- Legacy syscalls can accept unaligned addresses, so don't use bit flags in the
+  pointer values
+- Refactored alignment check for set_robust_list2()
+- Fixed build for 32-bit kernel
+- Link to v9: https://patch.msgid.link/20261204-tonyk-robust_futex-v9-0-743d68d488b5@igalia.com
+
+Changes from v8:
+- Simplified the syscall interface. No more CREATE/MODIFY flags.
+- The code itself got much simpler as well, without the switch case multiplexing
+- User can modify any index at any giving time. To create, a flag
+  FUTEX_ROBUST_LIST2_FLAG_NEW_ENTRY returns an unused index
+- Reordered the preparatory patches
+- Link to v8: https://patch.msgid.link/20261115-tonyk-robust_futex-v8-0-a4fe47333a28@igalia.com
+
+Changes from v7:
+- Expanded the selftest for more corner cases and error handling
+- Fix a lot of Sashiko findings, including:
+- Refactor handling of 32-bit lists in get_robust_list2 
+- Fix legacy 32-bit list creation overwritting 64-bit list
+- Fix 32-bit list never getting cleared
+- Fix corrupting error code
+- Fix logic for modifying list elements
+- Link to v7: https://patch.msgid.link/20260925-tonyk-robust_futex-v7-0-d1095991152c@igalia.com
+
+Changes from v6:
+ - Interface now uses CREATE/MODIFY semantics instead of SET. This allows to
+ both libc and app to use the lists without conflicts.
+ - Rebased on top of mainline, including the new VDSO changes
+ - v6: https://lore.kernel.org/r/20251122-tonyk-robust_futex-v6-0-05fea005a0fd@igalia.com
+
+Changes from v5:
+ - Complete interface rewrite, there are so many changes but the main
+   ones are the following points
+ - Array of robust lists now has a static size, allocated once during the
+   first usage of the list
+ - Now that the list of robust lists have a fixed size, I removed the
+   logic of having a command for creating a new index on the list. To
+   simplify things for everyone, userspace just need to call
+   set_robust_list2(head, 32-bit/64-bit type, index).
+ - Created get_robust_list2()
+ - The new code can be better integrated with the original interface
+ - v5: https://lore.kernel.org/r/20250626-tonyk-robust_futex-v5-0-179194dbde8f@igalia.com
+
+Feedback is very welcomed!
+
+---
+André Almeida (14):
+      futex: Use explicit sizes for compat_robust_list structs
+      futex: Make exit_robust_list32() unconditionally available for 64-bit kernels
+      futex: Give a specific head pointer to exit_robust_list()
+      futex: Introduce futex_get_robust_lists() and futex_sched_data::robust_lists
+      futex: Create exit_robust_lists() for multi-robust list
+      futex: Use the multi-robust list infrastructure for current syscalls
+      futex: Expose robust_list2 limits via sysctl
+      futex: Create set_robust_list2() syscall
+      futex: Make futex_task_robust_list() get list by index
+      futex: Create get_robust_list2() syscall
+      futex: Wire up set_robust_list2 syscall
+      futex: Wire up get_robust_list2 syscall
+      selftests/futex: Expand for set_robust_list2()
+      selftests/futex: Expand for get_robust_list2()
+
+ Documentation/admin-guide/sysctl/kernel.rst        |  13 +
+ arch/alpha/kernel/syscalls/syscall.tbl             |   2 +
+ arch/arm/tools/syscall.tbl                         |   2 +
+ arch/m68k/kernel/syscalls/syscall.tbl              |   2 +
+ arch/microblaze/kernel/syscalls/syscall.tbl        |   2 +
+ arch/mips/kernel/syscalls/syscall_n32.tbl          |   2 +
+ arch/mips/kernel/syscalls/syscall_n64.tbl          |   2 +
+ arch/mips/kernel/syscalls/syscall_o32.tbl          |   2 +
+ arch/parisc/kernel/syscalls/syscall.tbl            |   2 +
+ arch/powerpc/kernel/syscalls/syscall.tbl           |   2 +
+ arch/s390/kernel/syscalls/syscall.tbl              |   2 +
+ arch/sh/kernel/syscalls/syscall.tbl                |   2 +
+ arch/sparc/kernel/syscalls/syscall.tbl             |   2 +
+ arch/x86/entry/syscalls/syscall_32.tbl             |   2 +
+ arch/x86/entry/syscalls/syscall_64.tbl             |   2 +
+ arch/xtensa/kernel/syscalls/syscall.tbl            |   2 +
+ include/linux/compat.h                             |  12 +-
+ include/linux/futex_types.h                        |   9 +-
+ include/linux/syscalls.h                           |   5 +
+ include/uapi/asm-generic/unistd.h                  |   7 +-
+ include/uapi/linux/futex.h                         |  21 +
+ kernel/futex/core.c                                | 214 ++++++--
+ kernel/futex/futex.h                               |  16 +
+ kernel/futex/syscalls.c                            | 108 +++-
+ kernel/sys_ni.c                                    |   2 +
+ scripts/syscall.tbl                                |   2 +
+ .../selftests/futex/functional/robust_list.c       | 601 +++++++++++++++++++--
+ 27 files changed, 921 insertions(+), 119 deletions(-)
+---
+base-commit: 3e9cee9d48f86ed6a7be517bd75d11ac381836fd
+change-id: 20250225-tonyk-robust_futex-60adeedac695
+
+Best regards,
+--  
+André Almeida <andrealmeid@igalia.com>
 
