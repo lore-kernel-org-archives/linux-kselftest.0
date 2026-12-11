@@ -1,83 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013184;
-	b=xQNq6iapWD+Mob2INwoFAAulRnhK/wfXG6dCLN9FIXuZh6LFM1OmkaF6q8LVxuhL3ldd
-	 sZ6DJcolzORuYZGyjiEV6S6mQ5rbThJUMeynSo69xP0oKLDiyDZygqat6hyRmz3wCQ5LB
-	 wczLzDqXsYRAwrr3fZ24mp8W6txHJMI220oNx/zrhhZngsWwxuHdjSoetOjaB03NGjtNd
-	 HZGvROyaxA1ih4WbsEJSqHVh5LIIzH0vZenpVvShJRfw3M/5vg7f0fl9PFj7wNJ78bf1n
-	 xTpRqkK/vK8xudxD0LIIVmFt9JsOuWeXPkL4hbcoMn1NuJWE+40yLaSt7HjjYNnyNXw==
+	t=1797013212;
+	b=0mWGfcREcjMkucNpqq6eYWYo0ujupZYMnimnTZApdA50dhUVy04vFxZNazsLUv9VYjpB
+	 +ZU7Xoy2kXVW/1jbY+94XTJzWo0WNBy1T/qxNtptB6bOQl5z8aSHIpbNa4ajgxkUTUlVP
+	 5Dmbf1yx9UYuXDipGIfmjoMqFcGwz0o07W+blCNrvg2V2slL6SIyzMy57A6XApt3DUQ28
+	 AVI5YhyxeaCK7a7YYiizXMfX6fsE7AYC7mMVlGjdLvFlRFMyjW4Zn8oEztb8BLYQcGrX1
+	 Ywq8kZHTDU+T1ms0kmvxWcqZoqqpLy4tyEc0eg63e2qABzhwTFrdI1hcom/V40MJN/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013184;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZeChLwZKmx0SjFlN0DekJSIC7aYMkyCBHDwRu82Vb40=;
-	b=oP7HWhyEdgxbwnZnoK/UYoOlLdLWq6Vw/O+pBVF1zkMQ8ijETZUkXDTilnkNpF6DyGS/
-	 5g5wpeYpT1GtFu9ddqKJ4WxnvzheAdNaPTAQ7233rFtto7WRI4uN+BCTV4ojcdgCW5A/x
-	 9OC5GDT7Uqs/0SX5GeVzUlOHpTEd7Tnij5KoTKrtf9iK9xHRZeoqKqnCbdcae8cq/Y+D0
-	 FTjx6RAmhVkcNFhtYZ7PlWywOnebjCbw1avPSasG4gNfxIAfw4t97gbBFAc9ltyyLKv4w
-	 hydLOzNdBF9tKzpG8JQaIQzIoeMG2xeT+onQvyincABJf739i89YALru3HGs4cXAP+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013212;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=fp84XXaUdH/4Ocl5z/iwRv8/YXfKBIkCOoMTi8tforU=;
+	b=yW54fPbOimd8L71Jqg41lDo3VU5ynrI6zQJSf0BvmSHXvieXMVAH7FigpT+q2lOUB2um
+	 I02/Ke9z8Shuw8M60xrjGd+ZYH6KFsuA9LBi1AO/ATeudRwJwXtmrzkHNkV/m87776hSn
+	 XMhe7nRssfUehmL7nGyCm6+P2RPoIbHI33yYOv6gdcyXvC8pDsuVI0EYbO4aeH6HcxDek
+	 K+1oFgSa55USTAMpSJ/itHkkiGP9AQdGAdblnlJaDSu0iJhJOzu5nb2uUx9p5t2QeE0of
+	 97Msv7btAdCS5kWfgwXADunVof8sB6NG/5aScyG5a0qYEwZoNKe6k1sT/Zq6qVzxewg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1WKKwYZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=virtuozzo.com;
+	spf=pass smtp.mailfrom=virtuozzo.com;
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=AXAQm8zY;
+	arc=none smtp.remote-ip=130.117.225.111
+Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85034606A31A;
-	Fri, 11 Dec 2026 18:19:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BBDB606A32D;
+	Fri, 11 Dec 2026 18:20:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BBDB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b1WKKwYZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5C391F01562;
-	Fri, 11 Dec 2026 18:19:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797013184;
-	bh=ZeChLwZKmx0SjFlN0DekJSIC7aYMkyCBHDwRu82Vb40=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b1WKKwYZsbKBFLXuA2Oz8cADI5etH/eDiBmSggt+RJksKLlYPwJcPcsZcX5JTU+kw
-	 sBnpyWdDrfkozj071CTMGLrHltuQcGTR6eW53kfNxMMSLBNoYUmPIwLmLJQN9Tn+9+
-	 15WkyAgzQzEz+ozBVg7EBs/+SImZbqVyx91kF5oyWk4fFlkpKfJlXu42aXD51GmjwD
-	 foX5dtWO1SuKvyIS+YGdHUd8t4joEONZB/gOapPL2ohVyUUI4nV3frJA/0bp8hc9RF
-	 FExnSXRSR4cNf5ocqCocu+8UdOCUpJG62whi4xhzkvkUX+2G6ySlHscwy+QAO+u+uB
-	 +nKm7jAJOkaiw==
-Date: Fri, 11 Dec 2026 18:19:26 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <axw2Y8yWLYpODdz-@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
- <axq_lF4hftlq50IK@gremlin>
- <20261211114524.5ce24fe2@gandalf.local.home>
+	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=AXAQm8zY
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=virtuozzo.com; s=relay; h=Message-Id:Content-Type:MIME-Version:Subject:Date
+	:From; bh=fp84XXaUdH/4Ocl5z/iwRv8/YXfKBIkCOoMTi8tforU=; b=AXAQm8zYZCBfLuhf7Ae
+	0Ww7PdHqT17AZQJe8Heu0eoGyOa1CODHUX05kDmcXZHcc7XyAIg6jrjduC55ouYXANAwDNJ9+66cH
+	opb9ifREMuHHUmm/6in7ewWcohUO0rrXKkP7+jOpoQxFrxoQrLij1x4lSF8aMJBu8RAqxa13c+KcP
+	75+0vPHcZoSWN/njGSr0hvmNN0Hc2Hi0/jiOibZmFmTsz28+Dz/U/tY4iRydCXfNEJ/zqOb+2abWq
+	2hIgqGLgTR4aY3r6BcW432vdi3NvYnKn9AfREavZgK15YqLyiGKIkWBt6jX6oKwPqBPJJEOUIFUBx
+	wdhKivVf57ADd1g==;
+Received: from ch-demo-asa.virtuozzo.com ([130.117.225.8] helo=f0.sw.ru)
+	by relay.virtuozzo.com with esmtp (Exim 4.96)
+	(envelope-from <khorenko@virtuozzo.com>)
+	id 1xc5DC-003BzS-22;
+	Fri, 11 Dec 2026 19:19:50 +0100
+From: Konstantin Khorenko <khorenko@virtuozzo.com>
+Date: Fri, 11 Dec 2026 19:19:51 +0100
+Subject: [PATCH] selftests/mm: test that fork copies PMD-mapped shmem THPs
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -87,277 +58,207 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211114524.5ce24fe2@gandalf.local.home>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-vstor-150143-fork_file_thp-selftest-v1-1-ece253732ea3@virtuozzo.com>
+X-B4-Tracking: v=1; b=H4sIAMY+HGsC/yXNTQ6CMBBA4auQWTtJp0CjXsUQws9URgklnUpMC
+ He36vLbvLeDchRWuBY7RN5EJSwZdCpgmLrlzihjNlhjHVki3DSFiFQbqkr0IT5bLzO3aVpRefa
+ JNSGdnR1N5+rSXCCX1she3r/LrflbX/2Dh/RNw3F8AMdxSbCHAAAA
+X-Change-ID: 20261211-vstor-150143-fork_file_thp-selftest-1862d0a65309
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+ linux-kselftest@vger.kernel.org, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, Konstantin Khorenko <khorenko@virtuozzo.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5717;
+ i=khorenko@virtuozzo.com; h=from:subject:message-id;
+ bh=vw7npj5kE7SADB2ZXmboTII/sa3iqUJ3NbE5cL8O3vY=;
+ b=owEBbQKS/ZANAwAKAVGWCkf5YVwqAcsmYgBrHD7J0uGoG29OLFSBUyGuth0MAdM8EE25M3XE4
+ 9Q/Lr7HLJmJAjMEAAEKAB0WIQRWD23IPcXT0GO9CCxRlgpH+WFcKgUCaxw+yQAKCRBRlgpH+WFc
+ KqJJD/93k9ceHeudZ6x9sfbbz+ibThSDAHtAIPqmzjxNv3HRGLzc6gJCAtGGpLzmAAAih4hD+/G
+ QbOr2CbAsIFTMH6fouz9Vrwrh7apQ9iIZ6D7rMD/l8Kc7Gt8voqwI9IMX584oXiCAWQeYRl0k6Q
+ Rqz5X2p/rAE73y8VJ7IltCb9NP53B6CYdiir5VSLT2XGpZZ0D8fwE0V+nBgJOm81CJyBVXx7HS7
+ AZYTQ3sk/EsOuEGTMZzVZcA83e8HzS35PxkOUAOqrJaUHdXDcJJPg0fdyKjDhs+pDSTRXGA9JC6
+ w9xxbpjwm10DIn3Y81P+9c44I3rcu4KJ8eqqTKGG3SORC8L51EzFrldZV21Ru+n8SePLd91m5nI
+ pg2kAOcPYIP+UPultfZvMyRGUPVa5Y3D4v4HVYwiSgjgLLYcTUwT3u+AnpOKvq22LfIZMNQttV5
+ tAy8KqtkVvSL1YaZ8rpas5K3WZ7084ehKEuImpuvlMOB4jbUyyHOPL7CA02ATIureM+5X6i+Y9q
+ LDsq45+KH/Agvh7P6k9os0rm6GPZC8TBbL5voqxdNjO/X/ONHCyVUJngNdEky17+HIy6XT6wE0h
+ UxYCd1YAjfO1d4iMc8gcjYyi56t0bpo2ZQlMsxhwbwwmktKTTSnpHe5YOuuf68azB7EYFMLXKeo
+ RlayujazDgAz64A==
+X-Developer-Key: i=khorenko@virtuozzo.com; a=openpgp;
+ fpr=560F6DC83DC5D3D063BD082C51960A47F9615C2A
 
-On Fri, Dec 11, 2026 at 11:45:24AM -0500, Steven Rostedt wrote:
-> On Thu, 10 Dec 2026 15:30:00 +0000
-> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
->
-> > TL;DR - (IMO...) Boris is right. Steven is confused.
->
-> Funny, because I thought Boris and I are in agreement ;-)
+fork now copies a PMD that maps a file THP the way it copies a PTE,
+instead of leaving the child to fault it in again.
 
-Well that's good then :). Sorry for being a bit... exasperated here.
+Map a shmem file privately from a tmpfs mounted with huge=always, and
+let the child check with check_huge_file() that it has the PMD. Before
+the fork the test writes to the last page of the mapping: the CoW gives
+the VMA an anon_vma, without which fork does not copy its page tables.
 
-It's really aimed at the AI slop rather than you... :)
+Reclaim or migration can take the PMD from both processes before the
+child looks. So a child without the PMD fails the test only when the
+parent still has its own.
 
-Also needing a holiday ;) clearly...
+The tmpfs is mounted in a private mount namespace, so the test leaves
+the THP settings and the host's mounts alone.
 
-> > On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
-> > Since we're chatting on a series I'm maintainer for, let me be clear - no
-> > to this concept :)
-> >
-> > Based on my experience (and I'm getting exasperated trying to talk on AI threads
-> > based on actual experience to what feels like a brick wall) this isn't the case.
->
-> I'm sure you and I probably have different experiences here. The above is
-> *my* workflow. I wasn't telling others what to do.
+Signed-off-by: Konstantin Khorenko <khorenko@virtuozzo.com>
+---
+This replaces patch 4/4 of v6, which was not taken; patches 1-3 are in
+mm/core thp-7.5.misc. The test is rewritten as David asked: the
+kselftest harness, check_huge_file() in the child, no accounting check
+of ShmemPmdMapped, no guard region and no boolean variants.
 
-Right, sure. And I'm not saying I have it somehow objectively right or
-something.
+It is based on mm-new, which has pmd_psize(). It fails on mm-new until
+"mm/huge_memory: copy file THPs at fork like copy_present_ptes() does"
+from mm/core arrives there; with it the test passes.
 
-> > Sashiko is a very useful tool as a BUG CATCHER. It doesn't do REVIEW.
->
-> Well, for me, the AI patches I get are mostly bug fixes, so Sashiko has
-> been a very good reviewer on those. Because what happens is that the bug
-> fix being sent to me can cause another bug, and Sashiko usually catches
-> that.
+Link to v6: https://patch.msgid.link/20261119-b4-prep-vstor-149847-copy_huge_pmd-recheck-special-pmd-v6-0-efa7817a2bb3@virtuozzo.com
+---
+ MAINTAINERS                                |  1 +
+ tools/testing/selftests/mm/Makefile        |  1 +
+ tools/testing/selftests/mm/fork_file_thp.c | 81 ++++++++++++++++++++++++++++++
+ tools/testing/selftests/mm/run_vmtests.sh  |  2 +
+ 4 files changed, 85 insertions(+)
 
-Yeah that might explain some of the difference in experience
-here. Obviously get plenty of those too in mm, but also feature series as
-well.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 87fd8c40cad4f..75aff6aa3475e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17939,6 +17939,7 @@ F:	mm/huge_memory.c
+ F:	mm/khugepaged.c
+ F:	mm/mm_slot.h
+ F:	tools/mm/thpmaps
++F:	tools/testing/selftests/mm/fork_file_thp.c
+ F:	tools/testing/selftests/mm/khugepaged.c
+ F:	tools/testing/selftests/mm/split_huge_page_test.c
+ F:	tools/testing/selftests/mm/transhuge-stress.c
+diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftests/mm/Makefile
+index 675ec57d47dec..9d720dde9bf57 100644
+--- a/tools/testing/selftests/mm/Makefile
++++ b/tools/testing/selftests/mm/Makefile
+@@ -109,6 +109,7 @@ TEST_GEN_FILES += folio_split_race_test
+ TEST_GEN_FILES += folio_order_check
+ TEST_GEN_FILES += khugepaged_sync_check
+ TEST_GEN_FILES += khugepaged_race
++TEST_GEN_FILES += fork_file_thp
+ TEST_GEN_FILES += soft-dirty
+ 
+ ifeq ($(ARCH),x86_64)
+diff --git a/tools/testing/selftests/mm/fork_file_thp.c b/tools/testing/selftests/mm/fork_file_thp.c
+new file mode 100644
+index 0000000000000..3ea309c66ad1a
+--- /dev/null
++++ b/tools/testing/selftests/mm/fork_file_thp.c
+@@ -0,0 +1,81 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * fork() must copy the PMDs that map file THPs in a VMA whose page tables it
++ * copies, so that the child finds them mapped without faulting.
++ */
++#define _GNU_SOURCE
++#include <fcntl.h>
++#include <sched.h>
++#include <stdlib.h>
++#include <unistd.h>
++#include <sys/mman.h>
++#include <sys/mount.h>
++#include <sys/wait.h>
++
++#include "kselftest_harness.h"
++#include "vm_util.h"
++
++FIXTURE(fork_file_thp)
++{
++	size_t pmdsize;
++	size_t size;
++	char *mem;
++};
++
++FIXTURE_SETUP(fork_file_thp)
++{
++	int fd;
++
++	self->pmdsize = pmd_psize();
++	if (!self->pmdsize)
++		SKIP(return, "Transparent Hugepages not available\n");
++	self->size = 2 * self->pmdsize;
++
++	/* A private tmpfs leaves the host's THP settings and mounts alone. */
++	if (unshare(CLONE_NEWNS) ||
++	    mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL) ||
++	    mount("tmpfs", "/tmp", "tmpfs", 0, "huge=always"))
++		SKIP(return, "Cannot mount tmpfs with huge=always\n");
++
++	fd = open("/tmp/fork_file_thp", O_RDWR | O_CREAT | O_EXCL, 0600);
++	ASSERT_GE(fd, 0);
++	ASSERT_EQ(ftruncate(fd, self->size), 0);
++	self->mem = mmap(NULL, self->size, PROT_READ | PROT_WRITE, MAP_PRIVATE,
++			 fd, 0);
++	ASSERT_NE(self->mem, MAP_FAILED);
++	close(fd);
++
++	FORCE_READ(self->mem[0]);
++	/* The CoW gives the VMA an anon_vma, so fork copies its page tables. */
++	self->mem[self->size - 1] = 1;
++
++	if (!check_huge_file(self->mem, self->pmdsize, 1, self->pmdsize))
++		SKIP(return, "No PMD-mapped THP\n");
++}
++
++FIXTURE_TEARDOWN(fork_file_thp)
++{
++	munmap(self->mem, self->size);
++}
++
++TEST_F(fork_file_thp, child_has_pmd)
++{
++	int status;
++	pid_t pid;
++
++	pid = fork();
++	ASSERT_GE(pid, 0);
++	if (!pid)
++		_exit(!check_huge_file(self->mem, self->pmdsize, 1,
++				       self->pmdsize));
++
++	ASSERT_EQ(waitpid(pid, &status, 0), pid);
++	ASSERT_TRUE(WIFEXITED(status));
++	/* Reclaim or migration may have taken the PMD from both processes. */
++	if (WEXITSTATUS(status) &&
++	    !check_huge_file(self->mem, self->pmdsize, 1, self->pmdsize))
++		SKIP(return, "PMD lost while the test ran\n");
++	ASSERT_EQ(WEXITSTATUS(status), 0);
++}
++
++TEST_HARNESS_MAIN
+diff --git a/tools/testing/selftests/mm/run_vmtests.sh b/tools/testing/selftests/mm/run_vmtests.sh
+index 973cb715b3266..979d776aafed8 100755
+--- a/tools/testing/selftests/mm/run_vmtests.sh
++++ b/tools/testing/selftests/mm/run_vmtests.sh
+@@ -406,6 +406,8 @@ CATEGORY="thp" run_test ./khugepaged_sync_check
+ 
+ CATEGORY="thp" run_test ./khugepaged_race
+ 
++CATEGORY="thp" run_test ./fork_file_thp
++
+ CATEGORY="thp" run_test ./khugepaged
+ 
+ CATEGORY="thp" run_test ./khugepaged -s 2
 
->
-> I haven't received many (any?) patches for new features. Where I can see
-> this being a completely different story. If you are receiving AI patches
+---
+base-commit: 4c0a6ba4032362f1949e83fdf882d2d288379080
+change-id: 20261211-vstor-150143-fork_file_thp-selftest-1862d0a65309
 
-Yeah they're... quite something :)
+Best regards,
+--  
+Konstantin Khorenko,
+Virtuozzo Linux Kernel Team
 
-> for new features, I'm sure you are getting crap you don't want. It's likely
-> a "this feature handles my specific situation" where a real change would be
-> something that should be much more broad. But people using AI likely don't
-> know to do that.
->
-> Thus, for the onslaught of AI patches I'm getting, I like the full AI
-> review as I've had many more real bugs reported than "no that's not really
-> a bug".
-
-Well, the bug fixes have tended to be of very poor quality and thus increase
-workload by needing to be taken over + reworked.
-
-Have done several of those, some of which became unwanted rabbit holes :))
-
-I think those can best be dealt with by being triaged and deferred to a
-TODO queue.
-
-> I also use patchwork, and only look at patches that are in patchwork. I
-> ignore most the stuff in my INBOX. This makes it really nice for those that
-> send you 10 different versions in one day, because patchwork only shows you
-> the last version. All the other ones are marked "Superseded". You can look
-> at them if you want, but by default, they are hidden.
-
-Right, yeah. From next cycle VMA gets its own tree so myself + my
-co-maintainers can figure something out to help there :)
-
->
-> >
-> > My inbox is already a disaster and I dropped all my reviewerships over this
-> > AI flood (I simply don't have the bandwidth or sanity for that), and yet
-> > there is more and more.
->
-> Hence why I use patchwork. I tell people, if they don't Cc'
-> linux-trace-kernel, it doesn't exist for me. Now for the patches that don't
-> go there, I still have my internal patchwork that reads my INBOX and it too
-> only shows me the last version.
-
-One can also (ironically) schloppen scripts for finding missed stuff via
-lei :)
-
->
-> >
-> > >
-> > > >
-> > > > Because even if it says "all good", it still doesn't have the creative
-> > > > thinking to actually even question a patch and say: why are you even doing
-> > > > this?!? This is a totally stupid thing to do, you should do it this way
-> > > > instead, or, no, don't bother doing this at all, this is not going to happen.
-> > >
-> > > Agreed. But I have stopped having to tell people to fix the stupid things,
-> > > which AI has been good at telling them about. But at the end, it is a human
-> > > that makes the final decision.
-> >
-> > Honestly, your recent posts sound like you just woke up yesterday and
-> > noticed the AI slop problem.
->
-> No, I've been talking about this all year too. I'm the one that first
-> brought up that we need a tag to notify maintainers that a submission was
-> created by AI. My recent post was about me for the first time using AI for
-> a patch and realizing that it really did all the work. It had nothing about
-> being on the receiving end but everything to do with being on the sending
-> end.
-
-Sorry for putting it so bluntly, but it sounded like you had almost only
-just encountered this stuff. Perhaps I'm just jealous of somebody in that
-position :)
-
-Maybe you not having used them on the other side + having fewer or no
-non-fix series (though the fix series are also pretty much hideous, sadly).
-
-
->
-> >
-> > I would suggest listening to those of us who've been dealing with this for
-> > months and months and are somewhat at the end of our tether with it.
-> >
-> > And again, I'm glad that somehow works for you, but all my experience of
-> > this is the complete, diametric opposite.
->
-> Perhaps its the tooling you are using. I've given up using my INBOX as a
-> patch receiver long ago. I'll still go through it and reply, but I skip a
-> lot unless I know the person sending the email. Which is why it hasn't
-> bothered me. Yeah, it's annoying going away from your desk and coming back
-> with over a 100 email patches. But I use claws-mail which has a quick
-> keyboard shortcut to select a thread as "read" and I move on. I'm told mutt
-> has similar features.
->
-> Masami used AI to create his own custom email client that does all sorts of
-> shortcuts. I need to get that from him.
-
-I've done a lot of this, and it doesn't change the volume problem.
-
-We're changing how we work in mm that'll make ignoring easier, at least.
-
-> Probably because mm gets many more patches that add enhancements than just
-> bug fixes. The tracing subsystem gets mostly bug fixes. I probably can
-> thank eBPF  for that, as when people want custom tracing, they most likely
-> just create a eBPF program to do it for them and they don't need to modify
-> the tracing subsystem.
-
-I mean, the fix patches I see are still usually appalling, unless entirely
-mechanical, really.
-
-So really all the same stuff applies there, and also they tend to be more
-duplicative, and you also get 'fixes' which are not fixes at all.
-
-In a way I find they're worse, because you don't want to ignore actual bug
-reports...
-
-
->
-> >
-> > >
-> > > >
-> > > > Unless we decide to relinquish control and we all can go shopping and let AI
-> > > > do everything. I pity the humans who would do that...
-> > >
-> > > One thing I've started noticing is the AI code tends to be harder to
-> > > maintain. One specific thing it loves to do is to duplicate code all over
-> > > the place. I guess it could be taught not to do that, but for AI, duplicate
-> > > code is not an issue. But for us humans, if we make a change, we need to
-> > > know where those duplicates are. Having helper functions is much better.
-> >
-> > It's so much more than it is duplicative, in general it _can't write kernel
-> > code to save its life_.
-> >
-> > Not unless it's _entirely_ mechanical.
-> >
-> > BTW I don't know why you write this in a tone like you're trying to save
-> > the LLM's feelings though? 'But for us humans'? What?
->
-> Heh, interesting take on my "tone". I have no care for an LLM's "feelings".
-> The point of the above is that AI can likely handle crappy design better
-> than humans can. But that's not an excuse to allow there to be crappy
-> design.
-
-Yeah sorry probably put it too bluntly, I mean to say 'for us humans' to me
-seems to be almost sympathetic, as if we should tolerate the LLM generating
-terrible code.
-
->
-> >
-> > Either kernel code is upstreamable or it's not, end of discussion.
->
-> My comment above did not in any way, shape, or form, disagree with the above
-> statement. So there's no discussion to be had. :-/
->
-> My discussion was pointing out what AI can handle and what humans can. It
-> was not saying that the Linux kernel should allow this shit because AI can
-> handle it. Because what's in the kernel should most definitely be something
-> a human can read.
-
-Right OK, then agreed.
-
->
-> >
-> > >
-> > > That is just one example. I'm sure there's more where AI's code generation
-> > > is great for the current environment, but it may not be best for adapting
-> > > for later changes (unless a human tells it to).
-> >
-> > Absolutely ludicrous. Whose feelings are you trying to save here Steven,
-> > it's an algorithm??
->
-> It's absolutely ludicrous that you think I'm talking about feelings! The
-> above is stating that AI can only learn when a *human* teaches it. I'm
-> using "human" to point out where humans are needed. It has nothing to do
-> with being *nice* to a bot. :-p
-
-:)) I mean I guess what I was saying was...
-
->
-> >
-> > 'It may not be best for adapting for later changes' IT ISN'T
-> > UPSTREAMABLE. It's crap.
->
-> Boy, you really are misreading what I'm talking about.
-
-... let's be blunt about the situation.
-
-The more constructive way to put it perhaps (sorry) is that this feels a
-little couched, letting this stuff off too lightly.
-
-So rather than saying 'well AI tends to do X, Y + Z' I rather we say 'it
-generates terrible code'. Of course, your experience might vary, but this
-is what I've found.
-
-I fear that being unclear risks kernel AI policy being itself unclear.
-
->
-> >
-> > The human pass is critical, a human brain is critical.
-> >
-> > 	AI + SKEPTICAL expert = force multiplier.
-> > 	AI + anything else = complete f-ing disaster.
-> >
-> > I deal day-to-day with this crap, banging my head against the wall
-> > wondering why I'm having to put up with it.
->
-> Unfortunately because it's here to stay. We need to come up with ways to
-> handle it. Banning it will only postpone the inevitable.
-
-I wasn't suggesting banning it :) I mean here I say AI + _skeptical_ expert
-= force multiplier.
-
-And yes I agree we have to deal with it, I've spent quite a bit of time
-engaging in AI threads with concrete proposals. I also (not sure if I said
-here but to repeat if I did) think we'll find our way through it, but it's
-going to be messy.
-
->
-> >
-> > Then I try to give input to AI threads where I have to SHOUT to even be
-> > heard while people pontificate about AI this and AI that.
-> >
-> > And then I come to a thread on something I maintain here
-> > and... yeah. Really looking forward to some time off quite honestly.
->
-> Please take some time off and relax. You deserve it. It really sounds like
-> this is taking a toll on you and I do care about how *you* feel.
-
-Thanks that's kind of you to say. Sorry if I sound irate here, I mean I am
-irate, but at the schloppers more than anything/anybody else...
-
---
-Cheers, Lorenzo
