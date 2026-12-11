@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796969579;
-	b=0NLKXTxATkvrA2kbwYCPLx+0gKdCXdCCTO0lzPXof0uhJpMs9hF7fSZjTKO7vuB7r5JK
-	 yXl88nGUo6WFHJutH3TUWZg1Or1KtOxVxwtG5Rp617TnZb54OH3ZwZwue4DaYrJSt+N9m
-	 VF3LlTzlBY4E9N8jGTZcmNV9uu2V6f+PluVCWJ7Gt8t3PoASepR4v8S58PrHJ8sPhECA8
-	 tINa/bGrjuu1a2uXDKwhumqmyFGjgm8bbM8pT7gx1uP3DSHa6Jrsw4OLk34h7onzHbFkU
-	 PT687XFdj1M+dzxQLPfK9liSiVBbO7Zd2gYW5vhV050iwVSoMG0VgQ/9o2AndrbATRA==
+	t=1796970178;
+	b=JcDmbhLD4h7G/DBgSPANu5SbtEshQK3ctkFiqpHQykhW3430+K+30Aj6aAFPP5v0yo90
+	 wzV3MmhTTxt/iwrF9MhW4GyqgV32o99zMCIBpbH3HjDhgTgpthjbcOJTUQlhdR1BMbFQC
+	 F7DdBex8NgJNB6TljjKvpAbTPV5jmM2BbXA93bKbx4lkVBojTST/R5en3wsmso6PkuDQF
+	 /88FY93TNpA87X7HOWbBJ/OHbrX4OKnZQ/ymx+i7WGBsABeGti8qcGOjkpDlVwsoxOE13
+	 MnPBd9G7QJNgx2yG0B8uzpFWcRJ3n4PnvPiBRivjJg5KuO3c5EcI6pKOeoMsbVbky7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796970178;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tNueAAiYVIS6wQZevoqCA/5hTYvvVwfHdjk3v3Z/JIU=;
-	b=i+fBqQy4HSFw7RH7ySPmI+DgvV9JzDRD/XaK6LEfeLESGgkr4utsr+SPU2EH3a+x3AJ+
-	 hZiTLbIeitltjqKAtbuupnRXEMF3k/1Iv0AacOpnRZnW4QNSI79qfUfBeCHNOLB1dBRNZ
-	 Il09y1gtTnOhcUKIuG+j0uzPPIqMuo7ZoRHoQsF2dp0HaLrY+cxLThiRtgtlUSvKZri3w
-	 +yZgZ+PCsdSFKiLtkRMc5dCj1r8yPP1tjid14bDkUdkNU/wRnmiFC65KpKLWwgxeag5Af
-	 MjivJ3AhxB7teiVyFdmT8kPNYaP7jIJ5MmfHsa1bCJT1k+tNjdyfBvqO6um7O7fashg==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=eJYAdq7yhfqf/GbnKHl+Gl6oazhKa4SOTnplV7Q3NYc=;
+	b=ctSBZbt1NhXKQ77MxGYcWeFItc822LL+XdifuZi2sqI2+zaOaF2wqCc3KfsPt117A2bh
+	 fL3WKSXl2880LX86MngcNdqLVsUqYoY4oYIp6RP/Ja0Dl3sl9Zmz5chHd5zsIT9GXrXzS
+	 xlTW/ZyEB10h4YmeZTB4lSNAlAk7s4Df80XCvrepCRy+43xi9+X/9CEqje6h+g86CrA0q
+	 EiwVWdtYjyG0IonttdEvgNAuyBEd8mXbWOg34sPNKkJCHSbIS2HlE39qkT3XjFlRy0biO
+	 SMfAMB209FDmBBmPNvqo8C9QevLQacZZQDvy3m/JTH6hKl7n9yObcj0aCdk1eyLvWyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WVr9qGFw;
-	arc=none smtp.remote-ip=95.215.58.103
-Received: from mta1.migadu.com (out-103.mta1.migadu.com [95.215.58.103])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=n3bSZF9C;
+	arc=none smtp.remote-ip=95.215.58.224
+Received: from mta1.migadu.com (out-224.mta1.migadu.com [95.215.58.224])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B55A606A6A9
-	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 06:12:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B55A606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA4F606A6BE
+	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 06:22:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBA4F606A6BE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WVr9qGFw
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=n3bSZF9C
 X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=qCZ4uzfBal4uh/e+Yca87UdmbiBU5eRpwAk7PYKjdm0=;
+DKIM-Signature: a=rsa-sha256; bh=6ZhLGU5fgrIxZY9MxlWv8GhwBo+fHufLJ+2j6ZMjBcg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796969575; v=1; x=1797574375;
- b=WVr9qGFwpKfrSQVy5htUukSzch14uMuihGXDmHgxkGWubvgQUzWhdfr0HtgiCEVCZDt4tSIb
- 79Kngrw4lUQ7ju1PspjoKqzILr9deda585ZHMu1rOKWRFCVm9UwGW1ioJZYvZ4HvTto+O1Vnyl6
- D2nog+C8BDak4bqEZIktz1NE=
+ t=1796970164; v=1; x=1797574964;
+ b=n3bSZF9CkOBEEqMMEW5lIi3wYE4o/EOwX3Gke9QUe4U2gXl/UqnRrwjBfzXZ6iwCQrPHNtYU
+ T+5aHIq3wFZ2QedkbaRYsIH6zt6Thxz8WIWbX6OW/aIOPICW+LhlpExkKe5W9jTVF4jH/XO9Cia
+ 6X6wNLJP2+MsQjQKBEQtc0NU=
 X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id f73f60d6cc864a2e;
-	Fri, 11 Dec 2026 06:12:55 +0000
-X-Mizu-Trace-ID: f73f60d6cc864a2e
+Received: by smtp.migadu.com with ESMTPS id 9c65ccfa0b63b726;
+	Fri, 11 Dec 2026 06:22:44 +0000
+X-Mizu-Trace-ID: 9c65ccfa0b63b726
 X-Migadu-Flow: FLOW_OUT
-Date: Fri, 11 Dec 2026 14:12:42 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Wang Yan <wangyan01@kylinos.cn>
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	shuah@kernel.org, przemyslaw.kitszel@intel.com,
-	netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH] selftests: bonding: fix shebang of
- bond-break-lacpdu-tx.sh
-Message-ID: <axuUDlCyXcZydQT_@fedora>
-References: <20261211053509.544014-1-wangyan01@kylinos.cn>
+Message-ID: <2d554dd0-46fe-41df-9fa2-44fdbbab4562@linux.dev>
+Date: Fri, 11 Dec 2026 15:22:31 +0900
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,41 +58,117 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211053509.544014-1-wangyan01@kylinos.cn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v1 1/2] tcp: do not queue post-FIN segments in
+ tcp_rcv_state_process()
+To: Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, "David S . Miller"
+ <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org,
+ netdev@vger.kernel.org
+References: <20261208085242.826100-1-xuanqiang.luo@linux.dev>
+ <2efc76f8-ebd0-477a-a144-b8f4ed0013f8@linux.dev>
+From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+In-Reply-To: <2efc76f8-ebd0-477a-a144-b8f4ed0013f8@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 01:35:09PM +0800, Wang Yan wrote:
-> bond-break-lacpdu-tx.sh declares '#!/bin/sh' but uses two bash-only
-> features: it sources net/forwarding/lib.sh (which uses 'declare -A')
-> and uses the '&>' redirection. When /bin/sh is dash, 'source' is not
-> a builtin (dash only supports the POSIX '.' command), so loading the
-> library fails; in addition, dash parses '&>' as a background command
-> followed by a redirection, making the test's 'if' condition always
-> true and the test falsely report PASS. Change the shebang to
-> '#!/bin/bash', consistent with the ten other scripts in the same
-> directory that source the same library.
+On 2026/12/11 at 12:24 Jiayuan Chen wrote:
 > 
-> Fixes: 9150820c8830 ("selftests: bonding: use tc filter to check if LACP was sent")
-> Signed-off-by: Wang Yan <wangyan01@kylinos.cn>
-> ---
->  .../selftests/drivers/net/bonding/bond-break-lacpdu-tx.sh       | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> diff --git a/tools/testing/selftests/drivers/net/bonding/bond-break-lacpdu-tx.sh b/tools/testing/selftests/drivers/net/bonding/bond-break-lacpdu-tx.sh
-> index 1ec7f59db7f4..8cf89d3928f5 100755
-> --- a/tools/testing/selftests/drivers/net/bonding/bond-break-lacpdu-tx.sh
-> +++ b/tools/testing/selftests/drivers/net/bonding/bond-break-lacpdu-tx.sh
-> @@ -1,4 +1,4 @@
-> -#!/bin/sh
-> +#!/bin/bash
->  # SPDX-License-Identifier: GPL-2.0
->  
->  # Regression Test:
-> -- 
-> 2.25.1
+> On 12/8/26 4:52 PM, Xuanqiang Luo wrote:
+>> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+>>
+>> In TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK, a FIN has already been
+>> received in order, so RCV_SHUTDOWN is set and tp->rcv_nxt has advanced
+>> past it.
+>>
+>> tcp_rcv_state_process() currently only ignores segments with
+>> !before(seq, tp->rcv_nxt) in these states and falls through to the
+>> TCP_FIN_WAIT1/TCP_FIN_WAIT2 check:
+>>
+>>    after(end_seq - th->fin, tp->rcv_nxt)
+>>
+>> An overlapping segment with seq < tp->rcv_nxt whose payload ends at
+>> tp->rcv_nxt and carries FIN (e.g. seq == tp->rcv_nxt - 1, 1 byte of
+>> payload and FIN, so end_seq == tp->rcv_nxt + 1) bypasses both checks.
+>> tcp_data_queue() then treats it as a partial overlap, queues it after
+>> the FIN on sk->sk_receive_queue, and advances tp->rcv_nxt.
+>>
+>> Repeated segments keep queueing post-FIN skbs, leaving SIOCINQ/tcp_inq()
+>> non-zero after EOF and causing __tcp_close() to see unread data and send
+>> an RST (LINUX_MIB_TCPABORTONCLOSE).
+>>
+>> Per RFC 9293 section 3.10.7.4, also ignore segments with
+>> after(end_seq, tp->rcv_nxt) in these states. Call tcp_data_queue()
+>> directly when seq < tp->rcv_nxt && end_seq <= tp->rcv_nxt so pure
+>> retransmissions (such as retransmitted FINs) still trigger D-SACK and an
+>> immediate ACK, without falling through to TCP_FIN_WAIT1/TCP_FIN_WAIT2
+>> (where subtracting th->fin is still needed for the peer's initial FIN).
+>>
+>> Note that overlapping segments carrying new payload past tp->rcv_nxt in
+>> these three states previously fell through to the TCP_FIN_WAIT1/2 reset
+>> path (LINUX_MIB_TCPABORTONDATA + RST), and are now ignored just like
+>> seq >= tp->rcv_nxt segments.
+>>
+>> Reported-by: Sashiko <sashiko-bot@kernel.org>
+>> Closes: https://lore.kernel.org/all/sashiko-outbox-233462@kernel.org/
+>> Closes: https://sashiko.dev/#/bug/linux-ddef83cf-eb5a-48d6-b4ef-687a557a5260
+>> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+>> ---
+>> This issue was flagged by Sashiko as a pre-existing bug when reviewing
+>> an earlier posting ("tcp: avoid a stack canary in tcp_rcv_established()"):
+>> https://lore.kernel.org/netdev/20261124130631.1886963-6-xuanqiang.luo@linux.dev/
+>>
+>> Reproduced on an unmodified kernel and verified fixed with the packetdrill
+>> selftest in patch 2.
+>>
+>>   net/ipv4/tcp_input.c | 10 ++++++++--
+>>   1 file changed, 8 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+>> index 50c0da17923e..5215d99a5e54 100644
+>> --- a/net/ipv4/tcp_input.c
+>> +++ b/net/ipv4/tcp_input.c
+>> @@ -7485,7 +7485,11 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
+>>   	case TCP_CLOSE_WAIT:
+>>   	case TCP_CLOSING:
+>>   	case TCP_LAST_ACK:
+>> -		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt)) {
+>> +		/* A FIN has already been received; ignore segments at or
+>> +		 * extending past tp->rcv_nxt.
+>> +		 */
+>> +		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt) ||
+>> +		    after(TCP_SKB_CB(skb)->end_seq, tp->rcv_nxt)) {
+>>   			/* If a subflow has been reset, the packet should not
+>>   			 * continue to be processed, drop the packet.
+>>   			 */
+>> @@ -7493,7 +7497,9 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
+>>   				goto discard;
+>>   			break;
+>>   		}
+>> -		fallthrough;
+>> +		tcp_data_queue(sk, skb);
+>> +		queued = 1;
+>> +		break;
 > 
+> I think this hunk is redundant.
+> 
+> With the new condition, a segment that gets here must have
+> seq < rcv_nxt && end_seq <= rcv_nxt, so in TCP_FIN_WAIT1/TCP_FIN_WAIT2
+> 
+> 	  after(TCP_SKB_CB(skb)->end_seq - th->fin, tp->rcv_nxt)
+> 
+> is always false, and it ends up in tcp_data_queue() anyway.
+> 
+> So we can keep the fallthrough, right?
 
-Thanks for the fix. This could be target to net-next.
+Good point. Keeping the fallthrough avoids duplicating tcp_data_queue().
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+I will update this in v2, thanks!
