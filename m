@@ -1,89 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797108089;
-	b=vvB3NvRQrsW7/t8V8K0kF0FLtrj7Bv2cnkqfTKF9/q00Ws2sczJrBu0U0NKF0WbZ1ewd
-	 hn722JHSiEkwJ522fQsBVf2lB0hNXWdu0+kufdIF4dSde95A7LJwwmPbBTEIoGXMphDb5
-	 YYGlK/kKKEnwK2KppJXRqpLx0W7go0RStLDEv5fU1cBA6dPh0Vlf2PSwFqoc4PzzScvZd
-	 3fN6veXPkcG0YWTWSdiuHXd4C4YtQJYKh3TCLocb8ItkO8OYja9GEq0D9Znw+XG626KT9
-	 8KVV+4EiZvKTYA7RJED01fgnZEU9gks0F9Fm06X/KbXn9KyL5rml5ja5b2Ht2PwuWqw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797108089;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797108110;
+	b=W3Qwun76hvYTG2QKyJeHR5Ajs+x4aGNPIheZlgJQrgYm0pyk2HM5Kf3vvpREPbjh7BYz
+	 UgUlc9krjLMEWh+jtshZ7QqKTrvrsdyLIyOltNa2FfYfKZ0qA3Zrp+TE3pzFs9PmcHlTV
+	 zIQLbAhNS7Fx04WwTT2qewgZq8e/OBvasGw7oGhC50RXkfEZk26z2/VlJznBONTg7Kj+x
+	 wXps1hbznTgAbGx2nSQp1HmExQiP9zETWWQxPl9yYsUDnnSoDuC5kLv8hsXHrjhakzAdt
+	 OMtN9ggYBDqpa1qRSYvffFioLTfa3HSiknHEK+YpTdCNTUCH99bkbNoMf1Ma+RQU8aQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797108110;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6OV8KKEJXAUskN4J8gSBtoZyOatBRaIdNNIZOV8Kdv8=;
-	b=1OLZwM6vogsBARO11OAVA8lWSYgAV5VylN6YzPMnIydfOsr8d2yaAnDn0JGfNGWXyQGv
-	 1PGcDsSFAT9HNKft3WgVZBqmsZokqcp5h/DCVh9lp2TGHwag+5+wNBtMxc1l6mo4ZBogU
-	 RM6LlTM6t1nPTZ7YkWzevqnHmxRUq27C/zLitBAum79nUklNNbty/g1+W94/AdHQKwWrO
-	 0kQaao+ojQjMpVcbd9uas3UI+F8ZlzoA36mzQTNu5F+QG6LhR88SlAbYebcYR81PovUs7
-	 Sb5d53GUY+/Q2YpwH46eXBxBZ/B+qy6xIHyUJMoxcooF9W2kBHZHjMxV/IAefoAWQpA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=+0l2ySHPcNpWOWTlzDfp58YBTe91bmz80qvz0w32Wug=;
+	b=wnyx3eqUjOk+S9ZQGXfBlLN8RdTHbLBWhhB07+mRKU/Mm/O5sT0+O4x3USJxJ/1mRBOS
+	 0CXVEkX0Qn1PNAbfGnoRd+DhXJPCUgmHRAHkjDLbZ5N57zdqJEjZuLQNFOWeoSRi/Enzc
+	 rwT8c4i6L0/94mtCBzjrLaFJi8VGVYnnTtgDEyJ+XyZ5NGsYij/Z3zRtmoQH4q5BXOSJP
+	 oPCzoAf2lPkzjzRbNrww4LgSpovM31ohS/7YbbDFeHZZjrnVPKX5lMaRJebdW9E66+vE6
+	 NkC9uV6Rop54cAQQ5RfoUR+LXxZt1WdlyTrsujKTUiK6xWyuOXY3VsTdgZqZwjgcKAQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=POVclECD;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8PRA2Zk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8214606A31D
-	for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 20:41:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8214606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AE87606A31D
+	for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 20:41:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AE87606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=POVclECD
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so1292502f8f.0
-        for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 12:41:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E8PRA2Zk
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c525b413cceso306576266b.1
+        for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 12:41:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797108108; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TuVULu6PNzdvI5GxMgRQ2Q2vovwUts66FXtZotbHvf6y2TAg0VqGIMb79LLJw8kTv2
+         9TSzVQHhudTjKLYk4gnOLvOSYOFXrZVaq+uc9lVODme4o8xWnFzJ1y9QqlFt1STOVsAf
+         3ZcKGLotMlkL5FF1BYgZU7gvfFgNu6qXmQR4ErEKyCh84Ik6AK6cXSjDhEtkP96Oeaj/
+         jAAgz51I5xv6ruiFgyGaZZ0gUclSsD3NDIsbX/Gbe04C1BsMSe0EAkzkoGtU76pNF+fG
+         V0j/uy4KdSwcC0CzpkV5SXV+1bkkVriMdh7gM7ux8dkjgRmkjZwyFzVI2K2htQoEbe7s
+         DIuw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=+0l2ySHPcNpWOWTlzDfp58YBTe91bmz80qvz0w32Wug=;
+        fh=UzjT4eNM3AnkhcEEIMpRvAiYmVJpQNZ8Wkfakxwnz6E=;
+        b=BQn02xCjdXQCXrcXURZwiSy+l9GMtUfy1HjTeFoLH0gmdFd8IOkrNqMmhVVVV4pBpu
+         yNydGjzHt9pt/HlWo/6BbIMczRESnCT7NEefMNCN7Rdwe7u0+0vB4+v4lUDR1ifTGk3/
+         7gQ6QrcMZZ2DrUc9AGfmwKUiuQUUld8hPovOdyYhrT+Ox/7+PKA0WeKL6zi7kAOXJFbz
+         NibwArEnMm2FvVlwOTdUYGZPGYtL2jz95QDk2xDAmdTgIz5SL8NTXM92zoNGUhXtYzyl
+         Y2uJ6aKSjfO35nKu+SFUb4Ks70Bo3lEOwQK1nC1Ly+JkAcxZOqO53JFhqEtEZUDbG7RX
+         lsUw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797108087; x=1797712887; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797108108; x=1797712908; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6OV8KKEJXAUskN4J8gSBtoZyOatBRaIdNNIZOV8Kdv8=;
-        b=POVclECDu2E1frhVwNwnipNlle5McY5YiK8xq7brXfLXXkQvTQNwi4+eEtjH8BPR0C
-         8b/+Neyv3pF3c7ZZAFd1nLY/UDbv7gWNErnJapa04SmofxSfIs/odW4aLSIrQKK2/JF5
-         WuDLfjBSk4Q0z5EKFcYmcyvS+v9buiu8vOaqVlJG7M4fG0OOYhTY5j5iYv83leoMTynG
-         NJQlZthUkUIyRi60wMFV3G9oQTSmmo44KXsWWGDZrXXjU/q5nNpR4QinHwN865LWqFzA
-         f6dzXOjeTNAGLqbsi0eNZRojpILPZIgmBwdCZX/2vrSiBn6pkw8w+Y5ZKCuJf9ZW0OJv
-         oUyg==
+        bh=+0l2ySHPcNpWOWTlzDfp58YBTe91bmz80qvz0w32Wug=;
+        b=E8PRA2ZkvuQUrnsI/qbvocXvWP/0oVebl44cFkNW4QEiBHdEN6oJUbcovmo45cRP6O
+         4B/fiCf1U4fTH/eS01jWO9e0f7Qn0ztj3k5U63qDy03Q5miYqSyoPgwje2Sg7VcP97WK
+         UJ/EyUAxifiZz3cjiUggwD/84UZN2ETuqsCzWv6Kequ7xKPtYYPi9l9YucGtBw4KGM1c
+         8lpeGV64njb+kH222y9zWp0+yYPre8R7YGMN5T4cOX5q7Njs4tgcQFKsKG0I+T9m6nv1
+         pbMMQ2fHzMiV11hWtJpvSkyb7zaNnixuctiCs/PBu62rvfey9ndxqlJzm5ptU4I6pzpQ
+         fwsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797108087; x=1797712887;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6OV8KKEJXAUskN4J8gSBtoZyOatBRaIdNNIZOV8Kdv8=;
-        b=i20ACBZRz16lNd1kvokjeiksNwoPTI8Bt943zhVPKuvWTE+1RzhxTd4rmm0NJcLrE0
-         Ttg4XFs5jD2DdWC8QoH67888FvJvXdieHo2sKiAXM4MFPRw6ISezb4S7C0VxaUMB4SAa
-         WbTFoK1q6ZzGrucSrzKP91LpEwxDCfnF/DrfE+Wu3jM8LxAGPlB1JNDwguAaMWZK46lT
-         Qbf0xy1Wtkbh1XgU4ExO/G67jqyIXdjoBtFSCt5etegp5G5ScI4pOTWnNylfaJZo9Fp/
-         vrpotDFWkQvh6bj214AYbbXSyXzPRFaDWZ9RsqDrAxnrSafKDB1uM2radkabIkvFQusK
-         LpMQ==
-X-Forwarded-Encrypted: i=1; AL+hErF9ty/DEeHrF8QWeuwMWDTgcdxUnTkpy3OX+Im/167A0kPGkjmoxYKzsrsQa37vSbt6SNRH4J39E4X/hg4GOoM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWXSiKxPZVeWQz/kawDLfSrkixpiR4EI8S/vXrSfm8gNthLtas
-	M0Ig+spkP1fHJMlSlhi0wy5whODnluNSd2tkmFWxCozBXfptrxdprzTT
-X-Gm-Gg: AZFdTZc8wbxWOJrtIB5MF5s4O5HiF3BdZaQ9FVKDHS9uY+VMiC3rv4i0cJq1mX0M1lR
-	I9KOzJnF5P0dIDlPTdxqRvTu7/ck2KhMRVsXvlZPF+GhVFohmKv/eCSELZFQ4DBxGUbxMP31PrL
-	8U+WHKvp3ndBNHLUkZmmP/MISNRQFOWkVZObx9eRrUugBAIEpx3UrYRwhh45FqYeW2jzCtTgcoK
-	IjI7HfAa57Tbhjk+pbPpVdMX9VBtbRa1ieCNBZLJ1Il686hbcI0bXh8GH0QnNWkCUz0lp/jEkD+
-	k/ofaDzuhF5nZbnIrIaVrUr7aQ8JkcZ+WDR9c29TNwmSkmLwfpaJmrlM4/uda3qtmWqD1iGk7iu
-	5SCRjwQKiWoCDaCB61CYlafKZru/eW5NTSgeCfzyOOMZFerzx3LXSq4l9LAwjkypEbc5Aq6EoK+
-	sSwFLAt6cYr9Ti+iBXRv1drTaJir2j6Q6DzZ+vnmLHkl9p+S3GxULybaRaQ1lvY5afd3eLiEWRf
-	3fMOxG3hhuIYm/ch5W1gN6E88t6FOOgyA5pQ5GaRi2TyKy40AQpLpZzv3SWGB8YPn5hEoTBMeho
-	y9x91XIPNhXo0JXwca4IT0SHzFOOluOk8r01W3Tkw1UyCbyqYKZG6M4e1FslAqDS9N/NQhsEqS1
-	emZ0=
-X-Received: by 2002:a05:6000:2489:b0:4a5:a777:b5df with SMTP id ffacd0b85a97d-4e5525d0677mr2929720f8f.0.1797108087159;
-        Sat, 12 Dec 2026 12:41:27 -0800 (PST)
-Received: from ?IPV6:2a0d:e487:41cf:3cea:5aaa:2ef9:7aaf:a79f? ([2a0d:e487:41cf:3cea:5aaa:2ef9:7aaf:a79f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e61b8ca2a4sm520114f8f.25.2026.12.12.12.41.24
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 12:41:26 -0800 (PST)
-Message-ID: <ee08837a-a1dd-444e-99a2-2766faea7b15@gmail.com>
-Date: Sat, 12 Dec 2026 21:41:24 +0100
+        d=1e100.net; s=20260707; t=1797108108; x=1797712908;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=+0l2ySHPcNpWOWTlzDfp58YBTe91bmz80qvz0w32Wug=;
+        b=VTAgvt/a1XTk8C0RKYkj9pSr15CymqiLJ7uKzlND7t/dgax5YeTtQLzF71c0EEd9L/
+         68ADa1rd5sPFMp4aw/C6T6XiFHBtag21O9PetSVU3aHGyg20LxKi/mkC59qJJ63zw9FI
+         NeflRuBI56eN0T3QoWSMGqgazFvJKilD+f9B4juvdfvBeHIxH3z7Md8aBERBdyPOdXzM
+         +vc1pOG3Q1ukLvpoKrB4aru0h+327giPuEraJi8G0c89NOqyXsCdMzJX23esVqIqO8H/
+         6mQoTsC7iokxCNLkYIB85RSdfoQz5YfuZYzgQRpY0l5+eWQqxP3QP8nuo4BRSSEzRWDt
+         uTSQ==
+X-Forwarded-Encrypted: i=1; AL+hErFGslBya9NKPUehGOd3YTiD+ptGIf1SPpN2yUl8I3SmBLOZXBhPV+m9hwbhrq+3XsOczcIz0ONMX4XtRN0dBVg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxedtAL7hBvLUwTzZ8yKjouAsZhOn1JxvgEoqLwZrftZO7kxrB
+	2ba02A5OWpwYD0tlkeyO0uzzvjj3LzEB2mHkRc6zeXqbdvwyKv5I3EvK26yK8qMJ1/odGxromtJ
+	Y66otI+rJWJzlkfYZNmsW33lMXdnTB8M=
+X-Gm-Gg: AZFdTZenC+YI8N6ZjknQAkkXBHIkCDzbRnN5mHy3hcMh0pTZWMWxdeZ5KRGfKtWBQ4A
+	ivBCiYjhKSDNWpf74E3rN6znaghBqUlRvIQiutKYwZ2xmYFtbzfv3ndfWfmUxRJijLtfGKf7AEt
+	Lm0o9LtS8oJRQyiXivpNo5/iL4DQosXwHDkWVFNJ7uAX9Kl6NTEGmYx2S4C1cB41l79CIqV5nKL
+	nE5m4WFofye0WLzr2+O/Mu7XyTswFLgBKw6dorzScDEwZRfbDQY5bvYEtHpLS3fmwpLpnkxC5hD
+	Oi3+IUqWNIke6UaiOhbl8I4XBG8Zm+qr61fn6+Ss58r52J8iT8nIYz69dCjIRLXckT42zOuRu1D
+	vmfCg5OY06n2CtORkq34p8AY6QJnYDcLoUHdTlc4ogTKcyIj6VWmCEOP9usy4hH2+sQ6JHoOhNk
+	4YVGMODV3wJW/pmCzlTCIIxooQ1yb68wiLdn76KMGkqur6+wUQJSJ4TcCFL74TcauaQIfPD2XJf
+	3eUNVIYHcGFDxBHEGwqzRpL1pqb8F3B/iosWriB
+X-Received: by 2002:a17:906:7307:b0:c55:53cc:a873 with SMTP id
+ a640c23a62f3a-c55edd724efmr181139066b.38.1797108107724; Sat, 12 Dec 2026
+ 12:41:47 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -93,52 +105,55 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 11/14] futex: Wire up set_robust_list2 syscall
-To: =?UTF-8?Q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>,
- Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
- Darren Hart <dvhart@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>,
- Arnd Bergmann <arnd@arndb.de>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Waiman Long <longman@redhat.com>, Ryan Houdek <Sonicadvance1@gmail.com>,
- Florian Weimer <fweimer@redhat.com>, Thomas Gleixner <tglx@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-api@vger.kernel.org, kernel-dev@igalia.com,
- libc-coord@lists.openwall.com
-References: <20261211-tonyk-robust_futex-v10-0-b67ace9ff926@igalia.com>
- <20261211-tonyk-robust_futex-v10-11-b67ace9ff926@igalia.com>
-Content-Language: en-US
-From: Gabriel Ravier <gabravier@gmail.com>
-In-Reply-To: <20261211-tonyk-robust_futex-v10-11-b67ace9ff926@igalia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <20261208103007.26866-1-dennylin0707@gmail.com>
+In-Reply-To: <20261208103007.26866-1-dennylin0707@gmail.com>
+From: Dmitry Safonov <0x7f454c46@gmail.com>
+Date: Sat, 12 Dec 2026 20:41:36 +0000
+X-Gm-Features: Aa3M54q6y-iCLGSQR5oB6eJjcAlBvlVXG0pLYYSV8uomleCsVv0vloUkPaESz_Q
+Message-ID: <CAJwJo6au-1+qW2fwCvApSU3Qz8mu3p3ZpOYd1D58WOouTvNayA@mail.gmail.com>
+Subject: Re: [PATCH net-next v2] selftests: net: tcp_ao: test listen socket
+ RST to a v4-mapped peer
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	davem@davemloft.net, willemb@google.com, horms@kernel.org, shuah@kernel.org, 
+	dsahern@kernel.org, rastislav.szabo@isovalent.com, netdev@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/11/26 1:28 PM, André Almeida wrote:
-> Wire up the new set_robust_list2 syscall in all available architectures.
-> 
-> Signed-off-by: André Almeida <andrealmeid@igalia.com>
-> ---
->   arch/alpha/kernel/syscalls/syscall.tbl      | 1 +
->   arch/arm/tools/syscall.tbl                  | 1 +
->   arch/m68k/kernel/syscalls/syscall.tbl       | 1 +
->   arch/microblaze/kernel/syscalls/syscall.tbl | 1 +
->   arch/mips/kernel/syscalls/syscall_n32.tbl   | 1 +
->   arch/mips/kernel/syscalls/syscall_n64.tbl   | 1 +
->   arch/mips/kernel/syscalls/syscall_o32.tbl   | 1 +
->   arch/parisc/kernel/syscalls/syscall.tbl     | 1 +
->   arch/powerpc/kernel/syscalls/syscall.tbl    | 1 +
->   arch/s390/kernel/syscalls/syscall.tbl       | 1 +
->   arch/sh/kernel/syscalls/syscall.tbl         | 1 +
->   arch/sparc/kernel/syscalls/syscall.tbl      | 1 +
->   arch/x86/entry/syscalls/syscall_32.tbl      | 1 +
->   arch/x86/entry/syscalls/syscall_64.tbl      | 1 +
->   arch/xtensa/kernel/syscalls/syscall.tbl     | 1 +
->   include/uapi/asm-generic/unistd.h           | 5 ++++-
->   scripts/syscall.tbl                         | 1 +
->   17 files changed, 20 insertions(+), 1 deletion(-)
+On Tue, 8 Dec 2026 at 10:30, Hungyu Lin <dennylin0707@gmail.com> wrote:
+>
+> Test that a dual-stack listen socket replies with a signed RST to an
+> IPv4 segment from a peer whose key was added with a v4-mapped address.
+>
+> Commit ef3e21c61baa ("net/tcp-ao: fix reset key lookup for IPv4 segments
+> on IPv6 listeners") fixed the key lookup for this RST, and a selftest
+> was suggested in its review [1].
+>
+> The server kills the accepted socket without sending a FIN or a RST, so
+> the data that the client sends next reaches the listen socket, which
+> replies with a RST. That RST is signed without the ISNs of the
+> connection and the client drops it as a bad segment, so the test checks
+> the OutRsts counter on the server, and on the client the bad segment
+> counters of the socket and a tcp_ao_mismatch event. The case runs after
+> the netstat checks, as those expect no bad segments. In the _ipv4 build
+> the listen socket is an AF_INET6 one bound to :: and the key is added
+> for the v4-mapped address of the client.
+>
+> Let __test_listen_socket() take the family from the address, and let
+> test_cmp_getsockopt_setsockopt() compare a v4-mapped key address with
+> the AF_INET address that getsockopt() returns for it.
+>
+> Without the fix, rst_ipv4 fails:
+>
+>   not ok 15 listen RST: Counter ao.netns_ao_bad was expected to increase 0 => 0
+>   not ok 16 listen RST: OutRsts counter did not increase: 3 <= 3
+>   not ok 17 Some trace events were expected, but didn't occur
+>
+> Link: https://lore.kernel.org/all/CAL4WiiovxhEi8G4W9F7faF9COPTaUcjo_1VF2ObJpbUB0i1ibw@mail.gmail.com/ [1]
+> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 
-Shouldn't arch/arm64/tools/syscall_32.tbl get an entry too?
+Thanks for adding the test!
+Acked-by: Dmitry Safonov <0x7f454c46@gmail.com>
 
-> 
-> [...]
-
+Thanks,
+             Dmitry
