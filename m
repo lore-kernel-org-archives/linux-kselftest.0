@@ -1,100 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797104470;
-	b=lsCYi6i0VLtQn8LAHvduD6bi9c32M4eSw2yi5NnmlfPRkwrM59znfcLhKPbMgwSPg6f9
-	 /O/jEn63GB+UmKNXH2mxwWNMXL+YUeAVIAGTGfd9T+hAXZBfFVgH6cSVEhjKowRHLMQP1
-	 lo3XcC0loR12F0sWy8Hr55x5aicPmf2rj/z6e5768O+0Eizcii1DuQiT68Q51ttFb61i1
-	 3pqnOpySUe15RjtLzcNuYHAAYzTg/XIAABX82W9kSvhprqn5Mda4CRNb7yLQwEgSaLXOK
-	 fjxPlV1tz9Es949ApiUCmU475gcpR3kydUCoqX8u0KL45PnomyZhw+wuIT4HSZEAm7w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797104470;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=OAD56Q9TPOMrMcSt8mAKq9kFYVFhgc21yXyJgiman+4=;
-	b=GYLv3jIuFLtsO9UQwIYlISt/x6czpcPoiK+04wAfGlEcpDeWmFemTfazNe1B377UClb2
-	 r96Pml7PDJQ8merGkmakkNfm7/GD7hcjAsswJrjKXQ73NITIlWvK1imsECGdx+yOkjTHh
-	 NHYwsLxJSEtmt+WCxpVpZdiRYLKoJ7d4HsftODyM1doabGLIcWLsVSu/WYhse27NoAKDl
-	 h3ddZ8sosj4Agx50h7EbqsjPTwV/9XBmMnHsp0cTJNjLzIum2EgbsxTUodGOWMKSwNBaH
-	 YkHeCH0nuZPWjHyEC9mlMKeokpKV3nfNCy39VwoqQoPadIGXVQQd97rkAYM8xis7vww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lxHLEuoR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797106024;
+	b=4nqd0zGs3YRBdkUZOq6vfQKrOaIIIRjaY6WcwG+GQModmrR87aU4qMgYHjxS1wgcWpEI
+	 NkdfH+iaRaOVOC0103Q4EpuAF5qxuPNQdcwzfoicDL6Py2zkWv33WynZExTofOGMpUcLA
+	 8k82bBJYfQDcGibJ3xRo3nMDFcPGusbVTy4P9gQlo092Cgs3rDIUcj7uT6J8AXw8lpjF+
+	 j+9ylvGCdqKxz1YEgCI/amYnU/LiRf52x+YlNdH1y8mYt/l9/Urke62IghT1nn1gTEomf
+	 NXGtRp3Nv06gPTnWuZ2D6kMyHurHoBeqWq0vx+xMVByt3XnxuhNavdjYGjbpbrwiQtQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797106024;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=1kMJ9xJLm9p5SnDI6lbUwKfd5nHFM3tV9cY/VT+BpS8=;
+	b=F0LXK5bXKAluGjNenl6u0CdojnM+iT/ASM/ormBsvjUVp9knQ6RwHA8rappXEdQj3IfX
+	 dCMnGzJgqFy0qplLjep5NGBi7pfdlqxgCd9xoQF8p1UDHhDAekWFohC5nGe3GBL5GGxQf
+	 ta5FWBeJCHnzKxNHL6XiMBLN4iTZn0desZntDY8v0whR3lZ3jlsaztnHxbRKTIxt+CUFn
+	 uol0Kps0FyaN4JVM7WAuMYM7esUyLz90K3y17JuCfHg86xDIepCzo5GMvH0Xf7MOkiNrd
+	 88yG3jbyHkNrClPj9by78HdjTVoHQtIdru903HsV+Y4WTiQ9HcNJrEKgD92SZusBwHw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouveQIUL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6029D606A31A
-	for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 19:41:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6029D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D522A606A31A;
+	Sat, 12 Dec 2026 20:07:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lxHLEuoR
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67db23d8892so1736208d50.2
-        for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 11:41:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797104469; cv=none;
-        d=google.com; s=arc-20260327;
-        b=leZUHQPc9kfp3pGyQ/8Z7BkalON/GaZKraZ4mK770oWdh3m6nqjeqcP/gtgNhNuf/J
-         h92/FZgM7axWhddvY2d0HB0yFCPbYp2E8z8qKtiRk8x2+oEMeZXGjPGPcRYd/0HLbfYI
-         q3O3pMhQ0yqCaWVFHmI+V/Yz6yEuLjnPQfaNJanZD58283mHDnj7lFdoe9Ma0W2Gv0gH
-         ZGfbzbWXqfz4xBwKxFjM9lA95USiCKAVBKTWuooUtHKSm7y45ptw+sU2cyVXbep6iRbl
-         UDOdsTR0ub8AW007+0sh4VDV7+3t3Hvnr35XX5IcLjvQ8PvoPJPtYZHKQtCSUrmpgrHL
-         K1IA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=OAD56Q9TPOMrMcSt8mAKq9kFYVFhgc21yXyJgiman+4=;
-        fh=C1so0XnuPQk6tmySoMl/Wydy1p4QV7VZXbhmQ/JcTfA=;
-        b=l3PyzfCj5jO88XQM3RAiJvejs7PO3G73eof/9+rGVw9lse8Cc1MJMJ+Jk6Glq/fjLs
-         cVXvt8NEXXYrc6MkkQKvIIeClG9h9XTXktfc1HFycyFDq3gWLWmKa52ChKGL+vhr0o/v
-         b8094UdqWZgsrJ4eDBMMxvESdDJhU1rTqRfQLxfuEnp1XIApW8BabcHBTEgIG/jUfz5T
-         3BgoPkE2K51KYcbCfcR+J3iqzkLe1zUz4du5M1++cqFG/QTiXkpDgKE/XE70cXnMCYFL
-         1V1QR8GxCGiVTRMAUBxfoBsIRoY/OnQbNiENjvjOVVivBuwxIiIUVE3Xcn/IGAjTN2eg
-         SR7w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797104469; x=1797709269; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OAD56Q9TPOMrMcSt8mAKq9kFYVFhgc21yXyJgiman+4=;
-        b=lxHLEuoRSr8sc7+tt5sHmFKRk4Df2SRW/qEwav/7KprYh7xripgwC0VnmYu0iEU7xN
-         YqZev70L02M6w+s03lxxgW6gInLHb4UeqimgGjd5r1ZdkxHGAfTEQ6+XohagSNGQ1mjC
-         nt8xRd90acwqtL2sJG+ao/kOYkqF/6jDyD4V0f1UYbXPA1L8n95lQhZb0dCHZ2LWUpM0
-         scP/dwBQpeZhIS5a+ex5W57sU5DlfCBW/Fx8J8TgYzJn5XdeJxLkvG0YracHN86vIj9v
-         081Qz5fQXq3UbhLcKSjGqM2HFgewzLFSdOjw4rIVy6dZBWmXKRIX2ZY/+c4qcJKOwtMc
-         tzFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797104469; x=1797709269;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OAD56Q9TPOMrMcSt8mAKq9kFYVFhgc21yXyJgiman+4=;
-        b=Tp7he5u5QgS3JKLegMzozAuyTJxMuiuIqWQMI9kL+MWLPFPk2Pid4uHMhLKo/n2SbT
-         hXU9YZbZP9Vo7gksLB7xzdqSV8ymN75KJQHvAL0ELKJvpHwC0RD5K9uNgtnzEOEZA9+q
-         dpH8wTFQOcJM8x4pxSz4qOFMcch/d/41gOgG4LqByDYvcQXEAi2jpHkamFgak7gnPP9T
-         qAMcey/vN7iFWaqI58ZQh7Y6a3RcZYNP4ebUWWy+9R7EGLAyB2GLUJBMwfXOUm9S3P4T
-         hIJ2jy+432QooNO67Job71BHz2iGOPTiQIml5ncYBc+Qqn14+yLkxsfpG0Jvq4Jv/ukM
-         PZIg==
-X-Forwarded-Encrypted: i=1; AL+hErHqFv5mqCF1xDBdIjMzMfg/XMYF2/bbLjIEBNaewU9Eq5kkchZVTExI+HcQyzCBZWNs88k93vG1VoXEK1a2hho=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF82J70a+jOzCLBz7gK+r01yCk2I9cf3cSqf9dQNm7VxQ+rG8oF
-	k+S8FTnu+DsSTBkWvNe1LgR6QEb6TMTASUDhLDWT991zhoqQ4mutKeZk0jELVSU7VBANe8Ab8BF
-	0rva4ZDOCsRUD9h0iB6Te0FInDyGrvck=
-X-Gm-Gg: AZFdTZc9Axgw++kq1xlvDFYnOumd0rxVzm45LRCemaKrMI2aasD9hW0oGgrTkqDjzGO
-	81xM4x+yGxz2jON17ymBUGG9Em25HqGlXyZNxN4Vwby4Cjyc2es6qXrMTrZyjzgLxXThKCfHtv+
-	+NguM4vPNsZKhVB5lvtJ5pBKvbJqoNxiB4RdXvuZ0XG/DRoqxSvowYoVJ8W7KHDoEqslanLWbgs
-	vAis3qFFeWm1uqYCwgcL6j1H2cWcS1kE7r3LLwE2+CMhLEpdi3MuGyQGESKyUR2kOAiDjhVLHCE
-	xh9Ccf2eD7jBZdJa9vXRjvNO0x53+Khf5yae+MXdDiETD/IRFfDLONUSb5eY1jY7y+Fp2rCgo5P
-	L180MX3LOBvKXkTYuCOGi4FfBIj8DO5Q5gaz0j5enI1Q2s8pNydklmStX6g==
-X-Received: by 2002:a05:690e:1341:b0:67d:e4c3:d850 with SMTP id
- 956f58d0204a3-680644f86d0mr835604d50.80.1797104469297; Sat, 12 Dec 2026
- 11:41:09 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouveQIUL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C8071F00936;
+	Sat, 12 Dec 2026 20:07:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797106024;
+	bh=1kMJ9xJLm9p5SnDI6lbUwKfd5nHFM3tV9cY/VT+BpS8=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=ouveQIULiF7CdpjpussurgMilKvGNIdnWYS9F2YpFCn7X3+6ct8WGNVWl5EcVusbS
+	 H0bmFN4Eh3OjLLLbeodiJM+1hL3MGt9Rz4CmhpSxBZCVU6+fsK30DoXeVb0F6LGnYa
+	 MXGpHL9nrF9keN5rv7NBxr9ksEgjk9DlEzpypjU88c7XV6FLL5piJ3lNDwJN0fgkys
+	 pZ2WRlQgkaBxmtvfQMo1NOSs6IZV138Sn6hsLusNt1n0PeIJTU82JyCw9SIXlGY3SN
+	 B9B912UtSClM6/hGxwPIuUoywYbljhoHQu16rKrL8kzAaMruiCTVtd5jBzcww5qeUN
+	 /+/xgUJZz6zmw==
+Date: Sat, 12 Dec 2026 13:07:02 -0700 (MST)
+From: Paul Walmsley <pjw@kernel.org>
+To: Guodong Xu <guodong.xu@oss.qualcomm.com>
+cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+    Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+    Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+    Randy Dunlap <rdunlap@infradead.org>, 
+    Radim Krcmar <rkrcmar@qti.qualcomm.com>, 
+    Florian Weimer <fweimer@redhat.com>, linux-doc@vger.kernel.org, 
+    Andy Chiu <tchiu@tenstorrent.com>, Mark Harris <mark.hsj@gmail.com>, 
+    linux-kernel@vger.kernel.org, Conor Dooley <conor@kernel.org>, 
+    Andrew Jones <andrew.jones@linux.dev>, linux-kselftest@vger.kernel.org, 
+    Paul Walmsley <paul.walmsley@sifive.com>, linux-riscv@lists.infradead.org, 
+    Peter Bergner <bergner@oss.tenstorrent.com>, 
+    Aurelien Jarno <aurelien@aurel32.net>, 
+    Zihong Yao <zihong.plct@isrc.iscas.ac.cn>
+Subject: Re: [PATCH v10 0/4] riscv: hwprobe: Expose RVA23U64 base behavior
+In-Reply-To: <20261126-rva23u64-hwprobe-v2-v10-0-bea130335fc4@oss.qualcomm.com>
+Message-ID: <5de4e7a4-37c6-ce3e-c2d5-6fb82595fe4a@kernel.org>
+References: <20261126-rva23u64-hwprobe-v2-v10-0-bea130335fc4@oss.qualcomm.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,54 +68,58 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261101194814.188536-1-asiyee994@gmail.com> <0e376ae141a7b8308af63f7c4e3bbdf3.ndokutovich@gmail.com>
-In-Reply-To: <0e376ae141a7b8308af63f7c4e3bbdf3.ndokutovich@gmail.com>
-From: =?UTF-8?B?TXVoYW1tZWQgU2FyxLF5xLFsZMSxeg==?= <asiyee994@gmail.com>
-Date: Sat, 12 Dec 2026 22:40:57 +0300
-X-Gm-Features: Aa3M54o1nO-dP0K1zQmGUtmS1Yo6lCfA1ntD6Iablmpj0PALpCLNc9FOdkyiH2s
-Message-ID: <CAK77STATw3XRBUDBf-yxQYd=Nvins2ue8HgNGDaXgW=rs+gA=Q@mail.gmail.com>
-Subject: Re: [PATCH] selftests/ipc: Use IPC_STAT to get queue information
-To: ndokutovich@gmail.com
-Cc: Shuah Khan <shuah@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
 
-Hi Nikolai,
+On Thu, 26 Nov 2026, Guodong Xu wrote:
 
-Thanks for reproducing the issue and testing the patch.
+> This series builds on Andrew Jones's earlier RFC [1]. It lets userspace
+> check for RVA23U64 conformance in one call, instead of walking hwprobe +
+> prctl across every mandatory extension.
+> 
+> The series adds a small framework that resolves profile-class bases
+> (currently RVA23U64) from the kernel's ISA extension bitmap at init time,
+> and surfaces the result, together with the IMA base, through
+> /proc/cpuinfo. hwprobe reports the same bases, derived from its own
+> extension keys, so that they follow what the kernel enables for user
+> mode. Later patches can add other bases, such as RVA20U64 or RVA23S64,
+> without changes to the surrounding code.
+> 
+> One change since v9.
+> 
+> >From Radim's review of v9 3/4 [3]:
+> - hwprobe no longer reads the isa_bases bitmap. RVA23U64 is reported
+>   when PMLEN=7 is selectable and all RVA23U64 mandatory extensions are
+>   reported in IMA_EXT_0 and IMA_EXT_1 (I, M and A are the IMA base, and
+>   Zicsr is implied by F). The bit therefore follows any fix to the
+>   extension keys, including the host-wide rules in Radim's series [4],
+>   with no second copy of those conditions in hwprobe.
+> 
+> Part of me is a little concerned about the hardcoded masks,
+> RVA23U64_EXT0 and RVA23U64_EXT1: they are an exhaustive list of the
+> RVA23U64 mandatory extensions, and another exhaustive list, as
+> __set_bit() calls on RISCV_ISA_EXT_* bits, already exists in
+> riscv_set_isa_bases() in cpufeature.c (patch 1). Merging the two into
+> one source is not straightforward. But as said, RVA23 is ratified and
+> no further change to the list is expected, so I tend to keep them as
+> they are in v10.
+> 
+> Unless someone has a different opinion; please speak up.
+> 
+> With that, series outline (v10):
+> 
+>    1:  cpufeature: per-hart and host-wide isa_bases bitmaps; RVA23U64
+>        detection for /proc/cpuinfo lives here.
+>    2:  /proc/cpuinfo: print "isa bases:" and "hart isa bases:", e.g.
+>        "rv64ima rva23u64".
+>    3:  hwprobe: expose RVA23U64 as RISCV_HWPROBE_BASE_BEHAVIOR_RVA23U64,
+>        derived from the IMA_EXT_0/IMA_EXT_1 bits and PMLEN.
+>    4:  hwprobe.rst: note on what "supported" means for a hwprobe bit.
+> 
+> Note: patch 4 states the rule for all hwprobe keys, but some keys only
+> follow it with Radim's series [4], such as the Zicbom/Zicboz keys.
 
-Would you be comfortable with me adding a Tested-by tag for you in v2,
-based on your 300-queue test?
+Thanks, queued for v7.5.
 
-Thanks,
-Muhammed
 
-<ndokutovich@gmail.com> adresine sahip kullan=C4=B1c=C4=B1 12 Ara 2026 Cmt,
-22:26 tarihinde =C5=9Funu yazd=C4=B1:
->
-> Hi Muhammed,
->
-> I reproduced the failure on 4ec72f133408 (mainline, after v7.4-rc6),
-> with the mm-nonmm-stable cleanup applied (the one that makes
-> dump_queue() return -ENOSYS and remove the queue before skipping).
-> CONFIG_CHECKPOINT_RESTORE was enabled, so the MSG_COPY path runs.
->
-> dump_queue() scans MSG_STAT over kernel queue-table indices 0..255.
-> With 300 queues already created the queue's index is above that range,
-> so the loop keeps the last msqid_ds it saw and the test fails:
->
->   baseline:   not ok 1 Wrong message size: 15 (expected 0)
->               not ok 2 Failed to check and destroy queue: -22
->   + patch:    rc=3D0, no failures
->
-> IPC_STAT takes the queue id directly, which removes the failure. Your
-> patch still applies cleanly on top of the mm-nonmm-stable cleanup; if
-> you resend, this 300-queue setup reproduces the original bug and shows
-> the after-result.
->
-> Andrew is on Cc because the cleanup touching this function is in his
-> mm-nonmm-stable branch.
->
-> Thanks,
-> Nikolai Dokutovich
+
+- Paul
