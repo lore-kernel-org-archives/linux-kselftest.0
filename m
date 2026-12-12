@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797064719;
-	b=DONu9fanNxfvH9GmSfrpClnw+hk5Ykw11VPkOe+d+F6UfTnMaQdEHAKYAAAC1vMxF3Bw
-	 ZHks5bRIaw/jLftzrw5etg4CJOg3++ZsyyshfWWOKt1X2meASyO0GUGMURb8khRuUEQWD
-	 fe4xBxPcpL6mS/Dt9ejJ5lk2GrvWf1RHKeLvuggjlh5WZZWT+zMrSthtBEfG2DwrE0LoD
-	 pUHHHlzS3oLod9pLMn/wVtygyV4cxGP1g8xQ8fnUbDJu0mrQKbvlcibE0Ur+alDPsi0xF
-	 wcyXZ8Iyyx1zRuqCUAyTIFxvJ4Ph1dXbnyn9hZl0cB+Bz9cAQefAqzbFgz14QAkX0RA==
+	b=0d0E6BBGfQvmdEpiZk2MGL6OScLwVmLmjqDn/8Ms4gFlQY1IF86u5ehMHhxKyRB52IEp
+	 rbUcHDlJ1OwH2Bi/A4UQc2WLziEk9QpA5hcU6N9hfZTCi3XjT1ekqFugCGs1oV2xx1dNY
+	 XHA52Owa4eTrDCvmE3Lfy1E/KNaV3owkGTOYYJ4GiWKCEyCoWmE83JVNAdOojBSSDbuld
+	 RGJ36EO9bc+0J6fnmRToKlI6bhYITTsx3eRUsOShDhEp8axBPx1hlDnE/igOTW63qkhOh
+	 sx049+3onGwQbjKTK5+X6t5UC4Ban8Lm5ZDEK1tYH+HFNw6t0f8mG/KnHSYYN47ZxEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797064719;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Assisted-by:
+	 Message-ID:X-Mailer:MIME-Version:Assisted-by:
 	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=Q1D20xra9a+iwQDH9G7OCPOhMKWduykXKwJXuuW2ihE=;
-	b=iUul1HP9WMU5XOt+nB2nT8+Swrgj5RjwowJav+BNkurvpLKB0aaXcleB44fZwV4NTa8V
-	 tLnZx3HWGfdOG3vLjsDWVTdcp/PhCFR16w7/3Nza1B6ifFUIdy/X/ci7dKhjSvX3AVXn1
-	 7RKLWmmFIB+xs1sy+iOONvBS7IrgEPvYXabZPSrobrZj3sf7BUpLYMLHN29Smhc2E7hgP
-	 mV319lf/Vmv5xv4ahASaDaojssnPfrlLnxaQPTPu1QEII9LkvJVuJ8o4bNi1z1tNy0ry/
-	 ufctvXqxWCEHBzZta3LooI46QoHaQBDbp1UFZ9blads5y2BB3oCVDAMtI1XD+s24wkw==
+	bh=PJX+RXrT4v2PyCBlBT4gKqKUaoM2ghoPrdL1IRAj028=;
+	b=IaitkhloERLlLPFaQL2OHbOhYlLnyjUsOHhLCyV0WJcCmJrOZIV6FophUaPn3LQnm/lO
+	 x9MLxPpdZ2c3F0AXfnuaTzAiJ3leM8RyrmAhfzvZcsb7LWjP0WQC4nOZsmVyw48OtXDYZ
+	 Gw+i/Y9Yz0E1/If9lLNXTAzV1rkpTF5tH5ZFAALI5A7/o5V0TBB0Agedi5gFdbwqkZWfW
+	 8dnOax0kQkQkt19NkOSD778PAdnr/N4EvKUnRXbsCBWgmgqMy3g7PyA/fI5H+sDG6pnx+
+	 xyeYJ66XeAxZKVlwxX5U/K0GEgkSerROUGH6dJUkhzTCIAlpc8wbIH78gzaWUC7uCBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=tychen.cc;
 	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=GDIhBl4l;
-	arc=none smtp.remote-ip=104.207.68.21
-Received: from out-93wp-a21.jellyfish.systems (out-93wp-a21.jellyfish.systems [104.207.68.21])
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=bWO9qZ4f;
+	arc=none smtp.remote-ip=198.54.127.78
+Received: from out-zbxj-a78.jellyfish.systems (out-zbxj-a78.jellyfish.systems [198.54.127.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB01606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA259606A31D
 	for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 08:38:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDB01606A325
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA259606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=GDIhBl4l
+	dkim=pass (2048-bit key, unprotected) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=bWO9qZ4f
 Received: from fedora (unknown [151.145.76.168])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jmfwY0Ftnz2x9B;
-	Sat, 12 Dec 2026 08:38:20 +0000 (UTC)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jmfwR6KBmz2x9B;
+	Sat, 12 Dec 2026 08:38:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1797064706;
-	bh=Q1D20xra9a+iwQDH9G7OCPOhMKWduykXKwJXuuW2ihE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=GDIhBl4lfOLit/31u5hxMtMZchZRXVsrr1qTpZ+CJMD+n+DybnaZvfDwywDyu2cco
-	 l6XttOcTRr4Wdu+pMaeYlhJ3j53ipXAJuDxtQWXLZ1k61kdfiUudicN/riMCJLy+C5
-	 QX73LYuDIaqrN88T5gF64sPhgAH/Hx1GiVdpf1RCAygiIkSZRIKVZ+bxDB6DG+Psom
-	 N+JTg/ZtPVdik4duFl0PfiZtwW0yJ9tuKNBpupNgKHYzRWcrjCD3XJtVFC1SU3l2Pd
-	 DBsLnYmHCg844ViYEHcZdTS0YWrEWOYFTnMV/kNTJCBf5pXOuuK9fFD+FxM+xOTM5F
-	 ur5KfklwmhgJQ==
+	s=spacemail; t=1797064700;
+	bh=PJX+RXrT4v2PyCBlBT4gKqKUaoM2ghoPrdL1IRAj028=;
+	h=From:To:Cc:Subject:Date:From;
+	b=bWO9qZ4fHQRQ8k9P1HFAOcdtVk+Ux1XCQXlCs8bGtdO8UJu/TeN7uEZ5c291n3zQO
+	 v9GS67mjXuO0UOwK2Lm4q0clUXHuglGgrCoCWD1qcPe7obmeqX8krOZyK516sCIZY2
+	 pDNqFY+eXhQmcOe4Exu+vqoNb9YayZQIPju9WG2cXUnLOP4o2q/AODnlI9Ia8OEJml
+	 n7bAbgNwZdk9Hap3z5oTzaY1EgE0WhRBEpbmfvAy2mziwwcdKY8EAerzQhzngwedxP
+	 s/9td3rL9U0ZmphPINxThFlUx3oZbyRCP3AnFqhg55E5BEKhTQK4K8V/6uRi1z8eRv
+	 puZV4FweotY0w==
 From: Tianyi Chen <hi@tychen.cc>
 To: bpf@vger.kernel.org
 Cc: Tianyi Chen <hi@tychen.cc>,
@@ -66,12 +66,10 @@ Cc: Tianyi Chen <hi@tychen.cc>,
 	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
 	yatsenko@meta.com
-Subject: [PATCH bpf v3 1/2] bpf: Report lost RHASH batch traversal keys as EAGAIN
-Date: Sat, 12 Dec 2026 17:38:05 +0900
-Message-ID: <12bc6f4d5bd7886483e005c5629a47fc19c15878.1797064657.git.hi@tychen.cc>
+Subject: [PATCH bpf v3 0/2] bpf: Fix RHASH batch cursor loss
+Date: Sat, 12 Dec 2026 17:38:04 +0900
+Message-ID: <cover.1797064657.git.hi@tychen.cc>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1797064657.git.hi@tychen.cc>
-References: <cover.1797064657.git.hi@tychen.cc>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -85,51 +83,37 @@ Assisted-by: LLM
 Content-Transfer-Encoding: 8bit
 X-Envelope-From: hi@tychen.cc
 
-If a key is deleted after a batch copies it, rhashtable_next_key()
-returns ERR_PTR(-ENOENT). The batch code treats the missing next cursor
-as end-of-iteration and returns -ENOENT with a partial batch, so callers
-can silently stop before reading keys that are still present.
+A concurrent delete can make an RHASH batch lookup report end of
+iteration while other keys are still present. Return -EAGAIN when
+the traversal key disappears, just as we do for a missing input
+cursor.
 
-Translate a lost traversal key to -EAGAIN, as for a missing input cursor,
-and preserve other iterator errors. Still copy the collected entries and
-update the count, including for lookup-and-delete batches.
+In an x86-64 KVM guest, the concurrent-delete test failed on
+unpatched bpf/master. With the fix, all 17 RHASH subtests passed.
+The five batch subtests also passed five more runs.
 
-An LLM assisted with patch preparation and testing.
+Changes in v3:
+- Rebase onto bpf/master. No change to the kernel fix.
+- Wrap long lines in the selftest and move the LLM disclosure out
+  of the commit trailers.
 
-Fixes: 818e00848227 ("bpf: Implement iteration ops for resizable hashtab")
-Link: https://github.com/kernel-patches/bpf/pull/14700#issuecomment-6641291019
-Acked-by: Mykyta Yatsenko <yatsenko@meta.com>
-Signed-off-by: Tianyi Chen <hi@tychen.cc>
----
- kernel/bpf/hashtab.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Changes in v2:
+- Add the batch tests to the existing RHASH suite.
+- Carry Mykyta's Acked-by on the fix.
 
-diff --git a/kernel/bpf/hashtab.c b/kernel/bpf/hashtab.c
-index 6e2115477cb9..346a2afb4ad3 100644
---- a/kernel/bpf/hashtab.c
-+++ b/kernel/bpf/hashtab.c
-@@ -3556,14 +3556,15 @@ static int __rhtab_map_lookup_and_delete_batch(struct bpf_map *map,
- 
- 	rcu_read_unlock();
- 
--	if (total == 0) {
-+	if (IS_ERR(elem)) {
-+		ret = PTR_ERR(elem);
-+		if (ret == -ENOENT)
-+			ret = -EAGAIN;
-+	} else if (!has_next_cursor) {
- 		ret = -ENOENT;
--		goto free;
- 	}
--
--	/* No more elements after this batch. */
--	if (!has_next_cursor)
--		ret = -ENOENT;
-+	if (!total)
-+		goto free;
- 
- 	if (copy_to_user(ukeys, keys, (size_t)total * key_size) ||
- 	    copy_to_user(uvalues, values, (size_t)total * value_size) ||
+v2: https://lore.kernel.org/r/cover.1794379108.git.hi@tychen.cc
+v1: https://lore.kernel.org/r/cover.1794056839.git.hi@tychen.cc
+
+Tianyi Chen (2):
+  bpf: Report lost RHASH batch traversal keys as EAGAIN
+  selftests/bpf: Cover RHASH batch cursor loss
+
+ kernel/bpf/hashtab.c                          |  13 +-
+ .../testing/selftests/bpf/prog_tests/rhash.c  | 191 ++++++++++++++++++
+ 2 files changed, 198 insertions(+), 6 deletions(-)
+
+
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
 -- 
 2.56.1
 
