@@ -1,85 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032901;
-	b=BZCwKOyUjxnvdvW8o+K1zua4FwvRXq1H12MMABWx7aHSsSCUTV5tcYt3ya7h19wMK97m
-	 vzLTZqCS9Xh7bzb4I1F4QM+qEe1Uy/SwHjYgQjK/OtAJG5sB3X8LwxPA04c7AEfWYR51V
-	 uhWnreOyF1Nj1Gj0sUTjRleO1CDNbH4YaTV9Aleh6TyNlrJ5r6e0Dd1qmJ0VgW+grZoTU
-	 7x6PK2hOreeX4jvdq0SmoXP3heWgnm8L85aVCe5cZ7ucRw63citxk+0tmjEuxHBhpDF4U
-	 VohNOFi/WBY3h8zQjbLL6rW3BE2NicoraViHUgvRCckGtqhQoVFqw9fFfAaEU+cH00A==
+	t=1797034082;
+	b=sY1hdnRjJCiZvyg76gqEmeMwcQ9JCr5pVwkPXsAZ6PKX2J/0+nGhUhuAfRSZlWJpvqgN
+	 EfNLVmMAHNn2PRtCIRg0ho4/4QcAvgQRlNurnO2Z55oXQel44l9bIqdBqDlwbxCTv/fun
+	 wwjzGxLpsioPSUE/UQHEaZNfcLaXn7qdEQX65WR3poTi+wQi1EZAIUgPQ1+tkHBXSZof5
+	 roTt0JpURcVqS2Mq6p6ZpI/BvmVUdyks9zTjWR2fLQHMATVOAFuZ1s8uIi58AqUlpZpHd
+	 HYqomZOEpKzNgx4pJFgLQ996wbnrLuzXLhsFvhbXgXJqy3+9Yp1t/vSh29RhpsD6Lnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034082;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=/SXiID6TVatxMX3c91ysRFrCKtCYSZnMy+o5ReqPngU=;
-	b=sXERaRdTgEektFKrc9pnYe5EK6QuD11Ot7TrowwqK8Gs6zhoUo1ox0BI9DvF8POsQIAX
-	 Ujm15uzTqm7j7TJ6p7muSFoVimTbJBakMB1t47cBQU5HceoYC9MQQK5uiBh7VViha3K00
-	 ZIJ8n0u/dxLrGvizyOUUF1S8WbQX6VjsghRMMoL3a4ri8gob1HIOuBe4+CSpHxoF8gUUJ
-	 23NcQpFpmwI2Nj16TRxUMZ3SjFxqZSY90gWy7H4ohKMFqsZcdGQ/pwTXkR8pMUKywH5RR
-	 jIKXDZdMIt6nhgzP9O5NjzXvhH9J+NBPAOHWCsfoevQSYZeyV9IVnz9/1MfhgnYOsyQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=wiX3/aMieY8nFRbGM3j+1Og6YROLTwec7tABPnZJXF0=;
+	b=XZmdGWox/2OOjgVkbtjqjTUP+/NPEHuT6uIzU+P944pd7CGQjzaQ+Mn/caMMO7sWnI81
+	 WC4py/BeSkP8KvmM88DT2cIJWrdIXX0r170HH+N5Kk52g5N4zdp50L6c9+lz736b//oGp
+	 zsY59uuzPlJtFfbnbm6chJk1JwwjbaYaOLU2tNTUg1qjMXajNCCBClYJgrO6WYWUzOvud
+	 etiGU9I0RE1sdwKTfxaB7/FjjyDLpBdG33GcyMhft0enHXl1r8NCTaXMap5sqdFkkOb77
+	 ttWT/y+cXi4mcMPpGKsZnkHqxIv+QkMwZDl771AzvwqtB0F0pg2BKv9MkImMrkPM8mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AeBq1cEd;
-	arc=none smtp.remote-ip=209.85.217.50
-Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jiaqiyan.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="SxyRlut/";
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A4DE606A31D
-	for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 23:48:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A4DE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D7A6606A31D
+	for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 00:08:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D7A6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jiaqiyan.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AeBq1cEd
-Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7db1ef651e3so849324137.2
-        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 15:48:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SxyRlut/
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b85f5db031so1160922a91.3
+        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 16:08:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797032899; x=1797637699; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/SXiID6TVatxMX3c91ysRFrCKtCYSZnMy+o5ReqPngU=;
-        b=AeBq1cEd/Xz0bC1f9ZqfLDvcFxLBJZETtExkSyxcCCwRtWdFdr1BjlBf9vzLzS58Cd
-         9UJO+gHaNLNrCCAiLJB5NWnfilJdpvMY7IDXD8sYIjCJWBoT7Wq1smr5umbXE6wghk4+
-         OltbnUw0/OMfEjLxWKEwWJR1JV5LnoJFNJ3qH7c7M6yeK5W554mZVLQ6tR8ZCdb1ea6l
-         IBVAGrf8NSK/t2vvK3U/yX5iUa08k7Sxx4nm+aBuYHyMlL+9HqWz3oIgWwDFCvZId4Sg
-         ko+nNZaS3vooW4Ogez06FKUDoTAGcWN3zanYdkmUBAwIobm8U6UOTbuI6hjFlixxfc21
-         z/DQ==
+        d=google.com; s=20260707; t=1797034081; x=1797638881; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wiX3/aMieY8nFRbGM3j+1Og6YROLTwec7tABPnZJXF0=;
+        b=SxyRlut/j6AUMCuuSXnFNfi1Xu5hYJJPcYpkaCnGkSQ1eVGJ94/uODwG3qLctH+RPL
+         /pRNjnKMmDNgitU/uWV8yRa1VktPw9+q4eRj+unzgynrrc9QW0MivOFQCC7+wezmSYmt
+         gfMmoMIkr1sxraWc+ioYuZDUd2cT/1E6SFTuhXW+kXZUzPtvZnS4QE0qWnO596l7l+Et
+         cNRDZNE6CkfcZDX46OGngJ9oV+fKdjkeJiBR4RjJ02ND+9rcYPOpOjoI0gsxJa0orxHk
+         rlrlvQ0NimMJ7AUdTJB6MuIrWLJBj2Q+7Wvz1Ww5jg4NPsPJ7aNDm2fT1uZguWsru/UY
+         tOzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797032899; x=1797637699;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797034081; x=1797638881;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/SXiID6TVatxMX3c91ysRFrCKtCYSZnMy+o5ReqPngU=;
-        b=Uvao0n1HZGuNnmBdQ/J402GTqGYorI99bbXEeGhHcruligaCE0pKm4fMf6Ju4BUFzT
-         gYkCBPzJT6HCO0FYK8CRYiAklsp/roOR/uAVwTIXrqWvYHmYOujUkJNIJnDL7lrwbOtH
-         iZgndD4lVxJGkZslDR3re8ixqI1raiwyHTCoPmy1RxcVqQzaJ0fGSiGetWL01e9hwwez
-         DHuQ71GYZ1SYXi6yGwEdY1H63TvEwzDOV70QeirVYpfsu90nKazRFIx5P3E8j8EuKw4e
-         WAcy3Zj56USghACL4B3wg104wrUIJFHH4Sq0YS+Du2lzrbUOv35/3mZL9Q1tLFuqH466
-         oTCw==
-X-Forwarded-Encrypted: i=1; AL+hErGW19d0+5A40rJAJIEu1MYKwpeno4iJ+Z3dL01Hgz/NieBqdPHZkPW78+WN/K36ovPeMBYn3iqKeXXSF+EKfAU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwsqXnAgJ+ftM596ryJRwr2fxAfqapMgitvjHzSaa3VJGNAjUY
-	pYXtrxY8kNx5epq5nuW0qKU+eFkshnzpv6ILq5H+KI0wtgzRZ7+ahnbF
-X-Gm-Gg: AZFdTZd9Ty+OnYtk4+o1xX8gTIfKgGiuvVZeraGSE4lw6l6CH2o/2weYDvkb/B+HsR0
-	ZjuFwtErDcH8kUnGR2Jat97CPDekEWLFtVUvjRBuZaNRnVdtXRNpX/kAwzji/VJqy5OIYsGkOWy
-	fJ+/4K0M2Nlc8ed4nIzitSVk8d+OzEAUQTKJ4cfS98nKkAmPlAyHpXe9dUzAfMnDzHqT8XwGcju
-	+phP596Xa4Mtkjp1Py39O3vcQC9Czre+/5PeGhPeRd0M9Jt6hLSAKl5n5hvQ41iOfKuqeox1c4/
-	QUtTb3iPwctb+ja7lkA8h/p/qY4z5QiR8vQboWbFrNS9BQnaYqN3vPqnP/l3UCjF1p8E/KhbjQ6
-	uNxUTqSl0ksarw4Fu38JHYaxd92Av0BZ0wIKiLzO5bnl+yl0XCXJrq+58yUlHDnuN2YHx9sZ9T/
-	iO8mB3zRvZ5WG94X5R5g4xZ7MQu9GNtncj/tZo8bebrQBUq4vcBvHXb89Ct+qQWMRh85TuOcYce
-	omiKJ8l4rE7gWyUYaSQnGJzzwU1WGzwaM1sNH1HtODo6kkZK5E3m+K0a9qaGBC57IwftOOZ32Va
-	YfudW86KFe7GxkEgfLFedIA2FCtMsEkSI3ioUNYhcppdpDKLilNb1b5cSRKUremIwt29Zzueida
-	6Q9mr5g57eQQhkaOIffPVPCNKgvKUhyz/Rw==
-X-Received: by 2002:a05:6102:2b83:b0:7c3:1395:a090 with SMTP id ada2fe7eead31-7db731716dcmr3377930137.6.1797032899322;
-        Fri, 11 Dec 2026 15:48:19 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a12d320770sm1436523241.11.2026.12.11.15.48.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 15:48:18 -0800 (PST)
+        bh=wiX3/aMieY8nFRbGM3j+1Og6YROLTwec7tABPnZJXF0=;
+        b=ltAUscVWhBH1tTONAegWS4kboxlAIgQOO540QyhEnpQfCyXyi3PcJh2lRZHEIFhiyV
+         3QtOPdGCazxTyais8AioXNg2kAoczrZJ3vOUeef0E50fxblWQuiR5naG/rebKzRj/kg7
+         0AEdii7HkuiAgEXR23uzDhkn7CKL4QM7cOFehCoi4uHhCmfwHYv2YZz6oT8JCZW4zCkT
+         wa1QTy6w2ZkqGY8cJSmqGbg9BzoetmqRRrcVFfDtszfMqsJmjrg/1jWYTVch8b1tN3EM
+         o9rduq+LBjCNRgcr9Bcb3JOWk608BplMcyj5idFpQBXpSsBhxu+DRLt8j7xlIG8t3iWn
+         OafQ==
+X-Forwarded-Encrypted: i=1; AL+hErFV8qHKZ52FUoAwZFBoTAIHMp0X7QA8j4FDkhRfoeyq5eYtNZqUBdI51RFGZeYugngArVFowXvWLhuI44OnBRI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtPjCLC834/1dLvuVWYI0/ThlkR0w/lu8wXuKj3VoRFxn4byO4
+	sc84ewOOg/fhlIqcp7FNAAeNh4Epjb2L+N239UKggHgAYET5ewk8+V+oCawf3j+R7KgySgDd8uh
+	05wRWLNZqltfW7w==
+X-Received: from pjje6.prod.google.com ([2002:a17:90a:6306:b0:3b4:119b:5835])
+ (user=jiaqiyan job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:5690:b0:3b3:b417:607e with SMTP id 98e67ed59e1d1-3b8ba7d7237mr3585541a91.44.1797034080569;
+ Fri, 11 Dec 2026 16:08:00 -0800 (PST)
+Date: Sat, 12 Dec 2026 00:07:57 +0000
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -89,170 +76,173 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 15:48:12 -0800
-Message-Id: <DNIAZTT95UD4.1J6ULN184XUFE@gmail.com>
-Subject: Re: [PATCH] bpf: rename BTF ".inline" to ".extra"
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Stephen Brennan" <stephen.s.brennan@oracle.com>, <bpf@vger.kernel.org>,
- <linux-arch@vger.kernel.org>, <linux-kbuild@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
- <linux-modules@vger.kernel.org>
-Cc: "Aaron Tomlin" <atomlin@atomlin.com>, "Alan Maguire"
- <almagui@kernel.org>, "Alexei Starovoitov" <ast@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>,
- "Arnd Bergmann" <arnd@arndb.de>, "Daniel Borkmann" <daniel@iogearbox.net>,
- "Daniel Gomez" <da.gomez@kernel.org>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
- Solodrai" <ihor.solodrai@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Kumar
- Kartikeya Dwivedi" <memxor@gmail.com>, "Luis Chamberlain"
- <mcgrof@kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Nathan
- Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>, "Omar
- Sandoval" <osandov@osandov.com>, "Petr Pavlu" <petr.pavlu@suse.com>, "Sami
- Tolvanen" <samitolvanen@google.com>, "Shuah Khan" <shuah@kernel.org>, "Song
- Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>
-X-Mailer: aerc 0.22.0
-References: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
-In-Reply-To: <20261211184657.924216-1-stephen.s.brennan@oracle.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261212000759.1879770-1-jiaqiyan@google.com>
+Subject: [PATCH v1 0/2] Buddy allocator rejects high-order folio with HWPoison page(s)
+From: Jiaqi Yan <jiaqiyan@google.com>
+To: David Hildenbrand <david@kernel.org>, Miaohe Lin <linmiaohe@huawei.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Matthew Wilcox <willy@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R . Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Tony Luck <tony.luck@intel.com>, 
+	David Rientjes <rientjes@google.com>, Jane Chu <jane.chu@oracle.com>, 
+	William Roche <william.roche@oracle.com>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	James Houghton <jthoughton@google.com>, duenwen@google.com, boudewijn@delta-utec.com, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, Jiaqi Yan <jiaqiyan@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri Dec 11, 2026 at 10:46 AM PST, Stephen Brennan wrote:
-> The ".inline" BTF may soon contain more data than just inline function
-> call sites. To reflect this, adjust the component naming to use "extra"
-> rather than "inline". This means:
->
->  * The ELF section becomes .BTF.extra
->  * The kernel module name becomes btf_vmlinux_extra
->  * The sysfs file suffix becomes .extra
->  * The Kconfig becomes CONFIG_DEBUG_INFO_BTF_EXTRA
->
-> In addition to these global renames, adjust local variable names and
-> comments to refer to "extra" BTF rather than "inline" where appropriate.
-> There are no intended changes to the BTF itself. This is just a rename.
->
-> Note that the config name is changed without a transitional step to
-> migrate old configurations. Users who built a config on the old
-> BTF_INLINE name will need to update it.
->
-> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
-> ---
->
-> Hi Alexei, Andri, Alan,
->
-> Although the discussion on the BTF global variable approach [1] is
-> ongoing, it seems like there is concensus that .BTF.inline should have a
-> more broad name like ".BTF.extras", and that this should happen soon --
-> before tools begin consuming it. This patch does that rename.
->
-> It is based on Linus's master (applies on bpf tree master as well), as
-> my understanding is that we'd want the rename to occur before v7.4 is
-> released. It does unfortunately conflict with commit 6a82d647cfdd9
-> ("resolve_btfids: Exclude the code of kernel/bpf and of the JIT")
-> currently in bpf-next. Thankfully the conflict is minor, just context
-> lines changing.
->
-> I've compile tested y/m/n on Fedora-based configs, booted all of them,
-> and am working on running BPF selftests now.
->
-> [1]: https://lore.kernel.org/bpf/20261208010400.2462647-1-stephen.s.brenn=
-an@oracle.com/
->
-> Stephen
->
->  .gitignore                                    |   2 +-
->  Makefile                                      |   2 +-
->  include/asm-generic/vmlinux.lds.h             |  26 +--
->  include/linux/btf.h                           |   2 +-
->  include/linux/module.h                        |   6 +-
->  kernel/bpf/Makefile                           |   2 +-
->  kernel/bpf/btf.c                              | 174 +++++++++---------
->  kernel/bpf/btf_vmlinux_extra.c                |  29 +++
->  kernel/bpf/btf_vmlinux_inline.c               |  29 ---
->  kernel/module/main.c                          |  10 +-
->  lib/Kconfig.debug                             |  14 +-
->  scripts/Makefile.btf                          |  10 +-
->  scripts/gen-btf.sh                            |  36 ++--
->  scripts/link-vmlinux.sh                       |   4 +-
->  scripts/package/kernel.spec                   |   4 +-
->  tools/bpf/resolve_btfids/btf_colors.c         |  22 +--
->  tools/bpf/resolve_btfids/btf_colors.h         |   2 +-
->  tools/bpf/resolve_btfids/main.c               |  38 ++--
->  tools/testing/selftests/bpf/config            |   2 +-
->  .../selftests/bpf/prog_tests/btf_inline.c     |   2 +-
->  .../selftests/bpf/prog_tests/btf_sysfs.c      |   2 +-
->  21 files changed, 209 insertions(+), 209 deletions(-)
+When a high-order folio is freed, __free_pages_prepare() only keeps an
+order-0 HWPoison page out of the buddy allocator. A high-order folio
+that has HWPoison pages goes to the buddy allocator as is, and its
+HWPoison pages can be handed out again, to either the kernel or
+userspace. This happens at least when:
 
-This is huge. All that is not necessary to do in bpf tree.
+- A HugeTLB folio with HWPoison pages is dissolved, either by
+  memory_failure(), which then races to take the raw HWPoison page off
+  the buddy allocator, or outside memory_failure(), e.g. when shrinking
+  the HugeTLB pool, where nobody takes it off.
 
-> diff --git a/.gitignore b/.gitignore
-> index f3efefe2db77a..0f76aae80596e 100644
-> --- a/.gitignore
-> +++ b/.gitignore
-> @@ -73,7 +73,7 @@ modules.order
->  /vmlinux.symvers
->  /vmlinux.thinlto-index
->  /vmlinux.unstripped
-> -/vmlinux.BTF.inline
-> +/vmlinux.BTF.extra
->  /vmlinux-gdb.py
->  /vmlinuz
->  /System.map
-> diff --git a/Makefile b/Makefile
-> index f60562fdd64b3..50653a3655bd9 100644
-> --- a/Makefile
-> +++ b/Makefile
-> @@ -1781,7 +1781,7 @@ endif # CONFIG_MODULES
->  CLEAN_FILES +=3D vmlinux.symvers modules-only.symvers \
->  	       modules.builtin modules.builtin.modinfo modules.nsdeps \
->  	       modules.builtin.ranges vmlinux.o.map vmlinux.unstripped \
-> -	       vmlinux.BTF.inline \
-> +	       vmlinux.BTF.extra \
+- A THP fails to be split by memory_failure() and is freed later, when
+  its owners are gone.
 
-this can stay.
+This series is the fix part split out of "Only free healthy pages in
+high-order folio" v7 [1], as suggested by David [2]: instead of freeing
+the healthy pages of such a folio, keep the whole folio out of the
+buddy allocator.
 
-> -#ifdef CONFIG_DEBUG_INFO_BTF_INLINE
-> -#define BTF_INLINE							\
-> +#ifdef CONFIG_DEBUG_INFO_BTF_EXTRA
+Patch 1 checks PageHWPoison() pages in the loop where
+__free_pages_prepare() already checks every tail page of a high-order
+folio, and if there is any, returns false after the folio's metadata
+is reset, without sanitizing the pages. Since the raw HWPoison page of
+a dissolved HugeTLB folio no longer reaches the buddy allocator,
+memory_failure() reports MF_RECOVERED once dissolve_free_hugetlb_folio()
+succeeds, instead of trying take_page_off_buddy() and reporting
+MF_FAILED.
 
-rename can be done in bpf-next.
+Patch 2 adds an anon_hugetlb testcase to selftests/mm/memory-failure,
+which checks that MADV_HWPOISON recovers, and that the whole hugepage
+leaves the HugeTLB pool without any of its pages reaching the buddy
+allocator.
 
-> -	vmlinux_inline_attr =3D sysfs_btf_add("vmlinux.inline", NULL,
-> -					    vmlinux_inline_link->btf_size, true,
-> -					    vmlinux_inline_link->module_name);
-> -	if (IS_ERR(vmlinux_inline_attr)) {
-> -		pr_warn("failed to register vmlinux inline BTF in sysfs: %ld\n",
-> -			PTR_ERR(vmlinux_inline_attr));
-> -		vmlinux_inline_attr =3D NULL;
-> +	vmlinux_extra_attr =3D sysfs_btf_add("vmlinux.extra", NULL,
+Intended leak
+=============
 
-only this one is needed.
+Keeping the whole folio out of the buddy allocator leaks it: one memory
+error now costs the whole folio, e.g. 1G for a 1G HugeTLB hugepage,
+instead of one 4K page. This is intended. HugeTLB already leaks a
+hugepage on purpose when its raw error pages are not reliably known
+(raw_hwp_unreliable), and handing out a page with an uncorrectable
+memory error, which may crash the kernel or corrupt user data, is much
+worse than losing the memory. Recycling the healthy pages of such a
+folio is left for future work on top of this series, reworking what
+v7 [1] proposed.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_inline.c b/tools/=
-testing/selftests/bpf/prog_tests/btf_inline.c
-> index e630e5f0f5fa5..aa274fe3a7dcb 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/btf_inline.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/btf_inline.c
-> @@ -6,7 +6,7 @@
->  #include <bpf/libbpf.h>
-> =20
->  #define BTF_SYSFS_DIR		"/sys/kernel/btf"
-> -#define BTF_INLINE_SUFFIX	".inline"
-> +#define BTF_INLINE_SUFFIX	".extra"
-> =20
->  /*
->   * For a specific inline site, verify we have the right function,
-> diff --git a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c b/tools/t=
-esting/selftests/bpf/prog_tests/btf_sysfs.c
-> index 3fde8598189f4..76834fa31e188 100644
-> --- a/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/btf_sysfs.c
-> @@ -11,7 +11,7 @@
->  #include <unistd.h>
-> =20
->  #define BTF_SYSFS_DIR		"/sys/kernel/btf"
-> -#define BTF_INLINE_SUFFIX	".inline"
-> +#define BTF_INLINE_SUFFIX	".extra"
+HugeTLB pages from hugetlb_cma
+==============================
 
-and selftest changes.
+This also applies to HugeTLB pages allocated from hugetlb_cma: they
+are compound, so cma_release_frozen() frees them with
+free_frozen_pages() as one high-order folio, and the whole folio is
+kept out of the buddy allocator.
 
-pw-bot: cr
+cma_release_frozen() still clears the whole range in the CMA bitmap,
+as it does today when only the raw HWPoison page is taken off the
+buddy allocator. hugetlb_cma only serves gigantic page allocations,
+so the CMA range containing a HWPoison page was already unusable, and
+still is with this series: a later cma_alloc() may pick the range,
+but alloc_contig_frozen_range() fails in test_pages_isolated() with
+-EBUSY, and cma_range_alloc() moves on to the next range. CMA never
+hands out the HWPoison page or the leaked pages. The failed attempt
+is actually cheaper than before: no page in the range can be in use,
+so there is nothing to migrate, and
+__test_page_isolated_in_pageblock() stops at the first pfn instead of
+at the HWPoison page.
+
+Similarly, cma_release_frozen() adds the whole range back to
+cma->available_count, as /sys/kernel/mm/cma/<name>/available_pages.
+The value is the same before and after this series, so the
+"count > cma->available_count" early exit in cma_range_alloc()
+behaves the same too. What changes is how far it is from the memory
+that is actually free: for each HWPoison folio, it over-reports by
+the number of HWPoison pages today, and by the whole folio
+(262144 pages, i.e. 1G, for a 1G hugepage) with this series.
+/proc/meminfo's CmaFree only counts pages in the buddy allocator,
+so it remains accurate.
+
+Known regression: memory hot-remove
+===================================
+
+Although simpler than [1], this series regresses offlining a memory block
+that contains a HWPoison folio.
+
+Today, the folio is freed to the buddy allocator, and either
+memory_failure() takes the raw HWPoison page off it, or for a THP the
+HWPoison page sits in a free buddy page. offline_pages() handles such
+a block fine: start_isolate_page_range() and test_pages_isolated() treat
+a HWPoison page as removable in PB_ISOLATE_MODE_MEM_OFFLINE, and
+__offline_isolated_pages() skips it and takes the rest off the buddy
+allocator.
+
+With this series, the healthy pages of the leaked folio have a refcount
+of 0, and are neither in the buddy allocator nor HWPoison. They pass
+start_isolate_page_range() (a page with a refcount of 0 is considered
+movable), and scan_movable_pages() finds nothing to migrate, but
+__test_page_isolated_in_pageblock() stops at the first of them, so
+test_pages_isolated() fails with -EBUSY. offline_pages() then retries
+scan_movable_pages(), dissolve_free_hugetlb_folios() and
+test_pages_isolated() until signal_pending() lets it back off, or
+retries forever for a caller that never gets a signal.
+
+A possible fix is to mark each healthy page of the leaked folio
+PageOffline with a refcount of 0, and remove them from the managed
+pages, when __free_pages_prepare() rejects the folio. That is what
+memory offlining expects from pages that a driver (e.g. a balloon)
+took away: scan_movable_pages(), test_pages_isolated() and
+__offline_isolated_pages() skip PageOffline pages with a refcount of 0
+in PB_ISOLATE_MODE_MEM_OFFLINE, while alloc_contig_range() still never
+hands them out. It is not part of this series, to keep the fix small,
+and because it gives PageOffline a new user that is not a driver.
+
+Recycling the healthy pages of the folio and isolating only the
+HWPoison pages (the aforementioned future work [1]) also avoids this
+regression, as offlining then sees the same free buddy pages and
+isolated HWPoison pages as today.
+
+I will appreciate feedback on this.
+
+Testing
+=======
+
+On an x86_64 host, with this series on top of mm-unstable:
+
+- selftests/mm/memory-failure, all testcases, with
+  vm.hugetlb_optimize_vmemmap=1 and =0 (2M default hugepage size):
+  11 passed, 1 skipped (madv_soft.anon_hugetlb, soft offline is not
+  covered by the new test).
+
+- memory_failure.madv_hard.anon_hugetlb, 20 runs in a row, each leaking
+  a 2M hugepage.
+
+[1] https://lore.kernel.org/linux-mm/20261110053331.2708996-1-jiaqiyan@google.com
+[2] https://lore.kernel.org/linux-mm/b6e83318-7964-45a5-8fca-5ff9c755d5a3@kernel.org
+
+Jiaqi Yan (2):
+  mm/page_alloc: reject whole folio if it contains HWPoison page
+  selftests/mm: add hard memory failure anonymous HugeTLB test
+
+ mm/memory-failure.c                         | 20 ++---
+ mm/page_alloc.c                             | 10 +++
+ tools/testing/selftests/mm/memory-failure.c | 95 ++++++++++++++++++++-
+ tools/testing/selftests/mm/vm_util.h        |  2 +
+ 4 files changed, 109 insertions(+), 18 deletions(-)
+
+base-commit: 0ea6dc8c4a2192227ec25768625686b8fcd5cb09
+
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
