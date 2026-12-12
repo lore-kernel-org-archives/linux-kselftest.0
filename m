@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069487;
-	b=bcluYsXrJ9UTx+lKK6QNBUnQAj9R1iEv9OL954sCX9OxriELRyn/7NhQuiQ7IJeVI/xy
-	 X8we5ipag1dR2MhpjkfpiRntzfUgyaznnGFodx+yl+FUpeRlopUIB6VaEnNV4xupZnyxD
-	 Aiya4EPzuhAzvAWATfcOOKmEw6KBNjD3v4TPCbYrGL9Z8wJy2d1O1EZZl3ELj1Ad83YCO
-	 B4/yOVwXVqangw+/oa0TzFqHfXnsKuB6UBKv6X+/SGoBruz//3Jc3RG215xok6Z2N1DOE
-	 vbd6hZ67A5Gu6pvym3vIIlHZlOmIaaMZa3fc7EbIJAgwBCjqB4JFuo4Kx9fjBow7FNw==
+	t=1797070214;
+	b=HupnDtt1upnGdoX3Y45KFabsTNmQ491F0w5HyJxX5uFjjw/Qn9WO3VHDZhGl+6skyjy1
+	 zM+dVQXCOdh5Q7hn/T9/31wBNGm7hpB8c4PeRzDzlDoJMf51/KRoE9fm9cu0/BaI6VrTS
+	 i23ak4t9mkVwypqKakwkvK0jswmvgWmnisid0Am/x2uPV4i2vXocwxmC5UmdEhw1Y605i
+	 HMMPlK4RQpbSlK1CjwHMwBCLn4io0+fk5Yxp/ooYre+wSB/pDh3RZpVkbe0r3i5mJfvGI
+	 jtyxkC10GNd2pVelgnr4EhX6PG6ZYipwnlHSFnc78E/o+xSzuJ5M7ypyj/+1VS8lzbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797070214;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=huaXAe1AmE1K5Ym/l+mvkMggH9smuzgKG7bdzu6SH98=;
-	b=wk/hSZwOllN2UnbTJpsM2hYhLuG6E3VYe/9MqZbFNmti44fY99hK/0mYoaB4uMgdVpFc
-	 2lkwcaN5mDOo+32Bv2mYFP1qfSiXGtn9e5H4Yt8xzKe6w7gwJ9BrxbaAvmzZ9ANwCWTz+
-	 EpHH9cdvksnpbe6eSwLUdRoX5/HIwt9aG7QEqaumqAE6BXV241Y/awOwj1UwuzpekchZ8
-	 dhDonXLu8iK9iMCOBoKNuApTtBLW5Kr9HNENFPlhAmRHVZit/OO5KYS7UQXkt055+cxsu
-	 7HjdVTfWJHvR2E7MssCiYF3EKj/gPc3RtFD23vblbxTUhHunCqBOl3eS8ECgwX9/7iA==
+	bh=KFYTc5auffWtnTTUCJe0CWQ4TxnMg3qcNmsXNH40Rt0=;
+	b=Po8XUvXjuUA0lG8twrwpqQzaGeVhH/+5BSuWzVs3teiMrL6R/u7RelZlryEWWeSlRbRD
+	 cpPiBTcGHHJ9cwZ4Ds16/YQxeT/TbOOa+fiUyfZoKQY1To7dnSY/bT3hhcLr3pMOZTemZ
+	 g32TaoDYUqJTWaz93PxxzrIlefPYGj1rN67CqCW7TiaW6fqE4nav0UA/pMMssVzAjsOKy
+	 YvNs3W7PK9jJhD4tLlKn6gV1I3hG43k0juyOgjWpUImQxIXAHviQkIxVFjkxPl9ddb95X
+	 3vo6N/HUV64kN8XPqCS4D85aHBqYB78zPTHo1yDAwFGjY303WYmO54z7J/60j6VRjxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GV9DjK47;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AcC3OVyE;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A08606A33B
-	for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 09:58:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7A08606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B918606A31D
+	for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 10:10:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B918606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GV9DjK47
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AcC3OVyE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797069486;
+	s=mimecast20190719; t=1797070213;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=huaXAe1AmE1K5Ym/l+mvkMggH9smuzgKG7bdzu6SH98=;
-	b=GV9DjK47mCRyQ78N1jB0+eyyDWfETlZtoWMF+J58L0+EHcmJ0XFB4LqUOKuiOHYx9Y77me
-	XGjsJUcIePFLnfab2gt64z5suMgK07ZQRYyZMvXsUOv6hwW/0iXqw8ab94216vrW1x3JkC
-	FvUMOPLWsL5AAsQmQUQudHl7Yy4Mzfc=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+	bh=KFYTc5auffWtnTTUCJe0CWQ4TxnMg3qcNmsXNH40Rt0=;
+	b=AcC3OVyEjDFzvpQn1rPFt1t264z0ih99oqIOyTk6CFtvE1hzagxG7VUDVScg3cQDo5cGMq
+	JKA3o816DIy8HwlAZzd7XqKshTBTFjawRXftjd7Yh8RI5qpo94X1uwt+TrHg8AwuIfG/Ce
+	C7DW0WxlBuDXKpDNfGuTW8yWfOp39Mw=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-679-P-6pyaLhMfCZOjqGaVbx3A-1; Sat,
- 12 Dec 2026 09:58:00 +0000
-X-MC-Unique: P-6pyaLhMfCZOjqGaVbx3A-1
-X-Mimecast-MFC-AGG-ID: P-6pyaLhMfCZOjqGaVbx3A_1797069477
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-595-iHsN6tDkN1ab7B0oIhDG0w-1; Sat,
+ 12 Dec 2026 10:10:08 +0000
+X-MC-Unique: iHsN6tDkN1ab7B0oIhDG0w-1
+X-Mimecast-MFC-AGG-ID: iHsN6tDkN1ab7B0oIhDG0w_1797070205
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2A904195608C;
-	Sat, 12 Dec 2026 09:57:56 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A4F2B1956089;
+	Sat, 12 Dec 2026 10:10:04 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id D49CF30002D3;
-	Sat, 12 Dec 2026 09:57:48 +0000 (UTC)
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 8BAAC30002D1;
+	Sat, 12 Dec 2026 10:09:57 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: David Woodhouse <dwmw2@infradead.org>
 Cc: kvm@vger.kernel.org,
@@ -88,11 +88,11 @@ Cc: kvm@vger.kernel.org,
 	Dongli Zhang <dongli.zhang@oracle.com>,
 	joe.jin@oracle.com,
 	David Woodhouse <dwmw@amazon.co.uk>
-Subject: Re: [PATCH v13 04/26] KVM: x86: Allow KVM master clock mode when TSCs are offset from each other
-Date: Sat, 12 Dec 2026 10:57:46 +0100
-Message-ID: <20261212095747.1362498-1-pbonzini@redhat.com>
-In-Reply-To: <20261111180922.4177927-5-dwmw2@infradead.org>
-References: <20261111180922.4177927-1-dwmw2@infradead.org> <20261111180922.4177927-5-dwmw2@infradead.org>
+Subject: Re: [PATCH v13 07/26] KVM: x86: Don't latch the Hyper-V TSC page from a superseded snapshot
+Date: Sat, 12 Dec 2026 11:09:55 +0100
+Message-ID: <20261212100956.1370769-1-pbonzini@redhat.com>
+In-Reply-To: <20261111180922.4177927-8-dwmw2@infradead.org>
+References: <20261111180922.4177927-1-dwmw2@infradead.org> <20261111180922.4177927-8-dwmw2@infradead.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -106,250 +106,125 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On Wed, 11 Nov 2026 10:09:00 -0800, David Woodhouse wrote:
->  	/*
-> -	 * This also protects nr_vcpus_matched_tsc and
-> -	 * all_vcpus_matched_tsc, which are read from preemption-disabled
-> -	 * regions, so it must be a raw spinlock.
-> +	 * This also protects the matched-state fields
-> +	 * ({nr_vcpus_matched,all_vcpus_matched}_{tsc,freq} and
-> +	 * cur_tsc_freq_generation), which are read from
-
-This also protects nr_vcpus_matched_*, all_vcpus_matched_*,
-cur_tsc_freq_generation, which are read from
-
->  	/*
-> -	 * To use the masterclock, the host clocksource must be based on TSC
-> -	 * and all vCPUs must have matching TSCs.  Note, the count for matching
-> -	 * vCPUs doesn't include the reference vCPU, hence "+1".
-> +	 * Track whether all vCPUs have matching TSC offsets (for
-> +	 * PVCLOCK_TSC_STABLE_BIT) and matching frequencies (for
-> +	 * master clock eligibility).
-> +	 */
-> +
-> +	/*
-> +	 * A new vCPU might already have incremented ->online_vcpus
-> +	 * and cause a temporary false negative here. But will then
-
-But it will call...
-
-> +	 * call kvm_synchronize_tsc() from kvm_arch_vcpu_postcreate()
-> +	 * and finish the job.
-> +	 */
-> +	int online = atomic_read(&vcpu->kvm->online_vcpus);
-> +	/*
-> +	 * WRITE_ONCE() pairs with the READ_ONCE() in kvm_guest_time_update(),
-> +	 * which samples the flag locklessly (outside both tsc_write_lock and
-> +	 * its pvclock seqcount read section); the race is benign (a stale
-> +	 * value merely delays the PVCLOCK_TSC_STABLE_BIT broadcast to the
-> +	 * masterclock update which is requested below).
-
-Drop parentheses. You can add an em dash before "a stale value" :)
-
-> +	 */
-> +	WRITE_ONCE(ka->all_vcpus_matched_tsc,
-> +		   ka->nr_vcpus_matched_tsc >= online);
-> +
-
-Here: /* If all_vcpus_matched_tsc changed, broadcast PVCLOCK_TSC_STABLE_BIT */
-
-> +	update_mclock |= (prev_matched_tsc != ka->all_vcpus_matched_tsc);
-> +
-> +	/*
-> +	 * all_vcpus_matched_freq starts true and is cleared when
-> +	 * __kvm_synchronize_tsc() detects a frequency mismatch.
-> +	 * Re-enable when all vCPUs have synced with matching frequency.
-> +	 * If all offsets also match, that implies frequencies match too.
->  	 */
-
-Not clear why you need to check ka->nr_vcpus_matched_tsc >= online as
-well, and cannot just test if (ka->nr_vcpus_matched_freq >= online).
-Also not clear why "if ()" and not just assign as for all_vcpus_matched_tsc?
-
-> -	ka->all_vcpus_matched_tsc = (ka->nr_vcpus_matched_tsc + 1 ==
-> -				     atomic_read(&vcpu->kvm->online_vcpus));
-> +	if (ka->all_vcpus_matched_tsc ||
-> +	    ka->nr_vcpus_matched_freq >= online)
-> +		ka->all_vcpus_matched_freq = true;
->  
->  	/*
-> -	 * Request a masterclock update if the masterclock needs to be toggled
-> -	 * on/off, or when starting a new generation and the masterclock is
-> -	 * enabled (compute_guest_tsc() requires the masterclock snapshot to be
-> -	 * taken _after_ the new generation is created).
-> +	 * Request a masterclock update if needed: toggling master clock,
-> +	 * new generation requiring a fresh snapshot, or a change in
-> +	 * all_vcpus_matched_tsc (to broadcast PVCLOCK_TSC_STABLE_BIT).
->  	 */
-> -	if ((ka->use_master_clock && new_generation) ||
-> +	if ((ka->use_master_clock && update_mclock) ||
->  	    (ka->use_master_clock != use_master_clock))
->  		kvm_make_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu);
-
-The comment here is not needed with above changes, the code is pretty self
-explanatory.
-
-> @@ -1336,12 +1378,50 @@ static void __kvm_synchronize_tsc(struct kvm_vcpu *vcpu, u64 offset, u64 tsc,
->  	 * bookkeeping, recorded even for a protected guest TSC — a scaled
->  	 * protected guest (TDX, SNP Secure TSC) must not leave the master
->  	 * clock computing with the host's unscaled frequency.
-> +	 *
-> +	 * If the frequency changed, master clock mode can no longer be used
-> +	 * since the kvmclock scaling factors differ between vCPUs.
->  	 */
-> +	if (vcpu->arch.virtual_tsc_khz != kvm->arch.cur_tsc_khz) {
-> +		kvm->arch.cur_tsc_freq_generation++;
-> +		kvm->arch.all_vcpus_matched_freq = false;
-> +		kvm->arch.nr_vcpus_matched_freq = 0;
-> +	}
-> +
-> +	/* Count each vCPU once per freq generation */
-> +	if (vcpu->arch.this_tsc_freq_generation != kvm->arch.cur_tsc_freq_generation) {
-> +		vcpu->arch.this_tsc_freq_generation = kvm->arch.cur_tsc_freq_generation;
-> +		kvm->arch.nr_vcpus_matched_freq++;
-> +	}
-> +
->  	kvm->arch.cur_tsc_khz = vcpu->arch.virtual_tsc_khz;
->  	kvm->arch.cur_tsc_scaling_ratio = vcpu->arch.l1_tsc_scaling_ratio;
->  
-> -	if (vcpu->arch.guest_tsc_protected)
-> +	if (vcpu->arch.guest_tsc_protected) {
-> +		/*
-> +		 * A protected vCPU synchronizes only here (from postcreate,
-> +		 * host-initiated MSR_IA32_TSC writes and KVM_VCPU_TSC_OFFSET
-> +		 * writes) and never reaches
-> +		 * kvm_track_tsc_matching() — the only other place the
-> +		 * frequency match is re-latched. Without this, the first
-> +		 * vCPU's bump above (cur_tsc_khz starts at zero) would
-> +		 * clear the match for the life of the VM, turning the
-> +		 * master clock off for exactly the guests the init-to-true
-> +		 * serves. On the transition back to matched, request the
-> +		 * masterclock update that kvm_track_tsc_matching() would
-> +		 * have: a refresh in the mismatched window (another vCPU's
-> +		 * creation racing this sync) has latched use_master_clock
-> +		 * off, and nothing else ever re-runs it for a protected
-> +		 * guest.
-> +		 */
-
-/*
- * A protected vCPU synchronizes only here (reached from postcreate,
- * host-initiated MSR_IA32_TSC writes and KVM_VCPU_TSC_OFFSET writes).
- * It never reaches kvm_track_tsc_matching(), so do a subset of its
- * work here: request a master clock update once all the frequencies
- * match, in case the "vcpu->arch.virtual_tsc_khz != kvm->arch.cur_tsc_khz"
- * test was true temporarily during vCPU setup.
- */
-
-Paolo
-
-> +		if (kvm->arch.nr_vcpus_matched_freq >=
-> +		    atomic_read(&kvm->online_vcpus) &&
-> +		    !kvm->arch.all_vcpus_matched_freq) {
-> +			kvm->arch.all_vcpus_matched_freq = true;
-> +			kvm_make_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu);
-> +		}
->  		return;
-> +	}
->  
->  	if (user_set_tsc)
->  		vcpu->kvm->arch.user_set_tsc = true;
-> @@ -1357,6 +1437,16 @@ static void __kvm_synchronize_tsc(struct kvm_vcpu *vcpu, u64 offset, u64 tsc,
->  	 */
->  	vcpu->arch.tsc_offset_adjustment = 0;
->  
-> +	/*
-> +	 * If the offset changes, the guest-visible pvclock must be
-> +	 * rewritten before the vCPU runs again: its tsc_timestamp was
-> +	 * computed with the old offset, and the masterclock (which now
-> +	 * survives offset changes) will not request the refresh for a
-> +	 * matched write.
-> +	 */
-> +	if (offset != vcpu->arch.l1_tsc_offset)
-> +		kvm_make_request(KVM_REQ_CLOCK_UPDATE, vcpu);
-> +
->  	kvm_vcpu_write_tsc_offset(vcpu, offset);
->  
->  	if (!matched) {
-> @@ -1368,17 +1458,18 @@ static void __kvm_synchronize_tsc(struct kvm_vcpu *vcpu, u64 offset, u64 tsc,
->  		 * exact software computation in compute_guest_tsc()
->  		 */
->  		kvm->arch.cur_tsc_generation++;
-> +		WRITE_ONCE(kvm->arch.all_vcpus_matched_tsc, false);
-> +		kvm->arch.nr_vcpus_matched_tsc = 0;
->  		kvm->arch.cur_tsc_nsec = ns;
->  		kvm->arch.cur_tsc_write = tsc;
->  		kvm->arch.cur_tsc_offset = offset;
-> -		kvm->arch.nr_vcpus_matched_tsc = 0;
-> -		kvm->arch.all_vcpus_matched_tsc = false;
-> -	} else if (vcpu->arch.this_tsc_generation != kvm->arch.cur_tsc_generation) {
-> +	}
-> +
-> +	if (vcpu->arch.this_tsc_generation != kvm->arch.cur_tsc_generation) {
-> +		vcpu->arch.this_tsc_generation = kvm->arch.cur_tsc_generation;
->  		kvm->arch.nr_vcpus_matched_tsc++;
->  	}
->  
-> -	/* Keep track of which generation this VCPU has synchronized to */
-> -	vcpu->arch.this_tsc_generation = kvm->arch.cur_tsc_generation;
->  	vcpu->arch.this_tsc_nsec = kvm->arch.cur_tsc_nsec;
->  	vcpu->arch.this_tsc_write = kvm->arch.cur_tsc_write;
->  
-> @@ -1596,10 +1687,10 @@ static void pvclock_update_vm_gtod_copy(struct kvm *kvm)
->  #ifdef CONFIG_X86_64
->  	struct kvm_arch *ka = &kvm->arch;
->  	int vclock_mode;
-> -	bool host_tsc_clocksource, vcpus_matched;
-> +	bool host_tsc_clocksource, freqs_matched;
->  
->  	lockdep_assert_held(&kvm->arch.tsc_write_lock);
-> -	vcpus_matched = ka->all_vcpus_matched_tsc;
-> +	freqs_matched = ka->all_vcpus_matched_freq;
->  
->  	/*
->  	 * If the host uses TSC clock, then passthrough TSC as stable
-> @@ -1609,7 +1700,7 @@ static void pvclock_update_vm_gtod_copy(struct kvm *kvm)
->  					&ka->master_kernel_ns,
->  					&ka->master_cycle_now);
->  
-> -	ka->use_master_clock = host_tsc_clocksource && vcpus_matched
-> +	ka->use_master_clock = host_tsc_clocksource && freqs_matched
->  				&& !ka->backwards_tsc_observed
->  				&& !ka->boot_vcpu_runs_old_kvmclock;
->  
-> @@ -1639,7 +1730,7 @@ static void pvclock_update_vm_gtod_copy(struct kvm *kvm)
->  
->  	vclock_mode = pvclock_gtod_data.clock.vclock_mode;
->  	trace_kvm_update_master_clock(ka->use_master_clock, vclock_mode,
-> -					vcpus_matched);
-> +					freqs_matched);
->  #endif
+On Wed, 11 Nov 2026 10:09:03 -0800, David Woodhouse wrote:
+> From: David Woodhouse <dwmw@amazon.co.uk>
+>
+> The Hyper-V TSC page is rewritten from kvm_guest_time_update() when its
+> HOST_CHANGED state is set, and latches to HV_TSC_PAGE_SET, which blocks
+> further rewrites. But the state is set before the new pvclock snapshot
+> is published (setting it takes hv_lock, a mutex, so it cannot happen
+> inside the tsc_write_lock section), and nothing validates the snapshot
+> the consumer is holding. Two interleavings latch stale parameters which
+> nothing then rewrites until some unrelated clock event invalidates the
+> page again:
+>
+>  - A vCPU handling an unrelated KVM_REQ_CLOCK_UPDATE completes its
+>    pvclock read, is preempted (or sleeps in kvm_write_guest(), holding
+>    hv_lock), a KVM_SET_CLOCK completes meanwhile, and the vCPU then
+>    writes the page from the old snapshot and sets HV_TSC_PAGE_SET —
+>    consuming the state intended for the new one.
+>
+>  - The state is consumed legitimately an instant before the publish,
+>    writing values which were current at that moment and superseded the
+>    next; the CLOCK_UPDATE broadcast which follows the publish finds
+>    HV_TSC_PAGE_SET and rewrites nothing.
+>
+> For a KVM_SET_CLOCK stepping kvmclock_offset — a live migration
+> restore — the page is left disagreeing with the restored clock by the
+> full step.
+>
+> Close the first at the consumer: kvm_hv_setup_tsc_page() revalidates
+> the pvclock seqcount under hv_lock — it must be under the lock, or the
+> consumer could be preempted between a check and the consumption — and
+> requeues the clock update rather than consume the state against a
+> superseded snapshot. Close the second by re-marking the page once the
+> new snapshot is published, with a CLOCK_UPDATE queued on every vCPU
+> behind the re-mark: the broadcast from kvm_end_pvclock_update() can
+> have been entirely consumed by then, and no vCPU in particular is
+> guaranteed to ever run again. The hv_lock mutex which lets a consumer
+> sleep across the whole update is also what serializes its write
+> against the re-mark, so the queued consumer always finds either fresh
+> page contents or the HOST_CHANGED state; guests which never enabled
+> the page skip the broadcast entirely.
+>
+> Fixes: cc9cfddb0433 ("KVM: x86: hyper-v: Track Hyper-V TSC page status")
+> Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+> ---
+>  arch/x86/kvm/hyperv.c | 20 ++++++++++++++++++--
+>  arch/x86/kvm/hyperv.h | 10 ++++++----
+>  arch/x86/kvm/x86.c    | 36 +++++++++++++++++++++++++++++++++++-
+>  3 files changed, 59 insertions(+), 7 deletions(-)
+>
+> diff --git a/arch/x86/kvm/hyperv.c b/arch/x86/kvm/hyperv.c
+> index 5d2e3617c952..56da410a7f32 100644
+> --- a/arch/x86/kvm/hyperv.c
+> +++ b/arch/x86/kvm/hyperv.c
+> @@ -1182,9 +1182,11 @@ static inline bool tsc_page_update_unsafe(struct kvm_hv *hv)
+>  		hv->hv_tsc_emulation_control;
 >  }
 >  
-> @@ -1927,7 +2018,7 @@ int kvm_guest_time_update(struct kvm_vcpu *v)
+> -void kvm_hv_setup_tsc_page(struct kvm *kvm,
+> -			   struct pvclock_vcpu_time_info *hv_clock)
+> +void kvm_hv_setup_tsc_page(struct kvm_vcpu *v,
+> +			   struct pvclock_vcpu_time_info *hv_clock,
+> +			   unsigned int seq)
+>  {
+> +	struct kvm *kvm = v->kvm;
+>  	struct kvm_hv *hv = to_kvm_hv(kvm);
+>  	u32 tsc_seq;
+>  	u64 gfn;
+> @@ -1202,6 +1204,20 @@ void kvm_hv_setup_tsc_page(struct kvm *kvm,
+>  	if (!(hv->hv_tsc_page & HV_X64_MSR_TSC_REFERENCE_ENABLE))
+>  		return;
 >  
->  	/* If the host uses TSC clocksource, then it is stable */
->  	hv_clock.flags = 0;
-> -	if (use_master_clock)
-> +	if (use_master_clock && READ_ONCE(ka->all_vcpus_matched_tsc))
->  		hv_clock.flags |= PVCLOCK_TSC_STABLE_BIT;
+> +	/*
+> +	 * @hv_clock derives from the pvclock snapshot current at @seq.
+> +	 * Consuming the HOST_CHANGED state against a superseded snapshot
+> +	 * would latch stale parameters as HV_TSC_PAGE_SET, which nothing
+> +	 * then rewrites; the check must be made here, under hv_lock, or
+> +	 * this vCPU could be preempted between a check and the
+> +	 * consumption while an update completes. Leave the state alone
+> +	 * and requeue; the retry reads the new snapshot.
+
+	 * @hv_clock derives from the pvclock snapshot current at @seq.
+	 * If the snapshot is stale, the HOST_CHANGED state would become
+	 * HV_TSC_PAGE_SET but no one would trigger another update.
+	 * Check it here under hv_lock, so that hv_tsc_page_status
+	 * is stable.
+
+>  }
 >  
->  	if (vcpu->pv_time.active) {
-> @@ -9607,6 +9698,7 @@ void kvm_arch_vcpu_postcreate(struct kvm_vcpu *vcpu)
->  	if (!vcpu->arch.guest_tsc_protected) {
->  		raw_spin_lock_irqsave(&ka->tsc_write_lock, flags);
->  		WRITE_ONCE(ka->all_vcpus_matched_tsc, false);
-> +		ka->all_vcpus_matched_freq = false;
->  		raw_spin_unlock_irqrestore(&ka->tsc_write_lock, flags);
->  	}
->  
-> @@ -10095,6 +10187,7 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
->  	ratelimit_state_init(&kvm->arch.kvmclock_update_rs, HZ, 10);
->  	ratelimit_set_flags(&kvm->arch.kvmclock_update_rs, RATELIMIT_MSG_ON_RELEASE);
->  	kvm->arch.kvmclock_offset = -get_kvmclock_base_ns();
-> +	kvm->arch.all_vcpus_matched_freq = true;
->  
->  	/*
->  	 * Start with all (zero) vCPUs considered matched, so that a VM whose
-> -- 
-> 2.43.0
+> +/*
+> + * Re-mark the Hyper-V TSC page once a new pvclock snapshot is published:
+> + * the mark made before the update may have been legitimately consumed an
+> + * instant before the publish, writing values the publish then superseded.
+> + * The consumer must be queued after the re-mark: the CLOCK_UPDATE
+> + * broadcast from kvm_end_pvclock_update() can have been entirely consumed
+> + * by the time the re-mark lands, since a consumer may sleep in
+> + * kvm_hv_setup_tsc_page() (hv_lock is a mutex) across the whole update —
+> + * the same sleep which serializes it against this re-mark. Queue on
+> + * every vCPU: any one suffices (the page is VM-wide), but none in
+> + * particular is guaranteed to ever run again.
+> + */
+> +static void kvm_hv_remark_tsc_page(struct kvm *kvm)
+
+Maybe my English is not too good, but "mark" what?  Just make
+kvm_hv_request_tsc_page_update return the state:
+
+	guard(mutex)(&hv->hv_lock);
+	if (hv->hv_tsc_page_status == HV_TSC_PAGE_SET &&
+	    !tsc_page_update_unsafe(hv))
+		hv->hv_tsc_page_status = HV_TSC_PAGE_HOST_CHANGED;
+
+	return hv->hv_tsc_page_status == HV_TSC_PAGE_HOST_CHANGED;
+
+and here you don't need a new function:
+
+> +	/* As in kvm_update_masterclock(): re-mark after publishing. */
+> +	kvm_hv_remark_tsc_page(kvm);
+
+	if (kvm_hv_request_tsc_page_update(kvm))
+		kvm_make_all_cpus_request(kvm, KVM_REQ_CLOCK_UPDATE);
+
+Paolo
 
