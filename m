@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797107673;
-	b=nKWVeh4N+OLTW594zSizjb0xbvhVK/AOojwQ7TYx/7EQb/LK0TEHIRglTaAlALTEEFYT
-	 kLNldofrz0dauxkGpu4+JEN6+VADcNZuJL6HdeAPxgE5V2pr3pnLctMBxSmlf/01pcaZf
-	 Gz/BZvb8D7xTm2kfJyoFeyLbfxUGOvTpsO1Esc9ExWDIwt9XdhyaMBVDL4FJKQRzRxIcw
-	 CKWZF0ZRCKCL+laIxj6m0Lo6ewUfQH7GrXwiCkmeDv+4ME1oIAEpVbyYY/KiLwZR82gck
-	 RwOIWND9nrst8l8sXiuJKbCbNIpFlMx+2xHozYMdUGFJolJC1jRsJt+5F211EDVwa2Q==
+	t=1797107825;
+	b=1AArqRzojq7/sGY2LkjdbrnvR4d8rA/K6FJ+XPG+tRAs54swpx3wCtkXIU5+ch4cY9aJ
+	 fLZS40AU1YXD3r9nH96zv96RKTQvWA5GKUhceiMZ8yV3kKTVLA9oQ/OJ+ApFf5ZwRfd4U
+	 HdwxhMsrcEbS6Nj4GiLm8GXGaKv35DVJE3DPuckbX8QvwmfIYY2473iS9Lqf48sZMKJV4
+	 ZT5jyVNhA/vtexJinjlFCVWou+qQC4A1a3uZeMdpGHNSsIX44bU7C9Dvuaeuqd0HVDQkW
+	 Td8tTjVk2PT+yat08bDozu9oVqTFYJSaSyEHxL4nDCaBEz0i8YZf0DMcjcvq2iNim+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797107673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797107825;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+RjDauUtnaW7NLBdXpAIkpk3nGGuDmoWCxh0LkT7OYE=;
-	b=jgYjeJg3kl/SC8eZOXZXdjdqp+k0kaPOnR8SBKPI9+03rynvbyC3Cd4tj0X2L0aLsq6k
-	 rv5YaAJ+LfDUPewcsYkgXRxDW+woRBsT4iMgAOPW3hfTa2ulebbP4ucuCxMggExYilEVA
-	 PBGXXrelzirg91mNlPmrKrNq6MRMOAhdFa/dh48N8dcUCWs75i/nlXpvc1oOLJFpngUEX
-	 HK517TPMQkhHohDWL0b1vZjufZ+eZwMO3hrbLUiM36JOpQQDwapjlQaeF0cyHphThwdEA
-	 FJPZeCC4xlkVO4mUzCoj73dchW2JjOatUJkEomm1HADhC6u/EgvFmUGMfAgiH5zcD6g==
+	bh=KFxljrX2dl3vpU8PD66nHGX9w9oNM4DGXE5kzNHbVZY=;
+	b=l1d3ItcKW6Hm/QzzN5xY2OKrm1p/LPKyAcWcR0BC0aRCjSwB0ZAgWZ+mZUTXeufRze1F
+	 gRkJ8W/IbZ40EGTNGqJzCuULDMirWYpyrfmljZ7aVOENuq2BNOt8xjIXQ80DYOuQrR0Ou
+	 onPj0BPcieb/+HHLHYCUDJpg/G1xFDLq7pFask7q53uinHv2zgFazJjIVTlFD3LEeopNP
+	 niJViVIPFuOxTbKOu7Zjth8h0sZIrODrDQvh2qVeHXMxKgn4OUski355EqWdsrdjf736t
+	 CvXT8T7DvXe55nhg6xe3+/8bSwV1rC/whIkIMSUjFVID6fhPOdbQLpuXNGxFH7ozsOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JDbXDfrw;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tN6D7lYq;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D597606A325
-	for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 20:34:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D597606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62A6606A31D
+	for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 20:37:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B62A6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JDbXDfrw
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48dee593f18so1547243f8f.3
-        for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 12:34:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tN6D7lYq
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc2ca6bc6eso10738425e9.0
+        for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 12:37:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797107672; x=1797712472; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797107823; x=1797712623; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+RjDauUtnaW7NLBdXpAIkpk3nGGuDmoWCxh0LkT7OYE=;
-        b=JDbXDfrwOBdkKZksuQzBCl5D336Yle9dUUoA++Ka9x+qTkRPzWLfmJcAZr/1S9aFJE
-         rHlxRN1MFaZAiXv2e77LFgR0cuEyQMT/EQCel6H3WgcpjaN6WdDp0xYDjwEB0RIhqi6B
-         Gz8eN15F13jXybOliHgeYf2OG/1YJim9TzRpmrc9isNC1cUH985sJSrZvyDlnckbD5iP
-         2QDJksARwsTVw8KGXGaaLQBk8dehCR3hD8X/Ozgk7zB4gsEAINyohxopZODsGiKdWP2A
-         IhlaFaW+9ZXgWKSze24kdbsfxIprh6K+mq1uS7Bt8nx1kLz91BrpJgNcnjP3xDhMx2pc
-         4XGg==
+        bh=KFxljrX2dl3vpU8PD66nHGX9w9oNM4DGXE5kzNHbVZY=;
+        b=tN6D7lYqui6a1hpMBE4n5qpfyS5Kdwk9y0oXLpqkt6p0JSSQH2isZIeeBLOdN4mWOq
+         d+3NJr9V3pJaU8kxzuJ/6cUlZqnUU7uU/ufbLgcmpkXKuyYSKE/ql94IuiLG4RUr97uE
+         emv4U5kYuG//a3FTq8bOcf1Nzf4Sz8InbBh0R99GbzXrdYrXbqVk/vXEq7mhscZ2FRGJ
+         ixdnaEqg5aX8+QHDzKvFfvr630cpL7L50T7dt/p7XTZQh3J2hwPAkIjh2lp+zAuRRGjE
+         7OpetmUtViXVj4CLN/eO/vY2Jgt2oMpf6++MGU3IJer1cAlmfvXYDzOI/3yCPhpNYDx/
+         jLFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797107672; x=1797712472;
+        d=1e100.net; s=20260707; t=1797107823; x=1797712623;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+RjDauUtnaW7NLBdXpAIkpk3nGGuDmoWCxh0LkT7OYE=;
-        b=H6VXOC4Yo7Uu3RH7337dGaQJjN7sWtKqqXpwS+vNem+kua5sAsPFaAtMqwu7Tfo6ro
-         s/1a0s6+6sXjU0wFyYPdWHybv9NBVq/mPRlWZSFz42VoYmisjpZdj4t1F0jIG4tnGJdl
-         QvJ3O1i9kfbB6Nh3RGz+xIejmOLFOmXXO7MO22BLIYIvIqiAggOnbbSZZI7z9dg7GDeo
-         aNbOwMByy2X+uOpHc3oFCWz7XJM5MtePWXT+FwZ3qw9ENe1m9s9q3Gug2kQplGwrl9CJ
-         v8cVOyYXU8qXV/4j6Z/CXl9Ou581pFMt1D4kjTJs14WuLHUG+Tmb4MVsn/8zOQw6KOTI
-         oD7w==
-X-Forwarded-Encrypted: i=1; AL+hErEeyQLkIfZKjNfAyu+wv/YwK55Y1XF+ZOQwpHDPZIsa74Q1JfHMlfld0HvR8q+xjwD+A/N8eVY1Hu1ahwRQI7Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGmGT5GKHIKX7fMEcnMtFlBFY1y7FcPqrCmOxLLtoI8ZVr8NHt
-	jDwxjblq62BBvsoL5zRHdSrMfkzMen8eQ69/SJoGqhXw6/7SxpL6xj3L
-X-Gm-Gg: AZFdTZefcSJJiyTPFvWue99Smc5ndMg2lL5k79jyJleASbunwnx6swydCfTwd98RpsF
-	jsLGk/ryPPvMpHbNjShQnCTs5EGhcPX0kc/Hl0PrnIYULV3wqamojpvsW4M2CXjE1K1bClFOEzg
-	mpBPFxELKaz47Z5WrDPUxbFNeAeyWa5ifkalfNhPZ9y5xXRrQv2MwiGg4mlhm1GT1NrIWzwxl8g
-	w+bSEsATPzISPgOVWLVwSDhddI7o/D0Omzcs7UxwtRgxDsKhzZ2TA6o/fmlqwhg39tTcldXczHP
-	UbvlK1NGckT8lc7gVE88jw2XZnwvzcBERBdVeW0yZBrJk1IBpqKg/9V3yFISRlq760mNco10JBB
-	kxMgSaEosHIBaqnX74w1gXRKDGJXDZxaIkmAMhxtc4/wN2zOwI/1/re0dQ4FibYQs+wTtWNltkD
-	UUriUIrlmTP9IqKMJZxgNtgNI7I1UI8+1NkcQrM6DrplO4UhWieZHEDv1rdRdVhNyz/AgTZIJ3M
-	6lReGloupjtKk1PRjEA8lwebq3fEEw/OJUNwHNwrKg0mb1c9QtrGPo87caQ2l1koGppU34mRNfH
-	Pj8EES23J9PEJky6mAokfCJ7bsNByjKxXg/7lv5tlOijCnT+sDeEvgWwBJuNYD2tZBEpmzucKlP
-	Vyf8=
-X-Received: by 2002:a05:6000:288c:b0:491:da8f:7276 with SMTP id ffacd0b85a97d-4e5588f29d4mr2965408f8f.26.1797107671406;
-        Sat, 12 Dec 2026 12:34:31 -0800 (PST)
+        bh=KFxljrX2dl3vpU8PD66nHGX9w9oNM4DGXE5kzNHbVZY=;
+        b=hWRRmkZKUOu3Za2XWL8BIa21uV4/FbJudStQ3NGM7dOwnPRw5Hc55BI5sl6Gx8BAiB
+         BNBrfKG3PhbspBDlZbh2BLa9jIpx7v8a0BCjxomeorjBgtDN/Aw+sNVG8FDg9xrdlr9f
+         gT+bU0jPvn/2Yn5WWobetthRNjHwTfSg1/1OhIihDawlreN5JMaKckYQX/Tzc6D7mFIq
+         99OB/vfV1qjnQ3RZMAD2jyPZL2XQAzBjUv6/4Ci6KuK6GYFsDzag9hX7hvtAJh9KXFoW
+         2EUh/U9RjX4i7QJfA617dyneXm9Wacq3uvK92YSbPlN7KtpoWvn/Ipg9C0szY7DbChjA
+         6F3g==
+X-Forwarded-Encrypted: i=1; AL+hErG+IoABDyur9kRjHW4Fut6mBbpbLkFoh4hmdK6tZ8UIJPdGFTI53fk1RsAaPcg+lg04BGT8/zGGGupTa1XZqlA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z86R/k8QyC/e5v2kjZ9b2Rav1O5jPAYiMue/8GPEZpkJmrRDzoU
+	zBvC2OyntZK6qcgf9a/FO/vjjcsDX+2joaLqt8t4LjzFzIg8VhslvUdQ
+X-Gm-Gg: AZFdTZcH6OWOdMj/J4nM03utOOxkB3wGVgyCCZIH8niwCWvRq5oK4vFGwPlGtq+7O3n
+	DeqNkelRC/smBDQ0kAVYsSlZqOGbMXQtaWvvBOFaKnH4iwR5ztgXOSp4Ch4/p8qHFrl5kLDuoMG
+	tABvJqUjyIgXdSaxM7zP8x9Hz929ajUWyh3bSJYJSfVCPGClvs1JGLNTK4k/Ut2qhSevaN4lREx
+	/Nk0WRrc/+I9VrA/CeKU9UI2qtDgeRnA70GFr4G4hHsrFLdXxHuOhEWMxa968XUpX2mtebqai8W
+	ABah1G5s+kjoRdNGrIjZH+d6OM0qWXU4ZwyBBX4vqjYTckSSR16zYdOYvJQq5xElRLz+G9Kv3xN
+	ig9XDkbCfH+JFjmdkbsdcXBnwfYwKz80wYi2+kwauMRMbUlqU7HwelNnpvJAG5Ign3oT0ywAp83
+	+oUsBnUrhJ1wg+GuANFRW/tVZQhjwKMQnfVVsnK0CIO2twVtQOIyj6fIOmnYcYZZhYk/V4je2Zu
+	QYBIR9zHzNPGkBtpfkEvy0xUNsRoYX4wlbEG7CiyEZBow+Wp93PZM62xp8JZuay3ULEbjzMeJ2b
+	yTh3MnjcUSplL/byMvsCOR/HQaPBegCizwc/jvh3DFZksSWx0ZlQCJoqDFqqX8kQbIhlXCAMJMJ
+	qJeo=
+X-Received: by 2002:a05:600c:a5a6:b0:4bb:643e:3b8a with SMTP id 5b1f17b1804b1-4bc31993405mr46449215e9.17.1797107822807;
+        Sat, 12 Dec 2026 12:37:02 -0800 (PST)
 Received: from ?IPV6:2a0d:e487:41cf:3cea:5aaa:2ef9:7aaf:a79f? ([2a0d:e487:41cf:3cea:5aaa:2ef9:7aaf:a79f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e61be93e31sm505232f8f.34.2026.12.12.12.34.29
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e61c3639ebsm538362f8f.56.2026.12.12.12.37.01
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 12:34:31 -0800 (PST)
-Message-ID: <ae007860-5645-4274-abea-f097b3409a16@gmail.com>
-Date: Sat, 12 Dec 2026 21:34:28 +0100
+        Sat, 12 Dec 2026 12:37:02 -0800 (PST)
+Message-ID: <5b935da7-b131-4488-abde-28fd49181ffc@gmail.com>
+Date: Sat, 12 Dec 2026 21:37:00 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -94,8 +94,8 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 06/14] futex: Use the multi-robust list infrastructure
- for current syscalls
+Subject: Re: [PATCH v10 04/14] futex: Introduce futex_get_robust_lists() and
+ futex_sched_data::robust_lists
 To: =?UTF-8?Q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>,
  Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
  Darren Hart <dvhart@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>,
@@ -107,234 +107,109 @@ Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
  linux-api@vger.kernel.org, kernel-dev@igalia.com,
  libc-coord@lists.openwall.com
 References: <20261211-tonyk-robust_futex-v10-0-b67ace9ff926@igalia.com>
- <20261211-tonyk-robust_futex-v10-6-b67ace9ff926@igalia.com>
+ <20261211-tonyk-robust_futex-v10-4-b67ace9ff926@igalia.com>
 Content-Language: en-US
 From: Gabriel Ravier <gabravier@gmail.com>
-In-Reply-To: <20261211-tonyk-robust_futex-v10-6-b67ace9ff926@igalia.com>
+In-Reply-To: <20261211-tonyk-robust_futex-v10-4-b67ace9ff926@igalia.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
 On 12/11/26 1:27 PM, André Almeida wrote:
-> Use the multi-robust list infrastructure for the current system calls and
-> drop robust_list and robust_list32 from struct futex_sched_data, relying
-> solely on the robust_lists member. Make use of the reserved array positions
-> for the current system call and the compat entry point.
+> Add a new field robust_lists to struct futex_sched_data. This field stores
+> a pointer to an array of robust list head pointers, to support multi-lists
+> per task.
 > 
-> For the robust_list_clear_pending() functions, walk the array of robust
-> list heads checking which one, if any, matches the pop address.
+> Create futex_get_robust_lists() to get the robust_lists pointer. If the
+> list is not yet allocated, try to allocate it. The caller is responsible
+> for checking if the allocation failed and if it's a NULL pointer.
 > 
-> Syscall set_robust_list() now can return -ENOMEM in case the allocation
-> fails.
+> futex_sched_data::robust_lists has two reserved indexes:
+> `FUTEX_ROBUST_LIST2_NATIVE_IDX` to store the robust list head pointer for
+> the current syscall set_robust_list() and `FUTEX_ROBUST_LIST2_COMPAT_IDX`
+> for the compat entry point head pointer. Those elements will be used to
+> replace futex_sched_data::{robust_list, robust_list32}.
+> 
+> futex_sched_data::robust_lists will be freed in a following commit.
 > 
 > Signed-off-by: André Almeida <andrealmeid@igalia.com>
 > ---
->   include/linux/futex_types.h |  6 -----
->   kernel/futex/core.c         | 58 +++++++++++++++++++++++++++++++--------------
->   kernel/futex/syscalls.c     | 29 +++++++++++++++++++----
->   3 files changed, 65 insertions(+), 28 deletions(-)
+>   include/linux/futex_types.h |  2 ++
+>   kernel/futex/core.c         | 15 +++++++++++++++
+>   kernel/futex/futex.h        |  8 ++++++++
+>   3 files changed, 25 insertions(+)
 > 
 > diff --git a/include/linux/futex_types.h b/include/linux/futex_types.h
-> index 3584c59849eb..760fc4e7b717 100644
+> index c2fff39d4072..3584c59849eb 100644
 > --- a/include/linux/futex_types.h
 > +++ b/include/linux/futex_types.h
-> @@ -12,8 +12,6 @@ struct robust_list_head;
->   
->   /**
+> @@ -14,6 +14,7 @@ struct robust_list_head;
 >    * struct futex_sched_data - Futex related per task data
-> - * @robust_list:	User space registered robust list pointer
-> - * @robust_list32:	User space registered robust list pointer for compat tasks
->    * @robust_lists:	List of robust lists heads
+>    * @robust_list:	User space registered robust list pointer
+>    * @robust_list32:	User space registered robust list pointer for compat tasks
+> + * @robust_lists:	List of robust lists heads
 >    * @pi_state_list:	List head for Priority Inheritance (PI) state management
 >    * @pi_state_cache:	Pointer to cache one PI state object per task
-> @@ -21,10 +19,6 @@ struct robust_list_head;
->    * @state:		Futex handling state to handle exit races correctly
->    */
->   struct futex_sched_data {
-> -	struct robust_list_head __user		*robust_list;
-> -#ifdef CONFIG_64BIT
-> -	struct robust_list_head32 __user *robust_list32;
-> -#endif
->   	uintptr_t __rcu				*robust_lists;
+>    * @exit_mutex:		Mutex for serializing exit
+> @@ -24,6 +25,7 @@ struct futex_sched_data {
+>   #ifdef CONFIG_64BIT
+>   	struct robust_list_head32 __user *robust_list32;
+>   #endif
+> +	uintptr_t __rcu				*robust_lists;
 >   	struct list_head			pi_state_list;
 >   	struct futex_pi_state			*pi_state_cache;
+>   	struct mutex				exit_mutex;
 > diff --git a/kernel/futex/core.c b/kernel/futex/core.c
-> index 977f6cbe4ad7..11039baa838b 100644
+> index c3e27416735e..bc89474e179e 100644
 > --- a/kernel/futex/core.c
 > +++ b/kernel/futex/core.c
-> @@ -1226,7 +1226,8 @@ static void exit_robust_list(struct task_struct *curr,
+> @@ -1124,6 +1124,21 @@ static int handle_futex_death(u32 __user *uaddr, struct task_struct *curr,
+>   	return 0;
+>   }
 >   
->   static bool robust_list_clear_pending(unsigned long __user *pop)
->   {
-> -	struct robust_list_head __user *head = current->futex.robust_list;
-> +	uintptr_t *rl = current->futex.robust_lists;
+> +uintptr_t *futex_get_robust_lists(void)
+> +{
+> +	uintptr_t *rl = READ_ONCE(current->futex.robust_lists);
 
-Sparse complains about this.
+Sparse complains about this, and also about patch 5 in exit_robust_lists.
 
-> +	unsigned int i;
->   
->   	if (!put_user(0UL, pop))
->   		return true;
-> @@ -1240,8 +1241,24 @@ static bool robust_list_clear_pending(unsigned long __user *pop)
->   	 * task exits.  Better a few stale futexes than corrupted memory. But
->   	 * that's mostly an academic exercise.
->   	 */
-> -	if (pop == (unsigned long __user *)&head->list_op_pending)
-> -		current->futex.robust_list = NULL;
+> +
+> +	if (rl)
+> +		return rl;
+> +
+> +	rl = kcalloc(FUTEX_ROBUST_LIST2_MAX_IDX, sizeof(*rl), GFP_KERNEL);
 > +	if (!rl)
-> +		return false;
+> +		return NULL;
 > +
-> +	for (i = 0; i < FUTEX_ROBUST_LIST2_MAX_IDX; i++) {
-> +		struct robust_list_head __user *head;
+> +	rcu_assign_pointer(current->futex.robust_lists, rl);
+> +	return rl;
+> +}
 > +
-> +		if (!rl[i] || rl[i] & FUTEX_ROBUST_LIST2_ENTRY_32BIT)
-
-This can't ever match a head registered with the compat 
-`set_robust_list`, no? I'd think this needs to use 
-robust_list_entry_is_compat? (and I assume on the other loop, too)
-
-> +			continue;
-> +
-> +		head = (struct robust_list_head __user *)
-> +		       (rl[i] & FUTEX_ROBUST_LIST2_ENTRY_MASK);
-> +
-> +		if (pop == (unsigned long __user *)&head->list_op_pending) {
-> +			WRITE_ONCE(rl[i], (uintptr_t) NULL);
-> +			break;
-> +		}
-> +	}
-> +
->   	return false;
->   }
->   
-> @@ -1345,14 +1362,31 @@ static void exit_robust_list32(struct task_struct *curr,
->   
->   static bool robust_list_clear_pending32(u32 __user *pop)
->   {
-> -	struct robust_list_head32 __user *head = current->futex.robust_list32;
-> +	uintptr_t *rl = current->futex.robust_lists;
-
-Sparse complains about this.
-
-> +	unsigned int i;
->   
->   	if (!put_user(0U, pop))
->   		return true;
->   
->   	/* See comment in robust_list_clear_pending(). */
-> -	if (pop == &head->list_op_pending)
-> -		current->futex.robust_list32 = NULL;
-> +	if (!rl)
-> +		return false;
-> +
-> +	for (i = 0; i < FUTEX_ROBUST_LIST2_MAX_IDX; i++) {
-> +		struct robust_list_head32 __user *head;
-> +
-> +		if (!rl[i] || !(rl[i] & FUTEX_ROBUST_LIST2_ENTRY_32BIT))
-
-See above remark on loop in robust_list_clear_pending.
-
-> +			continue;
-> +
-> +		head = (struct robust_list_head32 __user *)
-> +		       (rl[i] & FUTEX_ROBUST_LIST2_ENTRY_MASK);
-> +
-> +		if (pop == (unsigned __user *)&head->list_op_pending) {
-> +			WRITE_ONCE(rl[i], (uintptr_t) NULL);
-> +			break;
-> +		}
-> +	}
-> +
->   	return false;
->   }
->   #else
-> @@ -1535,18 +1569,6 @@ static void futex_cleanup(struct task_struct *tsk)
->   	if (unlikely(tsk->futex.robust_lists))
->   		exit_robust_lists(tsk);
->   
-> -	if (unlikely(tsk->futex.robust_list)) {
-> -		exit_robust_list(tsk, tsk->futex.robust_list);
-> -		tsk->futex.robust_list = NULL;
-> -	}
-> -
-> -#ifdef CONFIG_64BIT
-> -	if (unlikely(tsk->futex.robust_list32)) {
-> -		exit_robust_list32(tsk, tsk->futex.robust_list32);
-> -		tsk->futex.robust_list32 = NULL;
-> -	}
-> -#endif
-> -
->   	if (unlikely(!list_empty(&tsk->futex.pi_state_list)))
->   		exit_pi_state_list(tsk);
->   }
-> diff --git a/kernel/futex/syscalls.c b/kernel/futex/syscalls.c
-> index 4a45bace75fc..495aad96c97b 100644
-> --- a/kernel/futex/syscalls.c
-> +++ b/kernel/futex/syscalls.c
-> @@ -27,21 +27,38 @@
+>   /*
+>    * Fetch a robust-list pointer. Bit 0 signals PI futexes:
 >    */
->   SYSCALL_DEFINE2(set_robust_list, struct robust_list_head __user *, head, size_t, len)
+> diff --git a/kernel/futex/futex.h b/kernel/futex/futex.h
+> index f00f0863ed44..bd552a1ce5f6 100644
+> --- a/kernel/futex/futex.h
+> +++ b/kernel/futex/futex.h
+> @@ -43,6 +43,12 @@
+>   #define FLAGS_ROBUST_UNLOCK	0x0400
+>   #define FLAGS_ROBUST_LIST32	0x0800
+>   
+> +#define FUTEX_ROBUST_LIST2_NATIVE_IDX	0
+> +#define FUTEX_ROBUST_LIST2_COMPAT_IDX	1
+> +#define FUTEX_ROBUST_LIST2_IDX		2
+> +#define FUTEX_ROBUST_LIST2_PER_USER	8
+> +#define FUTEX_ROBUST_LIST2_MAX_IDX	(FUTEX_ROBUST_LIST2_IDX + FUTEX_ROBUST_LIST2_PER_USER)
+> +
+>   /* FUTEX_ to FLAGS_ */
+>   static inline unsigned int futex_to_flags(unsigned int op)
 >   {
-> +	uintptr_t *rl = futex_get_robust_lists();
-> +
->   	/* The kernel knows only one size for now. */
->   	if (unlikely(len != sizeof(*head)))
->   		return -EINVAL;
+> @@ -478,4 +484,6 @@ extern int futex_lock_pi(u32 __user *uaddr, unsigned int flags, ktime_t *time, i
 >   
-> -	current->futex.robust_list = head;
-> +	if (!rl)
-> +		return -ENOMEM;
-
-glibc seems convinced this call can never fail; pthread_create.c in 
-glibc appears to treat this as implying robust lists aren't supported at 
-all. Then again I suppose this is probably academic given that I think 
-the only way this can return ENOMEM ever is with either failslab or if 
-the process is literally about to be SIGKILL-ed.
-
-> +
-> +	WRITE_ONCE(rl[FUTEX_ROBUST_LIST2_NATIVE_IDX], (uintptr_t)head);
->   	return 0;
->   }
+>   bool futex_robust_list_clear_pending(void __user *pop, unsigned int flags);
 >   
->   static inline void __user *futex_task_robust_list(struct task_struct *p, bool compat)
->   {
-> +	uintptr_t *rl, head = 0;
-> +	unsigned int idx = FUTEX_ROBUST_LIST2_NATIVE_IDX;
+> +uintptr_t *futex_get_robust_lists(void);
 > +
->   #ifdef CONFIG_COMPAT
->   	if (compat)
-> -		return p->futex.robust_list32;
-> +		idx = FUTEX_ROBUST_LIST2_COMPAT_IDX;
->   #endif
-> -	return p->futex.robust_list;
-> +
-> +	scoped_guard(rcu) {
-> +		rl = rcu_dereference(p->futex.robust_lists);
-> +		if (!rl)
-> +			return NULL;
-> +
-> +		head = READ_ONCE(rl[idx]);
-> +	}
-> +
-> +	return (void __user *)head;
->   }
->   
->   static void __user *futex_get_robust_list_common(int pid, bool compat)
-> @@ -481,11 +498,15 @@ SYSCALL_DEFINE4(futex_requeue,
->   COMPAT_SYSCALL_DEFINE2(set_robust_list, struct robust_list_head32 __user *, head,
->   		       compat_size_t, len)
->   {
-> +	uintptr_t *rl = futex_get_robust_lists();
-> +
->   	if (unlikely(len != sizeof(*head)))
->   		return -EINVAL;
->   
-> -	current->futex.robust_list32 = head;
-> +	if (!rl)
-> +		return -ENOMEM;
->   
-> +	WRITE_ONCE(rl[FUTEX_ROBUST_LIST2_COMPAT_IDX], (uintptr_t)head);
->   	return 0;
->   }
->   
+>   #endif /* _FUTEX_H */
 > 
 
