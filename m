@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797036979;
-	b=WlUhexsPBo2fwZ7xzhSiaFW6eXRcde1nldZByUkivvwMEzQGVMkXQyPTKTGzSh8/1fAn
-	 ckHNWotpvsYKJLlYzNzORmXFC9jnb9UnT40EYTRVfGuBEyxKIl8QK8xZW7Y+6kPCsn0mA
-	 bdMX2enkHsVlmstlJiT09A+7M6ho55lkS9DPdREVuMHiWD1i40xmB+5s5Umre9Fn83/Wi
-	 4v0RVS3svyRMHAcKfosxqdSfODv6kuBHbvX5PlsOer2kHID7i2HhG8GYpCtiUjmiKMwh1
-	 VWAZE3IAVUmK4Mlv0RmKBLA3zbplPaWRptWKMBPg0vtzYbcGqFXHWpdV9pdCDr3IS6Q==
+	t=1797037242;
+	b=bgWVLImURh4xv7w6h1kjAXKhf/8p3GabX1m5OIfp1yMBc6lijdFER7F1l0XMtCaMkIBm
+	 7X2ovPtogr0ICGFORZdamqZ81oGDK81fK/vkOV6AFcFgX8aUQXwEoo4TGfv6oml7F70Hg
+	 WCFAMd5h+pJYFuPR6sNbpcMLd6K6n/PIz3fRPRSiVew8QyMeB0zKnDj8Las207MW/kGPB
+	 Cqdtiptw8OWJddkRHQy4fFccycGpPCuhOCduMdJCkpwq1EOC6bKoY15KG9Zl7l61vQehI
+	 /hUcCDolgTSbZKIIOTO9qxFnKV6hLMljaqFMYiBrKOCf5J7iYMhDGzG0rA9H6dJXoDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797036979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037242;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=CcavFM3FjX/6TIEJe/6s3wPoRP38gbF7T4C4wTvFMdo=;
-	b=0E4p5OEuvp49r09OwojgWOa05RodEiEgRPLxsmEbcgzZp82hpTVQouRUW6Nk+7ZEJ/AI
-	 Z4pT7OgBMxW1CLejXM7k0MOjSd7GXkmjUQc57/x+6rqrjb94EyecUyXM7HiTuU6E8G8nQ
-	 FXA8qQt6eWZpJD8Ard70sSAWP+98+Jf0C897Ahh+/+ESd33CAG3W8O2lMWQokFLopryh6
-	 BKjSgnBSzdVPEkVowE84lrM/4aydE3qWQHVfZU3UBIVPnTtHdZ2+QLQi6oxyWtysSEmP3
-	 i+xueTmrfGWqb5ENG2yyHK0AGg8q/CljclfZ8Eycbal8o8Bq7oQ4vIZv3OEv40c6veA==
+	bh=/sJ4Ry7yXi1S0VcZK9X+JIFN93Bcu8Nm6uPakdP3Svg=;
+	b=Dt2ljtTkEGZYomTPPNmf+4d4FHn/we3ewOQyz5z3cOiawzIHqn3hXJf+DquNnpJPrCPN
+	 PY1aHtdKv+XlXZdNjpzEsXn+4aYnwA4uDr7n14scTBJ+YxWhaKz/cFn57iyKKx8biA/Xz
+	 fctRBdiuzvzr/Q5KrRnLU/uXx+6VIVH6qaNO/6LMw7WNxLYK1q8NerPF4X/HkjpMSxfZV
+	 8sRpTV3ZFAy4UXWKrhJJE2DboSSpz3oloZ4zH11ITGVoQgr9JoYVYUvuefN+iuRE9C6hE
+	 YLQ5N79p+2rYzC3I5dUMJUZUiveC4l5osGwDFyTcUMkiUX8n/WFcd/syaXtkq4lyqwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mtCiALXB;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QEaQldgw;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F377606A325
-	for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 00:56:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F377606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B71F606A31A
+	for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 01:00:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B71F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mtCiALXB
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f048bc09d7so33615ad.0
-        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 16:56:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QEaQldgw
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so22775ad.1
+        for <linux-kselftest@vger.kernel.org>; Fri, 11 Dec 2026 17:00:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797036978; x=1797641778; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797037241; x=1797642041; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=CcavFM3FjX/6TIEJe/6s3wPoRP38gbF7T4C4wTvFMdo=;
-        b=mtCiALXBlZcCpKpG4oAUaRREY8ytdt/A7mNTK76Jx/cDRS9O3PEQqSZNRbGdC0x2h8
-         7ciVUT7sqDSRY0XzhHViTCagxCRSuMcQt2NsGFNPmQdziCoM8cA7L9858AK9brQtNI5e
-         6aAuqV1s05lhWjLbg9U5mQZVS7zjK+68RrEe7Qd7UF8aetc+YYYO6d6eU75kJtOhCbj6
-         zi+BRjjHdBS3ASAbRapmLIq8Y/wkREwV9JKwh9F3KOaCLqt7ldswOsuQ+CzoYYuPCL+x
-         0m8fWwGvDLsk2rtVq3e//jTOB4bdQHJf7avb0DlPy7Yf0Ff5UulBGoJmnPMd7LpRwrLe
-         3pTw==
+        bh=/sJ4Ry7yXi1S0VcZK9X+JIFN93Bcu8Nm6uPakdP3Svg=;
+        b=QEaQldgwMruWPIFsJP0vJAMf+WXhZEayH5gN/LMrv8cyeJGCVuTXAzc6HNI4HyTfbq
+         2YC11CMsrdz0cbMLf7Q5bkzFGXpP7uJSvQHV18snNWOfDWRAWJezrq1SXzf6+kWUT1ik
+         WgnT1+udQbwF/nZlMBIjunQfttm/VQBcghNCWSV2nn9UY//eLiGpmAozYbQ/ys6Uaww2
+         PW5HYV9PSQOQ82vpQJnKA1n8QH1yls87svogmgBchU+mksrpUrRZ8MJZJB/z7ip7N779
+         zwImatc2fl2WyH5XTlbD6TG9biSghYhwT9LotO/NhyXoqIp/OKgh2dITYOgumLBu63dq
+         QsNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797036978; x=1797641778;
+        d=1e100.net; s=20260707; t=1797037241; x=1797642041;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CcavFM3FjX/6TIEJe/6s3wPoRP38gbF7T4C4wTvFMdo=;
-        b=irAfwJGgGRK58d2a2CjH2DY0HrzO51AXaCpNaNXcDywT65iMIIEQyIiHIgch05KX94
-         we6EhBPUpDzlqISbpCoLfJBOPVfs32Wfm9y6Z97sJXilcqML/GrAVxDRKZf7k680yYW4
-         IganV8ZAoYQnOaN2nM2cyZ8b/aIxVLyXc1I8dxAVtGThSoWfjoAnUeEC8+GgwLcXyUNT
-         CIywzppoAQGmySaKisaG5axXZ8VDsfIx1PftvsX4mWm4FZiVVN94VoNdTjmZ/JgiMNW/
-         q4hjYWoHKu4XHXLtOJRUyWkttuJ+VVuUjsBEnzpUq0wDpgvvcCcR5YMh9bTTpJMBf1in
-         tslA==
-X-Forwarded-Encrypted: i=1; AL+hErE5sWpPL+yteWOI76kDbUMhxEk7QFnAhmkOLmgsiDel/JuICCF2G3w2w7hAUOYqkHyBS3u6sJg6HVjHHzUlRoc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5dvxcmwGQgVOLFj34/EaaBHQ+SrZ8hGBPg/86ZnjKaKdLMhqq
-	288+vJiMhgPC6gZGRlkbFw95rfqrijkZ6mSK3Iq7jxlSQnevdduXze8XGpc8W2pYQA==
-X-Gm-Gg: AZFdTZcA8drOYau4loQ/Yv77vB9iawPe5OOHmPSeAXPmQWvNS6Vdevu4EwWiA8hYLLA
-	kUW1Mkuh0ghGTSYmroj+VdkmAjLkN5R1N7LSPv/cGZIlfR6LcoW8N7OA2Os97W9sc3/XcB/vnTL
-	fBvkNoC6/GWLF4fgNcVu1iTAxHkLRnHQp/XY4tv5iwXKkVMCunA6hcUnjt0bU9kGI5CFupaM3F6
-	8v9HWhfjvRkLhsukSkYyQa3czX9z73rqwpWklHLMXHhjSQd0+uUhbVnr/4+RydwhTtuUgG29REu
-	eOlZ7e8KKQ6NTY8EJGrTxs0CIsQ0ucPrWHysPGJq3EuiwdgtENCpoJOvEZcafoAzNm5i0c1qdlX
-	zWsKfgRNI3/tCgUi1xFtDVwXs7FPiiHi0j2HuaoV/EDSUmOpXXZIL2wbSfzMTTVEW09XHw6PpkS
-	YdBjwQ0yW1FAbGJNIv4Vl5Vcw0RLhuuAeXv4T44C1gOBaSKzdo2OU6mkCm5aw6ADdZAoy8+W+JM
-	p8NDvYrtX2BNM6SYZSBa+8OPkRuhr9MLLeVIidYogokdRq9RPelYu6SZsQwB7TtEBT9eYtnU1Dv
-	1i6uNKxtQe4DhIgt+id65GPU2lceyzEF+DLlRKcIi1D80jRDPXMWB8Y1u8F717qzH4IBlRnNsUA
-	UgmfPnS5KrBNf
-X-Received: by 2002:a17:902:dad2:b0:2ea:1fa0:8068 with SMTP id d9443c01a7336-2f49b356a2bmr1303065ad.16.1797036977177;
-        Fri, 11 Dec 2026 16:56:17 -0800 (PST)
-Received: from google.com (176.13.105.34.bc.googleusercontent.com. [34.105.13.176])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c8b55esm2437138a12.22.2026.12.11.16.56.16
+        bh=/sJ4Ry7yXi1S0VcZK9X+JIFN93Bcu8Nm6uPakdP3Svg=;
+        b=GiUsBv5n4+E7GLS0cINtdL50foUyLfzw6RQ6Q/6SX7y/Q5rZcsyOnO4lkAwEFLEdWE
+         a9xCMPj6VV4cp7SNu+rXs5JVBURNJyHIVeroAb1rL2TSTv+LoZut6+Go4sTm+gBH4Jzn
+         VW702Saq0jPTTKOzYa5AoTDlN7gtShDygukJ47mbSFt7yEfawn5bhXO08AGgFFbA0NIY
+         y8VqVgJhSiHx/Blq93vDhKHXZWvmrdzEQEIoomjCsKgQbauVp4Rqhv7ibQdtyf3YK3WJ
+         sndLossf0fS3Z04Sb6CstcuEngjHvizq8xzBQAkl3nhLnQ8Hn3XZ2m8kOu0y4HO5QCe/
+         I5yg==
+X-Forwarded-Encrypted: i=1; AL+hErFQ6UfoBatYeh8KtE4b6IjEMVIGYgrIYDGulrrDGotE3BzLw5TO7F/unGX23ttfoJ1rfdxdwk+bPdabm/Vvz3I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJonw94ZVTx04E7EP/gm59ZeesyZGnCZeYLQfZ/I4qZxWh8YUd
+	AxP61U9uv22yRCFjdjGM9Io5/6H6y9mJ8+dXp079YAFzWwbcoaNDDX0RAqqSYKSqWw==
+X-Gm-Gg: AZFdTZcGmboKHNmLa8rmJtL+xDu3G7UybBkEOSbTHJOckXbA4aaXB6vAPrh7Tv7OtdN
+	3XlO9j3J1Xql+z+7F+1cUrIrZNlMfuMNM5NjtAt6xuKZfNIZjzABycRGc54naS7L9AXfgdQSeji
+	6IwdJ0g/ad2VSk8v1L0/qpb761NArW+MWeAEN2a4J3kRYjFdIUP07XUeyaZpk9f8KePdzv0JVnL
+	Z/IUC6bieHJ55w7zkB8/WNRZtP7GSgmJv55l/sYs9N4DnINZ6xVSzz22cdlA48PDDhBvuIRzU3w
+	Y8ktN5HaHnXYT06H6OmjMChrOMkEPva6zOfuyeUm8zqGdBFv/ZRKlItljesuBtPy6D4vD4f+Kj0
+	Ks4Pwu1tSlOBWHivGXAEbxABH445DiMdF5xaEyIq2VZvLxu31llk3W+Q1KoFA+85k6S/pMjrBRT
+	l/iuDUmCZfYRDH3Aag+CEiIGiOUyqf10g8cvxOn0oO+Nf5Fc8Q4phxr1/0L8MRvGgFl0ku71xX6
+	M0nCZDQPnaX4BrBbxgVAP8PU0MX8v8ImKG5iS9Oz3JVmpf6RiUC2PdYBEeMRNVwUdPgYfyogADN
+	gkUx7jT6Zn1oXPl9VWBpVOpcI8pS1CimuGPUAnySdNv7QV4VVfWrEg8AAUzmAxtiv2JG62ruHIR
+	lb9KTZaCFr9MGVVrrYfy6bXjLtwHWZZY=
+X-Received: by 2002:a17:902:e5c5:b0:2dd:8958:f8d5 with SMTP id d9443c01a7336-2f499021108mr1340385ad.6.1797037238405;
+        Fri, 11 Dec 2026 17:00:38 -0800 (PST)
+Received: from google.com (60.89.247.35.bc.googleusercontent.com. [35.247.89.60])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e96a9dc638sm314087b3a.26.2026.12.11.17.00.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 16:56:16 -0800 (PST)
-Date: Fri, 11 Dec 2026 16:56:12 -0800
+        Fri, 11 Dec 2026 17:00:37 -0800 (PST)
+Date: Fri, 11 Dec 2026 17:00:34 -0800
 From: Vipin Sharma <vipinsh@google.com>
 To: Mina Almasry <almasrymina@google.com>
 Cc: Alex Williamson <alex@shazbot.org>, Peter Xu <peterx@redhat.com>, 
@@ -89,11 +89,11 @@ Cc: Alex Williamson <alex@shazbot.org>, Peter Xu <peterx@redhat.com>,
 	Shuah Khan <shuah@kernel.org>, James Houghton <jthoughton@google.com>, 
 	Jason Gunthorpe <jgg@ziepe.ca>, Raghavendra Rao Ananta <rananta@google.com>, 
 	Simon Song <xinmengs@nvidia.com>, Matt Evans <matt@ozlabs.org>
-Subject: Re: [PATCH v4 2/3] vfio: selftests: Add vfio_pci_find_mem_bar()
- helper
-Message-ID: <20261212004547.GA1084876.vipinsh@google.com>
+Subject: Re: [PATCH v4 3/3] vfio: selftests: Test BAR write faults after
+ clear_refs
+Message-ID: <20261212005622.GB1084876.vipinsh@google.com>
 References: <20261211190049.1029532-1-almasrymina@google.com>
- <20261211190049.1029532-3-almasrymina@google.com>
+ <20261211190049.1029532-4-almasrymina@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,226 +105,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211190049.1029532-3-almasrymina@google.com>
+In-Reply-To: <20261211190049.1029532-4-almasrymina@google.com>
 
-On Fri, Dec 11, 2026 at 07:00:48PM +0000, Mina Almasry wrote:
-> Add vfio_pci_find_mem_bar() to libvfio to locate a BAR (or range within
-> a BAR) of at least min_size bytes that behaves like ordinary memory and
-> can be safely read and written without device-specific side effects.
+On Fri, Dec 11, 2026 at 07:00:49PM +0000, Mina Almasry wrote:
+> Add a regression test in vfio_pci_device_test to verify that huge_fault
+> on writable MAP_SHARED VFIO PCI BAR mappings handles write faults after
+> soft-dirty tracking clears VM_SOFTDIRTY and downgrades vma->vm_page_prot
+> to read-only via /proc/self/clear_refs ("4").
 > 
-> Detection is backed by a table of known devices, starting with QEMU's
-> pci-testdev (1b36:0005) BAR 2 when configured with membar=<size> and
-> membar-backed=on. To ensure a matched BAR is actually backed by real
-> memory (e.g., catching pci-testdev configured without membar-backed=on
-> instead of failing later in consumers), temporarily enable memory decode
-> if needed, verify complementary pattern write/read-back while restoring
-> the original value, and restore PCI_COMMAND afterward.
+> Read the runtime PMD hugepage size from sysfs, use
+> vfio_pci_find_mem_bar() to locate a verified memory-backed BAR of at
+> least PMD size, and inspect the BAR VMA in /proc/self/smaps to confirm
+> both huge-fault eligibility (THPeligible: 1) and active soft-dirty
+> tracking (VmFlags contains "sd" before clear_refs and is cleared
+> afterward) so unsupported configurations skip cleanly instead of
+> false-passing.
 > 
-> Suggested-by: David Matlack <dmatlack@google.com>
+> Zap existing BAR mappings via PCI_COMMAND_MEMORY before each sub-test to
+> verify both:
+> 
+> 1. Read-then-write fault sequence after clear_refs, exercising in-place
+>    huge PMD/PUD write-protection upgrade via wp_huge_pmd()/wp_huge_pud().
+> 2. Direct initial write fault on an unpopulated BAR VMA while
+>    VM_SOFTDIRTY remains cleared, exercising
+>    vmf_insert_pfn_pmd()/vmf_insert_pfn_pud() with FAULT_FLAG_WRITE set.
+> 
+> Suggested-by: Alex Williamson <alex@shazbot.org>
 > Cc: David Matlack <dmatlack@google.com>
 > Cc: Matt Evans <matt@ozlabs.org>
 > Signed-off-by: Mina Almasry <almasrymina@google.com>
 > ---
 > v3 -> v4:
-> - Validate that the matched BAR is actually backed by memory via
->   write/read-back of complementary patterns (0x5a5a5a5a / 0xa5a5a5a5)
->   with PCI_COMMAND_MEMORY temporarily enabled and restored, per Alex
->   Williamson and David Matlack.
-> - Drop David Matlack's Reviewed-by tag given the new verification logic.
+> - Verify soft-dirty support directly on the BAR VMA via /proc/self/smaps
+>   ("sd" present in VmFlags before clear_refs and cleared afterward)
+>   instead of relying on clear_refs write() returning -EINVAL, preventing
+>   false passes when CONFIG_MEM_SOFT_DIRTY is disabled, per Alex
+>   Williamson.
+> - Read runtime hpage_pmd_size from sysfs and verify THPeligible in smaps
+>   so the test requires a PMD-sized huge-fault-eligible BAR across page
+>   sizes and skips cleanly when THP / huge_fault is unavailable.
+> - Write and read back inverted/restored values on both sub-tests to
+>   verify the stores complete and leave BAR memory unchanged.
+> - Drop David Matlack's Reviewed-by tag given the changes since v3.
 > 
 > ---
->  .../lib/include/libvfio/vfio_pci_device.h     |  10 ++
->  .../selftests/vfio/lib/vfio_pci_device.c      | 129 ++++++++++++++++++
->  2 files changed, 139 insertions(+)
+>  .../selftests/vfio/vfio_pci_device_test.c     | 152 ++++++++++++++++++
+>  1 file changed, 152 insertions(+)
 > 
-> diff --git a/tools/testing/selftests/vfio/lib/include/libvfio/vfio_pci_device.h b/tools/testing/selftests/vfio/lib/include/libvfio/vfio_pci_device.h
-> index 0fc03bb79448..d3c712f49e1b 100644
-> --- a/tools/testing/selftests/vfio/lib/include/libvfio/vfio_pci_device.h
-> +++ b/tools/testing/selftests/vfio/lib/include/libvfio/vfio_pci_device.h
-> @@ -15,6 +15,13 @@ struct vfio_pci_bar {
->  	void *vaddr;
->  };
+> diff --git a/tools/testing/selftests/vfio/vfio_pci_device_test.c b/tools/testing/selftests/vfio/vfio_pci_device_test.c
+> index 1b1baa1e1c85..54e11e226768 100644
+> --- a/tools/testing/selftests/vfio/vfio_pci_device_test.c
+> +++ b/tools/testing/selftests/vfio/vfio_pci_device_test.c
+> @@ -1,10 +1,15 @@
+>  // SPDX-License-Identifier: GPL-2.0-only
+> +#include <errno.h>
+>  #include <fcntl.h>
+> +#include <stdio.h>
+>  #include <stdlib.h>
+> +#include <string.h>
+> +#include <unistd.h>
 >  
-> +struct vfio_pci_mem_bar {
-> +	struct vfio_pci_bar *bar;
-> +	void *vaddr;
-> +	u64 offset;
-> +	u64 size;
-> +};
-> +
->  struct vfio_pci_device {
->  	const char *bdf;
->  	int fd;
-> @@ -164,6 +171,9 @@ static inline bool vfio_pci_device_match(struct vfio_pci_device *device,
->  		(device_id == vfio_pci_config_readw(device, PCI_DEVICE_ID));
->  }
->  
-> +bool vfio_pci_find_mem_bar(struct vfio_pci_device *device, u64 min_size,
-> +			   struct vfio_pci_mem_bar *mem_bar);
-> +
->  const char *vfio_pci_get_cdev_path(const char *bdf);
->  
->  void vfio_pci_group_setup(struct vfio_pci_device *device, const char *bdf);
-> diff --git a/tools/testing/selftests/vfio/lib/vfio_pci_device.c b/tools/testing/selftests/vfio/lib/vfio_pci_device.c
-> index 4165abc1a128..d6247ac8a926 100644
-> --- a/tools/testing/selftests/vfio/lib/vfio_pci_device.c
-> +++ b/tools/testing/selftests/vfio/lib/vfio_pci_device.c
-> @@ -13,12 +13,14 @@
+>  #include <sys/ioctl.h>
 >  #include <sys/mman.h>
 >  
->  #include <linux/align.h>
 > +#include <linux/compiler.h>
->  #include <linux/iommufd.h>
->  #include <linux/kernel.h>
 >  #include <linux/limits.h>
->  #include <linux/log2.h>
->  #include <linux/mman.h>
->  #include <linux/overflow.h>
-> +#include <linux/pci_ids.h>
+>  #include <linux/pci_regs.h>
 >  #include <linux/sizes.h>
->  #include <linux/types.h>
->  #include <linux/vfio.h>
-> @@ -243,6 +245,133 @@ static void vfio_pci_bar_unmap_all(struct vfio_pci_device *device)
+> @@ -104,6 +109,153 @@ TEST_F(vfio_pci_device_test, validate_bars)
 >  	}
 >  }
 >  
-> +#define PCI_DEVICE_ID_REDHAT_TEST	0x0005
-> +
-> +struct vfio_pci_mem_bar_desc {
-> +	u16 vendor_id;
-> +	u16 device_id;
-> +	u8 bar_index;
-> +	u64 offset;
-> +	u64 size;
+> +struct vma_smaps_info {
+> +	bool thp_eligible;
+> +	bool soft_dirty;
 > +};
 > +
-> +static const struct vfio_pci_mem_bar_desc mem_bar_descs[] = {
-> +	/* QEMU pci-testdev with membar=<size>,membar-backed=on */
-> +	{
-> +		.vendor_id = PCI_VENDOR_ID_REDHAT,
-> +		.device_id = PCI_DEVICE_ID_REDHAT_TEST,
-> +		.bar_index = 2,
-> +	},
-> +};
-> +
-> +static bool vfio_pci_mem_bar_verify(struct vfio_pci_device *device,
-> +				    void *vaddr, u64 size)
+> +static int read_hpage_pmd_size(u64 *size)
 > +{
-> +	static const u32 patterns[] = { 0x5a5a5a5a, 0xa5a5a5a5 };
-> +	u32 *ptr = vaddr;
-> +	bool ok = true;
-> +	u32 orig;
-> +	u16 cmd;
-> +	size_t i;
+> +	unsigned long long val;
+> +	FILE *f;
+> +	int ret;
 > +
-> +	if (size < sizeof(*ptr))
-> +		return false;
-> +
-> +	VFIO_ASSERT_TRUE(IS_ALIGNED((uintptr_t)vaddr, sizeof(*ptr)));
-> +
-> +	cmd = vfio_pci_config_readw(device, PCI_COMMAND);
-> +	if (!(cmd & PCI_COMMAND_MEMORY))
-> +		vfio_pci_config_writew(device, PCI_COMMAND,
-> +				       cmd | PCI_COMMAND_MEMORY);
+> +	f = fopen("/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", "r");
 
-For style consistency we should use vfio_pci_cmd_set()/clear() helpers
-provided by vfio_pci_device.h. In this case it adds extra config read
-but I think it will have negligible impact.
+There is lib/sysfs.c file intended for /sys/* related read. We should
+move this function there in generic way.
 
-You will still need to read config first, and guard set/clear similarly. 
-
-> +
-> +	orig = READ_ONCE(*ptr);
-> +	for (i = 0; i < ARRAY_SIZE(patterns); i++) {
-> +		WRITE_ONCE(*ptr, patterns[i]);
-> +		if (READ_ONCE(*ptr) != patterns[i]) {
-> +			ok = false;
-> +			break;
-> +		}
-> +	}
-> +	WRITE_ONCE(*ptr, orig);
-> +
-> +	if (!(cmd & PCI_COMMAND_MEMORY))
-> +		vfio_pci_config_writew(device, PCI_COMMAND, cmd);
-> +
-> +	return ok;
-> +}
-> +
-> +/**
-> + * vfio_pci_find_mem_bar() - Find a memory-backed BAR range on a device
-> + * @device: Device to search.
-> + * @min_size: Minimum usable range size in bytes.
-> + * @mem_bar: Output descriptor populated when a matching BAR range is found.
-> + *
-> + * Locate a BAR (or range within a BAR) of at least @min_size bytes from the
-> + * table of known devices whose BAR behaves like ordinary memory and can be
-> + * read and written without side effects. Validate that the BAR is backed by
-> + * real memory via a write/read-back check while temporarily enabling memory
-> + * decode if needed.
-> + *
-> + * Return: true if a verified memory-backed BAR range was found, false
-> + * otherwise.
-> + */
-> +bool vfio_pci_find_mem_bar(struct vfio_pci_device *device, u64 min_size,
-> +			   struct vfio_pci_mem_bar *mem_bar)
-> +{
-> +	const u32 rw_mmap_flags = VFIO_REGION_INFO_FLAG_MMAP |
-> +				  VFIO_REGION_INFO_FLAG_READ |
-> +				  VFIO_REGION_INFO_FLAG_WRITE;
-> +	size_t i;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(mem_bar_descs); i++) {
-> +		const struct vfio_pci_mem_bar_desc *desc = &mem_bar_descs[i];
-> +		struct vfio_pci_bar *bar;
-> +		void *vaddr;
-> +		u64 size;
-> +
-> +		if (!vfio_pci_device_match(device, desc->vendor_id,
-> +					   desc->device_id))
-> +			continue;
-> +
-> +		VFIO_ASSERT_LT(desc->bar_index, PCI_STD_NUM_BARS);
-> +		bar = &device->bars[desc->bar_index];
-> +
-> +		if ((bar->info.flags & rw_mmap_flags) != rw_mmap_flags)
-> +			continue;
-> +
-> +		VFIO_ASSERT_NOT_NULL(bar->vaddr);
-> +
-> +		if (bar->info.size <= desc->offset)
-> +			continue;
-> +
-> +		size = bar->info.size - desc->offset;
-> +		if (desc->size)
-> +			size = min(size, desc->size);
-> +
-> +		if (size < min_size)
-> +			continue;
-> +
-> +		vaddr = bar->vaddr + desc->offset;
-> +		if (!vfio_pci_mem_bar_verify(device, vaddr, size)) {
-> +			dev_info(device,
-> +				 "BAR %u offset 0x%llx failed memory check\n",
-> +				 desc->bar_index,
-> +				 (unsigned long long)desc->offset);
-> +			continue;
-> +		}
-> +
-> +		*mem_bar = (struct vfio_pci_mem_bar){
-> +			.bar = bar,
-> +			.vaddr = vaddr,
-> +			.offset = desc->offset,
-> +			.size = size,
-> +		};
-> +		return true;
-> +	}
-> +
-> +	return false;
-> +}
-> +
->  void vfio_pci_config_access(struct vfio_pci_device *device, bool write,
->  			    size_t config, size_t size, void *data)
->  {
-> -- 
-> 2.56.1.987.g2ec0ab4260-goog
-> 
