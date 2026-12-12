@@ -1,83 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.64.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037416;
-	b=1ZwGWH8mRZcx/P+rtpXQZRwgkZAgho/5Tjgi685Hgdr9AIVCvjgKtvIphmcL5KwBUP/H
-	 914q2d34adz19L0EG/TGfWygPaFGXNJyhROgnZ5RJphQxu3yDdPP4chb1kAwgWx8msBY0
-	 T09l9kKlyIQ0Sz1QptgYm3DPzFYn2ffkgpJksgTpl+kIO89L3fXDy4mbqQIyJQvnl/5LS
-	 37sIOz3ZJW0plur0iDD4pz6FEpevQAS/2OuhTooAyuJf8japRNp14iPKhz0UVVk5SEYM0
-	 81Hz5CtljMruMG0FvwFUNSiD8PlJZk8AuJz4gjNqxmps819ZLlf2guUJKcJJV3mP2Dw==
+	t=1797053225;
+	b=2LbO3RsRSXPCwk/baEucsL9EjqiYPEjFMSSGD6mgwkIEqkg86iCbTM6u6pW/8fBONViu
+	 BrJdffaSCkCGeyw9OcYe5H44CTF7k7ke1tRqUw2Jw3CN8KWg0JihasVNKW9zjYc22tq9T
+	 08hpr+K9DXQgiMdQns6WFZz5UgmfB4LZSvmJ/Tc7WvjYn+NontLAg043DtsCd9Tz6qsqz
+	 XXzFRSYeSVaWBPVgSJ+OLeyqBTc6jyTb8FPTCoIePkM72tZ0yFYIv/zq2UtHbR7LJ1JSO
+	 uZ7jYZMPnsn6Qk8Crfe7vNuUanflS6K7xqk8w09TPjGG2h/NVjvFSibKidd7vj4oi0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037416;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=acRqQed2jN4jujhJqLl/OGq8PzWb0QPAMicBVZGYBHU=;
-	b=Xwr/JZhjiAahmvdeHhkcQT3qorfmZiIdJbnc076DxtB8YGwtpHK+87X20HzGYzGUb88R
-	 ac6/Y9FkmF7x9e4y4GOtqN8Oh+NCMm8WjP/ntTdtcaX5cWpG1mEwWLtmQiIwdUPhBptll
-	 wDQZ+nNx0VthYpDyedEPhd/ndMUB7FeaC8Hc2Hffeq5buFcnXwaTkkPy2JHEQ4R1iVQo7
-	 MHdg/9rWQ2k45iEQ4C/21W93b7A6luf5ng8CVeIwQX/88du36HerNeBXgzlJPsRFzFVxY
-	 kHZapJnyGXoyGAs8KucS8bBy45+aSZn+/a/FkoLfwBaI25zmzEL0fnFdAloBxpaY23g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797053225;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Authority-Info-Out:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-JNJ:X-Apple-Category-Label;
+	bh=+KGEa+h1LjMFEA9ceFB7SZB3fLpb3zurmtopP8sp5N4=;
+	b=SXgekWGDSuqmcZnCaETySLGou+htaWFTEO0GUIya7L4AB78mSxLW/ACGepknE+L38kI5
+	 90fzy8qWuJrZT3C7np+JCbjmikc4qJernrFSS1SXKW3kSD2JutFA8tS8HnVOQTBTgT8Eb
+	 HePjJcl9YpRJ+aSCeRLLvm7VY9H8/wWIMK4sH2XrPoCW6KZEPkQ6cGnLzFNAMLRWypbGl
+	 MZcPi/q4vvRifgAyJgr7lzMNEX1nAMK9A5J5mNn5+KCEE/O0q/6JN5DCJZpSiXD8ZfaMA
+	 bJDSfOSdbJSbBSBFQFdE0kwiGi/As91/xfTtb0NUO3nzQLxNUkmpJUAfa46abL64tyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="D79nGDW/";
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=BwG0f+e8;
+	arc=none smtp.remote-ip=57.103.64.171
+Received: from outbound.pv.icloud.com (pv-2002l-snip4-11.eps.apple.com [57.103.64.171])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED52606A327;
-	Sat, 12 Dec 2026 01:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ED52606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61791606A325
+	for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 05:27:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61791606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=D79nGDW/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797037416; x=1828573416;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=acRqQed2jN4jujhJqLl/OGq8PzWb0QPAMicBVZGYBHU=;
-  b=D79nGDW/nSFsSehslxb3o+acHiBc2F4EI22+Olp4ILYSt/qn67xFn4nT
-   ObCz919BAOzLLpb/SdbIpb/nxkAUrj2qy8VZlcP8FB0iQoGp8FXUm9Scq
-   aaSO7pudZizviI0NOArYaoML4qZZstZcc81cyY6Pbbyyejtq2ySPdKYv/
-   2GTOD9q03js7d0GVdRnUQZtr+HV5/sNSVO7k9K7ngee+Y2on/KoX88Z+1
-   g5EzGeJXlwFvLZ/CB9MGi/8AfNQ5Ea2sJSknbxhM8B4z78PKGwd+toyZx
-   I1urdZXFEVBmFe0J0Dwr+ObP/s5iVcHNXGqzPXnFsjBqHdqJb7NhDO6+0
-   g==;
-X-CSE-ConnectionGUID: InR+69EbQMCTxGwghuH61Q==
-X-CSE-MsgGUID: 6ZpTe4A9TrepjQx2SRuymg==
-X-IronPort-AV: E=Sophos;i="6.29,95,1794873600"; 
-   d="scan'208";a="36778532"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 01:03:36 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:27626]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.243:2525] with esmtp (Farcaster)
- id 75887806-13a1-4602-9b69-80f1004d6ab0; Sat, 12 Dec 2026 01:03:35 +0000 (UTC)
-X-Farcaster-Flow-ID: 75887806-13a1-4602-9b69-80f1004d6ab0
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 01:03:35 +0000
-Received: from 6c7e67c92ceb.amazon.com (10.187.170.24) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 01:03:35 +0000
-From: Nathan Gao <zcgao@amazon.com>
-To: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>
-CC: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge
- E . Hallyn" <serge@hallyn.com>, Shuah Khan <shuah@kernel.org>,
-	<linux-security-module@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-	Nathan Gao <zcgao@amazon.com>, <stable@vger.kernel.org>
-Subject: [PATCH 2/2] selftests/landlock: Test reparenting with a rule on the root directory
-Date: Fri, 11 Dec 2026 17:02:38 -0800
-Message-ID: <20261212010238.1210-3-zcgao@amazon.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261212010238.1210-1-zcgao@amazon.com>
-References: <20261212010238.1210-1-zcgao@amazon.com>
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=BwG0f+e8
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-100-percent-9 (Postfix) with ESMTPS id 4EAB01800122;
+	Sat, 12 Dec 2026 05:27:02 +0000 (UTC)
+X-ICL-RepId: 01a268b8-0d9d-7ff3-90b8-50a98ce55228
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797053223; x=1828589223; bh=+KGEa+h1LjMFEA9ceFB7SZB3fLpb3zurmtopP8sp5N4=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=BwG0f+e8JoVuGWzfp7D+aUPW58F/+zrJ5WZJ53gx2Be6RZ0H3u2+G4BPj1lEy5psB58thnqaqHg1mhAVeVQLex2eOKizx5qOtGGrR9J2Ir5/PqD/iA9ikrSiofZfJgB75aryUySIGmAd6mdXn8VF0+aGKxHbnk1NGVtV0q5auwZ8qX3cs7ldYJM0sYL6xhOyY9vzRUja/+6PF8orfoLJ9ibrSNIGvfjY3ncgLXoNWk1tPR8JDKsxknKPUCpCWthlr62O3ywQxFBaIp1XB6IN/05zezP4OtDW7UzExRW3sJ7elmOm/1H9L4KHrcpr1vDrlwX9gobyyWrtBLWDm+F5cA==
+Received: from 260522-nscell (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-100-percent-9 (Postfix) with ESMTPSA id 2D8B818000B4;
+	Sat, 12 Dec 2026 05:26:58 +0000 (UTC)
+From: Wenmeng Luo <lwmacct@icloud.com>
+To: Kees Cook <kees@kernel.org>
+Cc: Andy Lutomirski <luto@amacapital.net>,
+	Will Drewry <wad@chromium.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Tycho Andersen <tycho@tycho.pizza>,
+	Christian Brauner <brauner@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	linux-hardening@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Wenmeng Luo <lwmacct@icloud.com>
+Subject: [PATCH 0/2] seccomp: avoid spurious EPOLLERR in seccomp_notify_poll()
+Date: Sat, 12 Dec 2026 13:26:52 +0800
+Message-ID: <20261212052654.422921-1-lwmacct@icloud.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -88,120 +69,83 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-Authority-Info-Out: v=2.4 cv=PdBqFShd c=1 sm=1 tr=0 ts=6b1cdb26
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=3AWeltsKVFsA:10 a=VkNPw1HP01LnGYTKEx00:22 a=AZoGnDOZhPiq548KR6q9:22
+ a=wr3UKCLlmGLio-K0T5Oz:22 a=09tNB-L9GNuHU7zs6KgA:9
+X-Proofpoint-GUID: xY9qtQI1V6mt8kdqPt-Y-g7jp_vhIoR4
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDAyMSBTYWx0ZWRfX1MHNY5i6ZTY/
+ 8o1T18tQxdXrAX9kif5A57X+HPck6XGRtXA1qxqerOri3vmjp5yTVDqRqHgTGamgrPDPDiR4Gqm
+ whFR7BBRDKsGKsPsPbS8Khu+PDFNhk1S1OVUfC9l9u8uVgAhWKz0f0E75R99DTLbzDMQYPMDiMA
+ RhVzym3B5WhCdaONSCzBSz71Jl1/sFeD/MKtIoO5yjKDgVDHCm0yVBxOpCq5RrpQ9yGKuWifWHd
+ asNZ2l12L076HwmQmkVfFcCPnTiBotM0xO0Rq2Y5/nmg0TER+jw7NA5SdGnUpWXpBu/zbdaxi3P
+ Zb5OPRu4ure3kvIiY/JILrvyQp7hUjRQjv3hEH1fmqidiU9FH2cRgNGn2BQio8=
+X-Proofpoint-ORIG-GUID: xY9qtQI1V6mt8kdqPt-Y-g7jp_vhIoR4
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDAyMSBTYWx0ZWRfXwCsuoab0U92P
+ OoN3zUzSHYH8GFRzimEsAL4NSy4oy8ZqiBdDWOfy1Qfh23qL8O4DRXtBJUM/NG37fM/CVhJeASo
+ wZtQZ10pL6+1HHxopvNKrC7vhSf6Gp4=
+X-JNJ: AAAAAAABDbc/M0FifZGAw09qHiNU3ieZT3M79V4M+m6tAItpV5GipfFziWAmSuMwWs1LYi
+ 7VtLxA0b2R4hZvxBJ5/e25j9Ra0O8iploms/roqnX3Lrt0mAoF4NfygGsnD0fHRoOz1/aQ
+ QJy/wrrh7pvsp2gTgWnCCDAV8ki1ELYJJgCcrYX7CrAUdd2+Z+K0GGzKNIRcYSimm2FkbH
+ DFI6h/llFeJWOCK5tkwteUyGigxIv24Cy04RxmX1N6cwtZJdvHl5p9GKgtTC1WrBzuPbFY
+ nJD6sbSffS10dIgyYkleU68LvTzoT6qOR4eowKhfpxWItW/BXhT2/E41zhSd77rjjyRjgc
+ AHiG3UP6SsDCWB1IllQFc5OkkhlOA7aaAaIK3+hfuFm19ogzYth/5Fdz31Y+rhyig488Z2
+ ewQUEBPVdHdqpGNx6xaaEpfGzsNVRCCmp7hQJc/pGXqedIhnSXj7FiMnzJ+mni9K/HtBHe
+ HgRiT5QpqpWoOKm+Eg3nz4+a82yKP6sSvuDyDD2MH6W8dVMo8L45quu2HnHhAQYGvTEQNx
+ n88aV0oJaiGOjgEWOn3f2ME8LGxOZl/M6RmPIaVUGY29FbHtj+hk4EL12vujG2Ua7vw7Iv
+ /56mt6AAi99PX8TdA7UY8nPcRu6gE19OBJd2UUO+0Z+O6REUUmc/DmKrGl2kWI9uLJwDKh
+ YwqnM2lLgFM3ZBvH9z5yf/ZyPdNUjBOpOOauzhyIdtiQnCfreuk7aFMdvxfqEckdpLiW1o
+ Ei4ubFywqhgrNZ4D7DOhlEfaVpBS6rM0UeQHYmTwDZjq2nCPcGiHeQrbLt+nntbfcgEJrB
+ fMIHfRq0YH6MiATkLcbzjfz6NjZBnF6NrWEooJouf0i6n1+0ziM498ELhhttdZgZ9NwR0I
+ ehy3M58wF7eyfQT0JHruJ5xy1yf3/ZojM8W2pLw/Go9jgh9Cvy5Dgw55D588L1/AGn7tZ/
+ +UKTNdhpjXiyCGX8SkAMsnAWHodAM+jjzDgxPQJHqYQ3Y7gMtuqdmy4o07mwKTnnG4gRqO
+ q5Xju7+PjS4Ck0lzi4UAqZj14mMaeQDgOl9NwGIZgEUqVOdIYUu/Nt86ygLTpaCsvBFnQk
+ kQMDG/tahoEFrb4JsFYm+OVVTPRhFHBuoGWtjbLhiUCydHbY/o7OOMbDR9BsWrIRAaCU/E
+ m3VGHkq107S0PU0Iz7QgbAJ10X+a9e6A9A0doIGiOMBMP4M026bCHPdFvszj2HdoZptI36
+ 4WYFPBFW//p3XoS+U9xH4+j06/EoEiifQHwhN66bRZecbUqnLviN5qsTs6SuNQMWDB2XBE
+ F6cCJOSGOZQ3vpkG1kBLsZYhmTEYK/i99BvdvwXe0JnlSLefXXZQKYYfWdWccc
+X-Apple-Category-Label: MTgxOTY5MzM5MTE6JGNhdGVnb3J5JF9QZXJzb25hbCw=
 
-Check that the access rights granted by a rule tied to the real root
-directory are taken into account when linking or renaming a file within
-a mount point other than the root one (TMP_DIR is a tmpfs mount
-point).
+This series fixes a bug in seccomp_notify_poll() where a signal
+interrupting mutex_lock_interruptible(&filter->notify_lock) causes
+->poll() to return EPOLLERR on a healthy seccomp user notification
+listener file descriptor, and adds a kselftest regression test.
 
-refer_with_rule_on_root checks that rename, link and RENAME_EXCHANGE
-actions are allowed when a rule on "/" grants the access right that is
-otherwise only granted on the destination.  refer_without_rule_on_root
-checks that the same actions are still denied with EXDEV without this
-rule, and that moving a file to a more restricted directory is allowed.
+In real-world Go-based container supervisors (which receive frequent
+SIGURG asynchronous preemption signals and SIGCHLD), concurrent
+notification traffic under filter->notify_lock contention triggers
+spurious POLLERR on poll(2) / epoll_wait(2). Supervisors that treat
+POLLERR as a fatal listener error close the notify fd, leaving all
+traced processes permanently failing trapped syscalls with -ENOSYS.
 
-Fixes: b91c3e4ea756 ("landlock: Add support for file reparenting with LANDLOCK_ACCESS_FS_REFER")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nathan Gao <zcgao@amazon.com>
----
- tools/testing/selftests/landlock/fs_test.c | 81 ++++++++++++++++++++++
- 1 file changed, 81 insertions(+)
+Patch 1 switches seccomp_notify_poll() from mutex_lock_interruptible()
+to mutex_lock(), matching other core ->poll() implementations
+(perf_poll(), ep_eventpoll_poll()) and preserving exact readiness
+reporting for poll(2), epoll(7), select(2), and io_uring.
 
-diff --git a/tools/testing/selftests/landlock/fs_test.c b/tools/testing/selftests/landlock/fs_test.c
-index 26acf6435b27..1744a0191610 100644
---- a/tools/testing/selftests/landlock/fs_test.c
-+++ b/tools/testing/selftests/landlock/fs_test.c
-@@ -2726,6 +2726,87 @@ TEST_F_FORK(layout1, refer_part_mount_tree_is_allowed)
- 	ASSERT_EQ(0, rename(file1_s3d4, file1_s3d3));
- }
- 
-+/*
-+ * Checks that a rule on the real root directory is taken into account when
-+ * reparenting within another mount point (TMP_DIR).  With the rule on "/",
-+ * files have the same access rights in s1d2 and s2d2, so they can move freely.
-+ *
-+ * LANDLOCK_ACCESS_FS_EXECUTE is handled but never granted, otherwise all
-+ * handled access rights would be granted and the reparenting allowed early.
-+ */
-+TEST_F(layout1, refer_with_rule_on_root)
-+{
-+	const struct rule rules[] = {
-+		{
-+			.path = "/",
-+			.access = LANDLOCK_ACCESS_FS_READ_FILE,
-+		},
-+		{
-+			.path = dir_s1d2,
-+			.access = LANDLOCK_ACCESS_FS_WRITE_FILE |
-+				  LANDLOCK_ACCESS_FS_REFER,
-+		},
-+		{
-+			.path = dir_s2d2,
-+			.access = LANDLOCK_ACCESS_FS_READ_FILE |
-+				  LANDLOCK_ACCESS_FS_WRITE_FILE |
-+				  LANDLOCK_ACCESS_FS_REFER,
-+		},
-+		{},
-+	};
-+
-+	ASSERT_EQ(0, unlink(file1_s2d2));
-+	enforce_fs(_metadata,
-+		   LANDLOCK_ACCESS_FS_EXECUTE | LANDLOCK_ACCESS_FS_READ_FILE |
-+			   LANDLOCK_ACCESS_FS_WRITE_FILE |
-+			   LANDLOCK_ACCESS_FS_REFER,
-+		   rules);
-+
-+	EXPECT_EQ(0, test_rename(file1_s1d2, file1_s2d2));
-+	EXPECT_EQ(0, test_rename(file1_s2d2, file1_s1d2));
-+	EXPECT_EQ(0, link(file1_s1d2, file1_s2d2));
-+	EXPECT_EQ(0, test_exchange(file2_s1d2, file1_s2d2));
-+	EXPECT_EQ(0, test_exchange(file1_s2d2, file2_s1d2));
-+}
-+
-+/*
-+ * Same as refer_with_rule_on_root but without the rule on "/": only s2d2
-+ * grants LANDLOCK_ACCESS_FS_READ_FILE, so files cannot move from s1d2 to it.
-+ */
-+TEST_F(layout1, refer_without_rule_on_root)
-+{
-+	const struct rule rules[] = {
-+		{
-+			.path = dir_s1d2,
-+			.access = LANDLOCK_ACCESS_FS_WRITE_FILE |
-+				  LANDLOCK_ACCESS_FS_REFER,
-+		},
-+		{
-+			.path = dir_s2d2,
-+			.access = LANDLOCK_ACCESS_FS_READ_FILE |
-+				  LANDLOCK_ACCESS_FS_WRITE_FILE |
-+				  LANDLOCK_ACCESS_FS_REFER,
-+		},
-+		{},
-+	};
-+
-+	ASSERT_EQ(0, unlink(file1_s2d2));
-+	enforce_fs(_metadata,
-+		   LANDLOCK_ACCESS_FS_EXECUTE | LANDLOCK_ACCESS_FS_READ_FILE |
-+			   LANDLOCK_ACCESS_FS_WRITE_FILE |
-+			   LANDLOCK_ACCESS_FS_REFER,
-+		   rules);
-+
-+	EXPECT_EQ(EXDEV, test_rename(file1_s1d2, file1_s2d2));
-+	EXPECT_EQ(-1, link(file1_s1d2, file1_s2d2));
-+	EXPECT_EQ(EXDEV, errno);
-+	/* Exchanges with a file in s2d3 because file1_s2d2 was removed. */
-+	EXPECT_EQ(EXDEV, test_exchange(file2_s1d2, file1_s2d3));
-+
-+	/* Moving to a more restricted hierarchy is allowed. */
-+	EXPECT_EQ(0, test_rename(file1_s2d3, file1_s1d2));
-+}
-+
- TEST_F_FORK(layout1, reparent_link)
- {
- 	const struct rule layer1[] = {
+Patch 2 adds a user_notification_poll_signal test to seccomp_bpf.c.
+
+Verification (arm64 4-vCPU QEMU on kees/linux.git for-next/seccomp,
+e32008340585):
+- Before patch 1: user_notification_poll_signal fails reliably with
+  spurious POLLERR (reproduced in <0.2s).
+- After patch 1: user_notification_poll_signal passes cleanly alongside
+  user_notification_{basic,signal,filter_empty}, while poll(2) still
+  returns -EINTR on pending signals when no events are ready.
+
+Wenmeng Luo (2):
+  seccomp: do not return EPOLLERR when seccomp_notify_poll() is
+    interrupted
+  selftests/seccomp: test that poll() does not return spurious POLLERR
+    on signal
+
+ kernel/seccomp.c                              |   3 +-
+ tools/testing/selftests/seccomp/seccomp_bpf.c | 192 ++++++++++++++++++
+ 2 files changed, 193 insertions(+), 2 deletions(-)
+
+
+base-commit: e32008340585a12783045c4426fbb963cfa11b7e
 -- 
-2.55.0
+2.53.0
 
