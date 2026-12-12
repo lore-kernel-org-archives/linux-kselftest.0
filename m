@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797094885;
-	b=BVDd3dgE3OGiqE2SGY62M23d1aCxgRBjhPtQPJ4pOBMHy5G/TmLgZ/JIfLQ7j/BDdENr
-	 enrF/vzY87krLDPeSkvp+tVxkDQx0tnSzrUx9clcCGLOuwOoQ2RZ4lZWvR7VehUjkMjsA
-	 DaaO9595CJLegeYKnbGAuGmT6gEgI2YutqIHi4o/uTBIHCGiddpBoCDX1D0RvFTfP36yD
-	 strtMmKaJeYi2ZK8ZcKGA7ozT5tVlBHK4N99jKo51wAJrJZ43iiF7Pcm/WJF9q9o+82Qv
-	 fMbcXW/7LVmZMysYXRnYOdfUXMU7CsVkJZsT+oVMhxJdErOsSmWkRTa2VC+rzpP5OWA==
+	t=1797095188;
+	b=pgOgO9ECEx9a0JZ6WKPi6f05uwZa+MeKDmqv6gOtgY0ynaZVYZd1wiqBcxQ/5d0HLULy
+	 6E4eQC4Hi1lwa8P4gqZcT63CkV9GhtMnVR5VaLYyeT7H4ienzZJF8jwHml7b81ZrxWY3Y
+	 unc6LY9bgPZfHsz2eIseu4bhiH1aWnSGMEaJ1NgKA9lh1mGJReXIBklAQcgE/mbgxhr+l
+	 2cMPQMvvVUSldm66Kws18dtdU6r917/yGoo8WS4iT1bki93Wma+4AHdUNNWs1CFk5QmCW
+	 YvWzD3pt76kYCTIl2voxEOw1FILAIxaXweGyCsdiAVhmiB4KS6fOROkAc/0udMRdMdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797094885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797095188;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hthAnx7M2NowGEh7gpmasxRG3PwAhSiQPVS0pIahEJQ=;
-	b=lbErxO+h/02pvONb2RN1LLsGIGmVjdKMBe4zSzHqTEfY7+EXFl1bOWW3mNLN2FzXuj+u
-	 J3dELfdg6LleXiSCZ89EksQssrrXUaM44EYlZZc4Mp2HUbT13oHki9EkK4Cr5ORvuh983
-	 j4VPU35kPZnAhTxa+mm/b+PXeVodlbs9rjhYDwLnoLvRzDl0MSnxwrlU+zOYwDym5mDHI
-	 qfHKx8B2KQeBpaZk6fZhdzBBqwEdgurIfH21vc7QHp8w7y9+ccim8qNYvNJzBKq53PlO/
-	 FSy6/ksv/opA4mct67zRwxuX0xz1DL138Ro3f1lvx3PYsK9VLZgPW24eNlPFSvpsyDQ==
+	bh=bXMjnw4OEdBnfh3YZ9I2MESHXFM8/ki1xF0X0XRaTiY=;
+	b=RYDvBtZCg7VeUao9HVjzpfQZlG1B6jKQk6SICf40mZrQ5ghS472V/wfIHtpAQ+S4NNZ3
+	 xCcIGAXv5M+CRTEB/42MRQSrMuw2mXEqbHTH/OcqeB51v1FoD1Z707S7BRhi1qO4qmQ8I
+	 FxwrwwUOkT3uHt0PjJ6XqrziZE075XADZR+dMhlwxAMrWdbZg+isAnrOSqDco2M+urq7l
+	 UQPPa+0saDqPJ0rgkbcx18aB06Y1ZeCBWcxjOmLsB3PaQZQEEEoy81KKHGmbXnqAK6jhr
+	 ebVP1MeNDerBiU8lkhm4F1+dfKMjEfqIFuc4bUr8HmbXCpqNz+AjVsFQ96ZHi//u94g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRi1fhFD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7406CGx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD0C606A32C;
-	Sat, 12 Dec 2026 17:01:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D1E9606A31A;
+	Sat, 12 Dec 2026 17:06:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRi1fhFD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28CA91F01566;
-	Sat, 12 Dec 2026 17:01:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7406CGx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CAC71F01562;
+	Sat, 12 Dec 2026 17:06:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797094885;
-	bh=hthAnx7M2NowGEh7gpmasxRG3PwAhSiQPVS0pIahEJQ=;
+	s=k20260515; t=1797095187;
+	bh=bXMjnw4OEdBnfh3YZ9I2MESHXFM8/ki1xF0X0XRaTiY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lRi1fhFDF6T2J21R+JX/PT8MPHYg5C5SlMKC53peUa2rH2SzDNsrE+IA6KHlvVWB7
-	 3XjqQz1LRv/v28++6eHNUlKiF7wFJb6Nr4qNee0uLSih98oBDa3aMSry+LJdAXBX7B
-	 EBK0qrm37aO5kvg4WnxrlSQGc/MHwPNXGOwr2YkRdFGi0pDiy7+mWcNVRSpxzzB0B8
-	 Q6QA0cJ83f695mXnEVeXYfO2QmLKM6NtnfnaFcAXc5LhRAdjjQugD4DjmAj3VW/HeF
-	 anh5d8tB+iv4h4weQUbtCDbl6zh3MUtaMkdrkR4gMnSQnQ8SILbUD+ulZmrToovYoc
-	 9FGHI7mkwneVA==
+	b=W7406CGxRH4XjuZ5ZmtlUweX7vjPwiqIDzHO5Ow0qPrhVVm1QNsHadKyb6tYG62vX
+	 oxdJI4WIbAczDkTLFD9vI1syNm9AYU0F3ijNO9/ux7OGh9B5vDzaHIHzUfYoIWUdF+
+	 6bJj8sxtZBR1/Y8H5v0U2gcHcc2Fd/SuhULYFHiYKRZm/OFc6gvs9iIYx2fCPqT5hd
+	 1NjJ0pBL6C8Ops8GzjTBJjGYA5gpaMWp47GBoCJXz3goR7PPlSbKRkSMs0iThliOUY
+	 2Mkyl24eJreQBf0W400CzUD+3A0zhMWdT25xIfSv3bFbMV8FxIba2Wm3Jv+x3yOr7p
+	 e4vDsotenAIkA==
 From: SJ Park <sj@kernel.org>
 To: Enze Li <lienze@kylinos.cn>
 Cc: SJ Park <sj@kernel.org>,
@@ -46,11 +46,11 @@ Cc: SJ Park <sj@kernel.org>,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org,
 	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 2/2] selftests/damon: support 32-bit systems for access pattern age
-Date: Sat, 12 Dec 2026 09:01:17 -0800
-Message-ID: <20261212170118.159346-1-sj@kernel.org>
+Subject: Re: [PATCH 0/2] selftests/damon: add support for 32-bit systems
+Date: Sat, 12 Dec 2026 09:06:20 -0800
+Message-ID: <20261212170620.159667-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261212083126.596414-3-lienze@kylinos.cn>
+In-Reply-To: <20261212083126.596414-1-lienze@kylinos.cn>
 References: 
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -63,46 +63,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, 12 Dec 2026 16:31:26 +0800 Enze Li <lienze@kylinos.cn> wrote:
+Hello Enze,
 
-> sysfs_update_schemes_tried_regions_wss_estimation.py, damos_quota.py
-> and damos_apply_interval.py set the age maximum to 2**64 - 1, which hits
-> the same -ERANGE from kstrtoul() on 32-bit systems.
+On Sat, 12 Dec 2026 16:31:24 +0800 Enze Li <lienze@kylinos.cn> wrote:
 
-Good catch, thank you for sharing this, Enze.
+> The 32-bit overflow fix series [1] needs to be validated on a 32-bit
+> system.  While reviewing that series and preparing the DAMON selftests
+> for that run, I found the tests fail to start at all on 32-bit systems:
+> the size and age maximums are written to sysfs as 2**64 - 1, which
+> kstrtoul() rejects with -ERANGE.  kdamonds fails to start and the tests
+> exit.
+
+Thank you for finding and fixing the issues.
 
 > 
-> Use _damon_sysfs.native_bit_width for the age maximum, as done for the
-> size maximum.
+> Make the selftests work on 32-bit systems.  Patch 1 derives the default
+> size maximum from the native pointer width in _damon_sysfs.py; patch 2
+> uses the same helper for the age maximum in three callers.
 > 
-> Signed-off-by: Enze Li <lienze@kylinos.cn>
-> ---
->  tools/testing/selftests/damon/damos_apply_interval.py       | 6 ++++--
->  tools/testing/selftests/damon/damos_quota.py                | 3 ++-
->  .../sysfs_update_schemes_tried_regions_wss_estimation.py    | 3 ++-
->  3 files changed, 8 insertions(+), 4 deletions(-)
+> [1] https://lore.kernel.org/all/20261211030914.2026084-1-liujinlong176@163.com/
 > 
-> diff --git a/tools/testing/selftests/damon/damos_apply_interval.py b/tools/testing/selftests/damon/damos_apply_interval.py
-> index 0ad110be0fb9..b8f0c065abb2 100755
-> --- a/tools/testing/selftests/damon/damos_apply_interval.py
-> +++ b/tools/testing/selftests/damon/damos_apply_interval.py
-> @@ -23,14 +23,16 @@ def main():
->                      _damon_sysfs.Damos(
->                          access_pattern=_damon_sysfs.DamosAccessPattern(
->                              # >= 25% access rate, >= 200ms age
-> -                            nr_accesses=[5, 20], age=[2, 2**64 - 1]),
-> +                            nr_accesses=[5, 20],
-> +                            age=[2, 2**_damon_sysfs.native_bit_width - 1]),
+> Enze Li (2):
+>   selftests/damon/_damon_sysfs: support 32-bit systems for size range
+>   selftests/damon: support 32-bit systems for access pattern age
 
-What we need is ULONG_MAX.  Could we define ulong_max as
-ctypes.c_ulong(-1).value in _damon_sysfs and reuse it here?
-
-Same comment for other changes below.
-
-FYI, damos_access_pattern->max_age_region is 'unsigned int'.  So technically
-speaking, we should set this as UINT_MAX.  But the sysfs file do receive
-'unsigned long'.  If we set it ULONG_MAX, ->max_age_region will simply casted
-and be UINT_MAX.  Hence, this is fine in my opinion.
+Looks good overall but I left a few comments for minor things.  Please address
+those.
 
 
 Thanks,
