@@ -1,81 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.42.203.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.34.181.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797037416;
-	b=QHDzFcjLqSK1JREJdth9qJmPCTFFWpXf50HrXOxrQI8MIas1MQMnCsR/ve34ftsZWMNR
-	 EM/cLpHCYUaWUnyOwO0vD971i/ypRh69IwqgEu5gSbEIIY9SkBGvAzbXXoYVIpT7UzI6O
-	 j8q+VBn3Rmlyj6A5zSHZzSS79EPAACHARiLxCZYH9bjSpMr31gx6DxFdz86ZfB/y+IlIR
-	 Y831FXhizlScMXvWe/cAyLdwoHtEHRIHlXr59LKEj/B0/awfhC9J75xQNT990pNS9HpVm
-	 0nrDZHX+mlgY9DgKjlwIYbk5/CMzYUnOK5PCh6N9EaxvIfAi8IKJD1Pl9lUnCVsO/Cw==
+	b=sthwbXq6ugeH+BGokoRlZLH5yYc4z3Bx8u/UosrNzFGU9XXr+dtK7KufyHUz6hSA3vay
+	 ZUbFx7pwpGUw1MsgallLMQKlWYMdk32UacnIW4jY28zUL2QN5IK52DjYylTeEvcAoQ+9m
+	 DFOKXzy7EE5Ylk5s1nB+hLFsd4hE+OrKMbpmBHulFrvhYudR/86Vjx9q/8zTN8mvzHz9z
+	 BLkzUrtL2gAGc4lqIAqnIKVJBqqmDqt/+WAgXjAv+lifhHbkfNWkEcGCV/318CsY5tk1o
+	 a9dteCloOoWRhH5VYlAsEM1k9PDqvshVv5Bj8o05XNDojLKdL/4mnyUVgXaNIF5QZJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797037416;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=7pLHUO/mw+4rP8wjHEyqG4NuYKdGXVTWd1Ti3LjRMd4=;
-	b=Hioaio6gt0R5x6Rxkkk2o+Iin7JY23CskREjZKTuIx1k/tSbd0NAum8TaezQoqxliW1L
-	 EZYLdvrjh++CGSq5HoZTSdXyti76oP7HjIe1YmNwiUxDeYMuPa3cbx48vZ3Au+4Wtd5hK
-	 ZXWFEzxKUw9oHEfYeQruMTon8X8ALN1YA0/OHNyBfMIcng4ZrQHfZhbTOAxxeueQWnEMx
-	 tqMh+rzjz08X5XBQVM+MAJAWfp2GeTcU6WXteLl0fQU6S3/yV60SC2Icdh50XJ9HZOZkC
-	 GXqhqMl8xpdrDFCI9DNsU2VSUWhUvwpxFMpd3P3a8/odoxi7phD430dp/MLvjY2WIgg==
+	bh=TY0J+76tdM+UFxSTtGFnMEMcTnAPqrDeUpiHeNHgYBo=;
+	b=DIJtJdpyrATbzSZKslO9k8N2JAOT3bPIj0Ha9nYGFaNPE/6iSC5zSvUe0yYwqK/ZRuOD
+	 E6BFqQm8ru5ATDdYpMF8+0DKBplk00cRq7SV3PnPwz1EQKGtYMM/ROpwG1p+o/CzzYkZG
+	 2NZO99WhPQGN9BE+s3Ai1fFh53HpV+9sDn0i8KTS/V4V5l880VhffgABpi/4QOI6T2X3d
+	 JC4ADJAz53LgXeCBV4l4Kg071Qm5ZoqzhnJXNzWqk7x9uX8M3D6a11FhtvR/7r3zzGnvN
+	 yYTnq9PHYLm+R6UxJ7FW3uei4ZVcpDlH7ZkQHHqCb0GEcxNAT8d6tJQ5M/jSd5fsyEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="GeWpyV/j";
-	arc=none smtp.remote-ip=52.42.203.116
-Received: from pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.42.203.116])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=tTrjlrmf;
+	arc=none smtp.remote-ip=52.34.181.151
+Received: from pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.34.181.151])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7CA606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB17606A325;
 	Sat, 12 Dec 2026 01:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A7CA606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AB17606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=GeWpyV/j
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=tTrjlrmf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
   t=1797037416; x=1828573416;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=7pLHUO/mw+4rP8wjHEyqG4NuYKdGXVTWd1Ti3LjRMd4=;
-  b=GeWpyV/jiy/EGisNUEFxepPZwazjfYAspoHiS2tQ35957xdGPwNwAlJp
-   hy6soFfSLQRl0uYQlh9HArDPM8cOSqIPySW5bxRytE+VBslbgzEZ73Z41
-   CuvpnRz2MP9nA8rgLHLp38y8DSglJewIvs0QyvvJoOTu0C2beHEVCErH0
-   eD0vplK1O9qhysum83d8PFjj8BpWMXiZ4wxpyM81b/59OUaw5UURcvu0d
-   /ljVjUirOZbNLFBDTtSwgRfKc/6rWD5R9qaGZUZHaSiomm3kp6R0tM2y1
-   nBzJ3p0QqWMWslg57mHUCPsFcSi+HM6v5pyzadZ6sH2VS8vEJ/Fi+pZw3
-   A==;
-X-CSE-ConnectionGUID: 4dfzFaX4RS+bmKUampxe3Q==
-X-CSE-MsgGUID: CHcKEVRgRhy/gywyCvbT/g==
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=TY0J+76tdM+UFxSTtGFnMEMcTnAPqrDeUpiHeNHgYBo=;
+  b=tTrjlrmfkvNlcUTxxxEM7VBt/MOOrlttVNiXtDENTPbg/PnNliq+DQi4
+   3olx5xlndcLt08kFP9xvVk/GCw9SmQ+o67gniqs8W2nKNX2+9xlnleTbZ
+   MPooHvfJjWfoD+FLD2Y6mhdmb1VqpCJ+0Kj343rJBbsnp5T0FlIS1ifN8
+   WoYTvQpzNAuEJWPWy55g+39kwwg26VOIqm6qBGYlUQ6VVUgIv+PHl9SNr
+   77niAvmYWIPM9uhzj5BqA3hrz8DHc4a8e3WIyhzIABuSpMPU01+SnjXYk
+   GTwklPXnH7rG9gHo1sejYy/A1RXL09YszesFhC8CakTCG2X114jnPHl3m
+   w==;
+X-CSE-ConnectionGUID: xxpHckq9Tp6XN3kJ4TThig==
+X-CSE-MsgGUID: M//gPHkpTXGJRBRXTL5/5w==
 X-IronPort-AV: E=Sophos;i="6.29,95,1794873600"; 
-   d="scan'208";a="36749262"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 01:03:35 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:13234]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.26.220:2525] with esmtp (Farcaster)
- id cbfe1ae0-92a6-4dee-8aeb-5620a35e3649; Sat, 12 Dec 2026 01:03:35 +0000 (UTC)
-X-Farcaster-Flow-ID: cbfe1ae0-92a6-4dee-8aeb-5620a35e3649
+   d="scan'208";a="36712444"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 01:03:36 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:10522]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.71:2525] with esmtp (Farcaster)
+ id 97f0564d-aa5f-4342-91cf-3bad304bf57a; Sat, 12 Dec 2026 01:03:35 +0000 (UTC)
+X-Farcaster-Flow-ID: 97f0564d-aa5f-4342-91cf-3bad304bf57a
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
  Sat, 12 Dec 2026 01:03:35 +0000
 Received: from 6c7e67c92ceb.amazon.com (10.187.170.24) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 01:03:34 +0000
+ Sat, 12 Dec 2026 01:03:35 +0000
 From: Nathan Gao <zcgao@amazon.com>
 To: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
 	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>
 CC: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge
  E . Hallyn" <serge@hallyn.com>, Shuah Khan <shuah@kernel.org>,
 	<linux-security-module@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-	Nathan Gao <zcgao@amazon.com>
-Subject: [PATCH 0/2] landlock: Fix reparenting checks ignoring rules on the root directory
-Date: Fri, 11 Dec 2026 17:02:36 -0800
-Message-ID: <20261212010238.1210-1-zcgao@amazon.com>
+	Nathan Gao <zcgao@amazon.com>, <stable@vger.kernel.org>
+Subject: [PATCH 1/2] landlock: Fix reparenting checks ignoring rules on the root directory
+Date: Fri, 11 Dec 2026 17:02:37 -0800
+Message-ID: <20261212010238.1210-2-zcgao@amazon.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261212010238.1210-1-zcgao@amazon.com>
+References: <20261212010238.1210-1-zcgao@amazon.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -90,44 +92,118 @@ Content-Type: text/plain
 X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Hi,
+When linking or renaming a file to another directory,
+is_access_to_paths_allowed() walks up from the root of the common mount
+point to the real root directory.  For each directory, it first checks
+with no_more_access() whether the file would gain access rights from the
+destination, and only then collects the rules tied to this directory.
+The walk stops right after collecting the rules of the real root
+directory, so these rules are never taken into account by
+no_more_access().
 
-When a file is linked or renamed to another directory within a mount
-point other than the root one, Landlock ignores the rules tied to the
-real root directory when it checks that the file would not gain access
-rights.  Such an action can then be wrongly denied with EXDEV, although
-the file would keep the same access rights.
+On the root mount point, this is hidden because
+collect_domain_accesses() already collects the rules of the mount
+point's root, which is the real root directory.  On any other mount
+point, a link or rename can be wrongly denied with -EXDEV.  For
+instance, with /mnt being a mount point and this ruleset
+(LANDLOCK_ACCESS_FS_ prefixes omitted):
 
-This only denies actions that should be allowed: it cannot be used to
-gain access rights.  The issue was introduced by
-commit b91c3e4ea756 ("landlock: Add support for file reparenting with
-LANDLOCK_ACCESS_FS_REFER").
+  handled access rights: EXECUTE, READ_FILE, WRITE_FILE, REFER
 
-Patch 1 fixes the path walk and patch 2 adds two tests.
+  rule on    granted access rights
+  /          READ_FILE
+  /mnt/in    WRITE_FILE, REFER
+  /mnt/out   READ_FILE, WRITE_FILE, REFER
+
+renaming /mnt/in/f to /mnt/out/f returns -EXDEV, although the file has
+the same access rights at both locations:
+
+  file         granted by "/"   granted by the parent directory
+  /mnt/in/f    READ_FILE        WRITE_FILE, REFER
+  /mnt/out/f   READ_FILE        READ_FILE, WRITE_FILE, REFER
+
+Because the rule on "/" is ignored, READ_FILE wrongly looks like a new
+access right granted by /mnt/out.
+
+EXECUTE is handled but granted nowhere on purpose: otherwise, the rule
+on "/" would grant the last missing access right, and the walk would
+allow the action without relying on no_more_access().
+
+This bug only denies actions that should be allowed: the walked
+directories are ancestors of both the source and the destination, so
+taking their rules into account can only remove differences between
+them, never add one.
+
+Fix this by collecting the rules of the current directory before calling
+no_more_access().
 
 I found this issue with a CBMC model of the Landlock reparenting checks,
 and confirmed it with a reproducer on a running kernel.  I used an AI
 coding assistant (Kiro) to help analyze the issue and to write parts of
 the tests and changelogs.  I reviewed and tested the code.
 
-Tested on x86_64: refer_with_rule_on_root fails with EXDEV without
-patch 1 and passes with it, refer_without_rule_on_root passes in both
-cases.  Running the Landlock selftests and KUnit tests with both patches
-applied found no regression.
+Fixes: b91c3e4ea756 ("landlock: Add support for file reparenting with LANDLOCK_ACCESS_FS_REFER")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nathan Gao <zcgao@amazon.com>
+---
+ security/landlock/fs.c | 37 ++++++++++++++++++++++---------------
+ 1 file changed, 22 insertions(+), 15 deletions(-)
 
-Regards,
- Nathan
-
-Nathan Gao (2):
-  landlock: Fix reparenting checks ignoring rules on the root directory
-  selftests/landlock: Test reparenting with a rule on the root directory
-
- security/landlock/fs.c                     | 37 ++++++----
- tools/testing/selftests/landlock/fs_test.c | 81 ++++++++++++++++++++++
- 2 files changed, 103 insertions(+), 15 deletions(-)
-
-
-base-commit: 9a4cba6130875374ce702a6f14f8e1c59a54df8e
+diff --git a/security/landlock/fs.c b/security/landlock/fs.c
+index 2ab67bcad198..5791a4e5a692 100644
+--- a/security/landlock/fs.c
++++ b/security/landlock/fs.c
+@@ -899,6 +899,28 @@ is_access_to_paths_allowed(const struct landlock_domain *const domain,
+ 	 * restriction.
+ 	 */
+ 	while (true) {
++		/*
++		 * Collects the access rights granted by the current directory
++		 * before the no_more_access() check below, so that every
++		 * directory of the walk, including the last one (i.e. the real
++		 * root directory), is taken into account when comparing the
++		 * source and the destination hierarchies.
++		 */
++		if (get_inode_id(walker_path.dentry, &id)) {
++			allowed_parent1 =
++				allowed_parent1 ||
++				unmask_layers_fs(domain, id,
++						 access_masked_parent1,
++						 layer_masks_parent1,
++						 walker_path.dentry);
++			allowed_parent2 =
++				allowed_parent2 ||
++				unmask_layers_fs(domain, id,
++						 access_masked_parent2,
++						 layer_masks_parent2,
++						 walker_path.dentry);
++		}
++
+ 		/*
+ 		 * If at least all accesses allowed on the destination are
+ 		 * already allowed on the source, respectively if there is at
+@@ -939,21 +961,6 @@ is_access_to_paths_allowed(const struct landlock_domain *const domain,
+ 				break;
+ 		}
+ 
+-		if (get_inode_id(walker_path.dentry, &id)) {
+-			allowed_parent1 =
+-				allowed_parent1 ||
+-				unmask_layers_fs(domain, id,
+-						 access_masked_parent1,
+-						 layer_masks_parent1,
+-						 walker_path.dentry);
+-			allowed_parent2 =
+-				allowed_parent2 ||
+-				unmask_layers_fs(domain, id,
+-						 access_masked_parent2,
+-						 layer_masks_parent2,
+-						 walker_path.dentry);
+-		}
+-
+ 		/* Stops when a rule from each layer grants access. */
+ 		if (allowed_parent1 && allowed_parent2)
+ 			break;
 -- 
 2.55.0
 
