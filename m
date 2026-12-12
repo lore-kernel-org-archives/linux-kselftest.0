@@ -1,80 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064326;
-	b=2yxT0bfFKChSK5AB6StL5VUxunrJWIMyhqYpPsVhGGjawCf+u5okLxxkBlJ583qKHvP5
-	 J9oQXAOpwaP65bQVpd0OLUouaAtVf8x7n/GnfuUyjKMQQ4o5f6IweSz1SMcmc9hpraLGT
-	 AKRMIqnDjG61+nFtDK5HvE6v1EaA8KPNKxNeR7db8zfBKV+a1F3WUdbCVPwWvjbdX08ZK
-	 ZMNUcswGDDrLm3fzea6iSszMXQZXo8FnSfkuW9eFpS0b8BMvpwAIybZuLUBel12iZgysw
-	 EHWQVT1jo0HXEQjfRzQ7OmLx59tkKM1WIluk+2CISTvcQmTc3RLAcRX3FDSXNacI4vA==
+	t=1797064719;
+	b=DONu9fanNxfvH9GmSfrpClnw+hk5Ykw11VPkOe+d+F6UfTnMaQdEHAKYAAAC1vMxF3Bw
+	 ZHks5bRIaw/jLftzrw5etg4CJOg3++ZsyyshfWWOKt1X2meASyO0GUGMURb8khRuUEQWD
+	 fe4xBxPcpL6mS/Dt9ejJ5lk2GrvWf1RHKeLvuggjlh5WZZWT+zMrSthtBEfG2DwrE0LoD
+	 pUHHHlzS3oLod9pLMn/wVtygyV4cxGP1g8xQ8fnUbDJu0mrQKbvlcibE0Ur+alDPsi0xF
+	 wcyXZ8Iyyx1zRuqCUAyTIFxvJ4Ph1dXbnyn9hZl0cB+Bz9cAQefAqzbFgz14QAkX0RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064326;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=oWLx7kKFsL+1jDxQgzjZGF6EZSe5GYE8A4v/CTVemWY=;
-	b=uVLWzG3ok0pD8RgTcJOGe85ZXToDcVUqw8ULRN1/hlX3+PJ74F8OZY/YJr9YGpdMULlm
-	 Ub0oF3+a7bU1cNJBrCGq66Xy9Dd09j192GGi5kJw1/HA+tn+kSPy8gbAnzmAweo9XB2qC
-	 Y8KSVoRSZljv0LJ/A73dkWcCCOQa58Rd0QvLeX2SE/ZsJ75rioXtwiuz3wJZoZs9zAo11
-	 Ub1M8o07yRLEZx0Rn5qoPYQwTBzgoM2Mvg0s12EzrU06qO5CNvb3cdI7uYB7Os5HLM6Jw
-	 0c8jEVqE2MRajVniG9WXTPYFbz+mm5LcJduHaaKd81UPQUik/fNADmC3YBcd9aQBe8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064719;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Assisted-by:
+	 Content-Transfer-Encoding:X-Envelope-From;
+	bh=Q1D20xra9a+iwQDH9G7OCPOhMKWduykXKwJXuuW2ihE=;
+	b=iUul1HP9WMU5XOt+nB2nT8+Swrgj5RjwowJav+BNkurvpLKB0aaXcleB44fZwV4NTa8V
+	 tLnZx3HWGfdOG3vLjsDWVTdcp/PhCFR16w7/3Nza1B6ifFUIdy/X/ci7dKhjSvX3AVXn1
+	 7RKLWmmFIB+xs1sy+iOONvBS7IrgEPvYXabZPSrobrZj3sf7BUpLYMLHN29Smhc2E7hgP
+	 mV319lf/Vmv5xv4ahASaDaojssnPfrlLnxaQPTPu1QEII9LkvJVuJ8o4bNi1z1tNy0ry/
+	 ufctvXqxWCEHBzZta3LooI46QoHaQBDbp1UFZ9blads5y2BB3oCVDAMtI1XD+s24wkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=tychen.cc;
+	spf=pass smtp.mailfrom=tychen.cc;
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=GDIhBl4l;
+	arc=none smtp.remote-ip=104.207.68.21
+Received: from out-93wp-a21.jellyfish.systems (out-93wp-a21.jellyfish.systems [104.207.68.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 586F6606A31D
-	for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 08:32:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 586F6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 7833f60ef60611f19a56ed5b684f684d-20261212
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_DIGIT_LEN, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
-	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT
-	HR_TO_NO_NAME, SA_TRUSTED, SA_EXISTED, SN_TRUSTED, SN_EXISTED
-	SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD_SPF
-	GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:1fac8b46-9cb6-485f-9d36-a3b39396d9c5,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:1fac8b46-9cb6-485f-9d36-a3b39396d9c5,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:cebefaea9609bab7208e46720d3e1495,BulkI
-	D:261212163150BJX9S8TI,BulkQuantity:0,SF:17|19|66|78|81|82|102|127|136|153
-	|865|898,TC:nil,Content:0|15|50|99,EDM:-3|-100,IP:-2,URL:0,File:nil,RT:nil
-	,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,B
-	RR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 7833f60ef60611f19a56ed5b684f684d-20261212
-X-User: lienze@kylinos.cn
-Received: from ubuntu [(111.193.136.161)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 346370681; Sat, 12 Dec 2026 16:31:47 +0800
-From: Enze Li <lienze@kylinos.cn>
-To: sj@kernel.org,
-	shuah@kernel.org
-Cc: damon@lists.linux.dev,
-	linux-mm@kvack.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB01606A325
+	for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 08:38:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDB01606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=GDIhBl4l
+Received: from fedora (unknown [151.145.76.168])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jmfwY0Ftnz2x9B;
+	Sat, 12 Dec 2026 08:38:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1797064706;
+	bh=Q1D20xra9a+iwQDH9G7OCPOhMKWduykXKwJXuuW2ihE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=GDIhBl4lfOLit/31u5hxMtMZchZRXVsrr1qTpZ+CJMD+n+DybnaZvfDwywDyu2cco
+	 l6XttOcTRr4Wdu+pMaeYlhJ3j53ipXAJuDxtQWXLZ1k61kdfiUudicN/riMCJLy+C5
+	 QX73LYuDIaqrN88T5gF64sPhgAH/Hx1GiVdpf1RCAygiIkSZRIKVZ+bxDB6DG+Psom
+	 N+JTg/ZtPVdik4duFl0PfiZtwW0yJ9tuKNBpupNgKHYzRWcrjCD3XJtVFC1SU3l2Pd
+	 DBsLnYmHCg844ViYEHcZdTS0YWrEWOYFTnMV/kNTJCBf5pXOuuK9fFD+FxM+xOTM5F
+	 ur5KfklwmhgJQ==
+From: Tianyi Chen <hi@tychen.cc>
+To: bpf@vger.kernel.org
+Cc: Tianyi Chen <hi@tychen.cc>,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org,
-	Enze Li <lienze@kylinos.cn>
-Subject: [PATCH 2/2] selftests/damon: support 32-bit systems for access pattern age
-Date: Sat, 12 Dec 2026 16:31:26 +0800
-Message-ID: <20261212083126.596414-3-lienze@kylinos.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212083126.596414-1-lienze@kylinos.cn>
-References: <20261212083126.596414-1-lienze@kylinos.cn>
+	yatsenko@meta.com
+Subject: [PATCH bpf v3 1/2] bpf: Report lost RHASH batch traversal keys as EAGAIN
+Date: Sat, 12 Dec 2026 17:38:05 +0900
+Message-ID: <12bc6f4d5bd7886483e005c5629a47fc19c15878.1797064657.git.hi@tychen.cc>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1797064657.git.hi@tychen.cc>
+References: <cover.1797064657.git.hi@tychen.cc>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -84,73 +81,55 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Assisted-by: LLM
 Content-Transfer-Encoding: 8bit
+X-Envelope-From: hi@tychen.cc
 
-sysfs_update_schemes_tried_regions_wss_estimation.py, damos_quota.py
-and damos_apply_interval.py set the age maximum to 2**64 - 1, which hits
-the same -ERANGE from kstrtoul() on 32-bit systems.
+If a key is deleted after a batch copies it, rhashtable_next_key()
+returns ERR_PTR(-ENOENT). The batch code treats the missing next cursor
+as end-of-iteration and returns -ENOENT with a partial batch, so callers
+can silently stop before reading keys that are still present.
 
-Use _damon_sysfs.native_bit_width for the age maximum, as done for the
-size maximum.
+Translate a lost traversal key to -EAGAIN, as for a missing input cursor,
+and preserve other iterator errors. Still copy the collected entries and
+update the count, including for lookup-and-delete batches.
 
-Signed-off-by: Enze Li <lienze@kylinos.cn>
+An LLM assisted with patch preparation and testing.
+
+Fixes: 818e00848227 ("bpf: Implement iteration ops for resizable hashtab")
+Link: https://github.com/kernel-patches/bpf/pull/14700#issuecomment-6641291019
+Acked-by: Mykyta Yatsenko <yatsenko@meta.com>
+Signed-off-by: Tianyi Chen <hi@tychen.cc>
 ---
- tools/testing/selftests/damon/damos_apply_interval.py       | 6 ++++--
- tools/testing/selftests/damon/damos_quota.py                | 3 ++-
- .../sysfs_update_schemes_tried_regions_wss_estimation.py    | 3 ++-
- 3 files changed, 8 insertions(+), 4 deletions(-)
+ kernel/bpf/hashtab.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/tools/testing/selftests/damon/damos_apply_interval.py b/tools/testing/selftests/damon/damos_apply_interval.py
-index 0ad110be0fb9..b8f0c065abb2 100755
---- a/tools/testing/selftests/damon/damos_apply_interval.py
-+++ b/tools/testing/selftests/damon/damos_apply_interval.py
-@@ -23,14 +23,16 @@ def main():
-                     _damon_sysfs.Damos(
-                         access_pattern=_damon_sysfs.DamosAccessPattern(
-                             # >= 25% access rate, >= 200ms age
--                            nr_accesses=[5, 20], age=[2, 2**64 - 1]),
-+                            nr_accesses=[5, 20],
-+                            age=[2, 2**_damon_sysfs.native_bit_width - 1]),
-                         # aggregation interval (100 ms) is used
-                         apply_interval_us=0),
-                     # use 10ms apply interval
-                     _damon_sysfs.Damos(
-                         access_pattern=_damon_sysfs.DamosAccessPattern(
-                             # >= 25% access rate, >= 200ms age
--                            nr_accesses=[5, 20], age=[2, 2**64 - 1]),
-+                            nr_accesses=[5, 20],
-+                            age=[2, 2**_damon_sysfs.native_bit_width - 1]),
-                         # explicitly set 10 ms apply interval
-                         apply_interval_us=10 * 1000)
-                     ] # schemes
-diff --git a/tools/testing/selftests/damon/damos_quota.py b/tools/testing/selftests/damon/damos_quota.py
-index bdfd22f00079..4e8746a5d382 100755
---- a/tools/testing/selftests/damon/damos_quota.py
-+++ b/tools/testing/selftests/damon/damos_quota.py
-@@ -24,7 +24,8 @@ def main():
-                 schemes=[_damon_sysfs.Damos(
-                     access_pattern=_damon_sysfs.DamosAccessPattern(
-                         # >= 25% access rate, >= 200ms age
--                        nr_accesses=[5, 20], age=[2, 2**64 - 1]),
-+                        nr_accesses=[5, 20],
-+                        age=[2, 2**_damon_sysfs.native_bit_width - 1]),
-                     quota=_damon_sysfs.DamosQuota(
-                         sz=sz_quota, reset_interval_ms=quota_reset_interval)
-                     )] # schemes
-diff --git a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py b/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
-index 36e7ae5f826d..f5a770f8212b 100755
---- a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
-+++ b/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
-@@ -20,7 +20,8 @@ def pass_wss_estimation(sz_region):
-                 schemes=[_damon_sysfs.Damos(
-                     access_pattern=_damon_sysfs.DamosAccessPattern(
-                         # >= 25% access rate, >= 200ms age
--                        nr_accesses=[5, 20], age=[2, 2**64 - 1]))] # schemes
-+                        nr_accesses=[5, 20],
-+                        age=[2, 2**_damon_sysfs.native_bit_width - 1]))] # schemes
-                 )] # contexts
-             )]) # kdamonds
+diff --git a/kernel/bpf/hashtab.c b/kernel/bpf/hashtab.c
+index 6e2115477cb9..346a2afb4ad3 100644
+--- a/kernel/bpf/hashtab.c
++++ b/kernel/bpf/hashtab.c
+@@ -3556,14 +3556,15 @@ static int __rhtab_map_lookup_and_delete_batch(struct bpf_map *map,
  
+ 	rcu_read_unlock();
+ 
+-	if (total == 0) {
++	if (IS_ERR(elem)) {
++		ret = PTR_ERR(elem);
++		if (ret == -ENOENT)
++			ret = -EAGAIN;
++	} else if (!has_next_cursor) {
+ 		ret = -ENOENT;
+-		goto free;
+ 	}
+-
+-	/* No more elements after this batch. */
+-	if (!has_next_cursor)
+-		ret = -ENOENT;
++	if (!total)
++		goto free;
+ 
+ 	if (copy_to_user(ukeys, keys, (size_t)total * key_size) ||
+ 	    copy_to_user(uvalues, values, (size_t)total * value_size) ||
 -- 
-2.53.0
+2.56.1
 
