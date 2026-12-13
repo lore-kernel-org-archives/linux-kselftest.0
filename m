@@ -1,49 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797129012;
-	b=CrwOvpSeAA7ib6OnXuv0XTkXim5WGa6MwcBMDPzatcSxfCtL5abNGzNzkz6v1NdbFBi0
-	 XIe+fOcW3AuMtGWP8EE+caLFFuztb2BKSPH0ziE3VnLlg7bxM1aBUKD+yrTyJF4PwHd04
-	 cWg1d/dbBR0XsKbuKsemqjgG5aIXGCCXmGhwu/xD3AyANN/thchFbdsMzsyTV0mf4sJS1
-	 yNVo5/ucIXZ67JOK9ZYp8RLJF1ZdJwQokIEo2vRUzB47FEJaMcF5sGFvY4V0KXqJ/HQp5
-	 F9o8bmzMnkzY7ZFbBQuTqNyNaO7lg+c17SRmvaLiTJO6Ef2a54XaGPwgLUvhG7V5GfQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129012;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=D1iRGUDrbRW+P82BPNA9y1zhmzp9aP9RGALgEuspUX8=;
-	b=3rA2Pm7RtijhjpCZqt0CB7qwOlHt+chH00kBVHA27ME5EUJivClu7qpCW5R2Ef+/9tBE
-	 jtjh7hQTYjz4Dds+Ab3wJEK6emVN+hlNVWoPn1N79VvQdG7DyuVOBc2rH2nMhq7qPNDRt
-	 W3eOY97UhNTa+qnJn7KGIJzKdzeyPMLMKcnaFa3hWW0l9dZBtmtWeqDL1AGrFWnBAniyK
-	 DQgqJZYLCTTtkhw6sXhZtfEQES4XoSXnD0WU7C7VgdPAHLpaZhhPi2Z7h4L3o54PGqOf6
-	 o0iG6xfhyLV5uB2DqvZIK4r2pqinBRlyEWVzLB6nZGckMUlxDComvVWzlwG2+mKqwLg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NdnDh04C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797129928;
+	b=e9d4+uyQsUxYuSyJq4AWnpPvraa2Ls/+QzfyRkFxu+my/b2wfrd3qm0ESubUbJR8said
+	 DNi42oJIeLEogIVKcEaU33ZHqIEL3SGa6PYR9EIWg+R9E4bIdnSlCo6n61j0DU7pAXJxP
+	 EVOGDizlaU6OLx9IcdqsZ+p9PnVjTGqg+MkjsD+SH2WohYPM5Z8nqXz+cwzVVNHYWg6/e
+	 B1qTHzlvD5NhiFfgH256e6tCLtb0mGEIVIr07AfmLg8jX+INZkwO4NfXq3lQX0ool8TkX
+	 njRfQY98I72LCJU5aJXdTfLopl5zzjMEv8ryZjGuC2VFJj9KsESPftBov998/kcHFUg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797129928;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=2YcyeJIgjg/BmAI2B0Rjb7Of3gY1SxQoQykxQ1iUHSA=;
+	b=fFusj1vL8H0PeLpkhRVlaauYkzZ5bs06uGmZ5W/nIzDQ9d4hhUswfvKUv6A9UdG9GFwJ
+	 Aq2ZPOC2suZu+3smAjKJ2B7k+H6a0gHGEdtGFgtT1IsMCZl6tSFxreWY7EMZEAMkXO/P4
+	 Y8r/64+VnCtnbsaruUaqZjXAhuTHbDA0rEtq86QpFibxUyj2aEiy9Aahmhx2t32k5s7YH
+	 muarJF+IR1f9BtNNQe0A5TzLBBOebqZ5IXtZt8Z3NNx1ou0paao/4O/3uW7l8q8qeIILf
+	 rKG9TzakFIMST4uNJq0yeWhm7vtig83xEeXqkcuIKuThq/3e+AblelVa+3yVMLAPmSA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uo8mNYCw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E0B4606A682;
-	Sun, 13 Dec 2026 02:30:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F35606A32C
+	for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 02:45:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9F35606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NdnDh04C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE7161F00936;
-	Sun, 13 Dec 2026 02:30:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797129012;
-	bh=D1iRGUDrbRW+P82BPNA9y1zhmzp9aP9RGALgEuspUX8=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=NdnDh04C3TISW5ohD+XkZunAm4u+6bv+UvQz3xNypsgV5C8DXD6fBHf+cyF5qg4Rx
-	 7rajxS4thp1u/Tubx1cyx+i2YH1CspOZIEol0ivhiR9k+bYgJ3eifRGV+4FiV0aACw
-	 /o1ZylPLkGZQ5NyKEXeFgWeonlKqQNVD68F94X8tgIWZeXfS83/+THMQx3VzrMYBpN
-	 urh2Ol4BMEXdkQe5/uJfzoQGKyrrZ7Wd/KfcSVLCyoDtkjzAIwfgFeSuAJOvnQR9pz
-	 9TULBSf6xcVyS69QV2emif1cGlEGu1HGWmsqwWb4dGnqlzO7/LK6IYFhCoP1+vClEr
-	 HuNTblx5MbxhA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C1E3808236;
-	Sun, 13 Dec 2026 02:30:11 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uo8mNYCw
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-9217fbf97fbso17799356d6.2
+        for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 18:45:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797129926; cv=none;
+        d=google.com; s=arc-20260327;
+        b=p3f5VhYc1AlJDkjgW4W0DwyCWooXGQ6zXm5ntw1NE1k318hSvJ/VSN4CI4m27cMJwc
+         bgxrEblM5MFOXygtI6feqnDyXRkSYiW2UGRnFYNJJ3O8HsOfsdmk08LqzGc8gGw1KqFw
+         5rMYjOfnOfYE4VyHku87EPoEmpwZLzidVz0f7zidQphZV/Qi8MLYAySsZ7zp+iEgPZSS
+         jEYOJHYtGbnvYOu6JsfzKfGSvc7CgFc0UbLOA+0c3p8iCn3t4DwOOUpfjxogVFsxRwIX
+         vH438j3O9nzxLJXADk1p9bahvn7xs4NIAMbx4nYR33PrGDmyYYJQXaEk5aFoMPivTmO/
+         kIEQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=2YcyeJIgjg/BmAI2B0Rjb7Of3gY1SxQoQykxQ1iUHSA=;
+        fh=RwwkkOuWSW4fdborrVaqw+FVQSQaxG6ni7m2FdlmJi0=;
+        b=hPDUfOa5GYOb1jZP8DCh+t2gsrOPvFeyOy5hvt48Xzls3sDAOAZARzoQupdGushzGU
+         cUBShhjSsWj0vJxh6wjYPCFwcOl8m3b7c0syQ4xgHPd5MVP+lFO97R4lZI5B7ZbPNadN
+         2ouQ1jzupYhMllW9i+Pr/HCcmwMfsgAVNfBaRl7hwzkFC63hnM4qiNP65GxDjB0VG1cf
+         uo59uRBiTGB9ae5HrVsu2DxFPfbTKGv4E3qEG+mKtGEYzxhzKiWai9w3RJKdkynCs8yW
+         NY1rFinz18gGDwuPd7s6xqVaK5sFZ7Z997MJMhlukebNtSZI3+gsHC8Sp9aK1cLQpaF1
+         TjEw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797129926; x=1797734726; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2YcyeJIgjg/BmAI2B0Rjb7Of3gY1SxQoQykxQ1iUHSA=;
+        b=Uo8mNYCwyJN9IiXM5kEJ5ImMuyn6xDZQAPml1uV2YJf3QYDUq/cwPBwtSjFXKL7X04
+         X4veUNmBfobtz6dMr0/d0Qsevykyg45utHi3fpG7kWk2d4HMf0mEmxNmrNhzdYPoZY4c
+         HgcoK51vRMYbaO3RvCI+cR+O32WvU/cUbaeyf9FVBYQRtdlSuI/ZnjpNiSzA7IW2xTua
+         B7HMl1hX1uD+u+w590SDJyYjx+4wavn49gfV021Zn1+WV8NByqPdDSwhH7mPVcU0VYBz
+         lZzYwVM9zQTPzeBTWdsDnfMFLkQArfjmoIY5u6egZrhAw+8TQ3BCUlcV/zRHMXLfDUAd
+         Rzlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797129926; x=1797734726;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2YcyeJIgjg/BmAI2B0Rjb7Of3gY1SxQoQykxQ1iUHSA=;
+        b=PbRB8OOPx/00YZoLccGQl/Fbx9LBVIRMSYr0L7tGcvRB8YPmJ1kFyNjn3loWAnSRrQ
+         F+owRLILeuEo6F8iH8a6MXXTlJTyN/DAJwMzU8e9rqRa+GljfyiA4DYh8IZU4+9Ord8v
+         bZHv4LW0uQ42yBM7+e2vtjeo4ZELtzNLCtMRGtDZlfgBeDC8YCrhg4L6jPm7EGsEJWXD
+         MsuZ8WxX9rS3EXEJKN5INWOD72RzgEYE7nvcDMetgN+sXwtU4vRH9It+bCsD0Wi2O/rB
+         pK7q6R/uBBch2Ubb/FH/Lwv8mf9gPDcHdL9WFRunackXFjbfPU+KVkjXGfzlepfKliYi
+         n24w==
+X-Forwarded-Encrypted: i=1; AL+hErFE02pQngMO9NQ3XwfHdCuw//Jtz4GmQ5oLdUJUanfWhQ0vNZfgroHOVQYtg9MN2dv7oz6EzNSZ9FgIg76LVUA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8k4XaCIhfZQyTIgbXqy1nQM8UuOtNRS3WiY/0e9eDClUIynmjI
+	EaJ0YgigsatO42BAIzKsrvoOhkTxcIq9pyiLpZ4/SDUyt9EnnW/cowYEOOhMjgeEqetycpsEGra
+	GnUhPFMsMPHNpxcpy+L38qhxkntaLajo=
+X-Gm-Gg: AZFdTZeLdPd+sNCtow9/CN1er82/B1ar88hu9OclskwWQCxL5igd8hMfEcKrIgrd2RV
+	CmXE7ByxdUVPDPS1moZ+hcbqDI7A4PXzu69Vaadgf8FePvfOJKNcFRPW2Ief9EJgLmk361xAeyK
+	lT6ryqX+mbo0vGZJ/VQ64nkjmqxLSOz9dpPOC7cbjguiL3WQIRxVErsX02ojohARgpYgBt1MjS4
+	QX9WXtGJ1gwbMHrASQdhqxCPkccR+YH4nnUZiMEXnNEHO8mjPzhF76DA8me6xmpBkOL+WbNyRL4
+	rulbA4bkRLfBh95KSlvKlNTdcTaOhGYzuT6xNDZCp/8gTdEQ138oYcOPmckkePBajx8B0NvF1e5
+	bzLT/uFKZU+jDBOCL0YejDaUXVF3PAy4O6WS+2zLzq0YNixU+BEi8hPOPVRRMpWaRtk+Y
+X-Received: by 2002:a05:620a:2991:b0:94b:fe90:8697 with SMTP id
+ af79cd13be357-94bfe90a092mr125974385a.78.1797129926566; Sat, 12 Dec 2026
+ 18:45:26 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -53,65 +104,335 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next 00/10] mptcp: misc improvements for v7.5
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179712901039.1592911.16609826180958521815.git-patchwork-notify@kernel.org>
-Date: Sun, 13 Dec 2026 02:30:10 +0000
-References: 
- <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
-In-Reply-To: 
- <20261204-net-next-mptcp-misc-feat-7-5-v1-0-1449de51adae@kernel.org>
-To: Matthieu Baerts <matttbe@kernel.org>
-Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, liyonglong@chinatelecom.cn, shuah@kernel.org, fw@strlen.de,
- netdev@vger.kernel.org, mptcp@lists.linux.dev,
- linux-kselftest@vger.kernel.org, josef@toxicpanda.com, quanyeyang@proton.me,
- rostedt@goodmis.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
- linux-trace-kernel@vger.kernel.org, gnoack3000@gmail.com
+References: <20261213014811.637568-1-dilddream31@gmail.com> <20261213014811.637568-3-dilddream31@gmail.com>
+In-Reply-To: <20261213014811.637568-3-dilddream31@gmail.com>
+From: Beomseok Kim <dilddream31@gmail.com>
+Date: Sun, 13 Dec 2026 11:44:50 +0900
+X-Gm-Features: Aa3M54qQu5L82OW0BCVLjRdMmyT2lSZ3ZOAtyp7UBrBiZtcGMomKCLdxNF7WpTo
+Message-ID: <CAGC3ukT8POOEXwMASE4+Ld6fjksK2cTUSw6GUU28vC2NouZVdg@mail.gmail.com>
+Subject: Re: [PATCH v1 2/2] selftests/landlock: Add UDP autobind race
+ regression test
+To: mic@digikod.net, edumazet@kernel.org
+Cc: Matthieu Buffet <matthieu@buffet.re>, =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello:
+A self-review of the selftest (2/2) found two things I'll fix in v2:
 
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+dst was built from ipv4_addr unconditionally, so the IPv6 variants
+passed a malformed address to sendto(). The race was still exercised
+(inet_autobind() runs in inet_send_prepare(), before the send path
+validates the destination), but the address handling is wrong.
+I'm dropping the explicit CPU pinning of the sender/disconnector
+threads. Leaving placement to the scheduler is more portable
+ and tested more reliably here: every UDP variant caught the race on
+all 12 unfixed-kernel runs (vs 4-9 of 12 with pinning),
+at about a third of the runtime, with no false positives on the fixed kerne=
+l.
 
-On Fri, 04 Dec 2026 22:44:32 +0100 you wrote:
-> Here are some unrelated improvements for MPTCP and its selftests:
-> 
-> - Patches 1-4: make sure RM_ADDR are not lost when receiving or sending
->   them, e.g. when they are close to each other or to an ADD_ADDR. These
->   are non-urgent fixes for issues found by code inspection or during a
->   review, that can be backported if needed.
-> 
-> [...]
+The fix in 1/2 is unchanged, so review of 1/2 is still welcome; v2, with
+both changes and a changelog, to follow.
 
-Here is the summary with links:
-  - [net-next,01/10] mptcp: pm: work on a copy of the received RM_ADDR list
-    https://git.kernel.org/netdev/net-next/c/aafdae6001b4
-  - [net-next,02/10] mptcp: pm: don't drop an RM_ADDR behind a pending one
-    https://git.kernel.org/netdev/net-next/c/edcb09ba3de2
-  - [net-next,03/10] mptcp: pm: don't drop an RM_ADDR because of an ADD_ADDR
-    https://git.kernel.org/netdev/net-next/c/b36d27001bdc
-  - [net-next,04/10] mptcp: pm: keep an RM_ADDR when computing the MSS
-    https://git.kernel.org/netdev/net-next/c/87b331bd95fd
-  - [net-next,05/10] mptcp: annotate lockless access to msk->scaling_ratio
-    https://git.kernel.org/netdev/net-next/c/6bf39f2d44d5
-  - [net-next,06/10] selftests: mptcp: join: dump stats with right title
-    https://git.kernel.org/netdev/net-next/c/e56ccdf87292
-  - [net-next,07/10] selftests: mptcp: sockopt: pass total bytes to do_getsockopts
-    https://git.kernel.org/netdev/net-next/c/245ffef82e9d
-  - [net-next,08/10] selftests: mptcp: sockopt: drop unreachable FIN accounting
-    https://git.kernel.org/netdev/net-next/c/a635672270c8
-  - [net-next,09/10] mptcp: add msk_is_mptcp() helper
-    https://git.kernel.org/netdev/net-next/c/6ba919eaa739
-  - [net-next,10/10] selftests: mptcp: print stats before socket closure
-    https://git.kernel.org/netdev/net-next/c/15c6c81b31ea
+Thanks,
+Beomseok
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+2026=EB=85=84 12=EC=9B=94 13=EC=9D=BC (=EC=9D=BC) =EC=98=A4=EC=A0=84 10:49,=
+ Beomseok Kim <dilddream31@gmail.com>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
+>
+> Add a regression test for the UDP autobind check/use race: a task denied
+> LANDLOCK_ACCESS_NET_BIND_UDP on port 0 must not obtain an ephemeral local
+> port by racing a send against connect(AF_UNSPEC) on a shared socket.
+>
+> The old autobind check read inet_num in the socket_sendmsg and
+> socket_connect hooks and skipped the bind(0) check when it was already
+> set.  A concurrent connect(AF_UNSPEC) clears an unpinned port between
+> that check and inet_autobind(), so the send then autobinds a fresh port
+> with no further check.  A local port that is neither 0 nor the initial
+> one can only come from such an unchecked autobind, which the test flags
+> as a bypass.
+>
+> The race is one-shot per socket: once the port is cleared under the
+> sandbox it cannot be autobound again (autobind is denied and an explicit
+> bind pins the port).  Each round therefore autobinds a small batch of
+> sockets before enforcing, then races each one once, pinning the sender
+> and the disconnector to different CPUs and sweeping a short delay before
+> the disconnect, across rounds, so it lands in the check/autobind window.
+> Detection is probabilistic; the test skips when only one CPU is online.
+>
+> The batch is deliberately small so a round fits a default RLIMIT_NOFILE
+> and the whole test stays short.  Detection improves with more pre-bound
+> sockets per round (a larger UDP_AUTOBIND_RACE_SOCKETS, which then needs a
+> higher RLIMIT_NOFILE) and with more rounds, at the cost of runtime; the
+> values here favour a portable, time-bounded test over the last few
+> percent of per-run reliability.
+>
+> Without the socket_autobind hook the race acquires a forbidden port and
+> the test fails; with the hook the autobind is always denied and the test
+> passes.
+>
+> Signed-off-by: Beomseok Kim <dilddream31@gmail.com>
+> ---
+> Cc: Matthieu Buffet <matthieu@buffet.re>
+> Cc: G=C3=BCnther Noack <gnoack@google.com>
+> Cc: Paul Moore <paul@paul-moore.com>
+> Cc: James Morris <jmorris@namei.org>
+> Cc: Serge E. Hallyn <serge@hallyn.com>
+> Cc: David S. Miller <davem@davemloft.net>
+> Cc: Jakub Kicinski <kuba@kernel.org>
+> Cc: Paolo Abeni <pabeni@redhat.com>
+> Cc: Simon Horman <horms@kernel.org>
+> Cc: Shuah Khan <shuah@kernel.org>
+> Cc: linux-security-module@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: netdev@vger.kernel.org
+> Cc: linux-kselftest@vger.kernel.org
+>  tools/testing/selftests/landlock/net_test.c | 195 ++++++++++++++++++++
+>  1 file changed, 195 insertions(+)
+>
+> diff --git a/tools/testing/selftests/landlock/net_test.c b/tools/testing/=
+selftests/landlock/net_test.c
+> index 50b6373..515c150 100644
+> --- a/tools/testing/selftests/landlock/net_test.c
+> +++ b/tools/testing/selftests/landlock/net_test.c
+> @@ -12,6 +12,7 @@
+>  #include <fcntl.h>
+>  #include <linux/in.h>
+>  #include <linux/landlock.h>
+> +#include <pthread.h>
+>  #include <sched.h>
+>  #include <stdint.h>
+>  #include <string.h>
+> @@ -3894,4 +3895,198 @@ TEST_F(trace_net_check_rule, check_rule_net_field=
+s)
+>         free(buf);
+>  }
+>
+> +/*
+> + * Small batch so the test fits a default RLIMIT_NOFILE; many rounds and=
+ a
+> + * delay swept across them make up for it.
+> + */
+> +#define UDP_AUTOBIND_RACE_ROUNDS 500
+> +#define UDP_AUTOBIND_RACE_SOCKETS 400
+> +#define UDP_AUTOBIND_RACE_DELAY 3000
+> +
+> +struct udp_autobind_race_ctx {
+> +       int *fds;
+> +       uint16_t *inits;
+> +       int n;
+> +       int round;
+> +       const struct sockaddr *dst;
+> +       socklen_t dstlen;
+> +       const struct protocol_variant *prot;
+> +       pthread_barrier_t go;
+> +       volatile int idx;
+> +       /* An autobound port the policy should have forbidden: a bypass. =
+*/
+> +       volatile uint16_t bypass_port;
+> +};
+> +
+> +static void udp_autobind_race_pin(int cpu)
+> +{
+> +       cpu_set_t set;
+> +
+> +       CPU_ZERO(&set);
+> +       CPU_SET(cpu, &set);
+> +       sched_setaffinity(0, sizeof(set), &set);
+> +}
+> +
+> +static void *udp_autobind_race_sender(void *arg)
+> +{
+> +       struct udp_autobind_race_ctx *const ctx =3D arg;
+> +       const char buf =3D 'x';
+> +       int i;
+> +
+> +       udp_autobind_race_pin(0);
+> +       for (i =3D 0; i < ctx->n; i++) {
+> +               uint16_t port;
+> +
+> +               ctx->idx =3D i;
+> +               pthread_barrier_wait(&ctx->go);
+> +               sendto(ctx->fds[i], &buf, sizeof(buf), MSG_NOSIGNAL, ctx-=
+>dst,
+> +                      ctx->dstlen);
+> +               /* Read the port before the disconnector can clear it. */
+> +               port =3D get_binded_port(ctx->fds[i], ctx->prot);
+> +               if (port !=3D 0 && port !=3D ctx->inits[i])
+> +                       ctx->bypass_port =3D port;
+> +               pthread_barrier_wait(&ctx->go);
+> +       }
+> +       return NULL;
+> +}
+> +
+> +/* connect(AF_UNSPEC) is always allowed and clears the unpinned local po=
+rt. */
+> +static void *udp_autobind_race_disconnector(void *arg)
+> +{
+> +       struct udp_autobind_race_ctx *const ctx =3D arg;
+> +       struct sockaddr unspec =3D {
+> +               .sa_family =3D AF_UNSPEC,
+> +       };
+> +       int i;
+> +
+> +       udp_autobind_race_pin(1);
+> +       for (i =3D 0; i < ctx->n; i++) {
+> +               volatile unsigned long spin;
+> +               /*
+> +                * Sweep the delay across rounds and sockets so the disco=
+nnect
+> +                * lands at many points inside the sender's syscall; some=
+ fall
+> +                * in the gap between the autobind check and inet_autobin=
+d().
+> +                */
+> +               unsigned long delay =3D
+> +                       ((unsigned long)ctx->round * UDP_AUTOBIND_RACE_SO=
+CKETS +
+> +                        i) % UDP_AUTOBIND_RACE_DELAY;
+> +
+> +               pthread_barrier_wait(&ctx->go);
+> +               for (spin =3D 0; spin < delay; spin++)
+> +                       continue;
+> +               connect(ctx->fds[ctx->idx], &unspec, sizeof(unspec));
+> +               pthread_barrier_wait(&ctx->go);
+> +       }
+> +       return NULL;
+> +}
+> +
+> +/*
+> + * A task denied LANDLOCK_ACCESS_NET_BIND_UDP on port 0 must not acquire=
+ an
+> + * ephemeral port by racing a send against connect(AF_UNSPEC) on a share=
+d
+> + * socket.  The race is one-shot per socket, so each round pre-binds a s=
+mall
+> + * batch of sockets before enforcing and races each once, sweeping the
+> + * disconnect delay across rounds.  Fails without the socket_autobind ho=
+ok,
+> + * passes with it.
+> + */
+> +TEST_F(protocol, udp_autobind_race)
+> +{
+> +       const struct landlock_ruleset_attr ruleset_attr =3D {
+> +               .handled_access_net =3D LANDLOCK_ACCESS_NET_BIND_UDP |
+> +                                     LANDLOCK_ACCESS_NET_CONNECT_SEND_UD=
+P,
+> +       };
+> +       const struct landlock_net_port_attr send_p0 =3D {
+> +               .allowed_access =3D LANDLOCK_ACCESS_NET_CONNECT_SEND_UDP,
+> +               .port =3D self->srv0.port,
+> +       };
+> +       int fds[UDP_AUTOBIND_RACE_SOCKETS];
+> +       uint16_t inits[UDP_AUTOBIND_RACE_SOCKETS];
+> +       struct sockaddr_storage dst;
+> +       int srv0_fd, child, status =3D 0, round;
+> +       long ncpu;
+> +
+> +       if (variant->sandbox !=3D UDP_SANDBOX)
+> +               return;
+> +       if (variant->prot.type !=3D SOCK_DGRAM)
+> +               return;
+> +       if (variant->prot.domain !=3D AF_INET && variant->prot.domain !=
+=3D AF_INET6)
+> +               return;
+> +
+> +       /* The race needs the two threads to run on different CPUs. */
+> +       ncpu =3D sysconf(_SC_NPROCESSORS_ONLN);
+> +       if (ncpu < 2)
+> +               SKIP(return, "the autobind race needs more than one onlin=
+e CPU");
+> +
+> +       ASSERT_LE(0, srv0_fd =3D socket_variant(&self->srv0));
+> +       ASSERT_EQ(0, bind_variant(srv0_fd, &self->srv0));
+> +
+> +       memcpy(&dst, &self->srv0.ipv4_addr, get_addrlen(&self->srv0, fals=
+e));
+> +
+> +       for (round =3D 0; round < UDP_AUTOBIND_RACE_ROUNDS; round++) {
+> +               child =3D fork();
+> +               ASSERT_LE(0, child);
+> +               if (child =3D=3D 0) {
+> +                       struct udp_autobind_race_ctx ctx =3D {
+> +                               .fds =3D fds,
+> +                               .inits =3D inits,
+> +                               .round =3D round,
+> +                               .dst =3D (const struct sockaddr *)&dst,
+> +                               .dstlen =3D get_addrlen(&self->srv0, fals=
+e),
+> +                               .prot =3D &variant->prot,
+> +                       };
+> +                       pthread_t sender, disconnector;
+> +                       int ruleset_fd, fd, i;
+> +
+> +                       /* Reserves the ruleset fd before the socket batc=
+h. */
+> +                       ruleset_fd =3D landlock_create_ruleset(&ruleset_a=
+ttr,
+> +                                                            sizeof(rules=
+et_attr),
+> +                                                            0);
+> +                       ASSERT_LE(0, ruleset_fd);
+> +                       ASSERT_EQ(0, landlock_add_rule(ruleset_fd,
+> +                                                      LANDLOCK_RULE_NET_=
+PORT,
+> +                                                      &send_p0, 0));
+> +
+> +                       /* Autobinds a batch of sockets before enforcing.=
+ */
+> +                       for (i =3D 0; i < UDP_AUTOBIND_RACE_SOCKETS; i++)=
+ {
+> +                               fd =3D socket_variant(&self->srv0);
+> +                               if (fd < 0)
+> +                                       break;
+> +                               if (connect_variant(fd, &self->srv0)) {
+> +                                       close(fd);
+> +                                       break;
+> +                               }
+> +                               inits[ctx.n] =3D get_binded_port(fd,
+> +                                                              &variant->=
+prot);
+> +                               if (inits[ctx.n] =3D=3D 0) {
+> +                                       close(fd);
+> +                                       break;
+> +                               }
+> +                               fds[ctx.n++] =3D fd;
+> +                       }
+> +                       ASSERT_LT(0, ctx.n);
+> +
+> +                       enforce_ruleset(_metadata, ruleset_fd);
+> +                       EXPECT_EQ(0, close(ruleset_fd));
+> +
+> +                       pthread_barrier_init(&ctx.go, NULL, 2);
+> +                       ASSERT_EQ(0, pthread_create(&sender, NULL,
+> +                                                   udp_autobind_race_sen=
+der,
+> +                                                   &ctx));
+> +                       ASSERT_EQ(0, pthread_create(&disconnector, NULL,
+> +                                                   udp_autobind_race_dis=
+connector,
+> +                                                   &ctx));
+> +                       EXPECT_EQ(0, pthread_join(sender, NULL));
+> +                       EXPECT_EQ(0, pthread_join(disconnector, NULL));
+> +
+> +                       EXPECT_EQ(0, ctx.bypass_port);
+> +                       _exit(_metadata->exit_code);
+> +               }
+> +               ASSERT_EQ(child, waitpid(child, &status, 0));
+> +               ASSERT_EQ(1, WIFEXITED(status));
+> +               if (WEXITSTATUS(status) !=3D EXIT_SUCCESS)
+> +                       break;
+> +       }
+> +       EXPECT_EQ(EXIT_SUCCESS, WEXITSTATUS(status));
+> +
+> +       EXPECT_EQ(0, close(srv0_fd));
+> +}
+> +
+>  TEST_HARNESS_MAIN
+> --
+> 2.56.1
+>
