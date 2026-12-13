@@ -1,45 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797176016;
-	b=lSZS3F/NmUnc2Myac+jpJ/FhZ+LYWrJqGnXOSnfmV/hDvajXSmeLVWvg7uVmiAZZhwZG
-	 Kbp8Bn+xRScw3tIjjBOetkuD7ItsGbeMExWyWZPniCKXfyvmgc1oeL/tP9jhJMDKjps9d
-	 U2seIcy25ucBsEkpYj837xI5Ddt7GFcSMnZo8LabESQFUNZOwuxXWeoAsI8jMcdi6aKL5
-	 4iVkWfsoo+IoyyFHiquPDCc32ps215U2rIqmdCNaSbRykM8QYnD9YhitvEWI0MjG7bE8W
-	 WRV8cyIENqQNvEfLFihSAQHVod1cgTcCH4WcdZoRSaAxlHPGX3cE73ubq6ztDHGyZOw==
+	t=1797176545;
+	b=KjoqyiMVZG3FULROpYz6y4I588PyFKe9/SaxJrf9g1a6AyxFELYoPtr+gOGZOa+4gHIR
+	 ePViN8QQYMetcG1zsyVmrZzRTiL9cHMIXbG4AQzZWTh5SUulDy6ZEZUoYVH0fgB4h3O6N
+	 Z0moV5vXGpgHvr5pLmxWYUKD1kJ5/FFjWObYGS+qiltThiJP9NW028iK3VMagrZID1NVl
+	 7ehQ6zuzZsqPuSdLas2StK8cjrDrkC+mhXtMH2xF1gOleOKoZ9V6ike4CuMon2u9nPfCK
+	 3OPlI+/7b1wk3r3tFPq+cIAQUL2xLgSNrF7ubxjhUw0oChntjxcQ6oRohgxMHkLemPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797176016;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=mIegH19pVshOd6K/t7pPwXPd+OrmCJGlddFg1XEBDGg=;
-	b=U6iw1Zc2D2648b1exarOHP7MRk6O/DxNi9Zy79uS64RcLhGuEUMq7sUiqtXUhTqWxtQE
-	 iHFJ1RbS/R7TsHnBd1svmVoE9NBLZ+XTD+TJ197p3hkVCqlQOqttMjg1gfPT1BP86bcRT
-	 8gAESuDzjnCXZRyA2z/DKGQVXSPQcuY8bafJGagfd2YHAMvg2dx/srVKsApEqnt+xoXKH
-	 DgUkirjlHGgjN0CVObMxCk6exS/RknWmWRYIdhaC4ZCtGRdXyhjz310njeYZ2shGj+bWK
-	 B+LSgk66McKJ8UhoCUlCXlwHufFyiiskIa5yMnjCLy3neNjHs225I78TSLs1IveEf1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797176545;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ZAGpqxddWUZPpzSrfvYVZ5VKz1y267SJ864sHDg8zRY=;
+	b=TuooI5E8YDNaELXv0WmA+dJs4VZjUzt8LlJ5auMRRD5t43VR80gDkdHZ5Y34GT+ZRFIV
+	 1+sc2rGWBEd06/kX8JZPTkWhA+ZDjLG8T2iZ2wEOqfcKX9NhOhU1dLiwS3aFRfS/yS/3F
+	 bm0piOnhR8+hfD5pHPOAWVrATXvU43E8JWfhmy+0e3GIU/qeee+0LIiZnusXpVlYh/0Aa
+	 KlelsJ9rUHjEHVhchJeA7ueMMt6w6+b1JFdTt4iHp4702O/loH0p6gRcVHC1CxSIkym7P
+	 Uzhu77HpzTc2wzrjiPcNqSx888k3+FJ9KSPquPKHpwCHqAnvPNd+oyB5YT3bTelx9hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMwivaaR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QyH+izMY;
+	arc=none smtp.remote-ip=74.125.227.131
+Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BC4606A31D;
-	Sun, 13 Dec 2026 15:33:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE221606A32C
+	for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 15:42:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE221606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMwivaaR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97F531F01562;
-	Sun, 13 Dec 2026 15:33:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797176016;
-	bh=mIegH19pVshOd6K/t7pPwXPd+OrmCJGlddFg1XEBDGg=;
-	h=Date:Cc:Subject:From:To:References:In-Reply-To;
-	b=mMwivaaRCs0PDPAZUzXJuuDfp10vw1egeNZMsHLNNB1c1X/8qP+lVhSVyahBOSLin
-	 ZM07BoQpRaqUr3OBo08Plgy603zL6IxjmUFDKzO4KytrELvihV7TurNwTVBpUHX52U
-	 vz8uVk45EacrxsIH6KEjpZlVrm/3wnunwpNpjSkaYfIEc6EAWf50bGo1dP2z7gurHz
-	 q3mKG4E+rWv6z8An3wKdiuS1jdmeHvtXEYlhAgUASDkEVdE3EPnbSL5w7WSXiR1giI
-	 hIZjHKNhuhW+VlFRKfyY7xvZHKOwE+tJykniRwiNozXYmh9SAFQUqO9MZtB8xs26xe
-	 RaTZJsm8DIWmg==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QyH+izMY
+Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b8b7405d17so840906a91.0
+        for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 07:42:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797176544; x=1797781344; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZAGpqxddWUZPpzSrfvYVZ5VKz1y267SJ864sHDg8zRY=;
+        b=QyH+izMYDSF0DHDSlv5g4uJukGVrqc3sdBfyixvakaxmhHej2JwFFkgInv9iH0KDou
+         SpjvtFgqFrzwsU96M6HTJy3msoK8f9gpOABl2+dCan2MqZsw9aMJZLacOdukd9AF8UTk
+         c1T2ZZeMsFhwPI/blAyVHj96pEBEfl8moj6kght5y0wCpzFuRq7YJTj3ZmMRGIL5Jei4
+         35yWLGNOavV0yohngT+m3watzdNth/FZ8hZ8G4y8PMfXh9XUBdHi9S5Y/cSjAtGvL0M7
+         daOadywDV4T4QkcsmZmHX0poqlmmhe9tTl/3uNvLl+HQsAicYAcJmTwTPLgSAxTQwjy/
+         yIjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797176544; x=1797781344;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZAGpqxddWUZPpzSrfvYVZ5VKz1y267SJ864sHDg8zRY=;
+        b=XP8f7VmSZM5u99Hp5yaalH6IqTu+O63UyZS/a3zWu3DevoYoLhSqSgoTzcfRlLRZqO
+         KKbuQkznzC2tOUVkUtOFgfqLfh1RRRCWGQqO1bn8UrvoL5JwQXTrcG/qHrYREY4s2aws
+         8KAXsjtULpJDa2W92mMG1rT0YekAcrp7TJhVuLzRQgAPnTrAMGCyWZzhBq1fl1iZD6sU
+         VTchPXxmuDmRZcBg6kN6Gu80ap4p/wBQCBn2gYo1JK7pOuX104fTrRpFpIfVrN+/7R5K
+         U4IvOGeI5I26X8PcfKcu44KwJOqPP/prQfKVE4vvz0zTjN42AYOvnJCPGaNyyp75HttR
+         zudg==
+X-Forwarded-Encrypted: i=1; AL+hErFVNZvS/VUWjeHOh5GRAp/fl5c0Wvmn+jjfbi0G1rcacpCPgu6zc/FCB+4VIkAt55JJmqyHFh5GGL6NouPSdzI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH2i2sLvT4Dl033ITZMjfDGevZxbNv5XLrmDUvrkMUrg+KVatoj
+	on103l2Wdqao3jrdaAofR3Po/g6UjpUdsVNTH0twqOmPWN8TrOJSk4Wp
+X-Gm-Gg: AZFdTZfyX/qZ4ewJMn+ljOLhvDl6wByxDBuUOqnKRWQq6b68X/1z8H605lDqTlPM50J
+	/IyCB/qeCdF2ZN/1mMuGqQsDQa1Ux9qz4iXsopsrCh1v2tpRTClH4jW/RgpQd16WU3LkuYF7FfB
+	CyFDh6JOl2zMBHvWcEsVhjxB0fL2k0zYSU7Lglde7Q3UdVCOcYns4pwOAoy9RuBrgDgcQ3eicoc
+	Gmqz2A2u1k6rmM7dX/kDuIuO4irihA017tH77fxvsgJ2IpayHG3JXjRFoxa00yS32wvdKMtILYb
+	JwKa6UJcdnUnrte1ZKobtzWX+o0DifLjYJ/BSFXAOE1RNpPiwq51hmPYkJUfOQrKaE8BjwOw/t1
+	poQ189ODq5626PEAotDdYqCGpiVw07FNoiB/xvmd+bwrpDFmPViWz+PysUK0whsOKp/3qmMCWBX
+	Z34mlfp38/crPiADXIyU8eKmpSXTGylIQ1d0kojpvL/VuMcTcoj+qO+HoExw+eKM5ayKPHc1xru
+	8VafsgNC+XWSpZR5Vu5tFsxB3S54V+v1MDGqfm8RRN4TKyD4x1AJ7MggYA20gS+wReBZDc1xkLc
+	ClAIk14C1r/q9at/Wa7dvyVLOsrbmiAth/8CmDG70y/Rflk+U/Mhvdn/I1BltKaqP/Fmb7jARuU
+	wEyu4
+X-Received: by 2002:a17:90b:1b12:b0:3b3:afdc:2e5 with SMTP id 98e67ed59e1d1-3b8e069693emr2992465a91.30.1797176544038;
+        Sun, 13 Dec 2026 07:42:24 -0800 (PST)
+Received: from mac (ec2-54-46-109-165.ap-east-1.compute.amazonaws.com. [54.46.109.165])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8cba1f340sm11046614a91.2.2026.12.13.07.42.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 13 Dec 2026 07:42:23 -0800 (PST)
+From: mahuixin <enjoyyourlife615@gmail.com>
+To: shuah@kernel.org
+Cc: corbet@lwn.net,
+	rdunlap@infradead.org,
+	linux-kselftest@vger.kernel.org,
+	workflows@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] kselftest: run tests when timeout lacks --foreground
+Date: Sun, 13 Dec 2026 23:42:09 +0800
+Message-ID: <20261213154209.56642-1-enjoyyourlife615@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -48,80 +98,81 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 13 Dec 2026 10:33:33 -0500
-Message-Id: <DNJPQ74VOIOM.3VGBB69O3MLUS@kernel.org>
-Cc: "David Matlack" <dmatlack@google.com>, <kexec@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
- <linux-pci@vger.kernel.org>, <linux-riscv@lists.infradead.org>, "Albert Ou"
- <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, "Alex
- Williamson" <alex@shazbot.org>, "Bjorn Helgaas" <bhelgaas@google.com>,
- "Jacob Pan" <jacob.pan@linux.microsoft.com>, "Jason Gunthorpe"
- <jgg@nvidia.com>, "Josh Hilke" <jrhilke@google.com>, "Lukas Wunner"
- <lukas@wunner.de>, "Mike Rapoport" <rppt@kernel.org>, "Palmer Dabbelt"
- <palmer@dabbelt.com>, "Parav Pandit" <parav@nvidia.com>, "Pasha Tatashin"
- <pasha.tatashin@soleen.com>, "Paul Walmsley" <pjw@kernel.org>, "Pranjal
- Shrivastava" <praan@google.com>, "Samiullah Khawaja" <skhawaja@google.com>,
- "Shuah Khan" <shuah@kernel.org>, "Vipin Sharma" <vipinsh@google.com>,
- "kexec" <kexec-bounces@lists.infradead.org>
-Subject: Re: [PATCH 01/18] liveupdate: Export symbols needed by modules
-From: "Pasha Tatashin" <tatashin@kernel.org>
-To: "Christoph Hellwig" <hch@infradead.org>, "Pratyush Yadav"
- <pratyush@kernel.org>
-X-Mailer: aerc 0.22.0-39-g5d7784875be2
-References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-2-dmatlack@google.com>
- <aw_GRSQ9qoLhShG4@infradead.org> <DNAF5ARP5PDX.U9IPGTUI5XB0@google.com>
- <axEgAvVcYmO606II@infradead.org> <2vxzzeumtyul.fsf@kernel.org>
- <axwgO_o0CmKt5Tiu@infradead.org>
-In-Reply-To: <axwgO_o0CmKt5Tiu@infradead.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri Dec 11, 2026 at 11:09 AM EST, Christoph Hellwig wrote:
-> On Thu, Dec 03, 2026 at 10:58:26AM +0000, Pratyush Yadav wrote:
->> >> it, since that's how drivers like vfio-pci are expected to preserve
->> >
->> > The main concert is adding it without a real user, which is a complete
->> > no-go.  But even with a user like vfio-pci (which should have been par=
-t
->> > of the series) this looks dangerous enough to not be exported globally=
-.
->>=20
->> Why do you say it is dangerous? What's so bad with modules being able to
->> register with live update?
->
-> That you can now persist arbitrary state for every piece of loadable
-> code.  This includes every bit of malware.
+The runner uses nested timeouts when /usr/bin/timeout is executable.
+BusyBox timeout rejects --foreground and exits before starting the
+test. On Alpine, even a test that would exit successfully is reported
+as failed.
 
-As David said, dropping this export from this selftest series and=20
-landing it together with users vfio-pci or iommufd makes sense to me.
+Probe for --foreground before invoking the nested timeouts. When the
+option is unavailable, report that the deadline is disabled and run
+the test directly, as with a missing timeout utility. Keep the nested
+commands for compatible implementations so their signal handling
+continues to work.
 
-On the security model, however, exporting these symbols does not weaken=20
-the kernel in any way, symbol export visibility is not a security=20
-boundary:
+Tested with the installed runner on arm64 Alpine and Debian. The
+BusyBox path now runs passing, skipped and failing test fixtures and
+reports their results. A long-running fixture completes when timeout
+is incompatible or missing. The GNU path still reports a timeout
+with status 124 and terminates the test's child process.
 
-1. In kexec (with or without Live Update), there is a chain of trust=20
-where the outgoing kernel acts as the bootloader for the next kernel.=20
-Once malicious code is running in ring 0 of the outgoing kernel, it can=20
-already subvert the next kernel directly. For example, by tampering with=20
-the image loaded via kexec_load()/kexec_file_load() regardless of=20
-whether LUO symbols are exported. Keeping untrusted modules out must be=20
-enforced at module-load time (module signing / lockdown), not via symbol=20
-exports.
+AI assistance: OpenAI Codex identified the issue, prepared the code,
+documentation and changelog, and wrote and ran the regression checks.
 
-2. Registering a LUO file handler does not allow a module to=20
-persist itself or arbitrary state across kexec. LUO does=20
-not preserve or load kernel modules; it only passes serialized state for=20
-specific file descriptors when a process holding a LUO session fd=20
-explicitly requests preservation, where only a privileged agent with=20
-access to /dev/liveupdate can create sessions and decide which processes=20
-to delegate a session fd to. On the incoming kernel,=20
-nothing is restored unless the new kernel independently loads a handler=20
-for the matching compatible string and userspace explicitly retrieves=20
-the session and its file descriptors.
+Fixes: 651e0d881461 ("kselftest/runner: allow to properly deliver signals to tests")
+Signed-off-by: mahuixin <enjoyyourlife615@gmail.com>
+---
+ Documentation/dev-tools/kselftest.rst       |  4 ++++
+ tools/testing/selftests/kselftest/runner.sh | 15 +++++++++------
+ 2 files changed, 13 insertions(+), 6 deletions(-)
 
-Buttom line: don't load untrusted code into ring 0.
+diff --git a/Documentation/dev-tools/kselftest.rst b/Documentation/dev-tools/kselftest.rst
+index 0772525cb..fa718453e 100644
+--- a/Documentation/dev-tools/kselftest.rst
++++ b/Documentation/dev-tools/kselftest.rst
+@@ -241,6 +241,10 @@ one would use::
+ 
+    $ ./run_kselftest.sh --override-timeout 165
+ 
++The runner enforces the deadline with ``/usr/bin/timeout`` when it supports
++``--foreground``. Without a compatible utility, the runner executes tests
++directly.
++
+ You can look at the TAP output to see if you ran into the timeout. Test
+ runners which know a test must run under a specific time can then optionally
+ treat these timeouts then as fatal.
+diff --git a/tools/testing/selftests/kselftest/runner.sh b/tools/testing/selftests/kselftest/runner.sh
+index 45fb8ec38..c51fcbecc 100644
+--- a/tools/testing/selftests/kselftest/runner.sh
++++ b/tools/testing/selftests/kselftest/runner.sh
+@@ -46,14 +46,17 @@ tap_timeout()
+ 	# nommu doesn't support timeout command (missing fork(2))
+ 	if is_nommu; then
+ 		echo "timeout isn't supported for NOMMU"
+-		$1
+-	# Make sure tests will time out if utility is available.
+ 	elif [ -x /usr/bin/timeout ]; then
+-		/usr/bin/timeout --foreground "$kselftest_timeout" \
+-			/usr/bin/timeout "$kselftest_timeout" $1
+-	else
+-		$1
++		# BusyBox timeout does not support --foreground.
++		if /usr/bin/timeout --foreground --help >/dev/null 2>&1; then
++			/usr/bin/timeout --foreground "$kselftest_timeout" \
++				/usr/bin/timeout "$kselftest_timeout" $1
++			return
++		fi
++		echo "Running without a timeout because --foreground is unsupported"
+ 	fi
++
++	$1
+ }
+ 
+ run_one()
 
---=20
-Pasha
+base-commit: 1d31c4e963b8e341d86f218b26c75bcd1107b79a
+-- 
+2.50.1 (Apple Git-155)
+
