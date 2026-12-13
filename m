@@ -1,52 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797200325;
-	b=BjWVKHIgRU8E7ZYyABFxsbRvLqC0rlQLvSord1vBFZdiXMkDXtP1SrE18Y2oZe/qiuF7
-	 rVbhBylggzBHXHqXcZqxRbD360ZvFDxFuo+7JYItb776hgrk2S07085VYcy81e5Gtd2Vf
-	 bFPXO9e0HRXzWjPqD5inAuODI02RuIzstORObm8u5JZ/4V/t7DgupVpe8UQe8k+8kn98c
-	 1NPyb3vHFP+tt00ukWQEONwXKDra4cqX7b9rR0chY9UJy26jERHm85XuXfPn99p4Ce5rB
-	 bra/gK1hemkxsqEbtLZSIpGmUFfwoQjpSBnGBTmxyJNczrqksXW10UcgcDncsNmBcIA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797200325;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1Ww9LFxHpznn5jC1fs/0P6cYuOQxzqIEQ8JYEqbs2hc=;
-	b=NRIeZVd2TQs+3/pZ4IDpLIOfUM2zLQSK+Wifxi/WcnuQ/CStP9ucXhSCAk5Po4ohmTxR
-	 bAmXwFR19cqWX2W3Qa8vW4VXfRBK9OeQRt4WnNStOH87Z/KjyS6e7zTEJoGGyOBuj3VwH
-	 qWMZolx87zdbj7xQAUGj3Jr8Iu/IVhO5yPYrIybZ6Fw2lmG4GP2Ont752SRkSi/z29s5K
-	 hCZIQk9hgg6axCwCX4ZQSm4dgOm0sEMH7vVh1jE8FMFaPaDLqPmqLuQdxYxqB9ji5+IC5
-	 0ce/K2rPBlGwowx8pYRnF81qNo8/HgepAK2tP9drcgaMHCEtqwEnElkM6Y74xO383rA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=LxelLfsf;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797202916;
+	b=VBBqko8CWxUx1NY/7FjRcJB6dkgU3Vfd5N2Cfcuncar5zRWUJ3xxzSgBY5E0wKm8WDqo
+	 RIbcTZ4PN62CL4Kzpu0Ny9xg58TZfXHeoOTz1uUYOJLF8OHQpj73H9PrFzP476y5PE2To
+	 d1NLp+bRSuAiRLUh+CBmhSfPCJUdF9l7y2KXalQ07EODj4mAF6ab0+YHj9fVwUcK5DGrx
+	 vM3+GQ1VZEU87mmsLV6zkZA/d6pJvHGOwzOfhWQWIXIeTvFY7Cr5TJo0cxLpUQdy7m9pH
+	 0u27H9MjXLtVZhoF61IFVxJQu7njNWVqGNq5CqwtPVdUJI+76WjYzR/q8/5dIWpQtSg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797202916;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=nMnejdi1kW5s/joGsFTE+57cH6ESchSraNPZR9fbDWU=;
+	b=VllZeMo4JK3w760ZmyPxWgN4lRui1umrya9oomzn2rp1NNRKMrx3anQqusATu3S50UhW
+	 C9zEX1NCpg5Jo/fLy0sdn/ZvS7fDKTwmC2uKyZnxcSRjJWM4dMEZxitnh/t3wFLumpz9D
+	 k9gIkPvaa0UnnID9jHsZsgyQcX6XvXlzWRBvSJ07VLhedyjzC8jHJXnztMR6JON4Iz88x
+	 fu+RZU5FcS+xPfS86pWzXiJEwjksVdKA/25unO4htTa/j0W+JhQjgxHs2yleL+goWzYwO
+	 7EPVjU7nFlzTVx9M/j2CRWxfKw8aoYIFfEHYQNBKkOCxbuPFPq31sXIyT+i11r1+ktQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4yTBj+t;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7CCF606A33E;
-	Sun, 13 Dec 2026 22:18:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7CCF606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2ECD606A31D;
+	Sun, 13 Dec 2026 23:01:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=LxelLfsf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797200323; bh=c2fmWaejSgPjjDNN2cjYwQJB02jabDP4ydQcv2mCGUA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=LxelLfsfGy4RExY3pbnzQZMpMgt51pD/PSEpIYwcPueFWwVaWINtcD/PtSZdSlnUY
-	 WkbDwjDN4so0NHUA1H5MbLP6n6U3Opf57sTuJEzL9qsTavJ6VHiJ9g+ix5gFC3xt0/
-	 uFBZNTTtuU21mFjvB8pOTMYkQ3L4YsOtGVjnfomqdnHgvYSy+33Uw96LYqVJfUn1pX
-	 QIuGLyPhBvXeztBjVldc64P4Vi/MQQNsxOMJ188Rt/MzGzalrKLpOgyKgF2d/dIUON
-	 juxJD1aWZ0MJhFAe35wZZ19Uha1X68aiegfDXKH6E8GE+1aQHa0mNLtkgJZY8Er5H4
-	 KjBGazZ1k3fzA==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 99AFB44C0136;
-	Sun, 13 Dec 2026 23:18:41 +0100 (CET)
-Message-ID: <632c79b3-17bb-4dd8-84c7-629b220c1c59@corp.free.fr>
-Date: Sun, 13 Dec 2026 23:18:41 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4yTBj+t
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797202916;
+	b=uTJcaqbsp9beGVgvyGCjIBBzzCBBoFW6oxTCe+zNtzsGp5DTjLeR+NUdl+ptVijPZPm3
+	 1IvnuhZ3W3Wc4laKMjlQ+J0hxPvJY5mjDZa0p2rNGLaeYDy0kSyjKfmWjaw1AY3gHHHLK
+	 qpHvGjSBYhU0TogeL4mLOYD35XErwhGPHf2tKs0bkat26S5XJ0vtku4H6qWGebXt8g0IJ
+	 TR9uFx2XWBk+cnzwdMD0wWGb8mH+5XX9IRExFfN8npZWuqRM+zktc62aNJr4JN9MV80Jl
+	 FMWWVmlD/IDBXlWHNLz17NzKvKWJ5r103mCio6Zt50JPJganF9cp2fE1/EGIePXJmHA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797202916;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=nMnejdi1kW5s/joGsFTE+57cH6ESchSraNPZR9fbDWU=;
+	b=x3SIWHB7wjF82tzW/jiP1pqni/pHNoGV36Gkq0r9Ylab1IDGRUxLiLhAFleNj2SX8TG/
+	 Z9fWjU1GqAgrIYhN5oLLvoErswD/RAvTYznwb+9LuaDdykXlr84sZEgzW0HxHxf5pE3bz
+	 7U69lFKohjVdQ6Y6pG6JpRqFat2ZrrkShZysmKbXg6129Ah3cEEFQGr+edT3YMXbUIh4L
+	 z+aPvz5F0XQPDJtpkrdPWYysA/55QyiKEcBJgvTv1Cyp8ZJAC2mWOf/bIs1VAyFsTnyxc
+	 8JkUu3ceRyeGOee+rSMlfxWV5SbbvZJXayixFXcbH6Sc6ZqwGTaGcxghVLxNQrcvU1w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E7C011F01562;
+	Sun, 13 Dec 2026 23:01:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797202916;
+	bh=nMnejdi1kW5s/joGsFTE+57cH6ESchSraNPZR9fbDWU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=G4yTBj+tmaNz44kdWm9mqNSK/i4jnl/eXLYVyvzpfmYfPPupCys2Gw4syknaX+A14
+	 qbS1T51ElukZlskSQmrhC9x0JdEcnv6098BJ3UYGUXPjcIpswX1iP/gE0FD2U2OsQ8
+	 QulJyoz/xvCdB2ykyTE582zKi3TGxCLZAOJ1mU1XItqvIy4q22oLb96XbJVD1dP92M
+	 utZcQc/1NZIB8jZzNLolDKXKI5TjbeTHInok+5sCsk4MgqOkw88W5OeVeIfqcaAT94
+	 UapROFG6eio8whscaEniSazM17STNJlwYIJcfcZFH5CqQlEkpKZOqJf1kAEBseY1MU
+	 Z75gyXl+fHH+Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6481B53757;
+	Sun, 13 Dec 2026 23:01:55 +0000 (UTC)
+From: Enzo Venturi via B4 Relay <devnull+rx.enzoventuri.com@kernel.org>
+Subject: [PATCH 0/4] kasan: share shadow pages for sparse vmalloc areas
+Date: Sun, 13 Dec 2026 17:59:47 -0500
+Message-Id: <20261213-kasan-sparse-shadow-v1-0-9d0de5194925@enzoventuri.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -56,122 +83,119 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v4 6/6] docs: networking: describe GTP-U TEID
- partitioning in TC queue filtering
-To: netdev-bot+sashiko@kernel.org
-Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
- jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
- donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
- shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261209160921.274900-7-acassen@corp.free.fr>
- <179718368764.3136.5876449174719238814@kernel.org>
-Content-Language: en-US
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <179718368764.3136.5876449174719238814@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDMBBA4avIrB0wCVTpVcTFxIw6LUTJ+FMQ7
+ 960Lr/FeycoJ2GFZ3FC4l1U5phhygL6ieLIKCEbbGUfxhqHb1KKqAslZdSJwnygrw0NwXHjGgu
+ 5XBIP8vlf2+62bv7F/fpbwXV9AVd232l3AAAA
+X-Change-ID: 20261213-kasan-sparse-shadow-b71afd3e8382
+To: Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
+ Alexander Potapenko <glider@google.com>, 
+ Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
+ Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Randy Dunlap <rdunlap@infradead.org>, Uladzislau Rezki <urezki@gmail.com>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>
+Cc: kasan-dev@googlegroups.com, linux-mm@kvack.org, 
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Enzo Venturi <rx@enzoventuri.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3324; i=rx@enzoventuri.com;
+ h=from:subject:message-id;
+ bh=zKkuc1QwpxJjUbxDIkkhff7XXFxohHN9ofAOrNzJupE=;
+ b=owGbwMvMwCUWa2A3rdeuehnjabUkhmx55ckbEusZ8+Pzf5xhzfJLyWFce1z5H5fn92W2GZcVv
+ 56IOMbbMZGFQYyLwVJMkeXz90Vus//kT+pteaQEM4eVCWSItEgDAxCwMPDlJuaVGukY6ZlqG+oZ
+ Ahk6RgxcnAIw1TeaGRlePp+0+56gdq3n1rb3Xz+5ySxnlRY/0WWTLZgbm12ybeVLRoaDcy4siNA
+ /udvtQtkfLh7rHepn1lQ6rk3LfCLHq7v4xhwmAA==
+X-Developer-Key: i=rx@enzoventuri.com; a=openpgp;
+ fpr=6610CDB0C745DECA18C5BECAD65DC95183336518
+X-Endpoint-Received: by B4 Relay for rx@enzoventuri.com/default with
+ auth_id=1866
+X-Original-From: Enzo Venturi <rx@enzoventuri.com>
+Reply-To: rx@enzoventuri.com
 
+VM_SPARSE (e6f798225a31) decoupled virtual address reservations from
+physical data backing. Generic KASAN, however, still allocates shadow
+for the entire reservation. For BPF arenas, this amounts to roughly
+512 MiB of physical shadow per arena, even when empty. The resulting
+memory pressure has required serializing arena selftests.
 
+Share a single reservation-private shadow page across the interior of
+eligible sparse vmalloc areas, retaining ordinary writable shadow at
+the boundaries. Update the shared page in place during activation and
+removal, preserving poisoning without replacing PTEs or adding data
+TLB flushes.
 
-On 12/13/26 18:41, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Low]
-> Should this section say which hardware the example works on?
-> 
-> The document is driver neutral, and it already names Intel E810 for
-> skbedit queue_mapping offload. ice, hns3 and octeontx2 also offload
-> queue_mapping. As far as I can tell, though, only mlx5 handles
-> FLOW_DISSECTOR_KEY_GTPU in this tree. The filter and the action are both
-> skip_sw, so a user of one of those other drivers who copies this command
-> gets an "Unsupported key used" rejection.
-> 
-> On mlx5 there are two more limits in __parse_cls_flower() in
-> drivers/net/ethernet/mellanox/mlx5/core/en_tc.c:
-> 
-> 	if (mlx5e_is_eswitch_flow(flow)) {
-> 		NL_SET_ERR_MSG_MOD(extack,
-> 				   "Matching on GTP-U TEID is only supported in NIC flows");
-> 	...
-> 	if (!(MLX5_CAP_GEN(priv->mdev, flex_parser_protocols) &
-> 	      MLX5_FLEX_PARSER_GTPU_TEID_ENABLED)) {
-> 		NL_SET_ERR_MSG_MOD(extack,
-> 				   "Matching on GTP-U TEID is not supported");
-> 
-> The commit "net/mlx5e: TC, match the GTP-U TEID in NIC flows" states both
-> limits: "Only NIC flows take the key" and "GTP-U needs flex parser profile
-> 3".
-> 
-> Could the document mention them too? As written, users in switchdev mode
-> or without flex parser profile 3 get errors the document doesn't explain.
+Externally backed sparse areas must not require independent interior
+shadow updates. Existing callers in BPF and s390 fit this restriction.
+Areas requiring per-subrange shadow updates, including VM_SPARSE |
+VM_ALLOC, retain ordinary shadow.
 
+No new public vmalloc flags or changes to existing callers are needed.
 
-Yes. v5 will say that mlx5 devices offload the key outside switchdev
-mode and that their firmware must enable flex parser profile 3.
+Measured on x86-64 KVM (4 vCPUs, 4 KiB pages, Generic KASAN INLINE):
 
+    Metric                         Upstream       Patched
 
+    Leaf shadow per arena          512.1 MiB      8 KiB
+    Shadow page tables             1 MiB          1 MiB
+    Data page tables               8 MiB          8 MiB
+    sizeof(struct vmap_area)       72 B           72 B
 
+    16 arenas in 1.5 GiB guest     OOM            16/16
+    Arena creation (p50)           85.35 ms       23.47 ms
 
-> [Severity: Low]
-> Isn't this off by one?
-> 
-> The sentence compares a channel count with a queue index. Channel counts
-> start at 1, but the queue given to skbedit queue_mapping is a 0-based
-> index. The mlx5 offload already treats it that way:
-> tc_act_can_offload_rx_queue() rejects a rule when act->rx_queue >=
-> channels.params.num_channels.
-> 
-> The same boundary applies on a channel change. If the count drops,
-> mlx5e_rx_res_channels_deactivate() points the direct RQTs at
-> res->drop_rqn. mlx5e_rx_res_channels_activate() then reactivates only
-> indices ix < nch. The direct RQT for ix == nch stays on the drop RQ.
-> 
-> Take the example just above, with queue_mapping 1. Setting the channel
-> count to 1 leaves only queue 0 active, so the filter's traffic is
-> dropped. Read literally, "below the queue of a filter" means going to 0
-> channels, and mlx5e_ethtool_set_channels() refuses that with -EINVAL.
-> So the documented trigger can't happen for the documented example,
-> while the case that does drop traffic isn't covered. A reader could
-> reduce to 1 channel expecting queue 1 to keep working.
-> 
-> Could this say "to or below the queue index of a filter" instead? Or
-> more simply, "so that the queue of a filter no longer exists"?
+    BPF allocation (p50)
+      bpf_alloc_cold               4.86 us        5.02 us
+      bpf_alloc_warm               3.62 us        3.54 us
+      bpf_alloc_sparse_512         4.94 us        4.88 us
+      bpf_alloc_dense_512          3.59 us        3.32 us
 
+    test_vmalloc (1M iterations)
+      fix_size_alloc_test          7.01-7.36 s    7.19-7.37 s
+      full_fit_alloc_test          7.71-7.93 s    7.66-7.80 s
 
-Right. v5 will speak of removing the channel of a queue.
+The patched guest retains about 1 GiB of free memory after creating
+16 arenas.
 
+Tested on x86-64 KVM with KASAN KUnit (lockdep enabled), BPF arena
+selftests, lib/test_vmalloc.ko, and allocation fault injection.
+Build-tested on x86-64, arm64, riscv, s390, arm and UML.
 
+Non-x86 runtime testing, sparse and smatch remain outstanding.
 
-> [Severity: Low]
-> Is this caveat really specific to GTP-U filters?
-> 
-> The commit message calls it "what happens to such a filter when its queue
-> goes away", and it sits right after the GTP-U paragraph. But the behaviour
-> seems to come from the mlx5 skbedit queue_mapping offload in "net/mlx5e:
-> TC, offload RX queue mapping in NIC flows". There, the direct RQT of an
-> inactive channel points to the drop RQ, and nothing tracks the queues of
-> TC rules.
-> 
-> That would make it apply to every mlx5 RX queue_mapping rule, whatever the
-> rule matches on. Would it fit better under item 2 ("TC filter with action
-> skbedit queue_mapping $rx_qid selects a receive queue")?
+Parts of the implementation, tests and validation scripts were drafted
+with an AI coding assistant and verified locally.
 
+---
+Enzo Venturi (4):
+      kasan: support shared vmalloc shadow pages
+      mm/vmalloc: use shared shadow for sparse areas
+      kasan: test shared vmalloc shadow
+      selftests/bpf: test arenas with shared KASAN shadow
 
-No, it is not. v5 will move it under item 2.
+ Documentation/dev-tools/kasan.rst                  |  19 +
+ include/linux/kasan.h                              |  66 ++++
+ include/linux/vmalloc.h                            |  15 +-
+ mm/kasan/kasan_test_c.c                            | 424 +++++++++++++++++++++
+ mm/kasan/shadow.c                                  | 262 ++++++++++++-
+ mm/vmalloc.c                                       |  61 ++-
+ .../selftests/bpf/prog_tests/arena_shadow.c        | 118 ++++++
+ tools/testing/selftests/bpf/progs/arena_shadow.c   |  66 ++++
+ 8 files changed, 1019 insertions(+), 12 deletions(-)
+---
+base-commit: 54e3802a0d7f58b8f0c0a79a58d01814961da899
+change-id: 20261213-kasan-sparse-shadow-b71afd3e8382
 
-
-
-> That commit also describes a second case: "A channel change racing with
-> the range check of a new rule has the same result." Should that case be
-> documented here too? ethtool -L is not refused when TC rules exist, so the
-> traffic loss is silent in both cases.
-> 
-
-
-The sentence covers it. A rule that races with the channel change points
-at a channel that goes away.
+Best regards,
+--  
+Enzo Venturi <rx@enzoventuri.com>
 
 
