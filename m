@@ -1,97 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797190770;
-	b=1+lgRbvX/NRJSrQQWXlMpn01lambQ/iZgjcwDl1VA2oT83N+kpbdCeW0igqyBHpVMCPJ
-	 rctCav+GkXBLbVbbmhmi83KpegcwEW7iWRGSGoodrZM1vM6Y2tlpDZMlt3UCStq6af6Ws
-	 rgOvbCub3qyU+6pJGGXgUEoJniU777RJ4W1VyCr6S8QTWK3g69TSl6H9zA+rGObVxDydb
-	 8l1xrTwQJjw/nQGfZMGoabEGUee3rWQLC1OXCcbDjM7wu2MvnZQtx5m4S8A0tGT2mK/cy
-	 dRkcjwWvAEkZKuosNCGrPm59bzXejWNZ6F8K4hm/yrM6ODBqgMbDcVLYAGup4ySdz8g==
+	t=1797192974;
+	b=pS1KPswM/cVx0No1ktitU0u6aJcJvQ9XDRLTOu8ThmW+nMk08xSobLoQ+tGgsklQK7uu
+	 oD7pw/7yJvHxh9mFayms2MHAxYZGHr9ably+kyJx2hJirNLK/jJziGxDo/T7okEb+Gf4d
+	 HJblToSDw6a0ObZVtncATiNL3FBWDFDwanjk0XIWOg+e89hiYC0xTKvm8VHwPX9oqxk09
+	 OnXdhI33atmhmGhGsMButzSVZxNx0uGQ4jKC84rCY6zifSJHaeKFefcnmEDn2QmywWA0y
+	 Juu0LUPaWtJLWSNqe71Tnct/YmwcJBV2DndilyPoqwMV8Z2HP3LbYZD72utEsJOBD1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797190770;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=5CNVqJaNFgqyZKoENF6vsSMT0l8PKOuvffTWwzdVD8k=;
-	b=ATmI0k1RP4KwPMg7wrKvPOAENO1K61mHyLG1/njY9td6uk4azElkW48KLSfbvz+dEbzZ
-	 2sqxeuq6wW94CsUr5xfivWOxDvtrEJCWt0cirKXrtYLqhh4U8vBGLKoUa3XUpove63c47
-	 6JAiH7JPoCFJrPhBGsj7jfQjcK7xWp4EaeKn+1FcSTsCthdIsuNwAqa6fBDY0Ay1+An+R
-	 ZrdcISHXdfZAnBXmD8OJp62RHtf7TMsmE3FJ4MVA8ff9DVOtlCscQNu4Vi4GIqcun9HaK
-	 2mN6EwJ6xIdHymjCMYNJJHb+cZ6iKHyGInj1qKrWG92mprIU00Hh2ZmMhB9PC5EZrjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797192974;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=UYLQWlU8B4XIkYEDMU6Dkj96Zml9aBn/frxf8A8mOW4=;
+	b=MbLzvc1selGS63/dJv0RVuglLXPXR9S87VZMvQd+4Btg8WwjojVEIgk0ZoS1yenLvW0e
+	 4EzeKwB15XTMK7FBy37Bp+/U83OJ8OX2CaLtYS8/xUIuhOayRi8yo/veNIuA7WIZnvGp3
+	 bONxrmTOVPYKCQQ2uPfy/rE4YO/VHZW/fXX3oRVSgaI/2mp4EdvDd0ZElwiiBwtSXn4/D
+	 +bttTlcXCdBzOlOdd9KV9giInRiKaN4tuuSQbN5oXR3bYb7ytRjn30ecZrQbquy07Ufry
+	 mLDBR3U72cfDmGh3kxDz13mgeb0ST88gedBQ7rjhonff+yXzO+Mj+raqafIPBeoYlSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OpYoG3w7;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDCMCN+Q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD6F606A339
-	for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 19:39:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBD6F606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3E39606A31D;
+	Sun, 13 Dec 2026 20:16:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OpYoG3w7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797190768;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5CNVqJaNFgqyZKoENF6vsSMT0l8PKOuvffTWwzdVD8k=;
-	b=OpYoG3w7OU/pPanZ0YAjLf/3tJ0n5ubhcXByhNUS1DVSiPSjhIJ5OkBARHlDh1wWE0S+hs
-	ScZzb4d5es61DCUJ6F1HOrju+Ra65GHKlE8nk8VvSOZDIJFtgp3+p7LXQtWiX75/VSqp+f
-	VBJqUSr4v0ECV2FmbDkJr5OAcAsXkTs=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-650-OECL14ESMBuvIB9v2vCxGw-1; Sun,
- 13 Dec 2026 19:39:22 +0000
-X-MC-Unique: OECL14ESMBuvIB9v2vCxGw-1
-X-Mimecast-MFC-AGG-ID: OECL14ESMBuvIB9v2vCxGw_1797190760
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 507671800473;
-	Sun, 13 Dec 2026 19:39:18 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id B89B7421;
-	Sun, 13 Dec 2026 19:39:10 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Sun, 13 Dec 2026 20:39:18 +0100 (CET)
-Date: Sun, 13 Dec 2026 20:39:09 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: ZHANG Zhengyi <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>,
-	David Laight <david.laight.linux@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"x86@kernel.org" <x86@kernel.org>, "H. Peter Anvin" <hpa@zytor.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Shuah Khan <shuah@kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-trace-kernel@vger.kernel.org" <linux-trace-kernel@vger.kernel.org>,
-	"bpf@vger.kernel.org" <bpf@vger.kernel.org>,
-	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH 0/2] uprobes/x86: Emulate ENDBR as NOP
-Message-ID: <ax70Xfpy41pA5Iom@redhat.com>
-References: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
- <20261213102315.73cf36b3@pumpkin>
- <OS7P286MB7762220945023E9A2207F47D98512@OS7P286MB7762.JPNP286.PROD.OUTLOOK.COM>
- <undine-1797178572571097212-cb9a69d0d3916ce4@undined.local>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDCMCN+Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D36161F00936;
+	Sun, 13 Dec 2026 20:16:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797192973;
+	bh=UYLQWlU8B4XIkYEDMU6Dkj96Zml9aBn/frxf8A8mOW4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MDCMCN+Qzou9UCRkGkg+yYRdg2EBgzsaRX/VE99/3dwjfgjmb4i5zHQvVW3DRgDam
+	 xlYg4iPOElEh/cnLWws0GhBLTivMW/BjR7xZ+5cUxr8wD8X40+CjdqmBpezsYsSIR0
+	 /QCKSN4cN2SyDS6JnJ5uj7ZULWs1EP3W0IxYL96w/urvXi5buQ25/rXPZE4R3sXd8a
+	 NoQRuljVmb/MeJM17x0s+ylEjj9GTbI9UQWn1/6GsHhPojxFUS++h5t1mybexxnOSy
+	 4peztLfDoeRbT6BJSrbJhG10/y2wW8jhJf1dl0Bo+BPgE+ekwMWWA+X5F7O1ANi/kI
+	 I9KU8oC/dRB+A==
+Date: Sun, 13 Dec 2026 20:16:08 +0000
+From: Will Deacon <will@kernel.org>
+To: =?iso-8859-1?Q?Iv=E1n?= Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Brown <broonie@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/1] selftests/arm64: GCS must survive io_uring SQPOLL
+ worker exit
+Message-ID: <ax79COjyauYh-aWI@willie-the-truck>
+References: <179330742036.2531571.12603232226357262067.b4-ty@b4>
+ <20261030170046.439736-1-ivanrwcm25@gmail.com>
+ <20261030170046.439736-2-ivanrwcm25@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -101,22 +63,32 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <undine-1797178572571097212-cb9a69d0d3916ce4@undined.local>
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261030170046.439736-2-ivanrwcm25@gmail.com>
 
-On 12/14, Masami Hiramatsu (Google) wrote:
->
-> We can just reject probing on ENDBR, and improve userspace tools to point
-> it to the next instruction. That is another way. Note that the reason why
-> I made kprobes to move the probe address automatically, is that the kernel
-> already knows the function boundary. In uprobes, we don't know actual
-> function boundary in the kernel, this means we are not sure where is the
-> actual next instruction. So it seems better here to make the user-space
-> analysis tools smarter.
+On Fri, Oct 30, 2026 at 02:00:46PM -0300, Iván Ezequiel Rodriguez wrote:
+> SQPOLL threads are create_io_thread() workers (args->fn + CLONE_VM).
+> They inherit GCS tracking via arch_dup_task_struct(); without
+> gcs_reset_thread() their exit runs gcs_free() on the parent's stack.
+> 
+> Create a SQPOLL ring, wait for iou-sqp-* to appear and leave
+> /proc/self/task (close only queues async teardown), then check the
+> parent ss VMA count is unchanged. QEMU: pass with the reset, SIGSEGV
+> without it.
+> 
+> Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+> ---
+>  tools/testing/selftests/arm64/gcs/Makefile    |   2 +-
+>  .../selftests/arm64/gcs/gcs-uring-worker.c    | 254 ++++++++++++++++++
+>  2 files changed, 255 insertions(+), 1 deletion(-)
+>  create mode 100644 tools/testing/selftests/arm64/gcs/gcs-uring-worker.c
 
-IMO, this seems like the only sane option.
 
-Oleg.
+I couldn't persuade b4 to extract this from the thread, but I've picked
+it up in the arm64 tree.
 
+Thanks,
+
+Will
