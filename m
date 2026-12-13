@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797163631;
-	b=1Q0DOs7YZlKJsdFQCR/BdJjUGHe2nEiUMMGvteCkWL0hK0sPBTwtoI1fUVaxtmsgEupe
-	 7Xa5oBXlezW2qR1nCZCcZs23Lvpw/DW+bEdBW5WnnC162VIjtXicF+4e6HGwTVkF49ZL4
-	 8XtA1WO+SJJE9x7atRyfY6LaPcwRgjG5wl1mX9d7Q1QuXUbndfEDxe2uA9q2C7XrekDY/
-	 4iAYNLk19aHIeyBo50a1S9+zO2SurcvO1H9Ua3jvims6cff1+vkxOf2T02ndgR7dmL0UV
-	 dWVSD2ZbApLXONSkp21xG7F3dQpznNFqdViJ1HYO4wZ8W3wXulDRX/okpNYCpdhyWIQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797163631;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797166370;
+	b=VVZQ9JZ5CNvIikp9EkJqUqJLzZnKNESf/0ZjNnWAtV+YmAn4DYx1mbs4i50a257alosR
+	 ewD3XUROGjIPLQ1RENqknNZ/+ecVoV9Lb+LCBoSXBAOxtakZszXymSVDsweyiiUOO1BVv
+	 mo4aQhX/46V3YF3tR2CskdNa91jf6l53qlKo2JYj6StmlP81cOMkUB9ILBvuCHmmLPdCq
+	 w1WSr6BZUPnoA7I5ddsybg+nj7faGRan1/obNkfcKxrU+hTPDtv1+RWazNBsrN4AyTw6F
+	 F0Y2Az5E0k7K43UoRoud8tGjXDfo98CFVEStVyo1HTQGI0sP+zI4ctFQx7WsDUtqVbw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797166370;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZgZXxEa9mJNU2lTXHKCtbocLwdXcyF39s7VlT0zSaTI=;
-	b=yE26QJFiL5r/S4/LU7kp3q2K3LVtn8548VLYgOFF4ANYL9JCdEAGk7mCjfy+aWK/r6UM
-	 i3BE+sa49TSYorUivY43od5D9mlxo4sOyIgRq/dCLpEu15SiTeEOEWLBpR+EwTicvJ3I1
-	 AqxNJpkHVaMBpyVc0nhOO8GNwpAFWR1DGFt63imprS7lho2zkBiVQ9l/6ET21aPPExQQ6
-	 JzW20b1wAcDttgYG6bPFxis3IbXtG5V8jVgMMnSrRkp3+qvpTD67KJa2jpLkz+JKXxUAy
-	 veChDS93FmF/kvyozXjF+ctOycSV1HiTBy496o8pkpLADRCZwQ9vgrKlh9zZf5y1uZw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=yAaouocY;
-	arc=none smtp.remote-ip=209.85.222.177
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=tRcaHbmLHmqENz0GHCPX0ZGp0w+1BYW+bCkyflGaZuU=;
+	b=mxMvm2NRr6EpS45nh106lbtor4P6DwaGwiJoxYl7OBDKaWNRM0X4IlOeTMygziFT/xL0
+	 qfPX3FVrvPtJtal+kOURjySVVuWBPPTp2M9ZTv71klokRUZIQHn4P3aFl1IGMv5NL8t+W
+	 Cdc0RhkkWPJPpZxOaO77pSwdnX25XQZ0ExRKAbl/R+YXkMYiwhRaNcFHK+H2itkpwrJgK
+	 NCJKeIZ0qSePueO+RzQQ7O4aiHVjuxLBQ5mWtzk3YLbplp1ySBCBXkCR1/Ph9fmUSnu6T
+	 XNzbyTOpVm9ptuvO1R7eE0Qrs5kWkkfJMzrjmnvQCxIoPJErsPEkjGTlc1pydwB2Ysw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f0JBVL4O;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D262A606A327
-	for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 12:07:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D262A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E739606A327
+	for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 12:52:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E739606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=yAaouocY
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94c3441515fso48133185a.0
-        for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 04:07:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f0JBVL4O
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b5f67966adso20041587b3.3
+        for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 04:52:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797166369; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IVPqui9uVt6WAs+cEm5+3Y+pDcpFlHog18fhRor1p9Ye57Q/VnFnoK3gz/QfMnQI8v
+         7e0wH12CBLtPCmpZhh+BYWGzTGDNRX+sLoscH+lf70PYOkkYWhTjMzOwRDV1smuL5cKA
+         ANgXEheCv8t2yG6dfQUUy2y8hyKyzuapGeUWCGtAQUDOeCT8nC+IfifEkNENvAdYqLvz
+         twkPLByEnQBBWGnhhgGCSbLkvd5gbCyPq7EFkvDiQCuxW2NHikq7zipUsyHWElVIKtr7
+         2kOZYEVAXHwUkv7oJE58AMnHbKqpCBfPZgf2wj+80ErRK5ORpjNGgTlSdRT2C9uJ7qUH
+         VWyA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tRcaHbmLHmqENz0GHCPX0ZGp0w+1BYW+bCkyflGaZuU=;
+        fh=1DydLFhsIkxlMb1XlFWSXviA6AqQ0w9yQFBg1cp7EMA=;
+        b=S7674PJLF/giHvXp7xckcY6WZH1jVc7lkG0AdBtwqjbpkMGhEZvbZA8OXlay5G5y2n
+         fgJV0kCfpVx0y6waFC1NJaoFTdpHA6uualJpRQCVn9ACey3fHZlBCTrQc5Osm86K/1Yd
+         WP0HjYfNslhmC3GsDzmo0mP2F26f7EKpxhk7RbwwoF25YEtrFDLKA0VoFVmi+1JjWB1G
+         Lo2sqRGTVW+BlS4GQ+l00r3cZt9ILfxhSH/HVCockh42lx20Cg1ytx8k7FzDL9X+TzNe
+         AtsKYXucNnMgFNmYjtKCaCypPdEcUoXqAXXxgvWmO1OvFT8KgT8G8PZph8FQzdC2oJRk
+         8k8g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797163630; x=1797768430; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZgZXxEa9mJNU2lTXHKCtbocLwdXcyF39s7VlT0zSaTI=;
-        b=yAaouocYppWlHNhMc9wcqL7SfjDqsWTshGDCJX6AqoxDLS1aIvX3fkW5TAHz3xbU2S
-         YXBLOzQeB0xYQMYaxwVt/dOE7kQaVP4ct+bw1BusUbKVrBvxepK9Qd3kdb98/opEotly
-         PIIIJwjGzWt6Yr2RAYgPOEDeHGwovz5KKondw=
+        d=gmail.com; s=20260707; t=1797166369; x=1797771169; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tRcaHbmLHmqENz0GHCPX0ZGp0w+1BYW+bCkyflGaZuU=;
+        b=f0JBVL4OMxpwj+Y0SYcn8bdZpChfFkRcaYk3dGHcB48dusbYPKCZdx1F+ok7ZXuaQw
+         ExJVrpNj8b7rttwl1PCtppekLcDBxOB8iIlS83iXq5rp1+HgNoGiWY7xGsrYLjgmQ/+G
+         MYMLgjnFWzokQJf0LQh7v182kdlAjOrDA5DRB4QE2DPQhMblmDRPjalWf5mLXrFVrfxQ
+         U3xN4aEK1mQe3+swRmCgm//RWSLI3oofihSoP1lef8XFdPxfKIMvXHvj0hSB1e6Yxoft
+         5kQSmK594CNf7LB2nFZlykvhzfF6KQs/F99zfJifUO8KNxX6rFCHeUBHVSbypvVRyKvg
+         o2pg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797163630; x=1797768430;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZgZXxEa9mJNU2lTXHKCtbocLwdXcyF39s7VlT0zSaTI=;
-        b=Y/TFRpEliD2Z5PdLn27GanW/oROriiefn+Odbzz/TUsQ6mS9tvrUKoW0urJzctkU+0
-         nGjPUQFqp9r5CEYkNul/HbcVf6aokItXhfKiYOzGMS5X8Y8UjqSKagOl1pCAjoykV96E
-         f6n+ZbO4excT123ZFNF+qW889IO236JGPmR/n4ebpFF43jFY5NXFMl8mhDD+4IdUUnHG
-         FXOUO4aqjL0CAQvJLhv7W6KCEl1qo+aH5kLOoCg7ndUI12u0eDrqMAqiW9pI9GeuZMQ0
-         eJcnBSUGoRC5ExgTml4EMqtNnmwrCiscJOdmrdr9osT2juHNQGXuCFUXcgajg1E6vl1Z
-         a7nw==
-X-Forwarded-Encrypted: i=1; AL+hErEVs5vvCASYaANeJ10FXEKak/wERmpzheEAGiHwk9+ZdXPVIQ71a/3MsIKdJ/wyclfHyMGjJifY2tvejDh3oHs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Cde5tRTHFCQ4CKrd+Fwrmy59zqiUxJlZnR52O2oNha28bwJt+
-	5oxMkBLHa97V1slr6hVB0xeu0tDM3o+iOfL53yzV+4zFOMgBOoRtaEjXkHBn+/fOGg==
-X-Gm-Gg: AZFdTZd3N2QW+bKD+EfqaPOpai49s5QEbGX7+lK4zH0pxksgFqwp9M7Zm+lRvGbdxjM
-	Ou7hAWgmIqXYqDb9qJ5SRj8KpgwkeXZFZFYBlyoVwgo6F76TfeF99Ps42lWqakgx2Ny1q6crbfW
-	g2PhalrojdACuY6etDgKwp04KQnEpSWMQ2VYNoWImCdRbkUEPY0/8jpTfn/cb79dMaBS3OC++G9
-	JK4YS2wPJ/2yImWBx51k0echpIv8t8c7I/VqQhQoRimhwBxxv3DKQMWc+1IBMpui2sz/Zzs7JbK
-	CJZHIjUC/0IBUw8XdmIkBa81kUMrjozfRUdgOA+VglUN9DgqxWb58/mmCObRKbm6TBijDPOIIjM
-	bGb+dNJeoz7pQj1amTrbISIdrIo7eQ8eCIXcgWDJpxqyZT4jMhPfBWfOi4+2+b0tBxFttHoi/jE
-	o0NdAG5I9Gfx3VXwerBciG+b4YWvgdF308lq7MDZ0b51AhBqjKbmYC3NtnoUsfo+9sjos6jJted
-	sT4dzx9F88YQLYWcCD20cRqAyU1yDMlQsZUY3uluNK5+9vK2amvRzLQmpbLk+xUA14+PI19V6FL
-	sr3rU66P9Rsc4J/MHApxRpwCLhQpOmqdk/QgeR7M8oLyoihMyAw8jF4yQmhkBDaJClcC/0W7A0p
-	TXFQrb9DcEcxjVqdVQZAPlFzEZ3VfbnyYIo05wuQ2dhmfflRhKe/qB1Xt6wEci2m6Gsu8TXthTj
-	t+pXr7YyTUIRdj7Xef14A74Ok0obkxaKrv+1r8zkLJQ8oPDcpCOKQtnBaJsOiRNKk=
-X-Received: by 2002:a05:620a:1a18:b0:93e:618f:8127 with SMTP id af79cd13be357-94af85aff05mr795039585a.8.1797163629770;
-        Sun, 13 Dec 2026 04:07:09 -0800 (PST)
-Received: from tg.tail33bf8.ts.net (bras-base-kntaon1621w-grc-19-174-94-28-232.dsl.bell.ca. [174.94.28.232])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c27323300sm139727685a.23.2026.12.13.04.07.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:07:07 -0800 (PST)
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-To: netdev@vger.kernel.org
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	linux-kselftest@vger.kernel.org,
-	Shuah Khan <shuah@kernel.org>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Victor Nogueira <victor@mojatatu.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [RFC PATCH net-next 2/2] selftests: netdevsim: exercise the modelled transmit ring
-Date: Sun, 13 Dec 2026 07:06:44 -0500
-Message-ID: <netdevsim_tx_ring_model.v1.r0.20261213064947-2@mojatatu.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <netdevsim_tx_ring_model.v1.r0.20261213064947@mojatatu.com>
-References: <netdevsim_tx_ring_model.v1.r0.20261213064947@mojatatu.com>
+        d=1e100.net; s=20260707; t=1797166369; x=1797771169;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tRcaHbmLHmqENz0GHCPX0ZGp0w+1BYW+bCkyflGaZuU=;
+        b=Uz2vfnT8jgg7zht0JaN4ybPLoCzs8sdQKvzwtLS9I/ummQJwY2l1PJcTI4px51IrSC
+         Kz6dyaMUE/CweUeRJQiZNaTwWuQJEdfxbUR/f31LuqrfUy7C+5AipER7zse5XsXoFlYj
+         k78t8TXdl19Sru+AWZuaZLT+lCcG4A9JhbbpNyqMg6jZN3j7w4vro2qESGXP63kG3+EZ
+         v89eMeib1AvbIVripyZrGmEMlQi6Iu9HlR3P75iXptQZuGEQosd7WceBCq9Y6TPGlIrr
+         rS5Y159S7r/+s5TibFrRS8BiDBGDest4MAwSN8ZpqujrqjuGNmqc8rEzqIPXSLgoglHV
+         PD0Q==
+X-Forwarded-Encrypted: i=1; AL+hErEznQRsmaUXd8pF67S7qUPIiuk8h0c4PEaXw3DYJlcV19FOAGIw2g2gT63aGPu/34lR1+wZGLV69YAj5+k6M5Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEzhjI4v22CcmSETSCMNpAtBTHiI2LbCN31Cb9EV59xr8A3WAmw
+	xVyU2J/lQ3krcB4p4d1pmhsdr8Tr3MMVrOEP31axfotOCjkg9SqhGKWu0KyoQVAbj/Dg6rDtdWz
+	v/RqbPBp1l/qA10Aw/i4F/Wjex1NiVJs=
+X-Gm-Gg: AZFdTZce8Yvpbpz6m7YNILVbO/jLBOFaSZe5+mfNdDEuRLlMp3QzW1DS1NUfLX/aidP
+	TSC6Qg+biBq/yDMrL8iBZRfECcZiTpAulsfBznIAMza7oV2ZNau40TDzsmVosPb03bp3fkfxSir
+	lTMu59ArIrWi0JuJQKAGZ/zt/fH6S82hIJLP6lu27PzF17H7L87wNjY2o4jU/3QwzdbpiRZYaCI
+	xGF40/s5YPQCxbCQvgBIihy1DqbYe2U+PQaq5wdYQVMYVzJvyd8s/EnjSn0Zlp6DOroa550Lh/k
+	je9pjpFe9x5Ywnmi+01gFD2cJmntrwULu7BMQh6y5oLyCjwl8jLC0NPEwf9Qjw6jx4S2//6CKJe
+	C16DCqRTq/ZPKknV8Bgo5z2gwbgO+WodzCSts9lU=
+X-Received: by 2002:a05:690c:6e83:b0:8b1:7346:f1a2 with SMTP id
+ 00721157ae682-8b7777fdce3mr13846567b3.28.1797166369171; Sun, 13 Dec 2026
+ 04:52:49 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,161 +104,93 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
+ <20261206182304.105150-4-prasanth.padarthi10@gmail.com> <20261207-tweed-excretion-df315bcd8634@spud>
+In-Reply-To: <20261207-tweed-excretion-df315bcd8634@spud>
+From: Prasanth <prasanth.padarthi10@gmail.com>
+Date: Sun, 13 Dec 2026 18:22:37 +0530
+X-Gm-Features: Aa3M54qsDsivLKZ0R-xL-YVMVH7-0PZvOcxsbCxCLVIlRlIdGLMngsm90yZaQ6c
+Message-ID: <CAMFFDGi3TQcu_hVQ14oGzUjPEU4JUwvaz25jfQLXvvHeT=_2zw@mail.gmail.com>
+Subject: Re: [RFC PATCH v1 3/6] dt-bindings: remoteproc: Add ASPEED AST2600 SSP
+To: Conor Dooley <conor@kernel.org>
+Cc: linux-remoteproc@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>, 
+	Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Ryan Chen <ryan_chen@aspeedtech.com>, 
+	Billy Tsai <billy_tsai@aspeedtech.com>, Shuah Khan <shuah@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Fill a small ring and check that the queue stops and the qdisc holds the
-excess, drive completions and check that the qdisc drains, then force
-NETDEV_TX_BUSY and check that the skb is requeued rather than dropped and
-is delivered once the ring drains.
+You're right. The RFC driver doesn't use aspeed,scu to control the
+SSP. I included it for the planned reset and DDR-window setup, which
+is still gated on confirming when outstanding SSP DDR transactions
+have completed or been canceled. I'll defer the required property
+until the driver uses it for that sequence.
 
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
----
- .../selftests/drivers/net/netdevsim/Makefile  |   1 +
- .../drivers/net/netdevsim/tx-ring.sh          | 123 ++++++++++++++++++
- 2 files changed, 124 insertions(+)
- create mode 100755 tools/testing/selftests/drivers/net/netdevsim/tx-ring.sh
-
-diff --git a/tools/testing/selftests/drivers/net/netdevsim/Makefile b/tools/testing/selftests/drivers/net/netdevsim/Makefile
-index bb90fe89d9a1..4b77a2adf669 100644
---- a/tools/testing/selftests/drivers/net/netdevsim/Makefile
-+++ b/tools/testing/selftests/drivers/net/netdevsim/Makefile
-@@ -15,6 +15,7 @@ TEST_PROGS := \
- 	peer.sh \
- 	psample.sh \
- 	tc-mq-visibility.sh \
-+	tx-ring.sh \
- 	udp_tunnel_nic.sh \
- # end of TEST_PROGS
- 
-diff --git a/tools/testing/selftests/drivers/net/netdevsim/tx-ring.sh b/tools/testing/selftests/drivers/net/netdevsim/tx-ring.sh
-new file mode 100755
-index 000000000000..2dc8ecbc7382
---- /dev/null
-+++ b/tools/testing/selftests/drivers/net/netdevsim/tx-ring.sh
-@@ -0,0 +1,123 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Exercise netdevsim's modelled transmit ring: the queue stops when the
-+# modelled ring is full, the qdisc holds the excess, an explicitly written
-+# completion drains it, and a forced NETDEV_TX_BUSY is requeued (not dropped)
-+# and delivered later.
-+
-+source "$(dirname "$0")/../../../net/lib.sh"
-+
-+NETDEVSIM_PATH=/sys/bus/netdevsim
-+DEBUGFS_PATH=/sys/kernel/debug/netdevsim
-+DEV1_ID=$((256 + RANDOM % 256))
-+DEV2_ID=$((512 + RANDOM % 256))
-+DEV1=""
-+DEV2=""
-+RING=8
-+
-+modprobe netdevsim 2>/dev/null || true
-+
-+cleanup()
-+{
-+	[ -n "$DEV1" ] && tc qdisc del dev "$DEV1" root 2>/dev/null
-+	echo "$DEV1_ID" > "$NETDEVSIM_PATH/del_device" 2>/dev/null
-+	echo "$DEV2_ID" > "$NETDEVSIM_PATH/del_device" 2>/dev/null
-+}
-+trap cleanup EXIT
-+
-+qlen()
-+{
-+	tc -s qdisc show dev "$DEV1" | sed -n 's/.* backlog [0-9]*b \([0-9]*\)p.*/\1/p'
-+}
-+
-+send()
-+{
-+	local n=${1:-1}
-+	local i
-+
-+	for ((i = 0; i < n; i++)); do
-+		echo x > /dev/udp/10.10.0.2/9
-+	done
-+}
-+
-+drain()
-+{
-+	local i
-+
-+	for ((i = 0; i < 64; i++)); do
-+		[ "$(qlen)" -eq 0 ] && return 0
-+		echo "$RING" > "$DEBUGFS_PATH/netdevsim$DEV1_ID/ports/0/tx_complete"
-+		sleep 0.02
-+	done
-+
-+	[ "$(qlen)" -eq 0 ]
-+}
-+
-+port_name()
-+{
-+	local id=$1
-+	local name
-+	local i
-+
-+	# udev renames a new netdevsim port; the sysfs directory follows, so
-+	# wait for a name that actually exists under /sys/class/net.
-+	for ((i = 0; i < 20; i++)); do
-+		name=$(ls "$NETDEVSIM_PATH/devices/netdevsim$id/net/" 2>/dev/null | head -1)
-+		[ -n "$name" ] && [ -e "/sys/class/net/$name" ] && {
-+			echo "$name"
-+			return 0
-+		}
-+		sleep 0.1
-+	done
-+
-+	return 1
-+}
-+
-+echo "$DEV1_ID" > "$NETDEVSIM_PATH/new_device"
-+echo "$DEV2_ID" > "$NETDEVSIM_PATH/new_device"
-+check_err $? "failed to create the netdevsim devices"
-+
-+DEV1=$(port_name "$DEV1_ID")
-+DEV2=$(port_name "$DEV2_ID")
-+check_err $? "failed to find the netdevsim ports"
-+
-+exec {NETNS}</proc/self/ns/net
-+IF1=$(cat /sys/class/net/"$DEV1"/ifindex)
-+IF2=$(cat /sys/class/net/"$DEV2"/ifindex)
-+echo "$NETNS:$IF1 $NETNS:$IF2" > "$NETDEVSIM_PATH/link_device"
-+check_err $? "failed to link the netdevsim devices"
-+
-+ip link set dev "$DEV1" up
-+ip link set dev "$DEV2" up
-+ip addr add 10.10.0.1/24 dev "$DEV1"
-+ip neigh add 10.10.0.2 lladdr 02:11:22:33:44:55 dev "$DEV1" nud permanent
-+
-+tc qdisc add dev "$DEV1" root fq_codel limit 1000
-+check_err $? "failed to install the qdisc"
-+
-+ethtool -G "$DEV1" tx "$RING"
-+check_err $? "failed to set the tx ring size"
-+
-+# Fill the ring: the queue stops and the qdisc parks the excess.
-+send $((RING * 4))
-+sleep 0.2
-+[ "$(qlen)" -gt 0 ]
-+check_err $? "the qdisc parked nothing with a full ring"
-+
-+# Completions free slots; the qdisc drains as they appear.
-+drain
-+check_err $? "the ring did not drain after the completions"
-+
-+# A forced busy return leaves the skb to the qdisc, which requeues it.
-+echo 1 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/ports/0/tx_busy"
-+send 1
-+sleep 0.2
-+[ "$(qlen)" -ge 1 ]
-+check_err $? "a forced NETDEV_TX_BUSY did not requeue the skb"
-+
-+echo 0 > "$DEBUGFS_PATH/netdevsim$DEV1_ID/ports/0/tx_busy"
-+drain
-+check_err $? "the requeued skb did not drain"
-+
-+exit "$EXIT_STATUS"
--- 
-2.43.0
-
+On Tue, Dec 8, 2026 at 12:27=E2=80=AFAM Conor Dooley <conor@kernel.org> wro=
+te:
+>
+> On Sun, Dec 06, 2026 at 11:53:01PM +0530, Prasanth Kumar Padarthi wrote:
+> > Describe the SCU and reserved DDR resources required by the AST2600
+> > Secondary Service Processor. Keep the lab firmware layout and window
+> > size policy out of the binding.
+> >
+> > Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+> > ---
+> >  .../remoteproc/aspeed,ast2600-ssp.yaml        | 35 +++++++++++++++++++
+> >  1 file changed, 35 insertions(+)
+> >  create mode 100644 Documentation/devicetree/bindings/remoteproc/aspeed=
+,ast2600-ssp.yaml
+> >
+> > diff --git a/Documentation/devicetree/bindings/remoteproc/aspeed,ast260=
+0-ssp.yaml b/Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ss=
+p.yaml
+> > new file mode 100644
+> > index 000000000000..abc9496f022e
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp.y=
+aml
+> > @@ -0,0 +1,35 @@
+> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > +%YAML 1.2
+> > +---
+> > +$id: http://devicetree.org/schemas/remoteproc/aspeed,ast2600-ssp.yaml#
+> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > +
+> > +title: ASPEED AST2600 Secondary Service Processor
+> > +
+> > +maintainers:
+> > +  - Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+> > +
+> > +description:
+> > +  The AST2600 Secondary Service Processor is a Cortex-M3 core. The
+> > +  system control unit controls the core and configures its DDR window.
+> > +
+> > +properties:
+> > +  compatible:
+> > +    const: aspeed,ast2600-ssp
+> > +
+> > +  aspeed,scu:
+> > +    $ref: /schemas/types.yaml#/definitions/phandle
+> > +    description: Phandle to the AST2600 system control unit.
+>
+> This is listed as required, but has no user? Something is off there.
+>
+> > +
+> > +  memory-region:
+> > +    maxItems: 1
+> > +    description:
+> > +      Dedicated no-map DDR reservation for firmware and data. The DDR
+> > +      base must be aligned to 1 MiB.
+> > +
+> > +required:
+> > +  - compatible
+> > +  - aspeed,scu
+> > +  - memory-region
+> > +
+> > +additionalProperties: false
+> > --
+> > 2.47.3
+> >
