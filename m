@@ -1,103 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=173.37.142.91
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179590;
-	b=ccwcA7VesppzDCLIxoZUm5A8Y5sN/YY8uPRsU7GI6Worxv2TIhJZO8+ygUp5kEVNRwkt
-	 FC4VhHoI/9uYlw+RoFMtoFASn9wMR+5WOUN+9kY+n1UtXtSbgJgwldO/6IlPKuVWRtnQz
-	 WgdSdn/Pnd+Sujz77SWv2NmaVsel14W4/MEsFJBLEDzM+YvsSb4inBE+ucAGFoS9JJXoc
-	 C+Tepjxp2w8e1MneroltRHXgS1x5WUSOdGi/zBM5LFqYbuHH3dW5G5cGXljWeZaNtkQ+m
-	 RvvKyFN60G55m/S9AfFsG8mbnyxCAy5w3Ah8eJzvYdaYJg71EvmYF4FMZvWfq28/KgA==
+	t=1797183683;
+	b=Hfpm7x5fFqTcWiM1qfYkKNPekO5syL53OWEI4DbO73BCfvVkfUTTv43fVgpAE0Qu+QWQ
+	 Lt7iWck+XJ7ksJ6dr13Kozp6V2IldEzLWKJE3sWREMPfzJiUpcp3IDBJwDZ5LlgkbHnzv
+	 gSZp5iw2mpyRnvcXKyr7E1COYMdxyJF8wZLmJS/rievgjYpLQFPej5LtHW047G3RmBE6s
+	 IKWX/DyaYxttrGvnR218uhdHphTsLB5AYrOYDI2T37VeIyirsdhb3T+nJAmoiOaJSkdYZ
+	 IoAaioECzmFmMQ/NjQrGD3Jl3rhcONgiTVKHw9ZRe+OzOmL/9GfK3L25Aa3YTO21BHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179590;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IPAS-Result:IronPort-Data:IronPort-HdrOrdr:X-Talos-CUID:
-	 X-Talos-MUID:X-IronPort-Anti-Spam-Filtered:X-IronPort-AV:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Outbound-Client-TLS:
-	 X-Outbound-SMTP-Client:X-Outbound-Node;
-	bh=+MQ30/lMErlzVKrRnMfjQysF+EKNiOsrlhw3YFQgNnU=;
-	b=LR8hPpnqEIcSnyhZKY1bwAVZfBT1jj5vnanQu6mP7PkZ42EvqUjrGKDC8Vvvet7Quve/
-	 Kc4iYxjRBi3FWHuMojWlBSK72z5V/uF6u/R0HNitO6oI6aulLcMHBRPFqnM2xuTt8stxf
-	 /xf63QKtaTM9RrjNQ6MJug+KOSlT7qs4QBN/Wcy1pXwjAE6S4g4EnsgRvUHX9eIVD5VA+
-	 /MLEFlzgnOyChUIrHIhJxgmi7po+snbmgthUQcZMtTZfSPJMomMj1fugFLKFZKIeD9zlo
-	 dsQCSNCskX4FMd2khJdCjBzpIs5WX00futNwWVOmrt7nfdQ3AMjSp7YyGGIsn1j4How==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797183683;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=GncPLU7OBkxncIEx7AemtUycQm/2fY/+Lw6oAk12PHs=;
+	b=zwi6wEMdQ28kY4Wh073VHJhTFIoTlayJpv8raM2xhSdwDiobfm9yMSts8Oz07zZCRyIz
+	 deMp3i0Yd6HmAOi18TmtvVTY9ONzn92gH9Y6tFWo9QzcVw/vJBRNXNWdp1DrIe+sfT9f5
+	 srUSb5itGZNN/apke7WzY16vl4pI0mQsqW4txCRKLsNHtdFDW+OPpKtYT4/8vkiQSEnI7
+	 cR4CEVsdqpJ4sxSs6tfCCU5JPPNqV6XMFi4m0eeQAfMV70GXim2Xt57h18ne3XV5FGiAu
+	 VdQSf7LMmKiWkrzxxqU1j9MYC1zPdXqQr3Ivom1XV5/1GxC5TwF9ALVj/JhbRT7hIPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cisco.com;
-	spf=pass smtp.mailfrom=cisco.com;
-	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b="fD/tRwZt";
-	arc=none smtp.remote-ip=173.37.142.91
-Received: from alln-iport-4.cisco.com (alln-iport-4.cisco.com [173.37.142.91])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=en3B4FQT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06016606A682;
-	Sun, 13 Dec 2026 16:33:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06016606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cisco.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cisco.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB56606A31D;
+	Sun, 13 Dec 2026 17:41:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=fD/tRwZt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=1147; q=dns/txt;
-  s=iport01; t=1797179590; x=1798389190;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=+MQ30/lMErlzVKrRnMfjQysF+EKNiOsrlhw3YFQgNnU=;
-  b=fD/tRwZt3OVE89J2nAA2sso8DS5xhnWAJkTAW5GMn59Zd/Q2mmEjWuPw
-   /9ZKaybd4rgcci7JqXQNOPArDJM5lnah2aMTVwvdyKcKqp1OXIxX6nBrA
-   MGNCiMl5CwB0TdUOrueOBGWcuRIZe11tW3LaBRF6B0Hi0LzYQm20i16TJ
-   Jvu+Wwhe7SFsOmnvmijtzqiLH7su19kf098wlzOgN43hs5tmx+yEtcggW
-   Wo84TK4zyOVy+PvpYOlbhLwr1kWqlj+mMrf25E6MQ29jANmcKA1pStGiz
-   XHoQMyu48sRp0sgfUwDB8YGTfO3DdK2QAwSzjP4T5oVExCiciaBl5CjLN
-   Q==;
-X-CSE-ConnectionGUID: 3xBBOMK0TNq1PVfs2IVWOw==
-X-CSE-MsgGUID: j4+Op+51SDOrwswksuHlgQ==
-X-IPAS-Result: =?us-ascii?q?A0BGAgBHyB5r/5UQJK1aglmCV4FVQ0mEWY9TgiGeLBSBa?=
- =?us-ascii?q?g8BAQEPUQQBAYUFAo4kAiY0CQ4BAgQDAgMBAQEBAQEBAQEBAQEKAQEFAQEBA?=
- =?us-ascii?q?gEHBYEOE4ZckBMCAQMjBFIQJQImAgJGEAYBEoMCgnUDuHN6fzOBAYR+2UuBa?=
- =?us-ascii?q?AELFAGBCi6FdIJuAYFyhAo7hEQnG4FJRIEVg2qEChULg3WCagSDHBKCVpdyC?=
- =?us-ascii?q?T+BAhwDWSwBVRMNCgsHBWNSMwMgCgsSEhgVAhQcARIPBBYyHXAMJxIpFy9YG?=
- =?us-ascii?q?wYFgRxzFAQTgRKBA1uBKyZdASGBBk6BKAIGgkqCAAIBRkEOB0VTCSVDEkckI?=
- =?us-ascii?q?ggSCQETGiwKgRo1PAkmPxUMZwgDGgVAAh8IAg0McjkQMBwkLwUXJjwbB4EMJ?=
- =?us-ascii?q?x0bFw4CKAYVIQuBCxoFB20HFycCGA1IESw3Bg8ZBD0BbgeVSIIucQGBDiZag?=
- =?us-ascii?q?RSXKEmNXWuhEYQtgWmgEjOEBJNmkwmZCCOCNqIHhGuBaDyBWTMaCBsVO4JnU?=
- =?us-ascii?q?xkPji4WHJMBAb8dJzI9AgcCBw4DC5FoEReBWAEB?=
-IronPort-Data: A9a23:kJzm86onQiVuNqeK/2PX3/XNoRBeBmKzZBIvgKrLsJaIsI4StFCzt
- garIBnTPPfcamPzet4jaYWwoUNS7J7Xyt81GgturHwxHy0U9+PIVI+TRqvS04x+DSFioGZPt
- Zh2hgzodZhsJpPkjk7zdOWn9T8sj/zgqoPUUIbsIjp2SRJvVBAvgBdin/9RqoNziLBVOSvV0
- T/Ji5OZYg7NNwJcaDpOtfvZ8Ug35pwehRtB1rAATaET1LPhvyF94KI3fcmZM3b+S49IKe+2L
- 86r5K255G7Q4yA2AdqjlLvhGmVSKlIFFVHT4pb+c/HKbilq/kTe4I5iXBYvQRs/ZwGyojxE4
- I4lWapc5useFvakdOw1C3G0GszlVEFM0OevzXOX6aR/w6BaGpfh660GMa04AWEX0r1nK0tp0
- N9AFBYUNyi9ifns4YyEbfY506zPLOGzVG8eknhkyTecCbMtRorOBvyQo9RZxzw3wMtJGJ4yZ
- eJANmEpN0qGOkMJYwtGYH49tL/Aan3XaDREqUmVpqof6GnIxws327/oWDbQUo3QGp8Kxh/G+
- Aoq+Uz7XlI9LJ/CkAGp1WiznfDMhj7bXI0rQejQGvlCxQf7KnYoIBEfS1a+ifWwlEO7X9VRN
- woS9zZGhbM++mSlSdz8VB21vjiBs3Y0RNtUF+A/4imCza3b5wvfDW8BJhZMZMEjvd07WRQp2
- 0WPktevAiZg2JWVTmiY7Z+XoCm0NCxTKnUNDQcHUAEMy9ruuoc+ilTIVNkLOLW1k9T1MTL92
- TaHqG45nbp7pccN27+24hPBji6gq4bhShMz4EPcXgqN9gpzaYikT5al5VjS8bBLK4PxZl2Au
- mUU3suT9uYDCbmTmyGXBuYABrek47CCKjK0qVpuGYQxsje29nqtYY1L/BlgK0pzdMUJYznkZ
- AnUoww5zJleIHenc4dpbI+rTccn167tEZLiTP+8UzZVSpF1cAnC+GRlYlSdmjm31kMtiqo4f
- 5ycdK5AEEonNEiu9xLuL8917FPh7ntWKb/7LXwj8yma7A==
-IronPort-HdrOrdr: A9a23:wFhvKq3dVaZ+r00hl2zEagqjBEQkLtp133Aq2lEZdPWaSL39qy
- nIppUmPH7P5gr5N0tMpTntAsO9qDbnhPxICOoqUotKIjOHhILAFugLhrcKgQeQeBEWndQw6U
- 4PSdkaNPTASXV3ksr+5hC1CJIDzMnvytHQuc7ui1pgUg1ubbht9ENCCgidGlBrXwUuP+teKH
- Pl3LshmxOQPVIKc8+8Gn4JG8LHp9HNidbaRCRuPW9e1OFL5gnYkoIT1HOjr2wjbw8=
-X-Talos-CUID: 9a23:xMq0pmG7xz1lOTp+qmI85GQ+PeUGKkH71S7oHUGjU0dXd5qKHAo=
-X-Talos-MUID: 9a23:l6UMkQSLF2MdQRXHRXTu2HJFLIQ1up+CL1oSiooFoNSkMSNJbmI=
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-AV: E=Sophos;i="6.29,98,1794873600"; 
-   d="scan'208";a="927270166"
-Received: from alln-l-core-12.cisco.com ([173.36.16.149])
-  by alln-iport-4.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 13 Dec 2026 16:32:43 +0000
-Received: from [127.0.0.1] (unknown [10.188.114.96])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by alln-l-core-12.cisco.com (Postfix) with ESMTPS id A72FC18000156;
-	Sun, 13 Dec 2026 16:32:41 +0000 (GMT)
-From: Satish Kharat <satishkh@cisco.com>
-Date: Sun, 13 Dec 2026 08:32:23 -0800
-Subject: [PATCH net-next v7 01/10] enic: hold the address list lock while
- resetting filter state
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=en3B4FQT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3401F01562;
+	Sun, 13 Dec 2026 17:41:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797183683;
+	bh=GncPLU7OBkxncIEx7AemtUycQm/2fY/+Lw6oAk12PHs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=en3B4FQTuFyGmmVS1GZa9RXu4zXaeuV/gdaNObY4LymES/esER4dldnNpGnSAQPjk
+	 1iwcqN2WGwRmx5W3fSBWRywZFGrhdtdSQsX3E+3qmETeRf84vUYpHWjEuldC85pGHw
+	 8gm6VSZ5XrOh2qVW3PiYnEUb3k26oht6qojvWLBui0V5rVpoGNkzcbe/qpORnuEzhK
+	 dn9Q9hcVcNGVSU+jSiA77ty4j4j6QU4B46fHfxcloFrmyxN6/Oi29/cTSEjDbu6jDH
+	 Vum9i9xLI0zpnKXm5f8k5mMYjXZx8gwviB8EvjOuWv2AHp1RycQrh7egW+czzXapG9
+	 yp8yQOh2f1Y7w==
+Subject: Re: [PATCH net-next v4 1/6] net/mlx5e: TC, offload RX queue mapping
+ in NIC flows
+From: netdev-bot+sashiko@kernel.org
+To: acassen@corp.free.fr
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ jhs@mojatatu.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, willemb@google.com, jianbol@nvidia.com,
+ donald.hunter@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
+ shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+Date: Sun, 13 Dec 2026 17:41:21 +0000
+Message-ID: <179718368185.3136.3779714325008982948@kernel.org>
+In-Reply-To: <20261209160921.274900-2-acassen@corp.free.fr>
+References: <20261209160921.274900-2-acassen@corp.free.fr>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -107,64 +68,153 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-1-242d103cf9dc@cisco.com>
-References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
-In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Sesidhar Baddela <sebaddel@cisco.com>, 
- Aravind Dhanasekaran <aradhana@cisco.com>, 
- Reese Faucette <rfaucett@cisco.com>, Stanislav Fomichev <sdf@fomichev.me>, 
- Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797179559; l=1156;
- i=satishkh@cisco.com; h=from:subject:message-id;
- bh=sw2Mkrv2utzQSjmaBNIrYHC92NwSPt7fSxqRF6nxwsA=;
- b=Ly24lNqE54od1624LAAa4WHBOSl+iUCIIQvGH5K/dx5vmYfZn3YecRkx+5GTyn9e3nH2fGaOD
- aNGO2FaczB6AIW0PXFZCgo1qPC4WJjNXeGudGzwV3osBZ/2jn2cW5Yz
-X-Developer-Key: i=satishkh@cisco.com; a=ed25519;
- pk=4BxbLoCGvHeIMH/PbpiNVx8/2IcTjFvqcr0AD8K6WLY=
-X-Outbound-Client-TLS: ANONYMOUS;unknown [10.188.114.96];TLSv1.3;TLS_AES_256_GCM_SHA384;256
-X-Outbound-SMTP-Client: 10.188.114.96, [10.188.114.96]
-X-Outbound-Node: alln-l-core-12.cisco.com
 
-Resetting the address lists changes the same synchronization state that
-the receive-mode callbacks use. Hold the netdev address list lock across
-the unsync and the filter count reset so a receive-mode update cannot
-observe partially reset driver state.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Codex split this locking change out of the VF mailbox recovery patch.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Signed-off-by: Satish Kharat <satishkh@cisco.com>
----
- drivers/net/ethernet/cisco/enic/enic_main.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/drivers/net/ethernet/cisco/enic/enic_main.c b/drivers/net/ethernet/cisco/enic/enic_main.c
-index dde9098357d1..a35ec6929f45 100644
---- a/drivers/net/ethernet/cisco/enic/enic_main.c
-+++ b/drivers/net/ethernet/cisco/enic/enic_main.c
-@@ -1038,12 +1038,13 @@ void enic_reset_addr_lists(struct enic *enic)
- {
- 	struct net_device *netdev = enic->netdev;
- 
-+	netif_addr_lock_bh(netdev);
- 	__dev_uc_unsync(netdev, NULL);
- 	__dev_mc_unsync(netdev, NULL);
--
- 	enic->mc_count = 0;
- 	enic->uc_count = 0;
- 	enic->flags = 0;
-+	netif_addr_unlock_bh(netdev);
- }
- 
- static int enic_set_mac_addr(struct net_device *netdev, char *addr)
+- [Medium] The commit note says 'num_channels never exceeds the maximum
+  channel count.
+- [Low] tc_act_can_offload_rx_queue()
+  (drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c:42)…
+
+--
+
+net/mlx5e: TC, offload RX queue mapping in NIC flows
+
+This patch adds offload of the tc skbedit queue_mapping action to mlx5e
+NIC flows. Matching traffic goes to the direct TIR of the selected
+channel, the same way ethtool steering rules do. The action must come last
+and cannot follow a terminating action.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
+> new file mode 100644
+> index 0000000000000..32598a2163009
+> --- /dev/null
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
+
+[ ... ]
+
+> +static bool
+> +tc_act_can_offload_rx_queue(struct mlx5e_tc_act_parse_state *parse_state,
+> +			    const struct flow_action_entry *act,
+> +			    int act_index,
+> +			    struct mlx5_flow_attr *attr)
+> +{
+> +	struct flow_action *flow_action = parse_state->flow_action;
+> +	struct netlink_ext_ack *extack = parse_state->extack;
+> +	struct mlx5e_tc_flow *flow = parse_state->flow;
+> +
+
+[ ... ]
+
+> +	if (act->rx_queue >= flow->priv->channels.params.num_channels) {
+
+[Severity: Low]
+Is it safe to read flow->priv->channels.params.num_channels here without
+a lock?
+
+mlx5e_setup_tc() registers the flower block with
+f->unlocked_driver_cb = true, so this path does not run under rtnl. It
+does not take priv->state_lock either.
+
+The writer is mlx5e_switch_priv_channels(). It copies the whole struct
+under state_lock and can roll the copy back:
+
+	priv->channels = *new_chs;
+	...
+	if (preactivate) {
+		err = preactivate(priv, context);
+		if (err) {
+			priv->channels = *old_chs;
+			goto out;
+		}
+	}
+
+Apart from the KCSAN data race report, the check can accept a rule against
+a channel count that never gets committed. Say ethtool -L moves from 4 to
+16 channels and then rolls back to 4 because preactivate failed. A rule
+with queue_mapping 10 could pass the check during that window. It would
+then point at the direct TIR of an inactive channel.
+
+The commit message covers a channel change that races with the check. It
+doesn't cover a count that is never committed. rtnl serializes ethtool
+ntuple rules against set_channels, but that doesn't apply here, and
+mlx5e_ethtool_set_channels() has no record of TC rx_queue rules.
+
+Would doing the check under priv->state_lock, or at least annotating the
+read, keep it consistent with the committed channel state?
+
+> +		NL_SET_ERR_MSG_MOD(extack, "RX queue index out of range");
+> +		return false;
+> +	}
+> +
+> +	return true;
+> +}
+> +
+> +static int
+> +tc_act_parse_rx_queue(struct mlx5e_tc_act_parse_state *parse_state,
+> +		      const struct flow_action_entry *act,
+> +		      struct mlx5e_priv *priv,
+> +		      struct mlx5_flow_attr *attr)
+> +{
+> +	attr->nic_attr->rx_tirn = mlx5e_rx_res_get_tirn_direct(priv->rx_res,
+> +							       act->rx_queue);
+
+[Severity: Medium]
+The notes below the commit message say:
+
+  num_channels never exceeds the maximum channel count. Any value read is
+  a valid bound for the direct TIRs.
+
+The commit message also says "The rule always points to a valid one."
+Does the code actually guarantee this?
+
+The range check in tc_act_can_offload_rx_queue() is the only bound on
+act->rx_queue. act_skbedit accepts any u16 queue_mapping, and
+tcf_skbedit_offload_act_setup() passes it through unchanged.
+
+mlx5e_rx_res_get_tirn_direct() does no bounds check of its own:
+
+	return mlx5e_tir_get_tirn(&res->channels[ix].direct_tir);
+
+and res->channels has only max_nch entries:
+
+	res->channels = kvzalloc_objs(*res->channels, res->max_nch);
+
+The bound comes from a plain lockless load of a u16. The whole-struct copy
+in mlx5e_switch_priv_channels() writes that u16. Such a copy usually
+compiles to a memcpy (rep movsb on x86 with FSRM), which doesn't promise to
+write the two bytes of num_channels atomically.
+
+Take max_nch == 256 (MLX5E_MAX_NUM_CHANNELS) and ethtool -L going from 256
+to 128 channels. A torn read could see 0x0180 (384).
+
+Could an rx_queue in the range 256 to 383 then pass the check? If so,
+tc_act_parse_rx_queue() would read past the end of res->channels[] and
+program a garbage TIR number as the rule destination.
+
+This depends on the compiler emitting a non-atomic write for
+num_channels. That hasn't been confirmed in generated code.
+
+Would it help to also bound act->rx_queue by
+mlx5e_rx_res_get_max_nch(priv->rx_res) or priv->max_nch, or to do the
+check under priv->state_lock? Either would remove the reliance on a
+lockless read that is never torn.
+
+> +	attr->action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
+> +
+> +	return 0;
+> +}
+
+[ ... ]
 
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209160921.274900-1-acassen%40corp.free.fr
