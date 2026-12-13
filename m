@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797136812;
-	b=0v620nuyNZm9E2DxixSXsVHPEY0pj+sb4wCfiIBDVd8FzE68peClkY0u1bL4/0GS/GLz
-	 NnCqq8SAUBQKfZ0tK4MEKDZjoTfx2UI3iEewfp6otIwXYaePMHJnLvuuE+jJ4L3yazXuk
-	 R1HKZn9Mfrule+zqFTLbPHycVFlkkxgztaOWcOLFNzrKykKCOxMt2lKyyYI3LRKNB8Dm6
-	 WPwSdyZU1OgVJFOZSt8BB+J+qKCvJ1Ch0m9EgmsNCEGaJf4K00dlLC+K6i5XuBCQO5ycE
-	 2aSC/tK52Qz7UTeYz5Mlzq0YyPttqjKg6bfMBK7eHr+gZHmsBg5lPqzwwxg2J5DD9WA==
+	t=1797136818;
+	b=bEcepHVMOcqDZPNg2ApnPgkNr1ED6D6bNas6EPWHdXI8KPss0Jx2SzL/RYe2ELYqyUvC
+	 2ZrLmiRbd/vDzd97S2bdq35TsfLrzb7ppDHhcYDO0M6JoDglHX2zf/MAUy8jNFlCP0G1C
+	 6FqmB/q7vCfY4+nHMM7+2lDoJqQdV8FbvXTDtwB5/yF3ZCJ5gucR5VMvQuOmtvSnUry4m
+	 p3AYB49AlrzCrG6GTAs10AYDG5UVcn0vPJBbH45zCrPjTZ55z+GHDoMZ/5gp5pn9M0Ph+
+	 ylWyu6JhXnHynpqoNUVUsZ+x6wR82mAHqU0/SBrjh3eV11wH1TPJ209Ul0S116HZF7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797136812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797136818;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=l9SVjuGOjkkZm4AZ7Kf6i9q6gHY++QH9sZ6W2bEuX7Q=;
-	b=35Lc/AX/hTihJvCWVxrgvKhOIHZDuQyjEZiv50LPHEnl7DpwUS/DEzpwKzRyt9sqUpZ7
-	 VshAIbCoROuPlkCnTgKwaQZgRZb67A1cT6l4LbUZVtDjsPJbampuASSJxNouUllsWfJ9t
-	 McAZsmpLsg0M2/sk2BLoWhcKhC01ChPLJtBP/acdG3zoRaZP2ikPnZspR8hKR5kpchW/B
-	 pCeQYFuEXyhV3vg/nSI6iSOupKReo2qTF1xZyGJO1SWJNNfYDCvWvzYaakmlR8s7FTbIJ
-	 s+c0btW7KPmawhURTwrbRBUHRWgU9WT4LHwXg9SSA745gqk7vUnwIZtlCdrZgQTcfCg==
+	bh=B5bECqylWVaBJLuYnFFbdhzj2Mcqr/2NYFRKiKTXl10=;
+	b=mFAL3xZS2NxKeV4O4OQbtWWoBLDIUBzZDpiAfLgOND/LVfNIqwIICUwtd35NMhb2XGCa
+	 /wlB02r7UMKRE0YnU6HfMFA8C9I1FPPKYX9faY3/5plde9sJSi10TfTknkK0UW9t1Nb4r
+	 8vFwPOxlOen4+V7NmROu5UW4gaeFqiWmrOCYI83QEixm9C1L28uBFSRl9QPFgCrTsU4Ai
+	 EsQugq2tcAWlJr4qG4kfZH690xD4L/g/KNqKxIhNhDyTBuxFUo0GtQ8bCk/RHUzj47A0i
+	 dWXBMdoTlYpjuUbQEEqYCuhFXcZzA3HX2eid/5wyBe2T8XpGVL05GvYxKo2awKR3C0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9CsRUSo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+He5FlB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF807606A68C;
-	Sun, 13 Dec 2026 04:40:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5DC606A327;
+	Sun, 13 Dec 2026 04:40:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9CsRUSo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0C331F01565;
-	Sun, 13 Dec 2026 04:40:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+He5FlB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0DEB1F01563;
+	Sun, 13 Dec 2026 04:40:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797136811;
-	bh=l9SVjuGOjkkZm4AZ7Kf6i9q6gHY++QH9sZ6W2bEuX7Q=;
+	s=k20260515; t=1797136817;
+	bh=B5bECqylWVaBJLuYnFFbdhzj2Mcqr/2NYFRKiKTXl10=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=d9CsRUSoeRBaTdq9RVYxVf6F1J1CFtuYY5Yj3Z5sZqVKq1Mw3YHAbp/qyqSrSrjPl
-	 r8rZ/2ctvJhac8f5D/lqjNrz+Ls/iOj0fbytgm1XkOT/bsFmHqPq3FNhZ8DibyBvCX
-	 +3Ls54YKA5OUIfuGichueicp1l55KjidbLB/4dVJie4vo2S158ESPXt8ul3nkogpLq
-	 ZoS6AeKlrsN0vR8ThYRO8tKvAs8TZEoXo9K91KBPdOi8x3fI0uK4rZ46JiSPupXc40
-	 aXGkT7eLwQ6zM3GJ/MFEb4EjNXPHvTPvCcwtUQYPFb/gFd2swjpCgQlwWjUvQPeYsG
-	 saR5HsS5hZivg==
+	b=C+He5FlBFW27HfqzOdCu32EAUTqOfJ4dxMFfCVI8iQ5LnFuXy/H3FhqRvNMhiekDf
+	 U7Ctcotw0f5TMi00gTb8ZLRfrsmMcY3w5EynL6pZGUelWUFBxOnITIdzR0uToVSMnd
+	 gF9gBlwACqjOSaUj6t2zyMQh5UTAJn5mBuqGkvul82aS4DF/3rHixLCDD6TvsB/VLN
+	 mxsAyWhFGXr7G+277IFrGUCBWJ694xlB9A4ZTAafZrCPRf2+xNis7Al/lEZXXlmysf
+	 CvL7o+l0oHu6+hNj9z7TBvYsBgrDwV2I0KSO5kLWDczMwQubZEwLLZaOR3dJGyzOdQ
+	 UfXdXmxn1PwRQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B0A3808236;
-	Sun, 13 Dec 2026 04:40:11 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B2B3808236;
+	Sun, 13 Dec 2026 04:40:17 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -54,39 +54,43 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] selftests: net: tcp_ao: test listen socket
- RST to
- a v4-mapped peer
+Subject: Re: [PATCH net-next 0/2] selftests: fib_nexthops: Reduce run time to
+ under a minute
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179713681015.1630761.2127162246201805690.git-patchwork-notify@kernel.org>
-Date: Sun, 13 Dec 2026 04:40:10 +0000
-References: <20261208103007.26866-1-dennylin0707@gmail.com>
-In-Reply-To: <20261208103007.26866-1-dennylin0707@gmail.com>
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- davem@davemloft.net, willemb@google.com, horms@kernel.org, shuah@kernel.org,
- 0x7f454c46@gmail.com, dsahern@kernel.org, rastislav.szabo@isovalent.com,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+ <179713681614.1630761.3094196528912540194.git-patchwork-notify@kernel.org>
+Date: Sun, 13 Dec 2026 04:40:16 +0000
+References: <20261210114219.2103883-1-idosch@nvidia.com>
+In-Reply-To: <20261210114219.2103883-1-idosch@nvidia.com>
+To: Ido Schimmel <idosch@nvidia.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ pabeni@redhat.com, edumazet@kernel.org, willemb@google.com,
+ dsahern@kernel.org, horms@kernel.org, shuah@kernel.org,
+ linux-kselftest@vger.kernel.org
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue,  8 Dec 2026 10:30:07 +0000 you wrote:
-> Test that a dual-stack listen socket replies with a signed RST to an
-> IPv4 segment from a peer whose key was added with a v4-mapped address.
+On Thu, 10 Dec 2026 13:42:17 +0200 you wrote:
+> The selftest takes over 20 minutes to complete, mainly because of the
+> 5 minute sleep in the four torture tests. It is therefore frustrating
+> to run as part of the development process and it also consumes valuable
+> time in the netdev CI.
 > 
-> Commit ef3e21c61baa ("net/tcp-ao: fix reset key lookup for IPv4 segments
-> on IPv6 listeners") fixed the key lookup for this RST, and a selftest
-> was suggested in its review [1].
+> Patch #1 reduces this sleep to 5 seconds while triggering the original
+> bugs these tests are meant to catch more reliably than before. This is
+> done by increasing the rate at which nexthop groups are replaced and
+> their members are deleted.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v2] selftests: net: tcp_ao: test listen socket RST to a v4-mapped peer
-    https://git.kernel.org/netdev/net-next/c/0ebcae705eb0
+  - [net-next,1/2] selftests: fib_nexthops: Reduce torture tests run time
+    https://git.kernel.org/netdev/net-next/c/8c6987ec61d6
+  - [net-next,2/2] selftests: fib_nexthops: Reduce FDB ageing test run time
+    https://git.kernel.org/netdev/net-next/c/2b514bc3e265
 
 You are awesome, thank you!
 -- 
