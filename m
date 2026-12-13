@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797183689;
-	b=OxDWiPd5Cm5QFWPmWq3zMsYbex+ZkKL0Br1DXSfYThpClMINVZZ3QsxQDQM9UATEzLlQ
-	 MEFTKjWjV4Pj1hWUbEaTrOag43RJh2OLEbeLtDdqUcI086de2jX5RefEh4TVBVj6EG1mf
-	 REy1+7HP/LYnjo8ehvz6noTSvPJ4LdwsQpe1fdqiJHIAxQhyfjXvZg4X0H1EH165WFmVO
-	 SQvxH2+ioUZn5z9doKiJwHen+wquGDpVNvzCStp5G+YRK1ze0JHn50HTtQnfi6cYvUGe7
-	 GU1ehNTsjWUxAUBgrBP3RhVxcZCvepiMoS4LOSgc0wn28vrtJR1nY6WgoxD1jOTSd/Q==
+	t=1797183685;
+	b=GIFkxIZ8TiFEpi5LTbJtYx7QhibkJhYJJmQQnIPikgqR+JO44Chy7qAE33P6f3ZrdfSm
+	 ucwqxxNd3NmGwbPHurjZ7d2HS67kDl2EntgRrHumzc4SjAmRG+mbMIjgPuebF0Pzd7Y1r
+	 8g5456dDWn+gWth0Du49luXMxm3DCVhX/G5F/w+Egi55lfxZ2P+jZCn6PxY/Aw2Q61qC3
+	 mUNsS0Q/TumlXNkOFAZFif6F3nwJi5xuFOBYfl5zHxRvUZWO1UzWMXtKbocxCFpVkKDBu
+	 Y9e40jTXtwOT2un5BfEtMS0AjuLhNhalRn+9eR3TDO/hJaGbMhgZoVCJb/cYIYCAh1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797183689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797183685;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=KKkfG/sE3QZh2nMiEELdLQgX9+0XyV+Xx6AxZ27Prak=;
-	b=xL7WOys8gIVlNFSXWKMtxnVErTbIJWZxYZm7H0vMS8WjLtJJPq1IFcDQg1Svoj1iHaE4
-	 lUNyh1IYoWnLSWRobzNhwbaZOl8dmserIyIYJizm3oOLVCdolSa4ftaFu3sq5OP2D1FNe
-	 89Z/lB1yk3a2TYOJKjM/u3gw6LCqoxx8odPS8k+NUPB/LQzbgwvWmn5BbgdKpn+uXOGs0
-	 8mCfQF+hYk6rXFFSV5dhqRtW8kyb8sx79YixMV4MnZBG47i3iKxFrw9s+7uHAHH3LoZGV
-	 aNb9WpvE+itT1kKJesQhi561RRb+zRBfedaOSK68R4Qu4F7xugaFSGd5Ze5iMsvhyPw==
+	bh=QFt84uBMHnupRLNTcQXmJbHJygz5cU4MiE9u3ipxM34=;
+	b=miRcX/g6BLN10v6Hi9o6UI0flftB7+jXtfFU9IdanUK2VJK5NXUkfd9U+TaJVsCJ80Oo
+	 79Z3pFtJGhKAGSKM8OGX3lLGVb2MMfppclDmDA9RStM43s6oLPluJ+YjQQLlAjKC1LMOY
+	 utu1EEesr/ar9zUacOX0advbhDCaK915C7Vd/TBgkpggcuauM7X1PHEWopRkzCu5Wq4I5
+	 Vu7lDAEU6mQBpmetHF6hw3BY3wiU1oDy6+NhbyLxPlYtPaCRmxJzP4SMB3E+dFtkbCdQ9
+	 RWEceoY0VVbLcrEgzJfqo5FWh+06UtxSZMSoOvx1620iQze1+6OVa8l5HMkgT5XLmcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR6qoVsU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2WYHxj7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9FCB606A32C;
-	Sun, 13 Dec 2026 17:41:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C81606A31D;
+	Sun, 13 Dec 2026 17:41:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR6qoVsU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C8001F01568;
-	Sun, 13 Dec 2026 17:41:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2WYHxj7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 331FB1F01566;
+	Sun, 13 Dec 2026 17:41:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797183689;
-	bh=KKkfG/sE3QZh2nMiEELdLQgX9+0XyV+Xx6AxZ27Prak=;
+	s=k20260515; t=1797183685;
+	bh=QFt84uBMHnupRLNTcQXmJbHJygz5cU4MiE9u3ipxM34=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JR6qoVsUBAcXPmb/UfRUTdfz1M9rRdV+7Vsu736YQExx/g2kGYvLtEivDXlmHeEgC
-	 wwcNh4Odb0ve/2Y7rr+jxkIs3RrpnjwEV5Lr3JiWjNOB5LSwwm70M+y5xMXMwHUsVi
-	 5ad7d3bvahLxmernBxqoxu8SNKL63BHaSlZsE3b9b7uFY5Pfbkbtqho8N+Ph5zCCmv
-	 tc4w2XNvQET9RKEj5XB7yB+42G3Ftq2hx5VgS9dlSmUZ5B3lYFDOf6HztF9aLLjuvu
-	 VG5WpDV+qXPwmF9C/VwWfOuaH88cSKZbIh/TBLgIT7srLxP4+Ybd8KKfJMDZmPiuAw
-	 oVEEY3IsJT9xw==
-Subject: Re: [PATCH net-next v4 6/6] docs: networking: describe GTP-U TEID
- partitioning in TC queue filtering
+	b=P2WYHxj71v+cj5DZyd2NMgCK7xvTCiSDoZLmabo/GoZ9zIyc9JCSIXjfLRZ4IIZDK
+	 +IXpPWJH4kxzAuWjGvr7NmWCeIZQGOK75y4FG+UG3BZOkYPaB+2N31bWPuY9tsAkWm
+	 p6Jj6hi79tnkFhVyQ03wioCA4s1wnABbc0WEl7knzRijkefwadU4KDVv9iCmqJR+/x
+	 J25Ubrzw+nICkCXydM5y9rUJ/XMfwppISfbMYuNucRoVjUEQvWW12PqimcsnJ1QM1F
+	 gCU4I4q9cVdENqt+pw62bRQmfSOR1bLiQmedxY2JaJA2uvM9+YtoHSnImaDG2Tg1zG
+	 jnGw/WR9mYqgQ==
+Subject: Re: [PATCH net-next v4 2/6] net: flow_dissector: add a GTP-U TEID key
 From: netdev-bot+sashiko@kernel.org
 To: acassen@corp.free.fr
 Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
@@ -52,10 +51,10 @@ Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
  rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
  shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Sun, 13 Dec 2026 17:41:27 +0000
-Message-ID: <179718368764.3136.5876449174719238814@kernel.org>
-In-Reply-To: <20261209160921.274900-7-acassen@corp.free.fr>
-References: <20261209160921.274900-7-acassen@corp.free.fr>
+Date: Sun, 13 Dec 2026 17:41:23 +0000
+Message-ID: <179718368375.3136.15203943544416167925@kernel.org>
+In-Reply-To: <20261209160921.274900-3-acassen@corp.free.fr>
+References: <20261209160921.274900-3-acassen@corp.free.fr>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -75,122 +74,121 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The new section in Documentation/networking/tc-queue-filters.rst
-  (lines 39-51) is in a driver-neutral document, but it presents GTP-U…
-- [Low] The closing caveat in Documentation/networking/tc-queue-
-  filters.rst (lines 53-54) reads 'Reducing the number of channels below…
-- [Low] docs: networking: off-by-one channel count wording for 0-based RX
-  queues
+- [Low] __skb_flow_dissect_gtpu() in net/core/flow_dissector.c accepts
+  any UDP packet sent to destination port 2152 as GTP-U.
 
 --
 
-docs: networking: describe GTP-U TEID partitioning in TC queue filtering
+net: flow_dissector: add a GTP-U TEID key
 
-This adds a section to tc-queue-filters.rst on GTP-U TEID partitioning.
-A flower filter with a masked gtpu_teid key and an skbedit queue_mapping
-action steers blocks of sessions to RX queues. The section also notes the
-UDP port 2152 requirement and says mlx5 drops such a filter's traffic
-while the channel count is below its queue.
+This commit adds a flow dissector key, FLOW_DISSECTOR_KEY_GTPU, that holds
+the GTP-U TEID. The new __skb_flow_dissect_gtpu() reads the TEID from the
+GTP-U header of UDP packets sent to destination port 2152. It also adds a
+flow_rule_match_gtpu() helper for drivers.
 
-> diff --git a/Documentation/networking/tc-queue-filters.rst b/Documentation/networking/tc-queue-filters.rst
-> index 6b417092276f6..c664dda417546 100644
-> --- a/Documentation/networking/tc-queue-filters.rst
-> +++ b/Documentation/networking/tc-queue-filters.rst
-> @@ -35,3 +35,20 @@ queues and/or a single queue are supported as below:
->     devices, TC filter directing traffic to a queue have higher
->     priority over flow director filter assigning a queue. The hash
->     filter has lowest priority.
+> diff --git a/include/net/flow_dissector.h b/include/net/flow_dissector.h
+> index ced79dc8e8560..8e5ec30e204d3 100644
+> --- a/include/net/flow_dissector.h
+> +++ b/include/net/flow_dissector.h
+> @@ -322,6 +322,14 @@ struct flow_dissector_key_ipsec {
+>  	__be32 spi;
+>  };
+>  
+> +/**
+> + * struct flow_dissector_key_gtpu - GTP-U header key
+> + * @teid: tunnel endpoint identifier of a GTP-U packet
+> + */
+> +struct flow_dissector_key_gtpu {
+> +	__be32 teid;
+> +};
+
+[ ... ]
+
+> diff --git a/net/core/flow_dissector.c b/net/core/flow_dissector.c
+> index 1be6c739e3c71..f6233524865af 100644
+> --- a/net/core/flow_dissector.c
+> +++ b/net/core/flow_dissector.c
+
+[ ... ]
+
+> @@ -273,6 +274,31 @@ static void __skb_flow_dissect_l2tpv3(const struct sk_buff *skb,
+>  	key_l2tpv3->session_id = hdr->session_id;
+>  }
+>  
+> +static void __skb_flow_dissect_gtpu(const struct sk_buff *skb,
+> +				    struct flow_dissector *flow_dissector,
+> +				    void *target_container, const void *data,
+> +				    int nhoff, int hlen)
+> +{
+> +	struct flow_dissector_key_gtpu *key_gtpu;
+> +	struct {
+> +		struct udphdr udp;
+> +		struct gtp1_header gtp;
+> +	} *hdr, _hdr;
 > +
-> +GTP-U TEID partitioning splits the TEID space into blocks. One filter with
-> +a mask on gtpu_teid steers a block to its own queue. This helps with
-> +traffic that RSS cannot spread because its hashed fields barely vary, such
-> +as GTP-U tunnels between a few endpoints. The user plane of a mobile
-> +network can then place a session on a queue by allocating its TEID from
-> +the block of that queue::
+> +	if (!dissector_uses_key(flow_dissector, FLOW_DISSECTOR_KEY_GTPU))
+> +		return;
 > +
-> +  # GTP-U TEIDs whose two top bits are 01 go to queue 1
-> +  tc filter add dev eth0 ingress protocol ip flower skip_sw \
-> +      ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
-> +      action skbedit queue_mapping 1 skip_sw
+> +	hdr = __skb_header_pointer(skb, nhoff, sizeof(_hdr), data, hlen, &_hdr);
+> +	if (!hdr || hdr->udp.dest != htons(GTP1U_PORT))
+> +		return;
+> +
+> +	key_gtpu = skb_flow_dissector_target(flow_dissector,
+> +					     FLOW_DISSECTOR_KEY_GTPU,
+> +					     target_container);
+> +
+> +	key_gtpu->teid = hdr->gtp.tid;
 
 [Severity: Low]
-Should this section say which hardware the example works on?
+Should this check the GTPv1 header before treating hdr->gtp.tid as a TEID?
 
-The document is driver neutral, and it already names Intel E810 for
-skbedit queue_mapping offload. ice, hns3 and octeontx2 also offload
-queue_mapping. As far as I can tell, though, only mlx5 handles
-FLOW_DISSECTOR_KEY_GTPU in this tree. The filter and the action are both
-skip_sw, so a user of one of those other drivers who copies this command
-gets an "Unsupported key used" rejection.
+Here the only test is the UDP destination port. hdr->gtp.flags (version
+and PT bits) and hdr->gtp.type are never looked at. So any UDP packet sent
+to port 2152 has bytes 4-7 of its UDP payload stored in key_gtpu->teid. In
+the software path, such a packet can then match a TEID rule in flower.
 
-On mlx5 there are two more limits in __parse_cls_flower() in
-drivers/net/ethernet/mellanox/mlx5/core/en_tc.c:
+The kernel-doc for struct flow_dissector_key_gtpu describes the field as
+the "tunnel endpoint identifier of a GTP-U packet", but the parser does
+not check for that.
 
-	if (mlx5e_is_eswitch_flow(flow)) {
-		NL_SET_ERR_MSG_MOD(extack,
-				   "Matching on GTP-U TEID is only supported in NIC flows");
-	...
-	if (!(MLX5_CAP_GEN(priv->mdev, flex_parser_protocols) &
-	      MLX5_FLEX_PARSER_GTPU_TEID_ENABLED)) {
-		NL_SET_ERR_MSG_MOD(extack,
-				   "Matching on GTP-U TEID is not supported");
+The in-tree GTP-U receiver checks the version before it trusts tid:
 
-The commit "net/mlx5e: TC, match the GTP-U TEID in NIC flows" states both
-limits: "Only NIC flows take the key" and "GTP-U needs flex parser profile
-3".
+drivers/net/gtp.c:gtp1u_udp_encap_recv() {
+    ...
+	if ((gtp1->flags >> 5) != GTP_V1)
+		return 1;
+    ...
+}
 
-Could the document mention them too? As written, users in switchdev mode
-or without flex parser profile 3 get errors the document doesn't explain.
+Other parsers in flow_dissector.c do the same kind of check. For example,
+__skb_flow_dissect_gre() bails out when gre_ver > 1, and the PPPoE path
+uses is_pppoe_ses_hdr_valid().
 
+Would it make sense to add a similar (hdr->gtp.flags >> 5) == GTP_V1 check
+here, and possibly a PT bit check as well?
+
+Packets that are not sent to port 2152, or whose header read fails, leave
+the TEID at zero. The later cls_flower patch in this series handles that
+case: fl_set_key_gtpu() requires ip_proto UDP and an exact dst_port of 2152.
+The remaining gap is a packet to port 2152 that is not GTPv1 or is
+truncated.
+
+> +}
 > +
-> +The gtpu_teid key requires UDP destination port 2152.
+
+[ ... ]
+
+> @@ -1648,6 +1674,11 @@ bool __skb_flow_dissect(const struct net *net,
+>  				       data, nhoff, hlen);
+>  		break;
+>  
+> +	case IPPROTO_UDP:
+> +		__skb_flow_dissect_gtpu(skb, flow_dissector, target_container,
+> +					data, nhoff, hlen);
+> +		break;
 > +
-> +Reducing the number of channels below the queue of a filter drops the
-> +traffic of that filter on mlx5 devices until the channel returns.
 
-[Severity: Low]
-Isn't this off by one?
-
-The sentence compares a channel count with a queue index. Channel counts
-start at 1, but the queue given to skbedit queue_mapping is a 0-based
-index. The mlx5 offload already treats it that way:
-tc_act_can_offload_rx_queue() rejects a rule when act->rx_queue >=
-channels.params.num_channels.
-
-The same boundary applies on a channel change. If the count drops,
-mlx5e_rx_res_channels_deactivate() points the direct RQTs at
-res->drop_rqn. mlx5e_rx_res_channels_activate() then reactivates only
-indices ix < nch. The direct RQT for ix == nch stays on the drop RQ.
-
-Take the example just above, with queue_mapping 1. Setting the channel
-count to 1 leaves only queue 0 active, so the filter's traffic is
-dropped. Read literally, "below the queue of a filter" means going to 0
-channels, and mlx5e_ethtool_set_channels() refuses that with -EINVAL.
-So the documented trigger can't happen for the documented example,
-while the case that does drop traffic isn't covered. A reader could
-reduce to 1 channel expecting queue 1 to keep working.
-
-Could this say "to or below the queue index of a filter" instead? Or
-more simply, "so that the queue of a filter no longer exists"?
-
-[Severity: Low]
-Is this caveat really specific to GTP-U filters?
-
-The commit message calls it "what happens to such a filter when its queue
-goes away", and it sits right after the GTP-U paragraph. But the behaviour
-seems to come from the mlx5 skbedit queue_mapping offload in "net/mlx5e:
-TC, offload RX queue mapping in NIC flows". There, the direct RQT of an
-inactive channel points to the drop RQ, and nothing tracks the queues of
-TC rules.
-
-That would make it apply to every mlx5 RX queue_mapping rule, whatever the
-rule matches on. Would it fit better under item 2 ("TC filter with action
-skbedit queue_mapping $rx_qid selects a receive queue")?
-
-That commit also describes a second case: "A channel change racing with
-the range check of a new rule has the same result." Should that case be
-documented here too? ethtool -L is not refused when TC rules exist, so the
-traffic loss is silent in both cases.
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209160921.274900-1-acassen%40corp.free.fr
