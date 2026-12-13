@@ -1,108 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797157400;
-	b=OMGB7h6pg6uz+Fd8Jbpa2sqI5nlTL3d5hpZCgUvsG0hRxT58R0MmkfWPk4r6P9viBbsu
-	 f0E1CgndHBoQZviKMETDTUW8SVjos6qKBnYcKQtn63Bk7Ba+taFhy+O+p+p54FLYo66Yb
-	 wZUygPZyXnK1p7wdZqMZt9r6K5HAyGlGibsCiJgIF1GsPh3zRT6/EUVBnIbof4hYfwjSq
-	 eYS9WOoasAq2jYqYgGb8DnEF4UMz56t8laQoWPPcBmDvFHviMz/96SJ8n2Zi7mpqJ/rqd
-	 tdheh/vrRVEWeqAngEks893iWPHs8Xs/4/xCAcL4G74zVBYPnR/Kc7Mx117brA3vz0Q==
+	t=1797159036;
+	b=45jI5wNKJL7Ju55YweKTxGZgcqedOG0lXIFU/uDA3pqVMG/udcThLqcAGhV+C+f2S2ks
+	 lZ8Bi5QCIOUBHKfv/EcuJK8snqjYTIQ3XQ51YlySuHOmQQtMo6kKzsqLaRwLJ+OB2f7D0
+	 AtRpoeL2E/ORF1/wnsLyepcVeSKG4pWcx//ttsZAmdNdigBftLurwjVE7QpaMPZH8XQ2q
+	 W3RyjscuiRpOmjJZ2Q73KzmHE2VOcCx8F6o20dTMsrIQYr0hAvG8ygQEjw1XaY/+PpXcN
+	 kzpnKJ9KvCUzGmgFtB2iJGoAnq6JTOWrjMir+I+JH7Z0FVm6Jdi0e0LSoSppnUnMihA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797157400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797159036;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/mVcAe+1Wrqtvm51nINUOaip6Dldv+T4lpC0ILvOt2w=;
-	b=LCVAk5sBz33ndo2AbdfnVFRctIbxDWdxy6PONhKSPWYJY2utNAHo7okbau9jQg0MyCns
-	 cuSth+4uE/phW9BHCAETsdwYRnKp66xSzywWJwDMCCOl9IooWRen7xWrUBoQPjGw1jlK5
-	 uj4EsHpiCGQNHorNXLNl0YYYRqWtlpHFuGUN0bnp9H3w1r7S/qCheLQqZUuz2F3mAcF8e
-	 aM5gAWKA1q9CrQAJEg4BmXVfuDK0/i1HoT8leSt79iDIamoSz+TChJIoTDJ2eOyubSo2m
-	 iGD9GbxEfCrUkCr5V6Z8VsewQqNlTpVaTqI9fuwgXE3CXYxMdhZFqs+W7Q029SUyp9A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Ny1KoLWfngdABzaSRO6lOXdMInARs1w2YVowzN8rvYU=;
+	b=t7DOV8KmP7r9NvgpYcwBzVDHHE4y5Ev7dOUxZ4Y6kvrx1xxvsDSqDTMD49TcsOxxNHGL
+	 LYZ3lVqDREZB3KqzJQ1bkG7ICgDz/T1UOc6//v5Axclxu5s9Q/KFUg6uA+ZJ8SPUvg6ce
+	 qk2TCipsCnzD+G+4dmDhVLwZ6HA1/JHFBsqWsRTv8FBZ42xgPajZCKfI+l3uVAjECe17A
+	 Hz8jIilQ5BIp1TH+IzH6N66EMbAHBSV9B/m1N323xu+CVoiLQLBaLaSS/JHT3dVcvrqQZ
+	 6AENVpxb6CbN24PRNy4LhXjNjLjTO0TyFKDtfNNzTs/onnNsHTJgfUto6d/VYnk4+MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="cTbqX+/S";
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O+LYn1lN;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C2F5606A685
-	for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 10:23:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C2F5606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64F42606A327
+	for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 10:50:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64F42606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cTbqX+/S
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a42b34e930so1674777f8f.2
-        for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 02:23:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O+LYn1lN
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1b8d16c31so121674a12.1
+        for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 02:50:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797157397; x=1797762197; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/mVcAe+1Wrqtvm51nINUOaip6Dldv+T4lpC0ILvOt2w=;
-        b=cTbqX+/SpmGd2LOsbeY3hf/JhA1PpPJuyHfpQybuaSdQcxHS5mxBK8eD8gXb720dfO
-         /zIoem0Hbu5XKXoQVrX7+Of27hqMJC9w2oTNg86UZ1nlFg35yOLiAqQETjANff+2ajFg
-         PXf/z4jIpuX0goQhjaIhXWl8E4kOHOgX3MYXDT0PWlnmwgSH7vECeCKU94DVSKa0p+Gb
-         7os/AAZqRjopWiNpkZeivwqDYPF8ZOa81ix2L4/2+dr8xPz8bukoElMcaRuRRqZsI+6D
-         QgHirX6JGznuVUR4fkB/nFBfn5VpdCWnc05rZfeXqGyY3v4SsUPsWxbKptFXZh0vAhF/
-         UUOw==
+        d=gmail.com; s=20260707; t=1797159036; x=1797763836; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ny1KoLWfngdABzaSRO6lOXdMInARs1w2YVowzN8rvYU=;
+        b=O+LYn1lNY65dMtUsB0naBxKEGgLa1uxCLmFPBECP0O9S729H7BivrUiDQYMweTj4DA
+         qgx1cr6FZSMyhKCQ20VIlvuGKYaoEo5Kyp+v8hQifqLZ1GxnAMP/BoNoJqEEghJMKgXr
+         raJXQMt1hZ3BkoR7UWwFb7sgKNOUHL20uPAbR4NkjBIMfRhrx84K1fmPO6hFdDKPQtWj
+         tLpKZj06El790HW5FjApJcy3KCXuz3qCuuAq996cw1q7OcMgup0bQ1NrizaEoa5FYnmz
+         1v0BImyqLDrt7CiCLKprENSyK+YBQAi6s0LahLLQ7+sWonUVaw9ubX4XrowW5vXUrm4N
+         /gsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797157397; x=1797762197;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/mVcAe+1Wrqtvm51nINUOaip6Dldv+T4lpC0ILvOt2w=;
-        b=PLOBcHwk3zDc3fT5MuAJJOODLu0ruQWH+XimDoKthTvVB96iyufgYdcXDjFIaHiqc8
-         OpMW23gwlk8+tOfRBwXf8a1C/CDgefr9gnH23Qyb1jINthwyhDT1nT4bonRPbIJrShbl
-         TVd2uuw5rOFjHL+cEGfS6agIoj7wA0itw5Bw0NTDIqG+nZfxP4hUPVOceuL9bOJyLAR6
-         39PvimfLxh1s0x2D3NZlaC5tPVj4GWm/eUDTg3iFJcaWgbMWhLsZ7zyScc49iHftXJXS
-         TfOtTmEF8uIYZwABrCaHpNXXHKo0zOI0ZO/q46pVZAlHq9oXlfFJ/pos501qSLcrU89L
-         y/yA==
-X-Forwarded-Encrypted: i=1; AL+hErFfLRaUBwGViIMgFEr/cJWznv3b7kc1iqh4D+6rM3+k2x06tpZTwi/oWAapN2egh+mcw2HWC/sNSo1W45hEkiM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGx09GnyffTODAGcVXhLDlywWBHqRyCATSVjtVOTWJOiMh4l0LQ
-	aLSuDDwDpOcG7+8yboK5zOHg9BgHyFEXMrq3hVSKc1a+hL1OQADiKd7W
-X-Gm-Gg: AZFdTZcirKVDOG1UeJFe57Z33shO1MhVMZiVaxjKRY2C3g7VnKZUvS3ew7mgMAWiklh
-	MLOTBG3eSgOKJV3ktEKb0eS40dACZgRrV/d8V7YPMOMMch/IYoxvKw5FumSG60BsvmQGRoNKqYG
-	91wAOPBHw0CvYud6kV2oGz2+Yts6oI1MPNqFNT9Gg5RxXAb8P1XknsSm5SX8STiooMuLjluv/Yi
-	kU2aLjjDyGu5ABsbk8/bdCu2Q71285TJU5KxaWxqGtE5boO23pF4OO/hgen+f/tZK6aK0/e9Yxs
-	edRpPHdTOmXvMKxNPRDAbPl5MGxy1C/0VOPw2V133froN8lTcT4S3WZCh18PV4BDGMhGArzROBI
-	1Ofv+2hMr+a6/ePzyvHIqGwV2ql21LgKVTMWwOOHtvW/U4vVjJ4HZqJNIebPpPfdN7IKyRFrTrH
-	RXUBkaKq3gXG+CMucFVeb+hcbJDARTkJyrFHEpu2sDy8Ad3oMjvjUi2+L9Qpu9ZToORQVgPl3zQ
-	CHIT2HtA6mtN8FC99piS9sR4Ua4weApmO7NcwzDEKcHJN6w0iy+vDPefvAuBMec4zkaOJgriv8M
-	kLy5469tMKUNpIhxAgj82WMBSkqRlqvpGOgJDKXPRytrsbFBtsTueuW6xC/u4ZSptkq4PyYhApv
-	LYTXdzb9WsoI=
-X-Received: by 2002:a05:6000:1a86:b0:4a6:9f2f:4153 with SMTP id ffacd0b85a97d-4e4e23bf784mr6033916f8f.1.1797157397285;
-        Sun, 13 Dec 2026 02:23:17 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261738sm3016075f8f.52.2026.12.13.02.23.16
+        d=1e100.net; s=20260707; t=1797159036; x=1797763836;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ny1KoLWfngdABzaSRO6lOXdMInARs1w2YVowzN8rvYU=;
+        b=juhvWcTpZZdhTfS/X5xVPz+9Y8C+OuZx6KLVGq88LloPakI1ffm4yz7rkDiyxAgKD+
+         xhIpdrSNwZRWRVDkv/4gaXnFtwsXWZ7lIrHbHcXnvdaEf0i7U2r5OLszTyRmy8FvUyTf
+         P/O4xS5JGTB2W1KHcVm52/yYgRFaEQSLmOTab2HMwLnyC8Cf4YDf8W0Eco9/4t3hIsPW
+         fdDkvO694DFP8nSzXFBGjGXJrOFIXpDM7O0on5vKyoSSTpdI6MCDzJYTs5gGOrA1IUxW
+         P5zS4PS6UfWvC50Opu1E94ub8E0wWHxaFLGTzXQ2GTGlPAsmfv3bYiURXLUNaaPc7f2l
+         8fLg==
+X-Forwarded-Encrypted: i=1; AL+hErEiw2KKbakMhE6rtHD5FlfrhXPHzXqjQUerNn7x4SltOJXXu7B6g6OaiTv8M34+ju8BPV1K3usDWCH3HVOQ9B8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8X1QF/C5UY29U4HehUFtIXNyt2jaSvETgQc+CAN1kudTTtLBia
+	pD7Ukc9J9fOwYQBcPbhAmzeMxvVwJTN/dEI1LU8yIYlgw4TGU1hS0ksX
+X-Gm-Gg: AZFdTZcp3HWqkczG9KEfp8v2AShWARkQ3XIU43hJTru5CQ/uEZ+z+Mh2Xam8lOG4H/U
+	9ItCH9i2s6RXR9T4fzPYKZMp9Ox3timtQWHL9C9RBIb++2ZNgYBCaqt7why6R88Th7JFJKgkJx/
+	TheeMlM46oqTT4lK63g8vCyJxm0KQA+XVB0CqU7lUmPhUYIprYuw25chks//CFZhx6hk05FRdA/
+	jZ61cUoVy8CRPA8yezcoCJgySuT56MZw1rPOckoXsUCllPdw0s5F7YIsPuxM7O5zdCA74Ch0gx8
+	A16eQivd6O+fY+Wqw75T4bQ2rgjjP7u8emgiEwCPJg00esTbRgjC40LNDvfMGtfQ7NjqFdgZbWM
+	3vfo9BTseUVc45gJ//4nSw/iTM4nuOrxt0WMHTJhHAGZiss1yBXQ4AsJZGmOaBoEGqSwgxDg11u
+	Pt0dWkBMsziBnTXckF5QMLrNQ96/C9nlneBgr9ZTP904OyCpKTWPB4vSujusl6Kf+YvXPj2Ouv3
+	GtDu5IOZDORfz9VUk2kmgmynkUF3jUGKW+d368G19SnJ//RSI5gI2morqJ+m2hz7h9yPyII22d8
+	pastCRh3ejcEwyYbJR/w+/OdJEuly56AOUwpO+0xwG7blhfq2gQ=
+X-Received: by 2002:a05:6a20:e211:b0:40a:5649:4ec5 with SMTP id adf61e73a8af0-422f4c75a8dmr2996308637.57.1797159035637;
+        Sun, 13 Dec 2026 02:50:35 -0800 (PST)
+Received: from localhost ([118.150.29.205])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbc011e6sm858134a12.30.2026.12.13.02.50.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:23:16 -0800 (PST)
-Date: Sun, 13 Dec 2026 10:23:15 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Zhengyi Zhang via B4 Relay
- <devnull+zhang.zhengyi.b1.s.mail.nagoya-u.ac.jp@kernel.org>
-Cc: zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp, Masami Hiramatsu
- <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Peter Zijlstra
- <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
- <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
- <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
- <hpa@zytor.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
- Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil
- Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
- Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 0/2] uprobes/x86: Emulate ENDBR as NOP
-Message-ID: <20261213102315.73cf36b3@pumpkin>
-In-Reply-To: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
-References: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Sun, 13 Dec 2026 02:50:35 -0800 (PST)
+From: Kurt Lin <lylin1023@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Mina Almasry <almasrymina@google.com>,
+	Sayali Patil <sayalip@linux.ibm.com>,
+	Zi Yan <ziy@nvidia.com>,
+	Song Hu <husong@kylinos.cn>,
+	Li Wang <li.wang@linux.dev>,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] selftests/mm: wait only for the signalled writers in charge_reserved_hugetlb.sh
+Date: Sun, 13 Dec 2026 18:50:29 +0800
+Message-ID: <20261213105029.4146866-1-lylin1023@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261205-hugetlb-charge-multi-cgroup-v1-2-e88105afc12a@gmail.com>
+References: <20261205-hugetlb-charge-multi-cgroup-v1-2-e88105afc12a@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -112,78 +109,77 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Sun, 13 Dec 2026 08:02:18 +0900
-Zhengyi Zhang via B4 Relay <devnull+zhang.zhengyi.b1.s.mail.nagoya-u.ac.jp@kernel.org> wrote:
+pgrep -f matches any command line that contains "write_to_hugetlbfs",
+so cleanup_hugetlb_memory() now waits forever while, say,
+"less write_to_hugetlbfs.c" is running.  killall --wait only waited for
+the processes it had signalled.
 
-> On distributions that build user space with -fcf-protection (Fedora,
-> Ubuntu), almost every function starts with ENDBR64, so a uprobe on a
-> function entry single-steps ENDBR64 out of line on every hit. Commit
-> e7ed9d9bd037 ("uprobes/x86: Emulate push insns for uprobe on x86")
-> emulated push because it was the typical first instruction of a
-> function; with ENDBR64 in front, that emulation no longer applies at
-> function entries. The uprobe trigger benchmarks do not show the cost,
-> because their targets are built with __nocf_check since commit
-> af8d27bf15c8 ("selftests/bpf: Mark uprobe trigger functions with
-> nocf_check attribute").
+pgrep -f also stops matching a writer as soon as exit_mm() has cleared
+its mm, before the writer has closed its files in /mnt/huge, so the
+following umount can race with the exiting writer.
 
-Did you consider detecting the ENDBR when adding the uprobe itself?
-If there put the actual trap on the following instruction.
-That ought to be a lot simpler and will work if/when the kernel supports
-user space IBT.
+Take the writer pids with pidof once, signal them and poll them with
+kill -0 every 0.1 seconds, like killall --wait does once a second.
+killall is no longer used, so check for pidof instead.
 
-I guess Fedora wants anything it builds to still work if/when the kernel
-supports userspace IBT.
+Found and tested with the help of an AI coding assistant.
 
-David
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20261205-hugetlb-charge-multi-cgroup-v1-0-e88105afc12a@gmail.com?part=2
+Signed-off-by: Kurt Lin <lylin1023@gmail.com>
+---
+Andrew, this fixes "selftests/mm: don't use killall --wait in
+charge_reserved_hugetlb.sh" in mm-new; please fold it in, or keep it
+separate if you prefer.
 
-> 
-> Patch 1 emulates ENDBR64 and ENDBR32 like a NOP. This is valid as long
-> as the kernel does not support indirect branch tracking for user space;
-> the comment in the patch says what has to change if it ever does.
-> 
-> Patch 2 adds uprobe-endbr and uretprobe-endbr to the trigger benchmarks.
-> Patch 1 does not depend on it and can be applied on its own.
-> 
-> In a KVM guest on an i5-1240P host, uprobe-endbr goes from 0.38 to
-> 3.15 M/s and uretprobe-endbr from 0.34 to 2.03 M/s, the same as the
-> -nop targets; patch 1 has the table and a bare-metal comparison.
-> 
-> Other testing, in the same guest:
-> - The uprobe-related BPF selftests (attach_probe, uprobe,
->   uprobe_autoattach, uprobe_multi_test, uprobe_syscall, uretprobe_stack,
->   usdt) pass on a lockdep kernel; uretprobe_shadow_stack is skipped
->   because the guest has no CET.
-> - A tracefs uprobe on a function starting with ENDBR32 in a 32-bit task,
->   and on one starting with ENDBR64 in a 64-bit task: 2.9-4.6 and
->   2.7-4.5 us per probed call before, 0.42-0.64 and 0.38-0.40 us after.
->   Every hit is counted, and every call, direct or through a function
->   pointer, returns the right value.
-> Not tested: the patched kernel on bare metal.
-> 
-> Of the FUNC symbols in the Ubuntu 24.04 and Fedora 42 base images, 100%
-> and 98.6% start with ENDBR64.
-> 
-> An AI assistant (Claude Opus 5.5) drafted the patches and changelogs and
-> ran the tests; I reviewed and revised everything.
-> 
-> Based on tip/perf/core (9ab83cacdf).
-> 
-> ---
-> Zhengyi Zhang (2):
->       uprobes/x86: Emulate ENDBR as NOP
->       selftests/bpf: Add uprobe trigger benchmarks on ENDBR64
-> 
->  arch/x86/kernel/uprobes.c                          | 30 +++++++++++++++++++++-
->  tools/testing/selftests/bpf/bench.c                |  4 +++
->  tools/testing/selftests/bpf/benchs/bench_trigger.c | 30 ++++++++++++++++++++++
->  .../selftests/bpf/benchs/run_bench_uprobes.sh      |  3 ++-
->  4 files changed, 65 insertions(+), 2 deletions(-)
-> ---
-> base-commit: 9ab83cacdf4ce4e00c2240dd2e748166f6132b89
-> change-id: 20261213-uprobe-endbr-6232f24e0596
-> 
-> Best regards,
+Tested in a QEMU x86_64 guest on mm-new 1bfff9916632e:
+
+ - With a process whose command line contains write_to_hugetlbfs
+   running, the current cleanup loop was still waiting after 10 s;
+   with this patch it returns in under a second.
+ - The exit_mm() window is real: polling /proc/<pid>/cmdline, all 40
+   SIGINTed writers had an empty cmdline while still holding their
+   files open, for up to ~230 us with 5 huge pages.  I could not turn
+   it into an actual umount -EBUSY, though, even with the writer
+   starved on a busy CPU.
+ - charge_reserved_hugetlb.sh still passes with cgroup v1 and v2
+   (84 PASS), in about 62 s as before.
+
+ tools/testing/selftests/mm/charge_reserved_hugetlb.sh | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+index ca84c353e28fe..913bf02e81027 100755
+--- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
++++ b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+@@ -11,8 +11,8 @@ if [[ $(id -u) -ne 0 ]]; then
+   exit $ksft_skip
+ fi
+ 
+-if ! command -v killall >/dev/null 2>&1; then
+-  echo "killall not available. Skipping..."
++if ! command -v pidof >/dev/null 2>&1; then
++  echo "pidof not available. Skipping..."
+   exit $ksft_skip
+ fi
+ 
+@@ -284,10 +284,11 @@ function write_hugetlbfs_and_get_usage() {
+ function cleanup_hugetlb_memory() {
+   set +e
+   local cgroup
+-  if [[ "$(pgrep -f write_to_hugetlbfs)" != "" ]]; then
++  local pids=$(pidof write_to_hugetlbfs)
++  if [[ "$pids" != "" ]]; then
+     echo killing write_to_hugetlbfs
+-    killall -2 write_to_hugetlbfs
+-    while pgrep -f write_to_hugetlbfs > /dev/null; do
++    kill -2 $pids
++    while kill -0 $pids 2> /dev/null; do
+       sleep 0.1
+     done
+     for cgroup in "$@"; do
+-- 
+2.56.1
 
