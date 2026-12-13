@@ -1,45 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797160388;
-	b=QtNWvWoanD8z+VnHHrJJMI5XeLXL4rWwJgTtPTRnAfjQj96QAvBZSuw+YHG0rdDCELMm
-	 mymtatMPQovYkSNMMTY/oPw0sRgDkkPAAZQFZwa8ssGH8/vNF7o9859i+FQU1XXQhHJfV
-	 7lx/gJYC708YM5ygkwQNmoWCP2jKl2iLCVr5bL/MESiWU1qdIanVjI0+9nSt/1rEmE5ae
-	 imyMn76YW71bkECkTAA6omrA7a+YpOwAEDcH2QGGr2VEH9HQxRr71Mfu7k3zqzq8i3Pzd
-	 RQ7x1/zBn7ib69RHH70x6O7zoScYWkWj/hTAD6oWyqSnwKxDbX9A0O68mXdeR7WtkHA==
+	t=1797160949;
+	b=CfCYB124eKBgip1+Vay3jnoA+oI49ahjwdxT1pDtoYorrUUcWa/6jOdbkCNjlqw3ZwB2
+	 IIo1AVh5qjy9L4qd+DYN9iZG5XjdddIGNbk0e4Im/FzZ1tOFl1+m+FzNd44LjQUj/9K9q
+	 QwT2uoFBr+8Ws4+WZNqgoJ3gAjI+mXP0FoItZ06vPrANVxhqiJzxrW7h5FrmsMfTdp7Ok
+	 citetnEM6FE/Hji4Zh+0ugYGqQi01MqeGcwftU6R+8JoU/brMYpB+Zapqsjz59x1JVh/Z
+	 1uDNOQ6k0vLWEhwdh1JppAwJCtfseW/IGEW4RQEw6raFwntiLUdYN9xF2mNdulyurSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797160388;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=1QF3tUUhMnpV2QbgSQzc4Sz4ZYcXIvTOGynodMvOyxw=;
-	b=OaTZzVXgi+LFhlpuWD00YYjdhycrrDyBIpCYcP/nsHe8fvB08eKC9qxDDgDsprOp1aHJ
-	 9cu9/80+fxtXmyZX45rloxZ+/w1mQzF/YLhkBljAmaSKJMSPsHXJVCYGq1sBODjM/Ms2b
-	 kTq/+cxJ4w7MhPq9cs7n1QkGNAX1xzyHM+ogl2LAvnjuaF1ePTBHjlAzVThix5DJCSsmS
-	 gnJLt5N6mKZZYewLBTOUlQfWAOp8ddNLIiIPl4O5qTB3wUBNnlRyc6SrS/4GnA1jgmZbI
-	 NaqIAkTQtMkSG36sinW+cvWnYk7DF7D6S/22wXWd8YVluhkZEeMvI4b9nnujrL0UvGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797160949;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hdpbk6zm4Yx7KSuSCQ6CHQKwROGm43G0r4dUM/KvUPU=;
+	b=AhKrZEm1hKkkKCOSWN1jawmossvaYQNvRqNSeFcknM8tuM2aqyqDs2CZQ+80A6oeA8Qa
+	 UzSnKVyIqwUmq08PKBM++5WToj/JaWhMeVyZb4EQ07hTTmmizltIquAXfQMhS5t8yJ5Ds
+	 xKJt5HsDbOhzTXSxqtZqd0ZNBnLQ7kWEt0qDw4KdBRAyM+aN9QXRt2Scxua9q5Y6hUeNS
+	 6ct+lQemFdQRum28Iz/Xgjn22xLRPWOjUkY4/gEorBKvdnEjHDgZWo89xn7k5X/FNtZ1P
+	 hoH0edqChq+wHY1z/mx2iCCLfIo7vZuUZKeghSpWQ/zQjKcGF5aKRGsdQrbAIIiXeqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wnm37b1i;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="J/Wubo/y";
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0875D606A31D;
-	Sun, 13 Dec 2026 11:13:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D4F606A327
+	for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 11:22:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2D4F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wnm37b1i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33D041F00936;
-	Sun, 13 Dec 2026 11:13:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797160387;
-	bh=1QF3tUUhMnpV2QbgSQzc4Sz4ZYcXIvTOGynodMvOyxw=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Wnm37b1iiLgJuAr3QqNKgfs8iLLLoBqkaW6y8NVABpqpDAmu3EmdoJURmp3b1yO0L
-	 /7WlaDN37sVM+qQHrM5zgunIPuwPKmg+x2VJ78N+ETNW5iMmoX15MyKUziU+tUjlv3
-	 DY7QfbBEgol140uAD3VLl7CaoQnwd36LBp9TIO5Wm6Yg8OyF5O5nrUGcGE/E+Nvg42
-	 02CnyMkErXKJ/9EIVNEGEwzitKS9Vu092Ghl6Zvj0SYy3GmGKQOFMU9b5XeZqCXEDG
-	 A11TPIHfoH1wa+jUeokp6WZ+78k6pEhuKfc0KEbegte/KN/V4pgJwKlmJQZ+Hotb8z
-	 FYxk2QOu/P4TQ==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J/Wubo/y
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b546061d58so5771424c88.1
+        for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 03:22:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797160948; x=1797765748; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hdpbk6zm4Yx7KSuSCQ6CHQKwROGm43G0r4dUM/KvUPU=;
+        b=J/Wubo/yG2+h5WOcu0RURbCH+T9dnfcI5clBkhid4zowFRlJfiLXmDsHSKT6NM0DUJ
+         Ewx+oO8Ru/LWKyKVDvidutEQI39Wn+ONYHPv3U3zWR2dD0tw0otzyxVVT6RjUsm3ojdi
+         J1DL+z65t6fuGvRP4zqT/ipf7w5Ee0LysnFTgz+3Y7i2aSuwmxmJW4yO+iIWCcZuxwXZ
+         0F42Ss+LZjIUEJfBV9vSOfCxD3JZuUO1s+Z6qGhcoYLvOZUnv2aKwlLqQnYyzTMooo+Y
+         jKgQwGK0tcHPhNr9xy2d1VE/PUkqVjVjtmHo2ow2MRk0iLAdlyKJi5Mcuhb6uKUh3mAa
+         FEsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797160948; x=1797765748;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hdpbk6zm4Yx7KSuSCQ6CHQKwROGm43G0r4dUM/KvUPU=;
+        b=W+bLlMQLNOhXb8F25HoEi1riCcSDzdWqCQ44ROqj+aTZv92tJW/LIfP++TwEyoh+eL
+         6y5+UzJcO2GrJY28+f/m9fByXXcRGYLm2BHbQbvsY1WXw9dex6drvR7Vj7LAFac5+0j0
+         gygYqs+IMJpZjFuIcAg3Sxj2RtQyu8fNRXbES+hHnFv9ADaTkYcvjE5ieaTxWMjrtzYH
+         mWP4XVfRuk55xL7PcIm6xzAURbgrZRiwBbATxKn7/IwpsG17gKPT5BNndYh8v6g3IUCj
+         tMiM8dm+r+pTe6885CCYQzv7NDtseTeid25yrxhOthXUh8YRDBmJthjHvviVqHjiGDkL
+         rREQ==
+X-Forwarded-Encrypted: i=1; AL+hErEA60/RselkFZMsQNWCd3y6ggzY4QhXcOWkkPppT1/T8e/NJwc+kuTI/q9tK96TROFUGkfLqFljCd8G32yrhTg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8HdIbolAsstefGqqTVUqOz1lvzBS3JBOQt7CUYy4Wdh1vLnBO4
+	ng9yQ6wpssBkvddx9DGO6Ar0BhLGPz/D3ufTNASVUlYEKecYdlELM3hD
+X-Gm-Gg: AZFdTZePcFZQAtnPzG/FH6j4i86wrE4Pm92RmzZfO9Po+EqMuX25MNk+81gIPsfcX/9
+	enADFdXZo1Zs1kItIAGgN1DHE5IiGrrzCSA2gh8BwRjZqBeeGYpx5rLqaGYb825xrSTtrLF/JP5
+	8YxgK51qY1Y/r0lYJcOXVyqHUDhZmPxPmW+7mup2oyGmWVAT4d2q4XN2f577z2sIfiOzoukkAe3
+	mWqVUHOQhGdOqZ6IGoh29nL5hKHIxQ0zEwtAyD48/F0EkfL6uZe7glvkKH8gr5IUqZdWJOuP3Zw
+	3pgNJTi5vOHZplbszjNfYJdLdsr0m5lkfuX3Ffg19dEXopgc1sipj2pu7fSRMkqxQDy50Mh82ni
+	2z2y9DRX8jZUEFW4ChorM7LVFViu0wx8rzpTlQ9xqtl8chaQugVpeFiBwe8WMX+yhC4e0gWQ6sm
+	Z7OnSrdyXnFckksaefVybIksSWgmyr/ZZMOnJaFT2j+lHKjMmDqKTywzonIax6HJOqjWVPRgi2J
+	1RWrE9c4FRH3j3EA7GYY5G82Wx814lBN2JFS9r6ZAuWpt3DlSiw9IWu/4Y+lyB+8CY2Q/IDnWjT
+	GMrThwtFmq+TL1dhbX1hoDJ3rUijdGOeLnQk83VIgKc2wPl+DT7TXQ==
+X-Received: by 2002:a05:7023:c9da:20b0:1b3:b8a2:825d with SMTP id a92af1059eb24-1b6250e57admr2596606c88.3.1797160947629;
+        Sun, 13 Dec 2026 03:22:27 -0800 (PST)
+Received: from ubuntu24.lan ([2a10:8744:55b8:8f4a:ff78:50cb:64f7:daa9])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622170382sm13976327c88.15.2026.12.13.03.22.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 03:22:27 -0800 (PST)
+From: Yiyang Chen <cyyzero16@gmail.com>
+To: zxyan0222@gmail.com
+Cc: alexandre.torgue@foss.st.com,
+	andrew+netdev@lunn.ch,
+	chenhuacai@kernel.org,
+	corbet@lwn.net,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	jstultz@google.com,
+	kuba@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	maxime.chevallier@bootlin.com,
+	mcoquelin.stm32@gmail.com,
+	mlichvar@redhat.com,
+	mohd.anwar@oss.qualcomm.com,
+	netdev@vger.kernel.org,
+	pabeni@redhat.com,
+	rdunlap@infradead.org,
+	richardcochran@gmail.com,
+	rmk+kernel@armlinux.org.uk,
+	sboyd@kernel.org,
+	skhan@linuxfoundation.org,
+	tglx@kernel.org
+Subject: Re: [RFC net-next 0/3] ptp: zero-syscall PHC time read via shared-memory mmap
+Date: Sun, 13 Dec 2026 19:22:20 +0800
+Message-ID: <20261213112220.533100-1-cyyzero16@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261210123421.2340826-1-zxyan0222@gmail.com>
+References: <20261210123421.2340826-1-zxyan0222@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -49,151 +120,47 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/2] mm: memfd_luo: pick up seals added after
- preserve at freeze
-From: Mike Rapoport <rppt@kernel.org>
-To: Long Wei <longwei27@huawei.com>
-Cc: rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org, 
- shuah@kernel.org, akpm@linux-foundation.org, linux-mm@kvack.org, 
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, hewenliang4@huawei.com
-In-Reply-To: <20261130023247.2728481-2-longwei27@huawei.com>
-References: <20261130023247.2728481-1-longwei27@huawei.com>
- <20261130023247.2728481-2-longwei27@huawei.com>
-Date: Sun, 13 Dec 2026 13:13:01 +0200
-Message-Id: <179716038181.3624414.4279812146678345240.b4-review@b4>
-X-Mailer: b4 0.16.1-dev
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Hi Zxyan,
 
-> A seal added to a memfd after the memfd was preserved with a
-> liveupdate session is accepted without any error, but once the kexec
-> handover is over the retrieved memfd no longer has it: the change
-> silently disappears instead of being rejected.
-> 
-> memfd_luo_preserve() snapshots the file seals into the serialized
-> state, but userspace may keep operating on the memfd until the
-> handover, by design, so the preserve-time snapshot is naturally
-> incomplete: a seal can be added at any point in the window between
-> preserve() and kexec.  memfd_luo_freeze() only re-read the file
-> position and retrieve() replays the frozen snapshot, so those window
-> changes were never picked up.  Freeze is the last point before kexec
-> where they can still be sampled; there is no second chance after it.
-> 
-> Re-read the seals at freeze time, mirroring the file position
-> handling: freeze is the final snapshot point and changes made after
-> it are not preserved.  The new seal set is only revalidated when it
-> actually diverged from the preserve-time snapshot, and the validation
-> must fail here rather than at retrieve(): while the old kernel is
-> still in control the live update can still be aborted, but after the
-> handover a seal that memfd_luo_retrieve() cannot replay would already
-> be past the point of no return.
-> 
-> Fixes: 8a552d68a86e ("mm: memfd_luo: preserve file seals")
-> Signed-off-by: Long Wei <longwei27@huawei.com>
-> ---
->  mm/memfd_luo.c | 27 +++++++++++++++++++++++++--
->  1 file changed, 25 insertions(+), 2 deletions(-)
->
-> diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
-> index 6b68220275ebe..08524125475e2 100644
-> --- a/mm/memfd_luo.c
-> +++ b/mm/memfd_luo.c
-> @@ -54,6 +54,9 @@
->   *   File seals set on the memfd are preserved and re-applied on restore.
->   *   Only seals known to this LUO version (see ``MEMFD_LUO_ALL_SEALS``) may
->   *   be present; preservation fails with ``-EOPNOTSUPP`` otherwise.
-> + *   Seals added after preserve are picked up when the file is frozen for
-> + *   kexec. Freeze is the final snapshot point: like the file position,
-> + *   changes made after it are not preserved.
+Interestingly, I have been exploring a very similar approach at
+work and ended up implementing a shared-memory-based solution
+for fast PHC reads.
 
-This is not true for every seal. memfd_luo_preserve_folios() pins all the
-folios of a non-empty file with memfd_pin_folios(). With those pins held,
-F_ADD_SEALS(F_SEAL_WRITE) goes through memfd_wait_for_pins(), finds the
-extra references and fails with -EBUSY after its timeout. The same applies
-to F_SEAL_EXEC on a file with exec bits set, because there it implies
-F_SEAL_WRITE.
+> - Is the fixed 10 ms default refresh period sensible, or should it be
+>   derived from the PHC/counter drift?
 
-This behaviour predates this patch, but since the text now describes what
-happens to seals added after preserve, it should say that F_SEAL_WRITE
-cannot be added to a preserved non-empty memfd, so that users are not
-surprised by -EBUSY.
+One of the challenges I encountered was the relative frequency
+offset between the PHC and the system counter. While periodically
+refreshing the base timestamp helps limit the extrapolation error,
+it does not compensate for the frequency offset itself.
 
->   *
->   * Non-Preserved Properties
->   * ========================
-> @@ -322,7 +325,9 @@ static int memfd_luo_preserve(struct liveupdate_file_op_args *args)
->  
->  static int memfd_luo_freeze(struct liveupdate_file_op_args *args)
->  {
-> +	struct inode *inode = file_inode(args->file);
->  	struct memfd_luo_ser *ser;
-> +	int seals;
->  
->  	if (WARN_ON_ONCE(!args->serialized_data))
->  		return -EINVAL;
-> @@ -330,10 +335,28 @@ static int memfd_luo_freeze(struct liveupdate_file_op_args *args)
->  	ser = phys_to_virt(args->serialized_data);
->  
->  	/*
-> -	 * The pos might have changed since prepare. Everything else stays the
-> -	 * same.
-> +	 * F_ADD_SEALS takes inode_lock, so sample the seals under the same
-> +	 * lock to get a consistent final value.  f_pos is sampled here under
-> +	 * the same inode_lock as preserve did; freeze is the last snapshot
-> +	 * point for both.
+This may introduce time discontinuities when the base timestamp
+is refreshed, resulting in either forward or backward jumps even
+when the PHC itself advances continuously.
 
-The inode_lock does not serialize f_pos. f_pos is protected by
-f_pos_lock, which callers take through fdget_pos(), and lseek()/read()/
-write() on the memfd can update it while freeze holds inode_lock.
-Sampling f_pos here is fine as a snapshot, but the comment suggests that
-the lock makes it consistent, and it does not.
+Similar to the current proposal, my implementation does not
+compensate for the relative frequency offset either, as the small
+discontinuities introduced by each refresh are acceptable for our
+internal use case. However, for a general-purpose interface in the
+Linux kernel, I think this is an issue that needs to be addressed.
 
-I'd keep the comment about the seals only and keep the ser->pos update
-outside the locked section, as it was before.
+I suspect that addressing this properly would require some form of
+frequency estimation and clock discipline, which might introduce
+considerable complexity if implemented in the kernel.
 
->  	 */
-> +	inode_lock(inode);
-> +	seals = memfd_get_seals(args->file);
-> +	if (seals < 0) {
-> +		inode_unlock(inode);
-> +		return seals;
-> +	}
-> +
-> +	if (seals != ser->seals) {
-> +		if (seals & ~MEMFD_LUO_ALL_SEALS) {
-> +			inode_unlock(inode);
-> +			return -EOPNOTSUPP;
-> +		}
-> +		ser->seals = seals;
-> +	}
+This made me wonder whether the existing auxiliary POSIX clock
+infrastructure in mainline could be a good fit for this use case.
 
-memfd_get_seals() cannot fail here. It only fails if the file is not
-shmem or hugetlbfs, and the same call already succeeded in
-memfd_luo_preserve() for the same file.
+Auxiliary clocks provide independently adjustable software clocks
+with vDSO support for fast userspace reads. With the auxiliary clock
+support in phc2sys, an auxiliary clock could be synchronized to the
+PHC through both phase and frequency adjustments, while applications
+could read the synchronized clock without a syscall.
 
-The MEMFD_LUO_ALL_SEALS check also cannot trigger right now:
-memfd_add_seals() rejects anything outside F_ALL_SEALS with -EINVAL, and
-F_ALL_SEALS is identical to MEMFD_LUO_ALL_SEALS. It is only useful if a
-new seal is added to F_ALL_SEALS without updating memfd-v2, so it does
-make sense to keep it for symmetry with preserve. But the commit message
-presents it as a necessary abort point, and it should say instead that it
-guards against future seals.
+It seems that this approach could achieve similar goals by reusing
+the existing timekeeping and clock synchronization infrastructure.
 
-Because seals are only ever added, the "seals != ser->seals" condition
-adds nothing. This would be enough:
-
-	seals = memfd_get_seals(args->file);
-	if (seals & ~MEMFD_LUO_ALL_SEALS)
-		return -EOPNOTSUPP;
-	ser->seals = seals;
-
-with a negative return value handled the same way if you want to keep the
-error check.
-
--- 
-Sincerely yours,
-Mike.
-
+Thanks,
+Yiyang
