@@ -1,95 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=173.37.142.93
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177168;
-	b=kCTtwNz+0hxIe9AnSXBMYS6xogAgCK4pY5Bygkg37U/axwv+SBXAtP38nEYo4+xyNCkK
-	 wZlzSgCeuPEQ6wXs45XOwME0si7vxjjpreLkywUZ4kqHZ3292tyQMSOzSndN8k4rZf8JW
-	 j0FUA6qaS8StMLsUNG5E0HN3JXUFsQr64sqUTilV3vD+ram5o//M8VQ8bAh5d5p4Sofoy
-	 4qTBK2icu1kgb9K72emQFQRaCOKfH6kvNODay5oeCC3VrldCm7UB16SfccA9Q/pryT1ax
-	 u3lm5RyyYUZpcVSwWX3vJ48S8Ai7TFGg7zHDH38DSq4ZgjKKZI0Qd/8G0nOwmEDOeiA==
+	t=1797179569;
+	b=p2W4dvLla4w1zHOAJoa1tFnafWinfaHPvmQ/ajnWOUKGzD7Vgd5vlbS4ijAFJ8De4PrW
+	 o83uSyPEgSI4xdrfoWnDJPXiKtEhlNVrDHczkHdfJAO1SldT4icqz1Rbg6Ug+w3S2gtxd
+	 UZNg0L7HwxA800IKbaL0f63N1zi6JTlAlXUDMIDqJ/mSckK8lYb7zP77zCadPU2/WOley
+	 4bwXVYd7AZ0vJfbfYaDvjUP4weI0Jsk6lqbWm9jaQtmDdPvk1CxJq1zsrHaC20VU7x5oA
+	 yJap38gcvwSmGX44oY4gIAjYxMO6+9ZXXgqFLQ4VpmCA8+77jlW7xwPINAG/heNa61w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177168;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=OTyh81AMlmBUmk6oicKIE+1EyGjeds9mwTF0IruWmVI=;
-	b=2dvwj0aMfya64yIUlhL5D5zTmKpKu4YqGFcFdMdYIbndGRT0xC3Sk2p1j3DHvvG8vEcN
-	 ODUnquAZseO9rH9jBpvNWnl2y+9jyuRwhsIrSXaPdfPD1xr7TZelDZDBjBUuoOOlt4/Bu
-	 zIM+bEbGpe5KhsP5V9HIhwbsGsPqD1F9u+nkF1KRQuf0+qI8ZNTG/wM2EepY2cQbS4j7T
-	 6z7vtMWzdpML5LrBjpp+KvAeRMsQbhqf5SoBL9NrpHoTEIXCDXiCqqkYNKZkTNCDnzqDA
-	 kpOFDAl1VMFNJM2EHvg3yGhI8miKcr1BgMqqwKIMP9db7lCMd+mTiCfWFw3og/Z5iLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179569;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IPAS-Result:IronPort-Data:IronPort-HdrOrdr:X-Talos-CUID:
+	 X-Talos-MUID:X-IronPort-Anti-Spam-Filtered:X-IronPort-AV:Received:
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Outbound-Client-TLS:
+	 X-Outbound-SMTP-Client:X-Outbound-Node;
+	bh=MQ4SLCxGx2wC/TgSzncpMe0PLoJwNr2HXVhv49/C4PA=;
+	b=Q8Bhj7LnNK2cfEnKbGu64Y4U5fBW89kPb6f4Bqcx1iMrmlhlqZUIMC5TedmaRx583q7x
+	 hMPtC+BbAKYMvusSrV5C+wyNDDOunDtXY+kwhDczQuSaQW2YQUTxUhwlgH6TkxZltF/yJ
+	 VDWrkNWcBSHBAWZ8E0vWS8u0yGa6ykbFO/79HlZhd3X1HvSQI9WsuLP/eQrqduijCC0rT
+	 a2fPC8de7E4rFXn7nZLKpJHfNPog09AFumLNb1AvIZ4BFS22FJ+Mh8cEaHDjdwkJ7GSSb
+	 mXnAV2bhWvtuM+1ToQq9RIihuVfDS8/oo5nNPvokrbajT18TPN667xXgkIoTECSHV2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=If7mWORw;
-	arc=none smtp.remote-ip=209.85.219.45
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=cisco.com;
+	spf=pass smtp.mailfrom=cisco.com;
+	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=gaNmzxgV;
+	arc=none smtp.remote-ip=173.37.142.93
+Received: from alln-iport-6.cisco.com (alln-iport-6.cisco.com [173.37.142.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DFB1606A6B0
-	for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 15:52:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DFB1606A6B0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B42C606A31D;
+	Sun, 13 Dec 2026 16:32:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B42C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cisco.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cisco.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=If7mWORw
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-921d253bb28so23902776d6.1
-        for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 07:52:47 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=gaNmzxgV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797177167; x=1797781967; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OTyh81AMlmBUmk6oicKIE+1EyGjeds9mwTF0IruWmVI=;
-        b=If7mWORwcSQDOC92PnxT8SWEUTU2J634HzmB/okL7k3SNl39lsrpxQSZiWjW8tUyDV
-         gqupUhyd4S8PpGhyRwFwQfYjX1g2yS2WtxeD7RJPz+ZY8AWcIM9eXjEE4rXoM/MbLMFj
-         TnU30uHj54Vusz0fLO4hggjFwwaJnUZkt+bKW1Xtu7ndmbxbb3HqFR/K/ywb00532IHM
-         hycCJ7pAPTQHCxRnMYomZQtrkCfRwB7WpnESUFLRvJijtIOIs0ziqNTnEehS9OvW4OIb
-         SZwrvbH4YZx+/fFK/xjFHidy15IVsQtTR0CgIQZYnr5HHj8yZee7LhQY8vv4rZxfJ5sh
-         y4DQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797177167; x=1797781967;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OTyh81AMlmBUmk6oicKIE+1EyGjeds9mwTF0IruWmVI=;
-        b=YHSGs30n0ot6dLVAYgIcugFI/qp0mxG8504aNL2ZX8iOJfrZ665CBP9BFfs4GD9pG5
-         vPVobbsgvQmW3yFOexcqSSYYgH0aMfAQsNaF2KWw/z26y6MbwtbTq5j78e6nvJmr9f33
-         c9+4cVu0G39f/4tm++gVf0EEwe2MjBmrdlFZyCHCK/QHfJOGQXQMOVuZfM5Tp0zhrM+H
-         nZONE4nK76Bo2DZt5Mn4J++yl9dG+13YT7lgmwKNqIKwGQaD+Bia52i7kgLEZ+2mMtdn
-         xkGIFqNZZqQOA4+rJDVDU+f05yapv5lj4mLsT69jGP6RxGsAXFpam/yjPY7yC81+tX8j
-         2fcQ==
-X-Forwarded-Encrypted: i=1; AL+hErEMSxLTmVe69ur0FZWdFKUq17t2sz9lHykWijFV7bTLTIn0QdEUReo6/ALyPJ4QUq42v5Q2Ow0wWT/O55dOktY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG777dL9DsAvWsVRmlw6y7j375J+je6E0oLKSllUxoQh8EAkfhs
-	6YOY4zFMfH0FxlYmaUGrfGPd55MHUjax9Q2wbRo4gqjjkXYIYzomqA1O
-X-Gm-Gg: AZFdTZfeHtaCnQWkY07+rOZF+RmawfcSfXtsScPzzBshMmo30YvvFKCU+zM+sPjUi/8
-	BJoTEzoLHy7GDZauvB0NLRoGKL/KWU9yjBMVE2lWD4uLpJtEV7yNdqOYnXuWG4yFzTet7odqNHY
-	C0RpClI7e19XW4zdmkYDllMZrGw3uKILKDDkhb6e40pYr3VeLUGtoTt5CCH7iiQHYFzYzK8ArXx
-	1BCatwsDPV27ug4TpChISp/jeuawKeqPpwGCLYgA7qSFhOluvL7m3x8C3g0QA25nAHaUhUKNsSG
-	EVeKB24exbnbV6T2hLIiJWWrrX1SBeDLnucwseb8fn0EnPS8wRLB2rSH1jOKpCaAaGTRBTsHNvv
-	zghCecp9YF4m6tB72sFeZ+daY14I4xiDTLTZOESvkxh57CUaHeLy6zD3y+DXXyMw53gyBQvDRaj
-	JUW/pt75xFQORufO5C31VKX53NAmwXrDq8UAVBjovlqImzCotEvWr9KyUO91ne/Mj/ssgKd9TAL
-	eTmiRYC7KQVzy6wFRHF9lQ4yVpS/7BhDXagbFS/m0ZGiEhXrUj7gQWlm5AI9qvb7JWySgaNPiaw
-	1EyE7CEnuH+L4qHuZ5DHvWlhyTG0D87wErU=
-X-Received: by 2002:a05:6214:194e:b0:921:cac9:9962 with SMTP id 6a1803df08f44-923fc1b7bc1mr77452226d6.27.1797177166960;
-        Sun, 13 Dec 2026 07:52:46 -0800 (PST)
-Received: from localhost ([70.8.223.26])
-        by smtp.gmail.com with UTF8SMTPSA id 6a1803df08f44-92407b9543dsm16019936d6.14.2026.12.13.07.52.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 07:52:46 -0800 (PST)
-From: "Peter Graham" <petegeeg@gmail.com>
-To: "Ming Lei" <tom.leiming@gmail.com>, "Jens Axboe" <axboe@kernel.dk>
-Cc: "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <shuah@kernel.org>,
- "Randy Dunlap" <rdunlap@infradead.org>, <linux-block@vger.kernel.org>,
- <linux-doc@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: [PATCH v3 2/2] selftests: ublk: test shmem zero copy with NEED_GET_DATA
-Date: Sun, 13 Dec 2026 10:40:52 -0500
-Message-ID: <20261213154052.78d1bf854ca3bbe7@gmail.com>
-In-Reply-To: <20261213154052.eebd759fb7418dfc@gmail.com>
-References: <20261213154052.eebd759fb7418dfc@gmail.com>
+  d=cisco.com; i=@cisco.com; l=5412; q=dns/txt;
+  s=iport01; t=1797179569; x=1798389169;
+  h=from:subject:date:message-id:mime-version:
+   content-transfer-encoding:to:cc;
+  bh=MQ4SLCxGx2wC/TgSzncpMe0PLoJwNr2HXVhv49/C4PA=;
+  b=gaNmzxgVi2hrJV3T+CAfaEQ8QunjnpDaulaGAWYpZJ9wkD0meAgmsXv3
+   aqqtNcEg3n7HfGP8hj8pOVh0Ip5DJx/KECaYgm1BQV8geCMzljR3i0AUW
+   w3eGhCXyNld0jTHXoFUNdcURboDKQgOvaOBSh9dBxQZ43ONHPma7sAeGH
+   JW/sbqAyVqwimSTMsLzDQpkMzJHHn8ydX6UceGWSf8Wo1yUoU1PFX0K6G
+   +11kpPO9oT0wjAVF8RkQIioJWk6tlmjv7a8vQeB9Jtt74KCgp5hCYjHdF
+   hxFHKb/j3ev33iI4EqPtSnNcOuZsY25ZFIbkj1Jyct097L3xxTZCSJREB
+   w==;
+X-CSE-ConnectionGUID: Yu/eJaFIQLGjmxKmUh+1Rw==
+X-CSE-MsgGUID: aeZBpNcsQSi+wO2beYGa6w==
+X-IPAS-Result: =?us-ascii?q?A0AnAACpxx5r/5UQJK1aHAEBAQEBAQcBARIBAQQEAQGBf?=
+ =?us-ascii?q?AcBAQsBg0tgQ0kEhFWIG4c4giGeLBSBag8BAQEPSgcEAQGFBY4mAiY0CQ4BA?=
+ =?us-ascii?q?gQDAgMBAQEBAQEBAQEBAQEKAQEFAQEBAgEHBYEOE4ZPDZAVJ1Y1AiYCSBYBC?=
+ =?us-ascii?q?QmDAgGCdAMRuGR6gTKBAYR+2UuBdBWBCi4BhXOCbgGBcoQKO4REJxuBSUSBF?=
+ =?us-ascii?q?YNqhBsECgEDg3KCagSBDn8VgQyCVoIegxaEG4QHihwJP4ECHANZLAFVEw0KC?=
+ =?us-ascii?q?wcFY1IzAyAKCxISGBUCFB0SDwQWMh1wDCcSKRcvWBsGBYEccxQEE4ESgQNbg?=
+ =?us-ascii?q?SsmXQEhgQZOgSgCBoJKggACAUZBDgdFUwklQxJHJCIIEgkBExosCoEaNTwJJ?=
+ =?us-ascii?q?j8VDGcIAxoFQAIfCAINDHI5EDAcJC8FFyY8GweBDCcdGxcOAigGFSELgQsaB?=
+ =?us-ascii?q?QdtBxcnAhgNSBEsNwYPGQQ9AW4HlUiCLgFwAQ5KCyELBx4GUAQMOk4aARABH?=
+ =?us-ascii?q?gkCOpJXg0JJjV1rgTWfXIQtgWmKPZVVM4Vbkg+TCZYlgmMjjWiVbRgDTYRrg?=
+ =?us-ascii?q?Wg8gVkzGggbFTuCZwlKGQ+OKxmIc1GJWQG/FicyAjsCBwIHDgMLhkaLIwEPF?=
+ =?us-ascii?q?weBUQEB?=
+IronPort-Data: A9a23:jyi2HKARgtI3cxVW/4Liw5YqxClBgxIJ4kV8jS/XYbTApD8i1TdTz
+ GRLXmGPbvmCNDT2fotyPYS08hsAv5XWyNI3OVdlrnsFo1CmBibm6XV1Cm+qYkt+++WaFBoPA
+ /02M4eGcYZsCC+G+39BC5C5xVFkz6aEW7HgP+DNPyF1VGdMRTwo4f5Zs7ZRbrVA357jUmthh
+ fuo+5eBYQX8gGYuWo4pw/vrRC1H7ayaVAww5jTSVdgT1HfCmn8cCo4oJK3ZBxPQXolOE+emc
+ P3Ixbe/83mx109F5gSNy+uTnuUiG9Y+DCDW4pZkc/HKbitq+kTe5p0G2M80Mi+7vdkmc+dZk
+ 72hvbToIesg0zaldO41C3G0GAkmVUFKFSOuzXWX6aSuI0P6n3TE8ugpAWM/E6wh3sl1BHFt8
+ MEYa2k3cUXW7w626OrTpuhEj8AnKozveYgYoHwllGufBvc9SpeFSKLPjTNa9G5v3YYVQ7CHO
+ YxANWsHgBfoO3WjPn8MAY4/h+erhlH0ciZTrxSeoq9fD237nVYvi+W9bYePEjCMbcxYrGyAg
+ Gndxl/4QQ49btaS+BWMrG3504cjmgu+Aur+DoaQ+vd0jVi7ymUNBRgSUlWn5/+0liaWQN5RA
+ 0IT/yslraUsskmmJvHiXhm8rXuOlhEbXNVUHqsx7wTl4qfY/gOQFGUYZj1MctorsIkxXzNC/
+ l+OhdbyLT9iqruYTTSa7Lj8hTCvMyE9LmIYYyIACwwf7LHLu4EuhxLnTdt5FqOxyNrvFlnYy
+ jaGtiUhxLMekcIGyY2/4FbBxTmszrDRRwQ44AT/RG+p7gplIoWiYuSA7Vnd8OYFL4uDSFSFl
+ GYLltLY7+0UC5yJ0iuXT40lGLCv+ubAMybRhVBzEoI93yqi9mTlfo1K5jx6YkBzPa4sfzL1b
+ ELNkR1e6YUVP3awa6JzJYWrBKwXIbPIHNDhULXQK9FJeJU0LVXB9yB1bknW1Gfo+KQxrZwC1
+ V6gWZ7EJR4n5W5PlVJam891PWcX+x0D
+IronPort-HdrOrdr: A9a23:YUTn4a63zENvGinTXQPXwFbXdLJyesId70hD6qm+c20wTiX+ra
+ CTdZUgtCMc5wx8ZJhNo7q90cq7L080i6Qb3WB5B97LNzUO01HEEGgN1/qG/xTQXwaistNH3a
+ 1jc69xYeeAbmRSvILR4QG+Hdpl4PTvytHLuc7ui1pgUg1ubbht9ENaBhbzKDwOeCB2Qbc0C5
+ aY4NNKvH6beXoRZtmmHXVtZZmkmzSyruOAXTc2Qzg69QKJkTSkrJT+ExSew1Midgkn+8ZbzY
+ AA+DaJnJlKdJqAu2Th61M=
+X-Talos-CUID: =?us-ascii?q?9a23=3Am2fI/2juWZTMmWwl1TTLQV7NwjJuQ2CawVXZDW6?=
+ =?us-ascii?q?BLUlrTa22TGKQu/pejJ87?=
+X-Talos-MUID: 9a23:PgDPywlpmNJyz6bwjZF9dnprOfVC+4KlE3k2kNYZnJOOOB1fMmmC2WE=
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-AV: E=Sophos;i="6.29,98,1794873600"; 
+   d="scan'208";a="926358552"
+Received: from alln-l-core-12.cisco.com ([173.36.16.149])
+  by alln-iport-6.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 13 Dec 2026 16:32:41 +0000
+Received: from [127.0.0.1] (unknown [10.188.114.96])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by alln-l-core-12.cisco.com (Postfix) with ESMTPS id F070C18000156;
+	Sun, 13 Dec 2026 16:32:39 +0000 (GMT)
+From: Satish Kharat <satishkh@cisco.com>
+Subject: [PATCH net-next v7 00/10] enic: add V2 VF receive control over
+ MBOX
+Date: Sun, 13 Dec 2026 08:32:22 -0800
+Message-Id: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -99,193 +112,141 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJbIHmsC/yWNwQ6CMBBEf8Xs2U3aQov1V4yH7rJIjSmmxYaE8
+ O+CHt/MZN4KRXKUAtfTCllqLHFKO3TnE/AY0kMw9juDUcYprx1Si5IiY8lxqlgN1gGzsMQqyFO
+ a8/RCstwq6oNY8rA/vbMMcflZbpBkxiTLDPd/Uz70FJ4PybGlUAQph8TjEdm+Yd/oToszwV+8c
+ Z0nxdr31mvbNNboYFpi2LYvYvxSGcwAAAA=
+X-Change-ID: 20260916-b4-enic-sriov-v2-vf-receive-control-b5c40bdae5b9
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Sesidhar Baddela <sebaddel@cisco.com>, 
+ Aravind Dhanasekaran <aradhana@cisco.com>, 
+ Reese Faucette <rfaucett@cisco.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+ Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797179559; l=5743;
+ i=satishkh@cisco.com; h=from:subject:message-id;
+ bh=qFODfMMpUu6lOwP/xzthi4w+QXxaUzprAfKQ/wLysAk=;
+ b=cF06Tqao/29sADrtF3YxAS1ChSs2RIB7UeOmBUjP2YcsMOwj59TeknYI3BF0kqGVTzXfT3XE1
+ 9sAVrj2uurUAVHxAmQrj8aWus3h9bp4VrPtorKszFWLamWfwE5/zNRu
+X-Developer-Key: i=satishkh@cisco.com; a=ed25519;
+ pk=4BxbLoCGvHeIMH/PbpiNVx8/2IcTjFvqcr0AD8K6WLY=
+X-Outbound-Client-TLS: ANONYMOUS;unknown [10.188.114.96];TLSv1.3;TLS_AES_256_GCM_SHA384;256
+X-Outbound-SMTP-Client: 10.188.114.96, [10.188.114.96]
+X-Outbound-Node: alln-l-core-12.cisco.com
 
-Add test_shmemzc_05.sh on the loop target with --shmem_zc, --htlb, and
--g (UBLK_F_NEED_GET_DATA). Run fio CRC32C verification first from the
-registered hugetlbfs buffer (zero-copy path) and then from anonymous
-memory (fallback copy path using the FETCH_REQ / COMMIT_AND_FETCH_REQ
-buffer), and verify that UBLK_F_NEED_GET_DATA is cleared in the
-negotiated device flags.
+An ENIC V2 VF relies on the PF for its station address and receive
+filters. Add VF mailbox support for the station address, secondary
+address lists and packet-filter modes. Serialize VF requests around
+the single expected reply slot and recover the mailbox when the VF
+can no longer establish the PF's state.
 
-Assisted-by: Gemini:gemini-4-neon
-Signed-off-by: Peter Graham <petegeeg@gmail.com>
+Patches 1 and 2 prepare the shared ENIC code. They serialize address
+list reset with receive-mode updates and make datapath stop and reset
+bookkeeping consistent. Patch 3 adds the receive-mode scheduling
+helper. Patches 4 through 6 serialize VF requests, recover the mailbox
+and validate replies. Patch 7 adds synchronized address publication.
+Patch 8 manages station MAC policy. Patch 9 gives the default self FDB
+its own address reference before patch 10 uses asynchronous receive
+mode to apply and replay VF filters.
+
+The net-next base contains b3ae89a2e167 ("enic: retain admin-channel DMA
+until queues stop") and 65230b3ffd75 ("enic: require DEVCMD2 and set
+the V2 VF mailbox source"). The in-tree V2 PF enable path remains
+dormant. A later PF series must supply the mailbox and cleanup
+contracts and register sriov_configure. A compatible PF must permit
+CMD_SRIOV_STATS_GET for the VF index query.
+
+Changes in v7:
+- Put the shared address-list and stop/reset changes first, ahead of
+  the VF mailbox work. Preserve deferred INIT on legacy soft-reset
+  fallback and limit INIT after a direct soft reset to V2 VFs.
+- Clarify that another mailbox fault during internal reopen can
+  require an administrative down/up. Leave a bounded automatic
+  retry to follow-up work.
+- Require fresh registration after an unrecognized MAC reply status,
+  including for an ADD-only request. Clarify mailbox payload lengths
+  and the dev_addr_set_sync() calling context.
+- Allow VF_UNREGISTER through the recovery send gate while the VF is
+  registered and the admin channel is live with unpoisoned TX.
+  Quiesce the administrative-MAC worker on detach before unregister.
+  Attempt unregister before closing the channel if recovery fails
+  after registration.
+- Document the running VF's fixed station MAC policy, align cached
+  MAC storage and snapshot administrative-MAC flags under their lock.
+- Track default self-FDB references separately so rapid re-add and
+  duplicate delete preserve receive filter synchronization. Keep the
+  existing global multicast flag in netlink and procfs.
+- Count link-local self-FDB group addresses against multicast capacity
+  and keep one PF filter while either netdev address list needs it.
+
+Validation
+
+- Fixed and delegated MAC policy, live administrative MAC changes,
+  and secondary unicast and multicast reception passed.
+- Packet checks covered 31 secondary unicast and 32 total multicast
+  entries. With selective denial enabled, an allowed address received
+  frames while a denied address in the same batch received none.
+- Bidirectional VF-to-VF traffic passed with Ethernet frames of 1514
+  and 9014 bytes.
+- Secondary unicast reception continued across a rapid self-FDB delete
+  and re-add. A repeated delete returned -ENOENT and the filter was
+  removed once. A netlink selftest covered overlapping multicast owners.
+- With an injected datapath reopen failure after VF re-registration,
+  the PF received VF_UNREGISTER before the admin channel closed.
+  The VF came up again after an administrative down/up.
+- Mocked PF tests covered link-local address reference transfers and
+  ambiguous mailbox replies.
+
+Sashiko reported the reviewed findings.
+An LLM assisted with implementation, code review, changelog drafting,
+and test automation.
+
+Link to v6: https://lore.kernel.org/netdev/20261204-b4-enic-sriov-v2-vf-receive-control-v6-0-ca38950bbe07@cisco.com/
+
 ---
-Changes in v3:
-- Simplify skip branches to exit "$UBLK_SKIP_CODE" (EXIT trap cleans up).
-- Move flags lookup to _get_ublk_dev_flags() in test_common.sh.
+Satish Kharat (10):
+      enic: hold the address list lock while resetting filter state
+      enic: track datapath state through stop and reset
+      net: add netif_rx_mode_schedule_update()
+      enic: serialize V2 VF mailbox requests
+      enic: recover V2 VF mailbox after request failure
+      enic: validate V2 VF configuration replies
+      net: add dev_addr_set_sync() for driver address updates
+      enic: manage V2 VF station and administrative MAC
+      net: track default self FDB address ownership
+      enic: configure V2 VF receive mode over mailbox
 
- tools/testing/selftests/ublk/Makefile         |   1 +
- tools/testing/selftests/ublk/test_common.sh   |   4 +
- .../testing/selftests/ublk/test_shmemzc_05.sh | 132 ++++++++++++++++++
- 3 files changed, 137 insertions(+)
- create mode 100755 tools/testing/selftests/ublk/test_shmemzc_05.sh
+ drivers/net/ethernet/cisco/enic/enic.h         |   67 +-
+ drivers/net/ethernet/cisco/enic/enic_admin.c   |   39 +-
+ drivers/net/ethernet/cisco/enic/enic_dev.c     |   11 +
+ drivers/net/ethernet/cisco/enic/enic_dev.h     |    1 +
+ drivers/net/ethernet/cisco/enic/enic_ethtool.c |    5 +
+ drivers/net/ethernet/cisco/enic/enic_main.c    | 1823 ++++++++++++++++++++++--
+ drivers/net/ethernet/cisco/enic/enic_mbox.c    |  783 +++++++++-
+ drivers/net/ethernet/cisco/enic/enic_mbox.h    |   89 ++
+ drivers/net/ethernet/cisco/enic/enic_rq.c      |   11 +-
+ drivers/net/ethernet/cisco/enic/vnic_dev.c     |   21 +-
+ drivers/net/ethernet/cisco/enic/vnic_dev.h     |    2 +
+ include/linux/netdevice.h                      |    4 +
+ net/core/dev.h                                 |    7 +
+ net/core/dev_addr_lists.c                      |   77 +-
+ net/core/dev_addr_lists_test.c                 |   79 +
+ net/core/dev_api.c                             |   23 +
+ net/core/net-procfs.c                          |    2 +-
+ net/core/rtnetlink.c                           |   17 +-
+ tools/testing/selftests/net/rtnetlink.py       |   90 +-
+ 19 files changed, 2984 insertions(+), 167 deletions(-)
+---
+base-commit: 5d3c93171e62a9892679b0c19d591533521a24bc
+change-id: 20260916-b4-enic-sriov-v2-vf-receive-control-b5c40bdae5b9
 
-diff --git a/tools/testing/selftests/ublk/Makefile b/tools/testing/selftests/ublk/Makefile
-index 2021ef6431..730dcc0fb4 100644
---- a/tools/testing/selftests/ublk/Makefile
-+++ b/tools/testing/selftests/ublk/Makefile
-@@ -64,6 +64,7 @@ TEST_PROGS += test_shmemzc_01.sh
- TEST_PROGS += test_shmemzc_02.sh
- TEST_PROGS += test_shmemzc_03.sh
- TEST_PROGS += test_shmemzc_04.sh
-+TEST_PROGS += test_shmemzc_05.sh
- 
- TEST_PROGS += test_stress_01.sh
- TEST_PROGS += test_stress_02.sh
-diff --git a/tools/testing/selftests/ublk/test_common.sh b/tools/testing/selftests/ublk/test_common.sh
-index be99f4618..cec20fac9 100755
---- a/tools/testing/selftests/ublk/test_common.sh
-+++ b/tools/testing/selftests/ublk/test_common.sh
-@@ -126,6 +126,10 @@ _get_ublk_dev_state() {
- 	${UBLK_PROG} list -n "$1" | grep "state" | awk '{print $11}'
- }
- 
-+_get_ublk_dev_flags() {
-+	${UBLK_PROG} list -n "$1" | grep "flags" | awk '{print $9}'
-+}
-+
- _get_ublk_daemon_pid() {
- 	${UBLK_PROG} list -n "$1" | grep "pid" | awk '{print $7}'
- }
-diff --git a/tools/testing/selftests/ublk/test_shmemzc_05.sh b/tools/testing/selftests/ublk/test_shmemzc_05.sh
-new file mode 100755
-index 0000000000..4311510647
---- /dev/null
-+++ b/tools/testing/selftests/ublk/test_shmemzc_05.sh
-@@ -0,0 +1,132 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# Test: shmem_zc with -g (UBLK_F_NEED_GET_DATA) on loop target
-+#
-+# UBLK_F_NEED_GET_DATA is cleared when UBLK_F_SHMEM_ZC is set, so
-+# zero-copy writes from the registered hugetlbfs buffer keep iod->addr
-+# intact and non-matching writes fall back to the buffer passed by
-+# FETCH_REQ / COMMIT_AND_FETCH_REQ.
-+
-+. "$(cd "$(dirname "$0")" && pwd)"/test_common.sh
-+
-+ERR_CODE=0
-+HTLB_MNT=
-+OLD_NR_HP=
-+
-+_cleanup_htlb() {
-+	if [ -n "$HTLB_MNT" ]; then
-+		rm -f "$HTLB_MNT"/ublk_buf
-+		umount "$HTLB_MNT"
-+		rmdir "$HTLB_MNT"
-+		HTLB_MNT=
-+	fi
-+	if [ -n "$OLD_NR_HP" ]; then
-+		echo "$OLD_NR_HP" > /proc/sys/vm/nr_hugepages
-+		OLD_NR_HP=
-+	fi
-+}
-+
-+_exit_cleanup() {
-+	local devs=()
-+	local dev_id
-+
-+	[ -f "${UBLK_TEST_DIR}/.ublk_devs" ] &&
-+		mapfile -t devs < "${UBLK_TEST_DIR}/.ublk_devs"
-+	for dev_id in "${devs[@]}"; do
-+		_ublk_del_dev "$dev_id"
-+	done
-+	rm -f "${UBLK_TEST_DIR}/.ublk_devs"
-+	_cleanup_htlb
-+	_remove_files
-+	[ -n "${UBLK_TEST_DIR:-}" ] && [ -d "${UBLK_TEST_DIR}" ] &&
-+		rmdir "${UBLK_TEST_DIR}" 2>/dev/null || true
-+}
-+
-+_prep_test "shmem_zc" "loop target shmem zero-copy with -g test"
-+
-+trap _exit_cleanup EXIT
-+trap 'exit 1' INT TERM
-+
-+if ! _have_program fio; then
-+	echo "SKIP: fio not available"
-+	exit "$UBLK_SKIP_CODE"
-+fi
-+
-+if ! _have_feature "SHMEM_ZC"; then
-+	echo "SKIP: SHMEM_ZC not supported"
-+	exit "$UBLK_SKIP_CODE"
-+fi
-+
-+if ! grep -q hugetlbfs /proc/filesystems; then
-+	echo "SKIP: hugetlbfs not supported"
-+	exit "$UBLK_SKIP_CODE"
-+fi
-+
-+HP_SIZE=$(awk '/^Hugepagesize:/ { print $2 * 1024 }' /proc/meminfo)
-+if [ -z "$HP_SIZE" ] || [ "$HP_SIZE" -lt 8192 ] ||
-+   [ "$HP_SIZE" -gt $((64 << 20)) ]; then
-+	echo "SKIP: unsupported hugepage size"
-+	exit "$UBLK_SKIP_CODE"
-+fi
-+
-+HTLB_SIZE=$((HP_SIZE < (4 << 20) ? 4 << 20 : HP_SIZE))
-+NR_NEED=$((HTLB_SIZE / HP_SIZE + 2))
-+
-+OLD_NR_HP=$(cat /proc/sys/vm/nr_hugepages)
-+echo $((OLD_NR_HP + NR_NEED)) > /proc/sys/vm/nr_hugepages
-+NR_HP=$(cat /proc/sys/vm/nr_hugepages)
-+if [ "$NR_HP" -lt $((OLD_NR_HP + HTLB_SIZE / HP_SIZE)) ]; then
-+	echo "SKIP: cannot allocate hugepages"
-+	exit "$UBLK_SKIP_CODE"
-+fi
-+
-+HTLB_MNT=$(mktemp -d "${UBLK_TEST_DIR}/htlb_mnt_XXXXXX")
-+if ! mount -t hugetlbfs none "$HTLB_MNT"; then
-+	echo "SKIP: cannot mount hugetlbfs"
-+	rmdir "$HTLB_MNT"
-+	HTLB_MNT=
-+	exit "$UBLK_SKIP_CODE"
-+fi
-+
-+HTLB_FILE="$HTLB_MNT/ublk_buf"
-+if ! fallocate -l "$HTLB_SIZE" "$HTLB_FILE"; then
-+	echo "SKIP: cannot allocate hugetlbfs buffer"
-+	exit "$UBLK_SKIP_CODE"
-+fi
-+
-+_create_backfile 0 16M
-+BACKFILE="${UBLK_BACKFILES[0]}"
-+
-+dev_id=$(_add_ublk_dev -t loop --shmem_zc --htlb "$HTLB_FILE" -g "$BACKFILE")
-+_check_add_dev "$TID" $?
-+
-+# Zero-copy writes and reads using the registered hugetlbfs buffer
-+_run_fio_verify_io --filename=/dev/ublkb"${dev_id}" \
-+	--size=16M \
-+	--mem=mmaphuge:"$HTLB_FILE" \
-+	--hugepage-size="$HP_SIZE"
-+ERR_CODE=$?
-+
-+# Non-matching anonymous buffers fall back to the FETCH_REQ copy buffer
-+if [ "$ERR_CODE" -eq 0 ]; then
-+	_run_fio_verify_io --filename=/dev/ublkb"${dev_id}" \
-+		--size=16M
-+	ERR_CODE=$?
-+fi
-+
-+# Verify UBLK_F_NEED_GET_DATA (0x4) was cleared during ADD_DEV
-+if [ "$ERR_CODE" -eq 0 ]; then
-+	flags=$(_get_ublk_dev_flags "${dev_id}")
-+	if [ -z "$flags" ] || [ $((flags & 4)) -ne 0 ]; then
-+		echo "UBLK_F_NEED_GET_DATA not cleared (flags=$flags)"
-+		ERR_CODE=255
-+	fi
-+fi
-+
-+# Delete device first so daemon releases the htlb mmap
-+_ublk_del_dev "${dev_id}"
-+_cleanup_htlb
-+
-+_cleanup_test
-+
-+_show_result "$TID" "$ERR_CODE"
--- 
-2.53.0
+Best regards,
+--  
+Satish Kharat <satishkh@cisco.com>
+
