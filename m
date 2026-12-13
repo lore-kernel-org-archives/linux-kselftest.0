@@ -1,45 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185320;
-	b=w5jmqAszEdTDrNKxFBAeuhVbsX066M/xongpb4IzbQrJj43dSyJPP+yIuNjUGXuFXZts
-	 Cj8gegZO5jGuz0YJ9qjGBpTO4MO1k6hDnHslufenoVM/z+nR+dhW/3hTtUGmBf1070v0+
-	 B66Vs2onEuBU13wu5YvPJICxisyp4vfo3Kz6ItpISiKgMPQNwaAQRNMis2IAX/dEu8MK2
-	 5+j+mKFXpyMx8nkRO6W5s6BXLFWOncsZO5/XVOpQPnuPBBv8qQ1RubBe2NQclWe75F2bN
-	 kZF2w2G28kTrPbD48sSuQnpFlxstHuaLoemVkR14BqzOh/HySnQK+2tc6lNFWG2YLlg==
+	t=1797190770;
+	b=1+lgRbvX/NRJSrQQWXlMpn01lambQ/iZgjcwDl1VA2oT83N+kpbdCeW0igqyBHpVMCPJ
+	 rctCav+GkXBLbVbbmhmi83KpegcwEW7iWRGSGoodrZM1vM6Y2tlpDZMlt3UCStq6af6Ws
+	 rgOvbCub3qyU+6pJGGXgUEoJniU777RJ4W1VyCr6S8QTWK3g69TSl6H9zA+rGObVxDydb
+	 8l1xrTwQJjw/nQGfZMGoabEGUee3rWQLC1OXCcbDjM7wu2MvnZQtx5m4S8A0tGT2mK/cy
+	 dRkcjwWvAEkZKuosNCGrPm59bzXejWNZ6F8K4hm/yrM6ODBqgMbDcVLYAGup4ySdz8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185320;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=wmZKTH/X5blpZfgTAIbNzzhtufPohb52Q+bG7r8TYyQ=;
-	b=r6xC3zi/qKauiO7iamWXP0HVbdJKHw5k4BuR0xLyIdv6K1sb+oj8r+D6Lujvz2sF2Orj
-	 vmUhWvoNfjqCeaoKvPBItKjFAY3cs/6CXJf5nICLM+siPGNt3i8IDd6kd3j0W/jspLsgu
-	 OzEyXGzl33EN6XQvGt3mGI6Tdxm54uwllDLf98daebIHlRKx2Ok64Zro9QzA711+QHkm7
-	 XK2tYUChCkRyVYxuU9OMUlKPQVwUtx44yTfb6z6qx6UeDV0Szbb5lyd0k6zvDXkuYNrRZ
-	 6+r0zCLZAPeS5Gh2pglidhtSdwdTi3jf1yhllnNScM3CfBu1FGdPMDC+XjwshXDFNSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797190770;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=5CNVqJaNFgqyZKoENF6vsSMT0l8PKOuvffTWwzdVD8k=;
+	b=ATmI0k1RP4KwPMg7wrKvPOAENO1K61mHyLG1/njY9td6uk4azElkW48KLSfbvz+dEbzZ
+	 2sqxeuq6wW94CsUr5xfivWOxDvtrEJCWt0cirKXrtYLqhh4U8vBGLKoUa3XUpove63c47
+	 6JAiH7JPoCFJrPhBGsj7jfQjcK7xWp4EaeKn+1FcSTsCthdIsuNwAqa6fBDY0Ay1+An+R
+	 ZrdcISHXdfZAnBXmD8OJp62RHtf7TMsmE3FJ4MVA8ff9DVOtlCscQNu4Vi4GIqcun9HaK
+	 2mN6EwJ6xIdHymjCMYNJJHb+cZ6iKHyGInj1qKrWG92mprIU00Hh2ZmMhB9PC5EZrjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7EjNWUd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OpYoG3w7;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD6A60A2608;
-	Sun, 13 Dec 2026 18:08:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD6F606A339
+	for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 19:39:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBD6F606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7EjNWUd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 649321F00936;
-	Sun, 13 Dec 2026 18:08:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797185320;
-	bh=wmZKTH/X5blpZfgTAIbNzzhtufPohb52Q+bG7r8TYyQ=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=l7EjNWUdjqR66gG+hF0SAtXfpZOvKfEnxmNvTzt43pI2lx1dnzdqmc3rhMB86PgyV
-	 nct/ITMlPAN0W9u6hQG77CdCO+E546qycPNrPBu7Y5EDGPKCewuoGLw+K4CVN4+CTY
-	 WQQ1AGARNsaZawUrUjjWzyplZ9iycf9DVigwJyyYZI4G3FrRsXuuXRbuvYtoyywR9b
-	 rPwOIrsYkIcj1zsgWT4bgcIfDgsMt/WBiZ+f/oGWOPCHG+qKL5LNh7+iVmuTdOeUyv
-	 1JMeWPbwBi0prAt+SZDGHtVdH+bmoEQMCKPge2+obQuZnLmov/pOPC61CKZZNrxbI6
-	 kEqzAovQLkxGw==
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OpYoG3w7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797190768;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5CNVqJaNFgqyZKoENF6vsSMT0l8PKOuvffTWwzdVD8k=;
+	b=OpYoG3w7OU/pPanZ0YAjLf/3tJ0n5ubhcXByhNUS1DVSiPSjhIJ5OkBARHlDh1wWE0S+hs
+	ScZzb4d5es61DCUJ6F1HOrju+Ra65GHKlE8nk8VvSOZDIJFtgp3+p7LXQtWiX75/VSqp+f
+	VBJqUSr4v0ECV2FmbDkJr5OAcAsXkTs=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-650-OECL14ESMBuvIB9v2vCxGw-1; Sun,
+ 13 Dec 2026 19:39:22 +0000
+X-MC-Unique: OECL14ESMBuvIB9v2vCxGw-1
+X-Mimecast-MFC-AGG-ID: OECL14ESMBuvIB9v2vCxGw_1797190760
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 507671800473;
+	Sun, 13 Dec 2026 19:39:18 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id B89B7421;
+	Sun, 13 Dec 2026 19:39:10 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Sun, 13 Dec 2026 20:39:18 +0100 (CET)
+Date: Sun, 13 Dec 2026 20:39:09 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: ZHANG Zhengyi <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>,
+	David Laight <david.laight.linux@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"x86@kernel.org" <x86@kernel.org>, "H. Peter Anvin" <hpa@zytor.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Shuah Khan <shuah@kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-trace-kernel@vger.kernel.org" <linux-trace-kernel@vger.kernel.org>,
+	"bpf@vger.kernel.org" <bpf@vger.kernel.org>,
+	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH 0/2] uprobes/x86: Emulate ENDBR as NOP
+Message-ID: <ax70Xfpy41pA5Iom@redhat.com>
+References: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
+ <20261213102315.73cf36b3@pumpkin>
+ <OS7P286MB7762220945023E9A2207F47D98512@OS7P286MB7762.JPNP286.PROD.OUTLOOK.COM>
+ <undine-1797178572571097212-cb9a69d0d3916ce4@undined.local>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -49,60 +101,22 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 18/18] selftests/liveupdate: pci: Test ACS with
- pci=config_acs
-From: Pasha Tatashin <tatashin@kernel.org>
-To: David Matlack <dmatlack@google.com>
-Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org, 
- linux-riscv@lists.infradead.org, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Alex Williamson <alex@shazbot.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@nvidia.com>, 
- Josh Hilke <jrhilke@google.com>, Lukas Wunner <lukas@wunner.de>, 
- Mike Rapoport <rppt@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Parav Pandit <parav@nvidia.com>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Paul Walmsley <pjw@kernel.org>, Pranjal Shrivastava <praan@google.com>, 
- Pratyush Yadav <pratyush@kernel.org>, 
- Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
- Vipin Sharma <vipinsh@google.com>, Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261202003955.3607156-19-dmatlack@google.com>
-References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-19-dmatlack@google.com>
-Date: Sun, 13 Dec 2026 13:07:54 -0500
-Message-Id: <179718527496.320979.4658498151151318243.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=467; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=EtACP10+EidpGjJfRo1brtZ90tmPw8mCZfLSAgpCtwY=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt8EM3ps2GfSAUbw+t6UtzTZkka+Bt8Xmo6Zh
- W4+m5A1kW6JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7fBAAKCRC7dyhM23N6
- 3v57EADAyi73TI2jAvsBjcGkvbv/1zephn8W/6bUSWWL+xcTRw0fKtcO17XNmqCM7Y/fGEjNR4d
- mBIxR258SGD5xszufBDNjY6MlzVNmYR0cQe8nhNIXw3dOYyJyAoZGlMWD8ZALcABgXNgM6B0csC
- cboJrUzRLoUSLead5hwKp5plmyXSFKSAkI5yu5Zfor/9i2xWJyLfeLSHYt8+kbeOYbqcVpXJ3jh
- vETvXJZagXZh9LRcOJvAabGwUinDHPIde1jcf+kU89UeRGGcKJoxsyIxDnoMA1FcITemDYsFGXn
- Wux1SMm2IaRGCSOy2y7TxSFJ9yHJaECxYm0jLBBJYaGc6GUYKIzix3MuMrbcvvXvRBZTreLtb/E
- /6BrucE60RLEaHw48e7QXxemkvvueGv3GbAfG6RrVe2B54lFJam0Moa4Bp88mm+9e7CVlYNTgEa
- pQekYMYIClOAl6R4clBjUkk/w7ZxIdMnHwSl09BlGiLbBkUOehY4LviAXbS8SN+1ZZ4UBgEJb+t
- taITy4wnzptYlgJkVgNYrsB2OWDJtTwr4oGLbfFtlJk4JkY3PRkjmOmCcuBvTQx5NXFJJOTO2CT
- oLxfUxsPCR1D9+dumSs5nQreAym5W3lXxqLPv1qL9wmvt6kZBZsa/KQMb0SLxyusjMwm8snahKb
- 4trX9xE++LAQ8ag==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <undine-1797178572571097212-cb9a69d0d3916ce4@undined.local>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-On Wed, 02 Dec 2026 00:39:55 +0000, David Matlack <dmatlack@google.com> wrote:
-> Add a PCI Live Update test that configures different ACS controls in
-> each kernel with pci=config_acs=. The next kernel must keep the ACS
-> controls of the root port above the preserved endpoint, and apply its
-> own to the root port above the control endpoint, which the test checks
-> with -x acs.
-> 
-> 
-> [...]
+On 12/14, Masami Hiramatsu (Google) wrote:
+>
+> We can just reject probing on ENDBR, and improve userspace tools to point
+> it to the next instruction. That is another way. Note that the reason why
+> I made kprobes to move the probe address automatically, is that the kernel
+> already knows the function boundary. In uprobes, we don't know actual
+> function boundary in the kernel, this means we are not sure where is the
+> actual next instruction. So it seems better here to make the user-space
+> analysis tools smarter.
 
-Acked-by: Pasha Tatashin <tatashin@kernel.org>
+IMO, this seems like the only sane option.
 
--- 
-Pasha
+Oleg.
 
