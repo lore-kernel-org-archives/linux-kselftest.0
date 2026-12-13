@@ -1,63 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797133348;
-	b=TbgTlieA3VsS9DuUEtxCDo13dM+Jzictmm9mfRMVAoXZHoNtSmOJPuJxP0V5YitRsSq+
-	 1YM4RgY2WXijLKg4SuS1DQKeVnNGejmdEeuvTbqLQUr9FV3/mtiZ/3rremrtzPsTt39Vk
-	 YA4hwU/fcO6immPMsqgQCIVD/J0z7tq0mxe/tkgra4QBpMn5kVS+CfzSas+43Bgb3+PJd
-	 nxwkPxVMRY9wS4CTZPX5z+QorV4CawlNJsY3Lh1ikuDm/Ls6C64GAnJcTQSoM+v4QF7dx
-	 iQGWySiMY7AW8hcT5sbj5jo+yJUwPe6nMAu5ddbf2Xbw0fVYS1xwo1e0K+fgh0LE/Jg==
+	t=1797135625;
+	b=lG2Lp2kskFlRHclo0xn4yO99z7HAMayhnVyOcbrGWiUY9K/qpoYj384R/kaQENGbqfoU
+	 tvNFBBLFkpdpPnEuhnYMwq1GDYZRMsaXbvcyHVFzIRF0naJWJst/4LT4YCnEv3i10+j13
+	 g0mlhIixFfAqhKd4k+QczGgdCzUyIMiHcjq1f8F8rbZ/s4MKVRuJnfwH01DoXkC21NYXP
+	 1shmuiGxTEAbmBzWVTKt0HW7Pl6+XHiynmMECeD5ku+lyspWP4oBsNW5dRePY4gFCLLVU
+	 xj++xM1s5u0cGkntHDSAnOAMWpGw5Ifq5rAkmkSCTZcO7FOlXGKf+IL9ZnOHZdEMYbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797133348;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=DHtic1g3ub4Xzk8Mjz5qYuV99orA83Mx3uyQ4/fC15U=;
-	b=TfzckPvQdXIfLB79uJnfOZwDI3CzPwKa+rnjiuUQwfRgihJ9T5jVSZ2xawWrcglVRDZZ
-	 7V97Yoge+8FCv6COjAOIcXVH9cNtLFrb7fhv7mFHAw9YuWipbagac+3/cytns58NRDw7F
-	 VsONb4fAwtZ21KgLMFFPCuwogQWVk8QCNsUhQt5LzEzAdglgegxZn44ZfiZk/x52RRlv2
-	 S6u8h3LGsjTAuhxIaF6PbQNN7tU6/gZeNNmTcbXUpa3vBwbnGInCyfhlF6OsKJ3h+8YNT
-	 EiHYLpChSdDfORJnFDSaW5r/34exptYvggNH6t/YMuTLAMv0fusoHrL+/7tafa0tGXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797135625;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=/U4KwoKnbNSs9KWSTG87hsvnUdSncNznVgCjk9wqPKg=;
+	b=3YbF2e6hslPKSIxVZZzcYZ9IA2FiM7JpS3LwEfhtxBu6IdW1PB7dWA4L6Wm4VDyWHJms
+	 sH74oAgtv31TQOne2ddTWoaNTXhp1+4B9NgPLsbFpzRT3c4JrOTMTlzVQAhSnzr4Dt2cB
+	 cLNxfJB2lct21Ub3g9aqzHiJGhqLOxcrDxZjZl2lcmj19fYDlUHwYBR7zPlmGgtOB2LFM
+	 sfN9/7l9Dff2ChWrUizPQlCXfFYQJVI08ZsJTI4TQAh3QfSVR4EWqyAv9XVQ9j0Hvug/N
+	 7YLbrtgzjDOCo8vKjDAUkxSa2R1k9IOKPo81jHsEPOLoc332ppsUU+EzEaAql/m6iwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUVyIyDo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eFEHg+dX;
+	arc=none smtp.remote-ip=209.85.219.69
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C848A606A32C;
-	Sun, 13 Dec 2026 03:42:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3E3606A329
+	for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 04:20:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D3E3606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUVyIyDo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BD361F01562;
-	Sun, 13 Dec 2026 03:42:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797133348;
-	bh=DHtic1g3ub4Xzk8Mjz5qYuV99orA83Mx3uyQ4/fC15U=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YUVyIyDo8iJ+SNLh3x7kEkYyuAbfCpupztUU8rOZgYgWe73k1VQP9S7fqFiIofqoM
-	 kzitKf7EVABoY4HdsuxZhYmqcJtCmP4NRO3ZEZ3lsgZdibdrX5NkNZmhi8goNRwIkL
-	 fZexO9eqCC54kdCWOVKrXkTsoyXBPi5Hf+s0SYA7XBZNNhwdc9naFQ6CIN1UaCXvn8
-	 oeLeQ2rIkJUBww/eVet7HN2PcjAjnjosMFvahxIq2S1d5Pl9IglQ1CHlqUqOSqgNQA
-	 +9+bQV9gqLFWIyxxiYrovKj96lfmiN3XQaBwaR1hDzWl6G8xe4zWSSFbml20+ZL5jT
-	 YGwaWTM9gggmg==
-Subject: Re: [PATCH net v4 4/7] selftests: net: py: reap commands that fail to
- report ready
-From: netdev-bot+sashiko@kernel.org
-To: rjethwani@purestorage.com
-Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net,
- john.fastabend@gmail.com, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
- willemb@google.com, tariqt@nvidia.com, skhan@linuxfoundation.org,
- corbet@lwn.net, sdf@fomichev.me, joe@dama.to, alice.kernel@fastmail.im,
- rdunlap@infradead.org, linux-kselftest@vger.kernel.org,
- linux-doc@vger.kernel.org, shuah@kernel.org
-Date: Sun, 13 Dec 2026 03:42:26 +0000
-Message-ID: <179713334676.3136.6649543024873606214@kernel.org>
-In-Reply-To: <20261209030310.1207320-5-rjethwani@purestorage.com>
-References: <20261209030310.1207320-5-rjethwani@purestorage.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eFEHg+dX
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-923f6e829e3so15008356d6.3
+        for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 20:20:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797135624; x=1797740424; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/U4KwoKnbNSs9KWSTG87hsvnUdSncNznVgCjk9wqPKg=;
+        b=eFEHg+dX3A0hxRefUoIP664tPvB/LncscNR/G6x+eaKnx3qhE6cQt43JotGXBPAaXg
+         EB1A0xjWiHIvKoG9W/v3vQ23gr4KnAN76V466rPQnXp274Cc/hlMjlmAGRxcH3SUFrSS
+         JnlrvpnABgY74sReTZm/xY4A/TpfAn7MAUDGIRxAeGwnGuVQLiDARrm3Bzy5WjfGvMXh
+         S2dkUgx90fQP4g+Etg6zQ7W7uvowQjSkvVFGihvlQ/Rmcwzzm4gChUrZXBeP2mknuIbS
+         SxI8jR/b1Vy15E0ri087UKTDY1TniDhhhfMZlambKl3AVqITmqRGfOHcBq3xBaRBg8dh
+         na6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797135624; x=1797740424;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/U4KwoKnbNSs9KWSTG87hsvnUdSncNznVgCjk9wqPKg=;
+        b=s73/REPdKHsgCBu8HcGWR/RgN77S5apxakHI4NcrU9u3stdOj/KWDbGrh5QKBYD+ev
+         bBxUrUoAmOrfZDnIOdiLdEQp8Md/wVGivzHM30HDLtd9sGzxSOo1o8envQ5wmunEJFmd
+         Rq2t8Aqjb5EgDj4UGzTlF5NbmivD/rTPup/J0rlIv6mgDsSD7KoTh0Amhkx6LjyjEIK4
+         elcvz8sqrGgqRtARiRstz74CVz5BXA+PGB3CAISoaY85P1kx0iZGoUDFxcAgjHrsikdO
+         c1P4EL+6zJTGo38SnCOA3/6vfw0oN+jPY56w3yQVwJ8U/JxIaYGxQJSDZzKt+w9pyie1
+         IQpw==
+X-Forwarded-Encrypted: i=1; AL+hErHVbnX98fZ09BcFjHfdeDr1b29juNfA/eLU7jnpXD5OpI/7h99Ne/LVfkBTHrABK3EWD6WwJfebEqZXWRfw/Ys=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8gkjyHThOGd2X/t1Lhn6PAuo0a5/Bqmu9ZrqKR8hWCHwWc8oh
+	y1SPQpREN5iIXAv4kbgqvZ+Fpj7nDOmyYBEindQC+a0qm1V9+Cp//T8I2gzInI6fh4NCNgbmh3q
+	1QbSs2oqHlg==
+X-Received: from qvpl4.prod.google.com ([2002:ad4:4084:0:b0:924:965:1595])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:4412:b0:923:c6d8:def4
+ with SMTP id 6a1803df08f44-923f5e961e4mr62255106d6.50.1797135624018; Sat, 12
+ Dec 2026 20:20:24 -0800 (PST)
+Date: Sat, 12 Dec 2026 23:20:23 -0500
+In-Reply-To: <20261204190143.633361-1-hemendranaik@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,165 +77,115 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261204190143.633361-1-hemendranaik@gmail.com>
+Message-ID: <willemb.180e74ccff523@google.com>
+Subject: Re: [PATCH net-next v11 0/4] net/sched: sch_fq_pie: add per-flow
+ class statistics
+From: Willem de Bruijn <willemb@google.com>
+To: "Hemendra M. Naik" <hemendranaik@gmail.com>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, horms@kernel.org, jiri@resnulli.us, jhs@mojatatu.com, 
+	shuah@kernel.org, donald.hunter@gmail.com, ast@fiberby.net, toke@redhat.com, 
+	liuhangbin@kylinos.cn, j.koeppeler@tu-berlin.de, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, vishy0777@gmail.com, tahiliani@nitk.edu.in, 
+	"Hemendra M. Naik" <hemendranaik@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Hemendra M. Naik wrote:
+> FQ-PIE runs an independent PIE controller per flow but exposes no
+> per-flow statistics. This series wires up fq_pie_class_ops to expose
+> per-flow AQM state (prob, delay, deficit, avg_dq_rate) via
+> 'tc -s class show', following a similar pattern as FQ-CoDel.
+> 
+> This patch series is accompanied by a companion iproute2 patch series that
+> will be posted on net-next as well.
+> 
+> Both the kernel and iproute2 patches can also be found in GitHub:
+> - https://github.com/H-N41K/linux-net-next/tree/fq_pie_class_stats/
+> - https://github.com/H-N41K/iproute2-next/tree/fq_pie_class_stats
+> 
+> ---
+> Changelog:
+> 
+> v11:
+> - Addressed Sashiko review comments:
+>   - Made use of WRITE_ONCE() macro on per-flow variables: deficit, qlen, backlog, vars.accu_prob
+>   - Updated tc-pie-xstats doc strings in tc.yaml
+>   - Updated the commit messages in patches 1/4 and 4/4
+> 
+> v10: https://lore.kernel.org/netdev/20261109071017.438478-1-hemendranaik@gmail.com/
+> - Update Documentation/netlink/specs/tc.yaml for fq_pie
+> 
+> v9: https://lore.kernel.org/netdev/20260928043358.6866-1-hemendranaik@gmail.com/
+> - Add a blank line between structs in commit 1/3.
+> 
+> v8: https://lore.kernel.org/netdev/20260922205924.32173-1-hemendranaik@gmail.com/
+> - No code changes since v7.
+> - Reword commit message to reflect usage of div_u64().
+> 
+> v7: https://lore.kernel.org/netdev/20260919060125.38063-1-hemendranaik@gmail.com/
+> - No code changes since v6.
+> - Rebased over the latest net-next tree and re-submitted patch.
+> 
+> v6: https://lore.kernel.org/netdev/20260917204225.275251-1-hemendranaik@gmail.com/
+> - Address Sashiko review comments:
+>   - Revert the fq_pie flows range to [1..65536]. 
+>   - Also drop the accompanying selftest 83be change.
+>   - Compute the per-flow delay with div_u64() on the full 64-bit
+>     nanosecond value.
+>   - Widen avg_dq_rate to u64 before scaling it by PSCHED_TICKS_PER_SEC.
+>   - Document the 36 to 64 byte xstats growth in the patch 1 commit message.
+>   - Fix selftest 83c0. The ping payload exceeded the TBF burst so no
+>     packet ever reached fq_pie, and the missing -W left the run waiting
+>     out ping's default timeout.
+> 
+> v5: https://lore.kernel.org/netdev/20260902035231.81866-1-hemendranaik@gmail.com/
+> - Addressed Sashiko review comments:
+>  - Omitted .tcf_block / .bind_tcf / .unbind_tcf from cl_ops (statistics
+>    only being exported; filter attach to fq_pie is now disabled).
+>  - Dropped empty tc_fq_pie_xqd_stats placeholder; class_stats is a direct
+>    struct member.
+>  - Limited flows to [1..65535] so per-flow class handles fit in a 16-bit
+>    TC minor.
+>  - Rewrote selftest 83c0 with TBF + fq_pie, ping traffic, and
+>    matchCount 1 on per-flow stats output.
+>  - Updated selftest 83be for the new flows limit.
+>  - Dropped the tools/include UAPI mirror changes from patch 3/3.
+> 
+> v4: https://lore.kernel.org/netdev/20260727164056.106203-1-hemendranaik@gmail.com/
+> - Fixed unaligned commit message; moved typo fixes to another patch.
+> 
+> v3: https://lore.kernel.org/netdev/20260630183702.170798-1-hemendranaik@gmail.com/
+> - No changes since v2.
+> - Resent after the previous submission was deferred due to the
+>   net-next tree closing during review.
+> - Updated corresponding iproute2 patch in response to review comments;
+>   kernel patches unchanged.
+> 
+> v2: https://lore.kernel.org/netdev/20260614125000.6058-1-hemendranaik@gmail.com/
+> - Addressed ABI backward compatibility issue for tc_fq_pie_xstats.
+> 
+> v1: https://lore.kernel.org/netdev/20260531125314.22492-1-hemendranaik@gmail.com/
+> - Initial submission
+> 
+> Hemendra M. Naik (4):
+>   net/sched: sch_fq_pie: add per-flow statistics via class ops
+>   selftests: tc-testing: add fq_pie per-flow class stats test
+>   net/sched: pie: correct tc_pie_xstats field documentation
+>   Documentation/netlink/specs: tc: describe fq_pie per-flow class stats
+> 
+>  Documentation/netlink/specs/tc.yaml           | 32 +++++++
+>  include/uapi/linux/pkt_sched.h                | 21 ++++-
+>  net/sched/sch_fq_pie.c                        | 88 ++++++++++++++++++-
+>  .../tc-testing/tc-tests/qdiscs/fq_pie.json    | 27 ++++++
+>  4 files changed, 165 insertions(+), 3 deletions(-)
+> 
+> -- 
+> 2.34.1
+> 
 
-Low priority / nit picks for your consideration:
+Please respond to or address the sashiko Medium findings
 
-- [Low] The commit message describes the baseline behaviour on a
-  readiness timeout wrongly, and leaves out the main bug that the patch…
-- [Low] cmd._reap_unready() in
-  tools/testing/selftests/net/lib/py/utils.py ends with `self.ret =…
+pw-bot: cr
 
---
-
-selftests: net: py: reap commands that fail to report ready
-
-This patch changes the cmd class in the net selftests Python library. A
-command that never reports ready is now SIGKILLed when the wait times out.
-If it closes the ready FD instead, it gets SIGTERM and then SIGKILL. In
-both cases it is reaped before the ksft_wait pipe is closed. The patch
-also stops process() from writing the resume byte to a command that is
-about to be terminated, and fd_read_timeout() now uses poll() instead of
-select().
-
-> A command that never reports ready gets SIGTERM and a one-second
-> communicate(). If it ignores SIGTERM, TimeoutExpired escapes and
-> leaves it running with its pipes and the ksft_wait FD open.
->
-> When the readiness wait times out, SIGKILL the command: it may ignore
-> SIGTERM. When it closes the ready FD instead, send SIGTERM as before,
-> then SIGKILL after one second.
-
-[Severity: Low]
-Does this describe the old timeout behaviour accurately?
-
-Before the patch, when the readiness wait timed out, fd_read_timeout()
-raised TimeoutError in cmd.__init__():
-
-    msg = fd_read_timeout(rfd, ksft_wait)
-    os.close(rfd)
-    if not msg:
-        terminate = self.proc.poll() is None
-        self._process_terminate(terminate=terminate, timeout=1)
-
-That exception went straight out of cmd.__init__(), so neither
-os.close(rfd) nor the "if not msg:" branch ran. The command was never
-signalled or reaped. rfd, the stdout/stderr pipes and ksft_term_fd all
-leaked, even when the command would have honoured SIGTERM.
-
-The old code only sent SIGTERM and called communicate(timeout=1), with
-the TimeoutExpired escape, on the EOF path. That is the case where the
-command closed the ready FD without writing anything.
-
-The message also leaves out that callers now get CmdInitFailure instead
-of TimeoutError when the readiness wait times out. No in-tree caller
-appears to catch TimeoutError from bkg(), so this only affects the commit
-message.
-
-Could the commit message describe the old timeout path as it was, and
-mention the change of exception type?
-
-> diff --git a/tools/testing/selftests/net/lib/py/utils.py b/tools/testing/selftests/net/lib/py/utils.py
-> index 1727bc4180733..fde640bb903d3 100644
-> --- a/tools/testing/selftests/net/lib/py/utils.py
-> +++ b/tools/testing/selftests/net/lib/py/utils.py
-
-[ ... ]
-
-> @@ -91,20 +93,71 @@ class cmd:
->                  os.close(wait_fd)
->              if ksft_ready is not None:
->                  os.close(ready_fd)
-> -                msg = fd_read_timeout(rfd, ksft_wait)
-> -                os.close(rfd)
-> +                timed_out = False
-> +                try:
-> +                    msg = fd_read_timeout(rfd, ksft_wait)
-> +                except TimeoutError:
-> +                    msg = None
-> +                    timed_out = True
-> +                finally:
-> +                    os.close(rfd)
->                  if not msg:
-> -                    terminate = self.proc.poll() is None
-> -                    self._process_terminate(terminate=terminate, timeout=1)
-> +                    self._reap_unready(kill=timed_out)
->                      raise CmdInitFailure("Did not receive ready message", self)
->          if not background:
->              self.process(terminate=False, fail=fail, expect_fail=expect_fail,
->                           timeout=timeout)
->  
-> +    def _reap_unready(self, kill):
-> +        """Stop and reap a local command that did not report ready.
-> +
-> +        One that closed the ready FD gets SIGTERM and a second to exit.
-> +        One that never answered may ignore SIGTERM: SIGKILL it. Bound
-> +        the wait for its output: what it started may still hold its
-> +        pipes open after it exits, so take the output that is there.
-> +        Reaping is separate and not bounded: once SIGKILLed, the command
-> +        cannot run on, so wait for it to exit.
-> +
-> +        Close the ksft_wait pipe last, once the command is reaped:
-> +        ksft_wait() takes EOF on it as leave to go on.
-> +        """
-> +        if self.proc.poll() is None:
-> +            if kill:
-> +                self.proc.kill()
-> +            else:
-> +                self.proc.terminate()
-> +        try:
-> +            stdout, stderr = self.proc.communicate(timeout=1)
-> +        except subprocess.TimeoutExpired:
-> +            # kill() is a no-op once the command is reaped.
-> +            self.proc.kill()
-> +            try:
-> +                stdout, stderr = self.proc.communicate(timeout=1)
-> +            except subprocess.TimeoutExpired as e:
-> +                stdout, stderr = e.stdout or b"", e.stderr or b""
-> +        self.stdout = stdout.decode("utf-8", "replace")
-> +        self.stderr = stderr.decode("utf-8", "replace")
-> +        self.proc.stdout.close()
-> +        self.proc.stderr.close()
-> +        # Exited, or SIGKILLed above if communicate() timed out.
-> +        self.ret = self.proc.wait()
-> +        self._close_term_fd()
-
-[Severity: Low]
-Can this proc.wait() in cmd._reap_unready() block indefinitely?
-
-The docstring says "once SIGKILLed, the command cannot run on, so wait
-for it to exit". However, SIGKILL does not wake a task that is in
-uninterruptible sleep in the kernel.
-
-Take a ksft_ready helper such as xdp_helper or napi_id_helper that misses
-the readiness deadline because it is stuck in D state, for example on a
-lock in a driver's bind or ioctl path. The sequence would be:
-
-cmd.__init__()
-  fd_read_timeout() raises TimeoutError
-  _reap_unready(kill=True)
-    proc.kill()
-    proc.communicate(timeout=1) -> TimeoutExpired
-    proc.kill()
-    proc.communicate(timeout=1) -> TimeoutExpired
-    proc.wait()    <- no timeout
-
-Before the patch, a readiness timeout raised at once and the Python test
-run carried on. With this change, the whole test file stalls until the
-kselftest runner timeout kills it, and the results of its remaining
-subtests are lost.
-
-If the kernel operation finishes eventually, wait() just returns late. It
-only hangs for good when the kernel stays stuck.
-
-Would it make sense to bound this wait as well, or at least mention the
-trade-off in the commit message?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209030310.1207320-1-rjethwani%40purestorage.com
