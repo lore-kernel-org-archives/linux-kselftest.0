@@ -1,74 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797135625;
-	b=lG2Lp2kskFlRHclo0xn4yO99z7HAMayhnVyOcbrGWiUY9K/qpoYj384R/kaQENGbqfoU
-	 tvNFBBLFkpdpPnEuhnYMwq1GDYZRMsaXbvcyHVFzIRF0naJWJst/4LT4YCnEv3i10+j13
-	 g0mlhIixFfAqhKd4k+QczGgdCzUyIMiHcjq1f8F8rbZ/s4MKVRuJnfwH01DoXkC21NYXP
-	 1shmuiGxTEAbmBzWVTKt0HW7Pl6+XHiynmMECeD5ku+lyspWP4oBsNW5dRePY4gFCLLVU
-	 xj++xM1s5u0cGkntHDSAnOAMWpGw5Ifq5rAkmkSCTZcO7FOlXGKf+IL9ZnOHZdEMYbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797135625;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797136677;
+	b=ySy5qmEeoBKBHYA89zzxm1t3ARN7Co5AjQ5J4EZVVpybZB6Ifq4ei4EqwelPntJCdQSB
+	 3WcQgome3hcVFuqE6jgpb8LcqfZ97xVKt4FcNOkmEHhk0Y7rVjjMgGlwtmp05mIMzbvBF
+	 fX4ITk4Wm242K1wkkMZ71G8UIM4drfXriCoNlXryLEffRmrM1/OvgT6KhRw973vUUN3ru
+	 3RpkW0s4uZyFhZrYCG6e8/j/cPTb1lgf/45Exqx8zXCpsF58NohHkPj2N8KvnhVOFWcAE
+	 KB2jiPM34s+PXLFbYLbwjNBF2wEcemdmxgIfJIFKwogkLZKNVBjUdT/2s3tsmkDHzIg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797136677;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=/U4KwoKnbNSs9KWSTG87hsvnUdSncNznVgCjk9wqPKg=;
-	b=3YbF2e6hslPKSIxVZZzcYZ9IA2FiM7JpS3LwEfhtxBu6IdW1PB7dWA4L6Wm4VDyWHJms
-	 sH74oAgtv31TQOne2ddTWoaNTXhp1+4B9NgPLsbFpzRT3c4JrOTMTlzVQAhSnzr4Dt2cB
-	 cLNxfJB2lct21Ub3g9aqzHiJGhqLOxcrDxZjZl2lcmj19fYDlUHwYBR7zPlmGgtOB2LFM
-	 sfN9/7l9Dff2ChWrUizPQlCXfFYQJVI08ZsJTI4TQAh3QfSVR4EWqyAv9XVQ9j0Hvug/N
-	 7YLbrtgzjDOCo8vKjDAUkxSa2R1k9IOKPo81jHsEPOLoc332ppsUU+EzEaAql/m6iwQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eFEHg+dX;
-	arc=none smtp.remote-ip=209.85.219.69
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=50p/vqVAb/bLx/yS50dt2Mi1qLsfeTqM9OSntN1dZ8M=;
+	b=jw38Za8ZKP+8asi72qWHww8FjLHlvxudaTGQCVKhYr+PuHp+zyzjAcM6hyoEmj0CKvvz
+	 vVEk32VGqftkh2U4rNFFu7tTU86j3/HNNxGMdyNe0vcIweF9srTzEMOCJvcDl/gAggA4g
+	 QhAa6NsFEaw8vkcUYy4CrA0aDjew8DX2Q+2fH7lQXESD69dMvhlOZP2y6uemyK17fJx+V
+	 YF/L4lJEYYR30NY096w9tqVXOR3M+IncKnfOcFIjtbCHAzmInZGTPAr4cQ9BP84OBUgjn
+	 Tw1bfkNYZ7NTDMu8CXXO9qXKihQ5zHWLTJhzIDHeDBle6k05JxqG0rdfjXy2bEWkbbg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ROKLMp8b;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3E3606A329
-	for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 04:20:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D3E3606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAFDF606A31D
+	for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 04:37:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAFDF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eFEHg+dX
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-923f6e829e3so15008356d6.3
-        for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 20:20:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ROKLMp8b
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b4d07494b0so19774867b3.0
+        for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 20:37:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797136676; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kcSwt/T7UF5FDHHNZUDg/8iiKQeZERijZZ1U4p7CfB5ZWXD+b6SdK9kKpAxKyaTYJt
+         5Wl7pwuy/Un9cH4umKj1n5lO1UzJTbJ+YUyjzIBVLFcTvKH9JkE5AwiGqNAObXBoqING
+         3+gUf7nSD2YkiS4/3/X9O9l86SnGDmx/veaUyZMyIQEXF89aYoLaqoWAwX5aziIBcHDS
+         OmIapjglcv6IKCbZXHf8pISfhyEtBKukKLNPskMHkyzSDEW6N5f3+pz28Ib4s470i/at
+         KM6Nh2lVc0w3vcCmlxyVDRi2a4VgdsIAkOb9TtFUjJ2TsnnqkZ1SmJb1INpTIe6fda+L
+         2cUA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=50p/vqVAb/bLx/yS50dt2Mi1qLsfeTqM9OSntN1dZ8M=;
+        fh=NWn1/RDI1v2vFgarofwL4Tsvhnrb095+es3HOoLpfcE=;
+        b=S0W4XnsjiOUdGu6xxTw9L9JbvjNpFYrfZ82ntHAsXo2vMjJZ5L/BvbM356Nru9aqYx
+         HpG22m484aE6V80cp83hCP7XozgaiHdz8XWg+TSNcAx4T40SXO9yqK4Rvy8L9TwslHBK
+         ETy8PbOT/fp0GwWgjZJiAf624BOX7zZkl168QGpQo+a58aDtALGP+NLTmWPrb+/14dzS
+         ZDEz+2V2X04KUPGioEzPLlUwW03raL/sOv1UIdv0bP8Lcm4/d5nHJaGYxKhu6Fmzp5Oh
+         C92Rz+7XvQspaeUTjvsdOtKiijGzO5GwYse/Ye9lCI9WKFeKXicrD+qZWpyZT5Js+K+9
+         zMuQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797135624; x=1797740424; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/U4KwoKnbNSs9KWSTG87hsvnUdSncNznVgCjk9wqPKg=;
-        b=eFEHg+dX3A0hxRefUoIP664tPvB/LncscNR/G6x+eaKnx3qhE6cQt43JotGXBPAaXg
-         EB1A0xjWiHIvKoG9W/v3vQ23gr4KnAN76V466rPQnXp274Cc/hlMjlmAGRxcH3SUFrSS
-         JnlrvpnABgY74sReTZm/xY4A/TpfAn7MAUDGIRxAeGwnGuVQLiDARrm3Bzy5WjfGvMXh
-         S2dkUgx90fQP4g+Etg6zQ7W7uvowQjSkvVFGihvlQ/Rmcwzzm4gChUrZXBeP2mknuIbS
-         SxI8jR/b1Vy15E0ri087UKTDY1TniDhhhfMZlambKl3AVqITmqRGfOHcBq3xBaRBg8dh
-         na6A==
+        d=gmail.com; s=20260707; t=1797136676; x=1797741476; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=50p/vqVAb/bLx/yS50dt2Mi1qLsfeTqM9OSntN1dZ8M=;
+        b=ROKLMp8bACCqdPgpY5w+kOENrAmR9Wk4TLSREkYBCS4e8Tlh0QtGuIJOVH+SJ/IBKf
+         QygytoZBCQBMT1bWHx3iodeJyQwQDSTABOiM2UhcM7NUeXzwa9BLOdUJegW6fjYKBGgC
+         91qlP7PqgOKCFLTtpQq20/S2YXbg1UdAjDI/D+Te3dV1nMskJD7aKbanh89qmfrjS5BA
+         vcAzDrElCPe+VJPEdQhgdgOHnCcaEOB14M9I9vvKIrGbwC0wRlnlTwIA3LxaDjwKXTQF
+         ARJG/nsxjzIkxI50EIUldetY0s0jYkhA2sc5qv9q0g+q0rpcztGfh4jPnpRMiUZQkkWO
+         OHLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797135624; x=1797740424;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/U4KwoKnbNSs9KWSTG87hsvnUdSncNznVgCjk9wqPKg=;
-        b=s73/REPdKHsgCBu8HcGWR/RgN77S5apxakHI4NcrU9u3stdOj/KWDbGrh5QKBYD+ev
-         bBxUrUoAmOrfZDnIOdiLdEQp8Md/wVGivzHM30HDLtd9sGzxSOo1o8envQ5wmunEJFmd
-         Rq2t8Aqjb5EgDj4UGzTlF5NbmivD/rTPup/J0rlIv6mgDsSD7KoTh0Amhkx6LjyjEIK4
-         elcvz8sqrGgqRtARiRstz74CVz5BXA+PGB3CAISoaY85P1kx0iZGoUDFxcAgjHrsikdO
-         c1P4EL+6zJTGo38SnCOA3/6vfw0oN+jPY56w3yQVwJ8U/JxIaYGxQJSDZzKt+w9pyie1
-         IQpw==
-X-Forwarded-Encrypted: i=1; AL+hErHVbnX98fZ09BcFjHfdeDr1b29juNfA/eLU7jnpXD5OpI/7h99Ne/LVfkBTHrABK3EWD6WwJfebEqZXWRfw/Ys=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8gkjyHThOGd2X/t1Lhn6PAuo0a5/Bqmu9ZrqKR8hWCHwWc8oh
-	y1SPQpREN5iIXAv4kbgqvZ+Fpj7nDOmyYBEindQC+a0qm1V9+Cp//T8I2gzInI6fh4NCNgbmh3q
-	1QbSs2oqHlg==
-X-Received: from qvpl4.prod.google.com ([2002:ad4:4084:0:b0:924:965:1595])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:4412:b0:923:c6d8:def4
- with SMTP id 6a1803df08f44-923f5e961e4mr62255106d6.50.1797135624018; Sat, 12
- Dec 2026 20:20:24 -0800 (PST)
-Date: Sat, 12 Dec 2026 23:20:23 -0500
-In-Reply-To: <20261204190143.633361-1-hemendranaik@gmail.com>
+        d=1e100.net; s=20260707; t=1797136676; x=1797741476;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=50p/vqVAb/bLx/yS50dt2Mi1qLsfeTqM9OSntN1dZ8M=;
+        b=UclOw9tBK5yDt/FqxTDWKxII/jtUvXPvbcgxPSL/zFh1JYDlVXaGHa1ynQYydMqMlZ
+         omV44pvpFwPe6z1ej0V3yVdY83i4OwpWaO96AY0vjywdZT58S7XYy0hoMcFTwnNin2Lh
+         PUa/PzwnXoS5ZdzJj4GUMvy3ffGW8HWhYLmbOrbWK2aQ1BNuaZWuwfmOswMgsHRkAURd
+         K+0rl7Z4cVIoktbAh+6SZ8fG6YhMTCMn3W6TqszJeoQDYKp7vldBOZGIQ3wOqTLqhywe
+         GN2Q6VvK6u4aBqbmAvfcbqd/PrTWtYELlipuFLh0Es23HjiQUfIhMqtC3w0fwI7vbJ6e
+         d1bQ==
+X-Forwarded-Encrypted: i=1; AL+hErGGU7CGXrLQML3WHYwLy5st6ehomzMUjTV2pytcQTOSbRP9o54/vw/V8XEkcL6n22M2lTTMme3jGMzNowpBS8w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRnLiU51FqXcrakOkmzEwcTGzvT3LurZMAI7NdJc0vqiqhMZlV
+	/yYmWfI5hUu3FM9aQ+18A7BiXJp9iIJAFx9igtEzw0/pAuLINK4HbAgmVZ5vmhAPUK1LQ/NxoSj
+	fZJj5qz28CjmDs7YSodsXcPGUQbPkukk=
+X-Gm-Gg: AZFdTZdOe/IPnDonJdNlu9yBY5ahqtDwMh9YaUmI2tb+Lsbzci3jk0mrYaxAow0d7o8
+	SyAKVSYaI2LLMHQVfJ76ypv/rnvnpH9dGwDQNXjOMErsDfFWrLCDN6dT0uQeny3UCkHL+RvQXjN
+	S47CKQHvJ7r5Xblhnrc2XmfjkZ3hBMdcHk+w4HWL49FxTYlB1BY5ShvaFzcoGUX36R+CSe5rkSi
+	GO41/E1YMdgnQi7g95J366n+NZTexyqYhhlrF/tjv5cAWzVsRlYjSSSxSkI4CwMQDIAzs0puBtZ
+	c5eRTq1qtuit1xIFvEQEfl5FmuYHOtrogIaOTVMLA1sqovveLB7yLfKBWTkMRZTiQVBjti2qUQg
+	M9zJtG7W+rtu9f/CGPD2h4I/AJp6CYUUbNCrw3ygd8De+0h+O0LEbR4SCXgxS6Wr8ClNB0B2Jhu
+	sXBkyXlbCqEVwQumGmYMWc/X6VJllRwwkX/spchjU0CMBBYjg=
+X-Received: by 2002:a05:690c:6802:b0:8b5:72aa:4033 with SMTP id
+ 00721157ae682-8b76f35cb88mr15747207b3.16.1797136675735; Sat, 12 Dec 2026
+ 20:37:55 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -77,115 +104,46 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261204190143.633361-1-hemendranaik@gmail.com>
-Message-ID: <willemb.180e74ccff523@google.com>
-Subject: Re: [PATCH net-next v11 0/4] net/sched: sch_fq_pie: add per-flow
- class statistics
-From: Willem de Bruijn <willemb@google.com>
-To: "Hemendra M. Naik" <hemendranaik@gmail.com>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org, jiri@resnulli.us, jhs@mojatatu.com, 
-	shuah@kernel.org, donald.hunter@gmail.com, ast@fiberby.net, toke@redhat.com, 
-	liuhangbin@kylinos.cn, j.koeppeler@tu-berlin.de, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, vishy0777@gmail.com, tahiliani@nitk.edu.in, 
-	"Hemendra M. Naik" <hemendranaik@gmail.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+References: <20261101194814.188536-1-asiyee994@gmail.com> <0e376ae141a7b8308af63f7c4e3bbdf3.ndokutovich@gmail.com>
+ <CAK77STATw3XRBUDBf-yxQYd=Nvins2ue8HgNGDaXgW=rs+gA=Q@mail.gmail.com> <71f37a8fb35981353926e21fc25d09ce.ndokutovich@gmail.com>
+In-Reply-To: <71f37a8fb35981353926e21fc25d09ce.ndokutovich@gmail.com>
+From: =?UTF-8?B?TXVoYW1tZWQgU2FyxLF5xLFsZMSxeg==?= <asiyee994@gmail.com>
+Date: Sun, 13 Dec 2026 07:37:42 +0300
+X-Gm-Features: Aa3M54q2FURH7n-09RQ0r_dlAsaLGhU5HwMl2SCyN8k199Y1CM5xUN4zdUzf4EI
+Message-ID: <CAK77STCDLLKG=01-a80EHgObmRX6865fbvX3aZzJ0sA42BLctA@mail.gmail.com>
+Subject: Re: [PATCH] selftests/ipc: Use IPC_STAT to get queue information
+To: ndokutovich@gmail.com
+Cc: Shuah Khan <shuah@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hemendra M. Naik wrote:
-> FQ-PIE runs an independent PIE controller per flow but exposes no
-> per-flow statistics. This series wires up fq_pie_class_ops to expose
-> per-flow AQM state (prob, delay, deficit, avg_dq_rate) via
-> 'tc -s class show', following a similar pattern as FQ-CoDel.
-> 
-> This patch series is accompanied by a companion iproute2 patch series that
-> will be posted on net-next as well.
-> 
-> Both the kernel and iproute2 patches can also be found in GitHub:
-> - https://github.com/H-N41K/linux-net-next/tree/fq_pie_class_stats/
-> - https://github.com/H-N41K/iproute2-next/tree/fq_pie_class_stats
-> 
-> ---
-> Changelog:
-> 
-> v11:
-> - Addressed Sashiko review comments:
->   - Made use of WRITE_ONCE() macro on per-flow variables: deficit, qlen, backlog, vars.accu_prob
->   - Updated tc-pie-xstats doc strings in tc.yaml
->   - Updated the commit messages in patches 1/4 and 4/4
-> 
-> v10: https://lore.kernel.org/netdev/20261109071017.438478-1-hemendranaik@gmail.com/
-> - Update Documentation/netlink/specs/tc.yaml for fq_pie
-> 
-> v9: https://lore.kernel.org/netdev/20260928043358.6866-1-hemendranaik@gmail.com/
-> - Add a blank line between structs in commit 1/3.
-> 
-> v8: https://lore.kernel.org/netdev/20260922205924.32173-1-hemendranaik@gmail.com/
-> - No code changes since v7.
-> - Reword commit message to reflect usage of div_u64().
-> 
-> v7: https://lore.kernel.org/netdev/20260919060125.38063-1-hemendranaik@gmail.com/
-> - No code changes since v6.
-> - Rebased over the latest net-next tree and re-submitted patch.
-> 
-> v6: https://lore.kernel.org/netdev/20260917204225.275251-1-hemendranaik@gmail.com/
-> - Address Sashiko review comments:
->   - Revert the fq_pie flows range to [1..65536]. 
->   - Also drop the accompanying selftest 83be change.
->   - Compute the per-flow delay with div_u64() on the full 64-bit
->     nanosecond value.
->   - Widen avg_dq_rate to u64 before scaling it by PSCHED_TICKS_PER_SEC.
->   - Document the 36 to 64 byte xstats growth in the patch 1 commit message.
->   - Fix selftest 83c0. The ping payload exceeded the TBF burst so no
->     packet ever reached fq_pie, and the missing -W left the run waiting
->     out ping's default timeout.
-> 
-> v5: https://lore.kernel.org/netdev/20260902035231.81866-1-hemendranaik@gmail.com/
-> - Addressed Sashiko review comments:
->  - Omitted .tcf_block / .bind_tcf / .unbind_tcf from cl_ops (statistics
->    only being exported; filter attach to fq_pie is now disabled).
->  - Dropped empty tc_fq_pie_xqd_stats placeholder; class_stats is a direct
->    struct member.
->  - Limited flows to [1..65535] so per-flow class handles fit in a 16-bit
->    TC minor.
->  - Rewrote selftest 83c0 with TBF + fq_pie, ping traffic, and
->    matchCount 1 on per-flow stats output.
->  - Updated selftest 83be for the new flows limit.
->  - Dropped the tools/include UAPI mirror changes from patch 3/3.
-> 
-> v4: https://lore.kernel.org/netdev/20260727164056.106203-1-hemendranaik@gmail.com/
-> - Fixed unaligned commit message; moved typo fixes to another patch.
-> 
-> v3: https://lore.kernel.org/netdev/20260630183702.170798-1-hemendranaik@gmail.com/
-> - No changes since v2.
-> - Resent after the previous submission was deferred due to the
->   net-next tree closing during review.
-> - Updated corresponding iproute2 patch in response to review comments;
->   kernel patches unchanged.
-> 
-> v2: https://lore.kernel.org/netdev/20260614125000.6058-1-hemendranaik@gmail.com/
-> - Addressed ABI backward compatibility issue for tc_fq_pie_xstats.
-> 
-> v1: https://lore.kernel.org/netdev/20260531125314.22492-1-hemendranaik@gmail.com/
-> - Initial submission
-> 
-> Hemendra M. Naik (4):
->   net/sched: sch_fq_pie: add per-flow statistics via class ops
->   selftests: tc-testing: add fq_pie per-flow class stats test
->   net/sched: pie: correct tc_pie_xstats field documentation
->   Documentation/netlink/specs: tc: describe fq_pie per-flow class stats
-> 
->  Documentation/netlink/specs/tc.yaml           | 32 +++++++
->  include/uapi/linux/pkt_sched.h                | 21 ++++-
->  net/sched/sch_fq_pie.c                        | 88 ++++++++++++++++++-
->  .../tc-testing/tc-tests/qdiscs/fq_pie.json    | 27 ++++++
->  4 files changed, 165 insertions(+), 3 deletions(-)
-> 
-> -- 
-> 2.34.1
-> 
+Hi Nikolai,
 
-Please respond to or address the sashiko Medium findings
+Thanks a lot for reproducing the issue and testing the patch. I
+appreciate your help.
 
-pw-bot: cr
+Best regards, Muhammed
 
+
+<ndokutovich@gmail.com> adresine sahip kullan=C4=B1c=C4=B1 13 Ara 2026 Paz,
+00:09 tarihinde =C5=9Funu yazd=C4=B1:
+>
+> Hi Muhammed,
+>
+> Yes, please go ahead - for the code as tested:
+>
+> Tested-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+>
+> Andrew already queued the patch in mm-nonmm-unstable, so he can fold the
+> tag in there unless v2 changes the code.
+>
+> For the record: tested on 4ec72f133408 (after v7.4-rc6) with the
+> mm-nonmm-stable cleanup, CONFIG_CHECKPOINT_RESTORE=3Dy and 300 pre-create=
+d
+> queues. The baseline failed on the stale queue stats; with your patch the
+> test exits rc=3D0 with no failures.
+>
+> Thanks,
+> Nikolai Dokutovich
