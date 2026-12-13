@@ -1,65 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168213;
-	b=4fz1gBQHbaWBgiSg8M3tiT+vwCfnVYtM8+YOeukvAwIDB5iFsg0Oy4haFbcvcALRCASa
-	 J3EKZS2cb+SmL+08lWiAw5hnZQa1I1CWOQ2rE3Fs9nugpmPRXxbGhzz0Eyjqn32RZHzpg
-	 RfrRrkO0JWLJf6XdLFo49fnryguzMo6wCwROzLhr/1ZcJTktrAGnCF776HiNYXiOhFYLC
-	 KW1CKnI6QdPF0AUFaHYwQJ1PoKyXM/UQK20m4bEP4rtn3ubPmSqem4UOBGg+94sk7pS+c
-	 7YxtVq+syhtZv65tIrD5MYpqXJmQwDlfmUee0fhSC7942I9Kw8z3YEKXAz0mWIWfAYA==
+	t=1797168228;
+	b=shdFUo0EBZ4BJYaAGSTqSDoXo1QEIAmfaKtS0FKnoIfcTC3GDzMTCpI9bY0By1nlkH/C
+	 00za9NaUfhhycyJqdepZ2l82Pm9i7hrF9zGk8A+RdAoeDYjDJ0+hyKuIbTWD0FLt8Nqy6
+	 sil/v2kHQHf/OzvlgyJNAcHRto8X66TT0WlCJLjxNhPFe3sWCtWWH1eVasVQTAW6Pfhm2
+	 UpPa1O8xpRDnGjMc+4mofgulKvwZGxBwmsNVttsqNpCHKico4JBUUdl2biVbKdF8ytxgu
+	 rojp1Z/ExeakHVYRb9bLD6bwRgsZfLKbY2R0LHiG7eLlNAesaiBOYHOKfowbDSeL7zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168228;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Xa7s4FgMcnTmKypNW5Z+39Uhd8o+GUXW7bnWnhC4z3s=;
-	b=UyTz/7XoLrwnfIqkLodmNUQP60x5FXsLusH6tfQHVgQEzuyiabBwDK6JcJSLmeLJ+p4+
-	 9wMAEx41ve5S2Jp1p4KIth1yi0Iy3K6kmP8oOYZafUaUXpBmzjGrVpNLtLjdY95Qar2FJ
-	 K4biwlWLoz9Ow0FA4pK1vUmbBWIhlDEiYhD4EFyFiGYW4fUCKg5nnOMWl6ZKfYAPLoELw
-	 vo8q7pfVhbH28K1C4tFIXnHE6wdBMltINDr59wsDkGcnKYPQsfnmgQ9IVEvNrPY7eydui
-	 qqx8RXwXnIlmS8dYji9DKduCKEonJhCuolG2FjOCNne3Qxw6PVSQQXETa1OBcYvTStg==
+	bh=+qpvaUbU7LbuzCZNBEvVrgTV1EsZ1C+4I6u26mi0kHc=;
+	b=nPwNXghBd96bTVxjCcr7JVBCbx71PXXEe+z4I3llTWLq3aV0MgG8dZ+S78ogwXhosBW9
+	 zd+rKVWyz2E3f1CR0xQlQQdzu9nd8/OWvfgylxIFQXOEQ/51H/larM/gc6UZazYtqJNTv
+	 kCZEWX3AFDp9q3aHRQXDIl+IkdiYQ2s3i+20XkVxhppZpVSve9PuNvWNqdNbyegb+nsYU
+	 8K0Pt5jjTuw/obnieVJbta2y1ktIfUu4Peh5hyALWJP10jt8gCCNa69M9wyUG32oeiGvF
+	 xFMVlHLujoC3QDEmFxcMrcUJzLayO/Q9BXkAUOpJtrpY+XsuoEyEqdjzEXc5fFj40cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JT/5wUt2";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiNuzVEj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD97606A336;
-	Sun, 13 Dec 2026 13:23:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD28606A699;
+	Sun, 13 Dec 2026 13:23:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JT/5wUt2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C638D1F0156D;
-	Sun, 13 Dec 2026 13:23:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiNuzVEj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C780B1F00936;
+	Sun, 13 Dec 2026 13:23:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168213;
-	bh=Xa7s4FgMcnTmKypNW5Z+39Uhd8o+GUXW7bnWnhC4z3s=;
+	s=k20260515; t=1797168228;
+	bh=+qpvaUbU7LbuzCZNBEvVrgTV1EsZ1C+4I6u26mi0kHc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JT/5wUt2Xl8KpqSAdFUaYo0GstVGgh7/uXIj8cqcRbCgXLNzlIy7KM+ug70WjS2Hp
-	 8fqozluWC6kK6qQdKtPK+3VgXj0cE/kZCiUcR6FUhzfSJcZxLVTe2WnrWMeu9so1aN
-	 E8SSIUJE1ZT6pVi25dR6VqPg4eL9TW4wQr+awcZh2jyrp2ei59P4p2J1X87rhR1idQ
-	 rR5tDx6z8BrkL11dQc1WeM2XP9of7ALvJxlH+4bsGcXfDFyfKxKrrw8rFIhCqmhhHQ
-	 6oljKcS7xB27yKWbcSU/cFhaSMEaUBkAmTY3M8TK6lElpsptli1E0k18k7JwsSY9i6
-	 CGMUgZZmZvQdA==
+	b=FiNuzVEj3zwIbjjg949r1CyN0Oct4Fzel234TSCpyHNrcgJPxINCBw3boMdL77Oas
+	 TnbluMFwtmT1HsLpjF3q9qVsyTUJLuo7EObITBV50+ZswXwpuyJ/O/LHEzrCdCHR7H
+	 fL3xDTsT5OA+GpcBAB/5ts4ZbKl0h2a0IuZcc/hfIScfkdCfvV25B1fJOTN5MHXE4P
+	 uub1vmi/MLr/ABSu6TCoeidfCE9mJy+K4r3pN0v8CplhHlgIMplCM/kVK55hL3NLwN
+	 xmQr5vfV/u1ACzEnD/CoxsnnMmt1GG5mpgijh6BYuKtwLd4rOrMT2JtKaXzcO0UDxB
+	 D9tElq6DikSVw==
 From: Will Deacon <will@kernel.org>
-To: linux-arm-kernel@lists.infradead.org,
-	Kevin Brodsky <kevin.brodsky@arm.com>
+To: Shuah Khan <shuah@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
 Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Linu Cherian <linu.cherian@arm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	linux-doc@vger.kernel.org,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Darren Hart <dvhart@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-riscv@lists.infradead.org,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	linuxppc-dev@lists.ozlabs.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Andreas Larsson <andreas@gaisler.com>,
+	sparclinux@vger.kernel.org,
 	Mark Brown <broonie@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Yeoreum Yun <yeoreum.yun@arm.com>,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] Add test for atomic uaccess with permission overlay
-Date: Sun, 13 Dec 2026 13:22:43 +0000
-Message-ID: <179711346586.3162941.2347505045027959429.b4-ty@kernel.org>
+	=?UTF-8?q?Ricardo=20B=2E=20Marli=C3=A8re?= <rbm@suse.com>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/7] selftests: report per-suite build results without failing the build
+Date: Sun, 13 Dec 2026 13:22:48 +0000
+Message-ID: <179710071553.2790638.16874321939438298354.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261119-poe_futex-v3-0-0baeb0aee0d9@arm.com>
-References: <20261119-poe_futex-v3-0-0baeb0aee0d9@arm.com>
+In-Reply-To: <20261014200115.1363363-1-sashal@kernel.org>
+References: <20261014200115.1363363-1-sashal@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -72,24 +91,23 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Thu, 19 Nov 2026 10:56:17 +0000, Kevin Brodsky wrote:
-> POE is not currently enabled at EL1, but my series [1] protecting
-> page tables does exactly that, and it has revealed an interesting
-> issue.
-> 
-> Regular uaccess uses unprivileged loads/stores, which have overlays
-> applied and are checked against the user's POR_EL0 as intended (same
-> restrictions as when accessing memory from userspace). In some
-> cases, such as atomic operations when FEAT_LSUI isn't available, we
-> need to use privileged L/S with PAN disabled instead; overlays are
-> not applied in that case.
+On Wed, 14 Oct 2026 16:01:08 -0400, Sasha Levin wrote:
+> Building the selftests succeeds as long as one target builds, so that a
+> single broken suite does not cost CI systems the coverage of all the
+> others. Commit cad6f32665cb ("selftests: Deescalate error reporting")
+> restored that policy after commit 7e47389142b8 ("selftests: Preserve
+> subtarget failures in all/install") had made any failure fatal. The
+> other side of the policy is that make cannot say which suites failed,
+> and CI systems fall back to guessing from the installed files, which
+> misses suites that installed their scripts but failed to compile and
+> flags suites that legitimately install nothing.
 > 
 > [...]
 
-Applied new selftest to arm64 (for-next/selftests), thanks!
+Applied the arm64 Makefile fix to arm64 (for-next/selftests), thanks!
 
-[2/2] kselftest/arm64: Add test for atomic futex uaccess with POE
-      https://git.kernel.org/arm64/c/8883e24372ec
+[4/7] kselftest/arm64: keep building and installing after a subdirectory fails
+      https://git.kernel.org/arm64/c/e2f9b1b9efc2
 
 Cheers,
 -- 
