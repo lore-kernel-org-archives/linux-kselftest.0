@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797183683;
-	b=Hfpm7x5fFqTcWiM1qfYkKNPekO5syL53OWEI4DbO73BCfvVkfUTTv43fVgpAE0Qu+QWQ
-	 Lt7iWck+XJ7ksJ6dr13Kozp6V2IldEzLWKJE3sWREMPfzJiUpcp3IDBJwDZ5LlgkbHnzv
-	 gSZp5iw2mpyRnvcXKyr7E1COYMdxyJF8wZLmJS/rievgjYpLQFPej5LtHW047G3RmBE6s
-	 IKWX/DyaYxttrGvnR218uhdHphTsLB5AYrOYDI2T37VeIyirsdhb3T+nJAmoiOaJSkdYZ
-	 IoAaioECzmFmMQ/NjQrGD3Jl3rhcONgiTVKHw9ZRe+OzOmL/9GfK3L25Aa3YTO21BHA==
+	t=1797183689;
+	b=OxDWiPd5Cm5QFWPmWq3zMsYbex+ZkKL0Br1DXSfYThpClMINVZZ3QsxQDQM9UATEzLlQ
+	 MEFTKjWjV4Pj1hWUbEaTrOag43RJh2OLEbeLtDdqUcI086de2jX5RefEh4TVBVj6EG1mf
+	 REy1+7HP/LYnjo8ehvz6noTSvPJ4LdwsQpe1fdqiJHIAxQhyfjXvZg4X0H1EH165WFmVO
+	 SQvxH2+ioUZn5z9doKiJwHen+wquGDpVNvzCStp5G+YRK1ze0JHn50HTtQnfi6cYvUGe7
+	 GU1ehNTsjWUxAUBgrBP3RhVxcZCvepiMoS4LOSgc0wn28vrtJR1nY6WgoxD1jOTSd/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797183683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797183689;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=GncPLU7OBkxncIEx7AemtUycQm/2fY/+Lw6oAk12PHs=;
-	b=zwi6wEMdQ28kY4Wh073VHJhTFIoTlayJpv8raM2xhSdwDiobfm9yMSts8Oz07zZCRyIz
-	 deMp3i0Yd6HmAOi18TmtvVTY9ONzn92gH9Y6tFWo9QzcVw/vJBRNXNWdp1DrIe+sfT9f5
-	 srUSb5itGZNN/apke7WzY16vl4pI0mQsqW4txCRKLsNHtdFDW+OPpKtYT4/8vkiQSEnI7
-	 cR4CEVsdqpJ4sxSs6tfCCU5JPPNqV6XMFi4m0eeQAfMV70GXim2Xt57h18ne3XV5FGiAu
-	 VdQSf7LMmKiWkrzxxqU1j9MYC1zPdXqQr3Ivom1XV5/1GxC5TwF9ALVj/JhbRT7hIPQ==
+	bh=KKkfG/sE3QZh2nMiEELdLQgX9+0XyV+Xx6AxZ27Prak=;
+	b=xL7WOys8gIVlNFSXWKMtxnVErTbIJWZxYZm7H0vMS8WjLtJJPq1IFcDQg1Svoj1iHaE4
+	 lUNyh1IYoWnLSWRobzNhwbaZOl8dmserIyIYJizm3oOLVCdolSa4ftaFu3sq5OP2D1FNe
+	 89Z/lB1yk3a2TYOJKjM/u3gw6LCqoxx8odPS8k+NUPB/LQzbgwvWmn5BbgdKpn+uXOGs0
+	 8mCfQF+hYk6rXFFSV5dhqRtW8kyb8sx79YixMV4MnZBG47i3iKxFrw9s+7uHAHH3LoZGV
+	 aNb9WpvE+itT1kKJesQhi561RRb+zRBfedaOSK68R4Qu4F7xugaFSGd5Ze5iMsvhyPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=en3B4FQT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR6qoVsU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB56606A31D;
-	Sun, 13 Dec 2026 17:41:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9FCB606A32C;
+	Sun, 13 Dec 2026 17:41:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=en3B4FQT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3401F01562;
-	Sun, 13 Dec 2026 17:41:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR6qoVsU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C8001F01568;
+	Sun, 13 Dec 2026 17:41:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797183683;
-	bh=GncPLU7OBkxncIEx7AemtUycQm/2fY/+Lw6oAk12PHs=;
+	s=k20260515; t=1797183689;
+	bh=KKkfG/sE3QZh2nMiEELdLQgX9+0XyV+Xx6AxZ27Prak=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=en3B4FQTuFyGmmVS1GZa9RXu4zXaeuV/gdaNObY4LymES/esER4dldnNpGnSAQPjk
-	 1iwcqN2WGwRmx5W3fSBWRywZFGrhdtdSQsX3E+3qmETeRf84vUYpHWjEuldC85pGHw
-	 8gm6VSZ5XrOh2qVW3PiYnEUb3k26oht6qojvWLBui0V5rVpoGNkzcbe/qpORnuEzhK
-	 dn9Q9hcVcNGVSU+jSiA77ty4j4j6QU4B46fHfxcloFrmyxN6/Oi29/cTSEjDbu6jDH
-	 Vum9i9xLI0zpnKXm5f8k5mMYjXZx8gwviB8EvjOuWv2AHp1RycQrh7egW+czzXapG9
-	 yp8yQOh2f1Y7w==
-Subject: Re: [PATCH net-next v4 1/6] net/mlx5e: TC, offload RX queue mapping
- in NIC flows
+	b=JR6qoVsUBAcXPmb/UfRUTdfz1M9rRdV+7Vsu736YQExx/g2kGYvLtEivDXlmHeEgC
+	 wwcNh4Odb0ve/2Y7rr+jxkIs3RrpnjwEV5Lr3JiWjNOB5LSwwm70M+y5xMXMwHUsVi
+	 5ad7d3bvahLxmernBxqoxu8SNKL63BHaSlZsE3b9b7uFY5Pfbkbtqho8N+Ph5zCCmv
+	 tc4w2XNvQET9RKEj5XB7yB+42G3Ftq2hx5VgS9dlSmUZ5B3lYFDOf6HztF9aLLjuvu
+	 VG5WpDV+qXPwmF9C/VwWfOuaH88cSKZbIh/TBLgIT7srLxP4+Ybd8KKfJMDZmPiuAw
+	 oVEEY3IsJT9xw==
+Subject: Re: [PATCH net-next v4 6/6] docs: networking: describe GTP-U TEID
+ partitioning in TC queue filtering
 From: netdev-bot+sashiko@kernel.org
 To: acassen@corp.free.fr
 Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
@@ -52,11 +52,11 @@ Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
  rdunlap@infradead.org, dsahern@kernel.org, idosch@nvidia.com,
  shuah@kernel.org, netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Sun, 13 Dec 2026 17:41:21 +0000
-Message-ID: <179718368185.3136.3779714325008982948@kernel.org>
-In-Reply-To: <20261209160921.274900-2-acassen@corp.free.fr>
-References: <20261209160921.274900-2-acassen@corp.free.fr>
-X-sashiko-severity: Medium
+Date: Sun, 13 Dec 2026 17:41:27 +0000
+Message-ID: <179718368764.3136.5876449174719238814@kernel.org>
+In-Reply-To: <20261209160921.274900-7-acassen@corp.free.fr>
+References: <20261209160921.274900-7-acassen@corp.free.fr>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -69,152 +69,128 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit note says 'num_channels never exceeds the maximum
-  channel count.
-- [Low] tc_act_can_offload_rx_queue()
-  (drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c:42)…
+- [Low] The new section in Documentation/networking/tc-queue-filters.rst
+  (lines 39-51) is in a driver-neutral document, but it presents GTP-U…
+- [Low] The closing caveat in Documentation/networking/tc-queue-
+  filters.rst (lines 53-54) reads 'Reducing the number of channels below…
+- [Low] docs: networking: off-by-one channel count wording for 0-based RX
+  queues
 
 --
 
-net/mlx5e: TC, offload RX queue mapping in NIC flows
+docs: networking: describe GTP-U TEID partitioning in TC queue filtering
 
-This patch adds offload of the tc skbedit queue_mapping action to mlx5e
-NIC flows. Matching traffic goes to the direct TIR of the selected
-channel, the same way ethtool steering rules do. The action must come last
-and cannot follow a terminating action.
+This adds a section to tc-queue-filters.rst on GTP-U TEID partitioning.
+A flower filter with a masked gtpu_teid key and an skbedit queue_mapping
+action steers blocks of sessions to RX queues. The section also notes the
+UDP port 2152 requirement and says mlx5 drops such a filter's traffic
+while the channel count is below its queue.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
-> new file mode 100644
-> index 0000000000000..32598a2163009
-> --- /dev/null
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
-
-[ ... ]
-
-> +static bool
-> +tc_act_can_offload_rx_queue(struct mlx5e_tc_act_parse_state *parse_state,
-> +			    const struct flow_action_entry *act,
-> +			    int act_index,
-> +			    struct mlx5_flow_attr *attr)
-> +{
-> +	struct flow_action *flow_action = parse_state->flow_action;
-> +	struct netlink_ext_ack *extack = parse_state->extack;
-> +	struct mlx5e_tc_flow *flow = parse_state->flow;
+> diff --git a/Documentation/networking/tc-queue-filters.rst b/Documentation/networking/tc-queue-filters.rst
+> index 6b417092276f6..c664dda417546 100644
+> --- a/Documentation/networking/tc-queue-filters.rst
+> +++ b/Documentation/networking/tc-queue-filters.rst
+> @@ -35,3 +35,20 @@ queues and/or a single queue are supported as below:
+>     devices, TC filter directing traffic to a queue have higher
+>     priority over flow director filter assigning a queue. The hash
+>     filter has lowest priority.
 > +
-
-[ ... ]
-
-> +	if (act->rx_queue >= flow->priv->channels.params.num_channels) {
+> +GTP-U TEID partitioning splits the TEID space into blocks. One filter with
+> +a mask on gtpu_teid steers a block to its own queue. This helps with
+> +traffic that RSS cannot spread because its hashed fields barely vary, such
+> +as GTP-U tunnels between a few endpoints. The user plane of a mobile
+> +network can then place a session on a queue by allocating its TEID from
+> +the block of that queue::
+> +
+> +  # GTP-U TEIDs whose two top bits are 01 go to queue 1
+> +  tc filter add dev eth0 ingress protocol ip flower skip_sw \
+> +      ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
+> +      action skbedit queue_mapping 1 skip_sw
 
 [Severity: Low]
-Is it safe to read flow->priv->channels.params.num_channels here without
-a lock?
+Should this section say which hardware the example works on?
 
-mlx5e_setup_tc() registers the flower block with
-f->unlocked_driver_cb = true, so this path does not run under rtnl. It
-does not take priv->state_lock either.
+The document is driver neutral, and it already names Intel E810 for
+skbedit queue_mapping offload. ice, hns3 and octeontx2 also offload
+queue_mapping. As far as I can tell, though, only mlx5 handles
+FLOW_DISSECTOR_KEY_GTPU in this tree. The filter and the action are both
+skip_sw, so a user of one of those other drivers who copies this command
+gets an "Unsupported key used" rejection.
 
-The writer is mlx5e_switch_priv_channels(). It copies the whole struct
-under state_lock and can roll the copy back:
+On mlx5 there are two more limits in __parse_cls_flower() in
+drivers/net/ethernet/mellanox/mlx5/core/en_tc.c:
 
-	priv->channels = *new_chs;
+	if (mlx5e_is_eswitch_flow(flow)) {
+		NL_SET_ERR_MSG_MOD(extack,
+				   "Matching on GTP-U TEID is only supported in NIC flows");
 	...
-	if (preactivate) {
-		err = preactivate(priv, context);
-		if (err) {
-			priv->channels = *old_chs;
-			goto out;
-		}
-	}
+	if (!(MLX5_CAP_GEN(priv->mdev, flex_parser_protocols) &
+	      MLX5_FLEX_PARSER_GTPU_TEID_ENABLED)) {
+		NL_SET_ERR_MSG_MOD(extack,
+				   "Matching on GTP-U TEID is not supported");
 
-Apart from the KCSAN data race report, the check can accept a rule against
-a channel count that never gets committed. Say ethtool -L moves from 4 to
-16 channels and then rolls back to 4 because preactivate failed. A rule
-with queue_mapping 10 could pass the check during that window. It would
-then point at the direct TIR of an inactive channel.
+The commit "net/mlx5e: TC, match the GTP-U TEID in NIC flows" states both
+limits: "Only NIC flows take the key" and "GTP-U needs flex parser profile
+3".
 
-The commit message covers a channel change that races with the check. It
-doesn't cover a count that is never committed. rtnl serializes ethtool
-ntuple rules against set_channels, but that doesn't apply here, and
-mlx5e_ethtool_set_channels() has no record of TC rx_queue rules.
+Could the document mention them too? As written, users in switchdev mode
+or without flex parser profile 3 get errors the document doesn't explain.
 
-Would doing the check under priv->state_lock, or at least annotating the
-read, keep it consistent with the committed channel state?
-
-> +		NL_SET_ERR_MSG_MOD(extack, "RX queue index out of range");
-> +		return false;
-> +	}
 > +
-> +	return true;
-> +}
+> +The gtpu_teid key requires UDP destination port 2152.
 > +
-> +static int
-> +tc_act_parse_rx_queue(struct mlx5e_tc_act_parse_state *parse_state,
-> +		      const struct flow_action_entry *act,
-> +		      struct mlx5e_priv *priv,
-> +		      struct mlx5_flow_attr *attr)
-> +{
-> +	attr->nic_attr->rx_tirn = mlx5e_rx_res_get_tirn_direct(priv->rx_res,
-> +							       act->rx_queue);
+> +Reducing the number of channels below the queue of a filter drops the
+> +traffic of that filter on mlx5 devices until the channel returns.
 
-[Severity: Medium]
-The notes below the commit message say:
+[Severity: Low]
+Isn't this off by one?
 
-  num_channels never exceeds the maximum channel count. Any value read is
-  a valid bound for the direct TIRs.
+The sentence compares a channel count with a queue index. Channel counts
+start at 1, but the queue given to skbedit queue_mapping is a 0-based
+index. The mlx5 offload already treats it that way:
+tc_act_can_offload_rx_queue() rejects a rule when act->rx_queue >=
+channels.params.num_channels.
 
-The commit message also says "The rule always points to a valid one."
-Does the code actually guarantee this?
+The same boundary applies on a channel change. If the count drops,
+mlx5e_rx_res_channels_deactivate() points the direct RQTs at
+res->drop_rqn. mlx5e_rx_res_channels_activate() then reactivates only
+indices ix < nch. The direct RQT for ix == nch stays on the drop RQ.
 
-The range check in tc_act_can_offload_rx_queue() is the only bound on
-act->rx_queue. act_skbedit accepts any u16 queue_mapping, and
-tcf_skbedit_offload_act_setup() passes it through unchanged.
+Take the example just above, with queue_mapping 1. Setting the channel
+count to 1 leaves only queue 0 active, so the filter's traffic is
+dropped. Read literally, "below the queue of a filter" means going to 0
+channels, and mlx5e_ethtool_set_channels() refuses that with -EINVAL.
+So the documented trigger can't happen for the documented example,
+while the case that does drop traffic isn't covered. A reader could
+reduce to 1 channel expecting queue 1 to keep working.
 
-mlx5e_rx_res_get_tirn_direct() does no bounds check of its own:
+Could this say "to or below the queue index of a filter" instead? Or
+more simply, "so that the queue of a filter no longer exists"?
 
-	return mlx5e_tir_get_tirn(&res->channels[ix].direct_tir);
+[Severity: Low]
+Is this caveat really specific to GTP-U filters?
 
-and res->channels has only max_nch entries:
+The commit message calls it "what happens to such a filter when its queue
+goes away", and it sits right after the GTP-U paragraph. But the behaviour
+seems to come from the mlx5 skbedit queue_mapping offload in "net/mlx5e:
+TC, offload RX queue mapping in NIC flows". There, the direct RQT of an
+inactive channel points to the drop RQ, and nothing tracks the queues of
+TC rules.
 
-	res->channels = kvzalloc_objs(*res->channels, res->max_nch);
+That would make it apply to every mlx5 RX queue_mapping rule, whatever the
+rule matches on. Would it fit better under item 2 ("TC filter with action
+skbedit queue_mapping $rx_qid selects a receive queue")?
 
-The bound comes from a plain lockless load of a u16. The whole-struct copy
-in mlx5e_switch_priv_channels() writes that u16. Such a copy usually
-compiles to a memcpy (rep movsb on x86 with FSRM), which doesn't promise to
-write the two bytes of num_channels atomically.
-
-Take max_nch == 256 (MLX5E_MAX_NUM_CHANNELS) and ethtool -L going from 256
-to 128 channels. A torn read could see 0x0180 (384).
-
-Could an rx_queue in the range 256 to 383 then pass the check? If so,
-tc_act_parse_rx_queue() would read past the end of res->channels[] and
-program a garbage TIR number as the rule destination.
-
-This depends on the compiler emitting a non-atomic write for
-num_channels. That hasn't been confirmed in generated code.
-
-Would it help to also bound act->rx_queue by
-mlx5e_rx_res_get_max_nch(priv->rx_res) or priv->max_nch, or to do the
-check under priv->state_lock? Either would remove the reliance on a
-lockless read that is never torn.
-
-> +	attr->action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
-> +
-> +	return 0;
-> +}
-
-[ ... ]
+That commit also describes a second case: "A channel change racing with
+the range check of a new rule has the same result." Should that case be
+documented here too? ethtool -L is not refused when TC rules exist, so the
+traffic loss is silent in both cases.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209160921.274900-1-acassen%40corp.free.fr
