@@ -1,116 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797160949;
-	b=CfCYB124eKBgip1+Vay3jnoA+oI49ahjwdxT1pDtoYorrUUcWa/6jOdbkCNjlqw3ZwB2
-	 IIo1AVh5qjy9L4qd+DYN9iZG5XjdddIGNbk0e4Im/FzZ1tOFl1+m+FzNd44LjQUj/9K9q
-	 QwT2uoFBr+8Ws4+WZNqgoJ3gAjI+mXP0FoItZ06vPrANVxhqiJzxrW7h5FrmsMfTdp7Ok
-	 citetnEM6FE/Hji4Zh+0ugYGqQi01MqeGcwftU6R+8JoU/brMYpB+Zapqsjz59x1JVh/Z
-	 1uDNOQ6k0vLWEhwdh1JppAwJCtfseW/IGEW4RQEw6raFwntiLUdYN9xF2mNdulyurSw==
+	t=1797163626;
+	b=UpdhwLsMK3TESKodUmbF8sLwfna6dsQHcQdC/VtelR0qlwzkt/IZp7UT+9faTTNqNyMx
+	 eTziCZzZ0WdruxrsLUbJTX+NP0ER0GLAtf0L8f6+OkAV5ze4uykaYHEKcQfHrXsmpywAr
+	 ncur5ZF4HmGA9I7AIKhpe3gbH8oub5aqN/xCdqIlX7usYNgOkgJBhYoN52lLek8T76la/
+	 k0wl05OVnEn8K1o5oegSQUqBk1OUYEDSUFdmItE29905rMfpVucoSKzL0qJcW/WFPVGo1
+	 CXuh0Ukx/zDK0SIVdZE6cpc4VlBgguWZ/2DP8jIVVszyJiMSWaVXv3MLGYuPHkO57RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797160949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797163626;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hdpbk6zm4Yx7KSuSCQ6CHQKwROGm43G0r4dUM/KvUPU=;
-	b=AhKrZEm1hKkkKCOSWN1jawmossvaYQNvRqNSeFcknM8tuM2aqyqDs2CZQ+80A6oeA8Qa
-	 UzSnKVyIqwUmq08PKBM++5WToj/JaWhMeVyZb4EQ07hTTmmizltIquAXfQMhS5t8yJ5Ds
-	 xKJt5HsDbOhzTXSxqtZqd0ZNBnLQ7kWEt0qDw4KdBRAyM+aN9QXRt2Scxua9q5Y6hUeNS
-	 6ct+lQemFdQRum28Iz/Xgjn22xLRPWOjUkY4/gEorBKvdnEjHDgZWo89xn7k5X/FNtZ1P
-	 hoH0edqChq+wHY1z/mx2iCCLfIo7vZuUZKeghSpWQ/zQjKcGF5aKRGsdQrbAIIiXeqg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=N8IvLJ/1G7RznvYA0kiZU7mNSJCZbNdJEsF9VrJJk9c=;
+	b=MKd5zfshA49YzITVm+uhSAjoqrVEknb6q5TkYyIqUELYw7VE8Jy/4wnuB6JoykRSxv5a
+	 k+C+yspiTETprfrtiMCW86UurzFESBqMpdZUTuzZnnJkqfnXfA7BokPJrT13YNzi+04uw
+	 PZKD8Y5qldOmeFqd+ybN+I6tXNdLUr9s1jhhXhEihgudv8vGq+RkC/P48imu3bGeGB6tk
+	 qVX2hlIaFcxOtgbvoxkheZsgj/YkKmJkZ7Nvqvri3wOa8NzUaEZvwFQKvdPA6t/jDT2YE
+	 Q8edNR3z9aVqd0zTIkO78SMvQZieS3CAxEQpU7ehut685aNeIlTELjsmtBzwtA7QJ2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="J/Wubo/y";
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=yxn70zxA;
+	arc=none smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D4F606A327
-	for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 11:22:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2D4F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D1F606A329
+	for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 12:07:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2D1F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J/Wubo/y
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b546061d58so5771424c88.1
-        for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 03:22:28 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=yxn70zxA
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-5361e313e63so28498401cf.3
+        for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 04:07:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797160948; x=1797765748; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hdpbk6zm4Yx7KSuSCQ6CHQKwROGm43G0r4dUM/KvUPU=;
-        b=J/Wubo/yG2+h5WOcu0RURbCH+T9dnfcI5clBkhid4zowFRlJfiLXmDsHSKT6NM0DUJ
-         Ewx+oO8Ru/LWKyKVDvidutEQI39Wn+ONYHPv3U3zWR2dD0tw0otzyxVVT6RjUsm3ojdi
-         J1DL+z65t6fuGvRP4zqT/ipf7w5Ee0LysnFTgz+3Y7i2aSuwmxmJW4yO+iIWCcZuxwXZ
-         0F42Ss+LZjIUEJfBV9vSOfCxD3JZuUO1s+Z6qGhcoYLvOZUnv2aKwlLqQnYyzTMooo+Y
-         jKgQwGK0tcHPhNr9xy2d1VE/PUkqVjVjtmHo2ow2MRk0iLAdlyKJi5Mcuhb6uKUh3mAa
-         FEsg==
+        d=mojatatu.com; s=google; t=1797163624; x=1797768424; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=N8IvLJ/1G7RznvYA0kiZU7mNSJCZbNdJEsF9VrJJk9c=;
+        b=yxn70zxAOFczcNU3NWeNRa5ujoqTT1zZBuX0aa9BNMGDW/sdNtV4KEj61MwYRGLgXZ
+         4qRgFTkef8G/782RxdA85oGJb9fFSmPEDGpSd+OhA9Sg5yS7a5x42XHQ/WEMZLe5NFUI
+         cIh9tGp+OrL73A6nkiCp9+xSD+iL0mnGffr1g=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797160948; x=1797765748;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hdpbk6zm4Yx7KSuSCQ6CHQKwROGm43G0r4dUM/KvUPU=;
-        b=W+bLlMQLNOhXb8F25HoEi1riCcSDzdWqCQ44ROqj+aTZv92tJW/LIfP++TwEyoh+eL
-         6y5+UzJcO2GrJY28+f/m9fByXXcRGYLm2BHbQbvsY1WXw9dex6drvR7Vj7LAFac5+0j0
-         gygYqs+IMJpZjFuIcAg3Sxj2RtQyu8fNRXbES+hHnFv9ADaTkYcvjE5ieaTxWMjrtzYH
-         mWP4XVfRuk55xL7PcIm6xzAURbgrZRiwBbATxKn7/IwpsG17gKPT5BNndYh8v6g3IUCj
-         tMiM8dm+r+pTe6885CCYQzv7NDtseTeid25yrxhOthXUh8YRDBmJthjHvviVqHjiGDkL
-         rREQ==
-X-Forwarded-Encrypted: i=1; AL+hErEA60/RselkFZMsQNWCd3y6ggzY4QhXcOWkkPppT1/T8e/NJwc+kuTI/q9tK96TROFUGkfLqFljCd8G32yrhTg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8HdIbolAsstefGqqTVUqOz1lvzBS3JBOQt7CUYy4Wdh1vLnBO4
-	ng9yQ6wpssBkvddx9DGO6Ar0BhLGPz/D3ufTNASVUlYEKecYdlELM3hD
-X-Gm-Gg: AZFdTZePcFZQAtnPzG/FH6j4i86wrE4Pm92RmzZfO9Po+EqMuX25MNk+81gIPsfcX/9
-	enADFdXZo1Zs1kItIAGgN1DHE5IiGrrzCSA2gh8BwRjZqBeeGYpx5rLqaGYb825xrSTtrLF/JP5
-	8YxgK51qY1Y/r0lYJcOXVyqHUDhZmPxPmW+7mup2oyGmWVAT4d2q4XN2f577z2sIfiOzoukkAe3
-	mWqVUHOQhGdOqZ6IGoh29nL5hKHIxQ0zEwtAyD48/F0EkfL6uZe7glvkKH8gr5IUqZdWJOuP3Zw
-	3pgNJTi5vOHZplbszjNfYJdLdsr0m5lkfuX3Ffg19dEXopgc1sipj2pu7fSRMkqxQDy50Mh82ni
-	2z2y9DRX8jZUEFW4ChorM7LVFViu0wx8rzpTlQ9xqtl8chaQugVpeFiBwe8WMX+yhC4e0gWQ6sm
-	Z7OnSrdyXnFckksaefVybIksSWgmyr/ZZMOnJaFT2j+lHKjMmDqKTywzonIax6HJOqjWVPRgi2J
-	1RWrE9c4FRH3j3EA7GYY5G82Wx814lBN2JFS9r6ZAuWpt3DlSiw9IWu/4Y+lyB+8CY2Q/IDnWjT
-	GMrThwtFmq+TL1dhbX1hoDJ3rUijdGOeLnQk83VIgKc2wPl+DT7TXQ==
-X-Received: by 2002:a05:7023:c9da:20b0:1b3:b8a2:825d with SMTP id a92af1059eb24-1b6250e57admr2596606c88.3.1797160947629;
-        Sun, 13 Dec 2026 03:22:27 -0800 (PST)
-Received: from ubuntu24.lan ([2a10:8744:55b8:8f4a:ff78:50cb:64f7:daa9])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622170382sm13976327c88.15.2026.12.13.03.22.22
+        d=1e100.net; s=20260707; t=1797163624; x=1797768424;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N8IvLJ/1G7RznvYA0kiZU7mNSJCZbNdJEsF9VrJJk9c=;
+        b=lqQyujPHFf+gfUqJoneQQqFA2xsXYgYK/L9tZRk5orzPa4n+mq6pUSpn70kfVLEX71
+         pRtZsPxvyn6BXSLww+pSAWgAGI6UpHKiZCpQ2dyCuY/TOAAiXz0TRmI8Ja2RLubv6Tgd
+         f1DSoxMQ5mSk+cHt56oHh499s+2CXzLmObH+R86TLKpghizfTAUJhmSlBMzGiLZbjQR4
+         Q7E2l0MdBrVwPujXZUvMAj4BtlKmenRp3GeTC8Wq5KytL3irlrM6F0lt628Fzsa5Xohc
+         dDTuxT4hsdUOMndUkiy6eQ4S8JWDboyjjQzf/7Ek5sfAjTOOm9oy4RX7WjcpMH5fYeCS
+         2QPA==
+X-Forwarded-Encrypted: i=1; AL+hErGpICh9L/idbSERVELTXRcpqFFYf3h8sQQP/rmKX1YvzzxKdcFd4MGMjxVuJWQTx+7QGJbrhGgsxsOFl6zV11k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z95VtQ6UivaTavL26omXZyjfE2mSIzDkmy/gH9n54/govCxQnFB
+	swKI1uqCRnmFquDHIc1fPors9CdHXfH7JZa0mEx29w20/x4aiNXGkOb4IBJO2RD9Mw==
+X-Gm-Gg: AZFdTZcgubVP5zodXXmXlTe6xl6C9y4yaExrLJbTcflcL3zY/5FWp5M7/0TletDTnLh
+	LdzqVFUnt52IsRzn0H7R5B5oRDqg13/BeS8InwjU9NHeQhRRZKi9ODC8tFT7nbiCu9+Jd6ZEAOJ
+	1UjL6J06p7Jf8RohC8QmTAYRQ9+LV28ArReT5zpUXmRc52C1fpn3HCQeGcuFU5Ma99hUDktP9sZ
+	gyh2NbVgsKmJ6kV65F1mWPGW3UdcyGxPInAh9Jrjj8y0wXUBFTpBtNV+6fQJ76um0MNrlCvkMqu
+	qU2hm4Kjb2UieSCeqcgPp/YEyHs8CSZ7e6M8nL/3zknc/ygQ1qyWPyVAmzQb8ddzixA/Eo+/3P9
+	cgJL5AhNnpnswohGzXnVd1YWTrRc5yhkcMxR/gZM17irnLHn8BvZOKYTuFxhuBP2tNehkX0odUf
+	b1BnJRvQrGfE4bUgieq0S9QBRF8AbMpoBU7gfcVbmcs/dsNSdH7M6hkJGCRfi+sPtJ/r+rg8+XX
+	CWKNaa07lzjWF1HeYQDTk0C7ksbOBg8dGJTYHH39LRTtSx71DWfh///nsYCoHNSW3nOfyIF/+L6
+	WRB8Mh/9jS64fY7jLAOZ4MpfCt0ew35EtF/d4Ha5ixxE9mhCQfI8cVmrKiI+Z3salmdh7wvmXo8
+	6qKp3px8ZiOCnErkKMWOVNokhv2tkljvMrEo761NjpN0Ouxs6C22ycP88KcJYmVWm6BOvawtgHH
+	bJ1UqFjgzojJ2+aUHq0ogXO6VoPdWs1IGKrjszVx+sASFhghmknT1iXwTMFyUPrPBnQMhHPSiwI
+	rJzfWpTZsLb
+X-Received: by 2002:a05:620a:4453:b0:944:192:85f1 with SMTP id af79cd13be357-94afdecaf2emr728333385a.48.1797163624601;
+        Sun, 13 Dec 2026 04:07:04 -0800 (PST)
+Received: from tg.tail33bf8.ts.net (bras-base-kntaon1621w-grc-19-174-94-28-232.dsl.bell.ca. [174.94.28.232])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94c27323300sm139727685a.23.2026.12.13.04.07.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 03:22:27 -0800 (PST)
-From: Yiyang Chen <cyyzero16@gmail.com>
-To: zxyan0222@gmail.com
-Cc: alexandre.torgue@foss.st.com,
-	andrew+netdev@lunn.ch,
-	chenhuacai@kernel.org,
-	corbet@lwn.net,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	jstultz@google.com,
-	kuba@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+        Sun, 13 Dec 2026 04:07:03 -0800 (PST)
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+To: netdev@vger.kernel.org
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	linux-kselftest@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	maxime.chevallier@bootlin.com,
-	mcoquelin.stm32@gmail.com,
-	mlichvar@redhat.com,
-	mohd.anwar@oss.qualcomm.com,
-	netdev@vger.kernel.org,
-	pabeni@redhat.com,
-	rdunlap@infradead.org,
-	richardcochran@gmail.com,
-	rmk+kernel@armlinux.org.uk,
-	sboyd@kernel.org,
-	skhan@linuxfoundation.org,
-	tglx@kernel.org
-Subject: Re: [RFC net-next 0/3] ptp: zero-syscall PHC time read via shared-memory mmap
-Date: Sun, 13 Dec 2026 19:22:20 +0800
-Message-ID: <20261213112220.533100-1-cyyzero16@gmail.com>
+	Shuah Khan <shuah@kernel.org>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Victor Nogueira <victor@mojatatu.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [RFC PATCH net-next 0/2] netdevsim: model a transmit ring and its completions
+Date: Sun, 13 Dec 2026 07:06:42 -0500
+Message-ID: <netdevsim_tx_ring_model.v1.r0.20261213064947@mojatatu.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210123421.2340826-1-zxyan0222@gmail.com>
-References: <20261210123421.2340826-1-zxyan0222@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -122,45 +105,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Zxyan,
+This is an RFC for a modelled transmit ring for netdevsim. The ring is sized
+from the value ethtool -G already accepts; this feature adds an explicit tx
+completion and a busy-return knob. We needed it while debugging qdisc requeue
+accounting path debugging/validation where no in-tree device can stop a
+transmit queue mid-list and hold it (example, see:
+https://lore.kernel.org/netdev/QDISC-BA27.v17.r0.20261210000809@mojatatu.com/).
+More importantly the code paths of interest involved offload which couldnt be
+satisfied with veth/tuntap/lo/virtio.
 
-Interestingly, I have been exploring a very similar approach at
-work and ended up implementing a shared-memory-based solution
-for fast PHC reads.
+Reason i am posting it here is to gauge if there is interest for it,
+then i can polish it based on feedback. I should note i have other
+netdevsim hacks - but i wasnt sure if there would be wider interest.
+This is a test balloon.
 
-> - Is the fixed 10 ms default refresh period sensible, or should it be
->   derived from the PHC/counter drift?
+Note: netdevsim stores a transmit ring size and ignores it, so the
+transmit path has no ring: the stop/wake and NETDEV_TX_BUSY paths cannot be
+exercised by a test.  The only backpressure today is the peer's RX ring,
+which stops this device's TX queue and is drained by an internal timer, so a
+test can neither hold the stop, choose where it lands, nor drive a
+completion.
 
-One of the challenges I encountered was the relative frequency
-offset between the PHC and the system counter. While periodically
-refreshing the base timestamp helps limit the extrapolation error,
-it does not compensate for the frequency offset itself.
+What it adds.
 
-This may introduce time discontinuities when the base timestamp
-is refreshed, resulting in either forward or backward jumps even
-when the PHC itself advances continuously.
+  1/2  the ring: a slot per transmitted frame and a stop when the slots run
+       out; NETDEV_TX_BUSY for the race where the ring filled after the
+       queue check, with the skb untouched; a completion that frees slots
+       and wakes the queue; and a resize that quiesces the queues first.
+       Two per-port debugfs files sit beside the existing fault knobs,
+       tx_complete and tx_busy. The ring stays off unless -G sets a size,
+       so the default behaviour is unchanged.
 
-Similar to the current proposal, my implementation does not
-compensate for the relative frequency offset either, as the small
-discontinuities introduced by each refresh are acceptable for our
-internal use case. However, for a general-purpose interface in the
-Linux kernel, I think this is an issue that needs to be addressed.
+  2/2  a selftest to illustrate how to use this new feature:
+       fill a small ring, check the qdisc holds the excess, drive
+       completions, force the busy return, and check the requeue drains.
 
-I suspect that addressing this properly would require some form of
-frequency estimation and clock discipline, which might introduce
-considerable complexity if implemented in the kernel.
+Why it may be useful: netdevsim already models the offload control plane
+(TC_SETUP_QDISC_TAPRIO and TC_SETUP_QDISC_ETS with stats), and a real
+transmit ring puts a data path under it, so an offloaded qdisc's counters
+and its software fallback can be exercised on one device.
+It also gives ethtool's ring resize and the per-queue stop/wake a test.
 
-This made me wonder whether the existing auxiliary POSIX clock
-infrastructure in mainline could be a good fit for this use case.
 
-Auxiliary clocks provide independently adjustable software clocks
-with vDSO support for fast userspace reads. With the auxiliary clock
-support in phc2sys, an auxiliary clock could be synchronized to the
-PHC through both phase and frequency adjustments, while applications
-could read the synchronized clock without a syscall.
+Jamal Hadi Salim (2):
+  netdevsim: model a transmit ring and its completions
+  selftests: netdevsim: exercise the modelled transmit ring
 
-It seems that this approach could achieve similar goals by reusing
-the existing timekeeping and clock synchronization infrastructure.
+ drivers/net/netdevsim/ethtool.c               |  41 +++++-
+ drivers/net/netdevsim/netdev.c                | 126 +++++++++++++++++-
+ drivers/net/netdevsim/netdevsim.h             |  21 ++-
+ .../selftests/drivers/net/netdevsim/Makefile  |   1 +
+ .../drivers/net/netdevsim/tx-ring.sh          | 123 +++++++++++++++++
+ 5 files changed, 305 insertions(+), 7 deletions(-)
+ create mode 100755 tools/testing/selftests/drivers/net/netdevsim/tx-ring.sh
 
-Thanks,
-Yiyang
+-- 
+2.43.0
+
