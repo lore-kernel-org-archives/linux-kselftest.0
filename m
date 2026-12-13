@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185309;
-	b=A0NqguqXLj5zGNlyYRQfExhy0HMKqtBVazQghbnfdsTasJGL4ntNazKvP0PPhH4Ro3fp
-	 G76KbOo5h7cD10RzfqNDqrmLu893EO7K4ilaFe1PQnzED5egT7JhdyPeRUiCJFLBJQJOE
-	 fbMw+5K9Voer5ty75Ha5Rvr4qRMSYZtVpZ6Suob/GgvmwwNvebjkei0ereyz8lP0PJ0gn
-	 2S4w5O78A59Jxn5nctTnJAK+UJaZlLVQdmYc1DK6tymSCS3QkwvivDSn/7dpj9uCWu+vU
-	 Nv9w1E0gvXyTiWxi8K31oa0n67l2Ld2WiGyE3LtyzF/cFG99Go7BcYZa5y+eRYNv2ag==
+	t=1797185311;
+	b=1wbfAT6Y9doKaVlcvwvsufaUeRPvAGeG5RazAfAIktx4GNoZz88LgwqxNNY5/Sd8lKp3
+	 DIHTmtiy3IlW39cEaLO5djfFv/YuGL2KPwqh1w3tw7YRojry8AvNtRM2Teb5PGmJGllzN
+	 GCj5Xg3r39qnBhUI+IPB9Q825gT+WfjPBcUwt+MKMatSag22FsXJJCEcaQptONpITZ8R3
+	 Tmx6WazbKtElV+PhnY3dQqMzrM9pV1SrodW4jLk0HbEDFatvvdpVWVgi0kRN3Fg7S6TA2
+	 PqTZ/rzhof/DWptnqaED+Yh5nNYWSTJAWQ4B1a9wga5FZ947hYCUK6ELyzWx1pOLBvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797185311;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ajudFkrtQx+/RVtqR9kYMowKbzFiKtlEtm8E0ozraw4=;
-	b=WkE9xOZj23/LLU80kWhjLQeSOM5h/yzpaWukz3AhSAOuybKOvDIQeTvpV2nUbJGf4ifr
-	 U4hX4Y/qvCGt9/HNaWGdhklNdSKV6DyBQUzArahghpPexGmb8wHmlL35GgGNqgyrP+ojy
-	 D0svLfCzbDqXVn2GDTHy572+ybCIIL8iJNiw+0IA2gcMWWOEz6JYBOELzp7EGQc89R7PI
-	 IDkTW+g4kfJqgI+oBa3DjYp2riAf8sn/MD3/koD8LDOP8MnwAjkcS18rRZcs+T3uSgH/9
-	 qKF0DyFwYSt+OCMQjvAFoapKTJ5m6lKxHAmh6XGnWU0Ml2HtoD9qOy10tfQB9vG6+eg==
+	bh=LSsAnW7IoIrpEv425WZRB6UDyrSSn59CE51kubnkiSM=;
+	b=N2maoZ8RnrSu76WV8Lw3juVdgpNAvLwVQZOWlVgorONPCbGcDh//WUtRTB5noC9L9jUw
+	 r89EgPlrtx8DNb3HkKk6HBC8mwQn+SDfILwv3665w4HIH3OX47AmxRpt2la8jVjHQkhB+
+	 izZripWgqxdivtHd7uA7Jo7P2AVbWn//A5y7c0hHF+xEfSkrSAuR2hIXalb5Y7goh03Dr
+	 olp1HOPbNt9Uhfv7rVfOK7Ka8GD9k4AE0dVKAVLjNPTzoyja8HE3+YYFaXIpwVeAQw15e
+	 G+Se+bNUAGlkAPMAz5WVIMoQFjes198+zaaRkHB+h2Xu+pkoeER/6/X6PpMmKxpoGtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkNI63hL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ed5hWi9A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90DD1606A6A0;
-	Sun, 13 Dec 2026 18:08:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC18606A6A4;
+	Sun, 13 Dec 2026 18:08:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkNI63hL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F38F1F01579;
-	Sun, 13 Dec 2026 18:08:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ed5hWi9A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F2BE1F01562;
+	Sun, 13 Dec 2026 18:08:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797185309;
-	bh=ajudFkrtQx+/RVtqR9kYMowKbzFiKtlEtm8E0ozraw4=;
+	s=k20260515; t=1797185311;
+	bh=LSsAnW7IoIrpEv425WZRB6UDyrSSn59CE51kubnkiSM=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=AkNI63hLWhm80M5WoiiWSzG2MUO/GF/dUfwFloq+NOChS+65L7Vc0IMTydCSq7Fdu
-	 A4r86RwmxyvQSIjw56oeQvkG1Ax7gXuPrXLiT6RoPJ2hnJSSfdZTIdElr6JlL9vd6W
-	 1SKBq+Nbw34vP2TETwCdc91aS3bREv3CHMnina2jyaLhRs7ai9zrjgCXGIqDk7u/1S
-	 8pJEhGv4sqJZDvrOuBL2/FK5kgWx1C/apyyHGKTcwu7qshBAojcPgFX8WHfQURq2pJ
-	 LnO4ym67ryqzknkFNDqauLhhCLEHjpKqahLLAhX5L/gr/9ja81TDE1GZLFUKTRQqgu
-	 mJ4/LrtPm55Zw==
+	b=ed5hWi9AS8dCyQgEDWew/aMXSA/MtzcznjhL9cKD8yYZB+0c3nD5YwpeqjQKu3kD5
+	 NXIZeK+1yV0G2y/2M9BA8JTi3Jai108Legd0HaMxMhrvBDQ6sWk2u5R9qSUiFeGkGC
+	 nJyCqLawnsXFj9nO0V1+PGZIDrpU97oQI3302D8lgVyfTSiKmXZDrzUSl99t3Xv0vh
+	 Zm5KyYKYFeJwMhkiuYY745oa5FKZ6ZkUpkojC5JM4qEuYMGXPyI/TULWPkSFeYIudm
+	 xwJ2LIT6QfgI9ECjX+pM0SsLDnx6JfoJfezzehtw32HCssIh0Y9EaPa0nz6hpXVsF6
+	 ++h7m40+xcN3g==
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 12/18] selftests/liveupdate: pci: Check PCI config
- writes with QEMU tracing
+Subject: Re: [PATCH 13/18] selftests/liveupdate: pci: Add a test with an
+ endpoint on the root bus
 From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
@@ -68,40 +68,37 @@ Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
  Pratyush Yadav <pratyush@kernel.org>, 
  Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
  Vipin Sharma <vipinsh@google.com>, Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261202003955.3607156-13-dmatlack@google.com>
+In-Reply-To: <20261202003955.3607156-14-dmatlack@google.com>
 References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-13-dmatlack@google.com>
+ <20261202003955.3607156-14-dmatlack@google.com>
 Date: Sun, 13 Dec 2026 13:07:54 -0500
-Message-Id: <179718527479.320979.13359780804330989617.b4-review@b4>
+Message-Id: <179718527480.320979.9435948084691670651.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=727; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=FOlKWdOtCIjPyOyQHWekx9qEpkd3b/Twv7pJG68N4iQ=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt8CWF7Wirj426OKKlVfXtoP2Ui3n3us+KCKA
- TKRaochFlmJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7fAgAKCRC7dyhM23N6
- 3jeoEACV+c0cYBo7zqosV7u3ITDi3BEBS5xYOxEMUiJMobR6sPebspFagw8NUr6icV9Ja/GVjec
- ruGN/z1C5dpWd0PR9LIK49tM/RK0j6+eKjjtE0B09nfg+rAuPbTXK4K0BmnhJ9t/65cXExQtGzC
- TgTP6ulaacyT4ag4aBp/+qIqrQgKhExER+5j/p8W7k1JGV+yBnnEJ+l1qqy5IGp3apJdrUSdlW/
- dibexz22h8TTtvqT/AYMHimOIA9IP+Hrg8gHyFcoeUrC5RrkJRrx4rwrF7wTLJ9dIrzZyJHa5ox
- Jbg5zR+zr645NUUFHmGrWlYUfXd4bBotXOliXx6RtbQIQfkgBYMOVLqT3UFoHhKjcWvoLx0GFmF
- xBmDwl3VhLWgCr6VWnhT1EC6Oi4dJQjYPeCmF3l2aOctrpzL2LcipgijMk6/ZPttn1I2g4wFG01
- nBE3o5l6qGn8JwZLbj8nL4A5vHmpcoqq1ZOoVekA6ikvDevMoZRa1seN4eNnvvKZKBf9q3nnnZN
- 6jM4NwqRj5DH5a+YO8YQmHPz4wVlG1UvXeNfKsWVhZYBRi8zsabKJVJEqZp0P2h38zczSakhb3x
- sqoFvCBwNcfoHsJe7EdsNITTl62DMHCv9n80Mdc7ShkgXXaunpZQvBK6pkC3k5QQwIMeIN6fKHK
- yQnWiAIPNqe67pw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=527; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=mivpdG8y2cbny0Y7jHMBHP6LgFH1ef8bhvtME4AXRiU=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt8Crt7csn789HOpcM1JGQ3MccGPIF2KYcsuy
+ zKAHqglayWJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7fAgAKCRC7dyhM23N6
+ 3vfiEACAL507Wz5/bVQ5n5+zDXHUnOB5TMucMoXigl0FgA/Q1/SK4zAt2/wXg3xcvXBiVI3HIrI
+ cJUTVDUdNGywYXiEghyxlWAcRKmlWoCqjjADmrB8l+UDNsVxOMo6pmo+j4FfwRLHaIqFqWjyOiI
+ JplBEUsTCnq98JDNTTH9Rcp4xnD9RXhf5+i3Kc7OdyIOIn9l5yjJ4jjnYSok0E8Vz0+AXbXhEJM
+ UG9qK4/xwgLM8UmGnbfvoFrt64aeXH5sH4uFWfLx580HIS05Vk4sPLMwBzifVL4tbDt+2E2lutG
+ Q7VjPmFuBTLeXz8diX7k4lnJVYT9b2BxcVJQMu3aykHjrOrVLYcDfYTZKfabrDGogX/WdsBywGK
+ BModFMsJ6loWc4M60UYsxxsdU2sU+tVr0UnnT89yWGrxA8gD7ckksvSPDmwWdYkgSxAKqcSliKg
+ eg5jW0vHxFcqg7uBQdEN4x80rYyxYLUQG5jwxgq2PyqxjDv40z/CYCeXLkcq4l7TDUxVUki7Frr
+ VmFvRWZzKuSWGfUhOWw0Hq01d5iWaaxupkzgLVzzLl4o2HW0J9hTfXbjQuVYGiP1sU4iMUEmM1U
+ yGrA/1D7vhTQx2AAE8vpVirZwKeOrpBqF8F672XMiHl1Cg/8gkJzU6QE0xtJRTJoW4OFsA9n+vU
+ +E6LnEH6qmhr42w==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Wed, 02 Dec 2026 00:39:49 +0000, David Matlack <dmatlack@google.com> wrote:
-> Trace PCI config writes in QEMU, and check that none of them disrupts a
-> preserved device, or a bridge above it, between the end of stage 1 and
-> the end of stage 2, i.e. while the previous kernel shuts down, the next
-> kernel enumerates PCI, and the test driver probes and finishes the
-> device.
+On Wed, 02 Dec 2026 00:39:50 +0000, David Matlack <dmatlack@google.com> wrote:
+> Add a PCI Live Update test that preserves an endpoint on the root bus,
+> i.e. with no bridges above it, next to a control endpoint on the root
+> bus.
 > 
-> The checks in the next kernel only see the end state. The trace also
-> catches transient changes, e.g. Bus Master Enable being cleared and set
-> again, and resets that leave no trace in the end state, e.g. a
-> Secondary Bus Reset or Function Level Reset.
+> QEMU reserves the routing IDs of IGB's VFs (offset 0x80, stride 2) on
+> the same bus as the IGB itself, so the two endpoints are placed at
+> devices 2 and 4 to keep their VFs' routing IDs from overlapping.
 > 
 > [...]
 
