@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=173.37.142.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=173.37.142.88
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179580;
-	b=QY0cLU33E1O+cqKlPIL0e0Rdh0BxP16fkItP/sYeZZ530MjvxAMtO8+3SBUWRx5TXzVF
-	 xZ16ABE6gK4K6eMNkeHh6/DUG5l+mM4GV2Fh1SQvtDdCzRQjh7iAxAN4xNbnQdXpiNtzS
-	 ljD+JOYAR5q37eR7yCO5NuHK0co7tDUIuu0aXWH2VkLbg9seYfeqDCYxiWT2V978HSI9k
-	 /ecbHtaQpDdGFlxt69JP1U7RaX2BekkSWAVUFBdhM0bOwM3bdRLFlY6W6Nf1C5fyuL2qg
-	 FAwQzXbDeU6jHBZLhTcEbCqSiXUjiCxGpQDDTIQmLIDTMMx821L9nEJ9LxlJulAPTNw==
+	t=1797179585;
+	b=ioJq+TxsVpCSWYT7Yd2alVWxIc6heKux6CbYugMj9C5xa7xRgMwuFYVgKf/Yp9yb1Ttq
+	 DSPIkSRw2kCk/mEeo+381nrC0GGZxEugMIse/24VGhD3ZBK4gT4TEuJRkj+P7791mQjhl
+	 TAv/W/q3lgLTSyYEodCEc1KwVx3pT/inE84NQoD6J9YW+cqCQOeSKt0nNnQRvYSe7iV8k
+	 JYCIPrTwQsnZglO5UH/YHv1jsgOZdXgCzNQQsFQn2b3Uf+0ntx1U2yJybaObOQm+B4psA
+	 J3Io+zl4YzwAcShYLl575qKLNkIDRp704P5sF22x1gYtNEV41pN3b7KRcZIS/V7NPlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179585;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IPAS-Result:IronPort-Data:IronPort-HdrOrdr:X-Talos-CUID:
 	 X-Talos-MUID:X-IronPort-Anti-Spam-Filtered:X-IronPort-AV:Received:
@@ -15,92 +15,90 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Outbound-Client-TLS:
 	 X-Outbound-SMTP-Client:X-Outbound-Node;
-	bh=zcCUVw+mUSte09GWPrroqm4gzcm3zIEwC0ONbfS88ug=;
-	b=KfFEZX5DG9jk5SPzLiApNOVKFmEgnJ86xGLGdsCMWjQaAAwRpupAK5pWcMzasHbYOPAL
-	 ne7b8JbcctTLH3K3ZiILYtlfJYL+F+uzc+usn4mAFg7fbtX/m7+TzH6ZZUJG82GlE1R0D
-	 JkQjumUKfyi4b5QE3BJhuhLfHOPTiGjC5A8cRnJLKI4RpY433X3M35YeuybTkBsWqx0ud
-	 vp04as7hbW0vcMU1zXXgSZw7l3lW7G5RrFi55VvCbHytRGwQAV+kcsFQW3u/01rdr3sH9
-	 zXWS+2I2ug9TIcIpE6qy0ecCaBVP2krq0F2m+LjPQtwxzJHFAmHqSLOPvr3erKHZi1w==
+	bh=r0CGdmlCNq1Rq2Lw9w7bV+9UGbQf5fWXi24wzQcH1lQ=;
+	b=SlsBpz1mRQ/WuPesGeBidSDq7OKRIeq5IzEMFqGN8Ur2kxj8DOVWa60ruaddocR43mWF
+	 UDQRncISQkgpR/0jhndbL2PAvWwhwBGTFaRgt40Hij/J+VQ2WgXUZUogpa+WiBPp32CnR
+	 ExKUOnuskROg/VgIbAiiKEnHeK5+VEstbn+jzy+bgwzYHnpN423e+pENUmDZd1yTCx2jn
+	 iwv2tu+ZPKui2bZ04P0pd1JVs20uh5AEmBaPYsTftdAEEYtv6u4fUBfflzxFqLcM7yRT/
+	 3AvCDpHHuv8lOGaqNqRva3gwGNYTkJ9I4y5ZfuEhKIDWUN/tH1hBqsh2gsrf8gkeQig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cisco.com;
 	spf=pass smtp.mailfrom=cisco.com;
-	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b="TP1zkz/o";
-	arc=none smtp.remote-ip=173.37.142.92
-Received: from alln-iport-5.cisco.com (alln-iport-5.cisco.com [173.37.142.92])
+	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=aEJpctFz;
+	arc=none smtp.remote-ip=173.37.142.88
+Received: from alln-iport-1.cisco.com (alln-iport-1.cisco.com [173.37.142.88])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F60606A6A7;
-	Sun, 13 Dec 2026 16:32:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76F60606A6A7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D0A606A329;
+	Sun, 13 Dec 2026 16:33:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2D0A606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cisco.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cisco.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=TP1zkz/o
+	dkim=pass (2048-bit key) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=aEJpctFz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=28465; q=dns/txt;
-  s=iport01; t=1797179579; x=1798389179;
+  d=cisco.com; i=@cisco.com; l=16502; q=dns/txt;
+  s=iport01; t=1797179584; x=1798389184;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=zcCUVw+mUSte09GWPrroqm4gzcm3zIEwC0ONbfS88ug=;
-  b=TP1zkz/oWVodao2M0+YJ4oERK2z/XKbbj1S4LJGSFOU839geAd38Rnkc
-   Qom/RFY1UVDISbc8vKwBDEJBH8afPHUTqzcoJRlSlkVqvR3IlQzXEZOZ4
-   pnIojygBjJyLtsmyW2Lmkj8I0tnrcFGeJkPhFQHEpqEkUFDb4lJ5B8NeQ
-   sZX7AY2WjhI2EyZtLiuA7ZsZVfbHHeQkfQQpHVJxkY+nYgDrhAitr3x8l
-   9rH7k+lDsKp2DPUogQBgihAokkOzqAd0VBzayBbWTtyu17FMAnFtKqHTV
-   DDBWDyMuPpKKs3ICGin4YUtIljIBGeujTNx1lPpjHGCavOTofDAyDLCI2
-   g==;
-X-CSE-ConnectionGUID: NwkW53IQQXKHboqLVTSebQ==
-X-CSE-MsgGUID: nSFz3ZrlSz+wawREH02GoQ==
-X-IPAS-Result: =?us-ascii?q?A0AaAACpxx5r/5UQJK1aHAEBAQEBAQcBARIBAQQEAQGBf?=
- =?us-ascii?q?AcBAQsBglZ1YENJhFmIG4c4giGBFpA9jFkUgWoPAQEBD0QNBAEBghKCcwKOJ?=
- =?us-ascii?q?AImNAkOAQIEAwIDAQEBAQEBAQEBAQEBCgEBBQEBAQIBBwWBDhOGTw2QEwIBA?=
- =?us-ascii?q?xoJBFIQJQImAgJGEAYBEoMCAYJ0AxEGuF56fzOBAYR+2UuBaAEFBhQBgQouA?=
- =?us-ascii?q?YVzgm4BgXKECjuERCcbgUlEgRWCdHaEHwqDdoJqBIMcEoJfl2kJP4ECHANZL?=
- =?us-ascii?q?AFVEw0KCwcFY1IzAyAKCxISGBUCFB0SDwQWMh1wDCcSKRcvWBsGBYEccxQEE?=
- =?us-ascii?q?4ESgQNbgSsmXQEhgQZOgSgCBoJKggACAUZBDgdFUwklQxJHJCIIEgkBExosC?=
- =?us-ascii?q?oEaNTwJJj8VDGcIAxoFQAIfCAINDHI5EDAcJC8FFyY8GweBDCcdGxcOAigGF?=
- =?us-ascii?q?SELgQsaBQdtBxcnAhgNSBEsNwYPGQQ9AW4HlUiCLmALBgEHD2UJCysXOQQDK?=
- =?us-ascii?q?mcaAQEBSZJqKwE5gnNJjV1rgTWfXIQtgWmILYIQlVUzl2qTCZkII41olWcGD?=
- =?us-ascii?q?wlQhGuBaDyBWTMaCBsVgyITQBkPji4WiHOKKgG/FicyAgEBOgEHAgcPAoFzk?=
- =?us-ascii?q?AIPFweBUQEB?=
-IronPort-Data: A9a23:ZBbebKgEbA0fRd6SUeT1coMSX161yxEKZh0ujC45NGQN5FlHY01je
- htvD2jVa/neNmv8LdAiad+39klS7MeHztFqSQVlqC42EiNjpJueD7x1DKtf0wB+jyHnZBg6h
- ynLQoCYdKjYdleF+FHwdOCn/SMhvU2xbuKUIPbePSxsThNTRi4kiBZy88Y0mYcAbeKRW2thg
- vus5ZeOULOZ82QsaDxNsfvY8EkHUMna4Vv0gHRvPZing3eG/5UlJMp3Db28KXL+Xr5VEoaSL
- 87fzKu093/u5BwkDNWoiN7TKiXmlZaLYGBiIlIPM0STqkAqSh4ai87XB9JAAatjsAhlqvgqo
- Dl7WTNcfi9yVkHEsLx1vxC1iEiSN4UekFPMCSDXXcB+UyQqflO0q8iCAn3aMqU+5eVIXDpvz
- MUoCxAHaQmnud6NzbiCH7wEasQLdKEHPasWvnVmiDWcBvE8TNWaGePB5MRT23E7gcUm8fT2P
- pVCL2ExKk2eJUQTaz/7C7pm9AusrmL2bzxDqFGVjaE2+GPUigd21dABNfKEIIzUFJoIxRbwS
- mTu+V/XEEooLtik23ma+22Wq8+Xxwz8YddHfFG/3rsw6LGJ/UQfAQMbUHO3qOe0j0q5Vc4ZL
- UEIkgI1oaYa+kuuT9L9UgP+pXPslgEdX95dFucS5waKxa7ZpQ2eAwAsQzJcbdU0udMeRjEw0
- FKN2dTzClRHsLqPTGm19bqOqz62fy8PIgcqZjIORCMG7sPlrYV1iQjAJv54ELO8jvX2FCv2z
- jTMqzIx750ai8IR2rr4+13bjz+yjpzUSAhz7QW/dnqs5A5/Zaa/aoCo4ESd5vFFRK6dT1+cr
- D0HltKY4eQmE56AjmqOTf8LEbXv4OyKWBXYgFhyD9wi7Dmp9WKuZpx4/j5zPgFqP9wCdDuvZ
- 1Xc0StX6YNfMWWCc6B6ecSyBt4swKymEs7qPs04dfJHZpx3MQvC9yZ0aAvJhSbmkVMnluc0P
- pLznduQMEv2wJ9PlFKeL9rxG5dxrszi7Qs/nazG8ik=
-IronPort-HdrOrdr: A9a23:V3XKCqnYTEiyxXuNrHa5dAeEeRXpDfLa3DAbv31ZSRFFG/FwWf
+  bh=r0CGdmlCNq1Rq2Lw9w7bV+9UGbQf5fWXi24wzQcH1lQ=;
+  b=aEJpctFzvov5hXv9JoC3ZhAcfTgIWDvqsHis0BN9+dgHd/Qyz8Z8p3Ec
+   qkV4LdhRcYk2TPr41pAysgppIVfoh4wF5ZU1KUEcEH0vjI2ax8zMTapGD
+   wuW7grO0SmBRa8yuMKYlXTz8bfgbCBhDi8ZVnZmYB6XPJFVGfFBk46Y5p
+   iVFOBD4bwT1mMmZUr6OjGGvhx2hPHNuLvzVWbIrIh453esEweFdz3H+Ix
+   HoP42LiOl2k6Ior8mWylLGo97jmlGay5F0WE2I1TW80QKNlsM4qwgpWsw
+   Fz19GZZ+9fy6D+ZlHThX8heQoVIrU/xXxDb8+oOH12TbzfEr/EGiCWkxm
+   w==;
+X-CSE-ConnectionGUID: 1rWpOabkS3Kd1QaIDVRjlg==
+X-CSE-MsgGUID: Ahhk624MRYqN2/jF8CUeLw==
+X-IPAS-Result: =?us-ascii?q?A0BIAgCpxx5r/5UQJK1aHgEBCxIMggULghg/dWBDSYRZj?=
+ =?us-ascii?q?1OCIYEWkD2MWRSBag8BAQEPMSAEAQGFBQKOJAImNAkOAQIEAwIDAQEBAQEBA?=
+ =?us-ascii?q?QEBAQEBCgEBBQEBAQIBBwWBDhOGTw2QEwIBAyMEUhAlAiYCAkYQBgESgipYA?=
+ =?us-ascii?q?YJ0A7h1en8zgQGEftlLgWgBCxQBgQouhXSCbgGBcoQKO4REJxuBSUSBFYJ0d?=
+ =?us-ascii?q?oQpg3aCagSCInoSglaXcgk/gQIcA1ksAVUTDQoLBwVjUjMDIAoLEhIYFQIUH?=
+ =?us-ascii?q?RIPBBYyHXAMJxIpFy9YGwYFgRxzFAQTgRKBA1uBKyZdASGBBk6BKAIGgkqCA?=
+ =?us-ascii?q?AIBRkEOB0VTCSVDEkckIggSCQETGiwKgRo1PAkmPxUMZwgDGgVAAh8IAg0Mc?=
+ =?us-ascii?q?jkQMBwkLwUXJjwbB4EMJx0bFw4CKAYVIQuBCxoFB20HFycCGA1IESw3Bg8ZB?=
+ =?us-ascii?q?D0BbgeVSIIucgEwGTEURTYELgMMCAEGSAQRDjILAh6WKEmMJ4E2a4wAlRGEL?=
+ =?us-ascii?q?YFpij2VVTOFW5IPkwmZCCOjQAcIBgsNUIRrgWg8gVkzGggbFTuCZwlKGQ+OK?=
+ =?us-ascii?q?wMWgRQBAogtiVkBvxYnMj0CBwIHDgMLk2gBAQ?=
+IronPort-Data: A9a23:bnCLsqCuGxwk+hVW/4Liw5YqxClBgxIJ4kV8jS/XYbTApDJ20TVRy
+ mYWWWqGP/iCZzSkLoslaN/noBgP6MDTxtA2OVdlrnsFo1CmBibm6XV1Cm+qYkt+++WaFBoPA
+ /02M4eGcYZsCC+G+39BC5C5xVFkz6aEW7HgP+DNPyF1VGdMRTwo4f5Zs7ZRbrVA357jUmthh
+ fuo+5eBYQX8gGYuWo4pw/vrRC1H7ayaVAww5jTSVdgT1HfCmn8cCo4oJK3ZBxPQXolOE+emc
+ P3Ixbe/83mx109F5gSNy+uTnuUiG9Y+DCDW4pZkc/HKbitq+kTe5p0G2M80Mi+7vdkmc+dZk
+ 72hvbToIesg0zaldO41C3G0GAkmVUFKFSOuzXWX6aSuI0P6n3TEmu9RFGY/N44jocV7WFhH1
+ NAmEjIJYUXW7w626OrTpuhEj8AnKozveYgYoHwllGufBvc9SpeFSKLPjTNa9G5v3YYVQ7CHO
+ YxANWsHgBfoO3WjPn8MAY4/h+erhlH0ciZTrxSeoq9fD237nVcrjOazYYeEEjCMbexVnkXG/
+ D7jxVXgJEtdNvLP4geI1m3504cjmgu+Aur+DoaQ+vd0jVi7ymUNBRgSUlWn5/+0liaWQN5RA
+ 0IT/yslraUsskmmJvHiXhm8rXuOlhEbXNVUHqsx7wTl4qfY/gOQFGUYZj1MctorsIkxXzNC/
+ l+OhdbyLT9iqruYTTSa7Lj8hTCvMyE9LmIYYyIACwwf7LHLu4EuhxLnTdt5FqOxyNrvFlnYy
+ jaGtiUhxLMekcIGyY2/4FbBxTmszrDRRwQ44AT/RG+p7gplIoWiYuSA7Vnd8OYFL4uDSFSFl
+ GYLltLY7+0UC5yJ0iuXT40lGLCv+ubAMybRhVBzEoI93yqi9mTlfo1K5jx6YkBzPa4sfzL1b
+ ELNkR1e6YUVP3awa6JzJYWrBKwXIbPIHNDhULXQK9FJeJU0LVXB9yB1bknW1Gfo+KQxrZwC1
+ V6gWZ7EJR4n5W5PlVJam891PWcX+x0D
+IronPort-HdrOrdr: A9a23:yA9Mrqm7vpIkgAHOtMIxFYd+aGfpDfLa3DAbv31ZSRFFG/FwWf
  re+MjzsiWUtN9xYh8dcL+7VZVoLUm3yXcx2/hyAV7AZmbbURWTTL2KhLGKq1bd8m/Fh41gPM
  xbH5SWZueAaGRSvILW7Ba1FtA4zMLC0qy57N2utktFfEVGZ75t6gFhBh3eKE15QwFaGYE0fa
  DsgPav3wDQHkg/X4CcGmQPWfTFqpngkZLrZgNDOjscgTP+9Q9BLNXBYmKlNtB0aUI1/Ysf
-X-Talos-CUID: 9a23:LK94l2+7v3z94bifI82Vv2gLGf94KVzk9UfzA0W/EEJXdIaYQ2bFrQ==
-X-Talos-MUID: =?us-ascii?q?9a23=3AzPyTdQ+vEht+YMar6bcGaK6Qf8FTzbb1OloJqod?=
- =?us-ascii?q?FpMCbDwFQY22yiw3iFw=3D=3D?=
+X-Talos-CUID: 9a23:jdVSrWPZf+a+ae5DATNY7GkdEMMeKV7RlU7ZAmOGM2RtR+jA
+X-Talos-MUID: 9a23:TLiAiAsNe6Vw6IbAgs2nrTFiN5kyv4GUOVkry9IElZmvCCFUJGLI
 X-IronPort-Anti-Spam-Filtered: true
 X-IronPort-AV: E=Sophos;i="6.29,98,1794873600"; 
-   d="scan'208";a="928697538"
+   d="scan'208";a="932466959"
 Received: from alln-l-core-12.cisco.com ([173.36.16.149])
-  by alln-iport-5.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 13 Dec 2026 16:32:52 +0000
+  by alln-iport-1.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 13 Dec 2026 16:32:57 +0000
 Received: from [127.0.0.1] (unknown [10.188.114.96])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alln-l-core-12.cisco.com (Postfix) with ESMTPS id C328718000156;
-	Sun, 13 Dec 2026 16:32:50 +0000 (GMT)
+	by alln-l-core-12.cisco.com (Postfix) with ESMTPS id 1946818000156;
+	Sun, 13 Dec 2026 16:32:56 +0000 (GMT)
 From: Satish Kharat <satishkh@cisco.com>
-Date: Sun, 13 Dec 2026 08:32:28 -0800
-Subject: [PATCH net-next v7 06/10] enic: validate V2 VF configuration
- replies
+Date: Sun, 13 Dec 2026 08:32:31 -0800
+Subject: [PATCH net-next v7 09/10] net: track default self FDB address
+ ownership
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -112,7 +110,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-6-242d103cf9dc@cisco.com>
+Message-Id: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-9-242d103cf9dc@cisco.com>
 References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
 In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -125,890 +123,462 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  Reese Faucette <rfaucett@cisco.com>, Stanislav Fomichev <sdf@fomichev.me>, 
  Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797179559; l=29487;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797179559; l=17625;
  i=satishkh@cisco.com; h=from:subject:message-id;
- bh=ooimLkgctvJPlStwzeYXuvmtCf9bEJ/qg/9fv7BEpDA=;
- b=rhqy/UJ7Ab98qjM0xIbQO6VI1H42BIjrCIfqkHsTgIFowlfa42BlcJPfU1De1CzNd32u7Cloi
- zvX1jSGbLNtDhmwIwQehLW85+1qXL3MbItbc07jZpPVeIEsK56elw7F
+ bh=7hc9psa5CIAB/EvVfzquynUuKwUJFrYSV1Qiovro6CQ=;
+ b=lyWz3k9/kevmk4NTNs+tFg2noCy++4klX1o0Vb0sqCCV3DR0vRSF9r6crjXZu2A3IOpkGDvHa
+ 3Q9AiMmQW1DASB2jFSrYcSs+qLGiW4o/yrfa9TCfOw+wFJ12houYYLF
 X-Developer-Key: i=satishkh@cisco.com; a=ed25519;
  pk=4BxbLoCGvHeIMH/PbpiNVx8/2IcTjFvqcr0AD8K6WLY=
 X-Outbound-Client-TLS: ANONYMOUS;unknown [10.188.114.96];TLSv1.3;TLS_AES_256_GCM_SHA384;256
 X-Outbound-SMTP-Client: 10.188.114.96, [10.188.114.96]
 X-Outbound-Node: alln-l-core-12.cisco.com
 
-Add the established V2 mailbox operations for MAC filters and packet-
-filter settings, together with the administrative-MAC protocol definitions
-and request helpers used by the next patch. Keep request buffers alive
-until the VF request completes so detailed replies can be checked entry by
-entry.
+The default self FDB treats an address list entry as proof that the FDB
+owns it. The same entry can be held by receive filter synchronization,
+an upper device, or multicast membership.
 
-Validate message framing, echoed operations, result counts, and operation-
-specific idempotent results before signaling completion. Validate applied
-packet-filter flags before returning them to the caller. If a reply is
-malformed or contradictory, or the PF reports that the VF is no longer
-registered, the VF can no longer trust that its state matches the PF.
-Require a new VF registration before accepting traffic again.
+On an ENIC VF using asynchronous receive mode, deleting an installed
+unicast entry and immediately re-adding it can succeed without restoring
+the FDB reference. The receive-mode worker then deletes the filter.
+Deleting the FDB entry twice can instead consume the synchronization
+reference and remove the record before the worker can delete the filter.
 
-The protocol's ret_minor field counts non-SKIPPED per-entry result codes,
-including the idempotent DUPLICATE and NOT_FOUND outcomes. SKIPPED remains
-an operation-specific policy result but is not part of that aggregate
-count.
+Track one reference for the default self FDB under the address-list
+lock. Restore that reference on re-add if another user is keeping the
+address alive, and return -ENOENT from delete when the FDB has no
+reference. Keep the legacy global multicast ioctl reference independent.
+Preserve IFA_F_GLOBAL in RTM_GETMULTICAST and the global column in
+/proc/net/dev_mcast for FDB-owned multicast addresses. Keep the default
+FDB dump as a view of the address lists, which can include addresses
+with no self FDB reference.
 
-Treat a short existing capability, register or unregister reply as a
-protocol fault when it matches the pending transaction. A malformed PF
-link-state notification can also leave state uncertain and requires
-reconnect. An errno-style packet-filter error leaves no authoritative
-applied mask, so reconnect rather than retaining the previous mask.
+Add KUnit coverage for receive filter synchronization and multicast
+reference ownership. Exercise the default netlink add, delete, dump and
+notifications on a dummy device with protocol and ioctl-owned addresses.
 
-Return stable policy errors to callers while retaining retry semantics for
-operations that made no state change. A defined whole-request MAC
-rejection remains an ordinary error. An unrecognized MAC status can leave
-the VF's filter state uncertain, so request reconnect after matching the
-reply to the pending request. Preserve the -EIO return to the caller.
+An LLM assisted with investigation, implementation, test automation
+and the changelog.
 
-Return capability rejection through the reply status. Report an
-unsupported capability version when the PF accepts the request but
-returns a version below the minimum.
-
-This patch adds only the VF side of these operations. The station and
-administrative MAC patch adds notification handling. The in-tree V2 PF
-enable path remains dormant because enic_driver does not yet register
-.sriov_configure. A future PF activation series must implement PF-side
-handling for the MAC-address and packet-filter mailbox requests, including
-the VF policy checks, before wiring that callback.
-
-Sashiko reported the ambiguous MAC reply. Codex assisted with the
-reply handling, parameter naming and changelog.
-
-Link: https://lore.kernel.org/r/179648809576.3146.12133041257712035106@kernel.org
+Fixes: 090096bf3db1 ("net: generic fdb support for drivers without ndo_fdb_<op>")
 Signed-off-by: Satish Kharat <satishkh@cisco.com>
 ---
- drivers/net/ethernet/cisco/enic/enic.h      |   9 +
- drivers/net/ethernet/cisco/enic/enic_mbox.c | 498 ++++++++++++++++++++++++++--
- drivers/net/ethernet/cisco/enic/enic_mbox.h |  82 +++++
- 3 files changed, 570 insertions(+), 19 deletions(-)
+ include/linux/netdevice.h                |  1 +
+ net/core/dev.h                           |  7 +++
+ net/core/dev_addr_lists.c                | 56 +++++++++++++++++++-
+ net/core/dev_addr_lists_test.c           | 79 ++++++++++++++++++++++++++++
+ net/core/net-procfs.c                    |  2 +-
+ net/core/rtnetlink.c                     | 17 ++----
+ tools/testing/selftests/net/rtnetlink.py | 90 +++++++++++++++++++++++++++++++-
+ 7 files changed, 235 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/net/ethernet/cisco/enic/enic.h b/drivers/net/ethernet/cisco/enic/enic.h
-index 7fddd68e3213..2fc9d721b670 100644
---- a/drivers/net/ethernet/cisco/enic/enic.h
-+++ b/drivers/net/ethernet/cisco/enic/enic.h
-@@ -244,6 +244,8 @@ enum enic_admin_chan_state {
- 	ENIC_ADMIN_CHAN_QUARANTINED,
- };
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index be9a908ad5df..538068869313 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -244,6 +244,7 @@ struct netdev_hw_addr {
+ #define NETDEV_HW_ADDR_T_UNICAST	3
+ #define NETDEV_HW_ADDR_T_MULTICAST	4
+ 	bool			global_use;
++	bool			fdb_use;
+ 	int			sync_cnt;
+ 	int			refcount;
+ 	int			synced;
+diff --git a/net/core/dev.h b/net/core/dev.h
+index 4e9e8cd15697..c83da867fcd2 100644
+--- a/net/core/dev.h
++++ b/net/core/dev.h
+@@ -78,8 +78,15 @@ void linkwatch_run_queue(void);
+ void dev_addr_flush(struct net_device *dev);
+ int dev_addr_init(struct net_device *dev);
+ void dev_addr_check(struct net_device *dev);
++int dev_addr_fdb_update(struct net_device *dev, const unsigned char *addr,
++			bool add);
+ void __hw_addr_flush(struct netdev_hw_addr_list *list);
  
-+struct enic_mac_addr;
++static inline bool dev_mc_addr_is_global(const struct netdev_hw_addr *ha)
++{
++	return ha->global_use || ha->fdb_use;
++}
 +
- /* Per-instance private data structure */
- struct enic {
- 	struct net_device *netdev;
-@@ -375,6 +377,13 @@ struct enic {
- 	unsigned int vf_ack_count;
- 	u64 mbox_expected_msg_num;
- 	u8 mbox_expected_reply;
-+	int mbox_reply_status;
-+	u16 mbox_reply_filter_flags;
-+	/* The request mutex keeps this caller-owned reply array alive until the
-+	 * matching reply handler has copied all per-address result flags.
-+	 */
-+	struct enic_mac_addr *mbox_reply_mac_addrs;
-+	u16 mbox_reply_mac_count;
- 	bool mbox_initialized;
+ #if IS_ENABLED(CONFIG_NET_SHAPER)
+ void net_shaper_flush_netdev(struct net_device *dev);
+ void net_shaper_set_real_num_tx_queues(struct net_device *dev,
+diff --git a/net/core/dev_addr_lists.c b/net/core/dev_addr_lists.c
+index 69978f4cab90..9fedfc53046d 100644
+--- a/net/core/dev_addr_lists.c
++++ b/net/core/dev_addr_lists.c
+@@ -7,6 +7,7 @@
+  * addresses lists.
+  */
  
- 	/* PF: per-VF MBOX state, allocated when SRIOV V2 is enabled */
-diff --git a/drivers/net/ethernet/cisco/enic/enic_mbox.c b/drivers/net/ethernet/cisco/enic/enic_mbox.c
-index 3579d2980a24..117f8798f988 100644
---- a/drivers/net/ethernet/cisco/enic/enic_mbox.c
-+++ b/drivers/net/ethernet/cisco/enic/enic_mbox.c
-@@ -6,6 +6,7 @@
- #include <linux/dma-mapping.h>
- #include <linux/delay.h>
- #include <linux/completion.h>
 +#include <linux/etherdevice.h>
- 
- #include "vnic_dev.h"
- #include "vnic_wq.h"
-@@ -397,6 +398,82 @@ static void enic_mbox_vf_request_finish(struct enic *enic)
- 	mutex_unlock(&enic->vf_mbox_request_lock);
+ #include <linux/netdevice.h>
+ #include <linux/rtnetlink.h>
+ #include <linux/export.h>
+@@ -583,6 +584,7 @@ int __hw_addr_list_snapshot(struct netdev_hw_addr_list *snap,
+ 			memcpy(entry->addr, ha->addr, addr_len);
+ 			entry->type = ha->type;
+ 			entry->global_use = false;
++			entry->fdb_use = false;
+ 			entry->synced = 0;
+ 		} else {
+ 			entry = __hw_addr_create(ha->addr, addr_len, ha->type,
+@@ -1115,6 +1117,57 @@ int dev_mc_del_global(struct net_device *dev, const unsigned char *addr)
  }
+ EXPORT_SYMBOL(dev_mc_del_global);
  
-+/* Return with mbox_state_lock held when this handler owns the reply. */
-+static bool enic_mbox_vf_reply_claim(struct enic *enic, u8 reply_type,
-+				     u64 msg_num, u8 *expected)
++/* The default self FDB owns one reference independent of receive-mode
++ * synchronization, protocol memberships and the global multicast ioctl.
++ */
++int dev_addr_fdb_update(struct net_device *dev, const unsigned char *addr,
++			bool add)
 +{
-+	spin_lock_bh(&enic->mbox_state_lock);
-+	*expected = enic->mbox_expected_reply;
-+	if (*expected == reply_type &&
-+	    enic->mbox_expected_msg_num == msg_num)
-+		return true;
-+	spin_unlock_bh(&enic->mbox_state_lock);
-+
-+	return false;
-+}
-+
-+enum enic_mbox_vf_reply_recovery {
-+	ENIC_MBOX_VF_REPLY_OK,
-+	ENIC_MBOX_VF_REPLY_RECONNECT,
-+	ENIC_MBOX_VF_REPLY_REGISTRATION_LOST,
-+};
-+
-+static int
-+enic_mbox_vf_classify_reply(bool malformed, u16 ret_major,
-+			    enum enic_mbox_vf_reply_recovery *recovery)
-+{
-+	*recovery = ENIC_MBOX_VF_REPLY_OK;
-+	if (malformed) {
-+		*recovery = ENIC_MBOX_VF_REPLY_RECONNECT;
-+		return -EIO;
-+	}
-+	/* Some deployed peers return a negative errno in this 16-bit field.
-+	 * Interpret protocol bits only when no unknown bits are present; otherwise
-+	 * an errno such as -EINVAL could accidentally look like registration loss.
-+	 */
-+	if (!(ret_major & ~ENIC_MBOX_ERR_MASK) &&
-+	    (ret_major & ENIC_MBOX_ERR_VF_NOT_REGISTERED)) {
-+		*recovery = ENIC_MBOX_VF_REPLY_REGISTRATION_LOST;
-+		return -ENODEV;
-+	}
-+	if (!(ret_major & ~ENIC_MBOX_ERR_MASK) &&
-+	    (ret_major & ENIC_MBOX_ERR_MSG_NOT_SUPPORTED))
-+		return -EOPNOTSUPP;
-+	if (ret_major)
-+		return -EIO;
-+
-+	return 0;
-+}
-+
-+static void
-+enic_mbox_vf_recover_reply_locked(struct enic *enic,
-+				  enum enic_mbox_vf_reply_recovery recovery)
-+{
-+	bool registration_lost;
-+
-+	lockdep_assert_held(&enic->mbox_state_lock);
-+
-+	if (recovery != ENIC_MBOX_VF_REPLY_OK) {
-+		registration_lost =
-+			recovery == ENIC_MBOX_VF_REPLY_REGISTRATION_LOST;
-+		enic_mbox_vf_mark_reconnect_locked(enic, registration_lost);
-+	}
-+}
-+
-+static void enic_mbox_vf_reply_complete(struct enic *enic)
-+{
-+	lockdep_assert_held(&enic->mbox_state_lock);
-+	enic->mbox_expected_reply = 0;
-+	enic->mbox_expected_msg_num = 0;
-+	/* Publish completion before releasing the state lock.  A waiter that
-+	 * hit the timeout boundary may otherwise see the claimed state, finish the
-+	 * request, and let a new request reinitialize this completion before the
-+	 * old handler signals it.
-+	 */
-+	complete(&enic->mbox_comp);
-+	spin_unlock_bh(&enic->mbox_state_lock);
-+}
-+
- int enic_mbox_send_link_state(struct enic *enic, u16 vf_id, u32 link_state)
- {
- 	struct enic_mbox_pf_link_state_notif_msg notif = {};
-@@ -572,23 +649,21 @@ static void enic_mbox_vf_handle_reply(struct enic *enic, u8 reply_type,
- 				      void *payload, u64 msg_num)
- {
- 	struct enic_mbox_generic_reply *reply = payload;
-+	enum enic_mbox_vf_reply_recovery recovery;
- 	u16 ret_major = le16_to_cpu(reply->ret_major);
--	u64 expected_msg_num;
--	u8 expected_type;
-+	u8 expected;
-+	int status;
- 
--	spin_lock_bh(&enic->mbox_state_lock);
--	expected_type = enic->mbox_expected_reply;
--	expected_msg_num = enic->mbox_expected_msg_num;
--	if (expected_type != reply_type || expected_msg_num != msg_num) {
--		spin_unlock_bh(&enic->mbox_state_lock);
-+	status = enic_mbox_vf_classify_reply(false, ret_major, &recovery);
-+	if (!enic_mbox_vf_reply_claim(enic, reply_type, msg_num, &expected)) {
- 		netdev_warn(enic->netdev,
--			    "MBOX: stale reply %u/%llu (expected %u/%llu), drop\n",
-+			    "MBOX: stale reply %u/%llu (expected %u), drop\n",
- 			    reply_type, (unsigned long long)msg_num,
--			    expected_type, (unsigned long long)expected_msg_num);
-+			    expected);
- 		return;
- 	}
- 
--	if (!ret_major) {
-+	if (!status) {
- 		switch (reply_type) {
- 		case ENIC_MBOX_VF_CAPABILITY_REPLY: {
- 			struct enic_mbox_vf_capability_reply_msg *cap = payload;
-@@ -605,16 +680,172 @@ static void enic_mbox_vf_handle_reply(struct enic *enic, u8 reply_type,
- 			break;
- 		}
- 	}
--	enic->mbox_expected_reply = 0;
--	enic->mbox_expected_msg_num = 0;
--	complete(&enic->mbox_comp);
--	spin_unlock_bh(&enic->mbox_state_lock);
-+	enic_mbox_vf_recover_reply_locked(enic, recovery);
-+	WRITE_ONCE(enic->mbox_reply_status, status);
-+	enic_mbox_vf_reply_complete(enic);
- 
- 	if (ret_major)
- 		netdev_warn(enic->netdev,
- 			    "MBOX: PF rejected reply type %u: %u/%u\n",
- 			    reply_type, ret_major,
- 			    le16_to_cpu(reply->ret_minor));
-+	if (recovery != ENIC_MBOX_VF_REPLY_OK)
-+		enic_mbox_vf_kick_recovery(enic);
-+}
-+
-+static bool enic_mbox_vf_mac_reply_matches(const struct enic_mac_addr *request,
-+					   const struct enic_mac_addr *reply)
-+{
-+	u16 request_flags = le16_to_cpu(request->flags);
-+	u16 reply_flags = le16_to_cpu(reply->flags);
-+	u16 idempotent_result = reply_flags &
-+		(ENIC_MAC_ADDR_FLAG_DUPLICATE |
-+		 ENIC_MAC_ADDR_FLAG_NOT_FOUND);
-+	u16 result = reply_flags & ENIC_MAC_ADDR_FLAG_REPLY_MASK;
-+	u16 expected_result;
-+
-+	if (!ether_addr_equal(request->addr, reply->addr) ||
-+	    (request_flags & ENIC_MAC_ADDR_FLAG_REQUEST_MASK) !=
-+	    (reply_flags & ENIC_MAC_ADDR_FLAG_REQUEST_MASK))
-+		return false;
-+	if (hweight16(result) > 1)
-+		return false;
-+
-+	/* DUPLICATE is a successful ADD result and NOT_FOUND is a successful
-+	 * DELETE result.  Neither is valid for the opposite operation, and a
-+	 * reply cannot report both outcomes for one entry.
-+	 */
-+	expected_result = request_flags & ENIC_MAC_ADDR_FLAG_ADD ?
-+		ENIC_MAC_ADDR_FLAG_DUPLICATE :
-+		ENIC_MAC_ADDR_FLAG_NOT_FOUND;
-+
-+	return !idempotent_result || idempotent_result == expected_result;
-+}
-+
-+static void enic_mbox_vf_handle_add_del_mac_reply(struct enic *enic,
-+						  void *payload,
-+						  u16 payload_len, u64 msg_num)
-+{
-+	struct enic_mbox_vf_add_del_mac_reply_msg *reply = payload;
-+	enum enic_mbox_vf_reply_recovery recovery;
-+	u16 reported_errors = 0;
-+	u16 num_addrs = 0;
-+	u16 ret_minor = 0;
-+	u16 ret_major = 0;
-+	u8 expected;
-+	unsigned int i;
-+	int status;
-+
-+	if (payload_len < sizeof(*reply)) {
-+		status = enic_mbox_vf_classify_reply(true, 0, &recovery);
-+	} else {
-+		ret_major = le16_to_cpu(reply->reply.ret_major);
-+		ret_minor = le16_to_cpu(reply->reply.ret_minor);
-+		status = enic_mbox_vf_classify_reply(false, ret_major,
-+						     &recovery);
-+		/* An unrecognized status leaves the MAC filter
-+		 * state uncertain.
-+		 */
-+		if (status && (ret_major & ~ENIC_MBOX_ERR_MASK))
-+			recovery = ENIC_MBOX_VF_REPLY_RECONNECT;
-+	}
-+	if (status)
-+		goto claim;
-+
-+	num_addrs = le16_to_cpu(reply->num_addrs);
-+	if (!num_addrs || num_addrs > ENIC_MBOX_MAX_MAC_OPS ||
-+	    struct_size(reply, mac_addr, num_addrs) > payload_len) {
-+		status = enic_mbox_vf_classify_reply(true, 0, &recovery);
-+		goto claim;
-+	}
-+
-+claim:
-+	if (!enic_mbox_vf_reply_claim(enic, ENIC_MBOX_VF_ADD_DEL_MAC_REPLY,
-+				      msg_num, &expected))
-+		return;
-+	if (!status &&
-+	    (num_addrs != enic->mbox_reply_mac_count ||
-+	     !enic->mbox_reply_mac_addrs)) {
-+		status = enic_mbox_vf_classify_reply(true, 0, &recovery);
-+	} else if (!status) {
-+		/* A detailed reply corresponds entry-for-entry with the request.
-+		 * Validate the echoed request fields and operation-specific results
-+		 * before exposing result flags to the waiting caller.
-+		 */
-+		for (i = 0; i < num_addrs; i++) {
-+			struct enic_mac_addr *request =
-+				&enic->mbox_reply_mac_addrs[i];
-+			u16 flags = le16_to_cpu(reply->mac_addr[i].flags);
-+
-+			if (!enic_mbox_vf_mac_reply_matches(request,
-+							    &reply->mac_addr[i])) {
-+				status = enic_mbox_vf_classify_reply(true, 0,
-+								     &recovery);
-+				break;
-+			}
-+			if (flags & ENIC_MAC_ADDR_FLAG_INDETERMINATE_MASK) {
-+				status = -EIO;
-+				recovery = ENIC_MBOX_VF_REPLY_RECONNECT;
-+				break;
-+			}
-+			if ((flags & ENIC_MAC_ADDR_FLAG_REPLY_MASK) &&
-+			    !(flags & ENIC_MAC_ADDR_FLAG_SKIPPED))
-+				reported_errors++;
-+		}
-+		if (!status && reported_errors != ret_minor)
-+			status = enic_mbox_vf_classify_reply(true, 0,
-+							     &recovery);
-+
-+		if (!status)
-+			for (i = 0; i < num_addrs; i++)
-+				enic->mbox_reply_mac_addrs[i].flags =
-+					reply->mac_addr[i].flags;
-+	}
-+	/* After a malformed reply, the VF cannot trust that its state matches the
-+	 * PF. VF_NOT_REGISTERED means the PF removed all VF state. Both require a
-+	 * new registration; an ordinary policy rejection does not.
-+	 */
-+	enic_mbox_vf_recover_reply_locked(enic, recovery);
-+	WRITE_ONCE(enic->mbox_reply_status, status);
-+	enic_mbox_vf_reply_complete(enic);
-+	if (recovery != ENIC_MBOX_VF_REPLY_OK)
-+		enic_mbox_vf_kick_recovery(enic);
-+}
-+
-+static void enic_mbox_vf_handle_set_pkt_filter_reply(struct enic *enic,
-+						     void *payload,
-+						     u16 payload_len,
-+						     u64 msg_num)
-+{
-+	struct enic_mbox_vf_set_pkt_filter_reply_msg *reply = payload;
-+	enum enic_mbox_vf_reply_recovery recovery;
-+	u16 applied = 0;
-+	u16 ret_major = 0;
-+	u8 expected;
-+	int status;
-+
-+	if (payload_len < sizeof(*reply)) {
-+		status = enic_mbox_vf_classify_reply(true, 0, &recovery);
-+	} else {
-+		ret_major = le16_to_cpu(reply->reply.ret_major);
-+		status = enic_mbox_vf_classify_reply(false, ret_major,
-+						     &recovery);
-+		if (status && (ret_major & ~ENIC_MBOX_ERR_MASK))
-+			recovery = ENIC_MBOX_VF_REPLY_RECONNECT;
-+	}
-+	if (!status)
-+		applied = le16_to_cpu(reply->reply.ret_minor);
-+
-+	if (!enic_mbox_vf_reply_claim(enic,
-+				      ENIC_MBOX_VF_SET_PKT_FILTER_REPLY,
-+				      msg_num, &expected))
-+		return;
-+	enic_mbox_vf_recover_reply_locked(enic, recovery);
-+	WRITE_ONCE(enic->mbox_reply_status, status);
-+	WRITE_ONCE(enic->mbox_reply_filter_flags, applied);
-+	enic_mbox_vf_reply_complete(enic);
-+	if (recovery != ENIC_MBOX_VF_REPLY_OK)
-+		enic_mbox_vf_kick_recovery(enic);
- }
- 
- static void enic_mbox_vf_handle_link_state(struct enic *enic, void *payload,
-@@ -700,6 +931,34 @@ static bool enic_mbox_vf_payload_ok(struct enic *enic, u8 msg_type,
- 	return true;
- }
- 
-+static void enic_mbox_vf_malformed_msg(struct enic *enic, u8 msg_type,
-+				       u64 msg_num)
-+{
-+	u8 expected;
-+
-+	switch (msg_type) {
-+	case ENIC_MBOX_PF_LINK_STATE_NOTIF:
-+	case ENIC_MBOX_PF_SET_ADMIN_MAC_NOTIF:
-+		enic_mbox_vf_require_reconnect(enic);
-+		return;
-+	case ENIC_MBOX_VF_CAPABILITY_REPLY:
-+	case ENIC_MBOX_VF_REGISTER_REPLY:
-+	case ENIC_MBOX_VF_UNREGISTER_REPLY:
-+	case ENIC_MBOX_VF_ADD_DEL_MAC_REPLY:
-+	case ENIC_MBOX_VF_SET_PKT_FILTER_REPLY:
-+		break;
-+	default:
-+		return;
-+	}
-+
-+	if (!enic_mbox_vf_reply_claim(enic, msg_type, msg_num, &expected))
-+		return;
-+	enic_mbox_vf_mark_reconnect_locked(enic, false);
-+	WRITE_ONCE(enic->mbox_reply_status, -EIO);
-+	enic_mbox_vf_reply_complete(enic);
-+	enic_mbox_vf_kick_recovery(enic);
-+}
-+
- static void enic_mbox_vf_process_msg(struct enic *enic,
- 				     struct enic_mbox_hdr *hdr, void *payload,
- 				     u16 payload_len)
-@@ -711,8 +970,10 @@ static void enic_mbox_vf_process_msg(struct enic *enic,
- 		size_t exp = sizeof(struct enic_mbox_vf_capability_reply_msg);
- 
- 		if (!enic_mbox_vf_payload_ok(enic, hdr->msg_type,
--					     payload_len, exp))
-+					     payload_len, exp)) {
-+			enic_mbox_vf_malformed_msg(enic, hdr->msg_type, msg_num);
- 			return;
-+		}
- 		enic_mbox_vf_handle_reply(enic, hdr->msg_type, payload, msg_num);
- 		break;
- 	}
-@@ -720,8 +981,10 @@ static void enic_mbox_vf_process_msg(struct enic *enic,
- 		size_t exp = sizeof(struct enic_mbox_vf_register_reply_msg);
- 
- 		if (!enic_mbox_vf_payload_ok(enic, hdr->msg_type,
--					     payload_len, exp))
-+					     payload_len, exp)) {
-+			enic_mbox_vf_malformed_msg(enic, hdr->msg_type, msg_num);
- 			return;
-+		}
- 		enic_mbox_vf_handle_reply(enic, hdr->msg_type, payload, msg_num);
- 		break;
- 	}
-@@ -729,8 +992,10 @@ static void enic_mbox_vf_process_msg(struct enic *enic,
- 		size_t exp = sizeof(struct enic_mbox_vf_register_reply_msg);
- 
- 		if (!enic_mbox_vf_payload_ok(enic, hdr->msg_type,
--					     payload_len, exp))
-+					     payload_len, exp)) {
-+			enic_mbox_vf_malformed_msg(enic, hdr->msg_type, msg_num);
- 			return;
-+		}
- 		enic_mbox_vf_handle_reply(enic, hdr->msg_type, payload, msg_num);
- 		break;
- 	}
-@@ -738,11 +1003,21 @@ static void enic_mbox_vf_process_msg(struct enic *enic,
- 		size_t exp = sizeof(struct enic_mbox_pf_link_state_notif_msg);
- 
- 		if (!enic_mbox_vf_payload_ok(enic, hdr->msg_type,
--					     payload_len, exp))
-+					     payload_len, exp)) {
-+			enic_mbox_vf_malformed_msg(enic, hdr->msg_type, msg_num);
- 			return;
-+		}
- 		enic_mbox_vf_handle_link_state(enic, payload, msg_num);
- 		break;
- 	}
-+	case ENIC_MBOX_VF_ADD_DEL_MAC_REPLY:
-+		enic_mbox_vf_handle_add_del_mac_reply(enic, payload,
-+						      payload_len, msg_num);
-+		break;
-+	case ENIC_MBOX_VF_SET_PKT_FILTER_REPLY:
-+		enic_mbox_vf_handle_set_pkt_filter_reply(enic, payload,
-+							 payload_len, msg_num);
-+		break;
- 	default:
- 		netdev_dbg(enic->netdev,
- 			   "MBOX: VF unhandled msg type %u\n",
-@@ -782,6 +1057,10 @@ static void enic_mbox_recv_handler(struct enic *enic, void *buf,
- 			netdev_warn(enic->netdev,
- 				    "MBOX: invalid msg_len %u (buf len %u)\n",
- 				    msg_len, len);
-+		if (!enic->vf_state &&
-+		    le16_to_cpu(hdr->src_vnic_id) == ENIC_MBOX_DST_PF)
-+			enic_mbox_vf_malformed_msg(enic, hdr->msg_type,
-+						   le64_to_cpu(hdr->msg_num));
- 		return;
- 	}
- 
-@@ -812,10 +1091,12 @@ int enic_mbox_vf_capability_check(struct enic *enic)
- {
- 	struct enic_mbox_vf_capability_msg req = {};
- 	u32 version;
-+	int status;
- 	int err;
- 
- 	enic_mbox_vf_request_start(enic);
- 	WRITE_ONCE(enic->pf_cap_version, 0);
-+	WRITE_ONCE(enic->mbox_reply_status, 0);
- 	req.version = cpu_to_le32(ENIC_MBOX_CAP_VERSION_1);
- 
- 	err = enic_mbox_vf_send_request(enic,
-@@ -829,16 +1110,19 @@ int enic_mbox_vf_capability_check(struct enic *enic)
- 
- 	err = enic_mbox_wait_reply(enic, 3000);
- 	version = READ_ONCE(enic->pf_cap_version);
-+	status = READ_ONCE(enic->mbox_reply_status);
- 	enic_mbox_vf_request_finish(enic);
- 	if (err) {
- 		netdev_warn(enic->netdev,
- 			    "MBOX: no capability reply from PF\n");
- 		return err;
- 	}
-+	if (status)
-+		return status;
- 
- 	if (version < ENIC_MBOX_CAP_VERSION_1) {
- 		netdev_warn(enic->netdev,
--			    "MBOX: PF rejected capability request or reported unsupported version %u\n",
-+			    "MBOX: PF reported unsupported capability version %u\n",
- 			    version);
- 		return -EOPNOTSUPP;
- 	}
-@@ -849,10 +1133,12 @@ int enic_mbox_vf_capability_check(struct enic *enic)
- int enic_mbox_vf_register(struct enic *enic)
- {
- 	bool registered;
-+	int status;
- 	int err;
- 
- 	enic_mbox_vf_request_start(enic);
- 	WRITE_ONCE(enic->vf_registered, false);
-+	WRITE_ONCE(enic->mbox_reply_status, 0);
- 
- 	err = enic_mbox_vf_send_request(enic, ENIC_MBOX_VF_REGISTER_REQUEST,
- 					ENIC_MBOX_VF_REGISTER_REPLY, NULL, 0);
-@@ -863,12 +1149,15 @@ int enic_mbox_vf_register(struct enic *enic)
- 
- 	err = enic_mbox_wait_reply(enic, 3000);
- 	registered = READ_ONCE(enic->vf_registered);
-+	status = READ_ONCE(enic->mbox_reply_status);
- 	enic_mbox_vf_request_finish(enic);
- 	if (err) {
- 		netdev_warn(enic->netdev,
- 			    "MBOX: VF registration with PF timed out\n");
- 		return err;
- 	}
-+	if (status)
-+		return status;
- 
- 	if (!registered)
- 		return -ENODEV;
-@@ -879,15 +1168,18 @@ int enic_mbox_vf_register(struct enic *enic)
- int enic_mbox_vf_unregister(struct enic *enic)
- {
- 	bool registered;
-+	int status;
- 	int err;
- 
- 	if (!READ_ONCE(enic->vf_registered))
- 		return 0;
-+
- 	enic_mbox_vf_request_start(enic);
- 	if (!READ_ONCE(enic->vf_registered)) {
- 		enic_mbox_vf_request_finish(enic);
- 		return 0;
- 	}
-+	WRITE_ONCE(enic->mbox_reply_status, 0);
- 
- 	err = enic_mbox_vf_send_request(enic,
- 					ENIC_MBOX_VF_UNREGISTER_REQUEST,
-@@ -900,14 +1192,182 @@ int enic_mbox_vf_unregister(struct enic *enic)
- 
- 	err = enic_mbox_wait_reply(enic, 3000);
- 	registered = READ_ONCE(enic->vf_registered);
-+	status = READ_ONCE(enic->mbox_reply_status);
- 	enic_mbox_vf_request_finish(enic);
- 	if (err)
- 		return err;
-+	if (status)
-+		return status;
- 	if (registered)
- 		return -EACCES;
- 	return 0;
- }
- 
-+int enic_mbox_vf_add_del_macs(struct enic *enic,
-+			      struct enic_mac_addr *macs, u16 num_macs)
-+{
-+	struct enic_mbox_vf_add_del_mac_msg *req;
-+	unsigned int i;
-+	int status;
++	struct netdev_hw_addr_list *list = &dev->uc;
++	struct netdev_hw_addr *ha;
++	u8 type = NETDEV_HW_ADDR_T_UNICAST;
 +	int err;
 +
-+	if (!READ_ONCE(enic->vf_registered) || !enic->has_admin_channel)
-+		return -ENODEV;
-+	if (!num_macs || num_macs > ENIC_MBOX_MAX_MAC_OPS)
++	if (dev->addr_len != ETH_ALEN)
 +		return -EINVAL;
 +
-+	req = kzalloc_flex(*req, mac_addr, num_macs);
-+	if (!req)
-+		return -ENOMEM;
-+
-+	req->num_addrs = cpu_to_le16(num_macs);
-+	for (i = 0; i < num_macs; i++)
-+		req->mac_addr[i] = macs[i];
-+
-+	enic_mbox_vf_request_start(enic);
-+	if (!READ_ONCE(enic->vf_registered) || !enic->has_admin_channel) {
-+		err = -ENODEV;
-+	} else {
-+		spin_lock_bh(&enic->mbox_state_lock);
-+		enic->mbox_reply_mac_addrs = macs;
-+		enic->mbox_reply_mac_count = num_macs;
-+		spin_unlock_bh(&enic->mbox_state_lock);
-+		WRITE_ONCE(enic->mbox_reply_status, 0);
-+		err = enic_mbox_vf_send_request(enic,
-+						ENIC_MBOX_VF_ADD_DEL_MAC_REQUEST,
-+						ENIC_MBOX_VF_ADD_DEL_MAC_REPLY,
-+						req,
-+						struct_size(req, mac_addr,
-+							    num_macs));
-+	}
-+	kfree(req);
-+	if (err) {
-+		spin_lock_bh(&enic->mbox_state_lock);
-+		enic->mbox_reply_mac_addrs = NULL;
-+		enic->mbox_reply_mac_count = 0;
-+		spin_unlock_bh(&enic->mbox_state_lock);
-+		enic_mbox_vf_request_abort(enic);
-+		return err;
++	if (is_multicast_ether_addr(addr) && !is_link_local_ether_addr(addr)) {
++		list = &dev->mc;
++		type = NETDEV_HW_ADDR_T_MULTICAST;
 +	}
 +
-+	err = enic_mbox_wait_reply(enic, 3000);
-+	status = READ_ONCE(enic->mbox_reply_status);
-+	spin_lock_bh(&enic->mbox_state_lock);
-+	enic->mbox_reply_mac_addrs = NULL;
-+	enic->mbox_reply_mac_count = 0;
-+	spin_unlock_bh(&enic->mbox_state_lock);
-+	if (err) {
-+		/* The PF may have updated its software ledger before a hardware
-+		 * failure whose reply was lost. A repeated idempotent operation could
-+		 * then appear converged while hardware state is stale, so replay from
-+		 * a fresh registration generation.
-+		 */
-+		enic_mbox_vf_require_reconnect(enic);
-+		enic_mbox_vf_request_finish(enic);
-+		return err;
-+	}
-+	enic_mbox_vf_request_finish(enic);
++	netif_addr_lock_bh(dev);
++	ha = __hw_addr_lookup(list, addr, dev->addr_len, type);
++	if (add) {
++		err = -EEXIST;
++		if (ha && ha->fdb_use)
++			goto out;
 +
-+	return status;
-+}
-+
-+int enic_mbox_vf_add_del_mac(struct enic *enic, const u8 *addr, bool add,
-+			     bool station)
-+{
-+	struct enic_mac_addr mac = {};
-+	u16 flags = 0;
-+	int err;
-+
-+	ether_addr_copy(mac.addr, addr);
-+	if (add)
-+		flags |= ENIC_MAC_ADDR_FLAG_ADD;
-+	if (station)
-+		flags |= ENIC_MAC_ADDR_FLAG_STATION;
-+	mac.flags = cpu_to_le16(flags);
-+
-+	err = enic_mbox_vf_add_del_macs(enic, &mac, 1);
-+	if (err)
-+		return err;
-+	if (le16_to_cpu(mac.flags) & ENIC_MAC_ADDR_FLAG_ERROR_MASK)
-+		return -EACCES;
-+
-+	return 0;
-+}
-+
-+int enic_mbox_vf_set_pkt_filter(struct enic *enic, int directed,
-+				int multicast, int broadcast,
-+				int promisc, int allmulti, u16 *applied_flags)
-+{
-+	struct enic_mbox_vf_set_pkt_filter_msg req = {};
-+	u16 applied;
-+	u16 flags = 0;
-+	u16 required;
-+	int status;
-+	int err;
-+
-+	if (!READ_ONCE(enic->vf_registered) || !enic->has_admin_channel)
-+		return -ENODEV;
-+
-+	if (directed)
-+		flags |= CMD_PFILTER_DIRECTED;
-+	if (multicast)
-+		flags |= CMD_PFILTER_MULTICAST;
-+	if (broadcast)
-+		flags |= CMD_PFILTER_BROADCAST;
-+	if (promisc)
-+		flags |= CMD_PFILTER_PROMISCUOUS;
-+	if (allmulti)
-+		flags |= CMD_PFILTER_ALL_MULTICAST;
-+	req.flags = cpu_to_le16(flags);
-+
-+	enic_mbox_vf_request_start(enic);
-+	if (!READ_ONCE(enic->vf_registered) || !enic->has_admin_channel) {
-+		enic_mbox_vf_request_abort(enic);
-+		return -ENODEV;
-+	}
-+	WRITE_ONCE(enic->mbox_reply_status, 0);
-+	WRITE_ONCE(enic->mbox_reply_filter_flags, 0);
-+
-+	err = enic_mbox_vf_send_request(enic,
-+					ENIC_MBOX_VF_SET_PKT_FILTER_REQUEST,
-+					ENIC_MBOX_VF_SET_PKT_FILTER_REPLY,
-+					&req, sizeof(req));
-+	if (err) {
-+		enic_mbox_vf_request_abort(enic);
-+		return err;
-+	}
-+
-+	err = enic_mbox_wait_reply(enic, 3000);
-+	status = READ_ONCE(enic->mbox_reply_status);
-+	if (!err && !status) {
-+		applied = READ_ONCE(enic->mbox_reply_filter_flags);
-+		/* Directed, multicast, and broadcast are not policy-gated.  The PF
-+		 * may only withhold the two broad receive modes, and may add directed
-+		 * reception because it is mandatory for a usable VF.
-+		 */
-+		required = (flags | CMD_PFILTER_DIRECTED) &
-+			   ~(CMD_PFILTER_PROMISCUOUS |
-+			     CMD_PFILTER_ALL_MULTICAST);
-+		if ((applied & ~(flags | CMD_PFILTER_DIRECTED)) ||
-+		    (applied & required) != required) {
-+			netdev_warn(enic->netdev,
-+				    "MBOX: invalid packet filter reply %#x for request %#x\n",
-+				    applied, flags);
-+			enic_mbox_vf_require_reconnect(enic);
-+			status = -EIO;
-+		} else if (applied_flags) {
-+			*applied_flags = applied;
++		if (ha) {
++			ha->refcount++;
++		} else {
++			err = __hw_addr_add(list, addr, dev->addr_len, type);
++			if (err)
++				goto out;
++			ha = __hw_addr_lookup(list, addr, dev->addr_len, type);
 +		}
-+	}
-+	if (err)
-+		enic_mbox_vf_require_reconnect(enic);
-+	enic_mbox_vf_request_finish(enic);
-+	if (err)
-+		return err;
++		ha->fdb_use = true;
++		err = 0;
++	} else {
++		err = -ENOENT;
++		if (!ha || !ha->fdb_use)
++			goto out;
 +
-+	return status;
++		ha->fdb_use = false;
++		err = __hw_addr_del_entry(list, ha, false, false);
++	}
++
++	__dev_set_rx_mode(dev);
++out:
++	netif_addr_unlock_bh(dev);
++	return err;
 +}
 +
- void enic_mbox_init(struct enic *enic)
- {
- 	bool reinit = enic->mbox_initialized;
-diff --git a/drivers/net/ethernet/cisco/enic/enic_mbox.h b/drivers/net/ethernet/cisco/enic/enic_mbox.h
-index 37bc41a900f4..5eca3a25671e 100644
---- a/drivers/net/ethernet/cisco/enic/enic_mbox.h
-+++ b/drivers/net/ethernet/cisco/enic/enic_mbox.h
-@@ -5,6 +5,7 @@
- #define _ENIC_MBOX_H_
+ /**
+  *	dev_mc_sync - Synchronize device's multicast list to another device
+  *	@to: destination device
+@@ -1247,7 +1300,8 @@ static int dev_mc_fill_addr(struct sk_buff *skb, const struct net_device *dev,
+ 	     nla_put_s32(skb, IFA_TARGET_NETNSID, netnsid)) ||
+ 	    nla_put(skb, IFA_MULTICAST, dev->addr_len, ha->addr) ||
+ 	    nla_put_u32(skb, IFA_MC_USERS, ha->refcount) ||
+-	    nla_put_u32(skb, IFA_FLAGS, ha->global_use ? IFA_F_GLOBAL : 0)) {
++	    nla_put_u32(skb, IFA_FLAGS,
++			dev_mc_addr_is_global(ha) ? IFA_F_GLOBAL : 0)) {
+ 		nlmsg_cancel(skb, nlh);
+ 		return -EMSGSIZE;
+ 	}
+diff --git a/net/core/dev_addr_lists_test.c b/net/core/dev_addr_lists_test.c
+index 07c35a0af2b4..28318a7d1172 100644
+--- a/net/core/dev_addr_lists_test.c
++++ b/net/core/dev_addr_lists_test.c
+@@ -3,6 +3,7 @@
+ #include <kunit/test.h>
+ #include <linux/etherdevice.h>
+ #include <linux/math64.h>
++#include <linux/neighbour.h>
+ #include <linux/netdevice.h>
+ #include <linux/rtnetlink.h>
  
- #include <linux/bits.h>
-+#include <linux/if_ether.h>
- #include <linux/types.h>
+@@ -602,6 +603,82 @@ static void dev_addr_test_snapshot_benchmark(struct kunit *test)
+ 	rtnl_unlock();
+ }
  
- /*
-@@ -22,6 +23,12 @@ enum enic_mbox_msg_type {
- 	ENIC_MBOX_VF_UNREGISTER_REPLY		= 5,
- 	ENIC_MBOX_PF_LINK_STATE_NOTIF		= 6,
- 	ENIC_MBOX_PF_LINK_STATE_ACK		= 7,
-+	ENIC_MBOX_VF_ADD_DEL_MAC_REQUEST	= 10,
-+	ENIC_MBOX_VF_ADD_DEL_MAC_REPLY		= 11,
-+	ENIC_MBOX_PF_SET_ADMIN_MAC_NOTIF	= 12,
-+	ENIC_MBOX_PF_SET_ADMIN_MAC_ACK		= 13,
-+	ENIC_MBOX_VF_SET_PKT_FILTER_REQUEST	= 14,
-+	ENIC_MBOX_VF_SET_PKT_FILTER_REPLY	= 15,
- 	ENIC_MBOX_MAX
- };
++static void dev_addr_test_fdb_sync_owner(struct kunit *test)
++{
++	struct net_device *netdev = test->priv;
++	struct dev_addr_test_priv *datp = netdev_priv(netdev);
++	struct ndmsg ndm = { .ndm_state = NUD_PERMANENT };
++	struct nlattr *tb[NDA_MAX + 1] = {};
++	const u8 addr[ETH_ALEN] = { 2, 2, 2, 2, 2, 2 };
++	struct ndo_fdb_parms parms = {
++		.dev = netdev,
++		.addr = addr,
++		.flags = NLM_F_EXCL,
++	};
++
++	rtnl_lock();
++	KUNIT_EXPECT_EQ(test, 0,
++			ndo_dflt_fdb_add(&ndm, tb, &parms));
++	__hw_addr_sync_dev(&netdev->uc, netdev, dev_addr_test_sync,
++			   dev_addr_test_unsync);
++	KUNIT_EXPECT_EQ(test, BIT(2), datp->addr_seen);
++
++	/* Both requests run before the next receive-mode pass. */
++	KUNIT_EXPECT_EQ(test, 0, ndo_dflt_fdb_del(&ndm, tb, &parms));
++	KUNIT_EXPECT_EQ(test, -ENOENT,
++			ndo_dflt_fdb_del(&ndm, tb, &parms));
++	KUNIT_EXPECT_EQ(test, 1, netdev_uc_count(netdev));
++
++	parms.flags = 0;
++	KUNIT_EXPECT_EQ(test, 0, ndo_dflt_fdb_add(&ndm, tb, &parms));
++	parms.flags = NLM_F_EXCL;
++	KUNIT_EXPECT_EQ(test, -EEXIST,
++			ndo_dflt_fdb_add(&ndm, tb, &parms));
++	__hw_addr_sync_dev(&netdev->uc, netdev, dev_addr_test_sync,
++			   dev_addr_test_unsync);
++	KUNIT_EXPECT_EQ(test, 0, datp->addr_unsynced);
++	KUNIT_EXPECT_EQ(test, BIT(2), datp->addr_seen);
++
++	KUNIT_EXPECT_EQ(test, 0, ndo_dflt_fdb_del(&ndm, tb, &parms));
++	__hw_addr_sync_dev(&netdev->uc, netdev, dev_addr_test_sync,
++			   dev_addr_test_unsync);
++	KUNIT_EXPECT_EQ(test, BIT(2), datp->addr_unsynced);
++	KUNIT_EXPECT_EQ(test, 0, netdev_uc_count(netdev));
++	rtnl_unlock();
++}
++
++static void dev_addr_test_fdb_multicast_owner(struct kunit *test)
++{
++	struct net_device *netdev = test->priv;
++	struct ndmsg ndm = { .ndm_state = NUD_PERMANENT };
++	struct nlattr *tb[NDA_MAX + 1] = {};
++	const u8 addr[ETH_ALEN] = { 1, 0, 0x5e, 0, 0, 0x42 };
++	struct ndo_fdb_parms parms = {
++		.dev = netdev,
++		.addr = addr,
++		.flags = NLM_F_EXCL,
++	};
++	int count;
++
++	rtnl_lock();
++	count = netdev_mc_count(netdev);
++	KUNIT_EXPECT_EQ(test, 0, dev_mc_add_global(netdev, addr));
++	KUNIT_EXPECT_EQ(test, 0,
++			ndo_dflt_fdb_add(&ndm, tb, &parms));
++	KUNIT_EXPECT_EQ(test, 0, dev_mc_del_global(netdev, addr));
++	KUNIT_EXPECT_EQ(test, -ENOENT, dev_mc_del_global(netdev, addr));
++	KUNIT_EXPECT_EQ(test, count + 1, netdev_mc_count(netdev));
++
++	KUNIT_EXPECT_EQ(test, 0, dev_mc_add_global(netdev, addr));
++	KUNIT_EXPECT_EQ(test, 0, ndo_dflt_fdb_del(&ndm, tb, &parms));
++	KUNIT_EXPECT_EQ(test, -ENOENT,
++			ndo_dflt_fdb_del(&ndm, tb, &parms));
++	KUNIT_EXPECT_EQ(test, count + 1, netdev_mc_count(netdev));
++	KUNIT_EXPECT_EQ(test, 0, dev_mc_del_global(netdev, addr));
++	KUNIT_EXPECT_EQ(test, count, netdev_mc_count(netdev));
++	rtnl_unlock();
++}
++
+ static struct kunit_case dev_addr_test_cases[] = {
+ 	KUNIT_CASE(dev_addr_test_basic),
+ 	KUNIT_CASE(dev_addr_test_sync_one),
+@@ -609,6 +686,8 @@ static struct kunit_case dev_addr_test_cases[] = {
+ 	KUNIT_CASE(dev_addr_test_del_main),
+ 	KUNIT_CASE(dev_addr_test_add_set),
+ 	KUNIT_CASE(dev_addr_test_add_excl),
++	KUNIT_CASE(dev_addr_test_fdb_sync_owner),
++	KUNIT_CASE(dev_addr_test_fdb_multicast_owner),
+ 	KUNIT_CASE(dev_addr_test_snapshot_sync),
+ 	KUNIT_CASE(dev_addr_test_snapshot_remove_during_sync),
+ 	KUNIT_CASE(dev_addr_test_snapshot_readd_during_unsync),
+diff --git a/net/core/net-procfs.c b/net/core/net-procfs.c
+index 7dbfa6109f0b..d118250e62bc 100644
+--- a/net/core/net-procfs.c
++++ b/net/core/net-procfs.c
+@@ -376,7 +376,7 @@ static int dev_mc_seq_show(struct seq_file *seq, void *v)
+ 	netdev_for_each_mc_addr(ha, dev) {
+ 		seq_printf(seq, "%-4d %-15s %-5d %-5d %*phN\n",
+ 			   dev->ifindex, dev->name,
+-			   ha->refcount, ha->global_use,
++			   ha->refcount, dev_mc_addr_is_global(ha),
+ 			   (int)dev->addr_len, ha->addr);
+ 	}
+ 	netif_addr_unlock_bh(dev);
+diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
+index c32612840ad3..b5fcd021f191 100644
+--- a/net/core/rtnetlink.c
++++ b/net/core/rtnetlink.c
+@@ -4788,11 +4788,7 @@ int ndo_dflt_fdb_add(struct ndmsg *ndm,
+ 		return err;
+ 	}
  
-@@ -42,6 +49,9 @@ struct enic_mbox_generic_reply {
- #define ENIC_MBOX_ERR_GENERIC		BIT(0)
- #define ENIC_MBOX_ERR_VF_NOT_REGISTERED	BIT(1)
- #define ENIC_MBOX_ERR_MSG_NOT_SUPPORTED	BIT(2)
-+#define ENIC_MBOX_ERR_MASK		(ENIC_MBOX_ERR_GENERIC | \
-+					 ENIC_MBOX_ERR_VF_NOT_REGISTERED | \
-+					 ENIC_MBOX_ERR_MSG_NOT_SUPPORTED)
+-	if (is_unicast_ether_addr(parms->addr) ||
+-	    is_link_local_ether_addr(parms->addr))
+-		err = dev_uc_add_excl(parms->dev, parms->addr);
+-	else if (is_multicast_ether_addr(parms->addr))
+-		err = dev_mc_add_excl(parms->dev, parms->addr);
++	err = dev_addr_fdb_update(parms->dev, parms->addr, true);
  
- /* ENIC_MBOX_VF_CAPABILITY_REQUEST / _REPLY */
- #define ENIC_MBOX_CAP_VERSION_0		0
-@@ -80,6 +90,71 @@ struct enic_mbox_pf_link_state_ack_msg {
- 	struct enic_mbox_generic_reply ack;
- };
+ 	/* Only return duplicate errors if NLM_F_EXCL is set */
+ 	if (err == -EEXIST && !(parms->flags & NLM_F_EXCL))
+@@ -4930,13 +4926,7 @@ int ndo_dflt_fdb_del(struct ndmsg *ndm,
+ 		return err;
+ 	}
  
-+/* ENIC_MBOX_PF_SET_ADMIN_MAC_NOTIF / _ACK */
-+struct enic_mbox_pf_set_admin_mac_notif_msg {
-+	u8 mac_addr[ETH_ALEN];
-+	__le16 pad;
-+};
-+
-+/* ENIC_MBOX_VF_ADD_DEL_MAC_REQUEST / _REPLY */
-+#define ENIC_MAC_ADDR_FLAG_ADD		BIT(0)
-+#define ENIC_MAC_ADDR_FLAG_STATION	BIT(1)
-+#define ENIC_MAC_ADDR_FLAG_OVERFLOW	BIT(8)
-+#define ENIC_MAC_ADDR_FLAG_DUPLICATE	BIT(9)
-+#define ENIC_MAC_ADDR_FLAG_FAILED	BIT(10)
-+#define ENIC_MAC_ADDR_FLAG_NOT_FOUND	BIT(11)
-+#define ENIC_MAC_ADDR_FLAG_ERROR	BIT(12)
-+#define ENIC_MAC_ADDR_FLAG_NOT_PERMITTED BIT(13)
-+#define ENIC_MAC_ADDR_FLAG_INVALID	BIT(14)
-+#define ENIC_MAC_ADDR_FLAG_SKIPPED	BIT(15)
-+
-+#define ENIC_MAC_ADDR_FLAG_REQUEST_MASK	GENMASK(7, 0)
-+#define ENIC_MAC_ADDR_FLAG_REPLY_MASK	GENMASK(15, 8)
-+#define ENIC_MAC_ADDR_FLAG_INDETERMINATE_MASK \
-+	(ENIC_MAC_ADDR_FLAG_FAILED | ENIC_MAC_ADDR_FLAG_ERROR)
-+#define ENIC_MAC_ADDR_FLAG_PERMANENT_MASK \
-+	(ENIC_MAC_ADDR_FLAG_OVERFLOW | ENIC_MAC_ADDR_FLAG_NOT_PERMITTED | \
-+	 ENIC_MAC_ADDR_FLAG_INVALID)
-+#define ENIC_MAC_ADDR_FLAG_ERROR_MASK	(ENIC_MAC_ADDR_FLAG_OVERFLOW | \
-+					 ENIC_MAC_ADDR_FLAG_FAILED | \
-+					 ENIC_MAC_ADDR_FLAG_ERROR | \
-+					 ENIC_MAC_ADDR_FLAG_NOT_PERMITTED | \
-+					 ENIC_MAC_ADDR_FLAG_INVALID | \
-+					 ENIC_MAC_ADDR_FLAG_SKIPPED)
-+
-+/* The protocol permits replacing all perfect filters and the station address
-+ * in one request: one delete and one add operation for each address.
-+ */
-+#define ENIC_MBOX_MAX_MAC_OPS		130
-+
-+struct enic_mac_addr {
-+	u8 addr[ETH_ALEN];
-+	__le16 flags;
-+};
-+
-+struct enic_mbox_vf_add_del_mac_msg {
-+	__le16 num_addrs;
-+	__le16 pad;
-+	struct enic_mac_addr mac_addr[];
-+};
-+
-+struct enic_mbox_vf_add_del_mac_reply_msg {
-+	struct enic_mbox_generic_reply reply;
-+	__le16 num_addrs;
-+	__le16 pad;
-+	struct enic_mac_addr mac_addr[];
-+};
-+
-+/* ENIC_MBOX_VF_SET_PKT_FILTER_REQUEST / _REPLY */
-+struct enic_mbox_vf_set_pkt_filter_msg {
-+	__le16 flags;
-+	__le16 pad;
-+};
-+
-+struct enic_mbox_vf_set_pkt_filter_reply_msg {
-+	struct enic_mbox_generic_reply reply;
-+};
-+
- #define ENIC_MBOX_DST_PF	0xFFFF
+-	if (is_unicast_ether_addr(parms->addr) ||
+-	    is_link_local_ether_addr(parms->addr))
+-		err = dev_uc_del(parms->dev, parms->addr);
+-	else if (is_multicast_ether_addr(parms->addr))
+-		err = dev_mc_del(parms->dev, parms->addr);
+-
+-	return err;
++	return dev_addr_fdb_update(parms->dev, parms->addr, false);
+ }
+ EXPORT_SYMBOL(ndo_dflt_fdb_del);
  
- struct enic;
-@@ -95,5 +170,12 @@ void enic_mbox_vf_require_reconnect(struct enic *enic);
- int enic_mbox_vf_capability_check(struct enic *enic);
- int enic_mbox_vf_register(struct enic *enic);
- int enic_mbox_vf_unregister(struct enic *enic);
-+int enic_mbox_vf_add_del_macs(struct enic *enic,
-+			      struct enic_mac_addr *macs, u16 num_macs);
-+int enic_mbox_vf_add_del_mac(struct enic *enic, const u8 *addr, bool add,
-+			     bool station);
-+int enic_mbox_vf_set_pkt_filter(struct enic *enic, int directed, int multicast,
-+				int broadcast, int promisc, int allmulti,
-+				u16 *applied_flags);
+@@ -5096,7 +5086,8 @@ static int nlmsg_populate_fdb(struct sk_buff *skb,
+  * @filter_dev: ignored
+  * @idx: the number of FDB table entries dumped is added to *@idx
+  *
+- * Default netdevice operation to dump the existing unicast address list.
++ * Default operation to dump the unicast and multicast address lists.
++ * These lists include addresses with users outside the self FDB.
+  * Returns number of addresses from list put in skb.
+  */
+ int ndo_dflt_fdb_dump(struct sk_buff *skb,
+diff --git a/tools/testing/selftests/net/rtnetlink.py b/tools/testing/selftests/net/rtnetlink.py
+index 5534ade056a5..97e4718a8dde 100755
+--- a/tools/testing/selftests/net/rtnetlink.py
++++ b/tools/testing/selftests/net/rtnetlink.py
+@@ -1,13 +1,14 @@
+ #!/usr/bin/env python3
+ # SPDX-License-Identifier: GPL-2.0
  
- #endif /* _ENIC_MBOX_H_ */
++import errno
+ import socket
+ import struct
+ import time
+ from lib.py import bkg, ip, ksft_exit, ksft_run, ksft_eq, ksft_ge, ksft_true, KsftSkipEx
+ from lib.py import ksft_in, ksft_not_in, ksft_not_none
+ from lib.py import CmdExitFailure, NetNS, NetNSEnter, RtnlAddrFamily, RtnlRouteFamily
+-from lib.py import defer
++from lib.py import Netlink, NlError, RtnlNeighFamily, defer, ksft_raises
+ 
+ IPV4_ALL_HOSTS_MULTICAST = b'\xe0\x00\x00\x01'
+ IPV4_TEST_MULTICAST = b'\xef\x01\x01\x01'
+@@ -17,6 +18,8 @@ ETH_TEST_MULTICAST_STR = '01:00:5e:01:01:01'
+ ETH_TEST_MULTICAST = bytes.fromhex(ETH_TEST_MULTICAST_STR.replace(':', ''))
+ ETH_PEER_MULTICAST_STR = '01:00:5e:02:02:02'
+ ETH_PEER_MULTICAST = bytes.fromhex(ETH_PEER_MULTICAST_STR.replace(':', ''))
++NUD_PERMANENT = 0x80
++NTF_SELF = 0x02
+ 
+ 
+ def _users_for(rtnl: RtnlAddrFamily, family: int, grp: bytes, ifindex: int):
+@@ -173,6 +176,89 @@ def dump_mcaddr_l2_check() -> None:
+                     "target-netnsid did not dump the peer device")
+ 
+ 
++def default_fdb_multicast_ownership() -> None:
++    """Check that the default self FDB owns its multicast reference."""
++
++    with NetNS() as ns, NetNSEnter(str(ns)):
++        ifname = "dummy1"
++        ip(f"link add name {ifname} type dummy")
++        ip(f"link set {ifname} up")
++        ifindex = socket.if_nametoindex(ifname)
++        mac = ETH_TEST_MULTICAST_STR
++
++        addr = RtnlAddrFamily()
++        fdb = RtnlNeighFamily()
++        events = RtnlNeighFamily()
++        defer(addr.close)
++        defer(fdb.close)
++        defer(events.close)
++        events.ntf_subscribe("rtnlgrp-neigh")
++
++        request = {"ndm-family": socket.AF_BRIDGE, "ndm-ifindex": ifindex,
++                   "ndm-state": NUD_PERMANENT, "ndm-flags": NTF_SELF,
++                   "lladdr": mac}
++        add_flags = [Netlink.NLM_F_CREATE, Netlink.NLM_F_EXCL]
++
++        def fdb_entries():
++            rows = fdb.getneigh({"ndm-family": socket.AF_BRIDGE,
++                                 "ifindex": ifindex}, dump=True)
++            return {row["lladdr"] for row in rows
++                    if row["ndm-ifindex"] == ifindex
++                    and "self" in row["ndm-flags"]
++                    and "permanent" in row["ndm-state"]}
++
++        def check_global(users):
++            rows = addr.getmulticast(
++                {"ifa-family": socket.AF_PACKET, "ifa-index": ifindex},
++                dump=True)
++            entries = [(row["mc-users"], "global" in row["flags"])
++                       for row in rows if row["multicast"] == ETH_TEST_MULTICAST]
++            ksft_eq(entries, [(users, True)], "AF_PACKET multicast users and global flag")
++
++            with open("/proc/net/dev_mcast", encoding="ascii") as proc:
++                rows = [line.split() for line in proc]
++            entries = [(int(row[2]), int(row[3])) for row in rows
++                       if row[1] == ifname and row[4] == ETH_TEST_MULTICAST.hex()]
++            ksft_eq(entries, [(users, 1)], "procfs multicast users and global flag")
++
++        # An interface going up joins the IPv4 all-hosts group.
++        all_hosts = "01:00:5e:00:00:01"
++        with ksft_raises(NlError) as cm:
++            fdb.delneigh(request | {"lladdr": all_hosts})
++        ksft_eq(getattr(cm.exception, "error", None), errno.ENOENT,
++                "FDB delete consumed a protocol-owned address")
++        ksft_in(all_hosts, fdb_entries(), "protocol address disappeared")
++
++        ip(f"maddr add {mac} dev {ifname}")
++        ksft_in(mac, fdb_entries(), "ioctl-owned address missing from dump")
++        fdb.newneigh(request.copy(), flags=add_flags)
++        check_global(2)
++        with ksft_raises(NlError) as cm:
++            fdb.newneigh(request.copy(), flags=add_flags)
++        ksft_eq(getattr(cm.exception, "error", None), errno.EEXIST,
++                "exclusive FDB add succeeded twice")
++
++        ip(f"maddr del {mac} dev {ifname}")
++        check_global(1)
++        ip(f"maddr add {mac} dev {ifname}")
++        fdb.delneigh(request.copy())
++        with ksft_raises(NlError) as cm:
++            fdb.delneigh(request.copy())
++        ksft_eq(getattr(cm.exception, "error", None), errno.ENOENT,
++                "FDB delete consumed the ioctl reference")
++        ksft_in(mac, fdb_entries(), "FDB delete removed an address still in use")
++        check_global(1)
++
++        # Each successful FDB operation has notified before returning its ACK.
++        events.check_ntf()
++        names = [event["name"] for event in events.poll_ntf(duration=0)
++                 if event["msg"].get("ndm-ifindex") == ifindex
++                 and event["msg"].get("lladdr") == mac]
++        ksft_eq(names, ["newneigh-ntf", "delneigh-ntf"], "self FDB notifications")
++        ip(f"maddr del {mac} dev {ifname}")
++        ksft_not_in(mac, fdb_entries(), "last owner left an address in the dump")
++
++
+ def ipv4_devconf_notify() -> None:
+     """
+     Configure an interface and set ipv4-devconf values through netlink
+@@ -493,7 +579,7 @@ def ipv6_verify_inter_scope_addr_order() -> None:
+ 
+ def main() -> None:
+     ksft_run([dump_mcaddr_check, dump_mcaddr6_check, dump_mcaddr_l2_check,
+-              ipv4_devconf_notify,
++              default_fdb_multicast_ownership, ipv4_devconf_notify,
+               ipv6_route_del_reason_expired,
+               ipv6_route_del_reason_ra_withdrawn,
+               ipv6_route_del_reason_absent,
 
 -- 
 2.43.0
