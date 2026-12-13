@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797185297;
-	b=oOu/QqryaWObQM/A4XPZXWnIOp2TX52FuL2cEmIS7tSXQmejOLwX+oaHMpnJ0zFgamXk
-	 rgSzMVS4CdWOHlIg1b+zwz/YrEQaDy1qeURuh7SV5dUAjew2rZMrAV9l9dSlsMyx/xZCY
-	 wtdq1y4nWoXr6qRYlFmd7b6kYTj624vyfayu77Iz0i0kGRt1bJFzIuf0pqIaVs5DXWuu/
-	 d8TgWLhpPNEcJz+Ok4DBwI8Sb/F5GY2YkMZls97C0jce8MB1x4KJWXvLBgZhgeWVoIj6A
-	 51PLYqsgnrc9UgaZYZGO4tiPCoLq8KgvrXGYVE6jpmQ9yt1vmSHnfr2mFLKKoVlUKVA==
+	t=1797185293;
+	b=fpTaqrntVWPxuB4WLHElfIj6NfhGLCCcOf0MD3kg2Rnfo37U9syjUnGrpX5WMGb4PEMD
+	 AC9pAXg2lwrJXU2vEP52kWzjX59qQjzi81k9j0JhtKM97Z5y0PjyVHnjJ95BnE/rOC/8T
+	 R+CDXTqv1nNMHlSbngcw7wDlKj8NeJ+t0vvWg8EXToabx9M74Eqa8HEunF50yIQ7TlMtN
+	 D2nZz8LSDnT+IrLsTYndioAwaUlFuHi63MaS9eZ43/pFyGdz5CW81+Ixv6Mf6GjnK89fv
+	 3yYkYGDdjIw5xE7Vr0Li55lG7DDN5bTkMu2csnatuNFrnkEift0oNA7YZInDjoLfISA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797185297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797185293;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=kuzDqXleyB07Cl/7Mfoi1bXB4wGIsEaDpqB+kn6xS80=;
-	b=u8HSRBmlC0mW554sBpFYNdQyO4Cr4Jt8H1JtdmZRTf2+/dlCCe1OVZmjZel5gvtss90g
-	 MbzOUfOBQY/mw/WeLmaY+tAck7nYR+UG/JnrXA7+rJ/pGWoXnEtnihNxD6RYA7CD0zVV7
-	 /X43m6eirQ9dl3McxmIuAAb/3MVL64t9XBlz8smKWH2nVB/DfCKgiedi6BDpP+6yLcPv/
-	 OOk77Y7epFmiYgw+BDPQweiV6Hm0c9I/rpSO1c+zy96b2IyQ494A5wJYhoxn6mIffqMBW
-	 aZqvDR3vJl8/R6Vw16T8GUEtbbDHIigusq7IL0z9c6EAtcD84+71VdG/SGGd6azOjcA==
+	bh=Zln/Jm6PruFbYvYyQhLGUREbmLZToECkUPdf0uYgOD0=;
+	b=OxpTTK4EGhgrzmc9faOsjERwbEmSYPxf4MqGXy8YdtlMJr+OStfFjFybSOlVbEjsgm2I
+	 aybSHAbUFISbWCIpKEPQ8jP7d7Ap6qjkxiFdab/pzFbz9rRvBkKxaPnOFEBfLztMerqdL
+	 iJxvJ8V7OmKJgoMZ+6NSPqJOvOqFmzqJ+/SUAJICFw3zd9qbU/wSLj5sCq0SgC9sLonvX
+	 BagPxub8UAsF8CwTPbUZWGJ4zQ2lqaRGkCyEoBqea7jkaLhVE/mx9SlPbFplAOBX7CA36
+	 iF06DMFC4MRmgNIKrIe5Is3/qOcc8YAGuqjikCR+eJJ6knfssweglGQ+KtsA276P9Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=catZP3dY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8mkZGH3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 022A2606A68D;
-	Sun, 13 Dec 2026 18:08:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20F34606A330;
+	Sun, 13 Dec 2026 18:08:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=catZP3dY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03CDC1F0156D;
-	Sun, 13 Dec 2026 18:08:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8mkZGH3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62B691F01576;
+	Sun, 13 Dec 2026 18:08:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797185296;
-	bh=kuzDqXleyB07Cl/7Mfoi1bXB4wGIsEaDpqB+kn6xS80=;
+	s=k20260515; t=1797185293;
+	bh=Zln/Jm6PruFbYvYyQhLGUREbmLZToECkUPdf0uYgOD0=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=catZP3dY/BwIQgH7zI494GOj9M0dNZGVbeFszaNKlAwhpwFFTkA38ha6bBWvz2hUK
-	 +/M+qzBNzucIDbTLE+IjsL1s26jIn83zqMcZajjWfkXEjk7oUO1D6yzUN3+e23En3d
-	 oOn4AjWmgvELhBo9GeOAtmN9rIB2e1WGVXkUwyM544AtWPgAGkdXDa9YKFz3geDYfe
-	 rqgXwmaO+HU9tSwjVB3WTaxdki8bmN1PtLlEnu0KnI6OaZM9FB4QH/JothwRaazdvj
-	 mBtJR4pFgqDkf6VgO0XAT2CTI5JhlpTjNTe16Debm2YGlePBTBMHxDzyoklDiLXkY3
-	 ccqLC32zYArdg==
+	b=F8mkZGH3rF5XtfS1ABgrhXr/VG0aBr02XuhJ29Yn+vU8P4uxE5VlZrl2VUboHXMwx
+	 JSjuhSxf5Z/BifspHoZaZeMYk4AtASM2A9fqfMmm8/2eyhd0Fwr24XKP6SUxXaU/pV
+	 n+LSxp0Y2Yj3qulAJxu1lAgrp0aRRon+mb9AR8vO/xlNxuY164NBA+8rhCq6DlPafu
+	 5Z8UbBcSQAosNTzU20m1quygCI87qJfan4kbRdFov/evztEBg+8PYD9uixU7yFxbJa
+	 9Q3c2mKvdhMXQS9MQVrhouCV4QIkRBUmFBTPZ0+XPYQZCSAjHtqdBknQS6t3EfOJ4V
+	 HcTltpQCNcVUg==
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,8 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 05/18] selftests/liveupdate: Build vmtest.sh's binaries
- with the Makefile
+Subject: Re: [PATCH 03/18] selftests/liveupdate: Build objects in $(OUTPUT)
 From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
@@ -68,77 +67,43 @@ Cc: kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
  Pratyush Yadav <pratyush@kernel.org>, 
  Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
  Vipin Sharma <vipinsh@google.com>, Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261202003955.3607156-6-dmatlack@google.com>
+In-Reply-To: <20261202003955.3607156-4-dmatlack@google.com>
 References: <20261202003955.3607156-1-dmatlack@google.com>
- <20261202003955.3607156-6-dmatlack@google.com>
+ <20261202003955.3607156-4-dmatlack@google.com>
 Date: Sun, 13 Dec 2026 13:07:54 -0500
-Message-Id: <179718527474.320979.3099810330618533089.b4-review@b4>
+Message-Id: <179718527473.320979.265135047851552710.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2020; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=e05z6xsBVZBPo3FjGG46tmIQhC0ZHjmBKLveG18LwWw=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt7/ZrmMjmKcSEMJIPC+MpakFOQ487jYbRTeq
- zlOucIeLP+JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7e/wAKCRC7dyhM23N6
- 3sMlD/96xCL7ZSWUV6B1SO2B5DL1yplnRai90LovFsdynjG+7tAZ4injiZWzS55abIFzp7l7S4M
- t/PWMhh2HUH3GpCm4tM95BD+t1TLa7wPUxtbt43pIWKNeepErMO8Vy8Qgm6m3BzCPf13S+/zl+v
- 6ipw+fAs+wJ3HNZhCgvfO6o0J6YSU7DjKN1gaGcasnTD5ZbRu2xRMrfgYhE7aDXSZvu4eRxsntf
- p3W5lzQ112bQ3suQ0guOZHpdi5nfqoJUjF30lLReiCAd6zwP8ZvMvWPxU7K62Ur38HXi4RKEXWu
- ITF6Wd1PFcNyT2f7Doi56hrP53I4wgt9Imyhw5lz41EAdiEMTry2UWLEiVzzPbsDwW6dycrNSnT
- ab+VyL9GEVSIGPPGT8KkcE0jCJQiCgJd7C8HJ3O5PILggfmLSjgFVID6g5W2L9xmimnQjW/V3Zn
- 5p0ZTL4MFTUEyPdD1WW1PqKGPFOFoahPKBFqgEQ8XHx8w6w+mRicmlWixDjOya8aA+vUEoQawD3
- kvqqiWUM3wMdECofH/5qYhBFD9CXhdZszmAJFHwJ8/Tz5MxiJWCEw08XbqkoFaTxz+fFIDmCyKd
- xObY8Yswev9c95qp+Q/co1mxvtcWKME03jeblxFF8eQyBqiyGyTMHfpvZT0My1aaU83Ts0omDH/
- UU3J5VcRN2WX3hA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=636; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=9Wx2Y3FHq1blXvJ4F0SOoBfnizLAtsgFkllj/D832es=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrHt7+myA+5HU1YdiKERgmrpV4H5i7nTR8/Y4VF
+ 5nukbOU4geJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax7e/gAKCRC7dyhM23N6
+ 3jbJD/0UvYVb+FHTZ8DXi/hXFXQz0HKnlTJBBfuZCVEVHuM+xhrF5SWghalRM45K6Go2S6liZZZ
+ 8I+HuXK+U+724/x1brfGnjZ3IWcTTbSe3RrTw8jUYmTVu4Qxtei+4lA066vvQw5jhc1Dw8dksE4
+ IVi1dmFQuf0AnXNZyZ9m02bUfY6MdAABLC7jrDOFaKkZaDKrFrwhgA44y/+uTgMCBVD48q6fIEV
+ Q9rsbgNBWqfOAKH8xE9zlzjReNKR6TvhJMnEAOoRYzmsOH1+UWcWgMEiKSCfA3q2EmqsD8N/MeR
+ nh0mc58H/cZaPBAsiwVXl/dlnSThy8ahEljcRMTzOqOwbv+LKwEnenxQVyH5OQzIsdVxLk1jT+q
+ enQIR0uG7mhZKPRzsMhwyXWvAnjXwo5CD/+OW4s/2/HTezqDs5jGoxrTY3pfa4b1mxdxLG8iZYj
+ aPm53KkDCtO/96CbFUQQEZSqVXwzuP0hkTLfnunDlViJ2huSb1QIvWVn4R7omHe6YfbrTmxlNgr
+ HTW52/d/2z3jG0PzyjVWL2rNFZ51QkLgcAJIb4nEukd4/tcsJl6EWWfrJo7gbIYLIyzE3hHH+6/
+ kJURQuUaqTbcJ3UBI3QSLABjhr7Pwjo25W+G+bL/tMq2CfyD7LRLVr3sTtlozHQ4AAeVPFe92m+
+ sM8qgXM62R113mg==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-> Build the test binary and the init process for vmtest.sh's initrds with
-> the liveupdate selftests Makefile in NOLIBC=1 mode, rather than with
-> separate compiler invocations in vmtest.sh. The build output goes into
-> the workspace.
+On Wed, 02 Dec 2026 00:39:40 +0000, David Matlack <dmatlack@google.com> wrote:
+> Build the objects of the test programs in $(OUTPUT), next to the
+> programs, rather than in the source directory.
 > 
-> This leaves a single description of how the tests are built, so that
-> any test added to the Makefile can also be run with vmtest.sh,
-> including tests built from multiple source files.
+> The programs depend on %.o, which is relative to the source directory,
+> so make builds the objects there with its implicit rule even when
+> building with O= or OUTPUT=. Make the programs depend on
+> $(OUTPUT)/%.o instead, and add an explicit rule for it that also
+> creates the object's directory, so that programs can live in
+> subdirectories.
 > 
-> Signed-off-by: David Matlack <dmatlack@google.com>
-> ---
->  tools/testing/selftests/liveupdate/vmtest.sh | 32 ++++++++------------
->  1 file changed, 13 insertions(+), 19 deletions(-)
->
-> diff --git a/tools/testing/selftests/liveupdate/vmtest.sh b/tools/testing/selftests/liveupdate/vmtest.sh
-> index 6cbee44cd27e..b24a8bb774ca 100755
-> --- a/tools/testing/selftests/liveupdate/vmtest.sh
-> +++ b/tools/testing/selftests/liveupdate/vmtest.sh
-> @@ -139,29 +139,23 @@ function mkinitrd() {
->  	local build_dir=$1
->  	local kernel_path=$2
->  	local test_name=$3
-> +	local make_cmd=$4
-> +	local output="$workspace_dir/build"
-> +	local init="$output/init"
-> +	local test_binary="$output/$test_name"
->  
-> -	# Compile the test binary and the init process
-> -	"$CROSS_COMPILE"gcc -static -O2 -nostdinc -nostdlib \
-> -		-I "$headers_dir/include" \
-> -		-I "$kernel_dir/tools/include/nolibc" \
-> -		-I "$test_dir/lib/include" \
-> -		-o "$workspace_dir/test_binary" \
-> -		"$test_dir/$test_name.c" "$test_dir/lib/lu_utils.c"
-> -
-> -	"$CROSS_COMPILE"gcc -s -static -Os -nostdinc -nostdlib		\
-> -			-fno-asynchronous-unwind-tables -fno-ident	\
-> -			-fno-stack-protector				\
-> -			-I "$headers_dir/include"			\
-> -			-I "$kernel_dir/tools/include/nolibc"		\
-> -			-o "$workspace_dir/init" "$test_dir/init.c"
-> +	# Build the test binary and the init process
+> [...]
 
-Don't we need 'rm -rf "$output"' not to break re-use of the same 
-directories for different architectures:
-
-./vmtest.sh -w /tmp/ws -k -t x86_64
-./vmtest.sh -w /tmp/ws -k -t aarch64
+Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
 -- 
 Pasha
