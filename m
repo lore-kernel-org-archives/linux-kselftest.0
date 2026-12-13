@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168210;
-	b=w38tb6yIL/ASaYzh23TiNS9sYkVByrAnD7NroGo5aAVnrog202I51s/OwbPKRXVTqkkO
-	 izoNwaaigr1SgUy2GZHXvGk/qiuHQMnQUgBtLDQUpdAzvclINBgT434Jn/EZPvCrVH6gc
-	 MOiuw1o1w+E1UhlUAwABt5ZHYNKkBuVfhjuupn3aJ2FkfLDsCG7YLUcduRX8VrmDSDd3S
-	 SqN2zbILGjyqBluyM4BuROkXTHGKl7QvgiZEM1axSLhfy17Ye7szCm3m8jaBL42W1+T9t
-	 RNkFhOTNuAKWz4pJh6bgKpJp40HnsHysQ8KDlz4pncDQYW0GwQrQeKdOOHJHgQO6qDQ==
+	t=1797168213;
+	b=4fz1gBQHbaWBgiSg8M3tiT+vwCfnVYtM8+YOeukvAwIDB5iFsg0Oy4haFbcvcALRCASa
+	 J3EKZS2cb+SmL+08lWiAw5hnZQa1I1CWOQ2rE3Fs9nugpmPRXxbGhzz0Eyjqn32RZHzpg
+	 RfrRrkO0JWLJf6XdLFo49fnryguzMo6wCwROzLhr/1ZcJTktrAGnCF776HiNYXiOhFYLC
+	 KW1CKnI6QdPF0AUFaHYwQJ1PoKyXM/UQK20m4bEP4rtn3ubPmSqem4UOBGg+94sk7pS+c
+	 7YxtVq+syhtZv65tIrD5MYpqXJmQwDlfmUee0fhSC7942I9Kw8z3YEKXAz0mWIWfAYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168213;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=HZgstSHW5r1zc5dlVmSVrhXpB92DimThf9j5g9SzWbI=;
-	b=XpnXpHOQDDPqJx1bCh7pv4pN5mF5lQf4uMu6mfuZ7t3CcAV3h73652Ep4ponD8HglDQ7
-	 Fh/uktAxdcIn4YPiXBTNS9TSq35NvSQX8DcbPfGogFKmmXYh6mtqTlLSBaykpG39qAgGw
-	 vtwALsuuks7O0F9+sZ/4hlvnCrfYPcHZNy9Wb8dwDgP0pQARlylDBVfY6COrWhxk6+RFG
-	 fb1udesqVtMutAOm0pj8UAIzrzMJL0gCVySiLx+LbEbMnnkO95A2zgvp8DBGdjDxc0SSP
-	 dcK6QkW8K8eKutFvHlVm8Mute41nHWJAguwGvqUFSQjrPHTlY7SDmwkLecG29WPgw1A==
+	bh=Xa7s4FgMcnTmKypNW5Z+39Uhd8o+GUXW7bnWnhC4z3s=;
+	b=UyTz/7XoLrwnfIqkLodmNUQP60x5FXsLusH6tfQHVgQEzuyiabBwDK6JcJSLmeLJ+p4+
+	 9wMAEx41ve5S2Jp1p4KIth1yi0Iy3K6kmP8oOYZafUaUXpBmzjGrVpNLtLjdY95Qar2FJ
+	 K4biwlWLoz9Ow0FA4pK1vUmbBWIhlDEiYhD4EFyFiGYW4fUCKg5nnOMWl6ZKfYAPLoELw
+	 vo8q7pfVhbH28K1C4tFIXnHE6wdBMltINDr59wsDkGcnKYPQsfnmgQ9IVEvNrPY7eydui
+	 qqx8RXwXnIlmS8dYji9DKduCKEonJhCuolG2FjOCNne3Qxw6PVSQQXETa1OBcYvTStg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H2C6jCHz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JT/5wUt2";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAAB7606A331;
-	Sun, 13 Dec 2026 13:23:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD97606A336;
+	Sun, 13 Dec 2026 13:23:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H2C6jCHz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4E861F01562;
-	Sun, 13 Dec 2026 13:23:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JT/5wUt2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C638D1F0156D;
+	Sun, 13 Dec 2026 13:23:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168210;
-	bh=HZgstSHW5r1zc5dlVmSVrhXpB92DimThf9j5g9SzWbI=;
+	s=k20260515; t=1797168213;
+	bh=Xa7s4FgMcnTmKypNW5Z+39Uhd8o+GUXW7bnWnhC4z3s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H2C6jCHzce0eUpo6nr3/LrxNnJW4jgxqkvGN1U0bXkqlQVYZPZ9VdF+6QJ5WU1uUp
-	 jacKSsej9VN6wmcGORCNDGecUh+pEZNCZ5IGrxgCDbpA9uvbz96JWiFXLW0ubeAT/n
-	 EjSR053SX7wOqODOiX82MijhpVYII/ErrrLpJjMFb2ae6osObSuzYm/AfaodBFQXtw
-	 ihyhLWtYqkxrJzoDeuz2p4SBiov0rRDaRF7vILRvgpB1CEn2UMBLb7Rs8xuOjJGo57
-	 kIqTWYhiTvZaXxORNZhaJHgbZFLpQ8e1TvsZTYChwLuGkqYGQZ983GFkUvLLsp5Pke
-	 J0VwBPBvQy/ig==
+	b=JT/5wUt2Xl8KpqSAdFUaYo0GstVGgh7/uXIj8cqcRbCgXLNzlIy7KM+ug70WjS2Hp
+	 8fqozluWC6kK6qQdKtPK+3VgXj0cE/kZCiUcR6FUhzfSJcZxLVTe2WnrWMeu9so1aN
+	 E8SSIUJE1ZT6pVi25dR6VqPg4eL9TW4wQr+awcZh2jyrp2ei59P4p2J1X87rhR1idQ
+	 rR5tDx6z8BrkL11dQc1WeM2XP9of7ALvJxlH+4bsGcXfDFyfKxKrrw8rFIhCqmhhHQ
+	 6oljKcS7xB27yKWbcSU/cFhaSMEaUBkAmTY3M8TK6lElpsptli1E0k18k7JwsSY9i6
+	 CGMUgZZmZvQdA==
 From: Will Deacon <will@kernel.org>
 To: linux-arm-kernel@lists.infradead.org,
 	Kevin Brodsky <kevin.brodsky@arm.com>
@@ -55,8 +55,8 @@ Cc: catalin.marinas@arm.com,
 	linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
 Subject: Re: [PATCH v3 0/2] Add test for atomic uaccess with permission overlay
-Date: Sun, 13 Dec 2026 13:22:42 +0000
-Message-ID: <179711338101.3161546.933059477615204375.b4-ty@kernel.org>
+Date: Sun, 13 Dec 2026 13:22:43 +0000
+Message-ID: <179711346586.3162941.2347505045027959429.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261119-poe_futex-v3-0-0baeb0aee0d9@arm.com>
 References: <20261119-poe_futex-v3-0-0baeb0aee0d9@arm.com>
@@ -86,10 +86,10 @@ On Thu, 19 Nov 2026 10:56:17 +0000, Kevin Brodsky wrote:
 > 
 > [...]
 
-Applied comment addition to arm64 (for-next/misc), thanks!
+Applied new selftest to arm64 (for-next/selftests), thanks!
 
-[1/2] arm64: mm: Add note about overlays in PIE_EL1
-      https://git.kernel.org/arm64/c/893e395ded8a
+[2/2] kselftest/arm64: Add test for atomic futex uaccess with POE
+      https://git.kernel.org/arm64/c/8883e24372ec
 
 Cheers,
 -- 
