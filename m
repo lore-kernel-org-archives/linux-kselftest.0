@@ -1,65 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168197;
-	b=4lul73fn71aSdEYsFcmB6i8I4akn4AC9bBd/jWjOf9+48uYhYK2wIcTC5hr0wK4nhGHk
-	 10c6RFGXfaTZTpnCv1aL9+nBPGjb5Z4iva+Xaa98V52ISaEYJ971Bd9t30fdwRw+UiDHc
-	 PgM1sm3ythmoR8No+M+nn6B0WQBBIUZhYsduYgokucbE1pEZgx6w5r82a15efJ+Wy3APW
-	 tCkW7XSLntiG+sX1czZPbNBaBSVm8DixO90QmR1i90J6dhopOr9QkC0bocqBPZKIg/e5N
-	 IM+yh6qWfuVC8YdLCUU6mZuvtmGYDex+9+biG+Eqpi08dpuCJ91761N6PYnJIulrSpQ==
+	t=1797168202;
+	b=D/EmbFWE758DfHjwOcEeCROCaqk1aJvtTO5uQH3EtGhUM0U3uT6CtyUzdsneZ9CRlbO1
+	 LjIQd9ydEmgnxU4Yf2yqcQXrPlmPme/kb20EZ6KF4xrELB7aeogacbGAsTtCFnBTJGWsT
+	 pz/5m4QTnEHXsfU99URpniKk3YHcpwZ6r3aU1Zk3lJKFFAwk3a6UVcOBGDcwD5HB/vzN1
+	 Ad2z6WP8yZ1NCKb9uwncjgYEy3gaIWB2Ti2Mn2x/JLEb6rzDrTQtXl5gfrrFodx6Xn7+e
+	 gWLiIpFiAaSp3ZTIaFE8ucB9Zrxb3LLQIMI0t6qlOmJm8wQ1p0pOcFfQcgqSu5WUuXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168202;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=4UfrEOxzjfs3/Dk34IqbZfleRpufMf77fPKci2LBj8s=;
-	b=bbb9qR2fSwHRICVI93iW0EuBFHPcJJ4JOA8+JyE/Q0Cg5V+FldcknfcV7q/ehdbOJZcl
-	 Ozur/W8gwSqep1UUdxKzB46WpcXBLW+hb3wKtx7KFoEMqvmopZLA6F9z1RTyXaw2f5ixB
-	 xj6IxgCt60ZI8gRrqoQeSjUOPEwhuO48ueTCYQKY21JE5gCyyhVeXqHdaCEdvwzjaGsge
-	 ZFmlXhzKr5tRumMgd0fOkGVKabpmRvzKDIwzgw/HNQU5UMcG1oR1j83bX6R9HzY3xU8z1
-	 teEOOFa1725yM5Mk4D+0gh7PMnVTJZKfGa5YfpJH9+8zUAYu2+1Rxqz5h5sDAD/I7ww==
+	bh=wj2KD+xqoI/O10Xe+OwJABsoMn/0jAYIGn3uZVMl49A=;
+	b=avsNS3/KMpCwb2MXVQVpYBdB/6CQ5DTJA8C8yP661cLjGAvZeN7hMadtS8l8g04j9T5/
+	 MT1Y6eXbiGH4GOR3/019GCKZsfXKbue6KrHci/Jzf5EsbWYBozjJwxPMEknTboq5q4nBf
+	 OGVxidybAxQ9wUQ0Z6fwB7d411S+BRb3L+gwQQTZiHtttuIWMhEVEAbav4Qd4wzi9genF
+	 lV36ZaFKqLaEp5SXHtTyJ0sfdOEueijJ0GSkf7oA6vNQQvTBR0bxcqUdsB+EmcYXgsAsn
+	 gMGExCWI29d/W/lT7O/h9P5wjlGTuTlvjqk4v02krjtjwgJr1t9U0g9UTFm42QsR2MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9vRQpKe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KX7/+bPS";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C91606A336;
-	Sun, 13 Dec 2026 13:23:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 580D8606A336;
+	Sun, 13 Dec 2026 13:23:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9vRQpKe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C58301F01562;
-	Sun, 13 Dec 2026 13:23:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KX7/+bPS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B16B1F0156D;
+	Sun, 13 Dec 2026 13:23:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168197;
-	bh=4UfrEOxzjfs3/Dk34IqbZfleRpufMf77fPKci2LBj8s=;
+	s=k20260515; t=1797168201;
+	bh=wj2KD+xqoI/O10Xe+OwJABsoMn/0jAYIGn3uZVMl49A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I9vRQpKeaNPaXZK7k3wPBXLTnzzitDtHSmsnwS4PFdW183ywr3Bc7MeX6UgGx5QeX
-	 6tF/YVCkI3nHaDJbPiEiAUQJ6o483nMnR3MXJOv90czDLNlLGEAtbuCHj7JC2suyHQ
-	 Ner6wauzEC0lGbszhoE0L8cX7Y5W7m53igM0psteW8m9r9koVW1XACCA71eBDkY/U2
-	 k3qhKrdDIaB5cKdX5CV9njPql25tFVmLhPxX8PfpGfPQsBU8hQxRkV9bIJ8T850YWy
-	 8FD4EaQifqolnizHqR0GnnQ6ZtlF3i6b4ZWevERgOsjZ2dmT3qigZe1bCLRmiDiNsR
-	 ebpEdK2pdD++w==
+	b=KX7/+bPSRi7lhtOGwC2RcS+qy9fdHrSF+y+im90C1+Z8XjQKgvkYnlXGRNoSLOIjN
+	 smDxG5IrwJ2WaU5CmjEYo/I/5dLbJs8L2pQKMLIKCFz98ep/B9uQiNyDCT5UwQyqJJ
+	 x0cEOTkkaaaPWM+NFzqJmkNuK5UHd8yvWvfyiboJmRQJsmtAJxKlrvmvxBogkClybM
+	 C8fPSTNHaDk9XPvawtVnnyB9tdOqlMvqJjWLovqivJ2zPyIRk2dIOg/FadK+0W7auv
+	 sBmm0mi0FHpC7Z/tljIBim2suUPoF2mhXYoZVGjn9nH/nDCTkV9W14vrDZRWaBwJz+
+	 DGNUv2H4LjJkg==
 From: Will Deacon <will@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Mark Brown <broonie@kernel.org>
-Cc: mark.rutland@arm.com,
+To: shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Fuad Tabba <fuad.tabba@linux.dev>
+Cc: catalin.marinas@arm.com,
+	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v2 00/11] kselftest/arm64: Add coverage of interactions with KVM to fp-stress
-Date: Sun, 13 Dec 2026 13:22:37 +0000
-Message-ID: <179710104258.2795047.9674963313956268958.b4-ty@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] selftests: breakpoints: Ignore breakpoint_test_arm64
+Date: Sun, 13 Dec 2026 13:22:39 +0000
+Message-ID: <179710972255.3079162.4689600375839052198.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261105-arm64-fp-stress-kvm-v2-0-81a5172468f0@kernel.org>
-References: <20261105-arm64-fp-stress-kvm-v2-0-81a5172468f0@kernel.org>
+In-Reply-To: <20261102095003.2940560-1-fuad.tabba@linux.dev>
+References: <20261102095003.2940560-1-fuad.tabba@linux.dev>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -72,38 +67,16 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Thu, 05 Nov 2026 14:01:13 +0000, Mark Brown wrote:
-> Presently we don't have any automatic stress testing for the handling of
-> floating point save and restore with KVM, nor it's interaction with the
-> host's management of the floating point registers.  The majority of the
-> focused stress testing has been done by running the existing fp-stress
-> selftest on the host, starting a guest and then running fp-stress in
-> there too but this has been a manual process rather than something done
-> as a matter of routine by CI.
+On Mon, 02 Nov 2026 09:50:03 +0000, Fuad Tabba wrote:
+> The arm64 build target was added without a matching .gitignore entry,
+> so a build leaves breakpoint_test_arm64 showing up as untracked.
 > 
-> [...]
+> 
 
-Applied first seven to arm64 (for-next/selftests), thanks!
+Applied to arm64 (for-next/selftests), thanks!
 
-I think kvm already has selftests with a harness for running guest code,
-so it feels like we should probably leverage that for the actual
-fp-stress extensions. It would be good to hear from the KVM folks (esp
-Fuad), either way.
-
-[01/11] kselftest/arm64: Factor Linux syscalls out of asm-utils.S
-        https://git.kernel.org/arm64/c/1742b1d3b8b9
-[02/11] kselftest/arm64: Factor shared signal handlers out of fp-stress loads
-        https://git.kernel.org/arm64/c/359dd9b5ae56
-[03/11] kselftest/arm64: Move exit calls out of fp-stress loads
-        https://git.kernel.org/arm64/c/4e9670f41353
-[04/11] kselftest/arm64: Use exit_error() rather than SIGABRT in fp-stress
-        https://git.kernel.org/arm64/c/84c531d0ff57
-[05/11] kselftest/arm64: Exit with an error code on data mismatches in fp-stress
-        https://git.kernel.org/arm64/c/c96ff99660ad
-[06/11] kselftest/arm64: Factor startup code out of fp-stress load programs
-        https://git.kernel.org/arm64/c/35a53ed99998
-[07/11] kselftest/arm64: Remove the sched_yield()s from the fp-stress loads
-        https://git.kernel.org/arm64/c/fffa25ef7a11
+[1/1] selftests: breakpoints: Ignore breakpoint_test_arm64
+      https://git.kernel.org/arm64/c/16d28465c36a
 
 Cheers,
 -- 
