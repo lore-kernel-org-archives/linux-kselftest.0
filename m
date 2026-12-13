@@ -1,78 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797116548;
-	b=SrV12B0+8Rg1H+Yef3nj/bP7yy6qp5xdzzbBLAjaNrdPUzrOb/yZDWScwpo7CeP2yny3
-	 BQ5OjYqD51Zz5AkarwZMYtxoTAZ1vSXNUdwrJ0rGDcMVDC+sNfa3uE+W+b7Etnapa6nHu
-	 JI7jnftR42p90Lm3jOu2fI9+5wRzvk7hGG8UXwO33nb/77KC0TBnIsraJzrMaCOFWNdKf
-	 ZOC/IMM3JCZeSvpxuN4jLi+0ItzVz95wHtSSjF2kGuzbRLGM2k7EZAzKzXXXbU3KKGSbo
-	 BA7qcp6t+XjytBzdbivZx99D8UFoQkWD2QNQrxVWrTHIVCqQxZuF5q0RYivwiYMqmVQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797116548;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vdGvdtOB6mhtPvHJW6ywrvQTNO4S86XuoJPGRHwVrnM=;
-	b=bHhB46DWHqZ3QrYldQn1UBhrZoNEIHuqnpP2vKvwyRqTgSdnowjBEqoC95atEYeSk10A
-	 hw2x+rsC7YD9Hns0UsQcidrgAtGGWoQYGOg6xaq7IWGzziUqCHOTmzF91iVV0axi0KTPB
-	 BBOABRKOrORJX4+XsB4zIQzQg4lSeigphZe2bQKFh9t49q6koRj0TzVPXud/6fHp3tSXi
-	 d9XSZhLeUT0OHbLdEJHtCRV1VsaSSo+GfUi2CvgnFaXb7jVhrALWioHDJgCWHaItQZzry
-	 PuW+LqiYwTm88orTb3NvhsDH+wBLN6LqB2RQ4V2k1AVDW284vr3MhWQoupaIsxh99xQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b30e7OV9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26743606A696;
-	Sat, 12 Dec 2026 23:02:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b30e7OV9
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797116547;
-	b=B2nyNWUMEGJzU3P1Ep8Blh6kFhzWgkSgIAuFIrhc0PphbZhaa26mkBPnunbp/dGh5QBc
-	 wH+YCg8taXDeV/N0h0I81NHerMKlwk94KPnTF5uUP5L3LZ9iW67lOlsQYG6Gvxte9BdJg
-	 mI4jPuJkQv0ZzEu75tUKZTrYiZn1oFMQqIgIOQYT7G9i8HsrngdpO4PyU2UB+FwZ2oy8i
-	 Cu19erH4IXDxcKJptwnNlPnnazeEHbLp3xiealVjOXuJ7Q2lDi0FCZhK09YeYYrXzNPEO
-	 Oj1wTvLzy19svIWWEByP58y42Yuz5ImoNUzuhSO4uqbe4kTKzslT85WKUewoqmPK6vA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797116547;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vdGvdtOB6mhtPvHJW6ywrvQTNO4S86XuoJPGRHwVrnM=;
-	b=UZM1oz5Nasg7p8jIvWur+aBDe8b9D/GXH5pQVGb2/D6iwfP6+Y8dZC/ZTRIkLYAneCEY
-	 awtsFlnYcjTv/09nSoGH/KMioSEiF6HNlK2ZyPgxZdVtD502CJNL1Mo42r8TgVoIVbkX3
-	 /uUTkZNWSIoyXt+aTfsqs5YGUeK94SWTVlFCyw1lys5xMX1ODANSfWgvnKzIPJ8uDi7Mv
-	 AezqfD+yRjzlRw7Fyc+6PL2M288K8rSlZeHiknN4pIA29AVmirWrSGGCLS9I+uW5sZtxO
-	 3tZeHcdWecbTjRFhD9Jn7QChCE6bebEDQ+ozjamVLB1aNdzp8aJ5WFq+h9ezfN3IA8A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797126553;
+	b=AsZfqVS/OpB167B3Ot8bN9sJdHKRaDF32ovkyEwipcibDUVo+PPELjkJMp6MM3MZqBwi
+	 H4JTnD5vIXB68SXHQ2vCRY61YzzX3roUHwNktFi0DmBQv+AgPxhmDl1iZJrE9hOHPzQCd
+	 p9pagKkJbuztkW4q4uKl9gJYPGuVsnL0tvFI8gNqRNipwLSlEfUxGFSy8kID3y7CLn0/s
+	 NAz1DR8caCuCfikbb1IXe6DdVNlMZ4RFUb4GdjdEUHIhz4SdYU/fTPrvTwa0Pfikx72Em
+	 iFtbvpEvSOFHEQhvR3ecvSV5eOWJBjRnhTwsu2RRGvhy1JXW1A5MSMMvn/pLCysZeKg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797126553;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vifg+QaksFcXcz6N6T5W0ifGyr2dPOrdE6gm0MxNktc=;
+	b=cQiqsXhJ8YkOz2aN+YsghPSJfL4cvIUeMhpBdw+C7fJqd5w8UcunJm0sBKTPez3vtIEo
+	 tCjj3VHltuKb2SR2XhHFVaGzXoHGNoP1itCGG9dLYUcHRIbWBbHA3fr5kqV99uvxuUSLF
+	 9KTfiZKWjr1InBRYrPkdtHJQZlBSnKQO6TPGSg+NmZCJgQ9lVO/HXniEzf9sjhovx5PLl
+	 Yriq8gkBXLDmJLGp1CMtg+zgr5FoRoyrYbZG85B0fwqBrs0bLeaC2/mBfsv9Cg4EMS84U
+	 X4UdMC3IHaXw+ZV+M3BLEwpu9dz2Uz++TUTDP2/305axloZjxVASut6r/24k6rI4c7w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="NV/58sLi";
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EC2421F01564;
-	Sat, 12 Dec 2026 23:02:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797116547;
-	bh=vdGvdtOB6mhtPvHJW6ywrvQTNO4S86XuoJPGRHwVrnM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=b30e7OV99z5m2BgKb6NTseqCQT2H+e1kIkGR9S/9ve5jRgtDiJsQa5y1ResoVcBkM
-	 eoUnOfHg2iawxk62EEtX32MKXg6HVxZsIUOLT8NPHulQ+0u/KVrRAcSB+eL4N4yjKk
-	 Ef3ANrzeJiCwsZQRD+9LikUAg8+LgS+W1r7QtdKAtkCsXk2Uh8g2kCXKCRLvnS9wZY
-	 Dqskn/HtdknOVP2Hv33pjfVcWCHG9O9HOsSEgMhf88s77G5g7nBDZ0oSc7o5F3XCVo
-	 pzfQU5mBszIDClpUmiAZAiYnYe6xGqehah4qa20FHXYMseKujjnkIkGqBMJM70VzP1
-	 oNMi9mx2DuHKA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 77C8A53106;
-	Sat, 12 Dec 2026 23:02:25 +0000 (UTC)
-From: Zhengyi Zhang via B4 Relay <devnull+zhang.zhengyi.b1.s.mail.nagoya-u.ac.jp@kernel.org>
-Date: Sun, 13 Dec 2026 08:02:19 +0900
-Subject: [PATCH 1/2] uprobes/x86: Emulate ENDBR as NOP
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1742606A31D
+	for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 01:49:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1742606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NV/58sLi
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-389b2887035so2317207eec.1
+        for <linux-kselftest@vger.kernel.org>; Sat, 12 Dec 2026 17:49:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797126552; x=1797731352; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vifg+QaksFcXcz6N6T5W0ifGyr2dPOrdE6gm0MxNktc=;
+        b=NV/58sLixbBoRM6wddXUJ6k8UigQbuvi+xqcKiCFM7osazesXD/o7kOPQZO1pTrFZi
+         32+xZBlQkuy71FKuZDGC3529WwMiMSmd8hFEiOf+2jVO+6ZNFppt69Z5AlyoImFj6VbH
+         rOtE9R7hZKnmT/uNZ1s/oR+o5HeLX+9VvtBY1KaI9BTLfM671yhxLSyY+5GmDXc6n+D+
+         +2pdRTIroaM78v/0C+j7SAT7sD9WB+YlSqE2OsBcOPzNVkn3PXv0Pt4WOSx+h6EneJQc
+         AIagMN1Cr/UDHQVEibhv7IxTexFweY9OUhg5rGGOpu+tWh5o2dKxfG15fRBgdT65jIzo
+         5yPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797126552; x=1797731352;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vifg+QaksFcXcz6N6T5W0ifGyr2dPOrdE6gm0MxNktc=;
+        b=E+IyNv5fPWvm49O3Xi1gRub8y3iT2lPripcADJcJ1G+4Y9ivCi0dSp/luJrhd4EoRX
+         krVQde6da2X+z/0ya6FtNcq0hhxJ65RP0Hx+68SsRooKZVICqwKTFo6YmEK+5I941tuk
+         J0Crx25dDNGOTlF8vKGgXYRL7Xny8SJDVLuztLJE0LETyX+9VvUufdcnJ6A2kQPbMaiB
+         NEfag8m5v8CiSu1n/BksUGJxBE5I+MiXJe4LGFKNL/SJdQ+LmIu8Go1ojTMv6KtIwuZh
+         1aG6lNHrCxQTKEI4D5jAy6jXvPFWrLOsiERJQpoW4xAyJ0w5AEZRro/lrcMLvhZCm1zV
+         tS6A==
+X-Forwarded-Encrypted: i=1; AL+hErEUXbhIJ8+OEW6iC8DDor/sjDSUND+5+hHT/DzRNMB1w3dpgKuxkGvZFM6PGcdvgpTK5u1gXAGdpZOnobx57xo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjceTgyx0ppa3feQXe51alYRJGZKDmyUs8UlEIVTNJyCWDXeLh
+	Wttk7jKOsxQ0TIYhUxwtQ7FOuOxHiPkfnchKnYqYrV4nUePJZ0sXK5F/
+X-Gm-Gg: AZFdTZe85wYy8C5H/ZCLLkolrBRSIIXNgD/Ykk/0DMvWrHlTSpm6WcdMzwM3KEChtM5
+	Dnlyjl6kl4M3cveanka3A1zkjwtgj+BTBpRgCozqWFGHedxummyxNbba8nYnD7F7owmuJwlP6lu
+	p2MUvvLT9FVFdFRxWyjs+0JF+Oo94ciUCrC/5sh8HKTYvKToDv6VvQeGzvwuB4QOlaXENUIIAMO
+	vzJv/SSVF+Q/XUzQGy7WRL6NjkdURu/bWsXnbMp+UThzs5Lt6WlLBSzYvmgFfFiLh6IzX9xcO3D
+	8TRR4GfeXuCagbz5nSGAN9sjM5ho3y9sSspEoJrJepQJZXL+gE1BP/AGuYk4yg2L65UMTp5c2vl
+	fWQB6nhRPa47ihj0H7Y2jD6lSKti6Is8yCP1JYDFoZLdhWr/1A/76kkAQHWbirifxad+VzRLQ2T
+	t4howCNngcDDxg307IJrH+N37LrE7TCqPP52OClzpH8spqImOGT3Wyta30BekFUFotpczr0Xd5Z
+	0CODygraGKDPa8ZzFd/hywrOaEtwZxhaflJErlBsEOp4oZ+i8jDfoUAfJHhdnfqU7UqPU3MAtJF
+	UGG30POiySJ8We0Wlr9LTgTxkzYveytpKmGD1gdYdRMe9MdPOAFSjh6rSqSUAcYZ4dEyzoHk4Tu
+	Z+V6zyvePVklcyrq6i0V5sWA=
+X-Received: by 2002:a05:7300:2215:b0:376:37a2:87f3 with SMTP id 5a478bee46e88-389fc98155amr2589361eec.31.1797126551670;
+        Sat, 12 Dec 2026 17:49:11 -0800 (PST)
+Received: from DELL.taile6251f.ts.net ([61.39.199.202])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d1csm13270784eec.1.2026.12.12.17.49.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 17:49:11 -0800 (PST)
+From: Beomseok Kim <dilddream31@gmail.com>
+To: mic@digikod.net,
+	edumazet@kernel.org
+Cc: Beomseok Kim <dilddream31@gmail.com>,
+	Matthieu Buffet <matthieu@buffet.re>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v1 0/2] landlock: Fix UDP autobind check/use race
+Date: Sun, 13 Dec 2026 10:48:08 +0900
+Message-ID: <20261213014811.637568-1-dilddream31@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -82,125 +110,61 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-uprobe-endbr-v1-1-fc7927b91c41@s.mail.nagoya-u.ac.jp>
-References: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
-In-Reply-To: <20261213-uprobe-endbr-v1-0-fc7927b91c41@s.mail.nagoya-u.ac.jp>
-To: Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
- Peter Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
- Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797116544; l=3353;
- i=zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp; s=20261213;
- h=from:subject:message-id;
- bh=WEIoX6Nz6TanKT0Uqyo61HUawhQQyNMNKbrHeF/TQg8=;
- b=43WsqO6TROGQluRZHKy5x9ntgP8+Rnc6cUp3xtaeawPBUgK31OMfKK5oEdiBK6WhRsZfOTCSe
- Aon5Qjd3vYdBhsVo33gaBy8qrXsONM8sK4jA3cEu4gPNr5sBu25vS+8
-X-Developer-Key: i=zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp; a=ed25519;
- pk=aKfDhjcFRLCdA0l1j8nexj59aNDwIexoZawys+SGsOM=
-X-Endpoint-Received: by B4 Relay for
- zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp/20261213 with auth_id=1858
-X-Original-From: Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
-Reply-To: zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
+This is the Landlock UDP autobind check/use race fix I previously sent to
+security@; as agreed there, I'm posting it on the list.
 
-With -fcf-protection, which Fedora and Ubuntu build their packages with,
-most functions start with ENDBR64, so a uprobe on a function entry lands
-on it. branch_setup_xol_ops() does not handle ENDBR, so every hit
-single-steps it out of line and takes a second trap.
+Landlock predicts a UDP socket's implicit bind(0) from its socket_sendmsg
+and socket_connect hooks by reading inet_num, but that prediction is not
+atomic with the autobind: a task sharing the socket can clear an unpinned
+local port with connect(AF_UNSPEC) between the check and the bind, so the
+send path then autobinds a fresh ephemeral port with no Landlock check.
+inet_splice_eof() autobinds without going through socket_sendmsg at all.
 
-User space IBT is not supported, so ENDBR executes as a NOP there.
-Emulate it as one, like the NOPs handled since commit 610f6e14c29d
-("uprobes/x86: Add support to emulate NOP instructions"). Commit
-e7ed9d9bd037 ("uprobes/x86: Emulate push insns for uprobe on x86") made
-entry probes cheap for functions starting with "push %rbp"; with ENDBR64
-in front of the push, that no longer applies.
+Patch 1 adds a socket_autobind LSM hook, called from inet_autobind() under
+the socket lock immediately before ->get_port(), and moves Landlock's
+check there: it is then atomic with the bind and covers every autobind
+path (sendmsg, connect to a remote peer, and splice) in one place.
+inet_autobind()'s callers propagate the hook's error (e.g. -EACCES).
+Patch 2 adds a regression test that fails without patch 1.
 
-Check for ENDBR here rather than in insn_is_nop(), which is also used
-for kernel text, where ENDBR matters. If user space IBT is ever
-supported, uprobes must not put INT3 on ENDBR in IBT-enabled tasks; the
-comment notes this.
+One point I'd leave to your judgement: inet_splice_eof() returns void (as
+does the whole ->splice_eof chain), so on the splice path a denied
+autobind is still enforced -- the port is never bound -- but the error
+cannot be surfaced to userspace.  Returning it would mean turning that
+chain into an int return, which seemed out of scope for this fix.
 
-trig-uprobe-endbr and trig-uretprobe-endbr (next patch), M/s, KVM guest
-on an i5-1240P host:
+Based on mainline commit c7e6e95444f8.  Built and tested locally; the
+selftest passes with the patch applied.
 
-                    before   after
-  uprobe-endbr        0.38    3.15
-  uprobe-nop          3.12    3.15
-  uretprobe-endbr     0.34    2.03
-  uretprobe-nop       2.02    2.03
+Beomseok Kim (2):
+  landlock: Add socket_autobind LSM hook to fix UDP autobind race
+  selftests/landlock: Add UDP autobind race regression test
 
-On the bare-metal host (Linux 6.12, unpatched), uprobe-endbr runs at
-0.90 M/s against 2.79 M/s for uprobe-nop.
+ include/linux/lsm_hook_defs.h               |   1 +
+ include/linux/security.h                    |   6 +
+ net/ipv4/af_inet.c                          |  38 +++-
+ security/landlock/net.c                     |  62 +++----
+ security/security.c                         |  15 ++
+ tools/testing/selftests/landlock/net_test.c | 195 ++++++++++++++++++++
+ 6 files changed, 268 insertions(+), 49 deletions(-)
 
-Signed-off-by: Zhengyi Zhang <zhang.zhengyi.b1@s.mail.nagoya-u.ac.jp>
----
- arch/x86/kernel/uprobes.c | 30 +++++++++++++++++++++++++++++-
- 1 file changed, 29 insertions(+), 1 deletion(-)
-
-diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
-index fc07bcd0f4627c7bd32bf32155dedeb9617e5114..7c2d8bb81573f389d83e3ad6a2ff2dc48ae6a1e3 100644
---- a/arch/x86/kernel/uprobes.c
-+++ b/arch/x86/kernel/uprobes.c
-@@ -1484,13 +1484,41 @@ static const struct uprobe_xol_ops push_xol_ops = {
- 	.emulate  = push_emulate_op,
- };
- 
-+/*
-+ * ENDBR64 (f3 0f 1e fa) and ENDBR32 (f3 0f 1e fb) have an effect only when
-+ * indirect branch tracking is enabled for the task, which the kernel does not
-+ * support for user space; until then they execute as NOPs. Code built with
-+ * -fcf-protection starts most functions with ENDBR, so this is where function
-+ * entry uprobes land. Emulate it like a NOP rather than single-stepping it out
-+ * of line.
-+ *
-+ * If user space IBT is ever supported, a uprobe must not replace ENDBR with
-+ * INT3 in an IBT-enabled task (an indirect branch would raise #CP before the
-+ * uprobe runs), so this needs to be revisited then.
-+ */
-+static bool insn_is_endbr(struct insn *insn)
-+{
-+	/*
-+	 * Match the decoded fields, not the four raw bytes: a compare against
-+	 * the 0xfa1e0ff3 immediate would put an ENDBR64 into kernel text.
-+	 */
-+	return insn->length == 4 &&
-+	       insn->prefixes.nbytes == 1 &&
-+	       insn->prefixes.bytes[0] == 0xf3 &&
-+	       insn->opcode.nbytes == 2 &&
-+	       OPCODE1(insn) == 0x0f &&
-+	       OPCODE2(insn) == 0x1e &&
-+	       insn->modrm.nbytes == 1 &&
-+	       (insn->modrm.value == 0xfa || insn->modrm.value == 0xfb);
-+}
-+
- /* Returns -ENOSYS if branch_xol_ops doesn't handle this insn */
- static int branch_setup_xol_ops(struct arch_uprobe *auprobe, struct insn *insn)
- {
- 	u8 opc1 = OPCODE1(insn);
- 	insn_byte_t p;
- 
--	if (insn_is_nop(insn))
-+	if (insn_is_nop(insn) || insn_is_endbr(insn))
- 		goto setup;
- 
- 	switch (opc1) {
-
+Cc: Matthieu Buffet <matthieu@buffet.re>
+Cc: Günther Noack <gnoack@google.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Serge E. Hallyn <serge@hallyn.com>
+Cc: David S. Miller <davem@davemloft.net>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Cc: Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: linux-security-module@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: netdev@vger.kernel.org
+Cc: linux-kselftest@vger.kernel.org
 -- 
-2.47.3
-
+2.56.1
 
