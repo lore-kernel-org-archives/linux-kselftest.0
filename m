@@ -1,105 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797159036;
-	b=45jI5wNKJL7Ju55YweKTxGZgcqedOG0lXIFU/uDA3pqVMG/udcThLqcAGhV+C+f2S2ks
-	 lZ8Bi5QCIOUBHKfv/EcuJK8snqjYTIQ3XQ51YlySuHOmQQtMo6kKzsqLaRwLJ+OB2f7D0
-	 AtRpoeL2E/ORF1/wnsLyepcVeSKG4pWcx//ttsZAmdNdigBftLurwjVE7QpaMPZH8XQ2q
-	 W3RyjscuiRpOmjJZ2Q73KzmHE2VOcCx8F6o20dTMsrIQYr0hAvG8ygQEjw1XaY/+PpXcN
-	 kzpnKJ9KvCUzGmgFtB2iJGoAnq6JTOWrjMir+I+JH7Z0FVm6Jdi0e0LSoSppnUnMihA==
+	t=1797160390;
+	b=aioNVomDJf/r+DDf/07/sJdym/pESuXVRfBQ7VUaFUmlBLWAjFZ5XYnkdZKnN1HNwFgf
+	 qOvMGKexo0vIO1pnUm8ydV2QW+GdsJ4KbL5w4AHXhypxUkfsS5idH9DJ2cwLysqV9m5Rn
+	 UAql8XNbRfJVwEDb0QtClENV4789rm0Kf2QG1Od95ZBBmxKmcN2G5TWZl2yE9OE8PBMbF
+	 q7o9SrsV53zIuwLNDzS0FUDArlbFFemtguKkCwrGRrBBoIrZWyMlLegLeQqI2qxJyvjBk
+	 aB56iIzMEeQ5P3ZCeVqK52n2VS4jLJaJhw4W0H1M4VWFFm2vIewOnzF8xe6tT2Noq2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797159036;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ny1KoLWfngdABzaSRO6lOXdMInARs1w2YVowzN8rvYU=;
-	b=t7DOV8KmP7r9NvgpYcwBzVDHHE4y5Ev7dOUxZ4Y6kvrx1xxvsDSqDTMD49TcsOxxNHGL
-	 LYZ3lVqDREZB3KqzJQ1bkG7ICgDz/T1UOc6//v5Axclxu5s9Q/KFUg6uA+ZJ8SPUvg6ce
-	 qk2TCipsCnzD+G+4dmDhVLwZ6HA1/JHFBsqWsRTv8FBZ42xgPajZCKfI+l3uVAjECe17A
-	 Hz8jIilQ5BIp1TH+IzH6N66EMbAHBSV9B/m1N323xu+CVoiLQLBaLaSS/JHT3dVcvrqQZ
-	 6AENVpxb6CbN24PRNy4LhXjNjLjTO0TyFKDtfNNzTs/onnNsHTJgfUto6d/VYnk4+MQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797160390;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=/z6Qq8VORUWkobvNXwR5w6XIS1R1RNE8zkb5cgqd92c=;
+	b=kqGeNoDoai94rzrzRCnHA27miMMy4dzEIlHceYfGCcuVbYwfY938ncWsGtM+z1VOZWkN
+	 yMg0IynhUxTJWQvPccLSL4lrU3VJ1YsJc0/BVMvQGon5vgwp478w7Lv78pwAYOnxmE91d
+	 HSweJ+Jpq/gZUVne4KjqnjRShPQnbkJQAJkPlh+OOivIhOp80XyEjqDhjfvLCRMuUBAv0
+	 P4pD60o2Te8wIULjIeuEsqRi2dtaF+ghsYKMRs310oPAYeA3Gmp9mkQs3ugofHjGgzgLE
+	 WPk2X1P5W01iEHP2z+6lccZaRPiUWftmfc5KoEyQpxFGuzSoct8aV+R9/4ZmM4P9Zbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O+LYn1lN;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALwA30Fg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64F42606A327
-	for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 10:50:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64F42606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9368606A32E;
+	Sun, 13 Dec 2026 11:13:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O+LYn1lN
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1b8d16c31so121674a12.1
-        for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 02:50:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797159036; x=1797763836; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ny1KoLWfngdABzaSRO6lOXdMInARs1w2YVowzN8rvYU=;
-        b=O+LYn1lNY65dMtUsB0naBxKEGgLa1uxCLmFPBECP0O9S729H7BivrUiDQYMweTj4DA
-         qgx1cr6FZSMyhKCQ20VIlvuGKYaoEo5Kyp+v8hQifqLZ1GxnAMP/BoNoJqEEghJMKgXr
-         raJXQMt1hZ3BkoR7UWwFb7sgKNOUHL20uPAbR4NkjBIMfRhrx84K1fmPO6hFdDKPQtWj
-         tLpKZj06El790HW5FjApJcy3KCXuz3qCuuAq996cw1q7OcMgup0bQ1NrizaEoa5FYnmz
-         1v0BImyqLDrt7CiCLKprENSyK+YBQAi6s0LahLLQ7+sWonUVaw9ubX4XrowW5vXUrm4N
-         /gsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797159036; x=1797763836;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ny1KoLWfngdABzaSRO6lOXdMInARs1w2YVowzN8rvYU=;
-        b=juhvWcTpZZdhTfS/X5xVPz+9Y8C+OuZx6KLVGq88LloPakI1ffm4yz7rkDiyxAgKD+
-         xhIpdrSNwZRWRVDkv/4gaXnFtwsXWZ7lIrHbHcXnvdaEf0i7U2r5OLszTyRmy8FvUyTf
-         P/O4xS5JGTB2W1KHcVm52/yYgRFaEQSLmOTab2HMwLnyC8Cf4YDf8W0Eco9/4t3hIsPW
-         fdDkvO694DFP8nSzXFBGjGXJrOFIXpDM7O0on5vKyoSSTpdI6MCDzJYTs5gGOrA1IUxW
-         P5zS4PS6UfWvC50Opu1E94ub8E0wWHxaFLGTzXQ2GTGlPAsmfv3bYiURXLUNaaPc7f2l
-         8fLg==
-X-Forwarded-Encrypted: i=1; AL+hErEiw2KKbakMhE6rtHD5FlfrhXPHzXqjQUerNn7x4SltOJXXu7B6g6OaiTv8M34+ju8BPV1K3usDWCH3HVOQ9B8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8X1QF/C5UY29U4HehUFtIXNyt2jaSvETgQc+CAN1kudTTtLBia
-	pD7Ukc9J9fOwYQBcPbhAmzeMxvVwJTN/dEI1LU8yIYlgw4TGU1hS0ksX
-X-Gm-Gg: AZFdTZcp3HWqkczG9KEfp8v2AShWARkQ3XIU43hJTru5CQ/uEZ+z+Mh2Xam8lOG4H/U
-	9ItCH9i2s6RXR9T4fzPYKZMp9Ox3timtQWHL9C9RBIb++2ZNgYBCaqt7why6R88Th7JFJKgkJx/
-	TheeMlM46oqTT4lK63g8vCyJxm0KQA+XVB0CqU7lUmPhUYIprYuw25chks//CFZhx6hk05FRdA/
-	jZ61cUoVy8CRPA8yezcoCJgySuT56MZw1rPOckoXsUCllPdw0s5F7YIsPuxM7O5zdCA74Ch0gx8
-	A16eQivd6O+fY+Wqw75T4bQ2rgjjP7u8emgiEwCPJg00esTbRgjC40LNDvfMGtfQ7NjqFdgZbWM
-	3vfo9BTseUVc45gJ//4nSw/iTM4nuOrxt0WMHTJhHAGZiss1yBXQ4AsJZGmOaBoEGqSwgxDg11u
-	Pt0dWkBMsziBnTXckF5QMLrNQ96/C9nlneBgr9ZTP904OyCpKTWPB4vSujusl6Kf+YvXPj2Ouv3
-	GtDu5IOZDORfz9VUk2kmgmynkUF3jUGKW+d368G19SnJ//RSI5gI2morqJ+m2hz7h9yPyII22d8
-	pastCRh3ejcEwyYbJR/w+/OdJEuly56AOUwpO+0xwG7blhfq2gQ=
-X-Received: by 2002:a05:6a20:e211:b0:40a:5649:4ec5 with SMTP id adf61e73a8af0-422f4c75a8dmr2996308637.57.1797159035637;
-        Sun, 13 Dec 2026 02:50:35 -0800 (PST)
-Received: from localhost ([118.150.29.205])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbc011e6sm858134a12.30.2026.12.13.02.50.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:50:35 -0800 (PST)
-From: Kurt Lin <lylin1023@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Mina Almasry <almasrymina@google.com>,
-	Sayali Patil <sayalip@linux.ibm.com>,
-	Zi Yan <ziy@nvidia.com>,
-	Song Hu <husong@kylinos.cn>,
-	Li Wang <li.wang@linux.dev>,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] selftests/mm: wait only for the signalled writers in charge_reserved_hugetlb.sh
-Date: Sun, 13 Dec 2026 18:50:29 +0800
-Message-ID: <20261213105029.4146866-1-lylin1023@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261205-hugetlb-charge-multi-cgroup-v1-2-e88105afc12a@gmail.com>
-References: <20261205-hugetlb-charge-multi-cgroup-v1-2-e88105afc12a@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALwA30Fg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B25B1F01562;
+	Sun, 13 Dec 2026 11:13:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797160390;
+	bh=/z6Qq8VORUWkobvNXwR5w6XIS1R1RNE8zkb5cgqd92c=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=ALwA30FgqqD0NBOI4TvY91nM/9biltCqQCL1FWJ2+QJiuWe34rvKfE/RZTKVgESxQ
+	 uIJ3QNUSzFcYmFGw9YBpLXJM8sz6QF3YW1Kom3/on0WlkeurZdSCqGhdg+tFWtUFHl
+	 SD2CJ5xP0KUiUvziReqhelcP43mInIeW6ye4pxr2a68ey4BGJ3l7x+sDC2ikA2teFo
+	 WK0S3R1Hiuk09JsiR2nonO7LgYjvfsvaM/LxUVYV1OS8G57u/YNnq0N9Ikv9HF3Yq+
+	 Rild83rYFrzPeQs/GlvfgHO8T3gKTQn0uGz1VXv2fZdeVfS52HKo8lFzCY/DKnTvKr
+	 oJXhSC8qH/d4w==
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -109,77 +49,121 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 2/2] selftests/liveupdate: add seal-after-preserve
+ kexec test
+From: Mike Rapoport <rppt@kernel.org>
+To: Long Wei <longwei27@huawei.com>
+Cc: rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org, 
+ shuah@kernel.org, akpm@linux-foundation.org, linux-mm@kvack.org, 
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, hewenliang4@huawei.com
+In-Reply-To: <20261130023247.2728481-3-longwei27@huawei.com>
+References: <20261130023247.2728481-1-longwei27@huawei.com>
+ <20261130023247.2728481-3-longwei27@huawei.com>
+Date: Sun, 13 Dec 2026 13:13:01 +0200
+Message-Id: <179716038182.3624414.15183538167807587048.b4-review@b4>
+X-Mailer: b4 0.16.1-dev
 
-pgrep -f matches any command line that contains "write_to_hugetlbfs",
-so cleanup_hugetlb_memory() now waits forever while, say,
-"less write_to_hugetlbfs.c" is running.  killall --wait only waited for
-the processes it had signalled.
+Hi,
 
-pgrep -f also stops matching a writer as soon as exit_mm() has cleared
-its mm, before the writer has closed its files in /mnt/huge, so the
-following umount can race with the exiting writer.
+> Add luo_seal_after_preserve, a kexec test that preserves an unsealed
+> memfd, adds F_SEAL_GROW *after* the preserve (which used to be silently
+> lost across the handover), and verifies after the kexec reboot that
+> both the data and the seal survived.
+> 
+> The test creates its own memfd instead of using the
+> create_and_preserve_memfd() helper because the helper creates the memfd
+> without MFD_ALLOW_SEALING, which makes it unsealable forever.  It is
+> registered in TEST_GEN_PROGS_EXTENDED and TEST_NAMES so it runs in the
+> vmtest CI.
+> 
+> Signed-off-by: Long Wei <longwei27@huawei.com>
+> ---
+>  tools/testing/selftests/liveupdate/Makefile   |   1 +
+>  .../liveupdate/luo_seal_after_preserve.c      | 170 ++++++++++++++++++
+>  .../selftests/liveupdate/run-vmtests.sh       |   1 +
+>  3 files changed, 172 insertions(+)
+>  create mode 100644 tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
+>
+> diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testing/selftests/liveupdate/Makefile
+> index 634211c666521..03bb09bb98674 100644
+> --- a/tools/testing/selftests/liveupdate/Makefile
+> +++ b/tools/testing/selftests/liveupdate/Makefile
+> @@ -6,6 +6,7 @@ TEST_GEN_PROGS_EXTENDED += luo_kexec_simple
+>  TEST_GEN_PROGS_EXTENDED += luo_multi_session
+>  TEST_GEN_PROGS_EXTENDED += luo_stress_sessions
+>  TEST_GEN_PROGS_EXTENDED += luo_stress_files
+> +TEST_GEN_PROGS_EXTENDED += luo_seal_after_preserve
+>  
+>  TEST_FILES += do_kexec.sh
+>  
+> diff --git a/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
+> new file mode 100644
+> index 0000000000000..19239a55ca371
+> --- /dev/null
+> +++ b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
+> @@ -0,0 +1,170 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +
+> +/*
+> + * Copyright (c) 2026, Huawei.
+> + * Long Wei <longwei27@huawei.com>
+> + *
+> + * A selftest to validate that a seal added to a memfd with F_ADD_SEALS
+> + * after the memfd is preserved is transferred across a kexec reboot.
+> + *
+> + * Note: the create_and_preserve_memfd() helper cannot be used here because
+> + * it creates the memfd without MFD_ALLOW_SEALING, which makes the memfd
+> + * unsealable forever.
+> + */
+> +
+> +#include <errno.h>
+> +#include <fcntl.h>
+> +#include <stdio.h>
+> +#include <string.h>
+> +#include <sys/mman.h>
+> +#include <sys/syscall.h>
+> +#include <unistd.h>
+> +
+> +#include <libliveupdate.h>
+> +
+> +#ifndef F_ADD_SEALS
+> +#define F_ADD_SEALS 1033
+> +#endif
+> +#ifndef F_GET_SEALS
+> +#define F_GET_SEALS 1034
+> +#endif
+> +#ifndef F_SEAL_GROW
+> +#define F_SEAL_GROW 0x0004
+> +#endif
+> +#ifndef MFD_ALLOW_SEALING
+> +#define MFD_ALLOW_SEALING 0x0002U
+> +#endif
+> +
+> +/*
+> + * 32-bit architectures using the generic syscall table only have
+> + * __NR_fcntl64; 64-bit ones only have __NR_fcntl.
+> + */
+> +#ifdef __NR_fcntl64
+> +#define LUO_FCNTL_NR __NR_fcntl64
+> +#else
+> +#define LUO_FCNTL_NR __NR_fcntl
+> +#endif
 
-Take the writer pids with pidof once, signal them and poll them with
-kill -0 every 0.1 seconds, like killall --wait does once a second.
-killall is no longer used, so check for pidof instead.
+None of these fallbacks are needed. lib.mk builds selftests with
+-D_GNU_SOURCE, so <fcntl.h> already provides fcntl(), F_ADD_SEALS,
+F_GET_SEALS and F_SEAL_GROW, and <sys/mman.h> provides
+MFD_ALLOW_SEALING. Other selftests, such as drivers/dma-buf/udmabuf.c,
+just call fcntl(memfd, F_ADD_SEALS, ...).
 
-Found and tested with the help of an AI coding assistant.
+Please use the libc fcntl() wrapper and drop the #ifndef block and
+LUO_FCNTL_NR together with <sys/syscall.h>. libc already picks fcntl or
+fcntl64 as needed on 32-bit architectures, so the problem that v2 fixed
+goes away too.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20261205-hugetlb-charge-multi-cgroup-v1-0-e88105afc12a@gmail.com?part=2
-Signed-off-by: Kurt Lin <lylin1023@gmail.com>
----
-Andrew, this fixes "selftests/mm: don't use killall --wait in
-charge_reserved_hugetlb.sh" in mm-new; please fold it in, or keep it
-separate if you prefer.
-
-Tested in a QEMU x86_64 guest on mm-new 1bfff9916632e:
-
- - With a process whose command line contains write_to_hugetlbfs
-   running, the current cleanup loop was still waiting after 10 s;
-   with this patch it returns in under a second.
- - The exit_mm() window is real: polling /proc/<pid>/cmdline, all 40
-   SIGINTed writers had an empty cmdline while still holding their
-   files open, for up to ~230 us with 5 huge pages.  I could not turn
-   it into an actual umount -EBUSY, though, even with the writer
-   starved on a busy CPU.
- - charge_reserved_hugetlb.sh still passes with cgroup v1 and v2
-   (84 PASS), in about 62 s as before.
-
- tools/testing/selftests/mm/charge_reserved_hugetlb.sh | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-index ca84c353e28fe..913bf02e81027 100755
---- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-+++ b/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
-@@ -11,8 +11,8 @@ if [[ $(id -u) -ne 0 ]]; then
-   exit $ksft_skip
- fi
- 
--if ! command -v killall >/dev/null 2>&1; then
--  echo "killall not available. Skipping..."
-+if ! command -v pidof >/dev/null 2>&1; then
-+  echo "pidof not available. Skipping..."
-   exit $ksft_skip
- fi
- 
-@@ -284,10 +284,11 @@ function write_hugetlbfs_and_get_usage() {
- function cleanup_hugetlb_memory() {
-   set +e
-   local cgroup
--  if [[ "$(pgrep -f write_to_hugetlbfs)" != "" ]]; then
-+  local pids=$(pidof write_to_hugetlbfs)
-+  if [[ "$pids" != "" ]]; then
-     echo killing write_to_hugetlbfs
--    killall -2 write_to_hugetlbfs
--    while pgrep -f write_to_hugetlbfs > /dev/null; do
-+    kill -2 $pids
-+    while kill -0 $pids 2> /dev/null; do
-       sleep 0.1
-     done
-     for cgroup in "$@"; do
 -- 
-2.56.1
+Sincerely yours,
+Mike.
 
