@@ -1,58 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238341;
-	b=Yqp+cocYNNHk7uTpmeDR776DinNLFFWqJWiecUSz5RZ9LEeiASMd8euhNuKh+XkPmWle
-	 HvESQ+bQo/963IU41faxeY3iq8hvuMiMljnhiGLDD5PhKlRXP9YY6jslj8Md8CfTfmAiw
-	 Fntnh6wPTEGVOKNuaswLo9Re5csPVNJh2vDjOUNHkcNkaiH7QSrI2sS0Eax/9A/ye/gYb
-	 SMdpxxY272eQUcJhxxBHjUPUg0xHajKOl+j/Ksj1vYb+N+osMCkrtFGuURl7RLPZQJ6jG
-	 WAj8we2zb7JrlWS7jtHJQBd/WW2Ec1csqOrjLHTCkGa10IPAzOdxwvcPLv9SKWc8eMw==
+	t=1797238838;
+	b=Bp/I5Nb37eEnPHxbArooXCZ61mvxJqFkev5Ew0XdQu6kJE1H7mbeREVfFwkeKa1pJ3pI
+	 PYhxwuwr3sCiA8R7c/ZwrZHW5XfEtxPL3l5gFI5RCTkJmO7073cG4Z+9VbMcL2TbmpEuL
+	 XVcQ8IshAPS46OcP41n0S2bIAiuTB12Pvgr7p8hdLAFJCP7a4ocQ8Nq9jvGSt30ikmcKR
+	 IReM9sZbelbzpvrnwnDitX8HSIy0B/w41MSWGdYvJ3AS4EZX3Gy22IUmyHAopr5l5yGHq
+	 JEd2CVi7V5NodILuH/JVZ33WAwTPR6MDkFRiRBTInrnvt2rUMicGPzpw1fffldANNbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238341;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=j0rCrVZe+xMNhsd6yJgzaOmGHyoNXFpvdnC1J56IT3M=;
-	b=jogEXxPu7xidPpLE3LLJUaNoYdFcaeC2h/rctRQfdi/DOFMBTiRZUQ3AjZ5tzwQzXzHU
-	 KdcHVpgsprVtCycXjfk2G5I6qA+mwXmyNAJiym8dDQ1kh+B+vrId+Zupoi3POUEvibO1A
-	 +GXZ5jDOgvNXUmRcSSn7X6dv90jqsOYsVHe7sQLbZz0n4ouwBcG0O0enQrfwpR+2Ffqbt
-	 mfJG3Kc09ZQ8c6fPlrmZwUa2s78/TX+wqO00WTkDBINPOb7A3A0NgWN964r+z5GH7d3xJ
-	 s8ZJWtYfSEHSuXN6t5Vb/fcDcInJxRyWSvY+RdaWOucOLi0Z9Glfk8uty9SWH/gZ7aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238838;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 Content-Language:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fa0kqZ+2O3BN0koVC7P+U6WEUA21Bvh+ete5sSnQWNw=;
+	b=PM5IY4x/0klwKA7PQEoxp9NTgjnXXosE8by6cuEyRYhZP4AiSxuZzDRMcuQQWdDNhwe+
+	 sMB0IK4UurCLw5bnZNtGk0diFD7E31Oz3QKXPJlS1Iw1iEbHVxH5rjpEUoRPqL8tqJDA7
+	 WrIVyITpA16aumKStMx9ouwIVrghmOUqisJWY7TJ8/IrYJQZrrKwhHdDFMrs6eu7t+YZD
+	 gpTzuWYVK+zqGhdr7VDJAG+0rFcP/ejM18MVWhKxBJcC+V3zFjxcTh04TGE5Gs2yqJy7Y
+	 TlryoJ1EtP/tVjeyhvbh6/+LIXWj1ZL0pBK0a9GEmDBQx6k7/C3M4cn2nzjVBAphMsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apRrrPa4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EbTGcN1S;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EuaX5nDu;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AF00606A331;
-	Mon, 14 Dec 2026 08:52:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18296606A31D
+	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 09:00:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18296606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apRrrPa4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52E331F01563;
-	Mon, 14 Dec 2026 08:52:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797238340;
-	bh=j0rCrVZe+xMNhsd6yJgzaOmGHyoNXFpvdnC1J56IT3M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=apRrrPa4KjZJOU5kBjIMw0eFk/QUKv9QKX3bkRl5OxnWr6u4WFNp1DygCM9cOpLeQ
-	 zXuA/rRvftrdp2QVvfDU6cTCWVtvSl7PPuMVtx4SD3V3OQNNMA0YjOIP9T8rkZoscZ
-	 NhSVCFbORpXy8GV9l2lf8jrIpBLbJQt6UHBiRVWxNRYhxCvzTL8IX959SEpZaC/r/1
-	 0p0pDZwQjA66wWrLNbxFECQuaaFqR+VEyYY4bpyaRwUnHC7Ikagf5luHTrnI0MVC+B
-	 oaiFex6HxtnL19AZjLJY3mebaN8q1pAU0omsoavW8RFbGxQfpayKIKDKzX0XKQcpWf
-	 y6swzWI/yxomw==
-Date: Mon, 14 Dec 2026 10:52:14 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: "longwei (I)" <longwei27@huawei.com>
-Cc: pasha.tatashin@soleen.com, pratyush@kernel.org, shuah@kernel.org,
-	akpm@linux-foundation.org, linux-mm@kvack.org,
-	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, hewenliang4@huawei.com
-Subject: Re: [PATCH v2 1/2] mm: memfd_luo: pick up seals added after preserve
- at freeze
-Message-ID: <ax-uPmVcmqiNYUeP@kernel.org>
-References: <20261130023247.2728481-1-longwei27@huawei.com>
- <20261130023247.2728481-2-longwei27@huawei.com>
- <179716038181.3624414.4279812146678345240.b4-review@b4>
- <268789a4-4305-445a-991f-33c36ec09c1f@huawei.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EbTGcN1S;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EuaX5nDu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797238837;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fa0kqZ+2O3BN0koVC7P+U6WEUA21Bvh+ete5sSnQWNw=;
+	b=EbTGcN1S+oWyNWJXL1nXwa5ezBhiO49vfvfBs6HHgQtRGk/N0iYub8dT6c+jn4ZHAdnBLD
+	o+ndsIEL3hQtwvfURL19b3mOHQhPuNFkEW1A7F0sgjGIueYn9YTsH4FwfMulwW+JtD7lCx
+	SWrsDIWzZ0/gna3KI6J2TEZ793wp8zo=
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com
+ [209.85.216.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-78-y1qfcP8aPUmsu23lfjnX4A-1; Mon, 14 Dec 2026 09:00:35 +0000
+X-MC-Unique: y1qfcP8aPUmsu23lfjnX4A-1
+X-Mimecast-MFC-AGG-ID: y1qfcP8aPUmsu23lfjnX4A_1797238834
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b8b92e8480so1510475a91.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 01:00:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797238834; x=1797843634; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fa0kqZ+2O3BN0koVC7P+U6WEUA21Bvh+ete5sSnQWNw=;
+        b=EuaX5nDulbFtUtO8Ui95FXBam82RxkjMvuKzxf2j/CWBIrVV0w3VQf1BPgX1Mas1lN
+         6cmmnO8oWxNPk8YxYhvvJTdsE9sW5D2owwvi7ITAFN0E+m8+Pu+GFL9x3iIJ78fA35OI
+         9WX6I23dQvyLQAKzs0bUUvB0WupXUrNBQsLcVP+bkGgUVBXqMdex3bsNC4XulJ3wPqv2
+         LL8HR+67Z+TLs7m1YXRJBxQlFfG7689wtOs+QWRq8YM2D26l+eohOyulp9487PWx+ijg
+         KyQ+C722YIZhCwzByD4SwdQCZEq7HyhiTm9ol883QE2Cu33jAjO07zz2MzgQFnj/huD6
+         pp8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797238834; x=1797843634;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fa0kqZ+2O3BN0koVC7P+U6WEUA21Bvh+ete5sSnQWNw=;
+        b=1y18ZpZ3Mb9HluleK9NEHkTjIo+S62pGi3QjvSeICgMXzEPf0tty9Hycjk+5cvo1Cw
+         rXhT76wnmD8eu7Co8ueV8coW5GPiKiVIT1205YpRdQr8ulBhNdY10ToXboo76kLYUQsz
+         vkC92v+vDioEuV/sG6Aar8zEYRF/Ag/gbrijR+hsaN3k+ymvNEbMN1iloNcsetGOoFuV
+         h6iZVLTGJbaaj9Ew8Bc9h3VL+yrQLbnL3P5FtNr2TgHHbATHCNhC+HdOEEP6ExzYMWpO
+         UEg0nct415XIBpMjANbG869DCMPzmfjQLcR6vcBHwyzIckg+l5Edxzlsi2MANyTC6gwa
+         nz5g==
+X-Forwarded-Encrypted: i=1; AL+hErGBbRW9ZMFTBzQ+4DAV4jq0+rhLk+50C2AUdhNqbZwFqiVmjM10lOObT3wvdQjBiHWNFIyljt2w6OJ+TfhARQY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE479Kso7CFI6uBM/Rjkd1E4IdjOdrhmC55q6ffpXzEgFVTJl81
+	1xzS9gZ3ldzi6nXx8uTZ67sor+Bzzwu1y6xvBiMU2MHYKnek0t2WugZ1PjsDt+SxNudEiPpQglc
+	L9EcU3aKPJ9WTITqLdhOsPQCH5Y9yNsqcmxdZaE/9P2ZdW7XElj4XHzmJ1d0pgAThzcQHrw==
+X-Gm-Gg: AZFdTZcqUFfDXcswAlFEqwjyGfu/BwCvqJkTkzgV3v5NUgo5SWqgsV8b65Qa6UX/OYj
+	93J86RzlLOfZqiLKYYs7AmKxGdXsl9Qb4/SWHoug4qM5qjaJwWZLyJLvOYjIgwVeFRgBcnxYxtP
+	3azDw6f1VLKNuYO0KnkqPy8GPNERJR1DcRfD/QB/3H/TfDWbY+spyv4f3jcWSngw8RMqduliC+B
+	FJt5AXKGCMnHy5fW2x4SPRceeBMh0CdvV/nYAjwtHfL3lSZXS+D60vMZVz/d3cWidwOXl9h0Ltw
+	IQS0TVo62jYU/EoMTP14hsXzpn5Hgy6qwufDcqssWq4IINtieQBq2jxNJt/VF0r3XTrLschqOK+
+	3EXQH2B4tv5DKOuF1X27S4ONaeFciMiu525kXYLyM/nFtwlh8T6GCCBWWvonhJwtrmoy6
+X-Received: by 2002:a17:90b:3f0e:b0:3b5:b5f3:5300 with SMTP id 98e67ed59e1d1-3b8e05c038emr4948301a91.17.1797238833632;
+        Mon, 14 Dec 2026 01:00:33 -0800 (PST)
+X-Received: by 2002:a17:90b:3f0e:b0:3b5:b5f3:5300 with SMTP id 98e67ed59e1d1-3b8e05c038emr4948260a91.17.1797238832545;
+        Mon, 14 Dec 2026 01:00:32 -0800 (PST)
+Received: from [10.76.99.122] ([115.110.236.142])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d7b7dsm17128317a91.11.2026.12.14.01.00.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 01:00:31 -0800 (PST)
+Message-ID: <bae7b87d-5fde-41a6-9958-da166f6110e5@redhat.com>
+Date: Mon, 14 Dec 2026 14:30:26 +0530
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -62,27 +110,93 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <268789a4-4305-445a-991f-33c36ec09c1f@huawei.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] liveupdate: Check the ioctl number before reading the
+ user size
+Content-Language: en-US
+To: Chris Down <chris@chrisdown.name>, Mike Rapoport <rppt@kernel.org>,
+ Pratyush Yadav <pratyush@kernel.org>, pasha.tatashin@soleen.com
+Cc: Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
+ Pasha Tatashin <tatashin@kernel.org>, linux-kselftest@vger.kernel.org,
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-api@vger.kernel.org, kernel-team@meta.com
+References: <cover.1796710977.git.chris@chrisdown.name>
+ <ed2f5a38d7a7fb4adb21d1f74bf389ada90572e3.1796710977.git.chris@chrisdown.name>
+From: Mukesh Pilaniya <mpilaniy@redhat.com>
+In-Reply-To: <ed2f5a38d7a7fb4adb21d1f74bf389ada90572e3.1796710977.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 02:37:35PM +0800, longwei (I) wrote:
-> Hi Mike,
+On 08/12/26 11:53 am, Chris Down wrote:
+> luo_ioctl() and luo_session_ioctl() read the size from the first u32 of
+> the argument before they check that the command matches the op in its
+> table slot. So a command from another driver whose _IOC_NR() happens to
+> fall inside the table gets EFAULT when its argument is NULL or otherwise
+> unreadable, but according to liveupdate.h, this should be ENOTTY. For
+> example, with a NULL argument, TCGETS on /dev/liveupdate and _IO('T',
+> 0x40) on a session fd both fail with EFAULT.
 > 
-> Thanks for the review. I agree with your points below and will address
-> them if we keep the freeze-time re-sampling approach.
+> To fix this, let's look up the op and compare its ioctl_num before
+> calling get_user(), as fwctl_fops_ioctl() already does.
 > 
-> However, Pasha suggested a different direction: disallow altering a memfd
-> (including F_ADD_SEALS) once it is preserved, which would make the
-> freeze-time re-sampling unnecessary and remove this class of corner cases
-> altogether. I've replied to him separately to clarify the exact scope and
-> errno. If we go that way, this patch would be replaced, and the points
-> below about the freeze path would no longer apply. I'll wait for your and
-> Pasha's input before respinning.
+> Fixes: 81cd25d263a1 ("liveupdate: luo_core: add user interface")
+> Fixes: 16cec0d26521 ("liveupdate: luo_session: add ioctls for file preservation")
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
 
-I agree with the direction Pasha suggested, let's continue the discussion
-on that subthread.
+> ---
+>  kernel/liveupdate/luo_core.c    | 7 ++++---
+>  kernel/liveupdate/luo_session.c | 7 ++++---
+>  2 files changed, 8 insertions(+), 6 deletions(-)
+> 
+> diff --git a/kernel/liveupdate/luo_core.c b/kernel/liveupdate/luo_core.c
+> index 34422b81beaf..0dc6c1c81c10 100644
+> --- a/kernel/liveupdate/luo_core.c
+> +++ b/kernel/liveupdate/luo_core.c
+> @@ -396,14 +396,15 @@ static long luo_ioctl(struct file *filep, unsigned int cmd, unsigned long arg)
+>  	if (nr - LIVEUPDATE_CMD_BASE >= ARRAY_SIZE(luo_ioctl_ops))
+>  		return -ENOIOCTLCMD;
+>  
+> +	op = &luo_ioctl_ops[nr - LIVEUPDATE_CMD_BASE];
+> +	if (op->ioctl_num != cmd)
+> +		return -ENOIOCTLCMD;
+> +
+>  	ucmd.ubuffer = (void __user *)arg;
+>  	err = get_user(ucmd.user_size, (u32 __user *)ucmd.ubuffer);
+>  	if (err)
+>  		return err;
+>  
+> -	op = &luo_ioctl_ops[nr - LIVEUPDATE_CMD_BASE];
+> -	if (op->ioctl_num != cmd)
+> -		return -ENOIOCTLCMD;
+>  	if (ucmd.user_size < op->min_size)
+>  		return -EINVAL;
+>  
+> diff --git a/kernel/liveupdate/luo_session.c b/kernel/liveupdate/luo_session.c
+> index 6ea2d3d36f70..42b70953ff92 100644
+> --- a/kernel/liveupdate/luo_session.c
+> +++ b/kernel/liveupdate/luo_session.c
+> @@ -416,14 +416,15 @@ static long luo_session_ioctl(struct file *filep, unsigned int cmd,
+>  	if ((nr - LIVEUPDATE_CMD_SESSION_BASE) >= ARRAY_SIZE(luo_session_ioctl_ops))
+>  		return -ENOIOCTLCMD;
+>  
+> +	op = &luo_session_ioctl_ops[nr - LIVEUPDATE_CMD_SESSION_BASE];
+> +	if (op->ioctl_num != cmd)
+> +		return -ENOIOCTLCMD;
+> +
+>  	ucmd.ubuffer = (void __user *)arg;
+>  	ret = get_user(ucmd.user_size, (u32 __user *)ucmd.ubuffer);
+>  	if (ret)
+>  		return ret;
+>  
+> -	op = &luo_session_ioctl_ops[nr - LIVEUPDATE_CMD_SESSION_BASE];
+> -	if (op->ioctl_num != cmd)
+> -		return -ENOIOCTLCMD;
+>  	if (!luo_ioctl_type_valid(session, op))
+>  		return -EINVAL;
+>  	if (ucmd.user_size < op->min_size)
 
 -- 
-Sincerely yours,
-Mike.
+Regards,
+Mukesh Pilaniya
+
