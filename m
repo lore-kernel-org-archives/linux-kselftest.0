@@ -1,118 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283428;
-	b=NEeRigD1mAER7PWmwHD3Nn7+xU/7qwacwFcf81PbuPZ+8DoCTkOErKu0t+ABhQ4AbXD7
-	 j9oZ3EHnthH+uzTUIh+2t0+/065qSbZcHmCn/Flj4C/YNH1JC4l+KsruQBRnkh9DlK56E
-	 9Wmi0KTMNRtcufvMchm0ktI2eDJXT72ilr+kUTm14TWQ/6UbdqePMFuTN+SC8bCAX+QQd
-	 rFBSv9REmSzIJ5BgbQe/opogGCBHDVcMG53A7a+e0bQJ4wBRECj97fqxpdURQKADPCap7
-	 JVRLLP+O0xSrkPIi7/rKvR1/etBo7ckvzsQdbufeb8VrZhUVfY4lmj6ji3DpZ9YhI5A==
+	t=1797283833;
+	b=knqqj2CGp+hETGqdSmEJOwdpNFi8uVtBR5GpfKEdtYTtI2IqSvzSOKIpdUVkXZa2hf9q
+	 mLrNvsVSk4OOiF6XljVY44lDR45ZE8RKFF6o9CfSskPUUXCO1VxEJdv9LFa+b/56KfdFu
+	 ztD+itmg/C25/7kQ+uWftvZGyFOjd2lSzDGW8suS8PUuSbXdtzmVXz4oM3nGUTMU5N4pM
+	 gxMrtgnC8kks7ncKwu7pB5YDo4DgmGXPi8XHrTOh4TrGOFn/XO26f93qz3OtGhObooiAl
+	 vR8Np6gRxFqinOlakPLPwTC4D7imxlENV5PNCuds8+A5wwOojddA5VIue1j5OvWQeUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283428;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RsvIZKnKtuHrFKhTaeXcMIjGS6DxdWIZV3HHvsbS5pY=;
-	b=qZoXK2yBmC5HWrv1deHQiy8eKiEbG+kYrV3D6yiX0j77APqXoRcwf6UlFIzDC2K+EgWz
-	 im5pkDeoRCcqz9gPSB7osEMAAdHav+Tk9UCtb33+D24OPsfsJWR1RzKJnI/J611QjqVEF
-	 FM7el/HHE+5TC4cdORkS3eZ0u6kFY8uDwSG7Pop/EXJSjO5NNZ/x8XbLP24VcoErKwlm3
-	 tTD7HqyfKfNCkS7J6xNnBC/oA0yMhU46koBW1bwdhmMulBv5YHmdPqKoDw0ORtWecC6at
-	 gx+WGE8xAzU4EajhQ1yXb7K7HKJlPX6EETD0us/BDf9yJGA3wazn7Kh4WSWXDoJ+gXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283833;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=cqQFkn7gdo04g6CUT+QuDUOilNS1xTGDgF1/T+zcrWk=;
+	b=MNzKpULeNerIwZwsa3C/DhpAPikyagA7aLwMYZlZ/dymUqp92fO5R9ZZQVYm+SlHDO7+
+	 9+vn1MSuq+kKwBX+RWplIfO5N0iQPHnuf3RFXfkxFNy0jxF6r9qq8n9ylX8Mx3CUg1qsA
+	 L4Dtnu8ri1oq5M9dN4kWnOcJ57et02mVOqXS/MEJLYf91HHaSa/jbBDq6MJDeTUGXcviv
+	 qxWdA2P0H3cZDmCy23S9yidixnP8vMjJ3buN0HbP4oosm609Ab2/Vn33Kzgzsc57Tfr1p
+	 CCFTReJImC0O2Hh/KREurgXyAvzvmga5fy0NoOATSU/k5JaME83nrSAGevI07UMpTyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ATKYwhhj;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=tZ492BDx;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkWHuwu2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8589F606A681
-	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 21:23:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8589F606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D3E606A31F;
+	Mon, 14 Dec 2026 21:30:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ATKYwhhj;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=tZ492BDx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797283426;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=RsvIZKnKtuHrFKhTaeXcMIjGS6DxdWIZV3HHvsbS5pY=;
-	b=ATKYwhhj6Ljj/kO4/0bjsemlK1ppOLdrFxlrLKE77yanZnoMZAv+gttliXAVg0U193XnUW
-	Hpwcor59Qk2RzFJiZlaTl7LiDoKftI92YoEKlm+BsQgpMwtFOc2fXqwaOeqeFHFSxvhNZe
-	qCbtxhsv4AulEsOw9y+gSoTR2btaUF0=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-50-Hk2LnziYPuq39H8pEcEdnw-1; Mon, 14 Dec 2026 21:23:42 +0000
-X-MC-Unique: Hk2LnziYPuq39H8pEcEdnw-1
-X-Mimecast-MFC-AGG-ID: Hk2LnziYPuq39H8pEcEdnw_1797283421
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-48e1d839ddaso21202f8f.3
-        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 13:23:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797283421; x=1797888221; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RsvIZKnKtuHrFKhTaeXcMIjGS6DxdWIZV3HHvsbS5pY=;
-        b=tZ492BDxWkk5AfRVPTTQgSpwXP0CnhXjyyylPX8qFSkup8DgWlS0Head0Js4YyrSc+
-         S3NGHsCBD8j6zJBCSe1RvfKnffXkbMWLsdpgEKfeNn3NG1qr7bBoBwlxggPj3Sn8BlLh
-         4fY8RbKtN598Lvs/AKReF98Zr8QYaDwoqlHARCOcccUKFIrKs4GMWlSbAFneCo8wKM7l
-         8ltbS3kcgInlLjxyv7aMGyFHpmv6IHxt1L+URmiGKcLbOIK4+jZr4V6T7CIkhOXZwY+/
-         Ll94qEy+IBRJI/4k6hsyKt8nXnFr3USBc8l9UgrciiVBff5+j2RGBjSts8I1rEtBBFIe
-         WBfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797283421; x=1797888221;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RsvIZKnKtuHrFKhTaeXcMIjGS6DxdWIZV3HHvsbS5pY=;
-        b=jqBjdlBEFZ1+eMW+Owvt241vKR0xS2K/Uibdcv3FFz+Ot0ItsiiqM5EZMFKTu9g6y+
-         NotMHGYSbmosJI9e74uQ33+REKasPgfLq5t7u5l+FWI1zLi77yVE1AgtVPWH3C3dp6q4
-         WUpCSOJeqe+xqgPupLTT79jHr4RQuuT9lvekFdUUeREYKVVsVFGGgbunM3aWpGHvp3le
-         577sS9Q9qvz1qrV60aJvI9tGe/VRqFWCYhOuBHpMHxcHe55tg6JZCoGMUvkdfJ/j0EWx
-         HRmIFUtTBSWd7KDgrTbwAneepZR4GMXWPFYFOw5337UN110kgB0WXDBn+T6fjgZjwR9m
-         1Fhg==
-X-Forwarded-Encrypted: i=1; AL+hErEcvmpG00LldX2f/qiLEcbrqhY0hVudzb636bcHVwLW24JEMW4FqzB/hb+1ZXQ28/O1C7zsl9nCaoBt+g8y9t8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGB4EK/3/0FFM+d1hi39b9e+f3/yiV+Y1EJsR+HCqI2jMiT9dpn
-	Hcq62Opv59jojNpzgI8UQ/sgzKz7+Dh0717joPMtHix7yEhfdUb/TN4UcUNAYEn8lnz2ZlH2to/
-	3KlUIc8LE3svfjK0AemiiF1t5jf0tipvv32eL1KNKaPOhxN/LcMrtZ5dGchmdAsuYZLAqAQ==
-X-Gm-Gg: AZFdTZe2KQsl6ic/TFx2Akf6rSBFSjlMdu+QflUKa7eJIHab4d0jiQwiy87tRGas78a
-	C7zBggo7Y2q9a0iN7t1geztP0yivT0IXH3Z/0yIazcBQAl3hYsTp56fP6tfjhV6/VjkNm1hUU+x
-	MgWyHB4u8ZYTNwMAZ/kyQD7wNOFQW52IPGWjHc+QjkZm79gD84wkw/eisF/AKKtwvmBktumE9HU
-	opxfAjuktqc5jAgP5AyUvu5rfjWuu87Xof3Qw2CHAb/fzbPQTg6TZN+/67aa9jQKPTZwHBSs8Po
-	ya/nl5EMZ7ThBkM7cV1FauJ7S3x0KQOjGERWwa5Wl8kKYg7f8t65LBDx5g8LScJmKuAVJpzOa6q
-	VZBsHf5UW7mBIFiJtXOhzdtDntXsIq79wNh4vQwHQTg==
-X-Received: by 2002:a5d:5f48:0:b0:4e9:1c8b:bcd7 with SMTP id ffacd0b85a97d-4e91dce5eaamr10925f8f.0.1797283420717;
-        Mon, 14 Dec 2026 13:23:40 -0800 (PST)
-X-Received: by 2002:a5d:5f48:0:b0:4e9:1c8b:bcd7 with SMTP id ffacd0b85a97d-4e91dce5eaamr10875f8f.0.1797283420010;
-        Mon, 14 Dec 2026 13:23:40 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e90186eba5sm585676f8f.6.2026.12.14.13.23.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:23:39 -0800 (PST)
-Date: Mon, 14 Dec 2026 16:23:35 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Sourav Panda <souravpanda@google.com>
-Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com,
-	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com,
-	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk,
-	brauner@kernel.org, iweiny@kernel.org, jack@suse.cz,
-	xuanzhuo@linux.alibaba.com, shuah@kernel.org, david@kernel.org,
-	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org,
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 4/7] virtio_pmem: add VIRTIO_PMEM_F_DISCARD
-Message-ID: <20261214162237-mutt-send-email-mst@kernel.org>
-References: <20261214030448.2826328-1-souravpanda@google.com>
- <20261214030448.2826328-5-souravpanda@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkWHuwu2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 205D71F00936;
+	Mon, 14 Dec 2026 21:30:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797283832;
+	bh=cqQFkn7gdo04g6CUT+QuDUOilNS1xTGDgF1/T+zcrWk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YkWHuwu2Hb4tu2FgvKQ56TPiU5ucmxL51ooLofJzijuCx4ScKcttwM9uquUvR8KBO
+	 A7J0XlbP95Xv/FQ1YvmHch+DqaCrJ/XWxbaCWHuFhCcl690MMKBT/qtWMpTxyBgt6r
+	 142gCCJCpa5MoyJJPvpv8zKybCawQ181IbZScFF/xcvdu041OBsBhFOPjFaasF4kjs
+	 sASJONMWLGohL5ZwMfGTbQuNp0epJrH59nDgl2lxAItNEttd6ZtPnhwIuqaFbd8oMy
+	 h3uwQmcnSHB7WbzWpU2p8JeK8a0cbhal0PIJpJ+bnGKn7BvdC6job5LRWoiZ97kJLK
+	 gDuY7NyUpFsSQ==
+Subject: Re: [PATCH net-next V6 RESEND 3/7] net/mlx5e: SHAMPO: Flush session
+ on PSP mismatch
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, aleksandr.loktionov@intel.com, alazar@nvidia.com,
+ bjorn@kernel.org, borisp@nvidia.com, cjubran@nvidia.com, cratiu@nvidia.com,
+ daniel.zahka@gmail.com, dtatulea@nvidia.com, gal@nvidia.com, leon@kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-rdma@vger.kernel.org, maciej.fijalkowski@intel.com, mbloch@nvidia.com,
+ narcisav.kernel@gmail.com, petrm@nvidia.com, saeedm@nvidia.com,
+ shuah@kernel.org, skhan@linuxfoundation.org, horms@kernel.org,
+ sdf@fomichev.me, sdf.kernel@gmail.com, willemdebruijn.kernel@gmail.com,
+ witu@nvidia.com
+Date: Mon, 14 Dec 2026 21:30:30 +0000
+Message-ID: <179728383064.3136.4703103439390622466@kernel.org>
+In-Reply-To: <20261210195717.2766996-4-tariqt@nvidia.com>
+References: <20261210195717.2766996-4-tariqt@nvidia.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -122,341 +71,107 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214030448.2826328-5-souravpanda@google.com>
 
-On Mon, Dec 14, 2026 at 03:04:45AM +0000, Sourav Panda wrote:
-> A virtio-pmem guest can ask the host to flush the region, but it cannot
-> tell the host that part of the region is no longer needed.  The host has
-> to preserve every page the guest ever touched for as long as the device
-> exists.
-> 
-> Add a discard request, negotiated with a new feature bit
-> VIRTIO_PMEM_F_DISCARD.  The device advertises two config fields:
-> discard_granularity, the alignment in bytes that offsets and lengths
-> must respect, and max_discard_extents, the number of extents it accepts
-> per request.  A request carries a count followed by {offset, len}
-> extents relative to the start of the region.  The device validates every
-> extent before it releases anything and completes the request once all
-> of them are released, after which the guest reads zeroes from those
-> ranges.  The status word, so far only zero or non-zero, gets named
-> values so the device can tell an invalid request from an I/O error.
-> 
-> The driver does not trust the advertised values.  A granularity that is
-> not a power of two or is smaller than PAGE_SIZE, or an extent count of
-> zero, turns the feature off, both when features are validated and when
-> the config is read again in probe.  A discard status the driver does not
-> know is treated as -EIO.  Flush is unchanged and still turns any non-zero
-> status into -EIO.
-> 
-> Discard requests go through virtio_pmem_submit() like flushes and are
-> serialized with them by flush_lock.  A call with more ranges than the
-> device accepts is split into several requests, so a failure part way
-> through leaves the earlier requests applied.
-> 
-> The request is installed as the discard operation of the nd_region, so
-> device-dax can use it in a later patch without knowing about virtio.
-> 
-> Signed-off-by: Sourav Panda <souravpanda@google.com>
-> ---
->  drivers/nvdimm/nd_virtio.c       | 81 +++++++++++++++++++++++++++++++-
->  drivers/nvdimm/virtio_pmem.c     | 31 ++++++++++++
->  drivers/nvdimm/virtio_pmem.h     |  5 ++
->  include/uapi/linux/virtio_pmem.h | 49 ++++++++++++++++++-
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Please note any changes to this file need to be
-accompanied by a virtio spec patch and sent to
-virtio TC mailing list.
+Low priority / nit picks for your consideration:
 
-We do not want feature bit conflicts, they are way too painful.
+- [Low] Concern: the commit message frames the patch as adding flush
+  conditions ("Flush SHAMPO session on PSP status change ... or on…
 
+--
 
->  4 files changed, 163 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/nvdimm/nd_virtio.c b/drivers/nvdimm/nd_virtio.c
-> index b99679611f5c8..1b13d68f2ca0c 100644
-> --- a/drivers/nvdimm/nd_virtio.c
-> +++ b/drivers/nvdimm/nd_virtio.c
-> @@ -38,7 +38,7 @@ static bool virtio_pmem_req_done(struct virtio_pmem_request *req)
->  
->  static void virtio_pmem_complete_err(struct virtio_pmem_request *req)
+net/mlx5e: SHAMPO: Flush session on PSP mismatch
+
+This commit flushes the current SHAMPO HW-GRO session when a packet's
+PSP status changes, or when its SPI or version differs from the
+session's. PSP packets that HW did not decapsulate are now flagged by
+mlx5e_accel_shampo_must_flush(). mlx5e_handle_rx_cqe_mpwrq_shampo()
+then flushes them instead of merging them.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
+> index c974cd73644f3..f8d4b5ed9d37c 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
+> @@ -106,8 +106,19 @@ static inline __be32 mlx5e_psp_get_spi(struct mlx5_cqe64 *cqe)
+>  static inline bool
+>  mlx5e_psp_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
 >  {
-> -	req->resp.ret = cpu_to_le32(1);
-> +	req->resp.ret = cpu_to_le32(VIRTIO_PMEM_RESP_TYPE_EIO);
->  	virtio_pmem_signal_done(req);
+> -	/* PSP packets cannot be merged. */
+> -	return !skb_ext_exist(skb, SKB_EXT_PSP) && !mlx5e_psp_is_rx_flow(cqe);
+> +	struct psp_skb_ext *pse = skb_ext_find(skb, SKB_EXT_PSP);
+> +	bool is_psp = mlx5e_psp_is_rx_flow(cqe);
+> +
+> +	if (likely(!is_psp && !pse))
+> +		return true;
+> +
+> +	/* No match on PSP status change (no crypto -> crypto or vice-versa). */
+> +	if (unlikely(is_psp != !!pse))
+> +		return false;
+> +
+> +	/* No match on security parameters change. */
+> +	return pse->spi == mlx5e_psp_get_spi(cqe) &&
+> +		pse->version == mlx5e_psp_get_version(cqe);
 >  }
+
+[Severity: Low]
+This isn't a bug, but could the commit message say more directly that
+mlx5e_psp_shampo_can_merge() no longer follows the "PSP packets cannot
+be merged" rule?
+
+With this hunk, two PSP CQEs with the same SPI and version can merge.
+The commit message describes the change like this:
+
+  Flush SHAMPO session on PSP status change (no PSP -> PSP or vice-versa)
+  or on SPI/version mismatch.
+
+That reads mostly as adding flush conditions. The fact that PSP packets
+can now be aggregated only comes through indirectly, in "sessions must
+be terminated when security parameters change".
+
+As far as I can tell, nothing changes at runtime with this commit.
+psp.c only programs MLX5E_ACCEL_FLOW_TAG_PROTO_PSP, so
+mlx5e_psp_is_decap() is never true. That means
+mlx5e_accel_shampo_must_flush() returns true for every PSP CQE.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> index 6362a4e352232..b35121ccc82a1 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+> @@ -2263,7 +2263,8 @@ static void mlx5e_handle_rx_cqe_mpwrq_shampo(struct mlx5e_rq *rq, struct mlx5_cq
 >  
-> @@ -128,7 +128,7 @@ void virtio_pmem_host_ack(struct virtqueue *vq)
->  	while ((req_data = virtqueue_get_buf(vq, &len)) != NULL) {
->  		virtio_pmem_clear_inflight(vpmem, req_data);
->  		virtio_pmem_wake_one_waiter(vpmem);
-> -		if (READ_ONCE(vpmem->broken))
-> +		if (READ_ONCE(vpmem->broken) || len < sizeof(req_data->resp))
->  			virtio_pmem_complete_err(req_data);
->  		else
->  			virtio_pmem_signal_done(req_data);
-> @@ -138,6 +138,22 @@ void virtio_pmem_host_ack(struct virtqueue *vq)
->  }
->  EXPORT_SYMBOL_GPL(virtio_pmem_host_ack);
->  
-> +/* Translate a VIRTIO_PMEM_RESP_TYPE_* wire status into an errno. */
-> +static int virtio_pmem_resp_to_errno(u32 ret)
-> +{
-> +	switch (ret) {
-> +	case VIRTIO_PMEM_RESP_TYPE_OK:
-> +		return 0;
-> +	case VIRTIO_PMEM_RESP_TYPE_EINVAL:
-> +		return -EINVAL;
-> +	case VIRTIO_PMEM_RESP_TYPE_ENOTSUP:
-> +		return -EOPNOTSUPP;
-> +	case VIRTIO_PMEM_RESP_TYPE_EIO:
-> +	default:
-> +		return -EIO;
-> +	}
-> +}
-> +
->  /*
->   * Submit one request buffer to the device and wait for the host to complete
->   * it.  Takes ownership of @req_data and drops the caller's kref before
-> @@ -282,6 +298,67 @@ static int virtio_pmem_flush(struct nd_region *nd_region)
->  	return status ? -EIO : 0;
->  }
->  
-> +struct virtio_pmem_discard_request {
-> +	struct virtio_pmem_request base;
-> +	struct virtio_pmem_discard_req dreq;
-> +};
-> +
-> +/* virtio_pmem_req_release() frees the allocation through &base */
-> +static_assert(offsetof(struct virtio_pmem_discard_request, base) == 0);
-> +
-> +/**
-> + * virtio_pmem_discard - ask the host to release the backing of ranges
-> + * @nd_region: region created by virtio_pmem_probe()
-> + * @ranges: physical address ranges (inclusive end), validated by
-> + *          nvdimm_discard()
-> + * @nr: number of ranges
-> + *
-> + * Sends the ranges in requests of at most vpmem->max_discard_extents
-> + * extents.  The host releases all extents of a request, or none if it
-> + * rejects one, before completing it; the ranges then read back as zeroes.
-> + * A failure leaves the requests sent before it applied.
-> + *
-> + * Return: 0 on success, -ENOMEM, or the error reported by the host.
-> + */
-> +int virtio_pmem_discard(struct nd_region *nd_region, const struct range *ranges,
-> +			unsigned int nr)
-> +{
-> +	struct virtio_device *vdev = nd_region->provider_data;
-> +	struct virtio_pmem *vpmem = vdev->priv;
-> +	struct virtio_pmem_discard_request *vreq;
-> +	unsigned int i, chunk;
-> +	u32 status;
-> +	int err;
-> +
-> +	for (; nr; ranges += chunk, nr -= chunk) {
-> +		chunk = min(nr, vpmem->max_discard_extents);
-> +		vreq = kzalloc(struct_size(vreq, dreq.extents, chunk),
-> +			       GFP_NOIO);
-> +		if (!vreq)
-> +			return -ENOMEM;
-> +
-> +		vreq->dreq.type = cpu_to_le32(VIRTIO_PMEM_REQ_TYPE_DISCARD);
-> +		vreq->dreq.count = cpu_to_le16(chunk);
-> +		for (i = 0; i < chunk; i++) {
-> +			vreq->dreq.extents[i].offset =
-> +				cpu_to_le64(ranges[i].start - vpmem->start);
-> +			vreq->dreq.extents[i].len =
-> +				cpu_to_le64(range_len(&ranges[i]));
-> +		}
-> +
-> +		err = virtio_pmem_submit(vpmem, &vreq->base, &vreq->dreq,
-> +					 struct_size(&vreq->dreq, extents,
-> +						     chunk), &status);
-> +		if (err)
-> +			return err;
-> +		err = virtio_pmem_resp_to_errno(status);
-> +		if (err)
-> +			return err;
-> +	}
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(virtio_pmem_discard);
-> +
->  static void virtio_pmem_flush_work(struct work_struct *work)
->  {
->  	struct virtio_pmem_flush_work *flush;
-> diff --git a/drivers/nvdimm/virtio_pmem.c b/drivers/nvdimm/virtio_pmem.c
-> index 3e06ff34c4afc..f654c4b0af283 100644
-> --- a/drivers/nvdimm/virtio_pmem.c
-> +++ b/drivers/nvdimm/virtio_pmem.c
-> @@ -45,9 +45,22 @@ static void virtio_pmem_del_vqs(struct virtio_pmem *vpmem)
->  	vpmem->req_vq = NULL;
->  }
->  
-> +/* Read the discard parameters; false if the device advertises unusable ones */
-> +static bool virtio_pmem_discard_config(struct virtio_device *vdev,
-> +				       u64 *granularity, u32 *max_extents)
-> +{
-> +	virtio_cread_le(vdev, struct virtio_pmem_config, discard_granularity,
-> +			granularity);
-> +	virtio_cread_le(vdev, struct virtio_pmem_config, max_discard_extents,
-> +			max_extents);
-> +	return nvdimm_discard_granularity_valid(*granularity) && *max_extents;
-> +}
-> +
->  static int virtio_pmem_validate(struct virtio_device *vdev)
->  {
->  	struct virtio_shm_region shm_reg;
-> +	u64 granularity;
-> +	u32 max_extents;
->  
->  	if (virtio_has_feature(vdev, VIRTIO_PMEM_F_SHMEM_REGION) &&
->  		!virtio_get_shm_region(vdev, &shm_reg, (u8)VIRTIO_PMEM_SHMEM_REGION_ID)
-> @@ -56,6 +69,13 @@ static int virtio_pmem_validate(struct virtio_device *vdev)
->  				VIRTIO_PMEM_SHMEM_REGION_ID);
->  		__virtio_clear_bit(vdev, VIRTIO_PMEM_F_SHMEM_REGION);
+>  	data_offset = wqe_offset & (page_size - 1);
+>  	page_idx = wqe_offset >> rq->mpwqe.page_shift;
+> -	if (unlikely(cqe_bcnt <= ETH_ZLEN + 2 * VLAN_HLEN)) {
+> +	if (unlikely(cqe_bcnt <= ETH_ZLEN + 2 * VLAN_HLEN ||
+> +		     mlx5e_accel_shampo_must_flush(cqe))) {
+>  		match = false;
+>  		flush = true;
 >  	}
-> +	if (virtio_has_feature(vdev, VIRTIO_PMEM_F_DISCARD) &&
-> +	    (!vdev->config->get ||
-> +	     !virtio_pmem_discard_config(vdev, &granularity, &max_extents))) {
-> +		dev_notice(&vdev->dev,
-> +			   "invalid discard config, disabling discard\n");
-> +		__virtio_clear_bit(vdev, VIRTIO_PMEM_F_DISCARD);
-> +	}
->  	return 0;
->  }
->  
-> @@ -66,6 +86,8 @@ static int virtio_pmem_probe(struct virtio_device *vdev)
->  	struct virtio_pmem *vpmem;
->  	struct resource res;
->  	struct virtio_shm_region shm_reg;
-> +	u64 granularity;
-> +	u32 max_extents;
->  	int err = 0;
->  
->  	if (!vdev->config->get) {
-> @@ -133,6 +155,14 @@ static int virtio_pmem_probe(struct virtio_device *vdev)
->  	}
->  
->  	ndr_desc.flush = async_pmem_flush;
-> +	/* The config is read again here, so it is checked again */
-> +	if (virtio_has_feature(vdev, VIRTIO_PMEM_F_DISCARD) &&
-> +	    virtio_pmem_discard_config(vdev, &granularity, &max_extents)) {
-> +		vpmem->max_discard_extents =
-> +			min_t(u32, max_extents, ND_DISCARD_MAX_RANGES);
-> +		ndr_desc.discard = virtio_pmem_discard;
-> +		ndr_desc.discard_granularity = granularity;
-> +	}
->  	ndr_desc.provider_data = vdev;
->  	set_bit(ND_REGION_PAGEMAP, &ndr_desc.flags);
->  	set_bit(ND_REGION_ASYNC, &ndr_desc.flags);
-> @@ -219,6 +249,7 @@ static int virtio_pmem_restore(struct virtio_device *vdev)
->  
->  static unsigned int features[] = {
->  	VIRTIO_PMEM_F_SHMEM_REGION,
-> +	VIRTIO_PMEM_F_DISCARD,
->  };
->  
->  static struct virtio_driver virtio_pmem_driver = {
-> diff --git a/drivers/nvdimm/virtio_pmem.h b/drivers/nvdimm/virtio_pmem.h
-> index 81082a4a215b3..82377a1ffe902 100644
-> --- a/drivers/nvdimm/virtio_pmem.h
-> +++ b/drivers/nvdimm/virtio_pmem.h
-> @@ -68,10 +68,15 @@ struct virtio_pmem {
->  	/* Memory region information */
->  	__u64 start;
->  	__u64 size;
-> +
-> +	/* Extents per discard request, set if VIRTIO_PMEM_F_DISCARD is used */
-> +	u32 max_discard_extents;
->  };
->  
->  void virtio_pmem_host_ack(struct virtqueue *vq);
->  void virtio_pmem_mark_broken(struct virtio_pmem *vpmem);
->  void virtio_pmem_drain(struct virtio_pmem *vpmem);
->  int async_pmem_flush(struct nd_region *nd_region, struct bio *bio);
-> +int virtio_pmem_discard(struct nd_region *nd_region, const struct range *ranges,
-> +			unsigned int nr);
->  #endif
-> diff --git a/include/uapi/linux/virtio_pmem.h b/include/uapi/linux/virtio_pmem.h
-> index ede4f3564977d..2698f7a7410a2 100644
-> --- a/include/uapi/linux/virtio_pmem.h
-> +++ b/include/uapi/linux/virtio_pmem.h
-> @@ -17,6 +17,11 @@
->  /* Feature bits */
->  /* guest physical address range will be indicated as shared memory region 0 */
->  #define VIRTIO_PMEM_F_SHMEM_REGION 0
-> +/*
-> + * Device supports VIRTIO_PMEM_REQ_TYPE_DISCARD: the guest can ask the host
-> + * to release the backing store of ranges of the pmem region.
-> + */
-> +#define VIRTIO_PMEM_F_DISCARD 1
->  
->  /* shmid of the shared memory region corresponding to the pmem */
->  #define VIRTIO_PMEM_SHMEM_REGION_ID 0
-> @@ -24,12 +29,29 @@
->  struct virtio_pmem_config {
->  	__le64 start;
->  	__le64 size;
-> +	/*
-> +	 * Valid when VIRTIO_PMEM_F_DISCARD is negotiated:
-> +	 * @discard_granularity: power-of-2 byte alignment (>= PAGE_SIZE) for
-> +	 *   discard extent offsets and lengths.
-> +	 * @max_discard_extents: maximum number of extents per discard request,
-> +	 *   1..65535 (virtio_pmem_discard_req.count is 16 bits wide).
-> +	 */
-> +	__le64 discard_granularity;
-> +	__le32 max_discard_extents;
-> +	__le32 reserved;
->  };
->  
->  #define VIRTIO_PMEM_REQ_TYPE_FLUSH      0
-> +#define VIRTIO_PMEM_REQ_TYPE_DISCARD    1
-> +
-> +/* Host return status (struct virtio_pmem_resp.ret) */
-> +#define VIRTIO_PMEM_RESP_TYPE_OK	0
-> +#define VIRTIO_PMEM_RESP_TYPE_EIO	1
-> +#define VIRTIO_PMEM_RESP_TYPE_EINVAL	2
-> +#define VIRTIO_PMEM_RESP_TYPE_ENOTSUP	3
->  
->  struct virtio_pmem_resp {
-> -	/* Host return status corresponding to flush request */
-> +	/* Host return status corresponding to the request */
->  	__le32 ret;
->  };
->  
-> @@ -38,4 +60,29 @@ struct virtio_pmem_req {
->  	__le32 type;
->  };
->  
-> +struct virtio_pmem_discard_extent {
-> +	/* byte offset relative to the start of the pmem region */
-> +	__le64 offset;
-> +	/* number of bytes, non-zero */
-> +	__le64 len;
-> +};
-> +
-> +/*
-> + * VIRTIO_PMEM_REQ_TYPE_DISCARD request.  Offsets and lengths must be
-> + * multiples of virtio_pmem_config.discard_granularity, and @count must be
-> + * in 1..virtio_pmem_config.max_discard_extents.  The device validates every
-> + * extent before releasing any backing store (e.g. fallocate(FALLOC_FL_PUNCH_HOLE)
-> + * on the host file) and only completes the request once all extents have
-> + * been released; subsequent guest reads of the ranges return zeroes.
-> + */
-> +struct virtio_pmem_discard_req {
-> +	/* VIRTIO_PMEM_REQ_TYPE_DISCARD */
-> +	__le32 type;
-> +	/* reserved, must be zero */
-> +	__le16 flags;
-> +	/* number of valid entries in @extents */
-> +	__le16 count;
-> +	struct virtio_pmem_discard_extent extents[];
-> +};
-> +
->  #endif
-> -- 
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
-> 
+
+Here match is set to false, so the match check is short-circuited and
+mlx5e_accel_shampo_can_merge() is never called for PSP packets:
+
+	if (*skb &&
+	    !(match &&
+	      mlx5e_hw_gro_skb_has_enough_space(*skb, data_bcnt, page_size) &&
+	      mlx5e_accel_shampo_can_merge(*skb, cqe))) {
+
+PSP merging only seems to start with the later patch "net/mlx5e: psp:
+Decapsulate RX PSP packets in HW".
+
+A smaller wording point is "they flush the current session and don't
+open a new one". In practice, the packet is still placed in
+rq->hw_gro_data->skb, and it is flushed at the end of the same
+mlx5e_handle_rx_cqe_mpwrq_shampo() call:
+
+	if (flush && rq->hw_gro_data->skb)
+		mlx5e_shampo_flush_skb(rq, cqe, match);
+
+So no later CQE can join it, and the statement holds in effect. Would
+it help to make both of these points explicit in the commit message?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210195717.2766996-1-tariqt%40nvidia.com
