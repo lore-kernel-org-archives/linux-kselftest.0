@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797250548;
-	b=K2nK92nBvOGnqOa8mZ5MvGfzHULfrHSWqrR1Cjkngegwgj42kKntyQE2y5dJqJI+03kD
-	 mvncES88wgjAdlaiRUoIZoPnXC5QZMVyDp6QnKQz5aOWKD/jO90+NjeNAUDfLeq4gaAet
-	 ZYh1zySvOU94me2sncYUA4eJnWxNGzOeoYsxuOE/dbnnzp2PW61xwaKb0uquzUf2yH09Y
-	 E2lZHPfPowwK9d+so2OUnBfxGMiHuJCWpr1xo6XO7o1AQHUEQVNdTTi2uSgImaGzgfhU3
-	 DBxC8zT77ZoNcR9AXf3llvp4CLTxHyoaPQHq5Ml+51Y4fuv+tPpt3VCjRhcwKnkGWwg==
+	t=1797250554;
+	b=IrijrI6Cq+pakWUqRSdUrOR5kXxp+2iQ5F9vudFq0Acnl6mkG/Spsgk3BTQKW5LjBQ31
+	 iKK4X0Ac2KQTVE7ARqubfnh94EYOfgjie9algNmHFuKrloiJ79TaRRqX05Sxge9gLalh4
+	 LEvJA9cTAMOHSOiMJR7Osjq2zgSIdiMQvYmpxtnw13FqSWb5VKjVoztDjQFC8fQnfTIFB
+	 PGevBYy/fxX9m8L2iRNpRRR9way6YSittJ6FA0rAmlIOQFgeh6bXjD8D2vOAMjgCYsGVl
+	 DOODE+YwoRWEp5agwHx89mppnO1bXvYARQMGq8gHV89DBTcQfzkbbTEJF5gtKihZhTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797250548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250554;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=c0QlbPdQygpccXaT2+Tqm8nqB5a3MIM9uhKoMl2h8Sg=;
-	b=GYQwwj0WiZAh7qvimstgRJZ4EJqfX2ZxZsGO6am9/M+gvBp45D0oY9XXmuRT6Tj8MbLr
-	 zMUd2m8VmUbAbcAoYQlHwudL3fIpljcXRyGCRHL6XT10xzWNf+V5Me8Qz4Lrb8OoiU2/c
-	 qnYpHpMu0Ab8ib/nNfyPLbmLZUldtluoTfChWyRcnTl9Z8shVHqgu5ZLggBev5eqPUalz
-	 TDOyGOGqjoOnIVKz1c65KgxUgkeerCWxYEDJghQChtjgU0xlBBWt4VxN9t2vt/hmSxbI7
-	 wOOLhir3j/Lrl62782BDxOl9NaQn8TgLKVekoSswfY1ZUkx/92JnfJ55Q7dMhjSf+Fg==
+	bh=0oa+4Jphcwfk/N8QPjYL8c2JBhtDzxc138HWvE3/7io=;
+	b=zIGA1HfhBbgdzZ0bwV6sLAC01LsRu5OIWenVarxA1tWdHefV2gkTbQPINXg22zmTk/ij
+	 inzlfzl95T7hagJWAZxnfAwj9BRwofax/Mdl3VDYvFU0fl59Cx4F7sBGfHMjM1GY2sFOl
+	 i0B//1BEO2blDu49wg5f9FSJ8wd3KeT5c26FMtr3Hyz1RMQi7cKiLBXXka66KXkex4VAJ
+	 UXow/lb1/Bi+wT9sGMrn6FOt25EGqj9HR+YBb3DFjuIbIIe2pXsn+sDmPQ0CSN384Zeon
+	 bTy1fmM0H5bhixtM29zQVDLIfTeA9DPyTh0TevuQ5QkurfVVNef7atcRwzAHQduIxZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=svPeuzyC;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1NgeqQI;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9FD606A31D
-	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 12:15:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A9FD606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DDB606A327
+	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 12:15:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57DDB606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=svPeuzyC
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso8513907eec.0
-        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 04:15:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1NgeqQI
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso1357892eec.1
+        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 04:15:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797250547; x=1797855347; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797250552; x=1797855352; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=c0QlbPdQygpccXaT2+Tqm8nqB5a3MIM9uhKoMl2h8Sg=;
-        b=svPeuzyCsU4v1O6SJvv7WAw/k06qiwEniSI3hONmCEJWKu46/3Zn/NXWPt3dWa1QHZ
-         9L/iWtZ6p2XtNyhg/2TyQz0e+wH8ZEos6wrHb+osywbzcNwJVV9OB9KkQBqF7wrddygC
-         VRr2zUYrLtfjvRwXT8FrlMtghj+ol+ikqjTZ+9bM6bRRuqYJE+6/rpvv+CZ755yBbYuj
-         C79fLZjrTC47MqynSsUvRjbJ2k9mKOExW5e3ph6Zby0KLvJl5ve7qpjw3qiG+wrhhMSo
-         EJHxt2cYT6OS4rktbEg6QbA5k9mFotozBEXe3Qmf581Rs1nV/trp+27zeFj9IEHjAhCu
-         pApw==
+        bh=0oa+4Jphcwfk/N8QPjYL8c2JBhtDzxc138HWvE3/7io=;
+        b=m1NgeqQI83eHmnnFSLBqdLp+9eTI5eM2aN6p4vwtaj60e7k4WFhcmnJHoCiSXToEBr
+         Yfbvy/NEchJfLtLD7ol4lTLH6MBLH8yttVYuTi3uV5iLWol/nsLZLglHk3tx7KMVhbDT
+         RwTFBoX3Wps2UuXmXi5Kbv6N5RtfPeesM9urgmqQ5GvQsSXvDjSLDAwhPdj7Ix8Svt+X
+         aAsllD1o9EE1YtHf45XOi2+3WNkkSo9ZTSZ6IwnaWCOWljXpU5uxCgk4DTctgZk4NR/7
+         z6pFBs/CnyexRaGGoWpEPIwpVjens4FLcptcZeFB5pU4Qd30O1yZSm/vO/aD4Ix+evUZ
+         bgKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797250547; x=1797855347;
+        d=1e100.net; s=20260707; t=1797250552; x=1797855352;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=c0QlbPdQygpccXaT2+Tqm8nqB5a3MIM9uhKoMl2h8Sg=;
-        b=qmuiSKF8gXdpi6x8d9Qjaxj0bkXLFkTydqm2YtoVATb6YgeE/N24RVEX2A6awdjPSz
-         7sX//efwJhTu68Y5CCA4ua+0WhZR1i/jTi+VWpoLdQ0UYZB31ocuOf4g1eyNgj20N98Q
-         vgd44vxOuTDpaD4zNhztVfyYeWDYfICmYE9lxvbLtw7CU2+35PuavZ658I0ahI/RZn6e
-         2Q4jZaY7Q+kIsHJHE7KolhqFHWjmKXpwQbL3bL6G6VxVJkm975piRMtziT47+8MpH/bE
-         hA85W6iUSuAle2aKZ4DXVuERsOfnl4HORmZ2a3f1Csxeh5My6DB94XWYYEQGoTJNAnJb
-         vQJw==
-X-Forwarded-Encrypted: i=1; AL+hErF6eCBya7O7jAHLJn/R3YYI3N00JdFoprNb/BOCnds/W5QeZcGgeO+Zkc87/TcTz2itDO0Ws963gWHRJBfcnTM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGP83C21ehglUIkcouyG3AASVLXSyEYcKykB439UiQ/PwrZqSed
-	YkbfxN2a87S8hbyn98kqvloR9zdy8DEObIjgjX5U8uiDVk4byabfXMQKQbN66Z2pgVg=
-X-Gm-Gg: AZFdTZf+22RyrdQ2CZo1zCFTu3QH3H9Odl/7f8rnvW2xbv1d1ZBmqRKeVJMeaSYBUM5
-	ldTf4AH0lL+DoPm4AvlKz+Idbquaa2cS0LaCdbgJfYk0GnOMBXkIJwH5GzcSURjLmVxAOxap/kd
-	8x4aazohkuG5+t76eyj/JlareUdzzCIe+HdhTVdGlGETJRcTbYweXiNtabBT0ySFo8B1FydQ5ec
-	iLtjyLW66kSCSfjSWs4NsEy4AgaORQ4YbvPSqlo9esmpSvENcTDX4yxSLZYRS2BCkJT/yoQkiBa
-	amWUIzD+tou8U4rpORGmwMFAWKEfr2WoibATd7hXNKW65fSKpUobbl3UDRzDKZDZ21sCpZ/E2xf
-	45T4a8spcAgUnfW2vi+pq66TJQtt+WGTH0le2CSeZEq6DX1WHbluyFRR0NTltFz9DC/LCt2C24y
-	WB4HBMbNR4vRfacehrXome3+0BQB9z2ITNFQIZU7A+ki0z5nupaLhrSjFOug8RTcseD2PH6ecbN
-	QP0qAT1pAgdtifChckLolMZoFsMRAT6oKSsVnm5y7HMJE30f6tUjqj5XUaYpjyqle9SxiWSEJ4d
-	R5t7Z2ivAwaajC0qVmFa15dZDqZ3vGcsBzd0Re8t/KFfMMLRApw2z8NdE2fiYqacD+RFjHd6gLO
-	lMn2dl+l+tqKREH/2ad0xe0r8SbGSxnyByw==
-X-Received: by 2002:a05:7300:30cb:b0:386:da66:671f with SMTP id 5a478bee46e88-389fc953575mr8351863eec.28.1797250547107;
-        Mon, 14 Dec 2026 04:15:47 -0800 (PST)
+        bh=0oa+4Jphcwfk/N8QPjYL8c2JBhtDzxc138HWvE3/7io=;
+        b=td84GHYDyJVP7VpQ/wSnLBViUo6nj3C8ngw1kZROunZdwrfBlpEC2bfaikRqiF99/Q
+         xlYOhNjLhkJLXwIYaJM/T2oId+SRjIoictIfFCRv9VztAh1GIvvl/SylIHBZqqP1XmPF
+         WIZnFxIOlDf+hdAMFYTxgM+GxC92gcbJz581gesyDx6nA/vHDsx9eB1b+hGGV9WeAa7I
+         oaVpEzQuwmYBGrvVntY5gVIeY6FSB9ALTNoVno2EIfl/pAtsdmSAT/EXeXxCnv8M3dMf
+         cAYTxFwEm2E8CXqF+bgdMNDBoTjXXOZUoqEWIPNvx3Yp2b6wpGn3NMA/7dS/cw+al4t1
+         vAMA==
+X-Forwarded-Encrypted: i=1; AL+hErF0L5ErObToA8EY4JEEqzi5e89IOpSP4qz1GulcoteWUjRL/8jnJKRTQPzaXs4TlKYou2D+/PBXKwsPay/9W4c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9uwOzlXzVrcUGLNApGbkT5wln6ujYqRnqsQHtygAeCrUdRITUU
+	KZk9BZTvpb5+nPp1tQLVPHpUeaLLROwr/NVY2d9T+mTApGN8W3B5QdvW
+X-Gm-Gg: AZFdTZfhKeUE5Tf3Qzxfo2wy9FwE36cJQxvenDzDK5AWL/3t81vvl3HTQIpZsrdk66S
+	SGIdq5VauFh2tlnc74FGiaqwksqISGlBROlARJCk80O6k64Q9G3LdV8ORLPV91aluMznYASc7xC
+	cmoj1iqIW3MR3WhUvzq4DQrUQekTt56zSA9s/AFqT1f3PsmqFltswFohMtfo6uBnwzNVEAh5i3U
+	dZeB/DHreHYhrwnhWrc3mHADoJm/mkPIeGNRpT9tkzfpczObx3siPoMc7ZJMKiwSL4LJHZnfCsP
+	AFlamWf3Tg8dATSBYJ9aT2CA/Kj7Uz9KR1ygXQZPxJkAOzhz0eh95x7knhtMEitfsUAgvBwuGZE
+	w98Pozd+mEMkYWuqJpDIHAIhCKRXG2g16T2WKFUHlTShqN8W0jYKmRdMs33n2TviLYMdlLs/BH+
+	oZtUS8OM4CA25O6g2wNd4lL/zeU4DNzporq4QePfcYoqY1FTmYDJaNzfx37ledV8jb5LpAAPdz0
+	EfFF78z84rQ3OCoizzS+D/+sQQlUaHw4+1lSBvvjJVNvBWVA5//fsgNdXFOcpMKTOCPoLi9xcyd
+	VUnN6msaacz3vuGiAwvY6FPJuxkiXAgDZL7QliEs/FjWp71JMRG1lMFHFoAA4/VOPCpNAKPQQ3H
+	WhwQUQ68tinNsX2egFJt0kF0Lt+b0fzv8
+X-Received: by 2002:a05:7300:6da1:b0:375:ed63:5f12 with SMTP id 5a478bee46e88-389fc9655d0mr7610516eec.22.1797250552216;
+        Mon, 14 Dec 2026 04:15:52 -0800 (PST)
 Received: from LAPTOP-NTHRMJ1N (p13602176-ipxg46401marunouchi.tokyo.ocn.ne.jp. [153.189.178.176])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76ab3f0sm24734570eec.11.2026.12.14.04.15.45
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76ab3f0sm24734570eec.11.2026.12.14.04.15.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 04:15:46 -0800 (PST)
+        Mon, 14 Dec 2026 04:15:51 -0800 (PST)
 From: JUCK-Kurohasu <rinkairinne2.28@gmail.com>
 To: linux-unionfs@vger.kernel.org
 Cc: miklos@szeredi.hu,
@@ -87,9 +87,9 @@ Cc: miklos@szeredi.hu,
 	vgoyal@redhat.com,
 	linux-kselftest@vger.kernel.org,
 	"JUCK (Kohei Shimo)" <rinkairinne2.28@gmail.com>
-Subject: [PATCH v3 2/3] ovl: rehash inode on metacopy data copy up
-Date: Mon, 14 Dec 2026 21:15:28 +0900
-Message-ID: <20261214121529.1640-3-rinkairinne2.28@gmail.com>
+Subject: [PATCH v3 3/3] selftests: add overlayfs copy up inode identity test
+Date: Mon, 14 Dec 2026 21:15:29 +0900
+Message-ID: <20261214121529.1640-4-rinkairinne2.28@gmail.com>
 X-Mailer: git-send-email 2.55.0.windows.5
 In-Reply-To: <20261214121529.1640-1-rinkairinne2.28@gmail.com>
 References: <20261214121529.1640-1-rinkairinne2.28@gmail.com>
@@ -106,157 +106,438 @@ Content-Transfer-Encoding: 8bit
 
 From: "JUCK (Kohei Shimo)" <rinkairinne2.28@gmail.com>
 
-A metacopy file is hashed by its lower inode, because a lookup of its
-upper finds the lower by name or by redirect.  When its data is copied
-up, ovl_copy_up_meta_inode_data() removes the metacopy xattr, and from
-then on a lookup of the upper finds the lower only by decoding the
-origin file handle.  When the origin cannot be decoded, the lookup has
-only the upper inode as the key, does not find the cached overlay inode
-and creates a second one for the same upper inode, as on copy up of a
-non-dir with a null origin.  This happens on a new hardlink and on the
-same name after its dentry is evicted while the inode is pinned.
+Add a test that a file which was copied up is still one overlay inode,
+both through a new hardlink and through the same name after its dentry
+is evicted while the inode is pinned by an inotify watch.  The test
+compares st_ino, flock() locks and inotify watch descriptors.
 
-Factor the rehash out of ovl_inode_update() into ovl_inode_rehash() and
-call it after the data copy up, with the lower that a lookup of the
-upper finds from now on.  The origin xattr is read before the metacopy
-xattr is removed.
+It covers the two cases in which copy up stores a null origin file
+handle: a mount made in a user namespace, and a ramfs lower, which has
+no export operations, in the initial user namespace.  It also checks
+that a merge directory, a metacopy file and a metacopy file whose data
+is copied up later keep their overlay inode after their dentry is
+evicted.
 
-Reproducer, as root:
-
-  d=$(mktemp -d)
-  mount -t tmpfs none "$d"
-  mkdir "$d"/l "$d"/u "$d"/w "$d"/m
-  mount -t ramfs none "$d"/l
-  echo AAAA > "$d"/l/f
-  mount -t overlay overlay -o lowerdir="$d"/l,upperdir="$d"/u \
-        -o workdir="$d"/w,metacopy=on,redirect_dir=on "$d"/m
-  chmod 600 "$d"/m/f
-  echo BBBB >> "$d"/m/f
-  ln "$d"/m/f "$d"/m/h
-  test "$d"/m/f -ef "$d"/m/h; echo "test -ef rc=$?"
-
-Before, test -ef returns 1.  After, it returns 0.
-
-Fixes: 0c2888749363 ("ovl: A new xattr OVL_XATTR_METACOPY for file on upper")
+The user namespace tests also run without root.  The ramfs tests need
+root and write /proc/sys/vm/drop_caches.
 Signed-off-by: JUCK (Kohei Shimo) <rinkairinne2.28@gmail.com>
 ---
- fs/overlayfs/copy_up.c   | 12 ++++++++++++
- fs/overlayfs/overlayfs.h |  2 ++
- fs/overlayfs/util.c      | 39 ++++++++++++++++++++++++---------------
- 3 files changed, 38 insertions(+), 15 deletions(-)
+ .../selftests/filesystems/overlayfs/.gitignore     |   1 +
+ .../selftests/filesystems/overlayfs/Makefile       |   1 +
+ .../filesystems/overlayfs/copy_up_inode.c          | 387 +++++++++++++++++++++
+ 3 files changed, 389 insertions(+)
 
-diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
-index 195015a..4ac9a2c 100644
---- a/fs/overlayfs/copy_up.c
-+++ b/fs/overlayfs/copy_up.c
-@@ -1126,6 +1126,7 @@ static int ovl_copy_up_meta_inode_data(struct ovl_copy_up_ctx *c)
- {
- 	struct ovl_fs *ofs = OVL_FS(c->dentry->d_sb);
- 	struct path upperpath;
-+	bool has_origin_fh;
- 	int err;
- 	char *capability = NULL;
- 	ssize_t cap_size = 0;
-@@ -1134,6 +1135,14 @@ static int ovl_copy_up_meta_inode_data(struct ovl_copy_up_ctx *c)
- 	if (WARN_ON(upperpath.dentry == NULL))
- 		return -EIO;
+diff --git a/tools/testing/selftests/filesystems/overlayfs/.gitignore b/tools/testing/selftests/filesystems/overlayfs/.gitignore
+index b343cc4300..4b081ffc7b 100644
+--- a/tools/testing/selftests/filesystems/overlayfs/.gitignore
++++ b/tools/testing/selftests/filesystems/overlayfs/.gitignore
+@@ -3,3 +3,4 @@ dev_in_maps
+ set_layers_via_fds
+ idmapped_mounts
+ automount_in_layer
++copy_up_inode
+diff --git a/tools/testing/selftests/filesystems/overlayfs/Makefile b/tools/testing/selftests/filesystems/overlayfs/Makefile
+index 382a59bda5..0d2827b162 100644
+--- a/tools/testing/selftests/filesystems/overlayfs/Makefile
++++ b/tools/testing/selftests/filesystems/overlayfs/Makefile
+@@ -10,6 +10,7 @@ TEST_GEN_PROGS := dev_in_maps
+ TEST_GEN_PROGS += set_layers_via_fds
+ TEST_GEN_PROGS += idmapped_mounts
+ TEST_GEN_PROGS += automount_in_layer
++TEST_GEN_PROGS += copy_up_inode
  
-+	/*
-+	 * Without the metacopy xattr, a lookup of the upper finds the lower
-+	 * only by decoding the origin file handle, so the inode may need to
-+	 * be rehashed by its upper inode below.
-+	 */
-+	has_origin_fh = ovl_path_getxattr(ofs, &upperpath, OVL_XATTR_ORIGIN,
-+					  NULL, 0) > 0;
-+
- 	if (c->stat.size) {
- 		err = cap_size = ovl_getxattr_value(&upperpath, XATTR_NAME_CAPS,
- 						    &capability, &cap_size);
-@@ -1167,6 +1176,9 @@ static int ovl_copy_up_meta_inode_data(struct ovl_copy_up_ctx *c)
- 	ovl_clear_flag(OVL_HAS_DIGEST, d_inode(c->dentry));
- 	ovl_clear_flag(OVL_VERIFIED_DIGEST, d_inode(c->dentry));
- 	ovl_set_upperdata(d_inode(c->dentry));
-+	ovl_inode_rehash(d_inode(c->dentry), upperpath.dentry,
-+			 ovl_copy_up_lookup_lower(c, has_origin_fh),
-+			 ovl_test_flag(OVL_INDEX, d_inode(c->dentry)));
- out_free:
- 	kvfree(capability);
- out:
-diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
-index ddddc84..131ae63 100644
---- a/fs/overlayfs/overlayfs.h
-+++ b/fs/overlayfs/overlayfs.h
-@@ -532,6 +532,8 @@ bool ovl_has_upperdata(struct inode *inode);
- void ovl_set_upperdata(struct inode *inode);
- const char *ovl_dentry_get_redirect(struct dentry *dentry);
- void ovl_dentry_set_redirect(struct dentry *dentry, const char *redirect);
-+void ovl_inode_rehash(struct inode *inode, struct dentry *upperdentry,
-+		      struct dentry *lowerdentry, bool index);
- void ovl_inode_update(struct inode *inode, struct dentry *upperdentry,
- 		      struct dentry *lowerdentry, bool index);
- void ovl_dir_modified(struct dentry *dentry, bool impurity);
-diff --git a/fs/overlayfs/util.c b/fs/overlayfs/util.c
-index 8c76518..55b8ae5 100644
---- a/fs/overlayfs/util.c
-+++ b/fs/overlayfs/util.c
-@@ -589,6 +589,23 @@ void ovl_dentry_set_redirect(struct dentry *dentry, const char *redirect)
- 	oi->redirect = redirect;
- }
+ include ../../lib.mk
  
+diff --git a/tools/testing/selftests/filesystems/overlayfs/copy_up_inode.c b/tools/testing/selftests/filesystems/overlayfs/copy_up_inode.c
+new file mode 100644
+index 0000000000..4736509786
+--- /dev/null
++++ b/tools/testing/selftests/filesystems/overlayfs/copy_up_inode.c
+@@ -0,0 +1,387 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Hash @inode by the key that a lookup of @upperdentry would use.
-+ * @lowerdentry is the lower dentry that such a lookup would find, if any.
++ * A file that was copied up must still be one overlay inode, whatever name
++ * it is reached by: a new hardlink, or the same name after its dentry was
++ * evicted while the inode stays pinned (here by an inotify watch).  Two
++ * overlay inodes for one upper inode give the names different st_ino and
++ * separate flock() locks and inotify watches.
++ *
++ * This is easy to get wrong when the origin of the copy up cannot be
++ * decoded, so that a lookup of the upper only knows the upper inode: in a
++ * mount made in a user namespace, and with a lower fs that has no export
++ * operations (ramfs).  A merge directory and a metacopy file are still found
++ * by their lower inode after copy up, so they must keep their overlay inode
++ * too, and so must a metacopy file whose data is copied up later.
++ *
++ * The tests that evict dentries write /proc/sys/vm/drop_caches.
 + */
-+void ovl_inode_rehash(struct inode *inode, struct dentry *upperdentry,
-+		      struct dentry *lowerdentry, bool index)
-+{
-+	struct inode *key;
++#define _GNU_SOURCE
++#include <errno.h>
++#include <fcntl.h>
++#include <sched.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++#include <sys/file.h>
++#include <sys/inotify.h>
++#include <sys/mount.h>
++#include <sys/stat.h>
++#include <sys/xattr.h>
 +
-+	key = ovl_hash_key(inode->i_sb, upperdentry, lowerdentry, index);
-+	if (inode->i_private != key) {
-+		remove_inode_hash(inode);
-+		inode->i_private = key;
-+		__insert_inode_hash(inode, (unsigned long) key);
++#include "../../kselftest_harness.h"
++
++#define BASE_LEN	64
++#define DIR_LEN		80
++#define PATH_LEN	192
++
++static bool have_fs(const char *name)
++{
++	char line[128];
++	bool found = false;
++	FILE *f;
++
++	f = fopen("/proc/filesystems", "re");
++	if (!f)
++		return false;
++	while (fgets(line, sizeof(line), f)) {
++		char *nl = strchr(line, '\n');
++		char *tab = strchr(line, '\t');
++
++		if (nl)
++			*nl = 0;
++		if (tab && !strcmp(tab + 1, name))
++			found = true;
 +	}
++	fclose(f);
++	return found;
 +}
 +
- /*
-  * @lowerdentry is the lower dentry that a lookup of @upperdentry would find,
-  * if any.
-@@ -596,8 +613,6 @@ void ovl_dentry_set_redirect(struct dentry *dentry, const char *redirect)
- void ovl_inode_update(struct inode *inode, struct dentry *upperdentry,
- 		      struct dentry *lowerdentry, bool index)
- {
--	struct inode *key;
--
- 	WARN_ON(OVL_I(inode)->__upperdentry);
- 
- 	/*
-@@ -615,20 +630,14 @@ void ovl_inode_update(struct inode *inode, struct dentry *upperdentry,
- 	 * origin file handle cannot be decoded, which a lookup finds only by
- 	 * its upper inode.
- 	 *
--	 * The inode is not hashed between remove_inode_hash() and
--	 * __insert_inode_hash(), but no lookup looks for it in between.  The
--	 * key only changes for a non-dir whose lower is not a hardlink and is
--	 * not found by redirect, so only the dentry that is being copied up
--	 * leads to it, and that dentry is in use.  The upper inode can get
--	 * another name only by ovl_link(), which copies up first and so waits
--	 * for this copy up to finish.
-+	 * The inode is not hashed for a moment while it is rehashed, but no
-+	 * lookup looks for it in between.  The key only changes for a non-dir
-+	 * whose lower is not a hardlink and is not found by redirect, so only
-+	 * the dentry that is being copied up leads to it, and that dentry is
-+	 * in use.  The upper inode can get another name only by ovl_link(),
-+	 * which copies up first and so waits for this copy up to finish.
- 	 */
--	key = ovl_hash_key(inode->i_sb, upperdentry, lowerdentry, index);
--	if (inode->i_private != key) {
--		remove_inode_hash(inode);
--		inode->i_private = key;
--		__insert_inode_hash(inode, (unsigned long) key);
--	}
-+	ovl_inode_rehash(inode, upperdentry, lowerdentry, index);
- }
- 
- static void ovl_dir_version_inc(struct dentry *dentry, bool impurity)
++static int write_file(const char *path, const char *buf)
++{
++	ssize_t len = strlen(buf);
++	int fd;
++
++	fd = open(path, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
++	if (fd < 0)
++		return -1;
++	if (write(fd, buf, len) != len) {
++		close(fd);
++		return -1;
++	}
++	return close(fd);
++}
++
++/*
++ * One pass of drop_caches only clears DCACHE_REFERENCED on a dentry that was
++ * used recently, so do three passes to evict it.
++ */
++static int drop_dentries(void)
++{
++	int fd, i;
++
++	sync();
++	fd = open("/proc/sys/vm/drop_caches", O_WRONLY | O_CLOEXEC);
++	if (fd < 0)
++		return -1;
++	for (i = 0; i < 3; i++) {
++		if (pwrite(fd, "2", 1, 0) != 1) {
++			close(fd);
++			return -1;
++		}
++	}
++	return close(fd);
++}
++
++/* An exclusive flock() through one name must block one through the other */
++static bool flock_conflicts(const char *a, const char *b)
++{
++	bool blocked = false;
++	int fa, fb;
++
++	fa = open(a, O_RDONLY | O_CLOEXEC);
++	fb = open(b, O_RDONLY | O_CLOEXEC);
++	if (fa >= 0 && fb >= 0 && !flock(fa, LOCK_EX | LOCK_NB))
++		blocked = flock(fb, LOCK_EX | LOCK_NB) == -1 &&
++			  errno == EWOULDBLOCK;
++	if (fa >= 0)
++		close(fa);
++	if (fb >= 0)
++		close(fb);
++	return blocked;
++}
++
++static int write_id_map(const char *file, unsigned int id)
++{
++	char path[64], map[64];
++
++	snprintf(path, sizeof(path), "/proc/self/%s", file);
++	snprintf(map, sizeof(map), "0 %u 1", id);
++	return write_file(path, map);
++}
++
++/* Overlay mounted in a user namespace, so the origin fh is null */
++FIXTURE(userns) {
++	char base[BASE_LEN];
++	char m[DIR_LEN];
++	int in;
++};
++
++FIXTURE_SETUP(userns)
++{
++	char p[PATH_LEN], opts[4 * PATH_LEN];
++	uid_t uid = getuid();
++	gid_t gid = getgid();
++
++	self->in = -1;
++	if (!have_fs("overlay"))
++		SKIP(return, "test requires overlayfs");
++
++	snprintf(self->base, sizeof(self->base), "/tmp/ovl_copy_up.XXXXXX");
++	ASSERT_NE(mkdtemp(self->base), NULL);
++	if (unshare(CLONE_NEWUSER | CLONE_NEWNS))
++		SKIP(return, "cannot create a user namespace: %s", strerror(errno));
++	ASSERT_EQ(write_file("/proc/self/setgroups", "deny"), 0);
++	ASSERT_EQ(write_id_map("uid_map", uid), 0);
++	ASSERT_EQ(write_id_map("gid_map", gid), 0);
++
++	ASSERT_EQ(mount("tmpfs", self->base, "tmpfs", 0, "mode=0755"), 0);
++	snprintf(p, sizeof(p), "%s/l", self->base);
++	ASSERT_EQ(mkdir(p, 0755), 0);
++	snprintf(p, sizeof(p), "%s/u", self->base);
++	ASSERT_EQ(mkdir(p, 0755), 0);
++	snprintf(p, sizeof(p), "%s/w", self->base);
++	ASSERT_EQ(mkdir(p, 0755), 0);
++	snprintf(self->m, sizeof(self->m), "%s/m", self->base);
++	ASSERT_EQ(mkdir(self->m, 0755), 0);
++	snprintf(p, sizeof(p), "%s/l/f", self->base);
++	ASSERT_EQ(write_file(p, "lower"), 0);
++	snprintf(p, sizeof(p), "%s/l/s", self->base);
++	ASSERT_EQ(symlink("target", p), 0);
++
++	snprintf(opts, sizeof(opts),
++		 "lowerdir=%s/l,upperdir=%s/u,workdir=%s/w,userxattr",
++		 self->base, self->base, self->base);
++	if (mount("overlay", self->m, "overlay", 0, opts))
++		SKIP(return, "cannot mount overlayfs in a user namespace: %s",
++		     strerror(errno));
++
++	self->in = inotify_init1(IN_CLOEXEC);
++	ASSERT_GE(self->in, 0);
++}
++
++FIXTURE_TEARDOWN(userns)
++{
++	if (self->in >= 0)
++		close(self->in);
++	umount2(self->base, MNT_DETACH);
++	rmdir(self->base);
++}
++
++TEST_F(userns, hardlink_of_copied_up_file)
++{
++	char f[PATH_LEN], h[PATH_LEN];
++	struct stat sf, sh;
++	int wd_f, wd_h;
++
++	snprintf(f, sizeof(f), "%s/f", self->m);
++	snprintf(h, sizeof(h), "%s/h", self->m);
++	/* link() copies up f */
++	ASSERT_EQ(link(f, h), 0);
++
++	ASSERT_EQ(lstat(f, &sf), 0);
++	ASSERT_EQ(lstat(h, &sh), 0);
++	EXPECT_EQ(sf.st_dev, sh.st_dev);
++	EXPECT_EQ(sf.st_ino, sh.st_ino);
++	EXPECT_TRUE(flock_conflicts(f, h));
++	wd_f = inotify_add_watch(self->in, f, IN_ATTRIB);
++	wd_h = inotify_add_watch(self->in, h, IN_ATTRIB);
++	ASSERT_GE(wd_f, 0);
++	EXPECT_EQ(wd_f, wd_h);
++}
++
++TEST_F(userns, hardlink_of_copied_up_symlink)
++{
++	struct timespec ts[2] = { { 0, 0 }, { 0, 0 } };
++	char s[PATH_LEN], s2[PATH_LEN];
++	struct stat ss, ss2;
++
++	snprintf(s, sizeof(s), "%s/s", self->m);
++	snprintf(s2, sizeof(s2), "%s/s2", self->m);
++	/* a symlink is copied up through the workdir, not with O_TMPFILE */
++	ASSERT_EQ(utimensat(AT_FDCWD, s, ts, AT_SYMLINK_NOFOLLOW), 0);
++	ASSERT_EQ(link(s, s2), 0);
++
++	ASSERT_EQ(lstat(s, &ss), 0);
++	ASSERT_EQ(lstat(s2, &ss2), 0);
++	EXPECT_EQ(ss.st_dev, ss2.st_dev);
++	EXPECT_EQ(ss.st_ino, ss2.st_ino);
++}
++
++/*
++ * Overlay mounted in the initial user namespace on a ramfs lower, which has
++ * no export operations, so the origin fh is null here too.  The second mount
++ * has metacopy=on.
++ */
++FIXTURE(nofh) {
++	char base[BASE_LEN];
++	char m[DIR_LEN];
++	char mm[DIR_LEN];
++	bool metacopy;
++	int in;
++};
++
++FIXTURE_SETUP(nofh)
++{
++	char p[PATH_LEN], opts[4 * PATH_LEN];
++	static const char * const dirs[] = { "l", "u", "w", "m", "u2", "w2", "mm" };
++	unsigned int i;
++
++	self->in = -1;
++	if (geteuid())
++		SKIP(return, "test requires root");
++	if (!have_fs("overlay") || !have_fs("ramfs"))
++		SKIP(return, "test requires overlayfs and ramfs");
++
++	snprintf(self->base, sizeof(self->base), "/tmp/ovl_copy_up.XXXXXX");
++	ASSERT_NE(mkdtemp(self->base), NULL);
++	ASSERT_EQ(unshare(CLONE_NEWNS), 0);
++	ASSERT_EQ(mount("", "/", NULL, MS_REC | MS_PRIVATE, NULL), 0);
++	ASSERT_EQ(mount("tmpfs", self->base, "tmpfs", 0, "mode=0755"), 0);
++	for (i = 0; i < ARRAY_SIZE(dirs); i++) {
++		snprintf(p, sizeof(p), "%s/%s", self->base, dirs[i]);
++		ASSERT_EQ(mkdir(p, 0755), 0);
++	}
++	snprintf(p, sizeof(p), "%s/l", self->base);
++	ASSERT_EQ(mount("ramfs", p, "ramfs", 0, "mode=0755"), 0);
++	snprintf(p, sizeof(p), "%s/l/f", self->base);
++	ASSERT_EQ(write_file(p, "lower"), 0);
++	snprintf(p, sizeof(p), "%s/l/g", self->base);
++	ASSERT_EQ(write_file(p, "lower"), 0);
++	snprintf(p, sizeof(p), "%s/l/d", self->base);
++	ASSERT_EQ(mkdir(p, 0755), 0);
++	snprintf(p, sizeof(p), "%s/l/d/inner", self->base);
++	ASSERT_EQ(write_file(p, "lower"), 0);
++
++	snprintf(self->m, sizeof(self->m), "%s/m", self->base);
++	snprintf(opts, sizeof(opts), "lowerdir=%s/l,upperdir=%s/u,workdir=%s/w",
++		 self->base, self->base, self->base);
++	ASSERT_EQ(mount("overlay", self->m, "overlay", 0, opts), 0);
++
++	snprintf(self->mm, sizeof(self->mm), "%s/mm", self->base);
++	snprintf(opts, sizeof(opts),
++		 "lowerdir=%s/l,upperdir=%s/u2,workdir=%s/w2,metacopy=on,redirect_dir=on",
++		 self->base, self->base, self->base);
++	self->metacopy = !mount("overlay", self->mm, "overlay", 0, opts);
++
++	self->in = inotify_init1(IN_CLOEXEC);
++	ASSERT_GE(self->in, 0);
++}
++
++FIXTURE_TEARDOWN(nofh)
++{
++	if (self->in >= 0)
++		close(self->in);
++	umount2(self->base, MNT_DETACH);
++	rmdir(self->base);
++}
++
++TEST_F(nofh, hardlink_of_copied_up_file)
++{
++	char f[PATH_LEN], h[PATH_LEN];
++	struct stat sf, sh;
++	int wd_f, wd_h;
++
++	snprintf(f, sizeof(f), "%s/f", self->m);
++	snprintf(h, sizeof(h), "%s/h", self->m);
++	wd_f = inotify_add_watch(self->in, f, IN_ATTRIB);
++	ASSERT_GE(wd_f, 0);
++	/* link() copies up f */
++	ASSERT_EQ(link(f, h), 0);
++
++	ASSERT_EQ(lstat(f, &sf), 0);
++	ASSERT_EQ(lstat(h, &sh), 0);
++	EXPECT_EQ(sf.st_dev, sh.st_dev);
++	EXPECT_EQ(sf.st_ino, sh.st_ino);
++	EXPECT_TRUE(flock_conflicts(f, h));
++	wd_h = inotify_add_watch(self->in, h, IN_ATTRIB);
++	EXPECT_EQ(wd_f, wd_h);
++}
++
++TEST_F(nofh, copied_up_file_after_dentry_eviction)
++{
++	char g[PATH_LEN];
++	int wd1, wd2;
++
++	snprintf(g, sizeof(g), "%s/g", self->m);
++	wd1 = inotify_add_watch(self->in, g, IN_ATTRIB);
++	ASSERT_GE(wd1, 0);
++	ASSERT_EQ(chmod(g, 0600), 0);
++	ASSERT_EQ(drop_dentries(), 0);
++
++	wd2 = inotify_add_watch(self->in, g, IN_ATTRIB);
++	EXPECT_EQ(wd1, wd2);
++}
++
++TEST_F(nofh, copied_up_dir_after_dentry_eviction)
++{
++	char d[PATH_LEN];
++	int wd1, wd2;
++
++	snprintf(d, sizeof(d), "%s/d", self->m);
++	wd1 = inotify_add_watch(self->in, d, IN_ATTRIB);
++	ASSERT_GE(wd1, 0);
++	ASSERT_EQ(chmod(d, 0700), 0);
++	ASSERT_EQ(drop_dentries(), 0);
++
++	wd2 = inotify_add_watch(self->in, d, IN_ATTRIB);
++	EXPECT_EQ(wd1, wd2);
++}
++
++TEST_F(nofh, metacopy_after_dentry_eviction)
++{
++	char f[PATH_LEN], uf[PATH_LEN];
++	int wd1, wd2;
++
++	if (!self->metacopy)
++		SKIP(return, "cannot mount overlayfs with metacopy=on");
++
++	snprintf(f, sizeof(f), "%s/f", self->mm);
++	snprintf(uf, sizeof(uf), "%s/u2/f", self->base);
++	wd1 = inotify_add_watch(self->in, f, IN_ATTRIB);
++	ASSERT_GE(wd1, 0);
++	/* chmod() copies up only the metadata */
++	ASSERT_EQ(chmod(f, 0600), 0);
++	ASSERT_GE(getxattr(uf, "trusted.overlay.metacopy", NULL, 0), 0);
++	ASSERT_EQ(drop_dentries(), 0);
++
++	wd2 = inotify_add_watch(self->in, f, IN_ATTRIB);
++	EXPECT_EQ(wd1, wd2);
++}
++
++TEST_F(nofh, metacopy_data_copy_up_after_dentry_eviction)
++{
++	char g[PATH_LEN], ug[PATH_LEN];
++	int fd, wd1, wd2;
++
++	if (!self->metacopy)
++		SKIP(return, "cannot mount overlayfs with metacopy=on");
++
++	snprintf(g, sizeof(g), "%s/g", self->mm);
++	snprintf(ug, sizeof(ug), "%s/u2/g", self->base);
++	wd1 = inotify_add_watch(self->in, g, IN_ATTRIB);
++	ASSERT_GE(wd1, 0);
++	/* chmod() copies up only the metadata, open for write the data */
++	ASSERT_EQ(chmod(g, 0600), 0);
++	ASSERT_GE(getxattr(ug, "trusted.overlay.metacopy", NULL, 0), 0);
++	fd = open(g, O_WRONLY | O_CLOEXEC);
++	ASSERT_GE(fd, 0);
++	ASSERT_EQ(close(fd), 0);
++	ASSERT_EQ(getxattr(ug, "trusted.overlay.metacopy", NULL, 0), -1);
++	ASSERT_EQ(drop_dentries(), 0);
++
++	wd2 = inotify_add_watch(self->in, g, IN_ATTRIB);
++	EXPECT_EQ(wd1, wd2);
++}
++
++TEST_HARNESS_MAIN
