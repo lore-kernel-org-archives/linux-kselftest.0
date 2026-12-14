@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797211004;
-	b=Ipz422ahUhEZ38iSD0VTVDcqY7nmPNFZiTevSj+fFtS340nrpFvRZpLNhxSwMV5T7zd5
-	 bc9n5Kawm4OKxytqlvxb9/xxhi/PeC2cfSobEFjFsqO3OMsYBZ+L654rFsCuD3ZZ7isgW
-	 mtlFdlEMtXbe/axpVqVrxk9uvddet6tRF61VAVEW9yy87N2x+PrGvJgIeQKxYqov0x6Qf
-	 6s69XrbbhLTJGtqwiEfncY0MnSlv6D4N/PQEV5KSdKIKYMl4WQ6vk5BS5V2adVUJHNx1c
-	 gIsUqXplWvOQ0LnmIFf+xjJ3dudGLVReDyOEaUqOwH+cRX4dcavPS2gDe3eA0UNe1wg==
+	t=1797211008;
+	b=k4rrgRdj8lb85JswRgZUn8oC8Iiq8IvnUn33EkuK7SBl3jwWPS9R2VRkUo2iXltbkrB/
+	 +PbAjx9jn+0uYT7A+Au875PueXchSsqbv6O01zN5OJJRcCh/m5Y+aqpECC47lsL1Ckh4u
+	 h8r+sb1I3lO4mH73RmeGbbbfod5Z0EyfW0k1Xlpw2u3kn+jTF6uDrkFGbnSRPnplpXG2m
+	 j+s3tY7Lx0iddxtbh4FMdgrEgralvjFBiS3TAAIjN31mzf2edsXaPp/riC4YVkRCZtxYA
+	 IRBPw671OcGky6WEFJjMdXuqMYMAKyNtugSnGikO4jVNh8VkA11MIhQPRrb9gyAmvCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211008;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=LZv+yMHHiipm0QDKlAaHz6RmzpcoNbdiAdRmArKAnM8=;
-	b=12DInwVIgCnI1rt/Xr3MRQwdvLCEzYfT1CwG7EWr+FFEE3xeBcBdH9vTVb8TjiCwC+jT
-	 fNY0mjfdOCrrQSX5Ni3920/BvEKUh7+oOc5s0XVCEKBmA/xPs7tWxlp/WOjIAnyrymlBr
-	 HQZkUKRwme74FcUZOsFZJej24l2POmF25NO/uFZ87KN4dp54Qoqzy2xwg2UHsZRZayBSW
-	 U2gyeu6AOlSHe5WMZD10XtPcRBG5MNxC+rk7Q675qLpj9P4meC5Ox1d6dCycdRSXb70Wd
-	 TkV8kpddUJZ7vNh8cRnJKivA0V5tFoqLRMFci4BgF+V8klxkJGsnE0nFonY4ErT8J1Q==
+	bh=0+PZoYCAAMlV8IwjQF8wFYI5MKF/H727lE1uUK9oXWs=;
+	b=zzQSv6tsH+GAU+lxplotCXym4lXES2lgzWNuC1+RC69AV/sajZayvVNv62JhapWYNrh2
+	 DQCH/GIYuDbhAQWHjrEp+KEVFTdinm3dHkWi1OZ4c75y8Xtgf2K497Sv6wyRfd8COUzMP
+	 FqnywB6Aqkdm0OO4OvRiDTbsAVHURFHylAbNU1VEw9dJUPQYVjX/vXayawU0U5ghTo6U7
+	 xtLzmEf6n9Ep+dTHii0Fi3CR5U+c6fmkEzLSt1lkIpOYg+gA0Lhzz1LeQ4u0xFyEmry2X
+	 OfcI81rHoFyA3V5RjQPun8ngjUhQjPvcDexmICrfS5RCx+SrthZjwl0xwSjJggIzvwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R6HSDrXh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKb6Xj6W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3BE4606A32E;
-	Mon, 14 Dec 2026 01:16:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C31D606A331;
+	Mon, 14 Dec 2026 01:16:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R6HSDrXh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C83401F01564;
-	Mon, 14 Dec 2026 01:16:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKb6Xj6W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C23D1F0156D;
+	Mon, 14 Dec 2026 01:16:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797211004;
-	bh=LZv+yMHHiipm0QDKlAaHz6RmzpcoNbdiAdRmArKAnM8=;
+	s=k20260515; t=1797211008;
+	bh=0+PZoYCAAMlV8IwjQF8wFYI5MKF/H727lE1uUK9oXWs=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=R6HSDrXhwL06jmZG4r/XsJ77BwKR7bycVJdwggfwcZ15ftufOS2DY9agO0M63X3lL
-	 4mHQQwO0CkUDsSkWODUdjCbI1fk98nSdbUKhniuyLUbcCtdNKfWumC+jQmchcsuhTd
-	 oI0ub1PoNvObf/757TSZdRd4KLHWeZ9wSVJ+8sDM0CTjpbcpbkh7FECJdpbh+D7Z6G
-	 yPLFvPpCuF6pRRC5AeTRkahxPGAK8i+nuDo7sfScfJ5zs0/GFjIuWHrwGPvrEe9BIZ
-	 GEINPQ1TqXEvbGKjKWb+eIlhJ+h0jWiJxzOS2qr3hjG9VEnzsuputIUCxn0EjP1s9i
-	 B5S45HoCVNs/w==
+	b=TKb6Xj6WS11bFuqObGoxyKz1rshg/DEmqfMPgHZfHdbwnsbU6q+1Hjz2TRmD9AI0C
+	 XFk8z9yJz245iA1o9iOHhxg5Z9/A3lpulTLITjDzymSYeJ6iU1tqkpX52/XQBFADvZ
+	 Fg/JyKUCqGK+nJn21odmhYUKh1uMTgnoCVgM5ve75HW/GU45duL9JNwXAFKTp4+R53
+	 2PUj2Fz4/uRojlyvHoI3f0kXtOMytKPmYOXWg6Sz94VfXl3tZ/j1ZJoTpEq49zeXWl
+	 ExFvWLqpE4hExVyO7/dvReqL7qDlhKaXNV8GYnxlpMiG7lv94rotSq95Cqtvvu90KR
+	 jqwTd9Pok5TOg==
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 07/18] liveupdate: Add helpers to track the files
- that LUO manages
+Subject: Re: [PATCH v5 13/18] selftests/liveupdate: Test which tmpfs files
+ can be preserved
 From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org, 
@@ -70,42 +70,42 @@ Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
  Shuah Khan <skhan@linuxfoundation.org>, 
  Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
  Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261123233924.3970932-8-dmatlack@google.com>
+In-Reply-To: <20261123233924.3970932-14-dmatlack@google.com>
 References: <20261123233924.3970932-1-dmatlack@google.com>
- <20261123233924.3970932-8-dmatlack@google.com>
+ <20261123233924.3970932-14-dmatlack@google.com>
 Date: Sun, 13 Dec 2026 20:16:34 -0500
-Message-Id: <179721099443.2127881.14459294735711277437.b4-review@b4>
+Message-Id: <179721099444.2127881.15814238055796055059.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=571; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=DKwyLSK/EiZHI1PSK86BOe3n0uxOlJksqMh8wo5r3+o=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrH0N1zdlMnuOkmIZjGxXSK6U86JWRKK526fgiF
- jmxiF4NmHiJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax9DdQAKCRC7dyhM23N6
- 3kVBD/0YUd16ct1WiXRMPODEm03UnJm6CAv/E5VvB9YXVWQhBalUTZ/cPs8nSFcYrcXLNVsx7y6
- Ss94lShj5G18UUmQwxnXgE8v1U99Zmiyw1c3Ah2he9UBTFlyKFHV9560iU2Ixb8FM49wFNrubqb
- 9lOiLnt8jMytpKUM2LwMe4cpot1zfHPFz2PGuULyj6WkoP43PYf9GIRC2qgRkn9ZrDoRQ7Y7Zhy
- 9+YIujOPHKVoNVLZFHT9YMwfhrnPR2/qivNO1uj089HFpJly0Ft6ed0ud/Q88Pze0KIbN/TeZdT
- UoxHQLPbwyxLxMRmcvFQ67DQgGrZq5p3YM032SYdZTEzDrOhXM3F+pXaisRNCmvpVtg/HJa9jdk
- s76RuvGlqQ8gVn7s7KC9hFsTOJXiBDEwVyIpf7GvHSQQwKvawR0LCgaIxI+CIsFZqPaMUEmpgFl
- WOynvLlCGDRwFqlXajbE9+mI3t3Nb9A/zzcuKYP/RE2tNJ3TK5dSSa4nRKKPxeu96SIkk1pueC1
- zIO2OalnirPH22/tSIAdM9B3wPFIbkJngJH2D3r6cafxsjhadp6UYBYVrkE01xWfaXinNq+nwD2
- ad5kKLo3u906wDqEodjZgRBn7eb+3e+257+zcGozLA5J91flYbHP/4XXDBnw9fCAdjuDU0CdWCj
- gF8Q8dRSy33VaTA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=721; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=hW7VJKW4HnLFl8Fb5Hb7UjthweZRcM0BA/2x4IxmSfQ=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrH0N1174ub5BrjZfuA+RqPtc1Du0mqPKw9qZFS
+ LyulJdVYrCJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax9DdQAKCRC7dyhM23N6
+ 3sIBD/42F0dorX7ZOzwXB3uQi32rbh6xYerWK6iSD8QOml/kPjPSBwFWSVf0cLEs88XdYBqpU1O
+ RsZ6VnYQY0pu6A4KaGYxl4lcEBlwhlqzFfux3hp5iMnRs9fxra+MIYWLBtKc0AfLhyA5He8GUOw
+ rmTWIhTpGLAtfZSgSMezc52rsJkjZJYWH0uGcIRnoofbpuhImIcsNzo6qHumBVpuXm8yTwc5HO/
+ QrnQVAcp7MXpeqENuo6TOlesP5wA61mDUy/q31+90YPGdQGvPifmfv03T39yUjayhkHodMG/u+O
+ rCatvP6SVeHrqyG5qoZ5eVbqoM5haJI0eqqQ2c8/O5H97/ZaJwsQn3EPWwDTCDeQYjX78hsMzSt
+ 8XZV0e4HuclDnykT3qvLLwxHO+FmxW639mvzrpcB1fo/+sFs0FxArdMOO7YAOH9HGjn2bRyhXNO
+ +5bIFODEGdJ5umsu/Lx0yBYM/xSFUAFTBBG9wAlBO9jOOpIArB88D0Fp5MYur8Rzfu+64P7V3yn
+ E3mpOx/EyZc84BaOnX1fk776kPndqY9Jn6hEncEvh/hKx9JHA1W3FxXgaiYyMF4CftPe08TXMXj
+ G/MGQ8Cc6sNuaqdeD3HAnTdZkf4HvZKBgE+E+H/H6mkMG3s6mh+IF+VLmOI0XgaSq5i6W4bNCTg
+ Yh+6Vefik/QRtBA==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Mon, 23 Nov 2026 23:39:12 +0000, David Matlack <dmatlack@google.com> wrote:
-> Add luo_track_file() and luo_untrack_file(), which add a file to and
-> remove it from luo_preserved_files, and use them instead of open-coding
-> xa_insert() and xa_erase() with luo_get_id() for preserved and retrieved
-> files.
-> 
-> The next commit lets file handlers make LUO track the file they retrieve
-> into, which adds more users. The helpers keep the key and the -EBUSY
-> behavior in one place.
+On Mon, 23 Nov 2026 23:39:18 +0000, David Matlack <dmatlack@google.com> wrote:
+> Add tests to liveupdate.c for the checks done when preserving a tmpfs
+> file: A file can be preserved through a read-only fd, but not a
+> write-only fd. Preserving it requires permission to write to it, except
+> for the owner of an immutable file or of a file on a read-only
+> superblock. Append-only files can't be preserved, and files can be
+> preserved through a read-only mount. Also check that operations that
+> would change the size of a preserved file fail with -EPERM until the
+> file is unpreserved, while reads and writes within the file work.
 > 
 > [...]
 
-Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+Acked-by: Pasha Tatashin <tatashin@kernel.org>
 
 -- 
 Pasha
