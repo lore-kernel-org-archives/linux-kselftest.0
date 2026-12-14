@@ -1,88 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242938;
-	b=vna+ns8dOtb6mdllBEcazqnvVxE21mC3foihk8FR5Cyu7Vn+8j0gMXTR7QzeaDctK2ji
-	 TBQAwV4/ODPvjqzG/D8zTh5ITSEia5tIahQ/P5vYtSUzfz28aHyvppX9HizDoviZXE4O5
-	 LF1UISQRLyv50pdXEm9xpM/tpxwzJB3sAUw+rk2t21VWEuo6LWgo32frIC3iJBf7EAnzn
-	 E8lWL3ceig7cuudu2Y9c+g28WKUlke5hK9b1+SQgWkgDZ31zVOPpZYFOHFw/jx3woP84R
-	 ZU6nd5UNFqmcgqtFkm71XIYF8Jkdm581lDbUiZff/GvtL4Si6nW6JQCNgTZTdhtDPLg==
+	t=1797242949;
+	b=m37BcJ2SRLcUHTCmeqonbVXi6xS+1zxBTSqM3x4/pSlGeh6ocw+v/BjHiTR9sczMi3Fc
+	 A65lP0yYPVhrokhBJd1b97wZW6FWNM6I8NyzuMZL692aO9/SPUeo8HmwJk7t4W+O9g/re
+	 /dlu7wuI6eta795HWSPBMw8GUQiMOt0RMYvTxr+08o1SyT6r8Bzmp93WFX6stk/mbJNEM
+	 3vT/jz+jF2YtSCKkn3/WYOKkSH0SpOhivjbLUY1uPCyqNAW//bcjnZ99IQvOpC/istp/B
+	 6TeCLlYuxpcXgoQQ5lMh48DQb1j6ARQOEXHLgwGAf6vS1eBLyHfHW3i+/YZH7FAJMyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242938;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CopzMn3/nFerBnE/GdblZ7zK5v1ArYsfJb6wtirCbOY=;
-	b=PjfBqAIn5/0WuEUk0J203xwflBIRIfLde//lBpND7p/uyzfjgO69RA+OoS7bJi3ZkmVo
-	 Smkd9BDONDXIHJ4wFFGshEalQIYndVrB8+xM2OcqhvcfveqV6ioa9njJeX23NgHqFJVo2
-	 uzgw23WzQHMZMiLipefUEOM0o2P5m/pwjvKH1Sjp01qT0CkckHsYYIiPIblhmZJT9j+eV
-	 K0PUWLPfpK9Q689IYDqz0GLFbVwrNRFfkBC8cfpq9q3Jtc9DimhG9+vOfbhd07X2d1/7x
-	 ccYEQ9lUukIEhtslBdl1G723Gia+Tx5cZFJPDr8PnHk8gtEU6RkVBkkZ7NmbUCDRgnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242949;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=IoXsg3WZe22nF9TaP6/yIja9KR88dovhn8+TbD2Fe7I=;
+	b=WxtWdpzu4tfpbw9/27EGZ7SmraJ6OlvypVo1yt58DWqWzop0rha38ZHRi75TidujS5xN
+	 5aBz8YUODPr+xo7P/E4WOA/Se1ik0tubVmf+IXhAGCf2y3K/cZELd5q8t8U/1xbGm9iQi
+	 8MSvmZJaOJfhfG8tBmTxavA33p2ISADstftgS3UbDvbMstoq8a2Xk7BE76vcdGzBHmzSL
+	 JapjxIZPQYkCYfClrEa11R8UbAUmzlgsQ1w8PrgrR4adFNXhjEbRgF1RiegugHOjitxRm
+	 SbDpRBJfyBH0tNcxo9Xowa4RWt7Tf45xoZ3K6dLotFAVnAj52357AerO12MEvnNuPHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=moVCDirF;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="FyMJ4/EB";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94ACB606A31D
-	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 10:08:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94ACB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 331B7606A33F
+	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 10:09:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 331B7606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=moVCDirF
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so2243625f8f.0
-        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 02:08:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797242936; x=1797847736; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CopzMn3/nFerBnE/GdblZ7zK5v1ArYsfJb6wtirCbOY=;
-        b=moVCDirFx/md1t6KbWiTlVfMAv1+qxHoQRswN3s7Yze4p1J99UWYw5UrYsTdopbER6
-         VCA3u5UQnoqPT5JgbYHqv6UbYKYEe1CmKQ6EUqCtI1EN8e/nYno9RndJp32ZTRKQm8AZ
-         nrP+UKLqctVeEMhn5g0K1/QxCtidKZ0UpPa3782ni1d3/qx5C4jA9+HQ0VHqpycyATR2
-         AOQbcryyRP+2t8x+cu5ruagGCq9vLU3CEaF0Y8/zzutCv0VLDHlG/vYbg0YVj4USOmKq
-         /EsAZFM1qtI/9qPHhgoM5HVlVVmyGks5J3n+ou0O6PPMi8V6bc1udYgDYGBO36pW23sa
-         MBHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797242936; x=1797847736;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CopzMn3/nFerBnE/GdblZ7zK5v1ArYsfJb6wtirCbOY=;
-        b=XGPt9pSlTS4J4fhTCQ6xarCgOIDZJ2TTJrfjA7vtiFRkXyWBAD/x9OA53zH6SrZKWv
-         sYdf0G9ehzZbtp9JUQBVllc4X152cCqyk6aa5OM33X7lzAi8cYEZfct9czY3333pdFPC
-         cOvpTupaDhePKO8loR4F/GHFP6vFNjK+sXLEt00Jm2+HHlWj6wC5zroVIDkmFXXhA7CZ
-         yQCvEaUNq/75GjFfayMaaaUKJhK7tFaCwIPmgN98B+3FhrByY7j5J6B4P+CMUEeRreDl
-         bAqWoKefBYrOQjewUqyZhzYwgdbud9bKjftThvylcjoTGtOiMRIC8zg9Ektg0tRXr/VM
-         cMJQ==
-X-Forwarded-Encrypted: i=1; AL+hErGA4NPo35JFdL4/ZFQY9W08Y0li1sBftizOhp8cSvJbIaSO3k5kyySxA7gHz3FSrZbj4I+dK5Zwlgzfam+OgdY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwwa1dYBQi2LHb/HxCWyj9Cj5I86DGczrzXlWV3NIA+nGTpGM4
-	QK5ihod4ycX9lhLybywghC4HISUucMgbiiQODn7OS3i8j40zWR0HeYoI
-X-Gm-Gg: AZFdTZcSv0kU6P6JmrpIMmw0PW2EiHM4FR7RUQxbtq6XuIXh55zR4MlWRKmAyiLtmFB
-	bv3TF91qGynyVUBytGtiTrv7xTuZXGHqoER+++nq6quIv9Vdq2Ed9U9u5v31lFy5pVyoZjq9kr6
-	qBue9E+f9YsJ7FwDKIer3oqRpv5wekIepNppJBSjo6ERgHY9DNjl/I/ev+JtewBQUhyv8SASMHj
-	90oTLQp1e+POH90yjgsxAcXN4AROGchhC2NbPI/rUA0QwmOQYIUkrN38voR9998B+BEDxKVk936
-	uC7ZwxhXOiAo858PfrBf77b7DxS4od7DEckeFKnLiC2jQsQ/lLbINif9R3Rh0SvoPAM7dvI5cbI
-	UNGEuC84eUNfCYrcNWkEBWzfc1MyPUJbeGZQYlKz/uYG0MGEwZqmVwEQY6WhGBzrOFfIJERgewU
-	qwJZNKCdbKDouRpqvjKFd56JonrHF13K9F51tRDoLwDTxBgHJ5pPwbaZ4mQ3A+tiVe/FNR956Io
-	WdY4lAkw0U4KolLOu32OwU207qdhFdKu79kt274xXjZDMbx/2pnrK6Gb3hrIcz4yfB39EJBSl3X
-	B9iVc+yjLRNldQjA0QH34mXiU2Sxq33Qn7sp4Nve5izC2gQXYBiqrLX0
-X-Received: by 2002:a05:6000:2585:b0:4b9:15d1:46c9 with SMTP id ffacd0b85a97d-4e4e3405bf8mr10826376f8f.5.1797242935694;
-        Mon, 14 Dec 2026 02:08:55 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c20941asm9142629f8f.12.2026.12.14.02.08.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 02:08:55 -0800 (PST)
-Message-ID: <d3326f16-8703-496b-bd98-30c30bc28ed4@gmail.com>
-Date: Mon, 14 Dec 2026 11:08:53 +0100
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FyMJ4/EB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797242949;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=IoXsg3WZe22nF9TaP6/yIja9KR88dovhn8+TbD2Fe7I=;
+	b=FyMJ4/EBaLXJBPW81T/M6COGjyreQvakOrgZEOJD+b3y9tJiow4ferlbxYyZsjDtLpJf/v
+	enVF+AlvAlbatrgvb6fJdQLpsWlg5GtDBzKYttochykFIy3DICAlsqOagXWk+TYv4kcIPR
+	WkTNDDYz9uvviQU1WHTCWzrHdKVMWyI=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-590-a52rHjdEPfa8YnuEd-3SRg-1; Mon,
+ 14 Dec 2026 10:09:02 +0000
+X-MC-Unique: a52rHjdEPfa8YnuEd-3SRg-1
+X-Mimecast-MFC-AGG-ID: a52rHjdEPfa8YnuEd-3SRg_1797242939
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CEDC419560B3;
+	Mon, 14 Dec 2026 10:08:58 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id BE2141800257;
+	Mon, 14 Dec 2026 10:08:52 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
+Cc: Sean Christopherson <seanjc@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Jon Kohler <jon@nutanix.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <shuah@kernel.org>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Chao Gao <chao.gao@intel.com>,
+	Maxim Levitsky <mlevitsk@redhat.com>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Panayotis Katsaloulis <panayotis@panayotis.com>
+Subject: Re: [PATCH 05/10] KVM: nVMX: Shadow supervisor shadow-stack control of nested EPT
+Date: Mon, 14 Dec 2026 11:08:49 +0100
+Message-ID: <20261214100850.34619-1-pbonzini@redhat.com>
+In-Reply-To: <20261214070831.115-1-dennis@reusswig.codes>
+References: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes> <20261204-nested-sss-v1-5-57de06f58b2b@reusswig.codes> <20261211181122.1179653-1-pbonzini@redhat.com> <20261214070831.115-1-dennis@reusswig.codes>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -92,60 +96,77 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 21/21] selftests/mm: add shared unreserved allocation
- rollback HugeTLB test
-To: ackerleytng@google.com, Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Shuah Khan <shuah@kernel.org>, Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@suse.de>
-Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, Aveline Noir <jm5905938@gmail.com>,
- Chris Mason <mason@kernel.org>, David Carlier <devnexen@gmail.com>,
- Gregory Price <gourry@gourry.net>, Hanxiang Xu <xuhx@hust.edu.cn>,
- Hongfu Li <lihongfu@kylinos.cn>, Jianyue Wu <wujianyue000@gmail.com>,
- Jinmeng Zhou <zhoujinmeng@bytedance.com>, Josef Bacik
- <josef@toxicpanda.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kaitao Cheng <kaitao.cheng@linux.dev>,
- Karl Mehltretter <kmehltretter@gmail.com>, Lance Yang
- <lance.yang@linux.dev>, Lisa Wang <wyihan@google.com>,
- Usama Arif <usama.arif@linux.dev>, Wupeng Ma <mawupeng1@huawei.com>,
- Zhao Li <enderaoelyther@gmail.com>
-References: <20261213-hugetlb-accounting-v1-0-643564f4f9c6@google.com>
- <20261213-hugetlb-accounting-v1-21-643564f4f9c6@google.com>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261213-hugetlb-accounting-v1-21-643564f4f9c6@google.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-On 12/14/26 3:56 AM, Ackerley Tng via B4 Relay wrote:
-> From: Ackerley Tng <ackerleytng@google.com>
-> 
-> When an unreserved shared mapping allocates a hugepage using a subpool
-> minimum reservation and then fails before instantiating the page, the
-> error path removes the reservation map entry while leaving the
-> restore-reserve flag set on the folio. Freeing the folio then
-> increments the global reservation count without returning the page to
-> the subpool, draining subpool minimum reserves and leaking subpool
-> usage and global reservations that survive unmount.
+On Mon, 14 Dec 2026 08:08:31 +0100, Dennis Reußwig wrote:
+>> If so, perhaps you can start by simplifying protect_clean_gpte's gross
+>> bit manipulation and inlining it:
+>
+> Will do, as a separate patch first.  prefetch_gpte() and sync_spte()
+> call protect_clean_gpte() too.  Those two will share a small helper for
+> the access of a leaf gPTE in a shadow page.
 
-if I'm not wrong, with the flag set the entry stays in the reserve map,
-and truncation gives it back to the subpool, so nothing survives unmount.
+Sure.
 
-[snip]
+>> In general, it would be better if possible to drop walker->sss_access and
+>> gpte_sss_access().
+>
+> Agreed.  For v3:
+>
+> - permission_fault() and update_permission_bitmask() use the KVM_PF_*
+>   index, first as a patch without functional change.  fmt->permissions
+>   becomes u32 with 32 entries when KVM_PF_SS_MASK is added.
+> - ACC_EPT_SSS_MASK becomes ACC_SSS_MASK and is part of pte_access, so
+>   walker->sss_access and gpte_sss_access() go away.
+>
+> Two details will differ from the sketch:
+>
+> Bit 60 is only defined in the leaf, so it cannot come from the
+> accumulated pte_access that the walker passes to gpte_access().  A
+> leaf_gpte_access(ept_sss, pt_access, gpte) on top of gpte_access() will
+> set ACC_SSS_MASK instead, for the walker, sync_spte() and
+> prefetch_gpte().  It also checks EPTP bit 7, so that SPTEs only get bit
+> 60, and are handled like writable SPTEs, if L1 enabled the control.
 
-> +	nr_rollbacks = variant->min_hpages > 0 ? variant->min_hpages : 1;
-> +	for (i = 0; i < nr_rollbacks; i++) {
-> +		uffd_copy.dst = (unsigned long)addr;
+If you have to pass ept_sss, you might as well pass the whole worker as
+in FNAME(is_present_gpte).  Whether to put it in paging_tmpl.h is up to
+you, but if you do so the PTTYPE != PTTYPE_EPT case might enjoy some
+dead code elimination?
 
-all the copies hit the same index, so the floor never drains and
-min_only passes even without David's fix.
+> A supervisor shadow-stack push has PFERR_WRITE set, but with EPTP bit 7
+> the write bit of the leaf does not matter.  leaf_gpte_access() only
+> sets ACC_SSS_MASK if all non-leaf entries are writable.  So for those
+> indexes sssf will replace wf:
+>
+> 	sssf = ~sss | ~r;
+> 	wf = 0;
+>
+> Does that match what you had in mind?
 
-maybe use a different index each time, min_hpages + 1 of them?
+Yeah, I obviously glossed onto most of the details.  Thanks for filling
+those out.
 
--- 
-cheers,
-jose a. p-a
+> On the AI question: I mainly used Claude Opus 5.5 (Medium), as a kind
+> of personal assistant.  I know the VMX and SVM side well, but I am
+> completely new to KVM and to the Linux kernel.  So I used it to guide
+> me around, to find where everything is and to see how things interact
+> with one another.
+
+That was indeed my guess as well!  I will review v3 once it's ready.
+
+Regards,
+
+Paolo
+
+> I wrote most of the code myself, and the AI then corrected, formatted
+> or moved it.  The same goes for the patch descriptions.  I tried to
+> keep my first submission as human-made as makes sense in the day and
+> age we live in.
+>
+> As a side note, when I went over your review points with Claude Fable
+> 5.2, it agreed that this is how it should have been done from the
+> beginning.  It only said so after it had seen your review though, so
+> the bastion still stands. :)
+
