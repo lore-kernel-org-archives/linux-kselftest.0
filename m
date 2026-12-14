@@ -1,59 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797227894;
-	b=j9EqfupPTpBJcSAEhF6LwLIU01i+ejRVqdEJTpJaXu1NTDECUzAhK+OTS7e53GRO3uat
-	 W6SsyyYo4zPMY9VvWazv9f9nandPFd1HXdS1HwHz1zLjFbO9uv8mS/WMvwH7PwMv6DWYq
-	 9BYaJAipCF7fyGd507Ps1umw/0qxRXXyG5EjgsnO9xDlzYH8b+zsb7VzvwKTUIer+fuTb
-	 6I6U5N0+4iUm7MC4Y/xWmXP7qOik+LdQkaiokZ1fKFeS1UzPtnyMXa1rkQudZoqWmdpth
-	 L+WQH1p2IQrJATB+0ym2y42As9cOIF6CNXWg7Y3PezMbOAiKLUIbLF7urrcM4ZoVdWw==
+	t=1797229272;
+	b=Vz38wVPIrd8GXpoVugCyBn61ME3bZnYmBFKfpv0LeAt9HGxsicLIpzHpavEgY55lVqKx
+	 Ho1OsEQhnodzKWXpCP0TIme3wS0vWYzTHOn09QtFd4fAbtVZQw2vJQQkmOGpRaqiJ02an
+	 KgxFdQn/Wdoz3V0ParwNWj7TfJYT2KDTe6m+Ck2tZotacBjb1WQuBY0+a2HEPG6ITREME
+	 DKAU0pfnPA8d8CIeyKN4gPk8XKo4sGKlOeyuHvN/PKQEYNgNLZWB7ewUXTaCoJbtJvKcz
+	 a6PYjDmxZcr/XJvGHJtK8Z+v4QatT2T0mAv3xMtYcFx037j8pZRep8GjMS3ERf/Fytw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797227894;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Gn5Tx60FSnePZdcjBKfGuhU2LMZsg7B3ACDDQF//5cE=;
-	b=AZ7Og/vXx3cN9JLnCDFJHo28gEL4zikflgKG8sIq1rOwVBW2eBTDNLHqMvzAMsQZe8tn
-	 aHxvo6vJbH6PpA/tIJEcxOfAGstNXidgUJuLVa7VhIdBBSQZlHbkLT8bUJHYvSfT20hoz
-	 l9PYg70NRP17wi/bGMShITuG7M3pWQysmS01BerXtSJt4WoUATp15TE5Y+UwWVLhcBiGt
-	 9EvfI1aWvLDmx86SmFmT+1pHBxLFmZSv+tuGGQRv6Be+U6uJ1XT4+7DnUPtZLTW2V19Hu
-	 aMv9ouz5ZmELBTAdLufZEP8Fz1iYEasKlxIDTqBIXEM+dRvV5otA+sQAblNcbi2KSZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797229272;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=D4lMsMJt6hgR5tbgOGGbQtNxVmC/bko82mwbwe2Z8Vs=;
+	b=358QErsyQLkk5EwQ90kAnb1XK1Ymj3IBNx5DK4RO+Jj3vf6zfPMJ2aqAUbynNMDfik8A
+	 BNA+ODCCkeCM9YbBGmmDAlweDx7fKu13azYa26dNoNLDakFaQAhkEse4zDh8iQ2+45fGO
+	 aCJyJ0AWFW4uiefEKe7WKlSm5fB/7fM/+mw9JaADOYj6hCdbBF2+1UVIYvMaOu7rJ750n
+	 izrglUoK7EjQLiqq3aZ/sHzbCXUjrqJ63h7HqsR2FyxktnUP7cFa2oc7Dz0+jTzhdlXjg
+	 yA3SSU0ickHIJGuFBOooqEqYxeRIjcWwiWtgoDO0ljb07h0yic4JQHo0YpuvLfO0KPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aVIRJOvy;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YjfrADTx;
+	arc=none smtp.remote-ip=91.218.175.155
+Received: from mta0.migadu.com (out-155.mta0.migadu.com [91.218.175.155])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C13A606A31D;
-	Mon, 14 Dec 2026 05:58:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C13A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5039606A327
+	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 06:21:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5039606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aVIRJOvy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Gn
-	5Tx60FSnePZdcjBKfGuhU2LMZsg7B3ACDDQF//5cE=; b=aVIRJOvyuPELhJnfTX
-	aDDSpX8K3qo0oAlTCRjWfM+BMOt4H+AoIn7kghh+aeFmy6I78u63rD9yqaHopjc1
-	WUqbIoSfnZbnwqSmxmjb8nYVVQw65Ok/m+PgfqYpWb9UthcVRnBGr6yqF/IvPHRy
-	fPZwkTtvwrj3X6yLHVB7ybeMs=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wB376JhhR9ro685OQ--.24678S2;
-	Mon, 14 Dec 2026 13:57:54 +0800 (CST)
-From: shaos <shawnq1@163.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jan Kara <jack@suse.cz>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YjfrADTx
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=eLG8oNJpDgcekt3/4PsX5qrc8IibKp4iiGf31c3TwTk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797229268; v=1; x=1797834068;
+ b=YjfrADTxPgjV6n07kM5XmAPQA1IofndRcBlMR5afaSUmca4CmejDJkmPAm6eELazdc+Nr+OS
+ bGsaFYsElnU7o3d/yX929KspS1KPV/JbrMGj/vnHnJo/xerRR0yNW+ltOHWR6Fc6I6Hnl6XI4pB
+ DeaG0SWyY0pmNw6D4us3+0Fw=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0bd3ab023c8829d7;
+	Mon, 14 Dec 2026 06:21:08 +0000
+X-Mizu-Trace-ID: 0bd3ab023c8829d7
+X-Migadu-Flow: FLOW_OUT
+From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+To: netdev@vger.kernel.org,
+	Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
 	Shuah Khan <shuah@kernel.org>,
-	"Darrick J . Wong" <djwong@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH v2 0/2] xattr: account for existing values on replacement
-Date: Mon, 14 Dec 2026 05:57:51 +0000
-Message-Id: <20261214055753.835121-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Sashiko <sashiko-bot@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2 1/2] tcp: do not queue post-FIN segments in tcp_rcv_state_process()
+Date: Mon, 14 Dec 2026 15:20:27 +0900
+Message-ID: <20261214062028.1840087-1-xuanqiang.luo@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -64,29 +77,86 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wB376JhhR9ro685OQ--.24678S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Xw4DuFyUZFW5Kr47Cw1rJFb_yoW3XFg_Wr
-	ykJryDKw4rAa45Wa1qkF4UtrWfX3yfG347A395tr47Ca4rGFWDuFs8trnruF1rJryIqas8
-	G3ZYva1a9r13ZjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU07DG5UUUUU==
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8gIcKmsfhWJnDwAA39
 
-From: Shawn Shao <shawnq1@163.com>
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-This series splits the simple_xattr_set_limited() change and its sockfs
-regression tests into separate patches, as requested.
+In TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK, a FIN has already been
+received in order, so RCV_SHUTDOWN is set and tp->rcv_nxt has advanced
+past it.
 
-The code patch accounts for the resulting xattr count and aggregate value
-size when replacing an existing value. The second patch covers replacements
-at both limits and keeps checks that genuinely new over-limit attributes are
-rejected.
+tcp_rcv_state_process() currently only ignores segments with
+!before(seq, tp->rcv_nxt) in these states and falls through to the
+TCP_FIN_WAIT1/TCP_FIN_WAIT2 check:
 
-This remains an RFC because the intended meaning of the limits should be
-confirmed: the current implementation reserves the full new value before
-looking up the old one, while this change accounts the resulting stored
-values.
+  after(end_seq - th->fin, tp->rcv_nxt)
 
-Reproduction material: https://gist.github.com/shaos26/4ba329195592088b956746e37fd15c8a
+An overlapping segment with seq < tp->rcv_nxt whose payload ends at
+tp->rcv_nxt and carries FIN (e.g. seq == tp->rcv_nxt - 1, 1 byte of
+payload and FIN, so end_seq == tp->rcv_nxt + 1) bypasses both checks.
+tcp_data_queue() then treats it as a partial overlap, queues it after
+the FIN on sk->sk_receive_queue, and advances tp->rcv_nxt.
 
-Shawn Shao
+Repeated segments keep queueing post-FIN skbs, leaving SIOCINQ/tcp_inq()
+non-zero after EOF and causing __tcp_close() to see unread data and send
+an RST (LINUX_MIB_TCPABORTONCLOSE).
+
+Per RFC 9293 section 3.10.7.4, also ignore segments with
+after(end_seq, tp->rcv_nxt) in these states. Pure retransmissions
+(seq < tp->rcv_nxt and end_seq <= tp->rcv_nxt, such as retransmitted
+FINs) continue to fall through to TCP_FIN_WAIT1/TCP_FIN_WAIT2, where
+after(end_seq - th->fin, tp->rcv_nxt) is always false (given the
+tcp_sequence() bounds), and reach tcp_data_queue() to trigger D-SACK and
+an immediate ACK.
+
+Note that overlapping segments carrying new payload past tp->rcv_nxt in
+these three states previously fell through to the TCP_FIN_WAIT1/2 reset
+path (LINUX_MIB_TCPABORTONDATA + RST), and are now ignored just like
+seq >= tp->rcv_nxt segments.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-233462@kernel.org/
+Closes: https://sashiko.dev/#/bug/linux-ddef83cf-eb5a-48d6-b4ef-687a557a5260
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+---
+Changes:
+v2:
+  - Keep the fallthrough to TCP_FIN_WAIT1/TCP_FIN_WAIT2 instead of
+    duplicating tcp_data_queue(), and update the commit message
+    accordingly. (Suggested by Jiayuan Chen.)
+
+v1: https://lore.kernel.org/all/20261208085242.826100-1-xuanqiang.luo@linux.dev/
+
+This issue was flagged by Sashiko as a pre-existing bug when reviewing
+an earlier posting ("tcp: avoid a stack canary in tcp_rcv_established()"):
+https://lore.kernel.org/netdev/20261124130631.1886963-6-xuanqiang.luo@linux.dev/
+
+Reproduced on an unmodified kernel and verified fixed with the packetdrill
+selftest in patch 2.
+
+ net/ipv4/tcp_input.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index 61f42203dd29..deaab2efb6be 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -7485,7 +7485,11 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
+ 	case TCP_CLOSE_WAIT:
+ 	case TCP_CLOSING:
+ 	case TCP_LAST_ACK:
+-		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt)) {
++		/* A FIN has already been received; ignore segments at or
++		 * extending past tp->rcv_nxt.
++		 */
++		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt) ||
++		    after(TCP_SKB_CB(skb)->end_seq, tp->rcv_nxt)) {
+ 			/* If a subflow has been reset, the packet should not
+ 			 * continue to be processed, drop the packet.
+ 			 */
+
+base-commit: 3caa9b7e43fc622e8edefb207a69941472b46570
+-- 
+2.43.0
 
