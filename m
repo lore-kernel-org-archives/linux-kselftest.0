@@ -1,101 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275930;
-	b=GQqT2EAWnGdMY5CQCaiX38viPm7Lm1iq552DaRiMs+iXairHfmXPYdBdjarUqKo6AFqt
-	 yKNnDMpqtL4F+NpiMnn70hZsYkLT8bT4HWH66ySjgp3tWT8rLRPhvmecyTUguuZEEoNNe
-	 sZ/nNLL+5oEpilWnfB/S5mcMLB2FKxYjEz0CvRtRyzDhKtwcT1iFfuJV8nOyC1wllVyaE
-	 TamesbXNgqHSqkq5c8qAJjY3pH5deimydU2v2Hj0naaTBCR/LCSD4kO8R5kxPtahYlxCk
-	 JIFumjOKqUv77C/xU/xnayRA9gICVj3wyrYx0hjnqInCtYak/GXcLsA+qB76HWIgqIQ==
+	t=1797277133;
+	b=WmenqiwZ0OzcRCi2t76wwEpbkbDH49nlTHUCpTo2GExUfjzUuzq52ilMuaCkGn6wah1a
+	 mIQET7PuYA4Pv4CqM4YP7086UcINrRG4LRyaYu1pugZakl7xGvDCJzIaPdUS6HvMoBCRZ
+	 m/LhAnr+smwNiVtoTi9HsNKIaJrQO9mCjRDR1BA0WDOc/47ZQEfb97PLpJgFFt3xKLQ2B
+	 lzzb1csuAOSKoMC9JRTaqr3GtZyVLXHJI7AM4i/BwOqFtUJfnFikztKAanHbvBlrVe0pp
+	 hAMqAO1NUKEenv+q1U0B2zKGc5YNnq0wSDLt6sTnZZX8BZvhr/UjkuneerKhJJ4FQQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275930;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=b15T+TgAqvcsTgEvLIVSkic5EUi18k/2ZuJcad1oaTk=;
-	b=xqW9MPJWXB5uRPSy5IL231Mw8lpQNdFeJzhMV7TEFVm/Z1RIQuwnyoRE8AiteOyYG/tx
-	 4W2/TR/dEDXksHCJeqrZsBJDrdjTCYsivb+zgZXEiW+cewcjkcrRGD6fBLC9P5hb35K2T
-	 j0JKt8SIFcIfyTHLvkxKDKnPtG8UE6OxbomotKHc6fVgn1P4vhvWIQF95QHnjV2Vn1776
-	 QVK4zxthtYhMQGCMHn6Jo2AiubFpnwoZDYmMH54oZjP2CPHx2YXEUklgrkEJ89ZXn9gpB
-	 b7TVge2LXxxGLgHQQZjVFE3L6UUdHi9VvYzruBelpf4bLLuRRayGR/9NRKf5YApVRWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277133;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ll/J07bxR+ywet4drc/kHDIfBfD3lsC3q/a0R0tpyAs=;
+	b=GqINaXr+YUaiO7BqQ5WqLBmWSEmFdFGw9vwX2QS/oWafGYjhGmtDRPRSfmW/7KmNCLRd
+	 NOyZ3vQ/hhsJUqO8oZ5NkitwsC3sBU8hQGfmcg5E4qABQehOg6ils5DoF+EHnHgxHVDTi
+	 VsD0UgLnEC7rvgc7I9W8UUCsA0msDyUUadB+wQUepZpW5Al2SdrU615mJHnfLWO68Hutm
+	 /A0DsP3T0MgZDZrndCcWupklzFQvx08N4RszKoh+7t6NR9eYuCZwFRRBz/+5W3aO0cfmU
+	 M2L5FTbv7FMFpQdCDEnCUfuajzvWcTkZiKQvogxOMZRVMdrgpoZBWB+15sL6T5fiHmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="a/cgO2Mf";
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyPsym75;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ABDB606A31F
-	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 19:18:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ABDB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D81EC606A33B;
+	Mon, 14 Dec 2026 19:38:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=a/cgO2Mf
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f429e7f22eso5655ad.1
-        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 11:18:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797275929; x=1797880729; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=b15T+TgAqvcsTgEvLIVSkic5EUi18k/2ZuJcad1oaTk=;
-        b=a/cgO2MfBfuk5Wq5anCH3mmq41xPTeDAhLLCQNs5DTYKmc9l4svyfS8ycO75prVmba
-         iZziWVk48VpkCndgm2dzMPjHQuVc8b57dVIjuh273/7AVAiHDMFlfHa1lPFbV3zqElq3
-         Ne7481FRNbgb1qEYyGSBVleIHqK1Lyj+WHZ3zzWLWaEwKNLf8aBHQF1h28oUpjMjKOmD
-         XNVX29A4Mko7voOxQ3kZCcF0EjZn6FnLsgkGdcS24l5KkZxlNU9IdAUmgVqATMLpaPY4
-         r1nI+dUgIrBOM2FaflmNUQzMHOKwhoydodcdD0cHFQFZBBcW4KcnHTN7/nVVUcMPKGbG
-         5Ppg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797275929; x=1797880729;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b15T+TgAqvcsTgEvLIVSkic5EUi18k/2ZuJcad1oaTk=;
-        b=SbI+o7+hhvhWgdsvsaWDZlEMwIwn65avvkGzUaqf34fQ16HiFqMg278hiTkhmN9SV2
-         nRNhvTarcC4ydWWEDw/7eSoQNX3M4jvmKFPAOk8+w4ZTwMD/iRAwhfZmu0EJWeHqcuIL
-         FmrD3koW3iyiVzIsQzo8LmQJv8vNKuQ9nIkNmUIYgLriWAbJEQdEWXMzJa3f5UmDVznn
-         /Qy/rbQWW+JO2qsJscH8fB8bLhXodqR5clMm9AsEWNdGlBI9O/e7FJVmc5YkIpbAJsYm
-         Ob+DjxkwT+xA0P+vqddapnB7bZVhgVfHIfPf1picQFQUG9WhUEtFboDOfJVoywisHfDa
-         NGWw==
-X-Forwarded-Encrypted: i=1; AL+hErG0wCuxwsuGqE/MApuQyUs0qs8EyYXnPfkxb0SAGljulRcVEsf49wYMiq/DlLqQgP7onFTqXATZ1aM/f9wQHmI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFqTDAKElvND9ax0d2zhUT17UMpLPBnS36xy5XXX2XwN4toYrl
-	yX9gnRQEVyWfec6sdUYAonNq20DN8CflPg7XqbzFPOqx1RaFb3PeTx++7HXcXv364A==
-X-Gm-Gg: AZFdTZcI9jhK9nijkFi5hewEGegpKW5sfhw0HovUifuPPPUmUW/j5oZXaZyLn0a2Lic
-	PDpRo/F+TLCeQh3yGS7CkGlLIjwA6fLuj4qafHyh2R1mZ4mOSMpwNVhqisrWXq23hnBBlxOtstd
-	0KHLci9PqIHFRAXite491Fu3k5W7ObsWT3FcuaO5eRYjyn3FxbK1CAiarrJKrXfblBeB8RwrgBs
-	Z2lQ8a4rF+oA9EkES4Ww8uiwz0eQaISANt5/DzLiBVj4q9ZQirf738vC+qc3Syvc7GK3QKK/bT7
-	y46jIlgfSlwbuMP3bzkbXFpnhIjV8H/TOoa5XDfxYl98DBytL0HEfwnCbVQzK5JzxCo5Vt7pYzd
-	xpRixfI3sp1ATBoupgS3adaLoSAbijMweqf1+LqoCzlkXu2YMlMkSR6cPiphOxuGU7p0EJM8ob1
-	voW3GO7r8rZk8E7RzDlXsY95hGV+LOjI/k0b0RWhUshXV87RqGNidbSzf83XrBQXreNBxliEP2g
-	oU75FOeX5ZsoHyrCPX7dhC5HqMywjIKNWCAglQ8RkfS23szPMCk9eJ0On9aLU2keH98R0MdmsTy
-	NLR70DbX8fUH83oeYSdz3ZHen6y13Gh7iprh6jaU1GoQ0Al5Fr5X/UlgN7Klyjuk1EsoEP7g4G/
-	JpdWCAzGeQAxvLv7xgwokeKFgEJ18TrQXoJc=
-X-Received: by 2002:a17:902:d4c1:b0:2eb:188a:1c06 with SMTP id d9443c01a7336-2f503029c72mr238395ad.9.1797275928905;
-        Mon, 14 Dec 2026 11:18:48 -0800 (PST)
-Received: from google.com (176.13.105.34.bc.googleusercontent.com. [34.105.13.176])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff814sm4279938b3a.8.2026.12.14.11.18.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 11:18:47 -0800 (PST)
-Date: Mon, 14 Dec 2026 11:18:44 -0800
-From: Vipin Sharma <vipinsh@google.com>
-To: Alex Williamson <alex@shazbot.org>
-Cc: Mina Almasry <almasrymina@google.com>, Peter Xu <peterx@redhat.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, David Matlack <dmatlack@google.com>, 
-	Shuah Khan <shuah@kernel.org>, James Houghton <jthoughton@google.com>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, Raghavendra Rao Ananta <rananta@google.com>, 
-	Simon Song <xinmengs@nvidia.com>, stable@vger.kernel.org, Ankit Agrawal <ankita@nvidia.com>, 
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Subject: Re: [PATCH v4 1/3] vfio/pci: pass FAULT_FLAG_WRITE to
- vmf_insert_pfn_pmd/pud()
-Message-ID: <20261214191255.GA3228929.vipinsh@google.com>
-References: <20261211190049.1029532-1-almasrymina@google.com>
- <20261211190049.1029532-2-almasrymina@google.com>
- <20261214103711.64a2227b@shazbot.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyPsym75
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB2A81F0156D;
+	Mon, 14 Dec 2026 19:38:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797277133;
+	bh=Ll/J07bxR+ywet4drc/kHDIfBfD3lsC3q/a0R0tpyAs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=QyPsym75d0Bz5s42uWieqFqFubuwfBLX/vrD037Ssg6S1rxleKPk/5BMQxioXjPvm
+	 JdJBhsDJI8dHz58wBu8bY4DgIgYB7u6rizmaBjoru5kpIUEN5d/6ipzBJ29VTcQf+b
+	 WzBC32kVILlU4S9QnsWEgattqxmDc4rUJFLSd30g52rZ1dghT6+I6xoCScot18mtom
+	 XOkMG/qWR0y+DiTa9+8nl9XHFokeo51qs2XOhYvUiWmZoaTIl99sfwvJu5o15n3q2e
+	 5L2k/aRxarewwlsymM42Kcz7uBsNdorGauuO31XfacA7Py+C3OVEAkE4h3ZXRNXR5G
+	 MYn2aHaWo7P9Q==
+Subject: Re: [PATCH net v5 2/8] tls: device: keep tls_sw_fallback() from
+ encrypting its own output
+From: netdev-bot+sashiko@kernel.org
+To: rjethwani@purestorage.com
+Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net,
+ john.fastabend@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
+ willemb@google.com, tariqt@nvidia.com, skhan@linuxfoundation.org,
+ corbet@lwn.net, sdf@fomichev.me, joe@dama.to, alice.kernel@fastmail.im,
+ rdunlap@infradead.org, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, shuah@kernel.org
+Date: Mon, 14 Dec 2026 19:38:52 +0000
+Message-ID: <179727713228.3136.12331926405787023867@kernel.org>
+In-Reply-To: <20261210184843.1791918-3-rjethwani@purestorage.com>
+References: <20261210184843.1791918-3-rjethwani@purestorage.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,111 +67,111 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214103711.64a2227b@shazbot.org>
 
-On Mon, Dec 14, 2026 at 10:37:11AM -0700, Alex Williamson wrote:
-> On Fri, 11 Dec 2026 19:00:47 +0000
-> Mina Almasry <almasrymina@google.com> wrote:
-> 
-> > vfio_pci_vmf_insert_pfn() is the only caller of vmf_insert_pfn_pmd() and
-> > vmf_insert_pfn_pud() in the kernel that hardcodes write=false instead of
-> > passing vmf->flags & FAULT_FLAG_WRITE (unlike drm, panthor, and mshv).
-> > 
-> > On x86_64, normal MAP_SHARED | PROT_WRITE VFIO BAR mappings usually mask
-> > this bug because vma->vm_page_prot already has _PAGE_RW set. However,
-> > when vma->vm_page_prot starts read-only, insert_pmd() and insert_pud()
-> > with write=false install a read-only huge entry without calling
-> > pmd_mkdirty()/maybe_pmd_mkwrite() (and similarly for PUD). Subsequent
-> > write-protection faults enter wp_huge_pmd() or wp_huge_pud(), which call
-> > vma->vm_ops->huge_fault() to upgrade the entry in place. Because
-> > vfio_pci_vmf_insert_pfn() passes write=false, insert_pmd() and
-> > insert_pud() see !pmd_none(*pmd) with !write, do nothing, and return
-> > VM_FAULT_NOPAGE, causing an unrecoverable infinite write page-fault loop
-> > and host CPU soft lockup on the next userspace or KVM guest MMIO store.
-> > 
-> > In practice, this livelock is triggered with userspace soft-dirty
-> > tracking (CONFIG_MEM_SOFT_DIRTY) when a process such as CRIU (during
-> > pre-dump/checkpoint), a VMM live-migration loop, a memory profiler, or
-> > an unprivileged process holding a VFIO device fd writes "4"
-> > (CLEAR_REFS_SOFT_DIRTY) to /proc/<pid>/clear_refs. That clears
-> > VM_SOFTDIRTY on all VMAs (including VM_PFNMAP) and calls
-> > vma_set_page_prot(), stripping _PAGE_RW from vma->vm_page_prot for
-> > subsequent huge faults. On architectures with software dirty tracking
-> > such as arm64 without hardware DBM, passing write=true also avoids an
-> > extra minor fault on initial write insertion (since pmd_mkdirty() clears
-> > PTE_RDONLY immediately rather than waiting for a second fault through
-> > huge_pmd_set_accessed()).
-> > 
-> > This bug was found by code inspection while auditing huge_fault handlers
-> > and reproduced with a VFIO PCI selftest on a QEMU pci-testdev 2 MiB and
-> > 1 GiB BAR mapping after writing "4" to /proc/self/clear_refs.
-> > 
-> > Pass vmf->flags & FAULT_FLAG_WRITE to vmf_insert_pfn_pmd() and
-> > vmf_insert_pfn_pud() so write faults properly mark huge PFNMAP entries
-> > dirty and writable.
-> > 
-> > Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
-> > Cc: stable@vger.kernel.org
-> > Cc: Ankit Agrawal <ankita@nvidia.com>
-> > Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-> > Cc: David Matlack <dmatlack@google.com>
-> > Reviewed-by: James Houghton <jthoughton@google.com>
-> > Signed-off-by: Mina Almasry <almasrymina@google.com>
-> > ---
-> > v3 -> v4:
-> > - Rebased onto vfio/next (no code changes).
-> > - Clarified commit message impact for arm64 without hardware DBM (avoids
-> >   an extra minor fault rather than livelocking).
-> > - Collected Reviewed-by from James Houghton.
-> > 
-> > ---
-> >  drivers/vfio/pci/vfio_pci_core.c | 6 ++++--
-> >  1 file changed, 4 insertions(+), 2 deletions(-)
-> > 
-> > diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
-> > index 511dcb49d2f6..98b9d1f84536 100644
-> > --- a/drivers/vfio/pci/vfio_pci_core.c
-> > +++ b/drivers/vfio/pci/vfio_pci_core.c
-> > @@ -1747,6 +1747,8 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pci_core_device *vdev,
-> >  				   unsigned long pfn,
-> >  				   unsigned int order)
-> >  {
-> > +	bool write = vmf->flags & FAULT_FLAG_WRITE;
-> > +
-> >  	lockdep_assert_held_read(&vdev->memory_lock);
-> >  
-> >  	if (vdev->pm_runtime_engaged || !__vfio_pci_memory_enabled(vdev))
-> > @@ -1756,10 +1758,10 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pci_core_device *vdev,
-> >  		return vmf_insert_pfn(vmf->vma, vmf->address, pfn);
-> >  
-> >  	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PMD_PFNMAP) && order == PMD_ORDER)
-> > -		return vmf_insert_pfn_pmd(vmf, pfn, false);
-> > +		return vmf_insert_pfn_pmd(vmf, pfn, write);
-> >  
-> >  	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PUD_PFNMAP) && order == PUD_ORDER)
-> > -		return vmf_insert_pfn_pud(vmf, pfn, false);
-> > +		return vmf_insert_pfn_pud(vmf, pfn, write);
-> >  
-> >  	return VM_FAULT_FALLBACK;
-> >  }
-> 
-> Seems we're all happy with the actual fix, while the selftest still has
-> some refinement.  Given we're at the end of the dev cycle, I'm inclined
-> to split the fix here and apply it for v7.5.
-> 
-> Any objection?
-> 
-> Can I trust we won't abandon the selftest if the fix gets merged?
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-My feedback in selftest patches was related to small nits and they can
-come in a separate cleanup series also down the line, I will recommend
-to have the selftests be merged with the change.
+Low priority / nit picks for your consideration:
 
-If needed, you can add my Reviewed-by in those two test patches. They
-look good to me.
+- [Low] The commit message of "tls: device: keep tls_sw_fallback() from
+  encrypting its own output" gives two different prerequisite lists.
+- [Low] The patch adds an early return to tls_sw_fallback() with the
+  comment "Pre-offload data and fallback ciphertext need no encryption".
 
-> Thanks,
-> 
-> Alex
+--
+
+tls: device: keep tls_sw_fallback() from encrypting its own output
+
+With this patch, tls_sw_fallback() returns skbs that do not have
+skb->decrypted set without touching them. complete_skb() now clears
+nskb->decrypted on the fallback output. The goal is to stop the bond and
+its slave from both running software fallback on the same skb after the
+TLS device goes down.
+
+> Backport "tcp: don't add TLS offload data to an unmarked skb" and
+> commit 7a4b2f431908 ("net: don't fragment decrypted skbs") first. Both
+> are needed to keep offload plaintext marked.
+
+[ ... ]
+
+> Cc: <stable@vger.kernel.org> # 5.10.x: 7a4b2f431908: net: don't fragment decrypted skbs
+> Cc: <stable@vger.kernel.org> # 5.10.x: fc6d80eb5044: tcp: prevent collapsing skbs across boundary in rtx queue
+
+[Severity: Low]
+
+Should the body also mention fc6d80eb5044? The body and the trailers give
+different prerequisite lists. The body names the in-series tcp patch and
+7a4b2f431908 and says "Both are needed". The Cc: stable trailers list
+7a4b2f431908 and fc6d80eb5044.
+
+Without fc6d80eb5044, tcp_retrans_try_collapse() or tcp_shift_skb_data()
+can merge an skb queued after the TLS_TX switch into an earlier unmarked
+skb in the rtx queue. The message of that commit says "The merged skb
+keeps decrypted = 0 from the earlier skb".
+
+Before this patch, fill_sg_in() failed on such an skb because sync_size
+is negative against the start marker, and the skb was dropped. With the
+new early return in tls_sw_fallback():
+
+	if (!skb_is_decrypted(skb))
+		return skb;
+
+the merged skb would go out without encryption, and the TLS record
+plaintext would be on the wire.
+
+Mainline already has all three prerequisites, so this only affects
+backports. Could a backporter who reads only the "Both are needed" list
+in the body ship that plaintext leak?
+
+> diff --git a/net/tls/tls_device_fallback.c b/net/tls/tls_device_fallback.c
+> index b547027cc879f..80732be9a6ba9 100644
+> --- a/net/tls/tls_device_fallback.c
+> +++ b/net/tls/tls_device_fallback.c
+
+[ ... ]
+
+> @@ -371,6 +373,10 @@ static struct sk_buff *tls_sw_fallback(struct sock *sk, struct sk_buff *skb)
+>  	s32 sync_size = 0;
+>  	u64 rcd_sn;
+>  
+> +	/* Pre-offload data and fallback ciphertext need no encryption. */
+> +	if (!skb_is_decrypted(skb))
+> +		return skb;
+> +
+
+[Severity: Low]
+
+This isn't a bug, but is the older bypass branch later in
+tls_sw_fallback() still needed?
+
+net/tls/tls_device_fallback.c:tls_sw_fallback() {
+    ...
+	if (fill_sg_in(sg_in, skb, ctx, &rcd_sn, &sync_size, &resync_sgs)) {
+		/* bypass packets before kernel TLS socket option was set */
+		if (sync_size < 0 && payload_len <= -sync_size)
+			nskb = skb_get(skb);
+		goto put_sg;
+	}
+    ...
+}
+
+After the new early return, only skbs with decrypted=1 can get there. On
+a TLS socket, only tcp_sendmsg_locked() sets decrypted=1, for
+MSG_SENDPAGE_DECRYPTED. By then tls_set_device_offload() has already
+placed the start marker at write_seq.
+
+tcp_skb_can_collapse() and the check in tcp_sendmsg_locked() refuse to
+mix marked and unmarked data. PSP and the TLS ULP rule each other out via
+sk_has_decrypt_user(). So a marked skb never seems to lie entirely before
+the start marker.
+
+Both comments now say they handle pre-offload data. If the old branch
+were ever reached, it would return an skb that still has decrypted set to
+1. That contradicts the rule this patch adds in complete_skb(), which
+clears nskb->decrypted on fallback output.
+
+Could that branch be removed, or its comment updated?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210184843.1791918-1-rjethwani%40purestorage.com
