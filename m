@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797217493;
-	b=aay/Hl71emo91OgZJDu4KWOWwUUipY91mng15+hanmfyKjeOqUQLKpLz5oube0+HTOmZ
-	 X+Oxj0q2kAuFIfGCbncFPpuNY9BS26i9MV89ove8lO6DFEIdux/tA0xh4Satu1ZMrU9/Z
-	 Oq/muzcjNZjdAbQDIVClOgWVmACOpnfqeWg1TUWynfjooMoRkBH0GSCXkcNj+xD0omSjA
-	 9qxpRZ6aRYgnJ2mSI1FPmTal06UnFshyjOKIpiZs1NDeHnjtikB1msBrd5OKhlHFSUEtS
-	 P/19FBagquBQYVYgn0mLZInh4FiP339ZILMIOvy+d7vJ1pGU9KAuxAYJFGj9DUKxQ7Q==
+	t=1797217494;
+	b=rlNfpGgdVV+ZE435MPYXg0yCPrRBm4Y0XqhumCwagakD0P/VU/JH9GwRdXsCB5KrCQZz
+	 aKEi3ZpMmOhA5HXsI4JclGhKFYgQdanrAtXs4e4UpOph/TsOwiqJ4LPPNDWD9jRyBUJn0
+	 EZhbQFSE3GBkIuI4djsyqzMyNyHUPyfZQREWfymDcxipWWOnegpHVTaCwedwFxjyA+wtg
+	 amltZO17wY1coxgIVC9RtxjpdDfUqZnZau8TBQoEIRW8M4g7K3wa/NUF89K65ksZDigrC
+	 q2qcwJEFsAThJogAt9IvwX7diPGHhp6oxfzpbamQHI9qcx68VsEXInu2O/Y75hiNnNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797217494;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=cFZX/eiiSAhfoN840ahsJu0h8lzyFiThTx1ofl4LDvI=;
-	b=PTJDQX4Z6vKk8ToVAH6B74CGnTw97p9UH6bs2ttbJZ8TFvOCPMtlR1N1ckcGdQm7frhx
-	 ttRIvo2dCVbDKQbDMBv6O9yZhIFNFsiZfnSNJ23joch3hO1JShHb3DEIDDUp4C99ZjRPe
-	 +SVeJLtTLTCuy49LFb2IcIqeD2QixlJmjSref4Jo/SwAI0/kk6Kg8gfCAlsGRzeaZIDy9
-	 wCzbzzPfif0K7qeJYKhoA78uAjuxwyMSR13JDwAmH/gWqYWXqDKxETbGPN7zAGFzbWtPP
-	 f6j1HEwc8CA4d7xfIHrqCg477nlCpt0K24aK5L0OIQIlEzsCMmjokVG7wDYE068qouA==
+	bh=cBbSQs64D/LySD5c9OlqmD+LDyihHaW5PZd80PnskOs=;
+	b=Od/dhrYCNycsfA5IL9/YaIBLPQr3l2dWAqfm0pGX4gvDk/emrRSefgkexgfwWkqLlR+P
+	 hZB5IEFIoyPZ3KJu4boKSWkCka76rEfJAfmBKWxEe6A78C/FAce2K4JY9l5PddEgHXYnX
+	 C59736yTkzXQCMe5RcaOj6oCImpIyvxLEqU4MoOpUHoDafBfLvvHD04sFnOVysZIKripy
+	 BVoZP88iJwFYEG4rKDNcsaJk+T65aKsJEdmYVccWIXUccItFLEvGzVLt500eoXxYZ+DzI
+	 1+agLR5YqhoBTnxcblAcvuDzaYGZCG/RbWeTANqbkYaxeOvbh5dmt2tj0rYxOKqlqvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="c9Tq/Wmb";
-	arc=none smtp.remote-ip=209.85.161.70
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ktC3qmX5;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1296D606A33F
-	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 03:04:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1296D606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A0E606A6A7
+	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 03:04:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39A0E606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c9Tq/Wmb
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-719112c89f1so2376586eaf.1
-        for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 19:04:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ktC3qmX5
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-8645199e265so3037458a34.2
+        for <linux-kselftest@vger.kernel.org>; Sun, 13 Dec 2026 19:04:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797217492; x=1797822292; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797217493; x=1797822293; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cFZX/eiiSAhfoN840ahsJu0h8lzyFiThTx1ofl4LDvI=;
-        b=c9Tq/WmbEUG8/3Gt3dJ+7ChP3ve+Rlxsu9Ievoo/I9I6AwBaAdUyFvwGdEnlPlhXz3
-         jptCRgR3R8D8a0Z4++maaGYpKzXsH7XbHCFG4PEz2+2G0QX8+dndb818e8qL3gZ+D8UF
-         wx/JFhJkFkaPVru/eXWIFTjDGqePfeeNvS2TvKZgUtG4iOngCfP83G3humhys2TBD509
-         fiC1vu51X7Wm3kryLb2dvA3qvf5xIQkB2mujG9yOgGLnyaX3U89mf5yEQye2Ufz9Ycs5
-         Jhwc65/YBSFV0KJT52+2Tsa011XxcRlfWceN0TSbPzGFY26csQFqJIjb+gFU9urIbYzm
-         BAxw==
+        bh=cBbSQs64D/LySD5c9OlqmD+LDyihHaW5PZd80PnskOs=;
+        b=ktC3qmX5BX45y0AzocJwngJ5wu7qzlEFHjZ9Kvylf+Fo947Rcww5Ckk+jD3a/q4XEy
+         sUGU3yVAvjy0ijnZg28jzcvcxm2SkRB4jVy/hgr8BCVrPpcE99DkmMncSE5HAw9RdvZE
+         dBY9NbEMTSWbr91k4FswY5eY5mEmXSrd+4GhJWPQOd2IEzN4Ol8fhLYcEi0/ChnFFA+h
+         09LR243RG24WRGumfrMCpWLToLNr7oNMJViUyjkL9kxfSdgSbrLpG5RcgxamQ9cc6HYD
+         dDVnuExOAqnDKHMVRUlU4g9W+VyhFjOiGbhw8lQLZ8a6fW8CCkuj38WFWdIm3M06c3fH
+         V1lQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797217492; x=1797822292;
+        d=1e100.net; s=20260707; t=1797217493; x=1797822293;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cFZX/eiiSAhfoN840ahsJu0h8lzyFiThTx1ofl4LDvI=;
-        b=1okEvP2khzXQV2KTcKFO7IoJmmpF6V4yKDgKLCayA4QyMgULO8QWiTedqvk7ZsrvWi
-         TNzjIhW7DDpKFNnfJiE+g17xkQMo/awHe6FW3bsglFNZB2J/r83v7YvAQ69q2zgMNrab
-         0XfQLcQedwwRuEtmAYEvHcJfJxPCoYT870py8r+mVewOhm3HDYLO02AJ2tdQlaWeiPmp
-         vrVxIjVsLM7GkAyR1hjSRKadKzyQfXb0z1lnWs8sBsL7+xkro9YZSbasHOeKJkHlK24k
-         EsAwFvFPnAggXkV1z5OE5irDCm4UEq+eeCLhmMM54y716cKJib6GJyITkl5z3oDr1hLj
-         XvMw==
-X-Forwarded-Encrypted: i=1; AL+hErFDqXluk2fnFDbzED8pRYOX5qDU72dCcKD2WVMMKQ/xLV6WUziElKRZ9JzkzxfNOms5AjinFprRC0LZiNDJCXg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+5tOGMNtqV5wzsyykfXFK89p/elvz5LCgt4SF+Nqr6e/T4m4iw
-	wYnw19FbzzFG8eHtC9zM7O25aQEVG4yTw/TFzjfaTZRU9vhdHDvewpy5g3rZChmipXHaoFGjZFi
-	yVb3uqqtRIUig2uN9y9Sz9xxCrQ==
-X-Received: from jabgn16.prod.google.com ([2002:a05:6638:2c10:b0:620:1b60:b872])
+        bh=cBbSQs64D/LySD5c9OlqmD+LDyihHaW5PZd80PnskOs=;
+        b=uUYAWs9CJzXBDvTAFh978apbb1naFIMMi0DTuMPX4QTAcUhHmbPYDW8uO4NLRqDmEG
+         hqVL9WZNUi/UrdrI8qHv4BshVMsvxsM/n3pZoWimxAZO8EahLY4XQ41+wcFeEnm1ZAHN
+         emVWes31Q+Gw2K+9H+fspb5UqnNvVwsgejcycK6QApkMjsQNfIrvhcT/r5vJFj6O10W7
+         pdEQ50LiCA2FZEcNpGKHtrf5lKCeWC0gXk2Hr0QVvCssk+o2iYBNwwp8dXZrpCTA06xU
+         ohJ9oNTahs6MvJc5Inr5guMISrJK46cPF9pLNiQHhQdyGOy2Zke5lqH5EufdT9UB8XSo
+         DcHA==
+X-Forwarded-Encrypted: i=1; AL+hErHoQ+aTHDxjCKrrXbHzMPDXNKQc1oIBtEUQ6cr89GXU24CDyyhi8Um53+6Qo3BpBMcDXEy64fmPQe7G/5BVhxY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8EkBOcug/HfV3s2cm8+6uBvmZUxnToLKvSKGPQhx+hxXew7PAU
+	3/tgXT3n5GzxqoyooH6RtQJbjhOVHQyWfYPxwyFAxiVqVBSXuXq3fkWEX8k/prkPEzho1Xa7LbA
+	6Y3UoZJAgmfw0rThRSrbdxKnl/g==
+X-Received: from iosq1.prod.google.com ([2002:a5d:87c1:0:b0:9ea:8efb:92f7])
  (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:1c84:b0:70b:af3d:2b4d with SMTP id 006d021491bc7-71c5fc15ff8mr5665179eaf.22.1797217491846;
- Sun, 13 Dec 2026 19:04:51 -0800 (PST)
-Date: Mon, 14 Dec 2026 03:04:42 +0000
+ 2002:a05:6820:c91:b0:71b:800d:8201 with SMTP id 006d021491bc7-71c5fc500damr4871975eaf.77.1797217492931;
+ Sun, 13 Dec 2026 19:04:52 -0800 (PST)
+Date: Mon, 14 Dec 2026 03:04:43 +0000
 In-Reply-To: <20261214030448.2826328-1-souravpanda@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214030448.2826328-1-souravpanda@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261214030448.2826328-2-souravpanda@google.com>
-Subject: [PATCH 1/7] dax/device: validate mmap offset alignment against dev_dax->align
+Message-ID: <20261214030448.2826328-3-souravpanda@google.com>
+Subject: [PATCH 2/7] libnvdimm: add a discard operation to nd_region
 From: Sourav Panda <souravpanda@google.com>
 To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
 	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
@@ -96,90 +96,148 @@ Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com,
 	linux-mm@kvack.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-__check_vma() requires the start and end of a device-dax mapping to be
-aligned to dev_dax->align, but it never looks at the file offset.  A
-caller that supplies an aligned address, either as a hint that happens
-to be honoured or with MAP_FIXED, together with an offset that is only
-page aligned gets a mapping.  Its PMD and PUD faults then resolve to a
-physical address that is not aligned to the fault size.
+A pmem region has a flush callback that its provider fills in.  Add a
+discard callback next to it, for providers that can give the backing of
+part of the region back, together with the alignment that the provider
+requires of a discarded range.
 
-Reject offsets that are not a multiple of dev_dax->align at mmap() time.
-Also make the PMD and PUD fault handlers refuse to install an entry for
-an unaligned physical address, as a backstop in case an aligned offset
-still translates to one.
+Callers use nvdimm_discard().  It returns -EOPNOTSUPP for a region
+without the callback, and checks that every range lies inside the region
+and is aligned to the granularity before it calls the provider.  A
+discarded range reads back as zeroes.
 
-Fixes: dee410792419 ("/dev/dax, core: file operations and dax-mmap")
+virtio-pmem implements the callback in a later patch, and device-dax
+calls nvdimm_discard() after that.  pmem.c could use the same hook for
+REQ_OP_DISCARD.
+
 Signed-off-by: Sourav Panda <souravpanda@google.com>
 ---
- drivers/dax/device.c | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ drivers/nvdimm/nd.h          |  3 +++
+ drivers/nvdimm/region_devs.c | 45 ++++++++++++++++++++++++++++++++++++
+ include/linux/libnvdimm.h    | 19 +++++++++++++++
+ 3 files changed, 67 insertions(+)
 
-diff --git a/drivers/dax/device.c b/drivers/dax/device.c
-index e52f4886fbaa4..9c956085d9122 100644
---- a/drivers/dax/device.c
-+++ b/drivers/dax/device.c
-@@ -14,8 +14,8 @@
- #include "bus.h"
+diff --git a/drivers/nvdimm/nd.h b/drivers/nvdimm/nd.h
+index ed69dea5b75fd..8547b27f3f8d4 100644
+--- a/drivers/nvdimm/nd.h
++++ b/drivers/nvdimm/nd.h
+@@ -421,6 +421,9 @@ struct nd_region {
+ 	struct nd_interleave_set *nd_set;
+ 	struct nd_lane *lane;
+ 	int (*flush)(struct nd_region *nd_region, struct bio *bio);
++	int (*discard)(struct nd_region *nd_region, const struct range *ranges,
++		       unsigned int nr);
++	u64 discard_granularity;
+ 	struct nd_mapping mapping[] __counted_by(ndr_mappings);
+ };
  
- static int __check_vma(struct dev_dax *dev_dax, vma_flags_t flags,
--		       unsigned long start, unsigned long end, struct file *file,
--		       const char *func)
-+		       unsigned long start, unsigned long end, pgoff_t pgoff,
-+		       struct file *file, const char *func)
- {
- 	struct device *dev = &dev_dax->dev;
- 	unsigned long mask;
-@@ -39,6 +39,12 @@ static int __check_vma(struct dev_dax *dev_dax, vma_flags_t flags,
- 				mask);
- 		return -EINVAL;
- 	}
-+	if (pgoff & (mask >> PAGE_SHIFT)) {
-+		dev_info_ratelimited(dev,
-+				     "%s: %s: fail, unaligned offset (%#lx, %#lx)\n",
-+				     current->comm, func, pgoff, mask >> PAGE_SHIFT);
-+		return -EINVAL;
+diff --git a/drivers/nvdimm/region_devs.c b/drivers/nvdimm/region_devs.c
+index 09842ca681107..f248f1f61010a 100644
+--- a/drivers/nvdimm/region_devs.c
++++ b/drivers/nvdimm/region_devs.c
+@@ -1045,6 +1045,11 @@ static struct nd_region *nd_region_create(struct nvdimm_bus *nvdimm_bus,
+ 		nd_region->flush = ndr_desc->flush;
+ 	else
+ 		nd_region->flush = NULL;
++	if (ndr_desc->discard &&
++	    nvdimm_discard_granularity_valid(ndr_desc->discard_granularity)) {
++		nd_region->discard = ndr_desc->discard;
++		nd_region->discard_granularity = ndr_desc->discard_granularity;
 +	}
  
- 	if (!file_is_dax(file)) {
- 		dev_info_ratelimited(dev,
-@@ -54,7 +60,7 @@ static int check_vma(struct dev_dax *dev_dax, struct vm_area_struct *vma,
- 		     const char *func)
- {
- 	return __check_vma(dev_dax, vma->flags, vma->vm_start, vma->vm_end,
--			   vma->vm_file, func);
-+			   vma->vm_pgoff, vma->vm_file, func);
+ 	device_initialize(dev);
+ 	lockdep_set_class(&dev->mutex, &nvdimm_region_key);
+@@ -1173,6 +1178,46 @@ int nvdimm_has_flush(struct nd_region *nd_region)
  }
+ EXPORT_SYMBOL_GPL(nvdimm_has_flush);
  
- static void dax_set_mapping(struct vm_fault *vmf, unsigned long pfn,
-@@ -148,7 +154,7 @@ static vm_fault_t __dev_dax_pmd_fault(struct dev_dax *dev_dax,
++/**
++ * nvdimm_discard - return the backing store of physical ranges to the provider
++ * @nd_region: pmem region
++ * @ranges: physical address ranges (inclusive end), each inside the region
++ * @nr: number of ranges, 1..ND_DISCARD_MAX_RANGES
++ *
++ * Return: 0 on success, -EOPNOTSUPP if the provider cannot discard,
++ * -EPERM if the region is read-only, -EINVAL for a range that is outside
++ * the region or not aligned to nd_region->discard_granularity, or the
++ * provider's error.
++ */
++int nvdimm_discard(struct nd_region *nd_region, const struct range *ranges,
++		   unsigned int nr)
++{
++	struct range region = {
++		.start = nd_region->ndr_start,
++		.end = nd_region->ndr_start + nd_region->ndr_size - 1,
++	};
++	u64 gran = nd_region->discard_granularity;
++	unsigned int i;
++
++	if (!nd_region->discard)
++		return -EOPNOTSUPP;
++	if (nd_region->ro)
++		return -EPERM;
++	if (!nr || nr > ND_DISCARD_MAX_RANGES || !nd_region->ndr_size)
++		return -EINVAL;
++	for (i = 0; i < nr; i++) {
++		const struct range *r = &ranges[i];
++
++		if (r->start > r->end || !range_contains(&region, r) ||
++		    !IS_ALIGNED(r->start - region.start, gran) ||
++		    !IS_ALIGNED(range_len(r), gran))
++			return -EINVAL;
++	}
++
++	return nd_region->discard(nd_region, ranges, nr);
++}
++EXPORT_SYMBOL_GPL(nvdimm_discard);
++
+ int nvdimm_has_cache(struct nd_region *nd_region)
+ {
+ 	return is_nd_pmem(&nd_region->dev) &&
+diff --git a/include/linux/libnvdimm.h b/include/linux/libnvdimm.h
+index d929d83abf3be..9b54349d164b6 100644
+--- a/include/linux/libnvdimm.h
++++ b/include/linux/libnvdimm.h
+@@ -124,6 +124,7 @@ struct nd_mapping_desc {
+ };
  
- 	pgoff = linear_page_index(vmf->vma, pmd_addr);
- 	phys = dax_pgoff_to_phys(dev_dax, pgoff, PMD_SIZE);
--	if (phys == -1) {
-+	if (phys == -1 || !IS_ALIGNED(phys, fault_size)) {
- 		dev_dbg(dev, "pgoff_to_phys(%#lx) failed\n", pgoff);
- 		return VM_FAULT_SIGBUS;
- 	}
-@@ -194,7 +200,7 @@ static vm_fault_t __dev_dax_pud_fault(struct dev_dax *dev_dax,
+ struct bio;
++struct range;
+ struct resource;
+ struct nd_region;
  
- 	pgoff = linear_page_index(vmf->vma, pud_addr);
- 	phys = dax_pgoff_to_phys(dev_dax, pgoff, PUD_SIZE);
--	if (phys == -1) {
-+	if (phys == -1 || !IS_ALIGNED(phys, fault_size)) {
- 		dev_dbg(dev, "pgoff_to_phys(%#lx) failed\n", pgoff);
- 		return VM_FAULT_SIGBUS;
- 	}
-@@ -283,8 +289,8 @@ static int dax_mmap_prepare(struct vm_area_desc *desc)
- 	 * fault time.
- 	 */
- 	id = dax_read_lock();
--	rc = __check_vma(dev_dax, desc->vma_flags, desc->start, desc->end, filp,
--			 __func__);
-+	rc = __check_vma(dev_dax, desc->vma_flags, desc->start, desc->end,
-+			 desc->pgoff, filp, __func__);
- 	dax_read_unlock(id);
- 	if (rc)
- 		return rc;
+@@ -149,6 +150,15 @@ struct nd_region_desc {
+ 	int memregion;
+ 	struct device_node *of_node;
+ 	int (*flush)(struct nd_region *nd_region, struct bio *bio);
++	/*
++	 * Optional: return the backing store of @nr physical ranges to the
++	 * provider (e.g. a virtio-pmem host punches holes in the backing
++	 * file).  Subsequent reads of the ranges return zeroes.
++	 * @discard_granularity must be a power-of-2 byte alignment >= PAGE_SIZE.
++	 */
++	int (*discard)(struct nd_region *nd_region, const struct range *ranges,
++		       unsigned int nr);
++	u64 discard_granularity;
+ };
+ 
+ struct device;
+@@ -310,6 +320,15 @@ u64 nd_fletcher64(void *addr, size_t len, bool le);
+ int nvdimm_flush(struct nd_region *nd_region, struct bio *bio);
+ int generic_nvdimm_flush(struct nd_region *nd_region);
+ int nvdimm_has_flush(struct nd_region *nd_region);
++/* Maximum number of ranges accepted by one nvdimm_discard() call */
++#define ND_DISCARD_MAX_RANGES 64
++static inline bool nvdimm_discard_granularity_valid(u64 gran)
++{
++	return gran >= PAGE_SIZE && gran <= S64_MAX && !(gran & (gran - 1));
++}
++
++int nvdimm_discard(struct nd_region *nd_region, const struct range *ranges,
++		   unsigned int nr);
+ int nvdimm_has_cache(struct nd_region *nd_region);
+ int nvdimm_in_overwrite(struct nvdimm *nvdimm);
+ bool is_nvdimm_sync(struct nd_region *nd_region);
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
