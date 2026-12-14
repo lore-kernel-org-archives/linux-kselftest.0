@@ -1,101 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797265678;
-	b=KJukK5TSkh0E8v/cshAkXMZS/G/KOF7uCjc5XATbRKK6utyoYZ/GufblkZW49gdsdOQQ
-	 ctcofz49vntSCS2RM+2tKz4J/Kmn/sMJnivIX8fbLFDOVr0SrvdW8I8nu+DROBNUTCvGv
-	 XTYJ6pztgd2k2GADMi3jFtc1QPRoWzY2edifIrIwlz5dirhfSYRcjIs10/ej9SGJrINBm
-	 rukslDQ/7QCpK6cfYQbq7zpu7WETTNqPX7kSMDv471ZcpBJy/dJFORyu6O3V7Jn9aLRnI
-	 GIGILJmJWqGmkbbCT1m5nk48sLpNVSb4+AAqKw1Ppi5aGepXZflODKYjzs3oVb8xX4A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265678;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
-	 X-MS-Reactions:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Pn24W/sAmPXt4PdS2pXRUnqZpsSkj1T8+bn/9QEAt/k=;
-	b=QBdqNejxS88oyBzepSZfBsYefyeREI64zedL+7KonlquC9ts0s8y8oR3REQiob8hWE9z
-	 5DGYB5tlkwshX7UrYWQQ4imiBfBW6KR9egUgOiHVdlO7u1QSwgtzvSrb5b7a0j5ZU5V6g
-	 xxiaJ1fqUQ7rrm7sbg4eYNCvKN2udPcpv4GNr1nXq0yFsZfcmjlFWoqaeAEjXI76Ynw48
-	 bTeIwsQbRlTFDtkGHfRqTTJy05pN/to50KkWnjsBT6aVWV3xC/GKOoz1kKBDbtcVPS6Lj
-	 9JzECNqFEc0SMYDFxiXD76l7BOrXzM+vSlY/nHcyqGuj0iiubrl6/PwT36oCNpOu+gA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GcXo46WJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.50
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010050.outbound.protection.outlook.com [52.101.61.50])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797266498;
+	b=1CnCOupjiG8N4OeML+yJXftOLdKUMyZQBMmXasz5BniAMQnvhiKDkwKJCrdis3ksyo1C
+	 p+HCRpGD1twRCQFP6ebJsMAvwQttwTo0gnnKqyyx1ppPJwLkQmWQor/iG+X0eIX09jMUR
+	 K8iTf6y9zNEw4B3ht43nTPEa/wD+Hf56C8rFwfRo63e3uKmIBGSS97XxgLtjuuJNmge+z
+	 o0MWFR3dYgAidAXORA2xDnmM94fRkH7MbN35JmzTDuK8ClsOQhl4yIjlIMeQZdppFj7ZM
+	 q1meUg443hKSJZQh5MC1mF8e1kSndh9jOetD5YZO4GPZ3f3N4y4BfwSVNEFocscr6vQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266498;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JsGw0DTIRbXASDOPlFRzcxooE3qUeAtYedirewLrsVI=;
+	b=QXrYK/0Iq5rpvzpS195g+jtt75hS8+4lu/zhC4ZYr4QKJkieFZBlXOCap/wZp25E68Iz
+	 7nqdQbaoqM7E0wJQcyDTi7XthpT9e+wCQGuOcXIZcDGhd+C+KHAS4mGjiGcXsMxX96bjq
+	 qXaFKZa52Ls9qoLzAu9XTRl87lmE4bbMftriebJE09WvNbHJmTbl6vCpqGd0RdJhYjIJ6
+	 jX07JYhO66kjqaZcbRjW+JACqtUAaDyTUj8OBlojmjAxGzilFtM9q0PK2HLvhupntBo9z
+	 9tKKS+VpaZJAd/CorK31miuIs4XyLVyvs+S0R07qiav4XuIeRtidWSuo273Z4TDaRqA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dn0Am1dv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C85606A31D;
-	Mon, 14 Dec 2026 16:27:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31C85606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04005606A327;
+	Mon, 14 Dec 2026 16:41:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GcXo46WJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LdtCHPC59qOkLE9z7PiLcd4qIWvIoFvblA20u2UcS3Jan3j0UO9hKQGBoT0DagLot7KCw2S7cG9ns5mqr5Ul596w2lT7lIPtNNTCHaCvJliVnsxBJiCRq4vBoHA9cc3wi88kPOEsOJzEibLjay7rZPGKjAX/+UA3K+fVYAmsuSBlKQISRokQ9Dqzmx1RJEQsfxy0gZfaWI93LeaH9QMvLhxgmAC3rvHm2af913r72wxAhl1RsesQgjAr5zECPbyywltUwa0Ps7x0ZyOPPa+H6EYs1JjbNWhKYrIBz/UkqNpKLJbKv0fc4v1n9jD5OS9jglIuVU9c6AsUks/tG1v72Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Pn24W/sAmPXt4PdS2pXRUnqZpsSkj1T8+bn/9QEAt/k=;
- b=hcKavpvq0TlHjfh2uiibHRJTYus7j6TvHPZ/1p66DK04WWEwUevCx33yz8MDdc7dpqZ10lReyB95lzhOtnRavKM8nb5ZDY90B07+McLj0XmsAc14Mbk1S0nB2O3gYtDd2cVhtzIl7z2WTd3MeT/ITgULtrcBBsRzs8ehUhLFYSE5hSmVHXqJHTs2SNqZsP98KTmDWY39nSoa1i+mR9l9vElsFoymGMJPVXkAdkmHN0U8ssawsvaMGcoitvEFje9G1MQjZlYCNswuPN+gFMeZylJKW8sH1ZM8q+ilEIRaar0zAeCFrKSVnK8sWd3gY+9EvzjDY5x7Na0twaFSsbWH6g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Pn24W/sAmPXt4PdS2pXRUnqZpsSkj1T8+bn/9QEAt/k=;
- b=GcXo46WJxyIh/QOm+f3lUqI+hWNHa3PY97gd7c8fOg2d0X+Uj4ZnyJgaMQPw4IMZefabrS1kHQMtGJoNrIruxOicVWt0KMbbE9mKgE5nCtQueT77ub3fBmzC632h64vjc/Xl1N+9jsK0opFnWkqOoPkPOSDAesXkDoEdJjxdXFOzdumA/fjqumgqmrEFMkX6w4IzkXk4eyjjBOV3DRzjwpazLm9e20YlrboWunt51Hn0n7m87mPyQC2aPX2c9qzHe0Eijser0nDsLpqaInRH6Hos3yVUfjkA25jD8eXYp77w8emIrCZdUnp6XJibttmrRP+Lk/eAuInuebE/oBwF+A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
- by PH8PR12MB7157.namprd12.prod.outlook.com (2603:10b6:510:22b::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 16:27:52 +0000
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0709.009; Mon, 14 Dec 2026
- 16:27:51 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: Kurt Lin <lylin1023@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Shuah Khan <shuah@kernel.org>,
- Mina Almasry <almasrymina@google.com>, Sayali Patil <sayalip@linux.ibm.com>,
- Song Hu <husong@kylinos.cn>, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
- Li Wang <li.wang@linux.dev>
-Subject: Re: [PATCH 1/4] selftests/mm: don't wait for a hugetlb reservation
- that is expected to fail
-Date: Mon, 14 Dec 2026 11:27:47 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <05D9E525-6FDA-4F7B-9507-7A8C8BF54D08@nvidia.com>
-In-Reply-To:
- <20261205-hugetlb-charge-multi-cgroup-v1-1-e88105afc12a@gmail.com>
-References: <20261205-hugetlb-charge-multi-cgroup-v1-0-e88105afc12a@gmail.com>
- <20261205-hugetlb-charge-multi-cgroup-v1-1-e88105afc12a@gmail.com>
-Content-Type: text/plain
-X-MS-Reactions: disallow
-X-ClientProxiedBy: MN2PR16CA0054.namprd16.prod.outlook.com
- (2603:10b6:208:234::23) To IA0PR12MB8374.namprd12.prod.outlook.com
- (2603:10b6:208:40e::7)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dn0Am1dv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDD8D1F01564;
+	Mon, 14 Dec 2026 16:41:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797266497;
+	bh=JsGw0DTIRbXASDOPlFRzcxooE3qUeAtYedirewLrsVI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dn0Am1dvIJUy07J9QT65BN5YNgNR9McddOEG72Oq9/Xcxiq1lc9mDosvSuqonY5xH
+	 7aQGUwTxvUnt0R45FHhcjbxFXk7xaLs/+ATLCYOOClLwC/jDJGP6nGAw8+Cohlte93
+	 C+fGO/Gys8OsUQY5rxg3weWajmoDdr7TA+sp4cEAOzfNURK0FwTtuQuD4znx3C6Ipd
+	 IykXjox+s+KUSMNMGK5dWsTspQhHoigIOABJe8cYHde5f5o8XmZfUjnOQVOaOGdR2/
+	 ycfzVmo370nH/x+Ftz0dFxE42xqwnwRxPpYwTRwmKnjC5S6L9k7k10Vz66TJRNUFid
+	 skd07YiSDKWcA==
+Date: Mon, 14 Dec 2026 16:41:30 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Justin He <Justin.He@arm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Wei Lin Chang <WeiLin.Chang@arm.com>, 
+	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, nd <nd@arm.com>, 
+	Joey Gouly <Joey.Gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
+	Suzuki Poulose <Suzuki.Poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Catalin Marinas <Catalin.Marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <Mark.Rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
+	Sascha Bischoff <Sascha.Bischoff@arm.com>, Dan Carpenter <dan@pereq.eu>, 
+	Yao Yuan <yaoyuan@linux.alibaba.com>, 
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, 
+	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before
+ first run
+Message-ID: <ayAYgHuVsXnyriMG@gremlin>
+References: <20261206031105.497206-1-justin.he@arm.com>
+ <20261206031105.497206-2-justin.he@arm.com>
+ <oqqh3xwyszpkern4hrpvrl6ydcl2c7sncito4p3c27smv5wvis@547m3aowjrbi>
+ <AS2PR08MB97865C5B146B6474A85C7CD4F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
+ <86jyllwlgf.wl-maz@kernel.org>
+ <AS2PR08MB97864AE538CB541EA839D458F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -105,83 +72,82 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|PH8PR12MB7157:EE_
-X-MS-Office365-Filtering-Correlation-Id: caa06e38-330e-448f-35e2-08df59ff321b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|22082099003|18002099003|10067099003|56012099006|261021123027099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261026140227099003|261009223027099003|6133799003|5023799004|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	XSMCzFp6aSxuGQex5XRxmxAKTwshCYDG/8gRjrZfUfeRmmHJ88r1Sxy9TnHW5WQCIHxahjcxekHwBqv8b/2VHfaZQ00Oagm+4Ohe/VZEyzSLln62v0TMpJYA/Jo6xHjH+HO/COV4A2/7lzHJ7aS5IRQfCSjjdC6XH2eP76FWLGVZjuy8d3w+ltyIz5luzbUAp7+rc1L0BgZIO9O+tIdoGdOdJ1LvAwpEOaKnFzwONo1rxYkzaL6xyb1V1jZ1xFKTPjORd+v9RrJI73PFX3NAs4Skwuh9ioZE1cD+RmuB6FntyuYDAZsEu+JhQ6GFffF7HiAF/9irjibTaHJEKScsD7tIIgSSx9iFOB0tplpeBwnB1aJNXroD60D5Gn5U5l86MlhIaCouXgCBgUPijFM3hzPhJzE/zM75QENOGS+Wg8uI8qd9rMdO8dWodd3jM/Lt21cUL3EuZy6HMqMugS6M3dv7swgAgGgtuq88uNmAVu+407uHTJ0/kLUtcKseak4/bQn/JHHPtSwoYpeYP86AYfpE2n91kbxbAGhcgJMp2oTIl2Gs3g7cjHZiipO/g3Ut0f4tMpfguBj+D7/e20eYZzsGzQYmeCw44rrLxcbTIR4UR6/xSlEdfxYWcVVdCpeAZBK9MHGKx2SwKLyf7gxkMiuLfxkA39pZ4gfd1Mgk8kY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261021123027099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261026140227099003)(261009223027099003)(6133799003)(5023799004)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?4nxKxqCdvkqnkXgiyQmimGh1ReF5aei3tDrM5MwhImVnGe4S7Xs4Gc1CJ/xo?=
- =?us-ascii?Q?0sqrfRwftHHH2y1xIy6I6Ir9Mo+GgPxFp29v+vXVtv1RLHrcUi5A0Tt0tqiy?=
- =?us-ascii?Q?vXpSA2L0jJw/0EWPtM3HFPF50OIupwY8l1kYQOxNkz0eLVypieUZjRxAFT4e?=
- =?us-ascii?Q?WO9nYxSbif6xyUbjLfghyepakORPgeG+BEhTCMltTNlhDjeyML0b8zim4IGY?=
- =?us-ascii?Q?oVKnPLTH9PwTZBPXh6mh8EUiEMZf1cmi+CrOR8Kgn62nLPRo98LEjloloPhm?=
- =?us-ascii?Q?M3SlxWun/xOd58emXlemkZQej/fHELNhxAnY7dXdd03ybq6AajKsl2Z/snRX?=
- =?us-ascii?Q?7oCLsY6l/JcI0Y7mtphtNdtdR4KrNQNG9jMUnxK0oDzrERkTI6ViwRUMToqM?=
- =?us-ascii?Q?+5JlJPYjAsd8FpmnJKuy2fbY87WeIjrf7pa1odpMVQrP2lkoltz+ZoPWoItu?=
- =?us-ascii?Q?/3udi4vjlPGZxyAovRLEhzQIjjxDdaqpAHsOO0IIv9yetbVCMB/NdEB9sFu/?=
- =?us-ascii?Q?AsQl4SggK2xpeDGKc8LG9TSdtuUGH5lD16OIQLZi4MMp9dW+YPYrermOWOJ0?=
- =?us-ascii?Q?jMvA5ExFUzPe662O8xzHtr6KKhC2ldVKLlJPSll8Uz5QfzuzF8g8ASG/L3k1?=
- =?us-ascii?Q?N5vvVwX67Cpt2ROzhn2WleiZYelz4tIKLFJOBWLyJDDF713kHLH2/WM52lrd?=
- =?us-ascii?Q?MdzPESEqQ5oJDnYTCKbG16RCRPDbsl5NDttkV2lnqV/etR3QV/sraesszYYK?=
- =?us-ascii?Q?UF9ymp9vwluGUYSlN/iJ+71d9cMvPu9US96fq+lxi7lCjOZmpZowFrmiH02t?=
- =?us-ascii?Q?mcvElkQw5ussjqz9h3qMFsgDmnojrNWwWapHawG3EUOHJuSOfGIVIrxYQmhL?=
- =?us-ascii?Q?+BSANxFSI9mEaB9+RCxA+M+oQNLNTPt23YFOhpMzt+ZLci1bPgFWGd1rLP0G?=
- =?us-ascii?Q?iNbar3+glKCDm/9Qa4VAobjglSIEBhUbWCJ4YDdgFLp9iXUkzd9D4p6krKfv?=
- =?us-ascii?Q?fQpWnysIgu4KOHFfAMRi1BTfJUFhsYhOcgWtggzU/TSxyfYT8ObkcbQmDZ7v?=
- =?us-ascii?Q?t3F2X8pENgr+FaKw3K+DNx6SVFEdNhkA4BwUCaq3AYSRy2OwM8Km5q5rvnRh?=
- =?us-ascii?Q?WmAPUxfhlC19NSa2IjnuEnpx8nFpj/lQuH4+0df/T3QivareWbl5zgx9HHpR?=
- =?us-ascii?Q?46C9UUnCJAhHh0SFFaMKof8EcXg3r8a6CbHbxW2+bZ4imsowDfWQbMPGUCUT?=
- =?us-ascii?Q?kSCV9kWV+82nFDHsgxrmF4UCkpPNp5ir7vKuJVC7o8Irz7wfbrzYfzcvrrgK?=
- =?us-ascii?Q?U1lZxPJp1BKTiOaadDUq7t63mJzNemAMhgXXsqAUwPv4TNQpFmJ/wOgYslaL?=
- =?us-ascii?Q?yeqLWUHWOU89R0Hv/ihWWm15s3rPjYLXNlvguh1LkSKw7iwTQRg1Rt67pKsg?=
- =?us-ascii?Q?Kxsg8IFfiuPw5OkjzpuN9xSMfQk2ix8cRg/ZnT76gUPVSN5i3vYVV5Y3L9hF?=
- =?us-ascii?Q?iGK54NJ2SkOTIWDN2M3Nvd6J+fftwaTYXO/nfh9oOkvHXMPmamLjUNmOlSVh?=
- =?us-ascii?Q?y3iE0YUg+KDsGIysq755HXxWEwYceTCTM7VceJMEWYJ/wdC+eUBkg5Wolt1x?=
- =?us-ascii?Q?7MF+ykvcak7Kf6ImqEiHpBd1eet2DI4q0Nj9wAS4pWB21RdFMegTr8L6vkfJ?=
- =?us-ascii?Q?QrT1kzw6MUNBmsb6Iv7CyoVVebMj2LhoRKvoWw9jjLpQAsAs?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: caa06e38-330e-448f-35e2-08df59ff321b
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:27:51.0469
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: YaEGvqxtR/pzGtGdrmPGv77gJ+AFGnmK+MLiELZRzx4U4r4Fqh60ZfKG8RD1YGKT
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB7157
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <AS2PR08MB97864AE538CB541EA839D458F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
 
-On 4 Dec 2026, at 12:31, Kurt Lin wrote:
-
-> After a synchronous write, write_hugetlbfs_and_get_usage() waits for
-> the reservation usage to reach the requested size, even when the
-> reservation is expected to fail. That wait then times out after 60
-> seconds.
+On Mon, Dec 07, 2026 at 09:57:35AM +0000, Justin He wrote:
 >
-> The "more than reservation" and "more than cgroup limit" cases, hidden
-> by a stray 'continue' today, take this path. When they were restored,
-> the hugetlb category of the linux-mm CI hit its 300 second timeout
-> after three such waits.
 >
-> Only wait when the reservation is expected to succeed.
+> > -----Original Message-----
+> [...]
+> > > I agree, the split between kvm_running_vcpu and __hyp_running_vcpu on
+> > > VHE isn't graceful. I couldn't find a cleaner option either without
+> > > changing the generic KVM_PRE_FAULT_MEMORY path or breaking userspace
+> > > setup ordering - as you noted, finalizing early can fail and would
+> > > also block configuring ID regs, vGIC, PMU, or SVE after pre-faulting
+> > > and before the first KVM_RUN.
+> >
+> > On the other hand, we have a unique opportunity to avoid the papering
+> > over the issue:
+> >
+> > - pre-faulting is brand new, and we can still break in as much as we
+> >   want (we can even take as long as we want to fix it if I disable it
+> >   upstream right now)
+> >
+> > - injecting an event is not something that makes sense much sense
+> >   without having the state configured. Even if an SError can be
+> >   injected in the non-NV case, an SEA absolutely depends on having
+> >   VBAR and such configured.
+> >
+> > Given that, pre-faulting and event injection before having defined the
+> > state is pretty stupid. So I'd really like to explore what it takes to
+> > get these two suckers to do an early init rather than making
+> > everything else even more fragile.
+> >
+> Agreed. Performing the one-time initialization before vcpu_load() in both
+> ioctls avoids partial loading altogether. It also ensures that
+> KVM_SET_VCPU_EVENTS evaluates exception routing against properly
+> initialized state.
+
+OK so I see that this is something of a mess then, right now, ugh. Thanks
+for looking into this.
+
+So kvm_arch_pre_fault_allowed() already checks kvm_vcpu_initialized() and
+kvm_arch_vcpu_run_pid_change() (which establishes state that we need) runs
+afterwards at first KVM_RUN.
+
+I remember (I think, maybe :P) looking at this when working on the series -
+the concern was that if we do perform the initialisation there on
+pre-fault, that could be out of order for the user who maybe wants to setup
+other stuff (register settings, etc.) _after_ a pre-fault.
+
+OTOH - Marc, am I understanding you correctly that you think that'd be a
+silly thing for the user to do anyway, so it makes sense to do this
+regardless?
+
+I think you'd definitely need to update the documentation to explain that's
+what's happening (in the KVM_PRE_FAULT_MEMORY section of
+Documentation/virt/kvm/api.rst).
+
+I agree that injecting a fault _then_ wanting to change how the VM is
+configured is a pretty braindead thing to try... :)
+
+But for KVM_SET_VCPU_EVENTS, isn't doing something similar there quite
+dangerous? VMMs are presumably running that whenever, and locking the
+configuration at that point could therefore be problematic?
+
 >
-> Signed-off-by: Kurt Lin <lylin1023@gmail.com>
-> ---
->  tools/testing/selftests/mm/charge_reserved_hugetlb.sh | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> I'll rework the series along these lines, separating the one-time
+> initialization tracking from vcpu->pid, and send v4 after testing.
+
+Thanks!
+
 >
-LGTM.
+> ___
+> Best Regards,
+> Jia He (Justin)
+>
 
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-
-
-Best Regards,
-Yan, Zi
+--
+Cheers, Lorenzo
