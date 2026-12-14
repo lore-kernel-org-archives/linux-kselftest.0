@@ -1,81 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255123;
-	b=sbV1EWgjFOd6mCxBdIDa3acIqle7gyL1+37q2nzOHQXj7TheqatVgVbx5uPEVaQ6tTmb
-	 HD2oCLyUuwW9h76LgBQtqWt2XnKqipU/mxv3139BKA75lPxsDuJOFsyMvbpktD8pZJIgn
-	 Cpb9SaGDgKsPkx1DHFPA0540FRSP4lb2eMsRxHNKkDUx7Tl1USW+01p1omw7KBK6N/xlV
-	 Xhp54QkRS5dgL6/3zK5UVopYh2BjXsN+ZYEuZvybXMYPhVb1Bz1PhUqBBGekWM2zE81tH
-	 e63KwNuu6jeDNkICqbA4MMFT6NfWQiWimwQUhJkc1bjMI3hCmEcV2PxVfn2rfocKrOg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255123;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=hoHl277v3ycqQCIojxRjY6yQ40CJdp029i0DY6bpP5w=;
-	b=D+ftt6X7K76z+PuR5n0Ra5lZkSEWbkG+FlwJ+9WGX96TA7NmL4dV//sIVwPdgsOnjaPs
-	 ioWASEHoVzi+kKEUDz3KD5HvJMN2DyHdI3lKFlWCpwHd1FI7DSG6E7HJoeCYytqqsZVsj
-	 8SoWzXmxNS2mPQ6BouVgqOESsSLOVVfH8nGIY21gDoxpYM6ZgI36MhPuFdTfogJQKxlBY
-	 wqKXn1+9XJY9MncgCaOcMdIy06JMr/nNO36MSlNQ3a+TYJDlGKPblCXa3RICSXe8YnTjJ
-	 QwzG3b5D4Ns9zxzDPb7WZ3EpGDIylctEDE8vDhwlT3U/q5UInZBxaoWV5CJivJsMg3w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oKsIVV1H;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797256476;
+	b=GkEfzeF/gkVEiPDUxjPyYLlJsAdF/CeHltcILAv++LfiwF+px/6UHjuBn3nYKTp2Goxh
+	 bpK/+MDs/68d2Gn6UeUkJVGVVAGNioDeNxbveIPhLs/hooycT/3vdiChXXr9A4iBkblL7
+	 6kT2mdJ4w0QtdGeb04jhyeEczV0u0d7q2g7o3EKw9hkKl6H08H30tWsEBwgvgMDM1rfQ6
+	 8CrpYIWoRYVd0ehdk9R4M3OMrQ+3icegaFP0pCtctsOMAovZDQnv/EhBdTU+yKCylmR/O
+	 eWHDuJ+sO6xVyE1GcVcAetAQm8eodLCXMJa7IqeMi+gjNvIOg+QFmUloSp6rqX/AwgA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256476;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JfFuu+Q4hf/a3bTd4qYuz6KOVRKm7NqTcuDei1DbuFA=;
+	b=HX8mUeh5o1jYq4glEtDTa9kGV9sBmj8lz4KaDYZClpqKCNBfe9yoOsR4D0wztcL0BQ/P
+	 ZwLir4SzOG+JlqX7TbyCNGTunSMVFb6UNB/7wlpBSzkB1FiyUD/5rX3pZW+bsmxTCPdI8
+	 rbRO4BqeJA+7eCkMOPo0gNgMk/Q2zlzyMG9P0vfTcv8zLfA6xXpkSwtAEaqx3lMjNdcf5
+	 S3FSyFctMK6ipEBDyBFsGtTUKEu8QWrzSVlN1AX2Xz5Fms7nmJXaHWqSerB6+9SBPlROU
+	 CC1bqwUfAATOa8g70ZFEmvAjecK7ayMryOJ2nHU5KHQnJ5jTiPOXOjwIUNdlYnMuaQA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VZ2A3bmW;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jyy7GWz2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8677606A330;
-	Mon, 14 Dec 2026 13:32:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1087606A339
+	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 13:54:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1087606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oKsIVV1H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CFA81F00936;
-	Mon, 14 Dec 2026 13:31:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797255123;
-	bh=hoHl277v3ycqQCIojxRjY6yQ40CJdp029i0DY6bpP5w=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oKsIVV1Hzl+7jvaU/XNzWz8SfkgfPLUzyZZf2g3yhICtuba/0mBOn2WVXdA+pGXLT
-	 NDfFLoZP94XAo93kwkjE9LDE7pVcsuEKAdUTP8Km9HN0THiQGeYMbsV8RAsfzkz3bz
-	 9ragDMGMA78zKhZuipilUfdBKRxYlE11ea/fHuoKDPNADZ+F9+tdTLKAqYg+N/zyV0
-	 hZcdEjcV6D9UME/kBSGZQBNvSE/BTi2xLINdstvzS+5iqVbWmjUR9Vu0lY48qst8NT
-	 tcEknCxSZhRvIVt6XuPmeUxImYV6viCILDc6V0N3B6pUG2UkkkCG/bqGx/3/58EyqK
-	 JslitVK0RamaA==
-From: Christian Brauner <brauner@kernel.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	tglx@kernel.org,
-	peterz@infradead.org
-Cc: Christian Brauner <brauner@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	mingo@redhat.com,
-	juri.lelli@redhat.com,
-	vincent.guittot@linaro.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	paulmck@kernel.org,
-	boqun@kernel.org,
-	shuah@kernel.org,
-	kees@kernel.org,
-	viro@zeniv.linux.org.uk,
-	jack@suse.cz,
-	oleg@redhat.com,
-	bestswngs@gmail.com,
-	xmei5@asu.edu,
-	xujiakai24@mails.ucas.ac.cn,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	kmehltretter@gmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 01/13] sched/mmcid: Move the execve() hooks into exec_mmap()
-Date: Mon, 14 Dec 2026 14:31:51 +0100
-Message-ID: <20261214-kursrutsch-zeitweilig-betuchte-c948d0597b4e@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <be70a178db85ef74c1c8366e235ed43ecfeac546.1796169827.git.mathieu.desnoyers@efficios.com>
-References: <cover.1796169827.git.mathieu.desnoyers@efficios.com> <be70a178db85ef74c1c8366e235ed43ecfeac546.1796169827.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VZ2A3bmW;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jyy7GWz2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797256474;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=JfFuu+Q4hf/a3bTd4qYuz6KOVRKm7NqTcuDei1DbuFA=;
+	b=VZ2A3bmWbIxL2Z4H/f3+Fv88JsbDsSWQr48JJ262sueTyg5WECLNQfBlVv7tLraAz1sWne
+	RIPSCm0o1VmO7jbD8cPfHzh4tVqrqZheisJP8h5HkbTrzY9i6mTCUGP9cMPSRBAdsRb/fw
+	DXHI18FC+k5j3hJTYeqPP6TGekGhxNA=
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
+ [209.85.219.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-609-jhhTlzhgMqK9q6MEZ4q6xw-1; Mon, 14 Dec 2026 13:54:30 +0000
+X-MC-Unique: jhhTlzhgMqK9q6MEZ4q6xw-1
+X-Mimecast-MFC-AGG-ID: jhhTlzhgMqK9q6MEZ4q6xw_1797256470
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-9212747f4a4so1766186d6.2
+        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 05:54:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797256470; cv=none;
+        d=google.com; s=arc-20260327;
+        b=p9rpmy3tgApIvaUlnn4jYFknHi3zJV9wW+VciSkuVD13JVcW2Du47gtDjsya1TuFpV
+         STTotoV/euR7v/ANJYMsgGHQe+zlj5TU+UQmxIRzOPB4GiNffMFbCli85GmkU5nxX2Ny
+         /A/5uzdsphSlCAYZNOBBrACa9wDDtBVjjLCkwehnt3+LxC3Bw3/mzGEruAz8V8EJffXM
+         OWOUgS4/AXywPI1YfT8wg2Vs5LxUQMO1EYDW9KENa90paSIudslMLQ8MzFn748j9f+0v
+         ryWxn60/unpOKx/arr05k27PpKq6I92VL+3D6P2akINfGEExdIsC8gWf5dzfJU5JSRCH
+         xqEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=JfFuu+Q4hf/a3bTd4qYuz6KOVRKm7NqTcuDei1DbuFA=;
+        fh=Tro/4ENpkJfojYbw6NQPQPhb+ko3Ylmn+K3j+jj8ymE=;
+        b=gl+Tmg1Z/0QIjshYiDb//S3qL6XKPZVKGzZK9vDyEfAlonv8Y4ZX5jiViY/c89vHya
+         nrDRAYSxs4tYd06scN7Jg1+0n3089nb9PlcglGdgVbqs72faE9zsH9ODsz9Njg1arYqX
+         3sn+aQaoKnZq3ffwXGj+v6660H7xigoHKHBkgvY51RCoOGFCNiMjdDqOXuGcFujWyMaA
+         OrWb09sMm8bRZoIsqmb9VTMBl5bEkXDBIQdVo2GATfwljCMhLhFSjlK7CyyofW7zS0Ye
+         5Jj0kRXUPOZCMFVEuPyv0+mLs9PKS/z+8gmKORDdtGSilr6uN4JVlZ80EKnEyVcdfRWQ
+         9QHw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797256470; x=1797861270; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JfFuu+Q4hf/a3bTd4qYuz6KOVRKm7NqTcuDei1DbuFA=;
+        b=jyy7GWz2KQCFBNU0Bzsatj7UxL1oI2vSd3FIaHKCLK6jQ4PSlVgtthY3uQEpI5lYd2
+         LXAZ3074kZlYs1XCD6hqSc4vniSaVyzKGeDJs9hAzbLaj3I9xuwJ0LvUTIYJj0QAd3Du
+         HFod/yKNLInmK2GNIbBMr1u8CWfUpVXuShVmc1/kOYFArlN0vXn9PCPixiiUXSneJZ6g
+         9DOnCFQtnFwSlNnHGr/+IuR75BooNwlSoz2BhsJeGY6v9oYQvNOGGMyoSC012THUF04C
+         oAGt5BT/BDPKFSJrRcBskBr26+LcZbNC+8CreHLYC3ycrSI0UAPid+pUg7EHT8zp/cp3
+         Gf4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797256470; x=1797861270;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JfFuu+Q4hf/a3bTd4qYuz6KOVRKm7NqTcuDei1DbuFA=;
+        b=FYUkpiIbBQaMZj8I++f/cTSer0lczHe5nCG+26uy3x2ZOPHXgRZ91zunltbDXHB0xJ
+         e/4ptI5w7pzmSw6mjgEDw2fj4HuCQBSSl09CIYwFTM4UESQB/W2LGMYTn/P7dKVm/+rr
+         P2lh2QDE540FZVeaCx+xiZSmr71H0oxKH2uW4xnYjoVeiazj2fl78FKs+WRqulDP+DSn
+         pVZf+H2eNixvNYRYM6TBL93bM1KUpUHI/WeZMrpx4qwcg5V9EMpkaFjPwV9z8tEgrO6S
+         Qk3Grg1cESAaylriav3xvCd5sXWRSlrHvL/ykignq0VZ+AKsCtw0N1tcDHO9qjShhlC7
+         4vJg==
+X-Forwarded-Encrypted: i=1; AL+hErGhZ/eJtQaNxSLKNXTaqki0fQHLgNJVwwbBB9IVmNtqIIfXt2rpAknEsrZIw0HznU1WFuEPpfmFFiL/SgkvKME=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5Sbqa9ZMTOJGZO04eN0FaPwII4/Z/dR/aVdjl31eBNliAko4n
+	w/z0WOTTfybFSUi53MES9URnvnrIwoVpA4jLJJ1RNy5+lmpa0RfQFmXPPtjDHEYrIEMz7cuRAhs
+	YWiZfX6zBUnrr5pPth1Y0/eaTabBV6mTfUXJTJPVuH2QNkjsutIw9akN7nmsPJ+lpSd4uwvmuea
+	5TfKNWsyd0YnnLGwMe4ODESqfN9gkmZVrmJiUlTslbjtVBHboGryLNeYs=
+X-Gm-Gg: AZFdTZfhlaEJmKWkOwY/31/eLRwgG86pXatvzy46GaraL6g8I9JlpRoSH78ZbYW4A/9
+	0HkdCUTI1aioJi07Zu6Whxv4TK5aJHHMlY9MPQzBOFh362X/HqKwJeF+55fmnIMnJugauZ/oS2/
+	PnZ1eAkKY9wHllmB0T1IJYqAtfQMqPHB/l5AKIqzLbEDrM5esDfXkhmyYb
+X-Received: by 2002:a05:6214:27ea:b0:921:223a:fb7c with SMTP id 6a1803df08f44-923f3b76336mr211462226d6.0.1797256470050;
+        Mon, 14 Dec 2026 05:54:30 -0800 (PST)
+X-Received: by 2002:a05:6214:27ea:b0:921:223a:fb7c with SMTP id
+ 6a1803df08f44-923f3b76336mr211461686d6.0.1797256469535; Mon, 14 Dec 2026
+ 05:54:29 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -85,146 +124,72 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5443; i=brauner@kernel.org; h=from:subject:message-id; bh=LtmDoSF/6g4hz62WjLzCShbS5l1lY5j/FXmnxNnIrTo=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrH+/IVt93NTrA9T6Zrob/fPrp7bJZnnQrGiwXU HduzkpYNs+JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCax/vyAAKCRCOsFbVPuyx LSvLD/kB6LNXsIhGKV785a/MUirkowv9HqUYeOFSpN5yqKBwrzLtjJdx2e1jAQT+6pyO/772Uzc NPcB4au/dPtQBiBG7BvUDDoy6PFsxX36yZArc0kVRe38vJvJxLyTIjxDeA2uRFvm8/xj1THYWY3 mPmguplBNrlcqjFWPsj+PBxhVjPilpzcvHmk4sg2YFnd8djc3vt/vIrle2bxO6Qmuvpr7F5Yl8r PGQqRaY2X8NQj6021JL5Y2ZUwXo9KZz4Dt78ArUjo/Pba/NH8AMgWH8+HC+feLc80nLntUScx5J /BYKkDfMijpModGBrjlPn6zixBe5ZMKWq8HeeIcEltBrCFgJM/sZEc/L+tOwZstJLejWNtPuOgL OWhYzDchwOwjmV1nqwHapigIKivNycGMA4BceDX7oez0BygjWbTgPqbnFBQM8p99ULRSOu8p19a NTl2L0/FL4i/1SO2Miu1y7GEuNyNYLoho1W1h6kxZYz6aWQxj3MV1Zi7Ob9fp/kXttihAUSBPcu DBWzOHYV9Bw8vAp9gzX9DUKuLDbeF4bKQim+ED0YrvStoltLIFYMq43vxkDiZwnTZoD5SKHlEMb ysAew2C3EgpMyl5jtHYa5y+6+YZV/+CMsXVwcuIeYogQxNrad3CpTYErsCNHW/Qs94Ck7NPkgY7 O7MIAmJRxD
- SgQ+g==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
+References: <20261211170758.91995-1-sstamou@redhat.com> <ax9Q7k5wct7X77wY@fedora>
+In-Reply-To: <ax9Q7k5wct7X77wY@fedora>
+From: Stella Stamou <sstamou@redhat.com>
+Date: Mon, 14 Dec 2026 14:54:18 +0100
+X-Gm-Features: Aa3M54o6R9nWFaXLrBu06rZEq5xQnIVURG5czJzqoASGxPosQbq933oyrI9k1n8
+Message-ID: <CANf_8NFWDRGfnOWAKoAyAQGWk0Qnc8xhjCvDAPK--MSP=q0c6g@mail.gmail.com>
+Subject: Re: [PATCH net-next] selftests: net: nat6to4.sh: clean up network
+ namespace on exit
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	willemb@google.com, horms@kernel.org, shuah@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 01, 2026 at 07:27:49PM -0500, Mathieu Desnoyers wrote:
-> @@ -908,6 +917,7 @@ static int exec_mmap(struct linux_binprm *bprm)
->  	} else {
->  		mmdrop_lazy_tlb(active_mm);
->  	}
-> +	sched_mm_cid_after_execve(current);
->  	futex_exec_done(tsk);
->  	return 0;
->  }
+Hi,
 
-Sorry for being late as this in tip already. The placement is fine but
-this now takes mm_cid.mutex of the new mm with exec_update_lock held for
-writing.
+Thank you for your review. I will update the patch to clean up the
+namespace inside an EXIT trap. This should preserve the test's exit
+status.
 
-I have a series that moves most sleeping stuff out from under
-exec_update_lock (cf. [1]) and that I plan to merge for the next cycle.
+Best regards,
+Stella
 
-We've been piling work under that lock for a while and every reader in
-procfs, ptrace, perf and so on waits behind an exec that sleeps there.
 
-I know the mutex can't be contended at that point so this isn't a bug.
-But I'd really like to end up with no sleeping locks under
-exec_update_lock at all at some point so that we can keep it that way.
-
-The join doesn't need the mutex in the first place. A task can only join
-its own mm and the exec'ing task is the only one that has the new mm. It
-has no user yet. So there's no fork(), no exit() and no mm_cid_work_fn()
-it could race with.
-
-The first user doesn't switch the mode either so it never gets to the
-fixups. All that's left is pi_lock and mm_cid.lock for the affinity
-changes. So sm like the below on top of core/rseq?
-
-I don't care if it's done differently. I mostly care that there's no
-additional sleeping locks under exec_update_lock.
-
--- >8 --
-From: Christian Brauner <brauner@kernel.org>
-Subject: [PATCH] sched/mmcid: join the new mm after execve() without
- mm_cid.mutex
-
-Commit 0d47f7f041cc ("sched/mmcid: Move the execve() hooks into
-exec_mmap()") moved the join of the new mm into exec_mmap(). It is
-called right after the mm switch and so with exec_update_lock held for
-writing. The join goes through sched_mm_cid_fork() which takes the
-mm_cid.mutex of the new mm.
-
-The mutex is never contended there and exec doesn't need it. A task can
-only join the MM CID management of its own mm and the exec'ing task is
-the only task that has the new mm. The new mm doesn't have a user yet.
-So there's no fork(), no exit() and no deferred mode switch work that
-the join would have to be serialized against. The first user never
-switches the mode either. All the join needs is pi_lock and mm_cid.lock
-to protect against concurrent affinity changes.
-
-Add sched_mm_cid_add_first_user() and let sched_mm_cid_after_execve()
-call it with only pi_lock and mm_cid.lock held. The join stays where it
-is and no sleeping lock is taken under exec_update_lock anymore.
-
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- kernel/sched/core.c | 40 ++++++++++++++++++++++++++++++++--------
- 1 file changed, 32 insertions(+), 8 deletions(-)
-
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index fd441faade46..48b38dfc2515 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -10700,7 +10700,9 @@ void call_trace_sched_update_nr_running(struct rq *rq, int count)
-  *
-  * mm::mm_cid::mutex:	Serializes fork() and exit() and therefore
-  *			protects mm::mm_cid::users and mode switch
-- *			transitions
-+ *			transitions. Not taken when execve() joins the new
-+ *			MM as its first user because nothing else can get
-+ *			at the MM CID state of that MM yet.
-  *
-  * mm::mm_cid::lock:	Serializes mm_update_max_cids() and
-  *			mm_update_cpus_allowed(). Nests in mm_cid::mutex
-@@ -11080,6 +11082,14 @@ static bool sched_mm_cid_add_user(struct task_struct *t, struct mm_struct *mm)
- 	return mm_update_max_cids(mm);
- }
- 
-+static void sched_mm_cid_add_first_user(struct task_struct *t, struct mm_struct *mm)
-+{
-+	sched_mm_cid_add_user(t, mm);
-+	t->mm_cid.cid = mm_get_cid(mm);
-+	/* Required for execve() as the task is running */
-+	this_cpu_ptr(mm->mm_cid.pcpu)->cid = t->mm_cid.cid;
-+}
-+
- static void sched_mm_cid_fork(struct task_struct *t)
- {
- 	struct mm_struct *mm = t->mm;
-@@ -11103,10 +11113,7 @@ static void sched_mm_cid_fork(struct task_struct *t)
- 
- 		/* First user ? */
- 		if (!mm->mm_cid.users) {
--			sched_mm_cid_add_user(t, mm);
--			t->mm_cid.cid = mm_get_cid(mm);
--			/* Required for execve() as the task is running */
--			pcp->cid = t->mm_cid.cid;
-+			sched_mm_cid_add_first_user(t, mm);
- 			return;
- 		}
- 
-@@ -11234,11 +11241,28 @@ void sched_mm_cid_before_execve(struct task_struct *t)
- 	sched_mm_cid_exit(t);
- }
- 
--/* Reactivate MM CID after execve() */
-+/*
-+ * Reactivate MM CID after execve() switched to the new MM.
-+ *
-+ * A task can only join the MM CID management of its own MM and the
-+ * exec'ing task is the only task which has the new MM. The new MM has no
-+ * user yet. So there is no fork(), no exit() and no deferred mode switch
-+ * work to serialize against and mm_cid::mutex is not required. This is
-+ * invoked with exec_update_lock held and therefore must not take a
-+ * sleeping lock.
-+ */
- void sched_mm_cid_after_execve(struct task_struct *t)
- {
--	if (t->mm)
--		sched_mm_cid_fork(t);
-+	struct mm_struct *mm = t->mm;
-+
-+	WARN_ON_ONCE(t->mm_cid.cid != MM_CID_UNSET);
-+
-+	/* Protect against concurrent affinity changes */
-+	guard(raw_spinlock_irq)(&t->pi_lock);
-+	guard(raw_spinlock)(&mm->mm_cid.lock);
-+
-+	if (!WARN_ON_ONCE(mm->mm_cid.users))
-+		sched_mm_cid_add_first_user(t, mm);
- }
- 
- static void mm_cid_work_fn(struct work_struct *work)
+On Mon, Dec 14, 2026 at 3:15=E2=80=AFAM Hangbin Liu <hangbin.liu@linux.dev>=
+ wrote:
+>
+> Hi Stella,
+> On Fri, Dec 11, 2026 at 06:07:58PM +0100, Stella Stamou wrote:
+> > tools/testing/selftests/net/nat6to4.sh does not clean up the
+> > created namespace on exit. This was verified by executing:
+> >
+> > ip netns list
+> > ./nat6to4.sh
+> > ip netns list
+> >
+> > Fix this by adding:
+> > ip netns delete "${NS}"
+> > at the end of the script.
+> >
+> > Signed-off-by: Stella Stamou <sstamou@redhat.com>
+> > ---
+> >  tools/testing/selftests/net/nat6to4.sh | 2 ++
+> >  1 file changed, 2 insertions(+)
+> >
+> > diff --git a/tools/testing/selftests/net/nat6to4.sh b/tools/testing/sel=
+ftests/net/nat6to4.sh
+> > index 0ee859b622a4..e0e10a8a7e42 100755
+> > --- a/tools/testing/selftests/net/nat6to4.sh
+> > +++ b/tools/testing/selftests/net/nat6to4.sh
+> > @@ -13,3 +13,5 @@ tc -n "${NS}" filter add dev lo ingress prio 4 protoc=
+ol ip \
+> >
+> >  ip netns exec "${NS}" \
+> >     bash -c 'echo 01234567890123456789012345678901234567890123456789012=
+3456789012345678901234567890123456789012345678901234567890123456789abc | so=
+cat - UDP4-DATAGRAM:224.1.0.1:6666,ip-multicast-loop=3D1'
+> > +
+> > +ip netns delete "${NS}"
+> > --
+> > 2.56.1
+> >
+>
+> With this cleanup, the test return value will be overwritten.
+>
+> Thanks
+> Hangbin
+>
