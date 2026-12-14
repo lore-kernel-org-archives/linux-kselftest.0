@@ -1,47 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.79.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240627;
-	b=N4VedRROirqB08IFhX3WOAVtCcRu/LRhIEYLXnBWAmIm5tEdyd3OqoDM2/bjF89xyT/X
-	 gFhuuxQusRkfQKOOu3I8x4BaSHGBcYX7/6dJ77nVFTXNdnwcefVFgBsLqZhpYGviCoJhj
-	 vSBnAKVbYMtVe8gWIIH2GXS0/PSH7s3HIjOyFRznigcEewz/iv7qtVxU997hQL6FSh3Ce
-	 PYFxpXBRLZ9FfdkFfHagS3xOUTsi6xcmBIuCGpHCFcskdg77GWqvyFUmxsoOdL2wWXXUM
-	 dIzKcTfR3MXmHbtGPBmLQmPE+i2PLVDBqJQbAf4KXF1R0+mH7OHdNTXR3Ql9fIH6lsA==
+	t=1797240890;
+	b=zcK3fIZpAyEdY6VggwkqwYdHbQACX4ykdRccTou6OMWp4zMUKyk9CdElci6T3bRDf+k9
+	 oxl4AfydGmLb4ADEc5DECbIb2RtKs3M2G5VaMUP3i53Mozp8YAfWOVYA3hgkXQmhx+lTr
+	 W9xa8dAtMPfvO/BnSysj8DiVGXTVtCaonAESILGU0e6tlPotorOgyDZXsA6Qinei4Dmo9
+	 PpHF1ccIAnJcOpGe3rIj8Gu7yuyZMXp/kaxSPLgwKY1y2J8MH0LrwWitEaaPNSU2OaWu2
+	 5FlV1elOqJny5Qiw3QgrwN7mD7imEhQmxMP/ASLLjTedrksN31i9kzc5iJw2Xgnc0sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240627;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=5kKew07Ljx3LXV8Dbw5PnGc/90LrDJiCB5P136kuWJU=;
-	b=wUdUgxAVa4e2Jj3H8E/ZyKxvMeBt3JYQkLJkOBuJAiNQXXBdBbW2ahVO0WJMQh430cbn
-	 sSAB7FVLQOVY4o8XCHPd3q+UDIb9eMLj5hEcjGRBcQjnSsZla4COY1XjyUd/F1v7fvzOc
-	 sBKqzayuhTpFIgup1zbHizr3dKzE/UiqYxDJvfEIKIxlQtU55Cpf7oq46OxbFgEAo/sew
-	 M2TlKTuywp95zZXndaqqmYAkBFKhi0wJauPu8moe5Bqe0dl+bmy0qLrsBkH4QUeSvc+nr
-	 LXPvzip96aC6UE535291m7Phoh3MzPwm6L5zPPLXYuUPXCx+hee+Z5SOxMbX+gvA/vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240890;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=ELMOGjT24rfQy8wGwI2krjy5A21Md8YP1c76QLqfDlI=;
+	b=J0+RF49vuUJ8TZGnr410MD9V5zFVxfxC+H5fy89MIoMNLQzRQhlWiYX+2xlM8ZsVAjFe
+	 9yghQEX9C3MFoEn6TQD4LYsczmlBkl9gabbJQhWZ7DgTvARW/WX6iF2rjpdTApfkRlDvd
+	 7WB3sOag6//RXnZhL0if+WOzR7E8Hd830MjyA4OVuAxAI623IDycNuQIDD78irLqdxZ7Z
+	 Ixzy/vB39mXn6+26FdaCWvnv46ASNhBQ9t6uc3l9bEF9LOS3VNxEFsV9M0uhuoJclbdvu
+	 uQyvocC9teOUVBYlcaGvBUN4I4vQHjh2JxL7ugSy8YrsZ41mvAPCjzMuVxOlWwLAevw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1JomYAB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=verdict.gg;
+	spf=pass smtp.mailfrom=verdict.gg;
+	dkim=pass header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=mYVJHgJu;
+	arc=none smtp.remote-ip=57.103.79.53
+Received: from outbound.st.icloud.com (st-2005c-snip4-11.eps.apple.com [57.103.79.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD50606A327;
-	Mon, 14 Dec 2026 09:30:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A67EC606A33C
+	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 09:34:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A67EC606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verdict.gg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verdict.gg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D1JomYAB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E24541F01565;
-	Mon, 14 Dec 2026 09:30:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240627;
-	bh=5kKew07Ljx3LXV8Dbw5PnGc/90LrDJiCB5P136kuWJU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=D1JomYABt5QA+mWae0OfyBIEwOLt4n11Tgyq/pL3KwqtoSUD8lhkJpvaQfFpVW/sW
-	 uA6/oo6rA3NDBehBfn+jgUg4ST0IfZDOQXcr230xwjT9HAGjKRuU3xyuZHqoE/kmTp
-	 MozRVqERneTsA9mdWc/sU5AhwHDsU1R/UyvulUkU2vhm0Fl5+pU1NX3E7N1+8dd71M
-	 I1Or5FI7je14S509XQLc06d3MYsfQvgunTvbFwisV2w+2DZM07Gp5J474RW+qzvNvn
-	 FqqNy7lrV/4QCeEyIhyAV5BSKqqrjsnnxsaS60keY+i847Ya11bhAGE/yY8PcaguX+
-	 W00HsmVsA7REw==
-Message-ID: <143bfaf2-67ce-4020-9d7f-518f3f90157d@kernel.org>
-Date: Mon, 14 Dec 2026 10:30:18 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=mYVJHgJu
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-20-percent-0 (Postfix) with ESMTPS id 167C41800792;
+	Mon, 14 Dec 2026 09:34:44 +0000 (UTC)
+X-ICL-RepId: 01a273e7-8e3c-71b6-bb89-6b8834b805af
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verdict.gg; s=sig1; t=1797240887; x=1828776887; bh=ELMOGjT24rfQy8wGwI2krjy5A21Md8YP1c76QLqfDlI=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=mYVJHgJuxEXbzMI4XdGU6MfvCXM8nDKz47WZPXoVX5L4lgX3C/0djR0WOtI/XSWQ+rCz+FycacyAf6wBp4IezTRlnObG9Lv6iKhQRLWjFrst1jpYe0NiOfL23PPeKGQMpYt89aIrSlvjuk6D4p4Tdt34Weu71q7L/y+5Rulc4rlIXjJhwszFjm6zM9gxbeF2ZLkrfVd1YumZxJvGCcbRGQ9QsWZoXuNQidfQSfCSnl58PbaLFP0iDl++mFibuWO0QHbkCLucNFKVgxpYbSvcqDyhF9QNK+ZdNbo9g9ujFXzb0/Si/6pWE6/Ophxo6mrESq5JP0icFTfKuN4GNGd0eQ==
+mail-alias-created-date: 1621344842221
+Received: from DelNac.mail.msk (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-20-percent-0 (Postfix) with ESMTPSA id 0A1951800101;
+	Mon, 14 Dec 2026 09:34:41 +0000 (UTC)
+From: Vladimir Vdovin <deliran@verdict.gg>
+To: David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>
+Cc: netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Vladimir Vdovin <deliran@verdict.gg>
+Subject: [PATCH net-next v7 0/2] ipv6: Cache pmtu for all paths of a multipath route
+Date: Mon, 14 Dec 2026 12:34:26 +0300
+Message-ID: <20261214093428.38906-1-deliran@verdict.gg>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,153 +70,125 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v5 1/5] lisp: add LISP (Locator/ID Separation
- Protocol)
-Content-Language: fr
-To: Vincent Jardin <vjardin@free.fr>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Donald Hunter <donald.hunter@gmail.com>,
- Nicolas Dichtel <nicolas.dichtel@6wind.com>, Simon Horman
- <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Danielle Ratson <danieller@nvidia.com>, Willem de Bruijn <willemb@google.com>
-References: <20261213-for-upstream-lisp-v1-v5-0-901b187a1d18@free.fr>
- <20261213-for-upstream-lisp-v1-v5-1-901b187a1d18@free.fr>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261213-for-upstream-lisp-v1-v5-1-901b187a1d18@free.fr>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Authority-Info-Out: v=2.4 cv=V+LoQuni c=1 sm=1 tr=0 ts=6b1fb836
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=kibvr5HLtuNvmma_iept:22 a=th0q2FIQvm5gKUiVmdG8:22 a=VwQbUJbxAAAA:8
+ a=yTSxMEvtOl1RrOtnUN4A:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzOCBTYWx0ZWRfX9O7FU6LWOhfn
+ mMbewmytJ7C6I+EvpEguTQhH0KGRzLtwZg/yxMx5mzPa9CMYyR6ycj8ef6EPJ06x3JelKYRAdAT
+ XRbmQsWVBi09MQOc8JIrCkKUATzXJJ0=
+X-Proofpoint-GUID: Bt6e8ztOXcp-ZUQWrC033meUiKRjiFyA
+X-Proofpoint-ORIG-GUID: Bt6e8ztOXcp-ZUQWrC033meUiKRjiFyA
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzOCBTYWx0ZWRfXyfGmalokc9WG
+ TUAThI/cFClxGd3NcQlrI1EgSoB21Hblxc73/N5urA7nN5oyJTNKpA3QiYg/W8xTI6q0pW1PCNJ
+ GxO1NfCm3qpJzXXE+pZhbtL4h24bxfeccF4cZl6VVidtfC0ScvuRr5ULGJcLw+uLPcITswA3iMQ
+ xC+qmMR3ZS5b60sPj88Otl8bbg5GyFhy++UiJIR4cVhEk4HCdiVUYxKchNbpm9YWS85tbMRMsla
+ hrWEDFhPSiN5Wvho88Z/ibOx4FPCinpCqIIAEkT+KIOxdn/Sb2FrDgjkMSOMxSyQVjQ4XXPfBrq
+ ivl3F6MnA6ViDDjo4RV8gbigtGiRiAu7fgZlxYrqnPvzLjbfmF0Xb2qqRuuZQo=
+X-JNJ: AAAAAAABQq05BopnOail8GhctaIs36SiGs/WKDhnuI4IeZGZk+Zw3LpP4bWqW100FlQFMe
+ fysw2rHeAyLoAm7ZjGTO5KbfPAkJ92rsCwXKIV1wE5qikg/7G0+9X9PfeXM7taCYP8RkJ+
+ kc/yv3JLkY9zvCSplkQawByJAFQRPM85IYvLZ9gVt3xOgQMWeHyerq3ZcD1C1dHuKihQaW
+ FyBunC5ns8q3RsWxA1z1V61dVqkO0ly2h+eS+7bQSVwY9uyQfx5gZ5gquEehcnK0BRNiqL
+ kux0c04U4h0i4q0Rt6A0IDv3KmKYmezYRRJDKFrWxPeOPCRW3jh/bx7KHBdaU9F1/SKCls
+ 0a6xDRhtPZlVVbhdf8eqztrI7+H+MwpICHLRdtB03L6v3MpDet4JYaxvZpEg67QOEISmnf
+ kazbBfyrPbZ5H0LESlf3NHyZarJOjdOFB1OvH6xugXZikLGjZvDvHaDe9cnrVcDUo+yEv+
+ mYZqNDbx9waNCwgb6U+dORMUOSnwsCY+db5ZiZ1HThcdoWT9zkB9FfZWDr0VQc/WE2q0jL
+ fy0ou97fSjwW/NBQ62OxVa+3qFiRl2CC1R/PAshaEHVTN4CIi5OCRkyQpv4nCLD8msGtbY
+ 7Zs7SjzKQduaUz5NdhpkipUK/h7/YKZON7x96Jbjs9uL5cq2z1CR1Czg7jX6odfGRagXxy
+ VpPEWBhCyvLBhc5N1XJVlQUJLAOui7MaZr9KeI9ZbiZvOHRSfqlOwuPlI8cN0zo7FO8Gqv
+ WnK1eKle80gFuHv79Niwxmff7rxL0dghRZI9DfrlARYEURIxB6IivHkcZob51UYoxZmQwe
+ h37BKJPIEFNZdQSSZO/TL3w4Cexj6I7fyz7P8Negp9c92A3ryWZdSmgD4X7d2PhdRyoQm/
+ kyvnSAOk1Myv/wvHflpRLyhujqlnsgIWy9S1L6I9GDmss2fSv2WLlCH0yHmsfrbgMRsB7l
+ rKPeRhny2X+Cpr+nUTJryqd0BBnzi39tC2KlL2XMXdZJ7zxUtL7UNaKI+atXCj89xfkTaW
+ TbLDMTIy6dP+CcooxIeCPhQR4WE8xIhN3ZOLLGTdqSstl6CnYSZ2uXzCOLkwPNe+eTvzU7
+ fBzSyHzY2/3cull9wXPYnCcqDOwWv2AyJSameoCVEORIz1FotfepvieQWPylTE6dNseguI
+ hIrZSX/8PJ44835zFz1zDeyhrmfHG87iU1Bj7gnpq10n4v99ss+YGuTF1qReud4AU5BMra
+ nlyf36qePx6OwhIq2Gbdl1Ozpli01TaxUARS4NlU0tBFFzjOtjn0jicDV78AqPQwXeo9X3
+ U=
 
-Hi Vincent,
+Commit 7d3f3b4367f3 fixed an IPv4 PMTU issue that caused packet loss
+on flows behind two ECMP uplinks in production. This series addresses
+the IPv6 case deferred at the time [1]. The IPv4 change from v4 was
+merged separately [2].
 
-On 13/12/2026 15:46, Vincent Jardin via B4 Relay wrote:
-> From: Vincent Jardin <vjardin@free.fr>
-> 
-> LISP (RFC 9300) carries the packets sent to an endpoint identifier
-> (EID) over UDP, to a routing locator (RLOC) of the site of that EID.
-> An EID prefix and its RLOCs are a mapping, which the LISP control
-> plane (RFC 9301) provides.
-> 
-> The data plane of a LISP router (xTR) is a tunnel device. It sends
-> IPv4 and IPv6 packets with a LISP header over UDP (port 4341).
-> 
-> A mapping is a route. The kernel takes the RLOC of a packet from its
-> tunnel metadata, which the lightweight tunnel encapsulation of the
-> route or of its nexthop provides:
->   "encap ip" for an IPv4 RLOC
->   "encap ip6" for an IPv6 one
-> whatever the family of the EID prefix.
+When a Packet Too Big reports an MTU below that of the looked-up
+route, patch 1 checks each nexthop and lowers its PMTU where needed.
+Patch 2 tests IPv6 paths with equal and unequal MTUs.
 
-(...)
+v7:
+- Skip insertion when the new IPv6 route has dst.error set (Ido).
+- Share address setup between the legacy and nexthop object tests and
+  remove the extra blank line before setup_multipath().
+v6: https://lore.kernel.org/netdev/20261208182940.78609-1-deliran@verdict.gg/
 
-> diff --git a/drivers/net/lisp.c b/drivers/net/lisp.c
-> new file mode 100644
-> index 000000000000..9c8bed56ab2c
-> --- /dev/null
-> +++ b/drivers/net/lisp.c
-> @@ -0,0 +1,1138 @@
+v6:
+- Explain when the PTB lookup can skip an update on the original path
+  and why IPv6 keeps the same early return as IPv4.
+- Fix local variable ordering and drop an unrelated blank line.
+- Clarify comments in the route update and the selftest.
+v5: https://lore.kernel.org/netdev/20261202182545.19656-1-deliran@verdict.gg/
 
-(...)
+v5, after the review of v4 by Ido:
+- the paths are walked for every caller, as for IPv4; v4 kept the walk
+  to ip6_update_pmtu() so that a tunnel's mtu, pushed on its own dst,
+  would not land on the other paths of the inner route, IPv4 lets it
+- the looked-up dst is checked as before, a Packet Too Big at or above
+  its mtu ends the update
+- a blackhole fib6_nh is skipped inside the walk, from the Sashiko
+  review of v4: a replace between nexthop_is_blackhole() and the walk
+  could land an exception on it
+- the IPv4 patch and its test went separately [2]
+v4: https://lore.kernel.org/netdev/20261117193141.27004-1-deliran@verdict.gg/
 
-> +static int lisp_open(struct net_device *dev)
-> +{
-> +	struct lisp_dev *lisp = netdev_priv(dev);
-> +	struct lisp_sock *ls, *new = NULL;
-> +	struct lisp_net *ln;
-> +	bool found = false;
-> +	int ifindex;
-> +	int err;
-> +
-> +	ifindex = lisp_l3mdev(lisp);
-> +
-> +	if (lisp->key.l3mdev != ifindex) {
-> +		if (!poll_state_synchronize_rcu(lisp->rcu_state))
-> +			synchronize_net();
-> +		lisp->key.l3mdev = ifindex;
-> +	}
-> +
-> +	ln = net_generic(lisp->net, lisp_net_id);
-> +	mutex_lock(&ln->lock);
-> +
-> +	list_for_each_entry(ls, &ln->sock_list, list) {
-> +		if (ls->l3mdev == ifindex) {
-> +			found = true;
-> +			break;
-> +		}
-> +	}
-> +
-> +	if (!found) {
-> +		new = lisp_sock_create(lisp->net, ifindex);
-> +		if (IS_ERR(new)) {
-> +			err = PTR_ERR(new);
-> +			new = NULL;
-> +			goto unlock;
-> +		}
-> +		ls = new;
-> +	}
-> +
-> +	err = lisp_sock_add(ls, lisp);
+v4, after the Sashiko review of v3:
+- ipv4: each path checks the mtu for itself, the early returns on the
+  dst are skipped when it was looked up for the Fragmentation Needed;
+  a locked mtu goes no higher than what a path uses, a path with a
+  locked pmtu is left alone
+- ipv6: walk the paths only from ip6_update_pmtu(), where dst comes
+  from a lookup; sockets and tunnels update their own dst as before,
+  a tunnel mtu no longer lands on the other paths of the inner route
+- ipv6: skip a blackhole nexthop and siblings not in the tree
+- tests: ping with ICMP sockets, a raw socket handles a Packet Too Big
+  a second time and could pass the IPv6 tests without the fix
+- tests: the IPv6 addresses on lo are added with nodad, the pings
+  through R2 are 1280 bytes to stay below the 1350 link
+v3: https://lore.kernel.org/netdev/20261113122237.88990-1-deliran@verdict.gg/
 
-It looks like coccicheck is complaining about this line:
+v3, after the Sashiko review of v2:
+- compare the mtu with what each path uses now, not once with the
+  looked-up dst, so no path gets a pmtu above what it can carry
+- ipv6: keep updating a cached dst itself, the walk may not find it
+- ipv4: Fixes: tag, Fragmentation Needed wording
+- tests: MTU 1350 on the link to R2, so a Packet Too Big from R1 must
+  not be cached on the path via R2
+- tests: return routes on R1 and R2, hex flow labels, skip when
+  "ip route get" has no flowlabel
+v2: https://lore.kernel.org/netdev/20261110095903.84813-1-deliran@verdict.gg/
 
-  drivers/net/lisp.c:429:21-23: ERROR: invalid reference to the index variable of the iterator on line 412
+v2, after the Sashiko review of v1:
+- update an existing exception in place, on every Packet Too Big
+- don't walk the siblings of a fib6_info no longer in the tree
+- commit message: the lookup in ip6_update_pmtu() hashes without
+  protocol and ports
+- new ipv4 patch, tests with paths of different MTU
+v1: https://lore.kernel.org/netdev/20261017210508.71849-1-deliran@verdict.gg/
 
-https://netdev-ctrl.bots.linux.dev/build/cocci/results/953809/stderr
+[1] https://lore.kernel.org/netdev/ad29493c-9e48-4a94-b327-e47af3a9d137@kernel.org/
+[2] https://lore.kernel.org/netdev/20261124153730.56549-1-deliran@verdict.gg/
 
-pw-bot: cr
+Vladimir Vdovin (2):
+  ipv6: Cache pmtu for all paths of a multipath route
+  selftests: net: pmtu: Add IPv6 multipath tests
 
-(Maybe "found" should be a "struct lisp_sock *"?)
+ net/ipv6/route.c                    | 119 ++++++++++-----
+ tools/testing/selftests/net/pmtu.sh | 217 ++++++++++++++++++++--------
+ 2 files changed, 244 insertions(+), 92 deletions(-)
 
-Cheers,
-Matt
+
+base-commit: a53bed0517b24acc34c90244e81c675f9afa6056
+-- 
+2.56.0
+
