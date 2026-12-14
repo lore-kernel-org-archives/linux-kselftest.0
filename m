@@ -1,147 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.171.82
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797275749;
-	b=jJj2oQBl/DznMgSs42vcZBSxdbSp7xeWACzWzoLx3tDlounYRgPqpTopkaSRYMUd0kaz
-	 HSwnhPDyqEqBKJgZz08+f+5J5gTrATwkpJ5vPgjfTcLjIqmGLJxgP9d0gEQslsRmpURzv
-	 biL3gaduo6NCIIlkrAyL3owUU0PCZWkZ7Kx9stMX939h1ojdmZLydltq96hG0r7TIBDYM
-	 zM0TTMF36dSVKoRtLrvqAj7yt3k2Tg3sHm6aRmMLJkABeUQ0DsvOLwZJBgY72qFQ3rJml
-	 I14JGg3Le5yEXQZaGKxVm/yWAXe510o9AZJYNCEWbP9HnOzkyf3sRsuOH+RmjUaEgPA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275749;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=CNbVp64rNw9aI4YW/5nsMaZ6O+hEeL4S7lXCoFwR8pk=;
-	b=UQbim8NiNYabxD2VrQRD8sZMeYW1K3+wHfybj1C8Q5B1LCLqDIeBu/rgQPG/TJ6/1erV
-	 NfQs4qhW/oIlfow8h9r2JFZbWbMk/BXY5emQEraTIs+1NuKgYFKJRFqrcOrtipzKYib8u
-	 Zi33XfznKVu3kuGZWSq9LBb9fkPSfr3II3T6CY0BN/9Uj7PmOnqulSPUc2hAOr3BBGyDw
-	 oFTqglRYunBG4gJyHzuk9cAtAHsr6bxnhEGUWwrEBEYBMMeLS6s9slKY65c9vfInpoR7J
-	 tBKbicc5WlLdaYSsEi9J5bTnmGEl2Xz8ptB9GGKQorcCzm/mZiY0w47EfYAyUWx+B5Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hueske.digital;
-	spf=pass smtp.mailfrom=hueske.digital;
-	dkim=pass header.d=hueske.digital header.i=@hueske.digital header.a=rsa-sha256 header.s=selector1 header.b=NHI02l6d;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.171.82
-Received: from FR6P281CU001.outbound.protection.outlook.com (mail-germanywestcentralazon11020082.outbound.protection.outlook.com [52.101.171.82])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797275930;
+	b=GQqT2EAWnGdMY5CQCaiX38viPm7Lm1iq552DaRiMs+iXairHfmXPYdBdjarUqKo6AFqt
+	 yKNnDMpqtL4F+NpiMnn70hZsYkLT8bT4HWH66ySjgp3tWT8rLRPhvmecyTUguuZEEoNNe
+	 sZ/nNLL+5oEpilWnfB/S5mcMLB2FKxYjEz0CvRtRyzDhKtwcT1iFfuJV8nOyC1wllVyaE
+	 TamesbXNgqHSqkq5c8qAJjY3pH5deimydU2v2Hj0naaTBCR/LCSD4kO8R5kxPtahYlxCk
+	 JIFumjOKqUv77C/xU/xnayRA9gICVj3wyrYx0hjnqInCtYak/GXcLsA+qB76HWIgqIQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275930;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=b15T+TgAqvcsTgEvLIVSkic5EUi18k/2ZuJcad1oaTk=;
+	b=xqW9MPJWXB5uRPSy5IL231Mw8lpQNdFeJzhMV7TEFVm/Z1RIQuwnyoRE8AiteOyYG/tx
+	 4W2/TR/dEDXksHCJeqrZsBJDrdjTCYsivb+zgZXEiW+cewcjkcrRGD6fBLC9P5hb35K2T
+	 j0JKt8SIFcIfyTHLvkxKDKnPtG8UE6OxbomotKHc6fVgn1P4vhvWIQF95QHnjV2Vn1776
+	 QVK4zxthtYhMQGCMHn6Jo2AiubFpnwoZDYmMH54oZjP2CPHx2YXEUklgrkEJ89ZXn9gpB
+	 b7TVge2LXxxGLgHQQZjVFE3L6UUdHi9VvYzruBelpf4bLLuRRayGR/9NRKf5YApVRWA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="a/cgO2Mf";
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 239C7606A31D;
-	Mon, 14 Dec 2026 19:15:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 239C7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hueske.digital
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hueske.digital
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ABDB606A31F
+	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 19:18:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ABDB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hueske.digital header.i=@hueske.digital header.a=rsa-sha256 header.s=selector1 header.b=NHI02l6d
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jMUtBozTQyc1tKi8ukSsOb1ieZMy5LfRzS/o7c4DttsX5c+WZDkWdmaedv/od+OSJFeyTcoBJnwyZNFxBvTWieQciqDtSZGkeUVZ682/JpWcyUI++l7F7eITPMD31QrbXm64Kf2VOau1TLgGWzRAQjLYCQn56say948bWz/eDGck9pLI2mmiSi2+FLhmb51fJLuumngPiONdI24+tnDe2uYe4YhlHv1k7lPcpCgmzswmUEAC1m3cOO+/HqM6dMy9SdgS+ck6+AquY75mknDQ3apSo463L6pBNDLpY6y6jZuhvB+Oo5yVvvf3TyT+MT17/fvvm/ACETf2GnC4Qe+y4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=CNbVp64rNw9aI4YW/5nsMaZ6O+hEeL4S7lXCoFwR8pk=;
- b=tBOiB2sofNR9xEoSv6uMC89TfkiR9qsCtbVS/hLVPOU6hD7LsabyoEwGg7EOyRh8ZANzNd768Qe8AHWrfoabi0GUoyN4HojfRLdTXT8F+Fs5tZzePd9TmJc38NaL4eldwtJpeco2tBBlTxk/ttHr3YzDiGXTFDLk5iV+aeyUV3m/ZXC/fSV92ozmVMJJdOKoive08vW7pHU6o8zIoLcgRV4RTQqeXl/jtfWI4EB2oChRLvuo4TO0LKARNpAPBOSZgfY/SDYfPweN/DnaHEwwkfWLbi86Kchi7+2CHJU4XTjFW3kLzmfH3WcGN1bdzSJ9KW1YOofo1pi7unH1sz/Fuw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=hueske.digital; dmarc=pass action=none
- header.from=hueske.digital; dkim=pass header.d=hueske.digital; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hueske.digital;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=CNbVp64rNw9aI4YW/5nsMaZ6O+hEeL4S7lXCoFwR8pk=;
- b=NHI02l6dL2NfgRSiNkdNCkdx10YLPp+jmqygPUzEdFizUWxdHFx6UrVyoBrbsBRqJML9D15lEbyHVRL+8LPCa7z5vS04GSODPPVr8KiW9tGom58Kg5lpoYZeoawQBzj85eh/Cxwt7jneJgMT+oGtfL+0H/v9c9zWhnt7+bitspfUIdrx45m891JKtKH0geiin/0IU6D0gShtr22YNSe37Yb3LQ9RCJMUiY579E6DG2eFoPzM5zV5gTAerWzxYKP05ECXOWLhtrR2036XqKiKAfcRG1dsp/dVHBxyv5Mu4n+oIyVZc4LCcRxXJuYsy4C0YwrZCTjqnPeCtX8j2n/HPw==
-Received: from FR2PPF06DD270DD.DEUP281.PROD.OUTLOOK.COM (2603:10a6:d18:2::b)
- by FR3P281MB3392.DEUP281.PROD.OUTLOOK.COM (2603:10a6:d10:5c::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
- 2026 19:15:45 +0000
-Received: from FR2PPF06DD270DD.DEUP281.PROD.OUTLOOK.COM
- ([fe80::8543:a904:a874:44e0]) by FR2PPF06DD270DD.DEUP281.PROD.OUTLOOK.COM
- ([fe80::8543:a904:a874:44e0%7]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 19:15:45 +0000
-From: "hueske.digital" <mail@hueske.digital>
-To: "netdev-bot+sinfo@kernel.org" <netdev-bot+sinfo@kernel.org>
-CC: "hueske.digital" <mail@hueske.digital>, Eric Dumazet
-	<edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, Kuniyuki
- Iwashima <kuniyu@google.com>, "David S. Miller" <davem@davemloft.net>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
-	<willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan
-	<shuah@kernel.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: Re: [PATCH net 0/2] tcp: TSecr of ACKs sent by a request socket
-Thread-Topic: [PATCH net 0/2] tcp: TSecr of ACKs sent by a request socket
-Thread-Index: AQHdi/tFrEk3YxO1WEuQ/dkDhbRxzrdc3t0AgAAIKAA=
-Date: Mon, 14 Dec 2026 19:15:45 +0000
-Message-ID: <EE43D5A5-B202-4B42-B270-86E18F1D8DDB@hueske.digital>
-References: <20261214-tsecr-reqsk-ack-v1-0-de83533e284d@hueske.digital>
- <179727398202.3294.6896413585056627462@kernel.org>
-In-Reply-To: <179727398202.3294.6896413585056627462@kernel.org>
-Accept-Language: de-DE, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=hueske.digital;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: FR2PPF06DD270DD:EE_|FR3P281MB3392:EE_
-x-ms-office365-filtering-correlation-id: 00cb5895-b92e-4126-2049-08df5a16a761
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|34096008|39510400006|23010399003|7416014|376014|586017|366016|18002099003|22082099003|38070700021|10067099003|261026121527099003|7055299009|261022075727099003|261021121427099003|261028144727099003|261022105027099003|261021123027099003|261026140227099003|261102123227099003|4143699003|56012099006;
-x-microsoft-antispam-message-info:
- wrOBi5J5vUbwYCcdLqaY76dSTSm+Y8ob7rfxfQMmPFx7DAuPLdHGqgGgWvJIVj2KueqVcpoHDUGodOQymSdF4EAJk0KRKMVjmVorKAnwKkr2u7nKJFv8U5mkm3hKKJ7p8u+n8fDUB6Sc6619V2DmCIGfPdsqEiU3/sShNxBJGpO6OjTdesyPScGwSc9uuCJTRu9B0/PiZAFmf5z//2Xp9/rTVVNfXthTMGbIKXCkGAuN87QMtfx6Lh305gf2FURih0OY/YXJbhDYEnbTEGMgbfkxW0w7FHPCJOW6SbTPCkOSOqUMKDA5SghNfiBmDrwp/VDZZ0Vlif+iURRxWWHKOiSNDzFTpzMY4xJ/5NsBwif7MuaZF6mWYL+qFQeM8Db7X/ISwKbeSSy37yYbYN9UC836FKFOUHS9ha6pNNW+sLOWxPF68W4n7FKdRJpqo6bEqEJMoKUsLr/RkyBhfv3byDWSLWeWRmKqCly5VXMJ0mrR3j6xaeGqj6JCAIZmUO/aXjguHC0WyD1AIBUs79paHXJJcpwk3qCsGPQkyvTCVPCtAjR8sUGwxDbIE/Tc8dcC+M7Oi+V5klSylhVJ2KZi2v4j4Sz/anZOCROksNwM8iDIF404NktmP2hEofM11mXqR2tq6sZ3kINQlvRqQoA5SNUOwzVsxRIY6WTXx/ENdJeDW+B71f8mEC/l5JYgyXezVK3t1W5DW2NdXU0AncPjz96grjfiEO6QmYcHL3nzJl16z/vX74EZ8tQB1predRur
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:FR2PPF06DD270DD.DEUP281.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(34096008)(39510400006)(23010399003)(7416014)(376014)(586017)(366016)(18002099003)(22082099003)(38070700021)(10067099003)(261026121527099003)(7055299009)(261022075727099003)(261021121427099003)(261028144727099003)(261022105027099003)(261021123027099003)(261026140227099003)(261102123227099003)(4143699003)(56012099006);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?mTH9Znvcsiv/VTGljfrbA48gLqus7Q8024gSuskWhB+73YopO1unngP4aO8h?=
- =?us-ascii?Q?wLks9XvGBAkyoBHQ4nt09XZb2XBuZu/Pfgg3hIX+hgUaafkv0wyLBctf1Njg?=
- =?us-ascii?Q?6iubCKwnvfchzoZ5iYc4rN7SiBZzVkoA6QxibLSUoGfUZXjGAtZXpypJxmTf?=
- =?us-ascii?Q?iym6/vO/KdWcXVEBoJpJuqOhD5klnYQJJJrGqjt5o6knZupH+gHHgm0oBjUD?=
- =?us-ascii?Q?s/varnTXULnO/JMAT0c/rEJZJ7lyYVx1pfJkl3hGn9gwMxhFgOsA8IK3tRNe?=
- =?us-ascii?Q?tmpIu58vkReuWgBGqdx0UZQVrOlgquAwpEzh58c3V/FBjPeqijXW9ylC8V+e?=
- =?us-ascii?Q?BEZVCrsQYSP31Knm+q9aei+NH7clh3GR72LnVVM69rJL5uFm823NRXkYQHsF?=
- =?us-ascii?Q?vCc5PWCQ5ngdlckFEGlkRMILIiqtGyiPrvj2+Wt/SfA5Dxzhclz7q3gYKz/c?=
- =?us-ascii?Q?AVB2VtnZfWEhX0o3LXd2eMwWeaQ2Z20BsJU0ZH4vaye9dRqIPu4xPb6M8rfl?=
- =?us-ascii?Q?YYCoNr4DX1MENicmUABoKBkvX3lJ1cOgSdV1Y8qSlWBJYDClhxYlwW9Y7uIO?=
- =?us-ascii?Q?c6ROfGOcNvwEinEdyRJM6Tnnp63fSpDoZQ6k+VTppi29y2ff7b3tae63N5m4?=
- =?us-ascii?Q?dVQoW5QErvL9KVP7W6PS6+eR/sUFerDJH5nUNywKYql92rojjKJxI8GX6yWN?=
- =?us-ascii?Q?71F1mVzcktJB1KwTZ8R1G6dQ5qIAWqdBNXrj6neV4mTAus3IYqc2jn4HlwNI?=
- =?us-ascii?Q?4w/00XDWGn6p7mjds5Eu/ph4/KqJCmeVS4C2yQy5PPVazsRAgjIXi7pEwYfa?=
- =?us-ascii?Q?yw0tDuWPXe9gwnitClAZSH/JWVGUe1KvbpDnSgaupRUAscNjNf51LSfx+Ur+?=
- =?us-ascii?Q?unUSo5nGD/c/yGalmGlEjpFwqkUrGe+vd0wki8B26ioRA5KEeS+NlvNUOaHz?=
- =?us-ascii?Q?8GNtKme5gx4t6hC1b1/C4tGxI8J487pigsvoPPveNzCVuuhHGM56O8U9T7Ye?=
- =?us-ascii?Q?SJxuyWU6UO4bJscJOQP7+uiBDTZHAuDfhO5de9waZcD+RJO/ekvnQgil8uVR?=
- =?us-ascii?Q?EUjCZtVULDb6rmIc9CXu7SVv68RDAajv2N7IZpShSV44FC+iQkXipEChcACG?=
- =?us-ascii?Q?lawXVF0YZdQ6pAKpSNxCacrVEHxHv1D7jPjLoGj4nayoAX1rTHDEKw4iTNWw?=
- =?us-ascii?Q?90mxr/gNOHjDyfXWCR/0LpjskE0mEzpoe1r6veHvtA4x0eIQC87oQHQWky8J?=
- =?us-ascii?Q?5dVSPbo6PnKbUCqPp85tWyl14aHw7aAwmRzcovKDLIOUxbrsyaIAu1lGQygI?=
- =?us-ascii?Q?kyNCqfJAK65GS5PPDH0YaeXaLQzGYIHLzODy9L0jgC0pfn6xOhxZSif6jh0r?=
- =?us-ascii?Q?rhZkEyxBWBPwX4NT5H2JJoXz95baZOKbvAhbiemz7TQckNiH2NsUNDbFjJmX?=
- =?us-ascii?Q?An1EszR0iVW9OG/wi0nG9tH5UxwppuJPf1mfRv36kIwk+OcWQ43hoLhuuXBK?=
- =?us-ascii?Q?+m/E0VCeis5qk28BaV9ijm9WCKGOG/coNWZMGmzbutOrej2fkHyPP4WvYg0F?=
- =?us-ascii?Q?1EOnBOks3vc/DlGdm676y8Oiv5mPJHaRwmGPZ9MRaBymTG9tMH2rzrKdLIvY?=
- =?us-ascii?Q?ZnpAU8GK9vpOd0O32+YS9vAPSKy8sVr+GyF9GMdZnO6QBN9ttJMRAbB7Lgsm?=
- =?us-ascii?Q?erG2jHKSQ1BMF+hXloKI4i3AXMqWZ+FnzrDSH+VFUCjra8aoWHEQoZsRrWhI?=
- =?us-ascii?Q?L4mLzCcSvg=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-ID: <1D925F578DE7664396D4628F6BC1B9BD@DEUP281.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=a/cgO2Mf
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f429e7f22eso5655ad.1
+        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 11:18:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797275929; x=1797880729; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=b15T+TgAqvcsTgEvLIVSkic5EUi18k/2ZuJcad1oaTk=;
+        b=a/cgO2MfBfuk5Wq5anCH3mmq41xPTeDAhLLCQNs5DTYKmc9l4svyfS8ycO75prVmba
+         iZziWVk48VpkCndgm2dzMPjHQuVc8b57dVIjuh273/7AVAiHDMFlfHa1lPFbV3zqElq3
+         Ne7481FRNbgb1qEYyGSBVleIHqK1Lyj+WHZ3zzWLWaEwKNLf8aBHQF1h28oUpjMjKOmD
+         XNVX29A4Mko7voOxQ3kZCcF0EjZn6FnLsgkGdcS24l5KkZxlNU9IdAUmgVqATMLpaPY4
+         r1nI+dUgIrBOM2FaflmNUQzMHOKwhoydodcdD0cHFQFZBBcW4KcnHTN7/nVVUcMPKGbG
+         5Ppg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797275929; x=1797880729;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=b15T+TgAqvcsTgEvLIVSkic5EUi18k/2ZuJcad1oaTk=;
+        b=SbI+o7+hhvhWgdsvsaWDZlEMwIwn65avvkGzUaqf34fQ16HiFqMg278hiTkhmN9SV2
+         nRNhvTarcC4ydWWEDw/7eSoQNX3M4jvmKFPAOk8+w4ZTwMD/iRAwhfZmu0EJWeHqcuIL
+         FmrD3koW3iyiVzIsQzo8LmQJv8vNKuQ9nIkNmUIYgLriWAbJEQdEWXMzJa3f5UmDVznn
+         /Qy/rbQWW+JO2qsJscH8fB8bLhXodqR5clMm9AsEWNdGlBI9O/e7FJVmc5YkIpbAJsYm
+         Ob+DjxkwT+xA0P+vqddapnB7bZVhgVfHIfPf1picQFQUG9WhUEtFboDOfJVoywisHfDa
+         NGWw==
+X-Forwarded-Encrypted: i=1; AL+hErG0wCuxwsuGqE/MApuQyUs0qs8EyYXnPfkxb0SAGljulRcVEsf49wYMiq/DlLqQgP7onFTqXATZ1aM/f9wQHmI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFqTDAKElvND9ax0d2zhUT17UMpLPBnS36xy5XXX2XwN4toYrl
+	yX9gnRQEVyWfec6sdUYAonNq20DN8CflPg7XqbzFPOqx1RaFb3PeTx++7HXcXv364A==
+X-Gm-Gg: AZFdTZcI9jhK9nijkFi5hewEGegpKW5sfhw0HovUifuPPPUmUW/j5oZXaZyLn0a2Lic
+	PDpRo/F+TLCeQh3yGS7CkGlLIjwA6fLuj4qafHyh2R1mZ4mOSMpwNVhqisrWXq23hnBBlxOtstd
+	0KHLci9PqIHFRAXite491Fu3k5W7ObsWT3FcuaO5eRYjyn3FxbK1CAiarrJKrXfblBeB8RwrgBs
+	Z2lQ8a4rF+oA9EkES4Ww8uiwz0eQaISANt5/DzLiBVj4q9ZQirf738vC+qc3Syvc7GK3QKK/bT7
+	y46jIlgfSlwbuMP3bzkbXFpnhIjV8H/TOoa5XDfxYl98DBytL0HEfwnCbVQzK5JzxCo5Vt7pYzd
+	xpRixfI3sp1ATBoupgS3adaLoSAbijMweqf1+LqoCzlkXu2YMlMkSR6cPiphOxuGU7p0EJM8ob1
+	voW3GO7r8rZk8E7RzDlXsY95hGV+LOjI/k0b0RWhUshXV87RqGNidbSzf83XrBQXreNBxliEP2g
+	oU75FOeX5ZsoHyrCPX7dhC5HqMywjIKNWCAglQ8RkfS23szPMCk9eJ0On9aLU2keH98R0MdmsTy
+	NLR70DbX8fUH83oeYSdz3ZHen6y13Gh7iprh6jaU1GoQ0Al5Fr5X/UlgN7Klyjuk1EsoEP7g4G/
+	JpdWCAzGeQAxvLv7xgwokeKFgEJ18TrQXoJc=
+X-Received: by 2002:a17:902:d4c1:b0:2eb:188a:1c06 with SMTP id d9443c01a7336-2f503029c72mr238395ad.9.1797275928905;
+        Mon, 14 Dec 2026 11:18:48 -0800 (PST)
+Received: from google.com (176.13.105.34.bc.googleusercontent.com. [34.105.13.176])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff814sm4279938b3a.8.2026.12.14.11.18.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 11:18:47 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:18:44 -0800
+From: Vipin Sharma <vipinsh@google.com>
+To: Alex Williamson <alex@shazbot.org>
+Cc: Mina Almasry <almasrymina@google.com>, Peter Xu <peterx@redhat.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, David Matlack <dmatlack@google.com>, 
+	Shuah Khan <shuah@kernel.org>, James Houghton <jthoughton@google.com>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, Raghavendra Rao Ananta <rananta@google.com>, 
+	Simon Song <xinmengs@nvidia.com>, stable@vger.kernel.org, Ankit Agrawal <ankita@nvidia.com>, 
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Subject: Re: [PATCH v4 1/3] vfio/pci: pass FAULT_FLAG_WRITE to
+ vmf_insert_pfn_pmd/pud()
+Message-ID: <20261214191255.GA3228929.vipinsh@google.com>
+References: <20261211190049.1029532-1-almasrymina@google.com>
+ <20261211190049.1029532-2-almasrymina@google.com>
+ <20261214103711.64a2227b@shazbot.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -151,56 +105,111 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: hueske.digital
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: FR2PPF06DD270DD.DEUP281.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 00cb5895-b92e-4126-2049-08df5a16a761
-X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 19:15:45.3342
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 820d0d4b-1c67-4e3f-9fbc-4392df6f0881
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: K3jCpaq3i/X9bGBZLxcRVxXMRfIxCHGBseGr3CNfh6czJcVaU6ztG53EAPLzvX97Ty6xF4ukjMhTEdCC4/OWYw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FR3P281MB3392
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214103711.64a2227b@shazbot.org>
 
-Hit in production. Our WordPress sites run Apache (default AcceptFilter,
-i.e. TCP_DEFER_ACCEPT 30 s) in rootless Podman containers, reached
-through rootlessport, Podman's userspace port forwarder. It keeps the
-proxy's idle connections open with TCP keepalive (Go's default 15 s).
-A few times a day a request hung for up to 31 s. A capture on both
-sides of the forwarder showed the request dropped with
-TcpExtTSEcrRejected after the request socket had answered the
-keepalive probe, until the SYNACK retransmit at 31 s.
+On Mon, Dec 14, 2026 at 10:37:11AM -0700, Alex Williamson wrote:
+> On Fri, 11 Dec 2026 19:00:47 +0000
+> Mina Almasry <almasrymina@google.com> wrote:
+> 
+> > vfio_pci_vmf_insert_pfn() is the only caller of vmf_insert_pfn_pmd() and
+> > vmf_insert_pfn_pud() in the kernel that hardcodes write=false instead of
+> > passing vmf->flags & FAULT_FLAG_WRITE (unlike drm, panthor, and mshv).
+> > 
+> > On x86_64, normal MAP_SHARED | PROT_WRITE VFIO BAR mappings usually mask
+> > this bug because vma->vm_page_prot already has _PAGE_RW set. However,
+> > when vma->vm_page_prot starts read-only, insert_pmd() and insert_pud()
+> > with write=false install a read-only huge entry without calling
+> > pmd_mkdirty()/maybe_pmd_mkwrite() (and similarly for PUD). Subsequent
+> > write-protection faults enter wp_huge_pmd() or wp_huge_pud(), which call
+> > vma->vm_ops->huge_fault() to upgrade the entry in place. Because
+> > vfio_pci_vmf_insert_pfn() passes write=false, insert_pmd() and
+> > insert_pud() see !pmd_none(*pmd) with !write, do nothing, and return
+> > VM_FAULT_NOPAGE, causing an unrecoverable infinite write page-fault loop
+> > and host CPU soft lockup on the next userspace or KVM guest MMIO store.
+> > 
+> > In practice, this livelock is triggered with userspace soft-dirty
+> > tracking (CONFIG_MEM_SOFT_DIRTY) when a process such as CRIU (during
+> > pre-dump/checkpoint), a VMM live-migration loop, a memory profiler, or
+> > an unprivileged process holding a VFIO device fd writes "4"
+> > (CLEAR_REFS_SOFT_DIRTY) to /proc/<pid>/clear_refs. That clears
+> > VM_SOFTDIRTY on all VMAs (including VM_PFNMAP) and calls
+> > vma_set_page_prot(), stripping _PAGE_RW from vma->vm_page_prot for
+> > subsequent huge faults. On architectures with software dirty tracking
+> > such as arm64 without hardware DBM, passing write=true also avoids an
+> > extra minor fault on initial write insertion (since pmd_mkdirty() clears
+> > PTE_RDONLY immediately rather than waiting for a second fault through
+> > huge_pmd_set_accessed()).
+> > 
+> > This bug was found by code inspection while auditing huge_fault handlers
+> > and reproduced with a VFIO PCI selftest on a QEMU pci-testdev 2 MiB and
+> > 1 GiB BAR mapping after writing "4" to /proc/self/clear_refs.
+> > 
+> > Pass vmf->flags & FAULT_FLAG_WRITE to vmf_insert_pfn_pmd() and
+> > vmf_insert_pfn_pud() so write faults properly mark huge PFNMAP entries
+> > dirty and writable.
+> > 
+> > Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
+> > Cc: stable@vger.kernel.org
+> > Cc: Ankit Agrawal <ankita@nvidia.com>
+> > Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+> > Cc: David Matlack <dmatlack@google.com>
+> > Reviewed-by: James Houghton <jthoughton@google.com>
+> > Signed-off-by: Mina Almasry <almasrymina@google.com>
+> > ---
+> > v3 -> v4:
+> > - Rebased onto vfio/next (no code changes).
+> > - Clarified commit message impact for arm64 without hardware DBM (avoids
+> >   an extra minor fault rather than livelocking).
+> > - Collected Reviewed-by from James Houghton.
+> > 
+> > ---
+> >  drivers/vfio/pci/vfio_pci_core.c | 6 ++++--
+> >  1 file changed, 4 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
+> > index 511dcb49d2f6..98b9d1f84536 100644
+> > --- a/drivers/vfio/pci/vfio_pci_core.c
+> > +++ b/drivers/vfio/pci/vfio_pci_core.c
+> > @@ -1747,6 +1747,8 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pci_core_device *vdev,
+> >  				   unsigned long pfn,
+> >  				   unsigned int order)
+> >  {
+> > +	bool write = vmf->flags & FAULT_FLAG_WRITE;
+> > +
+> >  	lockdep_assert_held_read(&vdev->memory_lock);
+> >  
+> >  	if (vdev->pm_runtime_engaged || !__vfio_pci_memory_enabled(vdev))
+> > @@ -1756,10 +1758,10 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pci_core_device *vdev,
+> >  		return vmf_insert_pfn(vmf->vma, vmf->address, pfn);
+> >  
+> >  	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PMD_PFNMAP) && order == PMD_ORDER)
+> > -		return vmf_insert_pfn_pmd(vmf, pfn, false);
+> > +		return vmf_insert_pfn_pmd(vmf, pfn, write);
+> >  
+> >  	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PUD_PFNMAP) && order == PUD_ORDER)
+> > -		return vmf_insert_pfn_pud(vmf, pfn, false);
+> > +		return vmf_insert_pfn_pud(vmf, pfn, write);
+> >  
+> >  	return VM_FAULT_FALLBACK;
+> >  }
+> 
+> Seems we're all happy with the actual fix, while the selftest still has
+> some refinement.  Given we're at the end of the dev cycle, I'm inclined
+> to split the fix here and apply it for v7.5.
+> 
+> Any objection?
+> 
+> Can I trust we won't abandon the selftest if the fix gets merged?
 
-The analysis from the capture to tcp_check_req(), the patch, the
-selftest and the changelogs were written with AI coding assistants
-(Claude Code with Claude Opus 5.5; a second model, Claude Fable 5.2,
-reviewed the series before posting). I reviewed the result and take
-responsibility for it. Testing: a userspace reproducer (TCP_DEFER_ACCEPT
-listener, client with SO_KEEPALIVE) and the selftest of patch 2 in
-virtme-ng on 7.4-rc7, before and after the fix, as in the cover letter.
-On net/main, tcp_ipv4.o and tcp_ipv6.o build without warnings with W=3D1
-for allmodconfig and allyesconfig on arm64 and x86_64, before and after
-the series.
+My feedback in selftest patches was related to small nits and they can
+come in a separate cleanup series also down the line, I will recommend
+to have the selftests be merged with the change.
 
-> Am 14.12.2026 um 19:46 schrieb netdev-bot+sinfo@kernel.org:
->=20
-> Hi!
->=20
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->=20
-> - How the issue was discovered, e.g. hit in production, hit during
->   development, syzbot report, manual code inspection, LLM or static
->   analysis tool scan.
->=20
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->=20
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --=20
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
+If needed, you can add my Reviewed-by in those two test patches. They
+look good to me.
 
+> Thanks,
+> 
+> Alex
