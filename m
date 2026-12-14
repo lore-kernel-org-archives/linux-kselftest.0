@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797232133;
-	b=1SdShhcXSwaGjRqrOnQyrzNfj9w9eKs2cdTU1W4tNnaed9MtwF4HC4OxJvKChoSqeKrI
-	 PtD6W44FizbkB1Qh9VAdkNV6GItlqZEJeesqX7J9CI8uuRLEB/9tA8Zq0yPG4F416nLUs
-	 j5sJ54nWF7zVNrhS4NBuG3kvGL3drgI5BarsmNcehlqcJ23gM8dgMEKza+gW4GVeKV81f
-	 6toZ14LWKNzh2vq/a6nbwgwNaKIGvfAMWtc82C0OqCAabI1w2ECwvSa8dJtVRX+NKil/f
-	 FAF2Hie0h/gqQ+yO2bxsuZfrEw1WbrRdD5g9Itl4SFr26rbH7XmxIVIIRB74lhtqwFA==
+	t=1797232897;
+	b=xEfHbVvwinogokT1pqallXCgYUJjR2crPJmlZHvNbqgCQWtMl2iQCb3rTjvljJOyHK4o
+	 65ChvXUoPq5p6CAbHQkuUhhF/gbOlsoZD9UpnpRCfyJyDOSx/vIby9Vjz808R7bkuZSP9
+	 Ffs0Q5bc3Ff0wus/gSPgSxL+atF99eZdOYilt6KhK5pNozGhhHuTWdkS3NDCyXsvWHzgm
+	 ybzrzqIhX/3Xex7doGLzejk6FhLcsnW+zgU5ynzdcSSxd6e+wsWgvfy0hQKQOHI23Psvd
+	 +51WHmDTNLXt/ZnZwHS5FoY2Xic+BnrK56zpsK1HHFQtbszgiYahbppqxpydzNXVeHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797232133;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mMm00y1ER5p8BCdHCmxdGhah7V61SpZkc+Hd9Uhh1gs=;
-	b=j41u7AFFS2ysm+mt5knCA7ktx/oIeRGTWZZ1dPwGsJKguYzp/P6snSDTllXrUnOrgJtM
-	 1ijilVSOeFBuFNArehHJTf1SOX6tWnxkRjZXwqeliGgEAcHiBbnqqNbTV3yI2OrMRdw/3
-	 icCh7/15HZA1f4Bcgz95DeIF2VLKSaFxWrvlOeCZro3Sokno1Sg+UtOuNUAFVvkb7DpQT
-	 6BNOug+DwIW48uvZ+3ScJj+VEGcoxdWF3pqkEW8IqKM2ABv+fS1vz2yDxCr8NR51N0R8d
-	 PvouUMwnAq74NOEa3tlquKHYfjblP53kojERaENOqfcujw1fDlO3DM/BFLPQnv0wq5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232897;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=qgoKVfdIK1TOtE8x9lHumffJny4Cy46OmyoeApSFbdg=;
+	b=VUQwnu2fy4PHrL1fX53q07NI8awV2pem76TCnMWHBYhu6CNrjmnhiWCJqydfTtzoCod3
+	 g3UEO9pgFLehCaumBZBRwiLl950+LkYFaDQYGoP3z4+/TFUpZUJmX63twqhmv/ZmmEbxp
+	 rq1pQnUgZ4SeRNdzPdvb0MM2bda12RhzUNM6t9q0X8JfQI76F6it3PqHSPOULxHujeYxq
+	 DU8t+TaXrD5aVRYXTx0SWi0GgZR1pBpMbi3U3yZBjpopYe/RirRBN1y1OetanCWBynPLt
+	 Xq/de0OdMM42Tr83ffRb6i9cfJzPEaUhrFnSn33xdEh/nIu8ltzCu+b+chSNiJmSMXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=reusswig.codes;
-	spf=pass smtp.mailfrom=reusswig.codes;
-	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=dB50QkcH;
-	arc=none smtp.remote-ip=79.135.106.112
-Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7439606A329;
-	Mon, 14 Dec 2026 07:08:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7439606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=dB50QkcH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
-	s=protonmail3; t=1797232128; x=1797491328;
-	bh=mMm00y1ER5p8BCdHCmxdGhah7V61SpZkc+Hd9Uhh1gs=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=dB50QkcHKyAZhoQ9FEBGKzJP8fVb5Jzmjyq4JwO9IGFzji+HWloag7eC8jmSnTIe/
-	 W+l+PqXp+UqBQhRUnc6IwbLnJYmBewnJlGSsRDB/uCf96e4/KKMOGks9LM/FlX3Bya
-	 Qwz2TspkLndBwteVz5bx9zz8pMjxClWjYv5MRzZjtFW6JlLKzgHqy/p5QfHOlY8Cu/
-	 lUUHzDKlvNs/zYLIOMYVf9O9uWJqR1vB2qGDAwS4Ncs9sJpbKxxGdLFjPF6CPxUAee
-	 nH2snIoUIQA0Lp6/4oivc6hFfOCd6XcBbP3zfdVx/QFMSVuSUOZazbvGVUT3jpYeBm
-	 DNCUC0Pjd6DSQ==
-X-Pm-Submission-Id: 4jnrr83XwBz1DDLh
-From: =?UTF-8?q?Dennis=20Reu=C3=9Fwig?= <dennis@reusswig.codes>
-To: Paolo Bonzini <pbonzini@redhat.com>
-Cc: Sean Christopherson <seanjc@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Jon Kohler <jon@nutanix.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <shuah@kernel.org>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Chao Gao <chao.gao@intel.com>,
-	Maxim Levitsky <mlevitsk@redhat.com>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Panayotis Katsaloulis <panayotis@panayotis.com>,
-	=?UTF-8?q?Dennis=20Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Subject: Re: [PATCH 05/10] KVM: nVMX: Shadow supervisor shadow-stack control of nested EPT
-Date: Mon, 14 Dec 2026 08:08:31 +0100
-Message-ID: <20261214070831.115-1-dennis@reusswig.codes>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211181122.1179653-1-pbonzini@redhat.com>
-References: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes> <20261204-nested-sss-v1-5-57de06f58b2b@reusswig.codes> <20261211181122.1179653-1-pbonzini@redhat.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A89E3606A31D;
+	Mon, 14 Dec 2026 07:21:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A89E3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 0E0A768CFE; Mon, 14 Dec 2026 08:21:32 +0100 (CET)
+Date: Mon, 14 Dec 2026 08:21:31 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: David Matlack <dmatlack@google.com>
+Cc: Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+	Alex Williamson <alex@shazbot.org>, Josh Hilke <jrhilke@google.com>,
+	Keith Busch <kbusch@kernel.org>, Sagi Grimberg <sagi@grimberg.me>,
+	linux-nvme@lists.infradead.org, kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] vfio: selftests: Add NVMe driver
+Message-ID: <20261214072131.GA8257@lst.de>
+References: <20261204015203.318020-1-jrhilke@google.com> <20261204082456.GA17602@lst.de> <20261204091115.6a24dd76@shazbot.org> <20261211161142.GA26447@lst.de> <DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com> <1d84211d-e593-4e2a-9c46-6241ae889c48@kernel.dk> <DNI4ZZ9P0FC7.1U8ED3BZ4FCMD@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,80 +51,17 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNI4ZZ9P0FC7.1U8ED3BZ4FCMD@google.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-Hi Paolo,
+On Fri, Dec 11, 2026 at 11:06:17AM -0800, David Matlack wrote:
+> NVMe is a standard PCIe device that is present on almost every modern
+> server across Intel, AMD, and ARM64, and supports both DMA and MSI-X.
+> Without it, most bare-metal machines, especially AMD and ARM64 hosts
+> without Mellanox NICs or NV GPUs, simply can't run vfio_pci_driver_test
+> or KVM's irq_test at all.
 
-Thanks for the review and the sketch.  That is much cleaner than
-walker->sss_access.  The points apply to v2 as well [1], which only
-added an ept_sss parameter to gpte_sss_access(), so that sync_spte()
-and prefetch_gpte() use the setting of the shadow page.
+The kernel tree is still not the right place for this.
 
-> walker->sss_access was already initialized and the only difference
-> is dirty == false; so is this the same as
->
-> 	if (PT_HAVE_ACCESSED_DIRTY(w) && !(gpte & PT_GUEST_DIRTY_MASK))
-> 		walker->sss_access = 0;
->
-> ?
-
-Yes, the dirty parameter is not needed.
-
-> If so, perhaps you can start by simplifying protect_clean_gpte's gross
-> bit manipulation and inlining it:
-
-Will do, as a separate patch first.  prefetch_gpte() and sync_spte()
-call protect_clean_gpte() too.  Those two will share a small helper for
-the access of a leaf gPTE in a shadow page.
-
-> In general, it would be better if possible to drop walker->sss_access and
-> gpte_sss_access().
-
-Agreed.  For v3:
-
-- permission_fault() and update_permission_bitmask() use the KVM_PF_*
-  index, first as a patch without functional change.  fmt->permissions
-  becomes u32 with 32 entries when KVM_PF_SS_MASK is added.
-- ACC_EPT_SSS_MASK becomes ACC_SSS_MASK and is part of pte_access, so
-  walker->sss_access and gpte_sss_access() go away.
-
-Two details will differ from the sketch:
-
-Bit 60 is only defined in the leaf, so it cannot come from the
-accumulated pte_access that the walker passes to gpte_access().  A
-leaf_gpte_access(ept_sss, pt_access, gpte) on top of gpte_access() will
-set ACC_SSS_MASK instead, for the walker, sync_spte() and
-prefetch_gpte().  It also checks EPTP bit 7, so that SPTEs only get bit
-60, and are handled like writable SPTEs, if L1 enabled the control.
-
-A supervisor shadow-stack push has PFERR_WRITE set, but with EPTP bit 7
-the write bit of the leaf does not matter.  leaf_gpte_access() only
-sets ACC_SSS_MASK if all non-leaf entries are writable.  So for those
-indexes sssf will replace wf:
-
-	sssf = ~sss | ~r;
-	wf = 0;
-
-Does that match what you had in mind?
-
-On the AI question: I mainly used Claude Opus 5.5 (Medium), as a kind
-of personal assistant.  I know the VMX and SVM side well, but I am
-completely new to KVM and to the Linux kernel.  So I used it to guide
-me around, to find where everything is and to see how things interact
-with one another.
-
-I wrote most of the code myself, and the AI then corrected, formatted
-or moved it.  The same goes for the patch descriptions.  I tried to
-keep my first submission as human-made as makes sense in the day and
-age we live in.
-
-As a side note, when I went over your review points with Claude Fable
-5.2, it agreed that this is how it should have been done from the
-beginning.  It only said so after it had seen your review though, so
-the bastion still stands. :)
-
-Thanks,
-Dennis
-
-[1] https://lore.kernel.org/r/20261206-nested-sss-v2-0-851d1ce6f418@reusswig.codes
