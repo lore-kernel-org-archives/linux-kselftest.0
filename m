@@ -1,102 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797270066;
-	b=Dawm+NZDHoHTLGcP9qLc5GT1BEcT3gZZaILwHg7mgQCPU2WkrjS5Th+QibNMinalrwT3
-	 kMkK6u+saSJyRmCDZy0RnvNnJkSrDB/AhuEGF+diM/ZZOPmYcPxcZF0EvC/4iFyEs0o/z
-	 nBlA8P4c0C+ucJ4AzMJLxiD+KH9s10OL0mhtYZtnZHe227+XAo3opld4ZVGbEdN5KMQKy
-	 4MEM4Od1Wapvsi1LBwBmHgkarbq2kyLo928OTcTWk2J2G6MXcJGnwa7QKzIRVfP0KR6Qo
-	 AdxghTW2rstpcsfpr2aeNfOw5il2/8Y/0feybsE3QLmOeOAEE+IrwUJUuBqVrIbb9lw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270066;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
-	 In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=SbVI8dIIxHO3bRPZf7DN2TD+U0QSktaGEZb/XMiFC4Q=;
-	b=H7tVq+037TlotOJPZn3lznrlKbBfXgLMtmFnmOBmwporUiCARVInZr8iYFSvx4F2pmEI
-	 CZ0Z+L8jTyITLIVbnN6M9hGNXMcOZ2NIEKyTR2/s/ABnMx41JGnBR5nnbMzJcF0NzhXks
-	 BOrqda6Z1ZluG8wFasuCJBvdJGM2qJVoDXXZqIGeDC1s4yAlob5T5n6vA9jUnAiXto07z
-	 eUj/ZAtfpVjUztDWS5v6jx1dhT+xvMEWzbGJSlsIrRAbxyWqJYfVc4SA9ny++UDHEyBzI
-	 L3n0Am31Qbuc4pDj8mXCnlBzr6fz24198jYs+4xkfMdBs5yZZOEbYnfdePg9EFn7rNw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ug6MeYEx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.45
-Received: from mail-oa1-f45.google.com (mail-oa1-f45.google.com [209.85.160.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.87
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797270435;
+	b=NkYlrqurtUeqQ7c3JNtKOFfjKzX5lwh/BwgA/6/xvlwwsfP6XDRNbA+hLaRq05Cck4U8
+	 ZwjjavQteSYvsyhx8PFP9TuvxAH6lCn7kVLhHF2vMr6Kmw6D1cYL/70H4aP42x5iV0aea
+	 nMF+TXUXRvu//K80/Z0AC7INVvmq9clZgHl9tTptc17t8MaI2EWNHLi9yY8vmzQtlW5qx
+	 WI5gS2HVBnShO+G/U5qhUlt9dgLerQqikw161eSIoW/O5nIW1pwn/PjXHRqUw656GfRTH
+	 lnejtxGRfN89p2u49Ju6vmNyPMebRdCEhMykdXRg2BfXsIn5eP6k/+eXVlQIoTMy/mg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270435;
+	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:DKIM-Signature:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-Authenticated-Id;
+	bh=QjSxc5CyaPbJjUuxW6yqamIdnvfE7xvn7jCEa7KD6cc=;
+	b=rwFCBEr/m80AsK10xYnCu2UDkBWsjohyYBoSrXR3G7r+4MWaA/92pSwJiHKASUPH7MA1
+	 Fp/7d/i7pDEOplb2Dz+Me4NUaw+QMxetQuLvkGAirStz68qTSYjpkVrqLhQ3NXUmNYf/G
+	 9SiihJ31pdeNV7T8/Uufot/+EIu9gEQKUN/J3FLhaHYxFo+IfZrSsVvYQq1xl0BOEo0G3
+	 B/+4SGj/sm6zkprhKOpAUliJ779FRjqF4g5lsPzalabokjbj9r8vN2LfgWMwm+nQ6bJ8c
+	 L7K7O/ilx7oI/SQXcnNC7eblUAdgF1i535iQmY0gNe6Wx2UE0dGPwSeY0HsE8Ng+puw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=wii.dev;
+	spf=pass smtp.mailfrom=wii.dev;
+	dkim=pass header.d=wii.dev header.i=@wii.dev header.a=rsa-sha256 header.s=x header.b=gGhJAgHE;
+	arc=none smtp.remote-ip=136.175.108.87
+Received: from mail-108-mta87.mxroute.com (mail-108-mta87.mxroute.com [136.175.108.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98D31606A31D
-	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 17:41:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98D31606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA9C606A334
+	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 17:47:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FA9C606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=wii.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wii.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ug6MeYEx
-Received: by mail-oa1-f45.google.com with SMTP id 586e51a60fabf-4bd734cf350so1932240fac.1
-        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 09:41:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797270064; cv=none;
-        d=google.com; s=arc-20260327;
-        b=V1s0Q0FHS5yGTal847NwkpQkD5u+9iqwF8u+92RqexqEGlYUkQByoS7Hsy8wD1dQV0
-         z7+gnCu2dZudT39xUzm9JTOwBjzsNKCX8GVe7xjayB8ER1Be3P7KXuMCTOQ+U2+wyuey
-         HZMRCkUK8u4BonMWtq8uiaJQVkb3Hkat/d0oC/yG/bQzDQZ7QzzeSQtrg0stasIBccNB
-         Vh72jHKQrh4fsh1Dj8u2z1QbTc8LaQnXFxehE6Qq7fkHGBepnqodiR+Kx5dJbmS4z7Qj
-         jibx02AhxMwRDmScz0QJ6cweZFuXJVlh1OHzLGUGfdBScA5iEjrfSK2hv2nMLmVxxxHZ
-         zAMg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :references:in-reply-to:mime-version:dkim-signature;
-        bh=SbVI8dIIxHO3bRPZf7DN2TD+U0QSktaGEZb/XMiFC4Q=;
-        fh=nzKNle+WcGu2eCEVsd2RxB8DUrtw05BzQDD9WtsQGVs=;
-        b=c5YIFVIxqwval1Km+lL3yVSuCzLW9FmgbDa2A2Ny1oH68Wd7YB3ibXUEzA+yOq4Iqq
-         ri7+VOT5Kx9eJTmKQw09zHjLEY4JrZvLlKTosww/2uy0ghJClybzRRuAA5aRzI9G6/kT
-         xnQMcQ1Zd/vrb/MBbctktncmai4tieLmS6JgUvtWqwAhDdYPkQt/GR6CfgQbhME2bvjA
-         Gf0X12o6R0l1gawbaI3AuKXcX8nX9avgEb4MmCCz8DhfysCRRJdjUCzD7H+o7aygo5Ra
-         +RJ25iyFjj2A3+nv4h0xkNUe7hBDHwSrgmy2ohngEH52I+Wtd2sVvQijs4/o/22nJGHS
-         77Kg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797270064; x=1797874864; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:references:in-reply-to:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SbVI8dIIxHO3bRPZf7DN2TD+U0QSktaGEZb/XMiFC4Q=;
-        b=Ug6MeYEx9UsvF/we1Ig6VHUefrcQohdlp2fuEC/ghs136PuMG53vj8NmM17C/JmpL2
-         0xL9un6+BJqREq11cR85EJqYhxlHT+g6erojfxycdAcRN0MyC9I2IvaPbFnfbCQBVE0B
-         vofD1X8WH8YcMoJCSwoCJ66ml7N1AyNyEKycuE8fX8NZJ88tiEfdYA9bSJDFK/mrCeB7
-         lQYl8ORSzw67gxTMCVbXO3mpSdRNXBBjFCSKa0CiuUKD+CyNIfw/Co/LAgZ2nSChFoNt
-         1wS7nfEw0NNlacZFBAbCUVKk/40M77qMtt4OnqsnrbFW9/LvelgsFITeEe/DCb+rVeiB
-         Hb5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797270064; x=1797874864;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:references:in-reply-to:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SbVI8dIIxHO3bRPZf7DN2TD+U0QSktaGEZb/XMiFC4Q=;
-        b=0maGxN4/yerDydeXkPU/wKk2AGlaSo3e6DiT2zNradAn2GMdSaABxa7zvwq5zt9xQj
-         loUM0ezn8YNJQDlxr5xOF3jgBETw7Uqh3M7pKw8ECNvwTHbm2KIAmqwrDXjxEEZowKQH
-         wKKPIjjdbERhYpmyyS+/3h095yY/NWopf/I3S1F8S/3zv8ovAuYs6DvJYz0bIza6zGn6
-         tzWjd+6RkpVhGXO1JuxoanDjSJKe6LoQ5EZyKgrU0lXhACYb8A7FxvlfruCNV9aeIpgJ
-         2dVo27NIFMGKuwhxO0aa1HP6xuqP7vOpII2tPfY+jPAxe/oFskz1TGPJs7rV7hH3zuKC
-         ndRA==
-X-Gm-Message-State: AB4q+uHO6P7+Ex4qwwAdGD9ETW3GWtbzBjYKPCQCkZzkUYzfU7s7lKqD
-	eKjrWswZmZyt4+Ak0tF8ATzqDMqZcUI5vVpfG3PekXHAtig/NQP3heCHbZbOLdRO7GeniSIL/y8
-	SaXBAOYToUEGNcD/1qZ8p7gSVKw/adVtG4pNZ
-X-Gm-Gg: AZFdTZeGLQwAkz9+Jz2WVOR0Z82BUszp5IKhVz0QCLMbrVaUDhvgurH3UrXgc15iUky
-	5+7Wuge750f9mFtJUWxH+HX6F2jE3ehX6yFG4vezbndXe3RhbOrQtcCT2yH4e7TAuoV5C0tPDsY
-	Ah9KtT1TF7iNXouDM0C9RpH+6EUolLm2USkwJpAkz56jAFGzJCKtSbrofeeRQBDtXe+yoLwFhhB
-	nRT2+R8WikHL1NCVxlAk8GYX6PKhtToBQXzoqk7gHPUkl9JdGg6z9xFOeYPxQ6WNcwvSb3IC8+b
-	+B+JTy40l7AdWDuAp2dcugRfuTf1gxV0FUmKehqY0spiOqCi+TBupzVAqgbCNhZFe7pTUUjURJp
-	ua2L6YQzs3Vc+1YwDtxAuHP6r2oeEnKwC12gWUdUqUFB/cXDK8zw9frJt+VlCmp8OXgqn
-X-Received: by 2002:a05:6871:7392:b0:485:d31b:775c with SMTP id
- 586e51a60fabf-4fe2b4f1049mr7639138fac.26.1797270064623; Mon, 14 Dec 2026
- 09:41:04 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 14 Dec 2026 12:41:03 -0500
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 14 Dec 2026 09:40:49 -0800
+	dkim=pass (2048-bit key) header.d=wii.dev header.i=@wii.dev header.a=rsa-sha256 header.s=x header.b=gGhJAgHE
+Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
+ (Authenticated sender: mN4UYu2MZsgR)
+ by mail-108-mta87.mxroute.com (ZoneMTA) with ESMTPSA id 1a275aa41db000d084.02c
+ for <linux-kselftest@vger.kernel.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Mon, 14 Dec 2026 17:47:01 +0000
+X-Zone-Loop: 854f0c25a1c02f62b9e6ff87d6bb2ff5a0ba4b29b7dd
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=wii.dev;
+	s=x; h=In-Reply-To:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	References:Subject:Cc:To:From:Date:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=QjSxc5CyaPbJjUuxW6yqamIdnvfE7xvn7jCEa7KD6cc=; b=gGhJAg
+	HEgrAR9Mu3pM82W+G+kT99tfI4I5T6IEtN8J4VT+oryFJ69QBbvoQ2/lf29bP50ibvIFMgdEVwZ0h
+	C5MGt0I48TNEdYLQ91Tz4UCEFo2WcJKvZ+UjLWw9BexyayNjC8kEq9VtuohkiUk93lWmPjo1Up3FS
+	pdP6RP2pYcRtqSpds1+KoIE1k5O3X52dpm/Nq/nOViTDoQYsBae0SWmbnH4eujRmv3W28D0B5jm7y
+	pItQMwdfZz3OjoJ9GzVgppBg/ww8wKENkRdvTp7gs5XnW+5QZeMeJe1W3lQiVZj+6/T9D2ZqCZq0g
+	2QtrjipJjQihHYApobKw5+NodrrQ==;
+Date: Mon, 14 Dec 2026 17:46:35 +0000
+From: Richard Patel <ripatel@wii.dev>
+To: =?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	Alexander Duyck <alexanderduyck@fb.com>,
+	Saeed Mahameed <saeedm@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org,
+	bpf@vger.kernel.org, Simon Horman <horms@kernel.org>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei <dw@davidwei.uk>,
+	Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org,
+	kernel-team@meta.com,
+	"Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
+	linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next v2 00/15] xsk: Return UMEM chunks explicitly
+Message-ID: <ayAreyBHhk0UDj3O@wii.dev>
+References: <20261204162723.755897-1-bjorn@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -106,36 +101,32 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261201181104.1436476-3-frederic.mahe@cirad.fr>
-References: <20261130225324.1375872-1-christian.sagstetter@gmail.com> <20261201181104.1436476-3-frederic.mahe@cirad.fr>
-From: Christian Sagstetter <christian.sagstetter@gmail.com>
-Date: Mon, 14 Dec 2026 12:41:03 -0500
-X-Gm-Features: Aa3M54rRLPQR9iArrX27nqmTw5G7Ez8QOjKqaq2L7M5ZvSunnHaqcPwkCOFox7c
-Message-ID: <CAFsHQ-ZXV=uPZK9RGn6+1Ko00Z9CRVvTWia+YV212eOiC5iA5Q@mail.gmail.com>
-Subject: Re: [PATCH] selftests: riscv: Check that hwprobe clears the value of
- unknown keys
-To: linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261204162723.755897-1-bjorn@kernel.org>
+X-Authenticated-Id: ripatel@wii.dev
 
-Hi Shuah and Palmer,
+On Fri, Dec 04, 2026 at 05:27:05PM +0100, Björn Töpel wrote:
+> This series transmits in copy mode; the full branch, with bnxt,
+> zero-copy TX and the follow-up optimizations, and its numbers are at
+> https://github.com/fb-bjorn/linux/tree/xsk-explicit-return-v2.
 
-Fr=C3=A9d=C3=A9ric confirmed that the unknown-key selftest passes on his Ba=
-nana Pi
-BPI-F3. Is there anything else you=E2=80=99d like me to test or change befo=
-re
-this can be picked up?
+Awesome, tested this on bnxt and mlx5 last week.
 
-Thanks,
-Christian
+Sadly, the BCM57414 bnxt NIC does not support zero-copy on your branch
+because the P4 chip does not support bnxt_queue_mgmt_ops
+(BNXT_SUPPORTS_QUEUE_API requires CFA_RFS_RING_TBL_IDX_V3 which my P4
+doesn't have.)
 
-On Tue, 01 Dec 2026 19:10:45 +0100, Fr=C3=A9d=C3=A9ric Mah=C3=A9
-<frederic.mahe@cirad.fr> wrote:
-> Hi Christian,
->
-> Tested on a Banana Pi BPI-F3 (SpacemiT K1), v7.4-rc5: the test passes.
-> Testing done with the help of Claude (AI assistant).
->
-> Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI-F3
->
-> Fr=C3=A9d=C3=A9ric
+It should be pretty easy to add support for the older bnxt NIC too.
+Unless you want to do this, maybe I can submit it after your series
+lands?
+
+Funnily, the legacy copy path sped up a ton (25% faster, -25% p50
+latency) for me because I was running bnxt in a KVM guest with PCIe
+passthru. The "net: Keep the busy-poll timer armed" massively reduces
+VMEXITs on Intel when busy polling (VMEXIT happens every time
+napi_timer_start() is called on my host)
+
+- Richard
