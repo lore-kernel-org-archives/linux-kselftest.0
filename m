@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797216973;
-	b=K29AExflGC0rIEOHnI/+eCvHoDqFu9gMI7QV/dMftXdD8b+g1laouxAXGu3XBzHlCYUs
-	 bVeVLJy2V9GPiP0pEHioEhy9VmOt1uE1Il+kofW8or6WjiaRq4clAQ4BFv5InTDMA1X7y
-	 IULfC9a8KfT9sURVDTVqZTWHhpUucs4lNhzBkhuM+qospT6GK4D2WfK29y6DUVWX+3GEQ
-	 AGbqLNrGTJvkMrHzEONFA/ATVzQ1ulvNxmDWYr/xjE1cB3NyRjdIV4MGPyw8ZrcZfpc1H
-	 UMLrpvOwjU+w/YmAbgiLDRHs9v9id78LxkJET4jC6ogj8PabpXRYjHYJTIrqrfMkg1g==
+	b=T2grjQW72DjUEV2wrUYEP7FeDSWh8JvdkFnCJG8e8VSHt8PYz8v0CYnwQCoIcst1J2jN
+	 kMfN64zSdpJPIONEQTyFMb2fKFQeJQk5Ls1VZQVrLv3Rkyp/P92b1yVcpZMLdk57z4IBh
+	 2MRJtKL2mf98aYSIp0yKpAXMBcsCuHHhGuzQoccNnjfnKO55dy3Q6CxtyRMSp7aTXW83u
+	 LE85s82P92zwS+9mMsL7vgyP4f4SHi1wnqtIi4/XLJ61HURbZ2QtRfGqyBTSvdEIiR/rw
+	 tNQSNU5+OPx79UWw7dG3CN3PtxweuUof7+QO+7inbjXcbu91ZPpQ+jjuCWumecxKvyw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797216973;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=9iS8BAywiTI8qxQ0oT48XT2XOy+t6TNTwGqRm6SX0II=;
-	b=o9lMd4O7KZYf5J67jCTSNK/eiEj1CsFY/Bb9KDhxn7jPpoOi3D5fuDDt4QTYf/T0Mghf
-	 wEaFS10jktEutjOY4y7UViYfkr0BDLMyrGJbuugTksaJK6TKb7AOCKVyzqyGDi+/QDEtu
-	 r2mjJ/2iiCKfXrw3PdyNScSUstj9rqM69yBttLq7l2ynpLWFMO0SMUlSaBbSqukb3b2fh
-	 Ti5q3SA2YgyTd48ZV31rio5BeZCqfgSrSo5Neqr39zRrRVHRpKv6pCPEi0RDAMWBTN/RL
-	 lTl7RmlwxH6AS3wowkrWBxl4tvImgM6aIJm2gx5ggkzZBHuAxLli6Y6+s+iIbTIBOQA==
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1NsrvFyPCwco3H8IF7+/JVvBmgc62WwVe6YgPhR1ho8=;
+	b=N9//7aK3NzbvFnDFeRNw2b/OgTttWPiZfVFr8jap1jmhyp3FQxXauaTk9GxJ/IrGQ/+q
+	 24hR9Gic8LIHuZPyi/I3CKzqi9+tKiID5lmZ/z9NFPZSFVGJjlX0u4lLt0+MrzxVwFw1U
+	 pUeOZMbQzElG6tEbQ6aFvGIWPLjwfRoKnBlX8zUUSnRKyv+GA6m18BOr9abMwKF7YClo6
+	 Prv7VvlMeVSmB2bhJ7Jestr6KmLrms0kJOsnpMKgGMFIbDqOHKsXalHuXg2OEklHTcMCQ
+	 aDakngQE+slM9W0aM1f7ar4MOOTt62INi2PNGowl9Wu43HY517DOW633dC4+zPy/khg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzneB91F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBhM34S9;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FE97606A330;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D543D606A33A;
 	Mon, 14 Dec 2026 02:56:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzneB91F
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBhM34S9
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797216973;
-	b=UXqoL0UCn6bsOhYizbj7MfyWJSWKPiDGKhtGgj6VBwQ2FdQLSCESf0eKCVjjmsnp2NTR
-	 yGGo8i8lzkx8ZC3PJMfWoH8HhQQAX8j3Yr2TdXtsr0C5fn3bmrDkFWEYHfdMQYtKyp2pN
-	 nMlo/WCaHSKn9UNpd/RkkhOzy1OoHW1XbojEBUnvHaUkj/VN+MDiLdUyr/+rfSkb7NAgh
-	 Ik/8vOHCTDP1oZRwqlV7L0qlPPPUwSGsfru+C768jslzdha13cbzQuHzW2Bz2bQ4/H4Ll
-	 2hLFzgvU+4NE03GU1xxGMBo1G+EUi9z9O7hCHGt2eo1hHWWFdAAreoYtoun7wZ4KEHw==
+	b=YTx0K8Xw026bXSDCGyNoEwLm2KgWN2uU6QnvhOXXy54WLIWin/92DOEKxKB+AZhQ2TFd
+	 6DkJ2027+kODLfM4PP051skcd2zeIteuYonP5SVPB9+LYfBcWv7+vQdjVBkzXlf8XATN1
+	 +GsGckzh0Y8HLWQ1y9ia494Zy0uQr4ukSyuRZhKi9Pl/qsafMxwM+l9bYCaNEMWT2c0Ml
+	 OTv3jrTh6xhBKDb1SA1UanS5ZgxqfRo5xhA7QM5AB5QWUU30UFdTWA/tjqaVysKmN6Kb3
+	 V6feqNJ97+OQISjNpskjgQGJ8lkCxbYg1O0LLf7YW4QkNRpTK7pz+3s9z9YXgmTGYdw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797216973;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=9iS8BAywiTI8qxQ0oT48XT2XOy+t6TNTwGqRm6SX0II=;
-	b=cXIBy1DeWtCdJwErm3MqXktMGZdCXAQSboM8STL7wQ8G5mcpjUXH1I4IrOiZzSbznJoP
-	 IBgfD+r5xTCHYr9PKtwfwzLdCiCKqZVCn+XHswgTjshHx5EQzIFeKL/BA+vhoJpMF/cLT
-	 LtWkKQWfGBIip4qz+LX/+7vzwdoitvweMKBtpdQ1rk5YmM7DKw+8apoZYMmb0msDVO2Uq
-	 Qec85C+UuQk4YEWWYXcaj6dgaGig1RG+5QVtjazc9Kv3NOIyT2x4HwcVNsfIXgY6DCoQi
-	 +7HR6CEmjEpH6QeRjIhjCcQ4LK/L1AUOaVS+n1iFSaEMQtMMaqpyFQJDj7i0k5bgaOw==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1NsrvFyPCwco3H8IF7+/JVvBmgc62WwVe6YgPhR1ho8=;
+	b=O0DKB+qyLT4KlKiwew/76jnduG2urBVvP5PqueeWtlhTMoCuuyQZDfn00+sc3Y1cUmRF
+	 fNYsLfcbzftKq6qPALmj/mwi+9YGSfPhbsr42JYRpclWpSoltMiGSEV3zALEQR0cQel/r
+	 bBimgPHE80PjfxMftBBw8y43ZxvkTPS52hKaQpP2C/P8jpI++fedyBq4eRk1VDm57721v
+	 UZNO0bYV7HX+Jmqyc+NyHButm1Hz6v7r1gv+fxfk4ZVckPaIHTSDzVWowSLRhkvJf0aT7
+	 CcMi1VVKRpIiLY4WaVcqY0JvpfOvKWztgEZ82zg6m6SNC3VBw0+Hy9N2g7UILD1V0fQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AE4BF1F01563;
-	Mon, 14 Dec 2026 02:56:11 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 577BF1F01566;
+	Mon, 14 Dec 2026 02:56:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797216973;
-	bh=9iS8BAywiTI8qxQ0oT48XT2XOy+t6TNTwGqRm6SX0II=;
+	bh=1NsrvFyPCwco3H8IF7+/JVvBmgc62WwVe6YgPhR1ho8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RzneB91FE4erF8Ux0Ij4Oi0K8N1GEXXuuxrHWqi0fQBB/l1tleNI9ryORA/x8eC+k
-	 SQgajB6Ht2znvo1dAGsM7BytXWCdC4SUDoRg07TqE7VeipCbm77G32E9m+RBjNL/s5
-	 x6zWv8YkcND5/H8L2rp+2idotbhyMp/4ZJMFFUn++fic2zMHa0lBIeRRkf52hzejci
-	 fOXnXSQuk8MTUc98AqBVMgRoRWJxAuOsVx+hK/59buElxSXLkNv4/Xxm2qvpqGkgtg
-	 S//YiF6PjpZilbjDWXeswlY2Hl9WNxcgQYbwkncbe1DfGW5Ua6GkBzDhUhnuxEzdYd
-	 PRqxcclX3TGMQ==
+	b=mBhM34S95jnzj/W/QptXCZ3InNTVim2pHblpKzqXa5toYf8+FaLNyUKJEUtngVRWP
+	 +nvVyTZQYRctFUCmzR9go2YdtuT+XIxQxG/N7ike5ut3rNFQBpHSdHgCtDCdviEzgN
+	 HFBWBBtrZX7YlKD5ZGqgq/xojsJwUqPu09zD5rfwWv1brLpFekf1gQY40TbSk9pfqy
+	 FOl3Ks5a7JpJU69zEHo8/phRA+bIgmiNP622dRgBo0po12lTxISrImCGz2PbrcOTnV
+	 Y9eBBU7zfdPMi+YWi8U7qhgtXJsveIPa2ttJUpuDAzyStrwxpi4lvnxle8yTHADjL/
+	 2nYtPSDAc0uYA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 39DDC53879;
+	by lkml.kernel.org (Postfix) with ESMTP id D700353893;
 	Mon, 14 Dec 2026 02:56:11 +0000 (UTC)
 From: Ackerley Tng via B4 Relay <devnull+ackerleytng.google.com@kernel.org>
-Date: Sun, 13 Dec 2026 18:56:02 -0800
-Subject: [PATCH RFC 01/21] selftests/mm: add tools/include to CFLAGS and
- clean up pkey u64 types
+Date: Sun, 13 Dec 2026 18:56:05 -0800
+Subject: [PATCH RFC 04/21] selftests/mm: add partial unreserve HugeTLB
+ accounting test
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -84,8 +84,7 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-hugetlb-accounting-v1-1-643564f4f9c6@google.com>
+Message-Id: <20261213-hugetlb-accounting-v1-4-643564f4f9c6@google.com>
 References: <20261213-hugetlb-accounting-v1-0-643564f4f9c6@google.com>
 In-Reply-To: <20261213-hugetlb-accounting-v1-0-643564f4f9c6@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -108,375 +107,86 @@ Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
  Usama Arif <usama.arif@linux.dev>, Wupeng Ma <mawupeng1@huawei.com>, 
  Zhao Li <enderaoelyther@gmail.com>, Ackerley Tng <ackerleytng@google.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797216969; l=14173;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797216969; l=2932;
  i=ackerleytng@google.com; s=20260225; h=from:subject:message-id;
- bh=n7TW+U63hHsEZ9Nu60YvoeRWWOqsDqBUKWTs4cvPvew=;
- b=9KgkrSfWorRJu4Qk7MkSH1/0TsRS4CRvwAyncXFfqKhXSCRnxwfY1PzEWHQ0Ao8U4tEKLNdIe
- /53bbBOqbzKDXa5SwR+R5pzlLzt+cErnASMaFtMcvDR8lPqWLweZLWL
+ bh=PnJ3T7zU4neiwNF6j1ZP+opxmg+IvSUzxvVN79uSFdM=;
+ b=s/rIK9EC5uDRwxljuSpMpA2e2mWstZLRWQ+5lTZV6ggB0mZdkZFTG0+kzKqHsHVi+9x5pXwiP
+ epJAKTLDMV/Dj2ak+0fVPjbRmNVexv5mme5VBN1xEAJT5E8hrkndxXT
 X-Developer-Key: i=ackerleytng@google.com; a=ed25519;
  pk=sAZDYXdm6Iz8FHitpHeFlCMXwabodTm7p8/3/8xUxuU=
 X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
  auth_id=649
 X-Original-From: Ackerley Tng <ackerleytng@google.com>
 Reply-To: ackerleytng@google.com
+Content-Transfer-Encoding: 7bit
 
-From: Lisa Wang <wyihan@google.com>
+From: Ackerley Tng <ackerleytng@google.com>
 
-Include the shared tools header directory when building memory
-management selftests so tests can reuse standard kernel-style helpers
-such as min, max, and error-pointer macros instead of redefining them
-locally.
+Add a test covering partial unreservation across all five subpool mount
+configurations: reserving above the minimum-size floor and then dropping
+part of the reservation while some pages remain reserved.
 
-Because the shared types header defines 64-bit unsigned integers as
-uint64_t, remove the duplicate local integer typedefs from the
-protection key helpers and switch their 64-bit hexadecimal format
-specifiers to PRIx64 so both 32-bit and 64-bit builds compile cleanly.
+When a subpool has a non-zero minimum size, partially unreserving pages
+while other reservations remain must cap the subpool reserve refill to
+the remaining deficit below the floor instead of refilling up to the full
+minimum size and leaking global reservations.
 
-Signed-off-by: Lisa Wang <wyihan@google.com>
-Co-developed-by: Ackerley Tng <ackerleytng@google.com>
+Suggested-by: Jinmeng Zhou <zhoujinmeng@bytedance.com>
 Signed-off-by: Ackerley Tng <ackerleytng@google.com>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>
+Link: https://lore.kernel.org/all/20260907132055.26696-1-zhoujinmeng@bytedance.com/
+Link: https://lore.kernel.org/all/20260916-hugetlb-subpool-always-track-used-v3-0-38aae9b5ccdd@google.com/
 ---
- tools/testing/selftests/mm/Makefile          |  2 +-
- tools/testing/selftests/mm/pkey-arm64.h      |  4 +-
- tools/testing/selftests/mm/pkey-helpers.h    | 15 +++----
- tools/testing/selftests/mm/pkey-powerpc.h    |  4 +-
- tools/testing/selftests/mm/pkey-x86.h        |  2 +-
- tools/testing/selftests/mm/protection_keys.c | 64 ++++++++++++++--------------
- 6 files changed, 43 insertions(+), 48 deletions(-)
+ .../testing/selftests/mm/hugetlb_accounting_test.c | 37 ++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
 
-diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftests/mm/Makefile
-index 0ea72e9979347..4caa8f85f94aa 100644
---- a/tools/testing/selftests/mm/Makefile
-+++ b/tools/testing/selftests/mm/Makefile
-@@ -37,7 +37,7 @@ endif
- # LDLIBS.
- MAKEFLAGS += --no-builtin-rules
- 
--CFLAGS = -Wall -O2 -I $(top_srcdir) -I $(top_srcdir)/tools/lib
-+CFLAGS = -Wall -O2 -I $(top_srcdir) -I $(top_srcdir)/tools/lib -I $(top_srcdir)/tools/include
- CFLAGS += $(EXTRA_CFLAGS) $(KHDR_INCLUDES) $(TOOLS_INCLUDES)
- CFLAGS += -Wunreachable-code
- LDLIBS = -lrt -lpthread -lm
-diff --git a/tools/testing/selftests/mm/pkey-arm64.h b/tools/testing/selftests/mm/pkey-arm64.h
-index c5a78a2f211d5..d875ed901c859 100644
---- a/tools/testing/selftests/mm/pkey-arm64.h
-+++ b/tools/testing/selftests/mm/pkey-arm64.h
-@@ -55,13 +55,13 @@ static inline void __write_pkey_reg(u64 pkey_reg)
- {
- 	u64 por = pkey_reg;
- 
--	dprintf4("%s() changing %016llx to %016llx\n",
-+	dprintf4("%s() changing %016" PRIx64 " to %016" PRIx64 "\n",
- 			 __func__, __read_pkey_reg(), pkey_reg);
- 
- 	// POR_EL0
- 	asm volatile("msr S3_3_c10_c2_4, %0\nisb" :: "r" (por) :);
- 
--	dprintf4("%s() pkey register after changing %016llx to %016llx\n",
-+	dprintf4("%s() pkey register after changing %016" PRIx64 " to %016" PRIx64 "\n",
- 			__func__, __read_pkey_reg(), pkey_reg);
+diff --git a/tools/testing/selftests/mm/hugetlb_accounting_test.c b/tools/testing/selftests/mm/hugetlb_accounting_test.c
+index 415ee4ccc4002..678b500788d90 100644
+--- a/tools/testing/selftests/mm/hugetlb_accounting_test.c
++++ b/tools/testing/selftests/mm/hugetlb_accounting_test.c
+@@ -258,4 +258,41 @@ TEST_F(accounting, reserve_extend_and_destroy)
+ 	ASSERT_KERNEL_MATCHES_MODEL();
  }
  
-diff --git a/tools/testing/selftests/mm/pkey-helpers.h b/tools/testing/selftests/mm/pkey-helpers.h
-index 9b949951743dd..25909e3b9f7d5 100644
---- a/tools/testing/selftests/mm/pkey-helpers.h
-+++ b/tools/testing/selftests/mm/pkey-helpers.h
-@@ -5,6 +5,7 @@
- #include <string.h>
- #include <stdarg.h>
- #include <stdio.h>
-+#include <inttypes.h>
- #include <stdint.h>
- #include <stdbool.h>
- #include <signal.h>
-@@ -18,12 +19,6 @@
- 
- #include "kselftest.h"
- 
--/* Define some kernel-like types */
--typedef __u8	u8;
--typedef __u16	u16;
--typedef __u32	u32;
--typedef __u64	u64;
--
- #define PTR_ERR_ENOTSUP ((void *)-ENOTSUP)
- 
- #ifndef DEBUG_LEVEL
-@@ -144,8 +139,8 @@ static inline u64 _read_pkey_reg(int line)
- {
- 	u64 pkey_reg = __read_pkey_reg();
- 
--	dprintf4("read_pkey_reg(line=%d) pkey_reg: %016llx"
--			" shadow: %016llx\n",
-+	dprintf4("read_pkey_reg(line=%d) pkey_reg: %016" PRIx64 ""
-+			" shadow: %016" PRIx64 "\n",
- 			line, pkey_reg, shadow_pkey_reg);
- 	assert(pkey_reg == shadow_pkey_reg);
- 
-@@ -156,13 +151,13 @@ static inline u64 _read_pkey_reg(int line)
- 
- static inline void write_pkey_reg(u64 pkey_reg)
- {
--	dprintf4("%s() changing %016llx to %016llx\n", __func__,
-+	dprintf4("%s() changing %016" PRIx64 " to %016" PRIx64 "\n", __func__,
- 			__read_pkey_reg(), pkey_reg);
- 	/* will do the shadow check for us: */
- 	read_pkey_reg();
- 	__write_pkey_reg(pkey_reg);
- 	shadow_pkey_reg = pkey_reg;
--	dprintf4("%s(%016llx) pkey_reg: %016llx\n", __func__,
-+	dprintf4("%s(%016" PRIx64 ") pkey_reg: %016" PRIx64 "\n", __func__,
- 			pkey_reg, __read_pkey_reg());
- }
- 
-diff --git a/tools/testing/selftests/mm/pkey-powerpc.h b/tools/testing/selftests/mm/pkey-powerpc.h
-index 2ce85580b4048..7711cc95ad59c 100644
---- a/tools/testing/selftests/mm/pkey-powerpc.h
-+++ b/tools/testing/selftests/mm/pkey-powerpc.h
-@@ -54,13 +54,13 @@ static inline void __write_pkey_reg(u64 pkey_reg)
- {
- 	u64 amr = pkey_reg;
- 
--	dprintf4("%s() changing %016llx to %016llx\n",
-+	dprintf4("%s() changing %016" PRIx64 " to %016" PRIx64 "\n",
- 			 __func__, __read_pkey_reg(), pkey_reg);
- 
- 	asm volatile("isync; mtspr 0xd, %0; isync"
- 		     : : "r" ((unsigned long)(amr)) : "memory");
- 
--	dprintf4("%s() pkey register after changing %016llx to %016llx\n",
-+	dprintf4("%s() pkey register after changing %016" PRIx64 " to %016" PRIx64 "\n",
- 			__func__, __read_pkey_reg(), pkey_reg);
- }
- 
-diff --git a/tools/testing/selftests/mm/pkey-x86.h b/tools/testing/selftests/mm/pkey-x86.h
-index f7ecd335df1e6..bc5d1878515b3 100644
---- a/tools/testing/selftests/mm/pkey-x86.h
-+++ b/tools/testing/selftests/mm/pkey-x86.h
-@@ -61,7 +61,7 @@ static inline void __write_pkey_reg(u64 pkey_reg)
- 	unsigned int ecx = 0;
- 	unsigned int edx = 0;
- 
--	dprintf4("%s() changing %016llx to %016llx\n", __func__,
-+	dprintf4("%s() changing %016" PRIx64 " to %016" PRIx64 "\n", __func__,
- 			__read_pkey_reg(), pkey_reg);
- 	asm volatile(".byte 0x0f,0x01,0xef\n\t"
- 		     : : "a" (eax), "c" (ecx), "d" (edx));
-diff --git a/tools/testing/selftests/mm/protection_keys.c b/tools/testing/selftests/mm/protection_keys.c
-index b7882ab97683f..42675ab6f4ea0 100644
---- a/tools/testing/selftests/mm/protection_keys.c
-+++ b/tools/testing/selftests/mm/protection_keys.c
-@@ -92,7 +92,7 @@ static void dump_mem(void *dumpme, int len_bytes)
- 
- 	for (i = 0; i < len_bytes; i += sizeof(u64)) {
- 		u64 *ptr = (u64 *)(c + i);
--		dprintf1("dump[%03d][@%p]: %016llx\n", i, ptr, *ptr);
-+		dprintf1("dump[%03d][@%p]: %016" PRIx64 "\n", i, ptr, *ptr);
- 	}
- }
- 
-@@ -102,7 +102,7 @@ static u32 hw_pkey_get(int pkey, unsigned long flags)
- 
- 	dprintf1("%s(pkey=%d, flags=%lx) = %x / %d\n",
- 			__func__, pkey, flags, 0, 0);
--	dprintf2("%s() raw pkey_reg: %016llx\n", __func__, pkey_reg);
-+	dprintf2("%s() raw pkey_reg: %016" PRIx64 "\n", __func__, pkey_reg);
- 
- 	return (u32) get_pkey_bits(pkey_reg, pkey);
- }
-@@ -122,7 +122,7 @@ static int hw_pkey_set(int pkey, unsigned long rights, unsigned long flags)
- 	__write_pkey_reg(new_pkey_reg);
- 
- 	dprintf3("%s(pkey=%d, rights=%lx, flags=%lx) = %x"
--		" pkey_reg now: %016llx old_pkey_reg: %016llx\n",
-+		" pkey_reg now: %016" PRIx64 " old_pkey_reg: %016" PRIx64 "\n",
- 		__func__, pkey, rights, flags, 0, __read_pkey_reg(),
- 		old_pkey_reg);
- 	return 0;
-@@ -151,7 +151,7 @@ static void pkey_disable_set(int pkey, int flags)
- 	assert(!ret);
- 	/* pkey_reg and flags have the same format */
- 	shadow_pkey_reg = set_pkey_bits(shadow_pkey_reg, pkey, pkey_rights);
--	dprintf1("%s(%d) shadow: 0x%016llx\n",
-+	dprintf1("%s(%d) shadow: 0x%016" PRIx64 "\n",
- 		__func__, pkey, shadow_pkey_reg);
- 
- 	pkey_assert(ret >= 0);
-@@ -160,7 +160,7 @@ static void pkey_disable_set(int pkey, int flags)
- 	dprintf1("%s(%d) hw_pkey_get(%d): %x\n", __func__,
- 			pkey, pkey, pkey_rights);
- 
--	dprintf1("%s(%d) pkey_reg: 0x%016llx\n",
-+	dprintf1("%s(%d) pkey_reg: 0x%016" PRIx64 "\n",
- 		__func__, pkey, read_pkey_reg());
- 	dprintf1("END<---%s(%d, 0x%x)\n", __func__,
- 		pkey, flags);
-@@ -188,7 +188,7 @@ static void pkey_disable_clear(int pkey, int flags)
- 	dprintf1("%s(%d) hw_pkey_get(%d): %x\n", __func__,
- 			pkey, pkey, pkey_rights);
- 
--	dprintf1("%s(%d) pkey_reg: 0x%016llx\n", __func__,
-+	dprintf1("%s(%d) pkey_reg: 0x%016" PRIx64 "\n", __func__,
- 			pkey, read_pkey_reg());
- }
- 
-@@ -241,7 +241,7 @@ static void signal_handler(int signum, siginfo_t *si, void *vucontext)
- 
- 	dprint_in_signal = 1;
- 	dprintf1(">>>>===============SIGSEGV============================\n");
--	dprintf1("%s()::%d, pkey_reg: 0x%016llx shadow: %016llx\n",
-+	dprintf1("%s()::%d, pkey_reg: 0x%016" PRIx64 " shadow: %016" PRIx64 "\n",
- 			__func__, __LINE__,
- 			__read_pkey_reg(), shadow_pkey_reg);
- 
-@@ -300,9 +300,9 @@ static void signal_handler(int signum, siginfo_t *si, void *vucontext)
- 	 * need __read_pkey_reg() version so we do not do shadow_pkey_reg
- 	 * checking
- 	 */
--	dprintf1("signal pkey_reg from  pkey_reg: %016llx\n",
-+	dprintf1("signal pkey_reg from  pkey_reg: %016" PRIx64 "\n",
- 			__read_pkey_reg());
--	dprintf1("pkey from siginfo: %016llx\n", siginfo_pkey);
-+	dprintf1("pkey from siginfo: %016" PRIx64 "\n", siginfo_pkey);
- #if defined(__i386__) || defined(__x86_64__) /* arch */
- 	dprintf1("signal pkey_reg from xsave: %08x\n", *pkey_reg_ptr);
- 	*(u64 *)pkey_reg_ptr = 0x00000000;
-@@ -380,23 +380,23 @@ static int alloc_pkey(void)
- 	int ret;
- 	unsigned long init_val = PKEY_UNRESTRICTED;
- 
--	dprintf1("%s()::%d, pkey_reg: 0x%016llx shadow: %016llx\n",
-+	dprintf1("%s()::%d, pkey_reg: 0x%016" PRIx64 " shadow: %016" PRIx64 "\n",
- 			__func__, __LINE__, __read_pkey_reg(), shadow_pkey_reg);
- 	ret = sys_pkey_alloc(0, init_val);
- 	/*
- 	 * pkey_alloc() sets PKEY register, so we need to reflect it in
- 	 * shadow_pkey_reg:
- 	 */
--	dprintf4("%s()::%d, ret: %d pkey_reg: 0x%016llx"
--			" shadow: 0x%016llx\n",
-+	dprintf4("%s()::%d, ret: %d pkey_reg: 0x%016" PRIx64 ""
-+			" shadow: 0x%016" PRIx64 "\n",
- 			__func__, __LINE__, ret, __read_pkey_reg(),
- 			shadow_pkey_reg);
- 	if (ret > 0) {
- 		/* clear both the bits: */
- 		shadow_pkey_reg = set_pkey_bits(shadow_pkey_reg, ret,
- 						~PKEY_MASK);
--		dprintf4("%s()::%d, ret: %d pkey_reg: 0x%016llx"
--				" shadow: 0x%016llx\n",
-+		dprintf4("%s()::%d, ret: %d pkey_reg: 0x%016" PRIx64 ""
-+				" shadow: 0x%016" PRIx64 "\n",
- 				__func__,
- 				__LINE__, ret, __read_pkey_reg(),
- 				shadow_pkey_reg);
-@@ -407,15 +407,15 @@ static int alloc_pkey(void)
- 		shadow_pkey_reg = set_pkey_bits(shadow_pkey_reg, ret,
- 						init_val);
- 	}
--	dprintf4("%s()::%d, ret: %d pkey_reg: 0x%016llx"
--			" shadow: 0x%016llx\n",
-+	dprintf4("%s()::%d, ret: %d pkey_reg: 0x%016" PRIx64 ""
-+			" shadow: 0x%016" PRIx64 "\n",
- 			__func__, __LINE__, ret, __read_pkey_reg(),
- 			shadow_pkey_reg);
- 	dprintf1("%s()::%d errno: %d\n", __func__, __LINE__, errno);
- 	/* for shadow checking: */
- 	read_pkey_reg();
--	dprintf4("%s()::%d, ret: %d pkey_reg: 0x%016llx"
--		 " shadow: 0x%016llx\n",
-+	dprintf4("%s()::%d, ret: %d pkey_reg: 0x%016" PRIx64 ""
-+		 " shadow: 0x%016" PRIx64 "\n",
- 		__func__, __LINE__, ret, __read_pkey_reg(),
- 		shadow_pkey_reg);
- 	return ret;
-@@ -460,8 +460,8 @@ static int alloc_random_pkey(void)
- 		free_ret = sys_pkey_free(alloced_pkeys[i]);
- 		pkey_assert(!free_ret);
- 	}
--	dprintf1("%s()::%d, ret: %d pkey_reg: 0x%016llx"
--			 " shadow: 0x%016llx\n", __func__,
-+	dprintf1("%s()::%d, ret: %d pkey_reg: 0x%016" PRIx64 ""
-+			 " shadow: 0x%016" PRIx64 "\n", __func__,
- 			__LINE__, ret, __read_pkey_reg(), shadow_pkey_reg);
- 	return ret;
- }
-@@ -478,13 +478,13 @@ int mprotect_pkey(void *ptr, size_t size, unsigned long orig_prot,
- 		dprintf1("sys_mprotect_pkey(%p, %zx, prot=0x%lx, pkey=%ld) ret: %d\n",
- 				ptr, size, orig_prot, pkey, ret);
- 
--		dprintf1("%s()::%d, ret: %d pkey_reg: 0x%016llx"
--			" shadow: 0x%016llx\n",
-+		dprintf1("%s()::%d, ret: %d pkey_reg: 0x%016" PRIx64 ""
-+			" shadow: 0x%016" PRIx64 "\n",
- 			__func__, __LINE__, ret, __read_pkey_reg(),
- 			shadow_pkey_reg);
- 		sys_pkey_free(rpkey);
--		dprintf1("%s()::%d, ret: %d pkey_reg: 0x%016llx"
--			" shadow: 0x%016llx\n",
-+		dprintf1("%s()::%d, ret: %d pkey_reg: 0x%016" PRIx64 ""
-+			" shadow: 0x%016" PRIx64 "\n",
- 			__func__, __LINE__, ret, __read_pkey_reg(),
- 			shadow_pkey_reg);
- 	}
-@@ -494,8 +494,8 @@ int mprotect_pkey(void *ptr, size_t size, unsigned long orig_prot,
- 	dprintf1("mprotect_pkey(%p, %zx, prot=0x%lx, pkey=%ld) ret: %d\n",
- 			ptr, size, orig_prot, pkey, ret);
- 	pkey_assert(!ret);
--	dprintf1("%s()::%d, ret: %d pkey_reg: 0x%016llx"
--			" shadow: 0x%016llx\n", __func__,
-+	dprintf1("%s()::%d, ret: %d pkey_reg: 0x%016" PRIx64 ""
-+			" shadow: 0x%016" PRIx64 "\n", __func__,
- 			__LINE__, ret, __read_pkey_reg(), shadow_pkey_reg);
- 	return ret;
- }
-@@ -740,7 +740,7 @@ void expected_pkey_fault(int pkey)
- 		pkey_assert(0);
- 
- 	__write_pkey_reg(shadow_pkey_reg);
--	dprintf1("%s() set pkey_reg=%016llx to restore state after signal "
-+	dprintf1("%s() set pkey_reg=%016" PRIx64 " to restore state after signal "
- 		       "nuked it\n", __func__, shadow_pkey_reg);
- 	last_pkey_faults = pkey_faults;
- 	last_si_pkey = -1;
-@@ -1036,8 +1036,8 @@ static void test_pkey_alloc_exhaust(int *ptr, u16 pkey)
- 		int new_pkey;
- 		dprintf1("%s() alloc loop: %d\n", __func__, i);
- 		new_pkey = alloc_pkey();
--		dprintf4("%s()::%d, err: %d pkey_reg: 0x%016llx"
--				" shadow: 0x%016llx\n",
-+		dprintf4("%s()::%d, err: %d pkey_reg: 0x%016" PRIx64 ""
-+				" shadow: 0x%016" PRIx64 "\n",
- 				__func__, __LINE__, err, __read_pkey_reg(),
- 				shadow_pkey_reg);
- 		read_pkey_reg(); /* for shadow checking */
-@@ -1307,7 +1307,7 @@ static void test_executing_on_unreadable_memory(int *ptr, u16 pkey)
- 	pkey_assert(!ret);
- 	pkey_access_deny(pkey);
- 
--	dprintf2("pkey_reg: %016llx\n", read_pkey_reg());
-+	dprintf2("pkey_reg: %016" PRIx64 "\n", read_pkey_reg());
- 
- 	/*
- 	 * Make sure this is an *instruction* fault
-@@ -1348,7 +1348,7 @@ static void test_implicit_mprotect_exec_only_memory(int *ptr, u16 pkey)
- 	 */
- 	shadow_pkey_reg = __read_pkey_reg();
- 
--	dprintf2("pkey_reg: %016llx\n", read_pkey_reg());
-+	dprintf2("pkey_reg: %016" PRIx64 "\n", read_pkey_reg());
- 
- 	/* Make sure this is an *instruction* fault */
- 	madvise(p1, PAGE_SIZE, MADV_DONTNEED);
-@@ -1687,7 +1687,7 @@ int main(void)
- 	ksft_set_plan(ARRAY_SIZE(pkey_tests) * nr_iterations);
- 
- 	pkey_setup_shadow();
--	ksft_print_msg("startup pkey_reg: %016llx\n", read_pkey_reg());
-+	ksft_print_msg("startup pkey_reg: %016" PRIx64 "\n", read_pkey_reg());
- 	setup_hugetlbfs();
- 
- 	while (nr_iterations-- > 0)
++/*
++ * Test partial unreservation across all subpool variants. Dropping part of a
++ * reservation while pages remain reserved must cap subpool minimum-size
++ * refills to the remaining deficit rather than leaking global reservations.
++ */
++TEST_F(accounting, partial_unreserve)
++{
++	ASSERT_EQ(kernel_mount_subpool(&self->ksys, variant->min_hpages,
++				       variant->max_hpages), 0);
++	ASSERT_EQ(action_create_subpool(&self->sys, variant->min_hpages,
++					variant->max_hpages), 0);
++	ASSERT_KERNEL_MATCHES_MODEL();
++
++	ASSERT_EQ(kernel_create_resv_map(&self->ksys), 0);
++	ASSERT_EQ(action_create_resv_map(&self->sys), 0);
++	ASSERT_KERNEL_MATCHES_MODEL();
++
++	/* Reserve 3 pages (draws above min_size floor when min_hpages == 2). */
++	ASSERT_EQ(kernel_reserve_pages(&self->ksys, 3), 0);
++	ASSERT_EQ(action_reserve_pages(&self->sys, 3), 0);
++	ASSERT_KERNEL_MATCHES_MODEL();
++
++	/* Partial unreserve of 2 pages leaves 1 reserved and refills floor. */
++	ASSERT_EQ(kernel_unreserve_pages(&self->ksys, 2), 0);
++	ASSERT_EQ(action_unreserve_pages(&self->sys, 2), 0);
++	ASSERT_KERNEL_MATCHES_MODEL();
++
++	/* Destroying the resv_map releases the remaining reserved page. */
++	ASSERT_EQ(kernel_destroy_resv_map(&self->ksys), 0);
++	ASSERT_EQ(action_destroy_resv_map(&self->sys), 0);
++	ASSERT_KERNEL_MATCHES_MODEL();
++
++	ASSERT_EQ(kernel_umount_subpool(&self->ksys), 0);
++	ASSERT_EQ(action_remove_subpool(&self->sys), 0);
++	ASSERT_KERNEL_MATCHES_MODEL();
++}
++
+ TEST_HARNESS_MAIN
 
 -- 
 2.56.1.987.g2ec0ab4260-goog
