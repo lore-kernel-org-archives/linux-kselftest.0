@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283833;
-	b=knqqj2CGp+hETGqdSmEJOwdpNFi8uVtBR5GpfKEdtYTtI2IqSvzSOKIpdUVkXZa2hf9q
-	 mLrNvsVSk4OOiF6XljVY44lDR45ZE8RKFF6o9CfSskPUUXCO1VxEJdv9LFa+b/56KfdFu
-	 ztD+itmg/C25/7kQ+uWftvZGyFOjd2lSzDGW8suS8PUuSbXdtzmVXz4oM3nGUTMU5N4pM
-	 gxMrtgnC8kks7ncKwu7pB5YDo4DgmGXPi8XHrTOh4TrGOFn/XO26f93qz3OtGhObooiAl
-	 vR8Np6gRxFqinOlakPLPwTC4D7imxlENV5PNCuds8+A5wwOojddA5VIue1j5OvWQeUQ==
+	t=1797283835;
+	b=WOHSUiCVMJ7xrfQsg8SLEFpoCLN5DZL6DXhgTa5Aeg2hhFXgb7P6ECBjDnHV2k+ZfejE
+	 6Tc6eOrzMHfOt1Nyk5BbNCTIXVg0V/DZUPDCJ97WJ98Ft4LR6ijI1M69zkIw/OgcEXOL9
+	 shv1ZsGWpSbFAc8Hun+KZrvnkILNek9JZRgrNgHCj+cyzilm2CAwm3pl57EUCp6TSH3BR
+	 V/H/AqGoBd1KvC7HBxbT9PxhV6HzwuxBWYr60PS/eWSiiEh5QmDwUDs+kcIRCY/+rKzuF
+	 RA5PNoGCcFgFY9vMP1qun5ls3T01ro6IVBPUWi4WEKCIQyFhLgaNobTd6C8EJPN6aRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283835;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=cqQFkn7gdo04g6CUT+QuDUOilNS1xTGDgF1/T+zcrWk=;
-	b=MNzKpULeNerIwZwsa3C/DhpAPikyagA7aLwMYZlZ/dymUqp92fO5R9ZZQVYm+SlHDO7+
-	 9+vn1MSuq+kKwBX+RWplIfO5N0iQPHnuf3RFXfkxFNy0jxF6r9qq8n9ylX8Mx3CUg1qsA
-	 L4Dtnu8ri1oq5M9dN4kWnOcJ57et02mVOqXS/MEJLYf91HHaSa/jbBDq6MJDeTUGXcviv
-	 qxWdA2P0H3cZDmCy23S9yidixnP8vMjJ3buN0HbP4oosm609Ab2/Vn33Kzgzsc57Tfr1p
-	 CCFTReJImC0O2Hh/KREurgXyAvzvmga5fy0NoOATSU/k5JaME83nrSAGevI07UMpTyg==
+	bh=Hsd/B+m52dS1Jl1hA8MMHdFh5mGGIrN5rL4cs0ePqO8=;
+	b=cTTfmQfpMMSP5Qtl/E0t/FEHPflDLKvQy0zwS/acaDypAg0HxVCQFGGmBhQSyS4RSSqB
+	 2+HMNPcVOjtyzbfzbWZ4HLhm4orkWIN+xjAXARNbBGDZYPRAfvpVD5N8V6D+JhLeMBx2o
+	 y4pjVM9DLqHi4j7Pb9hqsAi854lJ61TIvBjyQSyGvpQiJHBsfzFYs0tWppPUuVPPOyO9u
+	 xK2jOvj04ddJ9DSUX85VNGh00GuB5Gj/6RZffuptfasa9YAS5kU5SY7BpS9fYdn+VJZk/
+	 RoD68o0Xq8f6iHjGChse92N4SFa0BTCX1Eo6EZgJsvKryXrwkg3fr09qVP6nC8IRtdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkWHuwu2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gq/w488t";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D3E606A31F;
-	Mon, 14 Dec 2026 21:30:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C7C9606A31D;
+	Mon, 14 Dec 2026 21:30:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkWHuwu2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 205D71F00936;
-	Mon, 14 Dec 2026 21:30:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gq/w488t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B06D1F00936;
+	Mon, 14 Dec 2026 21:30:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797283832;
-	bh=cqQFkn7gdo04g6CUT+QuDUOilNS1xTGDgF1/T+zcrWk=;
+	s=k20260515; t=1797283835;
+	bh=Hsd/B+m52dS1Jl1hA8MMHdFh5mGGIrN5rL4cs0ePqO8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YkWHuwu2Hb4tu2FgvKQ56TPiU5ucmxL51ooLofJzijuCx4ScKcttwM9uquUvR8KBO
-	 A7J0XlbP95Xv/FQ1YvmHch+DqaCrJ/XWxbaCWHuFhCcl690MMKBT/qtWMpTxyBgt6r
-	 142gCCJCpa5MoyJJPvpv8zKybCawQ181IbZScFF/xcvdu041OBsBhFOPjFaasF4kjs
-	 sASJONMWLGohL5ZwMfGTbQuNp0epJrH59nDgl2lxAItNEttd6ZtPnhwIuqaFbd8oMy
-	 h3uwQmcnSHB7WbzWpU2p8JeK8a0cbhal0PIJpJ+bnGKn7BvdC6job5LRWoiZ97kJLK
-	 gDuY7NyUpFsSQ==
-Subject: Re: [PATCH net-next V6 RESEND 3/7] net/mlx5e: SHAMPO: Flush session
- on PSP mismatch
+	b=gq/w488ti6I8CRLzVZmwBC52e3HcpXVoG5aZ1oQK4d04ETD1UWcKOc/Vreg6lk+lW
+	 bLpKdLeSfuMBQcLTxYKyB2jQcMwiiIcPNKtER0abat7fqfXr/d82NGuEKeq4/UhTSz
+	 TlpUpPIH+cnwXcJATaj+6VB+o3R6xmNwUJLWkPqWqskqgOI3qloEubVd9V1XED++oo
+	 ZkIfhKiTGX+vVLtnYoOVcRLH2KC4Pc4idqN+B1HoQDniA0i9M7dEFjOJRckLxRg2j4
+	 8hhQWT2gRZMP78G8F0coCdS2crwJxpT6OfmNE/NQVNooBIebboXU9tgq5DISrU/GxJ
+	 jb7VHoVABvNig==
+Subject: Re: [PATCH net-next V6 RESEND 4/7] net/mlx5e: psp: Decapsulate RX PSP
+ packets in HW
 From: netdev-bot+sashiko@kernel.org
 To: tariqt@nvidia.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -55,11 +55,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  shuah@kernel.org, skhan@linuxfoundation.org, horms@kernel.org,
  sdf@fomichev.me, sdf.kernel@gmail.com, willemdebruijn.kernel@gmail.com,
  witu@nvidia.com
-Date: Mon, 14 Dec 2026 21:30:30 +0000
-Message-ID: <179728383064.3136.4703103439390622466@kernel.org>
-In-Reply-To: <20261210195717.2766996-4-tariqt@nvidia.com>
-References: <20261210195717.2766996-4-tariqt@nvidia.com>
-X-sashiko-severity: Low
+Date: Mon, 14 Dec 2026 21:30:33 +0000
+Message-ID: <179728383304.3136.14225356289982053606@kernel.org>
+In-Reply-To: <20261210195717.2766996-5-tariqt@nvidia.com>
+References: <20261210195717.2766996-5-tariqt@nvidia.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -72,106 +72,91 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] Concern: the commit message frames the patch as adding flush
-  conditions ("Flush SHAMPO session on PSP status change ... or on…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] This patch makes mlx5e_fix_features()
+  (drivers/net/ethernet/mellanox/mlx5/core/en_main.c) clear NETIF_F_LRO…
 
 --
 
-net/mlx5e: SHAMPO: Flush session on PSP mismatch
+net/mlx5e: psp: Decapsulate RX PSP packets in HW
 
-This commit flushes the current SHAMPO HW-GRO session when a packet's
-PSP status changes, or when its SPI or version differs from the
-session's. PSP packets that HW did not decapsulate are now flagged by
-mlx5e_accel_shampo_must_flush(). mlx5e_handle_rx_cqe_mpwrq_shampo()
-then flushes them instead of merging them.
+This commit adds a PSP decap steering table between the PSP check and rx
+tables, so that ingress PSP packets without header extensions are
+decapsulated in HW and can benefit from HW-GRO. When HW decap is
+supported, it also makes PSP and legacy HW LRO mutually exclusive.
 
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
-> index c974cd73644f3..f8d4b5ed9d37c 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h
-> @@ -106,8 +106,19 @@ static inline __be32 mlx5e_psp_get_spi(struct mlx5_cqe64 *cqe)
->  static inline bool
->  mlx5e_psp_shampo_can_merge(struct sk_buff *skb, struct mlx5_cqe64 *cqe)
->  {
-> -	/* PSP packets cannot be merged. */
-> -	return !skb_ext_exist(skb, SKB_EXT_PSP) && !mlx5e_psp_is_rx_flow(cqe);
-> +	struct psp_skb_ext *pse = skb_ext_find(skb, SKB_EXT_PSP);
-> +	bool is_psp = mlx5e_psp_is_rx_flow(cqe);
-> +
-> +	if (likely(!is_psp && !pse))
-> +		return true;
-> +
-> +	/* No match on PSP status change (no crypto -> crypto or vice-versa). */
-> +	if (unlikely(is_psp != !!pse))
-> +		return false;
-> +
-> +	/* No match on security parameters change. */
-> +	return pse->spi == mlx5e_psp_get_spi(cqe) &&
-> +		pse->version == mlx5e_psp_get_version(cqe);
->  }
-
-[Severity: Low]
-This isn't a bug, but could the commit message say more directly that
-mlx5e_psp_shampo_can_merge() no longer follows the "PSP packets cannot
-be merged" rule?
-
-With this hunk, two PSP CQEs with the same SPI and version can merge.
-The commit message describes the change like this:
-
-  Flush SHAMPO session on PSP status change (no PSP -> PSP or vice-versa)
-  or on SPI/version mismatch.
-
-That reads mostly as adding flush conditions. The fact that PSP packets
-can now be aggregated only comes through indirectly, in "sessions must
-be terminated when security parameters change".
-
-As far as I can tell, nothing changes at runtime with this commit.
-psp.c only programs MLX5E_ACCEL_FLOW_TAG_PROTO_PSP, so
-mlx5e_psp_is_decap() is never true. That means
-mlx5e_accel_shampo_must_flush() returns true for every PSP CQE.
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> index 6362a4e352232..b35121ccc82a1 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-> @@ -2263,7 +2263,8 @@ static void mlx5e_handle_rx_cqe_mpwrq_shampo(struct mlx5e_rq *rq, struct mlx5_cq
->  
->  	data_offset = wqe_offset & (page_size - 1);
->  	page_idx = wqe_offset >> rq->mpwqe.page_shift;
-> -	if (unlikely(cqe_bcnt <= ETH_ZLEN + 2 * VLAN_HLEN)) {
-> +	if (unlikely(cqe_bcnt <= ETH_ZLEN + 2 * VLAN_HLEN ||
-> +		     mlx5e_accel_shampo_must_flush(cqe))) {
->  		match = false;
->  		flush = true;
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+> index 8be8810659596..ac3c402d6412a 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+> @@ -4718,6 +4718,11 @@ static netdev_features_t mlx5e_fix_features(struct net_device *netdev,
+>  		}
 >  	}
+>  
+> +	if (mlx5e_psp_rx_decap_is_active(priv) && (features & NETIF_F_LRO)) {
+> +		netdev_warn(netdev, "LRO is incompatible with PSP\n");
+> +		features &= ~NETIF_F_LRO;
+> +	}
+> +
 
-Here match is set to false, so the match check is short-circuited and
-mlx5e_accel_shampo_can_merge() is never called for PSP packets:
+[Severity: Medium]
+Once PSP is disabled, does anything re-run feature negotiation so that a
+pending LRO request gets applied?
 
-	if (*skb &&
-	    !(match &&
-	      mlx5e_hw_gro_skb_has_enough_space(*skb, data_bcnt, page_size) &&
-	      mlx5e_accel_shampo_can_merge(*skb, cqe))) {
+Consider this sequence on a device that supports HW decap:
 
-PSP merging only seems to start with the later patch "net/mlx5e: psp:
-Decapsulate RX PSP packets in HW".
+1. PSP is enabled, so priv->psp->fs->decap.ft is set.
+2. "ethtool -K <dev> lro on" is run. mlx5e_fix_features() drops
+   NETIF_F_LRO and prints "LRO is incompatible with PSP". LRO stays set
+   in dev->wanted_features.
+3. PSP is disabled.
 
-A smaller wording point is "they flush the current session and don't
-open a new one". In practice, the packet is still placed in
-rq->hw_gro_data->skb, and it is flushed at the end of the same
-mlx5e_handle_rx_cqe_mpwrq_shampo() call:
+The disable path in drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
+looks like this:
 
-	if (flush && rq->hw_gro_data->skb)
-		mlx5e_shampo_flush_skb(rq, cqe, match);
+mlx5e_psp_set_config() {
+    ...
+	netdev_lock(priv->netdev);
+	if (!psp_enabled && enable_psp)
+		err = accel_psp_fs_create(priv, extack);
+	else if (psp_enabled && !enable_psp)
+		accel_psp_fs_destroy(priv);
+	netdev_unlock(priv->netdev);
+	return err;
+}
 
-So no later CQE can join it, and the statement holds in effect. Would
-it help to make both of these points explicit in the commit message?
+accel_psp_fs_destroy()->accel_psp_fs_rx_destroy() clears decap.ft, so
+mlx5e_psp_rx_decap_is_active() now returns false. However,
+netdev_update_features() is not called, so LRO stays off.
+
+LRO only comes back after some unrelated re-evaluation, such as an MTU,
+XDP, pflags or hwtstamp change. Sending "lro on" again does nothing
+because wanted_features has not changed. The user has to turn LRO off and
+then back on.
+
+The existing priv->xsk.refcnt exclusion in mlx5e_fix_features() has the
+same one-way behavior. Also, the PSP set_config path seems to run without
+rtnl_lock, which netdev_update_features() needs. So the re-evaluation may
+need to happen somewhere other than mlx5e_psp_set_config().
+
+Could the PSP disable path trigger a feature update, or could the
+interaction be documented so that users know to toggle LRO again?
+
+>  	if (MLX5E_GET_PFLAG(params, MLX5E_PFLAG_RX_CQE_COMPRESS)) {
+>  		features &= ~NETIF_F_RXHASH;
+>  		if (netdev->features & NETIF_F_RXHASH)
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210195717.2766996-1-tariqt%40nvidia.com
