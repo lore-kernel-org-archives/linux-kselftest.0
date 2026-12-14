@@ -1,98 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797264021;
-	b=wOntPpFqUH6i9H681NvMJX5y3pWjX++fOrNVneCEYsihBv2ncnfa5+k2X9jM0ynx9+92
-	 6tT5fLLWxtr1lwWVkzgGrJ4WerjH3h7aCcx0pYCJZ59J7QAcK/N45Jw+8roU3nPwCtyH+
-	 pu0pjKSFKwbkT6aOUjcW9kNKMp6NLsWhpQozUpxK6z+kkcnRv+mY/BVT2whu1DJ0LP51b
-	 PyBzAJCMRUCAGpDNegfRKRGH/JcAHn59p+7oBXRBOKIWJhOP9pgpJ4TNbbbOmrrFMDKte
-	 24vONNH3ySNqiu9PENRPLdFtHdZ7dWAKXNL3QaZ/bcuBYsdks+LOyadxitxCX1JT6Wg==
+	t=1797265678;
+	b=KJukK5TSkh0E8v/cshAkXMZS/G/KOF7uCjc5XATbRKK6utyoYZ/GufblkZW49gdsdOQQ
+	 ctcofz49vntSCS2RM+2tKz4J/Kmn/sMJnivIX8fbLFDOVr0SrvdW8I8nu+DROBNUTCvGv
+	 XTYJ6pztgd2k2GADMi3jFtc1QPRoWzY2edifIrIwlz5dirhfSYRcjIs10/ej9SGJrINBm
+	 rukslDQ/7QCpK6cfYQbq7zpu7WETTNqPX7kSMDv471ZcpBJy/dJFORyu6O3V7Jn9aLRnI
+	 GIGILJmJWqGmkbbCT1m5nk48sLpNVSb4+AAqKw1Ppi5aGepXZflODKYjzs3oVb8xX4A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264021;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5Mlo+UB9HqXdMQXyham/jAFdrgddT75kz1mq9P2ZxVg=;
-	b=HzZQlLv/xloSJBWHK2MkOO/yJfHLzKjRo1VKGEjGVtTqZmcU+rJLlZw9zcqxcwP1OBJw
-	 1UZTP7NgyeoYpcRGllSStU3Tq7pqHDZ/pIV371yCSHjB2Rc6F7iZ5vmFW0t220Pn7tIvX
-	 5wDfPYYC9Ic96kYIzhg/EqRg3vXWhARB9Stra2pXNVAsqWzndGm/UBiMduHTB1MUfOrkG
-	 oU0qsDnLSg1ukn7bugh25G+JOK/86vHIL7JIFhq5y9ErUO6N0IObogZgoEEPlFyWFJybJ
-	 umUcWLIWI+RIHdzf3X1AGn4c3C/40rBku5s6UiM5n4xLUoyZ/2yCx+Jm5RVWi733H0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265678;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
+	 X-MS-Reactions:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Pn24W/sAmPXt4PdS2pXRUnqZpsSkj1T8+bn/9QEAt/k=;
+	b=QBdqNejxS88oyBzepSZfBsYefyeREI64zedL+7KonlquC9ts0s8y8oR3REQiob8hWE9z
+	 5DGYB5tlkwshX7UrYWQQ4imiBfBW6KR9egUgOiHVdlO7u1QSwgtzvSrb5b7a0j5ZU5V6g
+	 xxiaJ1fqUQ7rrm7sbg4eYNCvKN2udPcpv4GNr1nXq0yFsZfcmjlFWoqaeAEjXI76Ynw48
+	 bTeIwsQbRlTFDtkGHfRqTTJy05pN/to50KkWnjsBT6aVWV3xC/GKOoz1kKBDbtcVPS6Lj
+	 9JzECNqFEc0SMYDFxiXD76l7BOrXzM+vSlY/nHcyqGuj0iiubrl6/PwT36oCNpOu+gA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=phYrFRpQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GcXo46WJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.50
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010050.outbound.protection.outlook.com [52.101.61.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E11606A329
-	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 16:00:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5E11606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C85606A31D;
+	Mon, 14 Dec 2026 16:27:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31C85606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=phYrFRpQ
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-679aeeddc6bso3241737d50.2
-        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 08:00:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797264020; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Xj/AlLm6q6bth6ea7xH5P74jegO1OEQSc/pLxlYcc0VMUv79MzWqUvL5EL4/dmzpT8
-         a6OpqoF886RajFBeRhk7zTskDTuWzdszYtH4INGfAVTNOlbvhzC8MlFlK9aSPUjkvPkz
-         b59Pe1dXieXxBh4KVTav1a0sFU8nG7v2MBulQmR4Y5Qw4SXZjBijW5Gg+O6EJR22zRQo
-         COeqALAbWrkthiOgTXuU8VAtQeMUI9bGQTMlgTbaivuj73B9af7W98rIsdqj6obRxaAG
-         fa9kbd2pUR+aun+OI9777T7jQnn1G7KU4D6A2B+gKtIeZb17W4DJGeja3A9Zrn/9GKze
-         wwEQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5Mlo+UB9HqXdMQXyham/jAFdrgddT75kz1mq9P2ZxVg=;
-        fh=lMN5n3fLqD1PlcED2ubSQ9XnR5ZtYjQXrczLmtDWbGU=;
-        b=FFY5M1fYlu7MJ5mzB8wz95IiAf16VKL2WEPssmSDmdEdSsSFhOcJnPGEE0DQI/mhNo
-         00A5NwvIr+iv0bPi/WlpbNsbZzy6408pJJ9yu4LDaI7Kysz8kZuPZUnLer8SiaJiR6Av
-         TZGnZX3L5KbRSnaqgUGjMhL4ig0r5Pslv0B+YjvhNrq2FXIZ+mmh0imEeBpOO3WvuHGe
-         9jBHG55/ymGl/zZZQGyWYBYpXALiBEwlBCl1WpNIm5QONUDU8cIyDoBb2LdqZ5+t0QXM
-         iE640dqByIbWihBhwMbZuPpy+CL1+imwFiWFf10HlHqwOKiensxU8IcaP56gVaL5hMpE
-         T3ZQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797264020; x=1797868820; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5Mlo+UB9HqXdMQXyham/jAFdrgddT75kz1mq9P2ZxVg=;
-        b=phYrFRpQY6cNyl7dcFdoYmx52t2YxhPpJ2tV2FI0jKk2bZZJezb0+EYHqWdgU05bXA
-         ZFt19SQ7JwO4hCY0EoawJJgNPjfyH/8ynhk2vfnIQMX6huT2/Jx2YdjCZgLEmEChJuUu
-         uJnQIt8224Qy9L7p44+oRkj23wu4vGnJuYxMQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797264020; x=1797868820;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5Mlo+UB9HqXdMQXyham/jAFdrgddT75kz1mq9P2ZxVg=;
-        b=fOAoDQEcTotAUZzT6FPgfzKxagplmvcMPL+bAcceY3o1nytZIFsQlg6Sr86Zxs+Iqv
-         gVGkH+iqGVPLKptxUGbtJP6MIKPMiLF5t9XghQwfI/IaL8xbLUEEcPH678mllJq/1nZO
-         DUrLEad497VOIN78eXJkhuj/sZMossAk96d3AKKqwnErDJZfm1nCg34EcoKdupOsHed7
-         ar9xPsn91+QghBCA3jvPZvkPTBnhDSIGJdW7FAK5MpR1B1Z/JULIMKLZUshoF45KtSpe
-         x+sfUNxG2CyOPjSCacdFipecE1OL7Esj42Auxf2NOFDrIhJT9XYHgCeb/Ex2KuI+WlP0
-         MwPQ==
-X-Forwarded-Encrypted: i=1; AL+hErHBOoFpvaPK4+Zzc7GWzafXTDXwMfEzDEin+m4Le1M6atZbc8CAM3vnAPr+rDsCe3apflm6WoIEfekqcIuIFz8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGac7EPRhEkYkDsC3YH7wb9qSLyShV0QIWVPtRT0XmziDAQNXt3
-	Ak88FDQ3rziF4ser4RIf2ysw9POgGVOdbcQ1fFnZYau4xFWfG9dL1QS3GWvZjTXLVziAfNPlEc1
-	78EU2/PaYDEbmbpr/M429DiwZLDCf3wv5lkxOLvhi
-X-Gm-Gg: AZFdTZds0CLMT4nUnX/e1DwbGVIvNCh9oPAtZzLvqsSFgmrukY8Zi2T7hpzhLhtmNMW
-	2WAKe9LlVU6bmn9H5Mw/8W8iPIZlCkarG/oqy+jl1VDCIwl/Z9yoAEO6NHAGhtv2CZis/3iwNDf
-	fUmDZUsfjHgs8+eV5D5IsFqTYsBpJq7Q54BmV7wF5KgZpkcUUOVdGPoh/AwsvkGwwu2YmPXsyAJ
-	fzE78sKLgFm4xvjns6+wkAYLffw0BmkFideAfHGLtfq0/9Xg1RB0sdQCb6Ocmwj6ljaWORgUYjW
-	J4rQr/SwQrUDqcHzBmU07qUNTqx3QrB/np7dMqrmVW+e6CRieX1BHfD2hx8MsbhUxPZOfcrC6LP
-	r2R6Cn0Z2dxQZUg1rgMsJOjzH27suVAt60jzeYeFt+XKvMnd6wF+EmmBzCSsGl4TqzbzIBkGWxZ
-	h6acSupAbBfI9AeLBfNcY=
-X-Received: by 2002:a05:690e:4105:b0:67a:8627:afb5 with SMTP id
- 956f58d0204a3-68067e08934mr2731036d50.62.1797264019392; Mon, 14 Dec 2026
- 08:00:19 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GcXo46WJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LdtCHPC59qOkLE9z7PiLcd4qIWvIoFvblA20u2UcS3Jan3j0UO9hKQGBoT0DagLot7KCw2S7cG9ns5mqr5Ul596w2lT7lIPtNNTCHaCvJliVnsxBJiCRq4vBoHA9cc3wi88kPOEsOJzEibLjay7rZPGKjAX/+UA3K+fVYAmsuSBlKQISRokQ9Dqzmx1RJEQsfxy0gZfaWI93LeaH9QMvLhxgmAC3rvHm2af913r72wxAhl1RsesQgjAr5zECPbyywltUwa0Ps7x0ZyOPPa+H6EYs1JjbNWhKYrIBz/UkqNpKLJbKv0fc4v1n9jD5OS9jglIuVU9c6AsUks/tG1v72Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Pn24W/sAmPXt4PdS2pXRUnqZpsSkj1T8+bn/9QEAt/k=;
+ b=hcKavpvq0TlHjfh2uiibHRJTYus7j6TvHPZ/1p66DK04WWEwUevCx33yz8MDdc7dpqZ10lReyB95lzhOtnRavKM8nb5ZDY90B07+McLj0XmsAc14Mbk1S0nB2O3gYtDd2cVhtzIl7z2WTd3MeT/ITgULtrcBBsRzs8ehUhLFYSE5hSmVHXqJHTs2SNqZsP98KTmDWY39nSoa1i+mR9l9vElsFoymGMJPVXkAdkmHN0U8ssawsvaMGcoitvEFje9G1MQjZlYCNswuPN+gFMeZylJKW8sH1ZM8q+ilEIRaar0zAeCFrKSVnK8sWd3gY+9EvzjDY5x7Na0twaFSsbWH6g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Pn24W/sAmPXt4PdS2pXRUnqZpsSkj1T8+bn/9QEAt/k=;
+ b=GcXo46WJxyIh/QOm+f3lUqI+hWNHa3PY97gd7c8fOg2d0X+Uj4ZnyJgaMQPw4IMZefabrS1kHQMtGJoNrIruxOicVWt0KMbbE9mKgE5nCtQueT77ub3fBmzC632h64vjc/Xl1N+9jsK0opFnWkqOoPkPOSDAesXkDoEdJjxdXFOzdumA/fjqumgqmrEFMkX6w4IzkXk4eyjjBOV3DRzjwpazLm9e20YlrboWunt51Hn0n7m87mPyQC2aPX2c9qzHe0Eijser0nDsLpqaInRH6Hos3yVUfjkA25jD8eXYp77w8emIrCZdUnp6XJibttmrRP+Lk/eAuInuebE/oBwF+A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by PH8PR12MB7157.namprd12.prod.outlook.com (2603:10b6:510:22b::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
+ 2026 16:27:52 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0709.009; Mon, 14 Dec 2026
+ 16:27:51 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: Kurt Lin <lylin1023@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Shuah Khan <shuah@kernel.org>,
+ Mina Almasry <almasrymina@google.com>, Sayali Patil <sayalip@linux.ibm.com>,
+ Song Hu <husong@kylinos.cn>, linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Li Wang <li.wang@linux.dev>
+Subject: Re: [PATCH 1/4] selftests/mm: don't wait for a hugetlb reservation
+ that is expected to fail
+Date: Mon, 14 Dec 2026 11:27:47 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <05D9E525-6FDA-4F7B-9507-7A8C8BF54D08@nvidia.com>
+In-Reply-To:
+ <20261205-hugetlb-charge-multi-cgroup-v1-1-e88105afc12a@gmail.com>
+References: <20261205-hugetlb-charge-multi-cgroup-v1-0-e88105afc12a@gmail.com>
+ <20261205-hugetlb-charge-multi-cgroup-v1-1-e88105afc12a@gmail.com>
+Content-Type: text/plain
+X-MS-Reactions: disallow
+X-ClientProxiedBy: MN2PR16CA0054.namprd16.prod.outlook.com
+ (2603:10b6:208:234::23) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -102,86 +105,83 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <QDISC-TIAE.v3.r0.20261109173518@mojatatu.com> <QDISC-TIAE.v3.r0.20261109173518-2@mojatatu.com>
- <CAL4Wiir0Gev+Uh6+S9oMkKnb6Keq=84PZWj81zTEySbv0zqOvQ@mail.gmail.com>
-In-Reply-To: <CAL4Wiir0Gev+Uh6+S9oMkKnb6Keq=84PZWj81zTEySbv0zqOvQ@mail.gmail.com>
-From: Victor Nogueira <victor@mojatatu.com>
-Date: Mon, 14 Dec 2026 13:00:08 -0300
-X-Gm-Features: Aa3M54pmFF3inJ8X5RYXZBdUrv69ylr4KxmfrF1Mh3fnfpUrTSyJVqGFe6kBdPw
-Message-ID: <CA+NMeC80PF_-Usd0tsm0_=B+N5fe+YYQ3VNed6K3yubiVvJ2QQ@mail.gmail.com>
-Subject: Re: [PATCH net-next v3 2/3] net/sched: fq, fq_codel, fq_pie: skip
- empty rounds in the deficit-refill dequeue loop
-To: Eric Dumazet <edumazet@kernel.org>
-Cc: netdev@vger.kernel.org, Jiri Pirko <jiri@resnulli.us>, 
-	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>, 
-	sashiko-bot <sashiko-bot@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|PH8PR12MB7157:EE_
+X-MS-Office365-Filtering-Correlation-Id: caa06e38-330e-448f-35e2-08df59ff321b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|22082099003|18002099003|10067099003|56012099006|261021123027099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261026140227099003|261009223027099003|6133799003|5023799004|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	XSMCzFp6aSxuGQex5XRxmxAKTwshCYDG/8gRjrZfUfeRmmHJ88r1Sxy9TnHW5WQCIHxahjcxekHwBqv8b/2VHfaZQ00Oagm+4Ohe/VZEyzSLln62v0TMpJYA/Jo6xHjH+HO/COV4A2/7lzHJ7aS5IRQfCSjjdC6XH2eP76FWLGVZjuy8d3w+ltyIz5luzbUAp7+rc1L0BgZIO9O+tIdoGdOdJ1LvAwpEOaKnFzwONo1rxYkzaL6xyb1V1jZ1xFKTPjORd+v9RrJI73PFX3NAs4Skwuh9ioZE1cD+RmuB6FntyuYDAZsEu+JhQ6GFffF7HiAF/9irjibTaHJEKScsD7tIIgSSx9iFOB0tplpeBwnB1aJNXroD60D5Gn5U5l86MlhIaCouXgCBgUPijFM3hzPhJzE/zM75QENOGS+Wg8uI8qd9rMdO8dWodd3jM/Lt21cUL3EuZy6HMqMugS6M3dv7swgAgGgtuq88uNmAVu+407uHTJ0/kLUtcKseak4/bQn/JHHPtSwoYpeYP86AYfpE2n91kbxbAGhcgJMp2oTIl2Gs3g7cjHZiipO/g3Ut0f4tMpfguBj+D7/e20eYZzsGzQYmeCw44rrLxcbTIR4UR6/xSlEdfxYWcVVdCpeAZBK9MHGKx2SwKLyf7gxkMiuLfxkA39pZ4gfd1Mgk8kY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261021123027099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261026140227099003)(261009223027099003)(6133799003)(5023799004)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?4nxKxqCdvkqnkXgiyQmimGh1ReF5aei3tDrM5MwhImVnGe4S7Xs4Gc1CJ/xo?=
+ =?us-ascii?Q?0sqrfRwftHHH2y1xIy6I6Ir9Mo+GgPxFp29v+vXVtv1RLHrcUi5A0Tt0tqiy?=
+ =?us-ascii?Q?vXpSA2L0jJw/0EWPtM3HFPF50OIupwY8l1kYQOxNkz0eLVypieUZjRxAFT4e?=
+ =?us-ascii?Q?WO9nYxSbif6xyUbjLfghyepakORPgeG+BEhTCMltTNlhDjeyML0b8zim4IGY?=
+ =?us-ascii?Q?oVKnPLTH9PwTZBPXh6mh8EUiEMZf1cmi+CrOR8Kgn62nLPRo98LEjloloPhm?=
+ =?us-ascii?Q?M3SlxWun/xOd58emXlemkZQej/fHELNhxAnY7dXdd03ybq6AajKsl2Z/snRX?=
+ =?us-ascii?Q?7oCLsY6l/JcI0Y7mtphtNdtdR4KrNQNG9jMUnxK0oDzrERkTI6ViwRUMToqM?=
+ =?us-ascii?Q?+5JlJPYjAsd8FpmnJKuy2fbY87WeIjrf7pa1odpMVQrP2lkoltz+ZoPWoItu?=
+ =?us-ascii?Q?/3udi4vjlPGZxyAovRLEhzQIjjxDdaqpAHsOO0IIv9yetbVCMB/NdEB9sFu/?=
+ =?us-ascii?Q?AsQl4SggK2xpeDGKc8LG9TSdtuUGH5lD16OIQLZi4MMp9dW+YPYrermOWOJ0?=
+ =?us-ascii?Q?jMvA5ExFUzPe662O8xzHtr6KKhC2ldVKLlJPSll8Uz5QfzuzF8g8ASG/L3k1?=
+ =?us-ascii?Q?N5vvVwX67Cpt2ROzhn2WleiZYelz4tIKLFJOBWLyJDDF713kHLH2/WM52lrd?=
+ =?us-ascii?Q?MdzPESEqQ5oJDnYTCKbG16RCRPDbsl5NDttkV2lnqV/etR3QV/sraesszYYK?=
+ =?us-ascii?Q?UF9ymp9vwluGUYSlN/iJ+71d9cMvPu9US96fq+lxi7lCjOZmpZowFrmiH02t?=
+ =?us-ascii?Q?mcvElkQw5ussjqz9h3qMFsgDmnojrNWwWapHawG3EUOHJuSOfGIVIrxYQmhL?=
+ =?us-ascii?Q?+BSANxFSI9mEaB9+RCxA+M+oQNLNTPt23YFOhpMzt+ZLci1bPgFWGd1rLP0G?=
+ =?us-ascii?Q?iNbar3+glKCDm/9Qa4VAobjglSIEBhUbWCJ4YDdgFLp9iXUkzd9D4p6krKfv?=
+ =?us-ascii?Q?fQpWnysIgu4KOHFfAMRi1BTfJUFhsYhOcgWtggzU/TSxyfYT8ObkcbQmDZ7v?=
+ =?us-ascii?Q?t3F2X8pENgr+FaKw3K+DNx6SVFEdNhkA4BwUCaq3AYSRy2OwM8Km5q5rvnRh?=
+ =?us-ascii?Q?WmAPUxfhlC19NSa2IjnuEnpx8nFpj/lQuH4+0df/T3QivareWbl5zgx9HHpR?=
+ =?us-ascii?Q?46C9UUnCJAhHh0SFFaMKof8EcXg3r8a6CbHbxW2+bZ4imsowDfWQbMPGUCUT?=
+ =?us-ascii?Q?kSCV9kWV+82nFDHsgxrmF4UCkpPNp5ir7vKuJVC7o8Irz7wfbrzYfzcvrrgK?=
+ =?us-ascii?Q?U1lZxPJp1BKTiOaadDUq7t63mJzNemAMhgXXsqAUwPv4TNQpFmJ/wOgYslaL?=
+ =?us-ascii?Q?yeqLWUHWOU89R0Hv/ihWWm15s3rPjYLXNlvguh1LkSKw7iwTQRg1Rt67pKsg?=
+ =?us-ascii?Q?Kxsg8IFfiuPw5OkjzpuN9xSMfQk2ix8cRg/ZnT76gUPVSN5i3vYVV5Y3L9hF?=
+ =?us-ascii?Q?iGK54NJ2SkOTIWDN2M3Nvd6J+fftwaTYXO/nfh9oOkvHXMPmamLjUNmOlSVh?=
+ =?us-ascii?Q?y3iE0YUg+KDsGIysq755HXxWEwYceTCTM7VceJMEWYJ/wdC+eUBkg5Wolt1x?=
+ =?us-ascii?Q?7MF+ykvcak7Kf6ImqEiHpBd1eet2DI4q0Nj9wAS4pWB21RdFMegTr8L6vkfJ?=
+ =?us-ascii?Q?QrT1kzw6MUNBmsb6Iv7CyoVVebMj2LhoRKvoWw9jjLpQAsAs?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: caa06e38-330e-448f-35e2-08df59ff321b
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:27:51.0469
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: YaEGvqxtR/pzGtGdrmPGv77gJ+AFGnmK+MLiELZRzx4U4r4Fqh60ZfKG8RD1YGKT
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB7157
 
-On Tue, Nov 10, 2026 at 3:26=E2=80=AFPM Eric Dumazet <edumazet@kernel.org> =
-wrote:
->
-> Le mar. 10 nov. 2026 =C3=A0 15:30, Victor Nogueira <victor@mojatatu.com> =
-a =C3=A9crit :
-> >
-> > The issue: fq, fq_codel and fq_pie refill the head flow one quantum per
-> > iteration until it has credit. With a size table that inflates the pack=
-et
-> > length to 1 MiB and a quantum of 256 that is ~4096 iterations per packe=
-t,
-> > so a dequeue over N flows can spin N * 4096 times under the qdisc lock
-> > with BH disabled.
->
-> I am quite worried by the complexity this series adds to six dequeue path=
-s,
-> for a problem that needs a pretty unusual size table to show up.
->
-> I do not think the round tracking (first/scanned) is needed.
->
-> As long as no flow can be served, a round gives one quantum to every flow
-> and leaves the list in the same order. So the number of rounds needed
-> before the first flow can be served can be computed from the current head=
-,
-> at any time, and added to all flows in one pass. There is no need to know
-> where the round started, nor to fix up 'first' in the throttle, drop and
-> detach paths.
->
-> Empty flows do not need to be removed in the bulk pass either: give them
-> the credit they would have had when detached, and let the normal path
-> detach them on their next visit. For fq_codel, this also keeps the reset
-> of the CoDel vars done by codel_dequeue(), which was one of the v2 issues=
-.
->
-> To bound the cost of the scans, a dequeue-local refill counter is enough:
-> scan after a few refills, then allow the next scan only after as many
-> refills as flows scanned. The scan stops at the first flow with credit,
-> so normal setups only look at a couple of flows.
->
-> Something like the following for fq. It adds a helper and a few lines
-> where the head flow is refilled, and does not touch the other paths.
-> All flows share the same quantum, so the scan needs a single divide,
-> plus one per empty flow about to be detached.
->
-> With a setup close to yours (8192 flows, stab overhead 1MB, quantum 256,
-> fq under tbf), the longest fq_dequeue() goes from 8.4 ms to 19 us, and
-> the total time spent in fq_dequeue() during the drain goes from 138 ms
-> to 3.4 ms. The dequeue order captured with tcpdump on four mixed loads
-> is the same before and after.
->
-> The same helper shape should work for fq_codel, fq_pie, drr and sfq.
-> For DRR, a class whose child returns NULL from peek() can simply abort
-> the scan, as the main loop already handles that case.
->
-> ETS has at most 16 bands, I would leave it alone.
->
-> Also please, one patch per qdisc.
+On 4 Dec 2026, at 12:31, Kurt Lin wrote:
 
-Hi Eric,
+> After a synchronous write, write_hugetlbfs_and_get_usage() waits for
+> the reservation usage to reach the requested size, even when the
+> reservation is expected to fail. That wait then times out after 60
+> seconds.
+>
+> The "more than reservation" and "more than cgroup limit" cases, hidden
+> by a stray 'continue' today, take this path. When they were restored,
+> the hugetlb category of the linux-mm CI hit its 300 second timeout
+> after three such waits.
+>
+> Only wait when the reservation is expected to succeed.
+>
+> Signed-off-by: Kurt Lin <lylin1023@gmail.com>
+> ---
+>  tools/testing/selftests/mm/charge_reserved_hugetlb.sh | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+LGTM.
 
-Sorry for the delay and thank you for the review.
-I just sent a new version of this series applying your suggestions.
+Reviewed-by: Zi Yan <ziy@nvidia.com>
 
-cheers,
-Victor
+
+Best Regards,
+Yan, Zi
