@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240989;
-	b=aoRy0D3VONt1xK7dHl59jcQSAhnLR4FbMS9h56xFCKDMFQxbd6vkMPTneIirOPkLaD1d
-	 0aF4e564IeIJThaS9tZvpYW+tvGXKS66+UrNz2bdEDaJgL+jXLV9GlkdT1dV0FH0DVscR
-	 IKmYqNSblupRPrzH0aPD4qMQzORrjrJLpf6Bmxfr0xZmnw33eyVNHBE4KNSc2hr4RH8O5
-	 hiYt9U0XHnAkl+gVH9L20rNQALSYHmR86VquDaNFpGByVjBCGBncg3f7dg23JVioTXKQL
-	 UBU0RO7xgFRybHbqSABaWZqqDGx/uShCP6ZrhZFdStiYnQXNwN4fcK2/HCN0U/+nLtw==
+	t=1797240992;
+	b=zCpFloyROaWPzi+BHKn+d5Fu+NrBGdYuVBx7Q1XUZnkunYOi718lU+BPOsuF2CNLJ+PQ
+	 15788b39W56/VRe8uW0QwO8aAVHCxg3HsTy4/4TiH455GYGAcl3mmc4CU6gTRyHGyxQ7M
+	 3nl0QfH3qWzsjugxwg9l4O5+VtH1PIXhnkFUjQ93lqxq/bQKUf9ftjtiibAVODQq9NrOo
+	 MPbQPvquBLF5pSdT0aX6mDMzR3ErXX59OjuT2sS/1b2+RAVZyHX5ea3cGxwHwwTy9F5bP
+	 eFPLEA7vvBZAXDPjxVagEhKUPce6eg4RGZjDSJdSGc1s7Gq6h/NuJdXqDeauEb1Tpvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240992;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=FZvPJclnZM61nUsXvcFVsbXYMdxtx1pDsK61B0jdCD0=;
-	b=jLcqqTX8jpWpSgRuqnqWDTUNZuOmrAMgnhs6D/zhsYxRyIbEz6sU1Mi0pZ2EhDUQjIcQ
-	 Zg+IcX0NBzTncCnVRSVOcU3XXITv0q4TvM1tRrf3jWPkKN2TliZhY75xWeotcFNx5mTyf
-	 Xfu5WpMwbVKkaBwXKjX0Ox5xhk94tK72lJ7DhNy5SK/c8QkahZKLAUD5sFU5nas77vesm
-	 ppyGIZqhUREQWksTbRA/Key3acKHEIF9Cam6BYGi9UHXsTnUg9aKBGlNrk19yNzXkT/+s
-	 2N/OBiLuIcgCyI/xmzTyRXHOXC/fPpQJhlTMzfg7xmacIvifzOEq4a00HW3obEnOIPA==
+	bh=XLq91Zs/nnwpkHzQufu1V2k84Z74s/APdRL8BrFoMdA=;
+	b=Bo24rEf1sv6mdirCJ4glurlLfchUU4SiCzrSk6oxV1IRe/N/xNkESOoCHdT0YnVtO9LF
+	 5FBI9NXHuTqaWfJClyLqSqG7oVCM/QaKX2vHAHTCDVfr+87mHHxcVr5mKUP4rbi4ty+oG
+	 +2h/rpnb4w/EwNfd2D4FGs9cdtIF+fA5U+hlQKZfdfaeWGp9b40LxQ47kKhfothtqMlui
+	 lbdl2bj7L4c7FHz4hezSjwWaU0adI8a1JCXin+CxgCg1JX8rpDznEjyUHHabMLoB7zS38
+	 rhlw6+GnRJ+0PNMiKvO1cjcABI+NNb1S2yllrLVbf6Tayx5RsBEqRMGg1eGcueukgWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Hb3kzKMd;
-	arc=none smtp.remote-ip=95.215.58.14
-Received: from mta1.migadu.com (out-14.mta1.migadu.com [95.215.58.14])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dRUMKp53;
+	arc=none smtp.remote-ip=95.215.58.29
+Received: from mta1.migadu.com (out-29.mta1.migadu.com [95.215.58.29])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16838606A32F
-	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 09:36:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16838606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB2D3606A6A9
+	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 09:36:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB2D3606A6A9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Hb3kzKMd
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dRUMKp53
 X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=TD6AoV9V8XZmgy8/zW71upb9A78hnWO6I6k4SC+zjRQ=;
+DKIM-Signature: a=rsa-sha256; bh=A+Nmt/87X6Jk8oa2o69789OShuQj2YwxY9joHAmyr0s=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797240987; v=1; x=1797845787;
- b=Hb3kzKMd5t63gMQ5GZ86H6UDSC4kN0ze9idWn0rYqfQ1kBFz5g9AuR/LZQ4+BT5lPAlf8TTp
- huYp28peZuJlhJzfUT86GJEplubrdeTVy6XXrbM6Tp/dVr7r1VzKCcjVxI7gOlxEzjljHJrdljQ
- BtuYvQntrzDOJw20wvJHe1KE=
+ t=1797240990; v=1; x=1797845790;
+ b=dRUMKp53AWR+GKMAQ9JtAJgvxK6CfbwffaCgL4SPXzGGPhrMzfyXMdrMVx2msCfU1gwPpmb+
+ M2FSZRuXJD+ZSWm1G3gSEFkf9a0pGVkGDG61tmKHVKn/VyFU4LiflTkYApAV6o2dOZpyOZci7xm
+ n0drt/FyAkLAkfxjsu3acg0E=
 X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3d8a083994dfa2f5;
-	Mon, 14 Dec 2026 09:36:26 +0000
-X-Mizu-Trace-ID: 3d8a083994dfa2f5
+Received: by smtp.migadu.com with ESMTPS id 1b90349797f5e813;
+	Mon, 14 Dec 2026 09:36:28 +0000
+X-Mizu-Trace-ID: 1b90349797f5e813
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -68,9 +68,9 @@ Cc: Will Deacon <will@kernel.org>,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 01/18] KVM: arm64: selftests: Inject an abort before a vCPU's first run
-Date: Mon, 14 Dec 2026 09:36:07 +0000
-Message-ID: <20261214093625.3652669-2-fuad.tabba@linux.dev>
+Subject: [PATCH v4 03/18] tools: arm-smccc: Add the pKVM memory sharing function IDs
+Date: Mon, 14 Dec 2026 09:36:09 +0000
+Message-ID: <20261214093625.3652669-4-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214093625.3652669-1-fuad.tabba@linux.dev>
 References: <20261214093625.3652669-1-fuad.tabba@linux.dev>
@@ -86,62 +86,60 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An external abort injected with KVM_SET_VCPU_EVENTS is committed
-immediately, even before the vCPU's first run. That panicked the
-hypervisor for a non-protected VM on a pKVM host until
-commit a2bb5f5c67a95 ("KVM: arm64: Pin the host vCPU before adjusting
-its PC under pKVM").
+The protected-VM selftests make the pKVM guest hypercalls, which the
+tools copy of arm-smccc.h doesn't have.
 
-Add a case that injects before the first run and checks that the guest
-takes the abort at its entry point.
+Copy the function numbers and IDs of HYP_MEMINFO, MEM_SHARE and
+MEM_UNSHARE rather than sync the whole header, since the kernel's
+header uses UUID_INIT() and tools doesn't have linux/uuid.h.
 
 Tested-by: Ștefania Ion <stefion@google.com>
 Tested-by: Mihai Moldovanu <mmol@google.com>
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
- .../selftests/kvm/arm64/external_aborts.c     | 22 +++++++++++++++++++
+ tools/include/linux/arm-smccc.h | 22 ++++++++++++++++++++++
  1 file changed, 22 insertions(+)
 
-diff --git a/tools/testing/selftests/kvm/arm64/external_aborts.c b/tools/testing/selftests/kvm/arm64/external_aborts.c
-index 1a858d0d82968..09543a2a31545 100644
---- a/tools/testing/selftests/kvm/arm64/external_aborts.c
-+++ b/tools/testing/selftests/kvm/arm64/external_aborts.c
-@@ -113,6 +113,27 @@ static void vcpu_run_expect_sync(struct kvm_vcpu *vcpu)
- 	__vcpu_run_expect(vcpu, UCALL_SYNC);
- }
+diff --git a/tools/include/linux/arm-smccc.h b/tools/include/linux/arm-smccc.h
+index 63ce9bebccd32..8c8f4ad639018 100644
+--- a/tools/include/linux/arm-smccc.h
++++ b/tools/include/linux/arm-smccc.h
+@@ -111,6 +111,10 @@
+ /* KVM "vendor specific" services */
+ #define ARM_SMCCC_KVM_FUNC_FEATURES		0
+ #define ARM_SMCCC_KVM_FUNC_PTP			1
++/* Start of pKVM hypercall range */
++#define ARM_SMCCC_KVM_FUNC_HYP_MEMINFO		2
++#define ARM_SMCCC_KVM_FUNC_MEM_SHARE		3
++#define ARM_SMCCC_KVM_FUNC_MEM_UNSHARE		4
+ #define ARM_SMCCC_KVM_FUNC_FEATURES_2		127
+ #define ARM_SMCCC_KVM_NUM_FUNCS			128
  
-+static void test_sea_before_run_guest(void)
-+{
-+	GUEST_FAIL("Guest ran before taking the injected abort");
-+}
-+
-+/* Test that an abort injected before the vCPU's first run is taken at its entry point. */
-+static void test_sea_before_run(void)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm = vm_create_with_dabt_handler(&vcpu, test_sea_before_run_guest,
-+							expect_sea_handler);
-+
-+	expected_abort_pc = (u64)test_sea_before_run_guest;
-+	sync_global_to_guest(vm, expected_abort_pc);
-+
-+	vcpu_inject_sea(vcpu);
-+	vcpu_run_expect_done(vcpu);
-+	vcpu_assert_serror_pending(vcpu, false);
-+	kvm_vm_free(vm);
-+}
-+
- extern char test_mmio_abort_insn;
+@@ -133,6 +137,24 @@
+ 			   ARM_SMCCC_OWNER_VENDOR_HYP,			\
+ 			   ARM_SMCCC_KVM_FUNC_PTP)
  
- static noinline void test_mmio_abort_guest(void)
-@@ -428,6 +449,7 @@ int main(void)
- 	test_serror_emulated();
- 	test_mmio_ease();
- 	test_s1ptw_abort();
-+	test_sea_before_run();
- 
- 	if (!test_supports_el2())
- 		return 0;
++#define ARM_SMCCC_VENDOR_HYP_KVM_HYP_MEMINFO_FUNC_ID			\
++	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL,				\
++			   ARM_SMCCC_SMC_64,				\
++			   ARM_SMCCC_OWNER_VENDOR_HYP,			\
++			   ARM_SMCCC_KVM_FUNC_HYP_MEMINFO)
++
++#define ARM_SMCCC_VENDOR_HYP_KVM_MEM_SHARE_FUNC_ID			\
++	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL,				\
++			   ARM_SMCCC_SMC_64,				\
++			   ARM_SMCCC_OWNER_VENDOR_HYP,			\
++			   ARM_SMCCC_KVM_FUNC_MEM_SHARE)
++
++#define ARM_SMCCC_VENDOR_HYP_KVM_MEM_UNSHARE_FUNC_ID			\
++	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL,				\
++			   ARM_SMCCC_SMC_64,				\
++			   ARM_SMCCC_OWNER_VENDOR_HYP,			\
++			   ARM_SMCCC_KVM_FUNC_MEM_UNSHARE)
++
+ /* ptp_kvm counter type ID */
+ #define KVM_PTP_VIRT_COUNTER			0
+ #define KVM_PTP_PHYS_COUNTER			1
 -- 
 2.47.3
 
