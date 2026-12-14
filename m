@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240994;
-	b=HP2uIwtUxvtwA1z4ERROGcG9n8txoh4rUqWe1U7Fkp1ys1RB6+4x3ickEFUNdKLehCVG
-	 wKVD1X96RbBWCstxapxscjwRfXSPHz3xPly1dkKp09MEqVnJplG0U8C2O+wg+L7Rtl8fC
-	 j7h07Jz6Amd0R12PwzNd1d4Oag42wkzSCwe0OqMzlmwZw7nNGFow9ccT9CZ0sDWrcILx+
-	 blX5IpbnNWnfUqToUinZyAJaTI7bu3EF7gCgf6rhwdjOo1vnSkjn9MXVbjIQ0gYkyLjYa
-	 8blyP0Rf55FmQgl8K3eFDW2GuTznfsIE7ekAkMDOn0MrNpvPJjvXvzwvFNVb4CpNyxA==
+	t=1797240991;
+	b=13Wvx4jnC4hBOP9AmPwEdB8x/r57xAo6OR2Z9PLYYgfp2MOY65w00XpcxtlH7is2Gc0A
+	 t9CLsUyJmX6q+lX46BLE/ZyK/vOoaV8vtkZHrNK5staGE3CS2YZcS7C/ue8eAIKVDOInj
+	 QJhIAfx4RP6DS1R7D2jzkdIUjvrnQgDFBFtWgLEOGCeyrRbUi+MpAgQOBasgPhyQjOiA0
+	 qOOrgYTf4DspoI1K714nhJS+LsUdhcroXNlWp9unQ/Johmk3vMix3nBYFWCAy3jV18k3W
+	 TOkTbQ2I1V5Oj9dyIDBzcNtMrzVPXFS3BEo3SL+j55i/PQNnfCMqoD9aMHCgGRZIM+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240991;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=QZjSJ+966dupVIO1+E4wYoVYbioLoyuEIskJORyy7Ho=;
-	b=YgNdtIiOG7cziujGvxx4WdydFs88CU1VFGSY8D89MzM3dvnmwELdT0UVgUTTaZ02RXH3
-	 v7kk88qAnRS/DOh9md8NUBQ3OYfLb5bDQ1SG7oWqO0/PZMHRiYj+77dm17JZqvPvfqJia
-	 7K9Xe8Etofy5XpwhoCypOK91BrZyPa59moQz9zuQJ55LcN0esPgf0i7dZv2ss0OPv3Jbq
-	 DucXwcrXw9vtdSCT9r8LQJZWpt9KI2DJaotWfhWvvavS4TQ+rxfMvRmVuic4AHBt2A+5w
-	 1P8xaXxZ374o7YWQW852hpSJ0jr51VGKEwEJcLXwuL6vbZRcn+sH7lSLIw53ueko+ZQ==
+	bh=paD3FUxf/oX9OijmLpig6jr5zvh4SuKT5qNf8ciA82A=;
+	b=NEaJQj8jzvBBbUUKR8XkoBU0yCuBdOpnv+dPhvQVYbTgLbLTAr/W5dN8lnfP/vXl0Hee
+	 GHrE7ZdWv7dcYqdTL2qP+J+zeZXQMxh3JvV0+IGSgQgLmloQ8tF/81THBLzmpIDAVEF3O
+	 nE9KrOody6+5US6WtFjIOB/XjpTtqIzU2vAGDGuVm6rxdJXFyQnbtaFWMxW0lwSsIloYi
+	 497t2tEitGKZHl2LfZUwVgLVHkgKCIU+YAXHmknsAgcrjYv4gH32gfe6jqFS226FOtegv
+	 715LP9L67fVeiYZQ1r2KwEatTELN6VUMzcS6R5xAtj5l/MQvqVTRGDsK1ADQ4l6EEjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MCSuf78g;
-	arc=none smtp.remote-ip=91.218.175.142
-Received: from mta0.migadu.com (out-142.mta0.migadu.com [91.218.175.142])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L4ovzDZo;
+	arc=none smtp.remote-ip=91.218.175.131
+Received: from mta0.migadu.com (out-131.mta0.migadu.com [91.218.175.131])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A05A1606A6BC
-	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 09:36:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A05A1606A6BC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0887606A68F
+	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 09:36:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0887606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MCSuf78g
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L4ovzDZo
 X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vnmO/jHt0nt8wDY5IwVRh66g+49PozLYNsAaZpgMYns=;
+DKIM-Signature: a=rsa-sha256; bh=ySt4Txsq7zQxaetgL+PJzwj8DuhCsJIhtmLSff7rqzg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797240991; v=1; x=1797845791;
- b=MCSuf78gkH2nhvhojxDHwTCzYpgrZU8bSWP/kk+AmNOZAIHkP/xCoH9IYlnidnLZRSzxzfwB
- xg1R/kcjPm60K7PUrZoaQysncWlayQK+AXN2z1DPedx6204rYsKKx0feZwaJkKDf+ULigt2Xw+j
- JUhY7eo6u9TI8wFsAiMFZNiw=
+ t=1797240989; v=1; x=1797845789;
+ b=L4ovzDZoTiqpfMiJMkprpy1WcyPnrKjKLCpv5LZPJdt1vFCPFPbP5ZQNQ5TUvNfNzUT+k+5e
+ +na8Y3/tgcJUABVPkerwpa3gBCX5mWySwPKSwFD58EWP0PQa0tbXe5HSHLBqfXRyJw2dAiqAsLG
+ KF9LGwquLuzSjZqj+kKAyZVk=
 X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b467f155917cab3d;
-	Mon, 14 Dec 2026 09:36:29 +0000
-X-Mizu-Trace-ID: b467f155917cab3d
+Received: by smtp.migadu.com with ESMTPS id 9b57b580d3362d60;
+	Mon, 14 Dec 2026 09:36:27 +0000
+X-Mizu-Trace-ID: 9b57b580d3362d60
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -68,9 +68,9 @@ Cc: Will Deacon <will@kernel.org>,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 04/18] KVM: selftests: Record the ucall pool's guest physical address
-Date: Mon, 14 Dec 2026 09:36:10 +0000
-Message-ID: <20261214093625.3652669-5-fuad.tabba@linux.dev>
+Subject: [PATCH v4 02/18] KVM: selftests: Allow arm64 tests to create protected VMs
+Date: Mon, 14 Dec 2026 09:36:08 +0000
+Message-ID: <20261214093625.3652669-3-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214093625.3652669-1-fuad.tabba@linux.dev>
 References: <20261214093625.3652669-1-fuad.tabba@linux.dev>
@@ -86,45 +86,37 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A protected guest has to share the ucall pool with the host before its
-first ucall, and only the guest's copy of ucall_pool holds the pool's
-address.
+The selftest library rejects any VM type an arm64 test sets in
+vm_shape.type, so a test can't create a protected VM.
 
-Record the pool's guest physical address in struct kvm_vm, so that the
-host can pass it to the guest.
+Accept KVM_VM_TYPE_ARM_PROTECTED, and add the IPA size to it as for any
+other VM.
 
 Tested-by: Ștefania Ion <stefion@google.com>
 Tested-by: Mihai Moldovanu <mmol@google.com>
+Reviewed-by: Joey Gouly <joey.gouly@arm.com>
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
- tools/testing/selftests/kvm/include/kvm_util.h | 1 +
- tools/testing/selftests/kvm/lib/ucall_common.c | 1 +
- 2 files changed, 2 insertions(+)
+ tools/testing/selftests/kvm/lib/kvm_util.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/kvm/include/kvm_util.h b/tools/testing/selftests/kvm/include/kvm_util.h
-index e2618877619e1..adeae7aebe48f 100644
---- a/tools/testing/selftests/kvm/include/kvm_util.h
-+++ b/tools/testing/selftests/kvm/include/kvm_util.h
-@@ -149,6 +149,7 @@ struct kvm_vm {
- 	struct sparsebit *vpages_mapped;
- 	bool has_irqchip;
- 	gpa_t ucall_mmio_addr;
-+	gpa_t ucall_pool_gpa;
- 	gva_t handlers;
- 	u32 dirty_ring_size;
- 	gpa_t gpa_tag_mask;
-diff --git a/tools/testing/selftests/kvm/lib/ucall_common.c b/tools/testing/selftests/kvm/lib/ucall_common.c
-index 029ce21f9f2fa..3b9df5735e087 100644
---- a/tools/testing/selftests/kvm/lib/ucall_common.c
-+++ b/tools/testing/selftests/kvm/lib/ucall_common.c
-@@ -43,6 +43,7 @@ void ucall_init(struct kvm_vm *vm, gpa_t mmio_gpa)
+diff --git a/tools/testing/selftests/kvm/lib/kvm_util.c b/tools/testing/selftests/kvm/lib/kvm_util.c
+index d42e201eba763..96c1e70dba3d3 100644
+--- a/tools/testing/selftests/kvm/lib/kvm_util.c
++++ b/tools/testing/selftests/kvm/lib/kvm_util.c
+@@ -400,9 +400,10 @@ struct kvm_vm *____vm_create(struct vm_shape shape)
  	}
  
- 	write_guest_global(vm, ucall_pool, (struct ucall_header *)gva);
-+	vm->ucall_pool_gpa = addr_gva2gpa(vm, gva);
+ #ifdef __aarch64__
+-	TEST_ASSERT(!vm->type, "ARM doesn't support test-provided types");
++	TEST_ASSERT(!(vm->type & ~KVM_VM_TYPE_ARM_PROTECTED),
++		    "ARM supports only KVM_VM_TYPE_ARM_PROTECTED as a test-provided type");
+ 	if (vm->pa_bits != 40)
+-		vm->type = KVM_VM_TYPE_ARM_IPA_SIZE(vm->pa_bits);
++		vm->type |= KVM_VM_TYPE_ARM_IPA_SIZE(vm->pa_bits);
+ #endif
  
- 	ucall_arch_init(vm, mmio_gpa);
- }
+ 	vm_open(vm);
 -- 
 2.47.3
 
