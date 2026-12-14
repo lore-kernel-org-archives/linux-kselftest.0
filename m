@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797230278;
-	b=cG1meELdgDerucZsfA42AAsb4v06vD9ykI/PZjKWH/O/3vmKdS9NAiYBukuSf2udIe6k
-	 SkMNQx9NLysqJT2O5thGk+IRQ5eOkNapbZDnep8VG40vq5ujPd1FMhLU5LGnTC4khWL78
-	 19Q2fccrzb4RIj9xliOKczy0qla+vAFaGaOwAE51kfe6p53f2iSRTOpqC578ue2CgeXTM
-	 rKFml5zT0LlYDnPt5IzJIBN8JSeXMzy++IXxMtLfNsDqVmYWtpKTsYadrLOurkmxIOp1z
-	 xEclmj7RKwrXKRz659eRXf0CvfFDQBINoUubfhADjwkCSwsPUIdHQz5v/OPRjXNSm/A==
+	t=1797232133;
+	b=1SdShhcXSwaGjRqrOnQyrzNfj9w9eKs2cdTU1W4tNnaed9MtwF4HC4OxJvKChoSqeKrI
+	 PtD6W44FizbkB1Qh9VAdkNV6GItlqZEJeesqX7J9CI8uuRLEB/9tA8Zq0yPG4F416nLUs
+	 j5sJ54nWF7zVNrhS4NBuG3kvGL3drgI5BarsmNcehlqcJ23gM8dgMEKza+gW4GVeKV81f
+	 6toZ14LWKNzh2vq/a6nbwgwNaKIGvfAMWtc82C0OqCAabI1w2ECwvSa8dJtVRX+NKil/f
+	 FAF2Hie0h/gqQ+yO2bxsuZfrEw1WbrRdD5g9Itl4SFr26rbH7XmxIVIIRB74lhtqwFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797230278;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=IZQG2gNrG0iPviaQog7SFiapdWI0MVVZiID+HNN0XxU=;
-	b=DbufLLtnPvHsCqz5+w+RXz8pmRISwDt4hmrgPAbINIRH+hmJZEOBjmqeNA5EBT1aFnXo
-	 GWOkzo7giAsURKEQBTU4iZZDkFXVpWbSHP0mXXMjf4CbsAy0oD4pmgfllAq2xiudl6h9V
-	 DfsVBl7/dgKbOUZ3K0ZoPh5/t+KVtvBMOJWMedtvOCF+VViGMzNPBDMq3yGzg/PdKETFb
-	 W67+SQ4ebCKI+4jKd0+vATOlKeSK+al2fRNjH99NzP9pG/xkk8jtW+zQ43t1o9ewlQDdw
-	 jQgZCONcoCGzyxeZt+GLPyMU038nBZRz59lwUeS4J13UTd3Fu5Y8lj4CSvylZSpim1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232133;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mMm00y1ER5p8BCdHCmxdGhah7V61SpZkc+Hd9Uhh1gs=;
+	b=j41u7AFFS2ysm+mt5knCA7ktx/oIeRGTWZZ1dPwGsJKguYzp/P6snSDTllXrUnOrgJtM
+	 1ijilVSOeFBuFNArehHJTf1SOX6tWnxkRjZXwqeliGgEAcHiBbnqqNbTV3yI2OrMRdw/3
+	 icCh7/15HZA1f4Bcgz95DeIF2VLKSaFxWrvlOeCZro3Sokno1Sg+UtOuNUAFVvkb7DpQT
+	 6BNOug+DwIW48uvZ+3ScJj+VEGcoxdWF3pqkEW8IqKM2ABv+fS1vz2yDxCr8NR51N0R8d
+	 PvouUMwnAq74NOEa3tlquKHYfjblP53kojERaENOqfcujw1fDlO3DM/BFLPQnv0wq5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=c0eZywAK;
-	arc=none smtp.remote-ip=113.46.200.225
-Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
+	dmarc=pass header.from=reusswig.codes;
+	spf=pass smtp.mailfrom=reusswig.codes;
+	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=dB50QkcH;
+	arc=none smtp.remote-ip=79.135.106.112
+Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8D22606A31D;
-	Mon, 14 Dec 2026 06:37:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8D22606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7439606A329;
+	Mon, 14 Dec 2026 07:08:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7439606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=c0eZywAK
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=IZQG2gNrG0iPviaQog7SFiapdWI0MVVZiID+HNN0XxU=;
-	b=c0eZywAKoH6RRoyCS2ExlFSI06twxPkGFN8PNjHY0GlWNidEGqDA5LUYRdQbYribsuF1aN3xn
-	1ttwTYtZihyIGFWJCIGNYJ7I+S7HJ92s6EAyGfQ14MDl+N/oRFVSBeRPOCNte4Y1aMRmJ3H/HkC
-	1FHQuUL9A9vqe1H0NxhukF8=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jnr6k1yZLz1K9Cb;
-	Mon, 14 Dec 2026 14:36:14 +0800 (CST)
-Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id 45FEA40586;
-	Mon, 14 Dec 2026 14:37:45 +0800 (CST)
-Received: from [10.174.185.4] (10.174.185.4) by kwepemo200009.china.huawei.com
- (7.202.195.26) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 14:37:44 +0800
-Message-ID: <7020550c-a2e3-4308-8758-faf578937aa4@huawei.com>
-Date: Mon, 14 Dec 2026 14:37:43 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=dB50QkcH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
+	s=protonmail3; t=1797232128; x=1797491328;
+	bh=mMm00y1ER5p8BCdHCmxdGhah7V61SpZkc+Hd9Uhh1gs=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=dB50QkcHKyAZhoQ9FEBGKzJP8fVb5Jzmjyq4JwO9IGFzji+HWloag7eC8jmSnTIe/
+	 W+l+PqXp+UqBQhRUnc6IwbLnJYmBewnJlGSsRDB/uCf96e4/KKMOGks9LM/FlX3Bya
+	 Qwz2TspkLndBwteVz5bx9zz8pMjxClWjYv5MRzZjtFW6JlLKzgHqy/p5QfHOlY8Cu/
+	 lUUHzDKlvNs/zYLIOMYVf9O9uWJqR1vB2qGDAwS4Ncs9sJpbKxxGdLFjPF6CPxUAee
+	 nH2snIoUIQA0Lp6/4oivc6hFfOCd6XcBbP3zfdVx/QFMSVuSUOZazbvGVUT3jpYeBm
+	 DNCUC0Pjd6DSQ==
+X-Pm-Submission-Id: 4jnrr83XwBz1DDLh
+From: =?UTF-8?q?Dennis=20Reu=C3=9Fwig?= <dennis@reusswig.codes>
+To: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Sean Christopherson <seanjc@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Jon Kohler <jon@nutanix.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <shuah@kernel.org>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Chao Gao <chao.gao@intel.com>,
+	Maxim Levitsky <mlevitsk@redhat.com>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Panayotis Katsaloulis <panayotis@panayotis.com>,
+	=?UTF-8?q?Dennis=20Reu=C3=9Fwig?= <dennis@reusswig.codes>
+Subject: Re: [PATCH 05/10] KVM: nVMX: Shadow supervisor shadow-stack control of nested EPT
+Date: Mon, 14 Dec 2026 08:08:31 +0100
+Message-ID: <20261214070831.115-1-dennis@reusswig.codes>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211181122.1179653-1-pbonzini@redhat.com>
+References: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes> <20261204-nested-sss-v1-5-57de06f58b2b@reusswig.codes> <20261211181122.1179653-1-pbonzini@redhat.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -62,154 +83,80 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] selftests/liveupdate: add seal-after-preserve
- kexec test
-To: Mike Rapoport <rppt@kernel.org>
-CC: <pasha.tatashin@soleen.com>, <pratyush@kernel.org>, <shuah@kernel.org>,
-	<akpm@linux-foundation.org>, <linux-mm@kvack.org>,
-	<kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <hewenliang4@huawei.com>
-References: <20261130023247.2728481-1-longwei27@huawei.com>
- <20261130023247.2728481-3-longwei27@huawei.com>
- <179716038182.3624414.15183538167807587048.b4-review@b4>
-From: "longwei (I)" <longwei27@huawei.com>
-In-Reply-To: <179716038182.3624414.15183538167807587048.b4-review@b4>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemo200009.china.huawei.com (7.202.195.26)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Hi Mike,
+Hi Paolo,
 
-Thanks for the review.
+Thanks for the review and the sketch.  That is much cleaner than
+walker->sss_access.  The points apply to v2 as well [1], which only
+added an ept_sss parameter to gpte_sss_access(), so that sync_spte()
+and prefetch_gpte() use the setting of the shadow page.
 
-=E5=9C=A8 2026/12/13 19:13, Mike Rapoport =E5=86=99=E9=81=93:
-> Hi,
->=20
->> Add luo_seal_after_preserve, a kexec test that preserves an unsealed
->> memfd, adds F_SEAL_GROW *after* the preserve (which used to be silentl=
-y
->> lost across the handover), and verifies after the kexec reboot that
->> both the data and the seal survived.
->>
->> The test creates its own memfd instead of using the
->> create_and_preserve_memfd() helper because the helper creates the memf=
-d
->> without MFD_ALLOW_SEALING, which makes it unsealable forever.  It is
->> registered in TEST_GEN_PROGS_EXTENDED and TEST_NAMES so it runs in the=
+> walker->sss_access was already initialized and the only difference
+> is dirty == false; so is this the same as
+>
+> 	if (PT_HAVE_ACCESSED_DIRTY(w) && !(gpte & PT_GUEST_DIRTY_MASK))
+> 		walker->sss_access = 0;
+>
+> ?
 
->> vmtest CI.
->>
->> Signed-off-by: Long Wei <longwei27@huawei.com>
->> ---
->>  tools/testing/selftests/liveupdate/Makefile   |   1 +
->>  .../liveupdate/luo_seal_after_preserve.c      | 170 +++++++++++++++++=
-+
->>  .../selftests/liveupdate/run-vmtests.sh       |   1 +
->>  3 files changed, 172 insertions(+)
->>  create mode 100644 tools/testing/selftests/liveupdate/luo_seal_after_=
-preserve.c
->>
->> diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testi=
-ng/selftests/liveupdate/Makefile
->> index 634211c666521..03bb09bb98674 100644
->> --- a/tools/testing/selftests/liveupdate/Makefile
->> +++ b/tools/testing/selftests/liveupdate/Makefile
->> @@ -6,6 +6,7 @@ TEST_GEN_PROGS_EXTENDED +=3D luo_kexec_simple
->>  TEST_GEN_PROGS_EXTENDED +=3D luo_multi_session
->>  TEST_GEN_PROGS_EXTENDED +=3D luo_stress_sessions
->>  TEST_GEN_PROGS_EXTENDED +=3D luo_stress_files
->> +TEST_GEN_PROGS_EXTENDED +=3D luo_seal_after_preserve
->> =20
->>  TEST_FILES +=3D do_kexec.sh
->> =20
->> diff --git a/tools/testing/selftests/liveupdate/luo_seal_after_preserv=
-e.c b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
->> new file mode 100644
->> index 0000000000000..19239a55ca371
->> --- /dev/null
->> +++ b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
->> @@ -0,0 +1,170 @@
->> +// SPDX-License-Identifier: GPL-2.0-only
->> +
->> +/*
->> + * Copyright (c) 2026, Huawei.
->> + * Long Wei <longwei27@huawei.com>
->> + *
->> + * A selftest to validate that a seal added to a memfd with F_ADD_SEA=
-LS
->> + * after the memfd is preserved is transferred across a kexec reboot.=
+Yes, the dirty parameter is not needed.
 
->> + *
->> + * Note: the create_and_preserve_memfd() helper cannot be used here b=
-ecause
->> + * it creates the memfd without MFD_ALLOW_SEALING, which makes the me=
-mfd
->> + * unsealable forever.
->> + */
->> +
->> +#include <errno.h>
->> +#include <fcntl.h>
->> +#include <stdio.h>
->> +#include <string.h>
->> +#include <sys/mman.h>
->> +#include <sys/syscall.h>
->> +#include <unistd.h>
->> +
->> +#include <libliveupdate.h>
->> +
->> +#ifndef F_ADD_SEALS
->> +#define F_ADD_SEALS 1033
->> +#endif
->> +#ifndef F_GET_SEALS
->> +#define F_GET_SEALS 1034
->> +#endif
->> +#ifndef F_SEAL_GROW
->> +#define F_SEAL_GROW 0x0004
->> +#endif
->> +#ifndef MFD_ALLOW_SEALING
->> +#define MFD_ALLOW_SEALING 0x0002U
->> +#endif
->> +
->> +/*
->> + * 32-bit architectures using the generic syscall table only have
->> + * __NR_fcntl64; 64-bit ones only have __NR_fcntl.
->> + */
->> +#ifdef __NR_fcntl64
->> +#define LUO_FCNTL_NR __NR_fcntl64
->> +#else
->> +#define LUO_FCNTL_NR __NR_fcntl
->> +#endif
->=20
-> None of these fallbacks are needed. lib.mk builds selftests with
-> -D_GNU_SOURCE, so <fcntl.h> already provides fcntl(), F_ADD_SEALS,
-> F_GET_SEALS and F_SEAL_GROW, and <sys/mman.h> provides
-> MFD_ALLOW_SEALING. Other selftests, such as drivers/dma-buf/udmabuf.c,
-> just call fcntl(memfd, F_ADD_SEALS, ...).
->=20
-> Please use the libc fcntl() wrapper and drop the #ifndef block and
-> LUO_FCNTL_NR together with <sys/syscall.h>. libc already picks fcntl or=
+> If so, perhaps you can start by simplifying protect_clean_gpte's gross
+> bit manipulation and inlining it:
 
-> fcntl64 as needed on 32-bit architectures, so the problem that v2 fixed=
+Will do, as a separate patch first.  prefetch_gpte() and sync_spte()
+call protect_clean_gpte() too.  Those two will share a small helper for
+the access of a leaf gPTE in a shadow page.
 
-> goes away too.
->=20
+> In general, it would be better if possible to drop walker->sss_access and
+> gpte_sss_access().
 
-Agreed. I'll drop the #ifndef block, LUO_FCNTL_NR and <sys/syscall.h>, an=
-d
-switch to the libc fcntl() wrapper.
+Agreed.  For v3:
 
-Note that Pasha suggested testing this via a non-kexec case in
-liveupdate.c instead of a new kexec selftest, since the restriction would=
+- permission_fault() and update_permission_bitmask() use the KVM_PF_*
+  index, first as a patch without functional change.  fmt->permissions
+  becomes u32 with 32 entries when KVM_PF_SS_MASK is added.
+- ACC_EPT_SSS_MASK becomes ACC_SSS_MASK and is part of pte_access, so
+  walker->sss_access and gpte_sss_access() go away.
 
-reject F_ADD_SEALS while preserved rather than preserve the seal across
-kexec. If we take that direction, this patch would be replaced rather tha=
-n
-just simplified. I've replied to Pasha separately to clarify the scope. I=
-'ll
-wait for your and Pasha's input before respinning.
+Two details will differ from the sketch:
+
+Bit 60 is only defined in the leaf, so it cannot come from the
+accumulated pte_access that the walker passes to gpte_access().  A
+leaf_gpte_access(ept_sss, pt_access, gpte) on top of gpte_access() will
+set ACC_SSS_MASK instead, for the walker, sync_spte() and
+prefetch_gpte().  It also checks EPTP bit 7, so that SPTEs only get bit
+60, and are handled like writable SPTEs, if L1 enabled the control.
+
+A supervisor shadow-stack push has PFERR_WRITE set, but with EPTP bit 7
+the write bit of the leaf does not matter.  leaf_gpte_access() only
+sets ACC_SSS_MASK if all non-leaf entries are writable.  So for those
+indexes sssf will replace wf:
+
+	sssf = ~sss | ~r;
+	wf = 0;
+
+Does that match what you had in mind?
+
+On the AI question: I mainly used Claude Opus 5.5 (Medium), as a kind
+of personal assistant.  I know the VMX and SVM side well, but I am
+completely new to KVM and to the Linux kernel.  So I used it to guide
+me around, to find where everything is and to see how things interact
+with one another.
+
+I wrote most of the code myself, and the AI then corrected, formatted
+or moved it.  The same goes for the patch descriptions.  I tried to
+keep my first submission as human-made as makes sense in the day and
+age we live in.
+
+As a side note, when I went over your review points with Claude Fable
+5.2, it agreed that this is how it should have been done from the
+beginning.  It only said so after it had seen your review though, so
+the bastion still stands. :)
 
 Thanks,
-Long Wei
+Dennis
 
+[1] https://lore.kernel.org/r/20261206-nested-sss-v2-0-851d1ce6f418@reusswig.codes
