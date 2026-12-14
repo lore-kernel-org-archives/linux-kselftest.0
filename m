@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797290486;
-	b=Zad/rX86OjfcGmu1vZuPCPXb8nBF7wG6gNZ/vx15dxadKTlrW6eRgikDk5l4KHK/5Ey/
-	 K838rMQuvgOifCnBEArBbvrRCaqmCVaxUMPo1dYjbkm1w0TOVJ3iZNCILog4F0h2HybVB
-	 /CVqPmV38SHw78empBsPNip76IwZ1PM85JnTeyfDrZGBm9A4lTX6KXNY2mcqoP1cgS210
-	 tDX1M2DwalcMwF/GbrBrG4/Ell4O3lfLQe6lmElp8G8hPxAEbsHdGuL6myaoBFRlb7xls
-	 Reh15yq06Gw8Q/31X4zliGS5effzR57MhPMgqi/wfyIrgPONl4qZa9Wwx5S9nd0UNpg==
+	t=1797290482;
+	b=iSu3cuZX1ykkzp5zNJnkxXtaiXb7ZB8fFhi2rrfCXWw2H/CtTqgtsZrxFUM2PYphUZeV
+	 mGCA3UShvFFBMAllsVlZzaJar7qSRHDqIB03DNtAtOezcvHOmKbmbmU6EycDlgeDsP7LZ
+	 Qo4VVRF9ANuK8vh74A/rCEi6RBMEPNM5Ggw3jdyJgTZs4LJZ6Hxs4dkkbdCfyZKAftcQP
+	 Oi8yfexEuGun4jA0tRXu6mHauL1vrsz5NhiXlBa0AW3P/v4ag5vBChr6YKtOm6WPJxNaP
+	 qbhCVsZ0loRFyT8reTkZ6Np5raLyGvvTZxGDng1TAZKUv2oYhZ6j8VOTfRbsYeYE/fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797290486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797290482;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=hvKNgnishQClwDWbGj++me8k9nPqL7SOoeeQMKFVtjE=;
-	b=YWkUMyVwqSPbg7XHJsII6XgkpEW1VsFCTdsUVtyCgAg/WG8CGPXUQmIhS0iKdXwy8Tj3
-	 sG2rPqZFVhIWsoYm8jqEY6NK93GlD8a0ze5nSqhDRydsNCncC/7McL3X3hbx2CWvMmApq
-	 vMcmyslSVVp18w6uj0m73zzSM7HEIThs+1wMG70/Qla5OoXuhO6R7zsJLeu5IAHcdF8Nh
-	 hgb4F/EW5nGG9t+Enyjxnl82JEIEmpyQZPaR4F08tF+jFvaumQZu/8S+UjOCVJzfAD+m7
-	 Lm1SqISmfb38DjPkh6e7kakXVfB7IMjdNgGki2NzZ4lkUUJ7veHTVg1vy6G97CMov+g==
+	bh=K7sdKHFEm+ZKp1jWeQCjjbKyllMfAt3BR0Pp1bS4QqE=;
+	b=wDH5T093zRXcrD90Ojz5VJ4Biw/izkW0sGzq+cXcvVzxt/49tPoBr4IEwsg4bDAga06Z
+	 U5YpvZr2n9MuKQ8BB+usqMRh9qe5LKfH2F79PuUtQED0ixoHGzM9MWVWNYjmW1rHRvkoj
+	 NZ/WTUjDwuUuqx8xcQkkyLTD4Y+m1GxBKBxzlUsEcAuZyaeTVfoI/+XkudnSF+RaV+i7J
+	 DfZP8ovkwWFX9w5M4Esz0SsVn4TrAirmq/kIP3PyM8pha3hp7QVPcUGM97twIDjNN8kKJ
+	 /eVOPwm/4EpKPMbfG5DFaJvMCnHghUVEF1t73t2stoL5J3am56UjV9ZpO7IvsOwb+JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpyjlfgf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doTQC59Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85CC606A326;
-	Mon, 14 Dec 2026 23:21:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jpyjlfgf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A68DA1F0156A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A856606A31D;
 	Mon, 14 Dec 2026 23:21:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doTQC59Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C52D1F01569;
+	Mon, 14 Dec 2026 23:21:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797290486;
-	bh=hvKNgnishQClwDWbGj++me8k9nPqL7SOoeeQMKFVtjE=;
+	s=k20260515; t=1797290482;
+	bh=K7sdKHFEm+ZKp1jWeQCjjbKyllMfAt3BR0Pp1bS4QqE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jpyjlfgf90GkAnRwVVX4sbFMQuL+Yuska0NnagX4afuWLoqk4xunqMk23Mr850M1u
-	 PXz/NpmiJte+kyWM9+R/VzcfBxSN3IMj4Qa+UccWZPftkn0e5Sy3ZYHk1VIFv3ycmR
-	 cDCL7cnQFJym1l+a1u8RzclavNE8psf3VtMQlZ21G1uf8ifxDTvAgEG8AQGbLUFaSz
-	 cf5FA6IQiLTIWMJuJHZQAHV1T7tVoygvIqz930cvC3SvnW+wRa4hHfYKUvzagpjU/D
-	 OFNfPx2187IwGuYVE5Ui1P9MCWdEjycc9L55JhZfYKgTXit0XGyQGeCTZvnCrNEotG
-	 N5IhOI82RH3wg==
-Subject: Re: [PATCH net-next v4 04/13] selftests: net: add an option to send a
- frame in xdp_helper
+	b=doTQC59QvvHoGOharD2Uh8FLhaDPC4+dTWPVCEYcP2+oycNFJ6AlrGr8jAsEtyXf0
+	 V+UMvTGQA0XrzZOwwXG4XxRJjjGSCbBF9VAg2pZWrhm11Th1EyvvOEXs9xLHPLE4Y3
+	 NblLAims7HTf6fBnVXJ61mdU44MvyQQ6hE5TS0dvRRqGVRZoU2Mj/v1RclAQ+aZhIf
+	 4uXZEzjbyTVZi4zBTSf/o7lL59DQorb0TNGylHEdOiQAu/08yNGhUz12dt0yLZYv83
+	 vo/x+JGfThwT1iErlbwOe997h1lJ3IVTUH5afpPRYjeapFB69fCGOczi0NXT6SczfY
+	 TC3PqRpHOHl/Q==
+Subject:
+ Re: [PATCH net-next v4 03/13] net: set xdp_headroom of the peer on XDP attach
 From: netdev-bot+sashiko@kernel.org
 To: tianyi@cloudflare.com
 Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
@@ -68,11 +68,11 @@ Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
  song@kernel.org, linux@leemhuis.info, wang.zhan@smartx.com,
  yonghong.song@linux.dev, n0ps1edzz@gmail.com, bigeasy@linutronix.de,
  jlayton@kernel.org, tianyi.gao@linux.dev
-Date: Mon, 14 Dec 2026 23:21:22 +0000
-Message-ID: <179729048222.3136.10788599485773761473@kernel.org>
-In-Reply-To: <84e158f712dba8efe10ae24add474656008841ce.1796916434.git.tianyi@cloudflare.com>
-References: <84e158f712dba8efe10ae24add474656008841ce.1796916434.git.tianyi@cloudflare.com>
-X-sashiko-severity: Low
+Date: Mon, 14 Dec 2026 23:21:18 +0000
+Message-ID: <179729047815.3136.4024444524071025990@kernel.org>
+In-Reply-To: <5479a891cd715c147233b9013d84ddadf06f4fc5.1796916434.git.tianyi@cloudflare.com>
+References: <5479a891cd715c147233b9013d84ddadf06f4fc5.1796916434.git.tianyi@cloudflare.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -85,221 +85,162 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] In tools/testing/selftests/net/lib/xdp_helper.c, main() accepts
-  -z and -t together, but that combination can never work.
-- [Low] parse_frame() in tools/testing/selftests/net/lib/xdp_helper.c
-  checks each byte pair with `sscanf(hex + 2 * i, "%2hhx", &buf[i]) !=…
-- [Low] selftests: net: 32-bit off_t overflow in send_frame() mmap() of
-  TX ring
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] dev_xdp_set_peer_headroom() (net/core/dev.c) sets the peer's
+  xdp_headroom to XDP_PACKET_HEADROOM/4 for every XDP mode.
+- [Low] The new paragraph in Documentation/networking/netdevices.rst ('TX
+  headroom reservation') says "The kernel sets ``xdp_headroom`` of the…
 
 --
 
-selftests: net: add an option to send a frame in xdp_helper
+net: set xdp_headroom of the peer on XDP attach
 
-This adds a -t option to xdp_helper. It takes one Ethernet frame in hex,
-creates a TX ring, binds the socket in copy mode, sends the frame and
-exits. Options are now parsed with getopt() and still come after ifindex
-and queue_id.
+This adds an xdp_headroom field to struct net_device. The field is set on
+the peer of a veth or netkit device while that device has an XDP program.
+netdev_get_tx_extra_headroom() then reserves the part of
+XDP_PACKET_HEADROOM that needed_headroom does not cover, so generic XDP
+can avoid copying locally generated packets.
 
-> diff --git a/tools/testing/selftests/net/lib/xdp_helper.c b/tools/testing/selftests/net/lib/xdp_helper.c
-> index eb025a9f35b18..87b45f0538ee9 100644
-> --- a/tools/testing/selftests/net/lib/xdp_helper.c
-> +++ b/tools/testing/selftests/net/lib/xdp_helper.c
-> @@ -19,15 +19,65 @@
+> diff --git a/Documentation/networking/netdevices.rst b/Documentation/networking/netdevices.rst
+> index d728d26076c6e..ce42128128227 100644
+> --- a/Documentation/networking/netdevices.rst
+> +++ b/Documentation/networking/netdevices.rst
+> @@ -458,6 +458,17 @@ Packets built by ``__ip_append_data()`` or ``__ip6_append_data()``, raw
+>  packets with ``IP_HDRINCL``, AF_PACKET and AF_XDP copy-mode packets reserve
+>  ``tx_extra_headroom``.
 >  
->  static void print_usage(const char *bin)
->  {
-> -	fprintf(stderr, "Usage: %s ifindex queue_id [-z]\n\n"
-> -		"where:\n\t-z: force zerocopy mode", bin);
-> +	fprintf(stderr, "Usage: %s ifindex queue_id [-z] [-t frame_hex]\n\n"
-> +		"where:\n\t-z: force zerocopy mode\n"
-> +		"\t-t: send one frame, given in hex, and exit\n", bin);
-> +}
-> +
-> +static int parse_frame(unsigned char *buf, const char *hex)
-> +{
-> +	size_t len = strlen(hex) / 2;
-> +	size_t i;
-> +
-> +	if (!len || len > 2048 || strlen(hex) % 2)
-> +		return -1;
-> +	for (i = 0; i < len; i++)
-> +		if (sscanf(hex + 2 * i, "%2hhx", &buf[i]) != 1)
-> +			return -1;
+> +When the peer of a veth or netkit device has an XDP program, these
+> +packets also reserve the part of ``XDP_PACKET_HEADROOM`` (256 bytes) that
+> +``needed_headroom`` does not cover. The kernel sets ``xdp_headroom`` of the
+> +device to ``XDP_PACKET_HEADROOM`` when an XDP program is attached to the
 
 [Severity: Low]
-Does this check reject malformed hex? The %x conversion skips leading
-whitespace, and that whitespace does not count toward the field width. It
-also accepts a '+' or '-' sign and succeeds after a single hex digit. So
-sscanf() still returns 1 for input like this:
+This isn't a bug, but is this sentence accurate about the stored value?
 
-  "1g"   -> 0x01, the 'g' is ignored
-  "-1"   -> 0xff
-  " 123" -> reads "12", then "23" on the next pass
+The new kernel-doc for struct net_device says the field is in units of
+4 bytes:
 
-In each case parse_frame() sends a different frame instead of returning
--1.
+  @xdp_headroom: Headroom that XDP on the peer needs, in units of 4 bytes
 
-Would it make sense to check each character with isxdigit() before
-converting?
+dev_xdp_set_peer_headroom() also stores XDP_PACKET_HEADROOM / 4, which is
+64. netdev_get_tx_extra_headroom() then multiplies it by 4.
 
-> +	return len;
-> +}
-> +
+Someone who reads the field directly with drgn, crash, or a BPF tracing
+program would expect 256 from this text and find 64. Could the rst say
+that the value is in units of 4 bytes?
+
+> +peer, and to 0 when it is detached. Stacked devices do not inherit
+> +``xdp_headroom`` either. This part is computed at each allocation, so
 
 [ ... ]
 
-> @@ -94,13 +148,37 @@ int main(int argc, char **argv)
->  	sxdp.sxdp_queue_id = queue;
->  	sxdp.sxdp_flags = 0;
->  
-> -	if (argc > 3) {
-> -		if (!strcmp(argv[3], "-z")) {
-> -			sxdp.sxdp_flags = XDP_ZEROCOPY;
-> -		} else {
-> +	optind = 3; /* skip ifindex and queue_id */
-> +	while ((opt = getopt(argc, argv, "zt:")) != -1) {
-> +		switch (opt) {
-> +		case 'z':
-> +			sxdp.sxdp_flags |= XDP_ZEROCOPY;
-> +			break;
-> +		case 't':
-> +			sxdp.sxdp_flags |= XDP_COPY;
-> +			frame = optarg;
-> +			break;
-
-[Severity: Low]
-What happens when -z and -t are passed together? Both flags end up in
-sxdp.sxdp_flags, and the kernel always rejects that pair:
-
-net/xdp/xsk_buff_pool.c:xp_assign_dev() {
-    ...
-	force_zc = flags & XDP_ZEROCOPY;
-	force_copy = flags & XDP_COPY;
-
-	if (force_zc && force_copy)
-		return -EINVAL;
-    ...
-}
-
-As a result, "xdp_helper IFINDEX Q -z -t HEX" gets through option
-parsing and parse_frame(). It sets up the TX ring and then exits with
-"bind failed: Invalid argument" and status 1. That error looks like a
-driver or kernel problem rather than a usage error.
-
-print_usage() also lists [-z] [-t frame_hex] as independent options. It
-does not say that -t forces copy mode or that it conflicts with -z. That
-is only explained in the commit message.
-
-Could main() reject this combination with print_usage()? Could the usage
-text also say that -t uses copy mode?
-
-> +		default:
-> +			print_usage(argv[0]);
-> +			return 1;
-> +		}
-> +	}
+> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+> index 084fb1d282596..8669b01e38d6c 100644
+> --- a/include/linux/netdevice.h
+> +++ b/include/linux/netdevice.h
 
 [ ... ]
 
-> @@ -19,15 +19,65 @@
->  
->  static void print_usage(const char *bin)
+> @@ -2783,7 +2785,13 @@ struct netdev_queue *netdev_core_pick_tx(struct net_device *dev,
+>  static inline unsigned int
+>  netdev_get_tx_extra_headroom(const struct net_device *dev)
 >  {
-> -	fprintf(stderr, "Usage: %s ifindex queue_id [-z]\n\n"
-> -		"where:\n\t-z: force zerocopy mode", bin);
-> +	fprintf(stderr, "Usage: %s ifindex queue_id [-z] [-t frame_hex]\n\n"
-> +		"where:\n\t-z: force zerocopy mode\n"
-> +		"\t-t: send one frame, given in hex, and exit\n", bin);
-> +}
+> -	return READ_ONCE(dev->tx_extra_headroom) * 4;
+> +	unsigned int needed_headroom = READ_ONCE(dev->needed_headroom);
+> +	unsigned int xdp_headroom = READ_ONCE(dev->xdp_headroom) * 4;
+> +	unsigned int headroom = READ_ONCE(dev->tx_extra_headroom) * 4;
 > +
-> +static int parse_frame(unsigned char *buf, const char *hex)
-> +{
-> +	size_t len = strlen(hex) / 2;
-> +	size_t i;
-> +
-> +	if (!len || len > 2048 || strlen(hex) % 2)
-> +		return -1;
-> +	for (i = 0; i < len; i++)
-> +		if (sscanf(hex + 2 * i, "%2hhx", &buf[i]) != 1)
-> +			return -1;
-> +	return len;
-> +}
-> +
-> +static int send_frame(int sock_fd, __u32 len)
-> +{
-> +	struct xdp_mmap_offsets off;
-> +	socklen_t optlen = sizeof(off);
-> +	struct xdp_desc *desc;
-> +	size_t tx_sz;
-> +	int ret = 0;
-> +	char *tx;
-> +
-> +	if (getsockopt(sock_fd, SOL_XDP, XDP_MMAP_OFFSETS, &off, &optlen)) {
-> +		perror("getsockopt failed");
-> +		return 1;
-> +	}
-> +
-> +	tx_sz = off.tx.desc + NUM_DESC * sizeof(*desc);
-> +	tx = mmap(NULL, tx_sz, PROT_READ | PROT_WRITE, MAP_SHARED, sock_fd,
-> +		  XDP_PGOFF_TX_RING);
-> +	if (tx == MAP_FAILED) {
-> +		perror("TX ring mmap failed");
-> +		return 1;
-> +	}
-> +
-> +	desc = (struct xdp_desc *)(tx + off.tx.desc);
-> +	desc->addr = 0;
-> +	desc->len = len;
-> +	__atomic_store_n((__u32 *)(tx + off.tx.producer), 1, __ATOMIC_RELEASE);
-> +
-> +	if (sendto(sock_fd, NULL, 0, MSG_DONTWAIT, NULL, 0) < 0) {
-> +		perror("sendto failed");
-> +		ret = 1;
-> +	}
-> +
-> +	munmap(tx, tx_sz);
-> +	return ret;
+> +	if (needed_headroom < xdp_headroom)
+> +		headroom += xdp_headroom - needed_headroom;
+> +	return min(headroom, NETDEV_TX_EXTRA_HEADROOM_MAX);
+>  }
+
+[ ... ]
+
+> diff --git a/net/core/dev.c b/net/core/dev.c
+> index d44e7a24c1ac2..d984d8abb9a21 100644
+> --- a/net/core/dev.c
+> +++ b/net/core/dev.c
+> @@ -10638,6 +10638,21 @@ static void dev_xdp_set_prog(struct net_device *dev, enum bpf_xdp_mode mode,
+>  	dev->xdp_state[mode].prog = prog;
 >  }
 >  
->  /* this is a simple helper program that creates an XDP socket and does the
->   * minimum necessary to get bind() to succeed.
->   *
-> - * this test program is not intended to actually process packets, but could be
-> - * extended in the future if that is actually needed.
-> + * without -t it does not process packets. with -t it sends one frame
-> + * through the TX ring and exits.
->   *
->   * it is used by queues.py to ensure the xsk netlinux attribute is set
->   * correctly.
+> +static void dev_xdp_set_peer_headroom(struct net_device *dev)
+> +{
+> +	struct net_device *peer;
+> +
+> +	if (!dev->netdev_ops->ndo_get_peer_dev)
+> +		return;
+> +
+> +	rcu_read_lock();
+> +	peer = dev->netdev_ops->ndo_get_peer_dev(dev);
+> +	if (peer)
+> +		WRITE_ONCE(peer->xdp_headroom, dev_xdp_prog_count(dev) ?
+> +			   XDP_PACKET_HEADROOM / 4 : 0);
 
-[Severity: Low]
-XDP_PGOFF_TX_RING is 0x80000000, which does not fit in a signed 32-bit
-off_t. Neither xdp_helper.c nor net/lib/Makefile defines
-_FILE_OFFSET_BITS=64. On a 32-bit glibc build (i386, armhf) the
-offset therefore reaches mmap() as INT_MIN.
+[Severity: Medium]
+Should this only apply when the XDP program runs in generic (SKB) mode?
 
-If the libc sign-extends that value when it builds the 64-bit or
-mmap2 page offset, xsk_mmap() reconstructs a byte offset from
-vm_pgoff that no longer equals XDP_PGOFF_TX_RING. It then returns
--EINVAL, send_frame() fails with "TX ring mmap failed", and any
-test using -t fails on those targets.
+dev_xdp_prog_count() counts SKB, DRV and HW mode programs the same way.
+When no mode flag is given, dev_xdp_mode() picks XDP_MODE_DRV for veth,
+because veth has ndo_bpf. netif_xdp_propagate() also always installs in
+XDP_MODE_DRV.
 
-The commit message cites xsk.c as precedent. However, xsk.c passes
-the same offsets the same way, so it has the same exposure. It does
-not show that this is safe.
+In native mode the extra headroom does not avoid the copy.
+veth_convert_skb_to_xdp_buff() in drivers/net/veth.c still does:
 
-Was -t tried on a 32-bit build? Would it be simpler to call mmap64()
-here, which is already visible since lib.mk sets _GNU_SOURCE? Or
-could xdp_helper be built with -D_FILE_OFFSET_BITS=64 in
-net/lib/Makefile? Either way, the result would not depend on how the
-libc converts the offset.
+	if (skb_shared(skb) || skb_head_is_locked(skb) ||
+	    skb_is_nonlinear(skb) ||
+	    skb_headroom(skb) < XDP_PACKET_HEADROOM) {
+		if (skb_pp_cow_data(rq->page_pool, pskb, XDP_PACKET_HEADROOM))
+
+skb_head_is_locked() is true for every kmalloc head. That includes
+packets from __ip_append_data(), __ip6_append_data(), raw IP_HDRINCL,
+AF_PACKET and AF_XDP copy mode, because sock_alloc_send_skb() gives them
+kmalloc heads.
+
+The path would look like this:
+
+  ip link set veth1 xdp obj prog.o   (no flags, so DRV mode)
+    dev_xdp_attach()
+      dev_xdp_set_peer_headroom()    veth0->xdp_headroom = 64
+
+  sendto() on a UDP socket routed via veth0
+    __ip_append_data()
+      netdev_get_alloc_headroom(veth0)
+        netdev_get_tx_extra_headroom()   adds 256
+    veth_xmit()
+      veth_xdp_rcv_skb()
+        veth_convert_skb_to_xdp_buff()
+          skb_pp_cow_data()              frees the larger head
+
+With needed_headroom 0, the reserved headroom goes from 16 to 272 bytes.
+A full-MTU IPv4 UDP packet then needs about 1500 + 272 + 15 bytes plus
+skb_shared_info. That moves the head from kmalloc-2048 to kmalloc-4096,
+which is the same bucket move the commit message gives as a reason for
+its design.
+
+No patch in this series changes veth_convert_skb_to_xdp_buff(). The
+commit message says "the XDP part only makes the head larger". It points
+to a veth follow-up that is not part of this series, and to an external
+RFC. Until one of those lands, isn't this a memory and performance
+regression for native XDP on veth and for bond ports?
+
+> +	rcu_read_unlock();
+> +}
+> +
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796916434.git.tianyi%40cloudflare.com
