@@ -1,85 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272688;
-	b=PmgFZa9zip8byic0wvCZkpofpUtiqZPrgr713QqaXXDVS+ETh0X/Grs7kP4VWRyCh9dF
-	 348SeGjs2koNPMVlAe3BU0oBHbAtOAnMaEWlts2HQ3HA5PcBYdqfvFmhPp8v1UKGTYY8B
-	 gRnvJ8ITexrE8hXqDzDpYyaYtRuW70iWE7VBl11iuUdI156T302ZliqBArAPMZIgfdBpu
-	 UFqo2qnYuqO8FiPrNNxqe1kmrDC4JshWK/iJ0WDENufwlgn8q7LDZ9CozXH+3pyZpu7xp
-	 BS1Z1K5fGoRWjxcXVO066v2Jddg/gn1wnPRqXy61utAr5g535ooJIwJGwsON0aAMOeA==
+	t=1797272703;
+	b=IF9SlDmv0jXNdljwqQj/+hsnYTXpVEXi9rMMxWwSrZH/TWm7W1dQyOlBNXVW9jy9jwbP
+	 mpzq2b0YIj0NLgIt7Wb88Zr6zCTed/FDxkxg5xhwRz7T97MAUrLdHbpYMTI7AA6DHWidr
+	 Om+MMwVE4NJOmSS07sR5Gx8E01a6Ho3j05AIP6OtH9Ig1pOwSLLPXP5D6SBDLbC4Vh8vJ
+	 fSjn2YFyjHWSbTkOlEt3U64BTdYM9Q6MiaIne3t3TAH3ZiL7pWbVs1rRXTB0iqT1fMz8d
+	 +9k1QLLYoulEs3t645tnzjYNWePOV+r/tR5FTzwmdhM8lA3dzgVXE0fr8nzr98x0rOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272688;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
-	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
-	bh=Hi8ItEm5rSll854PpF7YNcQoQzyEbbIH5hkKycCDDo4=;
-	b=FvdhSVcf4bbEmZFhzn5+aMfPmeamJficy3xM58L7FHtxR5K/5VHwpBFok5jvrorJ9qxX
-	 vEq2rtpJFRzajWLAijiJS92SuRFbcnc88fCuKkeNfBpuxbud0zxFNhH4ABPqWbN+EhQ01
-	 SFlZPo9n9ne8jpniJ4E3zAcQJxzISWXuHp/rkMgFzb74Pgq0C1UZxExs4slTw84LGr66P
-	 oB7BKyiXowXT+xdl84XQLiZ428lPg3iUHocf+UlCwk0QmXKuJ9DRB5aUTKoe2moz/T55T
-	 UsSvPSraYJiuHrmQDtCNrq13wC89CqkmQwtI3iqULStC4fNuxMBuQ1J7QGmsBmFODcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272703;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=PEFyWvO57iSmcbnYnPgtgqgIcRSuyHylSQXaiZm6yF4=;
+	b=QiA8NgdHLjvHW7GJ3pb1Gxg5ENKT844woMWOBTrZXy9DFqTbpgqncupFrdjv6E4avzXS
+	 Fr9X99gdpGrQVGzVnJ+4sbc74BamhlsLyxMl7no/v1pK9H8/wleo+6JkH75I0eWCOvLe9
+	 V+ktiMQe1IjCABb/BPY2+JbOkOMFB7Hnd4hZBe7GooxJT4JOr5eTL++f3/xqPraLj16I1
+	 fphxPZEIPUoBr+hX6GU8FS/tGT32Ptt00HFZlt1tZnzhAi4OHgHjgOBz2RHAdCxSRZj3z
+	 Gv4ZJZ0Y7zfuFP8R5E2QdqAQFEXgu65ZKG0r573OqV89HXyicxoUo8R+sDWP1mWK+VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UoaSUDN+;
-	arc=none smtp.remote-ip=74.125.227.138
-Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvW5Wp7u;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01EA3606A324
-	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 18:24:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01EA3606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD91D606A31F;
+	Mon, 14 Dec 2026 18:25:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UoaSUDN+
-Received: by mail-pj2-f10.google.com with SMTP id d9443c01a7336-2effa00323fso16019725ad.1
-        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 10:24:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797272687; x=1797877487; darn=vger.kernel.org;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Hi8ItEm5rSll854PpF7YNcQoQzyEbbIH5hkKycCDDo4=;
-        b=UoaSUDN+mXDNO6qRp+Liq9OAvjkiWDA0FGi/2Y3qw09QPcZYPpBHNq+apL2tfNmBH7
-         lWHl+kzG/IoWY3bSpqpj+gkSTWIj5aBPrM7qfIXA06JIirb/4pxb8BKqKcf6+mEz+zy0
-         Ra2nxycQbn+x/4RE4iR79RPfVQXHk57F8c0eUrsvgIs6uYkKoyNLzgoFl1YSmKcXE2p7
-         QELR9kHCsAJpzfWcfqZyN7psiw7nN6FXasctIPZV3Gi6fSj8uHqP2J0+1KYKjECV8nhF
-         tLWKLVm4I3Y1V76tsWDbM0uifohoiqNoTfAeZz1iddRl6RCAs3Bm5OtdKtyHVr/NCWDR
-         lYaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272687; x=1797877487;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Hi8ItEm5rSll854PpF7YNcQoQzyEbbIH5hkKycCDDo4=;
-        b=z2boSUMXrjgKjnCtext0q92e4xVSZwY2IbE7sFv95lH+hA5f6KIfpV1HOGVCxAtm4A
-         8fn1j4esDP6Xg3tUG03W2WQXPC8BthyivGg985BYrie8ZsM3TxAvVwsFmLSw8pGFtuVz
-         bQ+1VEH0yj3IerEwaDxNPtgEFVpDMd8K0gEFRn0guYIS4lI4YEOVdtXnhybIQ3q3Um+q
-         0Pd/qLB3QGk/qz6ojgij558ML+rGVKJRdVmqHJDkQuJaQeO0fiyR+UTdm3QkGQHwRbjl
-         SzVNEAYc2dSC2VbegRXrevkV6ykgoHyoWiK9IRHTB/gRBGKsGotSix8Ze+KwdrShdYj6
-         yeHw==
-X-Forwarded-Encrypted: i=1; AL+hErFCACQ59bf8PQIGSQrcv2nnaBhzu5N/JMGYSUa8N/zepJBH0XeQGqy2F8tvl+KZPsmNQwP+S78Th+tbmws6jck=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9lbtzMhVQrMIstworXaookN1YpV8mFX0qFr41SoNd04YrKIaOC
-	L5l24dCrkCiuftg/rtyFSVOSuLLFW0yhkXRqFMIH1tT9Vk0FWNBlAP8A
-X-Gm-Gg: AZFdTZeveRBSpOVFppVgdzPwXnCobKcyIAPwqISrgLCsFw8NLyXQevLKxQvIfxm8hEH
-	UOZRLlUdsb97R5tb0VycZIsCUdAeCT1GbdxCVQPkU7LL9V5ndH3/EFfw3wDt+b/RrpkH9EzaK6V
-	XFcnVM4Rzi/F10fYS63wQYwFvnUW6Bc2RIubXOKIPfSL+Hs/hDdUpuwcPZ5upq6ML9Xn95QC744
-	sEndUsJRdiuC92qTL0RI0DTwpchRT3+d08EkPQuPF99a/IOARdzdX2o5T6o3Kr7PfNxAJTg8Ssm
-	MFRpCSEKS9UUWRMvmHVvvRsYW5yxzgb91cHIiLdZ2VXGJ5xD6CTrM5iT+n0o5X9H3qSaPTB5OjC
-	TmuDlzrymyZzv+IC3b7hMasfB4MUyFRdk6VSfxemIttcMCpwBdeqoD/o77sCOyvO+gFGU348siv
-	eIq/Wyrdlzacuol4e8ZKs8h7p3B2HhGrgN01hf7/bKgLqWpYtQknKvumZZ7DxptvqQvmTc0KMFJ
-	ajMoGnSH8kEkoqxN+KonzyDHXNZp6u0FnqqMRC+Rn+K9jiUTgRV0ZGd3OhCqMLl+YgSJAtQSvdW
-	BJVNOlrXHyhAOZ0lViDxUZmQw6Anb1bPTzlqumiu422PbnKTP33A7bTd/L+Jt95Qbf4MU+2x2ax
-	RKkXjVF0fLryfqv4UTDf7yFTZjxXoj443TYWUXr5nzHVEmYnXDMADQpBJ0QsIIA==
-X-Received: by 2002:a05:6a20:748d:b0:40a:50b4:2a4e with SMTP id adf61e73a8af0-422f467581amr6246450637.34.1797272687147;
-        Mon, 14 Dec 2026 10:24:47 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbda42asm4133066a12.16.2026.12.14.10.24.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 10:24:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvW5Wp7u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B77C91F00936;
+	Mon, 14 Dec 2026 18:25:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797272703;
+	bh=PEFyWvO57iSmcbnYnPgtgqgIcRSuyHylSQXaiZm6yF4=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=FvW5Wp7urrhxY81nbECY56k9dzH7h+/+yJAr217/DJJT6eVQJsZXKIJG4bHevSz1a
+	 0YMTgY2akqY0r2C9/ARRDBj8vPAvZMCfNguPTHjkd1bf47IvNBcDag4R+T7d5yDlVg
+	 mYBCHNLH8cqK1GAd1eUbjZR+55tCiWnhQo8Uhcrd+O8vgJ2884fgGrzJ7IO+hXHxl9
+	 gaesd5Nsl9bfsjB1g0ipVRaxBvp3OOrqlb5/PmZc70SPEEfOy6Ujy3Qm1OoBdGjSe6
+	 w//MLG/YPg5NhrU3eRfXomsIqITJNB2Ek+U8pVr1j0t+1+RMp/yiE4YrZXfqZQ9N4d
+	 EsqCBtNYXYhNg==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Richard Patel <ripatel@wii.dev>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Alexei
+ Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend
+ <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, Eduard
+ Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Donald Hunter <donald.hunter@gmail.com>,
+ Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed
+ <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, Mark Bloch
+ <mbloch@nvidia.com>, Leon Romanovsky <leon@kernel.org>, Shuah Khan
+ <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman
+ <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
+ <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei
+ <dw@davidwei.uk>, Tao Cui <cuitao@kylinos.cn>,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, "Mike Marciniszyn
+ (Meta)" <mike.marciniszyn@gmail.com>, linux-rdma@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
+Subject: Re: [PATCH net-next v2 00/15] xsk: Return UMEM chunks explicitly
+In-Reply-To: <ayAreyBHhk0UDj3O@wii.dev>
+References: <20261204162723.755897-1-bjorn@kernel.org>
+ <ayAreyBHhk0UDj3O@wii.dev>
+Date: Mon, 14 Dec 2026 19:24:59 +0100
+Message-ID: <87fqvzsosk.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -89,33 +81,44 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 2/2] selftests/damon/damos_apply_interval: handle
- early access_memory exit
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Tue, 15 Dec 2026 05:06:06 +1100
-Message-Id: <179727156615.57.16967254910521103137.b4-reply@b4>
-To: Enze Li <lienze@kylinos.cn>
-Cc: Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev, 
- linux-kselftest@vger.kernel.org, linux-mm@kvack.org, sashiko-bot@kernel.org, 
- sashiko-reviews@lists.linux.dev, shuah@kernel.org, sj@kernel.org, 
- Shuah Khan <skhan@linuxfoundation.org>, stable@vger.kernel.org
-In-Reply-To: <20261210021206.112209-3-lienze@kylinos.cn>
-References: <20261210021206.112209-1-lienze@kylinos.cn>
- <20261210021206.112209-3-lienze@kylinos.cn>
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Enze,
+Richard Patel <ripatel@wii.dev> writes:
 
-On Thu, 10 Dec 2026 10:12:06 +0800 Enze Li wrote:
+> On Fri, Dec 04, 2026 at 05:27:05PM +0100, Bj=C3=B6rn T=C3=B6pel wrote:
+>> This series transmits in copy mode; the full branch, with bnxt,
+>> zero-copy TX and the follow-up optimizations, and its numbers are at
+>> https://github.com/fb-bjorn/linux/tree/xsk-explicit-return-v2.
+>
+> Awesome, tested this on bnxt and mlx5 last week.
 
-> Skip instead of fail when any scheme has no stats collected.  An early
-> exit of the target does not mean DAMON is broken.
+Thank you! Much appreciated!=20
 
-Looks good to me.
+> Sadly, the BCM57414 bnxt NIC does not support zero-copy on your branch
+> because the P4 chip does not support bnxt_queue_mgmt_ops
+> (BNXT_SUPPORTS_QUEUE_API requires CFA_RFS_RING_TBL_IDX_V3 which my P4
+> doesn't have.)
+>
+> It should be pretty easy to add support for the older bnxt NIC too.
+> Unless you want to do this, maybe I can submit it after your series
+> lands?
 
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+Oh, noes. Right, it's Thor and later. Maybe Michael or Pavan knows if
+it's possible to work around (New FW? A more instrusive reset when a
+provider is reset?)
 
-Thanks,
-Aveline Noir
+> Funnily, the legacy copy path sped up a ton (25% faster, -25% p50
+> latency) for me because I was running bnxt in a KVM guest with PCIe
+> passthru. The "net: Keep the busy-poll timer armed" massively reduces
+> VMEXITs on Intel when busy polling (VMEXIT happens every time
+> napi_timer_start() is called on my host)
+
+Yeah, there are some nice optimizations in there. Another reason why
+we'd like the UMEM provider upstream -- optimizations benefit more users
+than XSK.
+
+I have v3 around the corner!
+
+
+Bj=C3=B6rn
