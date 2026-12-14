@@ -1,67 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283842;
-	b=XRaMtREZJIlceE+uh0cHh47vNBraZ/wOwdx59AOE3vPIGxtdnGLC02jVA9ULI6w0ZNg8
-	 Fgo9BeIo6uJ8J4NCMHUBkkVmKQ6zDrljgP7rBRPiO1qF9tFF7U1Te+KmbRa7gpvvXHQBL
-	 od33nK8sZjy8SDmesOiYiNFkiC3dCyboP9LDX9SVtvq1pO4zQSg9lSlD/KmFhk5FABkLs
-	 LmUkjpzFyBRfUmMgKwI4MSqAv00iqu12qYUbY3TiUs9CfRXPKj7L81r+z8dCXF+fQLLYg
-	 SEVhmclBsp3xbOMzqLYtdJU4eDk2sUJo8IctITeIdQr1JYV3VeJXE7FmTVhtx9Ub1Gg==
+	t=1797284247;
+	b=cZEpFTxWevI0kR3T0HYCRanYLu9uUYbwkN5FECA4PcqztFMIcFjQEI78yUusGjWAMt/O
+	 D7SXfg0rHBHHmCfdbR+JNuERv0qlqhpp9VR06oAi/j5T+9zIbW88wQY5AlcuWRFRCpYzN
+	 Ha/8yXJp5KZtvhdDPOG+CuRy1R4UhAbGZZ6BuMSYbqlepjCWH2W1s864dhAAk2gllxWXk
+	 zxx8S09IyDwoo7/eHRdy+YCbZcSFB/gLaEEnOs97JMIpmVZY9ElcynRdYwvFT9iFJIteg
+	 GNBY4KWGknd1d1irZ/k+qQDwhL/jBMpYFgE3XTu4MVvGAGm2VXOmhjD1P1HvTqLfuRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283842;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=PxNTFnSJU5Q15ZebAK0l+DNZ+rwc3K6llaE8yqq3xl4=;
-	b=4/AqPBdlt5v9SipX8iQGirZ/2mRc/yKonE8+NCZgYo5bjtVHmoGn0gfiKFF2F/fEYOf4
-	 7GCLjgIWOEEeri4tOrLSWmQUKtwLl3pyVZXnAUE6DVe5CTUUhOcbauhpt76keCqjPd5+F
-	 mGWcjRQ6QGoW9QjWUHuOxZ6mKw0q+ql9myUs/OHpizh+kc+7RlLlIu96cngUPfSTLoxzR
-	 w3Cz12GiVTIo5BKjHlUtCmfkfu7doad9uw+LKSAP2zTOziSZSAmsi00Yb5xhUYF34tSwn
-	 9PG65o9xnKgapsMspUD2KxRfy3KIj5tyhLhfF8m2JpfUYHmHAPG5mudiuK66kVh5fog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284247;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Originating-IP:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=RwKo1EMctRMS94FFA5AwaeMEPSabQwgDfCD4tEnyEcs=;
+	b=vLbCj9e6F4W4dMRlPWW71NivNtw1WJBIIeUw2eeuNlukxT/A0exemE7XqbRN8xycpU8a
+	 gMrLp3s/7YIWNlUrCzMwtrF4XUxCzAS7RtL+GYYahzmh5F9lIsU4vsUuu1hB94njo6/2z
+	 3E835YUXQyzxCpEgr2YV8KKaab+VOe8zWD4Ne0HiObwdT9RbBJJAInBSRxLowV9CRdYVK
+	 4G4qJO9aPv66KMzPpiE8wG8y/42mNVN7+1VoIdm3UXRr/93HcBWOmEMsw+A5bqd+/7IXh
+	 yLVMU2n8EZgRfiLixiqTQs5gK7NHoZBGeOc9U6tBaUw34v3eBJ6CazYPKriLkS8re2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MA9ef94P;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Jmb+c7Lo;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A60606A681;
-	Mon, 14 Dec 2026 21:30:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C015606A33B;
+	Mon, 14 Dec 2026 21:37:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C015606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MA9ef94P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78A8E1F01573;
-	Mon, 14 Dec 2026 21:30:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797283842;
-	bh=PxNTFnSJU5Q15ZebAK0l+DNZ+rwc3K6llaE8yqq3xl4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MA9ef94Px3ydJrsQ57fxPiytSWMCdhAmp2zawTgpsFqCMzHv4eP/cO5VdGy0IIAC4
-	 i9+TRs4+VoAMFPJJBoUKXMFw1Uh1XdFRTG0UiRay9c64OeKicnW8bLcBmduKflr7dv
-	 ozKybU9zsmXTtNdSLIcFZHIiNl4lUiGyLzhrTnIPuNqtxVt2Gu6DDD98sfIW3OmVhT
-	 7eHN80Qf6Ykm6Sg7Mb1g5ETVOqfQXSqgFtiDw2EXm1lVv+x5oKJOnlrE8RXsssOCFq
-	 bhyPQcSZPtA2j5sZGORg57qk1eS4a7WgVkcM7AnTBSC8oJVnp4P7xkbf4fVLTZOpx2
-	 QeqkSyJYBvl2w==
-Subject: Re: [PATCH net-next V6 RESEND 7/7] selftests: drv-net: Add PSP HW-GRO
- conformance tests
-From: netdev-bot+sashiko@kernel.org
-To: tariqt@nvidia.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, aleksandr.loktionov@intel.com, alazar@nvidia.com,
- bjorn@kernel.org, borisp@nvidia.com, cjubran@nvidia.com, cratiu@nvidia.com,
- daniel.zahka@gmail.com, dtatulea@nvidia.com, gal@nvidia.com, leon@kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-rdma@vger.kernel.org, maciej.fijalkowski@intel.com, mbloch@nvidia.com,
- narcisav.kernel@gmail.com, petrm@nvidia.com, saeedm@nvidia.com,
- shuah@kernel.org, skhan@linuxfoundation.org, horms@kernel.org,
- sdf@fomichev.me, sdf.kernel@gmail.com, willemdebruijn.kernel@gmail.com,
- witu@nvidia.com
-Date: Mon, 14 Dec 2026 21:30:40 +0000
-Message-ID: <179728384007.3136.15925157610230516590@kernel.org>
-In-Reply-To: <20261210195717.2766996-8-tariqt@nvidia.com>
-References: <20261210195717.2766996-8-tariqt@nvidia.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Jmb+c7Lo
+Received: from pps.filterd (m0528009.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEJI9jl4103704;
+	Mon, 14 Dec 2026 13:37:11 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=RwKo1EMctRMS94FFA5AwaeMEPSabQwgDfCD4t
+	EnyEcs=; b=Jmb+c7LoxugpeYfTKrh8AaE9VM8x50iaTazehGgy2/EXxBILp88qT
+	FT4X0xJBU/0ffB/F0w13X+wFHWVy4suYB6vzCMWfMHRCe1dLCQPLNxD/qeu2xFlT
+	8tB6cbz6k+piUDdCeZKauAFVUQgLdctlENehBdbmvpLfuPPew/hcvtlaEKgDknyk
+	Qn7Ce5DoWnRwy/9f540XfrsXfw+W6J0EOZL5DBOZKVEp/eNfqw39wvUu0jvqWdJX
+	9pN1LFW67Q7KbmCKQ+g5sLrM7A946hLt+TZ9fWcX7kanPG/yv/SypmmJvVQ5nC2/
+	kUUcZMrf5tC7os0Jr8Npa4/z/4/xYJNoQ==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jhrw7rycb-11
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Mon, 14 Dec 2026 13:37:11 -0800 (PST)
+Received: from localhost (2620:10d:c085:208::f) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Mon, 14 Dec
+ 2026 21:37:09 +0000
+Date: Mon, 14 Dec 2026 13:37:08 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: <netdev-bot+sashiko@kernel.org>
+CC: <sgarzare@redhat.com>, <shuah@kernel.org>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kselftest@vger.kernel.org>, <davem@davemloft.net>,
+        <edumazet@kernel.org>, <kuba@kernel.org>, <pabeni@redhat.com>,
+        <willemb@google.com>
+Subject: Re: [PATCH net-next 2/3] selftests/vsock: use virtme-ng's ssh server
+ on virtme-ng >= 1.41
+Message-ID: <ayBhhEffNuKzQGMA@devvm29614.prn0.facebook.com>
+References: <20261207-vsock-vmtest-vng-v1-2-8eea9c753c97@meta.com>
+ <179678289576.3148.12603756712028540705@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -71,380 +79,260 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179678289576.3148.12603756712028540705@kernel.org>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA4NSBTYWx0ZWRfX4ZtHHWHAaEC0
+ 5qqmZOLcRf9po0rMBV1cdEMBe5lw5VaI99zEKxk2GfmHMf3VweuIeO23LObt1mdsLSl41gIMEKe
+ RYJ7Dmz6jlRS+D3N/s9Gyoy/B2NoZn3mJXZhuwy/ED2rTAKO/Q6ar54ZP4S2nH1vM/bWyakjeV8
+ 0tnbZJFf3LzgUELoP3M6yJZKs6fjO4Hz2lhbNNxZDs2JRAXDLMlQuMY4A9lXlzjhDlNwpfqEjde
+ YRL1g9VUHfHCWBh1N/lii3XYNF/YcEddxeO40W+JJa6ojdIx3y7sz7LYhlo2vSK+n4cpqEB1qby
+ 5cZgFErnbJ6S8ytuU1XQ22ZC4iyoa/in0FZEt6PSPN/GWN6Eo3tcRjUVT3j3fOKOhUTZtEwQe1y
+ lr0FVz0VA8CcSD8BErfN25hk2mT9ZjYNWKkMtt7e2miRrTcrYsuoYHfmR4zjgTQ/levvmccxenj
+ F4sUedGNn4Y4NPJ6fVQ==
+X-Authority-Analysis: v=2.4 cv=PqkG/AM3 c=1 sm=1 tr=0 ts=6b206187 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=U_y8lYiYyhHBU5rMqhb2:22 a=NEAV23lmAAAA:8
+ a=VwQbUJbxAAAA:8 a=2glFwgaw5mqKOu2lAeQA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: fygZiOXw_nvBAbCI14_JVe5mKi7XONr4
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA4NSBTYWx0ZWRfX/wBR3QtYyr1u
+ tWSnXl4a6ZroZPaMMh4NrugVtff7Z2QMpmg6EE0pXkw2hj1Iapf9TgbnwTxX0glR/wbTrNcwWQ7
+ xH3HlQ9oUJpJctPphJnAgeHbH7hd9fk=
+X-Proofpoint-ORIG-GUID: fygZiOXw_nvBAbCI14_JVe5mKi7XONr4
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_05,2026-12-14_01,2025-10-01_01
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+On Wed, Dec 09, 2026 at 02:21:35AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 2 · Low: 2
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] vm_start() now runs the real VM launch as `HOME="${vng_home}"
+>   ${ns_exec} vng --run ...` (line 528).
+> - [Medium] The new use_vng_ssh() gate (`!
+> - [Low] The commit message says only that the script now uses "--ssh
+>   --ssh-tcp" and a separate slirp network on vng >= 1.41.
+> - [Low] The patch fixes a user-visible breakage: with virtme-ng >= 1.41,
+>   no sshd starts in the guest and every VM-based vsock selftest times…
+> 
+> --
+> 
+> selftests/vsock: use virtme-ng's ssh server on virtme-ng >= 1.41
+> 
+> With virtme-ng 1.41 or later, vmtest.sh now uses virtme-ng's own
+> "--ssh --ssh-tcp" support, because 1.41 changed the private virtme_ssh_*
+> cmdline variables the script relied on. On that path the vsock_test
+> control port gets its own slirp netdev. Older virtme-ng versions keep the
+> existing manual netdev and cmdline setup.
+> 
+> > diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
+> > index 46232c883f439..ecc1206608615 100755
+> > --- a/tools/testing/selftests/vsock/vmtest.sh
+> > +++ b/tools/testing/selftests/vsock/vmtest.sh
+> > @@ -29,12 +29,8 @@ readonly WAIT_QEMU=5
+> >  readonly PIDFILE_TEMPLATE=/tmp/vsock_vmtest_XXXX.pid
+> >  declare -A PIDFILES
+> >  
+> > -# virtme-ng offers a netdev for ssh when using "--ssh", but we also need a
+> > -# control port forwarded for vsock_test.  Because virtme-ng doesn't support
+> > -# adding an additional port to forward to the device created from "--ssh" and
+> > -# virtme-init mistakenly sets identical IPs to the ssh device and additional
+> > -# devices, we instead opt out of using --ssh, add the device manually, and also
+> > -# add the kernel cmdline options that virtme-init uses to setup the interface.
+> > +# virtme-ng < 1.41 only: "--ssh" cannot coexist with the vsock_test port
+> > +# forward (see use_vng_ssh()), so set up the netdev and ssh cmdline by hand.
+> >  readonly QEMU_TEST_PORT_FWD="hostfwd=tcp::${TEST_HOST_PORT}-:${TEST_GUEST_PORT}"
+> >  readonly QEMU_SSH_PORT_FWD="hostfwd=tcp::${SSH_HOST_PORT}-:${SSH_GUEST_PORT}"
+> >  readonly KERNEL_CMDLINE="\
+> 
+> [Severity: Low]
+> This fixes a user-visible selftest breakage. Should it carry a Fixes: tag?
+> 
+> The manual ssh setup in KERNEL_CMDLINE and the hand-built hostfwd netdev
+> both come from the original vmtest.sh. That cmdline setup is:
+> 
+> 	virtme.ssh virtme_ssh_channel=tcp virtme_ssh_user=$USER \
+> 
+> The commit that added them is:
+> 
+> Fixes: a4a65c6fe08b ("selftests/vsock: add initial vmtest.sh for vsock")
+> 
+> Without a Fixes: or stable tag, stable trees that ship vmtest.sh will not
+> pick this up. On hosts with virtme-ng >= 1.41 the selftest there will keep
+> timing out.
+> 
+> A backport would also need the vng_version() helper from earlier in this
+> series.
+> 
+> [ ... ]
+> 
+> > @@ -350,6 +346,14 @@ vng_version() {
+> >  	vng --version | awk '{print $2}'
+> >  }
+> >  
+> > +# Before virtme-ng 1.41, "--ssh" added a netdev that virtme-init gave the same
+> > +# IP as the vsock_test netdev.  1.41 attaches the ssh forward to the "--network
+> > +# user" netdev instead, and changes the virtme_ssh_* cmdline that the manual
+> > +# setup uses.  See https://github.com/arighi/virtme-ng/pull/441.
+> > +use_vng_ssh() {
+> > +	! version_lt "$(vng_version)" "1.41"
+> > +}
+> 
+> [Severity: Medium]
+> Can this check pick the wrong ssh setup when the virtme-ng version string
+> has a suffix?
+> 
+> version_lt() splits only on '.' and compares the fields with -lt inside
+> [[ ]]:
+> 
+> version_lt() {
+> 	local -a a=(${1//./ })
+> 	local -a b=(${2//./ })
+> 	...
+> 	elif [[ "${a[1]}" -lt "${b[1]}" ]]; then
+> 		return 0
+> 	fi
+> 
+> Inside [[ ]], bash evaluates those operands as arithmetic expressions.
+> 
+> Take a git build that reports something like 1.40+5.gabcdef. Here a[1] is
+> "40+5", which evaluates to 45. use_vng_ssh() then returns true, and the
+> "--network user --ssh --ssh-tcp" path is used even on a build that does
+> not have virtme-ng PR 441.
+> 
+> The reverse also happens. A minor field such as "41-3-gabc" evaluates to
+> 38, so a 1.41-based build goes down the legacy virtme_ssh_* cmdline path.
+> 
+> Either way the guest has no reachable sshd, and vm_wait_for_ssh() times
+> out.
+> 
+> The setsid check in vng_dry_run() already uses this parsing, but a wrong
+> answer there did no harm. Here it picks the whole netdev and ssh setup.
+> The follow-up commit "selftests/vsock: use virtme-ng's ssh client on
+> virtme-ng >= 1.41" also routes vm_ssh() and setup_home() through
+> use_vng_ssh().
+> 
+> Would comparing only the leading digits of each field avoid this?
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 3
+Fair enough, will fix.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+pw-bot: cr
 
-- [Medium] selftests: drv-net: psp_gro.py lacks HW PSP decap capability
-  check
-- [Medium] selftests: drv-net: psp.py fails to disable remote LRO before
-  psp_responder
-- [Low] The commit message says the PSP-specific tests "check that GRO
-  doesn't merge packets across PSP versions, SPIs, encryption-status".
-- [Low] _psp_variants() in tools/testing/selftests/drivers/net/psp_gro.py
-  excludes only ip_v6ext_same and ip_v6ext_diff.
-- [Low] selftests: drv-net: psp_gro.py 236 HW-GRO cases risk 900s timeout
+> [ ... ]
+> 
+> > @@ -476,9 +486,27 @@ vm_start() {
+> >  		logfile=/dev/stdout
+> >  	fi
+> >  
+> > +	if use_vng_ssh; then
+> > +		# Let virtme-ng set up ssh and its 10.0.2.0/24 netdev, and give
+> > +		# the vsock_test control port a separate slirp network.
+> > +		vng_home="${TEST_HOME}"
+> > +		vng_opts=(--network user --ssh "${SSH_HOST_PORT}" --ssh-tcp
+> > +			  --rwdir="${TEST_HOME}")
+> > +
+> > +		netdev="user,id=test,net=${test_net}"
+> > +		netdev+=",host=${test_net_host},dhcpstart=${test_net_guest}"
+> > +		netdev+=",hostfwd=tcp:127.0.0.1:${TEST_HOST_PORT}"
+> > +		netdev+="-${test_net_guest}:${TEST_GUEST_PORT}"
+> 
+> [Severity: Low]
+> This isn't a bug, but the commit message only describes switching to
+> "--ssh --ssh-tcp" and giving the control port its own slirp network.
+> Three other behaviour changes in this block are not mentioned in the
+> commit message or in a comment:
+> 
+>   - vng now runs with HOME set to TEST_HOME. This changes which vng
+>     config, caches and Python user site vng uses.
+>   - --rwdir="${TEST_HOME}" is added.
+>   - The vsock_test control port forward now listens only on 127.0.0.1.
+>     QEMU_TEST_PORT_FWD (hostfwd=tcp::${TEST_HOST_PORT}-:...) listened
+>     on all addresses.
+> 
+> The HOME override looks like it is there so that virtme-init installs
+> TEST_HOME/.ssh/id_*.pub into the guest. The follow-up "use virtme-ng's ssh
+> client" commit suggests this, but this patch does not say so.
+> 
+> In-tree callers connect to 127.0.0.1, so the loopback-only forward does
+> not break anything today.
+> 
+> Could the commit message or a comment explain why these changes are
+> needed?
+> 
+> > +	else
+> > +		vng_home="${HOME}"
+> > +		vng_opts=(--append "${KERNEL_CMDLINE}")
+> > +		netdev="user,id=test,${QEMU_TEST_PORT_FWD}"
+> > +		netdev+=",${QEMU_SSH_PORT_FWD}"
+> > +	fi
+> 
+> [ ... ]
+> 
+> > @@ -497,7 +525,7 @@ vm_start() {
+> >  		ns_exec="ip netns exec ${ns}"
+> >  	fi
+> >  
+> > -	${ns_exec} vng \
+> > +	HOME="${vng_home}" ${ns_exec} vng \
+> >  		--run \
+> 
+> [Severity: Medium]
+> The real vng launch now runs under a different HOME than the checks just
+> before it. Can that make the VM start fail on some hosts?
+> 
+> On virtme-ng >= 1.41, vng_home is the new mktemp TEST_HOME, which holds
+> only .ssh and vsock_test. Two sets of checks still run with the caller's
+> HOME:
+> 
+>   - vng_version(), called from check_vng() and use_vng_ssh()
+>   - the kernel detection in vng_dry_run():
+> 
+> vng_dry_run() {
+> 	...
+> 	if version_lt "$(vng_version)" "1.41"; then
+> 		setsid -w vng --run "$@" --dry-run &>/dev/null
+> 	else
+> 		vng --run "$@" --dry-run &>/dev/null
+> 	fi
+> }
+> 
+> Python works out the per-user site-packages directory
+> (~/.local/lib/pythonX.Y/site-packages) from HOME, and vng reads
+> ~/.config/virtme-ng from HOME.
+> 
+> Suppose virtme-ng was installed with pip install --user. vng is still
+> found through PATH, so the version check and the dry run pass. The real
+> vng --run, with HOME=/tmp/vmtest_home_XXXX, cannot import its package and
+> exits at once.
+> 
+> The output goes to /dev/null unless VERBOSE is set. The user would see a
+> missing pidfile or a guest ssh timeout, which is the same symptom this
+> patch is fixing.
+> 
+> The same split applies to defaults in ~/.config/virtme-ng/virtme-ng.conf:
+> the dry run applies them and the real run does not.
+> 
+> The follow-up commit "selftests/vsock: use virtme-ng's ssh client on
+> virtme-ng >= 1.41" uses the same HOME="${TEST_HOME}" pattern in vm_ssh(),
+> so the mismatch is still there at the end of the series.
+> 
+> There is also a smaller change on the legacy (< 1.41) path, which now
+> passes HOME="${HOME}" explicitly. If HOME is unset in the caller's
+> environment, does vng now get HOME=""? Python's expanduser() would then
+> turn ~ into "" instead of looking up the passwd entry.
 
---
 
-selftests: drv-net: Add PSP HW-GRO conformance tests
+Will fix.
 
-This adds psp_gro.py. It runs the existing gro binary in PSP mode with rx
-associations taken from a real PSP device, so the HW has to decrypt,
-decapsulate and coalesce the frames. It also adds PSP-specific cases for
-SPI, version and clear text mixing, and makes init_psp_dev() disable LRO
-before enabling PSP.
-
-> diff --git a/tools/testing/selftests/drivers/net/psp_gro.py b/tools/testing/selftests/drivers/net/psp_gro.py
-> new file mode 100755
-> index 0000000000000..8d0e2b4b4889a
-> --- /dev/null
-> +++ b/tools/testing/selftests/drivers/net/psp_gro.py
-> @@ -0,0 +1,130 @@
-
-[ ... ]
-
-> +All GRO conformance tests which could run with PSP are included.
-> +"""
-
-[ ... ]
-
-> +def _psp_variants():
-> +    """PSP versions x GRO conformance cases which apply to PSP."""
-> +    for ver in range(4):
-> +        for proto, test_name in gro_variants():
-> +            if proto not in ("ipv4", "ipv6"):
-> +                continue
-> +            # IPv6 ext headers aren't supported by gro in PSP mode, and PSP
-> +            # doesn't really use them anyway.
-> +            if test_name in ("ip_v6ext_same", "ip_v6ext_diff"):
-> +                continue
-
-[Severity: Low]
-Will this fit in the 900 second timeout from drivers/net/settings?
-
-_psp_variants() crosses the IPv4/IPv6 gro cases with four PSP
-versions. That gives 228 cases, plus 8 PSP-specific ones, all in a
-single TEST_PROGS entry. gro.py was split into gro_sw.py, gro_hw.py
-and gro_lro.py because about 318 cases took 12m30s on mlx5 with a
-debug kernel. gro_hw.py alone is around 110 cases today.
-
-Each executed case here also costs more than a gro_hw.py case,
-because ksft_run() flushes the defers after every case:
-
-- gro_lib._setup() enables rx-gro-hw and the defer disables it again.
-  On mlx5, where it is off by default, each toggle goes through
-  mlx5e_safe_switch_params() with a channel reset.
-- On a device where PSP starts out disabled, init_psp_dev() takes the
-  cap != ena branch every time, because the previous case's defer
-  restored psp-versions-ena. So it runs ethtool -k, possibly toggles
-  LRO, and enables and then disables PSP. That creates and destroys
-  the steering tables through accel_psp_fs_create() and
-  accel_psp_fs_destroy().
-- _psp_args() opens a loopback connection and allocates a new SPI
-  via rx_assoc for every case.
-- run_test() still allows up to 6 attempts, each with a 3 second
-  receive timeout.
-
-On top of that, _setup() calls init_psp_dev() before
-require_version(). The v2 and v3 cases on a device that only
-supports v0 and v1 therefore still pay for the ethtool call and the
-PSP enable/disable cycle before they are skipped.
-
-On a NIC that supports all four versions, or with a debug kernel,
-this seems likely to exceed the limit. Could require_version() be
-checked before init_psp_dev()? And could the program be split, for
-example per PSP version, the same way gro.py was?
-
-[Severity: Low]
-Should ip_frag4 be excluded here as well?
-
-In gro.c, send_fragment4() sets DF and MF on the second frame:
-
-    iph->frag_off = htons(0x6000); // DF = 1, MF = 1
-
-The IPv4 branch of psp_encapsulate() only rewrites tot_len, protocol and
-check, so frag_off stays on the shared outer header:
-
-    iph->tot_len = htons(ntohs(iph->tot_len) + PSP_ENCAP_LEN);
-    iph->protocol = IPPROTO_UDP;
-    iph->check = 0;
-
-So the frame on the wire is an IPv4 first fragment carrying UDP/PSP.
-ip_frag6 is different: its fragment header ends up inside the PSP payload,
-so the outer IPv6 packet is not fragmented.
-
-Some PSP NICs may not decrypt IP fragments, since PSP expects reassembly
-before decryption. On those, this frame reaches the host still as UDP.
-setup_sock_filter() only accepts IPPROTO_TCP, so the tap drops the frame
-and check_recv_pkts() sees one segment instead of two.
-
-On such hardware, would the v0..v3 _ipv4_ip_frag4 cases fail after all
-retries even though HW-GRO works correctly? This depends on the device,
-and mlx5 may well decrypt these frames. Still, it seems to conflict with
-the "could run with PSP" statement in the module docstring.
-
-> +            yield KsftNamedVariant(f"v{ver}_{proto}_{test_name}",
-> +                                   ver, proto, test_name)
-
-[ ... ]
-
-> +@ksft_variants(_ip_variants())
-> +def test_psp_ver_diff(cfg, protocol):
-> +    """Frames from different PSP versions are decapsulated, not coalesced."""
-> +    _run(cfg, "psp_ver_diff", protocol, [0, 1])
-
-[Severity: Low]
-Does this test actually check non-coalescing across PSP versions? The
-commit message says:
-
-    Additional PSP-specific tests are defined to check that GRO doesn't
-    merge packets across PSP versions, SPIs, encryption-status, etc.
-
-_psp_args() calls _psp_assoc() once per version. Each call creates a new
-rx_assoc, so the two SPIs always differ. The comment above
-send_psp_assoc_switch() in gro.c says the same thing:
-
-    /* PSP packets don't coalesce across associations. Two RX associations
-     * always have distinct SPIs, so the SPI mismatch alone terminates the
-     * session; psp_ver_diff additionally checks that frames of two PSP
-     * versions, decapsulated by separate steering rules, interleave on one
-     * flow without merging. It cannot isolate the version comparison.
-     */
-
-So HW-GRO that ignores the PSP version but compares SPIs would still pass
-psp_ver_diff. The only extra coverage over psp_spi_diff is that frames of
-both versions get decapsulated on one flow.
-
-Could the commit message, and maybe the test name or docstring, say that
-the version comparison is not isolated?
-
-A smaller wording point: the commit message says "The sender crafts and
-encrypts packets in software". _psp_variants() iterates range(4), which
-includes the AES-GMAC versions 2 and 3. For those versions, psp_crypt()
-does:
-
-    uint8_t *crypt_data = psp_version_is_gmac(assoc->version) ? NULL : data;
-
-so those frames are only authenticated, not encrypted.
-
-[ ... ]
-
-> @@ -0,0 +1,130 @@
-> +#!/usr/bin/env python3
-> +# SPDX-License-Identifier: GPL-2.0
-> +
-> +"""
-> +PSP HW GRO conformance tests.
-> +
-> +This reuses the gro binary in PSP mode:
-> +The sender crafts encapsulated & SW-encrypted PSP packets with receiver's PSP
-> +rx-assoc, and the receiver's device decrypts and decapsulates the packets
-> +before an AF_PACKET tap gets to analyze them.
-> +
-> +All GRO conformance tests which could run with PSP are included.
-> +"""
-> +
-> +from gro_lib import gro_variants, run_test
-> +from psp_lib import init_psp_dev, make_lo_conn, require_version
-> +
-> +from lib.py import ksft_run, ksft_exit
-> +from lib.py import ksft_variants, KsftNamedVariant
-> +from lib.py import NetDrvEpEnv, PSPFamily
-> +from lib.py import defer
-> +
-> +
-> +def _psp_variants():
-> +    """PSP versions x GRO conformance cases which apply to PSP."""
-> +    for ver in range(4):
-> +        for proto, test_name in gro_variants():
-> +            if proto not in ("ipv4", "ipv6"):
-> +                continue
-> +            # IPv6 ext headers aren't supported by gro in PSP mode, and PSP
-> +            # doesn't really use them anyway.
-> +            if test_name in ("ip_v6ext_same", "ip_v6ext_diff"):
-> +                continue
-> +            yield KsftNamedVariant(f"v{ver}_{proto}_{test_name}",
-> +                                   ver, proto, test_name)
-> +
-> +
-> +def _ip_variants():
-> +    """IPv4/IPv6."""
-> +    for proto in ("ipv4", "ipv6"):
-> +        yield KsftNamedVariant(proto, proto)
-> +
-> +
-> +def _psp_assoc(cfg, version=0):
-> +    """Creates a PSP rx-assoc on the device under test, returns its key."""
-> +    # Loopback conn receives no traffic, exists solely to own the rx assoc.
-> +    # rx-assoc requires an established socket.
-> +    conn = make_lo_conn()
-> +    s = conn.__enter__()
-> +    defer(conn.__exit__, None, None, None)
-> +    return cfg.pspnl.rx_assoc({"version": version, "dev-id": cfg.psp_dev_id,
-> +                               "sock-fd": s.fileno()})['rx-key']
-> +
-> +
-> +def _setup(cfg, version):
-> +    """Enables PSP on the device under test."""
-> +    cfg.require_nsim(nsim_test=False)
-> +    init_psp_dev(cfg)
-> +    require_version(cfg, version)
-> +
-> +
-> +def _psp_args(cfg, versions):
-> +    """Produces PSP associations as gro binary --psp-assoc arguments."""
-> +    keys = [_psp_assoc(cfg, ver) for ver in versions]
-> +    return [f"--psp-assoc {ver},{key['spi']:x},{key['key'].hex()}"
-> +            for ver, key in zip(versions, keys)]
-> +
-> +
-> +def _run(cfg, test_name, protocol, versions):
-> +    """Sets up, associates and runs one gro test case under PSP + HW GRO."""
-> +    _setup(cfg, max(versions))
-> +
-> +    run_test(cfg, "hw", protocol, test_name,
-> +             common_args=_psp_args(cfg, versions))
-> +
-> +
-> +@ksft_variants(_psp_variants())
-> +def test_psp_gro(cfg, version, protocol, test_name):
-> +    """Runs one gro conformance case with PSP encapsulation."""
-> +    _run(cfg, test_name, protocol, [version])
-> +
-> +
-> +# PSP-specific GRO tests
-> +
-> +@ksft_variants(_ip_variants())
-> +def test_psp_spi_diff(cfg, protocol):
-> +    """Frames from two different SPIs must not coalesce."""
-> +    _run(cfg, "psp_spi_diff", protocol, [0, 0])
-> +
-> +
-> +@ksft_variants(_ip_variants())
-> +def test_psp_ver_diff(cfg, protocol):
-> +    """Frames from different PSP versions are decapsulated, not coalesced."""
-> +    _run(cfg, "psp_ver_diff", protocol, [0, 1])
-> +
-> +
-> +@ksft_variants(_ip_variants())
-> +def test_psp_mixed(cfg, protocol):
-> +    """A PSP frame must not coalesce with a clear text one."""
-> +    _run(cfg, "psp_mixed", protocol, [0])
-> +
-> +
-> +@ksft_variants(_ip_variants())
-> +def test_psp_after_reconfig(cfg, protocol):
-> +    """Verifies that decap still works after PSP off + on."""
-> +    _setup(cfg, 0)
-> +
-> +    cap = cfg.psp_info['psp-versions-cap']
-> +    defer(cfg.pspnl.dev_set, {'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
-> +    cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': []})
-> +    cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
-> +
-> +    run_test(cfg, "hw", protocol, "data_same",
-> +             common_args=_psp_args(cfg, [0]))
-> +
-> +
-> +def main() -> None:
-> +    """ Ksft boiler plate main """
-> +
-> +    with NetDrvEpEnv(__file__) as cfg:
-> +        cfg.pspnl = PSPFamily()
-> +
-> +        ksft_run(cases=[test_psp_gro, test_psp_spi_diff, test_psp_ver_diff,
-> +                        test_psp_mixed, test_psp_after_reconfig],
-> +                 args=(cfg, ))
-> +    ksft_exit()
-> +
-> +
-> +if __name__ == "__main__":
-> +    main()
-
-[Severity: Medium]
-What happens on a PSP device that advertises rx-gro-hw but doesn't
-decapsulate PSP in HW?
-
-On mlx5, the PSP device is registered and NETIF_F_GRO_HW is
-advertised independently of the reformat_del_psp_transport firmware
-capability. When that capability is missing, accel_psp_fs_rx_create()
-skips the decap table:
-
-    /* Without HW decap, all PSP packets are decapsulated in SW. */
-    if (decap) {
-
-The decrypted frames are then steered to the UDP TIRs and decapsulated
-in software by mlx5e_psp_offload_handle_rx_skb() via psp_dev_rcv().
-They never go through SHAMPO, so the AF_PACKET tap in the gro
-receiver sees them uncoalesced.
-
-_setup() only checks require_nsim(), init_psp_dev() and
-require_version(), and gro_lib._setup() in hw mode only checks that
-rx-gro-hw can be enabled. Neither the PSP netlink family nor ethtool
-tells user space whether the device decapsulates PSP in HW, so
-nothing here skips. check_recv_pkts() then fails with "incorrect
-number of packets" on every coalescing case in test_psp_gro() and
-test_psp_after_reconfig(), each one after all the retries.
-
-psp_gro.py is now part of TEST_PROGS. Doesn't that turn the
-drivers/net run into hard failures on such NICs rather than skips?
-Is there something the test could check to skip on these devices, or
-does this need a new capability exposed through the PSP family?
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/drivers/net/psp_lib.py b/tools/testing/selftests/drivers/net/psp_lib.py
-> --- a/tools/testing/selftests/drivers/net/psp_lib.py
-> +++ b/tools/testing/selftests/drivers/net/psp_lib.py
-> @@ -65,6 +65,11 @@ def init_psp_dev(cfg, use_psp_ifindex=False):
->      cap = cfg.psp_info['psp-versions-cap']
->      ena = cfg.psp_info['psp-versions-ena']
->      if cap != ena:
-> +        # Devices decapsulating PSP in HW may not support LRO. Disable LRO
-> +        # before enabling PSP, so that LRO is restored after PSP is disabled.
-> +        ifname = cfg.psp_ifname if use_psp_ifindex else cfg.ifname
-> +        feat = ethtool(f"-k {ifname}", json=True)[0]
-> +        set_ethtool_feat(ifname, feat, {"large-receive-offload": False})
->          cfg.pspnl.dev_set({'id': cfg.psp_dev_id, 'psp-versions-ena': cap})
->          defer(cfg.pspnl.dev_set, {'id': cfg.psp_dev_id,
->                                    'psp-versions-ena': ena})
-
-[Severity: Medium]
-The commit message says this also benefits psp.py. What about the
-remote side?
-
-main() in psp.py starts psp_responder on cfg.remote before any case
-runs, then waits for it in wait_port_listen(). psp_responder's main()
-enables PSP on the remote device before it starts listening:
-
-    if (devid >= 0 && ver_ena != ver_cap) {
-        ret = psp_dev_set_ena(ys, devid, ver_cap);
-        if (ret)
-            goto err_close;
-    }
-
-Nothing disables LRO on cfg.remote_ifname beforehand. With the mlx5
-change earlier in this series, accel_psp_fs_create() refuses to
-enable PSP with -EBUSY and "PSP is incompatible with LRO" when HW
-decap is supported and NETIF_F_LRO is set.
-
-Take a setup where the remote NIC is also a PSP-capable mlx5 with
-LRO on. psp_responder exits through err_close without listening,
-wait_port_listen() times out, and psp.py fails before a single case
-has run. The LRO change in init_psp_dev() only helps the local side.
-
-Should psp.py also turn off LRO on cfg.remote_ifname, and restore it
-afterwards, before launching psp_responder? Or would it be better for
-psp_responder to handle this itself?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210195717.2766996-1-tariqt%40nvidia.com
+Best,
+Bobby
