@@ -1,62 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797273983;
-	b=Im4NKtKzaV8ruE53LJHvVu2bQAYZV0LYheo2/qrD2ZKyZgY19UQo5HmISxAeoY6YbyS0
-	 Usm/zx8BOF88HsfEThCT6rV4YXt3v07FrwqDa6b7tcXV1JMt04L8knqmgP56Ky6yuRAnx
-	 NmAcTgHKm6NWx1OSaED6lCp2wFuTl3neoFHQ5PY3Vx9aIIc+8JVDH74/1gya/uVjp0fZb
-	 MpO2eSMO4vINV5N8Dm83Ay0gvMax5r4i9evflXrCdLcG9s2jGtFKXnwjsDDe7z+q0Ntwr
-	 OatQ60SpyWz0jAR+PGm4Hoo3gBX5svmzoW6PL0MR+P4G+9Lo45wPFictXSKFdiuuFYw==
+	t=1797274081;
+	b=V7+IqKHMZF5G9WUV5vfWnWeOgrJ4pGMH3a6ajC6qwh4k2jsp90bBTmBzsZgc1h0M2E06
+	 Ua+GALPNIqqYRC4Ur1mzlcq8401HFE/ruUmQ7Djnvs3Zaccvn+U5gJ4UkgnfgRr31kzp2
+	 +4VL2HI7KclaOXq9LyD30xGVuYdWlpSUUUS4KaIR9rD7DQj0kVorqxeYB+diDah2+Npft
+	 bhQzCUF7STB/JpR/JhQ9JND7cj4XjgxOe1/AERD8px1PYnEhLaEHxcoxB7kV9EcchO5ic
+	 +6ZTVN6BsKuNtw6FR93Moc+b6hRBNWmudqa4UGqBwupKelUuQKKrnlJsCTMRdc8xxog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797273983;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=VGqyyiPqfpOqOp+wXPGqtvPqz34UnjvYtX0djcSpjaMXVJ6Z1njICNxSjG1FokrosowH
-	 2GBYoP0TgP4CJzyklixFuPs550JVO8AvRoz1pELZWBAHDVBhXn9QqbsXj9Qzt/hxT1SWS
-	 HisLfakY7GzgEW4MmwQzfZ2DrIdHRxYCvIVpCyeSxLrKLT4CLB0kL+nhIwG1xvhHHbD5p
-	 xI/5fRaky9lD2KmbpsE1oZAx2HrlF4VnG1ZnX8AUqViOIuOLkKbYQh/1ieE2cccl4qnoW
-	 oV4BbSCz+kHgg9kjMwgOdoCnBMkn3THnrwFHyO49LR4JztCOcO7UkBFGGyri601SN8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274081;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=qtw9UUg37x/iLO1kX3OrnRVgi4+FSOIZPGDt5VpNf6Y=;
+	b=oxlUMVLLd9z2Rn1I1ftGpKCc4OUXymLey/U+AJLM5SJ1yu6LNITM0iBEpdvJmeOstXjJ
+	 qXuk/puNzYPCoCO9phqMI3tzqltFJnu37oLQ6buThRyXy2eDCPoMmu/qI6WymSp0MVxwX
+	 mEnYqLQVsi5YcqlEFx4YyvhoIzF/0osT0a7rATA5meocAdFZVpAdwzhKkClJwyz4O934M
+	 g8ZGNb2xGiPQWeRnxgOSIcsrUKUAPU2TPSDBe17WwhTiuLgiCcjNL8XBJ/CvwpLTowq5T
+	 KTRijvky0oLQDKHr0nyk6LA/Vc9w6W8PLJMwF4VpNJ8vledckQkN7ZjONaRRHcwKfGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsmEYN8m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8sQvYWa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5132C606A31D;
-	Mon, 14 Dec 2026 18:46:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51427606A31D;
+	Mon, 14 Dec 2026 18:48:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsmEYN8m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 760F11F0156B;
-	Mon, 14 Dec 2026 18:46:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8sQvYWa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 636091F01565;
+	Mon, 14 Dec 2026 18:47:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797273983;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nsmEYN8mNKJOEwkArySHj3z2zgVOI/Bl3NngvZB+Pi8dQMzv5m4ZFRvSxsKyc/SL3
-	 Au9oVsxkXVPUKDiZgzs3cRlZYdMqP+Zcs+J/Vib5FV+O/FreFq3bPRxcWwFBH2Sq1b
-	 zO6f58OlgAhteb53BNGbdH1o3ymt9rqJs6C3HaDxjfqiea2IYaV6dG+YbBTa33+Nvy
-	 6ZDCBxqph3vSq/TXff+f/K4JjWF74aQPagC1RV2i/lXpPiCDxMnO5V0y0aY8T++eYO
-	 cr6nxWF/lSOjBQZs/OFE7oYJH4JbSRiKrwkH7cicZJ8DzwITKyI49ZhRoZU8zJoUw4
-	 LEN0RtosANiAg==
-From: netdev-bot+sinfo@kernel.org
-To: Tobias Wiesing <tobias@hueske.digital>
-Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
- Kuniyuki Iwashima <kuniyu@google.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net 0/2] tcp: TSecr of ACKs sent by a request socket
-Date: Mon, 14 Dec 2026 18:46:22 +0000
-Message-ID: <179727398202.3294.6896413585056627462@kernel.org>
-In-Reply-To: <20261214-tsecr-reqsk-ack-v1-0-de83533e284d@hueske.digital>
-References: <20261214-tsecr-reqsk-ack-v1-0-de83533e284d@hueske.digital>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1797274080;
+	bh=qtw9UUg37x/iLO1kX3OrnRVgi4+FSOIZPGDt5VpNf6Y=;
+	h=From:Subject:Date:To:Cc;
+	b=n8sQvYWa5Pc+xSVaTxdy3pnMo8TEiTjuWXuRROTybSW3mG7y/WgFt5CXln1MbrSV/
+	 2z30QXGMGSFQFll5sMYePbCn7SYZc5fulmRMWnswIr3ErW7/HCbyXAT+xK2r/djBDS
+	 YJLavbeE8SiBOg69uxCEWqQBOg/RN837c1A25fKt5oFIqKwkIXxf8aJHyFH/wX2r3q
+	 Ln1UwFGuKdqrt9tEc+VRzk2c10TYDf0UD3YwvKE+MVugoavy7rAsxK9F+2iRlTKWRu
+	 7tjGW/Hgpzhp5vDrHrRA718kOD7a31hGZEL3G04T2l9i6noW3F7yFbACbex1lZMfcR
+	 E9ZCMlAAyYCjg==
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Subject: [PATCH net-next 00/13] mptcp: misc non-urgent fixes for v7.5
+Date: Mon, 14 Dec 2026 19:47:10 +0100
+Message-Id: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,22 +53,114 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWNQQrCMBBFr1Jm7YAJmopXERcx/dYROi2ZVAqld
+ zcqLv7i8eD9lQxZYHRuVsp4icmoFdyuofSI2oOlq0x+74Pz7sCKUrcUHqaSJh7EEuuoPOceWvg
+ uC4xbPjI652Nwp9giUM1NGV9Zaxf6V+j6Mzbfnkjl80Tb9gboYjswlgAAAA==
+X-Change-ID: 20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-ed12a618a7e6
+To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Florian Westphal <fw@strlen.de>
+Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
+ Josef Bacik <josef@toxicpanda.com>, Shuah Khan <shuah@kernel.org>, 
+ linux-kselftest@vger.kernel.org, Lin Lei <llleigoing@gmail.com>, 
+ Zqiang <qiang.zhang@linux.dev>, Geliang Tang <geliang@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3629; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=j27Y1Jxr4+fkXypy2FK/u1vllVyEJ3GF+kHD5B52kn8=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIVLC/8T14ROX3x8ikrz2usudgRGF956fuJrgy7jOZH1
+ 2YYqUn5dJSyMIhxMciKKbJIt0Xmz3xexVvi5WcBM4eVCWQIAxenAEwkfQ8jw7+MJ1wivqYigu4/
+ 85ZMeHteQ/RMcdPlpffex2/oW9jboMPIcK1E+MZzjwkVdT8sVL88iz50b1cne0od+87VSfVzDW/
+ FswEA
+X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
+ fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-Hi!
+Here are some unrelated fixes, for issues mostly found by code
+inspection or during reviews. They are not urgent, and can be backported
+if it is easy to do so:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+- Patch 1: clear the error of the previous connection on connect(), as
+  TCP does, not to report it for the new one. A fix for v5.17.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+- Patch 2: clear DEFER_CONNECT on disconnect, as TCP does, not to try to
+  connect again at the next write(). A fix for v6.1.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+- Patch 3: no longer send a reset when disconnecting in SYN_SENT: TCP
+  does not send one either. A fix for a fix introduced in v6.18 and
+  backported to v6.1.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+- Patch 4: when sendto(MSG_FASTOPEN) fails, do not close a listener, nor
+  drop the data still to be read on a closed connection. A fix for a fix
+  introduced in v6.2 and backported to v6.1.
+
+- Patch 5: do not copy the fastopening flag from a listener to a new
+  socket: its disconnect could be refused. A fix for a fix introduced in
+  v6.2 and backported to v6.1.
+
+- Patch 6: when listen() is called again on a listener, do not count it
+  twice, nor send a second creation event. A fix for v6.2.
+
+- Patch 7: do not charge the memory of a subflow twice to the memory
+  cgroup when it joins during accept(). A fix for v6.19.
+
+- Patches 8-9: do not count the endpoint of the initial subflow as used
+  each time it is re-added with the signal and subflow flags: new
+  endpoints were no longer used after a while. A fix, with a test, for a
+  fix introduced in v6.11 and backported to v6.1.
+
+- Patch 10: add missing memory barriers when a DATA_FIN is received, not
+  to delay its processing on weakly-ordered architectures. A fix for
+  v5.9.
+
+- Patch 11: do not count the data read with MSG_PEEK in the receive
+  buffer autotuning: reading the same data several times was growing
+  this buffer, up to its limit. Found when investigating another issue
+  with this autotuning. A fix for a fix introduced in v6.12 and
+  backported to v6.1.
+
+- Patch 12: do not count the DATA_FIN in SIOCINQ: TCP does not count the
+  FIN either. A fix for v5.17.
+
+- Patch 13: with TCP_CM_INQ, only count the end of the stream after a
+  DATA_FIN or a FIN, as TCP does, e.g. no longer after a reset.
+
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+---
+Geliang Tang (3):
+      mptcp: add missing memory barriers for rcv_data_fin_seq
+      mptcp: add mptcp_inq() for SIOCINQ
+      mptcp: use SOCK_DONE in mptcp_inq_hint
+
+Josef Bacik (1):
+      mptcp: pm: kernel: don't count signal+subflow ID 0 endp
+
+Lin Lei (1):
+      mptcp: exclude MSG_PEEK from receive buffer autotuning
+
+Matthieu Baerts (NGI0) (8):
+      mptcp: clear sk_err on connect(), as TCP does
+      mptcp: clear DEFER_CONNECT on disconnect
+      mptcp: no fastclose reset from SYN_SENT subflows
+      mptcp: fastopen: keep listeners and connections
+      mptcp: don't inherit fastopening from a listener
+      mptcp: count a listener once when listen() is called again
+      mptcp: don't charge a subflow twice when it joins during accept()
+      selftests: mptcp: join: check re-adding signal+subflow ID 0 endp
+
+ net/mptcp/options.c                             |  1 +
+ net/mptcp/pm_kernel.c                           |  6 ++-
+ net/mptcp/protocol.c                            | 53 ++++++++++++++++++++-----
+ tools/testing/selftests/net/mptcp/mptcp_join.sh | 13 +++++-
+ 4 files changed, 60 insertions(+), 13 deletions(-)
+---
+base-commit: 5522001ea087422dccd05018e1b7ec9dc1060cd7
+change-id: 20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-ed12a618a7e6
+
+Best regards,
+--  
+Matthieu Baerts (NGI0) <matttbe@kernel.org>
+
