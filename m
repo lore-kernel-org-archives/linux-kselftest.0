@@ -1,99 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797278061;
-	b=oq507PN21XOpSzCrENyCrTEAo5npPo+7AHiy+R25KsVBpI2LqH0kTbUITCMiQLNfW1bw
-	 YRA/TsOELmNl9k0pGyjYFexEhlfW0SA/sIlpT6c+lEcIDrvv9+slHPROJ4No4V/932El7
-	 VX1QnfXrYssYd5giACyRt6IKWKw/RP3Xsy+rPvqPoEfqc0F2n0uBIgOpvIN9Ncj+pZuJf
-	 erohVPTuXdsdcw+ntmHcFXNqN0bia+fMF8KeBeBO9z7R6vK/CxhNmZ7RjdhPEwdwsYUpO
-	 2BBIVk/i04gleFNpqZX1XY2ES1Z7BXUon6ZnVtIDKrmI9jy1VLZLvG0RiEnK5nanVtA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278061;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
-	b=GBHbkvcIaGKl7JmllUN0uqh3qAWq0FplZa+OgU5KAYCvxJZXlPahXPA3fpfKXqCEMIPc
-	 ZMUCEHakS/DWomLxuaVaiaRuL2i6T7RBKG+vapxKuUlrJFoBphfOr/DBUxBOojgHWOxX2
-	 Yt3roNus/IPhztpqcRIqlzUuhADuT+2z6HXTYVtTdeoN4hxHjEm8u00+7mXYFjdNCBvi9
-	 N6NuE503XiyEXTM2dFJ4bLIupiuuj3s093a42QuYzzwjJyn1d+Qx/rb2b3wiD6i0mtrKZ
-	 /0mk0uG8+e+aVdrEPsRfzLjN3S9S8k4xFhHwkoIW7SxXCDhWg4vgJiyjlAW8zTXDNow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGzkVjqk;
-	arc=fail smtp.remote-ip=209.85.160.53
-Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797278082;
+	b=I+5CJZC3wDdjEcaos7ESHjvI3pTkEp7gasoqJiDLSHows3gnvNpXXf0q2vA7JFxuepQY
+	 mpZPGkh2EvFCnPY/8WUpanmV1NJ+mAATjuKL5ocZEqPVITLGd2ictez7qTKgl4R1/UXNH
+	 J3L5GwYF1G5tX4C1yZNObY2trX/Sgc8Va6dnMtg8YxcxVDGRvMdf7LDKMpycgic35t/sq
+	 RR3sHvSpwd1llT+liwaI6yH5ruYiE/hlLF6XoWElQRFJpRD/MDo23wnDOKafl1xCEx99I
+	 gqRlnJIjduK+JNH/40+NO7jJ2Fg2N5h566vr6BmKxEyWkM9b2O5LSWjoW2t748/sokA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278082;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=/5flBRnObhQOXG8B8tJ87XPVJSA3fayUSkvp6FFhG3A=;
+	b=FtvCXMmTnuwgfukn4jdUDYCnANOUH7gWlKCFltPIG/LvMGUMN5OVH3BZ09v3doGeCiuO
+	 QArdWYXnA5xX1JWk8uSmsd3dczYoM/QiOj8Gg+j3mSFiZdoX9/irVW2ZAPl0Knyym7luI
+	 UL4Jn8W79AOrzcs2Bn0Z3t4HAFjZUas4u3A8c+SWnjkFw/y2rFA+aX1khF4AWqm95P5GK
+	 1b4uPXJ/mOBKyOoOb92fKXb0lJ5N9HCcbPUwixCQvUQgyon8bhtE03oXQUNeUUJI4m7+R
+	 ACed8Sgb1SIgauoXwssHys60Sce2Jk7555KhctITkUoMJVwObw5D2U7sUEi1SA8ftKw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhpFl+ga;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 808D7606A31F
-	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 19:54:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 808D7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 550BF606A322;
+	Mon, 14 Dec 2026 19:54:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGzkVjqk
-Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-4d113bb814eso387564fac.0
-        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 11:54:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797278060; cv=none;
-        d=google.com; s=arc-20260327;
-        b=H2ot/rqmk/fn1p/vKMVDgAR4Jlnla0m1RfaNvsYdpzUDgT3MsSuKY9F7pXOPRop9UI
-         Fb6YL/zKUfeSxopcWkU81EC9P/ScGU9S2NutMkIXeiVXe1SFIWhWwmRjU+PFMq2AAqAs
-         TdR0xsrN2WyN+h6A4g8AwklTuOCqgFGbDUg26ZRCiP4zYmt/w0GjgwHLq+b10QrTjGCY
-         9z/qGtiQ7DvF3l97ESN74rBSc2Cef0EQcFwpw/vY1IGV9OaG+xnJmhUr4x+wodHZXo7a
-         KCQJXPKC82vU0KCwo1IS4E8k9rPshdNRm/d1mgzUcDfIGeEAkS8OiqCtUYMburm6fPrx
-         TwGg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
-        fh=iz42HiuGVTaB6hu8ADjuE701QlIuHTC6JMn3MLOqV/4=;
-        b=j3EeFNpt5zTKrhm+P/nlBWPn7OTmEQscLO/+bEUtLDLOGeOinwzUeQXK4dy5ZMbRk+
-         ggBgaWM6AONtUv0yDYqUR8bQnqx1dapN05FNHVoRuclATEilUz6OJpUq2gBJJ9pZlb9p
-         cti7O6P8gQmgpXLP8BENIGpqMceqMMTaEWifYKFQRw6xI5/MJel7lbjPjPtfsqyEU2si
-         ER6/5JgAQHLnc4Ndg/t689FSl7QCy90s56x46KVoDKCgjFVdpSx6oCkojVbIWj600dsu
-         ot7tO+JeDGdrHzWyk+SBjSZswDW+o0O8vi+g1nIHa20Qfz/xur395OdZ7H34SB7opvxM
-         lAKQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797278060; x=1797882860; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
-        b=CGzkVjqkaNcnRgx0GU+9D3pNHm0NxY+C0zY2qf3YoUC4KDPox5lVkmd+6B0MnqGSFp
-         fP0fn+fkgkqWUMiH/kYu2ZlqGdzpuYg1ncnfe0kORB7qE9fxSl5ajfi810nB6LOVJHwA
-         yIZlDquLnrtDM8Y777rJHwJhrEJNV5SWrTKl42cRIgAq074Jh8KdfBB+eYZAyniwyK+W
-         NjzXgJffRgVZ0Lp35LkigcGL5kBDXakcaYZkPrbpIZ48L3XeILtSxTuKkSllCoJYILPY
-         5Mx4xfK79273gKF0JRG5OJuQABL1ZHn6QYiKqCkHcX1ttjx+4YcDgpaGtQHWPucaBEfF
-         5SAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797278060; x=1797882860;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
-        b=Lp1TiS199kE23YBV8gwxhkux2x96pLTk2Q6U51KHTan+Vv2NWwdYyeNtKE5SzP/LYe
-         t4o0K016ZIcPDwnxKrHXGMr8x/NrCq/RWBYe3hRGT/aaPiM22kf+QNUSeO/jROFcp7k0
-         dz2A4r15Ptc9wxV3/SH6/56Fgha2hocxF8JcP8xZ0sIEUmVpfWxdo/R4Le5z7zaZBJOz
-         bn1hdVMe6PC8dfD1sMU0pTrZJAcbzPbXHsC8YzaNjQtDlxCjEzANQKMRSq0wCdFcT1Ot
-         DC349bXpZ0811SD8jVxGFNHB9yhKsPCrA5tKAH89Iq95t6Ffj1U65ETpo8oh5s3d409Q
-         KZDA==
-X-Forwarded-Encrypted: i=1; AL+hErH51V45Q49ZPT/+gqCubXTSZLrPMTwMVcypGwM+JIHScEscMAY19HvBvYC7YkvtjsTYR3baXPfmcLpweQOKmLc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8DzYglsicwNfPZtmqM+d2/auh4k3O5o3dTa8CFimoKsU8gOpF
-	TyV6xV9UZO6of6LSyRk1LM9fPqU2N4W0FIlbibsAP86hAcEg/Ge53FseVJCMYrjQvjSXqVnYMDe
-	Koc43XpqRG7MPPN2igLzdxIgEyjnlbxk=
-X-Gm-Gg: AZFdTZd67XQYFGT+qlqN1rqzKixJjY4jo7egtH6WS+/WVuQ6Tvx7W1guHyRsgLmcHKo
-	3E6sxNgOehz9LWZcQVEap50/rZKCd3eFjY8ynr7loJbO7DsC0AAUd64DPZgUuENkotJ5H1cuOOy
-	LR7Z7CF6TdnZTaR5UXLhxc3jNDVqAH8rL2SgDQvffRGbeIb1IDQK3+I7hyjKysOItb9ORzPgAML
-	d3dcPs4iJnC2LH2tXokW0QVv8DdtbYnJDLeQl/ok7gFjgH6pjuzrqk3OJk/qagt1qX4ZcN88+sI
-	mLGW7r2pJ/RBiQAq+TKpLoJT88W4+HoAU4GdV+w35l44ZXF72+fQZ982PVVatj6oX8bFAjxmUyW
-	wbepGIYrxBSSSw0j67nafQvutRr0Fddl/CwgH9GXq
-X-Received: by 2002:a05:6870:610a:b0:4a7:1eed:e440 with SMTP id
- 586e51a60fabf-5064d71934bmr13216fac.42.1797278060406; Mon, 14 Dec 2026
- 11:54:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhpFl+ga
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04EF41F01566;
+	Mon, 14 Dec 2026 19:54:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797278082;
+	bh=/5flBRnObhQOXG8B8tJ87XPVJSA3fayUSkvp6FFhG3A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=BhpFl+ga7elaq32xCzBsWXTIR43MprIucI7qybowTK9xoNMTEb66nLgxRdGIou78H
+	 NRcsm9Er7Gi8DMjusNYhh3OT5V4jGoi3ThnxuNtNL41gPzjHxeNvO3dbvZjOw/8xu/
+	 dsR8rdSmAD6vHYM2sunD56436cUtGZNERMuKD0TR/bmFpaX7g1cunYFYy8UxdsWuEB
+	 QnOtoTZ3Pu7AkhvHpNp96TrxRzuEdJVHbgLUesqMV3Eufe0B1KZ7N+cOEM153V7vX3
+	 RzjYl7ov+c32vBJpSxzKABOHxFzayEmIyEoxF0796TL1rKZ2wP5E1Im+0fISpJO5il
+	 Rk7e3VRYdwfkQ==
+Subject: Re: [PATCH net v4] tls: charge decrypted records held on rx_list to
+ the socket
+From: netdev-bot+sashiko@kernel.org
+To: dickson.wu@certik.com
+Cc: netdev@vger.kernel.org, john.fastabend@gmail.com, kuba@kernel.org,
+ sd@queasysnail.net, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, ncardwell@google.com,
+ kuniyu@google.com, vakul.garg@nxp.com, shuah@kernel.org,
+ linux-kselftest@vger.kernel.org, security@kernel.org
+Date: Mon, 14 Dec 2026 19:54:40 +0000
+Message-ID: <179727808049.3136.6098114296534792779@kernel.org>
+In-Reply-To: <20261210-tls-rxlist-rmem-v4-1-444a3b8aec19@certik.com>
+References: <20261210-tls-rxlist-rmem-v4-1-444a3b8aec19@certik.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -103,145 +65,298 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214030448.2826328-1-souravpanda@google.com>
-In-Reply-To: <20261214030448.2826328-1-souravpanda@google.com>
-From: Pankaj Gupta <pankaj.gupta.linux@gmail.com>
-Date: Mon, 14 Dec 2026 20:54:08 +0100
-X-Gm-Features: Aa3M54q96tM2bYagFaWSFPwtIA8JkImyBarIzKcm17Wo_qKB19kEuUnbEOx4u6E
-Message-ID: <CAM9Jb+hB97Z6Rr2seusZKAw1it-MnqW0Jg_8VaHX7oOonaYWHg@mail.gmail.com>
-Subject: Re: [PATCH 0/7] virtio-pmem & device-dax: host-backed range discard
- via fallocate() / MADV_REMOVE
-To: Sourav Panda <souravpanda@google.com>
-Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, mst@redhat.com, jasowangio@gmail.com, 
-	eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org, 
-	iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, 
-	david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-> Device-dax on top of virtio-pmem is a cheap way to give an application
-> in a guest a large heap.  With 1G alignment the guest spends about 4K
-> of struct page per GiB instead of 16M, the mappings are PUD entries, and
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-This is interesting use case.
+Critical: 0 · High: 1 · Medium: 3 · Low: 1
 
-Is there host side code (QEMU or another VMM) to try this with?
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The RFC said the virtio side needs a spec change that would be sent
-separately. Has that been posted somewhere?
+- [High] tls: blocking tls_sw_recvmsg() deadlocks in TCP zero-window band
+  below rcvbuf
+- [Medium] The commit message says async readers "stop and drain when
+  charged rx_list memory reaches sk_rcvbuf".
+- [Medium] A reader that only peeks can stall permanently once
+  `ctx->rx_list_forced` is set.
+- [Medium] tls: forced-peek reserve uses non-copy anchor truesize equal
+  to tcp_inq()
+- [Low] The marked-peek reservation in tls_sw_recvmsg()
+  (`__sk_rmem_schedule(sk, reserve, false)`, with reserve > PAGE_SIZE)…
 
-Thanks,
-Pankaj
+--
 
-> the guest physical layout never changes.  What it cannot do is give
-> memory back: fallocate() on /dev/daxX.Y fails with -ENODEV, so once the
-> application has touched a page the host backs it until the device goes
-> away.
->
-> This series lets userspace punch holes in a device-dax instance, with
-> fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) or
-> madvise(MADV_REMOVE), and passes them to the host through a new
-> virtio-pmem discard request.  The host frees the backing, for example by
-> punching a hole in the backing file, and the range reads back as zeroes.
->
->   Guest
->   userspace     fallocate(PUNCH_HOLE) / madvise(MADV_REMOVE)
->        |
->        v
->   vfs           vfs_fallocate()                              [patch 5]
->        |
->        v
->   device-dax    dax_fallocate()                              [patch 6]
->        |          1. block page faults on the device
->        |          2. zap the align-sized mappings covering the range
->        |          3. -EBUSY if any page is still referenced
->        v
->   libnvdimm     nvdimm_discard() -> nd_region->discard()     [patch 2]
->        |
->        v
->   virtio-pmem   VIRTIO_PMEM_REQ_TYPE_DISCARD {offset, len}   [patch 4]
->   =====|==============================================================
->        v
->   Host VMM      punch a hole in the backing file
->
-> The granularity of a discard is whatever the host can free, 2M for a
-> hugetlbfs-backed region say, and has nothing to do with the size of the
-> guest mappings.  Device-dax only has mappings of dev_dax->align, so a
-> discard zaps the entries that cover it and lets them fault back in at
-> full size.  Guest mappings are never split:
->
->   guest mapping   |<------------------ 1 GiB ----------------->|
->   host backing    | 2M | 2M | 2M | .. | 2M | 2M | .. | 2M | 2M |
->                                         ^^
->                     released to the host; zero-filled on next touch
->
-> Patch 1 fixes an existing bug in the mmap() offset check.  Patches 2
-> to 4 add a ->discard() hook to the nd_region and the virtio-pmem request
-> behind it, patch 5 lets a character device implement ->fallocate(),
-> patch 6 is the device-dax side and patch 7 a selftest.
->
-> Changes since the RFC:
->
->  - Patch 5: let every character device through instead of only those
->    that implement ->fallocate().  One without it now gets -EOPNOTSUPP
->    instead of -ENODEV.  (Jan Kara)
->
->  - Patch 7: the selftest no longer defaults to /dev/dax0.0.  It
->    overwrites device data, so it now skips unless DAXDEV names the
->    device.  (Sashiko)
->
->  - Patches 2 to 4 were one patch.  It is now split into the nd_region
->    hook, a refactor of the request path and the new feature.  The
->    ranges are checked in one place, nvdimm_discard(), which also
->    refuses a read-only region.
->
->  - Patch 6: reject misaligned requests before taking the per-device
->    lock for write, clear the device_dax binding flag before waiting
->    for readers on unbind, and fail a request that the ranges of the
->    device do not cover contiguously.
->
->  - Patch 7: use 64-bit file offsets on 32-bit builds, and skip on a
->    device that is too small.
->
->  - Rebased on current mainline.
->
-> RFC: https://lore.kernel.org/linux-mm/20261130012354.1894611-1-souravpanda@google.com/
->
-> Sourav Panda (7):
->   dax/device: validate mmap offset alignment against dev_dax->align
->   libnvdimm: add a discard operation to nd_region
->   virtio_pmem: factor request submission out of virtio_pmem_flush()
->   virtio_pmem: add VIRTIO_PMEM_F_DISCARD
->   vfs: allow fallocate() on character devices
->   dax/device: add fallocate() discard support
->   selftests/dax: add devdax_discard tests
->
->  Documentation/ABI/testing/sysfs-bus-dax      |  10 +
->  drivers/dax/bus.c                            |  42 +++
->  drivers/dax/bus.h                            |   5 +
->  drivers/dax/dax-private.h                    |  17 ++
->  drivers/dax/device.c                         | 195 +++++++++++++-
->  drivers/dax/pmem.c                           |  15 ++
->  drivers/nvdimm/nd.h                          |   3 +
->  drivers/nvdimm/nd_virtio.c                   | 153 +++++++++--
->  drivers/nvdimm/region_devs.c                 |  45 ++++
->  drivers/nvdimm/virtio_pmem.c                 |  31 +++
->  drivers/nvdimm/virtio_pmem.h                 |   7 +-
->  fs/open.c                                    |   3 +-
->  include/linux/libnvdimm.h                    |  19 ++
->  include/uapi/linux/virtio_pmem.h             |  49 +++-
->  tools/testing/selftests/dax/.gitignore       |   2 +
->  tools/testing/selftests/dax/Makefile         |   3 +-
->  tools/testing/selftests/dax/devdax_discard.c | 259 +++++++++++++++++++
->  17 files changed, 818 insertions(+), 40 deletions(-)
->  create mode 100644 tools/testing/selftests/dax/.gitignore
->  create mode 100644 tools/testing/selftests/dax/devdax_discard.c
->
->
-> base-commit: 368c8aaaef5e76664339c54d364cd65e0a1970b0
-> --
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
->
+tls: charge decrypted records held on rx_list to the socket
+
+This commit charges decrypted TLS records that are retained on rx_list
+(by MSG_PEEK or partial reads) to the socket's receive memory. Normal
+charges are bounded by sk_rcvbuf, and at most one record can be
+force-charged. It also adds an async-read retry path, sends a TCP window
+update when charged rx_list memory is freed, exports
+sk_forced_mem_schedule() and __tcp_cleanup_rbuf(), and adds selftests.
+
+[ ... ]
+
+> diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+> index 5f02d03a2d9c2..37fbc99074c40 100644
+> --- a/net/tls/tls_sw.c
+> +++ b/net/tls/tls_sw.c
+
+[ ... ]
+
+> @@ -1904,6 +1975,32 @@ int tls_sw_recvmsg(struct sock *sk,
+>  
+>  		rxm = strp_msg(tls_strp_msg(ctx));
+>  		tlm = tls_msg(tls_strp_msg(ctx));
+> +		if (is_peek && ctx->rx_list_forced) {
+
+[ ... ]
+
+> +			reserve = max_t(unsigned int, tls_strp_msg(ctx)->truesize,
+> +					SKB_TRUESIZE(0) + PAGE_SIZE +
+> +					PAGE_ALIGN(rxm->full_len));
+> +			rmem = atomic_read(&sk->sk_rmem_alloc);
+> +
+> +			if (rmem >= (unsigned int)READ_ONCE(sk->sk_rcvbuf) ||
+> +			    reserve > INT_MAX || rmem > INT_MAX - reserve ||
+> +			    !__sk_rmem_schedule(sk, reserve, false))
+> +				goto recv_end;
+> +		}
+
+[Severity: Medium]
+Is tls_strp_msg(ctx)->truesize a single-record size at this point?
+
+In non-copy mode, tls_strp_read_sock() calls
+tls_strp_load_anchor_with_queue(strp, inq) with inq = tcp_inq(sk).
+That sets anchor->truesize to offset + len, which covers the whole
+unread TCP receive queue.
+
+tls_strp_msg_load() only reloads the anchor with stm.full_len when
+force_refresh is true. tls_read_flush_backlog() returns false for
+records inside a 128K window while tcp_inq(sk) > max_rec. So from the
+second record of a marked peek, released is false and the anchor
+truesize still spans everything queued in sk_receive_queue.
+
+reserve then becomes offset + tcp_inq(sk), possibly several megabytes,
+for every record. In non-copy mode the anchor itself never lands on
+rx_list. The retained skb is a new cleartext skb for one record, and
+only copy mode can hand the anchor over via tls_strp_msg_detach().
+
+That seems to have two effects:
+
+  - The INT_MAX - reserve check and __sk_rmem_schedule() test the size
+    of the whole queue. A peek can stop early under a memcg limit, at
+    tcp_mem[2], or on an SO_RCVBUFFORCE socket near INT_MAX, even when
+    the record being decrypted would fit.
+  - Each record raises sk_forward_alloc, tcp_memory_allocated and the
+    memcg charge by the whole queue, and sock_rfree() and
+    sk_mem_reclaim() then hand the excess back. That is O(records * inq)
+    charge churn per peek. It can force proto_memory_pcpu_drain() and
+    may push tcp_memory_allocated past tcp_mem[1] long enough to enter
+    memory pressure spuriously.
+
+Was the intent to size reserve from rxm->full_len alone, or to use the
+anchor truesize only when ctx->strp.copy_mode is set?
+
+[Severity: Medium]
+Can a reader that only peeks stall here once rx_list_forced is set?
+
+This gate exits before decrypting a record that tls_rx_rec_wait() has
+already reported as ready. sk_rmem_alloc includes that record's ciphertext
+in sk_receive_queue. The only path that releases it is the
+decrypt-and-consume step that the gate skips:
+
+  tls_rx_rec_done()
+    tls_strp_msg_consume()
+      tcp_read_done()
+        tcp_eat_recv_skb()
+          sock_rfree()
+
+This sequence seems to reach that state:
+
+  - a non-peek recv() partially reads a record while TCP's queue is near
+    sk_rcvbuf
+  - put_on_rx_list -> tls_rx_list_add(retain=true) cannot fit the
+    remainder, so it force-charges it, sets rx_list_forced and leaves
+    rmem > rcvbuf
+  - every later MSG_PEEK, including a blocking MSG_PEEK | MSG_WAITALL,
+    sees rmem >= rcvbuf and returns only the rx_list bytes
+
+Peeks never consume, so TCP keeps advertising a zero window.
+tcp_rcv_space_adjust() only runs from tcp_read_done(), so the buffer does
+not autotune either. rx_list_forced is cleared only when rx_list becomes
+empty.
+
+Meanwhile tls_sk_poll() keeps reporting EPOLLIN because rx_list is not
+empty:
+
+    if (skb_queue_empty_lockless(&ctx->rx_list) &&
+        (!tls_strp_msg_ready(ctx) ||
+         READ_ONCE(ctx->key_update_pending)))
+        mask &= ~(EPOLLIN | EPOLLRDNORM);
+
+Take an application that peeks for a message spanning the rx_list record
+and the next record, which is already fully queued on the socket. It would
+spin forever. Plain TCP MSG_PEEK and the pre-patch TLS code both return
+those bytes.
+
+The commit message says:
+
+  Later peeks retry the reservation, so they can progress once memory
+  becomes available or the receive buffer grows
+
+For a peek-only reader, isn't the memory counted here releasable only by
+the decryption that this gate blocks?
+
+[Severity: Low]
+Does this reservation survive until the decrypted record is charged?
+
+Between __sk_rmem_schedule() and tls_rx_list_add(), the loop runs
+tls_rx_rec_done(). In non-copy mode that goes through:
+
+  tls_strp_msg_consume()
+    tcp_read_done()
+      tcp_eat_recv_skb()
+        sock_rfree()
+          sk_mem_uncharge()
+            sk_mem_reclaim()
+
+sk_mem_reclaim() returns any reclaimable sk_forward_alloc of PAGE_SIZE or
+more. reserve is larger than PAGE_SIZE, so this seems to include the
+reservation that was just taken.
+
+tls_rx_list_charge() then calls sk_rmem_schedule() again. Suppose global
+or memcg pressure appears after the probe and that call fails. The
+retained peek record then falls back to sk_forced_mem_schedule(), which
+charges memcg with __GFP_NOFAIL and skips the tcp_mem limit.
+
+Is this reservation a capacity probe rather than a guarantee for the
+later charge? It also adds a charge/uncharge round trip against
+memory_allocated and memcg on every marked-peek iteration.
+
+The commit message also says "Reclaim any unused speculative receive
+reservation on exit." Wouldn't the sk_mem_reclaim() added at end: then
+usually have nothing left to reclaim?
+
+[ ... ]
+
+> @@ -1967,7 +2064,16 @@ int tls_sw_recvmsg(struct sock *sk,
+>  put_on_rx_list:
+>  				decrypted += chunk;
+>  				len -= chunk;
+> -				__skb_queue_tail(&ctx->rx_list, skb);
+> +				if (tls_rx_list_add(sk, ctx, skb, false,
+> +						    !async || is_peek)) {
+> +					async_retry = async && !is_peek;
+> +					goto recv_end;
+> +				}
+> +				if (atomic_read(&sk->sk_rmem_alloc) >=
+> +				    READ_ONCE(sk->sk_rcvbuf)) {
+> +					async_retry = async && !is_peek;
+> +					goto recv_end;
+> +				}
+
+[Severity: High]
+Does stopping only at sk_rcvbuf leave TCP able to open a window for the
+next record?
+
+__tcp_select_window() advertises a zero window well before
+sk_rmem_alloc reaches sk_rcvbuf:
+
+    if (free_space < (allowed_space >> 4) || free_space < mss)
+        return 0;
+
+With sk_rcvbuf = 262144 and the default scaling, allowed_space is about
+131072 and the cutoff is about 8192 bytes of free space. That means
+sk_rmem_alloc around 249600 already gives a zero window. With a large
+rcv_mss on loopback or jumbo-frame links, the cutoff moves tens of
+kilobytes further below sk_rcvbuf.
+
+Suppose the charged rx_list records leave sk_rmem_alloc in that band.
+tls_rx_list_add() succeeds and this check does not fire. When
+decrypted + copied < target (MSG_WAITALL or SO_RCVLOWAT), the loop
+goes back to tls_rx_rec_wait() and sleeps while still holding the
+charged records.
+
+Part of the next record may still arrive under the last advertised
+window, but rx_list alone keeps free_space below the cutoff. The window
+stays at zero and the sender can only send zero-window probes. The rest
+of the next record never arrives, so the reader sleeps until its
+timeout, or forever.
+
+This seems reachable on two paths:
+
+  - async non-peek reads on TLS 1.2. Non-zc or ITER_KVEC callers such
+    as kernel_recvmsg() queue records on rx_list before draining them.
+  - blocking MSG_PEEK | MSG_WAITALL, including with synchronous crypto.
+
+Before the patch the rx_list skbs were not charged, so decrypting
+released the ciphertext, reopened the window, and these reads made
+progress.
+
+The commit message says the reader stops and drains "so a blocking
+reader does not wait for a record that cannot arrive". Should the stop
+condition instead check whether TCP can still advertise room for the
+next record, for example via tcp_space() or the next record's length?
+Comparing sk_rmem_alloc against sk_rcvbuf misses this band.
+
+The peek_window_update test peeks with MSG_DONTWAIT, so it would not
+catch a blocking peek stuck here.
+
+[Severity: Medium]
+The commit message says:
+
+  Stop and drain when charged rx_list memory reaches sk_rcvbuf, so a
+  blocking reader does not wait for a record that cannot arrive.
+
+Is sk_rmem_alloc the right counter for that? On a kTLS socket it also
+counts the TCP receive queue skbs that hold ciphertext tls_strp has not
+consumed yet. They are released only through
+tls_strp_msg_consume()->tcp_read_done()->tcp_eat_recv_skb().
+
+Consider a receiver that is the bottleneck while the sender fills the
+window. sk_rmem_alloc stays near sk_rcvbuf, and tls_read_flush_backlog()
+keeps refilling it during the read. Each async non-peek record then
+either fails the non-retained charge in tls_rx_list_charge():
+
+    failed = overflow || rmem >= rcvbuf || size > rcvbuf - rmem ||
+             !sk_rmem_schedule(sk, skb, size);
+
+or trips the check after the add above. Both set async_retry and jump to
+recv_end.
+
+The retry path only resumes when the read is still below target:
+
+    if (async_retry && err >= 0 && len &&
+        decrypted + copied < target &&
+        skb_queue_empty(&ctx->rx_list)) {
+        ...
+        async = false;
+        async_copy_bytes = 0;
+        goto recv_again;
+    }
+
+For a plain recv() without MSG_WAITALL, sock_rcvlowat() gives a target
+of 1. Would the call now return after about one record? Before the patch
+it kept submitting async decryptions while tls_strp_msg_ready() was true.
+
+With MSG_WAITALL, wouldn't each pass become submit, then
+tls_decrypt_async_wait(), then drain, then goto recv_again, with only
+about one record in flight per wait?
+
+The forced MSG_PEEK gate checks the same socket-wide total. It can also
+stop while rx_list holds much less than sk_rcvbuf.
+
+Could rx_list memory be tracked separately? If not, could the commit
+message describe the threshold that is actually implemented and mention
+the reduced async pipelining? The changelog notes that the async non-peek
+path was reviewed from code but not exercised.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-tls-rxlist-rmem-v4-1-444a3b8aec19%40certik.com
