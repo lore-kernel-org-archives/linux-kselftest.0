@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797205251;
-	b=WhPR/oWVXDOajIf3q+fOZURDEL1kWv2GU/9fsMSbtysYYOOCzib09zTxsGgtJQghf/Xn
-	 7PMCNyuJwTEdbZlaEsvNKupkgcFPvzamgRU41Ik0sJO+d8n6uPIk2fUAskxzmd8yTJDM+
-	 yFB+wSDMZKvrQcSz9u73uCGzuJkT5rwJaeymMGDFI/p3olBfItsUV8GW4f9jEN8WxUMyG
-	 xr38qWvC8h7C1wn8gi3J/psbyDiBj6pshzToY0nTjG7TEcMAsHZC2kJUoWzfYUPPAbfwd
-	 yhyloGxLAF/yxE3xhRosRMRwxJ1l9eKJ7tCPyLCB2kiHoFzLxJNSmhr+zt4kUsNu1Pg==
+	t=1797211003;
+	b=he2QbLInS93WAdYtpMJR8fkTf7FVOWtBGpa00HYl7gVTI8obnQ0k7Vit7xodLP4co13i
+	 ELwyAJ9+n+lmtNeBClfEXwO26w8vEAjWz6qhgwoD3uiDwMyVLBxIhmPiLIxP4jlXm0PhS
+	 r9PNLL++YX5++1ofSgGC3PaKP07WTs93NDq7v/v5mvva+YrM7fcdWySjNfAZwr8eLhRln
+	 EkbPWV+anhEA2E7xjbyywg/PpkfRi3wacHlH288uNB6WXPFk+rUKOlUscrQR915+7m618
+	 bIWPBWUlBSrM7/+9UK/Zxl+40U/LXH62VS0tjw53jFIVhFkVmGe5IRuYzcHDaHFqPdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797205251;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=frRVHmS10WbRIzfNgKW4Q0SOUBFPe70Ipo7wkYSbKxc=;
-	b=QNhrACqc8PE3ja47HPdXMXrC+BVKDA4LN0X3cYkLcNnosw96GvVKuiBWHkppFumSL2uY
-	 cjAb6JIT6VgmcTW/K187WdsjrGc74blPlUGtpBYQDRU2LbEdEOqqyciTZxKr4RXLmEFVP
-	 3qQST5rbK6R+VmDUC4uWIhR61Lo/d6YF62htAQmRbTWWEUyQDsb6T+B6naHGch/lthTbI
-	 MvxmdFhAqjbLFjKsPI5lLDuoj0Y/mAin9k8RylEiJzXYCc0aROPzLr4IZBs731ew2X1wP
-	 5dyTBuqF0hU88neEn4w16z4uPrxGjlmhmFf0NXiqWVhlZBp4L5ZYBOcNkcV9OZaPwzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211003;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Lq8nl1W63+lLTJRCA8nsdbISOSA18q304OBixvHi2MQ=;
+	b=kIYptxBu/ZeJcUEJZoT/1F6RtSIPqDeTTX4KlsG5TjMBKVixSCSAXgKWuNXY9XpctKed
+	 KUEjyP/jEfrAgZw4mI9xxlEftJvndj4ewVVdEZKAbXft8Uv4WWbg4++lF22hjdLwmmaBH
+	 DATJ1eJ6TALRaz3fvGYmzeNI7aGUh2qBX8Jw+2rvp9teczzkj45Ag5uFGQ+DUWaupCzkw
+	 BZ0D3YisqVdvYB5LQyEuK4Y/t4TcQucVHNV8GTh1kXEsP7tnxV5SW5fY2D44GdAcdTDrh
+	 OVzqjNnsGBynPwAox4FmZ9RD7FbGUvmaq6YQ4MYmHOjualQW1HOfJSoI0hxdv1mM9bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFN+3sm4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnseeRcc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE750606A334;
-	Sun, 13 Dec 2026 23:40:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A2C8606A31D;
+	Mon, 14 Dec 2026 01:16:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFN+3sm4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1648A1F00936;
-	Sun, 13 Dec 2026 23:40:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnseeRcc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED21E1F00936;
+	Mon, 14 Dec 2026 01:16:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797205251;
-	bh=frRVHmS10WbRIzfNgKW4Q0SOUBFPe70Ipo7wkYSbKxc=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=JFN+3sm45zRwqQY80LGuKgzhadh1pXQaJ4BjXUhYqT++HZjpVln+oJUG4mJgOmexm
-	 b4JKyIwUxTyzhzFohhjVo34mvDpbT4pRnE8hcuILUxuNRdegj+ILCuu7BcM3y7jkub
-	 uRKVp1zKXaadl34sRTm+J9Gdf1paI301KDLdozHZvWNmSEdTAe1unCADj6GP5mNtJZ
-	 zClv5Xy3ziZlW8/iXRoplxiAXs9yyAd/Wl8Cs1H/5X9DyyTPr1Bw2QVHa7sJJv79JH
-	 tevivdU7lLEln1y+JDUmIJKdwJHQmBuIPVoesGKkNOLqwSEscc8Y2TkvKtHjz+SD5l
-	 8oCTAxUYO1vNQ==
-Content-Type: multipart/mixed; boundary="===============5999653936722224670=="
+	s=k20260515; t=1797211002;
+	bh=Lq8nl1W63+lLTJRCA8nsdbISOSA18q304OBixvHi2MQ=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=RnseeRccKMmAky+bFGyaz1u5VJOzClRc4xzaNCEJnPzs2cOQ8HG7R4e4WgfwQ5epC
+	 2iElkJVTY2l46lNpfHH0DLZHNuYOSRktslbszDvpuTzU/GBzdyRFAGwL5XO4yKo9eH
+	 on5d302kqfVVLUkQbmF9yU92ORx95ZgWBP3HUnT5U57uNsNzeaTWfUT3VdWwhgUVMl
+	 b7lqAGHO0Mx6xhR/YVCcDgXo3L8fQEFt6X+VE6vivKosC0Cp+eL6bYyVi+v1yRqLmC
+	 3B7EIin6V3BNqSk/ZR23q20YV6dTKf+3ClTKrZMHDLoYJ4HqEeu0DrLso68jURNBFq
+	 54dikErNw/YKA==
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -49,71 +49,62 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <353ba4914f38e41d37154dfc248dd13af47dc81a53aae8c43a515584613fe92f@mail.kernel.org>
-In-Reply-To: <20261213-kasan-sparse-shadow-v1-1-9d0de5194925@enzoventuri.com>
-References: <20261213-kasan-sparse-shadow-v1-1-9d0de5194925@enzoventuri.com>
-Subject: Re: [PATCH 1/4] kasan: support shared vmalloc shadow pages
-From: bot+bpf-ci@kernel.org
-To: rx@enzoventuri.com,ryabinin.a.a@gmail.com,glider@google.com,andreyknvl@gmail.com,dvyukov@google.com,vincenzo.frascino@arm.com,akpm@linux-foundation.org,corbet@lwn.net,rdunlap@infradead.org,urezki@gmail.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,shuah@kernel.org
-Cc: kasan-dev@googlegroups.com,linux-mm@kvack.org,linux-doc@vger.kernel.org,linux-kernel@vger.kernel.org,bpf@vger.kernel.org,linux-kselftest@vger.kernel.org,rx@enzoventuri.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sun, 13 Dec 2026 23:40:48 +0000 (UTC)
-
---===============5999653936722224670==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v5 01/18] liveupdate: Remove the list of steps from
+ luo_preserve_file()'s comment
+From: Pasha Tatashin <tatashin@kernel.org>
+To: David Matlack <dmatlack@google.com>
+Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ linux-mm@kvack.org, Alexander Graf <graf@amazon.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Christian Brauner <brauner@kernel.org>, 
+ David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>, 
+ Jonathan Corbet <corbet@lwn.net>, "Liam R. Howlett" <liam@infradead.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+ Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+ Samiullah Khawaja <skhawaja@google.com>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Pasha Tatashin <tatashin@kernel.org>
+In-Reply-To: <20261123233924.3970932-2-dmatlack@google.com>
+References: <20261123233924.3970932-1-dmatlack@google.com>
+ <20261123233924.3970932-2-dmatlack@google.com>
+Date: Sun, 13 Dec 2026 20:16:34 -0500
+Message-Id: <179721099442.2127881.12489286903798784475.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=454; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=gt//gR4lzUHYV7PBUqP6IUdw6ngralHYzR+MVWCBplM=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrH0N0/93P4EPUwU6LQ/v298ML8kJL4RM77hl7J
+ fBd/WeNnhuJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax9DdAAKCRC7dyhM23N6
+ 3q9mD/0cJBt4uUmY46EMdNHI3zOrqlaGe+EnnyeXX6Rupp7n8pp83QPqLvR66CiwIzNWKrXCv9W
+ T6Bi4F3S/4O97oWTgjEbnZ1lhPVtIrJCyXHJvcUb1rLeXbp/DmQvkKJF5pTALFEZEJ1JtUgTXWA
+ ssAKH+98dvBd8F/aGpwnYT8kq7G8k0tab3GltlC4+KQP1jAb+kuDO6N/td7WeG9e7z29Q+QbMhg
+ zBeK20pNxUvUOCGprUSP1EaJw0cyZIMnKqXsn6aeCtO04BX1tc3mQUJzr99w65WaaP7Zmwy2oum
+ X78r9H9+fEpsKDikSFp/4SOOgAqpvcZ8jGRHs3K4hVRcMNtkTVQ4wAls3oUTQufu40q2k9ONUSi
+ mWwcCwojT8AnDP2Jba7f7pF8pTqqwHMTdNuX/UK0fXcaEI0gbpLZuo2fN8XtTuvs9rEqhnV/lf1
+ dHlHR4L8ENOtDWCKdPihQ7nHjqoim8qCk0cSKYWiQCN3NTBLe/fPIJIDFvbTO2W8srUAA8j1Hlt
+ hBI6Q4hLUnCHEm8xCGbJuqGZhBZpITeu5/kHse9dt3aKLg/J84r8H4S8bJIf2NIITzlcpnP5jQh
+ 39HrcbNdqdd3YpkeWPXduW5P3jTWLNrBwjzsRFxS8we0qC3Lvp7rFSZUEcO308rzrF3cu02U1xf
+ NyyFSYHZ5W3/9mg==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-> kasan: support shared vmalloc shadow pages
+On Mon, 23 Nov 2026 23:39:06 +0000, David Matlack <dmatlack@google.com> wrote:
+> Remove the numbered list of steps from the kernel-doc comment of
+> luo_preserve_file(), along with the sentence that introduces it, which
+> repeats the first sentence of the previous paragraph.
+> 
+> The list only restates what the code does, and goes stale whenever the
+> code changes.
+> 
+> [...]
 
-TL;DR: Nit only: the address-wrap checks in kasan_vmalloc_shared_interior()
-may be unnecessary for vmalloc/module addresses, along with the unused 'end'
-variable; they could possibly be removed.
+Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
-> diff --git a/mm/kasan/shadow.c b/mm/kasan/shadow.c
-> index d286e0a04543..d2781e540591 100644
-> --- a/mm/kasan/shadow.c
-> +++ b/mm/kasan/shadow.c
+-- 
+Pasha
 
-[ ... ]
-
-> @@ -480,14 +487,198 @@ static int kasan_depopulate_vmalloc_pte(pte_t *ptep, unsigned long addr,
-
-[ ... ]
-
-> +static bool kasan_vmalloc_shared_interior(unsigned long addr,
-> +					  unsigned long size,
-> +					  unsigned long requested_size,
-> +					  unsigned long *shared_start,
-> +					  unsigned long *shared_end)
-> +{
-> +	unsigned long end, req_end, start;
-> +
-> +	if (!requested_size || requested_size > size)
-> +		return false;
-> +
-> +	if (check_add_overflow(addr, size, &end))
-> +		return false;
-> +
-> +	req_end = addr + requested_size;
-> +	start = ALIGN(addr, KASAN_MEMORY_PER_SHADOW_PAGE);
-> +	if (start < addr)
-> +		return false;
-
-This isn't a bug, but can these two wrap checks fail for a vmalloc or
-module address?
-
-All three callers run is_vmalloc_or_module_addr() on addr first, and the
-sizes come from alloc_vmap_area() or the vm_struct.  The neighbouring
-__kasan_populate_vmalloc() and __kasan_release_vmalloc() do the same
-addr + size and ALIGN() arithmetic without wrap checks.
-
-If they cannot fail, could they go, along with the 'end' variable that
-is never read after check_add_overflow()?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49177752880
---===============5999653936722224670==--
