@@ -1,91 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267943;
-	b=FRq3BPkOWaqUMcEq4SI+o8bMBY1zRr+W+Bll6L6jpNWPXp1OSwt03nOqjYnpm2o8uQR6
-	 ssi1ZMMa/7uBozTSJIDgOXY8J4eVpDK8YPicRooriJxye7sXdYO3HtxHFP11ONQ1nHJwD
-	 M23t2ZfpMHxTB4J1FRd3Wt2qJA9ImC4YJJlHNNGWzlK4qX5A49eXzjRkukFXN4fZEkEY1
-	 d+D4lBFwqAyNtZJNFouBgna1S5KmBwvkbio0lznVkpCpR+E3GGjpCasP5LBrkPdm8K9Xf
-	 dtH6L1k/ORikNKENXlSontQK0ztLxeVL+ktOrV5+KDaKs112laGQv6oQJxZjL984bEw==
+	t=1797268486;
+	b=yKAQSCDe74piYOCu3aXSV8NLhWPgO9r9NVJHdUkcZ1Y9XYcHrcFvn7v7dd+PSj9ca2Zj
+	 nKiio1n+tWHT9YRACWPki2HEGLPqVh79NawxQrGpdt6j0+OmqZeJ4o0JWyzA+pqILr8F6
+	 jDh3Evk1BPZZrR6q683ctWu1nnMWSWkSr44LuMVkKd0SEE86k9xybWX0Q92zMIC+2xee8
+	 7QfXiwKks4njc+4rr7Iu9/YuhT3qcfJFZdYEdRpS9YuexESbXqQ/muhKN5MdYKy2BKruJ
+	 0kv3ozvdWFF96pizUhVnLxg0oxTMNvAf5I7mb3PEkfp8S2bqsDsHIRR0bQ+14o2Bi9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267943;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=mqUgTaUHE0FsdHQIuNwD1Rtr0uKT3xUReovt5qEB44E=;
-	b=42jHk6/b3xAG21BgzB4xQUIi0Ly3vTLTaLeWPB6JvlWlphOO8AYVAOgA8axoCklexUIS
-	 gpyvAl2Jjm8sZYCAoe7WQKt7RM8ZVg9KdgjLRr0JWQ7BJsEvzN6C4w+01bdVAoODy437i
-	 5Ky5tBLnTextnuaZC9gKZhvIRGvgMa1RWpJuP10Ch5XC4AkuWneIU+xfSVaDPBD75tDPi
-	 wsWEuSTRFEDCKcUxgJGSZW5vO3ya60CUljk/+G7E9hC8Ydu4IpH8gF/vT3Yyy7XGd8GrC
-	 +mN5ntyWWVdnuzWasKneCi90R8aUU6tLMtAGEvP2IXlc5uudRAbwKqGOpjeWdqt2rtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268486;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=SZZ5Kcn9UMF0azZDUqy9E7PdrJ3/i7os0AjkXWxF+1U=;
+	b=Pmsxv+jZg5U4hiJnB6qhyNGf1ZXRlmpxdXbLQSJhmu38MynZ+xkmG00h3XGocKcf6oOV
+	 PKLV39v/eLMX8ehFg8BL470wl7/XGK04LYl1FaqILaJBDpcy5ll/HcPVFbDcaZDxsXXN3
+	 VRn8rTI5cMrZINQHfVHfarXe1stSgdBsIawpKAzK8+qtCUhXa5cY8P6aCxUO6Wa0toQPk
+	 fCteRemrSAoDcuollWgHT9BcEFMzCXxWzDAIVhKSbtkElImCNPOhsGrB2kvfn84mLZN2F
+	 z6B3QN7RqsjNp1577vaGFXz8+udQNJGtuPI7iD01jhMgN9QrVRiO/1Wbm8FeIR+xidw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2YlCRrI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VWAqPi/z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA30606A31D;
-	Mon, 14 Dec 2026 17:05:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 353E5606A31D;
+	Mon, 14 Dec 2026 17:14:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2YlCRrI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74D631F00936;
-	Mon, 14 Dec 2026 17:05:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWAqPi/z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A1581F00936;
+	Mon, 14 Dec 2026 17:14:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797267943;
-	bh=mqUgTaUHE0FsdHQIuNwD1Rtr0uKT3xUReovt5qEB44E=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=E2YlCRrIUX4agrm+LpayD36PrJmxucWIeVbSI+b66/qASm5vuvqO5/lXf2qFgIpM8
-	 wngn7nwRb6ietyidRvCkwsDxkCEsCVKb8SBgrjlQB6JL32ietDToSZJc+eOqZAl8PX
-	 Rgr/46BmaJpn1zXBRfDgrmYijPgaoSygxjn3TloxX9D0kX7kUyhp7VRLM33yXXZ4tu
-	 /uE7ROT5HBKQZAWMO6m4/VsgEX5BbiCDGOKKJSl+ZgGTjTIrt/LpCe05dcMU3AmwY8
-	 Z7NmXhHsmDL4oh8FWJi0k5Ro777z8G/zVi8APThTXhcrONqlT9RqPZ2kYsOn0TNnRS
-	 SBIqZbx5Z8wsw==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xd9Ua-0000000BJ9K-48CL;
-	Mon, 14 Dec 2026 17:05:41 +0000
-Date: Mon, 14 Dec 2026 17:05:40 +0000
-Message-ID: <86ik0vvlln.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Justin He <Justin.He@arm.com>,
-	Wei Lin Chang <WeiLin.Chang@arm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	nd <nd@arm.com>,
-	Joey Gouly <Joey.Gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki Poulose <Suzuki.Poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <Catalin.Marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <Mark.Rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Dan Carpenter <dan@pereq.eu>,
-	Yao Yuan <yaoyuan@linux.alibaba.com>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before first run
-In-Reply-To: <ayAYgHuVsXnyriMG@gremlin>
-References: <20261206031105.497206-1-justin.he@arm.com>
-	<20261206031105.497206-2-justin.he@arm.com>
-	<oqqh3xwyszpkern4hrpvrl6ydcl2c7sncito4p3c27smv5wvis@547m3aowjrbi>
-	<AS2PR08MB97865C5B146B6474A85C7CD4F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
-	<86jyllwlgf.wl-maz@kernel.org>
-	<AS2PR08MB97864AE538CB541EA839D458F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
-	<ayAYgHuVsXnyriMG@gremlin>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1797268486;
+	bh=SZZ5Kcn9UMF0azZDUqy9E7PdrJ3/i7os0AjkXWxF+1U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VWAqPi/zpvKzThlepDmnqB6FHoVjyOwJZ9uOmq5vViZ0lDVU5jMhxQ6BNUuJtPBnc
+	 312n9TG7LCVuxFabW4uadowb/7DmOAw5o2+nCrwpGpePYG1nlKkzcsHpNDwlQKcMY7
+	 uwMmxoEbrTSMGzRMbWKH8WlMH91xdJI/fAPfP/BFFXxo37+jP61wDmcNZ8PZPRQfHy
+	 Kzi6Nhv0B8qa6OUsj4m/1C13I/XifuhFTlUOMEg+6efeCOO8pzh/4efouGukPdI9a1
+	 YWwu15CrroAdhzfveOepIVd6uQfMiNWDzF7sq9ESqFs+JNgcd2omdaoMZ6LDx/aL1y
+	 TM/EQPQEXaA6g==
+Date: Mon, 14 Dec 2026 17:14:40 +0000
+From: Will Deacon <will@kernel.org>
+To: =?iso-8859-1?Q?Iv=E1n?= Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Brown <broonie@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/1] selftests/arm64: GCS must survive io_uring SQPOLL
+ worker exit
+Message-ID: <ayAkAC_MjtjzcuBA@willie-the-truck>
+References: <20261214164711.300805-1-ivanrwcm25@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -94,61 +60,23 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: ljs@kernel.org, Justin.He@arm.com, WeiLin.Chang@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, nd@arm.com, Joey.Gouly@arm.com, seiden@linux.ibm.com, Suzuki.Poulose@arm.com, yuzenghui@huawei.com, Catalin.Marinas@arm.com, will@kernel.org, Mark.Rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, Sascha.Bischoff@arm.com, dan@pereq.eu, yaoyuan@linux.alibaba.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261214164711.300805-1-ivanrwcm25@gmail.com>
 
-On Mon, 14 Dec 2026 16:41:30 +0000,
-"Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+On Mon, Dec 14, 2026 at 01:47:10PM -0300, Iván Ezequiel Rodriguez wrote:
+> Same test as v1. Include linux/stddef.h before io_uring.h.
 > 
-> On Mon, Dec 07, 2026 at 09:57:35AM +0000, Justin He wrote:
-> >
-> >
-> > > -----Original Message-----
-> > [...]
-> > > > I agree, the split between kvm_running_vcpu and __hyp_running_vcpu on
-> > > > VHE isn't graceful. I couldn't find a cleaner option either without
-> > > > changing the generic KVM_PRE_FAULT_MEMORY path or breaking userspace
-> > > > setup ordering - as you noted, finalizing early can fail and would
-> > > > also block configuring ID regs, vGIC, PMU, or SVE after pre-faulting
-> > > > and before the first KVM_RUN.
-> > >
-> > > On the other hand, we have a unique opportunity to avoid the papering
-> > > over the issue:
-> > >
-> > > - pre-faulting is brand new, and we can still break in as much as we
-> > >   want (we can even take as long as we want to fix it if I disable it
-> > >   upstream right now)
-> > >
-> > > - injecting an event is not something that makes sense much sense
-> > >   without having the state configured. Even if an SError can be
-> > >   injected in the non-NV case, an SEA absolutely depends on having
-> > >   VBAR and such configured.
-> > >
-> > > Given that, pre-faulting and event injection before having defined the
-> > > state is pretty stupid. So I'd really like to explore what it takes to
-> > > get these two suckers to do an early init rather than making
-> > > everything else even more fragile.
-> > >
-> > Agreed. Performing the one-time initialization before vcpu_load() in both
-> > ioctls avoids partial loading altogether. It also ensures that
-> > KVM_SET_VCPU_EVENTS evaluates exception routing against properly
-> > initialized state.
-> 
-> OK so I see that this is something of a mess then, right now, ugh. Thanks
-> for looking into this.
+> arm64 kselftests compile with -I tools/include ahead of the installed
+> uapi headers. io_uring.h then includes tools/include/linux/types.h,
+> which does not define __DECLARE_FLEX_ARRAY. That is the build break on
+> arm64/for-next/selftests. This replaces e2c22fcab26a.
 
-[...]
+Thanks, but I can't replace e2c22fcab26a as the branch is stable.
 
-You're late to that party. See [1], which is merged and on its way to
-Paolo.
+Instead, I've added a one-liner on top to add the missing include. I'll
+push an updated branch this evening.
 
-	M.
-
-[1] https://lore.kernel.org/all/20261207142851.3709151-1-justin.he@arm.com/
-
--- 
-Without deviation from the norm, progress is not possible.
+Will
