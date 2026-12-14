@@ -1,79 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241071;
-	b=a4l+QLf14omcvcU5J9vNUxf/YAiIcdhyETerXaKzlQh5p+S9TbcTZnu9e8gm8Uu+IxDd
-	 6C9taOvF94w7mNsF/c2Yi07OVPvbY/5mrv9t8394lBnmNN4zhvmx98Av3zUXh7vjTpvWo
-	 thEMt5OKm0yzgNLUao+0rV7S/2DKq15S5PTXyUucLc+r771U5Iaxq0QcBdYTmjV41cEnD
-	 VNFlm6+f8OrOi3djjFrCayQSWRpK+b6YYZyfKmANzEJHToKqgmA9+C1JW1pTwWFNWaDp4
-	 H/uE9wc1ih7nk4jZKhAROrfiVSKdZHyGW5erDkSv2MtrmBcxzWxU4xDcMXQ2JWVMpCg==
+	t=1797241217;
+	b=FYdaTTNSsJOf9UQlL407PPcVB6BAmkmIFoEVXRfnEy2Vt1YVAdyxIN9Ii27TG6hgbW4h
+	 bqvjLY32//GhPn9mCE4ULn1pjWg1/Tm1eiCJceFmdfjrfPxDZkpDUkPOVlo4QvAXEoujb
+	 bTxv3RtjDytoRJOmP86zLuvGaJ9rV5pT7sCaj6eDaaPDxDsDfu1YK/LGAxY1XGNhqrM1b
+	 NonIT1ILA19gNfYtEjheAWP1oHtYcCmTf1gsSxFsWlv6i/eq3OeRVfDiM/7dtrQ0qh94i
+	 bJ2/YEqXlQ4E9gFgWmOK3/z9DwEqcz3YmHSOSMNuaZnD9A8acx4BqgFfQXqeB0J/DYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241071;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uXnyjQAta/RgiKWjhJFsNFUt0R7Z+6FA4o+g0n4U+gk=;
-	b=GhRxPr8XjdlbcxpbIDUB3mU06uQN1J+dmVxLpHS9XlZLsk6ViHpgneEqMqsqUWY+6vjB
-	 7zb/n6xWVZF1vBzD+TLEEuGMdaGF5mcNi5AX/xP3eFTil2frppCHyQaUDs8lOwEhMW+BB
-	 cQ+zGvz5lOT8AMJHgF3tjOuj15diNoZFP51iWmMW8xpjbjRC2k4OVPLk/C7Z3ybSL0Gza
-	 uZnoTrTNsOkhFCkDLIsVeliT59370Ze6L4ZJT465zGaFxLRUZAJbFnKHtqsMLTTgo4vVQ
-	 QKf50aPbnrHSn8v7apb2joLqgSyq8jU59xAKLgGckJx45xfSjOibAsZGiqDRF+wloHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241217;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+	b=rJmnfKIaUNBFyK8Nlb0Gt+41MbwUQDhEESjOSlWZIgpSKyFDaKcK7J6F/ug+3loMYI2s
+	 jLblXAsnkiQLxabByl6tLCsSZIa1jN4C8iblEj1UxtkKhxvDft89HScrODPGvQlHuZoK9
+	 M2CU8y3HpcXF1nKDetf7cYui9BU4Oea5vYLY0otOo0mkvbm7y/uvwB1i5vZh0qwJXhu+3
+	 GBIHYhHOmc2r6dMyLm8oMhytLSy/YF4dPswUCCwzjMUZrTdWLxeHkSYzAWWuSBGTH7r/W
+	 Y0drLyFY9hKCYXP9uNFWdXJsqqK+7D7Lfb2YYkYCMIlL6kFBE10bilrbKS1wupVULzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QMFOG7m3;
-	arc=none smtp.remote-ip=95.215.58.132
-Received: from mta1.migadu.com (out-132.mta1.migadu.com [95.215.58.132])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bro/h44Q";
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5120B606A329
-	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 09:37:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5120B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A2B606A327
+	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 09:40:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57A2B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QMFOG7m3
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=bK7YR9VVDOxsXvE35T2oMAZZT3jUG3kOUJnqHQxlwXU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797241068; v=1; x=1797845868;
- b=QMFOG7m3BDrocW/RVa07LGvYxjBwJ9KBWxd68+bdXTOwqARV0nOfBUiCmcrdyuVDjNBUlzyX
- x5USxmIyLJDUe1PFPsHsUEQ0//RUwZAJBHPu06AXgoLShauOUxjODSvNX+QIvZTLvZ7/dJ/Fco/
- /RnWN599hfAwodM9xgMDnGfs=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 962500479bf692bf;
-	Mon, 14 Dec 2026 09:37:48 +0000
-X-Mizu-Trace-ID: 962500479bf692bf
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Will Deacon <will@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Quentin Perret <qperret@google.com>,
-	=?UTF-8?q?=C8=98tefania=20Ion?= <stefion@google.com>,
-	Mihai Moldovanu <mmol@google.com>,
-	Fuad Tabba <tabba@google.com>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 18/18] KVM: arm64: selftests: Check MOPS, PIE, POE and FPMR in a protected VM
-Date: Mon, 14 Dec 2026 09:36:24 +0000
-Message-ID: <20261214093625.3652669-19-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261214093625.3652669-1-fuad.tabba@linux.dev>
-References: <20261214093625.3652669-1-fuad.tabba@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bro/h44Q
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a358881793so1863420f8f.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 01:40:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797241216; x=1797846016; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+        b=bro/h44Q7nOn81u+8e2cYFNHK3pBxq/9PKM7O/HDjLXIGzkj0G+ufO8ZUlK4MVD/nl
+         Z2tbTJ7vc9DprN+mmZxzYhxwqX7YOg52q9Avu9pK3m4SaeuoujOZTlU+MIvIlqrDsbsx
+         mCCe1sequKkM9KAILzAprsSr+K5EK941BVEeU1K8f9Ma152G0glDvzRGQvBqBVV6OKHK
+         M+gcBCk5YRReu75mSAxWZTXiFRl5RaCRfgVDgkEpzBiYf5MwSBowFxJwE6q5PMPA67oy
+         ZIR6e96h3+MEIjSCP4c9pMfz0meyNDtN+RwnDgtk6R2gtWXWkyL1YRlGL/RhRX4SUTrb
+         H0Ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797241216; x=1797846016;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
+        b=fq0WlDtOUA6UiI7iaF8kdUPQnonlEM4W9ONljZrWjziQW3CEc38oYQak63m3gUPZ8r
+         gGDWg6Z9u1JINXxrCz04tJHKGKqdgAIxrSRCE65sHwZqt8RaiHCRvSuuvid+uTiZ3Ahj
+         +ljqvoMhawqfWXdGUupYw4y5jH7xeNBXBnKKb35xXI2EanY6P1JqsOGbJswF8kQjL024
+         dblOVOXac0UHcn2/m2U8rgAs3DcEev4NNAC6cJMcN8yYoGPVwhvIMACtV71Aix+RLOoO
+         8N44kS7woeR5MhsiBQWId2op49P+PatdTZ9xXywbTq4vKs1HeyyvCOtYReRUZahpEy0V
+         sf7A==
+X-Forwarded-Encrypted: i=1; AL+hErF5PRoJchpf10wFwZx5MLOg/Qyz6EDs76Zs8xJuL3FHtzqc/+usSLjS37J6vg1NWmW/vK+EePzhWY9RBSYtyio=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/DEOhIEqz+MU4rRkoem7xOoamvMRHEWBdm9HPtp0mYgHZZY1k
+	TRYoHfezZUR1gjLNFMsbnBjkcvQrYtxyFX/D+EhKI7ZpJ/RjGLrJ/YSs
+X-Gm-Gg: AZFdTZf1crKUCYK6rd8WCiGpQEYEd7QG+XX3zkXlSpzDQwTmRCnAIN0BI7EJe5finYA
+	p5dIhAw2WZ2jC2qRFosE1zW+asEvgFvEBI6mJ3Nc4hVkF7GAl1rQfutHYl4RjTjCltjASMMGW1G
+	IBxo57MCZ5W0U305uGwiy4B9Wg08k9cIy70gwhXU8z1fHfhg8ng1Jo4JkMKAh+r2tF+uXGE+cxe
+	X3x36k7JluMF3n0sOHXgMQys3lda3fSvy7a65pvQ33fUw2GF6GqgMbDlgZ1TrWx+TeayjMxjEoM
+	Okuoncv/bGEoKMPE5C37TDHNG8u2VZlpCL8+itdjSJyesDEBpRnTjO5MuCYx6/xNIqYLxaHfrmR
+	LgqvAxgNzEQr1MmV220gCeNVEobVzas1mo8q/PXKu+kL4r0nBh3uAMEuKKgk5I9agDQwFXcl/kN
+	0TZ6m6f4xlEDP1qWt2CdHgaQYrnuLHYoIAoqSnltgQgKuurYdMljvulMKc75l9IqzkILF7il14y
+	cX6TAV5h56bVbpFJIdnEpbcynbp30YpICYpXp2JmGRfYAuIbyq7J4UBsDO/RgzCuP7S8q1GK8ia
+	gw==
+X-Received: by 2002:a5d:5c81:0:b0:492:20e0:f200 with SMTP id ffacd0b85a97d-4e4e472a57fmr9512794f8f.14.1797241215436;
+        Mon, 14 Dec 2026 01:40:15 -0800 (PST)
+Received: from krava ([2a02:8308:a00c:e200::25dc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261772sm9237747f8f.51.2026.12.14.01.40.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 01:40:15 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Mon, 14 Dec 2026 10:40:11 +0100
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Chris Down <chris@chrisdown.name>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 1/4] uprobes/x86: Don't warn if the new trampoline
+ can't be unmapped
+Message-ID: <ax-5e60hEViZVZSn@krava>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
+ <axrwVvcMM0ROzTFG@gremlin>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,126 +138,74 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axrwVvcMM0ROzTFG@gremlin>
 
-For each of MOPS, S1PIE, S1POE and FPMR that a protected VM's ID
-registers advertise, EL2 has to set up the HCRX_EL2 enables and the
-fine-grained traps to match.
+On Thu, Dec 10, 2026 at 06:39:47PM +0000, Lorenzo Stoakes (ARM) wrote:
+> On Wed, Dec 09, 2026 at 07:32:54PM -0500, Chris Down wrote:
+> > If swbp_optimize() fails, __arch_uprobe_optimize() unmaps the
+> > trampoline it has just created. The next patch seals all special
+> > mappings when CONFIG_MSEAL_SYSTEM_MAPPINGS is enabled, which includes
+> > uprobe trampolines, and then this do_munmap() would fail with -EPERM
+> > and warn a second time.
+> >
+> > Nothing is really leaked if the trampoline stays mapped, since
+> 
+> Really? The commit that established the WARN_ON_ONCE() is commit 07c308eb2bcf
+> ("uprobes/x86: Do not leak trampoline vma mapping on optimization failure")
+> whose whole raison d'etre was to eliminate a leak.
+> 
+> And this seems contradictory to the documented requirement of mseal sysmap (even
+> though it's already incorrect in practice) that you're not allowed to remap or
+> unmap special mappings over their lifetime, but here you now are in fact doing
+> that and just hiding the error?
+> 
+> That seems broken?
+> 
+> > get_uprobe_trampoline() reuses any existing trampoline which is in
+> > reach of the probe. The failed optimisation has already warned as
+> > well, so let's just drop the warning on do_munmap().
+> 
+> But the warning is now a direct product of this not being sealed?
+> 
+> This feels like a lazy fix - honestly I think the series must actually establish
+> the invariant that mseal sysmaps was supposed to have, i.e. figure out a way not
+> to unmap if you really want something sealed, or if it's sensible to unmap, then
+> don't seal.
 
-Check from the guest that each feature works when its ID field is set,
-and UNDEFs when it's clear. Working means that its registers read back
-what the guest writes or, for MOPS, that a SETP/SETM/SETE fill
-completes. Also check that ID_AA64PFR2_EL1, ID_AA64ISAR3_EL1 and
-ID_AA64MMFR3_EL1 expose only what pKVM supports, and that WFxT and the
-128-bit System register features stay hidden.
+ok, I think it's better to keep unmapping the trampoline when the
+optimization fails.. is there a way we could seal the mapping only
+after the optimization succeeds? from that point on it needs to
+stay mapped anyway
 
-Tested-by: Ștefania Ion <stefion@google.com>
-Tested-by: Mihai Moldovanu <mmol@google.com>
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
----
- .../selftests/kvm/arm64/pkvm_id_regs.c        | 67 +++++++++++++++++++
- 1 file changed, 67 insertions(+)
+jirka
 
-diff --git a/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c b/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
-index 2272ae24d7027..302c69d287c0e 100644
---- a/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
-+++ b/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
-@@ -33,6 +33,11 @@
- #define DBGBCR_VAL	((0xfUL << 5) | (1UL << 1))
- #define DBGWCR_VAL	((0xffUL << 5) | (3UL << 3) | (1UL << 1))
- 
-+/* The patterns set only allocated field values, since a reserved one reads back UNKNOWN. */
-+#define PIR_PATTERN	0xeca87653210eca87UL
-+#define POR_PATTERN	0x76543210UL
-+#define FPMR_PATTERN	0x2a5a55c000UL
-+
- extern unsigned char brk_insn;
- 
- static volatile bool undef_expected, undef_seen;
-@@ -126,6 +131,19 @@ static void assert_id_regs(void)
- 	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ISAR2_EL1) &
- 			(ID_AA64ISAR2_EL1_APA3_MASK | ID_AA64ISAR2_EL1_GPA3_MASK), 0);
- 
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ISAR2_EL1) &
-+			(ID_AA64ISAR2_EL1_WFxT_MASK | ID_AA64ISAR2_EL1_SYSREG_128_MASK |
-+			 ID_AA64ISAR2_EL1_SYSINSTR_128_MASK), 0);
-+
-+	/* Of these registers, only the fields of the features pKVM supports may be non-zero. */
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64PFR2_EL1) & ~ID_AA64PFR2_EL1_FPMR_MASK, 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ISAR3_EL1) &
-+			~(ID_AA64ISAR3_EL1_FPRCVT_MASK | ID_AA64ISAR3_EL1_LSFE_MASK |
-+			  ID_AA64ISAR3_EL1_FAMINMAX_MASK | ID_AA64ISAR3_EL1_LSUI_MASK), 0);
-+	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64MMFR3_EL1) &
-+			~(ID_AA64MMFR3_EL1_TCRX_MASK | ID_AA64MMFR3_EL1_SCTLRX_MASK |
-+			  ID_AA64MMFR3_EL1_S1PIE_MASK | ID_AA64MMFR3_EL1_S1POE_MASK), 0);
-+
- 	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64DFR1_EL1), 0);
- 	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64AFR0_EL1), 0);
- 	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64AFR1_EL1), 0);
-@@ -186,6 +204,54 @@ static void assert_undef_regs(void)
- 	GUEST_ASSERT_UNDEF(asm volatile(".arch_extension sve\n rdvl x0, #1" : : : "x0"));
- }
- 
-+/* setp [x0]!, x1!, x2; setm; sete */
-+static void mops_set(void *dst, u64 len, u64 val)
-+{
-+	register void *d asm("x0") = dst;
-+	register u64 n asm("x1") = len;
-+	register u64 v asm("x2") = val;
-+
-+	asm volatile(".inst 0x19c20420\n\t.inst 0x19c24420\n\t.inst 0x19c28420"
-+		     : "+r"(d), "+r"(n) : "r"(v) : "cc", "memory");
-+}
-+
-+/* A feature's registers and instructions work when it's advertised and UNDEF when hidden. */
-+static void assert_feature_access(void)
-+{
-+	u64 mmfr3 = read_sysreg_s(SYS_ID_AA64MMFR3_EL1);
-+	u64 buf[4] = {};
-+	int i;
-+
-+	if (SYS_FIELD_GET(ID_AA64MMFR3_EL1, S1PIE, mmfr3)) {
-+		GUEST_ASSERT_RW(SYS_PIR_EL1, PIR_PATTERN);
-+		GUEST_ASSERT_RW(SYS_PIRE0_EL1, PIR_PATTERN);
-+	} else {
-+		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_PIR_EL1));
-+		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_PIRE0_EL1));
-+	}
-+
-+	if (SYS_FIELD_GET(ID_AA64MMFR3_EL1, S1POE, mmfr3)) {
-+		GUEST_ASSERT_RW(SYS_POR_EL1, POR_PATTERN);
-+		GUEST_ASSERT_RW(SYS_POR_EL0, POR_PATTERN);
-+	} else {
-+		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_POR_EL1));
-+		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_POR_EL0));
-+	}
-+
-+	if (SYS_FIELD_GET(ID_AA64PFR2_EL1, FPMR, read_sysreg_s(SYS_ID_AA64PFR2_EL1)))
-+		GUEST_ASSERT_RW(SYS_FPMR, FPMR_PATTERN);
-+	else
-+		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_FPMR));
-+
-+	if (SYS_FIELD_GET(ID_AA64ISAR2_EL1, MOPS, read_sysreg_s(SYS_ID_AA64ISAR2_EL1))) {
-+		mops_set(buf, sizeof(buf), 0x5a);
-+		for (i = 0; i < ARRAY_SIZE(buf); i++)
-+			GUEST_ASSERT_EQ(buf[i], 0x5a5a5a5a5a5a5a5aUL);
-+	} else {
-+		GUEST_ASSERT_UNDEF(mops_set(buf, sizeof(buf), 0x5a));
-+	}
-+}
-+
- static void guest_baseline(void)
- {
- 	pkvm_guest_init();
-@@ -193,6 +259,7 @@ static void guest_baseline(void)
- 	assert_id_regs();
- 	assert_debug_regs();
- 	assert_undef_regs();
-+	assert_feature_access();
- 
- 	/* Cache ID registers don't UNDEF (forwarded to the host when trapped). */
- 	(void)read_sysreg_s(SYS_CTR_EL0);
--- 
-2.47.3
 
+> 
+> >
+> > Reviewed-by: Jeff Xu <jeffxu@google.com>
+> > Signed-off-by: Chris Down <chris@chrisdown.name>
+> > ---
+> >  arch/x86/kernel/uprobes.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
+> > index fc07bcd0f462..f3e99ec2c635 100644
+> > --- a/arch/x86/kernel/uprobes.c
+> > +++ b/arch/x86/kernel/uprobes.c
+> > @@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
+> >  		return PTR_ERR(tramp);
+> >  	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
+> >  	if (WARN_ON_ONCE(ret) && new_mapping)
+> > -		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
+> > +		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
+> >  	return ret;
+> >  }
+> >
+> > --
+> > 2.56.1
+> >
+> 
+> --
+> Cheers, Lorenzo
