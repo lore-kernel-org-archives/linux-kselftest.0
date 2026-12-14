@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797271316;
-	b=yZ1hdRo1hVYMLMUEsSViaSDiv85M9aIm4xVkZwlphcS+KdTpLQi/BZTucfQ6iPjxquAi
-	 bOFhK0yFk9WS5E9+9IVwJZ+DuTPEDxuWevZCEGmU0K4PF97Pncu4TVplSBguxPrCkiOWp
-	 dVqmZ0A1j4LI1wTygPUu0ayAGdcVivg8bbNjzSkqNdVcXIwLylp6NJ6BVhfyGh6P4/Sdg
-	 Q+dqwkUsjXoZ+O6sSIpWPnhyjtVptGukCwSDKz6+dUy9W2+EHYYRx77TD/wWCv0+JfOlf
-	 f+yCj4Jw8Bo7OamcsA/Otdi0sONFPUboTq4py94Oe7C6pvKzAkoYOj04OqfUDoiv3AA==
+	b=won5s8wMZ4wNolSyKB97nvm6DEOXU+3IiFnlm7UGgyXJ9PWXCgjoi8wpoVNyvoqzNPxl
+	 8EExS+Vh5Kzs664UQykeqUw3Okk0ioPfBc5G7JSbyKua/xIgdmHgAyts+0z0zpAlDl287
+	 jhattE482VsQuiVCWrNO6iJtDqXcLMxrVC1x7Edx5q41afrqH1eulc5rDuI8dnTb4itb+
+	 2b/l8nE+Cr2HHdDNcON9sxbDGXI0pLB/9x4Yvn5ImGAMtwdB48XwMYLk4Zecz4rmII65U
+	 7zasW+k3jC0P8ircCqu1Fvv4TcRniWwDHTrTnH8gx3kSxxT1jIB8fokkt9fXn7J21KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797271316;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lVPS3wO8MTRoygHBpTcW53co0t3oByDQrUAOVq9O2Zg=;
-	b=ZGsdf9X20TNDrr/i0u1CLQMusf44cNHHtFNwmBsYLCbdlr5ydOQFA4wG7FrDO1gYz0AV
-	 +lJVMJyMHsU5ueZ8ElVhlJS02UaD0IE96AmFQkUeKZHG3x+53ZKp5DoRDHYPuHcTx8HJ8
-	 m4ZYL35OCGUnYJxaXUHoQRW0jAiJqFR4p54/L8Rl8TveADlRmajOpImAGklk/ZfzD1zim
-	 8mBapqXCSJJ3OsBD31Oiti8975rX9SzLr/uD/jE+t7Zci71PdLoDJ42RQeS1IWYgVY7dp
-	 R7wkXzEYAUG9FsZ+X0L42LcwhsWKn+B9enAmlu9GRsg7lqB/HfOWQzlP8wZddqYOTkg==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=yOT+17r2C6DAULVOVvTLFrzbR7Nbv0EXxNRgukiz2dU=;
+	b=P+pHR+f5kFzlF67GSpMPryMemEf5xXXSsO7LlN8Qiojrz0OszNPrHAYb7hZf1v0XrL0Z
+	 QqIEa539UFhFlQGZ8/x+1ViOiQ76AgiECCG1hi6NrxrCnzY1VAvNVsqX1Qp+HbWKkKiMk
+	 t2QZXtNya80Ko0w0m3ZTo7rj7PPh0tiEri4AKPh8zwS3+D8lzziCxJIcf4Xqr/UQzP2wj
+	 L9ODqSTO0+LalSqbPRN+Dk5VdJghAt4oOHF1c4VV45Vvs8rQgIp6fUqOryHxYAIbJQGtO
+	 63zAAhO1/PwsKt8N9xPleOOypuWFjDmrbOE0uygtKvc08eDA5ZR0Iyve1+MlFQ3etNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=corp.free.fr;
 	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=ZSK4ctol;
+	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=p7137sUI;
 	arc=none smtp.remote-ip=212.27.60.169
 Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B15606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B9E606A31F;
 	Mon, 14 Dec 2026 18:01:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9B15606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9B9E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=ZSK4ctol
+	dkim=pass (2048-bit key) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=p7137sUI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1797271312; bh=jURal1NQrEd0SWbPYRU+hRa6WkA9xZY5lzDKpxdzxdA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ZSK4ctolRF3DZzoIYKteEYGb/0mBnxzTtMv/DXR+9O80Ld18ewZN9EivIRSgKU5yP
-	 2kVoTw/MTioD940x3i5EN6ReCqUGIiXNwdJ3w9eefRrsMgPpcAbIEFyPjX8Fzh35Lr
-	 Zpt8/uI6Hd5P6thTrWS6e8JTmvCzwPGjj/O+3xuhRHda3ge0940QOCMo3daUEKWMaK
-	 PdmwdyJSpXoY2wd0FCt5sLyOhxI91tVQA9Gj6UBpil1r48LOcgmJZ7L6F5yo100T9d
-	 BuuXKr9I812sJefpk3qRlmw8R3B2U4YwttkkW5xwJol0d8WEdEOylqmbfF4nmlWW06
-	 s1edEjU3JhJaw==
+	t=1797271312; bh=CglbqYQ8ReI+rYma54+XgccaLPac8E4NJz1vTFudH8s=;
+	h=From:To:Cc:Subject:Date:From;
+	b=p7137sUIXA7UAr/osItdkwi4Qj3sGrkaE81bkp3bE3oq4NCW6bJvbbLBJgOeM5eA+
+	 +aCpp/4UUIBzQ6HNF4CAdAh304622fxbhqR2fG01JjobrxYkJJGUx/J0+Jahd1TaEa
+	 AbK2tFmqyEqUfiMr99WLrhNyH5DwlUx1lYP1VpLG6h30gk1sxol0wX3A6+re4V/GsL
+	 CBjfjNNteiSdPHwoAVG70DYx3PUvkNDY0yGt3NJknlnnLBvqT1SXpErzBBi0A3foiD
+	 E2oNR8hGYxantdhZMIBx/A187EZZeDkFDq6SKd/+FLYi7Hl4uMcfdIF9LKBfmPDg/y
+	 zThO75ISkZSgw==
 Received: from localhost.localdomain (82-66-150-212.subs.proxad.net [82.66.150.212])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 88F6244C6E43;
+	by rcs.proxad.net (Postfix) with ESMTPSA id 0795F44C6E42;
 	Mon, 14 Dec 2026 19:01:52 +0100 (CET)
 From: Alexandre Cassen <acassen@corp.free.fr>
 To: Saeed Mahameed <saeedm@nvidia.com>,
@@ -70,13 +69,12 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	netdev@vger.kernel.org,
 	linux-rdma@vger.kernel.org,
 	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v5 1/6] net/mlx5e: TC, offload RX queue mapping in NIC flows
-Date: Mon, 14 Dec 2026 19:01:37 +0100
-Message-ID: <20261214180145.1290933-2-acassen@corp.free.fr>
+	linux-kselftest@vger.kernel.org,
+	=?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?= <ast@fiberby.net>
+Subject: [PATCH net-next v5 0/6] tc flower: tunnel key partitioning for RX queue steering
+Date: Mon, 14 Dec 2026 19:01:36 +0100
+Message-ID: <20261214180145.1290933-1-acassen@corp.free.fr>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214180145.1290933-1-acassen@corp.free.fr>
-References: <20261214180145.1290933-1-acassen@corp.free.fr>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -88,180 +86,132 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-skbedit queue_mapping steers a flow to one RX queue. ice, hns3 and
-octeontx2 already offload it. Add it to mlx5e NIC flows. The rule points
-to the direct TIR of the channel and skips the VLAN and MAC filters, like
-ethtool steering rules.
+RSS cant spread GTP-U traffic between a few endpoints. The outer headers
+barely vary and mlx5 does not hash the TEID. One flower rule per TEID does
+not scale.
 
-The direct TIR takes over the destination of the rule. The action must
-come last and cannot follow a terminating action such as ok, goto or
-mirred. A goto would also unbalance the reference count of its chain
-table.
+Add a flower key for the GTP-U TEID with a mask and offload it on mlx5e
+NIC flows with skbedit queue_mapping. One rule then steers a block of
+TEIDs to an RX queue. This "TEID partitioning" supports fine-grained
+session placement. In a 5G mobile network, the UPF can place a session on
+a CPU by allocating its TEID from the right block [1]. Any scheduling
+algorithm can then pick that block.
 
-Removing the channel of a rule drops its traffic until the channel
-returns. ethtool refuses such a change for its own rules, not for TC
-rules. A channel change racing with the range check of a new rule has
-the same result. The check reads real_num_rx_queues. A read of
-num_channels can be torn by the struct copy that writes it.
-real_num_rx_queues never exceeds the number of direct TIRs.
+  tc filter add dev eth0 ingress protocol ip flower skip_sw \
+      ip_proto udp dst_port 2152 gtpu_teid 0x40000000/0xc0000000 \
+      action skbedit queue_mapping 1 skip_sw
 
-Tested on ConnectX-7 with firmware 28.48.1000.
+The TEID key reads the packet as received, and software matches it
+too. enc_key_id keeps its meaning, the key of a decapsulated tunnel. A
+later series will add the same kind of key for the VXLAN and GENEVE VNI
+and for the GRE key. This series builds on an earlier GTP-U work [2].
 
-Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
----
-The range check takes no lock. mlx5e caps real_num_rx_queues at the
-maximum channel count before TC can add a rule. A channel increase that
-fails sets it back. A rule checked in between then drops its traffic,
-like a rule whose channel goes away. state_lock would close that window
-but the count can still drop right after the check.
+Patch 1 adds queue mapping to mlx5e NIC flows. Patches 2 to 4 add the
+TEID key to the flow dissector and flower, with its test. Patch 5 offloads
+it on mlx5e NIC flows. Patch 6 documents the result.
 
+Tested on ConnectX-7 with firmware 28.48.1000 in NIC mode. GTP-U needs
+flex parser profile 3. The selftest passes under QEMU and skips on a
+kernel or a tc without the TEID key.
+
+Multiple AI tools were used to test this feature.
+
+The iproute2 support is posted separately as v2 [9].
+
+v5:
+- mlx5: check the queue of a rule against real_num_rx_queues. The
+  lockless read of num_channels could be torn.
+- flow_dissector: ignore a header with another GTP version. Patch 5
+  notes that ConnectX-7 does not check it.
+- selftest: send a GTP version 2 header. Report a skip on an old tc or
+  kernel and fail on a refused filter. The negative check uses its own
+  handle and removes its filter.
+- docs: say where mlx5 offloads the key. Move the channel note under the
+  queue_mapping item and fix its off by one.
+- mlx5: patch 1 notes that a rule skips the VLAN and MAC filters, like
+  an ethtool rule.
+- mlx5: move the GTPU key after CVLAN, away from the tunnel keys. This
+  series and the net fix [8] then apply in any order.
+The first four follow the netdev Sashiko review of v4 [10].
+
+v4:
+- Reduce the scope of the series to the GTP-U TEID only.
+- Replace enc_key_id without a tunnel device by a GTP-U TEID key that
+  software matches too, as Jianbo suggested [6]. Patches 2 to 5
+  replace patch 10 of v3.
+- Drop the enc_key_id mask. The TEID key has its own mask, and RX queue
+  steering no longer needs it. Patches 1 and 5 to 7 of v3 go with it.
+  Patches 2 to 4 of v3 still fix a key wider than the VNI and go in a
+  separate series [7].
+- Patch 9 of v3 fixes a bug of its own and goes to net alone [8].
+- mlx5: keep the TEID match to NIC flows, as Jianbo suggested [6]. The
+  eswitch part and its min inline check are gone.
+- Rebase on net-next.
+
+v3:
+- cxgb4: add the Reviewed-by from Potnuri.
+- selftest: skip when tc or the kernel drops the mask.
+- mlx5: new patch 9 refuses the tunnel keys that mlx5e used to ignore
+  without a tunnel device. Patch 10 now only lets enc_key_id through.
+- mlx5 outer key: refuse a VXLAN or GENEVE mask that leaves no VNI bit,
+  like cxgb4. In v2 the firmware refused such a NIC flow and tc got
+  EINVAL without a message.
+The selftest and patch 9 changes follow the Sashiko review of v2 [4]. The
+sashiko.dev review of v2 found the VNI mask one [5].
+
+v2:
+- cxgb4: also refuse a mask that leaves no VNI bit.
+- cxgb4, nfp and mlx5: add Fixes tags.
+- selftest: run the enc_key_id mask test in software only.
+- mlx5 queue mapping: refuse it after any terminating action.
+- mlx5 outer key: refuse other tunnel keys and representors that need
+  inlining.
+- docs: drop a wrong sentence about skip_sw and name the tunnel ports.
+- nfp and selftest: wrap two lines over 80 columns.
+The first six follow the Sashiko review of v1 [3].
+
+v4: https://lore.kernel.org/netdev/20261209160921.274900-1-acassen@corp.free.fr/
+v3: https://lore.kernel.org/netdev/20261122213200.3207385-1-acassen@corp.free.fr/
+v2: https://lore.kernel.org/netdev/20261117092915.255194-1-acassen@corp.free.fr/
+v1: https://lore.kernel.org/netdev/20261109131039.959438-1-acassen@corp.free.fr/
+[1] https://gtp-guard.org/articles/5g-upf-pump-up-the-volume/#benefits-of-range-partitioning
+[2] https://github.com/acassen/research/tree/main/UPF-flow-steering
+[3] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261109131039.959438-1-acassen%40corp.free.fr
+[4] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261117092915.255194-1-acassen%40corp.free.fr
+[5] https://lore.kernel.org/r/sashiko-outbox-220570@kernel.org/
+[6] https://lore.kernel.org/netdev/e70f147f-d9b0-46b2-8104-2c1f7ceb782d@nvidia.com/
+[7] https://lore.kernel.org/netdev/20261211072315.1733689-1-acassen@corp.free.fr/
+[8] https://lore.kernel.org/netdev/20261211071934.1730398-1-acassen@corp.free.fr/
+[9] https://lore.kernel.org/netdev/20261209160948.275391-1-acassen@corp.free.fr/
+[10] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209160921.274900-1-acassen%40corp.free.fr
+
+Alexandre Cassen (6):
+  net/mlx5e: TC, offload RX queue mapping in NIC flows
+  net: flow_dissector: add a GTP-U TEID key
+  net/sched: cls_flower: match the GTP-U TEID
+  selftests: forwarding: tc_flower: test the GTP-U TEID key
+  net/mlx5e: TC, match the GTP-U TEID in NIC flows
+  docs: networking: describe GTP-U TEID partitioning in TC queue
+    filtering
+
+ Documentation/netlink/specs/tc.yaml           |  8 +++
+ Documentation/networking/tc-queue-filters.rst | 18 +++++
  .../net/ethernet/mellanox/mlx5/core/Makefile  |  3 +-
  .../mellanox/mlx5/core/en/tc/act/act.c        |  1 +
  .../mellanox/mlx5/core/en/tc/act/act.h        |  1 +
  .../mellanox/mlx5/core/en/tc/act/rx_queue.c   | 67 +++++++++++++++++++
- .../net/ethernet/mellanox/mlx5/core/en_tc.c   |  4 ++
+ .../net/ethernet/mellanox/mlx5/core/en_tc.c   | 27 ++++++++
  .../net/ethernet/mellanox/mlx5/core/en_tc.h   |  1 +
- 6 files changed, 76 insertions(+), 1 deletion(-)
+ include/net/flow_dissector.h                  |  9 +++
+ include/net/flow_offload.h                    |  6 ++
+ include/uapi/linux/pkt_cls.h                  |  3 +
+ net/core/flow_dissector.c                     | 33 +++++++++
+ net/core/flow_offload.c                       |  7 ++
+ net/sched/cls_flower.c                        | 35 ++++++++++
+ .../selftests/net/forwarding/tc_flower.sh     | 67 +++++++++++++++++++
+ 15 files changed, 285 insertions(+), 1 deletion(-)
  create mode 100644 drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/Makefile b/drivers/net/ethernet/mellanox/mlx5/core/Makefile
-index a1871259210d..f8d1696ab5eb 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/Makefile
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/Makefile
-@@ -56,7 +56,8 @@ mlx5_core-$(CONFIG_MLX5_CLS_ACT)     += en/tc/act/act.o en/tc/act/drop.o en/tc/a
- 					en/tc/act/vlan.o en/tc/act/vlan_mangle.o en/tc/act/mpls.o \
- 					en/tc/act/mirred.o en/tc/act/mirred_nic.o \
- 					en/tc/act/ct.o en/tc/act/sample.o en/tc/act/ptype.o \
--					en/tc/act/redirect_ingress.o en/tc/act/police.o
-+					en/tc/act/redirect_ingress.o en/tc/act/police.o \
-+					en/tc/act/rx_queue.o
- 
- ifneq ($(CONFIG_MLX5_TC_CT),)
- 	mlx5_core-y			     += en/tc_ct.o en/tc/ct_fs_dmfs.o
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.c
-index 0380a04c3691..9b5d7d5ee271 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.c
-@@ -41,6 +41,7 @@ static struct mlx5e_tc_act *tc_acts_nic[NUM_FLOW_ACTIONS] = {
- 	[FLOW_ACTION_ADD] = &mlx5e_tc_act_pedit,
- 	[FLOW_ACTION_CSUM] = &mlx5e_tc_act_csum,
- 	[FLOW_ACTION_MARK] = &mlx5e_tc_act_mark,
-+	[FLOW_ACTION_RX_QUEUE_MAPPING] = &mlx5e_tc_act_rx_queue,
- 	[FLOW_ACTION_CT] = &mlx5e_tc_act_ct,
- };
- 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.h b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.h
-index 2e528b2c34d6..e6df5f0f27a7 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/act.h
-@@ -94,6 +94,7 @@ extern struct mlx5e_tc_act mlx5e_tc_act_sample;
- extern struct mlx5e_tc_act mlx5e_tc_act_ptype;
- extern struct mlx5e_tc_act mlx5e_tc_act_redirect_ingress;
- extern struct mlx5e_tc_act mlx5e_tc_act_police;
-+extern struct mlx5e_tc_act mlx5e_tc_act_rx_queue;
- 
- struct mlx5e_tc_act *
- mlx5e_tc_act_get(enum flow_action_id act_id,
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
-new file mode 100644
-index 000000000000..4a3f46f134e1
---- /dev/null
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/rx_queue.c
-@@ -0,0 +1,67 @@
-+// SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB
-+
-+#include "act.h"
-+#include "en/tc_priv.h"
-+#include "en/rx_res.h"
-+
-+/* No action runs after a terminating one */
-+static bool
-+tc_act_rx_queue_is_reachable(struct flow_action *flow_action, int act_index)
-+{
-+	struct mlx5e_tc_act *tc_act;
-+	int i;
-+
-+	for (i = 0; i < act_index; i++) {
-+		tc_act = mlx5e_tc_act_get(flow_action->entries[i].id,
-+					  MLX5_FLOW_NAMESPACE_KERNEL);
-+		if (tc_act->is_terminating_action)
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
-+static bool
-+tc_act_can_offload_rx_queue(struct mlx5e_tc_act_parse_state *parse_state,
-+			    const struct flow_action_entry *act,
-+			    int act_index,
-+			    struct mlx5_flow_attr *attr)
-+{
-+	struct net_device *netdev = parse_state->flow->priv->netdev;
-+	struct flow_action *flow_action = parse_state->flow_action;
-+	struct netlink_ext_ack *extack = parse_state->extack;
-+
-+	/* The direct TIR takes over the destination of the rule */
-+	if (!flow_action_is_last_entry(flow_action, act) ||
-+	    !tc_act_rx_queue_is_reachable(flow_action, act_index)) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "RX queue mapping must be the last action and cannot follow a terminating action");
-+		return false;
-+	}
-+
-+	if (act->rx_queue >= READ_ONCE(netdev->real_num_rx_queues)) {
-+		NL_SET_ERR_MSG_MOD(extack, "RX queue index out of range");
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
-+static int
-+tc_act_parse_rx_queue(struct mlx5e_tc_act_parse_state *parse_state,
-+		      const struct flow_action_entry *act,
-+		      struct mlx5e_priv *priv,
-+		      struct mlx5_flow_attr *attr)
-+{
-+	attr->nic_attr->rx_tirn = mlx5e_rx_res_get_tirn_direct(priv->rx_res,
-+							       act->rx_queue);
-+	attr->action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
-+
-+	return 0;
-+}
-+
-+struct mlx5e_tc_act mlx5e_tc_act_rx_queue = {
-+	.can_offload = tc_act_can_offload_rx_queue,
-+	.parse_action = tc_act_parse_rx_queue,
-+	.is_terminating_action = true,
-+};
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-index 707af8f014e8..336b3c8bbb5b 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-@@ -1270,6 +1270,10 @@ mlx5e_add_offloaded_nic_rule(struct mlx5e_priv *priv,
- 		dest[dest_ix].type = MLX5_FLOW_DESTINATION_TYPE_TIR;
- 		dest[dest_ix].tir_num = nic_attr->hairpin_tirn;
- 		dest_ix++;
-+	} else if (nic_attr->rx_tirn) {
-+		dest[dest_ix].type = MLX5_FLOW_DESTINATION_TYPE_TIR;
-+		dest[dest_ix].tir_num = nic_attr->rx_tirn;
-+		dest_ix++;
- 	} else if (attr->action & MLX5_FLOW_CONTEXT_ACTION_FWD_DEST) {
- 		dest[dest_ix].type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
- 		if (attr->dest_chain) {
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h
-index 53b6043e33d2..e57f969c639d 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.h
-@@ -67,6 +67,7 @@ struct mlx5e_tc_update_priv {
- struct mlx5_nic_flow_attr {
- 	u32 flow_tag;
- 	u32 hairpin_tirn;
-+	u32 rx_tirn;
- 	struct mlx5_flow_table *hairpin_ft;
- };
- 
 -- 
 2.43.0
 
