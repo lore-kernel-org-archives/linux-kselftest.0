@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277132;
-	b=l6uBPN/QV8E2Mk7xCRNGPIxK1c+JxGDcs1zg8Oe11u4TqmhfppSEIAMZ+AvqeL2M+DzF
-	 Bqss9y2DcQBjzovXCqx/Gd2NSPZ2Tpta8X4Z2FB8rDbWDBE1o8lgKjEuvuo6f4ILSAQEp
-	 byh6y4+IY5687SBfIlCi4JRuvG59r3cQQlZEBPYC0ZKTS2CjkBrKyQPJpIakRM29rnaIg
-	 TK7o4HR8x3FytF6VIlieApKC+eRA3Nu16Ciuw3RpakBpRsG3+RccGob4nTlztkGbZDfmt
-	 ZvAwl+p/kkTNjLLyJsw6+a9GmYQ8W9q7CFEZgEFDLD9HaXVAnJmCg2c4PFLKC7V4mdg==
+	t=1797277139;
+	b=VKoFQngstVx3KUrvXhP/c/Qc5XsEY8C8EOADz8FvOxP9/8LR26EldWSYuthnwEKZAAKU
+	 E0SUCQb/bmtdKHcmy5H2ilFRioXoVWb7JQAPNK65Cl6JfjIMa4NaRPngDAEjAwhrfVwRt
+	 9K2Zl1VHQ6gHzteO0nhjNiBeFSkDQZJJlKs6en7rGF8f7G5+gJeRZetRVV4HhwJozY/zP
+	 /RSlEtOTMo7+V1LkWqkg9EvSFnB/ihBpgW3a0Q1GZyJ9UB9H/e+Q87llOypZbzsPoHO6n
+	 EEz4GV58zBc1WmBQXXMqjt4Z/DdNkAESEyC/HnJP4NlRwyUW7VZM9B6ViyNbGdDRsVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277139;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=SRIqG9jfS4ouZ2YMBfBG6+/SSfUQnIwS5SD261CQlyk=;
-	b=xUquv4xY5yBaYJI0o3E/XsRSeQQP9ScKTiJrDDolbjUWX7rpx/kZHlWD1zAcO2vspsbx
-	 4SwuyenXtVX+mN07WtY3jw71wVh1qZR+P9Az4DTe6bMAolB5ETadeGcxLNX6aQogGMqCm
-	 jNnked4sN+NDMegiQ5M99MVXj2Oav+Z/bocT+HB/srSDhr+qb0LmkYnFbvulOXZSZgAvi
-	 BZFEUdxvQwdFDcmKu4Ii0XR8zgHY8BunccMqZIni6JGaGXpMJpEN4Zmtdy/9GFS3yMw2o
-	 NkLnIO5Nyy6GWDkLt8dfxvRZgo2lov2xy2J42KUgo5rovpoQ32hjuRRDtWXVBsOKqGg==
+	bh=mmI0BWqoGDXTtkWb0rJenK/lUfBLCgSDxRjkZlSG/b4=;
+	b=4WIiVmTw6jtCvI1YVSbsihlccitKjqOP7rTgsNKQxFqjcGBK+K2i5cwBamjYNNVUZAkT
+	 076MZiBPMm9HTYZ8OPGQPC+eAjoSJ+C+vBpsPs7R0Zu71+ua89h/JOEcvcwhWDvb1a/Xc
+	 35XWDsbGx9g7zBDSDxSPEZ4O0pyBygLeeyV52bVGwC+EooDYkhMjHR9nKDbjCmFXyymcB
+	 qb4nKEWK/4T/ijg8K88496vkZIXLCY46obDDzfyq5jYV31zwCwox+ljAdARzQb+txVt98
+	 /3aIUxYhF0DjtCvMv0FMy+OSRGzbHjUb/Vzq/YXqoE7cCCOR3Sgeqv+aCTYkqAk3rFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZeJQYNgB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MmdgnCHP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84942606A321;
-	Mon, 14 Dec 2026 19:38:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF255606A6AF;
+	Mon, 14 Dec 2026 19:38:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZeJQYNgB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18EB21F0156D;
-	Mon, 14 Dec 2026 19:38:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MmdgnCHP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE6F21F01569;
+	Mon, 14 Dec 2026 19:38:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797277132;
-	bh=SRIqG9jfS4ouZ2YMBfBG6+/SSfUQnIwS5SD261CQlyk=;
+	s=k20260515; t=1797277138;
+	bh=mmI0BWqoGDXTtkWb0rJenK/lUfBLCgSDxRjkZlSG/b4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZeJQYNgBGHM203WHU7ajyKWkzz8uVxM1VVPARQ3I1tIGR1Fc1a4F9KWn9g+Yakk2Z
-	 rSOesXYIpX7gVHnvK/iI1np6qxnDNFI4lvvnyQrTX4+79w9U89aUBGA6XoYGjtbS5g
-	 RuIejX2gJThyjWdY7Lur6syMrJ33EDrao8jCnows5DMdej/VFB7I837LRGU8M7ANI7
-	 56qVTpaFXi1cZhz/oiK+fa8iHACIbhtn4NF4vQNFoMgncaRkBI13sSyUf3jN11e+DO
-	 a+pSjA9LzKkLRI2EGRzZEfPHhGK6JXTANjIUWeUIqSk7Wj2+XeaTmR/y2dHmQ2tVac
-	 XuIGwD7pd/uRQ==
+	b=MmdgnCHP4oCdEBpd8IENhCFq9x28OrzhNXKnwEqlWfe0XZIppjUOKHTcPeNP5rsTg
+	 SnrKl2bedgSqVnHzzPXD8Vnp2M8LmPDNE1pZZG+myTSl177o3RdHEakZVSm7ERZm6Z
+	 YamSxQCIHR33v9Fw98hv5gshSFy5X26GXUcbcQZpEFhma0sRO6vm5hmpP9A1ZCF746
+	 dXGxYLqLoItcoG3I8YoZAWHdhdz5QOdMBPTT8z8WtGRraBsr46BdogtOz1ZLenSlO4
+	 /1Ho9rsGvgWj7A93Ay75Z44h+YcZTbBh1u3aIhyY0T+Mw/tkOOTJDTRiHS+5d8a4Mk
+	 HW+8JJgibsUqQ==
 Subject:
- Re: [PATCH net v5 1/8] tcp: don't add TLS offload data to an unmarked skb
+ Re: [PATCH net v5 6/8] selftests: net: add TLS offload over bond tests
 From: netdev-bot+sashiko@kernel.org
 To: rjethwani@purestorage.com
 Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net,
@@ -51,11 +51,11 @@ Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net,
  corbet@lwn.net, sdf@fomichev.me, joe@dama.to, alice.kernel@fastmail.im,
  rdunlap@infradead.org, linux-kselftest@vger.kernel.org,
  linux-doc@vger.kernel.org, shuah@kernel.org
-Date: Mon, 14 Dec 2026 19:38:50 +0000
-Message-ID: <179727713064.3136.12115995762479520896@kernel.org>
-In-Reply-To: <20261210184843.1791918-2-rjethwani@purestorage.com>
-References: <20261210184843.1791918-2-rjethwani@purestorage.com>
-X-sashiko-severity: Medium
+Date: Mon, 14 Dec 2026 19:38:57 +0000
+Message-ID: <179727713729.3136.1802394901415977907@kernel.org>
+In-Reply-To: <20261210184843.1791918-7-rjethwani@purestorage.com>
+References: <20261210184843.1791918-7-rjethwani@purestorage.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -68,130 +68,125 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message names the case where the plaintext racer
-  gets in "midway through a TLS push", but the new check in…
+- [Low] In tools/testing/selftests/drivers/net/hw/tls_hw_offload.py,
+  restore_port() cancels the address-only retry too early.
+- [Low] The INFLIGHT_LINK_UP helper script (embedded in
+  tools/testing/selftests/drivers/net/hw/tls_hw_offload.py) can still…
 
 --
 
-tcp: don't add TLS offload data to an unmarked skb
+selftests: net: add TLS offload over bond tests
 
-This commit makes tcp_sendmsg_locked() start a new skb when the
-MSG_SENDPAGE_DECRYPTED flag and the tail skb's decrypted mark disagree.
-TLS offload data and plaintext from a racing send() then never share an
-skb. PSP sockets are exempt because PSP marks its skbs without the flag.
+This adds selftests that move the test addresses onto a single-slave
+balance-xor bond, check TLS TX offload on the slave, and bounce the
+slave link midway through a kTLS echo. The C helper gains -P (pause
+halfway), -R (cap the RTO with TCP_RTO_MAX_MS) and -T (I/O timeout)
+options. The Python side restores the port's addresses on cleanup.
 
-Closes: https://lore.kernel.org/netdev/1796814038.1.18709.0@kernel.org/#t
+> diff --git a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
+> index e720ce6547610..9f3f299937a58 100755
+> --- a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
+> +++ b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
 
-> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-> index 80de376a9d2ef..63b91b8403e4f 100644
-> --- a/net/ipv4/tcp.c
-> +++ b/net/ipv4/tcp.c
-> @@ -1253,8 +1253,14 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
->  
->  		trace_tcp_sendmsg_locked(sk, msg, skb, size_goal);
->  
-> +		/* TLS offload data needs an skb of its own. PSP marks its skbs
-> +		 * without the flag.
-> +		 */
->  		if (copy <= 0 || !tcp_skb_can_collapse_to(skb) ||
-> -		    unlikely(skb_frags_readable(skb) != !binding)) {
-> +		    unlikely(skb_is_decrypted(skb) !=
-> +			     !!(flags & MSG_SENDPAGE_DECRYPTED) &&
-> +			     !psp_sk_assoc(sk))) {
+[ ... ]
 
-[Severity: Medium]
+> +def restore_port(cfg, addrs, retry):
+> +    """Keep an address-only retry queued until all addresses are back."""
+> +    cmds = [f"ip addr replace {addr_spec(a)} dev {cfg.ifname}" +
+> +            (" nodad" if a.get("nodad") else "") for a in addrs]
+> +    try:
+> +        ip(f"link set dev {cfg.ifname} up")
+> +        for c in cmds:
+> +            cmd(c)
+> +        if retry is None:
+> +            return
+> +        retry.cancel()
+> +        now = {(a["local"], a["prefixlen"]) for a in
+> +               ip(f"addr show dev {cfg.ifname}", json=True)[0]["addr_info"]}
+> +        lost = [a for a in addrs if (a["local"], a["prefixlen"]) not in now]
+> +        if lost:
+> +            raise KsftFailEx(f"Addresses not back on {cfg.ifname}: "
+> +                             + ", ".join(addr_spec(a) for a in lost))
 
-The commit message says TCP can append TLS records to the unmarked skb
-"even midway through a TLS push". Does this check fully cover that case?
+[Severity: Low]
+Is the retry cancelled too early here? The docstring says the address-only
+retry stays queued until all addresses are back. However, retry.cancel()
+runs as soon as the ip addr replace commands return, which is before the
+lost check.
 
-The racer's bytes now stay out of the TLS skb. But can the racer still
-take TCP sequence space inside a TLS record that is still being pushed?
+setup_bond() queues the two restores like this:
 
-tls_push_record() fixes the record bounds before any byte of the record
-is queued:
+    retry = defer(restore_port, cfg, addrs, None)
+    defer(restore_port, cfg, addrs, retry)
 
-net/tls/tls_device.c:tls_push_record() {
-    ...
-	record->end_seq = tp->write_seq + record->len;
-	list_add_tail_rcu(&record->list, &offload_ctx->records_list);
-    ...
-	return tls_push_sg(sk, ctx, offload_ctx->sg_tx_data, 0, flags);
-}
+The defer queue is flushed LIFO, so this verifying call runs first and
+takes the retry off the queue. An address might be missing when lost is
+computed, for example if it was removed again right after the replace
+succeeded. In that case this raises KsftFailEx and nothing adds the
+addresses back. All that is left is the NOTE with the manual commands.
 
-tls_push_sg() then calls tcp_sendmsg_locked() once per fragment. Each
-call can go to wait_for_space and release the socket lock in
-sk_stream_wait_memory(). That can happen on a full sndbuf, a
-tcp_wmem_schedule() failure or an skb allocation failure.
+Would moving retry.cancel() after the lost check match the docstring?
 
-A thread that read tcp_prot in inet_sendmsg() before TLS_TX swapped
-sk_prot can be sleeping in lock_sock() in tcp_sendmsg(). Nothing
-re-checks the TLS state once it gets the lock:
+[ ... ]
 
-CPU1 (TLS sender)
-tls_push_record()
-  record->end_seq = write_seq + len
-  tls_push_sg()
-    tcp_sendmsg_locked()
-      sk_stream_wait_memory()   <- lock dropped mid-record
+> +# Read icsk_retransmits from /proc/net/tcp to avoid requiring CONFIG_INET_DIAG.
+> +INFLIGHT_LINK_UP = """
+> +import os, signal, subprocess, sys, time
+> +proc_rem, base, ifname, wait_s, outage_s, carrier_s = sys.argv[1:]
+> +
+> +# Let kill_pending() signal the helper and its ip subprocess together.
+> +os.setsid()
+> +
+> +def on_term(*_):
+> +    # Let finally restore the link without a second SIGTERM interrupting it.
+> +    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+> +    sys.exit("terminated")
+> +
+> +signal.signal(signal.SIGTERM, on_term)
 
-CPU2 (stale tcp_prot sender)
-tcp_sendmsg()
-  lock_sock(sk)
-  tcp_sendmsg_locked()
-    tail skb has decrypted=1, no MSG_SENDPAGE_DECRYPTED
-    -> new_segment, queues P plaintext bytes at write_seq
+[ ... ]
 
-When CPU1 resumes, it puts the rest of record1 into another new skb.
-Those bytes now end at end_seq + P, but record1->end_seq is unchanged.
-Record2's start is computed later from the advanced write_seq. The range
-[end_seq, end_seq + P) therefore holds record1's tail but belongs to no
-record.
+> +found = []
+> +try:
+> +    end = time.monotonic() + float(wait_s)
+> +    while time.monotonic() < end:
+> +        found = client_retransmits()
+> +        if len(found) == 1 and found[0] > int(base):
+> +            time.sleep(float(outage_s))
+> +            break
+> +        time.sleep(0.1)
+> +finally:
+> +    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+> +    up = subprocess.run(["ip", "link", "set", "dev", ifname, "up"])
 
-Would the peer then get P plaintext bytes inside record1 and fail
-authentication with EBADMSG?
+[Severity: Low]
+Can a single SIGTERM still skip the link restore here?
 
-For the orphaned range, tls_get_record() would return record2 with a
-negative sync_size, or NULL. fill_sg_in() then returns -EINVAL:
+The try body can finish normally, either through the post-outage break or
+because the wait loop ran out. If a SIGTERM is pending or arrives at that
+point, Python can run on_term() after control enters finally but before
+SIG_IGN takes effect. signal.signal() also checks for pending signals
+before it changes the handler.
 
-net/tls/tls_device_fallback.c:fill_sg_in() {
-    ...
-	*sync_size = tcp_seq - tls_record_start_seq(record);
-	if (*sync_size < 0) {
-		...
-		if (!is_start_marker)
-			*sync_size = 0;
-		return -EINVAL;
-	}
-    ...
-}
+on_term() then raises SystemExit inside finally. The ip link set ... up
+subprocess never runs, and the helper exits with the slave still down.
 
-Would the software fallback then drop that packet on every retransmit
-and stall the connection? mlx5 would likewise return SYNC_FAIL and drop
-it.
+The SIGTERM comes from the failure path in run_tls_test():
 
-The later patches in the series seem to change only
-tls_is_skb_tx_device_offloaded(), tls_sw_fallback() and complete_skb().
-None of them touch record sequence accounting or stale-proto senders, so
-this gap would still be there at the end of the series.
+    reap_pending(pending, terminate=True)
+        pending.process(terminate=True, ...)
+            proc.terminate()
 
-Splitting skbs alone does not look like it can close this. Could one of
-these be done instead?
-
-- Re-check the TLS/proto state after lock_sock() in the stale
-  tcp_sendmsg() path.
-- Block non-TLS writers once TLS_TX is installed.
-- Fix the record bounds only after the push completes.
+The deferred cleanup (ip link del tlsbond0, then restore_port()) still
+brings the link back up, so the effect is limited. Even so, the comment in
+on_term() says finally should restore the link after a SIGTERM, and this
+window still lets the restore be skipped.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210184843.1791918-1-rjethwani%40purestorage.com
