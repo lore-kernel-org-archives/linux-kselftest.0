@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797211010;
-	b=CbPQ+Sysu8KihTUPckDg31M2Hk/cRwUA07iiDIvlCu0+8aM24GKOK+pMqhCQ2/C5TFTq
-	 c9uUUxYqLLVDg78jseeWKrQqvnQ91zTBVpJqDD3+B3t10yz5+5jhuLu8aF8S/o8pvbSd/
-	 7XlYR9qAu1Kfv2vcFpl3cLsq2zT47gQ7hVzJtqJQpVkgACffAucVM3ja/9yKcyXSbHZuB
-	 fRHU1KupWebmbrNfisCmOuho0kUmNkZe/FCw7yc48xszH8O4kH5sJcvaV6rzDtPL7f7Cj
-	 Pt6sS0BsUs0HRj6gF14coQmUJ2xOfT2Ii9AEb+kgz05XotYIa8wgy7YXn5+o0IyiaWA==
+	t=1797211006;
+	b=2L4BsoyoUHD76CPM5EkHpL5MJh7CUqoKYs4uSYDL6nVx7g9vh+e1FxE7srpDAQazn7gn
+	 5U9Nn2RIdIdr+31Sc3YtkKwPMAAc9d+J+d6bADKHxiqMS/qV8WER9NcdMxN84fC8mi6yU
+	 KUHM2TPZgB0n5g8G86nx7T+wOoBRobu762aXDkYpjAu6wiBYawiepHxcixx2Pd03IOEx0
+	 /vrHfoWswP9KwcZdah9LDuORnKczjwB0s4IG25/O1TVueVcCqvF7rNsc7lW7W1uv0OBYs
+	 E2MJ+R1sLchxuNjaK7p6Qc12xKY1s0uCvaoemXwL+jnJUmkhtPnhehMBasZYyUyog4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211006;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=OZKkDl9REmZ1GWYZjc/WJAgPQIdvkMKQ+mzfaJ3qau0=;
-	b=Is8XAI7MCw+iAhfDrb+X0ubcbuEa3EGoeyWKxwfPA63McL3uUn9/hhdiDpodo44MuUbg
-	 7F+VLzL0EJk+CtQx1OBms7ybuF9uGAnzFWAfGS4i5CpOShfzH1fVh58yxBEKsRTRt/NRb
-	 eXL/G9eph0j/M22PpLc1W6b3wck6jHWGtQyAq2B71dxV8R1RYJ8iWlr5iJRH4g/fgmRJ7
-	 ZHnQkEPLhcpXf7LY+OYfDe7Y55I7fgKrlL+0gAdChkZXQHCTXTLYDb+kb+xCb5ErRZsrB
-	 0FMnZ1YGTOEa77brxMCUWOKGD4G5/bXGsWn+s/PYi5a99eiN0Lv/XKB/M6QV1MOfG1w==
+	bh=CZj6QAh2L2/LJRg8YWhRhxcJx7MpIvex1zx4dWoHcEs=;
+	b=msaS6ksTmxPb0QWdRX/Jwwhu2pr9z6DNQP0HY7HvSqg2FgfY7oobrfyzSNvRJHVn3OQD
+	 fw7v3jk+HAf/RiFZdiO1Bsftu9c/KEKKIkwaiG6wEV6LAOaZuIpdqgSZDFDlKpuJgK625
+	 4GYdb3hVPx8sufAbL/SE2lHq/0h+d82d7rELupnEvNYRZFy7UFIMRzO1ApNRpsUro/x3t
+	 D82oKSlH73nPoljd4y7uJfXJPmZrO55ktgxdsvD+bXaOZuHiICGhHrnfyazkURDjXchvJ
+	 e5adbRrEnExFL+7yINeji2HeZCDw6zHrQ2s2djAelgWwVwLuvgkoYz8OuGJwlXroTQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkWtRrGd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDVBX7zn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CADE606A32E;
-	Mon, 14 Dec 2026 01:16:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A60606A33A;
+	Mon, 14 Dec 2026 01:16:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkWtRrGd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D3C61F01563;
-	Mon, 14 Dec 2026 01:16:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDVBX7zn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1E091F0156A;
+	Mon, 14 Dec 2026 01:16:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797211010;
-	bh=OZKkDl9REmZ1GWYZjc/WJAgPQIdvkMKQ+mzfaJ3qau0=;
+	s=k20260515; t=1797211006;
+	bh=CZj6QAh2L2/LJRg8YWhRhxcJx7MpIvex1zx4dWoHcEs=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=jkWtRrGdh+GGPH8ZnIxl6Jp5ndsKsM3qPzd/iqbwas/taPNF+OdNwtJ0Qw62HdR25
-	 p8e8PCXkm7pEO1FtyvK2Qv1bROoZ9x2mq3oUxAOl7RQLgHCqvBwUEKKK/WNIUNH1hP
-	 AIz/yUGgOW5QXWxkNpPqL/2V8YlOKy9s5LfnElBFCfCJEWR+0h91LUw3J222LnkAcS
-	 V7ejaEmnV1OOjgIdAF4p5cx+hSf0Y5soygv+9NCiYCuufmR8KYKWjdmJH400vnSrN2
-	 AyRWTk0WJ4bVO9dP2hTx1O1bS4cqz/qf8Bzj+KH8AvGCShpMARqcBzD3XAmvoqUXLp
-	 3oi3njqyjojvw==
+	b=CDVBX7zndYpU1Swz1gLJxMwJzv4U+RcWS13639fUqa3sPFPKdW2GS5P3kVfU09kpW
+	 +fDCMdXLUhFn9yhivS0+3P1Q6+Lm3O3QtZmPepqfl1wIX+tC4ABFr+NpGd2hzvpKZ3
+	 5PRzl5pCROvB+Ydo+763shseFpw1LLhejVxhpAnDGMQjTsUt4YUNVJcTeJ9/oB1g8J
+	 re9hxc17f2ylcR7yfaVxBXDkAmpHtygqe1yoJy9EzX74d7jeq5s6YreygDnsnwh3g2
+	 9kXJJfycFN+2NJWDNaMxY87U83Qw5LZZEAuGSDZ+DLY4ycvvEJta9mIehwsriU9LSR
+	 rjXmeuJ5nCC3Q==
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 14/18] selftests/liveupdate: Add a test for
- retrieving tmpfs files
+Subject: Re: [PATCH v5 08/18] liveupdate: Let file handlers retrieve into
+ an existing file
 From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org, 
@@ -70,741 +70,219 @@ Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org,
  Shuah Khan <skhan@linuxfoundation.org>, 
  Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
  Pasha Tatashin <tatashin@kernel.org>
-In-Reply-To: <20261123233924.3970932-15-dmatlack@google.com>
+In-Reply-To: <20261123233924.3970932-9-dmatlack@google.com>
 References: <20261123233924.3970932-1-dmatlack@google.com>
- <20261123233924.3970932-15-dmatlack@google.com>
+ <20261123233924.3970932-9-dmatlack@google.com>
 Date: Sun, 13 Dec 2026 20:16:34 -0500
-Message-Id: <179721099445.2127881.15941747526836803915.b4-review@b4>
+Message-Id: <179721099443.2127881.4028783343218975948.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=20104; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=+3MoJC5mX3YDTN8iL/yrKQDbPOKbgfvb1riHMjgc6W0=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrH0N2uszSSVYsPt5F/d4KRb4A+9o6Vrd5OD0AH
- JVkpvK3tlqJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax9DdgAKCRC7dyhM23N6
- 3ohjD/wO+WQKHrXNWOjqRxidqwE9ZTHaNaD9dNa/uSHeG3P84HZhFgbPIMz8XrbDzFqT5mt493N
- v/tcLBLWSDEh0mhxVMqzmWzzSlFUGQNReGWS/Y/ROFYVi8rEP1eLdx4KW0/OT3UAJ4Dn+13tQR+
- vUx9bhQlr6GbkFgqdjbYmP3rj3FF95ueLiH9tP/v1BxlsV5g3O8+zjwg7HZhiXQNe1rbY3zqYsX
- yhSgxgIEHNhzI6COIeE2/V4Vh8nPcVqVqnO0x7F+5sErHK2NCaAqL/oRC/9xiOfZdl4eYZOgFi6
- Z1BW+0zq/T48syz434oSHcCOuqGjTP8xAPGGoSYkp+FirIX/M0NgzxSaX7/Cjsr/a6hvHjuwoyu
- wkMGYABYLRDMufFrHWPKkxNaBh0L6F/FZseNYCNwHmAAYxkSJMkbpEBMcvPcDtUl28VK3Y6EGYG
- +l4SLMtiCKfdKTKYK2cdXRKuc/AfR9HxKZ34R+5gKgGK5m6whugyTkkUQEp6s31r3f6K13R21m+
- HmoGDqiyVQ7tEqo2A9OnQoibOjxCrBPmhe4SMbh3T4IXS24wFSXO57P+SGE2ORVB7kFBB0DtiYs
- ccWvT3p1Ai2wjE3O11ubbr2gtvecz+sdhw2seDTLO8YEBVMujB6Iq+8+PAmUyJXMKDlghGIYEmg
- PkTZdrb0QpiuDLQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7612; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=GVTOpwg7+LaFYgqPNktmuHQtgM+SrQu3JK3+IINjjps=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrH0N1n0HSnH2sXT0Mm0ov4GpumW871H1AS/KmJ
+ onPJY2r/MCJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCax9DdQAKCRC7dyhM23N6
+ 3nZTEACozf6xzyIcxDTBellS3zJQXZh8yK6niSTx1AWPJaN+q7avxuKOwGzLqp8pWoaYyQqEtdy
+ FLsFZXSb3RaMg/ObeW8rbIx2lzyVxZsJST5mQOzotGIexwFgC0fHtSj0CJXlGFAdPCR3OSU4sy6
+ 8Z4CBW+DyRHFH/WOxyEsG0mJes7yUmiu562rPoIe0MPZ8jWbJ+Y+trm+u3faE4kDBUA4S7a232y
+ 1xRpn1IG4o7ClWilhrBpn5SmNK9lwV5ENfrgxa2gSLqaTCRa9Un5FGvN8fvXd7t3j0vd/AlAtbG
+ Nb5KifzPVvAZZjJU3+mdVWhY0P4DSgCi9hHwqJRHUrHKMku6q6K0H3zFiHvcs9zotE9I5NW6EAn
+ SfC6kSfS6IMaArHdmPT5UKpeCGqvF3XZtS7VvjO7sM6mYKE588n1eKqmyFOoL53ZTkcfj34fL7H
+ bJwNoTsdnMNgQqd/dsXuK0jB3zrwMKGRIPXM+UdseUUldLZhW7zVyId926sUJors5/CW+ANm006
+ qM3/4KRAhq2gjFYMpsLsjUqwHZcWurqe+3qVnoteCpg0GkDIZc3jBpJog5TcpsYeUATUgMvOtro
+ x7ZsTQQS0wldxJjlEo+5TtqOf0LvPU2Y+2ne7zjRm9P2AIJBLKWniUPehw07iCjuz+IZMQtJA5E
+ OpFjjdtiqMp6xXQ==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-> Add luo_tmpfs, a kexec test for preserving tmpfs files and retrieving
-> them into a file on a tmpfs mount with struct
-> liveupdate_shmem_retrieve_arg.
+> Add liveupdate_claim_file() and liveupdate_unclaim_file(), which a file
+> handler's .retrieve() callback can use to make LUO manage a file before
+> restoring the preserved state into it.
 > 
-> Stage 1 preserves the source files of each test case. Stage 2 runs each
-> test case in its own directory, with its own tmpfs mounts, so that block
-> usage can be checked exactly with statfs() and st_blocks. Following
-> commits add more test cases.
+> LUO starts managing a retrieved file after .retrieve() returns it, and
+> fails the retrieve if it already manages the file. That works for new
+> files. The shmem file handler will restore tmpfs files into an existing
+> file, though, and such a handler has to know that LUO accepts the file
+> before it modifies it, not after the preserved state is consumed.
+> Otherwise, it could restore into a file that is preserved in an outgoing
+> session, or into a file that was already retrieved. Since preserve also
+> makes LUO manage the file before calling the handler, claiming the file
+> also keeps a concurrent preserve of the same file from racing with the
+> retrieve.
 > 
-> The first test cases check the contents, size and holes of the retrieved
-> file, for linked source files and for files created with O_TMPFILE,
-> retrieved into files created with O_TMPFILE or with a path. They also
-> check that only the contents and size of the target change: It keeps its
-> owner, mode, flags and file position, and the retrieve returns a new fd
-> for the same open file. Also check that the test doesn't trigger kernel
-> warnings.
+> If .retrieve() claimed the file it returns, LUO doesn't track it again.
+> A callback that fails after claiming a file must unclaim it.
 > 
 > Signed-off-by: David Matlack <dmatlack@google.com>
 > ---
->  tools/testing/selftests/liveupdate/Makefile   |   1 +
->  .../testing/selftests/liveupdate/luo_tmpfs.c  | 752 ++++++++++++++++++
->  .../selftests/liveupdate/run-vmtests.sh       |   1 +
->  3 files changed, 754 insertions(+)
->  create mode 100644 tools/testing/selftests/liveupdate/luo_tmpfs.c
+>  include/linux/liveupdate.h   | 20 +++++++++++
+>  kernel/liveupdate/luo_file.c | 67 ++++++++++++++++++++++++++++++++++--
+>  2 files changed, 85 insertions(+), 2 deletions(-)
 >
-> diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testing/selftests/liveupdate/Makefile
-> index 634211c66652..e217008db3a7 100644
-> --- a/tools/testing/selftests/liveupdate/Makefile
-> +++ b/tools/testing/selftests/liveupdate/Makefile
-> @@ -6,6 +6,7 @@ TEST_GEN_PROGS_EXTENDED += luo_kexec_simple
->  TEST_GEN_PROGS_EXTENDED += luo_multi_session
->  TEST_GEN_PROGS_EXTENDED += luo_stress_sessions
->  TEST_GEN_PROGS_EXTENDED += luo_stress_files
-> +TEST_GEN_PROGS_EXTENDED += luo_tmpfs
->  
->  TEST_FILES += do_kexec.sh
->  
-> diff --git a/tools/testing/selftests/liveupdate/luo_tmpfs.c b/tools/testing/selftests/liveupdate/luo_tmpfs.c
-> new file mode 100644
-> index 000000000000..4a50b26d509e
-> --- /dev/null
-> +++ b/tools/testing/selftests/liveupdate/luo_tmpfs.c
-> @@ -0,0 +1,752 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +
-> +/*
-> + * Copyright (c) 2026, Google LLC.
-> + * David Matlack <dmatlack@google.com>
-> + *
-> + * Test the preservation of tmpfs files across a kexec, and retrieving them into
-> + * a file on a tmpfs mount with struct liveupdate_shmem_retrieve_arg.
-> + *
-> + * Each test case preserves its source files in stage 1 and checks how they can
-> + * be retrieved in stage 2. The cases use separate tokens, so that a failed case
-> + * doesn't affect the others. In stage 2, each case mounts the tmpfs instances
-> + * it needs, so that their block usage can be checked exactly.
-> + */
-> +
-> +#ifndef _GNU_SOURCE
-> +#define _GNU_SOURCE
-> +#endif
-> +
-> +/*
-> + * Include this before sys/mman.h, which only defines the MFD_* flags that
-> + * aren't defined yet.
-> + */
-> +#include <linux/memfd.h>
-> +
-> +#include <errno.h>
-> +#include <fcntl.h>
-> +#include <stdbool.h>
-> +#include <stddef.h>
-> +#include <stdint.h>
-> +#include <stdio.h>
-> +#include <stdlib.h>
-> +#include <string.h>
-> +#include <sys/ioctl.h>
-> +#include <sys/mman.h>
-> +#include <sys/stat.h>
-> +#include <sys/syscall.h>
-> +#include <sys/wait.h>
-> +#include <unistd.h>
-> +
-> +#include <linux/falloc.h>
-> +#include <linux/fs.h>
-> +
-> +#ifdef NOLIBC
-> +#include <asm/statfs.h>
-> +#else
-> +#include <sys/statfs.h>
-> +#endif
-> +
-> +#include <libliveupdate.h>
-> +
-> +#ifndef MNT_DETACH
-> +#define MNT_DETACH		2
-> +#endif
-> +#ifndef O_TMPFILE
-> +#define O_TMPFILE		(020000000 | O_DIRECTORY)
-> +#endif
-> +
-> +#define STATE_SESSION_NAME	"tmpfs_state"
-> +#define STATE_TOKEN		999
-> +#define SESSION_NAME		"tmpfs"
-> +
-> +/*
-> + * Everything happens on a tmpfs mounted at TEST_DIR. In stage 1, the source
-> + * files are created on the tmpfs mounted at TEST_DIR/src. In stage 2, each
-> + * case runs in the directory TEST_DIR/<name of the case>.
-> + */
-> +#define TEST_DIR		"/luo_tmpfs"
-> +
-> +#define SMALL_SIZE		8192
-> +#define SPARSE_PAGES		8
-> +#define TEST_UMASK		022
-> +
-> +/* TAINT_BAD_PAGE, TAINT_DIE and TAINT_WARN. */
-> +#define BAD_TAINT		((1L << 5) | (1L << 7) | (1L << 9))
-> +
-> +/*
-> + * Checks for the test cases. On failure, they print the failed check and
-> + * return KSFT_FAIL from the calling function.
-> + */
-> +#define CHECK(cond) do {						\
-> +	if (!(cond)) {							\
-> +		ksft_print_msg("%s:%d: Check failed: %s (errno %d)\n",	\
-> +			       __func__, __LINE__, #cond, errno);	\
-> +		return KSFT_FAIL;					\
-> +	}								\
-> +} while (0)
-> +
-> +#define CHECK_EQ(expr, expected) do {					\
-> +	long long __val = (expr), __exp = (expected);			\
-> +									\
-> +	if (__val != __exp) {						\
-> +		ksft_print_msg("%s:%d: %s is %lld, expected %lld\n",	\
-> +			       __func__, __LINE__, #expr, __val, __exp); \
-> +		return KSFT_FAIL;					\
-> +	}								\
-> +} while (0)
-> +
-> +/* Call a function that returns a KSFT_* code, and return if it fails. */
-> +#define TRY(expr) do {							\
-> +	int __ret = (expr);						\
-> +									\
-> +	if (__ret != KSFT_PASS) {					\
-> +		ksft_print_msg("%s:%d: %s failed\n",			\
-> +			       __func__, __LINE__, #expr);		\
-> +		return __ret;						\
-> +	}								\
-> +} while (0)
-> +
-> +struct test_case {
-> +	const char *name;
-> +	/* Size and file position of the source file. */
-> +	size_t size;
-> +	off_t pos;
-> +	/* Stage 1: Preserve the source files. Defaults to preserve_file(). */
-> +	int (*preserve)(struct test_case *tc);
-> +	/* Stage 2: Retrieve the files and check them. */
-> +	int (*verify)(struct test_case *tc);
-> +	/* The tokens of the case are token to token + 0xff. */
-> +	__u64 token;
-> +};
-> +
-> +static unsigned long page_size;
-> +static int session_fd;
-> +
-> +/* nolibc doesn't have these, so use syscall() where needed. */
-> +static int do_fcntl(int fd, int cmd, long arg)
-> +{
-> +#ifdef NOLIBC
-> +	return syscall(__NR_fcntl, fd, cmd, arg);
-> +#else
-> +	return fcntl(fd, cmd, arg);
-> +#endif
-> +}
-> +
-> +static int do_mount(const char *source, const char *target, const char *type,
-> +		    unsigned long flags, const char *data)
-> +{
-> +	return syscall(__NR_mount, source, target, type, flags, data);
-> +}
-> +
-> +static int do_statfs(const char *path, struct statfs *buf)
-> +{
-> +#ifdef NOLIBC
-> +	return syscall(__NR_statfs, path, buf);
-> +#else
-> +	return statfs(path, buf);
-> +#endif
-> +}
-> +
-> +static unsigned long nr_pages(size_t size)
-> +{
-> +	return (size + page_size - 1) / page_size;
-> +}
-> +
-> +static long long file_size(int fd)
-> +{
-> +	struct stat st;
-> +
-> +	if (fstat(fd, &st))
-> +		return -1;
-> +
-> +	return st.st_size;
-> +}
-> +
-> +/* Return the number of pages charged to the file. */
-> +static long file_pages(int fd)
-> +{
-> +	struct stat st;
-> +
-> +	if (fstat(fd, &st))
-> +		return -1;
-> +
-> +	return st.st_blocks * 512 / page_size;
+> diff --git a/include/linux/liveupdate.h b/include/linux/liveupdate.h
+> index e4ad0bf78a5c..03ac06a2b24a 100644
+> --- a/include/linux/liveupdate.h
+> +++ b/include/linux/liveupdate.h
+> @@ -79,6 +79,8 @@ struct liveupdate_arg_spec {
+>   *                    to the handler's expected argument size with any trailing
+>   *                    bytes beyond the user-supplied size zero-filled. Valid
+>   *                    only for the duration of the callback.
+> + * @claimed:          For .retrieve(): Set while the callback has claimed a file
+> + *                    with liveupdate_claim_file(). Private to LUO.
+>   *
+>   * This structure bundles all parameters for the file operation callbacks.
+>   * The 'data' and 'file' fields are used for both input and output.
+> @@ -92,6 +94,7 @@ struct liveupdate_file_op_args {
+>  	u64 serialized_data;
+>  	void *private_data;
+>  	const void *arg;
+> +	bool claimed;
 
-nit:
-May be add: #ifndef S_BLKSIZE / #define S_BLKSIZE 512
+Let's rename this to file_tracked, see below.
 
+>  };
+>  
+>  /**
+> @@ -306,6 +309,12 @@ int liveupdate_get_file_incoming(struct liveupdate_session *s, u64 token,
+>  int liveupdate_get_token_outgoing(struct liveupdate_session *s,
+>  				  struct file *file, u64 *tokenp);
+>  
+> +/* For .retrieve() callbacks that restore into an existing file */
+> +int liveupdate_claim_file(struct liveupdate_file_op_args *args,
+> +			  struct file *file);
+> +void liveupdate_unclaim_file(struct liveupdate_file_op_args *args,
+> +			     struct file *file);
+> +
+
+These are global LUO functions, and their names don't make it clear that 
+they are only for .retrieve() callbacks. Also, matching the internal 
+luo_track_file()/luo_untrack_file() helpers from the previous patch is 
+clearer (and avoids "unclaim"). How about:
+
+int liveupdate_retrieve_track_file(struct liveupdate_file_op_args *args,
+                   struct file *file);
+void liveupdate_retrieve_untrack_file(struct liveupdate_file_op_args *args);
+
+If liveupdate_retrieve_track_file() also sets args->file = get_file(file),
+then:
+- the handler doesn't have to set args->file separately or pass @file
+  again when untracking,
+- we can't accidentally track one file and return another in args->file,
+- luo_retrieve_file() can safely clean up if a failing handler forgets to
+  untrack.
+
+>  #else /* CONFIG_LIVEUPDATE */
+>  
+>  static inline bool liveupdate_enabled(void)
+> @@ -370,5 +379,16 @@ static inline int liveupdate_get_token_outgoing(struct liveupdate_session *s,
+>  	return -EOPNOTSUPP;
+>  }
+>  
+> +static inline int liveupdate_claim_file(struct liveupdate_file_op_args *args,
+> +					struct file *file)
+> +{
+> +	return -EOPNOTSUPP;
 > +}
 > +
-> +/* Return the number of pages used on the tmpfs mounted at @path. */
-> +static long mnt_used(const char *path)
+> +static inline void liveupdate_unclaim_file(struct liveupdate_file_op_args *args,
+> +					   struct file *file)
 > +{
-> +	struct statfs buf;
-> +
-> +	if (do_statfs(path, &buf))
-> +		return -1;
-> +
-> +	return buf.f_blocks - buf.f_bfree;
 > +}
 > +
-> +/* Mount a tmpfs with room for @pages pages at @dir. */
-> +static int mount_tmpfs(const char *dir, unsigned long pages, const char *opts)
+>  #endif /* CONFIG_LIVEUPDATE */
+>  #endif /* _LINUX_LIVEUPDATE_H */
+> diff --git a/kernel/liveupdate/luo_file.c b/kernel/liveupdate/luo_file.c
+> index d51bd75723fa..82ec05c7d3ce 100644
+> --- a/kernel/liveupdate/luo_file.c
+> +++ b/kernel/liveupdate/luo_file.c
+> @@ -676,6 +676,9 @@ int luo_retrieve_file(struct luo_file_set *file_set, u64 token,
+>  	err = luo_file->fh->ops->retrieve(&args);
+>  	kfree(args.arg);
+>  	if (err) {
+> +		/* A handler that fails must unclaim the file it claimed. */
+> +		WARN_ON_ONCE(args.claimed);
+> +
+>  		/*
+>  		 * Keep the error code for later use unless the handler marked
+>  		 * the failure as retryable (e.g. invalid user argument before
+> @@ -686,9 +689,14 @@ int luo_retrieve_file(struct luo_file_set *file_set, u64 token,
+>  		return err;
+>  	}
+>  
+> -	err = luo_track_file(luo_file->fh, args.file);
+> +	/* A file that the handler claimed is already tracked. */
+> +	if (!args.claimed)
+> +		err = luo_track_file(luo_file->fh, args.file);
+>  	if (err) {
+> -		/* A retrieved file is new, so it can't be tracked already. */
+> +		/*
+> +		 * A retrieved file that the handler didn't claim is new, so it
+> +		 * can't be tracked already.
+> +		 */
+>  		WARN_ON_ONCE(err == -EBUSY);
+>  
+>  		/*
+> @@ -1093,3 +1101,58 @@ int liveupdate_get_file_incoming(struct liveupdate_session *s, u64 token,
+>  				 token, NULL, filep);
+>  }
+>  EXPORT_SYMBOL_GPL(liveupdate_get_file_incoming);
+> +
+> +/**
+> + * liveupdate_claim_file - Claim the file that the preserved state is restored
+> + *                         into.
+> + * @args: The arguments of the .retrieve() callback.
+> + * @file: The existing file that the callback restores the preserved state into.
+> + *
+> + * LUO starts managing the file that .retrieve() returns after the callback,
+> + * and a file can only be managed once. A handler that restores the preserved
+> + * state into an existing file, instead of a new one, must call this before
+> + * modifying @file, so that a file that LUO already manages is rejected before
+> + * the preserved state is consumed. For example, @file could be preserved in an
+> + * outgoing session, or be another retrieved file.
+> + *
+> + * After a successful claim, the callback must either return @file in
+> + * @args->file, or call liveupdate_unclaim_file() and fail.
+> + *
+> + * Context: Can only be called from a .retrieve() callback.
+> + * Return: 0 on success, -EBUSY if LUO already manages @file, or another
+> + *         negative errno on failure.
+> + */
+> +int liveupdate_claim_file(struct liveupdate_file_op_args *args,
+> +			  struct file *file)
 > +{
-> +	char data[64];
+> +	int err;
 > +
-> +	if (mkdir(dir, 0755) && errno != EEXIST)
-> +		return -errno;
+> +	if (WARN_ON_ONCE(args->claimed))
+If we set args->file, here we can also add:
+	if (WARN_ON_ONCE(!file || args->file || args->file_tracked))
+> +		return -EINVAL;
 > +
-> +	snprintf(data, sizeof(data), "size=%lu%s%s", pages * page_size,
-> +		 opts ? "," : "", opts ? opts : "");
-> +	if (do_mount("tmpfs", dir, "tmpfs", 0, data))
-> +		return -errno;
+> +	err = luo_track_file(args->handler, file);
+> +	if (err)
+> +		return err;
 > +
+
+args->file = get_file(file);
+
+> +	args->claimed = true;
 > +	return 0;
 > +}
+> +EXPORT_SYMBOL_GPL(liveupdate_claim_file);
 > +
-> +/* Read a number from the file at @path. Return -1 on failure. */
-> +static long read_long(const char *path)
-> +{
-> +	char buf[32] = {};
-> +	ssize_t len;
-> +	int fd;
-> +
-> +	fd = open(path, O_RDONLY);
-> +	if (fd < 0)
-> +		return -1;
-> +
-> +	len = read(fd, buf, sizeof(buf) - 1);
-> +	close(fd);
-> +	if (len <= 0)
-> +		return -1;
-> +
-> +	return strtol(buf, NULL, 10);
-> +}
-> +
-> +/* Retrieve with the argument @arg. Return the new fd or -errno. */
-> +static int retrieve_arg(__u64 token, struct liveupdate_shmem_retrieve_arg *arg)
-> +{
-> +	return luo_session_retrieve_fd_arg(session_fd, token,
-> +					   (__u64)(uintptr_t)arg);
-> +}
-> +
-> +/*
-> + * Retrieve the file preserved with @token into the file @target. Return @target
-> + * or -errno. The retrieve returns a new fd for the same open file as @target,
-> + * which the callers don't need, so close it.
+> +/**
+> + * liveupdate_unclaim_file - Undo liveupdate_claim_file().
+> + * @args: The arguments of the .retrieve() callback.
+> + * @file: The file that was claimed.
+> + *
+> + * Context: Can only be called from a .retrieve() callback.
 > + */
-> +static int retrieve_into(__u64 token, int target)
+> +void liveupdate_unclaim_file(struct liveupdate_file_op_args *args,
+> +			     struct file *file)
 > +{
-> +	struct liveupdate_shmem_retrieve_arg arg = {
-> +		.size = sizeof(arg),
-> +		.fd = target,
-> +	};
-> +	int fd;
+> +	if (WARN_ON_ONCE(!args->claimed))
+> +		return;
 > +
-> +	fd = retrieve_arg(token, &arg);
-> +	if (fd < 0)
-> +		return fd;
-> +
-> +	close(fd);
-> +	return target;
-> +}
-> +
-> +/* Create an empty, unlinked file on the tmpfs mount of the directory @dir. */
-> +static int new_target(const char *dir)
-> +{
-> +	return open(dir, O_TMPFILE | O_RDWR, 0644);
-> +}
-> +
-> +/*
-> + * Retrieve the file preserved with @token into a new file created with
-> + * new_target(@dir). Return the fd of the new file or -errno.
-> + */
-> +static int retrieve_new(__u64 token, const char *dir)
-> +{
-> +	int target, ret;
-> +
-> +	target = new_target(dir);
-> +	if (target < 0)
-> +		return -errno;
-> +
-> +	ret = retrieve_into(token, target);
-> +	if (ret < 0)
-> +		close(target);
-> +	return ret;
-> +}
-> +
-> +/* Link the unlinked file @fd at @path. */
-> +static int link_fd(int fd, const char *path)
-> +{
-> +	char fd_path[64];
-> +
-> +	snprintf(fd_path, sizeof(fd_path), "/proc/self/fd/%d", fd);
-> +	return syscall(__NR_linkat, AT_FDCWD, fd_path, AT_FDCWD, path,
-> +		       AT_SYMLINK_FOLLOW);
-> +}
-> +
-> +/* The contents of the files depend on their token. */
-> +static unsigned char pattern(__u64 token, size_t offset)
-> +{
-> +	unsigned int word;
-> +
-> +	word = (offset / 4 + 1) * 2654435761u ^ token * 2246822519u;
-> +	return word >> (offset % 4 * 8);
-> +}
-> +
-> +static int write_pattern(int fd, size_t offset, size_t len, __u64 token)
-> +{
-> +	static unsigned char buf[65536];
-> +	size_t i, n;
-> +
-> +	if (lseek(fd, offset, SEEK_SET) != (off_t)offset)
-> +		return -1;
-> +
-> +	for (; len; offset += n, len -= n) {
-> +		n = len < sizeof(buf) ? len : sizeof(buf);
-> +		for (i = 0; i < n; i++)
-> +			buf[i] = pattern(token, offset + i);
-> +		if (write(fd, buf, n) != (ssize_t)n)
-> +			return -1;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +/*
-> + * Check that [start, end) of @p has the contents of the file preserved with
-> + * @token, or zeroes if @token is 0.
-> + */
-> +static int check_range(const unsigned char *p, size_t start, size_t end,
-> +		       __u64 token)
-> +{
-> +	unsigned char expected;
-> +	size_t i;
-> +
-> +	for (i = start; i < end; i++) {
-> +		expected = token ? pattern(token, i) : 0;
-> +		if (p[i] != expected) {
-> +			ksft_print_msg("Byte %zu is %#x, expected %#x\n",
-> +				       i, p[i], expected);
-> +			return KSFT_FAIL;
-> +		}
-> +	}
-> +
-> +	return KSFT_PASS;
-> +}
-> +
-> +/* Check that the file has the first @size bytes of the pattern for @token. */
-> +static int check_contents(int fd, size_t size, __u64 token)
-> +{
-> +	size_t len = nr_pages(size) * page_size;
-> +	unsigned char *p;
-> +	int ret;
-> +
-> +	if (!size)
-> +		return KSFT_PASS;
-> +
-> +	p = mmap(NULL, len, PROT_READ, MAP_SHARED, fd, 0);
-> +	CHECK(p != MAP_FAILED);
-> +
-> +	ret = check_range(p, 0, size, token);
-> +	/* The rest of the last page must be zero. */
-> +	if (ret == KSFT_PASS)
-> +		ret = check_range(p, size, len, 0);
-> +
-> +	munmap(p, len);
-> +	return ret;
-> +}
-> +
-> +/* Check that @fd has the size and contents of the source of @tc. */
-> +static int check_restored(struct test_case *tc, int fd)
-> +{
-> +	CHECK_EQ(file_size(fd), tc->size);
-> +	CHECK_EQ(file_pages(fd), nr_pages(tc->size));
-> +	return check_contents(fd, tc->size, tc->token);
-> +}
-> +
-> +/* Create a file with the first @size bytes of the pattern for @token. */
-> +static int create_source(const char *path, size_t size, __u64 token)
-> +{
-> +	int fd;
-> +
-> +	fd = open(path, O_CREAT | O_EXCL | O_RDWR, 0644);
-> +	if (fd < 0)
-> +		return -1;
-> +
-> +	if (write_pattern(fd, 0, size, token)) {
-> +		close(fd);
-> +		return -1;
-> +	}
-> +
-> +	return fd;
-> +}
-> +
-> +static int preserve_fd(int fd, off_t pos, __u64 token)
-> +{
-> +	CHECK_EQ(lseek(fd, pos, SEEK_SET), pos);
-> +	CHECK_EQ(luo_session_preserve_fd(session_fd, fd, token), 0);
-> +	return KSFT_PASS;
-> +}
-> +
-> +static int preserve_source(const char *path, size_t size, off_t pos,
-> +			   __u64 token)
-> +{
-> +	int fd, ret;
-> +
-> +	fd = create_source(path, size, token);
-> +	CHECK(fd >= 0);
-> +	ret = preserve_fd(fd, pos, token);
-> +	close(fd);
-> +
-> +	return ret;
-> +}
-> +
-> +/* The default for test_case.preserve(). */
-> +static int preserve_file(struct test_case *tc)
-> +{
-> +	char path[128];
+> +	luo_untrack_file(args->handler, file);
 
-nit:
-PATH_MAX ?
-
-> +
-> +	snprintf(path, sizeof(path), "src/%s", tc->name);
-> +	return preserve_source(path, tc->size, tc->pos, tc->token);
-> +}
-> +
-> +/* Retrieve the file of @tc into a new file on a new mount at dst. */
-> +static int restore_verify(struct test_case *tc)
-> +{
-> +	int fd;
-> +
-> +	CHECK_EQ(mount_tmpfs("dst", 16, NULL), 0);
-> +	fd = retrieve_new(tc->token, "dst");
-> +	CHECK(fd >= 0);
-> +	TRY(check_restored(tc, fd));
-> +
-> +	close(fd);
-> +	return KSFT_PASS;
-> +}
-> +
-> +static int basic_verify(struct test_case *tc)
-> +{
-> +	struct liveupdate_shmem_retrieve_arg arg = {
-> +		.size = sizeof(arg),
-> +	};
-> +	struct stat target_st, st, path_st;
-> +	int target, fd, path_fd;
-> +
-> +	CHECK_EQ(mount_tmpfs("dst", 16, NULL), 0);
-> +	target = open("dst", O_TMPFILE | O_RDWR, 0640);
-> +	CHECK(target >= 0);
-> +	CHECK(!fstat(target, &target_st));
-> +	CHECK_EQ(lseek(target, 77, SEEK_SET), 77);
-> +
-> +	arg.fd = target;
-> +	fd = retrieve_arg(tc->token, &arg);
-> +	CHECK(fd >= 0);
-> +	CHECK(fd != target);
-> +	TRY(check_restored(tc, fd));
-> +	CHECK_EQ(mnt_used("dst"), nr_pages(tc->size));
-> +
-> +	/*
-> +	 * Only the contents and size are restored. Everything else is like
-> +	 * userspace created the file.
-> +	 */
-> +	CHECK(!fstat(fd, &st));
-> +	CHECK_EQ(st.st_ino, target_st.st_ino);
-> +	CHECK_EQ(st.st_mode & 07777, 0640);
-> +	CHECK(S_ISREG(st.st_mode));
-> +	CHECK_EQ(st.st_nlink, 0);
-> +	CHECK_EQ(st.st_uid, 0);
-> +	CHECK_EQ(st.st_gid, 0);
-> +	CHECK_EQ(do_fcntl(fd, F_GETFL, 0) & (O_ACCMODE | O_TMPFILE),
-> +		 O_RDWR | O_TMPFILE);
-> +	CHECK_EQ(do_fcntl(fd, F_GETFD, 0), FD_CLOEXEC);
-> +
-> +	/* Like all tmpfs files, the file only has F_SEAL_SEAL. */
-> +	CHECK_EQ(do_fcntl(fd, F_GET_SEALS, 0), F_SEAL_SEAL);
-> +
-> +	/*
-> +	 * The new fd is for the same open file as the target, whose position
-> +	 * is not changed.
-> +	 */
-> +	CHECK_EQ(lseek(fd, 0, SEEK_CUR), 77);
-> +	CHECK_EQ(lseek(target, 5, SEEK_SET), 5);
-> +	CHECK_EQ(lseek(fd, 0, SEEK_CUR), 5);
-> +	close(target);
-> +
-> +	/* The file can be linked into place, and opened by its path. */
-> +	CHECK_EQ(link_fd(fd, "dst/f"), 0);
-> +	CHECK(!stat("dst/f", &path_st));
-> +	CHECK_EQ(path_st.st_ino, st.st_ino);
-> +	CHECK_EQ(path_st.st_nlink, 1);
-> +	path_fd = open("dst/f", O_RDONLY);
-> +	CHECK(path_fd >= 0);
-> +	TRY(check_contents(path_fd, tc->size, tc->token));
-> +	CHECK_EQ(mnt_used("dst"), nr_pages(tc->size));
-> +
-> +	close(path_fd);
-> +	close(fd);
-> +	return KSFT_PASS;
-> +}
-> +
-> +static int empty_verify(struct test_case *tc)
-> +{
-> +	int fd;
-> +
-> +	CHECK_EQ(mount_tmpfs("dst", 1, NULL), 0);
-> +	fd = retrieve_new(tc->token, "dst");
-> +	CHECK(fd >= 0);
-> +	TRY(check_restored(tc, fd));
-> +	CHECK_EQ(mnt_used("dst"), 0);
-> +
-> +	close(fd);
-> +	return KSFT_PASS;
-> +}
-> +
-> +static int sparse_preserve(struct test_case *tc)
-> +{
-> +	size_t size = SPARSE_PAGES * page_size;
-> +	int fd;
-> +
-> +	/* Only the first and the last page have data. */
-> +	fd = open("src/sparse", O_CREAT | O_EXCL | O_RDWR, 0644);
-> +	CHECK(fd >= 0);
-> +	CHECK_EQ(ftruncate(fd, size), 0);
-> +	CHECK_EQ(write_pattern(fd, 0, page_size, tc->token), 0);
-> +	CHECK_EQ(write_pattern(fd, size - page_size, page_size, tc->token), 0);
-> +	CHECK_EQ(file_pages(fd), 2);
-> +
-> +	CHECK_EQ(lseek(fd, 0, SEEK_SET), 0);
-> +	CHECK_EQ(luo_session_preserve_fd(session_fd, fd, tc->token), 0);
-> +
-> +	/* Preserving the file fills the holes. */
-> +	CHECK_EQ(file_pages(fd), SPARSE_PAGES);
-> +
-> +	close(fd);
-> +	return KSFT_PASS;
-> +}
-> +
-> +static int sparse_verify(struct test_case *tc)
-> +{
-> +	size_t size = SPARSE_PAGES * page_size;
-> +	unsigned char *p;
-> +	bool data;
-> +	int fd, i;
-> +
-> +	CHECK_EQ(mount_tmpfs("dst", SPARSE_PAGES, NULL), 0);
-> +	fd = retrieve_new(tc->token, "dst");
-> +	CHECK(fd >= 0);
-> +	CHECK_EQ(file_size(fd), size);
-> +	CHECK_EQ(file_pages(fd), SPARSE_PAGES);
-> +	CHECK_EQ(mnt_used("dst"), SPARSE_PAGES);
-> +
-> +	/* The holes read as zeroes. */
-> +	p = mmap(NULL, size, PROT_READ, MAP_SHARED, fd, 0);
-> +	CHECK(p != MAP_FAILED);
-> +	for (i = 0; i < SPARSE_PAGES; i++) {
-> +		data = i == 0 || i == SPARSE_PAGES - 1;
-> +		TRY(check_range(p, i * page_size, (i + 1) * page_size,
-> +				data ? tc->token : 0));
-> +	}
-> +
-> +	munmap(p, size);
-> +	close(fd);
-> +	return KSFT_PASS;
-> +}
-> +
-> +static int tmpfile_source_preserve(struct test_case *tc)
-> +{
-> +	int fd, ret;
-> +
-> +	/* An unlinked tmpfs file is still a tmpfs file. */
-> +	fd = open("src", O_TMPFILE | O_RDWR, 0644);
-> +	CHECK(fd >= 0);
-> +	CHECK_EQ(write_pattern(fd, 0, tc->size, tc->token), 0);
-> +	ret = preserve_fd(fd, tc->pos, tc->token);
-> +	close(fd);
-> +
-> +	return ret;
-> +}
-> +
-> +static int linked_target_verify(struct test_case *tc)
-> +{
-> +	int target, path_fd;
-> +
-> +	/* The target can also be created with a path. */
-> +	CHECK_EQ(mount_tmpfs("dst", 16, NULL), 0);
-> +	target = open("dst/f", O_CREAT | O_EXCL | O_RDWR, 0644);
-> +	CHECK(target >= 0);
-> +	CHECK_EQ(retrieve_into(tc->token, target), target);
-> +	TRY(check_restored(tc, target));
-> +
-> +	path_fd = open("dst/f", O_RDONLY);
-> +	CHECK(path_fd >= 0);
-> +	TRY(check_contents(path_fd, tc->size, tc->token));
-> +
-> +	close(path_fd);
-> +	close(target);
-> +	return KSFT_PASS;
-> +}
-> +
-> +static struct test_case test_cases[] = {
-> +	/* The restored file. */
-> +	{
-> +		.name = "basic",
-> +		.size = 10000,
-> +		.pos = 1234,
-> +		.verify = basic_verify,
-> +	},
-> +	{
-> +		.name = "empty",
-> +		.verify = empty_verify,
-> +	},
-> +	{
-> +		.name = "sparse",
-> +		.preserve = sparse_preserve,
-> +		.verify = sparse_verify,
-> +	},
-> +	{
-> +		.name = "tmpfile_source",
-> +		.size = SMALL_SIZE,
-> +		.preserve = tmpfile_source_preserve,
-> +		.verify = restore_verify,
-> +	},
-> +	{
-> +		.name = "linked_target",
-> +		.size = SMALL_SIZE,
-> +		.verify = linked_target_verify,
-> +	},
-> +};
-> +
-> +static long read_taint(void)
-> +{
-> +	return read_long("/proc/sys/kernel/tainted");
-> +}
-> +
-> +static int check_taint(long old_taint)
-> +{
-> +	long taint = read_taint();
-> +
-> +	if (old_taint < 0 || taint < 0) {
-> +		ksft_print_msg("Failed to read the taint flags\n");
-> +		return KSFT_SKIP;
-> +	}
-> +
-> +	if (old_taint & BAD_TAINT) {
-> +		ksft_print_msg("The kernel was already tainted\n");
-> +		return KSFT_SKIP;
-> +	}
-> +
-> +	CHECK_EQ(taint & BAD_TAINT, 0);
-> +	return KSFT_PASS;
-> +}
-> +
-> +static void setup(int luo_fd)
-> +{
-> +	unsigned int i;
-> +
-> +	page_size = getpagesize();
-> +	umask(TEST_UMASK);
-> +
-> +	for (i = 0; i < ARRAY_SIZE(test_cases); i++)
-> +		test_cases[i].token = (i + 1) * 0x100;
-> +
-> +	if (mount_tmpfs(TEST_DIR, 16, "mode=0755"))
-> +		fail_exit("Failed to mount %s", TEST_DIR);
-> +}
-> +
-> +static void enter_case_dir(struct test_case *tc)
-> +{
-> +	char dir[128];
-
-nit:
-PATH_MAX ?
-
-Acked-by: Pasha Tatashin <tatashin@kernel.org>
+args->file = NULL;
 
 -- 
 Pasha
