@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283322;
-	b=AxahrM6hl4Vd5FZsSZH1FLeYeB2rv2lHZUa0hImIkgYr20O1C8mgt5OG2fVEG66AzSIN
-	 PVXsWvBVR8jHfswZhGhdukoH6DXdvPFORYlBzikrIU4cazcx9F/eoT+OpqwtkS2pwu+CV
-	 vN5aL9Pg1eOu57Ao9bKxXkne6HMUyiV3RUW1Gg0wPQ97U8HOims1t2itld3eWaaeDohZj
-	 fT5Vod57yfCRl9tIWxKA8YZpUyeaTX4Eq3VOccLliuXyW+mRpa3BFLvcrC0G/OY3h8xFp
-	 fAhGqaIxeccSxsu+4aNGYiZDTffwJAKnV5SpthM9X3ha4A+YmkdszCMSB1+EuyZU2lA==
+	t=1797283326;
+	b=tDikvs5YZvaNgsjnHO+R0TgcinyUG6s+tdDaF7LnpK3i8ZGTfP/FArrP2tanwNJVOkJ4
+	 qsVHCVdDC60S8Iok4BNuoMlIz50j77L4qU9XpOfuKVCRG6Yryhd23k1yCHmzR38qWyEP1
+	 /zAJ5Z1HG3nUpOolUvTRhl3u0N4NNFyIGCdnNvmdSBDYQCq/os87uQmRH53gzCzjwPf+A
+	 V2b7bFWuz5ftDGqn3nnox9dZ74TAoeWejBqTUdBYO+botUCOMwr2LqtycAE8sYj9Vg+rV
+	 LgYJBdHrCjWnbix4dv9bqg5AacOy4IkLR3vrwS7WY9/L+C4PnNIzRZU1snI1eH5qvWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283322;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283326;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RW05N69/SMj2zydkluicoR3MvDBkdGIfSMbXWoyBI1Y=;
-	b=m/+cxRWXmdLOVj/n06ptfzDK1o+HAZKLTqboDHNlfvel+TKVRVudriugSlkLf2vy78Sj
-	 JY5zth9n4mIk9zlYtzx4sg/+nK/TPkEhfAt6pL0ylO7HBvaLhez2jH8FeIgUCIvdqq/Fe
-	 dtgQYK+1ofAI+LCmE5LZ2NHTMNEoHqDXwSO48LQsYwfHpD5rfB/IPjXSN16o7QS/C8e+H
-	 c/K/HXnab9uZPbbdZLV4uxhY9vJxm+CQigdpqGQFBD9CukEEh7O1EBXmk1U1NbQ6Nk5Xd
-	 4z9KieTI6zUZBVx/MZSHeXAQd7373xzRPgtQiT/f3KATRHiec8yAxApNMlYqVFiQ0Sg==
+	bh=XOUgku/7D67aogmxfwaS1sFs0Eek79ayZKUmBT4CAJ8=;
+	b=jC8y0PyQBep2pJ8nVnYLToter9P0QYw8VbOwGCi0+9C4oMx0qQY1FaYVKYWrfSAAkE1G
+	 nPnPj7hIOlYjIUgQSKfjp0MlkrgHr8D9y0WafnuiSD4BqW0ZcvWSjWDf38tDYH/Tu2Axb
+	 iQ2ZaqhBGNdf+bPC3PUfZ8BPKF2BoD2Mywso9fUOrle3ktQ0gbzlkTmmtcKijxv01/TCx
+	 ac2tytBnQ4N+v0UZfsreITS0jujQvN3+2HFs9dleR7Um48bIozOS1s6guWFc60wvrR0AU
+	 yO6iBOEGMJTOs5rfsPfn1GLcWhnkQOIqQDo68TCwVx/X2FtEW696ZrTe+4Xre73tgag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=blockcast.net;
 	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b="g/C4I0Ls";
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=Ls5zNjes;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE3F606A324
-	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 21:22:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BE3F606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A002606A326
+	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 21:22:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A002606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=g/C4I0Ls
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38a18d15c4cso2294156eec.1
-        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 13:22:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=Ls5zNjes
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38431138772so5567809eec.1
+        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 13:22:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1797283321; x=1797888121; darn=vger.kernel.org;
+        d=blockcast.net; s=google; t=1797283325; x=1797888125; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RW05N69/SMj2zydkluicoR3MvDBkdGIfSMbXWoyBI1Y=;
-        b=g/C4I0LsXAt6NP8QYSkOogA+XIhFkb9nDCs8jxsAeJagFmaren7Fcdkq5fl9AicGqM
-         rrtfvXSyPV6OIRbKQBOVCdK5e5foX1qgdazDDOq1K3QM5SY6j4V8mGDLO1n2Jc64K2Pa
-         +XBbS3Z21SJdi/AOrU6K3ZO1n3mHf0nXl92Lu3M5X8qCf+LcvEoHrwbwRXmi8tLC9rlo
-         mFlsVZTRfkdenvz+ZxcCUXhgoXVyxGqm7N39jPt2o9T4zMQqWpsEc89iaQHl5B5O+xD6
-         QvBlW/0SXJLI0esoePEPlNnqiKcCHtmmY23M3NHeol+Uwcqf3GDMTSVlcT4O7mhoXakO
-         3ivw==
+        bh=XOUgku/7D67aogmxfwaS1sFs0Eek79ayZKUmBT4CAJ8=;
+        b=Ls5zNjesloRHBbFUv8a/L+0o+mBUl5O4pTURV0+paBCPG48qE7sd1FbFFE2/EXfoOU
+         bPM8+ebZG6XGyioJUQ8zuYCn5OQjecKXHaNDeNJpV8mw3w2uFGshM7VQlKa9ug4gjJnv
+         vqqO1Hm1bb8C58u55S4gRYhfm+yGW0/Wh06n7liVH1R6yUhnpT/3VeG25eG7oe8KC8Ms
+         /x+ReEnRzmpf4o8QEZqdaiEnbOL+nM/ygLBuCsVL4suho2QD40yIHjGzaPanZQP4FTdd
+         yqnCbAYi+opA6yISMqPNnEvSbjKtWcHPnUklCOXZEpIhlZ9/57BMFg6daMsQ51gFGtoR
+         OYPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797283321; x=1797888121;
+        d=1e100.net; s=20260707; t=1797283325; x=1797888125;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RW05N69/SMj2zydkluicoR3MvDBkdGIfSMbXWoyBI1Y=;
-        b=aj+47Y81c2pV1WFxTHzTi/q2OT5oh+zl2ytNo+8tNaB81newae4z914KyhxzSKT2Xp
-         O7Eqast9LyskE5fRzA8Qg1NFExToIMYEebwRKu6b0O8yqw/3epKE0E/10Ap9W4Rb9BoQ
-         Z08Is7F/S1I79ZXdQDFp5UNbTAyleOGk8EQ9u+ymdCp3W82S85eZ7MzNN44CG0HFfyHM
-         EExIEnVWcpuyjewnN+Qi61d5URZoJldlQwrLUZQgO2YFCcqjr7GgOz5CbOO4MKgBwVHI
-         ujgVco1lSlev62jXaNMbiR6ehYgb/SnRb7yAmUdjsgqhEJihHReD4y03Ei/XNvjlmO9b
-         SCgA==
-X-Forwarded-Encrypted: i=1; AL+hErECm79BEVk27JXUJKBE5CxJvs73C1IIdh5plSpluwU9KtXnw04mteHRfU152AyAfQs4IN7xNC4/UZCmWVyecFo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6mFJ68JOZo1nHyoToY+4MTOvqM5LzlXNYr9x6UYsLl1iIClR4
-	OMsBZ7zsZT1Nhpyd0lnP3btjE1qPl0F74l9jImAQhKLJLHx9MkYS9jPvSrt/sv3wh7Y=
-X-Gm-Gg: AZFdTZdAbG5sDGrUoYIfzPqGRmzWqg2fl00CmY1Z+vaFi1exrFWymnB9cyTWTCQGO+r
-	aJDGHBrJ9GPLZd/GbZWGc4/JKf9+12Eprng4meIrebp3DC/R94ZFLgfDLPLF4euya1+0SX2pYAU
-	/TuxWgskQWfSHe1A6Oxg36aq3lcw1lxez1dHSyvApxVZ93kYZYCZGU67A+nqysPirC8zk7Y0fWI
-	ny00f4MJ+bcE4BwtkpQAPZFGADlvoHHx3Fp8iUlMWFsK/Zia4hma3MTJBYc8nWIoRYAh2EHrR+p
-	ykOD7AXMf1rn1l3PSEzaHOxd47sFyQXVBbjSppoz8WFLVJtxgLrxsHj1QF7wCvlFg5mtrJnINbB
-	E7rd6A67+sHC+AFL2XWTLafOMsJseQOQsYYPVX9VMpgppCoe6Sv9zwJaDBWRDsfB54yI/5GnP3/
-	ondYph1n93Wo0oew03C/f3V60Y7Lo/6hqhKh4wTRY8FkNWcWdYZe1rkPCn0pFKk0igwZS0bpv74
-	/46ao4LKosnuHsa6preNe2RHi4sMolZOw8VVRXO+2mrTAN9H/fC1xT+4rAjxMjJ4R4DKv9hCqox
-	zSMjF/sn+iKlVXYiRbPDHLwZWu/GyxLVGvjOOKmASRcvWhDoYXNZZEM0NXeSBKeUZks0OCXzCYO
-	8LGGjhKfFmzhuQHqdBopO/hd+Uvo=
-X-Received: by 2002:a05:7300:80c7:b0:387:2fe5:907b with SMTP id 5a478bee46e88-389f6411f3dmr10361393eec.21.1797283320978;
-        Mon, 14 Dec 2026 13:22:00 -0800 (PST)
+        bh=XOUgku/7D67aogmxfwaS1sFs0Eek79ayZKUmBT4CAJ8=;
+        b=dnqtoiSNhD2wnMyMdxdjCgK6g+kBqxI/NTvjn+ffK5GwJh1/38uKcfUb9/TqtkC3AK
+         mxB7hziLHaewOSVysvWRdhhlEgVt0GD9nW8T9NoBIC+KGnkWeSzWFI++6rczBkN8l61d
+         r3bD0TrsuX2ct7PbzFdZPzi4QMj/C33byn0fzbwly2UNzrI8q9rxm2hk+VMWDFu9Jy4K
+         lUcF16DtnEqNOvBJX0Gtzm3O5qsaetx15LEPJhCeoPAt4X2afTqjvoWow2wG3oBmzs20
+         OFTou59srvjh+e7/FHhu7ofpkfGnFHLgIGy/gTKjJ8mCZrINrHBxFXUmXSZD8al9ahD9
+         IB5A==
+X-Forwarded-Encrypted: i=1; AL+hErGzWYF16ITfCmKMTLwXPIww6ZynpyXS1y9BhpsaqmiugultDHHhHP8e3izhhOqlIxrMYJ7HuEO3xapF0VkBSCM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjrQ0N8OLbDPVztqUyiowhIxcfYwSvVrFMaNlvlR+22bDw/0c3
+	yC8O8+PtiBZm8lUtEzzu4SXGacMhwf2+8tfUgUcgn3l0YBJ1eEa3KXcAJ0FEkp5Fgzo=
+X-Gm-Gg: AZFdTZf50i/Fb3+CDcbtm1B+HKxOoNCVoNoRS11QZ2zAp+t47gxHMCAxROKj5C2zChz
+	3HUM5NzItj0+aRynyB/HnLRP0MSu6wMgojaivmtp+D0ZnOyEEzNFTBHS9FqW/DYtRup+a/VbkIL
+	ymI83c+5yWxMI7gtGHZ2V6J2KfjbyCk8ovKtygPrOuakSEpX1M95ibrcDS0HbHNL79lIp7RBUz2
+	V0IcrK5XcvOr2IABfxxeH7phndQqQ4xVx2PiSvd37mCwMgKTIQjyTRQPPC4nHfq/jc04FxOnYQy
+	7r6tEnGFEW/wRAXZyug8qvxUKmUkJbnw6r3IMKxdibTiS5z/haawNFrK4nPgCDCPDKozfK2u9H4
+	wBFKlqcLCu5HykWboNn7GqmoVWZqKNK/B1uf4SHTQ8DFM9v2YRJAkdApzBgnq1Bb1eV+AeB5HcO
+	WK+XehpYiChEWDd05SesU6H5LPj8HhaE4CJwG2tSC08eXrifu8C7VzOD7osKvnVEvk9ipRCGRoP
+	r4dK+TAMMXq4fv3JTeBUx2TujQ0ANNhfzjnr30r2C7FygyN7/I+goW+8fE/CeJB9P8WApMQwWSz
+	lFjG7+R+C5yZnUF1hXPLsmEs9xpw6HFyPHGib3iiYrZZhp7LdPzfytntrjvPXNglJtEsqZvFWZ5
+	L6L5YXV6PBGCGMqpLGUjgfKk+NRU=
+X-Received: by 2002:a05:7300:b505:b0:387:58bf:9f57 with SMTP id 5a478bee46e88-389f63c86d1mr9909263eec.17.1797283324834;
+        Mon, 14 Dec 2026 13:22:04 -0800 (PST)
 Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76d76efsm30871756eec.17.2026.12.14.13.21.59
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758e914sm33359968eec.4.2026.12.14.13.22.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:22:00 -0800 (PST)
+        Mon, 14 Dec 2026 13:22:04 -0800 (PST)
 From: Omar Ramadan <omar@blockcast.net>
 To: netdev-bot+sashiko@kernel.org
 Cc: ap420073@gmail.com,
@@ -95,12 +95,12 @@ Cc: ap420073@gmail.com,
 	dsahern@kernel.org,
 	idosch@nvidia.com,
 	willemb@google.com
-Subject: Re: [PATCH net-next v6 05/12] amt: forward multicast data over IPv6
-Date: Mon, 14 Dec 2026 21:21:57 +0000
-Message-ID: <20261214212158.1960711-1-omar@blockcast.net>
+Subject: Re: [PATCH net-next v6 07/12] amt: send the AMT gateway control plane over IPv6
+Date: Mon, 14 Dec 2026 21:22:01 +0000
+Message-ID: <20261214212202.1962680-1-omar@blockcast.net>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179627239875.3146.7780779712413401386@kernel.org>
-References: <20261202043200.286260-6-omar@blockcast.net> <179627239875.3146.7780779712413401386@kernel.org>
+In-Reply-To: <179627240022.3146.8274048803110548214@kernel.org>
+References: <20261202043200.286260-8-omar@blockcast.net> <179627240022.3146.8274048803110548214@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -112,16 +112,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, 03 Dec 2026 04:33:18 +0000, netdev-bot+sashiko@kernel.org wrote:
+On Thu, 03 Dec 2026 04:33:20 +0000, netdev-bot+sashiko@kernel.org wrote:
 
-The DF=0 case is a real gap against s5.3.3.6.2.1: the relay should
-fragment the IPv4 datagram first, and v6 did not. Over an IPv4 outer
-transport such a datagram arrived in outer fragments; an IPv6 one has no
-outer fragmentation, so it was dropped. The v6 message wrongly compared
-the two.
+This is deliberate, and 2/12's message says so: control messages pass no
+netdev, so they stay out of tx_packets and tx_bytes as for IPv4, and a
+drop after the hand-off to IPv6 output is not counted in tx_errors.
+udp_tunnel6_xmit_skb() returns void, so amt_send_ctrl_v6() cannot count
+it itself; the only way is to pass amt->dev, which would also count every
+Discovery and Request as a transmitted packet. A lost Discovery or
+Request is retried, so I would leave it.
 
-v7 will fix it. An IPv4 payload above the tunnel MTU with DF clear will
-be fragmented to the tunnel MTU before it is encapsulated, on each
-tunnel's own copy (the MTU differs per tunnel), and every fragment is one
-Multicast Data message. A packet with DF set, IP options or GSO is still
-dropped. amt_v6.sh will test both DF cases.
+v7 adds a comment at the call and no code change.
