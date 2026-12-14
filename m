@@ -1,105 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291323;
-	b=VNRNicrDPFMGXdbbC0TMJMkXAqlFtzfU5NxxeUfGZzWBdaHgkVxnHmQhYKdw8K/0W8oM
-	 UrIiaPMaYP8CIVQ8k9NOijao3bwtSr3A15az6tPnbVmFYM35yzr//h0PQFelPjE13twpO
-	 HtklaBrCYKNWu2bv8Gztmo36//4arNxcLdor1Jv7DDGa7fArXxlDSm79YFYD4IIQn8kbP
-	 euvsRVuM9+LvRrU5S80RXFlcT3FexwI1UwUwaZdNjBstHqZut1QeZ8FTLDLw8ruYkg+ht
-	 aT+qCv26V8Q3PfXTfSHsbeixp4HVCFDX/wp/56GV/NmnJGFrvsDTmZI/saxz66PE1SA==
+	t=1797291401;
+	b=pwlo5UeJEk8mqOwUbEmCZFC1/MM0Cxiz721VzznJr4PEtq2GbqKp6Nysi8UsdYZ2vXnb
+	 YVmieN/GySsZJBn8o1KCYrVSTcOqJ43zGrsGOySiGFY3DEHlO+oSuUMiL1ecR21VaYL9a
+	 8K5jYjgXVSzCjYcBETsowWp0XONiRcvgEsH3HmZnhP+YP41J5A6uPF27hTrj54VFpQRNF
+	 DU4keRrxO+NB6nBBppAZyN2i9hbLkKXLSKwZOFe5wpz8bVL10j0IiKDdPrOAcJkNTzxPM
+	 JohRcb1kGwdAmNfn8WX2x/HdZRk+EELnay9hCBMkmFBh2LNT1eBvaiLzH4NmS6XrcMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291401;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Y98XW6Dh3m2rl/ySSMbqI2NgXSVBCs+Yw7OSiusFlC4=;
-	b=W+XBjFVlhMioZQOvsH9FGfjvrkewoMd6MItx2rliP6GSPZ9g8vDp4yaCg+4W4Eta3Lr6
-	 1H0Nk/ecnkIKR9mWP7Clp/3kRQI0MRKEOxkTzQeTgXgSmwt8nT5fYAu5JFv/3CYVMEtm3
-	 C757565QFPR3dbiRkfMxaqs3pjqQ20JeVD7Pjvn2aLspnEqJVkA7B3B6umLQH+0ws8pM7
-	 6xG5BzM90riaNNWn9GsGraNEYjptw4S5brRsiqmwXePFdtnZ1MzWDde3j7g+flzyN8uqb
-	 n8YDqAKkDsGu4AsqQsltMPgzkUOgWy/qYDCRwq+79zIwGnAgMae9RWBIesdb7V9IToA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=jcj1qn0eeJKdhRNNodiPa+g98CLqquFuByQVl5bPNNw=;
+	b=Np1ZPH0ycnRSSi+9Kdd6DfXoDpAYRDhO6vZAqPDJ3bAct3kkCR4NdhDHb+Zs8IUX+RJm
+	 TnWDmOLAk7EcKKWbcetM5TNYdHo4aR3SZXB+9cQS6H2GSnZCc34HVLMYHohgkPcg2CvUJ
+	 JhgwfaP4hh0iynSFYVav2yaxoA/BqIECsCc3FUWWhdN+p0UOBq8Dep/ncvGn79TsOYMUg
+	 DB3rU5SMbuSVUb5KWiiwvn8hycFTKOc2RFsUBaDDGHeJQwTAs9CgTqBTEswDvk9cHsNHf
+	 8rqNc0fRjhWs3PZHY2/lR/G7pJLOvqtUaIQJ4J5+bt5a/+XiTYYSD2wa1GHFztELsqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=blockcast.net;
-	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=O0xWvf5e;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lb1sd1wJ;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9006160A5BCE
-	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 23:35:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9006160A5BCE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2DBF606A31F
+	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 23:36:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2DBF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=O0xWvf5e
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38a3a7cb097so184914eec.0
-        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 15:35:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lb1sd1wJ
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-389fc8cd3c2so107533eec.1
+        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 15:36:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1797291322; x=1797896122; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Y98XW6Dh3m2rl/ySSMbqI2NgXSVBCs+Yw7OSiusFlC4=;
-        b=O0xWvf5e1taYNMcYgklTDdMUx8OkUwWgFOr3X14R3VUO0Skp8aoqubJxBOYbvIyhRK
-         /TKnBJX/7hxG3BYwHZf1+vYRIP+g3dc2dwD+qG9ZuKlAABR73xVKTF2FVbKHfjNePVIg
-         vwua10Od3oa8F6v5hdj+IPogu5Ee7AvWGQ7I2i0qaxMwM9SNv9bXgQaEEXf8xDN7weMu
-         9ZWVrAfHsP/eJ1RCcuA1ohDtY0yhX4me5x5RoODvCwfy6sTcjW1wjjgYs3c06qRSpFTu
-         dMMMRVzDiW2JMbwfv7Hcw9bSiwh+m4fckeAdYCG0ioq5K/geQIVjLwG+LGiNYnb6UTmN
-         mxUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797291322; x=1797896122;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=google.com; s=20260707; t=1797291400; x=1797896200; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Y98XW6Dh3m2rl/ySSMbqI2NgXSVBCs+Yw7OSiusFlC4=;
-        b=YJbI7n8wAVJoDXGIbEwsrmkkYBKdcbn/5mDMuSS7gErdbW6f9IVXJPW8KmjWUCpF/Z
-         fcuTOpYKScaqY0257/xf36mspjiMwKhL2VJXfkR9Oo2sdvzAgEJRdKItHDNigQkb26Jk
-         Hm/4+cdL4fQ0iS2zAVIc5hyXDiWvP14hVbbGl5CcJ2lvclh2Vz5viq3SQsZZOCSH2qco
-         ghk+DfZrlsTd1SVq+LzIcClkz8sc4rOHqpXNgIhFszeMJMzBFOzzly2qVuZVmNFM6q1B
-         nY3sAdzMAnypKTzg/VEMoUbznkhGeqKa2WD2QN3u3XyNjzmM/0JuEruOMQFUoTp5gJZW
-         4BxQ==
-X-Forwarded-Encrypted: i=1; AL+hErEIHX3JEzMG08YlR+0O3S4GvFsCSNu25rqj/JiKY5eIqDyByU2EmVFvbN0kqpxoMTSHIOJDRw+NIz5RL5T/XGk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8kEoY/8/e/GRUQ9ctj9VaDOLi7BLxFhn74rWYphzgTeDGICLCE
-	Q816AusHYVn9Cmbmzaii4i7yNoIMbsf0Jq3h40Dtvmh95VFFSh5Xif14Krszu3Jz0os=
-X-Gm-Gg: AZFdTZdjq+Vl7OTSrvW0HIEp8jW3b9jwkv6gd2AFpC3Qupntb7KPN/qukP7hhhydDiT
-	vfa6hiQzr7PF/IriZvYtjie9WHpukkz3nJ23ULaKAthTJoFQIOprcwbyQdkB5OK9ya6GON/eyXN
-	/wcHuL4z/Me9sd9ytD0LTUfKEdVuwuvI/MORHQli+V7fouerkd7/raF0ansvTZyT3VMS/hk1N3I
-	Lzgb9SQTHUOJBdraNx3qdLYv4CUm/ix7LRWUhx2VrPNG8VAjSZh+k0MKfH9uflpqo1jktx/suYc
-	8VX+G8bvvMW1p8k/OlUvo23AMzMJxr89q+eWJ/XwPm7GixDkrESpAJvLlc66qtNe8IbNBNaxsOk
-	Bxzk2a7O/JzURyUcy8Va1zTo4pw1yc7yKFqHIXnvy6cysGoDS9FsLCjxr6EvgusXCZII+PtPkLV
-	eQW3/W8SMhoSb9q4T4TXlshZUr2lPm2Y8mPuKBEndghWiQxx0r+5kUJbqKynWHO9mwSsKwOlPkd
-	YGaUcPFcwGq+bazcjGSCfsshxpKf9aiJKEFxviKqOF7wFNjsBDVqcmMdSNSDbdn1tMXbGGRzXKu
-	IFd/jtb4FKyAbuC9H4qFFgm0DAkgTBPwl5qJSmDjZdDt0Zu+CjTccaYBZ+tLzu2gzZLay9gKia3
-	jqyZxTaNEmFpn0nZxPyrIa9j+Ex0=
-X-Received: by 2002:a05:7300:4313:b0:389:c43e:5e0a with SMTP id 5a478bee46e88-38a40b896cbmr289089eec.37.1797291321286;
-        Mon, 14 Dec 2026 15:35:21 -0800 (PST)
-Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a3a2d9sm250035eec.19.2026.12.14.15.35.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 15:35:20 -0800 (PST)
-From: Omar Ramadan <omar@blockcast.net>
-To: Taehee Yoo <ap420073@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Shuah Khan <shuah@kernel.org>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Willem de Bruijn <willemb@google.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>
-Subject: [PATCH net-next v7 12/12] selftests: net: add amt_gw_v6.sh for the IPv6 netlink attributes
-Date: Mon, 14 Dec 2026 23:34:54 +0000
-Message-ID: <20261214233455.666983-13-omar@blockcast.net>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214233455.666983-1-omar@blockcast.net>
-References: <20261214233455.666983-1-omar@blockcast.net>
+        bh=jcj1qn0eeJKdhRNNodiPa+g98CLqquFuByQVl5bPNNw=;
+        b=lb1sd1wJA02lpZO5zXN03eEYC9yZmwhBTSM7DYjd8s3AlQ5gRFMD9GO4AtZBJIdj2S
+         JG8v9iyOWeiBpw+NsyX9GuRfpLGA/SYYWP4wQCrM5Tj9Un9V40AbRLZIrMaeetJj9WGR
+         FZU2jq6f4G6YyBYEJgT1v66eOphjLsDMH0W4hTA63xs7TCSeSlDe9NW5yeiyMwZYKjoi
+         VAgUyKAAVnAajLuK2uKTwKZlxkJ+0L1JWdXwKyT+2GW1OwVXADMAaMJfmldi6WkLqZSi
+         HuJ2YYZe3guyaLfPvoh2tvQcq2NQNt2HTUgvVtOcn7QMsYw9Iy7uYrDrvaS0uxELxG8t
+         jTcw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797291400; x=1797896200;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jcj1qn0eeJKdhRNNodiPa+g98CLqquFuByQVl5bPNNw=;
+        b=e2YeaXmCQ6Zq3P0ldvrdLwW5Ra0VsxsM4/kx/oVtSLzD2JCEipAY2N1IxS+Q7JVfA/
+         cG+HzmRFmi23Ev82RjioUd39XatrXF4+7YChX1ml/mnoMl89mbf8FsBYhwdQtUNVgJ9Q
+         HXbAeWH5lUiTbQbYZznHouup4t2M3WNq5FeXhQRwGQ2IIf/lje6O00k3J8Bk6wdv10v2
+         j1VDsHBklw2vrVd7nMasK5fVQb+BlLamb2vzRZCsXMDRQ1W0TYaJuJUyHP5oFTrBJbmL
+         /v69aitvqcnJEOWBf/J449r1+1Hk8VvD/89F64m/J7TEFts6zcDaw6X/YYvtAH1peZ4c
+         F91Q==
+X-Forwarded-Encrypted: i=1; AL+hErGwPa9LhxEBT5GT9iqg2K8AaRJEFmcm9cj4TCjTIyQ92/52pNjT9cRdPOrwIYxKTw6QwiXbeQqaq5mE29tA2L4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYmHO8jPsEcFQ5auqXxnik+e0pSYswfuDrJ8NpJ//SkRfxxcYe
+	4os8S9mlkVp/3Xab2TqmjVhc6UsfXlKmcfhSxYlB1MQb0LXYLjTR8sNqLnwCAf6Si1Y9hMhcnLe
+	pqfKnkl3ZnA==
+X-Received: from dlbvg13.prod.google.com ([2002:a05:7022:7f0d:b0:1b5:9ce:e6d5])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:9c95:b0:386:a3fe:44de
+ with SMTP id 5a478bee46e88-389fc963a0bmr8026021eec.28.1797291399432; Mon, 14
+ Dec 2026 15:36:39 -0800 (PST)
+Date: Mon, 14 Dec 2026 15:36:13 -0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -108,287 +75,244 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214233628.2800829-1-irogers@google.com>
+Subject: [RFC PATCH v4 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
+From: Ian Rogers <irogers@google.com>
+To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	jremus@linux.ibm.com, acme@kernel.org, namhyung@kernel.org, 
+	dylanbhatch@google.com
+Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org, 
+	mingo@redhat.com, tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, 
+	x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org, 
+	mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com, 
+	agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com, 
+	linux-s390@vger.kernel.org, arnd@arndb.de, linux-arch@vger.kernel.org, 
+	shuah@kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, wnliu@google.com, 
+	Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-amt_v6.sh checks the data plane with valid attributes only. The
-link-creation rules for IFLA_AMT_LOCAL_IP6 and IFLA_AMT_DISCOVERY_IP6
-are not exercised.
+Overview
+========
 
-This adds a companion without a data plane: one netns and one dummy
-device. It checks that the IPv6 local and discovery addresses of a
-gateway, and the local address of a relay, read back through
-amt_fill_info(), that a relay reports no discovery address, that an IPv4
-gateway still creates and reports its IPv4 discovery address, and that
-an IPv4 relay still accepts the IPv4 discovery address it has always
-ignored. It then checks each rejection: a gateway without a discovery
-address, a gateway whose local and discovery addresses differ in family,
-an IPv6 relay given a discovery address of either family, an IPv4 relay
-given an IPv6 one, and an unspecified, loopback, multicast or
-IPv4-mapped IPv6 local or discovery address. Each is matched on its
-extack message, so a rule that fails for the wrong reason is not a pass.
-The unspecified and multicast cases need iproute2 to pass those
-addresses on as given, which it does: ip/iplink_amt.c tests
-is_addrtype_inet(), true for "::" and multicast, and the IPv6 branch of
-the iproute2 patch adds its attribute without a test.
+This RFC v4 series introduces Minimal DWARF Call Frame Information (CFI)
+user-space stack unwinding (UNWIND_USER_TYPE_CFI) in the Linux kernel for
+deferred user callchains (unwind_user / PERF_RECORD_CALLCHAIN_DEFERRED)
+across x86 (64-bit and 32-bit IA-32 compat), ARM64 (AArch64 and AArch32
+compat), RISC-V (RV64 and RV32 compat), and s390 (64-bit s390x).
 
-Not covered, as iproute2 cannot express them: both `discovery <v4>` and
-`discovery <v6>`, or both `local` forms, in one command, and a 16-byte
-IFLA_AMT_LOCAL_IP or IFLA_AMT_DISCOVERY_IP.
+It enables reliable user-space stack unwinding across unmodified binaries
+and shared libraries compiled with or without frame pointers
+(-fomit-frame-pointer), using existing PT_GNU_EH_FRAME (.eh_frame_hdr /
+.eh_frame) tables without introducing duplicate .sframe sections or
+requiring new compiler, assembler, or dynamic-loader support. On s390,
+where neither frame-pointer nor back-chain user unwinding is reliable or
+widely shipped by distributions, Minimal DWARF CFI is the only reliable
+way to unwind user space from the kernel.
 
-The probe skips on an iproute2 without IPv6 AMT support: one that
-rejects the literal or does not know amt, or that packs the 16-byte
-literal into the IPv4 attribute. This kernel refuses that with "binary
-attribute size out of range", logged as a passing test before the skip;
-a kernel without that rule truncates it to an IPv4 address (`discovery
-2001:db8:a::2` reads back as 32.1.13.184), and the probe skips on that
-readback only. It also skips on a kernel that ignores the attributes
-("Local attribute is required"), has no amt ("Unknown device type") or
-no IPv6. Any other failure to create the probe link, and any other
-readback without a colon, is a FAIL.
+This v4 integrates Jens Remus's s390 RFC v1 series [1] directly with our
+RFC v3 series [2] (keeping Jens's commits cleanly attributed and placing
+our follow-up s390 lazy FPU save and PLT stub support in separate patches),
+adds an architecture-overridable PLT stub recovery hook
+(unwind_user_cfi_plt_frame()) requested on v3 for linkers such as ld.lld
+that omit .eh_frame FDEs for .plt/.plt.got/.plt.sec stubs, fixes load_bias
+calculation for ld.lld / 64 KiB MAXPAGESIZE ELFs where RO and RX PT_LOAD
+segments share vm_pgoff == 0, simplifies the core implementation for
+review, and addresses all review and static-analysis findings.
 
-Assisted-by: LLM
-Signed-off-by: Omar Ramadan <omar@blockcast.net>
----
- tools/testing/selftests/net/Makefile     |   1 +
- tools/testing/selftests/net/amt_gw_v6.sh | 219 +++++++++++++++++++++++
- 2 files changed, 220 insertions(+)
- create mode 100755 tools/testing/selftests/net/amt_gw_v6.sh
+The companion standalone host verifier (tools/unwind/verify_unwind,
+extended with cross-endian decoding and SystemZ/s390x support by Jens
+Remus) is posted separately as [RFC PATCH v2 00/11].
 
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index f4c3bcd52..bb09428bb 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -9,6 +9,7 @@ CFLAGS += -I../
- TEST_PROGS := \
- 	altnames.sh \
- 	amt.sh \
-+	amt_gw_v6.sh \
- 	amt_v6.sh \
- 	arp_ndisc_evict_nocarrier.sh \
- 	arp_ndisc_untracked_subnets.sh \
-diff --git a/tools/testing/selftests/net/amt_gw_v6.sh b/tools/testing/selftests/net/amt_gw_v6.sh
-new file mode 100755
-index 000000000..e69285585
---- /dev/null
-+++ b/tools/testing/selftests/net/amt_gw_v6.sh
-@@ -0,0 +1,219 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Netlink coverage for IFLA_AMT_LOCAL_IP6 and IFLA_AMT_DISCOVERY_IP6 and the
-+# rules that validate them; amt_v6.sh covers the data plane. Not covered, as
-+# iproute2 cannot express them: `discovery` or `local` in both families in one
-+# command, and a 16-byte IFLA_AMT_LOCAL_IP or IFLA_AMT_DISCOVERY_IP.
-+
-+# shellcheck disable=SC1091 # lib.sh is not followed
-+# shellcheck source=lib.sh
-+source lib.sh
-+# shellcheck disable=SC2154 # set by lib.sh
-+KSFT_SKIP=$ksft_skip KSFT_FAIL=$ksft_fail
-+
-+readonly V6_LOCAL="2001:db8:a::1"
-+readonly V6_DISC="2001:db8:a::2"
-+# What an iproute2 that packs the literal into a 4-byte attribute reads back.
-+readonly TRUNC_DISC="32.1.13.184"
-+readonly V4_LOCAL="192.168.0.1"
-+readonly V4_DISC="192.168.0.2"
-+
-+# add_amt <name> <args...>: create an amt link on gw_dev, stderr in $ADD_ERR.
-+add_amt()
-+{
-+	local name=$1; shift
-+
-+	ADD_ERR=$(ip -n "$GW" link add "$name" type amt dev gw_dev "$@" 2>&1)
-+}
-+
-+# amt_field <name> <key>: one attribute as amt_fill_info reports it.
-+amt_field()
-+{
-+	ip -n "$GW" -d -j link show "$1" 2>/dev/null |
-+		jq -r ".[0].linkinfo.info_data.$2 // empty"
-+}
-+
-+# check_test <message> <test args>: check_err on the status of [ <test args> ].
-+check_test()
-+{
-+	local msg=$1; shift
-+
-+	[ "$@" ]
-+	check_err $? "$msg"
-+}
-+
-+# Probe on the readback, not only the exit code: an iproute2 without the IPv6
-+# attributes may pack the literal into the 4-byte attribute, which this kernel
-+# refuses and an older one truncates. Skip only for missing IPv6 AMT support.
-+probe_v6_gateway()
-+{
-+	local got
-+
-+	if ! ip link help 2>&1 | grep -q amt; then
-+		echo "SKIP: missing amt support in iproute2"
-+		exit "$KSFT_SKIP"
-+	fi
-+
-+	if ! add_amt amtprobe mode gateway local "$V6_LOCAL" \
-+	     discovery "$V6_DISC"; then
-+		case "$ADD_ERR" in
-+		*"binary attribute size out of range"*)
-+			# An older iproute2: the exact attribute length refused
-+			# the 16 bytes.
-+			RET=0
-+			log_test "16-byte IPv4 address attribute is refused"
-+			echo "SKIP: iproute2 lacks IPv6 AMT support"
-+			exit "$KSFT_SKIP"
-+			;;
-+		*"Local attribute is required"*|*"expected rather than"*|\
-+		*"IPv6 support is disabled"*|*"Unknown device type"*)
-+			echo "SKIP: no IPv6 AMT support: $ADD_ERR"
-+			exit "$KSFT_SKIP"
-+			;;
-+		esac
-+		echo "FAIL: cannot create an IPv6 gateway: $ADD_ERR"
-+		exit "$KSFT_FAIL"
-+	fi
-+	got=$(amt_field amtprobe discovery)
-+	ip -n "$GW" link del amtprobe
-+	if [[ "$got" != *:* ]]; then
-+		# Only a truncated literal is a skip; any other readback is a
-+		# FAIL.
-+		if [ "$got" != "$TRUNC_DISC" ]; then
-+			echo "FAIL: discovery read back as '$got'"
-+			exit "$KSFT_FAIL"
-+		fi
-+		echo "SKIP: iproute2 lacks IPv6 AMT support (read back '$got')"
-+		exit "$KSFT_SKIP"
-+	fi
-+}
-+
-+test_v6_gateway_roundtrip()
-+{
-+	RET=0
-+	add_amt amtg6 mode gateway local "$V6_LOCAL" discovery "$V6_DISC"
-+	check_err $? "create failed: $ADD_ERR"
-+	check_test "discovery did not read back as $V6_DISC" \
-+		"$(amt_field amtg6 discovery)" = "$V6_DISC"
-+	check_test "local did not read back as $V6_LOCAL" \
-+		"$(amt_field amtg6 local)" = "$V6_LOCAL"
-+	ip -n "$GW" link del amtg6 2>/dev/null
-+	log_test "v6 gateway: discovery round-trips through fill_info"
-+}
-+
-+test_v6_relay_roundtrip()
-+{
-+	RET=0
-+	add_amt amtr6 mode relay local "$V6_LOCAL"
-+	check_err $? "create failed: $ADD_ERR"
-+	check_test "local did not read back as $V6_LOCAL" \
-+		"$(amt_field amtr6 local)" = "$V6_LOCAL"
-+	check_test "a relay reported a discovery address" \
-+		-z "$(amt_field amtr6 discovery)"
-+	ip -n "$GW" link del amtr6 2>/dev/null
-+	log_test "v6 relay: local round-trips, no discovery reported"
-+}
-+
-+test_v4_gateway_unchanged()
-+{
-+	RET=0
-+	add_amt amtg4 mode gateway local "$V4_LOCAL" discovery "$V4_DISC"
-+	check_err $? "create failed: $ADD_ERR"
-+	[ "$(amt_field amtg4 discovery)" = "$V4_DISC" ]
-+	check_err $? "discovery did not read back as $V4_DISC"
-+	ip -n "$GW" link del amtg4 2>/dev/null
-+	log_test "v4 gateway still creates (no ABI change)"
-+}
-+
-+# An IPv4 relay has always ignored IFLA_AMT_DISCOVERY_IP, and still must.
-+test_v4_relay_unchanged()
-+{
-+	RET=0
-+	add_amt amtr4 mode relay local "$V4_LOCAL" discovery "$V4_DISC"
-+	check_err $? "create failed: $ADD_ERR"
-+	ip -n "$GW" link del amtr4 2>/dev/null
-+	log_test "v4 relay still accepts a v4 discovery (no ABI change)"
-+}
-+
-+# expect_reject <description> <extack substring> <args...>: the create must
-+# fail, and for the stated reason.
-+expect_reject()
-+{
-+	local desc=$1 want=$2; shift 2
-+
-+	# shellcheck disable=SC2034 # read by check_err in lib.sh
-+	RET=0
-+	add_amt amtbad "$@"
-+	check_fail $? "link was created but should have been rejected"
-+	ip -n "$GW" link del amtbad 2>/dev/null
-+	grep -qi -- "$want" <<< "$ADD_ERR"
-+	check_err $? "rejected for the wrong reason: $ADD_ERR"
-+	log_test "$desc"
-+}
-+
-+require_command jq
-+if [ ! -e /proc/net/if_inet6 ]; then
-+	echo "SKIP: the kernel has no IPv6"
-+	exit "$KSFT_SKIP"
-+fi
-+trap cleanup_all_ns EXIT
-+setup_ns GW || exit "$KSFT_SKIP"
-+ip -n "$GW" link add gw_dev type dummy
-+ip -n "$GW" link set gw_dev up
-+ip -n "$GW" addr add "$V4_LOCAL/24" dev gw_dev
-+# nodad: only read back, never used to send.
-+ip -n "$GW" addr add "$V6_LOCAL/64" dev gw_dev nodad
-+
-+probe_v6_gateway
-+
-+test_v6_gateway_roundtrip
-+test_v6_relay_roundtrip
-+test_v4_gateway_unchanged
-+test_v4_relay_unchanged
-+expect_reject "gateway without discovery is rejected" \
-+	"Discovery attribute" \
-+	mode gateway local "$V6_LOCAL"
-+expect_reject "gateway v6 local + v4 discovery is rejected" \
-+	"of the local family is required" \
-+	mode gateway local "$V6_LOCAL" discovery "$V4_DISC"
-+expect_reject "gateway v4 local + v6 discovery is rejected" \
-+	"of the local family is required" \
-+	mode gateway local "$V4_LOCAL" discovery "$V6_DISC"
-+expect_reject "v6 discovery in relay mode is rejected" \
-+	"only valid in gateway mode" \
-+	mode relay local "$V6_LOCAL" discovery "$V6_DISC"
-+expect_reject "v4 discovery on a v6 relay is rejected" \
-+	"only valid in gateway mode" \
-+	mode relay local "$V6_LOCAL" discovery "$V4_DISC"
-+expect_reject "v6 discovery on a v4 relay is rejected" \
-+	"only valid in gateway mode" \
-+	mode relay local "$V4_LOCAL" discovery "$V6_DISC"
-+# iproute2 sends :: and multicast as given, so these reach amt_newlink(); the
-+# extack match in expect_reject() is what pins the kernel rule as the cause.
-+expect_reject "unspecified v6 local is rejected" \
-+	"Invalid Local IPv6" \
-+	mode relay local ::
-+expect_reject "v4-mapped v6 local is rejected" \
-+	"Invalid Local IPv6" \
-+	mode relay local ::ffff:192.168.0.1
-+expect_reject "loopback v6 local is rejected" \
-+	"Invalid Local IPv6" \
-+	mode relay local ::1
-+expect_reject "multicast v6 local is rejected" \
-+	"Invalid Local IPv6" \
-+	mode relay local ff02::1
-+expect_reject "multicast v6 discovery is rejected" \
-+	"must be unicast" \
-+	mode gateway local "$V6_LOCAL" discovery ff02::1
-+expect_reject "loopback v6 discovery is rejected" \
-+	"must be unicast" \
-+	mode gateway local "$V6_LOCAL" discovery ::1
-+expect_reject "unspecified v6 discovery is rejected" \
-+	"must be unicast" \
-+	mode gateway local "$V6_LOCAL" discovery ::
-+expect_reject "v4-mapped v6 discovery is rejected" \
-+	"must be unicast" \
-+	mode gateway local "$V6_LOCAL" discovery ::ffff:192.168.0.2
-+
-+exit "$EXIT_STATUS"
+
+Changes since RFC v3
+====================
+
+1. Integrated Jens Remus's generic unwind_user extensions and s390 port:
+   - Folded Jens's unwind_user_next_common() cleanups (drop old_sp,
+     rename new_sp to sp, check state->ra_valid inside RA's REG_SAME
+     case, allow unchanged SP whenever state->ra_valid is set without
+     unsigned underflow) into Patch 3.
+   - Added Jens's generic register-rule support (UNWIND_USER_REG_REGISTER,
+     ARCH_UNWIND_USER_REGS, unwind_user_init_regs(), unwind_user_get_reg())
+     and arbitrary CFA base register support (UNWIND_USER_CFA_REGISTER,
+     checked with add_user_off()) in Patches 4-5, guarding
+     unwind_user_init_regs() with CONFIG_UNWIND_USER so architectures
+     without user_stack_pointer() (such as m68k) continue to build, and
+     degrading unresolvable FP register rules to fp = 0 so walks on
+     architectures without unwind_user_get_reg() are not truncated.
+   - Added Jens's s390 vDSO symbol retention (Patch 9), s390 unwind_user
+     support (Patch 10, hardened with explicit SP overflow checking before
+     sigframe offset arithmetic since s390's
+     CONFIG_ALTERNATE_USER_ADDRESS_SPACE makes access_ok() a no-op,
+     state->done termination on corrupted sigframes to avoid falling
+     through to the empty vDSO sigreturn FDE, and dropping the
+     on_sig_stack() monotonic SP check so SS_AUTODISARM altstacks unwind),
+     and s390 selftest enablement (Patch 13).
+   - Added separate follow-up patches on top of Jens's s390 port to save
+     user FPU registers lazily via fprs_valid and add s390x PLT stub
+     recovery (Patch 11), plus enabling the FDE-less PLT stub selftest on
+     s390x (Patch 14).
+   - Guarded cfi_get_u16/u32/u64 with #ifndef in kernel/unwind/dwarf_cfi.c
+     and routed .eh_frame_hdr table s32 offsets through cfi_get_u32() so
+     cross-endian host verification works transparently (zero overhead in
+     kernel builds).
+
+2. Added unwind_user_cfi_plt_frame() hook for FDE-less PLT stubs (ld.lld):
+   - Per Jens's feedback on v3, when .eh_frame_hdr lookup returns -ENOENT
+     inside a mapped ELF VMA at a topmost or signal-interrupted frame,
+     user_cfi.c invokes unwind_user_cfi_plt_frame().
+   - Implemented canonical PLT stub matchers across all four architectures:
+     x86 (64-bit & IA-32 .plt0, lazy .plt, CET/IBT .plt/.plt.sec, .plt.got),
+     arm64 (AArch64 .plt0/.plt including BTI/PAC-PLT, AArch32 ARM PLT),
+     riscv (RV64 & RV32 .plt/.plt0), and s390 (s390x .plt/.plt0).
+   - Fixed ELF load_bias calculation in kernel/unwind/user_cfi.c for
+     ld.lld and 64 KiB MAXPAGESIZE ELFs where both the RO and RX PT_LOAD
+     segments map with vm_pgoff == 0 by matching the executable (PF_X)
+     PT_LOAD with non-zero p_filesz covering vma_off.
+   - Extended tools/testing/selftests/perf_events/unwind_user_cfi.c with a
+     deterministic second subtest (signal-interrupted FDE-less PLT stub
+     with CET-IBT/BTI landing pads, unwinding signal handler -> sigreturn
+     -> PLT stub -> FP-clobbered caller -> main).
+
+3. Code simplification and hardening:
+   - Replaced duplicated parse_user_elf64_eh_hdr()/parse_user_elf32_eh_hdr()
+     with DEFINE_PARSE_USER_ELF_EH_HDR(bits), factored shared register
+     memory reads in user.c, and moved dwarf_cfi_unwind_user_eh_frame_hdr()
+     inline into include/linux/unwind_dwarf_cfi.h.
+   - Added kmsan_unpoison_memory() to dwarf_cfi_parse_user_eh_frame_hdr(),
+     validated arm64/riscv/s390 sigframe pointers before offset arithmetic,
+     and guarded all four arch unwind_user_cfi_plt_frame() definitions with
+     #if defined(CONFIG_UNWIND_USER) && defined(CONFIG_HAVE_UNWIND_USER_CFI)
+     so CONFIG_UNWIND_USER=n builds cleanly on every architecture.
+
+
+Verification & Testing
+======================
+
+1. Real-hardware Fedora 45 s390x profiling (Jens Remus [1]):
+   - System-wide `perf record -F 99 -a --call-graph fp,defer` while
+     building Binutils with GCC and Clang: 99.4% of user/mixed callchains
+     complete (31,279 / 31,456), 0% missing FDE; of the 111 incomplete
+     callchains, 38 were in ld.lld FDE-less PLT stubs (now handled by
+     s390's unwind_user_cfi_plt_frame() in Patch 11).
+
+2. Live QEMU kernel boot testing across ALL 5 targets (Linux 7.4-rc6+):
+   - x86-64 (qemu-system-x86_64 via vng): unwind_user_cfi 2/2 PASSED with
+     GCC 64-bit, Clang + ld.lld 64-bit; live ld.lld topmost PLT probe
+     unwound through tiny_ext@plt -> FP-clobbered caller -> main -> _start.
+   - IA-32 compat (qemu-system-x86_64 via vng): unwind_user_cfi compiled
+     with -m32 2/2 PASSED (including 32-bit JIT FP stub + FDE-less PLT).
+   - ARM64 (qemu-system-aarch64 -cpu max with PAC/BTI/MTE/SVE2): static
+     unwind_user_cfi 2/2 PASSED (SP/x29-clobber/VLA/DRAP/shrink-wrap/
+     hybrid >16B JIT FP stub + signal-interrupted FDE-less PLT stub).
+   - RISC-V 64 (qemu-system-riscv64 -cpu rv64): static unwind_user_cfi
+     2/2 PASSED (SP/s0-clobber/VLA/DRAP/shrink-wrap/hybrid JIT FP stub +
+     signal-interrupted FDE-less PLT stub).
+   - s390x (qemu-system-s390x big-endian): standalone nolibc live test
+     5/5 PASSED:
+       1. SP + r11-clobber + VLA + 64B-align + shrink-wrap chain
+       2. Signal-interrupted FDE-less canonical s390x PLT stub
+       3. Topmost leaf DW_CFA_register RA in FPR f4 (lazy save_user_fpu_regs)
+       4. Topmost leaf UNWIND_USER_CFA_REGISTER (CFA = %r6 + 160)
+       5. Signal-interrupted leaf DW_CFA_register RA in FPR f9 (_sigregs FPR)
+
+3. KUnit (*dwarf_cfi*, 8/8 subtests PASSED on all 5 environments):
+   - qemu-system-x86_64, qemu-system-aarch64, qemu-system-riscv64,
+     qemu-system-s390x (big-endian native), and ARCH=um (UML).
+
+4. Build matrix, sanitizers, and docs:
+   - CONFIG_UNWIND_USER=n (allnoconfig) builds clean across x86_64, arm64,
+     riscv, and s390.
+   - x86-64 LLVM=1 with CONFIG_KMSAN=y + CONFIG_PROFILE_ALL_BRANCHES=y +
+     objtool (--hacks=jump_label --hacks=noinstr --uaccess --orc): 0 warnings.
+   - scripts/kernel-doc -none -Werror: 0 warnings across all touched files.
+   - verify_unwind (companion Series 2): 0 Oracle 1 mismatches and 0 kmem
+     vs. user-stream mismatches across x86-64/aarch64/riscv64 glibc and
+     big-endian s390x vdso.so / test ELFs.
+
+
+References
+==========
+
+[1] [RFC PATCH v1 00/10] s390: unwind_user: Minimal DWARF CFI user-space
+    unwinding,
+    https://lore.kernel.org/all/20261210165420.4052566-12-jremus@linux.ibm.com/
+[2] [RFC PATCH v3 0/8] unwind_user: Minimal DWARF CFI user-space unwinding,
+    https://lore.kernel.org/all/20261207212625.1532012-1-irogers@google.com/
+
+Ian Rogers (10):
+  unwind: Add Minimal DWARF CFI bytecode interpreter
+  unwind: Add KUnit tests for Minimal DWARF CFI interpreter
+  unwind_user: Support Minimal DWARF CFI user-space unwinding
+  x86: unwind_user: Support Minimal DWARF CFI user unwinding
+  arm64: unwind_user: Support Minimal DWARF CFI and FP user unwinding
+  riscv: unwind_user: Support Minimal DWARF CFI and FP user unwinding
+  s390: unwind_user: Add lazy FPU save and PLT stub fallback
+  selftests/perf_events: Add Minimal DWARF CFI deferred user unwind test
+  selftests/perf_events: Enable FDE-less PLT stub test on s390
+  MAINTAINERS: Add Minimal DWARF CFI stack unwinding entry
+
+Jens Remus (5):
+  unwind_user: Support register rule for SP, FP and RA
+  unwind_user: Support CFA based on any register
+  s390/vdso: Keep function symbols in vDSO
+  s390: unwind_user: Support Minimal DWARF CFI user unwinding
+  selftests/perf_events: Support s390 in unwind_user_cfi test
+
+ MAINTAINERS                                   |   12 +
+ arch/Kconfig                                  |   20 +
+ arch/arm64/Kconfig                            |    2 +
+ arch/arm64/include/asm/unwind_user.h          |  155 ++
+ arch/arm64/kernel/signal.c                    |   62 +
+ arch/arm64/kernel/stacktrace.c                |  193 ++
+ arch/arm64/kernel/vdso.c                      |    2 +-
+ arch/riscv/Kconfig                            |    2 +
+ arch/riscv/include/asm/signal32.h             |    9 +
+ arch/riscv/include/asm/unwind_user.h          |   92 +
+ arch/riscv/kernel/compat_signal.c             |   59 +
+ arch/riscv/kernel/signal.c                    |   71 +
+ arch/riscv/kernel/stacktrace.c                |   88 +
+ arch/riscv/kernel/vdso.c                      |    2 +-
+ arch/s390/Kconfig                             |    1 +
+ arch/s390/include/asm/unwind_user.h           |  139 ++
+ arch/s390/include/asm/unwind_user_types.h     |   32 +
+ arch/s390/kernel/signal.c                     |   89 +
+ arch/s390/kernel/stacktrace.c                 |   98 +
+ arch/s390/kernel/vdso/Makefile                |    2 +-
+ arch/x86/Kconfig                              |    1 +
+ arch/x86/include/asm/unwind_user.h            |   53 +-
+ arch/x86/kernel/stacktrace.c                  |  125 ++
+ include/asm-generic/Kbuild                    |    1 +
+ include/asm-generic/unwind_user_types.h       |    5 +
+ include/linux/unwind_deferred_types.h         |    4 +
+ include/linux/unwind_dwarf_cfi.h              |  218 ++
+ include/linux/unwind_user.h                   |  183 ++
+ include/linux/unwind_user_types.h             |  195 +-
+ kernel/unwind/Makefile                        |   14 +-
+ kernel/unwind/dwarf_cfi.c                     | 2193 +++++++++++++++++
+ kernel/unwind/dwarf_cfi_kunit.c               |  863 +++++++
+ kernel/unwind/user.c                          |  307 ++-
+ kernel/unwind/user_cfi.c                      |  592 +++++
+ .../testing/selftests/perf_events/.gitignore  |    1 +
+ tools/testing/selftests/perf_events/Makefile  |    4 +-
+ .../selftests/perf_events/unwind_user_cfi.c   |  763 ++++++
+ 37 files changed, 6606 insertions(+), 46 deletions(-)
+ create mode 100644 arch/arm64/include/asm/unwind_user.h
+ create mode 100644 arch/riscv/include/asm/unwind_user.h
+ create mode 100644 arch/s390/include/asm/unwind_user.h
+ create mode 100644 arch/s390/include/asm/unwind_user_types.h
+ create mode 100644 include/asm-generic/unwind_user_types.h
+ create mode 100644 include/linux/unwind_dwarf_cfi.h
+ create mode 100644 kernel/unwind/dwarf_cfi.c
+ create mode 100644 kernel/unwind/dwarf_cfi_kunit.c
+ create mode 100644 kernel/unwind/user_cfi.c
+ create mode 100644 tools/testing/selftests/perf_events/unwind_user_cfi.c
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.56.1.987.g2ec0ab4260-goog
