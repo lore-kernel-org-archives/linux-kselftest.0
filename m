@@ -1,79 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263965;
-	b=PWSZRG8BIb5c7nEodDuA+kBn4QQnQnbri1e9CPmPmS2Cih151J9d4VtqK6W7fJkh3pVA
-	 uidmpPIc71o8dgr7Aa1+pVMTMF+Kxml36zxQXpXEIcEVktwqw89Ax2aFXARtSbvRXUpGy
-	 tDGbVLQQIK9VQJPYsbSzqnN7qJqsnWzdOIRCPUqa1K31GvkA0MX3dWVtmtUhCf2lvd4hl
-	 EqwVGwiuAP5NXjFbPnFIxyT0nn+Q0WApW48F5kA0eYavnVRZQsK6hNkOEJhWNrvVSkJ81
-	 BjNHm5RFZwJ7LEEuOrN/FWgYNIGj4mOflsm8p2XzkLE3HlHz5IRM5dZKL9h+5FuRUDw==
+	t=1797263983;
+	b=5cIuIH7isYX7S4fqOK6PTFVnYKaNrEPH0ylNuyq76QExjb20e1WyyfKrsFUWbCH8E0EX
+	 zHEfOeM3wmrJ2b3bDdV/n1j++cu2jJ80eefMMwFEwj5pLaExcdJBGhcvRrhj2hGd4Ez9J
+	 kk0qK8wnvOEQu3qrS0vZWA1vM5hSYUFMxtO8aqnYMLbX9XcIZ8PEY0+hh/EDtbytEUG2Q
+	 qYLRFcc0iPc+gi7kzR7gjLUAdnWXMZY9i8GqulATiFaBExkdrpwM1mSriTBK4q5KJrwqm
+	 rwnwdW9rSES3l7XqeqUA7dEceqbbuXzDSKIu4kLxlYkUNjnYcB1F9eU2yXoro+M2W8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263983;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rrPfNAfqUX2WKtZzbJlCLf+47Uvz8QjTV2+jOSBJGZc=;
-	b=oWDxJBNq0dA+ysYdoN2SKv57BIaS+HhSm5m8w/VMAABtxbZyzKIX8ynw3kGXOLHMU7gg
-	 q1McbrdbPW55TBaJ3zH5qfi76CMFCGE+nao5PyjCxL36ivBnDnGbfxjLJjM3X5Uy52rqN
-	 QazxQrOFE7nSPvM/dOHSbPWcqtn05Z01zb2TIdLxWKxtzUFfQw+DBwbs/jPpqACujDXOf
-	 8k35mgf1Dwa0sc5FUIV6kEF/1Nu5eGf4vEfNvQil6uP25wokJSaE5zlBWfzikcj+pn0KG
-	 Vw1afSFyhoWxL70J2K1YCMksVBXGeXN7GHUdvwBVqLmRGWO60+MYJUB9paMtuz62XEA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=KW8YDDUBAbPGzv+5KxsqXYcMfBjtj36w/KU/3c0R43M=;
+	b=qbeUwW5QYoqV92zTrPDgm4yk28fDB99r3hJkJCezySzsNwFJ7MREXPPNWY6jaAIbBwTq
+	 Y7T3jxAccydm5ZiFchXI79bG0YdvrYvXWVy+ZyUKFIAEOWCtYyPot48NVluR0c/+hyXcp
+	 bfy1mh/UG7mgIt6H8nWQrgZMEEhLqfUIB6OWclHR/MeJ909ROhElfbz80zHDCrp14CYRa
+	 zHB+aTqtjUOYHLUE7YIRvPugT9nW1+VpIdlo/nmHWEwc7p4sN0jNy/jBj8aQanLmqKPo2
+	 zQwuEUflbKqotp2vr1yU5dsZoprfvdbgo33+wCtWtnAJ0ksrH/IlxfOPTVvwdVZd7qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mojatatu.com;
 	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=Los2mnD1;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=lEsmZjUY;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FEC9606A327
-	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 15:59:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FEC9606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A1E606A327
+	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 15:59:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54A1E606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=Los2mnD1
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1a2761c69fbso6296127c88.0
-        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 07:59:24 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=lEsmZjUY
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1a3c08d6928so4960445c88.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 07:59:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1797263964; x=1797868764; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rrPfNAfqUX2WKtZzbJlCLf+47Uvz8QjTV2+jOSBJGZc=;
-        b=Los2mnD1ux4gtbIglzUmLx8pBcox2U99gKv4/SsdLtUDDmEe+3XGJBogjnsZiVeXEK
-         t2kz+o7qjQDWVRaQfDyCPHTpginqTga8MJaphw4I/BlBFdII3v0u3pzqFhTHQsSq0WbK
-         zWPP/LDYnEHoBbcFkraJTHiwy87DCdiXri8pM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797263964; x=1797868764;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=mojatatu.com; s=google; t=1797263982; x=1797868782; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rrPfNAfqUX2WKtZzbJlCLf+47Uvz8QjTV2+jOSBJGZc=;
-        b=rw+lFsOqhpL56E7+loKnZjKiM4Mbjs6HvA0iUO1LLaEJyRUI1ZBMexD0jL5uOCgHkV
-         /v82SqknBPHTzjJ2YKhkyY5QiQZ28oi2HJ5Pc6Tlmo37RzmUKFI7d9MEIJZgG7rIDpNJ
-         Ox6xBGobyl5ot8wBwoLy1lppcOgvWQRF9DNCUyPOQonz1GahGeNzp/P1bIwxI7w6mQoo
-         bE+B68g5U/vAqeGP068JUr88vZsnQI/F0qkJvAgHUZsj2UFhWmvnsCyDS1KUPkP1rWoL
-         mm0ifH/0+NOXrnYsBIQCh89zHIR+CwPvScn5PGJd4lheExnwLz93YoS05yazoPZU5mW+
-         yJCw==
-X-Forwarded-Encrypted: i=1; AL+hErE3FxySp1B92m/+STIcUcYnzR8VmqGyjGppzvwuechuNwy84SMf+HQrLhhqO3GE7dbHoV9vmgw9NaU5RNMqHPY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Bvk5EruTZmIzWDTOTV0fKrEnTChIdWaFP6gZ3FSguNHkjOWOT
-	hWpl7apk8ijICJjktOb6T9Z4k6GyzYl6IttDCuK3Rr1JJmbBCd5Iq0MgTTJzniIYQg==
-X-Gm-Gg: AZFdTZcFhgQLSFjJ3aRdDZd9poHgljT+s0U4jNOVsT+P4j0V6abq2UzlV5a3sf+cjYL
-	e+dqqOSJvpYLGRytaqE9oZxOMgCy3XizP5dJyLsyRWhi2a1XG3RxOqfJu2LAqkik/3v2CgpLAHG
-	pCqvIGV3RZxv4NJ1T/3YgOU+3k5CjLFY9Oh3shbkWl3hTk9AlnKRYZKKtKC5HUrSF1pUdBoczrY
-	b8IAAi0IbZqcJ9CC6/coAyl8W7LnLdjDTo4jBsVK9sowZt8Bu7rxWx/e5BHohw2vC0HlMHmTpcB
-	hW5OPHzxb+JyLpsiZM/9QOUGEbjChPjHABbCxCh2Punqrr78yAhRj+iFZeL3THGevYjvHLiy0gh
-	H8aLN32u3pOiiobyVSr5Rsg1mqsomk96FJULbA08bi36Pi6zTaArtpAMaDzZHKTGsQHP759VpW7
-	KMBduJFuDf778ZI6alAjR6O4ePbEoYmEVLaFy9ygaWSddDYmrroxt6FOrRLTLjZwP5SyYCkukwH
-	AcPKHWE+5qjC3yk1QZnpdBQ5TM45svqy0//p5SN3OKIVb1at7Lwk2XlVPkodjB7x8NEVOU6UtfG
-	tSOCMuDs5NL0bw7w7VSpJSA6sUJgWYR6jTqaiGaAHPcDLSaktRgeQv/E
-X-Received: by 2002:a05:7022:b1c1:20b0:1b5:3616:5961 with SMTP id a92af1059eb24-1b621ab33dcmr5327035c88.4.1797263963410;
-        Mon, 14 Dec 2026 07:59:23 -0800 (PST)
+        bh=KW8YDDUBAbPGzv+5KxsqXYcMfBjtj36w/KU/3c0R43M=;
+        b=lEsmZjUYKjjSy0njG9NRHjPvNI76XNWUaWL+ULGbWevWVmmkmv/ywQXkmpRmjc8RFx
+         LoNuL2XJa3lPxiMdHMqK4chPgdX22KE8njJCb+1izLJdmtZWTN2/Gn0dPVdQH2+McNlx
+         6TK53Pa2tfw4gahVeBzpBsNVi3tGofdnAyC/8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797263982; x=1797868782;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KW8YDDUBAbPGzv+5KxsqXYcMfBjtj36w/KU/3c0R43M=;
+        b=cWLmSKcfYWn+FKi/dwpzNndh7ShxBJ0aXLvSAfyr1SMsFye3OOabVzKBNpV3V4k1kG
+         ACthxXkbyjM1g/Z4ugm+Pl80FWW1Zk6bS0scdbOTIEmZ3KBFP1lp/bUc/I//AzhzeEwC
+         Xky9kXBl8QeH78ty4lQKuX8xnOvRCX8euYqncpCBTeLAxMp/9hp0vYCPSCtc5qHL+NBy
+         AUh+PANs8rwMiSM5F1IestkCdcFCSbV2NtZdWQSNNGApmIZ0y2cz95o9Gl/FJsi/6wMr
+         TRwBFndXWYNGnbgnDAPp/qDbUHs1vleDJqiTWKZyfG5Tmtmxx08chLs2ZZUZYSi7kH/e
+         d9Ew==
+X-Forwarded-Encrypted: i=1; AL+hErFl0E4JSt62fPkX6sXtM7UQs7S0d0IAQX/Lxomo1KNudfJ4y7m1b5u9hy+zpRvEs2mdMnRReJq7sLuPM+tYehU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9kquqK7RNvOoAoO5B+8V8oAxI4zKeVkrgL9IaPi1Mblecy8N/e
+	T1n3woadkNaRaSSpEmcupH7lq631ww7JMaycqAmU5I6Xgzw/ywVdcZY0pShIvm5wVg==
+X-Gm-Gg: AZFdTZfXMszwGIMaloEETvsBxJJAMU3MwfwVYsY9iOubAuXL1oHry5GVv6mQGJ9mADi
+	H/5HNC5AZv1XnwaChpDx8AsUcZ5hW86wkwb+pqeqnhLxj7+VImPLGytxrUdksiVb9FolToTkbKE
+	K3Mz69wW14mBKLi9a+aWePMkCbZuYVWXc8ob0FdALK9l4w5cRN3HFtP6YaO+5FJPC7A36pANv71
+	KgwvNRySaeb/T6/t9QTeM/09KZVm17I/Jy+xbLBnQhttMZk9LVAZsfLG0zrod8MO/Z17BA7SfiX
+	qVLIQsIsbPJnlpJ59AvcsFt5ZpkSqr67iA6fOb8qNx66n+LLNSDZ3lcWFTE7z6qCd47wveTZkkX
+	85Be7XIFO8Sda+O3at9eaIbnoGOS4j2QAEN05HZ2afNM9/7pY7LnSbG5QTzAXGpLZtRCBmD9CJK
+	2+F5INpX9STmu3pHqWiarezuP7Hs08cvrD3xgCCAw4BxmpcORQwOpORhhk0EDqpKrzV70JhYtVT
+	TgactPS47v6FC+gKMpo4JAZZaaD1tyKybiFYEE7dRJm4QKc5EL3hIRbxoEXHsmmw2neP1mMioT/
+	Ij/VH6UnY3PRa3bIEZXkPXHGKoZFg6bzs3GnxMGitr4D/CTmNjpkUgPIteDgRuSATdvRGf+K+S5
+	Mrg==
+X-Received: by 2002:a05:701a:cc1e:20b0:1b5:bcec:8fa8 with SMTP id a92af1059eb24-1b621b772f2mr5457100c88.23.1797263981970;
+        Mon, 14 Dec 2026 07:59:41 -0800 (PST)
 Received: from exu-caveira.tail33bf8.ts.net ([2804:14d:5c54:4d67::1c9d])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622170382sm22276067c88.15.2026.12.14.07.59.20
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622170382sm22276067c88.15.2026.12.14.07.59.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:59:22 -0800 (PST)
+        Mon, 14 Dec 2026 07:59:41 -0800 (PST)
 From: Victor Nogueira <victor@mojatatu.com>
 To: netdev@vger.kernel.org
 Cc: Jiri Pirko <jiri@resnulli.us>,
@@ -84,13 +86,14 @@ Cc: Jiri Pirko <jiri@resnulli.us>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Simon Horman <horms@kernel.org>,
 	Jamal Hadi Salim <jhs@mojatatu.com>,
-	sashiko-bot <sashiko-bot@kernel.org>,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v4 0/6] net/sched: bound the deficit-refill dequeue loops
-Date: Mon, 14 Dec 2026 12:59:11 -0300
-Message-ID: <QDISC-TIAE.v4.r0.20261214094809@mojatatu.com>
+Subject: [PATCH net-next v4 6/6] selftests: tc-testing: pin the DRR deficit refill semantics
+Date: Mon, 14 Dec 2026 12:59:17 -0300
+Message-ID: <QDISC-TIAE.v4.r0.20261214094809-6@mojatatu.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <QDISC-TIAE.v4.r0.20261214094809@mojatatu.com>
+References: <QDISC-TIAE.v4.r0.20261214094809@mojatatu.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -102,91 +105,155 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-DRR, sfq, fq, fq_codel and fq_pie refill the head entity one quantum at a
-time until it can send. With a size table that inflates packets to 1 MiB
-and a quantum of 256, a single dequeue over N entities can loop N * 4096
-times under the qdisc lock. This series skips the rounds in which nothing
-can send, so a stalled round costs O(N).
+Add tests that check the DRR deficit refill, so a change to the refill
+loop can't silently alter the result. All three run on a DRR class
+quantum of 256.
 
-Measured on a 2-vCPU VM at 8192 backlogged entities, the longest single
-dequeue and the total time in the dequeue function go from:
+The cases:
+- 3f3e: one class sends a 1514-byte packet; the deficit ends at 22.
+- 57a1: two DRR classes with 1514- and 514-byte packets; the 514-byte
+  packet goes first.
+- 6b1d: the same as 3f3e under a size table that inflates the packet to
+  1 MiB, so the refill takes 4096 rounds; the deficit ends at 0, which
+  is where both the one-quantum loop and the bulk pass land.
 
-    fq        11.2 ms -> 45 us      165 ms -> 4.0 ms
-    fq_codel  72.7 ms -> 84 us       75 ms -> 2.9 ms
-    fq_pie    74.2 ms -> 49 us       77 ms -> 3.0 ms
-    sfq       70.7 ms -> 56 us       76 ms -> 5.3 ms
-    drr        538 ms -> 0.75 ms    541 ms -> 3.9 ms
+All three take a netem child, which peeks NULL until its delay expires,
+so they log the usual "non-work-conserving?" warning. They all pass with
+and without the previous patches.
 
-The shape follows the fq proposal Eric Dumazet made on the v3 posting.
-
-As long as no entity can be served, a round gives one quantum to every
-entity and leaves the list order unchanged. The rounds still owed can
-therefore be computed from the current head at any time and added to all
-of them in one pass.
-
-An empty flow gets the credit it would have had when detached and is
-detached on its normal visit. A dequeue-local refill counter bounds the
-scans: scan after a few refills, then allow the next only after as many
-refills as entities the last scan looked at.
-
-This is a net-next series. The one-quantum refill is each qdisc's original
-design, and the observed effect is a long BH-disabled stall, not a crash,
-a use-after-free or an OOM, so there is no regression to anchor and no
-stable backport.
-
-1/6 fq, 2/6 fq_codel, 3/6 fq_pie, 4/6 drr and 5/6 sfq, one patch per
-qdisc. 6/6 adds the DRR tests for the refill result, the service order
-and the inflated-packet arithmetic.
-
+Link: https://lore.kernel.org/netdev/CAL4Wiir0Gev+Uh6+S9oMkKnb6Keq=84PZWj81zTEySbv0zqOvQ@mail.gmail.com/
+Signed-off-by: Victor Nogueira <victor@mojatatu.com>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+---
 v3 -> v4:
-- one patch per qdisc.
-- the round tracking (first/scanned) is gone: the rounds are derived from
-  the current head, so the throttle, drop and detach paths are untouched.
-- empty flows are credited as if detached and left in the list for their
-  normal visit; for fq_codel this also keeps the CoDel reset done by
-  codel_dequeue() where it was.
-- the scans are bounded by a dequeue-local refill counter.
-- drr aborts a scan on a NULL child peek, as its dequeue loop already
-  handles that case.
-- ETS is left alone; it has at most 16 bands, so it was never that slow.
-  Its test goes with it.
+- the drr cases 3f3e and 57a1 are kept as they were; the ets cases go
+  with the ets change.
+- new case 6b1d: the 3f3e arithmetic under a size table that inflates the
+  packet to 1 MiB, so the refill needs 4096 rounds; the deficit ends at
+  0 for the one-quantum loop and the bulk pass alike.
 
-v1 -> v2:
-- fq, fq_codel and fq_pie moved to their own patch (2/3).
-- empty flows are credited and removed as the old loop would.
-- tests reworded, ETS case added.
-v2 -> v3:
-- drr: a class quantum change takes the tree lock, so the round count and
-  the refill use one snapshot.
-- the skip is repeated after a bulk refill, so a child that exposes a
-  longer head or changes state leaves the fast path after one more pass
-  instead of falling back to the one-quantum loop for the rest of the
-  dequeue.
-
-cake_dequeue() has the same one-quantum refill, but its dithered quantum
-makes the right fix a different one; it is not part of this series.
-
-v3: https://lore.kernel.org/netdev/QDISC-TIAE.v3.r0.20261109173518@mojatatu.com/
-v2: https://lore.kernel.org/netdev/QDISC-TIAE.v2.r0.20261015163454@mojatatu.com/
-v1: https://lore.kernel.org/netdev/QDISC-TIAE.v1.20261008110502@mojatatu.com/
-
-Victor Nogueira (6):
-  net/sched: fq: skip empty rounds in the deficit refill loop
-  net/sched: fq_codel: skip empty rounds in the deficit refill loop
-  net/sched: fq_pie: skip empty rounds in the deficit refill loop
-  net/sched: drr: skip empty rounds in the deficit refill loop
-  net/sched: sfq: skip empty rounds in the deficit refill loop
-  selftests: tc-testing: pin the DRR deficit refill semantics
-
- net/sched/sch_drr.c                           |  69 ++++++++++-
- net/sched/sch_fq.c                            |  82 ++++++++++++++
- net/sched/sch_fq_codel.c                      |  81 ++++++++++++-
- net/sched/sch_fq_pie.c                        |  78 +++++++++++++
- net/sched/sch_sfq.c                           |  68 ++++++++++-
  .../tc-testing/tc-tests/qdiscs/drr.json       | 109 ++++++++++++++++++
- 6 files changed, 484 insertions(+), 3 deletions(-)
+ 1 file changed, 109 insertions(+)
 
-base-commit: 5522001ea087422dccd05018e1b7ec9dc1060cd7
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/drr.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/drr.json
+index 2b61d8d79bde..215baa86fdcf 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/drr.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/drr.json
+@@ -86,5 +86,114 @@
+         "teardown": [
+             "$TC qdisc del dev $DUMMY root"
+         ]
++    },
++    {
++        "id": "3f3e",
++        "name": "DRR deficit after refilling a 1514-byte packet at quantum 256",
++        "category": [
++            "qdisc",
++            "drr"
++        ],
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$IP addr add 10.10.11.10/24 dev $DUMMY",
++            "$TC qdisc add dev $DUMMY root handle 1: drr",
++            "$TC class add dev $DUMMY parent 1: classid 1:1 drr quantum 256",
++            "$TC qdisc add dev $DUMMY parent 1:1 handle 10: netem delay 2s limit 10",
++            "$TC filter add dev $DUMMY parent 1: protocol ip prio 1 u32 match u32 0 0 flowid 1:1",
++            "ping -c 2 -s 1472 -i 1 10.10.11.11 -I $DUMMY -W 0.01 >/dev/null 2>&1 &"
++        ],
++        "cmdUnderTest": "sleep 2.5",
++        "expExitCode": "0",
++        "verifyCmd": "$TC -s class show dev $DUMMY",
++        "matchPattern": "deficit 22b",
++        "matchCount": "1",
++        "teardown": [
++            "$TC qdisc del dev $DUMMY root"
++        ]
++    },
++    {
++        "id": "57a1",
++        "name": "DRR serves the class that fits its deficit first",
++        "category": [
++            "qdisc",
++            "drr"
++        ],
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$IP addr add 10.10.11.10/24 dev $DUMMY",
++            "$TC qdisc add dev $DUMMY root handle 1: drr",
++            "$TC class add dev $DUMMY parent 1: classid 1:1 drr quantum 256",
++            "$TC class add dev $DUMMY parent 1: classid 1:2 drr quantum 256",
++            "$TC qdisc add dev $DUMMY parent 1:1 handle 10: netem delay 3s limit 10",
++            "$TC qdisc add dev $DUMMY parent 1:2 handle 20: netem delay 3s limit 10",
++            "$TC filter add dev $DUMMY parent 1: protocol ip prio 1 u32 match ip dport 1111 0xffff flowid 1:1",
++            "$TC filter add dev $DUMMY parent 1: protocol ip prio 1 u32 match ip dport 2222 0xffff flowid 1:2",
++            "python3 -c \"import socket; a=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); b=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); a.sendto(b'A'*1472,('10.10.11.11',1111)); b.sendto(b'B'*472,('10.10.11.11',2222))\" >/dev/null 2>&1 &",
++            "sleep 1",
++            "python3 -c \"import socket; a=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); b=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); a.sendto(b'A'*1472,('10.10.11.11',1111)); b.sendto(b'B'*472,('10.10.11.11',2222))\" >/dev/null 2>&1 &"
++        ],
++        "cmdUnderTest": "sleep 2.5",
++        "expExitCode": "0",
++        "verifyCmd": "$TC -j -s class show dev $DUMMY",
++        "matchJSON": [
++            {
++                "class": "drr",
++                "handle": "1:1",
++                "root": true,
++                "stats": {
++                    "bytes": 0,
++                    "packets": 0,
++                    "backlog": 3028,
++                    "qlen": 2
++                }
++            },
++            {
++                "class": "drr",
++                "handle": "1:2",
++                "root": true,
++                "stats": {
++                    "bytes": 514,
++                    "packets": 1,
++                    "backlog": 514,
++                    "qlen": 1
++                }
++            }
++        ],
++        "matchCount": "1",
++        "teardown": [
++            "$TC qdisc del dev $DUMMY root"
++        ]
++    },
++    {
++        "id": "6b1d",
++        "name": "DRR bulk refill keeps the deficit of a stab-inflated packet",
++        "category": [
++            "qdisc",
++            "drr"
++        ],
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$IP addr add 10.10.11.10/24 dev $DUMMY",
++            "$TC qdisc add dev $DUMMY root handle 1: stab mtu 2048 tsize 0 overhead 1048576 drr",
++            "$TC class add dev $DUMMY parent 1: classid 1:1 drr quantum 256",
++            "$TC qdisc add dev $DUMMY parent 1:1 handle 10: netem delay 2s limit 10",
++            "$TC filter add dev $DUMMY parent 1: protocol ip prio 1 u32 match u32 0 0 flowid 1:1",
++            "ping -c 2 -s 1472 -i 1 10.10.11.11 -I $DUMMY -W 0.01 >/dev/null 2>&1 &"
++        ],
++        "cmdUnderTest": "sleep 2.5",
++        "expExitCode": "0",
++        "verifyCmd": "$TC -s class show dev $DUMMY",
++        "matchPattern": "deficit 0b",
++        "matchCount": "1",
++        "teardown": [
++            "$TC qdisc del dev $DUMMY root"
++        ]
+     }
+ ]
 -- 
 2.43.0
 
