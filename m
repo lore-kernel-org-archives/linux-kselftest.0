@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797230248;
-	b=Qyc3y+SzjRAqTZ8dkdXDbHfHOVDNZcxHQjNsbUSaZnUkqKVv40zAbVVZS4mMfGCU0x9s
-	 1wKAuFLEKmPwXZ/nd+i0lu3KRu0N0/8mUDpZEr0lhbC2VH3vep3tJlet96/XO5L4m/Ct4
-	 pcJVDUmTo6DIXeTNiKi771gs8A4+D0UA5oNtBh99gMb7yLPixL2uxlvriVQ2mM2h9wPYb
-	 Yss0clnJVELGBpYoX4TKpNNMxEDGSe02Xbjpau+yV6knIlcX3pvjxAzjBUsjL/QXdhB7n
-	 Prc7v8j/LzI22Sk7ZEzUj1CIYBn3aWQV4IlY5dXuZmH4c0KpcNA8G5DnrSF/F0n9Asw==
+	t=1797230265;
+	b=oGR+lQaUIvPZT5Umuo4FZjji8F7wcJeF0tzUiOCifM/0o8ncxDMffI9+h7Iaq8CLKHWu
+	 /XmGVoRQJiP295vACK11jTENY+YAaSy/A/DYWKN16i0BTgAzAJWIe2VYN2YtW4j4qUWj6
+	 fSzQjh3KOm1rwDMYDCgmA/XwhHzs+ThGTl+yLqClzcvyZnYidHilT/QlEIB8W4rlBY5LV
+	 k8aHQgtWTB9h9JBmCzQdsR9r/zryRBzd81Ai19etKZogrcSzm7xWZBqGPeOqUxBAmuSE8
+	 +z8kRC4/9KzNAHPvu0MSNiWQuES4kkMGg4GmPY7ShsE7ddQ3sYQ/6NnrTNHF8JlHMkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797230248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797230265;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=R6Xt1A4+J9udHwPTlvFGFAhshNi2a9jVm1ziZGDX/CU=;
-	b=e0TVAEISGo2betfNkSQSZNbcg3pdYeZ9STMAWwVNpANVrUjluGgVBlc27BuOE+wXKTj+
-	 rV2P5y3y+rq5WrZaBAaaxDDEKMKe4w1GWsPocQHNGBYHPzAeNlD1lrVdMQinfhzV4z1lM
-	 pI5g12RVR0wEiR3vLRbZcMPH5WQHqKg2hgu0fo89yaGSIi5FfA8ibiO1USnXcchdP/dAS
-	 R9xmUR9373PMlC2QTQK6xpKWRmkEn/HoO8pw8yo/Dk7CFhpxLbScgQYoBxRGgl2eygta+
-	 LcRp8s/PuBdaEGLUzASlc0TdIboARgJ26IyPiY2fnqIe/uGYxFPUCIFgRVpTOR+CqZA==
+	bh=n8MyzmpLACFrL0wySi1HZQgKnl46c7g+Y6CS5qmImzc=;
+	b=4dbOsZ2wDb+Mme5wHhJgrz+KnqNBqKmKbUrS1+HpXdVUaB5Y06yRZj11zWIp35FpUGaY
+	 qrsTNgWY5zn/E54zV4v+5yXnDwu3fWrBSJ1y4ZNtrceLPZesj60vU78Z5tMUVMWcUaDPE
+	 G5TlGaWXdW00LL335WjScH4DOheDj8s2nuKPnFa2wDUF4JyW1rjzNIT7pmm9RuBpcf5rQ
+	 xMtaIlMRUh24fuAC6ZK0dxBtBjUfmHr13oLKscdvCdaYQM9fnYrAFmxNSO56ilNQ4uuZf
+	 toEwQQTHFAARpjFO5q+zWFeFnsv24VvnmAcfWiT7IhcttgTX3WxVHmAPkR7frHc0OxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="4pZ32J/q";
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=K5AUe8yi;
+	arc=none smtp.remote-ip=113.46.200.217
+Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0379B606A31D;
-	Mon, 14 Dec 2026 06:37:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0379B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C06B4606A31D;
+	Mon, 14 Dec 2026 06:37:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C06B4606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=4pZ32J/q
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=K5AUe8yi
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=R6Xt1A4+J9udHwPTlvFGFAhshNi2a9jVm1ziZGDX/CU=;
-	b=4pZ32J/qa34UHOn6Uos/ianjQhSn+SYd7wvnis35sm2/NgMYeOHkp7opqdCgRrvDyRgNqd3+i
-	6urMLN0nHhULOs2sy/it+Rl3UpoPgWDMiOq17ar67R/spoLtI5JLqhSWxh4nvW9LpO+oU3Wti1K
-	OpJR1gyGIojrVE+TefFU67Q=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jnr6441whzpTKJ;
-	Mon, 14 Dec 2026 14:35:40 +0800 (CST)
+	bh=n8MyzmpLACFrL0wySi1HZQgKnl46c7g+Y6CS5qmImzc=;
+	b=K5AUe8yin3bnbbt0vT+tQuVyVrvZVSa3udj+i0TdeZyJk6WJF++o3kvaXSOwz6BMbf7nBgJCG
+	TbVJVqlEfiuP1ZIMchHBWbwTmONsGNKgOWQdJd3Iwq3ThEHFaid2diqK+cqbD5jg6IptLJzD+ZW
+	vYYpuYxd/hq0W7QDu9aoZD4=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jnr6N6FSnzcb1f;
+	Mon, 14 Dec 2026 14:35:56 +0800 (CST)
 Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id 8A8974056E;
-	Mon, 14 Dec 2026 14:37:16 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 31E04202E6;
+	Mon, 14 Dec 2026 14:37:37 +0800 (CST)
 Received: from [10.174.185.4] (10.174.185.4) by kwepemo200009.china.huawei.com
  (7.202.195.26) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
- 2026 14:37:15 +0800
-Message-ID: <6e2e475d-6e95-4baf-a531-5b76d8e992b7@huawei.com>
-Date: Mon, 14 Dec 2026 14:37:14 +0800
+ 2026 14:37:36 +0800
+Message-ID: <268789a4-4305-445a-991f-33c36ec09c1f@huawei.com>
+Date: Mon, 14 Dec 2026 14:37:35 +0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -63,93 +63,208 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] mm: memfd_luo: pick up seals added after preserve
+Subject: Re: [PATCH v2 1/2] mm: memfd_luo: pick up seals added after preserve
  at freeze
-To: Pasha Tatashin <tatashin@kernel.org>
-CC: <rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>,
-	<shuah@kernel.org>, <akpm@linux-foundation.org>, <linux-mm@kvack.org>,
+To: Mike Rapoport <rppt@kernel.org>
+CC: <pasha.tatashin@soleen.com>, <pratyush@kernel.org>, <shuah@kernel.org>,
+	<akpm@linux-foundation.org>, <linux-mm@kvack.org>,
 	<kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
 	<linux-kselftest@vger.kernel.org>, <hewenliang4@huawei.com>
 References: <20261130023247.2728481-1-longwei27@huawei.com>
- <179721961025.2127881.7900370718141885444.b4-review@b4>
+ <20261130023247.2728481-2-longwei27@huawei.com>
+ <179716038181.3624414.4279812146678345240.b4-review@b4>
 From: "longwei (I)" <longwei27@huawei.com>
-In-Reply-To: <179721961025.2127881.7900370718141885444.b4-review@b4>
+In-Reply-To: <179716038181.3624414.4279812146678345240.b4-review@b4>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
  kwepemo200009.china.huawei.com (7.202.195.26)
 
-Hi Pasha,
+Hi Mike,
 
-Thanks for the suggestion. I agree with the general direction: consistent=
-ly restricting what can be done to a preserved memfd would remove this cl=
-ass of corner cases altogether, instead of chasing each of them individua=
-lly.
+Thanks for the review. I agree with your points below and will address th=
+em if we keep the freeze-time re-sampling approach.
 
-Looking at the current tree, much of this is already in place: SHMEM_F_MA=
-PPING_FROZEN (set at preserve, cleared at unpreserve or, across kexec, at=
- finish) already makes ftruncate, fallocate and writes past EOF fail with=
- -EPERM while a memfd is preserved. So the remaining gaps are seals added=
- after preserve, and in-range writes / writable mappings.
+However, Pasha suggested a different direction: disallow altering a memfd=
+ (including F_ADD_SEALS) once it is preserved, which would make the freez=
+e-time re-sampling unnecessary and remove this class of corner cases alto=
+gether. I've replied to him separately to clarify the exact scope and err=
+no. If we go that way, this patch would be replaced, and the points below=
+ about the freeze path would no longer apply. I'll wait for your and Pash=
+a's input before respinning.
 
-Before I start on an implementation, a few points to confirm:
+=E5=9C=A8 2026/12/13 19:13, Mike Rapoport =E5=86=99=E9=81=93:
+> Hi,
+>=20
+>> A seal added to a memfd after the memfd was preserved with a
+>> liveupdate session is accepted without any error, but once the kexec
+>> handover is over the retrieved memfd no longer has it: the change
+>> silently disappears instead of being rejected.
+>>
+>> memfd_luo_preserve() snapshots the file seals into the serialized
+>> state, but userspace may keep operating on the memfd until the
+>> handover, by design, so the preserve-time snapshot is naturally
+>> incomplete: a seal can be added at any point in the window between
+>> preserve() and kexec.  memfd_luo_freeze() only re-read the file
+>> position and retrieve() replays the frozen snapshot, so those window
+>> changes were never picked up.  Freeze is the last point before kexec
+>> where they can still be sampled; there is no second chance after it.
+>>
+>> Re-read the seals at freeze time, mirroring the file position
+>> handling: freeze is the final snapshot point and changes made after
+>> it are not preserved.  The new seal set is only revalidated when it
+>> actually diverged from the preserve-time snapshot, and the validation
+>> must fail here rather than at retrieve(): while the old kernel is
+>> still in control the live update can still be aborted, but after the
+>> handover a seal that memfd_luo_retrieve() cannot replay would already
+>> be past the point of no return.
+>>
+>> Fixes: 8a552d68a86e ("mm: memfd_luo: preserve file seals")
+>> Signed-off-by: Long Wei <longwei27@huawei.com>
+>> ---
+>>  mm/memfd_luo.c | 27 +++++++++++++++++++++++++--
+>>  1 file changed, 25 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
+>> index 6b68220275ebe..08524125475e2 100644
+>> --- a/mm/memfd_luo.c
+>> +++ b/mm/memfd_luo.c
+>> @@ -54,6 +54,9 @@
+>>   *   File seals set on the memfd are preserved and re-applied on rest=
+ore.
+>>   *   Only seals known to this LUO version (see ``MEMFD_LUO_ALL_SEALS`=
+`) may
+>>   *   be present; preservation fails with ``-EOPNOTSUPP`` otherwise.
+>> + *   Seals added after preserve are picked up when the file is frozen=
+ for
+>> + *   kexec. Freeze is the final snapshot point: like the file positio=
+n,
+>> + *   changes made after it are not preserved.
+>=20
+> This is not true for every seal. memfd_luo_preserve_folios() pins all t=
+he
+> folios of a non-empty file with memfd_pin_folios(). With those pins hel=
+d,
+> F_ADD_SEALS(F_SEAL_WRITE) goes through memfd_wait_for_pins(), finds the=
 
-Should in-range writes and writable mappings also be blocked while preser=
-ved, or stay allowed? The folios are already captured at preserve, so lat=
-er in-range writes would be carried over naturally; I want to know whethe=
-r the intended invariant covers content as well, or only properties like =
-size and seals.
+> extra references and fails with -EBUSY after its timeout. The same appl=
+ies
+> to F_SEAL_EXEC on a file with exec bits set, because there it implies
+> F_SEAL_WRITE.
+>=20
+> This behaviour predates this patch, but since the text now describes wh=
+at
+> happens to seals added after preserve, it should say that F_SEAL_WRITE
+> cannot be added to a preserved non-empty memfd, so that users are not
+> surprised by -EBUSY.
+>=20
 
-Should F_ADD_SEALS on a preserved memfd return -EPERM for all seals? Note=
- that adding F_SEAL_WRITE already fails today with -EBUSY because preserv=
-e holds references on the folios; if the frozen check comes first, that e=
-rrno becomes -EPERM. I'd lean toward -EPERM for consistency with the othe=
-r frozen-path failures, unless you prefer otherwise.
+Agreed. I'll extend the documentation to state that F_SEAL_WRITE cannot b=
+e
+added to a preserved non-empty memfd and returns -EBUSY, and mention that=
 
-Since the restriction rides on the same frozen flag, it would also apply =
-after retrieve() until finish(), like the existing restrictions. I assume=
- that interval is intended for seals too, and will make the selftest cove=
-r it; please confirm.
+F_SEAL_EXEC implies F_SEAL_WRITE when exec bits are set.
 
-For implementation I would put the check in memfd_add_seals() itself, key=
-ed on the shmem frozen flag (generic shmem state, so no LUO internals lea=
-k into mm/memfd.c). Any preference against that?
+>>   *
+>>   * Non-Preserved Properties
+>>   * =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D
+>> @@ -322,7 +325,9 @@ static int memfd_luo_preserve(struct liveupdate_fi=
+le_op_args *args)
+>> =20
+>>  static int memfd_luo_freeze(struct liveupdate_file_op_args *args)
+>>  {
+>> +	struct inode *inode =3D file_inode(args->file);
+>>  	struct memfd_luo_ser *ser;
+>> +	int seals;
+>> =20
+>>  	if (WARN_ON_ONCE(!args->serialized_data))
+>>  		return -EINVAL;
+>> @@ -330,10 +335,28 @@ static int memfd_luo_freeze(struct liveupdate_fi=
+le_op_args *args)
+>>  	ser =3D phys_to_virt(args->serialized_data);
+>> =20
+>>  	/*
+>> -	 * The pos might have changed since prepare. Everything else stays t=
+he
+>> -	 * same.
+>> +	 * F_ADD_SEALS takes inode_lock, so sample the seals under the same
+>> +	 * lock to get a consistent final value.  f_pos is sampled here unde=
+r
+>> +	 * the same inode_lock as preserve did; freeze is the last snapshot
+>> +	 * point for both.
+>=20
+> The inode_lock does not serialize f_pos. f_pos is protected by
+> f_pos_lock, which callers take through fdget_pos(), and lseek()/read()/=
 
-Once the scope is clear, I'll replace the freeze-time re-sampling patch w=
-ith one that rejects these operations while preserved, and convert the se=
-lftest to a non-kexec case in liveupdate.c as you suggested.
+> write() on the memfd can update it while freeze holds inode_lock.
+> Sampling f_pos here is fine as a snapshot, but the comment suggests tha=
+t
+> the lock makes it consistent, and it does not.
+>=20
+> I'd keep the comment about the seals only and keep the ser->pos update
+> outside the locked section, as it was before.
+>=20
 
-I've also replied to Mike's review of the current patches separately and =
-mentioned this direction.
+Agreed. I'll keep the comment about the seals only and move the ser->pos
+update outside the locked section, as it was before.
+
+>>  	 */
+>> +	inode_lock(inode);
+>> +	seals =3D memfd_get_seals(args->file);
+>> +	if (seals < 0) {
+>> +		inode_unlock(inode);
+>> +		return seals;
+>> +	}
+>> +
+>> +	if (seals !=3D ser->seals) {
+>> +		if (seals & ~MEMFD_LUO_ALL_SEALS) {
+>> +			inode_unlock(inode);
+>> +			return -EOPNOTSUPP;
+>> +		}
+>> +		ser->seals =3D seals;
+>> +	}
+>=20
+> memfd_get_seals() cannot fail here. It only fails if the file is not
+> shmem or hugetlbfs, and the same call already succeeded in
+> memfd_luo_preserve() for the same file.
+>=20
+> The MEMFD_LUO_ALL_SEALS check also cannot trigger right now:
+> memfd_add_seals() rejects anything outside F_ALL_SEALS with -EINVAL, an=
+d
+> F_ALL_SEALS is identical to MEMFD_LUO_ALL_SEALS. It is only useful if a=
+
+> new seal is added to F_ALL_SEALS without updating memfd-v2, so it does
+> make sense to keep it for symmetry with preserve. But the commit messag=
+e
+> presents it as a necessary abort point, and it should say instead that =
+it
+> guards against future seals.
+>=20
+> Because seals are only ever added, the "seals !=3D ser->seals" conditio=
+n
+> adds nothing. This would be enough:
+>=20
+> 	seals =3D memfd_get_seals(args->file);
+> 	if (seals & ~MEMFD_LUO_ALL_SEALS)
+> 		return -EOPNOTSUPP;
+> 	ser->seals =3D seals;
+>=20
+> with a negative return value handled the same way if you want to keep t=
+he
+> error check.
+>=20
+
+Agreed on all three. I'll drop the memfd_get_seals() error check, keep th=
+e
+MEMFD_LUO_ALL_SEALS check for symmetry with preserve and reword the commi=
+t
+message to say it guards against future seals rather than presenting it a=
+s
+a necessary abort point, and drop the "seals !=3D ser->seals" condition s=
+o
+ser->seals is updated unconditionally.
 
 Thanks,
 Long Wei
-
-=E5=9C=A8 2026/12/14 11:40, Pasha Tatashin =E5=86=99=E9=81=93:
->> A seal added to a memfd after the memfd was preserved with a liveupdat=
-e
->> session is accepted without any error, but the seal is silently gone o=
-nce
->> the kexec handover is over: the retrieved memfd no longer has it.
->=20
-> Thanks for catching this!
->=20
-> I think the right approach is that once a memfd is preserved, we should=
-=20
-> not allow altering most of its properties or performing most file=20
-> operations, such as resizing and punching holes; adding seals should be=
-=20
-> disallowed as well.
->=20
-> There are many corner cases that become much easier if we consistently =
-
-> limit what can be done while a file is preserved (from=20
-> LIVEUPDATE_SESSION_PRESERVE_FD until FINISH after kexec or cancel on=20
-> unpreserve).
->=20
-> That also means the test doesn't need a new kexec selftest binary, we=20
-> can add a non-kexec test case in liveupdate.c verifying that F_ADD_SEAL=
-S=20
-> returns -EPERM while preserved and succeeds again after unpreserve.
->=20
 
