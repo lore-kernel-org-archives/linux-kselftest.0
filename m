@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.188.251
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261929;
-	b=0yvggVcXy4uFZz5z2gCqt8FGOqDY+f2BWeGdbmb4u7E24xv+uDGdRP4T8szg5gMJexlW
-	 YcRtGfL/nx+op8jtPUybiF1zsK+wQfnNJKbOH0qhpE46ZiZAEguaGxP2TBtK1A3XYKVJk
-	 1dSJifepR0/U6irUQjJCYilVQecf4kLhC7PULzaA5vqSnpgJ8DjYwccBwG49Ap3xJ6mH1
-	 0ouf5VVmjLVEkEWzgutYnJULNmbMi3qu8wLaXNRUbQ40wuFJ0B78NBcXz8B8gqISMRp4w
-	 w9KLFSjxkUxVkpKIeJjh/OqWTBEMByHmQYI3m3mpcSciKzw3Y6P2l5x4YROvx9EDNJA==
+	t=1797262473;
+	b=2RFdn7q1chCAXX1TzSs/hJt8oLZ4KS+QUgC307ZgMoFVUIOpkox7u7fFDpjCRCkCX/cS
+	 v3L2TylUBA/Lu0UBIOqot8pV7Toc0b9tYuamjgdmkYSV8DiORLKH4l9c26C/UfWBAVUHf
+	 JE82micPiDi+IHYg//r4t/3R3NXuoQi1OGtfmtfCvrnCX+Ztmiii5GR522lKK+Wq4RAoM
+	 4kwk9O7XbMtLBnmcran9Yqro/sjCrEzfY+TMHUUNItc6P1BIs/73yPDSStlG4TzUx0ji7
+	 SJwquDuS14QRKcIYAk2LKffR5UlLTPxKEcCiA3nDnSH8CurKLMeIK/dXlrh2rahGoOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261929;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PM7A3b6LcsgWhq3XeCy5cxPpCvFkiTj40Ah6nBF0y+Q=;
-	b=K37DIqMf4M5kjUPTZhKB7Zm6yu21fvlYdbUjJv6Qr1pMa+1BSSBPySacQm9M564wX46L
-	 AOy23u5w3dyqkthIm3EMHc+DKOudIzmiQJoNPz+e5zNtO7fKfo34IJ9wWkCV5vEa5VztC
-	 tNOPIgOJAyc4l8yySLxaRFVjfdRgGrFsGs9TzeuCUBah7PAIndLHk4YkvARVrG0RYoOt6
-	 lgXJQcpmOPg287zE+NOR9bSCveXzdeap616PCVw+tI/ytMQWloXc8DN1HnQJxTTF22bIo
-	 DOU/hYhj+Mzvv0Y9HDFJ+pPw1/GuJHmoP5ddgnEzbT57t4lkzqZKgFbCAhlyilnwkIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262473;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
+	 X-Source-Args:X-Source-Dir;
+	bh=UY3xj0Lj5SfUT2dDyXbnx9wvCtDMLt0aIDZnGHB26FY=;
+	b=QI20dtb58XXrBtR9hyfbY2ZFtpJ83uwy8oXyfcjD8tUVx0tCNzjN0gCZ2akjtYxuUNdb
+	 /avsZ/ogjkF6vAsex8VJb/+0mxJHr91ASVuF6kScpshcZRBHvRgGDVUSu/M6Nc/BxP6/y
+	 WsSL4kTv+7No+1FPSoZePpZPx06MTZXAcfLTo+wvp4ube/Bb2ppB8w36Y/zuqqzA+XZ11
+	 tVQeB08kylDVAoAY2Z34iQrMT+8IYclowVyngTo0QPX9YRyznujcsiY6uysSW9d1YcxX5
+	 B1c/+UX8ELSE0CnFFQOMdxon5SVrb66ANF/T8dCsiSDmigyGs2IPSidNCDmMIKZYW9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaVtg+Jz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.cyber.gouv.fr;
+	spf=pass smtp.mailfrom=oss.cyber.gouv.fr;
+	dkim=pass header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=C3yLfzd4;
+	arc=none smtp.remote-ip=51.159.188.251
+Received: from oss.cyber.gouv.fr (oss.cyber.gouv.fr [51.159.188.251])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 894AC606A330;
-	Mon, 14 Dec 2026 15:25:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE867606A31D;
+	Mon, 14 Dec 2026 15:34:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE867606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cyber.gouv.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cyber.gouv.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaVtg+Jz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4C951F00936;
-	Mon, 14 Dec 2026 15:25:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261929;
-	bh=PM7A3b6LcsgWhq3XeCy5cxPpCvFkiTj40Ah6nBF0y+Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aaVtg+Jzsz9xGnCI8dF5n6qHJ0YNICtYBsmcjsPHRoU/eMUX4IVzmhOfScnzjqt4W
-	 bqXthP6czyPwbpqKzequcIWUc4kOOd9fcTxjNIH9Z5UgoL+JC5VPYKJ2SIGDLAyou4
-	 d5nG6x21Phsk0FuWHAcTdbK9j5uvG2vXwEeqTh/aSgwOx88AInUObY+xugGhEH36Cf
-	 pWp3JTOVYfSYOTAbeFTgZYkT7W36KEiqFcgar7NLelfg1bZl8yTJ+NyPvONMBqiDw2
-	 +qmMuovJK0IeJVRpzXX5oWnPWR9d49i3jsfrJDyHZbkBJ0U173jipTfsN/gEmaLyiW
-	 PnA1aCs2EGSpA==
-From: SJ Park <sj@kernel.org>
-To: Enze Li <lienze@kylinos.cn>
-Cc: SJ Park <sj@kernel.org>,
-	shuah@kernel.org,
-	akpm@linux-foundation.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] selftests/damon: add support for 32-bit systems
-Date: Mon, 14 Dec 2026 07:25:21 -0800
-Message-ID: <20261214152522.97165-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261214081531.501398-1-lienze@kylinos.cn>
-References: 
+	dkim=pass (2048-bit key, unprotected) header.d=oss.cyber.gouv.fr header.i=@oss.cyber.gouv.fr header.a=rsa-sha256 header.s=default header.b=C3yLfzd4
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=oss.cyber.gouv.fr; s=default; h=Message-Id:Date:References:In-Reply-To:Cc:
+	To:From:Subject:Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:
+	Sender:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID;
+	bh=UY3xj0Lj5SfUT2dDyXbnx9wvCtDMLt0aIDZnGHB26FY=; b=C3yLfzd4SU+31zPeb0lAGKIlIn
+	ZWeDFdTurRn3nKehSDC9Mbrlc9lA16cfzEXrkDC2ZSAaSn2dPkhtKvB1Hu8kDQZSAb3qxyemnw7Ce
+	HL10VDYbAmcGMxAYhp5HxNz2il9Hiu2T6F8nsinSyciWtC8KkBeyEnStFgNtpLnkTp52RoRbrzZkK
+	+sz3u7gxReC0CL1xTSkIwCYBLQ5x7GjytjVmgMHJj38VQtHuswsJhM18/hUxgYAhQpRhX1Lobx9Ao
+	l/bfYoHFwwH6ivEL4VulBEoYWZvEv6R8TBl94IcJzanSLM1GBQAZCachAMsLE0ZmiQXuS2XEIuY+Z
+	bTshg8fQ==;
+Received: from laubervilliers-658-1-215-187.w90-63.abo.wanadoo.fr ([90.63.246.187]:39965 helo=archlinux.local)
+	by pf-012.whm.fr-par.scw.cloud with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <nicolas.bouchinet@oss.cyber.gouv.fr>)
+	id 1xd84G-00000002PSz-48up;
+	Mon, 14 Dec 2026 16:34:24 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -62,56 +62,147 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v5 8/8] selftests/lsm: add lockdown securityfs test
+From: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
+To: Cai Xinchen <caixinchen1@huawei.com>
+Cc: nicolas.bouchinet@oss.cyber.gouv.fr, xiujianfeng@huawei.com, 
+ paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com, shuah@kernel.org, 
+ kalevi@kolttonen.fi, maguicai@kylinos.cn, 
+ linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, lujialin4@huawei.com
+In-Reply-To: <20261207114433.2340643-9-caixinchen1@huawei.com>
+References: <20261207114433.2340643-1-caixinchen1@huawei.com>
+ <20261207114433.2340643-9-caixinchen1@huawei.com>
+Date: Mon, 14 Dec 2026 16:34:15 +0100
+Message-Id: <179726245502.18249.10059870315159407014.b4-review@b4>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3072;
+ i=nicolas.bouchinet@oss.cyber.gouv.fr; h=from:subject:message-id;
+ bh=4AYhq1yA+r8nVO2IPxYvqsotx1OGz7qDMH1b6bn/l68=;
+ b=owGbwMvMwCU2peIRu9mVXWKMp9WSGLIVeKqMRfjUt336GVX35K7Aw7myq96c5Xj1uV6MpfS/P
+ fuWlwEJHaUsDGJcDLJiiiyb3M71zc5VfuTyu+0gzBxWJpAhDFycAjCR5QEM/xMOetRtEpe34c+v
+ MFr6qHFFAdv341+9L+5eEdn/d9fbH2GMDN3FRjdOFlltflfVZ3F5Ua5G2gHWJU1Wu0xPPG42F6i
+ KZQUA
+X-Developer-Key: i=nicolas.bouchinet@oss.cyber.gouv.fr; a=openpgp;
+ fpr=FB48DC6D172A3DE30BA94B0DA548BF06BE454ED7
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - pf-012.whm.fr-par.scw.cloud
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - oss.cyber.gouv.fr
+X-Get-Message-Sender-Via: pf-012.whm.fr-par.scw.cloud: authenticated_id: nicolas.bouchinet@oss.cyber.gouv.fr
+X-Authenticated-Sender: pf-012.whm.fr-par.scw.cloud: nicolas.bouchinet@oss.cyber.gouv.fr
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 
-On Mon, 14 Dec 2026 16:15:29 +0800 Enze Li <lienze@kylinos.cn> wrote:
+On Mon, 07 Dec 2026 19:44:33 +0800, Cai Xinchen <caixinchen1@huawei.com> wrote:
 
-> Hi,
-> 
-> The 32-bit overflow fix series [1] needs to be validated on a 32-bit
-> system.  While reviewing that series and preparing the DAMON selftests
-> for that run, I found the tests fail to start at all on 32-bit systems:
-> the size and age maximums are written to sysfs as 2**64 - 1, which
-> kstrtoul() rejects with -ERANGE.  kdamonds fails to start and the tests
-> exit.
-> 
-> Make the selftests work on 32-bit systems.  Patch 1 sets the default size
-> maximum to ULONG_MAX in _damon_sysfs.py; patch 2 reuses it for the age
-> maximum in three callers.
-> 
-> Tested on both 32-bit and 64-bit systems, and all selftests passed.
-> 
-> Thanks,
-> Enze
-> 
-> Changes in v2 [2]:
-> - Use ULONG_MAX, obtained via ctypes.c_ulong(-1).value, instead of deriving
->   the value from the native pointer width, as suggested by SJ.
-> - Add Fixes tags to both patches, as SJ suggested.
+Hi Cai,
 
-As I also commented on v2, please share the revision plan first and wait for
-additional comments before posting a new version, from the next time.
+I'm sorry I didn't have time to review this last week.
+I think this is going well, I still have few small comments though.
 
-> 
-> [1] https://lore.kernel.org/all/20261211030914.2026084-1-liujinlong176@163.com/
-> [2] https://lore.kernel.org/all/20261212083126.596414-1-lienze@kylinos.cn/
-> 
-> Enze Li (2):
->   selftests/damon/_damon_sysfs: support 32-bit systems for size range
->   selftests/damon: support 32-bit systems for access pattern age
+Xiu do you have anything else to add ?
+Paul, would you prefer if we move those tests in a separated directory
+or is tools/testing/selftests/lsm/ fine with you ?
 
-All look good to me.  For the series,
+>
+> diff --git a/tools/testing/selftests/lsm/lockdown_test.c b/tools/testing/selftests/lsm/lockdown_test.c
+> new file mode 100644
+> index 0000000000000..885c5fa5091b9
+> --- /dev/null
+> +++ b/tools/testing/selftests/lsm/lockdown_test.c
+> @@ -0,0 +1,202 @@
+> [ ... skip 39 lines ... ]
+> +	[LOCKDOWN_NONE] = "[none] integrity confidentiality\n",
+> +	[LOCKDOWN_INTEGRITY] = "none [integrity] confidentiality\n",
+> +	[LOCKDOWN_CONFIDENTIALITY] = "none integrity [confidentiality]\n",
+> +};
+> +
+> +static int write_status(const char *value)
 
-Reviewed-by: SJ Park <sj@kernel.org>
+Could you name this function `write_lockdown_status` to keep it consistent
+with `read_lockdown_status` ? Same with other functions.
 
-I will add this series to damon.git for-next tree [1] after 7.5-rc1 release.  I
-might make minor commit messagee updates if it looks needed.  So, no action
-from your side is needed for now.
+> [ ... skip 14 lines ... ]
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int status_writable(void)
 
-[1] https://origin.kernel.org/doc/html/next/mm/damon/maintainer-profile.html#key-cycle-dates
+The function name makes me think it is a boolean
+returning function and thus the reading looks weird :
 
+Is status_writable ? yes -> error :
 
-Thanks,
-SJ
+```C
+if (status_writable())
+	SKIP(return, "cannot open %s for writing: %s",
+	     LOCKDOWN_PATH, strerror(errno));
+```
 
-[...]
+Could you invert the return values so it makes sense when reading
+conditions (or invert the function name logic) ?
+
+> [ ... skip 24 lines ... ]
+> +{
+> +	errno = 0;
+> +	if (!read_file(LOCKDOWN_PATH, buf, size))
+> +		return 0;
+> +
+> +	return errno == ENOENT ? 1 : -1;
+
+Why don't you just return errno in this case ?
+
+> [ ... skip 12 lines ... ]
+> +	ret = read_lockdown_status(self->status, sizeof(self->status));
+> +	if (ret) {
+> +		if (ret > 0)
+> +			SKIP(return, "%s is not present", LOCKDOWN_PATH);
+> +		if (errno)
+> +			SKIP(return, "cannot read %s: %s", LOCKDOWN_PATH, strerror(errno));
+
+I think you could just call the second SKIP if errno is set.
+
+> +		SKIP(return, "cannot read %s", LOCKDOWN_PATH);
+
+IIUC the only scenario where read_lockdown_status returns an error
+without filling errno is the following :
+
+```C
+if (!len || len == (ssize_t)size)
+	return -1;
+```
+
+The error message does thus not seems to be appropriate.
+
+> [ ... skip 43 lines ... ]
+> +	int next;
+> +	char after[128];
+> +
+> +	upgrade = getenv("LOCKDOWN_TEST_UPGRADE");
+> +	if (!upgrade || strcmp(upgrade, "1"))
+> +		SKIP(return, "set LOCKDOWN_TEST_UPGRADE=1 to run the destructive test");
+
+It really doe not seem common to send environment variables to selftests
+to avoid them to be executed. I think I prefer the previous approach.
+
+> [ ... skip 33 lines ... ]
+> +
+> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
+> +	ASSERT_STREQ(self->status, after);
+> +}
+> +
+> +TEST_HARNESS_MAIN
+
+Best regards,
+
+Nicolas
+
+-- 
+Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
