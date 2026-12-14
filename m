@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.111
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277465;
-	b=Rd8tNTJWx6J+sWz4J20Dl/JOAtBw0y5cXrY2rfVD4+0ktETPwn9Zy+vrH0oDT8hxWncm
-	 1KL3PfdCuzm21czfKYbQvUvljkU8e7UMH/b6WDIE9iA7x1zcluWDB/N++ouYUuoyLfSBl
-	 s4Yz8Vg2kZipCJdVkI4EZmIwlTcKBQgeXSof2A6LSTgq1nQZ4kwkhQ4UPZnIJFcUAmPz+
-	 vmFJantJ3pPjp223e+n/ibfAWGMG4LEdb9ClWTJyvyYN++S3u2xCcE1bn8/oB+TOEQ3gK
-	 vZWp0v/PDSOtP/Dlq0VkfPbaP4Dc/GuwK/+bf30nEvAD9A2CPSM5Tf3pit8+YMOfu0Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277465;
-	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:DKIM-Signature:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-Authenticated-Id;
-	bh=Tjok6xUzvWqBrwfP11MTtqsSACXjwv8djo0YXA+DkWQ=;
-	b=D+5nIu/AvVvOvE+QHF6u5Kd7BjC6Ctn/Aht0pQSJ2LvZd9dP0Sk1EHQmDxkUNNnKq7uv
-	 9TuxGamMFNeldHbLE38d1ZITVFwlt8D94LVA6anE6ioY3JyB9I/1gfmcqOUzgvn/xub1j
-	 dtNJxcTpj3nh0PbUA9cZe1orE5B+x6PKc2cPfoXB1kepQcBTCge6Fe18G8b5iypQHirc3
-	 Jd9IAnaSshRbDIEABm+30O/Jl+FWC4hCYQRCETldIWuHiVv8c04c7y6lpUzhxcw98jhhh
-	 u48ZGiZT/JOHCBh6zhNLEgcVymCp7u1uwvhC0LUr6x7kK3pkFTaXbMsUv7Dot5AjUWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wii.dev;
-	spf=pass smtp.mailfrom=wii.dev;
-	dkim=pass header.d=wii.dev header.i=@wii.dev header.a=rsa-sha256 header.s=x header.b=WmRJKiDx;
-	arc=none smtp.remote-ip=136.175.108.111
-Received: from mail-108-mta111.mxroute.com (mail-108-mta111.mxroute.com [136.175.108.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797278061;
+	b=oq507PN21XOpSzCrENyCrTEAo5npPo+7AHiy+R25KsVBpI2LqH0kTbUITCMiQLNfW1bw
+	 YRA/TsOELmNl9k0pGyjYFexEhlfW0SA/sIlpT6c+lEcIDrvv9+slHPROJ4No4V/932El7
+	 VX1QnfXrYssYd5giACyRt6IKWKw/RP3Xsy+rPvqPoEfqc0F2n0uBIgOpvIN9Ncj+pZuJf
+	 erohVPTuXdsdcw+ntmHcFXNqN0bia+fMF8KeBeBO9z7R6vK/CxhNmZ7RjdhPEwdwsYUpO
+	 2BBIVk/i04gleFNpqZX1XY2ES1Z7BXUon6ZnVtIDKrmI9jy1VLZLvG0RiEnK5nanVtA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278061;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
+	b=GBHbkvcIaGKl7JmllUN0uqh3qAWq0FplZa+OgU5KAYCvxJZXlPahXPA3fpfKXqCEMIPc
+	 ZMUCEHakS/DWomLxuaVaiaRuL2i6T7RBKG+vapxKuUlrJFoBphfOr/DBUxBOojgHWOxX2
+	 Yt3roNus/IPhztpqcRIqlzUuhADuT+2z6HXTYVtTdeoN4hxHjEm8u00+7mXYFjdNCBvi9
+	 N6NuE503XiyEXTM2dFJ4bLIupiuuj3s093a42QuYzzwjJyn1d+Qx/rb2b3wiD6i0mtrKZ
+	 /0mk0uG8+e+aVdrEPsRfzLjN3S9S8k4xFhHwkoIW7SxXCDhWg4vgJiyjlAW8zTXDNow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGzkVjqk;
+	arc=fail smtp.remote-ip=209.85.160.53
+Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18593606A32E
-	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 19:44:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18593606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=wii.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wii.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 808D7606A31F
+	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 19:54:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 808D7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wii.dev header.i=@wii.dev header.a=rsa-sha256 header.s=x header.b=WmRJKiDx
-Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
- (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta111.mxroute.com (ZoneMTA) with ESMTPSA id 1a276158d91000d084.02c
- for <linux-kselftest@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Mon, 14 Dec 2026 19:44:13 +0000
-X-Zone-Loop: eddaa93d46d5fa8987beec6fb9b483c0efdb298979a7
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=wii.dev;
-	s=x; h=In-Reply-To:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	References:Subject:Cc:To:From:Date:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=Tjok6xUzvWqBrwfP11MTtqsSACXjwv8djo0YXA+DkWQ=; b=WmRJKi
-	DxQL4RRSgG60Qtu27+OJhk+pAyvWsJHRz4Qa4jB7W+NvnZ6jXliRsrqnZoDFffXSDhd/uk6Zym9oZ
-	Lyr7WglcRr5U8fW7YgqS95tJCYOQtaG7faVWVf7kgEDbPYZcxDhbRTVOXM0mhEzIF8gTbpX1gZuv8
-	XXTR7RmRsWqpEeIxzyC4VcF4OcQGkbTadZDsEkp1C/CkvjdoFl1y10HyxQZaMKGr8osyEkCeMjyu0
-	RebIaOOXTMofxUgWFzOl7/TluSOXNb0W3oEQhF1IFdaXiHqL1eJpjP5t7K+9eX6hiE+ZnKj2bhstY
-	lQJCQiu/AiqMeEMOzRWsz7tjL6UA==;
-Date: Mon, 14 Dec 2026 19:44:00 +0000
-From: Richard Patel <ripatel@wii.dev>
-To: =?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Alexander Duyck <alexanderduyck@fb.com>,
-	Saeed Mahameed <saeedm@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org,
-	bpf@vger.kernel.org, Simon Horman <horms@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei <dw@davidwei.uk>,
-	Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org,
-	kernel-team@meta.com,
-	"Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
-	linux-rdma@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next v2 11/15] net/mlx5e: Receive into XDP-only
- memory providers
-Message-ID: <ayBHAKDbK14wQLl+@wii.dev>
-References: <20261204162723.755897-1-bjorn@kernel.org>
- <20261204162723.755897-12-bjorn@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGzkVjqk
+Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-4d113bb814eso387564fac.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 11:54:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797278060; cv=none;
+        d=google.com; s=arc-20260327;
+        b=H2ot/rqmk/fn1p/vKMVDgAR4Jlnla0m1RfaNvsYdpzUDgT3MsSuKY9F7pXOPRop9UI
+         Fb6YL/zKUfeSxopcWkU81EC9P/ScGU9S2NutMkIXeiVXe1SFIWhWwmRjU+PFMq2AAqAs
+         TdR0xsrN2WyN+h6A4g8AwklTuOCqgFGbDUg26ZRCiP4zYmt/w0GjgwHLq+b10QrTjGCY
+         9z/qGtiQ7DvF3l97ESN74rBSc2Cef0EQcFwpw/vY1IGV9OaG+xnJmhUr4x+wodHZXo7a
+         KCQJXPKC82vU0KCwo1IS4E8k9rPshdNRm/d1mgzUcDfIGeEAkS8OiqCtUYMburm6fPrx
+         TwGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
+        fh=iz42HiuGVTaB6hu8ADjuE701QlIuHTC6JMn3MLOqV/4=;
+        b=j3EeFNpt5zTKrhm+P/nlBWPn7OTmEQscLO/+bEUtLDLOGeOinwzUeQXK4dy5ZMbRk+
+         ggBgaWM6AONtUv0yDYqUR8bQnqx1dapN05FNHVoRuclATEilUz6OJpUq2gBJJ9pZlb9p
+         cti7O6P8gQmgpXLP8BENIGpqMceqMMTaEWifYKFQRw6xI5/MJel7lbjPjPtfsqyEU2si
+         ER6/5JgAQHLnc4Ndg/t689FSl7QCy90s56x46KVoDKCgjFVdpSx6oCkojVbIWj600dsu
+         ot7tO+JeDGdrHzWyk+SBjSZswDW+o0O8vi+g1nIHa20Qfz/xur395OdZ7H34SB7opvxM
+         lAKQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797278060; x=1797882860; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
+        b=CGzkVjqkaNcnRgx0GU+9D3pNHm0NxY+C0zY2qf3YoUC4KDPox5lVkmd+6B0MnqGSFp
+         fP0fn+fkgkqWUMiH/kYu2ZlqGdzpuYg1ncnfe0kORB7qE9fxSl5ajfi810nB6LOVJHwA
+         yIZlDquLnrtDM8Y777rJHwJhrEJNV5SWrTKl42cRIgAq074Jh8KdfBB+eYZAyniwyK+W
+         NjzXgJffRgVZ0Lp35LkigcGL5kBDXakcaYZkPrbpIZ48L3XeILtSxTuKkSllCoJYILPY
+         5Mx4xfK79273gKF0JRG5OJuQABL1ZHn6QYiKqCkHcX1ttjx+4YcDgpaGtQHWPucaBEfF
+         5SAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797278060; x=1797882860;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
+        b=Lp1TiS199kE23YBV8gwxhkux2x96pLTk2Q6U51KHTan+Vv2NWwdYyeNtKE5SzP/LYe
+         t4o0K016ZIcPDwnxKrHXGMr8x/NrCq/RWBYe3hRGT/aaPiM22kf+QNUSeO/jROFcp7k0
+         dz2A4r15Ptc9wxV3/SH6/56Fgha2hocxF8JcP8xZ0sIEUmVpfWxdo/R4Le5z7zaZBJOz
+         bn1hdVMe6PC8dfD1sMU0pTrZJAcbzPbXHsC8YzaNjQtDlxCjEzANQKMRSq0wCdFcT1Ot
+         DC349bXpZ0811SD8jVxGFNHB9yhKsPCrA5tKAH89Iq95t6Ffj1U65ETpo8oh5s3d409Q
+         KZDA==
+X-Forwarded-Encrypted: i=1; AL+hErH51V45Q49ZPT/+gqCubXTSZLrPMTwMVcypGwM+JIHScEscMAY19HvBvYC7YkvtjsTYR3baXPfmcLpweQOKmLc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8DzYglsicwNfPZtmqM+d2/auh4k3O5o3dTa8CFimoKsU8gOpF
+	TyV6xV9UZO6of6LSyRk1LM9fPqU2N4W0FIlbibsAP86hAcEg/Ge53FseVJCMYrjQvjSXqVnYMDe
+	Koc43XpqRG7MPPN2igLzdxIgEyjnlbxk=
+X-Gm-Gg: AZFdTZd67XQYFGT+qlqN1rqzKixJjY4jo7egtH6WS+/WVuQ6Tvx7W1guHyRsgLmcHKo
+	3E6sxNgOehz9LWZcQVEap50/rZKCd3eFjY8ynr7loJbO7DsC0AAUd64DPZgUuENkotJ5H1cuOOy
+	LR7Z7CF6TdnZTaR5UXLhxc3jNDVqAH8rL2SgDQvffRGbeIb1IDQK3+I7hyjKysOItb9ORzPgAML
+	d3dcPs4iJnC2LH2tXokW0QVv8DdtbYnJDLeQl/ok7gFjgH6pjuzrqk3OJk/qagt1qX4ZcN88+sI
+	mLGW7r2pJ/RBiQAq+TKpLoJT88W4+HoAU4GdV+w35l44ZXF72+fQZ982PVVatj6oX8bFAjxmUyW
+	wbepGIYrxBSSSw0j67nafQvutRr0Fddl/CwgH9GXq
+X-Received: by 2002:a05:6870:610a:b0:4a7:1eed:e440 with SMTP id
+ 586e51a60fabf-5064d71934bmr13216fac.42.1797278060406; Mon, 14 Dec 2026
+ 11:54:20 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -103,108 +103,145 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204162723.755897-12-bjorn@kernel.org>
-X-Authenticated-Id: ripatel@wii.dev
+References: <20261214030448.2826328-1-souravpanda@google.com>
+In-Reply-To: <20261214030448.2826328-1-souravpanda@google.com>
+From: Pankaj Gupta <pankaj.gupta.linux@gmail.com>
+Date: Mon, 14 Dec 2026 20:54:08 +0100
+X-Gm-Features: Aa3M54q96tM2bYagFaWSFPwtIA8JkImyBarIzKcm17Wo_qKB19kEuUnbEOx4u6E
+Message-ID: <CAM9Jb+hB97Z6Rr2seusZKAw1it-MnqW0Jg_8VaHX7oOonaYWHg@mail.gmail.com>
+Subject: Re: [PATCH 0/7] virtio-pmem & device-dax: host-backed range discard
+ via fallocate() / MADV_REMOVE
+To: Sourav Panda <souravpanda@google.com>
+Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, mst@redhat.com, jasowangio@gmail.com, 
+	eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org, 
+	iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, 
+	david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 04, 2026 at 05:27:16PM +0100, Björn Töpel wrote:
-> Let striding RQs with a program take XDP-only providers, and accept
-> queue restarts with one, as other providers refuse XDP. Binds on the
-> cyclic RQ fail, as it would spin on a short FILL ring.
-> [...] 
-> At MTU 1500, the linear RQ puts one packet per 4 KiB chunk. The
-> nonlinear RQ puts every byte in fragments, so its head reaches the
-> socket only with metadata. A bind or unbind pauses all channels
-> briefly.
+> Device-dax on top of virtio-pmem is a cheap way to give an application
+> in a guest a large heap.  With 1G alignment the guest spends about 4K
+> of struct page per GiB instead of 16M, the mappings are PUD entries, and
 
-TLDR on mlx5e, explicit return vs XDP_ZEROCOPY:
-- 38% fewer L1d cache misses, +4-5% throughput (rxdrop, l2fwd)
-- 2.4x lower l2fwd p99 RTT @ 4Mpps
-- slight perf regression for rxdrop 64B packets (~10Mpps vs ~13Mpps)
-- fixes a bug where RX overload causes TX starvation
+This is interesting use case.
 
-Test env:
-- ConnectX-5 100GbE (fw 16.35.1012, rx_striding_rq on)
-- in KVM guest E5-2667v4 3.2 GHz Broadwell-EP
-- External load generator & PTP timestamper (73.3Mpps peak) on same L2
-- CPU mitigations enabled
+Is there host side code (QEMU or another VMM) to try this with?
 
-"patched"  = xsk-explicit-return-v2 (a32020630d6d) vs
-"baseline" = e5ba10df689a.
+The RFC said the virtio side needs a spec change that would be sent
+separately. Has that been posted somewhere?
 
-Modes:
-- baseline legacy-copy:  net-next XDP_COPY mode
-- baseline legacy-zc:    net-next XDP_ZEROCOPY mode
-- patched  legacy-zc:    yours    XDP_ZEROCOPY mode
-- patched  explicit-4k:  yours    XDP_UMEM_EXPLICIT_RETURN 4K  chunks
-- patched  explicit-64k: yours    XDP_UMEM_EXPLICIT_RETRUN 64K chunks w MAP_HUGETLB
+Thanks,
+Pankaj
 
-single core throughput (busy-poll)
-
-	rxdrop 64B:
-	- baseline legacy-copy:   6.270 +/- 0.346 Mpps (450 cyc/pkt, IPC 1.91, 5.05% L1d miss)
-	- baseline legacy-zc:    10.518 +/- 0.514 Mpps (245 cyc/pkt, IPC 2.02, 5.37% L1d miss)
-	- patched  legacy-zc:    12.924 +/- 0.317 Mpps (247 cyc/pkt, IPC 2.07, 5.27% L1d miss)
-	- patched  explicit-4k:  10.364 +/- 0.326 Mpps (311 cyc/pkt, IPC 2.03, 4.62% L1d miss)
-	- patched  explicit-64k:  9.111 +/- 0.072 Mpps (328 cyc/pkt, IPC 1.41, 3.29% L1d miss 16.00 pkts/chunk)
-
-	rxdrop 1024B / 1500B (explicit-64k beat every mode):
-	- explicit-64k: 51.60 Gbps (6.178 Mpps, 3.52% L1d miss) /
-		        52.44 Gbps (4.312 Mpps, 3.28% L1d miss)
-	- patched legacy-zc: 49.15 Gbps (5.885 Mpps) / 49.92 Gbps (4.105 Mpps)
-
-	l2fwd 64B / 1500B (explicit return beat classic legacy-zc):
-	- baseline legacy-copy:  0.448 Mpps /  4.74 Gbps (0.389 Mpps)
-	- baseline legacy-zc:    3.951 Mpps / 40.51 Gbps (3.331 Mpps)
-	- patched  legacy-zc:    5.689 Mpps / 41.01 Gbps (3.372 Mpps)
-	- patched  explicit-4k:  5.779 Mpps / 42.76 Gbps (3.517 Mpps)
-	- patched  explicit-64k: 5.943 Mpps / 41.09 Gbps (3.379 Mpps, 3.45% L1d miss)
-
-l2fwd RTT (timestamped by HW at load-generator, 64B packets)
-
-       Unloaded:
-       - baseline legacy-copy:  min 4.16 us | p50 7.15 us | p99 10.46 us
-       - baseline legacy-zc:    min 3.92 us | p50 6.02 us | p99  9.84 us
-       - patched  legacy-zc:    min 3.87 us | p50 4.66 us | p99  7.36 us
-       - patched  explicit-4k:  min 3.90 us | p50 4.66 us | p99  8.57 us
-       - patched  explicit-64k: min 3.89 us | p50 4.67 us | p99  7.35 us
-
-       Probe tail latency with packet flood background load:
-       - 2 Mpps: explicit-64k      p50 5.26 / p99  9.32 us
-              vs patched legacy-zc     5.42 /     12.62 us
-
-       - 4 Mpps: explicit-64k      p50 6.64 / p99 10.18 / p99.9 113.4 us
-              vs patched legacy-zc     7.09 /     24.69 /       536.7 us
-       
-       - 8 Mpps: explicit-64k      p50   133.7 / p99   163.5 us
-              vs patched legacy-zc     1,123   /     1,711 us 
-         (not counting drops, lots of drops here)
-
-The 8 Mpps drop issue is quite interesting. 
-
-With XDP_ZEROCOPY busy polling, there's a livelock-type bug in l2fwd:
-- XDP TX ring fills up
-- so app cannot clean XDP RX ring (since no free TX ring slot)
-- so app kicks NAPI via sendto()
-- XDP RX ring fills up
-- kernel cannot post to XDP RX -> calls xsk_buff_free() to drop ->
-  returns buffers to HW RX ring
-- kernel shovels HW RX descriptors around without posting new stuff to
-  XDP RX
-- kernel does not have enough time to clean TX (which fixes the spin)
-(I think, at least, this is my plausible diagnosis)
-
-XDP_UMEM_EXPLICIT_RETURN, there's not any such buffer-ownership ping-
-pong between HW and XDP rings, so it's naturally resistant:
-- XDP TX ring fills up
-- so app cannot clean XDP RX ring
-- so app kicks NAPI via sendto()
-- XDP/HW RX ring fills up
-- NIC drops RX packets with 0 CPU time
-- kernel has ample CPU time to clean TX
-
-Nice work!
-
-Tested-by: Richard Patel <ripatel@wii.dev>
+> the guest physical layout never changes.  What it cannot do is give
+> memory back: fallocate() on /dev/daxX.Y fails with -ENODEV, so once the
+> application has touched a page the host backs it until the device goes
+> away.
+>
+> This series lets userspace punch holes in a device-dax instance, with
+> fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) or
+> madvise(MADV_REMOVE), and passes them to the host through a new
+> virtio-pmem discard request.  The host frees the backing, for example by
+> punching a hole in the backing file, and the range reads back as zeroes.
+>
+>   Guest
+>   userspace     fallocate(PUNCH_HOLE) / madvise(MADV_REMOVE)
+>        |
+>        v
+>   vfs           vfs_fallocate()                              [patch 5]
+>        |
+>        v
+>   device-dax    dax_fallocate()                              [patch 6]
+>        |          1. block page faults on the device
+>        |          2. zap the align-sized mappings covering the range
+>        |          3. -EBUSY if any page is still referenced
+>        v
+>   libnvdimm     nvdimm_discard() -> nd_region->discard()     [patch 2]
+>        |
+>        v
+>   virtio-pmem   VIRTIO_PMEM_REQ_TYPE_DISCARD {offset, len}   [patch 4]
+>   =====|==============================================================
+>        v
+>   Host VMM      punch a hole in the backing file
+>
+> The granularity of a discard is whatever the host can free, 2M for a
+> hugetlbfs-backed region say, and has nothing to do with the size of the
+> guest mappings.  Device-dax only has mappings of dev_dax->align, so a
+> discard zaps the entries that cover it and lets them fault back in at
+> full size.  Guest mappings are never split:
+>
+>   guest mapping   |<------------------ 1 GiB ----------------->|
+>   host backing    | 2M | 2M | 2M | .. | 2M | 2M | .. | 2M | 2M |
+>                                         ^^
+>                     released to the host; zero-filled on next touch
+>
+> Patch 1 fixes an existing bug in the mmap() offset check.  Patches 2
+> to 4 add a ->discard() hook to the nd_region and the virtio-pmem request
+> behind it, patch 5 lets a character device implement ->fallocate(),
+> patch 6 is the device-dax side and patch 7 a selftest.
+>
+> Changes since the RFC:
+>
+>  - Patch 5: let every character device through instead of only those
+>    that implement ->fallocate().  One without it now gets -EOPNOTSUPP
+>    instead of -ENODEV.  (Jan Kara)
+>
+>  - Patch 7: the selftest no longer defaults to /dev/dax0.0.  It
+>    overwrites device data, so it now skips unless DAXDEV names the
+>    device.  (Sashiko)
+>
+>  - Patches 2 to 4 were one patch.  It is now split into the nd_region
+>    hook, a refactor of the request path and the new feature.  The
+>    ranges are checked in one place, nvdimm_discard(), which also
+>    refuses a read-only region.
+>
+>  - Patch 6: reject misaligned requests before taking the per-device
+>    lock for write, clear the device_dax binding flag before waiting
+>    for readers on unbind, and fail a request that the ranges of the
+>    device do not cover contiguously.
+>
+>  - Patch 7: use 64-bit file offsets on 32-bit builds, and skip on a
+>    device that is too small.
+>
+>  - Rebased on current mainline.
+>
+> RFC: https://lore.kernel.org/linux-mm/20261130012354.1894611-1-souravpanda@google.com/
+>
+> Sourav Panda (7):
+>   dax/device: validate mmap offset alignment against dev_dax->align
+>   libnvdimm: add a discard operation to nd_region
+>   virtio_pmem: factor request submission out of virtio_pmem_flush()
+>   virtio_pmem: add VIRTIO_PMEM_F_DISCARD
+>   vfs: allow fallocate() on character devices
+>   dax/device: add fallocate() discard support
+>   selftests/dax: add devdax_discard tests
+>
+>  Documentation/ABI/testing/sysfs-bus-dax      |  10 +
+>  drivers/dax/bus.c                            |  42 +++
+>  drivers/dax/bus.h                            |   5 +
+>  drivers/dax/dax-private.h                    |  17 ++
+>  drivers/dax/device.c                         | 195 +++++++++++++-
+>  drivers/dax/pmem.c                           |  15 ++
+>  drivers/nvdimm/nd.h                          |   3 +
+>  drivers/nvdimm/nd_virtio.c                   | 153 +++++++++--
+>  drivers/nvdimm/region_devs.c                 |  45 ++++
+>  drivers/nvdimm/virtio_pmem.c                 |  31 +++
+>  drivers/nvdimm/virtio_pmem.h                 |   7 +-
+>  fs/open.c                                    |   3 +-
+>  include/linux/libnvdimm.h                    |  19 ++
+>  include/uapi/linux/virtio_pmem.h             |  49 +++-
+>  tools/testing/selftests/dax/.gitignore       |   2 +
+>  tools/testing/selftests/dax/Makefile         |   3 +-
+>  tools/testing/selftests/dax/devdax_discard.c | 259 +++++++++++++++++++
+>  17 files changed, 818 insertions(+), 40 deletions(-)
+>  create mode 100644 tools/testing/selftests/dax/.gitignore
+>  create mode 100644 tools/testing/selftests/dax/devdax_discard.c
+>
+>
+> base-commit: 368c8aaaef5e76664339c54d364cd65e0a1970b0
+> --
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+>
