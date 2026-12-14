@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274081;
-	b=V7+IqKHMZF5G9WUV5vfWnWeOgrJ4pGMH3a6ajC6qwh4k2jsp90bBTmBzsZgc1h0M2E06
-	 Ua+GALPNIqqYRC4Ur1mzlcq8401HFE/ruUmQ7Djnvs3Zaccvn+U5gJ4UkgnfgRr31kzp2
-	 +4VL2HI7KclaOXq9LyD30xGVuYdWlpSUUUS4KaIR9rD7DQj0kVorqxeYB+diDah2+Npft
-	 bhQzCUF7STB/JpR/JhQ9JND7cj4XjgxOe1/AERD8px1PYnEhLaEHxcoxB7kV9EcchO5ic
-	 +6ZTVN6BsKuNtw6FR93Moc+b6hRBNWmudqa4UGqBwupKelUuQKKrnlJsCTMRdc8xxog==
+	t=1797274103;
+	b=o/FExUX0/FEX1im2L5KMmWg9Gk70WzTIiUZC9Lc1cuExZCNBs78cD4Mbxok8f1lch12U
+	 d5QZbS+ZuCaVxdHA+9e0n3/Zn5IYLO8nCJmRGB+t12U3RIhW6jZKnKEV9MefF9JFlmkz5
+	 i035F09Lp6DHMdklKhk03/o3EAVLMw5DVVjbAxDjXIyOSEKCQA1Gyc9q/6BeRxy0n2mhI
+	 GkUJOjENTjCCpACZXFPRkd3wCzvLOOBvPhMTmwF4z9ANHQRwKuq4uNkKQQagv/mqFRfwB
+	 KGKz3LJjKOlWy93FALd0VPjYsEXuOXJqX9RkWSlaEiF9rgNEM/Nx/NhLNFtWlIlSMYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274081;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=qtw9UUg37x/iLO1kX3OrnRVgi4+FSOIZPGDt5VpNf6Y=;
-	b=oxlUMVLLd9z2Rn1I1ftGpKCc4OUXymLey/U+AJLM5SJ1yu6LNITM0iBEpdvJmeOstXjJ
-	 qXuk/puNzYPCoCO9phqMI3tzqltFJnu37oLQ6buThRyXy2eDCPoMmu/qI6WymSp0MVxwX
-	 mEnYqLQVsi5YcqlEFx4YyvhoIzF/0osT0a7rATA5meocAdFZVpAdwzhKkClJwyz4O934M
-	 g8ZGNb2xGiPQWeRnxgOSIcsrUKUAPU2TPSDBe17WwhTiuLgiCcjNL8XBJ/CvwpLTowq5T
-	 KTRijvky0oLQDKHr0nyk6LA/Vc9w6W8PLJMwF4VpNJ8vledckQkN7ZjONaRRHcwKfGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274103;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=TaLMYya3is/CdeOZHNKbRYY4EzjTPf6LDDwry+2YRsI=;
+	b=QpuvlssDohcbQ6TmSEBI3fsv3ZgnIRCLrczkpQ0kABJUMmXZGGtg3ix7AxCFAb/DM6qg
+	 6BVAW6hBTuSC//n+KevUXMkMxtO1PhpUwHyHELMe4jfjv0mXvwhkiyLRobUhiY16pXWKQ
+	 EVswcHBTBvFpR1U4gcniuqxIB1hx7Sdkq/BnbD50TbFy0yJMyJeZfsCL+9Th/uxyDzG6P
+	 fN+O/sFSMIPbrLHjqVYEC/wslqNpe++FsioKhCwbkBIL4Ss0kmLd1H7rxN2+gJMKJ9/d1
+	 3pW3X2NoDlHl3K6o6nXyEqW1E8nO6QzsCiMMccYKkpkEZTx3topJgvpu0HF6GV6RoDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8sQvYWa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYQFGcUK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51427606A31D;
-	Mon, 14 Dec 2026 18:48:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A69F606A31D;
+	Mon, 14 Dec 2026 18:48:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8sQvYWa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 636091F01565;
-	Mon, 14 Dec 2026 18:47:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYQFGcUK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D0FE1F01567;
+	Mon, 14 Dec 2026 18:48:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797274080;
-	bh=qtw9UUg37x/iLO1kX3OrnRVgi4+FSOIZPGDt5VpNf6Y=;
-	h=From:Subject:Date:To:Cc;
-	b=n8sQvYWa5Pc+xSVaTxdy3pnMo8TEiTjuWXuRROTybSW3mG7y/WgFt5CXln1MbrSV/
-	 2z30QXGMGSFQFll5sMYePbCn7SYZc5fulmRMWnswIr3ErW7/HCbyXAT+xK2r/djBDS
-	 YJLavbeE8SiBOg69uxCEWqQBOg/RN837c1A25fKt5oFIqKwkIXxf8aJHyFH/wX2r3q
-	 Ln1UwFGuKdqrt9tEc+VRzk2c10TYDf0UD3YwvKE+MVugoavy7rAsxK9F+2iRlTKWRu
-	 7tjGW/Hgpzhp5vDrHrRA718kOD7a31hGZEL3G04T2l9i6noW3F7yFbACbex1lZMfcR
-	 E9ZCMlAAyYCjg==
+	s=k20260515; t=1797274102;
+	bh=TaLMYya3is/CdeOZHNKbRYY4EzjTPf6LDDwry+2YRsI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=EYQFGcUKbq4aFB86JyFaYwEoIC/e2o+iCUbR3JTpgyz+Zo6mcOxqh3eNUQ3ptmJz2
+	 pmmKavz3pKji/kaM7dh/zaQ54us+Gy9SMVFMnyBLUJnj3NiTvWKby//sdBWu8Tk4+m
+	 45mR9WrMoFnywzA19MY9ugPSvZVouBu92GhjidhWVS5yNRp/YJS3jEzg1hG5ar5wnQ
+	 6pviSFUPk4Di9niFaZxYGUfSOelhu4AWmLq+NsMsShmZaCjwweV34nw2UvELTHf2+p
+	 tLam1RZSO2o6NStMrH8jGec9tHwzz7V48TNGwex9eCy7L0aDb08sfT61HDyvUcIXhm
+	 UAUm4TMUfdpfw==
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Subject: [PATCH net-next 00/13] mptcp: misc non-urgent fixes for v7.5
-Date: Mon, 14 Dec 2026 19:47:10 +0100
-Message-Id: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
+Date: Mon, 14 Dec 2026 19:47:19 +0100
+Subject: [PATCH net-next 09/13] selftests: mptcp: join: check re-adding
+ signal+subflow ID 0 endp
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -55,10 +55,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWNQQrCMBBFr1Jm7YAJmopXERcx/dYROi2ZVAqld
- zcqLv7i8eD9lQxZYHRuVsp4icmoFdyuofSI2oOlq0x+74Pz7sCKUrcUHqaSJh7EEuuoPOceWvg
- uC4xbPjI652Nwp9giUM1NGV9Zaxf6V+j6Mzbfnkjl80Tb9gboYjswlgAAAA==
-X-Change-ID: 20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-ed12a618a7e6
+Message-Id: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-9-93da7d8d2e37@kernel.org>
+References: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
+In-Reply-To: <20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-v1-0-93da7d8d2e37@kernel.org>
 To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -66,101 +65,83 @@ To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
  Florian Westphal <fw@strlen.de>
 Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
  "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
- Josef Bacik <josef@toxicpanda.com>, Shuah Khan <shuah@kernel.org>, 
- linux-kselftest@vger.kernel.org, Lin Lei <llleigoing@gmail.com>, 
- Zqiang <qiang.zhang@linux.dev>, Geliang Tang <geliang@kernel.org>
+ Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3629; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=j27Y1Jxr4+fkXypy2FK/u1vllVyEJ3GF+kHD5B52kn8=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIVLC/8T14ROX3x8ikrz2usudgRGF956fuJrgy7jOZH1
- 2YYqUn5dJSyMIhxMciKKbJIt0Xmz3xexVvi5WcBM4eVCWQIAxenAEwkfQ8jw7+MJ1wivqYigu4/
- 85ZMeHteQ/RMcdPlpffex2/oW9jboMPIcK1E+MZzjwkVdT8sVL88iz50b1cne0od+87VSfVzDW/
- FswEA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2984; i=matttbe@kernel.org;
+ h=from:subject:message-id; bh=9+4y1NAabiaeHp3LWQ266ZgyZcwKeW4Dl3RUU1yzBJ4=;
+ b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIVLG8869X677x4jd5lu88L6i3/XdDYFro0aWty+J3vC
+ 7Pe9d2f3FHKwiDGxSArpsgi3RaZP/N5FW+Jl58FzBxWJpAhDFycAjCRgyGMDAs2T5DP/bMzzDPh
+ t5/00ZZLOvG/ygsdV8l0qu1nWn9kvhjD/9rDkmUOU6L7cv8qnp6psK7kyrw/V2y9bPctC4t68rD
+ mGysA
 X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
  fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-Here are some unrelated fixes, for issues mostly found by code
-inspection or during reviews. They are not urgent, and can be backported
-if it is easy to do so:
+This test extends "delete and re-add" to validate the previous commit:
+when the endpoint linked to the initial subflow (ID 0) had both the
+signal and subflow flags, it was counted as used each time it was
+re-added, while this counter is not decremented for this special
+endpoint. Once the counter reached the number of subflow endpoints, no
+more subflows were created.
 
-- Patch 1: clear the error of the previous connection on connect(), as
-  TCP does, not to report it for the new one. A fix for v5.17.
+From the second round, this endpoint is now re-added with the signal
+flag too: without the previous commit, the subflow is not re-created at
+the third round.
 
-- Patch 2: clear DEFER_CONNECT on disconnect, as TCP does, not to try to
-  connect again at the next write(). A fix for v6.1.
+The ADD_ADDR sent at these two rounds are dropped, and not
+retransmitted: if the server received them before the new subflow, it
+would try to connect back to the address and port of the client, and
+fail, which would change the counters. If they cannot be dropped, e.g.
+with an older version of nft, the signal flag is not added, and the
+subtest is marked as skipped.
 
-- Patch 3: no longer send a reset when disconnecting in SYN_SENT: TCP
-  does not send one either. A fix for a fix introduced in v6.18 and
-  backported to v6.1.
+The 'Fixes' tag here below is the same as the one from the previous
+commit: this patch here is not fixing anything wrong in the selftests,
+but it validates the previous fix for an issue introduced by this commit
+ID.
 
-- Patch 4: when sendto(MSG_FASTOPEN) fails, do not close a listener, nor
-  drop the data still to be read on a closed connection. A fix for a fix
-  introduced in v6.2 and backported to v6.1.
-
-- Patch 5: do not copy the fastopening flag from a listener to a new
-  socket: its disconnect could be refused. A fix for a fix introduced in
-  v6.2 and backported to v6.1.
-
-- Patch 6: when listen() is called again on a listener, do not count it
-  twice, nor send a second creation event. A fix for v6.2.
-
-- Patch 7: do not charge the memory of a subflow twice to the memory
-  cgroup when it joins during accept(). A fix for v6.19.
-
-- Patches 8-9: do not count the endpoint of the initial subflow as used
-  each time it is re-added with the signal and subflow flags: new
-  endpoints were no longer used after a while. A fix, with a test, for a
-  fix introduced in v6.11 and backported to v6.1.
-
-- Patch 10: add missing memory barriers when a DATA_FIN is received, not
-  to delay its processing on weakly-ordered architectures. A fix for
-  v5.9.
-
-- Patch 11: do not count the data read with MSG_PEEK in the receive
-  buffer autotuning: reading the same data several times was growing
-  this buffer, up to its limit. Found when investigating another issue
-  with this autotuning. A fix for a fix introduced in v6.12 and
-  backported to v6.1.
-
-- Patch 12: do not count the DATA_FIN in SIOCINQ: TCP does not count the
-  FIN either. A fix for v5.17.
-
-- Patch 13: with TCP_CM_INQ, only count the end of the stream after a
-  DATA_FIN or a FIN, as TCP does, e.g. no longer after a reset.
-
+Fixes: 9366922adc6a ("mptcp: pm: fix ID 0 endp usage after multiple re-creations")
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 ---
-Geliang Tang (3):
-      mptcp: add missing memory barriers for rcv_data_fin_seq
-      mptcp: add mptcp_inq() for SIOCINQ
-      mptcp: use SOCK_DONE in mptcp_inq_hint
-
-Josef Bacik (1):
-      mptcp: pm: kernel: don't count signal+subflow ID 0 endp
-
-Lin Lei (1):
-      mptcp: exclude MSG_PEEK from receive buffer autotuning
-
-Matthieu Baerts (NGI0) (8):
-      mptcp: clear sk_err on connect(), as TCP does
-      mptcp: clear DEFER_CONNECT on disconnect
-      mptcp: no fastclose reset from SYN_SENT subflows
-      mptcp: fastopen: keep listeners and connections
-      mptcp: don't inherit fastopening from a listener
-      mptcp: count a listener once when listen() is called again
-      mptcp: don't charge a subflow twice when it joins during accept()
-      selftests: mptcp: join: check re-adding signal+subflow ID 0 endp
-
- net/mptcp/options.c                             |  1 +
- net/mptcp/pm_kernel.c                           |  6 ++-
- net/mptcp/protocol.c                            | 53 ++++++++++++++++++++-----
- tools/testing/selftests/net/mptcp/mptcp_join.sh | 13 +++++-
- 4 files changed, 60 insertions(+), 13 deletions(-)
+To: Shuah Khan <shuah@kernel.org>
+Cc: linux-kselftest@vger.kernel.org
 ---
-base-commit: 5522001ea087422dccd05018e1b7ec9dc1060cd7
-change-id: 20261214-net-next-mptcp-misc-non-urgent-fixes-7-5-ed12a618a7e6
+ tools/testing/selftests/net/mptcp/mptcp_join.sh | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-Best regards,
---  
-Matthieu Baerts (NGI0) <matttbe@kernel.org>
+diff --git a/tools/testing/selftests/net/mptcp/mptcp_join.sh b/tools/testing/selftests/net/mptcp/mptcp_join.sh
+index c3ccce96b45b..4c045532f137 100755
+--- a/tools/testing/selftests/net/mptcp/mptcp_join.sh
++++ b/tools/testing/selftests/net/mptcp/mptcp_join.sh
+@@ -4387,17 +4387,26 @@ endpoint_tests()
+ 		ip netns exec "${ns2}" nft insert rule ip filter OUTPUT \
+ 			ip saddr 10.0.1.2 meta l4proto tcp \
+ 			"${RM_ADDR_OFFSETS}" drop || nft=0
+-		local i
++		# No ADD_ADDR to ns1: it could try to connect back to ns2's port
++		local i flags="subflow" signal="signal,subflow"
++		ip netns exec "${ns2}" sysctl -q net.mptcp.add_addr_timeout=0
++		if ! ip netns exec "${ns2}" nft insert rule ip filter OUTPUT \
++				meta l4proto tcp \
++				tcp option mptcp subtype add-addr drop; then
++			mark_as_skipped "unable to set the 'add addr' rule"
++			signal="subflow"
++		fi
+ 		for i in $(seq 3); do
+ 			pm_nl_del_endpoint $ns2 1 10.0.1.2
+ 			sleep 0.5
+ 			chk_subflow_nr "after delete id 0 ($i)" 2
+ 			chk_mptcp_info subflows 2 subflows 2 # only decr for additional sf
+ 
+-			pm_nl_add_endpoint $ns2 10.0.1.2 id 1 dev ns2eth1 flags subflow
++			pm_nl_add_endpoint $ns2 10.0.1.2 id 1 dev ns2eth1 flags "${flags}"
+ 			wait_mpj $((3 + i))
+ 			chk_subflow_nr "after re-add id 0 ($i)" 3
+ 			chk_mptcp_info subflows 3 subflows 3
++			flags="${signal}" # ID 0 not counted as used either
+ 		done
+ 		[ "${nft}" = 1 ] && ip netns exec "${ns2}" nft flush chain ip filter OUTPUT
+ 
+
+-- 
+2.55.0
 
