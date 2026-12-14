@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259536;
-	b=BQ21MnEmJn9U3GSbRqn3ApurZzrdSrb3JNozyg1rSkIETiD5Mh53eTt0o/p2U9Tnxp6D
-	 0ZwOPlNN/7x6//TXlnrxf+HbIBVy2jywBBQCTsLEI7ZB1CKGfBB2Q0a3w18QcGpuoZZGl
-	 xXG9brSgIpctLQHjfCvaYxmnDnas8HiGVfGTk3NDcBvR88JRn03CHtd5pU15AxlBz2YTO
-	 m5iXgvDSJqUKiY/1d/248mbB9R16Aohv97q94bHYNC0Mt3xhz9pD6z7oI3Wys4OB+3zdM
-	 xXQFu0hmIcykjwPAwckFDPYjQT9Wfzv32pzYSuqJKxkfNexiN933uNfSzGBc1548olw==
+	t=1797259537;
+	b=Dveq90tvXimkvYXCjm9vrktEkVvjz2tMuzfNSrN5xDwTeNBrAit6FvolOziSHlb+Z5+J
+	 8lJq6BClBhvgjmcu8p2sM1epS3RHtqRvxwjpw8DKYCN04wnLw8uvD92fwLhtruXNKSBnb
+	 KIQLmXAMMcXA5x4oodQI2MHvHROw2U+vDHAx953oMiEeM/LA9iDEAFdMo3/2Bfg4rrJBp
+	 4Db9On21lXKA1LTr82yLsphXYTuRoH1Rj/UPyC95yVwvwR12rDR2btWPWJO9rbzFnpPNb
+	 NFS584OYw9deQS4DQP+rZFjquy/3F4ylbxWD4mZ+3X6M/dWtzJwKC7xZA6tOYxezOKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259537;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=gtrf/+Qc4vahLkcB2yLZPvAwOB5R30eYW+/YdUZeMvU=;
-	b=C3+TBmVRXwf4wiw0XNY2MSBjD8udR3YQRE/DocJDCehUF7zChEaSVJ9dnsS4oG0GFCCX
-	 CDRaLUdTicfCZb2HczHKeqhGdyqcHRQ/sxv1jvMnqWvS3sJDBBWX/fVi5uZMAismd6FWl
-	 qEVrAmKigoUrlgP3yApOIzrXdJsgzZ5HxUwm4HBlyUG/jJgXkWwLeeCWKvs9phdNTwzRl
-	 xHfgn7NTLfNTw6cNmHAtIcHVw+c5supdjuPEkP23DG3wot2fT8lvvsxj0m9t0QG57mhMJ
-	 5kgD2gC4oYMdiu5m30SQ9ur9FcM3BzNNJ2QtAMA+xyxWn414lWaNXlzWueZ5vgk9Sug==
+	bh=kP5H9k7xOlPDhkxOSVUBnVDzX28x/2OhxoLNrfHlFn8=;
+	b=GeHVnjQ4rmDfaIZg/9X0MqM5Mcj5Vyr7c7KmpjRqpEztrUJdHTNcNPps83gaZvgDHTaW
+	 J1lQhs/jsOuWaIXx2OQM94Bi4JTADSm+noJnPZtI0KHs67lvqZgnpXSIx895yzdEYwUh4
+	 wtCXPSin3EyVDxIZfGssK6uU12atyV6mkNn6JEhx0cAeXXFu+oCIkd3Itc4Cz3tOrPaW+
+	 jAZWMC/Pk55EuavMi/rP62OC1jUsh5t3zcOoAv3F1EMWvG5ZiKxUVzOQ7lPpGbG1nqhqc
+	 7IVbiZzs+Ar15WOBgdHLKvfzH2HBWM+bqQSkMp8PUffSBhtuQ4exUl83ikxWOT9IVQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=VrBvXS+S;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pEfFC1Qe;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83DF60A3810;
-	Mon, 14 Dec 2026 14:45:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A83DF60A3810
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B7A6077CC2;
+	Mon, 14 Dec 2026 14:45:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9B7A6077CC2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=VrBvXS+S
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pEfFC1Qe
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797259521;
-	bh=gtrf/+Qc4vahLkcB2yLZPvAwOB5R30eYW+/YdUZeMvU=;
+	bh=kP5H9k7xOlPDhkxOSVUBnVDzX28x/2OhxoLNrfHlFn8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=VrBvXS+SzGujwUA0TPGSX54x40y/ZcjVC/5Bi/CYcvf/16rTP99Ui1aJT4yT/IFKO
-	 ZVeuCL5mfgMr3tyrHvKKNxywUjraqBTh08+DMs4napJkwFls/aLBQLVf/eGGm5JG/X
-	 GH9RZgWLZffw9f8ThppoyyMvNEVBjiQ+Me8B00H8lszilivjAwRaByIlg+gSgCKzwR
-	 r4Bs/Ndl1jfrKy9QXN+jW/CHZOo4R/wWk03WibxdKOyunr+PWzBa9XVKx6gZ+e1DqZ
-	 T2PGLIZH8O8VtE85ptpcQwyMbmw3J0HPyfno/jUvR6BOAayZ2Nn61g0YIblOkFzMk5
-	 QXnN7P+xQ4CdQ==
+	b=pEfFC1Qe+MTQE8elzyv4mZ0mXFYKFl5RnWSOncKZlFyNVEiSQ/SBvbXwST6Vul1/i
+	 pPOBh565bSaGlrPN9FBBOaxP9/UutWcPfWrNWhyS0y6bf1eof0/E05AoM2pgB4coD8
+	 p60sVGPm4v8eYsIV/S13KzKZkTEWFALfI/9kWsMQKqKceShcI/ue7XRfA2Ghr6o5uD
+	 Soi1M6WtWqOtFjrE1m1kU31gZB88nI0R/WPV2w3kGGYpvnFatbLyRo+OJdRyDMdj85
+	 xXfchQON5W2roceggE8lX5YibkpOSIFZiS+pq9BMTW+Hlm8p/8zqCjPW5jRlvZUDGF
+	 UUBIMT0aQgANw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2z506z9zg0c;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2z53yK2zfQZ;
 	Mon, 14 Dec 2026 09:45:21 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: [PATCH v16 55/58] sched/deadline: Warn when a runqueue keeps the bandwidth of a task
-Date: Mon, 14 Dec 2026 09:45:06 -0500
-Message-ID: <23374f2844c3aaa2f487238ae60c73ad9b9e885d.1797258820.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v16 58/58] sched/debug: Keep a dl server write out of a root domain rebuild
+Date: Mon, 14 Dec 2026 09:45:09 -0500
+Message-ID: <826e1c1143b3d2562a7f73b25bde7a1285a59d59.1797258820.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
@@ -101,89 +101,206 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The this_bw of a runqueue counts the bandwidth of each task whose
-dl_bw_oncpu is set. add_rq_bw() sets the flag and sub_rq_bw() clears
-it. A task out of the class must not have the flag set: when it leaves
-the class, its bandwidth comes off this_bw.
+A write to the runtime or period file of a dl server in debugfs is an
+admission. dl_server_apply_params() tests the new bandwidth against the
+total_bw of the root domain. The enable and the disable of sched_ext
+admit server bandwidth too, when they attach the ext or fair server.
 
-Two states would leave a bandwidth in this_bw for ever:
+CPU hotplug and a change of a cpuset partition rebuild the root
+domains. A rebuild clears their total_bw, then walks the task list to
+count the deadline tasks again. In between, total_bw lacks the tasks.
+So the admission of a task takes cpuset_mutex, or dl_accounting_mutex
+without cpusets, as the rebuild does. The server admissions take
+neither lock. Inside a rebuild, they can go wrong in two ways:
+- An admission can pass where it should fail. The root domain then
+  holds more bandwidth than its limit, and its deadline tasks can miss
+  their deadlines.
+- A CPU passes through def_root_domain during a rebuild. An admission
+  there is tested against the wrong root domain, and can fail. When the
+  disable of sched_ext fails to attach the fair server, an RT task can
+  starve the fair tasks of that CPU.
 
-- A task out of the class still has its flag set, and moves to another
-  CPU. Only the deadline class takes the bandwidth off the old
-  runqueue: dequeue_task_dl() for a queued task, and
-  migrate_task_rq_dl() for a waking one. A task of another class
-  calls neither.
-- The flag is still set when task_non_contending() or
-  inactive_task_timer() releases the total_bw of a task. They then
-  call dl_release_params(), which clears both the flag and dl_bw.
-  sub_rq_bw() can then no longer remove it from this_bw.
+A test kept CPUs 6-7 in a partition root. In a loop, it made and
+unmade a partition root of CPU 7 below it. Meanwhile, it enabled and
+disabled scx_simple 300 times. Deadline tasks filled the root domain of
+CPUs 0-5, and the enable attaches a server on each CPU. So no enable
+should pass. The kernel was tip sched/core with "sched/deadline: Clear
+the default root domain in a rebuild of the accounting". In 2 guests of 8
+CPUs, 292 and 295 enables passed. One disable warned "failed to
+re-attach fair_server on CPU 6". With this patch, no enable passed.
+With room left in the root domain, all 300 enables and disables passed,
+with no warning. Lockdep reported nothing.
 
-Without a check, a test sees such a leak only later, as a this_bw
-which does not return to its starting value. It cannot tell which
-path leaked.
+Fix this by taking cpuset_lock(), then dl_accounting_lock(), around the
+server admissions. They do not wait for a cpuset attach, unlike
+__sched_setscheduler(): an attach moves tasks, not servers.
 
-Warn about the first state in set_task_cpu(). Warn about the second
-in task_non_contending() and inactive_task_timer(), before they call
-dl_release_params().
+The lock order holds:
+- The debugfs write holds no lock when it takes them.
+- sched_ext takes them under scx_enable_mutex. Its enable already takes
+  cgroup_mutex there, and cpuset_mutex nests inside cgroup_mutex.
+- No holder of cpuset_mutex waits for the disable work.
 
-The check in set_task_cpu() runs with CONFIG_PROVE_LOCKING only, as
-assert_balance_callbacks_empty() does. It reads p->dl, a cache line
-which the migration of a task of another class does not touch
-otherwise.
+Older trees need cpuset_lock() only. Before "sched/deadline: Rebuild
+the root domains' accounting from the task list", only cpusets rebuilt
+the accounting. Trees without commit e7b63427fdb4 ("sched_ext:
+Auto-register/unregister dl_server reservations") need only the
+debugfs part.
 
-No warning fires in the selftests of this series, run with
-CONFIG_PROVE_LOCKING.
-
-A review of the accounting code by an LLM suggested these checks.
-
+Fixes: d741f297bcea ("sched/fair: Fair server interface")
+Fixes: e7b63427fdb4 ("sched_ext: Auto-register/unregister dl_server reservations")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: stable@vger.kernel.org
 ---
- kernel/sched/core.c     | 9 +++++++++
- kernel/sched/deadline.c | 4 ++++
- 2 files changed, 13 insertions(+)
+ kernel/sched/debug.c   | 24 ++++++++++++++++++------
+ kernel/sched/ext/ext.c | 40 +++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 53 insertions(+), 11 deletions(-)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index ce58277538c6..a6bc78d711cd 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -3534,6 +3534,15 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
- 	 */
- 	WARN_ON_ONCE(!cpu_online(new_cpu));
+diff --git a/kernel/sched/debug.c b/kernel/sched/debug.c
+index ae221bf214e3..de627e1d087c 100644
+--- a/kernel/sched/debug.c
++++ b/kernel/sched/debug.c
+@@ -377,6 +377,13 @@ static ssize_t sched_server_write_common(struct file *filp, const char __user *u
+ 	if (err)
+ 		return err;
  
 +	/*
-+	 * Only the deadline class takes a bandwidth off the this_bw of the
-+	 * old runqueue. So a task out of the class must not count in it.
-+	 * Check it with CONFIG_PROVE_LOCKING only: the migration of a task
-+	 * of another class does not read p->dl otherwise.
++	 * A change of the server's bandwidth is an admission. Keep it out of
++	 * a rebuild of the root domains' accounting, like the admission of a
++	 * task (see dl_accounting_lock()).
 +	 */
-+	WARN_ON_ONCE(IS_ENABLED(CONFIG_PROVE_LOCKING) &&
-+		     !dl_task(p) && p->dl.dl_bw_oncpu);
-+
- 	/*
- 	 * Proxy execution can move a blocked task's scheduling context to any
- 	 * CPU without moving its migration-disabled execution context. The
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index a9b8e9f3bcc3..9b39c6f99356 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -974,6 +974,8 @@ static void task_non_contending(struct sched_dl_entity *dl_se, bool dl_task)
- 			if (!dl_task || READ_ONCE(p->__state) == TASK_DEAD) {
- 				if (dl_task && READ_ONCE(p->__state) == TASK_DEAD)
- 					sub_rq_bw(dl_se, &rq->dl);
-+				/* this_bw must no longer count dl_bw. */
-+				WARN_ON_ONCE(dl_se->dl_bw_oncpu);
- 				dl_task_release_bw(p);
- 				cancel_replenish_timer(dl_se);
- 				dl_release_params(dl_se);
-@@ -2894,6 +2896,8 @@ static enum hrtimer_restart inactive_task_timer(struct hrtimer *timer)
- 			dl_se->dl_non_contending = 0;
++	cpuset_lock();
++	dl_accounting_lock();
+ 	scoped_guard (rq_lock_irqsave, rq) {
+ 		old_runtime = runtime = dl_se->dl_runtime;
+ 		period = dl_se->dl_period;
+@@ -397,7 +404,8 @@ static ssize_t sched_server_write_common(struct file *filp, const char __user *u
+ 		if (runtime > period ||
+ 		    period > dl_server_period_max ||
+ 		    period < dl_server_period_min) {
+-			return  -EINVAL;
++			retval = -EINVAL;
++			break;
  		}
  
-+		/* this_bw must no longer count dl_bw. */
-+		WARN_ON_ONCE(dl_se->dl_bw_oncpu);
- 		dl_task_release_bw(p);
- 		cancel_replenish_timer(dl_se);
- 		dl_release_params(dl_se);
+ 		/*
+@@ -409,17 +417,21 @@ static ssize_t sched_server_write_common(struct file *filp, const char __user *u
+ 		 * counts it. cpu_active() is set before that. On the way
+ 		 * down, cpu_active() is cleared first.
+ 		 */
+-		if (!rq->online || !cpu_active(cpu_of(rq)))
+-			return -EBUSY;
++		if (!rq->online || !cpu_active(cpu_of(rq))) {
++			retval = -EBUSY;
++			break;
++		}
+ 
+ 		update_rq_clock(rq);
+ 		dl_server_stop(dl_se);
+ 		retval = dl_server_apply_params(dl_se, runtime, period, 0);
+ 		dl_server_start(dl_se);
+-
+-		if (retval < 0)
+-			return retval;
+ 	}
++	dl_accounting_unlock();
++	cpuset_unlock();
++
++	if (retval < 0)
++		return retval;
+ 
+ 	if (!!old_runtime ^ !!runtime) {
+ 		pr_info("%s server %sabled on CPU %d%s.\n",
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index 81018f6fa45c..1fb780ef6b3e 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -7631,8 +7631,13 @@ static void scx_root_disable(struct scx_sched *sch)
+ 	 * Tasks fall back to fair from here on. Attach fair_server now, or an
+ 	 * RT task can starve them while we wait for RCU grace periods below.
+ 	 * If its bandwidth doesn't fit, the swap at the end attaches it.
++	 *
++	 * The attach is an admission: keep it out of a rebuild of the root
++	 * domains' accounting, as the enable path does.
+ 	 */
+ 	if (was_switched_all) {
++		cpuset_lock();
++		dl_accounting_lock();
+ 		for_each_possible_cpu(cpu) {
+ 			struct rq *rq = cpu_rq(cpu);
+ 
+@@ -7640,6 +7645,8 @@ static void scx_root_disable(struct scx_sched *sch)
+ 			update_rq_clock(rq);
+ 			dl_server_attach_bw(&rq->fair_server);
+ 		}
++		dl_accounting_unlock();
++		cpuset_unlock();
+ 	}
+ 
+ 	static_branch_disable(&__scx_switched_all);
+@@ -7702,7 +7709,16 @@ static void scx_root_disable(struct scx_sched *sch)
+ 	 * The swap can still fail with -EBUSY if someone bumped ext_server's
+ 	 * runtime via debugfs between enable and disable; in that narrow case
+ 	 * both servers end up detached and we just WARN.
++	 *
++	 * The swap is an admission too. Take cpuset_lock(), then
++	 * dl_accounting_lock(), as the enable path does. Inside a rebuild,
++	 * the CPU can sit in a root domain it is only passing through, and
++	 * the swap would be tested there. This disable holds
++	 * scx_enable_mutex. Only the enable and disable works take it, and
++	 * no holder of cpuset_mutex waits for them.
+ 	 */
++	cpuset_lock();
++	dl_accounting_lock();
+ 	for_each_possible_cpu(cpu) {
+ 		struct rq *rq = cpu_rq(cpu);
+ 
+@@ -7717,6 +7733,8 @@ static void scx_root_disable(struct scx_sched *sch)
+ 			}
+ 		}
+ 	}
++	dl_accounting_unlock();
++	cpuset_unlock();
+ 
+ 	scx_ops_cid_sched_updated_disable(sch);
+ 
+@@ -8910,7 +8928,15 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+ 	 * On failure, err_disable funnels into scx_root_disable() which
+ 	 * detaches ext_server, so partially-attached state is cleaned up
+ 	 * automatically.
++	 *
++	 * The attach is an admission. Keep it out of a rebuild of the root
++	 * domains' accounting, as a debugfs write to a server does: take
++	 * cpuset_lock(), then dl_accounting_lock(). A rebuild clears total_bw
++	 * before it counts the tasks again, and an attach in between would
++	 * be tested without them.
+ 	 */
++	cpuset_lock();
++	dl_accounting_lock();
+ 	for_each_possible_cpu(cpu) {
+ 		struct rq *rq = cpu_rq(cpu);
+ 
+@@ -8918,11 +8944,15 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+ 			update_rq_clock(rq);
+ 			ret = dl_server_attach_bw(&rq->ext_server);
+ 		}
+-		if (ret) {
+-			pr_warn("sched_ext: failed to attach ext_server on CPU %d (%d)\n",
+-				cpu, ret);
+-			goto err_disable;
+-		}
++		if (ret)
++			break;
++	}
++	dl_accounting_unlock();
++	cpuset_unlock();
++	if (ret) {
++		pr_warn("sched_ext: failed to attach ext_server on CPU %d (%d)\n",
++			cpu, ret);
++		goto err_disable;
+ 	}
+ 
+ 	/*
 -- 
 2.47.3
 
