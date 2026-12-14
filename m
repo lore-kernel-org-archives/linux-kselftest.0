@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797213024;
-	b=C28mzhutFnBn3QFSXIYGOkD9leTaO70iVezE5R927rh1A7tCj1xL60w5TY4hcVma7fKs
-	 eA03FNzxUEF+KZza+vvnRX42SxVA9T9mB1QKRej2sBCfdDCiZBX8TY/9YstnMtXeT7YIp
-	 sBN8ltBWw0D0JTQZ84Nuc/rlcErTKO+7NLOMhH7SX/+0tnWyuIMo0meLAAQ5YwOZRd6X4
-	 y0wxLKpQZof9mhTN+VEivcgzQVNz7rPSTPeS6HmU9zDZf0wdlwdRVQ44QhuWxOHkD90ko
-	 Z01tp3Pd24/EmQLMF3t1jiq1TceQZN3aq6gfBP70IHP9CEjHiNoV2puh81fVTDls5Fg==
+	t=1797214464;
+	b=FJuZWlhfJ0jsuVVcAG4ozBZamr4fewZGnvA0sgYW5/ny2Yw5Woopo6CCVsfFUKtYV3Bx
+	 4xLX90+61kmJSdRrCYSc58wA1xDoHwFv8rPReHPbJcegQXYjCrvlgeOBuZXrmNeIHE3eO
+	 SAyGBlcXWzoBZwLL6lE+oAQVAR+DfYCmzJSkbc56LLdRdA+a5bmZyXqNd+/OUaCHx5zod
+	 UmhZOJ9mNiIAK77EA6Xo2P2VZNKWOBrZhQBWCcH5HcMrzpDU58fW3Xj+rcg1RFHy5faDX
+	 gXee5F0uFJsVVU0qdYze4N8nnuPJxCa1vNYNLAL74CwQ3X1fVGz+LCnxlHefoQikoSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797213024;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=SKInqKg8FL/rDh0W9+J4Xrfe92ZfFq9hEuB0F1B5bdw=;
-	b=T6vwvH29lSTlS+GAii/CT88MgTFHIYfMkPUE2kXmFnUtG2dCH5Uq+mhsshly42F3IVqk
-	 LiMRqJb9LKO9rSev5czaSdG0B0tAL++RrpQcOyoj6TiCaGeHQjffCOHEyGczYaQMcc+XT
-	 1mOw1UHLxzUclkQ6BJHdqHIxWAtSfPSyb/69islAGgO8gFXrrfZz/nyqO/QSrlWsw4YW4
-	 gVZkb66bHI2mQLrZo4Ht8qbT7IuOCmQp3wQPWnIQpwLT0lD3jVP0/xr3l6LEGw6L+paS2
-	 hA4j7MNkhHPdYEa0bjJTszOR7KYUrQm7jvgKE9VXOekqVa2QSUASUHK4ZYJqhf1R+Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214464;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DfpSaON7cp2Ip5LNE7PMGMobGTHfdoMcaEiEW+Sf6OE=;
+	b=xULbcIAy5X/El9W8zvkNewvZnGBzlLNvYcT6mfDIj3I7Cb9xTcnbNLccKYc5ocgG8H8o
+	 rmELWCdgCnNZFEny00E+MYiE8CWpBr9259y5a2+T6va/cj3sYISsotbvBbZuS4mmINsYK
+	 VX7istDVg61snRhKV6ocjrf0aImH9LL4T5KDFXkI+hdYVFKkxPcLlQofmIA9CD8ctSxj8
+	 gIGbdlx0vxeEmFldNToyelWh7e7ypTNdhnvl2ohYUSkgg9O9gpq6YYFDJHab9LU87pQMk
+	 7xjvRWUpS1W/goHIbcPK3ktRP/hDp+XjYOb2xkCZL3XLODtnPH5vptuqPO9s+ULnfsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FuIKuecX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TyQeno5G;
+	arc=none smtp.remote-ip=91.218.175.51
+Received: from mta0.migadu.com (out-51.mta0.migadu.com [91.218.175.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A09DA606A31D;
-	Mon, 14 Dec 2026 01:50:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F1C2606A327
+	for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 02:14:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F1C2606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FuIKuecX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0422A1F00936;
-	Mon, 14 Dec 2026 01:50:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797213024;
-	bh=SKInqKg8FL/rDh0W9+J4Xrfe92ZfFq9hEuB0F1B5bdw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FuIKuecXd9XTsTjuKwH4hGA+iLOxwYO7UppGsljWRHFC/9d7Q5cjSxwTEVg1byQ/r
-	 eUIeONvi+7FyXvQoLazqHSp6uZ0DAOM4/xJ/YNLJJmS1bxuT473fGYSK6mhGuzQHyv
-	 /aVPov26EUyup6QDupv+lr7821sQlSCARYAnIgAcrhYr3XwZS4e6zKXLKtuU44gad+
-	 bMg7elWUlwRbrl4es1P69BdFbPpZVLpavkfHWX1e1CD3kfngtkrbyc/9EN8Y/43MdO
-	 gXRwznFG7qDRtIozKbAI8EtVmkM/jxuL19pmXnLK/eCcvflfm+CeiBMbGhLGahBRfT
-	 3KG9m6cL5FL8Q==
-Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id 8046C37FF9D7; Mon, 14 Dec 2026 01:50:20 +0000 (GMT)
-Date: Mon, 14 Dec 2026 01:50:20 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Will Deacon <will@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Shuah Khan <shuah@kernel.org>, mark.rutland@arm.com,
-	kernel-team@android.com, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Lorenzo Stoakes <ljs@kernel.org>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v2 00/11] kselftest/arm64: Add coverage of interactions
- with KVM to fp-stress
-Message-ID: <6b0178c3-f455-4417-bf55-2a225c7c8788@sirena.org.uk>
-References: <20261105-arm64-fp-stress-kvm-v2-0-81a5172468f0@kernel.org>
- <179710104258.2795047.9674963313956268958.b4-ty@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TyQeno5G
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=pcnzUGvQXhgQayGoIbGxgIgwzU6B1jGq0WPMBnbieJ8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797214461; v=1; x=1797819261;
+ b=TyQeno5Gr0UjFU4TPpnOalOlLlc3PFITEfhrQI1tHEQDznC5EvQSV1dqRelL/QohAX4LZlHd
+ jb00oll0De7RO3CNX8yQ9nvudSEXm5tGxWOP4svIUoTPL5rXHucSY0HTT+aZVUY4eb8h/G1xvxq
+ LtgJht4B8M6YJv8soRlltfRM=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id fdce835f898375c9;
+	Mon, 14 Dec 2026 02:14:21 +0000
+X-Mizu-Trace-ID: fdce835f898375c9
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 14 Dec 2026 10:14:06 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Stella Stamou <sstamou@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+	shuah@kernel.org
+Subject: Re: [PATCH net-next] selftests: net: nat6to4.sh: clean up network
+ namespace on exit
+Message-ID: <ax9Q7k5wct7X77wY@fedora>
+References: <20261211170758.91995-1-sstamou@redhat.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,58 +66,43 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="bSxKquQE6go9uvXZ"
-Content-Disposition: inline
-In-Reply-To: <179710104258.2795047.9674963313956268958.b4-ty@kernel.org>
-X-Cookie: snafu = Situation Normal All F%$*ed up
-
-
---bSxKquQE6go9uvXZ
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20261211170758.91995-1-sstamou@redhat.com>
 
-On Sun, Dec 13, 2026 at 01:22:37PM +0000, Will Deacon wrote:
+Hi Stella,
+On Fri, Dec 11, 2026 at 06:07:58PM +0100, Stella Stamou wrote:
+> tools/testing/selftests/net/nat6to4.sh does not clean up the
+> created namespace on exit. This was verified by executing:
+> 
+> ip netns list
+> ./nat6to4.sh
+> ip netns list
+> 
+> Fix this by adding:
+> ip netns delete "${NS}"
+> at the end of the script.
+> 
+> Signed-off-by: Stella Stamou <sstamou@redhat.com>
+> ---
+>  tools/testing/selftests/net/nat6to4.sh | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/tools/testing/selftests/net/nat6to4.sh b/tools/testing/selftests/net/nat6to4.sh
+> index 0ee859b622a4..e0e10a8a7e42 100755
+> --- a/tools/testing/selftests/net/nat6to4.sh
+> +++ b/tools/testing/selftests/net/nat6to4.sh
+> @@ -13,3 +13,5 @@ tc -n "${NS}" filter add dev lo ingress prio 4 protocol ip \
+>  
+>  ip netns exec "${NS}" \
+>     bash -c 'echo 012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789abc | socat - UDP4-DATAGRAM:224.1.0.1:6666,ip-multicast-loop=1'
+> +
+> +ip netns delete "${NS}"
+> -- 
+> 2.56.1
+> 
 
-> I think kvm already has selftests with a harness for running guest code,
-> so it feels like we should probably leverage that for the actual
-> fp-stress extensions. It would be good to hear from the KVM folks (esp
-> Fuad), either way.
+With this cleanup, the test return value will be overwritten.
 
-I did consider this, and did actually try that way a while back.  In
-general my experience with selftests referencing code from other
-selftest suites has been that it's a relatively frequent source of
-breakage, the typical pattern is that the tree being referenced will
-make some change and not check their dependencies (or not check them in
-all configurations) leaving things broken for a while and/or making work
-for their dependencies.  That tends to bias me towards wanting a strong
-positive motivation for linking two suites.  The selftests build system
-doesn't provide much support for this either, and KVM builds it's
-selftests in a slightly unusual way too.
-
-In this specific case the actual KVM interfacing is fairly minimal and
-is a bit disjoint from what the KVM tests are trying to accomplish.
-They want to run some guest code embedded in the test program and then
-return to the host, typically with some interaction between VMM code and
-guest.  This wants to run guest code from a separate binary that ideally
-doesn't interact with anything outside itself until the host gets bored
-and kills it.  It felt like it'd be a lot more work to bring the
-fp-stress loads into a model where they play nicely with the KVM
-selftests framework, and I think you'd still end up with something that
-looks a bit weird compared to other users of that library.  There is
-duplication but I'm not sure it's in things that are likely to change
-much, and the effort in bringing the two existing sets of code together
-just didn't seem worth it.
-
---bSxKquQE6go9uvXZ
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCax9LXAAKCRAv73Ows9A4
-icU5AQDCfhpts6EpW0PR6GhV71S3Y3tJR3lbIZ2a3ovcatth2wD/YFbMAEd1mG1M
-BcdCl8rO5Zv3a1UlraTIg7Uz0XifWwk=
-=Y9PU
------END PGP SIGNATURE-----
-
---bSxKquQE6go9uvXZ--
+Thanks
+Hangbin
