@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797283837;
-	b=RYpxv1eM2Zk2//Y+lV0y+WvNR40CGKBO/+KAe5ZeJhRZF04Sc5PYOh614imuEruFcUUR
-	 0CY3JmMdkJNxh2u8A/MlnVfbihrnxqTevr3lGGLQh9E0NLxhPQv50f8Wu7GkdEM7fv4D/
-	 Y5PiAKx8P8/Tp5aPSUNh2AJSi+lnDJWgYk8EHlcxKgM4RpNUNgrwc4OBrDXdlXywEfY5+
-	 FJmr2H76/es/uOnUjqY5ag6vtB5mT30LFUlS6hNbyIXMZjLvKdpBqQIw8T8SEbnLYsCh4
-	 1xOUIFQ//n6+3exUpC1YTr9K82W12A0ga02Khrj769L6cteNUIpheq07YlVEraGewyg==
+	t=1797283840;
+	b=ZHkabMxt/nphG9Ty/v90VWBmaPBda7H2hIbmz+H8ULh+UKMW1LiUg6CScoqJ27axbFwn
+	 KSLj5lgx7AAL1FSNcedDbjfC15tMfYM7YV/azK176VRlhVGjE+BNWV68KH5lezR9UtpNU
+	 6hhQor/ePLC0Z/k/a0kuILfqOvxOX3lCyQ0reiX9DzwXeho1YeEgaBhxKEc38NhSMSr4B
+	 UOQhtbejj9eCsRCLwpLivcLvcMAhLmwKiakmLraEKd2biTg8Ru4okPPtNjCXJ8JXQxgPf
+	 WqViOghXYakCIO9iU2KAHGxaJDbU/7x1f+K+SWdUijRKgJKMNmRC0fsqOzyTP66EE4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797283837;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283840;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=qoMWUCptIMGzmmaLys7wqnIXP8Eql27+/ksKsET5I3o=;
-	b=e05e0upYR09eqeClgyMdduJJyVw2Ez5/EQZvhVZq+4HcbxZ+jGKP2Fv/ZejL/5A4nTku
-	 vM4kMYdKa+yBawkCzISeNtai+5/EqBow45N9xKlUyrh5zyv6tGww01j1ugsk3cvJpf56J
-	 VvM50RlkrtJOTwaQhl1L1HltmxaUp8krGLmavsBbvaQBBxjJGkwyG2H2qfJRm2CFOwC3J
-	 H8cnvztevpR+UmItQeTVMtSOXHvio5+r60SzLzx0Th6hPIzjNEGunKvE5lk3V2wGT4qwZ
-	 UcDTrr6xXGULDqXoYe3gYH+GPXylmaJdQb5ggI+rQv8nUUM+/43BTxd6mArAa10V47A==
+	bh=QmtFyFb3N9CddAQFAD95ppg9rhfbt7ldEOnb6lm6Tjs=;
+	b=jzRaBMc/zELCeiiKr/PrQDVDDj+weWGUcb/3BOVOuD/qcXKaHw6Y9MuUO7kXIX04ga7k
+	 s85T1DcDPLcYXbN5kdPj3kmWRFMAOrFOSsAF1Cy3vlbGBFcGd/V5HTLJb7RHxL5mzxAQU
+	 E9OL/stjhNC9xhLJIVzOK5jhT2LeQG6QPVEPbDtiYGohpFUvazGhTHSCioR37bF1VdGHY
+	 ZQifUr0vunsOq4voAWNRxKRNJnx4Y7dOrRZ0ZJM4Ubf0uWDFhA9w//4hJSsMFe8o72U+B
+	 GWo3Wb1pDcQc9ZxgjpOj1f+4CL/z9LE3U7UISEiUh6qrEB0kYpcz3rlT/crHxT5hy8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5ehWfPC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DK/fVHIW";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD6E606A332;
-	Mon, 14 Dec 2026 21:30:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0D0606A334;
+	Mon, 14 Dec 2026 21:30:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5ehWfPC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1EE81F0156B;
-	Mon, 14 Dec 2026 21:30:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DK/fVHIW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42C661F00936;
+	Mon, 14 Dec 2026 21:30:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797283837;
-	bh=qoMWUCptIMGzmmaLys7wqnIXP8Eql27+/ksKsET5I3o=;
+	s=k20260515; t=1797283839;
+	bh=QmtFyFb3N9CddAQFAD95ppg9rhfbt7ldEOnb6lm6Tjs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=i5ehWfPCdvfAjvBH/56Mun3CrNOTp2pJ8lSu4BGMFIzg3gTypI3oTFgDZNWOXsfkG
-	 MTADMt97BUDyc/ShNuiKMML5RJoVlmP0dT9QspkdhdTRiIl4NbaVS4q2xtDzL6myoj
-	 sWblwsCOmyG2j6eqh3SB55k3eYcOXvsFdfMo0k5jMcHfT4ol4wiAzVbnM4LdQVYFgo
-	 wih6sgHMzmpgQiEkU98LLcjtB7+xeCRTabKglT4NTZpHdtt4EfNjYjl68WhBnOpNzU
-	 OEIpA69sR+BmvWhAe4UyThRvojj5kHrIq71E3c0dFcGDRq0PgJnODM+QOgNzYMZY0T
-	 8nG16oUKMXkMw==
-Subject: Re: [PATCH net-next V6 RESEND 5/7] selftests: drv-net: psp: Extract
- shared helpers into psp_lib.py
+	b=DK/fVHIWqoe8RWUZWXTuphGpEobEJlVtHlc0lQBg4X3jjrxjQGdfuvRXWShgFyApb
+	 cXu2/S36sFuHT53Gh09BOvIxibR4x1bB30MrWPkl5DF8AL3HefP4DLiDrktjYwt2ey
+	 ak7Y7JwA+UFDPpeNL4nhvpk6THo3T1ktBkJfa8ZphFFd+ZT/BO7XI4ofU/QTbN+l2k
+	 cC06lzAj7y7oRQLID9BW3/pI9rYKSpL+CjancRnLKO9CfeRyNTAiAgsjEuGLOPk4EM
+	 Pg2cBGkMrYRVgogkf9KTwy7CbrbTFxYUAJr6bnQ32DlfWCwyGmuLPuqTWgEmAm0wlV
+	 WiuLDueBTOmSA==
+Subject: Re: [PATCH net-next V6 RESEND 6/7] selftests: net: gro: Add PSP
+ encapsulation and encryption
 From: netdev-bot+sashiko@kernel.org
 To: tariqt@nvidia.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -55,11 +55,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  shuah@kernel.org, skhan@linuxfoundation.org, horms@kernel.org,
  sdf@fomichev.me, sdf.kernel@gmail.com, willemdebruijn.kernel@gmail.com,
  witu@nvidia.com
-Date: Mon, 14 Dec 2026 21:30:35 +0000
-Message-ID: <179728383546.3136.16186191530134102411@kernel.org>
-In-Reply-To: <20261210195717.2766996-6-tariqt@nvidia.com>
-References: <20261210195717.2766996-6-tariqt@nvidia.com>
-X-sashiko-severity: Low
+Date: Mon, 14 Dec 2026 21:30:37 +0000
+Message-ID: <179728383785.3136.3158749779975792979@kernel.org>
+In-Reply-To: <20261210195717.2766996-7-tariqt@nvidia.com>
+References: <20261210195717.2766996-7-tariqt@nvidia.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -72,110 +72,156 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-- [Low] The commit message says "No functional change for psp.py", but
-  two tests in psp.py now behave differently.
-- [Low] In psp.py, the '# Test case boiler plate' section header (lines
-  184-186) is now empty.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The commit message ('every geometry assertion in this file
+  applies unchanged') and the new psp_* block in gro.c's header comment…
+- [Medium] For the ip_csum case, psp_encapsulate() puts a deliberate IPv4
+  header-checksum error back on the encapsulated frame.
 
 --
 
-selftests: drv-net: psp: Extract shared helpers into psp_lib.py
+selftests: net: gro: Add PSP encapsulation and encryption
 
-This commit moves init_psp_dev(), make_lo_conn() and the PSP version
-check out of psp.py and into a new shared psp_lib.py, and adds that file
-to TEST_FILES. The old _require_version() and the inline version probe in
-_establish_psp_conn() are merged into a single require_version() helper.
+This adds a PSP transport mode to the gro selftest. The sender wraps every
+frame in PSP and encrypts it in software with OpenSSL, and the receiving
+NIC is expected to decrypt and decapsulate it. It also adds the PSP-only
+cases psp_spi_diff, psp_ver_diff and psp_mixed, and reduces the MSS by the
+PSP encapsulation overhead.
 
-> diff --git a/tools/testing/selftests/drivers/net/psp.py b/tools/testing/selftests/drivers/net/psp.py
-> index 67577f722b3b8..dfb4e1dc3233d 100755
-> --- a/tools/testing/selftests/drivers/net/psp.py
-> +++ b/tools/testing/selftests/drivers/net/psp.py
+> diff --git a/tools/testing/selftests/net/lib/gro.c b/tools/testing/selftests/net/lib/gro.c
+> index 5aaf7a897b0bf..ea720d2772a98 100644
+> --- a/tools/testing/selftests/net/lib/gro.c
+> +++ b/tools/testing/selftests/net/lib/gro.c
+> @@ -56,6 +56,18 @@
+>   *  Boring cases used to test coalescing machinery itself and stats
+>   *  more than protocol behavior.
+>   *
+> + * psp_*:
+> + *  PSP transport mode encap, enabled with one or more --psp-assoc
+> + *  version,spi,key. The sender wraps and encrypts every frame in software;
+> + *  the receiving NIC decrypts and decapsulates, so the receiver sees plain
+> + *  frames and all cases above apply unchanged. Both sides must be given the
+
+[Severity: Medium]
+Is "all cases above apply unchanged" accurate? The commit message makes the
+same claim:
+
+  "every geometry assertion in this file applies unchanged."
+
+The last patch in this series, "selftests: drv-net: Add PSP HW-GRO
+conformance tests", says otherwise for the IPv6 extension header cases:
+
+  "The IPv6 extension header gro tests are not included because gro
+  doesn't support them in PSP mode"
+
+psp_gro.py skips ip_v6ext_same and ip_v6ext_diff for that reason.
+
+One cause appears to be in psp_encapsulate(). When it picks up the ports,
+it only skips a fragment header:
+
+	port_off = l4_off;
+	if (nexthdr == IPPROTO_FRAGMENT)
+		port_off += sizeof(struct ip6_frag);
+
+For the IPPROTO_DSTOPTS packets built by send_ipv6_exthdr() and
+add_ipv6_exthdr(), the "ports" are read from the Destination Options
+bytes. As a result, packets of one TCP flow get different outer UDP source
+ports: 0x0600 for EXT_PAYLOAD_1, 0x1711 for EXT_PAYLOAD_2, and SPORT ^
+DPORT for the FIN.
+
+main() rejects the other unsupported combinations:
+
+	if (psp_enabled && (ipip || ip6ip6 || pppoe))
+		error(1, 0, "--psp-assoc doesn't support ipip/ip6ip6/PPPoE");
+
+However, --psp-assoc together with --test ip_v6ext_same or ip_v6ext_diff is
+still accepted, and it runs with this broken encapsulation instead of
+failing with an error.
+
+Should main() also reject those tests, and should the comment and commit
+message be narrowed?
+
+There may be a similar problem with ip_frag4. send_fragment4() sets MF on
+the second frame:
+
+	iph->frag_off = htons(0x6000); // DF = 1, MF = 1
+
+psp_encapsulate() only rewrites tot_len, protocol and check in the outer
+IPv4 header, so the cleartext header keeps MF=1. Suppose the NIC parser
+does not match UDP dport 1000 on a frame flagged as a fragment. That frame
+is then never decrypted, and the receiver's TCP-only socket filter drops
+it. check_recv_pkts() would see one data packet instead of two.
+
+psp_gro.py does run ip_frag4. Since the outcome depends on the hardware
+parser, is this known to work on the target NICs?
 
 [ ... ]
 
-> @@ -203,34 +185,13 @@ def _get_stat(cfg, key):
->  # Test case boiler plate
->  #
+> @@ -421,6 +476,228 @@ static void fill_transportlayer(void *buf, int seq_offset, int ack_offset,
+>  	tcph->check = tcp_checksum(tcph, payload_len);
+>  }
 >  
-> -def _init_psp_dev(cfg, use_psp_ifindex=False):
-> -    if not hasattr(cfg, 'psp_dev_id'):
 
 [ ... ]
 
-> -        defer(cfg.pspnl.dev_set, {'id': cfg.psp_dev_id,
-> -                                  'psp-versions-ena': ena })
-> -
->  #
->  # Test cases
->  #
-
-[Severity: Low]
-This isn't a bug, but _init_psp_dev() has moved to psp_lib.py, so the
-"Test case boiler plate" section header is now empty. It is followed
-directly by the "Test cases" header.
-
-Should this header be removed, or changed to point at psp_lib.py? It is
-still there at the end of the series.
+> +static char *psp_encapsulate(const char *pkt, int *lenp)
+> +{
 
 [ ... ]
 
-> @@ -635,8 +586,8 @@ def rekey_tx_incomplete(cfg):
->  
->  def rekey_rx_version_mismatch(cfg):
->      """Test rejecting an Rx rekey whose version does not match socket state"""
-> -    _init_psp_dev(cfg)
-> -    _require_version(cfg, 1)
-> +    init_psp_dev(cfg)
-> +    require_version(cfg, 1)
+> +	if (proto == PF_INET) {
+> +		struct iphdr *iph = (struct iphdr *)(psp_scratch + ETH_HLEN);
+> +		bool bad_csum = checksum_fold(iph, ip_hlen, 0) != 0;
+> +
+> +		iph->tot_len = htons(ntohs(iph->tot_len) + PSP_ENCAP_LEN);
+> +		iph->protocol = IPPROTO_UDP;
+> +		iph->check = 0;
+> +		iph->check = checksum_fold(iph, ip_hlen, 0);
+> +		/* Reapply csum corruption if needed. */
+> +		if (bad_csum)
+> +			iph->check ^= 1;
 
-[Severity: Low]
-The commit message says:
+[Severity: Medium]
+Will the corrupted checksum still be there by the time GRO sees the frame?
+The ip_csum case depends on send_changed_ip_checksum() breaking the IPv4
+checksum of the middle frame, and that corruption is reapplied here to the
+outer header.
 
-    No functional change for psp.py.
+The receiver only sees the bad checksum if the decap path leaves the outer
+header checksum untouched. The SW decap fallback, psp_dev_rcv(), recomputes
+it. mlx5e_psp_offload_handle_rx_skb() calls it when HW did not decap:
 
-Does that hold for rekey_rx_version_mismatch() and
-rekey_tx_version_mismatch()?
+net/psp/psp_main.c:psp_dev_rcv() {
+    ...
+		iph->protocol = psph->nexthdr;
+		iph->tot_len = htons(ntohs(iph->tot_len) - encap);
+		iph->check = 0;
+		iph->check = ip_fast_csum((u8 *)iph, iph->ihl);
+    ...
+}
 
-The old _require_version() only checked the capability list:
+HW decap also rewrites the outer IPv4 header. Nothing seems to guarantee
+that a deliberately wrong checksum is carried over rather than recomputed.
 
-    name = cfg.pspnl.consts["version"].entries_by_val[version].name
-    if name not in cfg.psp_info['psp-versions-cap']:
-        raise KsftSkipEx("PSP version not supported", name)
+A NIC could also refuse to decrypt a frame with a bad L3 checksum. That
+frame would then arrive as UDP and be filtered out.
 
-The rx_assoc probe was only in _establish_psp_conn(). The new
-require_version() in psp_lib.py always runs that probe before it skips:
+If the checksum gets fixed up, all three segments can coalesce. The
+receiver then exits with EXIT_OVER_COALESCE, which psp_gro.py treats as a
+hard failure. If the frame is not decapsulated, only two packets arrive.
 
-    with socket.socket(socket.AF_INET6, socket.SOCK_STREAM) as s:
-        with ksft_raises(NlError) as cm:
-            cfg.pspnl.rx_assoc({"version": version,
-                                "dev-id": cfg.psp_dev_id,
-                                "sock-fd": s.fileno()})
-        ksft_eq(cm.exception.nl_msg.error, -errno.EOPNOTSUPP)
-    raise KsftSkipEx("PSP version not supported", name)
-
-On a device without PSP v1, both rekey version mismatch tests now send
-an extra rx_assoc request and run an extra ksft_eq() before they skip.
-If that request ever returned a different errno, or succeeded, these
-tests would report a failure instead of a skip.
-
-With the current kernel, psp_nl_rx_assoc_doit() returns -EOPNOTSUPP in
-this case, so the tests still skip.
-
-There is also a smaller difference. require_version(cfg, 0) never skips,
-but the old _require_version(cfg, 0) could. No caller passed 0 to the
-old helper, so this has no effect.
-
-The extra coverage may well be intended, and this is unchanged at the
-end of the series. Could the commit message mention it instead of saying
-there is no functional change?
-
-[ ... ]
+Either way, doesn't the v*_ipv4_ip_csum result under PSP depend on how the
+device decaps, rather than on how GRO handles checksums?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210195717.2766996-1-tariqt%40nvidia.com
