@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797290491;
-	b=pfrAB4sp5wDr2vJRR94emrVYVbaDO4Y46YqMcrbThYIBZTwpx7B5b2zHL53HEHXpxCsW
-	 2qTT9kwgyS2Rtt8h6A0brJTS+WUW37Qmc3PheFpHhkRGUvMCHmqpiu43z6UMPE3nZb3/g
-	 6Ml599FFsRTLImQ+FxT5V/fqUgu5kwpxJCXKlD4dVDOyAxzB8cePhMVSrX1GrMewOCZcz
-	 xeKoQpiqMIP1DnY3qNgzMZ96jiKsaeJT+EgU5Bzg60wzX2h3ORJl2McJ4K3GtbhY1tyGL
-	 UrxST2MFqxsP4r5GHhXk9DpREwZy7RjZ7GxyrOGQXgTP3PcsL6jOyjz4Sfgp/C4N4IA==
+	t=1797290495;
+	b=fprBbK+APaYEUi90QYUnZ6OXoxqL1CbscANr2BElL51ZXRpW/d7fTr/dN0yXa+79q+WE
+	 zijFvf17NQZt2FDtw3LuMaYbzINOgi4powMIGnIPKv/zjl0/SkyiGaqiwB4KJk8u/Hdu4
+	 v/jhDoWewFuGkpupg8zriRcqjbTJl0Aj02ZrwmzovIgbf8TJ0LnlLIG779+F7Ufvw1C4Q
+	 3me2HlMDzyC74GI4IGhAM4/VUcKWSZLLcBIUaLGkfVkfJE0F2kbmTKlhIQew6a7aDpDWK
+	 zhSUrog2dCmSQ6EQBfw2mjimq4IDe5kFXLfdWvPhsANk6CqQRF2DrfY+gw+WbwhbICA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797290491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797290495;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=SiklhoAML348K74Hil703EoyPxl3PNHOGqIhikc283A=;
-	b=iftIk3GCjcFqlU2fv5wk3dYImueVIPlcKLLsCVpfdN+kwQmGW23mRe+6xxa5CvQ0so/5
-	 TYgzt22ozWs2nwrE0vkAOG6Q/CLLTX6NVep0qvf8fEcuuhXFccXj+OLx8AXn1/P19L/eK
-	 AA3jl8AqN4QoJPBh8ACZv5U7QjbPog2tgs+Tp7Eg9w7Fu4WKOB8K1LpORkTl4r+gou4//
-	 ubyxHMQ/NUfddujRGRY5BFB9JjO9mF+Naw+/yLtYicXnkXSPJS2/rQnR972E70bQInyvo
-	 jWDGZuAZog7rewT0Um4PMb/AG9DdWDzMxJ2K/JOOSIiE78slZtKfcOcScKyxbyzOdqg==
+	bh=+9daq+D6kUfBjb7A/uDTMOQ3PY03UtpIaYwC/elKLRQ=;
+	b=J1J84bFE4apep8YpoX/0Ek8pVzm4iueKKJ0kjZkjm2C80kPc1vIpN2pCLq+YJeUCDFob
+	 SOtW3cj4BMvmIO7csVH+K5XEWEPHulB1wcy2Vmmzc1uflZUUZt045Sg8YFotRPGJN8byC
+	 homjV4sxXfmkqDRCeRXtV1pbCM13x4cYS/jqLhRH99/cYQRMoJH390z5eyTauf7mfSIP9
+	 UQUVUXZ1KQQNB28nRuEnW7JxXifM75s278F/1FSqL6rt23Wa98Y3wyIUC5hZeu1MXkszz
+	 Pwn7n83mI0M2sHeQFn/KAwfL8ZvaopJiAaA3LcSfiyGtKk8p6qZPxIhkyYqvun9Cuxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lf6MKY8i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAmbFjJl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31FB4606A321;
-	Mon, 14 Dec 2026 23:21:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EAD5606A321;
+	Mon, 14 Dec 2026 23:21:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lf6MKY8i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230801F0156F;
-	Mon, 14 Dec 2026 23:21:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAmbFjJl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D8081F01568;
+	Mon, 14 Dec 2026 23:21:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797290491;
-	bh=SiklhoAML348K74Hil703EoyPxl3PNHOGqIhikc283A=;
+	s=k20260515; t=1797290495;
+	bh=+9daq+D6kUfBjb7A/uDTMOQ3PY03UtpIaYwC/elKLRQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Lf6MKY8ip96vJqvIizZjMJ5BQzQ54GTnMQQwySooO/ba0Vo/FOyg7m9A5T1ktaTcv
-	 FfUkBo/zqbax3jVGkYfXRzMnHqrjgnsF7CN0rFKt5bme3Uu2ehrufc/HuX05JxAoiN
-	 Bjn48RGB2nsPzqi903RButcfpSxcH4IN53LcJc0twN6kJqBBLiLR8ou6Gc7kshLpsX
-	 Bmsf0jXm+FbLLHb4HLHSQhBFFE9YyxEY76G4sdO6jSkiLdAe3o2/pR1qECFrlsrtGJ
-	 5tNZMelfvyADyuN491Kk1vUS+w2FU418KXsglfeugMzK+KTs/XFetpgAMZ30HTa6Pr
-	 6k1bLRDyeWfPA==
-Subject: Re: [PATCH net-next v4 06/13] bpf, tcx: Set tx_extra_headroom from a
- decl tag on egress programs
+	b=LAmbFjJlQaDde3LybVwVQMBfherwqXZcv7VcRRAczcSOFmNjb+Kx/Xt/5RSf6DCKJ
+	 dO5wYHuddsvUYgfn44fXfVQUZWYzniRtzpa7Vl+K1NZWq3/0wo0j1vfRpMog0MFGiy
+	 jHzzf82Snw/2jwqsWDvcfxHn5LykYfF/FGbjL/xkq+8xuBIHQwrvBFJ78sBdO4bwrd
+	 +JysoYzAuUIobeWi1KHP0DPTw43xLQQbTIvbrHrHky1NTVs/BbL956xFOZaT3d4/98
+	 EqPjTxeZl8Qad/GyUl/PlpnmFanIFYNHyqhX/DJaKdUHd9RHQuBIhX7KbOJjqH8d3Z
+	 tfZDKYYNyCcYA==
+Subject: Re: [PATCH net-next v4 07/13] libbpf: Add __tx_extra_headroom() macro
 From: netdev-bot+sashiko@kernel.org
 To: tianyi@cloudflare.com
 Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
@@ -68,10 +67,10 @@ Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
  song@kernel.org, linux@leemhuis.info, wang.zhan@smartx.com,
  yonghong.song@linux.dev, n0ps1edzz@gmail.com, bigeasy@linutronix.de,
  jlayton@kernel.org, tianyi.gao@linux.dev
-Date: Mon, 14 Dec 2026 23:21:26 +0000
-Message-ID: <179729048667.3136.13402032805728700837@kernel.org>
-In-Reply-To: <9caa82147903cad8fc443d620bd8810675fabc6a.1796916434.git.tianyi@cloudflare.com>
-References: <9caa82147903cad8fc443d620bd8810675fabc6a.1796916434.git.tianyi@cloudflare.com>
+Date: Mon, 14 Dec 2026 23:21:31 +0000
+Message-ID: <179729049122.3136.12605539738974555846@kernel.org>
+In-Reply-To: <634b8c2dc142d585b868f8b96ec5aa803899ce10.1796916434.git.tianyi@cloudflare.com>
+References: <634b8c2dc142d585b868f8b96ec5aa803899ce10.1796916434.git.tianyi@cloudflare.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -91,79 +90,83 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] This patch adds three fields named `tx_extra_headroom` that use
-  two different units.
+- [Low] In tools/lib/bpf/bpf_helpers.h, __tx_extra_headroom(bytes) is
+  defined as `__attribute__((btf_decl_tag("tx_extra_headroom:"…
 
 --
 
-bpf, tcx: Set tx_extra_headroom from a decl tag on egress programs
+libbpf: Add __tx_extra_headroom() macro
 
-This patch lets a tcx egress program declare how many bytes of headroom it
-pushes, using a "tx_extra_headroom:" BTF decl tag that the verifier parses
-into bpf_prog_aux. On each tcx attach, detach or replace, the tags of the
-egress programs are added up, rounded up to 4 bytes, and folded into the
-device's tx_extra_headroom. tcx keeps its own share in struct tcx_entry.
+This adds a __tx_extra_headroom() macro to bpf_helpers.h. The macro emits
+the "tx_extra_headroom:<bytes>" BTF decl tag for tcx egress programs. It
+also mentions the macro in Documentation/networking/netdevices.rst.
+
+> diff --git a/Documentation/networking/netdevices.rst b/Documentation/networking/netdevices.rst
+> index c44e380b7e1b1..2c886d5d43937 100644
+> --- a/Documentation/networking/netdevices.rst
+> +++ b/Documentation/networking/netdevices.rst
+> @@ -490,6 +490,8 @@ main function. The value is a decimal number of bytes:
+>    __attribute__((btf_decl_tag("tx_extra_headroom:64")))
+>    int prog(struct __sk_buff *skb)
+>  
+> +libbpf provides ``__tx_extra_headroom(64)`` for this tag.
+> +
 
 [ ... ]
 
-> diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-> index a6976776e90b6..eeb2f1a76ae61 100644
-> --- a/include/linux/bpf.h
-> +++ b/include/linux/bpf.h
-> @@ -1965,6 +1965,7 @@ struct bpf_prog_aux {
->  	u64 (*bpf_exception_cb)(u64 cookie, u64 sp, u64 bp, u64, u64);
->  	u16 stack_arg_sp_adjust;
->  	u16 freplace_link_cnt; /* counts freplace links extending this prog */
-> +	u16 tx_extra_headroom; /* from the "tx_extra_headroom:" decl tag */
->  #ifdef CONFIG_SECURITY
->  	void *security;
->  #endif
-> diff --git a/include/net/tcx.h b/include/net/tcx.h
-> index 23a61af13547b..192ebcb474e4c 100644
-> --- a/include/net/tcx.h
-> +++ b/include/net/tcx.h
-> @@ -14,6 +14,7 @@ struct tcx_entry {
->  	struct mini_Qdisc __rcu *miniq;
->  	struct bpf_mprog_bundle bundle;
->  	u32 miniq_active;
-> +	u8 tx_extra_headroom;
->  	struct rcu_head rcu;
->  };
+> diff --git a/tools/lib/bpf/bpf_helpers.h b/tools/lib/bpf/bpf_helpers.h
+> index 9d160b5b9c0ee..c31a8837ac5ec 100644
+> --- a/tools/lib/bpf/bpf_helpers.h
+> +++ b/tools/lib/bpf/bpf_helpers.h
+> @@ -217,6 +217,8 @@ enum libbpf_tristate {
+>  #define __arg_trusted __attribute((btf_decl_tag("arg:trusted")))
+>  #define __arg_untrusted __attribute((btf_decl_tag("arg:untrusted")))
+>  #define __arg_arena __attribute((btf_decl_tag("arg:arena")))
+> +#define __tx_extra_headroom(bytes) \
+> +	__attribute__((btf_decl_tag("tx_extra_headroom:" #bytes)))
 
 [Severity: Low]
-This isn't a bug, but could the units of these two new fields be
-documented?
+The single # stringifies the argument exactly as written, without macro
+expansion. Is it intended that a named constant can't be used here?
 
-This patch ends up with three fields named tx_extra_headroom that use two
-different units:
+For example, with "#define ENCAP_LEN 64", the call
+__tx_extra_headroom(ENCAP_LEN) emits "tx_extra_headroom:ENCAP_LEN". The
+same happens with 64U, 0x40 or sizeof(struct iphdr) + 8. Each of these
+compiles cleanly, and then the program fails to load in
+bpf_find_tx_extra_headroom():
 
-  bpf_prog_aux->tx_extra_headroom   bytes (the decl tag value)
-  tcx_entry->tx_extra_headroom      units of 4 bytes
-  net_device->tx_extra_headroom     units of 4 bytes
-
-The net_device field's kernel-doc says "in units of 4 bytes". The later
-veth patch in this series marks its own field the same way:
-
-    u8 tx_extra_headroom; /* in units of 4 bytes */
-
-The new tcx_entry field has no comment. The bpf_prog_aux comment does not
-say bytes.
-
-Bytes are converted to 4-byte units in only one place, and the conversion
-is implicit, in tcx_set_tx_extra_headroom():
-
-    unsigned int base = dev->tx_extra_headroom - tcx->tx_extra_headroom;
+kernel/bpf/verifier.c:bpf_find_tx_extra_headroom() {
     ...
-    headroom = min(DIV_ROUND_UP(headroom, 4),
-                   NETDEV_TX_EXTRA_HEADROOM_MAX / 4 - base);
+	if (!isdigit(*value) || kstrtou16(value, 10, &headroom) ||
+	    headroom > NETDEV_TX_EXTRA_HEADROOM_MAX) {
+		verbose(env, "invalid tx_extra_headroom tag '%s'\n", value);
+		return -EINVAL;
+	}
+    ...
+}
 
-The base subtraction works only because the tcx_entry and net_device
-fields use the same unit. The commit message expects more contributors to
-dev->tx_extra_headroom. Code that mixes the byte value from prog->aux with
-the 4-byte fields would be off by a factor of 4 without any warning.
+The series' own selftest runs into this. It defines PUSH_LEN 20 and
+PUSH_LONG_LEN 102 in tools/testing/selftests/net/tx_extra_headroom.bpf.c,
+but it still has to spell out the literals:
 
-Would a unit comment on both new fields help here? Another option would be
-a name that includes the unit for the bpf_prog_aux one.
+__tx_extra_headroom(20)
+int push_tagged(struct __sk_buff *skb)
+{
+	return push(skb, PUSH_LEN);
+}
+
+Would a two-level stringify work better here? It would allow
+__tx_extra_headroom(PUSH_LEN).
+
+If the literal-only behaviour is meant to stay, could it be documented?
+At the moment only the commit message says "The argument goes into the
+tag as written". There is no comment next to the macro, and the new line
+in netdevices.rst does not mention that the argument must be a literal
+decimal token.
+
+>  
+>  #ifndef ___bpf_concat
+>  #define ___bpf_concat(a, b) a ## b
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796916434.git.tianyi%40cloudflare.com
