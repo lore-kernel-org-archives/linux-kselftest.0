@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277142;
-	b=ySAuZXmPfm79pWNdiL2ouNYtOdVsivBS1H8eCletZdCFi8ftvtYMOc7OsdIKs8hySbvJ
-	 CM2xqSRbfBDH+ROhuj51Pe/nzu4I26HS10aYCr6PVILRBcdV4x1dNTocMjL4ZQrY7GVG8
-	 V41yzcqTwOyw2HO6etKHua0+y+umkXJk0SW+UuHwLjYBH2dVgqqEv/wsMrYOY1DXkAC6S
-	 cvxFKkv/1hgQhkyOS1DJqeMX1SXj75GDu6ul42X7LbU12V0giWr6+jUIlV9IyRT8nq7wD
-	 bUofYnoWjwZU8DtSLFKu2HM4cO8rO9lYEPqir5kVh5llXQJF7NWudu1jVPV5OaC+b0A==
+	t=1797277141;
+	b=XrwtC3VL/9L94T5oBqMcYbtgwMVIfUfo/tPV/Ke0A9PDf+cNhBwrL0u0cFeRbYJCQ3g0
+	 pWIqe3NMZrSMNeqLkVcMPSDHWO0nhWvuCHFNjzoLgVQnO6xIiHxYmQQEI6HhZxl41X7Or
+	 7PoOSF3NZiCr7tnS3LMkVm1E0TiTOrsgz0wkkauaT2BjTKWzc4XTKE9sVt7smq4lLkzax
+	 0/SYK2Em/Tr2hGQYygJgu+vGBCSwdWrY7IJhVDsrLEHfzkiFGowTt8OeRtL1xniBaRm1Q
+	 PxL9vtx+EsIG6+Q9yONEL2Hl4Lut5EzYeQ0LGqPoUhEalJm77QJjlLgeAXzNC226Yiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277141;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=rB0DgwBm8nP8ALK0+p8MqJw1+Z0K/RO3h82XLis+zCE=;
-	b=mZk6GTQlOMhKSXHWdBIyneyGA3ZZbTs/MIuZ2+3ARFMnbcK1lul/UncO0WZAM5p/07q3
-	 vZYit38ruJWNpy1p+9mFVAZypEWTZPm8v1PAa5BCR0qFlOulM8pOjCZMuwZOXkLUg86aI
-	 vxgJCUB4Z7t+71HFhkasuWF1NiLlszjsAi8zfrhpgHWNdeK0kxNJYcUlo+8QihYjOHRHY
-	 33R58ljecs7AU/4/c0uRmysf3ZZCaUY/S3Ot3G+GYnfQmzW7U1higekKVui7B9pfwDR/i
-	 Tx88D7MU2yuw3fWxegKPzpfnS4+R3U9kQhOXYt79WLi0HTGmUhzDsLCYctXEEEc8A8Q==
+	bh=gInJrh3vjMtk05+hZxgmkH4eMI2moTeJ9T0nV6rx4D4=;
+	b=mwKigg1rULdf7av9DZXUc5VbuT25Qkm8gTRkbMlZ2EWQG0ABgGqKC22MWHkH6CuBRWBI
+	 q64bVQm6eYSAZcAsUloucUOj+rrkzmJVp/RRYzjVFmrzZyvBGqfU3pDygz6wyIjK753Uj
+	 bNP/SRRWqIK5e3ABAs6DB38TKQ8gT9qKMQtNJxoyuA10L8GiE0iuGC9bmgDqnQNvpjohj
+	 xRR+x5koAh5RDuX3EsWsL91o5cNaVUdAOoJWrduLSwQG766AC8xY+/EvdDGuDKLcgLIHL
+	 SSqTlX7la8YyLt+CR2isJDdt1Bey26Eja2das65tHFNGvPwZ8iHDCNoObS8+I2Mnzdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDZ4wj2H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hK8tnm2d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B8C160A2602;
-	Mon, 14 Dec 2026 19:39:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D2E606A69A;
+	Mon, 14 Dec 2026 19:39:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDZ4wj2H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FE061F01573;
-	Mon, 14 Dec 2026 19:39:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hK8tnm2d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57C891F01573;
+	Mon, 14 Dec 2026 19:38:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797277142;
-	bh=rB0DgwBm8nP8ALK0+p8MqJw1+Z0K/RO3h82XLis+zCE=;
+	s=k20260515; t=1797277140;
+	bh=gInJrh3vjMtk05+hZxgmkH4eMI2moTeJ9T0nV6rx4D4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LDZ4wj2H9rr1SgvMHkztIZAh9odRsqcIDd/bT2C0/GXn0dN6VMIBtrHmZKnBWfiNs
-	 r6XM840IQKvdf/tTCM9kqbD6ZwwDlN7dCpqLFU/uVZA4p2hbKfBi4NNb6djLaA3804
-	 3PTwvkJiBO8r4W1k9vgCsCKFxQBZ74KMn0iJVjIHcQMoFbaHoVKGZdLnrjcSScppTr
-	 Zczp9Xh0DV7O09/ZnNzmBUijisHZt6aSY4lC/iiSlh0QI0GiqV90WDNhekGCgu4zoH
-	 6/R61/LKL/aUpScv4y77OWou5ytjb1Qh9DepHnVglQbwu3kRBW74lteIoLUhhYmWok
-	 w71bPgDo1oEmQ==
-Subject: Re: [PATCH net v5 8/8] selftests: net: test TLS_TX racing with a
- blocked send()
+	b=hK8tnm2doE5K489cgHX5lpck5hHQWxuPv+OVZWSgPCXDGS+Bj10eemY3jwZYxFbWK
+	 xgQsbMWqaSSzSu0+KJ3yADjMVCR3zyNvNg1/CsDlx5bu/w7k5U2rJVhh9J/HIpARrq
+	 yCDMoRwgkXJhIi91wfLh5baU6qdA/IzjLqvNMGUo90UNYG/Bzu5DOtYhUIYIldbuxp
+	 /BU+LKapI4v9meoWB3mGCR1iDrQBdrf39eM7+KaDdI5YGT0jT/DPSLeI7GjnmaG+sA
+	 bHz113yyOyq+coP3dy4+qRJinHjftVTQJLdU2dHxmu1co5iLtu+SQeP4mAl7qvOWG1
+	 Snh9chZQK3BtQ==
+Subject: Re: [PATCH net v5 7/8] selftests: net: test TLS fallback after
+ rerouting to an upper device
 From: netdev-bot+sashiko@kernel.org
 To: rjethwani@purestorage.com
 Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net,
@@ -51,10 +51,10 @@ Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net,
  corbet@lwn.net, sdf@fomichev.me, joe@dama.to, alice.kernel@fastmail.im,
  rdunlap@infradead.org, linux-kselftest@vger.kernel.org,
  linux-doc@vger.kernel.org, shuah@kernel.org
-Date: Mon, 14 Dec 2026 19:39:00 +0000
-Message-ID: <179727714067.3136.7296911306660721006@kernel.org>
-In-Reply-To: <20261210184843.1791918-9-rjethwani@purestorage.com>
-References: <20261210184843.1791918-9-rjethwani@purestorage.com>
+Date: Mon, 14 Dec 2026 19:38:58 +0000
+Message-ID: <179727713891.3136.8615397109344516442@kernel.org>
+In-Reply-To: <20261210184843.1791918-8-rjethwani@purestorage.com>
+References: <20261210184843.1791918-8-rjethwani@purestorage.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,10 +68,10 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -79,285 +79,154 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] run_send_race_checked() in
-  tools/testing/selftests/drivers/net/hw/tls_hw_offload.py decides…
-- [Medium] selftests: net: tx_tls_encrypted_packets check fails on async-
-  resync NICs
-- [Low] The test assumes one tcp_sendmsg() call stays in progress from
-  the moment it blocks, through the TLS_TX install, until the whole…
+- [Medium] test_tls_offload_upper_reroute() in
+  tools/testing/selftests/drivers/net/hw/tls_hw_offload.py assumes the…
+- [Low] selftests: net: setup_macvlan() sets arp_ignore to 1 instead of 8
 
 --
 
-selftests: net: test TLS_TX racing with a blocked send()
+selftests: net: test TLS fallback after rerouting to an upper device
 
-This patch adds a -L mode to tls_hw_offload. In that mode TLS_TX is
-installed on a corked socket while a plaintext send() is blocked. The peer
-then checks the plaintext and decrypts the TLS data that follows. The
-Python harness runs the case five times and retries attempts where the
-server reports that the race could not be set up.
-
-> diff --git a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
-> index 7c9bc477fc993..51e1004c96ddf 100644
-> --- a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
-> +++ b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
-
-[ ... ]
-
-> @@ -724,6 +763,310 @@ static int test_pending_record(int is_server)
->  	return test_result;
->  }
->  
-> +struct race_sender {
-> +	int fd;
-> +	const char *buf;
-> +	int ret;
-> +	int entered;
-> +	int done;
-> +};
-> +
-> +static void *race_send(void *arg)
-> +{
-> +	struct race_sender *s = arg;
-> +
-> +	__atomic_store_n(&s->entered, 1, __ATOMIC_RELEASE);
-> +	s->ret = send_all(s->fd, s->buf, RACE_PLAIN_LEN);
-
-[Severity: Low]
-Can the rest of the plaintext go out encrypted here?
-
-The test assumes one send() call stays blocked from before
-install_tls_key(s.fd, TLS_TX, ...) until the whole 1 MiB has been queued.
-However, send_all() loops on short counts:
-
-send_all() {
-    while (sent < len) {
-        ret = send(fd, buf + sent, len - sent, 0);
-        ...
-        sent += ret;
-    }
-}
-
-set_io_timeouts() sets SO_SNDTIMEO on s.fd. That single timeout budget
-covers every wait inside the blocked tcp_sendmsg() call.
-race_wait_blocked() uses at least about 0.6s of it, and can use up to 5s.
-
-Suppose the budget runs out after TLS_TX is installed but before the
-plaintext has drained. send() then returns a short count, and send_all()
-sends the remainder through the kTLS sendmsg path.
-
-race_server() would then fail with "plaintext mismatch" from
-race_recv_expect(). run_send_race_checked() treats that as a TLS failure,
-not as a setup miss.
-
-With the default 8s timeout this needs a badly stalled host. However,
-main() does not reject -T together with -L, and a small -T (1..4s) makes
-the window much wider.
-
-A small -T can also make the timeout fire during race_wait_blocked(). In
-that case neither the entered flag nor the stable SIOCOUTQ check can tell
-whether the thread is blocked in the kernel or sitting between send()
-calls when TLS_TX is installed.
-
-Would it work to issue a single send() in race_send() and treat a short
-count as a precondition miss? Alternatively, -T could be rejected when -L
-is given.
-
-> +	__atomic_store_n(&s->done, 1, __ATOMIC_RELEASE);
-> +	return NULL;
-> +}
-
-[ ... ]
+This adds test_tls_offload_upper_reroute() to tls_hw_offload.py. Partway
+through the stream, the test reroutes an offloaded TLS connection through
+a macvlan on the same NIC. The socket stays offloaded, so the NIC has to
+send the software fallback output unchanged. The test then checks that
+the echo matches and that the resumed echo went through the macvlan.
 
 > diff --git a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
-> index 75e269effe791..8423b30f2636a 100755
+> index 9f3f299937a58..75e269effe791 100755
 > --- a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
 > +++ b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
-> @@ -369,6 +369,71 @@ def test_tls_offload_record_type(cfg, record_type):
 
 [ ... ]
 
-> +def run_send_race_checked(cfg, run):
-> +    """Retry setup failures, not TLS failures."""
-> +    for attempt in range(1, RACE_ATTEMPTS + 1):
-> +        client, server = run_send_race(cfg)
-> +        if client.ret == 0 and server.ret == 0:
-> +            return
-> +        if server.ret == RACE_EXIT_PRECOND:
-> +            ksft_pr(f"run {run} attempt {attempt}: race not set up, "
-> +                    f"retrying")
-> +            ksft_pr(client)
-> +            continue
+> +def setup_macvlan(cfg):
+> +    """Keep peers from learning the temporary macvlan's MAC for the DUT.
+> +
+> +    A static neighbour and arp_ignore suppress ARP on the macvlan. Replies
+> +    still arrive on the lower NIC, which needs loose reverse-path filtering.
+> +    """
+> +    ip(f"link add {MACVLAN_IFNAME} link {cfg.ifname} type macvlan "
+> +       "mode bridge")
 
 [Severity: Medium]
-Should client.ret also be checked before an attempt is treated as a setup
-miss?
+Will the rerouted traffic reach the peer on NICs that filter TX frames by
+source MAC?
 
-On the server, race_server() waits for GO with stall_ok set:
+No address is passed here, so macvlan_common_newlink() gives tlsmv0 a
+random MAC:
 
-race_server()
-    test_result = race_ctl_expect(ctl, RACE_CTL_GO, 1);
+drivers/net/macvlan.c:macvlan_common_newlink() {
+    ...
+	if (!tb[IFLA_ADDRESS])
+		eth_hw_addr_random(dev);
+    ...
+}
 
-race_ctl_expect() turns any EOF or timeout on the control socket into the
-precondition status:
+After reroute_macvlan() installs the /32 route, every segment of the
+resumed echo leaves the lower NIC with that random source MAC. Some
+setups only allow the assigned MAC. Examples are a VF with spoofchk on
+(such as the mlx5 legacy e-switch ingress ACL), a vNIC or vport limited
+to its assigned MAC, and switch port security. Wouldn't those setups
+silently drop these frames?
 
-    if (stall_ok) {
-        printf("PRECONDITION: no go-ahead from the client: %s\n", why);
-        return RACE_EXIT_PRECOND;
-    }
+Neither reroute_macvlan() nor the final check would catch this.
+reroute_macvlan() only looks at the "ip route get" result. The ksft_ge()
+check reads the macvlan's software tx_bytes counter, and
+macvlan_start_xmit() increments that counter as soon as the frame is
+queued:
 
-Several hard failures in race_client() happen before GO. Each of them
-jumps to the out label without sending RACE_CTL_ABORT:
+drivers/net/macvlan.c:macvlan_start_xmit() {
+    ...
+	ret = macvlan_queue_xmit(skb, dev);
 
-  - setup_tls_ulp(s.fd)
-  - race_set_cork()
-  - pthread_create()
-  - SIOCOUTQ inside race_wait_blocked()
+	if (likely(ret == NET_XMIT_SUCCESS || ret == NET_XMIT_CN)) {
+		...
+		u64_stats_add(&pcpu_stats->tx_bytes, len);
+    ...
+}
 
-The most relevant one is TLS_TX installation failing while the send() is
-blocked:
+In that case the connection stalls until the helper's PAUSE_IO_TIMEOUT_S
+(about 72 seconds) or the bkg() budget runs out. The case is then
+reported as FAIL rather than SKIP, which looks the same as a broken TLS
+fallback or a second encryption by the NIC.
 
-race_client()
-    if (install_tls_key(s.fd, TLS_TX, cipher_type) < 0 ||
-        race_ctl_send(ctl, RACE_CTL_GO) < 0)
-        goto out;
+Neither the commit message nor the README says that the NIC must accept
+a second source MAC.
 
-The out label closes ctl and the client exits 1. The server sees EOF and
-exits 2, so this loop retries. A client killed by a signal ends up the
-same way.
+Could an L2-mode ipvlan be used instead? It is still an upper device that
+triggers the fallback, but it transmits with the lower device's MAC.
 
-There is a second path. race_wait_blocked() returns 1 whenever s->done is
-set, and that includes the case where send_all() failed:
+Another option is to send a probe through the new route and raise
+KsftSkipEx if no reply arrives.
 
-    if (stable < 5 || __atomic_load_n(&s->done, __ATOMIC_ACQUIRE))
-        return 1;
+> +    defer(ip, f"link del {MACVLAN_IFNAME}")
+> +    with open(f"/proc/sys/net/ipv4/conf/{MACVLAN_IFNAME}/arp_ignore", "w",
+> +              encoding="utf-8") as fp:
+> +        fp.write("1")
 
-race_client() then prints "plaintext send() did not block" and sends
-ABORT. The server again exits with the precondition status.
+[Severity: Low]
+Does writing 1 here keep tlsmv0 quiet on every host?
 
-As a result, an intermittent setsockopt(SOL_TLS, TLS_TX) failure during a
-blocked send() gets retried until a clean attempt passes, even though that
-is the behaviour under test. It is only reported after three failures in
-a row, and then as "TLS not tested" rather than as a TLS failure.
+The per-device value does not override the global one.
+IN_DEV_ARP_IGNORE() is built on IN_DEV_MAXCONF(), so arp_ignore() in
+net/ipv4/arp.c switches on the larger of conf/all/arp_ignore and
+conf/tlsmv0/arp_ignore:
 
-Would it be better to retry only when client.ret is also
-RACE_EXIT_PRECOND? race_wait_blocked() could also report a failed
-send_all() as an error instead of "did not block".
+include/linux/inetdevice.h:
+#define IN_DEV_ARP_IGNORE(in_dev)	IN_DEV_MAXCONF((in_dev), ARP_IGNORE)
 
-> +        raise KsftFailEx(f"run {run} failed\n{client}\n{server}")
-> +    raise KsftFailEx(f"run {run}: send() race not set up in "
-> +                     f"{RACE_ATTEMPTS} attempts, TLS not tested\n{client}\n"
-> +                     f"{server}")
+Suppose the DUT already has net.ipv4.conf.all.arp_ignore=3, which is a
+documented setting. The effective mode on tlsmv0 is then 3, not 1.
+That case clears in_dev and calls inet_confirm_addr() with
+RT_SCOPE_LINK. It finds LOCAL_V4 on cfg.ifname, so arp_ignore()
+returns 0. The reserved values 4..7 return 0 unconditionally.
+
+In bridge mode, macvlan floods broadcast ARP requests from the lower
+NIC up to tlsmv0. With any of those global settings, tlsmv0 can answer
+a request for LOCAL_V4 with its random MAC. The setup_macvlan()
+docstring says this code prevents exactly that.
+
+The peer, and anything else on the segment, can then cache tlsmv0's
+MAC for the DUT address. Once the deferred "link del" runs, the lower
+NIC no longer accepts that MAC. Traffic to the DUT can then be lost
+until the neighbour entry is resolved again.
+
+This case now runs before test_tls_offload_bond and
+test_tls_offload_bond_bounce. Wouldn't those later cases be the ones
+that fail, with nothing pointing back at this test?
+
+Writing 8 ("do not reply") makes the effective value 8 for every valid
+global setting, so tlsmv0 never replies whatever the host
+configuration is. Is there a reason to prefer 1 here?
 
 [ ... ]
 
-> @@ -369,6 +369,71 @@ def test_tls_offload_record_type(cfg, record_type):
->      run_tls_test(cfg, record_type=record_type)
->  
->  
-> +# This server exit status means no TLS data was checked.
-> +RACE_EXIT_PRECOND = 2
-> +RACE_ATTEMPTS = 3
-> +# Even a valid setup can miss the race.
-> +RACE_RUNS = 5
+> +def reroute_macvlan(cfg, _port):
+> +    """Pin the source address because the macvlan is unnumbered."""
+> +    peer = cfg.remote_addr_v["4"]
+> +    ip(f"route add {peer}/32 dev {MACVLAN_IFNAME} src {cfg.addr_v['4']}")
+> +    defer(ip, f"route del {peer}/32 dev {MACVLAN_IFNAME}")
+> +    # A ping bound to the macvlan would miss replies arriving on the NIC.
+> +    route = ip(f"route get {peer} from {cfg.addr_v['4']}", json=True)[0]
+> +    if route.get("dev") != MACVLAN_IFNAME:
+> +        raise KsftFailEx(f"{peer} still routed through {route.get('dev')}")
 > +
 > +
-> +def run_send_race(cfg):
-> +    """Collect both helpers even if one fails."""
-> +    port = rand_port()
-> +    with bkg(f"{cfg.bin_remote} server -L -p {port} -4", host=cfg.remote,
-> +             exit_wait=True, fail=False) as server:
-> +        wait_port_listen(port, host=cfg.remote)
-> +        client = cmd(f"{cfg.bin_local} client -L "
-> +                     f"-s {cfg.remote_addr_v['4']} -p {port} -4",
-> +                     fail=False)
-> +    return client, server
-> +
-> +
-> +def run_send_race_checked(cfg, run):
-> +    """Retry setup failures, not TLS failures."""
-> +    for attempt in range(1, RACE_ATTEMPTS + 1):
-> +        client, server = run_send_race(cfg)
-> +        if client.ret == 0 and server.ret == 0:
-> +            return
-> +        if server.ret == RACE_EXIT_PRECOND:
-> +            ksft_pr(f"run {run} attempt {attempt}: race not set up, "
-> +                    f"retrying")
-> +            ksft_pr(client)
-> +            continue
-> +        raise KsftFailEx(f"run {run} failed\n{client}\n{server}")
-> +    raise KsftFailEx(f"run {run}: send() race not set up in "
-> +                     f"{RACE_ATTEMPTS} attempts, TLS not tested\n{client}\n"
-> +                     f"{server}")
-> +
-> +
-> +def test_tls_offload_tx_send_race(cfg):
-> +    """A racing plaintext send must not leave TLS records on an unmarked skb."""
-> +    require_tls_setup(cfg)
-> +    if 'Tx' not in cfg.tls_hw_directions:
-> +        raise KsftSkipEx("send() race requires DUT TLS TX offload")
-> +    cfg.require_ipver("4")
-> +
-> +    stats_before_local = read_tls_stats()
-> +    stats_before_remote = read_tls_stats(host=cfg.remote)
-> +    nic_before = read_nic_stats(cfg)
-> +
-> +    for run in range(1, RACE_RUNS + 1):
-> +        run_send_race_checked(cfg, run)
-> +
-> +    cfg.wait_hw_stats_settle()
-> +    stats_after_local = read_tls_stats()
-> +    stats_after_remote = read_tls_stats(host=cfg.remote)
-> +    nic_after = read_nic_stats(cfg)
-> +
-> +    check_path(stats_before_local, stats_after_local, 'Tx', 'DUT',
-> +               require_hw=True)
-> +    check_hw_crypto(cfg, nic_before, nic_after, ('Tx',))
-> +    check_path(stats_before_remote, stats_after_remote, 'Rx', 'Peer',
-> +               require_hw=False)
-> +    ksft_eq(stat_diff(stats_before_remote, stats_after_remote,
-> +                      'TlsDecryptError'), 0,
-> +            comment="Peer: TlsDecryptError expected 0")
-> +
-> +
->  PENDING_KILL_WAIT_S = 5
->  
->  
+> +@ksft_disruptive
+> +def test_tls_offload_upper_reroute(cfg):
 
-[Severity: Medium]
-Does this check hold on NICs that resync TX asynchronously?
+[ ... ]
 
-In race_client(), TLS_TX is installed while the plaintext send() is
-still blocked. tls_set_device_offload() therefore passes tls_dev_add()
-a start_offload_tcp_sn taken from the current write_seq, which falls
-in the middle of the plaintext. The rest of the 1 MiB plaintext is
-queued after that point. Those skbs are not marked decrypted, so the
-driver never advances past start_offload_tcp_sn. The first TLS skb
-then does not start at the sequence number the driver expects.
+> +    setup_macvlan(cfg)
+> +    before = read_tx_bytes(MACVLAN_IFNAME)
+> +    run_tls_test(cfg, pause=reroute_macvlan)
+> +    sent = read_tx_bytes(MACVLAN_IFNAME) - before
+> +    ksft_ge(sent, RESUMED_ECHO_BYTES,
+> +            comment=f"resumed echo did not go through {MACVLAN_IFNAME} "
+> +                    f"({sent} bytes)")
 
-nfp and funeth both initialise next_seq to start_offload_tcp_sn. When
-nfp_net_tls_tx() or fun_tls_tx() sees an skb with a different seq,
-the driver does three things:
-
-  - encrypts the skb in software with tls_encrypt_skb()
-  - bumps its fallback counter instead of tx_tls_encrypted_packets
-  - calls tls_offload_tx_resync_request()
-
-The remaining segments of that record see the resync pending and also
-take the fallback path.
-
-The resync itself only runs from tls_push_record(), when the next
-record is pushed and TLS_TX_SYNC_SCHED is set. race_client() sends a
-single RACE_TLS_LEN (16384 byte) record, uncorks and waits for EOF.
-No further record is pushed, so tls_device_resync_tx() never runs.
-
-On these drivers tx_tls_encrypted_packets would stay at 0 across all
-five runs. check_hw_crypto(cfg, nic_before, nic_after, ('Tx',)) would
-then fail on hardware that is behaving correctly. Both drivers expose
-that counter, so the test does not skip on them.
-
-Would sending a second TLS record after the uncork be enough to drive
-the resync and get some packets encrypted in hardware? Or should the
-NIC counter check be relaxed for this case?
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210184843.1791918-1-rjethwani%40purestorage.com
