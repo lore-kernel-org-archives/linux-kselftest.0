@@ -1,75 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797304023;
-	b=DtNxv5+aEM23rgtxjP1xrtH31czoEaoqO4FIev+nCdQ6e5nOtDn0ekqDJMttUKBlNDtJ
-	 1QY4fB7fwlthfAEEKviZ7Z7+26usHBhLS1EFlBPwQU53fsrVYieOcwT+awG3CumcZK1C/
-	 XkZuO5mm0se5IARLldHG9uJxk0I7cvJma8Ox9G39oWywin9x1gRLWB7hF5hk4betmCinD
-	 edLceU+sm9UrOB728JTBIQiYJZucxnAbTTz4KDcnJotKo6xoxltinBuKAaQ0Yn53cORgl
-	 iotteKTfpkI4sH5IM+GSSCa9LU4geaRInK2/5/PquA2Md62p75H0PLaCVa8FbzTX3Hg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304023;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=18KkifjdaJmI6f9aYnGb3xV1fmV0znxIJFk7KryB2+0=;
-	b=fIIzKOA6zR0yDOQc8BGOtyfl0p+AFeFoO5f5YGwnrqHUoQ40I0T/BtghnwP7GFvl502k
-	 S/kcMcFZCUeEozN1rS63kvj6Kfe+cV8krNz94lUSQBprn2R5GatWEgrkAlJaDwMecdtAL
-	 91a5tzd5Qs++eTk816yBXGb6qduafA6ug9nT1J94zldt2Yr1TmwiagoRLTXgZLxtLtCKr
-	 szbhzkWALkIXtx1i6hJBck2JNRTZmPfC8Ou+q/yJNRss/tdk3/e3rJWfxB9hKD46RM1wa
-	 EBDDZu8p4soPFe88peQkVVLIzE34WO+m79iTP6jBrUglKmC2FpxbLQutetSZdpRey/A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HzzLI95n;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 843BF606A321;
-	Tue, 15 Dec 2026 03:07:03 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HzzLI95n
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797304023;
-	b=wIGvVIoqpDkwTCZDP2TxeKtRoIeBHbX3moiuAw0T7ukb++Ue9I5soGyeCHFgKTqf534S
-	 9Zwx8qHf4x+ftWuq9nnX8Wbkv0Sa81DEONSLeIyygIHB8q9R4Q3peg3s9pDYI/UFAOhD+
-	 pwbz08s2sVfdeqsVpqPlYgjv1yXYcXQGbCnAJ5s8mSJWV6cvqNhHd2zQjN9aZDPC2TWm8
-	 egpel33UWAvagsuloDrZP5OSP5WvK1bH2q9BP6Fr89n1WiGbL073a87IoiQwdOsj3/5MI
-	 WRKkOqYAYdrcAX1PwVLpIj11wSCH2FU3VdrZ3RBn4Azh/q3o36AKW4bH96QI/Y2EQCA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797304023;
-	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
-	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=18KkifjdaJmI6f9aYnGb3xV1fmV0znxIJFk7KryB2+0=;
-	b=YgjZAZybYFLLYpDFGgcTyk7jTpHBGk1thFxwZTwff2s0BGVdcpRTWmp2bo1/N1BOmG3i
-	 DACJq88wXB0jKVXuclwpWU+ykqtrto1VANiQ46HAfJBaOqtR1u+FIJjGbgq3dkVJ675cE
-	 8wK43HNbIHcYMUAMhmzghvJCsHIz06YY7qBvNJ4TgtTVUVEyzXyz0e4hLNIfG6sAX+29B
-	 2LDAFYCbu1KnEQeOzC82p1N0QJtTYtAX2AKkHNfJ4SughzgRQOCVV3M+vOI5szzXwsY+y
-	 VBn60GSkF4fpNgDE1SN8qb5FrdDsSW7z3yRSgrafgJwTwxW2JZiXZBIzZuUFKRhMkxA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797304902;
+	b=LpWPyG20G8kUpw0q7fR4bDu9o4PE80dcrxX8XvrNHDAFHtl0n6uYm09tE6j5dABn60bC
+	 2TsyflvFFi/TVQoBhYkvIpXECYkEn0WMB3sFygPDvjLknqnkhBSGKmnBzQYXWNgYjsdk+
+	 vo3QpZBuuDl0UPzyeOQ+sgLKAASnpKOgBAQdIeWJ55gutzAOwqiqH3c2rgwus8I6XynJT
+	 pHb3jadRy5ii/2MY43gq+q1dOkgR1El7Kk4iN6OTI4pp1hJhYaydQsBdAqLl4ULbwWcGl
+	 SY0oUs3KOcDlf2dPfLav9JTjQkI+NMl0nM1RxjBzJFMuFZmHchAHgX1LIS+E6XTCEJQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304902;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
+	bh=1o4Ds2VXxpmfiW3XQRxr5XmCuFvz78qqO0B4SHh/Yc0=;
+	b=yvNAJs7pattqMovz2eh+Ynvrr2YrjTT6ANq9cfv6VXEGXcgqiNvFpcP3jdX+kvtMOagk
+	 zQi7DQBp3GvQrROmnY+EbfeeJj5EBS78blETh1UqlrEA+Thjos0gztouZyBkO+aoU7NO+
+	 83CRWQaVMcaP5CeaI+RQH+Ulqzv5+gOIIryYwKOJLpu1CVT0aZYDm6SQOU++ZRndmBwPH
+	 IZHEBmmoIRb5WcQfYtU4147yxtNDQh/wIsYYPU64jL3vmWTiEak8vFzlRmuoLI02zIAuF
+	 dbq5SSBPnTZamYaDbDu9F3nYV7lri5F2fTKNIC3im8d7Aml8xNpxrXPKLHVms+bbu1Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="I/7YhnRq";
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B86551F00936;
-	Tue, 15 Dec 2026 03:07:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797304023;
-	bh=18KkifjdaJmI6f9aYnGb3xV1fmV0znxIJFk7KryB2+0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=HzzLI95n/1dpYvCZeHPrrugu1Sb4DwU6CZAW8X96CWqFRa9eVYmBn140kPegJMuCA
-	 fgCuGCGbKN8aGN1/udyoe7FnfAabz3mcbXASIgMV1DcvU6CvIcBG+H/5OSMsdcvlWw
-	 wq+GwCMumhPrpPQ6S1jihlvMEfA+/BAmKMcRecCxmggDALMDXFAQz0LkZ4yBbHxr8E
-	 QTdmKT9+Wqp3BYPz5Xug9UGK44TTNSpiw+Ny22xejYdurz6446uFagRelDFL+a23ME
-	 7YzHUTgmTgN2VqX3bJJT3ItADomZm+3XbBbu87H9rjxL7mYZ9iQVqsxSNtDFPc3Iqu
-	 EJno5jAsDPe7A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4BBA553F4B;
-	Tue, 15 Dec 2026 03:07:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC9B1606A326;
+	Tue, 15 Dec 2026 03:21:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC9B1606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=I/7YhnRq
+Received: from pps.filterd (m0528005.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3IPf8483196;
+	Mon, 14 Dec 2026 19:21:17 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=1o4Ds2VXxpmfiW3XQRxr5XmCuFvz78qqO0B4S
+	Hh/Yc0=; b=I/7YhnRq5LU9+XuNW/pm15si0+KN5RXAPascdrUlvG7c/ZWFB1Qkk
+	HW7wPriREZwMC8fHgAaLf+bvlgNadg4R9mlwt1oCqm9vqE77AAGyyD3DxKY7tJKG
+	Gp/t1wsZWrdi5e6ersdLxG+55ckD8lcA3luehq4tcKkT4IkzdWVCs+DyeYVCzgir
+	H/ILG+RR5VF3BJOPGuxSrb/oWW4zuBzntfqozIc0GkzkVSs7RiQO1b1g0TzRAvWo
+	JcyPC9anpgP2bQBGJmXYa4gPtsqGhfj/J2qhvld/TK8nA8fboaqujAbHxK3CwthO
+	OQPSp/ndOBzoV6MJ6qqnc/H6zfHbfeRkA==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jhrqntskg-8
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Mon, 14 Dec 2026 19:21:17 -0800 (PST)
+Received: from localhost (2620:10d:c085:208::7cb7) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Tue, 15 Dec
+ 2026 03:21:16 +0000
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+Date: Mon, 14 Dec 2026 19:20:56 -0800
+Subject: [PATCH net-next v9 2/7] vsock: rename the vsock pernet operations
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -80,908 +70,135 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-tls-peek-rmem-v6-1-7fa5151a02c1@certik.com>
-X-B4-Tracking: v=1; b=H4sIAOeoIGsC/yWMQQ7CIBBFr9LM2kkKVRZexbgYYGrRFhqGGpOmd
- xd0+V7+fzsI58AC126HzO8gIcUK5tSBmyg+GIOvDLrXRml1wTILrswvzAsvOFryNNC5V2aA+lk
- zj+Hz690gcoH7X8pmn+xKK7WZJWG0maKbmhKOvqQ0Y/NwHF8jy+m9lgAAAA==
-X-Change-ID: 20261215-tls-peek-rmem-fbada3a40163
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Tue, 15 Dec 2026 02:41:18 +0000
-Subject: [PATCH net v6] tls: charge decrypted records held on rx_list to
- the socket
-To: netdev@vger.kernel.org
-Cc: John Fastabend <john.fastabend@gmail.com>, 
- Jakub Kicinski <kuba@kernel.org>, Sabrina Dubroca <sd@queasysnail.net>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
- Kuniyuki Iwashima <kuniyu@google.com>, Vakul Garg <vakul.garg@nxp.com>, 
- Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
- Matthieu Baerts <matttbe@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797302503; l=30013;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=TqpAAevjMNDfekIeu94Q7H78SYoK1L08Obinr4oo6bQ=;
- b=7m9m0HcxFPhON/z52NKwJThRsoLu6VL65eSWeE9RJQ+wSOClBczs3nS2rkJwPfNKRHg42MZdF
- F//rn3LTOjTAUEYx/Q0FiFMYaFGF0gDeZXKPLkZhsWyb/XlOIK5HU29
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
 Content-Transfer-Encoding: 7bit
+Message-ID: <20261214-vsock-guest-ns-v9-2-6b4dce2b822a@meta.com>
+References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+In-Reply-To: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+To: Stefano Garzarella <sgarzare@redhat.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>, Jonathan Corbet
+	<corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Stefan Hajnoczi
+	<stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        George Zhang
+	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+        Dmitry Torokhov
+	<dtor@vmware.com>,
+        Willem de Bruijn <willemb@google.com>,
+        Eric Dumazet
+	<edumazet@kernel.org>
+CC: <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <sargun@sargun.me>, <jlinbox@meta.com>,
+        Bobby Eshleman <bobbyeshleman@gmail.com>,
+        Bobby Eshleman
+	<bobbyeshleman@meta.com>
+X-Mailer: b4 0.14.3
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX7O2NDyKmW6ye
+ Qn5uiZ+z9+J6ko7yq3+PYVfrP2hCXEfp3bB0PDDP4iQpYZQuOYr6j0rFNr1n41lu7RugnqQP2re
+ tgq2dTTTTMpkVxWMnAjM5ZvPd+Lv0Ts=
+X-Authority-Analysis: v=2.4 cv=NedzRGD4 c=1 sm=1 tr=0 ts=6b20b22d cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=jCddH8ec0KUNCymVuxII:22 a=20KFwNOVAAAA:8
+ a=VabnemYjAAAA:8 a=-BBy4ptD6Xa2-Mryg3AA:9 a=QEXdDO2ut3YA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX2BWIlEyjCb7E
+ KNTwHDGANPctVGbIzkYYWFXwkp/LQoBFEut0EEFvwQJb0grSnKGU4J1OTHgVLDenAYnj9CKSDPc
+ EihMAczI4a13ZcmlRah1kgPZDRSle8r+X8qy3u2D3PeeoPiuap/rLXFWOhPvbJUzFdU1dpOEZZN
+ RdchsQqG66/6bH3ErZ33bUmpOJBXh7nCnn5d4KzQUaGdA/0Ss7cnXM0E30oUw7CRwWH6HJmW1yP
+ uPNq3IrgVOK7WqUQNXfjb/y/JO/aef1RI8zmML6cxBqwAILPseb7eJZKuDVQYfY/ZsUW8g5LA76
+ ylDoCgLXkOvGpki6bODYzNauAkBuxBXM7i+nJYAuegA7P1SE0UMLRip/ZPGNEOAmpbk8xOQ5X/x
+ EMkjTo2rKnF+75WpkIdiHs2N5Z055xH9kiYkE0MM6LVvisPQqADsXQBKigZPokkwqhwkGOz4cUy
+ Pk1HOhoDQaDHcsbyoKQ==
+X-Proofpoint-GUID: 1eBqOOxfm1FuBz0Q4nSkr4E_WSTen0mj
+X-Proofpoint-ORIG-GUID: 1eBqOOxfm1FuBz0Q4nSkr4E_WSTen0mj
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
 
-From: Dickson Wu <dickson.wu@certik.com>
+vsock_sysctl_ops and its two callbacks are named for the sysctl tables
+they register, but the init callback already does more than that: it
+also initialises the per-namespace vsock state through vsock_net_init().
 
-MSG_PEEK can leave decrypted records on rx_list after TLS has consumed
-their encrypted TCP skbs. The cleartext skbs have no socket owner, so the
-memory they hold is not charged to the socket, the TCP memory counters or
-the reader's memcg. A single peek with a large length keeps decrypting and
-pinning records while TCP reopens the window for more, which can drive a
-global OOM that kills processes in other cgroups.
+Rename them to vsock_pernet_ops, vsock_pernet_init and
+vsock_pernet_exit, so that later per-namespace work can be placed here
+too.
 
-Charge a newly decrypted skb to the socket when it is retained on rx_list.
-Reject a normal receive reservation if the retained rx_list truesize would
-cross sk_rcvbuf, even if sk_rmem_schedule() could charge more. Force one
-charge for the already decrypted record on failure, then stop decrypting.
-No normal retained-list charge crosses sk_rcvbuf; sk_rmem_alloc can be
-higher while TCP ciphertext is also queued. After a forced charge, peeks
-test the remaining retained-list budget and a one-record receive
-reservation, allowing a peek-only reader to consume queued ciphertext while
-the list has room. A blocking MSG_PEEK or MSG_PEEK | MSG_WAITALL can return
-short at the list bound while ciphertext remains queued. Consuming rx_list
-clears the forced marker.
+No functional change.
 
-If forcing that record would take the signed sk_rmem_alloc counter past
-INT_MAX, leave it as the one unowned retained exception. Retry charging an
-unowned list head or tail before any further marked peek and stop while it
-cannot be charged. The marked-peek probe also checks INT_MAX, so the socket
-counter never wraps from this charge path. This probe is not a guarantee:
-consuming TCP ciphertext can reclaim its forward allocation before the
-cleartext charge, which may still need the one forced charge.
-
-Synchronous readers that consume full records do not retain the cleartext
-skb. With async crypto, normally reserved records can be queued briefly
-before the same call drains them. Stop and drain when retained rx_list
-truesize reaches sk_rcvbuf, or return a short blocking read before sleeping
-if retained data remains and TCP's current or newly selected receive window
-is zero. The latter uses TCP's free-space and receive-MSS thresholds, which
-can close the window before sk_rmem_alloc reaches sk_rcvbuf. If a non-peek
-async record cannot be reserved, drain it without forcing and resume the
-read; charge it only if an error leaves it on rx_list. Account bytes copied
-before that retry so a later async error cannot hide them from the caller.
-Reclaim any speculative receive reservation still present on exit; TCP
-ciphertext consumption usually reclaims it earlier.
-
-A failed transient reservation stops decryption immediately, so only the
-newest list tail can be unowned at reader exit. Charge at most that one
-tail if an async error leaves it retained.
-
-Clear the forced marker when splice or read_sock frees the last list
-record, so a later partially retained record starts with fresh state.
-
-tls_sw_splice_read() and tls_sw_read_sock() can also put a newly decrypted
-record back at the head of rx_list after a partial read, so charge those
-insertions too. An skb that was charged when it was first retained keeps
-that charge when it is dequeued and requeued, and is not charged again.
-
-Send a TCP window update when charged rx_list memory is released. Without
-this, a reader can drain a peeked list and wait for a zero-window probe
-before the sender resumes. Export __tcp_cleanup_rbuf() for modular TLS so
-it can send this ACK without receive-queue dequeue bookkeeping.
-
-Export sk_forced_mem_schedule() so TLS built as a module can use it, and
-add splice, window-update and blocking-peek selftests for retained records.
-The window test drains only retained list bytes with a bounded read, then
-checks for a window update or newly ACKed data before decrypting another
-record.
-
-Fixes: 692d7b5d1f91 ("tls: Fix recvmsg() to be able to peek across multiple records")
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
+Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
 ---
-Changes in v6:
-- Address Sashiko's five findings on v4.
-- selftests: raise the requested SO_RCVBUF to 262144, size the seed
-  from the effective buffer and bound nonblocking setup sends.
-- selftests: wait for a fresh zero-window probe reply after backoff
-  two, then poll up to 500 ms for an open window or new ACKed data.
-  This avoids the debug-kernel timing failure reported by Matthieu Baerts.
-- v5: https://lore.kernel.org/r/20261211-tls-rxlist-rmem-v5-1-eae844a31dff@certik.com
+ net/vmw_vsock/af_vsock.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Changes in v5:
-- Wrap two lines to 80 columns. No functional change.
-- v4: https://lore.kernel.org/r/20261210-tls-rxlist-rmem-v4-1-444a3b8aec19@certik.com
-
-Changes in v4:
-- Address Sashiko's receive-buffer finding: reject a normal rx_list
-  charge that would cross sk_rcvbuf, allowing at most one forced record.
-- Guard the signed receive counter at INT_MAX; keep an unchargeable
-  record marked and retry either list end before another peek decrypts.
-- Address Sashiko's persistent-peek finding: recheck capacity and
-  reserve before decrypting after a forced peek; reclaim unused reserve.
-- Address Sashiko's async-reader finding: drain rx_list when its charge
-  reaches sk_rcvbuf instead of waiting for another encrypted record.
-- Address Sashiko's async-retry finding: fold decrypted bytes into
-  copied before retrying, so a later error preserves the first count.
-- Adapt peek_window_update to drain only retained bytes under a receive
-  timeout and check the advertised window before decrypting more data.
-- v3: https://lore.kernel.org/r/20261207-ktls-peek-v3b-v3-1-f66fecf64a8d@certik.com
-
-Changes in v3:
-- Address the AI review forwarded by Paolo Abeni: bound forced charges
-  across peeks, reopen the TCP window after freeing charged records,
-  and continue async non-peek reads after transient records drain.
-- Export __tcp_cleanup_rbuf() for modular TLS, charge at most the newest
-  unowned tail on async error, and clear the forced marker when splice
-  or read_sock empties the list.
-- Add the peek_window_update selftest.
-
-Changes in v2:
-- Also charge the records that tls_sw_splice_read() and
-  tls_sw_read_sock() put back at the head of rx_list. v1 charged only
-  the recvmsg insertions.
-- Don't charge an skb again when it is requeued with its charge.
-- Add a splice_requeue_rmem test to tools/testing/selftests/net/tls.c.
-
-v2: https://lore.kernel.org/r/20261128-ktls-peek-v2c-v2-1-93d0d386a693@certik.com
-v1: https://lore.kernel.org/r/20261127-ktls-peek-v1-1-244836f9f89e@certik.com
-
-Tested: net/main 548a0565220f, x86_64 UML with KASAN and debug.
-- CONFIG_TLS=y and =m built with W=1, PROVE_LOCKING, LOCKDEP,
-  DEBUG_ATOMIC_SLEEP, DEBUG_NET, DEBUG_VM and DEBUG_OBJECTS. The modular
-  kernel loaded tls.ko and passed both focused tests.
-- The full TLS selftest suite passed 992/992 with no skips. An explicit
-  kmemleak scan found only the two known UML make_uml_dir() allocations
-  also present on unpatched net/main.
-- peek_window_update passed 50/50 normal and 50/50 CPU-contended pinned
-  runs, plus 1/1 with guest rmem_max=131072.
-- The blocking-peek regression passed in the full suite and after the
-  no-ACK control; with the unchanged v5 kernel code it timed out and
-  failed.
-- With only TLS cleanup ACK calls removed, peek_window_update failed
-  0/1 with a zero sender window through the 500 ms post-drain poll.
-  Restoring the committed kernel made it pass 1/1.
-Not covered: TLS device offload, the async non-peek path, the in-kernel
-read_sock caller, a dedicated tcp_mem[2] limit run and the 2 GiB signed
-counter edge were not exercised in this UML run. The exact netdev CI
-debug configuration was unavailable; the tested options are listed above.
-
-This was found and the fix prepared with AI coding tools (OpenAI Codex
-agents, with review by Claude). I went over the analysis, the review
-and the patch before signing off.
-
-
- include/net/tls.h                 |   2 +
- net/ipv4/tcp.c                    |   2 +
- net/tls/tls_sw.c                  | 204 ++++++++++++++++++++--
- tools/testing/selftests/net/tls.c | 280 ++++++++++++++++++++++++++++++
- 4 files changed, 473 insertions(+), 15 deletions(-)
-
-diff --git a/include/net/tls.h b/include/net/tls.h
-index 0b001b8ab1..0a7d303fb1 100644
---- a/include/net/tls.h
-+++ b/include/net/tls.h
-@@ -132,12 +132,14 @@ struct tls_sw_context_rx {
- 	struct crypto_aead *aead_recv;
- 	struct crypto_wait async_wait;
- 	struct sk_buff_head rx_list;	/* list of decrypted 'data' records */
-+	u32 rx_list_rmem;
- 	void (*saved_data_ready)(struct sock *sk);
- 
- 	u8 reader_present;
- 	u8 async_capable:1;
- 	u8 zc_capable:1;
- 	u8 reader_contended:1;
-+	u8 rx_list_forced:1;
- 	bool key_update_pending;
- 	u8 empty_run;
- 
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 80de376a9d..c970a22913 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -925,6 +925,7 @@ void sk_forced_mem_schedule(struct sock *sk, int size)
- 
- 	sk_memory_allocated_add(sk, amt);
+diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+index 6c9195a146a4..9c84085e83b4 100644
+--- a/net/vmw_vsock/af_vsock.c
++++ b/net/vmw_vsock/af_vsock.c
+@@ -3119,7 +3119,7 @@ static void vsock_net_init(struct net *net)
+ 	net->vsock.g2h_fallback = 1;
  }
-+EXPORT_SYMBOL_GPL(sk_forced_mem_schedule);
  
- struct sk_buff *tcp_stream_alloc_skb(struct sock *sk, gfp_t gfp,
- 				     bool force_schedule)
-@@ -1615,6 +1616,7 @@ void __tcp_cleanup_rbuf(struct sock *sk, int copied)
- 		tcp_send_ack(sk);
- 	}
- }
-+EXPORT_SYMBOL_GPL(__tcp_cleanup_rbuf);
- 
- void tcp_cleanup_rbuf(struct sock *sk, int copied)
+-static __net_init int vsock_sysctl_init_net(struct net *net)
++static __net_init int vsock_pernet_init(struct net *net)
  {
-diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
-index 5f02d03a2d..daa4f9c9c8 100644
---- a/net/tls/tls_sw.c
-+++ b/net/tls/tls_sw.c
-@@ -1668,7 +1668,7 @@ static void tls_rx_rec_done(struct tls_sw_context_rx *ctx)
-  * true. Further, the records are removed from the rx_list if it is not a peek
-  * case and the record has been consumed completely.
-  */
--static int process_rx_list(struct tls_sw_context_rx *ctx,
-+static int process_rx_list(struct sock *sk, struct tls_sw_context_rx *ctx,
- 			   struct msghdr *msg,
- 			   u8 *control,
- 			   size_t skip,
-@@ -1679,6 +1679,7 @@ static int process_rx_list(struct tls_sw_context_rx *ctx,
- 	struct sk_buff *skb = skb_peek(&ctx->rx_list);
- 	struct tls_msg *tlm;
- 	ssize_t copied = 0;
-+	bool freed = false;
- 	int err;
+ 	vsock_net_init(net);
  
- 	while (skip && skb) {
-@@ -1737,6 +1738,9 @@ static int process_rx_list(struct tls_sw_context_rx *ctx,
- 
- 		if (!is_peek) {
- 			__skb_unlink(skb, &ctx->rx_list);
-+			if (skb->sk)
-+				ctx->rx_list_rmem -= skb->truesize;
-+			freed |= !!skb->sk;
- 			consume_skb(skb);
- 		}
- 
-@@ -1745,6 +1749,8 @@ static int process_rx_list(struct tls_sw_context_rx *ctx,
- 	err = 0;
- 
- out:
-+	if (freed)
-+		__tcp_cleanup_rbuf(sk, 1);
- 	return copied ? : err;
- more:
- 	if (more)
-@@ -1840,6 +1846,107 @@ static void tls_rx_reader_unlock(struct sock *sk, struct tls_sw_context_rx *ctx)
- 	release_sock(sk);
+@@ -3129,14 +3129,14 @@ static __net_init int vsock_sysctl_init_net(struct net *net)
+ 	return 0;
  }
  
-+static bool tls_rx_list_charge(struct sock *sk, struct tls_sw_context_rx *ctx,
-+			       struct sk_buff *skb, bool retain)
-+{
-+	unsigned int rmem, rcvbuf, size;
-+	bool failed, overflow;
-+
-+	if (skb->sk)
-+		return false;
-+
-+	rmem = atomic_read(&sk->sk_rmem_alloc);
-+	rcvbuf = READ_ONCE(sk->sk_rcvbuf);
-+	size = skb->truesize;
-+	overflow = size > INT_MAX || rmem > INT_MAX - size;
-+	failed = overflow || ctx->rx_list_rmem >= rcvbuf ||
-+		 size > rcvbuf - ctx->rx_list_rmem ||
-+		 !sk_rmem_schedule(sk, skb, size);
-+	if (failed) {
-+		if (retain) {
-+			ctx->rx_list_forced = 1;
-+			if (overflow)
-+				return true;
-+			sk_forced_mem_schedule(sk, size);
-+		} else {
-+			return true;
-+		}
-+	}
-+	skb_set_owner_r(skb, sk);
-+	return failed;
-+}
-+
-+static bool tls_rx_list_add(struct sock *sk, struct tls_sw_context_rx *ctx,
-+			    struct sk_buff *skb, bool head, bool retain)
-+{
-+	bool failed = tls_rx_list_charge(sk, ctx, skb, retain);
-+
-+	if (head)
-+		__skb_queue_head(&ctx->rx_list, skb);
-+	else
-+		__skb_queue_tail(&ctx->rx_list, skb);
-+	if (skb->sk)
-+		ctx->rx_list_rmem += skb->truesize;
-+
-+	return failed;
-+}
-+
-+static bool tls_rx_list_charge_queued(struct sock *sk,
-+				      struct tls_sw_context_rx *ctx,
-+				      struct sk_buff *skb)
-+{
-+	bool failed = tls_rx_list_charge(sk, ctx, skb, true);
-+
-+	if (skb->sk)
-+		ctx->rx_list_rmem += skb->truesize;
-+	return failed;
-+}
-+
-+static struct sk_buff *tls_rx_list_dequeue(struct tls_sw_context_rx *ctx)
-+{
-+	struct sk_buff *skb = __skb_dequeue(&ctx->rx_list);
-+
-+	if (skb && skb->sk)
-+		ctx->rx_list_rmem -= skb->truesize;
-+	return skb;
-+}
-+
-+static void tls_rx_list_charge_tail(struct sock *sk,
-+				    struct tls_sw_context_rx *ctx)
-+{
-+	struct sk_buff *skb = skb_peek_tail(&ctx->rx_list);
-+
-+	if (skb && !skb->sk)
-+		tls_rx_list_charge_queued(sk, ctx, skb);
-+}
-+
-+static bool tls_rx_window_stalled(struct sock *sk,
-+				  struct tls_sw_context_rx *ctx)
-+{
-+	int allowed_space = tcp_full_space(sk);
-+	int full_space = min_t(int, tcp_sk(sk)->window_clamp,
-+			       allowed_space);
-+	int free_space = tcp_space(sk);
-+	int mss = min(inet_csk(sk)->icsk_ack.rcv_mss, full_space);
-+
-+	return !skb_queue_empty(&ctx->rx_list) &&
-+	       (!tcp_receive_window(tcp_sk(sk)) || full_space <= 0 ||
-+		(free_space < (full_space >> 1) &&
-+		 (free_space < (allowed_space >> 4) || free_space < mss)));
-+}
-+
-+static void tls_rx_list_free(struct sock *sk, struct tls_sw_context_rx *ctx,
-+			     struct sk_buff *skb)
-+{
-+	bool charged = !!skb->sk;
-+
-+	consume_skb(skb);
-+	if (charged)
-+		__tcp_cleanup_rbuf(sk, 1);
-+	if (skb_queue_empty(&ctx->rx_list))
-+		ctx->rx_list_forced = 0;
-+}
-+
- int tls_sw_recvmsg(struct sock *sk,
- 		   struct msghdr *msg,
- 		   size_t len,
-@@ -1861,6 +1968,7 @@ int tls_sw_recvmsg(struct sock *sk,
- 	bool is_peek = flags & MSG_PEEK;
- 	bool rx_more = false;
- 	bool released = true;
-+	bool async_retry = false;
- 	bool zc_capable;
- 
- 	if (unlikely(flags & MSG_ERRQUEUE))
-@@ -1876,12 +1984,15 @@ int tls_sw_recvmsg(struct sock *sk,
- 		goto end;
- 
- 	/* Process pending decrypted records. It must be non-zero-copy */
--	err = process_rx_list(ctx, msg, &control, 0, len, is_peek, &rx_more);
-+	err = process_rx_list(sk, ctx, msg, &control, 0, len, is_peek,
-+			      &rx_more);
- 	if (err < 0)
- 		goto end;
- 
- 	/* process_rx_list() will set @control if it processed any records */
- 	copied = err;
-+	if (skb_queue_empty(&ctx->rx_list))
-+		ctx->rx_list_forced = 0;
- 	if (len <= copied || rx_more ||
- 	    (control && control != TLS_RECORD_TYPE_DATA))
- 		goto end;
-@@ -1891,10 +2002,17 @@ int tls_sw_recvmsg(struct sock *sk,
- 
- 	zc_capable = !is_kvec && !is_peek && ctx->zc_capable;
- 	decrypted = 0;
-+recv_again:
- 	while (len && (decrypted + copied < target || tls_strp_msg_ready(ctx))) {
- 		struct tls_decrypt_arg darg;
- 		int to_decrypt, chunk;
- 
-+		if (decrypted + copied && !tls_strp_msg_ready(ctx) &&
-+		    tls_rx_window_stalled(sk, ctx)) {
-+			async_retry = async && !is_peek;
-+			goto recv_end;
-+		}
-+
- 		err = tls_rx_rec_wait(sk, flags & MSG_DONTWAIT,
- 				      released, !!(decrypted + copied));
- 		if (err <= 0)
-@@ -1904,6 +2022,36 @@ int tls_sw_recvmsg(struct sock *sk,
- 
- 		rxm = strp_msg(tls_strp_msg(ctx));
- 		tlm = tls_msg(tls_strp_msg(ctx));
-+		if (is_peek && ctx->rx_list_forced) {
-+			struct sk_buff *head = skb_peek(&ctx->rx_list);
-+			struct sk_buff *tail = skb_peek_tail(&ctx->rx_list);
-+			unsigned int reserve, rmem, rcvbuf;
-+
-+			if (head && !head->sk) {
-+				tls_rx_list_charge_queued(sk, ctx, head);
-+				if (!head->sk)
-+					goto recv_end;
-+			}
-+			if (tail && !tail->sk) {
-+				tls_rx_list_charge_queued(sk, ctx, tail);
-+				if (!tail->sk)
-+					goto recv_end;
-+			}
-+
-+			reserve = SKB_TRUESIZE(0) + PAGE_SIZE +
-+				  PAGE_ALIGN(rxm->full_len);
-+			if (ctx->strp.copy_mode)
-+				reserve = max(reserve,
-+					      tls_strp_msg(ctx)->truesize);
-+			rmem = atomic_read(&sk->sk_rmem_alloc);
-+			rcvbuf = READ_ONCE(sk->sk_rcvbuf);
-+
-+			if (ctx->rx_list_rmem >= rcvbuf ||
-+			    reserve > rcvbuf - ctx->rx_list_rmem ||
-+			    reserve > INT_MAX || rmem > INT_MAX - reserve ||
-+			    !__sk_rmem_schedule(sk, reserve, false))
-+				goto recv_end;
-+		}
- 
- 		to_decrypt = rxm->full_len - prot->overhead_size;
- 
-@@ -1937,7 +2085,7 @@ int tls_sw_recvmsg(struct sock *sk,
- 			DEBUG_NET_WARN_ON_ONCE(darg.zc);
- 			tls_rx_rec_done(ctx);
- put_on_rx_list_err:
--			__skb_queue_tail(&ctx->rx_list, darg.skb);
-+			tls_rx_list_add(sk, ctx, darg.skb, false, true);
- 			goto recv_end;
- 		}
- 
-@@ -1967,7 +2115,18 @@ int tls_sw_recvmsg(struct sock *sk,
- put_on_rx_list:
- 				decrypted += chunk;
- 				len -= chunk;
--				__skb_queue_tail(&ctx->rx_list, skb);
-+				if (tls_rx_list_add(sk, ctx, skb, false,
-+						    !async || is_peek)) {
-+					async_retry = async && !is_peek;
-+					goto recv_end;
-+				}
-+				if (ctx->rx_list_rmem >=
-+				    READ_ONCE(sk->sk_rcvbuf) ||
-+				    (!tls_strp_msg_ready(ctx) &&
-+				     tls_rx_window_stalled(sk, ctx))) {
-+					async_retry = async && !is_peek;
-+					goto recv_end;
-+				}
- 				if (unlikely(control != TLS_RECORD_TYPE_DATA))
- 					break;
- 				continue;
-@@ -2021,19 +2180,34 @@ int tls_sw_recvmsg(struct sock *sk,
- 
- 		/* Drain records from the rx_list & copy if required */
- 		if (is_peek)
--			err = process_rx_list(ctx, msg, &control, copied + peeked,
-+			err = process_rx_list(sk, ctx, msg, &control,
-+					      copied + peeked,
- 					      decrypted - peeked, is_peek, NULL);
- 		else
--			err = process_rx_list(ctx, msg, &control, 0,
-+			err = process_rx_list(sk, ctx, msg, &control, 0,
- 					      async_copy_bytes, is_peek, NULL);
- 
- 		/* we could have copied less than we wanted, and possibly nothing */
- 		decrypted += max(err, 0) - async_copy_bytes;
-+		if (async_retry && err >= 0 && len &&
-+		    decrypted + copied < target &&
-+		    skb_queue_empty(&ctx->rx_list)) {
-+			copied += decrypted;
-+			decrypted = 0;
-+			async_retry = false;
-+			async = false;
-+			async_copy_bytes = 0;
-+			goto recv_again;
-+		}
- 	}
- 
- 	copied += decrypted;
- 
- end:
-+	sk_mem_reclaim(sk);
-+	tls_rx_list_charge_tail(sk, ctx);
-+	if (skb_queue_empty(&ctx->rx_list))
-+		ctx->rx_list_forced = 0;
- 	tls_rx_reader_unlock(sk, ctx);
- 	return copied ? : err;
- }
-@@ -2067,7 +2241,7 @@ ssize_t tls_sw_splice_read(struct socket *sock,  loff_t *ppos,
- 
- 	for (;;) {
- 		if (!skb_queue_empty(&ctx->rx_list)) {
--			skb = __skb_dequeue(&ctx->rx_list);
-+			skb = tls_rx_list_dequeue(ctx);
- 		} else {
- 			struct tls_decrypt_arg darg;
- 
-@@ -2098,7 +2272,7 @@ ssize_t tls_sw_splice_read(struct socket *sock,  loff_t *ppos,
- 		if (rxm->full_len)
- 			break;
- 
--		consume_skb(skb);
-+		tls_rx_list_free(sk, ctx, skb);
- 	}
- 
- 	chunk = min_t(unsigned int, rxm->full_len, len);
-@@ -2112,14 +2286,14 @@ ssize_t tls_sw_splice_read(struct socket *sock,  loff_t *ppos,
- 		goto splice_requeue;
- 	}
- 
--	consume_skb(skb);
-+	tls_rx_list_free(sk, ctx, skb);
- 
- splice_read_end:
- 	tls_rx_reader_unlock(sk, ctx);
- 	return copied ? : err;
- 
- splice_requeue:
--	__skb_queue_head(&ctx->rx_list, skb);
-+	tls_rx_list_add(sk, ctx, skb, true, true);
- 	goto splice_read_end;
- }
- 
-@@ -2156,7 +2330,7 @@ int tls_sw_read_sock(struct sock *sk, read_descriptor_t *desc,
- 	decrypted = 0;
- 	while (desc->count) {
- 		if (!skb_queue_empty(&ctx->rx_list)) {
--			skb = __skb_dequeue(&ctx->rx_list);
-+			skb = tls_rx_list_dequeue(ctx);
- 			rxm = strp_msg(skb);
- 			tlm = tls_msg(skb);
- 		} else {
-@@ -2196,7 +2370,7 @@ int tls_sw_read_sock(struct sock *sk, read_descriptor_t *desc,
- 		 * here instead.
- 		 */
- 		if (rxm->full_len == 0) {
--			consume_skb(skb);
-+			tls_rx_list_free(sk, ctx, skb);
- 			continue;
- 		}
- 
-@@ -2210,9 +2384,9 @@ int tls_sw_read_sock(struct sock *sk, read_descriptor_t *desc,
- 		if (used < rxm->full_len) {
- 			rxm->offset += used;
- 			rxm->full_len -= used;
--			__skb_queue_head(&ctx->rx_list, skb);
-+			tls_rx_list_add(sk, ctx, skb, true, true);
- 		} else {
--			consume_skb(skb);
-+			tls_rx_list_free(sk, ctx, skb);
- 		}
- 	}
- 
-@@ -2221,7 +2395,7 @@ int tls_sw_read_sock(struct sock *sk, read_descriptor_t *desc,
- 	return copied ? : err;
- 
- read_sock_requeue:
--	__skb_queue_head(&ctx->rx_list, skb);
-+	tls_rx_list_add(sk, ctx, skb, true, true);
- 	goto read_sock_end;
- }
- 
-diff --git a/tools/testing/selftests/net/tls.c b/tools/testing/selftests/net/tls.c
-index 59e403b5f1..aea50c5f13 100644
---- a/tools/testing/selftests/net/tls.c
-+++ b/tools/testing/selftests/net/tls.c
-@@ -9,17 +9,20 @@
- #include <poll.h>
- #include <stdio.h>
- #include <stdlib.h>
-+#include <time.h>
- #include <unistd.h>
- 
- #include <linux/tls.h>
- #include <linux/tcp.h>
- #include <linux/socket.h>
-+#include <linux/sock_diag.h>
- 
- #include <sys/epoll.h>
- #include <sys/types.h>
- #include <sys/sendfile.h>
- #include <sys/socket.h>
- #include <sys/stat.h>
-+#include <sys/wait.h>
- 
- #include "kselftest_harness.h"
- 
-@@ -109,6 +112,24 @@ static void memrnd(void *s, size_t n)
- 		*byte++ = rand();
- }
- 
-+static __u32 get_rmem(struct __test_metadata *_metadata, int fd)
-+{
-+	__u32 meminfo[SK_MEMINFO_VARS] = {};
-+	socklen_t len = sizeof(meminfo);
-+
-+	EXPECT_EQ(getsockopt(fd, SOL_SOCKET, SO_MEMINFO, meminfo, &len), 0);
-+	return meminfo[SK_MEMINFO_RMEM_ALLOC];
-+}
-+
-+static long long monotonic_ms(void)
-+{
-+	struct timespec ts;
-+
-+	if (clock_gettime(CLOCK_MONOTONIC, &ts))
-+		return -1;
-+	return (long long)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
-+}
-+
- static void ulp_sock_pair(struct __test_metadata *_metadata,
- 			  int *fd, int *cfd, bool *notls)
+-static __net_exit void vsock_sysctl_exit_net(struct net *net)
++static __net_exit void vsock_pernet_exit(struct net *net)
  {
-@@ -889,6 +910,265 @@ TEST_F(tls, splice_to_pipe)
- 	EXPECT_EQ(memcmp(mem_send, mem_recv, send_len), 0);
+ 	vsock_sysctl_unregister(net);
  }
  
-+TEST_F(tls, splice_requeue_rmem)
-+{
-+	__u32 rmem_before, rmem_first, rmem_second;
-+	int send_len = TLS_PAYLOAD_MAX_LEN;
-+	char mem_send[TLS_PAYLOAD_MAX_LEN];
-+	char mem_recv[TLS_PAYLOAD_MAX_LEN];
-+	int p[2];
-+
-+	if (self->notls)
-+		SKIP(return, "no TLS support");
-+
-+	memrnd(mem_send, sizeof(mem_send));
-+	ASSERT_GE(pipe(p), 0);
-+	rmem_before = get_rmem(_metadata, self->cfd);
-+
-+	ASSERT_EQ(send(self->fd, mem_send, send_len, 0), send_len);
-+	ASSERT_EQ(splice(self->cfd, NULL, p[1], NULL, 1, 0), 1);
-+	ASSERT_EQ(read(p[0], mem_recv, 1), 1);
-+	rmem_first = get_rmem(_metadata, self->cfd);
-+	EXPECT_GE(rmem_first, rmem_before + send_len);
-+
-+	ASSERT_EQ(splice(self->cfd, NULL, p[1], NULL, 1, 0), 1);
-+	ASSERT_EQ(read(p[0], mem_recv + 1, 1), 1);
-+	rmem_second = get_rmem(_metadata, self->cfd);
-+	TH_LOG("rmem before=%u first=%u second=%u",
-+	       rmem_before, rmem_first, rmem_second);
-+	EXPECT_EQ(rmem_second, rmem_first);
-+
-+	ASSERT_EQ(recv(self->cfd, mem_recv + 2, send_len - 2, MSG_WAITALL),
-+		  send_len - 2);
-+	EXPECT_EQ(memcmp(mem_send, mem_recv, send_len), 0);
-+	EXPECT_EQ(get_rmem(_metadata, self->cfd), rmem_before);
-+
-+	close(p[0]);
-+	close(p[1]);
-+}
-+
-+TEST_F(tls, peek_window_update)
-+{
-+	char send_buf[TLS_PAYLOAD_MAX_LEN] = {};
-+	char peek_buf[512 * 1024];
-+	struct tcp_info info = {};
-+	struct timeval tv = { .tv_sec = 2 };
-+	__u32 rmem_before, rmem_after;
-+	__u64 acked_before, acked_limit;
-+	socklen_t info_len, rcvbuf_len;
-+	ssize_t peeked = -1, sent;
-+	long long started, setup_deadline, post_started, post_deadline;
-+	int rcvbuf = 262144, seed_records, i, ready = 0, success = 0;
-+
-+	if (self->notls)
-+		SKIP(return, "no TLS support");
-+
-+	started = monotonic_ms();
-+	ASSERT_GE(started, 0);
-+	setup_deadline = started + 15000;
-+	ASSERT_EQ(setsockopt(self->cfd, SOL_SOCKET, SO_RCVBUF,
-+			     &rcvbuf, sizeof(rcvbuf)), 0);
-+	ASSERT_EQ(setsockopt(self->cfd, SOL_SOCKET, SO_RCVTIMEO,
-+			     &tv, sizeof(tv)), 0);
-+	rcvbuf_len = sizeof(rcvbuf);
-+	ASSERT_EQ(getsockopt(self->cfd, SOL_SOCKET, SO_RCVBUF,
-+			     &rcvbuf, &rcvbuf_len), 0);
-+	seed_records = rcvbuf / (4 * sizeof(send_buf));
-+	if (!seed_records)
-+		SKIP(return, "receive buffer too small for window test");
-+	if (seed_records > 8)
-+		seed_records = 8;
-+	for (i = 0; i < seed_records; i++) {
-+		size_t offset = 0;
-+
-+		while (offset < sizeof(send_buf)) {
-+			sent = send(self->fd, send_buf + offset,
-+				    sizeof(send_buf) - offset, MSG_DONTWAIT);
-+			if (sent > 0) {
-+				offset += sent;
-+				continue;
-+			}
-+			ASSERT_EQ(sent, -1);
-+			ASSERT_EQ(errno, EAGAIN);
-+			ASSERT_LT(monotonic_ms(), setup_deadline);
-+			usleep(1000);
-+		}
-+	}
-+	ASSERT_EQ(recv(self->cfd, peek_buf,
-+		       seed_records * sizeof(send_buf), MSG_PEEK | MSG_WAITALL),
-+		  (ssize_t)(seed_records * sizeof(send_buf)));
-+	for (; i < 32; i++) {
-+		sent = send(self->fd, send_buf, sizeof(send_buf),
-+			    MSG_DONTWAIT);
-+		if (sent < 0 && errno == EAGAIN)
-+			break;
-+		ASSERT_GT(sent, 0);
-+	}
-+	while (monotonic_ms() < setup_deadline) {
-+		peeked = recv(self->cfd, peek_buf, sizeof(peek_buf) - 1,
-+			      MSG_PEEK | MSG_DONTWAIT);
-+		info_len = sizeof(info);
-+		ASSERT_EQ(getsockopt(self->fd, IPPROTO_TCP, TCP_INFO,
-+				     &info, &info_len), 0);
-+		if (peeked > 0 && !info.tcpi_snd_wnd &&
-+		    info.tcpi_backoff >= 2 && !info.tcpi_probes &&
-+		    info.tcpi_last_ack_recv <= 100 &&
-+		    info.tcpi_notsent_bytes) {
-+			ready = 1;
-+			break;
-+		}
-+		usleep(1000);
-+	}
-+	TH_LOG("seed=%zd wnd=%u bo=%u pr=%u age=%u ns=%u t=%lldms",
-+	       peeked, info.tcpi_snd_wnd, info.tcpi_backoff,
-+	       info.tcpi_probes, info.tcpi_last_ack_recv,
-+	       info.tcpi_notsent_bytes, monotonic_ms() - started);
-+	ASSERT_EQ(ready, 1);
-+	ASSERT_GT(peeked, 0);
-+	acked_before = info.tcpi_bytes_acked;
-+	acked_limit = acked_before +
-+		      (__u64)info.tcpi_unacked * info.tcpi_snd_mss;
-+	rmem_before = get_rmem(_metadata, self->cfd);
-+	ASSERT_GE(rmem_before, sizeof(send_buf));
-+	ASSERT_EQ(recv(self->cfd, peek_buf, peeked, MSG_WAITALL), peeked);
-+	rmem_after = get_rmem(_metadata, self->cfd);
-+	post_started = monotonic_ms();
-+	post_deadline = post_started + 500;
-+	while (monotonic_ms() < post_deadline) {
-+		info_len = sizeof(info);
-+		ASSERT_EQ(getsockopt(self->fd, IPPROTO_TCP, TCP_INFO,
-+				     &info, &info_len), 0);
-+		if (monotonic_ms() >= post_deadline)
-+			break;
-+		if (info.tcpi_snd_wnd ||
-+		    info.tcpi_bytes_acked > acked_limit) {
-+			success = 1;
-+			break;
-+		}
-+		usleep(1000);
-+	}
-+	TH_LOG("peek=%zd mem=%u/%u wnd=%u ack=%llu lim=%llu",
-+	       peeked, rmem_before, rmem_after, info.tcpi_snd_wnd,
-+	       (unsigned long long)(info.tcpi_bytes_acked - acked_before),
-+	       (unsigned long long)(acked_limit - acked_before));
-+	TH_LOG("wall=%lld ms post=%lld ms",
-+	       monotonic_ms() - started, monotonic_ms() - post_started);
-+	EXPECT_EQ(success, 1);
-+}
-+
-+TEST(tls_peek_blocking_window)
-+{
-+	const char *path = "/proc/sys/net/ipv4/tcp_shrink_window";
-+	const int records = 160;
-+	const int total = records * TLS_PAYLOAD_MAX_LEN;
-+	struct timeval tv = { .tv_sec = 2 };
-+	struct tcp_info info = {};
-+	char send_buf[TLS_PAYLOAD_MAX_LEN] = {};
-+	char *peek_buf;
-+	socklen_t len;
-+	long long started, elapsed;
-+	ssize_t peeked = -1;
-+	FILE *file;
-+	pid_t child;
-+	struct tls_crypto_info_keys keys;
-+	bool notls;
-+	int fd, cfd;
-+	int prior, written, close_err, rcvbuf = 1 << 20, status = 0;
-+
-+	tls_crypto_info_init(TLS_1_2_VERSION, TLS_CIPHER_AES_GCM_128,
-+			     &keys, 0);
-+	ulp_sock_pair(_metadata, &fd, &cfd, &notls);
-+	if (notls)
-+		SKIP(return, "no TLS support");
-+	ASSERT_EQ(setsockopt(fd, SOL_TLS, TLS_TX, &keys, keys.len), 0);
-+	ASSERT_EQ(setsockopt(cfd, SOL_TLS, TLS_RX, &keys, keys.len), 0);
-+
-+	peek_buf = malloc(total);
-+	ASSERT_NE(peek_buf, NULL);
-+	ASSERT_EQ(setsockopt(cfd, SOL_SOCKET, SO_RCVBUF,
-+			     &rcvbuf, sizeof(rcvbuf)), 0);
-+	ASSERT_EQ(setsockopt(cfd, SOL_SOCKET, SO_RCVTIMEO,
-+			     &tv, sizeof(tv)), 0);
-+	len = sizeof(rcvbuf);
-+	ASSERT_EQ(getsockopt(cfd, SOL_SOCKET, SO_RCVBUF,
-+			     &rcvbuf, &len), 0);
-+	if (rcvbuf < 2 << 20) {
-+		free(peek_buf);
-+		SKIP(return, "receive buffer limit below 2 MiB");
-+	}
-+	file = fopen(path, "r");
-+	if (!file) {
-+		free(peek_buf);
-+		SKIP(return, "TCP window shrink sysctl unavailable");
-+	}
-+	if (fscanf(file, "%d", &prior) != 1) {
-+		fclose(file);
-+		free(peek_buf);
-+		SKIP(return, "cannot read TCP window shrink sysctl");
-+	}
-+	fclose(file);
-+	file = fopen(path, "w");
-+	if (!file) {
-+		free(peek_buf);
-+		SKIP(return, "TCP window shrink sysctl is read only");
-+	}
-+	written = fprintf(file, "1\n");
-+	close_err = fclose(file);
-+	if (written != 2 || close_err) {
-+		free(peek_buf);
-+		SKIP(return, "cannot enable TCP window shrink");
-+	}
-+
-+	child = fork();
-+	EXPECT_GE(child, 0);
-+	if (child < 0)
-+		goto restore;
-+	if (!child) {
-+		int i;
-+
-+		close(cfd);
-+		for (i = 0; i < records; i++) {
-+			if (send(fd, send_buf, sizeof(send_buf),
-+				 MSG_DONTWAIT) != sizeof(send_buf))
-+				_exit(1);
-+			usleep(1000);
-+		}
-+		_exit(0);
-+	}
-+	started = monotonic_ms();
-+	peeked = recv(cfd, peek_buf, total, MSG_PEEK | MSG_WAITALL);
-+	elapsed = monotonic_ms() - started;
-+	EXPECT_EQ(waitpid(child, &status, 0), child);
-+	EXPECT_TRUE(WIFEXITED(status));
-+	if (WIFEXITED(status))
-+		EXPECT_EQ(WEXITSTATUS(status), 0);
-+	len = sizeof(info);
-+	EXPECT_EQ(getsockopt(fd, IPPROTO_TCP, TCP_INFO,
-+			     &info, &len), 0);
-+	TH_LOG("peek=%zd elapsed=%lld rmem=%u rcvbuf=%d wnd=%u ns=%u",
-+	       peeked, elapsed, get_rmem(_metadata, cfd), rcvbuf,
-+	       info.tcpi_snd_wnd, info.tcpi_notsent_bytes);
-+	EXPECT_GT(peeked, 0);
-+	EXPECT_LT(peeked, total);
-+	EXPECT_LT(elapsed, 1500);
-+	EXPECT_LT(get_rmem(_metadata, cfd), (__u32)rcvbuf);
-+	EXPECT_EQ(info.tcpi_snd_wnd, 0);
-+	EXPECT_GE(info.tcpi_notsent_bytes, TLS_PAYLOAD_MAX_LEN);
-+
-+restore:
-+	file = fopen(path, "w");
-+	EXPECT_NE(file, NULL);
-+	if (file) {
-+		written = fprintf(file, "%d\n", prior);
-+		close_err = fclose(file);
-+		EXPECT_GT(written, 0);
-+		EXPECT_EQ(close_err, 0);
-+	}
-+	free(peek_buf);
-+	close(cfd);
-+	close(fd);
-+}
-+
- /* The socket's O_NONBLOCK governs the record wait, as on a plain TCP
-  * socket, even without SPLICE_F_NONBLOCK.
-  */
+-static struct pernet_operations vsock_sysctl_ops = {
+-	.init = vsock_sysctl_init_net,
+-	.exit = vsock_sysctl_exit_net,
++static struct pernet_operations vsock_pernet_ops = {
++	.init = vsock_pernet_init,
++	.exit = vsock_pernet_exit,
+ };
+ 
+ static int __init vsock_init(void)
+@@ -3166,7 +3166,7 @@ static int __init vsock_init(void)
+ 		goto err_unregister_proto;
+ 	}
+ 
+-	if (register_pernet_subsys(&vsock_sysctl_ops)) {
++	if (register_pernet_subsys(&vsock_pernet_ops)) {
+ 		err = -ENOMEM;
+ 		goto err_unregister_sock;
+ 	}
+@@ -3190,7 +3190,7 @@ static void __exit vsock_exit(void)
+ 	misc_deregister(&vsock_device);
+ 	sock_unregister(AF_VSOCK);
+ 	proto_unregister(&vsock_proto);
+-	unregister_pernet_subsys(&vsock_sysctl_ops);
++	unregister_pernet_subsys(&vsock_pernet_ops);
+ }
+ 
+ const struct vsock_transport *vsock_core_get_transport(struct vsock_sock *vsk)
+
 -- 
-2.43.0
-
+2.53.1-Meta
 
