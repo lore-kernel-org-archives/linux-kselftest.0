@@ -1,79 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797352122;
-	b=s79qtFo5+nogartLxdHaZYjfmw0NERLsrQgq47xNmZa5XWkivxCVFbyDrqE4d/gP1Qo9
-	 iElWm5Peo7LqlxQQxKTz46YM/Da4ikb3YNj0KhLwz6HOKjw2fxK4JHBdHpFU4lnWKiH/x
-	 XfsELrG70eCbP74VilaNBjLlukUy7MZXXRGa4rb1iHVtf0EFz4j4BphgXDunD177SC2T4
-	 iHGselzxJJ3SbXP4cs+r65hExn5m46vMBzu+6HeODX8eoUs8HXFzRRH4FeX7I5I27ilY1
-	 68sNfUpQVloAEeukcT8uyTUAjwBBxwrHmejInqCrVXJHKp8AKI2kCEhnaMHAMH/HvLw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352122;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VOQROfzDNME5vhRxkLYIbgVHKKFb3NTm/tXBdvPgeYk=;
-	b=Nr5f0t2d/zBFeAKaDOMLllR5MjdlYA4LwZm5SIGvzRvDmy/q8ncVnFAOoqol6m5sG/5L
-	 qKgM0mL95lxGnC7tu2tct3MfWy5Aa/ti748Gvr38brX85XWwrFyOcCG4zLCcuJleAEl20
-	 TcVnmJHvmU/XdFw3rc4ieL4cYfHVV5ZXFRPJEZ7ChOIAoFlAXIBn3xWilX1Z9obNjPnGF
-	 mfk9Fzc6qIuS19U0rdpzGzopac+d4dZWcrfY834YP2cs/YjurP1SwW9zYCDuS+y5GoNti
-	 Rs4G3UMrmhL/Hu6Ms6rl7uhOFxqReYlepmRcQ1Lw/tWieW8G/cyPQgHc2YpBW/5yWyg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkbF0wxP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EACA606A336;
-	Tue, 15 Dec 2026 16:28:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkbF0wxP
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797352122;
-	b=G8ERXsufFanKmdT/Xlimefsxu7MMMY7+3R8VmKoEy4awnCq214BabTmABdmO3qvjaiwj
-	 rGQ0B3pK7bcg6y5FHYILBZ6eNieXLQlVuyrakmH3J6TYtuapYrUxn/N99vdtjs5W3FxAG
-	 358sjoSRBeQORomP8dC9EVQydwzT8NgV4r6jbWYMXQBd0pdl7UzvflCDeYDA7eHJpM+NU
-	 eGYL8ptcvpnmPllMCkU/Hligv9sEANJybxSdJPUzeuteR1UH4/+2XPU6/zVR5rB58SsV1
-	 GsfLtzSMimI5a1BzMKkeqk74buR1N/SMBckrmNuSU7UdqmpO4Sp5itmjHWR/otb2PHQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797352122;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VOQROfzDNME5vhRxkLYIbgVHKKFb3NTm/tXBdvPgeYk=;
-	b=vs2icFVlSt5xYtQjdICXluJ51dEibm/fzGC1gDK8z+pi8j6PSd/HRQ1Pv9xNno5UA45U
-	 jY/SOrMZJ/gBbFQ4r+gn91dlhB3ZvJgWEGwGB1jFi00W7JqVKtHa1lG/IAnxZEf7cOmvm
-	 /uqjbtZy6ZzUX/qkIZJgHAeoNTVOVCDvZIWmAOzh1AjZ+kZ9ZliqdU00G2hPfYrwCJcid
-	 0DOFa6mj7z9cPvhRyPXrhy6TDRYvD8C1bJIPGAVDHWTH/TmLdeegTrSNMcKJ6BNG0aLu4
-	 6zq6LtaOq63GqewTwjy2xIVtHOntdFQuS1DaN+WhP+ZCg5CF55zZf3NgWWGs7+v54fg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797352234;
+	b=JOo2SI8a17OjHgmHKPe45M1biNqHEoS/ocKamoEViPQT6avoKuCtg/+HWnqTQqglDlvM
+	 ten7fkIatavcq1zxoXdz96DuhM5tII0tMNH6hyKbaAFKO0ZxAT0nA8bpURt7KaeqeGzr7
+	 P3xDsGWwLJn8NlsORgQpzFE8BpT0PbIkC4xELDyL13u2jAN4DZkJ46G3lW0ayy3k8VZYy
+	 fxPZebpxpAH/x5sEtS77+RV/w6XiLlkddRqjzgKKJixJFPQTa8Sy7xJkzK9XLcgfFiWUe
+	 sXcDROEgXosmy96otSF8sI5+L899fwcOjcjI5I0gCK36vRk31EPsPY94osupauR7atA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352234;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=fN3sl/tHQ8miF0uDFy2sHaHsPUoigzlOkbCcZFTb2dg=;
+	b=tIUtaKh6ghZaehvnsduRKRg4Pk/QEpOj244KoJYzKpm9ke72Can3Niy5UNDBrOy1Xw2l
+	 9U2xv4wXYIVNz8gZdU1EwonqGqQKgx7m3xVzWosOnyQlbT3PomKUL5EWBk5oB3B/m6+XL
+	 TJfMBM5DqWxAm0mJ22QfqLXo7U6NYzuB7Iw/GhrX260aTS+xeDmjWPNIIKolFiXlj/UMm
+	 +GKB1/CWl4j9rY3PwN+G0gCgZ+uFC+eLaAMl5KI0uTvWCO7xZhFdGoo4pPTNCWaqs8jWx
+	 ZbJxh1hmucRdgP146AsZLcYxgx086su02UKFdzX1sJ2HXE4FA64xNVeza59L3kYkB2A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=QN+6dcy7;
+	arc=none smtp.remote-ip=195.10.208.62
+Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 66EAC1F01566;
-	Tue, 15 Dec 2026 16:28:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797352122;
-	bh=VOQROfzDNME5vhRxkLYIbgVHKKFb3NTm/tXBdvPgeYk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SkbF0wxP7qfT4jP+ljKj6xlEdXyOtK2qeort4vkhFLWUCghwJz7xB+kqQ2wX4hdm9
-	 m9HirbM9kUSiXLG4E4FKOI/SvnIrI79rsBkbrSOzGWbT23RX0qHpc0J7vgm/XZmWwq
-	 jUjt+li2leXdkuRtcEucjpLWen+iQPDnBFSNw4d3AflWmLO/YJTJWUrLlnH+mUB9Hj
-	 VAbS91KVXPtzEpr5LXUfnJhbylOwXbCSQOTy+BSYQ7rp1JiACwOyYt8HSi/IcaicIb
-	 u6keb5ZeQI6pzVK85adwl+9aeGrmhDmqgYyXlxYd6LXMh4LuIQ01/qBwkH33fu2rr7
-	 8wNi8NbFT0KmQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E888B5426D;
-	Tue, 15 Dec 2026 16:28:40 +0000 (UTC)
-From: Raffaele Tranfaglia via B4 Relay <devnull+raffaele.tranfaglia.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 17:28:39 +0100
-Subject: [PATCH 2/2] KVM: arm64: selftests: Test ITS base address retry
- after a full MMIO bus
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B44606A31F;
+	Tue, 15 Dec 2026 16:30:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02B44606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=QN+6dcy7
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jpjFq2MBbzKnXr;
+	Tue, 15 Dec 2026 17:30:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797352223;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fN3sl/tHQ8miF0uDFy2sHaHsPUoigzlOkbCcZFTb2dg=;
+	b=QN+6dcy7ORa44q1HK5z1ZMzVw8NZCDm0ZVu4rx1ABHHGjzwDOqzVLxYg0bmlF9EysKTCJf
+	/NL/83Tz4Vg3wmCjToqEr+YELlnd+CgKgcR8EKLhNojkX4061DVHXW/pj0q0hxZzyj82xJ
+	BHKHFfP4DGhPX8BbF6N3l660UAFMlhnSmiOeaIYmy/sfTu2BREElh6rYI7kxMiG5OQNTro
+	bOGx2evkrPNh/ei72MKE/6o/Kz7OxD2yJxMJGsqH2bsaiVSl7Wp/wue2cF85cfIOMUhyWi
+	emsXyZ83s++SFNAbSAAMSDJZnm9hDFh1ABpqa4AnEvSuj+Dzcj3D2N7AVMHHuQ==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: Sabrina Dubroca <sd@queasysnail.net>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Antonio Quartulli <antonio@mandelbit.com>
+Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when policies are removed
+Date: Tue, 15 Dec 2026 17:30:10 +0100
+Message-ID: <20261215163012.1029849-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <ayFWqb2CbFa7azzv@krikkit>
+References: <cover.1796810617.git.ralf@mandelbit.com> <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com> <ayFWqb2CbFa7azzv@krikkit>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,139 +86,68 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-vgic-its-iodev-rollback-v1-2-ebc0e005e306@gmail.com>
-References: <20261215-vgic-its-iodev-rollback-v1-0-ebc0e005e306@gmail.com>
-In-Reply-To: <20261215-vgic-its-iodev-rollback-v1-0-ebc0e005e306@gmail.com>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, Eric Auger <eric.auger@redhat.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, 
- Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
- kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797352119; l=3367;
- i=raffaele.tranfaglia@gmail.com; s=20261011; h=from:subject:message-id;
- bh=jH/crbrJaGVBYjOL7MssB7ASUxn8xeolNbo1r21XXjg=;
- b=YjjV7u9gTE0V5Devg/xgW9EojPl9W7wrghk+ZfvwJmhY21fmh9nM8S2hOPQBJs0u+GNwuHaZS
- eqv3kWEEQVkDx37a00ComrDwEjHmhUOMHj9rtt0WUFaibOtsofeynWc
-X-Developer-Key: i=raffaele.tranfaglia@gmail.com; a=ed25519;
- pk=mweuSGNM6vguCTdqa+aiHwMXdgk70suj2wolzCp6XGM=
-X-Endpoint-Received: by B4 Relay for raffaele.tranfaglia@gmail.com/20261011
- with auth_id=1160
-X-Original-From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
-Reply-To: raffaele.tranfaglia@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jpjFq2MBbzKnXr
 
-From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+Hi Sabrina,
 
-Fill the MMIO bus with coalesced MMIO zones, which count towards its
-device limit, so that setting the ITS base address fails with -ENOSPC.
-Check that the failed address is not kept, then free one zone and check
-that the base address can be set.
+On Tue, 15 Dec 2026 16:03:05 +0100, Sabrina Dubroca <sd@queasysnail.net> wrote:
+> 2026-12-09, 11:37:52 +0100, Ralf Lici wrote:
+> > @@ -1695,6 +1711,7 @@ xfrm_policy_bysel_ctx(struct net *net, const struct xfrm_mark *mark, u32 if_id,
+> >  				return pol;
+> >  			}
+> >  			__xfrm_policy_unlink(pol, dir);
+> > +			xfrm_policy_bump_rt_genid(net, pol->family);
+>
+> Depending on developers to add this every time they unlink a policy is
+> pretty fragile. We can't simply move it inside __xfrm_policy_unlink
+> (at least not in its current form), but we at least need something to
+> prevent us from re-introducing the bug because "oops I forgot" (yeah,
+> sashiko would probably catch it, but ¯\_(ツ)_/¯).
 
-Without the fix, the address read back after the failure is the one
-that could not be registered.
+Agreed, I tried to keep the patch contained initially (given this is a
+bugfix) but it grew with revisions and now the unlink+bump pattern is
+indeed a hidden contract and is also duplicated all around.
 
-Signed-off-by: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
----
- tools/testing/selftests/kvm/arm64/vgic_init.c | 68 +++++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
+> It can be in a separate patch, but then there's a 50/50 chance that it
+> never gets done.
 
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_init.c b/tools/testing/selftests/kvm/arm64/vgic_init.c
-index 5a30f3cb039b..9db51d6c870a 100644
---- a/tools/testing/selftests/kvm/arm64/vgic_init.c
-+++ b/tools/testing/selftests/kvm/arm64/vgic_init.c
-@@ -774,6 +774,73 @@ static void test_v3_its_region(void)
- 	vm_gic_destroy(&v);
- }
- 
-+#define ITS_RETRY_BASE		0x400000
-+#define ITS_RETRY_ZONES_BASE	0x10000000
-+#define ITS_RETRY_ZONE_SIZE	8
-+#define ITS_RETRY_MAX_ZONES	2000
-+
-+static int its_retry_add_zone(struct kvm_vm *vm, int i)
-+{
-+	struct kvm_coalesced_mmio_zone zone = {
-+		.addr = ITS_RETRY_ZONES_BASE + i * ITS_RETRY_ZONE_SIZE,
-+		.size = ITS_RETRY_ZONE_SIZE,
-+	};
-+
-+	return __vm_ioctl(vm, KVM_REGISTER_COALESCED_MMIO, &zone);
-+}
-+
-+/*
-+ * Coalesced MMIO zones count towards the limit of devices on the MMIO bus.
-+ * Fill the bus with them so that registering the ITS frame fails, then free
-+ * one zone and check that the ITS base address can be set.
-+ */
-+static void test_v3_its_region_retry(void)
-+{
-+	struct kvm_vcpu *vcpus[NR_VCPUS];
-+	struct vm_gic v;
-+	int its_fd, ret, i;
-+	u64 addr;
-+
-+	v = vm_gic_create_with_vcpus(KVM_DEV_TYPE_ARM_VGIC_V3, NR_VCPUS,
-+				     guest_code, vcpus);
-+	its_fd = kvm_create_device(v.vm, KVM_DEV_TYPE_ARM_VGIC_ITS);
-+
-+	for (i = 0; i < ITS_RETRY_MAX_ZONES; i++) {
-+		ret = its_retry_add_zone(v.vm, i);
-+		if (ret)
-+			break;
-+	}
-+	TEST_ASSERT(i && ret && errno == ENOSPC,
-+		    "fill the MMIO bus with coalesced MMIO zones");
-+
-+	addr = ITS_RETRY_BASE;
-+	ret = __kvm_device_attr_set(its_fd, KVM_DEV_ARM_VGIC_GRP_ADDR,
-+				    KVM_VGIC_ITS_ADDR_TYPE, &addr);
-+	TEST_ASSERT(ret && errno == ENOSPC,
-+		    "register ITS region on a full MMIO bus");
-+
-+	kvm_device_attr_get(its_fd, KVM_DEV_ARM_VGIC_GRP_ADDR,
-+			    KVM_VGIC_ITS_ADDR_TYPE, &addr);
-+	TEST_ASSERT(addr != ITS_RETRY_BASE,
-+		    "ITS base kept after a failed registration");
-+
-+	kvm_vm_unregister_coalesced_io(v.vm, ITS_RETRY_ZONES_BASE,
-+				       ITS_RETRY_ZONE_SIZE, false);
-+
-+	addr = ITS_RETRY_BASE;
-+	ret = __kvm_device_attr_set(its_fd, KVM_DEV_ARM_VGIC_GRP_ADDR,
-+				    KVM_VGIC_ITS_ADDR_TYPE, &addr);
-+	TEST_ASSERT(!ret, "retry ITS region after freeing a zone, errno = %d",
-+		    errno);
-+
-+	kvm_device_attr_get(its_fd, KVM_DEV_ARM_VGIC_GRP_ADDR,
-+			    KVM_VGIC_ITS_ADDR_TYPE, &addr);
-+	TEST_ASSERT_EQ(addr, ITS_RETRY_BASE);
-+
-+	close(its_fd);
-+	vm_gic_destroy(&v);
-+}
-+
- static void test_v3_nassgicap(void)
- {
- 	struct kvm_vcpu *vcpus[NR_VCPUS];
-@@ -1083,6 +1150,7 @@ void run_tests(u32 gic_dev_type)
- 		test_v3_last_bit_single_rdist();
- 		test_v3_redist_ipa_range_check_at_vcpu_run();
- 		test_v3_its_region();
-+		test_v3_its_region_retry();
- 		test_v3_sysregs();
- 		test_v3_nassgicap();
- 	}
+Sure, this also lets me address some of Sashiko's findings.
+
+So for v5 my plan is: __xfrm_policy_unlink itself advances the
+generation when it unlinks an output policy, as only output policies
+decide which routes get cached. The IPv4 bump is a plain atomic
+increment, so it stays inline, and the IPv6 one always goes through the
+work item, which can be queued under the policy lock and from the timer.
+Insert does the same for the policy it links. The callers in process
+context then flush the work after dropping the lock, so that IPv6 routes
+are still invalidated by the time they return.
+
+Nicolas, with that, there is nothing left for a caller to choose, so I'd
+rather not add the bool. A caller that forgets to flush the work only
+delays the invalidation until the work runs, as for the timer, instead
+of losing it. I'll state this in the __xfrm_policy_unlink's kdoc.
+
+This also keeps the FIB walk out of xfrm_policy_lock, as Sashiko
+suggested on this version.
+
+> > @@ -4318,6 +4352,10 @@ static void __net_exit xfrm_net_pre_exit(struct net *net)
+> >  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_SUB, false);
+> >  #endif
+> >  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_MAIN, false);
+> > +	/* Before IPv6 goes away. A policy deleted by its timer before the
+>
+> I'm not sure what "before IPv6 goes away" means, and why we should
+> care here. It's pretty obvious that we need to disable the work when
+> we kill the netns, but this comment is just confusing.
+
+The work walks the IPv6 FIB, which is freed by IPv6's pernet exit, hence
+disabling the work in pre_exit. But I agree the comment doesn't help so
+I'll drop it.
+
+Thanks for the review!
 
 -- 
-2.56.0
-
-
+Ralf Lici
+Mandelbit Srl
