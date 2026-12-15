@@ -1,82 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377039;
-	b=qCofnwZ2q3xdanL65C3RBCzH/ZlDOypfsO/eGQZozx8gVNkonEGcFfXMYLt+TpJr/kOS
-	 a+xIJFbl4p2i6H+obslM2pEzXJ6jcGTwVzHovzUWjJ7m48mmXNl4WmF+XuZQCd2PjoskW
-	 XMc0gV0bFTVC6HM4H1Gdb0TluQ/xKpEEoGQstAYd6XjOcxCdUAMHPf2aWdQEHKDSPt23g
-	 pZu5alh22ok+7BJhiNCLIWbgveMIIntFBKfu1VoqTMfd315qEwNZ7osmcRm9hJmJ/YBLe
-	 ZaFtXRQorzmB0ZA7a/tyqfKQuveZsBsL6/gsoGYtosyQrLi3Zs7DEt+qoEV9wjKTLBQ==
+	t=1797377191;
+	b=oU99jT68CaJAdmud88J55/y1QKLfkyfCAyueY5144L4w6oZTFYM2a0r3LvFYNprJeS0I
+	 HPRtqAW/vToZUrVrd1/2VUgU6lKSpm/XD0yCRZtqO0W7k9uK4LiDMX0FdrWX782GU2HDU
+	 uDhHfBYvnLMUhB9IfTB8QOf3OUmDMjthXxDHVn55ZR4oB+d9lDlQUYDLqebua1ne6JKuN
+	 O4Ri7PVCO+jSw/hTI0uafzSlSbFx2dm1mElIe4Onz5yT7rraWY/oXBhWsa55x6wcCdTs7
+	 NZHqjavV1Q6Fjwgv/FCXEj5R38mHB0WC+wmN6O/MayS+gDYL3njr+ONoN1UI93CFACg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377039;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version;
-	bh=2QOSFe1witWG6lkfnAgFTSaGlz+iZvHrUb1kuDK6iHc=;
-	b=PxEZgDRRFEBcttBCDn5TmnHJL/ROKE+MxnNfD4x8cZ4mRwnvRDtDFy9/SfnRW/K8T1IN
-	 eSZc7CXOx1tq6jACKs5zrPHYEZ3zJJU4du+L6SfJGv/BNBfDZH/r7pKIhOsLGaBAwlKgD
-	 sdIFrx/mbH9DnZZNX5+ksqZqCYhq2D67x1bDS6tzlVIqciNxANLgghzZ4ut2dOTWDk42r
-	 cqelu4Rc9fhDCcnhqgu/hrrCLqQ6tDcGeoWx5a+VCy+KMVpSgI3vEdjDiohEMGX/hML7Q
-	 rpRhQwSTKOPcsBiRXfvYtlkPuCj5mIQF4dF02KJzYZL8Xs0FqqVFs8ABiijM+rD/ieA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377191;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=pJYBEfCrn1K6QLYYlaqAXwRC3BwpunE2JJaSDz6qPy4=;
+	b=E5SnzGSNCKVMDISDQcMgWMMcgAA2xUbYyXrrA0SD1VSb4GufH7grk7Wv0VLa8IOLEuDf
+	 Lg8Mi3rfgAMyrc5bMRApO6Y3vvDdyXI6eTmYSq7wx/3w/5j9AEblkkKQGNfKOoLP28hx0
+	 n3pVXMdqYe7KePMTPxkJSjGxaTD4RTaMl+Q9neoS90SINwgR6kJSriqxnJam+sJcbOZYK
+	 u12g6sShDLIhMRrJ7Cav+on+YkgvGwQtrLhc6v248Jvbzipc69gFjmjenaeyU/lVvbdOK
+	 9UAhpn3ZeFJzqGIL3QtN9KwpEPlpZtUtwgjC5b/Fq8DpDGQD49fPtPE/5C45zTOuEgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=S5bRdpmq;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRLJv3kW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0004606A31F;
-	Tue, 15 Dec 2026 23:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0004606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA981606A31D;
+	Tue, 15 Dec 2026 23:26:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=S5bRdpmq
-Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFLFx3K2404474;
-	Tue, 15 Dec 2026 15:23:48 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=2QOSFe1witW
-	G6lkfnAgFTSaGlz+iZvHrUb1kuDK6iHc=; b=S5bRdpmq47+dOhAAP/qX2o16MFq
-	nQxfSwyqL63hxmVQlK6RVZ2gWUnAK1JzlxPojqtPL9GFDOutIvCbuaIuxWxMmdq2
-	PUG+Xoo+fu0Dxw+/HgskjZpmSQPKA6ojsCfwY26DrT9k9w07uQhgSkffMfFNmzZA
-	Xv9cfMCmLQ26kJRUBarEGsOLyuzhA8gCbNqy/pdVHTdFi6aW74HlZ93GHTWkapgv
-	5lIFzY3WWtaP2k1fTiL6wh6WpiRaAYr1+BWrr+Tp73xgiv7LQvsAqx1EplOpneCi
-	URmGxPAbRYiH/ZeyBGEnse+ZgVxda5quqoMi4IWBqg9Q3rqTn09NGeuA8vg==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh2f2df5n-6
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Tue, 15 Dec 2026 15:23:48 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1b::2d) by mail.thefacebook.com
- (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Tue, 15 Dec
- 2026 23:23:48 +0000
-Date: Tue, 15 Dec 2026 15:23:46 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Willem de Bruijn
-	<willemb@google.com>,
-        Simon Horman <horms@kernel.org>,
-        "Michael S. Tsirkin"
-	<mst@redhat.com>, Shuah Khan <shuah@kernel.org>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH net 2/4] selftests/vsock: parametrize
- __test_loopback_two_netns()
-Message-ID: <ayHMAvpJCRwXP2Sb@devvm29614.prn0.facebook.com>
-References: <20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co>
- <20261215-vsock-ns-loopback-seqpack-v1-2-c9a98e4aeb34@rbox.co>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRLJv3kW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98E6C1F00936;
+	Tue, 15 Dec 2026 23:26:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797377190;
+	bh=pJYBEfCrn1K6QLYYlaqAXwRC3BwpunE2JJaSDz6qPy4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HRLJv3kWGMZ7D395v3GqgR32+XfSYWMuhqaf9thpijDvbez9G8u+fj0GjuLASlpkb
+	 mzYahvpDAZZlI/34ij28TiREpTPfJpAVmNphRAKRVn4mX+P1fZDR3EShp8vdMC75Ha
+	 jGnyiZbd+cg1A/GC65wOeKChBVuSZPGU4A1dHMhU3Crk0ztz3ba++o65SPy1uHbLpZ
+	 5PNtbOS5J5R3OLI/KidsdJX1IWM0rVFP24/Esc3UF838CYNOWz0rLnTuMqH98nW2nr
+	 gDSROVe5RRqKFLKdoPo781rK73qvKqhTOoj6Kg1h5F+F7qrwhmSheAKQXXbIRtFTcV
+	 48Sqo2roYXM0g==
+Date: Tue, 15 Dec 2026 23:26:16 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Will Deacon <will@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Shuah Khan <shuah@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	kernel-team@android.com, Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org, Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH v2 00/11] kselftest/arm64: Add coverage of interactions
+ with KVM to fp-stress
+Message-ID: <5ac51c6f-9bde-453a-9858-60e85dfb1150@sirena.org.uk>
+References: <20261105-arm64-fp-stress-kvm-v2-0-81a5172468f0@kernel.org>
+ <179710104258.2795047.9674963313956268958.b4-ty@kernel.org>
+ <6b0178c3-f455-4417-bf55-2a225c7c8788@sirena.org.uk>
+ <20261215202100.1264462-1-fuad.tabba@linux.dev>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -86,95 +66,75 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="vgljfRiV/EPgk8xq"
 Content-Disposition: inline
-In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-2-c9a98e4aeb34@rbox.co>
-X-Proofpoint-ORIG-GUID: I898mwUMtsVmW5bb-R1nWa9qghdR3vHK
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5MyBTYWx0ZWRfX5wTGSW1axryO
- J7MN7Sekqm5HlClV6GkYwAL3CyZrZpFgxqtlyymF9NQ1frQtgGp7QhT7FJJVKjoWcbI9oE/hIvI
- ASFJkYqzYEZrCY18X2Ccw/cA1DYk6Ss=
-X-Authority-Analysis: v=2.4 cv=Yp6a1IYX c=1 sm=1 tr=0 ts=6b21cc04 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=8elwO82fXORLTBIkMd32:22 a=VabnemYjAAAA:8
- a=_qM4B4zHKbt1hJF8iqgA:9 a=CjuIK1q_8ugA:10 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-GUID: I898mwUMtsVmW5bb-R1nWa9qghdR3vHK
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5MyBTYWx0ZWRfX777EYivvbv63
- fy8SNSWXijggqnqQ7S4J2a+3nhBCx8EqiwdEL7M0OHmEWF314Y0O5yMCesms79hcHIyQmZmvxmo
- xrOgtewiaCOk+IwZtt8tdOL/2CdoaVYOiVD/EGVhn0eigTplI6XMh271ateOV9Wr0Mmr80m0Ux4
- Snn7mn1dPgzKiEWPlCJyLx5a3zcbvtkB8OpM+zPj+c8NtD27+nFrtxPnkj1XHgmrlba4QHrrDyY
- F0HB+9/U+fpUwvHc00hn7bxCFjCwDOJWDfdQVDpn768IBL0clPiihKyhNB+d5Et77JTWIeKLzSu
- hBp29VWLPFcPZl+1DZ14u1fXn9RbW1CIeFap3sXmez40oP5p2wxneNGohWaYVwGTAVReWFdoQww
- kEwVPMrHjmBfsFXAoh6CGqROR2slE1huSftGrujDRE7ZDpxvkCuGV+UVB3k1d67zOrIBkZ/5+B4
- vWxdvnBrycL7sJ6OnbQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
+In-Reply-To: <20261215202100.1264462-1-fuad.tabba@linux.dev>
+X-Cookie: Slow day.  Practice crawling.
 
-On Tue, Dec 15, 2026 at 04:58:49PM +0100, Michal Luczaj wrote:
-> Run socat with a caller-supplied socket type rather than the default
-> SOCK_STREAM.
-> 
-> Signed-off-by: Michal Luczaj <mhal@rbox.co>
-> ---
->  tools/testing/selftests/vsock/vmtest.sh | 21 ++++++++++++++++++---
->  1 file changed, 18 insertions(+), 3 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-> index e92a5a81539a..cc7e34f721b1 100755
-> --- a/tools/testing/selftests/vsock/vmtest.sh
-> +++ b/tools/testing/selftests/vsock/vmtest.sh
-> @@ -1114,9 +1114,10 @@ test_ns_diff_local_vm_connect_to_local_host_fails() {
->  	return "${KSFT_FAIL}"
->  }
->  
-> -__test_loopback_two_netns() {
-> +__test_loopback_two_netns_sotype() {
->  	local ns0=$1
->  	local ns1=$2
-> +	local sotype=$3
->  	local port=12345
->  	local result
->  	local pid
-> @@ -1126,12 +1127,16 @@ __test_loopback_two_netns() {
->  	log_host "Launching socat in ns ${ns1}"
->  	outfile=$(mktemp)
->  
-> -	ip netns exec "${ns1}" socat VSOCK-LISTEN:"${port}" STDOUT > "${outfile}" 2>/dev/null &
-> +	ip netns exec "${ns1}" \
-> +		socat VSOCK-LISTEN:"${port},socktype=${sotype}" STDOUT \
-> +		> "${outfile}" 2>/dev/null &
->  	pid=$!
->  	host_wait_for_listener "${ns1}" "${port}" "vsock"
->  
->  	log_host "Launching socat in ns ${ns0}"
-> -	echo TEST | ip netns exec "${ns0}" socat STDIN VSOCK-CONNECT:1:"${port}" 2>/dev/null
-> +	echo TEST | ip netns exec "${ns0}" \
-> +		socat STDIN VSOCK-CONNECT:1:"${port},socktype=${sotype}" \
-> +		2>/dev/null
->  	terminate_pids "${pid}"
->  
->  	result=$(cat "${outfile}")
-> @@ -1144,6 +1149,16 @@ __test_loopback_two_netns() {
->  	return 1
->  }
->  
-> +__test_loopback_two_netns() {
-> +	local -r SOCK_STREAM=1
-> +	local rc0
-> +
-> +	__test_loopback_two_netns_sotype "$@" "$SOCK_STREAM"
-> +	rc0=$?
-> +
-> +	return "$rc0"
-> +}
-> +
->  test_ns_diff_global_to_local_loopback_local_fails() {
->  	init_namespaces
->  
-> 
-> -- 
-> 2.56.1
-> 
 
-Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
+--vgljfRiV/EPgk8xq
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+On Tue, Dec 15, 2026 at 08:21:00PM +0000, Fuad Tabba wrote:
+> On Mon, 14 Dec 2026 01:50:20 +0000, Mark Brown <broonie@kernel.org> wrote:
+> > On Sun, Dec 13, 2026 at 01:22:37PM +0000, Will Deacon wrote:
+> >
+> > > I think kvm already has selftests with a harness for running guest code,
+
+> > I did consider this, and did actually try that way a while back.  In
+> > general my experience with selftests referencing code from other
+> > selftest suites has been that it's a relatively frequent source of
+> > breakage, the typical pattern is that the tree being referenced will
+
+> I tried porting fp-stress-vmm to the KVM selftest library, with the
+> magic of AI, to see what it would involve. I think the library is the
+> better place for it, but it's not straightforward, as Mark noted. Other
+> suites can't build against the library, since it doesn't have an
+> equivalent of libcgroup.mk, so fp-stress would have to run a binary
+> built under kvm/.
+
+Yeah, that sounds about what I was seeing - it's not impossible but it's
+a bunch of work, most of which is in the build system, and the result
+has clunkiness that it's hard to get excited about unless you do even
+more work.
+
+There's a project here with kselftests providing libraries in general I
+think, this should be easier than it is.  I do have a backlog of half
+done kselftest build cleanup stuff I need to get round to, but that's
+all for more basic issues.
+
+> In this series, the duplication already isn't free. The IPA size is one
+> place where the two differ (see my reply to patch 8). If other suites
+> could build against the library, moving the VMM to it should be easy
+> (famous last words).
+
+Having done it it's definitely not free, my thinking was that the cost
+was pretty much all up front, once it's there anything that breaks it
+would most likely be an ABI break or extremely shiny new architecture
+that's a lot more invasibe.  As a VMM it's pretty dumb so if there is a
+generic enough library it should be able to fit, it was the getting to a
+library in an ergonomic fashion bit.
+
+> FWIW, I tested this series on QEMU (VHE, NV and pKVM hosts) and on an
+> Apple M4 (pKVM).
+
+Thanks!
+
+--vgljfRiV/EPgk8xq
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmshzJgACgkQJNaLcl1U
+h9BaCAf+MMwT7CMroTymYy6TTQvju/VTKn87q8UcLW0SeahP2hU1DQfugEgooEPU
+Lk1DAjlA2wBPBBsL1v3Khb/UxNmzNZ44wk0m9yLwLXZqtKTfaMGZWDZp69NxyM6D
+pTcheGInbSKi+MjSb0O5AxFWiTBtYSkQlZCos6rqqzXiaBk9l5h92+zc+cAn3dPa
+c1s6veujd+RMwJMQD5BnoOycSqgu23DWbzc5cj7SQGSeHxeYcVa0pX4sBc0H4Wy+
+6ewfmDdEHfslNO0grxegIDm39L0KZABnJgdSvBpCOA6Blaui6v7SzKqn0umlkjKg
+eF9suVWL+/BI5ws8igHDhgKF2ustcQ==
+=d9gt
+-----END PGP SIGNATURE-----
+
+--vgljfRiV/EPgk8xq--
