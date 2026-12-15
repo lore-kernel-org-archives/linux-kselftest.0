@@ -1,74 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797298530;
-	b=hIZDqlXwTIDMfV4ZhOok+mnrOAl+utev/qe5gC/nm9NIxhqKqG+FsP8fp6IlxPe7KLEo
-	 2BrTUMoh4aU4ZtIQkF1axuBJPqM+DYIOvpdt9lms5Kt3XtQ1OC4DS9HCiDSjythZWSZWE
-	 wFwUT6tIlGzXqYH0mHYLFj2Z8FQkmHmF6Zxkwioly9EkMa0kV7/5xJWZfOD7xbxCalp5T
-	 vSD588BVQniWn4JANb6ollDGNtinCriiMIoW2OWpCFCN0H90mVksUmpNWKZeGz5mhem3M
-	 ymCJMGxkFo+K5PBBwtWfSj6FTihmxcEyC38cvendGYcfsKYXcBfDpaLp7iU1xZzwfyw==
+	t=1797299341;
+	b=mbclJnVx/Uaoeag3QjPAzVfgZoR3ZUCZQUBN0g6QZF87qK3cEwLoHHw3Iu5CmhhPOWAS
+	 CeEV/i2dys/YWVOsqS4QXc3k+jV3L6pFUSI8w+pX8ImFk2Mdfafeg4lFDuTsIFroOGT1X
+	 42I+Mj23tkJeKN4uodKfDhWxXGChAMcigXay061LkOER1+Oybq+2HQqD0I84eoNJNYTn6
+	 HYl/5/EKjSfQGSfhXgCkX7w4AhI+IcoOlGP2othmYDuIy6eGdDegAVN73nONClxTtmGzy
+	 8ZK6fsb1/ncAe9rhB2f/UsDSnJKhg/1YrrH4XBSubs+nDHneJchRP7BujvLOeowB8fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298530;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=L4HDhx0+YYkJ8qdrh7g1FEqU7PZApD9vCyiSjaR7dkE=;
-	b=zDLOwEtrbPNuUDTtAgGkul4ONqbCl1UNPN+zNB6DQuadiynb+ccQCE2AarUgphMrqiCH
-	 SU55PoMT/onfhWT/VXwc3oCzy9TssBuGaOlFDRrO+/l6BP4YwdltjjL2Hdd5EGirLAjbg
-	 5B30FwrFhmmgLdzUyB9GAzu5wgxlaHG+Jv6Xpb6PLTWXQg3kaz+nRtO7SymDjjO1qE7Lw
-	 L+ygLK0uAs9V6PudJbYblOA17oPoWZIVlyEKAoK7HK+U8AuCO0GQ0UPL0wcTW4eqjAKof
-	 djJJrm5SVhOA04+/1DyjPkEj6zWBn4AGRX862qe6hupgr67+gQyiZ77VEusBqY3e4pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797299341;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=yauXEJsfr1CyRLyRa+1CSaZjETeGtEA2RwaPL8+mo6A=;
+	b=LHAXjSji5SoUmgP+QFCeJtjRmmFGwlkX2AWRcPF4dL6hCtaTB0EX1bjvbuDKsfysA0oC
+	 1pKpmM5yc+SDdyiovtUAoO++omvU6zNU51KP7+IEdNEx3YEl9IcIcnwQSUzDH+tMpqSXu
+	 Ag+e3oVmdc+lHCOqomgDrT48qR9pv0f7NII3uOg85XF3p41T/fwPqDACnfzlPHdvJeNjW
+	 Ww9LrzRumx3VLLK2SdTgGla1uX9n2VCdx1xiWlXZr5lzfaYMWMrGoUNMsm/Tf+lB9UPXu
+	 QGnwu1oEB2ZOsOaP5OMbf6SKS3ynbZL8/ZKYznZiSK6+twiUjnfX5hL/bG4O5cAzhJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JdIsDXzk;
-	arc=none smtp.remote-ip=209.85.222.199
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcXv9m0D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD274606A31F
-	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 01:35:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD274606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7590606A337;
+	Tue, 15 Dec 2026 01:49:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JdIsDXzk
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-949b0d3232fso43621185a.1
-        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 17:35:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797298528; x=1797903328; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L4HDhx0+YYkJ8qdrh7g1FEqU7PZApD9vCyiSjaR7dkE=;
-        b=JdIsDXzkMxPv6yl1ysLFYdkbkJ6jCCZOBr0RMMfV7okMImGZBgW+E90ko/ZDxXjx6Z
-         G0L8JUgtGeXJiChEwLa/OBHsnsrVRopQHO0KZ99cr4bOuay0W2zr/0IQRmxqfUXm6MBP
-         5ogGS62unrE8swgGEiyhw4Mf1qmJPzKCegTo0oBCLk1Kf9e3g/OPFwIkyDHIQ8SZr0QI
-         J7EOmy7bnk8xo0rOQGgjcM1Vz6cRaGXesOQDhL7ohiweE6f+FLUDnASpG4RFkQczhs7X
-         ijYujesj8D0OlzJvMs+Flt8PR5RGvbwmVhPYxeEJuefTscwWNkxHnJAwPt3emo5HlJPw
-         EwVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797298528; x=1797903328;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L4HDhx0+YYkJ8qdrh7g1FEqU7PZApD9vCyiSjaR7dkE=;
-        b=JiWwrYkoRDyA8KejKBvt+Pi4550Mui8gCdwgS9jCozt6+euTXmMO8hfDlTJn8AwhoW
-         Zhv7WfAAoe9/pFBTCEFPX6F5pIlcs8lKH+LuqDXbw03L1dHXCltLy46nYyUybXwziODl
-         lcBh6zVx9Qdlv5PfeSzVxDVGlUyxJCjRDygRb0B76aY7Xx5U7ctw0+sp9Elr14HnloLR
-         VuH6Mrb+URb/Qpu+JCopg4arwIKam4btlmh3SFfgv7Rq0PAvxYK6VAjv366jh9ICkGvb
-         GgyWjFctQqs1Q0L6xh1Txd2WIrMlwrce1Doa3oKAEHbdyQGYbtC2CnyN+9IW6dD6+Ept
-         GxMg==
-X-Forwarded-Encrypted: i=1; AL+hErFoA947y3xh+GpKe1t7BdIh9x9OVLNRczg8Z5Qhvh6b7OW1JQackUJRw4ZMHGBTIdVkvtqA3o5mG7PfoPCwdhk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+1tnWeC+jlbrt1R41gy5DuPYE9RAVss8JCFaj0DW2EkrH/W5Nz
-	VoYCrTfVRHK5yAp5oCsUIth4Xcoi+WD4n63ObHcubKLcsjYKYAmv7czlvNs6SMEcHboEcp0aqw2
-	LSwyCv7mSVA==
-X-Received: from qvbkk24.prod.google.com ([2002:a05:6214:5098:b0:923:e3c9:120f])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a018:b0:93c:6534:d04d
- with SMTP id af79cd13be357-94caea44c8dmr93703985a.35.1797298528329; Mon, 14
- Dec 2026 17:35:28 -0800 (PST)
-Date: Mon, 14 Dec 2026 20:35:27 -0500
-In-Reply-To: <20261210003539.3106602-3-joe@dama.to>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcXv9m0D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D77C1F00936;
+	Tue, 15 Dec 2026 01:49:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797299341;
+	bh=yauXEJsfr1CyRLyRa+1CSaZjETeGtEA2RwaPL8+mo6A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ZcXv9m0DA3vVFNIRnmmV6hQejURxJT9bjmP0SsLjH8j2vjEqYUyPOZC3InV4gP2T+
+	 gGb5bXO4sDWte5OdhPYnRU/jtgq0oJTz85WaWBA5a/rhf5icRH0ZyN16/TdyhlV0Od
+	 uyrN5Y+EdTN4jd0I5nPWPscWh9Jp9WPzAh5XDyZfLzTUbtBbKGH/u+GalLR8bXQm0c
+	 34lnc+j17t/9iQV8oxLjzwWljy2/sRkI5kTHB4M04XL9Yq/3DhcQJUR2aNgbCl1Tgb
+	 OjoJf0anSE0sECHqUp39ir0Cm2YT/f8jAjsHQQhthlAc8QsM18YtVQYV2IeRLNQl4L
+	 r977AITas/25g==
+Subject: Re: [PATCH net-next v4 3/5] docs: net: document the LISP devices
+From: netdev-bot+sashiko@kernel.org
+To: vjardin@free.fr
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, donald.hunter@gmail.com,
+ nicolas.dichtel@6wind.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, shuah@kernel.org,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, ast@fiberby.net,
+ danieller@nvidia.com, willemb@google.com
+Date: Tue, 15 Dec 2026 01:49:00 +0000
+Message-ID: <179729934002.3136.10621474831288667234@kernel.org>
+In-Reply-To: <20261211-for-upstream-lisp-v1-v4-3-41c75021efae@free.fr>
+References: <20261211-for-upstream-lisp-v1-v4-3-41c75021efae@free.fr>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -77,134 +65,146 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261210003539.3106602-1-joe@dama.to> <20261210003539.3106602-3-joe@dama.to>
-Message-ID: <willemb.17c680b4cfb57@google.com>
-Subject: Re: [PATCH net-next v2 2/2] selftests: drv-net: netpoll_basic: check
- traffic still flows after netpoll
-From: Willem de Bruijn <willemb@google.com>
-To: Joe Damato <joe@dama.to>, netdev@vger.kernel.org, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Shuah Khan <shuah@kernel.org>
-Cc: Breno Leitao <leitao@debian.org>, Matthieu Baerts <matttbe@kernel.org>, 
-	Mohsin Bashir <hmohsin@meta.com>, linux-kselftest@vger.kernel.org, 
-	Joe Damato <joe@dama.to>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
 
-Joe Damato wrote:
-> netpoll polls NAPI with a budget of 0, and a driver can leave its IRQ
-> masked after such a poll (see commit 73f21c653f93 ("bnxt_en: Fix TX
-> timeout during netpoll.")). Nothing polls the NAPI once netpoll is idle,
-> so the device stops receiving and its TX queue times out.
-> 
-> After the netconsole messages are sent, delete the netconsole target,
-> wait longer than the usual TX watchdog timeout, then check that the
-> device still receives traffic and that no TX queue timed out.
-> 
-> Signed-off-by: Joe Damato <joe@dama.to>
-> ---
->  .../selftests/drivers/net/netpoll_basic.py    | 46 ++++++++++++++++++-
->  1 file changed, 44 insertions(+), 2 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/drivers/net/netpoll_basic.py b/tools/testing/selftests/drivers/net/netpoll_basic.py
-> index 331cdf46edca..f6bdb5453646 100755
-> --- a/tools/testing/selftests/drivers/net/netpoll_basic.py
-> +++ b/tools/testing/selftests/drivers/net/netpoll_basic.py
-> @@ -12,11 +12,14 @@
->   sending netpoll messages (via netconsole) to trigger the poll.
->  
->   In parallel, bpftrace is used to detect if netpoll_poll_dev() was called. If
-> - so, the test passes, otherwise it will be skipped. This test is very dependent on
-> - the driver and environment, given we are trying to trigger a tricky scenario.
-> + it was not, the test reports XFAIL. If it was, the test checks that the
-> + device still receives traffic and that no TX queue timed out once netpoll is
-> + idle. This test is very dependent on the driver and environment, given we are
-> + trying to trigger a tricky scenario.
->  """
->  
->  import errno
-> +import glob
->  import logging
->  import os
->  import random
-> @@ -31,6 +34,7 @@ from lib.py import (
->      defer,
->      ethtool,
->      GenerateTraffic,
-> +    ip,
->      ksft_exit,
->      ksft_pr,
->      ksft_run,
-> @@ -62,6 +66,10 @@ MAPS: dict[str, int] = {}
->  BPF_THREAD: Optional[threading.Thread] = None
->  # Time bpftrace will be running in parallel.
->  BPFTRACE_TIMEOUT: int = 10
-> +# Longer than the 5 s TX watchdog timeout most drivers use
-> +TX_WATCHDOG_WAIT: int = 6
-> +# Minimum packets received once netpoll is idle
-> +MIN_RX_PKTS: int = 1000
->  
->  
->  def ethtool_get_ringsize(interface_name: str) -> tuple[int, int]:
-> @@ -330,6 +338,37 @@ def do_netpoll_flush(cfg: NetDrvEpEnv, ifname: str, target_name: str) -> None:
->          time.sleep(0.4)
->  
->  
-> +def tx_timeout_count(ifname: str) -> int:
-> +    """Sum the TX timeout counters of all TX queues"""
-> +    count = 0
-> +    for path in glob.glob(f"/sys/class/net/{ifname}/queues/tx-*/tx_timeout"):
-> +        with open(path, "r", encoding="utf-8") as file:
-> +            count += int(file.read())
-> +    return count
-> +
-> +
-> +def rx_packet_count(ifname: str) -> int:
-> +    """Read the RX packet counter of the interface"""
-> +    return ip(f"-s link show dev {ifname}", json=True)[0]["stats64"]["rx"]["packets"]
-> +
-> +
-> +def check_traffic_flows(cfg: NetDrvEpEnv, ifname: str, tx_timeouts: int) -> None:
-> +    """
-> +    netpoll polls NAPI with a budget of 0. A driver that leaves its IRQ
-> +    masked after such a poll stops receiving once netpoll is idle, and its
-> +    TX queue times out.
-> +    """
-> +    time.sleep(TX_WATCHDOG_WAIT)
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Does this add a multi-second wait on all runs of this test.
+Low priority / nit picks for your consideration:
 
-How much does that inflate running time of this test? It could be a high
-price to pay in continuous testing, assuming the majority of NICs handle
-this correctly and any broken device is quickly found and fixed.
+- [Low] In Documentation/networking/lisp.rst, the `link DEVICE` entry
+  tells the reader what to do when DEVICE moves to another VRF: "set the…
+- [Low] Documentation/networking/lisp.rst (Devices section, PMTU
+  paragraph) says that the sender of a packet too big for the path to…
 
-> +    start = rx_packet_count(ifname)
-> +    time.sleep(1)
-> +    cfg.wait_hw_stats_settle()
-> +    rx_pkts = rx_packet_count(ifname) - start
-> +    if rx_pkts < MIN_RX_PKTS:
-> +        raise KsftFailEx(f"Received {rx_pkts} packets after netpoll")
-> +    if tx_timeout_count(ifname) != tx_timeouts:
-> +        raise KsftFailEx("TX timeout after netpoll")
+--
+
+docs: net: document the LISP devices
+
+This commit adds Documentation/networking/lisp.rst. The new file describes
+the two kinds of LISP devices, how routes and nexthops give the RLOCs, and
+which checks apply to the sources of decapsulated packets. It also adds the
+file to the networking index, MAINTAINERS and the LISP Kconfig help text.
+
+> diff --git a/Documentation/networking/lisp.rst b/Documentation/networking/lisp.rst
+> new file mode 100644
+> index 0000000000000..300b00f62407f
+> --- /dev/null
+> +++ b/Documentation/networking/lisp.rst
+> @@ -0,0 +1,189 @@
+
+[ ... ]
+
+> +Both kinds take the RLOC from the tunnel metadata of the packet. A packet
+> +without metadata, sent by a route that has no encapsulation, is dropped and
+> +counted as a transmit error.
 > +
+> +The sender of a packet that does not fit the path to the RLOC is told the
+> +size that fits (:rfc:`9300`, section 7.2), unless the metadata come from a
+> +traffic control action or from a BPF program: such a packet has no route that
+> +an error can take, it is dropped and counted as a transmit error.
+
+[Severity: Low]
+Is the drop-and-count wording accurate here? As written, it suggests that
+only packets with tc or BPF metadata are dropped and counted in tx_errors.
+
+In lisp_check_pmtu() in drivers/net/lisp.c, the ICMP path returns
+-EMSGSIZE too:
+
+drivers/net/lisp.c:lisp_check_pmtu() {
+    ...
+	if (!skb_valid_dst(skb))
+		return -EMSGSIZE;
+
+	skb_dst_update_pmtu_no_confirm(skb, mtu);
+
+	if (skb->protocol == htons(ETH_P_IP))
+		icmp_ndo_send(skb, ICMP_DEST_UNREACH, ICMP_FRAG_NEEDED,
+			      htonl(mtu));
+	else
+		icmpv6_ndo_send(skb, ICMPV6_PKT_TOOBIG, 0, mtu);
+
+	return -EMSGSIZE;
+}
+
+lisp_xmit_skb() and lisp6_xmit_skb() pass that error up. lisp_xmit() then
+takes the same path in both cases:
+
+drivers/net/lisp.c:lisp_xmit() {
+    ...
+tx_error:
+	dev_kfree_skb(skb);
+    ...
+	DEV_STATS_INC(dev, tx_errors);
+	return NETDEV_TX_OK;
+}
+
+So every oversized packet is dropped and counted in tx_errors, including
+the ones whose sender got an ICMP reply.
+
+Could the paragraph say that both cases are counted as transmit errors, and
+that the only difference is whether the sender is told the size?
+
 > +
->  def configure_network(ifname: str) -> None:
->      """Configure ring size and queue numbers"""
->  
-> @@ -364,7 +403,10 @@ def test_netpoll(cfg: NetDrvEpEnv) -> None:
->  
->      try:
->          traffic = GenerateTraffic(cfg)
-> +        tx_timeouts = tx_timeout_count(ifname)
->          do_netpoll_flush_monitored(cfg, ifname, target_name)
-> +        netcons_delete_target(target_name)
-> +        check_traffic_flows(cfg, ifname, tx_timeouts)
->      finally:
->          if traffic:
->              traffic.stop()
-> -- 
-> 2.53.1-Meta
-> 
+> +``id IID``
 
+[ ... ]
 
+> +``link DEVICE``
+> +  A generic option of ``ip link add``, before ``type lisp``. The packets are
+> +  sent to the RLOCs through ``DEVICE``: by the routes of a VRF when it is a
+> +  VRF device, by its own routes otherwise. The LISP device receives what
+> +  comes from the VRF that ``DEVICE`` is, or is in. Without link, or with a
+> +  link that is in no VRF, the RLOCs are in the main table. That VRF is read
+> +  when the LISP device is set up: after ``DEVICE`` moves to another VRF, set
+> +  the LISP device down and up. The LISP device is removed with ``DEVICE``::
+
+[Severity: Low]
+Should this paragraph warn that setting the device down and up removes its
+mappings?
+
+Setting the LISP device down sends NETDEV_DOWN, which nh_netdev_event() in
+net/ipv4/nexthop.c handles with:
+
+	case NETDEV_DOWN:
+	case NETDEV_UNREGISTER:
+		nexthop_flush_dev(dev, event);
+
+This removes every nexthop on the LISP device and the routes that use those
+nexthops. The FIB down handling also flushes routes that carry their own
+encap through the device.
+
+As a result, following this advice drops all EID mappings of the instance
+until user space installs them again. The Mappings section does say "A
+nexthop is removed with its routes when the device goes down", but this
+paragraph doesn't refer to it.
+
+The workaround is only needed because lisp_netdevice_event() in
+drivers/net/lisp.c handles nothing but unregistration of the link:
+
+	if (event != NETDEV_UNREGISTER)
+		return NOTIFY_DONE;
+
+Also, lisp_l3mdev() is read only in lisp_open() and lisp_newlink(), where it
+picks the bind ifindex of the UDP sockets.
+
+Transmit, however, follows the link's current VRF. lisp_xmit_skb() and
+lisp6_xmit_skb() pass lisp->link as the oif to udp_tunnel_dst_lookup() and
+udp_tunnel6_dst_lookup(), and l3mdev resolves the link's current master.
+
+Until the device is bounced, it sends in the new VRF of RLOCs and receives
+in the old one. The sentence "That VRF is read when the LISP device is set
+up" doesn't describe this split.
+
+Could the text warn about the flush where it gives the down/up advice? Or
+could the driver handle NETDEV_CHANGEUPPER on the link, so that the advice
+is not needed?
+
+> +
+> +    ip link add link wan name lisp101 type lisp id 101 local 192.0.2.1
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-for-upstream-lisp-v1-v4-0-41c75021efae%40free.fr
