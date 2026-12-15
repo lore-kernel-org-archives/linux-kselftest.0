@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.90
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333683;
-	b=qS7qsgbGcBc/a1xvRfca4/joJ6vz/TsRiBIboGvCyAGX/2PMWkTNnYvduB2m2AJsF91K
-	 TY3R/cyO5JoAgblZ+zxnV8nFKnEr4zvmWY7XQ8B4cwe/uugushqyYcCv9PL8ipPZXWxFP
-	 uMpIuXJh+n7SnSaMZcQzLfKZ2XDB+G/r5ZB+HrOEKPhh543HvLwM9rbfv+QOq/TMvmsTq
-	 g3scmXtvyqLmyHOCsg23JLBHF1ew9t97njg/BLv2dPJ/jStMgJvJcs3SX/l6pcFBXXrzy
-	 tQYwGy7w0UOqnWGH/EC7knDNSD0D+PR1bm0KuDZjQmonKdLuAi9UMS1id+3npNC+FZQ==
+	t=1797333685;
+	b=p2b/BCkMxPzzBqFxE/BxWx3wsTBz4Bqp/giwANVl5fQmtGEorAwy/uPgX1Nh+mwPKPaR
+	 /tBXs152NtQSIxnX3HWzy/x9u3rnIFmO83PJM6V4PksLjUaEGULotCKb4WXz3SVBwjW6a
+	 zP7Q0cwtSVmgNF8cF7ngJdlIlqo1AT9mkl+xpu0jtNdUAGbf/ZDQyQKWF1+TfAhP1BHWZ
+	 ckldl3Pa+Or3wmM4dgozVw0J1x/fY4T0OFOiLdRJjl2hxIIJILhgzGRgjENiTZg5csYKN
+	 lTAqgDzSYxLwmFtbGm9hx24EOeXU2E1H52CryMitpar29AQUXmpIkWfatylfs/gLTWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333685;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=9vCzm43B2B5Vq3x3RLbILqiM9/OPC90ZLaK9AkatpjM=;
-	b=yLg7K5+kSPPaYbNpkna9w4PL7fDL0OLUhbg9YVYwj4RHDiNxkZzs8CSYL/nAsDVG3zWN
-	 dnXxVsuXW+poGU1JnUWAT0kP4PvWzC/Q1/WA4xJ+KV+IZ97JHkPpw0LhFYM7F5ZFd+89x
-	 a8gblsKboLITYGVczX5+txr6D6iKDolFWo4D33WxlkQ7qROqDG0YYi3qzNXqBFOTzu0BF
-	 irmEnA6PmxEzXRh8gjayyELPcfdFdPcmxxvnxIdlAv79y+j1/GCPg2ofqKyaRfYbf9jTK
-	 EMaCSJ9c8d5LgIDkzmQ3rchGwahls3NY5/xxTd/HgQY8m/0jJFhFHlePVJOG/vkr+1Q==
+	bh=JtGrSSt6DgZurxXEzZ+v1d7ENRXszykXq7YgC3HW4LA=;
+	b=KIBx569nCf2n+oa/mYuiIkpAyFyWYvA7RBrT3PF2I2vkhyUW52OCPJ2uNHtnu6E+22MP
+	 S73xeJVUikZGJuV7/ghVBDt+dQTONKOaX8EMn94J1YFreFJlg/3GNatM9xESllYbL/Rlp
+	 qxevCY/QB53Wi43GDzfE2bINstZ5fMQhu7ZH8hTiURFbccKAXyqhtytb0zHeblMuCRSwI
+	 NL5wRwyMhhpvuqlfCcUAa3wbyxDIdv7wLo6/YIt7EVNP1VxmEFiJEalV/RWF4l8uTa4hH
+	 vjZznFXcLofUIqSLIsOlsVwcgRj3L4dufeNl02loqjHfQ/k4rgJM7n76gOARFEwE/JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=A1ehMqML;
-	arc=none smtp.remote-ip=91.218.175.87
-Received: from mta0.migadu.com (out-87.mta0.migadu.com [91.218.175.87])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oA29JvrI;
+	arc=none smtp.remote-ip=91.218.175.90
+Received: from mta0.migadu.com (out-90.mta0.migadu.com [91.218.175.90])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF88A606A6A7
-	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 11:21:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF88A606A6A7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EAB6606A321
+	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 11:21:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EAB6606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=A1ehMqML
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oA29JvrI
 X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=cCXZnkqYOYx0AqJwvEiOWipArlN/uIBA7vXrmJdks0A=;
+DKIM-Signature: a=rsa-sha256; bh=UszNHEiucSoXcBed1YLt0oW3md2lGKCwa+k9gb53vug=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797333680; v=1; x=1797938480;
- b=A1ehMqMLwba23+NDtQ0bT4u2LDyl7ozQKFkHJ2MR6rg0QH/Ta7dMU87cqxFMkLxNKd1AtBlp
- 11k6zL1WAPUS0JAIDXZYEL1k4h6Xf2AKaMan9rzzojq1AaCVCfwNDlJWCTvXqbpgRCGCe8A0VJu
- xc8fgFvuZ9I4EwxY07K/bymU=
+ t=1797333682; v=1; x=1797938482;
+ b=oA29JvrIIp93we6ElKpLK0X9pUmoFgxW8LFy2f2eTshFr1+rjg78FVmHUaVmoFPUzPybxdEh
+ G1lLaVYnNpHuszxDuK+Ol7vURpWQwIA2ceffvHP+AIvQOmNYk86vPC8mRKLIix0uwF7kyPKVzgp
+ U0Dwqq92MLMWcGJP5pAajeu4=
 X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 42f136daa3b13cf2;
-	Tue, 15 Dec 2026 11:21:19 +0000
-X-Mizu-Trace-ID: 42f136daa3b13cf2
+Received: by mta12.migadu.com with ESMTPS id 55ca0ee12d750142;
+	Tue, 15 Dec 2026 11:21:22 +0000
+X-Mizu-Trace-ID: 55ca0ee12d750142
 X-Migadu-Flow: FLOW_OUT
 From: Bradley Morgan <bradley.morgan@linux.dev>
 To: Andrew Morton <akpm@linux-foundation.org>
@@ -59,9 +59,9 @@ Cc: linux-kernel@vger.kernel.org,
 	"Dr . Thomas Orgis" <thomas.orgis@uni-hamburg.de>,
 	Shuah Khan <shuah@kernel.org>,
 	Bradley Morgan <bradley.morgan@linux.dev>
-Subject: [RFC PATCH v2 2/3] taskstats: fill missing fields in TGID accounting
-Date: Tue, 15 Dec 2026 11:21:08 +0000
-Message-ID: <20261215112109.2101048-3-bradley.morgan@linux.dev>
+Subject: [RFC PATCH v2 3/3] selftests/acct: cover TGID v18 fields in the retention test
+Date: Tue, 15 Dec 2026 11:21:09 +0000
+Message-ID: <20261215112109.2101048-4-bradley.morgan@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215112109.2101048-1-bradley.morgan@linux.dev>
 References: <20261215112109.2101048-1-bradley.morgan@linux.dev>
@@ -76,255 +76,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The TGID record is still thin. tgid_stats_add_task() only
-accumulates delay accounting plus ac_etime, ac_utime, ac_stime,
-nvcsw and nivcsw, and everything else in the record stays zero.
-Thomas has to count every thread himself to get the rest, which
-is the exact overhead he wanted rid of.
+The retention test only checks that the TGID CPU total does not
+regress after a thread exits. That is fine for what it covers,
+but it says nothing about the new v18 fields, so a kernel that
+never fills them would still pass it, which wouldnt be good.
 
-You cant just call bacct_add_tsk() and xacct_add_tsk() here, they
-assign instead of adding, and bacct sets per task identity fields
-that make no sense summed across a group. So this adds an accumulate
-version of the extended accounting in tsacct.c, xacct_add_tgid_tsk(),
-and does the rest in tgid_stats_add_task() itself.
+Extend it to pin those fields down, say, version, counter, and
+group walltime. The group in the test has two threads ever, main
+and worker, so after the worker exits the lifetime counter must
+read 2, dead plus live, neither one counted twice. The version
+must read 18 or newer, and the group walltime must be set. The
+existing CPU check stays as the first test, easy? right?
 
-Sums across the group, ac_minflt, ac_majflt, the scaled times,
-coremem, virtmem and the read and write stats. Max, not sum, for
-hiwater_rss and hiwater_vm, a sum would be nonsense. Group walltime
-in ac_tgetime, set from the group leader, not summed. Well, the
-counter bit is a edge case within itself, dead threads counted once
-at exit, live threads counted on each query, the live scan is never
-written back so a thread is never counted twice..
+The acct Makefile never added the tree headers, so the test built
+against the system headers and ac_tgid_tasks wasnt there. Add
+KHDR_INCLUDES and TOOLS_INCLUDES like coredump and mm do. Also
+clamp the stats memcpy to the attribute length, set the plan
+after the skip checks, and poll a bit after join so the exact
+counter check doesnt flake on exit accounting timing.
 
-Hiwater and exe are sampled once per group, outside the siglock.
-Yiyang pointed out every thread shares one mm, so reading it per
-thread just bounces mm_users for the same numbers, and sashiko
-flagged get_task_mm() and get_task_exe_file() taking alloc_lock
-under siglock with IRQs off, mmput() can sleep in there. So the
-query path picks one live thread under the sighand lock, drops
-the lock, then samples that thread. The exit path samples the
-exiting thread before taking siglock, taskstats runs before
-exit_mm() so the mm is still there. A failed sample leaves the
-stored exe alone instead of clobbering it with zeroes when the
-leader is already going away.
-
-Link: https://lkml.indiana.edu/2603.3/10973.html
-Link: https://lkml.indiana.edu/2603.3/13249.html
 Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
 ---
- include/linux/tsacct_kern.h |  3 ++
- kernel/taskstats.c          | 92 ++++++++++++++++++++++++++++++++++++-
- kernel/tsacct.c             | 23 ++++++++++
- 3 files changed, 116 insertions(+), 2 deletions(-)
+ tools/testing/selftests/acct/Makefile         |  2 +
+ .../acct/taskstats_fill_stats_tgid.c          | 42 ++++++++++++++-----
+ 2 files changed, 34 insertions(+), 10 deletions(-)
 
-diff --git a/include/linux/tsacct_kern.h b/include/linux/tsacct_kern.h
-index d8ddce26e..01f06f331 100644
---- a/include/linux/tsacct_kern.h
-+++ b/include/linux/tsacct_kern.h
-@@ -23,12 +23,15 @@ static inline void bacct_add_tsk(struct user_namespace *user_ns,
+diff --git a/tools/testing/selftests/acct/Makefile b/tools/testing/selftests/acct/Makefile
+index 93a11a28a..edb04bc50 100644
+--- a/tools/testing/selftests/acct/Makefile
++++ b/tools/testing/selftests/acct/Makefile
+@@ -17,3 +17,5 @@ $(NETLINK_HELPER_PROGS): %: %.c netlink_helper.c netlink_helper.h
+ $(addprefix $(OUTPUT)/,$(NETLINK_HELPER_PROGS)): $(OUTPUT)/%: %.c netlink_helper.c netlink_helper.h
+ 	$(call msg,CC,,$@)
+ 	$(Q)$(LINK.c) $< netlink_helper.c $(LDLIBS) -o $@
++
++CFLAGS += $(KHDR_INCLUDES) $(TOOLS_INCLUDES)
+diff --git a/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c b/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c
+index 9a4c1554d..e12a04950 100644
+--- a/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c
++++ b/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c
+@@ -120,8 +120,11 @@ static int get_taskstats(int fd, int family_id, uint16_t attr_type, uint32_t id,
+ 				nrem = na->nla_len - NLA_HDRLEN;
+ 				while (nla_ok(nested, nrem)) {
+ 					if (nested->nla_type == TASKSTATS_TYPE_STATS) {
+-						memcpy(stats, nla_data(nested),
+-						       sizeof(*stats));
++						size_t copy_len = nested->nla_len - NLA_HDRLEN;
++
++						if (copy_len > sizeof(*stats))
++							copy_len = sizeof(*stats);
++						memcpy(stats, nla_data(nested), copy_len);
+ 						return 0;
+ 					}
+ 					nested = nla_next(nested, &nrem);
+@@ -141,10 +144,13 @@ static uint64_t cpu_total(const struct taskstats *stats)
  
- #ifdef CONFIG_TASK_XACCT
- extern void xacct_add_tsk(struct taskstats *stats, struct task_struct *p);
-+extern void xacct_add_tgid_tsk(struct taskstats *stats, struct task_struct *p);
- extern void acct_update_integrals(struct task_struct *tsk);
- extern void acct_account_cputime(struct task_struct *tsk);
- extern void acct_clear_integrals(struct task_struct *tsk);
- #else
- static inline void xacct_add_tsk(struct taskstats *stats, struct task_struct *p)
- {}
-+static inline void xacct_add_tgid_tsk(struct taskstats *stats, struct task_struct *p)
-+{}
- static inline void acct_update_integrals(struct task_struct *tsk)
- {}
- static inline void acct_account_cputime(struct task_struct *tsk)
-diff --git a/kernel/taskstats.c b/kernel/taskstats.c
-index bf517788b..a5d5e88b8 100644
---- a/kernel/taskstats.c
-+++ b/kernel/taskstats.c
-@@ -22,6 +22,8 @@
- #include <net/genetlink.h>
- #include <linux/atomic.h>
- #include <linux/sched/cputime.h>
-+#include <linux/sched/mm.h>
-+#include <linux/mm.h>
- 
- /*
-  * Maximum length of a cpumask that can be specified in
-@@ -212,7 +214,7 @@ static int fill_stats_for_pid(pid_t pid, struct taskstats *stats)
- static void tgid_stats_add_task(struct taskstats *stats,
- 				struct task_struct *tsk, u64 now_ns)
+ static void print_stats(const char *label, const struct taskstats *stats)
  {
--	u64 delta, utime, stime;
-+	u64 delta, utime, stime, utimescaled, stimescaled;
- 
- 	/*
- 	 * Each accounting subsystem calls its functions here to
-@@ -228,17 +230,88 @@ static void tgid_stats_add_task(struct taskstats *stats,
- 	do_div(delta, NSEC_PER_USEC);
- 	stats->ac_etime += delta;
- 
-+	/* group walltime, same for every thread, set not summed */
-+	delta = now_ns - tsk->group_leader->start_time;
-+	do_div(delta, NSEC_PER_USEC);
-+	stats->ac_tgetime = delta;
-+
- 	task_cputime(tsk, &utime, &stime);
- 	stats->ac_utime += div_u64(utime, NSEC_PER_USEC);
- 	stats->ac_stime += div_u64(stime, NSEC_PER_USEC);
- 
-+	task_cputime_scaled(tsk, &utimescaled, &stimescaled);
-+	stats->ac_utimescaled += div_u64(utimescaled, NSEC_PER_USEC);
-+	stats->ac_stimescaled += div_u64(stimescaled, NSEC_PER_USEC);
-+
- 	stats->nvcsw += tsk->nvcsw;
- 	stats->nivcsw += tsk->nivcsw;
-+
-+	stats->ac_minflt += tsk->min_flt;
-+	stats->ac_majflt += tsk->maj_flt;
-+
-+	/* total tasks over the group lifetime, one per thread */
-+	stats->ac_tgid_tasks++;
-+
-+	/* extended accounting, summed, hiwater sampled once outside */
-+	xacct_add_tgid_tsk(stats, tsk);
-+}
-+
-+struct tgid_mm_sample {
-+	u64 hiwater_rss;
-+	u64 hiwater_vm;
-+	u64 exe_dev;
-+	u64 exe_inode;
-+	bool have_mm;
-+	bool have_exe;
-+};
-+
-+/* Every thread shares one mm, sample it once, no siglock held. */
-+static void sample_tgid_mm(struct task_struct *tsk,
-+			   struct tgid_mm_sample *sample)
-+{
-+	struct file *exe_file;
-+	struct mm_struct *mm;
-+
-+	memset(sample, 0, sizeof(*sample));
-+	mm = get_task_mm(tsk);
-+	if (mm) {
-+		sample->hiwater_rss =
-+			get_mm_hiwater_rss(mm) * PAGE_SIZE / 1024;
-+		sample->hiwater_vm =
-+			get_mm_hiwater_vm(mm) * PAGE_SIZE / 1024;
-+		sample->have_mm = true;
-+		mmput(mm);
-+	}
-+	exe_file = get_task_exe_file(tsk);
-+	if (exe_file) {
-+		sample->exe_dev =
-+			huge_encode_dev(exe_file->f_inode->i_sb->s_dev);
-+		sample->exe_inode = exe_file->f_inode->i_ino;
-+		sample->have_exe = true;
-+		fput(exe_file);
-+	}
-+}
-+
-+/* A failed sample leaves the stored values alone, no clobber. */
-+static void apply_tgid_mm_sample(struct taskstats *stats,
-+				 const struct tgid_mm_sample *sample)
-+{
-+	if (sample->have_mm) {
-+		if (sample->hiwater_rss > stats->hiwater_rss)
-+			stats->hiwater_rss = sample->hiwater_rss;
-+		if (sample->hiwater_vm > stats->hiwater_vm)
-+			stats->hiwater_vm = sample->hiwater_vm;
-+	}
-+	if (sample->have_exe) {
-+		stats->ac_exe_dev = sample->exe_dev;
-+		stats->ac_exe_inode = sample->exe_inode;
-+	}
+-	ksft_print_msg("%s: cpu_total=%llu nvcsw=%llu nivcsw=%llu\n",
+-		       label, (unsigned long long)cpu_total(stats),
++	ksft_print_msg("%s: version=%u cpu_total=%llu nvcsw=%llu nivcsw=%llu tasks=%llu tgetime=%llu\n",
++		       label, stats->version,
++		       (unsigned long long)cpu_total(stats),
+ 		       (unsigned long long)stats->nvcsw,
+-		       (unsigned long long)stats->nivcsw);
++		       (unsigned long long)stats->nivcsw,
++		       (unsigned long long)stats->ac_tgid_tasks,
++		       (unsigned long long)stats->ac_tgetime);
  }
  
- static int fill_stats_for_tgid(pid_t tgid, struct taskstats *stats)
- {
--	struct task_struct *tsk, *first;
-+	struct task_struct *tsk, *first, *live = NULL;
-+	struct tgid_mm_sample sample;
- 	unsigned long flags;
- 	int rc = -ESRCH;
- 	u64 now_ns;
-@@ -263,10 +336,19 @@ static int fill_stats_for_tgid(pid_t tgid, struct taskstats *stats)
- 		if (tsk->exit_state)
- 			continue;
+ static void *worker_thread(void *arg)
+@@ -177,7 +183,6 @@ int main(void)
+ 	int ret;
  
-+		if (!live) {
-+			get_task_struct(tsk);
-+			live = tsk;
-+		}
- 		tgid_stats_add_task(stats, tsk, now_ns);
- 	}
+ 	ksft_print_header();
+-	ksft_set_plan(1);
  
- 	unlock_task_sighand(first, &flags);
-+	if (live) {
-+		sample_tgid_mm(live, &sample);
-+		apply_tgid_mm_sample(stats, &sample);
-+		put_task_struct(live);
+ 	if (geteuid())
+ 		ksft_exit_skip("taskstats_fill_stats_tgid needs root\n");
+@@ -192,6 +197,8 @@ int main(void)
+ 		ksft_exit_skip("taskstats generic netlink family unavailable: %s\n",
+ 			       strerror(-family_id));
+ 
++	ksft_set_plan(4);
++
+ 	/* Create worker thread that burns 200ms of CPU */
+ 	if (pthread_create(&thread, NULL, worker_thread, &ctx) != 0)
+ 		ksft_exit_fail_msg("pthread_create failed: %s\n", strerror(errno));
+@@ -234,10 +241,17 @@ int main(void)
+ 	 *   memcpy(signal->stats)   <- includes fill_tgid_exit accumulation
+ 	 *   + scan live threads      <- only main thread now
+ 	 */
+-	ret = get_taskstats(fd, family_id, TASKSTATS_CMD_ATTR_TGID, tgid, &after);
+-	if (ret)
+-		ksft_exit_fail_msg("TGID query after exit failed: %s\n",
+-				   strerror(-ret));
++	/* Join can win the race with exit accounting, poll a bit. */
++	for (int i = 0; i < 100; i++) {
++		ret = get_taskstats(fd, family_id, TASKSTATS_CMD_ATTR_TGID,
++				    tgid, &after);
++		if (ret)
++			ksft_exit_fail_msg("TGID query after exit failed: %s\n",
++					   strerror(-ret));
++		if (after.ac_tgid_tasks == 2)
++			break;
++		usleep(10000);
 +	}
- 	rc = 0;
- out:
- 	rcu_read_unlock();
-@@ -281,15 +363,21 @@ static int fill_stats_for_tgid(pid_t tgid, struct taskstats *stats)
  
- static void fill_tgid_exit(struct task_struct *tsk)
- {
-+	struct tgid_mm_sample sample;
- 	unsigned long flags;
- 	u64 now_ns;
+ 	print_stats("TGID before worker exit", &before);
+ 	print_stats("TGID after  worker exit", &after);
+@@ -251,6 +265,14 @@ int main(void)
+ 	ksft_test_result(cpu_total(&after) >= cpu_total(&before),
+ 			 "TGID CPU stats should not regress after thread exit\n");
  
-+	if (!READ_ONCE(tsk->signal->stats))
-+		return;
++	/* Two threads ever, so the counter must read 2, dead plus live. */
++	ksft_test_result(after.version >= 18,
++			 "TGID stats should carry version 18\n");
++	ksft_test_result(after.ac_tgid_tasks == 2,
++			 "TGID lifetime task counter should read 2\n");
++	ksft_test_result(after.ac_tgetime > 0,
++			 "TGID group walltime should be set\n");
 +
-+	sample_tgid_mm(tsk, &sample);
- 	spin_lock_irqsave(&tsk->sighand->siglock, flags);
- 	if (!tsk->signal->stats)
- 		goto ret;
- 
- 	now_ns = ktime_get_ns();
- 	tgid_stats_add_task(tsk->signal->stats, tsk, now_ns);
-+	apply_tgid_mm_sample(tsk->signal->stats, &sample);
- ret:
- 	spin_unlock_irqrestore(&tsk->sighand->siglock, flags);
- 	return;
-diff --git a/kernel/tsacct.c b/kernel/tsacct.c
-index 48320684c..8b8c4fac1 100644
---- a/kernel/tsacct.c
-+++ b/kernel/tsacct.c
-@@ -119,6 +119,29 @@ void xacct_add_tsk(struct taskstats *stats, struct task_struct *p)
- 	stats->cancelled_write_bytes = 0;
- #endif
- }
-+
-+/* Same math as xacct_add_tsk(), summed. Hiwater is sampled once. */
-+void xacct_add_tgid_tsk(struct taskstats *stats, struct task_struct *p)
-+{
-+	u64 coremem, virtmem;
-+
-+	/* convert pages-nsec/1024 to Mbyte-usec, see __acct_update_integrals */
-+	coremem = p->acct_rss_mem1 * PAGE_SIZE;
-+	do_div(coremem, 1000 * KB);
-+	stats->coremem += coremem;
-+	virtmem = p->acct_vm_mem1 * PAGE_SIZE;
-+	do_div(virtmem, 1000 * KB);
-+	stats->virtmem += virtmem;
-+	stats->read_char += p->ioac.rchar & KB_MASK;
-+	stats->write_char += p->ioac.wchar & KB_MASK;
-+	stats->read_syscalls += p->ioac.syscr & KB_MASK;
-+	stats->write_syscalls += p->ioac.syscw & KB_MASK;
-+#ifdef CONFIG_TASK_IO_ACCOUNTING
-+	stats->read_bytes += p->ioac.read_bytes & KB_MASK;
-+	stats->write_bytes += p->ioac.write_bytes & KB_MASK;
-+	stats->cancelled_write_bytes += p->ioac.cancelled_write_bytes & KB_MASK;
-+#endif
-+}
- #undef KB
- #undef MB
- 
+ 	close(fd);
+ 	ksft_finished();
+ 	return ksft_get_fail_cnt() ? KSFT_FAIL : KSFT_PASS;
 -- 
 2.43.0
 
