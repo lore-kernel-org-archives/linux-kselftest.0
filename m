@@ -1,69 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797318415;
-	b=gkvLhuYjpjSt4fRn81BRy7nDapmsVH0hi9por6RHaTqhmNwFkCtOHhCEaB2vTIXiluJz
-	 NliUBNSjT5cND9aNpPzKaiZoYA2ZALkXcO7QrBMqoF2BFQRiAkpN1IDoDxaa+3qkTZkiE
-	 yr3A+/k4NBeqc9iVGTwR1lsdr7US2HmULGg+YaWnGQHrUL1v2/PF/ySRywAP07WmFdVoL
-	 MV4knae07X9yoDJy9fbo6L6Naid/z66KfgZTW0bG2yZIJ4D0UYFOHUesY23oOJ3UWaoaN
-	 +dADVpWVK/ZGjCKTuiz3ZVzmQpXqzMmqfQiCAsPDH1OIhi04e346haioIhzimGVGjLg==
+	t=1797319831;
+	b=gukQClgYmJ+gy+qddRnQ1EQky327p3dRHdFMusT5hSf6PuUlE8vgK4rejHrRwBOo8XkI
+	 aoKsO6gUkdmlO55Nfz8iJufec9mD86SBpwoec2j1IhutQ4qTncNNnWq9LSD8FX59XQnPP
+	 lsAc42N9/mT7JHKRmQ8sTrZBTNWMGM5AZmhUrba/qpXNWg2WXHTrg+S9544XRhLPXs7Q+
+	 Q6lSeEB7CvG1jkxSX5uev5xm5H1pcKIzvb/GdAMzQI++3yhkSbxVyit31a5WbxiO483eo
+	 zKSHDZQp6uktrenzRkjoUkKN4ZGJug5Ls5PBatG+40CPuVBiUGu+Pb3MthGDCfLp0AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797318415;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=jX62ZnwXhYXzl/nU4LIkvHZBHnUYenogNTUZgMNG0sE=;
-	b=c9HmNx8/BntkWsdQ3l3kKckLWk3JA01vhnN2DYylKArNGIN5L0EzUkdH5PSjBlbmTpV3
-	 8kgHYWER8tB/ErjeaYvoSMRNo6wQ2lrowVq8Rg6lGQSkiTamRynTigVTdcmrToZkEBVrv
-	 lXX/KfctgYkH0eJrmek6jv9wdLYweDw0e0G8t9+VSrRK2w4PfjwiXBS6Ms0YsbeWPEdgZ
-	 dphsasNS11/vUAU3cVao0LvqCmWfYjkoBMycM9/WG49OzqKEuiWpCrfXWSSnW3yULOMWU
-	 16Vcs7IkQz8CepBJNpgQaVy6HYa/F0W3Alo1/uestzQ3uq9d1skjt9EuKnNyhIRms3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797319831;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=sW9HVBw9yoZn5e+GTZxzyEHTvrszoHp9rzVu50gwL2o=;
+	b=PfdNlevgDczpy1CJLnUwwmeV4sSL4J+7gPrmzfygrIES5m+1J0Q0QqHMflVvouEhEVuF
+	 KhmBL8NeDIGge4EhxZaSIeuYE/vvcsbto7hue6lqefVPkRDpABCBs9xGGQ9xdJseozjEe
+	 xrrN1mAJXHp+Kkpmbj1y1EYWPqdeTv3sOl8iIP95RxMBKGsVqdDZqGOrDccmKSN9cUllb
+	 lyPprcmPtLcoqN188gG0/9OlUy9qCcRgD1YawN1Iu1VNiekRncxarUO6LHJLI+h1sxlPA
+	 bQQTw2hhsq15ZAU9XOhnF3SOAXlzUlR9A8ETD3115SN1j4hrswVMtNksv0kgbzn9iOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=DhaXqKEb;
-	arc=none smtp.remote-ip=160.30.148.35
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MM9jCPOQ;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD07606A334;
-	Tue, 15 Dec 2026 07:06:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFD07606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1DB7606A31F;
+	Tue, 15 Dec 2026 07:30:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1DB7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=DhaXqKEb
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jpSlW3hBPz8Xrrc;
-	Tue, 15 Dec 2026 15:06:47 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1797318407;
-	bh=1dL9blOTsh3FMyYXJ/Qmyf/SV75ZEa2CLIKvrWYK/jM=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=DhaXqKEb+e/eQBgBRBo9gWl+Gbf4YRVUDw1hSHWQuL6qNKGH9ilKLadMt/P853Py/
-	 OJTAsJflGuiq124LmB7uQJ8zYQE9cAYLkHV4maSnufVTJSjT1k6ebyhbH8MGWiw3yC
-	 NlYHS2KTb/pqMNXkKajRnwEf7SMK2QQzxkEEpyLhjtDhcv6IDzXayb3KqNEPbZ8EEl
-	 gRpIm9jzZ7aOQ8SaPnXWmPtQ6wwRhAd7VT9goRVWzOGrMnhCle5zLJ0yMCwErjHetH
-	 AASILomrwfq50PO952zF4eLbtFogQoazr8nNL2ytHOKRZZjTVpgsltfFnT551b9Isc
-	 MDNP1r71XMVRQ==
-Received: from xaxapp04.zte.com.cn ([10.99.98.157])
-	by mse-fl2.zte.com.cn with SMTP id 6BF76aCN045144;
-	Tue, 15 Dec 2026 15:06:36 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp01[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Tue, 15 Dec 2026 15:06:38 +0800 (CST)
-X-Zmail-TransId: 2af96b20e6feca8-4c99b
-X-Mailer: Zmail v1.0
-Message-ID: <20261215150638636_z2YqVy3AvrARk4IJItSg@zte.com.cn>
-In-Reply-To: <202612151506363504N2QOwB5zywEb4ibd879G@zte.com.cn>
-References: 202612151506363504N2QOwB5zywEb4ibd879G@zte.com.cn
-Date: Tue, 15 Dec 2026 15:06:38 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MM9jCPOQ
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3U96F1815288;
+	Tue, 15 Dec 2026 07:30:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=sW9HVB
+	w9yoZn5e+GTZxzyEHTvrszoHp9rzVu50gwL2o=; b=MM9jCPOQtwKGdAxntvwmmx
+	rf3HW/CmgZ/ibRDbvJKKE1rz4omiQDsr7PyjYOrAWHHRoheVPMHwfQ0mK2lruNxB
+	RkWfYvPKVOHGEXtUGTJh3E3DMansg9gIic/wza6d8/EFwrh/0W5LI8vFTukbuy/m
+	Y5jRce6thWCYPegEIT72MlpKaqCM9fTkajmBKi3wzrY7O+F8BPY8FWClHgNop4dm
+	LrB5G6Ex2Rp/S0nZtvF9GPYkQyVjwIGmqUYTJtFuIgKFcc+jlzlWOVfFBPtSpYh8
+	Sr6w06OJZZQTfkPaMU0k/knCF8A7KZhi8/UnFu/n2XTYXFn3kaWpIE1gZrgPbl+A
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyeme3aq-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 07:30:09 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3JGk93317796;
+	Tue, 15 Dec 2026 07:30:08 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhhkjrepa-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 07:30:08 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BF7U6oF19137228
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 07:30:07 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5393758064;
+	Tue, 15 Dec 2026 07:30:06 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7BE0658063;
+	Tue, 15 Dec 2026 07:30:01 +0000 (GMT)
+Received: from [9.124.218.195] (unknown [9.124.218.195])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 07:30:01 +0000 (GMT)
+Message-ID: <77475591-5369-4915-9fc4-ff239c21850b@linux.ibm.com>
+Date: Tue, 15 Dec 2026 12:59:59 +0530
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -72,201 +85,504 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <tom.leiming@gmail.com>, <axboe@kernel.dk>
-Cc: <linux-block@vger.kernel.org>, <shuah@kernel.org>,
-        <linux-kselftest@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIDEvMl0gdWJsazogY2FuY2VsIGNvbW1hbmRzIGxlZnQgcGVuZGluZyBkdXJpbmcgcmVjb3Zlcnk=?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6BF76aCN045144
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Tue, 15 Dec 2026 15:06:47 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B20E707.000/4jpSlW3hBPz8Xrrc
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] powerpc/bpf: Support indirect calls to BPF
+ subprograms
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+        linuxppc-dev@lists.ozlabs.org
+Cc: maddy@linux.ibm.com, hbathini@linux.ibm.com, ast@kernel.org,
+        daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+        shuah@kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261130070307.126765-1-shivani@linux.ibm.com>
+ <210531b3-3c45-4bc2-ae94-585a455957bd@kernel.org>
+Content-Language: en-US
+From: Shivani Nittor <shivani@linux.ibm.com>
+In-Reply-To: <210531b3-3c45-4bc2-ae94-585a455957bd@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAyOSBTYWx0ZWRfX0ANX2xzsaS6Y
+ BHkDXbzeh/ufDtnjMvZvq3qlfqU8NmzzHY/kHgZqB8h3VS7BOjX3QSS7q4poRUrkYNhbbqNBaII
+ J8wq9QrvnnFs92tu28wRm5QNTBMl1pE=
+X-Proofpoint-GUID: JFV8dZH94fW_ZTlWXuxvY-gfhT5btWvo
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b20ec81 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
+ a=lYj_tg945O3QMIG4zhQA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: Tg6c1cLO5xHxWi9yCdGWO1B_eLGYkeWk
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAyOSBTYWx0ZWRfX3aOIFbGW9zCL
+ gXBiZfmQ0wtteYobXDeltynyLqdGYAJknkgIDkdp66hwzHIXGizx2cA8xzsHe7tcLSFGwkuACoK
+ km+UUjMtUl6BfS4tJ4FIV93c6xWSy8nqjk7WXEejXon7FvgItEu8MNlwxYqcAFrnjVa0XenYXH3
+ KPlGGpR9oL8zTSHFbdGjeBBoyRiIa2ClY6nOYQyclvH7aJdNWlGQvue2EbE4yV4xm1bC0sAoltb
+ m8lpwTfIwvx+lsidArFCzAYWjVUsg+Hx5GsaKQ+fBUPxACv7bGktgr16EyZ5xCs5VbcUoxAZvGN
+ s72Om/0Orb6he/ZIYDynB5469+lB/7B2m7oZDn/zsSwS6dpRGDD/lL2sAryA1ZDPVa2bCj8bUE+
+ WsqlDxXX9HCMOF9Cdv6pStGfmLRR9tPA6HOUECCa7w8FHodXGhwRUKr6LCBtxNSlibC+aXx/cHj
+ DmZfSuDCyTApjCdlz/A==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150029
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+Hi Christophe,
 
-Commit b79225a8965f ("ublk: cancel commits arriving after the quiesce
-scan") handles a COMMIT_AND_FETCH_REQ that arrives after cancellation
-scans its tag. Two paths can still leave the server waiting for a
-completion and keep the device from reaching QUIESCED.
+The two tests, callx_tail_call_in_callee and callx_tail_call_in_caller, 
+are failing on PPC32 because subprogram tail calls are not supported. 
+The verifier rejects both with the generic error "mixing of tail_calls 
+and bpf-to-bpf calls is not supported".
 
-A NEED_GET_DATA command can requeue its request after mapping fails.
-That command remains active, but cancellation prevents dispatch from
-handing it another request. Separately, COMMIT can publish the next
-FETCH before a scan starts, while a registered buffer keeps the old
-request started. The scan then skips the new FETCH because it sees
-the old request's started state.
+The main CALLX tests are passing, but these two tail-call tests are 
+failing. Should we leave them unsupported on PPC32, or would you suggest 
+doing anything else?
 
-Mark a COMMIT ready for cancellation once its handler is done using the
-command. Clear the flag before queuing task work for a new request in
-both non-batch dispatch paths. With dispatch quiesced, the scan can
-therefore distinguish a reference to the old request from task work
-for a new one. Keep the started-request check for other commands.
+Here is the error log:
 
-Run the same cancel check after a COMMIT or a NEED_GET_DATA mapping
-failure. Pair the command publication and cancellation checks with
-full barriers so the scan and the handler cannot both miss each
-other's state. The existing cancel lock still arbitrates completion.
-The queue also stays canceling when the quiesce idle wait fails, so a
-command that arrives after the failed wait also takes the cancellation
-path.
 
-Fixes: b465ae7b2524 ("ublk: add feature UBLK_F_QUIESCE")
-Link: https://lore.kernel.org/r/avkYMF-_bBaIfBly@fedora-laptop
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
----
-This is the driver part of a two-patch follow-up on top of
-b79225a8965f, which took patch 3/4 of the original series.
+root@debian-powerpc:~# ./test_progs -t 
+verifier_callx/callx_tail_call_in_callee
+tester_init:PASS:tester_log_buf 0 nsec
+process_subtest:PASS:obj_open_mem 0 nsec
+process_subtest:PASS:specs_alloc 0 nsec
+run_subtest:PASS:obj_open_mem 0 nsec
+libbpf: prog 'callx_tail_call_in_callee': BPF program load failed: -EINVAL
+libbpf: prog 'callx_tail_call_in_callee': failed to load: -EINVAL
+libbpf: failed to load object 'verifier_callx'
+run_subtest:PASS:unexpected_load_success 0 nsec
+validate_msgs:FAIL:1014 expect_msg
+VERIFIER LOG:
+=============
+0: R1=ctx() R10=fp0
+; asm volatile ( @ verifier_callx.c:776
+0: (18) r2 = 0x3                      ; R2=func()
+2: (8d) callx r2
+caller:
+  R10=fp0
+callee:
+  frame1: R1=ctx() R2=func() R10=fp0
+4: frame1: R1=ctx() R10=fp0
+; asm volatile ( @ verifier_callx.c:760
+4: (18) r2 = 0xc2d57500               ; frame1: 
+R2=map_ptr(map=map_prog,ks=4,vs=4)
+6: (b7) r3 = 0                        ; frame1: R3=0
+7: (85) call bpf_tail_call#12
+mixing of tail_calls and bpf-to-bpf calls is not supported
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 
+peak_states 0 mark_read 0
+=============
+EXPECTED   SUBSTR: 'tail_calls are not allowed in functions called via 
+callx'
+#650/29  verifier_callx/callx_tail_call_in_callee:FAIL
+#650     verifier_callx:FAIL
+tester_init:PASS:tester_log_buf 0 nsec
+process_subtest:PASS:obj_open_mem 0 nsec
+process_subtest:PASS:specs_alloc 0 nsec
+run_subtest:PASS:obj_open_mem 0 nsec
+libbpf: prog 'callx_tail_call_in_callee': BPF program load failed: -EINVAL
+libbpf: prog 'callx_tail_call_in_callee': failed to load: -EINVAL
+libbpf: failed to load object 'verifier_callx'
+run_subtest:PASS:unexpected_load_success 0 nsec
+validate_msgs:FAIL:1014 expect_msg
+VERIFIER LOG:
+=============
+0: R1=ctx() R10=fp0
+; asm volatile ( @ verifier_callx.c:776
+0: (18) r2 = 0x3                      ; R2=func()
+2: (8d) callx r2
+caller:
+  R10=fp0
+callee:
+  frame1: R1=ctx() R2=func() R10=fp0
+4: frame1: R1=ctx() R10=fp0
+; asm volatile ( @ verifier_callx.c:760
+4: (18) r2 = 0xc20f0a00               ; frame1: 
+R2=map_ptr(map=map_prog,ks=4,vs=4)
+6: (b7) r3 = 0                        ; frame1: R3=0
+7: (85) call bpf_tail_call#12
+mixing of tail_calls and bpf-to-bpf calls is not supported
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 
+peak_states 0 mark_read 0
+=============
+EXPECTED   SUBSTR: 'tail_calls are not allowed in functions called via 
+callx'
+#651/29  verifier_callx/callx_tail_call_in_callee:FAIL
+#651     verifier_callx:FAIL
+#652     verifier_callx_rodata:OK
+#653     verifier_callx_rodata:OK
 
-The scenarios were run on 29beb21 (next-20261204) in a 4-vCPU QEMU/TCG
-guest.  unpatched is that tree with only b79225a8965f; patched adds
-this patch.  Both kernels use the same initramfs, built from the
-companion selftest, and no kernel hook is used.
+All error logs:
+tester_init:PASS:tester_log_buf 0 nsec
+process_subtest:PASS:obj_open_mem 0 nsec
+process_subtest:PASS:specs_alloc 0 nsec
+run_subtest:PASS:obj_open_mem 0 nsec
+libbpf: prog 'callx_tail_call_in_callee': BPF program load failed: -EINVAL
+libbpf: prog 'callx_tail_call_in_callee': failed to load: -EINVAL
+libbpf: failed to load object 'verifier_callx'
+run_subtest:PASS:unexpected_load_success 0 nsec
+validate_msgs:FAIL:1014 expect_msg
+VERIFIER LOG:
+=============
+0: R1=ctx() R10=fp0
+; asm volatile ( @ verifier_callx.c:776
+0: (18) r2 = 0x3                      ; R2=func()
+2: (8d) callx r2
+caller:
+  R10=fp0
+callee:
+  frame1: R1=ctx() R2=func() R10=fp0
+4: frame1: R1=ctx() R10=fp0
+; asm volatile ( @ verifier_callx.c:760
+4: (18) r2 = 0xc2d57500               ; frame1: 
+R2=map_ptr(map=map_prog,ks=4,vs=4)
+6: (b7) r3 = 0                        ; frame1: R3=0
+7: (85) call bpf_tail_call#12
+mixing of tail_calls and bpf-to-bpf calls is not supported
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 
+peak_states 0 mark_read 0
+=============
+EXPECTED   SUBSTR: 'tail_calls are not allowed in functions called via 
+callx'
+#650/29  verifier_callx/callx_tail_call_in_callee:FAIL
+#650     verifier_callx:FAIL
+tester_init:PASS:tester_log_buf 0 nsec
+process_subtest:PASS:obj_open_mem 0 nsec
+process_subtest:PASS:specs_alloc 0 nsec
+run_subtest:PASS:obj_open_mem 0 nsec
+libbpf: prog 'callx_tail_call_in_callee': BPF program load failed: -EINVAL
+libbpf: prog 'callx_tail_call_in_callee': failed to load: -EINVAL
+libbpf: failed to load object 'verifier_callx'
+run_subtest:PASS:unexpected_load_success 0 nsec
+validate_msgs:FAIL:1014 expect_msg
+VERIFIER LOG:
+=============
+0: R1=ctx() R10=fp0
+; asm volatile ( @ verifier_callx.c:776
+0: (18) r2 = 0x3                      ; R2=func()
+2: (8d) callx r2
+caller:
+  R10=fp0
+callee:
+  frame1: R1=ctx() R2=func() R10=fp0
+4: frame1: R1=ctx() R10=fp0
+; asm volatile ( @ verifier_callx.c:760
+4: (18) r2 = 0xc20f0a00               ; frame1: 
+R2=map_ptr(map=map_prog,ks=4,vs=4)
+6: (b7) r3 = 0                        ; frame1: R3=0
+7: (85) call bpf_tail_call#12
+mixing of tail_calls and bpf-to-bpf calls is not supported
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 
+peak_states 0 mark_read 0
+=============
+EXPECTED   SUBSTR: 'tail_calls are not allowed in functions called via 
+callx'
+#651/29  verifier_callx/callx_tail_call_in_callee:FAIL
+#651     verifier_callx:FAIL
+Summary: 2/0 PASSED, 0 SKIPPED, 2/2 FAILED
+---------------------------------------------------------------
+root@debian-powerpc:~# ./test_progs -t 
+verifier_callx/callx_tail_call_in_caller
+tester_init:PASS:tester_log_buf 0 nsec
+process_subtest:PASS:obj_open_mem 0 nsec
+process_subtest:PASS:specs_alloc 0 nsec
+run_subtest:PASS:obj_open_mem 0 nsec
+libbpf: prog 'callx_tail_call_in_caller': BPF program load failed: -EINVAL
+libbpf: prog 'callx_tail_call_in_caller': failed to load: -EINVAL
+libbpf: failed to load object 'verifier_callx'
+run_subtest:FAIL:unexpected_load_failure unexpected error: -22 (errno 22)
+VERIFIER LOG:
+=============
+0: R1=ctx() R10=fp0
+; asm volatile ( @ verifier_callx.c:790
+0: (bf) r6 = r1                       ; R1=ctx() R6=ctx()
+1: (b7) r1 = 2                        ; R1=2
+2: (18) r2 = 0xa                      ; R2=func()
+4: (8d) callx r2
+caller:
+  R6=ctx() R10=fp0
+callee:
+  frame1: R1=2 R2=func() R10=fp0
+13: frame1: R1=2 R10=fp0
+; asm volatile ( @ verifier_callx.c:46
+13: (bf) r0 = r1                      ; frame1: R0=2 R1=2
+14: (07) r0 += 1                      ; frame1: R0=3
+15: (95) exit
+returning from callee:
+  frame1: R0=3 R1=2 R10=fp0
+to caller at 5:
+  R0=3 R6=ctx() R10=fp0
+; asm volatile ( @ verifier_callx.c:790
+5: (bf) r7 = r0                       ; R0=3 R7=3
+6: (bf) r1 = r6                       ; R1=ctx() R6=ctx()
+7: (18) r2 = 0xc2d57200               ; R2=map_ptr(map=map_prog,ks=4,vs=4)
+9: (b7) r3 = 0                        ; R3=0
+10: (85) call bpf_tail_call#12
+mixing of tail_calls and bpf-to-bpf calls is not supported
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 
+peak_states 1 mark_read 0
+=============
+#650/30  verifier_callx/callx_tail_call_in_caller:FAIL
+#650     verifier_callx:FAIL
+tester_init:PASS:tester_log_buf 0 nsec
+process_subtest:PASS:obj_open_mem 0 nsec
+process_subtest:PASS:specs_alloc 0 nsec
+run_subtest:PASS:obj_open_mem 0 nsec
+libbpf: prog 'callx_tail_call_in_caller': BPF program load failed: -EINVAL
+libbpf: prog 'callx_tail_call_in_caller': failed to load: -EINVAL
+libbpf: failed to load object 'verifier_callx'
+run_subtest:FAIL:unexpected_load_failure unexpected error: -22 (errno 22)
+VERIFIER LOG:
+=============
+0: R1=ctx() R10=fp0
+; asm volatile ( @ verifier_callx.c:790
+0: (bf) r6 = r1                       ; R1=ctx() R6=ctx()
+1: (b7) r1 = 2                        ; R1=2
+2: (18) r2 = 0xa                      ; R2=func()
+4: (8d) callx r2
+caller:
+  R6=ctx() R10=fp0
+callee:
+  frame1: R1=2 R2=func() R10=fp0
+13: frame1: R1=2 R10=fp0
+; asm volatile ( @ verifier_callx.c:46
+13: (bf) r0 = r1                      ; frame1: R0=2 R1=2
+14: (07) r0 += 1                      ; frame1: R0=3
+15: (95) exit
+returning from callee:
+  frame1: R0=3 R1=2 R10=fp0
+to caller at 5:
+  R0=3 R6=ctx() R10=fp0
+; asm volatile ( @ verifier_callx.c:790
+5: (bf) r7 = r0                       ; R0=3 R7=3
+6: (bf) r1 = r6                       ; R1=ctx() R6=ctx()
+7: (18) r2 = 0xc2d57500               ; R2=map_ptr(map=map_prog,ks=4,vs=4)
+9: (b7) r3 = 0                        ; R3=0
+10: (85) call bpf_tail_call#12
+mixing of tail_calls and bpf-to-bpf calls is not supported
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 
+peak_states 1 mark_read 0
+=============
+#651/30  verifier_callx/callx_tail_call_in_caller:FAIL
+#651     verifier_callx:FAIL
+#652     verifier_callx_rodata:OK
+#653     verifier_callx_rodata:OK
 
-                            unpatched              patched
-  delayed COMMIT            write done, QUIESCED   write done, QUIESCED
-  late NEED_GET_DATA        3/4 ABORT             4/4 ABORT
-  held COMMIT               3/4 ABORT             4/4 ABORT
-  stop_restart              8/8 reads             8/8 reads
-  stop_live_restart         8/8 reads             8/8 reads
+All error logs:
+tester_init:PASS:tester_log_buf 0 nsec
+process_subtest:PASS:obj_open_mem 0 nsec
+process_subtest:PASS:specs_alloc 0 nsec
+run_subtest:PASS:obj_open_mem 0 nsec
+libbpf: prog 'callx_tail_call_in_caller': BPF program load failed: -EINVAL
+libbpf: prog 'callx_tail_call_in_caller': failed to load: -EINVAL
+libbpf: failed to load object 'verifier_callx'
+run_subtest:FAIL:unexpected_load_failure unexpected error: -22 (errno 22)
+VERIFIER LOG:
+=============
+0: R1=ctx() R10=fp0
+; asm volatile ( @ verifier_callx.c:790
+0: (bf) r6 = r1                       ; R1=ctx() R6=ctx()
+1: (b7) r1 = 2                        ; R1=2
+2: (18) r2 = 0xa                      ; R2=func()
+4: (8d) callx r2
+caller:
+  R6=ctx() R10=fp0
+callee:
+  frame1: R1=2 R2=func() R10=fp0
+13: frame1: R1=2 R10=fp0
+; asm volatile ( @ verifier_callx.c:46
+13: (bf) r0 = r1                      ; frame1: R0=2 R1=2
+14: (07) r0 += 1                      ; frame1: R0=3
+15: (95) exit
+returning from callee:
+  frame1: R0=3 R1=2 R10=fp0
+to caller at 5:
+  R0=3 R6=ctx() R10=fp0
+; asm volatile ( @ verifier_callx.c:790
+5: (bf) r7 = r0                       ; R0=3 R7=3
+6: (bf) r1 = r6                       ; R1=ctx() R6=ctx()
+7: (18) r2 = 0xc2d57200               ; R2=map_ptr(map=map_prog,ks=4,vs=4)
+9: (b7) r3 = 0                        ; R3=0
+10: (85) call bpf_tail_call#12
+mixing of tail_calls and bpf-to-bpf calls is not supported
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 
+peak_states 1 mark_read 0
+=============
+#650/30  verifier_callx/callx_tail_call_in_caller:FAIL
+#650     verifier_callx:FAIL
+tester_init:PASS:tester_log_buf 0 nsec
+process_subtest:PASS:obj_open_mem 0 nsec
+process_subtest:PASS:specs_alloc 0 nsec
+run_subtest:PASS:obj_open_mem 0 nsec
+libbpf: prog 'callx_tail_call_in_caller': BPF program load failed: -EINVAL
+libbpf: prog 'callx_tail_call_in_caller': failed to load: -EINVAL
+libbpf: failed to load object 'verifier_callx'
+run_subtest:FAIL:unexpected_load_failure unexpected error: -22 (errno 22)
+VERIFIER LOG:
+=============
+0: R1=ctx() R10=fp0
+; asm volatile ( @ verifier_callx.c:790
+0: (bf) r6 = r1                       ; R1=ctx() R6=ctx()
+1: (b7) r1 = 2                        ; R1=2
+2: (18) r2 = 0xa                      ; R2=func()
+4: (8d) callx r2
+caller:
+  R6=ctx() R10=fp0
+callee:
+  frame1: R1=2 R2=func() R10=fp0
+13: frame1: R1=2 R10=fp0
+; asm volatile ( @ verifier_callx.c:46
+13: (bf) r0 = r1                      ; frame1: R0=2 R1=2
+14: (07) r0 += 1                      ; frame1: R0=3
+15: (95) exit
+returning from callee:
+  frame1: R0=3 R1=2 R10=fp0
+to caller at 5:
+  R0=3 R6=ctx() R10=fp0
+; asm volatile ( @ verifier_callx.c:790
+5: (bf) r7 = r0                       ; R0=3 R7=3
+6: (bf) r1 = r6                       ; R1=ctx() R6=ctx()
+7: (18) r2 = 0xc2d57500               ; R2=map_ptr(map=map_prog,ks=4,vs=4)
+9: (b7) r3 = 0                        ; R3=0
+10: (85) call bpf_tail_call#12
+mixing of tail_calls and bpf-to-bpf calls is not supported
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 
+peak_states 1 mark_read 0
+=============
+#651/30  verifier_callx/callx_tail_call_in_caller:FAIL
+#651     verifier_callx:FAIL
+Summary: 2/0 PASSED, 0 SKIPPED, 2/2 FAILED
 
-On patched both command scenarios reach QUIESCED and the held COMMIT
-write completes.  On unpatched the fourth tag in each returns no ABORT
-within the 3 s wait.  The test ran twice per kernel with the same
-results.  It covers these three arrival patterns only; concurrent
-buffer registration and unregistration, other buffer modes, and
-weak-memory architectures were not exercised.
 
- drivers/block/ublk_drv.c | 49 +++++++++++++++++++++++++++++++---------
- 1 file changed, 38 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-index bfeda6dbf928961f577bdb2e436947563fed1f31..2e359414e12886b52c2fef961432a7f5a42790c6 100644
---- a/drivers/block/ublk_drv.c
-+++ b/drivers/block/ublk_drv.c
-@@ -185,6 +185,12 @@ struct ublk_batch_io_data {
-  */
- #define UBLK_IO_FLAG_AUTO_BUF_REG 	0x10
- 
-+/*
-+ * COMMIT published a command, but its old request may still hold references.
-+ * Cleared before task work is queued to this command for a new request.
-+ */
-+#define UBLK_IO_FLAG_COMMIT_READY	0x20
-+
- /* atomic RW with ubq->cancel_lock */
- #define UBLK_IO_FLAG_CANCELED	0x80000000
- 
-@@ -2104,9 +2110,11 @@ static void ublk_batch_queue_cmd(struct ublk_queue *ubq, struct request *rq, boo
- 
- static void ublk_queue_cmd(struct ublk_queue *ubq, struct request *rq)
- {
--	struct io_uring_cmd *cmd = ubq->ios[rq->tag].cmd;
-+	struct ublk_io *io = &ubq->ios[rq->tag];
-+	struct io_uring_cmd *cmd = io->cmd;
- 	struct ublk_uring_cmd_pdu *pdu = ublk_get_uring_cmd_pdu(cmd);
- 
-+	WRITE_ONCE(io->flags, io->flags & ~UBLK_IO_FLAG_COMMIT_READY);
- 	pdu->req = rq;
- 	io_uring_cmd_complete_in_task(cmd, ublk_cmd_tw_cb);
- }
-@@ -2291,6 +2299,8 @@ static void ublk_queue_rqs(struct rq_list *rqlist)
- 			continue;
- 		}
- 
-+		WRITE_ONCE(this_io->flags,
-+			   this_io->flags & ~UBLK_IO_FLAG_COMMIT_READY);
- 		if (io && !ublk_belong_to_same_batch(io, this_io) &&
- 				!rq_list_empty(&submit_list))
- 			ublk_queue_cmd_list(io, &submit_list);
-@@ -2511,7 +2521,7 @@ static void ublk_set_canceling(struct ublk_device *ub, bool canceling)
- 
- 	ub->canceling = canceling;
- 	for (i = 0; i < ub->dev_info.nr_hw_queues; i++)
--		ublk_get_queue(ub, i)->canceling = canceling;
-+		WRITE_ONCE(ublk_get_queue(ub, i)->canceling, canceling);
- }
- 
- static bool ublk_check_and_reset_active_ref(struct ublk_device *ub)
-@@ -2830,14 +2840,21 @@ static void ublk_cancel_cmd(struct ublk_queue *ubq, u16 tag,
- 	struct ublk_io *io = &ubq->ios[tag];
- 	struct ublk_device *ub = ubq->dev;
- 	struct request *req;
-+	unsigned int flags;
- 
--	if (!(io->flags & UBLK_IO_FLAG_ACTIVE))
-+	/* Pair with the publication barrier in ublk_ch_uring_cmd_local(). */
-+	smp_mb();
-+	flags = READ_ONCE(io->flags);
-+	if (!(flags & UBLK_IO_FLAG_ACTIVE))
- 		return;
--
- 	/*
--	 * Don't try to cancel this command if the request is started for
--	 * avoiding race between io_uring_cmd_done() and
--	 * io_uring_cmd_complete_in_task().
-+	 * A committed request can retain buffer references while its next
-+	 * command is waiting. That request has no task work using this cmd.
-+	 * Dispatch clears COMMIT_READY before queuing new task work; setting
-+	 * canceling with dispatch quiesced makes that clear visible here.
-+	 *
-+	 * Otherwise, keep the started-request guard to avoid racing
-+	 * io_uring_cmd_done() against io_uring_cmd_complete_in_task().
- 	 *
- 	 * Either the started request will be aborted via __ublk_abort_rq(),
- 	 * then this uring_cmd is canceled next time, or it will be done in
-@@ -2845,7 +2862,8 @@ static void ublk_cancel_cmd(struct ublk_queue *ubq, u16 tag,
- 	 * that ublk_dispatch_req() is always called
- 	 */
- 	req = blk_mq_tag_to_rq(ub->tag_set.tags[ubq->q_id], tag);
--	if (req && blk_mq_request_started(req) && req->tag == tag)
-+	if (!(flags & UBLK_IO_FLAG_COMMIT_READY) && req &&
-+	    blk_mq_request_started(req) && req->tag == tag)
- 		return;
- 
- 	ublk_complete_cancelled_cmd(ubq, io, issue_flags);
-@@ -3573,6 +3591,8 @@ static int ublk_ch_uring_cmd_local(struct io_uring_cmd *cmd,
- 		ublk_apply_io_buf(ub, io, cmd, addr, &auto_buf, &buf_idx);
- 		if (buf_idx != UBLK_INVALID_BUF_IDX)
- 			io_buffer_unregister(cmd, buf_idx, issue_flags);
-+		/* No further access to cmd: cancellation may now complete it. */
-+		WRITE_ONCE(io->flags, io->flags | UBLK_IO_FLAG_COMMIT_READY);
- 		compl = ublk_need_complete_req(ub, io);
- 
- 		if (req_op(req) == REQ_OP_ZONE_APPEND)
-@@ -3580,9 +3600,6 @@ static int ublk_ch_uring_cmd_local(struct io_uring_cmd *cmd,
- 		if (compl)
- 			__ublk_complete_rq(req, io, ublk_dev_need_map_io(ub), NULL);
- 
--		/* Quiesce may have scanned this slot before this command arrived. */
--		if (unlikely(READ_ONCE(ubq->canceling)))
--			ublk_complete_cancelled_cmd(ubq, io, issue_flags);
- 		break;
- 	}
- 	case UBLK_IO_NEED_GET_DATA:
-@@ -3603,6 +3620,16 @@ static int ublk_ch_uring_cmd_local(struct io_uring_cmd *cmd,
- 	default:
- 		goto out;
- 	}
-+	/*
-+	 * Publish ACTIVE before testing canceling, paired with ublk_cancel_cmd().
-+	 * This also covers NEED_GET_DATA falling back to requeue. queue_rq sees
-+	 * canceling after the queue is unquiesced and aborts requeued I/O.
-+	 * Keep the started-request check here: a request may have been queued
-+	 * to this command before cancellation began.
-+	 */
-+	smp_mb();
-+	if (unlikely(READ_ONCE(ubq->canceling)))
-+		ublk_cancel_cmd(ubq, tag, issue_flags);
- 	return -EIOCBQUEUED;
- 
-  out_done:
-
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+On 12/1/26 15:50, Christophe Leroy (CS GROUP) wrote:
+>
+>
+> Le 30/11/2026 à 08:03, Shivani Nittor a écrit :
+>> The BPF callx instruction allows indirect calls to BPF subprograms
+>> through function pointers. Unlike direct calls, where the target
+>> subprogram is known at JIT compilation time, callx requires the
+>> target address to be obtained at runtime.
+>>
+>> Add callx instruction support to the PowerPC BPF JIT for PPC64
+>> ELF ABI v2.
+>>
+>> Implement handling of BPF_CALL | BPF_X instructions by loading
+>> the target register into the count register (CTR) using mtctr
+>> and invoking the target subprogram using bctrl. Move the return
+>> value from r3 into BPF_REG_0 after the call. Setting SEEN_FUNC
+>> ensures the Link Register (LR) is preserved by the prologue and
+>> epilogue.
+>>
+>> Add bpf_jit_supports_callx() in bpf_jit_comp.c to indicate that
+>> CALLX is supported when CONFIG_PPC64_ELF_ABI_V2 is enabled.
+>
+> Can you also add support for PPC32:
+>
+> diff --git a/arch/powerpc/net/bpf_jit_comp.c 
+> b/arch/powerpc/net/bpf_jit_comp.c
+> index 233ea7472a15..c2bd925b21f0 100644
+> --- a/arch/powerpc/net/bpf_jit_comp.c
+> +++ b/arch/powerpc/net/bpf_jit_comp.c
+> @@ -566,7 +566,7 @@ bool bpf_jit_supports_subprog_tailcalls(void)
+>
+>  bool bpf_jit_supports_callx(void)
+>  {
+> -    return IS_ENABLED(CONFIG_PPC64_ELF_ABI_V2);
+> +    return IS_ENABLED(CONFIG_PPC64_ELF_ABI_V2) || 
+> IS_ENABLED(CONFIG_PPC32);
+>  }
+>
+>  bool bpf_jit_supports_timed_may_goto(void)
+> diff --git a/arch/powerpc/net/bpf_jit_comp32.c 
+> b/arch/powerpc/net/bpf_jit_comp32.c
+> index f5b9441cf46a..2ec64a4e53e1 100644
+> --- a/arch/powerpc/net/bpf_jit_comp32.c
+> +++ b/arch/powerpc/net/bpf_jit_comp32.c
+> @@ -1157,6 +1157,19 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 
+> *image, u32 *fimage, struct code
+>              /* else fall through to the epilogue */
+>              break;
+>
+> +        /*
+> +         * Indirect call to a BPF subprogram
+> +         */
+> +        case BPF_JMP | BPF_CALL | BPF_X:
+> +            ctx->seen |= SEEN_FUNC;
+> +
+> +            EMIT(PPC_RAW_MTCTR(dst_reg));
+> +            EMIT(PPC_RAW_BCTRL());
+> +
+> +            EMIT(PPC_RAW_MR(bpf_to_ppc(BPF_REG_0) - 1, _R3));
+> +            EMIT(PPC_RAW_MR(bpf_to_ppc(BPF_REG_0), _R4));
+> +            break;
+> +
+>          /*
+>           * Call kernel helper or bpf function
+>           */
+>
+>
+>>
+>> Signed-off-by: Shivani Nittor <shivani@linux.ibm.com>
+>> ---
+>>   arch/powerpc/net/bpf_jit_comp.c   |  5 +++++
+>>   arch/powerpc/net/bpf_jit_comp64.c | 21 +++++++++++++++++++++
+>>   2 files changed, 26 insertions(+)
+>>
+>> diff --git a/arch/powerpc/net/bpf_jit_comp.c 
+>> b/arch/powerpc/net/bpf_jit_comp.c
+>> index ce2966c52ac5..42762dc24198 100644
+>> --- a/arch/powerpc/net/bpf_jit_comp.c
+>> +++ b/arch/powerpc/net/bpf_jit_comp.c
+>> @@ -564,6 +564,11 @@ bool bpf_jit_supports_subprog_tailcalls(void)
+>>       return IS_ENABLED(CONFIG_PPC64);
+>>   }
+>>   +bool bpf_jit_supports_callx(void)
+>> +{
+>> +    return IS_ENABLED(CONFIG_PPC64_ELF_ABI_V2);
+>> +}
+>> +
+>>   bool bpf_jit_supports_timed_may_goto(void)
+>>   {
+>>       return IS_ENABLED(CONFIG_PPC64);
+>> diff --git a/arch/powerpc/net/bpf_jit_comp64.c 
+>> b/arch/powerpc/net/bpf_jit_comp64.c
+>> index c1e86fe0bd79..e5fda9cbb44b 100644
+>> --- a/arch/powerpc/net/bpf_jit_comp64.c
+>> +++ b/arch/powerpc/net/bpf_jit_comp64.c
+>> @@ -1745,6 +1745,27 @@ int bpf_jit_build_body(struct bpf_prog *fp, 
+>> u32 *image, u32 *fimage, struct code
+>>               /* else fall through to the epilogue */
+>>               break;
+>>   +        /*
+>> +         * Indirect call to a BPF subprogram
+>> +         * Supported only on PPC64 ELF ABI v2 (gated via
+>> +         * bpf_jit_supports_callx()).
+>> +         *
+>> +         * Note: The verifier guarantees that the target is a JITed BPF
+>> +         * subprog, whose prologue does not depend on r12 (the ELFv2
+>> +         * global entry point convention): r2 is reloaded from
+>> +         * paca->kernel_toc, or isn't used with PCREL. So the target
+>> +         * only needs to be in CTR, and r12 need not be set up.
+>> +         */
+>> +        case BPF_JMP | BPF_CALL | BPF_X:
+>> +            ctx->seen |= SEEN_FUNC;
+>> +
+>> +            EMIT(PPC_RAW_MTCTR(dst_reg));
+>> +            EMIT(PPC_RAW_BCTRL());
+>> +
+>> +            /* Move return value from r3 to BPF_REG_0 */
+>> +            EMIT(PPC_RAW_MR(bpf_to_ppc(BPF_REG_0), _R3));
+>> +            break;
+>> +
+>>           /*
+>>            * Call kernel helper or bpf function
+>>            */
+>
 -- 
-2.43.0
+Regards,
+Shivani Nittor
+
