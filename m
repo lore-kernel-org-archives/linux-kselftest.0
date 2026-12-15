@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328209;
-	b=rFqb3BG9DIRh9hamnXJbu/dtyht1NHPNZ+5RUoQOziyE5EixvNGZVXEbqFE7jwhoGMT4
-	 10eOTS35/tC64l3+pKZ0OLcB3fx0msHZaUKRWR1qqbrTVLgB8ttCek5N/c8ZwHwd1Cw0R
-	 jxCIL4Dh15G+1LaErCDTcPsOkfQaHCB3lpIJcy5/Srp6QpGcHZXhqDijJfgDgJ2UaWOPs
-	 pvxNJElnf3mkSnKOlPWJ5H9VzNjN2+STrcbyc6sYK44hQ8I4d4J0pBtD1hWahnPWVCC2c
-	 RrxmW0mAXxZaT3Y6kT5Ug/PiCN1MLf9FsqBMNjpdkvaYCiF5/EEceqmpMzglZbTIvmw==
+	t=1797328510;
+	b=3GQY/3q6avTRQnGlYSMWnXb0T1cId/dS1Wy3c9cRa5O70/DqCFDo1jtocH27aPIjxGAa
+	 HqtpM4HuqF4rwJ/2Fap6Nak4lLTcP/8LG0xai+TQ/r6N3UH+c6bYYRDJQZPRh0expPFcW
+	 wEviLT/WufhS5ye53l9eOaftuaYc+izHNYLMWz35BgwSXSloDAiedQJalMy9MlQLSuqmH
+	 NySS/PXnQEQKp7tFKoyLRk8Ge7Pc3L5EkXHkkvZp8kHTp6TQ7oOu2Zz82W2PvXnWdv5qJ
+	 iJJAcDF9th4k5U7JTCdukOVOhorPE27pej7Z4KCTzXezogMX7jyKLA30SkC5TO14c1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328209;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FFbYwNfowg9/PRamKNqzSO0jAw46d4je60DLnVVeNbY=;
-	b=reQbGMUtSMkV4Xw/5XiCrySrd7cpsDOrxstlRjwub9g0gi13BgDNQpiWIa419KLnLAxB
-	 pJmGV/z+8P9l5ioyD82RRa6zDEnJs5MXvdRP5lIjXurOdzpsWlKJt2cNhUdDCkIHQWwXB
-	 WaXGmF+auk6UmmZEtFjj+7hXym2dCGWGU4jKHaCR+64hWECmeSCRQTShtHKicgsVblvNA
-	 Koz5TySTfeiYgNTjPxUKjMVIKALNO9CFyzF7W7vWhETlvRJdCMR5hIUh5y8UvZZ2mE5x4
-	 ctBlKzR1h9rOhc7bNdsCCAuE5T8UC8W7HGa1UwS2TDWWmDafcIHt0746tc9185aXpjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328510;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=PVGJWxZ2gBJ0ShJfWcszm9UJ5mX/r0f9DzIDxT7D/0k=;
+	b=qX+1DP6i7e1JTa6L8Ser/3ISRBOp4pzR2s/WVEL9bTddjMMI17+lXJt23Hnflh/wLLVa
+	 b8dvGwS4ojUKTorBinC7xuY/GHxZXS13IFi/F+0p/3/l4kQgmZx3nQ0XP/BUl1hGPSMgo
+	 JhH2bNml8ienf3P7zIa+5wJhSGWZ9iHdg2tX3m7h/iyl8HZCA1W8xMyIyOkSywxsUbMf9
+	 GgpSc3Q13kLISrh/pk8Rtf1SjXRZdaL1jO2fSPYieax2YmZWg1uMRNt3GqoxkaApA9aXD
+	 DI/u5UAQmj7gHenVdkGUAMpCTklKaRkIGZl1dBY1ncE6H8oWxoAjg5D8/alXDk6Uo6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rH6q29/n";
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ASuzaE0i;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 285E0606A32E
-	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 09:50:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 285E0606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 934EF606A32F
+	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 09:55:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 934EF606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rH6q29/n
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb6756bb1cso666175e9.2
-        for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 01:50:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797328207; x=1797933007; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FFbYwNfowg9/PRamKNqzSO0jAw46d4je60DLnVVeNbY=;
-        b=rH6q29/nTSLcQlsH+SNLzxm0/VlLR+QGo4qqH9LX7grw1YE2g2FdSeiplwgGQRKC7m
-         dQXBN12VkkKpbno4AYW0c9hH7sp1EVKLh0lQVQ8jk4NK+f+c29nH9lxWFlmm11TitU0h
-         d0gN1QQ/2P/gU0AZ4JJ6dwSC5l3tWrA0Mf0ZnHA/FMW6pWFhkl7/bPIMQpOPHt8zVhPM
-         WAdyYxjKvuWxvsbiSRwzHLE/MhljO1Tij/cDWUVkRAdmq6NDJAzj22KwN1GVmpNQyYeh
-         xnLkU4t7zh5GJjQ6PO/Nx9QxNCivHdtunFH6wk9616YTac/LxtcBqGemYUfwntRVqsFh
-         uedg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797328207; x=1797933007;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FFbYwNfowg9/PRamKNqzSO0jAw46d4je60DLnVVeNbY=;
-        b=WWQJWRJsC0fTpJuCCKMw+XV8MOKGkjRKAYpDulNEZ7POH9uwAyo4BbbBFT1Fd+e3cs
-         PtkB6xcee31HZHRHm0ERnaJeZQYFds+P1vbv9kjC0LHNEgtBAQIb71yJCK9EOBNtXqMz
-         7qtkXNfURUTq5Cs7Hhu/FECInNCqRnMqgu8RzMPxWN1osWrP6ohuKyCbHxlfoNGviJ1t
-         +WBGQG9tu/x/IKbkn8B+iK3szNXnqvRlqju78qZ1aWC2eN1ZnsR3Qs0imhTaK0bi3uVp
-         4BCqJ07diByU2dEitCtK4eL+fmHLTD7vU7fUZJb226ohKkhHYNFL4KrvyT87lCdSy34Z
-         Z/9w==
-X-Forwarded-Encrypted: i=1; AL+hErE7wHvaUURnONdF44kv36zf2Jozq5PuVYosqF38oT6KRIa1OI+6dR5yuB67ftWyEaLLSJnnFuxR8bgZ8BsEbow=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+xVGcm1GG7ZX0U0GdfxNTA9n9q3/LfDpHI94sQH1/0ZBGRAdA8
-	l+Uhpz3QTUoHU9/Jd5nK8Fx0cItwrqnNp/Z3MWLFMe/F5Q96X4JwQ33Z
-X-Gm-Gg: AZFdTZfhOnZt/A2kL3g+/Fju+qSI8578Eod9CRf7/tbF93V7/EE+xNTSDDBVfLAeq9j
-	uGQ+71406HyyOU8XL8e7lgjuDNbohUj2uO43o7jts//dnNBrO3voEUiv31OB8RpkjjXXcWo8ztM
-	piioqYOe2Tjb95K7CpU+wAH5ihNzPzgnBlrxW12NujPj63UkQZPK3LNoLH43BzZ0joGNF3L4G/N
-	O9WyjxSBNR7+tf4V0fRA4pqmbor48IlVsM35CYQhcytQnvfFfedV6ZUFsqdr8Ad71a2JdPKf+WP
-	gq0K1DPn6zuWl3w0VgIC7zCHIIBEHpt7CsGeejEPb8j4mkXvo/Sv8/jXDQ5A/x3+G0giaMd4hdo
-	5vBjo5PIIMaaSzlCDXSSEcKnhLaptDVnCuiDIe3rWI7opX2Vmkwyahflk8THt5PO6ilkXEr+Vsq
-	KdT/w5KMWu2ibO43vvbXg0zSFiqGw1nE6GLmXcjOQoGxAhC4LzUBg8iDo2v5yRreUUYu7Mqa+8Q
-	BUCRVKxs4Y5bJoq/Nn3AK0bZirprG4W9sCIVUpWhnQazQm6TOSchhzs6SRcpu3JhB4RC6jqyK5+
-	XolsM/tdTgulkwa8PpEKnXPdnjINdNwnmNj8ZAp//vSCci9o/LdPjSMlyQWLgds4mY27Ix10CkP
-	VQezdNgaIChnfPz5TZbDXUjCgaKlH+gS7PMe1WZaHpN/rsFtZe6/F76aknevpC4zbpamU
-X-Received: by 2002:a05:600c:524e:b0:4bb:6c01:de9c with SMTP id 5b1f17b1804b1-4bd8c192008mr24052655e9.2.1797328207398;
-        Tue, 15 Dec 2026 01:50:07 -0800 (PST)
-Received: from [172.16.40.116] (host-212-114-211-252.customer.m-online.net. [212.114.211.252])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd31e9sm44301545e9.14.2026.12.15.01.50.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 01:50:06 -0800 (PST)
-Message-ID: <c57e08aa-5b14-4ea4-8de3-076bad6f0310@gmail.com>
-Date: Tue, 15 Dec 2026 10:50:05 +0100
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ASuzaE0i
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797328508;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PVGJWxZ2gBJ0ShJfWcszm9UJ5mX/r0f9DzIDxT7D/0k=;
+	b=ASuzaE0iPK8ybL9fVgzbN0w5EkFF9bZvtBH6rE4D/DSeR6rBVX7l+v93/Y1wM1oCqAhU/f
+	XPYDcAIHqfvkfR0Jk8Y00JVhKWaieZrvUTQcbMNCkfbwJUYp0Wbh1Tm1qLg1KGOQOb0rJW
+	GVXDtuUKONqgBJfh1spXQl2pLsycLVg=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-82-t4BG1wCvPEKN8dz6eIeGcQ-1; Tue,
+ 15 Dec 2026 09:55:03 +0000
+X-MC-Unique: t4BG1wCvPEKN8dz6eIeGcQ-1
+X-Mimecast-MFC-AGG-ID: t4BG1wCvPEKN8dz6eIeGcQ_1797328501
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 47D37180047F;
+	Tue, 15 Dec 2026 09:55:00 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 20CDB420;
+	Tue, 15 Dec 2026 09:54:54 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Petr Oros <poros@redhat.com>,
+	netdev@vger.kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	shuah@kernel.org,
+	rdunlap@infradead.org,
+	jani.nikula@intel.com,
+	vadim.fedorenko@linux.dev,
+	arkadiusz.kubalewski@intel.com,
+	jiri@resnulli.us,
+	ivecera@redhat.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v7 01/14] dpll: dpllsim: Add simulated DPLL device driver
+Date: Tue, 15 Dec 2026 10:54:47 +0100
+Message-ID: <20261215095452.3030986-1-poros@redhat.com>
+In-Reply-To: <179686145546.3148.2200595601047396201@kernel.org>
+References: <20261207120849.1074905-2-poros@redhat.com> <179686145546.3148.2200595601047396201@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -93,67 +94,50 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v11 3/3] selftests: net: hsr: verify segmentation and
- ordered forwarding
-To: Willem de Bruijn <willemb@google.com>, netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
- shuah@kernel.org, kees@kernel.org, petr.wozniak@gmail.com,
- qingfang.deng@linux.dev, fmaurer@redhat.com, luka.gejak@linux.dev,
- bigeasy@linutronix.de, xiaoliang.yang_1@nxp.com, skhawaja@google.com,
- liuhangbin@gmail.com, stable@vger.kernel.org, sdf.kernel@gmail.com,
- lukma@denx.de, fmancera@suse.de, danishanwar@ti.com
-References: <20261207213652.1989-4-xiexinet@gmail.com>
- <179693874679.3148.16785131524602559735@kernel.org>
- <f3b8a801-6ee2-42a4-8cf2-e06ceda6a3f4@gmail.com>
- <willemb.34976ac9d67fe@google.com>
-Content-Language: en-GB
-From: Xin Xie <xiexinet@gmail.com>
-Autocrypt: addr=xiexinet@gmail.com; keydata=
- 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
- sNySbH3veZ/55EtlXA==
-In-Reply-To: <willemb.34976ac9d67fe@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-On 15/12/2026 03:21, Willem de Bruijn wrote:
-> These are deterministic test synchronization bugs.
-> 
-> Please make both deterministic in v12 and add
-Thanks, I will fix both and add CONFIG_NET_SCHED=y in v12.
+On Thu, 10 Dec 2026 00:10:55 +0000, netdev-bot+sashiko@kernel.org wrote:
+> dpll_device_get() deduplicates on clock_id, device_idx and module
+> only. So if userspace writes the clock id of a built-in hardware DPLL
+> into clock_id, dpllsim_dev_deploy() gets the hardware driver's struct
+> dpll_device back instead of a new one. The documentation describes
+> that setup as supported. dpllsim_clock_id_in_use() cannot catch it,
+> because it only looks at the other dpllsim instances. Your own comment
+> above that function describes the same aliasing, it just does not stop
+> at the dpllsim instances when both drivers are built in.
 
--- 
-Xin
+The mechanism is right. I ran it with dpllsim and a second driver that
+takes its clock id from userspace both built in, netdevsim with the
+DPLL support of the follow-up series. With the same clock id the two
+got one dpll_device, and the one that registered later overwrote its
+type.
+
+It is not new with dpllsim though. The key belongs to the DPLL core,
+and a clock id set by userspace is in the tree already. zl3073x has the
+devlink parameter clock_id for it, which
+zl3073x_devlink_param_clock_id_validate() only checks to be non-zero,
+and after a reload the value goes to dpll_device_get() with
+THIS_MODULE. I have no board to run that case, but nothing on that path
+keeps a built-in zl3073x off the device of another built-in driver
+with the same clock id and index.
+
+Either way it takes root writing the clock id of another device on
+purpose. The selftests cannot get there, they skip a built-in dpllsim
+and hand out clock ids from 96000 up.
+
+> How do you want to handle this? Restricting DPLLSIM to modular builds
+> would keep the module pointer distinct. A check in the deploy path
+> alone would not cover the case where dpllsim goes live first and the
+> hardware driver probes afterwards, since the hardware driver would then
+> get the dpllsim device. Is there another key you could pass to
+> dpll_device_get() that cannot collide, or should the core help here?
+
+I would leave the series as it is. Two built-in drivers with one clock
+id are for the core to tell apart, a "depends on m" on the simulator
+alone would not change what happens to the others. The sentence in
+dpllsim.rst about a clock id that a hardware driver uses is true while
+the modules differ, which is the build the selftests ask for. With
+both as modules the same run gave two devices, and a lookup by the
+clock id answered "multiple matches".
+
