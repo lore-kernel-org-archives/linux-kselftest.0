@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797314863;
-	b=l3lXNwIPG8BvthyWtE72OiSIvo8LCqSOqqTApwLWOnIpK0OQ4rANUaXjxdCuR0Ft7a04
-	 6B30QurQ82XgLc/uRALFyF5tWKsVWwDCv3T1e4euwkWcaNliSqrbVvy9ACzsKwvrEIdjH
-	 oUcSgHRTzNrGKCsJ35dSYml0qx6EAJGsWcyBGT6u71YHFXs7ZeRei1vBYgWb7jWNsXrd/
-	 24tD675vXa9upnI5WTpaSY5mDBiDNDXXxp6ZR8xuhT9RMIADZNgx+vmNcH16macMGgCLN
-	 QTI9BNwVbeu6WWBCzvLT9dzn7k6Xw0e8unb14HaPt1cKTt/8kdhgQUUOaBrcBE8pM5g==
+	t=1797317385;
+	b=G38zpcleSGrSoT3vaiF+vhuEffNNRpGs54aII9eFf5o0KF6ZsuqQfY/PbqgOpioYwF2y
+	 C0Ss6hHuehdDEKvCsC82yoEPr0BTPsQ8W8T0RgvpHWzNiZzCUmeuTmNxeNhaEMLL9PfcI
+	 MI3D3U/aacqHiYC1ansz5ZmdUSljMAqFftS9KDZeXSGlv7L8lSPwRvrg4A/szMqxZqZJv
+	 lcjOt8QoABKgGbx6HkLBFNKAoZLEEYQM+XnHjspOoeyo75i9G+QHJsNcVqu6hphiN+Gmj
+	 eFWmiOz8xsLfcUqPyEbCrR9eRK+mg3wSpBLEBKyBLBK0jGsme2JDk+yVJmAiroOVlsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314863;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=po3fY4MGXx1Rwbpw/wsbRnReppmxHcAbKHnYO317PmA=;
-	b=e7aGnrwUIrD98bWu0ldeLT+gKaIi1/9pfhtZvX/8M32618A9uq2oY1tsbM/hfSn+Ejib
-	 +TsIY1l2r1JcPSPtpHFsaebjIkFHQThmg2lc7sLqOMTQQaaKENqJjEaceNn75yQnYXQUO
-	 1Z4vXASHut2kGrO5OQfvtsAshf7M+Q6LmUCCU18AJ8n4NmUF8IESsfYB91NtUVFzWFt0l
-	 q1mWFTO6K80OSFzfmNYulHcZsQEHEV52yXa3sxvCgIfhBa81K7okDKWJrUKRAUIKja92z
-	 tyEuIexbXHhWzqfVjWwxSZ+DBhDz+sO/lV3BsEoJVXe7oaDwsZY2cPGDfSciQ8RB6xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797317385;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=aPFg1wJEOFU/RQJRKpG+LCDpBHu0XD7hqzXmwacf8CY=;
+	b=qLvEBv4CqDlXBSystHRGzEAvh7J/66Co+Z3PFw/15RxOoQPucMdvFCqc9ZIPEmgzRpim
+	 eotfxPfRCebs5wKJzjTJMy/Gw1q4gemD/u3QE1MqwOSOCSPAuiHYDpGQU8+NcHk2s1CY9
+	 2rP9RfCRzUwrjxtRX0QgGpbT+CZ+HI+D1g/Xym6bZ7lh5qopYVuVk/9GpRtMTFtTOhpU7
+	 jSDDPVnK9WC4Un4aUElBAhJsN0/Khk26ripZb6S3L+RV3AXQ0pMD5QnKtcmICRyeyVoKO
+	 YmRs+3iQZ34eTUFZMhkfkhOuyE3AdkUePUgpabSHhBcAVByYJEJ8wSk0eZshMb003Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jYGGUjng;
-	arc=none smtp.remote-ip=91.218.175.80
-Received: from mta0.migadu.com (out-80.mta0.migadu.com [91.218.175.80])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B35B2606A33B
-	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 06:07:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B35B2606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IhY9eDaW;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 334F2606A31D;
+	Tue, 15 Dec 2026 06:49:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 334F2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jYGGUjng
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=y8Kf/xyPpk/kDUSBJ3SyKM7CHCg/wlCL1Hng9qRnBxk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797314860; v=1; x=1797919660;
- b=jYGGUjngb0R93LuCQLfR3p5E50y8rPOF+wxjEjF+6dDy/IDGElXO90maL/PRSWidFZMud72m
- wnAvEzUcHrTd7COZOPDq/b1HRcRQvRt7vYY5UKwo571aWGF6EJg4zhGkS0FaMXU/hETumSWlNWw
- NKmOYjcHO+tDdsoLPPGyYq/0=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 3a0a1ea21696e247;
-	Tue, 15 Dec 2026 06:07:40 +0000
-X-Mizu-Trace-ID: 3a0a1ea21696e247
-X-Migadu-Flow: FLOW_OUT
-From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Tue, 15 Dec 2026 14:06:41 +0800
-Subject: [PATCH net-next 3/3] selftests: bonding: add tests to verify
- updelay is honored
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IhY9eDaW
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7685A1477;
+	Mon, 14 Dec 2026 22:49:41 -0800 (PST)
+Received: from [10.164.19.84] (a081061.arm.com [10.164.19.84])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CC0493F86F;
+	Mon, 14 Dec 2026 22:49:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797317384; bh=9nFD/uLT8QMrlf+tZpUf1H0E2Dpd3bWd9db3qK2vZWE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=IhY9eDaW4KafiuLCqMpIhutu67ueYAZyXuILc3Msuvj/ubXHRD/HJdiBC+MpkZG7x
+	 RgdEWfkEvv08Alt85B94Ym1aSOdOSqaQoQKw8LKXg1Nbjqx2dzsnZgKiqqClBiMewN
+	 uvpiCWpXtuFnN/2U2z3d21BbrR/6+B1MlQLHlohg=
+Message-ID: <033d6ab1-3dc7-4f82-911f-3fd8c38e0962@arm.com>
+Date: Tue, 15 Dec 2026 12:19:37 +0530
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -60,134 +53,48 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v2 05/12] selftests/mm: mremap_test: skip test when
+ userfaultfd is unavailable
+To: ndokutovich@gmail.com
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@suse.com>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Shuah Khan <shuah@kernel.org>,
+ John Hubbard <jhubbard@nvidia.com>, Kalesh Singh <kaleshsingh@google.com>,
+ Anshuman Khandual <anshuman.khandual@arm.com>, Park Tae-sun
+ <ts930@dgu.ac.kr>, linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261102100211.141831-1-sarthak.sharma@arm.com>
+ <20261102100211.141831-6-sarthak.sharma@arm.com>
+ <db0b648f5fdd7fd798ee9fc6338b3cde.ndokutovich@gmail.com>
+Content-Language: en-US
+From: Sarthak Sharma <sarthak.sharma@arm.com>
+In-Reply-To: <db0b648f5fdd7fd798ee9fc6338b3cde.ndokutovich@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-bond_balance_rr-v1-3-9a19f8aedac3@kylinos.cn>
-References: <20261215-bond_balance_rr-v1-0-9a19f8aedac3@kylinos.cn>
-In-Reply-To: <20261215-bond_balance_rr-v1-0-9a19f8aedac3@kylinos.cn>
-To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Willem de Bruijn <willemb@google.com>, 
- Paolo Abeni <pabeni@redhat.com>, 
- Jonathan Toppins <jon.toppins+linux@gmail.com>, 
- Shuah Khan <shuah@kernel.org>
-Cc: Hangbin Liu <hangbin.liu@linux.dev>, 
- Jay Vosburgh <jay.vosburgh@canonical.com>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Hangbin Liu <hangbin.liu@linux.dev>
-X-Mailer: b4 0.16.0
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
+Hi Nikolai!
 
-Bonding.rst 13.1 has two halves: ignore updelay when the bond has no
-active links (covered by the recovery tests), and honor updelay when
-at least one slave is active. The second half was not tested.
+On 12/13/26 12:56 AM, ndokutovich@gmail.com wrote:
+> Hi Sarthak,
+> 
+> I applied the 12-patch series on 4ec72f133408 (mainline, after
+> v7.4-rc6) and tested mremap_test on a kernel with
+> CONFIG_USERFAULTFD=n, in a 4 GiB guest:
+> 
+>   mainline:            not ok 26 mremap move multiple invalid vmas
+>   with the series:     ok 26 # SKIP mremap move multiple invalid vmas - missing uffd
+> 
+> That is the only behavior change I observed.
 
-Add test_honored_updelay(), run only when updelay > 2000ms so there
-is enough time to observe the intermediate state: A slave that skips
-updelay while another link is active would fail the checks.
+Thanks for testing. Do you want me to add a Tested-by tag here from your
+side or not, since you haven't added one?
 
-Also switch recovery-updelay.sh from net/forwarding/lib.sh to
-net/lib.sh. The test does not use the forwarding topology helpers,
-and net/lib.sh is enough for lag_lib.sh's recovery path.
-
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
----
- .../selftests/drivers/net/bonding/lag_lib.sh       | 49 +++++++++++++++++++++-
- .../drivers/net/bonding/recovery-updelay.sh        |  8 ++--
- 2 files changed, 51 insertions(+), 6 deletions(-)
-
-diff --git a/tools/testing/selftests/drivers/net/bonding/lag_lib.sh b/tools/testing/selftests/drivers/net/bonding/lag_lib.sh
-index f2e43b6c4c81..71852d5a7916 100644
---- a/tools/testing/selftests/drivers/net/bonding/lag_lib.sh
-+++ b/tools/testing/selftests/drivers/net/bonding/lag_lib.sh
-@@ -140,8 +140,50 @@ create_bond()
- 	ip netns exec ${CLIENT} ip addr add ${CLIENTIP}/24 dev bond0
- }
- 
-+test_going_back()
-+{
-+	local ns="$1"
-+	local dev="$2"
-+	[[ "$(ip -n $ns -d -j link show $dev | \
-+		jq -r '.[].linkinfo.info_slave_data.mii_status')" == "GOING_BACK" ]]
-+}
-+
-+test_honored_updelay()
-+{
-+	local rc
-+
-+	# Test A: 2 ports enslaved at the same time. After a while,
-+	# one port down (eth1 already down in previous testing), then up,
-+	# the updelay should be honored
-+	ip netns exec ${SWITCH} ip link set eth1 up
-+	sleep 1
-+	# The link state from DOWN to GOING_BACK
-+	test_going_back ${CLIENT} eth1
-+	rc=$?
-+	check_err $rc "honored updelay A: link eth1 should be GOING_BACK"
-+
-+	# Test B: one port enslaved, after 2s, second port enslaved (we set
-+	# eth1 nomaster and then enslave), updelay should be honored.
-+	ip netns exec ${CLIENT} ip link set eth1 nomaster
-+	sleep 2
-+	ip netns exec ${CLIENT} ip link set eth1 master bond0
-+	sleep 0.5
-+	test_going_back ${CLIENT} eth1
-+	rc=$?
-+	check_err $rc "honored updelay B.1: link eth1 should be GOING_BACK"
-+
-+	ip netns exec ${SWITCH} ip link set eth1 down
-+	sleep 0.5
-+	ip netns exec ${SWITCH} ip link set eth1 up
-+	sleep 1
-+	test_going_back ${CLIENT} eth1
-+	rc=$?
-+	check_err $rc "honored updelay B.2: link eth1 should be GOING_BACK"
-+}
-+
- test_bond_recovery()
- {
-+	local delay="$6"
- 	RET=0
- 
- 	create_bond $@
-@@ -161,6 +203,11 @@ test_bond_recovery()
- 
- 	local rc=$?
- 	check_err $rc "Bond failed to recover"
--	log_test "$1 ($2) bond recovery"
-+
-+	if [ "$delay" -gt 2000 ]; then
-+		test_honored_updelay
-+	fi
-+
-+	log_test "$1 ($2) bond recovery updelay $delay"
- 	lag_reset_network
- }
-diff --git a/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-index 6b2e2f2ed889..1858270966c6 100755
---- a/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-+++ b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-@@ -18,14 +18,12 @@
- #  +-------------+       +-----------+
- #     172.20.2.1           172.20.2.2
- 
--
--REQUIRE_MZ=no
--REQUIRE_JQ=no
--NUM_NETIFS=0
- lib_dir=$(dirname "$0")
--source "$lib_dir"/../../../net/forwarding/lib.sh
-+source "$lib_dir"/../../../net/lib.sh
- source "$lib_dir"/lag_lib.sh
- 
-+require_command jq
-+
- cleanup()
- {
- 	lag_cleanup
-
--- 
-2.56.0
-
+> 
+> I see 05/12 already carries David's Acked-by, so the only thing this
+> adds is the before/after on a kernel without userfaultfd.
+> 
+> Thanks,
+> Nikolai Dokutovich
