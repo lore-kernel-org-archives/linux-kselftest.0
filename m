@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797359657;
-	b=k9GKxmliQS3tfjyvk7qyWnElkOPEzZXNJ5LcQiYZDMFe4NXDLl5ZOKuFCBfdeB7rEcyj
-	 C23uMbPsysmigcdFLb9oTknfFl+Jg0LmIQ2Jq4Wkva6h1Z1X29NO2EjEMF1DYJBFJiqCf
-	 jx2C0fr4iNLRQa//u5lkq9xXVjLvER5PYJOkFaQ1ZAhy9L4D/5QTOr48+gGF2tm7p3sQl
-	 dUtHWdJvnHPcPXuoXXtoEOt5ZWez4BU43LvQOQkaRwEa88Y8ztwcSnfBDdwNhymC+v6sD
-	 gzdWwEs027yq7MDF1MDMNvVbFEpbviLSo6FojWru1KJ0IUHFRt5TGwgOXZgk68uWIKA==
+	t=1797359656;
+	b=jrfLSJamdNVYkKylylp9HswDhGcbrV+4Q+tb+APSfSHBaGE0KvZvTcgwWhrE5eg8aYE0
+	 loV8OdqNbx+00vfj9jHhA1Exa/5lmedbNnXxSGn+xCAoN9u8amkZrkYPrBFqX3lVaWtvb
+	 slwS3+b/oWeAaWe72oIDs7VGrhboMrGxI3papN+J4ZHKsmq9ZBAs7msts+wdWy7sMhFcT
+	 vHJ6Q5UXxStaRm43oy50QKpbVBiS/vUKM8nGi2NUD9hA35DJe/J2GbmDubqfhBL3p0XIP
+	 d4TEhnFUSjQ8aswHIqwgw9XcuNMjfrLfz5FW4tEObbUrdqRvtQ0E+zqYavnwHfl29wg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359656;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rzsY09Z8oMg3AHrtaDgPpat5ETIg8JsVUNjtqeuYwCg=;
-	b=OD3ctnXnRhVPW+z1Kk0EmY72d05oYqTl38vKt+7kQqSVZmfvs0CUb6aZtiya0kYK71yg
-	 ypm/PslpvMP3kFC0okomQrcD0+FjLSFi/QWx/g3r/4kPL0tVUKafMA8V//da1/lm2AZY9
-	 TH1VHu24F4HW3ILbRghvLv6OtL1L2yFIPt7D/kyC4NxeoNl5gTPes0fBktcGpWamiR+3P
-	 iV1VEv4vc9WZnmafBWwwX1PkDtt894ox8bhujGYDemaKQZNWSjV3C19VYhbRQFywWEoQa
-	 0KZZbHPFkip2FWuL2CUXUoKgXUepv8L+XvDONfogmACtrejGuPNCLbntlt8PRM40mTA==
+	bh=iTwqTJg/Akc8C1Yytsxzm3VhyOL1Eymm1IECjSrWh+I=;
+	b=kzv8j7DQlB7tanKK3MGMneAj5n1uuyO9m27ijLzmA4xW6eRNCzxQrKwHmgPl85PlKCEH
+	 UnQuBYldKO1aejrKdWS68WCWer8ZpYMYrkrDRpMvk4HwD+xu0H9ErJNu/aIC72xhw7iUf
+	 qXYi/dKzMMbLWgQIUfoUTbgDBK3yg8vQATX9qZX2ChsSyjmTdbfiPg6iNkBNmmrpArEEC
+	 F7iF7UsDKL0+KZeVysm+HvRQ9ZyHWs5sChBpc+VxpP6ky4nniBdaNVh/QJ8lw0rgQsPfa
+	 nHA09Lx4m+W9arah+A8hDw1973D7GRLYr+Rpa6ItlJVsgs0WJ2sLNyRNTNfpnqenmTw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emuqxNy3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QH2Ok9Z2;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C0E606A698;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 352A4606A329;
 	Tue, 15 Dec 2026 18:34:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emuqxNy3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QH2Ok9Z2
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797359656;
-	b=xxcCGGx+Pqjy1N3oM+tjJEaYUO37Uxa2GKd/Z0gz4o3ccR+OU9KGuWytXUEZaytrd0bK
-	 kcWT/6AEY31UW/zooab5o4Yhyrarx/Ec/zK5AIg4VEe0Fmh2HPNrvCiNK6wqW5qjqy6Ix
-	 wANTNDU/dESNR8r/xY/2aEEpm0KwTIy2kNlkTMDJlJk8u134wNb0GSOV5pS44aWw40QIN
-	 VmhjxA4AlOSvPqMMLejhBEJtC3IKKRFUWrgkXRdVDdQxUB3MPah9pOK7oUDZyAWaGRr+2
-	 2S5fAceiQpcObah5qwrdpTlYzHb6XETrLp22Wryl0acoUuHAsI77KltMjP1L+Beqepg==
+	t=1797359655;
+	b=NMdRGlgf9Y2RLDY29bLdVmaaRlj6S31F595J4Th/Ohc2alLOhQUh62K50n0qTO6K2o3K
+	 e8TFwrrRTribl4cnEHqExkCy6IqO+SDDUGj6E0nB5i3l8ln9sMmhj6CUYN5cwZ+M0gW6c
+	 zRu/W1Qt9RxkPp54SA+bvfECmU6nYftDUmENuVUp/t64/0Ok0AePcGminyicDY9UdzDWy
+	 yvbqG/Z5ITMNA4PNhcKOQ4HHEZdM8mwHBFYffIgGeAbQtXc6q+S1EiEp8aHRorZwQwHH/
+	 wbu29oiJJXgJ9mgEb9fzvrmf8jHkqUDT5HK+qYxyjA2iZ4Pwx4SZw3Cf88cEHURO8xQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797359656;
+	c=relaxed/relaxed; t=1797359655;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rzsY09Z8oMg3AHrtaDgPpat5ETIg8JsVUNjtqeuYwCg=;
-	b=PwaeDme9Gav7/J1OGEk1phQNeljRXMB5kc0tBV+Fn1Kqc9Vi0ePNu5oo3xxMLUKO2qUQ
-	 F+Htp4Pcd2nsY1sLbGT8UUALjZ+zeIgyDGgqSmlNFw7MSWoTJyEv6hQry3L73rW6ZxqPc
-	 h8ADrVyhZ6pvXtAcFSx/HPTNoK7l9J53WjLzXgnlsiCWtkpQ3KTMPAhEbFENVWZimQVIR
-	 Fx0VgohW3+6eWJ0XCW/q1GpAdAqP5yp+k4IpuKwwqp9fIDdN29NE3LfLC7xWmnYe3eDwV
-	 mif1fNnKraUGkHl9Xc5Qwg1Vl2tm8m11wy+XNqtq2NqrrqL5rGEbtUqkCcFKJ37pyig==
+	bh=iTwqTJg/Akc8C1Yytsxzm3VhyOL1Eymm1IECjSrWh+I=;
+	b=VkRA1CvLe7R3WFszmvR93/U4HFxrkDiAqJNRuTGAdpixPH6cUKixfvyp3eble4oTuLlL
+	 CAS4FnQtuyed0sy8hgXjfZQwz89tPRM0JouT9v/XlUADzJpojXkobBtkNyI8Rq9Y7Gquw
+	 HhutBNK1W4LzCQgM2DoAUleCYPDYjDXG0IVsOgAooHUXa3kXL+nZt5MAoSd2KkEH1/lcV
+	 j4Zgdp7k6102sgJNf6bbpQam7UOyV3w+raf/ml+KWKfbz6YzAa5Oj7h9/I4MtCCZO6xOV
+	 wUN0hYgnHWkZd0eaC36CV8NFTmhWCamGm/QVuXTVxOW6gZ1jQTT/qWqzN97qQhXmadQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B70261F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 7F5CB1F01564;
 	Tue, 15 Dec 2026 18:34:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797359656;
-	bh=rzsY09Z8oMg3AHrtaDgPpat5ETIg8JsVUNjtqeuYwCg=;
+	s=k20260515; t=1797359655;
+	bh=iTwqTJg/Akc8C1Yytsxzm3VhyOL1Eymm1IECjSrWh+I=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=emuqxNy30ZUxNYXdgx7bPei4IzcnVJzpABuGCKqbrTxZXHZ2AMFDBN/HxdEsl9RWP
-	 FnmXYh5rx/Qd1ZED82UQdBT0vmMANGPAjSFKDiz8dUTDyXOCNK/NN6D+ChTgIzq4fW
-	 9QP4gzibC5LtqpKIJNxTCOcv6JVmV4CMzRvBK/IGLDxs9ey9QcwUMMB3HqUV+KqMyU
-	 ZDmwz4YImP1sP6RIcFqXYZFc7WDSoIkRlSa3//UqEB2rIrlLbrwpYOw+2unDww0kXX
-	 VkImHcs+tcTFQdDrV/cIKRn4HKLoy7Qh7BDgP3p8oATu4yq8k69j2NqQ67+WPAK5BJ
-	 tTMx8psqvxsTg==
+	b=QH2Ok9Z2SgC7OxeYr2BmJDsxWVlBzcfmcSF8aFnTtwIYgTzeN/1sMfevXEQnGIjxU
+	 MCKsSg182EUtlm3k6+c2jfNUPQ5o6VtGMS1yLqG2dKmubBd68z97zG1HPCKL19UM56
+	 sc0IObpu/shQzHzpPrDHsh68c1VrtBhnZwd2LRBOnWRX6j6EWwe5uIw19zS9iTHs7L
+	 rd5vRJNydvbvabT+u0ZIUtCW4GD3m49H312T6UZsB9w+3m3sQGUSzP1Xc5mDMo0Spb
+	 W7ZP3g3R7195geDfh+2JFapyrl3Zs6TJ0QDoGS9c64chuNXacITmb3sG697YRYQuET
+	 lC0Vd+t7NZEEA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 458E6542E3;
+	by lkml.kernel.org (Postfix) with ESMTP id 0F68A542E0;
 	Tue, 15 Dec 2026 18:34:14 +0000 (UTC)
 From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 11:34:05 -0700
-Subject: [PATCH RFC v2 6/6] selftests/ftrace: Add concurrent static_call
- and jump_label batch test
+Date: Tue, 15 Dec 2026 11:34:04 -0700
+Subject: [PATCH RFC v2 5/6] tracing: Batch tracepoint updates in
+ ftrace_clear_events()
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-tracepoint-batch-v2-6-16398b5669ca@gmail.com>
+Message-Id: <20261215-tracepoint-batch-v2-5-16398b5669ca@gmail.com>
 References: <20261215-tracepoint-batch-v2-0-16398b5669ca@gmail.com>
 In-Reply-To: <20261215-tracepoint-batch-v2-0-16398b5669ca@gmail.com>
 To: Peter Zijlstra <peterz@infradead.org>, 
@@ -99,11 +99,11 @@ To: Peter Zijlstra <peterz@infradead.org>,
 Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Jim Cromie <jim.cromie@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797359651; l=2502;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797359651; l=4596;
  i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=SZTKar/rQQQQ5WBOw7fXiSBYRzsVDiGZbi/oA3t6f7Y=;
- b=NH0EDt5Scb3WXM0OCP/K1NUBXGhyhM8R/WWxHof5CeH5VQJ5f7npX3Cul6n8Q6gt8UAJQQjlq
- /jvkcVjjQxnAwDTSU+fmnJAses0wi8WF23NHCHW/K7B7gPpsfOT1eQF
+ bh=3jbV0aS0mxrE+QiLdvES4BsacxesRcQvRpcTaWuEIMs=;
+ b=TZr3AtcAXNMaNyH0i/QSwj77ue01k04Gi9JVbma7P/fUSsCqNLl7mLWmfGY1HwjTxCIF+Kp/e
+ eudMXQE4yNVBMTaRdaetzIhOyRtKZeQqdyKoBOVb35sf9v8qa9AA+hC
 X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
  pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
 X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
@@ -114,101 +114,137 @@ Content-Transfer-Encoding: 7bit
 
 From: Jim Cromie <jim.cromie@gmail.com>
 
-Add an ftrace selftest that concurrently toggles function_graph tracing
-(static_call_update() under static_call_mutex) against dynamic_debug
-pr_debug enabling/disabling (static_key_batch under jump_label_mutex),
-plus mass set_event enable and truncate, to catch cross-subsystem races
-on x86 text patching.
+Truncating set_event (such as "echo > set_event") invokes
+ftrace_clear_events() on open, which walks the trace array's event list
+and disables every event one at a time. When many events are armed,
+this triggers per-event static_call and jump_label text-poke IPIs
+even though mass enable/disable via events/enable is already batched.
+
+On a 4-CPU virtme-ng VM with 1,533 events enabled, truncating set_event
+drops from 14,638 CAL IPIs (29,539 on master) to 413 CAL IPIs, and
+ftracetest's toplevel-enable.tc drops from 63,477 to 6,553 CAL IPIs.
+
+Move the 256-entry queue/flush/fallback logic out of
+__ftrace_set_clr_event_nolock() into a shared ftrace_event_batch_add()
+helper that filters no-ops and updates soft-disabled state before
+queueing, and use it in ftrace_clear_events() with the batch array
+allocated before taking event_mutex.
 
 Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
 ---
- .../ftrace/test.d/event/event-batch-race.tc        | 78 ++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
+ kernel/trace/trace_events.c | 68 ++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 48 insertions(+), 20 deletions(-)
 
-diff --git a/tools/testing/selftests/ftrace/test.d/event/event-batch-race.tc b/tools/testing/selftests/ftrace/test.d/event/event-batch-race.tc
-new file mode 100644
-index 000000000000..ed9f4e2b6ce8
---- /dev/null
-+++ b/tools/testing/selftests/ftrace/test.d/event/event-batch-race.tc
-@@ -0,0 +1,78 @@
-+#!/bin/sh
-+# SPDX-License-Identifier: GPL-2.0
-+# description: event tracing - concurrent static_call and jump_label batching
-+# requires: set_event current_tracer available_tracers
+diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+index 9ef7f3a392fd..e9b172f716d7 100644
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -1065,6 +1065,42 @@ static int ftrace_event_enable_disable_batch(struct trace_array *tr,
+ 	return ret;
+ }
+ 
++static int ftrace_event_batch_add(struct trace_array *tr,
++				  struct trace_event_file **batch,
++				  unsigned int *nr_batch,
++				  struct trace_event_file *file, int set)
++{
++	struct trace_event_call *call = file->event_call;
 +
-+do_reset() {
-+	echo nop > current_tracer
-+	echo > set_event
-+	clear_trace
++	if (!batch || !call->class || call->class->reg != trace_event_reg)
++		return ftrace_event_enable_disable(file, set);
++
++	if (!set) {
++		bool soft_mode = atomic_read(&file->sm_ref) != 0;
++
++		if (soft_mode) {
++			set_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
++			return 0;
++		}
++		clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
++		if (!(file->flags & EVENT_FILE_FL_ENABLED))
++			return 0;
++	} else {
++		clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
++		if (file->flags & EVENT_FILE_FL_ENABLED)
++			return 0;
++	}
++
++	batch[(*nr_batch)++] = file;
++	if (*nr_batch == EVENT_TP_BATCH_SIZE) {
++		int ret = ftrace_event_enable_disable_batch(tr, batch,
++							    *nr_batch, set);
++		*nr_batch = 0;
++		return ret;
++	}
++	return 0;
 +}
 +
-+fail() { #msg
-+	echo "$1"
-+	exit_fail
-+}
-+
-+if ! grep -qw function_graph available_tracers; then
-+	echo "function_graph tracer not available"
-+	exit_unsupported
-+fi
-+
-+DD_CTL="/proc/dynamic_debug/control"
-+if [ ! -w "$DD_CTL" ]; then
-+	echo "$DD_CTL not writable"
-+	exit_unsupported
-+fi
-+
-+# Stress concurrent static_call_update() (via function_graph) against
-+# jump_label static_key_batch() (via dynamic_debug) on text_poke_array.
-+cleanup() {
-+	if [ -n "${pid_fg:-}" ]; then
-+		kill "$pid_fg" 2>/dev/null || :
-+		wait "$pid_fg" 2>/dev/null || :
-+	fi
-+	if [ -n "${pid_dd:-}" ]; then
-+		kill "$pid_dd" 2>/dev/null || :
-+		wait "$pid_dd" 2>/dev/null || :
-+	fi
-+	echo 'file drivers/acpi/* -p' > "$DD_CTL" 2>/dev/null || :
-+	do_reset
-+}
-+trap cleanup EXIT
-+
-+(
-+	i=0
-+	while [ "$i" -lt 15 ]; do
-+		echo function_graph > current_tracer
-+		echo nop > current_tracer
-+		i=$((i + 1))
-+	done
-+) &
-+pid_fg=$!
-+
-+(
-+	i=0
-+	while [ "$i" -lt 6 ]; do
-+		echo 'file drivers/acpi/* +p' > "$DD_CTL"
-+		echo 'file drivers/acpi/* -p' > "$DD_CTL"
-+		i=$((i + 1))
-+	done
-+) &
-+pid_dd=$!
-+
-+wait "$pid_fg"
-+pid_fg=
-+wait "$pid_dd"
-+pid_dd=
-+
-+# Also exercise sparse event enable/disable and clear_events batching.
-+echo '*:*' > set_event
-+echo > set_event
-+
-+count=$(cat set_event | wc -l)
-+if [ "$count" -ne 0 ]; then
-+	fail "set_event not empty after clear"
-+fi
-+
-+exit 0
+ #ifdef CONFIG_MODULES
+ struct event_mod_load {
+ 	struct list_head	list;
+@@ -1189,12 +1225,16 @@ static int cache_mod(struct trace_array *tr, const char *mod, int set,
+ 
+ static void ftrace_clear_events(struct trace_array *tr)
+ {
++	struct trace_event_file **batch __free(kfree) =
++		kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL);
+ 	struct trace_event_file *file;
++	unsigned int nr_batch = 0;
+ 
+ 	mutex_lock(&event_mutex);
+-	list_for_each_entry(file, &tr->events, list) {
+-		ftrace_event_enable_disable(file, 0);
+-	}
++	list_for_each_entry(file, &tr->events, list)
++		ftrace_event_batch_add(tr, batch, &nr_batch, file, 0);
++	if (nr_batch)
++		ftrace_event_enable_disable_batch(tr, batch, nr_batch, 0);
+ 	clear_mod_events(tr);
+ 	mutex_unlock(&event_mutex);
+ }
+@@ -1493,7 +1533,8 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
+ 			      const char *mod, char *filter)
+ {
+ 	struct trace_event_file *file;
+-	struct trace_event_file **batch __free(kfree) = NULL;
++	struct trace_event_file **batch __free(kfree) =
++		kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL);
+ 	struct trace_event_call *call;
+ 	char *module __free(kfree) = NULL;
+ 	const char *name;
+@@ -1501,8 +1542,6 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
+ 	int ret = -EINVAL;
+ 	int eret = 0;
+ 
+-	batch = kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL);
+-
+ 	if (mod) {
+ 		char *p;
+ 
+@@ -1547,20 +1586,9 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
+ 		if (filter)
+ 			ret = apply_event_filter(file, filter);
+ 
+-		if (!filter || !ret) {
+-			if (batch && call->class->reg == trace_event_reg) {
+-				batch[nr_batch++] = file;
+-				if (nr_batch == EVENT_TP_BATCH_SIZE) {
+-					ret = ftrace_event_enable_disable_batch(tr, batch,
+-										nr_batch, set);
+-					nr_batch = 0;
+-				} else {
+-					ret = 0;
+-				}
+-			} else {
+-				ret = ftrace_event_enable_disable(file, set);
+-			}
+-		}
++		if (!filter || !ret)
++			ret = ftrace_event_batch_add(tr, batch, &nr_batch,
++						     file, set);
+ 
+ 		/*
+ 		 * Save the first error and return that. Some events
 
 -- 
 2.56.1
