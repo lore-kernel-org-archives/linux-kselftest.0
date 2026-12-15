@@ -1,82 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352234;
-	b=JOo2SI8a17OjHgmHKPe45M1biNqHEoS/ocKamoEViPQT6avoKuCtg/+HWnqTQqglDlvM
-	 ten7fkIatavcq1zxoXdz96DuhM5tII0tMNH6hyKbaAFKO0ZxAT0nA8bpURt7KaeqeGzr7
-	 P3xDsGWwLJn8NlsORgQpzFE8BpT0PbIkC4xELDyL13u2jAN4DZkJ46G3lW0ayy3k8VZYy
-	 fxPZebpxpAH/x5sEtS77+RV/w6XiLlkddRqjzgKKJixJFPQTa8Sy7xJkzK9XLcgfFiWUe
-	 sXcDROEgXosmy96otSF8sI5+L899fwcOjcjI5I0gCK36vRk31EPsPY94osupauR7atA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352234;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=fN3sl/tHQ8miF0uDFy2sHaHsPUoigzlOkbCcZFTb2dg=;
-	b=tIUtaKh6ghZaehvnsduRKRg4Pk/QEpOj244KoJYzKpm9ke72Can3Niy5UNDBrOy1Xw2l
-	 9U2xv4wXYIVNz8gZdU1EwonqGqQKgx7m3xVzWosOnyQlbT3PomKUL5EWBk5oB3B/m6+XL
-	 TJfMBM5DqWxAm0mJ22QfqLXo7U6NYzuB7Iw/GhrX260aTS+xeDmjWPNIIKolFiXlj/UMm
-	 +GKB1/CWl4j9rY3PwN+G0gCgZ+uFC+eLaAMl5KI0uTvWCO7xZhFdGoo4pPTNCWaqs8jWx
-	 ZbJxh1hmucRdgP146AsZLcYxgx086su02UKFdzX1sJ2HXE4FA64xNVeza59L3kYkB2A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=QN+6dcy7;
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797352335;
+	b=FL8vAGRz0kCccvzZar1RDDRPBO0PhckMDgZNDyWzMYa2U7S6jryVXupZjERGYR6e+zym
+	 Wzeu6aWymFXfkzkAFaRXQmAhd5EkVteZApXM5K6lcVlMxIIRSDyj6AbUeaVUuk0LxPm1h
+	 n7JV8WD7XrJW1RA5FB5ofI0dwoSAEi7bUCRNePOtrBJJ5tLO5NhyV9MrXOBtZeSp95s3r
+	 QiYU61PexT4XKFojOl+qp/hLWBl3DUrE+O77/jLEcQX2WnCxrX/mVHTqUkkxpUsPfpleY
+	 0dhzdnlLS1YKOTMQLJbaNx1cIfVKVVC0JMAcbCK2Y4F6WLTlS0j1uhanul1XAznscoQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352335;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=SW09mJK13xNYa7liJ5hFWMNE/ASLAnJW5w36LpTiUJ4=;
+	b=MhVLQm5e9/myGrj/fhmNRrp64SLjjzMIUOhU61+I0y81D+qvOl0CobDiLxm75t72S9Ic
+	 EOuCNSmjHJ82d1rwQJce3jmeEoTPHPsg2/EAHMJLew5M8LesWBXUzYtHqWbnobN1nVhBA
+	 n2IAW3+FGW/gxnUVH3C/hhWYZ8koRm+4AoXb+FtkWYInq5GTxssGsfeQMoqot5GKQpupa
+	 vYKIuFo676ZY+SIhGVouOMVrXDg80lDxH95DcHYD+wUE4Jk3YKrJRf3S33BvVbkvF+8Io
+	 DJCp5TDS9AMfdUEfLFVxmMN6ynNzsL3bvX1xZuqTiE6GM41WkiLhBzQxLoxVfr5eSLA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=A6nNeBsd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.70
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011070.outbound.protection.outlook.com [52.101.65.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B44606A31F;
-	Tue, 15 Dec 2026 16:30:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02B44606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB5C606A322;
+	Tue, 15 Dec 2026 16:32:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BB5C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=QN+6dcy7
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jpjFq2MBbzKnXr;
-	Tue, 15 Dec 2026 17:30:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797352223;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fN3sl/tHQ8miF0uDFy2sHaHsPUoigzlOkbCcZFTb2dg=;
-	b=QN+6dcy7ORa44q1HK5z1ZMzVw8NZCDm0ZVu4rx1ABHHGjzwDOqzVLxYg0bmlF9EysKTCJf
-	/NL/83Tz4Vg3wmCjToqEr+YELlnd+CgKgcR8EKLhNojkX4061DVHXW/pj0q0hxZzyj82xJ
-	BHKHFfP4DGhPX8BbF6N3l660UAFMlhnSmiOeaIYmy/sfTu2BREElh6rYI7kxMiG5OQNTro
-	bOGx2evkrPNh/ei72MKE/6o/Kz7OxD2yJxMJGsqH2bsaiVSl7Wp/wue2cF85cfIOMUhyWi
-	emsXyZ83s++SFNAbSAAMSDJZnm9hDFh1ABpqa4AnEvSuj+Dzcj3D2N7AVMHHuQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Sabrina Dubroca <sd@queasysnail.net>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when policies are removed
-Date: Tue, 15 Dec 2026 17:30:10 +0100
-Message-ID: <20261215163012.1029849-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <ayFWqb2CbFa7azzv@krikkit>
-References: <cover.1796810617.git.ralf@mandelbit.com> <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com> <ayFWqb2CbFa7azzv@krikkit>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=A6nNeBsd
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=UxMZQhfDfmJH7fDlA8dmPFofRdFhcilM4GBlQkonWklLh75gicozFbDy7CdtcmZ8pLHxy1S69AskeB66Rw1UihSdbBeIARm0Hc2Vrf6im1wgpjTVdBTRG4Wlnh0SiBvyLKeBwF9d41NPWIhmtJlrJ4gP1NMF48LdpIrHS3P/FB7i3+bozauECGVrnf9+xLmS5wk5EbdWbGgvIcHrIQnPYuT8jaXCJ7lxRn8dMqt0QvXv9V8zjWMTL1zpG6lhP55NxtTegyEZokUc6V7dknZEJy5p+TIVcP24/Q2k5eZgrQKlngltiZ133HJQqKTCTlN0knZPqi+i7crQVPiE7rpfwA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=SW09mJK13xNYa7liJ5hFWMNE/ASLAnJW5w36LpTiUJ4=;
+ b=R+8edVX2na8VLURQ1y7dstl3XgFjQAUkO0nkeNTrIlUNugWWkGBpaIYsafx+kxlE19dXxz9CrOyUpP9f1x5qlm8mXvccHgbPF25blpwDdeQJpQzng3vqUr/jIXuT2UOnkYsijNusE284W5tdKV/rWlRHT7Ez+p/aWHHAqhkQcJVAnlXHeVPawBEjZjtNmrLDDFWL2qK1BnPkt8QjSEBWnhx4Gr3ZQGENcspjdHPjBhZQ33vbKLDpZqfgeT75Jg7OqTk5pRCEE6xzVDixqvAPFGpe5OUvhIpwgjyE0numIgYYd5KY+ldpRi912OFQQnkrvWcmmVRH9YIr4p2VlS58rw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=SW09mJK13xNYa7liJ5hFWMNE/ASLAnJW5w36LpTiUJ4=;
+ b=A6nNeBsdQsTTOS2zsmEE3zU+SkrZIOYBryQXk01HBpx+cKm+IXaz+vbHW6ROb16BQl4WC324DXgJrEEmVQ9PKkZXXaC+njyhgiNn6FKkFcWte7JJpfQVfNqz2p/vfxoO9Ps68uoEgwErDsgmFTokWluBCkBk07HMNeHaG+L605COB2489i4Re+EnNgv6GhVs44MnJYGq7dBMSn6Xo4pq68EEIuNuqqIYo14uDWa4lMMQd89C2u7kYMQcNo/KluOVyWCnJEMHDBqdBBeQhxyQxyB7hlAHIOolA8EDhLqAaHWtGJ0SCSZhhAOCaoawd/jO7TUklf2QVaLjr2HzjqJqWw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PAXPR04MB8126.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 16:32:02 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 16:31:37 +0000
+Date: Tue, 15 Dec 2026 11:31:27 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Wei Huang <wei.huang2@amd.com>
+Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org,
+	shuah@kernel.org, nathan.lynch@amd.com, mario.limonciello@amd.com,
+	Stephen.Bates@amd.com, tycho@kernel.org,
+	suravee.suthikulpanit@amd.com, rientjes@google.com,
+	John.Kariuki@amd.com, jic23@kernel.org, weixugc@google.com,
+	bhelgaas@google.com, Shyam.Iyer@dell.com,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-pci@vger.kernel.org
+Subject: Re: [PATCH v1 02/44] dmaengine: sdxi: define key and error MMIO
+ registers
+Message-ID: <ayFrX_uBeT8OZ1JO@lizhi-Precision-Tower-5810>
+References: <20261119202321.1734355-1-wei.huang2@amd.com>
+ <20261119202321.1734355-3-wei.huang2@amd.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261119202321.1734355-3-wei.huang2@amd.com>
+X-ClientProxiedBy: PH7P221CA0057.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:510:33c::20) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -86,68 +101,110 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jpjFq2MBbzKnXr
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PAXPR04MB8126:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 168afc9e-333d-458b-a117-3a51b86e1231
+request-id: ff72cdac-d88d-48e7-8178-08df5ac8e3c7
+X-MS-Office365-Filtering-Correlation-Id: ff72cdac-d88d-48e7-8178-08df5ac8e3c7
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|7416014|23010399003|376014|366016|19092799006|18002099003|22082099003|10067099003|261022113327099003|261026121527099003|261021123027099003|261021121427099003|261022075727099003|261102123227099003|261009223027099003|4143699003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	5DU3fzYmIsh2hGe2iVvPi2OeDkARzpft2NNKmNQtmqySArBfzF5LGrmc4uzWxY91YNcXGGKLQzZqUOfG88d5O08wdbyrKZBbkw/2nSuHmUomXwmBShoM2ZbmEDWLo/eWo7mDom6vFVCRtFxVeBRARRGZd3k5gPO6XaC4/T2HvkMOEUBQn8tYSBnLmMyM2TRRmK9+o97WCDaXFpLk5FSWeOnQ9M5JaX3GSJfrt62fhBbFyG/nE6DxgJCicpxg0FHwnpjS8F67QC8ysRq1LuCLkUPf6Evr4/yey/fswCMI+xE48Dw1wWKj408g0NdqbNEghFI/sEMMOwOUu6W7Ri26VlJ9TTHsw9D/W3lmp9jHNpQZiGGSJiubh+J8/hmFyvuqzRpjwBn9s4wh0Gt7TMmvJYXjVQjNs7F8N4/Z5Jetj9KZK+Ekhbesb3PukmH5CSNflbEmzZWFRuwdZUtUDox4LYM0B1zk1tLZyu2K3vFgWvQ7YgPEuTlrULMzk1wU3CpNCS1vUf1jHzr37KDaV++BueF/GuF44K3DQS811t2K22MVNnqczd2uGnrq4XhOK3gnhm/mUiuslRlcCLP9FN0j0LPiSF2eSR+EejB8ggkTOb5f9YfyoefeammCYLs5Ghx4uwtPUdcocXaeRqgbNSVg2alv6vGSnqqI6aP0MDmKRd4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(23010399003)(376014)(366016)(19092799006)(18002099003)(22082099003)(10067099003)(261022113327099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022075727099003)(261102123227099003)(261009223027099003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?yrwB5smbqeS55857//dDUxJgpxuCtsHQfrlOMss0XTBbLzkKRzbCfFQp/RpO?=
+ =?us-ascii?Q?A3caM9MFoKpPLsM9Pd8SV+EDNJnIss7NLQ1jDXh/EXVVXNtdxd69qyLiWsml?=
+ =?us-ascii?Q?iFgEcE8bdNJK7KKOFpmiDmOavdTfiJFzmFgZwrOD90z9HibmAC/Dl/n+FRvp?=
+ =?us-ascii?Q?ZOGeQtbDZvFTUo644lFpmSYEUmNL4w/opBzdBl6Iu6udqeQIXZ0BCfWpHhb2?=
+ =?us-ascii?Q?lflEKIHCVkyOus9opiMfefrzlpg3GhNVBxNMDBv1mcUAVBwXNG/XZOL+HdrZ?=
+ =?us-ascii?Q?r+OFAmgNVG1InJD3fP/SHWRI0B0AcEVfdlZdES8WUnBeiy4YvjFuF9bdFOBh?=
+ =?us-ascii?Q?LAVfSswhuMk19L4cq8Zcfej1ft62dUVQn0oUrd8U0Q/JyH844zt0+edv3obl?=
+ =?us-ascii?Q?ME1KNnK7PedxdNnQoioKN1EgCFtEeiNsMHOBgEGXvRaAFWX19Gtbe7UJxS2l?=
+ =?us-ascii?Q?0gYWeTm+S/RU5wHDb/V/e8dD6iJ6gjjmVpwkaU7k2T6g0PgS4N9eeDbciObj?=
+ =?us-ascii?Q?p3cxzzguLc7hZzHpbU6kFsyf+eGM9VveR4P6N7RWX4+DRwA2Eig3RVVzqMfo?=
+ =?us-ascii?Q?ltlZVww5g0bwKXAeKwLhx9hM5Uq5DDDRyX8WjfU1b3Unim76zHzgJ8HLXWH+?=
+ =?us-ascii?Q?BU5wfzKt3CoWY+VO37GAkZaRzwsfaIihOYGYZ3yAZ2ulbb8XhdUwHiW3yKxs?=
+ =?us-ascii?Q?p/TTfM2M/O6ZqKT9uuW1HhpUPFb4NkjfYXHnCInemXvEBun+gj73zBLlTeFT?=
+ =?us-ascii?Q?shvPX6h6NH0cDlOrrUlfCERfmSDFo83KfABWl4CrdXGZt1sqw61svtycexSh?=
+ =?us-ascii?Q?H0dMmvQ3ynxZOtrZFfZBOew0ayKq4zGtlkfZAT3DJhZKp093OS0De0TXMt6+?=
+ =?us-ascii?Q?A9Hf4VC7RsgBtsAKcx70ffFEuudOTyNTZxOjO1bKus9Xq8yCcqcXP0nVRCkY?=
+ =?us-ascii?Q?Vw92RQfQNRABCT3kJV6U05p02Ka8paKT/iI2LN4qFOCg+xwr7K29yTlsr2ap?=
+ =?us-ascii?Q?9w/HH8VEohs17wZt0vVxBz+9RXYVHXMe1rGzV3EMGczHtHi35913PIpwWn3Q?=
+ =?us-ascii?Q?lQdnolbgtoioUb8DOVi+oyGG312C6GBGFQIKsykLT+jN0fCexzz1dvTtwJHo?=
+ =?us-ascii?Q?a6VnFaiVMWXJnSa8v/qaP/N+NdVy+K+SuTyT8qUjjb8tgfPLr4qIB5xSt4+X?=
+ =?us-ascii?Q?0LivpMPKuowLe4VjDi+0Ew9MImXg3JvAfODJBQK6GqqVjcu/LyC0D7lKcua/?=
+ =?us-ascii?Q?+2wQWkcrsuXpXTCvRviCr0vKO8kkfmGttjPdNm3zFVx+B6sQBpFFytes8JKW?=
+ =?us-ascii?Q?QwB/3LykevvNP1sRPmCUwRxWb8GGtFaYP9vmwmUFK8PhghOboeVj1aehOMXU?=
+ =?us-ascii?Q?6cQ7xX18RxGqrtuRtm03TTxyZUvYt11Q18yYjx+3i+jp9+XmexzS+W1CFFUM?=
+ =?us-ascii?Q?e7Z+A7D82OobPBggMjUCZj98iOfuw7wqOo1hyAFBsX+KO0N76AMZcDD+fvwz?=
+ =?us-ascii?Q?b1aG6fRNqvP7ZgwFXN2uA12vd5RfuTNWEvd3SVIozVdBRnoeeqmXp84HXO1R?=
+ =?us-ascii?Q?7jaKXI7Y9jYFJXfIEzAKv9Ml4SfKZKkh0uiwoNOzbhCaKBoYXE9GZ2Uhl1S2?=
+ =?us-ascii?Q?MFvo2tspGWdU4lUlVOGrVxYcwKD0WX5jM+/iY5oVjPvnbLY7LS1JTo2MhyL9?=
+ =?us-ascii?Q?q4VnaDeDTEUODC46hxciXeknEVVRt9IrwevC40ChND3ZZ+y1F3hJYwMjtXtZ?=
+ =?us-ascii?Q?5ZNHdoHm7Hu4IpuCzJRJmXgrfYZjm2mHFSVQiJ0guGngXg/Y/99a?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ff72cdac-d88d-48e7-8178-08df5ac8e3c7
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 16:31:37.2226
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: e+3uKCkmfeSj2Wav9Mhq1NvF1+9yAyFdtuqyTipoMDsiTqExR6CwPK7sC75KwCno1JSLfmAUUOq4QiYoLf1Pw4MSXkVNVqUCv2sDTDNL8dIEOEzbWJDv3MOSgCYKo+XX
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB8126
 
-Hi Sabrina,
-
-On Tue, 15 Dec 2026 16:03:05 +0100, Sabrina Dubroca <sd@queasysnail.net> wrote:
-> 2026-12-09, 11:37:52 +0100, Ralf Lici wrote:
-> > @@ -1695,6 +1711,7 @@ xfrm_policy_bysel_ctx(struct net *net, const struct xfrm_mark *mark, u32 if_id,
-> >  				return pol;
-> >  			}
-> >  			__xfrm_policy_unlink(pol, dir);
-> > +			xfrm_policy_bump_rt_genid(net, pol->family);
+On Thu, Nov 19, 2026 at 02:22:38PM -0600, Wei Huang wrote:
+> Add the MMIO offsets and fields required for SDXI RKey management,
+> error logging, function identity, and VF reporting. Keep the
+> definitions limited to registers consumed by subsequent driver patches.
 >
-> Depending on developers to add this every time they unlink a policy is
-> pretty fragile. We can't simply move it inside __xfrm_policy_unlink
-> (at least not in its current form), but we at least need something to
-> prevent us from re-introducing the bug because "oops I forgot" (yeah,
-> sashiko would probably catch it, but ¯\_(ツ)_/¯).
-
-Agreed, I tried to keep the patch contained initially (given this is a
-bugfix) but it grew with revisions and now the unlink+bump pattern is
-indeed a hidden contract and is also duplicated all around.
-
-> It can be in a separate patch, but then there's a 50/50 chance that it
-> never gets done.
-
-Sure, this also lets me address some of Sashiko's findings.
-
-So for v5 my plan is: __xfrm_policy_unlink itself advances the
-generation when it unlinks an output policy, as only output policies
-decide which routes get cached. The IPv4 bump is a plain atomic
-increment, so it stays inline, and the IPv6 one always goes through the
-work item, which can be queued under the policy lock and from the timer.
-Insert does the same for the policy it links. The callers in process
-context then flush the work after dropping the lock, so that IPv6 routes
-are still invalidated by the time they return.
-
-Nicolas, with that, there is nothing left for a caller to choose, so I'd
-rather not add the bool. A caller that forgets to flush the work only
-delays the invalidation until the work runs, as for the timer, instead
-of losing it. I'll state this in the __xfrm_policy_unlink's kdoc.
-
-This also keeps the FIB walk out of xfrm_policy_lock, as Sashiko
-suggested on this version.
-
-> > @@ -4318,6 +4352,10 @@ static void __net_exit xfrm_net_pre_exit(struct net *net)
-> >  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_SUB, false);
-> >  #endif
-> >  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_MAIN, false);
-> > +	/* Before IPv6 goes away. A policy deleted by its timer before the
+> Co-developed-by: Nathan Lynch <nathan.lynch@amd.com>
+> Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
+> Signed-off-by: Wei Huang <wei.huang2@amd.com>
+> ---
+>  drivers/dma/sdxi/mmio.h | 27 ++++++++++++++++++---------
+>  1 file changed, 18 insertions(+), 9 deletions(-)
 >
-> I'm not sure what "before IPv6 goes away" means, and why we should
-> care here. It's pretty obvious that we need to disable the work when
-> we kill the netns, but this comment is just confusing.
+> diff --git a/drivers/dma/sdxi/mmio.h b/drivers/dma/sdxi/mmio.h
+> index b040d2283fb2..d1d0c9ff1058 100644
+> --- a/drivers/dma/sdxi/mmio.h
+> +++ b/drivers/dma/sdxi/mmio.h
+> @@ -40,6 +40,7 @@ enum sdxi_reg {
+>  #define SDXI_MMIO_CTL0_FN_PASID_VL    BIT_ULL(2)
+>  #define SDXI_MMIO_CTL0_FN_ERR_INTR_EN BIT_ULL(4)
+>  #define SDXI_MMIO_CTL0_FN_PASID       GENMASK_ULL(27, 8)
+> +#define SDXI_MMIO_CTL0_FN_GRP_ID      GENMASK_ULL(63, 32)
+>
+>  /* SDXI 1.0 Table 9-4: MMIO_CTL2 */
+>  #define SDXI_MMIO_CTL2_MAX_BUFFER  GENMASK_ULL(3, 0)
+> @@ -52,17 +53,18 @@ enum sdxi_reg {
+>
+>  /* SDXI 1.0 Table 9-6: MMIO_CAP0 */
+>  #define SDXI_MMIO_CAP0_SFUNC          GENMASK_ULL(15, 0)
+> +#define SDXI_MMIO_CAP0_VF             BIT_ULL(16)
+>  #define SDXI_MMIO_CAP0_DB_STRIDE      GENMASK_ULL(22, 20)
+>  #define SDXI_MMIO_CAP0_MAX_DS_RING_SZ GENMASK_ULL(28, 24)
+>
+>  /* SDXI 1.0 Table 9-7: MMIO_CAP1 */
+> -#define SDXI_MMIO_CAP1_MAX_BUFFER  GENMASK_ULL(3, 0)
+> -#define SDXI_MMIO_CAP1_RKEY_CAP    BIT_ULL(4)
+> -#define SDXI_MMIO_CAP1_MMIO64      BIT_ULL(6)
+> -#define SDXI_MMIO_CAP1_MAX_AKEY_SZ GENMASK_ULL(15, 12)
+> -#define SDXI_MMIO_CAP1_MAX_CXT     GENMASK_ULL(31, 16)
+> -
+> -#define SDXI_MMIO_CAP1_OPB_000_CAP GENMASK_ULL(63, 32)
+> +#define SDXI_MMIO_CAP1_MAX_BUFFER    GENMASK_ULL(3, 0)
+> +#define SDXI_MMIO_CAP1_RKEY_CAP      BIT_ULL(4)
+> +#define SDXI_MMIO_CAP1_MMIO64        BIT_ULL(6)
+> +#define SDXI_MMIO_CAP1_MAX_ERRLOG_SZ GENMASK_ULL(11, 8)
+> +#define SDXI_MMIO_CAP1_MAX_AKEY_SZ   GENMASK_ULL(15, 12)
+> +#define SDXI_MMIO_CAP1_MAX_CXT       GENMASK_ULL(31, 16)
 
-The work walks the IPv6 FIB, which is freed by IPv6's pernet exit, hence
-disabling the work in pre_exit. But I agree the comment doesn't help so
-I'll drop it.
+Don't mix code style change in this patch
 
-Thanks for the review!
-
--- 
-Ralf Lici
-Mandelbit Srl
+Frank
