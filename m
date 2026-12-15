@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379187;
-	b=W4Z2A24DOFqLdaVJQSksBF2XMQ8nhiCMTp5g+XkHN2vJ/llW/dSwU7QYl3IzCb5QrCT3
-	 2Vkn558y+8ZEcd0cYHQTP6m4ryOmQihpeJT5gfBtJ1I+zFF2UUvvLoQP3Wjz5wHGmFYM3
-	 j7nnO+7KG23ea3dmpFoZdVzyYtzOFCaCp+pX3Ngxaz8vjqGloILxf0FN9SUhKTFJB8bHm
-	 o6kazq1nQ/BGpZ363hndNNq4NNP8aj5X7b9Mwn7nWqWYEhvbbuZOuX9eqWs5kQNRnQQEm
-	 1P/MF+NfQrfdA1KNc+3Bm6ZnfDbCjtkify5rgKd1Hx3LzdKH5/D+S315I98EdWm1R3w==
+	t=1797379184;
+	b=qOLCFYhYGJgkWKzY7WeVkk1wzCWTTXOMfd07TwopXcT/bPYY66lE71uGqMWZYukrBmYF
+	 2pURPcfcR7eKGuqK2ne3qfcHQbSX6NehzxCo+JzOVqhz+wTohoF+XwXrqUa4374XRrvPc
+	 P2aZQwDDkFSiaxeuoSBhuwAELBuzMnSd+zPzThJY3EYE90yszycIi8QUKuXOazjwP2QRU
+	 hGSKopTgPU84R2uWgZsFiO+UQYCx95fwecON6A5NTfhJQt6kUcYwQrvt4UhUH7SmmKQSM
+	 4aSi6KbSUtGycOBmaRZMDVL28K4GZX23tcIXZ1iMx87AdLAl/1xQNib7me3C0nbPAtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379184;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=vqnJ560tfDZWpg9ZE1YUnQS6gFrydU0b2u58dcLHoyY=;
-	b=cZi2ABMWCK9qGHt0pWEFp6euM7LeBJ3t8sQxPWKPlrw+JDgIcdCI2ZXHXsKbCEbaJhTh
-	 YqnLCgr0Pw4HMhyAJbRpCDo+PQTUwFGFndv7VF6qZWpHT2o8VywnfIHn342yBnkdGW260
-	 eDf0erHjTY/5eeckYPexF4Jv1MGFvIe23aUVE+VgkAvjC60u02VlkJvHGxMYshmYlkChL
-	 3ErF31TdfC50AkvSihuioSF8dW79TfW4jxWtphUwWVRWmmTlMvC4JHEW/aD2zfzOgX0pc
-	 Dk91+IXiF1h+65iX+LsKUgsE1IvpYg4XWgyXYlWtHvSou2xKxH9XTC/zedpqKldHAvw==
+	bh=gKXBobjFot1LO0LcofW0YT+Ypke5oDiA0G/Dwb5O6RY=;
+	b=L4OXdJCwn33Yo4SEo8FyIc/bY6jkTzVXPtV1qHuF1BiMzb0RwoD8XILLA0UDQbynVzS5
+	 wZ3wRX8SlnmhXvLj0dXCN3tG7YHu38S0gN16bIObw8UZL7KisalHEa+bfSOkQjEej8gPE
+	 jKd8VcV1w3K+ihgQAHIuoQLXY3kf4xWNNpIweK5qGrqLp6KN6ZgHf7JU2gnLvDCbxK1Cl
+	 WomDeA5SUj8HBTxRtXKxeiA7Dj7HtbruMQY2P7d6OgWYZ6s38jUoN+dlAWiUuUEwKXaKQ
+	 heKaKF6k49bHCXL9Z7bD8/g4eYW7OKiGREyQihxOnJIyDl1HSsebTyibFN1cQrD8ZSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxuvEdK2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGl8BRdo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E0E606A332;
-	Tue, 15 Dec 2026 23:59:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DAF6606A327;
+	Tue, 15 Dec 2026 23:59:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxuvEdK2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49C081F01564;
-	Tue, 15 Dec 2026 23:59:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGl8BRdo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B630E1F01566;
+	Tue, 15 Dec 2026 23:59:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797379186;
-	bh=vqnJ560tfDZWpg9ZE1YUnQS6gFrydU0b2u58dcLHoyY=;
+	s=k20260515; t=1797379183;
+	bh=gKXBobjFot1LO0LcofW0YT+Ypke5oDiA0G/Dwb5O6RY=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=QxuvEdK2HYbcKyqBbq3iXDNSvQZXM6C/WmArgcw9s5fkjJ1sEUTeTD4UGwMhrRZ9O
-	 BuZo5o9Bl8Hhs+8m9ZHtswKcQYNM5j4qpwvoqTAev5jHkU9vj2ikC+GchUU9WBihe/
-	 mWpIlESjj1IwktGLwgY3QGrHv4aQhRUU+r7ZAvWM2gQ82WSUUiJMpRMur/xrbjHHi2
-	 x1O0DkROjQwykp82CBrWilp25gEz9dyLDVRNDr3wq1PKzeB2DEwRzXqvy33cG5zcmg
-	 1L7Ix2DXZqoLqSxqoTKFp3HEgZerkCr+D1avhrfsST9qJGOWVEKJPxLrNd/pRmmUMj
-	 HHdtdaTC6pFhg==
+	b=oGl8BRdovmsPxgEKz3onS3FaqvAqLAQKcAx/2yY768Ov2sLU0UgWR4ZGCIm6zICv/
+	 pGR/uE6wceJMF9JZL50ikshDOa9HlYQuVIjZwdtDCSiG0XCt1IpsvA1NVgM1Mtf+nt
+	 v2pNJiv6uFKNA8UwDzRf7PmGLehx9XNdZyVmhlNRXxPIwWRtiCGPsNeEYI1oBcon5P
+	 xKkOi/cnm3mdVhuzwP05M5nP63YWPEAHFzXZ6EZUUHuBiTTqGTwue/TTynmOFEgbSI
+	 JJSg4rXXkv2fELASTqV2X8d2XRKiRgyiI4Sb5okM+1soMeAQV4wtskthEae96vWqGj
+	 Gqq6LIsGU94Ww==
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 07/18] selftests/liveupdate: Support kernel modules
- in vmtest.sh
+Subject: Re: [PATCH v2 04/18] selftests/liveupdate: Support building the
+ kexec tests against nolibc
 From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
 Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
@@ -69,38 +69,39 @@ Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
  Pratyush Yadav <pratyush@kernel.org>, 
  Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
  Vipin Sharma <vipinsh@google.com>
-In-Reply-To: <20261214182938.3188494-8-dmatlack@google.com>
+In-Reply-To: <20261214182938.3188494-5-dmatlack@google.com>
 References: <20261214182938.3188494-1-dmatlack@google.com>
- <20261214182938.3188494-8-dmatlack@google.com>
+ <20261214182938.3188494-5-dmatlack@google.com>
 Date: Tue, 15 Dec 2026 18:59:32 -0500
-Message-Id: <179737917283.3358903.1998699569059842648.b4-review@b4>
+Message-Id: <179737917280.3358903.874349470694858049.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=623; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=pSYTrxtv1HokuDrymNVkMKJq5SwzHPyAOIv+mxWx6S0=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrIdRqOR79TQckNzVE2N5e9yOgo6pc731bQReys
- 0YhXPSmYeGJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayHUagAKCRC7dyhM23N6
- 3ro/EACnioUxbFSdlK94w+VCEbKix82dS/2x23wNImhLs8MBB1DnJo24RKVm/Sq5gEMb2Mlfm1G
- x+ebpWlqU+3HfKEo7QHGCXVOnEMwG/UdIr6P052HXon0MMUWi9sVui3w6ufimP7Dw0968yWF18N
- YUmvaif00Z4AS5iSt4uGtOaG6lklNyglpAGv8hcWzln/CrV9VnuFK3j5yTve2HtgmAd5GSYy0Ql
- SWZcIe77H6n3SautY7p8b8g351vaeSbVGH0ulf8YLFlPNX8tkfz1t3bd09fEqhTms2+zdiHsBI2
- yiTxgF3vWxRAQbnwZI5ZVgYRoRZgbHT3/wMFWWsdce5dVQt5E17evrZhWgOHw9u5Y8I+40UydEJ
- lIGsIyItjEwwito4XkDZp4BDVKC0EHrRmug1wk02jZqzOUxyqhJYnv/P8ZDjytG5Wo1a2Z5EvOy
- SqEkT7XngyfhWGvy+IvUq2moHSv0KA4dAJEisMpECerzJC3c2MAUBCpUx8P4ZRUSZl2qqRR0cR1
- pLms95hzFeAFrHNievQ4Xx1ssOZLF8aKIT65dX/RDAH1mNUGkbJXuDhPIkFmuvWN8bK2cn55wh9
- ehVCFoVkqhlLxFmCaCVsYuNcUZKDhlMIxp95HyDVnNeGStGxStU+SKpzVJQeLynGiky8deWErgS
- Pbiq5WN/X5zLo1A==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=659; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=igyvdwiAC3HuKwwaGGPGIzp5QA9KXqxAnni5OsJO+pc=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrIdRqu9QwNH8ngJ5P6Pd/BF5JjEAeQqamK4b35
+ xgZCsJJ5wSJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayHUagAKCRC7dyhM23N6
+ 3hZ0EADH0gq/BBjyygGRRPeebwZzjn/BuHPKAIfk4ZmOFEPTlUbCjwQgmTJyYDDXTXG3bpAEBqI
+ oneEyB+Hben4kDtp+ypl+FW0DSj3uu5MAfcvDuzNiLSfXpHpCHeGADiS/oeUitua/dIviWwsyaQ
+ Z6Jjl40SI9GmaO7b50zi8bE8qL3vWZpMB1571vXJT90rxos/3mWayLPnTYcOTfO8dE5b0YOrDht
+ rd2w0jB4cberhcN4BMuO2738kEpBf3VASvcXpOf5zDvpUax6IZ4wLt0tgScYKyV8RRlLHDWqZnr
+ sKwlAVWEbFPFg8P2Y5B3oUxVWNwm7+mLnhrLqgZV9R7gP2OCGGmerFHcMPcxQAiFeOXcHP0awZD
+ lYtTvUDu5uyjoDN0j8NjD9dLGlhVdyeCSSaKcqxZR6bBvsfLhM5/rO9N+J+/IrExPzeLrNRIZbP
+ XkOReoiFhALdr8MUx/deoEavqUFlskbJR8wooqTscE+dwLzKL3xaQpkzwkvPi67Sb7/WUaR4Ic6
+ jpijOIKXjfuyB5ItBpiipwtba9OdE0q8RV4qL9CRsv0ysWGRaftWC6T04WbGPzWsDqeu/RsIlr2
+ UB54aL8WenZIWoeo22zJr0f8xMewSu/YSJdiFQYlWGwpaLh9zZjX6r4+ZSiEfqSg9fBldCBTFKC
+ HZ8Jy0jcMTHKG0A==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Mon, 14 Dec 2026 18:29:26 +0000, David Matlack <dmatlack@google.com> wrote:
-> Add TEST_MODULES to vmtest.sh test definitions. vmtest.sh builds the
-> modules in the Makefile's TEST_GEN_MODS_DIR against the test kernel,
-> and places the listed modules at the root of both kernels' initrds,
-> where the test binary can load them.
+On Mon, 14 Dec 2026 18:29:23 +0000, David Matlack <dmatlack@google.com> wrote:
+> Add a NOLIBC=1 mode to the liveupdate selftests Makefile, which builds
+> the tests that run across kexec, and the init process that runs them in
+> vmtest.sh's VMs, as static binaries against nolibc.
 > 
-> The modules are built with MO= so that their build output goes into the
-> workspace rather than the source tree. The kernel's own modules are
-> built too, since external modules need Module.symvers.
+> vmtest.sh builds these binaries with its own compiler invocations
+> today, and this mode will let it use the Makefile instead. The
+> liveupdate test is not built in this mode since it uses the kselftest
+> harness, which requires libc. make clean removes the binaries of both
+> modes.
 > 
 > [...]
 
