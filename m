@@ -1,58 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.63
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339248;
-	b=LI1f2PaQKrjbrFd/eeeWBtgDrq78892PrFl3dixzWh+WXxkUzW/ZiTnq3Yg42sZ5KmFa
-	 J9r9OV/xRIlAiqCroTJZI9xbAyvXcWiVgWtEhxV2WM4R7S7wI4C565z9P02BOW/B/fIuy
-	 IR7b5q6qKfY2ni+FS1xn1KvZfOZXGYRLnJVbf+3bOuMhXIYKiBYGCVXH0X9If/VZWEUTf
-	 XjHNPkJQTnZxJzzXl3UkzGdJHzE1mMsOti/KZgVPV+w4TQpjzPyQOb8ci3pD2yFNaDKMo
-	 gcTbat9QZ6Roib4NHSCjWIg4IYIadGk5HC5VLtqGNK1PB/+9SWoUY0hzfsAiiCgOJ8g==
+	t=1797339395;
+	b=MXQ1XOI9DK69AGaiPnTcc9I8Z6lS6npKQ195QD9FxpTX9dvWW/x6UE+3qr78MddHwqAu
+	 t5bCTB0kM9ciVr07nL0zVx2lY9oBz792DYjOUY1ui9K4f8WW7bHTolpH48FeMdmbc/7qg
+	 nmptHDJZAm4Dc7ayMH1sx/TgQIZSN+kEqX3nAkL0ADpD2c/0KykolKehkuzpfHOojAXj0
+	 QXLHrLaFLr2fy77egm+/iMvN2u74JviWw8JD5IGa596ysKDm9LU5bd12FSvrt3+H+8pVu
+	 Pw3VPqUf/K4E9HGfkT86YFSQSuqlTY2RXZMPFSvLUBWxIsbfqS1GVU+LTaT6rkRbfnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339248;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=zIXYHFQtcoVg7GlzZQPSDxFK+K+JcOgtdyuCq6St9g0=;
-	b=rGGIda0ETlewydbZKc1uu3zRzwEYpimk0Wgddk2aVhTXRDsjnqr/oVY+j1B1EK57oX7E
-	 1EsRL3my7yT+/DfEab2530vZLi3ELyXXyzOxiR/tvSV+EtZWbbExeisFKljFa4thWMGte
-	 2IK7OsacoL2RJ8obuzdTWtSLbtD46szh200LgBFAkBwalUONlBGVcSKRIVnGl0W99s2ip
-	 l2h6S/JF+L8QTtX4bb1ef6fro2oS6geXpADEiH5XOAQBoZkwJPqPEuNNDRxhR9im1QE7+
-	 suYoiqeoYX/uroAV+lFo6RiAFQJJFfBk/tIEQlH8QKHIihwys6kdQWvvyuoLCEnLeWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339395;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=otZ3y4nsLOog4RInXdU+pk14H9kjFUe/CcAgkoWnuL8=;
+	b=0AgJJROHE46e8CSe8AU996DvPlhd10gzb/hDMETykbpbiE18eUr7pTRMJbWNRIhQ9d8E
+	 4BMKRJjQ2Y2p0dQOhHO60xDg8aPJlze6Al6GWQFKV2zSWuAPjt7Zf0ufAqdnf5P0dJ/Vl
+	 WIBrtAlpVV9lmrUcILXeOvsSROYmOitz3sv08G9lc3ERlh1HCG8tp2txdQ1pOIl1fWMVN
+	 pCwR9+Y32YcY0kqL1ETFpOm7LAzg2tUPHusqqsUuOfMeROCctjySDkDGU6w+qRuGcBV5q
+	 v5mlmdQ2jJENhl4uyBVimnNrBSTci9AtT3uNhgGbIPt6d199WJ0rH/wPNXMIofVyFYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=i0sAT4OT;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=poczta.fm;
+	spf=pass smtp.mailfrom=poczta.fm;
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=pOC5qkWs;
+	arc=none smtp.remote-ip=217.74.67.63
+Received: from smtpo63.interia.pl (smtpo63.interia.pl [217.74.67.63])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E820606A31D;
-	Tue, 15 Dec 2026 12:54:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E820606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B14606A321
+	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 12:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28B14606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=i0sAT4OT
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id A0BB04E419C9;
-	Tue, 15 Dec 2026 12:54:05 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6D0E660080;
-	Tue, 15 Dec 2026 12:54:05 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7FA3C103C10AE;
-	Tue, 15 Dec 2026 13:53:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797339244; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=zIXYHFQtcoVg7GlzZQPSDxFK+K+JcOgtdyuCq6St9g0=;
-	b=i0sAT4OTlyvcLdOq6LgsjgtUKFQy7LOHePxP9OQCOZE9ZFbohlAYaiRS/jtT0Ak/mJQ3GJ
-	EN0GMdm8mUHU/3MWTPCfpRi7iklQqzvVT0t4BWTakuKkrYokpkPKmE9xK7PCEbtZ9bm5VD
-	rwMZaBfVfVy4egjuhPcENKRdoL+Pxu8STjnrFSizpjKZDIcn/L8H+b+9qmqBlqgnS2ZuSK
-	5waL6DhzfR4hkX8i+xaqB2SD6/7HyHvCJOM3AWcr1ieK+hSK6wAtgBWgORCpbdv22gnRfG
-	29W8R7h+HpIKOV4aepwgCNjxVl/3EgO5dtB2F9P0+7O7gSVhr2JCZ18wE0365Q==
-Message-ID: <a288a416-0b2b-4b7f-b4d0-f081306169b9@bootlin.com>
-Date: Tue, 15 Dec 2026 13:53:48 +0100
+	dkim=pass (1024-bit key) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=pOC5qkWs
+Received: from localhost (unknown [80.68.231.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
+	Tue, 15 Dec 2026 13:56:21 +0100 (CET)
+From: Slawomir Stepien <sst@poczta.fm>
+To: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>
+Cc: bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Dudu Lu <phx0fer@gmail.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Tianyi Gao <tianyi@cloudflare.com>,
+	Matt Fleming <mfleming@cloudflare.com>,
+	Octavian Purdila <tavip@google.com>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	Slawomir Stepien <sst@poczta.fm>
+Subject: [PATCH net v10 0/6] xdp: fix page_pool leaks
+Date: Tue, 15 Dec 2026 13:56:10 +0100
+Message-ID: <20261215125616.908046-1-sst@poczta.fm>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -62,108 +87,118 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] selftests: drv-net: pause: ensure the link partner
- sees the link when probed
-To: Andrew Lunn <andrew@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
- davem@davemloft.net, Eric Dumazet <edumazet@kernel.org>,
- Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Russell King <linux@armlinux.org.uk>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Bobby Eshleman <bobbyeshleman@meta.com>, Stanislav Fomichev
- <sdf@fomichev.me>, Breno Leitao <leitao@debian.org>, matttbe@kernel.org,
- Nicolai Buchwitz <nb@tipi-net.de>
-Cc: thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
+	t=1797339385; bh=otZ3y4nsLOog4RInXdU+pk14H9kjFUe/CcAgkoWnuL8=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=pOC5qkWsbQag1JI5J3D/B1mZfdGlJM6IUo5RldziDq6ZEer//8o5cHhWsRRjz6/km
+	 8c2cicvp1STbO1hdUDXRsMqlFCWwi3aYDzK7lW0TsS1DcfRJL/0XMwDMRjo+wO8/0z
+	 mgEWjzvCimDUd36oGTVgeEVZDEmI8QvOAvrgJwFU=
 
-Hi folks,
+Hi,
 
-On 11/28/26 11:17, Maxime Chevallier (Netdev Foundation) wrote:
-> When probing for the kselftest remote in the Pause test, we try to
-> detect if it is directly connected to the DUT, or if it's reached
-> through switches.
-> 
-> For that, we trigger a renegotiation on the DUT, and check if the link
-> flaps on the remote end. The current implementation may hit a race
-> condition if the link flap happens so fast that we don't see it when
-> checking on the remote.
-> 
-> Let's rework the logic by measuring the number of link state changes on
-> the remote, then triggering the renegotiation, then re-checking on the
-> remote if the link change counter has changed, or changes within the
-> timeout window.
-> 
-> While at it, do a small refactor to store the "get the link change
-> counter" command into at dedicated variable that we re-use afterwards.
-> 
-> This has been found while running the stmmac kernel selftest suite
-> between an imx8mp + ksz9131 PHY and a Intel i350-T4 card, the
-> renegotiation happened too fast to reliably see it on the intel card
-> side.
-> 
-> Fixes: 8f897f26ef34 ("selftests: drv-net: pause: Validate the pause autonegotiation with a partner")
-> Signed-off-by: Maxime Chevallier (Netdev Foundation) <maxime.chevallier@bootlin.com>
+when an XDP program shrinks a frag away with bpf_xdp_adjust_tail(),
+bpf_xdp_shrink_data() frees it according to xdp->rxq->mem.type. Generic
+XDP and veth copy skbs into page_pool memory with skb_pp_cow_data(), but
+run the program with an rxq info that says MEM_TYPE_PAGE_SHARED, so a
+page_pool page is freed with page_frag_free(). syzbot reports it as
+"BUG: Bad page state ... page_pool leak", and it can end in a
+use-after-free.
 
-This patch seems to have gone under the radar, understandably.
+As Alexei suggested on v8, the program now runs with a copy of the rxq
+info on the stack that has the right mem type, and nothing writes into
+the shared rxq info any more. The diff is split per path, as the bugs
+came with different commits:
 
-The EEE kselftest series [1] relies on this patch's changes,
-as it uses the same peer detection logic.
+- patch 1: generic XDP, non-linear skbs
+- patch 2: test_run sets its frag_size on a copy instead of in lo's rxq
+  info, which generic XDP on lo uses too
+- patch 3: veth, xdp_frames: the frame's mem type, set before the
+  program runs
+- patch 4: veth, skbs: MEM_TYPE_PAGE_POOL, and copy every skb that has
+  frags, so that the frags the program sees come from rq->page_pool
+- patch 5: Jiayuan's selftest from [1], used with their permission; it
+  frees page_pool frags on tun (generic XDP) and veth, and now fails on
+  a kernel that sets TAINT_BAD_PAGE
+- patch 6: selftests for patch 2
 
-Should I resend it ?
+An skb that veth turns into a frame on XDP_TX or XDP_REDIRECT still
+leaves as MEM_TYPE_PAGE_SHARED, as today, so its page_pool pages are
+released instead of recycled. That is not a leak; recycling them comes
+as a net-next follow-up (Maciej).
 
-Maxime
+Thanks to Octavian and Maciej, who started this series, and to Jiayuan
+[1] and Dudu [2], who posted fixes for the same bug.
 
-[1]: https://lore.kernel.org/r/20261210155631.149671-1-maxime.chevallier@bootlin.com
+Testing (x86_64, QEMU via virtme-ng, KASAN + DEBUG_VM + DEBUG_NET), on
+net at 548a0565220f:
+- without the fixes, xdp_shrink_frags/tun and xdp_shrink_frags/veth
+  report "page_pool leak" and fail on TAINT_BAD_PAGE, veth_tx passes,
+  and both subtests of patch 6 fail
+- with the series, all of them pass, and ./test_progs -t ns_xsk,xdp
+  passes (35 tests, 210 subtests), with no splats
+- on v9, which differs only in the copy condition of patch 4 and in
+  patch 5: a reproducer that trims all frags of 8000-byte pings with
+  generic XDP on a veth pair hit "page_pool leak", VM_BUG_ON_PAGE() in
+  page_frag_free() and a panic without the fixes; with them, the
+  reproducers for generic XDP, native veth XDP, XDP_TX and frames
+  trimmed by the peer showed no splats, and full ./test_progs (on
+  bpf/master) had the same failures as without the series
+- not tested: page_pool frames from hardware drivers redirected into
+  veth
 
-> ---
->  tools/testing/selftests/drivers/net/hw/pause.py | 15 +++++++++++----
->  1 file changed, 11 insertions(+), 4 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/drivers/net/hw/pause.py b/tools/testing/selftests/drivers/net/hw/pause.py
-> index ca4a55e59c30..5d7518f33e83 100755
-> --- a/tools/testing/selftests/drivers/net/hw/pause.py
-> +++ b/tools/testing/selftests/drivers/net/hw/pause.py
-> @@ -8,6 +8,7 @@ Driver-related behavior tests for Pause-based Flow Control.
->  import errno
->  import json
->  import os
-> +import time
->  
->  from lib.py import KsftFailEx, KsftNamedVariant, KsftSkipEx
->  from lib.py import NetDrvEpEnv
-> @@ -99,8 +100,8 @@ def controllable_lp(cfg):
->      if controllable is not None:
->          return controllable
->  
-> -    before = int(cmd(f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes",
-> -                     host=cfg.remote).stdout)
-> +    carrier_changes_cmd = f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes"
-> +    before = int(cmd(carrier_changes_cmd, host=cfg.remote).stdout)
->  
->      ret, _ = ethtool_ret(f"-r {cfg.ifname}", is_get=False)
->      if ret != 0:
-> @@ -108,8 +109,14 @@ def controllable_lp(cfg):
->  
->      wait_for_aneg(cfg, link_drop=True)
->  
-> -    cfg.lp_controllable = int(cmd(f"cat /sys/class/net/{cfg.remote_ifname}/carrier_changes",
-> -                                  host=cfg.remote).stdout) > before
-> +    link_changed = False
-> +    end = time.monotonic() + 5
-> +    while not link_changed and time.monotonic() < end:
-> +        time.sleep(0.1)
-> +        after = int(cmd(carrier_changes_cmd, host=cfg.remote).stdout)
-> +        link_changed = after > before
-> +
-> +    cfg.lp_controllable = link_changed
->      return cfg.lp_controllable
->  
->  def require_controllable_lp(cfg):
+Once this is in net-next, the XDP_ADJUST_TAIL_SHRINK_MULTI_BUFF entry
+of VETH_XFAIL in tools/testing/selftests/drivers/net/xsk.py can go, as
+Maciej noted in [3].
+
+v9->v10:
+- rebase on net
+- patch 4: also copy an skb whose frags are all empty, which
+  skb_is_nonlinear() misses; otherwise the program could free such
+  frags, which are not from rq->page_pool, as page_pool memory (Sashiko)
+- patch 5: check TAINT_BAD_PAGE around each subtest, so that tun and veth
+  fail without the fixes, and fail when the program shrank no buff with
+  frags; run the test serially, as the bit is global; reword the
+  comments on why veth copies the ping and on the frame veth_tx bounces,
+  and say in the commit message which subtests fail without the fixes
+  (Sashiko)
+
+v9: https://lore.kernel.org/netdev/20261127100132.1977890-1-sst@poczta.fm/
+(links to v1-v8 are in its cover letter)
+
+[1] https://lore.kernel.org/bpf/20260911135711.109338-1-jiayuan.chen@linux.dev/
+[2] https://lore.kernel.org/bpf/20261021155645.69120-1-phx0fer@gmail.com/
+[3] https://lore.kernel.org/netdev/aw3POmK%2Fadhq9Eh0@boxer/
+
+This series was prepared with an AI coding assistant (Claude): the code
+of patches 1-4 is Alexei's diff, which the assistant split and wrote
+the commit messages for; it also wrote patch 6, the TAINT_BAD_PAGE
+check of patch 5, and ran the tests.
+
+Jiayuan Chen (1):
+  selftests/bpf: add xdp_shrink_frags
+
+Slawomir Stepien (5):
+  xdp: run generic XDP on frags with a copy of the rxq info
+  bpf: test_run: Set frag_size on a copy of the rxq info
+  veth: use the frame mem type when running XDP on an xdp_frame
+  veth: use the page_pool mem type when running XDP on an skb
+  selftests/bpf: Grow test_run and generic XDP frags after a test run
+
+ drivers/net/veth.c                            |  35 +-
+ net/bpf/test_run.c                            |   9 +-
+ net/core/dev.c                                |   9 +
+ .../bpf/prog_tests/xdp_adjust_tail.c          | 137 ++++++++
+ .../bpf/prog_tests/xdp_shrink_frags.c         | 330 ++++++++++++++++++
+ .../test_xdp_adjust_frags_tail_grow_lo.c      |  25 ++
+ .../selftests/bpf/progs/xdp_shrink_frags.c    |  44 +++
+ 7 files changed, 572 insertions(+), 17 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/xdp_shrink_frags.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_xdp_adjust_frags_tail_grow_lo.c
+ create mode 100644 tools/testing/selftests/bpf/progs/xdp_shrink_frags.c
+
+
+base-commit: 548a0565220f0d095aa203f03f0c84dd33f5cebc
+-- 
+2.56.1
 
