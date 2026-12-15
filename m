@@ -1,131 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797365741;
-	b=5i9YF8vinLygWcqEbhlzkZ/VPhYQB1doR6/EizVGUnVHXHXrbfQ6bMHZxTJzfdQH+9Fg
-	 KUWDvqwrK2dHbewKlA5tiGStNDA3pSex16JABf6WPPxK27/1xHEo6ZffISCP0riRx3TcE
-	 lfcjPzHkuChRGlRLBo3JSSwZ5ug4fXSyvEWKXar7u9cQW8gbjaqI9lnCzyPwIVq1ArRSS
-	 08AjE7xsNJ+dbkFkQA50ObGriiAnI2TQ92N35zBI/vb1tKPTydpwMBxJSpcTIsNIoFsTs
-	 GL33GvWBL+tI1CLhUKYWKa1KPGNbopk9HuzPtxtAFtaO+H/MuFRPtmq1Rl5+/vH7N7A==
+	t=1797366066;
+	b=dt7ijhVWqLfKImoGO1h7ZIV5BoiyY7MV/FKDMvh4qvkXrxIoKHRkVzpXtAYEf4lij9rb
+	 kN2CtWWpJjMXK8/MDWYoedmjLeA5nTLPc+Nmz+0DbfXreUVMIEKcgq1nsFlROWZVG9zSx
+	 1YBRQi3a4DLiiJfsx1lQ39gGK86XzD0xTdKzY01DC/Xe+vW1z0CL6kSw6JppI806LjV+G
+	 wsmm9J2WP4cx3Yz3Mhc/e/BY70eD0Z6Fzj/2s30jWukcNoDZiQ2DvW43kucpvkfsuKAq0
+	 okniQpmtO4rJ2+i+PO64ek5BWQSUWtPs6DKp+LvMTnwNzFjOcWPS2ruM3IqbhTRcpDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365741;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=sfoTdBx7crHx4uwbnBDsfKtdw2Cw3BKa2Z7CwSSEBTY=;
-	b=xzQvtkfjInD3O//vyeGbqJ3fq2M5OOS0EEXtZLcvygBXlSDqVb/MnNkOrjilw41unc4D
-	 LsuBOEsvBU+tu5KeEPX0wDdGtBFkgOzb/SZj9lmx5XIcMLRxVQV/oEy3KRLPkHi+V6Tku
-	 QSSymKNbanOrxx8x6icHNZtxQobinH8BqPS66LvsgEFjFaYw8VEcEp0MoU8FA0gsMlVnI
-	 ll2RYQyPIegAiyMjpD3JIIEj1rHEQPJuiy3PQgiBOcdEc01OJFfx3pSt3cWUXP31XLvQY
-	 aExY0lHMInfcr632OwuaslPl2PT2sr+be2DikL+eJskjNAOoED3HRl5zfJ6ALFaTPyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366066;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RQGO0ZSNeypvh1nMYobWprLzNCzis4XUYxJk3y50/S0=;
+	b=ca/VBS+tIJsny9M8mjH0fiM8K+PyP6YXhjYOjIhhQS+8mXNqMRXUjFN8vM0jraQgw78b
+	 //40Xs6iHSNCy1hvqoBTh+1OVUq3zneDdFTqQdj/CY9AauF8eQQKwZaNnxsO/DA/eC/Wm
+	 Uz6/wvokHxWRKqe7haL8qVcNnT3c6+U8NBiiAWJ+h1btmXqXOMYIJ2ZHSbbfDfjH9vI7X
+	 DE7aSO8Fgb2ypj80C9vcxDCZ7kimzBcwRF3F8d+dTcMq70zNZGFjWz8xM6VvjXVn/d46p
+	 krO8NgiKOwkeB8VUvKd+XSRsnCug0zKiusUEs/rRDGs++07Yr9vyXb2sFCN+LwKF6rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=temperror header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=gqjfhBqP;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=p3mnGqkP;
-	arc=none smtp.remote-ip=202.12.124.151
-Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IJYiMuXN;
+	arc=none smtp.remote-ip=95.215.58.121
+Received: from mta1.migadu.com (out-121.mta1.migadu.com [95.215.58.121])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E1F606A322
-	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 20:15:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82E1F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F80606A31F
+	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 20:21:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4F80606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=gqjfhBqP;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=p3mnGqkP
-Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
-	by mailfout.stl.internal (Postfix) with ESMTP id A42661D0008E
-	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 15:15:34 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-08.internal (MEProxy); Tue, 15 Dec 2026 15:15:34 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797365733;
-	 x=1797452133; bh=sfoTdBx7crHx4uwbnBDsfKtdw2Cw3BKa2Z7CwSSEBTY=; b=
-	gqjfhBqPW9rTq6+ErYQqBPknNjuYrjHhMcYMY9l7dB1l2x6I3ug/wza5jTFpol9j
-	HPXv5JKO8D5Ef/Rf1FeP5GUPxRMSHBun4Cv8EOHXx8SXZKHQTnSMvDbIEfwD5U4s
-	Tnoiewm/pOKh2vzi49gzTBq212CS3JcUDOqZUFhnt0eLqVKPYq41XQv85JO2S43c
-	VCElI8fSDarIdQjmRlw4WnF9DS6LDrhk/DpwOgdj0Z11hySl52f67+LaWUhR1y7f
-	yz9DCRLZsIzjnKUJn6td3twaahMsaf/0inhpxZq2KEHgIBjsmSHbhVLMB2CmZ64z
-	b3941sP466A72p9RmBbraA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797365733; x=
-	1797452133; bh=sfoTdBx7crHx4uwbnBDsfKtdw2Cw3BKa2Z7CwSSEBTY=; b=p
-	3mnGqkPuZkUuR4N8URE8sAAm4Bk6PxCH1qkfiQqU7Pkmo2pehikZ60khZtrAtLjR
-	JU9rZVPOd7uf3VfWYUJS5mOMTkIGJ/6JwwYvvh7+Yi6fFBeXXQmPgPgk2/xF8zur
-	WqVZ/Kc3EMzfIP2lPG4Ruh0NtcXSU0cPU5Pm+qr1mrUzqinmpYI+H4onWmSXZC6r
-	YyfKzNK9jD7MTFuNjXZuihzc2amPG9FlXGkGVsIxz8RIBbG39JZ7HO8ohnMWo8vt
-	NXkChow4BLeIfVOayYPxRLmvR92l2m6H8rXR3n+1flDYKl/NoppZbVaCl+uvt8h5
-	rO2W297gl3tQVxvaPEXIw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797365733; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
-	rt=PGxpbnV4LWtzZWxmdGVzdEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:I+rEOEBnLqFlvqp7pPdLHYUXloEVLCBxcciuT/isn6bgzdw
-	a8RxGUrLn7/GERUxP+4wzUxAmNCYeB5Sl3juysa1w3f9M+IyAdmHKxwO3rG36iv3
-	caZJIH7ITq3R55OFCeFDRtshG5nKm1I98i8ztVtnga6u+xIx/ecBOVR9ZaPwEYj/
-	9ouqJWX3EVZYhEvgwcZ/9ESXJ/tKFnIKERgkkSq8zoGsXMtuoKz08pfoKfEt8ftC
-	sro5bqYW9RaEs7OXeIVo33SatpEJMy0unZsOZVgMN3ztexdm2YNK7DePorpTTduv
-	JIdLswj2SIQLgkcbqbrGMqjfMU9k0FbNxXCATEA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:UHVhRMFQNFnV/6LNX53POWreJzdGHHIcukuvhAOm2YQ=:yxxY+o8w1fJCqvAs7Z3WY/add0TDovnkYXPapgsICTY=;
-X-ME-Sender: <xms:5J8ha2GgFNbVXhnqUdEoPQZZnN_X3KuVPYzH2X3Gwqpn1to7X4VAjQ>
-    <xme:5J8ha90OuQs9392__qsk82UMu1w6Nrq5Psqu0H2vtardxWT3mr7XxrMceXiR1oF7Y
-    y5spdkyDNyZCBJU1lyPUy_ZBrXvvbWk8CiapoxLsyoiFUnkU_zC6UI>
-X-ME-Received: <xmr:5J8ha-LsyzMfYX5jFYaxqHpVY6nLkJLfPreJezMkq17z9XVfYbNG1vOdOvDK_Q>
-X-ME-Proxy-Cause: dmFkZTGVNQu2bUPlCZRqghHzqMJE7A33f1YGkX2oMKP5TQ7qqXGx8J6NfurCwyqvGl4ET2
-    Q3jrzejLdi9nioriFnbzJWSn9rc4KwopL4zZGLh9QBNZPclF2ktqfNUdFO3pK15ztYBdGY
-    CyidF3+PcPop2owsrGghZFl+0/kF1ivgV8lksW+iMEimzBFpwybDZs5MpGQM1us8ztUrhY
-    COiWTZMOMtQK2KmxhWXKpO6L41psu8HBgLTVFBmE6XbY7dwsmjtC/3C6UZm3GZRma6i0lI
-    iuW0vEJVBYzCqXJaT0RJOFP2OJTLi5LMPovNaNeQrh1C8D9UqfGvIw8WOJMaJxa2yyRKG3
-    OLOYdnEDS+WcxVn5dCv3sUrb/G++hgKBYboEH+TKuEy0hvjf/weUeiep/E4vfigF9sefBQ
-    zh6oqrjJkC6bGVMuphpiAFAgkAaBToqlm8qAC2TRPSWQd4OU6SNBP8RU8Tjh7qsWsbFrYk
-    z1KBiVR0lT5l5G9p/sJKuToipceZIklE9hGqw+5x8Odcnnq3Udz6tHxSAM4rL3TG4U6meR
-    358Tysv5qlQi3oZosNAC0QvlLYjIq80vMwlOGK0OM7vIk7J4jDuWjLP4OS/wNO+DUgMIBh
-    wnkn/OcnCmIK3xtliSIDCGo/PadLIUjgSOBeuzAm4P3N8aBM62WvO+iAyCPw
-X-ME-Proxy: <xmx:5J8hay00qa7ZS2GTah6oOJ1nCSt7r_uBsD3xz2HqkbGLE4zr49tJ9w>
-    <xmx:5J8haymIVfx7NVt6Y1XyixxvU7nN4MR3J2hY3jna3GhpS83ewe_u1w>
-    <xmx:5J8ha9jCUfoQz_fQRgRPpN4kfzoleN2XGqSmnQFwdo57bEMfS02ggg>
-    <xmx:5J8ha5RTdcAvBae6lblVhe4W_5GqjausjX-DvLg3gLq1ZZjrQvOUgw>
-    <xmx:5Z8ha9-c_Ag2oZATcvd-lr3qWHxNJXPBkyh4IWLRyNwY-4aw3vhp_IDj>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 15:15:31 -0500 (EST)
-Date: Tue, 15 Dec 2026 13:15:28 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: Christoph Hellwig <hch@lst.de>
-Cc: David Matlack <dmatlack@google.com>, Jens Axboe <axboe@kernel.dk>, Josh
- Hilke <jrhilke@google.com>, Keith Busch <kbusch@kernel.org>, Sagi Grimberg
- <sagi@grimberg.me>, linux-nvme@lists.infradead.org, kvm@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, alex@shazbot.org
-Subject: Re: [PATCH v2] vfio: selftests: Add NVMe driver
-Message-ID: <20261215131528.1c2ac29f@shazbot.org>
-In-Reply-To: <20261214072131.GA8257@lst.de>
-References: <20261204015203.318020-1-jrhilke@google.com>
-	<20261204082456.GA17602@lst.de>
-	<20261204091115.6a24dd76@shazbot.org>
-	<20261211161142.GA26447@lst.de>
-	<DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com>
-	<1d84211d-e593-4e2a-9c46-6241ae889c48@kernel.dk>
-	<DNI4ZZ9P0FC7.1U8ED3BZ4FCMD@google.com>
-	<20261214072131.GA8257@lst.de>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IJYiMuXN
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=t4qiYxl7uBSxs71/PccU+vQcrdW6JpdHYiLZ95ULMJo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797366063; v=1; x=1797970863;
+ b=IJYiMuXNdKWLQHK9xOWqyxqAQL2bppFyrgM33ScRL5+CYQ1XLYc9PnwlRFICPWP6hwSdYsa0
+ UB8n/JphBPmYKeGDzmzXEgCr/B1vOaP0QRiOg79wLKuRduYrXbCRN8lB2Oj0k5Bb62vy5Lzt+Bz
+ jXL3407MVKPgDazjk0Tf6p5M=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4df47c93b372b4e5;
+	Tue, 15 Dec 2026 20:21:03 +0000
+X-Mizu-Trace-ID: 4df47c93b372b4e5
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Mark Brown <broonie@kernel.org>
+Cc: Will Deacon <will@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	kernel-team@android.com,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH v2 00/11] kselftest/arm64: Add coverage of interactions with KVM to fp-stress
+Date: Tue, 15 Dec 2026 20:21:00 +0000
+Message-ID: <20261215202100.1264462-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <6b0178c3-f455-4417-bf55-2a225c7c8788@sirena.org.uk>
+References: <20261105-arm64-fp-stress-kvm-v2-0-81a5172468f0@kernel.org> <179710104258.2795047.9674963313956268958.b4-ty@kernel.org> <6b0178c3-f455-4417-bf55-2a225c7c8788@sirena.org.uk>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -135,56 +76,60 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 08:21:31 +0100
-Christoph Hellwig <hch@lst.de> wrote:
+On Mon, 14 Dec 2026 01:50:20 +0000, Mark Brown <broonie@kernel.org> wrote:
+> On Sun, Dec 13, 2026 at 01:22:37PM +0000, Will Deacon wrote:
+>
+> > I think kvm already has selftests with a harness for running guest code,
+> > so it feels like we should probably leverage that for the actual
+> > fp-stress extensions. It would be good to hear from the KVM folks (esp
+> > Fuad), either way.
+>
+> I did consider this, and did actually try that way a while back.  In
+> general my experience with selftests referencing code from other
+> selftest suites has been that it's a relatively frequent source of
+> breakage, the typical pattern is that the tree being referenced will
+> make some change and not check their dependencies (or not check them in
+> all configurations) leaving things broken for a while and/or making work
+> for their dependencies.  That tends to bias me towards wanting a strong
+> positive motivation for linking two suites.  The selftests build system
+> doesn't provide much support for this either, and KVM builds it's
+> selftests in a slightly unusual way too.
 
-> On Fri, Dec 11, 2026 at 11:06:17AM -0800, David Matlack wrote:
-> > NVMe is a standard PCIe device that is present on almost every modern
-> > server across Intel, AMD, and ARM64, and supports both DMA and MSI-X.
-> > Without it, most bare-metal machines, especially AMD and ARM64 hosts
-> > without Mellanox NICs or NV GPUs, simply can't run vfio_pci_driver_test
-> > or KVM's irq_test at all.  
-> 
-> The kernel tree is still not the right place for this.
+I tried porting fp-stress-vmm to the KVM selftest library, with the
+magic of AI, to see what it would involve. I think the library is the
+better place for it, but it's not straightforward, as Mark noted. Other
+suites can't build against the library, since it doesn't have an
+equivalent of libcgroup.mk, so fp-stress would have to run a binary
+built under kvm/.
 
-If I'm not mistaken, kselftest exists to provide unit and regression
-testing of kernel internals and uAPI interfaces.  That's all this is.
+> In this specific case the actual KVM interfacing is fairly minimal and
+> is a bit disjoint from what the KVM tests are trying to accomplish.
+> They want to run some guest code embedded in the test program and then
+> return to the host, typically with some interaction between VMM code and
+> guest.  This wants to run guest code from a separate binary that ideally
+> doesn't interact with anything outside itself until the host gets bored
+> and kills it.  It felt like it'd be a lot more work to bring the
+> fp-stress loads into a model where they play nicely with the KVM
+> selftests framework, and I think you'd still end up with something that
+> looks a bit weird compared to other users of that library.  There is
+> duplication but I'm not sure it's in things that are likely to change
+> much, and the effort in bringing the two existing sets of code together
+> just didn't seem worth it.
 
-The driver here stops at the minimum necessary to issue DMAs and
-interrupts.  Nobody is trying to make a userspace NVMe stack with this
-driver.  The device is simply the means to exercise the uAPI
-functionality, with real DMA and real interrupts.
+The port is about half the size, and it runs the guest images as they
+are. I had to work around the library's constructor, which prints to
+stdout and creates a VM before main() runs, but with that it passes
+fp-stress on QEMU, EL2 guests included.
 
-Until recently, testing vfio-pci had relied on having physical systems
-and specific hardware to exercise each interface.  Even with such
-hardware available, this has been historically restricted to broad
-functional testing through things like SPDK, DPKD, and QEMU.
+In this series, the duplication already isn't free. The IPA size is one
+place where the two differ (see my reply to patch 8). If other suites
+could build against the library, moving the VMM to it should be easy
+(famous last words).
 
-These vfio-pci selftests have unlocked unit testing, where we can
-sequence specific scenarios with real hardware, scenarios that have been
-troublesome in the past.  The igb driver further unlocked that we can
-perform that sort of unit testing in a VM, removing the requirement for
-specific physical hardware.  The NVMe driver here continues along that
-path.  The physical device is even more ubiquitous than igb, there are
-emulation models available, and eventually it will likely allow us to
-test p2p DMA and migration interfaces.
+FWIW, I tested this series on QEMU (VHE, NV and pKVM hosts) and on an
+Apple M4 (pKVM).
 
-This driver would (and should) be better characterized as "a vfio-pci
-selftest driver for NVMe devices", rather than "an NVMe driver".  The
-description and purpose need to make that clear in the commit log.
-
-There's a proposal here to link an nvme header from the NVMe subsystem;
-that can be dropped if it's an imposition.  Otherwise, I don't see how
-this selftest driver infringes on or contends with the NVMe subsystem in
-any way.  From my perspective as maintainer of the vfio subsystem, it
-provides a useful and desirable mechanism for generating specific
-responses from the device for unit testing.  It just happens to be an
-NVMe device.
-
-If there's a line between an acceptable kselftest and what we're trying
-to do here that I'm not seeing, please identify it precisely.  Thanks,
-
-Alex
+Cheers,
+/fuad
