@@ -1,79 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797359656;
-	b=jrfLSJamdNVYkKylylp9HswDhGcbrV+4Q+tb+APSfSHBaGE0KvZvTcgwWhrE5eg8aYE0
-	 loV8OdqNbx+00vfj9jHhA1Exa/5lmedbNnXxSGn+xCAoN9u8amkZrkYPrBFqX3lVaWtvb
-	 slwS3+b/oWeAaWe72oIDs7VGrhboMrGxI3papN+J4ZHKsmq9ZBAs7msts+wdWy7sMhFcT
-	 vHJ6Q5UXxStaRm43oy50QKpbVBiS/vUKM8nGi2NUD9hA35DJe/J2GbmDubqfhBL3p0XIP
-	 d4TEhnFUSjQ8aswHIqwgw9XcuNMjfrLfz5FW4tEObbUrdqRvtQ0E+zqYavnwHfl29wg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359656;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iTwqTJg/Akc8C1Yytsxzm3VhyOL1Eymm1IECjSrWh+I=;
-	b=kzv8j7DQlB7tanKK3MGMneAj5n1uuyO9m27ijLzmA4xW6eRNCzxQrKwHmgPl85PlKCEH
-	 UnQuBYldKO1aejrKdWS68WCWer8ZpYMYrkrDRpMvk4HwD+xu0H9ErJNu/aIC72xhw7iUf
-	 qXYi/dKzMMbLWgQIUfoUTbgDBK3yg8vQATX9qZX2ChsSyjmTdbfiPg6iNkBNmmrpArEEC
-	 F7iF7UsDKL0+KZeVysm+HvRQ9ZyHWs5sChBpc+VxpP6ky4nniBdaNVh/QJ8lw0rgQsPfa
-	 nHA09Lx4m+W9arah+A8hDw1973D7GRLYr+Rpa6ItlJVsgs0WJ2sLNyRNTNfpnqenmTw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QH2Ok9Z2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 352A4606A329;
-	Tue, 15 Dec 2026 18:34:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QH2Ok9Z2
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797359655;
-	b=NMdRGlgf9Y2RLDY29bLdVmaaRlj6S31F595J4Th/Ohc2alLOhQUh62K50n0qTO6K2o3K
-	 e8TFwrrRTribl4cnEHqExkCy6IqO+SDDUGj6E0nB5i3l8ln9sMmhj6CUYN5cwZ+M0gW6c
-	 zRu/W1Qt9RxkPp54SA+bvfECmU6nYftDUmENuVUp/t64/0Ok0AePcGminyicDY9UdzDWy
-	 yvbqG/Z5ITMNA4PNhcKOQ4HHEZdM8mwHBFYffIgGeAbQtXc6q+S1EiEp8aHRorZwQwHH/
-	 wbu29oiJJXgJ9mgEb9fzvrmf8jHkqUDT5HK+qYxyjA2iZ4Pwx4SZw3Cf88cEHURO8xQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797359655;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iTwqTJg/Akc8C1Yytsxzm3VhyOL1Eymm1IECjSrWh+I=;
-	b=VkRA1CvLe7R3WFszmvR93/U4HFxrkDiAqJNRuTGAdpixPH6cUKixfvyp3eble4oTuLlL
-	 CAS4FnQtuyed0sy8hgXjfZQwz89tPRM0JouT9v/XlUADzJpojXkobBtkNyI8Rq9Y7Gquw
-	 HhutBNK1W4LzCQgM2DoAUleCYPDYjDXG0IVsOgAooHUXa3kXL+nZt5MAoSd2KkEH1/lcV
-	 j4Zgdp7k6102sgJNf6bbpQam7UOyV3w+raf/ml+KWKfbz6YzAa5Oj7h9/I4MtCCZO6xOV
-	 wUN0hYgnHWkZd0eaC36CV8NFTmhWCamGm/QVuXTVxOW6gZ1jQTT/qWqzN97qQhXmadQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797360893;
+	b=d4/S4RqdvgmUZPUX8rwXvjGoA+ouFjN2AsZKVe+IpSE/Mo42SgFll27vTP/FJk2GlJS2
+	 //lGEZATDJps8n00u/YTsPgIc7Z309221Vp5prnZhw5wwv/JETdMq48sVs0I1BBg5NV4J
+	 LITiwSnt3Z4pXR9Q6InYnBmetldZKubJyY/mde6H+KKJecJjnmhfw82pH2na+jl8V/YG/
+	 W2WQUC2SyhRBfRmF6pL8ebCs/gp5FJ0nYT84EpqBwYoM3PmqrbkpfEGhMRkbUSDQG9GDQ
+	 TjPYOzGGwDWZTcrUjCiVlwcUjvUjOlOUUc8AJ1SiYO3Aj6FM7inPhP4Vn0AIDa+nygg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360893;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vqu6VaszAz2Qw8vPQozzCEjAkGOhEYpY3iZnLVO8ckE=;
+	b=FtUrJ//hBy4t2Zp34IJQ6+BIJEN57s5fNtwnCFZPCsBTzRlFfcGrfrmEEXUOuR54YF3c
+	 wsLamy1UZRVc3TkmYzrsaKkQAx5RvRIb6/+MteXF1G1KwBdYhqardjUrnnYaEd06UEYOf
+	 d/8hadvFFSsOVitxv3luLY5WQ8pLE/LHBpk9XJxir09+wenl7cj+n3nxHAd+JlsonNS9z
+	 /IBuc3HynEli5o2SX7BYhE4Z8PRdPZF+K+qnkgp1/8mCLcxfz9YyIiiCP9ctomxuBkWLg
+	 iGWdN1Mer0SogVF2xAX8NE+fb0MqjFo//m4uwUhZSb/7tmxcLdyS9JB26cHyspj4y6w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EFSHT6mG;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7F5CB1F01564;
-	Tue, 15 Dec 2026 18:34:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797359655;
-	bh=iTwqTJg/Akc8C1Yytsxzm3VhyOL1Eymm1IECjSrWh+I=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QH2Ok9Z2SgC7OxeYr2BmJDsxWVlBzcfmcSF8aFnTtwIYgTzeN/1sMfevXEQnGIjxU
-	 MCKsSg182EUtlm3k6+c2jfNUPQ5o6VtGMS1yLqG2dKmubBd68z97zG1HPCKL19UM56
-	 sc0IObpu/shQzHzpPrDHsh68c1VrtBhnZwd2LRBOnWRX6j6EWwe5uIw19zS9iTHs7L
-	 rd5vRJNydvbvabT+u0ZIUtCW4GD3m49H312T6UZsB9w+3m3sQGUSzP1Xc5mDMo0Spb
-	 W7ZP3g3R7195geDfh+2JFapyrl3Zs6TJ0QDoGS9c64chuNXacITmb3sG697YRYQuET
-	 lC0Vd+t7NZEEA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0F68A542E0;
-	Tue, 15 Dec 2026 18:34:14 +0000 (UTC)
-From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 11:34:04 -0700
-Subject: [PATCH RFC v2 5/6] tracing: Batch tracepoint updates in
- ftrace_clear_events()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1EDC606A324
+	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 18:54:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1EDC606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EFSHT6mG
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e62bd929acso567589b3a.1
+        for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 10:54:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797360891; x=1797965691; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vqu6VaszAz2Qw8vPQozzCEjAkGOhEYpY3iZnLVO8ckE=;
+        b=EFSHT6mGx8wRDT4LdrJLW3o9V2jmlBstjOsyupw/K+4pxEcD0TIMRdNBXMgrv+WM+y
+         OqXEp4MVF53PDBkKXMmewn2tnv6HdizqboSnMa7avLd9heIH06AzG/7802UAHjritduy
+         F0fhz3IXnVgO6UkDP3Lp2KtlFPYxj2acT2rI4z90/Tq7A8bt/JqhaIC805lSW6FgEn1G
+         k/Y8mivX8JfH6Lr+lsemieT8Spqt0S6VK5eRAXuwIEVby/+lj1eVb3pO+vgN/MOVycBF
+         9aaoPr/st0V4eucldlE6qAXsc0fYtAIBQHdRlEgKAWVVGQRnEATRYjf/y3xfRwatvL7k
+         jynw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797360891; x=1797965691;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vqu6VaszAz2Qw8vPQozzCEjAkGOhEYpY3iZnLVO8ckE=;
+        b=IeSqj7n9SFG5TkFBuyq4z4lPr0JyrJTrXZnpRpesc14ikiJ/H2si1SoAjomvX2J36V
+         zOjqPPCUi++t35qlopEzE1OL2OVKvaTyZ23QyP3Taf7rd+COXja95vuResB9JXA2GDBV
+         2jaS+LLys8RKpxHdX9l3kyA6mZJcKNT0ofUTmzgkcH0uVBt4qOGcL1F0PoTASXfbFwyy
+         jTMXnYSVVbqq9xiQrM8TZLWyfI5q3e5uiwIKyMAQBLNWOxlah2miM5BDNCW26Ob9DLUI
+         HxoGh27g2uiM9wntcqTLtpCYCGtsENjLaud1XDpWgcKjHaHfOT179p/ac3YGk3S/vRme
+         Givw==
+X-Forwarded-Encrypted: i=1; AL+hErFTykwGv44zONY/Z/7WC1BdU6DhMF2clvxAkSgAv2zNQIwVjNUaEUkdrxOezftxBfpZRL4oqHKEdH+JluEK0cc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEnpHxx3A5j6fr6F2wGCwrHqbkoGla1O776HZam/c73wX57VZ0Z
+	FG7GD2rH2YduihVt1kw4sUDPyVYt2tqRyD7gxoSswDnK8aGMTqcs2mBD
+X-Gm-Gg: AZFdTZds08xWllerCCcyfGCRPItecu6MGsHalnR03eUmyZN0Z03L0PacQQQNKglkX9v
+	jMhXRrfJGXid9bYy0SsDRMrLUACzgR2o4tL0ydX4qVaqvxMDyFjOGqZflD0dg2UkU/FYn1ZWTls
+	YgtxIveF7nOd3n1b/APAICMiMzycQKuM7AYlS4NbP94wDit6zu6FzcauaMqV6aJ6IeftM/Fzz7u
+	HCUggLJhrpiKCQvhcV0JpJRcnH6K4MFBDEP8wySwCkkH1mRRkBTFfFkhQ/wOqlwkBBmThsgDUXd
+	RCFT1GfRdLzLMhKe685mV1H5/zzXXp73U97jMhYIo0EZUg1v2Egc2Iud+uURkOQ0Rj+bhK1I1CP
+	VS7zizGOctmyzxHZtw2uWMNPX6sqX24gxuFPwYapB8T9xhvhY8KthLw82IQ5bNw8p9zE29XHSxo
+	3Ct/D7PrS7upA6JCuSeL3Kow8Plq4MH4RrSt2NkrY0dzrzGj64zYWiF1XcokEBT+D7t4IwQ+M0R
+	WJCcnhL5Osk/QNNfgq0+5LqZb6Ug9UufZePiEWFnz3fal3iBQfQh++IZqhuDLI+o+Tb0WP5MsaX
+	dHhDBJknmpsK6IFGPT66971eiiKSYzl2WaHZ770ot3R6An9MvH7OWiFyVNHHYGndQae+uySxi4E
+	ENvIAmRutvPbiHHVpA86H9q0sEy0=
+X-Received: by 2002:a05:6a00:4514:b0:8e1:128:425d with SMTP id d2e1a72fcca58-8e9eb2a2be8mr8803111b3a.59.1797360891118;
+        Tue, 15 Dec 2026 10:54:51 -0800 (PST)
+Received: from Inspiron-14-5420.. ([2402:e280:21c6:671:d2:60ce:e9d8:8ac8])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608c3a3sm2874556b3a.5.2026.12.15.10.54.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 10:54:50 -0800 (PST)
+From: "Hemendra M. Naik" <hemendranaik@gmail.com>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	jiri@resnulli.us,
+	jhs@mojatatu.com,
+	shuah@kernel.org,
+	donald.hunter@gmail.com,
+	ast@fiberby.net,
+	toke@redhat.com,
+	liuhangbin@kylinos.cn,
+	j.koeppeler@tu-berlin.de,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	vishy0777@gmail.com,
+	tahiliani@nitk.edu.in,
+	"Hemendra M. Naik" <hemendranaik@gmail.com>
+Subject: [PATCH net-next v12 0/4] net/sched: sch_fq_pie: add per-flow class statistics
+Date: Wed, 16 Dec 2026 00:24:30 +0530
+Message-Id: <20261215185434.389210-1-hemendranaik@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,170 +111,105 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-tracepoint-batch-v2-5-16398b5669ca@gmail.com>
-References: <20261215-tracepoint-batch-v2-0-16398b5669ca@gmail.com>
-In-Reply-To: <20261215-tracepoint-batch-v2-0-16398b5669ca@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>, 
- Josh Poimboeuf <jpoimboe@kernel.org>, Jason Baron <jbaron@akamai.com>, 
- Alice Ryhl <aliceryhl@google.com>, Steven Rostedt <rostedt@goodmis.org>, 
- Ard Biesheuvel <ardb@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Jim Cromie <jim.cromie@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797359651; l=4596;
- i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=3jbV0aS0mxrE+QiLdvES4BsacxesRcQvRpcTaWuEIMs=;
- b=TZr3AtcAXNMaNyH0i/QSwj77ue01k04Gi9JVbma7P/fUSsCqNLl7mLWmfGY1HwjTxCIF+Kp/e
- eudMXQE4yNVBMTaRdaetzIhOyRtKZeQqdyKoBOVb35sf9v8qa9AA+hC
-X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
- pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
-X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
- auth_id=958
-X-Original-From: Jim Cromie <jim.cromie@gmail.com>
-Reply-To: jim.cromie@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Jim Cromie <jim.cromie@gmail.com>
+FQ-PIE runs an independent PIE controller per flow but exposes no
+per-flow statistics. This series wires up fq_pie_class_ops to expose
+per-flow AQM state (prob, delay, deficit, avg_dq_rate) via
+'tc -s class show', following a similar pattern as FQ-CoDel.
 
-Truncating set_event (such as "echo > set_event") invokes
-ftrace_clear_events() on open, which walks the trace array's event list
-and disables every event one at a time. When many events are armed,
-this triggers per-event static_call and jump_label text-poke IPIs
-even though mass enable/disable via events/enable is already batched.
+This patch series is accompanied by a companion iproute2 patch series that
+will be posted on net-next as well.
 
-On a 4-CPU virtme-ng VM with 1,533 events enabled, truncating set_event
-drops from 14,638 CAL IPIs (29,539 on master) to 413 CAL IPIs, and
-ftracetest's toplevel-enable.tc drops from 63,477 to 6,553 CAL IPIs.
+Both the kernel and iproute2 patches can also be found in GitHub:
+- https://github.com/H-N41K/linux-net-next/tree/fq_pie_class_stats/
+- https://github.com/H-N41K/iproute2-next/tree/fq_pie_class_stats
 
-Move the 256-entry queue/flush/fallback logic out of
-__ftrace_set_clr_event_nolock() into a shared ftrace_event_batch_add()
-helper that filters no-ops and updates soft-disabled state before
-queueing, and use it in ftrace_clear_events() with the batch array
-allocated before taking event_mutex.
-
-Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
 ---
- kernel/trace/trace_events.c | 68 ++++++++++++++++++++++++++++++++-------------
- 1 file changed, 48 insertions(+), 20 deletions(-)
+Changelog:
 
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index 9ef7f3a392fd..e9b172f716d7 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -1065,6 +1065,42 @@ static int ftrace_event_enable_disable_batch(struct trace_array *tr,
- 	return ret;
- }
- 
-+static int ftrace_event_batch_add(struct trace_array *tr,
-+				  struct trace_event_file **batch,
-+				  unsigned int *nr_batch,
-+				  struct trace_event_file *file, int set)
-+{
-+	struct trace_event_call *call = file->event_call;
-+
-+	if (!batch || !call->class || call->class->reg != trace_event_reg)
-+		return ftrace_event_enable_disable(file, set);
-+
-+	if (!set) {
-+		bool soft_mode = atomic_read(&file->sm_ref) != 0;
-+
-+		if (soft_mode) {
-+			set_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
-+			return 0;
-+		}
-+		clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
-+		if (!(file->flags & EVENT_FILE_FL_ENABLED))
-+			return 0;
-+	} else {
-+		clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
-+		if (file->flags & EVENT_FILE_FL_ENABLED)
-+			return 0;
-+	}
-+
-+	batch[(*nr_batch)++] = file;
-+	if (*nr_batch == EVENT_TP_BATCH_SIZE) {
-+		int ret = ftrace_event_enable_disable_batch(tr, batch,
-+							    *nr_batch, set);
-+		*nr_batch = 0;
-+		return ret;
-+	}
-+	return 0;
-+}
-+
- #ifdef CONFIG_MODULES
- struct event_mod_load {
- 	struct list_head	list;
-@@ -1189,12 +1225,16 @@ static int cache_mod(struct trace_array *tr, const char *mod, int set,
- 
- static void ftrace_clear_events(struct trace_array *tr)
- {
-+	struct trace_event_file **batch __free(kfree) =
-+		kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL);
- 	struct trace_event_file *file;
-+	unsigned int nr_batch = 0;
- 
- 	mutex_lock(&event_mutex);
--	list_for_each_entry(file, &tr->events, list) {
--		ftrace_event_enable_disable(file, 0);
--	}
-+	list_for_each_entry(file, &tr->events, list)
-+		ftrace_event_batch_add(tr, batch, &nr_batch, file, 0);
-+	if (nr_batch)
-+		ftrace_event_enable_disable_batch(tr, batch, nr_batch, 0);
- 	clear_mod_events(tr);
- 	mutex_unlock(&event_mutex);
- }
-@@ -1493,7 +1533,8 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
- 			      const char *mod, char *filter)
- {
- 	struct trace_event_file *file;
--	struct trace_event_file **batch __free(kfree) = NULL;
-+	struct trace_event_file **batch __free(kfree) =
-+		kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL);
- 	struct trace_event_call *call;
- 	char *module __free(kfree) = NULL;
- 	const char *name;
-@@ -1501,8 +1542,6 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
- 	int ret = -EINVAL;
- 	int eret = 0;
- 
--	batch = kmalloc_array(EVENT_TP_BATCH_SIZE, sizeof(*batch), GFP_KERNEL);
--
- 	if (mod) {
- 		char *p;
- 
-@@ -1547,20 +1586,9 @@ __ftrace_set_clr_event_nolock(struct trace_array *tr, const char *match,
- 		if (filter)
- 			ret = apply_event_filter(file, filter);
- 
--		if (!filter || !ret) {
--			if (batch && call->class->reg == trace_event_reg) {
--				batch[nr_batch++] = file;
--				if (nr_batch == EVENT_TP_BATCH_SIZE) {
--					ret = ftrace_event_enable_disable_batch(tr, batch,
--										nr_batch, set);
--					nr_batch = 0;
--				} else {
--					ret = 0;
--				}
--			} else {
--				ret = ftrace_event_enable_disable(file, set);
--			}
--		}
-+		if (!filter || !ret)
-+			ret = ftrace_event_batch_add(tr, batch, &nr_batch,
-+						     file, set);
- 
- 		/*
- 		 * Save the first error and return that. Some events
+v12: 
+- Addressed Sashiko review comments:
+  - Addded doc strings for type variable in tc_fq_pie_xstats.
+  - Revised commit message to clarify iproute2 companion patch's behavior with older kernels.
+  - Removed WRITE_ONCE() macro on variable vars.accu_prob.
+  - Added WRITE_ONCE() macro on flow->backlog.
+  - Clamped flow->avg_dq_rate to U32_MAX.
+  - Updated tc-pie-xstats doc strings in tc.yaml to reflect the clamping of avg_dq_rate to U32_MAX.
+
+v11: https://lore.kernel.org/netdev/20261204190143.633361-1-hemendranaik@gmail.com/
+- Addressed Sashiko review comments:
+  - Made use of WRITE_ONCE() macro on per-flow variables: deficit, qlen, backlog, vars.accu_prob
+  - Updated tc-pie-xstats doc strings in tc.yaml
+  - Updated the commit messages in patches 1/4 and 4/4
+
+v10: https://lore.kernel.org/netdev/20261109071017.438478-1-hemendranaik@gmail.com/
+- Update Documentation/netlink/specs/tc.yaml for fq_pie
+
+v9: https://lore.kernel.org/netdev/20260928043358.6866-1-hemendranaik@gmail.com/
+- Add a blank line between structs in commit 1/3.
+
+v8: https://lore.kernel.org/netdev/20260922205924.32173-1-hemendranaik@gmail.com/
+- No code changes since v7.
+- Reword commit message to reflect usage of div_u64().
+
+v7: https://lore.kernel.org/netdev/20260919060125.38063-1-hemendranaik@gmail.com/
+- No code changes since v6.
+- Rebased over the latest net-next tree and re-submitted patch.
+
+v6: https://lore.kernel.org/netdev/20260917204225.275251-1-hemendranaik@gmail.com/
+- Address Sashiko review comments:
+  - Revert the fq_pie flows range to [1..65536]. 
+  - Also drop the accompanying selftest 83be change.
+  - Compute the per-flow delay with div_u64() on the full 64-bit
+    nanosecond value.
+  - Widen avg_dq_rate to u64 before scaling it by PSCHED_TICKS_PER_SEC.
+  - Document the 36 to 64 byte xstats growth in the patch 1 commit message.
+  - Fix selftest 83c0. The ping payload exceeded the TBF burst so no
+    packet ever reached fq_pie, and the missing -W left the run waiting
+    out ping's default timeout.
+
+v5: https://lore.kernel.org/netdev/20260902035231.81866-1-hemendranaik@gmail.com/
+- Addressed Sashiko review comments:
+ - Omitted .tcf_block / .bind_tcf / .unbind_tcf from cl_ops (statistics
+   only being exported; filter attach to fq_pie is now disabled).
+ - Dropped empty tc_fq_pie_xqd_stats placeholder; class_stats is a direct
+   struct member.
+ - Limited flows to [1..65535] so per-flow class handles fit in a 16-bit
+   TC minor.
+ - Rewrote selftest 83c0 with TBF + fq_pie, ping traffic, and
+   matchCount 1 on per-flow stats output.
+ - Updated selftest 83be for the new flows limit.
+ - Dropped the tools/include UAPI mirror changes from patch 3/3.
+
+v4: https://lore.kernel.org/netdev/20260727164056.106203-1-hemendranaik@gmail.com/
+- Fixed unaligned commit message; moved typo fixes to another patch.
+
+v3: https://lore.kernel.org/netdev/20260630183702.170798-1-hemendranaik@gmail.com/
+- No changes since v2.
+- Resent after the previous submission was deferred due to the
+  net-next tree closing during review.
+- Updated corresponding iproute2 patch in response to review comments;
+  kernel patches unchanged.
+
+v2: https://lore.kernel.org/netdev/20260614125000.6058-1-hemendranaik@gmail.com/
+- Addressed ABI backward compatibility issue for tc_fq_pie_xstats.
+
+v1: https://lore.kernel.org/netdev/20260531125314.22492-1-hemendranaik@gmail.com/
+- Initial submission
+
+Hemendra M. Naik (4):
+  net/sched: sch_fq_pie: add per-flow statistics via class ops
+  selftests: tc-testing: add fq_pie per-flow class stats test
+  net/sched: pie: correct tc_pie_xstats field documentation
+  Documentation/netlink/specs: tc: describe fq_pie per-flow class stats
+
+ Documentation/netlink/specs/tc.yaml           |  57 +++++++--
+ include/uapi/linux/pkt_sched.h                |  23 +++-
+ net/sched/sch_fq_pie.c                        | 110 ++++++++++++++++--
+ .../tc-testing/tc-tests/qdiscs/fq_pie.json    |  27 +++++
+ 4 files changed, 193 insertions(+), 24 deletions(-)
 
 -- 
-2.56.1
-
+2.34.1
 
