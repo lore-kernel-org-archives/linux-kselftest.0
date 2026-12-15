@@ -1,76 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350151;
-	b=sO5YcPCaXZIzzqO7PsPbGS7DIlPWwAtxvjj3E/4OtC5pswOd3XvfrSLbxOpfslBDZnnM
-	 6sT5iNK+hwmsajV5a0I6KGiMJZdSA+055yesxQY4gAAXBPkZoYDz8yYp4huFMh+mNjEwT
-	 y/w2Tpbx8UG3crdXCFiC3Z0eMj0dMiVsOmly4DuWOXQpCoLsIPcoXv0cBYNL6Rx7hMdZz
-	 ohvH9przOmJjEqCrXwG3pDYNIrQuqTFVmCWUawQMRZyt3MFYlhOh3dVzsLd6ERRzNCO9K
-	 Fj4cMmTygwGsbq2/U5/s6x5rjoGmicAkpcw0qlyKYx0Bt/420hi0ZTyi3YWPa+kZQ5g==
+	t=1797350376;
+	b=B88qojkFlRRFvyIMxCSy4Hkrkk+nY8bUxmZv+vSDP2fIuO2QGD5qDptwuCyx0j/vTgK9
+	 6sQr15qqhZl6S1UWPCXRPqPNL4ftNFQJwvR/7itNR0xC86rmhiGRx6bpz7V0Ew9b2CFgl
+	 Cn9EVBc5hkUoSl598Ohee6nFChDUVV3YdUg4lGACP4ZZdGfpOPLHq533+C1Jp9JHV5TqD
+	 WQPy/MTy49ZNnewJ2ohr1eB0vWJqP3yhgwxbz/kIE2guI0hkf3aUMor6eQP6NS7TcGXME
+	 rIFfLh89ApKayjvQJdCD3vdiKUH1E/o4XY3UW41N8vcfJyM/U1LXizEr7nzouMdv7tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350151;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=yu/ML+ikq2ovRR2BabRiex64rbobJN3a/Yji77DMPts=;
-	b=G7WzctNSTq/CjA+536dbRZES9smIPkn7fjZKPJFX2d3K2dxt6Yo9Lk5CFmu6gmzPwL4a
-	 XNezqm7GEQsAcbglEerFEiOmg11lazDl+L1foAvy36Wy4CjRSbrIRquPl/IoCVq6IQNo0
-	 9lAkuqSuDs7ho+/UjUtOGK5QoYUOeHNbB3LK2grFZP6C1xsYH70msKLfc05ZJa6wP7I+A
-	 61BsnZ0fLG2495mU4a5l6OUJFnMlD1f1IIyca784StkCYf5fyqXx0GCowZGhITUBeP5+K
-	 p4jLcLyaLNAQh4zywR/w9OXU2dNUcihE3A3hULTwOUcFlJBtxxm8Bj5IuHjnkmL05RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350376;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=MwS8uYa/yF/EFvDJsHmEgaoi3Xw3kFMskbcdOEoCtzk=;
+	b=5G2hAH6k7LmbT3AKzHqkfQlXMMvaUqsSnqc/tYP5SWgeUMBRtwdouWR1El3OKSLO3GpW
+	 W/IioJd01da2wgxWpddobY4seK1XAVXf4QPNaFRo1lWuvQqioZSl6bBMbtqVIh1mauP4h
+	 QwiLwmbZgZOPCG2xoRRgWD+LUEUeh+BI0PkPcSbEijhzm4QRkBcSH9vXLPIzCMEbqc18/
+	 p1rubb3rA7k8CmDc5UE6G3m1jJ9LZN7OsKirsqKYG7oh/Ry291VG8Tq17YnfVSTyqUSQS
+	 Vu60mZvc3XRuGcYtNzFVHoAPBkARmwQZx4RVPMjS7UaSbczC894cXfzXHEg49EKyTiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="m1b/tm07";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=aTTR9eYE;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b="jM/9RECs";
+	arc=none smtp.remote-ip=185.226.149.38
+Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E95E606A31D;
-	Tue, 15 Dec 2026 15:55:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E95E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83399606A336;
+	Tue, 15 Dec 2026 15:59:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83399606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=m1b/tm07;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=aTTR9eYE
-Date: Tue, 15 Dec 2026 16:55:46 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797350148;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yu/ML+ikq2ovRR2BabRiex64rbobJN3a/Yji77DMPts=;
-	b=m1b/tm07noC1k0t0Aq1BpyIPKWLLTA8bEFuFGs2Dd0cb9kGhAtw04cPs8WoNOJWtyxNgnq
-	s73sh1mdQUMiii4ij9rC30jguAfAfPWCEPLTrMg/4eXelx1PdVxrPHqZRz1qW4hx0JuTM5
-	3u5ZpCO/MRG5NWblRsRLGF+MLumglkZZQ57j03LWTxWU95hjDDCDmHAPEP2SCDladAz7L4
-	4pt01biGsvbeB9fSRbnpRCMy7hCwQKQWkB87pBgPPKB2X2UPghuKds2eZBwZ4XyTBZ4l7t
-	LGhk0iT7gpLcKKNkpJ5WN8A2zprnl+dk9SO3ruhlUJQxX/w3ydSaiCEV/69Rdg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797350148;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yu/ML+ikq2ovRR2BabRiex64rbobJN3a/Yji77DMPts=;
-	b=aTTR9eYEdVjQtt9Ow0aF5mno/J1KQxr1NEugKIDQpBNbU2FIBolC7rvHs/bUUdQHhs804D
-	olCajtBvTwLzvDCA==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, tglx@kernel.org, mingo@redhat.com,
-	will@kernel.org, boqun@kernel.org, longman@redhat.com,
-	rostedt@goodmis.org, clrkwllms@kernel.org, dvhart@infradead.org,
-	dave@stgolabs.net, andrealmeid@igalia.com, shuah@kernel.org,
-	juri.lelli@redhat.com, linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, linux-kselftest@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 4/8] locking/rtmutex: Do not stop the chain walk at an
- owner whose top waiter changed
-Message-ID: <20261215155546.yHxHp2Vi@linutronix.de>
-References: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
- <20261209165638.570115-5-mathieu.desnoyers@efficios.com>
- <20261210182550.HZ-V5c4C@linutronix.de>
- <6859a50f-a66b-444c-9d3b-5c534ecb8889@efficios.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=jM/9RECs
+Received: from mailtransmit02.runbox ([10.9.9.162] helo=aibo.runbox.com)
+	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xdUw1-003JF7-CK; Tue, 15 Dec 2026 16:59:25 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Cc:To:In-Reply-To:References:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From;
+	bh=MwS8uYa/yF/EFvDJsHmEgaoi3Xw3kFMskbcdOEoCtzk=; b=jM/9RECsNixNi8qXmoHJauH3DY
+	OHBAPi2dlbUWbMW3wykkqHz9KIcQwKSBdeqIKrnynhnSFn14UFTcQ1BySivYyfzLi9bSZVR3nyXFz
+	b+oxyeU7/0boYJjesIrzCcvjl7KI2pRHLjEc1BOy/aMcQWXuMz/1HqeX+5uDU+hV4qBsdn7/2HC4h
+	k9rleLxGs2C+jSk4cHtOWAp90Np/c3tSBqL/MGoGixeEh2e3KYMn7eK9TRWZLaTc+7eUSBu4BZOjC
+	Pyq3Ov/oDwXdxlcHHSFU44UEDIMvR/sLbzQWFxzDDjkxeuHkT+hoET1WDuE8ClLs0e1CAGKTTD4nS
+	PbSDxj7A==;
+Received: from [10.9.9.72] (helo=submission01.runbox)
+	by mailtransmit02.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xdUvv-0006bT-2E; Tue, 15 Dec 2026 16:59:19 +0100
+Received: by submission01.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xdUvl-0050Zv-29;
+	Tue, 15 Dec 2026 16:59:09 +0100
+From: Michal Luczaj <mhal@rbox.co>
+Date: Tue, 15 Dec 2026 16:58:51 +0100
+Subject: [PATCH net 4/4] selftests/vsock: extend loopback tests with
+ SEQPACKET
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -80,60 +68,55 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <6859a50f-a66b-444c-9d3b-5c534ecb8889@efficios.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-vsock-ns-loopback-seqpack-v1-4-c9a98e4aeb34@rbox.co>
+References: <20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co>
+In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co>
+To: Stefano Garzarella <sgarzare@redhat.com>, 
+ Bobby Eshleman <bobbyeshleman@meta.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, Shuah Khan <shuah@kernel.org>
+Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Michal Luczaj <mhal@rbox.co>
+X-Mailer: b4 0.15.2
 
-On 2026-12-11 08:59:19 [-0500], Mathieu Desnoyers wrote:
-> The next version will add this case as top_waiter_moves_timeout. It
-> fails without this patch and passes with it, with and without
-> PREEMPT_RT. The changelog of this patch will also say that a timeout
-> can hit the check.
+Test both SOCK_STREAM and _SEQPACKET.
 
-I *think* signal/ timeout cancellation is more likely in real world than
-priority change but overall rare. I'm not trying to downgrade it, just
-why impressed that nobody run into this :)
+Signed-off-by: Michal Luczaj <mhal@rbox.co>
+---
+ tools/testing/selftests/vsock/vmtest.sh | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-> > The important part is that the priority of O and M should drop to 20.
-> >
-> >> the priority of Z, 20, and stops at M. O keeps running at 50 until it
-> >> releases L2.
-> >
-> > So why does it stop at M?
-> > It stops because it is no longer the highest one in the chain and as
-> > such it makes no sense to traverse further as it would make no change
-> > _or_ did not make change which would have to be reverted now. Therefore
-> > it makes no sense to continue and this is considered an optimisation. In
-> > this case however the priority changed and therefore we are no longer
-> > highest one.
-> > Is this the only case that causes this? I'm wondering if adding and
-> > removing is not effected by this, couldn't we just make the whole walk
-> > in this priority-change case and on every boost?
-> 
-> Yes, it is an optimisation. 67792e2cabad gives its reason: once the
-> waiter is not the top pi waiter, "there is no change at all". That
-> holds when the walk raises a priority. The top pi waiter of the owner
-> then has at least the same priority. It does not hold when the walk
-> lowers a priority. The new top pi waiter of the owner can then be on
-> another lock, like Z on L1, and the priority of the owner drops.
-> 
-> So adding a waiter is not affected, because it only raises priorities.
-> A priority change and a removal are.
-> 
-> The patch removes the check for all walks. The next check still stops
-> the walk when the waiter of the owner on the next lock already has the
-> priority of the owner. Where the old check was right, the priority of
-> the owner did not change, so the next check stops at the same owner. A
-> full walk would requeue at every lock, even when no priority changes.
+diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
+index efa36f56d8ca..761751fd8413 100755
+--- a/tools/testing/selftests/vsock/vmtest.sh
++++ b/tools/testing/selftests/vsock/vmtest.sh
+@@ -1151,16 +1151,19 @@ __test_loopback_two_netns_sotype() {
+ 
+ __test_loopback_two_netns() {
+ 	local -r SOCK_STREAM=1
++	local -r SOCK_SEQPACKET=5
+ 	local exp_rc=$1
+-	local rc0
++	local rc0 rc1
+ 
+ 	init_namespaces
+ 	shift
+ 
+ 	__test_loopback_two_netns_sotype "$@" "$SOCK_STREAM"
+ 	rc0=$?
++	__test_loopback_two_netns_sotype "$@" "$SOCK_SEQPACKET"
++	rc1=$?
+ 
+-	if [[ "${rc0}" -eq "${exp_rc}" ]]; then
++	if [[ "${rc0}" -eq "${rc1}" ]] && [[ "${rc0}" -eq "${exp_rc}" ]]; then
+ 		return "${KSFT_PASS}"
+ 	fi
+ 
 
-Oki. I would like to preserve an optimisation here if possible which it
-looks like. A boost and an additional boost (by adding another waiter
-with a higher priority somewhere in the chain) happens more often than a
-removal. So if we can avoid a full chain walk if not needed for
-correctness that would be win.
+-- 
+2.56.1
 
-> Thanks,
-> 
-> Mathieu
-
-Sebastian
