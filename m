@@ -1,49 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295219;
-	b=ccZA+2Qa4M04FKo0O033l+L8nEqElnmnZpBP+amlhoO+gUTA63wHUB8F7LFUbILI5U9K
-	 hRD3hIF4E7qc2z8mTgnrRfR/VjHTVv9ePTFfOQM7iDMiOJDh4zDUTr9vnOiM8ER9GqtYW
-	 dNkGETwI0D/BY5QxqJmwhDrRL8P6SDGtV+rHNex9BvnwGvkBTI+fArH/zLrzA88jgpWnx
-	 ZlKyFaPe3A1txyaMlDHmfSbPV+usbYleMj6HnP0kk/FJrSeUPZdWSo0oz1oDhYQ8qIwoZ
-	 J3UeM0r6UyF0A+bY8AHWg0J48p8hBbtopJDPe59wiFyAzOBxaY8hbaFz0SV5APYspig==
+	t=1797295295;
+	b=Irb2T2xwFzCzgLMmMU1TsS0zSAsJzyKVTjTDJb865iF8s33HIWbIHMD+5lDsdIyRmZKs
+	 bZZcubUs60wMGrCBqkd3z5R9mUwAD+yNZDWK1hTXUSOC1rLsES/A2lj3NIFQm+pFcmPNo
+	 eEqq6ygaaijQ2+IjKq5APV+SNdWuu9UgJJRCVG8EvTwfg4Cv55fxQ16AXRYu42tiVfnse
+	 BDGZdwG8fCrnvX3nYhQoAFxfrASgaaerZDgoe01j5G4ZrNUz+lufyRhU5xR13xHJ5UQbv
+	 wn6xr0IME+q1Uywr03NnJ4VqRtrPq3w+HSEWvPYDOQAT+zK5QfVpSLOBlyc+4yqGqGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295219;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=pq+1MCbs3W7x4fsWZ8GI155ZPyUi4zQsGo44fT008Z4=;
-	b=br+uDaprvvriA20pkfnUH77ormGOdFhmSAKWdFV+zj7UyKOberXC7V3P/x3zzKcjF9Yl
-	 314n0tA151MSPOhB5wR2rVgPbvFgwlXYE70zKh3VbT0DeGmp1KarlVBD2vLuRpEDE+/A5
-	 BR6ZYaeF4e2gvWctjH3X/5AHHqSFC2411p1WR7soRY1NoBfQhbxCUfpXmrYDNw1MQr3iX
-	 FaXidCInskRN5ykocoM/RHW11xAiEXPk2UiP+6coHhJgEFoMvp4gAGitphuDVfro5lEko
-	 TIPDyYbuqx9EkutoBSmAhK+LKmIJxLk43Bd8BIeWllC2rS5eolumy5yM1ewGbAH9ZfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295295;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=k+fsFEZpTz79Zeg7OGcEAX4pNLlaQZGStbFbgzD7GGE=;
+	b=ZxB8sEaqaEhREN5NPkbH9LSsd6MV5yNI+Gwgus+gycFBqgK95k/orZ6Lv9cO059cEjxb
+	 tTgSOfFh+KMAiIK/5bUpGfPNrcoyDupr0YtuRro1EyAHPsNmjsiy1b2kkbnKallONKvmO
+	 RoMYvNHruuoY6+Sa4Trha/dVKv9qOH1aZsdaBv4bA78nRrkQobhgCBIIjN4ugrEaC3kfq
+	 TfDPVxGQ2b8/a6zpVAt3Xj1ktsjoCQruC4ZOZEX0jqwxtwLR7rr7Wt5wHRV7F6MqKDIVd
+	 OqAuCA2embDZx0ZBNafRjI/Yt6LLSUX8QyMFMZfR9l0HQXHSnWe9Hy5p3+mqlfAkj4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jfs6EV9f;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dd1Np3ZT;
+	arc=none smtp.remote-ip=95.215.58.154
+Received: from mta1.migadu.com (out-154.mta1.migadu.com [95.215.58.154])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 803CC606A336;
-	Tue, 15 Dec 2026 00:40:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D2F606A31F
+	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 00:41:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3D2F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jfs6EV9f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 246371F01565;
-	Tue, 15 Dec 2026 00:40:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797295219;
-	bh=pq+1MCbs3W7x4fsWZ8GI155ZPyUi4zQsGo44fT008Z4=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Jfs6EV9fFfX4Z7WiLGqfjWsF9wywt6HVncp6zEWBs9d/yfSyRszFFvq5dH0zLZdzL
-	 jY8fSfufpdDpRKdUlhtq7+Vw7+6PQUo9d9o2fvfNIERCQEtZHRCnKyeq+pmyZuBX7l
-	 vLBTTNIxSq3N9BONjyPKWiObosbQKRgFGrtpcgWfE2++E059sNaw3WFn58cLoXiz4r
-	 4AQyNNBSMkbOHWsVqizMdd/RUefX2GWZ+cP2nAkvezj3rdyHB0W+sH+KdEof5aaalq
-	 w5qsAMrzx3QhWj7bgWoU2tt20SOlsPAHfmkAWqgJM+XTg3E+cyTFTGXU3LMXZOoH1s
-	 45inH1bikfauQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA223805DAD;
-	Tue, 15 Dec 2026 00:40:19 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dd1Np3ZT
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=MN3cSkgrNe44T6L0PGkUEi5+sGqVc9I2jpnJ665TxRM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797295291; v=1; x=1797900091;
+ b=dd1Np3ZTXWSKs93egvutka3laIZCDEX71TqsKL8CQutYmgSTFrmgM6iNQMzyiKG8JORcXdaW
+ 6blhg8rqno43cwt+GSf1BHbyhoc+8QY4CVks9JFv3PYQh/TVUyHiAJMg5KqNt/WZieEmwVZPjYM
+ /XjkTJnV73s0x4sqIE93vIfM=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 1806d1c5815903fe;
+	Tue, 15 Dec 2026 00:41:31 +0000
+X-Mizu-Trace-ID: 1806d1c5815903fe
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 15 Dec 2026 08:41:17 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Stella Stamou <sstamou@redhat.com>
+Cc: davem@davemloft.net, edumazet@kernel.org, horms@kernel.org,
+	kuba@kernel.org, linux-kselftest@vger.kernel.org,
+	netdev@vger.kernel.org, pabeni@redhat.com, shuah@kernel.org,
+	willemb@google.com
+Subject: Re: [PATCH net-next v2] selftests: net: nat6to4.sh: clean up network
+ namespace on exit
+Message-ID: <ayCMrZAohDvgUHSP@fedora>
+References: <20261211170758.91995-1-sstamou@redhat.com>
+ <20261214140518.72466-1-sstamou@redhat.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -53,45 +67,54 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next 0/2] net: keep address dumps complete on device
- removal
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179729521764.3760603.11525928628898534855.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 00:40:17 +0000
-References: <20261209072757.564319-1-yuyanghuang@google.com>
-In-Reply-To: <20261209072757.564319-1-yuyanghuang@google.com>
-To: Yuyang Huang <yuyanghuang@google.com>
-Cc: davem@davemloft.net, dsahern@kernel.org, edumazet@kernel.org,
- idosch@nvidia.com, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- horms@kernel.org, willemb@google.com, linux-kselftest@vger.kernel.org,
- netdev@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214140518.72466-1-sstamou@redhat.com>
 
-Hello:
-
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Wed,  9 Dec 2026 16:27:55 +0900 you wrote:
-> IPv4 and IPv6 address dumps resume each round from a saved device and
-> entry index. If that device is unregistered between rounds, the dump
-> moves to the next device but keeps the old index. It then skips the
-> first entries of that unchanged device (all if it has that many or
-> fewer). For IPv6 multicast and anycast, this happens without
-> NLM_F_DUMP_INTR.
+Hi Stella,
+On Mon, Dec 14, 2026 at 03:05:18PM +0100, Stella Stamou wrote:
+> tools/testing/selftests/net/nat6to4.sh does not clean up the
+> created namespace on exit. This was verified by executing:
 > 
-> [...]
+> ip netns list
+> ./nat6to4.sh
+> ip netns list
+> 
+> Fix this by adding a trap on EXIT that deletes "${NS}", without
+> overwriting the test's exit status.
+> 
+> Signed-off-by: Stella Stamou <sstamou@redhat.com>
+> ---
+> v2: Clean up the network namespace inside an EXIT trap instead of
+> directly after the main test body.
+> 
+>  tools/testing/selftests/net/nat6to4.sh | 6 ++++++
+>  1 file changed, 6 insertions(+)
+> 
+> diff --git a/tools/testing/selftests/net/nat6to4.sh b/tools/testing/selftests/net/nat6to4.sh
+> index 0ee859b622a4..f22c608c950b 100755
+> --- a/tools/testing/selftests/net/nat6to4.sh
+> +++ b/tools/testing/selftests/net/nat6to4.sh
+> @@ -1,8 +1,14 @@
+>  #!/bin/bash
+>  # SPDX-License-Identifier: GPL-2.0
+>  
+> +cleanup() {
+> +   ip netns delete "${NS}"
+> +}
+> +
+>  NS="ns-peer-$(mktemp -u XXXXXX)"
+>  
+> +trap cleanup EXIT
+> +
+>  ip netns add "${NS}"
 
-Here is the summary with links:
-  - [net-next,1/2] net: do not skip addresses when the dumped device is gone
-    https://git.kernel.org/netdev/net-next/c/f28aa6143392
-  - [net-next,2/2] selftests: net: test address dumps when a device goes away
-    https://git.kernel.org/netdev/net-next/c/2cf0a62bbef7
+Nit: maybe trap after adding netns success?
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+>  ip -netns "${NS}" link set lo up
+>  ip -netns "${NS}" route add default via 127.0.0.2 dev lo
+> -- 
+> 2.56.1
+> 
 
-
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
