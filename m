@@ -1,101 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797298296;
-	b=wLMoQ2D4nAdpZH+x2bLZqV5Ek8UEc2hiTmmCLK2KirAadCFGY2GI4Xv+S+FqtGlVpSPu
-	 fD+XfdpQLzOHW7OgeeGlwL3Otdb6F7lF+e0G1DQHRKKOyp5p1fcO3G3BVQqGw6U+csjWG
-	 On6trUiJI+NAny/t1mLWChqe1LDZNcgp0L3vFpoe8Wz2Zh4VBTgjzoltXv1U3V9Q+8d++
-	 Q7Oem2Ld6ondzgzAQgbiMLWTCubF2Hi+MurZOSScvz1Ll5ptnU8Nhz6lkj70B1kr5ueHK
-	 Z+Dx61WrWgOqX3ZQf9MXP1U1oN0ulTa/z6s6bcR7ySo50zXTRivxHuisoCqQzsa/fxA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298296;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797298530;
+	b=hIZDqlXwTIDMfV4ZhOok+mnrOAl+utev/qe5gC/nm9NIxhqKqG+FsP8fp6IlxPe7KLEo
+	 2BrTUMoh4aU4ZtIQkF1axuBJPqM+DYIOvpdt9lms5Kt3XtQ1OC4DS9HCiDSjythZWSZWE
+	 wFwUT6tIlGzXqYH0mHYLFj2Z8FQkmHmF6Zxkwioly9EkMa0kV7/5xJWZfOD7xbxCalp5T
+	 vSD588BVQniWn4JANb6ollDGNtinCriiMIoW2OWpCFCN0H90mVksUmpNWKZeGz5mhem3M
+	 ymCJMGxkFo+K5PBBwtWfSj6FTihmxcEyC38cvendGYcfsKYXcBfDpaLp7iU1xZzwfyw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797298530;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=moE5TKbKR8oPFJpyVOPT9TrNJhtQFCbjUP5i+kE4PJI=;
-	b=cBk5dHwG6MRnX13tI/XJPhUFreWbxVPdvuU+daXIeZ1vnpiCmvKYg2eNJb5WNsRwPD8a
-	 cjlr0JTg3YynYeMCIf5CuhdO2fX6yLk0CVChbvb7db6HK++f1nG8/zZ+I8X7Pc0xXn8m+
-	 O4JP9oEB+P3+qvX7XNJ/8SB6QdO8+KFHMXULI0y4AyUGjMgyS0KXwPPeuIlS06m3pwCHo
-	 muTAyZmeOljdrfMueR8TlBfNz0I4b04zjxsezDnEUKw5nYoczM+N46OAxPGuHQcL6+Rm1
-	 oA+F4iOe6R4IRrj/wLRLb+RmOFLttwW1T5Yv/hvp2dcyZMmlQTc/cOxgnfZfCA+C9uA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d0I7pwyH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=L4HDhx0+YYkJ8qdrh7g1FEqU7PZApD9vCyiSjaR7dkE=;
+	b=zDLOwEtrbPNuUDTtAgGkul4ONqbCl1UNPN+zNB6DQuadiynb+ccQCE2AarUgphMrqiCH
+	 SU55PoMT/onfhWT/VXwc3oCzy9TssBuGaOlFDRrO+/l6BP4YwdltjjL2Hdd5EGirLAjbg
+	 5B30FwrFhmmgLdzUyB9GAzu5wgxlaHG+Jv6Xpb6PLTWXQg3kaz+nRtO7SymDjjO1qE7Lw
+	 L+ygLK0uAs9V6PudJbYblOA17oPoWZIVlyEKAoK7HK+U8AuCO0GQ0UPL0wcTW4eqjAKof
+	 djJJrm5SVhOA04+/1DyjPkEj6zWBn4AGRX862qe6hupgr67+gQyiZ77VEusBqY3e4pg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JdIsDXzk;
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8BCE606A31D
-	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 01:31:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8BCE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD274606A31F
+	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 01:35:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD274606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d0I7pwyH
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso89741f8f.2
-        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 17:31:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797298294; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sXM+HDnF1UJOrejI6rOFpDullXeusUl36O0bCfmRqAZyn5TmGxzNVgIKHQiuuPvVuy
-         lDVSfCLJZd9qpXU661HeGQ3KNhkWjk6DfwLtWokwa/W/Bw3qark9iO8338qt98NYW5l/
-         z1rVxIpe+sjLl1ifW2vXS9BJAgdjViAoaPMAMMQn8T8mijrNwk6VZKclg7EiV+F0FkS3
-         NEg9kVAihIRHPNEPnFHSnszobmgqa2CUJjbzYtkBo6Edq1HKKNC6bEcHuSj1sT129tKq
-         G4+iFB2yoi30EIA//wqtXU7Ndi8PqFJxtXG0Ps1i9Ls3QTXjdlkqUvIyDLwqoP07AJs1
-         dskA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=moE5TKbKR8oPFJpyVOPT9TrNJhtQFCbjUP5i+kE4PJI=;
-        fh=jENlK3ZdAhy3faxmFgNROHUtqs39gQ5yeNJleeEm9OQ=;
-        b=V9uQj47abv4cwm1lTovUFQnVQChtIgNh1VACM87V5TN8ySyp0AU1Zjxx+hMO0tE4N7
-         3uHGAGY/YNwn9W3ryM+JSnMB/msOqYNzqaQvijDmBzzT1O34mgLO6uzWxr0XOmnn/HH/
-         9jCkY8bdml/E8pYtqaFG1AN8t2fxOm4B8AHXl2QvzgPxUMiCKHErfbN46bRzhFkkYMjk
-         dq8rhhT3dk+47gQGmNh84H/O6PxN8niMHN5y4aZfsWcX7U6BwGp2WzSaWeO3HoHfG16h
-         1tQBUcenbXOpuACG3xBsj5/aenIULJEyfIbGX99xlPw54ADgPclFQrtfwJ1JtsHRgdo8
-         CiaQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JdIsDXzk
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-949b0d3232fso43621185a.1
+        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 17:35:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797298294; x=1797903094; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=moE5TKbKR8oPFJpyVOPT9TrNJhtQFCbjUP5i+kE4PJI=;
-        b=d0I7pwyHdplHy1IoC97XDmi413ulxlFt26Glqy11g5/o0/EQfpT18D1sbYhhgPwseA
-         MQETC5352C9aVfBtDPgW+mLyeNq6p/CT5d4pW6DwjUNhtkSj0EKVKB5jxKG+aZr51UA4
-         0dDOjGHa9bAm1gj2MBowKYlfFuVLF4dc/mWxsUtkw3AFabhmdOmwzXWHW7lzHsJ5i0tI
-         pdeQWWaOy6yjKZpUHELKP1Y7QbdOzGgXBxubrfkzISXtT4qvxb8lbJpU9+jrWob3E+3u
-         vq2BRT7k7i9m3qBG/OfzQKWoWTFGjeNNuyBthdKK8H8CYlvVZBYutJxxcp0PD+Sb2ee2
-         7V6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797298294; x=1797903094;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797298528; x=1797903328; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=moE5TKbKR8oPFJpyVOPT9TrNJhtQFCbjUP5i+kE4PJI=;
-        b=zP2evqtZ+AVgn3WHQDXeynvg4ONHN+gIMhPf5WLq8yRNudV/L6285jfvWNCDtIT8UI
-         +h3FoxftCcVzMIlLNyak1OmwqNsGl0sPjAX86Pt6eWRVVZx4dJIiay48q5ZI4/DGxzVX
-         SLcwssA936SS5R4hxZ7OYnmlWtJtmL3ro5s0Tb/1xBwoXTCZrh9VzBUIrm+hxNLQItay
-         yyV30TbaVV0IqhDUEEmp327XrOs+S8m2iRw/DMwcj++lgZnnNNdDSWqxbdP7ffZSizsu
-         YgYQ9HPB/d5XEV4aQD6F0fLkS6kDo5DR2Vk8gu35zuacKwlS20qCJ6Z/qQNXcL6UCJT8
-         8hPQ==
-X-Forwarded-Encrypted: i=1; AL+hErHi5gP9PEfQKx+u9Mr7z+lzM8xDbtv8MxfhifTXrZbICpzKWNe531G1HyLJN+Tdxdv66jYa+Ib/XXYAVJaTmNs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFyGNt9NOpABXq1vdGKkzmnJhGowsLIRWfB+7tBrPZCd27vYL6e
-	xdzoNiiQ7QoPv4VjSrYaKYKFcltkESXB/5FtOH4z05+qzjyyYGwmLdx20ycSSfaWtNrRRTyvZZE
-	rAAd6xcTdenDkc07b9axStbTe0GOUDTc=
-X-Gm-Gg: AZFdTZdw2sXd9L5v3IRz+juDINbBxwEdwH4QQKI0wQZo2wOKKghvX9iR3h033UvjOLg
-	LYVLqT93G0w9H5pltXk979fI6/5CoDjVra7sTF4clH0XhxsqP92zoGln5845IyLCAK+WSgCyF0G
-	m6ennjZBZiQRKBsNXddpcQUkJVGKkyOr9B9+PClVUqB6NLtrKzCcz1s1+dNvmQrbx8lsAsrr2k7
-	aOL3ZmQZ9ZrxC29f7sI+RFR2LNuGufPPz1tWJkGlKP8SmdjtuiQlq9m69K7p/KxWtNAN4Tuoycq
-	C1pIeNbLW0uc59g0wBOEzgERmkUKYbtVk9Z5ffOV7c0UKhN0pQRkYR5Nf0BlkJet0vy1RK/eqse
-	3SxwPRcpPhD9W9C3vL8lrkHL/7rsY9FBpm0SwKJrF/6FIWVHrWL6ph73Gavzu0aDsfh2Un1X6ct
-	WoicBRJkVQr/v8E6qW70tx
-X-Received: by 2002:a05:6000:420a:b0:4e5:1d33:66b5 with SMTP id
- ffacd0b85a97d-4e92530c731mr716349f8f.32.1797298294097; Mon, 14 Dec 2026
- 17:31:34 -0800 (PST)
+        bh=L4HDhx0+YYkJ8qdrh7g1FEqU7PZApD9vCyiSjaR7dkE=;
+        b=JdIsDXzkMxPv6yl1ysLFYdkbkJ6jCCZOBr0RMMfV7okMImGZBgW+E90ko/ZDxXjx6Z
+         G0L8JUgtGeXJiChEwLa/OBHsnsrVRopQHO0KZ99cr4bOuay0W2zr/0IQRmxqfUXm6MBP
+         5ogGS62unrE8swgGEiyhw4Mf1qmJPzKCegTo0oBCLk1Kf9e3g/OPFwIkyDHIQ8SZr0QI
+         J7EOmy7bnk8xo0rOQGgjcM1Vz6cRaGXesOQDhL7ohiweE6f+FLUDnASpG4RFkQczhs7X
+         ijYujesj8D0OlzJvMs+Flt8PR5RGvbwmVhPYxeEJuefTscwWNkxHnJAwPt3emo5HlJPw
+         EwVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797298528; x=1797903328;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L4HDhx0+YYkJ8qdrh7g1FEqU7PZApD9vCyiSjaR7dkE=;
+        b=JiWwrYkoRDyA8KejKBvt+Pi4550Mui8gCdwgS9jCozt6+euTXmMO8hfDlTJn8AwhoW
+         Zhv7WfAAoe9/pFBTCEFPX6F5pIlcs8lKH+LuqDXbw03L1dHXCltLy46nYyUybXwziODl
+         lcBh6zVx9Qdlv5PfeSzVxDVGlUyxJCjRDygRb0B76aY7Xx5U7ctw0+sp9Elr14HnloLR
+         VuH6Mrb+URb/Qpu+JCopg4arwIKam4btlmh3SFfgv7Rq0PAvxYK6VAjv366jh9ICkGvb
+         GgyWjFctQqs1Q0L6xh1Txd2WIrMlwrce1Doa3oKAEHbdyQGYbtC2CnyN+9IW6dD6+Ept
+         GxMg==
+X-Forwarded-Encrypted: i=1; AL+hErFoA947y3xh+GpKe1t7BdIh9x9OVLNRczg8Z5Qhvh6b7OW1JQackUJRw4ZMHGBTIdVkvtqA3o5mG7PfoPCwdhk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+1tnWeC+jlbrt1R41gy5DuPYE9RAVss8JCFaj0DW2EkrH/W5Nz
+	VoYCrTfVRHK5yAp5oCsUIth4Xcoi+WD4n63ObHcubKLcsjYKYAmv7czlvNs6SMEcHboEcp0aqw2
+	LSwyCv7mSVA==
+X-Received: from qvbkk24.prod.google.com ([2002:a05:6214:5098:b0:923:e3c9:120f])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a018:b0:93c:6534:d04d
+ with SMTP id af79cd13be357-94caea44c8dmr93703985a.35.1797298528329; Mon, 14
+ Dec 2026 17:35:28 -0800 (PST)
+Date: Mon, 14 Dec 2026 20:35:27 -0500
+In-Reply-To: <20261210003539.3106602-3-joe@dama.to>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,92 +77,134 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261208-fuse-fixes-for-7-5-v1-0-eb4f38af7c76@bsbernd.com> <20261208-fuse-fixes-for-7-5-v1-6-eb4f38af7c76@bsbernd.com>
-In-Reply-To: <20261208-fuse-fixes-for-7-5-v1-6-eb4f38af7c76@bsbernd.com>
-From: Joanne Koong <joannelkoong@gmail.com>
-Date: Mon, 14 Dec 2026 17:31:22 -0800
-X-Gm-Features: Aa3M54o9IyIJ6uBE9UuN5O8EKHM4rwvMIrkUi6rRhk3zjgtuCe2a6W4ywubIUSM
-Message-ID: <CAJnrk1b2-WGrOobzcdH7Fd-SECdQzNcVRm0vf08z_xp+mnozJQ@mail.gmail.com>
-Subject: Re: [PATCH 6/9] fuse: reject cross-ring commits for zero-copy queues
-To: bernd@bsbernd.com
-Cc: fuse-devel@lists.linux.dev, Miklos Szeredi <miklos@szeredi.hu>, 
-	Bernd Schubert <bschubert@ddn.com>, Luis Henriques <luis@igalia.com>, Shuah Khan <shuah@kernel.org>, 
-	Christian Brauner <brauner@kernel.org>, Miklos Szeredi <mszeredi@redhat.com>, 
-	Pavel Begunkov <asml.silence@gmail.com>, linux-kselftest@vger.kernel.org, 
-	minki Jung <minki@luxferre.cc>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <20261210003539.3106602-1-joe@dama.to> <20261210003539.3106602-3-joe@dama.to>
+Message-ID: <willemb.17c680b4cfb57@google.com>
+Subject: Re: [PATCH net-next v2 2/2] selftests: drv-net: netpoll_basic: check
+ traffic still flows after netpoll
+From: Willem de Bruijn <willemb@google.com>
+To: Joe Damato <joe@dama.to>, netdev@vger.kernel.org, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Shuah Khan <shuah@kernel.org>
+Cc: Breno Leitao <leitao@debian.org>, Matthieu Baerts <matttbe@kernel.org>, 
+	Mohsin Bashir <hmohsin@meta.com>, linux-kselftest@vger.kernel.org, 
+	Joe Damato <joe@dama.to>
+Content-Type: text/plain; charset="utf-8"
 
-On Mon, Dec 7, 2026 at 4:26=E2=80=AFPM Bernd Schubert via B4 Relay
-<devnull+bernd.bsbernd.com@kernel.org> wrote:
->
-> From: minki Jung <minki@luxferre.cc>
->
-> FUSE zero-copy request pages are registered as a fixed buffer in the
-> io_uring context that fetches the request. The fetch command completes
-> before userspace submits COMMIT_AND_FETCH, which sets ent->cmd to the
-> new command. A commit from another context then unregisters the wrong
-> buffer table, leaving the original registration accessible after the
-> client request completes.
-
-imo it would be simplest if we could enforce this restriction for any
-queue, not just a zero copy enabled one, but I think it's too late for
-that due to backwards compatibility.
-
->
-> Bind a zero-copy queue to the io_uring context that adds it. Reject
-> REGISTER and COMMIT_AND_FETCH from another context with -EXDEV.
->
-> [Bernd:
->  - check the io_uring context per queue, not per request, as suggested
->    by Joanne Koong
->  - compare io_uring_cmd_ctx_handle() and drop the new io_uring instance
->    ID
->  - also reject REGISTER from another context, as its entries could
->    never commit
-> ]
->
-> Fixes: 43f8343858eb ("fuse: add zero-copy over io-uring")
-
-maybe a cc stable tag here too?
-
-> Signed-off-by: minki Jung <minki@luxferre.cc>
-> Signed-off-by: Bernd Schubert <bernd@bsbernd.com>
+Joe Damato wrote:
+> netpoll polls NAPI with a budget of 0, and a driver can leave its IRQ
+> masked after such a poll (see commit 73f21c653f93 ("bnxt_en: Fix TX
+> timeout during netpoll.")). Nothing polls the NAPI once netpoll is idle,
+> so the device stops receiving and its TX queue times out.
+> 
+> After the netconsole messages are sent, delete the netconsole target,
+> wait longer than the usual TX watchdog timeout, then check that the
+> device still receives traffic and that no TX queue timed out.
+> 
+> Signed-off-by: Joe Damato <joe@dama.to>
 > ---
->  fs/fuse/dev_uring.c   | 22 ++++++++++++++++++----
->  fs/fuse/dev_uring_i.h |  3 +++
->  2 files changed, 21 insertions(+), 4 deletions(-)
->
-> diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
-> index 70ba0096fd0a..54f9fc92306d 100644
-> --- a/fs/fuse/dev_uring.c
-> +++ b/fs/fuse/dev_uring.c
-> @@ -382,7 +382,7 @@ void fuse_uring_conn_init(struct fuse_chan *fch)
->  }
->
->  static struct fuse_ring_queue *fuse_uring_create_queue(struct fuse_ring =
-*ring,
-> -                                                      int qid, bool zero=
-_copy,
-> +                                                      int qid, void *zer=
-o_copy_ctx,
->                                                        bool fail_if_exist=
-s)
->  {
->         struct fuse_chan *fch =3D ring->chan;
-> @@ -401,7 +401,8 @@ static struct fuse_ring_queue *fuse_uring_create_queu=
-e(struct fuse_ring *ring,
->         queue->qid =3D qid;
->         queue->ring =3D ring;
->         spin_lock_init(&queue->lock);
-> -       queue->zero_copy =3D zero_copy;
-> +       queue->zero_copy =3D zero_copy_ctx !=3D NULL;
-> +       queue->zero_copy_ctx =3D zero_copy_ctx;
+>  .../selftests/drivers/net/netpoll_basic.py    | 46 ++++++++++++++++++-
+>  1 file changed, 44 insertions(+), 2 deletions(-)
+> 
+> diff --git a/tools/testing/selftests/drivers/net/netpoll_basic.py b/tools/testing/selftests/drivers/net/netpoll_basic.py
+> index 331cdf46edca..f6bdb5453646 100755
+> --- a/tools/testing/selftests/drivers/net/netpoll_basic.py
+> +++ b/tools/testing/selftests/drivers/net/netpoll_basic.py
+> @@ -12,11 +12,14 @@
+>   sending netpoll messages (via netconsole) to trigger the poll.
+>  
+>   In parallel, bpftrace is used to detect if netpoll_poll_dev() was called. If
+> - so, the test passes, otherwise it will be skipped. This test is very dependent on
+> - the driver and environment, given we are trying to trigger a tricky scenario.
+> + it was not, the test reports XFAIL. If it was, the test checks that the
+> + device still receives traffic and that no TX queue timed out once netpoll is
+> + idle. This test is very dependent on the driver and environment, given we are
+> + trying to trigger a tricky scenario.
+>  """
+>  
+>  import errno
+> +import glob
+>  import logging
+>  import os
+>  import random
+> @@ -31,6 +34,7 @@ from lib.py import (
+>      defer,
+>      ethtool,
+>      GenerateTraffic,
+> +    ip,
+>      ksft_exit,
+>      ksft_pr,
+>      ksft_run,
+> @@ -62,6 +66,10 @@ MAPS: dict[str, int] = {}
+>  BPF_THREAD: Optional[threading.Thread] = None
+>  # Time bpftrace will be running in parallel.
+>  BPFTRACE_TIMEOUT: int = 10
+> +# Longer than the 5 s TX watchdog timeout most drivers use
+> +TX_WATCHDOG_WAIT: int = 6
+> +# Minimum packets received once netpoll is idle
+> +MIN_RX_PKTS: int = 1000
+>  
+>  
+>  def ethtool_get_ringsize(interface_name: str) -> tuple[int, int]:
+> @@ -330,6 +338,37 @@ def do_netpoll_flush(cfg: NetDrvEpEnv, ifname: str, target_name: str) -> None:
+>          time.sleep(0.4)
+>  
+>  
+> +def tx_timeout_count(ifname: str) -> int:
+> +    """Sum the TX timeout counters of all TX queues"""
+> +    count = 0
+> +    for path in glob.glob(f"/sys/class/net/{ifname}/queues/tx-*/tx_timeout"):
+> +        with open(path, "r", encoding="utf-8") as file:
+> +            count += int(file.read())
+> +    return count
+> +
+> +
+> +def rx_packet_count(ifname: str) -> int:
+> +    """Read the RX packet counter of the interface"""
+> +    return ip(f"-s link show dev {ifname}", json=True)[0]["stats64"]["rx"]["packets"]
+> +
+> +
+> +def check_traffic_flows(cfg: NetDrvEpEnv, ifname: str, tx_timeouts: int) -> None:
+> +    """
+> +    netpoll polls NAPI with a budget of 0. A driver that leaves its IRQ
+> +    masked after such a poll stops receiving once netpoll is idle, and its
+> +    TX queue times out.
+> +    """
+> +    time.sleep(TX_WATCHDOG_WAIT)
 
-Is "queue->zero_copy" redundant now? I think we can just use
-zero_copy_ctx !=3D NULL to determine whether zero copy is enabled on the
-queue or not
+Does this add a multi-second wait on all runs of this test.
 
-Thanks,
-Joanne
+How much does that inflate running time of this test? It could be a high
+price to pay in continuous testing, assuming the majority of NICs handle
+this correctly and any broken device is quickly found and fixed.
+
+> +    start = rx_packet_count(ifname)
+> +    time.sleep(1)
+> +    cfg.wait_hw_stats_settle()
+> +    rx_pkts = rx_packet_count(ifname) - start
+> +    if rx_pkts < MIN_RX_PKTS:
+> +        raise KsftFailEx(f"Received {rx_pkts} packets after netpoll")
+> +    if tx_timeout_count(ifname) != tx_timeouts:
+> +        raise KsftFailEx("TX timeout after netpoll")
+> +
+> +
+>  def configure_network(ifname: str) -> None:
+>      """Configure ring size and queue numbers"""
+>  
+> @@ -364,7 +403,10 @@ def test_netpoll(cfg: NetDrvEpEnv) -> None:
+>  
+>      try:
+>          traffic = GenerateTraffic(cfg)
+> +        tx_timeouts = tx_timeout_count(ifname)
+>          do_netpoll_flush_monitored(cfg, ifname, target_name)
+> +        netcons_delete_target(target_name)
+> +        check_traffic_flows(cfg, ifname, tx_timeouts)
+>      finally:
+>          if traffic:
+>              traffic.stop()
+> -- 
+> 2.53.1-Meta
+> 
+
+
