@@ -1,77 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.238
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797330091;
-	b=l3qZ3qJL0MFZFO9yOxl0oyzvcA0y7BJfrQ8+b6ByvxFAQEqMZgrJbkYtfv5faAqSPmeD
-	 QMFU6XW7Lo6uR7cA+g5jGA6gLn1ffNPRXnSagbqPbveb9YScscpDivFJfNhTXKBwW9FPK
-	 IpZkmGQIQigp93+QUToaqkSm3ukQ1BmTgZ9dkC7aE+NUO/tqQyfcIjza1KlRir7ROUjhW
-	 QSRCqLRocJKq1IYc7XaeICdCtz4dX9oMLslDhokx8+X7JyA2DHclCKxSgXCqZNo6a7NT7
-	 jvZcv0P9Kz9F9f+7tkjzgqYoAUNcg8c0IWBTgImhsChdrJwObFGNliUNPuOO2UbZhmA==
+	t=1797330666;
+	b=4EgSCOpUWbj+t3YF0FKOS4HzkDzQ1dzsm5nwIkEqwXpdF/RKDljWhzhA4SjB6VHH2wqx
+	 +1sM1GDo1A+CshBqa4K8FW4dBtwaT1ikp0nA0O2MNMBRNy5TYTda5t+bJRRmHjvox5Kqw
+	 Np8uvb6rLp76POwzyMFVuXXQnRw0UwwN+RSnQdRJTc2ksZZg+Bf5kXGKtgiwxfcpaD3r8
+	 3V3yo54IfkwCYkC0vwJECNTRUMQ1ZwIEn59I5+ZEWoK8SiVsypzzZ92qswZJTJ0XDqhls
+	 oP2XX3MNq7RYz3FkanvCp5MlPUEAUh/g0GbLiOY94ZrogT+t506A7fEGWI6RYdGLQ3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797330091;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797330666;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wThq0Z/880t8upqtApDiXSCw12K/p3H/cU6r7wtHbKg=;
-	b=tcsTwJ4RrKjsXxVb7H/4tgcUPBlDPp78pEA3TLMzY1c1YGhFlq/29rkRE9cvtLaNu/Ir
-	 Wz0Xbi++NQAjmiYxZdHQAXhXfzZ/XmRKzu2HS85MVCfGdOX3+TY4pSxjGz/FlCGe+bG95
-	 9FAH9U7Gf6IfNFAtSr5SQYJUdJVmLG6ksPE3YoPIHBn6CKGI4q5JU2x9OTOrBeovMFTsw
-	 wT7H3SnqCiE4a8EM6jupbRY/bdlnRa2KKSJVe87LsK1XyhA2SreOq3V316cqS/6Pk50S6
-	 sgREa2ttQwx80UC50hjBUuD5+R9IfpHG1rDd3v/bHhK3EypT0m4k2kUNsu2yzuYBFHg==
+	bh=Ku/OcTlY3uXQgfpfYXgqwURV7UJnI5EUR73ksYtMBwc=;
+	b=SMNf2SbkzO1KDJRjed07VuRsJ7hIQLG5GPH2y45mYltjGgC2QxHYf/XxHIfE74oadMWn
+	 jYssOJvnwfQeweYQOl3Oh1/sDyJ3atmLNHPQTSXR9+I9LQcf4Sei+3f7jJVDAuQjScB/E
+	 rK50xZQt1Kiponn3Yj71GzhVOh0cIYh9hdlmlXm2sYDvBwrkWQDV6f40bH8/NU+WYlgqp
+	 qtxRya0uMq2Ov89lZwvSzDXz/SCclm12o3gn67ZnEbrbqkGkFBtE0mWnBifed80n0qjiY
+	 vBSYCLvcaGIV9MeX9dlQCqyW31pdT3c4hk9GEAknt+3uL9M5DNutYWB7LxGxN5baIWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uPmsjvwP;
-	arc=none smtp.remote-ip=95.215.58.238
-Received: from mta1.migadu.com (out-238.mta1.migadu.com [95.215.58.238])
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=Q1IxNUWy;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4CC1606A31F
-	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 10:21:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4CC1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4753A606A31D
+	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 10:31:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4753A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uPmsjvwP
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7HLBVL+i8Phm8uEBhO6RlJP9FVuR+1/oi3nlCOYSeao=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797330088; v=1; x=1797934888;
- b=uPmsjvwPLhUTUqtBdHe5EMlS1MaFQIEvTsf2F9oMYU9RT3qAIqTL5J2VG2qI0bvEzaAw07yf
- SIABEX9M2+YKOADMqxOdTYHKRpipGgy1aMPoIpjbauunnV3WiWZg6UyKrE6Mi72UlF7EwVWaMp/
- AZiPNUrxZEKoMZpFrIOPt1UY=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7e6827361c25d1a3;
-	Tue, 15 Dec 2026 10:21:28 +0000
-X-Mizu-Trace-ID: 7e6827361c25d1a3
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Quentin Monnet <qmo@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Hui Su <sh_def@163.com>,
-	Amery Hung <ameryhung@gmail.com>,
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=Q1IxNUWy
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-94cb337e59fso36433985a.1
+        for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 02:31:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mojatatu.com; s=google; t=1797330664; x=1797935464; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ku/OcTlY3uXQgfpfYXgqwURV7UJnI5EUR73ksYtMBwc=;
+        b=Q1IxNUWy/fOhDeZp/9FQmsaQB0VK7xGaxYHQG2j4vKRA9J6CPPrmljoGs4PISHyhSC
+         VO1mwl2+kWtgmXm3OveP7zi2GNscaDecGphcfZnZMAU3BpBXh5Q7dYZdF0hkEM4wwsU9
+         MKysu0kV0NG4CY0ithg6Um66My3mmq/3IRCdc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797330664; x=1797935464;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ku/OcTlY3uXQgfpfYXgqwURV7UJnI5EUR73ksYtMBwc=;
+        b=zzmQKBMLrpTEQMKDSM1ga71EUoTWdqAHnSm8pQMTA2Y1F6hWRM1d0Yw0tVgXYY53Le
+         Yt/Lb5o27bEtN9JWPQe1T9UuprrKi1izduKhQ8EGwPT6BpocilRu8uHq3ngAqTmLeF3o
+         1i5hDbLDZ8x3EYjSLipvOvnxp6pNGqWJ4PwQuk4whU9b+i0HqCFJ33B7he0PGYBz8azo
+         A/mTUR7Bzs7vbkCizFA/J1hCxi2pcA+leiF6efhLxFkRl6xlg6HruRh+VWEp3aGm5Axk
+         M0SwMVmt1XxJQD45p/JkX+u2YzQDMgPFoA1z0C+XY5rT3LIiy6fP3d2mmk5Z/5aqdrIW
+         ze4g==
+X-Forwarded-Encrypted: i=1; AL+hErELqgyfIdbzatJ63oToEJhcdJB7Cy9CZ3cy4Ewwwzinzjk4vD/F7APhC8mgIrLdoBtAYKyX2E0JkTlgp4VzwGA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUcHynEjuKnJNClXZHNVI4XxPmL8L7mZFbikqFhXOd6x6vuv0P
+	YBUU1HLgE+UnyyhWhhWlfRCWARXIdeQzyaMS8ZrOkcHeI4pZ1qnnr+vXI76BpDfxdg==
+X-Gm-Gg: AZFdTZcpHJ0VbHW25e69SQ0IpJWsigRFIMmuzaxFM3+ke0AA3EpmoXT8gtuR2TW/RLo
+	y2CDqEFX4Jp+MiCiFzVNHhr4EVHsuPb78J2cn+n01F+qRToA0YCb0xeW+ZWbRMKH6tn+rQDcP8c
+	UydmRuMNvcfawAHLs81vrCXwhFN0m1kFx9YDm/X7n0uuZ+yt3hAdjCRfDH6GKDo/7uomu7up16r
+	V8endzwK76ZQ6SbZtjqYXCRCnhf6VhS1dM7ohxsnqulN1jDLnZfH5+LHhDcYB7tlv4YTngAuhxd
+	hhYrCUv7tqn3ggWnY12OgJ3CIpskWwJPGTaVdPT64aXaakhlSXfVsG72SYwdVcUZZ5RDrg+q6kV
+	vbw3UnpKzTxnfe5DWfe6dcg7xJsSTLPL65mp/PhrCXEUAxZ/3CjxiO0NjcothX++KIaW2tsElH/
+	64I4NK8TgCiMGJiCZQUSz6qO4mim9DsAOr7FB5zrv9wq+f//+tfY+RVg/zcArlz7rUV8tYqo673
+	0GylbBr1RJzucJUMNCC7oGbZsezdUQxUKgPg9B84uZHKe6yTanLRPcl4J9Rwonlg+xny5DFaQ5y
+	CkrxNw18WeAs9J75CJZoRzm34t0UnLd/0749IX7y/9w5pMh/8vAXi6duyYtdQIm5yOem4ZOuOUn
+	tRuToPjxBv7DlorXKQvd+JeQ0MZJiExaS/SB6ZJVI1slGS0Hz6pQM+1BW/Aav+0b7gsdrGFJk07
+	L6JZ1aNNzzQZoMSaKBP2l5
+X-Received: by 2002:a05:620a:28c8:b0:94a:7cbc:1fbe with SMTP id af79cd13be357-94ca92cbdadmr521589285a.8.1797330663996;
+        Tue, 15 Dec 2026 02:31:03 -0800 (PST)
+Received: from tg.tail33bf8.ts.net ([174.94.28.232])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cb2f21fdbsm84361185a.33.2026.12.15.02.31.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 02:31:02 -0800 (PST)
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+To: netdev@vger.kernel.org
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	jiri@resnulli.us,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	shawnq1@163.com,
+	victor@mojatatu.com,
+	ycheng@google.com,
+	ncardwell@google.com,
+	mohitbhasi1998@gmail.com,
+	tahiliani@nitk.edu.in,
+	lesliemonis@gmail.com,
+	vsaicharan1998@gmail.com,
+	sdp.sachin@gmail.com,
+	gautamramk@gmail.com,
+	david.ward@ll.mit.edu,
+	vinicius.gomes@intel.com,
+	vladimir.oltean@nxp.com,
+	shuah@kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf-next 4/4] bpftool: Show struct_ops attached to a cgroup
-Date: Tue, 15 Dec 2026 18:18:10 +0800
-Message-ID: <20261215101923.12874-5-jiayuan.chen@linux.dev>
+Subject: [PATCH net-next v2 0/8] net/sched: do not commit a change that fails
+Date: Tue, 15 Dec 2026 05:30:20 -0500
+Message-ID: <SER-FAOP.v2.r0.20261215052557@mojatatu.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261215101923.12874-1-jiayuan.chen@linux.dev>
-References: <20261215101923.12874-1-jiayuan.chen@linux.dev>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,165 +116,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-"bpftool cgroup show" and "bpftool cgroup tree" only walk a fixed list
-of prog attach types, so a struct_ops map attached to a cgroup (e.g.
-bpf_tcp_ops) never shows up. A cgroup with nothing but struct_ops
-attached prints nothing at all.
+A control-plane request that returns an error must not change live state.
+Each patch closes one verified instance of that rule. They are posted
+together so they can be read against the same invariant, not because they
+share a file.
 
-Query BPF_STRUCT_OPS without a type_id to get the maps of all struct_ops
-types, and print them after the progs using the same columns: the ID is
-the map id, the attach type is struct_ops, the name is the map name and
-the struct_ops type comes last. In JSON the key is "map_id" instead of
-"id", since it is not a prog id.
+ 1/8 net/sched: validate the size table before a qdisc change
+ 2/8 net/sched: unbind class filters only after a successful delete
+ 3/8 net/sched: cls_fw: publish the head only after the filter is added
+ 4/8 net/sched: sch_fq: validate a change before committing it
+ 5/8 net/sched: sch_fq_pie: validate a change before committing it
+ 6/8 net/sched: sch_gred: validate a change before committing it
+ 7/8 net/sched: taprio: commit per-TC max-sdu and fp only with the schedule
+ 8/8 selftests: tc-testing: cover failed changes that must not commit
 
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
----
- .../bpftool/Documentation/bpftool-cgroup.rst  |  4 +
- tools/bpf/bpftool/cgroup.c                    | 88 +++++++++++++++++++
- 2 files changed, 92 insertions(+)
+Every patch carries a reproducer that fails on the unpatched tree and
+passes with the patch applied. The fq, fq-pie, htb and fw change paths
+also have tc-testing cases (8/8) that fail on the unpatched kernel and
+pass with the fixes. The gred and size-table requests, and the taprio frame-pre-emption
+half, need a raw netlink message: iproute2 rejects the gred vq count, a
+malformed size table cannot be built from tc, and older iproute2 does not
+expose the fp attribute; the taprio max-sdu half is covered by the 85b3
+case. Their witnesses are the series' reproducers.
 
-diff --git a/tools/bpf/bpftool/Documentation/bpftool-cgroup.rst b/tools/bpf/bpftool/Documentation/bpftool-cgroup.rst
-index d1b8193dc576b..aaf4897315fa3 100644
---- a/tools/bpf/bpftool/Documentation/bpftool-cgroup.rst
-+++ b/tools/bpf/bpftool/Documentation/bpftool-cgroup.rst
-@@ -55,6 +55,10 @@ bpftool cgroup { show | list } *CGROUP* [effective]
-     Output will start with program ID followed by attach type, attach flags and
-     program name.
- 
-+    struct_ops maps attached to the cgroup are listed as well, with attach
-+    type **struct_ops**. For those, the ID is the map ID, the name is the map
-+    name, and the struct_ops type comes last.
-+
-     If **effective** is specified retrieve effective programs that will execute
-     for events within a cgroup. This includes inherited along with attached
-     ones.
-diff --git a/tools/bpf/bpftool/cgroup.c b/tools/bpf/bpftool/cgroup.c
-index fee1a260f6d1a..1f571fa597111 100644
---- a/tools/bpf/bpftool/cgroup.c
-+++ b/tools/bpf/bpftool/cgroup.c
-@@ -74,6 +74,8 @@ static const int cgroup_attach_types[] = {
- 	"                        cgroup_sysctl | cgroup_getsockopt |\n" \
- 	"                        cgroup_setsockopt | cgroup_inet_sock_release }"
- 
-+#define STRUCT_OPS_VALUE_PREFIX "bpf_struct_ops_"
-+
- static unsigned int query_flags;
- static struct btf *btf_vmlinux;
- static __u32 btf_vmlinux_id;
-@@ -284,6 +286,87 @@ static int count_attached_bpf_progs(int cgroup_fd, enum bpf_attach_type type)
- 	return prog_cnt;
- }
- 
-+static const char *struct_ops_type_name(const struct bpf_map_info *info)
-+{
-+	__u32 id = info->btf_vmlinux_value_type_id;
-+	const struct btf_type *t;
-+
-+	if (!btf_vmlinux || id >= btf__type_cnt(btf_vmlinux))
-+		return "<unknown>";
-+
-+	t = btf__type_by_id(btf_vmlinux, id);
-+	return btf__name_by_offset(btf_vmlinux, t->name_off) +
-+	       strlen(STRUCT_OPS_VALUE_PREFIX);
-+}
-+
-+static int show_struct_ops_map(__u32 id, __u32 attach_flags, int level)
-+{
-+	const char *attach_type_str = libbpf_bpf_attach_type_str(BPF_STRUCT_OPS);
-+	struct bpf_map_info info = {};
-+	__u32 info_len = sizeof(info);
-+	char attach_flags_str[64];
-+	int map_fd;
-+
-+	map_fd = bpf_map_get_fd_by_id(id);
-+	if (map_fd < 0)
-+		return -1;
-+
-+	if (bpf_map_get_info_by_fd(map_fd, &info, &info_len)) {
-+		close(map_fd);
-+		return -1;
-+	}
-+	close(map_fd);
-+
-+	if (json_output) {
-+		jsonw_start_object(json_wtr);
-+		jsonw_uint_field(json_wtr, "map_id", info.id);
-+		jsonw_string_field(json_wtr, "attach_type", attach_type_str);
-+		if (!(query_flags & BPF_F_QUERY_EFFECTIVE))
-+			show_attach_flags_json(attach_flags);
-+		jsonw_string_field(json_wtr, "name", info.name);
-+		jsonw_string_field(json_wtr, "kernel_struct_ops",
-+				   struct_ops_type_name(&info));
-+		jsonw_end_object(json_wtr);
-+	} else {
-+		printf("%s%-8u %-15s", level ? "    " : "", info.id,
-+		       attach_type_str);
-+		if (query_flags & BPF_F_QUERY_EFFECTIVE)
-+			printf(" %-15s", info.name);
-+		else
-+			printf(" %-17s %-15s",
-+			       format_attach_flags(attach_flags, attach_flags_str,
-+						   sizeof(attach_flags_str)),
-+			       info.name);
-+		printf(" %-15s\n", struct_ops_type_name(&info));
-+	}
-+
-+	return 0;
-+}
-+
-+/* Without a type_id the kernel returns the maps of all struct_ops types. */
-+static void show_struct_ops(int cgroup_fd, int level)
-+{
-+	LIBBPF_OPTS(bpf_prog_query_opts, p);
-+	__u32 attach_flags[1024] = {0};
-+	__u32 map_ids[1024] = {0};
-+	int saved_errno = errno;
-+	__u32 iter;
-+
-+	p.query_flags = query_flags;
-+	p.prog_cnt = ARRAY_SIZE(map_ids);
-+	p.prog_ids = map_ids;
-+	if (!(query_flags & BPF_F_QUERY_EFFECTIVE))
-+		p.prog_attach_flags = attach_flags;
-+
-+	if (!bpf_prog_query_opts(cgroup_fd, BPF_STRUCT_OPS, &p)) {
-+		for (iter = 0; iter < p.prog_cnt; iter++)
-+			show_struct_ops_map(map_ids[iter], attach_flags[iter],
-+					    level);
-+	}
-+
-+	errno = saved_errno;
-+}
-+
- static int cgroup_has_attached_progs(int cgroup_fd)
- {
- 	unsigned int i = 0;
-@@ -301,6 +384,9 @@ static int cgroup_has_attached_progs(int cgroup_fd)
- 		}
- 	}
- 
-+	if (no_prog && count_attached_bpf_progs(cgroup_fd, BPF_STRUCT_OPS) > 0)
-+		no_prog = false;
-+
- 	return no_prog ? 0 : 1;
- }
- 
-@@ -432,6 +518,7 @@ static int do_show(int argc, char **argv)
- 		if (show_bpf_progs(cgroup_fd, cgroup_attach_types[i], 0) == 0)
- 			ret = 0;
- 	}
-+	show_struct_ops(cgroup_fd, 0);
- 
- 	if (json_output)
- 		jsonw_end_array(json_wtr);
-@@ -492,6 +579,7 @@ static int do_show_tree_fn(const char *fpath, const struct stat *sb,
- 
- 	for (i = 0; i < ARRAY_SIZE(cgroup_attach_types); i++)
- 		show_bpf_progs(cgroup_fd, cgroup_attach_types[i], ftw->level);
-+	show_struct_ops(cgroup_fd, ftw->level);
- 
- 	if (errno == EINVAL)
- 		/* Last attach type does not support query.
+One instance is known and not closed here: a change that carries both a
+size table and options still reports success when the estimator update
+fails after the change was committed. It is tracked separately. The
+full-offload taprio ordering this series originally listed as open is
+closed in 7/8: the user-input checks now precede the offload, so a
+rejected change can no longer leave the device and the qdisc disagreeing.
+
+These are pre-existing error paths that never preserved state, so the
+series targets net-next: the behaviour has been wrong since the code was
+first added, and a backport would change control-plane semantics on stable
+kernels without a reported live failure.
+
+Reported by shaos <shawnq1@163.com> with reproducers, which were verified
+in our test environment.
+
+v1 -> v2: 7/8 validates the start-time checks before the offload and
+commits the per-TC values after them, closing the full-offload split v1
+introduced; 6/8 stores the limit inside the table definition's locked
+region; 8/8 strengthens the fq matchPattern, renames the fq_pie case to
+the immutable-flow-count branch it exercises and adds the 85b3 taprio
+max-sdu case; 2/8 also reports a completed delete as success when the
+notification send fails; 3/8's declaration block is ordered longest-first;
+subject tags are normalised across the series. 1/8, 4/8, 5/8 are carried
+unchanged (`git patch-id` identical).
+
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+
+ net/sched/cls_fw.c                                 |  26 ++--
+ net/sched/sch_api.c                                |  32 +++--
+ net/sched/sch_fq.c                                 | 138 ++++++++++-----------
+ net/sched/sch_fq_pie.c                             |  18 +--
+ net/sched/sch_gred.c                               |  17 +--
+ net/sched/sch_taprio.c                             |  93 ++++++++------
+ .../selftests/tc-testing/tc-tests/filters/fw.json  |  23 ++++
+ .../selftests/tc-testing/tc-tests/qdiscs/fq.json   |  15 +++
+ .../tc-testing/tc-tests/qdiscs/fq_pie.json         |  15 +++
+ .../selftests/tc-testing/tc-tests/qdiscs/htb.json  |  18 +++
+ .../tc-testing/tc-tests/qdiscs/taprio.json         |  23 ++++
+ 11 files changed, 274 insertions(+), 144 deletions(-)
+
+base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
 -- 
 2.43.0
-
