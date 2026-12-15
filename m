@@ -1,82 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377728;
-	b=HMFuOGTHW52yjriQz9mL813WgVDbrZziVsuh/pbUB0xW0EX+DbANQVggtu33jt0TsbEs
-	 hJepKIDj0ZnG0kAEn9JEM587isQZLQmrQHaFN0642f4N+wukZ507yMWlF9nUE68oLwfBV
-	 TVCFWDok794tPi/rRf8DvKJqojZ4EWpMaVuvNGTh9EznRPq9WXgslbqntLbFA82q6XzcF
-	 jkE9OVRJ4JUfqXBs4leyyMJqdKG8+JH8py5Dj2F2b0E7g0QEtlt9oUHoHtJJPiiwmLHxS
-	 HZDhKx5AmXqtAGpuTEacPw0vaOe1q3kjDX1/FUZfxrTOfUUM8m4Z8/ldU6aN2UT+C+A==
+	t=1797378100;
+	b=YxLXcTOOEfeSxHpwWzTkHyozVgyH0g7uLTor4dJWOBN4m18U8Ff3rXIBYEhtdrzpvk+0
+	 TZ2eck/RBscw46RHqddUcob9jsOD9tp6jQmOwcuPnnwzyQRcka13W59iDCiVLRaMI11fJ
+	 h0ezvS5DyGAG+DAhSHZ3EFEuqPkj1ltSt8SFS/diAuVkkGQG3yR27+8ENQlCG4mFxweEt
+	 Ukik7o3ySXioAVjbk4as+HRBBwkuYx+PHsyQJrDKYjO8HQHJSKPBGhvnBE+WmTUGYRKHL
+	 r3JoMn7i6Fn3/e6S4QjeUqvXlPTBVtyedyknDySW7nm9B03V27owT9t/EHbbZh+ZrDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377728;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=qRqXYrgndtreibFHMLYztdknAzx2UGLVAUmlYWZOmq8=;
-	b=QeK2mxhP0AjoudtQysRlQFjyTqNV3/MrTmSFZE7OxWd5XKesgAZOyzi23ClRs1TMylZH
-	 GZ6xTIPTPEqCsZ6N0fwgFlUsq27epwOMuAa/h/ZLCXvkBHvdZ+1JCzR31n5pJJT+5l5s4
-	 cLqj8Mwe8n+HhbViTwuA22edmzS4eIi2pLBdE3DhtW03OrzjyUYjKvskS5W8493Adi76u
-	 LfkhAgf/B2RbqGh5BZM0dX9nyioDTjSqQJZfqOhfK3ixV3JxZKFm9gKojPN2XFAW+AF25
-	 mEutAzhxEAiiQAlBG/pFFgVZ0E/Nwp455lQxUpmybfug/dNzcOlDCD45hXugpgywdnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378100;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PjTXAp7obHCeuFeLORlTglxOX8Z2ij59pLfLUO8ip1Y=;
+	b=E/yO4knd/kFTWOBE3Vr1anzcJP0+ubYZkMDNcO6LYU7fgpoN0ksFo3KfasFWPLU19ruC
+	 GFBx5K2nD48SIQfp1bvLa3PLVncIDubwKw+IwEMO5l+eeQYKgFoMmtwUQds5z51poRAYQ
+	 26tHQcJkjH7AE2Jk5CpYPVDUhVnK7g6fz/nRmLdqXujIzXJ7Q/NQImuXIzqesZn4Vi3iv
+	 CmQowmKxegWDqlRpK4WGIe+86fSzyWTRVyZV+ZWJwE2hABKRAPaV50ZxkoAMMdPW7rKT7
+	 XZ8i5i4z4y1uuf54qTZfl1w/NTNz89JFn3beygNm2hEgeQA8TJYh3y/h4wWlTAqO/DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=am08LKCU;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PHG/tS2m";
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDDF606A31D;
-	Tue, 15 Dec 2026 23:35:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADDDF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67170606A332
+	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 23:41:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67170606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=am08LKCU
-Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFLGDaG3515250;
-	Tue, 15 Dec 2026 15:35:16 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=qRqXYrgndtr
-	eibFHMLYztdknAzx2UGLVAUmlYWZOmq8=; b=am08LKCUGlp74FfGASZ/z6ePd1y
-	IUXBTMwdCJLobVt36sFb6VJTyj9uNABmMyRJMMHL/MwDP2H4FESC4bffaS4Oy6TI
-	ZRLjIylowJqq9oNepYtP5jwdZ3lqkCFPxPQ7e5DrrvYW49oGYy/UVY+ZYus8toL/
-	aCEEsy21Vd7P1W0um6DjoSdbhqi4JHtJNHcyd3KAq+oo0++aAFypf9UGioFvC1Xn
-	Xq82lbHBHzypoA2Et3EIrpqbjb2k7Rikn8Oa1qXE5/kOTsTKQIk0Ak/3EV3A5qcb
-	q0WolCmYQOa+1YZBD1cmo2t3JGUsDtF9zoW+0Cnt3rFWJBmztBnzsebym2w==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jk56v52kf-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Tue, 15 Dec 2026 15:35:16 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::150d) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Tue, 15 Dec
- 2026 23:35:15 +0000
-Date: Tue, 15 Dec 2026 15:35:14 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Willem de Bruijn
-	<willemb@google.com>,
-        Simon Horman <horms@kernel.org>,
-        "Michael S. Tsirkin"
-	<mst@redhat.com>, Shuah Khan <shuah@kernel.org>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH net 4/4] selftests/vsock: extend loopback tests with
- SEQPACKET
-Message-ID: <ayHOshd2bbXa6qvJ@devvm29614.prn0.facebook.com>
-References: <20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co>
- <20261215-vsock-ns-loopback-seqpack-v1-4-c9a98e4aeb34@rbox.co>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PHG/tS2m
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-9497a167a6aso191812685a.1
+        for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 15:41:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797378098; x=1797982898; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PjTXAp7obHCeuFeLORlTglxOX8Z2ij59pLfLUO8ip1Y=;
+        b=PHG/tS2mD+rLXH9VlbwiE6qdlizyquWRUEJQPAPcn9JA7WRrhkMUlaCj31YvhncGKn
+         x5+3O5UCgESWfEq2KHwukA81jJwJjgysKpbNVzZMdHneW1zRyBSIyC1LAMsQPg73eyOi
+         YpCO0FL1+V7Xm1iRRPAqT4ynq4xba1b+RI1lpel9dXC592CvXUnOKCN48mHwmfQfN6EF
+         qYtMkYseuaLuWiaH3toAihneP5JwGOhdckz+J5GnoAs2CK6BRdOXVN+t0WY3hc0sEp3y
+         So8EocjcAhOisjXhC6f9/0gNRR+/6/JQENJsZrZSeiP8V4c3gOGfU0iKob2EiVYaUZG/
+         dEvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797378098; x=1797982898;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PjTXAp7obHCeuFeLORlTglxOX8Z2ij59pLfLUO8ip1Y=;
+        b=COONVzPcsVbtnN8Xp13L3vLIrBLk8ZSbWRo+R4RxWIbcnjxWycv2RR0GR+ng8YoaXe
+         eWi+quhhXCUDbicE82q9hoXo2+w8iPiowooWm8evc6KsqTqlipgT3eaZzTRsM1wmEt2Y
+         XiQWCe8/kibqHU5TFBEryEQbgdgY2T6OTXeagS9jY3KfIcwYKlYGjLlrenew48dOvrII
+         U9nZ9LO/uYeLXn6Q/+CPLwxIjLC//Df6LdZsDWgo7stXFKQKwTUstYLLB0c9myV5RVVG
+         aY2V24d7AZjjokX5dxRmKVZN3EpjSZSfrJk5D4E/z0h2oECMsZX1vgPMJy66zPzXRB/Z
+         ICWQ==
+X-Forwarded-Encrypted: i=1; AL+hErGasK2NKFEG7KUAkuOutYAt3vynUzqw0OS4/qRfes+4IAZnZ4hMLuSOgXtuEyrv8JRX3Px1bPsbC6SNkco3CoE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEds8JYXDS04Ix1hnXKRMiZC135uHUYK3URua/HTKXTPeC73pKR
+	epSX7fZM5e7ytQ2jksVKx4nzGAtDB0ADxrA4rkeMjnYxP0yu0XjnB4sR
+X-Gm-Gg: AZFdTZdTQJ/4HESSoWPKkws4IY4nbffuu9mVmWl2ZUxnibs6sWxNT10jblxsiu9uuNa
+	lrNSeqj7V4BeTMSjThBZDAjuR0H6u4nkUWd0G4Kd9l4pQl003Jmd5E5YAY7NNJe4rGqwjeKFQ1y
+	UFJtKFuqQGfprDn70N2GrQ6NDnDmbrihkziUEH+MdBHvUSQgXNF/cz6AWE7WyBm4s9lI+buyEbK
+	jdGbIkubkugb5RtpH7vNrmUXyhaA+69qnhycICyRn1KlX8LqRHSqWaEYxI523ZTARQ5jxq+2Ava
+	6JTVGqTzx1ta7AwQBdlpdJQPtuFYuKk8c5iUYnJuB0BXxpPbaYaXV71Rbkx5mUD8RljamshmwB6
+	te+g4tiFdoR/jp3gdXMIlQdJ8g4i0n+P+k6thq34CxN04Otmg+RZ4Rr5pa4bbPgYsULY2sUDvvp
+	4aVGspau9Ri4pUD5l3xgkMaV3H7YV3+xsbVwgNHCaxxbhd/sfU98sizLUwQ4nBAawxQBTOnkNWY
+	zt6UHiD4xlbBT86KveOl5LDk3Kz3B3+FAlXRhWRrytBOkalCkFWVivx3g+9GFLZDtggjMdHtUwA
+	9v9dbzHsEBTX/6BQyH2MSFixFA==
+X-Received: by 2002:a05:620a:17a6:b0:949:a6b9:25e7 with SMTP id af79cd13be357-94d8463fab3mr32729385a.38.1797378098354;
+        Tue, 15 Dec 2026 15:41:38 -0800 (PST)
+Received: from localhost ([2a03:2880:31ff:2::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3ec831efsm58450385a.33.2026.12.15.15.41.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 15:41:37 -0800 (PST)
+From: Mohsin Bashir <mohsin.bashr@gmail.com>
+To: netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	shuah@kernel.org,
+	juanlu@fastmail.com,
+	bobbyeshleman@meta.com,
+	dw@davidwei.uk,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v3 00/11] selftests: drv-net: Test tc-flower police offload
+Date: Tue, 15 Dec 2026 15:41:25 -0800
+Message-ID: <20261215234136.574254-1-mohsin.bashr@gmail.com>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -86,73 +103,111 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-4-c9a98e4aeb34@rbox.co>
-X-Proofpoint-GUID: qLCugRMYibGLXhnDKX8U5IDtAZk5b46a
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5MyBTYWx0ZWRfX5B/myQIpiWA7
- PU/RypmmtdzQBnac4v7/sdrm3EDYHiXCZg1zoEsx0ZVTvuGoCzlOrvArQeOAEw27DGqc1LwkRa7
- mIw+x19dh4Rupcy8yeKOEWvbhGyt02Q=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5MyBTYWx0ZWRfX+Ka0kSnskajE
- srJBgjG4xmy4K8acuh03+eZPqsTN4rJZM7V1LVM5OsDP9BDAZ9kThbez/vsPe4qILvxTqmf7RkV
- zcrYFjMuvz2ixuycxLrIYJrsLPYMBlmac+BR6lVIHhe118cqI8WtJHG3PBAb70/bJhIZp8DWo8F
- YdevMWten/5LqE9wS0E9ZwnlUrk6xTVPNqobYMkcIvhKF80AAsNbAFgrSHZKOo6NRH3O3Rq8pqv
- NOdAsS/U2tQJiObPWReHz6aJ8y4HSnRJMprr5AgXOGdfLyoMVkkYg8oR87LyTnTeHrSRYozXzYX
- qc94z8B5+cfZtx5lGK2/LP4TRJKFIjlJhRlsktGYdMhZqdQKTRySfXUndq9BFpv5lvAP7tyUfsb
- CvSAG8Be5rPzoRwLjJQR/9HTGrzWyEJKYsxj9PJYNHYCJEWtrbdxVtZzjx54nHJVUp10wU2h4BH
- XKUIKLZjlzGFnGlXjPQ==
-X-Proofpoint-ORIG-GUID: qLCugRMYibGLXhnDKX8U5IDtAZk5b46a
-X-Authority-Analysis: v=2.4 cv=Q7BHcI2a c=1 sm=1 tr=0 ts=6b21ceb4 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=JnKecZnUtZousrUlYMGU:22 a=VabnemYjAAAA:8
- a=S_926Y73eOJwT-5RjYwA:9 a=CjuIK1q_8ugA:10 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 04:58:51PM +0100, Michal Luczaj wrote:
-> Test both SOCK_STREAM and _SEQPACKET.
-> 
-> Signed-off-by: Michal Luczaj <mhal@rbox.co>
-> ---
->  tools/testing/selftests/vsock/vmtest.sh | 7 +++++--
->  1 file changed, 5 insertions(+), 2 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-> index efa36f56d8ca..761751fd8413 100755
-> --- a/tools/testing/selftests/vsock/vmtest.sh
-> +++ b/tools/testing/selftests/vsock/vmtest.sh
-> @@ -1151,16 +1151,19 @@ __test_loopback_two_netns_sotype() {
->  
->  __test_loopback_two_netns() {
->  	local -r SOCK_STREAM=1
-> +	local -r SOCK_SEQPACKET=5
+From: Mohsin Bashir <hmohsin@meta.com>
 
-nit: would love to best-effort approximate reverse christmas tree and
-move this above SOCK_STREAM. We don't do it perfectly in vmtest.sh
-everywhere so totally not a big deal, not worth resending IMHO.
+At Meta, we intend to use tc-flower ingress rate limiting to limit the
+ingress rate of containers. Each container has its own IPv6 address,
+and a tc-flower rule on that destination address with a police action
+limits the traffic the NIC delivers to it. This series adds
+tc_flower_police.py, a drv-net test that covers this use case on any
+device that offloads it. The existing police tests either need a switch
+topology, only cover the software action, or are tied to a single
+driver.
 
->  	local exp_rc=$1
-> -	local rc0
-> +	local rc0 rc1
->  
->  	init_namespaces
->  	shift
->  
->  	__test_loopback_two_netns_sotype "$@" "$SOCK_STREAM"
->  	rc0=$?
-> +	__test_loopback_two_netns_sotype "$@" "$SOCK_SEQPACKET"
-> +	rc1=$?
->  
-> -	if [[ "${rc0}" -eq "${exp_rc}" ]]; then
-> +	if [[ "${rc0}" -eq "${rc1}" ]] && [[ "${rc0}" -eq "${exp_rc}" ]]; then
->  		return "${KSFT_PASS}"
->  	fi
->  
-> 
-> -- 
-> 2.56.1
-> 
+Patch 1 extends Iperf3Runner to send UDP at a given rate and read the
+results on the receiver. Patches 2-8 cover the offload itself, and the
+last 3 patches check that policing keeps working across channel and ring
+changes and a link flap, and next to ntuple steering and RSS contexts.
 
-Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
+A device that does not offload a rule or a configuration the test needs
+is reported as an expected failure. Missing prerequisites outside the
+device, such as the environment or tc support, still skip.
+
+The series was tested on mlx5 (ConnectX-7) in switchdev mode. mlx5 does
+not offload peakrate and overhead and has no ntuple filters in
+switchdev mode, so those tests XFAIL. police_no_leak skips because the
+device accepts all 1025 rules.
+
+# TAP version 13
+# 1..22
+# ok 1 tc_flower_police.offload_flags
+# ok 2 tc_flower_police.police_no_leak # SKIP Device accepted all 1025 rules, cannot fill it
+# # Unpoliced UDP rate 200 Mbit/s
+# ok 3 tc_flower_police.link_baseline
+# ok 4 tc_flower_police.police_rate
+# ok 5 tc_flower_police.police_isolation
+# ok 6 tc_flower_police.police_dst_prefix
+# ok 7 tc_flower_police.police_params.exceed_pipe
+# ok 8 tc_flower_police.police_params.peakrate # XFAIL Police parameter not offloaded: Error: mlx5_core: Offload not supported when peakrate/avrate/overhead is configured.
+# ok 9 tc_flower_police.police_params.overhead # XFAIL Police parameter not offloaded: Error: mlx5_core: Offload not supported when peakrate/avrate/overhead is configured.
+# ok 10 tc_flower_police.police_params.pkts_rate
+# ok 11 tc_flower_police.police_independent
+# ok 12 tc_flower_police.police_shared_action
+# ok 13 tc_flower_police.police_priority.slow_first
+# ok 14 tc_flower_police.police_priority.fast_first
+# ok 15 tc_flower_police.police_delete
+# ok 16 tc_flower_police.police_channels
+# ok 17 tc_flower_police.police_ring_size
+# ok 18 tc_flower_police.police_with_ntuple.ntuple_first # XFAIL Device does not support ntuple-filters
+# ok 19 tc_flower_police.police_with_ntuple.police_first # XFAIL Device does not support ntuple-filters
+# ok 20 tc_flower_police.police_rss_ctx # XFAIL Device does not support ntuple-filters
+# ok 21 tc_flower_police.police_link_flap
+# ok 22 tc_flower_police.police_add_while_down
+# # Totals: pass:16 fail:0 xfail:5 xpass:0 skip:1 error:0
+ok 1 selftests: drivers/net/hw: tc_flower_police.py
+
+Changes in v3:
+- Report XFAIL instead of SKIP when the device does not offload a rule
+  or refuses a configuration change, following the netdev preference
+  for HW tests.
+- Patch 2: Build the control rules before adding clsact.
+- Patch 3: Drop -force from the refill, so both fills stop at the first
+  refused rule, and print tc's error. Explain the 1025 rule limit.
+  Reword the commit message to say which leaks the test catches and why
+  it waits for police actions to be freed.
+- Patch 4: Drop the explicit port and iperf3 check, as Iperf3Runner
+  already does both.
+- Patch 6: Skip if tc cannot add the action in software. Add
+  _xfail_rejected() and keep tc's error in its messages.
+- Patch 9: Restore the channel count and ring size only after a
+  successful change.
+- Patch 10: Turn ntuple-filters on with set_ethtool_feat(). Move the
+  channel count change to _require_channels(), and restore it only
+  after a successful change.
+- Patch 11: Use a udp6 ntuple rule as in patch 10, since some drivers
+  do not take ip6 rules with an RSS context.
+
+v2: https://lore.kernel.org/netdev/20261207053305.1619757-1-mohsin.bashr@gmail.com/
+v1: https://lore.kernel.org/netdev/20261204000521.3396802-1-mohsin.bashr@gmail.com/
+
+Mohsin Bashir (11):
+  selftests: drv-net: Iperf3Runner: Support UDP and server side results
+  selftests: drv-net: Add tc-flower police offload test
+  selftests: drv-net: tc_flower_police: Test that rules do not leak
+  selftests: drv-net: tc_flower_police: Test the policed rate and its
+    scope
+  selftests: drv-net: tc_flower_police: Test destination prefix rules
+  selftests: drv-net: tc_flower_police: Test police parameters
+  selftests: drv-net: tc_flower_police: Test multiple policers
+  selftests: drv-net: tc_flower_police: Test rule removal
+  selftests: drv-net: tc_flower_police: Test policing across
+    reconfiguration
+  selftests: drv-net: tc_flower_police: Test policing with ntuple
+    steering
+  selftests: drv-net: tc_flower_police: Test policing with RSS contexts
+
+ .../testing/selftests/drivers/net/hw/Makefile |   1 +
+ tools/testing/selftests/drivers/net/hw/config |   2 +
+ .../drivers/net/hw/lib/py/__init__.py         |   4 +-
+ .../drivers/net/hw/tc_flower_police.py        | 823 ++++++++++++++++++
+ .../selftests/drivers/net/lib/py/load.py      |  49 +-
+ 5 files changed, 864 insertions(+), 15 deletions(-)
+ create mode 100755 tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+
+
+base-commit: a53bed0517b24acc34c90244e81c675f9afa6056
+-- 
+2.53.1-Meta
+
