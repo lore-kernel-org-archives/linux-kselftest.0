@@ -1,82 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376822;
-	b=xbvRMysqtafGVnh14MjPm7JkcAcjgtI33TqOTGgpTLerkIVUjuwi7p4GLEiT0PM/WyG0
-	 /1waPxnc+8/doPaz5v3VaaC2QZ6UVOmB2Qk8Hil8KgWuboLuI658SQi/wDtMlE78YQkzU
-	 R8/cnyYodRHGCOUOXJOsnSKcyLmxLKZgMbWiK/69LRHkjtVBknZrwvOzlR979YL9f8B3w
-	 1KSKTFKzmsU1xr0gocgnGnjyjdLucxGkqB3i9HnnG/MKDLofYXDPEJljXkKGGRWD3ivvk
-	 UewRGf861inPAcRAS9PLEWEKHFRf40TGipI56besNb0lm4YYeHen9fQDg9I1B9LqXPQ==
+	t=1797376877;
+	b=I7Fd3ESL0ur1FvHNeq0Py/59elJ7ZqU33J0JjeKTz+jAV2wcz5BzTwuMtK08bMX1UFOW
+	 kdjSJMhYREMJACbhZKeacHr1t62DCZ6btLEYrxc03K9VSFwyKb8wqgd2pccoYGnpp6PDN
+	 q0BZXjaMVBkGaMwExfcLdIvIFNlDnyDVcfuZtpV8pXh0+1vtu9geDLfL+Jbd+fBrfiS9V
+	 ToAU3K30rj7ABHeE+zHjvBb5WzOk6hDtK4xrrd8eA/xucXMKQ3b8iD9axBIuT4o/5J2lU
+	 TmmVDuCTy/lxwjO44ZbbS0MmFTU1yREnHKgXyCh0P05UkSiVpH+UKSSIHYQvCBrIRdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376822;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version;
-	bh=GfPKEdzAVTSZ2pQ2PDVBdCuElRk6a4U4F8l5jiDYtd4=;
-	b=HjI9gyXOgC1+nLdOlsEZ6sIRT30spHk0ac314bdj5ghNxWoyscQ3GBShpUb11YSscXU9
-	 ZKDF0DF0VPpvtQvpvlE99lvVkC2/7pByammckATUQqyME91tOlxRWXQyStf2U76/NXV3v
-	 Ws5s2Z9H2fdM7S6c2ijPbDKztVPHWoROPqwEcloT7rE0Mudr6/9QNq4jQDTSFeFG35yqU
-	 +a7sNR5fnsVhICdrdZvgl92wLofLPrAckU/6N9z1to5ATmPdiG8c7yDLllfTIO4AiT6Xs
-	 YtUSAP4LTUee6LojFnBMTgasrdjMTW7GVJDf8W8qZzm98wjfHreGdu4J9tm/DMi8skg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376877;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=fBQ4NlHXy4b0/a9Xd4soXCbykygUWX2FjUSiMBjNv3Q=;
+	b=wgul3uYF4xZMrwxga3oILGsnVR6/Ue6bnSQYEC8recKrQbnDARIx/2NvDc8q2XpVl31p
+	 Q27OA8neMBd1NDaqo5yuhmuxooxgEOvdgQ+s5Co9vtm3ggPMllOPB2j6kIG2da/aLq7jp
+	 Ut47cBmzxT4c8F6/WevmB+7JguPen5M8ut0nZ8jK/tcYcjpd/eIUSKiJcVQDb9KMpNxXg
+	 w3JZH8eiP8is/0XF+X0eQGi6uGsEUts4a70sDlNFaB1Gek9I2C83N1nhLJUgY1oiHDMwH
+	 40cwae6J77yF9I3Zlna4YVHOq1p2gyAOU34Zj/KhC2YPtEyFdx4CAEHk23XAAbLViDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=NyZho+Gk;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dmarc=none header.from=queasysnail.net;
+	spf=pass smtp.mailfrom=queasysnail.net;
+	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=yNM90Yf9;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Iqm4dT4e;
+	arc=none smtp.remote-ip=103.168.172.153
+Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDBA6606A31D;
-	Tue, 15 Dec 2026 23:20:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDBA6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECFEF606A31D
+	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 23:21:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECFEF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=NyZho+Gk
-Received: from pps.filterd (m0089730.ppops.net [127.0.0.1])
-	by m0089730.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BFLFwKJ1553849;
-	Tue, 15 Dec 2026 15:20:10 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=GfPKEdzAVTS
-	Z2pQ2PDVBdCuElRk6a4U4F8l5jiDYtd4=; b=NyZho+GkREYsXaSOgvrjAzEUD2m
-	0h86cWcVFaTAZXFRXeGBJP0DDEY5kaPEaJeEdEJ4ppiEqlKSa9j97/RO+WflC67g
-	W08OMZVsBHnud7Ohj8zdmr13gYQMNjiuw4hXgcz+YGNlJ1eJCb9luVjaqNvZ3/bP
-	JLQZ6pp5YkPCDe9676kCdMUuRB+Ki/to80h8OGAcg6AF3xZEt3Lrrbv456uJWC4m
-	+WGiAH3ZI0fvmlrWF59Q9s/rXuj5oZkxct4u2ZSft/TAe5vqHZFlyX4D9mGnj0b1
-	bIFPMT7vnMa3pn4nVVUePWWGPJDFrBC5ncmG0UIGdF16BMWOGL1U6BHDn7A==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by m0089730.ppops.net (PPS) with ESMTPS id 4jk44t5980-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Tue, 15 Dec 2026 15:20:10 -0800 (PST)
-Received: from localhost (2620:10d:c085:208::f) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Tue, 15 Dec
- 2026 23:20:09 +0000
-Date: Tue, 15 Dec 2026 15:20:08 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Willem de Bruijn
-	<willemb@google.com>,
-        Simon Horman <horms@kernel.org>,
-        "Michael S. Tsirkin"
-	<mst@redhat.com>, Shuah Khan <shuah@kernel.org>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH net 1/4] vsock: allow SEQPACKET for local-mode same-ns
- loopback
-Message-ID: <ayHLKFgvK9Ibhh8v@devvm29614.prn0.facebook.com>
-References: <20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co>
- <20261215-vsock-ns-loopback-seqpack-v1-1-c9a98e4aeb34@rbox.co>
+	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=yNM90Yf9;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Iqm4dT4e
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 26E3714001EF
+	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 18:21:16 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 18:21:16 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm2; t=1797376875; x=
+	1797463275; bh=fBQ4NlHXy4b0/a9Xd4soXCbykygUWX2FjUSiMBjNv3Q=; b=y
+	NM90Yf9y8NJa0GJwc9M6l34OHCaE7ReSS2VdAh7caSkvElXcm19y2AKH0YIa8ymH
+	eGXiHygxR3STr68nVmDIuoBmZuBTwSi/59BBqtrHU53Nj4cW46D9SIzwrGC6F3Xz
+	RbghRy6iicuihAxCn7a4UUBDipMm74rGHbOkfOGXkkGI2KOawtGyv3OW+RV2pGTa
+	u/4FHV6ZEGCSKWaKQbv5LEBUeC4EluuZEYRSLmTWrbKXIcHydPu6HgDtQi1QJnnq
+	ecNulRPmrxVNnLIHMf2H5TKvI44wvK2SyOJ+uXPUuD/WLliFy3aMAozcdnSH/Jyv
+	UmavSawhkIi1NEN7D1tCQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797376875; x=1797463275; bh=fBQ4NlHXy4b0/a9Xd4soXCbykygUWX2FjUS
+	iMBjNv3Q=; b=Iqm4dT4eduECD5yoIyH0Kp9bWfgVL35CWSkjLryyBfARJDuL12R
+	vor7wFJ746sVtrelKRyok1m4u1YDTpxxx0ebalMMHABggKqWiGEVxW1AbT8q31mw
+	P4tTyqRNROBSwF+MVSbo4x+243+X7JV5ANy585hQvGQTEmg+PQTkFYlYImiAvP32
+	KxvNWvIAzhe06GVhm/a3e4oPnJ9441iZ5spd8Xnea7tIB1M83atvYjuLntByjjcg
+	fSh9m3uoQjJ8O3qkjhKrLIEEJliB7f8im6s6SvRFVhXOwZMjv6J4yw0OUzUOUVOv
+	TkE9WW5uRVsZP7vFpQo/7mPWYTF9BLzQDtQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=queasysnail.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797376875; d=queasysnail.net;
+	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
+	rt=PGxpbnV4LWtzZWxmdGVzdEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:U4xb+ez2ir6UgLhcg/1ykWb4O2B8v9s7Uv17nisfAq97mgT
+	nl2vFxBQeqR+N0uZf93Auyy8sGY36F64XbzYKdicyUl7Zm4Ew2m+z39uYlA4OPG+
+	lZnE2hVLH0HRQhT5KvYtbyBqk5oNA7r9oQS8qu0LxLD3iHti0CWfFH8l6j7/WyBX
+	V7MUIAoJYRmtj6oz3YZsCEWel3aGJmCEhy4eLqQcnHPFaaHcef4baqunbP4mJac+
+	zyVAiXQA3mcbPUeehf1sHqEr1CEyFaMQH/2tvRpvJppx0l0RwhD/+B23gdennnJw
+	jrTQYtK9Qw6rzG+LpOJZrfq80+8dsb1vSNFiMtA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:z7yK0XbV8ByAHyKcQZab9lWkxUxhkf6PVMbso7Wd+ok=:+TY8ahejE/tU13nMfKSz1JebZXm151DFA0XQJt2sDak=;
+X-ME-Sender: <xms:asshawjOMy66ItUEpOIWfJQkKRqmrxMUBb0d28-AYiiFF3iCuUzA8A>
+    <xme:assha59nwlJBYIPviOc4XB7oFp7DNQKUsY8zoEG1ushRB8yfndqC7poPzNwRkznMl
+    ixYpO94YdK5vNPRtT5jlLG-Jm2P3lXNuSQpWe1Yd9DI52xrAgtEgfbv>
+X-ME-Received: <xmr:assha4b-Hy2PR2TC-ItHVeTZ9eRygMimr4_o45UuV7ohNlRR1wdgyrdf44o>
+X-ME-Proxy-Cause: dmFkZTGAj/wGb5+K8JXoCrUJJtrKojdzlLsgVSmmLq5viG36B7LWoIc2MRGvDtEZnbqWEV
+    NvgG2Lzw4CSgRjg2pJjrOsBJzaxvrpucSHARZfNg/zRgfaxmQzsX+hAAYVdlio20sJpyxN
+    y/pvIKGqWMkFsctjBru11mgV/4xtQdVhz2cdZMRYc6rwMTfIePaeOb2kfKtrqHZt4ljrUW
+    HndAHsWW/jcI/1tqsQnkbwxkWsNFaUgc6pFttIYy+uYFL1eHe64bqOcG0Njyg8n79zdNLD
+    qLakDzQbo2mQywmAlMc3VEmwJMSx3m4rH8NxcLzRZK0PNGF8GN9C+QIyrJDQQ01sAdH0Hy
+    cg9RjVpmQ82tjo5TzyMdyl8bcCSOlpAm8aU9QjrWpRo6673xy8BStXCv97pirwEMLFLQIw
+    +P7duCQJEhyeXCxTluXN9DciQW4JvxuQyCecQw6ViaqDKOKR9GxqUJHQT5Rx4D1iZQizvq
+    I5OhtYRyp+R0EX+h2RdGMcCYDYGaEiJMNeJ3b8BCoSsvvCDlNTCKIZ2sQ+HLNtkzD2qCeO
+    T1r39NKg0FM2Buzseagazkaug4z2rJJBjLILatEFwixmUGA9RhQpZuBxZAA4gyevonWkGd
+    slbPCccKyOCTaAkMrbXCeG/ER2dekuHubuf+lj3nLani7rKHp4oIjd9j4itA
+X-ME-Proxy: <xmx:assha_uMVXrNmYoQL8vQHzzCRZ6folNZiQ7pgVTBYzBg3v_0apJOkg>
+    <xmx:assha0krcE4Osh80XEEtKn-QhodE6-liy2EzGNEfqcWqjSRT4qAapg>
+    <xmx:assha_zCNqufjG6TV9pwwQEc6rW6kdRA84hB48D-CdZmbIXB3uGWxg>
+    <xmx:assha4wJsSSSE-PiHXvT26rzmpdda2vm_sxsjxCHJVufeCcTwnoZYw>
+    <xmx:a8sha-UEXhPcrZoEWN3SGcokK7tYRx6C94ViJdh1nEtZCWmOpbcDZ-7Z>
+Feedback-ID: i934648bf:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 18:21:14 -0500 (EST)
+Date: Wed, 16 Dec 2026 00:21:12 +0100
+From: Sabrina Dubroca <sd@queasysnail.net>
+To: Ralf Lici <ralf@mandelbit.com>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>, netdev@vger.kernel.org,
+	ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Antonio Quartulli <antonio@mandelbit.com>
+Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when
+ policies are removed
+Message-ID: <ayHLaDK1OWAzQZt1@krikkit>
+References: <cover.1796810617.git.ralf@mandelbit.com>
+ <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
+ <ayFWqb2CbFa7azzv@krikkit>
+ <20261215163012.1029849-1-ralf@mandelbit.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -86,60 +135,31 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-1-c9a98e4aeb34@rbox.co>
-X-Proofpoint-GUID: Qt4YE6kvUCEVo7_zpH2HKC3n-jOCVlnF
-X-Authority-Analysis: v=2.4 cv=F/TC5ahN c=1 sm=1 tr=0 ts=6b21cb2a cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=855S8uPTkML1Oy45N9_h:22 a=VabnemYjAAAA:8
- a=Eecg3RVMHG1F_sEf8XsA:9 a=CjuIK1q_8ugA:10 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5MiBTYWx0ZWRfX+jId0FpSAbLP
- 0nx1QA15xylnT0uEwzyOj7ByXU+35Wg1RYch5zwhEb5GiuP0xQfHPjtX2bD8Jg38OdHnM0MdgFC
- oYOwlTF6QWHadLvrxwoFCM0xT7VIlvfvCfDIW92rEULo3Ycsvrdqxe1nYP+OAdUXjaaUdxn37ye
- 17OcdoXyv6NuHfarYXBfQxMvXyX6L4+iUKUCgDSlVt3ffXl5uorvDLsfNUPGQBxiOncTbpFMvJY
- Usb4pCfC1knK7zq+dMDlNfZGokKfLtO4nTEWVvtJmhDFZjlEfJcsmkLP0/1t4qECnl9oPsjyB3v
- xvuZT0CJtoeSudmj9M6gWER1G4hQFx1TAQa1q9welYQj96ERe0CqscTSHy6VK/k5IaVULLUA/q4
- RRr58yAIt2+3FnS/DeNRSIKCnPw555iYuuZOUDFH3rKurTek+jMC4IvWGFc8WRN8jx0pjLLm5sg
- 9wJjYiyqqaBDPR07J4Q==
-X-Proofpoint-ORIG-GUID: Qt4YE6kvUCEVo7_zpH2HKC3n-jOCVlnF
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5MiBTYWx0ZWRfX2Qo8Bt/VUOTw
- B74T648zczXqnIkS5qWcin6f89iUSiNKQZASR7lvD2JQIGhC79vD2AXixMlIe+LWs0ccbQVqxd3
- GvSFQR2zY+xfGSkXsNYRok531m4howA=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
+In-Reply-To: <20261215163012.1029849-1-ralf@mandelbit.com>
 
-On Tue, Dec 15, 2026 at 04:58:48PM +0100, Michal Luczaj wrote:
-> Since virtio transports ns support was added, SEQPACKET socks (unlike
-> STREAM ones) have only been allowed in global mode; local-mode same-ns case
-> was broken. Flip the enable switch for SEQPACKET. The actual ns-to-ns
-> validity is checked in vsock_net_check_mode().
+2026-12-15, 17:30:10 +0100, Ralf Lici wrote:
+> So for v5 my plan is: __xfrm_policy_unlink itself advances the
+> generation when it unlinks an output policy, as only output policies
+> decide which routes get cached. The IPv4 bump is a plain atomic
+> increment, so it stays inline, and the IPv6 one always goes through the
+> work item, which can be queued under the policy lock and from the timer.
+> Insert does the same for the policy it links. The callers in process
+> context then flush the work after dropping the lock, so that IPv6 routes
+> are still invalidated by the time they return.
 > 
-> Fixes: a69686327e42 ("vsock: add netns support to virtio transports")
-> Suggested-by: Bobby Eshleman <bobbyeshleman@meta.com>
-> Signed-off-by: Michal Luczaj <mhal@rbox.co>
-> ---
->  net/vmw_vsock/vsock_loopback.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> Nicolas, with that, there is nothing left for a caller to choose, so I'd
+> rather not add the bool. A caller that forgets to flush the work only
+> delays the invalidation until the work runs, as for the timer, instead
+> of losing it. I'll state this in the __xfrm_policy_unlink's kdoc.
 > 
-> diff --git a/net/vmw_vsock/vsock_loopback.c b/net/vmw_vsock/vsock_loopback.c
-> index 8068d1b6e851..f66dcfd6a313 100644
-> --- a/net/vmw_vsock/vsock_loopback.c
-> +++ b/net/vmw_vsock/vsock_loopback.c
-> @@ -117,7 +117,7 @@ static struct virtio_transport loopback_transport = {
->  static bool
->  vsock_loopback_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
->  {
-> -	return vsock_net_mode_global(vsk);
-> +	return true;
->  }
->  
->  static void vsock_loopback_work(struct work_struct *work)
-> 
-> -- 
-> 2.56.1
-> 
+> This also keeps the FIB walk out of xfrm_policy_lock, as Sashiko
+> suggested on this version.
 
-Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
+Ok, I think this could make sense. But please write the commit message
+in a much clearer way, it took me a while to parse this (also the
+commit message for v4).
+
+-- 
+Sabrina
