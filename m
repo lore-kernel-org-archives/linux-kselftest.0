@@ -1,59 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343107;
-	b=2HBq079t+jNvhlbOYWm1/SOpOi/AYnGFU0ilaVbOliuIC9E+5sJ9/MVpPObaRA1xT6eD
-	 MUNNBOKMqQeM8J8/OQDWtsft0nvSRlbHdIcd2ugvTadvZVOTGqxx1IO7poxI6AukmF7We
-	 TyHF0Fc1Kk7EVKvZFlW5WYchJ8UVQ6XQ9lg9UKII4K6SCAsYSgybzmqcc9iqP5qnwVQCA
-	 CPKl6+/RE13VA0GM8oZ+L9cJPYLjWHzDJpPasAo0ZLAutpP3lQ/xhSJFUyxZ2J93491RB
-	 mNLVMOi/rQbzQZANZgtrTvsJwgT3PVMLBFh5+O3jFK4p9r+McdU6n8rj+CmlZkvoXPQ==
+	t=1797344726;
+	b=b9B4RJNtBHA7jUAgXHS9W+2gtDlje56AmEku8mwfhMRDySGGnXy8YAhiaCivVUVCxc6W
+	 0ll5uyIn4agEQYeeg45QYtmBLhpBRM09oGQr4f8KFvXurFfW/QK49SUvNa+bWxkMA3vtI
+	 L88DW7mN6/6zznH0VO0u14zPRxV26CKmqOIr6wmxAs5eP8HKpoNPIyGAilcJF9j3VrwT4
+	 kdhcl8mfSYspMzGspfOvBEIpMg5kfR5F23CU89LDFS8PEScrQhgAgGCrTI9+Z6t4ioU70
+	 LzoykeLMaY2gzjXTNoSea9IJWDt+ChfSr+ly+7oFqEUf5TjaRVmTtdoHZa5OWAJcwCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343107;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=YkeCfyeSTYno4kH4dVWMtUy1kDjsMOEKMwjsS1iazNM=;
-	b=d++n67VC5ESObVQP4CCMqY4BNtetTFeQL3VcUYKrSWWNY3l5Cjgcpt+664KwwEWwq325
-	 EJnRTq/elZ8GTH+HUuTAM+3SCL6Uy8ngrMKAnegrP+tQ5pBw5iAa0wA309jeq23k4URdN
-	 8IQM2zODoPxPfYv49eINxVjTEgdqnmwaIH+ahtPZo0ADpf9nVMqvraxYzCNxhZTc3NpWg
-	 0bbnJsN4FUP2a2Pdb9zeCSt2PrR7KZiN+xM5Qoy9BkgY1B2jTlH9XOUCueCXR3HdHOsGe
-	 Oq+R22NOLyTgEOWdZ4idKuChln0qQYvFMfaID/TZ/7DItxxggDDA7PFwWRbS2CxYq8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344726;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mTRbeW6mgerv4AKRvBWmVxp0RZtlX7EEfQGFTMQA7iY=;
+	b=4N6Yx3lvHNUux3SDq5qfn6UKQkDp/GQN5crPQWF4EocMNwAkYjlQIdAtoQBf/1IrqaNY
+	 UD00DzdxdSf90wWqQsuio0T1Bje14XRoCeSKJH24hETZ9sm90/7p7lBDEOUgcAkQp7r1X
+	 ic4/pZ+rp7BWlOoggXJNkHEc34PzmFWJFa7jWiJXYUg2EJ8faTI5uAPOFeMNTLgdXNNP/
+	 DM0emLTncbmluBB7g4+E6aM8cefOC9SLKFcwBvJvOHyZJS6ARl/lvFFjlpWzpFgLekyb6
+	 10bA+9ApSCK8GoldPDktAYnKmJhCcxsAF2eCaPyUV8Pyos15p4CnGdWNNAGqBhU5AEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qemYNoxb;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ZoCNBYqx;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E95606A33E
-	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 13:58:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46E95606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93459606A31D
+	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 14:25:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93459606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qemYNoxb
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id EAF834E419C9;
-	Tue, 15 Dec 2026 13:58:25 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B713560080;
-	Tue, 15 Dec 2026 13:58:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C4D89103C1BF7;
-	Tue, 15 Dec 2026 14:58:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797343104; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=YkeCfyeSTYno4kH4dVWMtUy1kDjsMOEKMwjsS1iazNM=;
-	b=qemYNoxbVhnSK162UR8mmvqgihKn1jDVmF7uuHfXKIFsDAbsJQdi3h6/Kzt+QDMRjtAJZr
-	M9I9UnYfdUH3jaaHuZYON58mFuV8fJ2rAO9Ia4o+DHXohLLjbtcDR60ww/dPqpvXuCfUUQ
-	9MMqYMyHktSOG8Ps5yaZsZU01iFY0orlWopcMzyp+P5ruGdqVVfrdTJh/NoxHKq+Y/eTzE
-	6+pfLTa8YVcMkExRyiPV+ctzIJgTMJ15/U+qPe2yhlHAX5h4b+xDA6fFsXMhoVKMjh2+tm
-	J5cAj0Vrxte+DZwzocMOUF4Xkiu05PwFkVPfj+bOPy9enOs4uyNzOHrpf8ldzg==
-From: =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
-Date: Tue, 15 Dec 2026 14:57:58 +0100
-Subject: [PATCH bpf-next 6/6] samples/bpf: drop sampleip example
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ZoCNBYqx
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so544229f8f.0
+        for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 06:25:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797344724; x=1797949524; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mTRbeW6mgerv4AKRvBWmVxp0RZtlX7EEfQGFTMQA7iY=;
+        b=ZoCNBYqxWMPpl1X03h4hsy4yYQVp0lCJj02EnSRvtgybBvPm2OMTM5JjMyRwCHcY3c
+         m8CeGdSyhpA1WTDWmNtOQI7r45+kt5gqMnCLceqeyTdGI+WjLJPZjvbMN+mQhfI5TsZd
+         S0dKWLywq/i65O+eyjoMMKiM13nwzOOdIyHzqWnhKZekn5iZuhSaLoWti2PSP9Nx3L+3
+         mmO2g+cMTlEN64ELV2/JOcquf6TqJMQ95aja/Nw6k/nzulK27diQhRCfwVxPZq68gyEk
+         BMzYQNn5llHZ0vvuJA7IF9OePxJL0B+YvHfMRuFtnfS6ZEi9rlkwui17Z/CIMztwNM4f
+         c+dQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797344724; x=1797949524;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mTRbeW6mgerv4AKRvBWmVxp0RZtlX7EEfQGFTMQA7iY=;
+        b=EUuDw8i1ssXFPbvBrgvX9exlV+AcrN6StlbFaTLYet1Vpx7nZyoVsqzZzoLEzruSwh
+         X2oaKM+hLSuathKH+r4BYJhFDKugdLZBs0KHCC73jeM4ON1h0r+tYamDvN8OOJUGscF1
+         ohNLiJymIfEXClBXZ1nipZgZNTKzmG314YsQcdexjBUa3ZfF6cpuNKhZtOy7pxQVfJZ5
+         Yab0wcrzi2LCXH/AnnIeqR12pKFByaXilhZOCTwXUNO3TMsS6/A0XpyeRAkVgVFbCYNI
+         kkNWRc53infHAOLKxxnUbHrimTQJqxVGKFONaoN3g8cjKVSGVX3O5Gs0vAfD/gW41mdK
+         vbJA==
+X-Forwarded-Encrypted: i=1; AL+hErHacVV7MjnwXo/QlWMX2r7xIELlM7GNV7GnClt6CbFAIGbD2BRnvcKsw6CQOiAcKiCyZV+XZBbQllwzlyuYoVA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFG4n5QTm4OSeeVRyi1mu9I1+G2k76TgE7tzERbOoAu200GUpyv
+	Yv9L1nMLCTqqr3Wek6IgVjod1zZhxPODA5of/bLFvXsh2m1A3nrLyYh8dWL0sXh8yUU=
+X-Gm-Gg: AZFdTZfS1VXRnJ208hRAtid6AyYF1cJTD0cAFno4+etFPRfVTZlnkw3dh+ucjbZDbow
+	cEFt5/R/s/ABrks/JYVR0SRXFuSqeEvic8scx7Ndf3do0M4ww2MoIkH0cPO5ab/OcBf/oRXYjUS
+	sDypEuSp9DaopvuyzE55FMohCKuLb2cupXUBJB+qzziuXjlKq2QR2HL8w4sgrzNMdZNw3AeoEFf
+	ZRAYTKGV952RG3ncuPWnV6bmPgKblp1Yi77KpyZpIGX39bGq7sdPPU1s5Q57orrBGrmD6ftsgf2
+	OZ203bZS7nG/rKDaM8PQqGWX+3EGg/kZZobMuQNQCoTLSHD/CrG/zKc4D3Pzg4vl6p4V3FiCUa0
+	oUdMitwggfnPXD1gRkOJiwoYzSKmwWSRbtSne9+vAxj5LYTybeALWebkE2rN5xKiXgIZmxeBa5W
+	hkiylk5jH02o6XfLI4SINj4NQONoey6m+skumkDPkTU067oEPmcE1f3iqLfKcOoBrrZqQDr1emC
+	s+JFwUFOzfqiZFL5+qpR4nDvpg+6yyzxun1MJyMAMNw732h0jYiinGNuSxCXCMzj7JGff/lNUOF
+	UgIpwQ7U13Xx34GLGo2k0m495r2WU5+2pjoqfB6oGQ3SJu9NLbAcclqAnw==
+X-Received: by 2002:a05:6000:40cd:b0:4df:5f43:cdec with SMTP id ffacd0b85a97d-4e5590ce6camr16553687f8f.55.1797344723890;
+        Tue, 15 Dec 2026 06:25:23 -0800 (PST)
+Received: from localhost.localdomain ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f2952fcsm3831971f8f.49.2026.12.15.06.25.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 06:25:23 -0800 (PST)
+From: Petr Pavlu <petr.pavlu@suse.com>
+To: Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Shuah Khan <shuah@kernel.org>
+Cc: Aaron Tomlin <atomlin@atomlin.com>,
+	linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH] selftests: kmod: Remove the kmod binary and version checks
+Date: Tue, 15 Dec 2026 15:24:46 +0100
+Message-ID: <20261215142518.11252-1-petr.pavlu@suse.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -63,371 +100,62 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261215-clean_bpf_samples-v1-6-2095cdeda6a4@bootlin.com>
-References: <20261215-clean_bpf_samples-v1-0-2095cdeda6a4@bootlin.com>
-In-Reply-To: <20261215-clean_bpf_samples-v1-0-2095cdeda6a4@bootlin.com>
-To: Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
- Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, 
- "Daniel T. Lee" <danieltimlee@gmail.com>, Shuah Khan <shuah@kernel.org>
-Cc: ebpf@linuxfoundation.org, 
- Bastien Curutchet <bastien.curutchet@bootlin.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, bpf@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
 
-The sampleip sample shows how to attach a perf_event program and to
-profile functions. The sample behavior is already covered by
-selftests:
-- the perf_event_stackmap already involves an perf_event program
-- PT_REGS_IP is used in a few selftests (test_perf_skip, bpf_iter_tasks,
-  rc_read_lock)
-- the map manipulation isn't really specific to perf
+The kmod selftest checks that the kmod utility is present and that its
+version is 20 or higher. The version is parsed using
+"kmod --version | awk '{print $3}'". However, "kmod --version" prints two
+lines: the kmod version and a list of compiled-in features. Because awk
+prints the third field of every line, the result also includes a spurious
+feature if more than two are reported. The version comparison then fails
+with:
 
-As the sample features are already covered by selftests, drop it.
+  ./kmod.sh: line 119: [[: 34.4
+  +ZLIB: arithmetic syntax error: invalid arithmetic operator (error token is ".4
+  +ZLIB")
 
-Signed-off-by: Alexis Lothoré (eBPF Foundation) <alexis.lothore@bootlin.com>
+The version parsing could be easily fixed, but kmod 20 was released back in
+2015, so the check is no longer very useful. Checking for the kmod binary
+itself is then unnecessary as well because the test only invokes modprobe.
+Therefore, remove both checks.
+
+Signed-off-by: Petr Pavlu <petr.pavlu@suse.com>
 ---
- samples/bpf/.gitignore      |   1 -
- samples/bpf/Makefile        |   3 -
- samples/bpf/sampleip_kern.c |  38 -------
- samples/bpf/sampleip_user.c | 234 --------------------------------------------
- 4 files changed, 276 deletions(-)
+ tools/testing/selftests/kmod/kmod.sh | 19 -------------------
+ 1 file changed, 19 deletions(-)
 
-diff --git a/samples/bpf/.gitignore b/samples/bpf/.gitignore
-index aff7715a981f..298124e90c04 100644
---- a/samples/bpf/.gitignore
-+++ b/samples/bpf/.gitignore
-@@ -8,7 +8,6 @@ lwt_len_hist
- map_perf_test
- offwaketime
- per_socket_stats_example
--sampleip
- sock_example
- sockex1
- sockex2
-diff --git a/samples/bpf/Makefile b/samples/bpf/Makefile
-index 0111b98080e7..314026493e8c 100644
---- a/samples/bpf/Makefile
-+++ b/samples/bpf/Makefile
-@@ -22,7 +22,6 @@ tprogs-y += offwaketime
- tprogs-y += spintest
- tprogs-y += map_perf_test
- tprogs-y += xdp_router_ipv4
--tprogs-y += sampleip
- tprogs-y += tc_l2_redirect
- tprogs-y += lwt_len_hist
- tprogs-y += xdp_tx_iptunnel
-@@ -60,7 +59,6 @@ lathist-objs := lathist_user.o
- offwaketime-objs := offwaketime_user.o $(TRACE_HELPERS)
- spintest-objs := spintest_user.o $(TRACE_HELPERS)
- map_perf_test-objs := map_perf_test_user.o
--sampleip-objs := sampleip_user.o $(TRACE_HELPERS)
- tc_l2_redirect-objs := tc_l2_redirect_user.o
- lwt_len_hist-objs := lwt_len_hist_user.o
- xdp_tx_iptunnel-objs := xdp_tx_iptunnel_user.o
-@@ -93,7 +91,6 @@ always-y += offwaketime.bpf.o
- always-y += spintest.bpf.o
- always-y += map_perf_test.bpf.o
- always-y += parse_varlen.o parse_simple.o parse_ldabs.o
--always-y += sampleip_kern.o
- always-y += lwt_len_hist.bpf.o
- always-y += xdp_tx_iptunnel_kern.o
- always-y += test_map_in_map.bpf.o
-diff --git a/samples/bpf/sampleip_kern.c b/samples/bpf/sampleip_kern.c
-deleted file mode 100644
-index a3f8a3998e0a..000000000000
---- a/samples/bpf/sampleip_kern.c
-+++ /dev/null
-@@ -1,38 +0,0 @@
--/* Copyright 2016 Netflix, Inc.
-- *
-- * This program is free software; you can redistribute it and/or
-- * modify it under the terms of version 2 of the GNU General Public
-- * License as published by the Free Software Foundation.
-- */
--#include <linux/ptrace.h>
--#include <uapi/linux/bpf.h>
--#include <uapi/linux/bpf_perf_event.h>
--#include <bpf/bpf_helpers.h>
--#include <bpf/bpf_tracing.h>
+diff --git a/tools/testing/selftests/kmod/kmod.sh b/tools/testing/selftests/kmod/kmod.sh
+index 7189715d7960..77b6b1ce14a2 100755
+--- a/tools/testing/selftests/kmod/kmod.sh
++++ b/tools/testing/selftests/kmod/kmod.sh
+@@ -104,25 +104,6 @@ test_reqs()
+ 		exit $ksft_skip
+ 	fi
+ 
+-	if ! which kmod 2> /dev/null > /dev/null; then
+-		echo "$0: You need kmod installed" >&2
+-		exit $ksft_skip
+-	fi
 -
--#define MAX_IPS		8192
+-	# kmod 19 has a bad bug where it returns 0 when modprobe
+-	# gets called *even* if the module was not loaded due to
+-	# some bad heuristics. For details see:
+-	#
+-	# A work around is possible in-kernel but its rather
+-	# complex.
+-	KMOD_VERSION=$(kmod --version | awk '{print $3}')
+-	if [[ $KMOD_VERSION  -le 19 ]]; then
+-		echo "$0: You need at least kmod 20" >&2
+-		echo "kmod <= 19 is buggy, for details see:" >&2
+-		echo "https://git.kernel.org/cgit/utils/kernel/kmod/kmod.git/commit/libkmod/libkmod-module.c?id=fd44a98ae2eb5eb32161088954ab21e58e19dfc4" >&2
+-		exit $ksft_skip
+-	fi
 -
--struct {
--	__uint(type, BPF_MAP_TYPE_HASH);
--	__type(key, u64);
--	__type(value, u32);
--	__uint(max_entries, MAX_IPS);
--} ip_map SEC(".maps");
--
--SEC("perf_event")
--int do_sample(struct bpf_perf_event_data *ctx)
--{
--	u64 ip;
--	u32 *value, init_val = 1;
--
--	ip = PT_REGS_IP(&ctx->regs);
--	value = bpf_map_lookup_elem(&ip_map, &ip);
--	if (value)
--		*value += 1;
--	else
--		/* E2BIG not tested for this example only */
--		bpf_map_update_elem(&ip_map, &ip, &init_val, BPF_NOEXIST);
--
--	return 0;
--}
--char _license[] SEC("license") = "GPL";
-diff --git a/samples/bpf/sampleip_user.c b/samples/bpf/sampleip_user.c
-deleted file mode 100644
-index 9283f47844fb..000000000000
---- a/samples/bpf/sampleip_user.c
-+++ /dev/null
-@@ -1,234 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0-only
--/*
-- * sampleip: sample instruction pointer and frequency count in a BPF map.
-- *
-- * Copyright 2016 Netflix, Inc.
-- */
--#include <stdio.h>
--#include <stdlib.h>
--#include <unistd.h>
--#include <errno.h>
--#include <signal.h>
--#include <string.h>
--#include <linux/perf_event.h>
--#include <linux/ptrace.h>
--#include <linux/bpf.h>
--#include <bpf/bpf.h>
--#include <bpf/libbpf.h>
--#include "perf-sys.h"
--#include "trace_helpers.h"
--
--#define DEFAULT_FREQ	99
--#define DEFAULT_SECS	5
--#define MAX_IPS		8192
--
--static int map_fd;
--static int nr_cpus;
--static long _text_addr;
--
--static void usage(void)
--{
--	printf("USAGE: sampleip [-F freq] [duration]\n");
--	printf("       -F freq    # sample frequency (Hertz), default 99\n");
--	printf("       duration   # sampling duration (seconds), default 5\n");
--}
--
--static int sampling_start(int freq, struct bpf_program *prog,
--			  struct bpf_link *links[])
--{
--	int i, pmu_fd;
--
--	struct perf_event_attr pe_sample_attr = {
--		.type = PERF_TYPE_SOFTWARE,
--		.freq = 1,
--		.sample_period = freq,
--		.config = PERF_COUNT_SW_CPU_CLOCK,
--		.inherit = 1,
--	};
--
--	for (i = 0; i < nr_cpus; i++) {
--		pmu_fd = sys_perf_event_open(&pe_sample_attr, -1 /* pid */, i,
--					    -1 /* group_fd */, 0 /* flags */);
--		if (pmu_fd < 0) {
--			fprintf(stderr, "ERROR: Initializing perf sampling\n");
--			return 1;
--		}
--		links[i] = bpf_program__attach_perf_event(prog, pmu_fd);
--		if (libbpf_get_error(links[i])) {
--			fprintf(stderr, "ERROR: Attach perf event\n");
--			links[i] = NULL;
--			close(pmu_fd);
--			return 1;
--		}
--	}
--
--	return 0;
--}
--
--static void sampling_end(struct bpf_link *links[])
--{
--	int i;
--
--	for (i = 0; i < nr_cpus; i++)
--		bpf_link__destroy(links[i]);
--}
--
--struct ipcount {
--	__u64 ip;
--	__u32 count;
--};
--
--/* used for sorting */
--struct ipcount counts[MAX_IPS];
--
--static int count_cmp(const void *p1, const void *p2)
--{
--	return ((struct ipcount *)p1)->count - ((struct ipcount *)p2)->count;
--}
--
--static void print_ip_map(int fd)
--{
--	struct ksym *sym;
--	__u64 key, next_key;
--	__u32 value;
--	int i, max;
--
--	printf("%-19s %-32s %s\n", "ADDR", "KSYM", "COUNT");
--
--	/* fetch IPs and counts */
--	key = 0, i = 0;
--	while (bpf_map_get_next_key(fd, &key, &next_key) == 0) {
--		bpf_map_lookup_elem(fd, &next_key, &value);
--		counts[i].ip = next_key;
--		counts[i++].count = value;
--		key = next_key;
--	}
--	max = i;
--
--	/* sort and print */
--	qsort(counts, max, sizeof(struct ipcount), count_cmp);
--	for (i = 0; i < max; i++) {
--		if (counts[i].ip > _text_addr) {
--			sym = ksym_search(counts[i].ip);
--			if (!sym) {
--				printf("ksym not found. Is kallsyms loaded?\n");
--				continue;
--			}
--
--			printf("0x%-17llx %-32s %u\n", counts[i].ip, sym->name,
--			       counts[i].count);
--		} else {
--			printf("0x%-17llx %-32s %u\n", counts[i].ip, "(user)",
--			       counts[i].count);
--		}
--	}
--
--	if (max == MAX_IPS) {
--		printf("WARNING: IP hash was full (max %d entries); ", max);
--		printf("may have dropped samples\n");
--	}
--}
--
--static void int_exit(int sig)
--{
--	printf("\n");
--	print_ip_map(map_fd);
--	exit(0);
--}
--
--int main(int argc, char **argv)
--{
--	int opt, freq = DEFAULT_FREQ, secs = DEFAULT_SECS, error = 1;
--	struct bpf_object *obj = NULL;
--	struct bpf_program *prog;
--	struct bpf_link **links;
--	char filename[256];
--
--	/* process arguments */
--	while ((opt = getopt(argc, argv, "F:h")) != -1) {
--		switch (opt) {
--		case 'F':
--			freq = atoi(optarg);
--			break;
--		case 'h':
--		default:
--			usage();
--			return 0;
--		}
--	}
--	if (argc - optind == 1)
--		secs = atoi(argv[optind]);
--	if (freq == 0 || secs == 0) {
--		usage();
--		return 1;
--	}
--
--	/* initialize kernel symbol translation */
--	if (load_kallsyms()) {
--		fprintf(stderr, "ERROR: loading /proc/kallsyms\n");
--		return 2;
--	}
--
--	/* used to determine whether the address is kernel space */
--	_text_addr = ksym_get_addr("_text");
--	if (!_text_addr) {
--		fprintf(stderr, "ERROR: no '_text' in /proc/kallsyms\n");
--		return 3;
--	}
--
--	/* create perf FDs for each CPU */
--	nr_cpus = sysconf(_SC_NPROCESSORS_ONLN);
--	links = calloc(nr_cpus, sizeof(struct bpf_link *));
--	if (!links) {
--		fprintf(stderr, "ERROR: malloc of links\n");
--		goto cleanup;
--	}
--
--	snprintf(filename, sizeof(filename), "%s_kern.o", argv[0]);
--	obj = bpf_object__open_file(filename, NULL);
--	if (libbpf_get_error(obj)) {
--		fprintf(stderr, "ERROR: opening BPF object file failed\n");
--		obj = NULL;
--		goto cleanup;
--	}
--
--	prog = bpf_object__find_program_by_name(obj, "do_sample");
--	if (!prog) {
--		fprintf(stderr, "ERROR: finding a prog in obj file failed\n");
--		goto cleanup;
--	}
--
--	/* load BPF program */
--	if (bpf_object__load(obj)) {
--		fprintf(stderr, "ERROR: loading BPF object file failed\n");
--		goto cleanup;
--	}
--
--	map_fd = bpf_object__find_map_fd_by_name(obj, "ip_map");
--	if (map_fd < 0) {
--		fprintf(stderr, "ERROR: finding a map in obj file failed\n");
--		goto cleanup;
--	}
--
--	signal(SIGINT, int_exit);
--	signal(SIGTERM, int_exit);
--
--	/* do sampling */
--	printf("Sampling at %d Hertz for %d seconds. Ctrl-C also ends.\n",
--	       freq, secs);
--	if (sampling_start(freq, prog, links) != 0)
--		goto cleanup;
--
--	sleep(secs);
--	error = 0;
--
--cleanup:
--	sampling_end(links);
--	/* output sample counts */
--	if (!error)
--		print_ip_map(map_fd);
--
--	free(links);
--	bpf_object__close(obj);
--	return error;
--}
+ 	uid=$(id -u)
+ 	if [ $uid -ne 0 ]; then
+ 		echo $msg must be run as root >&2
 
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
 2.56.1
 
