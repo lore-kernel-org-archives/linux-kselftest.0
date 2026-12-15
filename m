@@ -1,101 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797370424;
-	b=w9Auo8PXQLTQEpUD1ettbLLjBVPbdxWWE5AOHj1bZaawLmZCIPVq+Th5D9DVkEY4BGiZ
-	 DGkLEBgMc138FpiKMwjDlhNxto/ZYubTPRQqnQ7Ol7D1Nv+dPBg10oJ2YAqhERnfsdyly
-	 5wThm0HM98LQ3s2nEXZsIxjSK0RYHNBsni4MXDmAW0Ob+chbWjckZGfLhwXHZc42xipCM
-	 3hnjpGRQlfxpc5TlSXke2r7Fpmc57iAfKCR9i5fONpiKaj8PvXyRlkQ5ARGzys1OIi7zg
-	 152rbnfOM7zhNSaU80dqCoZbQY0XAoowOF79hGSTMoXCOgMgjzwIwWydICfJHWpCOiw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797370424;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797374011;
+	b=x2Y8OX84HCt683yQVSnNfDWUwNwdkZArxG/IvkirN878kps60Y9ag6VkMOp2lo0y+hlh
+	 OvNs8qsKxAaK1Q5ViAMojkmBgKQQP8K6jQSp6KTDE3BzCwYahjc0KMIW4rxRcNFkieE2B
+	 qjeK0mdimFnf2t5nPCFaXZVT5oBR4XrBqI/kSJqbXFpfYjQ3tnRCzwUrpZ1JShYbmN79Q
+	 MJeRdgWDEVaLAUKh71p2cTpmcFtxt5i4h75KMaoiRRQKUvXyufU41WCX9Vg3fMcdiuXYi
+	 DFb/lefDZfIU2uZMnczcoWhArLOboVw5+R5RAweLx+86l4nQy+hEBiGqfxGpHJrY4Qg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374011;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=H9jMDX83306j42SfVootr20RMYOBeYj6TbOWtAlKuus=;
-	b=G6fNepcStCASkomxUjiGBnYKlLF5swWrpis4a7A6ze2s825egzxxonXR8J6toyZzyfay
-	 bb7t2HgOHVRJh4Kp8AIs8VsD2fbMaenEH3gs98vuP8G17vG5AA0h5Y2rhHYjmFjPZWz3R
-	 rsSldgY0Wce9wxOMSVAH4j5Eza8p3JHvj0Q72A5CJQjJYdBNY4GKP6+My99CWWpO+ZGA1
-	 QQ60sAXhvyrMuVjMIQpJMFgRNN0Llrq/o/NJLM9pm15LnsZK/xoxooJLrWLnEySpRQ8je
-	 nDS2zAclGJqav7/Sbno9XVCCwASfi5Ai2wuOyEs2QaWk3TAFOe1wRvc1+1HqeWdWMnw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHsWDGtG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=+GNrZmYEMO9Qn7Qfoq57UrQonitLkBxqCEg5QJWotGM=;
+	b=hECSIjPoa1JdrfvetF9OTug3L9m4Noy7H9SvGT6z9VSx0p9S7wGFh/2rMw6pPIBxyEcV
+	 l8RgALp1Rhxn6Mo3bl7vtb6A7wbF0mFEygSWKkYtgbmt/xqmH20kYQhNARHd6Ae7yeJVN
+	 81xNMchA72l4VlLvmoIzwSkFQo8CHQIAjAUs5tap/6ClTsbFOQ6ktOjgkj6es65oX0AW8
+	 vMlh4nTn0eFTAWCBUdgEdASlpWAvYuAn/Nh7kme2XkjDxw1tND0AV2nWfBEVBj9fOYC8b
+	 grs5XIqg0NrNu3zxMZcSVw0tZHdLpqwHtEQgnsloi/7pXqc1ACg2ooUipdFv51NE/uQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M7cpEKP8;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 813E1606A339
-	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 21:33:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 813E1606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A00B606A31D
+	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 22:33:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A00B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHsWDGtG
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-677d35fd1d2so1395717d50.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 13:33:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797370423; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FC15B9sQ25oNNA9/TdOxXJyGvDI9aIaWXP4wUI6euW6wD9Wx8RU1K7ugEjX5FtjVTK
-         zTkzZJ3kXJKpqqNdgiCjbfzO17ipOaOM5ZAWccNFTmdHL/NRfNjinsKGdqYLqcj9RWw0
-         w2lMeLSSB2Llab/3GbWCvFLdohWHcondkbFGononwseJPsl9ZnUs3VZP81woMfrXQwPi
-         ysaymRIAwrgTnq/GC5xy0FuM7efvol6D8yJKMpPds1p9pKbMpCMwU+bht0T+DJZOiOw1
-         aF1pLxGKqhPY9kgzspwCxdgD3Uu52Ol0vMapD49HurqhdCH+GuD5RigS6AdFR/ZkBWZI
-         l87Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=H9jMDX83306j42SfVootr20RMYOBeYj6TbOWtAlKuus=;
-        fh=+o3SBcMqG+cEasbcxdUMw2q7itGmTg4BCdXOdM3IpVo=;
-        b=NHjkwHeWhfKz1WWhE0jFT5JPVBGqypEKmIAJ1KLJ2zUiyTIBmMt+/y6Hj02gm6wFPp
-         P0dwDnxV5WCWfV0eEaTRz+BEY37FTlpjvE0w+MlkvYSNGD4AyrMV6Djx5kKCGlV/KHO3
-         KU65UZwkhN7PYiVGRG+ar8LkWUMWAf9XL3FCXH+x5LIs4/0FUQECxJpJJQFBKootMAlr
-         RRcLnF4Axt5/loQtkNC7rHu2aZIQlt6ZaSr6jb168PYpVuiIqMI/ho9TWIP7VQBF/1BX
-         n861zi99d9192HihlhDG+3/+3JPh845coEFYP4kuxkI0o8ThM8fZGNB499DtI2J/HA2P
-         hBTQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M7cpEKP8
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4b37620eb73so1387897b6e.1
+        for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 14:33:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797370423; x=1797975223; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=H9jMDX83306j42SfVootr20RMYOBeYj6TbOWtAlKuus=;
-        b=tHsWDGtGaYoarE3pV+lPIc8HRc7krSeEyjwrDxxS09dKQjYrAQcDnEwJSWSJgNv6NP
-         0qClRfHNCYqpPrk+wZX+PiSoSlsOMfao2mteQh5aFxAYDI+17E1cZ0k9Mi22uz3OGhot
-         FrMtVK8RBl7d71dCO4/8pRDtsDNcbDxOL3AWD71Ba1825slr6KfrQgKXJow5OBnlQP2+
-         wR5iqiYHKfkQeMVR+uDqwRrylTRbF6Wp+5uSL/BK+9CFO/2yh0LTJXhd2gTpgs8ObBO6
-         nnjzDmJhY77eVeDLrS0x5N3Ialy8Xy4JQu6Q8jtMSAegvjmEoGbGGlwDAu/CrnTHh73a
-         xUDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797370423; x=1797975223;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797374010; x=1797978810; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=H9jMDX83306j42SfVootr20RMYOBeYj6TbOWtAlKuus=;
-        b=NZUXw6duJo5aOCniSC/izuOExf4RMTyxvDn97EnzVOfe1fCvAXrzxJ4Th0zFq/QsMB
-         mbmrcJ+6utJdLXBot6/NxhcfdDEtPOm3wHVkspV/R6w/1y19YGrRCRh8LW8bzwWE779m
-         R6jvsO+EhHSY3BO5Q+uY1+zynXxwEGuCYEQ6a0xjL7ZBKAYR8Y7flYl6UoOgnUzigMDz
-         7L+p7TGAxw8KtxIWC0+Wg1Unx/lDdZMJMxOi8Npm1WWCnIg7d19GU+9DpoyUBQBNmIFK
-         PmC0oDwJ84hPpCjGaa+xy9iT9nEbFU3S6PPqgAYXMUEwteZcgtK5dV38c0yXVlPTcFot
-         MqIA==
-X-Forwarded-Encrypted: i=1; AL+hErE1BX2DGUxa/PWOt5yS7xwKcF3AU0TcNbs6j4XaeW8c1rZtVgkv+L/QRdmwyhJFqJtUSFHkgqR+O22OjfIRY4M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdf+A85Td7JG8uIyv+lwzzbeiE5ETHEdEhhUgV6oxwuEUUtULK
-	LWvkFBBtC0QAjZly/ozGq/sPeO6zN8j+ruDElNtMH5RxSk0Vh6HeUhrsQAhtrly2fmDNnw2+sqX
-	rBML5NPcB3tOT4EudiKmUlgoJ+VBdb4M=
-X-Gm-Gg: AZFdTZfvfzc/WrxlpqA6VlvB1FraPDhqNA1s2PlVUCVm3lxb0GokrUQG1J1Z6t8yfxK
-	u6i6fFFAX7KxXoltXwrw/N0fbSyVvoj7BRO8xiyTh961U40i96YB7O+oSMbDqyaT5oxcshcjpL0
-	ndY6KzmAveH3kYbER9UyggnOnWZuKz0GLi230vKsNM6b6A4ojduO2s5aFxlW30ni10OmSR9F9Ub
-	Gflblawm/jGpVU9o9yi9OuPhqKlvNKArTBiUivM4S+Xx3+ewjx8LAhV2LaSLsXyXkSYyzSLrmhD
-	8hPVMeOibVqcK9myQDy/PVqV1GWuO4L4JaTn6OulSV13Lco1yhh6hlw+F5HOKrbgBu66HCBhEcx
-	6MrCByWfWBaCf8+AQhw3JWMbv9SSQtRt+sp24D5goRCuJXHumSHde50fLbXYxNSvbKFk8O/Tv6S
-	ofMnWmXyC+5y+XjdGU82G/rishcvxWtUQdAiTdduPI/4p8trSfHjIvAyNz4Q==
-X-Received: by 2002:a05:690e:47a1:10b0:680:47e1:3267 with SMTP id
- 956f58d0204a3-680a5c06f5cmr28982d50.107.1797370423257; Tue, 15 Dec 2026
- 13:33:43 -0800 (PST)
+        bh=+GNrZmYEMO9Qn7Qfoq57UrQonitLkBxqCEg5QJWotGM=;
+        b=M7cpEKP85Ip+oHvA8OlsIT/yFFKrhyOwOCQULMq9OzrT0cSuCEe3iFhajpntXd1V19
+         ObmSgw4jv66DQn1gLjt+0KiWWCu+oIAqR5mxmFXVynmUrAJbPbGxeSB+Eq0I9LBegmEI
+         RxRyd2ynWfB18HSw6nmDc8L4LG8C3fkBBlhu5IB7nH+s9RuzlHbEYekmDq5FSyQVnl7j
+         jKLGiZcC/N548lWR+BzrA7kScl4C4wtrp7T1YzbxONDtNn7+8zjO2b2fXy8PBiHHLH5o
+         efGgcy9sedKFK9J6s9sQS4IeU0Pp1x/PgDktsyDDRWSyhAHJ3iBToy436CEW+GofMzUK
+         PvMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797374010; x=1797978810;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+GNrZmYEMO9Qn7Qfoq57UrQonitLkBxqCEg5QJWotGM=;
+        b=MeGfUTMqGPhWVBZ6IMjN/qodwwA7XdRuFLH3pOjCqlFFyJ0qdAWozY16k4BZFf+Dzh
+         QQb0gdHm2AS594e9z5z4Dtkz3skyiyo6WQyi6vJd0SjnBeHiaFh3Bo6sq5UhsHXB+Mwj
+         TKxrfXDnbSbza68P3DxkHMRy46dP3/X0PzbXRmUjkqGmku6snZSE4uXyxSYECVfDvbRY
+         +m71BWNslrKj2aHaOYUVOXh0nTDgdnGyv5JVLsq8BRLaIY+PSvExAsAn9YYKkuf6pd73
+         Xp9n6wCd+4X9B0eyYClBZ9UzrAj7MXLNhNAqHdscdqTJ+5rOKmXgzYseFoBukvNbCP1g
+         S6ig==
+X-Forwarded-Encrypted: i=1; AL+hErELnk3Z+iesQpepg2OVuUOoZjVl+vCYN6Tg8ruNo5GvfZ/hEBwztt/YJ3623C3FDABXhZCKXVkBTaZQqIpZz0Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7hgfOLaZvftG+GnzB77MFKXEn+e10OF4hRTHPr0Enu8qv8v0X
+	5p6uXJyw5ov+fQy2mMuAltK/iynFQame8EyQ1JM6z3DuJtkADuJiTJEfx3aklLYtk5SZclTb+8E
+	NO5b6t94RHD9kjvSr2KYs7cF7ng==
+X-Received: from iloo16-n2.prod.google.com ([2002:a05:6e02:6110:20b0:550:139c:f3a2])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:55d8:10b0:709:f34e:e466 with SMTP id 006d021491bc7-71f6e9ce4admr449846eaf.88.1797374009723;
+ Tue, 15 Dec 2026 14:33:29 -0800 (PST)
+Date: Tue, 15 Dec 2026 22:33:29 +0000
+In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -104,83 +78,35 @@ List-Subscribe: <mailto:linux-kselftest+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261215-tracepoint-batch-v2-0-16398b5669ca@gmail.com>
- <20261215-tracepoint-batch-v2-1-16398b5669ca@gmail.com> <20261215211338.GB2982931@noisy.programming.kicks-ass.net>
-In-Reply-To: <20261215211338.GB2982931@noisy.programming.kicks-ass.net>
-From: jim.cromie@gmail.com
-Date: Tue, 15 Dec 2026 14:33:17 -0700
-X-Gm-Features: Aa3M54rSJBGD4ua4MHJIWrxD3DhiU9kxB1D-Q8yrAdDzQRrosi3jcltEy2rS0bU
-Message-ID: <CAJfuBxzOEL2pfnj4MsgD4FibxSzwq7tPGfqwNkogjvS=FqVWQA@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 1/6] x86/static_call: Add arch_static_call_transform_queue()
- and apply()
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Jason Baron <jbaron@akamai.com>, 
-	Alice Ryhl <aliceryhl@google.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ard Biesheuvel <ardb@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	"H. Peter Anvin" <hpa@zytor.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Shuah Khan <shuah@kernel.org>, 
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
+Mime-Version: 1.0
+References: <20261211182238.2460233-1-coltonlewis@google.com>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261215223329.2819879-1-coltonlewis@google.com>
+Subject: Re: [PATCH v11 00/31] ARM64 PMU Partitioning
+From: Colton Lewis <coltonlewis@google.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+Cc: Colton Lewis <coltonlewis@google.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Russell King <linux@armlinux.org.uk>, 
+	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 2:13=E2=80=AFPM Peter Zijlstra <peterz@infradead.or=
-g> wrote:
->
-> On Tue, Dec 15, 2026 at 11:34:00AM -0700, Jim Cromie via B4 Relay wrote:
-> > From: Jim Cromie <jim.cromie@gmail.com>
-> >
-> > arch_static_call_transform() on x86 patches each trampoline and inline
-> > callsite through smp_text_poke_single(), sending a full set of
-> > cross-CPU text-poke IPIs for every individual site even within a
-> > single static_call_update().
-> >
-> > Expose queued static_call patching hooks mirroring jump_label, while
-> > isolating static_call from jump_label's global text_poke_array:
-> >
-> > 1. Define HAVE_STATIC_CALL_BATCH in arch/x86/include/asm/static_call.h
-> >    and declare arch_static_call_transform_queue() and
-> >    arch_static_call_transform_apply() in include/linux/static_call.h.
-> >
-> > 2. Factor smp_text_poke_array_try_add() and smp_text_poke_array_finish(=
-)
-> >    out of text_poke_array in arch/x86/kernel/alternative.c so callers
-> >    can stage entries in a private struct smp_text_poke_array without
-> >    holding text_mutex between queue and apply, then flush atomically
-> >    under text_mutex.
-> >
-> > 3. Add a batch flag to __static_call_transform() that skips live-text
-> >    memcmp() short-circuiting and queues pokes into sc_poke_array via
-> >    smp_text_poke_array_try_add().
-> >
-> > 4. Implement arch_static_call_transform_queue() (falling back to
-> >    arch_static_call_transform() while SYSTEM_BOOTING) and
-> >    arch_static_call_transform_apply() via smp_text_poke_array_finish()
-> >    under text_mutex.
->
-> I'm a little confused -- probably because its late or something. But why
-> do you need multiple arrays?
+I see Sashiko got a pickiness upgrade. I went through its v11 findings
+and found several real fixes for v12, including FEAT_PMUv3_ICNTR
+isolation, downgraded guest PMUVer trapping, ACPI hotplug cpumask
+handling, perf ctx_time_freeze, dynamic HDFGWTR trapping for untrapped
+PMINTEN/PMCR_EL0 with pending overflows, and hot-path overhead
+reductions. The FGT indirect-access and HPMD warnings are false
+positives, and the emulated PMU HCCD reload item is pre-existing.
 
+I will queue these fixes for v12.
 
-  In v1 both arch_jump_label_transform_queue() (under jump_label_mutex)
-  and arch_static_call_transform_queue() (under static_call_mutex) dropped
-  text_mutex between queue() and apply() while sharing the single global
-  text_poke_array.
-
-  Because cpus_read_lock() is shared, concurrent jump_label and
-  static_call updates can interleave on text_poke_array (e.g. CPU0 flushes
-  on full and drops text_mutex, CPU1 refills all 256 slots before CPU0's
-  BUG_ON(!arch_jump_label_transform_queue(...)) retry), and
-  smp_text_poke_single() can flush an in-progress batch early.
-
-  Keeping sc_poke_array separate avoids holding text_mutex across
-  static_call_batch / static_key_batch (which wrap GFP_KERNEL allocations
-  in static_call_add_module() and dyndbg queries) and avoids changing
-  jump_label's existing queue()/apply() locking.
-
-If you'd prefer a single text_poke_array serialized by holding text_mutex
-(or a batch lock) across the batch instead, I can look at that.
-
-I have a v3 now, fixing sashiko's v2 findings.
+-- Colton
