@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797378119;
-	b=TX9rMXb60pTLfrIbLd1xKsq/ePvNCKsS1XKSH4X+oFEiFaz/YtJeggaf9g/lIfuHkdd3
-	 Xxw1E4puftkdcj+kQ8o5eKmu254EdEbmoK5vOEyzd1K4EVFtIzCUXmA+A+yl/WGCn6/FI
-	 EdoKh6sT+r7OV+H+kAov9/cobZwJP7UCBohlO6uGhmoOleEmKb2GJCEawFO8LH6dFxoz1
-	 4FkGZ70kO1ln+I4FLaChtBMj2IONo+QYxTziGaHYHC3jyX5v59iKRyMFpXJ1IVIpluHoJ
-	 3XpaG1g6GGrwZdyB4H1eZhYKFyl69JhvNkAxnMlOOK9Sv3i9qNj+DR5Nfmp0qGOM/+g==
+	t=1797378120;
+	b=UTaJNlwNSFgoe3EfNU3kFEjJGgWxfQnnXsAr9pf4aDOUEEfLUYm7FSgpCJbU6miGZQZ/
+	 PKNZt4O4SN4PWVKV4eVfF5ApZwbd84/hcBpJ/Pd23gWFdNeSRq/dC//53Kj4sU5rBXBQ5
+	 0WZtTAtM1moAu88DcSutmUj/5P04pMZ7Dh59cv+mhBbq2a8pzV13vXTBNF9SseCzLlkjt
+	 RD9a8fubPO7WquYb+pftOG0bQbsXOUeJwNZcUeoEjbDGnK1Pg+u1LOobscPivXX1NqBBq
+	 zO3Uw+VFuXDsSCZECfeI0CjsPnL6qMVPuwHPZn8i33fBLiQYU2xq1BD8QOZlNRgxUyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378119;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378120;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AJjDV3fNPH2uq1zvQP9h8xcjx4kPVzog/2NBFoPJ0Mw=;
-	b=t4/yiLrdy2qsKi6WN8BA2ZXqGqCF4ZpSVDeC2Btl9pV1hM/fju+TtFeGnNyLb7vh8yY5
-	 37XPjrjVhARZHjH5SsXHi/Fsm6AjCBZVGTOewo5mWWeUMzVDt6PYjwM+c/cTncyD0Zt/5
-	 WxpKwBMcEWIGZS3QIRk9CGfw38pfu6Ln/BFFuT2WIUOIygWlTQ7Wm2iqX9DCuqnWXNRA5
-	 LiqBOo9YcWTm2uoW5r7wrzSj3gaMxbvSndYdpEiZjREPnG2aLh6MY0ERf3AmpkVC/AjtJ
-	 Wq8mGOhlD0ezBYbTaNapyxMP4KLR/5jSin2qh78ct9ArZA3PQw3e2SRu/+usTqQEvWg==
+	bh=cPKYubVPtNuvYo38lOedx88wMZta51YahfJ1jo3GhiE=;
+	b=zybQuukVEZ5iCrW4ABg2sMl0OEmYnorUe28Fpg6E9045EGBYexCOEOzwUk/IsDZKrG5h
+	 vTgY5M8C1QYh0CDGbAbXf7dhQWtlW5dP6b5GBaTVwl+hdbIjhSGJiUD6QdmnYjygh+lX/
+	 JynQLE2rEmjI7QLEE6Hj0q8z7s1hC/tVcxSCew/BaQ1sP5am5G9915BbbMERgI5ULvFIn
+	 uoS4hmCe6qi0thvn8pFos3EEAZj2CcqYOM9vfmy6CjIrOM+BcFFlTKjgraGL2LX30uPUR
+	 BLKkRGtkgjXouE+U+HJVXAbV/mKMHFpSFRATpXzPreyu01SWSPTl2nO3XVEI16tAwNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="N/V2F2QP";
-	arc=none smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G9d7+qj8;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FEF1606A6A3
-	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 23:41:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FEF1606A6A3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50905606A699
+	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 23:42:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50905606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N/V2F2QP
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-924234c90b7so12013836d6.2
-        for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 15:41:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G9d7+qj8
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-5364d86f7f0so14601961cf.1
+        for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 15:42:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797378117; x=1797982917; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797378119; x=1797982919; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AJjDV3fNPH2uq1zvQP9h8xcjx4kPVzog/2NBFoPJ0Mw=;
-        b=N/V2F2QPMXORzQyeJAt7eTr2rCTYE8SuHmt6EWMqAPSyhtAVhf3hTc0mG0KsaYUDPB
-         hRDyeraCNlKQd30VgSqgHk0lvBzyN61kt7X5YLlQsInTuJ8jY7fiWOU1LneXzziwXvK0
-         KEJlQ3veeusWV+nRRohc03KiGe077idUmRNxrghrO782nEGs/bjp4OY+FxY2+DqWAnD2
-         SHXGxBF83SOWrXXa1AVU6eE3m27a2OzhW0ZPoTDh19IKRGjAIFkZd70PnkLHVgP/Yg5T
-         oTVE6QVDfg6hvkElWikqUTRzwExzlBsvZCvrcOxpPtFtNaLljewBm5fA/9C3uVmCslSb
-         NEpQ==
+        bh=cPKYubVPtNuvYo38lOedx88wMZta51YahfJ1jo3GhiE=;
+        b=G9d7+qj8nQW58nJT+qXttJZREBZbaisUkQ7XesTWxy9hRcbSJT4btuBwvPGV/tnW4y
+         M98/tcW2gOlyriXgwhV1+Wd5amFeEPb34msI4J18sE27ZhHixf5e5xfnAnSHxm5JYs6z
+         SQ0ttEyN3pjYa4bEVThxyOk5891lmbKy6cY8HV/T0KGlfLGhbS8u7SqVbWmVlQpTVl0h
+         NDJSW05qNoR+tyCdA/sgux4Circ0/27J7gZrBMYY1PYGxqil6+Fwt1avSX17f5tYhwla
+         YTbj1AaWsJf/OvmFes5fC4pOBMcVoKP8/e2A4SqHTjtP7Z1GTQQhZcsDKmJeRQDVw/1t
+         px0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797378117; x=1797982917;
+        d=1e100.net; s=20260707; t=1797378119; x=1797982919;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AJjDV3fNPH2uq1zvQP9h8xcjx4kPVzog/2NBFoPJ0Mw=;
-        b=Hgrr4EzXdf2sM+ZunLHLoS1tF0u4kLSKE+DcmE69EziVp1zgDyY9zNuNyZcP2Lqk+9
-         1AHrU5hc+WQafECR+JSniCUOSNzOx8M5pAN0LQbk50RjzMQCpD4DOtLtJSKaAxx0X6tx
-         j8opoh2JGHYvM+LcwfDVeZTW2VJ8rM9989FTZmCERfuEkDYucbBRjx4siKqiabgEm2Mh
-         uyCwueVrp53LD5QVpl8iTzMfXeU82PR5Zajl1q++hW4IljSJkCpo48GICAQadsHleB+x
-         uhIQBuldQPDUbG9h1z8CC1TaPI349hsnH/25v68yFy10Z45wWGdTR93X/tBOr2zcB5pO
-         Wd4w==
-X-Forwarded-Encrypted: i=1; AL+hErFoZirKuZ+Ur5InGRxTlVY2iU4zbYqLnfrutnfxtQ+e9KF1gH2+2RIkjIv4WPmPoOqts5rCQE7Ta8n957kcRRM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEs6k7whsxqF4WWmKX3cgqxgiG/bjcDjt+Z0QKmcDlCZQQxanZM
-	EhGT4hqvXPmM/1pJxySlOKZ2uG2iCquJRkLN7WWNrSzkm4sGu+eIkwz6
-X-Gm-Gg: AZFdTZfiqJ5+eyetJixvoMDCdC2NdO4yKlVDaJSI8XtMwPpZ7mrPE5pkEprb8EvZWDw
-	LA+vIixSkNyxoa4WOBIlj0NXIQx1RUgzbGaPIoOb0u2J66Y7n8UVEwOoLrbvNCONiyKTKFuCwjg
-	nbD1H3mlQrjNHOUm+tUj43Stubdv7n74cFFxoYxsTy6+Y2aHiBOx1NhyC8WFB9uVj8crzbWeiWE
-	w/dsa2td37dkyFhYUs6pJG4n2HKrKWxDlLyfmDGPRrt1edjkciH3GNUDVkkywmn0Jp+e7KBYsJZ
-	QSvQdYHwftr3pzpfZyxldhrI3vr71AYdYQ6hFK+E7glfr7HekXaTKRNveVrg7wO0YNyQFUMliCV
-	aext7jJC7YkQw/RUOq/IAXeo68rJ5VKD27mRO9SskwbN1Md63eqjfyZ6fWjqhtt3S92myNRcHlW
-	qeYkso3wLUmoj3VI6VfY77GoxCGVvjEYa8/T7XwcKcYHuNQCeZvzXi2KgHeaY1xFppX94yhP8Eh
-	Xgpx34DV3uXRCqGJgTZCmCaSWtwUEkNfmWHTuPbXdh9BUv3VhxPHdXkF7BXxM4PZAGfiJZo18/9
-	gQAvnSK5XyDaSOzF8KdtQyBYIA==
-X-Received: by 2002:a05:6214:311c:b0:921:c5d5:1e67 with SMTP id 6a1803df08f44-924358b022emr16964536d6.47.1797378117275;
-        Tue, 15 Dec 2026 15:41:57 -0800 (PST)
-Received: from localhost ([2a03:2880:31ff:c::])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fa9f0sm5990266d6.20.2026.12.15.15.41.56
+        bh=cPKYubVPtNuvYo38lOedx88wMZta51YahfJ1jo3GhiE=;
+        b=SfoutT6tHDC0z2JqtfbvJyD41U0M7oFreNwCYTVlsxNHRPGyuDhRxRW0eEhuiqEvqj
+         opMOzesnIso3IDggfeJvheLMqXpJc+d4iqudj5XIaciBoE1L4NRJriYuuuvrzxySkrXR
+         UZQsUMUhhnk3c22e82HBVETb+mjmxRlVtrglpzxNZCogOORmLX78NCZzmOLMPa88EAKY
+         3+zPhvuZestAXi5AH10Q8Kx0r8aQrRYafPWk5LXT3D3fUEk+ymoZFETJZPVExOyTd29z
+         jD2pNJoYoJd2mkDPRU+G/fnlWcHa77e4ULLkFPSZWCVNtHlBl9F+ZwWo33I13UPf/yht
+         NWNw==
+X-Forwarded-Encrypted: i=1; AL+hErEPYlVGjT/24FdoT+lZGSh1OvTk0SSZJQkfVREJvsDZL0M+uQSCZgqHD82c77pKlIitkBDxMqp928hrggJKYPE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkJ5G3L5vIEfIuai01+d/mrRASpK98T5sQghVDGn1YmKORUiSk
+	MiFc7Tm9k3aKMdAh+0wS1B4vW+JlMnl089uHc+j64np2DaB4x+PebuWl
+X-Gm-Gg: AZFdTZfuLDitbNTMkdzETuBd9+Duf6B9EzK2SoonknKrHIcxuGHJ5uQQrrAks+Wbcg7
+	s0do6cSCC1FkZuNZSPSZPRAlT1Y71lmHKD3m4SJcfJvTDFlj/hpGKogIIJzgWV7twqkhhVmMFfF
+	co1MEEGuKFnhPSrp3qvPJbWtSDtLTECd3oGELTeBxVWmmbes92cE+WY0x/sFXWC8kW2z9h2VhLb
+	EF3ZvHVvCz9oEM3LAWZwmkADMBf3wFvmBO69asHR71lRMS1OBHxBELsVMAjx6U+bySDoCoJrmE0
+	cCxqIzC35ht4FwgrC93nDYsYQ6skKdepAVnXk8RpkEuD9qaoUTsqtvsquarg3y8lPGe0vKQgNCF
+	BD3f10200BIz/s2ATgPb11e6rnpyaCvtRpuiWrTqyE6+Q7d9sDzeXP+sAKpq5pvTUdTppapsq3A
+	1MDAyO5Q/07OUMfa+/r/SBmv6vVfKrOogC/uiq9QxaUr4zUgq14CpEgJT0pO1k5mYzUAKqAxX+9
+	Dh5U1ZSh7e6QBSjsb4MVRWrrsClLBcaCiXMpFZrCHEtVnqzrU991Tn5979xjPftoP7Gw9mU859L
+	UFqZBwo1rz/h02fvCUNU3wcXkNg=
+X-Received: by 2002:a05:620a:4403:b0:94a:7baf:a2cb with SMTP id af79cd13be357-94d47c01768mr152969085a.80.1797378119389;
+        Tue, 15 Dec 2026 15:41:59 -0800 (PST)
+Received: from localhost ([2a03:2880:31ff:33::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3aa7f91dsm60961285a.2.2026.12.15.15.41.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:41:56 -0800 (PST)
+        Tue, 15 Dec 2026 15:41:58 -0800 (PST)
 From: Mohsin Bashir <mohsin.bashr@gmail.com>
 To: netdev@vger.kernel.org
 Cc: andrew+netdev@lunn.ch,
@@ -91,9 +91,9 @@ Cc: andrew+netdev@lunn.ch,
 	dw@davidwei.uk,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v3 09/11] selftests: drv-net: tc_flower_police: Test policing across reconfiguration
-Date: Tue, 15 Dec 2026 15:41:34 -0800
-Message-ID: <20261215234136.574254-10-mohsin.bashr@gmail.com>
+Subject: [PATCH net-next v3 10/11] selftests: drv-net: tc_flower_police: Test policing with ntuple steering
+Date: Tue, 15 Dec 2026 15:41:35 -0800
+Message-ID: <20261215234136.574254-11-mohsin.bashr@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261215234136.574254-1-mohsin.bashr@gmail.com>
 References: <20261215234136.574254-1-mohsin.bashr@gmail.com>
@@ -110,201 +110,169 @@ Content-Transfer-Encoding: 8bit
 
 From: Mohsin Bashir <hmohsin@meta.com>
 
-Changing the channels or RX rings, or taking the link down and up, can be
-disruptive to the device. Verify that a policing rule keeps limiting
-traffic across each of these, and that a rule added while the link is down
-takes effect once it is up.
-
-The ring test doubles the RX ring size, or halves it if doubling would
-exceed the maximum. A device that refuses the change is reported as an
-expected failure. A device may reject a rule while the link is down, as
-long as the rule is gone and does not police traffic once the link is up.
+An ntuple rule and a policer can match the same flow, and a device may
+implement both with a single classifier lookup. Add police_with_ntuple to
+verify that, in either install order, the flow is rate limited and lands on
+the ntuple queue. A device without ntuple filters, or one that rejects the
+policer next to the ntuple rule, is reported as an expected failure. A
+device that rejects the ntuple rule must still police the flow. A rejected
+policer must not be left behind.
 
 Signed-off-by: Mohsin Bashir <hmohsin@meta.com>
 ---
- .../drivers/net/hw/tc_flower_police.py        | 151 +++++++++++++++++-
- 1 file changed, 145 insertions(+), 6 deletions(-)
+ .../drivers/net/hw/tc_flower_police.py        | 118 +++++++++++++++++-
+ 1 file changed, 117 insertions(+), 1 deletion(-)
 
 diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-index 2dbe10eb9535..be4f1e204870 100755
+index be4f1e204870..d41b2f7e4a14 100755
 --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-@@ -9,12 +9,12 @@ import tempfile
- import time
- from lib.py import ksft_run, ksft_exit, ksft_pr
+@@ -11,7 +11,7 @@ from lib.py import ksft_run, ksft_exit, ksft_pr
  from lib.py import ksft_eq, ksft_ge
--from lib.py import ksft_variants, KsftNamedVariant
--from lib.py import CmdExitFailure, KsftSkipEx, KsftXfailEx, KsftFailEx
--from lib.py import Iperf3Runner, NetDrvEpEnv
-+from lib.py import ksft_disruptive, ksft_variants, KsftNamedVariant
-+from lib.py import CmdExitFailure, KsftSkipEx, KsftXfailEx, KsftFailEx, NlError
-+from lib.py import Iperf3Runner, NetDrvEpEnv, EthtoolFamily
+ from lib.py import ksft_disruptive, ksft_variants, KsftNamedVariant
+ from lib.py import CmdExitFailure, KsftSkipEx, KsftXfailEx, KsftFailEx, NlError
+-from lib.py import Iperf3Runner, NetDrvEpEnv, EthtoolFamily
++from lib.py import Iperf3Runner, NetDrvEpEnv, NetdevFamily, EthtoolFamily
  from lib.py import set_ethtool_feat
--from lib.py import cmd, defer, ethtool, ip, tc
--from lib.py import rand_ports
-+from lib.py import cmd, ctl_file_write, defer, ethtool, ip, tc
-+from lib.py import rand_ports, wait_file
+ from lib.py import cmd, ctl_file_write, defer, ethtool, ip, tc
+ from lib.py import rand_ports, wait_file
+@@ -570,6 +570,120 @@ def police_ring_size(cfg):
+     _check_rate(got, RATE_MBIT, "after ring resize")
  
  
- RATE_MBIT = 100
-@@ -496,9 +496,144 @@ def police_delete(cfg):
-     _check_unpoliced(got, RATE_MBIT, "after delete")
- 
- 
-+def police_channels(cfg):
-+    """
-+    Check that a police rule keeps working after the channel count changes.
-+    """
-+    _setup_clsact(cfg)
-+    ehdr = {"header": {"dev-index": cfg.ifindex}}
++def _set_rss_indir(cfg, ehdr, indir):
++    try:
++        cfg.ethnl.rss_set(ehdr | {"indir": indir})
++    except NlError as ex:
++        raise KsftXfailEx("Cannot change the RSS indirection table") from ex
++    defer(cfg.ethnl.rss_set, ehdr | {"indir": None})
++
++
++def _require_ntuple(cfg):
++    feats = ethtool(f"-k {cfg.ifname}", json=True)[0]
++    try:
++        set_ethtool_feat(cfg.ifname, feats, {"ntuple-filters": True})
++    except CmdExitFailure as ex:
++        raise KsftXfailEx("Cannot turn ntuple-filters on") from ex
++
++
++def _require_channels(cfg, ehdr, need):
 +    try:
 +        channels = cfg.ethnl.channels_get(ehdr)
 +    except NlError as ex:
 +        raise KsftXfailEx("channel-get not supported by device") from ex
 +    cnt = channels.get("combined-count", 0)
-+    if not cnt:
-+        raise KsftXfailEx("Device does not use combined channels")
-+    if cnt > 1:
-+        new = cnt - 1
-+    elif channels.get("combined-max", 0) > 1:
-+        new = 2
-+    else:
-+        raise KsftXfailEx("Cannot change channel count")
-+
-+    rule, dst = _dst_ip_rule(cfg)
-+    _check_baseline_rate(cfg)
-+    _add_filter(cfg, rule, _police(RATE_MBIT), pref=10, dst=dst)
++    if cnt >= need:
++        return cnt
++    if channels.get("combined-max", 0) < need:
++        raise KsftXfailEx(f"Need {need} combined channels")
 +    try:
-+        cfg.ethnl.channels_set(ehdr | {"combined-count": new})
++        cfg.ethnl.channels_set(ehdr | {"combined-count": need})
 +    except NlError as ex:
-+        raise KsftXfailEx(f"Cannot change the channel count to {new}: "
-+                          f"{ex}") from ex
++        raise KsftXfailEx(f"Cannot set {need} combined channels") from ex
 +    defer(wait_file, f"/sys/class/net/{cfg.ifname}/carrier",
 +          lambda x: x.strip() == "1", deadline=30)
 +    defer(cfg.ethnl.channels_set, ehdr | {"combined-count": cnt})
 +    wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
 +              lambda x: x.strip() == "1", deadline=30)
-+    ksft_eq(cfg.ethnl.channels_get(ehdr)["combined-count"], new,
-+            "Combined channel count")
-+    got = _iperf3(cfg, dst, OFFERED_MBIT)
-+    _check_rate(got, RATE_MBIT, "after channel change")
++    return need
 +
 +
-+def police_ring_size(cfg):
++def _rx_queue_pkts(cfg):
++    cfg.wait_hw_stats_settle()
++    try:
++        stats = cfg.netdevnl.qstats_get({"ifindex": cfg.ifindex,
++                                         "scope": ["queue"]}, dump=True)
++    except NlError as ex:
++        raise KsftXfailEx("Device does not report queue stats") from ex
++    pkts = {s["queue-id"]: s["rx-packets"] for s in stats
++            if s["queue-type"] == "rx" and "rx-packets" in s}
++    if not pkts:
++        raise KsftXfailEx("Device does not report RX packets per queue")
++    return pkts
++
++
++def _expected_pkts(mbit):
++    # The client sends for -t plus the -O second
++    return mbit * 1e6 * (MEASURE_SEC + 1) / 8 / IP6_PKT_LEN
++
++
++def _add_ntuple(cfg, flow):
++    res = cmd(f"ethtool -N {cfg.ifname} {flow}", fail=False)
++    if res.ret:
++        ksft_pr(res.stderr.strip())
++        raise KsftXfailEx("ntuple rule rejected")
++    defer(ethtool, f"-N {cfg.ifname} delete {int(res.stdout.split()[-1])}")
++
++
++@ksft_variants([
++    KsftNamedVariant("ntuple_first", True),
++    KsftNamedVariant("police_first", False),
++])
++def police_with_ntuple(cfg, ntuple_first):
 +    """
-+    Check that a police rule keeps working after the RX ring size changes.
++    Check that an ntuple rule and a police rule for the same flow both take
++    effect, whichever is installed first: the flow is policed and lands on
++    the ntuple queue.
 +    """
 +    _setup_clsact(cfg)
++    rule, dst = _dst_ip_rule(cfg)
++    _require_ntuple(cfg)
++    _rx_queue_pkts(cfg)
++
 +    ehdr = {"header": {"dev-index": cfg.ifindex}}
-+    try:
-+        rings = cfg.ethnl.rings_get(ehdr)
-+    except NlError as ex:
-+        raise KsftXfailEx("ring-get not supported by device") from ex
-+    if "rx" not in rings or "rx-max" not in rings:
-+        raise KsftXfailEx("Device does not report its RX ring size")
-+    cur = rings["rx"]
-+    new = cur * 2 if cur * 2 <= rings["rx-max"] else cur // 2
-+    if not new:
-+        raise KsftXfailEx("Cannot change the RX ring size")
++    queue = _require_channels(cfg, ehdr, 2) - 1
++    _set_rss_indir(cfg, ehdr, [0])
 +
-+    rule, dst = _dst_ip_rule(cfg)
 +    _check_baseline_rate(cfg)
-+    _add_filter(cfg, rule, _police(RATE_MBIT), pref=10, dst=dst)
-+    try:
-+        cfg.ethnl.rings_set(ehdr | {"rx": new})
-+    except NlError as ex:
-+        raise KsftXfailEx(f"Cannot change the RX ring size to {new}: "
-+                          f"{ex}") from ex
-+    defer(wait_file, f"/sys/class/net/{cfg.ifname}/carrier",
-+          lambda x: x.strip() == "1", deadline=30)
-+    defer(cfg.ethnl.rings_set, ehdr | {"rx": cur})
-+    wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
-+              lambda x: x.strip() == "1", deadline=30)
-+    ksft_eq(cfg.ethnl.rings_get(ehdr)["rx"], new, "RX ring size")
++    flow = f"flow-type udp6 dst-ip {dst} action {queue}"
++    if ntuple_first:
++        _add_ntuple(cfg, flow)
++        added, err = _try_filter(cfg, rule, _police(RATE_MBIT), pref=10)
++        if not added:
++            _xfail_rejected(cfg, err, 10, "Policer next to the ntuple rule")
++    else:
++        _add_filter(cfg, rule, _police(RATE_MBIT), pref=10)
++        try:
++            _add_ntuple(cfg, flow)
++        except KsftXfailEx:
++            # Rejecting the ntuple rule must not break the policer
++            got = _iperf3(cfg, dst, OFFERED_MBIT)
++            if _check_rate(got, RATE_MBIT, "policer after ntuple rejection"):
++                raise
++            return
++
++    before = _rx_queue_pkts(cfg)
 +    got = _iperf3(cfg, dst, OFFERED_MBIT)
-+    _check_rate(got, RATE_MBIT, "after ring resize")
++    after = _rx_queue_pkts(cfg)
++    _check_rate(got, RATE_MBIT, "ntuple steered flow")
++
++    delta = {q: after[q] - before.get(q, 0) for q in after}
++    ksft_ge(delta.get(queue, 0), _expected_pkts(got) * 0.9,
++            f"Policed flow not on ntuple queue {queue}: {delta}")
++    idle = sum(delta.values()) - delta.get(0, 0) - delta.get(queue, 0)
++    ksft_eq(idle, 0, f"Traffic on queues other than 0 and {queue}: {delta}")
 +
 +
-+def _link_down(cfg):
-+    ctl_file_write("/proc/sys/net/ipv6/conf/all/keep_addr_on_down", 1)
-+    ip(f"link set dev {cfg.ifname} down")
-+    defer(wait_file, f"/sys/class/net/{cfg.ifname}/carrier",
-+          lambda x: x.strip() == "1", deadline=30)
-+    defer(ip, f"link set dev {cfg.ifname} up")
-+
-+
-+def _link_up(cfg):
-+    ip(f"link set dev {cfg.ifname} up")
-+    wait_file(f"/sys/class/net/{cfg.ifname}/carrier",
-+              lambda x: x.strip() == "1", deadline=30)
-+    if cmd(f"ping -c 1 -w 10 {cfg.remote_addr_v['6']}", fail=False).ret:
-+        raise KsftFailEx("Cannot reach the remote after the link flap")
-+
-+
-+@ksft_disruptive
-+def police_link_flap(cfg):
-+    """
-+    Check that a police rule survives the link going down and up.
-+    """
-+    _setup_clsact(cfg)
-+    rule, dst = _dst_ip_rule(cfg)
-+    _check_baseline_rate(cfg)
-+    _add_filter(cfg, rule, _police(RATE_MBIT), pref=10, dst=dst)
-+    _link_down(cfg)
-+    _link_up(cfg)
-+    got = _iperf3(cfg, dst, OFFERED_MBIT)
-+    _check_rate(got, RATE_MBIT, "after link flap")
-+
-+
-+@ksft_disruptive
-+def police_add_while_down(cfg):
-+    """
-+    Check that a police rule added while the link is down takes effect once
-+    the link is up. The device may reject the rule instead, as long as it
-+    leaves nothing behind.
-+    """
-+    _setup_clsact(cfg)
-+    rule, dst = _dst_ip_rule(cfg)
-+    _check_baseline_rate(cfg)
-+    # Check that the device offloads the rule while the link is up
-+    _add_filter(cfg, rule, _police(RATE_MBIT), pref=10)
-+    tc(f"filter del dev {cfg.ifname} ingress pref 10")
-+    _link_down(cfg)
-+    added, err = _try_filter(cfg, rule, _police(RATE_MBIT), pref=10)
-+    _link_up(cfg)
-+    if not added:
-+        ksft_pr(f"Rule rejected while the link was down: {err}")
-+        if _filter_info(cfg, 10) is not None:
-+            raise KsftFailEx("Rule rejected while the link was down left "
-+                             "behind")
-+        got = _iperf3(cfg, dst, OFFERED_MBIT)
-+        _check_unpoliced(got, RATE_MBIT, "rule rejected while down")
-+        return
-+    _check_in_hw(cfg, 10)
-+    got = _iperf3(cfg, dst, OFFERED_MBIT)
-+    _check_rate(got, RATE_MBIT, "added while down")
-+
-+
- def main() -> None:
+ def _link_down(cfg):
+     ctl_file_write("/proc/sys/net/ipv6/conf/all/keep_addr_on_down", 1)
+     ip(f"link set dev {cfg.ifname} down")
+@@ -634,6 +748,7 @@ def main() -> None:
      """Ksft boilerplate main."""
      with NetDrvEpEnv(__file__, sw_test=False) as cfg:
-+        cfg.ethnl = EthtoolFamily()
+         cfg.ethnl = EthtoolFamily()
++        cfg.netdevnl = NetdevFamily()
          cfg.baseline = None
          ksft_run([offload_flags,
                    police_no_leak,
-@@ -510,7 +645,11 @@ def main() -> None:
-                   police_independent,
-                   police_shared_action,
-                   police_priority,
--                  police_delete],
-+                  police_delete,
-+                  police_channels,
-+                  police_ring_size,
-+                  police_link_flap,
-+                  police_add_while_down],
+@@ -648,6 +763,7 @@ def main() -> None:
+                   police_delete,
+                   police_channels,
+                   police_ring_size,
++                  police_with_ntuple,
+                   police_link_flap,
+                   police_add_while_down],
                   args=(cfg,))
-     ksft_exit()
- 
 -- 
 2.53.1-Meta
 
