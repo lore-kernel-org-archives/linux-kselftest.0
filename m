@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797311083;
-	b=EhAKMI08JxSypcR5K/qVSd/OV04og6DDuDigFwzoeSrZ2eD76iCvtY7q4gMueKt+KB8K
-	 82ExbaO+ZY4jhoE7mF/uU+I2PbDJN+LJo58//TUqeM4Amhb7mLsh/klwxdBo6ZKNbEKND
-	 ljNGRUfCtXrzf5YFxke5zrL1gG/pKRIF9y5JKwYoZQ5eKJHwlwv1Y4HNQYxpwNllA+QdG
-	 Jpqv5sxDM/fFd7KSNKHtrmNV8YeTUZk6qdnP+Ce2WHN1i8dUVIyi+4u4Nynngzn2msEuV
-	 3AsWPEhhsRW7dcu/6F7TemyInRQGoclaa0V0VVRnd5wymXmUaCuLfV8PCmsncgGtxlg==
+	t=1797311089;
+	b=CrB4nLj+rQtoE7zNE8FnSRwoUIGX4vZDkH0M//Eqkw4fpVZMCByJa4W/DHd8Cl/c4SET
+	 wVBaaOzvyTiX+JnXZNIfMBafnHDHW4rckqMowJ4QeS3HCeDmAXNOcGQ8HfQRqbVFkbJ0S
+	 kB0i6j1Pg1Qka4RCywVZgZuKJRdSI3V1WGkaSL4X+mFPqrnyRsHJMg63BseZvxSuTFvTA
+	 K1kmAz1FZ6UlK+juNxMjiU/ZvQ9NUIQoSLSpaSHXiGu1QuOzGTmr7gylb0e798aO/X5/y
+	 vP9Epd6C4Bi1zZx6AxgmPuC0ygVYotcLuiDmwBMWw+rdEkEMDtWZX7qfgKTrUqJhxZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797311083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797311089;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5P4LnT0ObYxC0qzVxL5XiBaeycSWKXVgAXOnJwjGZbI=;
-	b=Cp5diX4LJXTca/uBs/cWKegJOu7h5he2HHsXCwGrzOHNcxxLZ7/8eDNrfkbJjD3v1Kbq
-	 ZkESpMBW9J66aYRih2RHEQuZXgWUg7melUO48rRj2SJ1vOtkSITZztYBvBSm88ecGkeIz
-	 CQmTszPlfpWUS7d7XwFdMCb1gq+wBaHe8MO+HOTK7dFsPy+yEnQDWcjabhZQnAlbV0AIk
-	 LiQpzqXkMxEBeV3tbT5s5UsFIf3W8mIfdwE/7P7SOrEFS08lNZZWjInfOyzbPN50zeWCs
-	 10+E59t52zEa/OlELab99lUz1aPafEEVEl+SfqgqPEaRVTQ6eu/dsE21bAUXyDTIsug==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BL1pVkS+MT9c9DJs5QhIY+Pz9cV8RAffnNEMyJqs5Vk=;
+	b=epGX1cgd4BLxKNUDhHfl3PQhz0qW+ajq2ogs3zzFtRTfpCcEEVa9Os9h/lX0zkS7WX0v
+	 2iwp0ni+kL8S4HqhYsuvZW3N6LObXVI+dHuTBjKsTXa9awvYQrXqeWMwDUasbK8UtHBB0
+	 iTG8/6+TvScSD+nQc5U9Z7hUuaacUalTDT3o5BeG2C9036MzrqvfDo/j9Uvd9ut23sDPG
+	 deA/1W8L8Vui9NHsrmKdlCU15qYvU8ItszmXJN6Zz7fiqeu8iMLyR0NXCuugK4kWwLaW/
+	 g/TpuDIp40+2zRV7i08dKFcnFNyvtr2KLXkb8lu2vYYggcCUoWuIPaJIGte4gU2Qyiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c1rKQAQV;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HtJLryyW;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 857E7606A31D
-	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 05:04:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 857E7606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B46B606A31D
+	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 05:04:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B46B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c1rKQAQV
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f046b0adc0so2372305ad.1
-        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 21:04:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HtJLryyW
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cded3aee68bso144385a12.0
+        for <linux-kselftest@vger.kernel.org>; Mon, 14 Dec 2026 21:04:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797311082; x=1797915882; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5P4LnT0ObYxC0qzVxL5XiBaeycSWKXVgAXOnJwjGZbI=;
-        b=c1rKQAQV1ZF7ZN1qDkKmwwngfhXRmz2peuA+2uGPKJ7jP+XG4Hx422yWzH3Ee2L8fb
-         a4hPB7uUMWeTu3RtQvXKtP0Tl71ovI2WVtXwowBvr9hCnTIXxvjWr2EOeVl450h7nCTr
-         5ewKREPQ+bFSWA2IMCbGOMf9uYNBqNNmlktazL2F4O2S9nUbXvI6Pj84EsWwyDvMggWu
-         9+MKFghE3WC4YGg/6s4BpyrpYNE6zdg6PEvrOeb9QEV2ES1haXoQhMyinrRn7itDXJhe
-         ESiyDqIVg7GVwH7h00jzHGghH17LX6xoeVTLeQTt+0Znla1/8iv/iIRFqnwHt3FexGsf
-         7yBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797311082; x=1797915882;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797311088; x=1797915888; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5P4LnT0ObYxC0qzVxL5XiBaeycSWKXVgAXOnJwjGZbI=;
-        b=qoTpz/kEnpuewKYuJO+M0k/BvGHH1MXHhhF3w7uNZTfrd6mgvvfudjLoMUHxOE4O5l
-         FXzLkyyq1bRa2kqFYknFSmOx77tDlaxgsBJSHL10/M6zbe/rUOrUENLp6uKtC3SphSEL
-         m5Fx/TV2SW6b8BA1PPigvZnBqeXKcwGZDq3pj2Nlkc17AkX3cQMoI3KY68Ah41Eds9FY
-         +dxANp8JpN8nU6z2zitSnO5t9+q84aOEjtN2MuFo5fRnwj7sWTIdPNo2K8ULchTshG4E
-         L5cppFky0NgDyqJXOQVXFPb22VrzqPWePhOI7NPXSnhAgVS7Fmgu+wGH6XR49gvbBL5o
-         iCwA==
-X-Forwarded-Encrypted: i=1; AL+hErFPbMss/cInjJnBdw8ipdKeWwYlTqXKA4Y0U6elR8o801DFm/bQX/LTvYVkC3QMsxPFX1EHNGPxOnpLJ68HN14=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJX7ZHfpMvjswMIA8yT74KckxsMVl9Qz5wK7Nsm92tYxa0ilEd
-	WRFx6VYDYS4kjQOy7DMFzbxPlLOuiQYtswlYDum3Pk6cZgh0D6R1Isrx
-X-Gm-Gg: AZFdTZei1ggkX1U0pELDp7M2EEu0cd5LBbO1G1LQWw3jvVLP0hF/QtTzPRR4+8p8xyF
-	FPeRRek+kazpvhrD+ZJzaD8R19HIic3FlBZ1JitQHcPhQLpeJbqy348xirjQZ828FnQMTOk8B41
-	qBnO9oHQ9bPa1CHT7pDZ6INSbcaFHBe5M/Dpo5j2X6pQlykcFx2Zb+VSJ95ySF6bKEYDqfNsdpN
-	Uev7UvdGX8gEKU4JZtawC1MZlzWo6Kz42UNHi5iflgCKI/GhkLdSf32k6rct0BQUXAYQiDELdb4
-	MVnRw52gXatOuJ3cPo2RpercAAhvUKBhnIcwsvVtR5bak5M+WfLwipQdLbLbYBNMUNDgY5rg4tn
-	hVs6v0TbAaTryqsvIxxknX490qsB04/JKX5Nafke/ho4QdBxAQabO+uPFYa6QgUxthkgZ9Rf8p2
-	ttt1QuTw8yfQaKOvMcBjsyx8ztyg9ufd6vqY71Qjn5a+d7qjomo3PU6k2C7SkBwgZ+VR34AznIy
-	DvRUCrONyBxqSenrLTJSNk9sBZvGHkVeG3FPxRbdq7Tw11ANAGtqEBAAkhEG5w7+5B7Ps1muqO0
-	91zDdnmtEIvU5Is9JAxZ1SOGOSx2ccpVlLRT0/6i+WuJ9g==
-X-Received: by 2002:a17:903:1446:b0:2ef:ddd6:7176 with SMTP id d9443c01a7336-2f5047f80aamr8189815ad.70.1797311081673;
-        Mon, 14 Dec 2026 21:04:41 -0800 (PST)
+        bh=BL1pVkS+MT9c9DJs5QhIY+Pz9cV8RAffnNEMyJqs5Vk=;
+        b=HtJLryyWtU7XIRsnmg5fJhXXFq+PN3tSB265vfHyqnI8ZDok+nqevz/3c4WbG0rE/H
+         +v58uIprKSBq4eAGA9Q8t3NyFitRcpJ3ER41n0Y6TztwfLM3We/U6zvleS7S/aATiALw
+         3YmdiC+3FYl+O3/xF90IWgek4AKHM7BlM9hxOe//05PLug41kd56tFKXStsDaLyzcWub
+         P8LwGhhtpvkDkqBHdfwNILd8yLUlYQudedcKMbsHQ54qlFu3ANfM8eRnpyBuFuuu3NPO
+         Hz5omm+u3wd5b714qzxwu6JwOoxUx8mb99FnhCSv6tTJ6FSgr7B7kfbRazAGTzjg99OG
+         CqeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797311088; x=1797915888;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BL1pVkS+MT9c9DJs5QhIY+Pz9cV8RAffnNEMyJqs5Vk=;
+        b=G/Um/le/jXZ8Irtnx4B+nOYF5DUmO9QohIh8pv63sIzjGGq11Ue8PIVZ3ed0uKVRGn
+         bo0hsddez3paUFgca8kjlUO0ug/d7BYXrAXWLV6P0m6pVj4LNc+fqpY9fin3BYTVYF9X
+         Gdhf1bss6OWYi0/SqwP5Lhq+eg+/SGAdA8fHnvuz74lxiVKSjZx9THF3eOJX2VMilHpY
+         mFe4lp/+RSoA5f87bIT8TvUHa3RazchguxVcNcTeCs1YRsVEd2LrNdAKP6mtp/002oEb
+         x5QWLIR7YMtUVeUeN4yguL1eQq9r8xCw60LV9HvUk7aqboK0LwECmjMN/xYQYNS8n4YD
+         8YQw==
+X-Forwarded-Encrypted: i=1; AL+hErE6NVvDfRUnVelvmGUTNncuBbkdMPvL3yC46RfaOwwQly6yK/UVgPu3D3VTAH1rw+kXMK9WBn6DeGMW/c3YpXA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8wYoTs3IOZTLiihMRpMB6/KoNwJTEeO76TZSZ1oIuzw0akKdU
+	BxdMsylsEI3JC8UpkHCmtkTflMK7nlsTBmRpy2o2vY7JM77v17xhLKu/
+X-Gm-Gg: AZFdTZdGX5W+hJyGQHVILw2aCli+pxVm6bFTDb/kTymFbZlCb80w8Wx2aWAsjm5wQd9
+	MM9zvLdPZM1ukxjlo40WCFY4B2c50mLZQfrJAKGY7vPZSV3/67g8e0D7Uro/kLiZiI8FNjPN/36
+	AlW7aKPoBZz6jJH+90BeY1lQBtklpAMdT13fIRgEt1xMjeev5loxZXgidseap0I9QSD1RRW4+co
+	9lNu5gTaELHUYacnSuR4oisU+vfY1AIDPKUOckc+PjUX0+S9hlvjaPyf+J5cTz72qAeiAwHARt3
+	Hsdq6S6iQhIH1adhrdQO+T0cf5XZqcFRUrEz5mUUfb0NeB/lyAnpkvRf+A8fmyVjhy3aD3kyUuc
+	A1o+kHOwzSRGI7EeWlEE4PJaxqUU4rSw9FbK0cTkr0+fF5yDAD3r2UoEntbUmoJNaIypnCsQ5Im
+	wfLgOhXzI4S5NdJREnEE2D95gm9NBnuVq2/TPsebk0hwLazFgiJOBG9gETprYtfbKug9iK2XL15
+	MxCZwR5C8Zlsj7eFztfzRyI32wmjB01GU6egLESQHwx25SEVG1N6nbMXGB8oQO4te9FuHgpr34v
+	+vxkJjKntuszrTzR+K50LHul/VM+LrdqYoHL7JjScWWLoPA=
+X-Received: by 2002:a17:90b:3ec8:b0:3ac:36c7:c144 with SMTP id 98e67ed59e1d1-3b931cfded8mr659556a91.28.1797311087839;
+        Mon, 14 Dec 2026 21:04:47 -0800 (PST)
 Received: from localhost.localdomain ([167.205.22.105])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a563b0sm5509115ad.29.2026.12.14.21.04.36
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a563b0sm5509115ad.29.2026.12.14.21.04.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 21:04:41 -0800 (PST)
+        Mon, 14 Dec 2026 21:04:47 -0800 (PST)
 From: Ahmad Wicaksono <supersonix03@gmail.com>
 To: bpf@vger.kernel.org
 Cc: andrii@kernel.org,
@@ -96,11 +97,14 @@ Cc: andrii@kernel.org,
 	caomingpei@gmail.com,
 	alan.maguire@oracle.com,
 	paul.houssel@orange.com,
-	Ahmad Wicaksono <supersonix03@gmail.com>
-Subject: [PATCH bpf-next 0/2] libbpf: Fix a BTF dedup hang on recursive typedefs
-Date: Tue, 15 Dec 2026 12:02:53 +0700
-Message-ID: <20261215050257.8235-1-supersonix03@gmail.com>
+	Ahmad Wicaksono <supersonix03@gmail.com>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH bpf-next 1/2] libbpf: Count modifier steps in btf_dedup_identical_types() depth
+Date: Tue, 15 Dec 2026 12:02:54 +0700
+Message-ID: <20261215050257.8235-2-supersonix03@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261215050257.8235-1-supersonix03@gmail.com>
+References: <20261215050257.8235-1-supersonix03@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -112,45 +116,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Sashiko pointed out, as a pre-existing issue in its review of the array
-comparison fix [1], that btf_dedup_identical_types() does not count
-modifier and pointer steps against its depth limit, so a cycle with no
-struct or union in it keeps it looping. Dedup accepts such cycles since
-commit 3781413465df ("libbpf: Fix BTF dedup to support recursive typedef
-definitions"), which added them for pahole on Go binaries: "type P *P"
-is typedef P -> PTR -> P.
+btf_dedup_identical_types() takes a depth limit so that comparing two
+type graphs cannot go on forever. For CONST, VOLATILE, RESTRICT, PTR,
+TYPEDEF, FUNC and TYPE_TAG, however, it moves on to the referenced types
+with "goto recur" and leaves the depth as it is. When both sides reach a
+cycle made only of such types, the limit is never hit and btf__dedup()
+does not return.
 
-Patch 1 counts those steps. Patch 2 adds a selftest that hangs without
-it.
+Since commit 3781413465df ("libbpf: Fix BTF dedup to support recursive
+typedef definitions") dedup accepts such cycles: Go's "type P *P" gives
+typedef P -> PTR -> P. Two copies of P, used by two copies of a struct
+that dedup compares before the copies of P are merged, are enough to
+reach this loop.
 
-I built the triggering BTF by hand from the shape described in patch 1.
-I have not checked whether BTF that pahole generates for a real Go
-binary reaches this path.
+Take one step off the depth on that path too. Dedup then completes: the
+copies of P are merged, and the two structs stay apart, as for any types
+the structural comparison cannot prove identical.
 
-Testing:
-- A standalone reproducer with the same input as the selftest spins in
-  btf__dedup() before patch 1 and dedups successfully after it.
-- The 33 dedup_tests cases from prog_tests/btf.c and the
-  btf_dedup_split subtests, built outside test_progs against libbpf
-  with and without patch 1, give the same results apart from the new
-  subtest. split_module fails in both runs because bpf_testmod is not
-  loaded here.
-- Re-deduping the running kernel's vmlinux BTF and 14 module BTFs, as
-  is and appended to a copy of themselves, gives identical type counts
-  with and without patch 1.
-- test_progs itself was not built or run.
+Fixes: 62e23f183839 ("libbpf: Improve BTF dedup handling of "identical" BTF types")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/bpf/20260908170133.923D41F00A3D@smtp.kernel.org/
+Signed-off-by: Ahmad Wicaksono <supersonix03@gmail.com>
 
-[1] https://lore.kernel.org/bpf/20260908170133.923D41F00A3D@smtp.kernel.org/
+---
+ tools/lib/bpf/btf.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Ahmad Wicaksono (2):
-  libbpf: Count modifier steps in btf_dedup_identical_types() depth
-  selftests/bpf: Test BTF dedup of a recursive typedef
-
- tools/lib/bpf/btf.c                                | 1 
- .../selftests/bpf/prog_tests/btf_dedup_split.c     | 55 ++++++++++++++++++++
- 2 files changed, 56 insertions(+)
-
-base-commit: 6e5c798392f3189a3e76e5cf52cb917460521052
+diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
+index 189d0496db..671bbf9974 100644
+--- a/tools/lib/bpf/btf.c
++++ b/tools/lib/bpf/btf.c
+@@ -5191,6 +5191,7 @@ static bool btf_dedup_identical_types(struct btf_dedup *d, __u32 id1, __u32 id2,
+ 			return false;
+ 		id1 = t1->type;
+ 		id2 = t2->type;
++		depth--;
+ 		goto recur;
+ 	case BTF_KIND_ARRAY: {
+ 		struct btf_array *a1, *a2;
 -- 
 2.43.0
 
