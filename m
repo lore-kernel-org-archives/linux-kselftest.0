@@ -1,62 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377191;
-	b=oU99jT68CaJAdmud88J55/y1QKLfkyfCAyueY5144L4w6oZTFYM2a0r3LvFYNprJeS0I
-	 HPRtqAW/vToZUrVrd1/2VUgU6lKSpm/XD0yCRZtqO0W7k9uK4LiDMX0FdrWX782GU2HDU
-	 uDhHfBYvnLMUhB9IfTB8QOf3OUmDMjthXxDHVn55ZR4oB+d9lDlQUYDLqebua1ne6JKuN
-	 O4Ri7PVCO+jSw/hTI0uafzSlSbFx2dm1mElIe4Onz5yT7rraWY/oXBhWsa55x6wcCdTs7
-	 NZHqjavV1Q6Fjwgv/FCXEj5R38mHB0WC+wmN6O/MayS+gDYL3njr+ONoN1UI93CFACg==
+	t=1797377214;
+	b=DlghMv8GWOwnWfXjmj1RurR3Qn5GjWzn3+WI1xuVnBQgqawzaK583eSxO7BZ5O7VG1qH
+	 rz09PntjmxdGhpLMkuY+yj2b+0DuX0tE9zGA9tHF1BuW0+gkoscUuJjIbVqV0RpVnq5aB
+	 STUWrlzWiqXR2TeQKtluJEM38qOgapXnj2KCpRUT0bUjbTzPlzi6I0TB5KEdZ8oyunQIB
+	 5/y6cnD2CXwxNEcDcxQegINynQYX3y1cVf1447VdaGGC30ZBM1fw3bYEn3z/sym2fpHj2
+	 WaPhu/w6oMqqdHId9VDCiCW7pZiSybgcGyUHaUM7WnAe4t6IQ1MayZf2p99ll1YdF6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377191;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=pJYBEfCrn1K6QLYYlaqAXwRC3BwpunE2JJaSDz6qPy4=;
-	b=E5SnzGSNCKVMDISDQcMgWMMcgAA2xUbYyXrrA0SD1VSb4GufH7grk7Wv0VLa8IOLEuDf
-	 Lg8Mi3rfgAMyrc5bMRApO6Y3vvDdyXI6eTmYSq7wx/3w/5j9AEblkkKQGNfKOoLP28hx0
-	 n3pVXMdqYe7KePMTPxkJSjGxaTD4RTaMl+Q9neoS90SINwgR6kJSriqxnJam+sJcbOZYK
-	 u12g6sShDLIhMRrJ7Cav+on+YkgvGwQtrLhc6v248Jvbzipc69gFjmjenaeyU/lVvbdOK
-	 9UAhpn3ZeFJzqGIL3QtN9KwpEPlpZtUtwgjC5b/Fq8DpDGQD49fPtPE/5C45zTOuEgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377214;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
+	bh=SrJLCKSqBja55dU/b9WBvSLCnnFVLZXdO08/d//2GYs=;
+	b=Pw2mYGYki9f5Dtc4mphq2buX0it0JN46mzyLY3EeqlF0xL1/FCfNpi1wCMn+cBBNxFQ5
+	 Gv/KlKJzZUUwLScb15I+6B2Je8On+NGPnLUVtq6mII2ad0JDzXRF+gx/XWbO0VzhR+/sf
+	 0lQmrIBdqAo7tJqWHI2QG8MWMefiOefjmmgoec0qD5Y9MJxniVzY1fjpfT87VAxjBnIrM
+	 Cw057NZbtkdPu4sqdvRKWX8DyiYq8TZ7Qc5ds1B1z4ZpbbizJyQo1TNOCoOqkN/3kT4r4
+	 sdP9E84h+UjJAMEyAtPBT7pc4KWJVnekG1Piv1OFUvkPG6EkoePaEolGE1WhfDSSNZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRLJv3kW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=b9uC1Jvg;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA981606A31D;
-	Tue, 15 Dec 2026 23:26:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1292606A31D;
+	Tue, 15 Dec 2026 23:26:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1292606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRLJv3kW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98E6C1F00936;
-	Tue, 15 Dec 2026 23:26:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797377190;
-	bh=pJYBEfCrn1K6QLYYlaqAXwRC3BwpunE2JJaSDz6qPy4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HRLJv3kWGMZ7D395v3GqgR32+XfSYWMuhqaf9thpijDvbez9G8u+fj0GjuLASlpkb
-	 mzYahvpDAZZlI/34ij28TiREpTPfJpAVmNphRAKRVn4mX+P1fZDR3EShp8vdMC75Ha
-	 jGnyiZbd+cg1A/GC65wOeKChBVuSZPGU4A1dHMhU3Crk0ztz3ba++o65SPy1uHbLpZ
-	 5PNtbOS5J5R3OLI/KidsdJX1IWM0rVFP24/Esc3UF838CYNOWz0rLnTuMqH98nW2nr
-	 gDSROVe5RRqKFLKdoPo781rK73qvKqhTOoj6Kg1h5F+F7qrwhmSheAKQXXbIRtFTcV
-	 48Sqo2roYXM0g==
-Date: Tue, 15 Dec 2026 23:26:16 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Will Deacon <will@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Shuah Khan <shuah@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	kernel-team@android.com, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kselftest@vger.kernel.org, Fuad Tabba <tabba@google.com>
-Subject: Re: [PATCH v2 00/11] kselftest/arm64: Add coverage of interactions
- with KVM to fp-stress
-Message-ID: <5ac51c6f-9bde-453a-9858-60e85dfb1150@sirena.org.uk>
-References: <20261105-arm64-fp-stress-kvm-v2-0-81a5172468f0@kernel.org>
- <179710104258.2795047.9674963313956268958.b4-ty@kernel.org>
- <6b0178c3-f455-4417-bf55-2a225c7c8788@sirena.org.uk>
- <20261215202100.1264462-1-fuad.tabba@linux.dev>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=b9uC1Jvg
+Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
+	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BFLFXlJ447791;
+	Tue, 15 Dec 2026 15:26:43 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=SrJLCKSqBja
+	55dU/b9WBvSLCnnFVLZXdO08/d//2GYs=; b=b9uC1JvgF6h8N66N2WzWioiz26g
+	bEryHcSBPZ9Uv0IK7j4Py+zr0jwh1zRp7Gpz8xrHAp3DirRJi/fMGP1j5Wrfe1oW
+	ybLGrSYnH8W12P/um3cxfRSqXZ95taQaTWQjZ5uc5AbG7i5yzlf+rSJhnwzGwdST
+	ibyDSqH5KJKydy1M61SiH/k0qrqdeN73qga+ZwlsjW8iIEw5vjnlCQhNAjkz/1XE
+	ShBRF3zTZgq+NFby/ir+b44or7xC/9wuMIxNl/tp8acEAfPXiXMl2F4VXxdZcDw7
+	N+imhjCHBAQtCzXwNzU6lrAPRDfRV6XbmvjTelzM/ZSaiDGp2o0pf/cQa6A==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by m0001303.ppops.net (PPS) with ESMTPS id 4jkd5592x6-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Tue, 15 Dec 2026 15:26:42 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1c::11) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Tue, 15 Dec
+ 2026 23:26:42 +0000
+Date: Tue, 15 Dec 2026 15:26:40 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Michal Luczaj <mhal@rbox.co>
+CC: Stefano Garzarella <sgarzare@redhat.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Willem de Bruijn
+	<willemb@google.com>,
+        Simon Horman <horms@kernel.org>,
+        "Michael S. Tsirkin"
+	<mst@redhat.com>, Shuah Khan <shuah@kernel.org>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH net 3/4] selftests/vsock: simplify loopback tests
+Message-ID: <ayHMsEH96FgxXPgf@devvm29614.prn0.facebook.com>
+References: <20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co>
+ <20261215-vsock-ns-loopback-seqpack-v1-3-c9a98e4aeb34@rbox.co>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -66,75 +84,130 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="vgljfRiV/EPgk8xq"
+Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <20261215202100.1264462-1-fuad.tabba@linux.dev>
-X-Cookie: Slow day.  Practice crawling.
+In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-3-c9a98e4aeb34@rbox.co>
+X-Proofpoint-GUID: I3UJvynVNpXODzaZeInqBImPD0f2RfkK
+X-Proofpoint-ORIG-GUID: I3UJvynVNpXODzaZeInqBImPD0f2RfkK
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5MyBTYWx0ZWRfX/RQYe1fxDP23
+ 9+YisSo59grT9c0Ubm1AnAZJ4k2UjpyICD4Lrf+QnuJMDrnp/75V8tZoZTzaY+9HXiC4jyJIXF8
+ BUDtYTpPO76ntCEg7ODmZTiXJ++VLu8=
+X-Authority-Analysis: v=2.4 cv=KaxHIgYD c=1 sm=1 tr=0 ts=6b21ccb2 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=_78whYxrdx1mplLwxq1U:22 a=VabnemYjAAAA:8
+ a=p82K4lYk2V2Aafn2va8A:9 a=CjuIK1q_8ugA:10 a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5MyBTYWx0ZWRfXwrHp6mnXB4/D
+ blWPl0iXrO7kjbZX/VDKxmk8eQC2EK800AQDiPInIV5KB4hKweplK4MKw/LKujCuW6rui2HbpcT
+ fzlY2naipluDKE7IEIGh9AZ3nr4Wgn+mzPdS5f/i8W0SHnNDlkINqOS3miu+/jN+2iNHq3vFRwZ
+ gxNKlWVbHBL7vwmrjCMdPygkg39sP5vV2d+MS+pXcDVhnd3NqtLvkyBs/twp00S3/prE7IS+WJD
+ QgAd6bGkIQsMArBpTNOCe3COBcOS+GlixE3qNGynpsRkLhQw4h1m7anJHpmaJiLB7WqwycMbYfH
+ egGjPYZYAmbSBccefooUjz3O7LUVXhRbuJORVcj9heySy1Wsu7po9ZCOSVVzr/67eTOIDGaDtHg
+ 9ljsI+jZXvt2bqDRGms3a4QxsF4oMVPwH4jZyXJNxoL3mZJmJRwiFHlHvGi9bzuv3XWqMK66/nS
+ MLSa+bFmHaiF/h+B6NA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
 
+On Tue, Dec 15, 2026 at 04:58:50PM +0100, Michal Luczaj wrote:
+> Let __test_loopback_two_netns() take the expected test result so the
+> passing and failing cases can share the logic. Fold in init_namespaces().
+> 
+> Signed-off-by: Michal Luczaj <mhal@rbox.co>
+> ---
+>  tools/testing/selftests/vsock/vmtest.sh | 48 +++++++++------------------------
+>  1 file changed, 13 insertions(+), 35 deletions(-)
+> 
+> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
+> index cc7e34f721b1..efa36f56d8ca 100755
+> --- a/tools/testing/selftests/vsock/vmtest.sh
+> +++ b/tools/testing/selftests/vsock/vmtest.sh
+> @@ -1151,62 +1151,40 @@ __test_loopback_two_netns_sotype() {
+>  
+>  __test_loopback_two_netns() {
+>  	local -r SOCK_STREAM=1
+> +	local exp_rc=$1
+>  	local rc0
+>  
+> +	init_namespaces
+> +	shift
 
---vgljfRiV/EPgk8xq
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+nit: would be nice for shift to come right after the assign/declaration
+blocks / before function calls. Definitely not worth resending for
+though.
 
-On Tue, Dec 15, 2026 at 08:21:00PM +0000, Fuad Tabba wrote:
-> On Mon, 14 Dec 2026 01:50:20 +0000, Mark Brown <broonie@kernel.org> wrote:
-> > On Sun, Dec 13, 2026 at 01:22:37PM +0000, Will Deacon wrote:
-> >
-> > > I think kvm already has selftests with a harness for running guest code,
+> +
+>  	__test_loopback_two_netns_sotype "$@" "$SOCK_STREAM"
+>  	rc0=$?
+>  
+> -	return "$rc0"
+> -}
+> -
+> -test_ns_diff_global_to_local_loopback_local_fails() {
+> -	init_namespaces
+> -
+> -	if ! __test_loopback_two_netns "global0" "local0"; then
+> +	if [[ "${rc0}" -eq "${exp_rc}" ]]; then
+>  		return "${KSFT_PASS}"
+>  	fi
+>  
+>  	return "${KSFT_FAIL}"
+>  }
+>  
+> -test_ns_diff_local_to_global_loopback_fails() {
+> -	init_namespaces
+> -
+> -	if ! __test_loopback_two_netns "local0" "global0"; then
+> -		return "${KSFT_PASS}"
+> -	fi
+> +test_ns_diff_global_to_local_loopback_local_fails() {
+> +	__test_loopback_two_netns 1 "global0" "local0"
+> +}
+>  
+> -	return "${KSFT_FAIL}"
+> +test_ns_diff_local_to_global_loopback_fails() {
+> +	__test_loopback_two_netns 1 "local0" "global0"
+>  }
+>  
+>  test_ns_diff_local_to_local_loopback_fails() {
+> -	init_namespaces
+> -
+> -	if ! __test_loopback_two_netns "local0" "local1"; then
+> -		return "${KSFT_PASS}"
+> -	fi
+> -
+> -	return "${KSFT_FAIL}"
+> +	__test_loopback_two_netns 1 "local0" "local1"
+>  }
+>  
+>  test_ns_diff_global_to_global_loopback_ok() {
+> -	init_namespaces
+> -
+> -	if __test_loopback_two_netns "global0" "global1"; then
+> -		return "${KSFT_PASS}"
+> -	fi
+> -
+> -	return "${KSFT_FAIL}"
+> +	__test_loopback_two_netns 0 "global0" "global1"
+>  }
+>  
+>  test_ns_same_local_loopback_ok() {
+> -	init_namespaces
+> -
+> -	if __test_loopback_two_netns "local0" "local0"; then
+> -		return "${KSFT_PASS}"
+> -	fi
+> -
+> -	return "${KSFT_FAIL}"
+> +	__test_loopback_two_netns 0 "local0" "local0"
+>  }
+>  
+>  test_ns_same_local_host_connect_to_local_vm_ok() {
+> 
+> -- 
+> 2.56.1
+> 
 
-> > I did consider this, and did actually try that way a while back.  In
-> > general my experience with selftests referencing code from other
-> > selftest suites has been that it's a relatively frequent source of
-> > breakage, the typical pattern is that the tree being referenced will
+LGTM.
 
-> I tried porting fp-stress-vmm to the KVM selftest library, with the
-> magic of AI, to see what it would involve. I think the library is the
-> better place for it, but it's not straightforward, as Mark noted. Other
-> suites can't build against the library, since it doesn't have an
-> equivalent of libcgroup.mk, so fp-stress would have to run a binary
-> built under kvm/.
-
-Yeah, that sounds about what I was seeing - it's not impossible but it's
-a bunch of work, most of which is in the build system, and the result
-has clunkiness that it's hard to get excited about unless you do even
-more work.
-
-There's a project here with kselftests providing libraries in general I
-think, this should be easier than it is.  I do have a backlog of half
-done kselftest build cleanup stuff I need to get round to, but that's
-all for more basic issues.
-
-> In this series, the duplication already isn't free. The IPA size is one
-> place where the two differ (see my reply to patch 8). If other suites
-> could build against the library, moving the VMM to it should be easy
-> (famous last words).
-
-Having done it it's definitely not free, my thinking was that the cost
-was pretty much all up front, once it's there anything that breaks it
-would most likely be an ABI break or extremely shiny new architecture
-that's a lot more invasibe.  As a VMM it's pretty dumb so if there is a
-generic enough library it should be able to fit, it was the getting to a
-library in an ergonomic fashion bit.
-
-> FWIW, I tested this series on QEMU (VHE, NV and pKVM hosts) and on an
-> Apple M4 (pKVM).
-
-Thanks!
-
---vgljfRiV/EPgk8xq
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmshzJgACgkQJNaLcl1U
-h9BaCAf+MMwT7CMroTymYy6TTQvju/VTKn87q8UcLW0SeahP2hU1DQfugEgooEPU
-Lk1DAjlA2wBPBBsL1v3Khb/UxNmzNZ44wk0m9yLwLXZqtKTfaMGZWDZp69NxyM6D
-pTcheGInbSKi+MjSb0O5AxFWiTBtYSkQlZCos6rqqzXiaBk9l5h92+zc+cAn3dPa
-c1s6veujd+RMwJMQD5BnoOycSqgu23DWbzc5cj7SQGSeHxeYcVa0pX4sBc0H4Wy+
-6ewfmDdEHfslNO0grxegIDm39L0KZABnJgdSvBpCOA6Blaui6v7SzKqn0umlkjKg
-eF9suVWL+/BI5ws8igHDhgKF2ustcQ==
-=d9gt
------END PGP SIGNATURE-----
-
---vgljfRiV/EPgk8xq--
+Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
