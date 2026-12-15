@@ -1,82 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324902;
-	b=g1Uj8eOXOrT9RLYnrUCqxbvnB2zQ8HSc7bihNDDsiGxYlNZx3ntqS5Sa75kT2+Im+bh6
-	 v4NO6ax5ywt4kGVoqNbg8HUVjw48p5szMN6Ob8W6YuIaGCfVtGQ0XoBmEC3Hpe0yjqVa7
-	 qloeyd0OeNCucM0+sP1d+jsEyr6dflEI7yReeTAzqlUt+vd72Uw5j4p/EXHIo0mdIcrXE
-	 uOED50cjeWNNvbVW+ANDHaVuEgwJwXXkxOvRiAOA02d41cEM3ijbz2EjC5+UEuLqQhP3e
-	 ZYUSp4+BLTVDGuc8YXp1eUylALT2uLMlndJHW0U68wgxPkgsAA7Rn3YpfLSCuHZ6+rA==
+	t=1797325424;
+	b=D+pYHDnGOxBKQ1Vd1Fs65sZbAVVMWINPBVtOR8t6W2fzllDV1XI2dC9hjBrI39G/gdt/
+	 qKIjJodEaVVjRQY2lf6pMza5aYVp6dVC8Z8cgkHvUOyC/M2LUU8N3W7MEu23VNfGC5RS3
+	 kRsTEdjqKJNVgnpaQ+UajnNH+VIVn8dQi11bqXZGaTReyKu40Ud46g+O1e9jry3DxU5CC
+	 DhQgo7Gm/EBUcgbwechIg2d/+82iUTANGbT0ljtWCIq5KEfFRXPlS7tUH2rpu1ZrrO3qT
+	 cdQNJxwaic4d0ge7D4XD3fPl7E6zf+ZBG93UOLrsKJm4/xuSqREhJValmPHxJiVaB9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324902;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Y35j3teAxnmfSyA+25UEXyYCOb6l/I+JgQgjTJv6+J0=;
-	b=w3pcMI2LIz37xkNfdbOCaYeazk28j0VFKTc9wtNn7Ze3kpRE6baH19izzyxIhtLGmuGq
-	 PggHMi/NPhSFc9KOxxU09OwrYxuhjdRadkLBfW+uGFKsjvOvDnB4DA3U/u6JB3dNbbZur
-	 MJ5BswivTkUN5mXsI+CQ4Ln1Nldu0lVwv4ds41SOZzMW38Q2UhTF8tHZvHjrPdGDLU5Jl
-	 ep+j1HjGGJJnNypoZem7FKdZxa9s+rmFWQdu+jOgIBtXetqAtyYc7z9qiT+/JC89c8B8b
-	 Tp641zo+bDpIwJzaPR0jxnGMTpcU7yb3O970Woq70Qhe5xvu3Ht4BV69JdMHB3J/4ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325424;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0cO56l0L95fd+/54vuLO2NsiE0/RAc1J5J7tMEXcIxE=;
+	b=44XnMOoK/N/6c7V1MxiHm1ENhd4+FxiMyI94y9Klw5Tq9emMs2fuOyVig2mKEzEKyOug
+	 GcXtdIQYWkdF2LdaUNnejwFHZ8YfRG03q+2QmDpU0yOe3YJBNT64NDpEBB3SOMvGzZbl2
+	 JPQlprLZcVnKAb+Vrn27S9XpppzVsMonoT1AzQSIWlVeeNqgcV8SYxvBn6jh3e3XEVppY
+	 rvnRaIPruDFgvG6KngLbRi2OMqMjD92nm1IZ5nK2mGViVl7QVDpS6dQyKBRJlOoKJ0DQ3
+	 OJ/wtjRLnLYRzbS7rivJlVNY4kYZ18JNPi2wJMP0c8P/AnN4YxIzpOLR4YXurgeIjBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OCyaqjhW;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E6D606A31D;
-	Tue, 15 Dec 2026 08:55:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60E6D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OCyaqjhW
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3UBdn1815579;
-	Tue, 15 Dec 2026 08:54:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=Y35j3t
-	eAxnmfSyA+25UEXyYCOb6l/I+JgQgjTJv6+J0=; b=OCyaqjhW05p5WznHc59tbh
-	FJVcb0pB7uwlQQafJFY4AZEuis5k8FcAGodReUgx4oKXUpsoXYW9DQMZlQZGje+a
-	SFAtaAwlJ+J01/ymwvkH3bgsXHb5590HMhmFzFZ5+xIfChuW1GP2d80RLcmZj6kQ
-	DAynhMtxSJ5IoMXBz9B8KqSzj2In94QgOYDo1MgaL110vnFxUtxBj9+8daLZMkUw
-	gREpabugN50S7knpu3fLtdDKhaquDahuVSw58Nv0gnQY33BPVZfSxCnVMdLTlhtF
-	4yexjyYVoP4qWVQnj+MxQBSk4E8aIMw7dsNLDnsQi6zWd+ksu0hAFEjLkysZ9lSg
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemecmp-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 08:54:20 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF86O3R1867331;
-	Tue, 15 Dec 2026 08:54:19 GMT
-Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9ygd53-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 08:54:19 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BF8sI5T8061364
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 08:54:18 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F064F5805D;
-	Tue, 15 Dec 2026 08:54:17 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8F9215805A;
-	Tue, 15 Dec 2026 08:54:11 +0000 (GMT)
-Received: from [9.68.10.25] (unknown [9.68.10.25])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 08:54:11 +0000 (GMT)
-Message-ID: <cf578bf2-672f-4e60-93dd-a4b59343d1f4@linux.ibm.com>
-Date: Tue, 15 Dec 2026 09:54:10 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42EA4606A31F
+	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 09:03:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42EA4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 63ea97aef86611f19a56ed5b684f684d-20261215
+X-CTIC-Tags:
+	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
+	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
+	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
+	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NO_NAME
+	IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED, SA_EXISTED, SN_TRUSTED
+	SN_EXISTED, SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS, CIE_BAD
+	CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD
+	ABX_MISS_RDNS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:f92c22c7-c1b2-4b91-997d-680a6965baf6,IP:10,
+	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:10
+X-CID-INFO: VERSION:1.3.19,REQID:f92c22c7-c1b2-4b91-997d-680a6965baf6,IP:10,UR
+	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
+	elease,TS:10
+X-CID-META: VersionHash:7db8b62,CLOUDID:e7f1bfbf2efb8dd7a17e5411a49a772e,BulkI
+	D:2612151703314MWYSRDB,BulkQuantity:0,SF:17|19|66|78|102|127|153|850|865|8
+	98,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil,Q
+	S:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,
+	ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 63ea97aef86611f19a56ed5b684f684d-20261215
+X-User: lienze@kylinos.cn
+Received: from localhost.localdomain [(39.156.73.11)] by mailgw.kylinos.cn
+	(envelope-from <lienze@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1426590511; Tue, 15 Dec 2026 17:03:27 +0800
+From: Enze Li <lienze@kylinos.cn>
+To: sj@kernel.org,
+	shuah@kernel.org
+Cc: damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	Enze Li <lienze@kylinos.cn>
+Subject: [PATCH] selftests/damon: skip drgn-dependent tests when drgn is missing
+Date: Tue, 15 Dec 2026 17:02:46 +0800
+Message-Id: <20261215090246.686895-1-lienze@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -86,97 +83,112 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v4 06/15] x86: unwind_user: Support Minimal DWARF CFI
- user unwinding
-To: Ian Rogers <irogers@google.com>, linux-kernel@vger.kernel.org,
-        linux-trace-kernel@vger.kernel.org, acme@kernel.org,
-        namhyung@kernel.org, dylanbhatch@google.com
-Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org,
-        mingo@redhat.com, tglx@kernel.org, bp@alien8.de,
-        dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
-        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-        linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
-        palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-        linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com,
-        agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com,
-        linux-s390@vger.kernel.org, arnd@arndb.de, linux-arch@vger.kernel.org,
-        shuah@kernel.org, linux-kselftest@vger.kernel.org,
-        linux-perf-users@vger.kernel.org, wnliu@google.com
-References: <20261214233628.2800829-1-irogers@google.com>
- <20261214233628.2800829-7-irogers@google.com>
-Content-Language: en-US
-From: Jens Remus <jremus@linux.ibm.com>
-Organization: IBM Deutschland Research & Development GmbH
-In-Reply-To: <20261214233628.2800829-7-irogers@google.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX176h9VeMTq6p
- 6SaX1nj2+BK6vKukqJxDLBuhedDtkRiDzmzH6LFVscn0+91rQCdQReaCWmxDW6MTvSImssFG8b/
- cTUyykJmiN/+6M5zX6OLtF/vqJ6MBJo=
-X-Proofpoint-GUID: anEmqS2gLnxjViRmX1wsqG1bCnS0zeth
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b21003c cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=1XWaLZrsAAAA:8 a=MqONNTMzmT78Hj8QwZMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: ho2K4tVbQemR2IcWsKBSbUPTNFEeHSDI
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX9KuJ2xog/++l
- 1DehBwiktgnPsJk8zhjY7767A9EldOnvaTaEEA849wLFSmmR3WBV8Ve6fkD436obKxySYqTqJTt
- i+lZlV+rDRXeGiX8wSKVkZN8xLsxifnzOQcaTbfasErgEQvERiCWhRlRIgPP3opaISPa76l4ADf
- u/0/ADWsa9J2ZPrf2x0SueQ6BstRQFE9+OE4zgfaMZqhSvoiI+kvd6tJXKCI2bwZBHx16zTSp/d
- AikBBmTwDqVbtX4eOQOlwncjaiptgDR6+YTiEkdw/Bjxeai7UwBmODRVQz7hr7jdU9rdQk5GW8x
- 1ewGvrVyOOXMChJmscqFQbl7H2ULUjg2C3uqbKErG7QVwD1jRRFuna2ubkl53amEnPF/C8X9DZT
- iNAD9f3WkxO2/2ySSHjay1fB59inNvDq7K6+HOn4GF5GSPCwKKhOSy4csboOKQPE/V2FN5lvUAh
- 5lpV69z/wnXuK7ZFucg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150033
 
-Hi Ian,
+Both sysfs.py and sysfs_no_op_commit_break.py call drgn to dump DAMON
+status.  When drgn is not installed, they exit with 1, making the
+selftest suite report a failure for a missing dependency.
 
-just as small nit found running b4 shazam to apply your series.
+An unready test environment does not mean DAMON is broken, so these
+tests should skip rather than fail.
 
-On 12/15/2026 12:36 AM, Ian Rogers wrote:
-> Provide unwind_user_cfi_arch() in arch/x86/include/asm/unwind_user.h for
-> both 64-bit x86-64 (%rsp=7, %rbp=6, %rip=16) and 32-bit IA-32 compat
-> (%esp=4, %ebp=5, %eip=8) user tasks, select HAVE_UNWIND_USER_CFI on
-> X86_64, and implement unwind_user_cfi_plt_frame() in
-> arch/x86/kernel/stacktrace.c to recognize canonical 64-bit and 32-bit
-> .plt0, lazy .plt, CET/IBT .plt and .plt.sec, and .plt.got stubs lacking
-> linker-synthesized .eh_frame FDEs (e.g. ld.lld).
-> 
-> Signed-off-by: Ian Rogers <irogers@google.com>
+Move the 'which drgn' check open-coded in both dump_damon_status_dict()
+helpers into drgn_available() in _damon_sysfs.py, and call it from both
+tests before the dump.
 
-> diff --git a/arch/x86/kernel/stacktrace.c b/arch/x86/kernel/stacktrace.c
+Signed-off-by: Enze Li <lienze@kylinos.cn>
+---
+Tested on 32-bit and 64-bit x86 VMs, both with and without drgn.  Tests
+passed with drgn and skipped as expected without it.
 
-> +int unwind_user_cfi_plt_frame(struct unwind_user_state *state,
-> +			      unsigned long vma_start, unsigned long vma_end,
-> +			      struct unwind_user_frame *out_frame)
-> +{
-...
 
-> +	return 0;
-> +}
-> +#endif /* CONFIG_UNWIND_USER && CONFIG_HAVE_UNWIND_USER_CFI */
-> +
+ tools/testing/selftests/damon/_damon_sysfs.py            | 8 ++++++++
+ tools/testing/selftests/damon/sysfs.py                   | 9 +++++----
+ .../testing/selftests/damon/sysfs_no_op_commit_break.py  | 9 +++++----
+ 3 files changed, 18 insertions(+), 8 deletions(-)
 
-Nit: Move the tailing empty line before the #endif.
+diff --git a/tools/testing/selftests/damon/_damon_sysfs.py b/tools/testing/selftests/damon/_damon_sysfs.py
+index e7095c336524..432c8c8823f0 100644
+--- a/tools/testing/selftests/damon/_damon_sysfs.py
++++ b/tools/testing/selftests/damon/_damon_sysfs.py
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0
+ 
+ import os
++import subprocess
+ 
+ ksft_skip=4
+ 
+@@ -19,6 +20,13 @@ if not os.path.exists(sysfs_root):
+     print('Seems DAMON disabled?')
+     exit(ksft_skip)
+ 
++def drgn_available():
++    try:
++        subprocess.check_output(['which', 'drgn'], stderr=subprocess.DEVNULL)
++    except:
++        return False
++    return True
++
+ def write_file(path, string):
+     "Returns error string if failed, or None otherwise"
+     string = '%s' % string
+diff --git a/tools/testing/selftests/damon/sysfs.py b/tools/testing/selftests/damon/sysfs.py
+index ce54fa21c09f..1e68f0e193f4 100755
+--- a/tools/testing/selftests/damon/sysfs.py
++++ b/tools/testing/selftests/damon/sysfs.py
+@@ -8,10 +8,6 @@ import subprocess
+ import _damon_sysfs
+ 
+ def dump_damon_status_dict(pid):
+-    try:
+-        subprocess.check_output(['which', 'drgn'], stderr=subprocess.DEVNULL)
+-    except:
+-        return None, 'drgn not found'
+     file_dir = os.path.dirname(os.path.abspath(__file__))
+     dump_script = os.path.join(file_dir, 'drgn_dump_damon_status.py')
+     rc = subprocess.call(['drgn', dump_script, pid, 'damon_dump_output'],
+@@ -237,6 +233,11 @@ def assert_ctxs_committed(kdamonds):
+                 kdamonds.stop()
+                 exit(1)
+ 
++    if _damon_sysfs.drgn_available() == False:
++        print('drgn not found')
++        kdamonds.stop()
++        exit(_damon_sysfs.ksft_skip)
++
+     status, err = dump_damon_status_dict(kdamonds.kdamonds[0].pid)
+     if err is not None:
+         print(err)
+diff --git a/tools/testing/selftests/damon/sysfs_no_op_commit_break.py b/tools/testing/selftests/damon/sysfs_no_op_commit_break.py
+index 5664f75186ba..90c9dff89201 100755
+--- a/tools/testing/selftests/damon/sysfs_no_op_commit_break.py
++++ b/tools/testing/selftests/damon/sysfs_no_op_commit_break.py
+@@ -8,10 +8,6 @@ import subprocess
+ import _damon_sysfs
+ 
+ def dump_damon_status_dict(pid):
+-    try:
+-        subprocess.check_output(['which', 'drgn'], stderr=subprocess.DEVNULL)
+-    except:
+-        return None, 'drgn not found'
+     file_dir = os.path.dirname(os.path.abspath(__file__))
+     dump_script = os.path.join(file_dir, 'drgn_dump_damon_status.py')
+     rc = subprocess.call(['drgn', dump_script, pid, 'damon_dump_output'],
+@@ -46,6 +42,11 @@ def main():
+         print('kdamond start failed: %s' % err)
+         exit(1)
+ 
++    if _damon_sysfs.drgn_available() == False:
++        print('drgn not found')
++        kdamonds.stop()
++        exit(_damon_sysfs.ksft_skip)
++
+     try:
+         before_commit_status, err = \
+             dump_damon_status_dict(kdamonds.kdamonds[0].pid)
 
-Regards,
-Jens
+base-commit: 36e685bf4b491d62b70ec301f5c659edb38b128e
 -- 
-Jens Remus
-Linux on Z Development (D3303)
-jremus@de.ibm.com / jremus@linux.ibm.com
-
-IBM Deutschland Research & Development GmbH; Vorsitzender des Aufsichtsrats: Wolfgang Wendt; Geschäftsführung: David Faller; Sitz der Gesellschaft: Ehningen; Registergericht: Amtsgericht Stuttgart, HRB 243294
-IBM Data Privacy Statement: https://www.ibm.com/privacy/
+2.25.1
 
