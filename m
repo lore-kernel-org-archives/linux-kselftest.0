@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360893;
-	b=d4/S4RqdvgmUZPUX8rwXvjGoA+ouFjN2AsZKVe+IpSE/Mo42SgFll27vTP/FJk2GlJS2
-	 //lGEZATDJps8n00u/YTsPgIc7Z309221Vp5prnZhw5wwv/JETdMq48sVs0I1BBg5NV4J
-	 LITiwSnt3Z4pXR9Q6InYnBmetldZKubJyY/mde6H+KKJecJjnmhfw82pH2na+jl8V/YG/
-	 W2WQUC2SyhRBfRmF6pL8ebCs/gp5FJ0nYT84EpqBwYoM3PmqrbkpfEGhMRkbUSDQG9GDQ
-	 TjPYOzGGwDWZTcrUjCiVlwcUjvUjOlOUUc8AJ1SiYO3Aj6FM7inPhP4Vn0AIDa+nygg==
+	t=1797360906;
+	b=bPznVBZxtkGVx5lCxvreKj4gPB3PXBC5fg31zi5CwyVkudMh8s5LmXTQ+T6FBYl3ad9z
+	 Alpd5JYyaAQwfy4WtBhM59trDvmcUqnPo6bWKX8T0Y18n72Gr3EQ9QE/LClNhEK94kGO9
+	 /Z//DeoZ0wzg/wj/YfDwwbobhAz5TRLBpUxVi9AgJwyzMIwzEV+nyAEZSZp6GEvwrOs0A
+	 EyJRq3AUGsO4pChp7m5vPRu2um9NdCugbHUe/50q9PUj1XHxRB3TAujQ1/7W2AP96QYfM
+	 QumAZZWeW9VoUFaSmei0UJaoegqVowzm68IW5kqoiuzMP0NurAL0ESTHDG+mN7LozEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360906;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vqu6VaszAz2Qw8vPQozzCEjAkGOhEYpY3iZnLVO8ckE=;
-	b=FtUrJ//hBy4t2Zp34IJQ6+BIJEN57s5fNtwnCFZPCsBTzRlFfcGrfrmEEXUOuR54YF3c
-	 wsLamy1UZRVc3TkmYzrsaKkQAx5RvRIb6/+MteXF1G1KwBdYhqardjUrnnYaEd06UEYOf
-	 d/8hadvFFSsOVitxv3luLY5WQ8pLE/LHBpk9XJxir09+wenl7cj+n3nxHAd+JlsonNS9z
-	 /IBuc3HynEli5o2SX7BYhE4Z8PRdPZF+K+qnkgp1/8mCLcxfz9YyIiiCP9ctomxuBkWLg
-	 iGWdN1Mer0SogVF2xAX8NE+fb0MqjFo//m4uwUhZSb/7tmxcLdyS9JB26cHyspj4y6w==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7SRLKOdnSag4GYpFsYi2BT1MgETUeluZdSaPq6+hTRQ=;
+	b=KohBqXZjJIFYhJpbmSM+7bWGsjPqU+ej3EAxa/tci4I/L6agHeuw8VV0O3TgHqtPU3zx
+	 iRlv4nsAZF/Nwj29ptN7sGL5oJpcHgBtxZ5g6+UYtXwGDkhUmD8lMqZDN3Sdy0aSr9JwT
+	 sukkJWH9k+WSXM9CL1i731xO/oXmQENkIH+9ejPsI1cTn7d8AUj+68ZrMvvOuTZ4RJBf5
+	 bze5ntTeom1Md42/ZbGC5gco9MNG/UT+4dD57U1sXZagHQNapckt5Jggbwr9ZWuxANses
+	 x/OeUDDKcxZxQoCWD4pV1EFZ/Ku3bR569ZgRH4gJI7M3pavGl8VQNa509CfmaMZ/cYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EFSHT6mG;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l+wp2BcI;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1EDC606A324
-	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 18:54:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1EDC606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DFE4606A321
+	for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 18:55:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DFE4606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EFSHT6mG
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e62bd929acso567589b3a.1
-        for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 10:54:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l+wp2BcI
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8dfbecb6b2eso538052b3a.3
+        for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 10:55:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797360891; x=1797965691; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vqu6VaszAz2Qw8vPQozzCEjAkGOhEYpY3iZnLVO8ckE=;
-        b=EFSHT6mGx8wRDT4LdrJLW3o9V2jmlBstjOsyupw/K+4pxEcD0TIMRdNBXMgrv+WM+y
-         OqXEp4MVF53PDBkKXMmewn2tnv6HdizqboSnMa7avLd9heIH06AzG/7802UAHjritduy
-         F0fhz3IXnVgO6UkDP3Lp2KtlFPYxj2acT2rI4z90/Tq7A8bt/JqhaIC805lSW6FgEn1G
-         k/Y8mivX8JfH6Lr+lsemieT8Spqt0S6VK5eRAXuwIEVby/+lj1eVb3pO+vgN/MOVycBF
-         9aaoPr/st0V4eucldlE6qAXsc0fYtAIBQHdRlEgKAWVVGQRnEATRYjf/y3xfRwatvL7k
-         jynw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797360891; x=1797965691;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797360905; x=1797965705; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vqu6VaszAz2Qw8vPQozzCEjAkGOhEYpY3iZnLVO8ckE=;
-        b=IeSqj7n9SFG5TkFBuyq4z4lPr0JyrJTrXZnpRpesc14ikiJ/H2si1SoAjomvX2J36V
-         zOjqPPCUi++t35qlopEzE1OL2OVKvaTyZ23QyP3Taf7rd+COXja95vuResB9JXA2GDBV
-         2jaS+LLys8RKpxHdX9l3kyA6mZJcKNT0ofUTmzgkcH0uVBt4qOGcL1F0PoTASXfbFwyy
-         jTMXnYSVVbqq9xiQrM8TZLWyfI5q3e5uiwIKyMAQBLNWOxlah2miM5BDNCW26Ob9DLUI
-         HxoGh27g2uiM9wntcqTLtpCYCGtsENjLaud1XDpWgcKjHaHfOT179p/ac3YGk3S/vRme
-         Givw==
-X-Forwarded-Encrypted: i=1; AL+hErFTykwGv44zONY/Z/7WC1BdU6DhMF2clvxAkSgAv2zNQIwVjNUaEUkdrxOezftxBfpZRL4oqHKEdH+JluEK0cc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnpHxx3A5j6fr6F2wGCwrHqbkoGla1O776HZam/c73wX57VZ0Z
-	FG7GD2rH2YduihVt1kw4sUDPyVYt2tqRyD7gxoSswDnK8aGMTqcs2mBD
-X-Gm-Gg: AZFdTZds08xWllerCCcyfGCRPItecu6MGsHalnR03eUmyZN0Z03L0PacQQQNKglkX9v
-	jMhXRrfJGXid9bYy0SsDRMrLUACzgR2o4tL0ydX4qVaqvxMDyFjOGqZflD0dg2UkU/FYn1ZWTls
-	YgtxIveF7nOd3n1b/APAICMiMzycQKuM7AYlS4NbP94wDit6zu6FzcauaMqV6aJ6IeftM/Fzz7u
-	HCUggLJhrpiKCQvhcV0JpJRcnH6K4MFBDEP8wySwCkkH1mRRkBTFfFkhQ/wOqlwkBBmThsgDUXd
-	RCFT1GfRdLzLMhKe685mV1H5/zzXXp73U97jMhYIo0EZUg1v2Egc2Iud+uURkOQ0Rj+bhK1I1CP
-	VS7zizGOctmyzxHZtw2uWMNPX6sqX24gxuFPwYapB8T9xhvhY8KthLw82IQ5bNw8p9zE29XHSxo
-	3Ct/D7PrS7upA6JCuSeL3Kow8Plq4MH4RrSt2NkrY0dzrzGj64zYWiF1XcokEBT+D7t4IwQ+M0R
-	WJCcnhL5Osk/QNNfgq0+5LqZb6Ug9UufZePiEWFnz3fal3iBQfQh++IZqhuDLI+o+Tb0WP5MsaX
-	dHhDBJknmpsK6IFGPT66971eiiKSYzl2WaHZ770ot3R6An9MvH7OWiFyVNHHYGndQae+uySxi4E
-	ENvIAmRutvPbiHHVpA86H9q0sEy0=
-X-Received: by 2002:a05:6a00:4514:b0:8e1:128:425d with SMTP id d2e1a72fcca58-8e9eb2a2be8mr8803111b3a.59.1797360891118;
-        Tue, 15 Dec 2026 10:54:51 -0800 (PST)
+        bh=7SRLKOdnSag4GYpFsYi2BT1MgETUeluZdSaPq6+hTRQ=;
+        b=l+wp2BcI/5bO8OlHtuIRn1Ql6Nqje7Nj52Okhiegz0DAvI3DMgkqPO9eEJyAfHpPVZ
+         ZAqI4aynuaoCrWwNjhGvzsBgf0j8z2YzAIc6Q5Cz7ZbS/6WOJSiWLhqL3346FIRRkhpx
+         3ZBSF64+ygOBKPbkNQRZZE08173iDCgRkVK35VTWsA8It3EaGb7NeMNsmEHVgFKQLSUr
+         XlALFhUPFyld0UBehjfos+K8BKXO2iKFhALAUuT21xFtdciTEZXoJi83qw34Q+uZO27t
+         eCh4Xl6bT0WutFWL32QmXIBxw6U4fMxjGMKQEyFEMNCkjVI4T1/hooYGP35C+n+THDDr
+         c1hA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797360905; x=1797965705;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7SRLKOdnSag4GYpFsYi2BT1MgETUeluZdSaPq6+hTRQ=;
+        b=yUdq5om2v5INs/QdFdh4/I8oWItdFHQjBj3t9ucNKDJM6PU+AQ2u1kOF3VDH6wN7sW
+         Wnw+LowcZA/PSAw+2Z3j6z+DWKd1UDD9DH6UCxjbH1PBTgZfOMNfrUkIiEnThmRDR03r
+         nPAdpIOAb1X7yVUG4ZMYZbNHodWP2dmMuswktHcUvJ7JokQrFGgv9WW6zdFnMUp5BB1m
+         sDOh12PBpW2GI2x6KKdtJWyKdQOrBxZzL4PsPhVCxubyl9StOjHlSIvufyZo2dlyWedJ
+         uawBWoDXkdEXPc+/0KnoSKkx6t++KUdmKmQzgjY8E/DcVOoOAJkb4dlZMU+xYkpW2wY2
+         gNiw==
+X-Forwarded-Encrypted: i=1; AL+hErGtEO8gZWlYPrCfW6tX4uFjTGAk5e4JShxZ/LZXYOqGf9egyln5tbhZkRqIKhx9RQWFvUBw3o12mv6XLHB7eYY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKrNMbJObSH9wSsZXw28mWNSU7OXU/htvKUh1y4RKDVdnYmd45
+	0bj/Kp+i4dqQOjWfvDZVKWvEdVVJ4puYflk3FrHv/Y97+SGdYNHeNMLa
+X-Gm-Gg: AZFdTZf801/ravaBIzo6UqEwwytC4Bp8qUaN54x7x2nKDKi5LVmWNEKKLahpWpOaNgF
+	yxwRodfPxRsHd6BRuenAB1CNVPd84DG5tBDlU7l6AVLe8BQ7CdfoFXc5UB7mCYufgyFstmAGFDc
+	WTpkc1vKkT7mLniSvkOT7xL/0otuXDrUE3YTD2imbMIqjgpEo6vkOfq0nPk8GceUjAn/uR1XuQR
+	WhiN1QBLn7n1xzlpAPx6eEHhlaR4IkNuRDUy1sRj48UJSPL9l11Ejb+kKxfEAxe93AO/t5G88PJ
+	/MGm+1d5KxzwIkmTWBWzPlcwFHhOxijR6XWBtVHh/C0uuF5foO/YXo+pPAKgz9OwtjLFUPG5JZk
+	VVLEptgKEP/MzHyLdukwJeF6kC4MOg1yxk2XpOL/Qj56GgZoEkDEeP+aZdy03RilqqPel5klRTj
+	Gi+j+kMsWgJnBdMPPaA9ryscTR7Na4ILJwGFRpI1LifMqUnKnq90xRzIysu8YSoZWBsV9z+X8PV
+	rzGrI9we3mLCvBh+fKt4koMs/p/fgGsbDAZGf9jcUX0EprQypz4uc6ErLxnBIJcZi/GCiWlE0R2
+	sjlkGWA6+ghNkuBSzab9wafy1rgtE3f83SZIWCqxK/4szDRftmy7PUyF9IKE5TbDPPjAwsD3/CJ
+	9DcOwCIxUqkTBoJshiSqAxw0oXY0=
+X-Received: by 2002:a05:6a00:3cd2:b0:8e1:d39d:b2b3 with SMTP id d2e1a72fcca58-8ef4f308728mr2675510b3a.38.1797360905290;
+        Tue, 15 Dec 2026 10:55:05 -0800 (PST)
 Received: from Inspiron-14-5420.. ([2402:e280:21c6:671:d2:60ce:e9d8:8ac8])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608c3a3sm2874556b3a.5.2026.12.15.10.54.45
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608c3a3sm2874556b3a.5.2026.12.15.10.54.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 10:54:50 -0800 (PST)
+        Tue, 15 Dec 2026 10:55:04 -0800 (PST)
 From: "Hemendra M. Naik" <hemendranaik@gmail.com>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -98,10 +99,12 @@ Cc: davem@davemloft.net,
 	vishy0777@gmail.com,
 	tahiliani@nitk.edu.in,
 	"Hemendra M. Naik" <hemendranaik@gmail.com>
-Subject: [PATCH net-next v12 0/4] net/sched: sch_fq_pie: add per-flow class statistics
-Date: Wed, 16 Dec 2026 00:24:30 +0530
-Message-Id: <20261215185434.389210-1-hemendranaik@gmail.com>
+Subject: [PATCH net-next v12 1/4] net/sched: sch_fq_pie: add per-flow statistics via class ops
+Date: Wed, 16 Dec 2026 00:24:31 +0530
+Message-Id: <20261215185434.389210-2-hemendranaik@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261215185434.389210-1-hemendranaik@gmail.com>
+References: <20261215185434.389210-1-hemendranaik@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -113,103 +116,243 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-FQ-PIE runs an independent PIE controller per flow but exposes no
-per-flow statistics. This series wires up fq_pie_class_ops to expose
-per-flow AQM state (prob, delay, deficit, avg_dq_rate) via
-'tc -s class show', following a similar pattern as FQ-CoDel.
+FQ-PIE schedules independent PIE controllers per flow but exposes no
+per-flow AQM state. Without class-level statistics there is no way to
+observe the per-flow drop probability, queue delay, deficit or dequeue
+rate from userspace.
 
-This patch series is accompanied by a companion iproute2 patch series that
-will be posted on net-next as well.
+Extend tc_fq_pie_xstats with a type discriminator and tc_fq_pie_cl_stats
+for per-flow metrics. The nine existing __u32 counters keep their
+offsets, type is appended at offset 36 and class_stats follows it,
+growing the structure from 36 to 64 bytes.
 
-Both the kernel and iproute2 patches can also be found in GitHub:
-- https://github.com/H-N41K/linux-net-next/tree/fq_pie_class_stats/
-- https://github.com/H-N41K/iproute2-next/tree/fq_pie_class_stats
+Wire up fq_pie_class_ops with walk, dump, and dump_stats only so that
+'tc -s class show' reports per-flow state (prob, delay, deficit,
+avg_dq_rate - the last if dq_rate_estimating is enabled). leaf and find
+are also added, but as required stubs. Filter attachment callbacks
+(.tcf_block, .bind_tcf, .unbind_tcf) are omitted.
 
+Used WRITE_ONCE() macro to guard following variables:
+- deficit
+- qlen
+- backlog
+
+The changes here have a companion iproute2 change,
+"tc: fq_pie: add support for printing per-flow PIE statistics".
+
+An iproute2 without the companion change in this commit still calls
+fq_pie_print_xstats(), which only understands the first 36 bytes.
+Those are always zero for a class dump, since fq_pie_dump_class_stats()
+never touches them, so it prints a plausible but misleading all-zero
+class instead of refusing to decode. The reverse direction is safe: the
+companion change's fq_pie_print_xstats() copies only the bytes it
+receives into a zeroed buffer, so a 36-byte payload from an older
+kernel leaves type at 0 (TCA_FQ_PIE_XSTATS_QDISC) and prints the
+familiar qdisc counters as before.
+
+Signed-off-by: Hemendra M. Naik <hemendranaik@gmail.com>
+Signed-off-by: Vishal Kamath <vishy0777@gmail.com>
+Signed-off-by: Mohit P. Tahiliani <tahiliani@nitk.edu.in>
 ---
-Changelog:
+ include/uapi/linux/pkt_sched.h |  19 ++++++
+ net/sched/sch_fq_pie.c         | 110 +++++++++++++++++++++++++++++----
+ 2 files changed, 118 insertions(+), 11 deletions(-)
 
-v12: 
-- Addressed Sashiko review comments:
-  - Addded doc strings for type variable in tc_fq_pie_xstats.
-  - Revised commit message to clarify iproute2 companion patch's behavior with older kernels.
-  - Removed WRITE_ONCE() macro on variable vars.accu_prob.
-  - Added WRITE_ONCE() macro on flow->backlog.
-  - Clamped flow->avg_dq_rate to U32_MAX.
-  - Updated tc-pie-xstats doc strings in tc.yaml to reflect the clamping of avg_dq_rate to U32_MAX.
-
-v11: https://lore.kernel.org/netdev/20261204190143.633361-1-hemendranaik@gmail.com/
-- Addressed Sashiko review comments:
-  - Made use of WRITE_ONCE() macro on per-flow variables: deficit, qlen, backlog, vars.accu_prob
-  - Updated tc-pie-xstats doc strings in tc.yaml
-  - Updated the commit messages in patches 1/4 and 4/4
-
-v10: https://lore.kernel.org/netdev/20261109071017.438478-1-hemendranaik@gmail.com/
-- Update Documentation/netlink/specs/tc.yaml for fq_pie
-
-v9: https://lore.kernel.org/netdev/20260928043358.6866-1-hemendranaik@gmail.com/
-- Add a blank line between structs in commit 1/3.
-
-v8: https://lore.kernel.org/netdev/20260922205924.32173-1-hemendranaik@gmail.com/
-- No code changes since v7.
-- Reword commit message to reflect usage of div_u64().
-
-v7: https://lore.kernel.org/netdev/20260919060125.38063-1-hemendranaik@gmail.com/
-- No code changes since v6.
-- Rebased over the latest net-next tree and re-submitted patch.
-
-v6: https://lore.kernel.org/netdev/20260917204225.275251-1-hemendranaik@gmail.com/
-- Address Sashiko review comments:
-  - Revert the fq_pie flows range to [1..65536]. 
-  - Also drop the accompanying selftest 83be change.
-  - Compute the per-flow delay with div_u64() on the full 64-bit
-    nanosecond value.
-  - Widen avg_dq_rate to u64 before scaling it by PSCHED_TICKS_PER_SEC.
-  - Document the 36 to 64 byte xstats growth in the patch 1 commit message.
-  - Fix selftest 83c0. The ping payload exceeded the TBF burst so no
-    packet ever reached fq_pie, and the missing -W left the run waiting
-    out ping's default timeout.
-
-v5: https://lore.kernel.org/netdev/20260902035231.81866-1-hemendranaik@gmail.com/
-- Addressed Sashiko review comments:
- - Omitted .tcf_block / .bind_tcf / .unbind_tcf from cl_ops (statistics
-   only being exported; filter attach to fq_pie is now disabled).
- - Dropped empty tc_fq_pie_xqd_stats placeholder; class_stats is a direct
-   struct member.
- - Limited flows to [1..65535] so per-flow class handles fit in a 16-bit
-   TC minor.
- - Rewrote selftest 83c0 with TBF + fq_pie, ping traffic, and
-   matchCount 1 on per-flow stats output.
- - Updated selftest 83be for the new flows limit.
- - Dropped the tools/include UAPI mirror changes from patch 3/3.
-
-v4: https://lore.kernel.org/netdev/20260727164056.106203-1-hemendranaik@gmail.com/
-- Fixed unaligned commit message; moved typo fixes to another patch.
-
-v3: https://lore.kernel.org/netdev/20260630183702.170798-1-hemendranaik@gmail.com/
-- No changes since v2.
-- Resent after the previous submission was deferred due to the
-  net-next tree closing during review.
-- Updated corresponding iproute2 patch in response to review comments;
-  kernel patches unchanged.
-
-v2: https://lore.kernel.org/netdev/20260614125000.6058-1-hemendranaik@gmail.com/
-- Addressed ABI backward compatibility issue for tc_fq_pie_xstats.
-
-v1: https://lore.kernel.org/netdev/20260531125314.22492-1-hemendranaik@gmail.com/
-- Initial submission
-
-Hemendra M. Naik (4):
-  net/sched: sch_fq_pie: add per-flow statistics via class ops
-  selftests: tc-testing: add fq_pie per-flow class stats test
-  net/sched: pie: correct tc_pie_xstats field documentation
-  Documentation/netlink/specs: tc: describe fq_pie per-flow class stats
-
- Documentation/netlink/specs/tc.yaml           |  57 +++++++--
- include/uapi/linux/pkt_sched.h                |  23 +++-
- net/sched/sch_fq_pie.c                        | 110 ++++++++++++++++--
- .../tc-testing/tc-tests/qdiscs/fq_pie.json    |  27 +++++
- 4 files changed, 193 insertions(+), 24 deletions(-)
-
+diff --git a/include/uapi/linux/pkt_sched.h b/include/uapi/linux/pkt_sched.h
+index 490efd288526..257c78013e12 100644
+--- a/include/uapi/linux/pkt_sched.h
++++ b/include/uapi/linux/pkt_sched.h
+@@ -953,6 +953,21 @@ enum {
+ };
+ #define TCA_FQ_PIE_MAX   (__TCA_FQ_PIE_MAX - 1)
+ 
++enum {
++	TCA_FQ_PIE_XSTATS_QDISC,
++	TCA_FQ_PIE_XSTATS_CLASS,
++};
++
++struct tc_fq_pie_cl_stats {
++	__u64 prob;			/* current probability */
++	__u32 delay;			/* current delay in microseconds */
++	__s32 deficit;			/* number of remaining byte credits */
++	__u32 avg_dq_rate;		/* current average dq_rate in
++					 * bytes/second
++					 */
++	__u32 dq_rate_estimating;	/* is avg_dq_rate being calculated? */
++};
++
+ struct tc_fq_pie_xstats {
+ 	__u32 packets_in;	/* total number of packets enqueued */
+ 	__u32 dropped;		/* packets dropped due to fq_pie_action */
+@@ -963,6 +978,10 @@ struct tc_fq_pie_xstats {
+ 	__u32 new_flows_len;	/* count of flows in new list */
+ 	__u32 old_flows_len;	/* count of flows in old list */
+ 	__u32 memory_usage;	/* total memory across all queues */
++	__u32 type;		/* TCA_FQ_PIE_XSTATS_QDISC (0)
++				 * or TCA_FQ_PIE_XSTATS_CLASS (1)
++				 */
++	struct tc_fq_pie_cl_stats class_stats;
+ };
+ 
+ /* CBS */
+diff --git a/net/sched/sch_fq_pie.c b/net/sched/sch_fq_pie.c
+index a5e2a83efb67..15605155207c 100644
+--- a/net/sched/sch_fq_pie.c
++++ b/net/sched/sch_fq_pie.c
+@@ -190,12 +190,12 @@ static int fq_pie_qdisc_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		if (list_empty(&sel_flow->flowchain)) {
+ 			list_add_tail(&sel_flow->flowchain, &q->new_flows);
+ 			q->new_flow_count++;
+-			sel_flow->deficit = q->quantum;
+-			sel_flow->qlen = 0;
+-			sel_flow->backlog = 0;
++			WRITE_ONCE(sel_flow->deficit, q->quantum);
++			WRITE_ONCE(sel_flow->qlen, 0);
++			WRITE_ONCE(sel_flow->backlog, 0);
+ 		}
+-		sel_flow->qlen++;
+-		sel_flow->backlog += pkt_len;
++		WRITE_ONCE(sel_flow->qlen, sel_flow->qlen + 1);
++		WRITE_ONCE(sel_flow->backlog, sel_flow->backlog + pkt_len);
+ 		return NET_XMIT_SUCCESS;
+ 	}
+ out:
+@@ -254,7 +254,7 @@ static struct sk_buff *fq_pie_qdisc_dequeue(struct Qdisc *sch)
+ 	flow = list_first_entry(head, struct fq_pie_flow, flowchain);
+ 	/* Flow has exhausted all its credits */
+ 	if (flow->deficit <= 0) {
+-		flow->deficit += q->quantum;
++		WRITE_ONCE(flow->deficit, flow->deficit + q->quantum);
+ 		list_move_tail(&flow->flowchain, &q->old_flows);
+ 		goto begin;
+ 	}
+@@ -276,9 +276,9 @@ static struct sk_buff *fq_pie_qdisc_dequeue(struct Qdisc *sch)
+ 		goto begin;
+ 	}
+ 
+-	flow->qlen--;
+-	flow->deficit -= pkt_len;
+-	flow->backlog -= pkt_len;
++	WRITE_ONCE(flow->qlen, flow->qlen - 1);
++	WRITE_ONCE(flow->deficit, flow->deficit - pkt_len);
++	WRITE_ONCE(flow->backlog, flow->backlog - pkt_len);
+ 	q->memory_usage -= get_pie_cb(skb)->mem_usage;
+ 	pie_process_dequeue(skb, &q->p_params, &flow->vars, flow->backlog);
+ 	return skb;
+@@ -511,7 +511,11 @@ static int fq_pie_dump(struct Qdisc *sch, struct sk_buff *skb)
+ static int fq_pie_dump_stats(struct Qdisc *sch, struct gnet_dump *d)
+ {
+ 	struct fq_pie_sched_data *q = qdisc_priv(sch);
+-	struct tc_fq_pie_xstats st = { 0 };
++
++	struct tc_fq_pie_xstats st = {
++		.type	= TCA_FQ_PIE_XSTATS_QDISC,
++	};
++
+ 	struct list_head *pos;
+ 
+ 	sch_tree_lock(sch);
+@@ -547,7 +551,7 @@ static void fq_pie_reset(struct Qdisc *sch)
+ 		/* Removes all packets from flow */
+ 		rtnl_kfree_skbs(flow->head, flow->tail);
+ 		flow->head = NULL;
+-		flow->backlog = 0;
++		WRITE_ONCE(flow->backlog, 0);
+ 
+ 		INIT_LIST_HEAD(&flow->flowchain);
+ 		pie_vars_init(&flow->vars);
+@@ -565,7 +569,91 @@ static void fq_pie_destroy(struct Qdisc *sch)
+ 	kvfree(q->flows);
+ }
+ 
++static struct Qdisc *fq_pie_leaf(struct Qdisc *sch, unsigned long arg)
++{
++	return NULL;
++}
++
++static unsigned long fq_pie_find(struct Qdisc *sch, u32 classid)
++{
++	return 0;
++}
++
++static int fq_pie_dump_class(struct Qdisc *sch, unsigned long cl,
++			     struct sk_buff *skb, struct tcmsg *tcm)
++{
++	tcm->tcm_handle |= TC_H_MIN(cl);
++	return 0;
++}
++
++static int fq_pie_dump_class_stats(struct Qdisc *sch, unsigned long cl,
++				   struct gnet_dump *d)
++{
++	struct fq_pie_sched_data *q = qdisc_priv(sch);
++	struct gnet_stats_queue qs = { 0 };
++	struct tc_fq_pie_xstats xstats;
++	u32 idx = cl - 1;
++
++	if (idx < q->flows_cnt) {
++		const struct fq_pie_flow *flow = &q->flows[idx];
++
++		memset(&xstats, 0, sizeof(xstats));
++		xstats.type = TCA_FQ_PIE_XSTATS_CLASS;
++		xstats.class_stats.prob =
++			READ_ONCE(flow->vars.prob) << BITS_PER_BYTE;
++		xstats.class_stats.delay =
++			div_u64(PSCHED_TICKS2NS(READ_ONCE(flow->vars.qdelay)),
++				NSEC_PER_USEC);
++		xstats.class_stats.deficit = READ_ONCE(flow->deficit);
++		xstats.class_stats.dq_rate_estimating =
++			READ_ONCE(q->p_params.dq_rate_estimator);
++
++		if (xstats.class_stats.dq_rate_estimating) {
++			xstats.class_stats.avg_dq_rate =
++				min_t(u64,
++				      ((u64)READ_ONCE(flow->vars.avg_dq_rate) *
++				       PSCHED_TICKS_PER_SEC) >> PIE_SCALE,
++				      U32_MAX);
++		}
++
++		qs.qlen    = READ_ONCE(flow->qlen);
++		qs.backlog = READ_ONCE(flow->backlog);
++	}
++	if (gnet_stats_copy_queue(d, NULL, &qs, qs.qlen) < 0)
++		return -1;
++	if (idx < q->flows_cnt)
++		return gnet_stats_copy_app(d, &xstats, sizeof(xstats));
++	return 0;
++}
++
++static void fq_pie_walk(struct Qdisc *sch, struct qdisc_walker *arg)
++{
++	struct fq_pie_sched_data *q = qdisc_priv(sch);
++	unsigned int i;
++
++	if (arg->stop)
++		return;
++
++	for (i = 0; i < q->flows_cnt; i++) {
++		if (list_empty(&q->flows[i].flowchain)) {
++			arg->count++;
++			continue;
++		}
++		if (!tc_qdisc_stats_dump(sch, i + 1, arg))
++			break;
++	}
++}
++
++static const struct Qdisc_class_ops fq_pie_class_ops = {
++	.leaf		=	fq_pie_leaf,
++	.find		=	fq_pie_find,
++	.dump		=	fq_pie_dump_class,
++	.dump_stats	=	fq_pie_dump_class_stats,
++	.walk		=	fq_pie_walk,
++};
++
+ static struct Qdisc_ops fq_pie_qdisc_ops __read_mostly = {
++	.cl_ops		= &fq_pie_class_ops,
+ 	.id		= "fq_pie",
+ 	.priv_size	= sizeof(struct fq_pie_sched_data),
+ 	.enqueue	= fq_pie_qdisc_enqueue,
 -- 
 2.34.1
 
