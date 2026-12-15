@@ -1,79 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797323826;
-	b=pzq5+FIzlBua+pl+lWp7hSwmQAVIvJPcTd5KUiaeJjhVXT6UWE8YElE1b6o5HQ0SrAuy
-	 rsK6S+3IqVRwW7EVoFM7MeshDhoDiRgPuIt9nmvKpz86fC01F0zCUwiDTCM5vz+WO6EFd
-	 VJw+3T6i9i0vwNupbFk1AHZmPyJms24TxTl6W/kwilTMn934g3goPncMyna8Al2H32R9v
-	 ukk7NB63be4SbPYJYB2Jp7Wy5wmyD6X+O5yooy6FsgO1Citv/mjTKLUhK+xNQkJawKSt9
-	 NFn1LTxu3MsTgrVL9Io/XtHJofr2YqPoXOvL1iNZTyMvhUJpzw1RnbYOhoqLwbwdKTQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323826;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iTXRsNtEoT8YwSmSE4WgOlVoVc10CH4M5+R/hh3zmoo=;
-	b=zR9QJEscequKCcm7+aTR/eGyTcXbwWG00ZKv+Zea+J/DjAzACUfzK1Hj9+Mp+MAGSCJ6
-	 sQT1NEbiQkqmdJBoatNsTx3tshrl6xRRWWVnCtklGB+SDgVg7M9aXdFKLn2CCPrEJV7I5
-	 P+N4JZ+kZ/AfnNvGcwTMMsaz9buW480hC4GVDJCowJ0P6nxp6nLQMP999m/0gKmD444eV
-	 gHUZ3ke5bqMeh7azvRroUaSY2xKQFioTtbwkucxq2hpP3UrZ5HUZ45twAl32bF2JV8nzf
-	 pghhoF5Gtodt+IOaH7OaTSu5b73trw2IwaZgTfVf5pmpTz2pg/74XAjBwtp5gEnBe8Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OS8tRSy5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 958A6606A31D;
-	Tue, 15 Dec 2026 08:37:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OS8tRSy5
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797323826;
-	b=WJMBwYCUitMx6EYKOvbwcmwVzyl+UWLxuHm2pmdztlDPlxzP5V5v5+MCdsg0/02oFexG
-	 2WKuy8C0lnGHvHoR16VNM2cuhu5gHFEwqq9xJZKhWE4KSE/EqIYPjl9xH8d+MSTFtJAad
-	 A3rzXLPRpcD2d7AamDCD250g//EvnfK8x1IpTDLZc7AJRy79i+vs2VQCrCK3R6Y5cxrDg
-	 sU5c7NZqe/1Z2/mQlUQGnPVME8fbRNlonJ9o1WRevRSCmeChxZhOphn+9krCv0X5gBvyM
-	 3ixkUISLMXInf1ySt6K6tcNx77ZpFsOG78n0zsDNNb2WkJukHKSj3vE2sJzvwa0zUaQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797323826;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iTXRsNtEoT8YwSmSE4WgOlVoVc10CH4M5+R/hh3zmoo=;
-	b=mC024cMiZxx6ABPg7OBA8Ol/fbJbbctUzVf5x/cJXTm/BGyXLOzhMzM+wV1wkoPg4IJk
-	 FBQL6ZVL3G2x8hIV1NDe4MaS6eIRjWeRWtNwRz9yd6RKYIBKVDKZeM5B04lJL8BDBzQuA
-	 kKLu7nh5/1IuXpJMhH6v1UYDnutU0kmDK6ShPh7BRh85lcH0DiwzGK6xH0eRRfMqHYdAc
-	 cjT++plAqc7o0aOgYpE9l3I+4DjsTMgNRpnxK3iaorfPeZA+Kuuz91UEaYYcyiG3CFkJ9
-	 W1z2Godv06u6J6jdt0auuUIFG3+SjQ4Kb+NP4mi6ELrQXDl8oF7aD/9zEzw/fWMhEKw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797324902;
+	b=g1Uj8eOXOrT9RLYnrUCqxbvnB2zQ8HSc7bihNDDsiGxYlNZx3ntqS5Sa75kT2+Im+bh6
+	 v4NO6ax5ywt4kGVoqNbg8HUVjw48p5szMN6Ob8W6YuIaGCfVtGQ0XoBmEC3Hpe0yjqVa7
+	 qloeyd0OeNCucM0+sP1d+jsEyr6dflEI7yReeTAzqlUt+vd72Uw5j4p/EXHIo0mdIcrXE
+	 uOED50cjeWNNvbVW+ANDHaVuEgwJwXXkxOvRiAOA02d41cEM3ijbz2EjC5+UEuLqQhP3e
+	 ZYUSp4+BLTVDGuc8YXp1eUylALT2uLMlndJHW0U68wgxPkgsAA7Rn3YpfLSCuHZ6+rA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324902;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:
+	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Y35j3teAxnmfSyA+25UEXyYCOb6l/I+JgQgjTJv6+J0=;
+	b=w3pcMI2LIz37xkNfdbOCaYeazk28j0VFKTc9wtNn7Ze3kpRE6baH19izzyxIhtLGmuGq
+	 PggHMi/NPhSFc9KOxxU09OwrYxuhjdRadkLBfW+uGFKsjvOvDnB4DA3U/u6JB3dNbbZur
+	 MJ5BswivTkUN5mXsI+CQ4Ln1Nldu0lVwv4ds41SOZzMW38Q2UhTF8tHZvHjrPdGDLU5Jl
+	 ep+j1HjGGJJnNypoZem7FKdZxa9s+rmFWQdu+jOgIBtXetqAtyYc7z9qiT+/JC89c8B8b
+	 Tp641zo+bDpIwJzaPR0jxnGMTpcU7yb3O970Woq70Qhe5xvu3Ht4BV69JdMHB3J/4ug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OCyaqjhW;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 39D2C1F01565;
-	Tue, 15 Dec 2026 08:37:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797323826;
-	bh=iTXRsNtEoT8YwSmSE4WgOlVoVc10CH4M5+R/hh3zmoo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=OS8tRSy5mG1xqXzEchsvezc2y7gc963VjwTg31iq+6U2b7D4bDYm1a1FjYux2xzmC
-	 VnlZLgG5lywZmBEMxDVo90kZ9C04oVBl0TgPZvPVOCTLEt20Yjkg+s0BVh4/j7gYX5
-	 hJHmXqoqzyc7+OolkAcfYyY63LuG9sugJXWM8I0U/bG5IcMthwEEuVtegRTSLTkOol
-	 T6MJdAfZ5OwgyHEnEBNWbVCTSblB+1fhPiXCZ4zROovREg+OPbxPYHp9HDWIq1iSEo
-	 i0PbTZeiu8Nkuu1mToEFhoTE1Ekdb0yPApPNd5g/CZVwN4q0YbPGVXk562fN81cnwu
-	 JwMjcm17yKD2w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 907DB5403A;
-	Tue, 15 Dec 2026 08:37:04 +0000 (UTC)
-From: Prateekshit Jaiswal via B4 Relay <devnull+prateekshitjaiswal73.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 14:06:56 +0530
-Subject: [PATCH net] selftest: af_unix: Fix race in so_peek_off
- two_chunks_overlap_blocking.
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E6D606A31D;
+	Tue, 15 Dec 2026 08:55:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60E6D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OCyaqjhW
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3UBdn1815579;
+	Tue, 15 Dec 2026 08:54:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=Y35j3t
+	eAxnmfSyA+25UEXyYCOb6l/I+JgQgjTJv6+J0=; b=OCyaqjhW05p5WznHc59tbh
+	FJVcb0pB7uwlQQafJFY4AZEuis5k8FcAGodReUgx4oKXUpsoXYW9DQMZlQZGje+a
+	SFAtaAwlJ+J01/ymwvkH3bgsXHb5590HMhmFzFZ5+xIfChuW1GP2d80RLcmZj6kQ
+	DAynhMtxSJ5IoMXBz9B8KqSzj2In94QgOYDo1MgaL110vnFxUtxBj9+8daLZMkUw
+	gREpabugN50S7knpu3fLtdDKhaquDahuVSw58Nv0gnQY33BPVZfSxCnVMdLTlhtF
+	4yexjyYVoP4qWVQnj+MxQBSk4E8aIMw7dsNLDnsQi6zWd+ksu0hAFEjLkysZ9lSg
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemecmp-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 08:54:20 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF86O3R1867331;
+	Tue, 15 Dec 2026 08:54:19 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9ygd53-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 08:54:19 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BF8sI5T8061364
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 08:54:18 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id F064F5805D;
+	Tue, 15 Dec 2026 08:54:17 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8F9215805A;
+	Tue, 15 Dec 2026 08:54:11 +0000 (GMT)
+Received: from [9.68.10.25] (unknown [9.68.10.25])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 08:54:11 +0000 (GMT)
+Message-ID: <cf578bf2-672f-4e60-93dd-a4b59343d1f4@linux.ibm.com>
+Date: Tue, 15 Dec 2026 09:54:10 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -83,128 +86,97 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-af_unix-peek-off-race-v1-1-5d14e02dbf74@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MWwqDMBBG4a3IPDtgpl5KtyJFgvmjgxAlsSKIe
- 2/w8Xs456KEqEj0KS6KODTpGjJMWdA42zCB1WWTVNIaMQ1bP/yCnrwBC6/ec7QjWLp3/ZKmap1
- zlNstwuv5fHsK2Ol733/LsJXvbAAAAA==
-X-Change-ID: 20261215-af_unix-peek-off-race-278432506ddd
-To: Kuniyuki Iwashima <kuniyu@google.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Shuah Khan <shuah@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797323823; l=3827;
- i=prateekshitjaiswal73@gmail.com; s=20261107; h=from:subject:message-id;
- bh=d5hlNe07bzalcZzG+Vwwt6N3dfDq5DBy9xZeAUy2fGg=;
- b=lNXjGXrTjhqolnoDVgABXIXJMX9MYhwNNyouHXMVQjMXaCl/f3HEgv1fBEKae6lUM993h5HG2
- WFOk42Q/2PHAKqPmOtBp3wphVIobBAxiKiCdYyN6AX0a2VQ4mdfycGO
-X-Developer-Key: i=prateekshitjaiswal73@gmail.com; a=ed25519;
- pk=Z9QqjsqOUk3AvD5zQ8B+Kufufuvk9wEO7eT9m1nMJdo=
-X-Endpoint-Received: by B4 Relay for
- prateekshitjaiswal73@gmail.com/20261107 with auth_id=1445
-X-Original-From: Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
-Reply-To: prateekshitjaiswal73@gmail.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v4 06/15] x86: unwind_user: Support Minimal DWARF CFI
+ user unwinding
+To: Ian Rogers <irogers@google.com>, linux-kernel@vger.kernel.org,
+        linux-trace-kernel@vger.kernel.org, acme@kernel.org,
+        namhyung@kernel.org, dylanbhatch@google.com
+Cc: jpoimboe@kernel.org, rostedt@goodmis.org, peterz@infradead.org,
+        mingo@redhat.com, tglx@kernel.org, bp@alien8.de,
+        dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
+        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+        linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
+        palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+        linux-riscv@lists.infradead.org, hca@linux.ibm.com, gor@linux.ibm.com,
+        agordeev@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com,
+        linux-s390@vger.kernel.org, arnd@arndb.de, linux-arch@vger.kernel.org,
+        shuah@kernel.org, linux-kselftest@vger.kernel.org,
+        linux-perf-users@vger.kernel.org, wnliu@google.com
+References: <20261214233628.2800829-1-irogers@google.com>
+ <20261214233628.2800829-7-irogers@google.com>
+Content-Language: en-US
+From: Jens Remus <jremus@linux.ibm.com>
+Organization: IBM Deutschland Research & Development GmbH
+In-Reply-To: <20261214233628.2800829-7-irogers@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX176h9VeMTq6p
+ 6SaX1nj2+BK6vKukqJxDLBuhedDtkRiDzmzH6LFVscn0+91rQCdQReaCWmxDW6MTvSImssFG8b/
+ cTUyykJmiN/+6M5zX6OLtF/vqJ6MBJo=
+X-Proofpoint-GUID: anEmqS2gLnxjViRmX1wsqG1bCnS0zeth
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b21003c cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
+ a=1XWaLZrsAAAA:8 a=MqONNTMzmT78Hj8QwZMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: ho2K4tVbQemR2IcWsKBSbUPTNFEeHSDI
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX9KuJ2xog/++l
+ 1DehBwiktgnPsJk8zhjY7767A9EldOnvaTaEEA849wLFSmmR3WBV8Ve6fkD436obKxySYqTqJTt
+ i+lZlV+rDRXeGiX8wSKVkZN8xLsxifnzOQcaTbfasErgEQvERiCWhRlRIgPP3opaISPa76l4ADf
+ u/0/ADWsa9J2ZPrf2x0SueQ6BstRQFE9+OE4zgfaMZqhSvoiI+kvd6tJXKCI2bwZBHx16zTSp/d
+ AikBBmTwDqVbtX4eOQOlwncjaiptgDR6+YTiEkdw/Bjxeai7UwBmODRVQz7hr7jdU9rdQk5GW8x
+ 1ewGvrVyOOXMChJmscqFQbl7H2ULUjg2C3uqbKErG7QVwD1jRRFuna2ubkl53amEnPF/C8X9DZT
+ iNAD9f3WkxO2/2ySSHjay1fB59inNvDq7K6+HOn4GF5GSPCwKKhOSy4csboOKQPE/V2FN5lvUAh
+ 5lpV69z/wnXuK7ZFucg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150033
 
-From: Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
+Hi Ian,
 
-two_chunks_overlap_blocking fails intermittently in netdev CI
-(about 7% of vmksft-net runs):
+just as small nit found running b4 shazam to apply your series.
 
-  so_peek_off.c:197:two_chunks_overlap_blocking:Expected 'aa' == 'aabbbb'.
+On 12/15/2026 12:36 AM, Ian Rogers wrote:
+> Provide unwind_user_cfi_arch() in arch/x86/include/asm/unwind_user.h for
+> both 64-bit x86-64 (%rsp=7, %rbp=6, %rip=16) and 32-bit IA-32 compat
+> (%esp=4, %ebp=5, %eip=8) user tasks, select HAVE_UNWIND_USER_CFI on
+> X86_64, and implement unwind_user_cfi_plt_frame() in
+> arch/x86/kernel/stacktrace.c to recognize canonical 64-bit and 32-bit
+> .plt0, lazy .plt, CET/IBT .plt and .plt.sec, and .plt.got stubs lacking
+> linker-synthesized .eh_frame FDEs (e.g. ld.lld).
+> 
+> Signed-off-by: Ian Rogers <irogers@google.com>
 
-The test forks a child to send "bbbb" after 1 ms, then peeks the
-remaining "aa" of the first chunk. usleep() does not order the
-two processes: if the parent is delayed by more than 1 ms, the
-child's send lands first. SOCK_STREAM has no message boundary
-and fills the peek buffer from whatever is already queued, so
-the remaining "aa" peek returns "aabbbb". SOCK_DGRAM and
-SOCK_SEQPACKET stop at the skb boundary and are not affected.
+> diff --git a/arch/x86/kernel/stacktrace.c b/arch/x86/kernel/stacktrace.c
 
-Move the remaining "aa" peek and the SO_PEEK_OFF check before
-the second fork. The child then cannot exist until that peek has
-returned, so "bbbb" cannot already be queued. The later "bbbb"
-peek still exercises the blocking path: SO_PEEK_OFF is already 4,
-at the end of the first skb, so recv normally has to wait for the
-child's send.
+> +int unwind_user_cfi_plt_frame(struct unwind_user_state *state,
+> +			      unsigned long vma_start, unsigned long vma_end,
+> +			      struct unwind_user_frame *out_frame)
+> +{
+...
 
-A kernel that wrongly waited at the "aa" peek would now stall
-up to the 5 s SO_RCVTIMEO instead of failing, because nothing
-sends more data until that peek returns.
+> +	return 0;
+> +}
+> +#endif /* CONFIG_UNWIND_USER && CONFIG_HAVE_UNWIND_USER_CFI */
+> +
 
-The failure was observed in netdev CI. It was confirmed on an
-unmodified test under cgroup CPU throttling (cpu.max 1000/100000),
-which produced 6/100 stream failures. Inserting usleep(2000)
-before the racy peek (a modification of the test) made the stream
-variant fail every time.
+Nit: Move the tailing empty line before the #endif.
 
-After the fix, the throttled loop is 0/100, the same injected
-delay at the old window and after the second fork is 0/30 on
-every variant, and the full so_peek_off run is 15/15.
-
-The problem was found with the help of an AI coding assistant
-(Claude Code); I wrote the change and have reviewed and
-tested the result.
-
-Fixes: e1bb28bf13f4 ("selftest: af_unix: Add test for SO_PEEK_OFF.")
-Signed-off-by: Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
----
-Reproducer for the unmodified test (the stream variant failed 2 to 6
-of 100 runs here, depending on the run; needs root for the cgroup):
-
-  gcc -O2 -D_GNU_SOURCE -I tools/testing/selftests -o so_peek_off \
-      tools/testing/selftests/net/af_unix/so_peek_off.c
-  mkdir /sys/fs/cgroup/spo
-  echo +cpu > /sys/fs/cgroup/cgroup.subtree_control
-  echo "1000 100000" > /sys/fs/cgroup/spo/cpu.max
-  echo $$ > /sys/fs/cgroup/spo/cgroup.procs
-  for i in $(seq 100); do
-      ./so_peek_off -r so_peek_off.stream.two_chunks_overlap_blocking \
-          >/dev/null 2>&1 || echo fail
-  done | wc -l
-
-Ordinary CPU contention (busy loops pinned to the same CPU) did not
-reproduce it; the throttling stalls the process the way an overloaded
-CI VM does.
----
- tools/testing/selftests/net/af_unix/so_peek_off.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/tools/testing/selftests/net/af_unix/so_peek_off.c b/tools/testing/selftests/net/af_unix/so_peek_off.c
-index f6466a717f49..bb8048bc53c3 100644
---- a/tools/testing/selftests/net/af_unix/so_peek_off.c
-+++ b/tools/testing/selftests/net/af_unix/so_peek_off.c
-@@ -188,15 +188,15 @@ TEST_F(so_peek_off, two_chunks_overlap_blocking)
- 	recveq(self->fd[1], "aa", 2, MSG_PEEK);
- 	peekoffeq(self->fd[1], 2);
- 
-+	/* Even SOCK_STREAM does not wait if at least one byte is read. */
-+	recveq(self->fd[1], "aa", 100, MSG_PEEK);
-+	peekoffeq(self->fd[1], 4);
-+
- 	async {
- 		usleep(1000);
- 		sendeq(self->fd[0], "bbbb", 0);
- 	}
- 
--	/* Even SOCK_STREAM does not wait if at least one byte is read. */
--	recveq(self->fd[1], "aa", 100, MSG_PEEK);
--	peekoffeq(self->fd[1], 4);
--
- 	recveq(self->fd[1], "bbbb", 100, MSG_PEEK);
- 	peekoffeq(self->fd[1], 8);
- 
-
----
-base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
-change-id: 20261215-af_unix-peek-off-race-278432506ddd
-
-Best regards,
+Regards,
+Jens
 -- 
-Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
+Jens Remus
+Linux on Z Development (D3303)
+jremus@de.ibm.com / jremus@linux.ibm.com
 
+IBM Deutschland Research & Development GmbH; Vorsitzender des Aufsichtsrats: Wolfgang Wendt; Geschäftsführung: David Faller; Sitz der Gesellschaft: Ehningen; Registergericht: Amtsgericht Stuttgart, HRB 243294
+IBM Data Privacy Statement: https://www.ibm.com/privacy/
 
