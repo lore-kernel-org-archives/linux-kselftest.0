@@ -1,125 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433078;
-	b=T/Vv6EGitBmeSgtdeBv5mD308GN67kmFwxiLvPrMwTtgerbzoxtdU/L8i54QrPzrXUkB
-	 +P3ZMdD8WEhWYeDGH3nLUlqkIXcbG/1IKc8U1PV829btfon1gB93FKcFBBhG1yfQdW3Z0
-	 brhTnwWCErdjnGE22rUoTWoy4KitJ4JMBOYL3w2b+AtV8LV3vzn5pdV5J1esj9GmSJho+
-	 J7TvRYWOvlEivWC9tv/bGp9a/p/L2Wad4WPajTi0A4yepPvJV8gCSKbWDbp9mZQBJYa/L
-	 +uYdyIQ32tJzSKMENuDkRifQmC039RwzW/tzsK+yqsYcAH1iCvj7iNmeqJ7Q+snbDfQ==
+	t=1797433898;
+	b=1o1nlAza6PJ+2mugt4vpu9zpToBNgjl3euLxCDO4uwiZaTvdrKuJQg8ClWbTXLDygQ9V
+	 S16jU7zrvQLXCIaLuNHGhBGfU3WJB4CPaquOJmq7UdbAQUgd2qW9Aqf0ce4CaVJ8jVZ7Y
+	 M+i+tovZpePmjuoydfroBIiMzd3/lIGRr1rk2lqoIcBseYRK1GPdyxKYhf1deu/xkRmRo
+	 ZE4I4W+3+9zcjudKyoZO7BPzXvChrtTXvSYB2rYqDqVG3dBRujiNfPnoURMe2RUBI407Y
+	 rB8bnu9b/2doXlK9WS2oOLp7Xc3gpZUif33KjLx9h58HleGhjeGP/Pz+UxtiXKQIF9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433078;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=N0JyH7ujFfzX1fbSb7NPaNEg0cs8YyvWme3OtPxv33w=;
-	b=Lhk6Q2uiFaWpvPxfSwdMWxqGw7XJuNpVvOLL8B/jZdYrDKP+a7DKw920YZ0wP1XIem7K
-	 5eJYauV/iPqpt2/qUqd0qWaUixTai80NC7d41v6TPtsmB0tJlI4ZIkkuPGSe34SyAu+Yi
-	 G2ZGY0prQ8VKRTYarCPvAWJ1cdRbHThvAPFESjip1t/5N9iJTTL4MT9NO8rJlKSwJtjrT
-	 9+Ndt7AQMTMLaSM0PiwkS91jSrkogJ7pdFRXwD/QCCXf7E14wm2DFODAQcM7KOKqUyBRa
-	 MUNYfr4Edkng/dctUCR+J2YcNBTJmcPMB7Nwl5j/pV1Hs5deJd6JIdaHtyzDKO1y2Rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433898;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=OA6ACVkbT8sU9yYLHRj/Nf/0VN+eJzcLFBurdyim9gk=;
+	b=ym5HeAOXZYJA3JUXiS2SEhAX2yj4qV7vpiaP5LNHnE9TdeB7qfyjlWelu2HqryvfFE1Q
+	 /Ten/gE/HurtUCq3R4aj7I3ZpxoUrBuYdGvUpMfF8sPF5NxqLjsQgwp/23cAD7zMtpVpF
+	 r2kUo3Rf3I0N0q83+iVhl5QvzfH8gxmkUx35CINqzlxksA/W7ku6yZs/zSAkHxP72+GHw
+	 Se40zuJbQID6IMUsBzLfh31j9MzCub1Fww6k3O/qUCxBpgO7MM6AQvdfz0Ndzp0zLuNzE
+	 u+TfTiGEryxBY/oV72C88adh54PdEi7mYB9EWO03Wf5lXx011NFGI7F7loGRMT/edyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SD7Ge6BN;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=BnsnATRy;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Bmjwt+Ht;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A0D606A326
-	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 14:57:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75A0D606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42AF8606A334
+	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 15:11:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42AF8606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SD7Ge6BN;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=BnsnATRy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797433076;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=N0JyH7ujFfzX1fbSb7NPaNEg0cs8YyvWme3OtPxv33w=;
-	b=SD7Ge6BNYAb+Idwnj0duoCZdvmXsgPEcz3Y3r92LpAmBImLZiQS9h9bB6tm35KOC6JmF+F
-	ROi5c6HH78k2VTyZ3uAJbtVC9RE63nlDFJ0qEHbesNy2RozrmLBTlJeGIjJprpg0ls4FVO
-	C6hIi9iJD/GSfcEnF9e7LRJ/zNgGffY=
-Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com
- [209.85.218.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-531-Jh_gXhiENGijyg4mj_BiaQ-1; Wed, 16 Dec 2026 14:57:54 +0000
-X-MC-Unique: Jh_gXhiENGijyg4mj_BiaQ-1
-X-Mimecast-MFC-AGG-ID: Jh_gXhiENGijyg4mj_BiaQ_1797433074
-Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c55f02be983so219748266b.1
-        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 06:57:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797433073; x=1798037873; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=N0JyH7ujFfzX1fbSb7NPaNEg0cs8YyvWme3OtPxv33w=;
-        b=BnsnATRyNjuRgZufeLMcCqK9+2bYDFviNmka/9ordPvEaBzk2VA4keAJif7eSEGtUb
-         vkCoZMRmGtrsk6C5u3yogQBzlk2sHAaH2XowBGVGQdyLJFWAwRBrsnhSFFO23hDaXxw/
-         ONkS9GipWju9/B/1Vn4eA98eFqqajQSmLULkuopyBpmrBbzNx7kb70VQ1KH1/4Ad5mVE
-         VJwYkQ0EFbEu9F+GOdoe6oe54rtEtUIfNEpA5CHXMSeGLkILGjcWKNBbcd63CqhtIquR
-         qqDmrIUYc/X/FMeFIWanPRy5R3RWtfeFnRKoeTbB6LTjyhUfHwSazKiwTFmD6wi4arcr
-         zP9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797433073; x=1798037873;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=N0JyH7ujFfzX1fbSb7NPaNEg0cs8YyvWme3OtPxv33w=;
-        b=k2yZLLlMPIRCSTbbu73WY85tzFy5KUU7nj5deQ0QFQ4pZDfjKEG3ITQkFcAisrrUOH
-         J34DTSXujrSuO8pxrhOE0Oa3r9PYIu1ktWswUYi9Cc9XKZHurfYsgVyWYaxiBSGhxIIy
-         gBzfV5CY/Gua94E6S0CIv2R51GxrENqIoN1rlKp+QjEJ4aYH5GnCwaYTCYClO5yJl9sG
-         2d7J3S56KUVKxQdudCzgtoFA9Pm+mAtILb92YvbelBozcDSsDdyStNa5M6Ry/7G9kwHi
-         lQw2xpTlvg1WDoWLzre+Zx2WAu24RdCTbn05cxe8Xgx4bW2OQHN6DftI0B/KZdyBmUps
-         GZpQ==
-X-Forwarded-Encrypted: i=1; AL+hErFqazvYzG2Lf5QJ5mx0LJUCEj/UknLciA9cVNoCzKwevfCp3ZahKKUp/EWmQFo7r29R8Vp1OiedkbkIvgX5g6E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEc2PSUV50ngCQZuUaRty4Q2zz1x+BY7UCgen3iPG9tlygBtKiz
-	SmdcTRa29Kvr5qIVlJU4A43zMmBD9H/81HTAFFLTudpC6ZO2Kecnlx3XWmC8ZAuA3ou0RzJkCxi
-	NWbKWtJ5LuEknCwbs2h4YssQC4xRXGt1bjCxsJrSLfhq1S5hgbbppw/frlSgbe6ENVDdMcg==
-X-Gm-Gg: AZFdTZcWzeTlVBw7QnDM7FyyHfhIZPwg+PymFReDbKkQHJ1oZMTEVd6KxWKIz6C3CC1
-	Lud/G542ZR3QFD0iI2LsDENdZHqxZnmM0/3b+xatF7hHHJwhoiVlY1S2uQGxPdH/yFXtaxKZ7Da
-	21SKrsJA7UP0zWfWnmeXiyjKWikQjIsggt7I27n8BJPTSagQsY2ntKvb3BjDAomw6gfvZWZB5KW
-	J4Qo6zvOV891jETns5nN0ftRXCoPRiZlyWm3UIp40z6lIRAlpvDmshTIwiDebvGTjRPPCwu78d8
-	LkPPrZiYVznCNfjx9kPNdR3hRiwirRhR7RKlM/WSPUdwiD0cCkm7j2okh5mJc8+K2547tsycTso
-	MKyJUQ5C4jb8ZQTVw16e0REJ97zDaXpEEDI8f2K75dvrvYnwPBcPVhtQz8Wgv2e/vGs9Imos8wZ
-	K8/uaGDb8GMSEIpw==
-X-Received: by 2002:a17:907:cf88:b0:c52:7560:ba91 with SMTP id a640c23a62f3a-c567520547bmr192262166b.44.1797433073563;
-        Wed, 16 Dec 2026 06:57:53 -0800 (PST)
-X-Received: by 2002:a17:907:cf88:b0:c52:7560:ba91 with SMTP id a640c23a62f3a-c567520547bmr192259666b.44.1797433073127;
-        Wed, 16 Dec 2026 06:57:53 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ecf0absm86529766b.57.2026.12.16.06.57.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 06:57:52 -0800 (PST)
-Date: Wed, 16 Dec 2026 15:57:49 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
-	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
-	vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
-Subject: Re: [PATCH v16 43/58] sched/deadline: Check the runtime of a task
- that comes back runnable
-Message-ID: <ayKm7QFJvKbvULDz@jlelli-thinkpadt14gen4.remote.csb>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <1d8949e5d063ea594c3826440b222ea73fe1ceff.1797258820.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Bmjwt+Ht
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 9CACDC07290;
+	Wed, 16 Dec 2026 15:11:52 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 674BD60887;
+	Wed, 16 Dec 2026 15:11:35 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7E42C103C1EFA;
+	Wed, 16 Dec 2026 16:11:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797433890; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=OA6ACVkbT8sU9yYLHRj/Nf/0VN+eJzcLFBurdyim9gk=;
+	b=Bmjwt+Ht8cO7F8IZSJ0J8zR19CmPqKgtcdNQ4AjZHp2gFNlPcZ9rxmIsTOxhqKY2b6+V9Z
+	zlVg9pzB+OhE3aiNfih8htf77HSPMFiYJQmFdfvglu4XjB0Ssy7oAPPE+wiy5j6RMcOFMZ
+	xD75iQqF2BiLkoWdvtfxV+582ULO1IyOO3oisHf5txsCxJZVsR0U+8s+0puKQEf0zcSGuO
+	qUu5Bj8ossdyWnS2bKzb/OQbD316IA0zoPqChb3pvlAPNBJWZ/RhBROwE56bU2CEhjHHiA
+	7uUy4/smlgFjz6WC7AFFOuKa1yB7r63H4AbRnUVnqkhVGw36cAVTcBcI3RKlEQ==
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
+	davem@davemloft.net,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tony Ambardar <tony.ambardar@gmail.com>,
+	bjorn@kernel.org,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	matttbe@kernel.org
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	paul@crapouillou.net,
+	thomas.petazzoni@bootlin.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-mips@vger.kernel.org
+Subject: [PATCH net-next] selftests: net: Add missing system defines for mips to bpf.mk
+Date: Wed, 16 Dec 2026 16:11:01 +0100
+Message-ID: <20261216151102.623525-1-maxime.chevallier@bootlin.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -129,35 +84,55 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1d8949e5d063ea594c3826440b222ea73fe1ceff.1797258820.git.mathieu.desnoyers@efficios.com>
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hello,
+Trying to compile programs such as nk_forward.bpf.c for a MIPS platform
+fails, as get_sys_includes is missing some MIPS definitions and fails
+with:
 
-On 14/12/26 09:44, Mathieu Desnoyers wrote:
+ In file included from nk_forward.bpf.c:5:
+ In file included from usr/include/linux/ipv6.h:9:
+ usr/include/asm/byteorder.h:17:3: error: "MIPS, but neither __MIPSEB__, nor __MIPSEL__???"
+    17 | # error "MIPS, but neither __MIPSEB__, nor __MIPSEL__???"
+       |   ^
+ In file included from nk_forward.bpf.c:5:
+ usr/include/linux/ipv6.h:126:2: error:  "Please fix <asm/byteorder.h>"
+   126 | #error  "Please fix <asm/byteorder.h>"
+       |  ^
+ 2 errors generated.
 
-...
+This is the same issue that's been addressed for the bpf selftests in
+commit c7ad90736763 ("selftests/bpf: Add missing system defines for mips")
 
-> +	} else if ((flags & ENQUEUE_CLASS) && !is_dl_boosted(dl_se)) {
-> +		/*
-> +		 * The task enters the class runnable. It may come back before
-> +		 * its deadline, with the runtime left from older parameters.
-> +		 * Check that runtime against the new parameters, as a wakeup
-> +		 * does.
-> +		 */
-> +		update_dl_entity(dl_se);
+Re-use the exact same logic as in the above commit.
 
-Thanks for fixing this one. Treating the return like a wakeup makes
-sense to me.
+This was found when trying to get the net kselftests running on an
+Ingenic X1000 platform for the stmmac runner of the Netdev CI.
 
-ENQUEUE_CLASS only exists since v6.19 (commit 637b0682821b ("sched:
-Fold sched_class::switch{ing,ed}_{to,from}() into the change
-pattern")), while the Fixes: tag goes back much further. Could you
-add a note for older stable trees, as you did in other patches? They
-would need the check elsewhere, e.g. in switched_to_dl().
+The bpf-related network kselftest never built properly for MIPS before,
+at least the ones that require the IP headers, so this patch doesn't carry
+a fixes tag.
 
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+---
+ tools/testing/selftests/net/bpf.mk | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Thanks,
-Juri
+diff --git a/tools/testing/selftests/net/bpf.mk b/tools/testing/selftests/net/bpf.mk
+index e0e10cf44af3..1f0248e2812d 100644
+--- a/tools/testing/selftests/net/bpf.mk
++++ b/tools/testing/selftests/net/bpf.mk
+@@ -27,7 +27,8 @@ $(MAKE_DIRS):
+ define get_sys_includes
+ $(shell $(1) $(2) -v -E - </dev/null 2>&1 \
+ 	| sed -n '/<...> search starts here:/,/End of search list./{ s| \(/.*\)|-idirafter \1|p }') \
+-$(shell $(1) $(2) -dM -E - </dev/null | grep '__riscv_xlen ' | awk '{printf("-D__riscv_xlen=%d -D__BITS_PER_LONG=%d", $$3, $$3)}')
++$(shell $(1) $(2) -dM -E - </dev/null | grep '__riscv_xlen ' | awk '{printf("-D__riscv_xlen=%d -D__BITS_PER_LONG=%d", $$3, $$3)}') \
++$(shell $(1) $(2) -dM -E - </dev/null | grep -E 'MIPS(EL|EB)|_MIPS_SZ(PTR|LONG) |_MIPS_SIM |_ABI(O32|N32|64) ' | awk '{printf("-D%s=%s ", $$2, $$3)}')
+ endef
+ 
+ ifneq ($(CROSS_COMPILE),)
+-- 
+2.56.1
+
