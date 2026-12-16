@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431814;
-	b=0Gr4nCNx+p4emoQrGxWjkgrBMAIylZkT/14XKc+0KKy6mBorc4UJ1Rl43XpgVrhyb0AP
-	 mYoPO4Uth1txiYu5lSPHHsgftGnREOmGFP1X6ba2vYbg2vueDBvq8Onn5mHhOp/l66pF6
-	 YGWuwUfkovzPfDCcWIkeAVP96gVa3Q2VoV2vzUxrL6LgFEP+3p38ZWOZ8qETJxnDQkBlL
-	 C94zqgeIUpuGKZDkfuXVorLrFwPOoohW7srnM4obcFRRBE5zw9NSejLQr/c73t7pVZuzO
-	 ctWvU/OeMT4JrYHap3IY+itCYo3LnMQ2R3NMB0X93VYJHFs0B4RsEFOdoL7JRV59mdw==
+	t=1797431815;
+	b=SsZWM3KhjsXTxfl6lBbwEHlbBniyiNUNQw7XC0EosW41EOHhfMxwPZSBfMXx+uoI50pf
+	 zJIYwGOU1qgtzupagB3cT3sjlmPtisoIt8bLYBtmTXEUu1EkiXPrgXIyPd+hf+/KISHtC
+	 IQ9RufcJhcd9IisRXsbbE+YiySA8tjLupulMsej3uqQFAf7uNlPQgSq7AAo2yzF2HhStE
+	 W3xnPgyciMkI+6HPkgfanETmH5JoQyaSmEUM4rCrE73ahLf/nG0J7qYdzKR23H5eyVyR0
+	 /b5OilOx4HYwDiH4w0BQmYEqUrqddTBaRakxGHqtLeIpVrOOU8eSGqYZGXOu/+WcDwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431815;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=nsJZSjGbcq7hvkYKbd+OQs9zX0ltkq1DFpy/u9BwLv0=;
-	b=vbEZoqjuSH0nTgcn4wJf/tKsKvC/vaDfyKSq2aiD5ePhcLwogQpouHGa8rY+foy2uSM7
-	 BS0Liqtf1AyKuX6sjsOrd1rAj4V2dv9nnvwExb0x2tCh8wCz5RcvjeS3nGeP5hs1ROjCJ
-	 RnZljQYDrr8xPQcri1XVKss7NBKJwLaE3nm73w9wu9gP1GnwIvpG1RjdvIxmoY2+IuJcG
-	 72X6Nvj1+kzKwb/vc1YWicIY0rg4xtwDZSYmh3T3lZBEuyOPfyrXBsRz2ljRR15zF9hZy
-	 4mTw1fzfPdmbhcCLVnyFjKgiM82VygQKvFEpBDlD07A+/UeoGMGH6DdMJB/g39oZJOw==
+	bh=+Oz6KHR0PyV9xEDmgxecQ925IRKBwGHUo4jeGy8J9z8=;
+	b=3rcyS8dQpoZ7oBqpCX3+Tws1dl2OZX4WjQEkEZKmcTrGkW7clo1z2Vi45pC9TLSJOGSx
+	 pRbhDHufqBGQ+KLSUHulMi7r5Uo2ZcVpInKOx3GhMMsIDqo7wFoHE4T35/aaudHRw6Cx9
+	 /gxh63znIqrIFO6AlbJv8ISrsbQ9xGefq3aXIHpiR5/ivYx1abcClLRRj0Mob9XM82dn5
+	 FruL3k68M7cjn39iD7t7sQ99hbGpqMwxFGyd2yb9HB6kf38z0V0Af2lNq1wQNCIE6WqPn
+	 c78ceT/yzznEjkjoHufYw7yrDTzBZg40N7t9VGZYUDfGw9QEt9DTrDAUS7Hfi6TYQvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MpH9VWkJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmQJgt7W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8216E606A334;
-	Wed, 16 Dec 2026 14:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC7F606A33B;
+	Wed, 16 Dec 2026 14:36:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MpH9VWkJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9B851F01566;
-	Wed, 16 Dec 2026 14:36:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmQJgt7W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 008E01F01566;
+	Wed, 16 Dec 2026 14:36:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797431814;
-	bh=nsJZSjGbcq7hvkYKbd+OQs9zX0ltkq1DFpy/u9BwLv0=;
+	s=k20260515; t=1797431815;
+	bh=+Oz6KHR0PyV9xEDmgxecQ925IRKBwGHUo4jeGy8J9z8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MpH9VWkJTCBE2/V2zmz9NRMkEMYXHIiruvC4ovkCwzYYYCOMAetDEJKC2x6GcfRuo
-	 QvhdNgCNfI5dDgxtA66tg/eNgREgq2pC7hsZ8Nn3hZOAD8kJGTwmEk9bkqurF/680z
-	 YpYCm8dmpLwKwO168tKZp6lmbND263WIcf2XcXIl+ZA5WqJvzzNhHj/+T6IsectHP+
-	 9sPPNUuwH6hxAGJ1yqq0aDCpyvc/tiZ2+2EnHrDlatjJIgxyMV6rO9/uia5SfpxfkG
-	 eDsZk4Srzy4iF3gp3ovGuGxR04JNaccHIajpCjrSl9RicO3tQG2VxsjqlO25BHoG7D
-	 dpYOM0JBKc66Q==
-Subject: Re: [PATCH ipsec v4 1/2] xfrm: use the frame's own socket in the too
- big checks
+	b=YmQJgt7WX8naZvpXTQv3YpoX9DLMG4Dteb0Xn5IJ5KTSnrXo9CutwzEnF5mvbJBSc
+	 Sp6dd/6OhNbIjNj0FitN4GqCmoCX+ghSth4Z6oABs3xfiUhHfnItYjw5rMNOCZUK92
+	 1TyLC/26ul3wU6SrtLqzfq15jZZpjimgqfs+C35APg7fWAdDUGIBj6nsuIzxq3XWPG
+	 KNwd8PoEW5rXvcn8VDw405J01/ErnQOIg6AMwlGzIrRfF9G5yR2Cipmc0MlUjnKTGY
+	 gCJk2eMQOwVfI6G2MtANX5Lovnrj6AMvjEnVCj3YgrIu2IZJMA9aZnBw7+7JdPFj4l
+	 b0i1vKAYMo0SA==
+Subject: Re: [PATCH ipsec v4 2/2] selftests: net: add vxlan over xfrm tunnel
+ MTU exceeded test
 From: netdev-bot+sashiko@kernel.org
 To: rmustafin@cloudlinux.com
 Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
@@ -49,11 +49,11 @@ Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
  willemb@google.com, horms@kernel.org, shuah@kernel.org,
  netdev@vger.kernel.org, ipsec@lists.linux.dev,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 14:36:53 +0000
-Message-ID: <179743181323.3136.10687788406212516070@kernel.org>
-In-Reply-To: <20261215134256.1953484-1-rmustafin@cloudlinux.com>
-References: <20261215134256.1953484-1-rmustafin@cloudlinux.com>
-X-sashiko-severity: High
+Date: Wed, 16 Dec 2026 14:36:54 +0000
+Message-ID: <179743181455.3136.16247710532776431380@kernel.org>
+In-Reply-To: <20261215134256.1953484-2-rmustafin@cloudlinux.com>
+References: <20261215134256.1953484-2-rmustafin@cloudlinux.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -66,10 +66,10 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,208 +77,125 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix leaves the same NULL dereference reachable in xfrm.
-- [Medium] The patch says xfrm6_local_rxpmtu() should be called only when
-  sk is the frame's own socket.
-- [Medium] The commit says that before the patch 'a local sender could
-  get the tunnel endpoint address'.
-- [Low] The commit message understates what the change to the
-  IPV6_DONTFRAG branch fixes.
+- [Medium] The new selftest test_mtu_ipv6_vxlan_s1
+  (tools/testing/selftests/net/xfrm_state.sh) passes on any kernel that…
+- [Low] selftests/net: use run_cmd_err() for expected failures in vxlan
+  xfrm test
 
 --
 
-xfrm: use the frame's own socket in the too big checks
+selftests: net: add vxlan over xfrm tunnel MTU exceeded test
 
-This changes __xfrm6_output() so that xfrm_local_error() is only called
-when the frame has its own socket. That avoids a NULL dereference of
-skb->sk for frames forwarded through a UDP tunnel such as vxlan. It also
-limits the IPV6_DONTFRAG / xfrm6_local_rxpmtu() path to the case where
-the passed-in sk is the frame's own socket.
+This adds a test case, mtu_ipv6_vxlan_s1, to xfrm_state.sh. The test
+forwards an oversized IPv6 packet into a vxlan device whose UDP traffic
+goes through an ESP tunnel. It then checks that host a receives a Packet
+Too Big from the gateway.
 
-> Call xfrm6_local_rxpmtu() only when sk is the frame's own socket. Before,
-> if the tunnel socket had IPV6_DONTFRAG set, a forwarded frame was silently
-> dropped, and a local sender could get the tunnel endpoint address.
+> diff --git a/tools/testing/selftests/net/xfrm_state.sh b/tools/testing/selftests/net/xfrm_state.sh
+> index f6c54a6496d71..f6dda22f020af 100755
+> --- a/tools/testing/selftests/net/xfrm_state.sh
+> +++ b/tools/testing/selftests/net/xfrm_state.sh
+
+[ ... ]
+
+> @@ -548,6 +597,16 @@ test_mtu_ipv6_r3() {
+>  	return "${rc}"
+>  }
+>  
+> +test_mtu_ipv6_vxlan_s1() {
+> +	setup ns_set_v6x namespaces network icmpv6_filter vxlan_xfrm || return "$ksft_skip"
+> +	run_cmd "${ns_a[@]}" ping -W 5 -w 4 -c 1 fc00:7::2
+> +	# shellcheck disable=SC1010 # -M do: do = dont-fragment, not shell keyword
+> +	run_cmd "${ns_a[@]}" ping -M do -s 1400 -W 5 -w 4 -c 3 fc00:7::2 || true
+> +	rc=0
+> +	echo -e "$out" | grep -q -E "From fc00:2::2 icmp_seq=.* Packet too big: mtu=1360" || rc=1
 
 [Severity: Low]
-Is this description complete? It looks like the old code could also go
-through an invalid ipv6_pinfo here.
+Should these two new call sites use run_cmd_err() instead of
+run_cmd()?
 
-The old first branch tested xfrm6_local_dontfrag() on the tunnel socket.
-xfrm6_local_rxpmtu() then uses the frame's own socket:
+In xfrm_state.sh, run_cmd() is defined as run_cmd_err "$@" || exit 1.
+The existing tests use run_cmd_err() for commands that are expected to
+fail. Both new call sites instead rely on run_cmd() handing back a
+non-zero status.
 
-net/ipv6/xfrm6_output.c:xfrm6_local_rxpmtu() {
-	struct sock *sk = skb_to_full_sk(skb);
-	...
-	ipv6_local_rxpmtu(sk, &fl6, mtu);
-}
+In setup_vxlan_xfrm(), the vxlan probe goes through run_cmd() and then
+checks $rc. On failure it prints "vxlan not supported" and returns 1,
+so that test_mtu_ipv6_vxlan_s1() reports ksft_skip. If run_cmd() ever
+takes its exit 1 path, the $rc check is never reached. A kernel
+without CONFIG_VXLAN would then report a failure rather than a skip.
 
-ipv6_local_rxpmtu() then uses inet6_sk(sk) without a family check:
+The same applies to the oversized ping in test_mtu_ipv6_vxlan_s1().
+That ping is expected to fail. The trailing || true does not help,
+because the exit 1 happens inside run_cmd() itself. It would end the
+test subshell before the grep for "Packet too big" runs.
 
-net/ipv6/datagram.c:ipv6_local_rxpmtu() {
-	struct ipv6_pinfo *np = inet6_sk(sk);
-	...
-	if (!np->rxopt.bits.rxpmtu)
-	...
-	skb = xchg(&np->rxpmtu, skb);
-}
-
-Take L2TP over a user-supplied UDPv6 socket that has IPV6_DONTFRAG set.
-An IPv4 application sending through an l2tpeth device keeps skb->sk, and
-l2tp_xmit_queue() calls inet6_csk_xmit() with the tunnel socket. That
-reaches __xfrm6_output() with sk set to the tunnel socket.
-
-If the owner is an AF_INET socket, pinet6 is NULL, so this is a NULL
-dereference. If the owner is a PPPoL2TP socket, it has no inet_sock
-layout, so the read and the xchg() land in an unrelated structure.
-
-The new sk == skb_to_full_sk(skb) check closes this. Could the commit
-message say so, so stable triage doesn't treat this half of the change
-as only an address leak?
-
-> diff --git a/net/ipv6/xfrm6_output.c b/net/ipv6/xfrm6_output.c
-> index 44b221a09a0c8..0c13591555997 100644
-> --- a/net/ipv6/xfrm6_output.c
-> +++ b/net/ipv6/xfrm6_output.c
-> @@ -88,14 +88,14 @@ static int __xfrm6_output(struct net *net, struct sock *sk, struct sk_buff *skb)
->  
->  	toobig = skb->len > mtu && !skb_is_gso(skb);
->  
-> -	if (toobig && xfrm6_local_dontfrag(sk)) {
-> +	if (toobig && sk == skb_to_full_sk(skb) && xfrm6_local_dontfrag(sk)) {
->  		xfrm6_local_rxpmtu(skb, mtu);
->  		kfree_skb(skb);
->  		return -EMSGSIZE;
+This only works today because run_cmd_err() appears to always return
+0, so the || exit 1 in run_cmd() never fires. Once that helper is
+fixed, both of these call sites break.
 
 [Severity: Medium]
-The v4 notes say that keying DONTFRAG on skb_to_full_sk(skb) alone could
-report the tunnel endpoint address to the sender. Doesn't
-xfrm6_tunnel_check_size(), on the same output path, still use that rule?
 
-net/xfrm/xfrm_output.c:xfrm6_tunnel_check_size() {
-	struct sock *sk = skb_to_full_sk(skb);
-	...
-		if (xfrm6_local_dontfrag(sk))
-			xfrm6_local_rxpmtu(skb, mtu);
-		else if (sk)
-			xfrm_local_error(skb, mtu);
-	...
-}
+Does this grep see the Packet Too Big from the __xfrm6_output() branch
+that the companion fix changes?
 
-xfrm6_local_rxpmtu() always reports ipv6_hdr(skb)->daddr. Unlike
-xfrm6_local_error(), it never looks at inner_ipv6_hdr().
+The commit message says the test will "check that the gateway sends a
+Packet Too Big". The companion fix "xfrm: use the frame's own socket in
+the too big checks" says the forwarded frame "then reaches
+ip6_fragment(), which sends an ICMPv6 Packet Too Big". The PTB matched
+here looks like a different one.
 
-Because GSO frames skip the toobig check in __xfrm6_output(), consider a
-local AF_INET6 UDP sender that uses IPV6_DONTFRAG and UDP_SEGMENT,
-sending through vxlan over an IPv6 ESP tunnel mode SA. vxlan keeps GSO,
-and skb_scrub_packet() keeps skb->sk. The segments then go through:
+For icmp_seq 1, ip6_forward() accepts the 1448 byte inner frame because
+vx0 has an mtu6 of 1500. Then vxlan_xmit_one() calls:
 
-xfrm_output()
-  xfrm_output_gso()     (segments keep sk via __udp_gso_segment())
+drivers/net/vxlan/vxlan_core.c:vxlan_xmit_one() {
     ...
-      xfrm6_prepare_output()
-        ...
-          xfrm6_extract_output()
-            xfrm6_tunnel_check_size()
-              xfrm6_local_rxpmtu()
-
-If a segment is larger than the bundle's dst_mtu, the sender gets
-IPV6_PATHMTU with the vxlan outer daddr (the tunnel endpoint) and the
-outer xfrm MTU. Is this the same leak the patch says it closes?
-
->  	} else if (toobig && xfrm6_noneed_fragment(skb)) {
->  		skb->ignore_df = 1;
->  		goto skip_frag;
-> -	} else if (!skb->ignore_df && toobig && sk) {
-> +	} else if (!skb->ignore_df && toobig && sk && skb_to_full_sk(skb)) {
->  		xfrm_local_error(skb, mtu);
->  		kfree_skb(skb);
->  		return -EMSGSIZE;
-
-[Severity: High]
-Can the same oops still happen through IPTFS? The subject says this
-fixes "the too big checks", but only __xfrm6_output() changes.
-
-For IPTFS SAs, xfrm_bundle_create() sends output straight to the mode
-callback and skips __xfrm6_output():
-
-net/xfrm/xfrm_policy.c:xfrm_bundle_create() {
-	...
-	dst1->output = xfrm[i]->mode_cbs->output;
-	...
+	err = skb_tunnel_check_pmtu(skb, ndst,
+			    vxlan_headroom((flags & VXLAN_F_GPE) | VXLAN_F_IPV6),
+			    netif_is_any_bridge_port(dev));
+    ...
 }
 
-iptfs_output_collect() passes the dst_output() sk into
-iptfs_is_too_big(), and that function only checks the caller's sk:
+The ESP bundle MTU is 1430, so this sets a 1360 PMTU exception on the
+inner route to fc00:7::2. vx0 is not a bridge port, so reply is false
+and no ICMP is sent from here.
 
-net/xfrm/xfrm_iptfs.c:iptfs_is_too_big() {
-	...
-	if (sk)
-		xfrm_local_error(skb, pmtu);
-	...
-}
+Next, skb_scrub_packet() clears ignore_df. The outer 1518 byte UDP frame
+(fc00:3::1 -> fc00:4::2) then reaches __xfrm6_output(). With the fix
+applied, it goes to ip6_fragment():
 
-xfrm_local_error() still dereferences skb->sk for IPv6 frames:
-
-	else if (skb->protocol == htons(ETH_P_IPV6) &&
-		 skb->sk->sk_family == AF_INET6)
-
-A forwarded frame (skb->sk == NULL) sent through vxlan over an IPTFS SA
-with dont-frag configured would follow this path:
-
-vxlan_xmit_one()
-  udp_tunnel6_xmit_skb(..., sock6->sk, ...)
-    ip6tunnel_xmit()
-      ip6_local_out()     (sets skb->protocol = ETH_P_IPV6)
-        dst_output()
-          iptfs_output_collect(net, vxlan_sk, skb)
-            iptfs_is_too_big()
-              xfrm_local_error()
-
-If skb->len is larger than pmtu, this looks like the same NULL
-dereference shown in the commit message. With an IPv4 vxlan underlay,
-xfrm4_local_error() returns early because skb_to_full_sk() is NULL, so
-the frame is dropped without any ICMP.
-
-The v4 notes say this was raised in two earlier reviews. Would it be
-simpler to add a NULL check for skb->sk in xfrm_local_error() itself, or
-to add the same skb_to_full_sk(skb) check in iptfs_is_too_big()?
-
-[Severity: Medium]
-The commit message says that before the patch "a local sender could get
-the tunnel endpoint address". When sk (the tunnel socket) differs from
-the frame's owner, the frame now reaches this xfrm_local_error() branch
-instead of the rxpmtu one. Can it leak the same address here?
-
-xfrm6_local_error() picks the header based on skb->encapsulation:
-
-net/ipv6/xfrm6_output.c:xfrm6_local_error() {
-	...
-	hdr = skb->encapsulation ? inner_ipv6_hdr(skb) : ipv6_hdr(skb);
-	...
-}
-
-iptunnel_handle_offloads() clears skb->encapsulation for non-GSO frames
-that are not CHECKSUM_PARTIAL. That covers corked or MSG_MORE UDP, raw
-sockets, and devices without checksum offload:
-
-net/ipv4/ip_tunnel_core.c:iptunnel_handle_offloads() {
-	...
-	if (skb->ip_summed != CHECKSUM_PARTIAL) {
-		skb->ip_summed = CHECKSUM_NONE;
-		...
-		skb->encapsulation = 0;
+net/ipv6/xfrm6_output.c:__xfrm6_output() {
+    ...
+	} else if (!skb->ignore_df && toobig && sk && skb_to_full_sk(skb)) {
+		xfrm_local_error(skb, mtu);
+		kfree_skb(skb);
+		return -EMSGSIZE;
 	}
-	...
+
+	if (toobig)
+		return ip6_fragment(net, sk, skb,
+				    __xfrm6_output_finish);
+    ...
 }
 
-vxlan's skb_scrub_packet() also clears ignore_df. For such a frame, the
-condition above is true and ipv6_local_error() queues EMSGSIZE to the
-AF_INET6 sender. The offender address is the outer tunnel destination,
-and ee_info is the outer xfrm MTU.
+ip6_fragment()->icmpv6_send() sends that PTB (mtu=1430) to the outer
+source fc00:3::1. That address is s1 itself, so host a never sees it.
 
-The v4 notes list this case as unchanged, but the commit log reads as if
-the leak is closed. Could the log say that this patch only closes the
-rxpmtu side of it?
+For icmp_seq 2 and later, __ip6_finish_output() rejects the inner frame
+against the 1360 exception. That is what produces "From fc00:2::2 ...
+Packet too big: mtu=1360". It would also explain why -c 3 is needed.
+
+Wouldn't the test still pass if the fixed branch in __xfrm6_output()
+silently dropped the frame? The same seems true of any other change
+that avoids the NULL dereference in xfrm_local_error().
+
+The other half of the fix, calling xfrm6_local_rxpmtu() only when sk is
+the frame's own socket (an IPV6_DONTFRAG tunnel socket), does not seem
+to be exercised either.
+
+The test does reproduce the oops on an unfixed kernel. Could the commit
+message say what the test actually verifies? Alternatively, could the
+test check the PTB produced by the fixed path?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215134256.1953484-1-rmustafin%40cloudlinux.com
