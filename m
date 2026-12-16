@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447662;
-	b=efq+w/WM6999PfEow2zid9KEms9F2qrPPdVOUZK3pNMnDoQihDgjLBkGUkm/1rKhiDwB
-	 JZ6+BB6AdrFErtyd2udFiAIJOl94ykMxvLNJn0N9zfR7aps7FV++JSDskBfIv2W7mxxl/
-	 uxSTJ9LF+jsid0XKWlbSoUwwjuY9J3U5tcr1A5E9HE3QNZm0y+LZ0jtANnKja7Utsckby
-	 SboDB5Tm4/Wbr/iMpxX+jaRKr3sgZcm2OhcXxpW1Fj474DNg8B1DQd9/L46wZfRf4nk36
-	 EviqTAzEpY4mWIzTuwyoakAmI6KShTzGYTLO6f2w1NZww1btaMvZ2zGjEKil9ZXVVBg==
+	t=1797447664;
+	b=o+pr9EKeiZCxg0ie3ePSQ7Gq7BnpfI+x3GDVi11hNUeLZ9bkUmc8hkdsa2CzOWtrCfNp
+	 XxzPmxZ1mn1iulmJGfDRzOSQuYXS/GXRHWUNrqtYB1oY1QiUiiEEW5CophCYO8C/vf/Pc
+	 ERFupocNyDIRvXZT+zm6NNdYifgweS2rNhz6xM0NgFrl36s1e2yy7/v9d3/6eX2D3UnGS
+	 piRakCY+L9YHipEeLwFP1NIuZ2rovLmbxILMIIWFIFOMHlJZkzXTklw9/dXsovhZGvmK1
+	 lcLPEBkssBmWw1M4HFajd22qkdJ437WCHEqu7tX1CIkl0uj/6UVr7axXzhkYFABkWZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447664;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ykK+xUfRl7j3HkUV9EPkrYSHA0qfnr2Xt+tgUxFcU0k=;
-	b=tE2tpkKuZLKPZNy48cWZB1+kv0nNKsgQYnllOwYoUKbsCnFHkwMl/Ef9vPhdd221LPwd
-	 T0+NtWzGMct7RIXYzynkY6mxZwCCnRsMqUWrbcRQXZYjelQW+g7SlI7sRtf2UtuKl4eLH
-	 cRiC5TjPcTIgydL3ecY4vL9gPEprgWt75MHzNhGiwmXmzQNhB/wA8Hwy1uu/s6f6DFUD6
-	 kwoDvlEKCguruPOqkomWjHzITkWw+7Ie70dV/1J9y1bSXclQhwiT7yOuu0d+e5/Fu04Pp
-	 YVbTE+a41l64CqiXQtKdv7rSKIf2gSO2s9JlsmNHjTnc6qS/tvap3UJi5+xAToPCipw==
+	bh=zq7BZQYmfjo2bfh6C559Fy6iUh7TbOQkDYh52QJWp9A=;
+	b=oSpz1G/w1Pm00PZotbKvgc0g77wx6iX319AQ28DeZphAy/0luhF1Bzwv9DRHQCWiaZDo
+	 qEoXozqK79j4SzqV2eqiJf+vUtxCeDMT7gZnzQ9MFmtuofBXHs/i4XP6Q23y1neQ2+oNo
+	 Zz1sYgBXuGg8ERTz3h+lY+8rpoa64N/Lo6EN1O+Co+UKM6jwuZ6HzfAFBxofNgXYEsljK
+	 Y1hYn7S/+g7hlylGr5azldfkQqPF0PU8Xc1cpJ78TYjZZqt8WyVaogIRUPmDH0MxNFplq
+	 bYFgV0FmWk0OpQMsCtWBMQyaOL1sTduIMaV+02cD5dBRCTpb/mhAVBByfw8tMxEPwZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f/uC9j8E";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNIr+8lw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56155606A32E;
-	Wed, 16 Dec 2026 19:01:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2737F606A332;
+	Wed, 16 Dec 2026 19:01:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/uC9j8E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6F311F01562;
-	Wed, 16 Dec 2026 19:01:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNIr+8lw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EE641F00936;
+	Wed, 16 Dec 2026 19:01:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447662;
-	bh=ykK+xUfRl7j3HkUV9EPkrYSHA0qfnr2Xt+tgUxFcU0k=;
+	s=k20260515; t=1797447663;
+	bh=zq7BZQYmfjo2bfh6C559Fy6iUh7TbOQkDYh52QJWp9A=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=f/uC9j8ErocnLJYVMho/ZKdYtnFCY6btEFillIOW56W2ErzHIGiSu9EsgEzdSsnnE
-	 9CG6mgsZE/RQDbEDS5FTxcYJtgMQYzOKO7cwnMDpAnP1iZrdKKe8n6kGEIF19z6rJI
-	 0XfXV1/kYxIQb0H6J1Xq6JN4EiaaUWy7eynJyezn0JpPymHqfTzEFi82yhM7oUiH3c
-	 7NAlwYoOkNAEx1FkAprvTuAXY50BG6Y988mtd/aOwvDqNZR9AjOSCSBl+wKEqaHmsA
-	 JthXGJVfKAGUkcMg3Zlu4nHl3Ikm+StdTeiTz0sWoyuPWRtb9n/a/iDFjdVnbzs+G3
-	 nRxJcGuwsq2Pw==
-Subject: Re: [PATCH net-next v12 2/4] selftests: tc-testing: add fq_pie
- per-flow class stats test
+	b=YNIr+8lwSml3h0cDM0BC8Yg9J9jhB2kbbRngAuMT04tl/0SbK1Ul1Aao3TMk+VjBH
+	 VbbG8QY3KGVEf0O0y/4deKz1wjohQkpWGRTQNmf73ZCSpruH+mk1aZdDBaAliWxGPy
+	 z8qYj4FTnBL99fgaEoBvjxV7zI9UvnVyjGinopjUcsDCD3UIa+l1A7/h1a6jWBa0Hb
+	 klJZwAe9DPM4UIsx1cmAaNKgxovwVNrGKjwltmIuUMukdTG2qIkmCx/3G1iP+YYbsa
+	 YD75A5sShqewDbHo+ohSN1ht5RP5JKpQyFezP+Mkxj8cunS73Md7wnBNzFWWaFDc5s
+	 rXPQwO1yOfm4w==
+Subject: Re: [PATCH net-next v12 3/4] net/sched: pie: correct tc_pie_xstats
+ field documentation
 From: netdev-bot+sashiko@kernel.org
 To: hemendranaik@gmail.com
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
@@ -50,11 +50,11 @@ Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  toke@redhat.com, liuhangbin@kylinos.cn, j.koeppeler@tu-berlin.de,
  linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
  vishy0777@gmail.com, tahiliani@nitk.edu.in
-Date: Wed, 16 Dec 2026 19:01:00 +0000
-Message-ID: <179744766041.3136.15998218441928855786@kernel.org>
-In-Reply-To: <20261215185434.389210-3-hemendranaik@gmail.com>
-References: <20261215185434.389210-3-hemendranaik@gmail.com>
-X-sashiko-severity: Medium
+Date: Wed, 16 Dec 2026 19:01:02 +0000
+Message-ID: <179744766216.3136.10505175391331998859@kernel.org>
+In-Reply-To: <20261215185434.389210-4-hemendranaik@gmail.com>
+References: <20261215185434.389210-4-hemendranaik@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -67,97 +67,72 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] Test 83c0 in tools/testing/selftests/tc-testing/tc-
-  tests/qdiscs/fq_pie.json does more than the commit message says, and…
+- [Low] At this commit, the patch fixes the tc_pie_xstats field comments
+  in include/uapi/linux/pkt_sched.h, but…
 
 --
 
-selftests: tc-testing: add fq_pie per-flow class stats test
+net/sched: pie: correct tc_pie_xstats field documentation
 
-This commit adds tc-testing case 83c0. The test builds a TBF + fq_pie
-hierarchy on $DUMMY, sends ping traffic through it, and checks the output of
-tc -s class show. The per-flow counters are printed by a companion iproute2
-change, which is not part of this series.
+This commit updates the comments for struct tc_pie_xstats in the uAPI
+header to match the values pie_dump_stats() exports. The delay field is
+now documented in microseconds and avg_dq_rate in bytes/second.
 
-> diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-> index 229fe1bf4a906..15b2667285eb4 100644
-> --- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-> +++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/fq_pie.json
-> @@ -40,5 +40,32 @@
+> diff --git a/include/uapi/linux/pkt_sched.h b/include/uapi/linux/pkt_sched.h
+> index 257c78013e124..1705f8ed7eb20 100644
+> --- a/include/uapi/linux/pkt_sched.h
+> +++ b/include/uapi/linux/pkt_sched.h
+> @@ -920,9 +920,9 @@ enum {
+>
+>  struct tc_pie_xstats {
+>  	__u64 prob;			/* current probability */
+> -	__u32 delay;			/* current delay in ms */
+> +	__u32 delay;			/* current delay in microseconds */
+>  	__u32 avg_dq_rate;		/* current average dq_rate in
+> -					 * bits/pie_time
+> +					 * bytes/second
+>  					 */
 
-[ ... ]
+[Severity: Low]
+The new units look correct. pie_dump_stats() reports
+PSCHED_TICKS2NS(qdelay) / NSEC_PER_USEC for delay, and
+avg_dq_rate * PSCHED_TICKS_PER_SEC >> PIE_SCALE for avg_dq_rate.
 
-> +    {
-> +        "id": "83c0",
-> +        "name": "FQ-PIE class stats accessible via tc class show",
-> +        "category": [
-> +            "qdisc",
-> +            "fq_pie"
-> +        ],
-> +        "plugins": {
-> +            "requires": "nsPlugin"
-> +        },
+At this commit, though, the tc-pie-xstats struct in
+Documentation/netlink/specs/tc.yaml still documents the old units:
 
-[ ... ]
+        name: delay
+        type: u32
+        doc: Current delay in ms
+      -
+        name: avg-dq-rate
+        type: u32
+        doc: Current average dq rate in bits/pie-time
 
-> +        "cmdUnderTest": "$TC -s class show dev $DUMMY",
-> +        "expExitCode": "0",
-> +        "verifyCmd": "$TC -s class show dev $DUMMY",
-> +        "matchPattern": "class fq_pie 2:[0-9]+ .*prob .*delay .*deficit",
-> +        "matchCount": "1",
+So after this patch, the header and the YAML spec give different units
+for the same uAPI fields.
 
-[Severity: Medium]
+A later patch in this series, "Documentation/netlink/specs: tc: describe
+fq_pie per-flow class stats", changes these to "Current delay in
+microseconds" and "Current average dq rate in bytes/second". The
+mismatch is therefore only present at this intermediate commit.
 
-The commit message says the test checks that tc -s class show "reports an
-fq_pie class". This pattern also requires the prob, delay and deficit labels.
-Is that intended?
+Would it make sense to update tc.yaml in this patch as well, so both
+copies change together? The commit message currently says:
 
-Only the companion iproute2 change "tc: fq_pie: add support for printing
-per-flow PIE statistics" prints those labels.
+    Touch include/uapi/linux/pkt_sched.h only
 
-An older tc still decodes the class xstats from fq_pie_dump_class_stats() with
-the legacy fq_pie_print_xstats(). The kernel change "net/sched: sch_fq_pie:
-add per-flow statistics via class ops" notes that older tc reads only the
-first 36 bytes. Those bytes are zero for class dumps, so tc prints an
-all-zero qdisc-style block that has none of the labels.
+Alternatively, the commit message could mention that the spec update
+comes later in the series.
 
-On that setup, re.findall() returns zero matches. run_one_test() in tdc.py
-then reports a failure instead of a skip:
-
-    if len(match_index) != int(tidx["matchCount"]):
-        res.set_result(ResultState.fail)
-
-As a result, any tdc run on a kernel with this series and an iproute2 without
-the companion change would report 83c0 as a regression.
-
-Could this test add a dependsOn probe? Other tests that need newer iproute2
-output already do this, such as actions/mirred.json and
-actions/tunnel_key.json:
-
-    "dependsOn": "$TC actions add action mirred help 2>&1 | grep -q blockid",
-
-The other option is to reduce the pattern to the class line, which is what
-the commit message describes.
-
-In either case, could the commit message state the iproute2 dependency?
-
-> +        "teardown": [
-> +            "$TC qdisc del dev $DUMMY handle 1: root",
-> +            "$IP addr del 10.10.11.10/24 dev $DUMMY || true"
-> +        ]
->      }
->  ]
+>  	__u32 dq_rate_estimating;	/* is avg_dq_rate being calculated? */
+>  	__u32 packets_in;		/* total number of packets enqueued */
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215185434.389210-1-hemendranaik%40gmail.com
