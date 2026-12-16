@@ -1,102 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797458528;
-	b=DrAd50Ww4fiBzorjQ91Zwyl74abEcAJfrNWOjgPJwskimcGDksxdW+lOWszKCKl07ZCN
-	 b1bl0ltwt5Jgx4N56DEeDPK0AZL6cvhpRkOTW1DfLITaML2S2ikjsFDANtdK/+08ia7it
-	 8Ngs1V6uZN/E1XY8b7hS2LzOKXpcXOJzMMZboH0WW4Wapt8QIUK5cA/L8UW9xlO30yB58
-	 J0Q0h4bOoQDibY6Q9CPVKXJjfl0l4rTFHVzfp5+l4FxS4+aat2Bt7XoV6wLyL536vvIsl
-	 nmiWf7jNQnJGNVahJWFLLMlXKAHzED2qgcaLaou0xsdhpyriEhOf3Yo0Ikx0qgBXTIQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458528;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=BVcsPeCclHW2DFnwRxzoIMoGQtZBzGMdbJ3+vagdwvc=;
-	b=yMGaAmUtKhpjxIOgjcSZ1tKEgoTg/cbxrf9TP6itsZrP35g08O5V1gxF8D8/1VRZmbHg
-	 KKv2WR4mAhU97Iaa0msvAUExazz+/edEElCr3WCEZxv3sHjvorY3ylDEEZ+fvmhrNM9CL
-	 DWgftgSpAObiQYpguC50deBxCqDJaR0zpVzcl8Y2lcFHuB0p3dE/g+lZWrUUrl5+o3+ci
-	 wYgQV5nByKaUkrygVGZdMo6oI9e0Sn/XrER5CXMAGgdJFJPfqxULHxtuEA+n5AkZjRg0i
-	 6l4O6AQn0ot0JHMm83kzBlmSM91kpYcmauRfAA0IZFsP6+NL5ANyDCEHUQIECigv4zg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=everpuredata.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=zUI+nSH2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.175
-Received: from mail-vk1-f175.google.com (mail-vk1-f175.google.com [209.85.221.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797458809;
+	b=SozoYtx8O77sdimIzMN+1C5UIvMCzyDhf+7S6IJMfpdx4C6PvD6Okg3DwIgeQebRCD5a
+	 MxC/D4AMgcriBCteyM2U+8Y/AFbGUW7UYmuEkvc77o+pllI9WkGa3l/g8d/3ZhNyuiV22
+	 KyoF82LigeexeNJ51d5IEQl9eclI7YbXInz6DuqIImin0GETDmX6W4d4NFxNIyvo7otoE
+	 Avs4hz8+vc7OX+Qv5dJ12Et0KfScFf3Rr2n+bnhBEAh6jEsB9lVkkP21pMFmgWNInT/HT
+	 1U7/glMY64dRpzmuQBV6hT8z1eaPtbRj2zypRoZmFiWN21dc23LdbkFu3U7pqEh0f6w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458809;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Originating-IP:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=0E//p7gRkV76q7VU2IYf8+Ot5yob4Xm9f+QNIjyisrU=;
+	b=EvCWEkrMf76WiM1KQ4Ca60chzGXvnRJnKPhLDJjH/yShKezu6TFAdIU4Uo9SOZhPpjih
+	 T4pziIQLhEHT+LkzJxfzU01ViK4aiXz4wzP145UjQ0bhOv6ak3Q7k0gvU8v7B1GSBc+C7
+	 MUIFXuX2Fhc5ewwgAI+yM4PgY5N0ku9Zs93NwAjl0amoZQvsy5UGym2HJsE9ACE7e6XPl
+	 15tuwuKwMF4p7q/EQnJ0yCgb1pMo2pQXHnIADOWJqgMSf3uUebbsKrAp0Sf0OdnDObkv8
+	 nYjPXhKS6B/KASyu2OVp/ALl7McpQVXO/+vARQiG1GUR5/1guAwnL2N3z5L3DAAs22A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=HDk9Gw1t;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03CC4606A321
-	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 22:02:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03CC4606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F7260A263C;
+	Wed, 16 Dec 2026 22:06:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23F7260A263C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=zUI+nSH2
-Received: by mail-vk1-f175.google.com with SMTP id 71dfb90a1353d-5f19b5ddf98so30612e0c.0
-        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 14:02:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797458527; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gHDB+YwJFP8AdjbCpBfcHHM6yYan0CY0gx/sAWITIpMR2gjkP5CtyH3IGE2u93lhSj
-         +DvWwKaT3psaVyHvAflBLi/jWzfWTBVmwF8FmPF8X/x9amaJRU0mo01c8in8QuXDxQ/c
-         f32+TSbLb0mKWHOO1tIBshK5YhO+xtY7zj1S3g+E9h59r2H75f1ONP6V+QkDiT+4/RTv
-         erhFkGGJsGAXqtoUl3zVgVYyapMgo8lswwPZjUFHujEFVdE8RSH+n4wyh4VFbYgcHRAU
-         E67m1IQ+zUdOgYhjYVIbYnPiNNjUKfgnP1D2mk1Vc57308c+4vm5vsBTsTaNYvW9sl6y
-         1Lhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=BVcsPeCclHW2DFnwRxzoIMoGQtZBzGMdbJ3+vagdwvc=;
-        fh=PJBJNnI7IruReyPJ9AOT4Ytct74dTyQrXXo9wmxbdBQ=;
-        b=lZ9icGUZUixyoR94Zp/aH/mRnpQd/Kj9BgT1Dct2qzXk7jX76i9HKEQ3+E7Z8+xM5L
-         UffNuHNUwg+lrS2xrnHc+Dx87iVIKXbYdUkyB6fsrrmLIS59n1ClhI23mwP5nOfJI7Jg
-         bTCEaSeWrMtW2BR1zdPepSlQHm4HQjbFBMxG0HU/iIr28UgHW4gSO5Knzp3U8QTjZyTt
-         buxX+azNE3XUnOre6v8OOSnEQ0BnRn4XDWomZ2zt81iSpTodycQlHB/KgVd6zOax2UEl
-         KQz/mu/msgCbqyH7TdGZMNHWIWO+5cbgB6UKNbLpzycibKZlTC2wK8/tGSsbF/avdoSb
-         sNNg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1797458527; x=1798063327; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BVcsPeCclHW2DFnwRxzoIMoGQtZBzGMdbJ3+vagdwvc=;
-        b=zUI+nSH2bYxikKZzxIE4KxbXDKuDwO65Zm5V3m+UNq+/e+cWcM4rk/9aOF+ZHgfcy/
-         KSN9MW2AQcJqpvlfXJs8u/BeX9M8Z6O37iNYTazj8O9XHCUVJ638pVs+UxPKcs1jeAa2
-         hl30WKhqvv+qbd1oUJGU849eUTS709yQf2yq9YxFGT6XP/bnXemKlay4UelUTwljF1Ht
-         YIUnaZ//JJM16Fe16dV7MAOttCLwoxJsk6zXOVUZ+TtOKy+q+6DscHcAiw5c4Ixvypje
-         +CuRC9m/7+58N84v6q7oWsKAM1hKGx5XH0z6YHttDc5W5hfKL2h5Ctu6mYfLIdk/FkmH
-         Gz7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797458527; x=1798063327;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BVcsPeCclHW2DFnwRxzoIMoGQtZBzGMdbJ3+vagdwvc=;
-        b=YZfAhb/ZGwEbJ/z3wuhxZ05MWt5o9YMBUp9Wly8jnPvK5vYGBpGRFn/26kvlx3CoIb
-         4FZIWzCC0QjXiMZWirz3gXKvRX7AwbezgAOP7U5wDA+veYIqxSbnZjHxEiKVgx52ACAi
-         sxyMy2sMJnoOMlPY6y+VXLiHqXIyjIMrv/Q6L6OA9216HmLwZ3GyCb7KMjXMK0z1j6Ec
-         NUs62Y4idSSD4f9Iqz0pbYb6r1LA/96cBGhVPXqpCTYECSxADdiV1rovzOuxx6Hcv7KU
-         bIcA31M14pI4xCmRyoZkL3eazZ42E+GexFbjX9bt/FbUc1O5G0CaBfajQ/teNrANvgY/
-         taAg==
-X-Forwarded-Encrypted: i=1; AL+hErGvKe1r+D3r6NCSizZwAJzXWWGeTnqOJAfDZkISIkP8KUyeUloh1WoBfLXGeyNVVdZ/aDsID2zL5CMfiD+Wf7g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEy8zMhA6/P+lg+LC/gTlV58dQgqBzBXuVQP4khcQ1eSEwhZ3WA
-	DyYkkw1yznmLmJ3SOIig2LwQEFYg/ptAZMQTENoW6l8gqLxaoGxWdHMnjjayKiOs/CIdNp9sNeE
-	npWBGGs13VpwdLab2ZGmiS5trTizMdX/lId4sTqzqxA==
-X-Gm-Gg: AZFdTZfcf7izdOSGeEERLia+zH50uJnSod1URaABmR9tZ0PYNlbfGhGaFbwuw7u6d9K
-	LS3dTsJZaGyzrXowXa1ggryI69q5g0Vrn/fLSsNr6fQ3u4thW7s0iJiNc8PlkLKcWxbAh2cR0Xo
-	NSQJFOgsO1XX3sgwUqtHlEAmagPfO3OdxXVOUokE5CjWN3st6Jmydubj9xa36rYvu8QOcv9KLbg
-	0VUfAYdg+fIsXL8bmBZP1Lv9ezv0UvXkRuJkNyzLFATZSd837OhnMgX5NQpT3H42gF51kwxfZsL
-	D5LVJUWY5xNjC9zzuL2Cke20Lc4ccc6HXNvUbvrJmmDGkN6NLDkBOaDDrJkyr8xeN1ajexRigMH
-	/T5X34RyZZjg6MJGercfFxab2Z12FZEW/1fZIU/xZN/qYLtYkGwY6gs4nYw1RnGgwMk+1k2rBow
-	r9/4T5zfycAtzClay7SZD5PrGt1h4O3DVgwdyScx7nmLZkGsy/USL8GRAq/wcNeMphz3kdSO6+E
-	ruV/WDbHl7NC/7dq7hmWzMM6XMk0o5LImt7NLbMC5w7DQ==
-X-Received: by 2002:a05:6122:7cc:b0:5f0:4596:8a50 with SMTP id
- 71dfb90a1353d-5f1b8242322mr583357e0c.5.1797458526775; Wed, 16 Dec 2026
- 14:02:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=HDk9Gw1t
+Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK7Ovo2774666;
+	Wed, 16 Dec 2026 14:06:32 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=0E//p7gRkV76q7VU2IYf8+Ot5yob4Xm9f+QNI
+	jyisrU=; b=HDk9Gw1t3/0eVcdGGe/MAq+AtMIu+LH9kqquqfFSwd0LI89qciYPP
+	74qAvFX7tYSJWzYSfybNykeUk8rpjeetKdDoPjS7UwnB9sQjvIbOIpkuiMhMcbJ0
+	Ha9c7WwzB7FfNcj8obZqK98LwtEMSon1pZSm1K2eTlO1QQHGoVkQ12W+NVQW1ynS
+	niO97Y6oWvY4c7GKbxlbqWb33WmaO+lJaxi4vUW/e7WP7KrHl0WuUrjc6NuCseDH
+	U2PfIAYYWJaYGz65wPQrmgBwdooo8xeW2xXfG1EuQdpjR1JYHQFcQz4uNL2dowLO
+	J5il2zIIxDlBWmYop7le3P4I5nG5EkpFA==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jkyaut1yy-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Wed, 16 Dec 2026 14:06:31 -0800 (PST)
+Received: from localhost (2620:10d:c08b:7f::2ddd) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 16 Dec
+ 2026 22:06:30 +0000
+Date: Wed, 16 Dec 2026 14:06:30 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: <netdev-bot+sashiko@kernel.org>
+CC: <sgarzare@redhat.com>, <davem@davemloft.net>, <kuba@kernel.org>,
+        <pabeni@redhat.com>, <horms@kernel.org>, <corbet@lwn.net>,
+        <skhan@linuxfoundation.org>, <stefanha@redhat.com>, <mst@redhat.com>,
+        <jasowangio@gmail.com>, <xuanzhuo@linux.alibaba.com>,
+        <eperezma@redhat.com>, <shuah@kernel.org>, <rdunlap@infradead.org>,
+        <donald.hunter@gmail.com>, <edumazet@kernel.org>,
+        <georgezhang@vmware.com>, <acking@vmware.com>, <dtor@vmware.com>,
+        <willemb@google.com>, <virtualization@lists.linux.dev>,
+        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        <linux-doc@vger.kernel.org>, <kvm@vger.kernel.org>,
+        <linux-kselftest@vger.kernel.org>, <sargun@sargun.me>,
+        <jlinbox@meta.com>
+Subject: Re: [PATCH net-next v9 5/7] vsock/virtio: support guest device
+ network namespace
+Message-ID: <ayMLZp06roPqcuc/@devvm29614.prn0.facebook.com>
+References: <20261214-vsock-guest-ns-v9-5-6b4dce2b822a@meta.com>
+ <179745620512.3136.4399623573633333377@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -106,161 +86,233 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210184843.1791918-3-rjethwani@purestorage.com> <179727713228.3136.12331926405787023867@kernel.org>
-In-Reply-To: <179727713228.3136.12331926405787023867@kernel.org>
-From: Rishikesh Jethwani <rjethwani@everpuredata.com>
-Date: Wed, 16 Dec 2026 14:01:55 -0800
-X-Gm-Features: Aa3M54on826mwtZ2Ix1PpcBWTk4UBXMnIhOSN-L-wrwaMmqlDC7wWOod1_XG8B4
-Message-ID: <CAKaoeS2=crMdu-7=1=8Wigw-wzkH5XfeL4LWZD5+nD=LumsNyA@mail.gmail.com>
-Subject: Re: [PATCH net v5 2/8] tls: device: keep tls_sw_fallback() from
- encrypting its own output
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net, 
-	john.fastabend@gmail.com, davem@davemloft.net, edumazet@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch, 
-	willemb@google.com, tariqt@nvidia.com, skhan@linuxfoundation.org, 
-	corbet@lwn.net, sdf@fomichev.me, joe@dama.to, alice.kernel@fastmail.im, 
-	rdunlap@infradead.org, linux-kselftest@vger.kernel.org, 
-	linux-doc@vger.kernel.org, shuah@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179745620512.3136.4399623573633333377@kernel.org>
+X-Proofpoint-ORIG-GUID: Lw6wH-GMLlctW9OmDtoFUEELyJLqyjGG
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4NyBTYWx0ZWRfXze8PQu7k8Ndn
+ AYGvuF1VqGH+4lY8AZKEPk/zRnxyYMmlqqqOFdx1chSUPD6SXd7cauq0rkt6VtXES7nkhANCk7X
+ /5CbDGzmWFL462dBiGOHA2ED4tJezucRDInZscL6GOeF80Kqp4aBteCBit6ulbt7C3+DbCZLSPJ
+ ZDs0QjZiQ3PCqmHVn4H8lVDr/I6ROmL3tqh8nAaIN7Q7j4wOt7GD5UedGIKv1LRwFIbiuzkAz3e
+ 1CR5uDpgSFgP++mgphSGWDa4/hO7Rov+XFnxyDQ2OFzzpETPEtgQbaKJxhbKp5O9+bll/6vBPVY
+ 4wl03dMgLdOov1Bq1IL93Ybhq4qRXxXFQoSLakrx4B5KmSn4YBAWgMyoFg5nnGd5HMETl3/7o/H
+ NGi1VYXZ21ejh8Ox1nnJnjEhETIQjmL/Fyx9YM6IoEj0XO/aro/5ASDkO6xREL4XcsbSDVg694B
+ Ig6JZDJ9o6qfOzxwm4w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4NyBTYWx0ZWRfX+jZMCWsEPEA3
+ ax1nyIanJPbqGK57X3rSqhwxVEqvdhwy8E3nzqSqkGmGmHzNjuMoArxVNLXdLsZFA5cnXaxsXbs
+ dxOOjJ4Xd8A060Syh4OeA8hPDNT/bvY=
+X-Proofpoint-GUID: Lw6wH-GMLlctW9OmDtoFUEELyJLqyjGG
+X-Authority-Analysis: v=2.4 cv=APblVvzv c=1 sm=1 tr=0 ts=6b230b67 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=PAz_-FQ8hEVmOPYdF0yf:22 a=VwQbUJbxAAAA:8
+ a=kvHJT23rO91X4ZnSK0kA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
 
-On Mon, Dec 14, 2026 at 11:38=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wr=
-ote:
->
-> Thank you for your contribution! Sashiko AI review found more severe
-> issue(s) in other patches of this series. This mail is only an FYI, in ca=
-se
-> you want to address the nit picks below when you respin.
->
-> Low priority / nit picks for your consideration:
->
-> - [Low] The commit message of "tls: device: keep tls_sw_fallback() from
->   encrypting its own output" gives two different prerequisite lists.
-> - [Low] The patch adds an early return to tls_sw_fallback() with the
->   comment "Pre-offload data and fallback ciphertext need no encryption".
->
+On Wed, Dec 16, 2026 at 09:23:25PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 3 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] After this patch, VSOCK_CMD_DEV_NETNS_SET can move the virtio-
+>   vsock device into a local-mode netns.
+> - [Medium] The commit message says sockets cut off by an assign are
+>   stopped from sending because virtio_transport_send_pkt_info() returns…
+> - [Medium] virtio_transport_send_skb()
+>   (net/vmw_vsock/virtio_transport.c:153-155) now picks the vsockmon tap…
+> 
 > --
->
-> tls: device: keep tls_sw_fallback() from encrypting its own output
->
-> With this patch, tls_sw_fallback() returns skbs that do not have
-> skb->decrypted set without touching them. complete_skb() now clears
-> nskb->decrypted on the fallback output. The goal is to stop the bond and
-> its slave from both running software fallback on the same skb after the
-> TLS device goes down.
->
-> > Backport "tcp: don't add TLS offload data to an unmarked skb" and
-> > commit 7a4b2f431908 ("net: don't fragment decrypted skbs") first. Both
-> > are needed to keep offload plaintext marked.
->
+> 
+> vsock/virtio: support guest device network namespace
+> 
+> This makes the virtio-vsock device assignable to a network namespace by
+> setting .netns_assign_allow, and lets stream and seqpacket sockets from
+> any netns that can reach the device use it. The rx path re-reads the
+> assigned netns per packet, and the handshake paths now go through
+> vsock_maybe_set_connected(). virtio_transport_send_pkt_info() refuses to
+> send from a netns that can no longer reach the device.
+> 
+> > diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+> > index 1ddb6839a8fbe..ba90815362120 100644
+> > --- a/net/vmw_vsock/virtio_transport.c
+> > +++ b/net/vmw_vsock/virtio_transport.c
+> > @@ -150,7 +150,9 @@ static int virtio_transport_send_skb(struct sk_buff *skb, struct virtqueue *vq,
+> >  	if (ret < 0)
+> >  		return ret;
+> >  
+> > -	virtio_transport_deliver_tap_pkt(skb, NULL);
+> > +	rcu_read_lock();
+> > +	virtio_transport_deliver_tap_pkt(skb, vsock_g2h_net_rcu());
+> > +	rcu_read_unlock();
+> >  	return 0;
+> >  }
+> 
+> [Severity: Medium]
+> 
+> This takes the tap netns for a TX packet from the netns the device is
+> assigned to when the skb is added to the vq. It does not use the netns
+> that produced the skb. Can this deliver one namespace's packets to
+> another namespace's vsockmon taps?
+> 
+> virtio_transport_send_pkt() ignores its net argument and may defer the
+> skb to vsock->send_pkt_queue. Suppose a socket in netns A queues skbs
+> there, for example because the TX vq is full or tx_lock is contended.
+> VSOCK_CMD_DEV_NETNS_SET then moves the device to local-mode netns B, and
+> vsock_g2h_net_assign() does not purge the queue. Later:
+> 
+> virtio_transport_send_pkt_work()
+>   virtio_transport_send_skb()
+>     virtio_transport_deliver_tap_pkt(skb, B)
+>       __vsock_deliver_tap()
+>         if (!vsock_net_check_mode(dev_net(tmp->dev), net))
+>             continue;
+> 
+> B is in local mode, so this matches only B's own vsockmon devices. B's
+> taps then get clones of A's packets, payload included. Before this
+> patch the TX tap call passed NULL, so a local-mode netns never saw this
+> traffic.
+> 
+> Anyone with CAP_NET_ADMIN over B, such as container root in its own user
+> ns, could create a vsockmon device in B ahead of time.
+> 
+> Could the tap netns come from sock_net(skb->sk) when skb->sk is set? Or
+> could the in-flight packets of the reset sockets be purged or filtered
+> on assign?
+
+Yes, will do the fallback (mentioned in other thread).
+
+pw-bot: cr
+
+> 
 > [ ... ]
->
-> > Cc: <stable@vger.kernel.org> # 5.10.x: 7a4b2f431908: net: don't fragmen=
-t decrypted skbs
-> > Cc: <stable@vger.kernel.org> # 5.10.x: fc6d80eb5044: tcp: prevent colla=
-psing skbs across boundary in rtx queue
->
-> [Severity: Low]
->
-> Should the body also mention fc6d80eb5044? The body and the trailers give
-> different prerequisite lists. The body names the in-series tcp patch and
-> 7a4b2f431908 and says "Both are needed". The Cc: stable trailers list
-> 7a4b2f431908 and fc6d80eb5044.
-
-Yes. Without fc6d80eb5044 a retransmit collapse can merge post-switch
-records into an earlier unmarked skb, and the new early return would
-send them in the clear. v6 lists all three in the body:
-
-  Backport "tcp: don't add TLS offload data to an unmarked skb",
-  commit 7a4b2f431908 ("net: don't fragment decrypted skbs") and commit
-  fc6d80eb5044 ("tcp: prevent collapsing skbs across boundary in rtx
-  queue") first. All three are needed to keep offload plaintext marked.
-
-fc6d80eb5044 is already in 5.10.y, 5.15.y and 6.1.y, but the body
-should still match the trailers.
-
-> Without fc6d80eb5044, tcp_retrans_try_collapse() or tcp_shift_skb_data()
-> can merge an skb queued after the TLS_TX switch into an earlier unmarked
-> skb in the rtx queue. The message of that commit says "The merged skb
-> keeps decrypted =3D 0 from the earlier skb".
->
-> Before this patch, fill_sg_in() failed on such an skb because sync_size
-> is negative against the start marker, and the skb was dropped. With the
-> new early return in tls_sw_fallback():
->
->         if (!skb_is_decrypted(skb))
->                 return skb;
->
-> the merged skb would go out without encryption, and the TLS record
-> plaintext would be on the wire.
->
-> Mainline already has all three prerequisites, so this only affects
-> backports. Could a backporter who reads only the "Both are needed" list
-> in the body ship that plaintext leak?
->
-> > diff --git a/net/tls/tls_device_fallback.c b/net/tls/tls_device_fallbac=
-k.c
-> > index b547027cc879f..80732be9a6ba9 100644
-> > --- a/net/tls/tls_device_fallback.c
-> > +++ b/net/tls/tls_device_fallback.c
->
-> [ ... ]
->
-> > @@ -371,6 +373,10 @@ static struct sk_buff *tls_sw_fallback(struct sock=
- *sk, struct sk_buff *skb)
-> >       s32 sync_size =3D 0;
-> >       u64 rcd_sn;
-> >
-> > +     /* Pre-offload data and fallback ciphertext need no encryption. *=
-/
-> > +     if (!skb_is_decrypted(skb))
-> > +             return skb;
-> > +
->
-> [Severity: Low]
->
-> This isn't a bug, but is the older bypass branch later in
-> tls_sw_fallback() still needed?
-
-No, it is unreachable now, for the reasons you give. v4 of this series
-had a patch that removed it, together with the start marker special
-case in fill_sg_in() that only keeps sync_size for it. I dropped that
-patch from the net series because it changes no behaviour and makes
-the stable backport bigger. I'll send it to net-next once this lands,
-and it removes the stale comment too.
-
-> net/tls/tls_device_fallback.c:tls_sw_fallback() {
+> 
+> > @@ -587,6 +589,7 @@ static struct virtio_transport virtio_transport = {
+> >  		.seqpacket_has_data       = virtio_transport_seqpacket_has_data,
+> >  
+> >  		.msgzerocopy_allow        = virtio_transport_msgzerocopy_allow,
+> > +		.netns_assign_allow       = true,
+> 
+> [Severity: Medium]
+> 
+> With this set, VSOCK_CMD_DEV_NETNS_SET can move the device into a
+> local-mode netns. vsock_g2h_net_assign() then sweeps the connected
+> sockets with vsock_g2h_reset_unreachable_sk(). Is the host peer of those
+> connections ever told they were reset?
+> 
+> The sweep changes only local state:
+> 
+> net/vmw_vsock/af_vsock.c:vsock_g2h_reset_unreachable_sk() {
 >     ...
->         if (fill_sg_in(sg_in, skb, ctx, &rcd_sn, &sync_size, &resync_sgs)=
-) {
->                 /* bypass packets before kernel TLS socket option was set=
- */
->                 if (sync_size < 0 && payload_len <=3D -sync_size)
->                         nskb =3D skb_get(skb);
->                 goto put_sg;
->         }
->     ...
+> 	sk->sk_state = TCP_CLOSE;
+> 	sk->sk_err = ECONNRESET;
+> 	sk_error_report(sk);
 > }
->
-> After the new early return, only skbs with decrypted=3D1 can get there. O=
-n
-> a TLS socket, only tcp_sendmsg_locked() sets decrypted=3D1, for
-> MSG_SENDPAGE_DECRYPTED. By then tls_set_device_offload() has already
-> placed the start marker at write_seq.
->
-> tcp_skb_can_collapse() and the check in tcp_sendmsg_locked() refuse to
-> mix marked and unmarked data. PSP and the TLS ULP rule each other out via
-> sk_has_decrypt_user(). So a marked skb never seems to lie entirely before
-> the start marker.
->
-> Both comments now say they handle pre-offload data. If the old branch
-> were ever reached, it would return an skb that still has decrypted set to
-> 1. That contradicts the rule this patch adds in complete_skb(), which
-> clears nskb->decrypted on fallback output.
->
-> Could that branch be removed, or its comment updated?
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261210184843.1791918-1-rjethwani%40purestorage.com
+> 
+> When the guest application later closes the socket,
+> virtio_transport_release()->virtio_transport_close() returns early for
+> TCP_CLOSE:
+> 
+> 	if (!(sk->sk_state == TCP_ESTABLISHED ||
+> 	      sk->sk_state == TCP_CLOSING))
+> 		return true;
+> 
+> So neither a SHUTDOWN nor a RST goes out. The new check in
+> virtio_transport_send_pkt_info() also returns -ENETUNREACH for anything
+> else the socket tries to send, including virtio_transport_reset().
+> 
+> The host side stays ESTABLISHED. It only finds out if it sends on that
+> tuple, because then virtio_transport_reset_no_sock() replies with a RST.
+> A host application that only reads, such as a server blocked in recv()
+> or poll() waiting for the guest's next request, would wait forever and
+> keep the connection open.
+> 
+> The v3 changelog says the sweep RST was dropped on purpose. Still, the
+> device keeps working after the move, unlike a real unplug. This patch
+> also sends a RST to the host when it aborts a handshake in
+> virtio_transport_recv_listen() and virtio_transport_recv_connecting().
+> 
+> Should the sweep also tell the host about the established connections it
+> drops?
+
+No. Discussed ad nauseam in previous versions.
+
+> 
+> [ ... ]
+> 
+> > diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> > index 027fe41c676aa..c8049dd80cbcd 100644
+> > --- a/net/vmw_vsock/virtio_transport_common.c
+> > +++ b/net/vmw_vsock/virtio_transport_common.c
+> 
+> [ ... ]
+> 
+> > @@ -317,6 +320,9 @@ static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
+> >  	if (unlikely(!t_ops))
+> >  		return -EFAULT;
+> >  
+> > +	if (!vsock_g2h_reachable_sk(vsk))
+> > +		return -ENETUNREACH;
+> > +
+> 
+> [Severity: Medium]
+> 
+> The commit message says this check stops sockets reset by an assign
+> from sending. Is one lockless check before the send loop enough to keep
+> data from the old netns off the device?
+> 
+> The check runs once, before the per-skb loop that calls
+> t_ops->send_pkt(). Take a sender in global netns A that holds
+> lock_sock:
+> 
+> CPU1 (sender in A)               CPU2 (assign to local netns B)
+> virtio_transport_send_pkt_info()
+>   vsock_g2h_reachable_sk() true
+>                                  vsock_g2h_net_assign()
+>                                    vsock_g2h_net_swap()
+>                                    vsock_for_each_connected_socket(
+>                                      vsock_g2h_reset_unreachable_sk)
+>   do {
+>     virtio_transport_alloc_skb()
+>     t_ops->send_pkt()
+>   } while (rest_len);
+> 
+> The sweep does not take lock_sock, and nothing waits for a grace period
+> between the swap and the sweep. The remaining iterations keep sending.
+> virtio_transport_send_pkt() checks only the_virtio_vsock and the
+> destination CID before it queues the skb.
+> 
+> There is a second case. skbs from A that are already on
+> vsock->send_pkt_queue at assign time (for example, TX vq full) are
+> drained later by virtio_transport_send_pkt_work(), with no reachability
+> filter. The assign path does not call virtio_transport_purge_skbs() or
+> cancel_pkt for the sockets it resets.
+> 
+> The sweep sends no RST, so the host still treats these connections as
+> live and accepts the data. Data from A keeps reaching a device that
+> local-mode netns B now owns.
+> 
+> The unplug path is stricter. virtio_vsock_remove() clears
+> the_virtio_vsock and calls synchronize_rcu() before teardown, and
+> send_pkt() checks the_virtio_vsock for every skb.
+> 
+> Does the assign path need a similar step, along with purging the queued
+> skbs of the sockets it resets?
+> 
+> [ ... ]
+
+No, the skb was enqueued at a time when the socket had device access, so
+this completely fine. Perhaps the commit msg could more carefully
+explain that the reset prevents the socket from enqueuing *more* pkts.
+
+Best,
+Bobby
