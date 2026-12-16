@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405198;
-	b=41i79ASopQhfR4UVC0KH0Mfea3JJfiN8H9Axlv/n5criFalbnLDNrly31K90HnAl0tEs
-	 dwVv4Ko3CxRs98Dlznthf158bYSe6oY5jw/IuTmOaxW6jrtk4Tz6F5DEOOsOvBoZRfChU
-	 8sgtfncsCitYQ4YJeQSIvJdhG7sWad8O6Es0QXC5ORos8kRQnKsxRMB+56bzLQ4fYs9Ly
-	 t/lhsWZ7GfDK1nyXzGAle6+UR5a9Q4gDiJTQtKAuBmsyTv0QFFJf174E5SCpur4FbWcIl
-	 cvLzLWowvkGpynVqyst3mR6GJltaCzYUxgEJXYBhgZh8RL8unM80Acx6L/uohB1HziQ==
+	t=1797405200;
+	b=xqiM2t2IAKhc16fFUwC51+8q+BCLDGknncIJdrdiDOw4p4drRbr+qV1Kk9ZrGmWyNrD4
+	 SlqydhdEs/N9AWnu+OfwDeuB9kVk3sUhq3lUWeunkpk2TFcmetmA1bhLBJyfYbYsV5EI4
+	 B5vNS9hPTCUDUR3QshhEVIo4ZzuGIN09xAJTDIOS3eOWjPbByhWrTfcshtKegtNY6V8eE
+	 TnE78qgqc9f5qqtl31JI9gpmraZ+w1zY+B2YFZFYRlf/xrqYEY8RiUhs4yxd36/2o5p4W
+	 BmdKk9EQ41KuwhZVoUVlf09W6Pbl+7ReIuUbO/uSCxYTGcLzEexhhr1us4JU2vuYSUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405200;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=NBSa4LHWyjLQa6UoAFqmYEaiPC5nNGpx7vsrAx5OfHQ=;
-	b=I9X4gr1QWvaXkKF6dzNQ0vL92TDEFmsmsabOCDZimtvNA2f3rGs57BQ0NKnNEkjm5pic
-	 cnKagqCSf6hsw+XsYgJO8hCJGqjSZtSaYDrZooYFdpvSs21RUHUqXqqZUmJyVw4dmuumC
-	 uBPwAUUoiNOFv3gfAoIV/2wVPFXthn6xL+gKs7+PCuCe2790nJEHJUjZSjczoH6DIjbi6
-	 oBkGx+YzX+nDmwJ3g2mSblyMTSzYZ1Av48CJL3b2fftdhMz/iPsBb5OWiMOlygbcpvs36
-	 ABZJjdazYD5DfPjcdHQJYZ/CTkn53oezU4DGCpY8O7XMJ3QMcHVMsU9zPZi/9X1ZQwA==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=jk+Vtw4c4mhCujHLLSvu7jRxShYsuHJLTSh4kcELXcw=;
+	b=0hkGHYieMPX0kXOQkhd5s9oEV4BZ3OgN1L/IBtSpA+lbvRLTyy72HU1hjiR/Y4tgR8bh
+	 dwTpPvDDsCpayAiMdQJ2TOziMu+ViUo+dtwu2vOdcb/MDlMWEumgwe1zeMDaPYE8TPc20
+	 Jg45RHnKSCWGWsCxw8l3fF/Wn3iRhywF41MsC06cnYl2WxcXiuhNaeEPFmy53Q+Dr1/5H
+	 M0H1x5akdo+rRNRGjcXvr9uYhmM8Ew/3CaYmFFtENErZVg3CZjWrnue8XyxjarsKEdfc1
+	 r//O1r4SrlSezecGvXl0Sd1dNLUlaa0NCf2qPY7k4uXMLKbqmohkoe6jMruZHphaK6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pereq.eu;
 	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b="VqJe0/pN";
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=XRorO2AR;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB012606A31F
-	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 07:13:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB012606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927BE606A336
+	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 07:13:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 927BE606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=VqJe0/pN
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso13898025e9.0
-        for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 23:13:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=XRorO2AR
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc28257948so15223925e9.3
+        for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 23:13:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797405196; x=1798009996; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=NBSa4LHWyjLQa6UoAFqmYEaiPC5nNGpx7vsrAx5OfHQ=;
-        b=VqJe0/pN6BYmIMw1w/HEG9xF7ABBHPzqQjx7hcbgW9pPwX6V/wDkgZJUTJoE96QFI2
-         5CIzhqi+pH4UgNqHxLcnhb8TveKrO9+3NXLONCXaOxnJCaAYkZ1psjt8Se+PfTPuKefY
-         tlVfTlM6Bojmv6fuvgaKXNFvdYIFOOm+gKdl9o/Wt6omA4j1Tj3Hk6zGzSu9MI1I35hC
-         QrW6ZUvFF/9NVXjTqe1DSZZetH18IvhlxyUtUZcCWg1bQ82W63lz/q94KIqW7mGap9Zh
-         KMD7wRrfoUm0KyuUm68ksBleQWSrDudfoAF/zmWVIU6TPV30pfrpWIeMA20mOJA+RK+T
-         +xDg==
+        d=pereq.eu; s=google; t=1797405199; x=1798009999; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jk+Vtw4c4mhCujHLLSvu7jRxShYsuHJLTSh4kcELXcw=;
+        b=XRorO2ARY+r3L5+RxfNzPnAqQANA2NA7/7S5AArn8qEEPZXPzUH/PRUA9KxxdVqWd5
+         1idqjFNEHLUQ6RQGRIr+UQ12eP/H5Pok02QcKZpbUA+yeP9SmcAgmnNH7AeYTVLUBApi
+         xhT1sDxOVj+sCLMcnqaA+a7o1AD9ssoXXGKNaqVLZ0ayX4BERXyXLH4wGBesLV7dIpkW
+         gJfLDuJ8uAw3pOPo9af1cgWO8Z/qirfupuoKOrpsQBSWsvQ9Jrio1j2UcBZYBV9Krw3n
+         uppL9tMf26ppTW8YsmKRmr2lMPAJdq7dH5m1BbtSR1QDHfgeIMPf2esh0xdMToTRZ+KZ
+         ac/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797405196; x=1798009996;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=NBSa4LHWyjLQa6UoAFqmYEaiPC5nNGpx7vsrAx5OfHQ=;
-        b=I0NQbb1k9wXdeTyoSZrGfEnuwek53r8M2r1W7LaoGYjayTClmwRV8my/BCF0znCkiw
-         UGJV9UA2nEHs31FWXMUV6+j+kA+W02iUWkI+zZVzS4d2y6Ea09dVzqpe94tHBfXmFmCc
-         qOqmbk3mybN0fW1gj4j/XRxA5qo2yfrFAjPyCMb5mq8waxJnIOvZZxR0CItUHn/bH6qi
-         V6QVJ0aUUW8wiHUwDmhfYHUojWjYfUDVcwRtq69mE5T0BEt+S4H9ks72IJz5v48Ejr4l
-         ZecCFcB1h8e+fxlx0e7DX7/feBjoNbtPE30A9YF3V1qvlvx1ppL884J5SA9J23mm0RlD
-         fohA==
-X-Forwarded-Encrypted: i=1; AL+hErGicPzCQN2eXm04kXfuP1UfgekcOvadwa/Yktwt2G39OFJHAYxVs6NH618tKQlnMBccpw5GSMwZPnjbIAW95Ic=@vger.kernel.org
-X-Gm-Message-State: AB4q+uES87ab2Iw71JNeERYUWNrhc0B3KuttoduUvNUtqKuuB3rXRly5
-	gpWt959CE1RBT5g6/bdr/1sm+w8Y/tFzOEclWrYgCGxhSlbMje2TAYgohmRDuUp+kes=
-X-Gm-Gg: AZFdTZckTZEv7Ap8UpM4u46g2sTY5YhkIFHM4jdd7JTtsjtm7VkcIGUK9XJ/27mEwkU
-	IwXPfZd9162zEAajdaEv6LEr6w/W4UccCSRWJ5CbVxnMOaJ/aXuurVVyLDnVHIvfGqDIv8cfbyO
-	aQ7aVfCObZOaw6r02xhFVbLXeFFohUpiSoBOpuecn/icyYbf1FksX7pfOPvN+Tz/Tvc2aOMWvUy
-	N3rRTDv0GlAUqcW9AMNB5smSHQ7z3iInHkf2OPD6mm6Id40OvjyHhGXz3M/fvU9pvgE5JY0AZV+
-	gXDQXqy2o1gEgeiopRPOysEMSjdVY6QFpCrE4Cd3FCEInAAe9buj7xBN0SdAKfNtxh7SlzqR979
-	xIeB/3DGEVWl9g7Pg1rbtcCh/OVKT06DnKGzOezUBB8dMLSnPppRODItlg2mWfidgouaL0Q6r86
-	vShrv4S23md2UliCjarRl3BiL9eJvNBfzUwW1RBRv4617ZvlKfZa/+OpwqkFKnQr9ujIAcDQ/al
-	LG8YM9RdqmXuR3RXN4CK9rOp3K0dJMurG7/UvCFhtRPZW2CxBewvw/G7dW4trtB+HFUn791QaEP
-	BVFN+cdwYkXYcuFH6GEQiW4igSdOLrDv4uNJtB7q9g==
-X-Received: by 2002:a05:600c:a10f:b0:4bc:6f51:e8cd with SMTP id 5b1f17b1804b1-4bd938cbd8amr19547705e9.1.1797405195892;
-        Tue, 15 Dec 2026 23:13:15 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797405199; x=1798009999;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jk+Vtw4c4mhCujHLLSvu7jRxShYsuHJLTSh4kcELXcw=;
+        b=20fFM3HcMMZOgZaVInA9HiNTy1MQp6kzus/iV3PPfyYTJ8XaVry3LYRQmxm0xG/CSs
+         pp+1riq6XAb221SFKg6vwURIdx7esXvQ6KXgy7cdUnQvD76UmFJptLCfpAvDvg8WWEfV
+         er0pN5qoQuDN/4t00pp2gWGsk1BxJyUxKZQZ2uA5IqWYERNUXLZipoiFcwgBb24/GEh+
+         T75EXSV7nlNXIBmQRXJGdct85jIHIk3wxE6w6nl38pKsbx8Fe/gqv19FYZGmCavZh67B
+         /ZC9E2vcGji1yciTz6vJYxr6vCMGMlWZH1/n5xdlBaN87kg+YLs/Rv2u629FbJJYqYwK
+         wS1w==
+X-Forwarded-Encrypted: i=1; AL+hErE30YbGrf2Dehv15/hHnEGAriJMYJt9PWxOjyHFjzp1ES1+7E+ThUESImSS3Dy8l7fvjPWd1fCcblep3n1ZI2M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFJFUm1HgRLjIX1fK/pc1FMUssOOFM8suyJ65pjTBqKrxYvxPr
+	QYlJzA82rMCfZ7yfXXkz19vkwGpWWcftdybicwAkafHb9f765Ova/R+h0vKJzMwnT94=
+X-Gm-Gg: AZFdTZeBCAGEEKeI9qm9N8FiMwLI1r1412tNqUFXK1phgFn4FDVeGhtGizYUZmZ+txq
+	iol3TRUEbrJdnQXSPvv8Xv0OoPWr3CzokLsFn0GyPX6q/vgdhGw6L1D4faCNW/704ntKmCTqvCu
+	vqcUzLl/L/CsVflclZsvPUW2RDNbHpBnU76x0L5BoezreDKfDYdY5qWt1QVUN1/B4kAJqz6m484
+	GvTE2NRTqZrop+yGTVYtFcHBK+Ro7j+XFH48QvGcFBYt6VHMWkk1258i1tvJfuGYwLO9yYicPpv
+	vYK4fBV8Dj/JjgDTCzOGPqZPvdEtYBGLmCV25AzV5DTJjjvIfkWlde1SpK7tVdr16BJPOeJbouV
+	WFlKKIZjaMbgnEowrYbCfBa7OVnCV354d+O7ktg8TXCKY63ldnGm+TNeP8b/m0wEXkShO//ev0t
+	VGwBByLviDG0AQfW1gfG8i7bpNdY19vLCAXtlwjP6jS4YHq9inlS7R8t7WmDh33oFyaFZjKsw8l
+	fqGe4ALGMgJburW9P53XrNxVJPFgWb6YhIBgt3ThMDCZWrfzJpszUnSfQ8WtvT6MhHrdbzghKua
+	v47byhClWQ9xdj7nLJD+rdRid7fdB4JWJEReCF0P3Q==
+X-Received: by 2002:a05:600c:350e:b0:4bb:5f07:10d7 with SMTP id 5b1f17b1804b1-4bd92e614eemr28872705e9.26.1797405199013;
+        Tue, 15 Dec 2026 23:13:19 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f2715sm3663385f8f.49.2026.12.15.23.13.14
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5ce08sm3597529f8f.21.2026.12.15.23.13.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 23:13:15 -0800 (PST)
+        Tue, 15 Dec 2026 23:13:18 -0800 (PST)
 From: Dan Carpenter <dan@pereq.eu>
-Subject: [PATCH 0/3] KVM: arm64: selftests: Add a couple selftests
-Date: Wed, 16 Dec 2026 10:13:09 +0300
-Message-Id: <20261216-nv-selftests-v1-0-edf9df930080@pereq.eu>
+Date: Wed, 16 Dec 2026 10:13:10 +0300
+Subject: [PATCH 1/3] KVM: arm64: nv: Make non-shareable range TLBIs UNDEF
+ if not advertised
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -93,10 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/1WMywrCMBBFf6XM2gETSAj+irhI0ts2RaJkYhFK/
- 91EVy7PfZydBCVB6DLsVLAlSY/cQJ0GiovPMziNjUmftVVaGc4bC+5ThVRhZ020ZnQOBtQuz4I
- pvb+66+3H8gorYu2OvghewKH4HJce/dl6R8fxASddzgCUAAAA
-X-Change-ID: 20261215-nv-selftests-865c65d88e5e
+Message-Id: <20261216-nv-selftests-v1-1-edf9df930080@pereq.eu>
+References: <20261216-nv-selftests-v1-0-edf9df930080@pereq.eu>
+In-Reply-To: <20261216-nv-selftests-v1-0-edf9df930080@pereq.eu>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
  Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
  Steffen Eiden <seiden@linux.ibm.com>, 
@@ -112,31 +112,42 @@ Cc: Karthik Bhargavan <karthik@pereq.eu>,
  linux-kselftest@vger.kernel.org, Dan Carpenter <dan@pereq.eu>
 X-Mailer: b4 0.16.0
 
-These are a couple selftests that I had promised earlier.  The
-first patch is necessary to make the first selftest pass. Together
-both tests take about 6 minutes to run on QEMU but they would
-probably be faster on real ARM hardware.
+CPUs which support nested virtualization also support range TLBIs.
+However, a VMM can turn this feature off by clearing ID_AA64ISAR0_EL1.TLB,
+so we test for that in kvm_supported_tlbi_ipas2_op().  The problem is that
+non-shareable range TLBIs weren't checked.
 
-Checkpatch really doesn't like these selftests but I'm willing to
-live with that.
+	if (CRm == TLBI_CRm_IPAONS && (Op2 == 3 || Op2 == 7)
 
+The "ONS" in "TLBI_CRm_IPAONS" stands for "Outer and Non-Shareable".  The
+Op2 values are RIPAS2E1OS (3) and RIPAS2LE1OS (7) which end in "OS" and
+are outer-shareable.  Add RIPAS2E1 (2) and RIPAS2LE1 (6), which are
+non-shareable, as well.  (The inner-shareable Op2 values were tested
+earlier in the function).
+
+This probably does not have a large impact in the real world.  However,
+I need it to make my new selftest pass.
+
+Fixes: 5d476ca57d7d ("KVM: arm64: nv: Add handling of range-based TLBI operations")
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
-Dan Carpenter (3):
-      KVM: arm64: nv: Make non-shareable range TLBIs UNDEF if not advertised
-      KVM: arm64: selftests: Test the stage-2 TLBIs by IPA of a guest hypervisor
-      KVM: arm64: selftests: Test exceptions injected with KVM_SET_VCPU_EVENTS
+ arch/arm64/kvm/sys_regs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- arch/arm64/kvm/sys_regs.c                          |   2 +-
- tools/testing/selftests/kvm/Makefile.kvm           |   2 +
- .../testing/selftests/kvm/arm64/nv_s2_tlbi_test.c  | 881 +++++++++++++++++++++
- .../selftests/kvm/arm64/pending_exceptions.c       | 562 +++++++++++++
- 4 files changed, 1446 insertions(+), 1 deletion(-)
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261215-nv-selftests-865c65d88e5e
+diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+index c84182e2d569..ba0a56f6550d 100644
+--- a/arch/arm64/kvm/sys_regs.c
++++ b/arch/arm64/kvm/sys_regs.c
+@@ -4110,7 +4110,7 @@ static bool kvm_supported_tlbi_ipas2_op(struct kvm_vcpu *vpcu, u32 instr)
+ 	    !kvm_has_feat(kvm, ID_AA64ISAR0_EL1, TLB, OS))
+ 		return false;
+ 
+-	if (CRm == TLBI_CRm_IPAONS && (Op2 == 3 || Op2 == 7) &&
++	if (CRm == TLBI_CRm_IPAONS && (Op2 == 2 || Op2 == 3 || Op2 == 6 || Op2 == 7) &&
+ 	    !kvm_has_feat(kvm, ID_AA64ISAR0_EL1, TLB, RANGE))
+ 		return false;
+ 
 
-Best regards,
---  
-Dan Carpenter <dan@pereq.eu>
+-- 
+2.53.0
 
