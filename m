@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.57
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797390599;
-	b=yEjdotmxUplfBYlmBt4nfXSkFqTsiTkDWlmKcBsgJdoAS6T8S7v3xlPBee0gQ3KJ9z42
-	 PEpYhS9Dtv+LEFcBl5n4WOD1hm8rZf9R3OJEpxVUqQUcbXnGYpFfJQC6Exn7vWYmiMqmM
-	 OiT7bweFSLznoFI5x0gFiwQPvLMbblsjPj9tzRI11Rhwtn6XSR9cwSrvBBQ+ftocEJNZP
-	 KkLPDndJdo8/TnzI6J+6b3IQQt/rCiQpNrEAkLmPlKSvUjBDk47yZyXEeGw73rBM9a8tR
-	 PUiNq3cAr/BzPhl+S0LgQwm20mi5gqiRZOImGWBnAyFWNPjaCT4RFEclCsafvPeNIhw==
+	t=1797391491;
+	b=4+WWiTPdEqlRxC7p9sA1aOBB/EPlExnQ/JWkyVg6QEswzlifg8zBourFN9QuLzF49fx4
+	 XPHsRZNjCZT3rOq9r7pPTKXhjIRV5F9/nwRekv5YDKSrsJUxWgySH6OXcJkfGK7rrNlOW
+	 vyzO45V6ggLNoAHhQ26kfYU3atjL/+S4cG8i2Zcc0pNlRZ+upYySQ5mcorRyqgUYDcuT1
+	 FEadjJh3A9acwGAhRgcPaha96mrnusgKU8Oth5tvj+EmDY4eh3Lus7gvesYdgQjwjZkSw
+	 p6+bmpcRWkq5sZ7CG02I6yTHI3+GKew//YJSwDbraHzzLrZ9q41KR3Jww4qVx+RjT4g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390599;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=aW6l9xmTRS8gUpSjMEhTMmb7aycAWlogQOQIXy9XBAg=;
-	b=qIkRdrdf7BXkmYPE4A9BgyL1iDM6XHN239e7YPJqpplQVEzYmYg/sSdJvOO/Acl+WpF0
-	 h0MzKLPCGE9wYoF7gXxPnJa0KYw/CDMU7MdyeyHXpC2ki8pAYHKPy+TIfR4bsE+/5reUn
-	 6HOMaW0t3nZsrDCybu8w4EMuDEHh4D/jrSuTeFnWOXvZP46AhNOCVWfd20FF6cEVVxh9r
-	 jVOYnOiZqwFD0I9eW+u5sAYDd+36eHe68rU1dk5FvsF7N3C0pYacubGjUjxDZKyLWTg7t
-	 MmDI3DmcmO6PZOGe4x+1SzyrURf+DYau5vGveUC+uqs8hVNIXvpxiul9KlDHljvqSCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391491;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WLs0LQjCII59FeFSTp99lUmKlThitRYN3TbPbG0KtCk=;
+	b=hamzuZJJjDLr8Y7ll0IZLf0ussPl6sgRa2s342E/s386D9IJBOS7JiMX/4NImzYpOcQk
+	 o+DtsvEb8QCE1dfCyigcnFsTqoI6ZLt9oICqudZgm2UESugQqdNCvBMlSxMm9vEmfWACA
+	 93CdQMRkM+HLx4RBWkiWQL6/4+D3z2nBhpPhYgwzJ6tyXImhzBjSzWj7CyhxDo+G+fdcU
+	 QZQIEWkzOTjRNoDmjMn5yNK0FeVRl4K0Ki07IcFvHhJzjCps+9EFbxlmqtZr34sjvc2eH
+	 7jWwPanapEu+HWNQiQljS8MgsDm4z1vf5m4LDJ2Y05cPH4lHaNtDRzOEFkljUnfCxbA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hIbS7TjK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.57
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010057.outbound.protection.outlook.com [52.101.201.57])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=sifive.com;
+	spf=pass smtp.mailfrom=sifive.com;
+	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=mQka6VoN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.44
+Received: from mail-ua1-f44.google.com (mail-ua1-f44.google.com [209.85.222.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5601606A337;
-	Wed, 16 Dec 2026 03:09:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5601606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4930F606A680
+	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 03:24:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4930F606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hIbS7TjK
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=axJ4u2LqosAJiL3p41HKckEYi06JbWr9SyCepW28cnsimMHOF3CqJ0uCGXEtN5rTpa4mtUsbvD5UnudC/Unr+OlfrmHOFt++jsqgdFxd5jDsp7z+Z9z5KLGnV3du3YU8/ZEg9fU1HgXw9se6qcNW4incLRchBzK2rxR2EPFkpo6kH5PvF6T7+40Q3p5ABmoj94voA8BizSy2Ph44lSNBIcg4zmmXNyadMTNW55x4/okKRugN4S09Z6hGcDuRd4GgSPQrfupFG3X/lBE9TG5N1etiszAiS002XC1yY2kNTFqcRRtxTrbTlVJahasXQwK7j699UKdOga60gw9awInqMw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aW6l9xmTRS8gUpSjMEhTMmb7aycAWlogQOQIXy9XBAg=;
- b=qm6B0LjAN3XGmqmuHyykNUNQmjCHFycU/wAt0UE0WEkkvAWTmHlAkFou0HFtrepNweYNFIVza4O4ETg0zs9iPBmaRTEl3iFKkx4HJ5hYoKwjS856IPI1EQUF3raIIh9pyotFQa4lmYhasiLv/WQgnLRcskWQx3htGUtBoS03yL2TeaYb0tnMX9MmeFshjvU5cOKJ9sZx2xfrri1yTgD9OzqeMQ3+EHnvgc3ASuDvb64rseEvIlZPRtso52N3tBXAeG24sogmLvSJ50emcWF++P15ltRXuCrpCKhstB6vgyYyFKInorisHonJY1nkF6HsEQHJlsAzE40L8GdrDaF7gw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aW6l9xmTRS8gUpSjMEhTMmb7aycAWlogQOQIXy9XBAg=;
- b=hIbS7TjKxZV/CariozwfDbr7zgCoWCMgvmkBVTsww55f5CaV7dzDoJmqLihH8R3RJrAv1FHdD99YQDSuRp1WvM4bMKbZ8fIqrdd2H5JkdfxjcvxywvJUFT8C5IbvZ55qB257+9QHJ57EuzRUZ4DXvBDQvHqqttSq3jh02Ydzo2pmhCBfMWygstTDrTIbIGA0S3ORkFeMZUT5UP+l5OYPuc37WPzhSgNlN0f4oXyZFFaMvopgUz3TFQwi6HVqDR9V9qgCUiTjgtxnOFU4BGfvph1Z2xh4LmQ+mb43dotccGRUiys9KOqIfZTCjUyI1TpbLT10adUxBzYSEtHtSAvEOA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CH3PR12MB9730.namprd12.prod.outlook.com (2603:10b6:610:253::9)
- by MN0PR12MB5860.namprd12.prod.outlook.com (2603:10b6:208:37b::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 03:09:53 +0000
-Received: from CH3PR12MB9730.namprd12.prod.outlook.com
- ([fe80::843d:c1f0:b2ed:4128]) by CH3PR12MB9730.namprd12.prod.outlook.com
- ([fe80::843d:c1f0:b2ed:4128%3]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
- 03:09:53 +0000
-Message-ID: <d23840ab-2eae-44fa-bcad-d4a27032c719@nvidia.com>
-Date: Wed, 16 Dec 2026 14:09:41 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 1/3] taskstats: add TGID lifetime task counter,
- version 18
-To: Bradley Morgan <bradley.morgan@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org, Balbir Singh <bsingharora@gmail.com>,
- Oleg Nesterov <oleg@redhat.com>, Yiyang Chen <cyyzero16@gmail.com>,
- "Dr . Thomas Orgis" <thomas.orgis@uni-hamburg.de>,
- Shuah Khan <shuah@kernel.org>
-References: <20261215112109.2101048-1-bradley.morgan@linux.dev>
- <20261215112109.2101048-2-bradley.morgan@linux.dev>
-Content-Language: en-US
-From: Balbir Singh <balbirs@nvidia.com>
-In-Reply-To: <20261215112109.2101048-2-bradley.morgan@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MEVP282CA0043.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:220:206::7) To CH3PR12MB9730.namprd12.prod.outlook.com
- (2603:10b6:610:253::9)
+	dkim=pass (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=mQka6VoN
+Received: by mail-ua1-f44.google.com with SMTP id a1e0cc1a2514c-9828fee1b4bso415698241.3
+        for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 19:24:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797391490; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Xg8LPPO0R5ZKubO0dKnQ1prLseOCzua5E25X1rxq6EiV1uCplR9XL3gfhM05SJhwoO
+         AoJtpnMhKQlCAZ9zH4XLhpn9aDHLBpBnIblpgRCR/r6ItpNWvJLP3Zf/KZuXsYaHvzuI
+         epqS9eDCPAQsiY9eLLl8Tq17VOHhFP7iGw4uKNg0l9dK+QOxEsGdWo559YlIXwbRkoP/
+         vnqZZ6kJIX2U/DWKV4ZEcVWAqNeVoTwUzF9SDJxZaS1Jj/3EzJWrUameZSFDhm3nnHp6
+         ZRDQl/FWTmQ0voa1WPqJz5KBhlVxVs9faH3+3NtAakvrWTk6yvmsQw8gGpu+79xRsS7M
+         niQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=WLs0LQjCII59FeFSTp99lUmKlThitRYN3TbPbG0KtCk=;
+        fh=kNfPHCvplvbgbtmnw/W9Xx0ssV8CCS7i6Ydn2cH+2S0=;
+        b=AcAhf8qbMnElavZWXmeW3KDGowLoK8v777VBOs3kuym1pcFuQ26R2U91kWctfSqDjP
+         8G+5dxaS3KZewqTggsMImX3Wfs12xyO1xIloaZuTeJCXvCG3yGnLfscKu+6Tvprq2jZa
+         Ez9dPSkvfbC393wuG4bJ5yWMhugf4dDZpYg/QHv5F/FrP35GQKAkgYhp/md3SsElwB8s
+         zVaq2u9dzWARc0LAFeAAUuwid0Avbk2uhX4VFTa+TsIke83/gFe+SxdG+SuClltjiF4V
+         P7Bp0L9abVnl7QqhZLteJsRgqKP9dS5lmvF0zHoK4izQqXmGMO7mNvdwpAtqqQn14A0B
+         bvaA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sifive.com; s=google; t=1797391490; x=1797996290; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WLs0LQjCII59FeFSTp99lUmKlThitRYN3TbPbG0KtCk=;
+        b=mQka6VoNHB8hqjnKbC6LkPpVpocEET+c7MG/Ltv0gTVJyGF4MmYvAEvqkgtwctjkCD
+         hLTS6HWj0+3tg138faRx94DinHQPMdV24nJVcobBiMdtlpoWappCLCb9AiKfbOIp2EoB
+         YMhChJcaANaGwvA0geFkeodTHHso1G6R1Kx/EWfaKQVIkK5oJJAxtvkhbqGDPqCUHxEs
+         zVTGAq38xv2H9q8mN3X1kAT58g1vHviwTHgOg5aLFVB+0+iz5CqI3I+d/tie0cPPwjcL
+         k/E1nDirX8Gf0e+p8CZkDpsL5GRcWw9gpH8hLhQvDpdpWVwQz3R1P5smkzrnv3699jmd
+         iOYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797391490; x=1797996290;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WLs0LQjCII59FeFSTp99lUmKlThitRYN3TbPbG0KtCk=;
+        b=D4Nvquu1BN8hpU9XKxghXmmZk+3eQyZI2Up/HwAvXmnrNGIfvLXzYbnbG9ihESV4IB
+         PXuiczb3lxsdVXudAuD8czVcnJyi64cUPbxUHx9y+FXzD7iWtzDqxZuB/7JhGBwLLeUY
+         lBmDGQYAtaQJ2o6W1IVN95BhvU+zJSZJNEL6qBzTDsUy4WG+kLOhw09/DH1r9m9xmKhD
+         HpIIEVFNfm9yZNmDnene+eIqhW4JjRj1h9bfBAQDDWeUzkkfQ+9x/XeUFDADBsxZQJW0
+         zJXsVRsZ/0zR0DI9Ho8R3px+LyW9SAUpZhIy5Ik8OQuMjTuOj+WUe0HXzjTntDdL1PoD
+         eqYg==
+X-Forwarded-Encrypted: i=1; AL+hErEyV8p98NBe/OMmUOkGbC25N4xwZkdM1ouYFA7nbszvJEaqnUOg8tzqIr0/uXa/vt1MZdJcCYZ0E4dJIFtYU3w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHylcTtoxXC05TrIPFlLRLxRYV5teW7Ffua+3CgJLTEtgX9s4DV
+	DynNULCTgWkdisMsBRXYPriCWzDB84tt7qrU4qlfyWO5W/j0QiUBkw+39SGYXA686ewcvypcBJR
+	tXeDulx37LwxVKk59OM6xz3Pn8CjoBhIDEj5UAmvyXQ==
+X-Gm-Gg: AZFdTZcDeVp6boFfZS3tXzvcl1nroObkJv9ACuR7Mn6BRJTgN0SyFPNtLjfpvlT0FPk
+	20shN85GoM6Hc1j6JZWsMPLyDErei56pD6vi7KQg2d+of7JHEq2oprszDGUxSvGyEGRftNOsHEf
+	0CXRTDTdBfFkRYCTmG9kgKNg+aXcIDGKO4Xpw5b2dKmujuCgbVKIS7xdHuuzzo34V0cfI1cQ4pd
+	FxhG1yfVgiGptPcsGnl/nvTLidTnMN+3HxlSv+wB5qoRCpOeTi5rd3Wq2wER75Bxi6UX5YXZaaT
+	li1FuRPksNlmP+nAjHAlKpZiCPqHWrzaiRXGumP/grm1r2JHqJixZyx9+oOlK+9ZvlUBhzAbSQb
+	mjyMmoGbCo3WUfkgSfYIlcQsmkfifSdi0F9jyclpj9Uwyld1XEo89llM5+2ai
+X-Received: by 2002:a05:6102:4248:b0:7d2:d194:3dd7 with SMTP id
+ ada2fe7eead31-7dbd03a6f85mr722409137.36.1797391490123; Tue, 15 Dec 2026
+ 19:24:50 -0800 (PST)
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -103,153 +104,72 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PR12MB9730:EE_|MN0PR12MB5860:EE_
-X-MS-Office365-Filtering-Correlation-Id: 987a04c9-e1be-4eef-8312-08df5b220e39
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|56012099006|11063799006|5023799004|4143699003|6133799003|22082099003|18002099003|261028144727099003|261026140227099003|261022075727099003|261026121527099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	7NYWwNxmc1V7/M1V9dnLY+6Zm+cVUSU6Uat59zV0Ewuiq7PeMZSWhKvGMWuEx76rH3kwxkQqjMmCZXHPuD9ENVLWSdReq4FiiXePpBqDqOnlofZVjlcSgJp3tuZ/rp3Mb8JvBLkg9B/mobRzaVKGgApEzJLMhPs6R6YIRFSOO3ot8O418fq+LiDA7v+VQd4H4onlIVzjRG0M92q4OvOQuvojQ7mSyOV2nTm674hatLxbWaXVhjHBp9PAVq7IESwMXD2QeC54r3s3azOVhhTsudXXe368r83ktDNIwObdCzlCFQ6w5ZMYFfbIusSxTlRvVtZwetmISbvwt27w9c5XxJWqkzXeadfhQgBPbhI7P3d+alGVLmjNMy8Jc6/Lv1EO6cdsHByrE32b0qma0I7XwPP2oPK5tUDGwWRIOfJnNMl1pOUohWtz+nMq1PICmq4rB3pjALq1sdjp2aVR6OScSHPynVN9MhC2jREl9SvATYheqTW3Fja677pANdtZtoOpvpdCTwYdU7Ulp0LeDHJ18vpyolF5E0lpkdFRc0lRea2+qOmm3aLiSbE82mej9t1xWABNDQQdJHa4UlPKK+DoAHwygVENMBrTHu86wRiYZMTcBPKunBrmPY0BXpsOgL/Lm1m/lf9Pgvsqq+mhEqk9L9OjIkvxkStIFnVCjwqTcEI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR12MB9730.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(56012099006)(11063799006)(5023799004)(4143699003)(6133799003)(22082099003)(18002099003)(261028144727099003)(261026140227099003)(261022075727099003)(261026121527099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?QUxhOXBEL3dXNStTYVAvYWkvVEJPTElNY1RDUXpIQXBQSWg3bkdCSURLSDA2?=
- =?utf-8?B?ZERDeXJ6T1NiS0xMYnlWd3JQak5UaVFtbjFydHgxc1BnUlhEdTA4SzJxQmps?=
- =?utf-8?B?ZTVCOXNQWXcvTno0N0xvTVpuZGhaT1FaNjg5RDZxbUNVOXh6QjFDcHFlTHZC?=
- =?utf-8?B?YjIzSlJiczU5bE81c09QaWpzdUxkK045YmlRTFF3dUYzcVJsQUkraTQxNzBQ?=
- =?utf-8?B?SDRwVzhBb2pILzdENE9jcE53RzhNYkgwK2RGekRJTHRTaEY2aU5XYnVlZDAy?=
- =?utf-8?B?NlpPN2lycDlGTytVZ2kzZGswNWNFSFk2UHdvY0MwYVgxNzN4bkpuOVhCUThY?=
- =?utf-8?B?Q3RUSnpMNWRkenFpY2xDZEdOemd2bW96K203RkxlcEk0bUlYQVdYb3lRZDFv?=
- =?utf-8?B?UEdGMk0zUzkyRHU3YlkxKzVpQ1VsdG9HYmw1TWx3RXpjTlI2SkJUemJOZ0FE?=
- =?utf-8?B?dGo5eS9lQ04rdUswMVYvTHl2M3M4OEFFTytqMEFIdHEzWWtKclVydGUxamYz?=
- =?utf-8?B?SVV2dUJlR3pkemk4R0xSK3UwY3Z4a0FrdXdNZHluZi9jWkwwTndWVCtGRXZZ?=
- =?utf-8?B?TXozOC9DWnZTVEtKY1NtTUlkVG5BS1M2RkxFb3FXRVU0SjFKVFoxRVV2bVJh?=
- =?utf-8?B?Z0Y4M3Jpd2xIOWRkc0JQRmk1YmMvMGZGck1yeGVLWkhBMWZLOWlYdzg1RUgr?=
- =?utf-8?B?emVjejRWVmIyY1ZIZ3NUeG5ya1BZcHM0ejhKZDVHaVJWaEZlYlZ6QVVaUzVK?=
- =?utf-8?B?ZFlmalNndCsranExTEdJbG1JUUJSVHRNZlg4UzVqU0VaWnZIUXhoUjBodk5s?=
- =?utf-8?B?WkNOcEhWaUoyY3dPS0Q1RjNLZ3FydlRCb0ZvK1BXUXRHazY0QUlUaXBGdlRw?=
- =?utf-8?B?MXhma2IvTDI4NkswSXgrQ1JkN0U3OW4zSFhCUStncEdWemZtRVU4WlZpM0ky?=
- =?utf-8?B?bTBZTnl3QVZFQ1RyTGJ5UExRZlhSVUt2S2ZaVW0wTTZWR09JcVkwNnJnVXBa?=
- =?utf-8?B?bjhIZkttSlExTWdpOTNZZ2x6K0xwNytpL3k0U3hXdHU0cjVmR0hCcTRKWnJm?=
- =?utf-8?B?Nk9LY2MxTU1Hc0E0Z2VkV2FEQUtzSTBBQzZldFZMelAwL0dBenQxUDY1ZFYv?=
- =?utf-8?B?ZlBaVWtrUFQ5Y09SWHQ2Z01GRnkrTktBalBrRjF3RmZYRVBHV0RQZ2RjN21V?=
- =?utf-8?B?Rko1aXRkRUFJbWd5WS8vMGpJSWQwMkcyWDFKYTlyWUZsS2ZrNjM2UlNkbWR5?=
- =?utf-8?B?M20vN1ZLVHhjQ05zNWN0dXp0MzR4NDQxTnVvOUtmWTQ4SWpiUU9tWDd5ZzNx?=
- =?utf-8?B?Qy9EMGlSZk8wb0dKOU9iZU1PVXdIdm91R25uRUNkdlZnUk1nbHBMME9CWEUx?=
- =?utf-8?B?WlVseVF1OEt0NGl2UzQzNDVlWnR6WVIvZ0VtU0JERkprR3dVeHdFVmZHWTc1?=
- =?utf-8?B?U3NFOGhJZVlwSzRIVkdFMEJxMzNPQy9HR3RleWluVTNNTkl2VE96L3FIZ2d1?=
- =?utf-8?B?VG44anROQW1xTldJRkRwa0lhTTg4RDBTQjBIbC9UaHUwUXBmbzBoRitNR2tS?=
- =?utf-8?B?SzRJb2Z1Y29KZVRJL3NhV3dNMEpBMEpmdGJnZDJWQklESkNmSmU4SlZXdGVH?=
- =?utf-8?B?OERZVmp4T0xaTlR4UVZabUlTV2l0OW00dzQ5MEtJV2Z3bDZZR2MxbGY5cWpv?=
- =?utf-8?B?U001ajJJckI0MXpxM2t0SC9kM3JOMzR1MkpqanJqREFnWUhPNW5rTUlhVjF5?=
- =?utf-8?B?NzZCL25STjI1RjFqeXJlYll6ejBSaGZNUmxwMWFoR2FJU2plcGtEK2JHNDV3?=
- =?utf-8?B?cE1JVjZrQUpBNzA4RjZjSXJ4eVRUMyt5L2tZKy8xV25qWXdKS1ExQ1JYVDVi?=
- =?utf-8?B?cHRkMHlJb1R4U1BPQ3pLZUVQOVQ5ME9rSjlReGxHaG01TWJ0dFlpSktPWnFO?=
- =?utf-8?B?eU5kcG1keWR3N2txNi8wdmtQdmxpTjdJaEV6bi9KUUtXR28vNzg5bm0rZllS?=
- =?utf-8?B?VGtBSC96M2pYZEhpTXNUMC9ycEw0V3FLa0plOE8zT0xGL2JTOENJSmxQb284?=
- =?utf-8?B?Z0hnaHhmUlkvMVhEeC9mQlR4ZXNhK01RUWV6emV4ZUNDeE9nQ0ZSSUEwcGl4?=
- =?utf-8?B?bmV5VWlWREN1c3VsN2tuV2w5bVhEWHNNNEFjTFQ2YWZNdDR1UEhJOTB2R0RS?=
- =?utf-8?B?NnNYTXB2dDRRclFFMjhjNmYrR3BIQ2NIUG1sS2xCc2o1VktFK0c5c2oza0lV?=
- =?utf-8?B?TDNFQ0U1ZDI2SE5Sb3dVcDc0Z0p3YlBGcmV4V0dyQVVDSUhubGlGeGx6QVJl?=
- =?utf-8?B?dHA1ZGhabzFQY2RFRGd3Vmw5eHhvalF0d0w1eCtrTHg5cVJHZlF5QT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 987a04c9-e1be-4eef-8312-08df5b220e39
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR12MB9730.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 03:09:53.6712
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1YL38MpYKAil4yL40PPxSHKuaxnNSLJxBe6phcCCA9gYcDtcQ+XaKBjKto25EQSiAUtSECmWBQhOKB4ciKuCUg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5860
+References: <20261116-riscv-vector-misaligned-v1-0-6c4d0ca905b7@sifive.com> <20261117131227.3919c5bd@pumpkin>
+In-Reply-To: <20261117131227.3919c5bd@pumpkin>
+From: Nylon Chen <nylon.chen@sifive.com>
+Date: Wed, 16 Dec 2026 11:24:38 +0800
+X-Gm-Features: Aa3M54q4z37xJGlC0jAouxe1Am-EdtSGJgDiXAKnT2pFxmbFwGDg5hmqw_vfeHE
+Message-ID: <CAHh=Yk9G-FcYkLP7RKjK9sEh=S5nsGHZHrjPTW=agMHNCXX0kQ@mail.gmail.com>
+Subject: Re: [PATCH 0/2] riscv: Add support for vector misaligned load/store
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Shuah Khan <shuah@kernel.org>, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, Zong Li <zong.li@sifive.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/15/26 10:21 PM, Bradley Morgan wrote:
-> Thomas asked for a counter for total tasks over the group
-> lifetime, so he can get tasks per process from a TGID exit dataset
-> alone instead of counting every thread himself. There is no such
-> field right now. TASKSTATS_VERSION is 17 and the TGID record has
-> nothing that says how many threads a group ever had, e.g, some
-> counter you could read on exit and be done with it.
-> 
-> Add __u64 ac_tgid_tasks at the end of struct taskstats and bump
-> TASKSTATS_VERSION to 18. It goes at the end, per the rules in the
-> header comment, so old user space keeps working. The tools copy
-> of the header is identical to the kernel one, so it gets the same
-> change.
-> 
-> This patch adds the field only. Nothing fills it in yet, that is
-> the next patch.
-> 
-> Link: https://lkml.indiana.edu/2603.3/10973.html
-> Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
-> ---
->  include/uapi/linux/taskstats.h       | 5 ++++-
->  tools/include/uapi/linux/taskstats.h | 5 ++++-
->  2 files changed, 8 insertions(+), 2 deletions(-)
-> 
-> diff --git a/include/uapi/linux/taskstats.h b/include/uapi/linux/taskstats.h
-> index 3ae25f3ce..97c343598 100644
-> --- a/include/uapi/linux/taskstats.h
-> +++ b/include/uapi/linux/taskstats.h
-> @@ -35,7 +35,7 @@
->   */
->  
->  
-> -#define TASKSTATS_VERSION	17
-> +#define TASKSTATS_VERSION	18
->  #define TS_COMM_LEN		32	/* should be >= TASK_COMM_LEN
->  					 * in linux/sched.h */
->  
-> @@ -241,6 +241,9 @@ struct taskstats {
->  	struct __kernel_timespec compact_delay_max_ts;
->  	struct __kernel_timespec wpcopy_delay_max_ts;
->  	struct __kernel_timespec irq_delay_max_ts;
-> +
-> +	/* v18: total tasks over the group lifetime */
-> +	__u64	ac_tgid_tasks;	/* total tasks ever in the thread group */
->  };
->  
->  
-> diff --git a/tools/include/uapi/linux/taskstats.h b/tools/include/uapi/linux/taskstats.h
-> index 3ae25f3ce..97c343598 100644
-> --- a/tools/include/uapi/linux/taskstats.h
-> +++ b/tools/include/uapi/linux/taskstats.h
-> @@ -35,7 +35,7 @@
->   */
->  
->  
-> -#define TASKSTATS_VERSION	17
-> +#define TASKSTATS_VERSION	18
->  #define TS_COMM_LEN		32	/* should be >= TASK_COMM_LEN
->  					 * in linux/sched.h */
->  
-> @@ -241,6 +241,9 @@ struct taskstats {
->  	struct __kernel_timespec compact_delay_max_ts;
->  	struct __kernel_timespec wpcopy_delay_max_ts;
->  	struct __kernel_timespec irq_delay_max_ts;
-> +
-> +	/* v18: total tasks over the group lifetime */
-> +	__u64	ac_tgid_tasks;	/* total tasks ever in the thread group */
->  };
->  
->  
-One note on "old user space keeps working": the struct does grow by 8
-bytes, so an exit notification carrying both the PID and TGID records
-grows by 16. Please mention the size change in the changelog so that anyone with
-a fixed-size receive buffer knows to check. Also, have we tested that old user
-space, I assume it's with the sample with MAX_MSG_SIZE set to 2048?
+David Laight <david.laight.linux@gmail.com> =E6=96=BC 2026=E5=B9=B411=E6=9C=
+=8817=E6=97=A5=E9=80=B1=E4=BA=8C =E4=B8=8B=E5=8D=889:12=E5=AF=AB=E9=81=93=
+=EF=BC=9A
+>
+> On Mon, 16 Nov 2026 23:38:36 -0800
+> Nylon Chen <nylon.chen@sifive.com> wrote:
+>
+> > This series adds emulation support for misaligned RISC-V vector
+> > load/store instructions, which may currently fault/trap without being
+> > handled on hardware that does not provide misaligned vector memory
+> > access support.
+> >
+> > Patch 1 implements the trap handler, with emulators for vector
+> > load/store covering unit-stride, strided, indexed (ordered and
+> > unordered), segment, whole-register, and fault-only-first forms, for
+> > both user and kernel mode traps.
+>
+> I'd have thought that the cost of emulation would so high that you
+> really don't want to be doing it at all.
+> I guess you can't stop userspace (they'll just wonder why their optimised
+> vector functions perform so badly), but I cant see any reason for fixing
+> up faults in kernel space.
+>
+> David
+Hi David,
 
-> +
-> +    /* v18: total tasks over the group lifetime */
-> +    __u64    ac_tgid_tasks;    /* total tasks ever in the thread group */
+Fair point. I'll remove general kernel-mode emulation in the next
+revision and restrict fixups to traps originating from userspace.
+The boot-time vector misalignment probe's special kernel trap path will rem=
+ain.
 
-Nit: the two comments say the same thing, one of them is enough.
+Without this patch, if hardware does not handle vector misaligned
+accesses and firmware delegates the trap to S-mode rather than
+emulating it, Linux has no vector fixup path and the task may receive
+SIGBUS. The S-mode handler would be an opt-in fallback.
 
-Also, what is the use case for total tasks ever?
+I'll add a user-visible Kconfig option, separate from speed probing
+and disabled by default.
+I'll investigate whether PR_SET_UNALIGN(PR_UNALIGN_SIGBUS) should
+apply to vector faults; today these controls are available only when
+scalar misaligned accesses are emulated on all CPUs, so I'll check
+whether vector support should be generalized or documented as a
+limitation.
 
-Acked-by: Balbir Singh <balbirs@nvidia.com>
-
+One Kconfig question: should this option remain available with
+RISCV_M_MODE? In M-mode/no-MMU configurations, Linux may be the first
+software layer to receive the trap rather than relying on an M-mode
+firmware handler. I have not tested that configuration. Should the
+option remain available there, or should the initial series target
+S-mode only?
+>
+> >
+> > Patch 2 adds a kselftest exercising these code paths across the
+> > various vector instruction forms and element widths.
