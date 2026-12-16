@@ -1,102 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797449591;
-	b=Nw2wPMGZY5aLe4rrE9yVx5gjVKE2Enorn6zP5CwjxI7qjUZy/LsinZDaGqumgJzJABWm
-	 1rbSg5Uk3XpoiUYW/dydTiybSZgjFHixh2QqaDyamcei4pedShIaQMQfF2WepnGxDWnnD
-	 81sBWZyjWZyt5Wmx0+5yotRNWRyx28katgfiXovYZUYqa7GdFHneThvKHmnkK23t8oZaX
-	 q9M2/yMuq1TfgnsASm5U0YKYWtx2eQmaauJVjgABz3UVQ6QKHyofbHD9H8LHHmlfBbi4b
-	 n1QAyphIySV64+7GSeaX4wOdqR1laeFW0I003ZyXZ0J3qoedC2Rd0noq0qiprRUTOCg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797449591;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=abJ7GYZevZkY+aMQcLr+/x/BfbQF3VUJhYYQ9HOcBAE=;
-	b=1+QyQs2qd82tQbQfaFbO4DPUzSOxbukMCBw+vKlY1scBi1jWPbqZfRXWdBs0GvoCZF/G
-	 m7Qm2IrZ2A70ML2OX5TegkQibv89y3ufozL4VL3Zc2bwJyoi6ixX5qF8SmRS+5jyDiFpX
-	 u5oyHtW04uHFYKhS2/i3nncKA/9PExYKdtcOrOe9Z2Tk+EB3GFaMPWBFtMGtkQZxWKNOd
-	 Fg768k8dvbdexQPGE4dzf/GjpmviaswPiQn1r0HTH3xrCF0PuwvhTjhY5g9NJmoD1JG9O
-	 AAta/4rsCCHB2WE8SnPQnT5uALrNMKyly/LW/LdWWqG38VrjFGaw9AdVYcHbRRktePw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=everpuredata.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=3GrLtfOk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.174
-Received: from mail-vk1-f174.google.com (mail-vk1-f174.google.com [209.85.221.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797450387;
+	b=2QrGmnZ5jsfUukh8TsWAPm+FDcmk2cb+gMsztIp8KmLiOqNdvlltMa06QV4veR8U0pz9
+	 WyHoviTTkcmCGv8KIOCr6pGRFNW7XWj/jUIcRN/N+cLhU4cTljnnwrLKZJctQl/mtcveQ
+	 PbkAez4IiiQgcfW+w1Sy2X131NueoAMEsCBsKvJHC8SPDhmSu3HzAihO4KUzGh977e5a9
+	 /ZtDWmoPmnmUnikIlP/L54ujaDcfUO/SPr/NyfqarhgVpxTQrBw3SfTvvRskGxJp56n1u
+	 Zf2TreHf08dDTFPuCxJfj4AfVdiuKIhzdmGXbfAsUcDeuwpQnjVTyPTm6f1lVI1U/Bw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450387;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=WCvtNl2jUDEi1pcqaO9MUk2c/2K9oAP4Ll3cHYDTSwM=;
+	b=kLgWQNJRG9F0wE+1teVcSIdVvB3t5eIRw7VMaZsEpyaISZhcWtPB8bwW9hqZVI+ml4DT
+	 59zmeVOlkcm2jRs0iuEr9GvDhzr5Apt7Ewb83qxniEC03lPJkaR/D2TuaqwXSQ+cqpPn4
+	 irQrckwOzFtoUCT6gxuCfMBzibdgE/rpPjW0qTMmHllBfNtYxVPGwmDzKBUktYaUly9YK
+	 hMwwMNQpueEfvd01w4gJeImUvaKHdZ3yHIJ78U/JR7HKgPYrnxY/znBFxQHJgWD2I6nHf
+	 samgWrOTSpWK48tp3BWqKS4PRl6dUYNTKSFBCzcf62WyeeH0MQoC/W975dJBoMg885A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ABSWUiL2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B0E8606A324
-	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 19:33:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B0E8606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6205C606A329;
+	Wed, 16 Dec 2026 19:46:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=3GrLtfOk
-Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5ecd9a400cbso1455135e0c.0
-        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 11:33:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797449589; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nK7dk4CFCC38jOJWdH3VhlZLYVmmSAbmPVv74ZLY8AZLH47H8j4sCcAnOeZ63r/t/r
-         spuXJpHRaAv5+tEPHiYJBW8wxRt4vahpxiEj7wQCicVbQDzTgAwlLgrTRY+CVl8YLXlF
-         MI2SdgcvVVPVVhA8P/m4ZOGBZND3XtaFhNIxcF/YaMZWzQnk+IcHQzQnfycpSzjqSX3B
-         VKDE0kVHbSvGPxtWlKjHuo/bPEpP5yHZL06pwU+F4755zYpKw6kcsNA+6ZmyiIZi1aCg
-         C9/aJIns9cgsPzyEscRqlFSZvx3vCOSUASPWa/X4YqaLrJlzCOS/QqjqZQQYYy6uM7CU
-         95vg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=abJ7GYZevZkY+aMQcLr+/x/BfbQF3VUJhYYQ9HOcBAE=;
-        fh=QuGssLngQBxP+S0dE23tMrKKwjHfVCNZR9xurYxRpHw=;
-        b=QdxuVfnXUfpSRsc3TxrbB+rxJIAiiCsatFdZSJSrwDIj6cRveGKf4oXIrYEdsJooZL
-         AJxlbZzsMskRXzWBcumfdTdmY/rUdWJqJgofbM6JRCWQN5fIHyt0LbH5Ayg7jOQazNfL
-         pXtfdHJZmuuRU2Wmydi0WSt7WzVZ5x2/q+t3dGcjm+3958uWQLx746WXpCOIXWrQzg0O
-         1t4hpJ3xbhUaHaxX5LpuBnRt1qU0TqqF3NzGJTPXISGgAlxBacExYqaO47yqKLW9B5Di
-         Z4rcjqnY3kRgyM8wT6TYkPdF5YlXTIfSninPO0w5LQvEFOos3r3IFk2or1Zkxkn9r/DG
-         F3sw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1797449589; x=1798054389; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=abJ7GYZevZkY+aMQcLr+/x/BfbQF3VUJhYYQ9HOcBAE=;
-        b=3GrLtfOkEaa8KcgXJE2Kj6XmmGALBbFVH++HfzEI9kQfs2Fodahppf0K2477sluMdK
-         DFsrViJgquxT/Hf9dRmsGk+hX9ObcIk6gfvfo0ExH/J3ytDajsNXHfBZtev6z9mmvMH2
-         YBBLSqDNG26pUnEA0eH6XdagOzzembmw4raYk9UmBM572WCzp/nxU5cBn4cP9jV4RlOg
-         dWELUw025Vffb2hBcrLvoO+Oou6FuwBBz7MRG3JB2TDy5UKR9xEIPbYoPRIQOASDoUQ6
-         e6ejmj45jFkDkfSFC7uAQPfo5ZHm8VnAYQg2iLOelxOlQiXhBKos8FB+iM0IGQvBQ0/h
-         n+WA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797449589; x=1798054389;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=abJ7GYZevZkY+aMQcLr+/x/BfbQF3VUJhYYQ9HOcBAE=;
-        b=ArR3yXoK0dqvkD+RF//nGWEeXr1dbgHQzZVkdarpP+JqPiLvW5SZEN9s8cME0xAJfA
-         SHylBxwq9VhulI51KgRm8Hm5JZ7tkhIVQOm+KGS9zBlU6VrG1ZNojc+gXh1wzPZ5cDLS
-         G2MGJJ+hd0mJhvD7hTJZVJxv28SHKougqey+uUdcuZxxUoE9LeqMc8KMkfQShan48rzC
-         Y0g+ET9F18jf4VrBMzSRPGgCV8+8dqCjmkgkIg+Uo8BiR+bWbhySyGKFQreonbxR+vFt
-         1nFCVPxn2k1Kn1+XiFgRDQH/PaqQsTLoAsdMI1NhapJ3JPMqp8989GmXl2B8F1U+EGRU
-         PO9w==
-X-Forwarded-Encrypted: i=1; AL+hErEOUvwsArirX1+9vWHaQGxfG+uEedISXARCccMQHN/d89JxlWRp89XgtaxPzYDQK7KslafxDfMTzLxw5uvokwg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGoqAcUxpBUPPhtSSEfLw3oNrjXMwhQKZ/sCuSABCicY8CM0ekL
-	NUKOtfWkDgkRUIWiFKpQtbtdZ1f9beIEqZ9+lDy0FgE62gxO3Cl/XiXtCaM0YGfW7h5O9QXErfG
-	ToAYfwpR62eMQHNpZCZyihrX86jiCGM3Eeu8yJfwF+A==
-X-Gm-Gg: AZFdTZd7asa90QdaRPGfEPYHq2PLcMCqxpcAppBELLJdxNpCY//8E6j2KL0K+/KKwQm
-	wH4YjQkEY5Ttvocf/ZEULr1HBRt3fqC9xozvkI6m30fHxLY56/4QI8KVSG53l/DM7VgM223nyIb
-	s7K0vEeDrOwD93kMXwWuYIXb6hSZYH+QcEADxHg8i49b9hNUiq54NB4p/VKSphQ4g+Iut1TApCN
-	1/WOPTFVdplvSQAcPWgIjrYewIYApwpe+2gi3mYz4qxASK/5uEGBG+t5USmEQMlL+AIa7yIiJ+/
-	zx30xieu5GxEj3sKW0O836yW+Kj5C0vz1BFRJSheg/M43C7/qy0RlO7WfvKndaa4lnFhpT1ds1b
-	SVAAy8fr5Yck64IYEMJ6Ge0lNlCsuVXAubDav4vb/r21zJNtm/sjWbOS4ZbB6cdslirTW8ltLJu
-	ZFnrozn3l3Myvb1OZTamQ+Ra3Q7NfabyrstMSd2nSfiPCbqkWb8NGQUu9yBSnRFXFVh9244TF4s
-	8mqBsNByJh+rxfVvXNdZN9wb9BA3Ls7s9634v5k4s6bM5U=
-X-Received: by 2002:a05:6122:3403:b0:5f0:4ded:6152 with SMTP id
- 71dfb90a1353d-5f1adc94b5dmr1634944e0c.4.1797449588965; Wed, 16 Dec 2026
- 11:33:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ABSWUiL2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A8AC1F00936;
+	Wed, 16 Dec 2026 19:46:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797450387;
+	bh=WCvtNl2jUDEi1pcqaO9MUk2c/2K9oAP4Ll3cHYDTSwM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ABSWUiL2QfnZUHULBhazMY3SvhPvtyClGTsOFZSI3su3mfOhkJYKWTJonUchL13Ax
+	 JqzxEC4Qw7cetFLDvUwvlEauN2j6apy6XbmHpltfBx0Xfb0TPPVnSmtHbNacNiJTEt
+	 TtrSy3klaKfZbP8Ff2Qq2stANh+E5QykloVnqgMfQjZSiEa/V8q/2fWKSRWZ3suONs
+	 jJ7utjCe2L5VJLTcyAQzPYSpjSBhBKNnQgH4mQypI6OgjFtEgVFYwotQUgs928yTN3
+	 1M8izwYGTGx23Foy+icVK2B3b+SG3GF3Eg6LYqipt4gX28ujow5AtjPCGhFzeMxmRj
+	 1c2EkydBhWcrg==
+Subject: Re: [PATCH net v7] tls: charge decrypted records held on rx_list to
+ the socket
+From: netdev-bot+sashiko@kernel.org
+To: dickson.wu@certik.com
+Cc: netdev@vger.kernel.org, john.fastabend@gmail.com, kuba@kernel.org,
+ sd@queasysnail.net, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, ncardwell@google.com,
+ kuniyu@google.com, vakul.garg@nxp.com, shuah@kernel.org,
+ linux-kselftest@vger.kernel.org, matttbe@kernel.org
+Date: Wed, 16 Dec 2026 19:46:25 +0000
+Message-ID: <179745038584.3136.12556123796969018497@kernel.org>
+In-Reply-To: <20261215-tls-peek-rmem-v7-1-3d3de3e690c7@certik.com>
+References: <20261215-tls-peek-rmem-v7-1-3d3de3e690c7@certik.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -106,335 +65,209 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210184843.1791918-9-rjethwani@purestorage.com> <179727714067.3136.7296911306660721006@kernel.org>
-In-Reply-To: <179727714067.3136.7296911306660721006@kernel.org>
-From: Rishikesh Jethwani <rjethwani@everpuredata.com>
-Date: Wed, 16 Dec 2026 11:32:56 -0800
-X-Gm-Features: Aa3M54pZi1Wk5sEYLrLOSfBSbh3OmQrnBCMt_dIe3hwokHOAxc3gmBNAYmOWOM8
-Message-ID: <CAKaoeS0qPi_mcVCh7dHaAn+roK8QDjOqdsCaOm3r40no=OOyDQ@mail.gmail.com>
-Subject: Re: [PATCH net v5 8/8] selftests: net: test TLS_TX racing with a
- blocked send()
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, kuba@kernel.org, sd@queasysnail.net, 
-	john.fastabend@gmail.com, davem@davemloft.net, edumazet@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch, 
-	willemb@google.com, tariqt@nvidia.com, skhan@linuxfoundation.org, 
-	corbet@lwn.net, sdf@fomichev.me, joe@dama.to, alice.kernel@fastmail.im, 
-	rdunlap@infradead.org, linux-kselftest@vger.kernel.org, 
-	linux-doc@vger.kernel.org, shuah@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 11:39=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wr=
-ote:
->
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 2 =C2=B7 Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] run_send_race_checked() in
->   tools/testing/selftests/drivers/net/hw/tls_hw_offload.py decides=E2=80=
-=A6
-> - [Medium] selftests: net: tx_tls_encrypted_packets check fails on async-
->   resync NICs
-> - [Low] The test assumes one tcp_sendmsg() call stays in progress from
->   the moment it blocks, through the TLS_TX install, until the whole=E2=80=
-=A6
->
-> --
->
-> selftests: net: test TLS_TX racing with a blocked send()
->
-> This patch adds a -L mode to tls_hw_offload. In that mode TLS_TX is
-> installed on a corked socket while a plaintext send() is blocked. The pee=
-r
-> then checks the plaintext and decrypts the TLS data that follows. The
-> Python harness runs the case five times and retries attempts where the
-> server reports that the race could not be set up.
->
-> > diff --git a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c b/=
-tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
-> > index 7c9bc477fc993..51e1004c96ddf 100644
-> > --- a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
-> > +++ b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.c
->
-> [ ... ]
->
-> > @@ -724,6 +763,310 @@ static int test_pending_record(int is_server)
-> >       return test_result;
-> >  }
-> >
-> > +struct race_sender {
-> > +     int fd;
-> > +     const char *buf;
-> > +     int ret;
-> > +     int entered;
-> > +     int done;
-> > +};
-> > +
-> > +static void *race_send(void *arg)
-> > +{
-> > +     struct race_sender *s =3D arg;
-> > +
-> > +     __atomic_store_n(&s->entered, 1, __ATOMIC_RELEASE);
-> > +     s->ret =3D send_all(s->fd, s->buf, RACE_PLAIN_LEN);
->
-> [Severity: Low]
-> Can the rest of the plaintext go out encrypted here?
->
-> The test assumes one send() call stays blocked from before
-> install_tls_key(s.fd, TLS_TX, ...) until the whole 1 MiB has been queued.
-> However, send_all() loops on short counts:
->
-> send_all() {
->     while (sent < len) {
->         ret =3D send(fd, buf + sent, len - sent, 0);
->         ...
->         sent +=3D ret;
->     }
-> }
->
-> set_io_timeouts() sets SO_SNDTIMEO on s.fd. That single timeout budget
-> covers every wait inside the blocked tcp_sendmsg() call.
-> race_wait_blocked() uses at least about 0.6s of it, and can use up to 5s.
->
-> Suppose the budget runs out after TLS_TX is installed but before the
-> plaintext has drained. send() then returns a short count, and send_all()
-> sends the remainder through the kTLS sendmsg path.
->
-> race_server() would then fail with "plaintext mismatch" from
-> race_recv_expect(). run_send_race_checked() treats that as a TLS failure,
-> not as a setup miss.
->
-> With the default 8s timeout this needs a badly stalled host. However,
-> main() does not reject -T together with -L, and a small -T (1..4s) makes
-> the window much wider.
->
-> A small -T can also make the timeout fire during race_wait_blocked(). In
-> that case neither the entered flag nor the stable SIOCOUTQ check can tell
-> whether the thread is blocked in the kernel or sitting between send()
-> calls when TLS_TX is installed.
->
-> Would it work to issue a single send() in race_send() and treat a short
-> count as a precondition miss? Alternatively, -T could be rejected when -L
-> is given.
->
-> > +     __atomic_store_n(&s->done, 1, __ATOMIC_RELEASE);
-> > +     return NULL;
-> > +}
->
-> [ ... ]
->
-> > diff --git a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py b=
-/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
-> > index 75e269effe791..8423b30f2636a 100755
-> > --- a/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
-> > +++ b/tools/testing/selftests/drivers/net/hw/tls_hw_offload.py
-> > @@ -369,6 +369,71 @@ def test_tls_offload_record_type(cfg, record_type)=
-:
->
-> [ ... ]
->
-> > +def run_send_race_checked(cfg, run):
-> > +    """Retry setup failures, not TLS failures."""
-> > +    for attempt in range(1, RACE_ATTEMPTS + 1):
-> > +        client, server =3D run_send_race(cfg)
-> > +        if client.ret =3D=3D 0 and server.ret =3D=3D 0:
-> > +            return
-> > +        if server.ret =3D=3D RACE_EXIT_PRECOND:
-> > +            ksft_pr(f"run {run} attempt {attempt}: race not set up, "
-> > +                    f"retrying")
-> > +            ksft_pr(client)
-> > +            continue
->
-> [Severity: Medium]
-> Should client.ret also be checked before an attempt is treated as a setup
-> miss?
->
-> On the server, race_server() waits for GO with stall_ok set:
->
-> race_server()
->     test_result =3D race_ctl_expect(ctl, RACE_CTL_GO, 1);
->
-> race_ctl_expect() turns any EOF or timeout on the control socket into the
-> precondition status:
->
->     if (stall_ok) {
->         printf("PRECONDITION: no go-ahead from the client: %s\n", why);
->         return RACE_EXIT_PRECOND;
->     }
->
-> Several hard failures in race_client() happen before GO. Each of them
-> jumps to the out label without sending RACE_CTL_ABORT:
->
->   - setup_tls_ulp(s.fd)
->   - race_set_cork()
->   - pthread_create()
->   - SIOCOUTQ inside race_wait_blocked()
->
-> The most relevant one is TLS_TX installation failing while the send() is
-> blocked:
->
-> race_client()
->     if (install_tls_key(s.fd, TLS_TX, cipher_type) < 0 ||
->         race_ctl_send(ctl, RACE_CTL_GO) < 0)
->         goto out;
->
-> The out label closes ctl and the client exits 1. The server sees EOF and
-> exits 2, so this loop retries. A client killed by a signal ends up the
-> same way.
->
-> There is a second path. race_wait_blocked() returns 1 whenever s->done is
-> set, and that includes the case where send_all() failed:
->
->     if (stable < 5 || __atomic_load_n(&s->done, __ATOMIC_ACQUIRE))
->         return 1;
->
-> race_client() then prints "plaintext send() did not block" and sends
-> ABORT. The server again exits with the precondition status.
->
-> As a result, an intermittent setsockopt(SOL_TLS, TLS_TX) failure during a
-> blocked send() gets retried until a clean attempt passes, even though tha=
-t
-> is the behaviour under test. It is only reported after three failures in
-> a row, and then as "TLS not tested" rather than as a TLS failure.
->
-> Would it be better to retry only when client.ret is also
-> RACE_EXIT_PRECOND? race_wait_blocked() could also report a failed
-> send_all() as an error instead of "did not block".
->
-> > +        raise KsftFailEx(f"run {run} failed\n{client}\n{server}")
-> > +    raise KsftFailEx(f"run {run}: send() race not set up in "
-> > +                     f"{RACE_ATTEMPTS} attempts, TLS not tested\n{clie=
-nt}\n"
-> > +                     f"{server}")
->
-> [ ... ]
->
-> > @@ -369,6 +369,71 @@ def test_tls_offload_record_type(cfg, record_type)=
-:
-> >      run_tls_test(cfg, record_type=3Drecord_type)
-> >
-> >
-> > +# This server exit status means no TLS data was checked.
-> > +RACE_EXIT_PRECOND =3D 2
-> > +RACE_ATTEMPTS =3D 3
-> > +# Even a valid setup can miss the race.
-> > +RACE_RUNS =3D 5
-> > +
-> > +
-> > +def run_send_race(cfg):
-> > +    """Collect both helpers even if one fails."""
-> > +    port =3D rand_port()
-> > +    with bkg(f"{cfg.bin_remote} server -L -p {port} -4", host=3Dcfg.re=
-mote,
-> > +             exit_wait=3DTrue, fail=3DFalse) as server:
-> > +        wait_port_listen(port, host=3Dcfg.remote)
-> > +        client =3D cmd(f"{cfg.bin_local} client -L "
-> > +                     f"-s {cfg.remote_addr_v['4']} -p {port} -4",
-> > +                     fail=3DFalse)
-> > +    return client, server
-> > +
-> > +
-> > +def run_send_race_checked(cfg, run):
-> > +    """Retry setup failures, not TLS failures."""
-> > +    for attempt in range(1, RACE_ATTEMPTS + 1):
-> > +        client, server =3D run_send_race(cfg)
-> > +        if client.ret =3D=3D 0 and server.ret =3D=3D 0:
-> > +            return
-> > +        if server.ret =3D=3D RACE_EXIT_PRECOND:
-> > +            ksft_pr(f"run {run} attempt {attempt}: race not set up, "
-> > +                    f"retrying")
-> > +            ksft_pr(client)
-> > +            continue
-> > +        raise KsftFailEx(f"run {run} failed\n{client}\n{server}")
-> > +    raise KsftFailEx(f"run {run}: send() race not set up in "
-> > +                     f"{RACE_ATTEMPTS} attempts, TLS not tested\n{clie=
-nt}\n"
-> > +                     f"{server}")
-> > +
-> > +
-> > +def test_tls_offload_tx_send_race(cfg):
-> > +    """A racing plaintext send must not leave TLS records on an unmark=
-ed skb."""
-> > +    require_tls_setup(cfg)
-> > +    if 'Tx' not in cfg.tls_hw_directions:
-> > +        raise KsftSkipEx("send() race requires DUT TLS TX offload")
-> > +    cfg.require_ipver("4")
-> > +
-> > +    stats_before_local =3D read_tls_stats()
-> > +    stats_before_remote =3D read_tls_stats(host=3Dcfg.remote)
-> > +    nic_before =3D read_nic_stats(cfg)
-> > +
-> > +    for run in range(1, RACE_RUNS + 1):
-> > +        run_send_race_checked(cfg, run)
-> > +
-> > +    cfg.wait_hw_stats_settle()
-> > +    stats_after_local =3D read_tls_stats()
-> > +    stats_after_remote =3D read_tls_stats(host=3Dcfg.remote)
-> > +    nic_after =3D read_nic_stats(cfg)
-> > +
-> > +    check_path(stats_before_local, stats_after_local, 'Tx', 'DUT',
-> > +               require_hw=3DTrue)
-> > +    check_hw_crypto(cfg, nic_before, nic_after, ('Tx',))
-> > +    check_path(stats_before_remote, stats_after_remote, 'Rx', 'Peer',
-> > +               require_hw=3DFalse)
-> > +    ksft_eq(stat_diff(stats_before_remote, stats_after_remote,
-> > +                      'TlsDecryptError'), 0,
-> > +            comment=3D"Peer: TlsDecryptError expected 0")
-> > +
-> > +
-> >  PENDING_KILL_WAIT_S =3D 5
-> >
-> >
->
-> [Severity: Medium]
-> Does this check hold on NICs that resync TX asynchronously?
->
-> In race_client(), TLS_TX is installed while the plaintext send() is
-> still blocked. tls_set_device_offload() therefore passes tls_dev_add()
-> a start_offload_tcp_sn taken from the current write_seq, which falls
-> in the middle of the plaintext. The rest of the 1 MiB plaintext is
-> queued after that point. Those skbs are not marked decrypted, so the
-> driver never advances past start_offload_tcp_sn. The first TLS skb
-> then does not start at the sequence number the driver expects.
->
-> nfp and funeth both initialise next_seq to start_offload_tcp_sn. When
-> nfp_net_tls_tx() or fun_tls_tx() sees an skb with a different seq,
-> the driver does three things:
->
->   - encrypts the skb in software with tls_encrypt_skb()
->   - bumps its fallback counter instead of tx_tls_encrypted_packets
->   - calls tls_offload_tx_resync_request()
->
-> The remaining segments of that record see the resync pending and also
-> take the fallback path.
->
-> The resync itself only runs from tls_push_record(), when the next
-> record is pushed and TLS_TX_SYNC_SCHED is set. race_client() sends a
-> single RACE_TLS_LEN (16384 byte) record, uncorks and waits for EOF.
-> No further record is pushed, so tls_device_resync_tx() never runs.
->
-> On these drivers tx_tls_encrypted_packets would stay at 0 across all
-> five runs. check_hw_crypto(cfg, nic_before, nic_after, ('Tx',)) would
-> then fail on hardware that is behaving correctly. Both drivers expose
-> that counter, so the test does not skip on them.
->
-> Would sending a second TLS record after the uncork be enough to drive
-> the resync and get some packets encrypted in hardware? Or should the
-> NIC counter check be relaxed for this case?
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261210184843.1791918-1-rjethwani%40purestorage.com
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-pw-bot: cr
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch adds tls_rx_window_stalled() in net/tls/tls_sw.c as
+  a private copy of the zero-window decision in __tcp_select_window()…
+- [Medium] tls: tls_sw_recvmsg() checks window stall before flushing
+  backlog or rcvq
+
+--
+
+tls: charge decrypted records held on rx_list to the socket
+
+This patch charges decrypted skbs kept on the TLS rx_list to the socket.
+It limits the retained list to sk_rcvbuf, with at most one forced charge,
+and sends a window update when charged records are freed. It also returns
+a short read to blocking readers when TCP's receive window would be zero,
+and adds selftests for splice requeue, window update and blocking peek.
+
+> diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+> index 5f02d03a2d9c2..daa4f9c9c8a5a 100644
+> --- a/net/tls/tls_sw.c
+> +++ b/net/tls/tls_sw.c
+
+[ ... ]
+
+> @@ -1840,6 +1846,107 @@ static void tls_rx_reader_unlock(struct sock *sk, struct tls_sw_context_rx *ctx)
+>  	release_sock(sk);
+>  }
+>  
+
+[ ... ]
+
+> +static bool tls_rx_window_stalled(struct sock *sk,
+> +				  struct tls_sw_context_rx *ctx)
+> +{
+> +	int allowed_space = tcp_full_space(sk);
+> +	int full_space = min_t(int, tcp_sk(sk)->window_clamp,
+> +			       allowed_space);
+> +	int free_space = tcp_space(sk);
+> +	int mss = min(inet_csk(sk)->icsk_ack.rcv_mss, full_space);
+> +
+> +	return !skb_queue_empty(&ctx->rx_list) &&
+> +	       (!tcp_receive_window(tcp_sk(sk)) || full_space <= 0 ||
+> +		(free_space < (full_space >> 1) &&
+> +		 (free_space < (allowed_space >> 4) || free_space < mss)));
+> +}
+
+[Severity: Medium]
+Does tls_rx_window_stalled() match the zero-window decision TCP actually
+makes? It compares the raw tcp_space() value. In both of its branches,
+__tcp_select_window() first rounds free_space down to the window scale and
+only then applies the thresholds:
+
+net/ipv4/tcp_output.c:__tcp_select_window() {
+    ...
+	if (free_space < (full_space >> 1)) {
+		...
+		free_space = round_down(free_space, 1 << tp->rx_opt.rcv_wscale);
+		...
+		if (free_space < (allowed_space >> 4) || free_space < mss)
+			return 0;
+	}
+    ...
+shrink_window_allowed:
+	/* new window should always be an exact multiple of scaling factor */
+	free_space = round_down(free_space, 1 << tp->rx_opt.rcv_wscale);
+
+	if (free_space < (full_space >> 1)) {
+		...
+		if (free_space < (allowed_space >> 4) || free_space < mss ||
+			free_space < (1 << tp->rx_opt.rcv_wscale))
+			return 0;
+	}
+    ...
+}
+
+Say the unrounded free_space is above max(allowed_space >> 4, mss) by less
+than one window scale unit (up to 16 KiB with rcv_wscale 14). TCP then
+selects a zero window, but tls_rx_window_stalled() returns false.
+
+The shrink path also rounds before the full_space >> 1 test. Its extra
+free_space < (1 << rcv_wscale) term has no counterpart here.
+
+In that case the new check in tls_sw_recvmsg() passes and the reader goes
+on to sleep:
+
+	if (decrypted + copied && !tls_strp_msg_ready(ctx) &&
+	    tls_rx_window_stalled(sk, ctx)) {
+		async_retry = async && !is_peek;
+		goto recv_end;
+	}
+
+	err = tls_rx_rec_wait(sk, flags & MSG_DONTWAIT,
+			      released, !!(decrypted + copied));
+
+tls_rx_rec_wait() waits only on tls_strp_msg_ready(ctx) and does not check
+the window again. After TCP advertises the zero window, the reader's own
+charged rx_list memory keeps it closed.
+
+That would let a blocking MSG_PEEK | MSG_WAITALL peek, or an async non-peek
+reader with retained records, sleep until SO_RCVTIMEO. With no timeout set,
+it would sleep until interrupted.
+
+The commit message says the reader returns short "if retained data remains
+and TCP's current or newly selected receive window is zero". Does that hold
+in this gap?
+
+The tls_peek_blocking_window selftest enables tcp_shrink_window. That is
+the branch where this copy differs most from TCP. Could the test result
+depend on where free_space lands?
+
+Would a helper exported from TCP and shared with __tcp_select_window()
+avoid this? It would also stop the two copies from drifting apart later.
+
+[ ... ]
+
+> @@ -1891,10 +2002,17 @@ int tls_sw_recvmsg(struct sock *sk,
+>  
+>  	zc_capable = !is_kvec && !is_peek && ctx->zc_capable;
+>  	decrypted = 0;
+> +recv_again:
+>  	while (len && (decrypted + copied < target || tls_strp_msg_ready(ctx))) {
+>  		struct tls_decrypt_arg darg;
+>  		int to_decrypt, chunk;
+>  
+> +		if (decrypted + copied && !tls_strp_msg_ready(ctx) &&
+> +		    tls_rx_window_stalled(sk, ctx)) {
+> +			async_retry = async && !is_peek;
+> +			goto recv_end;
+> +		}
+> +
+>  		err = tls_rx_rec_wait(sk, flags & MSG_DONTWAIT,
+>  				      released, !!(decrypted + copied));
+>  		if (err <= 0)
+
+[Severity: Medium]
+Can these stall checks fire while a complete record is already
+queued on the socket? Both run with !tls_strp_msg_ready(ctx) before
+tls_rx_rec_wait() has had a chance to flush the backlog or parse
+the receive queue:
+
+net/tls/tls_sw.c:tls_rx_rec_wait() {
+	...
+	while (!tls_strp_msg_ready(ctx)) {
+		...
+		if (sk_flush_backlog(sk))
+			released = true;
+		if (!skb_queue_empty(&sk->sk_receive_queue)) {
+			...
+			tls_strp_check_rcv(&ctx->strp, false);
+			if (tls_strp_msg_ready(ctx))
+				break;
+		}
+	...
+}
+
+tls_strp_msg_ready() being false only means the strparser has not
+announced a record yet. It does not mean that no record is
+available locally. And tcp_space() subtracts both sk_backlog.len
+and sk_rmem_alloc. The unparsed ciphertext that would let the
+reader make progress is therefore what pushes
+tls_rx_window_stalled() towards true.
+
+I can see two ways to get here.
+
+When the previous reader calls release_sock(), __release_sock()
+processes sk_backlog while sk_lock.owned is still set. Then
+tls_strp_data_ready() sees sock_owned_by_user_nocheck() and defers
+parsing to tls_strp_wq. If a MSG_PEEK reader takes the lock before
+tls_strp_work() runs, process_rx_list() returns the retained bytes.
+copied is non-zero and msg_ready is still zero, so the loop jumps
+to recv_end without ever looking at sk_receive_queue.
+
+Within a single call, tls_read_flush_backlog() skips
+sk_flush_backlog() while less than 128 KiB has been processed since
+the last flush and tcp_inq() exceeds one maximum sized record. That
+count includes the record being decrypted, so once tls_rx_rec_done()
+consumes it, the next record can be partly on sk_receive_queue with
+the rest still in sk_backlog. msg_ready stays zero, and the check
+after tls_rx_list_add() at put_on_rx_list goes to recv_end.
+
+In both cases a blocking MSG_PEEK | MSG_WAITALL, or MSG_PEEK with
+SO_RCVLOWAT, returns short. ctx->rx_list_rmem is still well below
+sk_rcvbuf, and decryptable records are already on the socket. The
+commit message allows a short peek at the list bound, or before
+sleeping with a zero window, but this reader was not about to sleep.
+Async non-peek readers also set async_retry and go through a drain
+and recv_again cycle that was not needed.
+
+Would it be better to make this decision inside tls_rx_rec_wait(),
+after sk_flush_backlog() and tls_strp_check_rcv() have run and just
+before add_wait_queue()? That helper is shared with splice and
+read_sock, so it would need a flag or a distinct return value. How
+would you prefer to handle that?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-tls-peek-rmem-v7-1-3d3de3e690c7%40certik.com
