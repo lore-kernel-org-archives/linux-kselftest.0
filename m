@@ -1,82 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458809;
-	b=SozoYtx8O77sdimIzMN+1C5UIvMCzyDhf+7S6IJMfpdx4C6PvD6Okg3DwIgeQebRCD5a
-	 MxC/D4AMgcriBCteyM2U+8Y/AFbGUW7UYmuEkvc77o+pllI9WkGa3l/g8d/3ZhNyuiV22
-	 KyoF82LigeexeNJ51d5IEQl9eclI7YbXInz6DuqIImin0GETDmX6W4d4NFxNIyvo7otoE
-	 Avs4hz8+vc7OX+Qv5dJ12Et0KfScFf3Rr2n+bnhBEAh6jEsB9lVkkP21pMFmgWNInT/HT
-	 1U7/glMY64dRpzmuQBV6hT8z1eaPtbRj2zypRoZmFiWN21dc23LdbkFu3U7pqEh0f6w==
+	t=1797459089;
+	b=wZwSgZxL0XB+MBFm6uyrWCeLj6P/Mi+0YWobqxLDI+6KgGEY/PDsKoSMwpTa87xbbsMG
+	 izBTTDR7g7XlBzxI4+6Xev4FxIRVe7eOlPzrWoLbRaEy4UF2lQKKXUwNx1xTnOWOkIPi6
+	 jIwbAvcp5vggi9pm19xqCXbgr97UqiPAoNhUleu9Pa2b7z/T1xbppAmGuASf7d7xQwtDO
+	 ESTZgesaz1DSar+g0bT0QCVdDRwm/HKdRQiLAR7JTZVStl0s+6Lkk1F8vIYfIyxNY606I
+	 a0WPuDBQ3xHcLWWpvuNnIqVA8G9fc9keLXUxCfH7ZCGQMCNtB47PT80q4/TqQ3w3Cyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458809;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Originating-IP:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=0E//p7gRkV76q7VU2IYf8+Ot5yob4Xm9f+QNIjyisrU=;
-	b=EvCWEkrMf76WiM1KQ4Ca60chzGXvnRJnKPhLDJjH/yShKezu6TFAdIU4Uo9SOZhPpjih
-	 T4pziIQLhEHT+LkzJxfzU01ViK4aiXz4wzP145UjQ0bhOv6ak3Q7k0gvU8v7B1GSBc+C7
-	 MUIFXuX2Fhc5ewwgAI+yM4PgY5N0ku9Zs93NwAjl0amoZQvsy5UGym2HJsE9ACE7e6XPl
-	 15tuwuKwMF4p7q/EQnJ0yCgb1pMo2pQXHnIADOWJqgMSf3uUebbsKrAp0Sf0OdnDObkv8
-	 nYjPXhKS6B/KASyu2OVp/ALl7McpQVXO/+vARQiG1GUR5/1guAwnL2N3z5L3DAAs22A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797459089;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=4PYkLtKF320py2+XjntwlgzNrEcTfoRMYxsR6FGHAT8=;
+	b=BPv/muGX0vEQjiwIZU6AtYPsi+vMkftakigg0X37WWJ0p9tnQJzLVqHwG8qfz1Zo+KQ8
+	 7pr1LrsUsAaLkia3MoZr0dfWDyKZrzAADrcBcZseoGhm+AQMEtWPqDgj+EqVvQlW3eMBA
+	 UZqRmtBSX+c1XgphcCUJPEgvt4f2n8BImREp8udJLtYsBdCBluLLiYy2W3HkFtcC/8kVi
+	 xTRhxE4UnW7i3Io6DHnWiu+lKgKHAvmkpgDGWMAfkSD4FXCvCF9QyKnQVEk+Y8oBrtZF0
+	 dphGBkdOB0FZYQyyr0SXdzcNjXDcS8tjYfzsgnk0NaAEilxb7JZqta7xXP6i1/xZ1sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=HDk9Gw1t;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ue2vNEgL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F7260A263C;
-	Wed, 16 Dec 2026 22:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23F7260A263C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CA2C606A326;
+	Wed, 16 Dec 2026 22:11:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=HDk9Gw1t
-Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK7Ovo2774666;
-	Wed, 16 Dec 2026 14:06:32 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=0E//p7gRkV76q7VU2IYf8+Ot5yob4Xm9f+QNI
-	jyisrU=; b=HDk9Gw1t3/0eVcdGGe/MAq+AtMIu+LH9kqquqfFSwd0LI89qciYPP
-	74qAvFX7tYSJWzYSfybNykeUk8rpjeetKdDoPjS7UwnB9sQjvIbOIpkuiMhMcbJ0
-	Ha9c7WwzB7FfNcj8obZqK98LwtEMSon1pZSm1K2eTlO1QQHGoVkQ12W+NVQW1ynS
-	niO97Y6oWvY4c7GKbxlbqWb33WmaO+lJaxi4vUW/e7WP7KrHl0WuUrjc6NuCseDH
-	U2PfIAYYWJaYGz65wPQrmgBwdooo8xeW2xXfG1EuQdpjR1JYHQFcQz4uNL2dowLO
-	J5il2zIIxDlBWmYop7le3P4I5nG5EkpFA==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jkyaut1yy-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Wed, 16 Dec 2026 14:06:31 -0800 (PST)
-Received: from localhost (2620:10d:c08b:7f::2ddd) by mail.thefacebook.com
- (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 16 Dec
- 2026 22:06:30 +0000
-Date: Wed, 16 Dec 2026 14:06:30 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: <netdev-bot+sashiko@kernel.org>
-CC: <sgarzare@redhat.com>, <davem@davemloft.net>, <kuba@kernel.org>,
-        <pabeni@redhat.com>, <horms@kernel.org>, <corbet@lwn.net>,
-        <skhan@linuxfoundation.org>, <stefanha@redhat.com>, <mst@redhat.com>,
-        <jasowangio@gmail.com>, <xuanzhuo@linux.alibaba.com>,
-        <eperezma@redhat.com>, <shuah@kernel.org>, <rdunlap@infradead.org>,
-        <donald.hunter@gmail.com>, <edumazet@kernel.org>,
-        <georgezhang@vmware.com>, <acking@vmware.com>, <dtor@vmware.com>,
-        <willemb@google.com>, <virtualization@lists.linux.dev>,
-        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-        <linux-doc@vger.kernel.org>, <kvm@vger.kernel.org>,
-        <linux-kselftest@vger.kernel.org>, <sargun@sargun.me>,
-        <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v9 5/7] vsock/virtio: support guest device
- network namespace
-Message-ID: <ayMLZp06roPqcuc/@devvm29614.prn0.facebook.com>
-References: <20261214-vsock-guest-ns-v9-5-6b4dce2b822a@meta.com>
- <179745620512.3136.4399623573633333377@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ue2vNEgL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CF641F00936;
+	Wed, 16 Dec 2026 22:11:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797459089;
+	bh=4PYkLtKF320py2+XjntwlgzNrEcTfoRMYxsR6FGHAT8=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=Ue2vNEgLIYI0q97CNMSBpBpcvdXulUWY39yNdXUAZVAjCMOw5qInV17qNpybI7XfI
+	 xfjfWstu6hFViIW4MXSnpEUT6z/f7OqQIqe5MHVF08TDqCg1JuS5TreTWt1Sp8pU41
+	 V+pdTzw3VwKuudzrPhoiGnfTWq86O2tAt3SBxYZqzboi+DY3PKWjnUXwAa5P2HgkW0
+	 6PsCq4lHUHCYypzSqsBubUX/BPUQE7Xyk7wFgJsqCKyIG63pvYnflXWicN1bfLFpJg
+	 XYvxHjqk0HJqEfcXOWAa7rI/vPXcgzO8kzBCXe0frfsXoM+FIktnL3DyRc9eZzkJqp
+	 YfejJsUdTx3ZA==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id C6F58F40066;
+	Wed, 16 Dec 2026 17:11:27 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Wed, 16 Dec 2026 17:11:27 -0500
+X-ME-Sender: <xms:jwwja4n9-NNKkv77YiFUTXltkOHbyyenxkAfxAMTl8T-U4_bvdjw8w>
+    <xme:jwwjayrdp1gvbYDtN_t3dVseybK1qoV62MPJmyi7Pk_WjIG62vNX3h3s26ogXNTyR
+    n_U6RuPI65qJN-yiaK_hlFkUkDeJMNYI1oUkSN7LLgWOkrWQml9HRLh>
+X-ME-Proxy-Cause: dmFkZTF+ObbABCtsZPaeF/6QdMEtNCX/pSuFLZ3FfzO+kFB23rtcV5sk3lygNw1uMka8V4
+    OKlP8/SRazw+8yDYpG1sDXo9l/I36k/5qKn8sZPt/RaDZ15+/FypQ+g/cSRfubIORyMTiM
+    Yh8n+b3koHtEde2Ipm/3mw8O9lk5bAQCzfgx1IowhvO/TYJzEcQclA3XsITsr1/hkdqNOm
+    JYruJFtgfciCE04j4L98/oM3ngZmgAoPEUv/FheRYFJyXOQOIs8nJ+HiNtPpo5ZRSmmgv4
+    WtVnW0YMywOLZ0f7H0TM2hWgnt+OiqWHr7NS9rTLwz9uinPvI/HVFE0QjzYszjsSPrgJQo
+    +7/3publFusihkbLG9GxMw3KnaDjYtd8ywvl4DP8WBSdB8Un5OoqLi890jIBySSll52q1x
+    cUUy0ChzLceAn3toKVuCK1OBOGA7Mfx8CKwm5pTqDHIXjCEO9XTYwhTjjKK2XgvfqX5bQq
+    NHLp+AgKSIaQkNyDHJ78wMdlJRi+xyuUiwlg9mlWIz9QRt/F4UhynNk72PjBw42Bvk+EXv
+    i07pue21eht7jHt2C7rynX1rBdjPRhzgBfFBpf6SBFEXIbmX8CYncoiqdtUowMr9JTpmdC
+    phUcd8lsBxEmgC+ZCQlonNRhjyi3U2HIXwKHKFvjEX0ipmqTxO/VtuaVhxCw
+X-ME-Proxy: <xmx:jwwja5kWh_gcu8C1GZmcdomctp4baTmvmLNfxBbV0OWTNw3YTeVbcg>
+    <xmx:jwwjaxb8qSo2TBmvLkyJ8ikGlXTs2rXymYDoYm97QIxodHxrHOEcOg>
+    <xmx:jwwja0FSys4T5_NBcuLyK9WmBz2n7mEr81mn6_1tX7Fya98TwlG7xg>
+    <xmx:jwwjawZtbDSS1sWNFcx4hr9edWf2vDVpK4zW4O2gvDN2bcpv8tOQLA>
+    <xmx:jwwja4ynw82tPhdt-MZZjqGhyJm0jZz-VC4rEFlF5UN9DNJQAWHHDjH2>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 9A058780070; Wed, 16 Dec 2026 17:11:27 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -86,233 +77,100 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179745620512.3136.4399623573633333377@kernel.org>
-X-Proofpoint-ORIG-GUID: Lw6wH-GMLlctW9OmDtoFUEELyJLqyjGG
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4NyBTYWx0ZWRfXze8PQu7k8Ndn
- AYGvuF1VqGH+4lY8AZKEPk/zRnxyYMmlqqqOFdx1chSUPD6SXd7cauq0rkt6VtXES7nkhANCk7X
- /5CbDGzmWFL462dBiGOHA2ED4tJezucRDInZscL6GOeF80Kqp4aBteCBit6ulbt7C3+DbCZLSPJ
- ZDs0QjZiQ3PCqmHVn4H8lVDr/I6ROmL3tqh8nAaIN7Q7j4wOt7GD5UedGIKv1LRwFIbiuzkAz3e
- 1CR5uDpgSFgP++mgphSGWDa4/hO7Rov+XFnxyDQ2OFzzpETPEtgQbaKJxhbKp5O9+bll/6vBPVY
- 4wl03dMgLdOov1Bq1IL93Ybhq4qRXxXFQoSLakrx4B5KmSn4YBAWgMyoFg5nnGd5HMETl3/7o/H
- NGi1VYXZ21ejh8Ox1nnJnjEhETIQjmL/Fyx9YM6IoEj0XO/aro/5ASDkO6xREL4XcsbSDVg694B
- Ig6JZDJ9o6qfOzxwm4w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4NyBTYWx0ZWRfX+jZMCWsEPEA3
- ax1nyIanJPbqGK57X3rSqhwxVEqvdhwy8E3nzqSqkGmGmHzNjuMoArxVNLXdLsZFA5cnXaxsXbs
- dxOOjJ4Xd8A060Syh4OeA8hPDNT/bvY=
-X-Proofpoint-GUID: Lw6wH-GMLlctW9OmDtoFUEELyJLqyjGG
-X-Authority-Analysis: v=2.4 cv=APblVvzv c=1 sm=1 tr=0 ts=6b230b67 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=PAz_-FQ8hEVmOPYdF0yf:22 a=VwQbUJbxAAAA:8
- a=kvHJT23rO91X4ZnSK0kA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
+X-ThreadId: AzU26koipe9F
+Date: Wed, 16 Dec 2026 17:11:07 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Jeff Layton" <jlayton@kernel.org>
+Cc: NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
+ "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
+ "Shuah Khan" <shuah@kernel.org>, linux-nfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Message-Id: <01d888bb-1263-4140-88e3-0679fe707424@slotpi15m67>
+In-Reply-To: <20261216-delegts-wt-v1-1-8651807cda2b@kernel.org>
+References: <20261216-delegts-wt-v1-0-8651807cda2b@kernel.org>
+ <20261216-delegts-wt-v1-1-8651807cda2b@kernel.org>
+Subject: Re: [PATCH 1/7] nfsd: don't wait for a frozen filesystem when unlocking it
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 09:23:25PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 3 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] After this patch, VSOCK_CMD_DEV_NETNS_SET can move the virtio-
->   vsock device into a local-mode netns.
-> - [Medium] The commit message says sockets cut off by an assign are
->   stopped from sending because virtio_transport_send_pkt_info() returns…
-> - [Medium] virtio_transport_send_skb()
->   (net/vmw_vsock/virtio_transport.c:153-155) now picks the vsockmon tap…
-> 
-> --
-> 
-> vsock/virtio: support guest device network namespace
-> 
-> This makes the virtio-vsock device assignable to a network namespace by
-> setting .netns_assign_allow, and lets stream and seqpacket sockets from
-> any netns that can reach the device use it. The rx path re-reads the
-> assigned netns per packet, and the handshake paths now go through
-> vsock_maybe_set_connected(). virtio_transport_send_pkt_info() refuses to
-> send from a netns that can no longer reach the device.
-> 
-> > diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
-> > index 1ddb6839a8fbe..ba90815362120 100644
-> > --- a/net/vmw_vsock/virtio_transport.c
-> > +++ b/net/vmw_vsock/virtio_transport.c
-> > @@ -150,7 +150,9 @@ static int virtio_transport_send_skb(struct sk_buff *skb, struct virtqueue *vq,
-> >  	if (ret < 0)
-> >  		return ret;
-> >  
-> > -	virtio_transport_deliver_tap_pkt(skb, NULL);
-> > +	rcu_read_lock();
-> > +	virtio_transport_deliver_tap_pkt(skb, vsock_g2h_net_rcu());
-> > +	rcu_read_unlock();
-> >  	return 0;
-> >  }
-> 
-> [Severity: Medium]
-> 
-> This takes the tap netns for a TX packet from the netns the device is
-> assigned to when the skb is added to the vq. It does not use the netns
-> that produced the skb. Can this deliver one namespace's packets to
-> another namespace's vsockmon taps?
-> 
-> virtio_transport_send_pkt() ignores its net argument and may defer the
-> skb to vsock->send_pkt_queue. Suppose a socket in netns A queues skbs
-> there, for example because the TX vq is full or tx_lock is contended.
-> VSOCK_CMD_DEV_NETNS_SET then moves the device to local-mode netns B, and
-> vsock_g2h_net_assign() does not purge the queue. Later:
-> 
-> virtio_transport_send_pkt_work()
->   virtio_transport_send_skb()
->     virtio_transport_deliver_tap_pkt(skb, B)
->       __vsock_deliver_tap()
->         if (!vsock_net_check_mode(dev_net(tmp->dev), net))
->             continue;
-> 
-> B is in local mode, so this matches only B's own vsockmon devices. B's
-> taps then get clones of A's packets, payload included. Before this
-> patch the TX tap call passed NULL, so a local-mode netns never saw this
-> traffic.
-> 
-> Anyone with CAP_NET_ADMIN over B, such as container root in its own user
-> ns, could create a vsockmon device in B ahead of time.
-> 
-> Could the tap netns come from sock_net(skb->sk) when skb->sk is set? Or
-> could the in-flight packets of the reset sockets be purged or filtered
-> on assign?
+On Wed, Dec 16, 2026, Jeff Layton wrote:
+> diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+> index 45c105a1fd2b..fd00f6bb3edc 100644
+> --- a/fs/nfsd/nfs4state.c
+> +++ b/fs/nfsd/nfs4state.c
 
-Yes, will do the fallback (mentioned in other thread).
+> + * For open and lock stateids, freeze protection is taken under st_mutex.
+> + * OPEN takes sb_writers under st_mutex to truncate, so taking them in
+> + * the other order could deadlock against a pending freeze.
+> + */
 
-pw-bot: cr
+I don't see OPEN taking SB_FREEZE_WRITE here, because nfsd_setattr() skips
+fh_want_write() when fh_dentry is already set. The file system might take
+SB_FREEZE_FS, but freeze_super() drains SB_FREEZE_WRITE holders first, so
+is there another path that needs this lock order?
 
-> 
-> [ ... ]
-> 
-> > @@ -587,6 +589,7 @@ static struct virtio_transport virtio_transport = {
-> >  		.seqpacket_has_data       = virtio_transport_seqpacket_has_data,
-> >  
-> >  		.msgzerocopy_allow        = virtio_transport_msgzerocopy_allow,
-> > +		.netns_assign_allow       = true,
-> 
-> [Severity: Medium]
-> 
-> With this set, VSOCK_CMD_DEV_NETNS_SET can move the device into a
-> local-mode netns. vsock_g2h_net_assign() then sweeps the connected
-> sockets with vsock_g2h_reset_unreachable_sk(). Is the host peer of those
-> connections ever told they were reset?
-> 
-> The sweep changes only local state:
-> 
-> net/vmw_vsock/af_vsock.c:vsock_g2h_reset_unreachable_sk() {
->     ...
-> 	sk->sk_state = TCP_CLOSE;
-> 	sk->sk_err = ECONNRESET;
-> 	sk_error_report(sk);
-> }
-> 
-> When the guest application later closes the socket,
-> virtio_transport_release()->virtio_transport_close() returns early for
-> TCP_CLOSE:
-> 
-> 	if (!(sk->sk_state == TCP_ESTABLISHED ||
-> 	      sk->sk_state == TCP_CLOSING))
-> 		return true;
-> 
-> So neither a SHUTDOWN nor a RST goes out. The new check in
-> virtio_transport_send_pkt_info() also returns -ENETUNREACH for anything
-> else the socket tries to send, including virtio_transport_reset().
-> 
-> The host side stays ESTABLISHED. It only finds out if it sends on that
-> tuple, because then virtio_transport_reset_no_sock() replies with a RST.
-> A host application that only reads, such as a server blocked in recv()
-> or poll() waiting for the guest's next request, would wait forever and
-> keep the connection open.
-> 
-> The v3 changelog says the sweep RST was dropped on purpose. Still, the
-> device keeps working after the move, unlike a real unplug. This patch
-> also sends a RST to the host when it aborts a handshake in
-> virtio_transport_recv_listen() and virtio_transport_recv_connecting().
-> 
-> Should the sweep also tell the host about the established connections it
-> drops?
+Below items are reported by Sashiko and confirmed by other agents:
 
-No. Discussed ad nauseam in previous versions.
 
-> 
-> [ ... ]
-> 
-> > diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-> > index 027fe41c676aa..c8049dd80cbcd 100644
-> > --- a/net/vmw_vsock/virtio_transport_common.c
-> > +++ b/net/vmw_vsock/virtio_transport_common.c
-> 
-> [ ... ]
-> 
-> > @@ -317,6 +320,9 @@ static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
-> >  	if (unlikely(!t_ops))
-> >  		return -EFAULT;
-> >  
-> > +	if (!vsock_g2h_reachable_sk(vsk))
-> > +		return -ENETUNREACH;
-> > +
-> 
-> [Severity: Medium]
-> 
-> The commit message says this check stops sockets reset by an assign
-> from sending. Is one lockless check before the send loop enough to keep
-> data from the old netns off the device?
-> 
-> The check runs once, before the per-skb loop that calls
-> t_ops->send_pkt(). Take a sender in global netns A that holds
-> lock_sock:
-> 
-> CPU1 (sender in A)               CPU2 (assign to local netns B)
-> virtio_transport_send_pkt_info()
->   vsock_g2h_reachable_sk() true
->                                  vsock_g2h_net_assign()
->                                    vsock_g2h_net_swap()
->                                    vsock_for_each_connected_socket(
->                                      vsock_g2h_reset_unreachable_sk)
->   do {
->     virtio_transport_alloc_skb()
->     t_ops->send_pkt()
->   } while (rest_len);
-> 
-> The sweep does not take lock_sock, and nothing waits for a grace period
-> between the swap and the sweep. The remaining iterations keep sending.
-> virtio_transport_send_pkt() checks only the_virtio_vsock and the
-> destination CID before it queues the skb.
-> 
-> There is a second case. skbs from A that are already on
-> vsock->send_pkt_queue at assign time (for example, TX vq full) are
-> drained later by virtio_transport_send_pkt_work(), with no reachability
-> filter. The assign path does not call virtio_transport_purge_skbs() or
-> cancel_pkt for the sockets it resets.
-> 
-> The sweep sends no RST, so the host still treats these connections as
-> live and accepts the data. Data from A keeps reaching a device that
-> local-mode netns B now owns.
-> 
-> The unplug path is stricter. virtio_vsock_remove() clears
-> the_virtio_vsock and calls synchronize_rcu() before teardown, and
-> send_pkt() checks the_virtio_vsock for every skb.
-> 
-> Does the assign path need a similar step, along with purging the queued
-> skbs of the sockets it resets?
-> 
-> [ ... ]
+> +static int revoke_one_stid(struct nfsd_net *nn, struct nfs4_client *clp,
+> +			   struct nfs4_stid *stid, struct super_block *sb)
+>  {
+>  	struct nfs4_ol_stateid *stp;
+>  	struct nfs4_delegation *dp;
+> +	int ret = 0;
+>
+>  	switch (stid->sc_type) {
+>  	case SC_TYPE_OPEN:
+>  		stp = openlockstateid(stid);
+>  		mutex_lock_nested(&stp->st_mutex, OPEN_STATEID_MUTEX);
+> -		revoke_ol_stid(clp, stp);
+> +		if (sb_start_write_trylock(sb)) {
+> +			revoke_ol_stid(clp, stp);
+> +			sb_end_write(sb);
+> +		} else {
+> +			ret = -EBUSY;
+> +		}
+>  		mutex_unlock(&stp->st_mutex);
+>  		break;
 
-No, the skb was enqueued at a time when the socket had device access, so
-this completely fine. Perhaps the commit msg could more carefully
-explain that the reset prevents the socket from enqueuing *more* pkts.
+Sashiko reports that a freeze starting after the up-front check can still
+block the walkers under nfsd_mutex, either on an st_mutex held by a
+truncating OPEN or in the walker's own nfs4_put_stid() when that put is the
+last one after a racing CLOSE. If the lock order above isn't needed, maybe
+each walker could take freeze protection before revoke_one_stid() and drop
+it after nfs4_put_stid().
 
-Best,
-Bobby
+
+>  	case SC_TYPE_DELEG:
+> +		if (!sb_start_write_trylock(sb))
+> +			return -EBUSY;
+
+Sashiko also reports that nfsd4_finalize_deleg_timestamps() does a second,
+nested file_start_write_trylock(), which fails if a freeze becomes pending
+after this one succeeds. FMODE_NOCMTIME is already clear by then, so the
+timestamps are lost.
+
+
+> diff --git a/fs/nfsd/nfsctl.c b/fs/nfsd/nfsctl.c
+> index 5d17b335f2ed..b3401a54b67e 100644
+> --- a/fs/nfsd/nfsctl.c
+> +++ b/fs/nfsd/nfsctl.c
+
+> +static bool nfsd_unlock_sb_frozen(struct super_block *sb)
+> +{
+> +	if (!sb_start_write_trylock(sb))
+> +		return true;
+> +	sb_end_write(sb);
+> +	return false;
+> +}
+
+Sashiko reports that nfsd4_cancel_copy_by_sb() can still block in
+kthread_stop() under nfsd_mutex, either when a freeze starts after this
+check or when an async COPY reads from this file system and writes to a
+different, frozen one. The cancel path could check both the source and
+destination superblocks of each matching COPY, under nfsd_mutex, before
+stopping the COPY.
+
+
+-- 
+Chuck Lever
