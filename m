@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797464423;
-	b=HnopR8gLCAqgW+ZENYFuNYbtk+TFyguI8KPnOalJTikFl0iEsmIK58MkVj1GW7Yk/d/6
-	 gR7a7s4ApeCub9qoawzaFy2L33P1ajDz0IzUMu/O9tj/Ah6IlZr+dsZTqCz5XwLGFLErh
-	 c9xfFjKyA4YeXaUUwWqNP6oU3Jmdv+ba4sD4c+xVHkOQh9/tEST8vsx9SptmDEbVKATt4
-	 HtXztBiombosoEiBB/4lWqAJUwD8hNWjoI47m6lAcwFICI+cqNn+b74sP+H0aDN34At+Z
-	 SsihcJf3FSabb2mo10KEgvJqzj4XQe1xaUzzzBtTvoO9KcYaQIWuNF/C4Dd4X4r+CAQ==
+	t=1797464427;
+	b=VcnN8IcrJVb2ScQKWZkWsXuyydnuoP5LqdbZhoNQ/yIMpH0RXr2T2biChm1VJXuOYiJH
+	 LsEYzJEGKYLcd5rWS0AxUSIa3/y8VztfZA5rZnWYFM8MQSqPTICPVK3e/GTn8UJGNLTIW
+	 fwHGKPA6bkGTyRK5K8IrgH/RI7m9k50+J7Meq08rEoGYZ0qvEgVBWlRWE/DfOaxfD4M5+
+	 ZrS/78sengIMNqQxEwmk8AldHqWQgxR3zLniZZ8nr9oYENtR9kEdeAOw23Own2IYazbhE
+	 8PXxq99utIUjbH3m89ONQxno+o0lyvkZ3g+i8PZrfiyp5uuFhifp1ILSZ6MNKtnwivA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797464423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797464427;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3OfqaH4IrYyoXAyXqvNgdN69RyQzv6ucZ92p9P7euI4=;
-	b=Ze+pa0IyDBluB0Wyw1oto24h3jfR3BHDI+07w9GmNZs+Hy6SGghLkH4b7FG7Bgw5v9Nr
-	 VvoDm8O5zs1y7tobktAEmDrYii0Mmczts2GHCy2AATqgUwKqEi1z7eOgIyTDDZFdDmzi2
-	 G2fwF7x2hqdqndwHKwF+elda6iZiH8Oldrq/KyeZvqSVLFWWlu0mt5oHxzjehyiOdKo3g
-	 ThED/Y2TqMmkaQDay7TqgpqIX4TaNJfs8FnCl83j4tJuOEf9f/X/R08mjy0EA1+bFhvjS
-	 Z5GWSj2+3YvrZzCKNCOkRDHlSUQnuX95+9mHWKsxRW5ndaSpNnc1r0w1qw/rUqHVPFw==
+	bh=RiXHNZrCbFJ/aoJtY1C2ZZRZ/Tk2W3+6hbi7gtdkPKQ=;
+	b=SYlfpl6afKtLYO9mwhawpywMBkzHBp84zE8YKtAwVqK5OPkrlGdJanAKaeAo3JehGay3
+	 CjrJkMtVttX/yBuHxjzGQt/rqAw47EJ8QaAZNqnpO2BB3tAhbxuwUI3+qZsjs1nbuioSu
+	 mglgGFZwG45zRtd3IUTiosrpw6YeVJ8QybOkgMKV6xmD5AcVeQ3SYyYf6GBbZ5Gtk6dVM
+	 Jjotrr0YaGe/O/hnm183VJq6fF7/E1SbG3ncEe5DVZgXCOuDCQBKJgF+C0MZSq1IB7xAC
+	 ZX/X9JdCct3hpVZYfowawt+3kZ0R/wm2lEpN78Z+BiHtjDFMhfCZOh5WUd+Xr2xc5Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cloudflare.com;
 	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b="G+LQ58m/";
-	arc=none smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=NgZF5nTG;
+	arc=none smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2848F606A322
-	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 23:40:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2848F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B84F606A32F
+	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 23:40:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B84F606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=G+LQ58m/
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so130854a12.1
-        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 15:40:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=NgZF5nTG
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so130904a12.1
+        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 15:40:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1797464421; x=1798069221; darn=vger.kernel.org;
+        d=cloudflare.com; s=google09082023; t=1797464425; x=1798069225; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3OfqaH4IrYyoXAyXqvNgdN69RyQzv6ucZ92p9P7euI4=;
-        b=G+LQ58m/bpdbdCC65MS7bm58RRN+rtpI5h9vntmarB5ejCx62SrJOuDabCqkgDggke
-         v1KJij3fcZCrGmKn9fDEwRWGW0WBhfyBNDNAAzqw5Dg3eVDmxH4A2gO0jL8rhDjyec9N
-         zo6x8GGhNMlim6KZicpS+oMZywdxLbHiGSgqHPVOpKUkjJ7C07lJVtlNBoVJEmLZxoqT
-         TvysylxNc/DFr7i73eAGBDibsesu8CtO83kJLgDe2FgQiOyNcoW0p93z0a21+5Sbh3ol
-         q+A+ZfDsHVUmsrMOYk6hJOJ10ooJb7ER52DS1PZERBFL2A1nV2uQMFZQU7kYnyLkcsHI
-         Ji7w==
+        bh=RiXHNZrCbFJ/aoJtY1C2ZZRZ/Tk2W3+6hbi7gtdkPKQ=;
+        b=NgZF5nTGdz1nedWTr0qqeXaJ33Tey5rs1plK75836KjwgUoZGSqskK5FYaQcWLmd3M
+         Qzx7RPV77TpENxyIAp1WmcdJJWDZIkzGZYVdPjmmURyzt7UCNPBt1X7TDA98OmLjXhN5
+         JTfpmBsvJ6H2T+VTEyFd2x6dJK16FY2tVKm8LbGkJIOyneh0TWhpF5YjVh0cBic4pLUu
+         ab9aMGnvaFCglPcnOvoeroxHgjIrPdII7Eafzj3aNpxdh46DIVEf57YptWu/ltv9KXiq
+         bYfjiJE7xCqA4BXs5BiDW3lH1B89ofXg8MDz2zZmEhhiIVkoJbVa2cg6IMT929+Xqzfw
+         Qadw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797464421; x=1798069221;
+        d=1e100.net; s=20260707; t=1797464425; x=1798069225;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3OfqaH4IrYyoXAyXqvNgdN69RyQzv6ucZ92p9P7euI4=;
-        b=CwobgWaKmeyHgSU1MVumttOlX9hy3o1iNr063EDXc42/Se0Z0lJ/LFp8JX0wJbg/11
-         4J4Ksa4eRlnOqFG3CIFesVyikL4WIHniac2HNnCO5lexKHVYb9Vv/VzwvEFGgypZl8Gi
-         ut/lW3KoKNxbw/WvqO3Vpm2KDKcHGY1KIybc/QekiSeXCNERnXPOtY8j+XjofoAGajS7
-         aV/cbjTt3J4c0riI6Nj9J2oaqZxER4l98+xHBEkem6PjanOg7F+9hWxeDxmFge5F2wx2
-         2zIUBL48C65LLP5QeMcrSdgmLfecIh16EoeGTSKrz1shq5z+zHm7O5kZ6zVqxBG2h8DZ
-         XPVw==
-X-Forwarded-Encrypted: i=1; AL+hErF+DQUqDHgpwt6VhhX1h30PD4OI065vZIbB/ECtjy2tThRkIkikeKSz2jDncTcbkyiX6wlYXZ8aEH6GyWzJ9So=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHn2ir7+fYo0n8EWc0ZbOI+itiI59kzijMvRqbkt/QCm3zCyxDF
-	RqPdb2wYAk9voIrjhfhdBjDY59GEgcrKd/IHAB+mgGWi1H9a0sqLWm+AFVuQzlyW+uE=
-X-Gm-Gg: AZFdTZd11hoTr6NbPK6WezkutyaN/F4neXjTe7eKySXHl4C1DKHZquzWrsJbDIG9xPZ
-	2RWeMwv+6yiWaEbFdP4hwV+5SOYc+EUBo0sSKN4KESY7LJ+491oArvj55FIDIgYzRBcoBykvtSV
-	L835/SYsxXSmb2DSjSCDTg5rTCCLLAwNwawKmcPmZlzjtn6QXeE3FDT4grb9AmKSfcj6fzX18nZ
-	blGrBBfTOWGBz12EfIJfBFpYfrRjSkLTthL5ioszLIg1HZeSxoAjnDSpu5ejscc0xA7lWoFH08F
-	TW2Y+Z2k62K5ruAU8Q5ywGwnQ+WSnodju5sUXJ4rbGQxnGir/MNjjweMSTrhmOCyND4keAvDdiZ
-	SDyuT00xflG9izSlOZfbrofUPa/2NgkNEzmZzlXCzfQQHcAPuRG4+Ho5zB7uwmyFk0M32MWgvuq
-	M3IbaF1Ef15MMGTTlWVVCRVuHSxwx3ZdyixzsEqtJnoxUEV3qQ3B/MuYT1gsBBPfjQMCUoNdK6o
-	SV4yMVg8619hNPjZUvRBGl8MqbocNCiS1DKAvmdwnZZyUyjJsG9qykqlRrRP+V4ZaDeLQ4qfFTW
-	54lVnUCHv+hwwlzEOYE5r81gYdqeCLKDB4VpuuAbxNIKk+bfSpOxs9+Li/I+tvpv26xi876DeRr
-	1zRm0rUrzgEJU6w==
-X-Received: by 2002:a05:6402:e05:b0:6b7:bffa:6f24 with SMTP id 4fb4d7f45d1cf-6cb2ed4518bmr80331a12.0.1797464421606;
-        Wed, 16 Dec 2026 15:40:21 -0800 (PST)
+        bh=RiXHNZrCbFJ/aoJtY1C2ZZRZ/Tk2W3+6hbi7gtdkPKQ=;
+        b=B8ZcTpQFR6or67HNfe8GeaBvw6Znh0VxqDYPkzGaMAxycisdAh8TNvfKjtOWMzKk13
+         PtuKum1dKJPRgwsls4eZk0sNopqw//RzEs1YeXJ6oEl80DQ65JtJQMjE9zHF5PshJGcx
+         pMzJ3keVJ75hpC8R6vyfKLqFboOtKoXcfVgIweekBbX7LoHq/aoHAU55VFvEEwxZOQqP
+         JQj3FhmXwt7omDVJh7ol8BuYUvj0LVfUrkDittqoAoujVDIkZxgLBJCdndQuozMGvTjr
+         3rbZozsluT2hq85xFl07N+LrVywJiDlTudC3NgKwy/Dn5FdvBETNer1Ni0F4zjyiyAa6
+         paUA==
+X-Forwarded-Encrypted: i=1; AL+hErFXqOMXu2uPBD6tfZ4w3+D2GPBMSQMeb6Xfbbo7EdQSVNpwjAY03a3I3TCdA5XpcFg94Qd7lELOa1W/yCAdCQ0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbjWq6zVRdAWSQzhQq8jbktNMb0C6Sznbp7XE+OfItIrsJd13i
+	PZktEbGSRUeALosyp2nWS2IFct6ZY5SGSSWKg3Kf2kS9ktjlBs2VBohAjo1bJo1Fu+U=
+X-Gm-Gg: AZFdTZcNcGisQ6r8dPWxqooN7OHzOJYb5vAUq6F1KPebXJLhaUb9ijEdC2Wl5ZPK7Ok
+	5QLfTs/AjU/9cvgdXm+ZDCJqNkxyRIn7I2YMgXWgKVaxu050NJJdWllrAD/BR/jdnX0Nq73HFYM
+	TlWrg4q3d7O0cvzHJItzfqWpKlfs5BfTh6gfeO2cy43j342FL6uVfTrUuIMTsvrHiNBrf50pAdS
+	4zsh0+J6LfbyGvq31QqSi8aF86xpWX7vwH9XxjcmKDkVUrhHOoVYp75zyv5GvofbLbspzZ5la+V
+	pVP87WUZHyETIoXRaXyvuBIAMtn3jfg/Gb7lzMgtcUUttJxUHdipL8bzr/o95KZm6EUMNCHse9k
+	eJfvVJ19kPD6okwJMss7C7YEC5CE1UPqIFrqf7JyoSGQpbLsSzlpF73FJenhZC2BqhbWivou0G/
+	s2yrkmOiCRLP77iAPrlj2J0RFRZW4Bzuol4doxOavNgp2sfNzf8nwJieiwWnHfuLVUdU/2wYo+f
+	oEVFyTuO4k7S+1ink156XKMxw8TF0m4jO0jOeIOLK6Xsuh++GNJQ0LKYmQDbVrZ0GxaNsN+Vkdd
+	aE+KgFN7XHUXItmM/JnENt2iV6YyDgJkVFz2QSQJQXcb8WPuEzMhTrSokdroKHDaxDHw
+X-Received: by 2002:a05:6402:11ce:b0:6c3:ad9d:f3d4 with SMTP id 4fb4d7f45d1cf-6cb36247d0cmr55800a12.44.1797464425603;
+        Wed, 16 Dec 2026 15:40:25 -0800 (PST)
 Received: from L9JK9NPFH9 ([2a09:bac6:37ad:1e5a::306:a])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b28675sm2215923a12.20.2026.12.16.15.40.17
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b28675sm2215923a12.20.2026.12.16.15.40.21
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 15:40:20 -0800 (PST)
+        Wed, 16 Dec 2026 15:40:24 -0800 (PST)
 From: Tianyi Gao <tianyi@cloudflare.com>
 To: netdev@vger.kernel.org,
 	Jakub Kicinski <kuba@kernel.org>,
@@ -106,9 +105,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	kernel-team@cloudflare.com,
 	Tianyi Gao <tianyi.gao@linux.dev>,
 	Tianyi Gao <tianyi@cloudflare.com>
-Subject: [RFC PATCH net-next 2/4] veth: move the xdp_buff setup out of veth_convert_skb_to_xdp_buff()
-Date: Wed, 16 Dec 2026 23:40:06 +0000
-Message-ID: <fe16e98705ec67357d78bc8ad1314b39fac5db23.1797463846.git.tianyi@cloudflare.com>
+Subject: [RFC PATCH net-next 3/4] veth: copy a kmalloced head only for XDP_TX and XDP_REDIRECT
+Date: Wed, 16 Dec 2026 23:40:07 +0000
+Message-ID: <40121d1897f2d213b3b88f650f30430bb243b107.1797463846.git.tianyi@cloudflare.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1797463846.git.tianyi@cloudflare.com>
 References: <cover.1797463846.git.tianyi@cloudflare.com>
@@ -123,77 +122,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-veth_convert_skb_to_xdp_buff() copies the skb if needed, then sets up
-the xdp_buff from it. A following patch also needs the second step for
-a copy made after the XDP program runs. Move it into a helper,
-veth_xdp_init_buff().
+Native XDP on veth copies every locally generated skb into the
+page_pool before the program runs. veth_convert_skb_to_xdp_buff()
+copies an skb when skb_head_is_locked() is true, and this is true for
+every kmalloced head. The copy happens even when the skb already has
+XDP_PACKET_HEADROOM of headroom and the program returns XDP_PASS or
+XDP_DROP.
 
-No functional change.
+Only XDP_TX and XDP_REDIRECT need the head in a page. They send the
+buffer as an xdp_frame after the skb is freed, so veth_xdp_get() takes
+a page reference on the head (see commit 7c10131803e4 ("veth: Fix use
+after free in XDP_REDIRECT")). XDP_PASS passes the skb up the stack
+and XDP_DROP frees it. Generic XDP also runs programs on a kmalloced
+head.
+
+Copy a kmalloced head after the program instead, and only for XDP_TX and
+XDP_REDIRECT. Before the program, copy only a cloned skb. The copy
+starts from the xdp_buff, so it keeps the changes of the program,
+including the metadata, and the headroom that the program left. If the
+copy fails, veth drops the packet and counts it in rx_drops.
+
+The copy must fit in one page, so that it stays linear for a program
+without frags support. The program therefore gets XDP_PACKET_HEADROOM
+of headroom and a frame of at most PAGE_SIZE, as after a page_pool
+copy. A kmalloced head that does not fit in a page is still copied
+before the program runs.
+
+This also changes how GRO merges skbs after XDP_PASS. The copy used to
+give each skb a page frag head, and skb_gro_receive() added that head
+as a frag. Without the copy, skb_gro_receive() puts a kmalloced head on
+the frag_list, as it does when no program is attached.
 
 Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
 ---
- drivers/net/veth.c | 35 +++++++++++++++++++++--------------
- 1 file changed, 21 insertions(+), 14 deletions(-)
+ drivers/net/veth.c | 46 +++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 43 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index 601019ea1e82..62dedac69d8c 100644
+index 62dedac69d8c..742c8de4f537 100644
 --- a/drivers/net/veth.c
 +++ b/drivers/net/veth.c
-@@ -780,26 +780,15 @@ static void veth_xdp_get(struct xdp_buff *xdp)
- 		netmem_inc_ref(skb_frag_netmem(&sinfo->frags[i]));
- }
- 
--static int veth_convert_skb_to_xdp_buff(struct veth_rq *rq,
--					struct xdp_buff *xdp,
--					struct sk_buff **pskb)
-+static void veth_xdp_init_buff(struct xdp_buff *xdp,
-+			       struct xdp_rxq_info *rxq, struct sk_buff *skb)
+@@ -783,13 +783,22 @@ static void veth_xdp_get(struct xdp_buff *xdp)
+ static void veth_xdp_init_buff(struct xdp_buff *xdp,
+ 			       struct xdp_rxq_info *rxq, struct sk_buff *skb)
  {
--	struct sk_buff *skb = *pskb;
++	u32 headroom = skb_headroom(skb);
  	u32 frame_sz;
  
--	if (skb_shared(skb) || skb_head_is_locked(skb) ||
--	    skb_is_nonlinear(skb) ||
--	    skb_headroom(skb) < XDP_PACKET_HEADROOM) {
--		if (skb_pp_cow_data(rq->page_pool, pskb, XDP_PACKET_HEADROOM))
--			goto drop;
--
--		skb = *pskb;
--	}
--
  	/* SKB "head" area always have tailroom for skb_shared_info */
  	frame_sz = skb_end_pointer(skb) - skb->head;
  	frame_sz += SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
--	xdp_init_buff(xdp, frame_sz, &rq->xdp_rxq);
-+	xdp_init_buff(xdp, frame_sz, rxq);
- 	xdp_prepare_buff(xdp, skb->head, skb_headroom(skb),
++	/* A kmalloced head gets the headroom and at most the size of a
++	 * page_pool copy, so that veth_xdp_copy_head() keeps it linear.
++	 */
++	if (!skb->head_frag) {
++		frame_sz = min_t(u32, frame_sz - headroom + XDP_PACKET_HEADROOM,
++				 PAGE_SIZE);
++		headroom = XDP_PACKET_HEADROOM;
++	}
+ 	xdp_init_buff(xdp, frame_sz, rxq);
+-	xdp_prepare_buff(xdp, skb->head, skb_headroom(skb),
++	xdp_prepare_buff(xdp, skb->data - headroom, headroom,
  			 skb_headlen(skb), true);
  
-@@ -809,6 +798,24 @@ static int veth_convert_skb_to_xdp_buff(struct veth_rq *rq,
- 	} else {
- 		xdp_buff_clear_frags_flag(xdp);
- 	}
-+}
-+
-+static int veth_convert_skb_to_xdp_buff(struct veth_rq *rq,
-+					struct xdp_buff *xdp,
-+					struct sk_buff **pskb)
+ 	if (skb_shinfo(skb)->nr_frags) {
+@@ -806,9 +815,11 @@ static int veth_convert_skb_to_xdp_buff(struct veth_rq *rq,
+ {
+ 	struct sk_buff *skb = *pskb;
+ 
+-	if (skb_shared(skb) || skb_head_is_locked(skb) ||
++	if (skb_shared(skb) || skb_cloned(skb) ||
+ 	    skb_is_nonlinear(skb) ||
+-	    skb_headroom(skb) < XDP_PACKET_HEADROOM) {
++	    skb_headroom(skb) < XDP_PACKET_HEADROOM ||
++	    (!skb->head_frag && skb_headlen(skb) >
++	     SKB_WITH_OVERHEAD(PAGE_SIZE - XDP_PACKET_HEADROOM))) {
+ 		if (skb_pp_cow_data(rq->page_pool, pskb, XDP_PACKET_HEADROOM))
+ 			goto drop;
+ 
+@@ -826,6 +837,29 @@ static int veth_convert_skb_to_xdp_buff(struct veth_rq *rq,
+ 	return -ENOMEM;
+ }
+ 
++/* An xdp_frame holds a page reference on the head, so copy a kmalloced
++ * head into the page_pool, with the changes made by the program.
++ */
++static int veth_xdp_copy_head(struct veth_rq *rq, struct xdp_buff *xdp,
++			      struct sk_buff **pskb)
 +{
++	u32 headroom = xdp->data_meta - xdp->data_hard_start;
++	u32 metalen = xdp->data - xdp->data_meta;
 +	struct sk_buff *skb = *pskb;
 +
-+	if (skb_shared(skb) || skb_head_is_locked(skb) ||
-+	    skb_is_nonlinear(skb) ||
-+	    skb_headroom(skb) < XDP_PACKET_HEADROOM) {
-+		if (skb_pp_cow_data(rq->page_pool, pskb, XDP_PACKET_HEADROOM))
-+			goto drop;
++	/* skb->data_len is 0, see veth_convert_skb_to_xdp_buff() */
++	skb->data = xdp->data_meta;
++	skb->len = xdp->data_end - xdp->data_meta;
++	skb_set_tail_pointer(skb, skb->len);
++	if (skb_pp_cow_data(rq->page_pool, pskb, headroom))
++		return -ENOMEM;
 +
-+		skb = *pskb;
++	veth_xdp_init_buff(xdp, xdp->rxq, *pskb);
++	xdp->data += metalen;
++
++	return 0;
++}
++
+ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
+ 					struct sk_buff *skb,
+ 					struct veth_xdp_tx_bq *bq,
+@@ -857,6 +891,12 @@ static struct sk_buff *veth_xdp_rcv_skb(struct veth_rq *rq,
+ 
+ 	act = bpf_prog_run_xdp(xdp_prog, xdp);
+ 
++	if ((act == XDP_TX || act == XDP_REDIRECT) && skb_head_is_locked(skb) &&
++	    veth_xdp_copy_head(rq, xdp, &skb)) {
++		trace_xdp_exception(rq->dev, xdp_prog, act);
++		goto drop;
 +	}
 +
-+	veth_xdp_init_buff(xdp, &rq->xdp_rxq, skb);
- 	*pskb = skb;
- 
- 	return 0;
+ 	switch (act) {
+ 	case XDP_PASS:
+ 		break;
 -- 
 2.56.0
 
