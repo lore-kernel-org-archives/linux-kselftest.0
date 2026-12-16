@@ -1,73 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797463199;
-	b=XxBnnqADSBx3Nn3E/8OfoNGb+aBnD6YHzla1JBjUXyVzmvlbQtdk7ezrA1fRSR7QNJo6
-	 Z3+jK1e8PREznekopmGOGoX0N07Rbh4AuiDbMBcF1VggrrO6vgwF6KiqkPOVKgSSc1ii/
-	 TswhdR85iu/e9WXsJs1FmaErnJa+X19zAdI5j55TKsaOOAYdZr81Clhpz1YpvPV53PVdE
-	 vyLiU46Y3YzixRlKm9W14oA9rh4SLzj5l98IZ/Mxr/uWaVPzgqzvQHcg6yM/7eX+uADAQ
-	 xyIg3jeGOVL47ukabBvRKAzcOBqmuZyhUv1kjzg5ZX0viHy4Z4mtU65zPDBPCsVx0lg==
+	t=1797463836;
+	b=re1hDT2KFjHF7EEqKSJJyiKWiX0V0sTcdb/R5yZGFaBrldu4yecKGHCDOip/svjz+hnv
+	 rPdE9Xn49/Bcb748p0RSdgI3WXukFopGJtEe5yvrfNxHkoikeaAYirqZnjREnnlIxrnS2
+	 5qItkyrCcNkor1mqPEoZZBPP0MM3T+eOjAnee0qD8p85JpVoqe1jy1QAC9rQMQYlmKgQR
+	 /AcNDD8Cz1EdsRvOxE8BrzXY3e0HNNlhc4n3zn/4Ff+ymEK63a4XQtO2lkH19GXV1QOWU
+	 TIB48odI54m1JiyLrqqYqxC9r696zH5uLGaISVaTptqsoPMW00A0cOrfcVcclkQtm3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797463199;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=UBxgAINvodaSpxj6G933T3h/nb85K74aQ4hlNZ7RdNE=;
-	b=vpp55bV5NuvMPuNwAtKZJS3iQD5ef45n0/TVvmSHY/p1VLzymvUAy0bIs9y2CIeoXmxp
-	 lqqVxegBm/DzjQC4uqZwXB/twiE+kBqYsZAKE6kBB04Yi4N4quWAgQa/5z7NpAMzXA6wg
-	 20a7x+1HMHKFD5B1FJOohzgShbiJOWADQZtyghQIcCBc6eChqydfg+0aMdCbgirxbv7iu
-	 9jaWUvqfe6yGKhW88qhZfCNVt+wMDTqBDIG2QDlNpP6TFe1a8tqvXR+q1unUM2mfdrxbB
-	 iG5dM8tZ0GKFHjgIBCwMyJbUvxn+q5nEBOW1MLjfCau56RoFtql0js9mqlgYndGfbzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797463836;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kmrqnzvrGy1kkYWHvmrEndNSe5EwbVpn7tj0Are7IDg=;
+	b=hebCSrGFl2XNtHGatIB2ARfrskLkcWQEJv6ggQzCX+iTNCdAX2XH0KsI0uaUdTPnO7HD
+	 fYlxULXGItqOIB08O0I5+86I0Gy6jI6spS2eOJDnmZGKarEDsyQpm5AlMQW8Q2DXjHqQA
+	 oob8Eme8hGawx3iHbgWl+Wgt1dB2VLJ1rQaP0TRD7JzHugFvZRb8zxSNOA1urNQo1RoHF
+	 SEDNvthtZnbBxs5ZHhSOfloFFoQQkP7DILmimGzEK7k6FCvvA9xwQ80nAcfW3avOzImGf
+	 N7y5MKUSttVmidSpMRh/sMEyep0IsJqHR5M1xRI3hJ45tKU2+DaUvrPk/x6k2iy708g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQvqgcey;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjxsWHrG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0CEB606A31D;
-	Wed, 16 Dec 2026 23:19:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 22B96606A329;
+	Wed, 16 Dec 2026 23:30:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQvqgcey
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AC111F01562;
-	Wed, 16 Dec 2026 23:19:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjxsWHrG
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3C7991F01565;
+	Wed, 16 Dec 2026 23:30:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797463199;
-	bh=UBxgAINvodaSpxj6G933T3h/nb85K74aQ4hlNZ7RdNE=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=AQvqgcey5gxCSyiq7VSi37dMlOJ8AX3TG5+kaHisgCMK8RTtYpfKYNILc/6I+Y9/J
-	 Wq5aiyF3d/U5nvVAeklwuH1DGB/XaI5iTtAdPKaPIKLCWx5O0ZI5poHKyh8W/L/U1P
-	 mNpaDRUvCdWAB8uerw3RXrTyUJzv3bekEtVQYcosT3wsR45JC9LY73trTgBevGGhSn
-	 eUQHq5vbShLVS2Wkas0YzTgYOzolPlzuewEWcMQhLRTr9AupyqaB72b7Q5y4X2F4ZL
-	 ccILdQRG3YlX2ctEPPhmDkD8pHFFpLVHNSne7/kWTelcpZU1ZC+aeCa5tGcmOyGoFx
-	 z9sl/5S5t2xRA==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 88864F40066;
-	Wed, 16 Dec 2026 18:19:58 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 16 Dec 2026 18:19:58 -0500
-X-ME-Sender: <xms:nhwjayJVv8n2At9s9C5_O4t_M3UU1jMNg3B6-K5Akjd-8a1_dr1AZg>
-    <xme:nhwja0-f2p99VKhAPStXTRcDlaC1Tzm28GuV1e6enMeOs7Yf_gogPL-GyAWNfGsks
-    0Z1HWNHgpT7RkHVk8D9uSaO-9xCrtnVyYeGpN-vrv3d-MzKh0WG-s5p>
-X-ME-Proxy-Cause: dmFkZTG3fO3Zbg7avX9EWRNGEiAdzqVnpju0s6OyZ96ChC73q5Hqzx/U0H8wz9gWlPnVqh
-    Z+xXb3Mnmnx86CKp0rMKbIB2LOKMQsKdNbMB2lPGChdlPBj+1xuQQGdCxTNCgw7rHXKE77
-    iYqfzFwxkElisGicVLt9IHsQQtyoVqoXp+2xl8gyQXdx2WYmZGdcEIRNqxAbsC8z4HTKBk
-    xizZSCc5h3QJlOypnHvEqP4Ni4Evnp8qRJ9xnfvTFGBbxfLAFk9fTG+Zd/KpdWAQyeEv28
-    38070HUBAttpADsGMhE/xmiPvEPpDi6eVdLkW1paFF97i75D/GcgjmY9qm5Tv7nqrPKsIt
-    XzfvOImoAsbai72WNfzjz+6yV1sNnNDNw74qglNizgPyNFi2Yvoj4WDxcw0o+MbeR+3zaP
-    xvXD2z6k/5yy/pBctroBEdKv5M3FX2FKKL2z2N31XrJhoEIRkEaMw4Oer80hEZYBY/AX7p
-    322j9/jMP/wz5NDWhlXo3SrGsh5iYQAVwAgyRXz0GqTFIkzKqbeCZNww9n7fC6tYVEMU1H
-    SMAgTO5ZwQncDu5blwUkVwdJJmz6sUrkIdsrxInyGCUfe2emJGC/GdKqWSQ8l7NZdXgmhl
-    +4BnGSIVtBVIgiMNcqP7EUsdzcN7WE2qBf10mpaQjxNxGDDFOgXaMlmo1RFQ
-X-ME-Proxy: <xmx:nhwja0oNEhX2eDCCZXSO4xIX07oEjM-EkhMBhPViln7PM0EwFkwNbg>
-    <xmx:nhwja3MLpBTdsEQGVCZl02g7moW2K9Rm2W9s75QaXjmGNIdlBbQu7g>
-    <xmx:nhwja9pqzOeYoDGt97WdR8Eb6B0qwZaq_St8kAf2hCIjnXEviBR0PA>
-    <xmx:nhwjaytcdheQiOwjfZqazFBqk-uzqi_XePZSu84H_LqYkomOwxYJEg>
-    <xmx:nhwja0249fGfn1VQTb3wt2AOJNBhnTO1LDjE7FkkQZt3afTrAA2T2Py2>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 5D40B780077; Wed, 16 Dec 2026 18:19:58 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797463835;
+	bh=kmrqnzvrGy1kkYWHvmrEndNSe5EwbVpn7tj0Are7IDg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JjxsWHrG/bSmI1W3yrPco1H7NJ5SFpKnSwcGCTiuolsm9KIA1XHv/S5HvkvgvFTp4
+	 zUBR2kOUMvwPyYBtYzxi+g+5oxoCalXx5ODfwuwGTULo7Fk5l4tfJCGGTdQj0sVyrt
+	 ASTJiDu5bRP6miqnxZr0YgQBZ2CDn6J7MS7WZq4pmvDEuuN190/e4qwOoBOu4ttF+o
+	 IfYW1cmu19vGB76ypPrnAsI92gkFTX3I33jTNVHUwhWmSvIJXG4SC+z/D+p1wxyinO
+	 pKvNLQA8F4O8fk5tdE3CDpLTpGcP32otRZk9IdEwXL0IAIGPiAU27O5FrBydxOWYlP
+	 ij4WwV/iSt2TA==
+Date: Thu, 17 Dec 2026 01:30:32 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v3 00/37] KEYS: trusted: Embedded TPMKey policy
+Message-ID: <ayMfGN4s01V-kPKT@kernel.org>
+References: <20261216210111.2704474-1-jarkko@kernel.org>
+ <ayMH1ijKU4wlibYo@kernel.org>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -77,94 +80,25 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Am5C0mGq5z5Z
-Date: Wed, 16 Dec 2026 18:19:38 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Jeff Layton" <jlayton@kernel.org>
-Cc: NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- "Shuah Khan" <shuah@kernel.org>, linux-nfs@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Message-Id: <5de18284-09fc-46c1-aa6f-af9949bd550b@slotpi15m67>
-In-Reply-To: <20261216-delegts-wt-v1-5-8651807cda2b@kernel.org>
-References: <20261216-delegts-wt-v1-0-8651807cda2b@kernel.org>
- <20261216-delegts-wt-v1-5-8651807cda2b@kernel.org>
-Subject: Re: [PATCH 5/7] nfsd: ignore a stale holder time after the holder's plain time
- set
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayMH1ijKU4wlibYo@kernel.org>
 
-On Wed, Dec 16, 2026, Jeff Layton wrote:
-> @@ -1399,12 +1399,16 @@ nfsd4_deleg_set_times(struct svc_rqst *rqstp, struct svc_fh *fhp,
+On Wed, Dec 16, 2026 at 11:51:22PM +0200, Jarkko Sakkinen wrote:
+> On Wed, Dec 16, 2026 at 11:00:34PM +0200, Jarkko Sakkinen wrote:
+> > [4] tpm2-library and tpm2sh
+> >     https://github.com/jarkkojs/tpm2-library
+>  
+> 1. Corrected Git: https://github.com/puavo-org/tpm2-library
+> 2. tpm2sh: https://crates.io/crates/tpm2sh
+> 3. AppImages for tpm2sh (x86, arm64): https://github.com/puavo-org/tpm2-library/releases/tag/1.4.6
 
-Calling out the following findings, they seem important enough to
-address before I apply the series.
+I'll drop tpm2sh 1.2.7 compatibility hack, and the next version
+will have only single order. I forgot to remove it. I needed
+that for internal needs.
 
+I'll spin off because of this v4, so that we can discuss about
+non-ambiguous spec target (and possibly Sashiko issue free but
+that is not relevant as issues were minor).
 
-> +	/* A time not sent has no bit to drop, and with seq 0 ends no lag */
-> +	iattr.ia_valid = nfsd4_deleg_drop_lagging(dp, inode, iattr.ia_valid,
-> +						  &setattr->sa_deleg_atime,
-> +						  &setattr->sa_deleg_mtime, 0);
-> +	deleg_mtime = iattr.ia_valid & ATTR_MTIME;
->  	if (!iattr.ia_valid)
->  		return nfs_ok;
->
->  	iattr.ia_valid |= ATTR_FORCE;
->  	inode_lock(inode);
-
-Sashiko noticed that this path checks for a lag only before it takes
-inode_lock, so a plain SETATTR on another slot can be applied and
-recorded in between, then overwritten with the stale time.
-nfsd4_deleg_set_times() could repeat the check under inode_lock, as
-cb_getattr_update_times() does.
-
-
-> @@ -1533,6 +1537,8 @@ nfsd4_setattr(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
->  			status = nfserrno(attrs.na_paclerr);
->  		if (status)
->  			goto out;
-> +		nfsd4_deleg_times_set(cstate->clp, &cstate->current_fh,
-> +				      &setattr->sa_iattr);
-
-Sashiko also noticed that nfsd_setattr() releases inode_lock and calls
-commit_metadata() before nfsd4_deleg_times_set() runs, so a CB_GETATTR
-reply processed in that window can overwrite the set, and the lag then
-records the stale time as the set's. Should the set be recorded in the
-same inode_lock section that applies it?
-
-
-> +static bool nfsd4_deleg_time_lags(struct inode *inode,
-> +				  struct nfsd4_deleg_lag *lag,
-> +				  const struct timespec64 *t, u64 seq)
-> +{
-> +	struct timespec64 ts = timestamp_truncate(*t, inode);
-> +	bool later = timespec64_compare(&ts, &lag->set) > 0;
-> +
-> +	if (seq && seq <= lag->cb_seq)
-> +		return later;
-> +	if (lag->active && time_after(jiffies, lag->until))
-> +		WRITE_ONCE(lag->active, false);
-> +	if (!lag->active)
-> +		return false;
-> +	if (later)
-> +		return true;
-> +	if (seq)
-> +		WRITE_ONCE(lag->active, false);
-> +	return false;
-> +}
-
-Sashiko pointed out that a stale holder time earlier than the set is
-still applied: with a grant-time mtime of 100 and a holder mtime of
-110, a CB_GETATTR answered before a plain set to 200 moves mtime back
-to 110. Maybe nfsd4_deleg_time_lags() could drop every answer with
-seq <= lag->cb_seq, and not let a time earlier than the set end the
-lag
-
-Claude noticed that if the delegation holder writes and then does a
-"touch -d" to a time at or before the grant-time mtime,
-nfsd4_finalize_deleg_timestamps() can still replace that time with
-the current time, on DELEGRETURN.
-
-
--- 
-Chuck Lever
+Br, Jarkko
