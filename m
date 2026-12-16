@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417647;
-	b=MTde4LBysagS0GZgI4RzX1keP/rK16lKTbbP7dhuTv9tfhuqOfjAcYHMCaPDHM/Jy+GU
-	 lSeOgpz6N0+xZUqxxAQG94s+iJqtvVjojEbAvfurk8ml1lBcGkf9b4tySULzaKpYCgl4K
-	 rHpEFVWa7uzXM/eKp1FLtyHrf5jOdvVRrjC8oBGUFl7SFvtJhxO7DlACcB2KZnNzsyMJA
-	 TFYuzLOt1qfMllEg8xAa9HIgsQ2XUI9P8p9eVLM08h5RZBT6k6pbZszS39KxtcHtzafyu
-	 omlwUxMITfaC2duhWQtLegpSsZL41bEeVvYVFkFJhEDLDVDHcROyRpG/TvHeGljicIw==
+	t=1797417692;
+	b=Plj6SEWmfIPQ/16wTQpNeLK8OZuKns2JaAvubLcVtSlYYu0+Ct/kw7s5TmEC9hDX+BNf
+	 z3iL6XqFmo1XzEMx600WqhepKTqL3nBNtIDc//5dZIlLcvoeDeC5sDrm2fyXAD984kHYG
+	 u9qXiRoH/GztVd/AUljewAifmTwviMw9yshgV/1DvL8AYU3ycoa2Tm2fWFxhQX4+ZM06X
+	 uaa2cFrt6MT7ZDe5soYQL4tGaaRm6n1jIrKRBkncrnhXHM4M2uw4Vg+TzmLOFTqpzW2ZN
+	 KryGwVieT9Vf4h2hAJZU2o6k8nnSOi2gYZCM2LO/8o7zVtH6hoWpjqPXdW4sXFQsFIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417647;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417692;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=h4Myi4a5Lb69zbrEKTenxohTxBaJNsp/sRlCPR8yRS0=;
-	b=uosQtW43I5rch/rdEsRC64Re6re/FLQ4xqSh+tp2HQtNYPCCofH244XTHoTqbT+U1mlx
-	 B4TYhwp8ooPuqxJ9XSLaWXQDUGWokzEpjIbv6hBJU4sTA5OrVpkSrn4NY7i8drdHAnRl0
-	 hx/YQhjVwX5fIIgaLMiNIl/hx7ryja7xy6/tZp8zzCHOLAXTpnYGkjoZf6DgKqKkc+u1s
-	 4QXRVeyotziHzMN7oA1B/f9nXHl/0izHxuTaFVHSn4ksuAtmVDiyvhndDl9ubMIM5KBkA
-	 1ANMp1XM3oYrdE3Sq7v1tfq8QHKpn5yaSQv2T2MGuC5+/ZFB3iVXFbdMn39qS0aNWog==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fey4hbiFG80Db+qZddliCQCL415HFTDptrK4sqNYpVE=;
+	b=DoYQN4x4fIYXMreKKb5zTGpWJv73A4wDl0lXBEkRL14JqOfBXuQRHfnqFEbuCeUemP+D
+	 ZiZHNnnSRvM8EOtgxpZhpB1ICAyJlwMd+DkpR4/bd/m+FDLeGa/VTec1AhKw5xCfjCocE
+	 VLeBJec4P7EavfxyYNWBUyVyPMOpIsI+snRV2kTClh/CGr7u/oQvXraCiQNRx8LCP/tQs
+	 trXXmPHiSCkd5vzuBMGWMxVcAr5hDLDmFJy0/hkRfCxWEyTtst6P5TvFr1S9YLmMrjyPe
+	 tzAQLWo6VQwVPxTPCyw1bj12HCdf8FmcKOpSzZQYdRK0rzpqoLHhE2mQLL7RtejT4dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hteEBqHJ;
-	arc=none smtp.remote-ip=209.85.219.42
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZYVTcWzu;
+	arc=none smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1A2606A321
-	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 10:40:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B1A2606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 350E7606A320
+	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 10:41:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 350E7606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hteEBqHJ
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-921e7e4b493so19149516d6.1
-        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 02:40:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZYVTcWzu
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-56036ab118dso16918511cf.0
+        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 02:41:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797417646; x=1798022446; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h4Myi4a5Lb69zbrEKTenxohTxBaJNsp/sRlCPR8yRS0=;
-        b=hteEBqHJxTIkTaX45SP+gkIJDRNhmRaqd05vIzPGIfKJL7swbdSX2JZQTloQHB71Eu
-         yt4LvUqMTgJ12csdCemUBA4g/99TxZvAFIsk54LlJDIvAShcuXfRb0Gv4SiUdUdxVC4P
-         8P4N4QpVYklqZeKx27SCfNMsXEfDVhjSEx2QLmNyNSBzKFvdO+ELK8t2WtKZEuRqb4mf
-         +SaNe0Ikhvgvic5OVWLQphYBU6AZkkEochAxaRuiTPppItyHqLvxThWvMmSb9kIpiabo
-         evfribneaYeecDhl4R2LBoBRu2EkQSyT+rimC5Tvea7mWzU8pMK2vBGC8gOYnnsyBKXQ
-         9ojQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797417646; x=1798022446;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797417691; x=1798022491; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=h4Myi4a5Lb69zbrEKTenxohTxBaJNsp/sRlCPR8yRS0=;
-        b=1Usf0FKKDlPe7UlKJ5jXeecvZb69lSBYBw4laZhAXeV+sfeEW+shD2KWTtA1BdyAvL
-         SGD1C7t4nptEqgs3iN/yZ7SlVjumAuG6KD7FOmVQFLAcYt9iG27nIqxHbzbq+OGHJl4F
-         BIGjR8ZQMev0C8p5KimvWm4IUOD7YSP1ODzzahwMXgyvRGmeIZiz5WG0Rr7H/MOh7nci
-         yd0bqK8tbYidEcuMUQ8Q4FtWu1H7yHv5jcWC5VJG883WIr/rWUEJtGoBUy/1NXCh6+51
-         f5Vogzc1y3kui42vEUY4BQ2pciwZhQCzVRwsi0bW/EOD7TREXdUeBo+W2pkXepDI8rBN
-         ZXdQ==
-X-Forwarded-Encrypted: i=1; AL+hErGgZMuwpHljTxHfAwm1oETA5KmDrkr9l3TJqH6ukLpODRJGTsp0ML1kirI329n1hbuCPoouRrrEnyji7HBmS+s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6ZQdkrdFJdeMMi3TkVQQ7iYDjcJ4yJvxWqeQoz1+M2/necU/t
-	0/6IvMYi+ldUapku0X4PGAr2h4nFMpKMaPLL83oo7C4UJ2CNq5C0tIHH
-X-Gm-Gg: AZFdTZcteIQFAMV/uBtkM6AiQ1bxiWZIXiCsOIthrDkjQJ1vqPDsJhkuIhKTsBbVtbN
-	chN9/q/Syl80bHWdlZYjJ9tcgvRZsm0+p6h/BRIig2Bk9J+gvg4uf2QmskKLYfzBjYilujgOkUk
-	MnkNIu7NMl40hT6BQ85W3ZdDRTUQtD0w+tXgNazL2R87EoPutrbigwVglwiRj9GeL3nY6T1s6ZP
-	QTCX6jPPRWLrhZtrzv9eQWryAnwODcO+icz7MwDRKNdZsEGn6rv6NsDkWi9VwopHDE+Bl7V4HvK
-	MIIrUJEjZPdIhdVMDfZoTW/MaiXK1FTTNVTK0GJoPpEOjS5ViFDHghgjr0YMfZB7HQdpXDqM3oK
-	M0PFyc5195k0+pMyEodSURkQQlE7AuQVpmnbJDnaYt0Ymp7E+/ll0fOmRehEM9j2cuxX4HEihEb
-	DaQ4VEimhJuzY1txueN4BZSpvxWnShIFO4o16w040C5AbxVaxXhozsZG0Rpd/jcEcInsz0dHD6A
-	6OdUNrJ2JIZLxgmvBO1Xznu+d0LO0C2nTbGcpkmGww7565Nomzt5ifz4IPPkbS5WMygOlkNelv4
-	+sp8ToSisYt8AiEEHZNL+J4HROEVlCVpb/DUuROxBUGA+cdCTJMJ5LGOSK7S6haYHJEJn58M/sr
-	q0bjQRw==
-X-Received: by 2002:a05:6214:5d8e:b0:924:3054:ed3e with SMTP id 6a1803df08f44-924364cb9b0mr34970426d6.1.1797417646220;
-        Wed, 16 Dec 2026 02:40:46 -0800 (PST)
+        bh=fey4hbiFG80Db+qZddliCQCL415HFTDptrK4sqNYpVE=;
+        b=ZYVTcWzundM79tAjG4jQ8SHhZAllG0nhEPyt2W+F9qcX/fy63I2mgFYuLvIiZOsM67
+         aeHN/bCKHQADYRGQ+qCHqH/Bb3RGAf2gcbDq5Dkya44Q+XIb178IAvRXqfIlsBdM8QFc
+         PpdRjZfhWQSEYhDeDapIEG1V/R/RRg6/llDSS0lfbKl0W5RPCjn2mgOeieNjXvD3Fa92
+         iXvYvLbQ9tU5rgJgab8CRvcJSxPez8Kk2DB/ymfi0lRoyc4wKpHZ0LlnpQVC52xjQLyt
+         bCAd8pjYr9zNlPmPT2qLdG7VmaOi/OLIC1fThqb537vm+uNY8gQ8PqupoCi1Z2iQSAfE
+         PN3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797417691; x=1798022491;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fey4hbiFG80Db+qZddliCQCL415HFTDptrK4sqNYpVE=;
+        b=2kVRyJKaC+cMpMxlgRkD9UVcZyaW6Ex8j3T+MIIFZMM/7WWUQrpD+lhH8Be+SYeK8M
+         W32y73FNs38n/z8yrt9jVZR295KG3w7DTk3bdXZqBSg57/4oDit+nJSRhLqJAskWoi2b
+         jCUtbtnPg1QBX5dNuUzE0ya0c/HfEVuZ7A5K9IEFZ4Pw5quBTxDT0Lyda+L2LGQxYrKS
+         AX1kvpiIcgEr/zXZRSBkB1umyY7QZjV3KEuxy2IZPL9qn01JzJi5yu6CUXkEjeNsEUSA
+         71Y1oWLMu7xoX0VfFk2MIDxQkg8foLSwhWZI178c7Xe3nmKndZedaI1DHPJ2WCoeeVJA
+         jvBQ==
+X-Forwarded-Encrypted: i=1; AL+hErGZ619pEZApPyjOhCz1Ja2wRKphN1zqoSo7ErDehFdA3oQooddD3YYM2SpRF32TJD0NPBvqjFUbcMHqqR7Gw2U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvsA0V20gliokqrF/DrPcOvJ3bnK5LculOHUxZGJ3SkMoDQw23
+	39kVgYqExO+UqY9v4KCFqHlIuBTXhE7/3udeF9+YW3HStmTeq+U/B2ly
+X-Gm-Gg: AZFdTZcl/quaDao2YjlneNdMG24lTh3o1Rb+gXzzm0/TO4acVgxMNUmo3U4ME/wSaiz
+	bcAshMxdjz2CQgXWsa0EMLO6lD60z52+xJrcai9VHhCX0oLhZ1+HIgCJuYV446uL6j85zcl8HJZ
+	Xjhljrmh9kPqn8cBg0ATqFmTQD8OiSxktCgPsm3fMA8kMOLGVfs7KjJvLwsKNv3ipviy9wzFyac
+	Mk2I4SWAeiWSyZIxuJQVxQ/ZgMxnu3Dnj4dXeAPDQIiAq9nGW0pR8zlwGj6f2Qddwa+2L+nqcRI
+	7lYmlmLIv0zHh4/nrq640V0JxodP5cu5UUB9/aRis8RNw+jNmB9zcdTvkS8mqHxd5Or9Xd65V4e
+	qtx1UUOy22tnIHJVIHvsVJthbsG4Ywv6wNRPAbrcdacsHg7inv7wi/qtiJYtLv+8UaZu3pV+32T
+	AbW5llr/UI8IDd3Ygu1gaJjUqj8DI+PimLzlKvBxhVqGTkQKZ8DsP8RMpz9/i+/UpK/ZLBnZsNW
+	Dn1EU7aZyjKGz5OeHXzU4y36Cw5jBIC8TnNWaPOJovDVJ3Hq5rFeadQl67X0TicQaXP3lMXkQ7H
+	PkpnXbJft/dLvslPQUcg/wXa31R9+9NaKJ4/bBEK5SRrUA+pGKPtUvFfxaz0VZo/1B6bz1yrRqu
+	ttIzSLdhrCYeJZ98TtNvbcEcQi3k=
+X-Received: by 2002:a05:622a:1ba3:b0:55b:ccf5:c04e with SMTP id d75a77b69052e-5603fcff512mr24214231cf.6.1797417691097;
+        Wed, 16 Dec 2026 02:41:31 -0800 (PST)
 Received: from houminxi ([61.170.224.199])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d38e0sm15988926d6.15.2026.12.16.02.40.40
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d38e0sm15988926d6.15.2026.12.16.02.41.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:40:45 -0800 (PST)
+        Wed, 16 Dec 2026 02:41:30 -0800 (PST)
 From: Minxi Hou <houminxi@gmail.com>
 To: netdev@vger.kernel.org
 Cc: aconole@ovn.org,
@@ -100,10 +101,12 @@ Cc: aconole@ovn.org,
 	tgraf@suug.ch,
 	willemb@google.com,
 	zoltan.kiss@citrix.com
-Subject: [PATCH net v8 0/3] net: openvswitch: fix a feature leak on a failed change
-Date: Wed, 16 Dec 2026 05:40:10 -0500
-Message-ID: <20261216104013.2701388-1-houminxi@gmail.com>
+Subject: [PATCH net v8 1/3] net: openvswitch: read the datapath features once when sending an upcall
+Date: Wed, 16 Dec 2026 05:40:11 -0500
+Message-ID: <20261216104013.2701388-2-houminxi@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216104013.2701388-1-houminxi@gmail.com>
+References: <20261216104013.2701388-1-houminxi@gmail.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -115,57 +118,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A failed OVS_DP_CMD_SET can change the datapath features even though
-it returns an error. Update the features only after the per-CPU port
-IDs have been set. The first patch fixes a separate issue: an upcall
-must use the same features for zerocopy and padding.
+queue_userspace_packet() decides from OVS_DP_F_UNALIGNED whether to copy
+the packet with skb_zerocopy(), and pad_packet() reads the same field
+again after the copy. A concurrent OVS_DP_CMD_SET can clear the bit
+between the two reads, so padding a nonlinear skb can trip
+SKB_LINEAR_ASSERT. skb_put() asserts that the skb is linear, which can
+oops on certain system configurations such as panic_on_oops being set.
 
-LLM-assisted code inspection identified both issues. The failed SET
-was reproduced on the unfixed kernel. The upcall race was not
-triggered. The OVS selftests passed on the patched kernel, including
-dp_features and dp_features_recirc.
+OVS_DP_CMD_SET needs CAP_NET_ADMIN, which a user namespace that owns a
+network namespace provides, so the window is reachable without
+privileges on the host.
 
+Read the field once and pass that value to pad_packet().
+
+Fixes: aea0bb4f8ee5 ("openvswitch: Pad OVS_PACKET_ATTR_PACKET if linear copy was performed")
+Cc: stable@vger.kernel.org
 Signed-off-by: Minxi Hou <houminxi@gmail.com>
 ---
-v8: https://lore.kernel.org/netdev/20261127173039.ovs-features-v7-1-houminxi@gmail.com/
-- Shorten the comments and commit messages following Aaron Conole's
-  review. Use ovs_fail() for test diagnostics and fold the feature
-  lookup into the check.
+v8: Clarify why zerocopy and padding use the same features (Aaron Conole).
 
-v7: https://lore.kernel.org/netdev/20261124145033.627044-1-houminxi@gmail.com/
-- Clarify the upcall and reference counting comments. Propagate the
-  add-dp exit status in ovs_add_dp().
+ net/openvswitch/datapath.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-v6: https://lore.kernel.org/netdev/20261118065435.2367014-1-houminxi@gmail.com/
-- Split the upcall fix into a separate patch with its own Fixes tag.
-
-v5: https://lore.kernel.org/netdev/20261115163134.3202677-1-houminxi@gmail.com/
-- Use an empty per-cpu-pids attribute to test a rejected SET.
-
-v4: https://lore.kernel.org/netdev/20261110174651.972936-1-houminxi@gmail.com/
-- Report test failures outside the sandbox log.
-
-v3: https://lore.kernel.org/netdev/20261108123424.2825403-1-houminxi@gmail.com/
-- Use one setter for the feature bits and split out the recirc test.
-
-v2: https://lore.kernel.org/netdev/20261107113403.797779-1-houminxi@gmail.com/
-- Skip the recirc check only on EOPNOTSUPP and update the test config.
-
-Minxi Hou (3):
-  net: openvswitch: read the datapath features once when sending an
-    upcall
-  net: openvswitch: do not record user features when the change fails
-  selftests/net/openvswitch: check that a failed set keeps the features
-
- net/openvswitch/datapath.c                    |  63 +++++--
- net/openvswitch/datapath.h                    |   4 +-
- .../testing/selftests/net/openvswitch/config  |   3 +
- .../selftests/net/openvswitch/openvswitch.sh  | 157 ++++++++++++++++++
- .../selftests/net/openvswitch/ovs-dpctl.py    |  67 ++++++++
- 5 files changed, 276 insertions(+), 18 deletions(-)
-
-
-base-commit: 3caa9b7e43fc622e8edefb207a69941472b46570
+diff --git a/net/openvswitch/datapath.c b/net/openvswitch/datapath.c
+index b2a0b09fd4a5..960d97c71fc3 100644
+--- a/net/openvswitch/datapath.c
++++ b/net/openvswitch/datapath.c
+@@ -439,9 +439,9 @@ static size_t upcall_msg_size(const struct dp_upcall_info *upcall_info,
+ 	return size;
+ }
+ 
+-static void pad_packet(struct datapath *dp, struct sk_buff *skb)
++static void pad_packet(struct sk_buff *skb, u32 features)
+ {
+-	if (!(dp->user_features & OVS_DP_F_UNALIGNED)) {
++	if (!(features & OVS_DP_F_UNALIGNED)) {
+ 		size_t plen = NLA_ALIGN(skb->len) - skb->len;
+ 
+ 		if (plen > 0)
+@@ -461,6 +461,7 @@ static int queue_userspace_packet(struct datapath *dp, struct sk_buff *skb,
+ 	size_t msg_size;
+ 	size_t skb_len;
+ 	unsigned int hlen;
++	u32 features;
+ 	int err, dp_ifindex;
+ 	u64 hash;
+ 
+@@ -494,11 +495,16 @@ static int queue_userspace_packet(struct datapath *dp, struct sk_buff *skb,
+ 	    (err = skb_csum_hwoffload_help(skb, 0)))
+ 		goto out;
+ 
++	/* The zerocopy decision below and pad_packet() must see the same
++	 * features to avoid pad_packet() tripping the SKB_LINEAR_ASSERT.
++	 */
++	features = READ_ONCE(dp->user_features);
++
+ 	/* Older versions of OVS user space enforce alignment of the last
+ 	 * Netlink attribute to NLA_ALIGNTO which would require extensive
+ 	 * padding logic. Only perform zerocopy if padding is not required.
+ 	 */
+-	if (dp->user_features & OVS_DP_F_UNALIGNED)
++	if (features & OVS_DP_F_UNALIGNED)
+ 		hlen = min(skb_zerocopy_headlen(skb), cutlen);
+ 	else
+ 		hlen = skb_len;
+@@ -598,7 +604,7 @@ static int queue_userspace_packet(struct datapath *dp, struct sk_buff *skb,
+ 		goto out;
+ 
+ 	/* Pad OVS_PACKET_ATTR_PACKET if linear copy was performed */
+-	pad_packet(dp, user_skb);
++	pad_packet(user_skb, features);
+ 
+ 	((struct nlmsghdr *) user_skb->data)->nlmsg_len = user_skb->len;
+ 
 -- 
 2.56.1
 
