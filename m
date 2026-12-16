@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453601;
-	b=hmGwQmjCTxMRi3njIIaIpmdFK5qa4vGjbGlbgsHm6yugto6tO+iCF0Ef7z9ig6D9hW45
-	 MUCFApOZQ9uRt+IaLd5C+/4GQXxzzySDs0WJXQmb84DfmIBsp+cIe9mp4xNrCKGDxQKmS
-	 2b0mkBwbTRYQmIyhnPvq9IBk5+xS8PyPzypCpX0GWyw7v72szWBrNEHHLAo4XRjN1zHCf
-	 j2EQUk5gyStAhOBBKU1Ybm0oNORsfB0Yh+PvRL2QsDlIstlHdcM0/f9QOh+tpFqL+ONkK
-	 ReosDwFnWcyzNgVOeEA1pljkXTuhU9ub5IQjIlNI2YFkP5febuI8gM/uJDnELtwgARQ==
+	t=1797453603;
+	b=w38TEUbu62WAjyaqThddfQNipT1GPgx+bePlfSfXsxPZdn+9pryl2nUMnejxv4G1uXtQ
+	 KD//OzU+gYuTO+r4+9fJ1oegS/6aP8aDshq4ORFyqOdsFtXc4hOrN9sn2JiiSt+XqXWzh
+	 fZiVhTC5jC3nFijMXxR8+Pzj5XC/0whms+CL2lxrg42Fys7ZdRy2n1fQ/cm/SGDhyHqjI
+	 xsFBph9yL8ZSBgbMLRUpLCmyGpPpWjq5xGI2T9Lb2hbIqdHcM8XhEg4vHGnyBA4DgOJe+
+	 cThMb6wgIgs1wpMhpxG8jMtXvKImlFzMx7Zg6N0jWMCdbs8NvkT2xHegP7QmOlAlg0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453603;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=4tVOJLRLCU1RMfOHiEqz8f92328Wc2unMdxwTQQFdYU=;
-	b=fpOX1DFm54E+ywEZ7cG7KCzGV9aQ01G234G/Cb70iOqk8Vz5AxuziC2kPSFJjAAf4E9I
-	 0MqF4X+kwafRWfCSiXaiEDSw0hcn91+NJ8JVnGuEFht74JCZRTF3YobKiUzLEfUQ13Dqu
-	 sKPPwmnJlRnLHVFfSuQGfFCi/300FvTWFm5Y05zUtoIITyWoHFr86NoXzu+Z6ZHlunKxL
-	 kl3oaYT5elkPGj+na3lXRYAdHT1oDcCtNq8F3d78K9vO7JvxQ0zFljmwvy9XWipHKCKqi
-	 Zr2OKxuaG3ZVyyvD7emaD523Iduq9deEDXwm32EX2ywyQVxfr4Om6qzVAUXsK1i2nSA==
+	bh=6hKYGeBfbTuZHh8n41YUWbmNW5/4LEbinC9PXB86WvM=;
+	b=EoYGAnikU0FkBzud+fLsb/TxuwSxrpS/46EyTT3P+AjrL/NlbwlxWPVaaDuphBe5vWbb
+	 U+LCVQAIHN9iLFVN8Isxvttgw3+V0Yo0UPq/Qst+nGtn3rKGL9S7puzpHQ2fYG7AFliDb
+	 aqE0k/cJGehu44FN+rXs7rjC6z2xGMqgnKKD7vM/ofSKtapumX6CIyzhfbvj093xeuupf
+	 DHHVLT5gRbjeAla97OUesBjj+DG9/vDbdnJEuCmjLotRYsZ3ZF8aIg2RnM96DMyU9p4nu
+	 cAWLhUB50LSJkImZEbQG3Sh/eqnMkgX2yXO2I5IG6ypulGUf/hagkg0joSMO1UuyeFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxdLSh6t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LinBQeeg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD2C2606A6BB;
-	Wed, 16 Dec 2026 20:40:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6151606A31D;
+	Wed, 16 Dec 2026 20:40:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxdLSh6t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59B1B1F00936;
-	Wed, 16 Dec 2026 20:40:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LinBQeeg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 411CE1F01565;
+	Wed, 16 Dec 2026 20:40:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797453601;
-	bh=4tVOJLRLCU1RMfOHiEqz8f92328Wc2unMdxwTQQFdYU=;
+	s=k20260515; t=1797453603;
+	bh=6hKYGeBfbTuZHh8n41YUWbmNW5/4LEbinC9PXB86WvM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dxdLSh6toLvsU0+6xkEM/dhnETqC2/yod7Ktyt9G+laCyJKLDRG4d3SipkTITvg/d
-	 K319psvP0ssi9nJc5henSik3D87RJCxsy+P/OonsUCPb/PbzIwJdp9mPZYUz37mXeW
-	 gewhgWoa/HsN/g5p0tXAQwr6eloR2vbKQv8OTqbYanPCKczVRWCTcd2xseWBRwT/a6
-	 O0ZorGAmec4oRwC/i66XGUKjRcDnBDwCj1oXXvwgl9tMxllvyssZ73GS1JH9KCs0EA
-	 +VvMRK6bT6yvHdzg7FRxEBL72Wa5IEY7vGxI9ZDIuftBD7LHnNq9Nrd/aJV5l3aKI6
-	 CtvTxWdX68aRQ==
-Subject: Re: [PATCH net-next v3 3/4] docs: netconsole: document console_name
+	b=LinBQeegFcwKwnIWnbbCoG4SFa0qpW24noxvoMdH+ZG6SlnqWu4j8z9IQf4zg2DUH
+	 keaqQOFeIkWVem6IkSN/Ltot3tJpqSWaOmNb9gbeXiD4HdfVTIYfQDkLChUb5r6bsV
+	 7C+yn+E4VsYb9keW1BLv1rxeWjjtTiU6mbyN7hkLDzE5DRyTcrkezi9Pb/K9BpQV6e
+	 VgoSZCSXfv4SeT5wYxIRcEGeBX4/IBmkIxvrVu3K9rd4OXEuAecDXr12cz+WucoRLU
+	 /By3WR2xpLjtVMNoYDVuFqlEbzglAAl2wz+aL+QIi9Og0LPebAYSverG+MwUPa6n2K
+	 T21x/s6HFRG1Q==
+Subject: Re: [PATCH net-next v3 4/4] selftests: netconsole: check that targets
+ get distinct console names
 From: netdev-bot+sashiko@kernel.org
 To: chris@chrisdown.name
 Cc: leitao@debian.org, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -51,11 +52,11 @@ Cc: leitao@debian.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, pmladek@suse.com,
  john.ogness@linutronix.de, printk@lists.linux.dev, kernel-team@meta.com,
  andriy.shevchenko@intel.com, sashiko-bot@kernel.org
-Date: Wed, 16 Dec 2026 20:39:59 +0000
-Message-ID: <179745359975.3136.9548544499472160023@kernel.org>
-In-Reply-To: <9b72dfbf3f2482e0040b8a126ac51c8c0a522bab.1797363782.git.chris@chrisdown.name>
-References: <9b72dfbf3f2482e0040b8a126ac51c8c0a522bab.1797363782.git.chris@chrisdown.name>
-X-sashiko-severity: Low
+Date: Wed, 16 Dec 2026 20:40:01 +0000
+Message-ID: <179745360174.3136.2124148552883837083@kernel.org>
+In-Reply-To: <a804b138861822123456f462451096d3edf69e97.1797363782.git.chris@chrisdown.name>
+References: <a804b138861822123456f462451096d3edf69e97.1797363782.git.chris@chrisdown.name>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
@@ -68,119 +69,114 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] In Documentation/networking/netconsole.rst (lines 152-154), the
-  new paragraph says flatly: "The index has nothing to do with the name…
-- [Low] The new doc text (Documentation/networking/netconsole.rst line
-  152) says "Each enabled target registers a console of its own, which…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] netcons_console_name.sh reads the new per-target
+  `console_name` configfs attribute and never checks that it exists.
+- [Low] selftests: netconsole: missing distinctness check between target
+  console names
 
 --
 
-docs: netconsole: document console_name
+selftests: netconsole: check that targets get distinct console names
 
-This adds console_name to the table of netconsole target parameters. It
-also adds a paragraph saying that each enabled target registers a console
-called netcons_<index>, and that console_name is how to find which console
-belongs to a target.
+This adds netcons_console_name.sh. The test creates two netconsole targets
+whose names share the same seven-character prefix. It reads each target's
+console_name configfs attribute and checks that /proc/consoles lists that
+console exactly once.
 
-> diff --git a/Documentation/networking/netconsole.rst b/Documentation/networking/netconsole.rst
-> index 82b5d169d200a..efb1ed6eff407 100644
-> --- a/Documentation/networking/netconsole.rst
-> +++ b/Documentation/networking/netconsole.rst
+> diff --git a/tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh b/tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
+> new file mode 100755
+> index 0000000000000..ce6bff4d54619
+> --- /dev/null
+> +++ b/tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
+> @@ -0,0 +1,54 @@
+> +#!/usr/bin/env bash
+> +# SPDX-License-Identifier: GPL-2.0
+> +
+> +# Author: Chris Down <chris@chrisdown.name>
+> +
+> +set -euo pipefail
 
 [ ... ]
 
-> @@ -148,6 +149,13 @@ address from the egress interface when the target is enabled. Writing any
->  value to it, including 0.0.0.0, uses that value verbatim and disables the
->  automatic selection.
->
-> +Each enabled target registers a console of its own, which /proc/consoles
+> +# /proc/consoles starts each line with the name and the index of a console
+> +for T in "${TARGETS[@]}"
+> +do
+> +	NAME=$(cat "${NETCONS_CONFIGFS}/${T}/console_name")
 
-[Severity: Low]
-This sentence ties the console to the target being enabled. Is that the
-whole story?
+[Severity: Medium]
+What happens when this test runs on a kernel that doesn't have the
+console_name attribute yet?
 
-When an interface event stops a target, netconsole_netdev_event() changes
-its state but does not unregister the console:
+With set -euo pipefail, the cat of the missing file ends the script with
+status 1, which is ksft_fail, not ksft_skip. The only message printed is
+cat's "No such file or directory".
 
-drivers/net/netconsole.c:netconsole_netdev_event() {
-    ...
-			case NETDEV_RELEASE:
-			case NETDEV_JOIN:
-				...
-				nt->state = STATE_DISABLED;
-				list_move(&nt->list, &target_cleanup_list);
-				stopped = true;
-				break;
-			case NETDEV_UNREGISTER:
-				nt->state = STATE_DEACTIVATED;
-				list_move(&nt->list, &target_cleanup_list);
-				stopped = true;
-    ...
+check_for_dependencies() in lib_netcons.sh doesn't look for console_name, so
+nothing turns a missing attribute into a skip.
+
+This would also affect stable trees that take only the "netconsole: give the
+console of each target a unique name" fix. Their console names are already
+distinct, but the test would still report FAIL. On kernels that do have the
+duplicate-name bug, the FAIL would come from the missing file and not from
+the /proc/consoles check.
+
+The other netconsole tests skip when an optional attribute is missing. Some
+examples are set_cpu_nr(), set_taskname(), set_release() and set_msgid() in
+netcons_sysdata.sh, and set_user_data() in lib_netcons.sh:
+
+netcons_sysdata.sh:set_cpu_nr() {
+	if [[ ! -f "${NETCONS_PATH}/userdata/cpu_nr_enabled" ]]
+	then
+		echo "Populate CPU configfs path not available in ${NETCONS_PATH}/userdata/cpu_nr_enabled" >&2
+		exit "${ksft_skip}"
+	fi
+	...
 }
 
-enabled_store() even has a comment saying the console is kept on purpose:
+Could a similar check go in after the targets are created? For example:
 
-	/* Interface events stop a target but keep its console */
-	if (!current_enabled)
-		netconsole_unregister_console(nt);
+	if [[ ! -f "${NETCONS_CONFIGFS}/${TARGETS[0]}/console_name" ]]
+	then
+		echo "SKIP: console_name not available in configfs" >&2
+		exit "${ksft_skip}"
+	fi
 
-enabled_show() returns state == STATE_ENABLED, so in this case the enabled
-attribute reads 0. Meanwhile netcons_<index> stays in /proc/consoles until
-the next write to enabled, a resume, or removal of the target.
-
-Should the documentation mention that a target stopped by an interface
-event can still have its console registered?
-
-> +lists as `netcons_<index>`. The index has nothing to do with the name of the
-> +target, so read console_name to find the console of a target::
+> +	NR_CONSOLES=$(awk -v con="${NAME}" '$1 == con' /proc/consoles | wc -l)
+> +
+> +	if [ "${NR_CONSOLES}" -ne 1 ]
+> +	then
 
 [Severity: Low]
-Is this accurate for targets created from the netconsole= boot parameter?
+The commit message says the test checks that the two targets get
+distinct console names, but does the loop actually check that?
 
-The earlier patch in this series that gives each target a unique console
-name says:
+Each iteration reads console_name for one target into NAME and checks
+that /proc/consoles has exactly one line for it, independently of the
+other target. Nothing compares the NAME read for the _alpha target with
+the one read for the _beta target.
 
-  "The targets from netconsole= are created first, so cmdline<N> still
-  has index N."
+Suppose console_name_show() regressed and returned the same string for
+both targets, and /proc/consoles ended up with only one matching line.
+That could happen if the second registration were rejected without the
+enable write failing. Both iterations would then see NR_CONSOLES equal
+to 1, and the test would pass even though the names are not distinct.
 
-The code appears to guarantee this. alloc_and_init() takes the lowest free
-ID:
-
-	index = ida_alloc_max(&console_index_ida, SHRT_MAX, GFP_KERNEL);
-
-When alloc_param_target() fails, its fail path gives that ID back:
-
-fail:
-	ida_free(&console_index_ida, nt->console.index);
-	kfree(nt);
-
-In init_netconsole(), count only goes up when a target succeeds:
-
-			list_add(&nt->list, &target_list);
-			spin_unlock_irqrestore(&target_list_lock, flags);
-			count++;
-
-This loop also runs before dynamic_netconsole_init() registers configfs.
-That means cmdline0 gets netcons_0, cmdline1 gets netcons_1, and so on.
-
-This mapping is also the only way to know the console name without
-CONFIG_NETCONSOLE_DYNAMIC or a mounted configfs. For example, someone may
-need to name the console on the kernel command line before userspace
-starts.
-
-Could the paragraph document the cmdline<N> to netcons_N mapping instead
-of saying the index has nothing to do with the target name?
-
-> +
-> + cat console_name
-> + netcons_1
-> +
+The bug fixed earlier in the series is still caught, because
+/proc/consoles then has two matching lines, so this is only a coverage
+gap. Would it be worth remembering the names already seen and failing
+if a later target reports one of them, for example with an associative
+array checked before the /proc/consoles lookup?
 
 [ ... ]
 
