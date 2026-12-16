@@ -1,61 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434026;
-	b=S+zhUYVCyZo2f8yYdMIhpsXyX5NyWgPP84mUBbHxiVoKTj19o1fMgcah1lVkuTiES1To
-	 3cc8eQ/+hgwYxfdQQ7P7pZeW7eNSSVR1YBXu92U8fQYf3EJCDtNKuxMMdC2PPZYw8J7xS
-	 C554MLqj2IbIO40+gj2qGbPR9LBXrkRbWEkgpXdNMPm+KYUqKkdv5JTOoHzfFQIMaBTjS
-	 TETMTbsuCtXvHzvXriyV89wiGX5tF7ukexIABHlRafFDHExZ1nZlz+l1SDjeoVmOFkTlM
-	 hoQJJTowZCMMfG3oDidHuCnjwr3nohDYQfNlAa4B/Dt6kNJC/zdhVxSIK+wl01+UHLQ==
+	t=1797434082;
+	b=jlDTMMFM2UPSjVJL/2PbS/ggFqnDRWj/DrnmaRGK2sDy5zi0Ag/38ttCRHyBsjwNGItg
+	 i3fySUF1wZ6bw0/ulOOk9lBDFryYvMZWK2mBhK5M8GCsI39ZOCSS3aPTR6eSWGiwtpot7
+	 3tm9GtD6COKOQr3BaHJRxiU9R6xIHJdHewppOf2W4+Qg7Nya6VRSRB6KfCX1wsTi3GnS4
+	 g6U/lD26+f4GlB4cNvr4W+5BLx1nlQV1RrOU8wVDjsSBy0wPxevl8HulyzgLcTjUsIuMJ
+	 g/vyK/TmtY781021T3ZFaSCwoO3883i0cVhnbvK4Wi1kK5yt1e3/WXHRoPwBYMdZ5nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434026;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=6pY2N3h0jV4stl/ykdN9IOy7kZ5aqBQ5CmpHLfuWkLg=;
-	b=ST5az5ZG78RBbv6/ZVDcTzPRAvvIVIBxTeeS0D+aRzEXYxFkN17mw3Pzg1HBJTxNDsXl
-	 7XV+HgpP75840T6KsnAM3zVY050DzRlWqMsiYjgdew58wSbDFhdNBgkBXsfyEu3QLUQtj
-	 u0sQ736ucpUVHigaMGQVVsSHXEK4kaBwJVGN7YQeGpa+jXW3g8O8sYVGeFpeObksSo2NG
-	 ekPbKjSDmpzlJPoy3+ol8uOAJcEBZnOzHbPHicoRAb5a+oKWvsq2Y8s33OtkA0rvx4S5+
-	 ht3EuD9Zp/DoRtcuUE3zL1z3Zy2kz2BMmCDlKKVZ8p2sZbpMyjkS7mQ7KJtHxVZwwPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434082;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7fAT4DryuO/ylF9vhtwbnXqDP4PqYSWGbDNTVzOllaU=;
+	b=GGWuURBBz27Pmu+T6reJLh+Ayts1GQwU5FdbTwUAqUfFMamTpjjZmVWln84UYraNZL5h
+	 DbIUynlB3xAN1kMwtC2ztCOR3AapIcVYPjfY7iqPMa0J10YsQqmtP++gVqnbLJZ5EwoWD
+	 kK8hjciF93jyqdGXYKTvAjrVqPB0Sl191eBQyNxHAq6SPjyALdwq9H1N3w7zqV+3ubykt
+	 za389RlB8SSJWPxEGKeraxmxGhSFmjIgyIzNF/jebbKe+xSdf/KLMEO1ilFNj6d8L2k3O
+	 nrAhTE4khowy+WITabqoegLDTazhciUxqXuRrFn+TvNH3KFJpj6ml3cmNDd2Ian1nxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJwaERDQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bU0znrsM;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=F1D0ydcR;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29EBA606A331;
-	Wed, 16 Dec 2026 15:13:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6368F606A31D
+	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 15:14:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6368F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJwaERDQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 397B81F0156F;
-	Wed, 16 Dec 2026 15:13:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434025;
-	bh=6pY2N3h0jV4stl/ykdN9IOy7kZ5aqBQ5CmpHLfuWkLg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AJwaERDQwLqqP7SRrPjGfZFdGxd8FXM35a2PQ6T43ztSrsnkD/d4c1Y0QNVsUOzg1
-	 UCx6Ww1LPcSSL5Gfn0wmXg9sG/e9ad7YD6ASEIixPtH6qZ6kYZ670CrmFJsRDH7XIU
-	 xIVsgZYeL0H/oMeZPYthbg3WI0FoS/Ps+vT7vf61u5vYZK9t+uVuHOqToMaaR2NLjV
-	 0MRwQy8KWIWEvjtnPqhYzvKUoYZasJyJCvboOXdRHcmoqRpy5dbbo16JvEFsxxXMb3
-	 1yXT1mPOkRFlNw1iSwtegaXyCzAGjIkGYLkyKGj1wrAVA8ExMXNI2aBguKE5aAJFOk
-	 DEJ8kg6yPx5Eg==
-Subject:
- Re: [PATCH net-next v4] selftests: net: hsr: reject duplicate ping replies
-From: netdev-bot+sashiko@kernel.org
-To: mbaragiola@linux.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, shuah@kernel.org,
- matttbe@kernel.org, bigeasy@linutronix.de, hangbin.liu@linux.dev,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- liuhangbin@kylinos.cn
-Date: Wed, 16 Dec 2026 15:13:44 +0000
-Message-ID: <179743402477.3136.5760791768757275921@kernel.org>
-In-Reply-To: <20261214141336.2299286-1-mbaragiola@linux.com>
-References: <20261214141336.2299286-1-mbaragiola@linux.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bU0znrsM;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=F1D0ydcR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797434081;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7fAT4DryuO/ylF9vhtwbnXqDP4PqYSWGbDNTVzOllaU=;
+	b=bU0znrsMQDUy+TSIYPy4yFOb2vJW0icTKzKWBW/00Aq/L8d6El4fYQMmV80a7kqIqNG0mV
+	9dzJbJwWyD3MIHX2Sja37GBPTJJv66UsxR3+mgxzye5/WP35/dclTcIAui8eZGYveRoSC+
+	SHe9gXhAqojBL5bibHpAMC2CEWYgsVc=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-550-V6RHYJNoNYieCFzYCEmCHg-1; Wed, 16 Dec 2026 15:14:39 +0000
+X-MC-Unique: V6RHYJNoNYieCFzYCEmCHg-1
+X-Mimecast-MFC-AGG-ID: V6RHYJNoNYieCFzYCEmCHg_1797434078
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4e1fecfe012so1441594f8f.3
+        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 07:14:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797434078; x=1798038878; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7fAT4DryuO/ylF9vhtwbnXqDP4PqYSWGbDNTVzOllaU=;
+        b=F1D0ydcRwmy+5Xg0r1pOPR9RhUbNlnieC3542PcACEkC/AzW4ROfPk7GTvM57wR7w+
+         30rkKaf38sycvEyIta7XFLEIQmq9PdcosnLcAOPvAXYFlomqGdEwz6TG/hyvyjTIVYJ8
+         u2Av5doIC89/+2SlZjdGe1AetEOR3ys1sLMY1WBqBzPhYOb5Jim2SS7LwUUDp1hJrAis
+         iST7+j2grVAfsD8UYmqj+UhYp0A3UW7auZTIfm0kbK0ooyDOH/F4vpJ9nHjubBhMGE5i
+         eBEDEbwJHoPIYpYOz+snf0JFsREuIoIRqWYgn3YDDU6C05pUtuWX70oQq1a+qNe1K8Xz
+         WKxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797434078; x=1798038878;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7fAT4DryuO/ylF9vhtwbnXqDP4PqYSWGbDNTVzOllaU=;
+        b=p9jmnXcNmm61WzY3+IUrgNtfiYS60v3F2aY/p1LeKB7shJT3UqOXHuZjhKlKYC0ipX
+         RLSvSI8m8DBED7hfIJF8PqRDKZT37Qlj7TZJNZiamT9Qmnk0YfcCQdD8JQ5XP5d8eEO7
+         eEJMTGMxDicN9VDt2ktpL3/wUXiqvqJ7vbLDmuATESeDpFql/QSL1Si+aoXEj1b+dGfd
+         c0NXEZuYdfYVQcwm6qOZJQiBtQh78UH3zoDQqHDe4RIxb7/fKFIWRlWZsvgJkiL0heeK
+         a7IzEGCD+TMhmrLIL7jmKg6Bkr31NVGE7rBAT5JK/6iM0l4JCFmVWKC0wXu6tQDIHnem
+         5gDQ==
+X-Forwarded-Encrypted: i=1; AL+hErEtGP3+uwdVwhpuNamJPbDZ/wHRY43ommAPu0CfCju9ota0e7ibbZaIKg5I18a7t8MbFxAnH/AjC/0aq8RZWQs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFS4GaGlntDdBXD9LH1WuHfwHORzgvSKTRIR0S5flQGcHNEgzv/
+	JpiX9jdLQBm+U2V9yjy3hhAa3H/sszaXnYz7rtmQn4oVCrNvgpVRmL1wNZbnfCI/Y+Trc8X/3nJ
+	nlJVi4ywWp+9CUuD2thbtd1i2WDijFo9yTgbZuoqILKZr+Ff7+ytYS/tGNqxMLJrf4tvzqg==
+X-Gm-Gg: AZFdTZfhzdbm+CjOdk6omG7OYjv7c/xrb8bSx020CHQfkPZ3c/8XgbpShkvtp3C+1i7
+	v1zwLG7llnfQiq1ohW/gyt9MYx4keoNe8UPm1VihfvcSzRM/oz29V5fWzWbFi7C4RivqbORLiby
+	YeiJx1yiiRMBo2EWw2XYG1dqRpnk13kO4S9GBpnEgYwaIqGmxfkxoJyYxM+Z315QM06wcZBk2GU
+	GmF+G9yFksr+75a1yqDCZK4OkU6bXImEp90qv+1SryVLQrjcNwtBXySBKmZx4++GGUfVTUYlMvS
+	DpjOaq/lr8PCJUQ2metMXfe4FIZvplLgti0uVqk+CXTITFoANp4OotNyd4xQh9a4IJddTkaBe6J
+	C/RYD8AfA2QlfBbsMGlfGFliJLAuAq4dai8sMfI6Yxa9jxA749j29p/SFTewWFBUKVegqps1oix
+	3BZRvv16iThvG+HQ==
+X-Received: by 2002:a05:6000:2911:b0:4aa:323a:d7b7 with SMTP id ffacd0b85a97d-4ea7f19e6fdmr5073123f8f.23.1797434078216;
+        Wed, 16 Dec 2026 07:14:38 -0800 (PST)
+X-Received: by 2002:a05:6000:2911:b0:4aa:323a:d7b7 with SMTP id ffacd0b85a97d-4ea7f19e6fdmr5073047f8f.23.1797434077817;
+        Wed, 16 Dec 2026 07:14:37 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm6421118f8f.40.2026.12.16.07.14.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 07:14:37 -0800 (PST)
+Date: Wed, 16 Dec 2026 16:14:34 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
+Subject: Re: [PATCH v16 00/58] sched/deadline: bandwidth accounting fixes and
+ selftests
+Message-ID: <ayKq2iHgQ2WNoImr@jlelli-thinkpadt14gen4.remote.csb>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -65,145 +128,45 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hello,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Thanks a lot again for all this work!
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On 14/12/26 09:44, Mathieu Desnoyers wrote:
+> This is v16. It fixes bugs of SCHED_DEADLINE in 42 patches.
 
-- [Medium] This patch makes hsr_ping.sh, hsr_redbox.sh and prp_ping.sh
-  fail whenever a single duplicate reply arrives, and no kernel fix…
-- [Low] selftests: net: hsr: missing Fixes trailer for commit
-  40b90bf60ce1
+...
 
---
+The first set of these fixes [1] went in by splitting it out of the
+bigger series, and it is now in tip sched/core. I'd like to try the same
+again: take out a part that is ready, or close, and get it merged
+sooner, 1-10 plus 42 and 43 (the Xmas edition :). They are all fixes,
+apply on tip sched/core as they are, and add about 330 lines.
 
-selftests: net: hsr: reject duplicate ping replies
+From the reviews so far, for v17 of that part:
+- 01: the walk change I proposed, pending Peter's view on how far we
+  want to go with rtmutex changes before proxy execution.
+- 03: lift the throttle instead of the refill, and the
+  hrtimer_is_queued() check as a patch of its own.
+- 09: the new version, which I'll look at again.
+- 11: drop it here, it goes with your sysrq-n series.
 
-This commit makes do_ping_long() in hsr_common.sh fail when ping reports
-a positive duplicate count. It handles both the iputils and BusyBox
-output formats. It also widens the cut to nine fields so that an explicit
-zero duplicate count is still accepted.
+It also needs its tests. Could you carve out of 29 and 49 a small test
+patch with only the cases these fixes make pass? In my runs these fail
+on tip and pass with the fixes: params_return_full,
+return_running_new_params, wake_constrained_new_params,
+server_write_vs_rebuild and the five reenter_*_in_gap cases.
 
-> diff --git a/tools/testing/selftests/net/hsr/hsr_common.sh b/tools/testing/selftests/net/hsr/hsr_common.sh
-> index 1dc882ac1c741..dcffc40b43d67 100644
-> --- a/tools/testing/selftests/net/hsr/hsr_common.sh
-> +++ b/tools/testing/selftests/net/hsr/hsr_common.sh
-> @@ -37,6 +37,7 @@ do_ping_long()
->  	local netns="$1"
->  	local connect_addr="$2"
->  	local ping_args="-q -c 10 -i 0.1"
-> +	local dup_re='[[:space:],][+]?0*[1-9][0-9]*[[:space:]]+duplicates?,'
->  
->  	if is_v6 "${connect_addr}"; then
->  		$ipv6 || return 0
-> @@ -50,9 +51,10 @@ do_ping_long()
->  		return 1
->  	fi
->  
-> -	VAL="$(echo $OUT | cut -d' ' -f1-8)"
-> +	VAL="$(echo $OUT | cut -d' ' -f1-9)"
->  	SED_VAL="$(echo ${VAL} | sed -r -e 's/([0-9]{2}).*([0-9]{2}).*[[:space:]]([0-9]+%).*/\1 transmitted \2 received \3 loss/')"
-> -	if [ "${SED_VAL}" != "10 transmitted 10 received 0% loss" ]
-> +	if [ "${SED_VAL}" != "10 transmitted 10 received 0% loss" ] ||
-> +	   [[ "${OUT}" =~ ${dup_re} ]]
->  	then
+The rest (12 onwards) has the design questions we are still discussing,
+and can follow as its own series.
 
-[Severity: Low]
-This restores a check that do_ping_long() used to have. Before
-commit 40b90bf60ce1 ("test: hsr: Extract version agnostic information
-from ping command output"), VAL was compared exactly against
-"10 packets transmitted, 10 received, 0% packet loss,". An iputils
-summary with "+1 duplicates," in it did not match, so the test failed.
+Peter, Ingo: would that first part work for you?
 
-That commit replaced the exact match with the SED_VAL normalizer. The
-greedy ".*" after the second ([0-9]{2}) swallows the duplicates field.
-The result is "10 transmitted 10 received 0% loss" either way. This is
-the parser bug that the commit message describes.
+Thanks,
+Juri
 
-Since this fixes a regression in existing selftest code, should the
-commit carry a Fixes: tag for 40b90bf60ce1? That would let the
-history, and any backport tooling, connect the fix to the change that
-broke it.
-
-[Severity: Medium]
-Will this make hsr_ping.sh, hsr_redbox.sh and prp_ping.sh fail on CI
-debug kernels about a third of the time?
-
-The commit message reports that a debug kernel built from the netdev CI
-configuration failed 9 of 30 full hsr_ping.sh runs. Each failure got ten
-replies plus one duplicate, after the node tables had fully merged.
-
-The v4 changelog drops the node-table readiness patch. No kernel fix or
-Link: to a bug report comes with this change.
-
-The commit message says:
-
-    The netdev CI debug jobs exposed this as a real HSR failure.
-
-The unpatched helper passes that output. An iputils summary like
-"10 packets transmitted, 10 received, +1 duplicates, 0% packet loss" is
-cut to eight fields. The sed then normalizes it to
-"10 transmitted 10 received 0% loss". The netem reproducer in the commit
-message confirms this.
-
-Were the CI failures only seen while running earlier versions of this
-patch? If so, could the commit message say that applying it turns a
-passing test into a flaky one?
-
-The kernel also documents occasional duplicates as acceptable. This
-comment is above hsr_check_duplicate() in net/hsr/hsr_framereg.c:
-
- * side of accepting a packet, as the specification requires the algorithm to
- * be "designed such that it never rejects a legitimate frame, while occasional
- * acceptance of a duplicate can be tolerated." (IEC 62439-3:2021, 4.1.10.3).
-
-hsr_get_seq_block() returns NULL when xa_store() fails, and the frame is
-then accepted:
-
-		res = xa_store(&node->seq_blocks, block_idx, block, GFP_ATOMIC);
-		if (xa_is_err(res)) {
-			block->time = 0;
-			return NULL;
-		}
-
-In the same function, hsr_seq_block_is_old() expires a block
-HSR_ENTRY_FORGET_TIME (400 ms) after block->time. block->time is only set
-when the block is created:
-
-	if (block && hsr_seq_block_is_old(block)) {
-		hsr_forget_seq_block(node, block);
-		block = NULL;
-	}
-
-Say the first copy of a frame sets its bit just before the block expires
-and the second copy arrives just after. The block is replaced and the
-second copy passes as new.
-
-The gap between the two ring copies is larger on slow debug kernels. That
-might explain the duplicates seen with complete node tables.
-
-The readiness comment in do_ping_tests() in hsr_ping.sh also assumes that
-duplicates only happen before the node entries are merged:
-
-# Wait until supervisor all supervision frames have been processed and the node
-# entries have been merged. Otherwise duplicate frames will be observed which is
-# valid at this stage.
-
-Doesn't the new check then require zero duplicates at all times? That is
-stronger than what the kernel promises.
-
-Would this need either a kernel change or a tolerance for an occasional
-duplicate, rather than only a stricter parser?
-
->  		echo "$netns -> $connect_addr ping TEST [ FAIL ]"
->  		echo "Expect to send and receive 10 packets and no duplicates."
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214141336.2299286-1-mbaragiola%40linux.com
+1 - https://lore.kernel.org/all/cover.1795115075.git.mathieu.desnoyers@efficios.com/
