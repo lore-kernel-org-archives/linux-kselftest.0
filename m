@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797442598;
-	b=uDl9rtU52x0LTeFgDlr4qzz2lWi2K0QTD/lEzuR3uK7kEgUA5tDa+71lgzeyy3K+gXoz
-	 oVgGcA13mjE4FMSNpMmsRw/HIvYs7r+gMCX0g5XA3KhArCY+/it4Ypn6gpZeiCPJSKboi
-	 4T2/tdldTD8LAISAfrfxomXAuByOBYCbyBvD9jvWWnv+9HiJfdkzmXMrHf5fmHDc22+8e
-	 z+Yv/l13LD6L6mNGXki43rx6KMLlnsbxjuue1Whs/lHZ2Dx5uQx8Hxla4zae8NHtk5KrG
-	 ZMwRUpNqbN1EltsfJAma/zrmca1MsiTMFN3d/HQA2TmV5mo5Lx52BVsZdU3yE0cQ/Pg==
+	t=1797442599;
+	b=LXue6xCT5Uv0mh55vAdto8VBdhne1BYyPd+mCDMh3SjTVBvtA7cvZflFxnVpp29vN00K
+	 qhwmeOxGVWM5ndZSVNnVyjBxdTrEC2m+e3j1Z5eh9ilg+ceTOG6mZnU3H9sEwfpCdMokq
+	 m+hMQp6j7vPQfW9tRLPx8qOYl2u3M2eDtd/fGQkotsg/PrGfZpj/DJWP3sQ8vCW9hdVin
+	 0nMACOOwcfavoh8p4lTV3i2PmdeT9QGX2OzBNGH1iDfarOlXJBuVnl9V1HeohbVwGEFgd
+	 i7q9FxIzMBXmK7rzVXRBwmvL6FKkmgo58EcpZVuJ4z9cMRFKUJa5tkXgizqm0Mhuvww==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442598;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=DyJrBekhDzv3F1krkts3IEHE3ToOGrfWfLsor5jyc58=;
-	b=o8T5QrRo1GSrAr11Rx5+0cpaoCqfy+HnMVvDzFitlgiJe8dvfVYyMoA5b8lsnhcULWPR
-	 hfoyZQ5zt8qJWeP/JAzfQM4vu0eMSS1H2cA60uMrGrOGcpMRU0J78SuUGdFXdRcBnqhoW
-	 9fo5via8b6L9HAYBUpAt9IPfaC3JMOX8l+fplRbJ2hj63ES4uyqM9X2GkX9QWVRc/Sb6T
-	 esciSKKLC4ufuQkb2fO3KohwIC9Vr4Act+TuvtfyB17r2fM+R5Pl2748fJ6C8lxHBGkcZ
-	 WYNYNqs52y5KmBMURMqhjcpVnzIbgrDg+vLJQhrx2jNyT6j6kEee67IWPH0luRMiRKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442599;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7XsI4aYQP3JjgUwS2YQlHN6udSTu7jMo6Mnic8d2E5o=;
+	b=JXfWhCxaGp0kzF8cCIVBAclavhKrXMtkhqGv4hmKSIefA7SSOJ5sP2gZ5zA6UB2QpwAl
+	 DY1kpKc+1rew9s8Z/b2mFIdvgx507+OKerZ5yBiPLER7zz6E/xTu7SBiE+qnvgRTz7TRD
+	 srN+BBcEisMcLLMVPPo3sZAVKoiyg77F1oWq7aTUe7FgkIf7GtZmmMtubbs/VHGBU83w5
+	 XlT/ZlltxWgELKdWLOs+dwoHQw2dpsIbY6mvDg3yswd6/6erd/Mvm+vyrv9yMbkdT+N4s
+	 k65+cjnixuZmZ6RJrEUj0DHFcb2H4YuBlYj8+bq52D6Yfv3KbwqVsem7HrwT8yPN/IQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Um9VXOZr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oj6bG3BF;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F9F8606A31D;
-	Wed, 16 Dec 2026 17:36:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 100FD606A32E;
+	Wed, 16 Dec 2026 17:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Um9VXOZr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oj6bG3BF
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797442598;
-	b=VtO8wqr36omRxGSKKRU2VWFhq8jTz/SQiZk75BIe0U1jLLPHYdWJiLR5f3d+kMssuOzT
-	 sull+FjeROhCwDXPmDLGwQW5/oNG9GJnX8SNIxo052mAG0yj20XwsBLcoNNbFY37Go7Gq
-	 jMknPmJ3JUV0THSslFvpJ++rVPgORrCC1G9ZqKjZMVApaW6B81jrYzn3SgoPvFAhdy9rW
-	 xCrAIe6womWjgO6p5km+BuxlMVKy1Bq+3ooVXAtcyeEopRBcBay7Jugci2z/uXpBUAhQK
-	 lH5ERT//KSQHpogPmg+pgrO2L1WvC2B69Blz8SiXPWPHspUlz0lNDo2nNTqj6wSFPow==
+	b=Og27M8I8lFeGKMSz9I+WDu4P+kRaN6NC1dRNKjxxv8/f+7YTzHWrvDfLtrF99Vk78MxO
+	 uHeq7uObwmFw+a624XDXxrVGtd0MWzvd43mMStuHoiEjhzU1OVMPWQvBgnGDdWNK1J4e7
+	 SEMNxCE+f4mqFQOzqHFEUlnHuzCITjcVBSYvSuQ4MNNKQ28cikMQjEYYQAtpxMwUd9cFq
+	 8CynQ3EnOtbX3EE75lbF22rvFGwKsmmQKehUAsbpGv9g4dNS+k5LIfbhrMUKmWyOUqPV8
+	 9uOH7tBqXfjtWN2lUD3pr8PIiXZsdyEshQaud8jsgHP3p1VBSFSALLDpp4pf2P33Gxg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797442598;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=DyJrBekhDzv3F1krkts3IEHE3ToOGrfWfLsor5jyc58=;
-	b=k5kWSkPM5ugo/SKWajjBJSYrc+7KfknXZPnPkHKC1L823sfskSMfqWDfZfd+R/PfktKF
-	 tCBnDlXohsudKu2VLqWXYS084YDo5zrcGbo6kuLDrJDkKiESJDGBdWtYgXx9VtitTjFFd
-	 4EJmIqML3WKkyzse0sfyeR90j1q7B+5dEV/7s5Y/fjzKrUO21Us91b8jWzXIZNwlRGgEd
-	 O+J61gwCqgdNjT+lWVzmlj1db7wachCNC0FMiETvCLgUn/eUCJ1vGtb2/aITex9QfMOyp
-	 bdHZsMocSRwTH2M6PnXwaUXHMqo+CSwMDbl3Rrq50U7RFdTqaucHh1uZxMcStkeZ39A==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7XsI4aYQP3JjgUwS2YQlHN6udSTu7jMo6Mnic8d2E5o=;
+	b=3Xn1f0coEXWtBslUXFOsqnmuucR6ERvy0/gsaE9FCXLYOLUpn7B78VvFND5IZI5RcZTT
+	 DELkAUphI0N3TqYalo9ZRElooy8iHDftYwI4Hzk+j7JXEGPVgspCzZs9lHSXjdCzlv7tp
+	 yodUWwJamdhpWvuqZRI5SxrXGpvDf5MALVUst0VsVpjb+2rOWXh7NZOcK7kMBLRMmt4vW
+	 Jhe+2XFAKJNk1t0Fx04UqcwQSI06QHdVOsfF4FzBaRTSoMtFkamoBRwjcLfmFJuWOtBGQ
+	 UXHCv4U/iKhcXV6FBsDhN5A09OTBEBKef7dQRtszoR0T+2mstRj2oOFtlpBNQO4sqSA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7D8DC1F01562;
-	Wed, 16 Dec 2026 17:36:37 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 46DED1F00936;
+	Wed, 16 Dec 2026 17:36:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797442598;
-	bh=DyJrBekhDzv3F1krkts3IEHE3ToOGrfWfLsor5jyc58=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Um9VXOZrrtgHvN+VgKJ7O5/E1BgL2cf+SxkaW2tym/eKXM8ASLy+fibF5tgp7RXYD
-	 qiNePOQof6yxJPpb3DuH88lysSHrVBIRfCUqXtfJS3MR0gK5C1j5o7T+TRXQr2hz/4
-	 07kF5I6qRsnT2+Vfn+IdQN3ZXBsxWKRh9JL+4wqvk6Q8cklQiuh0pErvXr2aBTX9Bl
-	 JjAGuAmC+Ir1a9V12cKHe/ULLtQZVBumlh+WHxJ8FwU4nB3oapmAUSxVSAsfJhTt6X
-	 +dXE7g0Rr4okzngIGQLZL2a8H6kPjQSEwFaTPyebhFKYMCISQe73QppAA4J4OuIwjN
-	 uy+LRM8fIZ43Q==
+	bh=7XsI4aYQP3JjgUwS2YQlHN6udSTu7jMo6Mnic8d2E5o=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=oj6bG3BF7lJpKAqkZVaBpj4+Kmp6y8OquHpBJlj1JTnRxRkIJjBOBStxkyhMFeDZA
+	 P01JBCSLUGhqcRDOiNefTynct9il8StdKUwj3H/KQL/qZO3hirwesjw2nQ4kaXN5xl
+	 ghxa4rAGrv2ctnWnI4/BTVweeQC8gFPrBXJ/EIfkRtN4A56/ra/Mx4RxY1MkbEFv5R
+	 Y7PgX3bg9QZxR35N6dWdeYM+5qMI6nbHz6dWKPVdJN1KHRr65KYEsZBPCZI6ZtZZua
+	 5uP7mceTqoXeeH6h7hHPLSCC0vpnEcAft4o+JuoukVNoJB/IGiI/gsc6YuzyljLGA+
+	 83Jf+mYZ68EKQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EF47254840;
-	Wed, 16 Dec 2026 17:36:36 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C6B3B5482D;
+	Wed, 16 Dec 2026 17:36:37 +0000 (UTC)
 From: MiaoMing Chen via B4 Relay <devnull+miaomingc.proton.me@kernel.org>
-Subject: [PATCH net 0/2] ipv6: preserve local and anycast routes during
- prefix updates
-Date: Thu, 17 Dec 2026 01:36:33 +0800
-Message-Id: <20261217-fix-ipv6-prefix-route-type-v1-0-069e2edcc502@proton.me>
+Date: Thu, 17 Dec 2026 01:36:34 +0800
+Subject: [PATCH net 1/2] ipv6: match only unicast routes in
+ addrconf_get_prefix_route()
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ6CMBREr0L+2p/QYkr1KoYF4hS/i9K0hWAId
- 7fIbt7k5W2UEAWJ7tVGEYskmXwBdaloePd+BMurMOlaG6VVy05WlrAYDhHHjtOcwfkbwDfXams
- b01t3pRI4jX/8QR6ZuvNM8/ODIR9Z2vcft4bqioMAAAA=
-X-Change-ID: 20261217-fix-ipv6-prefix-route-type-9f728836a8f4
+Message-Id: <20261217-fix-ipv6-prefix-route-type-v1-1-069e2edcc502@proton.me>
+References: <20261217-fix-ipv6-prefix-route-type-v1-0-069e2edcc502@proton.me>
+In-Reply-To: <20261217-fix-ipv6-prefix-route-type-v1-0-069e2edcc502@proton.me>
 To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -99,73 +96,78 @@ Cc: David Ahern <dsahern@gmail.com>, netdev@vger.kernel.org,
  linux-kselftest@vger.kernel.org, MiaoMing Chen <miaomingc@proton.me>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2139;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2147;
  i=miaomingc@proton.me; h=from:subject:message-id;
- bh=ACydHNFBG7g7mE7V3kfyp87p8KcDExBpcCCFN9XjIeQ=;
- b=owGbwMvMwCV2o5rjz5/PbDsYT6slMWQrnVGO5rBwWXtZX/KP0qr1BhFeLjm1mnFH1wdwu38P9
- zO/7vK4YyILgxgXg6WYIsvzZ2vb07qyt8XsdimDmcPKBDJEWqSBAQhYGPhyE/NKjXSM9Ey1DfUM
- gQwdIwYuTgGYap4JDP9sQjdxt3xq5336Y/6loiB7q5KNmcm8p0KfPVJ+bCXNeG8pI8PPjg/vFTR
- apjWrZX0wfPvxzLLLNT51j679WflwU83cxmAWAA==
+ bh=K8b1pMgRugyNJm3tHwnHINCRWyRlCdDTU3bxEIGKwTM=;
+ b=owGbwMvMwCV2o5rjz5/PbDsYT6slMWQrnVGeOOdZyMrsowva2yTPeE9xuzJNWcRsjVfyhN3FX
+ zYtP796QcdEFgYxLgZLMUWW58/Wtqd1ZW+L2e1SBjOHlQlkiLRIAwMQsDDw5SbmlRrpGOmZahvq
+ GQIZOkYMXJwCMNXyzYwMcxadSvXWkedwnsvrHXnGepPwocMCVvbaXL+O/36x91n4Wob/EeI6J/p
+ TCnkuT58s3FMSyKyqtU7MMZ5fUJW5SOlH6xpGAA==
 X-Developer-Key: i=miaomingc@proton.me; a=openpgp;
  fpr=1FED23DDE64C59FA8A4433877AECF455131801AB
 X-Endpoint-Received: by B4 Relay for miaomingc@proton.me/default with
  auth_id=1901
 X-Original-From: MiaoMing Chen <miaomingc@proton.me>
 Reply-To: miaomingc@proton.me
+Content-Transfer-Encoding: 7bit
 
-Hi,
+From: MiaoMing Chen <miaomingc@proton.me>
 
-I traced Magic DNS timeouts in Rayfish to the loss of an IPv6 local
-route when the application assigned the same /128 to its TUN device
-a second time. The address remained configured, but incoming packets
-for it were no longer delivered locally.
+Investigating Magic DNS timeouts in Rayfish revealed that assigning
+the same IPv6 /128 to a TUN device twice removed its local route.
+The address stays configured but incoming packets no longer get
+delivered locally.
 
-The original bug report and userspace workaround are available at:
+On a kernel with CONFIG_IPV6_MULTIPLE_TABLES disabled, reproduce
+this in a fresh network namespace with:
 
-  https://github.com/rayfish/rayfish/issues/308
-  https://github.com/rayfish/rayfish/pull/309
+  ip link set lo up
+  ip link add d0 type dummy
+  ip link set d0 up
+  ip -6 addr replace 2001:db8::1/128 dev d0 nodad
+  ip -6 addr replace 2001:db8::1/128 dev d0 nodad
+  ip -6 route get 2001:db8::1 from 2001:db8::2 iif d0
 
-The same problem affects devices in a VRF. When host and prefix routes
-share a table, addrconf can also remove a subnet-router anycast route
-when deleting a peer. Testing the parent of 4832c30d5458 and the commit
-itself confirmed the regression for peer deletion and for switching
-an existing address to noprefixroute.
+The lookup selects d0. The local and prefix routes share a table
+and, since the commit below, a device. The local route comes first
+with metric zero. modify_prefix_route() mistakes it for the prefix
+route and deletes it when comparing it with the default metric of
+256. A VRF puts both routes in the same table too.
 
-Patch 1 restricts prefix route lookup to unicast entries. Patch 2
-exercises the three cases in fib_tests.sh on a dummy device and, when
-available, a device in a VRF.
+The same lookup can delete a subnet-router anycast route when
+removing a peer. Skip non-unicast entries so the search can reach
+the route type installed by addrconf_prefix_route().
 
-I tested the series in QEMU/KVM with and without IPv6 multiple tables.
-Before the fix, five of six new checks failed on both the single-table
-kernel and the VRF device. All 18 new checks passed after the fix, as
-did the selected address metric, address deletion and VRF source
-address tests.
+Reproduced in QEMU/KVM on unmodified kernels without fault injection.
+With the fix, the lookup returns a local route. The new fib_tests.sh
+prefix route test and the address metric test passed with single and
+multiple tables, including the VRF cases in the new test. Codex
+assisted with analysis, implementation and testing.
 
-I built the series on x86-64 with GCC 16.2.1 and W=1, with
-CONFIG_WERROR disabled. Both allyesconfig and allmodconfig builds
-completed without new warnings compared with the net base.
-
-I used Codex to help trace the regression,I personally reviewed all
-changes and verified the fix and test results.
-
-Thanks,
-MiaoMing
-
+Fixes: 4832c30d5458 ("net: ipv6: put host and anycast routes on device with address")
+Link: https://github.com/rayfish/rayfish/pull/309
+Cc: stable@vger.kernel.org
 Signed-off-by: MiaoMing Chen <miaomingc@proton.me>
 ---
-MiaoMing Chen (2):
-      ipv6: match only unicast routes in addrconf_get_prefix_route()
-      selftests: net: check IPv6 prefix route selection in fib_tests.sh
+ net/ipv6/addrconf.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
- net/ipv6/addrconf.c                      |  3 ++
- tools/testing/selftests/net/fib_tests.sh | 77 ++++++++++++++++++++++++++++++--
- 2 files changed, 77 insertions(+), 3 deletions(-)
----
-base-commit: eb71efcafb3c9422025a4c79fcb55afabd859e15
-change-id: 20261217-fix-ipv6-prefix-route-type-9f728836a8f4
+diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
+index 656bf1ea26da..84108d48537c 100644
+--- a/net/ipv6/addrconf.c
++++ b/net/ipv6/addrconf.c
+@@ -2546,6 +2546,9 @@ static struct fib6_info *addrconf_get_prefix_route(const struct in6_addr *pfx,
+ 		goto out;
+ 
+ 	for_each_fib6_node_rt_rcu(fn) {
++		if (rt->fib6_type != RTN_UNICAST)
++			continue;
++
+ 		/* prefix routes only use builtin fib6_nh */
+ 		if (rt->nh)
+ 			continue;
 
-Best regards,
---  
-MiaoMing Chen <miaomingc@proton.me>
+-- 
+2.56.1
 
 
