@@ -1,61 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437542;
-	b=We5P0OvjN6R1FklOdvOLsSdYdwvQbxZwJQtIseAg+w8Al2G6yAKGnfjteOZKKNsQ0Y4u
-	 uE/n8SBqvazgUNIkA2rpcWTvyUD+Zsu9V3XdJHT9YG7Xj+KRVBS6ubgwtKcT4CZEgeNwp
-	 L3nj3v/7msKk/6qJOfGfEMqEDAyUbolWRj6u602iNaziEh2pHvdFry9yzgARHKEF8dYd6
-	 GwJYyZVMTZHrOr9r28uN7E+KqtNRTU1aPVpufUrXai6Cs+YASBUdnmhYO0SLfUAcLqfye
-	 H8NH7v0qZGTZCNjU8G1lV6dLF+SbujI1BDITL0Ev8Nce5LYRoBf4O3MZd77Z9eOx6Ug==
+	t=1797438476;
+	b=f1Q0k5E0a7B/2z1qwFyQLWYfpELMV99v4d8uR5jrWbvr/+1mB6ns7yCEcIOlFe15w/OP
+	 iFajJ+BoZmoBwTtXtiW8CUdNUqEcVEafjJOxPviVd63jBkBihJaGQ+hD13TdZiX8rIALX
+	 IpfRmRiEOojgwRAbGzZrdXM28zb3hombn1leo98JwaZMVHf+siDN3nlDPCWb/iU1FWQo4
+	 swpwmTx0gBcOk54LjYmfNYHe9QUiR8+PEPsMfIyONhayB3YPVIovOa7c6nn72va6cUdS3
+	 VndDcdzrjEt6UCTd0p8p05Q7CQAeIUnLhTm3ao/reyRdubI9eWbA6gI8LSQWW7sD3pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437542;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=BkDTvzfGTmB6UA+d781jKAfvownY49KQ4IJAZil/g5g=;
-	b=mawLCGVZ4g1hnnmb3BXqRIo9m9E9dhnxaTNcP0N4/PMkTMf0sAOM1cUAbQpOPC0Fp9KF
-	 gfzOUAwb5dyenil5mATB1iraMbTMeP8UT3DVqw773Os0+0Aa6I5HysWfasT6SyorH6EFc
-	 qGdOi4sb4C0qP9ab6mh1cPOKJwuIN8M1xgkYRHX1QMHfszK+Amy12F1gMjNw6Al011jKQ
-	 83yu2rhaAwp9ZGx/Cxqi7sOiS5698lpuUDBxDLN1eQ3EcnUuKa//vwI7kincX1hN271pM
-	 GCq4aNqV29MhatO8avu2mXiqWnGkpdIj+yr1qRg7HOt1mIycuUR4yrb4NnPtLCUT0fA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438476;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=wvLG7X+S285FyU2up/ZyoRmFBz9EWh8qRCy8sjcr3DY=;
+	b=UEYRAmlcjH/uyudxlEpYdtKp5xZ56zSIXnxh3kBztu9Pmke8oFitHKnywpxr4rY07Gnj
+	 XQ8mD6o3fTsJTEob6zj9IUSz8u96Wc2sK+ExAur44WagzSo5IM64dhkcYlk7ARdk3f2nx
+	 49qz8rvR34iGBCf0Vt2yNdnjj2QZmvjZ/lJQeW67RAF2X0EVZHCLG9IleRuAP7YdkZa9/
+	 UcFLON1aed+trHlu8TkP2KKoTUw93dRDtz6w9EjZL8f2IcebnSfNXwUQEUAD+O5aPHrwv
+	 Dbo2ugZwRiW3TIL2mhU8ahFr4WhaWZ10okY447MZg5BoTZBRS4kuR5GRCi+BsY1+4yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aTsP1t9C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pFSQ5cd9;
+	arc=none smtp.remote-ip=91.218.175.56
+Received: from mta0.migadu.com (out-56.mta0.migadu.com [91.218.175.56])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E53DA606A327;
-	Wed, 16 Dec 2026 16:12:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD28D606A32D
+	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 16:27:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD28D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aTsP1t9C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1F0C1F01569;
-	Wed, 16 Dec 2026 16:12:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797437541;
-	bh=BkDTvzfGTmB6UA+d781jKAfvownY49KQ4IJAZil/g5g=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aTsP1t9CEYtg7VFXB4ulTWH8rHIS2KTyzaX26u7jLdc61qX9xWItEfR71UbJ3KoJ1
-	 Gje9ooNHybDevr3Cacce+6vmh6wQa/XTbz1Y9btPpSB/G7x6mvKwkQX6LvaiNrM7Fu
-	 tzbwtlGHkTwrCw+hlZVOMeXEuiJpvppZM5WQ9fF+YhciJbIVCDB5S3AzqMKWF57uze
-	 gatkPZLkxvdTmtJGTePStHTQf1H0xVuqZz5NP2+6Xz2mGPfazAKFSdd051nL1qWlFo
-	 rk9frM9Dq2kS9L9UYqIr3tEkAtC39P0vRE68OGwOHkvlmjOdeDOZO8bLWVzqOkkPLr
-	 bRlQi3KXhlBRw==
-Subject:
- Re: [PATCH net 4/4] selftests/vsock: extend loopback tests with SEQPACKET
-From: netdev-bot+sashiko@kernel.org
-To: mhal@rbox.co
-Cc: sgarzare@redhat.com, bobbyeshleman@meta.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, mst@redhat.com, shuah@kernel.org,
- virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Date: Wed, 16 Dec 2026 16:12:20 +0000
-Message-ID: <179743754024.3136.13160810089558328524@kernel.org>
-In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-4-c9a98e4aeb34@rbox.co>
-References: <20261215-vsock-ns-loopback-seqpack-v1-4-c9a98e4aeb34@rbox.co>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pFSQ5cd9
+X-Envelope-To: linux-kselftest@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DGNs1XhM8VJgl6yfRQkwCdYpUocHnegIqq4eYp64alE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797438473; v=1; x=1798043273;
+ b=pFSQ5cd9yQYB4qncxaH/LH4XXPtkfLCyXRiwO4lCHtmiVA9i+0Hj27/n2SN6zTv1v/tsG521
+ YWBGQgPprIYJU8MbtQc4wyG+u96AFtEB6kKF6CPclexK4y4XqRESK3dDxaS0ALtykBfM9Ufllgu
+ 4T0mkAC6PXmzDLEfbXxJZCdk=
+X-Envelope-To: linux-kselftest@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 6bfc7d440e7724c7;
+	Wed, 16 Dec 2026 16:27:53 +0000
+X-Mizu-Trace-ID: 6bfc7d440e7724c7
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 16 Dec 2026 16:27:52 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Mateusz Guzik <mjguzik@gmail.com>, Christian Brauner <brauner@kernel.org>
+CC: Jens Axboe <axboe@kernel.dk>, linux-api@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ oleg@redhat.com
+Subject: =?US-ASCII?Q?Re=3A_=5BRFC_PATCH_0/8=5D_exit=3A_Add_NANA_-_Not?=
+ =?US-ASCII?Q?ification_Aggregator_for_Nested_Activity?=
+In-Reply-To: <g7juigdr42bkw26hlrybt3lu5tnz5zi2v4os2gv6epg3wqxhsv@pk3o6go2ziyf>
+References: <20261211192621.1056520-1-bradley.morgan@linux.dev> <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk> <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev> <20261215-eiern-banken-stark-433308821f35@brauner> <g7juigdr42bkw26hlrybt3lu5tnz5zi2v4os2gv6epg3wqxhsv@pk3o6go2ziyf>
+Message-ID: <74F753E6-1169-408F-94FF-6A3C36A6DF5F@linux.dev>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -65,146 +67,87 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On 16 December 2026 14:48:41 GMT, Mateusz Guzik <mjguzik@gmail.com> wrote:
+>On Tue, Dec 15, 2026 at 08:18:34PM +0100, Christian Brauner wrote:
+>> On Tue, Dec 15, 2026 at 10:19:52AM +0000, Bradley Morgan wrote:
+>> > On 15 December 2026 01:49:47 GMT, Jens Axboe <axboe@kernel.dk> wrote:
+>> > >So yes, I do think io_uring is the right interface for this, and your
+>> > >refactoring is certainly useful for the last few io_uring
+>optimizations.
+>> > >Not strictly needed, but they do get us further.
+>> 
+>> I don't think it has to be one or the other. Multishot waitid makes a
+>> lot of sense for anything that already runs a ring.
+>> 
+>> So I'm fine with having both. Both can easily sit on top of the same
+>> code and report the same thing. IOW, the claim/finish split goes in once
+>> and the system call and multishot waitid are just two ways to get at it.
+>> That's how sys_waitid() and IORING_OP_WAITID work today.
+>> 
+>> > Thank you, so so so sooo much for trying my series and deciding
+>io_uring
+>> > should be the home, I have one short question tho, what about rusage?
+>Have
+>> > you tested/accounted for that? Since it seems you've got a better
+>rig(s)
+>> > then me :)
+>> 
+>> waitid_batch() always collects rusage for every child and there's no way
+>> to turn it off. Rusage needs to be opt-in in both.
+>> 
+>> For the system call it can just follow the model where the array size is
+>> determined by userspace and we have a reasonable cap in the kernel.
+>
+>I don't know if there are real programs where this helps and I'm not
+>going to argue otherwise.
+>
+>I'm going to argue that the first order of business is removal of read
+>locking in the waitpid path and whatever further work should build on
+>top of it. Note this would also help the new machinery. Worst case,
+>whatever new code must make sure to not get in the way of removing said
+>lock acquire.
+>
+>Everyone's favourite workload of building stuff does have the following
+>characteristic: first call to waitid & co after fork finds there is
+>nothing to reap. If the call is blocking, the wakeup finds someone to
+>reap. This can happen on all CPUs in parallel leading to quite a bit of
+>contention on tasklist_lock when paired with fork and exit paths.
+>
+>The first iteration which typically does not find eligible processes
+>justifies taking tasklist_lock for reading. Even then, actual reaping
+>requires a write lock.
+>
+>While the fact that the lock is global puts a ceiling in scalability,
+>the read -> write usage pattern exacerbates the problem.
+>
+>I have not seriously looked into this in the Linux kernel and it may be
+>there is nasty stuff making it complicated.
+>
+>However, chances are decent this is solvable with a per-process (not
+>task!) sequence counter updated on every reaping, reparenting and
+>whatnot in lists the caller would look at. The fast path should be able
+>to reliably walk the list and "consider" all threads without resorting
+>to taking the tasklist_lock at all as long as the counter did not
+>change.
+>
+>This is my $0,03. I am not signing up to doing any work here.
+>
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+I dont think this series gets in the way of that tho. Claim
+and finish are split out, so a sequence counter fast path
+would replace how claim finds children, finish stays as is.
+Batch also takes the read lock once per call instead of once
+per child, so it cuts acquisitions today rather than adding
+new ones.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The empty first call still takes it, same as waitid today.
+If the counter idea works that path gets fixed for both.
 
-- [Medium] Race between the two legs of the test.
-- [Low] The commit message ("Test both SOCK_STREAM and _SEQPACKET.") does
-  not say that test_ns_same_local_loopback_ok (vmtest.sh:1140-1142,…
-- [Low] selftests/vsock: hardcoded SOCK_STREAM=1 breaks MIPS ABI in
-  vmtest.sh
+Is your objection to the syscall itself, or just that the
+locking work should come first?
 
---
-
-selftests/vsock: extend loopback tests with SEQPACKET
-
-This commit extends the two-namespace loopback tests in vmtest.sh. Each case
-now runs once with SOCK_STREAM and once with SOCK_SEQPACKET. A test passes
-only if both legs return the same result and that result matches the
-expected one.
-
-> Test both SOCK_STREAM and _SEQPACKET.
-
-[Severity: Low]
-Should the commit message say that test_ns_same_local_loopback_ok() now
-depends on the earlier patch in this series, "vsock: allow SEQPACKET for
-local-mode same-ns loopback"?
-
-That patch changes vsock_loopback_seqpacket_allow() from:
-
-    return vsock_net_mode_global(vsk);
-
-to:
-
-    return true;
-
-Without that change, the kernel refuses the local0 -> local0 SEQPACKET
-connect. rc1 then comes back as 1 while exp_rc is 0, so a test that passed
-before now fails.
-
-> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-> index c20fe07065d9c..8521a0b6adb02 100755
-> --- a/tools/testing/selftests/vsock/vmtest.sh
-> +++ b/tools/testing/selftests/vsock/vmtest.sh
-> @@ -1102,16 +1102,19 @@ __test_loopback_two_netns_sotype() {
->  
->  __test_loopback_two_netns() {
->  	local -r SOCK_STREAM=1
-> +	local -r SOCK_SEQPACKET=5
-
-[Severity: Low]
-Is SOCK_STREAM=1 right on every architecture this script runs on?
-
-This patch adds SOCK_SEQPACKET=5 next to the SOCK_STREAM=1 that an
-earlier patch in this series introduced. Both values are passed to
-socat as socktype=, and socat hands that number straight to
-socket(), so it has to match the host ABI. SOCK_SEQPACKET is 5
-everywhere. MIPS, however, selects ARCH_HAS_SOCKET_TYPES, and
-arch/mips/include/asm/socket.h defines:
-
-    SOCK_DGRAM  = 1,
-    SOCK_STREAM = 2,
-
-On a MIPS host the STREAM leg therefore creates an AF_VSOCK
-SOCK_DGRAM socket. vsock_create() wires that socket up to
-vsock_dgram_ops, whose .listen is sock_no_listen(). The socat
-listener exits right away, and host_wait_for_listener() then waits
-until its timeout expires.
-
-After that, test_ns_diff_global_to_global_loopback_ok() and
-test_ns_same_local_loopback_ok() get rc0=1 and fail. The three
-loopback _fails tests are worse. There rc0=1 for the wrong reason,
-the SEQPACKET leg also returns 1, and the new
-rc0 == rc1 == exp_rc check reports KSFT_PASS. Namespace isolation
-for SOCK_STREAM was never actually exercised.
-
-Before this series the script did not pass socktype= at all, so
-socat used the host's own stream type, and MIPS worked. Could the
-STREAM leg leave socktype= off and rely on socat's default, or is
-there a reason to keep it explicit? If it has to stay explicit,
-would it be better to look the value up at runtime instead of
-hardcoding it?
-
-[ ... ]
-
->  	__test_loopback_two_netns_sotype "$@" "$SOCK_STREAM"
->  	rc0=$?
-> +	__test_loopback_two_netns_sotype "$@" "$SOCK_SEQPACKET"
-> +	rc1=$?
-
-[Severity: Medium]
-Can the SEQPACKET leg race with the teardown of the STREAM listener here?
-
-Both legs use the same ns1 and the same fixed port, set in
-__test_loopback_two_netns_sotype():
-
-    local port=12345
-
-terminate_pids() tears down the STREAM leg's listener. It only sends a
-signal and never waits for the process to exit:
-
-    kill -SIGTERM "${pid}" &>/dev/null || :
-
-On the kernel side, __vsock_find_bound_socket_net() compares cid, port and
-vsock_net_check_mode(), but not sk_type, so STREAM and SEQPACKET share one
-port space. If the old socat still holds its listening socket when the new
-one binds, __vsock_bind_connectible() fails:
-
-    if (__vsock_find_bound_socket_net(&new_addr, net))
-        return -EADDRINUSE;
-
-Nobody sees that error, because the listener's stderr is redirected to
-/dev/null.
-
-wait_for_listener() also matches on the port alone:
-
-    if ss --listening --vsock --numeric | grep -q ":${port} "; then
-
-So it can match the dying STREAM listener and return before the SEQPACKET
-listener exists.
-
-In the three loopback _fails tests (exp_rc=1), the STREAM listener is always
-killed while blocked in accept(). If the race hits there, rc1=1 matches
-exp_rc, and the SEQPACKET leg passes without testing namespace isolation.
-
-In test_ns_diff_global_to_global_loopback_ok() and
-test_ns_same_local_loopback_ok(), the same race gives rc1=1 and a spurious
-failure.
-
-Would it make sense to wait for the listener pid after terminate_pids(), use
-a different port for each socket type, or make the readiness check
-type-aware?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34%40rbox.co
+--- Thanks!
