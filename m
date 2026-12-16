@@ -1,92 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420955;
-	b=O/VS/E0pUq3K/enV7QBvv4CVyE65DsHtpeFTv9avhDKY+rMr5kzs/uruyTR2DsFpyNIs
-	 VUZoVSewT+1aVKDApvigenaRN7he+WzvGg4HwzPt+u31NnAgwI3l7rBrOK22QqH07eu/Y
-	 h3P6VL4LHEeCoe7infmlKD23eXqGsPhByntsrRisrLUcF7a312ziJKYjGhZCjATUARtzD
-	 c2lXeHAd7rqC7TWfEQhacL8XwGJhrMnjy9oBy8qmPkb68vUJIdgn2uLTXGOKXEnHWF/Rl
-	 WZbS+aezX/C019v4gIxgIXT0kJpRsl2Untm/LYth4ymK6algqXL93uBTp3Wj2YhLvog==
+	t=1797421545;
+	b=nCAsLUGPxuNHvbaJm/Gh7v6xqfBkLe9sDkrUtk1P2IOrD/HMZ6Ec2OAZNWT6/854hJbl
+	 r/4FvrmeSTRTol7dGf+3Pk015vd1tuxNauqq48pG31Q0a3ZFBYpB5olEolYj7eeDVsKC1
+	 q4+gON8fYl0y8jgrBOPzqtS8U2k8XvboKA9ZNlc6TWjmYIjNHz0xFOeOx3+ibPul12tFp
+	 kHLzWu7OzrW1K0Q5uaGynL3yFMf/wxZDxGkDIk7jPFigqMVoJc14ooCBp4YzW6BaOjsWk
+	 fS4NB9zdoBktukrMSEr+vR9DyRE8TtFnL8435beZWC/z0TiyBetO5OjNA/2s+JZoFPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420955;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=8staAeVfLqYwcmNkH4Er0N3So2PeXDMT2m3A5V++RWA=;
-	b=SuWp/4LcF88q1UT41KF0LSeuugWNecZJ4Qt58bf+nhPy3SJMQtLirNoifbD/uqG+QqIU
-	 ToLejLFujDoq9nbqrfEykKCESAYy2i+LzbutwmgIwslGwYlW665D0Xc1mccIJDF7R9Ymu
-	 uaIqoB5hyMQgVD6EldnLs2d/L+mTqMytDzKbLaUhGYP55FkBboM2St0LFM2cQk8s3/t2v
-	 1z6JrlyX7gO/d2fCecES/crXlMxo6or5OileWY8FXdCa8b8+hWrahA+IcyPUGgUR17lY+
-	 MxcZOcAyorZZHXq9suAi9C2CS3eIOafXoYxk3VN27FvNY/f2R+ES0ZWBktIVv8FC+uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421545;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=t3RDgbhQVX1goP2RgV2iKXZuv41p0H2keksmwQMuoWs=;
+	b=k6m7ifml+khWbqM6U5EBLBMIeBCaoDI9rvQUI4+CRU9HUWY0++9/z5i9et6L5VBETHWU
+	 D7XTvh+ag6EjkWrTrjvrD2uklHog0Vv8ckq2uI2Uf0mz9RV9aaeO82w1r2TByjltwhnpp
+	 RlPZYJUyqhpWEQmavqthQ3op13LH22wPYg2UlS6VFWJ/UnMTIGN37SSFo0hB5z3yhnA3s
+	 GHoNGBAR8Xqak+Af78OgI3blELeu+wicCu/7Iya8zkumJq78clXn2gmXN5hwYdrNeoKMn
+	 bDiefqXDS4UuKXyHMb/ix5Zg/c3SEzDEVK6iZgLsi9wCcgBu5mF/FNw2HXFxtFgv6og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T+4WXj3e;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwDsg8Ta;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B7B8606A31D;
-	Wed, 16 Dec 2026 11:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B7B8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E15A606A326;
+	Wed, 16 Dec 2026 11:45:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T+4WXj3e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797420956; x=1828956956;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=8staAeVfLqYwcmNkH4Er0N3So2PeXDMT2m3A5V++RWA=;
-  b=T+4WXj3eKTCmZ6nBBHd6HcX7kXsE0ZPH1jvuQGoMzIEtFQq1zwUEHU8k
-   LLnr448epaeZy3n4RfFxfTZGn3FTV88ilM5wwW8TsXgouolKcX2ZBKUpn
-   BnVrq/YGIVMY7Y0lCGpl3MAfGtdaMqD3mj4HNKAj/lq0WnGxIMoMJFfLk
-   Y61cF2+QlerbOc6bvYwLcVtawQkTl4wiF7U7EjdkiE56vdBoQPj7OGoSN
-   QeUL3kVZ+QeXS+Kl8hVFQ2sLFeN1yfbvQy8mM9C7a7hM9Zi3dPJJJYB27
-   lNHgr/zstMaOtgt5yfe0VoF+gBcFLRWrilAISVTnZ2iqB2G9gWsOPXozH
-   w==;
-X-CSE-ConnectionGUID: /hUxd5cIQ2+LUf6m2A57fQ==
-X-CSE-MsgGUID: WGqS3jwGSjaLvmPqFlGC7g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6526792"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6526792"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:35:55 -0800
-X-CSE-ConnectionGUID: yuWwBR48SXeSQNdl7w40OQ==
-X-CSE-MsgGUID: AFEz1r9pRF2iafi7mSUFjg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17816702"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:35:49 -0800
-Date: Wed, 16 Dec 2026 13:35:46 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Gustavo Luiz Duarte <gustavold@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	pmladek@suse.com, john.ogness@linutronix.de, printk@lists.linux.dev,
-	kernel-team@meta.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v3 1/4] netconsole: give the console of each
- target a unique name
-Message-ID: <ayJ3kk6knKngb8NR@ashevche-desk.local>
-References: <cover.1797363782.git.chris@chrisdown.name>
- <0048562aff42c3439efb96d03289fb056af6ed1e.1797363782.git.chris@chrisdown.name>
- <ayHftEEAiiK_Qp8q@ashevche-desk.local>
- <ayJKpBwWfTEwUjnf@chrisdown.name>
- <ayJXFtReS0gBtPGd@ashevche-desk.local>
- <ayJbtNe3XTUDfMOz@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwDsg8Ta
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F4371F01565;
+	Wed, 16 Dec 2026 11:45:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797421545;
+	bh=t3RDgbhQVX1goP2RgV2iKXZuv41p0H2keksmwQMuoWs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TwDsg8TaV8F2PnO5Ek18EU8JM4Egoc9kyHziG33ArRJjinGjiQhyr5t2mr2IHOj5B
+	 M7XCMMn6MsQ/FMip10sshwoQ835IJB9BKuWuRs4wnC7Lzjixlzyzdo7JlG7ub2dTwI
+	 6K9W9/lB/sLx3UQr0dYDsTNJMuRQDw4mIe6ZMyocG7EAd0d7/4d595vX5JQ9A9PtGR
+	 eoRe+7rm1NwvNsdZRiHJ66JjkZIIscK3Q+E/Y8fD0warSOd8GiFMfPFD8rMIWh5a5Z
+	 72Pn/+TUj+V7w3rJuY95aXWN5+A5qiSjeiW+FiZcv5m5VrGYSmwLMEsSvfsR3GG2B3
+	 XOZ99BwdnADZg==
+Subject: Re: [PATCH net-next v3] selftests: net: nat6to4.sh: clean up network
+ namespace on exit
+From: netdev-bot+sashiko@kernel.org
+To: sstamou@redhat.com
+Cc: davem@davemloft.net, edumazet@kernel.org, hangbin.liu@linux.dev,
+ horms@kernel.org, kuba@kernel.org, linux-kselftest@vger.kernel.org,
+ netdev@vger.kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ willemb@google.com, liuhangbin@kylinos.cn
+Date: Wed, 16 Dec 2026 11:45:43 +0000
+Message-ID: <179742154379.3136.8403880183898524793@kernel.org>
+In-Reply-To: <20261215110149.39630-2-sstamou@redhat.com>
+References: <20261215110149.39630-2-sstamou@redhat.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -96,33 +64,94 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayJbtNe3XTUDfMOz@chrisdown.name>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 16, 2026 at 09:36:52AM +0000, Chris Down wrote:
-> Andy Shevchenko writes:
-> >So, everything that depends on it from user space will be broken.
-> 
-> Hmm? The renaming in general comes from 0d97bae9abbe ("netconsole: register
-> one console per target") and not from this series. Or are you referring to
-> something else?
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-So, this series renames it again, right?
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-> The commit message for that series already says that console=netcon0 no
-> longer refers to netconsole and shows the new /proc/consoles output.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-But does it clearly say that it's a deliberate ABI breakage with expectation
-that nobody relies on it so far? Sorry, the thread is gone from my mailbox
-I need to retrieve it to read again.
+- [Medium] The EXIT trap is installed even when `ip netns add` fails,
+  which contradicts the patch's own v3 changelog.
+- [Low] The patch fixes a real, user-visible bug: every run of
+  tools/testing/selftests/net/nat6to4.sh leaves a 'ns-peer-XXXXXX'…
 
-> Or did I miss your point?
+--
+
+selftests: net: nat6to4.sh: clean up network namespace on exit
+
+This patch adds a cleanup() function and an EXIT trap to nat6to4.sh. The
+ns-peer-XXXXXX network namespace that the test creates is then deleted
+when the script exits.
+
+> Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> Signed-off-by: Stella Stamou <sstamou@redhat.com>
+
+[Severity: Low]
+Should this patch carry a Fixes: tag?
+
+All lines of nat6to4.sh at the baseline come from the commit that added
+the test. That version ran ip netns add "${NS}" and never deleted the
+namespace. The script is listed in TEST_PROGS in
+tools/testing/selftests/net/Makefile, so every run of the net selftests
+leaves a namespace behind.
+
+Something like this would help route the fix to net and stable:
+
+Fixes: 567766954b2d ("selftests: net: add test case for NAT46 looping back dst")
+
+> diff --git a/tools/testing/selftests/net/nat6to4.sh b/tools/testing/selftests/net/nat6to4.sh
+> index 0ee859b622a4b..8d275b6d78a61 100755
+> --- a/tools/testing/selftests/net/nat6to4.sh
+> +++ b/tools/testing/selftests/net/nat6to4.sh
+> @@ -1,9 +1,15 @@
+>  #!/bin/bash
+>  # SPDX-License-Identifier: GPL-2.0
+>  
+> +cleanup() {
+> +   ip netns delete "${NS}"
+> +}
+> +
+>  NS="ns-peer-$(mktemp -u XXXXXX)"
+>  
+>  ip netns add "${NS}"
+> +trap cleanup EXIT
+
+[Severity: Medium]
+The v3 changelog says:
+
+  v3: Set the trap after "ip netns add" succeeds, so a failed
+  namespace creation doesn't try to delete a namespace that was
+  never created.
+
+Does the code do that?
+
+The return status of ip netns add is not checked, and the script has no
+set -e. So trap cleanup EXIT is installed whether or not the namespace
+was created.
+
+If ip netns add fails, for example with EPERM when run without root, the
+script keeps going. At exit, cleanup() runs ip netns delete "${NS}" and
+prints a spurious error.
+
+If ip netns add fails with EEXIST because a namespace with the same
+mktemp -u name already exists, can cleanup() delete a namespace that
+this script did not create?
+
+Would something like this match the changelog?
+
+    ip netns add "${NS}" || exit 1
+    trap cleanup EXIT
+
+If a skip code is preferred instead, note that this script does not
+source lib.sh, so ksft_skip is not defined here.
+
+[ ... ]
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215110149.39630-2-sstamou%40redhat.com
