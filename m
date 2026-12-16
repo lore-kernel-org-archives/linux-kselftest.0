@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.237
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411081;
-	b=rh3+4IeZ2sP1Q9qBaBfAAR8t5tH7keOy45J26o9C6sMix+U6nVJDLGhEZzSs3TvPhZhE
-	 6/ZRJmpbMtIywWsl69RL6+c1KfIFGSSGPyNvm+NlQgXRRrvaLBu4c7xJplCKF5tIf7UKi
-	 JH3CfCrJ42UPRwjBk0VwZTpmIbYAzvWiE8A+BU40n706/TBClDukaYAqSk/yUMNmAm541
-	 G9I+spJsSQ3OBqF2p97pd4sVJ4U8JyCR7nX79Z9gGMPoU+vYIKYMjuNIwRYbYE6jg+Dhe
-	 MBFIZgWQwuziD1kz1ypYe0ysFuHWGNH6yokh/rgcpdbXttdJ0egpIpygZ80MkKqXCbw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411081;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UmZ8biEbe8YjCCdD+3CkYw1UvQMJGyxXmBAnHO0+BmQ=;
-	b=d6GpjDnRCpCrJhVeHkkld0gsulixmPatgUerViLk7ULluX51e1H1NvI7Kw0W7aTp5Ziz
-	 nALvgds0T9CppzpPPNvfdZwTK12bonZ98CXb31lVPVQIjb9lwQfHAP+OK3ExOhKFnf8sw
-	 JX95e68zX8MD4BP4taIGnKE9YL80NndubxNdSgjJJ3jcIZ8x7HcPMgLsvg+0mYhgosFAg
-	 SudrTfabmtpR44sWOkQzKcYqLvQTtW4QlilJ3LKz24c8MszwXVl2oDMwYxYLfFQoigGu3
-	 li2xpD51PIzhSyvac/RxKxJ0NyFzDqkZ9OiH4MsMwvR/8tqaCe+ARsyzB6/xfES9iKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AGztYAeT;
-	arc=none smtp.remote-ip=95.215.58.237
-Received: from mta1.migadu.com (out-237.mta1.migadu.com [95.215.58.237])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797411640;
+	b=pjXsnOqRx0qrSwKUD8NxiD/DLOBSVpreEsSpshSoX0+oYX7W5rbEHKKXhyLABtcJkTP9
+	 Asf1rsNYfkBenOCwqru3LOsE3y6jhsT3tVGC5IgWdNCnAQQNhNaSCyNWqw2twNfzi1hWW
+	 pnJS7+pO8oi1P9EzRWuv4o+m12IeA7lQ8dUM8OpbHLv8bt/Hg3k9ZwimqD2y45UNfmV2B
+	 MMd9BsRNTTU4HMcAvDUIEhbeyJOYy1YIFIYgQCS3+LEgt7J68LSgO1di1pnn+BrVOs7U5
+	 SGytTFENnk7r8HTuuL6ZJzmUxml4V8vSAupRy5UtT6VsNlAMkCmnxEBAIpT/DPHMqmg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411640;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=KjPVJdhZR+XtCbQXOMnDLiKVqxfPLvWTYzY+FKmNrbA=;
+	b=WLWmEw423+GFbw4MnGZtxDVBSLRCGHo51lbZCqv6ycEAcHy/rBHxlNuZv2naY1s79rZJ
+	 fhBRywTNqP5W49V6fLY+6ww0GH7TFXrJn2zcsVmwKdlKpcAJh8lKu9zLnpp1LjUtGWfiU
+	 PQWOz5J5JPg8njFCiw5x+zrRz0OZXLMpAFHT0A0J7DeQHihVUwQAuqXDi/G6Y3Ex0SjBe
+	 Z2SLx2DmkpLM9W24luHG3xLluvTlJAt93hfMvHYXny1Ar7KYycSY/zK4+5SZ+Zrrj0utT
+	 y6H6JpsfZZYEMqv9lWdDZ5xUBuot0L1/uNLNhznzJfs0RAOAKwNBS2Sq+2mi5ln6O8Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHhpzru2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D1E4606A31F;
+	Wed, 16 Dec 2026 09:00:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHhpzru2
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797411639;
+	b=KFNiSujKcyaon8dNtdyOdxpYrT+8GdHObckVZFPBn/PS7SjmDA7oKtFeMfUISyKtmDEh
+	 NXYeddiEHVOVjMown7PLKX4CImrBOAhVWXVGCAeSqMyN1TIX35azwGXuOwWEdOyGRQcA0
+	 poWLfrwkESSF+ckv7W+pLRm4lqHcQXDPESfhob6DsaEJBCoD5YVpvF/ZJUSXGC03q//FO
+	 oY4G+Try3mipOyLu4iRMZ7V+wW7DhdK0mD+XI9D3Y4FaIAh1qnKCwe+ldwzDcIWraPqTu
+	 t/BdkGbZBPqefpH6NT0P+l4S7AtrK6SSJL52GXh4AJvr+SoouABZBjElNTKAwFgslkQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797411639;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=KjPVJdhZR+XtCbQXOMnDLiKVqxfPLvWTYzY+FKmNrbA=;
+	b=pPJ9GjL4mxT2UtBXsBDop+yhFeCYL76QbhwK1lU1E6N1TXFkSbKUOOMWlwBaBx1v/Nj7
+	 xDnCvqWgXlmn6PnSAQg1RXitXloRqYuJLg7vQj06Cz+mXhaEJEPuV9U6ISgsI46Q1y5MP
+	 nwFbRaUzix7ITh+u9zL4wAVgKvNZVCOrFUk4u4KmC85k9nM4e0hdHEfiye33+ndoL55xh
+	 GU//dVUy0mVyS+KXS1caL4XwSchM7wk6ooeczkeJKqb49ZIun3i+Qx5wkBGy/fRHxynFD
+	 T99ZPhWExZNm/TOTs0eofivuVTp5styt4WSC6ZUhQvz327AePEnahbs/4pF/bAKDO5g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E674606A321
-	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 08:51:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E674606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AGztYAeT
-X-Envelope-To: linux-kselftest@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Fr9hPAB5fMezAB25jh7Pe9l9sT3bfObIJAfWcNBCgHM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797411077; v=1; x=1798015877;
- b=AGztYAeTHSFZOzLgHnr2j5YUJPjTa67tf4nrxzsTIOjKm/TZbRSYZJQ/3gr3O3Z4YnxeqdRc
- /oovpj+VBdMVLzVPLu6qIRokfB8BeWl/MRgZ2GLBhdl5eyatQeNXBwgkEJPMVmRvW1SYCgYSLYK
- WkAMQ7X5TJXVH5tJJS6L78NI=
-X-Envelope-To: linux-kselftest@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 684199989c717c98;
-	Wed, 16 Dec 2026 08:51:16 +0000
-X-Mizu-Trace-ID: 684199989c717c98
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9bb9b397-71a7-4e9c-9c21-977edf0ccf5b@linux.dev>
-Date: Wed, 16 Dec 2026 09:51:11 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id B972F1F01562;
+	Wed, 16 Dec 2026 09:00:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797411639;
+	bh=KjPVJdhZR+XtCbQXOMnDLiKVqxfPLvWTYzY+FKmNrbA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=cHhpzru2XVxzjeIOJp4BrLWfcE0RquxJ5kSCz9ZtzsxbwcGWw+M2HMrqIpLwt//3o
+	 Jv0JrLzrP3X1+bAcdKqus62691tFxaeF2dUcsm377wgWBSs2/i6WdWRWlykGS9HgiH
+	 m6Lp+EhU1t/uS+5L3sPxsLUMwvVWpxiujMmdb5+9RRV6TmG8SiOLs/1fQx+eyN8DE/
+	 x8T39jCo0OgyxQbAnWFqmj3uA1d1VpKt8Gk2XnlfuOWly55rZiirh0sPziXxNHV6Dq
+	 r4Zs3u+Vi7DOT2/qUpP1Xu4q1hjBmROH+h61Qgxu4D2VThbLanzCVVitiv27wAShrK
+	 7/zb53VAvi9kQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1F19A545B9;
+	Wed, 16 Dec 2026 09:00:38 +0000 (UTC)
+From: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
+Subject: [PATCH net-next v6 0/5] lisp: add a LISP (RFC 9300) tunnel device
+Date: Wed, 16 Dec 2026 10:00:30 +0100
+Message-Id: <20261216-for-upstream-lisp-v1-v6-0-93df2392ef17@free.fr>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -58,888 +83,238 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v14 02/10] riscv: add support for SBI Supervisor Software
- Events extension
-To: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>, pjw@kernel.org,
- palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
- himanshu.chauhan@oss.qualcomm.com, conor@kernel.org,
- anup.patel@oss.qualcomm.com
-Cc: cuiyunhui@bytedance.com, atish.patra@linux.dev, peterz@infradead.org,
- mingo@redhat.com, acme@kernel.org, namhyung@kernel.org,
- mark.rutland@arm.com, alexander.shishkin@linux.intel.com, jolsa@kernel.org,
- irogers@google.com, adrian.hunter@intel.com, james.clark@linaro.org,
- will@kernel.org, tglx@kernel.org, corbet@lwn.net, rdunlap@infradead.org,
- shuah@kernel.org, yuanzhu@bytedance.com, yang.susheng@zte.com.cn,
- linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-References: <20261202070003.42491-12-zhangzhanpeng.jasper@bytedance.com>
- <20261202070003.42491-14-zhangzhanpeng.jasper@bytedance.com>
-Content-Language: en-US
-From: Clement Leger <clement.leger@linux.dev>
-In-Reply-To: <20261202070003.42491-14-zhangzhanpeng.jasper@bytedance.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAC5TImsC/33NwWrDMAwG4FcpPs/Fsh3H7qnvMXZwbHk1bEmw0
+ 9BR8u4TuTQ5pCAE4pc+PVnFkrGyy+nJCs655qGnwXycWLj5/ht5jjQzKaQBkIanofD7WKeC/pf
+ /5DryGXinWx+Ms5G2GJ2OBVN+rOwn63HiPT4m9kXJLddpKH/rvxnW/D1NJXirrPS6Cym67poK4
+ jmVlZvllrAHhCTCWLRGu6Awyj2hXgS1A0IR0YAw6KMDleKe0BsC4IDQRGgIbSMkYPK4J5otoQ6
+ IhggnoAPbeohgX8SyLP8r0on9zAEAAA==
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Vincent Jardin <vjardin@free.fr>, Donald Hunter <donald.hunter@gmail.com>, 
+ Nicolas Dichtel <nicolas.dichtel@6wind.com>, 
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>, 
+ Danielle Ratson <danieller@nvidia.com>, 
+ Willem de Bruijn <willemb@google.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797411636; l=9776;
+ i=vjardin@free.fr; s=20260525; h=from:subject:message-id;
+ bh=rHw1NsG5Vv70Bc1AlrBZLBG0CDDVqJ6QjwwPnrDRL+8=;
+ b=uMKuEt593mN+Lx4dOrmUeEJZ61zZawRw+2xZqB93O+DpD+qojIbE5ynh6AXBQ5bywIEZGJYhv
+ S0fqoKebe3MCflLB3ckOrdomzwFHIFvfx8OWsBLoi8CiLWVl3lGeIp9
+X-Developer-Key: i=vjardin@free.fr; a=ed25519;
+ pk=hppgLeFpGpKOi7LNwGEZ4jOYofJCoGd4Jf1ltAabiLw=
+X-Endpoint-Received: by B4 Relay for vjardin@free.fr/20260525 with
+ auth_id=871
+X-Original-From: Vincent Jardin <vjardin@free.fr>
+Reply-To: vjardin@free.fr
 
+LISP (Locator/ID Separation Protocol, RFC 9300) carries the packets sent
+to an endpoint identifier (EID) over UDP, to a routing locator (RLOC) of
+the site of that EID. An EID prefix and its RLOCs are a mapping, which
+the LISP control plane (RFC 9301) provides.
 
+This series adds the data plane of a LISP router (xTR): a tunnel device,
+link kind "lisp", for IPv4 and IPv6 EIDs over IPv4 and IPv6 RLOCs.
 
-On 12/2/26 08:00, Zhanpeng Zhang wrote:
-> From: Clément Léger <cleger@rivosinc.com>
-> 
-> The SBI SSE extension allows firmware to notify supervisor software of
-> events that must be delivered independently of normal S-mode interrupts.
-> Firmware saves the minimal state required to enter the supervisor handler,
-> and Linux builds the synthetic handler context around it.
-> 
-> SSE can arrive while Linux is already in an exception entry path. At that
-> point sscratch and tp may be in the middle of the normal trap-entry
-> exchange, so they cannot always identify current. Store current in a
-> per-CPU slot and use the hart ID passed by firmware to recover it.
-> During a task switch, resolve the fallback task in a temporary register
-> before updating tp, so a higher-priority SSE cannot observe a temporary
-> NULL tp. If a nested kernel trap has just swapped tp into sscratch, use
-> sscratch when both the slot and the interrupted tp are unset.
-> 
-> Track the lockdep interrupt state with irqentry_nmi_enter() and
-> irqentry_nmi_exit(), and select TRACE_IRQFLAGS_NMI_SUPPORT. SSE can
-> interrupt a context whose tracked IRQ state is enabled even though
-> hardware interrupts are masked in the handler.
-> 
-> Give each event, including each CPU instance of a local event, a dedicated
-> stack and shadow call stack. Synchronize vmapped stack ranges before
-> unmasking events so that the handler cannot take a vmalloc fault while
-> running in an NMI-like context.
-> 
-> The handler is a synthetic supervisor episode, but completion must resume
-> the context interrupted by the SSE. Preserve stvec and, when the hypervisor
-> extension is present, hstatus across the handler. Read the interrupted a6
-> and a7 values from the SSE attributes, construct pt_regs for the
-> interrupted context, and write back any changes made by the handler.
-> 
-> Nested exceptions on the SSE event stack temporarily replace both
-> TASK_TI_KERNEL_SP and TASK_TI_USER_SP. Preserve their original values
-> across the handler and restore them before completing the event, so a
-> nested exception cannot leave the interrupted task referring to the event
-> stack.
-> 
-> On RV64 with an MMU, early trap entry also uses thread_info.a0/a1/a2
-> as scratch slots before saving the full register frame. An SSE handler
-> can interrupt that window and take a nested fault which overwrites the
-> same slots. Preserve them in already-saved callee-saved registers and
-> restore them before resuming the interrupted entry path.
-> 
-> Disable preemption while initializing the per-CPU entry-task slot.
-> CPU hotplug callbacks run in a preemptible thread, and this write
-> happens before the guards around the local SBI operations.
-> 
-> Compile the stack TLB helper only for VMAP_STACK or SHADOW_CALL_STACK,
-> its only users, to avoid an unused-function warning in other builds.
-> 
-> Keep an explicit EVENT_REGISTER not-supported result distinct from other
-> firmware failures. This lets clients select another delivery mechanism
-> only when firmware has positively rejected the requested event.
-> 
-> Link: https://lore.kernel.org/r/as79MHtNYd-VbUug@hu-himchau-blr.qualcomm.com/
-> Link: https://lore.kernel.org/r/69a099c3-082e-43b8-82f5-122d32df5eff@linux.dev/
-> Link: https://sashiko.dev/#/patchset/20261119120824.13969-13-zhangzhanpeng.jasper%40bytedance.com?part=2
-> Reported-by: kernel test robot <lkp@intel.com>
-> Closes: https://lore.kernel.org/oe-kbuild-all/202610020009.P3ILnDi1-lkp@intel.com/
-> Signed-off-by: Clément Léger <cleger@rivosinc.com>
-> Co-developed-by: Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
-> Signed-off-by: Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
-> Co-developed-by: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
-> Signed-off-by: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
-> ---
->   arch/riscv/Kconfig                   |   1 +
->   arch/riscv/include/asm/asm.h         |  14 +-
->   arch/riscv/include/asm/scs.h         |   7 +
->   arch/riscv/include/asm/sse.h         |  82 +++++++++
->   arch/riscv/include/asm/thread_info.h |   1 +
->   arch/riscv/kernel/Makefile           |   1 +
->   arch/riscv/kernel/asm-offsets.c      |  14 ++
->   arch/riscv/kernel/entry.S            |  14 ++
->   arch/riscv/kernel/sbi_sse.c          | 252 +++++++++++++++++++++++++++
->   arch/riscv/kernel/sbi_sse_entry.S    | 242 +++++++++++++++++++++++++
->   10 files changed, 625 insertions(+), 3 deletions(-)
->   create mode 100644 arch/riscv/include/asm/sse.h
->   create mode 100644 arch/riscv/kernel/sbi_sse.c
->   create mode 100644 arch/riscv/kernel/sbi_sse_entry.S
-> 
-> diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
-> index d2db8f40c616..5501c02a07eb 100644
-> --- a/arch/riscv/Kconfig
-> +++ b/arch/riscv/Kconfig
-> @@ -225,6 +225,7 @@ config RISCV
->   	select SYSCTL_EXCEPTION_TRACE
->   	select THREAD_INFO_IN_TASK
->   	select TRACE_IRQFLAGS_SUPPORT
-> +	select TRACE_IRQFLAGS_NMI_SUPPORT
->   	select UACCESS_MEMCPY if !MMU
->   	select VDSO_DATASTORE if MMU
->   	select VDSO_GETRANDOM if MMU && 64BIT
-> diff --git a/arch/riscv/include/asm/asm.h b/arch/riscv/include/asm/asm.h
-> index b8bf842d4c13..e1196caea02d 100644
-> --- a/arch/riscv/include/asm/asm.h
-> +++ b/arch/riscv/include/asm/asm.h
-> @@ -91,16 +91,24 @@
->   .endm
->   
->   #ifdef CONFIG_SMP
-> -.macro asm_per_cpu dst sym tmp
-> -	lw    \tmp, TASK_TI_CPU_NUM(tp)
-> -	slli  \tmp, \tmp, RISCV_LGPTR
-> +.macro asm_per_cpu_with_cpu dst sym tmp cpu
-> +	slli  \tmp, \cpu, RISCV_LGPTR
->   	la    \dst, __per_cpu_offset
->   	add   \dst, \dst, \tmp
->   	REG_L \tmp, 0(\dst)
->   	la    \dst, \sym
->   	add   \dst, \dst, \tmp
->   .endm
-> +
-> +.macro asm_per_cpu dst sym tmp
-> +	lw \tmp, TASK_TI_CPU_NUM(tp)
-> +	asm_per_cpu_with_cpu \dst \sym \tmp \tmp
-> +.endm
->   #else /* CONFIG_SMP */
-> +.macro asm_per_cpu_with_cpu dst sym tmp cpu
-> +	la    \dst, \sym
-> +.endm
-> +
->   .macro asm_per_cpu dst sym tmp
->   	la    \dst, \sym
->   .endm
-> diff --git a/arch/riscv/include/asm/scs.h b/arch/riscv/include/asm/scs.h
-> index 49e40eef4ed7..af16b1cb974e 100644
-> --- a/arch/riscv/include/asm/scs.h
-> +++ b/arch/riscv/include/asm/scs.h
-> @@ -18,6 +18,11 @@
->   	load_per_cpu gp, irq_shadow_call_stack_ptr, \tmp
->   .endm
->   
-> +/* Load the per-CPU IRQ shadow call stack to gp. */
-> +.macro scs_load_sse_stack reg_evt
-> +	REG_L gp, SSE_REG_EVT_SHADOW_STACK(\reg_evt)
-> +.endm
-> +
->   /* Load task_scs_sp(current) to gp. */
->   .macro scs_load_current
->   	REG_L	gp, TASK_TI_SCS_SP(tp)
-> @@ -49,6 +54,8 @@
->   .endm
->   .macro scs_load_irq_stack tmp
->   .endm
-> +.macro scs_load_sse_stack reg_evt
-> +.endm
->   .macro scs_load_current
->   .endm
->   .macro scs_load_current_if_from_user status, tmp
-> diff --git a/arch/riscv/include/asm/sse.h b/arch/riscv/include/asm/sse.h
-> new file mode 100644
-> index 000000000000..cbd8618c6e00
-> --- /dev/null
-> +++ b/arch/riscv/include/asm/sse.h
-> @@ -0,0 +1,82 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/*
-> + * Copyright (C) 2024 Rivos Inc.
-> + */
-> +#ifndef __ASM_SSE_H
-> +#define __ASM_SSE_H
-> +
-> +#include <linux/printk.h>
-> +#include <linux/types.h>
-> +
-> +#include <asm/sbi.h>
-> +
-> +static inline bool riscv_sse_available(void)
-> +{
-> +#ifdef CONFIG_RISCV_SBI
-> +	return sbi_probe_extension(SBI_EXT_SSE) > 0;
-> +#else
-> +	return false;
-> +#endif
-> +}
-> +
-> +static inline void riscv_sse_mask_current_hart(void)
-> +{
-> +#ifdef CONFIG_RISCV_SBI
-> +	struct sbiret ret;
-> +
-> +	if (!riscv_sse_available())
-> +		return;
-> +
-> +	ret = sbi_ecall(SBI_EXT_SSE, SBI_SSE_HART_MASK, 0, 0, 0, 0, 0, 0);
-> +	if (ret.error && ret.error != SBI_ERR_ALREADY_STOPPED)
-> +		pr_emerg("SSE hart mask failed: %ld\n", ret.error);
-> +#endif
-> +}
-> +
-> +#ifdef CONFIG_RISCV_SBI_SSE
-> +
-> +struct sse_event_interrupted_state {
-> +	unsigned long a6;
-> +	unsigned long a7;
-> +};
-> +
-> +struct sse_event_arch_data {
-> +	void *stack;
-> +	void *shadow_stack;
-> +	unsigned long tmp;
-> +	struct sse_event_interrupted_state *interrupted;
-> +	phys_addr_t interrupted_phys;
-> +	u32 evt_id;
-> +	unsigned long hart_id;
-> +	unsigned int cpu_id;
-> +};
-> +
-> +struct riscv_sse_interrupted_context {
-> +	struct pt_regs *regs;
-> +	unsigned long hstatus;
-> +};
-> +
-> +static inline bool sse_event_is_global(u32 evt)
-> +{
-> +	return !!(evt & SBI_SSE_EVENT_GLOBAL);
-> +}
-> +
-> +void arch_sse_event_update_cpu(struct sse_event_arch_data *arch_evt, int cpu);
-> +int arch_sse_init_event(struct sse_event_arch_data *arch_evt, u32 evt_id,
-> +			int cpu);
-> +void arch_sse_free_event(struct sse_event_arch_data *arch_evt);
-> +int arch_sse_register_event(struct sse_event_arch_data *arch_evt);
-> +void arch_sse_init_cpu(void);
-> +
-> +void sse_handle_event(struct sse_event_arch_data *arch_evt,
-> +		      struct pt_regs *regs);
-> +asmlinkage void handle_sse(void);
-> +asmlinkage void noinstr do_sse(struct sse_event_arch_data *arch_evt,
-> +			       struct pt_regs *regs, unsigned long hstatus);
-> +
-> +const struct riscv_sse_interrupted_context *
-> +riscv_sse_get_interrupted_context(void);
-> +
-> +#endif
-> +
-> +#endif
-> diff --git a/arch/riscv/include/asm/thread_info.h b/arch/riscv/include/asm/thread_info.h
-> index 55019fdfa9ec..d14b45610c73 100644
-> --- a/arch/riscv/include/asm/thread_info.h
-> +++ b/arch/riscv/include/asm/thread_info.h
-> @@ -36,6 +36,7 @@
->   #define OVERFLOW_STACK_SIZE     SZ_4K
->   
->   #define IRQ_STACK_SIZE		THREAD_SIZE
-> +#define SSE_STACK_SIZE		THREAD_SIZE
->   
->   #ifndef __ASSEMBLER__
->   
-> diff --git a/arch/riscv/kernel/Makefile b/arch/riscv/kernel/Makefile
-> index f54c336bf547..0728362ba0ae 100644
-> --- a/arch/riscv/kernel/Makefile
-> +++ b/arch/riscv/kernel/Makefile
-> @@ -101,6 +101,7 @@ obj-$(CONFIG_DYNAMIC_FTRACE)	+= mcount-dyn.o
->   obj-$(CONFIG_PERF_EVENTS)	+= perf_callchain.o
->   obj-$(CONFIG_HAVE_PERF_REGS)	+= perf_regs.o
->   obj-$(CONFIG_RISCV_SBI)		+= sbi.o sbi_ecall.o
-> +obj-$(CONFIG_RISCV_SBI_SSE)	+= sbi_sse.o sbi_sse_entry.o
->   ifeq ($(CONFIG_RISCV_SBI), y)
->   obj-$(CONFIG_SMP)		+= sbi-ipi.o
->   obj-$(CONFIG_SMP) += cpu_ops_sbi.o
-> diff --git a/arch/riscv/kernel/asm-offsets.c b/arch/riscv/kernel/asm-offsets.c
-> index a75f0cfea1e9..15363703cdd6 100644
-> --- a/arch/riscv/kernel/asm-offsets.c
-> +++ b/arch/riscv/kernel/asm-offsets.c
-> @@ -15,6 +15,8 @@
->   #include <asm/ptrace.h>
->   #include <asm/cpu_ops_sbi.h>
->   #include <asm/stacktrace.h>
-> +#include <asm/sbi.h>
-> +#include <asm/sse.h>
->   #include <asm/suspend.h>
->   
->   void asm_offsets(void);
-> @@ -533,6 +535,18 @@ void asm_offsets(void)
->   	DEFINE(FREGS_A6,	    offsetof(struct __arch_ftrace_regs, a6));
->   	DEFINE(FREGS_A7,	    offsetof(struct __arch_ftrace_regs, a7));
->   #endif
-> +
-> +#ifdef CONFIG_RISCV_SBI_SSE
-> +	OFFSET(SSE_REG_EVT_STACK, sse_event_arch_data, stack);
-> +	OFFSET(SSE_REG_EVT_SHADOW_STACK, sse_event_arch_data, shadow_stack);
-> +	OFFSET(SSE_REG_EVT_TMP, sse_event_arch_data, tmp);
-> +	OFFSET(SSE_REG_HART_ID, sse_event_arch_data, hart_id);
-> +	OFFSET(SSE_REG_CPU_ID, sse_event_arch_data, cpu_id);
-> +
-> +	DEFINE(SBI_EXT_SSE, SBI_EXT_SSE);
-> +	DEFINE(SBI_SSE_EVENT_COMPLETE, SBI_SSE_EVENT_COMPLETE);
-> +	DEFINE(ASM_NR_CPUS, CONFIG_NR_CPUS);
-> +#endif
->   #ifdef CONFIG_RISCV_SBI
->   	DEFINE(SBI_EXT_FWFT, SBI_EXT_FWFT);
->   	DEFINE(SBI_EXT_FWFT_SET, SBI_EXT_FWFT_SET);
-> diff --git a/arch/riscv/kernel/entry.S b/arch/riscv/kernel/entry.S
-> index 628b85e3915a..01d024789b0e 100644
-> --- a/arch/riscv/kernel/entry.S
-> +++ b/arch/riscv/kernel/entry.S
-> @@ -424,6 +424,15 @@ SYM_FUNC_END(call_on_irq_stack)
->    * arguments are passed to schedule_tail.
->    */
->   SYM_FUNC_START(__switch_to)
-> +#ifdef CONFIG_RISCV_SBI_SSE
-> +	/*
-> +	 * Mark the interval where tp changes from prev to next. SSE entry uses
-> +	 * the interrupted tp while this per-CPU pointer is NULL.
-> +	 */
-> +	asm_per_cpu t0, __sbi_sse_entry_task, t1
-> +	REG_S zero, 0(t0)
-> +#endif
-> +
->   	/* Save context into prev->thread */
->   	li    a4,  TASK_THREAD_RA
->   	add   a3, a0, a4
-> @@ -470,6 +479,11 @@ SYM_FUNC_START(__switch_to)
->   	REG_L s11, TASK_THREAD_S11_RA(a4)
->   	/* The offset of thread_info in task_struct is zero. */
->   	move tp, a1
-> +#ifdef CONFIG_RISCV_SBI_SSE
-> +	/* Publish next only after tp contains its task_struct pointer. */
-> +	asm_per_cpu t0, __sbi_sse_entry_task, t1
-> +	REG_S tp, 0(t0)
-> +#endif
->   	/* Switch to the next shadow call stack */
->   	scs_load_current
->   	ret
-> diff --git a/arch/riscv/kernel/sbi_sse.c b/arch/riscv/kernel/sbi_sse.c
-> new file mode 100644
-> index 000000000000..59e47a39589d
-> --- /dev/null
-> +++ b/arch/riscv/kernel/sbi_sse.c
-> @@ -0,0 +1,252 @@
-> +// SPDX-License-Identifier: GPL-2.0-or-later
-> +/*
-> + * Copyright (C) 2025 Rivos Inc.
-> + */
-> +#include <linux/entry-common.h>
-> +#include <linux/sched.h>
-> +#include <linux/scs.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/percpu-defs.h>
-> +#include <linux/preempt.h>
-> +#include <linux/string.h>
-> +
-> +#include <asm/asm-prototypes.h>
-> +#include <asm/switch_to.h>
-> +#include <asm/irq_stack.h>
-> +#include <asm/sbi.h>
-> +#include <asm/sse.h>
-> +#include <asm/tlbflush.h>
-> +
-> +DEFINE_PER_CPU(struct task_struct *, __sbi_sse_entry_task);
-> +static DEFINE_PER_CPU(struct riscv_sse_interrupted_context *,
-> +			      riscv_sse_interrupted_context);
-> +
-> +const struct riscv_sse_interrupted_context *
-> +riscv_sse_get_interrupted_context(void)
-> +{
-> +	return this_cpu_read(riscv_sse_interrupted_context);
-> +}
-> +
-> +void __weak sse_handle_event(struct sse_event_arch_data *arch_evt, struct pt_regs *regs)
-> +{
-> +}
-> +
-> +void noinstr do_sse(struct sse_event_arch_data *arch_evt,
-> +		    struct pt_regs *regs, unsigned long hstatus)
-> +{
-> +	struct riscv_sse_interrupted_context context = { regs, hstatus };
-> +	struct riscv_sse_interrupted_context *previous;
-> +	irqentry_state_t state;
-> +	struct sbiret sret;
-> +
-> +	state = irqentry_nmi_enter(regs);
-> +	instrumentation_begin();
-> +
-> +	/* Retrieve missing GPRs from SBI */
-> +	sret = sbi_ecall(SBI_EXT_SSE, SBI_SSE_EVENT_ATTR_READ, arch_evt->evt_id,
-> +			 SBI_SSE_ATTR_INTERRUPTED_A6,
-> +			 (SBI_SSE_ATTR_INTERRUPTED_A7 -
-> +			  SBI_SSE_ATTR_INTERRUPTED_A6) + 1,
-> +			 (unsigned long)arch_evt->interrupted_phys, 0, 0);
-> +	if (sret.error) {
-> +		pr_warn("Failed to read interrupted registers for event %x: %ld\n",
-> +			arch_evt->evt_id, sret.error);
-> +		/* Let the client quiesce its source without using incomplete regs. */
-> +		sse_handle_event(arch_evt, NULL);
-> +		goto out;
-> +	}
-> +
-> +	memcpy(&regs->a6, arch_evt->interrupted,
-> +	       sizeof(*arch_evt->interrupted));
-> +
-> +	/* Make the interrupted frame visible while clients handle this event. */
-> +	previous = this_cpu_read(riscv_sse_interrupted_context);
-> +	this_cpu_write(riscv_sse_interrupted_context, &context);
-> +	sse_handle_event(arch_evt, regs);
-> +	this_cpu_write(riscv_sse_interrupted_context, previous);
-> +
-> +	if (memcmp(&regs->a6, arch_evt->interrupted,
-> +		   sizeof(*arch_evt->interrupted))) {
-> +		memcpy(arch_evt->interrupted, &regs->a6,
-> +		       sizeof(*arch_evt->interrupted));
-> +		sret = sbi_ecall(SBI_EXT_SSE, SBI_SSE_EVENT_ATTR_WRITE,
-> +				 arch_evt->evt_id, SBI_SSE_ATTR_INTERRUPTED_A6,
-> +				 (SBI_SSE_ATTR_INTERRUPTED_A7 -
-> +				  SBI_SSE_ATTR_INTERRUPTED_A6) + 1,
-> +				 (unsigned long)arch_evt->interrupted_phys, 0, 0);
-> +		/*
-> +		 * If writeback fails, COMPLETE resumes with firmware's original
-> +		 * a6/a7 rather than treating the shared buffer as committed.
-> +		 */
-> +		if (sret.error)
-> +			pr_warn("Failed to write interrupted registers for event %x: %ld\n",
-> +				arch_evt->evt_id, sret.error);
-> +	}
-> +
-> +out:
-> +	instrumentation_end();
-> +	irqentry_nmi_exit(regs, state);
-> +}
-> +
-> +static void *alloc_to_stack_pointer(void *alloc)
-> +{
-> +	return alloc ? alloc + SSE_STACK_SIZE : NULL;
-> +}
-> +
-> +static void *stack_pointer_to_alloc(void *stack)
-> +{
-> +	return stack ? stack - SSE_STACK_SIZE : NULL;
-> +}
-> +
-> +#if defined(CONFIG_VMAP_STACK) || defined(CONFIG_SHADOW_CALL_STACK)
-> +static void arch_sse_flush_tlb_range(struct sse_event_arch_data *arch_evt,
-> +				     unsigned long start, unsigned long size)
-> +{
-> +	unsigned long end = start + size;
-> +
-> +	if (sse_event_is_global(arch_evt->evt_id))
-> +		flush_tlb_kernel_range(start, end);
-> +	else
-> +		local_flush_tlb_kernel_range(start, end);
-> +}
-> +#endif
-> +
-> +static void arch_sse_shadow_stack_cpu_sync(struct sse_event_arch_data *arch_evt)
-> +{
-> +#ifdef CONFIG_SHADOW_CALL_STACK
-> +	if (arch_evt->shadow_stack)
-> +		arch_sse_flush_tlb_range(arch_evt,
-> +					 (unsigned long)arch_evt->shadow_stack,
-> +					 SCS_SIZE);
-> +#endif
-> +}
-> +
-> +#ifdef CONFIG_VMAP_STACK
-> +static void *sse_stack_alloc(unsigned int cpu)
-> +{
-> +	void *stack = arch_alloc_vmap_stack(SSE_STACK_SIZE, cpu_to_node(cpu));
-> +
-> +	return alloc_to_stack_pointer(stack);
-> +}
-> +
-> +static void sse_stack_free(void *stack)
-> +{
-> +	vfree(stack_pointer_to_alloc(stack));
-> +}
-> +
-> +static void arch_sse_stack_cpu_sync(struct sse_event_arch_data *arch_evt)
-> +{
-> +	void *p_stack = arch_evt->stack;
-> +	unsigned long stack = (unsigned long)stack_pointer_to_alloc(p_stack);
-> +
-> +	/*
-> +	 * Flush the tlb to avoid taking any exception when accessing the
-> +	 * vmapped stack inside the SSE handler
-> +	 */
-> +	arch_sse_flush_tlb_range(arch_evt, stack, SSE_STACK_SIZE);
-> +
-> +	arch_sse_shadow_stack_cpu_sync(arch_evt);
-> +}
-> +#else /* CONFIG_VMAP_STACK */
-> +static void *sse_stack_alloc(unsigned int cpu)
-> +{
-> +	void *stack = kmalloc(SSE_STACK_SIZE, GFP_KERNEL);
-> +
-> +	return alloc_to_stack_pointer(stack);
-> +}
-> +
-> +static void sse_stack_free(void *stack)
-> +{
-> +	kfree(stack_pointer_to_alloc(stack));
-> +}
-> +
-> +static void arch_sse_stack_cpu_sync(struct sse_event_arch_data *arch_evt)
-> +{
-> +	arch_sse_shadow_stack_cpu_sync(arch_evt);
-> +}
-> +#endif /* CONFIG_VMAP_STACK */
-> +
-> +static int sse_init_scs(int cpu, struct sse_event_arch_data *arch_evt)
-> +{
-> +	void *stack;
-> +
-> +	if (!scs_is_enabled())
-> +		return 0;
-> +
-> +	stack = scs_alloc(cpu_to_node(cpu));
-> +	if (!stack)
-> +		return -ENOMEM;
-> +
-> +	arch_evt->shadow_stack = stack;
-> +
-> +	return 0;
-> +}
-> +
-> +void arch_sse_event_update_cpu(struct sse_event_arch_data *arch_evt, int cpu)
-> +{
-> +	arch_evt->cpu_id = cpu;
-> +	arch_evt->hart_id = cpuid_to_hartid_map(cpu);
-> +}
-> +
-> +void arch_sse_init_cpu(void)
-> +{
-> +	preempt_disable();
-> +	this_cpu_write(__sbi_sse_entry_task, current);
-> +	preempt_enable();
-> +}
-> +
-> +int arch_sse_init_event(struct sse_event_arch_data *arch_evt, u32 evt_id,
-> +			int cpu)
-> +{
-> +	void *stack;
-> +
-> +	arch_evt->interrupted = kmalloc_obj(*arch_evt->interrupted, GFP_KERNEL);
-> +	if (!arch_evt->interrupted)
-> +		return -ENOMEM;
-> +
-> +	arch_evt->evt_id = evt_id;
-> +	stack = sse_stack_alloc(cpu);
-> +	if (!stack)
-> +		goto err_free_interrupted;
-> +
-> +	arch_evt->stack = stack;
-> +
-> +	if (sse_init_scs(cpu, arch_evt)) {
-> +		sse_stack_free(arch_evt->stack);
-> +		goto err_free_interrupted;
-> +	}
-> +
-> +	/* kmalloc keeps the two adjacent SBI attribute words contiguous. */
-> +	arch_evt->interrupted_phys = virt_to_phys(arch_evt->interrupted);
-> +
-> +	arch_sse_event_update_cpu(arch_evt, cpu);
-> +
-> +	return 0;
-> +
-> +err_free_interrupted:
-> +	kfree(arch_evt->interrupted);
-> +	arch_evt->interrupted = NULL;
-> +	return -ENOMEM;
-> +}
-> +
-> +void arch_sse_free_event(struct sse_event_arch_data *arch_evt)
-> +{
-> +	scs_free(arch_evt->shadow_stack);
-> +	sse_stack_free(arch_evt->stack);
-> +	kfree(arch_evt->interrupted);
-> +}
-> +
-> +int arch_sse_register_event(struct sse_event_arch_data *arch_evt)
-> +{
-> +	struct sbiret sret;
-> +
-> +	arch_sse_stack_cpu_sync(arch_evt);
-> +
-> +	sret = sbi_ecall(SBI_EXT_SSE, SBI_SSE_EVENT_REGISTER, arch_evt->evt_id,
-> +			 (unsigned long)handle_sse, (unsigned long)arch_evt, 0,
-> +			 0, 0);
-> +	if (sret.error == SBI_ERR_NOT_SUPPORTED)
-> +		return -EOPNOTSUPP;
-> +
-> +	return sbi_err_map_linux_errno(sret.error);
-> +}
-> diff --git a/arch/riscv/kernel/sbi_sse_entry.S b/arch/riscv/kernel/sbi_sse_entry.S
-> new file mode 100644
-> index 000000000000..4834654ecd04
-> --- /dev/null
-> +++ b/arch/riscv/kernel/sbi_sse_entry.S
-> @@ -0,0 +1,242 @@
-> +/* SPDX-License-Identifier: GPL-2.0-or-later */
-> +/*
-> + * Copyright (C) 2025 Rivos Inc.
-> + */
-> +
-> +#include <linux/init.h>
-> +#include <linux/linkage.h>
-> +
-> +#include <asm/alternative-macros.h>
-> +#include <asm/asm.h>
-> +#include <asm/csr.h>
-> +#include <asm/hwcap.h>
-> +#include <asm/scs.h>
-> +
-> +/* When entering handle_sse, the following registers are set:
-> + * a6: contains the hartid
-> + * a7: contains a sse_event_arch_data struct pointer
-> + */
-> +SYM_CODE_START(handle_sse)
-> +	/* Save stack temporarily */
-> +	REG_S sp, SSE_REG_EVT_TMP(a7)
-> +	/* Set entry stack */
-> +	REG_L sp, SSE_REG_EVT_STACK(a7)
-> +
-> +	addi sp, sp, -(PT_SIZE_ON_STACK)
-> +	REG_S ra, PT_RA(sp)
-> +	REG_S s0, PT_S0(sp)
-> +	REG_S s1, PT_S1(sp)
-> +	REG_S s2, PT_S2(sp)
-> +	REG_S s3, PT_S3(sp)
-> +	REG_S s4, PT_S4(sp)
-> +	REG_S s5, PT_S5(sp)
-> +	REG_S s6, PT_S6(sp)
-> +	REG_S s7, PT_S7(sp)
-> +	REG_S s8, PT_S8(sp)
-> +	REG_S s9, PT_S9(sp)
-> +	REG_S s10, PT_S10(sp)
-> +	REG_S s11, PT_S11(sp)
-> +	REG_S tp, PT_TP(sp)
-> +	REG_S t0, PT_T0(sp)
-> +	REG_S t1, PT_T1(sp)
-> +	REG_S t2, PT_T2(sp)
-> +	REG_S t3, PT_T3(sp)
-> +	REG_S t4, PT_T4(sp)
-> +	REG_S t5, PT_T5(sp)
-> +	REG_S t6, PT_T6(sp)
-> +	REG_S gp, PT_GP(sp)
-> +	REG_S a0, PT_A0(sp)
-> +	REG_S a1, PT_A1(sp)
-> +	REG_S a2, PT_A2(sp)
-> +	REG_S a3, PT_A3(sp)
-> +	REG_S a4, PT_A4(sp)
-> +	REG_S a5, PT_A5(sp)
-> +
-> +	/* Retrieve entry sp */
-> +	REG_L a4, SSE_REG_EVT_TMP(a7)
-> +	/* Save CSRs */
-> +	csrr a0, CSR_EPC
-> +	csrr a1, CSR_SSTATUS
-> +	csrr a2, CSR_STVAL
-> +	csrr a3, CSR_SCAUSE
-> +
-> +	REG_S a0, PT_EPC(sp)
-> +	REG_S a1, PT_STATUS(sp)
-> +	REG_S a2, PT_BADADDR(sp)
-> +	REG_S a3, PT_CAUSE(sp)
-> +	REG_S a4, PT_SP(sp)
-> +
-> +	/* Disable user memory access and floating/vector computing */
-> +	li t0, SR_SUM | SR_FS_VS
-> +	csrc CSR_STATUS, t0
-> +
-> +	load_global_pointer
-> +	scs_load_sse_stack a7
-> +
-> +#ifdef CONFIG_SMP
-> +	REG_L t4, SSE_REG_HART_ID(a7)
-> +	lw t3, SSE_REG_CPU_ID(a7)
-> +
-> +	bne t4, a6, .Lfind_hart_id_slowpath
-> +
-> +.Lcpu_id_found:
-> +#else
-> +	mv t3, zero
-> +#endif
-> +
-> +	asm_per_cpu_with_cpu t2 __sbi_sse_entry_task t1 t3
-> +	REG_L t0, 0(t2)
-> +	bnez t0, .Lcurrent_task_found
-> +
-> +	/* Keep tp intact while __switch_to() has no published entry task. */
-> +	REG_L t0, PT_TP(sp)
-> +	bnez t0, .Lcurrent_task_found
-> +
-> +	/* A nested kernel trap may have just swapped tp into sscratch. */
-> +	csrr t0, CSR_SCRATCH
-> +
-> +.Lcurrent_task_found:
-> +	mv tp, t0
-> +	/* Nested exceptions temporarily replace these with the SSE stack. */
-> +	REG_L s6, TASK_TI_KERNEL_SP(tp)
-> +	REG_L s7, TASK_TI_USER_SP(tp)
-> +#if defined(CONFIG_64BIT) && defined(CONFIG_MMU)
-> +	/* A nested fault must not overwrite an interrupted trap's scratch slots. */
-> +	REG_L s8, TASK_TI_A0(tp)
-> +	REG_L s9, TASK_TI_A1(tp)
-> +	REG_L s10, TASK_TI_A2(tp)
-> +#endif
-> +
-> +	mv a1, sp /* pt_regs on stack */
-> +
-> +	/*
-> +	 * Run the SSE handler with the normal exception vector, but restore the
-> +	 * interrupted stvec before completing the event. SSE can arrive while
-> +	 * the kernel is using a temporary trap vector in a sensitive entry path.
-> +	 */
-> +	csrr s3, CSR_STVEC
-> +	la t0, handle_exception
-> +	csrw CSR_STVEC, t0
-> +
-> +	/*
-> +	 * Preserve the full HS-mode virtualization state across the handler.
-> +	 * hstatus is live supervisor state rather than an SSE interrupted
-> +	 * attribute, and OpenSBI consumes hstatus.SPV during event completion.
-> +	 * Saving the whole CSR keeps the handler episode transparent to KVM and
-> +	 * avoids having to infer which hstatus bits may matter to a guest resume.
-> +	 */
-> +	li s5, 0
-> +	ALTERNATIVE("nop", "csrr s5, hstatus", 0, RISCV_ISA_EXT_H, 1)
-> +
+A mapping is a route. The device takes the RLOC of a packet from its
+tunnel metadata, which the lwtunnel encapsulation of the route
+or of its nexthop provides. A remote site is a nexthop, shared by its
+EID prefixes:
 
-Hey Zhanpeng,
+  ip link add link wan name lisp101 type lisp id 101 local 192.0.2.1
+  ip link set lisp101 master site up
+  ip -6 nexthop add id 1 encap ip dst 198.51.100.1 dev lisp101
+  ip route add 10.2.0.0/24 vrf site nhid 1
+  ip -6 route add 2001:db8:2::/48 vrf site nhid 1
 
-While developnig tghe KVM SSE support, I encountered some crash when 
-VS-mode is interrupted and an SSE event is delivered. The problem comes 
-from the fact that hstatus.SPV is set by the SBI when interrupting Virt 
-mode. By doing so, if the SSE assembly handler doesn't clear SPV, if a 
-trap happens while in the  handler (page fault or whatever), upon trap 
-returning (sret), the execution will resume in virt mode and it will crash.
+Design:
 
-The fix is to clear SPV when entering the handler:
+- The kernel has no map-cache and it does not resolve anything: no
+  upcall, no state that the packets of a host create. Its tables are the
+  routes and the nexthops, which a control plane in user space writes,
+  as it does for any other routing protocol. A packet without RLOC ends
+  up dropped.
 
-   li s5, 0
-   li t0, HSTATUS_SPV
-   ALTERNATIVE("nop", "csrrc s5, hstatus, t0", 0, RISCV_ISA_EXT_H, 1)
+- A remote site is a nexthop object, not a device: it has been designed
+  to scale.
 
-Also, try to do that as early as possible (ie right after saving the 
-registers so that any trap happening early in this section behaves 
-correctly.
+- The common UDP tunnel code is used: its sockets, GRO cells, GSO, the
+  dst cache of the encapsulation, and a zero UDP checksum unless the
+  encapsulation asks for one.
 
-Thanks,
+Note: a LISP driver was posted to netdev back to 2014 and was not
+merged. It had a device per remote RLOC and IPv4 RLOCs only, and a
+map-cache that traffic fills was not accepted.
+lwtunnels is an alternative.
 
-Clément
+This design shall allow routing daemons like FRRouting to support LISP.
 
+Patches:
+- patch 1 adds the driver, drivers/net/lisp.c, and its link attributes
+- patch 2 describes them in the rt-link netlink spec
+- patch 3 adds Documentation/networking/lisp.rst
+- patch 4 adds a selftest, lisp.sh
+- patch 5 adds a scale selftest, lisp_scale.sh
 
-> +	/*
-> +	 * Save sscratch for restoration since we might have interrupted the
-> +	 * kernel in early exception path and thus, we don't know the content of
-> +	 * sscratch.
-> +	 */
-> +	csrrw s4, CSR_SSCRATCH, x0
-> +
-> +	mv a0, a7
-> +	mv a2, s5
-> +
-> +	call do_sse
-> +
-> +	/* Leave no reference to the event stack in the interrupted task. */
-> +	REG_S s7, TASK_TI_USER_SP(tp)
-> +	REG_S s6, TASK_TI_KERNEL_SP(tp)
-> +#if defined(CONFIG_64BIT) && defined(CONFIG_MMU)
-> +	REG_S s8, TASK_TI_A0(tp)
-> +	REG_S s9, TASK_TI_A1(tp)
-> +	REG_S s10, TASK_TI_A2(tp)
-> +#endif
-> +
-> +	csrw CSR_SSCRATCH, s4
-> +	ALTERNATIVE("nop", "csrw hstatus, s5", 0, RISCV_ISA_EXT_H, 1)
-> +	csrw CSR_STVEC, s3
-> +
-> +	REG_L a0, PT_STATUS(sp)
-> +	REG_L a1, PT_EPC(sp)
-> +	REG_L a2, PT_BADADDR(sp)
-> +	REG_L a3, PT_CAUSE(sp)
-> +	csrw CSR_SSTATUS, a0
-> +	csrw CSR_EPC, a1
-> +	csrw CSR_STVAL, a2
-> +	csrw CSR_SCAUSE, a3
-> +
-> +	REG_L ra, PT_RA(sp)
-> +	REG_L s0, PT_S0(sp)
-> +	REG_L s1, PT_S1(sp)
-> +	REG_L s2, PT_S2(sp)
-> +	REG_L s3, PT_S3(sp)
-> +	REG_L s4, PT_S4(sp)
-> +	REG_L s5, PT_S5(sp)
-> +	REG_L s6, PT_S6(sp)
-> +	REG_L s7, PT_S7(sp)
-> +	REG_L s8, PT_S8(sp)
-> +	REG_L s9, PT_S9(sp)
-> +	REG_L s10, PT_S10(sp)
-> +	REG_L s11, PT_S11(sp)
-> +	REG_L tp, PT_TP(sp)
-> +	REG_L t0, PT_T0(sp)
-> +	REG_L t1, PT_T1(sp)
-> +	REG_L t2, PT_T2(sp)
-> +	REG_L t3, PT_T3(sp)
-> +	REG_L t4, PT_T4(sp)
-> +	REG_L t5, PT_T5(sp)
-> +	REG_L t6, PT_T6(sp)
-> +	REG_L gp, PT_GP(sp)
-> +	REG_L a0, PT_A0(sp)
-> +	REG_L a1, PT_A1(sp)
-> +	REG_L a2, PT_A2(sp)
-> +	REG_L a3, PT_A3(sp)
-> +	REG_L a4, PT_A4(sp)
-> +	REG_L a5, PT_A5(sp)
-> +
-> +	REG_L sp, PT_SP(sp)
-> +
-> +	li a7, SBI_EXT_SSE
-> +	li a6, SBI_SSE_EVENT_COMPLETE
-> +	ecall
-> +
-> +	/*
-> +	 * COMPLETE must resume the interrupted context and never return. Trap
-> +	 * through the normal vector instead of falling into adjacent assembly.
-> +	 */
-> +	la t0, handle_exception
-> +	csrw CSR_STVEC, t0
-> +	ebreak
-> +	/* The fatal trap must not return; execution should never reach here. */
-> +
-> +#ifdef CONFIG_SMP
-> +.Lfind_hart_id_slowpath:
-> +
-> +	/* Restore current task struct from __sbi_sse_entry_task */
-> +	li t1, ASM_NR_CPUS
-> +	/* Slowpath to find the CPU id associated to the hart id */
-> +	la t0, __cpuid_to_hartid_map
-> +	li t3, 0
-> +
-> +.Lhart_id_loop:
-> +	REG_L t2, 0(t0)
-> +	beq t2, a6, .Lcpu_id_found
-> +
-> +	/* Increment pointer and CPU number */
-> +	addi t3, t3, 1
-> +	addi t0, t0, RISCV_SZPTR
-> +	bltu t3, t1, .Lhart_id_loop
-> +
-> +	/*
-> +	 * This should never happen since we expect the hart_id to match one
-> +	 * of our CPU, but better be safe than sorry
-> +	 */
-> +	la tp, init_task
-> +	la a0, sse_hart_id_panic_string
-> +	la t0, panic
-> +	jalr t0
-> +#endif
-> +
-> +SYM_CODE_END(handle_sse)
-> +ASM_NOKPROBE(handle_sse)
-> +
-> +SYM_DATA_START_LOCAL(sse_hart_id_panic_string)
-> +    .ascii "Unable to match hart_id with cpu\0"
-> +SYM_DATA_END(sse_hart_id_panic_string)
+The series only adds: no existing code path is changed.
+
+The lisp support of iproute2 is a separate series, for
+iproute2-next. The tests are skipped without it:
+
+  https://lore.kernel.org/all/20261208-iproute2-lisp-v2-0-2351d992fa39@free.fr/
+
+---
+Changes in v6:
+- 1/5: lisp_open() no longer uses the iterator of its loop on the
+  sockets after that loop (Matthieu B, coccicheck)
+- 1/5: lisp_open() waits for the grace period since lisp_stop() even
+  when the l3mdev of the device did not change (Sashiko)
+- 1/5: only the LISP device of a route uses the dst cache of its
+  encapsulation, and not with the metadata of tc or BPF: the lookup that
+  fills it depends on the link, the local RLOC and the netns of the
+  device (Sashiko on v4)
+- 3/5: the sender of a packet too big for the path is told the size to
+  send, not the size that fits (Sashiko)
+- 3/5: every packet too big for the path is counted as a transmit error,
+  whether its sender is told the size or not (Sashiko on v4)
+- 3/5: after its link moves to another VRF, the device sends in the new
+  one at once, and the down and up that reception needs removes its
+  nexthops and routes (Sashiko on v4)
+- 4/5: test of the packets that tc redirects to another LISP device
+- 4/5: the test of a stack of devices checks that a device was stacked
+  on another one, and waits for the whole stack to go (Sashiko)
+- 4/5: no VRF, IPv6 or tc piece of the test in the kernel is a skip, as
+  in 5/5
+- 5/5: no VRF, IPv6, clsact, flower or gact in the kernel is a skip
+  (Sashiko)
+- Sashiko's review of v4, on the list:
+  https://lore.kernel.org/r/179729933807.3136.1532167951769598731@kernel.org
+- Sashiko's review of v5:
+  https://sashiko.dev/#/patchset/20261213-for-upstream-lisp-v1-v5-0-901b187a1d18%40free.fr
+- Link to v5: https://lore.kernel.org/r/20261213-for-upstream-lisp-v1-v5-0-901b187a1d18@free.fr
+
+Changes in v5, mainly Sashiko's comments, some my own tests:
+- 1/5: 1 table of instance IDs per netns: the table of a socket was
+  freed while the receive path could still read it (Sashiko)
+- 1/5: LISP device is stacked on its link, unless that one is a VRF,
+  so that the kernel bounds the nesting (Sashiko)
+- 1/5: the NETDEV_UNREGISTER sent again for an unregistered link is
+  ignored (Sashiko)
+- 1/5: the sockets take the UDP GSO packets, not the fraglists, whose
+  next packets missed the outer DSCP, ECN and TTL (Sashiko)
+- 1/5: the IPv4 floor of the path MTU is net.ipv4.route.min_pmtu:
+  up to it, a packet goes in an outer packet that may be fragmented
+- 2/5: lisp entries are before the ovpn ones, a series that appends
+  its own does not conflict
+- 4/5: test the stacking and the min_pmtu path
+- 4/5: TCP test files are in their own directory, nstat and tc are
+  required, no namespaces is a skip (Sashiko)
+- 5/5: churn_test() checks its batches and ends its loops, down_test()
+  waits for a packet, tc is required, no namespaces is a skip (Sashiko)
+- Sashiko's review of v4:
+  https://sashiko.dev/#/patchset/20261211-for-upstream-lisp-v1-v4-0-41c75021efae%40free.fr
+- Link to v4: https://lore.kernel.org/r/20261211-for-upstream-lisp-v1-v4-0-41c75021efae@free.fr
+
+Changes in v4:
+- 1/5: a packet with the metadata of tc or of BPF gets no ICMP error:
+  icmp_ndo_send() needs a route (Willem de Bruijn)
+- 1/5: skb_copy_bits() reads the version of the inner header, a LISP
+  header without payload is counted (Paolo Abeni)
+- 1/5: lisp_newlink() checks the other devices and links the new one
+  with one lock, before register_netdevice(): after it, udev would see
+  a device that is then refused (Paolo Abeni)
+- 1/5: rhashtable of the instance IDs of a socket (Paolo Abeni)
+- 1/5: a local IPv4 RLOC cannot be a loopback nor a link-local address,
+  as an IPv6 one (Sashiko)
+- 1/5: for the instance IDs that are taken, the VRF of a device that is
+  up is the one that it was set up with (Sashiko)
+- 2/5, 3/5: document these rules
+- 4/5: test them; a device that is created by mistake does not fail the
+  next checks (Sashiko)
+- 5/5: setup() installs the sites, a test runs without the others
+  (Sashiko)
+- 5/5: run time on the CI of netdev (Paolo Abeni)
+- rebase on net-next, link to the v2 of the iproute2 series
+- Sashiko's review of v3:
+  https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-for-upstream-lisp-v1-v3-0-5106ead913fd%40free.fr
+- Link to v3: https://lore.kernel.org/r/20261202-for-upstream-lisp-v1-v3-0-5106ead913fd@free.fr
+
+Some of the following are based on
+  https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261128-for-upstream-lisp-v1-v2-0-68e8649c3ed2%40free.fr
+reviews.
+
+Changes in v3:
+- 1/5: a local IPv6 RLOC is refused when IPv6 is not enabled
+- 2/5: checks of id and of local6, either id or collect-metadata
+- 3/5: the VRF of the RLOCs is read when the device is set up
+- 3/5: udp_l3mdev_accept with the RLOCs in the main table
+- 3/5: the remote RLOC of the examples is not the local one, only the
+  IPv4 routes are compared with each other
+- 3/5: rp_filter of a device without IPv4 address: 2 is the same check,
+  "all" is left as it is (Sashiko)
+- 3/5: the checks of the sources do not see the instance ID of a device
+  that collects metadata (Sashiko)
+- 3/5: the device that collects metadata sends with the id of the
+  encapsulation, the RLOC of a packet is not authenticated (Sashiko)
+- 4/5: the change of a local RLOC is refused by the kernel, not by ip
+- 4/5: flush the path MTU of x1 in the VRF of its RLOCs (Sashiko)
+- 5/5: withdraw_test() checks IPv4 and IPv6 apart (Sashiko)
+- Cc Willem de Bruijn
+- Link to v2: https://lore.kernel.org/r/20261128-for-upstream-lisp-v1-v2-0-68e8649c3ed2@free.fr
+
+Changes in v2, based on CI's checks:
+- 1/5: fix to 80 columns
+- 4/5, 5/5: fix shellcheck report
+- 4/5, 5/5: wrap the lines to 80 columns
+- Cc recent contributors of rt-link.yaml
+
+Changes in v2, based on Sashiko's review:
+- 1/5: link an instance device again only after an RCU grace period
+  since it left its chain (lisp_stop(), lisp_open())
+- 1/5: fix build without CONFIG_IPV6
+- 3/5: device with an instance ID that is down leaves its packets to
+  the device that collects metadata
+- 3/5: rp_filter is the larger of the value of "all" and of the device,
+  ip6tables rpfilter or the nftables fib expression for IPv6
+- 4/5: flush the path MTU of the host on each pass of mtu_test()
+- 5/5: churn_test() improvements
+- Link to v1: https://lore.kernel.org/r/20261126-for-upstream-lisp-v1-v1-0-7382a4bcfd9b@free.fr
+
+---
+Vincent Jardin (5):
+      lisp: add LISP (Locator/ID Separation Protocol)
+      netlink: specs: rt-link: add the lisp link type
+      docs: net: document the LISP devices
+      selftests: net: add a test of the LISP devices
+      selftests: net: add a scale test for LISP
+
+ Documentation/netlink/specs/rt-link.yaml  |   43 +
+ Documentation/networking/index.rst        |    1 +
+ Documentation/networking/lisp.rst         |  191 ++++
+ MAINTAINERS                               |    8 +
+ drivers/net/Kconfig                       |   20 +
+ drivers/net/Makefile                      |    1 +
+ drivers/net/lisp.c                        | 1141 ++++++++++++++++++++++++
+ include/uapi/linux/if_link.h              |   12 +
+ tools/testing/selftests/net/Makefile      |    2 +
+ tools/testing/selftests/net/config        |    4 +
+ tools/testing/selftests/net/lisp.sh       | 1341 +++++++++++++++++++++++++++++
+ tools/testing/selftests/net/lisp_scale.sh |  586 +++++++++++++
+ 12 files changed, 3350 insertions(+)
+---
+base-commit: 5d3c93171e62a9892679b0c19d591533521a24bc
+change-id: 20261126-for-upstream-lisp-v1-b47ac698d026
+
+Best regards,
+-- 
+Vincent Jardin <vjardin@free.fr>
+
 
