@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797439228;
-	b=kK8mVhGK4XeiIeSDjQyncRVQ/haUFxmFj+nQ9EdMjNSzR799rkS2//h/S588TZU730Qi
-	 nJxUE3RfAuMfL85+HweMlqbvzkbE5nTaZxDFyjJkWtjU7snbopo+QkLpF9vIVqvswIMGQ
-	 evyd6pGqoLvHtUXem/BnSTP/B/kT/daPX2apJOcXXG8jE4LTmRPknNnWT1WMKV3kR19Ab
-	 XKnXx7+X6K1GVyvHh59g8a/g8PxDKe0WMD7yAGG+JfGmjC707wq1LC7/Tel5R35pHAHzb
-	 4UtKpQmB8+VYcx8xoNmeLrVslf3P+OJ/hrPsMFIqBbP2oAmg21M3XvVqspPnFwcJN3w==
+	t=1797439229;
+	b=ofygNCvf589QeikmY2y0p8Pugcaj2bz4CaRmAS22he9zDKXz2z4VThbEp2fK7zzUgqb7
+	 HgJf1ej+EHT19F/cVVTL4EgiAK3K3ZQF9BJSQkFmQG+IIyiooj5fUIiKcFIkhm6vGJB9U
+	 yitovWQdTWqI6OQShFOzVhZRuia3Gph0P/VUt3h9Glxrzuoi1iuM243XvcB0p2GX4ZAmq
+	 CaXuY/XNWYYxsTKheI1MEABtOOVMYTF7XssL/GNHnb6i2D3ZxeDJO1CuBH8tX2Y16yRkP
+	 1QqgqyHiOGGfhRlkigepmNJzTwYqeLhPc27r5atBH7IN+Tzp7k48Fy+ZDAhpcEIQsEQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439228;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=WVebA7fAINsGfSIRrUMgpIcAv1a5d1Ix4XYz3kd84MA=;
-	b=GCKio8CPPOmG2ep/UTqV/J2FuBk95MS17TbPLzwUaD1uihyc1gSRlug3zeAp6Rd3gMNs
-	 KA/p8n90l2FnkmXsC4pXedwuNtZ8A5eVe6tgVgnu+5B+Q6ugmAIcj6TtrZf6sfbL/FYf0
-	 UpqkjSvlSuqw6pO7vaqcXnR+kjRMeLPHHkwsyE3D6mSAtSRafia50ODvkBjQGKqFKlbvG
-	 4Xxr4gGyu4XThKAYjxxGvS0c+/b1+ofC0pSnNHG99VB5U30X+U9H61JJSgcsL/cGUDAyK
-	 rtDrf2TPXi+0cwzPVjasqQ+KBi6sPO3QT6i4ejLtVza5AvJacrw5ZMEiFrjKQ9pmVHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439229;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BpskJN80QBztJr0AJXu0rT2IiwG7c8oi3K/rWxuYx1M=;
+	b=LNNrPmjeW3Kni6LMjcqM7zcJ/d8EV57leLiZXwF+nUu4oM+1LcodMSNE180GYBXI5Oat
+	 LcppqshzJT+LX043dpKX6/o96jIwvTNP8LlfPSOeUuFDH9X4vjBwzadUgM4irdtVB3Lyk
+	 16iZYZujja+cmM+QVyirxk2LrxyMwiKI1XNQPpxqfS7VircoP+MSqypBWRHfprhX7HtmD
+	 bqfTrLDDXVNC29WUa62tLUmfsrdlPrDSkSek7qSacKZ4JXlkl8ggiIsK+zvEdY9zocAPN
+	 nxvKubZ2SGoXFsVVFJCYjJkiO88SJCtOugFbZQ9aFAzqvUTZM12EllgMcj0JKm10fKQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gBkuqnVa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nq6LC8pO;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8B9606A31D;
-	Wed, 16 Dec 2026 16:40:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E06606A334;
+	Wed, 16 Dec 2026 16:40:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gBkuqnVa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nq6LC8pO
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797439228;
-	b=Wsu8pi1Tn9k2aovA2AzDwZ7ZN115VF2wpn0/zgPR1x3Mw0Tav6mrwW0rP7i1/LsYns4h
-	 NuRlC7MwAhAoRDZEThsJgC6zarm0Wumq6fOp/uEoUNg05iO5VMPhlJlJCVYbvS0aHEJQG
-	 JtFm4CdNplveoxr/RG7PJMZxTlSNe9aFAWN0Uxh4OrAu5NtU34p4aKvPUlRg04336PKWs
-	 4GHXVlTwWclyeV4ru4QIoCPOvbvn/2cb9zezTYDapwRmLcPUfqA0hXVQdpC1k7tyjnw7Y
-	 EVe3tJL0DVHi9F0OSFwyrMirV5W7rvVXCcv70KJ5ar8zG1hEEF3VYl8tyEwZlh/1gAg==
+	t=1797439229;
+	b=oEl0wgBXnBlkaPJDkU/ovYh842tNWxVt4MQd5bdNTAp+BSWigCQWObn34V/dVsgMCFE1
+	 k+mCcc/MADhe3uH0EanDQgZuGmEpzhoQdCzUkElI4om29GH3ardlwdOmzfReM0bpSLajg
+	 gG5uUgKYVrk08TeFqUcRFtRcdSz+rJ1zO/yR7XPbl/RMH6CDefyWny1t/u5YX9IX58KcZ
+	 /cEtPpcA2Pp2YZFsW9W0iPT0goE+M5klT+1Y564IJMDJ7wD/70zKUF6ir6s8hQClTiKqx
+	 SZeD0dglV+yXkSUhp/dahVJKKNW3orJDvWDx4ZXBNqDzirQdiTYWM8Z/xaV49RnN6FQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797439228;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=WVebA7fAINsGfSIRrUMgpIcAv1a5d1Ix4XYz3kd84MA=;
-	b=HGlJmNDwkkT0N5Ry46ZZcD2uP0EkmpfbBB2RHLVMEWaM26RsfwJI8hdwFdSxeWwRXOPk
-	 bwuA0qAEQISC9AwozQzFHjDoqS5oTR+7VF/JaQy0SnC9NlZZWKo6BWUeGd/gGKrwn1jpN
-	 o+1nNnNiZaK3eNY1t9/ldu5Yd7+tGRli6WcMhO/3nsIoaSr4uiahLacFODeIH4tqh1m8Y
-	 1ZhPXogTHojGvMbm1Ou0tkqD5Fj9lhj/7/OJ+IU0KCMy7/YMd4nyWR0Ev2so2fLVrVMj5
-	 ZGybR3JKByxsSJVYojwoDaYtNC7jfO8omPR9WbvgIubwgzmDoYjgOKl1E59P3TDAk9A==
+	c=relaxed/relaxed; t=1797439229;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BpskJN80QBztJr0AJXu0rT2IiwG7c8oi3K/rWxuYx1M=;
+	b=mNyfGg9uxhtmNkfEXyShnJuzk6xcLng1P50JQVkIcuPrvpwToMPFEM7P9Z+Bxq3FMBAL
+	 //7/d8De8ybDaIALAcnC9CQXOejjpSfQpfnfxg+YUPUjKfmvQkK5arzdUHPg1nAKAQ3SA
+	 ldzeYoy35h3yEqBKvzG5B3WfVNa5m8vVcOiIWhQxhM5Ci9LQ81CAppwXejyrA5yRSsBnW
+	 VGCeW1x9oSJVrbIh4UHYPWwvuoSIep6oybl7TXgZJzxeiQxxclDEukJmKO1gqoiCNGF/u
+	 zb6gDj/qin3Oat3DnTs7UXs6UekdEUumYDB+hmarktMTyHoX6TKf0tL8nY7d14sUFJA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 628B71F01562;
-	Wed, 16 Dec 2026 16:40:27 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 50B6C1F00936;
+	Wed, 16 Dec 2026 16:40:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797439227;
-	bh=WVebA7fAINsGfSIRrUMgpIcAv1a5d1Ix4XYz3kd84MA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=gBkuqnVa9iRBH9xfzFgSlVnR/13KB91Zkm8cvf/AK5cwDvbjD1ZmDyRj7YdHurngp
-	 hsn2C5mZNPF4c8yuANsFZgpqa88rl5K29x9Jf5N6JdK36yDT53it5e6aL0HBQBnEmz
-	 3kKBP82NuPdCXEUH4FNMJvSVKJDldx8dGKBaF0i7MmXOJ5uvoRGfmdUzesnsMhuTTh
-	 OcoWH5Mola9vqgtj3vt75AbVzPJ3g+dnclXrRA8DWM29OUtn8QuaI6obdVuW04Pugy
-	 3WnLLEdJrgYSLC0jNBMS5WT2pyQtx3dOdDi1bqeBI87e60inRMP/s9kIIs8uJxAwN+
-	 Fd8IMe5cl+GTQ==
+	s=k20260515; t=1797439229;
+	bh=BpskJN80QBztJr0AJXu0rT2IiwG7c8oi3K/rWxuYx1M=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Nq6LC8pO3vM5cUXraZyukoGjFX37dmKA7sJlTyULI8eAURIfIlWGZfQ8mp2y7UIu8
+	 /g/NfjFytMIuJjdR8hJ6W9ypfcF1StDWH9g7fGd+xKPmBy4nwHuy5jJDpvgTLzEtq/
+	 O3x5beceMOZE9TNguwCdpnJI8pJaEWkGKz3EspBzopGFxP2zBrNS8/uB8Royn0VjVZ
+	 X9SKUKN7HvNO5NNZFw5E7GV11LXSLjQFHgq/jxngY27sg8VaVJbrduTDgsxrCrvTuF
+	 ppqWZh6NpfSOECmfk5BrM+idy0Pjb0ypHBiDNDXQ6Y1iM42G3LH8Lkv3liF5DBjjoe
+	 UA6Wm3MEqBWxA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E2AA854814;
-	Wed, 16 Dec 2026 16:40:26 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D1C8254818;
+	Wed, 16 Dec 2026 16:40:27 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Subject: [PATCH RFC nf v2 0/2] netfilter: flowtable: expire stale direct
- source MACs
-Date: Wed, 16 Dec 2026 16:40:24 +0000
-Message-Id: <20261216-mt7620-nf-flowtable-mac-submit-20261209-v2-0-8d22e89fbdce@gmail.com>
+Date: Wed, 16 Dec 2026 16:40:26 +0000
+Subject: [PATCH RFC nf v2 2/2] selftests: netfilter: check source MAC
+ changes on a bridged flow
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5VOSw6CMBC9Cpm1o1C0oCsTEw/g1rAodQo1tJi2o
- sZwdwt6AZfv/97gyWnysEve4GjQXvc2ArZIQLbCNoT6EjGwlPGMpSWaUHCWolWouv4RRN0RGiH
- R32ujA/58W1yzdZkzYjkvBMS2myOln/PSGU7Hw8RZBdVXiukryTAtTUItPGHthJXtRAXhGgqra
- I9aq33o3Wt+PGRz3d/nhgwz5FLmG1IFj1f3jRG6W8reQDWO4weMBK1JFwEAAA==
-X-Change-ID: 20261208-mt7620-nf-flowtable-mac-submit-20261209-424832e2367a
+Message-Id: <20261216-mt7620-nf-flowtable-mac-submit-20261209-v2-2-8d22e89fbdce@gmail.com>
+References: <20261216-mt7620-nf-flowtable-mac-submit-20261209-v2-0-8d22e89fbdce@gmail.com>
+In-Reply-To: <20261216-mt7620-nf-flowtable-mac-submit-20261209-v2-0-8d22e89fbdce@gmail.com>
 To: netfilter-devel@vger.kernel.org, 
  Pablo Neira Ayuso <pablo@netfilter.org>
 Cc: Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
@@ -98,107 +94,166 @@ Cc: Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
  Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
  linux-kernel@vger.kernel.org, 
  Florian Fainelli <florian.fainelli@broadcom.com>, 
- syzbot@syzkaller.appspotmail.com, Gleb Pesin <dormancygrace@gmail.com>
+ Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797439226; l=4334;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797439226; l=4512;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=SvttEKI8GySSPu7gHdHjqjGyk60ndol63F/RkN02UqY=;
- b=yQ574f0iZOnJgf0B7D/biFFqqyAy01WdsBmq+OeYQ7IRyUzLh3TSIoYZ4i91PFzSkm+AvJ8pz
- eGCN2zu6tDaB3xktxsxDqRER7iRUSCq+XwM/8QM9EXW2Tq557SHFp/d
+ bh=UKjf602fQf9fpdwWsgU07Lqtb8KwxwgzwuNeIZI0vdg=;
+ b=/9hOx9R5+baVsl93QS2H77APhH/JhXbKBb2vMFYIXhkr2f+69HKkyCihnfFnwyVEJxrmVNCU5
+ eQ+ABDNcTS8DhWMz+1Ziy6qDuSGSsdxT8Ri/Qdp8wqHSJn4ZUHu7fiQ
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
  auth_id=1799
 X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
 Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-An offloaded TCP stream can keep using the old source MAC after a
-bridge address change even when the peer has updated its neighbour
-entry. The transmitting port can differ from the device supplying
-that address.
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-syzbot reported a workqueue dependency warning with v1 [1]. A
-balance-alb failover reproduced it here. The bond monitor runs on a
-reclaim-capable workqueue and ended up flushing flowtable GC work.
-The notifier also missed upper devices and flows inserted after
-the invalidation walk.
+Route a TCP stream through two bridges and change one bridge address
+while the connection is offloaded. Update the peer neighbour entry
+to keep the return path working. Check the source MAC on packets at
+the receiving endpoint and confirm the stream is still offloaded.
 
-Patch 1 records the ifindex of the device supplying h_source.
-The regular GC walk checks both directions of DIRECT flows. This
-covers software forwarding and hardware source rewrites. Patch 2
-adds a software regression test with a bridge on each side.
+With direct transmit in both directions a stale cached address can
+survive the route invalidation that would otherwise mask the bug.
+The old address counter keeps advancing on the unpatched kernel.
 
-This overlaps with the router MAC check in Florian Fainelli's
-bridge revalidation patch [2] for untagged bridges. This RFC also
-handles VLAN uppers and standalone ports. It does not check FDB
-moves. Would it make sense to share the source check?
-
-Pablo's nf-next v14 [3] checks destination addresses for NEIGH.
-There is a merge conflict with its first patch in the tuple union.
-The resolution keeps the single out.ifidx from v14 and places
-out.src_ifidx next to it. A separate nf-next build with this
-resolution and the four v14 patches passed the bridge, VLAN and
-bonding tests, all 54 nft_flowtable.sh checks and all four UDP
-cases in QEMU.
-
-The cost is up to two device lookups per direct flow per GC pass.
-sizeof(struct flow_offload) went from 264 to 272 bytes on MIPS32
-and from 296 to 312 on x86-64 and arm64 in the builds tested.
-Large flow tables have not been benchmarked. RCU protects device
-lifetime. A MAC read can still overlap an address change. Traffic
-can use the old address until a GC pass and hardware teardown.
-Pending work may delay this further. Is this trade-off acceptable?
-
-On nf/main (6902a2bb708c) in x86-64 QEMU the two-bridge test failed
-on the base and v1 and passed on v2. A separate VLAN-over-bridge
-case failed on v1 and passed on v2. Only v1 triggered the bonding
-warning. All 54 nft_flowtable.sh checks passed on both versions.
-The syzbot tag follows the request in its v1 report.
-
-On a WE826-T2 (MT7620N) with a separate development tree including
-DSA and PPE drivers, the source MAC changed during bidirectional
-TCP over IPv4 NAT and routed IPv6. In the last run, both updated
-source rewrites were visible in the hardware table 799 ms and
-588 ms after the address command returned, respectively. These
-are polling observations. There were TCP retransmissions. In one
-earlier IPv6 run only three of four hardware directions were bound
-both before and after the change. The final run had all four for
-each protocol.
-
-Codex (OpenAI GPT-6) helped investigate the v1 feedback, implement
-the fix and selftest, run the builds and tests and draft these
-messages. The task was to address the review and verify the result
-on a WE826-T2.
-
-[1] https://lore.kernel.org/r/6b2253e9.4d0c2b3a.33b95a.0002.GAE@google.com
-[2] https://lore.kernel.org/r/20261209203411.1103378-5-florian.fainelli@broadcom.com
-[3] https://lore.kernel.org/r/20261216114830.3256632-2-pablo@netfilter.org
-
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
-Changes in v2:
-- Replace synchronous notifier cleanup with direct source checks.
-- Point Fixes at the introduction of the cached direct source.
-- Add a software regression test.
-- Link to v1: https://lore.kernel.org/r/20261208-mt7620-nf-flowtable-mac-submit-20261209-v1-1-6cc35ef76424@gmail.com
-
----
-Gleb Pesin (2):
-      netfilter: flowtable: expire direct flows with a stale source MAC
-      selftests: netfilter: check source MAC changes on a bridged flow
-
- include/net/netfilter/nf_flow_table.h              |   3 +-
- net/netfilter/nf_flow_table_core.c                 |   1 +
- net/netfilter/nf_flow_table_inet.c                 |  32 ++++++
- net/netfilter/nf_flow_table_path.c                 |  17 +++-
  tools/testing/selftests/net/netfilter/Makefile     |   1 +
  .../selftests/net/netfilter/nft_flowtable_mac.sh   | 108 +++++++++++++++++++++
- 6 files changed, 157 insertions(+), 5 deletions(-)
----
-base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
-change-id: 20261208-mt7620-nf-flowtable-mac-submit-20261209-424832e2367a
+ 2 files changed, 109 insertions(+)
 
-Best regards,
---  
-Gleb Pesin <dormancygrace@gmail.com>
+diff --git a/tools/testing/selftests/net/netfilter/Makefile b/tools/testing/selftests/net/netfilter/Makefile
+index df3c20c90f5d..7c2867e8acf7 100644
+--- a/tools/testing/selftests/net/netfilter/Makefile
++++ b/tools/testing/selftests/net/netfilter/Makefile
+@@ -30,6 +30,7 @@ TEST_PROGS := \
+ 	nft_fib.sh \
+ 	nft_fib_nexthop.sh \
+ 	nft_flowtable.sh \
++	nft_flowtable_mac.sh \
+ 	nft_interface_stress.sh \
+ 	nft_meta.sh \
+ 	nft_nat.sh \
+diff --git a/tools/testing/selftests/net/netfilter/nft_flowtable_mac.sh b/tools/testing/selftests/net/netfilter/nft_flowtable_mac.sh
+new file mode 100755
+index 000000000000..f30085d2d26e
+--- /dev/null
++++ b/tools/testing/selftests/net/netfilter/nft_flowtable_mac.sh
+@@ -0,0 +1,108 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Both directions must use direct transmit. Otherwise a cached dst in
++# the opposite direction can invalidate the flow on a route change.
++#
++# ns1:eth0 --- port1/br1 --- router --- br2/port2 --- eth0:ns2
++
++source lib.sh
++
++checktool "nft --version" "run test without nft"
++checktool "socat -h" "run test without socat"
++checktool "conntrack -V" "run test without conntrack"
++
++old=02:00:00:10:00:01
++new=02:00:00:10:00:02
++
++setup_ns ns1 ns2 router || exit $?
++trap cleanup_all_ns EXIT
++
++setup_link()
++{
++	local ns=$1 i=$2 mac=$3
++
++	ip link add "port$i" netns "$router" type veth peer name eth0 \
++		netns "$ns"
++	ip -n "$ns" link set eth0 up
++	ip -n "$ns" addr add "10.0.$i.2/24" dev eth0
++	ip -n "$ns" route add default via "10.0.$i.1"
++	ip -n "$router" link add "br$i" address "$mac" type bridge
++	ip -n "$router" link set "port$i" master "br$i"
++	ip -n "$router" link set "port$i" up
++	ip -n "$router" addr add "10.0.$i.1/24" dev "br$i"
++	ip -n "$router" link set "br$i" up
++}
++
++offloaded()
++{
++	ip netns exec "$router" conntrack -L -p tcp --dport 12345 2>/dev/null |
++		grep -q '\[OFFLOAD\]'
++}
++
++packets()
++{
++	ip netns exec "$ns1" nft list counter ip test "$1" |
++		awk '/packets/ { print $2 }'
++}
++
++set -e
++setup_link "$ns1" 1 "$old"
++setup_link "$ns2" 2 02:00:00:20:00:01
++ip netns exec "$router" sysctl -qw net.ipv4.ip_forward=1
++ip netns exec "$ns1" ping -c 1 -W 2 10.0.2.2 >/dev/null
++
++ip netns exec "$router" nft -f - <<RULES
++table ip test {
++	flowtable ft {
++		hook ingress priority 0
++		devices = { port1, port2 }
++	}
++	chain transit {
++		type filter hook forward priority 0
++		meta l4proto tcp flow add @ft
++	}
++}
++RULES
++
++ip netns exec "$ns1" nft -f - <<RULES
++table ip test {
++	counter before {}
++	counter after {}
++	chain input {
++		type filter hook input priority 0
++		tcp dport 12345 ether saddr $old counter name before
++		tcp dport 12345 ether saddr $new counter name after
++	}
++}
++RULES
++
++ip netns exec "$ns1" socat -u TCP4-LISTEN:12345 OPEN:/dev/null &
++wait_local_port_listen "$ns1" 12345 tcp
++ip netns exec "$ns2" bash -c '
++	exec 3>/dev/tcp/10.0.1.2/12345 || exit 1
++	while printf "%4096s" x >&3; do sleep 0.05; done
++' &
++
++if ! slowwait 5 offloaded ||
++   ! slowwait_for_counter 5 5 packets before >/dev/null; then
++	echo "FAIL: no offloaded traffic with the initial source MAC"
++	exit 1
++fi
++
++ip -n "$router" link set br1 address "$new"
++ip -n "$ns1" neigh replace 10.0.1.1 lladdr "$new" nud permanent dev eth0
++
++if ! slowwait_for_counter 5 5 packets after >/dev/null ||
++   ! slowwait 5 offloaded; then
++	echo "FAIL: no offloaded traffic with the new source MAC"
++	exit 1
++fi
++
++last=$(packets before)
++if ! slowwait_for_counter 5 5 packets after >/dev/null ||
++   [ "$(packets before)" != "$last" ]; then
++	echo "FAIL: stale source MAC after flow replacement"
++	exit 1
++fi
++echo "PASS: offloaded TCP flow uses the new bridge source MAC"
+
+-- 
+2.53.0
 
 
