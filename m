@@ -1,74 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385305;
-	b=Y1uy5NF1LCC1G+pUBrxDn1qv2ijXIWG0oQNRSFeV3Ksx8E5xhMkRuQVuJAvqWGDDblBh
-	 lFHeGDdldvB4pR7uloVAOo7L6yBi4v91U3dqb+c67LGD/dxial6S89v1V/dNQFhgIVWME
-	 Y6+sSQ3Dq+yRUYqR/U1mKCl1opLJkQOLTcO79v+1C1KvCf0cXDEiUXIsjz6GLbJo7Bd0o
-	 tfh5Yq482F+/JJQt920kuHeT+Tykb9whXnjnTHD5ArBjLXXfGvSlkarvEAXKevnkTFIzG
-	 cJ9E+SgM7H4n0Xz9sBnNTaAMHROfXwtPy51hXm8R1kxPrexEWmkl5nt1lAaFd4SP74g==
+	t=1797385309;
+	b=DfRr7D13k7iHbV22Uevxr/vgXK5wTYccO4z8LPLXwyWd7SpIFwDMtIsXrorXZ8I79f3P
+	 hrAg1hEcKgJs9KlMVWCqpIgA/aV6C3+HfFvUyi4yfxBsfilfZ+iOnA+ZZoBeNC5NYhuCF
+	 q+w5zl08F7mZv352JdY769h6KMavaedl1BbPSfWbwj9zXwtIDD0Q7espTwLQrO5Hp55bF
+	 NXc3yDoTzcsjZEKWDeS+158FzmGEEbU3Mi+WwpngTu/UfeK9jymjSqBdwNiXLiXbAuVIG
+	 KL7TKOtrbiSWpQti6n6MB1JN6A1l8TxXA8MwyQVCz6Bd7k8J1GyuD3vekgvazA/YOHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385309;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=iOJZJWDGmjuYnAMe8FKFXhZdXn5wPw/rft/OdjFOoG0=;
-	b=ADhc65BV7UwdLOdI+EdcKeP1/5Y1L0zZGjizBBBti3CeLCqo7qkPNzCl1YXmV/mC5a62
-	 du2k3GsQIWMlI4OUI4Gu6OSvDX+jpiOietqUYq3TL8DMtxPCND37tLLYoFUIIr2xpXl4Y
-	 VDLbYM9QBTPMd+mwfcJuWsgYZhdoeKUnYZoiIRlCu4zyv9ocYuaMtxHfxXUWFQD5XteQN
-	 CufQRG5scSQZdxLMZRMJkt3D+HdGwHiM/xeDeXI7mNxDHLfHCibaejbZq6mYvA1XsiQpH
-	 mA0d2DgUoc56eNWyilZ8Q0eQMjlaciHfmJy5ZBT7WqMNhA1rSPmTSuiS80P6QaGA/Bg==
+	 X-Gm-Gg:X-Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=PTPf12C9D87VdGM8/8MBeuVxfwcUWSAKWL20HF27TMI=;
+	b=Jafm31Mw4PU8+dvrIqSha3p867izNIegGv72d1WHgGdXg5IUiqBWuZjD8B1pGlUrgfpj
+	 MAbROTHkxR8BrOqdV209bmFAMsvs4nsyeLyvta2Agpm817K/rGwCaKsUlhIZA26UpKIgD
+	 cko8KxrnPptmX8KihMN0R/EuFW/vCo7uVI9IN9n7mJaWUHs7DoVyDOyiI2BOUkmAehr2p
+	 XEWMXEYLQPQVd9JJnLSrkX0MKn9a9mQufzIdvZ8DkX5u96DrRWxerhns/5Q2uNA0Z0Pu7
+	 RlWJ61BLdPdE2ghJP5SOGrmWeZJTbQbV/qCPoTpmevox1qxR6kFlBTvP1oBPna6JtIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=kernel.org;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.219.42
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66EAD606A321
-	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 01:41:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66EAD606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C90606A321
+	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 01:41:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40C90606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-91f0274f88cso15793666d6.0
-        for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 17:41:44 -0800 (PST)
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94958650b09so138060385a.1
+        for <linux-kselftest@vger.kernel.org>; Tue, 15 Dec 2026 17:41:48 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797385303; x=1797990103;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=iOJZJWDGmjuYnAMe8FKFXhZdXn5wPw/rft/OdjFOoG0=;
-        b=QMMc5aI2Fq5gvU9IBjo6ntltPixJIctEfFFs/loWv7hxpBKjtQ2MJblkaIZd/jtvtu
-         DJqO6LhQTa3QieGZEUqMeSHeQsT5dSAtiWO5xHeS7cDVR1M+SDIeIcU3/MG1N90oxYH5
-         9Fv8sMPsB+4jSHsinI/ZgaMdJMMUZcmkWOAi2M+iao0okd4mo2LfmnJLgNwDO2lxqKIL
-         wO7LCtzg5LjIe5gEyHv4OiHy2qpE4cnMxPkgVEIi+CxhigvPMhY3u1yCaEln/ukPXrcZ
-         z2qDRXq82pCfmWHBl5T+9FFiHeOCdgjuVRWK0OSk3qwEAb7cP5TKwWhSLQ9HLAXpAwkL
-         1iwg==
-X-Gm-Message-State: AB4q+uH5EsuMkp4UzNYD72Kf4khna6lkJg58nSI/fg5uo7ePab/8/FGj
-	4PvOh9+2+l3F3GBvstvK+I1TjLZs7W+MM5Vn4GbY1waZ088I2mt7UdKf
-X-Gm-Gg: AZFdTZd4xVouVE1GTy3yr9VnbqDfstayC0Kf2m7C17fq//C0zpLlKvP8vPUY+mE8DgL
-	pheg7lNbmFjUqf/qPCid2EV2gCV5HrIgyeZ4qT1+h2HMqWzROb8wf+Hb20hrybj9Hl76ON8KbU6
-	RXcTJsQ++tVp7LmEu1qRIl7LWH5G5rlUKZXEmUjSlzoZmm7eSKfHagCKnYTKh5jrcsXDTZ8fbXw
-	KJ+OZun8nMWdWO2yRxIotIb5BLfyIBv2qD4796oWxYdZsQZWGyOK2/4GwUwBMklAuIF0z/ARVLQ
-	xuLK7nXA5r2fBQcsR2OV97zYvLlte4bwTpZTNIwM56gfAb95nK5AQxmtGu7becte6GoDJAKDdcv
-	YCRtByXAqvoKIsfy7p8hwFBr8wtXd/B+rwR3GDOCYk/PI70kvCoEl9r6EWswaxsAjUHLSnFF0pI
-	xvPmE/1TGO7nF4o9hYsU3QJricRFsdrSZc2qSSTZpeuhh1JwMrnxJvtRZN4pUS9X9iHSz0hoJck
-	8r3i/buz1aTT1aNh9gJKhK1RlW0Smb65+8wPglNn/Z+yo2fOWvMvkNaj+/ePVe6HrttcxpmU84y
-	JrC7SNjSw8pjXYXt5n44cxZ9+NzXqnZ/L5zqfXCTPd9iwMf4rZxFtTFLBiIvL4Nt4I+bXS9d92a
-	K0vwTEGzSudj3dCuLgA72ByVU2jIMFN+H/NPfA2rLwtZkwujOGPvWMSv0tjPBsFryqPOMBDbQ9w
+        d=1e100.net; s=20260707; t=1797385307; x=1797990107;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PTPf12C9D87VdGM8/8MBeuVxfwcUWSAKWL20HF27TMI=;
+        b=FiAiQtl61PUMVLcHkHi3My8Q5pWk4NzNU29Z8LnwgOZriwtxUzpONJmkRJtWZwOXvL
+         pp3xgbKhlORQg3a6qCZU9KNRDceOaUp5EJfpk5W6nhL1K/cJT4JGNEeBXUll7XY6kbdC
+         0xdbhIMoBdt9yDi7C264mx72ukLIIT4Dnpe/W3P1bPybLtmHqGl+zP1aqkNUpE1pw0uR
+         5V5ELDGbf+JDeTNYlaOXFV9qXtC/IvhjMNf2NT6P3oWBBV2bpXp0SoGe3hvrHfEqc+YM
+         3sWiYHw30/nFhMuzag+KuXCmxy5sJB73vGlGjHya4SaynyyCDv1gaOrhj0YdieXc/VMF
+         ZFlQ==
+X-Gm-Message-State: AB4q+uE/TQAlyn7G3kOQ+cbhLj1MZpYOlGHk+4WKmq/v8m8RByMfvXRX
+	hczOWQW4B29l5rBWnv/WlivE7Lso/VxOMuLXpHOYuyxWQBq72n5CPwRS
+X-Gm-Gg: AZFdTZfbjUb6OzEEmSzXo43qjlyUUFuEEM+6K16EbuZ8LtJIzX/oWxBErZy3acqr1hw
+	UFlNcNBomxJrAtYHFCnkcF4nqBDC1wJL4T+05jj+GHIf63pupBWW6bOw5mMn+hGe6xSKCJ8vYui
+	1CXZoEyuhMbXbGhHD3M3FzZ5PxoW0lMAJjdbufvYFdKKHYOUUaWh6w+rSvOZuyZdAX4nJJ5d6gS
+	I4pLgS0hPwtFzEZm1O9En6V2bb9YNLfRAu4M+hIEm6RwL+ogUhLiax4A7KRsv1kjKz7lF4uQewQ
+	+Ine2/dcJaWZK7GjyBpGBEqcDQ+0cyGMLB+qH8BqHifW8UZk9fHPixuMrz0OHndU0vRRdgi3+jo
+	TxbUC1oDLLsLbVlfLEB0NdF+FRrGdU0U2dtufaWh55hu7LHJDA1z2ATQGWYIliDDPQjbUq2Rq+O
+	6gNKxQCQYtX0fehWaT6uMfG2LR05BEVHAbnbHJ7Gwdib2iW4iCCcTPlF05bZ+rbIoskCtM5eugz
+	VuM/8hhb/KPvW94f+fUp2os78OUDl7hcQzQp8ZCohcx0bsATnlvxOuiQSIYXTazWKXOiID/9VwP
+	tgmhE5FsKtdlBYpSFcFw2Ocitrzs6p8lZR2ID5vs1Ry5I0O8xmeX53+fOOhKxksapY9nJEXJrRB
+	S1oiZx6QEdK9SW3rb9SYoCWy2ZMkunF8Q+zllfU9NscMZkxBzn59eQwnJGRcFyDamne8Cxba+6w
 	==
-X-Received: by 2002:a0c:e016:0:b0:921:3766:8315 with SMTP id 6a1803df08f44-92436844555mr14868936d6.35.1797385303267;
-        Tue, 15 Dec 2026 17:41:43 -0800 (PST)
+X-Received: by 2002:a05:620a:1729:b0:94c:8daf:e8c with SMTP id af79cd13be357-94d47cfb5a6mr243166185a.34.1797385307144;
+        Tue, 15 Dec 2026 17:41:47 -0800 (PST)
 Received: from localhost ([199.170.132.196])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92435824798sm7683396d6.32.2026.12.15.17.41.42
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3ec831efsm75654385a.33.2026.12.15.17.41.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 17:41:42 -0800 (PST)
+        Tue, 15 Dec 2026 17:41:46 -0800 (PST)
 From: Tamir Duberstein <tamird@kernel.org>
-Subject: [PATCH bpf-next v4 0/5] bpf: Fix ring buffer wrap and missed
- wakeups
-Date: Tue, 15 Dec 2026 20:40:07 -0500
-Message-Id: <20261215-bpf-ringbuf-fixes-v4-0-4cf8b13d31ed@kernel.org>
+Date: Tue, 15 Dec 2026 20:40:08 -0500
+Subject: [PATCH bpf-next v4 1/5] bpf: user_ringbuf: Handle position wrap
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -79,13 +78,10 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/32QwQ7CIBBEf8VwFgNspdWT/2E8FFgqamiFttGY/
- ru0TYxG43EzM2+y8yARg8NItosHCdi76Gqfjmy5IPpY+gqpM+kmggnJJAeqGkuD85XqLLXuhpH
- ipiwUaMnFWpGUawJOQortyWj3eGvJYVZip06o2xE5eo8utnW4T/U9nxJ/mnpOGUUpICu4VrnId
- mcMHi+rOlRTQS/eEcUvhEgIAGuQwcYYC18IeCE4F+wXAhLC2lyXfG2khvwDMcx/Brx2acx2nuE
- wDE+AoWzBagEAAA==
-X-Change-ID: 20260613-bpf-ringbuf-fixes-e9a8b3c6125b
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-bpf-ringbuf-fixes-v4-1-4cf8b13d31ed@kernel.org>
+References: <20261215-bpf-ringbuf-fixes-v4-0-4cf8b13d31ed@kernel.org>
+In-Reply-To: <20261215-bpf-ringbuf-fixes-v4-0-4cf8b13d31ed@kernel.org>
 To: Andrea Righi <arighi@nvidia.com>, Andrii Nakryiko <andrii@kernel.org>, 
  Kumar Kartikeya Dwivedi <memxor@gmail.com>, Xu Kuohai <xukuohai@huawei.com>, 
  Bing-Jhong Billy Jheng <billy@starlabs.sg>, 
@@ -99,123 +95,81 @@ Cc: linux-kselftest@vger.kernel.org, Andrii Nakryiko <andriin@fb.com>,
  linux-kernel@vger.kernel.org, bpf@vger.kernel.org, 
  Andrew Werner <awerner32@gmail.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5120; i=tamird@kernel.org;
- h=from:subject:message-id; bh=DDya/BTL1LbAxthtdiX+6DIMFC3hGclxSa1m/Xt/i0E=;
- b=owGbwMvMwCV2wYdPVfy60HTG02pJDNmKb/zF8iasutT/KKfGu5r7vbbdTNUMJT/mFRHzEw5OW
- iHcPFmqYyILgxgXg6WYIkui6KG96am398hmvjsOM4eVCWSItEgDAxCwMPDlJuaVGukY6ZlqG+oZ
- GukY6BgzcHEKwFR/DWVkuNM/tS1dMX7W7t2r305bJr3oDPPSV9fdoxcohLTcadz8dj4jw6nCvbU
- r+fImfGH04Od2/BrpntfzIOOoRNMZ5YOds4W/8AAA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2799; i=tamird@kernel.org;
+ h=from:subject:message-id; bh=lHLIpEvgO6Rx56Ol0h7bjxFS7T3zyWEm/k08L58h0lQ=;
+ b=owGbwMvMwCV2wYdPVfy60HTG02pJDNmKb/yNtSKZDLLe1d8//vPbrw8axTq/Nq1x2X5mvlgGG
+ 3/CpRNtHRNZGMS4GCzFFFkSRQ/tTU+9vUc2891xmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ 0EjHQMeYgYtTAKb64E9Ghs+H2Nf2fy8rrp735lXylITr6ZHNjo1hVxzt1i53mvFA6TLD/7K9xwL
+ T0jw+FvSp8vRoXf2oPp1RtNbB7sVx8SU8k5658wMA
 X-Developer-Key: i=tamird@kernel.org; a=openpgp;
  fpr=5A6714204D41EC844C50273C19D6FF6092365380
 
-Fix native-width counter wrap in the kernel's user-ring consumer and
-missed wakeups in libbpf's callback-based ring buffer consumer. Also fix
-polling-thread cleanup in the BPF selftests and add bounded-consumption
-and callback-semantics coverage.
+User ring buffer positions are unsigned long counters, but
+__bpf_user_ringbuf_peek() widens them to u64 before comparing and
+subtracting them. On 32-bit systems, producer_pos wrapping below
+consumer_pos therefore appears to move backwards and permanently stalls
+the ring.
 
-The user-ring fix keeps position subtraction word-sized so it wraps with
-the shared counters, while preserving -E2BIG for oversized samples.
+Keep the positions word-sized and derive the available data with
+word-sized subtraction so the arithmetic wraps with the counters. Treat
+a zero span as empty and reuse the distance for the advertised-window
+check. Validate sample sizes before rejecting a window larger than the
+ring, preserving the documented -E2BIG result for oversized samples.
 
-The libbpf fix orders consumer-position publication before producer
-rechecks and before bounded or callback-error returns. Use compiler
-atomics and explicit full fences: acquire/release alone does not provide
-portable StoreLoad ordering.
-
-The caller-owned iterator proposed in v3 is dropped in favor of Kumar
-Kartikeya Dwivedi's record API v2:
-https://lore.kernel.org/bpf/cover.1797349889.git.memxor@gmail.com/
-
-His series leaves callback consumption unchanged, so it does not replace
-the libbpf wakeup fix here.
-
-Patches 1-2 contain the user-ring wrap fix and the libbpf wakeup fix.
-Patches 3-5 fix selftest worker lifetimes and test bounded wakeups and
-callback semantics. Selftests follow at the end, as requested during
-review.
-
-This series targets bpf-next/for-next. The following patches from v2
-were omitted in v3 after rebasing:
-
-- 1/8, "libbpf: ringbuf: Honor zero consume bounds", was applied as
-  40edacd47993.
-- 2/8, "libbpf: ringbuf: Prevent NULL callback crash", was applied as
-  c0628a0659b6.
-- 3/8, "libbpf: ringbuf: Reject overwrite callback use", was applied as
-  f756eedb24d4.
-- 4/8, "libbpf: ringbuf: Handle position counter wrap", is superseded by
-  Israel Téllez García's independently developed fix fdd4fad0bbbd.
-- 5/8, "bpf: ringbuf: Handle pending position wrap", is superseded by
-  Israel's independently developed fix 6ff5b56a50c5.
-
-Andrew Werner found the counter-wrap and missed-wakeup failures while
-implementing Aya's ring buffer reader. Aya's original implementation
-contains the equality reasoning and edge-triggered regression test:
-https://github.com/aya-rs/aya/commit/e2cf734490bc188bcedb1eac92d23d81123e42cd
-
-Aya later fixed the consumer ordering with an explicit fence:
-https://github.com/aya-rs/aya/commit/7277a57ea8cdb74918d3096a4b22b6d814481973
-
-Earlier versions were developed with Codex (GPT-5.5). Codex (GPT-6)
-assisted with addressing review and revising the fixes, tests, and
-changelogs.
-
-The v4 changes have not been built or run with the Linux BPF selftests.
-
+Fixes: 205715673844 ("bpf: Add bpf_user_ringbuf_drain() helper")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/bpf/20260614020552.022A11F000E9@smtp.kernel.org/
 Signed-off-by: Tamir Duberstein <tamird@kernel.org>
 ---
-Changes in v4:
-- Drop the caller-owned iterator and its tests in favor of Kumar's
-  record API series, retaining the fixes and their regression tests.
-- Combine the compiler-atomic conversion with the wakeup fix so arm64
-  RCpc builds retain StoreLoad ordering in every intermediate commit.
-- Separate worker lifetime cleanup from the bounded wakeup test and
-  explain the polling thread's lifetime on error paths.
-- Centralize successful try-joins and their ownership-state update.
-- Link to v3: https://patch.msgid.link/20261120-bpf-ringbuf-fixes-v3-0-ff7ca15d6c37@kernel.org
+ kernel/bpf/ringbuf.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Changes in v3:
-- Combine the remaining fixes with a new caller-owned iterator and its
-  tests, targeting bpf-next/for-next.
-- Drop v2 patches 1-3, which were applied, and v2 patches 4-5, whose
-  issues were independently fixed, as listed above.
-- Preserve -E2BIG for oversized user-ring samples when validating the
-  advertised window.
-- Move the fixes' selftests to separate commits at the end.
-- Simplify the wakeup fix's bound and error exits while retaining its
-  fenced busy retry.
-- Keep the compiler atomic stores on single lines and follow the BPF
-  multiline comment style.
-- Link to v2:
-  https://lore.kernel.org/bpf/20260618-bpf-ringbuf-fixes-v2-0-33fde039ddf3@kernel.org/
+diff --git a/kernel/bpf/ringbuf.c b/kernel/bpf/ringbuf.c
+index f3c16a464c71..ebd8516dd082 100644
+--- a/kernel/bpf/ringbuf.c
++++ b/kernel/bpf/ringbuf.c
+@@ -748,9 +748,9 @@ const struct bpf_func_proto bpf_ringbuf_discard_dynptr_proto = {
+ 
+ static int __bpf_user_ringbuf_peek(struct bpf_ringbuf *rb, void **sample, u32 *size)
+ {
++	unsigned long avail, cons_pos, prod_pos;
+ 	int err;
+ 	u32 hdr_len, sample_len, total_len, flags, *hdr;
+-	u64 cons_pos, prod_pos;
+ 
+ 	/* Synchronizes with smp_store_release() in user-space producer. */
+ 	prod_pos = smp_load_acquire(&rb->producer_pos);
+@@ -759,7 +759,8 @@ static int __bpf_user_ringbuf_peek(struct bpf_ringbuf *rb, void **sample, u32 *s
+ 
+ 	/* Synchronizes with smp_store_release() in __bpf_user_ringbuf_sample_release() */
+ 	cons_pos = smp_load_acquire(&rb->consumer_pos);
+-	if (cons_pos >= prod_pos)
++	avail = prod_pos - cons_pos;
++	if (!avail)
+ 		return -ENODATA;
+ 
+ 	hdr = (u32 *)((uintptr_t)rb->data + (uintptr_t)(cons_pos & rb->mask));
+@@ -770,7 +771,7 @@ static int __bpf_user_ringbuf_peek(struct bpf_ringbuf *rb, void **sample, u32 *s
+ 	total_len = round_up(sample_len + BPF_RINGBUF_HDR_SZ, 8);
+ 
+ 	/* The sample must fit within the region advertised by the producer position. */
+-	if (total_len > prod_pos - cons_pos)
++	if (total_len > avail)
+ 		return -EINVAL;
+ 
+ 	/* The sample must fit within the data region of the ring buffer. */
+@@ -782,6 +783,10 @@ static int __bpf_user_ringbuf_peek(struct bpf_ringbuf *rb, void **sample, u32 *s
+ 	if (err)
+ 		return -E2BIG;
+ 
++	/* The advertised window must also fit within the ring buffer. */
++	if (avail > ringbuf_total_data_sz(rb))
++		return -EINVAL;
++
+ 	if (flags & BPF_RINGBUF_DISCARD_BIT) {
+ 		/* If the discard bit is set, the sample should be skipped.
+ 		 *
 
-Changes in v2:
-- Fix additional native 32-bit wrap paths found by Sashiko review.
-- Explain modular position comparisons and leave mixed-bitness ABI work
-  separate.
-- Preserve the wakeup handshake across bounded and callback returns.
-- Follow BPF comment style and simplify wakeup test cleanup.
-- Link to v1: https://patch.msgid.link/20260613-bpf-ringbuf-fixes-v1-0-e623481cb724@kernel.org
-
----
-Tamir Duberstein (5):
-      bpf: user_ringbuf: Handle position wrap
-      libbpf: ringbuf: Prevent missed wakeups
-      selftests/bpf: Fix ringbuf worker lifetimes
-      selftests/bpf: Test bounded ringbuf wakeups
-      selftests/bpf: Verify ringbuf callback semantics
-
- kernel/bpf/ringbuf.c                               |  11 +-
- tools/lib/bpf/libbpf.h                             |  23 +
- tools/lib/bpf/ringbuf.c                            |  36 +-
- tools/testing/selftests/bpf/prog_tests/ringbuf.c   | 508 ++++++++++++++-------
- tools/testing/selftests/bpf/progs/test_ringbuf_n.c |   2 +-
- 5 files changed, 401 insertions(+), 179 deletions(-)
----
-base-commit: d4c2f1852c7e4fac2c291eb804715c485a54ac01
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git master
-change-id: 20260613-bpf-ringbuf-fixes-e9a8b3c6125b
-
-Best regards,
---  
-Tamir Duberstein <tamird@kernel.org>
+-- 
+2.56.1
 
