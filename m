@@ -1,99 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432529;
-	b=J558Mq2eXrTtUQ+oKw6B0ICOE6F8n7sFUgfQTj/WTUkuMk2j8SD9GTThi4ViSEIxIW57
-	 W4sd7gMdlveElHQ7GonL0K6EIo5rAQXPflaBtMYHQge3GlbQ0IIGElPU8mVEg8FMUnoGa
-	 Ic5gTfIJ77zuFfXTEYmQVJaxURyob+yqPiC7smtCFta0P2KcZZGVbOyQdu40vEctyBgKu
-	 Kny5BO3MAtcXTWCceXN/1GvQCxYX+ftPCmcfngS7GRbAew7dGq9JEob7zYHlu+esUWVob
-	 NFc1Rh02b6G5QjLc/Ny16SfKV5Z8XnZaqGfp69kaZvSsjTrjCLRuNWI/ovEJsHlgFzg==
+	t=1797432864;
+	b=k5EUBUwZ/vs0JShcP3VdY11WN4xZGZwO9tz00gGH1GKjM1Hi/TlyjyW7M360JEC1d83l
+	 dW0IfDQ03nB76LvyLZHpJBIennas3FOOOsZi5hPpJ42+6VR4rnR+GDF1XALxN19ChTWR+
+	 tpUA5SCFbem9F3blhKWk0h6pyRADeH1rIeMjl/aSq0SXIgeYSM1WvYsA18444NKu+qPM4
+	 +IOQ3qh59KDcF2346uthoaqpeeSdCytV+XOejrE8rczjMtGddDSWFuPAKsx+lFtt8ftNI
+	 XOXSecng9m3eqA7QZOdyEsBks3pCFEHWpnOs56+4efmZp3bie49eD9Rss16/6Xu2h5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432529;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=K3MlaaOg5/pGZb3MtTyt/5vwpuOGXeQ0fggxBHH8QeM=;
-	b=r00c99UB6iwj2errux3TNMJfr9AY/3hDBNhq64n/WhE8YoIufHiy7FMJ6Z8CzjBi4n3p
-	 4OIWnFoF3EZy+cVnPwpmzr5eFAwmsM/VGhtJd8cayqnMW/ziitKYED83odNmbUh5cccms
-	 1e9fg1x4GNmsgaO3tXSUWYrrTPy4wtmdVHV8qpxulplwTreUL4Z7rHvXxoCLsonFv6KZJ
-	 gSqkyfXc4+lxW5mKHU+bfWcsMQJ6FbXtAy7KEtzyvzOeJLlloGWcklLtNruLxgGPpVexJ
-	 Xx+8neandaj8js4kpmfs2EEHGdTglGpdcg8XR+ZsZIHyTkAmeOp94P9HeN+9ErEj8Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432864;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EsZdnLuphLoZizd88f1yZbHaghrpHoQMbEFKaUxo96s=;
+	b=2jG6+PO0f/wdJTSYbMFcT/uWIe0daPcDcq04V2LWCmeT9gNqktl3iYZzEv3UiBLyu5T1
+	 ahlNI6GJgqF+PQJognnF+HALusK+LdsR+3+KLW5+SViYu1NkL3PR7fXviIbjTCDjitQy0
+	 BjixMjI8pBtKV6Gv61JwMR1G4RRqHQLtuNTaM60WdciJtdSiarS1PeqdOwt71BV9y3Ltj
+	 yN2RVqr40w+/+ztys1J3c9U/V0f32HVYvUgNzYCWEjremPvQJMqEs7TSAmUQWLcOkWvbR
+	 IprROgs7wvE8CqvOtiVXIjoyUVqWbbtPOftGqRqV7wX6I0HLeJK2YfcRfVUwKzu1zXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qSsUUDqF;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Y+f27v5h;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=b9MaIY93;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E451E606A320
-	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 14:48:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E451E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C5D2606A327
+	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 14:54:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C5D2606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qSsUUDqF
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4eb1151b3easo410664f8f.3
-        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 06:48:48 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Y+f27v5h;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=b9MaIY93
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797432862;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=EsZdnLuphLoZizd88f1yZbHaghrpHoQMbEFKaUxo96s=;
+	b=Y+f27v5hfPen7DFkrs/6mCH8oioMOOalyRKWRFZXQiR2itJGvxPlQmVrK/Horq/O24jgzK
+	FJnj8K6OCU0filBGS9cyRNXr0oY3czHXRTDSfXgfkLvFHVtzReXAcaVzo7jY0Vz3CmUY6W
+	QPyr5/68BbjlFC/Q8SVFU5GOroXwyxY=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-70-W0-jfvNdNdqhbnGLGNar8Q-1; Wed, 16 Dec 2026 14:54:20 +0000
+X-MC-Unique: W0-jfvNdNdqhbnGLGNar8Q-1
+X-Mimecast-MFC-AGG-ID: W0-jfvNdNdqhbnGLGNar8Q_1797432859
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bc3a3f2161so15201805e9.3
+        for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 06:54:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797432527; x=1798037327; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1797432859; x=1798037659; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=K3MlaaOg5/pGZb3MtTyt/5vwpuOGXeQ0fggxBHH8QeM=;
-        b=qSsUUDqFlKUeO3QnuxaMTp5MY2YfCDTzgK4Xq9aUlrdlRoGb6ACHoP3J5mBJPAG6XB
-         VGVJICHil06uXgP1f9S0IuVif5ztLtrvWsizJhISCSozc/ky3ha3ptOe11jU/wcX3nAN
-         TL74ihXaO/rzm2eLX5xnnpIQqBVXJcCNsh/wYzpAjs19pHREwlVQPA6pjz2HflArIDqF
-         56Y1LECkjn2NTuO7tx4SY/mZPeL8omIbSjKEv3iMlDFU/LjFvolTj+u7Cldig7a68kpi
-         mvmW3AsYMR04q/Q7g5jYp0ZMNeeE2hWcZhgY2xNzRtxOjwwgJQODJDHzbIk1eGALfntg
-         YWeQ==
+        bh=EsZdnLuphLoZizd88f1yZbHaghrpHoQMbEFKaUxo96s=;
+        b=b9MaIY93hUMDwUORz4ujO+fGLkuSoZTkII4aILOdRo7O0PL+k3fERJ6I6cbCvq6xSF
+         ePtkDSjcHmP1BDHSYG6Cj/T80dBHGT56WjYLdKj78bx+yEV0ibq5WoD6jIJxsPsNtd6l
+         ACmOnIev/bTAKYmhraB1gOUaRFutiqviXFhMAXr8HAqpcmVm73lpdCohtqRgn0CqWqoD
+         a7btCySwfLyQ9jpKvq2BVJ5TWU7pOj6TT+pQ2/ru76uTGSDnMi+gCJvQchxzC+EDxS/a
+         IVVPfs8ttTVclzZSL/8h9OY3EEiIN3/rEyS09SMsBhsqKoq9RF2seqF0BzPjCPu8Qdc8
+         bWug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797432527; x=1798037327;
+        d=1e100.net; s=20260707; t=1797432859; x=1798037659;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=K3MlaaOg5/pGZb3MtTyt/5vwpuOGXeQ0fggxBHH8QeM=;
-        b=XvOqnTIiXX+kIP9vLHNzRFbOP/EwETVBAD17PD6HehKcsfCHhBk+lBnmGd9bn8daBQ
-         klUeC8ojKDsrR5Ir9b9wUgfAjJkpyb5kfFv5/8ZJLgD1+nY1uT4FukODBzRIo5MKZ/0N
-         rMjgRQ5+FRbUdAjyKMa/BHN9HaW7ZVZp4KzVhmbLRgrgr3FSCWrarLa53Yp9Wbii261P
-         +XLK2VCCmbnu0Jvqqgrlow5BinlgjgLYk54O0lzgAfR+S8/3anK4DxZ7QHspphinHY5w
-         LwlLnB84d6VhtK8V0ztzM+HWvjOaTUvkCiDVrINhp1ugaY4tbzDm8tExdA4MB72UYaJK
-         uzOg==
-X-Forwarded-Encrypted: i=1; AL+hErEyuFVLmOt599CW4hlxwcgCzFaAnTZ9fdXLmhC06QFmWrs6i5+CRoNk1uz2zZS83Tc4qpia3g+87eafrsCUFIw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHyqRgaJFt4h5vaYf+L3SpZyXWearPJZUlTjywovt/snS5Q7KvY
-	NDCq6P1l6vJZiBETO2uKTEMDmNTVYRBG3GT17ZvhYB41GXnLB3omYQ+6
-X-Gm-Gg: AZFdTZf9Qd/T41HsHfCGyoR3QsrDIiLI7E0MRoC6GXcguV37wgTaW1dMW3H3HZDhHrr
-	PZ5+LNuwsnUImJyVDjam4MILhXl4uUcfb0/VNXeVpnZHLEHb7DFz3dbohdxvjwDAzpwQvRac67H
-	LTcSrdoKbJv2WN4LMoh5KzHpRVY+KNoBPOPn7vxcNpgpPs3ww4ChL1QVwI7y8BayRdtell/+LvW
-	l1PzXw+JUWuEmAMkkhX5B3b4ag8Bd5xWkS+TKDbD9RAA/Eu+THQTqhDGXzzS8cR7Gdv0yuubCg/
-	EzEuuin+5Bg1uCsbXe6Bi3EtyahIJV0d07+sN4FJcwXKIciH1pJHIkVQu2Nc8S/wxMOWsOhkn1w
-	dqV2Kbt8z7QwplqklHWcixmiGjSjGpL8SY+lntVJbcMGKw0KVTaQNuQdhpGQylXWDG+IUHA/8u7
-	/umbY4lqIlwocH3vmfRsoT/hcykMjM4bmACWNl3BLFWlD9Zk0jCMz3VaRy1ZaUCs5cWZ8MW+x8a
-	29P4IclAJhRD/GD0UQVsftAFLwoJ9zW61gIG8zLolFzyQP6Wn7QaAdVP3pAQBNEE2m2O3I6yyg7
-	+n4qWoE+c3TSGK2xPIXVt4b+C8k8nKAHBbWr+aLIlhFt8SgyTpZ7ToW73J4weIofKOz014e7adh
-	ysIrXHIx7nbmuYVtq1Mpwm8gQyXcmhIaVfZNIL4itaerxYAMtINW3t0xZEolHbT5xScnZwrv0hb
-	Al
-X-Received: by 2002:a05:6000:4b15:b0:48c:4a62:9af7 with SMTP id ffacd0b85a97d-4ea7f94d1e6mr5083205f8f.28.1797432527069;
-        Wed, 16 Dec 2026 06:48:47 -0800 (PST)
-Received: from f (cst-prg-84-54.cust.vodafone.cz. [46.135.84.54])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7fdsm6159793f8f.30.2026.12.16.06.48.44
+        bh=EsZdnLuphLoZizd88f1yZbHaghrpHoQMbEFKaUxo96s=;
+        b=fSKcMJ3+CDrV3rG9z8AUsm6RJs8dVwfyvVfqmZ8q2dYXYjC3G3Ja8xw2rL5eUPRvt6
+         /aWavlgNQ7ErnB7yyOT+fP73Q8Ad/htm6ufGTPU0Cxw/GhvYJRDmM38Fq1sGFFIe00Ug
+         FEbPpjSG7kdrNct5/lXF3J6UNzKqPs9IB+8rBEUYI1CZR4J1Oz4Kyubh6NjWK6j+ScvJ
+         kbWchoK/zSYOUhzGys2ScCZlKbzeJP0KiSpCxb/CNhrWkvDq0fTSB2Iw+PBlC0xHRPeh
+         uHCHNnZz7ql2qEK5jVFqBel/XpBtP5NqXL+vrrTgTqBG0hWTX7vp6/OFb6Bv397QActH
+         Cklg==
+X-Forwarded-Encrypted: i=1; AL+hErEIJUj1+k5s2VTGhbSKXVmK8L/JSmX7JZamfChq1nD6VyNPEestijlffRNLDPxxuQsEv95iKnuHu/xQi6b+jz0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYefDiYhaidYGkl5K7+ni/P3Q3girElgP9rMyIwfxbZ28U6P1a
+	1n/KIWU+0sEDoKhTkGB8EZCAA8dhDFgqw6draf8MtN2jvUfsXrElS5uX67WxDC1zi8KwqC0CD/r
+	ePfJjP3to4Cryen/5ZFYafUzpcGuUJdhHmBbZPfbtrWDiqfrOvQ/60HwJmeTw0AExTgzWhg==
+X-Gm-Gg: AZFdTZdFJuGijMs3Nj7XFN7CcI4rBMJhwcWBYGuNKVw/8Iet6o2r+F7zxXcL+jyeAr1
+	YJrwM+vZLEp97xHtivM3uOnox9ulcmGGthVve7TsfqH5f34jQsnEJNZj3K73sf9zGWyCBG7EnuC
+	ZkH7LU53Tk3vr78frQ+2exdc1F9JoGJaawBoMtqIr1GjCB+zbL9Zrnm5ivE7oSM3FsMb4rVtnaZ
+	8UMgex16iNEeUZzXjQ3Mv1O1ms2UHkmpSw7a91vWyrdJ6OWLtmhVY66th7sR+E7gPIRxJIJDehj
+	d5OEQ+ZxxhFUTUG1vSptJv2SKT1JQSO9CQACcnjHjLALb6ZEwQHFvHCrxso5ZsunI3T+gDiCFaz
+	p0noYOCdtXpHMFkFMlxuanwoZRoQ2lNmD8aWgJ4NIL9McVe5qK91vJ2u6u5QYf005HMsuaOK46T
+	GG9i9/0n7ywrNV9g==
+X-Received: by 2002:a05:600c:4e12:b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bd92d2f8c9mr51793075e9.19.1797432859488;
+        Wed, 16 Dec 2026 06:54:19 -0800 (PST)
+X-Received: by 2002:a05:600c:4e12:b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bd92d2f8c9mr51792575e9.19.1797432859122;
+        Wed, 16 Dec 2026 06:54:19 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348ec04sm46855155e9.4.2026.12.16.06.54.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 06:48:45 -0800 (PST)
-Date: Wed, 16 Dec 2026 15:48:41 +0100
-From: Mateusz Guzik <mjguzik@gmail.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Bradley Morgan <bradley.morgan@linux.dev>, 
-	Jens Axboe <axboe@kernel.dk>, linux-api@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, oleg@redhat.com
-Subject: Re: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for
- Nested Activity
-Message-ID: <g7juigdr42bkw26hlrybt3lu5tnz5zi2v4os2gv6epg3wqxhsv@pk3o6go2ziyf>
-References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
- <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk>
- <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
- <20261215-eiern-banken-stark-433308821f35@brauner>
+        Wed, 16 Dec 2026 06:54:18 -0800 (PST)
+Date: Wed, 16 Dec 2026 15:54:15 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
+	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
+Subject: Re: [PATCH v16 42/58] sched/deadline: Cap the runtime left of a
+ constrained task at dl_runtime
+Message-ID: <ayKmF53pbRGu0KB5@jlelli-thinkpadt14gen4.remote.csb>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
+ <0ed7eadc19909700a43dc1a823bd902cfb195532.1797258820.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -103,66 +129,34 @@ List-Unsubscribe: <mailto:linux-kselftest+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261215-eiern-banken-stark-433308821f35@brauner>
+In-Reply-To: <0ed7eadc19909700a43dc1a823bd902cfb195532.1797258820.git.mathieu.desnoyers@efficios.com>
 
-On Tue, Dec 15, 2026 at 08:18:34PM +0100, Christian Brauner wrote:
-> On Tue, Dec 15, 2026 at 10:19:52AM +0000, Bradley Morgan wrote:
-> > On 15 December 2026 01:49:47 GMT, Jens Axboe <axboe@kernel.dk> wrote:
-> > >So yes, I do think io_uring is the right interface for this, and your
-> > >refactoring is certainly useful for the last few io_uring optimizations.
-> > >Not strictly needed, but they do get us further.
-> 
-> I don't think it has to be one or the other. Multishot waitid makes a
-> lot of sense for anything that already runs a ring.
-> 
-> So I'm fine with having both. Both can easily sit on top of the same
-> code and report the same thing. IOW, the claim/finish split goes in once
-> and the system call and multishot waitid are just two ways to get at it.
-> That's how sys_waitid() and IORING_OP_WAITID work today.
-> 
-> > Thank you, so so so sooo much for trying my series and deciding io_uring
-> > should be the home, I have one short question tho, what about rusage? Have
-> > you tested/accounted for that? Since it seems you've got a better rig(s)
-> > then me :)
-> 
-> waitid_batch() always collects rusage for every child and there's no way
-> to turn it off. Rusage needs to be opt-in in both.
-> 
-> For the system call it can just follow the model where the array size is
-> determined by userspace and we have a reasonable cap in the kernel.
+Hello,
 
-I don't know if there are real programs where this helps and I'm not
-going to argue otherwise.
+On 14/12/26 09:44, Mathieu Desnoyers wrote:
 
-I'm going to argue that the first order of business is removal of read
-locking in the waitpid path and whatever further work should build on
-top of it. Note this would also help the new machinery. Worst case,
-whatever new code must make sure to not get in the way of removing said
-lock acquire.
+...
 
-Everyone's favourite workload of building stuff does have the following
-characteristic: first call to waitid & co after fork finds there is
-nothing to reap. If the call is blocking, the wakeup finds someone to
-reap. This can happen on all CPUs in parallel leading to quite a bit of
-contention on tasklist_lock when paired with fork and exit paths.
+> +	/*
+> +	 * The checks below let a constrained task keep up to its density
+> +	 * times the time left to its deadline. After a change to a shorter
+> +	 * dl_deadline, the deadline can be more than dl_deadline ahead, and
+> +	 * that allows more than dl_runtime. So cap the runtime at dl_runtime
+> +	 * first. An implicit task is checked against its bandwidth, which
+> +	 * keeps it within its reservation for any deadline. A boosted task
+> +	 * runs on the parameters of its donor.
+> +	 */
+> +	if (!dl_is_implicit(dl_se) && !is_dl_boosted(dl_se) &&
+> +	    dl_se->runtime > (s64)dl_se->dl_runtime)
+> +		dl_se->runtime = dl_se->dl_runtime;
+> +
 
-The first iteration which typically does not find eligible processes
-justifies taking tasklist_lock for reading. Even then, actual reaping
-requires a write lock.
+Looks good. Outside a change of parameters the runtime never exceeds
+dl_runtime, so this is a no-op there.
 
-While the fact that the lock is global puts a ceiling in scalability,
-the read -> write usage pattern exacerbates the problem.
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 
-I have not seriously looked into this in the Linux kernel and it may be
-there is nasty stuff making it complicated.
-
-However, chances are decent this is solvable with a per-process (not
-task!) sequence counter updated on every reaping, reparenting and
-whatnot in lists the caller would look at. The fast path should be able
-to reliably walk the list and "consider" all threads without resorting
-to taking the tasklist_lock at all as long as the counter did not
-change.
-
-This is my $0,03. I am not signing up to doing any work here.
+Thanks,
+Juri
