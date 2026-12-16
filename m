@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392193;
-	b=cLKrN0/PfIJRGo8DIz4VHoGKc48DkNSUvEf8TfTVwdDpm9IvfKZ6K1YdP+2mIImTo5xj
-	 +iVlH6Uwm9rzooLf3e/erKXI/to3V9lNKzCICX1Tj2sznfHlWOu11oGwVL4aeZwL7f4kr
-	 gi898z6MyFUBt+9Lvb8eAMWV9RkF+KTymonNhnnw1VCGtMQu/J7V5T/GnGcxbOI0wAWIW
-	 UvR+F2UcVWGhCpuS5tzvJ3QdJOpnFn9AdXl5b/ehGxQ0PcSQuiDaHXNbnZY5/y96vtdNg
-	 b5kpVUGZWWmB47fXqASUvHbY9E8m+lFPK7jDKJeZL0WZ9dk33i9sdAIWCyWRXEG8vuw==
+	t=1797392269;
+	b=e3oyyfoJDkOmx5vh/lSqIdSdjpppJUwukvExJXQTg3bBICO44Fm79ha7cw+HxAphXbtA
+	 BmofbuKLLLbhRkH0x6w4G+JbDOHYYpu3armdEN6A2zX1RgNq476mUjp290lQInGWlZkMY
+	 3qN1vh+Lcm4++H7qNd3cRwqdlqcGvrGVNdQZfzF6pLeaHEP36kEZF8FIAUV/LFv/lyfRH
+	 IclgA6QOCTf420mW1uVrCbVUAopNPT1+E3NvgPPQlOdGTywPT8gl565ogzzbbyq5SBjJx
+	 owNKqTcGnlm1gyiBaqlOTLDly5g43/FjwXc4X2ZISXfuIC2mRpiQg2Yo2OAD9yj7VFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392193;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392269;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=n/cT75nMrNuoyWT2KyEbWMzsfUSZRzFeaRqs7NeDDxg=;
-	b=b/JuSejorttTrikopxIWQ68LY5Uo7DhYPEXBRQRDVRvZQfwT1hBWFUTFq+sMKi6NfheF
-	 FHQrHZbCR8ewG4rcfpVBPx1A81uRJbwspoFq5j7US40wIzQ8BpZWjZz/oKlCmXSPihxU2
-	 +F7dGDoEvsQpgZjILCVKKl8MxwerUg8rAX+/ArdPUANisqblca6bczJhQdwvppfpUt8IP
-	 aZUSjIfVnBukCBTrU6mBySoRaucKBYeQo9rbUi2lfmzwEzdbGqWd6CMxcMdwDSnouXMzG
-	 2Z4mbXL1VnXIBcBujUnh//mFcWZrFNdBaz6GskKW40NR+dkh+iZlua3ZLcJuQ6NL+gg==
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=egE6NG/zUeyUTofkoPAgMGLn8KjcE+AZ2ZTiY3urXDk=;
+	b=maiyOV7kQsm7c0bsRSvOXEmuOYAYvCcJrZbH/vnhm9hzdDMUszGJdhrMgHuZPtECENmo
+	 WA3NFX8cncFMYzJcTb+J1cbwdm1mM7JkSOxQcto/8BIFctU9aj/vYZHZBy1uNwtphx1X/
+	 6Fk+5Ay8FPEGf1qEA9PC7yDfsu7dIZn4pW50HOJMtC4E1MzyShXVYi5rAmm3EfFBWWGhl
+	 tjU4PdBl4troqGcOLK0q2PGESZBhfjhWD908ZCoBY7y7hIuJPP+qP/dJcbR+Vw7MCCr2k
+	 9xVa0twpNw0qRjOTR/1icPXv1QFrGzDCtVmp6UcEHHlA/y3bBX3VazqDbTAPg0hhByw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=taI+nvor;
-	arc=none smtp.remote-ip=113.46.200.224
-Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Snfrmas+;
+	arc=none smtp.remote-ip=113.46.200.216
+Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4082C606A324;
-	Wed, 16 Dec 2026 03:36:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4082C606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8748B606A31D;
+	Wed, 16 Dec 2026 03:37:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8748B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=taI+nvor
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Snfrmas+
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=n/cT75nMrNuoyWT2KyEbWMzsfUSZRzFeaRqs7NeDDxg=;
-	b=taI+nvorijkMNRuS4oicZ5y6eqEbGMMeRT2Eh110kpPW1vbH29e4Ku7EabcmauYsNvlAv/g0b
-	jcWOBj3Lw8lmnwdS4zJCY7Plf16dfZzVPN2hPoaKg9TzVmfZ+mAi4nSLhB10C6KIwkEU/qrX31q
-	nOX8fFhAFbSDUezfXs7PM8E=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
-	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jq00P6wrTz1cyPF;
-	Wed, 16 Dec 2026 11:34:45 +0800 (CST)
-Received: from kwepemk300018.china.huawei.com (unknown [7.202.194.246])
-	by mail.maildlp.com (Postfix) with ESMTPS id 9192E40561;
-	Wed, 16 Dec 2026 11:36:24 +0800 (CST)
-Received: from [10.82.5.125] (10.82.5.125) by kwepemk300018.china.huawei.com
- (7.202.194.246) with Microsoft SMTP Server (version=TLS1_2,
+	bh=egE6NG/zUeyUTofkoPAgMGLn8KjcE+AZ2ZTiY3urXDk=;
+	b=Snfrmas+72DI4LIgG39lssWVDxbNtgeZXcUkuqwf0f1NIEU6myU0BA6MqYjZWYyN3OIV2z4Ww
+	c1HXrQOzkeyqv3HsrC43Tnd1lXrAKxuEXF+pmHW20Dq+5rNF3lcVqmvcqoAFBGrZLi4Rzrzc5FR
+	PCcaJQCRHxotNRYkc+6ME4I=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jq02C6Zgnz1T4Fr;
+	Wed, 16 Dec 2026 11:36:19 +0800 (CST)
+Received: from whupemk100004.china.huawei.com (unknown [7.152.185.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 654634057D;
+	Wed, 16 Dec 2026 11:37:39 +0800 (CST)
+Received: from [10.173.98.82] (10.173.98.82) by whupemk100004.china.huawei.com
+ (7.152.185.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 16 Dec
- 2026 11:36:23 +0800
-Message-ID: <c6a14184-2e3a-4e83-81aa-04f97ae376f2@huawei.com>
-Date: Wed, 16 Dec 2026 11:36:22 +0800
+ 2026 11:37:36 +0800
+Message-ID: <6d27c7b7-b9b9-4785-88c0-dcc947ef1c94@huawei.com>
+Date: Wed, 16 Dec 2026 11:37:35 +0800
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -63,407 +63,199 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 8/8] selftests/lsm: add lockdown securityfs test
-To: Cai Xinchen <caixinchen1@huawei.com>,
-	<nicolas.bouchinet@oss.cyber.gouv.fr>, <xiujianfeng@huawei.com>,
-	<paul@paul-moore.com>, <jmorris@namei.org>, <serge@hallyn.com>,
-	<shuah@kernel.org>, <kalevi@kolttonen.fi>, <maguicai@kylinos.cn>
-CC: <linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <bpf@vger.kernel.org>,
-	<lujialin4@huawei.com>
-References: <20261207114433.2340643-1-caixinchen1@huawei.com>
- <20261207114433.2340643-9-caixinchen1@huawei.com>
-From: Xiu Jianfeng <xiujianfeng@huawei.com>
-In-Reply-To: <20261207114433.2340643-9-caixinchen1@huawei.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
+Subject: Re: [PATCH v1 1/2] mm/page_alloc: reject whole folio if it contains
+ HWPoison page
+To: Jiaqi Yan <jiaqiyan@google.com>
+CC: Andrew Morton <akpm@linux-foundation.org>, Naoya Horiguchi
+	<nao.horiguchi@gmail.com>, Muchun Song <muchun.song@linux.dev>, Oscar
+ Salvador <osalvador@suse.de>, Vlastimil Babka <vbabka@kernel.org>, Johannes
+ Weiner <hannes@cmpxchg.org>, Suren Baghdasaryan <surenb@google.com>, Michal
+ Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan
+	<ziy@nvidia.com>, Matthew Wilcox <willy@infradead.org>, Lorenzo Stoakes
+	<ljs@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, Mike Rapoport
+	<rppt@kernel.org>, Shuah Khan <shuah@kernel.org>, Harry Yoo
+	<harry@kernel.org>, Tony Luck <tony.luck@intel.com>, David Rientjes
+	<rientjes@google.com>, Jane Chu <jane.chu@oracle.com>, William Roche
+	<william.roche@oracle.com>, Kefeng Wang <wangkefeng.wang@huawei.com>, James
+ Houghton <jthoughton@google.com>, <duenwen@google.com>,
+	<boudewijn@delta-utec.com>, <linux-mm@kvack.org>,
+	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>, David
+ Hildenbrand <david@kernel.org>
+References: <20261212000759.1879770-1-jiaqiyan@google.com>
+ <20261212000759.1879770-2-jiaqiyan@google.com>
+Content-Language: en-US
+From: Miaohe Lin <linmiaohe@huawei.com>
+In-Reply-To: <20261212000759.1879770-2-jiaqiyan@google.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemk300018.china.huawei.com (7.202.194.246)
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ whupemk100004.china.huawei.com (7.152.185.74)
 
-On 12/7/2026 7:44 PM, Cai Xinchen wrote:
-> Add a kselftest for the lockdown securityfs interface.  The fixture
-> checks the exact status format documented in
-> Documentation/ABI/testing/securityfs-lockdown and derives the active
-> level from it.  The tests reject unknown levels, verify that an already
-> locked down kernel neither accepts the current level nor a lower one,
-> and check that the level can be upgraded.  The fixture skips when
-> lockdown is not enabled or the status cannot be read, when not run as
-> root, or when the file cannot be opened for writing.
+On 12/12/2026 8:07 AM, Jiaqi Yan wrote:
+> At the end of dissolve_free_hugetlb_folio(), a free HugeTLB folio
+> becomes non-HugeTLB, and it is released to buddy allocator as a
+> high-order folio, e.g. a folio that contains 262144 pages if the
+> folio was a 1G HugeTLB hugepage.
 > 
-> The upgrade test irreversibly raises the lockdown level, so it only runs
-> when LOCKDOWN_TEST_UPGRADE=1 is set; the other tests run by default.
-> Run "make -C tools/testing/selftests/lsm run_lockdown_test" to run all
-> of them, preferably on a disposable test system.  The upgrade test runs
-> before the tests that expect an already locked down kernel, so they do
-> not run at the none level.
+> This is problematic if the HugeTLB hugepage contained HWPoison
+> pages. __free_pages_prepare() only keeps an order-0 HWPoison page
+> out of buddy allocator; for a high-order folio, the raw HWPoison
+> page can be given out with its buddy pages and be reused by either
+> kernel or userspace.
 > 
-> Enable CONFIG_SECURITY_LOCKDOWN_LSM and its EARLY variant in the
-> selftest config fragment, so that the lockdown LSM is ordered in even
-> when another fragment pins CONFIG_LSM without it, and the test has
-> something to exercise.  Note that the LSM selects MODULE_SIG when
-> modules are enabled, and MODULE_SIG_ALL then defaults to signing all
-> modules, so merging the fragment adds the module signing build
-> dependencies.
+> Memory failure recovery (MFR) in kernel does attempt to take raw
+> HWPoison page off buddy allocator after dissolve_free_hugetlb_folio().
+> However, there is always a time window between
+> dissolve_free_hugetlb_folio() freeing a HWPoison high-order folio to
+> buddy allocator and MFR taking the raw HWPoison page off buddy
+> allocator. Worse, a free HWPoison HugeTLB folio can also be dissolved
+> outside of MFR, e.g. when shrinking the HugeTLB pool, and then nobody
+> takes its HWPoison pages off buddy allocator.
 > 
-> Use the shared file read helper from common.c instead of duplicating
-> it, and share the read, root and writability checks between the tests
-> through a fixture setup.
-
-The whole commit message looks a bit too verbose to me, Would you be
-okay with trimming it down?
-
+> Another similar situation is when a transparent huge page (THP) runs
+> into memory failure but splitting it failed. Such THP is eventually
+> released to buddy allocator when its owning userspace processes are
+> gone, with some of its pages being HWPoison.
 > 
-> Reported-by: Guicai Ma <maguicai@kylinos.cn>
-> Closes: https://lore.kernel.org/r/20261127021029.2562038-1-maguicai@kylinos.cn/
+> One obvious way to avoid these problems is to always check
+> PageHWPoison() when allocating pages, which check_new_pages() only
+> does if page sanity checks are enabled. However, it is against the
+> past efforts to reduce sanity check overhead [1,2,3].
+> 
+> Instead, keep HWPoison pages out of buddy allocator when freeing a
+> high-order folio. __free_pages_prepare() already walks through all
+> tail pages of a high-order folio to check and clear their flags, so
+> checking PageHWPoison() pages in that loop is cheap, as pointed out
+> by David Hildenbrand [4]. Unlike PG_has_hwpoisoned, which is only
+> maintained for THP, this catches HWPoison pages in any high-order
+> folio, including dissolved HugeTLB folios.
+> 
+> If any page is HWPoison, then after all checks pass and the folio's
+> metadata (page owner, page table check, alloc tag) is reset,
+> __free_pages_prepare() returns false, so the whole folio is kept out
+> of buddy allocator, like what it does to an order-0 HWPoison page.
+> Sanitizing (e.g. page poisoning and init_on_free) is skipped too, so
+> nothing writes to the HWPoison pages.
+> 
+> Leaking the whole folio is intended. For a 1G HugeTLB hugepage, one
+> memory error now costs 1G of memory instead of a 4K page. HugeTLB
+> already leaks a hugepage on purpose when its raw error pages are not
+> known reliably (raw_hwp_unreliable). Handing out a page with an
+> uncorrectable memory error may crash the kernel or corrupt user data,
+> so reliability is preferred over memory efficiency here. To reduce
+> the cost of leaking the whole folio, future work can free its healthy
+> pages to buddy allocator and isolate only the HWPoison pages, like
+> what [5] proposed.
+> 
+> As a result, memory_failure() can no longer take the raw HWPoison
+> page off buddy allocator after dissolving a HugeTLB folio, as it is
+> not in buddy allocator. For a free HugeTLB folio, or an anonymous one
+> that becomes free after being unmapped, try_memory_failure_hugetlb()
+> and me_huge_page() call __page_handle_poison(), which dissolves the
+> folio and then calls take_page_off_buddy(). take_page_off_buddy()
+> would always fail, and memory_failure() would report MF_FAILED. So
+> these two callers now only call dissolve_free_hugetlb_folio(): once
+> the folio is dissolved, its HWPoison page can't be reused, and
+> MF_RECOVERED is reported. The raw HWPoison page no longer holds a
+> refcount, and unpoison_memory() only clears its PG_hwpoison, while
+> the folio stays leaked. Soft offline keeps using
+> __page_handle_poison(), because it marks a page HWPoison only after
+> dissolving the folio and taking the page off buddy allocator.
+> 
+> This commit message text was reworded with an AI assistant, then
+> reviewed and edited by me. The code changes are my own, but they
+> are reviewed by the AI assistant.
+> 
+> [1] https://lore.kernel.org/linux-mm/1460711275-1130-15-git-send-email-mgorman@techsingularity.net
+> [2] https://lore.kernel.org/linux-mm/1460711275-1130-16-git-send-email-mgorman@techsingularity.net
+> [3] https://lore.kernel.org/all/20230216095131.17336-1-vbabka@suse.cz
+> [4] https://lore.kernel.org/linux-mm/8e48c288-2183-4d58-b69d-5f78344b5da5@kernel.org
+> [5] https://lore.kernel.org/linux-mm/20261110053331.2708996-3-jiaqiyan@google.com
+> 
+> Suggested-by: David Hildenbrand <david@kernel.org>
+> Assisted-by: Antigravity:claude-opus-5-5
+> Signed-off-by: Jiaqi Yan <jiaqiyan@google.com>
 
-Please don't use Reported-by/Closes for issues that came up during
-review of an earlier version of this series. As I understand it, those
-two tags are meant for reports of bugs in existing upstream code.
+Thanks for your patch. Two questions below.
 
-> Suggested-by: Guicai Ma <maguicai@kylinos.cn>
-> Suggested-by: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
-> Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
 > ---
->   tools/testing/selftests/lsm/Makefile        |   8 +-
->   tools/testing/selftests/lsm/common.c        |  45 ++++-
->   tools/testing/selftests/lsm/common.h        |   2 +
->   tools/testing/selftests/lsm/config          |   2 +
->   tools/testing/selftests/lsm/lockdown_test.c | 202 ++++++++++++++++++++
->   5 files changed, 249 insertions(+), 10 deletions(-)
->   create mode 100644 tools/testing/selftests/lsm/lockdown_test.c
+>  mm/memory-failure.c | 20 ++++++--------------
+>  mm/page_alloc.c     | 10 ++++++++++
+>  2 files changed, 16 insertions(+), 14 deletions(-)
 > 
-> diff --git a/tools/testing/selftests/lsm/Makefile b/tools/testing/selftests/lsm/Makefile
-> index 3f80c0bc093d..e8b3e2966e5f 100644
-> --- a/tools/testing/selftests/lsm/Makefile
-> +++ b/tools/testing/selftests/lsm/Makefile
-> @@ -6,12 +6,18 @@ CFLAGS += -Wall -O2 $(KHDR_INCLUDES)
->   LOCAL_HDRS += common.h
->   
->   TEST_GEN_PROGS := lsm_get_self_attr_test lsm_list_modules_test \
-> -		  lsm_set_self_attr_test
-> +		  lsm_set_self_attr_test lockdown_test
->   
->   include ../lib.mk
->   
->   $(OUTPUT)/lsm_get_self_attr_test: lsm_get_self_attr_test.c common.c
->   $(OUTPUT)/lsm_set_self_attr_test: lsm_set_self_attr_test.c common.c
->   $(OUTPUT)/lsm_list_modules_test: lsm_list_modules_test.c common.c
-> +$(OUTPUT)/lockdown_test: lockdown_test.c common.c
-> +
-> +# The upgrade test changes the machine's lockdown level, so only run it
-> +# when explicitly requested.
-> +run_lockdown_test: all
-> +	export LOCKDOWN_TEST_UPGRADE=1; $(call RUN_TESTS, $(OUTPUT)/lockdown_test)
->   
->   EXTRA_CLEAN = $(OUTPUT)/common.o
-> diff --git a/tools/testing/selftests/lsm/common.c b/tools/testing/selftests/lsm/common.c
-> index 927dce4f04cb..a94df4afd188 100644
-> --- a/tools/testing/selftests/lsm/common.c
-> +++ b/tools/testing/selftests/lsm/common.c
-> @@ -7,6 +7,7 @@
->   
->   #define _GNU_SOURCE
->   #include <linux/lsm.h>
-> +#include <errno.h>
->   #include <fcntl.h>
->   #include <string.h>
->   #include <stdio.h>
-> @@ -50,23 +51,49 @@ int read_proc_attr(const char *attr, char *value, size_t size)
->   	return 0;
->   }
->   
-> -int read_sysfs_lsms(char *lsms, size_t size)
-> +int read_file(const char *path, char *buf, size_t size)
->   {
-> -	FILE *fp;
-> -	size_t red;
-> +	ssize_t len;
-> +	int fd;
-> +
-> +	if (!size) {
-> +		errno = EINVAL;
-> +		return -1;
-> +	}
-> +
-> +	fd = open(path, O_RDONLY);
-> +	if (fd < 0)
-> +		return -1;
->   
-> -	fp = fopen("/sys/kernel/security/lsm", "r");
-> -	if (fp == NULL)
-> +	len = read(fd, buf, size);
-> +	if (len < 0) {
-> +		int err = errno;
+> diff --git a/mm/memory-failure.c b/mm/memory-failure.c
+> index b215312f261b..8ab5204a7c4b 100644
+> --- a/mm/memory-failure.c
+> +++ b/mm/memory-failure.c
+> @@ -1200,16 +1200,12 @@ static int me_huge_page(struct page_state *ps, struct page *p)
+>  		folio_unlock(folio);
+>  		/*
+>  		 * migration entry prevents later access on error hugepage,
+> -		 * so we can free and dissolve it into buddy to save healthy
+> -		 * subpages.
+> +		 * so we can free and dissolve it. The free path keeps the
+> +		 * whole folio out of the buddy allocator.
+>  		 */
+>  		folio_put(folio);
+> -		if (__page_handle_poison(p) > 0) {
+> -			page_ref_inc(p);
+> -			res = MF_RECOVERED;
+> -		} else {
+> -			res = MF_FAILED;
+> -		}
+> +		res = dissolve_free_hugetlb_folio(page_folio(p)) == 0 ?
+> +			MF_RECOVERED : MF_FAILED;
 
-Since this test requires the kernel to have CONFIG_SECURITY_LOCKDOWN_LSM
-and CONFIG_SECURITY_LOCKDOWN_LSM_EARLY enabled, and your earlier patch
-also selects SECURITYFS, /sys/kernel/security/lockdown is guaranteed to
-exist. So the test doesn't need to handle the ENOENT case, and this
-function no longer needs to handle errno either. Does that make sense?
+Can we increase folio refcnt here so unpoison_memory can return back the leaked folio?
+But this may not be necessary, subsequent work will change this state.
 
-> +
-> +		close(fd);
-> +		errno = err;
->   		return -1;
-> -	red = fread(lsms, 1, size, fp);
-> -	fclose(fp);
-> +	}
-> +
-> +	close(fd);
->   
-> -	if (red <= 0 || red == size)
-> +	/*
-> +	 * An empty file is not a valid status string, and a completely
-> +	 * filled buffer means the string did not fit: no room is left
-> +	 * for the terminating NUL.  Fail in both cases, like the
-> +	 * previous read_sysfs_lsms() implementation did.
-> +	 */
+>  	}
+>  
+>  	if (has_extra_refcount(ps, p, extra_pins))
+> @@ -2150,12 +2146,8 @@ static int try_memory_failure_hugetlb(unsigned long pfn, int flags)
+>  	 */
+>  	if (res == MF_HUGETLB_FREED) {
+>  		folio_unlock(folio);
+> -		if (__page_handle_poison(p) > 0) {
+> -			page_ref_inc(p);
+> -			res = MF_RECOVERED;
+> -		} else {
+> -			res = MF_FAILED;
+> -		}
+> +		res = dissolve_free_hugetlb_folio(page_folio(p)) == 0 ?
+> +			MF_RECOVERED : MF_FAILED;
+>  		return action_result(pfn, MF_MSG_FREE_HUGE, res);
+>  	}
+>  
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index 15ff5c1feef4..031163c1da41 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -1320,6 +1320,7 @@ static __always_inline bool __free_pages_prepare(struct page *page,
+>  	bool init = want_init_on_free();
+>  	bool compound = PageCompound(page);
+>  	struct folio *folio = page_folio(page);
+> +	bool has_hwpoisoned = false;
+>  
+>  	if (fpi_flags & FPI_PREPARED)
+>  		return true;
+> @@ -1376,6 +1377,7 @@ static __always_inline bool __free_pages_prepare(struct page *page,
+>  			folio->_nr_pages = 0;
+>  #endif
+>  		}
+> +		has_hwpoisoned |= PageHWPoison(page);
+>  		for (i = 1; i < (1 << order); i++) {
+>  			struct page *tail_page = page + i;
+>  
+> @@ -1394,6 +1396,7 @@ static __always_inline bool __free_pages_prepare(struct page *page,
+>  				}
+>  			}
+>  			tail_page->flags.f &= ~PAGE_FLAGS_CHECK_AT_PREP;
+> +			has_hwpoisoned |= PageHWPoison(tail_page);
 
-This comment mostly restates the code, and the historical note about the
-previous implementation doesn't add value for readers, could you
-drop the entire comment?
+HWPoison flag can still be set after the PageHWPoison check here. It is a pity that this could
+still happen, although the probability is extremely low.
 
-> +	if (!len || len == (ssize_t)size)
->   		return -1;
-> -	lsms[red] = '\0';
-> +
-> +	buf[len] = '\0';
->   	return 0;
->   }
->   
-> +int read_sysfs_lsms(char *lsms, size_t size)
-> +{
-> +	return read_file("/sys/kernel/security/lsm", lsms, size);
-> +}
-> +
->   int attr_lsm_count(void)
->   {
->   	char *names = calloc(sysconf(_SC_PAGESIZE), 1);
-> diff --git a/tools/testing/selftests/lsm/common.h b/tools/testing/selftests/lsm/common.h
-> index 06d12110d241..2f824de2d1ad 100644
-> --- a/tools/testing/selftests/lsm/common.h
-> +++ b/tools/testing/selftests/lsm/common.h
-> @@ -31,3 +31,5 @@ static inline int lsm_list_modules(__u64 *ids, __u32 *size, __u32 flags)
->   extern int read_proc_attr(const char *attr, char *value, size_t size);
->   extern int read_sysfs_lsms(char *lsms, size_t size);
->   int attr_lsm_count(void);
-> +
-> +extern int read_file(const char *path, char *buf, size_t size);
-> diff --git a/tools/testing/selftests/lsm/config b/tools/testing/selftests/lsm/config
-> index 1c0c4c020f9c..b895f64f301f 100644
-> --- a/tools/testing/selftests/lsm/config
-> +++ b/tools/testing/selftests/lsm/config
-> @@ -1,3 +1,5 @@
->   CONFIG_SYSFS=y
->   CONFIG_SECURITY=y
->   CONFIG_SECURITYFS=y
-> +CONFIG_SECURITY_LOCKDOWN_LSM=y
-> +CONFIG_SECURITY_LOCKDOWN_LSM_EARLY=y
-> diff --git a/tools/testing/selftests/lsm/lockdown_test.c b/tools/testing/selftests/lsm/lockdown_test.c
-> new file mode 100644
-> index 000000000000..885c5fa5091b
-> --- /dev/null
-> +++ b/tools/testing/selftests/lsm/lockdown_test.c
-> @@ -0,0 +1,202 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Linux Security Module infrastructure tests
-> + * Tests for the lockdown securityfs interface
-> + */
-> +
-> +#define _GNU_SOURCE
-> +#include <linux/lsm.h>
-> +#include <errno.h>
-> +#include <fcntl.h>
-> +#include <stdio.h>
-> +#include <stdlib.h>
-> +#include <string.h>
-> +#include <unistd.h>
-> +#include <sys/syscall.h>
-> +#include <sys/types.h>
-> +#include "kselftest_harness.h"
-> +#include "common.h"
-> +
-> +#define LOCKDOWN_PATH "/sys/kernel/security/lockdown"
-> +
-> +enum lockdown_level {
-> +	LOCKDOWN_NONE,
-> +	LOCKDOWN_INTEGRITY,
-> +	LOCKDOWN_CONFIDENTIALITY,
-> +};
-> +
-> +/* The level labels, in ascending order, as written to the status file. */
-> +static const char *const lockdown_level_names[] = {
-> +	[LOCKDOWN_NONE] = "none",
-> +	[LOCKDOWN_INTEGRITY] = "integrity",
-> +	[LOCKDOWN_CONFIDENTIALITY] = "confidentiality",
-> +};
-> +
-> +/*
-> + * The exact status string for each active level, as documented in
-> + * Documentation/ABI/testing/securityfs-lockdown.
-> + */
-> +static const char *const lockdown_active_states[] = {
-> +	[LOCKDOWN_NONE] = "[none] integrity confidentiality\n",
-> +	[LOCKDOWN_INTEGRITY] = "none [integrity] confidentiality\n",
-> +	[LOCKDOWN_CONFIDENTIALITY] = "none integrity [confidentiality]\n",
-> +};
-> +
-> +static int write_status(const char *value)
-> +{
-> +	ssize_t len;
-> +	int fd, err;
-> +
-> +	fd = open(LOCKDOWN_PATH, O_WRONLY);
-> +	if (fd < 0)
-> +		return -1;
-> +
-> +	len = write(fd, value, strlen(value));
-> +	err = errno;> +	close(fd);
-> +	if (len < 0) {
-> +		errno = err;
-> +		return -1;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int status_writable(void)
-> +{
-> +	int fd;
-> +
-> +	fd = open(LOCKDOWN_PATH, O_WRONLY);
-> +	if (fd < 0)
-> +		return -1;
-> +
-> +	close(fd);
-> +	return 0;
-> +}
-> +
-> +static int get_active_level(const char *status)
-> +{
-> +	int level;
-> +
-> +	for (level = LOCKDOWN_NONE; level <= LOCKDOWN_CONFIDENTIALITY; level++) {
-> +		if (!strcmp(status, lockdown_active_states[level]))
-> +			return level;
-> +	}
-> +
-> +	return -1;
-> +}
-> +
-> +static int read_lockdown_status(char *buf, size_t size)
-> +{
-> +	errno = 0;
-> +	if (!read_file(LOCKDOWN_PATH, buf, size))
-> +		return 0;
-> +
-> +	return errno == ENOENT ? 1 : -1;
-> +}
-> +
-> +FIXTURE(lockdown)
-> +{
-> +	char status[128];
-> +	int level;
-> +};
-> +
-> +FIXTURE_SETUP(lockdown)
-> +{
-> +	int ret;
-> +
-> +	ret = read_lockdown_status(self->status, sizeof(self->status));
-> +	if (ret) {
-> +		if (ret > 0)
-> +			SKIP(return, "%s is not present", LOCKDOWN_PATH);
-> +		if (errno)
-> +			SKIP(return, "cannot read %s: %s", LOCKDOWN_PATH, strerror(errno));
-> +		SKIP(return, "cannot read %s", LOCKDOWN_PATH);
-> +	}
-> +
-> +	/*
-> +	 * This also checks the exact status format: get_active_level()
-> +	 * only recognizes the strings documented in the ABI file.
-> +	 */
-> +	self->level = get_active_level(self->status);
-> +	if (self->level < 0) {
-> +		TH_LOG("unexpected %s content: %s", LOCKDOWN_PATH, self->status);
-> +		ASSERT_GE(self->level, 0);
-> +	}
-> +
-> +	if (geteuid() != 0)
-> +		SKIP(return, "requires root");
-> +	if (status_writable())
-> +		SKIP(return, "cannot open %s for writing: %s",
-> +		     LOCKDOWN_PATH, strerror(errno));
-> +}
-> +
-> +FIXTURE_TEARDOWN(lockdown)
-> +{
-> +}
-> +
-> +TEST_F(lockdown, invalid_write)
-> +{
-> +	char after[128];
-> +
-> +	errno = 0;
-> +	ASSERT_EQ(-1, write_status("invalid-level"));
-> +	ASSERT_EQ(EINVAL, errno);
-> +
-> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
-> +	ASSERT_STREQ(self->status, after);
-> +}
-> +
-> +/*
-> + * This test raises the lockdown level and cannot undo it, so it only
-> + * runs when LOCKDOWN_TEST_UPGRADE=1 is set, and it runs before the
-> + * tests that expect an already locked down kernel.
-> + */
-> +TEST_F(lockdown, upgrade)
-> +{
-> +	const char *upgrade;
-> +	int next;
-> +	char after[128];
-> +
-> +	upgrade = getenv("LOCKDOWN_TEST_UPGRADE");
-> +	if (!upgrade || strcmp(upgrade, "1"))
-> +		SKIP(return, "set LOCKDOWN_TEST_UPGRADE=1 to run the destructive test");
-> +	if (self->level == LOCKDOWN_CONFIDENTIALITY)
-> +		SKIP(return, "lockdown is already at the highest level");
-> +
-> +	next = self->level + 1;
-> +	errno = 0;
-> +	ASSERT_EQ(0, write_status(lockdown_level_names[next]));
-> +
-> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
-> +	ASSERT_EQ(next, get_active_level(after));
-> +}
-> +
-> +TEST_F(lockdown, same_level_rejected)
-> +{
-> +	char after[128];
-> +
-> +	errno = 0;
-> +	ASSERT_EQ(-1, write_status(lockdown_level_names[self->level]));
-> +	ASSERT_EQ(EPERM, errno);
-> +
-> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
-> +	ASSERT_STREQ(self->status, after);
-> +}
-> +
-> +TEST_F(lockdown, no_downgrade)
-> +{
-> +	char after[128];
-> +
-> +	if (self->level == LOCKDOWN_NONE)
-> +		SKIP(return, "lockdown is not locked down, nothing to downgrade");
-> +
-> +	errno = 0;
-> +	ASSERT_EQ(-1, write_status(lockdown_level_names[self->level - 1]));
-> +	ASSERT_EQ(EPERM, errno);
-> +
-> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
-> +	ASSERT_STREQ(self->status, after);
-> +}
-> +
-> +TEST_HARNESS_MAIN
+Thanks.
+.
 
