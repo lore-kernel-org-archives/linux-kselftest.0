@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419864;
-	b=SXgXtBcRJJZgriXVU7XI1SD6DauVABuO5qlOO+iW37yZ7ghumoFJwWiZwdIo5wXszZg8
-	 uE7PeYiNsMebcKv6CjVj9qa26fKSPwVztURentJauLmdfa3FT1ls2ePvKQE5vdyWmzxSy
-	 2KE86aMLNhZDqN+sNaAsqQTZgiTEmXSHyYwbFW+TnchrusWkDlCnXyN5//Vkwl71p8qbk
-	 dFKZ5WfwgIdLOws8geOP43BrpVe3DwppeBMEpEZmvvysmj+3FtWF0e3lPL6p/Yqvj6piN
-	 Q0cQVK6QewH0J37eMIzvdDcTWuPjZ8UtNvlQaO8kv/MiNDvYEdyg0YQNMyHpGsiil2w==
+	t=1797420012;
+	b=nz8YrcZQS6jjnvYe5XyL8A69zXt9kmA9SvnG4UqUVXtf/sCaGlMRqWv0ZA1z8AhT+6PG
+	 j+n7p9crahzRSIfaPZUzh3usXWSLScFXO2WfN4TTzr3kt/xKk04F4shJA3dDWcltrMw/h
+	 /wp0iznDJazI+R1DwVDkVAdSGGblJoIM0hrqkCAiTsq8zunG8vcMhVbdnskSfzs+ZNPZh
+	 MucAg6iQzSPoT1hl2I9BQ0xKEkn1995oCqU8Jt0UORfrVz0icZohjsdYNTIyjBcr8aalx
+	 O9VFHbw/wNeeXaPQiZndgHvjkOqjQ8bWYtSGZd7GlrBUMJ11PYwv/OYIkwO2todbm9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419864;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420012;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=4OVKd6XolPy/RnhlGzWJVol1kQ8oSVX6CcJx6T2W5m8=;
-	b=kMJG7qQ3m/HuG3Ni53PuiMg8/xzFDO1SWbD1yKBWtEbz/pCU7xFDEEhpFguLRWHfqg3Q
-	 VuuUOEj45eS6jivoTLR2NQCxiEnkeiMXNQOpoogsKzcBIm3OvPio1FJ3M+rFRfzPraFFW
-	 CP+QZCGMqwps+hl1bcyDwgb+Olh0ih8VjOhKQ7PRzrTSoIfYqQXqtm76DNwam6cSgvZzO
-	 fzUPi0XrELVIptX9w9T5tTJqS3fVzbz4qwRc/maxyzAz7xjbQqNrOfHFEmZkGWzhNAkx6
-	 K0Fbum76gCPRuv4dsiqAHIxpqdgIz8ailbRSKL4anGb7PHG9lfKWmmmtIWp7jzJgJBw==
+	bh=6aSlqEB21B4T62K8RGIVFTtolPqnn2GFEuMsWSaVdRs=;
+	b=cdbZU9PFqjoJkBWMiXxl3Ww2dH7LQtIjSbI4sEPv+wIkTk2Gk83vSZY2OcQlXHqPLR9H
+	 4X8jNV2kiNiiymBnsvYyWm1r5yH/0HIeU+kFrrbChwkjvk3ZyLeHSErzTf+boYyWfTMRM
+	 3ZaQS9MyPmBS+Z1yPVftgVr4tRUg2q3F8yWjiaNop75gz8XifPtWlQis7bfo2sE2cmhT2
+	 PMYM8VDVA32ooBKdbomgHA0EcQ2LBdHe3vZg2Dd/+tcGv1frRqH7Rkjh83SZJ/9Wl5X1l
+	 LJw7ZF6UUWmMmOwBwU8Rme7TF4mdo0/XlFBic7QrAVrDNBrkCCEVEZeMyriGl5Tuyow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Kd5hnzr2;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="XHpRw/Ph";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 022C6606A31F
-	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 11:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 022C6606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD96606A324
+	for <linux-kselftest@vger.kernel.org>; Wed, 16 Dec 2026 11:20:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBD96606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Kd5hnzr2
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XHpRw/Ph
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797419861;
+	s=mimecast20190719; t=1797420009;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=4OVKd6XolPy/RnhlGzWJVol1kQ8oSVX6CcJx6T2W5m8=;
-	b=Kd5hnzr2vQUwX8t5rqz+QZaN5U88+urV3PsCsP95591kgLoR7NgSSJU5WNbN24za0xuctP
-	4CsV0Ua2Lv8glNvhyoBFtW7LRw/QTAdw+O1EAasvXuytcc8sr81iJP2dY6sVuqxsk5d+gX
-	HSO+Xk5nOPeNMWPfJhda2Tb0Oi1vkBI=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=6aSlqEB21B4T62K8RGIVFTtolPqnn2GFEuMsWSaVdRs=;
+	b=XHpRw/PhPBb3m05LWmn+ZvS7f9cAbahVFx7L48qFX6qjjorQVDFrFC4ZkbFxTNp20GOrQO
+	uDnCIs7nFw98p8+X4i9OlG94Qh0J55EwgCj6IIEzBmmMvq2d2vumjKGrYBi83IVHc/WzlW
+	ScJblTUmHDKpcxSKIjcVhQ6ztamKamQ=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-146-s3JNNHxKOo2PmIdQGR7loA-1; Wed,
- 16 Dec 2026 11:17:35 +0000
-X-MC-Unique: s3JNNHxKOo2PmIdQGR7loA-1
-X-Mimecast-MFC-AGG-ID: s3JNNHxKOo2PmIdQGR7loA_1797419853
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-179-bBfFrpvON66zyCBHGpF3Kg-1; Wed,
+ 16 Dec 2026 11:20:04 +0000
+X-MC-Unique: bBfFrpvON66zyCBHGpF3Kg-1
+X-Mimecast-MFC-AGG-ID: bBfFrpvON66zyCBHGpF3Kg_1797420001
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E03C1180047F;
-	Wed, 16 Dec 2026 11:17:32 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8C44F1954B12;
+	Wed, 16 Dec 2026 11:20:01 +0000 (UTC)
 Received: from [100.91.101.41] (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id DF79B1956086;
-	Wed, 16 Dec 2026 11:17:28 +0000 (UTC)
-Message-ID: <ef894bfd-0266-4d8d-ad86-9b349d081d6b@redhat.com>
-Date: Wed, 16 Dec 2026 12:17:27 +0100
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 246FA436;
+	Wed, 16 Dec 2026 11:19:55 +0000 (UTC)
+Message-ID: <e9da059b-c047-45c0-8642-93965105f269@redhat.com>
+Date: Wed, 16 Dec 2026 12:19:55 +0100
 X-Mailing-List: linux-kselftest@vger.kernel.org
 List-Id: <linux-kselftest.vger.kernel.org>
 List-Post: <mailto:linux-kselftest@vger.kernel.org>
@@ -72,20 +72,16 @@ List-Owner: <mailto:linux-kselftest+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v7 13/14] selftests: dpll: add concurrency stress
- tests
-To: Petr Oros <poros@redhat.com>, netdev@vger.kernel.org
-Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
- Jani Nikula <jani.nikula@intel.com>,
- Vadim Fedorenko <vadim.fedorenko@linux.dev>,
- Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
- Jiri Pirko <jiri@resnulli.us>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261207120849.1074905-1-poros@redhat.com>
- <20261207120849.1074905-14-poros@redhat.com>
+Subject: Re: [PATCH net-next v7 10/14] selftests: dpll: add pin frequency test
+To: netdev-bot+sashiko@kernel.org, poros@redhat.com
+Cc: netdev@vger.kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+ shuah@kernel.org, rdunlap@infradead.org, jani.nikula@intel.com,
+ vadim.fedorenko@linux.dev, arkadiusz.kubalewski@intel.com, jiri@resnulli.us,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+References: <20261207120849.1074905-11-poros@redhat.com>
+ <179686146207.3148.7786584475096319274@kernel.org>
 Content-Language: en-US
 From: Ivan Vecera <ivecera@redhat.com>
 Autocrypt: addr=ivecera@redhat.com; keydata=
@@ -131,122 +127,121 @@ Autocrypt: addr=ivecera@redhat.com; keydata=
  fAwoRK94g9NGxhBWornH401LNmWr7bfX1+Kyu+Vgs4T4EkPgAvEbZzBIVby6rxaTMj4yh0Yq
  pgtTyJ9i+RxmUz8fVAL77staEWMss8jDjw2uQqzomgnYTPn2rjPL2YmbaEOGnQMnZeQNmlpl
  fgQWLVA0n71yBxhjUGaWmF9HdAIy4SlFm04+hcrPQJXU1sEnJUI=
-In-Reply-To: <20261207120849.1074905-14-poros@redhat.com>
+In-Reply-To: <179686146207.3148.7786584475096319274@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-On 12/7/26 13:08, Petr Oros wrote:
-> Extend the stress script with tests that register and unregister
-> devices from several processes at once and that keep a number of
-> devices with many pins live at the same time, checking that every one
-> of them is visible on netlink with all its pins.
+On 12/10/26 01:11, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in case
+> you want to address the nit picks below when you respin.
 > 
-> The workers run in subshells, so the parent cannot track the device a
-> worker has in flight, and each worker removes it from its own exit
-> trap instead. The parent reserves a range of clock IDs for every
-> worker, so that the devices of a worker cannot collide with those of
-> another worker or of the parent and whatever a killed worker left
-> behind can be removed by name, at the end of the test and from the
-> cleanup handler. A range in which a device of such a name exists
-> already, left behind by an earlier run, is not handed to a worker, and
-> a worker clears the name of the device of the parent it inherits, so
-> that neither is removed with the devices of the worker. A worker that
-> a signal interrupts exits with the status of the signal, inside a trap
-> $? is the status of whatever ran last and the worker could pass for
-> one that finished.
+> Low priority / nit picks for your consideration:
 > 
-> The cleanup handler stops the recorded workers together with the jobs
-> of the shell, gives them a few seconds to run their exit traps before
-> forcing the survivors, and goes on without a worker that does not die,
-> since one stuck in the kernel would hang the teardown. bash reaps a
-> worker as soon as it exits, so a recorded pid may have been handed out
-> again by the time the handler runs, and it signals a pid after
-> checking that it is still a child of the script, which leaves a reused
-> pid to be signalled only between the check and the signal. A worker
-> whose devices cannot all be removed is a failure and stays recorded
-> for the handler. A helper that a worker stuck in the kernel runs, the
-> mkdir of a device for one, can outlive the forced kill of the worker,
-> and what it creates afterwards stays behind.
+> - [Low] test_pin_frequency_set_get (dpll_features.sh:597-603) implements
+>    the commit message's claim that 'the pins of zl3073x are left alone…
 > 
-> Deleting a device treats a part of it that is gone by the time its
-> step runs as removed, so that a removal running concurrently with the
-> one of a worker does not turn into a spurious failure. The workers
-> inherit the open lock file of the library, so the lock is held until
-> the script and every worker have exited.
+> Pre-existing issues:
+> - [Medium] This problem wasn't introduced by this patch, but the zl3073x
+>    driver reports a frequency set as successful when it programmed…
 > 
-> Signed-off-by: Petr Oros <poros@redhat.com>
-> ---
-> v7:
-> - no change of its own, the hunk of dpllsim_delete_device follows the
->    shape that function has since patch 2 and one hunk of the library has
->    the helper of patch 8 as its context
+> --
 > 
-> v6:
-> - say in the comment of pid_running and in the commit message that the
->    check narrows the window of a reused pid to the moment between the
->    check and the signal, it cannot close it
-> - regroup the commit message, the design of the workers and the
->    behaviour of the cleanup handler sat in one unbroken block
-> - drop the Reviewed-by and the Acked-by, the comment and the commit
->    message changed since they were given
+> selftests: dpll: add pin frequency test
 > 
-> v5:
-> - say in the commit message that what a stuck helper creates after the
->    forced kill stays behind, as the comment in the code does
-> - do not hand a worker a clock-id range in which a device of this
->    name exists already, clear the inherited name of the device of the
->    parent in the worker, and keep a worker whose devices could not be
->    removed recorded and fail the test
-> - ignore further signals in the TERM and INT handlers of the workers
->    as well, and remove the device in flight from the handlers, a signal
->    that came while a worker exited ended its exit trap
-> - drop the reseeding of RANDOM in the workers, bash does that for a
->    subshell, and a sentence about the jobs builtin that does not hold
-> - keep the name prefix of the stress devices in one place
-> - say in a comment that the INT trap of a worker takes effect, bash
->    starts it with INT ignored but lets it trap the signal
-> - report a failed pin dump of the many devices test once
-> - say that the range allocator must not be called from a subshell
-> - skip the concurrency and many devices tests when their counts are
->    not positive numbers, and the many devices test when
->    STRESS_PINS_PER_DEVICE is above 128
-> - check the clock-ids of a worker against every device in the dpllsim
->    directory, by name and by clock-id, not only against the names of its
->    own devices
-> - a device the many devices test fails to create and cannot remove is
->    tracked for the cleanup handler now, see patch 2
-> - call the clock-id check of the library by its public name, see patch 2
-> - move the range of a worker past every taken one as the allocator of
->    the library does for a clock-id, the test failed after three ranges
->    that devices of earlier runs held
+> This adds test_pin_frequency_set_get() to dpll_features.sh. The test picks
+> a supported frequency other than the current one for a spare input pin,
+> sets it, reads it back and restores the original value. It skips pins of
+> zl3073x and of built-in drivers, and it adds a dpll_pin_set_frequency()
+> helper to dpll_lib.sh.
 > 
-> v4:
-> - signal a recorded pid only while it is still a running child of the
->    script, bash reaps finished workers on its own and the pid may have
->    been reused
-> - rename the "maximum devices" test to "many devices" and check that
->    every device shows all its pins
-> - say what happens to a helper of a worker that is stuck in the kernel
-> - exit a signalled worker with the status of the signal, it could pass
->    for one that finished
+>> diff --git a/tools/testing/selftests/drivers/dpll/dpll_features.sh b/tools/testing/selftests/drivers/dpll/dpll_features.sh
+>> index bbfbd6305fdb9..c2d6b5e9428d7 100755
+>> --- a/tools/testing/selftests/drivers/dpll/dpll_features.sh
+>> +++ b/tools/testing/selftests/drivers/dpll/dpll_features.sh
 > 
-> v3:
-> - follow the move of the selftests to
->    tools/testing/selftests/drivers/dpll
+> [ ... ]
 > 
-> v2:
-> - quote the failed and ret expansions (netdev CI shellcheck)
+>> @@ -570,6 +571,177 @@ test_pin_state_transitions()
+>>   	log_test "DPLL pin state transitions"
+>>   }
+>>   
+>> +test_pin_frequency_set_get()
+>> +{
 > 
-> v6: https://lore.kernel.org/all/20261202153223.2725780-14-poros@redhat.com/
-> v5: https://lore.kernel.org/all/20261125090522.3777494-14-poros@redhat.com/
-> v4: https://lore.kernel.org/all/20261112130359.840795-14-poros@redhat.com/
-> v3: https://lore.kernel.org/all/20261109093523.931201-14-poros@redhat.com/
-> v2: https://lore.kernel.org/all/20261105151852.1844305-14-poros@redhat.com/
-> v1: https://lore.kernel.org/all/20261103093910.596225-14-poros@redhat.com/
-> ---
->   .../selftests/drivers/dpll/dpll_lib.sh        |  30 +-
->   .../selftests/drivers/dpll/dpll_stress.sh     | 290 +++++++++++++++++-
->   2 files changed, 311 insertions(+), 9 deletions(-)
-Reviewed-by: Ivan Vecera <ivecera@redhat.com>
+> [ ... ]
+> 
+>> +	# zl3073x lists the current frequency of a reference whether or not
+>> +	# it can program it back, and reports the restore of one it cannot
+>> +	# as done, the pin would be left at the target with no way back.
+>> +	# Nothing in the dump tells such a pin beforehand, so the pins of
+>> +	# that driver are left alone, and those of a driver that is built
+>> +	# in, which reports the module name kernel and cannot be told from
+>> +	# it.
+>> +	case "$DPLL_MODULE_NAME" in
+>> +	zl3073x|kernel)
+>> +		log_test_skip "DPLL pin frequency set/get" \
+>> +		    "the driver may not restore the frequency"
+>> +		return
+>> +		;;
+>> +	esac
+> 
+> [Severity: Low]
+> Does this check look at the right module? DPLL_MODULE_NAME holds the
+> module of the DPLL device under test, which comes from
+> dpll_device_get_module "$DPLL_DEV_ID". The frequency set is not sent to
+> that device's driver, though. It goes to the ops of the pin's owner:
+> 
+> dpll_pin_freq_set()
+>      ref = dpll_pin_own_dpll_ref_first(pin);
+> 
+> drivers/dpll/dpll_core.c:dpll_pin_own_dpll_ref_first() {
+> 	xa_for_each(&pin->dpll_refs, i, ref) {
+> 		if (ref->dpll->module == pin->module &&
+> 		    ref->dpll->clock_id == pin->clock_id)
+> 			return ref;
+> 	}
+> }
+> 
+> PIN_TUNE_ID can be any spare input listed under the tested device, and
+> that includes pins owned by another driver. ice already does this. It gets
+> the external DPLL's fwnode pins (zl3073x on E825) with
+> fwnode_dpll_pin_find() and registers them on its TSPLL and TXC DPLLs.
+> 
+> With such an ice device under test, DPLL_MODULE_NAME is "ice" and the
+> exclusion does not fire. The target and restore writes would then reach
+> zl3073x_dpll_input_pin_frequency_set(). The "kernel" case has the same
+> mismatch.
+> 
+> Right now an unrelated check hides this. ice_dpll_tspll_in_ops and
+> ice_dpll_txclk_ops have no prio_get, so pin_ranks_below_refs() returns 1
+> and the test skips before it writes anything. A cross-registered zl3073x
+> or built-in pin that does report a prio on the foreign device would still
+> be retuned.
+> 
+> The pin dump includes the pin's own module-name. Could the check use that
+> value, so it matches the commit message's statement that "The pins of
+> zl3073x are left alone altogether"?
+> 
+>> +	pin_tune_spare "DPLL pin frequency set/get" || return
+> 
+> [ ... ]
+> 
+>> +	# A refused restore is taken like in the state test, the deferred
+>> +	# one tries again. A driver may also report a restore as done
+>> +	# without doing it, as zl3073x does for a frequency it cannot
+>> +	# factorize back into a base and a multiplier, see above. The pin
+>> +	# is left at the target then, which the readback reports and the
+>> +	# interface cannot undo.
+> 
+> [Severity: Medium]
+> This isn't a bug introduced by this patch, but the zl3073x behaviour
+> described here looks like a driver regression. Should it be fixed in the
+> driver rather than worked around in the test?
+Yes, I will fix this on zl3073x side (in net) and in net-next I will extend
+factorization to cover M/N accordingly.
+
+Thanks,
+Ivan
 
